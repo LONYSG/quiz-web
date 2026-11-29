@@ -85,6 +85,9 @@ export interface PointBalance {
   grants?: number;
   /** ★★ R127 — 혼자 하기 맞힌 문제(1P씩) */
   solo?: number;
+  /** ★★★ R128 — 같이 하기 유튜브 기출 덤 · 혼자 하기 안의 기출 덤(보여 주기만) */
+  video?: number;
+  soloVideo?: number;
   spent: number;
   balance: number;
 }
@@ -92,7 +95,8 @@ export async function fetchPoints(): Promise<PointBalance | null> {
   const res = await fetch('/api/me/points', { credentials: 'same-origin' });
   if (!res.ok) return null;
   const json = (await res.json()) as { ok: true } & PointBalance;
-  return { earned: json.earned, correct: json.correct, rewards: json.rewards, grants: json.grants, spent: json.spent, balance: json.balance };
+  // ★★★ R128 — solo(R127 에서 빠져 있었다) · video · soloVideo 도 넘긴다
+  return { earned: json.earned, correct: json.correct, rewards: json.rewards, grants: json.grants, solo: json.solo, video: json.video, soloVideo: json.soloVideo, spent: json.spent, balance: json.balance };
 }
 
 // ── ★★ R049 — 포인트샵 · 뽑기 (D-231)

@@ -73,6 +73,7 @@ import { io } from 'socket.io-client';
 import { TEST_DATABASE_URL, assertTestServer, useTestDb } from './test-db.mjs';
 import { makeR123 } from './bot-r123.mjs';
 import { makeR127 } from './bot-r127.mjs';
+import { makeR128 } from './bot-r128.mjs';
 import { guardExit } from './proc-lib.mjs';
 
 // ★★★ R060 (D-253) — 검사는 quizweb_test 만(실 DB 로 서버를 띄우지 않는다 · 없으면 npm run db:test-init)
@@ -172,6 +173,8 @@ const SCENARIO_ENV = {
   r125: { GONGBANG: '1' },
   // ★★★ R127 — 혼자 하기 맞힌 문제 1P(문제 1.5초 · 다음 문제 0.15초)
   r127: { SOLO: '1', BELT: '1', SOLO_TEST_TIME_MS: '1500', SOLO_TEST_NEXT_MS: '150' },
+  // ★★★ R128 — 유튜브 기출 · 해설 때 일시정지(해설 · 카운트는 진짜 시간 — 멈춤을 해설 중에 보내야 한다 · 문제 3초 · 정답 공개 짧게)
+  r128: { SOLO: '1', BELT: '1', SOLO_TEST_TIME_MS: '3000', RESOLVED_WAIT_MS: '300' },
   attack: {
     RESOLVED_WAIT_MS: '200',
     HOST: '0.0.0.0',
@@ -263,6 +266,16 @@ async function ensureServer() {
     await sleep(250);
   }
   throw new Error('서버가 10초 안에 응답하지 않았습니다.\n' + out.slice(-800));
+}
+
+/** ★★★ R128 — 직접 띄운 서버를 끄고 다시 띄운다(멈춘 판이 서버 다시 켜기를 넘어 살아남는지) */
+async function restartServer() {
+  const p = bootedServer;
+  if (!p) throw new Error('restartServer — 직접 띄운 서버가 아니다(이미 떠 있던 서버) · 서버를 끄고 봇을 다시 돌린다');
+  const gone = new Promise((r) => p.once('exit', r));
+  stopBootedServer();
+  await gone;
+  await ensureServer();
 }
 
 function stopBootedServer() {
@@ -397,7 +410,7 @@ class Bot {
       const s = this.socket;
       // ★ R121 — 솔로 이벤트는 연결 전에 듣는다: 서버는 연결 즉시 solo.state 를 보내는데, 연결 뒤 trackSolo 로 붙이면
       //   한 묶음으로 온 메시지 사이에 먼저 지나가 버린다(봇 solo "새 탭 이어받기" · "다시 붙기" 가 가끔 시간 초과)
-      for (const ev of ['solo.started', 'solo.question', 'solo.result', 'solo.end', 'solo.state', 'solo.none', 'solo.wrong', 'solo.item', 'solo.itemRejected', 'solo.count']) s.on(ev, (p) => this.events.push({ ...p, type: ev }));
+      for (const ev of ['solo.started', 'solo.question', 'solo.result', 'solo.end', 'solo.state', 'solo.none', 'solo.wrong', 'solo.item', 'solo.itemRejected', 'solo.count', 'solo.paused', 'solo.resumed']) s.on(ev, (p) => this.events.push({ ...p, type: ev }));
       s.on('room.state', (snap) => {
         this.snapshot = snap;
         this.events.push({ type: 'room.state', reason: snap.reason });
@@ -11528,6 +11541,8 @@ const SCENARIOS = {
   r125: scenarioR125,
   // ★★★ R127 — 혼자 하기 맞힌 문제 1P (scripts/bot-r127.mjs)
   r127: () => makeR127({ makeBots, withDb, sleep, expect, expectTrue, checkSummary, answersForText, postJson, log }).r127(),
+  // ★★★ R128 — 유튜브 기출(딱지 · 영상 줄 · 판 점수 2 · 포인트 2P) · 혼자 하기 해설 때 일시정지(서버 다시 켬 포함) (scripts/bot-r128.mjs)
+  r128: () => makeR128({ makeBots, withDb, sleep, expect, expectTrue, checkSummary, answersForText, postJson, log, startGame, restartServer }).r128(),
   trim: () => r123Scenarios().trim(),
 };
 function r123Scenarios() {

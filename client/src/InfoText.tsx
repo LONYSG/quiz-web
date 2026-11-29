@@ -30,6 +30,7 @@ import {
   SOLO_ITEMS,
   SOLO_ITEM_MAX,
   SOLO_POINTS_PER_CORRECT,
+  VIDEO_POINTS,
   SOLO_TIME,
   SONG_MODE,
   creditLinesFor,
@@ -216,6 +217,8 @@ export default function InfoText({ view: viewP, onView, tab: tabP, onTab }: Prop
             {site.gongbang && <li>잠긴 방은 숫자 4자리로 들어가요.</li>}
             <li>방 난이도는 초급, 중급, 고급이에요.</li>
             <li>문제 옆 점 다섯 개가 문제 난이도예요.</li>
+            {/* ★★★ R128 — 유튜브 기출 */}
+            <li>유튜브 기출 표시가 있는 문제는 점수와 포인트가 2배예요.</li>
             <li>미니게임은 방 설정에서 포함해요.</li>
             <li className="pc-only">
               <Icon icon={SkipForward} /> 넘기기 단축키는 <kbd>Alt+S</kbd>예요.
@@ -241,6 +244,8 @@ export default function InfoText({ view: viewP, onView, tab: tabP, onTab }: Prop
           <li>목숨 {SOLO.LIVES}개, 맞힐수록 어려워져요.</li>
           <li>한 문제는 {soloSec}초예요.</li>
           <li>화면을 벗어나면 그 문제는 실패예요.</li>
+          {/* ★★★ R128 D-4 — 해설 때 일시정지 */}
+          <li>해설에서는 일시정지할 수 있어요. 화면 밖으로 나가도 자동으로 멈추니 언제든지 이어 할 수 있어요.</li>
           <li className="pc-only">
             해설에서 <kbd>Enter</kbd>면 바로 다음 문제예요.
           </li>
@@ -261,6 +266,8 @@ export default function InfoText({ view: viewP, onView, tab: tabP, onTab }: Prop
           <ul className="info-list" data-info-points-earn>
             <li>같이 하기에서 맞히면 1P예요.</li>
             {site.solo && <li>혼자 하기에서 맞히면 {SOLO_POINTS_PER_CORRECT}P예요.</li>}
+            {/* ★★★ R128 — 유튜브 기출 2배 */}
+            <li>유튜브 기출 문제는 {VIDEO_POINTS}P예요(2배).</li>
             {site.solo && site.belt && <li>띠가 오르면 보너스 P예요.</li>}
             <li>미니게임 1~3위는 보너스 P예요.</li>
             <li>팀전에서 이기면 보너스 P예요.</li>

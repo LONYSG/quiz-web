@@ -271,7 +271,8 @@ export function attachSolo(socket: Socket, accountId: string): boolean {
   socket.emit('solo.state', {
     lives: run.lives,
     correct: run.correct,
-    question: c && !c.resolved ? questionView(run, c) : null,
+    // ★★★ R128 — 해설 중 · 멈춘 판이면 끝난 문제 카드도(새 탭 · 서버를 다시 켠 뒤에도 그 카드 위에 정답 · 해설 · 영상 줄) · 이어 하기 카운트다운 중이면 없음
+    question: c && run.firstAt === null ? questionView(run, c) : null,
     last: c && c.resolved && run.firstAt === null ? run.last : null,
     // ★★★ R128 — 이어 하기 카운트다운 중이면(c 는 해설이 끝난 문제) 그 끝 시각도
     firstAt: run.firstAt,
@@ -566,7 +567,7 @@ interface PauseState {
   wrongs: SoloWrongView[];
   usedIds: string[];
   last: SoloResultView | null;
-  cur: { id: string; grade: number; answer: string; explanation: string | null };
+  cur: { id: string; grade: number; answer: string; explanation: string | null; text?: string; category?: string; video?: VideoRef | null };
 }
 
 function pauseStateOf(run: SoloRun): PauseState {
@@ -583,7 +584,7 @@ function pauseStateOf(run: SoloRun): PauseState {
     wrongs: run.wrongs,
     usedIds: [...run.usedIds],
     last: run.last,
-    cur: { id: c.q.id, grade: c.grade, answer: c.q.displayAnswer, explanation: c.q.explanation },
+    cur: { id: c.q.id, grade: c.grade, answer: c.q.displayAnswer, explanation: c.q.explanation, text: c.q.text, category: c.q.categoryName, video: c.video },
   };
 }
 
@@ -597,7 +598,7 @@ export function pauseRun(run: SoloRun, why: PauseWhy, now = Date.now()): 'ok' | 
   // 점 카운트를 지운다 — 이어 하면 남은 시간이 아니라 3 · 2 · 1 뒤 다음 문제
   run.countAt = null;
   if (run.last) run.last = { ...run.last, countAt: null, pausedAt: now };
-  fire('멈춘 판 저장', savePausedRun(run.runId, pauseStateOf(run) as unknown as Record<string, unknown>));
+  fire('멈춘 판 저장', savePausedRun(run.runId, pauseStateOf(run) as unknown as Record<string, unknown>, now));
   emit(run, 'solo.paused', { n: run.cur!.n, pausedAt: now, why });
   return 'ok';
 }
@@ -662,8 +663,8 @@ async function restorePausedRun(accountId: string): Promise<SoloRun | null> {
     }
     const pq: PoolQuestion = byId.get(st.cur.id) ?? {
       id: st.cur.id,
-      text: '',
-      categoryName: '',
+      text: st.cur.text ?? '',
+      categoryName: st.cur.category ?? '',
       displayAnswer: st.cur.answer,
       hintAnswer: null,
       generalHint: null,
@@ -692,7 +693,7 @@ async function restorePausedRun(accountId: string): Promise<SoloRun | null> {
       hint: null,
       initial: null,
       sure: makeSoloSure([], { answer: st.cur.answer, explanation: st.cur.explanation }, (k) => randomBytes(k)),
-      video: null,
+      video: st.cur.video ?? null,
     };
     const flags: SoloRun['flags'] = Object.assign({ fast: 0, away: 0, awayBetween: 0, repeats: 0, gradeFallback: 0, reconnects: 0, pauses: 0, pausedMs: 0, restored: 0 }, st.flags ?? {});
     flags.restored += 1;

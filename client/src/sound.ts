@@ -322,6 +322,8 @@ export type SfxId =
   | 'nextCount'
   | 'correct'
   | 'mine'
+  // ★★★ R128 — 유튜브 기출 맞힘: 내 맞힘 소리(mine)에 한 음 더(새 소리를 받지 않는다 — 있는 종 소리 조합)
+  | 'yt'
   | 'timeout'
   | 'skip'
   | 'result'
@@ -399,6 +401,10 @@ export function sfx(id: SfxId): void {
     case 'mine': // 내가 맞혔을 때 덧붙는 반짝
       playCorrect(d, t);
       [96, 100, 103, 108].forEach((m, i) => playNote(d, mtof(m), t + CORRECT_TAIL + i * 0.05, 0.1, { ...BELL, gain: 0.1 }));
+      break;
+    case 'yt': // ★★★ R128 — 유튜브 기출 맞힘 = mine + 한 음(한 옥타브 위 끝음)
+      playCorrect(d, t);
+      [96, 100, 103, 108, 112].forEach((m, i) => playNote(d, mtof(m), t + CORRECT_TAIL + i * 0.05, i === 4 ? 0.22 : 0.1, { ...BELL, gain: 0.1 }));
       break;
     case 'timeout': // 아쉬움 — 거슬리지 않게 부드럽게 내려간다
       playNote(d, mtof(67), t, 0.22, SOFT);

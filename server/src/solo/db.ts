@@ -253,8 +253,9 @@ export async function closeOpenSoloRuns(): Promise<number> {
 // ★★★ R128 D — 해설 때 멈춘 판(찬종 "언제든지 이어할 수 있다") — 멈춘 판만 DB 에 둔다(서버를 다시 켜도 이어 하게)
 //   pause_state = 엔진이 판을 되살릴 때 쓰는 것(목숨 · 맞힌 수 · 문제 차례 · 남은 아이템 · 본 문제 · 해설 중인 문제의 결과 화면)
 // =============================================================================
-export async function savePausedRun(runId: string, state: Record<string, unknown>): Promise<void> {
-  await query(`UPDATE solo_runs SET paused_at = now(), pause_state = $2::jsonb WHERE id = $1 AND ended_at IS NULL`, [runId, JSON.stringify(state)]);
+/** ★ 멈춘 때 = 서버(노드) 시계(at · ms) — DB 시계(now())는 쓰지 않는다(도커 · WSL 시계가 몇 초 어긋난 것을 봇 r128 에서 봄 → 멈춘 시간이 틀어졌다) */
+export async function savePausedRun(runId: string, state: Record<string, unknown>, at: number): Promise<void> {
+  await query(`UPDATE solo_runs SET paused_at = to_timestamp($3 / 1000.0), pause_state = $2::jsonb WHERE id = $1 AND ended_at IS NULL`, [runId, JSON.stringify(state), at]);
 }
 export async function clearPausedRun(runId: string): Promise<void> {
   await query(`UPDATE solo_runs SET paused_at = NULL, pause_state = NULL WHERE id = $1`, [runId]);

@@ -60,7 +60,8 @@ export function useGameSounds(snapshot: RoomSnapshot, serverNow: () => number): 
     }
     if (now.resolvedEpoch !== null && now.resolvedEpoch !== p.resolvedEpoch && res) {
       if (res.reason === 'correct') {
-        sfx(res.winnerAccountId === snapshot.me.accountId ? 'mine' : 'correct');
+        // ★★★ R128 — 내가 기출 문제를 맞혔으면 한 음 더(yt)
+        sfx(res.winnerAccountId === snapshot.me.accountId ? (res.video ? 'yt' : 'mine') : 'correct');
       } else if (res.reason === 'timeout') sfx('timeout');
       else if (res.reason === 'skip_vote' || res.reason === 'host_skip') sfx('skip');
     }

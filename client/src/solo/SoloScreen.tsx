@@ -18,7 +18,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Socket } from 'socket.io-client';
 import { createPortal } from 'react-dom';
-import { ArrowRight, ChevronLeft, Eye, Heart, Home, Lightbulb, Minus, Plus, RotateCcw, Send, SkipForward, TrendingUp, Type } from 'lucide-react';
+import { ArrowRight, ChevronLeft, Eye, Heart, Home, Lightbulb, Minus, Pause, Play, Plus, RotateCcw, Send, SkipForward, TrendingUp, Type } from 'lucide-react';
 import {
   BELT_COLORS,
   BELT_NAMES,
@@ -28,6 +28,7 @@ import {
   SOLO_ITEMS,
   SOLO_POINTS_PER_CORRECT,
   SOLO_ITEM_MAX,
+  SOLO_PAUSE_KEY,
   NO_SOLO_ITEMS,
   beltColorOf,
   beltLabel,
@@ -55,6 +56,7 @@ import { isMobileUi } from '../uiMode.js';
 import { BeltOf } from '../gongbang/Belt.js';
 import { fetchSoloMe, useSolo } from './useSolo.js';
 import GradeDots from '../GradeDots.js';
+import { VideoBadge, VideoBurst, VideoLine } from '../VideoBits.js';
 
 interface Props {
   socket: Socket;
@@ -171,7 +173,7 @@ function BeltTable({ me, onClose }: { me: SoloMeView; onClose: () => void }) {
 }
 
 export default function SoloScreen({ socket, serverNow, resume, onClose, initialMe = null, onMe }: Props) {
-  const { s, start, answer, away, quit, item, next, reset } = useSolo(socket, resume, serverNow);
+  const { s, start, answer, away, quit, item, next, reset, pause, resumePaused } = useSolo(socket, resume, serverNow);
   const belt = siteInfo().belt;
   const [me, setMe] = useState<SoloMeView | null>(initialMe);
   const [draft, setDraft] = useState('');
@@ -229,7 +231,8 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
   const lastKey = s.last ? `${s.last.n}:${s.last.end}` : '';
   useEffect(() => {
     if (!s.last) return;
-    sfx(s.last.ok ? 'correct' : s.last.end === 'skip' ? 'skip' : 'timeout');
+    // ★★★ R128 — 기출 맞힘은 한 음 더(yt)
+    sfx(s.last.ok ? (s.q?.video ? 'yt' : 'correct') : s.last.end === 'skip' ? 'skip' : 'timeout');
     setEndSeen(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lastKey]);
@@ -292,6 +295,39 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
     };
   }, [active, s.q, away]);
 
+  // ★★★ R128 D — 해설 단계(정답 + 해설 · 점 카운트 · 다음 문제 전)에서만 멈출 수 있다 · 멈춘 판 = last.pausedAt
+  const pausedAt = s.last?.pausedAt ?? null;
+  const canPause = s.phase === 'play' && s.last !== null && s.last.nextAt !== null && pausedAt === null;
+  const lastN = s.last?.n ?? 0;
+  const [pauseSent, setPauseSent] = useState(0);
+  useEffect(() => {
+    if (!pauseSent) return undefined;
+    const id = window.setTimeout(() => setPauseSent(0), 1500);
+    return () => window.clearTimeout(id);
+  }, [pauseSent]);
+  const doPause = (why: 'button' | 'away' | 'link') => {
+    if (!canPause || !lastN || pauseSent === lastN) return;
+    setPauseSent(lastN);
+    pause(lastN, why);
+  };
+  const pauseRef = useRef(doPause);
+  pauseRef.current = doPause;
+  // 화면 밖으로 나가면(탭 가림 · 초점 잃음 · 유튜브 새 탭 · 다른 앱) 저절로 멈춘다 — 문제 중에는 지금 그대로(그 문제는 실패)
+  useEffect(() => {
+    if (!canPause) return undefined;
+    const onVis = () => {
+      if (document.visibilityState === 'hidden') pauseRef.current('away');
+    };
+    const onBlur = () => pauseRef.current('away');
+    document.addEventListener('visibilitychange', onVis);
+    window.addEventListener('blur', onBlur);
+    return () => {
+      document.removeEventListener('visibilitychange', onVis);
+      window.removeEventListener('blur', onBlur);
+    };
+  }, [canPause, lastN]);
+  useShortcuts([{ combo: SOLO_PAUSE_KEY, fkey: null, label: '일시정지', when: canPause, run: () => doPause('button'), hideInList: true }]);
+
   // 해설 중인가(카운트 전) — 모바일 탭이면 바로 카운트로(R123 그대로)
   const explaining = s.last !== null && (countAt === null ? finalExplain : now < countAt);
   const skipExplain = () => {
@@ -316,7 +352,9 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
     }
     if (s.last.nextAt === null || skipSent === s.last.n) return;
     setSkipSent(s.last.n);
-    next(s.last.n, true);
+    // ★★★ R128 D-3 — 멈춘 판이면 이어 하기(3 · 2 · 1 뒤 새 문제 — 서버가 정한다)
+    if (s.last.pausedAt) resumePaused();
+    else next(s.last.n, true);
   };
 
   // ★ R123 — 해설 중 Enter 는 입력칸에 초점이 없어도 먹는다(문서 전체 · 입력칸의 Enter 는 입력칸이 처리)
@@ -480,6 +518,8 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
     const e = s.end;
     // ★★ R127 — 얻은 포인트 = 맞힌 문제(1P씩) + 띠
     const soloPts = e.earned?.solo ?? 0;
+    // ★★★ R128 — 맞힌 문제 nP 안의 유튜브 기출 덤
+    const ytPts = e.earned?.video ?? 0;
     const beltPts = e.earned?.belt ?? e.belt?.change?.points ?? 0;
     const gotPts = soloPts + beltPts;
     const used = e.items?.used;
@@ -501,7 +541,16 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
                 <span className="solo-earned" data-solo-earned={gotPts} data-solo-earned-solo={soloPts} data-solo-earned-belt={beltPts}>
                   <span className="solo-pts mono">+{gotPts}P</span>
                   <span className="dim">
-                    {soloPts > 0 && <>맞힌 문제 {soloPts}P</>}
+                    {soloPts > 0 && (
+                      <>
+                        맞힌 문제 {soloPts}P
+                        {ytPts > 0 && (
+                          <span className="solo-pts-yt" data-solo-earned-yt={ytPts}>
+                            (유튜브 기출 +{ytPts})
+                          </span>
+                        )}
+                      </>
+                    )}
                     {soloPts > 0 && beltPts > 0 && ' + '}
                     {beltPts > 0 && <>띠 {beltPts}P</>}
                   </span>
@@ -520,6 +569,7 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
                 <p className="solo-wq-text">{w.text}</p>
                 <p className="solo-wq-ans">
                   <small className="dim">정답</small> <b>{w.answer}</b>
+                  <VideoLine video={w.video} compact />
                 </p>
                 {w.explanation && <p className="solo-wq-expl dim">{w.explanation}</p>}
               </div>
@@ -591,15 +641,21 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
               <span className="q-progress mono">{q.n}번째</span>
               <span className="badge cat">{q.category}</span>
               <GradeDots grade={q.grade} />
+              {/* ★★★ R128 — 유튜브 기출 딱지(맨 끝 · ×2 = 맞히면 2P) */}
+              {q.video && <VideoBadge />}
               {active && <span className={`q-timer mono${urgent ? ' urgent' : ''}`}>{sec}초</span>}
             </div>
             {last ? (
-              <div className={`solo-reveal-big${last.ok ? ' ok' : last.end === 'skip' ? ' skip' : ' bad'}`} data-solo-reveal={last.ok ? 'ok' : last.end}>
+              <div className={`solo-reveal-big${last.ok ? ' ok' : last.end === 'skip' ? ' skip' : ' bad'}${last.ok && q.video ? ' yt' : ''}`} data-solo-reveal={last.ok ? 'ok' : last.end}>
+                {/* ★★★ R128 C-2 — 기출 맞힘 = 빨간 연출 + "+2P"(화면이 먼저 안다 — 문제와 같이 온 딱지 · 서버를 기다리지 않는다) */}
+                {last.ok && q.video && <VideoBurst key={last.n} label={`+${last.points ?? 2}P`} />}
                 <b className="solo-verdict">{verdict}</b>
                 <p className="solo-answer">
                   <small className="dim">정답</small> <b>{last.answer}</b>
                 </p>
                 {last.explanation && <p className="solo-expl" data-solo-expl>{last.explanation}</p>}
+                {/* ★★★ R128 B-2 — 영상 줄(누르면 새 탭 · 그 문제 시각 · 판은 일시정지 — 링크를 눌렀다고 목숨이 깎이거나 끝나지 않는다) */}
+                <VideoLine video={last.video} onOpen={() => doPause('link')} />
               </div>
             ) : (
               <>
@@ -624,7 +680,7 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
               </>
             )}
             {/* ★ R123 — "다음 문제" 점 셋(영상 QuestionFrame 의 예고 알약 꼴 · 1초에 하나 · 똑) · 자리는 해설 동안에도 비워 둔다 */}
-            {last && last.nextAt !== null && (
+            {last && last.nextAt !== null && !pausedAt && (
               <span className={`solo-next${countAt !== null && now >= countAt ? ' on' : ''}`} data-solo-next={dots}>
                 곧 넘어가요
                 <span className="solo-next-dots">
@@ -635,7 +691,32 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
               </span>
             )}
             {/* ★★ R126 — 누르는 버튼(있는 보조 버튼 꼴 · 해설보다 튀지 않게) · 버튼 탭은 카드의 "아무 데나 탭"으로 번지지 않는다 */}
-            {showNextBtn && last && (
+            {/* ★★★ R128 D — 멈춘 판: "일시정지됨 · [이어 하기]"(정답 · 해설 · 영상 줄은 위에 그대로) · [그만두고 새로] */}
+            {pausedAt && last && last.nextAt !== null && (
+              <div
+                className="solo-paused-box"
+                data-solo-paused={last.n}
+                onPointerDown={(e) => e.stopPropagation()}
+              >
+                <Icon icon={Pause} />
+                <b>일시정지됨</b>
+                <span className="solo-paused-sp" />
+                <button type="button" className="ghost tiny" data-solo-paused-quit onClick={() => setQuitOpen(true)}>
+                  그만두고 새로
+                </button>
+                <button type="button" className="primary" data-solo-resume disabled={skipSent === last.n} onClick={skipNow}>
+                  <Icon icon={Play} /> 이어 하기 {!mobile && <kbd className="dim">Enter</kbd>}
+                </button>
+              </div>
+            )}
+            {showNextBtn && last && !pausedAt && last.nextAt !== null && (
+              <div className="solo-explain-actions" onPointerDown={(e) => e.stopPropagation()}>
+                <button type="button" className="ghost tiny solo-pause-btn" data-solo-pause disabled={!canPause || pauseSent === last.n} onClick={() => doPause('button')}>
+                  <Icon icon={Pause} /> 일시정지 {!mobile && <kbd className="dim">{SOLO_PAUSE_KEY}</kbd>}
+                </button>
+              </div>
+            )}
+            {showNextBtn && last && !pausedAt && (
               <button
                 type="button"
                 className="ghost solo-next-btn"
@@ -650,6 +731,12 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
                 {last.nextAt === null ? '결과 보기' : '다음 문제'} <Icon icon={ArrowRight} />
                 {!mobile && <kbd className="dim">Enter</kbd>}
               </button>
+            )}
+            {/* ★★★ R128 D-4 (찬종 "해설 나올때 조그맣게 안내로 써놔") — 옅고 작은 한 줄 */}
+            {last && last.nextAt !== null && (
+              <p className="solo-pause-note" data-solo-pause-note>
+                해설에서는 일시정지할 수 있어요{!mobile ? `(${SOLO_PAUSE_KEY})` : ''}. 화면 밖으로 나가도 자동으로 멈추니 언제든지 이어 할 수 있어요.
+              </p>
             )}
           </>
         ) : countEndsAt !== null ? (
@@ -709,8 +796,8 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
       {quitOpen && (
         <ConfirmModal
           kind="solo-quit"
-          title="그만할까요?"
-          note="지금까지 맞힌 개수로 끝나요."
+          title={pausedAt ? '그만두고 새로 할까요?' : '그만할까요?'}
+          note={pausedAt ? '멈춘 판은 지금까지 맞힌 개수로 끝나요. 안 쓴 아이템은 돌려받아요.' : '지금까지 맞힌 개수로 끝나요.'}
           actions={[{ label: '그만하기', tone: 'warn', onClick: () => { setQuitOpen(false); quit(); } }]}
           onCancel={() => setQuitOpen(false)}
         />

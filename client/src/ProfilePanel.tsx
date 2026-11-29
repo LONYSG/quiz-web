@@ -124,11 +124,13 @@ export default function ProfilePanel({ accountId, nickname, colorIndex, avatarV,
             <p className="profile-points" aria-live="polite">
               <span className="dim">포인트</span>{' '}
               <strong className="mono">{points ? points.balance.toLocaleString('ko-KR') : '—'}</strong>
-              {points && (points.spent > 0 || (points.rewards ?? 0) > 0 || (points.grants ?? 0) > 0 || (points.solo ?? 0) > 0) && (
+              {points && (points.spent > 0 || (points.rewards ?? 0) > 0 || (points.grants ?? 0) > 0 || (points.solo ?? 0) > 0 || (points.video ?? 0) > 0) && (
                 <span className="dim profile-points-sub">
                   {' '}
                   (맞힌 문제 {(points.correct ?? points.earned).toLocaleString('ko-KR')}
                   {/* ★★ R127 — 혼자 하기 맞힘 */}
+                  {/* ★★★ R128 — 유튜브 기출 덤 */}
+                  {(points.video ?? 0) > 0 && <> + 유튜브 기출 {(points.video ?? 0).toLocaleString('ko-KR')}</>}
                   {(points.solo ?? 0) > 0 && <> + 혼자 하기 {(points.solo ?? 0).toLocaleString('ko-KR')}</>}
                   {(points.rewards ?? 0) > 0 && <> + 미니게임 {(points.rewards ?? 0).toLocaleString('ko-KR')}</>}
                   {/* ★ R059 — 제보 채택 · 지급 */}

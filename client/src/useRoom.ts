@@ -257,6 +257,8 @@ export interface QuestionView {
   questionId?: string;
   /** ★★★ R096 — 노래 맞히기 곡(미리듣기 · 표지 · 곡 길이) · 퀴즈 문항은 null/없음 */
   song?: import('./SongStage.js').SongPlayView | null;
+  /** ★★★ R128 — 유튜브 기출 딱지(문제 중에는 딱지만 · 제목 · 링크는 resolution.video) */
+  video?: import('@quiz/shared').VideoBadge | null;
 }
 
 /** 정답 공개 구간 */
@@ -277,6 +279,9 @@ export interface ResolutionView {
   late: LateAnswerView[];
   /** ★★★ R096 — 노래 공개(제목 · 가수 · 칩 · 표지 · 맞힌 시간) */
   song?: (import('./SongStage.js').SongRevealView & { winnerMs: number | null }) | null;
+  /** ★★★ R128 — 유튜브 기출 영상(정답 공개 뒤) · 정답자가 받은 판 점수(1 · 기출 2 · 옛 서버면 없음 = 1) */
+  video?: import('@quiz/shared').VideoReveal | null;
+  gain?: number;
 }
 
 export interface LateAnswerView {
@@ -638,6 +643,8 @@ export function useRoom(socket: Socket | null): RoomHook {
                 generalHint: null,
                 // ★★ R040 — 있음/없음 여부는 처음부터 온다
                 hasGeneralHint: p.hasGeneralHint,
+                // ★★★ R128 — 유튜브 기출 딱지
+                video: p.video ?? null,
                 questionId: p.questionId,
                 song: p.song ?? null,
               },
@@ -718,6 +725,9 @@ export function useRoom(socket: Socket | null): RoomHook {
             text: prev.question?.text ?? '',
             late: [],
             song: p.song ?? null,
+            // ★★★ R128 — 유튜브 기출 영상 줄 · 정답자 점수(+1 · +2)
+            video: p.video ?? null,
+            gain: p.gain,
           },
           // ★ 정답이 공개되면 스킵 투표는 끝난다
           skip: null,

@@ -37,6 +37,7 @@ import { Lock, PartyPopper, SkipForward, Square, Undo2 } from 'lucide-react';
 import { SongPlay, SongReveal, useSongMusicQuiet } from './SongStage.js';
 import { euroParticle } from './josa.js';
 import GradeDots from './GradeDots.js';
+import { VideoBadge, VideoBurst, VideoLine } from './VideoBits.js';
 
 interface Props {
   socket: Socket;
@@ -249,6 +250,8 @@ export default function Question({
         {/* ★★★ R125 C1 — 방 난이도(초급 · 중급 · 고급) 글 대신 이 문제의 등급 점 다섯(영상과 같은 꼴) · 방 난이도는 방 설정 · 방 머리에만 */}
         {!song && <GradeDots grade={question.grade} />}
         {!song && formatTopics(topics) !== '전체' && <span className="badge diff">분야 {formatTopics(topics)}</span>}
+        {/* ★★★ R128 — 유튜브 기출 딱지(맨 끝 딱지 — 있다 없다 해도 앞 딱지 자리가 안 움직인다 · ×2 = 이 문제는 2점 · 2P) */}
+        {!song && question.video && <VideoBadge />}
         {question.selfExperienced && (
           /* ★ 본인에게만 보이는 배지 (01-GAME-RULES 12장) — 진행에 필요한 알림이다 */
           <span className="badge exp q-exp-head">{song ? '이미 들어 본 노래 — 이번 곡은 점수 없음' : '이미 풀어본 퀴즈 — 이번 문제는 점수 없음'}</span>
@@ -333,7 +336,7 @@ export default function Question({
 
       {/* ── ★★ 정답 공개 (8초) — 정답자 가장 크게 · 정답 · 해설 크게 · ★ R038 세레머니 · 뒷북 · 3초 뒤 "N초 후" */}
       {resolution && (
-        <div key={resolution.epoch} className={winner ? 'reveal has-winner' : 'reveal'}>
+        <div key={resolution.epoch} className={`${winner ? 'reveal has-winner' : 'reveal'}${winner && resolution.video ? ' yt-win' : ''}`} data-yt-reveal={resolution.video ? resolution.video.no : undefined}>
           {resSong ? (
             /* ★★★ R096 — 노래 공개: 제목 크게 · 가수 한 단계 작게 · 칩 · "○○ 님이 n초 만에 맞혔어요 +1"(표지는 위 판 칸에서 전부 밝아진 것) · 정답자면 꽃가루 */
             <div className="reveal-main song-reveal-main">
@@ -344,7 +347,8 @@ export default function Question({
           <div className="reveal-main">
             {winner ? (
               <>
-                <Confetti />
+                {/* ★★★ R128 C-2 — 기출 맞힘 = 빨간 꽃가루 · 가장자리 빛 · +2P(보통 맞힘은 옛 꽃가루 그대로) */}
+                {resolution.video ? <VideoBurst label="+2P" /> : <Confetti />}
                 <div className="winner">
                   <Avatar nickname={winner.nickname} colorIndex={winner.colorIndex} large accountId={winner.accountId} avatarV={winner.avatarV} />
                   <div className="winner-text">
@@ -354,7 +358,7 @@ export default function Question({
                         ★ R041 (건우) — "+1" 은 **닉네임 바로 옆** ("정답 옆은 동떨어진 느낌") */}
                     <div className="winner-name-row">
                       <FitText as="p" text={winner.nickname} className="winner-name" style={{ color: `var(--p${winner.colorIndex})` }} minPx={18} />
-                      <span className="winner-plus">+1</span>
+                      <span className="winner-plus" data-winner-plus={resolution.gain ?? 1}>+{resolution.gain ?? 1}</span>
                     </div>
                   </div>
                 </div>
@@ -379,6 +383,8 @@ export default function Question({
             )}
             {/* ★★ R042 G — 해설은 자기 자리(최대 4줄) 안에서만: 줄바꿈 → 글자 맞춤(75%) → "…" */}
             {resolution.explanation && <ExplainText text={resolution.explanation} />}
+            {/* ★★★ R128 B-2 — 해설 끝 한 줄: 유튜브 아이콘 + 영상 제목 → 새 탭 · 그 문제 시각으로(해설이 없는 문제도) */}
+            <VideoLine video={resolution.video} />
           </div>
           )}
 
