@@ -9,7 +9,7 @@
 import { useState, type ReactNode } from 'react';
 import { Check, Copy, Link } from 'lucide-react';
 import Icon from './Icon.js';
-import Sheet from './Sheet.js';
+import PopupClose from './PopupClose.js';
 import { useDismiss } from './useDismiss.js';
 
 interface Props {
@@ -49,7 +49,11 @@ export default function InvitePopup({ code, url, onClose, locked = false, childr
     });
   };
   return (
-    <Sheet id="invite" className="invite-pop" title="초대" onClose={onClose}>
+    <div className="invite-pop" role="dialog" aria-label="초대">
+      <div className="pop-head">
+        <p className="pop-title">초대</p>
+        <PopupClose onClose={onClose} />
+      </div>
       <p className="invite-label">방 코드</p>
       <p className="invite-code mono" aria-label={`방 코드 ${code}`}>
         {code.slice(0, 3)} {code.slice(3)}
@@ -64,6 +68,6 @@ export default function InvitePopup({ code, url, onClose, locked = false, childr
       </div>
       {locked && <p className="dim invite-lock-note" data-invite-lock-note>잠긴 방이어도 이 링크로는 바로 들어와요</p>}
       {children}
-    </Sheet>
+    </div>
   );
 }

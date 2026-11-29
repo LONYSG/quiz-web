@@ -11,7 +11,7 @@ import BlockList from './gongbang/BlockList.js';
 import { useEffect, useState } from 'react';
 import { usePopup } from './popup.js';
 import ConfirmModal from './ConfirmModal.js';
-import Sheet from './Sheet.js';
+import PopupClose from './PopupClose.js';
 import {
   BGMS,
   getSoundPrefs,
@@ -148,14 +148,10 @@ export default function Prefs({ variant = 'footer', onLogout, tabs = false }: Pr
       </button>
 
       {open && (
-        <Sheet
-          id="prefs"
-          className={`prefs-pop${tabbed ? ` gear-tabs tab-${tab}` : ''}`}
-          label={tabbed ? '설정, 안내, 제보' : '설정'}
-          data={{ 'gear-pop': tabbed ? tab : undefined }}
-          onClose={() => setOpen(false)}
-          title={
-            tabbed ? (
+        <div className={`prefs-pop${tabbed ? ` gear-tabs tab-${tab}` : ''}`} role="dialog" aria-label={tabbed ? '설정, 안내, 제보' : '테마와 소리'} data-gear-pop={tabbed ? tab : undefined}>
+          {/* ★ R043 A-8 — 모든 팝업에 같은 ✕ */}
+          <div className="pop-head">
+            {tabbed ? (
               <div className="gear-tab-row" role="tablist" aria-label="⚙ 탭">
                 {GEAR_TABS.map((t) => (
                   <button
@@ -172,10 +168,10 @@ export default function Prefs({ variant = 'footer', onLogout, tabs = false }: Pr
                 ))}
               </div>
             ) : (
-              '설정'
-            )
-          }
-        >
+              <p className="pop-title">설정</p>
+            )}
+            <PopupClose onClose={() => setOpen(false)} />
+          </div>
           {tab === 'info' && <InfoText />}
           {tab === 'report' && <ReportPick />}
           {tab === 'settings' && (
@@ -275,11 +271,10 @@ export default function Prefs({ variant = 'footer', onLogout, tabs = false }: Pr
           )}
           </>
           )}
-        </Sheet>
+        </div>
       )}
       {logoutOpen && onLogout && (
         <ConfirmModal
-          sheet="logout"
           kind="logout"
           title="로그아웃할까요?"
           actions={[

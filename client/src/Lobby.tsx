@@ -25,6 +25,7 @@ import { openPopup, usePopup, useCurrentPopup } from './popup.js';
 import MobileMenu from './MobileMenu.js';
 import TourHost from './Tour.js';
 import InvitePopup from './InvitePopup.js';
+import InfoText from './InfoText.js';
 import Icon from './Icon.js';
 import { ArrowDown, Check, Keyboard, Link, LogOut, Menu, Send, SkipForward, Smile, Users } from 'lucide-react';
 import ChatText from './ChatText.js';
@@ -33,6 +34,7 @@ import GameSettings from './GameSettings.js';
 import Question from './Question.js';
 import GameResult from './GameResult.js';
 import ErrorBoundary from './ErrorBoundary.js';
+import InfoTip from './InfoTip.js';
 import Paused from './Paused.js';
 import Prefs, { setRoomOwnsKeys } from './Prefs.js';
 import Seat from './Seat.js';
@@ -1003,7 +1005,11 @@ export default function Lobby({
           {state === 'LOBBY' && lastFeedbackGame && <LastGameFeedback gameId={lastFeedbackGame} />}
           <ReportButton />
           <Prefs variant="gear" onLogout={onLogout} tabs />
-          {/* ★★ ⓘ 안내 — ★ R127 창은 App 의 InfoHost 하나(☰ · ⚙ 탭 · 링크가 popup id 로 연다 · 머리 줄의 InfoTip 은 걷었다) */}
+          {/* ★★ ⓘ — R041 (건우: "안내가 너무 많다. 필요한 설명만") — 처음 하는 사람이 꼭 알아야 할 것만. 뺀 것은 R041 보고서 4장 표 */}
+          {/* ★★ R043 B — 안내문은 InfoText 한 곳 (웹 · 모바일 따로) */}
+          <InfoTip>
+            <InfoText />
+          </InfoTip>
           <button type="button" className="ghost tiny" onClick={leaveWithConfirm} aria-label="나가기">
             <Icon icon={LogOut} />
             <span className="lbl">나가기</span>
@@ -1099,7 +1105,6 @@ export default function Lobby({
       {/* ★★ Q-82 — 게임 중 나가기 확인 (★ R041 팝업 — 화면에 요소를 끼워 넣지 않는다). Enter 확정 · Esc 닫기 */}
       {confirmLeave && (
         <ConfirmModal
-          sheet="leave"
           kind="leave"
           title="방을 나갈까요?"
           note={roomGoneOnLeave ? '마지막 사람이라 나가면 방이 사라져요.' : `방 코드 ${snapshot.room.code} 로 다시 들어올 수 있어요.`}

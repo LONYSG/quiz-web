@@ -26,7 +26,6 @@ import {
   BELT_STARTS,
   SOLO,
   SOLO_ITEMS,
-  SOLO_POINTS_PER_CORRECT,
   SOLO_ITEM_MAX,
   NO_SOLO_ITEMS,
   beltColorOf,
@@ -46,7 +45,6 @@ import PopupClose from '../PopupClose.js';
 import QuestionText from '../QuestionText.js';
 import type { PointBalance } from '../api.js';
 import { MINE, loadPoints, warmPoints } from '../mine.js';
-import { openInfo } from '../InfoHost.js';
 import { useWarm } from '../warm.js';
 import { sfx } from '../sound.js';
 import { siteInfo } from '../site.js';
@@ -446,13 +444,6 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
             </span>
           </p>
           <p className="dim solo-item-note">안 쓴 아이템은 판이 끝나면 돌려받아요</p>
-          {/* ★★ R127 A-3 (찬종 "아이템 판매 공간에 포인트 벌 수 있는 방법 안내") — 버는 법 두 가지 + 안내 창 포인트 탭 */}
-          <p className="dim solo-item-note solo-earn-note" data-solo-earn-note>
-            포인트는 문제를 맞히면 {SOLO_POINTS_PER_CORRECT}P씩 쌓여요(혼자 하기, 같이 하기 모두).{belt ? ' 띠가 오를 때도 받아요.' : ''}{' '}
-            <button type="button" className="link-btn" data-info-open data-solo-earn-more onClick={() => openInfo('points')}>
-              더 보기
-            </button>
-          </p>
         </section>
         {s.error && <Notice tone="bad" name="solo-start">{s.error}</Notice>}
         <button
@@ -475,10 +466,7 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
   // ── 끝
   if (showEnd && s.end) {
     const e = s.end;
-    // ★★ R127 — 얻은 포인트 = 맞힌 문제(1P씩) + 띠
-    const soloPts = e.earned?.solo ?? 0;
-    const beltPts = e.earned?.belt ?? e.belt?.change?.points ?? 0;
-    const gotPts = soloPts + beltPts;
+    const beltPts = e.belt?.change?.points ?? 0;
     const used = e.items?.used;
     const usedText = used ? SOLO_ITEMS.filter((it) => used[it.kind] > 0).map((it) => `${it.label} ${used[it.kind]}`).join(', ') : '';
     return (
@@ -492,18 +480,9 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
             {e.newBest && e.correct > 0 && <b className="solo-newbest"> 새 기록!</b>}
           </small>
           {e.belt && <BeltLine step={e.belt.step} sub={nextText(e.belt.next)} onOpen={me ? () => setTableOpen(true) : undefined} />}
-          {(gotPts > 0 || usedText || (e.items && e.items.refunded > 0)) && (
+          {(beltPts > 0 || usedText || (e.items && e.items.refunded > 0)) && (
             <p className="solo-end-meta" data-solo-end-meta>
-              {gotPts > 0 && (
-                <span className="solo-earned" data-solo-earned={gotPts} data-solo-earned-solo={soloPts} data-solo-earned-belt={beltPts}>
-                  <span className="solo-pts mono">+{gotPts}P</span>
-                  <span className="dim">
-                    {soloPts > 0 && <>맞힌 문제 {soloPts}P</>}
-                    {soloPts > 0 && beltPts > 0 && ' + '}
-                    {beltPts > 0 && <>띠 {beltPts}P</>}
-                  </span>
-                </span>
-              )}
+              {beltPts > 0 && <span className="solo-pts mono">+{beltPts}P</span>}
               {usedText && <span className="dim">쓴 아이템 {usedText}</span>}
               {e.items && e.items.refunded > 0 && <span className="dim">돌려받음 {e.items.refunded}P</span>}
             </p>

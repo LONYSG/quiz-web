@@ -15,7 +15,7 @@ import Avatar from './Avatar.js';
 import BusyButton from './BusyButton.js';
 import ConfirmModal from './ConfirmModal.js';
 import Icon from './Icon.js';
-import Sheet from './Sheet.js';
+import PopupClose from './PopupClose.js';
 import ProfileEditor from './ProfileEditor.js';
 import StatsModal from './StatsModal.js';
 import { openPersonCard } from './PersonCard.js';
@@ -103,7 +103,11 @@ export default function ProfilePanel({ accountId, nickname, colorIndex, avatarV,
           <span className="lbl">프로필</span>
         </button>
         {open && (
-          <Sheet id="profile" className="rename-pop" title="프로필" label="내 프로필" onClose={close} closable={!mustRename}>
+          <div className="rename-pop" role="dialog" aria-label="내 프로필">
+            <div className="pop-head">
+              <p className="pop-title">프로필</p>
+              {!mustRename && <PopupClose onClose={close} />}
+            </div>
             {mustRename && (
               <p className="rename-must">
                 <Icon icon={Pencil} /> 닉네임을 바꿔야 게임에 참여할 수 있어요
@@ -124,12 +128,10 @@ export default function ProfilePanel({ accountId, nickname, colorIndex, avatarV,
             <p className="profile-points" aria-live="polite">
               <span className="dim">포인트</span>{' '}
               <strong className="mono">{points ? points.balance.toLocaleString('ko-KR') : '—'}</strong>
-              {points && (points.spent > 0 || (points.rewards ?? 0) > 0 || (points.grants ?? 0) > 0 || (points.solo ?? 0) > 0) && (
+              {points && (points.spent > 0 || (points.rewards ?? 0) > 0 || (points.grants ?? 0) > 0) && (
                 <span className="dim profile-points-sub">
                   {' '}
                   (맞힌 문제 {(points.correct ?? points.earned).toLocaleString('ko-KR')}
-                  {/* ★★ R127 — 혼자 하기 맞힘 */}
-                  {(points.solo ?? 0) > 0 && <> + 혼자 하기 {(points.solo ?? 0).toLocaleString('ko-KR')}</>}
                   {(points.rewards ?? 0) > 0 && <> + 미니게임 {(points.rewards ?? 0).toLocaleString('ko-KR')}</>}
                   {/* ★ R059 — 제보 채택 · 지급 */}
                   {(points.grants ?? 0) > 0 && <> + 보너스 {(points.grants ?? 0).toLocaleString('ko-KR')}</>}
@@ -212,7 +214,7 @@ export default function ProfilePanel({ accountId, nickname, colorIndex, avatarV,
             {/* ★ R041 — 칸 수 대신: 넘으면 빨갛게 + 떨림 + 안내 */}
             {!fits && <Notice tone="bad" className="rename-msg nick-over">{NICKNAME_TOO_LONG_MESSAGE}</Notice>}
             {msg && (msg.ok ? <p className="note rename-msg">{msg.text}</p> : <Notice tone="bad" alert className="rename-msg" name="rename">{msg.text}</Notice>)}
-          </Sheet>
+          </div>
         )}
       </span>
 

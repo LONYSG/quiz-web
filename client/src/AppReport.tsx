@@ -27,7 +27,6 @@ import PopupClose from './PopupClose.js';
 import { getEmojiInsert } from './emojiCatalog.js';
 import { getTheme } from './theme.js';
 import { closePopup, useCurrentPopup, usePopup } from './popup.js';
-import Sheet from './Sheet.js';
 import { useUiMode } from './uiMode.js';
 import { gearHasTabs, getGearTab, openGear } from './gearTab.js';
 import Notice from './Notice.js';
@@ -407,7 +406,7 @@ function QReportWindow({ target, onClose }: { target: QTarget; onClose: () => vo
 // ── ⓑ 전반적 🐞 ────────────────────────────────────────────────────────────────
 const BUG_KINDS = REPORT_KINDS.filter((k) => k.code !== 'question');
 
-function ReportWindow({ frozen, onClose, onBack = null }: { frozen: Frozen; onClose: () => void; onBack?: (() => void) | null }) {
+function ReportWindow({ frozen, onClose }: { frozen: Frozen; onClose: () => void }) {
   const mobile = useUiMode() === 'mobile';
   const draft = useRef(readDraft()).current;
   const [kind, setKind] = useState<string>(draft?.kind && BUG_KINDS.some((k) => k.code === draft.kind) ? draft.kind : 'bug');
@@ -446,7 +445,13 @@ function ReportWindow({ frozen, onClose, onBack = null }: { frozen: Frozen; onCl
       });
   };
   return (
-    <Sheet id="report" className="modal report-modal" label="제보" title={<p className="pop-title"><Icon icon={Bug} /> 제보</p>} onClose={onClose} inner={onBack}>
+    <div className="modal report-modal" role="dialog" aria-label="제보">
+      <div className="pop-head">
+        <p className="pop-title">
+          <Icon icon={Bug} /> 제보
+        </p>
+        <PopupClose onClose={onClose} />
+      </div>
       <div className="report-chips" role="radiogroup" aria-label="종류">
         {BUG_KINDS.map((k) => (
           <button key={k.code} type="button" role="radio" aria-checked={kind === k.code} className={kind === k.code ? 'fb-chip on' : 'fb-chip'} data-kind={k.code} onClick={() => setKind(k.code)}>
@@ -485,7 +490,7 @@ function ReportWindow({ frozen, onClose, onBack = null }: { frozen: Frozen; onCl
           보내기
         </button>
       </div>
-    </Sheet>
+    </div>
   );
 }
 
@@ -538,21 +543,22 @@ function ReportFlow({ onClose }: { onClose: () => void }) {
     nextStep = 'menu';
     return st;
   });
-  // ★ R127 — 처음 연 단계(메뉴에서 열면 'menu' · ⚙ 탭 · 링크로 바로 열면 그 단계) — [← 뒤로] 는 한 단계씩 그리로
-  const [first] = useState<Step>(step);
-  const inner = step !== first ? () => setStep(first) : null;
   const items = useSyncExternalStore(subscribeRecent, recentTargets);
-  if (step === 'general') return <ReportWindow frozen={frozen.current} onClose={onClose} onBack={inner} />;
-  const title = (
-    <p className="pop-title">
-      <Icon icon={Bug} /> 제보
-    </p>
+  if (step === 'general') return <ReportWindow frozen={frozen.current} onClose={onClose} />;
+  const head = (
+    <div className="pop-head">
+      <p className="pop-title">
+        <Icon icon={Bug} /> 제보
+      </p>
+      <PopupClose onClose={onClose} />
+    </div>
   );
   if (step === 'list') {
     const shown = items.slice(0, LIST_MAX);
     const fz = frozen.current;
     return (
-      <Sheet id="report" className="modal report-modal report-menu" title={title} label="문제와 미니게임 제보" onClose={onClose} inner={inner} data={{ 'report-list': '' }}>
+      <div className="modal report-modal report-menu" role="dialog" aria-label="문제와 미니게임 제보" data-report-list>
+        {head}
         <p className="report-menu-sub dim">어느 것을 제보할까요? (최근 것이 위)</p>
         {shown.length === 0 ? (
           <p className="report-recent-empty dim" data-recent-empty>
@@ -582,11 +588,17 @@ function ReportFlow({ onClose }: { onClose: () => void }) {
             ))}
           </div>
         )}
-      </Sheet>
+        <div className="report-actions">
+          <button type="button" className="ghost" data-report-back onClick={() => setStep('menu')}>
+            뒤로
+          </button>
+        </div>
+      </div>
     );
   }
   return (
-    <Sheet id="report" className="modal report-modal report-menu" title={title} label="제보" onClose={onClose} inner={inner} data={{ 'report-menu': '' }}>
+    <div className="modal report-modal report-menu" role="dialog" aria-label="제보" data-report-menu>
+      {head}
       <div className="report-menu-pick">
         <button type="button" className="report-menu-item" data-report-pick="recent" autoFocus onClick={() => setStep('list')}>
           <Icon icon={ListChecks} />
@@ -599,7 +611,7 @@ function ReportFlow({ onClose }: { onClose: () => void }) {
           <span className="rm-sub dim">버그, 어색함, 제안, 기타</span>
         </button>
       </div>
-    </Sheet>
+    </div>
   );
 }
 
