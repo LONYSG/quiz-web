@@ -124,7 +124,9 @@ describe('★ R123 — 해설 시간 · 정답 글자 · 아이템', () => {
   });
   it('아이템 개수 다듬기 · 값', () => {
     expect(soloItemCounts({ hint: 5, initial: -1, skip: 2.5, x: 3 })).toEqual({ hint: 3, initial: 0, skip: 0 });
-    expect(soloItemsCost({ hint: 1, initial: 1, skip: 1 })).toBe(45);
+    // ★ R127 — 1 · 5 · 10P(찬종 2026-11-29 "일반 힌트 1, 초성 5, 넘기기 10")
+    expect(soloItemsCost({ hint: 1, initial: 1, skip: 1 })).toBe(16);
+    expect(soloItemsCost({ hint: 3, initial: 3, skip: 3 })).toBe(48);
   });
   it('벨트 숫자 I~V(첫 칸 I · 끝 칸 V)', () => {
     expect([0, 4, 5, 9, 24].map(beltLabel)).toEqual(['화이트벨트 I', '화이트벨트 V', '블루벨트 I', '블루벨트 V', '블랙벨트 V']);

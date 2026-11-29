@@ -9,7 +9,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITE_TEXT } from '@quiz/shared';
+import { SITE_TEXT, YOUTUBE_CHANNEL } from '@quiz/shared';
 import { config } from './config.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -25,9 +25,10 @@ export function closedPageHtml(): string {
   const logo = existsSync(LOGO_FILE)
     ? readFileSync(LOGO_FILE, 'utf8').replace('<svg ', '<svg class="logo" width="112" height="112" aria-hidden="true" ')
     : '';
-  const yt = config.youtubeUrl
-    ? `<p class="foot"><a href="${esc(config.youtubeUrl)}" rel="noopener" target="_blank">${esc(SITE_TEXT.closedYoutube)}</a></p>`
-    : '';
+  // ★★ R127 E — 앱 첫 화면과 같은 링크(아이콘 + 채널 이름 · 새 탭) · 주소는 YOUTUBE_URL 이 있으면 그것, 없으면 shared 채널
+  const ytUrl = config.youtubeUrl ?? encodeURI(YOUTUBE_CHANNEL.url);
+  const ytIcon = '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.15em;margin-right:4px"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>';
+  const yt = `<p class="foot"><a href="${esc(ytUrl)}" rel="noopener noreferrer" target="_blank" aria-label="${esc(`${SITE_TEXT.closedYoutube} ${YOUTUBE_CHANNEL.name}(새 창)`)}">${ytIcon}${esc(YOUTUBE_CHANNEL.name)}</a></p>`;
   cached = `<!doctype html>
 <html lang="ko">
 <head>

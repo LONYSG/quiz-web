@@ -56,6 +56,12 @@ export interface SiteHidden {
 export const NO_SITE_HIDDEN: SiteHidden = { modes: [], minigames: [] };
 
 /** 화면 말 — "지인"이라는 말을 드러내지 않는다(찬종 2026-11-19 · 베타) */
+/**
+ * ★★ R127 E — 유튜브 채널(찬종 2026-11-29 · 핸들 @퀴즈도장 — MAIN 이 열어 "퀴즈도장 - YouTube" 확인).
+ *   화면(로그인 전 · 후 첫 화면)과 준비 중 한 장이 같이 쓴다 · 화면에는 이름만(주소 글자 없음) · href 는 encodeURI 로.
+ */
+export const YOUTUBE_CHANNEL = { url: 'https://www.youtube.com/@퀴즈도장', name: '퀴즈도장' } as const;
+
 export const SITE_TEXT = {
   friendOnlyLogin: '베타 주소는 초대받은 계정만 들어올 수 있어요.',
   friendNoSignup: '베타 주소에서는 가입할 수 없어요. 공개 주소에서 가입해 주세요.',

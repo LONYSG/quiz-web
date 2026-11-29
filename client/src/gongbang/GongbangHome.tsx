@@ -8,7 +8,7 @@
 //   ★ [혼자 하기] — R118: 스위치 SOLO 를 켰으면 혼자 하기 화면(solo/SoloScreen) · 끄면 "곧 열려요" 한 줄(R117 그대로).
 //   ★ 띠 — R118: 스위치 BELT 를 켰으면 프로필 아래 띠 한 줄(띠 아이콘 · 이름 · 최고 기록) · 끄면 비움.
 //   ★ ☰ 안 = 방 코드로 입장 · 프로필 · 포인트샵 · 설정 · 안내 · 제보 · 로그아웃(포인트샵은 여기로 — 찬종 R115)
-//   ★ 창은 기존 부품을 그대로 연다 — ProfilePanel · ShopPanel · Prefs · InfoTip · FriendsButton 을 머리 줄에 두고
+//   ★ 창은 기존 부품을 그대로 연다 — ProfilePanel · ShopPanel · Prefs · FriendsButton 을 머리 줄에 두고(★ R127 안내 창은 App 의 InfoHost 하나)
 //     그 단추(프로필 · 포인트샵 · 설정 · 안내)만 CSS 로 숨긴다(방 안 모바일 ☰ 와 같은 길 — popup.ts id 로 연다).
 // =============================================================================
 
@@ -21,12 +21,10 @@ import type { Social } from '../useSocial.js';
 import Avatar from '../Avatar.js';
 import BrandLogo from '../BrandLogo.js';
 import BusyButton from '../BusyButton.js';
-import ConfirmModal from '../ConfirmModal.js';
 import Icon from '../Icon.js';
-import InfoText from '../InfoText.js';
-import InfoTip from '../InfoTip.js';
-import PopupClose from '../PopupClose.js';
 import Prefs from '../Prefs.js';
+import Sheet from '../Sheet.js';
+import YoutubeLink from '../YoutubeLink.js';
 import ProfilePanel from '../ProfilePanel.js';
 import ShopPanel, { useShopDot } from '../ShopPanel.js';
 import { FriendsButton } from '../SocialPopups.js';
@@ -99,11 +97,7 @@ function CodeJoin({ initial, onJoin, onClose }: { initial: string; onJoin: (code
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="modal gb-code" role="dialog" aria-label="방 코드로 입장">
-        <div className="pop-head">
-          <p className="pop-title">방 코드로 입장</p>
-          <PopupClose onClose={onClose} />
-        </div>
+      <Sheet id="gb-code" className="modal gb-code" title="방 코드로 입장" onClose={onClose}>
         <div className="field-row">
           <input
             id="join-code"
@@ -128,7 +122,7 @@ function CodeJoin({ initial, onJoin, onClose }: { initial: string; onJoin: (code
             입장
           </BusyButton>
         </div>
-      </div>
+      </Sheet>
     </div>
   );
 }
@@ -153,11 +147,7 @@ function HomeMenu({ shopDot, onCode, onLogout, onClose }: { shopDot: boolean; on
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="modal menu-modal" role="dialog" aria-label="메뉴" data-gb-menu-pop>
-        <div className="pop-head">
-          <p className="pop-title">메뉴</p>
-          <PopupClose onClose={onClose} />
-        </div>
+      <Sheet id="gb-menu" className="modal menu-modal" title="메뉴" onClose={onClose} data={{ 'gb-menu-pop': '' }}>
         <div className="menu-list" data-arrow-nav>
           <button type="button" className="menu-item" data-menu="code" onClick={onCode}>
             <Icon icon={Hash} /> 방 코드로 입장
@@ -182,7 +172,7 @@ function HomeMenu({ shopDot, onCode, onLogout, onClose }: { shopDot: boolean; on
             <Icon icon={LogOut} /> 로그아웃
           </button>
         </div>
-      </div>
+      </Sheet>
     </div>
   );
 }
@@ -344,9 +334,6 @@ export default function GongbangHome({ socket, account, social, onJoinOther, onN
           />
           <ShopPanel />
           <Prefs variant="gear" onLogout={onLogout} />
-          <InfoTip>
-            <InfoText />
-          </InfoTip>
           <button type="button" className="ghost tiny gb-menu" id="gb-menu-btn" aria-label="메뉴" aria-expanded={menuOpen} onClick={() => setMenuOpen((v) => !v)}>
             <Icon icon={Menu} />
             {(social.pending > 0 || shopDot) && <span className="red-dot" aria-label={social.pending > 0 ? '새 친구 신청과 초대' : '새 포인트샵'} />}
@@ -386,6 +373,10 @@ export default function GongbangHome({ socket, account, social, onJoinOther, onN
                   <small>{!soloOn ? '곧 열려요' : soloMe && soloMe.runs > 0 ? `최고 ${soloMe.best}` : '목숨 셋 서바이벌'}</small>
                 </button>
               </div>
+              {/* ★★ R127 E — 유튜브 채널(작은 링크 · 큰 버튼 아래) */}
+              <p className="yt-row lob2-yt">
+                <YoutubeLink />
+              </p>
             </div>
           </section>
         )}
@@ -416,14 +407,7 @@ export default function GongbangHome({ socket, account, social, onJoinOther, onN
           onClose={() => setCodeOpen(false)}
         />
       )}
-      {logoutOpen && (
-        <ConfirmModal
-          kind="logout"
-          title="로그아웃할까요?"
-          actions={[{ label: '로그아웃', tone: 'warn', onClick: () => { setLogoutOpen(false); onLogout(); } }]}
-          onCancel={() => setLogoutOpen(false)}
-        />
-      )}
+      {/* ★ R127 — 로그아웃 확인은 머리 줄의 Prefs 가 그린다(옛: 여기도 같은 id 로 그려 확인 창이 두 겹이었다) */}
       {createOpen && <CreateRoom prefill={prefill} busy={creating} onCreate={onCreate} onClose={() => setCreateOpen(false)} />}
       {lockOpen && lock && (
         <LockedJoin

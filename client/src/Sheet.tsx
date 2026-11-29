@@ -30,10 +30,12 @@ interface Props {
   /** 확인 창 — 제목 줄 없이 ✕ 만(제목은 본문) */
   bare?: boolean;
   data?: Record<string, string | undefined>;
+  /** 메뉴 창 자리(--sheet-top · --sheet-right)를 따르나 — 아니면 틀(머리 · ✕)만 같고 자리는 창 CSS 그대로(로그인 화면 아래 줄의 설정) */
+  place?: boolean;
   children: ReactNode;
 }
 
-export default function Sheet({ id, className, title, label, onClose, closable = true, inner = null, role = 'dialog', bare = false, data, children }: Props) {
+export default function Sheet({ id, className, title, label, onClose, closable = true, inner = null, role = 'dialog', bare = false, data, place = true, children }: Props) {
   const nav = useSheetNav(id);
   const ref = useRef<HTMLDivElement>(null);
   const showBack = inner !== null || nav.canBack;
@@ -61,7 +63,7 @@ export default function Sheet({ id, className, title, label, onClose, closable =
     <div
       ref={ref}
       tabIndex={-1}
-      className={`sheet ${className}${nav.swapped ? ' sheet-swap' : ''}${bare ? ' sheet-bare' : ''}`}
+      className={`${place ? 'sheet ' : ''}sheet-frame ${className}${nav.swapped ? ' sheet-swap' : ''}${bare ? ' sheet-bare' : ''}`}
       role={role}
       aria-modal={role === 'alertdialog' ? true : undefined}
       aria-label={label ?? (typeof title === 'string' ? title : undefined)}

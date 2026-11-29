@@ -11,6 +11,7 @@
 import { useEffect, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import PopupClose from './PopupClose.js';
+import Sheet from './Sheet.js';
 
 /**
  * ★★ R043 A-10 — 버튼 색 규칙 (모든 확인 팝업 같은 규칙)
@@ -37,13 +38,18 @@ interface Props {
   onCancel: () => void;
   /** 검사용 이름 */
   kind?: string;
+  /**
+   * ★★ R127 — 메뉴에서 넘어오는 확인(로그아웃 · 나가기): popup.ts 창 id — 메뉴 창과 같은 자리 · 같은 틀([← 뒤로] · ✕).
+   *   없으면 옛 그대로(화면 가운데 — 강퇴 · 방장 넘기기 같은 판 안의 결정).
+   */
+  sheet?: string;
 }
 
 /**
  * ★★ R044 B (건우) — "취소 버튼이 따로 있는 게 못생겼다" → [취소] 를 없애고 오른쪽 위 ✕ (모든 팝업 같은 PopupClose).
  *   ✕ · 바깥 누르기 · Esc = 취소. 확인 팝업은 결정이라 뒤를 어둡게 한다 (정보 창은 어둡게 하지 않는다 — 설계 제안 · 건우 승인).
  */
-export default function ConfirmModal({ title, note, actions, onCancel, kind }: Props) {
+export default function ConfirmModal({ title, note, actions, onCancel, kind, sheet }: Props) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape' || e.isComposing) return;
@@ -56,6 +62,19 @@ export default function ConfirmModal({ title, note, actions, onCancel, kind }: P
     return () => window.removeEventListener('keydown', onKey, true);
   }, [onCancel]);
 
+  const body = (
+    <>
+      <p className="confirm-title">{title}</p>
+      {note && <p className="confirm-note">{note}</p>}
+      <div className="confirm-actions" data-arrow-nav>
+        {actions.map((a, i) => (
+          <button key={a.label} type="button" className={`primary tone-${a.tone ?? (a.danger ? 'danger' : 'calm')}`} autoFocus={i === 0} onClick={a.onClick}>
+            {a.label}
+          </button>
+        ))}
+      </div>
+    </>
+  );
   return createPortal(
     <div
       className="modal-back popup-back"
@@ -63,20 +82,18 @@ export default function ConfirmModal({ title, note, actions, onCancel, kind }: P
         if (e.target === e.currentTarget) onCancel();
       }}
     >
-      <div className="modal confirm-modal" role="alertdialog" aria-modal="true" data-kind={kind}>
-        <div className="pop-head confirm-head">
-          <PopupClose onClose={onCancel} />
+      {sheet ? (
+        <Sheet id={sheet} className="modal confirm-modal" title="" label={typeof title === 'string' ? title : undefined} role="alertdialog" bare onClose={onCancel} data={{ kind }}>
+          {body}
+        </Sheet>
+      ) : (
+        <div className="modal confirm-modal" role="alertdialog" aria-modal="true" data-kind={kind}>
+          <div className="pop-head confirm-head">
+            <PopupClose onClose={onCancel} />
+          </div>
+          {body}
         </div>
-        <p className="confirm-title">{title}</p>
-        {note && <p className="confirm-note">{note}</p>}
-        <div className="confirm-actions" data-arrow-nav>
-          {actions.map((a, i) => (
-            <button key={a.label} type="button" className={`primary tone-${a.tone ?? (a.danger ? 'danger' : 'calm')}`} autoFocus={i === 0} onClick={a.onClick}>
-              {a.label}
-            </button>
-          ))}
-        </div>
-      </div>
+      )}
     </div>,
     document.body,
   );

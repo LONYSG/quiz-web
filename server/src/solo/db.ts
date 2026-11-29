@@ -4,16 +4,18 @@
 //   ★ 판정 블록에서 부르지 않는다. 판 시작(판 줄 하나 · 최근 200) · 판 끝(최고 기록 · 띠 · 포인트 한 트랜잭션)은 기다리고,
 //     문제마다 답 줄은 기다리지 않는다(서버가 꺼져도 그때까지가 남는다).
 //   ★ question_experiences 를 읽지도 쓰지도 않는다 — 솔로에서 본 문제는 공방의 "본 문제"가 아니다(찬종).
-//   ★ 솔로 판 자체로는 포인트가 없다(answer_events 를 안 쓴다) · 띠 · 단계가 오를 때만 차액을 point_grants('belt')로.
+//   ★ 솔로 판은 answer_events 를 안 쓴다 · 띠 · 단계가 오를 때 차액을 point_grants('belt')로.
+//   ★★ R127 — 맞힌 문제 하나에 1P: 판이 끝날 때 그 판의 맞힌 수만큼 point_grants('solo') 한 줄(판 끝 트랜잭션 · 부팅 정리 한 문장).
+//     한 판에 한 줄(point_grants_solo_uq · 0043) · 새 코드가 연 판만(flags.pays — 지난 판은 소급하지 않는다).
 // =============================================================================
 
-import { BELT_VERSION, SOLO, SOLO_RAMP_VERSION, beltPointsDue, nextBeltStep, type SoloEndReason, type SoloQuestionEnd } from '@quiz/shared';
+import { BELT_VERSION, SOLO, SOLO_POINTS_PER_CORRECT, SOLO_RAMP_VERSION, beltPointsDue, nextBeltStep, type SoloEndReason, type SoloQuestionEnd } from '@quiz/shared';
 import { getPool, query } from '../db/pool.js';
 
 export async function insertSoloRun(a: { accountId: string; device: string | null; site: string | null; skipLogin: string; belt: boolean }): Promise<string> {
   const r = await query<{ id: string }>(
-    `INSERT INTO solo_runs (account_id, device, site, ramp_version, belt_version, is_bot)
-     SELECT a.id, $2, $3, $4, $5, a.login_id ~* $6 FROM accounts a WHERE a.id = $1
+    `INSERT INTO solo_runs (account_id, device, site, ramp_version, belt_version, is_bot, flags)
+     SELECT a.id, $2, $3, $4, $5, a.login_id ~* $6, '{"pays": 1}'::jsonb FROM accounts a WHERE a.id = $1
      RETURNING id::text`,
     [a.accountId, a.device, a.site, SOLO_RAMP_VERSION, a.belt ? BELT_VERSION : null, a.skipLogin],
   );
@@ -69,7 +71,15 @@ export interface SoloFinish {
   beltBefore: number | null;
   beltAfter: number | null;
   points: number;
+  /** ★★ R127 — 이 판의 맞힌 문제 포인트(이미 준 판이면 0) */
+  soloPoints: number;
 }
+
+/** ★★ R127 — 판 하나의 맞힘 포인트 한 줄(이미 있으면 넘어감 · 0 이면 줄 없음) — 판 끝 트랜잭션 안에서 */
+const SOLO_GRANT_SQL = `INSERT INTO point_grants (account_id, amount, reason, ref_type, ref_id, note, seen_at)
+  SELECT $1, $2, 'solo', 'solo_run', $3, $4, now() WHERE $2 > 0
+  ON CONFLICT (ref_type, ref_id) WHERE reason = 'solo' DO NOTHING
+  RETURNING amount`;
 
 /**
  * 판 끝 — 판 줄 닫기 · 최고 기록 · (BELT) 띠 칸 · 띠 포인트 차액을 한 트랜잭션으로.
@@ -109,16 +119,19 @@ export async function finishSoloRun(a: {
         }
       }
     }
+    // ★★ R127 — 맞힌 문제 1P씩(띠 포인트와 따로 · 한 판에 한 번)
+    const sg = await client.query<{ amount: number }>(SOLO_GRANT_SQL, [a.accountId, a.correct * SOLO_POINTS_PER_CORRECT, a.runId, `혼자 하기 맞힘 ${a.correct}`]);
+    const soloPoints = Number(sg.rows[0]?.amount ?? 0);
     await client.query(
       `UPDATE accounts SET solo_best = $2, belt_step = $3, belt_at = CASE WHEN $3::smallint IS DISTINCT FROM belt_step THEN now() ELSE belt_at END WHERE id = $1`,
       [a.accountId, best, beltAfter],
     );
     await client.query(
-      `UPDATE solo_runs SET ended_at = now(), correct = $2, asked = $3, end_reason = $4, flags = $5::jsonb, best_before = $6, belt_before = $7, belt_after = $8, items = coalesce($9::jsonb, items) WHERE id = $1`,
+      `UPDATE solo_runs SET ended_at = now(), correct = $2, asked = $3, end_reason = $4, flags = flags || $5::jsonb, best_before = $6, belt_before = $7, belt_after = $8, items = coalesce($9::jsonb, items) WHERE id = $1`,
       [a.runId, a.correct, a.asked, a.reason, JSON.stringify(a.flags), bestBefore, beltBefore, a.belt ? beltAfter : null, a.items ? JSON.stringify(a.items) : null],
     );
     await client.query('COMMIT');
-    return { best, bestBefore, beltBefore, beltAfter, points };
+    return { best, bestBefore, beltBefore, beltAfter, points, soloPoints };
   } catch (err) {
     await client.query('ROLLBACK').catch(() => undefined);
     throw err;
@@ -191,14 +204,28 @@ async function refundRestartedItems(): Promise<void> {
   }
 }
 
-/** 부팅 정리 — 열린 솔로 판 닫기(그 판의 기록은 최고 기록 · 띠에 넣지 않는다 — server_restart) · 틀린 답 글 90일 */
+/**
+ * 부팅 정리 — 열린 솔로 판 닫기(그 판의 기록은 최고 기록 · 띠에 넣지 않는다 — server_restart) · 틀린 답 글 90일
+ *   ★★ R127 — 맞힌 문제 포인트는 이 길에서도 준다(닫기와 같은 한 문장 · 새 코드가 연 판만(flags.pays) · 한 판에 한 줄).
+ */
 export async function closeOpenSoloRuns(): Promise<number> {
   try {
     const r = await query(
-      `UPDATE solo_runs s SET ended_at = now(), end_reason = 'server_restart',
-              correct = coalesce((SELECT count(*) FROM solo_answers a WHERE a.run_id = s.id AND a.correct), 0),
-              asked = coalesce((SELECT count(*) FROM solo_answers a WHERE a.run_id = s.id), 0)
-        WHERE ended_at IS NULL`,
+      `WITH closed AS (
+         UPDATE solo_runs s SET ended_at = now(), end_reason = 'server_restart',
+                correct = coalesce((SELECT count(*) FROM solo_answers a WHERE a.run_id = s.id AND a.correct), 0),
+                asked = coalesce((SELECT count(*) FROM solo_answers a WHERE a.run_id = s.id), 0)
+          WHERE ended_at IS NULL
+          RETURNING s.id, s.account_id, s.correct, s.flags
+       ), granted AS (
+         INSERT INTO point_grants (account_id, amount, reason, ref_type, ref_id, note, seen_at)
+         SELECT account_id, correct * $1, 'solo', 'solo_run', id, '혼자 하기 맞힘 ' || correct || ' (서버 다시 켬)', now()
+           FROM closed WHERE correct > 0 AND flags ->> 'pays' = '1'
+         ON CONFLICT (ref_type, ref_id) WHERE reason = 'solo' DO NOTHING
+         RETURNING id
+       )
+       SELECT id FROM closed`,
+      [SOLO_POINTS_PER_CORRECT],
     );
     await query(`UPDATE solo_answers SET wrong_texts = NULL WHERE wrong_texts IS NOT NULL AND created_at < now() - interval '90 days'`);
     await refundRestartedItems();

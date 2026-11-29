@@ -18,7 +18,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Gift, Sparkles } from 'lucide-react';
 import Emoji from './Emoji.js';
 import Icon from './Icon.js';
-import PopupClose from './PopupClose.js';
+import Sheet from './Sheet.js';
 import { DrawError, drawEmoji, errorMessage, fetchShop, type DrawResult, type ShopView } from './api.js';
 import { reloadEmojiCatalog, setStoredSlots, useEmojiCatalog, useEmojiSlots } from './emojiCatalog.js';
 import { openEmojiHelp } from './EmojiHelp.js';
@@ -173,13 +173,18 @@ export default function ShopPanel({ onClosed }: Props) {
         {dot && <span className="red-dot" data-shop-dot aria-label="새 포인트샵" />}
       </button>
       {open && (
-        <div className="shop-pop" role="dialog" aria-label="포인트샵">
-          <div className="pop-head">
+        <Sheet
+          id="shop"
+          className="shop-pop"
+          label="포인트샵"
+          title={
             <p className="pop-title">
               <Icon icon={Gift} /> 포인트샵
             </p>
-            <PopupClose onClose={close} />
-          </div>
+          }
+          onClose={close}
+          inner={stage.kind === 'result' ? () => setStage({ kind: 'list' }) : null}
+        >
           {/* ★ 맨 위 — 내 포인트 */}
           <p className="shop-points" aria-live="polite">
             <span className="dim">내 포인트</span> <strong className="mono">{shop ? shop.balance.toLocaleString('ko-KR') : '—'}</strong>
@@ -298,7 +303,7 @@ export default function ShopPanel({ onClosed }: Props) {
               </div>
             </div>
           )}
-        </div>
+        </Sheet>
       )}
     </span>
   );
