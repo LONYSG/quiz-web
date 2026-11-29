@@ -8,6 +8,12 @@
 
 ---
 
+## 2026-11-30 — R128 영상을 DB 로 · 유튜브 기출 · 해설 때 영상 링크 · 기출 맞힘 2배 · 혼자 하기 해설 때 일시정지(D-383 · D-384)
+- [x] A 0044(videos · video_questions · answer_events/solo_answers.video_id · solo_runs.paused_at/pause_state) · scripts/video-sync.mjs(장부 + 설명글 시각 → DB · 멱등 · dev 영상 8 · 연결 35 · 다시 돌리면 0) · server/src/db/videos.ts(기출 한 곳 · 판 시작 때 지문)
+- [x] B 같이 하기 · 혼자 하기 딱지 · 정답 공개 · 해설 영상 줄(client/src/VideoBits.tsx) · 끝 화면 틀린 문제 옆 작은 링크 · [x] C 판 점수 2 · 포인트 2P(같이 하기 answer_events · 혼자 하기 한 줄) · 빨간 연출 · 한 음 · 포인트 갈래(프로필 · 전적 · /api/me/points)
+- [x] D 해설 때 일시정지(단추 · Alt+P · 화면 밖 · 링크 · 끊김) · 멈춘 판 DB · 서버 다시 켜도 이어 하기 · 이어 하기 3초 · 그만두고 새로 · 작은 안내 한 줄 · 안내 창 혼자 하기 · 포인트 · 게임 규칙 탭에 한 줄씩
+- 확인: typecheck · vitest · build · r128-check 20 · 봇 r128 32(서버 다시 켬 포함) · ui-check --r128=solo 52 · --r128=coop 51 · 사진 docs/design/r128 · ai-out/R128.txt
+
 ## 2026-11-29 — R127 찬종 플레이 피드백: 아이템 값 · 혼자 하기 맞힘 1P · 메뉴 창 한 자리 · 뒤로 · 안내 · 유튜브 링크(D-381 · D-382)
 - [x] A 아이템 값 1 · 5 · 10P(shared SOLO_ITEMS 한 곳 · 시험도 상수에서) · 맞힌 문제 1P(0043 point_grants 'solo' · 판 끝 트랜잭션 + 부팅 정리 · 한 판 한 줄 · 소급 없음 flags.pays) · 끝 화면 "맞힌 문제 nP + 띠 mP" · 아이템 칸 포인트 버는 법 + 더 보기
 - [x] B 메뉴 창: popup.ts 자리 규칙 하나(연 단추 아래 · 오른쪽 끝 · 창 → 창은 자리 넘겨받음) · Sheet 틀(← 뒤로 · 제목 · ×) · 기기 뒤로 · 초점 · 안내 창 하나(InfoHost — PC 첫 화면 안내가 안 뜨던 것) · [친구] · [☰] 간격 6px

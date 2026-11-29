@@ -21,6 +21,7 @@ export function makeR123({ makeBots, Bot, withDb, sleep, expect, expectTrue, che
       // 잔액을 want 로 맞춘다(지급 한 줄 · 검사 계정만)
       const r = await c.query(
         `SELECT (SELECT count(*) FROM answer_events WHERE account_id = $1 AND accepted)::int +
+                (SELECT count(*) FROM answer_events WHERE account_id = $1 AND accepted AND video_id IS NOT NULL)::int + /* ★ R128 기출 덤 */
                 (SELECT coalesce(sum(amount), 0) FROM minigame_rewards WHERE account_id = $1)::int +
                 (SELECT coalesce(sum(amount), 0) FROM point_grants WHERE account_id = $1)::int -
                 (SELECT coalesce(sum(amount), 0) FROM point_spends WHERE account_id = $1)::int AS bal`,
@@ -36,6 +37,7 @@ export function makeR123({ makeBots, Bot, withDb, sleep, expect, expectTrue, che
         (
           await c.query(
             `SELECT (SELECT count(*) FROM answer_events WHERE account_id = $1 AND accepted)::int +
+                    (SELECT count(*) FROM answer_events WHERE account_id = $1 AND accepted AND video_id IS NOT NULL)::int + /* ★ R128 기출 덤 */
                     (SELECT coalesce(sum(amount), 0) FROM minigame_rewards WHERE account_id = $1)::int +
                     (SELECT coalesce(sum(amount), 0) FROM point_grants WHERE account_id = $1)::int -
                     (SELECT coalesce(sum(amount), 0) FROM point_spends WHERE account_id = $1)::int AS bal`,

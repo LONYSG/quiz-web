@@ -14,13 +14,14 @@ const PRICE = Object.fromEntries(SOLO_ITEMS.map((i) => [i.kind, i.price]));
 
 export function makeR127({ makeBots, withDb, sleep, expect, expectTrue, checkSummary, answersForText, postJson, log }) {
   const idOf = async (bot) => withDb(async (c) => (await c.query(`SELECT id::text AS id FROM accounts WHERE login_id = $1`, [bot.loginId])).rows[0]?.id ?? null);
-  /** POINTS_SQL 과 같은 식(서버 식이 바뀌면 함께) */
+  /** POINTS_SQL 과 같은 식(서버 식이 바뀌면 함께 · ★ R128 같이 하기 기출 덤 항) */
   const balance = async (accountId) =>
     withDb(async (c) =>
       Number(
         (
           await c.query(
             `SELECT (SELECT count(*) FROM answer_events WHERE account_id = $1 AND accepted)::int +
+                    (SELECT count(*) FROM answer_events WHERE account_id = $1 AND accepted AND video_id IS NOT NULL)::int +
                     (SELECT coalesce(sum(amount), 0) FROM minigame_rewards WHERE account_id = $1)::int +
                     (SELECT coalesce(sum(amount), 0) FROM point_grants WHERE account_id = $1)::int -
                     (SELECT coalesce(sum(amount), 0) FROM point_spends WHERE account_id = $1)::int AS bal`,

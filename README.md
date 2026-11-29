@@ -68,6 +68,10 @@ npm run stats:questions   # R103 문항별 플레이 통계(노출 · 방/사람
 npm run hint:solve        # R071 힌트 뒤 정답 집계(등급 · 알가치별) → tmp/hint-solve.md
 SHOT_DIR=r105 RESOLVED_WAIT_MS=120000 node scripts/ui-check.mjs --r105   # ★ R105 정답 인정어 한 줄 공간 확인(PC · 모바일 6크기 · 줄 있음/없음 그림 · 30건)
 node scripts/bot.mjs altanswer --url http://localhost:4400   # ★ R105 winnerAnswer — 대표 · 인정어 · 띄어쓰기 · 시간 종료 · 들어온 사람 스냅샷(14건)
+node scripts/video-sync.mjs [--db quizweb_dev] [--apply|--check] [--write-ledger]   # ★★★ R128 영상 장부(web-desk/vscript/회차.json) + 설명글 문제 시각 → videos · video_questions(멱등 · 기본 = 확인만 · 실 DB 는 설계가 --db quizweb --apply)
+node scripts/r128-check.mjs   # ★★★ R128 video-sync 멱등 · 기출 뜻 · 혼자 하기 기출 덤(검사 DB · 20건)
+node scripts/bot.mjs r128 --url http://localhost:3400   # ★★★ R128 유튜브 기출(딱지 · 영상 줄 · 점수 2 · 포인트 2P · 팀전) · 해설 때 일시정지(서버 다시 켬 포함 · 32건)
+GONGBANG=1 SOLO=1 BELT=1 SOLO_TEST_TIME_MS=20000 RESOLVED_WAIT_MS=6000 SHOT_DIR=r128 node scripts/ui-check.mjs --r128=solo   # ★★★ R128 혼자 하기 화면(52) · RESOLVED_WAIT_MS=6000 SHOT_DIR=r128 … --r128=coop 같이 하기(51)
 npm run liar:appeals      # ★ R091 라이어 이의제기 인정 목록(세트 · 제시어 · 답 · 횟수 · 표) — 변형 후보 · --all 기각도 (읽기만)
 npm run db:restore -- <파일>
 npm run db:reset          # ★ 모든 데이터 삭제 후 재적용

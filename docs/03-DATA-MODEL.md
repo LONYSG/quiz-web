@@ -227,6 +227,18 @@ DB가 로컬에만 있으므로 **이것이 유일한 안전장치다.**
 
 ---
 
+## ★★★ 영상 · 유튜브 기출 · 멈춘 혼자 하기 판 (R128 / 0044 — D-383 · D-384)
+
+| 표 · 열 | 꼴 | 누가 쓰나 |
+|---|---|---|
+| `videos` | id int PK(= 장부 no · 영상 고유 번호 · serial 아님) · series text('daily' · 'collection' … · 소문자 꼴 CHECK) · series_no int · video_date date · title text(1~200) · file_name · youtube_url · youtube_id(꼴 CHECK) · publish_at · uploaded_at · length_sec · state('draft' · 'done' · 'uploaded') · created_at · updated_at · 유일 (series, series_no) | scripts/video-sync.mjs 만(장부가 정본 · 사람이 손으로 고치지 않는다) |
+| `video_questions` | PK (video_id, position) · video_id FK CASCADE · question_id FK questions **SET NULL**(문제가 지워져도 줄은 남음) · answer_text(그때 영상 표기) · t_question numeric(7,1) NOT NULL · t_hint · t_answer · t_explain(자리만) · shown_grade 1~5 · topic · 색인 question_id | 같음 |
+| `answer_events.video_id` · `solo_answers.video_id` | int null · 외래 키 없음 | 서버(맞힌 그때 대표 기출 영상) — 포인트 덤의 근거 |
+| `solo_runs.paused_at` · `pause_state` | timestamptz · jsonb | 서버(해설 때 멈춘 판 · 이어 하면 비움 · 판 끝 기록이 비움) · 부팅 정리는 paused_at 이 있는 열린 판을 닫지 않는다 |
+
+- 포인트 식(POINTS_SQL) = answer_events.accepted 수 + **기출 맞힘 수(video_id)** + 미니게임 보상 + point_grants(혼자 하기 'solo' 한 줄에 기출 덤 포함) − point_spends.
+- 되돌리기: 0044 머리.
+
 ## ★ questions 의 일반 힌트 칸 (R028 / 0008)
 
 | 열 | 형식 | 규칙 |

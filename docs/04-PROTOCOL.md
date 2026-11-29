@@ -1151,6 +1151,14 @@ R003 명세는 `room.playerJoined { player }` 처럼 변경분만 보내는 형�
 | 보너스 기록 | 서버가 `point_grants`(reason 'team_win' · ref 'game' · games.id) 에 이긴 팀 전원 한 행씩 · 접속자는 seen_at 채움 · 끊긴 사람은 `POST /api/me/grants/claim` 이 다음 로그인 때 돌려준다(reason 'team_win') |
 | DB (0030) | `games.team_mode` · `game_players.team` · point_grants CHECK(reason + team_win · ref_type + game) · 부분 유일 인덱스 — 03 "팀전" 절 |
 
+## ★★★ R128 — 바뀐 것 (D-383 · D-384)
+
+- `question.started` · 스냅샷 `question` · `solo.question` 에 `video: { badge: true } | null` — **딱지만**(영상 번호 · 제목 · 주소는 보내지 않는다 — 제목이 정답을 흘릴 수 있다).
+- `question.resolved` · 스냅샷 `resolution` 에 `video: { no, title, date, url, t } | null`(url = `https://youtu.be/<id>?t=<t>` · t = 문제가 시작되는 초(내림)) · `gain`(정답자가 받은 판 점수 — 보통 1 · 기출 2 · 정답자 없으면 0). `game.result.questions[]` 에도 `video`.
+- `solo.result` 에 `video`(위와 같은 꼴 · 맞혀도 틀려도 넘겨도) · `points`(맞힘 1 · 기출 맞힘 2 · 아니면 0) · `pausedAt`(멈춘 판). `solo.end.wrongs[].video` · `solo.end.earned.video`(맞힌 문제 포인트 가운데 기출 덤).
+- 혼자 하기 일시정지(해설 단계만): 화면 → 서버 `solo.pause { n, why: 'button' | 'away' | 'link' }` · `solo.resume {}` / 서버 → 화면 `solo.paused { n, pausedAt, why }` · `solo.resumed { firstAt, lives, correct }`(firstAt = 3초 뒤 새 문제) · `solo.state` 에 `pausedAt` · 멈춘 판이면 `question`(끝난 문제 카드) · `last`. 멈춘 판에서 `solo.next` = 이어 하기. 해설 중 `solo.away` · 소켓 끊김도 멈춤. 문제 중 `solo.pause` 는 무시.
+- `GET /api/solo/me` 에 `paused`(멈춘 판 — 메모리 · DB) · `GET /api/me/points` 에 `video`(같이 하기 기출 덤 · 잔액에 들어감) · `soloVideo`(혼자 하기 `solo` 안의 덤 · 보여 주기만).
+
 ## ★ R126 — 바뀐 것 (D-380)
 
 - `solo.next { n, skip? }`(화면 → 서버 · 혼자 하기): `skip` 없음 = 해설 중 모바일 탭 → 점 카운트로(R123 그대로 · `solo.count`) · **`skip: true` = 버튼 · PC Enter → 남은 해설 + 점 카운트를 건너뛰고 곧바로 다음 문제**(`solo.question`). 조건은 같다 — 그 문제가 끝났고 · 번호가 맞고 · 다음 문제가 아직 안 나갔을 때만(두 번 보내도 한 문제만). 판이 끝난 문제는 서버가 이미 `solo.end` 를 보냈으니 화면이 곧바로 끝 화면으로 간다.

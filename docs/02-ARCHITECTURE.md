@@ -359,6 +359,12 @@ git diff --cached | grep -iE "AIza|API_KEY *="   # 커밋 직전 스테이지 �
 - 쿠키는 Domain 없이 굽는다 → 주소마다 따로(한쪽 로그인이 다른 쪽에 안 간다). 소켓 Origin 허용 목록에 베타 주소 추가.
 - 공개 방의 퀴즈류 미니게임 적재본 = 지인 전용 항목을 뺀 사본(`publicQuizData` — 적재본 하나에 한 번 만든다).
 
+## 10-1. ★★★ 유튜브 기출 한 벌 (R128 · D-383)
+
+- `server/src/db/videos.ts` — `videos` · `video_questions`(0044)를 문제 id → 영상 목록으로 메모리에 둔다(주소가 있는 영상만). 판 시작 때(`loadQuestionPool` · `loadSoloPool`) 두 표의 지문(행 수 + xmin)을 보고 달라졌으면 다시 읽는다 → `video-sync` 뒤 서버를 다시 켜지 않아도 다음 판부터.
+- 기출 뜻은 `airedVideoOf(questionId, now)` 한 곳(공개 시각이 지났나는 문제를 낼 때 now 로) · 같이 하기 `beginQuestion` · 혼자 하기 `nextQuestion` 이 문제를 낼 때 한 번 정해 `CurrentQuestion.video` · `SoloQ.video` 에 둔다(판정 블록에서 DB 를 읽지 않는다 · D-054).
+- 표가 없으면(0044 전) 빈 한 벌 — 게임은 그대로.
+
 ## 10. ★★★ 문항 풀 한 벌 (R110 · D-370)
 
 - R109 까지: 판을 시작할 때마다 활성 문항 전체를 그 방만을 위해 SQL 로 읽어 `room.game.pool` 에 두었다(방 하나 ≈ 7MB 힙 · R108 실측 방당 11~16MB RSS).

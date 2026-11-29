@@ -5942,7 +5942,7 @@ async function scenarioPoints() {
   const sql = async () =>
     withDb(async (c) => {
       const r = await c.query(
-        `SELECT ((SELECT count(*) FROM answer_events WHERE account_id = $1 AND accepted) + (SELECT coalesce(sum(amount), 0) FROM minigame_rewards WHERE account_id = $1) + (SELECT coalesce(sum(amount), 0) FROM point_grants WHERE account_id = $1))::int earned,
+        `SELECT ((SELECT count(*) FROM answer_events WHERE account_id = $1 AND accepted) + (SELECT count(*) FROM answer_events WHERE account_id = $1 AND accepted AND video_id IS NOT NULL) + (SELECT coalesce(sum(amount), 0) FROM minigame_rewards WHERE account_id = $1) + (SELECT coalesce(sum(amount), 0) FROM point_grants WHERE account_id = $1))::int earned,
                 (SELECT coalesce(sum(amount), 0) FROM point_spends WHERE account_id = $1)::int spent`,
         [aId],
       );
@@ -5960,8 +5960,10 @@ async function scenarioPoints() {
   await host.waitFor(() => (host.snapshot.players.find((p) => p.accountId === aId)?.score ?? 0) >= 1, 6000, 'a 정답');
   await sleep(600); // answer_events 기록(비동기)
   const p1 = await api();
-  expect('★★ 한 문제 맞히면 earned 가 1 오른다', p1.earned, p0.earned + 1);
-  expect('★★ balance 도 1 오른다', p1.balance, p0.balance + 1);
+  // ★★★ R128 — 그 문제가 유튜브 기출이면 +2(검사 DB 에 장부 1~3회 영상 줄이 있을 수 있다)
+  const gain = (await withDb(async (c) => (await c.query(`SELECT count(*)::int AS n FROM answer_events WHERE account_id = $1 AND accepted AND video_id IS NOT NULL`, [aId])).rows[0].n)) - (p0.video ?? 0) > 0 ? 2 : 1;
+  expect(`★★ 한 문제 맞히면 earned 가 ${gain} 오른다(기출이면 2)`, p1.earned, p0.earned + gain);
+  expect(`★★ balance 도 ${gain} 오른다`, p1.balance, p0.balance + gain);
   const s1 = await sql();
   expect('★ 그 뒤에도 API = SQL', p1.earned, s1.earned);
   host.socket.emit('host.forceEnd', {});
