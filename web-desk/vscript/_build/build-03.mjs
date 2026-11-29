@@ -31,7 +31,7 @@ const SRC = {
   '노시보 효과': ["· CIDRAP, 「Most side effects noted in COVID vaccine trials may be due to 'nocebo effect'」 (2022-01-19)", '· EurekAlert!, 「Placebo effect accounts for more than two-thirds of COVID-19 vaccine adverse events」 (2022-01-18)', '· BMJ, 「When I use a word . . . Nocebo」 (2026-04-24)'],
   '계획적 진부화': ['· Wikipedia, 「Phoebus cartel」'],
   // 6회 — 2026-11-28 밤 설계가 다시 연 문서(위키 본문 내려받아 구절 대조)
-  청바지: ['· Wikipedia, 「Jacob W. Davis」'],
+  청바지: ['· Wikipedia, 「Jacob W. Davis」', '· Wikipedia, 「Levi Strauss」'], // 11-29 리바이스 문장을 더하며 엶
   병마용: ['· Wikipedia, 「Terracotta Army」', '· Wikipedia, 「Yang Zhifa」'],
   '창백한 푸른 점': ['· Wikipedia, 「Pale Blue Dot」', "· NASA Science, 「Voyager 1's Pale Blue Dot」"],
   '고별 교향곡': ['· Wikipedia, 「Symphony No. 45 (Haydn)」'],
