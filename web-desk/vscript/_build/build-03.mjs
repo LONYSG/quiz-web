@@ -10,14 +10,16 @@ const rd = (p) => JSON.parse(readFileSync(p, 'utf8'));
 const base = rd(VID + 'questions-3.json'); // 1회(양식 확정판)
 const ledger = rd(WEB + '회차.json');
 const eps = ledger.episodes || ledger;
-const outNo = { '04': 6, '05': 7, '06': 8 };
+const outNo = { '04': 6, '05': 7, '06': 8, '07': 9 };
 const intro = {
   '04': '72초 동안 잡혔다가 다시는 들리지 않은 우주의 전파 이야기를 비롯해, 오늘도 다섯 문제를 준비했습니다.',
   '05': '소설 속에만 있던 주소로 진짜 편지가 쏟아진 탐정 이야기를 비롯해, 오늘도 다섯 문제를 준비했습니다.',
   '06': '망치로 내리쳐도 멀쩡한데 꼬리 끝만 꺾으면 통째로 부서지는 유리 방울 이야기를 비롯해, 오늘도 다섯 문제를 준비했습니다.',
+  '07': '정면에서는 얼룩인데 옆에서 보면 해골이 되는 그림 이야기를 비롯해, 오늘도 다섯 문제를 준비했습니다.',
 };
 const ALSO = { 에펠탑: ['에펠 탑'], 로제타석: ['로제타 스톤', '로제타 석'], '와우! 신호': ['와우 신호', '와우! 시그널', '와우 시그널'],
-  청바지: ['블루진'], 병마용: ['병마용갱'], '창백한 푸른 점': ['페일 블루 닷'], '고별 교향곡': ['고별', '하이든 교향곡 45번'], '루퍼트 왕자의 눈물': ['루퍼트의 눈물', '루퍼트 왕자의 물방울'] };
+  청바지: ['블루진'], 병마용: ['병마용갱'], '창백한 푸른 점': ['페일 블루 닷'], '고별 교향곡': ['고별', '하이든 교향곡 45번'], '루퍼트 왕자의 눈물': ['루퍼트의 눈물', '루퍼트 왕자의 물방울'],
+  감자칩: ['포테이토칩', '감자 칩'], 파리지옥: ['파리지옥풀'], '3점식 안전벨트': ['3점식 안전띠', '삼점식 안전벨트', '3점식 벨트'], '다모클레스의 검': ['다모클레스의 칼'], 아나모르포시스: ['아나모포시스', '왜상'] };
 // 설명글 출처 — 2026-11-27 설계가 연 문서(각 새3.json 의 "설계 대조" 칸)
 const SRC = {
   청진기: ['· Wikipedia, 「René Laennec」(라에네크 『간접 청진법』 인용 포함)'],
@@ -36,6 +38,12 @@ const SRC = {
   '창백한 푸른 점': ['· Wikipedia, 「Pale Blue Dot」', "· NASA Science, 「Voyager 1's Pale Blue Dot」"],
   '고별 교향곡': ['· Wikipedia, 「Symphony No. 45 (Haydn)」'],
   '루퍼트 왕자의 눈물': ["· Wikipedia, 「Prince Rupert's drop」"],
+  // 7회 — 2026-11-29 밤 설계가 다시 연 문서
+  감자칩: ['· Wikipedia, 「Potato chips」', '· Wikipedia, 「George Speck」'],
+  파리지옥: ['· Wikipedia, 「Venus flytrap」', '· Botanical Society of America, 「Dionaea muscipula - The Venus Flytrap」'],
+  '3점식 안전벨트': ['· Wikipedia, 「Seat belt」', '· Wikipedia, 「Nils Bohlin」'],
+  '다모클레스의 검': ['· Wikipedia, 「Sword of Damocles」'],
+  아나모르포시스: ['· Wikipedia, 「Anamorphosis」', '· Wikipedia, 「The Ambassadors (Holbein)」'],
 };
 // 읽는 글: [바꿀 글, 읽을 글] — 질문 · 힌트 · 해설 모두에 차례로
 const SAY = {
@@ -52,9 +60,14 @@ const SAY = {
   '계획적 진부화': [['1920년대', '천구백이십 년대']],
   청바지: [],
   병마용: [['1970년대', '천구백칠십 년대']],
-  '창백한 푸른 점': [['보이저 1호', '보이저 일 호']],
+  '창백한 푸른 점': [['보이저 1호', '보이저 일호']], // 11-29 영상 창이 재서 바꿈: 띄어 쓴 '일 호'는 '일'이 0.03초로 삼켜져 '이 호'로 들렸다 → 붙여 쓰면 0.1초
   '고별 교향곡': [],
   '루퍼트 왕자의 눈물': [['1660년께', '천육백육십 년께'], ['찰스 2세', '찰스 이세']],
+  감자칩: [['1853년', '천팔백오십삼 년']],
+  파리지옥: [],
+  '3점식 안전벨트': [['3점식', '삼점식'], ['1950년대', '천구백오십 년대']],
+  '다모클레스의 검': [],
+  아나모르포시스: [],
 };
 // ★ 찬종 2026-11-27: 읽는 글에는 기호를 넣지 않는다 — "와우! 신호"를 "와우! (쉼) 신호"로 끊어 읽었다.
 //   이름(정답 · SAY 로 바꾼 낱말) 안의 기호 · 따옴표 · 괄호 · 가운뎃점을 뺀다. 문장 끝 . ! ? 와 쉼표는 둔다(억양). 화면 글(text)은 그대로.
@@ -97,7 +110,7 @@ for (const n of process.argv.slice(2)) {
       no: q.no, id: null, difficulty: q.no, category: q.topic, topic: q.topic,
       question: q.question, answer: q.answer, also: ALSO[q.answer] || [], hint: q.hint,
       explanation: paras.join('\n\n'),
-      say: { question: sayOf(q.answer, q.question), hint: sayOf(q.answer, q.hint), answer: `정답은 ${bare(q.answer)}!`, explanation: sayParas.join('\n\n') },
+      say: { question: sayOf(q.answer, q.question), hint: sayOf(q.answer, q.hint), answer: sayOf(q.answer, `정답은 ${q.answer}!`), explanation: sayParas.join('\n\n') },
       paragraphs: paras.map((text, i) => ({ no: i + 1, text, say: sayParas[i] })),
       draw: { moment: gq.moment, care: gq.care, scenes: gq.scenes.map((s, i) => ({ para: i + 1, starts: paras[i].slice(0, 18) + '…', show: s.show, ...(s.text ? { text: s.text } : {}), ...(s.icon ? { icon: s.icon } : {}), ...(s.care ? { care: s.care } : {}) })) },
       sources: [],
