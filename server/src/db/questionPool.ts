@@ -19,6 +19,7 @@
 import { levelScores } from '@quiz/shared';
 import { query } from './pool.js';
 import { experienceWindowSql, filterParams, filterWhere, POOL_WHERE, type PoolFilter } from './questions.js';
+import { ensureVideoMap } from './videos.js';
 
 /**
  * 출제 풀의 문제 하나.
@@ -91,7 +92,8 @@ const filterKey = (f: PoolFilter) => `${f.level}|${[...f.topics].sort().join(','
  *   이름은 옛 그대로(start.ts 가 부르는 자리) — 결과는 옛 SQL 길(loadQuestionPoolSql)과 같은 문항 집합이다(pool-equiv).
  */
 export async function loadQuestionPool(filter: PoolFilter): Promise<PoolQuestion[]> {
-  const p = await ensureSharedPool();
+  // ★★★ R128 — 유튜브 기출 한 벌도 판 시작 때 같이(지문이 같으면 읽지 않는다 · 문제를 낼 때는 메모리만)
+  const [p] = await Promise.all([ensureSharedPool(), ensureVideoMap()]);
   const key = filterKey(filter);
   let hit = p.byFilter.get(key);
   if (hit) {
@@ -326,7 +328,7 @@ export async function loadExperienced(
 // =============================================================================
 let soloCache: { all: readonly PoolQuestion[]; byGrade: Map<number, PoolQuestion[]> } | null = null;
 export async function loadSoloPool(build: (all: readonly PoolQuestion[], topicOf: readonly (string | null)[]) => Map<number, PoolQuestion[]>): Promise<ReadonlyMap<number, readonly PoolQuestion[]>> {
-  const p = await ensureSharedPool();
+  const [p] = await Promise.all([ensureSharedPool(), ensureVideoMap()]); // ★★★ R128 — 유튜브 기출 한 벌도
   if (!soloCache || soloCache.all !== p.all) soloCache = { all: p.all, byGrade: build(p.all, p.topicOf) };
   return soloCache.byGrade;
 }
