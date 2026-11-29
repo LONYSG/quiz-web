@@ -97,7 +97,7 @@ import {
 } from '../rooms/registry.js';
 import { transferHost } from '../rooms/host.js';
 import { registerSoloHandlers } from '../solo/index.js';
-import { attachSolo, soloDisconnected, soloRunning } from '../solo/engine.js';
+import { attachSoloOrPaused, soloDisconnected, soloRunning } from '../solo/engine.js';
 import { setBelt } from '../solo/belts.js';
 import { readBeltSteps } from '../solo/db.js';
 import { applyCreateExtras, bannedTextMessage, checkRoomPassword, lockMessage, needsPassword, onModeChanged, parseCreateExtras, registerGongbangHandlers, startDirectory, type CreateExtras } from '../gongbang/index.js';
@@ -252,7 +252,8 @@ export function registerSocketHandlers(io: Server): void {
       //   방에 없다는 것을 알린다(끊긴 사이 방에서 빠졌으면 클라이언트가 방 화면을 비우고 시작 화면으로)
       socket.emit('room.notInRoom', {});
       // ★★★ R118 (docs/24 4-7) — 도는 솔로 판이 있으면 이 소켓(새 탭 · 다시 붙음)이 이어받는다(시계는 그대로 · solo.state)
-      if (config.solo) attachSolo(socket, accountId);
+      // ★★★ R128 D — 메모리에 없으면 DB 의 멈춘 판까지(서버를 다시 켠 뒤 · 다른 기기 — 화면이 이어 할지 묻는다)
+      if (config.solo) void attachSoloOrPaused(socket, accountId).catch(() => undefined);
     }
 
     socket.on('disconnect', () => {
@@ -685,6 +686,7 @@ function registerRoomHandlers(socket: Socket): void {
           questionIndex: outcome.question.index,
           questionId: outcome.question.questionId,
           startedAt: outcome.question.startedAt,
+          videoNo: outcome.question.videoNo ?? null,
         });
       } else if (!outcome.matched && outcome.question) {
         // ★★ R058 (D-252) — 정답에 가까운 틀린 제출만 정규화 글로 남긴다(판정 · 마스킹 · emit 이 다 끝난 뒤 · DB 는 void)

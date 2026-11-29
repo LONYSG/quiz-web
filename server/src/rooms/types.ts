@@ -219,6 +219,8 @@ export interface QuestionLogEntry {
   experiencedCount: number;
   /** ★ R096 — 노래 맞히기 판의 곡(공개된 곡만 — 중단된 곡은 제목 없이 id 만) */
   song?: import('../song/mode.js').SongRevealInfo | { id: string } | null;
+  /** ★★★ R128 — 유튜브 기출이면 그 영상(공개된 문제만) */
+  video?: import('../db/videos.js').VideoRevealView | null;
 }
 
 /**
@@ -298,6 +300,11 @@ export interface CurrentQuestion {
   lateAnswers: LateAnswer[];
   /** ★★★ R096 — 노래 맞히기 곡(방식 song 일 때만) — 판정은 answersNorm 그대로(제목) · 가수 알림 · 공개 정보 */
   song?: import('../song/mode.js').SongQuestion;
+  /**
+   * ★★★ R128 — 유튜브 기출이면 그 영상(문제를 낸 때 airedVideoOf 로 정함 · 아니면 null/없음).
+   *   문제가 나가는 동안 화면에는 badge 만(제목이 정답을 흘릴 수 있다) · 정답 공개 때 제목 · 링크 · 맞힘 점수 2배.
+   */
+  video?: import('../db/videos.js').VideoRef | null;
 }
 
 /** ★★ R103 (D-360) — 한 문항 · 한 사람의 플레이 기록(메모리) */
@@ -334,6 +341,8 @@ export interface Resolution {
   explanation: string | null;
   /** 다음 문제 시작 시각. ★ 마지막 문제면 null 이고 그 즉시 결과로 간다 */
   nextAt: number | null;
+  /** ★★★ R128 — 정답자가 받은 판 점수(보통 1 · 유튜브 기출 2 · 정답자가 없으면 0) */
+  gain?: number;
 }
 
 /**

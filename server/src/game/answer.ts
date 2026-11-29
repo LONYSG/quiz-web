@@ -60,6 +60,8 @@ export interface JudgeOutcome {
     index: number;
     questionId: string;
     startedAt: number;
+    /** ★★★ R128 — 이 문제가 기출이면 그 영상 번호(문제를 낸 때 정함) */
+    videoNo?: number | null;
   } | null;
 }
 
@@ -93,6 +95,7 @@ export function judgeAnswer(room: Room, player: Player, input: JudgeInput): Judg
     index: current.index,
     questionId: current.questionId,
     startedAt: current.startedAt,
+    videoNo: current.video?.no ?? null,
   };
 
   // ── ★ 먼저 문자열 일치를 본다.

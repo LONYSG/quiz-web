@@ -26,6 +26,7 @@ import { minigameView } from '../minigame/engine.js';
 import { liarView } from '../liar/engine.js';
 import { drawView } from '../draw/engine.js';
 import { songResolvedView } from '../song/mode.js';
+import { videoRevealView, type VideoRevealView } from '../db/videos.js';
 import type { CurrentQuestion, ExperienceRate, GameResultData, Player, Room } from './types.js';
 
 export type SnapshotReason = 'join' | 'reconnect' | 'resync';
@@ -166,6 +167,8 @@ export interface QuestionView {
   questionId: string;
   /** ★★★ R096 — 노래 맞히기 곡(미리듣기 · 표지 · 곡 길이 — 제목 · 가수는 resolution.song 에만) · 퀴즈 문항은 null */
   song: { previewUrl: string; cover: string | null; durationMs: number } | null;
+  /** ★★★ R128 — 유튜브 기출 딱지만(제목 · 링크는 resolution.video 에만) */
+  video: { badge: true } | null;
 }
 
 export interface ResolutionView {
@@ -185,6 +188,9 @@ export interface ResolutionView {
   late: { accountId: string; nickname: string; colorIndex: number; diffNs: string }[];
   /** ★★★ R096 — 노래 공개(제목 · 가수 · 연도 · 칩 · 표지) · 퀴즈는 null */
   song: ReturnType<typeof import('../song/mode.js').songResolvedView> | null;
+  /** ★★★ R128 — 유튜브 기출 영상(정답 공개 뒤라 알려도 된다) · 정답자가 받은 판 점수(1 · 기출 2) */
+  video: VideoRevealView | null;
+  gain: number;
 }
 
 export interface ChatView {
@@ -434,6 +440,7 @@ function buildQuestionView(
     hasGeneralHint: q.generalHint !== null,
     questionId: q.questionId,
     song: q.song && room.site === 'friend' ? { previewUrl: q.song.entry.previewUrl, cover: q.song.entry.cover, durationMs: q.song.durationMs } : null,
+    video: q.video ? { badge: true } : null,
   };
 }
 
@@ -455,6 +462,8 @@ function buildResolutionView(room: Room): ResolutionView | null {
     text: q.text,
     late: lateAnswersView(q),
     song: q.song ? songResolvedView(q.song) : null,
+    video: q.video ? videoRevealView(q.video) : null,
+    gain: r.gain ?? (r.reason === 'correct' && r.winnerAccountId ? 1 : 0),
   };
 }
 

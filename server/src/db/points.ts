@@ -17,8 +17,12 @@ export interface PointBalance {
   rewards: number;
   /** ★ R059 — 지급(point_grants — 제보 채택 · 수동 · 띠 …) · ★ R127 혼자 하기 맞힘('solo')은 빼고 아래 solo 로 */
   grants: number;
-  /** ★★ R127 — 혼자 하기 맞힌 문제(point_grants reason 'solo' — 판마다 한 줄) */
+  /** ★★ R127 — 혼자 하기 맞힌 문제(point_grants reason 'solo' — 판마다 한 줄) · ★★★ R128 그 줄에 유튜브 기출 덤이 들어 있다(soloVideo) */
   solo: number;
+  /** ★★★ R128 — 같이 하기 유튜브 기출 덤(맞힌 그때 기출이었던 문제 하나에 +1 — answer_events.video_id) */
+  video: number;
+  /** ★★★ R128 — 혼자 하기 포인트(solo) 가운데 유튜브 기출 덤(보여 주기만 · 합에는 solo 로 이미 들어 있다) */
+  soloVideo: number;
   spent: number;
   balance: number;
 }
@@ -26,6 +30,7 @@ export interface PointBalance {
 /**
  * ★★ R050 (D-234) — 포인트 식 한 곳: 번 것 = answer_events.accepted 수 + minigame_rewards 합 · 쓴 것 = point_spends 합.
  *   ★ R127 — + point_grants 를 두 갈래(grants · solo — 혼자 하기 맞힘)로. 잔액은 갈래 합 그대로(나눠 보이기만).
+ *   ★★★ R128 — + video(같이 하기 기출 덤 = 맞힌 그때 기출이었던 맞힘 수 · answer_events.video_id) · solo_video 는 solo 안의 기출 덤(보여 주기만 · 합에 안 더함).
  *   `$1` = 계정 id. 열: correct · rewards · grants · solo · spent (text). 샵(잔액 · 뽑기 트랜잭션)과 /api/me/points 가 같은 식을 쓴다.
  */
 export const POINTS_SQL = `SELECT
@@ -33,9 +38,12 @@ export const POINTS_SQL = `SELECT
        (SELECT coalesce(sum(amount), 0) FROM minigame_rewards WHERE account_id = $1)::text AS rewards,
        (SELECT coalesce(sum(amount), 0) FROM point_grants WHERE account_id = $1 AND reason <> 'solo')::text AS grants,
        (SELECT coalesce(sum(amount), 0) FROM point_grants WHERE account_id = $1 AND reason = 'solo')::text AS solo,
-       (SELECT coalesce(sum(amount), 0) FROM point_spends WHERE account_id = $1)::text AS spent`;
+       (SELECT coalesce(sum(amount), 0) FROM point_spends WHERE account_id = $1)::text AS spent,
+       (SELECT count(*) FROM answer_events WHERE account_id = $1 AND accepted AND video_id IS NOT NULL)::text AS video,
+       (SELECT count(*) FROM solo_answers a JOIN point_grants g ON g.reason = 'solo' AND g.ref_type = 'solo_run' AND g.ref_id = a.run_id
+         WHERE g.account_id = $1 AND a.correct AND a.video_id IS NOT NULL)::text AS solo_video`;
 
-export type PointsRow = { correct?: string; rewards?: string; grants?: string; solo?: string; spent?: string };
+export type PointsRow = { correct?: string; rewards?: string; grants?: string; solo?: string; spent?: string; video?: string; solo_video?: string };
 
 export function pointsFromRow(row: PointsRow | undefined): PointBalance {
   const correct = Number(row?.correct ?? 0);
@@ -43,8 +51,10 @@ export function pointsFromRow(row: PointsRow | undefined): PointBalance {
   const grants = Number(row?.grants ?? 0);
   const solo = Number(row?.solo ?? 0);
   const spent = Number(row?.spent ?? 0);
-  const earned = correct + rewards + grants + solo;
-  return { earned, correct, rewards, grants, solo, spent, balance: earned - spent };
+  const video = Number(row?.video ?? 0);
+  const soloVideo = Number(row?.solo_video ?? 0);
+  const earned = correct + video + rewards + grants + solo;
+  return { earned, correct, rewards, grants, solo, video, soloVideo, spent, balance: earned - spent };
 }
 
 export async function getPoints(accountId: string): Promise<PointBalance> {

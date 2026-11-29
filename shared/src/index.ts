@@ -18,6 +18,7 @@ export * from './emojiText.js';
 export * from './answerFlex.js';
 // ★★★ R125 — 혼자 하기 정답 지문(맞힌 답 바로 "정답!")
 export * from './soloSure.js';
+export * from './video.js';
 export * from './nearMiss.js';
 export type { MaskResult } from './mask.js';
 export {

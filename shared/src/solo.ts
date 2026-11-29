@@ -263,6 +263,8 @@ export function soloItemsCost(c: SoloItemCounts): number {
 
 /** ★★ R127 — 혼자 하기 맞힌 문제 하나에 1P(등급 · 걸린 시간 · 아이템과 무관 · 넘기기 · 시간 끝 · 자리 비움은 0P) — 띠 포인트는 따로 */
 export const SOLO_POINTS_PER_CORRECT = 1;
+/** ★★★ R128 D — 해설 때 일시정지 단축키(PC · 지금 단축키와 안 겹침) */
+export const SOLO_PAUSE_KEY = 'Alt+P';
 
 export interface SoloQuestionView {
   /** 이 판의 몇 번째 문제(1부터) — 답 · 나감 신호에 같이 보낸다(늦게 온 답을 버린다) */
@@ -288,6 +290,8 @@ export interface SoloQuestionView {
    *   지문은 서버 판정과 똑같다(soloSure 머리) · 정답 글자는 가지 않는다 · 판정 · 점수 · 목숨의 정본은 그대로 서버(solo.result).
    */
   sure?: SoloSure;
+  /** ★★★ R128 — 유튜브 기출 딱지만(제목 · 링크는 정답 뒤 SoloResultView.video) · 기출이 아니면 없음/null */
+  video?: import('./video.js').VideoBadge | null;
 }
 
 export interface SoloResultView {
@@ -306,6 +310,12 @@ export interface SoloResultView {
   explainUntil?: number;
   /** 맞힌 때 걸린 ms */
   ms: number | null;
+  /** ★★★ R128 — 유튜브 기출이면 그 영상(정답 뒤라 알려도 된다 · 맞혀도 틀려도 넘겨도) */
+  video?: import('./video.js').VideoReveal | null;
+  /** ★★★ R128 — 이 문제로 받은 포인트(맞힘 1 · 기출 맞힘 2 · 아니면 0) */
+  points?: number;
+  /** ★★★ R128 D — 해설 때 멈췄다(멈춘 때 · 서버 시계) — 이어 하면 없어진다 */
+  pausedAt?: number | null;
 }
 
 export interface SoloWrongView {
@@ -314,6 +324,8 @@ export interface SoloWrongView {
   answer: string;
   explanation: string | null;
   end: SoloQuestionEnd;
+  /** ★★★ R128 — 유튜브 기출이면 그 영상(끝 화면 틀린 문제 옆 작은 링크) */
+  video?: import('./video.js').VideoReveal | null;
 }
 
 export interface SoloBeltChange {
@@ -334,7 +346,7 @@ export interface SoloEndView {
   /** 띠(BELT 스위치를 켰을 때만 · 아니면 undefined) */
   belt?: { step: number | null; next: { step: number; need: number } | null; change: SoloBeltChange | null };
   /** ★★ R127 — 이 판에서 받은 포인트: 맞힌 문제(solo) + 띠(belt) — 끝 화면 "얻은 포인트" 줄 */
-  earned?: { solo: number; belt: number };
+  earned?: { solo: number; belt: number; video?: number };
   wrongs: SoloWrongView[];
 }
 
@@ -347,4 +359,6 @@ export interface SoloMeView {
   next?: { step: number; need: number } | null;
   /** 지금 도는 판이 있으면 true(다른 탭 · 새로 고침 — 화면이 이어받는다) */
   running: boolean;
+  /** ★★★ R128 D — 해설 때 멈춘 판이 있으면 true(서버를 다시 켜도 남는다 — 혼자 하기에 들어오면 이어 할지 묻는다) */
+  paused?: boolean;
 }

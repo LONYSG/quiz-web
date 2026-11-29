@@ -10,6 +10,7 @@
 //   ★ 문제를 낼 때는 메모리만 본다(DB 조회 없음 · 동기). 표가 없으면(0044 전) 빈 한 벌 — 게임은 그대로 돈다.
 // =============================================================================
 
+import type { VideoReveal } from '@quiz/shared';
 import { query } from './pool.js';
 
 /** 영상 하나(메모리) */
@@ -28,14 +29,8 @@ export interface VideoRef {
   t: number;
 }
 
-/** 정답 공개 때 화면에 보내는 것(B-3) */
-export interface VideoRevealView {
-  no: number;
-  title: string;
-  date: string | null;
-  url: string;
-  t: number;
-}
+/** 정답 공개 때 화면에 보내는 것(B-3 · shared VideoReveal) */
+export type VideoRevealView = VideoReveal;
 
 interface VideoMap {
   fp: string;

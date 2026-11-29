@@ -54,6 +54,13 @@ import { winnerAnswerOf } from './answer.js';
 import type { CurrentQuestion, GameResultData, Player, Room } from '../rooms/types.js';
 import { SONG_MODE } from '@quiz/shared';
 import { closeSongRun, pickNextSong, recordSongResolved, songAnswerSets, songRevealOf, songResolvedView, type SongRun } from '../song/mode.js';
+import { airedVideoOf, videoRevealView } from '../db/videos.js';
+import { VIDEO_SCORE_MULT } from '@quiz/shared';
+
+/** ★★★ R128 — 이 문제를 맞힌 사람이 받는 판 점수(보통 1 · 유튜브 기출 2 — 찬종 2026-11-29 "같이하기에서 점수도 2배로") */
+export function questionGain(current: Pick<CurrentQuestion, 'video'>): number {
+  return current.video ? VIDEO_SCORE_MULT : 1;
+}
 
 /** ★ R096 — 노래 맞히기 곡 길이(검사 봇은 짧게 — 값만 다르고 경로는 같다) */
 const SONG_PLAY_MS = Number(process.env.SONG_MODE_PLAY_MS ?? SONG_MODE.PLAY_MS);
@@ -169,6 +176,8 @@ ${normalizeAnswer(q.explanation ?? '')}`;
     lateAnswers: [],
     // ★ R103 (D-360) — 그 뒤 들어온 사람 = joined_mid
     startParticipants: new Set(participantIds),
+    // ★★★ R128 — 유튜브 기출(낸 때 공개된 영상만 · 메모리 조회 · 동기)
+    video: airedVideoOf(q.id, now),
   };
 
   room.currentQuestion = current;
@@ -302,6 +311,8 @@ function broadcastQuestionStarted(room: Room, current: CurrentQuestion): void {
     questionId: current.questionId,
     // ★★★ R096 — 노래 맞히기: 미리듣기 · 앨범 표지(시계 공개 힌트 — C-3 · 표지 자체가 설계상 힌트다) · 곡 길이. 제목 · 가수는 공개 뒤에만
     song: current.song && room.site === 'friend' ? { previewUrl: current.song.entry.previewUrl, cover: current.song.entry.cover, durationMs: current.song.durationMs } : null,
+    // ★★★ R128 — 유튜브 기출 딱지만(영상 번호 · 제목은 정답 공개 때 — 제목이 정답을 흘릴 수 있다)
+    video: current.video ? { badge: true } : null,
     state: room.state,
   };
   emitRoomPerPlayer(room, 'question.started', base, (player) =>
@@ -393,10 +404,11 @@ export function resolveQuestionSync(
   const now = Date.now();
   const isLast = current.index >= game.totalQuestions;
 
-  // ── 점수 (guide 14절: 정답자에게 +1)
-  if (reason === 'correct' && winnerAccountId) {
+  // ── 점수 (guide 14절: 정답자에게 +1 · ★★★ R128 유튜브 기출은 +2 — 찬종 "유튜브 프리미엄" · 다른 덤(팀전 보너스 · 미니게임)은 그대로)
+  const gain = reason === 'correct' && winnerAccountId ? questionGain(current) : 0;
+  if (gain > 0 && winnerAccountId) {
     const winner = room.players.get(winnerAccountId);
-    if (winner) winner.score += 1;
+    if (winner) winner.score += gain;
   }
   // ★ R096 — 노래: 맞힌 시간(공개 줄 "n초 만에")
   if (current.song) current.song.winnerMs = reason === 'correct' ? now - current.startedAt : null;
@@ -435,6 +447,7 @@ export function resolveQuestionSync(
     responseMs: reason === 'correct' ? now - current.startedAt : null,
     experiencedCount: current.experiencedAccountIds.size,
     ...(current.song ? { song: songRevealOf(current.song.entry) } : {}),
+    ...(current.video ? { video: videoRevealView(current.video) } : {}),
   });
 
   // ── 상태 전이. ★★ R034 (Q-17 개정) — 마지막 문제도 5초를 기다린 뒤 결과로 간다 (T10).
@@ -455,6 +468,7 @@ export function resolveQuestionSync(
     winnerAnswer,
     explanation: current.explanation,
     nextAt,
+    gain,
   };
   room.state = 'QUESTION_RESOLVED';
 
@@ -480,6 +494,9 @@ export function resolveQuestionSync(
     nextAt,
     // ★★★ R096 — 노래 공개(제목 · 가수 · 연도 · 칩 · 표지)
     song: current.song ? songResolvedView(current.song) : null,
+    // ★★★ R128 — 유튜브 기출: 영상 번호 · 제목 · 날짜 · 그 문제 시각 링크(정답 공개 뒤에만) · 정답자가 받은 점수
+    video: current.video ? videoRevealView(current.video) : null,
+    gain,
     state: room.state,
   });
 
@@ -953,6 +970,7 @@ export function recordAnswerEvent(
     questionIndex: number;
     questionId: string;
     startedAt: number;
+    videoNo?: number | null;
   },
 ): void {
   const game = room.game;
@@ -970,6 +988,8 @@ export function recordAnswerEvent(
       wasEligible: input.wasEligible,
       accepted: input.accepted,
       rejectReason: input.rejectReason,
+      // ★★★ R128 — 맞힌 그때 기출이었는지(포인트 덤 +1P · 뒤에 영상이 바뀌어도 지난 기록은 그대로)
+      videoId: input.accepted ? (input.videoNo ?? null) : null,
     }),
   );
 }

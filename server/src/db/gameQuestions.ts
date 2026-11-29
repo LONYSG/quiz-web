@@ -112,12 +112,14 @@ export async function insertAnswerEvent(input: {
   wasEligible: boolean;
   accepted: boolean;
   rejectReason: AnswerRejectReason | null;
+  /** ★★★ R128 — 맞힌 그때 기출이었던 영상(대표 · accepted 일 때만 · 아니면 null) — 포인트 덤(+1P)이 이 값으로 정해진다 */
+  videoId?: number | null;
 }): Promise<void> {
   await query(
     `INSERT INTO answer_events
        (game_id, question_index, question_id, account_id,
-        submitted_seq, response_ms, matched, was_eligible, accepted, reject_reason)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
+        submitted_seq, response_ms, matched, was_eligible, accepted, reject_reason, video_id)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)`,
     [
       input.gameId,
       input.questionIndex,
@@ -129,6 +131,7 @@ export async function insertAnswerEvent(input: {
       input.wasEligible,
       input.accepted,
       input.rejectReason,
+      input.accepted ? (input.videoId ?? null) : null,
     ],
   );
 }

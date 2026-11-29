@@ -9,7 +9,7 @@ import { beltNextNeed, type SoloMeView } from '@quiz/shared';
 import { config } from '../config.js';
 import { readSessionToken, resolveSession } from '../auth/session.js';
 import { readBeltCard, readSoloMe } from '../solo/db.js';
-import { soloRunning } from '../solo/engine.js';
+import { soloPausedExists, soloRunning } from '../solo/engine.js';
 
 export const soloRouter = Router();
 
@@ -23,6 +23,8 @@ soloRouter.get('/me', async (req, res, next) => {
       best: me.best,
       runs: me.runs,
       running: soloRunning(session.accountId),
+      // ★★★ R128 D — 해설 때 멈춘 판(메모리 · DB) — 혼자 하기에 들어오면 이어 할지 묻는다
+      paused: config.solo ? await soloPausedExists(session.accountId) : false,
       ...(config.belt ? { belt: me.belt, next: beltNextNeed(me.belt, me.best) } : {}),
     };
     res.setHeader('Cache-Control', 'no-store');

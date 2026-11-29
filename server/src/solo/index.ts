@@ -4,6 +4,8 @@
 //   화면 → 서버: solo.start { items? } · solo.answer { n, text } · solo.away { n } · solo.quit {} · solo.sync {} · ★ R123 solo.item { n, kind } · solo.next { n, skip? }(R126 skip = 곧바로 다음 문제)
 //   서버 → 화면: solo.started { lives, firstAt }(★ R124 카운트다운 끝 · 첫 문제가 나가는 때) · solo.question · solo.result · solo.end · solo.state(다시 붙음) · solo.none(도는 판 없음) ·
 //               ★ R123 solo.wrong { n }(틀린 답 즉시) · solo.item { n, kind, text, items } · solo.count { n, countAt, nextAt }(해설 중 Enter)
+//   ★★★ R128 D — 화면 → 서버: solo.pause { n, why }(해설 때만) · solo.resume {} / 서버 → 화면: solo.paused { n, pausedAt, why } · solo.resumed { firstAt, lives, correct } ·
+//               solo.state 에 pausedAt(멈춘 판) · 멈춘 판은 서버를 다시 켜도 solo.sync · 접속 때 DB 에서 되살아난다
 //   ★ 방에 있는 사람은 솔로를 시작할 수 없고, 솔로 중에는 방에 들어갈 수 없다(방 쪽은 socket/index.ts 가 soloRunning 을 본다).
 // =============================================================================
 
@@ -12,7 +14,7 @@ import { SOLO, isSoloItemKind, soloItemCounts, type SoloItemCounts, type SoloIte
 import { config } from '../config.js';
 import { getRoomOfAccount } from '../rooms/registry.js';
 import { on, parseObject, sayError, type SocketData } from '../socket/guard.js';
-import { attachSolo, soloAnswer, soloAway, soloItem, soloNext, soloQuit, startSolo } from './engine.js';
+import { attachSoloOrPaused, isPauseWhy, soloAnswer, soloAway, soloItem, soloNext, soloPause, soloQuit, soloResume, startSolo } from './engine.js';
 
 const OFF = '혼자 하기가 아직 열리지 않았어요.';
 const nOf = (obj: Record<string, unknown> | null): number | null => (obj && typeof obj.n === 'number' && Number.isInteger(obj.n) && obj.n > 0 && obj.n < 100_000 ? obj.n : null);
@@ -104,8 +106,31 @@ export function registerSoloHandlers(socket: Socket): void {
     if (!soloQuit(session.accountId)) s.emit('solo.none', {});
   });
 
-  on<Record<string, never>>(socket, 'solo.sync', { parse: () => ({}) }, ({ socket: s, session }) => {
+  // ★★★ R128 D — 메모리에 없으면 DB 의 멈춘 판을 되살려 붙인다(서버를 다시 켠 뒤 · 다른 기기)
+  on<Record<string, never>>(socket, 'solo.sync', { parse: () => ({}) }, async ({ socket: s, session }) => {
     if (!config.solo) return sayError(s, 'INVALID_STATE', OFF);
-    if (!attachSolo(s, session.accountId)) s.emit('solo.none', {});
+    if (!(await attachSoloOrPaused(s, session.accountId))) s.emit('solo.none', {});
+  });
+
+  // ★★★ R128 D — 해설 때 일시정지(단추 · Alt+P · 화면 밖 · 유튜브 링크) · 이어 하기
+  on<{ n: number; why: 'button' | 'away' | 'disconnect' | 'link' }>(
+    socket,
+    'solo.pause',
+    {
+      parse: (raw) => {
+        const o = parseObject(raw);
+        const n = nOf(o);
+        return n === null ? null : { n, why: isPauseWhy(o?.why) ? o!.why : 'button' };
+      },
+    },
+    ({ session, payload }) => {
+      if (!config.solo) return;
+      soloPause(session.accountId, payload.n, payload.why, Date.now());
+    },
+  );
+  on<Record<string, never>>(socket, 'solo.resume', { parse: () => ({}) }, ({ socket: s, session }) => {
+    if (!config.solo) return sayError(s, 'INVALID_STATE', OFF);
+    if (getRoomOfAccount(session.accountId)) return sayError(s, 'ALREADY_HAS_ROOM', '방에서 나온 뒤 이어 할 수 있어요.');
+    if (!soloResume(session.accountId, Date.now())) s.emit('solo.none', {});
   });
 }

@@ -9,7 +9,7 @@
 //     한 판에 한 줄(point_grants_solo_uq · 0043) · 새 코드가 연 판만(flags.pays — 지난 판은 소급하지 않는다).
 // =============================================================================
 
-import { BELT_VERSION, SOLO, SOLO_POINTS_PER_CORRECT, SOLO_RAMP_VERSION, beltPointsDue, nextBeltStep, type SoloEndReason, type SoloQuestionEnd } from '@quiz/shared';
+import { BELT_VERSION, SOLO, SOLO_POINTS_PER_CORRECT, VIDEO_POINTS, SOLO_RAMP_VERSION, beltPointsDue, nextBeltStep, type SoloEndReason, type SoloQuestionEnd } from '@quiz/shared';
 import { getPool, query } from '../db/pool.js';
 
 export async function insertSoloRun(a: { accountId: string; device: string | null; site: string | null; skipLogin: string; belt: boolean }): Promise<string> {
@@ -54,14 +54,16 @@ export interface SoloAnswerRow {
   wrongCount: number;
   wrongTexts: string[];
   away: boolean;
+  /** ★★★ R128 — 맞힌 그때 기출이었던 영상(맞힌 문제만 · 아니면 null) — 판 끝 포인트 덤이 이 값으로 정해진다 */
+  videoId: number | null;
 }
 
 export async function insertSoloAnswer(a: SoloAnswerRow): Promise<void> {
   await query(
-    `INSERT INTO solo_answers (run_id, n, question_id, grade, text_hash, shown_at, limit_ms, correct, "end", ms, first_ms, wrong_count, wrong_texts, away, items)
-     VALUES ($1, $2, $3, $4, $5, to_timestamp($6 / 1000.0), $7, $8, $9, $10, $11, $12, $13, $14, $15)
+    `INSERT INTO solo_answers (run_id, n, question_id, grade, text_hash, shown_at, limit_ms, correct, "end", ms, first_ms, wrong_count, wrong_texts, away, items, video_id)
+     VALUES ($1, $2, $3, $4, $5, to_timestamp($6 / 1000.0), $7, $8, $9, $10, $11, $12, $13, $14, $15, $16)
      ON CONFLICT (run_id, n) DO NOTHING`,
-    [a.runId, a.n, a.questionId, a.grade, a.textHash, a.shownAt, a.limitMs, a.correct, a.end, a.ms, a.firstMs, Math.min(a.wrongCount, 32767), a.wrongTexts.length ? a.wrongTexts : null, a.away, a.items.length ? a.items : null],
+    [a.runId, a.n, a.questionId, a.grade, a.textHash, a.shownAt, a.limitMs, a.correct, a.end, a.ms, a.firstMs, Math.min(a.wrongCount, 32767), a.wrongTexts.length ? a.wrongTexts : null, a.away, a.items.length ? a.items : null, a.correct ? a.videoId : null],
   );
 }
 
@@ -71,8 +73,10 @@ export interface SoloFinish {
   beltBefore: number | null;
   beltAfter: number | null;
   points: number;
-  /** ★★ R127 — 이 판의 맞힌 문제 포인트(이미 준 판이면 0) */
+  /** ★★ R127 — 이 판의 맞힌 문제 포인트(이미 준 판이면 0) · ★★★ R128 유튜브 기출 덤까지 담은 한 줄 */
   soloPoints: number;
+  /** ★★★ R128 — soloPoints 가운데 유튜브 기출 덤(보여 주기만) */
+  videoPoints: number;
 }
 
 /** ★★ R127 — 판 하나의 맞힘 포인트 한 줄(이미 있으면 넘어감 · 0 이면 줄 없음) — 판 끝 트랜잭션 안에서 */
@@ -96,6 +100,8 @@ export async function finishSoloRun(a: {
   belt: boolean;
   /** ★ R123 — 아이템 기록(산 것 · 쓴 것 · 값 · 돌려준 것) */
   items?: Record<string, unknown> | null;
+  /** ★★★ R128 — 맞힌 그때 기출이었던 문제 수(덤 +1P씩 · R127 의 같은 한 줄에 담는다) */
+  videoCorrect?: number;
 }): Promise<SoloFinish> {
   const client = await getPool().connect();
   try {
@@ -120,18 +126,23 @@ export async function finishSoloRun(a: {
       }
     }
     // ★★ R127 — 맞힌 문제 1P씩(띠 포인트와 따로 · 한 판에 한 번)
-    const sg = await client.query<{ amount: number }>(SOLO_GRANT_SQL, [a.accountId, a.correct * SOLO_POINTS_PER_CORRECT, a.runId, `혼자 하기 맞힘 ${a.correct}`]);
+    // ★★★ R128 — 유튜브 기출 덤(맞힌 그때 기출이었던 문제마다 +1P · 같은 한 줄 · 내역 글에 갈래)
+    const vc = Math.max(0, Math.min(a.videoCorrect ?? 0, a.correct));
+    const vBonus = vc * (VIDEO_POINTS - SOLO_POINTS_PER_CORRECT);
+    const sg = await client.query<{ amount: number }>(SOLO_GRANT_SQL, [a.accountId, a.correct * SOLO_POINTS_PER_CORRECT + vBonus, a.runId, `혼자 하기 맞힘 ${a.correct}${vc > 0 ? ` (유튜브 기출 ${vc} · +${vBonus})` : ''}`]);
     const soloPoints = Number(sg.rows[0]?.amount ?? 0);
+    const videoPoints = soloPoints > 0 ? vBonus : 0;
     await client.query(
       `UPDATE accounts SET solo_best = $2, belt_step = $3, belt_at = CASE WHEN $3::smallint IS DISTINCT FROM belt_step THEN now() ELSE belt_at END WHERE id = $1`,
       [a.accountId, best, beltAfter],
     );
     await client.query(
-      `UPDATE solo_runs SET ended_at = now(), correct = $2, asked = $3, end_reason = $4, flags = flags || $5::jsonb, best_before = $6, belt_before = $7, belt_after = $8, items = coalesce($9::jsonb, items) WHERE id = $1`,
+      `UPDATE solo_runs SET ended_at = now(), correct = $2, asked = $3, end_reason = $4, flags = flags || $5::jsonb, best_before = $6, belt_before = $7, belt_after = $8, items = coalesce($9::jsonb, items),
+              paused_at = NULL, pause_state = NULL WHERE id = $1`,
       [a.runId, a.correct, a.asked, a.reason, JSON.stringify(a.flags), bestBefore, beltBefore, a.belt ? beltAfter : null, a.items ? JSON.stringify(a.items) : null],
     );
     await client.query('COMMIT');
-    return { best, bestBefore, beltBefore, beltAfter, points, soloPoints };
+    return { best, bestBefore, beltBefore, beltAfter, points, soloPoints, videoPoints };
   } catch (err) {
     await client.query('ROLLBACK').catch(() => undefined);
     throw err;
@@ -207,6 +218,7 @@ async function refundRestartedItems(): Promise<void> {
 /**
  * 부팅 정리 — 열린 솔로 판 닫기(그 판의 기록은 최고 기록 · 띠에 넣지 않는다 — server_restart) · 틀린 답 글 90일
  *   ★★ R127 — 맞힌 문제 포인트는 이 길에서도 준다(닫기와 같은 한 문장 · 새 코드가 연 판만(flags.pays) · 한 판에 한 줄).
+ *   ★★★ R128 — 유튜브 기출 덤도 같은 줄에(solo_answers.video_id) · 해설 때 멈춘 판(paused_at)은 닫지 않는다(서버를 다시 켜도 이어 한다).
  */
 export async function closeOpenSoloRuns(): Promise<number> {
   try {
@@ -215,22 +227,49 @@ export async function closeOpenSoloRuns(): Promise<number> {
          UPDATE solo_runs s SET ended_at = now(), end_reason = 'server_restart',
                 correct = coalesce((SELECT count(*) FROM solo_answers a WHERE a.run_id = s.id AND a.correct), 0),
                 asked = coalesce((SELECT count(*) FROM solo_answers a WHERE a.run_id = s.id), 0)
-          WHERE ended_at IS NULL
-          RETURNING s.id, s.account_id, s.correct, s.flags
+          WHERE ended_at IS NULL AND paused_at IS NULL
+          RETURNING s.id, s.account_id, s.correct, s.flags,
+                    coalesce((SELECT count(*) FROM solo_answers a WHERE a.run_id = s.id AND a.correct AND a.video_id IS NOT NULL), 0) AS vc
        ), granted AS (
          INSERT INTO point_grants (account_id, amount, reason, ref_type, ref_id, note, seen_at)
-         SELECT account_id, correct * $1, 'solo', 'solo_run', id, '혼자 하기 맞힘 ' || correct || ' (서버 다시 켬)', now()
+         SELECT account_id, correct * $1 + vc * ($2 - $1), 'solo', 'solo_run', id,
+                '혼자 하기 맞힘 ' || correct || CASE WHEN vc > 0 THEN ' (유튜브 기출 ' || vc || ' · +' || (vc * ($2 - $1)) || ')' ELSE '' END || ' (서버 다시 켬)', now()
            FROM closed WHERE correct > 0 AND flags ->> 'pays' = '1'
          ON CONFLICT (ref_type, ref_id) WHERE reason = 'solo' DO NOTHING
          RETURNING id
        )
        SELECT id FROM closed`,
-      [SOLO_POINTS_PER_CORRECT],
+      [SOLO_POINTS_PER_CORRECT, VIDEO_POINTS],
     );
     await query(`UPDATE solo_answers SET wrong_texts = NULL WHERE wrong_texts IS NOT NULL AND created_at < now() - interval '90 days'`);
     await refundRestartedItems();
     return r.rowCount ?? 0;
   } catch {
     return 0;
+  }
+}
+
+// =============================================================================
+// ★★★ R128 D — 해설 때 멈춘 판(찬종 "언제든지 이어할 수 있다") — 멈춘 판만 DB 에 둔다(서버를 다시 켜도 이어 하게)
+//   pause_state = 엔진이 판을 되살릴 때 쓰는 것(목숨 · 맞힌 수 · 문제 차례 · 남은 아이템 · 본 문제 · 해설 중인 문제의 결과 화면)
+// =============================================================================
+export async function savePausedRun(runId: string, state: Record<string, unknown>): Promise<void> {
+  await query(`UPDATE solo_runs SET paused_at = now(), pause_state = $2::jsonb WHERE id = $1 AND ended_at IS NULL`, [runId, JSON.stringify(state)]);
+}
+export async function clearPausedRun(runId: string): Promise<void> {
+  await query(`UPDATE solo_runs SET paused_at = NULL, pause_state = NULL WHERE id = $1`, [runId]);
+}
+/** 이 계정의 멈춘 판(열린 판 가운데 가장 새것) — 없으면 null · 0044 전이면 null */
+export async function readPausedRun(accountId: string): Promise<{ runId: string; pausedAt: number; state: Record<string, unknown> } | null> {
+  try {
+    const r = await query<{ id: string; paused_at: Date; pause_state: Record<string, unknown> | null }>(
+      `SELECT id::text, paused_at, pause_state FROM solo_runs WHERE account_id = $1 AND ended_at IS NULL AND paused_at IS NOT NULL ORDER BY id DESC LIMIT 1`,
+      [accountId],
+    );
+    const x = r.rows[0];
+    if (!x || !x.pause_state) return null;
+    return { runId: x.id, pausedAt: x.paused_at.getTime(), state: x.pause_state };
+  } catch {
+    return null;
   }
 }

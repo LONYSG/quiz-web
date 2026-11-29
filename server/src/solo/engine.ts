@@ -16,6 +16,8 @@ import type { Socket } from 'socket.io';
 import {
   SOLO,
   SOLO_ITEMS,
+  SOLO_POINTS_PER_CORRECT,
+  VIDEO_POINTS,
   NO_SOLO_ITEMS,
   generateHint,
   soloExplainMs,
@@ -48,7 +50,8 @@ import { finishSoloRun, insertSoloAnswer, insertSoloRun, recentSoloQuestionIds, 
 import { buildSoloPool, pickSoloQuestion } from './select.js';
 import { setBelt } from './belts.js';
 import { setSpendAmount, setSpendRef, spendPoints } from '../db/points.js';
-import { setSoloRunItems } from './db.js';
+import { setSoloRunItems, savePausedRun, clearPausedRun, readPausedRun } from './db.js';
+import { airedVideoOf, videoRevealView, type VideoRef } from '../db/videos.js';
 
 interface SoloQ {
   n: number;
@@ -70,6 +73,8 @@ interface SoloQ {
   initial: string | null;
   /** ★★★ R125 — 정답 지문 · 잠근 정답 상자(화면이 맞음 · 틀림을 곧바로 안다 · R124 probe 를 갈음) */
   sure: SoloSure;
+  /** ★★★ R128 — 유튜브 기출이면 그 영상(낸 때 정함) */
+  video: VideoRef | null;
 }
 
 interface SoloRun {
@@ -87,7 +92,11 @@ interface SoloRun {
   recent: Set<string>;
   shownNorm: string;
   wrongs: SoloWrongView[];
-  flags: { fast: number; away: number; awayBetween: number; repeats: number; gradeFallback: number; reconnects: number };
+  flags: { fast: number; away: number; awayBetween: number; repeats: number; gradeFallback: number; reconnects: number; pauses: number; pausedMs: number; restored: number };
+  /** ★★★ R128 — 맞힌 그때 기출이었던 문제 수(판 끝 포인트 덤) */
+  videoCorrect: number;
+  /** ★★★ R128 D — 해설 때 멈춤(멈춘 때 · 까닭) · null = 안 멈춤 */
+  paused: { at: number; why: PauseWhy } | null;
   timer: ReturnType<typeof setTimeout> | null;
   dropTimer: ReturnType<typeof setTimeout> | null;
   disconnectedAt: number | null;
@@ -106,8 +115,10 @@ const runs = new Map<string, SoloRun>();
 const busy = new Set<string>();
 const startsPerAccount = new WindowCounter(60 * 60_000, SOLO.RUNS_PER_HOUR);
 
+/** 도는 판이 있나(방에 못 들어감) — ★★★ R128 해설 때 멈춘 판은 세지 않는다(시간 제한 없이 기다리는 판 · 방은 갈 수 있다) */
 export function soloRunning(accountId: string): boolean {
-  return runs.has(accountId) || busy.has(accountId);
+  const r = runs.get(accountId);
+  return (r !== undefined && r.paused === null) || busy.has(accountId);
 }
 /** 검사 · 기동 로그용 */
 export function soloRunCount(): number {
@@ -156,6 +167,7 @@ function questionView(run: SoloRun, c: SoloQ): SoloQuestionView {
     hint: c.hint,
     initial: c.initial,
     sure: c.sure,
+    video: c.video ? { badge: true } : null,
   };
 }
 
@@ -172,6 +184,8 @@ export async function startSolo(socket: Socket, accountId: string, site: string 
     attachSolo(socket, accountId);
     return null;
   }
+  // ★★★ R128 D — 멈춘 판(서버를 다시 켠 뒤 DB 에만 있음)이 있으면 새 판 대신 그 판을 보여 준다(이어 할지 · 그만두고 새로)
+  if (await attachSoloOrPaused(socket, accountId)) return null;
   if (busy.has(accountId)) return { code: 'BUSY', message: '잠시 뒤 다시 해 주세요.' };
   if (!startsPerAccount.hit(accountId)) return { code: 'RATE', message: '한 시간에 30판까지예요. 잠시 뒤 다시 해 주세요.' };
   busy.add(accountId);
@@ -216,7 +230,9 @@ export async function startSolo(socket: Socket, accountId: string, site: string 
       recent,
       shownNorm: '',
       wrongs: [],
-      flags: { fast: 0, away: 0, awayBetween: 0, repeats: 0, gradeFallback: 0, reconnects: 0 },
+      flags: { fast: 0, away: 0, awayBetween: 0, repeats: 0, gradeFallback: 0, reconnects: 0, pauses: 0, pausedMs: 0, restored: 0 },
+      videoCorrect: 0,
+      paused: null,
       timer: null,
       dropTimer: null,
       disconnectedAt: null,
@@ -256,9 +272,13 @@ export function attachSolo(socket: Socket, accountId: string): boolean {
     lives: run.lives,
     correct: run.correct,
     question: c && !c.resolved ? questionView(run, c) : null,
-    last: c && c.resolved ? run.last : null,
-    firstAt: c ? null : run.firstAt,
+    last: c && c.resolved && run.firstAt === null ? run.last : null,
+    // ★★★ R128 — 이어 하기 카운트다운 중이면(c 는 해설이 끝난 문제) 그 끝 시각도
+    firstAt: run.firstAt,
+    // ★★★ R128 D — 멈춘 판이면 멈춘 때(화면은 정답 · 해설 · 영상 줄 + "일시정지됨 · [이어 하기]")
+    pausedAt: run.paused?.at ?? null,
   });
+  if (run.paused) return true;
   if (run.waitingNext) {
     run.waitingNext = false;
     nextQuestion(run);
@@ -270,6 +290,11 @@ export function attachSolo(socket: Socket, accountId: string): boolean {
 export function soloDisconnected(accountId: string, socketId: string): void {
   const run = runs.get(accountId);
   if (!run || run.socketId !== socketId) return;
+  // ★★★ R128 D — 해설 때 끊겼으면(창을 닫음 · 다른 앱) 그 자리에서 멈춘다 — 30초 시계를 쓰지 않는다(언제든지 이어 하기)
+  if (run.paused || pauseRun(run, 'disconnect') === 'ok') {
+    run.disconnectedAt = Date.now();
+    return;
+  }
   run.disconnectedAt = Date.now();
   if (run.dropTimer) clearTimeout(run.dropTimer);
   run.dropTimer = setTimeout(() => {
@@ -326,6 +351,7 @@ function nextQuestion(run: SoloRun): void {
     hint: null,
     initial: null,
     sure: makeSoloSure(answerTags(norms, flex), { answer: q.displayAnswer, explanation: q.explanation }, (k) => randomBytes(k)),
+    video: airedVideoOf(q.id, now),
   };
   run.cur = c;
   run.last = null;
@@ -393,6 +419,13 @@ export function soloNext(accountId: string, n: number, now = Date.now(), skip = 
   const run = runs.get(accountId);
   const c = run?.cur;
   if (!run || !c || c.n !== n || !c.resolved || run.nextAt === null) return;
+  // ★★★ R128 D-3 — 멈춘 판에서 [다음 문제] · Enter = 이어 하기(3 · 2 · 1 뒤 새 문제)
+  if (run.paused) {
+    resumeRun(run, now);
+    return;
+  }
+  // 이어 하기 카운트다운 중에는 아무것도 안 함(돌아오자마자 문제가 튀어나오지 않게)
+  if (run.firstAt !== null) return;
   if (skip) {
     if (run.timer) clearTimeout(run.timer);
     run.timer = null;
@@ -418,7 +451,11 @@ export function soloAway(accountId: string, n: number): void {
   if (c && c.n === n && !c.resolved) {
     run.flags.away += 1;
     resolve(run, 'away');
-  } else run.flags.awayBetween += 1;
+  } else {
+    run.flags.awayBetween += 1;
+    // ★★★ R128 D-2 — 해설 때 화면 밖으로 나갔다(탭 가림 · 초점 잃음 · 유튜브 새 탭) → 저절로 멈춘다
+    pauseRun(run, 'away');
+  }
 }
 
 export function soloQuit(accountId: string): boolean {
@@ -445,6 +482,7 @@ function answerRow(run: SoloRun, c: SoloQ, end: SoloAnswerRow['end'], ms: number
     wrongTexts: c.wrongTexts,
     away: end === 'away',
     items: [...c.usedHere],
+    videoId: end === 'correct' && c.video ? c.video.no : null,
   };
 }
 
@@ -458,10 +496,11 @@ function resolve(run: SoloRun, end: SoloQuestionEnd, now = Date.now()): void {
   const ms = ok ? Math.max(0, now - c.shownAt) : null;
   if (ok) {
     run.correct += 1;
+    if (c.video) run.videoCorrect += 1;
     if (ms !== null && ms < SOLO.FAST_MS) run.flags.fast += 1;
   } else if (end !== 'skip') {
     run.lives -= 1;
-    run.wrongs.push({ n: c.n, text: c.q.text, answer: c.q.displayAnswer, explanation: c.q.explanation, end });
+    run.wrongs.push({ n: c.n, text: c.q.text, answer: c.q.displayAnswer, explanation: c.q.explanation, end, video: c.video ? videoRevealView(c.video) : null });
   }
   fire('solo_answers', insertSoloAnswer(answerRow(run, c, end, ms)));
   const over = run.lives <= 0;
@@ -470,7 +509,22 @@ function resolve(run: SoloRun, end: SoloQuestionEnd, now = Date.now()): void {
   const explainUntil = t + explainMsOf(c);
   run.countAt = over ? null : explainUntil;
   run.nextAt = over ? null : explainUntil + countMs();
-  const view: SoloResultView = { n: c.n, ok, end, answer: c.q.displayAnswer, explanation: c.q.explanation, lives: run.lives, correct: run.correct, nextAt: run.nextAt, ms, countAt: run.countAt, explainUntil };
+  const view: SoloResultView = {
+    n: c.n,
+    ok,
+    end,
+    answer: c.q.displayAnswer,
+    explanation: c.q.explanation,
+    lives: run.lives,
+    correct: run.correct,
+    nextAt: run.nextAt,
+    ms,
+    countAt: run.countAt,
+    explainUntil,
+    // ★★★ R128 — 유튜브 기출 영상 줄(정답 뒤) · 이 문제로 받은 포인트(맞힘 1 · 기출 맞힘 2)
+    video: c.video ? videoRevealView(c.video) : null,
+    points: ok ? (c.video ? VIDEO_POINTS : SOLO_POINTS_PER_CORRECT) : 0,
+  };
   run.last = view;
   emit(run, 'solo.result', view);
   if (over || run.nextAt === null) {
@@ -483,11 +537,229 @@ function resolve(run: SoloRun, end: SoloQuestionEnd, now = Date.now()): void {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
+// ★★★ R128 D — 해설 때 일시정지(찬종 "일시정지 해도 되고 화면 밖으로 나가면 자동으로 일시정지 돼서 언제든지 이어할 수 있다")
+//   · 해설 단계에서만(문제가 끝나 정답 + 해설이 보이는 동안 · 점 카운트 포함 · 다음 문제가 나가기 전) — 문제 중에는 멈춤이 없다
+//   · 멈추면 서버 시계(해설 넘어가기 · 점 카운트)를 세운다 · 멈춘 판은 DB 에 둔다(서버를 다시 켜도 이어 한다 — solo_runs.pause_state)
+//   · 멈춘 동안 끊김 30초 · 자리 비움을 적용하지 않는다 · 이어 하면 시작 카운트다운과 같은 3초 뒤 새 문제(시간은 나간 때부터)
+//   · 멈춘 횟수 · 멈춘 시간은 판 기록(flags.pauses · pausedMs · restored)에
+// ─────────────────────────────────────────────────────────────────────────────
+
+export type PauseWhy = 'button' | 'away' | 'disconnect' | 'link';
+const PAUSE_WHYS: readonly PauseWhy[] = ['button', 'away', 'disconnect', 'link'];
+export const isPauseWhy = (v: unknown): v is PauseWhy => typeof v === 'string' && (PAUSE_WHYS as readonly string[]).includes(v);
+
+/** 멈출 수 있나 — 해설 단계(지금 문제가 끝났고 다음 문제가 남았고 이어 하기 카운트다운 중이 아님) */
+function canPause(run: SoloRun): boolean {
+  const c = run.cur;
+  return run.paused === null && c !== null && c.resolved && run.nextAt !== null && run.firstAt === null && runs.get(run.accountId) === run;
+}
+
+interface PauseState {
+  v: 1;
+  why: PauseWhy;
+  lives: number;
+  correct: number;
+  n: number;
+  videoCorrect: number;
+  items: SoloRun['items'];
+  flags: SoloRun['flags'];
+  wrongs: SoloWrongView[];
+  usedIds: string[];
+  last: SoloResultView | null;
+  cur: { id: string; grade: number; answer: string; explanation: string | null };
+}
+
+function pauseStateOf(run: SoloRun): PauseState {
+  const c = run.cur!;
+  return {
+    v: 1,
+    why: run.paused!.why,
+    lives: run.lives,
+    correct: run.correct,
+    n: run.n,
+    videoCorrect: run.videoCorrect,
+    items: run.items,
+    flags: run.flags,
+    wrongs: run.wrongs,
+    usedIds: [...run.usedIds],
+    last: run.last,
+    cur: { id: c.q.id, grade: c.grade, answer: c.q.displayAnswer, explanation: c.q.explanation },
+  };
+}
+
+/** 멈춘다(해설 단계만) — 'ok' 면 멈췄다 */
+export function pauseRun(run: SoloRun, why: PauseWhy, now = Date.now()): 'ok' | 'bad' {
+  if (!canPause(run)) return 'bad';
+  if (run.timer) clearTimeout(run.timer);
+  run.timer = null;
+  run.paused = { at: now, why };
+  run.flags.pauses += 1;
+  // 점 카운트를 지운다 — 이어 하면 남은 시간이 아니라 3 · 2 · 1 뒤 다음 문제
+  run.countAt = null;
+  if (run.last) run.last = { ...run.last, countAt: null, pausedAt: now };
+  fire('멈춘 판 저장', savePausedRun(run.runId, pauseStateOf(run) as unknown as Record<string, unknown>));
+  emit(run, 'solo.paused', { n: run.cur!.n, pausedAt: now, why });
+  return 'ok';
+}
+
+/** 이어 한다 — 3초(시작 카운트다운과 같음) 뒤 새 문제 */
+function resumeRun(run: SoloRun, now = Date.now()): void {
+  if (!run.paused || runs.get(run.accountId) !== run) return;
+  run.flags.pausedMs += Math.max(0, now - run.paused.at);
+  run.paused = null;
+  fire('멈춘 판 풀기', clearPausedRun(run.runId));
+  const firstAt = now + startCountMs();
+  run.firstAt = firstAt;
+  run.countAt = null;
+  run.nextAt = firstAt;
+  run.last = null;
+  emit(run, 'solo.resumed', { firstAt, lives: run.lives, correct: run.correct });
+  if (run.timer) clearTimeout(run.timer);
+  run.timer = setTimeout(() => {
+    run.timer = null;
+    if (runs.get(run.accountId) === run) nextQuestion(run);
+  }, Math.max(0, firstAt - Date.now()));
+}
+
+/** solo.pause { n, why } — 화면의 [일시정지] · Alt+P · 탭 가림 · 유튜브 링크 */
+export function soloPause(accountId: string, n: number, why: PauseWhy, now = Date.now()): 'ok' | 'bad' {
+  const run = runs.get(accountId);
+  if (!run || run.cur?.n !== n) return 'bad';
+  return pauseRun(run, why, now);
+}
+
+/** solo.resume {} — [이어 하기] */
+export function soloResume(accountId: string, now = Date.now()): boolean {
+  const run = runs.get(accountId);
+  if (!run?.paused) return false;
+  resumeRun(run, now);
+  return true;
+}
+
+/**
+ * 서버를 다시 켠 뒤 · 메모리에 없는 멈춘 판을 DB(pause_state)에서 되살린다(멈춘 채로) — 없으면 null.
+ *   해설 중이던 문제는 결과 화면(last)만 되살리고, 본 문제 · 정답은 풀에서 다시 찾는다(꺼진 문제는 건너뜀).
+ */
+async function restorePausedRun(accountId: string): Promise<SoloRun | null> {
+  if (runs.has(accountId) || busy.has(accountId)) return runs.get(accountId) ?? null;
+  busy.add(accountId);
+  try {
+    const p = await readPausedRun(accountId);
+    if (!p || runs.has(accountId)) return runs.get(accountId) ?? null;
+    const st = p.state as unknown as PauseState;
+    if (st?.v !== 1 || !st.cur) return null;
+    const [byGrade, recent] = await Promise.all([loadSoloPool(buildSoloPool), recentSoloQuestionIds(accountId)]);
+    const byId = new Map<string, PoolQuestion>();
+    for (const l of byGrade.values()) for (const q of l) byId.set(q.id, q);
+    const usedIds = new Set(st.usedIds ?? []);
+    const usedAnswerNorms = new Set<string>();
+    let shownNorm = '';
+    for (const id of usedIds) {
+      const q = byId.get(id);
+      if (!q) continue;
+      for (const a of q.answersNorm) usedAnswerNorms.add(a);
+      shownNorm += `\n${normalizeAnswer(q.text)}\n${normalizeAnswer(q.explanation ?? '')}`;
+    }
+    const pq: PoolQuestion = byId.get(st.cur.id) ?? {
+      id: st.cur.id,
+      text: '',
+      categoryName: '',
+      displayAnswer: st.cur.answer,
+      hintAnswer: null,
+      generalHint: null,
+      explanation: st.cur.explanation,
+      answersNorm: [],
+      answersRaw: [],
+      grade: st.cur.grade,
+      worth: null,
+    };
+    // 해설 중이던 문제(끝난 문제) — 판정에 다시 쓰지 않는다(차례 n · 끝남 표시만)
+    const cur: SoloQ = {
+      n: st.n,
+      q: pq,
+      grade: st.cur.grade,
+      shownAt: p.pausedAt,
+      endsAt: p.pausedAt,
+      limitMs: 0,
+      norms: new Set(),
+      flex: new Set(),
+      textHash: '',
+      firstMs: null,
+      wrongCount: 0,
+      wrongTexts: [],
+      resolved: true,
+      usedHere: [],
+      hint: null,
+      initial: null,
+      sure: makeSoloSure([], { answer: st.cur.answer, explanation: st.cur.explanation }, (k) => randomBytes(k)),
+      video: null,
+    };
+    const flags: SoloRun['flags'] = Object.assign({ fast: 0, away: 0, awayBetween: 0, repeats: 0, gradeFallback: 0, reconnects: 0, pauses: 0, pausedMs: 0, restored: 0 }, st.flags ?? {});
+    flags.restored += 1;
+    const run: SoloRun = {
+      runId: p.runId,
+      accountId,
+      socketId: '',
+      lives: st.lives,
+      correct: st.correct,
+      n: st.n,
+      cur,
+      last: st.last ? { ...st.last, countAt: null, pausedAt: p.pausedAt } : null,
+      byGrade,
+      usedIds,
+      usedAnswerNorms,
+      recent,
+      shownNorm,
+      wrongs: st.wrongs ?? [],
+      flags,
+      videoCorrect: st.videoCorrect ?? 0,
+      paused: { at: p.pausedAt, why: isPauseWhy(st.why) ? st.why : 'away' },
+      timer: null,
+      dropTimer: null,
+      disconnectedAt: Date.now(),
+      waitingNext: false,
+      nextAt: p.pausedAt,
+      countAt: null,
+      items: st.items ?? { bought: { ...NO_SOLO_ITEMS }, left: { ...NO_SOLO_ITEMS }, used: { ...NO_SOLO_ITEMS }, spendId: null, spent: 0 },
+      firstAt: null,
+    };
+    runs.set(accountId, run);
+    console.log(`[solo] 멈춘 판 되살림 run=${run.runId} n=${run.n} 맞힘 ${run.correct} 목숨 ${run.lives}`);
+    return run;
+  } catch (err) {
+    console.error('[solo] ★ 멈춘 판 되살리기 실패:', (err as Error).message);
+    return null;
+  } finally {
+    busy.delete(accountId);
+  }
+}
+
+/** 이 소켓에 판을 붙인다 — 메모리에 없으면 DB 의 멈춘 판을 되살려서(서버를 다시 켠 뒤 · 다른 기기) · 붙였으면 true */
+export async function attachSoloOrPaused(socket: Socket, accountId: string): Promise<boolean> {
+  if (attachSolo(socket, accountId)) return true;
+  const run = await restorePausedRun(accountId);
+  if (!run) return false;
+  return attachSolo(socket, accountId);
+}
+
+/** 멈춘 판이 있나(메모리 · DB) — GET /api/solo/me */
+export async function soloPausedExists(accountId: string): Promise<boolean> {
+  const r = runs.get(accountId);
+  if (r) return r.paused !== null;
+  return (await readPausedRun(accountId)) !== null;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
 // 끝
 // ─────────────────────────────────────────────────────────────────────────────
 
 async function endSolo(run: SoloRun, reason: SoloEndReason): Promise<void> {
   if (runs.get(run.accountId) !== run) return;
+  // ★★★ R128 D — 멈춘 채 끝내면(그만두고 새로) 멈춘 시간까지 판 기록에 · 멈춘 판 칸은 판 끝 기록(finishSoloRun)이 비운다
+  if (run.paused) {
+    run.flags.pausedMs += Math.max(0, Date.now() - run.paused.at);
+    run.paused = null;
+  }
   runs.delete(run.accountId);
   busy.add(run.accountId);
   if (run.timer) clearTimeout(run.timer);
@@ -514,7 +786,7 @@ async function endSolo(run: SoloRun, reason: SoloEndReason): Promise<void> {
   const itemsRec = run.items.spent > 0 ? { bought: run.items.bought, used: run.items.used, price: PRICE, spendId: run.items.spendId, spent: run.items.spent, refunded } : null;
   let view: SoloEndView;
   try {
-    const f = await finishSoloRun({ runId: run.runId, accountId: run.accountId, correct: run.correct, asked, reason, flags, belt: config.belt, items: itemsRec });
+    const f = await finishSoloRun({ runId: run.runId, accountId: run.accountId, correct: run.correct, asked, reason, flags, belt: config.belt, items: itemsRec, videoCorrect: run.videoCorrect });
     if (config.belt) setBelt(run.accountId, f.beltAfter);
     view = {
       correct: run.correct,
@@ -532,7 +804,7 @@ async function endSolo(run: SoloRun, reason: SoloEndReason): Promise<void> {
           }
         : {}),
       // ★★ R127 — 이 판에서 받은 포인트(맞힌 문제 + 띠)
-      earned: { solo: f.soloPoints, belt: f.points },
+      earned: { solo: f.soloPoints, belt: f.points, video: f.videoPoints },
       wrongs: run.wrongs.slice(-SOLO.LIVES),
       ...(itemsRec ? { items: { bought: run.items.bought, used: run.items.used, spent: run.items.spent, refunded } } : {}),
     };
