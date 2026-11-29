@@ -8,6 +8,12 @@
 //           해설 시간(4~12초) → solo.next → 카운트 3초 → 다음 · 안 쓴 아이템 돌려받기 · 잔액 모자람 · 정답 6글자 넘는 문제 안 나옴
 // =============================================================================
 
+import { SOLO_ITEMS } from '../shared/dist/index.js';
+
+// ★ R127 — 아이템 값은 shared 상수에서(찬종 11-29 1 · 5 · 10P — 옛 5 · 10 · 30)
+const PRICE = Object.fromEntries(SOLO_ITEMS.map((i) => [i.kind, i.price]));
+const ALL3 = PRICE.hint + PRICE.initial + PRICE.skip;
+
 export function makeR123({ makeBots, Bot, withDb, sleep, expect, expectTrue, checkSummary, answersForText, log }) {
   const idOf = async (bot) => withDb(async (c) => (await c.query(`SELECT id::text AS id FROM accounts WHERE login_id = $1`, [bot.loginId])).rows[0]?.id ?? null);
   const setPoints = async (accountId, want) =>
@@ -162,19 +168,20 @@ export function makeR123({ makeBots, Bot, withDb, sleep, expect, expectTrue, che
       await c.query(`DELETE FROM solo_runs WHERE account_id = $1`, [aId]);
       await c.query(`DELETE FROM point_spends WHERE account_id = $1 AND reason = 'solo-item'`, [aId]);
     });
-    // 잔액 모자람 — 30P 로 넘기기 1 + 힌트 1(35P) → 시작 안 됨
-    await setPoints(aId, 30);
+    // 잔액 모자람 — (넘기기 1 + 힌트 1) − 1P 로 넘기기 1 + 힌트 1 → 시작 안 됨
+    const short = PRICE.skip + PRICE.hint - 1;
+    await setPoints(aId, short);
     let from = a.mark();
     a.socket.emit('solo.start', { items: { hint: 1, initial: 0, skip: 1 } });
     await a.waitFor(() => a.since(from, 'error').length > 0 || a.since(from, 'solo.started').length > 0, 6000, '모자람');
     const e0 = a.since(from, 'error')[0];
-    expectTrue('★★ R123 B6 — 잔액 30P 에 35P → 시작 안 됨 · "포인트가 모자라요 (지금 30P)" · 코드 아닌 사람 말 제목', e0 && /포인트가 모자라요 \(지금 30P\)/.test(e0.message) && a.since(from, 'solo.started').length === 0, JSON.stringify(e0));
-    // 100P — 힌트 1 · 초성 1 · 넘기기 1(45P)
+    expectTrue(`★★ R123 B6 — 잔액 ${short}P 에 ${short + 1}P → 시작 안 됨 · "포인트가 모자라요 (지금 ${short}P)" · 코드 아닌 사람 말 제목`, e0 && e0.message.includes(`포인트가 모자라요 (지금 ${short}P)`) && a.since(from, 'solo.started').length === 0, JSON.stringify(e0));
+    // 100P — 힌트 1 · 초성 1 · 넘기기 1(ALL3)
     await setPoints(aId, 100);
     from = a.mark();
     a.socket.emit('solo.start', { items: { hint: 1, initial: 1, skip: 1, bogus: 9 } });
     await a.waitFor(() => a.since(from, 'solo.question').length > 0, 8000, '첫 문제');
-    expect('★★ R123 B6 — 시작할 때 45P 차감(한 줄)', await balance(aId), 55);
+    expect(`★★ R123 B6 — 시작할 때 ${ALL3}P 차감(한 줄)`, await balance(aId), 100 - ALL3);
     const q1 = a.since(from, 'solo.question')[0];
     expectTrue('★ R123 B6 — 문제에 남은 아이템 1 · 1 · 1', q1.items?.hint === 1 && q1.items.initial === 1 && q1.items.skip === 1, JSON.stringify(q1.items));
     // 틀린 답 → solo.wrong 즉시 · 다시 칠 수 있다
@@ -224,17 +231,17 @@ export function makeR123({ makeBots, Bot, withDb, sleep, expect, expectTrue, che
       } else await a.waitFor(() => a.since(from, 'solo.result').length > rs.length || a.since(from, 'solo.end').length > 0, 8000, '시간 끝');
     }
     const end = a.since(from, 'solo.end')[0];
-    expectTrue('★★ R123 B6 — 끝: 산 것 1 · 1 · 1 · 쓴 것 초성 1 · 넘기기 1 · 돌려받음 5P', end.items?.bought?.hint === 1 && end.items.used.initial === 1 && end.items.used.skip === 1 && end.items.used.hint === 0 && end.items.refunded === 5, JSON.stringify(end.items));
+    expectTrue('★★ R123 B6 — 끝: 산 것 1 · 1 · 1 · 쓴 것 초성 1 · 넘기기 1 · 돌려받음 5P', end.items?.bought?.hint === 1 && end.items.used.initial === 1 && end.items.used.skip === 1 && end.items.used.hint === 0 && end.items.refunded === PRICE.hint, JSON.stringify(end.items));
     await sleep(500);
-    // 잔액은 첫 판 띠(+10P)가 더해지니 쓴 값만 본다: 45P 를 냈고 안 쓴 힌트 5P 를 돌려받아 40P
+    // 잔액은 첫 판 띠(+10P) · 맞힌 문제(R127)가 더해지니 쓴 값만 본다: 셋 값을 냈고 안 쓴 힌트를 돌려받아 초성 + 넘기기
     const spent = await withDb(async (c) => (await c.query(`SELECT coalesce(sum(amount), 0)::int AS s FROM point_spends WHERE account_id = $1 AND reason = 'solo-item'`, [aId])).rows[0].s);
-    expect('★★ R123 B6 — 안 쓴 힌트 5P 돌려받음 → 쓴 값 40P', spent, 40);
+    expect(`★★ R123 B6 — 안 쓴 힌트 ${PRICE.hint}P 돌려받음 → 쓴 값 ${PRICE.initial + PRICE.skip}P`, spent, PRICE.initial + PRICE.skip);
     const db = await withDb(async (c) => ({
       run: (await c.query(`SELECT items FROM solo_runs WHERE account_id = $1 ORDER BY id DESC LIMIT 1`, [aId])).rows[0]?.items ?? null,
       ans: (await c.query(`SELECT n, "end", items FROM solo_answers WHERE run_id = (SELECT id FROM solo_runs WHERE account_id = $1 ORDER BY id DESC LIMIT 1) ORDER BY n`, [aId])).rows,
       spend: (await c.query(`SELECT amount, ref FROM point_spends WHERE account_id = $1 AND reason = 'solo-item'`, [aId])).rows,
     }));
-    expectTrue('★★ R123 B6 — 기록: solo_runs.items · 문제마다 쓴 아이템(1번 initial · 2번 skip) · 값 한 줄 40P(ref solo_run)', db.run && db.run.refunded === 5 && db.ans[0]?.items?.includes('initial') && db.ans[1]?.end === 'skip' && db.ans[1]?.items?.includes('skip') && db.spend.length === 1 && db.spend[0].amount === 40 && /^solo_run:/.test(db.spend[0].ref ?? ''), JSON.stringify(db));
+    expectTrue('★★ R123 B6 — 기록: solo_runs.items · 문제마다 쓴 아이템(1번 initial · 2번 skip) · 값 한 줄 = 초성 + 넘기기(ref solo_run)', db.run && db.run.refunded === PRICE.hint && db.ans[0]?.items?.includes('initial') && db.ans[1]?.end === 'skip' && db.ans[1]?.items?.includes('skip') && db.spend.length === 1 && db.spend[0].amount === PRICE.initial + PRICE.skip && /^solo_run:/.test(db.spend[0].ref ?? ''), JSON.stringify(db));
     // 정답 6글자 넘는 문제는 안 나온다(이 판의 문제 전부)
     const ids = db.ans.map((x) => x.n);
     const long = await withDb(async (c) =>

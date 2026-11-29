@@ -19,6 +19,7 @@ import FitText from './FitText.js';
 import FriendList, { colorOf } from './FriendList.js';
 import Icon from './Icon.js';
 import PopupClose from './PopupClose.js';
+import Sheet from './Sheet.js';
 import { usePopup } from './popup.js';
 import { useDismiss } from './useDismiss.js';
 import type { NotificationView, Social } from './useSocial.js';
@@ -41,11 +42,7 @@ export function FriendsButton({ social, inRoom, onJoin }: { social: Social; inRo
         {waiting > 0 && <span className="count-badge">{waiting}</span>}
       </button>
       {open && (
-        <div className="social-pop friends-pop" role="dialog" aria-label="친구">
-          <div className="pop-head">
-            <p className="pop-title">친구</p>
-            <PopupClose onClose={close} />
-          </div>
+        <Sheet id="friends" className="social-pop friends-pop" title="친구" onClose={close}>
           <FriendList
             social={social}
             mode="room"
@@ -56,7 +53,7 @@ export function FriendsButton({ social, inRoom, onJoin }: { social: Social; inRo
               onJoin(id);
             }}
           />
-        </div>
+        </Sheet>
       )}
     </span>
   );

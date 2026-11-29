@@ -12,6 +12,11 @@
 import { writeFileSync } from 'node:fs';
 import path from 'node:path';
 
+import { SOLO_ITEMS } from '../shared/dist/index.js';
+// ★ R127 — 아이템 값은 shared 상수에서(찬종 11-29 1 · 5 · 10P)
+const PRICE = Object.fromEntries(SOLO_ITEMS.map((i) => [i.kind, i.price]));
+const ALL3 = PRICE.hint + PRICE.initial + PRICE.skip;
+
 export const R123_SIZES = [
   { w: 1536, h: 864, n: 'pc1536', m: false },
   { w: 1920, h: 1080, n: 'pc1920', m: false },
@@ -243,12 +248,12 @@ export async function r123Flow(ctx) {
     await press(S, 'Escape');
     await sleep(200);
   }
-  // B6 — 아이템 고르기: 힌트 1 · 초성 1 · 넘기기 1 = 45P
+  // B6 — 아이템 고르기: 힌트 1 · 초성 1 · 넘기기 1 = ALL3(★ R127 값은 shared 상수에서)
   await size(S, R123_SIZES[6]);
   for (const k of ['hint', 'initial', 'skip']) await realClick(S, `[data-item-plus="${k}"]`);
   await sleep(200);
   const sum = await J(S, "({ cost: document.querySelector('[data-item-sum]')?.dataset.itemSum, text: document.querySelector('[data-item-sum]')?.innerText ?? '' })");
-  record('★★ R123 B6 — 고르면 쓸 포인트 45P · 지금 · 남을 포인트를 바로 보여 준다', sum.cost === '45' && sum.text.includes('45P') && sum.text.includes('100P') && sum.text.includes('55P'), JSON.stringify(sum));
+  record(`★★ R123 B6 — 고르면 쓸 포인트 ${ALL3}P · 지금 · 남을 포인트를 바로 보여 준다`, sum.cost === String(ALL3) && sum.text.includes(`${ALL3}P`) && sum.text.includes('100P') && sum.text.includes(`${100 - ALL3}P`), JSON.stringify(sum));
   await snap(S, 'r123-solo-items-m360-pastel');
   // 시작
   await realClick(S, '[data-solo-start]');
@@ -323,7 +328,7 @@ export async function r123Flow(ctx) {
     const a = (await c.query(`SELECT id FROM accounts WHERE login_id = $1`, [loginId])).rows[0];
     return (await c.query(`SELECT coalesce(sum(amount), 0)::int AS spent FROM point_spends WHERE account_id = $1 AND reason = 'solo-item'`, [a.id])).rows[0].spent;
   });
-  record('★★ R123 B6 — 값: 45P 를 냈고 안 쓴 힌트(5P)를 돌려받아 쓴 것 = 40P', bal === 40, String(bal));
+  record(`★★ R123 B6 — 값: ${ALL3}P 를 냈고 안 쓴 힌트(${PRICE.hint}P)를 돌려받아 쓴 것 = ${ALL3 - PRICE.hint}P`, bal === ALL3 - PRICE.hint, String(bal));
   for (const s of R123_SIZES) {
     await size(S, s);
     await checkFit(S, '혼자 하기 결과', s);

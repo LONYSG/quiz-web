@@ -11,7 +11,7 @@ import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { Bell, Bug, Gift, Info, Link, LogOut, Pencil, Settings, UserPlus } from 'lucide-react';
 import { useOpenBugReport } from './AppReport.js';
-import PopupClose from './PopupClose.js';
+import Sheet from './Sheet.js';
 import Icon from './Icon.js';
 
 interface Props {
@@ -53,16 +53,12 @@ export default function MobileMenu({ shopDot = false, canRename, onInvite, onFri
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="modal menu-modal" role="dialog" aria-label="메뉴">
-        <div className="pop-head">
-          <p className="pop-title">메뉴</p>
-          <PopupClose onClose={onClose} />
-        </div>
+      <Sheet id="menu" className="modal menu-modal" title="메뉴" onClose={onClose}>
         <div className="menu-list" data-arrow-nav>
-          <button type="button" className="menu-item" onClick={onInvite}>
+          <button type="button" className="menu-item" data-menu="invite" onClick={onInvite}>
             <Icon icon={Link} /> 초대
           </button>
-          <button type="button" className="menu-item" onClick={onFriends}>
+          <button type="button" className="menu-item" data-menu="friends" onClick={onFriends}>
             <Icon icon={UserPlus} /> 친구
             {/* ★ R044 A-4 — 받은 신청 + 받은 초대 */}
             {friendWaiting > 0 && <span className="count-badge inline">{friendWaiting > 9 ? '9+' : friendWaiting}</span>}
@@ -74,7 +70,7 @@ export default function MobileMenu({ shopDot = false, canRename, onInvite, onFri
           </button>
           */}
           {canRename && (
-            <button type="button" className="menu-item" onClick={onProfile}>
+            <button type="button" className="menu-item" data-menu="profile" onClick={onProfile}>
               <Icon icon={Pencil} /> 프로필
             </button>
           )}
@@ -82,21 +78,21 @@ export default function MobileMenu({ shopDot = false, canRename, onInvite, onFri
             <Icon icon={Gift} /> 포인트샵
             {shopDot && <span className="menu-dot" data-shop-dot aria-label="새" />}
           </button>
-          <button type="button" className="menu-item" onClick={onSettings}>
+          <button type="button" className="menu-item" data-menu="settings" onClick={onSettings}>
             <Icon icon={Settings} /> 설정
           </button>
-          <button type="button" className="menu-item" onClick={onInfo}>
+          <button type="button" className="menu-item" data-menu="info" onClick={onInfo}>
             <Icon icon={Info} /> 안내
           </button>
           {/* ★ R061 — 어느 화면에서든 제보(🐞) */}
           <button type="button" className="menu-item" data-menu-report onClick={openReport}>
             <Icon icon={Bug} /> 제보
           </button>
-          <button type="button" className="menu-item danger-text" onClick={onLeave}>
+          <button type="button" className="menu-item danger-text" data-menu="leave" onClick={onLeave}>
             <Icon icon={LogOut} /> 나가기
           </button>
         </div>
-      </div>
+      </Sheet>
     </div>,
     document.body,
   );

@@ -8262,7 +8262,6 @@ body.emoji-dragging {
 }
 
 /* ★★ R067 (D-300 · A91) — PC 위 막대 7 → 5: ⓘ 안내 · 제보는 ⚙ 창의 탭으로(모바일 ☰ 는 그대로 — 그 창들을 연다) */
-:where(.ui-pc) .room-tools > .infotip,
 :where(.ui-pc) .room-tools > .report-btn {
   display: none !important;
 }
@@ -12124,3 +12123,121 @@ button.dir-more { display: block; margin: 8px auto; font-size: 0.82rem; }
 /* ★★★ R125 B2 — 잠긴 방 숫자판의 경고 줄은 가운데(핀 · 숫자판과 같은 줄기) */
 .gb-lock-msg .notice-line { justify-content: center; }
 .gb-lock-msg { color: inherit; font-weight: inherit; }
+
+/* ★★ R127 — 끝 화면 얻은 포인트(합 + 맞힌 문제 · 띠) */
+.solo-earned { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; }
+
+/* =============================================================================
+   ★★★ R127 — 메뉴 창 한 자리 · 한 틀(Sheet.tsx · popup.ts placeSheet)
+   찬종 2026-11-29: "메뉴 팝업이 메뉴 버튼 있는 곳에서 나와야 … 각 메뉴마다 뜨는 위치가 다르니까 이상해. 통일시켜"
+   ★ 원인(고치기 전): ☰ 메뉴 = .modal-back 가운데 정렬 · 위 막대 창 = 저마다 숨은 단추 칸 아래(absolute · 폭마다 오른쪽 끝이 다름)
+     · 모바일 = R040 C-1 "화면 가운데"(폭 320~380 제각각) · 방 코드 · 제보 · 확인 = .modal 가운데 → 자리 규칙이 다섯 갈래였다.
+   ★ 지금: 모든 창이 --sheet-top · --sheet-right(연 단추 아래 · 오른쪽 끝) 한 자리. PC 는 창마다 폭이 달라도 왼쪽 · 아래로 자란다.
+     모바일은 폭도 하나(같은 시트). 화면 높이를 넘으면 본문만 스크롤(머리줄 · ✕ 는 그대로).
+   ============================================================================= */
+.sheet {
+  position: fixed !important;
+  inset: auto !important;
+  top: var(--sheet-top, 56px) !important;
+  right: var(--sheet-right, 12px) !important;
+  left: auto !important;
+  bottom: auto !important;
+  margin: 0 !important;
+  height: auto !important;
+  max-height: calc(100dvh - var(--sheet-top, 56px) - 12px) !important;
+  max-width: calc(100vw - 16px) !important;
+  display: flex !important;
+  flex-direction: column;
+  overflow: hidden !important;
+  z-index: 80 !important;
+  box-sizing: border-box;
+  transform-origin: top right;
+  animation: pop-in 140ms var(--ease-pop);
+  outline: none;
+}
+/* 창 → 창 · 뒤로: 같은 자리에서 내용만 바뀐다(움직임 없음) */
+.sheet.sheet-swap {
+  animation: none;
+}
+.sheet > .sheet-head {
+  flex: 0 0 auto;
+  justify-content: flex-start;
+  gap: 4px;
+}
+.sheet > .sheet-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.sheet > button.popup-close.sheet-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+/* [← 뒤로] — ✕ 와 같은 크기 · 같은 꼴(왼쪽 위) */
+button.pop-back {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  min-width: 0;
+  min-height: 0;
+  margin: 0 0 0 -6px;
+  padding: 0;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+/* 확인 창(제목 없이 ✕ 만) — 머리줄 자리를 비우지 않는다 */
+.sheet.sheet-bare > .sheet-head:not(.has-back) {
+  display: none;
+}
+/* 모바일: 같은 시트(폭 하나) · 누르는 영역 44px */
+:where(.ui-mobile) .sheet {
+  width: min(420px, calc(100vw - 2 * var(--sheet-right, 12px))) !important;
+}
+:where(.ui-mobile) .sheet > button.popup-close.sheet-close,
+:where(.ui-mobile) button.pop-back {
+  width: 32px;
+  height: 32px;
+}
+:where(.ui-mobile) .sheet > button.popup-close.sheet-close {
+  top: 8px;
+  right: 8px;
+}
+:where(.ui-mobile) button.pop-back {
+  position: relative;
+  margin: -2px 0 -2px -8px;
+}
+/* 보이는 크기는 32px · 누르는 영역은 44px(둘레 6px 를 투명하게 넓힌다) */
+:where(.ui-mobile) .sheet > button.popup-close.sheet-close::after,
+:where(.ui-mobile) button.pop-back::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+}
+
+/* ★★ R127 B-1 — [친구] · [☰] 한 묶음(찬종 "친구 버튼이랑 메뉴버튼 거리가 너무 멀어")
+   ★ 원인: 첫 화면 머리 줄에 창만 쓰는 부품(프로필 · 포인트샵 · 설정)의 칸이 단추를 숨긴 채 남아 flex 칸이 되어 칸마다 gap(6px)이 붙었다
+     → [친구] ↔ [☰] 24px(PC) · 20px(모바일) — 방 안 위 막대 단추 사이는 6px.
+   ★ 지금: 그 칸들은 상자를 만들지 않는다(display: contents · 창은 .sheet 자리) → 두 단추 사이 = 위 막대 간격 그대로 */
+.gb-tools > .rename,
+.gb-tools > .shop,
+.gb-tools > .prefs {
+  display: contents;
+}
+
+/* ★ R127 C — 안내 포인트 탭의 작은 제목(버는 법 · 쓰는 곳) */
+.info-sub {
+  margin: 6px 0 2px;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+.info-sub:first-child {
+  margin-top: 0;
+}

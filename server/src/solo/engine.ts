@@ -531,6 +531,8 @@ async function endSolo(run: SoloRun, reason: SoloEndReason): Promise<void> {
             },
           }
         : {}),
+      // ★★ R127 — 이 판에서 받은 포인트(맞힌 문제 + 띠)
+      earned: { solo: f.soloPoints, belt: f.points },
       wrongs: run.wrongs.slice(-SOLO.LIVES),
       ...(itemsRec ? { items: { bought: run.items.bought, used: run.items.used, spent: run.items.spent, refunded } } : {}),
     };

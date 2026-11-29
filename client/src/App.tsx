@@ -51,6 +51,7 @@ import FriendList from './FriendList.js';
 import InviteToast from './InviteToast.js';
 import AchievementToast from './AchievementToast.js';
 import GrantToast from './GrantToast.js';
+import InfoHost from './InfoHost.js';
 import ReportHost, { ReportButton, ReportLink, trackReportEvents, type ReportScreen } from './AppReport.js';
 import { clearRecentTargets } from './reportRecent.js';
 import { useCurrentPopup } from './popup.js';
@@ -696,6 +697,8 @@ export default function App() {
       {/* ★ R061 — 🐞 제보(어느 화면이든 · Alt+B) · 📝 문항 피드백 창 · 복사/접수 알림 */}
       {/* ★ R063 — 로그인 전(로그인 · 비밀번호 바꾸기)에도 창은 뜬다(서버는 그 두 화면만 비로그인 허용) */}
       <ReportHost ctx={reportCtx} />
+      {/* ★★★ R127 — 안내 창 하나(어느 화면에서든) */}
+      {account && <InfoHost />}
       {/* ★ R056 — 아바타를 누르면 뜨는 프로필 카드(사진 크게 · 업적) · 전체 업적 창 */}
       {account && <PersonCardHost />}
       {view.body}

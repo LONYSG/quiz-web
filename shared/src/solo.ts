@@ -232,16 +232,17 @@ export function isEmojiQuestion(text: string): boolean {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// ★★ R123 — 아이템(찬종 2026-11-27): 힌트 5P · 초성 10P · 넘기기 30P · 판마다 시작 전에 0~3개씩
+// ★★ R123 — 아이템(찬종 2026-11-27): 판마다 시작 전에 0~3개씩 · ★ R127(찬종 11-29 "가격 좀 팍팍 내리자") 힌트 1P · 초성 5P · 넘기기 10P(R123 은 5 · 10 · 30)
+//   값은 이 표 한 곳 — 화면 · 안내 · 시험은 여기서 읽는다(글에 숫자를 따로 적지 않는다).
 //   시작할 때 고른 만큼 차감(point_spends 'solo-item' 한 줄) · 안 쓰고 남은 것은 판이 끝나면 돌려준다.
 //   한 문제에 힌트 · 초성 각 1번까지 · 해설 · 카운트 동안엔 못 씀 · 단축키 Alt+1 · Alt+2 · Alt+3.
 // ─────────────────────────────────────────────────────────────────────────────
 
 export type SoloItemKind = 'hint' | 'initial' | 'skip';
 export const SOLO_ITEMS: readonly { kind: SoloItemKind; label: string; price: number; key: string }[] = [
-  { kind: 'hint', label: '힌트', price: 5, key: '1' },
-  { kind: 'initial', label: '초성', price: 10, key: '2' },
-  { kind: 'skip', label: '넘기기', price: 30, key: '3' },
+  { kind: 'hint', label: '힌트', price: 1, key: '1' },
+  { kind: 'initial', label: '초성', price: 5, key: '2' },
+  { kind: 'skip', label: '넘기기', price: 10, key: '3' },
 ];
 export const SOLO_ITEM_MAX = 3;
 export type SoloItemCounts = Record<SoloItemKind, number>;
@@ -259,6 +260,9 @@ export function soloItemCounts(v: unknown): SoloItemCounts {
 export function soloItemsCost(c: SoloItemCounts): number {
   return SOLO_ITEMS.reduce((s, it) => s + it.price * c[it.kind], 0);
 }
+
+/** ★★ R127 — 혼자 하기 맞힌 문제 하나에 1P(등급 · 걸린 시간 · 아이템과 무관 · 넘기기 · 시간 끝 · 자리 비움은 0P) — 띠 포인트는 따로 */
+export const SOLO_POINTS_PER_CORRECT = 1;
 
 export interface SoloQuestionView {
   /** 이 판의 몇 번째 문제(1부터) — 답 · 나감 신호에 같이 보낸다(늦게 온 답을 버린다) */
@@ -329,6 +333,8 @@ export interface SoloEndView {
   items?: { bought: SoloItemCounts; used: SoloItemCounts; spent: number; refunded: number };
   /** 띠(BELT 스위치를 켰을 때만 · 아니면 undefined) */
   belt?: { step: number | null; next: { step: number; need: number } | null; change: SoloBeltChange | null };
+  /** ★★ R127 — 이 판에서 받은 포인트: 맞힌 문제(solo) + 띠(belt) — 끝 화면 "얻은 포인트" 줄 */
+  earned?: { solo: number; belt: number };
   wrongs: SoloWrongView[];
 }
 

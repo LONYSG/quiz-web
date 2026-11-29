@@ -83,6 +83,8 @@ export interface PointBalance {
   rewards?: number;
   /** ★ R059 — 제보 채택 · 지급(point_grants) */
   grants?: number;
+  /** ★★ R127 — 혼자 하기 맞힌 문제(1P씩) */
+  solo?: number;
   spent: number;
   balance: number;
 }

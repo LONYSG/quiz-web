@@ -72,6 +72,7 @@ import pg from 'pg';
 import { io } from 'socket.io-client';
 import { TEST_DATABASE_URL, assertTestServer, useTestDb } from './test-db.mjs';
 import { makeR123 } from './bot-r123.mjs';
+import { makeR127 } from './bot-r127.mjs';
 import { guardExit } from './proc-lib.mjs';
 
 // ★★★ R060 (D-253) — 검사는 quizweb_test 만(실 DB 로 서버를 띄우지 않는다 · 없으면 npm run db:test-init)
@@ -169,6 +170,8 @@ const SCENARIO_ENV = {
   r124: { SOLO: '1', BELT: '1', SOLO_TEST_TIME_MS: '6000' },
   // ★★★ R125 C2 — 공방 목록: 가린 사람 방 빼기 · 방 100개 넘음(더 보기) · HTTP 세 종류
   r125: { GONGBANG: '1' },
+  // ★★★ R127 — 혼자 하기 맞힌 문제 1P(문제 1.5초 · 다음 문제 0.15초)
+  r127: { SOLO: '1', BELT: '1', SOLO_TEST_TIME_MS: '1500', SOLO_TEST_NEXT_MS: '150' },
   attack: {
     RESOLVED_WAIT_MS: '200',
     HOST: '0.0.0.0',
@@ -11523,6 +11526,8 @@ const SCENARIOS = {
   r123: () => r123Scenarios().r123(),
   r124: () => r123Scenarios().r124(),
   r125: scenarioR125,
+  // ★★★ R127 — 혼자 하기 맞힌 문제 1P (scripts/bot-r127.mjs)
+  r127: () => makeR127({ makeBots, withDb, sleep, expect, expectTrue, checkSummary, answersForText, postJson, log }).r127(),
   trim: () => r123Scenarios().trim(),
 };
 function r123Scenarios() {

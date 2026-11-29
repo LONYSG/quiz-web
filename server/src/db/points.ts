@@ -15,32 +15,40 @@ export interface PointBalance {
   /** ★ R050 — 번 것의 두 갈래 */
   correct: number;
   rewards: number;
-  /** ★ R059 — 지급(point_grants — 제보 채택 · 수동) */
+  /** ★ R059 — 지급(point_grants — 제보 채택 · 수동 · 띠 …) · ★ R127 혼자 하기 맞힘('solo')은 빼고 아래 solo 로 */
   grants: number;
+  /** ★★ R127 — 혼자 하기 맞힌 문제(point_grants reason 'solo' — 판마다 한 줄) */
+  solo: number;
   spent: number;
   balance: number;
 }
 
 /**
  * ★★ R050 (D-234) — 포인트 식 한 곳: 번 것 = answer_events.accepted 수 + minigame_rewards 합 · 쓴 것 = point_spends 합.
- *   `$1` = 계정 id. 열: correct · rewards · spent (text). 샵(잔액 · 뽑기 트랜잭션)과 /api/me/points 가 같은 식을 쓴다.
+ *   ★ R127 — + point_grants 를 두 갈래(grants · solo — 혼자 하기 맞힘)로. 잔액은 갈래 합 그대로(나눠 보이기만).
+ *   `$1` = 계정 id. 열: correct · rewards · grants · solo · spent (text). 샵(잔액 · 뽑기 트랜잭션)과 /api/me/points 가 같은 식을 쓴다.
  */
 export const POINTS_SQL = `SELECT
        (SELECT count(*) FROM answer_events WHERE account_id = $1 AND accepted)::text AS correct,
        (SELECT coalesce(sum(amount), 0) FROM minigame_rewards WHERE account_id = $1)::text AS rewards,
-       (SELECT coalesce(sum(amount), 0) FROM point_grants WHERE account_id = $1)::text AS grants,
+       (SELECT coalesce(sum(amount), 0) FROM point_grants WHERE account_id = $1 AND reason <> 'solo')::text AS grants,
+       (SELECT coalesce(sum(amount), 0) FROM point_grants WHERE account_id = $1 AND reason = 'solo')::text AS solo,
        (SELECT coalesce(sum(amount), 0) FROM point_spends WHERE account_id = $1)::text AS spent`;
 
-export function pointsFromRow(row: { correct?: string; rewards?: string; grants?: string; spent?: string } | undefined): PointBalance {
+export type PointsRow = { correct?: string; rewards?: string; grants?: string; solo?: string; spent?: string };
+
+export function pointsFromRow(row: PointsRow | undefined): PointBalance {
   const correct = Number(row?.correct ?? 0);
   const rewards = Number(row?.rewards ?? 0);
   const grants = Number(row?.grants ?? 0);
+  const solo = Number(row?.solo ?? 0);
   const spent = Number(row?.spent ?? 0);
-  return { earned: correct + rewards + grants, correct, rewards, grants, spent, balance: correct + rewards + grants - spent };
+  const earned = correct + rewards + grants + solo;
+  return { earned, correct, rewards, grants, solo, spent, balance: earned - spent };
 }
 
 export async function getPoints(accountId: string): Promise<PointBalance> {
-  const r = await query<{ correct: string; rewards: string; grants: string; spent: string }>(POINTS_SQL, [accountId]);
+  const r = await query<PointsRow>(POINTS_SQL, [accountId]);
   return pointsFromRow(r.rows[0]);
 }
 
@@ -59,7 +67,7 @@ export async function spendPoints(
   try {
     await client.query('BEGIN');
     await client.query(`SELECT id FROM accounts WHERE id = $1 FOR UPDATE`, [accountId]);
-    const bal = await client.query<{ correct: string; rewards: string; grants: string; spent: string }>(POINTS_SQL, [accountId]);
+    const bal = await client.query<PointsRow>(POINTS_SQL, [accountId]);
     const balance = pointsFromRow(bal.rows[0]).balance;
     if (balance < amount) {
       await client.query('ROLLBACK');
