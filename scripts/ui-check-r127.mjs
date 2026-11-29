@@ -1,5 +1,5 @@
 // =============================================================================
-// ★★★ R127 — `node scripts/ui-check.mjs --r127[=probe|menu|solo|youtube]` · SHOT_DIR=r127
+// ★★★ R127 — `node scripts/ui-check.mjs --r127[=probe|menu|solo|youtube|r126]` · SHOT_DIR=r127
 //   서버 스위치: GONGBANG=1 SOLO=1 BELT=1
 //   probe — 첫 화면 · 방 안 × PC 1440 · 모바일 390: [친구] · [☰] 간격 · 메뉴 단추 하나씩 → 뜬 창의 자리(좌표 · 클래스) 표(tmp/r127/probe-<tag>.json)
 //   menu  — 같은 길을 돌며 규칙 검사: 창이 뜨나 · ☰ 단추 아래 오른쪽 끝 맞춤 · 창 자리가 메뉴 자리와 같나 · [← 뒤로] → 메뉴 · [×] 닫힘 · 모바일 기기 뒤로
@@ -482,6 +482,90 @@ export async function r127Flow(ctx, part = 'all') {
       await snap(Y, `r127-${TAG}-yt-home-${sz.n}`);
     }
     Y.close();
+  }
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // r126 — R126 뒤늦은 확인(화면): [다음 문제] 버튼 · PC Enter · 맞힌 Enter 는 해설을 안 넘김 · 모바일 폭 안 가림 · 마지막 [결과 보기]
+  //   서버 SOLO_TEST_TIME_MS=8000(시간 끝 셋으로 판을 끝낸다)
+  // ═══════════════════════════════════════════════════════════════════════════
+  if (part === 'r126' || part === 'all') {
+    const R = await newPage(browser, 'r127-r126', true);
+    const qn = () => R.evaluate("Number(document.querySelector('[data-solo-q]')?.dataset.soloQ ?? 0)");
+    const ansNow = async () => {
+      const text = await R.evaluate("document.querySelector('[data-solo] .q-text')?.dataset.text ?? ''");
+      return withPg(async (c) => (await c.query(`SELECT qa.answer_text FROM question_answers qa JOIN questions q ON q.id = qa.question_id WHERE q.question_text = $1 ORDER BY qa.is_primary DESC, qa.id LIMIT 1`, [text])).rows[0]?.answer_text ?? '');
+    };
+    const btn = () => J(R, "(() => { const b = document.querySelector('[data-solo-next-btn]'); if (!b) return null; const r = b.getBoundingClientRect(); const e = document.querySelector('[data-solo-expl]')?.getBoundingClientRect(); return { kind: b.dataset.soloNextBtn, text: b.innerText.trim(), h: Math.round(r.height), top: Math.round(r.top), bottom: Math.round(r.bottom), explBottom: e ? Math.round(e.bottom) : null, inView: r.bottom <= innerHeight }; })()");
+    for (const sz of [PC, M]) {
+      if (sz === M) await touchDevice(R, M.w, M.h, true);
+      else await R.setViewport(PC.w, PC.h);
+      if (sz === PC) await signUp(R, 'r127n', '다음문제');
+      else await R.goto(`${BASE}/`);
+      await R.waitFor("document.querySelector('[data-gb-solo]') !== null", 8000);
+      await realClick(R, '[data-gb-solo]');
+      await R.waitFor("document.querySelector('[data-solo-start]') !== null", 8000);
+      await sleep(400);
+      await realClick(R, '[data-solo-start]');
+      await R.waitFor("Number(document.querySelector('[data-solo-q]')?.dataset.soloQ ?? 0) === 1", 10000);
+      await sleep(300);
+      // 1번 — 맞힌 Enter 를 누른 채(키 반복) 1.2초: 해설이 그대로
+      await R.setInput('[data-solo-input]', await ansNow());
+      await R.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
+      for (let i = 0; i < 6; i += 1) {
+        await sleep(200);
+        await R.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, autoRepeat: true });
+      }
+      await R.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
+      await sleep(300);
+      const b1 = await btn();
+      record(`★★ R127 D(${sz.n}) — 맞힌 Enter(눌러 둔 채 반복)는 해설을 넘기지 않는다 · [다음 문제] 보임`, (await qn()) === 1 && b1?.kind === 'next' && /다음 문제/.test(b1.text), JSON.stringify(b1));
+      if (sz === M) record('★★ R127 D(m390) — 버튼 높이 44px 이상 · 해설 아래(가리지 않음) · 화면 안', b1 && b1.h >= 44 && (b1.explBottom === null || b1.top >= b1.explBottom) && b1.inView, JSON.stringify(b1));
+      await snap(R, `r127-r126-expl-${sz.n}`);
+      // 다음: PC = Enter · 모바일 = 버튼
+      let t0 = Date.now();
+      if (sz === PC) await R.key('Enter');
+      else await realClick(R, '[data-solo-next-btn]');
+      await R.waitFor("Number(document.querySelector('[data-solo-q]')?.dataset.soloQ ?? 0) === 2", 3000).catch(() => false);
+      record(`★★ R127 D(${sz.n}) — ${sz === PC ? 'Enter' : '[다음 문제]'} → 곧바로 2번(${Date.now() - t0}ms)`, (await qn()) === 2 && Date.now() - t0 < 1500, '');
+      // 2번 — 맞히고 점 카운트까지 기다렸다가 버튼(카운트 중에도)
+      await R.setInput('[data-solo-input]', await ansNow());
+      await R.key('Enter');
+      await R.waitFor("document.querySelector('[data-solo-next-btn]') !== null", 3000);
+      await R.waitFor("document.querySelector('.solo-next.on') !== null", 15000).catch(() => false);
+      t0 = Date.now();
+      await realClick(R, '[data-solo-next-btn]');
+      await R.waitFor("Number(document.querySelector('[data-solo-q]')?.dataset.soloQ ?? 0) === 3", 3000).catch(() => false);
+      record(`★ R127 D(${sz.n}) — 점 카운트 중 [다음 문제] → 곧바로 3번`, (await qn()) === 3 && Date.now() - t0 < 1500, '');
+      // 두 번 눌러도 한 문제: 3번 맞히고 버튼 두 번
+      await R.setInput('[data-solo-input]', await ansNow());
+      await R.key('Enter');
+      await R.waitFor("document.querySelector('[data-solo-next-btn]') !== null", 3000);
+      await R.evaluate("(() => { const b = document.querySelector('[data-solo-next-btn]'); b.click(); b.click(); return true; })()");
+      await sleep(900);
+      record(`★ R127 D(${sz.n}) — 두 번 눌러도 한 문제만(4번)`, (await qn()) === 4, String(await qn()));
+      // 나머지는 시간 끝 — 마지막 문제 [결과 보기]
+      let last = null;
+      for (let i = 0; i < 12; i += 1) {
+        await R.waitFor("document.querySelector('[data-solo-next-btn]') !== null || document.querySelector('[data-solo=\"end\"]') !== null", 15000).catch(() => false);
+        const b = await btn();
+        if (!b) break;
+        if (b.kind === 'end') {
+          last = b;
+          break;
+        }
+        await realClick(R, '[data-solo-next-btn]');
+        await sleep(300);
+      }
+      record(`★★ R127 D(${sz.n}) — 마지막 문제는 [결과 보기]`, last?.kind === 'end' && /결과 보기/.test(last.text), JSON.stringify(last));
+      if (last) {
+        await realClick(R, '[data-solo-next-btn]');
+        await R.waitFor("document.querySelector('[data-solo=\"end\"]') !== null", 4000).catch(() => false);
+        record(`★ R127 D(${sz.n}) — [결과 보기] → 끝 화면`, await has(R, '[data-solo="end"]'), '');
+        await realClick(R, '[data-solo-lobby]').catch(() => undefined);
+        await sleep(500);
+      }
+    }
+    R.close();
   }
 
   for (const s of socks) s.close();

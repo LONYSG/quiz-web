@@ -8,6 +8,13 @@
 
 ---
 
+## 2026-11-29 — R127 찬종 플레이 피드백: 아이템 값 · 혼자 하기 맞힘 1P · 메뉴 창 한 자리 · 뒤로 · 안내 · 유튜브 링크(D-381 · D-382)
+- [x] A 아이템 값 1 · 5 · 10P(shared SOLO_ITEMS 한 곳 · 시험도 상수에서) · 맞힌 문제 1P(0043 point_grants 'solo' · 판 끝 트랜잭션 + 부팅 정리 · 한 판 한 줄 · 소급 없음 flags.pays) · 끝 화면 "맞힌 문제 nP + 띠 mP" · 아이템 칸 포인트 버는 법 + 더 보기
+- [x] B 메뉴 창: popup.ts 자리 규칙 하나(연 단추 아래 · 오른쪽 끝 · 창 → 창은 자리 넘겨받음) · Sheet 틀(← 뒤로 · 제목 · ×) · 기기 뒤로 · 초점 · 안내 창 하나(InfoHost — PC 첫 화면 안내가 안 뜨던 것) · [친구] · [☰] 간격 6px
+- [x] C 안내 글 갱신(혼자 하기 탭 · 포인트 버는 법 · 쓰는 곳 · 숫자는 상수에서) · [x] D R126 뒤늦은 확인(dev 3001 소켓 7/7 · 화면 14/14) · [x] E 유튜브 링크(로그인 전 · 후 첫 화면 · 준비 중 한 장)
+- ★ 사고: before 사진을 찍으려 옛 코드를 이 트리에 잠깐 올린 사이 설계 커밋 b3d240f4 에 그 옛 코드가 실려 R127 이 되돌아감 → 6dc18d3f 로 되살림(되살린 뒤 b04e4fda 대비 잃은 것 0)
+- 확인: ai-out/R127.txt
+
 ## 2026-11-29 — R126 혼자 하기 시간 20초 · 해설에서 곧바로 다음 문제 버튼(D-380)
 - [x] A 시간 20~24초(shared/src/solo.ts · server/src/config.ts · solo.test.ts) · [x] B [다음 문제] 버튼 + PC Enter = solo.next skip(engine soloNext · solo/index · useSolo · SoloScreen · styles)
 - 확인: typecheck · vitest 901 통과 · 봇은 안 돌림(찬종 지시 · 10분 판) · ai-out/R126.txt
