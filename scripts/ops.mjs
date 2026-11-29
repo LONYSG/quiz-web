@@ -85,6 +85,7 @@ async function account(login) {
   const r = await c.query(
     `SELECT a.id, a.login_id, a.nickname, a.created_at,
             (SELECT count(*) FROM answer_events WHERE account_id = a.id AND accepted)::int
+          + (SELECT count(*) FROM answer_events WHERE account_id = a.id AND accepted AND video_id IS NOT NULL)::int -- ★ R128 유튜브 기출 덤(POINTS_SQL 과 같게)
           + (SELECT coalesce(sum(amount),0) FROM minigame_rewards WHERE account_id = a.id)::int
           + (SELECT coalesce(sum(amount),0) FROM point_grants WHERE account_id = a.id)::int
           - (SELECT coalesce(sum(amount),0) FROM point_spends WHERE account_id = a.id)::int AS balance
@@ -106,6 +107,7 @@ async function listAccounts() {
   const r = await c.query(
     `SELECT a.login_id, a.nickname, a.created_at,
             (SELECT count(*) FROM answer_events WHERE account_id = a.id AND accepted)::int
+          + (SELECT count(*) FROM answer_events WHERE account_id = a.id AND accepted AND video_id IS NOT NULL)::int -- ★ R128 유튜브 기출 덤(POINTS_SQL 과 같게)
           + (SELECT coalesce(sum(amount),0) FROM minigame_rewards WHERE account_id = a.id)::int
           + (SELECT coalesce(sum(amount),0) FROM point_grants WHERE account_id = a.id)::int
           - (SELECT coalesce(sum(amount),0) FROM point_spends WHERE account_id = a.id)::int AS balance,

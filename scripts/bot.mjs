@@ -6000,7 +6000,7 @@ async function scenarioShop() {
     withDb(async (c) => {
       const r = await c.query(
         `SELECT a.id::text AS id,
-                ((SELECT count(*) FROM answer_events e WHERE e.account_id = a.id AND e.accepted) + (SELECT coalesce(sum(amount), 0) FROM minigame_rewards r WHERE r.account_id = a.id) + (SELECT coalesce(sum(amount), 0) FROM point_grants g WHERE g.account_id = a.id))::int AS earned, -- ★ R096 — 낡은 식 고침: 서버 POINTS_SQL 처럼 point_grants(R059 · R063 · R068 평가 1P · R079 팀 승리) 포함
+                ((SELECT count(*) FROM answer_events e WHERE e.account_id = a.id AND e.accepted) + (SELECT count(*) FROM answer_events e WHERE e.account_id = a.id AND e.accepted AND e.video_id IS NOT NULL) /* ★ R128 기출 덤 */ + (SELECT coalesce(sum(amount), 0) FROM minigame_rewards r WHERE r.account_id = a.id) + (SELECT coalesce(sum(amount), 0) FROM point_grants g WHERE g.account_id = a.id))::int AS earned, -- ★ R096 — 낡은 식 고침: 서버 POINTS_SQL 처럼 point_grants(R059 · R063 · R068 평가 1P · R079 팀 승리) 포함
                 (SELECT coalesce(sum(amount), 0) FROM point_spends p WHERE p.account_id = a.id)::int AS spent,
                 (SELECT count(*) FROM account_emojis ae WHERE ae.account_id = a.id)::int AS owned
            FROM accounts a WHERE a.login_id = $1`,
@@ -6448,12 +6448,12 @@ async function scenarioMinigame() {
   const sql = await withDb(async (c) =>
     (
       await c.query(
-        `SELECT (SELECT count(*) FROM answer_events WHERE account_id = a.id AND accepted)::int AS c, (SELECT coalesce(sum(amount),0) FROM minigame_rewards WHERE account_id = a.id)::int AS r, (SELECT coalesce(sum(amount),0) FROM point_spends WHERE account_id = a.id)::int AS s, (SELECT coalesce(sum(amount),0) FROM point_grants WHERE account_id = a.id)::int AS g FROM accounts a WHERE a.login_id = $1`,
+        `SELECT (SELECT count(*) FROM answer_events WHERE account_id = a.id AND accepted)::int AS c, (SELECT count(*) FROM answer_events WHERE account_id = a.id AND accepted AND video_id IS NOT NULL)::int AS v, (SELECT coalesce(sum(amount),0) FROM minigame_rewards WHERE account_id = a.id)::int AS r, (SELECT coalesce(sum(amount),0) FROM point_spends WHERE account_id = a.id)::int AS s, (SELECT coalesce(sum(amount),0) FROM point_grants WHERE account_id = a.id)::int AS g FROM accounts a WHERE a.login_id = $1`,
         [host.loginId],
       )
     ).rows[0],
   );
-  expect('★★ 포인트 API = SQL (맞힌 수 + 미니게임 보상 − 쓴 것)', [api.correct, api.rewards, api.spent, api.balance], [sql.c, sql.r, sql.s, sql.c + sql.r + sql.g - sql.s]); // ★ R096 — balance 에 point_grants 포함(서버 식)
+  expect('★★ 포인트 API = SQL (맞힌 수 + 미니게임 보상 − 쓴 것)', [api.correct, api.rewards, api.spent, api.balance], [sql.c, sql.r, sql.s, sql.c + sql.v + sql.r + sql.g - sql.s]); // ★ R096 — balance 에 point_grants 포함(서버 식)
 
   // ── [3] 연습 판 · 끊김 · 중간 입장
   log('\n[3] ★★ 연습 판(로비) — 로비로 · 보상 없음 · 끊긴 사람 꼴찌 · 중간 입장 구경');
