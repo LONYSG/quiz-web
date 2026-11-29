@@ -8,6 +8,10 @@
 
 ---
 
+## 2026-11-29 — R126 혼자 하기 시간 20초 · 해설에서 곧바로 다음 문제 버튼(D-380)
+- [x] A 시간 20~24초(shared/src/solo.ts · server/src/config.ts · solo.test.ts) · [x] B [다음 문제] 버튼 + PC Enter = solo.next skip(engine soloNext · solo/index · useSolo · SoloScreen · styles)
+- 확인: typecheck · vitest 901 통과 · 봇은 안 돌림(찬종 지시 · 10분 판) · ai-out/R126.txt
+
 ## 2026-11-28 — R125 찬종 피드백 남은 것 전부: 맞힌 답 바로 "정답!" · 화면 전환 · 경고 꼴 · '·' · 스크롤 · 단축키 · 난이도 점 · 공방 목록 · 노래 공개 (R125, MAIN · D-379)
 - [x] A 맞힌 답 바로 "정답!" — shared/src/soloSure.ts(동기 SHA-256 · 판정 꼬리표 n:/f: · 잠근 정답 상자) · engine sure(probe 갈음 · 어긋남 서버 로그) · useSolo(soloLocalJudge — 지문에 걸리면 곧바로 "정답!" · 안 걸리면 곧바로 흔듦 · solo.result 가 정본으로 조용히 갈아 끼움 · 어긋나면 되돌림) · 검사 서버 SOLO_TEST_LAG_MS · sure.test.ts · scripts/r125-sure-check.mjs(실 DB 맞는 제출 184,792 → 걸림 100% · 틀린 170,628 → 0) · ui-check --r125=solo 6/6 · 봇 r124 · r123 · solo
 - [x] B 화면 전환(warm · mine · 앱 켤 때 미리 · /api/gongbang/lists · directory.peek) · Notice(16곳) · 개발 말 · '·'(ai-out/R125-문구.tsv) · 큰 틀 스크롤 표(화면 16 × 크기 9) · 모바일 단축키 · 영상 소리 같음 확인 · ui-check --r125=sweep

@@ -18,7 +18,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Socket } from 'socket.io-client';
 import { createPortal } from 'react-dom';
-import { ChevronLeft, Eye, Heart, Home, Lightbulb, Minus, Plus, RotateCcw, Send, SkipForward, TrendingUp, Type } from 'lucide-react';
+import { ArrowRight, ChevronLeft, Eye, Heart, Home, Lightbulb, Minus, Plus, RotateCcw, Send, SkipForward, TrendingUp, Type } from 'lucide-react';
 import {
   BELT_COLORS,
   BELT_NAMES,
@@ -290,27 +290,47 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
     };
   }, [active, s.q, away]);
 
-  // 해설 중인가(카운트 전) — Enter · 탭이면 바로 카운트로
+  // 해설 중인가(카운트 전) — 모바일 탭이면 바로 카운트로(R123 그대로)
   const explaining = s.last !== null && (countAt === null ? finalExplain : now < countAt);
   const skipExplain = () => {
     if (!s.last) return;
     if (s.phase === 'end') setEndSeen(true);
     else if (countAt !== null && now < countAt) next(s.last.n);
   };
+  // ★★ R126 — [다음 문제] 버튼 · PC Enter: 남은 해설 + 점 카운트를 건너뛰고 곧바로 다음 문제(마지막 문제면 곧바로 끝 화면)
+  //   해설이 뜬 때부터 다음 문제가 올 때까지 보이고 눌린다 · 한 번 보내면 답이 올 때까지 다시 안 보낸다(1.5초 뒤 풀림 — 서버가 아직 판정 전이었을 때)
+  const showNextBtn = s.last !== null && (s.last.nextAt !== null ? s.phase === 'play' : finalExplain);
+  const [skipSent, setSkipSent] = useState(0);
+  useEffect(() => {
+    if (!skipSent) return undefined;
+    const id = window.setTimeout(() => setSkipSent(0), 1500);
+    return () => window.clearTimeout(id);
+  }, [skipSent]);
+  const skipNow = () => {
+    if (!s.last) return;
+    if (s.phase === 'end') {
+      setEndSeen(true);
+      return;
+    }
+    if (s.last.nextAt === null || skipSent === s.last.n) return;
+    setSkipSent(s.last.n);
+    next(s.last.n, true);
+  };
 
   // ★ R123 — 해설 중 Enter 는 입력칸에 초점이 없어도 먹는다(문서 전체 · 입력칸의 Enter 는 입력칸이 처리)
-  const skipRef = useRef(skipExplain);
-  skipRef.current = skipExplain;
+  //   ★ R126 — 점 카운트 중에도 먹는다 · 키 반복(e.repeat)은 받지 않는다(정답을 맞힌 그 Enter 를 누르고 있어도 해설을 넘기지 않는다)
+  const skipRef = useRef(skipNow);
+  skipRef.current = skipNow;
   useEffect(() => {
-    if (!explaining) return undefined;
+    if (!showNextBtn) return undefined;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== 'Enter' || e.isComposing || (e.target as HTMLElement | null)?.matches?.('[data-solo-input]')) return;
+      if (e.key !== 'Enter' || e.isComposing || e.repeat || (e.target as HTMLElement | null)?.matches?.('[data-solo-input]')) return;
       e.preventDefault();
       skipRef.current();
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [explaining]);
+  }, [showNextBtn]);
 
   const send = () => {
     const t = draft.trim();
@@ -582,7 +602,7 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
             {/* ★ R123 — "다음 문제" 점 셋(영상 QuestionFrame 의 예고 알약 꼴 · 1초에 하나 · 똑) · 자리는 해설 동안에도 비워 둔다 */}
             {last && last.nextAt !== null && (
               <span className={`solo-next${countAt !== null && now >= countAt ? ' on' : ''}`} data-solo-next={dots}>
-                다음 문제
+                곧 넘어가요
                 <span className="solo-next-dots">
                   {[1, 2, 3].map((i) => (
                     <span key={i} className={dots >= i ? 'lit' : ''} />
@@ -590,7 +610,23 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
                 </span>
               </span>
             )}
-            {last && explaining && !mobile && <small className="dim solo-skip-hint">Enter 로 넘어가기</small>}
+            {/* ★★ R126 — 누르는 버튼(있는 보조 버튼 꼴 · 해설보다 튀지 않게) · 버튼 탭은 카드의 "아무 데나 탭"으로 번지지 않는다 */}
+            {showNextBtn && last && (
+              <button
+                type="button"
+                className="ghost solo-next-btn"
+                data-solo-next-btn={last.nextAt === null ? 'end' : 'next'}
+                disabled={last.nextAt !== null && skipSent === last.n}
+                onPointerDown={(e) => {
+                  e.stopPropagation();
+                  e.preventDefault();
+                }}
+                onClick={skipNow}
+              >
+                {last.nextAt === null ? '결과 보기' : '다음 문제'} <Icon icon={ArrowRight} />
+                {!mobile && <kbd className="dim">Enter</kbd>}
+              </button>
+            )}
           </>
         ) : countEndsAt !== null ? (
           <div className="solo-countdown" data-solo-countdown={startSec}>
@@ -615,8 +651,9 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
           onKeyDown={(e) => {
             if (e.key !== 'Enter' || e.nativeEvent.isComposing) return;
             e.preventDefault();
-            if (!active && s.last) skipExplain();
-            else send();
+            if (!active && s.last) {
+              if (!e.repeat) skipNow();
+            } else send();
           }}
         />
         <button type="button" className="primary send-btn" aria-label="보내기" onMouseDown={(e) => e.preventDefault()} onClick={send} disabled={!active}>

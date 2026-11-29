@@ -46,7 +46,7 @@ export const SOLO = {
 } as const;
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 시간 — 4-4(찬종 2026-11-24 ②): 8초 + 질문이 30자를 넘는 10자마다 0.5초 + 정답이 5자를 넘는 글자마다 0.4초 · 8~13초 · 기기와 무관
+// 시간 — 4-4(찬종 2026-11-24 ② · R126 2026-11-29 "촉박하다 → 기본 20초"): 20초 + 질문이 30자를 넘는 10자마다 0.3초 + 정답이 5자를 넘는 글자마다 0.2초 · 20~24초 · 기기와 무관
 // ─────────────────────────────────────────────────────────────────────────────
 
 export interface SoloTimeParams {
@@ -61,21 +61,21 @@ export interface SoloTimeParams {
   maxMs: number;
 }
 export const SOLO_TIME: SoloTimeParams = {
-  baseMs: 8_000,
+  baseMs: 20_000,
   textFree: 30,
-  perTenTextMs: 500,
+  perTenTextMs: 300,
   answerFree: 5,
-  perAnswerCharMs: 400,
-  minMs: 8_000,
-  maxMs: 13_000,
+  perAnswerCharMs: 200,
+  minMs: 20_000,
+  maxMs: 24_000,
 };
 
 /** 글자 수 — 띄어쓰기를 빼고 센다(정답 "세종 대왕" = 4자) · 질문은 띄어쓰기도 읽는 글자라 그대로 */
 const charLen = (s: string) => [...s].length;
 
 /**
- * 문제 하나의 시간(ms · 100ms 단위로 반올림). 54자 · 정답 4자 ≈ 9.2초 · 69자 · 9자 ≈ 11.6초(문서 4-4 의 ≈9 · ≈11.5).
- *   ★ 10자마다를 끊지 않고 이어서 센다(54자 = 2.4 × 0.5초) — 문서의 예 두 개가 이어서 센 값이다.
+ * 문제 하나의 시간(ms · 100ms 단위로 반올림). 54자 · 정답 4자 = 20.7초 · 69자 · 9자 = 22.0초(R126 값).
+ *   ★ 10자마다를 끊지 않고 이어서 센다(54자 = 2.4 × 0.3초).
  */
 export function soloTimeMs(text: string, answer: string, p: SoloTimeParams = SOLO_TIME): number {
   const over = Math.max(0, charLen(text.trim()) - p.textFree);

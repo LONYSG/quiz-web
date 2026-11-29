@@ -184,7 +184,7 @@ export function useSolo(socket: Socket, resume: boolean, serverNow: () => number
   const away = useCallback((n: number) => socket.emit('solo.away', { n }), [socket]);
   const quit = useCallback(() => socket.emit('solo.quit', {}), [socket]);
   const item = useCallback((n: number, kind: SoloItemKind) => socket.emit('solo.item', { n, kind }), [socket]);
-  const next = useCallback((n: number) => socket.emit('solo.next', { n }), [socket]);
+  const next = useCallback((n: number, skip = false) => socket.emit('solo.next', skip ? { n, skip: true } : { n }), [socket]);
   const reset = useCallback(() => setS(INIT), []);
   return { s, start, answer, away, quit, item, next, reset };
 }

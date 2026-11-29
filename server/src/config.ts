@@ -114,13 +114,13 @@ export const config = {
    *   SOLO_TEST_RECONNECT_MS = 끊긴 뒤 끝까지
    */
   soloTime: {
-    baseMs: positiveInt('SOLO_TIME_BASE_MS', 8_000),
+    baseMs: positiveInt('SOLO_TIME_BASE_MS', 20_000),
     textFree: positiveInt('SOLO_TIME_TEXT_FREE', 30),
-    perTenTextMs: positiveInt('SOLO_TIME_PER_TEN_TEXT_MS', 500),
+    perTenTextMs: positiveInt('SOLO_TIME_PER_TEN_TEXT_MS', 300),
     answerFree: positiveInt('SOLO_TIME_ANSWER_FREE', 5),
-    perAnswerCharMs: positiveInt('SOLO_TIME_PER_ANSWER_CHAR_MS', 400),
-    minMs: positiveInt('SOLO_TIME_MIN_MS', 8_000),
-    maxMs: positiveInt('SOLO_TIME_MAX_MS', 13_000),
+    perAnswerCharMs: positiveInt('SOLO_TIME_PER_ANSWER_CHAR_MS', 200),
+    minMs: positiveInt('SOLO_TIME_MIN_MS', 20_000),
+    maxMs: positiveInt('SOLO_TIME_MAX_MS', 24_000),
   },
   soloTest: {
     timeMs: Number(process.env.SOLO_TEST_TIME_MS ?? 0) > 0 ? Math.floor(Number(process.env.SOLO_TEST_TIME_MS)) : 0,

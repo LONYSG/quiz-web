@@ -384,11 +384,22 @@ export function soloItem(accountId: string, n: number, kind: SoloItemKind, now =
   return 'ok';
 }
 
-/** ★★ R123 — 해설 중 Enter(모바일 탭) — 바로 점 카운트로 */
-export function soloNext(accountId: string, n: number, now = Date.now()): void {
+/**
+ * ★★ R123 — 해설 중 모바일 탭 — 바로 점 카운트로.
+ * ★★ R126 — skip = 버튼 · PC Enter: 남은 해설 + 점 카운트를 모두 건너뛰고 곧바로 다음 문제(카운트 중에 눌러도 · 두 번 눌러도 한 문제만 — nextQuestion 이 nextAt 을 지운다).
+ *   새 문제 시간은 나간 때부터 센다(nextQuestion 이 shownAt · endsAt 을 새로 잡는다).
+ */
+export function soloNext(accountId: string, n: number, now = Date.now(), skip = false): void {
   const run = runs.get(accountId);
   const c = run?.cur;
-  if (!run || !c || c.n !== n || !c.resolved || run.nextAt === null || run.countAt === null || now >= run.countAt) return;
+  if (!run || !c || c.n !== n || !c.resolved || run.nextAt === null) return;
+  if (skip) {
+    if (run.timer) clearTimeout(run.timer);
+    run.timer = null;
+    nextQuestion(run);
+    return;
+  }
+  if (run.countAt === null || now >= run.countAt) return;
   run.countAt = now;
   run.nextAt = now + countMs();
   if (run.timer) clearTimeout(run.timer);

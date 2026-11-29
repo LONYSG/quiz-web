@@ -1,7 +1,7 @@
 // =============================================================================
 // ★★★ R118 (docs/24 4절) — 혼자 하기 소켓 이벤트. 스위치 SOLO 가 꺼져 있으면 전부 거절(INVALID_STATE) — 오늘과 같다.
 //
-//   화면 → 서버: solo.start { items? } · solo.answer { n, text } · solo.away { n } · solo.quit {} · solo.sync {} · ★ R123 solo.item { n, kind } · solo.next { n }
+//   화면 → 서버: solo.start { items? } · solo.answer { n, text } · solo.away { n } · solo.quit {} · solo.sync {} · ★ R123 solo.item { n, kind } · solo.next { n, skip? }(R126 skip = 곧바로 다음 문제)
 //   서버 → 화면: solo.started { lives, firstAt }(★ R124 카운트다운 끝 · 첫 문제가 나가는 때) · solo.question · solo.result · solo.end · solo.state(다시 붙음) · solo.none(도는 판 없음) ·
 //               ★ R123 solo.wrong { n }(틀린 답 즉시) · solo.item { n, kind, text, items } · solo.count { n, countAt, nextAt }(해설 중 Enter)
 //   ★ 방에 있는 사람은 솔로를 시작할 수 없고, 솔로 중에는 방에 들어갈 수 없다(방 쪽은 socket/index.ts 가 soloRunning 을 본다).
@@ -82,19 +82,20 @@ export function registerSoloHandlers(socket: Socket): void {
     },
   );
 
-  // ★★ R123 — 해설 중 Enter(모바일 탭) → 바로 점 카운트
-  on<{ n: number }>(
+  // ★★ R123 — 해설 중 모바일 탭 → 바로 점 카운트 · ★★ R126 skip: true(버튼 · PC Enter) → 곧바로 다음 문제
+  on<{ n: number; skip: boolean }>(
     socket,
     'solo.next',
     {
       parse: (raw) => {
-        const n = nOf(parseObject(raw));
-        return n === null ? null : { n };
+        const o = parseObject(raw);
+        const n = nOf(o);
+        return n === null ? null : { n, skip: o?.skip === true };
       },
     },
     ({ session, payload }) => {
       if (!config.solo) return;
-      soloNext(session.accountId, payload.n);
+      soloNext(session.accountId, payload.n, Date.now(), payload.skip);
     },
   );
 

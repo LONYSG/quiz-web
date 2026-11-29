@@ -1150,3 +1150,7 @@ R003 명세는 `room.playerJoined { player }` 처럼 변경분만 보내는 형�
 | `game.result` · 스냅샷 `result` | `teams: { blue: { score, members: accountId[] }, red: {…}, winner: 'blue' \| 'red' \| null, bonus: number } \| null` — 팀전 판만 · score = 결과 순간 방에 있는 팀원 점수 합 · bonus = 이긴 팀 한 사람당 P(completed 만 · 무승부 0) |
 | 보너스 기록 | 서버가 `point_grants`(reason 'team_win' · ref 'game' · games.id) 에 이긴 팀 전원 한 행씩 · 접속자는 seen_at 채움 · 끊긴 사람은 `POST /api/me/grants/claim` 이 다음 로그인 때 돌려준다(reason 'team_win') |
 | DB (0030) | `games.team_mode` · `game_players.team` · point_grants CHECK(reason + team_win · ref_type + game) · 부분 유일 인덱스 — 03 "팀전" 절 |
+
+## ★ R126 — 바뀐 것 (D-380)
+
+- `solo.next { n, skip? }`(화면 → 서버 · 혼자 하기): `skip` 없음 = 해설 중 모바일 탭 → 점 카운트로(R123 그대로 · `solo.count`) · **`skip: true` = 버튼 · PC Enter → 남은 해설 + 점 카운트를 건너뛰고 곧바로 다음 문제**(`solo.question`). 조건은 같다 — 그 문제가 끝났고 · 번호가 맞고 · 다음 문제가 아직 안 나갔을 때만(두 번 보내도 한 문제만). 판이 끝난 문제는 서버가 이미 `solo.end` 를 보냈으니 화면이 곧바로 끝 화면으로 간다.

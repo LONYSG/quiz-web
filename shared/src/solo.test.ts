@@ -19,19 +19,19 @@ import {
 const s = (n: number) => '가'.repeat(n);
 
 describe('R118 솔로 시간 식(docs/24 4-4)', () => {
-  it('짧은 문제 = 8초(아래 끝)', () => {
-    expect(soloTimeMs(s(20), '서울')).toBe(8000);
+  it('짧은 문제 = 20초(아래 끝)', () => {
+    expect(soloTimeMs(s(20), '서울')).toBe(20000);
   });
-  it('보통 문제(54자 · 4자) ≈ 9초 · 긴 문제(69자 · 9자) ≈ 11.5초', () => {
-    expect(soloTimeMs(s(54), '가나다라')).toBe(9200);
-    expect(soloTimeMs(s(69), s(9))).toBe(11600);
+  it('보통 문제(54자 · 4자) = 20.7초 · 긴 문제(69자 · 9자) = 22초', () => {
+    expect(soloTimeMs(s(54), '가나다라')).toBe(20700);
+    expect(soloTimeMs(s(69), s(9))).toBe(22000);
   });
   it('정답 띄어쓰기는 세지 않는다', () => {
     expect(soloTimeMs(s(30), '가나다 라마바')).toBe(soloTimeMs(s(30), '가나다라마바'));
-    expect(soloTimeMs(s(30), '가나다라마바')).toBe(8400);
+    expect(soloTimeMs(s(30), '가나다라마바')).toBe(20200);
   });
-  it('13초를 넘지 않는다', () => {
-    expect(soloTimeMs(s(300), s(30))).toBe(13000);
+  it('24초를 넘지 않는다', () => {
+    expect(soloTimeMs(s(300), s(30))).toBe(24000);
   });
 });
 

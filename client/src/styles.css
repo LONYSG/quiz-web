@@ -11993,7 +11993,9 @@ button.solo-item kbd { font-size: 0.7rem; }
 .solo-next-dots { display: inline-flex; gap: 6px; }
 .solo-next-dots span { width: 10px; height: 10px; border-radius: 99px; background: var(--border); transition: background 120ms ease, transform 200ms var(--ease-pop); }
 .solo-next-dots span.lit { background: var(--accent); transform: scale(1.25); }
-.solo-skip-hint { align-self: flex-end; margin-top: 4px; font-size: 0.75rem; font-weight: 700; }
+.solo-next-btn { align-self: flex-end; margin-top: 10px; min-height: 44px; display: inline-flex; align-items: center; gap: 6px; }
+.solo-next-btn kbd { margin-left: 4px; }
+@media (max-width: 720px) { .solo-next-btn { align-self: stretch; justify-content: center; } }
 .belt-table-pop { width: min(420px, calc(100vw - 24px)); box-sizing: border-box; }
 .belt-table { display: grid; gap: 6px; margin-top: 8px; }
 .belt-row { display: grid; grid-template-columns: 3.6em repeat(5, minmax(0, 1fr)); gap: 4px; align-items: center; }
