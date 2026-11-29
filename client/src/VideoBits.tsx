@@ -16,10 +16,10 @@ import { YoutubeIcon } from './YoutubeLink.js';
 
 export function VideoBadge({ compact = false }: { compact?: boolean }) {
   return (
-    <span className={`badge yt-badge${compact ? ' compact' : ''}`} data-yt-badge title="유튜브 '오늘의 상식'에 나온 문제예요. 맞히면 2배!">
+    <span className={`badge yt-badge${compact ? ' compact' : ''}`} data-yt-badge aria-label="유튜브 기출 2배" title="유튜브 '오늘의 상식'에 나온 문제예요. 맞히면 2배!">
       <YoutubeIcon />
       <span className="yt-badge-word">유튜브 </span>
-      <span>기출</span>
+      <span className="yt-badge-short">기출</span>
       <b className="yt-x2 mono">×2</b>
     </span>
   );

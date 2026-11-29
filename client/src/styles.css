@@ -12308,6 +12308,15 @@ button.pop-back {
 /* 모바일 머리 줄(한 줄 고정) — "유튜브" 글을 빼고 아이콘 + 기출 ×2 · 딱지는 줄지 않는다(분류 딱지가 먼저 "…") */
 :where(.ui-mobile) .badge.yt-badge .yt-badge-word { display: none; }
 :where(.ui-mobile) .question-card .q-head > .badge.yt-badge { flex: 0 0 auto; overflow: visible; }
+/* 모바일 머리 줄(한 줄 고정)이 넘치면 분류 딱지가 먼저 "…"(R068 규칙) — 등급 점 · 기출 딱지 · 시간은 줄지 않는다 */
+:where(.ui-mobile) .question-card .q-head > .badge.cat { flex-shrink: 12; }
+:where(.ui-mobile) .question-card .q-head > .badge.grade-pill { flex: 0 1 auto; display: inline-flex; align-items: center; text-overflow: clip; }
+:where(.ui-mobile) .question-card .q-head > .badge.grade-pill .grade-word { min-width: 0; overflow: hidden; white-space: nowrap; }
+:where(.ui-mobile) .question-card .q-head > .badge.grade-pill .grade-dots { flex: 0 0 auto; }
+/* 같이 하기 모바일 머리 줄은 #번호까지 있어 더 좁다 — 아이콘 + ×2 만(분류 딱지가 "…"로 줄지 않게 · 뜻은 aria-label · title) */
+:where(.ui-mobile) .question-card:not(.solo-q) .badge.yt-badge .yt-badge-short { display: none; }
+/* 같이 하기 모바일 + 기출: 등급 칩은 점만(글 "쉬움 · 보통 …"을 빼 자리를 낸다 · 칩이 시작하는 자리는 그대로 · 뜻은 aria-label) */
+:where(.ui-mobile) .question-card:not(.solo-q) .q-head:has(.yt-badge) .badge.grade-pill .grade-word { display: none; }
 /* 정답 공개 · 해설 끝의 영상 줄 — 아이콘 + 제목(날짜 작게) · 주소 글자 없음 */
 .yt-line {
   display: inline-flex;
@@ -12360,8 +12369,14 @@ button.pop-back {
   .yt-burst-pts { opacity: 1; animation: none; }
 }
 /* ★★★ R128 D — 혼자 하기 해설 때 일시정지: [일시정지] 보조 단추(다음 문제 곁) · 멈춘 표시 · 작은 안내 한 줄 */
-.solo-explain-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.solo-pause-note { margin: 6px 0 0; font-size: 0.74rem; color: var(--text-dim); line-height: 1.4; }
-.solo-paused-box { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; padding: 8px 10px; border-radius: var(--radius-sm); background: var(--surface-2); border: 1px solid var(--border); }
-.solo-paused-box > b { font-weight: 800; }
-.solo-paused-box .solo-paused-sp { flex: 1 1 auto; }
+/* [일시정지](왼쪽 · 보조) · [다음 문제](오른쪽) 한 줄 — 모바일은 [다음 문제]가 남은 폭을 채운다 */
+.solo-explain-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
+.solo-explain-actions .solo-next-btn { margin-top: 0; margin-left: auto; }
+.solo-pause-btn { min-height: 36px; display: inline-flex; align-items: center; gap: 4px; }
+.solo-pause-btn kbd { margin-left: 2px; }
+@media (max-width: 720px) { .solo-explain-actions .solo-next-btn { flex: 1 1 auto; } }
+.solo-pause-note { margin: 6px 0 0; font-size: 0.72rem; color: var(--text-dim); line-height: 1.4; }
+.solo-paused-box { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 10px; padding: 8px 10px; border-radius: var(--radius-sm); background: var(--surface-2); border: 1px solid var(--border); }
+.solo-paused-label { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; }
+.solo-paused-btns { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+@media (max-width: 720px) { .solo-paused-btns { width: 100%; } .solo-paused-btns .primary { flex: 1 1 auto; justify-content: center; } }

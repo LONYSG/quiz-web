@@ -698,25 +698,35 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
                 data-solo-paused={last.n}
                 onPointerDown={(e) => e.stopPropagation()}
               >
-                <Icon icon={Pause} />
-                <b>일시정지됨</b>
-                <span className="solo-paused-sp" />
-                <button type="button" className="ghost tiny" data-solo-paused-quit onClick={() => setQuitOpen(true)}>
-                  그만두고 새로
-                </button>
-                <button type="button" className="primary" data-solo-resume disabled={skipSent === last.n} onClick={skipNow}>
-                  <Icon icon={Play} /> 이어 하기 {!mobile && <kbd className="dim">Enter</kbd>}
-                </button>
+                <span className="solo-paused-label">
+                  <Icon icon={Pause} />
+                  <b>일시정지됨</b>
+                </span>
+                <span className="solo-paused-btns">
+                  <button type="button" className="ghost tiny" data-solo-paused-quit onClick={() => setQuitOpen(true)}>
+                    그만두고 새로
+                  </button>
+                  <button type="button" className="primary" data-solo-resume disabled={skipSent === last.n} onClick={skipNow}>
+                    <Icon icon={Play} /> 이어 하기 {!mobile && <kbd className="dim">Enter</kbd>}
+                  </button>
+                </span>
               </div>
             )}
-            {showNextBtn && last && !pausedAt && last.nextAt !== null && (
-              <div className="solo-explain-actions" onPointerDown={(e) => e.stopPropagation()}>
-                <button type="button" className="ghost tiny solo-pause-btn" data-solo-pause disabled={!canPause || pauseSent === last.n} onClick={() => doPause('button')}>
-                  <Icon icon={Pause} /> 일시정지 {!mobile && <kbd className="dim">{SOLO_PAUSE_KEY}</kbd>}
-                </button>
-              </div>
-            )}
+            {/* ★★★ R128 D-2 — [일시정지](보조 꼴 · 왼쪽) · [다음 문제](오른쪽) 한 줄 */}
             {showNextBtn && last && !pausedAt && (
+              <div className="solo-explain-actions">
+                {last.nextAt !== null && (
+                  <button
+                    type="button"
+                    className="ghost tiny solo-pause-btn"
+                    data-solo-pause
+                    disabled={!canPause || pauseSent === last.n}
+                    onPointerDown={(e) => e.stopPropagation()}
+                    onClick={() => doPause('button')}
+                  >
+                    <Icon icon={Pause} /> 일시정지 {!mobile && <kbd className="dim">{SOLO_PAUSE_KEY}</kbd>}
+                  </button>
+                )}
               <button
                 type="button"
                 className="ghost solo-next-btn"
@@ -731,11 +741,12 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
                 {last.nextAt === null ? '결과 보기' : '다음 문제'} <Icon icon={ArrowRight} />
                 {!mobile && <kbd className="dim">Enter</kbd>}
               </button>
+              </div>
             )}
-            {/* ★★★ R128 D-4 (찬종 "해설 나올때 조그맣게 안내로 써놔") — 옅고 작은 한 줄 */}
+            {/* ★★★ R128 D-4 (찬종 "해설 나올때 조그맣게 안내로 써놔") — 옅고 작은 한 줄(두 가지: 일시정지 가능 · 화면 밖 자동 → 언제든지 이어 하기) */}
             {last && last.nextAt !== null && (
               <p className="solo-pause-note" data-solo-pause-note>
-                해설에서는 일시정지할 수 있어요{!mobile ? `(${SOLO_PAUSE_KEY})` : ''}. 화면 밖으로 나가도 자동으로 멈추니 언제든지 이어 할 수 있어요.
+                해설에선 일시정지할 수 있어요. 화면 밖으로 나가도 자동으로 멈추니 언제든지 이어 할 수 있어요.
               </p>
             )}
           </>
