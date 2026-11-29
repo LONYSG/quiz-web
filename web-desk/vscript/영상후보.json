@@ -1,6 +1,6 @@
 {
- "note": "영상 후보 장부 — 설계가 관리(G123 이 2026-11-29 처음 만듦 · DB 는 안 바꿈). 정답마다 지금 실 DB 의 활성 카드(approved · is_active)를 띄어쓰기를 무시한 정답 · 인정 답 · 표기만 다른 말로 찾았다. 글 카드와 이모지 카드가 함께 있으면 글 카드가 cardId · 나머지는 also. grade = difficulty_score · worth = 알가치 · category = 분류 경로(카드가 없으면 null). state = 올림(유튜브에 올림) · 영상(완성 · 자료) · 대본(7~14회 · 대본 검수 중) · 뺌. ★ 7~14회의 video/slot 은 임시(provisional) — 설계가 회차를 다시 짠다. missing: true = 활성 카드 없음 → 보낼것/새재료-142.json 에 재료.",
- "at": "2026-11-29T14:06:20.528Z",
+ "note": "영상 후보 장부 — 설계가 관리(G123 이 2026-11-29 처음 만듦 · DB 는 안 바꿈). 정답마다 지금 실 DB 의 활성 카드(approved · is_active)를 띄어쓰기를 무시한 정답 · 인정 답 · 표기만 다른 말로 찾았다. 글 카드와 이모지 카드가 함께 있으면 글 카드가 cardId · 나머지는 also. grade = difficulty_score · worth = 알가치 · category = 분류 경로(카드가 없으면 null). state = 올림(유튜브에 올림) · 영상(완성 · 자료) · 대본(7~14회 · 대본 검수 중) · 뺌. ★ 7~14회의 video/slot 은 임시(provisional) — 설계가 회차를 다시 짠다. missing: true = 활성 카드 없음 → 보낼것/새재료-142.json 에 재료. · G124 갱신(V122 등급 · 새 카드 id · cardState 실음/fix/drop/설계 확인 · state 는 영상 쪽 그대로 · gradeFrom V122|DB)",
+ "at": "2026-11-29T16:29:37.638Z",
  "items": [
   {
    "key": "1-1",
@@ -14,7 +14,12 @@
    "video": 1,
    "slot": 1,
    "script": "quiz-video/data/questions-3.json#1",
-   "missing": false
+   "missing": false,
+   "cardState": "실음",
+   "gradeV122": 1,
+   "worthV122": 3,
+   "loadedAt": "2026-11-29T16:28:27.190Z",
+   "gradeFrom": "V122"
   },
   {
    "key": "1-2",
@@ -28,21 +33,31 @@
    "video": 1,
    "slot": 2,
    "script": "quiz-video/data/questions-3.json#2",
-   "missing": false
+   "missing": false,
+   "cardState": "실음",
+   "gradeV122": 2,
+   "worthV122": 3,
+   "loadedAt": "2026-11-29T16:28:27.190Z",
+   "gradeFrom": "V122"
   },
   {
    "key": "1-3",
    "answer": "페이스메이커",
    "cardId": 6539,
    "also": [],
-   "grade": 3,
-   "worth": 2,
+   "grade": 2,
+   "worth": 3,
    "category": "스포츠·게임 > 격투기·육상·수영 > 육상",
    "state": "올림",
    "video": 1,
    "slot": 3,
    "script": "quiz-video/data/questions-3.json#3",
-   "missing": false
+   "missing": false,
+   "cardState": "실음",
+   "gradeV122": 2,
+   "worthV122": 3,
+   "loadedAt": "2026-11-29T16:28:27.190Z",
+   "gradeFrom": "V122"
   },
   {
    "key": "1-4",
@@ -56,21 +71,30 @@
    "video": 1,
    "slot": 4,
    "script": "quiz-video/data/questions-3.json#4",
-   "missing": false
+   "missing": false,
+   "cardState": "fix",
+   "gradeV122": 3,
+   "worthV122": 3,
+   "gradeFrom": "DB"
   },
   {
    "key": "1-5",
    "answer": "펄서",
    "cardId": 5222,
    "also": [],
-   "grade": 5,
+   "grade": 3,
    "worth": 2,
    "category": "자연과학 > 천문·우주 > 우주 현상·관측",
    "state": "올림",
    "video": 1,
    "slot": 5,
    "script": "quiz-video/data/questions-3.json#5",
-   "missing": false
+   "missing": false,
+   "cardState": "실음",
+   "gradeV122": 3,
+   "worthV122": 2,
+   "loadedAt": "2026-11-29T16:28:27.190Z",
+   "gradeFrom": "V122"
   },
   {
    "key": "2-1",
@@ -84,7 +108,12 @@
    "video": 2,
    "slot": 1,
    "script": "quiz-video/data/questions-4.json#1",
-   "missing": false
+   "missing": false,
+   "cardState": "실음",
+   "gradeV122": 1,
+   "worthV122": 3,
+   "loadedAt": "2026-11-29T16:28:27.190Z",
+   "gradeFrom": "V122"
   },
   {
    "key": "2-2",
@@ -101,7 +130,12 @@
    "missing": false,
    "notSame": [
     "#8507 아킬레우스(신화 인물) — 아킬레스건과 다른 대상"
-   ]
+   ],
+   "cardState": "실음",
+   "gradeV122": 2,
+   "worthV122": 3,
+   "loadedAt": "2026-11-29T16:28:27.190Z",
+   "gradeFrom": "V122"
   },
   {
    "key": "2-3",
@@ -115,49 +149,69 @@
    "video": 2,
    "slot": 3,
    "script": "quiz-video/data/questions-4.json#3",
-   "missing": false
+   "missing": false,
+   "cardState": "실음",
+   "gradeV122": 2,
+   "worthV122": 3,
+   "loadedAt": "2026-11-29T16:28:27.190Z",
+   "gradeFrom": "V122"
   },
   {
    "key": "2-4",
    "answer": "파넨카",
    "cardId": 4128,
    "also": [],
-   "grade": 5,
+   "grade": 4,
    "worth": 2,
    "category": "스포츠·게임 > 축구 > 축구 역사·클럽",
    "state": "올림",
    "video": 2,
    "slot": 4,
    "script": "quiz-video/data/questions-4.json#4",
-   "missing": false
+   "missing": false,
+   "cardState": "실음",
+   "gradeV122": 4,
+   "worthV122": 2,
+   "loadedAt": "2026-11-29T16:28:27.190Z",
+   "gradeFrom": "V122"
   },
   {
    "key": "2-5",
    "answer": "몬더그린",
-   "cardId": null,
+   "cardId": 9847,
    "also": [],
-   "grade": null,
-   "worth": null,
-   "category": null,
+   "grade": 5,
+   "worth": 3,
+   "category": "생활·상식 > 세계 언어·어원 > 언어 심리",
    "state": "올림",
    "video": 2,
    "slot": 5,
    "script": "quiz-video/data/questions-4.json#5",
-   "missing": true
+   "missing": true,
+   "cardState": "실음",
+   "gradeV122": 5,
+   "worthV122": 3,
+   "loadedAt": "2026-11-29T16:28:27.190Z",
+   "gradeFrom": "V122"
   },
   {
    "key": "3-1",
    "answer": "모나리자",
    "cardId": 5672,
    "also": [],
-   "grade": 2,
-   "worth": 3,
+   "grade": 1,
+   "worth": 2,
    "category": "문화·예술 > 미술·화가 > 서양 회화",
    "state": "올림",
    "video": 3,
    "slot": 1,
    "script": "quiz-video/data/questions-5.json#1",
-   "missing": false
+   "missing": false,
+   "cardState": "실음",
+   "gradeV122": 1,
+   "worthV122": 2,
+   "loadedAt": "2026-11-29T16:28:27.190Z",
+   "gradeFrom": "V122"
   },
   {
    "key": "3-2",
@@ -171,7 +225,12 @@
    "video": 3,
    "slot": 2,
    "script": "quiz-video/data/questions-5.json#2",
-   "missing": false
+   "missing": false,
+   "cardState": "실음",
+   "gradeV122": 1,
+   "worthV122": 3,
+   "loadedAt": "2026-11-29T16:28:27.190Z",
+   "gradeFrom": "V122"
   },
   {
    "key": "3-3",
@@ -185,21 +244,31 @@
    "video": 3,
    "slot": 3,
    "script": "quiz-video/data/questions-5.json#3",
-   "missing": false
+   "missing": false,
+   "cardState": "실음",
+   "gradeV122": 2,
+   "worthV122": 3,
+   "loadedAt": "2026-11-29T16:28:27.190Z",
+   "gradeFrom": "V122"
   },
   {
    "key": "3-4",
    "answer": "환상지",
    "cardId": 8787,
    "also": [],
-   "grade": 4,
-   "worth": 3,
+   "grade": 3,
+   "worth": 2,
    "category": "기술·의학 > 의학·건강 상식 > 증상·진단",
    "state": "올림",
    "video": 3,
    "slot": 4,
    "script": "quiz-video/data/questions-5.json#4",
-   "missing": false
+   "missing": false,
+   "cardState": "실음",
+   "gradeV122": 3,
+   "worthV122": 2,
+   "loadedAt": "2026-11-29T16:28:27.190Z",
+   "gradeFrom": "V122"
   },
   {
    "key": "3-5",
@@ -213,21 +282,31 @@
    "video": 3,
    "slot": 5,
    "script": "quiz-video/data/questions-5.json#5",
-   "missing": false
+   "missing": false,
+   "cardState": "실음",
+   "gradeV122": 5,
+   "worthV122": 2,
+   "loadedAt": "2026-11-29T16:28:27.190Z",
+   "gradeFrom": "V122"
   },
   {
    "key": "4-1",
    "answer": "청진기",
    "cardId": 5995,
    "also": [],
-   "grade": 3,
+   "grade": 1,
    "worth": 3,
    "category": "기술·의학 > 의학·건강 상식 > 증상·진단",
    "state": "영상",
    "video": 4,
    "slot": 1,
    "script": "quiz-video/data/questions-6.json#1",
-   "missing": false
+   "missing": false,
+   "cardState": "실음",
+   "gradeV122": 1,
+   "worthV122": 3,
+   "loadedAt": "2026-11-29T16:28:27.190Z",
+   "gradeFrom": "V122"
   },
   {
    "key": "4-2",
@@ -237,14 +316,19 @@
     8623
    ],
    "grade": 1,
-   "worth": 3,
+   "worth": 2,
    "category": "문화·예술 > 건축 > 유명 건축물",
    "state": "영상",
    "video": 4,
    "slot": 2,
    "script": "quiz-video/data/questions-6.json#2",
    "missing": false,
-   "alsoWhy": "#8623 이모지 카드"
+   "alsoWhy": "#8623 이모지 카드",
+   "cardState": "실음",
+   "gradeV122": 1,
+   "worthV122": 2,
+   "loadedAt": "2026-11-29T16:28:27.190Z",
+   "gradeFrom": "V122"
   },
   {
    "key": "4-3",
@@ -258,7 +342,12 @@
    "video": 4,
    "slot": 3,
    "script": "quiz-video/data/questions-6.json#3",
-   "missing": false
+   "missing": false,
+   "cardState": "실음",
+   "gradeV122": 2,
+   "worthV122": 3,
+   "loadedAt": "2026-11-29T16:28:27.190Z",
+   "gradeFrom": "V122"
   },
   {
    "key": "4-4",
@@ -273,7 +362,12 @@
    "slot": 4,
    "script": "quiz-video/data/questions-6.json#4",
    "missing": false,
-   "note": "카드 정답 \"와우 신호\" — 느낌표만 다름"
+   "note": "카드 정답 \"와우 신호\" — 느낌표만 다름",
+   "cardState": "실음",
+   "gradeV122": 4,
+   "worthV122": 2,
+   "loadedAt": "2026-11-29T16:28:27.190Z",
+   "gradeFrom": "V122"
   },
   {
    "key": "4-5",
@@ -287,16 +381,21 @@
    "video": 4,
    "slot": 5,
    "script": "quiz-video/data/questions-6.json#5",
-   "missing": false
+   "missing": false,
+   "cardState": "실음",
+   "gradeV122": 5,
+   "worthV122": 2,
+   "loadedAt": "2026-11-29T16:28:27.190Z",
+   "gradeFrom": "V122"
   },
   {
    "key": "5-1",
    "answer": "셜록 홈스",
-   "cardId": null,
+   "cardId": 9848,
    "also": [],
-   "grade": null,
-   "worth": null,
-   "category": null,
+   "grade": 1,
+   "worth": 2,
+   "category": "문화·예술 > 세계 문학 > 19세기 소설",
    "state": "영상",
    "video": 5,
    "slot": 1,
@@ -304,29 +403,39 @@
    "missing": true,
    "notSame": [
     "#8595 셜록(BBC 드라마 · 이모지 카드) — 소설 탐정 셜록 홈스와 다른 대상"
-   ]
+   ],
+   "cardState": "실음",
+   "gradeV122": 1,
+   "worthV122": 2,
+   "loadedAt": "2026-11-29T16:28:27.190Z",
+   "gradeFrom": "V122"
   },
   {
    "key": "5-2",
    "answer": "로봇",
    "cardId": 496,
    "also": [],
-   "grade": 2,
+   "grade": 1,
    "worth": 3,
    "category": "생활·상식 > 세계 언어·어원 > 외래어 어원",
    "state": "영상",
    "video": 5,
    "slot": 2,
    "script": "quiz-video/data/questions-7.json#2",
-   "missing": false
+   "missing": false,
+   "cardState": "실음",
+   "gradeV122": 1,
+   "worthV122": 3,
+   "loadedAt": "2026-11-29T16:28:27.190Z",
+   "gradeFrom": "V122"
   },
   {
    "key": "5-3",
    "answer": "모노폴리",
    "cardId": 275,
    "also": [],
-   "grade": 2,
-   "worth": 3,
+   "grade": 1,
+   "worth": 2,
    "category": "스포츠·게임 > 보드게임·카드게임 > 보드게임",
    "state": "영상",
    "video": 5,
@@ -335,21 +444,31 @@
    "missing": false,
    "notSame": [
     "#8262 부루마블 — 모노폴리와 다른 게임"
-   ]
+   ],
+   "cardState": "실음",
+   "gradeV122": 1,
+   "worthV122": 2,
+   "loadedAt": "2026-11-29T16:28:27.190Z",
+   "gradeFrom": "V122"
   },
   {
    "key": "5-4",
    "answer": "노시보 효과",
    "cardId": 8766,
    "also": [],
-   "grade": 4,
+   "grade": 3,
    "worth": 2,
    "category": "인문·사회 > 심리학 상식 > 심리 현상·효과",
    "state": "영상",
    "video": 5,
    "slot": 4,
    "script": "quiz-video/data/questions-7.json#4",
-   "missing": false
+   "missing": false,
+   "cardState": "실음",
+   "gradeV122": 3,
+   "worthV122": 2,
+   "loadedAt": "2026-11-29T16:28:27.190Z",
+   "gradeFrom": "V122"
   },
   {
    "key": "5-5",
@@ -363,35 +482,49 @@
    "video": 5,
    "slot": 5,
    "script": "quiz-video/data/questions-7.json#5",
-   "missing": false
+   "missing": false,
+   "cardState": "fix",
+   "gradeV122": 4,
+   "worthV122": 2,
+   "gradeFrom": "DB"
   },
   {
    "key": "6-1",
    "answer": "청바지",
    "cardId": 951,
    "also": [],
-   "grade": 2,
-   "worth": 3,
+   "grade": 1,
+   "worth": 2,
    "category": "생활·상식 > 의복·패션 > 의류 명칭",
    "state": "영상",
    "video": 6,
    "slot": 1,
    "script": "quiz-video/data/questions-8.json#1",
-   "missing": false
+   "missing": false,
+   "cardState": "실음",
+   "gradeV122": 1,
+   "worthV122": 2,
+   "loadedAt": "2026-11-29T16:28:27.190Z",
+   "gradeFrom": "V122"
   },
   {
    "key": "6-2",
    "answer": "병마용",
    "cardId": 6111,
    "also": [],
-   "grade": 3,
+   "grade": 2,
    "worth": 3,
    "category": "인문·사회 > 동양사 > 중국 왕조",
    "state": "영상",
    "video": 6,
    "slot": 2,
    "script": "quiz-video/data/questions-8.json#2",
-   "missing": false
+   "missing": false,
+   "cardState": "실음",
+   "gradeV122": 2,
+   "worthV122": 3,
+   "loadedAt": "2026-11-29T16:28:27.190Z",
+   "gradeFrom": "V122"
   },
   {
    "key": "6-3",
@@ -399,27 +532,37 @@
    "cardId": 2811,
    "also": [],
    "grade": 3,
-   "worth": 3,
+   "worth": 2,
    "category": "문화·예술 > 사진·디자인 > 사진가·유명 사진",
    "state": "영상",
    "video": 6,
    "slot": 3,
    "script": "quiz-video/data/questions-8.json#3",
-   "missing": false
+   "missing": false,
+   "cardState": "실음",
+   "gradeV122": 3,
+   "worthV122": 2,
+   "loadedAt": "2026-11-29T16:28:27.190Z",
+   "gradeFrom": "V122"
   },
   {
    "key": "6-4",
    "answer": "고별 교향곡",
-   "cardId": null,
+   "cardId": 9849,
    "also": [],
-   "grade": null,
-   "worth": null,
-   "category": null,
+   "grade": 4,
+   "worth": 2,
+   "category": "문화·예술 > 클래식 음악 > 작품·악곡",
    "state": "영상",
    "video": 6,
    "slot": 4,
    "script": "quiz-video/data/questions-8.json#4",
-   "missing": true
+   "missing": true,
+   "cardState": "실음",
+   "gradeV122": 4,
+   "worthV122": 2,
+   "loadedAt": "2026-11-29T16:28:27.190Z",
+   "gradeFrom": "V122"
   },
   {
    "key": "6-5",
@@ -433,7 +576,12 @@
    "video": 6,
    "slot": 5,
    "script": "quiz-video/data/questions-8.json#5",
-   "missing": false
+   "missing": false,
+   "cardState": "실음",
+   "gradeV122": 5,
+   "worthV122": 2,
+   "loadedAt": "2026-11-29T16:28:27.190Z",
+   "gradeFrom": "V122"
   },
   {
    "key": "7-1",
@@ -448,7 +596,11 @@
    "slot": 1,
    "script": "web-desk/vscript/받은것/해설/7-1-감자칩.json",
    "missing": true,
-   "provisional": true
+   "provisional": true,
+   "cardState": "fix",
+   "gradeV122": 1,
+   "worthV122": 2,
+   "gradeFrom": null
   },
   {
    "key": "7-2",
@@ -463,7 +615,8 @@
    "slot": 2,
    "script": "web-desk/vscript/받은것/해설/7-2-파리지옥.json",
    "missing": false,
-   "provisional": true
+   "provisional": true,
+   "gradeFrom": "DB"
   },
   {
    "key": "7-3",
@@ -479,7 +632,9 @@
    "script": "web-desk/vscript/받은것/해설/7-3-3점식안전벨트.json",
    "missing": false,
    "note": "카드 정답은 \"안전띠\"(인정 답 \"3점식 안전띠\") — 영상은 3점식이라는 설계를 묻는다 · 넓은 말 쪽 카드 · 정답 표기를 맞출지 설계가 본다",
-   "provisional": true
+   "provisional": true,
+   "gradeFrom": "DB",
+   "cardState": "설계 확인"
   },
   {
    "key": "7-4",
@@ -494,7 +649,11 @@
    "slot": 4,
    "script": "web-desk/vscript/받은것/해설/7-4-다모클레스의검.json",
    "missing": true,
-   "provisional": true
+   "provisional": true,
+   "cardState": "fix",
+   "gradeV122": 3,
+   "worthV122": 3,
+   "gradeFrom": null
   },
   {
    "key": "7-5",
@@ -509,7 +668,8 @@
    "slot": 5,
    "script": "web-desk/vscript/받은것/해설/7-5-아나모르포시스.json",
    "missing": false,
-   "provisional": true
+   "provisional": true,
+   "gradeFrom": "DB"
   },
   {
    "key": "8-1",
@@ -525,7 +685,8 @@
    "script": "web-desk/vscript/받은것/해설/8-1-QR코드.json",
    "missing": false,
    "note": "카드 정답 \"QR 코드\" — 띄어쓰기만 다름",
-   "provisional": true
+   "provisional": true,
+   "gradeFrom": "DB"
   },
   {
    "key": "8-2",
@@ -543,7 +704,8 @@
    "script": "web-desk/vscript/받은것/해설/8-2-나이키.json",
    "missing": false,
    "alsoWhy": "#8276 이모지 카드",
-   "provisional": true
+   "provisional": true,
+   "gradeFrom": "DB"
   },
   {
    "key": "8-3",
@@ -559,22 +721,28 @@
    "script": "web-desk/vscript/받은것/해설/8-3-줄리메컵.json",
    "missing": false,
    "note": "카드 정답 \"줄리메 컵\" — 띄어쓰기만 다름",
-   "provisional": true
+   "provisional": true,
+   "gradeFrom": "DB"
   },
   {
    "key": "8-4",
    "answer": "페트리코",
-   "cardId": null,
+   "cardId": 9850,
    "also": [],
-   "grade": null,
-   "worth": null,
-   "category": null,
+   "grade": 4,
+   "worth": 3,
+   "category": "자연과학 > 지구과학·기상 > 대기·기상",
    "state": "대본",
    "video": 8,
    "slot": 4,
    "script": "web-desk/vscript/받은것/해설/8-4-페트리코.json",
    "missing": true,
-   "provisional": true
+   "provisional": true,
+   "cardState": "실음",
+   "gradeV122": 4,
+   "worthV122": 3,
+   "loadedAt": "2026-11-29T16:28:27.190Z",
+   "gradeFrom": "V122"
   },
   {
    "key": "8-5",
@@ -589,7 +757,8 @@
    "slot": 5,
    "script": "web-desk/vscript/받은것/해설/8-5-제멜바이스.json",
    "missing": false,
-   "provisional": true
+   "provisional": true,
+   "gradeFrom": "DB"
   },
   {
    "key": "9-1",
@@ -607,7 +776,8 @@
    "script": "web-desk/vscript/받은것/해설/9-1-젠가.json",
    "missing": false,
    "alsoWhy": "#8263 이모지 카드",
-   "provisional": true
+   "provisional": true,
+   "gradeFrom": "DB"
   },
   {
    "key": "9-2",
@@ -622,7 +792,8 @@
    "slot": 2,
    "script": "web-desk/vscript/받은것/해설/9-2-캡차.json",
    "missing": false,
-   "provisional": true
+   "provisional": true,
+   "gradeFrom": "DB"
   },
   {
    "key": "9-3",
@@ -637,7 +808,11 @@
    "slot": 3,
    "script": "web-desk/vscript/받은것/해설/9-3-완보동물.json",
    "missing": true,
-   "provisional": true
+   "provisional": true,
+   "cardState": "fix",
+   "gradeV122": 3,
+   "worthV122": 2,
+   "gradeFrom": null
   },
   {
    "key": "9-4",
@@ -652,7 +827,8 @@
    "slot": 4,
    "script": "web-desk/vscript/받은것/해설/9-4-코브라효과.json",
    "missing": false,
-   "provisional": true
+   "provisional": true,
+   "gradeFrom": "DB"
   },
   {
    "key": "9-5",
@@ -667,7 +843,8 @@
    "slot": 5,
    "script": "web-desk/vscript/받은것/해설/9-5-주석페스트.json",
    "missing": false,
-   "provisional": true
+   "provisional": true,
+   "gradeFrom": "DB"
   },
   {
    "key": "10-1",
@@ -682,7 +859,8 @@
    "slot": 1,
    "script": "web-desk/vscript/받은것/해설/10-1-바코드.json",
    "missing": false,
-   "provisional": true
+   "provisional": true,
+   "gradeFrom": "DB"
   },
   {
    "key": "10-2",
@@ -697,7 +875,8 @@
    "slot": 2,
    "script": "web-desk/vscript/받은것/해설/10-2-엘리제를위하여.json",
    "missing": false,
-   "provisional": true
+   "provisional": true,
+   "gradeFrom": "DB"
   },
   {
    "key": "10-3",
@@ -712,37 +891,48 @@
    "slot": 3,
    "script": "web-desk/vscript/받은것/해설/10-3-스티븐브래드버리.json",
    "missing": false,
-   "provisional": true
+   "provisional": true,
+   "gradeFrom": "DB"
   },
   {
    "key": "10-4",
    "answer": "택시 수",
-   "cardId": null,
+   "cardId": 9851,
    "also": [],
-   "grade": null,
-   "worth": null,
-   "category": null,
+   "grade": 3,
+   "worth": 2,
+   "category": "자연과학 > 수학·수 상식 > 유명한 수·정리",
    "state": "대본",
    "video": 10,
    "slot": 4,
    "script": "web-desk/vscript/받은것/해설/10-4-택시수.json",
    "missing": true,
-   "provisional": true
+   "provisional": true,
+   "cardState": "실음",
+   "gradeV122": 3,
+   "worthV122": 2,
+   "loadedAt": "2026-11-29T16:28:27.190Z",
+   "gradeFrom": "V122"
   },
   {
    "key": "10-5",
    "answer": "전기수",
-   "cardId": null,
+   "cardId": 9852,
    "also": [],
-   "grade": null,
-   "worth": null,
-   "category": null,
+   "grade": 3,
+   "worth": 2,
+   "category": "한국 > 한국사 > 조선 후기",
    "state": "대본",
    "video": 10,
    "slot": 5,
    "script": "web-desk/vscript/받은것/해설/10-5-전기수.json",
    "missing": true,
-   "provisional": true
+   "provisional": true,
+   "cardState": "실음",
+   "gradeV122": 3,
+   "worthV122": 2,
+   "loadedAt": "2026-11-29T16:28:27.190Z",
+   "gradeFrom": "V122"
   },
   {
    "key": "11-1",
@@ -757,7 +947,8 @@
    "slot": 1,
    "script": "web-desk/vscript/받은것/해설/11-1-이모지.json",
    "missing": false,
-   "provisional": true
+   "provisional": true,
+   "gradeFrom": "DB"
   },
   {
    "key": "11-2",
@@ -775,7 +966,8 @@
    "script": "web-desk/vscript/받은것/해설/11-2-판도라의상자.json",
    "missing": false,
    "alsoWhy": "#8031 이모지 카드",
-   "provisional": true
+   "provisional": true,
+   "gradeFrom": "DB"
   },
   {
    "key": "11-3",
@@ -791,7 +983,9 @@
    "script": "web-desk/vscript/받은것/해설/11-3-도로표지병.json",
    "missing": false,
    "note": "카드 정답은 \"캣츠아이\"(퍼시 쇼가 발명한 것) — 영상 정답은 갈래 이름 \"도로표지병\" · 같은 대상으로 본 브리프 예시대로 · 정답 표기를 맞출지 설계가 본다",
-   "provisional": true
+   "provisional": true,
+   "gradeFrom": "DB",
+   "cardState": "설계 확인"
   },
   {
    "key": "11-4",
@@ -806,7 +1000,8 @@
    "slot": 4,
    "script": "web-desk/vscript/받은것/해설/11-4-스윙바이.json",
    "missing": false,
-   "provisional": true
+   "provisional": true,
+   "gradeFrom": "DB"
   },
   {
    "key": "11-5",
@@ -821,7 +1016,8 @@
    "slot": 5,
    "script": "web-desk/vscript/받은것/해설/11-5-정화.json",
    "missing": false,
-   "provisional": true
+   "provisional": true,
+   "gradeFrom": "DB"
   },
   {
    "key": "12-1",
@@ -836,7 +1032,8 @@
    "slot": 1,
    "script": "web-desk/vscript/받은것/해설/12-1-벨크로.json",
    "missing": false,
-   "provisional": true
+   "provisional": true,
+   "gradeFrom": "DB"
   },
   {
    "key": "12-2",
@@ -851,7 +1048,11 @@
    "slot": 2,
    "script": "web-desk/vscript/받은것/해설/12-2-웜뱃.json",
    "missing": true,
-   "provisional": true
+   "provisional": true,
+   "cardState": "fix",
+   "gradeV122": 2,
+   "worthV122": 2,
+   "gradeFrom": null
   },
   {
    "key": "12-3",
@@ -866,7 +1067,8 @@
    "slot": 3,
    "script": "web-desk/vscript/받은것/해설/12-3-사이영상.json",
    "missing": false,
-   "provisional": true
+   "provisional": true,
+   "gradeFrom": "DB"
   },
   {
    "key": "12-4",
@@ -882,22 +1084,28 @@
    "script": "web-desk/vscript/받은것/해설/12-4-상표의보통명사화.json",
    "missing": false,
    "note": "카드 정답 \"보통명사화\" — 표기만 다름",
-   "provisional": true
+   "provisional": true,
+   "gradeFrom": "DB"
   },
   {
    "key": "12-5",
    "answer": "현수선",
-   "cardId": null,
+   "cardId": 9853,
    "also": [],
-   "grade": null,
-   "worth": null,
-   "category": null,
+   "grade": 4,
+   "worth": 2,
+   "category": "자연과학 > 수학·수 상식 > 도형·기하",
    "state": "대본",
    "video": 12,
    "slot": 5,
    "script": "web-desk/vscript/받은것/해설/12-5-현수선.json",
    "missing": true,
-   "provisional": true
+   "provisional": true,
+   "cardState": "실음",
+   "gradeV122": 4,
+   "worthV122": 2,
+   "loadedAt": "2026-11-29T16:28:27.190Z",
+   "gradeFrom": "V122"
   },
   {
    "key": "13-1",
@@ -912,7 +1120,8 @@
    "slot": 1,
    "script": "web-desk/vscript/받은것/해설/13-1-호돌이.json",
    "missing": false,
-   "provisional": true
+   "provisional": true,
+   "gradeFrom": "DB"
   },
   {
    "key": "13-2",
@@ -927,7 +1136,8 @@
    "slot": 2,
    "script": "web-desk/vscript/받은것/해설/13-2-메트로놈.json",
    "missing": false,
-   "provisional": true
+   "provisional": true,
+   "gradeFrom": "DB"
   },
   {
    "key": "13-3",
@@ -942,7 +1152,8 @@
    "slot": 3,
    "script": "web-desk/vscript/받은것/해설/13-3-바넘효과.json",
    "missing": false,
-   "provisional": true
+   "provisional": true,
+   "gradeFrom": "DB"
   },
   {
    "key": "13-4",
@@ -957,7 +1168,8 @@
    "slot": 4,
    "script": "web-desk/vscript/받은것/해설/13-4-데우스엑스마키나.json",
    "missing": false,
-   "provisional": true
+   "provisional": true,
+   "gradeFrom": "DB"
   },
   {
    "key": "13-5",
@@ -972,7 +1184,8 @@
    "slot": 5,
    "script": "web-desk/vscript/받은것/해설/13-5-세이버메트릭스.json",
    "missing": false,
-   "provisional": true
+   "provisional": true,
+   "gradeFrom": "DB"
   },
   {
    "key": "14-1",
@@ -987,7 +1200,8 @@
    "slot": 1,
    "script": "web-desk/vscript/받은것/해설/14-1-실루엣.json",
    "missing": false,
-   "provisional": true
+   "provisional": true,
+   "gradeFrom": "DB"
   },
   {
    "key": "14-2",
@@ -1002,7 +1216,8 @@
    "slot": 2,
    "script": "web-desk/vscript/받은것/해설/14-2-앰퍼샌드.json",
    "missing": false,
-   "provisional": true
+   "provisional": true,
+   "gradeFrom": "DB"
   },
   {
    "key": "14-3",
@@ -1018,7 +1233,8 @@
    "script": "web-desk/vscript/받은것/해설/14-3-카메라옵스큐라.json",
    "missing": false,
    "note": "카드 정답 \"카메라 옵스쿠라\" — 표기만 다름(인정 답에 \"카메라 옵스큐라\")",
-   "provisional": true
+   "provisional": true,
+   "gradeFrom": "DB"
   },
   {
    "key": "14-4",
@@ -1034,7 +1250,8 @@
    "script": "web-desk/vscript/받은것/해설/14-4-글라스하모니카.json",
    "missing": false,
    "note": "인정 답 \"유리 하모니카\"로도 걸림 — 같은 카드",
-   "provisional": true
+   "provisional": true,
+   "gradeFrom": "DB"
   },
   {
    "key": "14-5",
