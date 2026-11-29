@@ -12201,25 +12201,16 @@ button.pop-back {
 :where(.ui-mobile) .sheet {
   width: min(420px, calc(100vw - 2 * var(--sheet-right, 12px))) !important;
 }
-:where(.ui-mobile) .sheet > button.popup-close.sheet-close,
-:where(.ui-mobile) button.pop-back {
-  width: 32px;
-  height: 32px;
-}
-:where(.ui-mobile) .sheet > button.popup-close.sheet-close {
-  top: 8px;
-  right: 8px;
-}
+/* 보이는 크기 · 자리는 다른 모든 창의 ✕ 와 같다(28px · 오른쪽 위 10px — R043 A-8 · ui-check social "창마다 ✕ 크기가 같다")
+   누르는 영역만 44px(둘레 8px 를 투명하게 넓힌다) */
 :where(.ui-mobile) button.pop-back {
   position: relative;
-  margin: -2px 0 -2px -8px;
 }
-/* 보이는 크기는 32px · 누르는 영역은 44px(둘레 6px 를 투명하게 넓힌다) */
 :where(.ui-mobile) .sheet > button.popup-close.sheet-close::after,
 :where(.ui-mobile) button.pop-back::after {
   content: '';
   position: absolute;
-  inset: -6px;
+  inset: -8px;
 }
 
 /* ★★ R127 B-1 — [친구] · [☰] 한 묶음(찬종 "친구 버튼이랑 메뉴버튼 거리가 너무 멀어")
@@ -12269,4 +12260,14 @@ button.pop-back {
 }
 .lob2-yt {
   margin-top: 10px;
+}
+
+/* ★ R127 A-3 — 아이템 칸 아래 작은 글 둘(돌려받음 · 포인트 버는 법)은 한 묶음 */
+.solo-item-notes { display: flex; flex-direction: column; gap: 2px; }
+
+/* ★ R127 — 프로필 창은 짧아 안에서 스크롤할 일이 없고, 사진을 누르면 아래로 펼치는 작은 메뉴(.photo-menu)가 창 밖으로 나온다
+   → 이 창만 잘라 내지 않는다(Sheet 의 본문 스크롤 틀이 사진 메뉴를 잘라 [사진 지우기]를 못 누르던 것 — ui-check profile D) */
+.sheet.rename-pop,
+.sheet.rename-pop > .sheet-body {
+  overflow: visible !important;
 }

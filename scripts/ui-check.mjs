@@ -12262,7 +12262,7 @@ async function profileFlow(browser) {
   await host.waitFor("document.querySelector('.confirm-modal[data-kind=\"photo-delete\"]') !== null", 3000);
   const r2 = await realClick(host, '.confirm-modal button', '지우기');
   await sleep(1000);
-  record('★★ D 사진 지우기 — 진짜 클릭 → 확인 → 내 칸이 첫 글자로', r.hit && r2.hit && (await host.evaluate("document.querySelector('.seat-card img.avatar.photo') === null")), `hit=${r.hit}/${r2.hit}`);
+  record('★★ D 사진 지우기 — 진짜 클릭 → 확인 → 내 칸이 첫 글자로', r.hit && r2.hit && (await host.evaluate("document.querySelector('.seat-card img.avatar.photo') === null")), `hit=${r.hit}/${r2.hit} top=${r.top}/${r2.top} menu=${await host.evaluate("JSON.stringify((() => { const m = document.querySelector('[data-photo-menu]'); if (!m) return null; const b = m.getBoundingClientRect(); return [Math.round(b.left), Math.round(b.top), Math.round(b.width), Math.round(b.height)]; })())")}`);
   record('★★ D 사진 지우기 — 다른 사람 화면에서도 첫 글자로', await guest.waitFor("document.querySelector('img.avatar.photo') === null", 4000));
 
   // ── 다시 로그인 뒤: 방 목록 화면 인사 · 방 칸 모두 새 닉네임
@@ -14271,11 +14271,14 @@ try {
     );
 
     // ★★ R041 C-2 — 휴대폰 참가자: ⓘ 가 한 화면에 들어오는가 · 👥 참여자 창을 연 채로 점수가 바로 바뀌는가
-    await third.evaluate("document.querySelector('.infotip-btn')?.click()");
+    // ★ R127 — 안내 창은 앱에 하나(InfoHost · 머리 줄 InfoTip 걷음) → ☰ → 안내 로 연다 · 틀은 Sheet(.sheet-body · .sheet-close)
+    await third.evaluate("document.querySelector('#menu-btn')?.click()");
     await sleep(250);
-    const infoM = JSON.parse(await third.evaluate(`JSON.stringify((() => { const p = document.querySelector('.infotip-pop'); if (!p) return null; const r = p.getBoundingClientRect(); return { top: Math.round(r.top), bottom: Math.round(r.bottom), h: innerHeight, inner: p.scrollHeight - p.clientHeight, close: !!p.querySelector('.infotip-close') }; })())`));
+    await third.evaluate("document.querySelector('[data-menu=\"info\"]')?.click()");
+    await sleep(300);
+    const infoM = JSON.parse(await third.evaluate(`JSON.stringify((() => { const p = document.querySelector('.sheet[data-sheet="info"]'); if (!p) return null; const r = p.getBoundingClientRect(); const b = p.querySelector('.sheet-body'); return { top: Math.round(r.top), bottom: Math.round(r.bottom), h: innerHeight, inner: b ? b.scrollHeight - b.clientHeight : 99, close: !!p.querySelector('.sheet-close') }; })())`));
     record('★★ R041 D — 모바일 ⓘ: 한 화면 · 안에서 스크롤 없음 · ✕ 있음', infoM && infoM.top >= 0 && infoM.bottom <= infoM.h && infoM.inner <= 1 && infoM.close, JSON.stringify(infoM));
-    await third.evaluate("document.querySelector('.infotip-close')?.click()");
+    await third.evaluate("document.querySelector('.sheet[data-sheet=\"info\"] .sheet-close')?.click()");
     await sleep(150);
     await third.evaluate("document.querySelector('#people-btn')?.click()");
     const pUp = await third.waitFor("document.querySelector('.people-modal') !== null", 3000);
@@ -14320,13 +14323,16 @@ try {
       record('★★★ R040 A-9 — 닉네임 자리에 "…" 줄임이 없고 잘리지 않는다 (PC 정답 공개)', nickBad.length === 0, nickBad.join(' / '));
       const nickBadM = JSON.parse(await third.evaluate(NICK_NO_ELLIPSIS));
       record('★★ R040 A-9 — 같은 검사 (휴대폰 390)', nickBadM.length === 0, nickBadM.join(' / '));
+      // ★ R127 (찬종 11-29 "메뉴 팝업이 메뉴 버튼 있는 곳에서 나와야") — R040 C-1 "화면 가운데" 를 바꿨다: ☰ 단추 아래 · 위 막대 오른쪽 끝 · 화면 밖으로 안 나감
       await third.evaluate("document.querySelector('.prefs-toggle')?.click()");
       await sleep(300);
       const pc = JSON.parse(await third.evaluate(`JSON.stringify((() => {
         const r = document.querySelector('.prefs-pop')?.getBoundingClientRect();
-        return r ? { dx: Math.round(r.left + r.width / 2 - innerWidth / 2), dy: Math.round(r.top + r.height / 2 - innerHeight / 2), l: Math.round(r.left), r: Math.round(innerWidth - r.right) } : null;
+        const m = document.querySelector('#menu-btn')?.getBoundingClientRect();
+        const t = document.querySelector('.room-tools')?.getBoundingClientRect();
+        return r && m && t ? { top: Math.round(r.top), want: Math.round(m.bottom + 6), right: Math.round(r.right), toolsRight: Math.round(t.right), l: Math.round(r.left), r: Math.round(innerWidth - r.right), b: Math.round(innerHeight - r.bottom) } : null;
       })())`));
-      record('★★ R040 C-1 — 모바일 상단 메뉴 창(⚙)이 화면 가운데에 뜬다 (밖으로 나가지 않는다)', pc && Math.abs(pc.dx) <= 3 && Math.abs(pc.dy) <= 3 && pc.l >= 8 && pc.r >= 8, JSON.stringify(pc));
+      record('★★ R040 C-1 → R127 — 모바일 상단 메뉴 창(⚙)이 ☰ 아래 · 위 막대 오른쪽 끝에 뜬다 (밖으로 나가지 않는다)', pc && Math.abs(pc.top - pc.want) <= 2 && Math.abs(pc.right - pc.toolsRight) <= 2 && pc.l >= 8 && pc.r >= 8 && pc.b >= 0, JSON.stringify(pc));
       await third.evaluate("document.querySelector('.prefs-toggle')?.click()");
     }
     const cerOn = await third.onScreen('.ceremony');

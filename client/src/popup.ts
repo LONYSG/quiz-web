@@ -92,7 +92,8 @@ function visible(el: Element | null): el is HTMLElement {
 
 function pickAnchor(): Element | null {
   const p = pressedNow();
-  if (p && p.closest('.room-tools, .room-head, .gb-head, .home-bar')) return p;
+  // 위 막대의 단추만(그 안에 그려진 창 · 편집기 속 단추는 아니다 — 프로필 사진 편집기가 머리 줄 DOM 안에 있다)
+  if (p && p.closest('.room-tools, .room-head, .gb-head, .home-bar') && !p.closest('[role="dialog"], [role="alertdialog"], .modal, .modal-back, [data-sheet]')) return p;
   for (const id of ['gb-menu-btn', 'menu-btn']) {
     const el = document.getElementById(id);
     if (visible(el)) return el;
@@ -192,13 +193,21 @@ function restoreFocus(o: HTMLElement | null): void {
 }
 
 /** 창 → 창 · 메뉴 → 창 사이를 정한다(openPopup 이 부른다) */
+/** 창이 잠깐 내준 자리(창 → 창 아닌 것 — 사진 편집기 · 사진 지우기 확인): 그 창이 다시 열리면 같은 자리 · 같은 뒤로 */
+let parked: { id: string; anchor: Element | null; stack: string[] } | null = null;
+
 function beforeOpen(prev: string | null, id: string, back: boolean): void {
   if (!SHEET_POPUPS.has(id)) {
-    if (prev !== null && SHEET_POPUPS.has(prev)) dropHist();
+    if (prev !== null && SHEET_POPUPS.has(prev)) {
+      dropHist();
+      parked = { id: prev, anchor: anchorEl, stack: [...stack] };
+    } else parked = null;
     stack = [];
     swapped = false;
     return;
   }
+  const back2 = parked && parked.id === id && prev !== null && !SHEET_POPUPS.has(prev) ? parked : null;
+  parked = null;
   const p = pressedNow();
   const fromInside = prev !== null && SHEET_POPUPS.has(prev) && !!p && (p.closest('[data-sheet]') as HTMLElement | null)?.dataset.sheet === prev;
   if (back) {
@@ -206,6 +215,11 @@ function beforeOpen(prev: string | null, id: string, back: boolean): void {
   } else if (fromInside && prev) {
     stack.push(prev);
     swapped = true;
+  } else if (back2) {
+    // 편집기 · 확인에서 돌아옴 — 앞 자리 · 앞 뒤로 그대로(연 단추 · 초점 돌려줄 곳도 그대로)
+    stack = back2.stack;
+    swapped = false;
+    anchorEl = back2.anchor;
   } else {
     stack = [];
     swapped = false;

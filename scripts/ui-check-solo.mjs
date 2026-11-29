@@ -159,9 +159,9 @@ export async function soloFlow(ctx) {
   await H.waitFor(`Number(document.querySelector('[data-solo-q]')?.dataset.soloQ ?? 0) >= ${nBefore}`, 10000);
   const nAfter = await qn(H);
   record('★★ R118 새로 고침 — 같은 판을 이어받는다(같은 문제 번호 · 맞힌 개수 그대로)', nAfter >= nBefore && (await ev(H, "document.querySelector('[data-solo-correct]')?.innerText")) === '1', JSON.stringify({ nBefore, nAfter }));
-  // 시간 끝(그대로 둔다)
+  // 시간 끝(그대로 둔다) — ★ R127: R126 부터 문제 시간 20~24초 → 기다림 30초(옛 20초면 시간 끝 전에 그만 봤다)
   const cur = await qn(H);
-  await H.waitFor(`document.querySelector('[data-solo-reveal]') !== null && Number(document.querySelector('[data-solo-q]')?.dataset.soloQ) === ${cur}`, 20000);
+  await H.waitFor(`document.querySelector('[data-solo-reveal]') !== null && Number(document.querySelector('[data-solo-q]')?.dataset.soloQ) === ${cur}`, 30000);
   const to = await J(H, "({ reveal: document.querySelector('[data-solo-reveal]')?.dataset.soloReveal, lives: document.querySelector('[data-lives]')?.dataset.lives, timer: document.querySelector('.solo-verdict')?.innerText ?? '', miss: document.querySelector('.solo-q')?.classList.contains('miss') })");
   record('★★ R118 시간 끝 — 정답 보여 줌(빨강) · "시간 끝" · 목숨 2', to.reveal === 'timeout' && to.lives === '2' && to.timer === '시간 끝' && to.miss, JSON.stringify(to));
   await shoot(H, 'r118-07-timeout-m360');

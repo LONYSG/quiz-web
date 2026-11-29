@@ -445,14 +445,17 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
               남을 포인트 <b className="mono">{after ?? '?'}P</b>
             </span>
           </p>
+          {/* ★★ R127 A-3 (찬종 "아이템 판매 공간에 포인트 벌 수 있는 방법 안내") — 버는 법 두 가지 + 안내 창 포인트 탭
+              · 작은 글 둘은 한 묶음(줄 사이 2px — 칸 사이 8px 를 두 번 쓰지 않는다 · 990×700 에서 큰 틀 스크롤 0) */}
+          <div className="solo-item-notes">
           <p className="dim solo-item-note">안 쓴 아이템은 판이 끝나면 돌려받아요</p>
-          {/* ★★ R127 A-3 (찬종 "아이템 판매 공간에 포인트 벌 수 있는 방법 안내") — 버는 법 두 가지 + 안내 창 포인트 탭 */}
           <p className="dim solo-item-note solo-earn-note" data-solo-earn-note>
             포인트는 문제를 맞히면 {SOLO_POINTS_PER_CORRECT}P씩 쌓여요(혼자 하기, 같이 하기 모두).{belt ? ' 띠가 오를 때도 받아요.' : ''}{' '}
             <button type="button" className="link-btn" data-info-open data-solo-earn-more onClick={() => openInfo('points')}>
               더 보기
             </button>
           </p>
+          </div>
         </section>
         {s.error && <Notice tone="bad" name="solo-start">{s.error}</Notice>}
         <button

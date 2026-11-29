@@ -286,11 +286,13 @@ export async function r123Flow(ctx) {
   const ok = await J(S, "({ verdict: document.querySelector('.solo-verdict')?.innerText ?? '', fs: parseFloat(getComputedStyle(document.querySelector('.solo-verdict')).fontSize), ms: /\\d\\.\\d초/.test(document.querySelector('[data-solo-q]')?.innerText ?? ''), phase: document.querySelector('[data-solo-q]')?.dataset.soloPhase })");
   record('★★ R123 B5 — 맞힘 → 크고 또렷한 "정답!" · 맞힌 시간 표기 없음 · 해설 단계', ok.verdict === '정답!' && ok.fs >= 26 && !ok.ms && ok.phase === 'explain', JSON.stringify(ok));
   await snap(S, 'r123-solo-correct-m360-pastel');
-  await press(S, 'Enter');
+  // ★ R127 — R126 부터 해설 중 Enter = 곧바로 다음 문제([다음 문제] 와 같음) · 점 카운트로 가는 길은 카드 탭(R123 그대로)
+  await realClick(S, '[data-solo-q] .q-text');
   await S.waitFor("document.querySelector('[data-solo-q]')?.dataset.soloPhase === 'count'", 3000).catch(() => false);
-  await sleep(1300);
+  // ★ R127 — 탭 길은 카운트가 서버 시각(countAt = 탭이 닿은 때)부터 · 점 둘 = 2초째 → 2.1초 기다린다(옛 1.3초는 Enter 길 기준)
+  await sleep(2100);
   const cnt = await J(S, "({ phase: document.querySelector('[data-solo-q]')?.dataset.soloPhase, dots: Number(document.querySelector('[data-solo-next]')?.dataset.soloNext ?? 0), snd: (window.__qwSoundLog ?? []).filter((x) => x.id === 'nextCount').length })");
-  record('★★ R123 B5 — 해설 중 Enter → 바로 점 카운트(점 하나씩 · 똑 = 영상 nextCount)', cnt.phase === 'count' && cnt.dots >= 2 && cnt.snd >= 2, JSON.stringify(cnt));
+  record('★★ R123 B5 — 해설 중 카드 탭 → 바로 점 카운트(점 하나씩 · 똑 = 영상 nextCount · R126 부터 Enter 는 곧바로 다음 문제)', cnt.phase === 'count' && cnt.dots >= 2 && cnt.snd >= 2, JSON.stringify(cnt));
   await snap(S, 'r123-solo-count-m360-pastel');
   await S.waitFor("Number(document.querySelector('[data-solo-q]')?.dataset.soloQ ?? 0) === 2 && document.querySelector('[data-solo-reveal]') === null", 6000);
   // Alt+3 넘기기 → 목숨 그대로 · "넘겼어요"
