@@ -10,6 +10,36 @@ import { ORIGINAL_SCROLL } from './ui-check-r132.mjs';
 
 /** R132_TREE=1 — 넘칠 때 .stage 아래 4단까지 높이(16px 이상) · 여백 */
 const TREE_JS = `(() => { const out = []; const walk = (el, d) => { if (d > 5) return; for (const c of el.children) { const r = c.getBoundingClientRect(); if (r.height < 16) continue; const cs = getComputedStyle(c); out.push('  '.repeat(d) + c.tagName.toLowerCase() + '.' + [...c.classList].slice(0, 3).join('.') + ' h ' + Math.round(r.height) + ' m ' + cs.marginTop + '/' + cs.marginBottom + ' p ' + cs.paddingTop + '/' + cs.paddingBottom + ' g ' + cs.rowGap + ' fs ' + cs.fontSize); walk(c, d + 1); } }; const st = document.querySelector('.stage'); if (st) walk(st, 0); return out.join('\\n'); })()`;
+/**
+ * ★★ R133 C-1 — docs/26 1~5 를 한 화면에 대 본다(R132_AUDIT=1 · 390×844 · 360×600 에서만 · 표 tmp/r132/audit-<tag>.md)
+ *   위 막대(머리 줄): 단추 높이 · 세로 가운데 어긋남 · 모바일 글자 단추 · 제목 잘림/꺾임 · 알약 묶음 3줄 이상 · 40px 아래 단추 수 · 가장 큰 덩어리(주인공 후보)와 비율
+ */
+const AUDIT_JS = `JSON.stringify((() => {
+  const vis = (e) => { const r = e.getBoundingClientRect(); if (r.width < 1 || r.height < 1) return false; const cs = getComputedStyle(e); return cs.visibility !== 'hidden' && cs.display !== 'none' && cs.opacity !== '0'; };
+  const name = (e) => ((e.innerText || e.getAttribute('aria-label') || e.title || e.tagName).trim().replace(/\s+/g, ' ').slice(0, 10));
+  const heads = [...document.querySelectorAll('.room-head, .gb-head, .solo-head, .home-bar, .gb-top, header')].filter(vis).filter((h) => h.getBoundingClientRect().top < 80);
+  const head = heads[0] ?? null;
+  let bar = null;
+  if (head) {
+    const btns = [...head.querySelectorAll('button, a.btn')].filter(vis).filter((b) => !b.closest('.sheet, .modal, [role=dialog]'));
+    const hs = btns.map((b) => b.getBoundingClientRect().height);
+    const cys = btns.map((b) => { const r = b.getBoundingClientRect(); return r.top + r.height / 2; });
+    const txt = btns.filter((b) => /[가-힣A-Za-z]{2,}/.test((b.innerText || '').trim())).map(name);
+    const h1 = head.querySelector('h1, .room-title h1, .gb-title, .brand-name');
+    const cut = h1 ? (h1.scrollWidth > h1.clientWidth + 1 ? '잘림…' : '') + (h1.getBoundingClientRect().height > parseFloat(getComputedStyle(h1).fontSize) * 1.9 ? '꺾임' : '') : '';
+    bar = { cls: (head.className || head.tagName).toString().split(' ')[0], n: btns.length, hDiff: hs.length ? Math.round((Math.max(...hs) - Math.min(...hs)) * 10) / 10 : 0, cyDiff: cys.length ? Math.round((Math.max(...cys) - Math.min(...cys)) * 10) / 10 : 0, txt, title: h1 ? (h1.innerText || '').trim().slice(0, 12) : '-', cut };
+  }
+  const groups = [...document.querySelectorAll('.preset-row, .chip-row, .topic-row')].filter(vis).map((g) => {
+    const cs = [...g.children].filter(vis).map((c) => { const r = c.getBoundingClientRect(); return { cy: r.top + r.height / 2, h: r.height }; }).sort((a, b) => a.cy - b.cy);
+    const rows = []; for (const c of cs) { const l = rows[rows.length - 1]; if (!l || c.cy - l.cy > Math.min(l.h, c.h) / 2) rows.push(c); }
+    return { label: (g.closest('.set-row')?.querySelector('.set-label')?.innerText ?? g.className.split(' ')[0]).trim(), rows: rows.length };
+  }).filter((g) => g.rows > 2);
+  const taps = [...document.querySelectorAll('button, input:not([type=checkbox]):not([type=hidden]), select, a[href]')].filter(vis).filter((e) => !e.closest('.chat-log'));
+  const small = taps.filter((e) => e.getBoundingClientRect().height < 39.5);
+  const cards = [...document.querySelectorAll('.card, .modal, .sheet, .gb-sheet, .solo-screen, .mg-card, .question-card, .result-card, .lobby-card, .chat-card')].filter(vis);
+  let big = null; for (const c of cards) { const r = c.getBoundingClientRect(); const a = Math.min(r.height, innerHeight) * Math.min(r.width, innerWidth); if (!big || a > big.a) big = { a, cls: c.className.toString().split(' ').filter((x) => x !== 'card').slice(0, 2).join('.') || 'card', ratio: Math.round((Math.min(r.height, innerHeight) / innerHeight) * 100) }; }
+  return { bar, groups, small: small.length, smallNames: [...new Set(small.map(name))].slice(0, 6), big };
+})())`;
 function sizesOf() {
   return process.env.R130_SIZES ? GATE_SIZES.filter((z) => process.env.R130_SIZES.split(',').includes(z.n)) : GATE_SIZES;
 }
@@ -38,6 +68,8 @@ export async function screensPart(ctx, site, rows) {
     return s;
   };
   const shots = !process.env.R130_NO_SHOTS;
+  const audit = [];
+  const AUDIT = process.env.R132_AUDIT === '1';
 
   /** 한 상태를 크기 11 × 테마 2 로 — reload 가 있으면 크기마다 다시 열고, 없으면 크기만 바꾼다. sizes 를 주면 그 크기만(시간이 흐르는 화면을 나눠 잴 때) */
   const gate = async (page, label, primary, { reload = null, sizes = sizesOf(), allowInner = ORIGINAL_SCROLL, note = null, shot = null } = {}) => {
@@ -58,7 +90,14 @@ ${await page.evaluate(TREE_JS)}`);
         rows.push({ label, size: `${sz.w}×${sz.h}`, theme: t, sh: m.sh, ih: m.ih, primary: m.primary, spare: spare(m), clippedBy: m.clippedBy, inner: m.inner.join(' ; ') + ((m.cut ?? []).length ? ' 말줄임 ' + m.cut.join(',') : '') + (tag ? ` [${tag}]` : ''), ok });
         if (!ok) bad.push(`${sz.w}×${sz.h} ${t}${tag ? ` [${tag}]` : ''}: sh ${m.sh}/ih ${m.ih} · 단추 ${m.primary} · 잘림 ${m.clippedBy ?? '-'} · 안쪽 ${m.inner.join(',') || '-'}${(m.cut ?? []).length ? ' · 말줄임 ' + m.cut.join(',') : ''}${m.sw > m.iw + 1 ? ` · 가로 ${m.sw}/${m.iw}` : ''}`);
       }
-      if (shot && shots && (sz.n === 'm360s' || sz.n === 'pc600')) {
+      if (AUDIT && (sz.n === 'm390' || sz.n === 'm360s')) {
+        await setTheme(page, 'pastel');
+        await sleep(100);
+        const a = JSON.parse(await page.evaluate(AUDIT_JS));
+        audit.push({ label, size: `${sz.w}×${sz.h}`, ...a });
+        if (shots) await snap(page, `r133c-${label.replace(/[^가-힣A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40)}-${sz.w}x${sz.h}`);
+      }
+      if (shot && shots && !AUDIT && (sz.n === 'm360s' || sz.n === 'pc600')) {
         await setTheme(page, 'pastel');
         await snap(page, `r132-${shot}-${process.env.R132_SHOT_TAG ?? 'after'}-${sz.w}x${sz.h}`);
       }
@@ -215,6 +254,9 @@ ${await page.evaluate(TREE_JS)}`);
     };
     /** H 가 방을 만든다(화면에서) — 돌려줌: 방 코드 */
     const makeRoom = async (kind, title) => {
+      // ★ R133 — 휴대폰 방 설정은 방식 · 대결이 "자세히" 창 안 → 방을 만들고 설정을 바꾸는 동안은 PC 크기
+      await touchDevice(H, 1280, 720, false);
+      await sleep(300);
       await goHome();
       const pc = await H.evaluate("document.documentElement.classList.contains('ui-pc')");
       if (!pc) await realClick(H, '[data-gb-together]');
@@ -264,6 +306,8 @@ ${await page.evaluate(TREE_JS)}`);
       await joinBots(code);
       /** 한 판: 문제 셋 — 문제마다 힌트 둘이 다 열린 뒤(30초~) 크기를 나눠 · 첫 정답 공개(해설) 때 크기 11 · 끝나면 결과 */
       const quizGame = async (label, { team }) => {
+        await touchDevice(H, 1280, 720, false);
+        await sleep(300);
         await toLobby();
         await clickH('[data-team-solo]');
         if (team) {
@@ -407,6 +451,17 @@ ${await page.evaluate(TREE_JS)}`);
       }
       await leaveH();
     }
+  }
+  if (AUDIT && audit.length) {
+    const { mkdirSync: mk, writeFileSync: wf } = await import('node:fs');
+    const pth = await import('node:path');
+    const d = pth.join(ctx.ROOT, 'tmp', 'r132');
+    mk(d, { recursive: true });
+    const t = ['| 화면 | 크기 | 가장 큰 덩어리(비율) | 위 막대 | 단추 높이 차 | 가운데 차 | 막대 글자 단추 | 제목 | 알약 3줄 이상 | 40px 아래 단추 |', '|---|---|---|---|---|---|---|---|---|---|'];
+    for (const a of audit) t.push(`| ${a.label} | ${a.size} | ${a.big ? `${a.big.cls} ${a.big.ratio}%` : '-'} | ${a.bar?.cls ?? '-'} (${a.bar?.n ?? 0}) | ${a.bar?.hDiff ?? '-'} | ${a.bar?.cyDiff ?? '-'} | ${a.bar?.txt.join(',') || '-'} | ${a.bar ? `${a.bar.title} ${a.bar.cut}` : '-'} | ${a.groups.map((g) => `${g.label} ${g.rows}`).join(',') || '-'} | ${a.small} ${a.smallNames.join(',')} |`);
+    const tg = process.env.R132_TAG ?? 'audit';
+    wf(pth.join(d, `audit-${tg}.md`), t.join(String.fromCharCode(10)) + String.fromCharCode(10));
+    console.log(`  ★ R133 C-1 표 → tmp/r132/audit-${tg}.md (${audit.length}줄)`);
   }
   for (const s of sockets) s.close();
   H.close();

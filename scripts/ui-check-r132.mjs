@@ -197,10 +197,23 @@ async function roomPart(ctx, site, rows) {
   H('캐치마인드 · 1명(인원 막힘 줄)', async () => toKind('draw'));
   H('라이어 · 1명', async () => toKind('liar'));
   // 설정 카드 안 알림 줄(조건이 맞을 때만 뜬다) — 분야 하나 + 200(문제 모자람) · 마지막 분야 끄기 · 미니게임 포함 + 문제 3(미니게임 안 나옴) · 문제 수 비움(잘못된 값)
+  // ★ R133 — 분야는 창 안(PC = 분야 줄 · 휴대폰 = "자세히" 줄이 연다) — 고르기 전에 연다 · 다 고른 뒤 닫는다
+  const openTopics = async () => {
+    if (await P.evaluate("document.querySelector('[data-topic]') !== null")) return;
+    await P.evaluate("(() => { const t = document.querySelector('[data-topic-open]'); if (t && t.getClientRects().length) { t.click(); return; } document.querySelector('[data-more-open]')?.click(); })()");
+    await P.waitFor("document.querySelector('[data-topic]') !== null", 3000);
+    await sleep(250);
+  };
+  const closeTopics = async () => {
+    await P.evaluate("document.querySelector('.sheet .sheet-close, .sheet .popup-close')?.click()");
+    await sleep(300);
+  };
   const oneTopic = async (keep) => {
+    await openTopics();
     const js = `(() => { for (const b of document.querySelectorAll('[data-topic]')) if (b.dataset.topic !== ${JSON.stringify(keep)} && b.getAttribute('aria-pressed') === 'true') { b.click(); return true; } return false; })()`;
     for (let i = 0; i < 10 && (await P.evaluate(js)); i += 1) await sleep(450);
     await sleep(500);
+    await closeTopics();
   };
   // 화면에만 있는 상태(서버로 안 감 — 다시 읽으면 사라진다): 크기마다 다시 읽은 뒤 다시 건다
   const reopenWith = (act) => async () => {
@@ -208,6 +221,7 @@ async function roomPart(ctx, site, rows) {
     await act();
   };
   const lastTopicAct = async () => {
+    await openTopics();
     const t = await smallTopic();
     await P.evaluate(`document.querySelector('[data-topic=${JSON.stringify(t)}]')?.click()`);
     await sleep(400);
@@ -217,17 +231,24 @@ async function roomPart(ctx, site, rows) {
     await sleep(500);
   };
   const allTopics = async () => {
-    await P.evaluate("[...document.querySelectorAll('.topic-row button')].find((b) => b.innerText.trim() === '전체' && b.getAttribute('aria-pressed') !== 'true')?.click()");
+    await openTopics();
+    await P.evaluate("document.querySelector('[data-topic-all]:not([aria-pressed=\"true\"])')?.click()");
     await sleep(600);
+    await closeTopics();
   };
-  const smallTopic = async () => (await P.evaluate("[...document.querySelectorAll('[data-topic]')].map((b) => b.dataset.topic).pop()"));
+  const smallTopic = async () => {
+    await openTopics();
+    return P.evaluate("[...document.querySelectorAll('[data-topic]')].map((b) => b.dataset.topic).pop()");
+  };
   // 문제 모자람: 분야 하나 + 고급에서 "최대 (N)" 이 200 보다 작은 분야를 찾아 N+1 로(시험 DB 에서 고를 수 있는 수보다 많게)
   const shortage = async () => {
     await toMode('quiz');
     await team(false);
     await mgCheck(false);
     await clickP('[data-level="advanced"]');
+    await openTopics();
     const topicsAll = await P.evaluate("JSON.stringify([...document.querySelectorAll('[data-topic]')].map((b) => b.dataset.topic))");
+    await closeTopics();
     for (const t of JSON.parse(topicsAll).reverse()) {
       await allTopics();
       await oneTopic(t);
@@ -239,7 +260,7 @@ async function roomPart(ctx, site, rows) {
     }
   };
   H('퀴즈 · 분야 하나 + 고급 + 낼 수 있는 수보다 많이(문제 모자람 알림)', shortage, { ready: "document.querySelector('[data-notice=\"avail\"], .avail-line') !== null" });
-  H('퀴즈 · 마지막 분야 끄기(알림)', async () => setCount(20), { open: reopenWith(lastTopicAct), ready: "document.querySelector('[data-notice=\"last-topic\"]') !== null || [...document.querySelectorAll('.settings .notice-line')].some((e) => e.innerText.includes('하나는 남겨야'))" });
+  H('퀴즈 · 마지막 분야 끄기(알림)', async () => setCount(20), { open: reopenWith(lastTopicAct), ready: "document.querySelector('[data-notice-for=\"last-topic\"]') !== null" /* ★ R133 — 안내는 분야 창 안 */ });
   H('퀴즈 · 미니게임 포함 + 문제 수 3(미니게임 안 나옴 알림)', async () => { await allTopics(); await clickP('[data-level="intermediate"]'); await mgCheck(true); await setCount(3); }, { ready: "[...document.querySelectorAll('.settings .notice-line')].some((e) => e.innerText.includes('5개 이상'))" });
   H('퀴즈 · 문제 수 비움(잘못된 값 알림)', async () => mgCheck(false), { open: reopenWith(emptyCountAct), ready: "[...document.querySelectorAll('.settings .notice-line')].some((e) => e.innerText.trim().length > 0 && e.classList.contains('tone-bad'))" });
   H('퀴즈 · 8명 · 채팅 가득', async () => { await toMode('quiz'); await team(false); await mgCheck(false); await setCount(20); await addBots(7); await chatFill(); });

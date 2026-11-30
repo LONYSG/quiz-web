@@ -12640,3 +12640,17 @@ button.solo-royal-btn { margin: 0; min-width: 3.4em; }
 @media (max-width: 1599px) {
   :where(.ui-pc) .room-tools > .fb-last-btn > .lbl { display: none; }
 }
+/* ★★ R133 C-2 — 공방 목록(휴대폰) 위 막대: [‹ 뒤로] 만 작은 단추(.ghost.tiny 28px)라 옆 [친구] · [☰](35px)와 높이가 7px 달랐다(docs/26 4절 — 한 막대 = 같은 높이)
+   → 위 막대 단추 규칙(.room-tools > button 과 같은 값: 글 0.95rem · 높이 2.3em · 최소 폭 2.3em)을 그대로 */
+:where(.ui-mobile) .gb-head .room-title > .gb-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 2.3em;
+  min-width: 2.3em;
+  margin: 0;
+  padding: 0 0.7em;
+  font-size: 0.95rem;
+  line-height: 1;
+}
