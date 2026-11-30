@@ -13,7 +13,8 @@
 - [x] B ui-check --r130=scroll(상태 4 × 크기 11 × 테마 2 + A-4 판 중 · 멈춤 · 끝) · 고치기 전 빌드 4/4 FAIL → 9/9 · scrollGate 함수 · docs/10 85장 · docs/13 A148
 - [x] C 메뉴 창 첫 · 끝 요소 활성 때 잘림 — 원인 = .sheet-body(스크롤 칸) 안쪽 여백 0 → 둘레 6px 여유 + margin −6px · ui-check --r130=clip(창마다 모든 요소 × rest · hover · focus-visible · active · CSS.forcePseudoState) 고치기 전 575곳 → 0
 - [x] 덤(서버 · 지시 밖): 연결 직후 멈춘 판 찾기(restorePausedRun)가 busy 를 같이 써서 링크로 방 들어가기 · 방 만들기가 "혼자 하기 중"으로 거절되던 경합 → restoring 따로
-- [ ] D 패밀리룩(정본 = 메인 화면 + 게임 진행 중 화면)
+- [x] D 패밀리룩(정본 = 메인 화면 + 게임 진행 중 화면 · 값 그대로 확인) — 창 틀 하나(둥근 20 · 테두리 · 15px · .sheet-frame · .modal · 전체 업적 · 알림) · 탭 하나(⚙ · 전적 = 안내 탭 꼴) · 칸 제목 하나 · 목록 줄 하나 · 프로필 두 단추 · 초대 단추 · ui-check --r130=family(정본 표 FAMILY · 창 스크롤 11 크기) 어긋남 81 → 0
+- 확인: ai-out/R130.txt
 
 ## 2026-11-30 — R129 혼자 하기 아이템 '왕도는 있다'(D-385)
 - [x] shared SOLO_ROYAL_PRICE · soloRoyalFor · soloRunPoints(포인트 식 한 곳) · engine(서버가 DB 띠로 값 · 출발점 · flags.skipped · items.royal · 값 안 돌려줌) · db(판 끝 · 부팅 정리 건너뛴 문제 0P) · solo.start royal

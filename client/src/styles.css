@@ -12413,3 +12413,75 @@ button.solo-royal-btn { margin: 0; min-width: 3.4em; }
   .solo-start .solo-belt { padding: 6px 12px; }
   .solo-start button.solo-go { margin-top: 0; }
 }
+
+/* =============================================================================
+   ★★★ R130 D — 패밀리룩(찬종 2026-11-30 "세부 설정으로 들어갔을때 디자인들이 묘하게 다 달라 … 메인화면 기준으로 패밀리룩 통일" ·
+   "메인화면이랑 게임 진행중 화면이 좋아 … 그 느낌으로 맞춰")
+   ★ 원인(잰 값 · tmp/r130/family-before.md): 창이 두 갈래였다 — .modal 꼴(둥근 20 · 바탕 글 15px · 테두리 없음: 메뉴 · 방 코드 · 제보 · 확인 ·
+     사람 카드 · 띠 단계표)과 옛 작은 팝업 꼴(둥근 12 · 바탕 글 13.1~13.6px · 테두리: 설정 · 안내 · 친구 · 프로필 · 포인트샵 · 초대).
+     단추 · 입력칸은 글자를 창에서 물려받아(font: inherit) 같은 단추가 창마다 12.8 · 13.1 · 13.6 · 15px · 높이 38~44 로 달랐다.
+   ★ 정본(메인 화면 + 게임 진행 중 화면에서 잰 값 — 바꾸지 않는다): 카드 둥근 20(--radius) · 테두리 --bw --border · 바탕 글 15px ·
+     단추 15px 700 높이 42~44 · 입력칸 15px 높이 44 둥근 12(--radius-sm) · 작은 단추 .ghost.tiny 12.5px 높이 28 · 탭 = 테두리 꼴(고르면 --chip-bg + --accent 테두리)
+   ★ 새 색 · 새 꼴 없음 — 있는 토큰으로 창 틀 하나 · 탭 하나 · 칸 제목 하나 · 목록 줄 하나. 검사 = ui-check --r130=family
+   ============================================================================= */
+/* 창 틀 하나(모든 메뉴 창 · 세부 창 · 확인 창 · 사람 카드 · 띠 단계표) — 정본 카드와 같은 둥근 정도 · 테두리 · 바탕 글 */
+.sheet-frame,
+.modal:not(.mg-cat),
+.ach-all-modal,
+.notices-pop {
+  border-radius: var(--radius) !important;
+  border: var(--bw) solid var(--border) !important;
+  box-shadow: var(--shadow-pop) !important;
+  font-size: 0.9375rem !important;
+  line-height: 1.5;
+}
+/* 설명 목록(안내 탭 · 단축키)은 보조 글 크기 그대로(옛 작은 팝업의 0.82rem — 글이 길어 창이 넘치지 않게) */
+.sheet-frame .info-list,
+.sheet-frame .info-sub + .info-list {
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+/* 칸 제목 하나(설정 "테마 · 소리" · 안내 "버는 법 · 쓰는 곳" · 그 밖) */
+.sheet-frame :is(.prefs-title, .info-sub, .prefs-sub) {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--text-dim);
+}
+/* 탭 하나 — ⚙ 탭 줄(설정 · 안내 · 제보) · 전적 창(전적 · 업적)도 안내 탭과 같은 꼴(옛: 고르기 단추처럼 보라로 채움 · 전적 창은 .preset 32px) */
+.gear-tab-row .seg-btn,
+.stats-tabs .preset {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  background: var(--surface-2);
+  color: var(--text-dim);
+  border: var(--bw) solid var(--border);
+}
+.gear-tab-row .seg-btn.active,
+.stats-tabs .preset.active {
+  background: var(--chip-bg);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+/* 목록 줄 하나(☰ 메뉴 · 제보 고르기) — 같은 둥근 정도 · 같은 글 */
+.menu-item,
+.report-menu-item {
+  border: var(--bw) solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+@media (hover: hover) {
+  .menu-item:hover:not(:disabled) { border-color: var(--accent); }
+}
+/* 프로필 [전적과 업적] · [전체 업적] — 옛: 앞 단추에만 아래 여백 6px(.stats-open)이 있어 한 줄 flex 가 뒤 단추를 6px 늘였다(모바일 35 vs 29)
+   → 줄 안 단추는 여백 0 · 줄이 여백을 갖는다 */
+.profile-btns { align-items: center; margin: 4px 0 6px; }
+.profile-btns button { margin: 0; }
+/* 초대 창 [코드 복사] · [링크 복사] — 옛: 글 0.85rem · 여백 6/14 로 정본 단추보다 작았다(높이 34) → 정본 단추 꼴 그대로(15px · 8/16) */
+.invite-actions button { padding: 8px 16px; font-size: inherit; }
