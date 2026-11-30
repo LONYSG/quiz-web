@@ -49,6 +49,8 @@ export async function r129Flow(ctx) {
         return {
           row: row?.dataset.royalRow ?? null,
           text: row?.innerText.replace(/\\s+/g, ' ').trim() ?? '',
+          // ★ R130 — 긴 설명은 한 줄 칸의 title(PC 마우스) · 안내 창 혼자 하기 탭으로 옮겼다
+          title: row?.querySelector('.solo-item-name')?.title ?? '',
           toggle: btn?.dataset.royalToggle ?? null,
           pressed: btn?.getAttribute('aria-pressed') ?? null,
           disabled: btn?.disabled ?? null,
@@ -102,7 +104,7 @@ export async function r129Flow(ctx) {
       await sleep(200);
       m = await measure(S);
     }
-    record(`★★ R129 시작(${sz.n}) 블랙 — 20P · "50개 맞힌 데서 시작해요" · 끔`, m.row === 'black' && /20P/.test(m.text) && /50개 맞힌 데서 시작해요/.test(m.text) && /건너뛴 문제는 포인트가 없어요/.test(m.text) && m.toggle === 'off', JSON.stringify(m));
+    record(`★★ R129 시작(${sz.n}) 블랙 — 20P · "50개 맞힌 데서 시작"(R130 한 줄 · 긴 설명은 title) · 끔`, m.row === 'black' && /20P/.test(m.text) && /50개 맞힌 데서 시작/.test(m.text) && /건너뛴 문제는 포인트가 없어요/.test(m.title) && m.toggle === 'off', JSON.stringify(m));
     record(`★★ R129 시작(${sz.n}) 블랙 — 가로 넘침 없음 · [시작] 화면 안 · 칸이 화면 폭 안`, !m.overflowX && m.goOnScreen && m.rowRight <= m.vw, JSON.stringify(m));
     await snap(S, `r129-start-black-${sz.n}`);
 
@@ -115,7 +117,7 @@ export async function r129Flow(ctx) {
       await sleep(200);
       m = await measure(S);
     }
-    record(`★★ R129 시작(${sz.n}) 블루 — 5P · "15개 맞힌 데서 시작해요" · 끔 · 합계 0P`, m.row === 'blue' && /5P/.test(m.text) && /15개 맞힌 데서 시작해요/.test(m.text) && m.toggle === 'off' && m.sum === 0, JSON.stringify(m));
+    record(`★★ R129 시작(${sz.n}) 블루 — 5P · "15개 맞힌 데서 시작" · 끔 · 합계 0P`, m.row === 'blue' && /5P/.test(m.text) && /15개 맞힌 데서 시작/.test(m.text) && m.toggle === 'off' && m.sum === 0, JSON.stringify(m));
     await snap(S, `r129-start-blue-off-${sz.n}`);
     await realClick(S, '[data-royal-toggle]');
     await sleep(250);

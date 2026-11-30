@@ -268,7 +268,7 @@ export default function InfoText({ view: viewP, onView, tab: tabP, onTab }: Prop
           {site.belt && <li>띠는 {BELT_COLORS.length}색, 색마다 I~V 단계예요.</li>}
           {site.belt && (
             <li data-info-royal>
-              {BELT_NAMES[SOLO_ROYAL_MIN_COLOR]}부터 '{SOLO_ROYAL_LABEL}'로 쉬운 구간을 건너뛰어요.
+              {BELT_NAMES[SOLO_ROYAL_MIN_COLOR]}부터 '{SOLO_ROYAL_LABEL}'로 쉬운 구간을 건너뛰어요. 건너뛴 문제는 포인트가 없어요.
             </li>
           )}
         </ul>

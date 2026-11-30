@@ -12382,10 +12382,23 @@ button.pop-back {
 @media (max-width: 720px) { .solo-paused-btns { width: 100%; } .solo-paused-btns .primary { flex: 1 1 auto; justify-content: center; } }
 
 /* ★★ R129 — 혼자 하기 "왕도는 있다"(아이템 칸 한 줄 · 켜고 끄기 = 있는 preset 꼴 · 잠김 = 옅은 꼴 · 새 색 없음) */
-.solo-royal-row .solo-item-name { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 4px; }
-.solo-royal-line { flex-basis: 100%; font-size: 0.75rem; font-weight: 600; line-height: 1.35; }
+/* ★★ R130 A-3 ① — 한 줄(다른 아이템 줄과 같은 높이 · 짧은 설명은 값 옆 같은 줄 · 줄바꿈 없음) */
+.solo-royal-row .solo-item-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.solo-royal-line { font-size: 0.78rem; font-weight: 600; }
 button.solo-royal-btn { margin: 0; min-width: 3.4em; }
 .solo-royal-row.locked { opacity: 0.55; }
-.solo-royal-lock { display: inline-flex; align-items: center; justify-content: center; min-width: 3.4em; color: var(--text-dim); }
+.solo-royal-lock { display: inline-flex; align-items: center; justify-content: center; min-width: 2.4em; color: var(--text-dim); } /* R130 — 3.4em → 2.4em(360 폭에서 잠긴 줄 한 줄 · 말줄임 0) */
 .solo-royal-start { margin: 10px 0 0; display: inline-flex; align-items: center; gap: 6px; font-size: 0.9rem; font-weight: 700; color: var(--text-dim); }
 .solo-countdown:has(.solo-royal-start) { display: flex; flex-direction: column; align-items: center; }
+
+/* ★★ R130 A-3 ③ — 낮은 화면(높이 ≤ 700 — 노트북 1280×600 · 1366×620 · 휴대폰 360×600 · 390×660)에서만 혼자 하기 시작 화면의 간격을 좁은 값으로
+   · 글자 크기 · 아이콘 크기는 그대로 · 높은 화면의 모습은 바꾸지 않는다 · 스크롤 게이트 = ui-check --r130=scroll */
+@media (max-height: 700px) {
+  .wrap.narrow.gb-main:has(.solo-start) { padding-top: 8px; padding-bottom: 8px; }
+  .solo-screen.solo-start { gap: 6px; }
+  .solo-start > .card { padding: 10px 16px; }
+  .solo-start .solo-rules { gap: 6px; }
+  .solo-start .solo-items-pick { gap: 6px; }
+  .solo-start .solo-belt { padding: 6px 12px; }
+  .solo-start button.solo-go { margin-top: 0; }
+}

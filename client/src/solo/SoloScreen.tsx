@@ -485,11 +485,15 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
           {belt && me && (
             <div className={`solo-item-row solo-royal-row${royal ? '' : ' locked'}`} data-royal-row={royal ? royal.color : 'locked'}>
               <span className="solo-rule-ic"><Icon icon={Crown} /></span>
-              <span className="solo-item-name">
-                <b>{SOLO_ROYAL_LABEL}</b> {royal && <small className="dim mono" data-royal-price={royal.price}>{royal.price}P</small>}
+              {/* ★★ R130 A-3 ① — 다른 아이템 줄과 같은 높이 한 줄(이름 · 값 · 짧은 설명) · 긴 설명은 안내 창 혼자 하기 탭과 title(PC 마우스) */}
+              <span
+                className="solo-item-name"
+                title={royal ? `내 띠보다 쉬운 구간을 건너뛰고 ${royal.from}개 맞힌 데서 시작해요. 건너뛴 문제는 포인트가 없어요.` : undefined}
+              >
+                <b>{SOLO_ROYAL_LABEL}</b> {royal && <small className="dim mono" data-royal-price={royal.price}>{royal.price}P</small>}{' '}
                 {royal ? (
                   <small className="dim solo-royal-line" data-royal-from={royal.from}>
-                    내 띠보다 쉬운 구간을 건너뛰고 {royal.from}개 맞힌 데서 시작해요. 건너뛴 문제는 포인트가 없어요.
+                    {royal.from}개 맞힌 데서 시작
                   </small>
                 ) : (
                   <small className="dim solo-royal-line">{BELT_NAMES[SOLO_ROYAL_MIN_COLOR]}부터 살 수 있어요</small>
@@ -529,15 +533,13 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
           </p>
           {/* ★★ R127 A-3 (찬종 "아이템 판매 공간에 포인트 벌 수 있는 방법 안내") — 버는 법 두 가지 + 안내 창 포인트 탭
               · 작은 글 둘은 한 묶음(줄 사이 2px — 칸 사이 8px 를 두 번 쓰지 않는다 · 990×700 에서 큰 틀 스크롤 0) */}
-          <div className="solo-item-notes">
-          <p className="dim solo-item-note">안 쓴 아이템은 판이 끝나면 돌려받아요</p>
+          {/* ★★ R130 A-3 ② — 작은 글 둘 → 한 줄 + [더 보기](돌려받음 · 띠 보너스는 안내 창 혼자 하기 · 포인트 탭에 있다) */}
           <p className="dim solo-item-note solo-earn-note" data-solo-earn-note>
-            포인트는 문제를 맞히면 {SOLO_POINTS_PER_CORRECT}P씩 쌓여요(혼자 하기, 같이 하기 모두).{belt ? ' 띠가 오를 때도 받아요.' : ''}{' '}
+            혼자 하기도 같이 하기도 맞히면 {SOLO_POINTS_PER_CORRECT}P{' '}
             <button type="button" className="link-btn" data-info-open data-solo-earn-more onClick={() => openInfo('points')}>
               더 보기
             </button>
           </p>
-          </div>
         </section>
         {s.error && <Notice tone="bad" name="solo-start">{s.error}</Notice>}
         <button

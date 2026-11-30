@@ -8,6 +8,12 @@
 
 ---
 
+## 2026-11-30 — R130 혼자 하기 시작 화면 스크롤 없애기 · 스크롤 게이트 · 메뉴 창 끝 요소 잘림 · 패밀리룩(D-386)
+- [x] A 원인 재기(R129 앞 · R129 · 고친 뒤 표 — tmp/r130/scroll-start-*.md) · 왕도 줄 한 줄 · 작은 글 둘 → 한 줄 + [더 보기] · 낮은 화면(높이 ≤ 700)만 간격 좁힘 · 잠김 자물쇠 칸 2.4em
+- [x] B ui-check --r130=scroll(상태 4 × 크기 11 × 테마 2 + A-4 판 중 · 멈춤 · 끝) · 고치기 전 빌드 4/4 FAIL → 9/9 · scrollGate 함수 · docs/10 85장 · docs/13 A148
+- [ ] C 메뉴 창 첫 · 끝 요소 활성 때 잘림
+- [ ] D 패밀리룩(정본 = 메인 화면 + 게임 진행 중 화면)
+
 ## 2026-11-30 — R129 혼자 하기 아이템 '왕도는 있다'(D-385)
 - [x] shared SOLO_ROYAL_PRICE · soloRoyalFor · soloRunPoints(포인트 식 한 곳) · engine(서버가 DB 띠로 값 · 출발점 · flags.skipped · items.royal · 값 안 돌려줌) · db(판 끝 · 부팅 정리 건너뛴 문제 0P) · solo.start royal
 - [x] 화면: 시작 화면 켜고 끄기 칸(잠김 꼴) · 시작 알림 · 끝 화면 "n문제 건너뜀" · 안내 창 값 줄 · PLAY-GUIDE · docs/24 4-6-2
