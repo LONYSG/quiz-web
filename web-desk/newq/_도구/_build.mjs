@@ -1,5 +1,5 @@
 // web-desk/newq — 새 문항 재료 찾기(web 계정 · 2026-11-26 · G107~G111 의 GEN 하위 에이전트 일을 web 으로 옮김)
-//   node web-desk/newq/_build.mjs [--from 1]  → _있는정답.txt(web 프로젝트에 올림) · _taken.tsv(검사용) · 보낼것/조각-NN.txt · 받은것/결과-NN.json(빈)
+//   node web-desk/newq/_도구/_build.mjs [--from 1]  → _있는정답.txt(web 프로젝트에 올림) · _taken.tsv(검사용) · 보낼것/조각-NN.txt · 받은것/결과-NN.json(빈)
 //   DB 는 읽기만(quizweb · 활성 + 꺼진 것). 조각 = 대분류 × 난이도 길(쉬움 1 · 어려움 4 · 어려움 5) · 한 조각 10개.
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -23,7 +23,7 @@ for (const f of readdirSync(D + 'web-desk/vstock/받은것')) {
 }
 for (const e of JSON.parse(readFileSync(D + 'web-desk/vscript/회차.json', 'utf8')).episodes)
   for (const q of e.questions || []) if (q.answer) taken.push([`영상${e.no}`, q.answer, [q.answer]]);
-writeFileSync(H + '_taken.tsv', taken.map(([s, a, f]) => `${s}\t${a}\t${[...new Set(f)].join('|')}`).join('\n') + '\n');
+writeFileSync(H + '_도구/_taken.tsv', taken.map(([s, a, f]) => `${s}\t${a}\t${[...new Set(f)].join('|')}`).join('\n') + '\n');
 // web 에 올릴 목록: 대표 표기(다른 표기 몇 개) · 가나다 · 같은 대표는 한 줄
 const byMain = new Map();
 for (const [, a, f] of taken) { const k = a.trim(); if (!k) continue; const s = byMain.get(k) || new Set(); for (const x of f) if (x && x !== k) s.add(x); byMain.set(k, s); }

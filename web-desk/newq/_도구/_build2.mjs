@@ -1,7 +1,7 @@
 // web-desk/newq — 조각 새 방식(2026-11-27 · 찬종 고름): 조각 하나 = 소분류 2개 + 그 칸에 이미 있는 정답을 조각 안에
 //   까닭: 대분류 단위 조각은 web 이 대표 개념부터 떠올려 후보 320개 중 300개가 겹쳤다(32~41). 8,524줄 목록은 web 이 다 대조 못 한다.
-//   node web-desk/newq/_build2.mjs --plan <plan.json>   plan = [{ "nn": "43", "lane": "easy", "grade": 1, "subs": ["대 > 중 > 소", "…"] }, …]
-//   node web-desk/newq/_build2.mjs --sparse [N]          빈 소분류 N개(기본 40)를 활성 정답 수 적은 차례로 찍기(고를 때 보기)
+//   node web-desk/newq/_도구/_build2.mjs --plan <plan.json>   plan = [{ "nn": "43", "lane": "easy", "grade": 1, "subs": ["대 > 중 > 소", "…"] }, …]
+//   node web-desk/newq/_도구/_build2.mjs --sparse [N]          빈 소분류 N개(기본 40)를 활성 정답 수 적은 차례로 찍기(고를 때 보기)
 //   DB 는 읽기만(quizweb · 활성 + 꺼진 것). 결과 파일(받은것/결과-NN.json)은 없을 때만 빈 채로 만든다. _check.mjs 는 그대로(새재료-(59+NN)).
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';

@@ -1,5 +1,5 @@
 // web-desk/newq 검사 — 받은것/결과-NN.json → web-desk/tone/보낼것/새재료-(59+NN).json (설계 창이 "web-desk 확인" 때 돌린다)
-//   node web-desk/newq/_check.mjs 01 [02 …] [--dry] [--no-fetch]
+//   node web-desk/newq/_도구/_check.mjs 01 [02 …] [--dry] [--no-fetch]
 //   G111 check.mjs 와 같은 검사(겹침 · 이름 · 출처 · 등급 · hintRisk · 표기) + ★ quote 원문 대조(주소를 열어 글자 그대로 있는지)
 //   core quote 가 안 맞으면 뺀다 · story 줄은 안 맞는 줄만 빼고 2줄 아래면 뺀다 · hintIdea 안 맞으면 null
 import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync } from 'node:fs';
@@ -8,17 +8,17 @@ import { spawnSync } from 'node:child_process';
 if (!process.execArgv.includes('--use-system-ca')) {
   process.exit(spawnSync(process.execPath, ['--use-system-ca', ...process.argv.slice(1)], { stdio: 'inherit' }).status ?? 1);
 }
-import { normalizeAnswer } from '../../shared/dist/normalize.js';
-import { dictCheck } from '../../scripts/dict-check.mjs';
+import { normalizeAnswer } from '../../../shared/dist/normalize.js';
+import { dictCheck } from '../../../scripts/dict-check.mjs';
 process.chdir('C:/work/quiz-web');
 const H = 'web-desk/newq/';
 const OUT = process.env.NEWQ_OUT || 'web-desk/tone/보낼것/'; // NEWQ_OUT = 다른 곳에 써 보기(되살린 것만 뽑을 때)
-const CACHE = H + '_cache/'; mkdirSync(CACHE, { recursive: true });
+const CACHE = H + '_도구/_cache/'; mkdirSync(CACHE, { recursive: true });
 const DRY = process.argv.includes('--dry'), NOFETCH = process.argv.includes('--no-fetch');
 const args = process.argv.slice(2).filter((x) => !x.startsWith('--'));
 const n = (s) => normalizeAnswer(String(s ?? ''));
 const taken = new Map();
-for (const l of readFileSync(H + '_taken.tsv', 'utf8').split('\n')) {
+for (const l of readFileSync(H + '_도구/_taken.tsv', 'utf8').split('\n')) {
   if (!l) continue; const [s, , f] = l.split('\t');
   for (const x of (f || '').split('|')) if (x && !taken.has(n(x))) taken.set(n(x), s);
 }
