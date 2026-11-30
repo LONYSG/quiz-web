@@ -12,12 +12,12 @@
 //   ★ 목록을 다시 읽는 때: 서버 시작 · GET /api/emoji (DB 로 직접 등록한 것이 다음 접속부터 보이게)
 // =============================================================================
 
-import { Router } from 'express';
+import { safeRouter } from './safe.js';
 import { query } from '../db/pool.js';
 import { readSessionToken, resolveSession } from '../auth/session.js';
 import type { Site } from '@quiz/shared';
 
-export const emojiRouter = Router();
+export const emojiRouter = safeRouter();
 
 /** ★ 기본 10칸 (Alt+1 ~ Alt+0) — 건우 지정. Twemoji 코드로 적고 번호는 DB 에서 찾는다 */
 export const DEFAULT_EMOJI_CODES = ['1f44d', '1f602', '1f62e', '1f62d', '1f621', '1f44f', '1f525', '1f914', '1f389', '2620'];
@@ -172,7 +172,8 @@ emojiRouter.get('/', async (req, res) => {
 });
 
 emojiRouter.get('/:id/image', async (req, res) => {
-  const id = Number(req.params.id);
+  // ★★ R131 A-4 — emojis.id 는 integer(serial) — 9자리 안만(넘치는 수는 pg 가 던졌다)
+  const id = /^\d{1,9}$/.test(req.params.id) ? Number(req.params.id) : 0;
   if (!Number.isInteger(id) || id <= 0) {
     res.status(400).end();
     return;

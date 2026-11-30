@@ -6,6 +6,7 @@
 import type { IncomingMessage } from 'node:http';
 import type { NextFunction, Request, Response } from 'express';
 import { config } from '../config.js';
+import { logError } from '../log.js';
 import { Gate, GateBusyError, Lockout, WindowCounter, clientIpFrom, type ClientIp } from './limits.js';
 
 const S = config.security;
@@ -61,14 +62,15 @@ export function securityHeaders(req: Request, res: Response, next: NextFunction)
 }
 
 /** ★ Express 가 오류를 그대로 내보내지 않게(스택 · 내부 경로) — 본문 크기 초과 · JSON 깨짐 등 */
-export function errorHandler(err: unknown, _req: Request, res: Response, next: NextFunction): void {
+export function errorHandler(err: unknown, req: Request, res: Response, next: NextFunction): void {
   if (res.headersSent) {
     next(err);
     return;
   }
   const e = err as { status?: number; statusCode?: number; type?: string; message?: string };
   const status = e.status ?? e.statusCode ?? 500;
-  if (status >= 500) console.error('[http] ★ 처리 중 오류:', e.message);
+  // ★★ R131 C-2 — 스택과 함께(같은 오류가 되풀이되면 1분에 한 번 + 횟수) · 응답에는 스택을 내지 않는다
+  if (status >= 500) logError('http', '처리 중 오류', err, { method: req.method, path: req.path, status });
   const message =
     e.type === 'entity.too.large' ? '보낸 내용이 너무 큽니다.' : status >= 500 ? '서버에서 문제가 발생했습니다.' : '요청 형식이 올바르지 않습니다.';
   res.status(status >= 400 && status < 600 ? status : 500).json({ ok: false, message });

@@ -11,7 +11,8 @@
 // =============================================================================
 
 import { createHash } from 'node:crypto';
-import { Router, type Request } from 'express';
+import type { Request } from 'express';
+import { safeRouter } from './safe.js';
 import { config } from '../config.js';
 import { clientIp as realIp } from '../security/http.js';
 import { REPORT_RATE, parseReportInput, reportRefs, type ReportInput } from '@quiz/shared';
@@ -20,7 +21,7 @@ import { query } from '../db/pool.js';
 import { getRoomOfAccount } from '../rooms/registry.js';
 import type { Room } from '../rooms/types.js';
 
-export const reportRouter = Router();
+export const reportRouter = safeRouter();
 
 const recent = new Map<string, number[]>();
 function rateOk(accountId: string, now = Date.now(), max: number = REPORT_RATE.max): boolean {

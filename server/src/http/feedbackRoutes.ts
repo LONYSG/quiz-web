@@ -10,11 +10,11 @@
 // ★ 받는 조건: 로그인 · 그 계정이 그 판(game_players)에 있었다.
 // =============================================================================
 
-import { Router } from 'express';
+import { safeRouter } from './safe.js';
 import { readSessionToken, resolveSession } from '../auth/session.js';
 import { query } from '../db/pool.js';
 
-export const feedbackRouter = Router();
+export const feedbackRouter = safeRouter();
 
 /** 질문 앞 몇 글자를 보낼까 (결과 화면 목록 — 전체 지문은 누르면) */
 const TEXT_HEAD = 60;
@@ -26,7 +26,7 @@ feedbackRouter.get('/game/:gameId/mine', async (req, res) => {
     return;
   }
   const gameId = req.params.gameId;
-  if (!/^\d{1,19}$/.test(gameId)) {
+  if (!/^\d{1,18}$/.test(gameId)) {
     res.status(400).json({ ok: false });
     return;
   }

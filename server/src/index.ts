@@ -41,8 +41,23 @@ import { closedPageHtml } from './closedPage.js';
 // ★ R111 — 닫힌 공개 자리에서도 내는 파일(로고 그림만)
 const CLOSED_OPEN_FILES = new Set(['/favicon.svg', '/favicon-32.png', '/apple-touch-icon.png']);
 import { activeCount, getRoom, roomCount } from './rooms/registry.js';
+import { safe } from './http/safe.js';
+import { errMessage, logError, logLine } from './log.js';
 
 const BOOTED_AT = Date.now();
+
+// ★★ R131 A-3 — 마지막 그물.
+//   · unhandledRejection: 스택과 함께 로그 · **계속 돈다**(Node 22 기본값은 프로세스를 끝낸다 — 방 · 판 · 혼자 하기가 메모리에서 사라졌다)
+//   · uncaughtException: 스택 로그 뒤 exit(1) — 동기 예외는 상태가 반쯤 바뀐 채일 수 있다. systemd 가 되살린다(Restart=always)
+//   ★ 방 틱 · 소켓 처리기의 기존 try/catch 는 그대로(이 그물은 거기서 빠진 것만 받는다)
+process.on('unhandledRejection', (reason) => {
+  logError('process', '처리되지 않은 거부(서버는 계속 돈다)', reason);
+});
+process.on('uncaughtException', (err, origin) => {
+  console.error(`[process] ★★ 잡히지 않은 예외 → 끝냄(systemd 가 되살린다) origin=${origin} err=${JSON.stringify(errMessage(err))}`);
+  console.error(err instanceof Error && err.stack ? err.stack : String(err));
+  process.exit(1);
+});
 
 async function main(): Promise<void> {
   // ── 부팅 시 정리 절차.
@@ -187,7 +202,7 @@ async function main(): Promise<void> {
     res.setHeader('Cache-Control', 'public, max-age=60');
     res.status(200).type('text/html; charset=utf-8').send(closedPageHtml());
   });
-  app.use('/api', async (req, res, next) => {
+  app.use('/api', safe(async (req, res, next) => {
     // 로그인 · 가입 · 나가기 · 자리 정보는 각자 검사한다(로그인 화면이 써야 한다)
     if (!friendGate(res.locals.site as Site) || req.path.startsWith('/auth/') || req.path === '/site') {
       next();
@@ -203,7 +218,7 @@ async function main(): Promise<void> {
     } catch (err) {
       next(err);
     }
-  });
+  }));
   // ★ R109 — 부트 정보: 자리 · 숨기는 방식/미니게임(화면이 목록에서 뺀다 — 서버도 다시 막는다) · 로그인 없이
   app.get('/api/site', (_req, res) => {
     const site = res.locals.site as Site;

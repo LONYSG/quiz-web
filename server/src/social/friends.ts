@@ -130,10 +130,16 @@ export function initFriends(getSocketId: (accountId: string) => string | undefin
   }, 1000).unref?.();
 }
 
+/** ★★ R131 A-4 — DB bigint 로 가는 id 는 숫자 18자리 안만(그 밖은 pg 가 던졌다 — guard 가 받지만 거르는 편이 맞다) */
+const parseDbId = (v: unknown): string | null => {
+  const s = parseString(v, 1, 18);
+  return s !== null && /^\d{1,18}$/.test(s) ? s : null;
+};
+
 const parseAccount = (raw: unknown) => {
   const obj = parseObject(raw);
   if (!obj) return null;
-  const accountId = parseString(obj.accountId, 1, 32);
+  const accountId = parseDbId(obj.accountId);
   return accountId === null ? null : { accountId, accept: obj.accept === true };
 };
 
@@ -154,7 +160,7 @@ export function registerFriendHandlers(socket: Socket): void {
     {
       parse: (raw) => {
         const obj = parseObject(raw);
-        const id = obj ? parseString(obj.id, 1, 24) : null;
+        const id = obj ? parseDbId(obj.id) : null;
         return id === null ? null : { id };
       },
     },
@@ -173,7 +179,7 @@ export function registerFriendHandlers(socket: Socket): void {
         const obj = parseObject(raw);
         if (!obj) return null;
         const loginId = obj.loginId === undefined ? null : parseString(obj.loginId, 1, 40);
-        const accountId = obj.accountId === undefined ? null : parseString(obj.accountId, 1, 32);
+        const accountId = obj.accountId === undefined || obj.accountId === null ? null : parseDbId(obj.accountId);
         return loginId || accountId ? { loginId, accountId } : null;
       },
     },

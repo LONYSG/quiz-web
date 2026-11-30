@@ -118,14 +118,24 @@ export function clearSessionCookie(res: Response): void {
   res.clearCookie(SESSION_COOKIE, { httpOnly: true, sameSite: 'lax', path: '/' });
 }
 
-/** 쿠키 헤더에서 세션 토큰을 뽑는다. 의존성을 늘리지 않으려고 직접 파싱한다. */
+/**
+ * 쿠키 헤더에서 세션 토큰을 뽑는다. 의존성을 늘리지 않으려고 직접 파싱한다.
+ * ★★ R131 A-1 — 해석 못 하는 쿠키(`qw_session=%`)는 "없음"(null). decodeURIComponent 가 던지면
+ *   그 요청을 부른 async 라우트가 처리되지 않은 거부로 끝나 Node 22 가 프로세스를 내렸다(R131 재현 · pid 끝남).
+ *   HTTP 라우트 · /api 앞단 · 소켓 연결 미들웨어가 모두 이 함수 하나를 쓴다.
+ */
 export function readSessionToken(cookieHeader: string | undefined): string | null {
   if (!cookieHeader) return null;
   for (const part of cookieHeader.split(';')) {
     const index = part.indexOf('=');
     if (index < 0) continue;
     if (part.slice(0, index).trim() !== SESSION_COOKIE) continue;
-    return decodeURIComponent(part.slice(index + 1).trim());
+    try {
+      const token = decodeURIComponent(part.slice(index + 1).trim());
+      return token.length > 0 && token.length <= 200 ? token : null;
+    } catch {
+      return null;
+    }
   }
   return null;
 }

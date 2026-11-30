@@ -10,7 +10,8 @@
 // ★ 바꾸면 방 안 사람들에게 바로 알린다(참여자 목록에 사진 버전이 실린다).
 // =============================================================================
 
-import express, { Router } from 'express';
+import express from 'express';
+import { safeRouter } from './safe.js';
 import { query } from '../db/pool.js';
 import { readSessionToken, resolveSession } from '../auth/session.js';
 import { getRoomOfAccount } from '../rooms/registry.js';
@@ -18,7 +19,7 @@ import { patchAccountSession } from '../rooms/emit.js';
 import { onProfileChanged } from '../social/friends.js';
 import { broadcastPlayers } from '../game/question.js';
 
-export const avatarRouter = Router();
+export const avatarRouter = safeRouter();
 
 /** 서버가 받는 상한 (DB CHECK 와 같다) */
 export const AVATAR_MAX_BYTES = 200 * 1024;
@@ -34,7 +35,7 @@ export function sniffImage(buf: Buffer): (typeof MIMES)[number] | null {
 
 avatarRouter.get('/:accountId', async (req, res) => {
   const id = req.params.accountId;
-  if (!/^\d{1,19}$/.test(id)) {
+  if (!/^\d{1,18}$/.test(id)) {
     res.status(400).end();
     return;
   }

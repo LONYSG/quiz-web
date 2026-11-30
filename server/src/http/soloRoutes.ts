@@ -4,14 +4,14 @@
 //   GET /api/solo/belt/:id    → (BELT) 그 사람의 띠 · 최고 기록 · 받은 날(사람 카드)
 // =============================================================================
 
-import { Router } from 'express';
+import { safeRouter } from './safe.js';
 import { beltNextNeed, type SoloMeView } from '@quiz/shared';
 import { config } from '../config.js';
 import { readSessionToken, resolveSession } from '../auth/session.js';
 import { readBeltCard, readSoloMe } from '../solo/db.js';
 import { soloPausedExists, soloRunning } from '../solo/engine.js';
 
-export const soloRouter = Router();
+export const soloRouter = safeRouter();
 
 soloRouter.get('/me', async (req, res, next) => {
   try {

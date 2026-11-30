@@ -6,14 +6,14 @@
 //   ★ R054 GET /api/me/stats  전적(퀴즈 · 미니게임 · 포인트) + 업적 — 기존 표에서 읽기만 (D-242 · D-243)   ★ 포인트 = 맞힌 문제 수 + 미니게임 보상(R050) − 쓴 포인트 (D-229 · D-234)
 // =============================================================================
 
-import { Router } from 'express';
+import { safeRouter } from './safe.js';
 import { readSessionToken, resolveSession } from '../auth/session.js';
 import { getPoints } from '../db/points.js';
 import { claimUnseenGrants } from '../db/grants.js';
 import { getStats } from '../db/stats.js';
 import { listAchievements } from '../achievements.js';
 
-export const meRouter = Router();
+export const meRouter = safeRouter();
 
 meRouter.get('/points', async (req, res) => {
   const session = await resolveSession(readSessionToken(req.headers.cookie));
@@ -42,7 +42,7 @@ meRouter.get('/stats', async (req, res) => {
 // ★★ R056 — 다른 사람 업적 보기 (D-248)
 //   GET /api/profile/:accountId/achievements  { ok, achievements:[{ key, earnedAt }] } — 로그인한 사람만 · 표시만(업적은 공개 정보로 본다)
 // =============================================================================
-export const profileRouter = Router();
+export const profileRouter = safeRouter();
 
 profileRouter.get('/:accountId/achievements', async (req, res) => {
   const session = await resolveSession(readSessionToken(req.headers.cookie));
@@ -51,7 +51,7 @@ profileRouter.get('/:accountId/achievements', async (req, res) => {
     return;
   }
   const id = req.params.accountId;
-  if (!/^\d{1,19}$/.test(id)) {
+  if (!/^\d{1,18}$/.test(id)) {
     res.status(400).json({ ok: false });
     return;
   }

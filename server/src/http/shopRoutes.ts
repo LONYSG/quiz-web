@@ -11,7 +11,7 @@
 // ★ 값: emoji_themes.price. 검사용 덮어쓰기 SHOP_PRICE_OVERRIDE(config.tuning) — 실제 서버에선 0.
 // =============================================================================
 
-import { Router } from 'express';
+import { safeRouter } from './safe.js';
 import { randomInt } from 'node:crypto';
 import { readSessionToken, resolveSession } from '../auth/session.js';
 import { getPool } from '../db/pool.js';
@@ -20,7 +20,7 @@ import { POINTS_SQL, pointsFromRow, type PointsRow } from '../db/points.js';
 import { checkAchievements } from '../achievements.js';
 import { emojiName, ensureCatalog, forgetOwned, getThemes, specialIdsOfTheme, ownedEmojiIds } from './emojiRoutes.js';
 
-export const shopRouter = Router();
+export const shopRouter = safeRouter();
 
 const priceOf = (dbPrice: number): number => (config.tuning.shopPriceOverride > 0 ? config.tuning.shopPriceOverride : dbPrice);
 

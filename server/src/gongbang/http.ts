@@ -3,7 +3,7 @@
 //   소켓 directory.peek 과 같은 값(가린 사람 방 빼기 포함) · 그 뒤 바뀌는 것은 소켓 구독(directory.watch)이 그대로 보낸다.
 // =============================================================================
 
-import { Router } from 'express';
+import { safeRouter } from '../http/safe.js';
 import { ROOM_KINDS } from '@quiz/shared';
 import { config } from '../config.js';
 import { readSessionToken, resolveSession } from '../auth/session.js';
@@ -11,7 +11,7 @@ import { siteOf } from '../site.js';
 import { buildList } from './index.js';
 import { loadHides } from './hides.js';
 
-export const gongbangRouter = Router();
+export const gongbangRouter = safeRouter();
 
 gongbangRouter.get('/lists', async (req, res) => {
   if (!config.gongbang) return void res.status(404).json({ ok: false });

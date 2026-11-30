@@ -3,14 +3,14 @@
 //   GET /api/minigame/image/:imageId — 퀴즈류 미니게임 그림(DB minigame_images · bytea). ★ 로그인한 사람만 · 캐시 하루(사람별 — private)
 // =============================================================================
 
-import { Router } from 'express';
+import { safeRouter } from './safe.js';
 import { FRIEND_ONLY_IMAGE_LICENSE } from '@quiz/shared';
 import { readSessionToken, resolveSession } from '../auth/session.js';
 import { loadMinigameImage } from '../db/minigameItems.js';
 import { drawTopics, liarTopics, loadTopicStore } from '../db/topics.js';
 import { loadSongMetas } from '../song/mode.js';
 
-export const minigameRouter = Router();
+export const minigameRouter = safeRouter();
 
 minigameRouter.get('/image/:imageId', async (req, res) => {
   const id = String(req.params.imageId ?? '');

@@ -10,14 +10,14 @@
 //   ★ 서버 방송은 그대로다(판정 경로를 안 건드린다).
 // =============================================================================
 
-import { Router } from 'express';
+import { safeRouter } from './safe.js';
 import { config } from '../config.js';
 import { readSessionToken, resolveSession } from '../auth/session.js';
 import { query } from '../db/pool.js';
 import { getRoomOfAccount } from '../rooms/registry.js';
 import { refreshHides } from '../gongbang/hides.js';
 
-export const peopleRouter = Router();
+export const peopleRouter = safeRouter();
 
 export const PERSON_REPORT_REASONS = ['abuse', 'spam', 'nickname', 'picture', 'drawing', 'other'] as const;
 const REASON_LABEL: Record<(typeof PERSON_REPORT_REASONS)[number], string> = {
