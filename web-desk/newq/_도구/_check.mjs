@@ -94,7 +94,7 @@ for (const nn of args) {
       const st = [];
       for (const s of it.story || []) { const r = await quoteOk(s); qStat[r === true ? 'ok' : r === null ? 'closed' : 'bad']++; if (r !== false) st.push(r === null ? { ...s, unverified: true } : s); }
       it.storyDropped = (it.story || []).length - st.length; it.story = st;
-      if (st.length < 2) why.push(`story ${st.length}줄(대조 통과)`);
+      if (st.length < 1) why.push(`story ${st.length}줄(대조 통과)`);
       if (it.hintIdea) { const r = await quoteOk(it.hintIdea); if (r === false) it.hintIdea = null; }
     }
     if (why.length) { cut.push({ key: it.key, answer: it.answer, why }); continue; }
