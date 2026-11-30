@@ -46,7 +46,7 @@ B 화면 47가지 재기(로그인 · 가입 · 첫 화면 · 공방 목록 · �
 | 방장 · 문제 수 비움(알림) | (R132 A 뒤) 360×600 −19 · 390×660 −8 | 통과 — 낮은 화면 알림 줄 위 8 → 4 · 시작 칸과 설정 사이 6 → 4 |
 | 방장 · 노래 · 캐치 · 라이어(1명 · 8명) · 지난 판 단추 | 통과 | 통과 |
 | 손님 8 상태 | 통과 | 통과 |
-| 코드 방(GONGBANG 없이) | 아래 "확인" | |
+| 코드 방(GONGBANG 없이) · 상태 27 | — | 26/27 통과 — 남은 1 = "문제 모자람" 상태 못 만듦(시험 DB) · 끝 점검에서 코드 방 "자세히" 창에 방식 줄이 두 번(카드 · 창) 나와 창 안 10px 스크롤 → 창에서 뺌 |
 전체 표: tmp/r132/scroll-room-before.md → tmp/r132/scroll-final.md(1578줄) · 요약 summary-*.md
 
 ━━ ④ 화면 목록과 잰 표(크기 11 × 테마 2 · 가장 빠듯한 곳 · tmp/r132/summary-final.md) ━━
@@ -81,7 +81,7 @@ B 화면 47가지 재기(로그인 · 가입 · 첫 화면 · 공방 목록 · �
 - 로그인 · 가입: r132-login-{before,after}-{360x600,1280x600}.png · r132-signup-{before,after}-*
 - 팀전 결과: r132-result-team-{before,after}-* · 정답 공개 + 해설: r132-quiz-reveal-after-*
 - 나머지 화면 뒤: r132-{home,dir,create,terminated,quiz-q,result,paused,song-q,song-reveal,liar,draw,pwchange}-after-{360x600,1280x600}.png
-  ★ home · dir · create 의 1280×600 뒤 사진은 끝 점검 고침(f9dceeab) 전에 찍혀 아래가 넘친 꼴이다 — 고친 뒤 다시 잰 값은 통과(tmp/r132/summary-home-fix.md)
+  ★ home · dir · create 사진은 끝 점검 고침(f9dceeab) 뒤 다시 찍었다(tmp/r132/summary-shots-fix.md 통과)
 - 정본 옆: 메인 화면 = r132-home-after-* · 판 = r132-quiz-q-after-*
 
 ━━ ⑦ 실 반영 때 설계가 할 것 ━━
