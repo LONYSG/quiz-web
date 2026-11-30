@@ -14,7 +14,7 @@
 - [ ] **준비**(1절): USB(8GB 이상) · 랜선 · 전원 어댑터 · 노트북 안의 남길 파일 옮기기
 - [ ] **작업 PC 에서 USB 만들기**(2절): `ubuntu-26.04.1-live-server-amd64.iso` 받기 → Etcher 로 USB 에 굽기 → "포맷" 창은 취소
 - [ ] **노트북을 USB 로 켜기**(3절): F2 → Fast BIOS Mode 끔 · USB 를 맨 위로 → F10 저장 → "Try or Install Ubuntu Server"
-- [ ] **설치 화면 16단계**(4절 표): 꼭 지킬 것 셋 — ⑧ **LVM 체크 끄기** · ⑪ 이름 `dojang` + 비밀번호 적어 두기 · ⑬ **Install OpenSSH server 체크**
+- [ ] **설치 화면 16단계**(4절 표): 꼭 지킬 것 셋 — ⑧ **LVM 체크 끄기** · ⑪ 이름 `quizdojang` + 비밀번호 적어 두기 · ⑬ **Install OpenSSH server 체크**
 - [ ] **Reboot Now → USB 빼고 Enter**
 - [ ] **로그인해서 `hostname -I`**(5절) → 나온 `192.168.…` 숫자를 **설계 창에 알려 주기**
 - [ ] 노트북은 켜 둔 채 · 덮개 열어 둔 채 두기
@@ -87,8 +87,8 @@ Docker 는 쓰지 않습니다(11-30 찬종 확정 — 서버 한 대 · 단순�
 | 칸 | 적을 것 |
 |---|---|
 | Your name | `chanjong` |
-| Your servers name | `dojang` |
-| Pick a username | `dojang` |
+| Your servers name | `quizdojang` |
+| Pick a username | `quizdojang` |
 | Choose a password | 정하신 비밀번호 |
 | Confirm your password | 같은 비밀번호 한 번 더 |
 
@@ -97,9 +97,9 @@ Docker 는 쓰지 않습니다(11-30 찬종 확정 — 서버 한 대 · 단순�
 
 ## 5. 설치가 끝난 뒤 — 주소 알려 주기
 
-1. 다시 켜지면 글자가 지나가다 멈춥니다(1~2분). 맨 아래에 `dojang login:` 이 보이면 준비된 것입니다(안 보이면 Enter 를 한 번).
-2. `dojang` 치고 Enter → `Password:` 에 비밀번호 치고 Enter(**칠 때 화면에 아무것도 안 보이는 것이 정상**입니다).
-3. `dojang@dojang:~$` 가 뜨면 로그인된 것입니다. 아래를 치고 Enter:
+1. 다시 켜지면 글자가 지나가다 멈춥니다(1~2분). 맨 아래에 `quizdojang login:` 이 보이면 준비된 것입니다(안 보이면 Enter 를 한 번).
+2. `quizdojang` 치고 Enter → `Password:` 에 비밀번호 치고 Enter(**칠 때 화면에 아무것도 안 보이는 것이 정상**입니다).
+3. `quizdojang@quizdojang:~$` 가 뜨면 로그인된 것입니다. 아래를 치고 Enter:
 
 ```
 hostname -I

@@ -24,7 +24,7 @@
 
 | 무엇 | 값 | 까닭 |
 |---|---|---|
-| 관리 계정 | `dojang`(sudo) | 설치 때 만든 계정 · 설계 창이 SSH 로 들어오는 계정 |
+| 관리 계정 | `quizdojang`(sudo) | 설치 때 만든 계정 · 설계 창이 SSH 로 들어오는 계정 |
 | 서비스 계정 | `quiz`(로그인 못 함 · 홈 없음) | 게임 서버가 뚫려도 관리 권한이 없게 |
 | 코드 | `/srv/quizdojang/releases/<태그>/` · 지금 것은 `/srv/quizdojang/current`(바로가기) | 올리기 = 새 폴더에 조립 → 바로가기만 바꿈 → 되돌리기 = 바로가기를 앞 폴더로 |
 | 비밀값 | `/srv/quizdojang/shared/.env`(주인 quiz · 권한 600) | 릴리스마다 복사하지 않고 한 곳 · 설계 창은 내용을 열지 않는다 |
@@ -34,11 +34,11 @@
 
 ## 2. 접속 · 방화벽 [계획]
 
-- SSH: **열쇠만**(`PasswordAuthentication no` · `KbdInteractiveAuthentication no`) · `PermitRootLogin no` · `AllowUsers dojang` · 열쇠 등록을 확인한 **뒤에** 비밀번호 접속을 끈다(순서를 지킨다 — 먼저 끄면 못 들어간다).
+- SSH: **열쇠만**(`PasswordAuthentication no` · `KbdInteractiveAuthentication no`) · `PermitRootLogin no` · `AllowUsers quizdojang` · 열쇠 등록을 확인한 **뒤에** 비밀번호 접속을 끈다(순서를 지킨다 — 먼저 끄면 못 들어간다).
 - 방화벽 `ufw`: 들어오는 것 기본 차단 · **22번은 집 안 주소(192.168.0.0/16)에서만** · 나가는 것 허용. 3000 · 5434 는 127.0.0.1 에만 묶여 있어 방화벽과 무관하게 밖에서 안 닿는다(이중).
 - `fail2ban`(sshd): 집 안에서만 열려 있어 쓸 일이 거의 없지만 가볍게 켜 둔다.
-- 주소 찾기: `avahi-daemon` 을 깔아 **`dojang.local`** 로 접속(공유기가 주소를 바꿔도 됨). 안 되면 공유기에서 그 노트북의 주소를 고정(DHCP 예약 — 찬종에게 부탁).
-- 작업 PC 쪽: `~/.ssh/config` 에 `Host dojang` 한 칸(주소 · 사용자 · 열쇠) → 설계 창은 `ssh dojang …` 만 쓴다.
+- 주소 찾기: `avahi-daemon` 을 깔아 **`quizdojang.local`** 로 접속(공유기가 주소를 바꿔도 됨). 안 되면 공유기에서 그 노트북의 주소를 고정(DHCP 예약 — 찬종에게 부탁).
+- 작업 PC 쪽: `~/.ssh/config` 에 `Host quizdojang` 한 칸(주소 · 사용자 · 열쇠) → 설계 창은 `ssh quizdojang …` 만 쓴다.
 
 ## 3. 운영체제 [계획]
 
@@ -67,7 +67,7 @@
 
 ## 5. 올리기(실 반영) [계획]
 
-노트북의 `/usr/local/bin/dojang-deploy <태그 또는 커밋>` 한 줄(설계 창이 `ssh dojang` 으로 부른다):
+노트북의 `/usr/local/bin/quizdojang-deploy <태그 또는 커밋>` 한 줄(설계 창이 `ssh quizdojang` 으로 부른다):
 1. 열린 방 · 진행 중인 혼자 하기 판이 있으면 멈추고 알림(`--force` 없이는 안 올림).
 2. `git fetch` → 새 릴리스 폴더에 그 커밋을 풀고 `npm ci` → `npm run build`(서버는 켜진 채 — 이 노트북에서 몇 분).
 3. 적용할 마이그레이션이 있으면 **먼저 DB 백업** → `npm run db:migrate`.
@@ -75,7 +75,7 @@
 5. 실패하면 바로가기를 앞 폴더로 되돌리고 다시 켬(마이그레이션이 있었으면 멈추고 설계에게 — DB 는 저절로 되돌리지 않는다).
 6. 릴리스 폴더는 최근 3개만 남김. 무엇을 언제 올렸는지 `/srv/quizdojang/deploy.log`.
 
-- 지금의 `scripts/play.mjs` · `ops.bat` 은 윈도우 · Docker 전제다(새 창 띄우기 · Docker Desktop). 리눅스에서는 쓰지 않는다. 문항 풀 적재 등 play.mjs 가 켤 때 하던 일(주제 세트 · 노래 · OX 적재)이 무엇인지 MAIN 이 추려 `dojang-deploy` 에 같은 순서로 넣는다 → **MAIN 라운드 하나**(R130 뒤): "리눅스 서버용 올리기 · 백업 · 상태 스크립트를 저장소에(`ops/server/`) · docs/11-DEPLOY · docs/16 실 반영 절 갱신".
+- 지금의 `scripts/play.mjs` · `ops.bat` 은 윈도우 · Docker 전제다(새 창 띄우기 · Docker Desktop). 리눅스에서는 쓰지 않는다. 문항 풀 적재 등 play.mjs 가 켤 때 하던 일(주제 세트 · 노래 · OX 적재)이 무엇인지 MAIN 이 추려 `quizdojang-deploy` 에 같은 순서로 넣는다 → **MAIN 라운드 하나**(R130 뒤): "리눅스 서버용 올리기 · 백업 · 상태 스크립트를 저장소에(`ops/server/`) · docs/11-DEPLOY · docs/16 실 반영 절 갱신".
 - 그 전까지는 설계 창이 SSH 로 손으로 같은 순서를 밟는다.
 
 ## 6. 백업 · 되살리기 [계획]
@@ -88,7 +88,7 @@
 
 ## 7. 지켜보기 [계획]
 
-- `dojang-status`(노트북 명령 한 줄 · 한 화면): 게임 서버 · 터널 · DB 가 도는지 / 밖 주소가 열리는지 / 열린 방 · 판 수 / 메모리 · 디스크 남은 양 · CPU 온도 / 마지막 백업 시각 · 크기 / 마지막 올린 코드 / 지난 하루 저절로 다시 켜진 횟수 / 디스크 건강 / 밀린 보안 업데이트 · 재부팅 필요 여부. 설계 창이 **일을 시작하는 턴마다** 한 번 본다(지금 작업 PC 의 healthz 확인을 대신한다).
+- `quizdojang-status`(노트북 명령 한 줄 · 한 화면): 게임 서버 · 터널 · DB 가 도는지 / 밖 주소가 열리는지 / 열린 방 · 판 수 / 메모리 · 디스크 남은 양 · CPU 온도 / 마지막 백업 시각 · 크기 / 마지막 올린 코드 / 지난 하루 저절로 다시 켜진 횟수 / 디스크 건강 / 밀린 보안 업데이트 · 재부팅 필요 여부. 설계 창이 **일을 시작하는 턴마다** 한 번 본다(지금 작업 PC 의 healthz 확인을 대신한다).
 - 밖에서 지켜보기: 노트북이 통째로 꺼지면 스스로는 알릴 수 없다 → 무료 지킴이(UptimeRobot 같은 것 — 5분마다 quizdojang.com/healthz 를 보고 메일)를 찬종 계정으로 하나 걸면 좋다(선택 · 찬종-확인에 물음).
 - 기록: `journalctl -u quizdojang`(상한 200MB 안에서 저절로 돎) · 지금의 tmp/ops/server.log 를 대신한다.
 
@@ -107,9 +107,9 @@
 
 ## 9. 다른 창이 알아야 할 것 [계획]
 
-- **GEN**(문제 싣기): 옮긴 뒤 실 DB 는 노트북에 있다. 작업 PC 에서 `ssh -N -L 5435:127.0.0.1:5434 dojang` 로 굴을 뚫고 `DATABASE_URL` 의 포트만 5435 로 바꿔 싣는다(작업 PC 의 5434 는 dev · 검사 DB 가 계속 쓴다). 지시서에 그 줄을 넣는다. 싣기 전 백업은 노트북에서(`ssh dojang dojang-backup`).
+- **GEN**(문제 싣기): 옮긴 뒤 실 DB 는 노트북에 있다. 작업 PC 에서 `ssh -N -L 5435:127.0.0.1:5434 quizdojang` 로 굴을 뚫고 `DATABASE_URL` 의 포트만 5435 로 바꿔 싣는다(작업 PC 의 5434 는 dev · 검사 DB 가 계속 쓴다). 지시서에 그 줄을 넣는다. 싣기 전 백업은 노트북에서(`ssh quizdojang quizdojang-backup`).
 - **MAIN**: dev · 검사는 지금처럼 작업 PC(3001 · quizweb_dev · quizweb_test). 실 서버를 건드리지 않는다는 규칙은 그대로. `play.json` 빌드 빗장은 실 서버가 작업 PC 에 없으므로 뜻이 없어진다 → 그 라운드에서 정리.
-- **설계**: 실 반영 = `ssh dojang dojang-deploy <커밋>` · 영상 장부 → DB = `video-sync` 를 굴(5435)로 · 유튜브 주소 옮기기도 같은 길.
+- **설계**: 실 반영 = `ssh quizdojang quizdojang-deploy <커밋>` · 영상 장부 → DB = `video-sync` 를 굴(5435)로 · 유튜브 주소 옮기기도 같은 길.
 - 봇 · 검사 서버(3400 등)는 작업 PC 에서만 돈다. 노트북에서는 검사를 돌리지 않는다(2코어 · 게임과 다툼).
 
 ## 10. 적용 기록

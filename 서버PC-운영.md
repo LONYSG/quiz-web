@@ -41,11 +41,11 @@
 
 ### 3-1. 직접 다시 켜기(설계 창 없이)
 
-1. 덮개를 열고 Enter 를 눌러 화면을 깨웁니다. `dojang login:` 에 `dojang` → 비밀번호.
+1. 덮개를 열고 Enter 를 눌러 화면을 깨웁니다. `quizdojang login:` 에 `quizdojang` → 비밀번호.
 2. 상태 한 화면 보기:
 
 ```
-dojang-status
+quizdojang-status
 ```
 
    초록(OK)이 아닌 줄이 어디인지 보입니다(휴대폰으로 찍어 두면 설계 창이 원인을 찾기 쉽습니다).
