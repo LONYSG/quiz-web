@@ -3,7 +3,7 @@
 2026-11-30 처음 씀. 임시 서버 = 삼성 300E5A(2012 · i3-2350M 2코어 4스레드 · DDR3 8GB · HDD 320GB) · 우분투 서버 26.04 LTS(11-30 찬종이 최신 LTS 를 짚음 — 26.04 의 amd64 기준선은 옛 64비트 CPU 그대로라 i3-2350M 에서 돈다 · 지원 기간이 더 길다).
 찬종이 볼 문서는 `서버PC-옮기기.md`(설치) · `서버PC-운영.md`(평소 · 고장 났을 때)다. 이 문서는 창들(설계 · MAIN · GEN)이 보는 **무엇을 왜 그렇게 설정했나**의 정본이다.
 
-★ 상태 표시: **[계획]** = 아직 안 함(서버 설치 전) · **[됨 날짜]** = 적용하고 확인함. 설계 창이 적용할 때마다 바꾼다. 2026-11-30 지금은 전부 [계획]이다.
+★ 상태: **2026-11-30 16:25 적용 끝**(아래 12절이 실제로 한 것 · 본문의 [계획] 표시는 12절에 "안 함"으로 적힌 것만 남았다). 설치 스크립트 = `ops/server/01~07`.
 
 찬종의 말(2026-11-30 · 그대로): "서버 pc 운영할 때 필요한 정비들 다 해. 보안 조치라든지.. 오류 발생시 대처 매뉴얼이라든지.. 서버 pc를 기동해본게 처음이라 너가 웹표준에 맞는 세팅들을 잘 해주고 우리 프로젝트에 최적화 되도록 세팅해줘." · "최대한 우리 목적에 맞는 가볍고 빠른 식으로."
 
@@ -126,3 +126,34 @@
 - **Node = 22 그대로**(작업 PC 에서 시험한 버전 = 서버 버전). **npm 라이브러리 = 저장소의 잠금 파일 그대로**(`npm ci`). 서버를 세우는 날 버전을 같이 올리지 않는다 — 문제가 나면 이사 때문인지 버전 때문인지 못 가린다.
 - 올릴 때: 서버가 자리 잡은 뒤 **MAIN 라운드 하나로 묶어**(Node 다음 LTS · 라이브러리 · 전체 점검) → 통과하면 작업 PC 와 노트북을 같이 올린다.
 - 운영체제 보안 업데이트는 자동(3절).
+
+## 12. 실제 적용 (2026-11-30 16:00~16:25 · 설계 창이 SSH 로)
+
+**지금 실 서버 = 이 노트북.** quizdojang.com → Cloudflare 터널 → 노트북 127.0.0.1:3000. 작업 PC 에서는 실 서버 · 터널을 켜지 않는다(★ 같은 터널을 두 곳에서 켜면 접속이 두 곳으로 갈라지고 작업 PC 의 DB 는 옛것이다 — `play.mjs` · `ops.bat` 메뉴 1~3 을 쓰지 않는다).
+
+| 무엇 | 실제 값 | 본문과 다른 점 · 까닭 |
+|---|---|---|
+| 접속 | 작업 PC `~/.ssh/config` 의 `Host quizdojang`(192.168.0.28 · 열쇠 `~/.ssh/quizdojang_ed25519`) · `ssh quizdojang` | 와이파이(wlp1s0)로 붙어 있다 — 랜선을 꽂으면 주소가 바뀔 수 있다(`quizdojang.local` 은 avahi 로 열려 있으나 작업 PC 가 ISP DNS 로 잘못 풀 수 있어 주소를 config 에 고정) |
+| 관리 계정 | `quizdojang` · sudo 비밀번호 없이(`/etc/sudoers.d/90-quizdojang`) | 설계 창이 원격으로 관리하려고 — SSH 는 열쇠만 · 집 안에서만으로 보완 |
+| OS | Ubuntu 26.04.1 LTS · 커널 7.0.0-44 · Asia/Seoul · 스왑 4G(설치 기본) | |
+| 디스크 | **MBR(msdos)** · `/` 한 파티션 ext4 noatime · GRUB i386-pc | 설치 프로그램은 GPT 로 나눴고 이 BIOS(Phoenix · UEFI Boot Support 끔)는 GPT 디스크로 부팅을 못 했다(삼성 로고 뒤 깜빡임 반복) → 설치 USB 의 셸에서 `sgdisk -m 2` → `grub-install --target=i386-pc` → boot 표시. `grub-pc/install_devices` = by-id 로 고정. 디스크 이름은 켤 때마다 sda/sdb 가 바뀐다(카드 리더) |
+| 설치 USB | Rufus · MBR · BIOS(또는 UEFI-CSM) · ISO 모드 | Etcher 로 구운 것은 이 BIOS 가 못 켰다 |
+| 방화벽 | ufw: 들어오는 것 차단 · 22/tcp · 5353/udp 는 192.168.0.0/16 에서만 | |
+| SSH | 열쇠만 · root 금지 · AllowUsers quizdojang(`sshd_config.d/00-quizdojang.conf`) | 비밀번호 접속이 거절되는 것 확인 |
+| 자동 업데이트 | unattended-upgrades · 재부팅 05:00 | |
+| DB | PostgreSQL **18.6**(우분투 저장소) · 포트 5434 · localhost · DB quizweb · 주인 quiz · **정렬 C · 글자 종류 C.UTF-8** | 작업 PC 의 Docker(alpine · musl)는 ko_KR.utf8 이라 적혀 있어도 실제로는 바이트 순서로 정렬한다 — 같은 동작으로 맞춤(glibc 의 ko_KR 정렬로 가면 순서가 달라진다). 복원 뒤 8개 표 행 수 · 표 50개 대조 같음 |
+| 코드 | `/srv/quizdojang/releases/20261130-1614-a2933ac9` ← `current` · `.env` 는 `shared/.env`(600 · quiz) 로 바로가기 | 릴리스 하나 1.4GB(저장소의 data/ 포함) — 3개까지만 남김 |
+| 서비스 | `quizdojang.service`(User=quiz · Restart=always · ProtectSystem=full · MemoryMax=3G · 힙 2048MB) · `cloudflared.service`(.deb 2026.11.2 · `/etc/cloudflared/config.yml`) | ProtectSystem 은 strict 대신 full(서버가 쓰는 폴더를 다 가르지 못해서) |
+| 지켜보기 | `quizdojang-health.timer`(1분 · 3번 실패면 다시 켬) · `sudo quizdojang-status` | |
+| 백업 | `quizdojang-backup.timer` 04:30 · `/var/backups/quizdojang/`(14일 + 일요일 8주) · 작업 PC 로 가져오기 = `scp quizdojang:/var/backups/quizdojang/<파일> backups/server/` | 작업 PC 의 하루 한 번 예약 작업은 **안 함**(설계 창이 턴마다 가져온다) |
+| 올리기 | `ssh quizdojang 'sudo quizdojang-deploy <커밋> [--force]'` · 되돌리기 `sudo quizdojang-rollback` | play.mjs 가 켤 때 하던 적재(주제 세트 · 노래 · OX · 객관식)는 **안 들어 있다** — 그 데이터가 바뀌는 판에는 따로 돌려야 한다(MAIN 라운드에서 정리) |
+| 재부팅 시험 | 재부팅 명령 뒤 **약 3분**에 밖 주소가 저절로 다시 열림 | |
+| 디스크 건강 | SMART PASSED · 재할당 0 · 대기 0 · 켜져 있던 시간 6,505시간 | |
+
+**안 한 것(남은 일)**: ① 작업 PC Docker DB 17 → 18(MAIN R130 뒤 — 되돌리기 길) ② 리눅스용 적재 · play.mjs 가 작업 PC 에서 실 서버를 못 켜게 막기 · docs/11 · docs/16 실 반영 절(MAIN 라운드) ③ GEN · video-sync 가 노트북 DB 에 쓰는 길(작업 PC 에서 `ssh -N -L 5435:127.0.0.1:5434 quizdojang` → DATABASE_URL 포트 5435) — 아직 한 번도 안 돌려 봄 ④ Cloudflare 대시보드 넷(찬종) ⑤ 랜선 ⑥ 밖 지킴이 알림(선택) ⑦ 운영 문서의 온도 · 화면 문구 다듬기.
+
+## 10-1. 적용 기록(이어서)
+
+| 날짜 | 한 것 | 확인 |
+|---|---|---|
+| 2026-11-30 16:25 | 12절 전부 · 실 서버를 노트북으로 옮김(터널) | 밖 healthz · 재부팅 시험 · 행 수 대조 · 비밀번호 접속 거절 |

@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# 서버 노트북 — 코드 한 판을 릴리스 폴더에 조립(서버는 건드리지 않는다). 쓰는 법: ssh quizdojang 'sudo REF=<커밋·태그> bash -s' < ops/server/04-release.sh
+set -euo pipefail
+log() { echo "[rel $(date +%H:%M:%S)] $*"; }
+REF=${REF:?REF=<커밋> 필요}
+BASE=/srv/quizdojang; REPO=$BASE/repo.git
+mkdir -p $BASE/releases $BASE/shared /var/backups/quizdojang
+chown quiz:quiz $BASE $BASE/releases $BASE/shared
+Q="sudo -u quiz env HOME=$BASE npm_config_cache=$BASE/.npm"
+[ -d $REPO ] || $Q git clone -q --bare https://github.com/LONYSG/quiz-web.git $REPO
+$Q git -C $REPO fetch -q origin '+refs/heads/*:refs/heads/*' --tags
+SHA=$($Q git -C $REPO rev-parse --short=8 "$REF^{commit}")
+DIR=$BASE/releases/$(date +%Y%m%d-%H%M)-$SHA
+log "커밋 $SHA → $DIR"
+$Q mkdir -p $DIR
+$Q git -C $REPO archive "$SHA" | $Q tar -x -C $DIR
+echo "$SHA" | $Q tee $DIR/.release >/dev/null
+ln -sfn $BASE/shared/.env $DIR/.env
+log "npm ci"
+( cd $DIR && $Q npm ci --no-audit --no-fund 2>&1 | tail -2 )
+log "build"
+( cd $DIR && $Q npm run build 2>&1 | grep -E "built in|error|Error" | tail -5 )
+[ -f $DIR/server/dist/index.js ] && [ -f $DIR/client/dist/index.html ] || { echo "빌드 결과 없음"; exit 1; }
+echo "$DIR" > $BASE/.last-built
+log "끝 — $DIR ($(du -sh $DIR | cut -f1))"
