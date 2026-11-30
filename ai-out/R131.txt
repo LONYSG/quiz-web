@@ -1,0 +1,190 @@
+===========================================
+ROUND: R131
+DATE: 2026-11-30 (저녁 ~ 밤)
+TASK: ① 요청 한 번에 서버가 꺼지는 길 막기 ② 계정 보안 다섯 가지 ③ 기록(누가 · 언제 · 무엇을) ④ 리눅스 서버 운영에 맞추기 ⑤ R130 에서 남은 것
+STATUS: 끝 — A 먼저 커밋 31183565(push) · B~E 중간 커밋 782f67ff · 끝 점검 다 돎(맨 아래 "확인") · 마지막 커밋은 이 보고와 같이
+===========================================
+
+[cmd 창 요약]
+A 끝 31183565 — 깨진 쿠키 · 넘치는 id 한 번에 서버가 꺼지던 것(재현: pid 68164 · 68768 끝남) → 이제 그 요청만 4xx/500 · 서버 그대로(pid 76544 같음)
+B 로그인 잠금 = 아이디+IP · 임시 비밀번호 무작위 · 비밀번호 바꾸면 다른 기기 끊김 · 친구 신청 · 사진 한도 · 소켓 Origin
+C 로그인 기록 표(0045 · IP · 180일) · 서버 출력 줄 정리(스택 · 되풀이 묶기 · 방 들어옴 · 켤 때 한 줄) · npm run activity · 화면 오류 자동 보고
+D 씨앗 싣기 scripts/live-seed.mjs + deploy 가 부름 · 작업 PC 실 서버 켜기 막음 · 문서 · r128-check 고침
+E 안내 한 줄 · 끝 화면 "+ 띠 nP" 한 줄 · R130 에서 못 잰 창 아홉 → 여덟 잼(알림은 화면에 없음)
+★ 설계가 실 반영 때 할 것 = 아래 ⑧ (마이그레이션 0045 · 노트북 스크립트 둘 다시 설치 · systemd 줄 하나 권고)
+
+━━ ① 찬종이 말한 것 → 한 것 / 못 한 것 ━━
+| 찬종이 말한 것 | 한 것 / 못 한 것 |
+|---|---|
+| "로그도 잘 쌓이는지 · 어떤 기록들을 남기는지 · 필요한 정보 다 남기는지" | 한 것 — 남는 것 표(아래 C) · 안 남던 것 넷을 남김: ① 로그인 · 가입 · 실패 · 잠김 · 로그아웃 · 비밀번호 바꿈 = DB auth_events(시각 · 계정 · 시도 아이디 · IP · 브라우저) + 서버 출력 한 줄 ② 방 들어옴 한 줄 ③ 오류 스택(같은 오류는 1분에 한 번 + 횟수) ④ 켤 때 한 줄(코드 · NODE_ENV · DB 주소) + 화면 오류 자동 보고([client-error]) |
+| "내가 모르는 사이에 다른 사람이 플레이 … 플레이 기록들 확인할 일이 많아질거야" | 한 것 — `npm run activity`(노트북: `cd /srv/quizdojang/current && node scripts/activity-report.mjs`) — 날마다 · 판 목록 · 혼자 하기 · 사람별 · 눈에 띄는 것. 설계 창에 "기록 보여 줘" 하면 설계 창이 돌려 보여 준다(⑥ 출력 예) |
+| "sql 인젝션이라든지.. 기타 보안에 대비하는 수단 다 갖춰진거 맞는지" | 한 것 — SQL 주입: 설계 점검(값은 전부 $n · 문자열을 끼우는 여섯 곳은 고정 조각) 그대로 확인. 그 밖에 찾은 것 전부 고침: 요청 한 번에 서버가 꺼지는 길(A) · 남이 내 계정을 잠그는 길 · 공개된 초기화 비밀번호 0000 · 비밀번호 바꿔도 남는 다른 기기 로그인 · 아이디 훑기 · 시간 차로 아이디 알아내기 · 소켓 Origin 느슨함 · 사진 올리기 한도 없음(B) |
+
+못 한 것 · 지시와 다르게 한 것(재서 본 까닭):
+- **알림 창(.notices-pop)은 재지 않았다** — R044 A-3(D-214)에서 화면에서 뺐다(Lobby.tsx 의 BellButton 이 주석). 사람이 열 길이 없어 E-3 아홉 가운데 여덟만 잼.
+- **B-5 Origin 없는 연결은 실 서버에서도 막지 않는다** — 재 보니 진짜 크롬이 websocket 이 막혀 polling 으로 갈 때 같은 출처 GET 에 Origin 을 붙이지 않는다(크롬 헤드리스로 /socket.io polling → 서버 줄 "[sec] 소켓 Origin 없음 transport=polling ua=Mozilla/5.0 …"). 막으면 회사 · 학교 망 사람이 못 붙는다. 봇 · 검사(socket.io-client)도 Origin 없음. 쿠키가 없으면 어차피 로그인 안 된 연결(10초 뒤 끊김) — 막아서 얻는 것이 없다.
+- **덤으로 찾음(안 고침 · 설계 판단 필요)**: 방 대기 화면(방장 · 공방 퀴즈 · 모바일)이 **360×600 에서 101px · 390×660 에서 4px 길다**(페이지 스크롤). 설정 카드가 화면을 채워 채팅 카드가 아래로 밀린다(사진 docs/design/r131/r131-base-room-m360s.png). 이번 라운드가 만든 것이 아니다(R130 은 방 대기 화면을 크기 11 로 재지 않았다 · 낮은 폰 높이). 무엇을 줄일지(설정 카드 안 스크롤 · 채팅 카드 접기)는 화면 결정이라 다음 MAIN 에. 지금은 `ui-check --r130=family` 의 "(밑바탕) 방 대기" 줄이 FAIL 로 늘 보이게 해 두었다(창 자체는 밑바탕보다 길게 만들지 않는지로 따로 판정 — 여덟 창 전부 통과).
+
+━━ ② A 재현 전/후(pid) ━━
+| 요청 | 고치기 전(dev 3001 · watch 없이) | 고친 뒤 |
+|---|---|---|
+| GET /api/me/points + 쿠키 `qw_session-dev=%` | pid 68164 → 응답 없음 · 프로세스 끝(URIError: URI malformed — decodeURIComponent · readSessionToken) | 401 · pid 76544 그대로 |
+| GET /api/avatar/9999999999999999999 | pid 68768 → 프로세스 끝(pg: value out of range for type bigint) | 400 · pid 그대로 |
+| GET /api/emoji/99999999999/image (덤 — 같은 꼴: Number 로 받은 int 넘침) | 같은 길(integer 넘침) | 400 |
+| DB 가 던질 때(가짜 풀 · vitest) | 처리되지 않은 거부 → 프로세스 끝 | 500 `{ok:false, message:"서버에서 문제가 발생했습니다."}` · 스택은 응답에 없음 · 서버 출력에 스택 |
+원인 한 줄: Express 4 는 async 라우트가 거부되면 받지 않고, 서버에 unhandledRejection 처리기가 없어 Node 22 가 프로세스를 내렸다.
+고친 것: A-1 해석 못 하는 쿠키 = 없음(null · HTTP · /api 앞단 · 소켓 연결 미들웨어 한 함수) · A-2 `safeRouter()`(server/src/http/safe.ts — 라우터를 만드는 자리에서 처리기를 전부 싸서 던지면 next(err)) · A-3 unhandledRejection = 스택 로그 + 계속 · uncaughtException = 스택 로그 + exit(1)(systemd 가 되살린다) · A-4 id 정규식.
+검사(A-5): server/src/http/safe.test.ts 7 — **고치기 전 코드에서 7 FAIL · 고친 뒤 7 PASS**(깨진 쿠키 · 넘치는 id · 가짜 풀이 던짐 · 동기/비동기 던짐 · 처리되지 않은 거부 0 · 같은 pid). + scripts/r131-check.mjs 의 A 줄(dev 서버 실제로).
+
+━━ ③ 감싼 라우트 수 · id 표 ━━
+감싼 것: 라우터 12개(auth · avatar · emoji · feedback · me · profile · minigame · people · reports · shop · solo · gongbang)의 라우트 35 + 라우터 미들웨어 1(people 스위치) + app 앞단 /api 1 = 37. **감싸지 않은 async 라우트 0** — 검사가 기계로 센다: ① 모든 라우터 stack 의 모든 처리기에 표시가 있나 ② server/src 에서 express `Router()` 를 직접 부르는 곳 0 · `app.(get|post|…|use)(… async` 인데 safe( 없는 줄 0(safe.test.ts). 새 라우트는 safeRouter() 로 만든 라우터에 붙이면 저절로 싸인다.
+| 받는 곳 | 컬럼 타입 | 전 | 후 |
+|---|---|---|---|
+| GET /api/avatar/:accountId | bigint | \d{1,19}(넘침 통과 → 꺼짐) | \d{1,18} |
+| GET /api/profile/:accountId/achievements | bigint | \d{1,19} | \d{1,18} |
+| GET /api/feedback/game/:gameId/mine | bigint | \d{1,19} | \d{1,18} |
+| GET /api/emoji/:id/image | integer(serial) | Number(…) 정수면 통과(넘침 → pg 던짐) | \d{1,9} |
+| GET /api/solo/belt/:id | bigint | \d{1,18} | 그대로 |
+| PUT · DELETE /api/people/blocks/:id · POST /report 본문 targetAccountId | bigint | \d{1,18} | 그대로 |
+| GET /api/minigame/image/:imageId | text | [A-Za-z0-9_-]{1,80} | 그대로 |
+| POST /api/reports 본문 questionId | bigint | \d{1,9}(shared parseReportInput) | 그대로 |
+| 소켓 friends.request · friends.respond · friends.remove · invite 의 accountId | bigint | 글자 1~32(숫자 아니면 pg 던짐 → guard 가 받음) | 숫자 18자리 안만(parseDbId) |
+| 소켓 notifications.dismiss id | bigint | 글자 1~24 | 숫자 18자리 안만 |
+| 소켓 kick · host · 신고 등의 accountId | 메모리 맵만(DB 안 감) | 그대로 | 그대로 |
+| GET /debug/room/:id | 메모리 맵만 | 그대로 | 그대로 |
+
+━━ ④ B 값들(한도 · 전부 env 로 바꿀 수 있다 · 정본 server/src/config.ts security) ━━
+| 무엇 | 값 | env |
+|---|---|---|
+| B-1 로그인 실패 — 아이디 + IP | 10분 5번 → 그 IP 만 15분 잠금(맞는 비밀번호도 거부) | SEC_LOGIN_FAIL_PER_ID · _WINDOW_MS · SEC_LOGIN_LOCK_MS(그대로) |
+| B-1 로그인 실패 — 아이디 전체(여러 IP 가 몰릴 때만) | 10분 50번 → 그 아이디 15분 전체 잠금 | SEC_LOGIN_FAIL_PER_ID_ALL(새 · 50) |
+| B-1 로그인 실패 — IP | 10분 30번(그대로) | SEC_LOGIN_FAIL_PER_IP |
+| B-2 초기화 임시 비밀번호 | 초기화마다 무작위 6자(헷갈리는 0 o 1 l i 뺀 소문자 · 숫자 · 약 29비트) · 창에 한 번 · "바꿔야 함" 흐름 그대로 · 새 비밀번호로 임시 비밀번호 · 0000 거절 | — |
+| B-3 비밀번호 바꿈(초기화 뒤 · 일반 둘 다) | 지금 세션만 남기고 다른 세션 DB 에서 지움 + 붙어 있는 다른 기기 소켓 끊음 | — |
+| B-3 "지금 비밀번호" 틀림 | 계정 + IP 10분 5번 → 15분(로그인과 같은 값) | 로그인 값 그대로 씀 |
+| B-4 친구 신청(아이디 훑기) | 계정당 분당 10 · 시간당 60 | SEC_FRIEND_REQ_PER_MINUTE · _PER_HOUR(새) |
+| B-4 없는 아이디 로그인 | argon2 한 번(가짜 해시) — 실측 없음 26ms · 있음 17ms(같은 자릿수) | — |
+| B-5 소켓 Origin | PUBLIC_HOSTNAME 있으면: 그 주소 · www · 베타 주소만 + localhost Origin 은 요청 Host 도 localhost 일 때만(개발 3001) · trycloudflare 는 PUBLIC_HOSTNAME 없을 때만 · Origin 없음은 받음(위 "못 한 것") | — |
+| B-6 사진 올리기 | 계정당 분당 5 | SEC_AVATAR_PER_MINUTE(새) |
+| B-6 제보 · 사람 신고 시각 맵 | 1분에 한 번 창 지난 열쇠를 지움(sweepTimes) | — |
+| C-4 화면 오류 보고 | IP 당 분당 10 · 본문 2KB · (화면은 탭마다 분당 3 · 같은 오류 한 번) | SEC_CLIENT_ERROR_PER_IP_MINUTE(새) |
+| B-7 비밀번호 최소 길이 | 4자 그대로(찬종 11-30 저녁 결정 · 손 안 댐) | — |
+검사: scripts/r131-check.mjs(dev 3001 실제로 · 24/24) — 남의 IP 가 5번 틀려도 주인은 다른 IP 에서 로그인 200 · 무작위 임시 값 · 두 번 초기화하면 다른 값 · 임시/0000 거절 · 다른 세션 401 · 지금 비밀번호 틀림 6번째 429 · 사진 6번째 429 · 친구 신청 11번째 거절 · Origin(남의 사이트 거부 · localhost 붙음 · Host quizdojang.com + localhost Origin 거부 · trycloudflare 거부) · 화면 오류 200/413/429.
+
+━━ ⑤ NODE_ENV 차이 표와 권고(B-8) ━━
+코드에서 NODE_ENV 를 보는 곳: server/src/config.ts(nodeEnv · isProduction) → index.ts 한 곳(/debug/room) + 켤 때 한 줄. Express 4 자체(app.get('env')) → 마지막 기본 오류 처리(finalhandler) · view cache(안 씀). 그 밖 라이브러리(socket.io · pg · argon2) 없음. 화면 묶음은 빌드 때 정해진다(실행 NODE_ENV 와 무관 · release 가 jsxDEV 를 막는다).
+실제로 두 서버(3001 development · 3002 production · 같은 dev DB)에 같은 요청을 보내 본 것:
+| 요청 | development | production |
+|---|---|---|
+| JSON 깨짐 POST /api/auth/login | 400 {"ok":false,"message":"요청 형식이 올바르지 않습니다."} | 같음 |
+| 본문 40KB | 413 {"ok":false,"message":"보낸 내용이 너무 큽니다."} | 같음 |
+| charset utf-16 | 400 같은 글 | 같음 |
+| 없는 경로 POST /api/nothing | 404 "Cannot POST /api/nothing"(스택 없음) | 같음 |
+| 500(가짜 풀 · vitest — 우리 errorHandler) | {"ok":false,"message":"서버에서 문제가 발생했습니다."} 스택 없음 | 같음(errorHandler 는 NODE_ENV 를 안 본다) |
+| GET /debug/room/x | 404 JSON(이 PC 자신만 · R107) | 경로 없음 → 화면 index.html 200 |
+| 헤더(X-Powered-By 없음 · ETag) | 같음 | 같음 |
+권고: **바꿔도 안전하다 — systemd 에 `Environment=NODE_ENV=production` 을 넣어도 된다**(넣는 것은 설계 · ⑧). .env 의 NODE_ENV=development 는 그대로 둬도 된다(서버는 .env 를 읽어도 이미 있는 env 를 덮지 않는다 → systemd 값이 이긴다 · 켤 때 줄 "[boot] 켬 … node_env=production" 으로 확인).
+
+━━ ⑥ npm run activity 출력 예(dev DB · --days 3 --limit 4 · 검사 계정이 섞여 있다) ━━
+퀴즈도장 기록 요약 — 11-27 21:25 부터 지금까지(한국 시각) · 봇 · 검사 계정 뺌
+
+■ 날마다
+날짜       접속 가입 같이 하기 판(모드별)       혼자 미니    번P    쓴P 제보 로그인실패
+────────── ──── ──── ────────────────────────── ──── ──── ────── ────── ──── ──────────
+2026-11-30    2    2 -                             0    0    100      0    0          7
+2026-11-29    1    1 -                             1    0     68     10    0          0
+2026-11-28    1    1 -                            13    0   2065    130    0          0
+
+■ 혼자 하기 14판 (최근 4판만)
+시각        닉네임       맞힘 띠                       쓴 아이템            번P 끝
+─────────── ──────────── ──── ──────────────────────── ────────────────── ───── ──────────
+11-29 21:47 뒤늦은확인      3 띠 없음→화이트벨트 II    넘기기1                3 그만둠
+11-28 00:44 r124재기        4 화이트벨트 II            초성1                  0 그만둠
+
+■ 사람별 4명
+닉네임           번호 마지막 접속 같이 혼자 기간 번P 기간 쓴P    잔액
+────────────── ────── ─────────── ──── ──── ──────── ──────── ───────
+비번6ub4w       #4550 11-30 20:32    0    0       50        0      50
+뒤늦은확인      #4548 11-29 21:47    0    1       68       10      58
+
+■ 눈에 띄는 것
+  · 포인트 많이 범: r124재기(#4544) 11-28 00:00 한 시간에 2065P (기준 150P)
+  · 로그인 실패가 몰린 아이디: r131v6ub4w 6번
+  · 잠김 2번: r131v6ub4w, r131p6ub4w
+(같이 하기 판 목록은 30일로 보면 "11-13 00:45   5분 노래   R098 노래   방장ylqy 0 · 손님ylqy 0   다 나감" 꼴 — 노래 판은 games(mode 'minigame') + minigame_runs 'song' 으로 남아 있다 → 모드 "노래" 로 센다 · 고칠 것 없음)
+- 읽기만: 연결을 `SET SESSION CHARACTERISTICS AS TRANSACTION READ ONLY` 로 연다 · auth_events 표가 없으면(0045 전) 그 칸만 비우고 돈다 · .env 는 스크립트 옆 ROOT/.env(노트북 릴리스 폴더의 .env 링크)를 읽는다 · 셸의 DATABASE_URL 이 이긴다.
+- 문항별은 play:stats · 제보 내용은 reports:report 로 안내(같은 셈을 두 번 짜지 않음).
+
+━━ ⑦ 씨앗 목록(D-1) ━━
+play.mjs 메뉴 1 이 켤 때마다 하던 데이터 일 → scripts/live-seed.mjs 하나(DATABASE_URL 만 · 멱등 · dev 에서 두 번 돌려 같은 결과 · 2.5초):
+| 씨앗 | 명령 | dev 에서 결과 |
+|---|---|---|
+| 주제 세트 | node scripts/topics-load.mjs --apply | 주제 세트 80(verified 80) · 항목 10249 · 쉬게 함 725 |
+| 노래 · OX | node scripts/minigame-load.mjs --game song,ox --apply(exit 2 = 안전장치 OK) | 노래 활성 207 · 쉼 86 · OX 활성 400 |
+| 객관식 보기 | node scripts/choice-load.mjs --apply | 0(파일 data/minigame/choice/options.json 이 저장소에 없다 — 지금 객관식은 숨김 · 실 서버도 같다) |
+play.mjs 가 하던 그 밖의 일 vs 노트북 deploy:
+| play.mjs 가 하던 일 | 노트북 deploy(quizdojang-deploy) |
+|---|---|
+| Docker · DB 켜기 · healthy 기다림 | 필요 없음(systemd postgresql) |
+| 마이그레이션(있으면 먼저 백업) | 있음 — ★ 고침: migrate.mjs 는 .env 를 안 읽는다 → `node --env-file=.env` 로 · 확인이 실패하면 멈춤(전에는 접속 실패를 "마이그레이션 없음"으로 볼 수 있었다) |
+| 씨앗 셋 | ★ 새로: 마이그레이션 뒤 `node scripts/live-seed.mjs`(실패해도 올리기는 계속 · 줄을 보인다) |
+| npm ci(lock 해시 바뀔 때만) | 늘 npm ci(릴리스 폴더마다) |
+| 빌드 NODE_ENV=production + jsxDEV 막는 확인(R098) | 빌드는 있음 · ★ 새로: jsxDEV 있으면 멈춤(04-release.sh) |
+| SERVER_HEAP_MB → --max-old-space-size | systemd NODE_OPTIONS=--max-old-space-size=2048(이미 있음) |
+| DB 확인 한 줄(열린 판 n) | /healthz 확인 + 밖 주소 확인(이미 있음) |
+| 터널 창 | systemd cloudflared(이미 있음) |
+| 로그 파일 · 14일 지우기 | journald 1GB · 180일(이미 있음) |
+| play.json · play/ 태그 | 필요 없음(릴리스 폴더 · deploy.log) |
+
+━━ ⑧ ★ 설계가 실 반영 때 할 것 ━━
+1. **노트북에 스크립트 다시 설치**(둘 다 고쳤다): `scp ops/server/04-release.sh quizdojang:/tmp/ && ssh quizdojang 'sudo bash -s' < ops/server/07-deploy-install.sh`(07 이 /tmp/04-release.sh 를 /usr/local/lib/quizdojang-release.sh 로 설치한다 — 그 다음 deploy 부터 --env-file 마이그레이션 · 씨앗 · jsxDEV 막기).
+2. `ssh quizdojang 'sudo quizdojang-deploy <이 라운드 마지막 커밋>'` — **마이그레이션 0045(auth_events · 더하기만)** → deploy 가 먼저 백업 뒤 적용 · 씨앗 셋.
+3. **systemd 에 한 줄(권고 · ⑤)**: /etc/systemd/system/quizdojang.service [Service] 에 `Environment=NODE_ENV=production` → `systemctl daemon-reload && systemctl restart quizdojang` → `journalctl -u quizdojang -n 5` 에 `[boot] 켬 release=<커밋> node_env=production db=localhost:5434/quizweb`. (ops/server/05-services.sh 의 유닛 글에도 같은 줄을 넣어 두면 다시 설치해도 남는다 — 05 는 이번에 안 고쳤다: 설계 판단)
+4. 새 env 없음(새 한도는 다 기본값이 있다 — 바꿀 때만 shared/.env 에 SEC_…).
+5. 확인: ① `/srv/quizdojang/current && node scripts/activity-report.mjs --days 1` ② 일부러 깨진 쿠키 한 번 `curl -s -o /dev/null -w '%{http_code}' -H 'Cookie: qw_session=%' https://quizdojang.com/api/me/points` → 401 · `systemctl show quizdojang -p MainPID` 같음 ③ journalctl 에 `[auth] 로그인` 줄.
+6. ★ 0000 이 남은 계정: R131 전에 초기화돼 아직 새 비밀번호를 안 정한 계정은 비밀번호가 0000 그대로다. `sudo -u postgres psql -p 5434 -d quizweb -Atc "select login_id from accounts where must_change_password"` 로 보고, 있으면 그 아이디로 다시 `sudo -u quiz node --env-file=.env scripts/reset-password.mjs <아이디>`(무작위 값 · 찬종이 전한다).
+7. 기록 보기(찬종이 말하면): `ssh quizdojang 'cd /srv/quizdojang/current && sudo -u quiz node scripts/activity-report.mjs --days 7'`(또는 --since · --account).
+
+━━ ⑨ 화면 바꾼 곳의 스크롤 표(scrollGate · 크기 11) ━━
+| 바꾼 곳 | 잰 것 | 결과 |
+|---|---|---|
+| E-1 ⚙ 안내 탭 한 줄: "유튜브 기출 표시가 있는 문제는 점수와 포인트가 2배예요." → "유튜브 기출 문제는 점수와 포인트가 2배예요." | --social C-4 "안내 PC 2560×1440 줄마다 한 줄" | 1,1,1,1,1,1,1(전: 이 줄만 2) · social 158/158 |
+| E-2 혼자 하기 끝 화면 "+ 띠 nP" 를 한 덩어리(nowrap) · 덩어리 사이에서만 줄 바꿈 | --r130=scroll 끝 화면 크기 11 + 새 줄 "R131 E-2 한 줄" | 11 크기 전부 한 줄 · 스크롤 게이트 통과(사진 docs/design/r131/r130-end-360x600.png) |
+| E-3 번호판 키에 class numpad-key(꼴 그대로 · 검사가 고르게) | --r130=family 잠금 번호 | 통과 |
+| 비밀번호 새로 정하기 화면 placeholder "4자 이상, 0000 은 안 돼요" → "4자 이상, 새로 정해 주세요" · 화면의 0000 검사 뺌(서버가 막는다) | --social 49-password-0000-pc · 48-password-change(크기 묶음) | 통과 |
+| E-3 새로 잰 창 여덟(사진 편집 · 빠른 입장 옵션 · 잠금 번호 · 모드 바꾸기 · 참여자 · 사람 제보 · 문제 평가 · 문제 제보) | 창마다 × 크기 11(참여자는 모바일 5): 페이지 스크롤 · 창 안 스크롤 · 가로 넘침 — 밑바탕(창 없음)보다 길게 만들지 않나 | 여덟 전부 통과(tmp/r130/win-scroll-r131-r131.md) · 밑바탕 방 대기 = 위 "덤으로 찾음" |
+
+━━ B · C 를 고친 곳(파일) ━━
+- 서버: auth/session.ts(readSessionToken · destroyOtherSessions) · auth/password.ts(burnPasswordCheck) · http/safe.ts(새) · http/authRoutes.ts · avatarRoutes · emojiRoutes · feedbackRoutes · meRoutes · peopleRoutes · reportRoutes(client-error) · security/http.ts(한도 · errorHandler 스택) · security/limits.ts(sweepTimes) · security/socket.ts(Origin) · social/friends.ts(id · 한도) · rooms/emit.ts(다른 세션 소켓 끊기) · rooms/registry.ts(들어옴 줄) · log.ts(새) · db/authEvents.ts(새) · index.ts(그물 · 켤 때 줄 · 지우기 타이머) · 오류 줄 34곳 logErr(스택 · 되풀이 묶기 — 글은 그대로)
+- 마이그레이션 0045_auth_events.sql · scripts/activity-report.mjs · live-seed.mjs · live-guard.mjs · r131-check.mjs · ui-check-r131-windows.mjs(새)
+- 화면: clientErrors.ts(자동 보고) · ErrorBoundary · AppReport(화면 이름) · PasswordChange · InfoText · SoloScreen · LockedJoin
+- 운영: ops/server/04-release.sh · 07-deploy-install.sh · scripts/play.mjs · ops.mjs(메뉴 1~3 "(옮김)") · dev-tunnel.mjs · reset-password.mjs
+- 문서: docs/11 0절(실 반영 = 노트북 · MAIN 보고 항목 · 기록 보기) · 5-1(임시 비밀번호) · docs/16 5-1 실 반영 줄 · README · 06 · 07 D-387 · 13 A149
+
+C-2 서버 출력 예(dev — journald 가 시각을 붙인다):
+[boot] 켬 release=- node_env=development db=localhost:5434/quizweb_dev pid=98864 node=v22.18.0
+[auth] 로그인 실패 account=4549 id=r131v6ub4w ip=203.0.113.10
+[sec] 로그인 잠금 아이디+IP r131v6ub4w · 203.0.113.10
+[auth] 잠김 account=4549 id=r131v6ub4w ip=203.0.113.10 note=id+ip
+[auth] 로그인 account=4549 id=- ip=203.0.113.11
+[room] 들어옴 room=<방 id> account=<계정> players=2
+[client-error] ★ 화면 오류 screen=home build=test path=/ account=- ip=203.0.113.30 err="r131 검사 오류 6ub4w"
+    at a (app.js:1:2)
+[http] ★ 처리 중 오류 method=GET path=/api/avatar/1 status=500 err="…"   (+ 스택 앞 12줄 · 같은 오류는 1분에 한 번 + "되풀이=n")
+
+━━ 판단(되돌리기 쉬운 것) ━━
+㉠ 아이디 전체 잠금 50번/10분(아이디+IP 5번의 10배 — 한 집 · PC방이 같은 IP 라 여러 IP 가 한 아이디를 노리는 경우만 걸리게).
+㉡ 친구 신청 분 10 · 시 60(사람이 손으로는 닿지 않는 값 · 훑기는 막힘). 사진 분 5. 화면 오류 보고 IP 분 10.
+㉢ 임시 비밀번호 6자(말로 전하기 쉬움 · 로그인 한도 + 첫 로그인에 바꾸게 하므로 충분).
+㉣ 화면 오류 보고는 DB 에 쓰지 않는다(서버 출력만 · journald 180일) — 기록 요약에 넣지 않음.
+㉤ 패밀리룩 검사에서 글 단추가 아닌 다섯(모드 고르기 두 줄 칸 · 펼치는 문제 줄 · 문제 📝 칩(정본 퀴즈 판 머리 줄과 같은 꼴) · 사진 + 이름 줄(친구 창 줄과 같은 꼴) · 번호판 키)은 뺐다(ui-check-r130-family-spec.mjs).
+㉥ 오류 되풀이 묶기 열쇠 = 갈래 + 무엇 + 메시지(소켓 seq · 방 id 는 key=value 로 빼서 같은 오류가 묶이게).
+
+━━ 확인(돌린 것 · 한 번에 하나씩) ━━
+- typecheck 통과 · vitest 921/921(새 safe.test 7 · log.test 5 · limits.test Origin 1) · build 통과
+- A-5: safe.test.ts 고치기 전 7 FAIL → 7 PASS · dev 3001 재현 전 pid 끝 → 후 같은 pid
+- scripts/r131-check.mjs(dev 3001) 24/24 · r128-check 20/20(D-4 — 전 18/20)
+- 봇 lobby 39/39 · game 60/60 · result 31/31 · solo 39/39
+- ui-check --profile 25/25 · --social 158/158(전 157/158 — 0000 기대 글 하나를 B-2 글로 고침) · --gongbang 32/32
+- ui-check --r130=scroll 11/11(+ E-2) · --r130=clip 92/92(+ 새 창 여덟 × PC · 모바일) · --r130=family 96/97 — 실패 1 = "(밑바탕) 방 대기 · 방장 · 공방 퀴즈" 360×600 · 390×660(위 "덤으로 찾음" · 창 여덟은 전부 통과) · --r127=menu 112/112
+- 마지막: typecheck · vitest 921/921 · build · r131-check 24/24(화면 오류 스택 꼴 고친 뒤 다시)

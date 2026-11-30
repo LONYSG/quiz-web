@@ -12661,7 +12661,8 @@ async function socialFlow(browser) {
   await clickIn(pw, '.password-change button', '저장하고 시작');
   await sleep(500);
   await snap(pw, '49-password-0000-pc');
-  record('★★★ 새 비밀번호로 0000 은 안 된다', await pw.evaluate("(document.querySelector('.password-change .notice-line')?.innerText ?? '').includes('0000')"));
+  // ★ R131 B-2 — 임시 비밀번호는 무작위(0000 폐기) · 서버가 "임시 비밀번호는 쓸 수 없어요" 로 0000 과 지금(임시) 비밀번호를 거절한다(화면은 서버 글을 그대로)
+  record('★★★ 새 비밀번호로 0000 은 안 된다', await pw.evaluate("(document.querySelector('.password-change .notice-line')?.innerText ?? '').includes('임시 비밀번호')"));
   await pw.evaluate(`(() => {
     const set = (el, v) => { const d = Object.getOwnPropertyDescriptor(el.constructor.prototype, 'value'); d.set.call(el, v); el.dispatchEvent(new Event('input', { bubbles: true })); };
     const i = [...document.querySelectorAll('.password-change input')];

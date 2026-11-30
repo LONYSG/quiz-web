@@ -8,6 +8,15 @@
 
 ---
 
+## 2026-11-30 — R131 요청 한 번에 꺼지는 길 막기 · 계정 보안 · 기록 · 리눅스 운영 · R130 남은 것(D-387)
+- [x] A 재현(dev 3001 — 깨진 쿠키 · 넘치는 id 에서 pid 끝남) → readSessionToken null · safeRouter()(라우트 37 · 감싸지 않은 것 0 을 safe.test 가 셈) · unhandledRejection 계속 / uncaughtException exit(1) · id 정규식(bigint 18 · integer 9 · 소켓 친구 · 알림) · 고치기 전 7 FAIL → 7 PASS · 먼저 커밋 31183565
+- [x] B 로그인 잠금 = 아이디+IP(전체는 50/10분만) · 초기화 임시 비밀번호 무작위 6자 · 비밀번호 바꾸면 다른 세션 · 소켓 끊음 · 지금 비밀번호 틀림 한도 · 친구 신청 분 10/시 60 · 없는 아이디도 argon2 · 소켓 Origin(PUBLIC_HOSTNAME 있으면 trycloudflare 거부 · localhost 는 localhost 요청만 · Origin 없음은 받음 — 크롬 polling GET 실측) · 사진 분 5 · 시각 맵 정리 · NODE_ENV 비교(차이 = /debug/room 뿐 → production 권고)
+- [x] C auth_events(0045 · IP · 180일 지움) · log.ts([갈래] key=value · 스택 · 1분 되풀이 묶기) · 오류 줄 34곳 · 방 들어옴 · 켤 때 한 줄 · npm run activity(읽기 전용) · 화면 오류 자동 보고 [client-error]
+- [x] D live-seed.mjs(주제 · 노래 · OX · 객관식) · deploy 가 --env-file 로 migrate(확인 실패면 멈춤) + 씨앗 · release jsxDEV 막기 · 작업 PC 실 서버 · 터널 켜기 막음(live-guard · --i-am-fallback) · docs/11 0절 · docs/16 · README · r128-check 4회 가정
+- [x] E 안내 한 줄 · 끝 화면 "+ 띠 nP" 한 줄 · 창 여덟 여는 길(ui-check-r131-windows → --r130=clip · family · 창 스크롤) — 알림 창은 화면에 없음(D-214)
+- 확인: ai-out/R131.txt — vitest 921 · r131-check 24 · r128 20 · 봇 4 · profile · social 158 · gongbang · r130 scroll 11 · clip 92 · family 96/97 · r127 menu 112
+- 남은 것: 방 대기 화면(방장 · 모바일) 360×600 101px · 390×660 4px 페이지 스크롤(R131 이 만든 것 아님 · 화면 결정 필요 → 다음 MAIN)
+
 ## 2026-11-30 — R130 혼자 하기 시작 화면 스크롤 없애기 · 스크롤 게이트 · 메뉴 창 끝 요소 잘림 · 패밀리룩(D-386)
 - [x] A 원인 재기(R129 앞 · R129 · 고친 뒤 표 — tmp/r130/scroll-start-*.md) · 왕도 줄 한 줄 · 작은 글 둘 → 한 줄 + [더 보기] · 낮은 화면(높이 ≤ 700)만 간격 좁힘 · 잠김 자물쇠 칸 2.4em
 - [x] B ui-check --r130=scroll(상태 4 × 크기 11 × 테마 2 + A-4 판 중 · 멈춤 · 끝) · 고치기 전 빌드 4/4 FAIL → 9/9 · scrollGate 함수 · docs/10 85장 · docs/13 A148
