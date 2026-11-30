@@ -222,8 +222,13 @@ async function roomPart(ctx, site, rows) {
   };
   const lastTopicAct = async () => {
     await openTopics();
-    const t = await smallTopic();
-    await P.evaluate(`document.querySelector('[data-topic=${JSON.stringify(t)}]')?.click()`);
+    // 켜진 분야를 하나만 남기고(앞 상태가 몇 개를 켜 두었든) 그 하나를 다시 누른다 → "하나는 남겨야" 안내
+    const on = JSON.parse(await P.evaluate("JSON.stringify([...document.querySelectorAll('[data-topic][aria-pressed=\"true\"]')].map((b) => b.dataset.topic))"));
+    for (const t of on.slice(1)) {
+      await P.evaluate(`document.querySelector('[data-topic=${JSON.stringify(t)}]')?.click()`);
+      await sleep(350);
+    }
+    await P.evaluate(`document.querySelector('[data-topic=${JSON.stringify(on[0])}]')?.click()`);
     await sleep(400);
   };
   const emptyCountAct = async () => {

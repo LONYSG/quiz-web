@@ -12654,3 +12654,19 @@ button.solo-royal-btn { margin: 0; min-width: 3.4em; }
   font-size: 0.95rem;
   line-height: 1;
 }
+/* ★★ R133 — 낮은 휴대폰 · 방 설정 카드 안 알림 줄(문제 수 비움 · 미니게임 안 나옴 · 문제 모자람): 알림은 누르는 것이 아니라 위 줄과의 사이 8 → 4 · 시작 칸과 설정 사이 6 → 4
+   (재서: 문제 수 비움 360×600 5px 넘침 → 0 · 글자 크기 · 글 그대로) */
+@media (max-height: 700px) {
+  :where(.ui-mobile) .room .settings > .notice-line { margin-top: -4px; }
+  :where(.ui-mobile) .room .card.lobby-card { gap: 4px; }
+}
+/* ★★ R132 B-3 (R133 끝 점검에서 찾음) — PC 첫 화면 · 공방 목록이 낮은 PC(1280×600 · 1366×620)에서 방이 있으면 36px 넘쳤다
+   원인: 오른쪽(공방 목록) 칸의 방 목록이 제 내용 높이(flex 1 1 auto)로 grid 줄 높이를 밀었다 — 왼쪽 칸(로고 · 나 · 같이/혼자)이 이미 화면 높이에 꽉 찬다.
+   → 낮은 PC 에서만 방 목록의 기준 높이를 0 으로(남는 높이만 · 넘치는 방은 목록 칸 안에서 스크롤 — 원래 스크롤 칸 dir-list) · 높은 화면은 그대로 */
+@media (max-height: 700px) {
+  :where(.ui-pc) .gb-pc .gb-dir > .card.dir-list { flex: 1 1 0; }
+}
+/* ★★ R133 — 낮은 휴대폰 "자세히" 창: "분야 하나는 남겨야" 안내가 뜨면 창 안이 8px 스크롤됐다(360×600) → 게임 설명 한 줄은 방식 줄 title 로(R132 A 와 같은 규칙) */
+@media (max-height: 700px) {
+  :where(.ui-mobile) .sheet-settings .game-line { display: none; }
+}

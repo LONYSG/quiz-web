@@ -9,7 +9,7 @@ import { GATE_SIZES, measure, gateOk, spare, PROBE_JS } from './ui-check-r130.mj
 import { ORIGINAL_SCROLL } from './ui-check-r132.mjs';
 
 /** R132_TREE=1 — 넘칠 때 .stage 아래 4단까지 높이(16px 이상) · 여백 */
-const TREE_JS = `(() => { const out = []; const walk = (el, d) => { if (d > 5) return; for (const c of el.children) { const r = c.getBoundingClientRect(); if (r.height < 16) continue; const cs = getComputedStyle(c); out.push('  '.repeat(d) + c.tagName.toLowerCase() + '.' + [...c.classList].slice(0, 3).join('.') + ' h ' + Math.round(r.height) + ' m ' + cs.marginTop + '/' + cs.marginBottom + ' p ' + cs.paddingTop + '/' + cs.paddingBottom + ' g ' + cs.rowGap + ' fs ' + cs.fontSize); walk(c, d + 1); } }; const st = document.querySelector('.stage'); if (st) walk(st, 0); return out.join('\\n'); })()`;
+const TREE_JS = `(() => { const out = []; const walk = (el, d) => { if (d > 5) return; for (const c of el.children) { const r = c.getBoundingClientRect(); if (r.height < 16) continue; const cs = getComputedStyle(c); out.push('  '.repeat(d) + c.tagName.toLowerCase() + '.' + [...c.classList].slice(0, 3).join('.') + ' h ' + Math.round(r.height) + ' m ' + cs.marginTop + '/' + cs.marginBottom + ' p ' + cs.paddingTop + '/' + cs.paddingBottom + ' g ' + cs.rowGap + ' fs ' + cs.fontSize); walk(c, d + 1); } }; const st = document.querySelector('.stage') || document.querySelector('.wrap') || document.body; if (st) walk(st, 0); return out.join('\\n'); })()`;
 /**
  * ★★ R133 C-1 — docs/26 1~5 를 한 화면에 대 본다(R132_AUDIT=1 · 390×844 · 360×600 에서만 · 표 tmp/r132/audit-<tag>.md)
  *   위 막대(머리 줄): 단추 높이 · 세로 가운데 어긋남 · 모바일 글자 단추 · 제목 잘림/꺾임 · 알약 묶음 3줄 이상 · 40px 아래 단추 수 · 가장 큰 덩어리(주인공 후보)와 비율
@@ -84,7 +84,7 @@ export async function screensPart(ctx, site, rows) {
         const m = await measure(page, primary);
         const ok = gateOk(m, allowInner);
         const tag = note ? await note() : '';
-        if (process.env.R132_TREE && t === 'pastel' && !ok) console.log(`  · 트리 ${label} ${sz.w}×${sz.h}
+        if (process.env.R132_TREE && t === 'pastel' && (!ok || process.env.R132_TREE === 'all')) console.log(`  · 트리 ${label} ${sz.w}×${sz.h}
 ${await page.evaluate(TREE_JS)}`);
         if (process.env.R130_PROBE && t === 'pastel' && !ok) console.log(`  · ${label} ${sz.w}×${sz.h} ${tag}\n${await page.evaluate(PROBE_JS(primary?.split(',')[0] ?? 'body'))}`);
         rows.push({ label, size: `${sz.w}×${sz.h}`, theme: t, sh: m.sh, ih: m.ih, primary: m.primary, spare: spare(m), clippedBy: m.clippedBy, inner: m.inner.join(' ; ') + ((m.cut ?? []).length ? ' 말줄임 ' + m.cut.join(',') : '') + (tag ? ` [${tag}]` : ''), ok });
