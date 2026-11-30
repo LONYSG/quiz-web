@@ -12176,10 +12176,14 @@ button.dir-more { display: block; margin: 8px auto; font-size: 0.82rem; }
   padding: 6px;
   margin: -6px;
 }
-/* 본문이 6px 위로 넓어져 머리줄 아래 끝과 겹친다 — 머리줄 단추([← 뒤로])를 누를 수 있게 위에 둔다 */
+/* 본문이 6px 위로 넓어져 머리줄 아래 끝과 겹친다 — 머리줄 단추([← 뒤로])를 누를 수 있게 위에 둔다
+   · [×] 는 머리줄 위에 떠 있는 단추(absolute)라 머리줄보다 더 위(R130 끝 점검 --r127 이 잡음: 머리줄이 [×] 를 덮어 눌러도 안 닫혔다) */
 .sheet-frame > .sheet-head {
   position: relative;
   z-index: 1;
+}
+.sheet-frame > button.popup-close.sheet-close {
+  z-index: 2;
 }
 .sheet-frame > button.popup-close.sheet-close {
   position: absolute;

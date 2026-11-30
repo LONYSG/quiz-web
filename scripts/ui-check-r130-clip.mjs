@@ -102,6 +102,9 @@ export async function clipWindow(page, { root, label, sleep, rows }) {
       }
     }
   }
+  // ★ 덮인 단추 — 창 안 단추 가운데 점에서 맨 위 요소가 그 단추(또는 안)인가(R130 끝 점검: 머리줄이 [×] 를 덮어 눌러도 안 닫혔다 — 상태 억지 걸기로는 못 봄)
+  const covered = JSON.parse(await page.evaluate(`JSON.stringify([...document.querySelectorAll('[data-r130c]')].filter((el) => el.tagName === 'BUTTON').map((el) => { const r = el.getBoundingClientRect(); const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return top && (top === el || el.contains(top)) ? null : (el.getAttribute('aria-label') || el.innerText || el.className).trim().slice(0, 16) + ' ← ' + (top ? (typeof top.className === 'string' ? top.className.split(/\s+/).slice(0, 2).join('.') : top.tagName) : 'null'); }).filter(Boolean))`));
+  for (const c of covered) bad.push(`덮임 ${c}`);
   await page.evaluate("document.getElementById('r130-notrans')?.remove()");
   return { n, bad };
 }
