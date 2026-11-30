@@ -162,6 +162,10 @@
 | 2026-11-30 18:44 | 인터넷 끊김 시험: 와이파이를 45초 내렸다 올림 | 올린 뒤 5초에 공유기 · 22초에 밖 주소 다시 열림(터널 4줄 저절로 다시 붙음) · 밖에서 본 끊김 약 63초 |
 | 2026-11-30 18:50 | 로그 보관 200MB → **1GB · 180일**(journald) · DB 로그에 1초 넘는 질의 · 잠금 대기 | `journalctl -u quizdojang` · `/var/log/postgresql/` |
 | 2026-11-30 18:50 | 작업 PC `~/.ssh/config` 의 주소를 숫자(192.168.0.28) → 이름 `quizdojang.local`(mDNS · HostKeyAlias 로 열쇠 확인은 그대로) — 공유기가 주소를 바꾸거나 랜선으로 바꿔도 그대로 붙는다 | 이름으로 접속 · 재부팅 명령 |
+| 2026-11-30 21:30 | R131 A(31183565 · 요청 한 번에 꺼지는 길) 먼저 올림 | 실 서버에 깨진 쿠키 · 넘치는 id → 401 · 400 · pid 같음 |
+| 2026-11-30 21:50 | 04 · 07 다시 설치(마이그레이션 --env-file · 씨앗 `live-seed.mjs` · jsxDEV 막기) → R131 끝(71bd71f5) 올림 · 마이그레이션 0045(auth_events) · systemd `Environment=NODE_ENV=production`(05 에도 넣음) | `[boot] 켬 release=71bd71f5 node_env=production` · 밖 401 · `/debug/room` 닫힘 · 씨앗 셋 OK · 백업 premigrate 를 작업 PC 로 |
+
+기록 보기(찬종이 말하면): `ssh quizdojang 'cd /srv/quizdojang/current && sudo -u quiz node scripts/activity-report.mjs --days 7'`(`--since` · `--account`). 비밀번호 초기화: `ssh quizdojang 'cd /srv/quizdojang/current && sudo -u quiz node --env-file=.env scripts/reset-password.mjs <아이디>'` → 무작위 6자를 찬종에게.
 
 ### 12-1. 11-30 저녁 점검 결과(찬종 "끊김 대처 · 로그 · 보안 · 원격 통제 · 와이파이")
 

@@ -66,6 +66,7 @@ User=quiz
 Group=quiz
 WorkingDirectory=/srv/quizdojang/current
 Environment=NODE_OPTIONS=--max-old-space-size=2048
+Environment=NODE_ENV=production
 ExecStart=/usr/bin/node server/dist/index.js
 Restart=always
 RestartSec=3
