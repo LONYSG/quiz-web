@@ -21,6 +21,7 @@ import { Award, Bug, Coins, Gamepad2, Link, MessageSquareWarning, SkipForward, S
 import {
   ACHIEVEMENTS,
   BELT_COLORS,
+  BELT_NAMES,
   DRAW,
   FEEDBACK_ADOPT_POINTS,
   LIAR,
@@ -28,6 +29,9 @@ import {
   SIGNUP_GIFT_POINTS,
   SOLO,
   SOLO_ITEMS,
+  SOLO_ROYAL_LABEL,
+  SOLO_ROYAL_MIN_COLOR,
+  SOLO_ROYAL_PRICE,
   SOLO_ITEM_MAX,
   SOLO_POINTS_PER_CORRECT,
   VIDEO_POINTS,
@@ -150,7 +154,11 @@ export default function InfoText({ view: viewP, onView, tab: tabP, onTab }: Prop
   const prices = [...new Set((shop?.themes ?? []).map((t) => t.price))];
   const drawPrice = prices.length === 1 ? prices[0]! : null;
   const soloSec = `${sec(SOLO_TIME.minMs)}~${sec(SOLO_TIME.maxMs)}`;
-  const itemPrices = SOLO_ITEMS.map((it) => `${it.label} ${it.price}P`).join(', ');
+  // ★★ R129 — 왕도는 있다 값(띠 색마다 · 가장 싼 값~비싼 값)은 띠가 켜졌을 때만 같은 줄 뒤에
+  const royalPrices = Object.values(SOLO_ROYAL_PRICE).filter((p): p is number => p !== null);
+  const itemPrices =
+    SOLO_ITEMS.map((it) => `${it.label} ${it.price}P`).join(', ') +
+    (site.belt && royalPrices.length ? `, ${SOLO_ROYAL_LABEL} ${Math.min(...royalPrices)}~${Math.max(...royalPrices)}P` : '');
   const drawOn = !site.hidden.modes.includes('draw');
   if (view === 'rules') {
     const cur = games.find((g) => g.mode === game) ?? games[0]!;
@@ -258,6 +266,11 @@ export default function InfoText({ view: viewP, onView, tab: tabP, onTab }: Prop
           </li>
           {site.belt && <li>최고 기록이 오르면 띠가 올라요.</li>}
           {site.belt && <li>띠는 {BELT_COLORS.length}색, 색마다 I~V 단계예요.</li>}
+          {site.belt && (
+            <li data-info-royal>
+              {BELT_NAMES[SOLO_ROYAL_MIN_COLOR]}부터 '{SOLO_ROYAL_LABEL}'로 쉬운 구간을 건너뛰어요.
+            </li>
+          )}
         </ul>
       )}
       {tab === 'points' && (

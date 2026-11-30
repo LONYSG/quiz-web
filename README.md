@@ -72,6 +72,9 @@ node scripts/video-sync.mjs [--db quizweb_dev] [--apply|--check] [--write-ledger
 node scripts/r128-check.mjs   # ★★★ R128 video-sync 멱등 · 기출 뜻 · 혼자 하기 기출 덤(검사 DB · 20건)
 node scripts/bot.mjs r128 --url http://localhost:3400   # ★★★ R128 유튜브 기출(딱지 · 영상 줄 · 점수 2 · 포인트 2P · 팀전) · 해설 때 일시정지(서버 다시 켬 포함 · 32건)
 GONGBANG=1 SOLO=1 BELT=1 SOLO_TEST_TIME_MS=20000 RESOLVED_WAIT_MS=6000 SHOT_DIR=r128 node scripts/ui-check.mjs --r128=solo   # ★★★ R128 혼자 하기 화면(52) · RESOLVED_WAIT_MS=6000 SHOT_DIR=r128 … --r128=coop 같이 하기(51)
+node scripts/r129-check.mjs   # ★★ R129 왕도는 있다 — 판 끝 · 부팅 정리 포인트(건너뛴 문제 0P) · 왕도 값 안 돌려줌(검사 DB · 11건)
+node scripts/bot.mjs r129 --url http://localhost:3400   # ★★ R129 왕도는 있다 — 띠마다 값 · 출발점 · 첫 등급 · 포인트 · 띠 · 멈춘 판(서버 다시 켬) · 같이 사기(52건) · r129off = BELT 꺼짐(4건)
+GONGBANG=1 SOLO=1 BELT=1 SOLO_TEST_TIME_MS=20000 SHOT_DIR=r129 node scripts/ui-check.mjs --r129   # ★★ R129 시작 화면 왕도 칸(화이트 잠김 · 블루 · 블랙) · 시작 알림 · 끝 화면 줄 · 안내 창(PC · 390)
 npm run liar:appeals      # ★ R091 라이어 이의제기 인정 목록(세트 · 제시어 · 답 · 횟수 · 표) — 변형 후보 · --all 기각도 (읽기만)
 npm run db:restore -- <파일>
 npm run db:reset          # ★ 모든 데이터 삭제 후 재적용

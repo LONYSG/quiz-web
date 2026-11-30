@@ -74,6 +74,7 @@ import { TEST_DATABASE_URL, assertTestServer, useTestDb } from './test-db.mjs';
 import { makeR123 } from './bot-r123.mjs';
 import { makeR127 } from './bot-r127.mjs';
 import { makeR128 } from './bot-r128.mjs';
+import { makeR129 } from './bot-r129.mjs';
 import { guardExit } from './proc-lib.mjs';
 
 // ★★★ R060 (D-253) — 검사는 quizweb_test 만(실 DB 로 서버를 띄우지 않는다 · 없으면 npm run db:test-init)
@@ -175,6 +176,9 @@ const SCENARIO_ENV = {
   r127: { SOLO: '1', BELT: '1', SOLO_TEST_TIME_MS: '1500', SOLO_TEST_NEXT_MS: '150' },
   // ★★★ R128 — 유튜브 기출 · 해설 때 일시정지(해설 · 카운트는 진짜 시간 — 멈춤을 해설 중에 보내야 한다 · 문제 3초 · 정답 공개 짧게)
   r128: { SOLO: '1', BELT: '1', SOLO_TEST_TIME_MS: '3000', RESOLVED_WAIT_MS: '300' },
+  // ★★ R129 — 혼자 하기 아이템 왕도는 있다(해설은 진짜 시간 — 멈춤을 해설 중에 보낸다 · 문제 3초) · r129off = BELT 없음
+  r129: { SOLO: '1', BELT: '1', SOLO_TEST_TIME_MS: '3000' },
+  r129off: { SOLO: '1', SOLO_TEST_TIME_MS: '3000' },
   attack: {
     RESOLVED_WAIT_MS: '200',
     HOST: '0.0.0.0',
@@ -11545,6 +11549,9 @@ const SCENARIOS = {
   r127: () => makeR127({ makeBots, withDb, sleep, expect, expectTrue, checkSummary, answersForText, postJson, log }).r127(),
   // ★★★ R128 — 유튜브 기출(딱지 · 영상 줄 · 판 점수 2 · 포인트 2P) · 혼자 하기 해설 때 일시정지(서버 다시 켬 포함) (scripts/bot-r128.mjs)
   r128: () => makeR128({ makeBots, withDb, sleep, expect, expectTrue, checkSummary, answersForText, postJson, log, startGame, restartServer }).r128(),
+  // ★★ R129 — 혼자 하기 아이템 왕도는 있다 (scripts/bot-r129.mjs)
+  r129: () => makeR129({ makeBots, withDb, sleep, expect, expectTrue, checkSummary, answersForText, postJson, log, restartServer }).r129(),
+  r129off: () => makeR129({ makeBots, withDb, sleep, expect, expectTrue, checkSummary, answersForText, postJson, log, restartServer }).r129off(),
   trim: () => r123Scenarios().trim(),
 };
 function r123Scenarios() {

@@ -22,6 +22,10 @@ import {
   generateHint,
   soloExplainMs,
   soloItemsCost,
+  soloRoyalFor,
+  SOLO_ROYAL_LABEL,
+  SOLO_ROYAL_MIN_COLOR,
+  BELT_NAMES,
   type SoloItemCounts,
   type SoloItemKind,
   beltNextNeed,
@@ -46,7 +50,7 @@ import { loadSoloPool, type PoolQuestion } from '../db/questionPool.js';
 import { ioServer } from '../rooms/emit.js';
 import { deviceOf } from '../rooms/registry.js';
 import { WindowCounter } from '../security/limits.js';
-import { finishSoloRun, insertSoloAnswer, insertSoloRun, recentSoloQuestionIds, type SoloAnswerRow } from './db.js';
+import { finishSoloRun, insertSoloAnswer, insertSoloRun, readSoloMe, recentSoloQuestionIds, type SoloAnswerRow } from './db.js';
 import { buildSoloPool, pickSoloQuestion } from './select.js';
 import { setBelt } from './belts.js';
 import { setSpendAmount, setSpendRef, spendPoints } from '../db/points.js';
@@ -104,8 +108,11 @@ interface SoloRun {
   nextAt: number | null;
   /** ★ R123 — 해설이 끝나고 점 카운트가 시작되는 때(해설 중 Enter 면 그때) */
   countAt: number | null;
-  /** ★ R123 — 아이템: 산 것 · 남은 것 · 쓴 것 · 값 한 줄(point_spends id) */
-  items: { bought: SoloItemCounts; left: SoloItemCounts; used: SoloItemCounts; spendId: string | null; spent: number };
+  /**
+   * ★ R123 — 아이템: 산 것 · 남은 것 · 쓴 것 · 값 한 줄(point_spends id)
+   * ★★ R129 — royal = "왕도는 있다"를 산 판(건너뛴 문제 수 from · 값) · 없으면 null/undefined(옛 멈춘 판) — 멈춘 판 상태(pause_state)에 같이 남는다
+   */
+  items: { bought: SoloItemCounts; left: SoloItemCounts; used: SoloItemCounts; spendId: string | null; spent: number; royal?: { from: number; price: number } | null };
   /** ★★ R124 — 시작 카운트다운이 끝나는 때(서버 시계 · 첫 문제가 나가면 null) */
   firstAt: number | null;
 }
@@ -177,8 +184,22 @@ function questionView(run: SoloRun, c: SoloQ): SoloQuestionView {
 
 export type StartFail = { code: 'BUSY' | 'RATE' | 'NO_QUESTIONS' | 'DB' | 'POINTS'; message: string };
 
+/** ★★ R129 — 이 판에서 건너뛴 문제 수(왕도는 있다 · 없으면 0) */
+const skippedOf = (run: SoloRun) => Math.max(0, run.items.royal?.from ?? 0);
+
 /** 판을 시작한다(방에 있지 않음은 부르는 쪽이 본다) — 이미 도는 판이 있으면 그 판을 이 소켓에 다시 붙인다 */
-export async function startSolo(socket: Socket, accountId: string, site: string | null, items: SoloItemCounts = NO_SOLO_ITEMS, arrivedAt = Date.now()): Promise<StartFail | null> {
+/**
+ * ★★ R129 — royal = 화면이 "왕도는 있다"를 켰다(값은 화면이 본 값 — 서버가 DB 의 지금 띠로 다시 정하고, 다르면 시작하지 않는다).
+ *   true = 값 확인 없이(봇 · 옛 화면) · 숫자 = 화면이 본 값 · 없음/false = 안 삼.
+ */
+export async function startSolo(
+  socket: Socket,
+  accountId: string,
+  site: string | null,
+  items: SoloItemCounts = NO_SOLO_ITEMS,
+  arrivedAt = Date.now(),
+  royalWant: boolean | number = false,
+): Promise<StartFail | null> {
   const old = runs.get(accountId);
   if (old) {
     attachSolo(socket, accountId);
@@ -192,12 +213,22 @@ export async function startSolo(socket: Socket, accountId: string, site: string 
   // ★★ R124 — 화면은 [시작]을 누른 순간 3 · 2 · 1 을 띄운다 · 준비(아래 DB 일)는 그 사이에 돌고 첫 문제는 카운트다운이 끝난 때 나간다
   const firstAt = arrivedAt + startCountMs();
   try {
-    const [byGrade, recent] = await Promise.all([loadSoloPool(buildSoloPool), recentSoloQuestionIds(accountId)]);
+    const wantRoyal = royalWant !== false;
+    const [byGrade, recent, meRow] = await Promise.all([loadSoloPool(buildSoloPool), recentSoloQuestionIds(accountId), wantRoyal ? readSoloMe(accountId) : Promise.resolve(null)]);
     let total = 0;
     for (const l of byGrade.values()) total += l.length;
     if (total === 0) return { code: 'NO_QUESTIONS', message: '낼 문제가 없어요.' };
-    // ★★ R123 — 아이템 값: 시작할 때 고른 만큼 한 트랜잭션으로(잔액 다시 세기 · 모자라면 시작하지 않음)
-    const cost = soloItemsCost(items);
+    // ★★ R129 — 왕도는 있다: 띠는 서버가 DB 에서 읽은 지금 띠(화면 값을 믿지 않는다) · BELT 가 꺼져 있으면 팔지 않는다
+    //   못 사면 판을 아이템 없이 시작하지 않고 알린다(포인트가 모자랄 때와 같은 꼴)
+    let royal: { from: number; price: number } | null = null;
+    if (wantRoyal) {
+      const r = config.belt ? soloRoyalFor(meRow?.belt ?? null) : null;
+      if (!r) return { code: 'POINTS', message: `'${SOLO_ROYAL_LABEL}'는 ${BELT_NAMES[SOLO_ROYAL_MIN_COLOR]}부터 살 수 있어요.` };
+      if (typeof royalWant === 'number' && royalWant !== r.price) return { code: 'POINTS', message: `띠가 바뀌어 '${SOLO_ROYAL_LABEL}' 값이 ${r.price}P예요. 다시 확인해 주세요.` };
+      royal = { from: r.from, price: r.price };
+    }
+    // ★★ R123 — 아이템 값: 시작할 때 고른 만큼 한 트랜잭션으로(잔액 다시 세기 · 모자라면 시작하지 않음) · ★★ R129 왕도 값도 같은 한 줄에
+    const cost = soloItemsCost(items) + (royal?.price ?? 0);
     let spendId: string | null = null;
     if (cost > 0) {
       const paid = await spendPoints(accountId, cost, 'solo-item', null);
@@ -206,21 +237,22 @@ export async function startSolo(socket: Socket, accountId: string, site: string 
     }
     let runId: string;
     try {
-      runId = await insertSoloRun({ accountId, device: deviceOf(accountId), site, skipLogin: config.tuning.nearMissSkipLogin, belt: config.belt });
+      runId = await insertSoloRun({ accountId, device: deviceOf(accountId), site, skipLogin: config.tuning.nearMissSkipLogin, belt: config.belt, skipped: royal?.from ?? 0 });
     } catch (err) {
       if (spendId) await setSpendAmount(spendId, 0).catch(() => undefined);
       throw err;
     }
     if (spendId) {
       fire('아이템 값 표시', setSpendRef(spendId, `solo_run:${runId}`));
-      fire('아이템 기록', setSoloRunItems(runId, { bought: items, price: PRICE, spendId, spent: cost, open: true }));
+      fire('아이템 기록', setSoloRunItems(runId, { bought: items, price: PRICE, spendId, spent: cost, open: true, ...(royal ? { royal } : {}) }));
     }
     const run: SoloRun = {
       runId,
       accountId,
       socketId: socket.id,
       lives: SOLO.LIVES,
-      correct: 0,
+      // ★★ R129 — 왕도는 있다면 자기 띠 색 시작 기록에서(건너뛴 문제는 맞힌 것으로 · 문제 차례 n 은 0 부터 — 나가지 않은 문제다)
+      correct: royal?.from ?? 0,
       n: 0,
       cur: null,
       last: null,
@@ -239,11 +271,11 @@ export async function startSolo(socket: Socket, accountId: string, site: string 
       waitingNext: false,
       nextAt: null,
       countAt: null,
-      items: { bought: { ...items }, left: { ...items }, used: { ...NO_SOLO_ITEMS }, spendId, spent: cost },
+      items: { bought: { ...items }, left: { ...items }, used: { ...NO_SOLO_ITEMS }, spendId, spent: cost, royal },
       firstAt,
     };
     runs.set(accountId, run);
-    emit(run, 'solo.started', { lives: run.lives, firstAt });
+    emit(run, 'solo.started', { lives: run.lives, firstAt, correct: run.correct, ...(royal ? { royal: { from: royal.from, price: royal.price } } : {}) });
     // 첫 문제 = 카운트다운이 끝난 때(준비가 더 걸렸으면 곧바로) · 문제 시간은 문제가 나간 때부터(shownAt)
     run.timer = setTimeout(() => {
       run.timer = null;
@@ -775,7 +807,8 @@ async function endSolo(run: SoloRun, reason: SoloEndReason): Promise<void> {
   const asked = run.n;
   const flags = { ...run.flags, device: deviceOf(run.accountId) };
   // ★★ R123 — 안 쓰고 남은 아이템은 돌려준다(값 한 줄을 쓴 만큼으로 고친다 · 0 이면 줄을 지운다)
-  const usedCost = soloItemsCost(run.items.used);
+  // ★★ R129 — 왕도 값은 시작하자마자 쓴 것(돌려주지 않는다)
+  const usedCost = soloItemsCost(run.items.used) + (run.items.royal?.price ?? 0);
   const refunded = Math.max(0, run.items.spent - usedCost);
   if (run.items.spendId && refunded > 0) {
     try {
@@ -784,10 +817,12 @@ async function endSolo(run: SoloRun, reason: SoloEndReason): Promise<void> {
       console.error('[solo] ★ 아이템 돌려주기 실패:', (err as Error).message);
     }
   }
-  const itemsRec = run.items.spent > 0 ? { bought: run.items.bought, used: run.items.used, price: PRICE, spendId: run.items.spendId, spent: run.items.spent, refunded } : null;
+  const royal = run.items.royal ?? null;
+  const itemsRec =
+    run.items.spent > 0 ? { bought: run.items.bought, used: run.items.used, price: PRICE, spendId: run.items.spendId, spent: run.items.spent, refunded, ...(royal ? { royal } : {}) } : null;
   let view: SoloEndView;
   try {
-    const f = await finishSoloRun({ runId: run.runId, accountId: run.accountId, correct: run.correct, asked, reason, flags, belt: config.belt, items: itemsRec, videoCorrect: run.videoCorrect });
+    const f = await finishSoloRun({ runId: run.runId, accountId: run.accountId, correct: run.correct, asked, reason, flags, belt: config.belt, items: itemsRec, videoCorrect: run.videoCorrect, skipped: skippedOf(run) });
     if (config.belt) setBelt(run.accountId, f.beltAfter);
     view = {
       correct: run.correct,
@@ -806,12 +841,13 @@ async function endSolo(run: SoloRun, reason: SoloEndReason): Promise<void> {
         : {}),
       // ★★ R127 — 이 판에서 받은 포인트(맞힌 문제 + 띠)
       earned: { solo: f.soloPoints, belt: f.points, video: f.videoPoints },
+      ...(royal ? { royal: { skipped: royal.from, price: royal.price } } : {}),
       wrongs: run.wrongs.slice(-SOLO.LIVES),
       ...(itemsRec ? { items: { bought: run.items.bought, used: run.items.used, spent: run.items.spent, refunded } } : {}),
     };
   } catch (err) {
     console.error('[solo] ★ 판 끝 기록 실패:', (err as Error).message);
-    view = { correct: run.correct, asked, reason, best: run.correct, newBest: false, wrongs: run.wrongs.slice(-SOLO.LIVES) };
+    view = { correct: run.correct, asked, reason, best: run.correct, newBest: false, ...(royal ? { royal: { skipped: royal.from, price: royal.price } } : {}), wrongs: run.wrongs.slice(-SOLO.LIVES) };
   } finally {
     busy.delete(run.accountId);
   }

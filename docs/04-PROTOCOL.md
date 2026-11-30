@@ -1151,6 +1151,13 @@ R003 명세는 `room.playerJoined { player }` 처럼 변경분만 보내는 형�
 | 보너스 기록 | 서버가 `point_grants`(reason 'team_win' · ref 'game' · games.id) 에 이긴 팀 전원 한 행씩 · 접속자는 seen_at 채움 · 끊긴 사람은 `POST /api/me/grants/claim` 이 다음 로그인 때 돌려준다(reason 'team_win') |
 | DB (0030) | `games.team_mode` · `game_players.team` · point_grants CHECK(reason + team_win · ref_type + game) · 부분 유일 인덱스 — 03 "팀전" 절 |
 
+## ★★ R129 — 바뀐 것 (D-385)
+
+- `solo.start { items?, royal? }`(화면 → 서버): `royal` = 화면이 본 "왕도는 있다" 값(숫자 P) · `true` = 값 확인 없이(봇) · 없음/그 밖 = 안 삼. 서버는 DB 의 지금 띠로 값 · 출발점을 다시 정한다 — 못 사는 띠(띠 없음 · 화이트 · BELT 꺼짐) · 값이 다름 · 잔액 모자람이면 판을 열지 않고 `error { code: INVALID_STATE, message }`(아이템 값이 모자랄 때와 같은 꼴).
+- `solo.started { lives, firstAt, correct, royal? }` — `correct` = 시작 때의 맞힌 개수(왕도면 15 · 30 · 40 · 50 · 아니면 0) · `royal = { from, price }`(산 판만).
+- `solo.question.correct` · `solo.result.correct` · `solo.state.correct` · `solo.end.correct` 는 건너뛴 문제를 **포함**한다. 문제 차례 `n` 은 그대로 1 부터(건너뛴 문제는 나가지 않은 문제).
+- `solo.end.royal = { skipped, price } | 없음` · `solo.end.earned.solo` 는 실제로 푼 맞힘만(건너뛴 문제 0P). `solo.end.asked` = 실제로 낸 문제 수.
+
 ## ★★★ R128 — 바뀐 것 (D-383 · D-384)
 
 - `question.started` · 스냅샷 `question` · `solo.question` 에 `video: { badge: true } | null` — **딱지만**(영상 번호 · 제목 · 주소는 보내지 않는다 — 제목이 정답을 흘릴 수 있다).

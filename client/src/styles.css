@@ -12380,3 +12380,12 @@ button.pop-back {
 .solo-paused-label { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; }
 .solo-paused-btns { display: flex; align-items: center; gap: 6px; margin-left: auto; }
 @media (max-width: 720px) { .solo-paused-btns { width: 100%; } .solo-paused-btns .primary { flex: 1 1 auto; justify-content: center; } }
+
+/* ★★ R129 — 혼자 하기 "왕도는 있다"(아이템 칸 한 줄 · 켜고 끄기 = 있는 preset 꼴 · 잠김 = 옅은 꼴 · 새 색 없음) */
+.solo-royal-row .solo-item-name { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 4px; }
+.solo-royal-line { flex-basis: 100%; font-size: 0.75rem; font-weight: 600; line-height: 1.35; }
+button.solo-royal-btn { margin: 0; min-width: 3.4em; }
+.solo-royal-row.locked { opacity: 0.55; }
+.solo-royal-lock { display: inline-flex; align-items: center; justify-content: center; min-width: 3.4em; color: var(--text-dim); }
+.solo-royal-start { margin: 10px 0 0; display: inline-flex; align-items: center; gap: 6px; font-size: 0.9rem; font-weight: 700; color: var(--text-dim); }
+.solo-countdown:has(.solo-royal-start) { display: flex; flex-direction: column; align-items: center; }

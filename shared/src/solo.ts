@@ -7,6 +7,7 @@
 // =============================================================================
 
 import type { SoloSure } from './soloSure.js';
+import { VIDEO_POINTS } from './video.js';
 
 export const SOLO = {
   /** 목숨(찬종 · 4절) */
@@ -263,6 +264,50 @@ export function soloItemsCost(c: SoloItemCounts): number {
 
 /** ★★ R127 — 혼자 하기 맞힌 문제 하나에 1P(등급 · 걸린 시간 · 아이템과 무관 · 넘기기 · 시간 끝 · 자리 비움은 0P) — 띠 포인트는 따로 */
 export const SOLO_POINTS_PER_CORRECT = 1;
+
+// ─────────────────────────────────────────────────────────────────────────────
+// ★★ R129 — 아이템 "왕도는 있다"(찬종 2026-11-30): 띠가 있는 사람(블루부터)이 판 시작 때 포인트로 산다 · 한 판에 한 번(켜고 끄기)
+//   산 판은 "자기 띠 색이 시작되는 기록"(블루 15 · 퍼플 30 · 브라운 40 · 블랙 50 — 단계 I~V 는 안 본다)을 맞힌 것으로 치고 시작한다.
+//   건너뛴 문제 = 맞힌 개수 · 다음 문제 등급 · 기록 · 최고 · 띠에는 들어가고, 맞힘 포인트 · 기출 덤 · solo_answers · asked 에는 안 들어간다.
+//   값 = 띠 색마다(아래 표 한 곳) · 화이트 · 띠 없음은 못 산다 · 값은 돌려주지 않는다(시작하자마자 쓴 것).
+//   ★ 띠 색이 바뀌는 기록 = SOLO_RAMP 의 구간이 바뀌는 기록(15 · 30 · 40 · 50) — 출발점 = BELT_STARTS 의 그 색 첫 칸에서 읽는다(숫자를 따로 적지 않는다).
+// ─────────────────────────────────────────────────────────────────────────────
+
+export const SOLO_ROYAL_LABEL = '왕도는 있다';
+/** 띠 색 → 값(P) · null = 못 삼 */
+export const SOLO_ROYAL_PRICE: Readonly<Record<BeltColor, number | null>> = { white: null, blue: 5, purple: 10, brown: 15, black: 20 };
+
+export interface SoloRoyal {
+  /** 그 띠 색 */
+  color: BeltColor;
+  /** 값(P) */
+  price: number;
+  /** 시작할 때의 맞힌 개수(= 건너뛰는 문제 수) */
+  from: number;
+}
+
+/** 지금 띠 칸 → 살 수 있으면 { 색 · 값 · 출발 개수 } · 못 사면 null(띠 없음 · 화이트) */
+export function soloRoyalFor(step: number | null | undefined): SoloRoyal | null {
+  if (step === null || step === undefined || !isBeltStep(step)) return null;
+  const color = beltColorOf(step);
+  const price = SOLO_ROYAL_PRICE[color];
+  if (price === null) return null;
+  return { color, price, from: BELT_STARTS[BELT_COLORS.indexOf(color) * 5]! };
+}
+
+/** 살 수 있는 가장 낮은 띠 색(안내 글 "블루벨트부터") */
+export const SOLO_ROYAL_MIN_COLOR: BeltColor = BELT_COLORS.find((c) => SOLO_ROYAL_PRICE[c] !== null)!;
+
+/**
+ * ★★ R129 — 판 끝 맞힘 포인트(한 곳 — 판 끝 · 화면 · 시험이 같이 쓴다 · 부팅 정리 SQL 은 같은 상수로 같은 셈).
+ *   played = 실제로 푼 맞힘(맞힌 개수 − 건너뛴 개수) · 기출 덤은 실제로 푼 것 가운데 기출만.
+ */
+export function soloRunPoints(a: { correct: number; skipped?: number; videoCorrect?: number }): { played: number; videoCorrect: number; video: number; total: number } {
+  const played = Math.max(0, a.correct - Math.max(0, a.skipped ?? 0));
+  const videoCorrect = Math.max(0, Math.min(a.videoCorrect ?? 0, played));
+  const video = videoCorrect * (VIDEO_POINTS - SOLO_POINTS_PER_CORRECT);
+  return { played, videoCorrect, video, total: played * SOLO_POINTS_PER_CORRECT + video };
+}
 /** ★★★ R128 D — 해설 때 일시정지 단축키(PC · 지금 단축키와 안 겹침) */
 export const SOLO_PAUSE_KEY = 'Alt+P';
 
@@ -347,6 +392,8 @@ export interface SoloEndView {
   belt?: { step: number | null; next: { step: number; need: number } | null; change: SoloBeltChange | null };
   /** ★★ R127 — 이 판에서 받은 포인트: 맞힌 문제(solo) + 띠(belt) — 끝 화면 "얻은 포인트" 줄 */
   earned?: { solo: number; belt: number; video?: number };
+  /** ★★ R129 — "왕도는 있다"를 산 판이면 건너뛴 문제 수 · 값(끝 화면 "n문제 건너뜀") */
+  royal?: { skipped: number; price: number } | null;
   wrongs: SoloWrongView[];
 }
 

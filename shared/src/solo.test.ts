@@ -14,6 +14,10 @@ import {
   soloGradeFor,
   soloGradeOrder,
   soloTimeMs,
+  SOLO_ROYAL_MIN_COLOR,
+  SOLO_ROYAL_PRICE,
+  soloRoyalFor,
+  soloRunPoints,
 } from './solo.js';
 
 const s = (n: number) => '가'.repeat(n);
@@ -130,5 +134,44 @@ describe('★ R123 — 해설 시간 · 정답 글자 · 아이템', () => {
   });
   it('벨트 숫자 I~V(첫 칸 I · 끝 칸 V)', () => {
     expect([0, 4, 5, 9, 24].map(beltLabel)).toEqual(['화이트벨트 I', '화이트벨트 V', '블루벨트 I', '블루벨트 V', '블랙벨트 V']);
+  });
+});
+
+describe('★★ R129 — 왕도는 있다(값 · 출발점 · 포인트 식)', () => {
+  it('띠 색마다 값 · 출발점 — 화이트 · 띠 없음은 못 삼', () => {
+    expect(soloRoyalFor(null)).toBeNull();
+    expect(soloRoyalFor(undefined)).toBeNull();
+    for (const s of [0, 1, 2, 3, 4]) expect(soloRoyalFor(s)).toBeNull();
+    // 블루 I~V 는 모두 15 에서(단계는 안 본다) · 퍼플 30 · 브라운 40 · 블랙 50
+    for (const s of [5, 6, 7, 8, 9]) expect(soloRoyalFor(s)).toEqual({ color: 'blue', price: 5, from: 15 });
+    for (const s of [10, 14]) expect(soloRoyalFor(s)).toEqual({ color: 'purple', price: 10, from: 30 });
+    for (const s of [15, 19]) expect(soloRoyalFor(s)).toEqual({ color: 'brown', price: 15, from: 40 });
+    for (const s of [20, 24]) expect(soloRoyalFor(s)).toEqual({ color: 'black', price: 20, from: 50 });
+    expect(soloRoyalFor(25)).toBeNull();
+    expect(soloRoyalFor(-1)).toBeNull();
+    expect(SOLO_ROYAL_PRICE).toEqual({ white: null, blue: 5, purple: 10, brown: 15, black: 20 });
+    expect(SOLO_ROYAL_MIN_COLOR).toBe('blue');
+  });
+  it('출발점 = 띠 색 첫 칸의 기록 = 어려움 구간이 바뀌는 기록 · 출발점에서 받는 칸 = 그 색 I(건너뛰고 바로 끝나도 띠가 부풀지 않음)', () => {
+    for (const s of [5, 10, 15, 20]) {
+      const r = soloRoyalFor(s)!;
+      expect(BELT_STARTS[s]).toBe(r.from);
+      expect(beltStepForBest(r.from)).toBe(s);
+    }
+    // 첫 문제 등급: 블루 15 → 2·3 · 퍼플 30 → 3·4 · 브라운 40 → 4 · 블랙 50 → 4·5
+    expect([0, 0.99].map((x) => soloGradeFor(15, x))).toEqual([2, 3]);
+    expect([0, 0.99].map((x) => soloGradeFor(30, x))).toEqual([3, 4]);
+    expect([0, 0.99].map((x) => soloGradeFor(40, x))).toEqual([4, 4]);
+    expect([0, 0.99].map((x) => soloGradeFor(50, x))).toEqual([4, 5]);
+  });
+  it('판 끝 포인트 = (맞힌 개수 − 건너뛴 개수) × 1P + 기출 덤(푼 것 가운데만)', () => {
+    expect(soloRunPoints({ correct: 22, skipped: 15 })).toEqual({ played: 7, videoCorrect: 0, video: 0, total: 7 });
+    expect(soloRunPoints({ correct: 15, skipped: 15 })).toEqual({ played: 0, videoCorrect: 0, video: 0, total: 0 });
+    expect(soloRunPoints({ correct: 22, skipped: 15, videoCorrect: 2 })).toEqual({ played: 7, videoCorrect: 2, video: 2, total: 9 });
+    // 기출 덤은 푼 것보다 많을 수 없다
+    expect(soloRunPoints({ correct: 16, skipped: 15, videoCorrect: 5 }).total).toBe(2);
+    // 왕도 없이 = R127 · R128 과 같은 값
+    expect(soloRunPoints({ correct: 7 })).toEqual({ played: 7, videoCorrect: 0, video: 0, total: 7 });
+    expect(soloRunPoints({ correct: 6, videoCorrect: 2 }).total).toBe(8);
   });
 });

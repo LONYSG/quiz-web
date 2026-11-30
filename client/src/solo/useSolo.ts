@@ -28,9 +28,11 @@ export interface SoloState {
   wrongSeq: number;
   /** ★★ R124 — 시작 카운트다운이 끝나는 때(서버 시계 · 첫 문제가 오면 null) */
   countEndsAt: number | null;
+  /** ★★ R129 — "왕도는 있다"로 건너뛴 문제 수(이 판 · 시작 알림 "15개 맞힌 데서 시작") · 0 = 안 삼 */
+  royalFrom: number;
 }
 
-const INIT: SoloState = { phase: 'start', q: null, last: null, lives: 3, correct: 0, end: null, error: null, wrongSeq: 0, countEndsAt: null };
+const INIT: SoloState = { phase: 'start', q: null, last: null, lives: 3, correct: 0, end: null, error: null, wrongSeq: 0, countEndsAt: null, royalFrom: 0 };
 
 export async function fetchSoloMe(): Promise<SoloMeView | null> {
   try {
@@ -78,9 +80,22 @@ export function useSolo(socket: Socket, resume: boolean, serverNow: () => number
   const localOk = useRef(0);
 
   useEffect(() => {
-    const onStarted = (p: { lives: number; firstAt?: number }) =>
-      setS((x) => ({ ...x, phase: 'play', lives: p.lives, correct: 0, q: null, last: null, end: null, error: null, countEndsAt: p.firstAt ?? x.countEndsAt }));
-    const onQuestion = (q: SoloQuestionView) => setS((x) => ({ ...x, phase: 'play', q, last: null, lives: q.lives, correct: q.correct, error: null, countEndsAt: null }));
+    // ★★ R129 — 왕도는 있다면 맞힌 개수가 그 출발점에서(서버 값)
+    const onStarted = (p: { lives: number; firstAt?: number; correct?: number; royal?: { from: number } }) =>
+      setS((x) => ({
+        ...x,
+        phase: 'play',
+        lives: p.lives,
+        correct: p.correct ?? 0,
+        royalFrom: p.royal?.from ?? 0,
+        q: null,
+        last: null,
+        end: null,
+        error: null,
+        countEndsAt: p.firstAt ?? x.countEndsAt,
+      }));
+    // ★★ R129 — 첫 문제가 나오면 시작 알림(royalFrom)은 끝(이어 하기 카운트다운에 다시 뜨지 않게)
+    const onQuestion = (q: SoloQuestionView) => setS((x) => ({ ...x, phase: 'play', q, last: null, lives: q.lives, correct: q.correct, error: null, countEndsAt: null, royalFrom: 0 }));
     const onResult = (r: SoloResultView) => {
       if (localOk.current === r.n) localOk.current = 0;
       setS((x) => ({ ...x, last: r, lives: r.lives, correct: r.correct }));
@@ -161,10 +176,11 @@ export function useSolo(socket: Socket, resume: boolean, serverNow: () => number
   }, [socket, resume]);
 
   const start = useCallback(
-    (items?: SoloItemCounts) => {
+    (items?: SoloItemCounts, royal?: { from: number; price: number } | null) => {
       // ★★ R124 — 누른 순간 3 · 2 · 1(서버의 firstAt 이 오면 그 값으로 맞춘다 · 준비는 그 사이 서버에서)
-      setS({ ...INIT, phase: 'starting', countEndsAt: serverNow() + SOLO.START_COUNT_MS });
-      socket.emit('solo.start', items ? { items } : {});
+      // ★★ R129 — 왕도는 있다: 화면이 본 값(price)을 같이 보낸다(서버가 지금 띠로 다시 정하고 다르면 시작하지 않는다)
+      setS({ ...INIT, phase: 'starting', countEndsAt: serverNow() + SOLO.START_COUNT_MS, correct: royal?.from ?? 0, royalFrom: royal?.from ?? 0 });
+      socket.emit('solo.start', { ...(items ? { items } : {}), ...(royal ? { royal: royal.price } : {}) });
     },
     [socket, serverNow],
   );

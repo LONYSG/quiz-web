@@ -18,7 +18,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Socket } from 'socket.io-client';
 import { createPortal } from 'react-dom';
-import { ArrowRight, ChevronLeft, Eye, Heart, Home, Lightbulb, Minus, Pause, Play, Plus, RotateCcw, Send, SkipForward, TrendingUp, Type } from 'lucide-react';
+import { ArrowRight, ChevronLeft, Crown, Eye, Heart, Home, Lightbulb, Lock, Minus, Pause, Play, Plus, RotateCcw, Send, SkipForward, TrendingUp, Type } from 'lucide-react';
 import {
   BELT_COLORS,
   BELT_NAMES,
@@ -29,10 +29,13 @@ import {
   SOLO_POINTS_PER_CORRECT,
   SOLO_ITEM_MAX,
   SOLO_PAUSE_KEY,
+  SOLO_ROYAL_LABEL,
+  SOLO_ROYAL_MIN_COLOR,
   NO_SOLO_ITEMS,
   beltColorOf,
   beltLabel,
   soloItemsCost,
+  soloRoyalFor,
   type SoloEndView,
   type SoloItemCounts,
   type SoloItemKind,
@@ -72,6 +75,8 @@ interface Props {
 const ITEM_ICON: Record<SoloItemKind, LucideIcon> = { hint: Lightbulb, initial: Type, skip: SkipForward };
 /** 아이템 고르기 — 판마다 남겨 둔다(다시 할 때 같은 것) */
 let lastPick: SoloItemCounts = { ...NO_SOLO_ITEMS };
+/** ★★ R129 — "왕도는 있다" 켬/끔도 판마다 남겨 둔다 */
+let lastRoyal = false;
 
 function Lives({ n }: { n: number }) {
   return (
@@ -183,6 +188,7 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
   const [now, setNow] = useState(() => serverNow());
   const [shake, setShake] = useState(false);
   const [pick, setPick] = useState<SoloItemCounts>(() => ({ ...lastPick }));
+  const [royalPick, setRoyalPick] = useState(() => lastRoyal);
   // ★★★ R125 B1 — 잔액은 마지막에 안 값(mine)으로 바로 그리고 · 시작 화면 · 끝난 뒤 새로 받는다(쓰는 순간은 서버가 다시 센다)
   const points = useWarm<PointBalance>(MINE.points, loadPoints, false)?.balance ?? null;
   /** 마지막 문제의 해설을 다 봤다(Enter · 시간) — 그 뒤 끝 화면 */
@@ -415,7 +421,10 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
 
   // ── 시작
   if (s.phase === 'start') {
-    const cost = soloItemsCost(pick);
+    // ★★ R129 — 왕도는 있다: 내 띠(로비 · /api/solo/me 의 값)로 값 · 출발점 · 잠김(화이트 · 띠 없음) — 서버가 판 시작 때 DB 띠로 다시 정한다
+    const royal = belt && me ? soloRoyalFor(me.belt ?? null) : null;
+    const royalOn = royal !== null && royalPick;
+    const cost = soloItemsCost(pick) + (royalOn ? royal.price : 0);
     const bal = points;
     const after = bal === null ? null : bal - cost;
     const setN = (k: SoloItemKind, d: number) => {
@@ -472,6 +481,41 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
               </div>
             );
           })}
+          {/* ★★ R129 — 왕도는 있다(켜고 끄는 단추 하나 · 값은 내 띠 색의 값만 · 화이트 · 띠 없음은 잠김 + 무엇을 하면 열리는지) */}
+          {belt && me && (
+            <div className={`solo-item-row solo-royal-row${royal ? '' : ' locked'}`} data-royal-row={royal ? royal.color : 'locked'}>
+              <span className="solo-rule-ic"><Icon icon={Crown} /></span>
+              <span className="solo-item-name">
+                <b>{SOLO_ROYAL_LABEL}</b> {royal && <small className="dim mono" data-royal-price={royal.price}>{royal.price}P</small>}
+                {royal ? (
+                  <small className="dim solo-royal-line" data-royal-from={royal.from}>
+                    내 띠보다 쉬운 구간을 건너뛰고 {royal.from}개 맞힌 데서 시작해요. 건너뛴 문제는 포인트가 없어요.
+                  </small>
+                ) : (
+                  <small className="dim solo-royal-line">{BELT_NAMES[SOLO_ROYAL_MIN_COLOR]}부터 살 수 있어요</small>
+                )}
+              </span>
+              {royal ? (
+                <button
+                  type="button"
+                  className={royalOn ? 'preset active solo-royal-btn' : 'preset solo-royal-btn'}
+                  aria-pressed={royalOn}
+                  data-royal-toggle={royalOn ? 'on' : 'off'}
+                  disabled={!royalOn && bal !== null && cost + royal.price > bal}
+                  onClick={() => {
+                    lastRoyal = !royalOn;
+                    setRoyalPick(!royalOn);
+                  }}
+                >
+                  {royalOn ? '켬' : '끔'}
+                </button>
+              ) : (
+                <span className="solo-royal-lock" data-royal-toggle="locked" aria-label="잠김">
+                  <Icon icon={Lock} />
+                </span>
+              )}
+            </div>
+          )}
           <p className="solo-item-sum" data-item-sum={cost}>
             <span>
               쓸 포인트 <b className="mono">{cost}P</b>
@@ -501,8 +545,9 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
           className="primary big-btn solo-go"
           data-solo-start
           onClick={() => {
-            setBought(cost > 0);
-            start(cost > 0 ? pick : undefined);
+            const itemCost = soloItemsCost(pick);
+            setBought(itemCost > 0);
+            start(itemCost > 0 ? pick : undefined, royalOn ? { from: royal.from, price: royal.price } : null);
           }}
           disabled={after !== null && after < 0}
         >
@@ -535,8 +580,14 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
             {e.newBest && e.correct > 0 && <b className="solo-newbest"> 새 기록!</b>}
           </small>
           {e.belt && <BeltLine step={e.belt.step} sub={nextText(e.belt.next)} onOpen={me ? () => setTableOpen(true) : undefined} />}
-          {(gotPts > 0 || usedText || (e.items && e.items.refunded > 0)) && (
+          {(gotPts > 0 || usedText || (e.items && e.items.refunded > 0) || e.royal) && (
             <p className="solo-end-meta" data-solo-end-meta>
+              {/* ★★ R129 — 왕도는 있다로 건너뛴 판(기록은 그대로 · 옅은 한 줄) */}
+              {e.royal && (
+                <span className="dim solo-royal-end" data-solo-royal-end={e.royal.skipped}>
+                  {SOLO_ROYAL_LABEL} — {e.royal.skipped}문제 건너뜀
+                </span>
+              )}
               {gotPts > 0 && (
                 <span className="solo-earned" data-solo-earned={gotPts} data-solo-earned-solo={soloPts} data-solo-earned-belt={beltPts}>
                   <span className="solo-pts mono">+{gotPts}P</span>
@@ -582,7 +633,7 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
           </button>
           <button type="button" className="primary" data-solo-again onClick={() => {
             // 아이템을 고른 판이면 시작 화면에서 다시 확인(값이 든다) · 아니면 바로
-            if (soloItemsCost(lastPick) > 0) reset();
+            if (soloItemsCost(lastPick) > 0 || lastRoyal) reset();
             else {
               setBought(false);
               start();
@@ -753,6 +804,12 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
         ) : countEndsAt !== null ? (
           <div className="solo-countdown" data-solo-countdown={startSec}>
             <Countdown socket={socket} endsAt={countEndsAt} serverNow={serverNow} isHost={false} />
+            {/* ★★ R129 — 맞힌 개수가 0 이 아니라 15 인 까닭(시작 카운트다운 때 · 이어 하기 카운트다운에는 없음) */}
+            {s.royalFrom > 0 && (
+              <p className="solo-royal-start" data-solo-royal-start={s.royalFrom}>
+                <Icon icon={Crown} /> {SOLO_ROYAL_LABEL} — {s.royalFrom}개 맞힌 데서 시작
+              </p>
+            )}
           </div>
         ) : (
           <p className="dim solo-wait">문제를 고르는 중…</p>
