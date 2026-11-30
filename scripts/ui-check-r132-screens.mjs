@@ -157,6 +157,21 @@ ${await page.evaluate(TREE_JS)}`);
       note: async () => (await H.evaluate("(document.querySelector('.entering') ? '들어가는 중' : document.querySelector('[data-gb-home]') ? '첫 화면' : '?') + ' · ' + (document.querySelector('.notice-line, .toast')?.innerText ?? '').slice(0, 20)")),
     });
     rec('없는 방 주소', bad, sizesOf().length);
+    // ── 방에 들어가는 중(접속이 아직 안 붙은 동안 — 따로 된 "다시 붙는 중" 화면은 코드에 없다: 끊기면 소켓이 조용히 다시 붙고 방은 그대로) — 소켓 주소를 막아 그 화면에 세운다
+    await H.send('Network.enable', {});
+    await H.send('Network.setBlockedURLs', { urls: ['*socket.io*'] });
+    const badE = await gate(H, '방에 들어가는 중(접속 전)', null, {
+      reload: async () => {
+        await H.goto(`${BASE}/r/999997`);
+        await H.waitFor("document.querySelector('.entering') !== null", 6000);
+        await sleep(300);
+      },
+      note: async () => (await H.evaluate("document.querySelector('.entering') ? '들어가는 중' : '다른 화면'")),
+    });
+    await H.send('Network.setBlockedURLs', { urls: [] });
+    rec('방에 들어가는 중(접속 전)', badE, sizesOf().length);
+    await H.goto(`${BASE}/`);
+    await sleep(1500);
   }
 
   // ── 연결 종료(같은 계정이 다른 곳에서 접속)
@@ -175,7 +190,7 @@ ${await page.evaluate(TREE_JS)}`);
   }
 
   // ── 판 화면 — 방을 종류마다 새로(퀴즈 · 라이어 · 캐치는 H 가 방장 · 미니게임은 봇이 방장이고 H 는 손님)
-  const needGame = ['quiz', 'team', 'result', 'pause', 'minigame', 'liar', 'draw'].some(want);
+  const needGame = ['quiz', 'team', 'result', 'pause', 'song', 'minigame', 'liar', 'draw'].some(want);
   if (needGame) {
     const stateOf = () => H.evaluate("document.querySelector('.room')?.dataset.state ?? ''");
     const clickH = async (sel) => {
@@ -313,6 +328,32 @@ ${await page.evaluate(TREE_JS)}`);
       }
       await leaveH();
       await leaveBots();
+    }
+
+    // ── 노래 판(퀴즈 방 · 방식 노래 · 4명) — 곡 문제 · 정답 공개(가수 · 표지 자리) — 노래가 숨겨진 사이트면 건너뜀(보고에 적힘)
+    if (want('song')) {
+      if ((site.hidden?.modes ?? []).includes('song')) record('★★ R132 화면 — 노래 판(이 사이트에서 숨김)', true, '건너뜀');
+      else {
+        const code = await makeRoom('quiz', '노래 판 검사 방');
+        await joinBots(code);
+        await clickH('[data-mode="song"]');
+        await sleep(600);
+        await clickH('[data-start-btn]');
+        const ok = await H.waitFor("document.querySelector('.room')?.dataset.state === 'QUESTION_ACTIVE' && document.querySelector('.song-play') !== null", 25000);
+        if (!ok) record('★★ R132 화면 — 노래 판 열기', false, `상태 ${await stateOf()} · ${await H.evaluate("(document.querySelector('.notice-line, .toast')?.innerText ?? '').slice(0, 60)")}`);
+        else {
+          await chatAll();
+          await sleep(800);
+          rec('노래 판 · 곡 문제', await gate(H, '노래 판 · 곡 문제', '.chat-foot', { note: fitNote, shot: 'song-q' }), sizesOf().length);
+          const r = await H.waitFor("document.querySelector('.room')?.dataset.state === 'QUESTION_RESOLVED'", 60000);
+          if (r) {
+            await sleep(600);
+            rec('노래 판 · 정답 공개', await gate(H, '노래 판 · 정답 공개', '.chat-foot', { note: fitNote, shot: 'song-reveal' }), sizesOf().length);
+          } else record('★★ R132 화면 — 노래 판 정답 공개 열기', false, await stateOf());
+        }
+        await leaveH();
+        await leaveBots();
+      }
     }
 
     // ── 라이어 판(4명) · 캐치마인드 판(4명)
