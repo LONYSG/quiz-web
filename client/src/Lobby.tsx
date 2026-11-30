@@ -632,7 +632,7 @@ export default function Lobby({
     const fit = () => {
       const se = document.scrollingElement ?? document.documentElement;
       room.style.removeProperty('--qs');
-      room.classList.remove('squeeze', 'squeeze2');
+      room.classList.remove('squeeze', 'squeeze2', 'fit-snug');
       if (!isMobileUi()) {
         room.dataset.qs = '1';
         return;
@@ -650,6 +650,9 @@ export default function Lobby({
             return Math.max(inCard, below);
           }
         : () => se.scrollHeight - Math.max(window.innerHeight, fullHeight.current);
+      // ★★ R132 (찬종 "스크롤 생기게 하지 말라고") — 글자를 줄이기 **전에** 여백부터(PC 맞춤 ② fit-tight 와 같은 값 · styles R132 fit-snug).
+      //   옛 차례(R075)는 글자를 0.75 까지 줄인 뒤에야 칸을 줄였다 → 낮은 휴대폰 정답 공개 + 해설이 글자는 줄고도 26~118px 넘쳤다
+      if (over() > 0) room.classList.add('fit-snug');
       let qs = 1;
       while (over() > 0 && qs > MOBILE_FIT_MIN) {
         qs = Math.max(MOBILE_FIT_MIN, Math.round((qs - 0.04) * 100) / 100);

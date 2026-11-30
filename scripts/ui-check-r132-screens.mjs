@@ -8,6 +8,8 @@
 import { GATE_SIZES, measure, gateOk, spare, PROBE_JS } from './ui-check-r130.mjs';
 import { ORIGINAL_SCROLL } from './ui-check-r132.mjs';
 
+/** R132_TREE=1 — 넘칠 때 .stage 아래 4단까지 높이(16px 이상) · 여백 */
+const TREE_JS = `(() => { const out = []; const walk = (el, d) => { if (d > 5) return; for (const c of el.children) { const r = c.getBoundingClientRect(); if (r.height < 16) continue; const cs = getComputedStyle(c); out.push('  '.repeat(d) + c.tagName.toLowerCase() + '.' + [...c.classList].slice(0, 3).join('.') + ' h ' + Math.round(r.height) + ' m ' + cs.marginTop + '/' + cs.marginBottom + ' p ' + cs.paddingTop + '/' + cs.paddingBottom + ' g ' + cs.rowGap + ' fs ' + cs.fontSize); walk(c, d + 1); } }; const st = document.querySelector('.stage'); if (st) walk(st, 0); return out.join('\\n'); })()`;
 function sizesOf() {
   return process.env.R130_SIZES ? GATE_SIZES.filter((z) => process.env.R130_SIZES.split(',').includes(z.n)) : GATE_SIZES;
 }
@@ -50,6 +52,8 @@ export async function screensPart(ctx, site, rows) {
         const m = await measure(page, primary);
         const ok = gateOk(m, allowInner);
         const tag = note ? await note() : '';
+        if (process.env.R132_TREE && t === 'pastel' && !ok) console.log(`  · 트리 ${label} ${sz.w}×${sz.h}
+${await page.evaluate(TREE_JS)}`);
         if (process.env.R130_PROBE && t === 'pastel' && !ok) console.log(`  · ${label} ${sz.w}×${sz.h} ${tag}\n${await page.evaluate(PROBE_JS(primary?.split(',')[0] ?? 'body'))}`);
         rows.push({ label, size: `${sz.w}×${sz.h}`, theme: t, sh: m.sh, ih: m.ih, primary: m.primary, spare: spare(m), clippedBy: m.clippedBy, inner: m.inner.join(' ; ') + ((m.cut ?? []).length ? ' 말줄임 ' + m.cut.join(',') : '') + (tag ? ` [${tag}]` : ''), ok });
         if (!ok) bad.push(`${sz.w}×${sz.h} ${t}${tag ? ` [${tag}]` : ''}: sh ${m.sh}/ih ${m.ih} · 단추 ${m.primary} · 잘림 ${m.clippedBy ?? '-'} · 안쪽 ${m.inner.join(',') || '-'}${(m.cut ?? []).length ? ' · 말줄임 ' + m.cut.join(',') : ''}${m.sw > m.iw + 1 ? ` · 가로 ${m.sw}/${m.iw}` : ''}`);
@@ -216,6 +220,7 @@ export async function screensPart(ctx, site, rows) {
       await H.waitFor("document.querySelector('[data-gb-home]') !== null", 8000);
       await sleep(400);
     };
+    const fitNote = async () => `${await stateOf()} ${await H.evaluate("(() => { const r = document.querySelector('.room'); const a = document.activeElement; const ex = document.querySelector('.reveal-main .explain, .reveal-main [class*=expl]'); return `해설 ${(ex?.innerText ?? '').length}자 qs ${r?.dataset.qs} over ${r?.dataset.fitOver} sq ${r?.classList.contains('squeeze') ? 1 : 0}${r?.classList.contains('squeeze2') ? 2 : ''} focus ${a?.tagName ?? '-'}`; })()")}`;
     const qElapsed = () => H.evaluate("(document.querySelector('.q-timer, .timer, [data-q-left]')?.innerText ?? '').trim().slice(0, 6)");
     const answerNow = async () => {
       const text = await H.evaluate("document.querySelector('.q-text')?.dataset.text ?? ''");
@@ -268,9 +273,11 @@ export async function screensPart(ctx, site, rows) {
           if (parts[qi].length) badQ.push(...(await gate(H, `${label} · 문제(힌트 둘 열림)`, '.chat-foot', { sizes: parts[qi], note: async () => `${await stateOf()} ${await qElapsed()}`, shot: qi === 1 && !team ? 'quiz-q' : null })));
           await answerNow();
           const r = await H.waitFor("document.querySelector('.room')?.dataset.state === 'QUESTION_RESOLVED'", 12000);
-          if (r && qi === 0) {
+          // ★ 해설 길이가 문제마다 달라 넘침도 문제마다 다르다 → 첫 문제는 크기 11 · 다음 문제들은 낮은 휴대폰(높이 700 이하)만 다시
+          const lowMobile = all.filter((z) => !z.pc && z.h <= 700);
+          if (r && (qi === 0 || lowMobile.length)) {
             await sleep(500);
-            badR.push(...(await gate(H, `${label} · 정답 공개 + 해설`, '.chat-foot', { note: stateOf, shot: team ? null : 'quiz-reveal' })));
+            badR.push(...(await gate(H, `${label} · 정답 공개 + 해설`, '.chat-foot', { sizes: qi === 0 ? all : lowMobile, note: fitNote, shot: qi === 0 && !team ? 'quiz-reveal' : null })));
           }
         }
         rec(`${label} · 문제(힌트 둘 열림)`, badQ, all.length);
@@ -279,7 +286,7 @@ export async function screensPart(ctx, site, rows) {
         if (!done) record(`★★ R132 화면 — ${label} 결과 화면 안 뜸`, false, await stateOf());
         else {
           await sleep(800);
-          rec(`${label} · 결과`, await gate(H, `${label} · 결과`, '.next-row button', { note: stateOf, shot: team ? 'result-team' : 'result' }), all.length);
+          rec(`${label} · 결과`, await gate(H, `${label} · 결과`, '.next-row button', { note: stateOf, shot: team ? 'result-team' : 'result', allowInner: [...ORIGINAL_SCROLL, 'ranking'] /* ★ 순위 목록 = R066 · R102 가 정한 안쪽 스크롤(PC 낮은 화면 3.5줄 · 채팅 6줄이 먼저) — 뜻에 맞는 스크롤 목록 */ }), all.length);
         }
       };
       if (want('quiz') || want('result')) await quizGame('퀴즈 판 · 방장 · 4명', { team: false });
@@ -292,10 +299,12 @@ export async function screensPart(ctx, site, rows) {
         await clickH('[data-start-btn]');
         await H.waitFor("document.querySelector('.room')?.dataset.state === 'QUESTION_ACTIVE'", 25000);
         for (const s of guests) s.disconnect();
-        await H.send('Network.enable', {});
-        await H.send('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
-        await sleep(6000);
-        await H.send('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
+        // ★ 모두 나감(봇 끊김 + 방장 탭이 다른 주소로) → 활성 0명 = 즉시 일시정지 → 방장이 방 주소로 돌아온다(CDP 오프라인은 열린 웹소켓을 안 끊었다 — 첫 실행 QUESTION_ACTIVE 그대로)
+        const roomUrl = await H.evaluate('location.href');
+        await H.goto('about:blank');
+        await sleep(2500);
+        await H.goto(roomUrl);
+        await H.waitFor("document.querySelector('.room') !== null", 10000);
         const p = await H.waitFor("document.querySelector('.room')?.dataset.state === 'PAUSED'", 20000);
         if (!p) record('★★ R132 화면 — 방 일시정지 화면 열기', false, `상태 ${await stateOf()}`);
         else rec('방 일시정지(방장 · 재개 단추)', await gate(H, '방 일시정지(방장 · 재개 단추)', '.paused-actions button.primary', { note: stateOf, shot: 'paused' }), sizesOf().length);

@@ -437,6 +437,14 @@ export default function Question({
                 ? `${Math.ceil(nextRemainMs / 1000)}초 후 ${isLastQuestion ? '결과 화면' : song ? '다음 곡' : '다음 문제'}`
                 : ' '}
             </p>
+            {/* ★★ R132 — 낮은 휴대폰(맞춤 fit-snug)에서만 보인다: 방장 [종료]를 아래 행동 줄 대신 이 줄 왼쪽에(두 줄 → 한 줄 · styles R132) — 평소엔 숨김 */}
+            {isHost && (
+              <div className="host-tools reveal-host">
+                <button type="button" className="ghost tiny" onClick={() => setConfirming('end')}>
+                  <Icon icon={Square} /> 종료
+                </button>
+              </div>
+            )}
           </div>
         </div>
       )}
