@@ -8,6 +8,11 @@
 
 ---
 
+## 2026-11-30 — R129 혼자 하기 아이템 '왕도는 있다'(D-385)
+- [x] shared SOLO_ROYAL_PRICE · soloRoyalFor · soloRunPoints(포인트 식 한 곳) · engine(서버가 DB 띠로 값 · 출발점 · flags.skipped · items.royal · 값 안 돌려줌) · db(판 끝 · 부팅 정리 건너뛴 문제 0P) · solo.start royal
+- [x] 화면: 시작 화면 켜고 끄기 칸(잠김 꼴) · 시작 알림 · 끝 화면 "n문제 건너뜀" · 안내 창 값 줄 · PLAY-GUIDE · docs/24 4-6-2
+- 확인: typecheck · vitest 908 · r129-check 11 · 봇 r129 52 · r129off 4 · 범위 봇 12종 통과 · ui-check --r129 28 · 사진 docs/design/r129 · ai-out/R129.txt
+
 ## 2026-11-30 — R128 영상을 DB 로 · 유튜브 기출 · 해설 때 영상 링크 · 기출 맞힘 2배 · 혼자 하기 해설 때 일시정지(D-383 · D-384)
 - [x] A 0044(videos · video_questions · answer_events/solo_answers.video_id · solo_runs.paused_at/pause_state) · scripts/video-sync.mjs(장부 + 설명글 시각 → DB · 멱등 · dev 영상 8 · 연결 35 · 다시 돌리면 0) · server/src/db/videos.ts(기출 한 곳 · 판 시작 때 지문)
 - [x] B 같이 하기 · 혼자 하기 딱지 · 정답 공개 · 해설 영상 줄(client/src/VideoBits.tsx) · 끝 화면 틀린 문제 옆 작은 링크 · [x] C 판 점수 2 · 포인트 2P(같이 하기 answer_events · 혼자 하기 한 줄) · 빨간 연출 · 한 음 · 포인트 갈래(프로필 · 전적 · /api/me/points)
