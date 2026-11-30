@@ -19,7 +19,7 @@ export const FAMILY = {
   tiny: { fs: [12.5], fw: [700], h: [26, 34], why: '작은 단추 .ghost.tiny 0.78rem 700 높이 28' },
   'icon-btn': { h: [27, 36], why: '아이콘 단추 28~29 동그라미 · 알약(모바일 방 머리 35 — 정본 퀴즈 판 모바일과 같음)' },
   tab: { fs: [13.1], fw: [800], h: [30, 30], radIn: ['999px'], activeBorder: true, why: '탭 0.82rem 800 높이 30 · 고르면 --accent 테두리(채우지 않음)' },
-  choice: { fs: [12.8, 13.6], fw: [700], h: [28, 36], radIn: ['999px'], why: '하나 고르기(.seg · .preset)' },
+  choice: { fs: [12.8, 13.6], fw: [700], h: [28, 41], radIn: ['999px'], why: '하나 고르기(.seg · .preset) — ★ R133 휴대폰 방 설정 · 방 만들기 · 빠른 입장 옵션은 누르는 것 40px(docs/26 5절)' },
   row: { fs: [15], fw: [700], radIn: ['12px'], why: '목록 줄 15px 700 둥근 12(--radius-sm)' },
   input: { fs: [15, 14.4], radIn: ['12px'], why: '입력칸 15px 둥근 12 높이 44(정본 퀴즈 판 입력칸)' },
 };

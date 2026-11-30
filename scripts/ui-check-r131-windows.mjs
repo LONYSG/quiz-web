@@ -216,7 +216,13 @@ export async function eachExtraWindow(ctx, st, o, cb) {
     '문제 평가': async () => {
       await room();
       if (!(await P.waitFor("document.querySelector('#feedback-last-btn') !== null", 5000))) return false;
-      await realClick(P, '#feedback-last-btn');
+      // ★ R133 A-1 — 휴대폰은 위 막대에 없다(☰ 메뉴 "지난 판 문제" 줄) · PC 는 막대 단추
+      if (await P.evaluate("document.querySelector('#feedback-last-btn').getClientRects().length > 0")) await realClick(P, '#feedback-last-btn');
+      else {
+        await realClick(P, '#menu-btn');
+        if (!(await P.waitFor("document.querySelector('[data-menu=\"last-game\"]') !== null", 3000))) return false;
+        await realClick(P, '[data-menu="last-game"]');
+      }
       if (!(await waitOpen('문제 평가'))) return false;
       await P.waitFor("document.querySelector('.fb-modal .fb-list[data-loaded]') !== null", 5000);
       return true;
