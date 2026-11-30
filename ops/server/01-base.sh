@@ -42,7 +42,8 @@ sysctl -q --system
 mkdir -p /etc/systemd/journald.conf.d
 cat > /etc/systemd/journald.conf.d/quizdojang.conf <<'C'
 [Journal]
-SystemMaxUse=200M
+SystemMaxUse=1G
+MaxRetentionSec=180day
 C
 systemctl restart systemd-journald
 # / 를 noatime 으로(읽을 때마다 쓰는 일을 없앤다 — 하드디스크)
@@ -80,3 +81,11 @@ systemctl enable --now unattended-upgrades >/dev/null 2>&1
 
 systemctl enable --now fail2ban avahi-daemon thermald >/dev/null 2>&1 || true
 log "끝 — $(. /etc/os-release; echo $PRETTY_NAME) · $(date)"
+
+# ── (11-30 저녁 더함) 유선 랜: 꽂으면 바로 주소를 받고 · 안 꽂혀 있어도 부팅이 2분 기다리지 않게
+NP=/etc/netplan/00-installer-config.yaml
+if [ -f $NP ] && ! grep -q 'optional: true' $NP && grep -q '^      set-name: en' $NP; then
+  cp -p $NP /root/netplan-backup-$(date +%Y%m%d).yaml
+  sed -i '/^      set-name: en/a\      dhcp4: true\n      optional: true' $NP
+  netplan generate && netplan apply || cp -p /root/netplan-backup-$(date +%Y%m%d).yaml $NP
+fi

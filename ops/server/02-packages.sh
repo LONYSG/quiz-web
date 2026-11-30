@@ -46,3 +46,11 @@ if ! command -v cloudflared >/dev/null; then
 fi
 log "$(cloudflared --version | head -1)"
 log "끝"
+
+# ── (11-30 저녁 더함) DB 로그: 1초 넘는 질의 · 잠금 대기를 남긴다
+cat > /etc/postgresql/$PGV/main/conf.d/20-logging.conf <<'C'
+log_min_duration_statement = 1000
+log_line_prefix = '%m [%p] %u@%d '
+log_lock_waits = on
+C
+systemctl reload postgresql
