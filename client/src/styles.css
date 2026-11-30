@@ -12513,18 +12513,20 @@ button.solo-royal-btn { margin: 0; min-width: 3.4em; }
   :where(.ui-mobile) .wrap:has(.room-lobby) { padding-bottom: 8px; }
   :where(.ui-mobile) .room-lobby { min-height: calc(100dvh - 16px); }
 }
-/* ★★ R132 B-3 — 로그인 · 가입 화면(로그인 전)이 360×600 에서 18 · 48px 넘쳤다(로고 칸 + 카드 + 바닥 줄 — [로그인] 단추는 화면 안).
-   낮은 휴대폰에서만 여백을 좁힌다: 바깥 위아래 16 → 8 · 로고 칸 위아래 4/14 → 4/8 · 안내 줄 아래 12 → 8 · 탭 아래 16 → 10
-   · 카드 안 16 → 12 · 카드 아래 12 → 8 · 입력 칸 사이 12 → 8.
+/* ★★ R132 B-3 — 로그인 · 가입 화면(로그인 전)이 낮은 화면에서 넘쳤다: 360×600 18 · 48px · PC 1280×600 32 · 60px · 1366×620 12 · 40px(로고 칸 + 카드 + 바닥 줄 — [로그인] 단추는 화면 안).
+   높이 700 이하에서만 여백을 좁힌다(PC · 휴대폰 같이): 바깥 위아래 16 → 8 · 로고 칸 아래 14 → 8 · 로고 글자 위 12 → 8(휴대폰은 이미 8) · 안내 줄 아래 12 → 8 · 탭 아래 16 → 10
+   · 카드 안 16 → 12 · 카드 아래 12 → 8 · 입력 칸 사이 12 → 8 · 바닥 줄 위 선 안쪽 10 → 6.
    로고 · 글자 · 입력칸 · 단추 크기 그대로. 게이트 = ui-check --r132=screens(로그인 · 가입) */
 @media (max-height: 700px) {
-  :where(.ui-mobile) .wrap.narrow:has(.tabs) { padding-top: 8px; padding-bottom: 8px; }
-  :where(.ui-mobile) .wrap.narrow:has(.tabs) .brand { margin: 4px 0 8px; }
-  :where(.ui-mobile) .wrap.narrow:has(.tabs) .join-hint { margin-bottom: 8px; }
-  :where(.ui-mobile) .wrap.narrow:has(.tabs) .tabs { margin-bottom: 10px; }
-  :where(.ui-mobile) .wrap.narrow:has(.tabs) > .card,
-  :where(.ui-mobile) .wrap.narrow:has(.tabs) .card:has(> .tabs) { padding-top: 12px; padding-bottom: 12px; margin-bottom: 8px; }
-  :where(.ui-mobile) .wrap.narrow:has(.tabs) form label { margin-bottom: 8px; }
+  .wrap.narrow:has(.tabs) { padding-top: 8px; padding-bottom: 8px; }
+  .wrap.narrow:has(.tabs) .brand { margin-bottom: 8px; }
+  .wrap.narrow:has(.tabs) .brand h1 { margin-top: 8px; }
+  .wrap.narrow:has(.tabs) .join-hint { margin-bottom: 8px; }
+  .wrap.narrow:has(.tabs) .tabs { margin-bottom: 10px; }
+  .wrap.narrow:has(.tabs) > .card,
+  .wrap.narrow:has(.tabs) .card:has(> .tabs) { padding-top: 12px; padding-bottom: 12px; margin-bottom: 8px; }
+  .wrap.narrow:has(.tabs) form label { margin-bottom: 8px; }
+  .wrap.narrow:has(.tabs) .foot { padding-top: 6px; }
 }
 /* ★★ R132 B-3 — 휴대폰 판 화면 맞춤 0단계(fit-snug · Lobby.tsx 모바일 fit 이 넘칠 때만 — 글자를 줄이기 전에).
    원인(실측 360×600 팀전 정답 공개 + 해설): 팀 점수 줄 44 + 문제 머리 32 + 문제 43~129 + 공개 칸 266 + 방장 줄 49 + 채팅 최소 96 —
