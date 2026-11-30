@@ -76,7 +76,7 @@ export function usePopup(id: string): [boolean, (next: boolean | ((open: boolean
 /** 메뉴 목록(☰) — 첫 화면 'gb-menu' · 방 안 모바일 'menu' */
 export const MENU_POPUPS: ReadonlySet<string> = new Set(['gb-menu', 'menu']);
 /** 이 자리 규칙을 따르는 창 */
-export const SHEET_POPUPS: ReadonlySet<string> = new Set(['gb-menu', 'menu', 'gb-code', 'profile', 'shop', 'prefs', 'info', 'report', 'logout', 'friends', 'invite', 'leave', 'notices', 'feedback-last']);
+export const SHEET_POPUPS: ReadonlySet<string> = new Set(['gb-menu', 'menu', 'gb-code', 'profile', 'shop', 'prefs', 'info', 'report', 'logout', 'friends', 'invite', 'leave', 'notices', 'feedback-last', 'topics', 'room-more']);
 
 let stack: string[] = [];
 let swapped = false;

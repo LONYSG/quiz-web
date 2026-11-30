@@ -12501,10 +12501,10 @@ button.solo-royal-btn { margin: 0; min-width: 3.4em; }
        설정 카드와 채팅 칸 사이 8 → 6 · 화면 아래 여백 10 → 8(모바일 토스트는 위에 뜬다 — 아래 여백은 토스트 완충이 아니다).
      글자 · 단추 크기 그대로. 게이트 = ui-check --r132=room
    ============================================================================= */
+/* ★ R133 — ③ 의 "줄 사이 8 → 4 · 꺾인 줄 사이 6 → 4" 는 지움: R133 B 가 누르는 것 사이 8px(docs/26 5절)을 지키고, 설정을 "자세히" 창으로 접어 줄 수가 줄었다 */
 @media (max-height: 700px) {
-  :where(.ui-mobile) .room .settings { gap: 4px; }
   :where(.ui-mobile) .room .settings .set-row:has(> .preset-row) { flex-wrap: nowrap; }
-  :where(.ui-mobile) .room .settings .set-row > .preset-row { flex: 1 1 0; row-gap: 4px; }
+  :where(.ui-mobile) .room .settings .set-row > .preset-row { flex: 1 1 0; }
   :where(.ui-mobile) .room .settings .game-line { display: none; }
   :where(.ui-mobile) .room .card.lobby-card { gap: 6px; padding-top: 8px; padding-bottom: 8px; }
   :where(.ui-mobile) .room-lobby .lobby-card .start-area { gap: 4px; }
@@ -12575,3 +12575,68 @@ button.solo-royal-btn { margin: 0; min-width: 3.4em; }
 }
 .room-title > .state-pill,
 .room-title > .kind-ic { flex-shrink: 0; }
+
+/* =============================================================================
+   ★★★ R133 B — 방 설정을 나열하지 않는다(찬종 12-01 "'분야'를 저렇게 나열하는 식으로 하지 마 · 요소가 많을때는 … 팝업을 띄우든" · docs/26 1~3 · 5절)
+   원인: 설정이 생길 때마다 카드에 줄을 하나씩 더했다(R034 분야 알약 여덟 · R050 미니게임 · R079 팀전 · R117 방 종류 …) — 주인공(게임 시작 + 채팅)이 밀려났다.
+   · 분야 = 요약 한 줄("분야  전체 ›") + 창(PC · 휴대폰) · 휴대폰은 문제 수 · 난이도만 펼치고 방식 · 대결 · 분야 · 미니게임 = "자세히  지금 값 ›" 한 줄 + 창
+   · 문제 수 = 한 줄(입력칸 + 50 · 100 · 200 또는 "최대 (N)")
+   · 휴대폰 누르는 것 높이 40 · 사이 8(docs/26 5절) — 개수를 줄여서 자리를 만든다(크기를 줄이지 않는다)
+   ★ 새 색 · 새 꼴 없음: 요약 줄 · 창 안 칸 = 있는 알약(.preset) · 창 = Sheet(R127 틀)
+   ============================================================================= */
+.set-more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+  text-align: left;
+}
+.set-more-val {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+}
+.set-more > .ico { flex-shrink: 0; }
+.more-row .set-more { flex: 1 1 auto; }
+.topic-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.topic-list > .notice-line { grid-column: 1 / -1; margin: 0; }
+.topic-item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  min-height: 40px;
+  text-align: left;
+}
+.topic-item.all { grid-column: 1 / -1; }
+.topic-item .topic-check { visibility: hidden; }
+.topic-item.active .topic-check { visibility: visible; }
+.topic-item:disabled { opacity: 1; cursor: default; }
+.set-sheet { width: min(420px, calc(100vw - 16px)); box-sizing: border-box; padding: 12px 14px 14px; }
+.sheet-settings { gap: 10px; }
+.sheet-settings .preset-row { margin-top: 0; }
+.topic-sheet-row { margin-bottom: -2px; }
+/* 휴대폰 — 누르는 것 40px · 사이 8px · 라벨은 알약과 같은 줄 가운데 */
+:where(.ui-mobile) .settings :is(.preset, .count-input, .set-more) { min-height: 40px; }
+:where(.ui-mobile) .settings .mg-check { display: inline-flex; align-items: center; min-height: 40px; }
+:where(.ui-mobile) .settings .preset-row { gap: 8px; }
+:where(.ui-mobile) .settings .set-row { align-items: center; }
+:where(.ui-mobile) .settings .set-label { padding-top: 0; }
+:where(.ui-mobile) .room .settings { gap: 8px; }
+/* ★★ R133 A-3 — 휴대폰 위 막대 제목 칸을 넓힌다(판 중 "문제 풀이 중" 알약이 길어 30자 제목이 360 폭에서 7자 분만 보였다 — 8자 이상):
+   제목 칸 안 사이 10 → 6 · 막대 사이 10 → 6 · 상태 알약 안 여백 10 → 8(글자 크기 그대로) */
+:where(.ui-mobile) .room-head { gap: 6px; }
+:where(.ui-mobile) .room-title { column-gap: 6px; }
+:where(.ui-mobile) .room-title > .state-pill { padding-inline: 8px; }
+/* ★★ R133 A-2 — PC 막대가 좁은 폭(1600 아래 — 1280 · 1366 · 1536)에서는 [지난 판] 도 아이콘만(30자 제목이 잘렸다 · 글은 title · aria-label) */
+@media (max-width: 1599px) {
+  :where(.ui-pc) .room-tools > .fb-last-btn > .lbl { display: none; }
+}

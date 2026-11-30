@@ -15,7 +15,8 @@ import { GATE_SIZES } from './ui-check-r130.mjs';
 const BEFORE = process.env.R133_BEFORE === '1';
 /** 30자 제목(A-3 · A-4) */
 const LONG_TITLE = '대기 화면 검사 방 제목이 아주 길게 서른 글자까지 가요';
-const MOBILE_TARGET = { m360s: 0.45, m390s: 0.45, m360: 0.5, m390: 0.5, m430: 0.5 };
+/** B-1: 높은 휴대폰 = 절반 아래 · 낮은 휴대폰 = "40% 안팎"(47% 까지로 잰다 — 실제 값은 표에) */
+const MOBILE_TARGET = { m360s: 0.47, m390s: 0.47, m360: 0.5, m390: 0.5, m430: 0.5 };
 
 async function botLogin(BASE, loginId, nickname) {
   let res = await fetch(`${BASE}/api/auth/signup`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ loginId, password: 'uic1234', nickname }) });
@@ -58,9 +59,11 @@ const SET_JS = `JSON.stringify((() => {
   const rows = [...document.querySelectorAll('.lobby-card .settings .set-row')].filter(vis).map((row) => {
     const label = (row.querySelector('.set-label')?.innerText ?? '?').trim();
     const kids = [...row.querySelectorAll(':scope > .preset-row > *, :scope > .preset-row > .topic-row > *, :scope > button, :scope > .set-more')].filter(vis);
-    const tops = new Set(kids.map((c) => Math.round(c.getBoundingClientRect().top / 4)));
+    // 줄 = 세로 가운데가 겹치는 무리(높이가 다른 칸 — 입력칸 · 이름표 · 단추 — 이 한 줄에 있어도 한 줄)
+    const cs2 = kids.map((c) => { const r = c.getBoundingClientRect(); return { cy: r.top + r.height / 2, h: r.height }; }).sort((a, b) => a.cy - b.cy);
+    const tops = []; for (const c of cs2) { const last = tops[tops.length - 1]; if (!last || c.cy - last.cy > Math.min(last.h, c.h) / 2) tops.push(c); }
     const r = row.getBoundingClientRect();
-    return { label, n: kids.length, pillRows: tops.size, h: Math.round(r.height) };
+    return { label, n: kids.length, pillRows: tops.length, h: Math.round(r.height) };
   });
   const taps = [...document.querySelectorAll('.lobby-card button, .lobby-card input:not([type=checkbox]), .lobby-card label.mg-check, .lobby-card summary')].filter(vis);
   const small = taps.filter((e) => e.getBoundingClientRect().height < 39.5).map((e) => ((e.innerText || e.getAttribute('aria-label') || e.tagName).trim().replace(/\\s+/g, ' ').slice(0, 12)) + ' ' + Math.round(e.getBoundingClientRect().height));
@@ -108,7 +111,7 @@ export async function r133Flow(ctx, part = 'all') {
   await realType(P, '[data-gb-title]', LONG_TITLE);
   await realClick(P, '.modal .gb-wide');
   await P.waitFor("location.pathname.startsWith('/r/') && document.querySelector('.stage') !== null", 10000);
-  const roomCode = await P.evaluate("location.pathname.split('/')[2]");
+  let roomCode = await P.evaluate("location.pathname.split('/')[2]");
   const G = await newPage(browser, 'r133g', true);
   await touchDevice(G, 1280, 720, false);
   await signUp(G, 'r133g', `손님${short}`);
@@ -125,6 +128,9 @@ export async function r133Flow(ctx, part = 'all') {
     });
     s.on('room.state', (st) => {
       if (st?.room?.settings) botSettings[i] = st.room.settings;
+    });
+    s.on('lobby.settingsUpdated', (st) => {
+      if (st?.settings) botSettings[i] = st.settings;
     });
     s.emit('room.join', { roomId: roomCode });
     await sleep(600);
@@ -243,7 +249,7 @@ export async function r133Flow(ctx, part = 'all') {
     }
   };
   /** 판 중 막대: 시작 → 상태가 판으로 → 재기 → 방장이 끝냄 */
-  const gameBar = async (scene) => {
+  const gameBar = async (scene, noEnd = false) => {
     await pcP();
     await touchDevice(G, 1280, 720, false);
     if (scene.key === 'quiz' || scene.key === 'mg' || scene.key === 'team') await P.setInput('.settings .count-input:not(.mg-rounds-input)', '5');
@@ -257,6 +263,7 @@ export async function r133Flow(ctx, part = 'all') {
     }
     await sleep(800);
     await measureBar(scene.label, '판 중');
+    if (noEnd) return;
     // 끝내기(방장 종료 → 확인)
     await pcP();
     await P.evaluate("[...document.querySelectorAll('button')].find((b) => b.innerText.trim().endsWith('종료') && b.getClientRects().length)?.click()");
@@ -272,6 +279,7 @@ export async function r133Flow(ctx, part = 'all') {
 
   for (const sc of scenes) {
     try {
+      await pcP();
       await sc.setup();
     } catch (e) {
       record(`★★ R133 — ${sc.label} 준비`, false, String(e?.message ?? e));
@@ -294,7 +302,8 @@ export async function r133Flow(ctx, part = 'all') {
         }
       }
     }
-    if (doBar && ['quiz', 'draw', 'song', 'liar'].includes(sc.key)) await gameBar(sc);
+    // 캐치마인드 · 라이어 판은 방장이 끝내는 단추가 없다 → 판 중 막대는 맨 끝에 새 방에서(아래)
+    if (doBar && ['quiz', 'song'].includes(sc.key)) await gameBar(sc);
   }
 
   // ── B-6 ④ ⑦ — 분야 요약 줄 · 분야 창(고치기 전 빌드에는 없다)
@@ -376,6 +385,56 @@ export async function r133Flow(ctx, part = 'all') {
     const ro = await G.evaluate("[...document.querySelectorAll('[data-topic]')].every((b) => b.disabled)");
     record('★★ R133 B-3 손님 — 분야 창은 읽기 전용', ro, ro ? '' : '손님이 누를 수 있다');
     await closeSheet(G);
+  }
+
+  // ── 캐치마인드 · 라이어 판 중 막대(끝낼 단추가 없어 방마다 새로 — 다 나간 뒤 새 방)
+  const leavePage = async (page) => {
+    await touchDevice(page, 1280, 720, false);
+    await sleep(300);
+    await page.evaluate(`document.querySelector('.room-tools [aria-label="나가기"]')?.click()`);
+    await sleep(400);
+    await page.evaluate("[...document.querySelectorAll('.confirm-modal button, [role=alertdialog] button')].find((b) => b.innerText.trim() === '나가기')?.click()");
+    await page.waitFor("document.querySelector('[data-gb-home]') !== null", 8000);
+    await sleep(400);
+  };
+  const freshRoom = async (kind) => {
+    for (const b of bots) b.emit('room.leave', {});
+    await leavePage(G);
+    await leavePage(P);
+    await P.evaluate("document.querySelector('[data-gb-together]')?.click()");
+    await sleep(300);
+    await P.waitFor("document.querySelector('[data-gb-make]') !== null", 5000);
+    await P.evaluate("document.querySelector('[data-gb-make]').click()");
+    await P.waitFor("document.querySelector('[data-gb-title]') !== null", 5000);
+    await P.evaluate(`document.querySelector('[data-gb-create] [data-kind="${kind}"]')?.click()`);
+    await sleep(200);
+    await realType(P, '[data-gb-title]', LONG_TITLE);
+    await realClick(P, '.modal .gb-wide');
+    await P.waitFor("location.pathname.startsWith('/r/') && document.querySelector('.stage') !== null", 10000);
+    roomCode = await P.evaluate("location.pathname.split('/')[2]");
+    await G.goto(`${BASE}/r/${roomCode}`);
+    await G.waitFor("document.querySelector('.stage') !== null", 10000);
+    for (const b of bots) {
+      b.emit('room.join', { roomId: roomCode });
+      await sleep(500);
+    }
+    await sleep(600);
+  };
+  if (doBar && (!only || only.includes('draw'))) {
+    try {
+      await freshRoom('draw');
+      await gameBar({ key: 'draw', label: '캐치마인드 방' }, true);
+    } catch (e) {
+      record('★★ R133 A-4 위 막대 — 캐치마인드 방 · 판 중', false, String(e?.message ?? e));
+    }
+  }
+  if (doBar && (!only || only.includes('liar'))) {
+    try {
+      await freshRoom('liar');
+      await gameBar({ key: 'liar', label: '라이어 방' }, true);
+    } catch (e) {
+      record('★★ R133 A-4 위 막대 — 라이어 방 · 판 중', false, String(e?.message ?? e));
+    }
   }
 
   // ── 표

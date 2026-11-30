@@ -38,7 +38,8 @@ export function loadMetas(): Promise<SongMeta[]> {
 
 const PRESETS = [5, 10, 15, 20];
 
-export default function SongSettings({ value, editable, onChange }: { value: SongSettingsValue; editable: boolean; onChange: (next: SongSettingsValue) => void }) {
+/** ★★ R133 — part: 'count' = 곡 수 줄 + 모자람 경고(휴대폰 카드) · 'rest' = 분류 · 연대 · 장르(휴대폰 "자세히" 창) · 'all' = 전부(PC) */
+export default function SongSettings({ value, editable, onChange, part = 'all' }: { value: SongSettingsValue; editable: boolean; onChange: (next: SongSettingsValue) => void; part?: 'all' | 'count' | 'rest' }) {
   const [metas, setMetas] = useState<SongMeta[] | null>(got);
   useEffect(() => {
     let alive = true;
@@ -66,9 +67,11 @@ export default function SongSettings({ value, editable, onChange }: { value: Son
     );
   const kr = value.songCategories.includes('kr');
   const short = counts !== null && counts.total < value.songCount;
+  const showCount = part !== 'rest';
+  const showRest = part !== 'count';
   return (
     <>
-      <div className="set-row">
+      {showCount && <div className="set-row">
         <span className="set-label">곡 수</span>
         {editable ? (
           <div className="preset-row">
@@ -92,17 +95,17 @@ export default function SongSettings({ value, editable, onChange }: { value: Son
         ) : (
           <span className="set-value mono">{value.songCount}곡</span>
         )}
-      </div>
-      <div className="set-row">
+      </div>}
+      {showRest && <div className="set-row">
         <span className="set-label">분류</span>
         <div className="preset-row">
           {SONG_CATEGORIES.map((c) =>
             chip(value.songCategories.includes(c.key), c.label, counts?.category[c.key], () => onChange({ ...value, songCategories: toggle<SongCategory>(value.songCategories, SONG_CATEGORIES.map((x) => x.key), c.key, true) }), { 'data-song-cat': c.key }),
           )}
         </div>
-      </div>
+      </div>}
       {/* ★ R123 (TRIM.songFilters) — 연대 · 20세기 명곡 · 한국 장르 칸을 끔(곡 풀 = 고른 분류의 전체) */}
-      {!siteInfo().trim.songFilters && <div className="set-row">
+      {showRest && !siteInfo().trim.songFilters && <div className="set-row">
         <span className="set-label">연대</span>
         <div className="preset-row">
           {SONG_DECADES.map((d) =>
@@ -114,7 +117,7 @@ export default function SongSettings({ value, editable, onChange }: { value: Son
           {chip(value.songLegend, '20세기 명곡', counts?.legend, () => (value.songLegend && value.songDecades.length === 0 ? undefined : onChange({ ...value, songLegend: !value.songLegend })), { 'data-song-legend': '' })}
         </div>
       </div>}
-      {kr && !siteInfo().trim.songFilters && (
+      {showRest && kr && !siteInfo().trim.songFilters && (
         <div className="set-row">
           <span className="set-label">한국 장르</span>
           <div className="preset-row topic-row">
@@ -125,7 +128,7 @@ export default function SongSettings({ value, editable, onChange }: { value: Son
         </div>
       )}
       {/* ★ R123 — 평소 문구("고른 범위의 노래 N곡 · 들은 적 없는 곡부터")는 뺐다 · 모자랄 때만 경고(서버도 시작을 막는다) */}
-      {short && (
+      {showCount && short && (
         <Notice tone="bad" name="song-avail" className="avail-line">
           고른 분류의 노래가 {counts?.total ?? 0}곡뿐이에요
           <br />
