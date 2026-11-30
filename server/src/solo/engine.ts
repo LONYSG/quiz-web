@@ -120,6 +120,12 @@ interface SoloRun {
 const runs = new Map<string, SoloRun>();
 /** 판 시작 · 끝(DB)을 기다리는 동안 — 같은 계정의 새 판을 막는다 */
 const busy = new Set<string>();
+/**
+ * ★★ R130 — 멈춘 판을 DB 에서 찾는 동안(소켓이 붙을 때마다 · restorePausedRun). busy 와 따로 둔다:
+ *   옛날엔 busy 를 같이 써서, 연결 직후 방 만들기 · 링크로 방 들어가기가 그 짧은 사이에 "혼자 하기를 하는 중이에요"로 거절됐다
+ *   (멈춘 판은 방을 막지 않는다 — soloRunning 은 이것을 안 본다 · 새 판 시작만 기다리게 한다)
+ */
+const restoring = new Set<string>();
 const startsPerAccount = new WindowCounter(60 * 60_000, SOLO.RUNS_PER_HOUR);
 
 /** 도는 판이 있나(방에 못 들어감) — ★★★ R128 해설 때 멈춘 판은 세지 않는다(시간 제한 없이 기다리는 판 · 방은 갈 수 있다) */
@@ -207,7 +213,7 @@ export async function startSolo(
   }
   // ★★★ R128 D — 멈춘 판(서버를 다시 켠 뒤 DB 에만 있음)이 있으면 새 판 대신 그 판을 보여 준다(이어 할지 · 그만두고 새로)
   if (await attachSoloOrPaused(socket, accountId)) return null;
-  if (busy.has(accountId)) return { code: 'BUSY', message: '잠시 뒤 다시 해 주세요.' };
+  if (busy.has(accountId) || restoring.has(accountId)) return { code: 'BUSY', message: '잠시 뒤 다시 해 주세요.' };
   if (!startsPerAccount.hit(accountId)) return { code: 'RATE', message: '한 시간에 30판까지예요. 잠시 뒤 다시 해 주세요.' };
   busy.add(accountId);
   // ★★ R124 — 화면은 [시작]을 누른 순간 3 · 2 · 1 을 띄운다 · 준비(아래 DB 일)는 그 사이에 돌고 첫 문제는 카운트다운이 끝난 때 나간다
@@ -674,8 +680,8 @@ export function soloResume(accountId: string, now = Date.now()): boolean {
  *   해설 중이던 문제는 결과 화면(last)만 되살리고, 본 문제 · 정답은 풀에서 다시 찾는다(꺼진 문제는 건너뜀).
  */
 async function restorePausedRun(accountId: string): Promise<SoloRun | null> {
-  if (runs.has(accountId) || busy.has(accountId)) return runs.get(accountId) ?? null;
-  busy.add(accountId);
+  if (runs.has(accountId) || busy.has(accountId) || restoring.has(accountId)) return runs.get(accountId) ?? null;
+  restoring.add(accountId);
   try {
     const p = await readPausedRun(accountId);
     if (!p || runs.has(accountId)) return runs.get(accountId) ?? null;
@@ -763,7 +769,7 @@ async function restorePausedRun(accountId: string): Promise<SoloRun | null> {
     console.error('[solo] ★ 멈춘 판 되살리기 실패:', (err as Error).message);
     return null;
   } finally {
-    busy.delete(accountId);
+    restoring.delete(accountId);
   }
 }
 

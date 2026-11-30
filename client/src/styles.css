@@ -12169,6 +12169,17 @@ button.dir-more { display: block; margin: 8px auto; font-size: 0.82rem; }
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
+  /* ★★ R130 C (찬종 "맨 위 버튼의 위쪽이 활성화 됐을때 약간 짤려") — 원인: 본문이 스크롤 칸(overflow)이라 그 가장자리 밖은 잘린다.
+     본문 안쪽 여백이 0 이라 첫 · 끝 · 왼 · 오른 끝 요소의 hover(위로 1px) · 초점 고리(3px + 띄움 2px) · 입력칸 고리(4px) · 누름이 잘렸다.
+     → 본문에 둘레 6px 여유(padding)를 주고 같은 만큼 바깥으로 넓힌다(margin −6px) — 내용 자리 · 창 크기는 그대로, 잘리는 선만 6px 밖으로.
+     창 틀(.sheet)의 안쪽 여백이 6px 보다 커야 한다 — ui-check --r130=clip 이 모든 창 · 요소 · 상태로 잰다 */
+  padding: 6px;
+  margin: -6px;
+}
+/* 본문이 6px 위로 넓어져 머리줄 아래 끝과 겹친다 — 머리줄 단추([← 뒤로])를 누를 수 있게 위에 둔다 */
+.sheet-frame > .sheet-head {
+  position: relative;
+  z-index: 1;
 }
 .sheet-frame > button.popup-close.sheet-close {
   position: absolute;
