@@ -597,7 +597,8 @@ export default function GameSettings({
       )}
       {moreOpen && (
         <SetSheet id="room-more" title="자세히" onClose={() => setMoreOpen(false)}>
-          {gongbangKind ? (gbQuiz ? modeRow : null) : modeRow}
+          {/* 코드 방(공방 아님)은 방식 줄이 카드에 있다 → 창에는 공방 퀴즈 방만 */}
+          {gbQuiz && modeRow}
           {gameLine}
           {teamRow}
           {song('rest')}
