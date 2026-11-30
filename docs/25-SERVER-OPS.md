@@ -54,8 +54,8 @@
 
 | 유닛 | 하는 일 | 설정 |
 |---|---|---|
-| `postgresql@17-main` | DB | 포트 **5434**(작업 PC 와 같은 번호 — DATABASE_URL 을 그대로) · `listen_addresses = localhost` · 계정 quiz / DB quizweb · 인코딩 UTF8 · 로캘 ko_KR.UTF-8 |
-| `quizdojang.service` | 게임 서버(`node server/dist/index.js` · 작업 폴더 current) | `User=quiz` · `EnvironmentFile=/srv/quizdojang/shared/.env` · `After=postgresql@17-main.service network-online.target` · `Restart=always` · `RestartSec=3` · 굳히기: `NoNewPrivileges` · `ProtectSystem=strict` · `ProtectHome` · `PrivateTmp` · `ReadWritePaths=` 쓰는 폴더만 · `MemoryMax=3G` |
+| `postgresql@18-main` | DB | 포트 **5434**(작업 PC 와 같은 번호 — DATABASE_URL 을 그대로) · `listen_addresses = localhost` · 계정 quiz / DB quizweb · 인코딩 UTF8 · 로캘 ko_KR.UTF-8 |
+| `quizdojang.service` | 게임 서버(`node server/dist/index.js` · 작업 폴더 current) | `User=quiz` · `EnvironmentFile=/srv/quizdojang/shared/.env` · `After=postgresql@18-main.service network-online.target` · `Restart=always` · `RestartSec=3` · 굳히기: `NoNewPrivileges` · `ProtectSystem=strict` · `ProtectHome` · `PrivateTmp` · `ReadWritePaths=` 쓰는 폴더만 · `MemoryMax=3G` |
 | `cloudflared.service` | 터널 | `After=quizdojang.service` · `Restart=always` · 설정 `/etc/cloudflared/config.yml`(터널 이름 quizdojang → http://127.0.0.1:3000) |
 | `quizdojang-health.timer` | 1분마다 `/healthz` · 세 번 연속 실패면 게임 서버 다시 켜고 기록 | 스스로 낫기 — 6절의 상태 화면에 지난 재시작 수 |
 | `quizdojang-backup.timer` | 매일 04:30 DB 백업 | 6절 |
@@ -117,3 +117,12 @@
 | 날짜 | 한 것 | 확인 |
 |---|---|---|
 | 2026-11-30 | 이 문서 · 설치 순서 문서 · 운영 문서 초안 | 서버 설치 전(전부 계획) |
+
+## 11. 버전 원칙 (2026-11-30 찬종과 정함)
+
+- **DB = PostgreSQL 18**(우분투 26.04 기본 저장소 것 — 보안 업데이트가 운영체제와 같이 온다). 작업 PC 의 Docker DB 도 **17 → 18 로 같이 올린다**(docker-compose 의 `postgres:17-alpine` → `postgres:18-alpine`): 실 DB 가 노트북으로 옮겨 가면 작업 PC 에는 다시 만들 수 있는 dev · 검사 DB 만 남으므로 볼륨을 새로 만들고 `db:dev-init` · `db:test-init` 로 채우면 된다. 그래야 노트북(18)의 백업을 작업 PC 에 복원하는 되돌리기 길이 산다(18 로 뜬 백업은 17 에서 안 읽힐 수 있다).
+  · 순서: ① MAIN R130 이 끝난 뒤(지금 작업 PC DB 를 쓰는 중) ② 작업 PC 의 실 DB 를 백업(이것이 노트북으로 갈 것) ③ 작업 PC Docker 를 18 로 · 실 DB 백업을 18 에 복원(옮기는 날까지 작업 PC 가 실 서버다) · dev · 검사 DB 다시 만들기 ④ MAIN 의 vitest · 범위 봇을 18 에서 한 번 — 통과하면 노트북도 18 로 진행. 걸리면 그 차이를 MAIN 이 고친 뒤.
+  · docker-compose · docs/03 · docs/11 의 버전 글자는 MAIN 라운드(운영 스크립트 라운드)에서 같이 고친다.
+- **Node = 22 그대로**(작업 PC 에서 시험한 버전 = 서버 버전). **npm 라이브러리 = 저장소의 잠금 파일 그대로**(`npm ci`). 서버를 세우는 날 버전을 같이 올리지 않는다 — 문제가 나면 이사 때문인지 버전 때문인지 못 가린다.
+- 올릴 때: 서버가 자리 잡은 뒤 **MAIN 라운드 하나로 묶어**(Node 다음 LTS · 라이브러리 · 전체 점검) → 통과하면 작업 PC 와 노트북을 같이 올린다.
+- 운영체제 보안 업데이트는 자동(3절).
