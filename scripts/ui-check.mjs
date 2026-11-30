@@ -749,7 +749,7 @@ async function ensureServer() {
   bootedServer = spawn(process.execPath, [SERVER_ENTRY], {
     cwd: ROOT,
     // ★★ R123 — 검사 서버는 기본으로 콘텐츠 줄이기를 끈다(미니게임만 버튼 · 주제 고르기 같은 옛 화면을 시험하는 묶음) · --r123 만 실제 규칙(TRIM)
-    env: { ...process.env, ...(R123_ONLY || R124_ONLY || R125_ONLY || R125_PART || R127_PART || R128_PART || R129_ONLY || R130_PART ? {} : { TRIM_OFF: '1' }), PORT: String(PORT) },
+    env: { ...process.env, ...(R123_ONLY || R124_ONLY || R125_ONLY || R125_PART || R127_PART || R128_PART || R129_ONLY || R130_PART || R132_PART ? {} : { TRIM_OFF: '1' }), PORT: String(PORT) },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   let out = '';
@@ -1095,6 +1095,8 @@ const R128_PART = args.includes('--r128') ? 'all' : (args.find((a) => a.startsWi
 const R129_ONLY = args.includes('--r129');
 /** ★★ R130 — 스크롤 게이트 · 창 끝 요소 잘림 · 패밀리룩(`--r130[=scroll|clip|family]` · SHOT_DIR=r130 · 서버 GONGBANG=1 SOLO=1 BELT=1 SOLO_TEST_TIME_MS=20000) — scripts/ui-check-r130.mjs */
 const R130_PART = args.includes('--r130') ? 'all' : (args.find((a) => a.startsWith('--r130=')) ?? '').slice(7);
+/** ★★ R132 — 방 대기 화면 스크롤 + 아직 안 잰 화면 전부 재기(`--r132[=scroll|room|screens]` · SHOT_DIR=r132 · 서버 GONGBANG=1 SOLO=1 BELT=1 SOLO_TEST_TIME_MS=20000 · 코드 방은 GONGBANG 없이 --r132=room) — scripts/ui-check-r132.mjs */
+const R132_PART = args.includes('--r132') ? 'scroll' : (args.find((a) => a.startsWith('--r132=')) ?? '').slice(7);
 /** ★ R042 D — 소리 전수 점검 (`--sound`): 클릭(PC)·터치 흉내(모바일)로 한 판 — 소리마다 호출·재생 경로를 본다 */
 const SOUND_ONLY = args.includes('--sound');
 // ★ R041 — 1536×864 = 15인치 FHD 125% (건우 노트북). lap2 = 같은 노트북 브라우저 안쪽 높이(주소창·탭을 뺀 추정치)
@@ -13063,6 +13065,11 @@ try {
   if (R124_ONLY) {
     const { r124Flow } = await import('./ui-check-r124.mjs');
     await r124Flow({ browser, BASE, ROOT, sleep, snap, record, realClick, realType, signUp, setTheme, newPage, touchDevice, withPg, ACCOUNT_PREFIX });
+    throw Object.assign(new Error('shots done'), { shotsDone: true });
+  }
+  if (R132_PART) {
+    const m = await import('./ui-check-r132.mjs');
+    await m.r132Flow({ browser, BASE, ROOT, sleep, snap, record, realClick, realType, signUp, setTheme, newPage, touchDevice, withPg, ACCOUNT_PREFIX, createRoom }, R132_PART);
     throw Object.assign(new Error('shots done'), { shotsDone: true });
   }
   if (R130_PART) {

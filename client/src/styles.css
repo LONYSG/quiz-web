@@ -12489,3 +12489,27 @@ button.solo-royal-btn { margin: 0; min-width: 3.4em; }
 .profile-btns button { margin: 0; }
 /* 초대 창 [코드 복사] · [링크 복사] — 옛: 글 0.85rem · 여백 6/14 로 정본 단추보다 작았다(높이 34) → 정본 단추 꼴 그대로(15px · 8/16) */
 .invite-actions button { padding: 8px 16px; font-size: inherit; }
+
+/* =============================================================================
+   ★★ R132 A-2 — 방 대기 화면(방장 · 퀴즈 꼴)이 낮은 휴대폰에서 스크롤됐다(360×600 에서 101px · 찬종 "스크롤 생기게 하지 말라고")
+   ★ 원인(잰 값 · tmp/r132/scroll-room-before.md): 설정 카드 533px(시작 칸 71 + 설정 430) + 채팅 칸(이미 최소 96) > 화면.
+     설정 430 가운데 "문제 수" · "분야" 줄이 라벨만 한 줄을 따로 먹었고(줄 안 고르기 칸이 자기 폭만큼 커서 통째로 다음 줄로 — R123 은 "라벨 왼쪽"을 뜻했다),
+     게임 설명 한 줄 22 · 줄 사이 8 × 8.
+   ★ 낮은 화면(높이 ≤ 700 · 모바일)에서만 — 높은 화면 모습 그대로(R132 A-3 · 계산된 값 같음 검사):
+     ① 라벨 왼쪽 한 줄(고르기 칸이 남는 폭 안에서 꺾인다) ② 게임 설명 한 줄은 숨김(글은 방식 줄 title · 안내 창 게임 규칙 · 모드 바꾸기 창에 있다)
+     ③ 줄 사이 8 → 4 · 고르기 칸이 꺾인 줄 사이 6 → 4 · 카드 안 여백 10 → 8 · 카드 칸 사이 10 → 6 · 시작 칸 안 6 → 4 · 머리 줄 아래 6 → 4 ·
+       설정 카드와 채팅 칸 사이 8 → 6 · 화면 아래 여백 10 → 8(모바일 토스트는 위에 뜬다 — 아래 여백은 토스트 완충이 아니다).
+     글자 · 단추 크기 그대로. 게이트 = ui-check --r132=room
+   ============================================================================= */
+@media (max-height: 700px) {
+  :where(.ui-mobile) .room .settings { gap: 4px; }
+  :where(.ui-mobile) .room .settings .set-row:has(> .preset-row) { flex-wrap: nowrap; }
+  :where(.ui-mobile) .room .settings .set-row > .preset-row { flex: 1 1 0; row-gap: 4px; }
+  :where(.ui-mobile) .room .settings .game-line { display: none; }
+  :where(.ui-mobile) .room .card.lobby-card { gap: 6px; padding-top: 8px; padding-bottom: 8px; }
+  :where(.ui-mobile) .room-lobby .lobby-card .start-area { gap: 4px; }
+  :where(.ui-mobile) .room-lobby .room-head { margin-bottom: 4px; }
+  :where(.ui-mobile) .room-lobby .center { gap: 6px; }
+  :where(.ui-mobile) .wrap:has(.room-lobby) { padding-bottom: 8px; }
+  :where(.ui-mobile) .room-lobby { min-height: calc(100dvh - 16px); }
+}

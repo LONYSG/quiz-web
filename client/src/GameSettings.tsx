@@ -209,7 +209,8 @@ export default function GameSettings({
       )}
       {modeOpen && gongbangKind && <ModeChange current={gongbangKind} onPick={toKind} onClose={() => setModeOpen(false)} />}
       {/* ★ 방식 — 공방 캐치 · 라이어 방은 방식 칸이 비어 줄째 숨긴다 */}
-      <div className={gongbangKind && !gbQuiz ? 'set-row mode-row gb-hide' : 'set-row mode-row'}>
+      {/* ★ R132 — 낮은 휴대폰은 아래 설명 한 줄을 숨긴다(스크롤 없음) → 같은 글을 이 줄의 title 로도(안내 창 게임 규칙 · 모드 바꾸기 창에도 있다) */}
+      <div className={gongbangKind && !gbQuiz ? 'set-row mode-row gb-hide' : 'set-row mode-row'} title={line}>
         <span className="set-label">방식</span>
         <div className="preset-row">
           {editable && gongbangKind && !gbQuiz ? null : editable ? (
