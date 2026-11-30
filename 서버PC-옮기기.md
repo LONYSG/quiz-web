@@ -3,7 +3,7 @@
 2026-11-30 설계 창이 씀. 찬종 님이 하실 것은 **1~4번**입니다(40분~1시간 · 대부분 기다리는 시간). 그 뒤는 설계 창이 작업 PC 에서 원격으로 합니다.
 
 정한 것 — 가볍고 빠르게:
-- 운영체제 = **우분투 서버 24.04 LTS**(바탕화면 없는 판 · 켜 놓기만 하는 용도라 화면이 필요 없고 메모리를 적게 씁니다).
+- 운영체제 = **우분투 서버 26.04 LTS**(바탕화면 없는 판 · 켜 놓기만 하는 용도라 화면이 필요 없고 메모리를 적게 씁니다).
 - DB 는 Docker 없이 바로 설치 · 게임 서버 · 터널은 전원을 켜면 **저절로 켜지게** 등록합니다.
 - 게임 주소(quizdojang.com)는 그대로입니다.
 
@@ -12,7 +12,7 @@
 ## 한눈에 — 하실 일 체크리스트 (위에서부터 차례로 · 자세한 것은 아래 각 절)
 
 - [ ] **준비**(1절): USB(8GB 이상) · 랜선 · 전원 어댑터 · 노트북 안의 남길 파일 옮기기
-- [ ] **작업 PC 에서 USB 만들기**(2절): `ubuntu-24.04.5-live-server-amd64.iso` 받기 → Etcher 로 USB 에 굽기 → "포맷" 창은 취소
+- [ ] **작업 PC 에서 USB 만들기**(2절): `ubuntu-26.04.1-live-server-amd64.iso` 받기 → Etcher 로 USB 에 굽기 → "포맷" 창은 취소
 - [ ] **노트북을 USB 로 켜기**(3절): F2 → Fast BIOS Mode 끔 · USB 를 맨 위로 → F10 저장 → "Try or Install Ubuntu Server"
 - [ ] **설치 화면 16단계**(4절 표): 꼭 지킬 것 셋 — ⑧ **LVM 체크 끄기** · ⑪ 이름 `dojang` + 비밀번호 적어 두기 · ⑬ **Install OpenSSH server 체크**
 - [ ] **Reboot Now → USB 빼고 Enter**
@@ -34,13 +34,13 @@ Docker 는 쓰지 않습니다(11-30 찬종 확정 — 서버 한 대 · 단순�
 
 ## 2. 설치 USB 만들기 (작업 PC 에서 · 15~20분)
 
-1. **우분투 서버 받기** — 주소창에 `https://releases.ubuntu.com/24.04.5/` 를 치고, 목록에서 **`ubuntu-24.04.5-live-server-amd64.iso`**(3.8GB)를 누릅니다.
+1. **우분투 서버 받기** — 주소창에 `https://releases.ubuntu.com/26.04.1/` 를 치고, 목록에서 **`ubuntu-26.04.1-live-server-amd64.iso`**(3~4GB)를 누릅니다.
    - 이름에 `desktop` 이 든 것이 아니라 **`live-server`** 가 든 것입니다.
-   - 그 주소가 안 열리면 `https://ubuntu.com/download/server` 에서 "Ubuntu Server 24.04 LTS" 의 Download.
+   - 그 주소가 안 열리면 `https://ubuntu.com/download/server` 에서 "Ubuntu Server 26.04 LTS" 의 Download(파일 이름에 live-server-amd64 가 든 것).
 2. **USB 굽는 프로그램 받기** — `https://etcher.balena.io` → **Download Etcher** → Windows 용(설치판이든 Portable 이든) → 실행.
 3. USB 를 작업 PC 에 꽂습니다.
 4. Etcher 화면의 단추 셋을 왼쪽부터:
-   - **Flash from file** → 받은 `ubuntu-24.04.5-live-server-amd64.iso` 고르기
+   - **Flash from file** → 받은 `ubuntu-26.04.1-live-server-amd64.iso` 고르기
    - **Select target** → 꽂은 USB 에 체크(★ 용량을 보고 USB 가 맞는지 확인 — 다른 디스크를 고르면 그 디스크가 지워집니다) → Select
    - **Flash!** → 윈도우가 "변경을 허용하시겠습니까" 물으면 예
 5. "Flash Complete!" 가 뜨면 끝(5~10분). 윈도우가 "디스크를 포맷해야 합니다" 창을 띄우면 **취소**를 누릅니다(포맷하면 안 됩니다). USB 를 뺍니다.
@@ -143,4 +143,4 @@ hostname -I
 | 다시 켠 뒤 `login:` 이 안 뜨고 글자만 가득 | Enter 를 한두 번 누르면 뜹니다 |
 | 13번 SSH 체크를 깜빡함 | 로그인한 뒤 `sudo apt install -y openssh-server` (비밀번호 한 번 더 입력) |
 
-참고한 곳: releases.ubuntu.com/24.04.5 (파일 이름 · 크기) · 삼성 지원 글(F2 · Fast BIOS Mode · Secure Boot) · 위스콘신대 키 표(삼성 300E5 계열 부팅 메뉴 = Esc).
+참고한 곳: releases.ubuntu.com (파일 이름 꼴 — 26.04.1 판의 정확한 이름 · 크기는 받는 화면에서 확인) · 삼성 지원 글(F2 · Fast BIOS Mode · Secure Boot) · 위스콘신대 키 표(삼성 300E5 계열 부팅 메뉴 = Esc).
