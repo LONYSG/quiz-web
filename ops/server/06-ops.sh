@@ -118,6 +118,8 @@ C
   systemctl enable --now wifi-powersave-off.service >/dev/null 2>&1 || true
 fi
 
+# (12-01 더함) 디스크 자가 검사: 짧은 것 매일 03시 · 긴 것 일요일 02시 · 온도 50/55도 알림
+echo 'DEVICESCAN -a -o on -S on -n standby,q -s (S/../.././03|L/../../7/02) -W 4,50,55' > /etc/smartd.conf
 systemctl daemon-reload
 systemctl enable --now quizdojang-backup.timer quizdojang-health.timer >/dev/null 2>&1
 systemctl enable --now smartmontools >/dev/null 2>&1 || systemctl enable --now smartd >/dev/null 2>&1 || true

@@ -95,6 +95,27 @@ SyslogIdentifier=cloudflared
 [Install]
 WantedBy=multi-user.target
 C
+# ── (12-01 더함) 게임 서버 권한 더 조이기 — systemd-analyze security 8.4 → 3.1
+mkdir -p /etc/systemd/system/quizdojang.service.d
+cat > /etc/systemd/system/quizdojang.service.d/10-harden.conf <<'C'
+[Service]
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+AmbientCapabilities=
+SystemCallArchitectures=native
+UMask=0077
+C
 systemctl daemon-reload
 [ -L $BASE/current ] || ln -sfn "$(cat $BASE/.last-built)" $BASE/current
 systemctl enable quizdojang >/dev/null 2>&1
