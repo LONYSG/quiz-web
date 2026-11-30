@@ -36,7 +36,20 @@ NODE_ENV=development
 
 ---
 
-## 2. 친구들과 플레이하기 ★ 매번 하는 절차
+## 0. ★★ 실 서버는 서버 노트북 (2026-11-30 16:19 ~ · R130 · R131)
+
+실 서버(https://quizdojang.com)는 **서버 노트북**(우분투 26.04 · PostgreSQL 18 · systemd `quizdojang` · `cloudflared`)이다. 설정 정본 = `docs/25-SERVER-OPS.md` 12절 · 찬종용 = `서버PC-운영.md`.
+**아래 2절의 원터치(ops.bat 1~3 · play.mjs)는 작업 PC 에서 더 이상 실 서버를 켜지 않는다** — 켜려 하면 "실 서버는 서버 노트북에 있습니다 — 설계 창에 말씀하세요(docs/25)" 를 보이고 끝난다(R131 D-2 · `scripts/live-guard.mjs`). 노트북이 죽어 작업 PC 로 되돌릴 때만(서버PC-운영.md 5절) `node scripts/play.mjs --i-am-fallback`(또는 환경 `QUIZ_FALLBACK=1`). 개발 서버(3001 · 메뉴 15) · 검사용(PORT=3100 …)은 그대로.
+
+**실 반영(예전 "3-1-1" = 메뉴 3 → 1 → [1] 을 대신한다)** — 하는 사람 = 설계 창:
+```
+ssh quizdojang 'sudo quizdojang-deploy <커밋·태그> [--force]'     # 되돌리기: ssh quizdojang 'sudo quizdojang-rollback'
+```
+`quizdojang-deploy`(설치 = `ops/server/07-deploy-install.sh` · 조립 = `04-release.sh`): 열린 방 · 진행 중 혼자 하기가 있으면 멈춤(`--force`) → 릴리스 폴더에 조립(`npm ci` · `npm run build` · **jsxDEV 가 있으면 멈춤** — R098 의 막는 확인) → **마이그레이션 확인**(`node --env-file=.env scripts/migrate.mjs --dry` · 확인이 실패하면 멈춤 — R131: migrate.mjs 는 .env 를 읽지 않는다) → 있으면 먼저 백업 뒤 적용 → **씨앗 싣기 `node scripts/live-seed.mjs`**(주제 세트 · 노래 · OX · 객관식 — 멱등 · 실패해도 올리기는 계속) → `current` 바꿔 끼우고 다시 켬 → `/healthz` 확인(실패면 앞 코드로 · 마이그레이션 뒤면 멈춤) → 밖 주소 확인 → `/srv/quizdojang/deploy.log` 한 줄.
+**MAIN 이 보고에 적을 것**: 커밋 · 마이그레이션 유무(번호) · 새 env(이름 · 기본값 · 넣을 곳 = 노트북 `/srv/quizdojang/shared/.env` 또는 systemd `Environment=`) · 씨앗 변화(적재 파일 · 새 적재 스크립트) · 노트북에 다시 설치할 스크립트(`ops/server/*.sh` 를 고쳤으면).
+**기록 보기**: 설계 창이 노트북에서 `cd /srv/quizdojang/current && node scripts/activity-report.mjs --days 1`(R131 C-3) · 서버 출력 = `journalctl -u quizdojang`(시각은 journald · 1GB · 180일).
+
+## 2. 친구들과 플레이하기 ★ 매번 하는 절차 (★ 2026-11-30 까지의 작업 PC 방식 — 지금은 0절)
 
 ### ★ 원터치 (2026-10-24 — 찬종 "db 키고 빌드하고 외부 공개까지 원터치")
 
@@ -357,8 +370,10 @@ npm run db:restore -- backups/quizweb-20260907-120000.dump
 ## 5-1. 비밀번호 재설정 (운영자 전용)
 
 비밀번호 복구 기능을 만들지 않았다(Q-04). 잊은 사람은 **서버를 켜 주는 사람에게 요청**해야 한다.
+★★ R131 B-2 — `npm run reset-password -- <아이디>` 의 임시 비밀번호는 **0000 이 아니라 초기화마다 무작위 6자**(창에 한 번만 보인다 · 저장소가 공개라 0000 은 누구나 알았다) · "바꿔야 함" 표시 그대로 · 새 비밀번호로 임시 비밀번호(와 0000)는 못 쓴다. 실 서버(노트북)에서는 설계 창이 `cd /srv/quizdojang/current && sudo -u quiz node --env-file=.env scripts/reset-password.mjs <아이디>`.
 
 ```bash
+npm run reset-password -- <아이디>                               임시 비밀번호(무작위 · 한 번 보임) + 로그인 뒤 새 비밀번호를 정하게
 npm run reset-password -- --list                                계정 목록
 npm run reset-password -- --login-id chulsoo --password 1234    직접 지정
 npm run reset-password -- --login-id chulsoo --generate         안전한 값 생성

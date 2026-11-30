@@ -56,6 +56,7 @@ import { SONG_MODE } from '@quiz/shared';
 import { closeSongRun, pickNextSong, recordSongResolved, songAnswerSets, songRevealOf, songResolvedView, type SongRun } from '../song/mode.js';
 import { airedVideoOf, videoRevealView } from '../db/videos.js';
 import { VIDEO_SCORE_MULT } from '@quiz/shared';
+import { logErr } from '../log.js';
 
 /** ★★★ R128 — 이 문제를 맞힌 사람이 받는 판 점수(보통 1 · 유튜브 기출 2 — 찬종 2026-11-29 "같이하기에서 점수도 2배로") */
 export function questionGain(current: Pick<CurrentQuestion, 'video'>): number {
@@ -67,7 +68,7 @@ const SONG_PLAY_MS = Number(process.env.SONG_MODE_PLAY_MS ?? SONG_MODE.PLAY_MS);
 
 /** DB 쓰기 실패를 조용히 삼키지 않는다 */
 function fireAndForget(label: string, p: Promise<unknown>): void {
-  void p.catch((err) => console.error(`[game] ★ ${label} 기록 실패:`, (err as Error).message));
+  void p.catch((err) => logErr(`[game] ★ ${label} 기록 실패:`, err));
 }
 
 /** 현재 참가자의 계정 id. ★ 접속 여부와 무관하다 (슬롯을 가진 사람 전원) */

@@ -23,6 +23,7 @@ import {
 import { loadQuizData, type QuizItem } from '../db/minigameItems.js';
 import { insertResults, insertRound, insertRun, insertRunPlayers, finishRun, recordItemExperiences } from '../db/minigames.js';
 import { query } from '../db/pool.js';
+import { logErr } from '../log.js';
 
 /** 판 안 곡 하나(메모리 — 판정 · 공개에 필요한 것 전부) */
 export interface SongEntry {
@@ -181,7 +182,7 @@ export function songRevealOf(e: SongEntry): SongRevealInfo {
 // 기록 — 전부 fire-and-forget(판은 기다리지 않는다)
 // ─────────────────────────────────────────────────────────────────────────────
 function fire(label: string, p: Promise<unknown>): void {
-  void p.catch((err) => console.error(`[song] ★ ${label} 기록 실패:`, (err as Error).message));
+  void p.catch((err) => logErr(`[song] ★ ${label} 기록 실패:`, err));
 }
 
 /** 판 시작 — minigame_runs('song' · 연습 아님 · 방식 판) + 참가자 */
@@ -191,7 +192,7 @@ export async function openSongRun(gameId: string | null, roomId: string, players
     await insertRunPlayers(runId, players);
     return runId;
   } catch (err) {
-    console.error('[song] ★ 판 기록 실패(판은 그대로 간다):', (err as Error).message);
+    logErr('[song] ★ 판 기록 실패(판은 그대로 간다):', err);
     return null;
   }
 }

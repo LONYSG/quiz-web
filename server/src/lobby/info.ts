@@ -25,6 +25,7 @@ import {
 } from '../db/questions.js';
 import { emitRoom } from '../rooms/emit.js';
 import type { ExperienceRate, Room } from '../rooms/types.js';
+import { logErr } from '../log.js';
 
 /**
  * 게임 선정·경험률의 기준이 되는 참가자 목록.
@@ -82,6 +83,6 @@ export async function refreshLobbyInfo(room: Room): Promise<void> {
       availableQuestionCount: available,
     });
   } catch (err) {
-    console.error(`[lobby] ${room.id} 정보 갱신 실패:`, (err as Error).message);
+    logErr(`[lobby] ${room.id} 정보 갱신 실패:`, err);
   }
 }

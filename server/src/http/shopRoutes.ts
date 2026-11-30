@@ -19,6 +19,7 @@ import { config } from '../config.js';
 import { POINTS_SQL, pointsFromRow, type PointsRow } from '../db/points.js';
 import { checkAchievements } from '../achievements.js';
 import { emojiName, ensureCatalog, forgetOwned, getThemes, specialIdsOfTheme, ownedEmojiIds } from './emojiRoutes.js';
+import { logErr } from '../log.js';
 
 export const shopRouter = safeRouter();
 
@@ -99,7 +100,7 @@ shopRouter.post('/draw', async (req, res) => {
     checkAchievements(null, [session.accountId], 0);
   } catch (err) {
     await client.query('ROLLBACK').catch(() => undefined);
-    console.error('[shop] 뽑기 실패:', (err as Error).message);
+    logErr('[shop] 뽑기 실패:', err);
     res.status(500).json({ ok: false, message: '뽑기에 실패했어요. 다시 해 주세요.' });
   } finally {
     client.release();

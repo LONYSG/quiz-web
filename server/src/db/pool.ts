@@ -21,6 +21,7 @@
 // =============================================================================
 
 import pg from 'pg';
+import { logErr } from '../log.js';
 
 let pool: pg.Pool | null = null;
 
@@ -63,7 +64,7 @@ export function getPool(): pg.Pool {
 
   pool.on('error', (err) => {
     // 유휴 클라이언트에서 발생한 오류. 프로세스를 죽이지 않는다.
-    console.error('[db] 유휴 커넥션 오류:', err.message);
+    logErr('[db] 유휴 커넥션 오류:', err);
   });
 
   return pool;

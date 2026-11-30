@@ -8,6 +8,7 @@
 // =============================================================================
 
 import { getPool, query } from './pool.js';
+import { logErr } from '../log.js';
 
 export interface PointBalance {
   /** 번 것 = 맞힌 문제 + 미니게임 보상 */
@@ -92,7 +93,7 @@ export async function spendPoints(
     return { ok: true, balance: balance - amount, spendId: row.rows[0]!.id };
   } catch (err) {
     await client.query('ROLLBACK').catch(() => undefined);
-    console.error('[points] 쓰기 실패:', (err as Error).message);
+    logErr('[points] 쓰기 실패:', err);
     return { ok: false, reason: 'error', balance: 0 };
   } finally {
     client.release();

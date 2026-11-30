@@ -226,7 +226,7 @@ export default function InfoText({ view: viewP, onView, tab: tabP, onTab }: Prop
             <li>방 난이도는 초급, 중급, 고급이에요.</li>
             <li>문제 옆 점 다섯 개가 문제 난이도예요.</li>
             {/* ★★★ R128 — 유튜브 기출 */}
-            <li>유튜브 기출 표시가 있는 문제는 점수와 포인트가 2배예요.</li>
+            <li>유튜브 기출 문제는 점수와 포인트가 2배예요.</li>
             <li>미니게임은 방 설정에서 포함해요.</li>
             <li className="pc-only">
               <Icon icon={SkipForward} /> 넘기기 단축키는 <kbd>Alt+S</kbd>예요.

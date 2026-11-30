@@ -15,11 +15,34 @@ import { Counter, TokenBucket, WindowCounter, type ClientIp } from './limits.js'
 
 const S = config.security;
 
-/** 허용하는 Origin 인가 */
+/** 루프백 이름인가(Origin · Host 의 호스트 부분) */
+function isLocalName(host: string): boolean {
+  return host === 'localhost' || host === '127.0.0.1' || host === '[::1]' || host === '::1';
+}
+
+/** Host 머리말에서 포트를 뗀 이름 */
+function hostName(hostHeader: string | undefined): string {
+  if (!hostHeader) return '';
+  try {
+    return new URL(`http://${hostHeader}`).hostname.toLowerCase();
+  } catch {
+    return '';
+  }
+}
+
+/**
+ * 허용하는 Origin 인가
+ * ★★ R131 B-5 — PUBLIC_HOSTNAME 이 있으면(실 서버) 그 주소 · www · 베타 주소(FRIEND_HOSTNAME — SITE_ONE 이면 화면은 메인으로 가지만 소켓은 그대로)만.
+ *   · *.trycloudflare.com 은 PUBLIC_HOSTNAME 이 없을 때만(빠른 터널로 띄운 옛 방식).
+ *   · localhost Origin 은 요청도 localhost 로 바로 왔을 때만(개발 3001 · 검사) — 터널로 온 요청(Host = quizdojang.com)에 localhost Origin 은 거부.
+ *   · Origin 없음은 받는다: 봇 · 검사(socket.io-client · Node)와, 브라우저가 websocket 이 막혀 polling 으로 갈 때
+ *     같은 출처 GET 에 Origin 을 붙이지 않는 경우(R131 실측 — 보고 B-5). 쿠키가 없으면 어차피 로그인 안 된 연결(10초 뒤 끊김).
+ */
 export function originAllowed(
   origin: string | undefined,
   publicHostname: string | null = config.publicHostname,
   friendHostname: string | null = config.friendHostname, // ★ R109 — 베타 주소
+  requestHost?: string,
 ): boolean {
   if (!origin) return true;
   let host: string;
@@ -28,8 +51,8 @@ export function originAllowed(
   } catch {
     return false;
   }
-  if (host === 'localhost' || host === '127.0.0.1' || host === '[::1]' || host === '::1') return true;
-  if (/^[a-z0-9-]+\.trycloudflare\.com$/.test(host)) return true;
+  if (isLocalName(host)) return !publicHostname || requestHost === undefined || isLocalName(hostName(requestHost));
+  if (/^[a-z0-9-]+\.trycloudflare\.com$/.test(host)) return !publicHostname;
   if (publicHostname && (host === publicHostname || host === `www.${publicHostname}`)) return true;
   if (friendHostname && host === friendHostname) return true;
   return false;
@@ -41,8 +64,18 @@ export const socketServerOptions = {
   // 핸드셰이크만 하고 이름공간에 안 붙는 연결을 이 시간 뒤 닫는다(기본 45초)
   connectTimeout: 10_000,
   allowRequest: (req: IncomingMessage, cb: (err: string | null | undefined, ok: boolean) => void) => {
-    const ok = originAllowed(req.headers.origin);
-    if (!ok) console.warn(`[sec] 소켓 Origin 거부 ${String(req.headers.origin).slice(0, 80)}`);
+    const origin = req.headers.origin;
+    const ok = originAllowed(origin, config.publicHostname, config.friendHostname, req.headers.host ?? '');
+    if (!ok) {
+      console.warn(`[sec] 소켓 Origin 거부 ${String(origin).slice(0, 80)} host=${String(req.headers.host).slice(0, 60)}`);
+    } else if (!origin) {
+      // ★ R131 B-5 — Origin 없이 붙는 것을 잰다(transport · user-agent 앞부분) — 처음 몇 번만 찍는다
+      secStats.noOrigin += 1;
+      if (secStats.noOrigin <= 5) {
+        const t = /[?&]transport=([a-z]+)/.exec(req.url ?? '')?.[1] ?? '?';
+        console.log(`[sec] 소켓 Origin 없음 transport=${t} ua=${JSON.stringify(String(req.headers['user-agent'] ?? '-').slice(0, 60))}`);
+      }
+    }
     cb(ok ? null : 'origin', ok);
   },
 };
@@ -52,7 +85,7 @@ const perAccount = new Counter();
 const roomCreates = new WindowCounter(S.roomCreateWindowMs, S.roomCreatePerAccount);
 
 /** 잰 값(봇 attack · 보고) */
-export const secStats = { ipRefused: 0, accountRefused: 0, anonClosed: 0, floodClosed: 0, originRefused: 0 };
+export const secStats = { ipRefused: 0, accountRefused: 0, anonClosed: 0, floodClosed: 0, originRefused: 0, noOrigin: 0 };
 
 interface SecData {
   sec?: { ip: ClientIp; accountCounted?: string };

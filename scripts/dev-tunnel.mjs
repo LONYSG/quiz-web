@@ -24,6 +24,7 @@ import { spawn } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { liveStartRefusal, refusalText } from './live-guard.mjs';
 import { REGISTER_WAIT_MS, PROBE_MS, checkFriendHost, checkTunnelConfig, cloudflareResolve4, probeOnce, shouldOpen, tunnelPlan, waitOpen } from './tunnel-probe.mjs';
 
 // ★ R107 — .env 의 TUNNEL_NAME · PUBLIC_HOSTNAME 을 읽는다(이미 환경에 있으면 그 값이 먼저)
@@ -50,6 +51,15 @@ if (plan.mode === 'named') {
 } else if (plan.why) console.log(`[tunnel] ★ ${plan.why}`);
 const NAMED = plan.mode === 'named';
 console.log(NAMED ? `[tunnel] 고정 주소: ${plan.url} (터널 이름 ${plan.name})` : '[tunnel] 임시 주소(trycloudflare — 켤 때마다 바뀝니다)');
+
+// ★★ R131 D-2 — 실 서버(3000 · 고정 주소)의 터널은 서버 노트북이 연다 → 작업 PC 에서는 켜지 않는다(되돌릴 때만 QUIZ_FALLBACK=1)
+{
+  const refusal = liveStartRefusal({ port: PORT, named: NAMED });
+  if (refusal) {
+    console.log(refusalText(refusal));
+    process.exit(0);
+  }
+}
 
 // cloudflared 는 진행 로그를 stderr로 낸다.
 const child = spawn('cloudflared', plan.args, {

@@ -11,6 +11,7 @@
 // =============================================================================
 
 import { safeRouter } from './safe.js';
+import { sweepTimes } from '../security/limits.js';
 import { config } from '../config.js';
 import { readSessionToken, resolveSession } from '../auth/session.js';
 import { query } from '../db/pool.js';
@@ -56,6 +57,7 @@ peopleRouter.post('/report', async (req, res) => {
   }
   // 10분에 5번(한 사람이 줄줄이 신고하는 것만 막는다)
   const now = Date.now();
+  sweepTimes(recent, 10 * 60_000, now); // ★ R131 B-6 — 오래된 열쇠 지우기
   const list = (recent.get(session.accountId) ?? []).filter((t) => now - t < 10 * 60_000);
   if (list.length >= 5) return void res.status(429).json({ ok: false, message: '신고를 너무 많이 했어요. 잠시 뒤 다시 해 주세요.' });
   const room = getRoomOfAccount(session.accountId);

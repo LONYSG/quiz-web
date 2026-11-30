@@ -38,6 +38,7 @@ import { ambiguousHint, drawTopics, type TopicSet, type TopicStore } from '../db
 import { insertDrawRound, recordDrawExperience } from '../db/draw.js';
 import { weightedPick } from '../liar/engine.js';
 import { broadcastSystem } from '../rooms/systemChat.js';
+import { logErr } from '../log.js';
 
 /**
  * ★★ R089 (D-346) — 그림 = op 목록(순서 그대로 · 모든 화면이 공용 1000×1000 격자에 같은 순서로 그린다)
@@ -575,8 +576,8 @@ function endRound(room: Room, r: DrawRound, now: number): void {
     outcome,
     scores,
     hints: r.hints as Record<string, string>,
-  }).catch((err) => console.error('[draw] ★ 라운드 기록 실패:', (err as Error).message));
-  void recordDrawExperience(r.participants, r.itemId).catch((err) => console.error('[draw] ★ 경험 기록 실패:', (err as Error).message));
+  }).catch((err) => logErr('[draw] ★ 라운드 기록 실패:', err));
+  void recordDrawExperience(r.participants, r.itemId).catch((err) => logErr('[draw] ★ 경험 기록 실패:', err));
   console.log(`[draw] ${room.id} 라운드 ${r.no} 끝 — ${r.gaveUp ? '출제자 포기' : `맞힘 ${r.solved.length}`}`);
   broadcast(room);
 }

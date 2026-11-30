@@ -45,13 +45,19 @@ function flag(name) {
 }
 
 const LIST = args.includes('--list');
-// ★★ R043 (건우 확정) — `npm run reset-password -- <아이디>` 만 쓰면: 비밀번호 0000 + "바꿔야 함" 표시.
-//   그 계정은 로그인 뒤 새 비밀번호 화면만 뜨고(0000 은 못 쓴다), 저장하면 표시가 지워진다.
-//   ★ 판단 기준은 비밀번호가 0000 인가가 아니라 **이 표시** — 스스로 0000 으로 정한 계정은 아무 일도 없다.
+// ★★ R043 (건우 확정) — `npm run reset-password -- <아이디>` 만 쓰면: 임시 비밀번호 + "바꿔야 함" 표시.
+//   그 계정은 로그인 뒤 새 비밀번호 화면만 뜨고(임시 비밀번호는 다시 못 쓴다), 저장하면 표시가 지워진다.
+//   ★ 판단 기준은 비밀번호가 아니라 **이 표시**.
+// ★★ R131 B-2 — 임시 비밀번호는 고정값 0000 이 아니라 **초기화할 때마다 무작위**(저장소가 공개라 0000 은 누구나 안다).
+//   창에 한 번만 보여 준다 → 찬종이 본인에게 전한다. 헷갈리는 글자(0 o 1 l i)는 뺀 소문자 · 숫자 6자.
 const positional = args.find((a, i) => !a.startsWith('--') && !(i > 0 && args[i - 1].startsWith('--') && ['--login-id', '--password'].includes(args[i - 1])));
 const loginId = flag('--login-id') ?? positional ?? null;
 const ADMIN_RESET = !args.includes('--password') && !args.includes('--generate');
-const RESET_PASSWORD = '0000';
+const TEMP_ALPHABET = 'abcdefghjkmnpqrstuvwxyz23456789';
+/** 읽어 주기 쉬운 임시 비밀번호(6자 · 약 29비트 — 로그인 한도 + 첫 로그인에 바꾸게 하므로 충분) */
+function tempPassword() {
+  return [...randomBytes(6)].map((b) => TEMP_ALPHABET[b % TEMP_ALPHABET.length]).join('');
+}
 const password = flag('--password');
 const generate = args.includes('--generate');
 
@@ -61,7 +67,7 @@ const MAX_BYTES = 72;
 function usage() {
   console.log(`
 사용법
-  npm run reset-password -- <아이디>          ★ 비밀번호 0000 + 로그인 뒤 새 비밀번호를 반드시 정하게 한다 (R043)
+  npm run reset-password -- <아이디>          ★ 무작위 임시 비밀번호(창에 한 번) + 로그인 뒤 새 비밀번호를 반드시 정하게 한다 (R043 · R131)
   node scripts/reset-password.mjs --list
   node scripts/reset-password.mjs --login-id <아이디> --password <새 비밀번호>
   node scripts/reset-password.mjs --login-id <아이디> --generate
@@ -99,7 +105,7 @@ try {
 
   let newPassword;
   if (ADMIN_RESET) {
-    newPassword = RESET_PASSWORD;
+    newPassword = tempPassword();
   } else if (generate) {
     // 읽어 주기 쉬운 형태. 8자 base64url 은 48비트로 이 용도에 충분하다.
     newPassword = randomBytes(6).toString('base64url');
@@ -135,7 +141,7 @@ try {
   const passwordHash = await hash(newPassword, { algorithm: Algorithm.Argon2id });
 
   await client.query('BEGIN');
-  // ★ R043 — 관리자 초기화(0000)면 "바꿔야 함" 표시를 붙이고, 비밀번호를 직접 정해 준 경우(--password · --generate)는 붙이지 않는다
+  // ★ R043 — 관리자 초기화(임시 비밀번호)면 "바꿔야 함" 표시를 붙이고, 비밀번호를 직접 정해 준 경우(--password · --generate)는 붙이지 않는다
   await client.query(
     `UPDATE accounts SET password_hash = $2, must_change_password = $3, updated_at = now() WHERE id = $1`,
     [accountId, passwordHash, ADMIN_RESET],
@@ -147,8 +153,9 @@ try {
   console.log(`\n계정 ${normalized} (${nickname}) 의 비밀번호를 재설정했습니다.`);
   console.log(`기존 세션 ${sessions.rowCount}개를 무효화했습니다.`);
   if (ADMIN_RESET) {
-    console.log('\n  임시 비밀번호:  0000');
-    console.log('★ 친구에게 "0000 으로 로그인한 뒤 새 비밀번호를 정하라" 고 알려 주세요. 로그인하면 새 비밀번호 화면만 뜹니다.');
+    console.log('\n  임시 비밀번호:  ' + newPassword);
+    console.log('★ 이 값은 다시 볼 수 없습니다. 친구에게 "이 임시 비밀번호로 로그인한 뒤 새 비밀번호를 정하라" 고 알려 주세요.');
+    console.log('  로그인하면 새 비밀번호 화면만 뜹니다(임시 비밀번호는 다시 못 씁니다).');
   }
   if (generate) {
     console.log('\n  새 비밀번호:  ' + newPassword);

@@ -11,7 +11,9 @@ import { createServer } from 'node:http';
 import path from 'node:path';
 import express from 'express';
 import { Server as SocketIOServer } from 'socket.io';
-import { CLIENT_DIST, TWEMOJI_DIR, config } from './config.js';
+import { CLIENT_DIST, ROOT, TWEMOJI_DIR, config } from './config.js';
+import { readFileSync } from 'node:fs';
+import { startAuthEventPrune } from './db/authEvents.js';
 import { runBootCleanup } from './db/bootCleanup.js';
 import { closePool, getDbActiveMs } from './db/pool.js';
 import { devServerRefusal, isDevServer, isTestServer, testServerRefusal } from './db/testGuard.js';
@@ -42,9 +44,28 @@ import { closedPageHtml } from './closedPage.js';
 const CLOSED_OPEN_FILES = new Set(['/favicon.svg', '/favicon-32.png', '/apple-touch-icon.png']);
 import { activeCount, getRoom, roomCount } from './rooms/registry.js';
 import { safe } from './http/safe.js';
-import { errMessage, logError, logLine } from './log.js';
+import { errMessage, logErr, logError, logLine } from './log.js';
 
 const BOOTED_AT = Date.now();
+
+/** ★ R131 C-2 — 릴리스 폴더의 .release(서버 노트북 04-release.sh 가 쓴 커밋) · 없으면 '-' */
+function releaseId(): string {
+  try {
+    return readFileSync(path.join(ROOT, '.release'), 'utf8').trim().slice(0, 40) || '-';
+  } catch {
+    return '-';
+  }
+}
+
+/** ★ R131 C-2 — DB 주소의 호스트:포트/이름(비밀번호 · 사용자 빼고) */
+function dbWhere(): string {
+  try {
+    const u = new URL(config.databaseUrl);
+    return `${u.hostname}:${u.port || '5432'}${u.pathname}`;
+  } catch {
+    return '?';
+  }
+}
 
 // ★★ R131 A-3 — 마지막 그물.
 //   · unhandledRejection: 스택과 함께 로그 · **계속 돈다**(Node 22 기본값은 프로세스를 끝낸다 — 방 · 판 · 혼자 하기가 메모리에서 사라졌다)
@@ -81,10 +102,15 @@ async function main(): Promise<void> {
       console.log('[boot] 정리할 잔여 방/게임 없음');
     }
   } catch (err) {
-    console.error('[boot] ★ 정리 절차 실패:', (err as Error).message);
+    logErr('[boot] ★ 정리 절차 실패:', err);
     console.error('[boot]   DB가 떠 있는지 확인하세요:  npm run db:up');
     process.exit(1);
   }
+
+  // ★★ R131 C-2 — 켤 때 한 줄: 코드(.release · 서버 노트북의 릴리스 폴더) · NODE_ENV · DB 호스트:포트/이름(비밀번호 빼고) · pid
+  logLine('boot', '켬', { release: releaseId(), node_env: config.nodeEnv, db: dbWhere(), pid: process.pid, node: process.version });
+  // ★★ R131 C-1 — 로그인 기록 180일 지난 줄 지우기(켤 때 한 번 + 하루 한 번)
+  startAuthEventPrune();
 
   const app = express();
   // ★★ R107 (D-366) — 보안 헤더(모든 응답) · Express 이름 숨김

@@ -186,6 +186,15 @@ export async function destroySession(token: string | null): Promise<void> {
 }
 
 /**
+ * ★★ R131 B-3 — 비밀번호를 바꾸면 다른 기기의 로그인은 끊는다(지금 쓰는 세션만 남김). 지운 수.
+ *   붙어 있는 소켓은 부르는 쪽이 끊는다(disconnectOtherSessionSockets).
+ */
+export async function destroyOtherSessions(accountId: string, keepSessionId: string): Promise<number> {
+  const r = await query(`DELETE FROM sessions WHERE account_id = $1 AND id <> $2`, [accountId, keepSessionId]);
+  return r.rowCount ?? 0;
+}
+
+/**
  * 로그인 시 그 계정의 만료 세션을 함께 지운다 (기회주의적 정리).
  * ★ 정리 전용 크론을 두지 않는 이유는 docs/02-ARCHITECTURE.md 3장에 있다.
  */

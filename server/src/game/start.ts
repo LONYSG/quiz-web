@@ -55,6 +55,7 @@ import { startSeriesMinigame } from '../minigame/engine.js';
 import { loadSongPool, openSongRun, type SongEntry } from '../song/mode.js';
 import { songNotEnoughMessage } from '@quiz/shared';
 import type { Room } from '../rooms/types.js';
+import { logErr } from '../log.js';
 
 export type StartFailure =
   | { reason: 'busy' }
@@ -326,12 +327,12 @@ async function beginGame(room: Room, availableAtStart: number): Promise<boolean>
     await insertGamePlayers(gameId, roster);
     // ★ R050 — 참가자의 기기 종류 (🖥/📱 — 기록만)
     void setGamePlayerDevices(gameId, roster.map((r) => ({ accountId: r.accountId, device: deviceOf(r.accountId) }))).catch((err) =>
-      console.error('[game] 기기 종류 기록 실패:', (err as Error).message),
+      logErr('[game] 기기 종류 기록 실패:', err),
     );
   } catch (err) {
     // ★★ Phase 2 에서는 기록만 남기고 게임을 시작했다 (옛 임시 코드 표식 03).
     //   ★ Phase 3 에서는 시작하지 않는다. 근거는 이 파일 헤더에 있다.
-    console.error(`[game] ★★ ${room.id} 게임 레코드 생성 실패 — 게임을 시작하지 않는다:`, (err as Error).message);
+    logErr(`[game] ★★ ${room.id} 게임 레코드 생성 실패 — 게임을 시작하지 않는다:`, err);
     return false;
   }
 
@@ -372,7 +373,7 @@ async function beginGame(room: Room, availableAtStart: number): Promise<boolean>
       songMode ? loadSongPool(settings) : Promise.resolve([] as SongEntry[]),
     ]);
   } catch (err) {
-    console.error(`[game] ★★ ${room.id} 출제 풀 로드 실패 — 게임을 시작하지 않는다:`, (err as Error).message);
+    logErr(`[game] ★★ ${room.id} 출제 풀 로드 실패 — 게임을 시작하지 않는다:`, err);
     return false;
   }
 

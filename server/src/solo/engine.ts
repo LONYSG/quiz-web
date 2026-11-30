@@ -56,6 +56,7 @@ import { setBelt } from './belts.js';
 import { setSpendAmount, setSpendRef, spendPoints } from '../db/points.js';
 import { setSoloRunItems, savePausedRun, clearPausedRun, readPausedRun } from './db.js';
 import { airedVideoOf, videoRevealView, type VideoRef } from '../db/videos.js';
+import { logErr } from '../log.js';
 
 interface SoloQ {
   n: number;
@@ -161,7 +162,7 @@ function emit(run: SoloRun, event: string, payload: unknown): void {
 }
 
 function fire(label: string, p: Promise<unknown>): void {
-  void p.catch((err) => console.error(`[solo] ★ ${label} 실패:`, (err as Error).message));
+  void p.catch((err) => logErr(`[solo] ★ ${label} 실패:`, err));
 }
 
 function questionView(run: SoloRun, c: SoloQ): SoloQuestionView {
@@ -289,7 +290,7 @@ export async function startSolo(
     }, Math.max(0, firstAt - Date.now()));
     return null;
   } catch (err) {
-    console.error('[solo] ★ 판 시작 실패:', (err as Error).message);
+    logErr('[solo] ★ 판 시작 실패:', err);
     return { code: 'DB', message: '지금은 시작할 수 없어요. 잠시 뒤 다시 해 주세요.' };
   } finally {
     busy.delete(accountId);
@@ -766,7 +767,7 @@ async function restorePausedRun(accountId: string): Promise<SoloRun | null> {
     console.log(`[solo] 멈춘 판 되살림 run=${run.runId} n=${run.n} 맞힘 ${run.correct} 목숨 ${run.lives}`);
     return run;
   } catch (err) {
-    console.error('[solo] ★ 멈춘 판 되살리기 실패:', (err as Error).message);
+    logErr('[solo] ★ 멈춘 판 되살리기 실패:', err);
     return null;
   } finally {
     restoring.delete(accountId);
@@ -820,7 +821,7 @@ async function endSolo(run: SoloRun, reason: SoloEndReason): Promise<void> {
     try {
       await setSpendAmount(run.items.spendId, usedCost);
     } catch (err) {
-      console.error('[solo] ★ 아이템 돌려주기 실패:', (err as Error).message);
+      logErr('[solo] ★ 아이템 돌려주기 실패:', err);
     }
   }
   const royal = run.items.royal ?? null;
@@ -852,7 +853,7 @@ async function endSolo(run: SoloRun, reason: SoloEndReason): Promise<void> {
       ...(itemsRec ? { items: { bought: run.items.bought, used: run.items.used, spent: run.items.spent, refunded } } : {}),
     };
   } catch (err) {
-    console.error('[solo] ★ 판 끝 기록 실패:', (err as Error).message);
+    logErr('[solo] ★ 판 끝 기록 실패:', err);
     view = { correct: run.correct, asked, reason, best: run.correct, newBest: false, ...(royal ? { royal: { skipped: royal.from, price: royal.price } } : {}), wrongs: run.wrongs.slice(-SOLO.LIVES) };
   } finally {
     busy.delete(run.accountId);

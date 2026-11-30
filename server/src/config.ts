@@ -148,6 +148,15 @@ export const config = {
     loginFailPerId: positiveInt('SEC_LOGIN_FAIL_PER_ID', 5),
     loginFailWindowMs: positiveInt('SEC_LOGIN_FAIL_WINDOW_MS', 10 * 60_000),
     loginLockMs: positiveInt('SEC_LOGIN_LOCK_MS', 15 * 60_000),
+    /** ★ R131 B-1 — 로그인 실패 — 아이디 하나에 (IP 를 가리지 않고) n회 / 같은 창 → 그 아이디 전체 잠금(여러 IP 가 몰릴 때만) */
+    loginFailPerIdAll: positiveInt('SEC_LOGIN_FAIL_PER_ID_ALL', 50),
+    /** ★ R131 B-4 — 친구 신청 계정당 분당 · 시간당 */
+    friendReqPerMinute: positiveInt('SEC_FRIEND_REQ_PER_MINUTE', 10),
+    friendReqPerHour: positiveInt('SEC_FRIEND_REQ_PER_HOUR', 60),
+    /** ★ R131 B-6 — 사진 올리기 계정당 분당 */
+    avatarPerMinute: positiveInt('SEC_AVATAR_PER_MINUTE', 5),
+    /** ★ R131 C-4 — 화면 오류 자동 보고 IP 당 분당 */
+    clientErrorPerIpMinute: positiveInt('SEC_CLIENT_ERROR_PER_IP_MINUTE', 10),
     /** 로그인 실패 — IP 마다 n회 / 같은 창 */
     loginFailPerIp: positiveInt('SEC_LOGIN_FAIL_PER_IP', 30),
     /** 가입 — IP 마다 시간 · 하루 */

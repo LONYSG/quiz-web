@@ -21,6 +21,7 @@ import type { RoomState } from '@quiz/shared';
 import { nextSeq } from '../seq.js';
 import { getRoom } from '../rooms/registry.js';
 import type { Player, Room } from '../rooms/types.js';
+import { logError } from '../log.js';
 
 export interface SocketSession {
   accountId: string;
@@ -259,7 +260,7 @@ async function runHandler(
   try {
     await run();
   } catch (err) {
-    console.error(`[socket] seq=${seq} ${event} 처리 실패:`, (err as Error).message);
+    logError('socket', `${event} 처리 실패`, err, { seq });
     // ★ 사람에게도 알린다 (R008 / D-027).
     //   예전에는 로그만 남기고 끝냈다. 그러면 사용자 화면에서는 버튼을 눌렀는데
     //   아무 일도 일어나지 않는 것과 구분되지 않는다.

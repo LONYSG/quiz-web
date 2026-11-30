@@ -37,6 +37,9 @@ export function compareFamily(sig, where) {
     if (role === 'tab' && /\bdir-kind\b/.test(s.cls)) continue;
     // 그림 · 아바타 · 띠 단추처럼 글 단추가 아닌 것(정본에도 같은 꼴로 있다)은 뺀다
     if (role === 'button' && /(profile-photo|lob2-me|solo-belt-btn|emoji-btn|qno|fb-chip|ach-|stat-|shop-item|gacha|avatar|swatch|belt-row|mg-|dir-|qj-|gb-make|ys-|yt-)/.test(s.cls)) continue;
+    // ★ R131 E-3 — 창 아홉에서 나온 글 단추가 아닌 것: 두 줄 고르기 칸(모드 바꾸기 gb-mode-item) · 펼치는 문제 줄(fb-q) ·
+    //   문제 📝 칩(qreport-btn — 정본 퀴즈 판 문제 머리 줄에 같은 꼴) · 사진 + 이름 줄(people-row — 친구 창 줄과 같은 꼴) · 번호판 키(numpad-key — 44 높이 누름 칸)
+    if (role === 'button' && /(gb-mode-item|fb-q|qreport-btn|people-row|numpad-key)/.test(s.cls)) continue;
     if (role === 'button' && s.iconOnly) role = 'icon-btn'; // 글 없는 아이콘 단추(정원 − · +)
     if (role === 'frame' && (!/(sheet-frame|modal|ach-all-modal|notices-pop)/.test(s.cls) || /mg-cat/.test(s.cls))) continue;
     const f = FAMILY[role];

@@ -100,6 +100,20 @@ let socketOfAccount: (accountId: string) => string | undefined = () => undefined
 export function bindAccountSockets(lookup: (accountId: string) => string | undefined): void {
   socketOfAccount = lookup;
 }
+/**
+ * ★★ R131 B-3 — 비밀번호를 바꾼 뒤: 그 계정의 소켓이 다른 세션(다른 기기)으로 붙어 있으면 끊는다.
+ *   소켓은 계정당 하나(Q-06)라 하나만 본다. 끊긴 기기는 다시 붙을 때 세션이 없어 로그인 화면으로 간다.
+ */
+export function disconnectOtherSessionSocket(accountId: string, keepSessionId: string): boolean {
+  const sid = socketOfAccount(accountId);
+  if (!sid || !io) return false;
+  const s = io.sockets.sockets.get(sid);
+  const data = s?.data as { session?: { sessionId?: string } } | undefined;
+  if (!s || !data?.session || data.session.sessionId === keepSessionId) return false;
+  s.disconnect(true);
+  return true;
+}
+
 export function patchAccountSession(accountId: string, patch: { nickname?: string; avatarV?: number | null }): void {
   const sid = socketOfAccount(accountId);
   if (!sid || !io) return;

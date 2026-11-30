@@ -17,6 +17,7 @@ import { endGame } from '../db/games.js';
 import { closeRoom } from '../db/rooms.js';
 import { getRoom, unregisterRoom } from './registry.js';
 import { abandonMinigame } from '../minigame/engine.js';
+import { logErr } from '../log.js';
 
 /**
  * 방에 진행 중인 게임이 있으면 종료로 기록한다.
@@ -32,7 +33,7 @@ export function closeOpenGame(roomId: string, reason: GameEndReason): void {
   const gameId = game.gameId;
   const played = game.questionIndex;
   void endGame(gameId, reason, played).catch((err) =>
-    console.error(`[room] ${roomId} 게임 ${gameId} 종료 기록 실패:`, (err as Error).message),
+    logErr(`[room] ${roomId} 게임 ${gameId} 종료 기록 실패:`, err),
   );
   console.log(`[room] ${roomId} 게임 ${gameId} 종료 기록 (${reason}, 진행 ${played}문제)`);
 }
@@ -55,7 +56,7 @@ export function destroyRoom(roomId: string, reason: GameEndReason, why: string):
   closeOpenGame(roomId, reason);
   unregisterRoom(roomId);
   void closeRoom(roomId).catch((err) =>
-    console.error(`[room] ${roomId} closed_at 기록 실패:`, (err as Error).message),
+    logErr(`[room] ${roomId} closed_at 기록 실패:`, err),
   );
   console.log(`[room] ★ 삭제 ${roomId} (${why})`);
 }

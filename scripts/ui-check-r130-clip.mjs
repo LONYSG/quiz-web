@@ -113,6 +113,18 @@ export async function clipPart(ctx) {
   const { browser, BASE, ROOT, sleep, record, realClick, signUp, newPage, touchDevice, setTheme, ACCOUNT_PREFIX } = ctx;
   const tag = process.env.R130_TAG ?? 'now';
   const rows = [];
+  // ★★ R131 E-3 — R130 에서 못 잰 창 아홉(R131_ONLY=1 이면 이것만)
+  const extra = async () => {
+    const x = await import('./ui-check-r131-windows.mjs');
+    await x.extraClip(ctx, { clipWindow, rows, STATES });
+  };
+  if (process.env.R131_ONLY) {
+    await extra();
+    const dir0 = path.join(ROOT, 'tmp', 'r130');
+    mkdirSync(dir0, { recursive: true });
+    writeFileSync(path.join(dir0, `clip-r131-${tag}.md`), ['| 창 | 요소 | 상태 | 잘린 곳 |', '|---|---|---|---|', ...rows.map((r) => `| ${r.window} | ${r.el} | ${r.state} | ${r.clipped} |`)].join('\n') + '\n');
+    return;
+  }
   const J = async (page, js) => JSON.parse(await page.evaluate(`JSON.stringify(${js})`));
   const has = async (page, sel) => page.evaluate(`document.querySelector(${JSON.stringify(sel)}) !== null`);
   const press = async (page, key) => {
@@ -272,6 +284,7 @@ export async function clipPart(ctx) {
     await closeAll(P);
   }
   s.close();
+  await extra();
   const dir = path.join(ROOT, 'tmp', 'r130');
   mkdirSync(dir, { recursive: true });
   const lines = ['| 창 | 요소 | 상태 | 잘린 곳 |', '|---|---|---|---|', ...rows.map((r) => `| ${r.window} | ${r.el} | ${r.state} | ${r.clipped} |`)];

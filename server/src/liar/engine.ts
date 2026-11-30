@@ -26,6 +26,7 @@ import type { Player, Room } from '../rooms/types.js';
 import { broadcastPlayers, finishGame } from '../game/question.js';
 import { liarTopics, type TopicSet, type TopicStore } from '../db/topics.js';
 import { insertLiarRound, recordLiarExperience } from '../db/liar.js';
+import { logErr } from '../log.js';
 
 export interface LiarVoteLog {
   stage: 'vote' | 'revote' | 'final';
@@ -673,8 +674,8 @@ function endRound(room: Room, r: LiarRound, now: number): void {
     mode: r.mode,
     foolWord: r.foolWord,
     appeal: r.appeal,
-  }).catch((err) => console.error('[liar] ★ 라운드 기록 실패:', (err as Error).message));
-  void recordLiarExperience(r.participants, r.itemId).catch((err) => console.error('[liar] ★ 경험 기록 실패:', (err as Error).message));
+  }).catch((err) => logErr('[liar] ★ 라운드 기록 실패:', err));
+  void recordLiarExperience(r.participants, r.itemId).catch((err) => logErr('[liar] ★ 경험 기록 실패:', err));
   console.log(`[liar] ${room.id} 라운드 ${r.no} 끝 — ${outcome}${r.guessOk ? ' · 키워드 맞힘' : ''}${r.appeal ? ` · 이의제기 ${r.appeal.passed ? '인정' : '기각'}(${r.appeal.yes} : ${r.appeal.no})` : ''}`);
   broadcast(room);
 }

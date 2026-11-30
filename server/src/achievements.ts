@@ -13,6 +13,7 @@ import { query } from './db/pool.js';
 import { emitToPlayer } from './rooms/emit.js';
 import { broadcastSystem } from './rooms/systemChat.js';
 import type { Room } from './rooms/types.js';
+import { logErr } from './log.js';
 
 /** DB 기록이 들어갈 때까지 기다리는 시간 */
 const SETTLE_MS = 1500;
@@ -32,7 +33,7 @@ export function checkAchievements(room: Room | null, accountIds: readonly string
           broadcastSystem(room, `🏅 ${p.nickname} — ${def.name}`);
         }
       })
-      .catch((err) => console.error('[achievement] ★ 판정 실패:', (err as Error).message));
+      .catch((err) => logErr('[achievement] ★ 판정 실패:', err));
   }, delayMs);
 }
 

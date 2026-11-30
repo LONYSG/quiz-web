@@ -40,6 +40,7 @@ import { transferHost } from './rooms/host.js';
 import { destroyRoom } from './rooms/lifecycle.js';
 import { toPlayerView } from './rooms/snapshot.js';
 import type { Room } from './rooms/types.js';
+import { logError } from './log.js';
 
 let handle: NodeJS.Timeout | null = null;
 
@@ -115,7 +116,7 @@ function tick(): void {
       }
     } catch (err) {
       // ★ 한 방의 오류가 다른 방의 tick 을 멈추게 하지 않는다.
-      console.error(`[tick] 방 ${room.id} 처리 중 오류:`, (err as Error).message);
+      logError('tick', '방 처리 중 오류', err, { room: room.id });
     }
   }
 
@@ -156,7 +157,7 @@ function checkCountdown(room: Room, now: number): void {
   if (now < room.countdownEndsAt) return;
 
   void startFromCountdown(room).catch((err) =>
-    console.error(`[tick] 방 ${room.id} 카운트다운 시작 처리 실패:`, (err as Error).message),
+    logError('tick', '카운트다운 시작 처리 실패', err, { room: room.id }),
   );
 }
 

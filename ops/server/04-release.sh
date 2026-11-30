@@ -21,5 +21,7 @@ log "npm ci"
 log "build"
 ( cd $DIR && $Q npm run build 2>&1 | grep -E "built in|error|Error" | tail -5 )
 [ -f $DIR/server/dist/index.js ] && [ -f $DIR/client/dist/index.html ] || { echo "빌드 결과 없음"; exit 1; }
+# ★ R131 D-1 — 옛 play.mjs 의 막는 확인(R098 · D-355): 화면 묶음에 개발용 React 표시(jsxDEV)가 있으면 올리지 않는다
+if grep -l jsxDEV $DIR/client/dist/assets/*.js >/dev/null 2>&1; then echo "★ 화면이 개발용으로 빌드됐다(jsxDEV) — NODE_ENV 를 확인하라 · 멈춤"; exit 1; fi
 echo "$DIR" > $BASE/.last-built
 log "끝 — $DIR ($(du -sh $DIR | cut -f1))"

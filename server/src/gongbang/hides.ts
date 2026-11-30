@@ -6,6 +6,7 @@
 // =============================================================================
 
 import { query } from '../db/pool.js';
+import { logErr } from '../log.js';
 
 const hides = new Map<string, ReadonlySet<string>>();
 const EMPTY: ReadonlySet<string> = new Set();
@@ -26,7 +27,7 @@ export async function loadHides(accountId: string): Promise<ReadonlySet<string>>
     hides.set(accountId, set);
     return set;
   } catch (err) {
-    console.error('[gongbang] 가린 사람 읽기 실패:', (err as Error).message);
+    logErr('[gongbang] 가린 사람 읽기 실패:', err);
     return hidesOf(accountId);
   }
 }

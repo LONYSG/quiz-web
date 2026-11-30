@@ -7,7 +7,7 @@
 // =============================================================================
 
 import { Component, type ReactNode } from 'react';
-import { noteClientError } from './clientErrors.js';
+import { noteClientError, reportClientError } from './clientErrors.js';
 
 interface Props {
   /** 어느 조각인가(기록용) */
@@ -27,6 +27,7 @@ export default class ErrorBoundary extends Component<Props, { error: Error | nul
   override componentDidCatch(error: Error) {
     console.error(`[${this.props.name}] 그리기 실패`, error);
     noteClientError(`${this.props.name}: ${error.message}`);
+    reportClientError(`${this.props.name}: ${error.message}`, error.stack); // ★ R131 C-4 — 화면이 깨진 오류도 서버로
   }
 
   override render() {

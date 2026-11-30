@@ -231,3 +231,14 @@ export class Counter {
     else this.n.delete(key);
   }
 }
+
+/**
+ * ★★ R131 B-6 — "시각 목록" 맵(열쇠 → 시각[])에서 창이 다 지난 열쇠를 지운다(1분에 한 번만 훑는다).
+ *   reportRoutes · peopleRoutes 의 recent 맵이 한 번 쓴 열쇠를 영영 들고 있었다(다시 오지 않는 사람 · IP).
+ */
+const lastSweep = new WeakMap<Map<string, number[]>, number>();
+export function sweepTimes(map: Map<string, number[]>, windowMs: number, now = Date.now()): void {
+  if (now - (lastSweep.get(map) ?? 0) < 60_000) return;
+  lastSweep.set(map, now);
+  for (const [k, list] of map) if (!list.some((t) => now - t < windowMs)) map.delete(k);
+}

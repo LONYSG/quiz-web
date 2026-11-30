@@ -79,8 +79,23 @@ export function errorHandler(err: unknown, req: Request, res: Response, next: Ne
 // -----------------------------------------------------------------------------
 // 로그인 · 가입 한도 · 비밀번호 계산 줄
 // -----------------------------------------------------------------------------
-export const loginById = new Lockout(S.loginFailWindowMs, S.loginFailPerId, S.loginLockMs);
+// ★★ R131 B-1 — 잠금 열쇠 = 아이디 + IP(같은 IP 가 그 아이디에 5번 틀리면 그 IP 만 잠김).
+//   예전에는 아이디만 봐서, 아이디를 아는 사람이 틀린 비밀번호 5번으로 주인까지 15분씩 계속 잠글 수 있었다.
+//   여러 IP 가 한 아이디에 몰려 틀리는 경우만 느슨한 전체 한도(아이디당 10분 50번 → 그 아이디 전체 15분 잠금).
+export const loginByIdIp = new Lockout(S.loginFailWindowMs, S.loginFailPerId, S.loginLockMs);
+export const loginByIdAll = new Lockout(S.loginFailWindowMs, S.loginFailPerIdAll, S.loginLockMs);
 export const loginFailByIp = new WindowCounter(S.loginFailWindowMs, S.loginFailPerIp);
+/** 아이디 + IP 잠금 열쇠 */
+export const idIpKey = (idKey: string, ip: string): string => `${idKey}|${ip}`;
+// ★★ R131 B-3 — PATCH /password 의 "지금 비밀번호" 틀림도 로그인과 같은 한도(계정 + IP 5번/10분 → 15분)
+export const pwChangeFail = new Lockout(S.loginFailWindowMs, S.loginFailPerId, S.loginLockMs);
+// ★★ R131 B-4 — 친구 신청(아이디로 있는지 묻는 길) 계정당 분당 · 시간당
+export const friendReqMinute = new WindowCounter(60_000, S.friendReqPerMinute);
+export const friendReqHour = new WindowCounter(60 * 60_000, S.friendReqPerHour);
+// ★★ R131 B-6 — 사진 올리기 계정당 분당
+export const avatarUploads = new WindowCounter(60_000, S.avatarPerMinute);
+// ★★ R131 C-4 — 화면 오류 자동 보고: IP 당 분당(로그인 안 해도 받는다)
+export const clientErrorsByIp = new WindowCounter(60_000, S.clientErrorPerIpMinute);
 export const signupHour = new WindowCounter(60 * 60_000, S.signupPerIpHour);
 export const signupDay = new WindowCounter(24 * 60 * 60_000, S.signupPerIpDay);
 export const hashGate = new Gate(S.hashConcurrency, S.hashQueue);

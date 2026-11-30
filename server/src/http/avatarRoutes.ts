@@ -12,6 +12,7 @@
 
 import express from 'express';
 import { safeRouter } from './safe.js';
+import { avatarUploads } from '../security/http.js';
 import { query } from '../db/pool.js';
 import { readSessionToken, resolveSession } from '../auth/session.js';
 import { getRoomOfAccount } from '../rooms/registry.js';
@@ -57,6 +58,11 @@ avatarRouter.put('/', raw, async (req, res) => {
   const session = await resolveSession(readSessionToken(req.headers.cookie));
   if (!session) {
     res.status(401).json({ ok: false });
+    return;
+  }
+  // ★★ R131 B-6 — 사진 올리기 계정당 분당 5번(SEC_AVATAR_PER_MINUTE)
+  if (!avatarUploads.hit(session.accountId)) {
+    res.status(429).json({ ok: false, message: '사진을 너무 자주 바꿨어요. 잠시 뒤 다시 해 주세요.' });
     return;
   }
   const room = getRoomOfAccount(session.accountId);

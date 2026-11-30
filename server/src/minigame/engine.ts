@@ -46,6 +46,7 @@ import { MINIGAME_DEFS, type ParsedInput, type RoundSpec } from './defs.js';
 import { TOPIC_KEYS, TOPIC_NEED } from './topicGames.js';
 import { topicsForKey } from '../db/topics.js';
 import { checkAchievements } from '../achievements.js';
+import { logErr } from '../log.js';
 
 /** ★ R074 (§A) — params 안의 그림 id(imageId · a.imageId · b.imageId)마다 [폭, 높이] 를 params.imageDims 로 */
 export function attachImageDims(params: Record<string, unknown>, dims: ReadonlyMap<string, readonly [number, number]>): void {
@@ -104,7 +105,7 @@ export interface MinigameRun {
 }
 
 function fire(label: string, p: Promise<unknown>): void {
-  void p.catch((err) => console.error(`[minigame] ★ ${label} 기록 실패:`, (err as Error).message));
+  void p.catch((err) => logErr(`[minigame] ★ ${label} 기록 실패:`, err));
 }
 
 /** ★ 판 진행(play) 밖의 단계 길이 — 검사용 배율(config.tuning.minigamePhaseScale)을 곱한다 */
@@ -291,7 +292,7 @@ export function startMinigame(
       return id;
     })
     .catch((err) => {
-      console.error(`[minigame] ★ 판 기록 실패 — 결과 기록 없이 진행:`, (err as Error).message);
+      logErr(`[minigame] ★ 판 기록 실패 — 결과 기록 없이 진행:`, err);
       return null;
     });
   // ★ R057 — 미니게임만의 둘째부터는 깜짝 연출 없이 규칙 안내부터(매번 연출하면 지루하다)

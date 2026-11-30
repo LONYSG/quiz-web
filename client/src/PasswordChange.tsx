@@ -1,10 +1,10 @@
 // =============================================================================
 // ★★ 새 비밀번호 화면 — 관리자가 초기화한 계정만 (R043 A-4 · 건우 확정)
 //
-// ★ 관리자가 `npm run reset-password -- <아이디>` 로 초기화하면 비밀번호 0000 + "바꿔야 함" 표시(DB).
+// ★ 관리자가 `npm run reset-password -- <아이디>` 로 초기화하면 무작위 임시 비밀번호(★ R131 B-2 — 예전 0000) + "바꿔야 함" 표시(DB).
 //   그 계정은 로그인 뒤 **이 화면만** 뜬다 — 다른 곳으로 못 간다(소켓도 열지 않고, 서버도 방 입장 등을 막는다).
-// ★ 판단 기준은 비밀번호가 0000 인가가 아니라 **표시**다 — 스스로 0000 으로 정한 계정에는 이 화면이 뜨지 않는다.
-// ★ 여기서는 새 비밀번호로 0000 을 쓸 수 없다 (서버도 막는다). 가입 화면과 같은 카드 · 같은 입력칸 · 같은 로딩 버튼.
+// ★ 판단 기준은 비밀번호가 아니라 **표시**다.
+// ★ 여기서는 새 비밀번호로 임시 비밀번호를 쓸 수 없다 (서버가 막는다). 가입 화면과 같은 카드 · 같은 입력칸 · 같은 로딩 버튼.
 // =============================================================================
 
 import { useState } from 'react';
@@ -29,10 +29,6 @@ export default function PasswordChange({ nickname, onDone, onLogout }: Props) {
     e.preventDefault();
     if (pw !== pw2) {
       setError('두 비밀번호가 달라요.');
-      return;
-    }
-    if (pw === '0000') {
-      setError('0000 은 쓸 수 없어요. 다른 비밀번호를 정해 주세요.');
       return;
     }
     setBusy(true);
@@ -60,7 +56,7 @@ export default function PasswordChange({ nickname, onDone, onLogout }: Props) {
         <form onSubmit={(e) => void submit(e)}>
           <label>
             새 비밀번호
-            <input type="password" value={pw} onChange={(e) => setPw(e.target.value)} autoComplete="new-password" placeholder="4자 이상, 0000 은 안 돼요" required />
+            <input type="password" value={pw} onChange={(e) => setPw(e.target.value)} autoComplete="new-password" placeholder="4자 이상, 새로 정해 주세요" required />
           </label>
           <label>
             한 번 더

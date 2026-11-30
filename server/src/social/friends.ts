@@ -26,6 +26,7 @@ import {
 import { allRooms, getRoom, getRoomOfAccount } from '../rooms/registry.js';
 import { emitToSocket } from '../rooms/emit.js';
 import { on, parseObject, parseString } from '../socket/guard.js';
+import { friendReqHour, friendReqMinute } from '../security/http.js';
 
 export interface FriendStatus {
   kind: 'offline' | 'online' | 'lobby' | 'game';
@@ -185,6 +186,12 @@ export function registerFriendHandlers(socket: Socket): void {
     },
     async ({ socket: s, session, payload }) => {
       // ★ R044 A-1 — 단계별 시간. 300ms 를 넘으면 서버 로그에 남긴다 (로컬 실측은 약 8ms — 느린 환경에서 어디가 걸리는지 보려고)
+      // ★★ R131 B-4 — 친구 신청 = "그 아이디가 있나" 를 묻는 길이기도 하다 → 계정당 분당 10 · 시간당 60(SEC_FRIEND_REQ_PER_*)
+      if (friendReqMinute.full(session.accountId) || friendReqHour.full(session.accountId)) {
+        return result(s, 'request', false, '친구 신청을 너무 많이 했어요. 잠시 뒤 다시 해 주세요.');
+      }
+      friendReqMinute.add(session.accountId);
+      friendReqHour.add(session.accountId);
       const t0 = performance.now();
       let target = payload.accountId;
       if (!target && payload.loginId) target = (await findAccountIdByLoginId(payload.loginId))?.id ?? null;

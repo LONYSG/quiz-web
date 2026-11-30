@@ -124,6 +124,7 @@ import {
   sendError, sayError,
   type SocketData,
 } from './guard.js';
+import { logErr } from '../log.js';
 
 const BOOTED_AT = Date.now();
 
@@ -1580,7 +1581,7 @@ async function onMidgameJoin(
     // ★★ 정답 공개 구간에 들어온 사람도 그 문제의 경험 기록을 남긴다 (01-GAME-RULES 12장 · R035 에서 구현 — D-168)
     recordResolvedWitness(room, player.accountId);
   } catch (err) {
-    console.error(`[room] ★ 중간 참가자 경험 기록 로드 실패:`, (err as Error).message);
+    logErr(`[room] ★ 중간 참가자 경험 기록 로드 실패:`, err);
   }
 }
 
@@ -1607,7 +1608,7 @@ function recordResolvedWitness(room: NonNullable<ReturnType<typeof getRoom>>, ac
   set.add(q.questionId);
   if (game.gameId) {
     void recordExperiences({ accountIds: [accountId], questionId: q.questionId, gameId: game.gameId }).catch((err) =>
-      console.error('[room] ★ 공개 구간 입장자 경험 기록 실패:', (err as Error).message),
+      logErr('[room] ★ 공개 구간 입장자 경험 기록 실패:', err),
     );
   }
 }

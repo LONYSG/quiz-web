@@ -103,3 +103,13 @@ export function logError(tag: string, what: string, err: unknown, kv?: Kv, now =
 export function resetLogRepeats(): void {
   seen.clear();
 }
+
+/**
+ * ★ R131 C-2 — 예전 오류 줄(`console.error('[갈래] 무엇:', err.message)`)을 그대로 두고 스택 · 되풀이 묶기만 더한다.
+ *   head = 예전 앞머리 그대로('[game] ★ 판 기록 실패:') — 끝의 ':' 는 뗀다.
+ */
+export function logErr(head: string, err: unknown): void {
+  const m = /^\[([^\]]+)\]\s*(.*?):?\s*$/.exec(head);
+  if (m) logError(m[1]!, m[2]!.replace(/^★+\s*/, ''), err);
+  else logError('server', head.replace(/:\s*$/, ''), err);
+}

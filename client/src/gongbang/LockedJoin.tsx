@@ -98,15 +98,15 @@ export default function LockedJoin({ lock, onSubmit, onClose }: Props) {
         </div>
         <div className="numpad" data-arrow-nav>
           {['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((d) => (
-            <button key={d} type="button" className="ghost" disabled={blocked} onClick={() => press(d)}>
+            <button key={d} type="button" className="ghost numpad-key" disabled={blocked} onClick={() => press(d)}>
               {d}
             </button>
           ))}
           <span aria-hidden="true" />
-          <button type="button" className="ghost" disabled={blocked} onClick={() => press('0')}>
+          <button type="button" className="ghost numpad-key" disabled={blocked} onClick={() => press('0')}>
             0
           </button>
-          <button type="button" className="ghost" aria-label="지우기" disabled={blocked} onClick={back}>
+          <button type="button" className="ghost numpad-key" aria-label="지우기" disabled={blocked} onClick={back}>
             <Icon icon={Delete} />
           </button>
         </div>

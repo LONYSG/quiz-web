@@ -44,6 +44,16 @@ export async function run(ctx, mode, { sigOf }) {
   const tabsOf = (page) =>
     page.evaluate(`JSON.stringify([...document.querySelectorAll('.sheet[data-sheet] [role=tab], .sheet[data-sheet] .info-tab, .sheet[data-sheet] .gear-tab-row .seg-btn')].filter((e) => e.getClientRects().length > 0).map((e, i) => { e.dataset.r130tab = String(i); return (e.innerText || '').trim().slice(0, 10); }))`).then(JSON.parse);
 
+  // ★★ R131 E-3 — R130 에서 못 잰 창 아홉(패밀리룩 + 창 스크롤 크기 11) · R131_ONLY=1 이면 이것만
+  const extra = async () => {
+    const x = await import('./ui-check-r131-windows.mjs');
+    await x.extraFamily(ctx, { sigOf, compareFamily, data, fails });
+  };
+  if (process.env.R131_ONLY) {
+    await extra();
+    writeTable(ROOT, `r131-${tag}`, data);
+    return;
+  }
   const P = await newPage(browser, 'r130-family', true);
   const sizes = [
     { n: 'pc', w: 1280, h: 720, touch: false },
@@ -312,6 +322,7 @@ export async function run(ctx, mode, { sigOf }) {
     await take(P, `정본 · 같이 하기 퀴즈 판 ${T}`, 'body', `r130-fam-quiz-play-${T}`);
   }
   hs.close();
+  await extra();
   writeTable(ROOT, tag, data);
   console.log(`  ★ 패밀리 표 → tmp/r130/family-${tag}.md`);
   P.close();

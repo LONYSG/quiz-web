@@ -14,7 +14,7 @@
 //   창이 열려 있으면 게임이 키 · 포커스를 가져가지 않는다(reportGuard) · 맥락(화면 · 최근 이벤트 · 기기)은 **창을 연 때** 것으로 고정.
 // =============================================================================
 
-import { recentClientErrors } from './clientErrors.js';
+import { recentClientErrors, setErrorScreen } from './clientErrors.js';
 import { RECENT_MAX, recentTargets, subscribeRecent, type RecentTarget } from './reportRecent.js';
 import { setReportOpen } from './reportGuard.js';
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
@@ -681,6 +681,7 @@ export function useOpenReportAt(): (step: 'menu' | 'list' | 'general') => void {
 // ── App 에 하나 ─────────────────────────────────────────────────────────────────
 export default function ReportHost({ ctx }: { ctx: ReportScreen }) {
   screenNow = ctx;
+  setErrorScreen(ctx.screen); // ★ R131 C-4
   const [open, setOpen] = usePopup('report');
   const target = useSyncExternalStore(subscribe, () => qTarget);
   const qOpen = target !== null;

@@ -19,11 +19,16 @@ PREV=$(readlink $BASE/current || true)
 REF="$REF" bash /usr/local/lib/quizdojang-release.sh
 NEW=$(cat $BASE/.last-built)
 Q="sudo -u quiz env HOME=$BASE"
-if ( cd $NEW && $Q node scripts/migrate.mjs --dry 2>&1 | grep -q "적용 대상" ); then
-  say "마이그레이션 있음 → 먼저 백업"; /usr/local/bin/quizdojang-backup premigrate >/dev/null
-  ( cd $NEW && $Q node scripts/migrate.mjs ) || { say "★ 마이그레이션 실패 — 서버는 앞 코드 그대로. 멈춤"; exit 1; }
+# ★ R131 D-1 — migrate.mjs 는 .env 를 읽지 않는다 → --env-file 로 넘긴다(전에는 기본 주소로 붙어, 비밀번호가 다르면 "확인 실패"를 "마이그레이션 없음"으로 봤다)
+DRY=$( cd $NEW && $Q node --env-file=.env scripts/migrate.mjs --dry 2>&1 ) || { say "★ 마이그레이션 확인 실패(DB 접속?) — 멈춤: $(echo "$DRY" | tail -1)"; exit 1; }
+echo "$DRY" | grep -q "적용할 마이그레이션이 없습니다\|적용 대상" || { say "★ 마이그레이션 확인 결과를 못 읽음 — 멈춤: $(echo "$DRY" | tail -1)"; exit 1; }
+if echo "$DRY" | grep -q "적용 대상"; then
+  say "마이그레이션 있음($(echo "$DRY" | grep -o '적용 대상 [0-9]*개')) → 먼저 백업"; /usr/local/bin/quizdojang-backup premigrate >/dev/null
+  ( cd $NEW && $Q node --env-file=.env scripts/migrate.mjs ) || { say "★ 마이그레이션 실패 — 서버는 앞 코드 그대로. 멈춤"; exit 1; }
   MIG=1
 fi
+# ★ R131 D-1 — 씨앗 싣기(주제 세트 · 노래 · OX · 객관식 — 옛 play.mjs 메뉴 1 이 켤 때마다 하던 것 · 멱등). 실패해도 올리기는 계속(그 미니게임만 빠진다)
+( cd $NEW && $Q node scripts/live-seed.mjs ) | sed 's/^/  /' || say "★ 씨앗 싣기 일부 실패 — 위 줄을 본다(서버는 올린다)"
 ln -sfn "$NEW" $BASE/current; systemctl restart quizdojang
 for i in $(seq 1 40); do curl -fsS -m 2 http://127.0.0.1:3000/healthz >/dev/null 2>&1 && OK=1 && break; sleep 1; done
 if [ "${OK:-0}" != 1 ]; then

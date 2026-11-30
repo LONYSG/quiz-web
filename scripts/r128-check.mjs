@@ -40,7 +40,9 @@ const TEST_IDS = [9201, 9202, 9203, 9204];
 try {
   // ── ① video-sync ───────────────────────────────────────────────────────────
   const real = JSON.parse(fs.readFileSync(path.join(ROOT, 'web-desk/vscript/회차.json'), 'utf8'));
-  const six = { ...real, episodes: real.episodes.filter((e) => e.no >= 1 && e.no <= 6) };
+  // ★ R131 D-4 — 4회는 11-30 에 올라갔다(장부 uploaded) → "안 올린 영상" 경우는 임시 장부에서 4회의 주소를 떼어 만든다(진짜 장부 상태에 기대지 않는다)
+  const notUp = (e) => (e.no === 4 ? { ...e, state: '완성', uploaded: undefined, url: undefined } : e);
+  const six = { ...real, episodes: real.episodes.filter((e) => e.no >= 1 && e.no <= 6).map(notUp) };
   const L6 = path.join(tmp, '회차-1-6.json');
   fs.writeFileSync(L6, JSON.stringify(six, null, 1) + '\n');
   // 검사 DB 의 영상을 비우고 시작(봇 검사 영상 · 지난 판 그대로 둔 것)
@@ -59,7 +61,7 @@ try {
   const v4 = (await c.query(`SELECT youtube_url, youtube_id, state FROM videos WHERE id = 4`)).rows[0];
   ok('① 영상 4(안 올림) — 주소 · 영상 id 비어 있음 · 완성', v4?.youtube_url === null && v4.youtube_id === null && v4.state === 'done', JSON.stringify(v4));
   // 장부에서 영상 하나 빼기 → 그 줄 지움
-  const five = { ...real, episodes: real.episodes.filter((e) => e.no >= 1 && e.no <= 5) };
+  const five = { ...real, episodes: real.episodes.filter((e) => e.no >= 1 && e.no <= 5).map(notUp) };
   const L5 = path.join(tmp, '회차-1-5.json');
   fs.writeFileSync(L5, JSON.stringify(five, null, 1) + '\n');
   sync(L5, '--apply');

@@ -24,6 +24,7 @@ import { devOverrides } from './dev-env.mjs';
 import { cloudflaredPids, logPaths, portPids, tail, tunnelKind, tunnelUrl, windowPids } from './ops-lib.mjs';
 import { tunnelPlan } from './tunnel-probe.mjs';
 import { parseCodeChoice, playDir, readPlayJson } from './play-tree.mjs';
+import { liveStartRefusal, refusalText } from './live-guard.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 try { process.loadEnvFile?.(path.join(ROOT, '.env')); } catch { /* 없어도 됨 */ }
@@ -277,6 +278,9 @@ async function healthOf(port) {
 
 // ★ R078 (D-332) — 메뉴 1 은 먼저 "어느 코드로 켤까요?" · 서버가 이미 떠 있으면 묻지 않는다(play.mjs 가 건너뛴다고 알린다)
 async function playOn() {
+  // ★★ R131 D-2 — 실 서버는 서버 노트북 → 코드 고르기를 묻기 전에 막는다(play.mjs 도 다시 막는다)
+  const refusal = liveStartRefusal({ port: PORT });
+  if (refusal) return console.log(refusalText(refusal));
   if (await healthOf(PORT)) return run('node scripts/play.mjs');
   const tree = existsSync(path.join(playDir(), '.git'));
   console.log(`\n  어느 코드로 켤까요?${tree ? '' : '  (플레이 트리가 아직 없음 — 먼저 만듭니다 · 처음 한 번 몇 분)'}`);
@@ -350,9 +354,9 @@ async function memCheck() {
 }
 
 const MENU = [
-  ['1', '서버 켜기 — 어느 코드로? → 플레이 트리 → DB → 빌드 → 서버 창 → 터널 창 → 브라우저', playOn],
-  ['2', '서버 켜기 — 빌드 건너뜀 (플레이 트리 그대로)', () => run('node scripts/play.mjs --no-build --code=keep')],
-  ['3', '서버 · 터널 끄기 (DB 는 둠 · 포트가 빌 때까지 기다림)', () => run('node scripts/play.mjs --stop')],
+  ['1', '(옮김) 실 서버 켜기 — ★ 실 서버는 서버 노트북(R131) · 여기서는 안내만', playOn],
+  ['2', '(옮김) 실 서버 켜기(빌드 건너뜀) — 안내만', () => run('node scripts/play.mjs --no-build --code=keep')],
+  ['3', '(옮김) 실 서버 · 터널 끄기 — 안내만', () => run('node scripts/play.mjs --stop')],
   ['4', '지금 상태 (Docker · DB · 서버 · 터널 · 플레이/개발 트리 · 개발 서버 · 진행 중인 판 · 제보 · 로그 꼬리)', status],
   ['5', '계정 목록 (잔액 · 가입 · 마지막 판)', listAccounts],
   ['6', '포인트 주기 (아이디 여러 개 — 쉼표 · 띄어쓰기)', grantPoints],

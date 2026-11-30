@@ -596,7 +596,7 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
                   <span className="dim">
                     {soloPts > 0 && (
                       <>
-                        맞힌 문제 {soloPts}P
+                        <span className="nowrap">맞힌 문제 {soloPts}P</span>
                         {ytPts > 0 && (
                           <span className="solo-pts-yt" data-solo-earned-yt={ytPts}>
                             (유튜브 기출 +{ytPts})
@@ -604,8 +604,9 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
                         )}
                       </>
                     )}
-                    {soloPts > 0 && beltPts > 0 && ' + '}
-                    {beltPts > 0 && <>띠 {beltPts}P</>}
+                    {/* ★ R131 E-2 — 360 폭에서 "+ 띠 90P" 가 두 줄로 꺾였다 → 덩어리마다 한 줄(nowrap) · 덩어리 사이에서만 줄이 바뀐다 */}
+                    {beltPts > 0 && soloPts > 0 && ' '}
+                    {beltPts > 0 && <span className="nowrap" data-solo-earned-beltline>{soloPts > 0 ? '+ ' : ''}띠 {beltPts}P</span>}
                   </span>
                 </span>
               )}

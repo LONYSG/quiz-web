@@ -13,8 +13,10 @@
 import { createHash } from 'node:crypto';
 import type { Request } from 'express';
 import { safeRouter } from './safe.js';
+import { sweepTimes } from '../security/limits.js';
 import { config } from '../config.js';
-import { clientIp as realIp } from '../security/http.js';
+import { clientErrorsByIp, exemptIp, clientIp as realIp } from '../security/http.js';
+import { logError } from '../log.js';
 import { REPORT_RATE, parseReportInput, reportRefs, type ReportInput } from '@quiz/shared';
 import { readSessionToken, resolveSession } from '../auth/session.js';
 import { query } from '../db/pool.js';
@@ -25,6 +27,7 @@ export const reportRouter = safeRouter();
 
 const recent = new Map<string, number[]>();
 function rateOk(accountId: string, now = Date.now(), max: number = REPORT_RATE.max): boolean {
+  sweepTimes(recent, REPORT_RATE.windowMs, now); // ★ R131 B-6 — 오래된 열쇠 지우기
   const list = (recent.get(accountId) ?? []).filter((t) => now - t < REPORT_RATE.windowMs);
   if (list.length >= max) {
     recent.set(accountId, list);
@@ -175,4 +178,40 @@ reportRouter.post('/', async (req, res) => {
     ],
   );
   res.json({ ok: true, id: r.rows[0]!.id, questionId: ctx.questionId });
+});
+
+// -----------------------------------------------------------------------------
+// ★★ R131 C-4 — 화면 오류 자동 보고: POST /api/reports/client-error { message, stack, screen, build, path }
+//   DB 에 쓰지 않는다 — 서버 출력 한 줄 `[client-error] …` + 스택 앞 5줄(journald 가 시각을 붙인다).
+//   로그인 안 해도 받는다(로그인 화면 오류도) · IP 당 분당 10(SEC_CLIENT_ERROR_PER_IP_MINUTE) · 본문 2KB · 같은 줄은 log.ts 가 1분에 한 번.
+// -----------------------------------------------------------------------------
+const CLIENT_ERROR_MAX_BYTES = 2048;
+const short = (v: unknown, n: number): string => (typeof v === 'string' ? v.replace(/[\r\n]+/g, ' ').slice(0, n) : '');
+
+reportRouter.post('/client-error', async (req, res) => {
+  const ipc = realIp(req);
+  if (!exemptIp(ipc) && !clientErrorsByIp.hit(ipc.ip)) return void res.status(429).json({ ok: false });
+  const body = (req.body ?? {}) as Record<string, unknown>;
+  if (Buffer.byteLength(JSON.stringify(body)) > CLIENT_ERROR_MAX_BYTES) return void res.status(413).json({ ok: false });
+  const message = short(body.message, 300);
+  if (!message) return void res.status(400).json({ ok: false });
+  const session = await resolveSession(readSessionToken(req.headers.cookie)).catch(() => null);
+  // 스택 앞 5줄 — 자리 줄만(크롬 "at f (파일:줄:칸)" · 사파리/파이어폭스 "f@파일:줄:칸") · 첫 줄(메시지 되풀이)은 뺀다
+  const frames =
+    typeof body.stack === 'string'
+      ? body.stack
+          .split('\n')
+          .map((l) => l.trim().slice(0, 200))
+          .filter((l) => /:\d+(:\d+)?\)?$/.test(l))
+          .slice(0, 5)
+      : [];
+  const err = Object.assign(new Error(message), { stack: [message, ...frames].join('\n') });
+  logError('client-error', '화면 오류', err, {
+    screen: short(body.screen, 40) || '-',
+    build: short(body.build, 40) || '-',
+    path: short(body.path, 80) || '-',
+    account: session?.accountId ?? null,
+    ip: ipc.ip,
+  });
+  res.json({ ok: true });
 });

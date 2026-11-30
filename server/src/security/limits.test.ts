@@ -104,6 +104,15 @@ describe('Origin 허용', () => {
     expect(originAllowed('https://x.trycloudflare.com.evil.example', null)).toBe(false);
     expect(originAllowed('null', null)).toBe(false);
   });
+  it('★ R131 B-5 — 실 서버(PUBLIC_HOSTNAME 있음): 임시 주소 거부 · localhost Origin 은 localhost 로 바로 온 요청만 · 베타 주소 허락', () => {
+    expect(originAllowed('https://abc-def-1.trycloudflare.com', 'quizdojang.com')).toBe(false);
+    expect(originAllowed('http://localhost:3000', 'quizdojang.com', null, 'quizdojang.com')).toBe(false);
+    expect(originAllowed('http://localhost:3001', 'quizdojang.com', null, 'localhost:3001')).toBe(true);
+    expect(originAllowed('http://127.0.0.1:3001', 'quizdojang.com', null, '127.0.0.1:3001')).toBe(true);
+    expect(originAllowed('https://beta.quizdojang.com', 'quizdojang.com', 'beta.quizdojang.com', 'beta.quizdojang.com')).toBe(true);
+    expect(originAllowed('https://quizdojang.com', 'quizdojang.com', null, 'quizdojang.com')).toBe(true);
+    expect(originAllowed(undefined, 'quizdojang.com', null, 'quizdojang.com')).toBe(true);
+  });
 });
 
 describe('CSP', () => {

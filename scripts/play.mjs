@@ -34,6 +34,7 @@ import { copyFileSync, existsSync, readFileSync, readdirSync, statSync, writeFil
 import path from 'node:path';
 import pg from 'pg';
 import { tunnelPlan } from './tunnel-probe.mjs';
+import { isFallback, liveStartRefusal, refusalText } from './live-guard.mjs';
 import { ROOT, cloudflaredPids, dbName, gitHead, hm, hms, logPaths, out, portPids, pruneLogs, tail, windowPids } from './ops-lib.mjs';
 import {
   TAG_PREFIX, assertPlainPath, codeFromArg, lockHashOf, needsCi, playDir, readPlayJson, tagName, writePlayJson,
@@ -284,6 +285,18 @@ async function treeStatus() {
 
 async function main() {
   if (!WIN) throw new Error('이 스크립트는 Windows 용입니다 (docs/11 §2 의 수동 절차를 쓰세요).');
+  // ★★ R131 D-2 — 실 서버는 서버 노트북(11-30~) → 작업 PC 에서 3000 을 켜지 · 끄지 않는다(--tree 만 그대로 · 되돌릴 때만 --i-am-fallback)
+  if (!args.has('--tree')) {
+    const refusal = liveStartRefusal({ port: PORT });
+    if (refusal) {
+      console.log(refusalText(refusal));
+      return;
+    }
+    if (isFallback()) {
+      process.env.QUIZ_FALLBACK = '1'; // 터널 창(dev-tunnel)이 물려받는다
+      log('★ 되돌리기 모드(--i-am-fallback) — 작업 PC 에서 실 서버를 켭니다(서버PC-운영.md 5절)');
+    }
+  }
   if (args.has('--stop')) return stop();
   if (args.has('--tree')) return treeStatus();
   log(HERE ? `★ 이 트리에서 켭니다(${MAIN_PORT ? '--here — 되돌리기 · 빌드 빗장이 다시 선다' : `검사 포트 ${PORT}`})` : `플레이 트리 ${TREE}`);

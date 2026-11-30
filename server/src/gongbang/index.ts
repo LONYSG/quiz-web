@@ -37,6 +37,7 @@ import type { Room } from '../rooms/types.js';
 import { WindowCounter } from '../security/limits.js';
 import { hidesOf, loadHides } from './hides.js';
 import { on, onRoom, parseObject, sendError, sayError, type SocketData } from '../socket/guard.js';
+import { logErr } from '../log.js';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // 방 만들 때 · 방 종류
@@ -261,7 +262,7 @@ export function startDirectory(): void {
     try {
       directoryTick();
     } catch (err) {
-      console.error('[gongbang] 목록 방송 실패:', (err as Error).message);
+      logErr('[gongbang] 목록 방송 실패:', err);
     }
   }, GONGBANG.LIST_INTERVAL_MS);
   timer.unref?.();

@@ -22,6 +22,7 @@
 import { randomBytes, randomInt } from 'node:crypto';
 import { DEFAULT_LEVEL, DEFAULT_SONG_SETTINGS, DEFAULT_TOPICS, MINIGAME_ONLY_ROUNDS, RULES, selectableMinigameKeys, smallerTeam } from '@quiz/shared';
 import type { ChatEntry, Player, Room, RoomSettings } from './types.js';
+import { logLine } from '../log.js';
 
 const rooms = new Map<string, Room>();
 
@@ -253,6 +254,8 @@ export function addPlayer(
   room.players.set(accountId, player);
   accountRoom.set(accountId, room.id);
   room.emptySince = null;
+  // ★ R131 C-2 — 방 들어옴 한 줄(나감 줄은 socket/index.ts 의 '빠짐') · 다시 붙음(rejoin)은 찍지 않는다
+  logLine('room', '들어옴', { room: room.id, account: accountId, players: room.players.size });
   return { ok: true, player, rejoined: false };
 }
 

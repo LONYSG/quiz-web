@@ -14,6 +14,7 @@
 
 import { query } from './pool.js';
 import type { GameEndReason } from '@quiz/shared';
+import { logErr } from '../log.js';
 
 export interface NewGamePlayer {
   accountId: string;
@@ -99,7 +100,7 @@ export async function insertGame(game: NewGame): Promise<string> {
  */
 export function setGameSite(gameId: string, site: 'public' | 'friend'): void {
   query(`UPDATE games SET site = $2 WHERE id = $1`, [gameId, site]).catch((err) =>
-    console.error('[game] ★ games.site 기록 실패(0039?):', (err as Error).message),
+    logErr('[game] ★ games.site 기록 실패(0039?):', err),
   );
 }
 

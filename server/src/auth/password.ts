@@ -50,3 +50,12 @@ export async function verifyPassword(storedHash: string, password: string): Prom
     return false;
   }
 }
+
+// ★★ R131 B-4 — 없는 아이디로 로그인할 때도 argon2 를 한 번 돌린다(걸리는 시간으로 아이디가 있는지 새지 않게).
+//   가짜 해시는 처음 한 번 만든다(무작위 비밀번호 · 저장하지 않는다).
+let dummyHash: Promise<string> | null = null;
+export async function burnPasswordCheck(password: string): Promise<false> {
+  dummyHash ??= hashPassword(`dummy-${Math.random()}-${Date.now()}`);
+  await verifyPassword(await dummyHash, password);
+  return false;
+}
