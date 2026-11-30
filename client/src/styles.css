@@ -7006,12 +7006,12 @@ button.fb-result-head:hover:not(:disabled) {
   font-size: 0.82rem;
 }
 /* (다) 로비 */
+/* ★★ R133 A-2 — 옛 margin-top 10px · 글자 0.82rem 은 R123 전 방 설정 카드 안 단추의 값 — 위 막대로 옮긴 뒤에도 남아(같은 무게 · 뒤에 와서 .room-tools > button 을 덮음)
+   혼자 10px 내려앉고 높이가 달랐다 → 지움. 꼴 · 높이 · 여백은 위 막대 단추 규칙(.room-tools > button) 하나 */
 button.fb-last-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.3em;
-  margin-top: 10px;
-  font-size: 0.82rem;
 }
 .fb-modal {
   position: relative;
@@ -12552,3 +12552,26 @@ button.solo-royal-btn { margin: 0; min-width: 3.4em; }
 :where(.ui-mobile) .room.fit-snug .reveal-foot > .reveal-host { display: flex; order: -1; }
 :where(.ui-mobile) .room.fit-snug .reveal-foot > .reveal-host button { margin-top: 0; }
 :where(.ui-mobile) .room.fit-snug .question-card:has(.reveal-host) > .action-bar:not(:has(.skip-box)) { display: none; }
+
+/* =============================================================================
+   ★★★ R133 A — 방 위 막대(찬종 12-01 "'지난 판'만 버튼 크기도 이상해 · 제목도 짤리고 난잡해" · docs/26 4절)
+   원인 ① [지난 판] 은 R123 에서 제보 옆(위 막대)으로 왔고, R127 에서 모바일 제보가 ☰ 안으로 들어갈 때 숨김 목록(.room-tools > … display none)에
+     안 들어가 막대에 혼자 남았다(+ 글자 span.lbl 은 .room-tools .lbl{inline} 이 모바일 숨김 .room-head .lbl 을 뒤에서 덮어 글자까지 보였다).
+   ② 모바일 제목은 두 줄 맞춤(-webkit-line-clamp 2 · overflow-wrap anywhere)이라 자리가 좁으면 한 글자씩 세로로 꺾였다("te…").
+   고침: 모바일 막대 = 모드 아이콘 · 제목 · [대기 중] · [사람 n] · [☰] — [지난 판] 은 ☰ 안 "지난 판 문제" 줄 · 난이도 배지는 요약 줄(방 설정)에 있으니 막대에서 뺀다
+   · 제목은 한 줄 · 넘치면 끝 "…" · 상태 알약은 줄지 않는다.
+   ============================================================================= */
+:where(.ui-mobile) .room-tools > .fb-last-btn { display: none !important; }
+:where(.ui-mobile) .room-head .room-level { display: none; }
+:where(.ui-mobile) .room-title h1 {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -webkit-line-clamp: unset;
+  word-break: normal;
+  overflow-wrap: normal;
+  flex: 0 1 auto;
+}
+.room-title > .state-pill,
+.room-title > .kind-ic { flex-shrink: 0; }

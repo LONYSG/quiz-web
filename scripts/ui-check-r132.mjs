@@ -260,7 +260,7 @@ async function roomPart(ctx, site, rows) {
     await team(true);
     await mgCheck(true);
     await setCount(200);
-  }, { ready: "document.querySelector('.room-tools [data-last-game], .room-tools .last-game') !== null || [...document.querySelectorAll('.room-tools button')].some((b) => b.innerText.includes('지난 판'))" });
+  }, { ready: "document.querySelector('#feedback-last-btn') !== null" /* ★ R133 — 모바일은 막대에서 숨김(☰ 안 줄) → 단추가 DOM 에 있는지로 */ });
   H('퀴즈 · 카운트다운', async () => { await toMode('quiz'); }, { primary: '.start-area button', open: countdownOpen(P), after: cancelCountdown });
   // 손님 — 봇 하나를 빼고 G 를 넣는다(정원 8)
   Gs('퀴즈 · 8명 · 채팅', async () => {
@@ -293,6 +293,10 @@ async function roomPart(ctx, site, rows) {
   const shots = !process.env.R130_NO_SHOTS;
   for (const st of S) {
     try {
+      // ★ R133 — 휴대폰 방 설정은 방식 · 대결 · 분야 · 미니게임이 "자세히" 창 안이다 → 설정을 바꾸는 준비는 PC 크기(줄이 다 보인다)에서
+      await touchDevice(P, 1280, 720, false);
+      await touchDevice(G, 1280, 720, false);
+      await sleep(300);
       await st.setup();
     } catch (e) {
       record(`★★ R132 방 대기 — ${st.label} 준비`, false, String(e?.message ?? e));

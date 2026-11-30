@@ -13,10 +13,10 @@ import { useCallback, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ChevronDown, ChevronRight, ClipboardList } from 'lucide-react';
 import Icon from './Icon.js';
-import PopupClose from './PopupClose.js';
 import { fetchGameFeedback, type FeedbackItem } from './api.js';
 import { failed as warmFailed, useWarm, warm } from './warm.js';
 import { usePopup } from './popup.js';
+import Sheet from './Sheet.js';
 import { QNo, QReportButton } from './AppReport.js';
 import { useUiMode } from './uiMode.js';
 
@@ -140,6 +140,7 @@ export function LastGameFeedback({ gameId }: { gameId: string }) {
   }, [open, close]);
   return (
     <>
+      {/* ★★ R133 A-2 — 위 막대의 다른 단추(초대 · 나가기)와 같은 꼴 · 같은 높이(옛 카드 안 margin-top 을 지움 — styles R133) · 모바일 막대에서는 숨김(☰ 안 "지난 판 문제" 줄) */}
       <button type="button" id="feedback-last-btn" className="ghost tiny fb-last-btn" title="지난 판 문제" aria-label="지난 판 문제" onClick={() => setOpen(true)}>
         <Icon icon={ClipboardList} />
         <span className="lbl">지난 판</span>
@@ -152,15 +153,10 @@ export function LastGameFeedback({ gameId }: { gameId: string }) {
               if (e.target === e.currentTarget) close();
             }}
           >
-            <div className="modal fb-modal" role="dialog" aria-label="지난 판 문제">
-              <div className="pop-head">
-                <p className="pop-title">
-                  <Icon icon={ClipboardList} /> 지난 판 문제
-                </p>
-                <PopupClose onClose={close} />
-              </div>
+            {/* ★★ R133 A-1 — 창 틀 하나(Sheet · R127): PC 는 위 막대 단추 아래 · 모바일은 ☰ 메뉴 "지난 판 문제" 줄이 연다 → 메뉴 자리를 넘겨받고 [← 뒤로] = 메뉴 */}
+            <Sheet id="feedback-last" className="modal fb-modal" label="지난 판 문제" title={<p className="pop-title"><Icon icon={ClipboardList} /> 지난 판 문제</p>} onClose={close}>
               <FeedbackList gameId={gameId} />
-            </div>
+            </Sheet>
           </div>,
           document.body,
         )}

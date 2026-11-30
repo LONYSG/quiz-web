@@ -1044,6 +1044,7 @@ export default function Lobby({
           shopDot={shopDot}
           onSettings={() => openPopup('prefs')}
           onInfo={() => openPopup('info')}
+          onLastGame={state === 'LOBBY' && lastFeedbackGame ? () => openPopup('feedback-last') : null}
           onLeave={() => {
             setMenuOpen(false);
             leaveWithConfirm();

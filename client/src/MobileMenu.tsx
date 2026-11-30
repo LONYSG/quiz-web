@@ -9,7 +9,7 @@
 
 import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { Bell, Bug, Gift, Info, Link, LogOut, Pencil, Settings, UserPlus } from 'lucide-react';
+import { Bell, Bug, ClipboardList, Gift, Info, Link, LogOut, Pencil, Settings, UserPlus } from 'lucide-react';
 import { useOpenBugReport } from './AppReport.js';
 import Sheet from './Sheet.js';
 import Icon from './Icon.js';
@@ -29,11 +29,13 @@ interface Props {
   shopDot?: boolean;
   onSettings: () => void;
   onInfo: () => void;
+  /** ★★ R133 A-1 — 지난 판 문제(로비 · 내가 참가한 지난 판이 있을 때만 — 없으면 줄이 없다) */
+  onLastGame?: (() => void) | null;
   onLeave: () => void;
   onClose: () => void;
 }
 
-export default function MobileMenu({ shopDot = false, canRename, onInvite, onFriends, onNotices, noticeCount, friendWaiting, onProfile, onShop, onSettings, onInfo, onLeave, onClose }: Props) {
+export default function MobileMenu({ shopDot = false, onLastGame = null, canRename, onInvite, onFriends, onNotices, noticeCount, friendWaiting, onProfile, onShop, onSettings, onInfo, onLeave, onClose }: Props) {
   const openReport = useOpenBugReport();
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -84,6 +86,12 @@ export default function MobileMenu({ shopDot = false, canRename, onInvite, onFri
           <button type="button" className="menu-item" data-menu="info" onClick={onInfo}>
             <Icon icon={Info} /> 안내
           </button>
+          {/* ★★ R133 A-1 (찬종 12-01 "메뉴 안으로 넣든지 하라고 했잖아") — 위 막대의 [지난 판] 단추를 이 줄로(제보 옆 · PC 는 막대에 제보 · 지난 판이 나란히) */}
+          {onLastGame && (
+            <button type="button" className="menu-item" data-menu="last-game" onClick={onLastGame}>
+              <Icon icon={ClipboardList} /> 지난 판 문제
+            </button>
+          )}
           {/* ★ R061 — 어느 화면에서든 제보(🐞) */}
           <button type="button" className="menu-item" data-menu-report onClick={openReport}>
             <Icon icon={Bug} /> 제보
