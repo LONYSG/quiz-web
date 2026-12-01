@@ -41,7 +41,7 @@ export const M135_ALLOW = {
   cut: [
     ['.room-title h1', '방 제목(30자) — 한 줄 · 끝 "…"(R133)', 8],
     ['.dir-title, .dir-name, .gb-room-title', '공방 목록 방 제목 — 한 줄 "…"', 10],
-    ['.nick, .seat-nick, .people-nick, .pc-nick, .winner-name, .rank-nick, .person-nick, .liar-person > span, .song-result-who > span', '닉네임(10자) — 한 줄 "…"', 4],
+    ['.nick, .seat-nick, .people-nick, .pc-nick, .winner-name, .rank-nick, .person-nick, .liar-person > span, .song-result-who > span', '닉네임(10자) — 한 줄 "…"(PC 자리 칸은 FitText 가 글자를 줄여 3자 남짓)', 3],
     ['.set-more-val', '요약 줄 값(옛 꼴)', 99],
     ['.yt-line-title', '영상 제목 한 줄', 8],
     ['.song-title, .song-artist, .sr-title, .sr-artist', '곡명 · 가수명 한 줄', 6],
@@ -51,6 +51,7 @@ export const M135_ALLOW = {
   tall: [
     ['.gb-home .big-btn, .lob2-me', '첫 화면 큰 고르기 칸(같이 하기 · 혼자 하기 · 내 프로필 — 두 줄 타일)'],
     ['.solo-belt-btn', '혼자 하기 시작 화면 띠 칸(띠 그림 + 두 줄)'],
+    ['.dir-kind', '공방 목록 종류 칸(아이콘 · 이름 · 방 수 — 두 줄 고르기 칸)'],
     ['.solo-stat', '혼자 하기 끝 화면 숫자 칸(이름 · 큰 숫자 · 새 기록 — 세 칸 같은 높이)'],
     ['.people-row, .dir-row, .gb-mode-item, .friend-row, .social-row', '목록 줄(사진 · 이름 · 두 줄 글)'],
   ],
@@ -616,6 +617,8 @@ export async function r135Flow(ctx, part = 'photos') {
         await realClick(P, '.sheet-frame .sheet-close');
         await sleep(40);
         const close = await ghostInfo();
+        const decided = await P.evaluate('JSON.stringify(window.__qwWinMotion ?? null)');
+        if (!close.length) console.log(`  · 닫힘 판단 ${sz.n}: ${decided}`);
         await sleep(500);
         const leftover = await P.evaluate("document.querySelectorAll('.r135-ghost, .r135-ghost-back').length");
         const wantOpen = sz.pc ? 'pop-in' : 'sheet-up';

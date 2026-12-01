@@ -1827,11 +1827,23 @@ async function r104BgmFlow(browser) {
 
 /** ★ R043 — 단축키(Alt+K·Q·R·A·L·X)를 껐다 → 검사·촬영도 화면의 버튼으로 같은 경로를 탄다 */
 async function openHostSkip(page) {
-  await page.evaluate("[...document.querySelectorAll('.host-tools button')].find(b => b.innerText.trim() === '방장')?.click()");
+  await page.evaluate("[...document.querySelectorAll('[data-host-next], .host-tools button')].find(b => /방장/.test(b.innerText))?.click()");
   await sleep(250);
 }
 async function openHostEnd(page) {
-  const clicked = await page.evaluate("(() => { const b = [...document.querySelectorAll('.host-tools button, .paused-card button')].find(b => /종료/.test(b.innerText)); b?.click(); return Boolean(b); })()");
+  // ★★★ R135 H — [종료]는 카드에서 빠져 방 관리(휴대폰 ☰ · PC ⚙ 탭) "게임 종료 ›" · 일시정지 카드의 [종료]는 그대로
+  let clicked = await page.evaluate("(() => { const b = [...document.querySelectorAll('.paused-card button')].find(b => /종료/.test(b.innerText)); b?.click(); return Boolean(b); })()");
+  if (!clicked) {
+    const mobile = await page.evaluate("document.documentElement.classList.contains('ui-mobile')");
+    if (mobile) await page.evaluate("document.querySelector('#menu-btn')?.click()");
+    else {
+      await page.evaluate("document.querySelector('[data-gear-btn]')?.click()");
+      await sleep(250);
+      await page.evaluate("document.querySelector('[data-gear-tab=\"manage\"]')?.click()");
+    }
+    await sleep(300);
+    clicked = await page.evaluate("(() => { const b = document.querySelector('[data-manage=\"end\"]'); b?.click(); return Boolean(b); })()");
+  }
   if (!clicked) console.log('  ★ 종료 버튼을 찾지 못했다');
   await sleep(250);
 }
@@ -4259,13 +4271,13 @@ async function r067BgmFlow(browser) {
   const p3 = r067BgmAt(Q, '③ 퀴즈 판 첫 미니게임');
   await Q.evaluate("[...document.querySelectorAll('button')].find((b) => b.innerText.trim() === '게임 시작')?.click()");
   for (let i = 0; i < 3; i += 1) {
-    const ok = await Q.waitFor("[...document.querySelectorAll('.host-tools button')].some((b) => b.innerText.includes('방장'))", 60000).catch(() => false);
+    const ok = await Q.waitFor("[...document.querySelectorAll('[data-host-next], .host-tools button')].some((b) => b.innerText.includes('방장'))", 60000).catch(() => false);
     if (!ok) break;
     await sleep(400);
-    await Q.evaluate("[...document.querySelectorAll('.host-tools button')].find((b) => b.innerText.includes('방장'))?.click()");
+    await Q.evaluate("[...document.querySelectorAll('[data-host-next], .host-tools button')].find((b) => b.innerText.includes('방장'))?.click()");
     await sleep(400);
     await Q.evaluate("[...document.querySelectorAll('button')].filter((b) => !b.classList.contains('skip-btn') && b.innerText.trim() === '넘기기').pop()?.click()");
-    await Q.waitFor("![...document.querySelectorAll('.host-tools button')].some((b) => b.innerText.includes('방장'))", 20000).catch(() => false);
+    await Q.waitFor("![...document.querySelectorAll('[data-host-next], .host-tools button')].some((b) => b.innerText.includes('방장'))", 20000).catch(() => false);
   }
   await p3;
   Q.close();
@@ -10410,7 +10422,7 @@ async function r066ResultFlow(browser) {
   await setQuestionCount(H, 3);
   await H.evaluate("[...document.querySelectorAll('button')].find((b) => b.innerText.trim() === '게임 시작')?.click()");
   for (let i = 0; i < 3; i += 1) {
-    await H.waitFor("document.querySelector('.question-card .host-tools button') !== null || document.querySelector('.result-card') !== null", 60000).catch(() => false);
+    await H.waitFor("document.querySelector('.question-card [data-host-next]') !== null || document.querySelector('.result-card') !== null", 60000).catch(() => false);
     if (await H.evaluate("document.querySelector('.result-card') !== null")) break;
     await openHostSkip(H);
     await H.evaluate("document.querySelector('.confirm-modal[data-kind=\"host-skip\"] .confirm-actions button.primary')?.click()");
@@ -12576,19 +12588,20 @@ async function socialFlow(browser) {
     await snap(guest, `45-menu-${s.n}`);
     record(`★ A-3 모바일 ${s.w} — ☰ 안에 알림이 없다 · 친구 숫자 1`, await guest.evaluate("(() => { const items = [...document.querySelectorAll('.menu-item')].map((b) => b.innerText); return !items.some((t) => t.includes('알림')) && items.some((t) => t.includes('친구') && t.includes('1')); })()"));
     const menuBack = await guest.evaluate("getComputedStyle(document.querySelector('.menu-modal').closest('.modal-back')).backgroundColor");
-    record(`★★ B 모바일 ${s.w} — 메뉴(정보 창)는 뒤를 어둡게 하지 않는다`, menuBack === 'rgba(0, 0, 0, 0)', menuBack);
+    // ★★★ R135 F-1 · F-7 — 휴대폰 창은 아래 끝 시트 · 뒤 어둠이 깔린다(옛 R044 "정보 창은 어둡게 하지 않는다"를 바꿈)
+    record(`★★ B → R135 모바일 ${s.w} — 메뉴 창은 뒤를 옅게 어둡게 한다(아래 끝 시트)`, menuBack !== 'rgba(0, 0, 0, 0)', menuBack);
     await realClick(guest, '.menu-item:nth-child(2)');
     await sleep(350);
     await snap(guest, `46-cmp-friends-${s.n}`);
     await probePopup(guest, '.friends-pop', `친구 창 모바일 ${s.w}`);
-    await realClickAt(guest, 10, s.h - 10);
+    await realClickAt(guest, Math.round(s.w / 2), 90); // ★ R135 — 시트가 아래 끝이라 바깥 = 화면 위쪽
     record(`★★ B 모바일 ${s.w} — 친구 창 바깥 누르기 = 닫힘`, await guest.evaluate("document.querySelector('.friends-pop') === null"));
     await realClick(guest, '#people-btn');
     await sleep(350);
     await snap(guest, `46-cmp-people-${s.n}`);
     const pBack = await guest.evaluate("getComputedStyle(document.querySelector('.people-modal').closest('.modal-back')).backgroundColor");
-    record(`★★ B 모바일 ${s.w} — 참여자 창(정보 창)은 뒤를 어둡게 하지 않는다`, pBack === 'rgba(0, 0, 0, 0)', pBack);
-    await realClickAt(guest, 10, s.h - 10);
+    record(`★★ B → R135 모바일 ${s.w} — 참여자 창은 뒤를 옅게 어둡게 한다(아래 끝 시트)`, pBack !== 'rgba(0, 0, 0, 0)', pBack);
+    await realClickAt(guest, Math.round(s.w / 2), 90); // ★ R135 — 시트가 아래 끝이라 바깥 = 화면 위쪽
     record(`★★ B 모바일 ${s.w} — 참여자 창 바깥 누르기 = 닫힘`, await guest.evaluate("document.querySelector('.people-modal') === null"));
     await realClick(guest, '#menu-btn');
     await sleep(250);

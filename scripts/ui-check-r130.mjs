@@ -344,11 +344,12 @@ async function playStates(ctx, S, { setAcc, openStart, toggleRoyal, rows }) {
     // 틀린 문제 목록은 원래 스크롤 칸(R124 — 틀린 문제 전부 · 낮은 화면에서 목록 안만 스크롤) — 페이지 스크롤 · 단추는 그대로 게이트
     await one('끝 화면(틀린 문제 3 + 포인트 줄 + 건너뜀 줄)', '[data-solo-again],[data-solo-lobby]', z, ['solo-wrongs']);
     // ★ R131 E-2 — "+ 띠 nP" 덩어리가 한 줄인가(조각 상자들의 위 끝이 하나) · 360 폭에서 두 줄로 꺾였다(R130 사진 r130-end-360x600)
-    const nb = await S.evaluate("(() => { const e = document.querySelector('[data-solo-earned-beltline]'); return e ? new Set([...e.getClientRects()].map((r) => Math.round(r.top))).size : -1; })()");
+    // ★★★ R135 C — 포인트 줄은 "+nP" 칸(내역은 창) → 세 칸이 한 줄 · 띠 줄이 한 줄인가로 잰다
+    const nb = await S.evaluate("(() => { const st = [...document.querySelectorAll('.solo-stats > .solo-stat')]; if (!st.length) return -1; const tops = new Set(st.map((e) => Math.round(e.getBoundingClientRect().top))).size; const strip = document.querySelector('.solo-strip'); const sl = strip ? new Set([...strip.children].map((c) => Math.round(c.getBoundingClientRect().top + c.getBoundingClientRect().height / 2) )).size : 1; return tops === 1 && sl <= 2 ? 1 : 2; })()");
     beltLines.push(`${z.w}×${z.h}:${nb}`);
   }
   const met = beltLines.filter((x) => !x.endsWith(':-1'));
-  record(`★★ R131 E-2 끝 화면 "+ 띠 nP" 한 줄(크기 ${met.length})${met.length ? '' : ' (이번 판에서 띠 포인트 없음)'}`, met.length > 0 && met.every((x) => x.endsWith(':1')), beltLines.join(' '));
+  record(`★★ R131 E-2 → R135 C 끝 화면 세 칸 한 줄 · 띠 줄 한 줄(크기 ${met.length})`, met.length > 0 && met.every((x) => x.endsWith(':1')), beltLines.join(' '));
   if (!process.env.R130_NO_SHOTS) {
     for (const z of [GATE_SIZES[0], GATE_SIZES[4], GATE_SIZES[8], GATE_SIZES[6]]) {
       await resize(z);

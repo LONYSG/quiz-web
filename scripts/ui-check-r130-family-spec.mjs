@@ -44,6 +44,8 @@ export function compareFamily(sig, where) {
     if (role === 'button' && /(sum-cell|solo-stat|solo-strip|cap-btn)/.test(s.cls)) continue;
     if (role === 'button' && s.iconOnly) role = 'icon-btn'; // 글 없는 아이콘 단추(정원 − · +)
     if (role === 'frame' && (!/(sheet-frame|modal|ach-all-modal|notices-pop)/.test(s.cls) || /mg-cat/.test(s.cls))) continue;
+    // ★ R135 G-4 — 네 칸 숫자 상자의 숨은 입력(보이지 않는다 · 칸 그림이 보인다)
+    if (/pinbox-input/.test(s.cls)) continue;
     const f = FAMILY[role];
     if (!f) continue;
     const why = [];

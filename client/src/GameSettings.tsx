@@ -523,6 +523,7 @@ export default function GameSettings({
           type="button"
           className="sum-cell"
           data-sum={c.k}
+          data-wrap-ok
           aria-haspopup="dialog"
           aria-label={`${c.name} ${c.val} — ${editable ? '바꾸기' : '보기'}`}
           title={c.k === 'topics' ? topicNames(topics) : undefined}

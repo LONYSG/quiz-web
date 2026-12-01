@@ -381,7 +381,7 @@ async function roomPart(ctx, site, rows) {
         if (process.env.R130_PROBE && t === 'pastel' && !ok) console.log(`  · ${lab} ${sz.w}×${sz.h}\n${await st.page.evaluate(PROBE_JS(st.primary.split(',')[0]))}`);
         if (process.env.R132_DUMP && t === 'pastel') console.log(`  · ${lab} ${sz.w}×${sz.h} 줄 높이: ` + (await st.page.evaluate(`[...document.querySelectorAll('.room-head, .lobby-card > *, .settings > *, .chat-card, .chat-card > *')].filter((e) => e.getClientRects().length).map((e) => { const r = e.getBoundingClientRect(); return (typeof e.className === 'string' ? e.className.split(/\\s+/).slice(0, 2).join('.') : e.tagName) + ' ' + Math.round(r.top) + '+' + Math.round(r.height); }).join(' | ')`)));
         rows.push({ label: lab, size: `${sz.w}×${sz.h}`, theme: t, sh: m.sh, ih: m.ih, primary: m.primary, spare: spare(m), clippedBy: m.clippedBy, inner: m.inner.join(' ; ') + ((m.cut ?? []).length ? ' 말줄임 ' + m.cut.join(',') : ''), ok });
-        if (!ok) bad.push(`${sz.w}×${sz.h} ${t}: sh ${m.sh}/ih ${m.ih} · 단추 ${m.primary} · 잘림 ${m.clippedBy ?? '-'} · 안쪽 ${m.inner.join(',') || '-'}${(m.cut ?? []).length ? ' · 말줄임 ' + m.cut.join(',') : ''}`);
+        if (!ok) bad.push(`${sz.w}×${sz.h} ${t}: sh ${m.sh}/ih ${m.ih} · 단추 ${m.primary} · 잘림 ${m.clippedBy ?? '-'} · 안쪽 ${m.inner.join(',') || '-'}${(m.cut ?? []).length ? ' · 말줄임 ' + m.cut.join(',') : ''}${(m.m135 ?? []).length ? ' · M ' + m.m135.slice(0, 4).join(' | ') : ''}`);
         if (TALL.has(sz.n) && (sigTag || sigBase) && !st.open) {
           const k = `${lab}|${sz.n}|${t}`;
           const v = JSON.parse(await st.page.evaluate(SIG_JS));

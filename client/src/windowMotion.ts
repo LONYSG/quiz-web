@@ -10,7 +10,7 @@
 //      · 움직임 줄이기(prefers-reduced-motion) · 사무실 테마는 그림자 없음
 // =============================================================================
 
-const WIN = '.modal, .sheet-frame, .seat-card';
+const WIN = '.modal, .sheet-frame';
 const rects = new WeakMap<Element, DOMRect>();
 
 function remember(el: Element): void {
@@ -114,7 +114,11 @@ export function installWindowMotion(): void {
       }
     }
     added.forEach(watch);
-    if (!removed.length || added.length || quiet()) return;
+    if (!removed.length) return;
+    // 검사용 기록(마지막 판단 — ui-check --r135=motion 이 읽는다)
+    const why = added.length ? 'swap' : quiet() ? 'quiet' : 'ghost';
+    (window as unknown as { __qwWinMotion?: unknown }).__qwWinMotion = { why, removed: removed.length, rects: removed.filter((x) => rects.has(x.w)).length, at: Date.now() };
+    if (why !== 'ghost') return;
     for (const { w, back } of removed) ghost(w, back || document.documentElement.classList.contains('ui-mobile'));
   });
   mo.observe(document.body, { childList: true, subtree: true });

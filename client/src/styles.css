@@ -1697,7 +1697,7 @@ button.primary kbd {
   border: calc(var(--bw) + 0.5px) solid var(--border);
   border-radius: var(--radius-sm);
   box-shadow: var(--shadow);
-  /* ★ R135 F-7 — 창 움직임은 "R135 F-7" 한 곳 */
+  animation: slide-up 220ms var(--ease-pop); /* 자리 칸이 나타나는 움직임 — 창이 아니다(R135 F-7 갈래) */
 }
 /* ★ 빈 칸 — 글자 없는 흐린 카드 (배치가 출렁이지 않게 자리만 지킨다) */
 .seat-card.empty {
@@ -2185,6 +2185,16 @@ button.skip-btn.voted {
 }
 .next-row button {
   margin-top: 0;
+}
+/* ★ R135 M-3 — 결과 화면 [다시 하기] · [로비로] 같은 높이 · 같은 세로 가운데(옛 54 · 42) */
+.next-row > button {
+  height: 48px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 0;
+  padding-bottom: 0;
 }
 .next-row .note {
   margin: 0;
@@ -11368,7 +11378,7 @@ button.preset.shake {
   display: grid;
   justify-items: center;
   gap: 6px;
-  margin-top: 6px;
+  margin-top: 0; /* ★ R135 A-4 — 카드 덩어리 사이는 --gap-block 하나 */
 }
 /* 표지 — PC ≈360px · 짧은 화면은 높이에 맞춰 · 폰은 판 칸 너비 */
 .song-cover {
@@ -11450,7 +11460,7 @@ button.preset.shake {
 /* 힌트 줄 — 노래는 초성 한 줄(일반 힌트 칸 없음) */
 .q-hints.song-hints {
   min-height: 1.9rem;
-  margin-top: 6px;
+  margin-top: 0; /* ★ R135 A-4 */
 }
 /* 공개 — 제목 크게 · 가수 한 단계 작게 · 칩 한 줄 · 맞힌 사람 줄 */
 .song-reveal-main {
@@ -11678,6 +11688,7 @@ button.preset.shake {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   column-gap: 14px;
+  row-gap: var(--gap-block); /* ★ R135 A-4 — 격자 꼴(PC 노래 공개)도 덩어리 사이 하나 */
   align-content: start;
 }
 :where(.ui-pc) .room .center-main > .question-card:has(> .song-play):has(> .reveal) > * {
@@ -11687,7 +11698,7 @@ button.preset.shake {
   grid-column: 1;
   grid-row: 2;
   align-self: center;
-  margin-top: 10px;
+  margin-top: 0;
 }
 :where(.ui-pc) .room .center-main > .question-card:has(> .song-play):has(> .reveal) > .reveal {
   grid-column: 2;
@@ -11730,9 +11741,7 @@ button.preset.shake {
 :where(.ui-pc) .room.fit-tight .reveal.has-winner {
   row-gap: 2px;
 }
-:where(.ui-pc) .room.fit-tight .center-main > .question-card:has(> .song-play):has(> .reveal) > .song-play {
-  margin-top: 4px;
-}
+
 /* 노래 결과 곡 목록 — 맞춤 ② 에서 한 줄 높이(안에서 스크롤 — 순위 목록과 같은 꼴) · 채팅 6줄이 먼저 */
 :where(.ui-pc) .room.fit-tight .song-result-list {
   /* ★ R102 — 3.6rem(1.5줄 — 둘째 줄이 반만 보였다) → 딱 한 줄 · 위 여백 줄임 */
@@ -12740,8 +12749,7 @@ button.solo-royal-btn { margin: 0; min-width: 3.4em; }
   to { opacity: 0; }
 }
 .modal,
-.sheet-frame,
-.seat-card {
+.sheet-frame {
   animation: pop-in var(--win-dur) var(--win-ease);
 }
 .modal-back {
@@ -12766,7 +12774,7 @@ button.solo-royal-btn { margin: 0; min-width: 3.4em; }
   border-radius: var(--radius) var(--radius) 0 0 !important;
   border-bottom-width: 0 !important;
 }
-:where(.ui-mobile) :is(.modal, .sheet-frame, .seat-card) {
+:where(.ui-mobile) :is(.modal, .sheet-frame) {
   animation-name: sheet-up;
 }
 /* 손잡이 선(휴대폰 창 맨 위 가운데) */
