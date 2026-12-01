@@ -442,6 +442,7 @@ export async function liarPart(ctx) {
   const ids = await withPg(async (c) => new Map((await c.query('SELECT login_id, id::text FROM accounts WHERE login_id = ANY($1)', [bots.map((b) => b.login)])).rows.map((r) => [r.login_id, r.id])));
   const target = ids.get(bots[0].login);
   const done = new Set();
+  const voteNow = [];
   for (const [i, b] of bots.entries()) {
     const me = ids.get(b.login);
     b.s.on('liar.state', (p) => {
@@ -452,7 +453,8 @@ export async function liarPart(ctx) {
       done.add(k);
       if ((v.phase === 'describe' || v.phase === 'defense') && v.turn === me) setTimeout(() => b.s.emit('liar.say', { text: '설명 한 줄' }), 200);
       else if (v.phase === 'discuss') setTimeout(() => b.s.emit('liar.discussEnd', { on: true }), 200);
-      else if (v.phase === 'vote' || v.phase === 'revote') setTimeout(() => b.s.emit('liar.vote', { target: me === target ? ids.get(bots[1].login) : target }), 300);
+      // 투표는 H 가 다 잰 뒤에 한꺼번에(모두 고르면 바로 집계 — 먼저 내면 H 의 한 표로 단계가 끝나 버린다)
+      else if (v.phase === 'vote' || v.phase === 'revote') voteNow.push(() => b.s.emit('liar.vote', { target: me === target ? ids.get(bots[1].login) : target }));
     });
   }
   // H 가 라이어 방을 만든다(화면에서)
@@ -511,8 +513,11 @@ export async function liarPart(ctx) {
       if (b2.some((x) => x.nameOver)) bad.push(`${z.w}×${z.h} 긴 닉네임이 단추를 넘침`);
       if (!b2.some((x) => x.check)) bad.push(`${z.w}×${z.h} 고른 단추의 ✓ 안 보임`);
     }
-    // 마지막엔 표적(봇0)을 고른다
+    // 마지막엔 표적(봇0)을 고르고 봇들도 낸다 → 변론 → 최종 투표
+    await touchDevice(H, 1280, 720, false);
+    await sleep(300);
     await realClick(H, `[data-liar-target="${target}"]`);
+    for (const f of voteNow.splice(0)) f();
     record('★★ R134 D-5 라이어 투표 — ✓ 가 나와도 단추 자리 · 크기 그대로 · 10칸 닉네임이 단추 안(360×600 · 390×844 · 1280×720)', bad.length === 0, bad.slice(0, 4).join(' / '));
     const fin = await H.waitFor("document.querySelector('[data-liar-final]') !== null", 60000);
     if (!fin) record('★★ R134 D-5 라이어 — 최종 투표 단계까지', false, `단계 ${await phase()}`);
@@ -529,7 +534,7 @@ export async function liarPart(ctx) {
         await sleep(400);
         const c2 = JSON.parse(await H.evaluate(RECTS('[data-liar-yes], [data-liar-no]')));
         if (a.length !== 2) badF.push(`${z.w}×${z.h} 단추 ${a.length}`);
-        if (!same(a, b2) || !same(a, c2)) badF.push(`${z.w}×${z.h} 고른 뒤 움직임 ${JSON.stringify(a.map((x) => [x.x, x.w]))} → ${JSON.stringify(b2.map((x) => [x.x, x.w]))} → ${JSON.stringify(c2.map((x) => [x.x, x.w]))}`);
+        if (!same(a, b2) || !same(a, c2)) badF.push(`${z.w}×${z.h} 고른 뒤 움직임(x y w h) ${JSON.stringify(a.map((x) => [x.x, x.y, x.w, x.h]))} → ${JSON.stringify(b2.map((x) => [x.x, x.y, x.w, x.h]))} → ${JSON.stringify(c2.map((x) => [x.x, x.y, x.w, x.h]))}`);
         if (a.length === 2 && a[0].h !== a[1].h) badF.push(`${z.w}×${z.h} 두 단추 높이 다름 ${a[0].h}/${a[1].h}`);
       }
       record('★★ R134 D-5 라이어 최종 투표 — [죽인다] [살린다] ✓ 가 오가도 자리 · 크기 그대로 · 같은 높이(360×600 · 390×844 · 1280×720)', badF.length === 0, badF.slice(0, 4).join(' / '));

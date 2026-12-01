@@ -13346,6 +13346,15 @@ button.pop-back {
     padding: 6px 4px;
     gap: 2px;
   }
+  /* 고른 차례 숫자는 카드 위 왼쪽 모서리 딱지(빈 자리 한 줄 29px 를 잡지 않는다 — 고르면 나타나도 카드 높이가 안 바뀐다) */
+  .order-card .order-num {
+    position: absolute;
+    top: 2px;
+    left: 6px;
+    min-height: 0;
+    font-size: 1.05rem;
+    line-height: 1.2;
+  }
 }
 /* 순서대로 — 카드가 남는 높이를 나눠 받는다(44 ~ 88) */
 :where(.ui-mobile) .room[data-state='MINIGAME'] .order-stage .order-card {

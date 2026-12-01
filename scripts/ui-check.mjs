@@ -4558,6 +4558,23 @@ async function r068Touch(page, w, h, on = true) {
   await page.send('Emulation.setEmulatedMedia', { features: on ? [{ name: 'hover', value: 'none' }, { name: 'pointer', value: 'coarse' }] : [] });
 }
 // ── room ────────────────────────────────────────────────────────────────────
+/** ★★ R134 D-2 — R133 · R135 뒤 방식 · 분야 · 미니게임 고르기는 "방 설정" 창(요약 칸 [data-sum]) · 분야 창 안이다(옛 검사는 카드에 나열된 꼴을 전제) — 안 보이면 연다 */
+async function r068Show(H, sel) {
+  const vis = `[...document.querySelectorAll(${JSON.stringify(sel)})].some((e) => e.getClientRects().length > 0)`;
+  if (await H.evaluate(vis)) return true;
+  const key = /data-topic/.test(sel) ? 'topics' : '';
+  await H.evaluate(`(document.querySelector('[data-sum="${key}"]') ?? document.querySelector('[data-sum]'))?.click()`);
+  const ok = await H.waitFor(vis, 3000).catch(() => false);
+  await sleep(250);
+  return ok;
+}
+async function r068HideSets(H) {
+  for (let i = 0; i < 3; i += 1) {
+    if (!(await H.evaluate("document.querySelector('.sheet .sheet-close') !== null"))) break;
+    await H.evaluate("[...document.querySelectorAll('.sheet .sheet-close')].pop()?.click()");
+    await sleep(350);
+  }
+}
 async function r068RoomFlow(browser) {
   const H = await newPage(browser, 'R068-room', true);
   await H.setViewport(1536, 864);
@@ -4586,8 +4603,10 @@ async function r068RoomFlow(browser) {
   for (const [dev, w, h, touch] of R068_DEVS) {
     await r068Touch(H, w, h, touch);
     if (!touch) await H.setViewport(w, h);
+    await r068Show(H, 'button[data-mode="minigame"]');
     await H.evaluate("document.querySelector('button[data-mode=\"minigame\"]')?.click()");
     await sleep(300);
+    await r068Show(H, '[data-mg-catalog-open]');
     if (touch) await tapOn(H, '[data-mg-catalog-open]');
     else await realClick(H, '[data-mg-catalog-open]');
     await H.waitFor("document.querySelector('.mg-cat') !== null", 4000).catch(() => false);
@@ -4596,11 +4615,15 @@ async function r068RoomFlow(browser) {
     await snap(H, `353-catalog-${dev}`);
     await H.evaluate("document.querySelector('.mg-cat .popup-close')?.click()");
     await sleep(200);
+    await r068HideSets(H);
   }
   await r068Touch(H, 1536, 864, false);
   await H.setViewport(1536, 864);
+  await r068Show(H, 'button[data-mode="quiz"]');
   await H.evaluate("document.querySelector('button[data-mode=\"quiz\"]')?.click()");
   await sleep(300);
+  await r068HideSets(H);
+  await r068Show(H, 'button[data-topic="korea"]');
   record('★★★ R068 #69 고르기 — 아이콘 칸 · 체크 칸이 카드 세로 가운데(±2) · 아이콘이 칸 가운데(±1) · 체크 24px · 오른쪽 12px(1536 · 2560 · m390)', Object.values(cat).every((rows) => rows.length === 4 && rows.every((x) => Math.abs(x.art) <= 2 && Math.abs(x.check) <= 2 && x.size === 24 && Math.abs(x.right - 12) <= 1 && x.ico && Math.abs(x.ico[0]) <= 1 && Math.abs(x.ico[1]) <= 1)), JSON.stringify(cat));
 
   // #56 (R069 — 난이도는 셋 중 하나가 되어 끄기가 없다 → 같은 꼴인 분야 버튼으로) — PC 클릭 · m390 터치로 끄기 · 마지막 하나는 이유가 보인다
@@ -4614,6 +4637,7 @@ async function r068RoomFlow(browser) {
   await sleep(400);
   await r068Touch(H, 390, 844, true);
   await sleep(300);
+  await r068Show(H, 'button[data-topic="media"]');
   await tapOn(H, 'button[data-topic="media"]');
   await sleep(500);
   const m1 = JSON.parse(await H.evaluate(tierState));
@@ -4624,8 +4648,9 @@ async function r068RoomFlow(browser) {
   await sleep(150);
   const last = JSON.parse(await H.evaluate("JSON.stringify({ shake: document.querySelector('button[data-topic].shake') !== null, hint: document.querySelector('[data-last-hint]')?.innerText ?? '', on: [...document.querySelectorAll('button[data-topic][aria-pressed=\"true\"]')].map((b) => b.dataset.topic) })"));
   await snap(H, '354-diff-m390-last');
-  await H.evaluate("[...document.querySelectorAll('.topic-row button')].find((b) => b.innerText.trim() === '전체')?.click()");
+  await H.evaluate("[...document.querySelectorAll('.topic-row button, [data-topic-all]')].find((b) => b.innerText.trim() === '전체')?.click()");
   await sleep(300);
+  await r068HideSets(H);
   await r068Touch(H, 1536, 864, false);
   await H.setViewport(1536, 864);
   const offLooksOff = (rows, t) => { const off = rows.find((r) => r.t === t); const on = rows.find((r) => r.on === 'true'); return off && on && off.on === 'false' && off.bd !== on.bd && off.bg !== on.bg && off.fg !== on.fg; };
