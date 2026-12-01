@@ -546,8 +546,13 @@ export async function r135Flow(ctx, part = 'photos') {
           //   같은 맞춤 단계(fit-tight · fit-snug)일 때만 높이를 견준다(맞춤은 덩어리 간격을 함께 줄인다)
           const lastRow = await P.evaluate("(() => { const c = document.querySelector('.question-card'); const f = c?.querySelector(':scope > .q-foot'); const kids = c ? [...c.children].filter((k) => k.getClientRects().length && getComputedStyle(k).position !== 'absolute') : []; return f && kids[kids.length - 1] === f; })()");
           const fitR = await P.evaluate("[...document.querySelector('.room')?.classList ?? []].filter((c) => c.startsWith('fit-')).join(',')");
-          const sameH = qRect[2] && rRect[2] && (qFit !== fitR || Math.abs(qRect[2].h - rRect[2].h) <= 1) && Math.abs(qRect[2].x - rRect[2].x) <= 4 && Math.abs(qRect[2].w - rRect[2].w) <= 8;
-          record(`★★ R135 M-7 문제 중 ↔ 정답 공개 아래 줄 같은 자리 · 같은 높이 ${sz.n}`, Boolean(sameH && lastRow), JSON.stringify({ qRect, rRect, lastRow, qFit, fitR }));
+          // 허락(중간 7): 낮은 휴대폰 맞춤(fit-snug)에서는 정답 공개 줄(글만)이 40 을 잡지 않는다 → 높이는 맞춤이 없을 때만 견준다 ·
+          //   마지막 맞춤(squeeze2)에서는 그 줄을 뺀다(스크롤보다 낫다) → 그때는 "넘침 없음"으로 본다
+          const sq2 = await P.evaluate("document.querySelector('.room')?.classList.contains('squeeze2') ?? false");
+          const sameH = qRect[2] && rRect[2] && (qFit !== fitR || fitR.includes('fit-snug') || Math.abs(qRect[2].h - rRect[2].h) <= 1) && Math.abs(qRect[2].x - rRect[2].x) <= 4 && Math.abs(qRect[2].w - rRect[2].w) <= 8;
+          const noScroll = await P.evaluate('document.documentElement.scrollHeight <= innerHeight');
+          const ok = sq2 ? !rRect[2] && noScroll : Boolean(sameH && lastRow);
+          record(`★★ R135 M-7 문제 중 ↔ 정답 공개 아래 줄 같은 자리 · 같은 높이 ${sz.n}${sq2 ? '(마지막 맞춤 — 줄 뺌 허락)' : ''}`, ok, JSON.stringify({ qRect, rRect, lastRow, qFit, fitR, sq2, noScroll }));
         }
         await touchDevice(P, 1280, 720, false);
       }
