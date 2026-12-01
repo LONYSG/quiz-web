@@ -1,0 +1,78 @@
+[
+{"key":"n7142","verdict":"ok","claims":[
+{"where":"question","text":"니엡스가 찍은 작품으로 지금까지 남아 있는 사진 중 가장 오래된 사진","by":"core"},
+{"where":"hint","text":"촬영법의 세부 내용을 밝히지 않아 영국 왕립학회가 그의 발표 요청을 받아들이지 않았습니다","by":"hintIdea"},
+{"where":"explanation","text":"건물 양쪽에 햇빛이 들어 있습니다","by":"story1"},
+{"where":"explanation","text":"이 때문에 노출 시간이 약 여덟 시간이었을 것으로 오랫동안 추정했습니다","by":"story1"},
+{"where":"explanation","text":"한 연구자는 며칠이 걸렸을 것으로 봤습니다(기록을 살피고 촬영법을 재현)","by":"story1"}],
+"fixes":[],"wikiOnlyBone":true,"minor":false,"why":""},
+{"key":"n7143","verdict":"fix","claims":[
+{"where":"question","text":"탄소 나노튜브로 가시광선을 거의 다 흡수하는 검은 코팅","by":"core","note":"quote 는 'exceptionally high levels' 이고 '거의 다'는 text 에만 있음(care 도 99.965% 는 quote 밖)"},
+{"where":"hint","text":"입체물에 바르면 납작한 면이나 텅 빈 공간처럼 보입니다","by":"hintIdea"},
+{"where":"explanation","text":"빛은 미세한 관들 사이에 갇혀 이리저리 부딪칩니다","by":"story3"},
+{"where":"explanation","text":"빛은 그 사이에서 흡수되고 그 에너지는 결국 열로 흩어집니다","by":"story3"}],
+"fixes":[{"field":"question","span":"가시광선을 거의 다 흡수하는","why":"core quote 는 '매우 높은 수준의 가시광선을 흡수'일 뿐 '거의 다'는 없음","right":"가시광선을 매우 많이 흡수하는","kind":"stronger"}],"wikiOnlyBone":false,"minor":false,"why":"질문의 '거의 다 흡수'가 quote 보다 세다"},
+{"key":"n7144","verdict":"fix","claims":[
+{"where":"question","text":"도로시아 랭이 ... 1936년 사진","by":"core","note":"1936 은 어느 quote 에도 없음(text 에만)"},
+{"where":"question","text":"대공황기의 캘리포니아에서 일자리를 찾아온 농장 노동자들의 처지","by":"core"},
+{"where":"hint","text":"사진가는 촬영한 캠프에 10분만 머물렀다고 회고했습니다","by":"hintIdea"},
+{"where":"explanation","text":"속 여성의 이름은 오랫동안 알려지지 않았습니다","by":"story1"},
+{"where":"explanation","text":"1978년 캘리포니아 지역 신문 기자가 취재하면서 플로렌스 오언스 톰프슨이라는 사실이 드러났습니다","by":"story1"}],
+"fixes":[{"field":"question","span":"1936년","why":"quote 에 연도가 없고 text 만 받침","right":"삭제(또는 quote 에서 연도 확인)","kind":"quote-missing"}],"wikiOnlyBone":true,"minor":false,"why":"질문의 1936년을 받치는 quote 가 없다"},
+{"key":"n7145","verdict":"ok","claims":[
+{"where":"question","text":"프랑스 예술가 이브 클라인이 배합한 선명하고 짙은 파란색","by":"core"},
+{"where":"hint","text":"작가는 이 색이 어떤 차원에도 갇히지 않는다고 표현했습니다","by":"hintIdea"},
+{"where":"explanation","text":"무광 합성수지 결합제가 들어갑니다","by":"story3"},
+{"where":"explanation","text":"결합제가 안료 입자를 떠받쳐 본래의 선명한 색을 최대한 살릴 수 있었습니다","by":"story3"}],
+"fixes":[],"wikiOnlyBone":false,"minor":false,"why":""},
+{"key":"n7147","verdict":"fix","claims":[
+{"where":"question","text":"공격적인 행동을 잠시 줄인다는 관찰을 바탕으로 교정시설 벽에 칠하기도 한 분홍색","by":"core"},
+{"where":"hint","text":"2015년 기준 스위스 교도소와 경찰서의 20퍼센트가 분홍색 수용실을 하나 이상 갖췄습니다","by":"hintIdea"},
+{"where":"explanation","text":"2014년 연구에서는 ... 비교했습니다","by":"story3","note":"quote 에 2014 없음(text 에만)"},
+{"where":"explanation","text":"베이커-밀러 핑크로 칠한 방과 회색 방을 비교","by":"story3","note":"quote 는 'both rooms' 뿐, 회색 방 없음"},
+{"where":"explanation","text":"사흘 뒤 두 방에 있던 사람 모두 공격성이 줄었지만 색에 따른 차이는 없었습니다","by":"story3"}],
+"fixes":[{"field":"explanation","span":"2014년 연구에서는 베이커-밀러 핑크로 칠한 방과 회색 방을 비교했습니다","why":"story3 quote 에 2014 · 회색 방이 없음(text 만 받침)","right":"'한 재검증에서는 두 방을 비교했습니다' 수준으로 quote 안쪽만, 또는 연도 · 회색 삭제","kind":"quote-missing"}],"wikiOnlyBone":true,"minor":false,"why":"해설의 2014년 · 회색 방이 quote 밖"},
+{"key":"n7150","verdict":"ok","claims":[
+{"where":"question","text":"머이브리지가 말이 질주할 때 네 발이 동시에 땅에서 떨어지는 순간을 포착한 연속 사진","by":"core"},
+{"where":"hint","text":"당시 유화에서는 앞발과 뒷발을 앞뒤로 뻗은 모습으로 많이 그렸습니다","by":"hintIdea"},
+{"where":"explanation","text":"네 발이 공중에 뜬 순간 다리가 몸 아래로 모여 있습니다","by":"core"},
+{"where":"explanation","text":"연속 촬영의 첫 사례가 됐습니다","by":"story3"}],
+"fixes":[],"wikiOnlyBone":false,"minor":false,"why":""},
+{"key":"n7161","verdict":"ok","claims":[
+{"where":"question","text":"19세기 말 슐라이어가 게르만계 언어를 바탕으로 만든 초기 국제 보조어","by":"core"},
+{"where":"hint","text":"지리 문서를 자동으로 늘린 덕에 이 언어판 위키백과 문서 수가 한때 에스페란토판을 앞질렀습니다","by":"hintIdea"},
+{"where":"explanation","text":"슐라이어는 잠 못 이루던 밤에 신이 국제 보조어를 만들라고 자신을 불렀다고 믿었습니다","by":"story1"},
+{"where":"explanation","text":"1889년 무렵에 이 언어를 쓰는 모임이 280곳 넘게 생길 만큼 퍼졌습니다","by":"story3"}],
+"fixes":[],"wikiOnlyBone":true,"minor":false,"why":""},
+{"key":"n7163","verdict":"fix","claims":[
+{"where":"question","text":"톨킨이 중간계의 불사하는 엘프들을 위해 만든 여러 언어 중 핀란드어에서 큰 영감을 받은 것","by":"story1"},
+{"where":"hint","text":"엘프들이 스스로를 '말하는 이들'이라는 뜻으로 부릅니다","by":"story2"},
+{"where":"explanation","text":"퀘냐에 큰 영감을 준 언어는 핀란드어였습니다","by":"story1","note":"질문이 이미 말한 사실의 되풀이"},
+{"where":"explanation","text":"톨킨은 라틴어와 고대 영어에도 능통했습니다","by":"story1","note":"곁가지 · 이야기를 끝맺지 않음"}],
+"fixes":[{"field":"explanation","span":"퀘냐에 큰 영감을 준 언어는 핀란드어였습니다. 톨킨은 라틴어와 고대 영어에도 능통했습니다.","why":"첫 문장은 질문과 같은 사실을 되풀이, 둘째는 정답(퀘냐)과 무관한 곁가지라 해설이 이야기로 서지 않음","right":"재료(story2 Quendi='말하는 이들' 등) 안에서 퀘냐가 무엇인지 이야기로 다시 구성","kind":"repeat"}],"wikiOnlyBone":false,"minor":false,"why":"해설이 질문 되풀이 + 곁가지"},
+{"key":"n7165","verdict":"fix","claims":[
+{"where":"question","text":"미국 국제보조어협회가 1937년부터 1951년까지 개발한 인공어","by":"core"},
+{"where":"hint","text":"지지자들은 로망스어를 모어로 쓰는 사람들이 글로 된 문장을 이해할 수 있다고 봤습니다","by":"story1"},
+{"where":"explanation","text":"국제보조어협회의 배경에는 앨리스 밴더빌트 모리스가 있었습니다","by":"none","note":"quote 는 모리스가 관심을 갖게 됐다는 것뿐, 협회를 시작했다/배경이라는 말 없음"},
+{"where":"explanation","text":"그는 1920년대 초에 언어학과 국제 보조어 운동에 관심을 갖게 됐습니다","by":"story2"}],
+"fixes":[{"field":"explanation","span":"국제보조어협회의 배경에는 앨리스 밴더빌트 모리스가 있었습니다","why":"story2 quote 에 협회와의 관계가 없음(text 의 '협회를 시작했다'는 quote 밖). 또 주인공이 정답(인터링구아)이 아니고 이야기가 끝맺지 않음","right":"quote 안쪽 사실로 재구성(관계 단정 삭제)","kind":"outside"}],"wikiOnlyBone":false,"minor":false,"why":"해설의 모리스–협회 관계가 quote 밖, 주인공도 정답 아님"},
+{"key":"n7166","verdict":"fix","claims":[
+{"where":"question","text":"아는 말이 곧 떠오를 것 같은데 일부만 기억나고 끝내 생각해 내지 못하는 일","by":"core"},
+{"where":"hint","text":"윌리엄 제임스가 《심리학의 원리》에서 심리학의 연구 주제로 처음 다뤘습니다","by":"story1","note":"quote 는 '처음 기술했다(first described)'이며 '연구 주제로 처음 다뤘다'는 더 센 말"},
+{"where":"explanation","text":"설단 현상에 해당하는 표현을 51개 언어에서 조사했습니다","by":"story2","note":"누가 조사했는지 없음"},
+{"where":"explanation","text":"그중 45개에는 혀나 입, 목에 빗대어 이 느낌을 표현하는 관용구가 있었습니다","by":"story2"}],
+"fixes":[{"field":"hint","span":"심리학의 연구 주제로 처음 다뤘습니다","why":"story1 quote 는 심리 현상으로 처음 기술했다","right":"심리 현상으로 처음 기술했습니다","kind":"stronger"},{"field":"explanation","span":"설단 현상에 해당하는 표현을 51개 언어에서 조사했습니다","why":"조사의 주체가 없어 해설만 떼어 읽으면 누가 · 무엇을이 서지 않음","right":"조사 주체를 quote 범위에서 밝히거나 '조사한 51개 언어 중'으로 고침","kind":"form"}],"wikiOnlyBone":true,"minor":false,"why":"힌트가 quote 보다 세고 해설에 조사 주체가 없다"},
+{"key":"n7168","verdict":"ok","claims":[
+{"where":"question","text":"실제로 빠진 말소리를 뇌가 채워 넣어 들은 것처럼 느껴지는 현상","by":"core"},
+{"where":"hint","text":"빠진 자리에 그 소리를 덮을 법한 잡음이 들릴 때 일어날 수 있습니다","by":"story1"},
+{"where":"explanation","text":"워런은 1970년 'legislatures'의 /s/ 소리를 기침이나 다른 소리로 바꿔 들려줬습니다","by":"story2"},
+{"where":"explanation","text":"이 실험은 음소 복원 효과를 처음으로 보여 줬습니다","by":"story2"}],
+"fixes":[],"wikiOnlyBone":false,"minor":false,"why":""},
+{"key":"n7169","verdict":"fix","claims":[
+{"where":"question","text":"순간적으로 제시된 글자는 홀로 나올 때보다 낱말 속에 있을 때 더 잘 읽힌다","by":"core"},
+{"where":"hint","text":"카텔이 발견했고","by":"story1"},
+{"where":"hint","text":"이후 라이허가 실험에서 다시 확인했습니다","by":"none","note":"story1 quote 는 카텔 발견뿐, 라이허의 '다시 확인'은 text 에만"},
+{"where":"explanation","text":"라이허의 실험에서 같은 글자 D를 WORD 와 ORWD 에서 봤습니다","by":"story2"},
+{"where":"explanation","text":"WORD 속 D를 더 정확히 알아본 것이 단어 우월 효과입니다","by":"story2"}],
+"fixes":[{"field":"hint","span":"이후 라이허가 실험에서 다시 확인했습니다","why":"quote 는 라이허가 WORD 속 D 를 더 정확히 인식했다는 결과만, '카텔 발견을 다시 확인'은 text 에만 있음","right":"라이허가 실험으로 보였다 수준으로 낮춤 또는 삭제","kind":"quote-missing"}],"wikiOnlyBone":false,"minor":false,"why":"힌트의 '다시 확인'이 quote 밖"}
+]
