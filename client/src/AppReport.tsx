@@ -314,7 +314,8 @@ function QReportWindow({ target, onClose }: { target: QTarget; onClose: () => vo
   const [text, setText] = useState(target.initialText ?? '');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
-  const label = target.questionId ? `#${target.questionId}` : (target.minigameItem ?? '');
+  // ★★★ R135 A-2 — 문제 번호(#1234)는 보이지 않는다(보내는 데이터에는 그대로) · 미니게임 문항 이름은 그대로
+  const label = target.questionId ? '' : (target.minigameItem ?? '');
   const { ctx, recent, device: dev } = target.frozen;
   const send = () => {
     if (busy || (!text.trim() && reasons.length === 0)) return;
@@ -502,7 +503,7 @@ function RecentRow({ t, onPick }: { t: RecentTarget; onPick: () => void }) {
       {t.questionId ? (
         <>
           <span className="rr-head">문제 {t.questionIndex}</span>
-          <span className="mono rr-id">#{t.questionId}</span>
+          {/* ★★★ R135 A-2 — 문제 번호(#id)는 보이지 않는다 */}
           <span className="rr-text dim" title={t.text ?? ''}>
             {t.text}
             {t.text && t.text.length >= 24 ? '…' : ''}

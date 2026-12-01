@@ -10,7 +10,6 @@
 
 import { useEffect, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import PopupClose from './PopupClose.js';
 import Sheet from './Sheet.js';
 
 /**
@@ -62,11 +61,16 @@ export default function ConfirmModal({ title, note, actions, onCancel, kind, she
     return () => window.removeEventListener('keydown', onKey, true);
   }, [onCancel]);
 
+  // ★★★ R135 F-3 (찬종 12-01 사진 7 · 17 — 샘플 F-1) — 묻는 창은 X 없이 [취소] [하는 일] 두 단추(같은 폭 · 48px · 하는 일이 오른쪽 · 색은 그대로)
+  //   바깥 누르기 · Esc = 취소(그대로) · Enter = 하는 일(첫 초점 — R038 그대로)
   const body = (
     <>
       <p className="confirm-title">{title}</p>
       {note && <p className="confirm-note">{note}</p>}
       <div className="confirm-actions" data-arrow-nav>
+        <button type="button" className="confirm-cancel" data-confirm-cancel onClick={onCancel}>
+          취소
+        </button>
         {actions.map((a, i) => (
           <button key={a.label} type="button" className={`primary tone-${a.tone ?? (a.danger ? 'danger' : 'calm')}`} autoFocus={i === 0} onClick={a.onClick}>
             {a.label}
@@ -83,14 +87,11 @@ export default function ConfirmModal({ title, note, actions, onCancel, kind, she
       }}
     >
       {sheet ? (
-        <Sheet id={sheet} className="modal confirm-modal" title="" label={typeof title === 'string' ? title : undefined} role="alertdialog" bare onClose={onCancel} data={{ kind }}>
+        <Sheet id={sheet} className="modal confirm-modal" title="" label={typeof title === 'string' ? title : undefined} role="alertdialog" bare closable={false} onClose={onCancel} data={{ kind }}>
           {body}
         </Sheet>
       ) : (
         <div className="modal confirm-modal" role="alertdialog" aria-modal="true" data-kind={kind}>
-          <div className="pop-head confirm-head">
-            <PopupClose onClose={onCancel} />
-          </div>
           {body}
         </div>
       )}

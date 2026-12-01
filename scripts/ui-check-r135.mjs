@@ -166,7 +166,7 @@ export const M135_JS = `JSON.stringify((() => {
     const cs = getComputedStyle(w);
     const back = w.closest('.modal-back');
     const bcs = back ? getComputedStyle(back) : null;
-    win.push({ el: nm(w), top: Math.round(r.top), bottom: Math.round(r.bottom), left: Math.round(r.left), right: Math.round(r.right), anim: cs.animationName, dur: cs.animationDuration, ease: cs.animationTimingFunction, backAnim: bcs ? bcs.animationName + ' ' + bcs.animationDuration : '-' });
+    win.push({ el: nm(w), swap: w.classList.contains('sheet-swap'), top: Math.round(r.top), bottom: Math.round(r.bottom), left: Math.round(r.left), right: Math.round(r.right), anim: cs.animationName, dur: cs.animationDuration, ease: cs.animationTimingFunction, backAnim: bcs ? bcs.animationName + ' ' + bcs.animationDuration : '-' });
     if (mobile) {
       if (Math.abs(r.bottom - (ih - kb)) > 1.5) bad.push('M-6 창 자리(아래 끝에 안 붙음) ' + nm(w) + ' 아래 ' + Math.round(r.bottom) + ' / 화면 ' + (ih - kb));
       if (r.left > 1 || r.right < iw - 1) bad.push('M-6 창 폭(가득 아님) ' + nm(w) + ' ' + Math.round(r.left) + '~' + Math.round(r.right) + ' / ' + iw);
@@ -217,6 +217,7 @@ export const M135_JS = `JSON.stringify((() => {
 export function winMotionBad(m) {
   const out = [];
   for (const w of m.win ?? []) {
+    if (w.swap && w.anim === 'none') continue; // 창 → 창(같은 자리에서 내용만 바뀜 — R127)
     const want = m.mobile ? R135_SPEC.winAnim.mobile : R135_SPEC.winAnim.pc;
     if (w.anim !== want || w.dur !== R135_SPEC.winDur) out.push(`M-6b 창 움직임 ${w.el} ${w.anim} ${w.dur}(정한 값 ${want} ${R135_SPEC.winDur})`);
   }

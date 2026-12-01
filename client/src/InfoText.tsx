@@ -17,43 +17,15 @@
 // =============================================================================
 
 import { useState } from 'react';
-import { Award, Bug, Coins, Gamepad2, Link, MessageSquareWarning, SkipForward, Smile, User } from 'lucide-react';
-import {
-  ACHIEVEMENTS,
-  BELT_COLORS,
-  BELT_NAMES,
-  DRAW,
-  FEEDBACK_ADOPT_POINTS,
-  LIAR,
-  RULES,
-  SIGNUP_GIFT_POINTS,
-  SOLO,
-  SOLO_ITEMS,
-  SOLO_ROYAL_LABEL,
-  SOLO_ROYAL_MIN_COLOR,
-  SOLO_ROYAL_PRICE,
-  SOLO_ITEM_MAX,
-  SOLO_POINTS_PER_CORRECT,
-  VIDEO_POINTS,
-  SOLO_TIME,
-  SONG_MODE,
-  creditLinesFor,
-  type RoomMode,
-} from '@quiz/shared';
+import { BELT_NAMES, DRAW, FEEDBACK_ADOPT_POINTS, LIAR, RULES, SOLO_ROYAL_MIN_COLOR, VIDEO_POINTS, SONG_MODE, creditLinesFor, type RoomMode } from '@quiz/shared';
 import { siteInfo } from './site.js';
-import Icon from './Icon.js';
 import { EMOJI_HELP_EXTRA, EMOJI_HELP_LINES, openEmojiHelp } from './EmojiHelp.js';
-import { replayTour } from './Tour.js';
-import { MINE, loadShop } from './mine.js';
-import { useWarm } from './warm.js';
-import type { ShopView } from './api.js';
 
 const TABS = [
-  { key: 'play', label: '놀이', icon: Gamepad2 },
-  { key: 'solo', label: '혼자 하기', icon: User },
-  { key: 'points', label: '포인트', icon: Coins },
-  { key: 'emoji', label: '이모티콘', icon: Smile },
-  { key: 'report', label: '제보', icon: MessageSquareWarning },
+  { key: 'play', label: '같이' },
+  { key: 'solo', label: '혼자' },
+  { key: 'points', label: '포인트' },
+  { key: 'emoji', label: '이모티콘' },
 ] as const;
 export type InfoTabKey = (typeof TABS)[number]['key'];
 /** ★ R127 — 안내 창 안의 단계(게임 규칙 · 출처) */
@@ -149,17 +121,7 @@ export default function InfoText({ view: viewP, onView, tab: tabP, onTab }: Prop
   const backLink = !onView;
   const games = GAME_RULES.filter((g) => !site.hidden.modes.includes(g.mode));
   const [game, setGame] = useState<RoomMode>('quiz');
-  // 포인트샵 뽑기 값(테마 값 — 서버 값 · 모든 테마가 같을 때만 숫자로)
-  const shop = useWarm<ShopView>(tab === 'points' ? MINE.shop : null, loadShop, false) ?? null;
-  const prices = [...new Set((shop?.themes ?? []).map((t) => t.price))];
-  const drawPrice = prices.length === 1 ? prices[0]! : null;
-  const soloSec = `${sec(SOLO_TIME.minMs)}~${sec(SOLO_TIME.maxMs)}`;
-  // ★★ R129 — 왕도는 있다 값(띠 색마다 · 가장 싼 값~비싼 값)은 띠가 켜졌을 때만 같은 줄 뒤에
-  const royalPrices = Object.values(SOLO_ROYAL_PRICE).filter((p): p is number => p !== null);
-  const itemPrices =
-    SOLO_ITEMS.map((it) => `${it.label} ${it.price}P`).join(', ') +
-    (site.belt && royalPrices.length ? `, ${SOLO_ROYAL_LABEL} ${Math.min(...royalPrices)}~${Math.max(...royalPrices)}P` : '');
-  const drawOn = !site.hidden.modes.includes('draw');
+  // (★ R135 I-3 — 아이템 값 · 뽑기 값 · 한 문제 시간 줄은 사는 화면 · 판 화면에 보여 뺐다 → 그 값을 읽던 계산도 지웠다)
   if (view === 'rules') {
     const cur = games.find((g) => g.mode === game) ?? games[0]!;
     return (
@@ -209,89 +171,57 @@ export default function InfoText({ view: viewP, onView, tab: tabP, onTab }: Prop
       </div>
     );
   }
+  // ★★★ R135 I (찬종 12-01 사진 15 "보면 누구든지 아는거잖아. 이런 내용은 빼라고 … 딱 보면 아는 내용은 다 빼" — 샘플 I-2)
+  //   탭 = 아이콘 없이 글자만 · 폭을 똑같이 나눈 한 줄(같이 · 혼자 · 포인트 · 이모티콘 — 제보 탭은 뺐다: 남길 줄 "채택 +5P"는 포인트 탭에 있다)
+  //   남기는 것 = 화면만 봐서는 모르는 규칙 · 탭마다 다섯 줄 안쪽 · 링크는 "게임별 규칙" 하나(처음 안내 다시 보기 → 설정 창)
   return (
     <>
       <div className="info-tabs" role="tablist" aria-label="안내">
         {tabs.map((t) => (
           <button key={t.key} type="button" role="tab" aria-selected={tab === t.key} className={tab === t.key ? 'info-tab on' : 'info-tab'} data-info-tab={t.key} onClick={() => setTab(t.key)}>
-            <Icon icon={t.icon} /> {t.label}
+            {t.label}
           </button>
         ))}
       </div>
       {tab === 'play' && (
         <>
           <ul className="info-list" data-info-play>
-            {site.gongbang && <li>공방에서 방을 고르거나 만들어요.</li>}
-            {site.gongbang && <li>잠긴 방은 숫자 4자리로 들어가요.</li>}
-            <li>방 난이도는 초급, 중급, 고급이에요.</li>
-            <li>문제 옆 점 다섯 개가 문제 난이도예요.</li>
             {/* ★★★ R128 — 유튜브 기출 */}
             <li>유튜브 기출 문제는 점수와 포인트가 2배예요.</li>
-            <li>미니게임은 방 설정에서 포함해요.</li>
+            {site.gongbang && <li>초대 링크로 오면 잠긴 방도 바로 들어와요.</li>}
             <li className="pc-only">
-              <Icon icon={SkipForward} /> 넘기기 단축키는 <kbd>Alt+S</kbd>예요.
+              넘기기 단축키는 <kbd>Alt+S</kbd>예요.
             </li>
-            <li>
-              <Icon icon={Link} /> 초대 링크나 6자리 코드로 들어와요.
-            </li>
-            <li>
-              <Icon icon={Award} /> 업적 {ACHIEVEMENTS.length}종 — 프로필 → 전적과 업적
-            </li>
+            <li>업적은 프로필의 전적과 업적에 있어요.</li>
           </ul>
-          <button type="button" className="link-btn info-guide-btn" data-info-rules onClick={() => setView('rules')}>
-            게임 규칙 보기
-          </button>
-          &emsp;
-          <button type="button" className="link-btn info-guide-btn" data-info-tour onClick={() => replayTour()}>
-            처음 안내 다시 보기
+          <button type="button" className="link-btn info-rules-link" data-info-rules onClick={() => setView('rules')}>
+            게임별 규칙
           </button>
         </>
       )}
       {tab === 'solo' && (
         <ul className="info-list" data-info-solo>
-          <li>목숨 {SOLO.LIVES}개, 맞힐수록 어려워져요.</li>
-          <li>한 문제는 {soloSec}초예요.</li>
           <li>화면을 벗어나면 그 문제는 실패예요.</li>
           {/* ★★★ R128 D-4 — 해설 때 일시정지 */}
-          <li>해설에서는 일시정지할 수 있어요. 화면 밖으로 나가도 자동으로 멈추니 언제든지 이어 할 수 있어요.</li>
-          <li className="pc-only">
-            해설에서 <kbd>Enter</kbd>면 바로 다음 문제예요.
-          </li>
-          <li className="mobile-only">해설에서 [다음 문제]로 바로 가요.</li>
-          <li>아이템은 판마다 0~{SOLO_ITEM_MAX}개씩 사요.</li>
-          <li data-info-item-prices>{itemPrices}</li>
+          <li>해설 화면에서는 멈출 수 있어요.</li>
           <li>안 쓴 아이템은 끝나면 돌려받아요.</li>
-          <li className="pc-only">
-            아이템 단축키는 <kbd>Alt+1</kbd>, <kbd>2</kbd>, <kbd>3</kbd>이에요.
-          </li>
           {site.belt && <li>최고 기록이 오르면 띠가 올라요.</li>}
-          {site.belt && <li>띠는 {BELT_COLORS.length}색, 색마다 I~V 단계예요.</li>}
           {site.belt && (
             <li data-info-royal>
-              {BELT_NAMES[SOLO_ROYAL_MIN_COLOR]}부터 '{SOLO_ROYAL_LABEL}'로 쉬운 구간을 건너뛰어요. 건너뛴 문제는 포인트가 없어요.
+              {BELT_NAMES[SOLO_ROYAL_MIN_COLOR]}부터 쉬운 구간을 건너뛸 수 있어요.
             </li>
           )}
         </ul>
       )}
       {tab === 'points' && (
         <div data-info-points>
-          <p className="info-sub dim">버는 법</p>
           <ul className="info-list" data-info-points-earn>
-            <li>같이 하기에서 맞히면 1P예요.</li>
-            {site.solo && <li>혼자 하기에서 맞히면 {SOLO_POINTS_PER_CORRECT}P예요.</li>}
             {/* ★★★ R128 — 유튜브 기출 2배 */}
             <li>유튜브 기출 문제는 {VIDEO_POINTS}P예요(2배).</li>
             {site.solo && site.belt && <li>띠가 오르면 보너스 P예요.</li>}
-            <li>미니게임 1~3위는 보너스 P예요.</li>
             <li>팀전에서 이기면 보너스 P예요.</li>
+            <li>미니게임 1~3위는 보너스 P예요.</li>
             <li>채택된 제보는 +{FEEDBACK_ADOPT_POINTS}P예요.</li>
-            <li>가입 선물로 {SIGNUP_GIFT_POINTS}P를 드려요.</li>
-          </ul>
-          <p className="info-sub dim">쓰는 곳</p>
-          <ul className="info-list" data-info-points-spend>
-            <li>{drawPrice !== null ? `포인트샵 뽑기 한 번 ${drawPrice}P예요.` : '포인트샵에서 이모티콘을 뽑아요.'}</li>
-            {site.solo && <li>혼자 하기 아이템을 사요.</li>}
-            {drawOn && <li>캐치마인드 제시어 다시 뽑기(둘째부터)</li>}
           </ul>
         </div>
       )}
@@ -315,18 +245,6 @@ export default function InfoText({ view: viewP, onView, tab: tabP, onTab }: Prop
             안내 다시 보기
           </button>
         </>
-      )}
-      {tab === 'report' && (
-        <ul className="info-list" data-info-report>
-          <li>
-            <Icon icon={Bug} /> 메뉴의 제보에서 보내요.
-          </li>
-          <li className="pc-only">
-            제보 단축키는 <kbd>Alt+B</kbd>예요.
-          </li>
-          <li>최근 문제나 미니게임을 골라 제보해요.</li>
-          <li>채택된 제보는 +{FEEDBACK_ADOPT_POINTS}P예요.</li>
-        </ul>
       )}
       <button type="button" className="link-btn info-credit" data-credits-open onClick={() => setView('credits')}>
         출처와 라이선스

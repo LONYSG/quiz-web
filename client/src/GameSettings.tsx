@@ -36,7 +36,7 @@ import {
   type GameTopic,
 } from '@quiz/shared';
 import type { RoomSettings } from './useRoom.js';
-import { Check, ChevronRight, Gamepad2 } from 'lucide-react';
+import { Gamepad2 } from 'lucide-react';
 import Sheet from './Sheet.js';
 import { useUiMode } from './uiMode.js';
 import Icon from './Icon.js';
@@ -45,11 +45,11 @@ import MinigameCatalog from './minigame/MinigameCatalog.js';
 import TopicPicker, { loadLists } from './TopicPicker.js';
 import SongSettings, { loadMetas } from './SongSettings.js';
 import Notice from './Notice.js';
+import Switch from './Switch.js';
 import { siteInfo } from './site.js';
-import { ArrowLeftRight } from 'lucide-react';
 import type { RoomKind } from '@quiz/shared';
 import ModeChange from './gongbang/ModeChange.js';
-import { GAME_LINE, KIND_ICON, KIND_LABEL } from './gongbang/kinds.js';
+import { GAME_LINE } from './gongbang/kinds.js';
 
 /** Q-10 확정: UI 에 프리셋을 제공한다 */
 const PRESETS = [50, 100, 200] as const;
@@ -99,9 +99,13 @@ export default function GameSettings({
   const editable = isHost && !settingsLocked;
   const [catOpen, setCatOpen] = usePopup('minigame-catalog');
   const [modeOpen, setModeOpen] = usePopup('gb-mode');
-  // ★★ R133 B — 분야 창(PC · 요약 줄이 연다) · "자세히" 창(휴대폰 — 방식 · 대결 · 분야 · 미니게임)
-  const [topicsOpen, setTopicsOpen] = usePopup('topics');
+  // ★★★ R135 E — "방 설정" 창 하나(PC · 휴대폰 — 방식 · 대결 · 미니게임 · 분야) · 연 칸의 줄로 · 분야 "전체"를 끄면 목록이 펼쳐짐(서버에 보내기 전)
   const [moreOpen, setMoreOpen] = usePopup('room-more');
+  const [focusRow, setFocusRow] = useState<string | null>(null);
+  const [customTopics, setCustomTopics] = useState(false);
+  useEffect(() => {
+    if (!moreOpen) setCustomTopics(false);
+  }, [moreOpen]);
   const mobile = useUiMode() === 'mobile';
   const valid = validateRoomSettings(draft, { trim: siteInfo().trim });
 
@@ -203,32 +207,10 @@ export default function GameSettings({
   );
 
   // ───────────────────────── 줄 부품(PC 카드 · 휴대폰 카드 · "자세히" 창이 같은 부품을 쓴다) ─────────────────────────
-  /** ★★★ R117 — 공방 방: 방 종류 + [모드 바꾸기](방장 · 대기실) */
-  const kindRow = gongbangKind && (
-    <div className="set-row gb-kind-row" data-gb-kind-row={gongbangKind} title={line}>
-      <span className="set-label">방 종류</span>
-      <div className="preset-row mode-now">
-        <span className={`kind-tag k-${gongbangKind}`}>
-          <Icon icon={KIND_ICON[gongbangKind]} /> {KIND_LABEL[gongbangKind]}
-        </span>
-        {isHost && (
-          <button
-            type="button"
-            className="preset"
-            data-gb-mode-btn
-            disabled={!editable}
-            title={editable ? undefined : '이 판이 끝나면 바꿀 수 있어요'}
-            onClick={() => setModeOpen(true)}
-          >
-            <Icon icon={ArrowLeftRight} /> 모드 바꾸기
-          </button>
-        )}
-      </div>
-    </div>
-  );
+  /** (★★★ R117 의 "방 종류 + [모드 바꾸기]" 줄은 ★★★ R135 D-3 이 ☰ → 방 관리 "방 종류 ›"로 옮겼다 — 창(ModeChange)은 그대로 여기서 연다 · popup 'gb-mode') */
   /** 방식 — 공방 캐치 · 라이어 방은 방식 칸이 비어 줄째 숨긴다 · ★ R132 같은 글을 이 줄의 title 로도 */
   const modeRow = (
-    <div className={gongbangKind && !gbQuiz ? 'set-row mode-row gb-hide' : 'set-row mode-row'} title={line}>
+    <div className={gongbangKind && !gbQuiz ? 'set-row mode-row gb-hide' : 'set-row mode-row'} title={line} data-focus-row="mode">
       <span className="set-label">방식</span>
       <div className="preset-row">
         {editable && gongbangKind && !gbQuiz ? null : editable ? (
@@ -255,7 +237,7 @@ export default function GameSettings({
   );
   /** ★★ R123 — 대결: 개인전 / 팀전(캐치 · 라이어는 줄이 없다) */
   const teamRow = !topicM && (
-    <div className="set-row team-row" data-team-row>
+    <div className="set-row team-row" data-team-row data-focus-row="team">
       <span className="set-label">대결</span>
       <div className="preset-row">
         {editable ? (
@@ -419,65 +401,66 @@ export default function GameSettings({
    * ★★ R133 B-2 (찬종 12-01 "'분야'를 저렇게 나열하는 식으로 하지 마" · docs/26 2절 — 여덟 · 여러 개 고름 = 요약 한 줄 + 창)
    *   창 안 = 맨 위 "전체" + 분야 여덟(누를 때마다 바로 반영 — 방 사람 모두에게) · 마지막 하나는 끌 수 없다(흔들림 + 안내 — R068 그대로)
    */
-  const topicList = (
-    <div className="topic-list" role="group" aria-label="분야" data-topic-list>
-      <button type="button" data-topic-all aria-pressed={allTopics} disabled={!editable} className={allTopics ? 'preset active topic-item all' : 'preset topic-item all'} onClick={toggleAll}>
-        <Icon icon={Check} className="topic-check" /> 전체
-      </button>
-      {GAME_TOPICS.map((info) => {
-        const on = topics.includes(info.topic);
-        return (
-          <button
-            key={info.topic}
-            type="button"
-            data-topic={info.topic}
-            aria-pressed={on}
-            disabled={!editable}
-            className={`${on ? 'preset active' : 'preset'} topic-item${shake === info.topic ? ' shake' : ''}`}
-            onClick={() => toggleTopic(info.topic)}
-          >
-            <Icon icon={Check} className="topic-check" /> {info.label}
-          </button>
-        );
-      })}
-      {lastHint === 'topic' && (
-        <Notice name="last-topic">
-          분야는 하나는 남겨야 해요
-          <br />
-          다른 분야를 먼저 켜 주세요
-        </Notice>
-      )}
-    </div>
-  );
-  const topicSum = topicSummary(topics);
-  /** PC — 분야 줄 = "분야  전체 ›" (누르면 창) */
-  const topicRow = mode === 'quiz' && (
-    <div className="set-row topic-sum-row">
-      <span className="set-label">분야</span>
-      <button type="button" className="preset set-more" data-topic-open aria-haspopup="dialog" title={topicNames(topics)} onClick={() => setTopicsOpen(true)}>
-        <span className="set-more-val" data-topic-sum>
-          {topicSum}
+  /**
+   * ★★★ R135 E-2 (찬종 12-01 사진 9 "카테고리를 저런 버튼식으로 나열하니까 굉장히 못생겼어" · 샘플 E-2 · eBay Playbook · SAP Fiori · Baymard —
+   *   고를 것이 많고 여러 개를 고를 때는 알약 나열이 아니라 체크 목록) — "전체" 스위치가 켜져 있으면 목록을 숨기고, 끄면 두 줄 체크 목록이 펼쳐진다.
+   *   ★ 끄는 것만으로는 서버에 아무것도 보내지 않는다(목록만 펼침) — 하나를 빼는 순간 보낸다 · 마지막 하나는 뺄 수 없다(흔들림 + 안내 — R068 그대로)
+   */
+  const allOn = allTopics && !customTopics;
+  const topicBlock = mode === 'quiz' && (
+    <>
+      <div className="set-row topic-sheet-row" data-focus-row="topics">
+        <span className="set-label">분야</span>
+        <span className="set-value" data-topic-sum>
+          {allOn ? '전체' : `${topics.length}개 고름`}
         </span>
-        <Icon icon={ChevronRight} />
-      </button>
-    </div>
+        <Switch
+          checked={allOn}
+          disabled={!editable}
+          label="분야 전체"
+          data={{ 'data-topic-all': '' }}
+          onChange={(on) => {
+            if (on) {
+              setCustomTopics(false);
+              if (!allTopics) toggleAll();
+            } else setCustomTopics(true);
+          }}
+        />
+      </div>
+      {!allOn && (
+        <div className="topic-checks" role="group" aria-label="분야" data-topic-list>
+          {GAME_TOPICS.map((info) => {
+            const on = topics.includes(info.topic);
+            return (
+              <label key={info.topic} className={`topic-check-row${shake === info.topic ? ' shake' : ''}`}>
+                <input type="checkbox" data-topic={info.topic} aria-pressed={on} checked={on} disabled={!editable} onChange={() => toggleTopic(info.topic)} />
+                <span>{info.label}</span>
+              </label>
+            );
+          })}
+          {lastHint === 'topic' && (
+            <Notice name="last-topic">
+              분야는 하나는 남겨야 해요
+              <br />
+              다른 분야를 먼저 켜 주세요
+            </Notice>
+          )}
+        </div>
+      )}
+    </>
   );
-  /** ★★★ R050 — 미니게임 포함 · ★ R123 고르기 버튼 없음(TRIM.minigamePick) */
+  /** ★★★ R050 — 미니게임 포함 · ★ R123 고르기 버튼 없음(TRIM.minigamePick) · ★★★ R135 E-1 — 켬/끔 = 스위치(docs/26 2절 "둘 = 스위치") */
   const mgRow = !topicM && !songM && (
-    <div className="set-row mg-set-row">
+    <div className="set-row mg-set-row" data-focus-row="mg">
       <span className="set-label">미니게임</span>
       <div className="preset-row">
-        {mgOnly ? null : editable ? (
-          <label className="mg-check">
-            <input
-              type="checkbox"
-              checked={shown.minigames === true}
-              onChange={(e) => push({ ...draft, minigames: e.target.checked, minigameKeys: siteInfo().trim.minigamePick ? selectableMinigameKeys() : (draft.minigameKeys ?? selectableMinigameKeys()) })}
-            />
-            포함
-          </label>
-        ) : (
-          <span className={shown.minigames ? 'chip on' : 'chip'}>{shown.minigames ? '포함' : '안 함'}</span>
+        {mgOnly ? null : (
+          <Switch
+            checked={shown.minigames === true}
+            disabled={!editable}
+            label="미니게임 포함"
+            onChange={(on) => push({ ...draft, minigames: on, minigameKeys: siteInfo().trim.minigamePick ? selectableMinigameKeys() : (draft.minigameKeys ?? selectableMinigameKeys()) })}
+          />
         )}
         {!siteInfo().trim.minigamePick && (shown.minigames || mgOnly) && (
           <button
@@ -513,126 +496,88 @@ export default function GameSettings({
   );
   const invalidNote = editable && !valid.ok && <Notice tone="bad" name="invalid">{valid.message}</Notice>;
 
-  // ───────────────────────── 휴대폰: 주인공 = [게임 시작] + 채팅 → 자주 바꾸는 것(문제 수 · 난이도)만 펼치고 나머지는 "자세히" 한 줄 + 창 ─────────────────────────
-  /** "자세히" 줄에 보이는 지금 값(빈 "자세히" 금지 — docs/26 3절) */
-  const moreParts = songM
-    ? [modeName, `분류 ${songCatSummary(songValue.songCategories)}`]
-    : mgOnly
-      ? [modeName, teamOn ? '팀전' : '개인전']
-      : [teamOn ? '팀전' : '개인전', null, shown.minigames ? '미니게임 포함' : '미니게임 끔'];
-  const quizKind = !topicM; // 퀴즈 방(퀴즈 · 노래 · 미니게임만) — 캐치 · 라이어 방은 줄이 적어 "자세히"가 없다
-  const moreRow = quizKind && (
-    <div className="set-row more-row">
-      <span className="set-label">자세히</span>
-      <button
-        type="button"
-        className="preset set-more"
-        data-more-open
-        aria-haspopup="dialog"
-        title={[...moreParts.filter(Boolean), mode === 'quiz' ? `분야 ${topicNames(topics)}` : null].filter(Boolean).join(' · ')}
-        onClick={() => setMoreOpen(true)}
-      >
-        <span className="set-more-val">
-          {moreParts.map((p, i) =>
-            p === null ? (
-              mode === 'quiz' ? (
-                <span key={i}>
-                  {i > 0 ? ' · ' : ''}분야 <span data-topic-sum>{topicSum}</span>
-                </span>
-              ) : null
-            ) : (
-              <span key={i}>
-                {i > 0 ? ' · ' : ''}
-                {p}
-              </span>
-            ),
-          )}
-        </span>
-        <Icon icon={ChevronRight} />
-      </button>
+  // ───────────────────────── ★★★ R135 D (찬종 12-01 사진 8 · 11 "개인전/분야/미니게임 여부 가 구분이 전혀 안되잖아" · 13 "각 기능은 고정된 자리에" · 샘플 D-2) ─────────────────────────
+  //   카드(휴대폰 · PC 같은 꼴 — P-0) = 자주 바꾸는 줄(문제 수 · 난이도 / 캐치 · 라이어는 그 방의 줄) + 요약 칸 셋(대결 | 분야 | 미니게임) · [게임 시작]은 Lobby 가 맨 아래.
+  //   칸을 누르면 "방 설정" 창 하나(누른 칸의 줄로) · 분야 값은 이름 대신 개수(길이가 늘 같다 — "…" 없음) · 방 종류(모드 바꾸기)는 ☰ → 방 관리(G).
+  //   손님에게는 같은 칸(값만) — 누르면 같은 창이 읽기 전용으로.
+  const quizKind = !topicM; // 퀴즈 방(퀴즈 · 노래 · 미니게임만) — 캐치 · 라이어 방은 고를 것이 적어 칸이 없다(D-7)
+  const songCats = songValue.songCategories;
+  const cells: { k: string; name: string; val: string }[] = !quizKind
+    ? []
+    : [
+        ...(songM || mgOnly ? [{ k: 'mode', name: '방식', val: modeName }] : []),
+        { k: 'team', name: '대결', val: teamOn ? '팀전' : '개인전' },
+        ...(mode === 'quiz' ? [{ k: 'topics', name: '분야', val: allTopics ? '전체' : `${topics.length}개` }] : []),
+        ...(songM ? [{ k: 'song', name: '분류', val: songCats.length === SONG_CATEGORIES.length ? '전체' : `${songCats.length}개` }] : []),
+        ...(mode === 'quiz' ? [{ k: 'mg', name: '미니게임', val: shown.minigames ? '켬' : '끔' }] : []),
+      ];
+  const openAt = (k: string) => {
+    setFocusRow(k);
+    setMoreOpen(true);
+  };
+  const sumCells = cells.length > 0 && (
+    <div className="sum-cells" role="group" aria-label="방 설정 요약" data-sum-cells>
+      {cells.map((c) => (
+        <button
+          key={c.k}
+          type="button"
+          className="sum-cell"
+          data-sum={c.k}
+          aria-haspopup="dialog"
+          aria-label={`${c.name} ${c.val} — ${editable ? '바꾸기' : '보기'}`}
+          title={c.k === 'topics' ? topicNames(topics) : undefined}
+          onClick={() => openAt(c.k)}
+        >
+          <small>{c.name}</small>
+          <b data-topic-sum={c.k === 'topics' ? '' : undefined}>{c.val}</b>
+        </button>
+      ))}
     </div>
   );
 
   return (
     <div className={editable ? 'settings' : 'settings readonly'} data-settings-mode={mode} data-settings-ui={mobile ? 'mobile' : 'pc'}>
-      {mobile ? (
-        <>
-          {kindRow}
-          {!gongbangKind && modeRow}
-          {topicM && gameLine}
-          {liarRows}
-          {drawTopics}
-          {roundsRow}
-          {song('count')}
-          {countRow}
-          {shortageNote}
-          {levelRow}
-          {moreRow}
-        </>
-      ) : (
-        <>
-          {kindRow}
-          {modeRow}
-          {gameLine}
-          {teamRow}
-          {liarRows}
-          {drawTopics}
-          {song('all')}
-          {roundsRow}
-          {countRow}
-          {shortageNote}
-          {levelRow}
-          {topicRow}
-          {mgRow}
-        </>
-      )}
+      {!gongbangKind && modeRow}
+      {liarRows}
+      {drawTopics}
+      {roundsRow}
+      {song('count')}
+      {countRow}
+      {shortageNote}
+      {levelRow}
+      {sumCells}
       {mgSlotsNote}
       {invalidNote}
       {modeOpen && gongbangKind && <ModeChange current={gongbangKind} onPick={toKind} onClose={() => setModeOpen(false)} />}
       {catalog}
-      {topicsOpen && (
-        <SetSheet id="topics" title="분야" onClose={() => setTopicsOpen(false)}>
-          {topicList}
-        </SetSheet>
-      )}
-      {moreOpen && (
-        <SetSheet id="room-more" title="자세히" onClose={() => setMoreOpen(false)}>
-          {/* 코드 방(공방 아님)은 방식 줄이 카드에 있다 → 창에는 공방 퀴즈 방만 */}
+      {moreOpen && quizKind && (
+        <SetSheet id="room-more" title="방 설정" focus={focusRow} onClose={() => setMoreOpen(false)}>
+          {/* E-1 차례: 방식(+ 한 줄 설명) · 대결 · 미니게임 · 분야 / 노래: 방식 · 대결 · 분류 · 연대 … — 코드 방(공방 아님)은 방식 줄이 카드에 있다 */}
           {gbQuiz && modeRow}
-          {gameLine}
+          {gbQuiz && gameLine}
           {teamRow}
           {song('rest')}
-          {mode === 'quiz' && (
-            <div className="set-row topic-sheet-row">
-              <span className="set-label">분야</span>
-              <span className="dim set-more-val">{topicSum}</span>
-            </div>
-          )}
-          {mode === 'quiz' && topicList}
           {mgRow}
+          {topicBlock}
         </SetSheet>
       )}
     </div>
   );
 }
 
-/** 분야 요약 — 전부면 "전체" · 아니면 앞 둘 + "외 n"(docs/26 3절 · R133 B-2) */
-export function topicSummary(topics: readonly string[]): string {
-  const names = GAME_TOPICS.filter((t) => topics.includes(t.topic)).map((t) => t.label);
-  if (names.length === GAME_TOPICS.length) return '전체';
-  return `${names.slice(0, 2).join(' · ')}${names.length > 2 ? ` 외 ${names.length - 2}` : ''}`;
-}
+/** 분야 이름 전부(요약 칸 title) — ★ R135 D-2 칸의 값은 개수만("전체" · "4개") */
 function topicNames(topics: readonly string[]): string {
   const names = GAME_TOPICS.filter((t) => topics.includes(t.topic)).map((t) => t.label);
   return names.length === GAME_TOPICS.length ? '전체' : names.join(', ');
 }
-function songCatSummary(cats: readonly string[]): string {
-  const names = SONG_CATEGORIES.filter((c) => cats.includes(c.key)).map((c) => c.label);
-  return names.length === SONG_CATEGORIES.length ? '전체' : names.join(' · ');
-}
 
-/** ★★ R133 — 설정 창(창 틀 하나 Sheet · R127 자리 규칙 — 연 줄 아래 · 오른쪽 끝) */
-function SetSheet({ id, title, onClose, children }: { id: string; title: string; onClose: () => void; children: ReactNode }) {
+/** ★★ R133 — 설정 창(창 틀 하나 Sheet) · ★ R135 D-2 — 연 칸의 줄(data-focus-row)이 보이게 */
+function SetSheet({ id, title, focus = null, onClose, children }: { id: string; title: string; focus?: string | null; onClose: () => void; children: ReactNode }) {
+  useEffect(() => {
+    if (!focus) return;
+    const t = window.setTimeout(() => document.querySelector(`.set-sheet [data-focus-row="${focus}"]`)?.scrollIntoView({ block: 'nearest' }), 30);
+    return () => window.clearTimeout(t);
+  }, [focus]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;

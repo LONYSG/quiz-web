@@ -10,7 +10,7 @@
 // ★ 최대 10명이 스크롤 없이 한 화면 (한 줄 약 46px)
 // =============================================================================
 
-import { useEffect, type ReactNode } from 'react';
+import { useEffect } from 'react';
 import { BeltOf } from './gongbang/Belt.js';
 import { createPortal } from 'react-dom';
 import { nicknameFits } from '@quiz/shared';
@@ -18,7 +18,7 @@ import Avatar from './Avatar.js';
 import FitText from './FitText.js';
 import type { PlayerView } from './useRoom.js';
 import Icon from './Icon.js';
-import { Crown } from 'lucide-react';
+import { Crown, Lock } from 'lucide-react';
 import PopupClose from './PopupClose.js';
 import DeviceIcon from './DeviceIcon.js';
 import { TeamTag } from './Team.js';
@@ -36,12 +36,12 @@ interface Props {
   /** ★ R043 C — 누를 수 있는 사람 (방장: 모두 · 아니면 친구 신청할 수 있는 사람) */
   canPick: (accountId: string) => boolean;
   onClose: () => void;
-  /** ★ R117 — 공방 방: 정원 표시 · 정원/잠금 바꾸기(children) */
+  /** ★★★ R135 G-1 — 공방 방: 제목 옆 "참여자 1 / 8" + 잠겼으면 자물쇠(정원 · 잠금 바꾸기는 ☰ → 방 관리) */
   maxPlayers?: number;
-  children?: ReactNode;
+  locked?: boolean;
 }
 
-export default function PeoplePanel({ players, myAccountId, isHost, showScore, rankOf, rateOf, experiencedIds, onPick, canPick, onClose, children }: Props) {
+export default function PeoplePanel({ players, myAccountId, isHost, showScore, rankOf, rateOf, experiencedIds, onPick, canPick, onClose, maxPlayers, locked = false }: Props) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
@@ -66,7 +66,20 @@ export default function PeoplePanel({ players, myAccountId, isHost, showScore, r
     >
       <div className="modal people-modal" role="dialog" aria-label="참여자">
         <div className="pop-head">
-          <p className="pop-title">참여자 {players.length}명</p>
+          <p className="pop-title" data-people-title>
+            {maxPlayers ? (
+              <>
+                참여자 <span className="mono">{players.length} / {maxPlayers}</span>
+                {locked && (
+                  <span className="people-lock" aria-label="잠긴 방" title="잠긴 방">
+                    <Icon icon={Lock} />
+                  </span>
+                )}
+              </>
+            ) : (
+              <>참여자 {players.length}명</>
+            )}
+          </p>
           <PopupClose onClose={onClose} />
         </div>
         <ul className="people-list">
@@ -119,7 +132,6 @@ export default function PeoplePanel({ players, myAccountId, isHost, showScore, r
           })}
         </ul>
         {players.some((p) => p.accountId !== myAccountId && canPick(p.accountId)) && <p className="people-tip dim">{isHost ? '사람을 누르면 친구 신청, 강퇴, 차단' : '사람을 누르면 친구 신청'}</p>}
-        {children}
       </div>
     </div>,
     document.body,

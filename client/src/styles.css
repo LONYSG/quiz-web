@@ -23,6 +23,16 @@
     'Segoe UI', 'Noto Sans KR', sans-serif;
   --font-mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
   --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* ★★★ R135 0-2 (찬종 12-01 "마진이 전체적으로 엉망진창이야" · "카드 형식 많이 쓰는데 마진 등 ui 통일해") — 간격은 이 셋만 쓴다
+     카드 · 창 안쪽 여백 하나 · 카드 안 덩어리 사이 세로 간격 하나 · 설정 줄 이름 칸 폭 하나(방 대기 · 방 설정 창 · 방 만들기 · 설정 창) */
+  --pad-card: 15px;
+  --gap-block: 12px;
+  --label-w: 4.6em;
+  /* ★★★ R135 F-7 ("통일성이 중요해") — 창 열림 · 닫힘 움직임 하나(휴대폰 = 아래에서 올라옴 · PC = 제자리에서 커짐) · 속도 하나 · 곡선 하나
+     단추 옆 작은 칸(이모티콘 고르기 · 색 고르기 · 말풍선 · 토스트)은 창이 아니다 — pop-in 그대로 · 속도 하나(--pop-dur) */
+  --win-dur: 220ms;
+  --win-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --pop-dur: 140ms;
 }
 
 /* ── ★ 테마 1: 파스텔 (기본) — 캐치마인드 쪽. 크림 바탕 · 보라·분홍 포인트 · 큰 둥글기 ───── */
@@ -208,7 +218,7 @@ h2::before {
   background: var(--surface);
   border: var(--bw) solid var(--border);
   border-radius: var(--radius);
-  padding: 16px 18px;
+  padding: var(--pad-card); /* ★ R135 0-2 — 옛 16px 18px · 카드 · 창 안쪽 여백 하나 */
   margin-bottom: 16px;
   box-shadow: var(--shadow);
 }
@@ -712,7 +722,7 @@ form button[type='submit'] {
   border: var(--bw) solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow-pop);
-  animation: pop-in 180ms var(--ease-pop);
+  /* ★ R135 F-7 — 창 움직임은 "R135 F-7" 한 곳 */
   font-size: 0.85rem;
 }
 .prefs-title {
@@ -873,7 +883,13 @@ form button[type='submit'] {
   background: var(--q-bg);
   border: calc(var(--bw) + 1px) solid var(--q-border);
   box-shadow: var(--shadow-pop);
-  padding-top: 20px;
+  /* ★★★ R135 A-4 (찬종 12-01 사진 10 "문제 - 시간바 - 힌트 - 초성 - 가로선 - 넘기기 버튼 사이 간격이 다 다른거 같아") —
+     카드 안 덩어리(위 줄 · 문제 · 시간 막대 · 힌트 · 정답 공개 · 아래 줄)는 세로로 쌓고 사이는 --gap-block 하나 · 덩어리 자신의 위아래 여백은 0
+     (옛: 덩어리마다 margin 4 · 8 · 10 · 14 와 힌트 줄 min-height 2.5rem · 1.95rem 이 섞여 사이가 제각각이었다) · 위 색띠(6px)만큼 위 여백을 더한다 */
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-block);
+  padding: calc(var(--pad-card) + 6px) var(--pad-card) var(--pad-card);
 }
 /* ★ 위쪽 색띠 — 문제 영역이 바탕과 확실히 구분된다 (건우: "티가 안 난다") */
 .question-card::before {
@@ -887,12 +903,43 @@ form button[type='submit'] {
   border-color: var(--bad);
 }
 
+/* ★★★ R135 A-1 (찬종 12-01 사진 2 "기출 x2 딱지 때문인지 카테고리, 난이도 문구가 다 짤려있어" — 샘플 A-2) — 문제 카드 위 줄 한 꼴(같이 하기 · 혼자 하기 · 정답 공개 같은 부품)
+   `순번 알약 · 분야(글자만 · 강조색) · 난이도 점 다섯(휴대폰은 글자 없이 — aria-label) · 기출 딱지(휴대폰 "▶ ×2") · (빈칸) · 남은 시간`
+   어느 칸도 줄어들지 않는다(옛: 칸마다 flex-shrink 로 "문" · "쉬" 한 글자까지 찌그러졌다 — 줄임표도 없이) · 줄 아래 간격은 카드의 덩어리 간격(--gap-block) */
 .q-head {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+}
+.q-head > * {
+  flex: 0 0 auto;
+}
+.q-head > .q-timer {
+  margin-left: auto;
+}
+.q-head > .badge.cat,
+.q-head > .badge.grade-pill {
+  background: none;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+}
+.q-head > .badge.cat {
+  color: var(--accent);
+  font-weight: 800;
+}
+.q-head > .badge.grade-pill {
+  display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-bottom: 10px;
+}
+:where(.ui-mobile) .q-head > .badge.grade-pill .grade-word,
+:where(.ui-mobile) .q-head > .badge.yt-badge .yt-badge-word,
+:where(.ui-mobile) .q-head > .badge.yt-badge .yt-badge-short {
+  display: none;
 }
 .q-progress {
   font-size: 0.78rem;
@@ -963,7 +1010,8 @@ form button[type='submit'] {
 }
 .q-timebar {
   height: 10px;
-  margin: 14px 0 0;
+  flex: 0 0 auto;
+  margin: 0;
   border-radius: 999px;
   background: var(--bar-bg);
   overflow: hidden;
@@ -982,15 +1030,15 @@ form button[type='submit'] {
   background: var(--bad);
 }
 
-/* ★★ 힌트 자리 — **처음부터 잡아 둔다** (건우: 초성 공개 때 줄바꿈이 생겨 못생겨진다).
-   ★ 두 줄(일반 힌트 · 초성) 높이를 미리 확보하므로 힌트가 나와도 아래가 밀리지 않는다 */
+/* ★★ 힌트 자리 — 두 줄(일반 힌트 · 초성)은 처음부터 잠긴 칸으로 보인다(R039).
+   ★★★ R135 A-4 — 두 줄 사이 · 위아래 = 카드의 덩어리 간격(--gap-block) 하나 · 옛 min-height(3.6rem · 휴대폰 2.5rem/1.95rem)로 미리 잡던 빈자리는 지웠다
+   (그 빈자리가 힌트 ↔ 초성 사이를 다른 곳보다 넓게 만들었다 — 사진 10) */
 .q-hints {
-  min-height: 3.6rem;
-  margin-top: 10px;
+  margin: 0;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 4px;
+  justify-content: flex-start;
+  gap: var(--gap-block);
 }
 .q-hint {
   display: flex;
@@ -1566,7 +1614,7 @@ button.primary kbd {
   font-size: 0.82rem;
   line-height: 1.55;
   white-space: normal;
-  animation: pop-in 140ms var(--ease-pop);
+  /* ★ R135 F-7 — 창 움직임은 "R135 F-7" 한 곳 */
 }
 .infotip-pop {
   top: calc(100% + 6px);
@@ -1632,7 +1680,7 @@ button.primary kbd {
   flex: 0 0 auto;
 }
 .room .card {
-  padding: 12px 16px;
+  padding: var(--pad-card); /* ★ R135 0-2 — 옛 12px 16px(휴대폰 10px 12px) */
   margin: 0;
 }
 
@@ -1649,7 +1697,7 @@ button.primary kbd {
   border: calc(var(--bw) + 0.5px) solid var(--border);
   border-radius: var(--radius-sm);
   box-shadow: var(--shadow);
-  animation: slide-up 220ms var(--ease-pop);
+  /* ★ R135 F-7 — 창 움직임은 "R135 F-7" 한 곳 */
 }
 /* ★ 빈 칸 — 글자 없는 흐린 카드 (배치가 출렁이지 않게 자리만 지킨다) */
 .seat-card.empty {
@@ -1784,18 +1832,20 @@ button.primary kbd {
   }
 }
 
-/* ── 가운데 — 로비 카드 (설정 + 시작) */
+/* ── 가운데 — 로비 카드 (설정 + 시작)
+   ★★★ R135 D (찬종 12-01 사진 8 · 11 · 13 — 샘플 D-2 · PC 도 같은 꼴 P-0) — 위에서 아래로 한 줄기: 자주 바꾸는 줄 → 요약 칸 셋 → [게임 시작](맨 아래)
+   덩어리 사이 = --gap-block · 카드 안쪽 = --pad-card(0-2) · 옛 R123 A5(PC 오른쪽 위 고정 칸 · 휴대폰 맨 위) · R042 · R133 의 덧쓴 규칙은 지웠다 */
 .lobby-card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 16px;
-  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-block);
 }
 .settings {
   display: grid;
-  gap: 8px;
+  gap: var(--gap-block);
   min-width: 0;
 }
+/* 설정 줄 하나의 꼴 — 이름 칸 폭 · 이름↔값 간격은 방 대기 · 방 설정 창 · 방 만들기 · 설정 창 모두 같은 값(0-2 · 사진 9 "방식 ↔ 퀴즈"가 넓던 것 = 창마다 이름 칸 폭이 달랐다) */
 .set-row {
   display: flex;
   align-items: center;
@@ -1803,10 +1853,90 @@ button.primary kbd {
   min-width: 0;
 }
 .set-label {
-  flex: 0 0 52px;
+  flex: 0 0 var(--label-w);
   color: var(--text-dim);
   font-size: 0.85rem;
   font-weight: 800;
+}
+.set-row > .preset-row {
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+/* 요약 칸 셋(대결 | 분야 | 미니게임) — 칸마다 위 작은 이름 · 아래 굵은 값 · 칸 사이 옅은 세로 선 · 누르면 방 설정 창 */
+.sum-cells {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  border: var(--bw) solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+button.sum-cell {
+  margin: 0;
+  min-height: 48px;
+  padding: 6px 4px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  color: var(--text);
+  font: inherit;
+  min-width: 0;
+  cursor: pointer;
+}
+button.sum-cell + button.sum-cell {
+  border-left: 1px solid var(--border);
+}
+button.sum-cell > small {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-dim);
+}
+button.sum-cell > b {
+  font-size: 0.95rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  button.sum-cell:hover > b { color: var(--accent); }
+}
+/* [게임 시작] — 카드 맨 아래 · 휴대폰 = 폭 가득 · PC = 오른쪽 끝 알맞은 폭(위아래 여백 = 카드 안쪽 여백 · 위 덩어리와 --gap-block) */
+.lobby-card > .start-area {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  margin: 0;
+  width: 100%;
+}
+.lobby-card > .start-area .big-btn {
+  margin: 0;
+  min-height: 48px;
+  padding: 10px 24px;
+  font-size: 1.1rem;
+}
+:where(.ui-pc) .lobby-card > .start-area {
+  align-items: flex-end;
+}
+:where(.ui-pc) .lobby-card > .start-area .big-btn {
+  min-width: 15rem;
+}
+.lobby-card > .start-area .start-block {
+  margin: 0;
+}
+:where(.ui-pc) .lobby-card > .start-area .start-block {
+  justify-content: flex-end;
+  text-align: right;
+}
+.lobby-card > .start-area.guest {
+  align-items: center;
 }
 .set-value {
   font-weight: 800;
@@ -1845,26 +1975,10 @@ button.primary kbd {
   color: var(--accent);
   opacity: 1;
 }
-.start-area {
-  display: grid;
-  justify-items: center;
-  gap: 6px;
-  min-width: 180px;
-}
-/* ★ R066 (D-274 · 찬종 #38 "문구의 위치가 애매하게 중간") — 손님 안내는 카드 오른쪽 아래 · 작은 글 */
-.start-area.guest {
-  align-self: end;
-  justify-items: end;
-}
 .start-area .start-wait {
   margin: 0;
   font-size: 0.82rem;
   white-space: nowrap;
-}
-.start-area .big-btn {
-  margin-top: 0;
-  padding: 16px 30px;
-  font-size: 1.25rem;
 }
 .countdown-box {
   display: grid;
@@ -1879,11 +1993,8 @@ button.primary kbd {
 }
 
 /* ── 가운데 — 문제 카드 하나 */
-.room .question-card {
-  padding-top: 14px;
-}
 .q-text {
-  margin: 4px 0 2px;
+  margin: 0;
   font-size: var(--q-px, 19px);
   font-weight: 800;
   line-height: 1.5;
@@ -1900,13 +2011,10 @@ button.primary kbd {
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
-.room .q-hints {
-  margin-top: 8px;
-}
 /* 정답 공개 — 카드 안 */
 .reveal {
   position: relative;
-  margin-top: 10px;
+  margin: 0;
   padding: 12px 14px;
   border-radius: var(--radius-sm);
   background: var(--reveal-bg);
@@ -1979,8 +2087,8 @@ button.primary kbd {
   align-items: center;
   flex-wrap: wrap;
   gap: 8px 12px;
-  margin-top: 10px;
-  padding-top: 10px;
+  margin: 0;
+  padding-top: var(--gap-block); /* ★ R135 A-4 — 선 위 · 선 아래 = 덩어리 간격 하나 */
   border-top: 1px dashed var(--border);
 }
 .skip-box {
@@ -2100,7 +2208,7 @@ button.skip-btn.voted {
   min-height: 120px;
   display: flex;
   flex-direction: column;
-  padding: 8px 10px;
+  padding: var(--pad-card); /* ★ R135 0-2 — 옛 8px 10px */
 }
 .chat-wrap {
   position: relative;
@@ -2136,7 +2244,7 @@ button.skip-btn.voted {
   color: var(--accent-ink);
   font-weight: 900;
   box-shadow: var(--shadow-pop);
-  animation: pop-in 160ms var(--ease-pop);
+  animation: pop-in var(--pop-dur) var(--ease-pop);
 }
 /* ★ 입력 줄 — 입력창 · 전송 · ⌨ 가 같은 높이로 */
 .chat-input-row {
@@ -2192,12 +2300,6 @@ button.skip-btn.voted {
   }
   :where(.ui-mobile) .center{
     order: 2;
-  }
-  :where(.ui-mobile) .lobby-card{
-    grid-template-columns: minmax(0, 1fr);
-  }
-  :where(.ui-mobile) .set-row{
-    flex-wrap: wrap;
   }
   :where(.ui-mobile) .avail-line{
     margin-left: 0 !important;
@@ -2380,36 +2482,16 @@ button {
   :where(.ui-mobile) .ceremony-msgs{
     max-height: 7.5em;
   }
-  /* ★ R068 (찬종 #61 m360 "시간 표시가 줄바꿈이 돼 · 갤럭시 울트라는 안 생김") — 원인은 질문 길이가 아니라 머리줄 폭:
-     번호 · #id · 분야 · 난이도 · 시간이 360 폭 한 줄을 넘었다 → 머리줄은 한 줄 고정 · 뱃지만 줄어든다(…) · 시간은 안 줄어든다.
-     "이미 풀어본 퀴즈" 뱃지는 잘리면 안 되니 다음 줄 */
-  :where(.ui-mobile) .q-head{
-    flex-wrap: wrap;
-  }
-  :where(.ui-mobile) .question-card .q-head{
-    flex-wrap: nowrap;
-    min-width: 0;
-  }
-  :where(.ui-mobile) .question-card .q-head > .badge{
-    flex: 0 1 auto;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
+  /* ★ R068 (찬종 #61) "이미 풀어본 퀴즈" 뱃지는 잘리면 안 되니 휴대폰은 다음 줄 · 머리 줄 꼴은 ★★★ R135 A 한 곳(아래 "R135 A") */
   .q-exp-line{
     display: none;
-    margin: -4px 0 8px;
+    margin: 0;
   }
   :where(.ui-mobile) .q-exp-line{
     display: block;
   }
   :where(.ui-mobile) .q-head > .q-exp-head{
     display: none;
-  }
-  :where(.ui-mobile) .question-card .q-head > .q-progress,
-  :where(.ui-mobile) .question-card .q-head > .q-ids,
-  :where(.ui-mobile) .question-card .q-head > .q-timer{
-    flex: 0 0 auto;
   }
   :where(.ui-mobile) .action-bar{
     gap: 6px;
@@ -2531,16 +2613,12 @@ body {
   :where(.ui-mobile) .next-row{
     flex-wrap: wrap;
   }
-  :where(.ui-mobile) .next-row button,
-  :where(.ui-mobile) .start-area .big-btn{
+  :where(.ui-mobile) .next-row button{
     padding: 9px 18px;
     font-size: 1rem;
   }
   :where(.ui-mobile) .room .confirm .big{
     font-size: 1rem;
-  }
-  :where(.ui-mobile) .room .card{
-    padding: 10px 12px;
   }
 
 
@@ -2745,9 +2823,9 @@ img.avatar.photo {
   background: var(--surface);
   border-radius: var(--radius);
   box-shadow: var(--shadow-pop);
-  padding: 16px;
+  padding: var(--pad-card); /* ★ R135 0-2 — 옛 16px · 창 안쪽 여백 하나 */
   max-width: calc(100vw - 24px);
-  animation: pop-in 180ms var(--ease-pop);
+  /* 움직임은 ★★★ R135 F-7 "창 움직임" 한 곳 */
 }
 .modal-title {
   margin: 0 0 10px;
@@ -2889,7 +2967,7 @@ img.emoji {
   border: var(--bw) solid var(--border);
   border-radius: var(--radius-sm);
   box-shadow: var(--shadow-pop);
-  animation: pop-in 140ms var(--ease-pop);
+  animation: pop-in var(--pop-dur) var(--ease-pop);
 }
 .emoji-slots {
   display: grid;
@@ -3342,12 +3420,19 @@ input.nick-input-over {
 .confirm-modal {
   width: min(360px, calc(100vw - 32px));
   box-sizing: border-box;
-  padding: 22px 20px 18px;
+  padding-top: calc(var(--pad-card) + 4px);
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: var(--gap-block); /* ★ R135 — 제목 · 본문 · 단추 줄 사이 하나(옛 6 + 단추 줄 위 12) */
+}
+.confirm-modal > .sheet-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-block);
+  width: 100%;
 }
 .confirm-title {
   margin: 0;
@@ -3367,17 +3452,7 @@ input.nick-input-over {
   color: var(--text-dim);
   word-break: keep-all;
 }
-.confirm-actions {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 12px;
-}
-.confirm-actions button {
-  margin: 0;
-  min-width: 5.5em;
-}
+/* (확인 창 단추 줄 꼴은 ★★★ R135 F-3 — styles 끝 "R135 F" 한 곳) */
 button.primary.danger {
   background: var(--bad);
   border-color: var(--bad);
@@ -3926,7 +4001,7 @@ button.primary.tone-warn {
   border-radius: var(--radius-sm);
   box-shadow: var(--shadow-pop);
   font-size: 0.85rem;
-  animation: pop-in 140ms var(--ease-pop);
+  /* ★ R135 F-7 — 창 움직임은 "R135 F-7" 한 곳 */
   text-align: center;
 }
 .invite-label {
@@ -4077,7 +4152,7 @@ button.primary.tone-warn {
   border-radius: var(--radius-sm);
   box-shadow: var(--shadow-pop);
   font-size: 0.85rem;
-  animation: pop-in 140ms var(--ease-pop);
+  /* ★ R135 F-7 — 창 움직임은 "R135 F-7" 한 곳 */
   text-align: left;
 }
 /* ★ R050 — 옛 @media (max-width: 999px) → 모바일 UI (html.ui-mobile · uiMode.ts) */
@@ -4483,7 +4558,7 @@ button.primary.tone-warn {
   font-size: 0.85rem;
   line-height: 1.5;
   text-align: left;
-  animation: pop-in 140ms var(--ease-pop);
+  /* ★ R135 F-7 — 창 움직임은 "R135 F-7" 한 곳 */
 }
 .shop-pop .pop-title {
   display: inline-flex;
@@ -5382,7 +5457,7 @@ button.primary.tone-warn {
   border-radius: var(--radius-sm);
   box-shadow: var(--shadow-pop);
   text-align: left;
-  animation: pop-in 140ms var(--ease-pop);
+  animation: pop-in var(--pop-dur) var(--ease-pop);
   /* ★ R051 — 여섯 개가 되며 PC 1280×720 에서 아래가 잘렸다 → 화면 안에서 스크롤 */
   max-height: calc(100vh - 150px);
   overflow-y: auto;
@@ -6566,7 +6641,7 @@ button.primary.tone-warn {
   border: var(--bw) solid var(--accent);
   box-shadow: var(--shadow-pop);
   font-size: 0.9rem;
-  animation: pop-in 180ms var(--ease-pop);
+  animation: pop-in var(--pop-dur) var(--ease-pop);
 }
 .ach-toast-medal {
   font-size: 1.3rem;
@@ -7615,7 +7690,7 @@ button.balloon-pump {
   margin: 6px 0 0;
   text-align: center;
   font-size: 0.95rem;
-  animation: pop-in 180ms var(--ease-pop);
+  animation: pop-in var(--pop-dur) var(--ease-pop);
 }
 .photo-hint strong {
   letter-spacing: 0.12em;
@@ -8044,21 +8119,26 @@ button.mg-cat-card {
   grid-template-columns: 1fr;
 }
 
-/* ★★ R066 (D-287) — ⓘ 안내 탭 넷(놀이 · 포인트 · 이모티콘 · 제보) */
+/* ★★ R066 (D-287) — ⓘ 안내 탭 · ★★★ R135 I-1 (찬종 12-01 사진 1 · 15 — 탭 줄이 옆으로 밀려 창 전체에 가로 스크롤) —
+   원인: 탭이 아이콘 + 글자로 자기 폭(nowrap)이라 네 개 합이 창 폭(360 에서 330)을 넘었고, 본문(.sheet-body · overflow-y auto)이 옆으로도 밀렸다.
+   → 아이콘 없이 글자만 · 폭을 똑같이 나눈 한 줄(grid) · 칸이 줄어도 글자는 칸 안(가로 스크롤 없음) */
 .info-tabs {
-  display: flex;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: 4px;
-  margin-bottom: 8px;
-  flex-wrap: nowrap;
+  margin: 0;
 }
 .info-tab {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 4px;
   margin: 0;
+  min-width: 0;
   min-height: 0;
-  height: 30px;
-  padding: 0 10px;
+  height: 36px;
+  padding: 0 4px;
   border-radius: 999px;
   font-size: 0.82rem;
   font-weight: 800;
@@ -8072,8 +8152,13 @@ button.mg-cat-card {
   color: var(--accent);
   border-color: var(--accent);
 }
-.info-guide-btn {
-  margin-top: 6px;
+.info-guide-btn,
+.info-rules-link,
+.prefs-tour {
+  align-self: flex-start;
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
 }
 /* ★★★ R109 (D-369) — ⓘ 맨 아래 "출처 · 라이선스" 작은 글 한 줄 → 같은 자리에서 열린다(있는 토큰만) */
 .link-btn.info-credit {
@@ -8239,7 +8324,7 @@ body.emoji-dragging {
   color: var(--accent);
   text-align: center;
   white-space: nowrap;
-  animation: pop-in 140ms var(--ease-pop);
+  animation: pop-in var(--pop-dur) var(--ease-pop);
 }
 /* ★ R066 (D-292) — 사람 카드: 친구 상태는 이름 옆 배지(버튼 줄은 동작만) */
 .person-friend {
@@ -8644,7 +8729,7 @@ button.preset.shake {
   color: var(--text);
   box-shadow: var(--shadow-pop);
   pointer-events: auto;
-  animation: pop-in 160ms var(--ease-pop);
+  animation: pop-in var(--pop-dur) var(--ease-pop);
 }
 .tour-bubble p {
   margin: 0;
@@ -8816,7 +8901,7 @@ button.preset.shake {
   background: var(--surface);
   border: var(--bw) solid var(--accent);
   box-shadow: var(--shadow-pop);
-  animation: pop-in 140ms var(--ease-pop);
+  animation: pop-in var(--pop-dur) var(--ease-pop);
 }
 :where(.ui-mobile) .emoji-slot-menu {
   width: 236px;
@@ -9379,14 +9464,7 @@ button.preset.shake {
 :where(.ui-mobile) .room.squeeze2 .chat-card {
   min-height: 96px;
 }
-/* ★ R075 (D-325 ②) — 힌트 줄 자리를 미리 잡는다 — 열릴 때 카드가 커져 아래가 밀리지 않게(잰 값: 초성 8px · 일반 힌트 두 줄 → 20px)
-   일반 힌트 = 두 줄(0.88rem × 1.4 × 2 · 세 줄 힌트는 한 줄만큼 남는다) · 초성 = 열린 줄 높이(1.2rem 글자 × 1.6) */
-:where(.ui-mobile) .room .q-hints .q-hint:first-child:not(.none) {
-  min-height: 2.5rem;
-}
-:where(.ui-mobile) .room .q-hints .q-hint:not(:first-child) {
-  min-height: 1.95rem;
-}
+/* (R075 D-325 ② 의 힌트 줄 min-height 2.5rem · 1.95rem 은 ★★★ R135 A-4 가 지웠다 — 힌트 ↔ 초성 사이가 다른 곳보다 넓어 보인 원인) */
 
 /* =============================================================================
    ★★★ R079 — 팀전 1차 (D-329 · D-335): 칸 팀 색 · B/R 태그 · 판 중 막대 · 결과 줄 · 끌기
@@ -10777,7 +10855,7 @@ button.preset.shake {
   border: var(--bw) solid var(--border);
   border-radius: var(--radius-sm);
   box-shadow: var(--shadow-pop);
-  animation: pop-in 140ms var(--ease-pop);
+  animation: pop-in var(--pop-dur) var(--ease-pop);
 }
 .draw-color-pop .draw-color {
   height: 28px;
@@ -11565,20 +11643,16 @@ button.preset.shake {
 :where(.ui-pc) .room.fit-tight .card {
   padding: 8px 12px;
 }
-:where(.ui-pc) .room.fit-tight .reveal {
-  margin-top: 4px;
-  padding: 8px 10px;
+/* ★ R135 A-4 — 덩어리 사이는 간격 토큰 하나를 이 조건에서만 줄인다(옛: 덩어리마다 margin-top 4) */
+:where(.ui-pc) .room.fit-tight .question-card {
+  --gap-block: 4px;
 }
-:where(.ui-pc) .room.fit-tight .action-bar {
-  margin-top: 4px;
-  padding-top: 4px;
+:where(.ui-pc) .room.fit-tight .reveal {
+  padding: 8px 10px;
 }
 :where(.ui-pc) .room.fit-tight .song-play {
   margin-top: 0;
   gap: 2px;
-}
-:where(.ui-pc) .room.fit-tight .q-hints {
-  margin-top: 4px;
 }
 :where(.ui-pc) .room.fit-tight .liar-card {
   gap: 4px;
@@ -11774,37 +11848,70 @@ button.gb-make { display: inline-flex; align-items: center; gap: 0.35em; padding
 
 /* ── 창(빠른 입장 옵션 · 방 만들기 · 잠긴 방 · 모드 바꾸기 · 신고 · 방 코드) */
 .qj-modal, .gb-create, .gb-lock, .gb-mode, .gb-report, .gb-code { width: min(360px, calc(100vw - 24px)); box-sizing: border-box; position: relative; }
-.qj-modal .set-row, .gb-create .set-row { margin-bottom: 10px; }
+/* (방 만들기 · 빠른 입장 옵션 줄 아래 10px 는 ★ R135 0-2 가 지웠다 — 줄 사이 = .settings 의 --gap-block) */
+.qj-modal .settings, .gb-create .settings { margin-bottom: var(--gap-block); }
+.gb-create-pin { display: flex; justify-content: center; }
 .modal-actions { display: flex; gap: 8px; margin-top: 12px; }
 .modal-actions button { flex: 1; margin: 0; }
 .gb-create input, .gb-report-text, .gb-code input { width: 100%; box-sizing: border-box; }
 /* 입력칸 = 앱 입력칸 꼴(form input · .field-row input 과 같은 값) */
-.gb-create input:not([type='checkbox']),
-.gb-report-text,
-.gb-access-pin input {
+.gb-create input:not([type='checkbox']):not(.pinbox-input),
+.gb-report-text {
   display: block; background: var(--surface-2); border: var(--bw) solid var(--border); border-radius: var(--radius-sm);
   color: var(--text); font: inherit; padding: 9px 12px; transition: border-color 120ms, box-shadow 120ms;
 }
-.gb-create input:not([type='checkbox']):focus,
-.gb-report-text:focus,
-.gb-access-pin input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
-.gb-create .mg-check, .gb-access .mg-check { white-space: nowrap; }
-.gb-create .gb-pin-input, .gb-access-pin .gb-pin-input { letter-spacing: 0.4em; font-size: 1.1rem; text-align: center; font-weight: 800; }
+.gb-create input:not([type='checkbox']):not(.pinbox-input):focus,
+.gb-report-text:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
 /* 모바일 위 [친구] = 방 안 [참여자] 단추와 같은 꼴(아이콘 + 숫자 · 글자 없음 · 같은 높이) */
 :where(.ui-mobile) .gb-tools > .social > #friends-btn { font-size: 0.95rem; padding: 4px 8px; height: 2.3em; min-width: 2.3em; box-sizing: border-box; margin: 0; }
 :where(.ui-mobile) .gb-tools > .social > #friends-btn .lbl { display: none; }
 :where(.ui-mobile) .room-tools > .gb-menu { padding: 4px 8px; }
-.gb-create .set-row > input { margin-top: 4px; }
 .gb-kind-chip { display: inline-flex; align-items: center; gap: 4px; }
 .gb-kind-chip .ico { color: var(--kc); }
 .gb-extra { margin: 6px 0 0; font-size: 0.78rem; }
-.gb-pin-input { max-width: 9em; margin-top: 6px; }
 .gb-wide { width: 100%; margin-top: 12px; }
-.stepper { display: inline-flex; align-items: center; gap: 6px; }
-.stepper button { margin: 0; width: 36px; height: 36px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
-.stepper b { min-width: 28px; text-align: center; font-size: 1.05rem; }
-:where(.ui-mobile) .gb-sheet-back { align-items: flex-end; padding: 0; }
-:where(.ui-mobile) .modal.gb-sheet { width: 100%; max-width: 100%; border-radius: var(--radius) var(--radius) 0 0; padding-bottom: 20px; }
+/* =============================================================================
+   ★★★ R135 G — 방 관리 부품(RoomManage.tsx) — 네 칸 숫자 상자 · 정원 한 덩어리 · 방 관리 줄 · 작은 창 · 스위치
+   ============================================================================= */
+/* 네 칸 숫자 상자(칸 48×56 · 숨은 input 하나가 입력을 받는다 — 숫자판 자판 · 붙여넣기 · 지우기) */
+.pinbox { position: relative; display: inline-flex; gap: 8px; justify-content: center; align-self: center; }
+.pinbox-input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; border: 0; padding: 0; margin: 0; font-size: 16px; color: transparent; background: transparent; caret-color: transparent; }
+.pinbox-cell { width: 48px; height: 56px; box-sizing: border-box; border-radius: var(--radius-sm); background: var(--surface-2); border: var(--bw) solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.pinbox:focus-within .pinbox-cell.cur { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.pinbox.off { opacity: 0.5; }
+/* 정원 − 숫자 + (40px · 붙어 있는 한 덩어리) */
+.cap-stepper { display: inline-flex; align-items: center; gap: 4px; align-self: center; }
+.cap-stepper .cap-btn { margin: 0; width: 40px; height: 40px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; }
+.cap-stepper .cap-num { min-width: 3.2em; text-align: center; font-size: 1.05rem; }
+/* 방 관리 줄(☰ 메뉴 · ⚙ 탭) — 이름 ……… 지금 값 › */
+.manage-rows { display: flex; flex-direction: column; gap: 6px; }
+button.manage-row { display: flex; align-items: center; gap: 8px; width: 100%; margin: 0; min-height: 44px; text-align: left; }
+button.manage-row .manage-name { flex: 1 1 auto; }
+button.manage-row .manage-val { display: inline-flex; align-items: center; gap: 4px; color: var(--text-dim); font-weight: 700; }
+.menu-group { margin: 0; font-size: 0.75rem; font-weight: 800; color: var(--text-dim); }
+.menu-group + .manage-rows { margin-top: -6px; }
+/* 작은 창(정원 · 방 잠그기) */
+.manage-pop { width: min(360px, calc(100vw - 24px)); box-sizing: border-box; display: flex; flex-direction: column; align-items: stretch; gap: var(--gap-block); }
+.manage-pop .lock-now { margin: 0; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 1.3rem; }
+.manage-pop .confirm-note { text-align: center; }
+/* 참여자 창 제목 옆 자물쇠(손님에게도) */
+.people-lock { display: inline-flex; margin-left: 6px; color: var(--text-dim); vertical-align: -2px; }
+/* 스위치(켬/끔 — 체크 상자 하나 · 있는 토큰만) */
+.switch { position: relative; display: inline-flex; align-items: center; flex: 0 0 auto; margin-left: auto; cursor: pointer; }
+.switch > input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: inherit; }
+.switch-track { width: 44px; height: 26px; border-radius: 99px; background: var(--border); position: relative; transition: background 140ms; }
+.switch-track::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 99px; background: var(--surface); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); transition: transform 140ms; }
+.switch > input:checked + .switch-track { background: var(--accent); }
+.switch > input:checked + .switch-track::after { transform: translateX(18px); }
+.switch > input:focus-visible + .switch-track { box-shadow: 0 0 0 3px var(--accent-soft); }
+.switch.off { opacity: 0.55; cursor: default; }
+/* 분야 체크 목록(두 줄 · 칸 높이 40 · 줄 사이 옅은 선) */
+.topic-checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; }
+.topic-checks > .notice-line { grid-column: 1 / -1; }
+.topic-check-row { display: flex; align-items: center; gap: 8px; min-height: 40px; border-bottom: 1px solid var(--border); font-weight: 700; font-size: 0.9rem; cursor: pointer; }
+.topic-check-row input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); flex: 0 0 auto; }
+.topic-sheet-row .set-value { font-weight: 800; }
+/* (방 만들기만 휴대폰 아래에 붙이던 규칙은 ★★★ R135 F-1 이 모든 창의 규칙으로 바꿨다 — styles 끝 "R135 F") */
 .gb-lock-title { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%; }
 .pin { display: flex; gap: 8px; justify-content: center; margin: 10px 0 6px; }
 .pin span { width: 46px; height: 50px; border-radius: var(--radius-sm); background: var(--surface-2); border: var(--bw) solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; font-weight: 800; }
@@ -11821,16 +11928,10 @@ button.gb-make { display: inline-flex; align-items: center; gap: 0.35em; padding
 .kind-tag { display: inline-flex; align-items: center; gap: 4px; color: var(--kc); font-weight: 800; font-size: 0.82rem; }
 .mode-now { display: flex; align-items: center; gap: 8px; }
 .mode-now button { margin: 0; display: inline-flex; align-items: center; gap: 4px; }
-.room-head.k-quiz, .room-head.k-draw, .room-head.k-liar { box-shadow: inset 0 -3px 0 var(--kc); }
+/* ★★★ R135 K (찬종 12-01 사진 9 "상단 가로줄이 친구,메뉴 버튼에 맞닿아있어서 침범하고 있어" — 샘플 K-1) — 방 종류 색 줄(막대 아래 inset 3px)을 없앴다.
+   원인: 막대 단추(40px)가 막대 높이보다 커서 막대 아래 끝의 색 줄이 단추를 가로질렀다 · 방 종류 색은 제목 앞 아이콘이 이미 보인다 */
 .room-title .kind-ic { color: var(--kc); display: inline-flex; flex: 0 0 auto; }
-.gb-access { border-top: 1px dashed var(--border); margin-top: 10px; padding-top: 10px; display: flex; flex-direction: column; gap: 8px; }
-.gb-access-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.gb-access-row .set-label { min-width: 2.6em; margin: 0; }
-.gb-access-pin { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.gb-access-pin .gb-pin-input { margin: 0; width: 7em; }
-.gb-access button { margin: 0; display: inline-flex; align-items: center; gap: 4px; }
-.gb-access-pw { font-weight: 800; display: inline-flex; align-items: center; gap: 4px; }
-.gb-access-line { margin: 8px 0 0; font-size: 0.82rem; }
+/* (R117 정원 · 잠금 칸(.gb-access)은 ★★★ R135 G 가 지웠다 — ☰ · ⚙ "방 관리" + 작은 창 · 아래 "R135 G") */
 .invite-lock-note { margin: 8px 0 0; font-size: 0.8rem; }
 .gb-blocks ul { list-style: none; margin: 0 0 8px; padding: 0; }
 .gb-blocks li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 0; }
@@ -11890,16 +11991,7 @@ button.solo-quit { margin: 0 0 0 6px; }
 .solo-input .send-btn { padding-inline: 18px; }
 .solo-tried { margin: -4px 0 0; font-size: 0.8rem; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
 .solo-tried .badge { margin: 0; }
-/* 끝 */
-.solo-result { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
-.solo-huge { font-size: 3.2rem; line-height: 1; font-weight: 900; }
-.solo-newbest { color: var(--ok); }
-.solo-result .solo-belt { margin-top: 8px; align-self: stretch; }
-.solo-wrongs h2 { margin: 0 0 4px; font-size: 1rem; }
-.solo-wq { border-top: 1px dashed var(--border); padding: 8px 0; }
-.solo-wq p { margin: 2px 0; font-weight: 700; font-size: 0.92rem; }
-.solo-wq b { color: var(--ok); }
-.solo-wq small { display: block; font-size: 0.8rem; }
+/* 끝 — ★★★ R135 C: 위 카드 · 틀린 문제 카드는 아래 "R135 C" 한 곳에서 정한다(옛 R118 · R124 · R127 의 덧쓴 규칙을 지움) */
 /* [로비] · [다시] — 끝 화면이 길어도(틀린 세 문제 · 해설) 화면 아래에 붙어 늘 보인다(공방 목록 아래 줄 .dir-bottom 과 같은 길) */
 .solo-actions { position: sticky; bottom: 0; z-index: 2; display: flex; gap: 8px; margin: auto -12px 0; padding: 10px 12px 12px; background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(6px); border-radius: var(--radius) var(--radius) 0 0; box-shadow: var(--shadow); }
 .solo-actions button { flex: 1; margin: 0; display: inline-flex; align-items: center; justify-content: center; gap: 0.35em; }
@@ -11923,7 +12015,7 @@ button.solo-quit { margin: 0 0 0 6px; }
 .people-badges .belt, .seat-top .belt { margin: 0 2px; }
 /* 휴대폰 — 키보드가 올라온 채로 다 보이게(카드 바로 아래 입력칸 · 화면 아래에 붙이지 않는다) */
 :where(.ui-mobile) .solo-play { gap: 10px; }
-:where(.ui-mobile) .solo-play .question-card { padding: 16px 14px 14px; }
+/* (휴대폰 혼자 하기 문제 카드의 안쪽 여백 16/14/14 는 ★ R135 0-2 가 지웠다 — 카드 여백 하나) */
 
 /* ── ★★ R123 — 경고 · 주의 한 꼴(Notice.tsx) — 기본 문구(--text-dim)와 다른 색 · 자기 줄 · 앞에 표시 하나 */
 .notice-line {
@@ -11976,10 +12068,9 @@ button.gb-mode-item.picked { border-color: var(--kc); box-shadow: 0 0 0 1px var(
 .solo-items { display: flex; gap: 8px; }
 button.solo-item { flex: 1; margin: 0; display: inline-flex; align-items: center; justify-content: center; gap: 0.35em; }
 button.solo-item kbd { font-size: 0.7rem; }
-.solo-hints { margin-top: 10px; }
 .question-card.solo-q { display: flex; flex-direction: column; }
 .question-card.solo-q.revealed { cursor: pointer; }
-.solo-reveal-big { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.solo-reveal-big { display: flex; flex-direction: column; gap: 6px; margin: 0; }
 .solo-verdict { font-size: 1.9rem; font-weight: 900; line-height: 1.1; animation: pop-in 260ms var(--ease-pop); }
 .solo-reveal-big.ok .solo-verdict { color: var(--ok); }
 .solo-reveal-big.bad .solo-verdict { color: var(--bad); }
@@ -11987,14 +12078,19 @@ button.solo-item kbd { font-size: 0.7rem; }
 .solo-answer { margin: 0; font-size: 1.05rem; }
 .solo-answer b { font-size: 1.3rem; margin-left: 4px; }
 .solo-expl { margin: 0; font-size: 0.95rem; line-height: 1.55; font-weight: 600; }
-.solo-next { align-self: flex-end; margin-top: 12px; display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 16px; border-radius: 999px; background: var(--surface-2); color: var(--accent); font-weight: 800; font-size: 0.9rem; opacity: 0; transform: scale(0.8); transform-origin: right bottom; transition: opacity 160ms ease, transform 260ms var(--ease-pop); }
-.solo-next.on { opacity: 1; transform: none; }
-.solo-next-dots { display: inline-flex; gap: 6px; }
-.solo-next-dots span { width: 10px; height: 10px; border-radius: 99px; background: var(--border); transition: background 120ms ease, transform 200ms var(--ease-pop); }
-.solo-next-dots span.lit { background: var(--accent); transform: scale(1.25); }
-.solo-next-btn { align-self: flex-end; margin-top: 10px; min-height: 44px; display: inline-flex; align-items: center; gap: 6px; }
-.solo-next-btn kbd { margin-left: 4px; }
-@media (max-width: 720px) { .solo-next-btn { align-self: stretch; justify-content: center; } }
+/* ★★★ R135 B — 해설 아래 단추 줄 하나(옛 "곧 넘어가요" 상자 · 안내 문구 · 멈춤 상자를 지우고 여기 한 곳에서 정한다)
+   왼쪽 보조(일시정지 / 다시하기 — 폭 고정이라 멈춤 ↔ 풀림에 오른쪽 단추 자리가 같다) · 오른쪽 주 단추(남은 폭) · 둘 다 44px · 같은 세로 가운데 */
+.solo-explain-actions { display: flex; align-items: center; gap: 8px; margin: 0; }
+.solo-explain-actions > button { margin: 0; min-height: 44px; height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.solo-explain-actions > .solo-side-btn { flex: 0 0 var(--solo-side-w, 108px); padding-left: 8px; padding-right: 8px; }
+.solo-explain-actions > .solo-main-btn { flex: 1 1 auto; min-width: 0; }
+:where(.ui-pc) .solo-explain-actions { --solo-side-w: 150px; }
+.solo-explain-actions kbd { margin-left: 2px; }
+.solo-next-dots { display: inline-flex; gap: 5px; }
+.solo-next-dots span { width: 8px; height: 8px; border-radius: 99px; background: var(--border); transition: background 120ms ease, transform 200ms var(--ease-pop); }
+.solo-next-dots span.lit { background: var(--accent); transform: scale(1.2); }
+/* "일시정지됨" 한 줄 — 단추 줄 아래 · 옅게 · 가운데 · 멈추지 않았을 때도 자리를 잡아 둔다(단추 줄이 움직이지 않게) */
+.solo-paused-line { margin: 0; min-height: 1.4em; display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 0.82rem; font-weight: 700; color: var(--text-dim); line-height: 1.4; }
 .belt-table-pop { width: min(420px, calc(100vw - 24px)); box-sizing: border-box; }
 .belt-table { display: grid; gap: 6px; margin-top: 8px; }
 .belt-row { display: grid; grid-template-columns: 3.6em repeat(5, minmax(0, 1fr)); gap: 4px; align-items: center; }
@@ -12005,31 +12101,47 @@ button.solo-item kbd { font-size: 0.7rem; }
 .belt-cell small { font-size: 0.72rem; font-weight: 700; }
 .belt-table-foot { margin: 10px 0 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; font-size: 0.88rem; font-weight: 700; }
 .belt-table-note { margin: 4px 0 0; font-size: 0.75rem; font-weight: 600; }
-.solo-end-meta { margin: 6px 0 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 12px; font-size: 0.85rem; font-weight: 700; }
-/* ★★ R124 3-2 (찬종 "문제가 길어서 ... 로 생략 · 문제랑 답이 다 나오게 · 어차피 3문제") — 질문 · 정답 · 해설 전부(줄바꿈) ·
- *   글자 크기는 너비 따라(clamp) · 세 문제가 화면보다 길면 이 칸 안에서만 내려 본다(문서 전체 스크롤 없음 · 버튼은 늘 보임) */
-.solo-wq { display: flex; flex-direction: column; gap: 2px; padding: 6px 0; }
+/* =============================================================================
+   ★★★ R135 C — 혼자 하기 끝 화면(찬종 12-01 사진 6 "틀린문제 카드 마진이 되게 좁아보이는데? … 마진 등 ui 통일해" · 샘플 C-1)
+   · 위 카드 = 세 칸(이번 기록 | 최고 | 받은 포인트 — 칸 사이 옅은 세로 선) + 선 + 띠 한 줄(띠 · 이름 ……… 다음 단계까지)
+   · 포인트 내역(맞힌 문제 · 기출 · 띠 · 쓴 아이템 · 돌려받음 · 왕도)은 "+nP" 칸을 누르면 뜨는 작은 창(.solo-pts-pop · 이름 — 값 줄)
+   · 틀린 문제 카드 = 카드 안쪽 여백 하나(0-2 --pad-card) · 문제 – 정답 – 해설 사이 간격 하나 · 문제 사이 = 옅은 선 + 덩어리 간격(--gap-block)
+   · 끝 화면은 화면 높이에 묶는다(긴 틀린 문제는 그 카드 안에서만 내려 본다 — 문서 스크롤 없음 · [로비] [다시] 늘 보임)
+   ============================================================================= */
+.wrap.narrow.gb-main:has(.solo-end) { height: 100vh; height: 100dvh; }
+.solo-screen.solo-end { gap: var(--gap-block); }
+.solo-result { display: flex; flex-direction: column; gap: var(--gap-block); }
+.solo-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+.solo-stat { margin: 0; padding: 0 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; text-align: center; }
+.solo-stat + .solo-stat { border-left: 1px solid var(--border); }
+.solo-stat > small { font-size: 0.78rem; font-weight: 700; }
+.solo-stat > b { font-size: 1.9rem; line-height: 1.1; font-weight: 900; }
+.solo-stat .solo-newbest { color: var(--ok); font-weight: 800; font-size: 0.75rem; }
+button.solo-stat-pts { background: none; border: 0; border-left: 1px solid var(--border); border-radius: 0; box-shadow: none; min-height: 0; color: inherit; font: inherit; cursor: pointer; }
+button.solo-stat-pts > b { color: var(--accent); }
+@media (hover: hover) { button.solo-stat-pts:hover > b { text-decoration: underline; } }
+.solo-strip { margin: 0; padding: var(--gap-block) 0 0; border: 0; border-top: 1px solid var(--border); border-radius: 0; background: none; box-shadow: none; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 0; color: inherit; font: inherit; text-align: left; }
+button.solo-strip { cursor: pointer; }
+.solo-strip-name { font-weight: 800; font-size: 0.95rem; white-space: nowrap; }
+.solo-strip-sub { margin-left: auto; font-size: 0.8rem; font-weight: 700; white-space: nowrap; }
+/* 내역 창 — 이름 — 값 줄(옅은 선) · 맨 아래 합 */
+.solo-pts-pop { width: min(360px, calc(100vw - 16px)); box-sizing: border-box; }
+.kv-list { display: flex; flex-direction: column; }
+.kv-row { margin: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; border-top: 1px solid var(--border); font-weight: 700; }
+.kv-row:first-child { border-top: 0; }
+.kv-row .kv-name { color: var(--text-dim); }
+.kv-row.kv-total { font-weight: 900; }
+.kv-row.kv-total .kv-name { color: var(--text); }
+/* 틀린 문제 카드 */
+.solo-wrongs { flex: 0 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: var(--gap-block); }
+.solo-wq { display: flex; flex-direction: column; gap: 4px; }
+.solo-wq + .solo-wq { border-top: 1px dashed var(--border); padding-top: var(--gap-block); }
 .solo-wq p { margin: 0; overflow-wrap: anywhere; }
 .solo-wq .solo-wq-text { font-size: clamp(0.8rem, 0.72rem + 0.35vw, 0.92rem); font-weight: 700; line-height: 1.4; }
 .solo-wq .solo-wq-ans { font-size: clamp(0.82rem, 0.74rem + 0.35vw, 0.95rem); font-weight: 700; }
+.solo-wq .solo-wq-ans b { color: var(--ok); }
 .solo-wq .solo-wq-ans small { display: inline; font-size: 0.78em; margin-right: 2px; }
 .solo-wq .solo-wq-expl { font-size: clamp(0.72rem, 0.66rem + 0.3vw, 0.82rem); font-weight: 600; line-height: 1.4; }
-.solo-wrongs { padding-block: 6px; flex: 0 1 auto; min-height: 0; overflow-y: auto; }
-/*   끝 화면은 화면 높이에 묶는다(옛: min-height 만 → 긴 틀린 문제가 문서 전체를 늘려 [로비] · [다시]가 화면 밖으로) ·
- *   틀린 문제가 있으면 기록 칸을 조금 줄여 그 자리를 문제에 준다 */
-.wrap.narrow.gb-main:has(.solo-end) { height: 100vh; height: 100dvh; }
-/*   틀린 문제가 있으면 기록 칸 = 한 줄(왼쪽 기록 숫자 · 오른쪽 띠 · 아래 +P) — 그 자리를 문제에 준다 · PC 는 끝 화면 폭을 넓힌다(긴 질문의 줄 수가 준다) */
-.solo-result.compact { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 14px; row-gap: 0; padding-block: 10px; }
-.solo-result.compact > :nth-child(-n + 3) { grid-column: 1; justify-self: center; }
-.solo-result.compact > .solo-belt { grid-column: 2; grid-row: 1 / span 2; margin: 0; padding-block: 6px; text-align: left; }
-.solo-result.compact > .solo-end-meta { grid-column: 2; grid-row: 3; margin: 4px 0 0; justify-content: flex-start; }
-.solo-result.compact:not(:has(.solo-belt)) > .solo-end-meta { grid-row: 1 / span 3; }
-.solo-result.compact .solo-pts { padding-block: 0; font-size: 1rem; }
-.solo-end .solo-wrongs .solo-wq { padding-block: 5px; }
-.solo-end .solo-wrongs .solo-wq:first-child { border-top: 0; padding-top: 0; }
-.solo-screen.solo-end:has(.solo-wrongs) { gap: 8px; }
-.solo-end .solo-wrongs { padding-block: 4px; }
-.solo-result.compact .solo-huge { font-size: 2.4rem; }
 :where(.ui-pc) .wrap.narrow.home-wide.gb-main:has(.solo-end .solo-wrongs) { max-width: 760px; }
 /* ★★ R124 — 시작 카운트다운(같이 하기 Countdown 부품 그대로 · 문제 카드 가운데) */
 .solo-countdown { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 8rem; }
@@ -12037,60 +12149,13 @@ button.solo-item kbd { font-size: 0.7rem; }
 .solo-screen.solo-end .solo-actions { position: static; margin: 0; box-shadow: none; background: none; padding: 0; backdrop-filter: none; }
 .solo-screen.solo-end, .solo-screen.solo-start { overflow: hidden; }
 
-/* ── ★★ R123 A5 — 게임 시작 버튼의 자리 · 크기를 모드와 상관없이 고정(찬종 "요소들은 정해진 위치에 고정")
- *   PC: 카드 오른쪽 위 고정 폭 칸(설정 칸 수와 상관없이 같은 곳) · 경고 한 줄은 그 아래(자리는 늘 비워 둔다)
- *   휴대폰: 카드 맨 위(설정 줄 수가 달라도 버튼이 밀리지 않는다) · 설정 줄은 라벨을 왼쪽에(R042 의 라벨 위 꼴 → 세로가 길어 스크롤이 생겼다) */
-.lobby-card {
-  grid-template-columns: minmax(0, 1fr) 15rem;
-  align-items: start;
-}
-.lobby-card .start-area {
-  align-self: start;
-  width: 100%;
-  min-width: 0;
-}
-.lobby-card .start-area .start-block {
-  justify-content: center;
-  text-align: center;
-}
-.lobby-card .start-area.guest {
-  align-self: end;
-}
-  :where(.ui-mobile) .lobby-card {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
-  }
-  :where(.ui-mobile) .lobby-card .start-area {
-    order: -1;
-    align-self: stretch;
-  }
-  :where(.ui-mobile) .lobby-card .start-area.guest {
-    justify-items: center;
-  }
-  :where(.ui-mobile) .settings .set-row {
-    flex-direction: row;
-    align-items: flex-start;
-    gap: 8px;
-  }
-  :where(.ui-mobile) .settings .set-label {
-    flex: 0 0 3.6em;
-    padding-top: 5px;
-  }
-  :where(.ui-mobile) .settings .set-row > .preset-row,
-  :where(.ui-mobile) .settings .set-row > .level-box {
-    flex: 1 1 auto;
-    min-width: 0;
-    flex-wrap: wrap;
-  }
-  :where(.ui-mobile) .settings .game-line {
-    margin: -4px 0 0;
-  }
+/* (★★ R123 A5 의 게임 시작 자리 · 휴대폰 설정 줄 덧쓴 규칙은 ★★★ R135 D 가 지우고 "로비 카드" 한 곳으로 옮겼다 — [게임 시작] = 카드 맨 아래 고정) */
 /* ★ R123 — 공용 .ok(초록 글)가 해설까지 물들이지 않게: 판정 글만 색 · 정답 · 해설은 기본 글색 */
 .solo-reveal-big.ok, .solo-reveal-big.bad, .solo-reveal-big.skip { color: var(--text); }
 .solo-answer b { color: var(--text); }
 /* ★ R123 A5 — 넘칠 때 여백 줄이기(fit-tight)가 방 설정 카드에는 걸리지 않게(시작 버튼이 4px 움직였다 — 넘치면 채팅 줄이 먼저 준다) */
 :where(.ui-pc) .room.fit-tight .card.lobby-card {
-  padding: 12px 16px;
+  padding: var(--pad-card);
 }
 /* ★ R123 — 모드 바꾸기 줄: 버튼 기본 꼴(한 줄 · 가운데)이 긴 한 줄 설명을 옆으로 밀어 잘랐다 → 칸 폭에 맞춰 줄바꿈 */
 .gb-mode-list { grid-template-columns: minmax(0, 1fr); }
@@ -12152,7 +12217,7 @@ button.dir-more { display: block; margin: 8px auto; font-size: 0.82rem; }
   z-index: 80 !important;
   box-sizing: border-box;
   transform-origin: top right;
-  animation: pop-in 140ms var(--ease-pop);
+  /* ★ R135 F-7 — 창 움직임은 "R135 F-7" 한 곳 */
   outline: none;
 }
 /* 창 → 창 · 뒤로: 같은 자리에서 내용만 바뀐다(움직임 없음) */
@@ -12212,9 +12277,20 @@ button.pop-back {
 .sheet-frame.sheet-bare > .sheet-head:not(.has-back) {
   display: none;
 }
-/* 모바일: 같은 시트(폭 하나) · 누르는 영역 44px */
+/* ★★★ R135 F-1 (찬종 12-01 사진 17 "방을 나갈까요 팝업 위치가 하단이어야 맞지. 모바일은 누르기 간편해야" · 16 "팝업별 위치 통일해" · 샘플 F-1)
+   휴대폰 = 모든 창이 화면 아래 끝에 붙는다(폭 가득 · 위 모서리만 둥글게 · 위에 손잡이 선) · 글자 입력 창은 자판 바로 위(--kb = main.tsx 가 visualViewport 로 잰 자판 높이 · F-2)
+   (R127 의 "☰ 아래에 붙는다" 자리는 PC 만) */
 :where(.ui-mobile) .sheet {
-  width: min(420px, calc(100vw - 2 * var(--sheet-right, 12px))) !important;
+  top: auto !important;
+  bottom: var(--kb, 0px) !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  max-height: calc(100dvh - var(--kb, 0px) - 24px) !important;
+  border-radius: var(--radius) var(--radius) 0 0 !important;
+  border-bottom-width: 0 !important;
+  transform-origin: bottom center;
 }
 /* 보이는 크기 · 자리는 다른 모든 창의 ✕ 와 같다(28px · 오른쪽 위 10px — R043 A-8 · ui-check social "창마다 ✕ 크기가 같다")
    누르는 영역만 44px(둘레 8px 를 투명하게 넓힌다) */
@@ -12320,18 +12396,7 @@ button.pop-back {
 }
 .badge.yt-badge .yt-ic { font-size: 0.95em; flex: 0 0 auto; }
 .badge.yt-badge .yt-x2 { margin-left: 2px; font-weight: 900; }
-/* 모바일 머리 줄(한 줄 고정) — "유튜브" 글을 빼고 아이콘 + 기출 ×2 · 딱지는 줄지 않는다(분류 딱지가 먼저 "…") */
-:where(.ui-mobile) .badge.yt-badge .yt-badge-word { display: none; }
-:where(.ui-mobile) .question-card .q-head > .badge.yt-badge { flex: 0 0 auto; overflow: visible; }
-/* 모바일 머리 줄(한 줄 고정)이 넘치면 분류 딱지가 먼저 "…"(R068 규칙) — 등급 점 · 기출 딱지 · 시간은 줄지 않는다 */
-:where(.ui-mobile) .question-card .q-head > .badge.cat { flex-shrink: 12; }
-:where(.ui-mobile) .question-card .q-head > .badge.grade-pill { flex: 0 1 auto; display: inline-flex; align-items: center; text-overflow: clip; }
-:where(.ui-mobile) .question-card .q-head > .badge.grade-pill .grade-word { min-width: 0; overflow: hidden; white-space: nowrap; }
-:where(.ui-mobile) .question-card .q-head > .badge.grade-pill .grade-dots { flex: 0 0 auto; }
-/* 같이 하기 모바일 머리 줄은 #번호까지 있어 더 좁다 — 아이콘 + ×2 만(분류 딱지가 "…"로 줄지 않게 · 뜻은 aria-label · title) */
-:where(.ui-mobile) .question-card:not(.solo-q) .badge.yt-badge .yt-badge-short { display: none; }
-/* 같이 하기 모바일 + 기출: 등급 칩은 점만(글 "쉬움 · 보통 …"을 빼 자리를 낸다 · 칩이 시작하는 자리는 그대로 · 뜻은 aria-label) */
-:where(.ui-mobile) .question-card:not(.solo-q) .q-head:has(.yt-badge) .badge.grade-pill .grade-word { display: none; }
+/* (R128 의 휴대폰 머리 줄 덧쓴 규칙 — 분류 딱지 "…" · 등급 글 줄임 — 은 ★★★ R135 A 한 곳으로 옮겼다) */
 /* 정답 공개 · 해설 끝의 영상 줄 — 아이콘 + 제목(날짜 작게) · 주소 글자 없음 */
 .yt-line {
   display: inline-flex;
@@ -12383,18 +12448,7 @@ button.pop-back {
   .yt-glow, .yt-confetti { display: none; }
   .yt-burst-pts { opacity: 1; animation: none; }
 }
-/* ★★★ R128 D — 혼자 하기 해설 때 일시정지: [일시정지] 보조 단추(다음 문제 곁) · 멈춘 표시 · 작은 안내 한 줄 */
-/* [일시정지](왼쪽 · 보조) · [다음 문제](오른쪽) 한 줄 — 모바일은 [다음 문제]가 남은 폭을 채운다 */
-.solo-explain-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
-.solo-explain-actions .solo-next-btn { margin-top: 0; margin-left: auto; }
-.solo-pause-btn { min-height: 36px; display: inline-flex; align-items: center; gap: 4px; }
-.solo-pause-btn kbd { margin-left: 2px; }
-@media (max-width: 720px) { .solo-explain-actions .solo-next-btn { flex: 1 1 auto; } }
-.solo-pause-note { margin: 6px 0 0; font-size: 0.72rem; color: var(--text-dim); line-height: 1.4; }
-.solo-paused-box { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 10px; padding: 8px 10px; border-radius: var(--radius-sm); background: var(--surface-2); border: 1px solid var(--border); }
-.solo-paused-label { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; }
-.solo-paused-btns { display: flex; align-items: center; gap: 6px; margin-left: auto; }
-@media (max-width: 720px) { .solo-paused-btns { width: 100%; } .solo-paused-btns .primary { flex: 1 1 auto; justify-content: center; } }
+/* (R128 D 의 해설 단추 줄 · 멈춤 상자 · 안내 한 줄은 R135 B 가 지우고 위 "R135 B" 한 곳으로 옮김) */
 
 /* ★★ R129 — 혼자 하기 "왕도는 있다"(아이템 칸 한 줄 · 켜고 끄기 = 있는 preset 꼴 · 잠김 = 옅은 꼴 · 새 색 없음) */
 /* ★★ R130 A-3 ① — 한 줄(다른 아이템 줄과 같은 높이 · 짧은 설명은 값 옆 같은 줄 · 줄바꿈 없음) */
@@ -12532,9 +12586,9 @@ button.solo-royal-btn { margin: 0; min-width: 3.4em; }
    원인(실측 360×600 팀전 정답 공개 + 해설): 팀 점수 줄 44 + 문제 머리 32 + 문제 43~129 + 공개 칸 266 + 방장 줄 49 + 채팅 최소 96 —
    옛 맞춤(R075)은 글자부터 0.75 로 줄이고 여백은 그대로라 글자가 줄고도 26~118px 넘쳤다.
    값 = PC 맞춤 ② fit-tight 와 같은 것(공개 칸 위 4 · 안 8/10 · 방장 줄 위 4/4) + 머리 아래 10 → 6 · 팀 줄 아래 8 → 4. 키 큰 화면은 넘치지 않으니 class 가 붙지 않는다(A-3) */
-:where(.ui-mobile) .room.fit-snug .question-card .q-head { margin-bottom: 6px; }
-:where(.ui-mobile) .room.fit-snug .question-card .reveal { margin-top: 4px; padding: 8px 10px; }
-:where(.ui-mobile) .room.fit-snug .question-card .action-bar { margin-top: 4px; padding-top: 4px; }
+/* ★ R135 A-4 — 카드 덩어리 사이는 간격 토큰 하나를 이 조건에서만 줄인다(옛: 머리 아래 6 · 공개 칸 위 4 · 방장 줄 위 4 를 따로) */
+:where(.ui-mobile) .room.fit-snug .question-card { --gap-block: 6px; }
+:where(.ui-mobile) .room.fit-snug .question-card .reveal { padding: 8px 10px; }
 :where(.ui-mobile) .room.fit-snug .team-bar { margin-bottom: 4px; }
 /* 공개 칸 안(정답 · 해설 위 8 → 4 · 소감 칸 8 → 4 · 진행 안내 위 8 → 4 · 칸 사이 6 → 4) · 판 아래 바깥 10 → 8 — 그래도 넘치면 옛 맞춤(글자 0.75 · 채팅 한 줄) */
 :where(.ui-mobile) .room.fit-snug .question-card .reveal { row-gap: 4px; }
@@ -12547,11 +12601,7 @@ button.solo-royal-btn { margin: 0; min-width: 3.4em; }
 :where(.ui-mobile) .room.fit-snug .result-card .champion { margin-bottom: 6px; }
 :where(.ui-mobile) .room.fit-snug .result-card .team-result { margin-bottom: 4px; }
 :where(.ui-mobile) .room.fit-snug .result-card .fb-result { margin-top: 6px; }
-/* 방장 [종료]: 정답 공개 동안 행동 줄(그 단추 하나뿐 · 37px)을 접고 진행 안내 줄 왼쪽에(Question.tsx .reveal-host) — 두 줄 → 한 줄 */
-.reveal-foot > .reveal-host { display: none; }
-:where(.ui-mobile) .room.fit-snug .reveal-foot > .reveal-host { display: flex; order: -1; }
-:where(.ui-mobile) .room.fit-snug .reveal-foot > .reveal-host button { margin-top: 0; }
-:where(.ui-mobile) .room.fit-snug .question-card:has(.reveal-host) > .action-bar:not(:has(.skip-box)) { display: none; }
+/* (R132 의 "정답 공개 동안 방장 [종료]를 진행 안내 줄 왼쪽에" 규칙은 ★★★ R135 H 가 지웠다 — [종료]는 ☰ → 방 관리 · 아래 줄은 두 상태에서 같은 자리) */
 
 /* =============================================================================
    ★★★ R133 A — 방 위 막대(찬종 12-01 "'지난 판'만 버튼 크기도 이상해 · 제목도 짤리고 난잡해" · docs/26 4절)
@@ -12669,4 +12719,185 @@ button.solo-royal-btn { margin: 0; min-width: 3.4em; }
 /* ★★ R133 — 낮은 휴대폰 "자세히" 창: "분야 하나는 남겨야" 안내가 뜨면 창 안이 8px 스크롤됐다(360×600) → 게임 설명 한 줄은 방식 줄 title 로(R132 A 와 같은 규칙) */
 @media (max-height: 700px) {
   :where(.ui-mobile) .sheet-settings .game-line { display: none; }
+}
+
+/* =============================================================================
+   ★★★ R135 F — 창 하나의 자리 · 움직임 · 닫기(찬종 12-01 사진 7 · 14 · 16 · 17 · "통일성이 중요해")
+   ★ 창 = 뒤 어둠이 깔리고 바깥을 눌러 닫는 것(.modal · .sheet-frame · 사람 칸 .seat-card) — 아래 규칙 하나를 따른다
+     · 휴대폰: 화면 아래 끝에 붙는다(폭 가득 · 위 모서리만 둥글게 · 손잡이 선) · 아래에서 밀려 올라오고 닫힐 때 아래로 내려간다(닫힘 = main.tsx 의 창 그림자)
+     · PC: 자리는 그대로(가운데 · ☰ 아래) · 제자리에서 커진다(pop-in)
+     · 속도 하나(--win-dur) · 곡선 하나(--win-ease) · 뒤 어둠도 같은 속도로 옅게
+   ★ 작은 칸(이모티콘 고르기 · 색 고르기 · 자리 메뉴 · 처음 안내 말풍선 · 토스트)은 창이 아니다 — pop-in 그대로 · 속도 --pop-dur 하나
+   ★ 화면 전체가 바뀌는 것(로비 ↔ 방 ↔ 판 ↔ 결과)은 움직임 없음 · 옆에서 밀려 나오는 움직임은 쓰지 않는다
+   ============================================================================= */
+@keyframes sheet-up {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}
+@keyframes sheet-down {
+  from { transform: none; }
+  to { transform: translateY(100%); }
+}
+@keyframes win-pop-out {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: scale(0.96); }
+}
+@keyframes win-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes win-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+.modal,
+.sheet-frame,
+.seat-card {
+  animation: pop-in var(--win-dur) var(--win-ease);
+}
+.modal-back {
+  animation: win-fade-in var(--win-dur) var(--win-ease);
+}
+/* 휴대폰 — 아래 끝 · 폭 가득 */
+:where(.ui-mobile) .modal-back,
+:where(.ui-mobile) .modal-back.clear {
+  align-items: flex-end;
+  justify-content: stretch;
+  padding: 0;
+  background: rgba(20, 16, 40, 0.45);
+}
+:where(.ui-mobile) .modal-back > .modal {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 0 var(--kb, 0px);
+  max-height: calc(100dvh - var(--kb, 0px) - 24px);
+  overflow-y: auto;
+  box-sizing: border-box;
+  border-radius: var(--radius) var(--radius) 0 0 !important;
+  border-bottom-width: 0 !important;
+}
+:where(.ui-mobile) :is(.modal, .sheet-frame, .seat-card) {
+  animation-name: sheet-up;
+}
+/* 손잡이 선(휴대폰 창 맨 위 가운데) */
+:where(.ui-mobile) :is(.modal-back > .modal, .sheet) {
+  padding-top: calc(var(--pad-card) + 8px);
+}
+:where(.ui-mobile) :is(.modal-back > .modal, .sheet)::before {
+  content: '';
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 36px;
+  height: 4px;
+  margin-left: -18px;
+  border-radius: 99px;
+  background: var(--border);
+  pointer-events: none;
+}
+/* 뒤 어둠이 없는 창(Sheet 가 .modal-back 밖에 열린 것 — 초대 · 설정 · 안내 · 프로필 · 포인트샵)은 휴대폰에서 어둠 한 장을 깐다 */
+.sheet-dim {
+  display: none;
+}
+:where(.ui-mobile) .sheet-dim {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 79;
+  background: rgba(20, 16, 40, 0.45);
+  pointer-events: none;
+  animation: win-fade-in var(--win-dur) var(--win-ease);
+}
+.modal-back > .sheet-dim {
+  display: none !important;
+}
+/* 닫힐 때 — main.tsx 가 빠지는 창을 복제해 이 꼴로 내려보낸다(누름은 아래로 통과 · 끝나면 지움) */
+.r135-ghost {
+  pointer-events: none !important;
+  z-index: 95 !important;
+  animation: win-pop-out var(--win-dur) var(--win-ease) forwards !important;
+}
+:where(.ui-mobile) .r135-ghost {
+  animation-name: sheet-down !important;
+}
+.r135-ghost-back {
+  position: fixed;
+  inset: 0;
+  z-index: 94;
+  background: rgba(20, 16, 40, 0.45);
+  pointer-events: none;
+  animation: win-fade-out var(--win-dur) var(--win-ease) forwards;
+}
+/* 창 안쪽 여백 하나(0-2 · R130 창 틀 값) — 창마다 따로 적힌 여백(12 · 14 · 16 · 20 · 22)을 지웠다 */
+.sheet-frame,
+.modal:not(.mg-cat) {
+  padding-left: var(--pad-card);
+  padding-right: var(--pad-card);
+  padding-bottom: var(--pad-card);
+}
+/* ★ F-6 — 닫기 X · 뒤로 < : 보이는 크기는 28 그대로 · 누르는 넓이는 어디서나 44(둘레 8px 투명) */
+button.popup-close,
+button.pop-back {
+  position: relative;
+}
+button.popup-close::after,
+button.pop-back::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+}
+/* ★ F-3 — 묻는 창: [취소] [하는 일] 같은 폭 · 48px · 나란히(하는 일이 오른쪽) · X 없음 / 알리는 창: [확인] 하나 폭 가득 */
+.confirm-actions {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+}
+.confirm-actions > button {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 48px;
+  margin: 0;
+}
+/* ★★★ R135 H — 같이 하기 문제 카드 맨 아래 줄(문제 중 · 정답 공개 같은 자리 · 같은 높이 40) */
+.action-bar.q-foot {
+  min-height: 40px;
+  flex-wrap: nowrap;
+}
+.action-bar.q-foot .reveal-next {
+  margin: 0;
+  min-height: 0;
+  text-align: left;
+  flex: 1 1 auto;
+}
+.action-bar.q-foot .skip-box {
+  flex: 1 1 auto;
+}
+.action-bar.q-foot button.skip-btn,
+.action-bar.q-foot button.host-next {
+  margin: 0;
+  min-height: 40px;
+  height: 40px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.action-bar.q-foot button.host-next {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 0 14px;
+  font-size: 0.88rem;
+}
+/* ★ F-4 — 정해진 문장은 문장마다 줄(한두 낱말만 다음 줄로 넘어가지 않게) · 낱말 안에서 끊지 않는다 */
+.confirm-note .line,
+.fixed-text .line {
+  display: block;
+}
+.confirm-note,
+.confirm-title,
+.fixed-text {
+  word-break: keep-all;
+  text-wrap: balance;
 }

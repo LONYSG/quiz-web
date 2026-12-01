@@ -7,8 +7,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { GONGBANG, ROOM_KINDS, minPlayersOf, type DifficultyLevel, type RoomKind } from '@quiz/shared';
-import { Minus, Plus } from 'lucide-react';
 import Icon from '../Icon.js';
+import Switch from '../Switch.js';
+import { CapStepper, PinBox } from './RoomManage.js';
 import PopupClose from '../PopupClose.js';
 import BusyButton from '../BusyButton.js';
 import { KIND_ICON, KIND_LABEL, LEVEL_LABEL } from './kinds.js';
@@ -117,46 +118,20 @@ export default function CreateRoom({ prefill, busy, onCreate, onClose }: Props) 
               }}
             />
           </div>
+          {/* ★★★ R135 G-5 (gpt — 정원 −/+ 36px) — 정원 = 방 관리와 같은 한 덩어리(40px) · 잠금 = 스위치 + 네 칸 숫자 상자 */}
           <div className="set-row">
             <span className="set-label">정원</span>
-            <div className="stepper" data-gb-max>
-              <button type="button" className="ghost" aria-label="정원 줄이기" disabled={max <= min} onClick={() => setMax((n) => Math.max(min, n - 1))}>
-                <Icon icon={Minus} />
-              </button>
-              <b className="mono">{max}</b>
-              <button type="button" className="ghost" aria-label="정원 늘리기" disabled={max >= GONGBANG.MAX_PLAYERS} onClick={() => setMax((n) => Math.min(GONGBANG.MAX_PLAYERS, n + 1))}>
-                <Icon icon={Plus} />
-              </button>
-            </div>
+            <CapStepper value={max} low={min} name="gb-max" onChange={(n) => setMax(Math.min(GONGBANG.MAX_PLAYERS, Math.max(min, n)))} />
           </div>
           <div className="set-row">
             <span className="set-label">잠금</span>
-            <div className="preset-row">
-              <label className="mg-check">
-                <input type="checkbox" data-gb-lock checked={lockOn} onChange={(e) => setLockOn(e.target.checked)} />
-                비밀번호
-              </label>
-            </div>
-            {lockOn && (
-              <>
-                <input
-                  className="mono gb-pin-input"
-                  data-gb-pin
-                  value={pin}
-                  inputMode="numeric"
-                  autoComplete="off"
-                  maxLength={4}
-                  placeholder="숫자 4자리"
-                  aria-label="비밀번호 숫자 4자리"
-                  onChange={(e) => setPin(e.target.value.replace(/\D/g, '').slice(0, 4))}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' && !e.nativeEvent.isComposing) submit();
-                  }}
-                />
-                <p className="dim gb-extra">초대 링크로 온 친구는 비밀번호 없이 들어와요</p>
-              </>
-            )}
+            <Switch checked={lockOn} label="비밀번호로 잠그기" data={{ 'data-gb-lock': '' }} onChange={setLockOn} />
           </div>
+          {lockOn && (
+            <div className="gb-create-pin">
+              <PinBox value={pin} onChange={setPin} onEnter={submit} name="gb-pin" label="비밀번호 숫자 4자리" />
+            </div>
+          )}
         </div>
         {err && <Notice tone="bad" alert name="create">{err}</Notice>}
         <BusyButton className="primary big-btn gb-wide" onClick={submit} busy={busy}>

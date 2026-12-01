@@ -61,7 +61,7 @@ import { errorMessage, fetchLastFeedbackGame } from './api.js';
 import type { Social } from './useSocial.js';
 import { isMobileUi, useUiMode } from './uiMode.js';
 // ★★★ R117 — 공방 방(스냅샷 room.gongbang 이 있을 때만)
-import AccessControls from './gongbang/AccessControls.js';
+import { ManageWindows, setManageCtx } from './gongbang/RoomManage.js';
 import PersonReport from './gongbang/PersonReport.js';
 import { blockPerson, isBlocked, unblockPerson } from './gongbang/store.js';
 import { KIND_ICON } from './gongbang/kinds.js';
@@ -383,6 +383,13 @@ export default function Lobby({
   const isResult = state === 'GAME_RESULT';
   const isPaused = state === 'PAUSED';
   const epoch = snapshot.question?.epoch ?? null;
+  // ★★★ R135 G — 방 관리(☰ · ⚙ 탭 · 작은 창이 같이 읽는 값) — 방장 · 공방 방만
+  const gbHost = gb && snapshot.me.isHost ? gb : null;
+  const inGameNow = !inLobby && !isResult;
+  useEffect(() => {
+    setManageCtx(gbHost ? { socket, kind: gbHost.kind, maxPlayers: snapshot.room.maxPlayers, locked: gbHost.locked, password: gbHost.password, playerCount: snapshot.players.length, inGame: inGameNow } : null);
+  }, [socket, gbHost, gbHost?.kind, gbHost?.locked, gbHost?.password, snapshot.room.maxPlayers, snapshot.players.length, inGameNow]);
+  useEffect(() => () => setManageCtx(null), []);
 
   /**
    * ★★ Q-82 — 게임 중 나가기에만 확인창을 둔다. 로비·결과에는 잃을 것이 없다
@@ -963,12 +970,8 @@ export default function Lobby({
               <span className="lbl">초대</span>
             </button>
             {inviteOpen && (
-              <InvitePopup code={snapshot.room.code} url={inviteUrl} locked={gb?.locked ?? false} onClose={() => setInviteOpen(false)}>
-                {/* ★ R117 — PC 는 참여자 창이 없어 정원 · 잠금을 초대 창 아래에(모바일은 참여자 창에도) */}
-                {gb && (
-                  <AccessControls socket={socket} isHost={snapshot.me.isHost} kind={gb.kind} maxPlayers={snapshot.room.maxPlayers} locked={gb.locked} password={gb.password} playerCount={snapshot.players.length} />
-                )}
-              </InvitePopup>
+              /* ★★★ R135 G — 초대 창은 초대만(정원 · 잠금은 ⚙ → 방 관리 · 휴대폰 ☰ → 방 관리) */
+              <InvitePopup code={snapshot.room.code} url={inviteUrl} locked={gb?.locked ?? false} onClose={() => setInviteOpen(false)} />
             )}
           </span>
           {/* ★★ R043 C — 친구 · 🔔 알림 (모바일은 ☰ 안) */}
@@ -1066,13 +1069,12 @@ export default function Lobby({
           onPick={pickPlayer}
           canPick={canPick}
           onClose={() => setPeopleOpen(false)}
-          maxPlayers={snapshot.room.maxPlayers}
-        >
-          {gb && (
-            <AccessControls socket={socket} isHost={snapshot.me.isHost} kind={gb.kind} maxPlayers={snapshot.room.maxPlayers} locked={gb.locked} password={gb.password} playerCount={snapshot.players.length} />
-          )}
-        </PeoplePanel>
+          maxPlayers={gb ? snapshot.room.maxPlayers : undefined}
+          locked={gb?.locked ?? false}
+        />
       )}
+      {/* ★★★ R135 G — 방 관리 작은 창(정원 · 방 잠금) — 방장 · 공방 방일 때 */}
+      {gb && snapshot.me.isHost && <ManageWindows />}
       {reportOpen && reportTarget && (
         <PersonReport
           accountId={reportTarget.accountId}
@@ -1151,8 +1153,15 @@ export default function Lobby({
                   playerCount={snapshot.players.length}
                   gongbangKind={gb?.kind ?? null}
                 />
-                {/* ★ R066 (D-274 · 찬종 #38) — 손님은 안내 한 줄만 · 카드 오른쪽 아래(버튼 줄 자리)로 */}
+                {/* ★ R066 (D-274 · 찬종 #38) — 손님은 안내 한 줄만
+                    ★★★ R135 D-1 · D-5 (찬종 12-01 사진 11 "'게임시작' 버튼도 상하 마진이 안맞고 위치도 어정쩡해") — [게임 시작]은 카드 맨 아래(휴대폰 폭 가득 · PC 오른쪽 끝) ·
+                    시작 못 하는 까닭 한 줄은 단추 바로 위(자리는 늘 잡아 둔다 — 떠도 단추가 밀리지 않는다) */}
                 <div className={snapshot.me.isHost || snapshot.countdown ? 'start-area' : 'start-area guest'}>
+                  {snapshot.me.isHost && !snapshot.countdown && (
+                    <Notice reserve name="start-block" className="start-block">
+                      {startBlock ?? (topicPickEmpty(snapshot.room.settings) ? '제시어 주제를 하나 이상 골라 주세요' : null)}
+                    </Notice>
+                  )}
                   {snapshot.countdown ? (
                     <Countdown
                       socket={socket}
@@ -1171,12 +1180,6 @@ export default function Lobby({
                     </>
                   ) : (
                     <p className="note dim start-wait">방장이 게임을 시작할 때까지 기다려 주세요.</p>
-                  )}
-                  {/* ★ R123 — 시작할 수 없는 이유 한 줄(버튼 바로 아래 · 자리는 늘 비워 둬서 떠도 밀리지 않는다) */}
-                  {snapshot.me.isHost && !snapshot.countdown && (
-                    <Notice reserve name="start-block" className="start-block">
-                      {startBlock ?? (topicPickEmpty(snapshot.room.settings) ? '제시어 주제를 하나 이상 골라 주세요' : null)}
-                    </Notice>
                   )}
                 </div>
               </section>

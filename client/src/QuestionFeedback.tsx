@@ -17,7 +17,7 @@ import { fetchGameFeedback, type FeedbackItem } from './api.js';
 import { failed as warmFailed, useWarm, warm } from './warm.js';
 import { usePopup } from './popup.js';
 import Sheet from './Sheet.js';
-import { QNo, QReportButton } from './AppReport.js';
+import { QReportButton } from './AppReport.js';
 import { useUiMode } from './uiMode.js';
 
 // ── (나)(다) 결과 · 로비 목록 ─────────────────────────────────────────────────
@@ -32,10 +32,8 @@ function FeedbackRow({ item, open, onToggle }: { item: FeedbackItem; open: boole
   return (
     <li className={`fb-row${open ? ' open' : ''}`} data-fb-question={item.questionId}>
       <div className="fb-row-head">
-        {/* ★ R063 — 번호 둘(순번 · #id)은 고정폭 열 — 자릿수가 달라도 질문 시작 자리가 같다 */}
+        {/* ★ R063 — 순번은 고정폭 열 — 자릿수가 달라도 질문 시작 자리가 같다 · ★★★ R135 A-2 — 문항 번호(#id)는 뺐다 */}
         <span className="fb-no mono">{item.index}</span>
-        {/* ★ R061 — 문항 번호(누르면 복사) */}
-        <QNo id={item.questionId} />
         <button type="button" className="fb-q" aria-expanded={open} onClick={onToggle}>
           {/* ★ 질문은 복사 막기 그대로(R050) */}
           <span className="fb-text no-copy" data-wrap-ok={open || undefined}>{shown}</span>

@@ -402,15 +402,15 @@ export default function App() {
     const mgName = mg ? (minigameInfo(mg.key as MinigameKey)?.name ?? mg.key) : null;
     const gameId = snap?.game?.gameId ?? snap?.result?.gameId ?? null;
     // ★ R063 (D-256) — 맥락 줄은 사람 말로 · 번호가 없는 화면(로비 · 대기실 · 로그인 · 창)은 빈 줄 → 창에서 숨긴다
-    const qid = q?.questionId ? ` (#${q.questionId})` : '';
+    // ★★★ R135 A-2 (찬종 12-01 "문제 고유 번호는 일반인에게 공개할 필요는 없을거 같은데? 공간만 차지하고 의미 없으니까 빼") — 보이는 줄에서는 번호를 뺀다(보내는 데이터의 questionId 는 그대로)
     const label = mg
       ? [`미니게임 ${mgName}`, mg.round?.itemId && `(${mg.round.itemId})`].filter(Boolean).join(' ')
       : st === 'QUESTION_ACTIVE' && q
-        ? `문제 ${q.index}${qid}`
+        ? `문제 ${q.index}`
         : st === 'QUESTION_RESOLVED' && q
-          ? `정답 공개${qid}`
+          ? `문제 ${q.index} 정답 공개`
           : st === 'PAUSED' && q
-            ? `문제 ${q.index} 일시정지${qid}`
+            ? `문제 ${q.index} 일시정지`
             : st === 'GAME_RESULT' && gameId
               ? `결과 (판 #${gameId})`
               : '';

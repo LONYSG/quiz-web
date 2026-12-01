@@ -13,6 +13,7 @@ import { Bell, Bug, ClipboardList, Gift, Info, Link, LogOut, Pencil, Settings, U
 import { useOpenBugReport } from './AppReport.js';
 import Sheet from './Sheet.js';
 import Icon from './Icon.js';
+import { ManageRows, useManageCtx } from './gongbang/RoomManage.js';
 
 interface Props {
   canRename: boolean;
@@ -37,6 +38,7 @@ interface Props {
 
 export default function MobileMenu({ shopDot = false, onLastGame = null, canRename, onInvite, onFriends, onNotices, noticeCount, friendWaiting, onProfile, onShop, onSettings, onInfo, onLeave, onClose }: Props) {
   const openReport = useOpenBugReport();
+  const manage = useManageCtx();
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
@@ -56,6 +58,14 @@ export default function MobileMenu({ shopDot = false, onLastGame = null, canRena
       }}
     >
       <Sheet id="menu" className="modal menu-modal" title="메뉴" onClose={onClose}>
+        {/* ★★★ R135 G-2 — 방장이면 맨 위 "방 관리" 묶음(정원 · 방 잠금 · 방 종류 · 게임 종료) · 그 아래 "내 것" */}
+        {manage && (
+          <>
+            <p className="menu-group">방 관리</p>
+            <ManageRows />
+            <p className="menu-group">내 것</p>
+          </>
+        )}
         <div className="menu-list" data-arrow-nav>
           <button type="button" className="menu-item" data-menu="invite" onClick={onInvite}>
             <Icon icon={Link} /> 초대

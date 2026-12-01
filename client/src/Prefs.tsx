@@ -23,7 +23,9 @@ import { cycleTheme, getTheme, setTheme, THEMES, type ThemeId } from './theme.js
 import Icon from './Icon.js';
 import { Palette, Settings, Volume2, VolumeX } from 'lucide-react';
 import { setGearTab, useGearTab, type GearTab } from './gearTab.js';
+import { ManageRows, useManageCtx } from './gongbang/RoomManage.js';
 import InfoText from './InfoText.js';
+import { replayTour } from './Tour.js';
 import { ReportPick } from './AppReport.js';
 import { useUiMode } from './uiMode.js';
 
@@ -60,7 +62,10 @@ export default function Prefs({ variant = 'footer', onLogout, tabs = false }: Pr
   const mobile = useUiMode() === 'mobile';
   const gearTab = useGearTab();
   const tabbed = tabs && variant === 'gear' && !mobile;
-  const tab: GearTab = tabbed ? gearTab : 'settings';
+  // ★★★ R135 G (PC) — 방장이면 "방 관리" 탭(휴대폰 ☰ 의 방 관리 묶음과 같은 줄 · 같은 차례)
+  const manage = useManageCtx();
+  const gearTabs = manage ? [{ id: 'manage' as GearTab, label: '방 관리' }, ...GEAR_TABS] : GEAR_TABS;
+  const tab: GearTab = tabbed ? (gearTab === 'manage' && !manage ? 'settings' : gearTab) : 'settings';
   // ★ R041 — 팝업은 한 번에 하나 (popup.ts). 방 밖(footer)도 같은 규칙
   const [open, setOpen] = usePopup('prefs');
   const [theme, setThemeState] = useState<ThemeId>(getTheme());
@@ -158,7 +163,7 @@ export default function Prefs({ variant = 'footer', onLogout, tabs = false }: Pr
           title={
             tabbed ? (
               <div className="gear-tab-row" role="tablist" aria-label="⚙ 탭">
-                {GEAR_TABS.map((t) => (
+                {gearTabs.map((t) => (
                   <button
                     key={t.id}
                     type="button"
@@ -177,6 +182,7 @@ export default function Prefs({ variant = 'footer', onLogout, tabs = false }: Pr
             )
           }
         >
+          {tab === 'manage' && <ManageRows />}
           {tab === 'info' && <InfoText />}
           {tab === 'report' && <ReportPick />}
           {tab === 'settings' && (
@@ -269,6 +275,10 @@ export default function Prefs({ variant = 'footer', onLogout, tabs = false }: Pr
           </label>
           {/* ★ R117 — 공방: 가린 사람 목록(있을 때만) */}
           <BlockList />
+          {/* ★★★ R135 I-4 — 안내 창의 "처음 안내 다시 보기"를 여기로(안내 창 링크는 "게임별 규칙" 하나) */}
+          <button type="button" className="link-btn prefs-tour" data-info-tour onClick={() => replayTour()}>
+            처음 안내 다시 보기
+          </button>
           {onLogout && (
             <button type="button" className="ghost tiny prefs-logout" onClick={() => setLogoutOpen(true)}>
               로그아웃

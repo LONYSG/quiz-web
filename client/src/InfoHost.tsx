@@ -27,7 +27,8 @@ export default function InfoHost() {
   const [view, setView] = useState<InfoView>('main');
   const [tab, setTab] = useState<InfoTabKey | null>(null);
   useEffect(() => {
-    if (open) setTab(takeInfoTab());
+    // ★★★ R135 I-2 (찬종 12-01 사진 1 "혼자 하기 안내는 혼자하기 에서만 해당되는 안내") — 탭을 고르지 않고 열면 연 화면에 맞는 탭이 먼저(혼자 하기 화면 = 혼자 · 그 밖 = 같이)
+    if (open) setTab(takeInfoTab() ?? (document.querySelector('[data-solo]') ? 'solo' : 'play'));
     else setView('main');
   }, [open]);
   const close = useCallback(() => setOpen(false), [setOpen]);

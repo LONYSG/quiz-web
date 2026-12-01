@@ -19,7 +19,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { Socket } from 'socket.io-client';
-import { formatGapNsString, formatTopics, hintKind, RULES, type DifficultyLevel, type GameTopic } from '@quiz/shared';
+import { formatGapNsString, hintKind, RULES, type DifficultyLevel, type GameTopic } from '@quiz/shared';
 import QuestionText from './QuestionText.js';
 import Avatar from './Avatar.js';
 import ChatText from './ChatText.js';
@@ -28,12 +28,11 @@ import { isSpecialEmoji } from './emojiCatalog.js';
 import FitText from './FitText.js';
 import ExplainText from './ExplainText.js';
 import ConfirmModal from './ConfirmModal.js';
-import { QNo } from './AppReport.js';
 import { isReportOpen } from './reportGuard.js';
 import { usePopup } from './popup.js';
 import type { ChatView, QuestionView, ResolutionView, SkipView } from './useRoom.js';
 import Icon from './Icon.js';
-import { Lock, PartyPopper, SkipForward, Square, Undo2 } from 'lucide-react';
+import { Lock, PartyPopper, SkipForward, Undo2 } from 'lucide-react';
 import { SongPlay, SongReveal, useSongMusicQuiet } from './SongStage.js';
 import { euroParticle } from './josa.js';
 import GradeDots from './GradeDots.js';
@@ -75,7 +74,6 @@ export default function Question({
   players,
   myAccountId,
   level,
-  topics,
   activeCount,
   ceremony,
   gameId,
@@ -238,18 +236,11 @@ export default function Question({
         <span className="q-progress mono">
           {question.index} / {question.total}
         </span>
-        {/* ★ R061 — 문항 번호(누르면 복사) — 문제 단계부터 · 질문 글(복사 막기) 바깥
-            ★ R065 (D-270) — 📝 는 뺐다(찬종 "문제 컴포넌트 안에다 넣지 말고") → 제보 메뉴 ① 최근 문제 · 미니게임 */}
-        {question.questionId && !song && (
-          <span className="q-ids">
-            <QNo id={question.questionId} />
-          </span>
-        )}
-        {/* ★ 카테고리는 대분류다. 소분류 이름은 힌트가 되므로 서버가 보내지 않는다 · ★ R096 노래는 "노래 맞히기" 하나(분류 칩은 공개 때) */}
+        {/* ★★★ R135 A-2 (찬종 12-01 사진 10) — 문제 번호(#6843) · 방 분야 칩("분야 역사…")은 뺐다 — 번호는 보통 사용자에게 뜻이 없고 방 분야는 대기 화면에 있다
+            ★ 카테고리는 대분류다. 소분류 이름은 힌트가 되므로 서버가 보내지 않는다 · ★ R096 노래는 "노래 맞히기" 하나(분류 칩은 공개 때) */}
         <span className="badge cat">{song ? '노래 맞히기' : question.categoryName}</span>
         {/* ★★★ R125 C1 — 방 난이도(초급 · 중급 · 고급) 글 대신 이 문제의 등급 점 다섯(영상과 같은 꼴) · 방 난이도는 방 설정 · 방 머리에만 */}
         {!song && <GradeDots grade={question.grade} />}
-        {!song && formatTopics(topics) !== '전체' && <span className="badge diff">분야 {formatTopics(topics)}</span>}
         {/* ★★★ R128 — 유튜브 기출 딱지(맨 끝 딱지 — 있다 없다 해도 앞 딱지 자리가 안 움직인다 · ×2 = 이 문제는 2점 · 2P) */}
         {!song && question.video && <VideoBadge />}
         {question.selfExperienced && (
@@ -429,29 +420,22 @@ export default function Question({
             </p>
           )}
 
-          {/* ★★★ R099 — 문제 평가(R056 👍/👎 · R071 요청 문항 · R096 노래 평가) 뺌 — 찬종 "평가는 나만 할게 — 제보로" · 진행 안내만 */}
-          <div className="reveal-foot">
-            {/* ★ 진행 안내 — 작고 흐리게. 자리를 잡아 두어 3초 뒤 나타나도 화면이 출렁이지 않는다 */}
+          {/* ★★★ R099 — 문제 평가 뺌 · ★★★ R135 H-2 — 진행 안내("N초 후 다음 문제")는 카드 맨 아래 줄(문제 중의 넘기기 줄과 같은 자리)로 옮겼다 */}
+        </div>
+      )}
+
+      {/* ── ★★★ R135 H (찬종 12-01 사진 10 · 13 "각 기능은 고정된 자리에" — 샘플 H-2) — 카드 맨 아래 줄 하나 · 두 상태에서 같은 자리 · 같은 높이
+            문제 중 = 왼쪽 [넘기기](투표) + 안내 · 오른쪽 끝 [방장 넘기기](방장만) / 정답 공개 = 왼쪽 "N초 후 다음 문제"
+            [종료]는 카드에서 뺐다 → ☰ → 방 관리 → "게임 종료"(PC ⚙ → 방 관리) — 같은 확인 창(host-end) */}
+      {(active || resolution) && (
+        <div className="action-bar q-foot" data-q-foot={active ? 'active' : 'resolved'}>
+          {!active && resolution && (
             <p className="reveal-next" aria-live="polite">
               {showNext && nextRemainMs !== null
                 ? `${Math.ceil(nextRemainMs / 1000)}초 후 ${isLastQuestion ? '결과 화면' : song ? '다음 곡' : '다음 문제'}`
                 : ' '}
             </p>
-            {/* ★★ R132 — 낮은 휴대폰(맞춤 fit-snug)에서만 보인다: 방장 [종료]를 아래 행동 줄 대신 이 줄 왼쪽에(두 줄 → 한 줄 · styles R132) — 평소엔 숨김 */}
-            {isHost && (
-              <div className="host-tools reveal-host">
-                <button type="button" className="ghost tiny" onClick={() => setConfirming('end')}>
-                  <Icon icon={Square} /> 종료
-                </button>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-
-      {/* ── ★★ 행동 줄 — 넘기기 투표를 가장 크게. 방장 버튼은 작게 옆에 */}
-      {(active || isHost) && (
-        <div className="action-bar">
+          )}
           {active && skip && (
             <div className="skip-box">
               <button
@@ -486,17 +470,10 @@ export default function Question({
               )}
             </div>
           )}
-          {isHost && (
-            <div className="host-tools">
-              {active && (
-                <button type="button" className="ghost tiny" onClick={() => setConfirming('skip')}>
-                  <Icon icon={SkipForward} /> 방장
-                </button>
-              )}
-              <button type="button" className="ghost tiny" onClick={() => setConfirming('end')}>
-                <Icon icon={Square} /> 종료
-              </button>
-            </div>
+          {isHost && active && (
+            <button type="button" className="host-next" data-host-next aria-label="방장 넘기기" onClick={() => setConfirming('skip')}>
+              <Icon icon={SkipForward} /> 방장 넘기기
+            </button>
           )}
         </div>
       )}

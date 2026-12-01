@@ -8,7 +8,8 @@
 import { useSyncExternalStore } from 'react';
 import { openPopup } from './popup.js';
 
-export type GearTab = 'settings' | 'info' | 'report';
+/** ★★★ R135 G (PC) — 'manage' = 방 관리(방장 · 방 안에서만 — 정원 · 방 잠금 · 방 종류 · 게임 종료) */
+export type GearTab = 'settings' | 'info' | 'report' | 'manage';
 
 let tab: GearTab = 'settings';
 const listeners = new Set<() => void>();

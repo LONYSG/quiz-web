@@ -60,6 +60,9 @@ export default function Sheet({ id, className, title, label, onClose, closable =
     </div>
   );
   return (
+    <>
+    {/* ★★★ R135 F-1 — 휴대폰: 뒤 어둠 한 장(.modal-back 안에서 열린 창은 CSS 가 숨긴다 — 이미 어둠이 있다) */}
+    {place && <div className="sheet-dim" aria-hidden="true" />}
     <div
       ref={ref}
       tabIndex={-1}
@@ -81,5 +84,6 @@ export default function Sheet({ id, className, title, label, onClose, closable =
       <div className="sheet-body">{children}</div>
       {closable && <PopupClose onClose={onClose} className="sheet-close" />}
     </div>
+    </>
   );
 }

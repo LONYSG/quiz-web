@@ -112,6 +112,68 @@ function BeltLine({ step, sub, onOpen }: { step: number | null; sub: string; onO
   );
 }
 
+/** ★★★ R135 C-1 — 끝 화면 띠 한 줄(띠 그림 · 이름 ……… 다음 단계까지) · 누르면 단계표 */
+function BeltStrip({ step, sub, onOpen }: { step: number | null; sub: string; onOpen?: () => void }) {
+  const body = (
+    <>
+      <BeltOf step={step} width={44} />
+      <b className="solo-strip-name">{beltLabel(step)}</b>
+      <small className="dim solo-strip-sub">{sub}</small>
+    </>
+  );
+  return onOpen ? (
+    <button type="button" className="solo-strip" data-solo-belt={step ?? 'none'} data-belt-table-open onClick={onOpen}>
+      {body}
+    </button>
+  ) : (
+    <div className="solo-strip" data-solo-belt={step ?? 'none'}>
+      {body}
+    </div>
+  );
+}
+
+/** ★★★ R135 C-2 — 받은 포인트 내역 창(줄마다 이름 — 값 · 맨 아래 합) */
+function PointsPop({ rows, total, onClose }: { rows: { k: string; name: string; val: string; yt?: number; royal?: number }[]; total: number; onClose: () => void }) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      e.preventDefault();
+      e.stopPropagation();
+      onClose();
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, [onClose]);
+  return createPortal(
+    <div
+      className="modal-back popup-back"
+      onPointerDown={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div className="modal solo-pts-pop" role="dialog" aria-label="받은 포인트" data-solo-pts-pop>
+        <div className="pop-head">
+          <p className="pop-title">받은 포인트</p>
+          <PopupClose onClose={onClose} />
+        </div>
+        <div className="kv-list">
+          {rows.map((r) => (
+            <p key={r.k} className="kv-row" data-solo-pts-row={r.k} data-solo-earned-yt={r.yt} data-solo-royal-end={r.royal}>
+              <span className="kv-name">{r.name}</span>
+              <span className={`kv-val mono${r.k === 'yt' ? ' solo-pts-yt' : ''}`}>{r.val}</span>
+            </p>
+          ))}
+          <p className="kv-row kv-total" data-solo-pts-row="total">
+            <span className="kv-name">합계</span>
+            <span className="kv-val mono solo-pts">+{total}P</span>
+          </p>
+        </div>
+      </div>
+    </div>,
+    document.body,
+  );
+}
+
 function nextText(next: { step: number; need: number } | null | undefined): string {
   if (!next) return '가장 높은 단계예요';
   if (next.step === 0) return '한 판이면 화이트벨트';
@@ -183,6 +245,7 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
   const [me, setMe] = useState<SoloMeView | null>(initialMe);
   const [draft, setDraft] = useState('');
   const [quitOpen, setQuitOpen] = useState(false);
+  const [ptsOpen, setPtsOpen] = useState(false);
   const [tableOpen, setTableOpen] = useState(false);
   const [promo, setPromo] = useState<SoloEndView['belt'] | null>(null);
   const [now, setNow] = useState(() => serverNow());
@@ -574,45 +637,34 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
     return (
       <div className="solo-screen solo-end" data-solo="end">
         {head('혼자 하기 끝', null)}
-        <section className={`card solo-result${e.wrongs.length > 0 ? ' compact' : ''}`} data-solo-score={e.correct}>
-          <small className="dim">이번 기록</small>
-          <b className="solo-huge mono">{e.correct}</b>
-          <small>
-            최고 <b className="mono">{e.best}</b>
-            {e.newBest && e.correct > 0 && <b className="solo-newbest"> 새 기록!</b>}
-          </small>
-          {e.belt && <BeltLine step={e.belt.step} sub={nextText(e.belt.next)} onOpen={me ? () => setTableOpen(true) : undefined} />}
-          {(gotPts > 0 || usedText || (e.items && e.items.refunded > 0) || e.royal) && (
-            <p className="solo-end-meta" data-solo-end-meta>
-              {/* ★★ R129 — 왕도는 있다로 건너뛴 판(기록은 그대로 · 옅은 한 줄) */}
-              {e.royal && (
-                <span className="dim solo-royal-end" data-solo-royal-end={e.royal.skipped}>
-                  {SOLO_ROYAL_LABEL} — {e.royal.skipped}문제 건너뜀
-                </span>
-              )}
-              {gotPts > 0 && (
-                <span className="solo-earned" data-solo-earned={gotPts} data-solo-earned-solo={soloPts} data-solo-earned-belt={beltPts}>
-                  <span className="solo-pts mono">+{gotPts}P</span>
-                  <span className="dim">
-                    {soloPts > 0 && (
-                      <>
-                        <span className="nowrap">맞힌 문제 {soloPts}P</span>
-                        {ytPts > 0 && (
-                          <span className="solo-pts-yt" data-solo-earned-yt={ytPts}>
-                            (유튜브 기출 +{ytPts})
-                          </span>
-                        )}
-                      </>
-                    )}
-                    {/* ★ R131 E-2 — 360 폭에서 "+ 띠 90P" 가 두 줄로 꺾였다 → 덩어리마다 한 줄(nowrap) · 덩어리 사이에서만 줄이 바뀐다 */}
-                    {beltPts > 0 && soloPts > 0 && ' '}
-                    {beltPts > 0 && <span className="nowrap" data-solo-earned-beltline>{soloPts > 0 ? '+ ' : ''}띠 {beltPts}P</span>}
-                  </span>
-                </span>
-              )}
-              {usedText && <span className="dim">쓴 아이템 {usedText}</span>}
-              {e.items && e.items.refunded > 0 && <span className="dim">돌려받음 {e.items.refunded}P</span>}
-            </p>
+        {/* ★★★ R135 C(찬종 12-01 사진 6 — 샘플 C-1) — 세 칸(이번 기록 | 최고 | 받은 포인트) + 선 + 띠 한 줄 · 포인트 내역은 "+nP" 칸을 누르면 작은 창 */}
+        <section className="card solo-result" data-solo-score={e.correct}>
+          <div className="solo-stats">
+            <div className="solo-stat">
+              <small className="dim">이번 기록</small>
+              <b className="mono">{e.correct}</b>
+            </div>
+            <div className="solo-stat">
+              <small className="dim">최고</small>
+              <b className="mono">{e.best}</b>
+              {e.newBest && e.correct > 0 && <small className="solo-newbest">새 기록!</small>}
+            </div>
+            <button
+              type="button"
+              className="solo-stat solo-stat-pts"
+              data-solo-pts-open
+              data-solo-earned={gotPts}
+              data-solo-earned-solo={soloPts}
+              data-solo-earned-belt={beltPts}
+              aria-label={`받은 포인트 ${gotPts}P — 내역 보기`}
+              onClick={() => setPtsOpen(true)}
+            >
+              <small className="dim">받은 포인트</small>
+              <b className="mono solo-pts">+{gotPts}P</b>
+            </button>
+          </div>
+          {e.belt && (
+            <BeltStrip step={e.belt.step} sub={nextText(e.belt.next)} onOpen={me ? () => setTableOpen(true) : undefined} />
           )}
         </section>
         {/* ★ R123 B7 → ★★ R124 3-2(찬종 "... 로 생략되어 있고 눌러 봐도 안 나와") — 질문 · 정답 · 해설 전부(말줄임 없음 · 접지 않음) */}
@@ -646,6 +698,20 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
           </button>
         </div>
         {tableOpen && me && <BeltTable me={me} onClose={() => setTableOpen(false)} />}
+        {ptsOpen && (
+          <PointsPop
+            onClose={() => setPtsOpen(false)}
+            total={gotPts}
+            rows={[
+              ...(soloPts > 0 ? [{ k: 'solo', name: '맞힌 문제', val: `+${soloPts - ytPts}P` }] : []),
+              ...(ytPts > 0 ? [{ k: 'yt', name: '유튜브 기출', val: `+${ytPts}P`, yt: ytPts }] : []),
+              ...(beltPts > 0 ? [{ k: 'belt', name: '띠 보너스', val: `+${beltPts}P` }] : []),
+              ...(usedText ? [{ k: 'used', name: '쓴 아이템', val: usedText }] : []),
+              ...(e.items && e.items.refunded > 0 ? [{ k: 'refund', name: '돌려받음', val: `${e.items.refunded}P` }] : []),
+              ...(e.royal ? [{ k: 'royal', name: SOLO_ROYAL_LABEL, val: `${e.royal.skipped}문제 건너뜀`, royal: e.royal.skipped }] : []),
+            ]}
+          />
+        )}
         {promo?.change && (
           <div className="solo-promo-back" onPointerDown={() => setPromo(null)} data-solo-promo>
             <div className="solo-promo" role="status">
@@ -733,74 +799,66 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
                 </div>
               </>
             )}
-            {/* ★ R123 — "다음 문제" 점 셋(영상 QuestionFrame 의 예고 알약 꼴 · 1초에 하나 · 똑) · 자리는 해설 동안에도 비워 둔다 */}
-            {last && last.nextAt !== null && !pausedAt && (
-              <span className={`solo-next${countAt !== null && now >= countAt ? ' on' : ''}`} data-solo-next={dots}>
-                곧 넘어가요
-                <span className="solo-next-dots">
-                  {[1, 2, 3].map((i) => (
-                    <span key={i} className={dots >= i ? 'lit' : ''} />
-                  ))}
-                </span>
-              </span>
-            )}
-            {/* ★★ R126 — 누르는 버튼(있는 보조 버튼 꼴 · 해설보다 튀지 않게) · 버튼 탭은 카드의 "아무 데나 탭"으로 번지지 않는다 */}
-            {/* ★★★ R128 D — 멈춘 판: "일시정지됨 · [이어 하기]"(정답 · 해설 · 영상 줄은 위에 그대로) · [그만두고 새로] */}
-            {pausedAt && last && last.nextAt !== null && (
-              <div
-                className="solo-paused-box"
-                data-solo-paused={last.n}
-                onPointerDown={(e) => e.stopPropagation()}
-              >
-                <span className="solo-paused-label">
-                  <Icon icon={Pause} />
-                  <b>일시정지됨</b>
-                </span>
-                <span className="solo-paused-btns">
-                  <button type="button" className="ghost tiny" data-solo-paused-quit onClick={() => setQuitOpen(true)}>
-                    그만두고 새로
-                  </button>
-                  <button type="button" className="primary" data-solo-resume disabled={skipSent === last.n} onClick={skipNow}>
-                    <Icon icon={Play} /> 이어 하기 {!mobile && <kbd className="dim">Enter</kbd>}
-                  </button>
-                </span>
-              </div>
-            )}
-            {/* ★★★ R128 D-2 — [일시정지](보조 꼴 · 왼쪽) · [다음 문제](오른쪽) 한 줄 */}
-            {showNextBtn && last && !pausedAt && (
-              <div className="solo-explain-actions">
-                {last.nextAt !== null && (
-                  <button
-                    type="button"
-                    className="ghost tiny solo-pause-btn"
-                    data-solo-pause
-                    disabled={!canPause || pauseSent === last.n}
-                    onPointerDown={(e) => e.stopPropagation()}
-                    onClick={() => doPause('button')}
-                  >
-                    <Icon icon={Pause} /> 일시정지 {!mobile && <kbd className="dim">{SOLO_PAUSE_KEY}</kbd>}
-                  </button>
+            {/* ★★★ R135 B(찬종 12-01 사진 4 · 5 — 샘플 B-2 + B-멈춤) — 단추 줄 하나: 왼쪽 보조 · 오른쪽 주 단추(남은 폭) · 둘 다 44px.
+                · 세는 중이면 [다음 문제] 안의 화살표 자리에 점 셋(옛 "곧 넘어가요" 상자 · 안내 문구는 없앰 — 뜻은 aria-label)
+                · 멈춤 = 같은 줄 같은 자리의 단추만 바뀐다: [다시하기] · [▶ 이어 하기] · 그 아래 한 줄 "일시정지됨"(자리는 늘 잡아 둔다 — 줄이 움직이지 않게)
+                · 단추 탭은 카드의 "아무 데나 탭"으로 번지지 않는다 */}
+            {last && (showNextBtn || (pausedAt && last.nextAt !== null)) && (
+              <div className="solo-explain-actions" data-solo-actions onPointerDown={(e) => e.stopPropagation()}>
+                {pausedAt && last.nextAt !== null ? (
+                  <>
+                    <button type="button" className="solo-side-btn" data-solo-paused-quit onClick={() => setQuitOpen(true)}>
+                      다시하기
+                    </button>
+                    <button type="button" className="primary solo-main-btn" data-solo-resume disabled={skipSent === last.n} onClick={skipNow}>
+                      <Icon icon={Play} /> 이어 하기 {!mobile && <kbd className="dim">Enter</kbd>}
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    {last.nextAt !== null && (
+                      <button
+                        type="button"
+                        className="solo-side-btn solo-pause-btn"
+                        data-solo-pause
+                        disabled={!canPause || pauseSent === last.n}
+                        onClick={() => doPause('button')}
+                      >
+                        <Icon icon={Pause} /> 일시정지 {!mobile && <kbd className="dim">{SOLO_PAUSE_KEY}</kbd>}
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      className="solo-main-btn solo-next-btn"
+                      data-solo-next-btn={last.nextAt === null ? 'end' : 'next'}
+                      data-solo-next={last.nextAt !== null && countAt !== null && now >= countAt ? dots : undefined}
+                      disabled={last.nextAt !== null && skipSent === last.n}
+                      onPointerDown={(e) => e.preventDefault()}
+                      onClick={skipNow}
+                    >
+                      {last.nextAt === null ? '결과 보기' : '다음 문제'}{' '}
+                      {last.nextAt !== null && countAt !== null && now >= countAt ? (
+                        <span className="solo-next-dots" role="img" aria-label="곧 넘어가요">
+                          {[1, 2, 3].map((i) => (
+                            <span key={i} className={dots >= i ? 'lit' : ''} />
+                          ))}
+                        </span>
+                      ) : (
+                        <Icon icon={ArrowRight} />
+                      )}
+                      {!mobile && <kbd className="dim">Enter</kbd>}
+                    </button>
+                  </>
                 )}
-              <button
-                type="button"
-                className="ghost solo-next-btn"
-                data-solo-next-btn={last.nextAt === null ? 'end' : 'next'}
-                disabled={last.nextAt !== null && skipSent === last.n}
-                onPointerDown={(e) => {
-                  e.stopPropagation();
-                  e.preventDefault();
-                }}
-                onClick={skipNow}
-              >
-                {last.nextAt === null ? '결과 보기' : '다음 문제'} <Icon icon={ArrowRight} />
-                {!mobile && <kbd className="dim">Enter</kbd>}
-              </button>
               </div>
             )}
-            {/* ★★★ R128 D-4 (찬종 "해설 나올때 조그맣게 안내로 써놔") — 옅고 작은 한 줄(두 가지: 일시정지 가능 · 화면 밖 자동 → 언제든지 이어 하기) */}
             {last && last.nextAt !== null && (
-              <p className="solo-pause-note" data-solo-pause-note>
-                해설에선 일시정지할 수 있어요. 화면 밖으로 나가도 자동으로 멈추니 언제든지 이어 할 수 있어요.
+              <p className="solo-paused-line" data-solo-paused={pausedAt ? last.n : undefined} aria-live="polite">
+                {pausedAt && (
+                  <>
+                    <Icon icon={Pause} /> 일시정지됨
+                  </>
+                )}
               </p>
             )}
           </>
@@ -867,9 +925,19 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
       {quitOpen && (
         <ConfirmModal
           kind="solo-quit"
-          title={pausedAt ? '그만두고 새로 할까요?' : '그만할까요?'}
-          note={pausedAt ? '멈춘 판은 지금까지 맞힌 개수로 끝나요. 안 쓴 아이템은 돌려받아요.' : '지금까지 맞힌 개수로 끝나요.'}
-          actions={[{ label: '그만하기', tone: 'warn', onClick: () => { setQuitOpen(false); quit(); } }]}
+          // ★★ R135 B-5 — 멈춘 판의 [다시하기]: 제목 · 본문을 문장마다 줄로(F-4) · 단추 [취소] [다시하기](F-3) / 위 막대 [그만하기]는 뜻 그대로 · 꼴만 같게
+          title={pausedAt ? '그만하고 다시 할까요?' : '그만할까요?'}
+          note={
+            pausedAt ? (
+              <>
+                <span className="line">지금까지 맞힌 개수로 끝나요.</span>
+                <span className="line">안 쓴 아이템은 돌려받아요.</span>
+              </>
+            ) : (
+              '지금까지 맞힌 개수로 끝나요.'
+            )
+          }
+          actions={[{ label: pausedAt ? '다시하기' : '그만하기', tone: 'warn', onClick: () => { setQuitOpen(false); quit(); } }]}
           onCancel={() => setQuitOpen(false)}
         />
       )}
