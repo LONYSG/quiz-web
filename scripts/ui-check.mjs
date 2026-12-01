@@ -12650,7 +12650,7 @@ async function socialFlow(browser) {
   record('★★ A-5 — 다른 방에 있을 때 [수락] → "지금 방을 나가고 들어갈까요?"', r.hit && (await guest.waitFor("document.querySelector('.confirm-modal[data-kind=\"switch-room\"]') !== null", 3000)));
   await snap(guest, '47x-switch-confirm-m390');
   await closeTop(guest);
-  record('★ ✕ 로 닫으면 방에 그대로', await guest.evaluate("document.querySelector('.confirm-modal') === null && document.querySelector('.stage') !== null"));
+  record('★ ✕ 로 닫으면 방에 그대로', await guest.evaluate("document.querySelector('.confirm-modal:not(.r135-ghost)') === null && document.querySelector('.stage') !== null"));
 
   // ── ★★ 나가면 방 코드 칸에 그 방 코드
   await leaveViaUi(guest);

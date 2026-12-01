@@ -439,6 +439,8 @@ export async function gongbangFlow(ctx) {
   await waitSel(G, '.people-modal');
   await G.evaluate("[...document.querySelectorAll('.people-row.pickable')].find((b) => b.innerText.includes('밤톨이'))?.click()");
   await waitSel(G, '.person-card [data-act="block"]');
+  // ★ R135 F-1 — 휴대폰 창은 아래에서 0.22s 올라온다 → 다 올라온 뒤에 누른다(바로 누르면 화면 아래 바깥을 누른다)
+  await sleep(350);
   await realClick(G, '.person-card [data-act="block"]');
   await sleep(600);
   await H.setInput('[data-chat-input]', '가려질 말 ㅋㅋ');

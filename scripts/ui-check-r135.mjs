@@ -615,7 +615,9 @@ export async function r135Flow(ctx, part = 'photos') {
         const open = await winInfo();
         await sleep(400);
         // 닫힘 — ✕ 를 진짜로 누른 직후 그림자의 움직임
-        await realClick(P, '.sheet-frame .sheet-close');
+        // (realClick 은 누른 뒤 250ms 쉬어 0.22s 움직임이 이미 끝난다 → 여기서는 진짜 누름만 보내고 40ms 뒤에 본다)
+        const cxy = JSON.parse(await P.evaluate("(() => { const b = document.querySelector('.sheet-frame .sheet-close'); const r = b.getBoundingClientRect(); return JSON.stringify({ x: r.left + r.width / 2, y: r.top + r.height / 2 }); })()"));
+        for (const type of ['mousePressed', 'mouseReleased']) await P.send('Input.dispatchMouseEvent', { type, x: cxy.x, y: cxy.y, button: 'left', clickCount: 1 });
         await sleep(40);
         const close = await ghostInfo();
         const decided = await P.evaluate('JSON.stringify(window.__qwWinMotion ?? null)');

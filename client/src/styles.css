@@ -12953,6 +12953,14 @@ button.pop-back {
   padding: 0 14px;
   font-size: 0.88rem;
 }
+/* 낮은 휴대폰 맞춤(fit-snug) — 정답 공개 줄은 누르는 것 없이 글 한 줄("N초 후 다음 문제")이라 40 을 잡지 않는다(팀전 공개 + 해설 360×640 5px · 360×600 6~45px 넘쳤다)
+   마지막 맞춤(squeeze2)에서도 넘치면 그 글 줄을 뺀다(다음 문제는 저절로 온다 · 스크롤이 더 나쁘다 — 찬종 11-30) */
+:where(.ui-mobile) .room.fit-snug .action-bar.q-foot[data-q-foot='resolved'] > * {
+  min-height: 0;
+}
+:where(.ui-mobile) .room.squeeze2 .action-bar.q-foot[data-q-foot='resolved'] {
+  display: none;
+}
 /* ★ F-4 — 정해진 문장은 문장마다 줄(한두 낱말만 다음 줄로 넘어가지 않게) · 낱말 안에서 끊지 않는다 */
 .confirm-note .line,
 .fixed-text .line {
