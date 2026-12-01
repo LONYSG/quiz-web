@@ -717,7 +717,7 @@ form button[type='submit'] {
   bottom: calc(100% + 8px);
   z-index: 60;
   width: min(340px, calc(100vw - 32px));
-  padding: 14px 16px;
+  padding: 14px var(--pad-card); /* ★ R135 0-2 */
   background: var(--surface);
   border: var(--bw) solid var(--border);
   border-radius: var(--radius);
@@ -1606,7 +1606,7 @@ button.primary kbd {
 .prefs.gear .prefs-pop {
   position: absolute;
   z-index: 60;
-  padding: 12px 14px;
+  padding: 12px var(--pad-card); /* ★ R135 0-2 */
   background: var(--surface);
   border: var(--bw) solid var(--border);
   border-radius: var(--radius-sm);
@@ -1948,13 +1948,6 @@ button.sum-cell > b {
 .room .preset {
   padding: 4px 11px;
   font-size: 0.82rem;
-}
-.count-input {
-  width: 76px;
-  padding: 4px 8px;
-}
-.avail-line {
-  margin: 0 0 0 62px !important;
 }
 /* ★ 게스트용 읽기 전용 칩 — 켜진 것만 진하게, 꺼진 것도 이름은 보인다 */
 .chip {
@@ -3807,29 +3800,18 @@ button.people-row.pickable:focus-visible {
 .winner-label {
   white-space: nowrap;
 }
-.set-label {
-  flex: 0 0 3.6em; /* "문제 수" 글자 폭(약 3em) + 여유 — 1280 에서 옛 52px 와 거의 같고 화면이 커지면 함께 커진다 */
-}
+/* (R042 F-2 "모바일은 라벨 위 · 고르기 아래" · 이름 칸 3.6em 덮어쓰기는 ★★★ R135 0-2 가 지웠다 — 이름 칸 폭은 --label-w 하나 · 어디서나 이름 왼쪽 같은 줄) */
 .avail-line {
-  margin: 0 0 0 calc(0.85rem * 3.6 + 10px) !important;
+  margin: 0 !important;
 }
+/* ★★★ R135 D-4 (찬종 12-01 사진 11 "문제 수 입력하는 박스도 실제로 들어가는 숫자에 비해 가로가 너무 길어") — 세 자리 숫자가 들어가는 만큼 */
 .count-input {
-  width: 4.75rem;
+  width: 56px;
+  box-sizing: border-box;
+  padding-left: 6px;
+  padding-right: 6px;
+  text-align: center;
 }
-
-/* ★★ R042 F-2 — 모바일 로비: 문제 수 · 난이도 · 분야 모두 같은 방식 (라벨 위 · 고르기 아래) */
-/* ★ R050 — 옛 @media (max-width: 999px) → 모바일 UI (html.ui-mobile · uiMode.ts) */
-  :where(.ui-mobile) .settings .set-row{
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-  }
-  :where(.ui-mobile) .settings .set-label{
-    flex: 0 0 auto;
-  }
-  :where(.ui-mobile) .avail-line{
-    margin: -2px 0 0 !important;
-  }
 
 /* ★ R042 검수 — PC 에 👥 가 보였다(새 상단 버튼 규칙이 숨김을 덮음) → 넓은 화면에서는 숨긴다 */
 /* ★ R050 — 옛 @media (min-width: 1000px) → PC UI (html.ui-pc · uiMode.ts) */
@@ -3896,14 +3878,9 @@ button.popup-close {
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  width: 28px;
-  height: 28px;
-  min-width: 0;
-  min-height: 0;
+  /* 크기(누르는 넓이 44 · 보이는 동그라미 28)는 ★★★ R135 F-6 */
   margin: 0;
-  padding: 0;
   border-radius: 50%;
-  background: transparent;
   font-size: 0.85rem;
   line-height: 1;
 }
@@ -3979,10 +3956,14 @@ button.primary.tone-warn {
   text-align: center;
 }
 /* ★ A-7 — 방 코드 입력 · 초대 팝업 */
+/* ★★★ R135 M-8 (사진 12 · 16 — 입력 칸 글자 사이가 넓고 칸이 들어갈 글자보다 훨씬 김) — 글자 사이 기본 · 폭은 여섯 자리 + 여유(링크를 붙여 넣어도 칸 안에서 옆으로 밀린다) */
 .code-input {
-  letter-spacing: 0.18em;
   font-size: 1.05rem;
   font-weight: 800;
+}
+.gb-code .field-row > .code-input {
+  flex: 0 1 9.5em;
+  min-width: 0;
 }
 .invite {
   position: relative;
@@ -4018,9 +3999,10 @@ button.primary.tone-warn {
   white-space: nowrap;
   color: var(--accent);
 }
+/* ★★★ R135 L-4 (gpt 7 — "복사됨"으로 글이 짧아지는 동안 옆 단추가 움직임) — 두 칸 같은 폭(글 길이와 상관없이 자리 고정) */
 .invite-actions {
-  display: flex;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 8px;
 }
 .invite-actions button {
@@ -4054,6 +4036,12 @@ button.primary.tone-warn {
 }
 .paused-actions button {
   margin: 0;
+  min-height: 44px;
+  height: 44px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
 /* ★ R043 검수 — 방 코드 칸: 자리표시 글자는 글자 간격을 벌리지 않는다 */
 .code-input::placeholder {
@@ -4310,11 +4298,7 @@ button.primary.tone-warn {
 .pop-head {
   padding-right: 30px;
 }
-.pop-head > button.popup-close {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-}
+/* (✕ 의 자리 · 크기는 ★★★ R135 F-6 한 곳 — styles 끝 "R135 F") */
 
 /* =============================================================================
    ★★★ R044 B — 팝업 규칙 통일
@@ -11575,10 +11559,23 @@ button.preset.shake {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+/* ★★★ R135 L-2 (gpt 2 — 닉네임 10자 + 응답 시간이 폭을 다 써 곡명 · 가수명이 일찍 잘림) — 정답자 칸은 폭의 36% 까지 · 이름 위 · 시간 아래 두 줄 */
 .song-result-who {
-  flex: none;
+  flex: 0 1 auto;
+  max-width: 36%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.2;
   font-size: 0.85rem;
   font-weight: 700;
+}
+.song-result-who > span:first-child {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 /* ★★ R099 — 사무실 테마의 "장식 0" 규칙(*:not(.mg-card) { background-image: none · filter: none !important })이
    가림막 그라데이션 · 흑백 필터를 지워 **표지가 처음부터 다 보였다**(R096 부터) → 같은 !important 로 되살린다(이 규칙이 뒤에 있어 이긴다) ·
@@ -11641,7 +11638,7 @@ button.preset.shake {
 }
 /* 맞춤 ② — 그림을 줄여도 넘치면 여백만 줄인다(글자 크기는 그대로) */
 :where(.ui-pc) .room.fit-tight .card {
-  padding: 8px 12px;
+  padding: 8px var(--pad-card); /* ★ R135 0-3 — 넘칠 때 줄이는 것은 위아래만(옆 여백은 카드 여백 하나) */
 }
 /* ★ R135 A-4 — 덩어리 사이는 간격 토큰 하나를 이 조건에서만 줄인다(옛: 덩어리마다 margin-top 4) */
 :where(.ui-pc) .room.fit-tight .question-card {
@@ -11813,18 +11810,18 @@ button.dir-kind { margin: 0; display: flex; flex-direction: column; align-items:
 .dir-kind b { color: var(--text); font-size: 0.88rem; }
 .dir-kind small { color: var(--text-dim); font-size: 0.75rem; font-weight: 700; }
 button.dir-kind.on { border-color: var(--kc); background: var(--surface-2); box-shadow: 0 0 0 1px var(--kc) inset; }
-.card.dir-list { padding: 4px 12px; margin: 0; flex: 1 1 auto; overflow-y: auto; min-height: 120px; }
+.card.dir-list { padding: 4px var(--pad-card); margin: 0; flex: 1 1 auto; overflow-y: auto; min-height: 120px; }
 button.dir-row { display: flex; align-items: center; gap: 10px; width: 100%; margin: 0; padding: 9px 0; background: none; border: 0; border-bottom: var(--bw) solid var(--border); border-radius: 0; box-shadow: none; text-align: left; color: var(--text); font-weight: 400; }
 button.dir-row:last-of-type { border-bottom: 0; }
 button.dir-row:hover { transform: none; background: var(--accent-soft); }
 .dir-row.dim { opacity: 0.5; }
-.dir-state { flex: 0 0 52px; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 0.75rem; font-weight: 800; }
+.dir-state { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; font-size: 0.75rem; font-weight: 800; } /* ★ R135 L-1 — 둘째 줄 맨 앞(옛: 왼쪽 52px 칸) */
 .dir-state .pill-wait { background: var(--ok-soft); color: var(--ok); border-radius: 999px; padding: 1px 8px; }
 .dir-state .prog { width: 44px; height: 5px; border-radius: 9px; background: var(--bar-bg); overflow: hidden; }
 .dir-state .prog i { display: block; height: 100%; background: var(--accent); }
 .dir-mid { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
 .dir-title { font-weight: 800; display: flex; align-items: center; gap: 4px; min-width: 0; }
-.dir-title-t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dir-title-t { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.35; } /* ★ R135 L-1 — 두 줄까지(30자가 다 보인다) */
 .dir-title .lock { color: var(--text-dim); display: inline-flex; }
 .dir-meta { display: flex; gap: 5px; align-items: center; }
 .dir-meta .badge { margin: 0; }
@@ -11897,7 +11894,8 @@ button.manage-row .manage-val { display: inline-flex; align-items: center; gap: 
 /* 참여자 창 제목 옆 자물쇠(손님에게도) */
 .people-lock { display: inline-flex; margin-left: 6px; color: var(--text-dim); vertical-align: -2px; }
 /* 스위치(켬/끔 — 체크 상자 하나 · 있는 토큰만) */
-.switch { position: relative; display: inline-flex; align-items: center; flex: 0 0 auto; margin-left: auto; cursor: pointer; }
+.switch { position: relative; display: inline-flex; align-items: center; flex: 0 0 auto; cursor: pointer; }
+.topic-sheet-row .switch { margin-left: auto; }
 .switch > input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: inherit; }
 .switch-track { width: 44px; height: 26px; border-radius: 99px; background: var(--border); position: relative; transition: background 140ms; }
 .switch-track::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 99px; background: var(--surface); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); transition: transform 140ms; }
@@ -12117,7 +12115,7 @@ button.solo-item kbd { font-size: 0.7rem; }
 .solo-stat > small { font-size: 0.78rem; font-weight: 700; }
 .solo-stat > b { font-size: 1.9rem; line-height: 1.1; font-weight: 900; }
 .solo-stat .solo-newbest { color: var(--ok); font-weight: 800; font-size: 0.75rem; }
-button.solo-stat-pts { background: none; border: 0; border-left: 1px solid var(--border); border-radius: 0; box-shadow: none; min-height: 0; color: inherit; font: inherit; cursor: pointer; }
+button.solo-stat-pts { background: none; border: 0; border-left: 1px solid var(--border); border-radius: 0; box-shadow: none; min-height: 0; padding: 0 6px; color: inherit; font: inherit; cursor: pointer; }
 button.solo-stat-pts > b { color: var(--accent); }
 @media (hover: hover) { button.solo-stat-pts:hover > b { text-decoration: underline; } }
 .solo-strip { margin: 0; padding: var(--gap-block) 0 0; border: 0; border-top: 1px solid var(--border); border-radius: 0; background: none; box-shadow: none; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 0; color: inherit; font: inherit; text-align: left; }
@@ -12250,11 +12248,6 @@ button.dir-more { display: block; margin: 8px auto; font-size: 0.82rem; }
 .sheet-frame > button.popup-close.sheet-close {
   z-index: 2;
 }
-.sheet-frame > button.popup-close.sheet-close {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-}
 /* [← 뒤로] — ✕ 와 같은 크기 · 같은 꼴(왼쪽 위) */
 button.pop-back {
   flex: 0 0 auto;
@@ -12262,14 +12255,8 @@ button.pop-back {
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  width: 28px;
-  height: 28px;
-  min-width: 0;
-  min-height: 0;
-  margin: 0 0 0 -6px;
-  padding: 0;
+  /* 크기 · 여백 · 동그라미는 ★★★ R135 F-6(누르는 넓이 44 · 보이는 28) */
   border-radius: 50%;
-  background: transparent;
   font-size: 0.95rem;
   line-height: 1;
 }
@@ -12292,17 +12279,7 @@ button.pop-back {
   border-bottom-width: 0 !important;
   transform-origin: bottom center;
 }
-/* 보이는 크기 · 자리는 다른 모든 창의 ✕ 와 같다(28px · 오른쪽 위 10px — R043 A-8 · ui-check social "창마다 ✕ 크기가 같다")
-   누르는 영역만 44px(둘레 8px 를 투명하게 넓힌다) */
-:where(.ui-mobile) button.pop-back {
-  position: relative;
-}
-:where(.ui-mobile) .sheet > button.popup-close.sheet-close::after,
-:where(.ui-mobile) button.pop-back::after {
-  content: '';
-  position: absolute;
-  inset: -8px;
-}
+/* (휴대폰 ✕ · < 의 "::after 로 44px" 규칙은 ★★★ R135 F-6 이 지웠다 — Chrome 은 단추 밖 ::after 를 단추로 치지 않았다 · 지금은 단추 상자 자체가 44 · styles 끝 "R135 F") */
 
 /* ★★ R127 B-1 — [친구] · [☰] 한 묶음(찬종 "친구 버튼이랑 메뉴버튼 거리가 너무 멀어")
    ★ 원인: 첫 화면 머리 줄에 창만 쓰는 부품(프로필 · 포인트샵 · 설정)의 칸이 단추를 숨긴 채 남아 flex 칸이 되어 칸마다 gap(6px)이 붙었다
@@ -12432,6 +12409,7 @@ button.pop-back {
   margin-left: 4px;
 }
 .reveal-main .yt-line, .solo-reveal-big .yt-line { align-self: flex-start; }
+.solo-reveal-big > .yt-line { margin-top: 0; } /* ★ R135 0-2 — 해설 덩어리 사이 하나(6) */
 /* 기출 맞힘 연출 — 있는 꽃가루를 빨강으로 · 입자 22 · 가장자리 빛 한 번 · "+2P" (1.1초 안 · 글 · 해설 위에 손대지 않음) */
 .yt-burst { position: absolute; inset: 0; pointer-events: none; overflow: hidden; border-radius: inherit; z-index: 2; }
 .yt-glow { position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 3px var(--yt), inset 0 0 28px color-mix(in srgb, var(--yt) 45%, transparent); opacity: 0; animation: yt-glow 1100ms ease-out forwards; }
@@ -12465,7 +12443,7 @@ button.solo-royal-btn { margin: 0; min-width: 3.4em; }
 @media (max-height: 700px) {
   .wrap.narrow.gb-main:has(.solo-start) { padding-top: 8px; padding-bottom: 8px; }
   .solo-screen.solo-start { gap: 6px; }
-  .solo-start > .card { padding: 10px 16px; }
+  .solo-start > .card { padding: 10px var(--pad-card); }
   .solo-start .solo-rules { gap: 6px; }
   .solo-start .solo-items-pick { gap: 6px; }
   .solo-start .solo-belt { padding: 6px 12px; }
@@ -12543,6 +12521,7 @@ button.solo-royal-btn { margin: 0; min-width: 3.4em; }
 .profile-btns button { margin: 0; }
 /* 초대 창 [코드 복사] · [링크 복사] — 옛: 글 0.85rem · 여백 6/14 로 정본 단추보다 작았다(높이 34) → 정본 단추 꼴 그대로(15px · 8/16) */
 .invite-actions button { padding: 8px 16px; font-size: inherit; }
+.invite-actions > button { margin: 0; min-width: 0; justify-content: center; }
 
 /* =============================================================================
    ★★ R132 A-2 — 방 대기 화면(방장 · 퀴즈 꼴)이 낮은 휴대폰에서 스크롤됐다(360×600 에서 101px · 찬종 "스크롤 생기게 하지 말라고")
@@ -12671,16 +12650,11 @@ button.solo-royal-btn { margin: 0; min-width: 3.4em; }
 .topic-item.active .topic-check { visibility: visible; }
 .topic-item:disabled { opacity: 1; cursor: default; }
 .set-sheet { width: min(420px, calc(100vw - 16px)); box-sizing: border-box; padding: 12px 14px 14px; }
-.sheet-settings { gap: 10px; }
 .sheet-settings .preset-row { margin-top: 0; }
-.topic-sheet-row { margin-bottom: -2px; }
 /* 휴대폰 — 누르는 것 40px · 사이 8px · 라벨은 알약과 같은 줄 가운데 */
 :where(.ui-mobile) .settings :is(.preset, .count-input, .set-more) { min-height: 40px; }
 :where(.ui-mobile) .settings .mg-check { display: inline-flex; align-items: center; min-height: 40px; }
 :where(.ui-mobile) .settings .preset-row { gap: 8px; }
-:where(.ui-mobile) .settings .set-row { align-items: center; }
-:where(.ui-mobile) .settings .set-label { padding-top: 0; }
-:where(.ui-mobile) .room .settings { gap: 8px; }
 /* ★★ R133 A-3 — 휴대폰 위 막대 제목 칸을 넓힌다(판 중 "문제 풀이 중" 알약이 길어 30자 제목이 360 폭에서 7자 분만 보였다 — 8자 이상):
    제목 칸 안 사이 10 → 6 · 막대 사이 10 → 6 · 상태 알약 안 여백 10 → 8(글자 크기 그대로) */
 :where(.ui-mobile) .room-head { gap: 6px; }
@@ -12829,6 +12803,21 @@ button.solo-royal-btn { margin: 0; min-width: 3.4em; }
   pointer-events: none;
   animation: win-fade-out var(--win-dur) var(--win-ease) forwards;
 }
+/* 창 본문의 덩어리 사이 하나(0-2 · F-5 "종류 줄 ↔ 글 칸 ↔ 아래 줄 사이 12px") — 덩어리마다 따로 적힌 위아래 여백은 쓰지 않는다 */
+.sheet > .sheet-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-block);
+}
+.sheet > .sheet-body > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+/* 설정 줄 묶음 — 줄 사이는 .settings 의 --gap-block 하나(줄마다 따로 적힌 위아래 여백은 쓰지 않는다) */
+.settings > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
 /* 창 안쪽 여백 하나(0-2 · R130 창 틀 값) — 창마다 따로 적힌 여백(12 · 14 · 16 · 20 · 22)을 지웠다 */
 .sheet-frame,
 .modal:not(.mg-cat) {
@@ -12836,16 +12825,52 @@ button.solo-royal-btn { margin: 0; min-width: 3.4em; }
   padding-right: var(--pad-card);
   padding-bottom: var(--pad-card);
 }
-/* ★ F-6 — 닫기 X · 뒤로 < : 보이는 크기는 28 그대로 · 누르는 넓이는 어디서나 44(둘레 8px 투명) */
+/* ★ F-6 (gpt — 방 만들기 ✕ 28×28 · Sheet 창은 44×44 처럼 보였다) — 닫기 ✕ · 뒤로 < : 보이는 동그라미는 28 그대로 · 누르는 넓이는 어디서나 44
+   원인(잰 값): Chrome 은 <button> 의 ::after 가 단추 상자 밖으로 나가도 그 자리를 단추로 치지 않는다(R127 의 "::after inset −8px" 는 처음부터 44 가 아니었다 — r135 M-10)
+   → 단추 상자를 44 로 · 동그라미(테두리 · 바탕)는 ::before 가 안쪽 8px 에 그린다 · 자리는 8px 씩 당겨 보이는 곳이 같다 */
 button.popup-close,
 button.pop-back {
-  position: relative;
+  width: 44px;
+  height: 44px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
 }
-button.popup-close::after,
-button.pop-back::after {
+button.popup-close::before,
+button.pop-back::before {
   content: '';
   position: absolute;
-  inset: -8px;
+  inset: 8px;
+  border-radius: 50%;
+  border: var(--bw) solid var(--border);
+  background: var(--surface);
+  box-sizing: border-box;
+}
+button.popup-close > *,
+button.pop-back > * {
+  position: relative;
+}
+@media (hover: hover) {
+  button.popup-close:hover::before,
+  button.pop-back:hover::before { border-color: var(--accent); }
+}
+button.popup-close:focus-visible,
+button.pop-back:focus-visible { outline: none; }
+button.popup-close:focus-visible::before,
+button.pop-back:focus-visible::before { box-shadow: 0 0 0 3px var(--accent-soft); border-color: var(--accent); }
+button.popup-close { position: relative; }
+.pop-head > button.popup-close,
+.sheet-frame > button.popup-close.sheet-close {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+}
+button.pop-back {
+  position: relative;
+  margin: -8px -8px -8px -14px;
 }
 /* ★ F-3 — 묻는 창: [취소] [하는 일] 같은 폭 · 48px · 나란히(하는 일이 오른쪽) · X 없음 / 알리는 창: [확인] 하나 폭 가득 */
 .confirm-actions {
@@ -12860,14 +12885,22 @@ button.pop-back::after {
   min-height: 48px;
   margin: 0;
 }
+/* ★★★ R135 L-5 — 라이어 투표 ✓ 자리(늘 잡아 둔다 · 고른 것만 보임) · 긴 닉네임은 단추 안에서 "…" */
+.vote-check { display: inline-block; width: 1.1em; margin-left: 2px; text-align: center; visibility: hidden; flex: 0 0 auto; }
+.vote-check.on { visibility: visible; }
+.liar-person { display: inline-flex; align-items: center; justify-content: center; min-width: 0; max-width: 100%; }
+.liar-person > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* ★★★ R135 H — 같이 하기 문제 카드 맨 아래 줄(문제 중 · 정답 공개 같은 자리 · 같은 높이 40) */
 .action-bar.q-foot {
-  min-height: 40px;
   flex-wrap: nowrap;
+}
+.action-bar.q-foot > * {
+  min-height: 40px;
 }
 .action-bar.q-foot .reveal-next {
   margin: 0;
-  min-height: 0;
+  display: flex;
+  align-items: center;
   text-align: left;
   flex: 1 1 auto;
 }

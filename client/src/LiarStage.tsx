@@ -252,7 +252,7 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
           <div className="liar-final-btns">
             {me && (
               <button type="button" className={view.myDiscussDone ? 'ghost picked' : 'primary'} data-liar-discuss-end onClick={() => socket.emit('liar.discussEnd', { on: !view.myDiscussDone })}>
-                {view.myDiscussDone ? '토론 끝 ✓' : '토론 끝'}
+                토론 끝<VoteCheck on={view.myDiscussDone} />
               </button>
             )}
             <span className="dim liar-discuss-count" data-liar-discuss-count>
@@ -368,6 +368,15 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
 }
 
 /** ★ R087 — 설명칸(차례인 사람만 · Enter = 등록 · 채팅과 따로) */
+/** ★★★ R135 L-5 (gpt 8 — 고른 단추에만 ✓ 가 붙어 단추 경계가 움직임) — ✓ 자리는 늘 잡아 두고 고른 것만 보인다 */
+function VoteCheck({ on }: { on: boolean }) {
+  return (
+    <span className={on ? 'vote-check on' : 'vote-check'} aria-hidden={!on}>
+      ✓
+    </span>
+  );
+}
+
 function SayInput({ socket, defense }: { socket: Socket; defense: boolean }) {
   const [text, setText] = useState('');
   const ref = useRef<HTMLInputElement>(null);
@@ -427,7 +436,7 @@ function VoteCards({ view, me, nameOf, colorOf, socket }: { view: LiarView; me: 
         {pool.map((a) => (
           <button key={a} type="button" className={view.myVote === a ? 'liar-person picked' : 'liar-person'} data-liar-target={a} disabled={!me} onClick={() => socket.emit('liar.vote', { target: a })}>
             <span style={{ color: colorOf(a) }}>{nameOf(a)}</span>
-            {view.myVote === a && <span className="liar-check">✓</span>}
+            <VoteCheck on={view.myVote === a} />
           </button>
         ))}
       </div>
@@ -445,10 +454,10 @@ function FinalVote({ view, me, socket }: { view: LiarView; me: string | null; so
       {can ? (
         <div className="liar-final-btns">
           <button type="button" className={view.myFinal === true ? 'primary picked' : 'primary'} data-liar-yes onClick={() => socket.emit('liar.final', { yes: true })}>
-            죽인다{view.myFinal === true ? ' ✓' : ''}
+            죽인다<VoteCheck on={view.myFinal === true} />
           </button>
           <button type="button" className={view.myFinal === false ? 'ghost picked' : 'ghost'} data-liar-no onClick={() => socket.emit('liar.final', { yes: false })}>
-            살린다{view.myFinal === false ? ' ✓' : ''}
+            살린다<VoteCheck on={view.myFinal === false} />
           </button>
         </div>
       ) : (
@@ -471,10 +480,10 @@ function AppealVote({ view, me, socket }: { view: LiarView; me: string | null; s
       {can ? (
         <div className="liar-final-btns">
           <button type="button" className={view.myAppealVote === true ? 'primary picked' : 'primary'} data-liar-appeal-yes onClick={() => socket.emit('liar.appealVote', { yes: true })}>
-            인정{view.myAppealVote === true ? ' ✓' : ''}
+            인정<VoteCheck on={view.myAppealVote === true} />
           </button>
           <button type="button" className={view.myAppealVote === false ? 'ghost picked' : 'ghost'} data-liar-appeal-no onClick={() => socket.emit('liar.appealVote', { yes: false })}>
-            기각{view.myAppealVote === false ? ' ✓' : ''}
+            기각<VoteCheck on={view.myAppealVote === false} />
           </button>
         </div>
       ) : (

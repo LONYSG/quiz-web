@@ -79,10 +79,13 @@ export default function Paused({ socket, paused, serverNow }: Props) {
         </span>{' '}
         복귀
       </p>
-      <p className="note">
-        {fromText(paused.pausedFrom)}에 모두 접속이 끊겨 게임이 멈췄습니다.{' '}
+      {/* ★★★ R135 F-4 · L-3 (gpt 3 — 문장 끝 "세요."만 다음 줄) — 정해진 문장은 문장마다 줄 */}
+      <p className="note fixed-text">
+        <span className="line">{fromText(paused.pausedFrom)}에 모두 접속이 끊겨 게임이 멈췄습니다.</span>
         {/* ★★ 멈춘 남은 시간을 보여준다. 재개하면 이 시간부터 이어진다 */}
-        멈춘 시점의 남은 시간 <span className="mono">{frozenSec}초</span>
+        <span className="line">
+          멈춘 시점의 남은 시간 <span className="mono">{frozenSec}초</span>
+        </span>
       </p>
 
       {/* ★ 방이 사라지기까지 남은 시간 (Q-82).
@@ -101,20 +104,27 @@ export default function Paused({ socket, paused, serverNow }: Props) {
 
       {paused.canResume ? (
         <>
+          {/* ★★★ R135 L-3 (gpt 4 — [종료]만 .tiny 라 높이가 달랐다) — 두 단추 같은 높이 · 같은 세로 가운데([종료]는 ☰ → 방 관리에도 있다) */}
           <div className="paused-actions">
             <button type="button" className="primary" onClick={() => socket.emit('game.resume', {})}>
               재개
             </button>
-            {/* ★★ R043 — 일시정지 중 강제 종료는 Alt+Q 로만 열 수 있었다 → 단축키를 끄면서 버튼으로 (문제 화면의 종료와 같은 모양) */}
-            <button type="button" className="ghost tiny" onClick={() => setConfirmEnd(true)}>
+            {/* ★★ R043 — 일시정지 중 강제 종료는 Alt+Q 로만 열 수 있었다 → 단축키를 끄면서 버튼으로 */}
+            <button type="button" onClick={() => setConfirmEnd(true)}>
               <Icon icon={Square} /> 종료
             </button>
           </div>
           {/* ★ R035 — 진행 알림만 남긴다. 왜 자동 재개가 없는지는 ⓘ 안내로 옮겼다 */}
-          <p className="note dim">자동으로 재개되지 않습니다 — 모두 돌아오면 재개를 눌러 주세요.</p>
+          <p className="note dim fixed-text">
+            <span className="line">자동으로 재개되지 않습니다.</span>
+            <span className="line">모두 돌아오면 재개를 눌러 주세요.</span>
+          </p>
         </>
       ) : (
-        <p className="note">자동으로 재개되지 않습니다 — 방장이 재개하기를 기다리는 중입니다.</p>
+        <p className="note fixed-text">
+          <span className="line">자동으로 재개되지 않습니다.</span>
+          <span className="line">방장이 재개하기를 기다리는 중입니다.</span>
+        </p>
       )}
       {confirmEnd && (
         <ConfirmModal

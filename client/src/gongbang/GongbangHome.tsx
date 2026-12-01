@@ -105,6 +105,7 @@ function CodeJoin({ initial, onJoin, onClose }: { initial: string; onJoin: (code
             placeholder="6자리 숫자"
             className="mono code-input"
             inputMode="numeric"
+            data-digits="6"
             autoComplete="off"
             autoFocus
             onChange={(e) => {

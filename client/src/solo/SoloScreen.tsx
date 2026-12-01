@@ -165,7 +165,7 @@ function PointsPop({ rows, total, onClose }: { rows: { k: string; name: string; 
           ))}
           <p className="kv-row kv-total" data-solo-pts-row="total">
             <span className="kv-name">합계</span>
-            <span className="kv-val mono solo-pts">+{total}P</span>
+            <span className="kv-val mono">+{total}P</span>
           </p>
         </div>
       </div>
@@ -660,7 +660,7 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
               onClick={() => setPtsOpen(true)}
             >
               <small className="dim">받은 포인트</small>
-              <b className="mono solo-pts">+{gotPts}P</b>
+              <b className="mono">+{gotPts}P</b>
             </button>
           </div>
           {e.belt && (

@@ -93,20 +93,7 @@ function RoomRow({ item, onJoin }: { item: RoomListItem; onJoin: (it: RoomListIt
       aria-label={`${item.title} — ${item.players}/${item.max}명${item.locked ? ', 잠김' : ''}${full ? ', 가득 참' : ''}`}
       onClick={() => onJoin(item)}
     >
-      <span className="dir-state">
-        {item.phase === 'waiting' || !item.progress ? (
-          <span className="pill-wait">대기</span>
-        ) : (
-          <>
-            <span className="mono">
-              {item.progress.done}/{item.progress.total}
-            </span>
-            <span className="prog">
-              <i style={{ width: `${pct}%` }} />
-            </span>
-          </>
-        )}
-      </span>
+      {/* ★★★ R135 L-1 (gpt 1 — 30자 제목 둘이 앞부분만 보여 구별이 안 됨) — 제목이 가장 넓은 칸: 상태(대기 · 진행)는 왼쪽 칸에서 둘째 줄 맨 앞으로 · 긴 제목은 두 줄까지 */}
       <span className="dir-mid">
         <span className="dir-title">
           {item.locked && (
@@ -117,6 +104,20 @@ function RoomRow({ item, onJoin }: { item: RoomListItem; onJoin: (it: RoomListIt
           <span className="dir-title-t">{item.title}</span>
         </span>
         <span className="dir-meta">
+          <span className="dir-state">
+            {item.phase === 'waiting' || !item.progress ? (
+              <span className="pill-wait">대기</span>
+            ) : (
+              <>
+                <span className="mono">
+                  {item.progress.done}/{item.progress.total}
+                </span>
+                <span className="prog">
+                  <i style={{ width: `${pct}%` }} />
+                </span>
+              </>
+            )}
+          </span>
           {item.tag === 'minigame' ? (
             <span className="badge diff">미니게임만</span>
           ) : item.tag === 'song' ? (

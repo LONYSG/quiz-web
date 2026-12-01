@@ -386,6 +386,7 @@ export default function Lobby({
   // ★★★ R135 G — 방 관리(☰ · ⚙ 탭 · 작은 창이 같이 읽는 값) — 방장 · 공방 방만
   const gbHost = gb && snapshot.me.isHost ? gb : null;
   const inGameNow = !inLobby && !isResult;
+  const [hostEndOpen, setHostEndOpen] = usePopup('host-end');
   useEffect(() => {
     setManageCtx(gbHost ? { socket, kind: gbHost.kind, maxPlayers: snapshot.room.maxPlayers, locked: gbHost.locked, password: gbHost.password, playerCount: snapshot.players.length, inGame: inGameNow } : null);
   }, [socket, gbHost, gbHost?.kind, gbHost?.locked, gbHost?.password, snapshot.room.maxPlayers, snapshot.players.length, inGameNow]);
@@ -1075,6 +1076,24 @@ export default function Lobby({
       )}
       {/* ★★★ R135 G — 방 관리 작은 창(정원 · 방 잠금) — 방장 · 공방 방일 때 */}
       {gb && snapshot.me.isHost && <ManageWindows />}
+      {/* ★★★ R135 H-3 — ☰ → 방 관리 → "게임 종료"의 확인 창: 문제 화면(Question) · 일시정지(Paused)는 저마다 그린다 → 그 밖의 판(라이어 · 캐치마인드 · 미니게임 · 카운트다운)은 여기서 */}
+      {snapshot.me.isHost && hostEndOpen && inGameNow && state !== 'QUESTION_ACTIVE' && state !== 'QUESTION_RESOLVED' && state !== 'PAUSED' && (
+        <ConfirmModal
+          kind="host-end"
+          title="게임을 끝낼까요?"
+          actions={[
+            {
+              label: '끝내기',
+              tone: 'danger',
+              onClick: () => {
+                socket.emit('host.forceEnd', {});
+                setHostEndOpen(false);
+              },
+            },
+          ]}
+          onCancel={() => setHostEndOpen(false)}
+        />
+      )}
       {reportOpen && reportTarget && (
         <PersonReport
           accountId={reportTarget.accountId}

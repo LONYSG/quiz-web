@@ -41,7 +41,7 @@ export const M135_ALLOW = {
   cut: [
     ['.room-title h1', '방 제목(30자) — 한 줄 · 끝 "…"(R133)', 8],
     ['.dir-title, .dir-name, .gb-room-title', '공방 목록 방 제목 — 한 줄 "…"', 10],
-    ['.nick, .seat-nick, .people-nick, .pc-nick, .winner-name, .rank-nick, .person-nick', '닉네임(10자) — 한 줄 "…"', 4],
+    ['.nick, .seat-nick, .people-nick, .pc-nick, .winner-name, .rank-nick, .person-nick, .liar-person > span, .song-result-who > span', '닉네임(10자) — 한 줄 "…"', 4],
     ['.set-more-val', '요약 줄 값(옛 꼴)', 99],
     ['.yt-line-title', '영상 제목 한 줄', 8],
     ['.song-title, .song-artist, .sr-title, .sr-artist', '곡명 · 가수명 한 줄', 6],
@@ -51,6 +51,7 @@ export const M135_ALLOW = {
   tall: [
     ['.gb-home .big-btn, .lob2-me', '첫 화면 큰 고르기 칸(같이 하기 · 혼자 하기 · 내 프로필 — 두 줄 타일)'],
     ['.solo-belt-btn', '혼자 하기 시작 화면 띠 칸(띠 그림 + 두 줄)'],
+    ['.solo-stat', '혼자 하기 끝 화면 숫자 칸(이름 · 큰 숫자 · 새 기록 — 세 칸 같은 높이)'],
     ['.people-row, .dir-row, .gb-mode-item, .friend-row, .social-row', '목록 줄(사진 · 이름 · 두 줄 글)'],
   ],
 };
@@ -149,10 +150,12 @@ export const M135_JS = `JSON.stringify((() => {
   for (const e of document.querySelectorAll(FIXED)) {
     if (!vis(e) || e.closest(SKIP)) continue;
     const rg = document.createRange(); rg.selectNodeContents(e);
-    const lines = new Map();
-    for (const q of rg.getClientRects()) { if (q.width < 1) continue; const k = Math.round(q.top / 4); const L = lines.get(k) || { l: 1e9, r: -1e9 }; L.l = Math.min(L.l, q.left); L.r = Math.max(L.r, q.right); lines.set(k, L); }
-    if (lines.size < 2) continue;
-    const ws = [...lines.entries()].sort((a, b) => a[0] - b[0]).map(([, L]) => L.r - L.l);
+    // 줄 = 세로 가운데가 앞 줄의 위아래 안에 드는 상자 묶음(테두리 · 안쪽 여백이 있는 kbd 같은 상자도 같은 줄)
+    const qs = [...rg.getClientRects()].filter((q) => q.width >= 1 && q.height >= 1).map((q) => ({ l: q.left, r: q.right, t: q.top, b: q.bottom, c: (q.top + q.bottom) / 2 })).sort((a, b) => a.c - b.c);
+    const lines = [];
+    for (const q of qs) { const L = lines[lines.length - 1]; if (L && q.c <= L.b) { L.l = Math.min(L.l, q.l); L.r = Math.max(L.r, q.r); L.b = Math.max(L.b, Math.min(q.b, L.t + (L.b - L.t) * 1.5)); } else lines.push({ ...q }); }
+    if (lines.length < 2) continue;
+    const ws = lines.map((L) => L.r - L.l);
     const cs = getComputedStyle(e);
     const inner = e.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     const last = ws[ws.length - 1];
@@ -185,7 +188,7 @@ export const M135_JS = `JSON.stringify((() => {
     if (ls > 2.5) bad.push('M-8 입력 칸 글자 사이 ' + nm(inp) + ' ' + ls + 'px');
     const numeric = inp.type === 'number' || inp.inputMode === 'numeric' || inp.classList.contains('count-input');
     if (!numeric) continue;
-    const digits = inp.maxLength > 0 && inp.maxLength < 12 ? inp.maxLength : String(inp.max || '999').length;
+    const digits = Number(inp.dataset.digits) || (inp.maxLength > 0 && inp.maxLength < 12 ? inp.maxLength : String(inp.max || '999').length);
     cv.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
     const need = cv.measureText('0'.repeat(digits)).width + ls * digits;
     const inner = inp.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
@@ -201,13 +204,14 @@ export const M135_JS = `JSON.stringify((() => {
     for (const b of h.querySelectorAll('button')) { if (!vis(b)) continue; const r = b.getBoundingClientRect(); if (r.top < y - 0.5 && r.bottom > y + 0.5) { bad.push('M-9 선이 단추를 가로지름 ' + nm(h) + ' × ' + nm(b) + ' "' + tx(b) + '"'); break; } }
   }
   // ── M-10 누르는 넓이(닫기 · 뒤로) ≥ 44 — 가운데에서 ±21px 네 곳을 눌러 그 단추가 받는가
-  for (const b of document.querySelectorAll('.popup-close, .pop-back, button[aria-label="닫기"], button[aria-label="뒤로"]')) {
+  // 창의 ✕ · < (F-6) — 화면 머리 줄의 [‹ 뒤로]는 위 막대 단추 규칙(같은 높이 — docs/26 4절)을 따른다
+  for (const b of document.querySelectorAll('.popup-close, .pop-back, :is(.modal, .sheet-frame) button[aria-label="닫기"], :is(.modal, .sheet-frame) button[aria-label="뒤로"]')) {
     if (!vis(b) || b.closest('.r135-ghost')) continue;
     const r = b.getBoundingClientRect(); if (!onScr(r)) continue;
     const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
     const c0 = document.elementFromPoint(cx, cy); if (!c0 || !(c0 === b || b.contains(c0))) continue;
     const miss = [];
-    for (const [dx, dy] of [[-21, 0], [21, 0], [0, -21], [0, 21]]) { const x = cx + dx, y = cy + dy; if (x < 0 || y < 0 || x > iw || y > ih) continue; const h = document.elementFromPoint(x, y); if (!(h === b || (h && b.contains(h)))) miss.push(dx + ',' + dy); }
+    for (const [dx, dy] of [[-21, 0], [21, 0], [0, -21], [0, 21]]) { const x = cx + dx, y = cy + dy; if (x < 0 || y < 0 || x > iw || y > ih) continue; const h = document.elementFromPoint(x, y); if (!(h === b || (h && b.contains(h)))) miss.push(dx + ',' + dy + (h ? '→' + nm(h) : '')); }
     if (miss.length) bad.push('M-10 누르는 넓이 < 44 ' + nm(b) + ' "' + tx(b) + '" ' + Math.round(r.width) + '×' + Math.round(r.height) + ' 빗나간 곳 ' + miss.join(' '));
   }
   return { bad: [...new Set(bad)], win, pads, mobile, ih, iw };
@@ -328,11 +332,17 @@ export async function r135Flow(ctx, part = 'photos') {
         await S.waitFor("document.querySelector('[data-solo-start]') !== null", 8000);
         await sleep(400);
         // p01 — 혼자 하기에서 연 안내 창
-        if (await clickFirst(S, ['[data-solo-help]', '[data-info-open]'])) {
+        const via = await clickFirst(S, ['[data-solo-help]', '[data-info-open]']);
+        if (via) {
           await S.waitFor(`[...document.querySelectorAll(${JSON.stringify(POPS)})].some((e) => e.getClientRects().length > 0)`, 3000);
-          const tab = await S.evaluate("(document.querySelector('.info-tab.active, [role=tab][aria-selected=true]')?.innerText ?? document.querySelector('.sheet-frame .pop-title')?.innerText ?? '').trim()");
+          const tab = await S.evaluate("(document.querySelector('.info-tab.on, .info-tab.active')?.innerText ?? document.querySelector('.sheet-frame .pop-title')?.innerText ?? '').trim()");
           await take(S, 'p01', `혼자 하기 · 안내 창(열린 탭 ${tab})`, sz);
-          record(`★★★ R135 I-2 혼자 하기에서 연 안내 = 혼자 하기 탭 ${sz.n}`, /혼자/.test(tab), tab);
+          // I-2: 탭을 고르지 않고 열면 혼자 · 시작 화면의 포인트 "더 보기" 링크는 포인트 탭 그대로(브리프)
+          const want = via === '[data-solo-help]' ? /혼자/ : /포인트/;
+          record(`★★★ R135 I-2 혼자 하기에서 연 안내 = ${via === '[data-solo-help]' ? '혼자' : '포인트("더 보기" 링크)'} 탭 ${sz.n}`, want.test(tab), tab);
+          // 탭 넷이 한 줄 · 같은 폭(I-1)
+          const tabs = JSON.parse(await S.evaluate("JSON.stringify([...document.querySelectorAll('.info-tabs .info-tab')].map((t) => { const r = t.getBoundingClientRect(); return { w: Math.round(r.width), t: Math.round(r.top), txt: t.innerText.trim() }; }))"));
+          record(`★★★ R135 I-1 안내 탭 한 줄 · 같은 폭 · 아이콘 없음 ${sz.n}`, tabs.length >= 4 && new Set(tabs.map((t) => t.t)).size === 1 && Math.max(...tabs.map((t) => t.w)) - Math.min(...tabs.map((t) => t.w)) <= 1, JSON.stringify(tabs));
           await closeAll(S);
         } else record(`★★★ R135 — p01 안내 여는 단추 ${sz.n}`, false, '없음');
         await realClick(S, '[data-solo-start]');
@@ -443,7 +453,7 @@ export async function r135Flow(ctx, part = 'photos') {
           await sleep(300);
           if (await clickFirst(P, ['[data-menu="info"]', '[data-gear-tab="info"]'])) {
             await sleep(300);
-            const tab = await P.evaluate("(document.querySelector('.info-tab.active, [role=tab][aria-selected=true]')?.innerText ?? '').trim()");
+            const tab = await P.evaluate("(document.querySelector('.info-tab.on, .info-tab.active')?.innerText ?? '').trim()");
             await take(P, 'p15', `방 · 안내 창(열린 탭 ${tab})`, sz);
             record(`★★★ R135 I-2 방에서 연 안내 = 같이 하기 탭 ${sz.n}`, /같이|놀이/.test(tab), tab);
           }
@@ -479,6 +489,7 @@ export async function r135Flow(ctx, part = 'photos') {
         await sleep(500);
         await take(P, 'p10', '같이 하기 · 문제 중(방장)', sz);
         const qRect = JSON.parse(await P.evaluate(RECT_JS(['[data-host-next]', '.action-bar', '.q-foot'])));
+        const qFit = await P.evaluate("[...document.querySelector('.room')?.classList ?? []].filter((c) => c.startsWith('fit-')).join(',')");
         // p14 — ☰ → 제보(문제 제보)
         if (await openMenu()) {
           await sleep(250);
@@ -499,7 +510,12 @@ export async function r135Flow(ctx, part = 'photos') {
           await sleep(600);
           await take(P, 'p13', '같이 하기 · 정답 공개(방장)', sz);
           const rRect = JSON.parse(await P.evaluate(RECT_JS(['[data-host-next]', '.action-bar', '.q-foot'])));
-          record(`★★ R135 M-7 문제 중 ↔ 정답 공개 아래 줄 같은 자리 ${sz.n}`, Boolean(qRect[2] && rRect[2] && Math.abs(qRect[2].y + qRect[2].h - (rRect[2].y + rRect[2].h)) <= 1 ? true : qRect[2] && rRect[2] ? false : true), JSON.stringify({ qRect, rRect }));
+          // H-2: 아래 줄 = 카드의 마지막 줄 · 두 상태에서 같은 높이 · 같은 가로 자리(카드는 정답 공개 때 길어지니 세로 좌표가 아니라 "카드 안 맨 아래"로 잰다)
+          //   같은 맞춤 단계(fit-tight · fit-snug)일 때만 높이를 견준다(맞춤은 덩어리 간격을 함께 줄인다)
+          const lastRow = await P.evaluate("(() => { const c = document.querySelector('.question-card'); const f = c?.querySelector(':scope > .q-foot'); const kids = c ? [...c.children].filter((k) => k.getClientRects().length && getComputedStyle(k).position !== 'absolute') : []; return f && kids[kids.length - 1] === f; })()");
+          const fitR = await P.evaluate("[...document.querySelector('.room')?.classList ?? []].filter((c) => c.startsWith('fit-')).join(',')");
+          const sameH = qRect[2] && rRect[2] && (qFit !== fitR || Math.abs(qRect[2].h - rRect[2].h) <= 1) && Math.abs(qRect[2].x - rRect[2].x) <= 4 && Math.abs(qRect[2].w - rRect[2].w) <= 8;
+          record(`★★ R135 M-7 문제 중 ↔ 정답 공개 아래 줄 같은 자리 · 같은 높이 ${sz.n}`, Boolean(sameH && lastRow), JSON.stringify({ qRect, rRect, lastRow, qFit, fitR }));
         }
         await touchDevice(P, 1280, 720, false);
       }
