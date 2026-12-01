@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모바일 화면 샘플 12-01</title>
+<link rel="stylesheet" href="../../../node_modules/pretendard/dist/web/variable/pretendardvariable.css">
+<style>
+:root{
+  --font:'Pretendard Variable','Pretendard','Malgun Gothic',system-ui,sans-serif;
+  --page:radial-gradient(600px 300px at 10% -10%,#ffe3f1 0%,transparent 60%),radial-gradient(500px 350px at 110% 10%,#dcefff 0%,transparent 55%),radial-gradient(450px 300px at 50% 120%,#fff2c9 0%,transparent 60%),#fff8f0;
+  --surface:#fff;--surface-2:#f7f3ff;--surface-3:#efe8ff;--border:#e6dcf7;--text:#3a3156;--text-dim:#8d82a8;
+  --accent:#8a6bff;--accent-2:#ff7eb3;--accent-soft:#efe9ff;--ok:#18b26b;--ok-soft:#e3f8ee;--bad:#f2486a;--warn:#ff9f1c;
+  --yt:#e03131;--yt-soft:#fff0f0;
+  --shadow:0 2px 0 rgba(138,107,255,.08),0 10px 26px rgba(90,64,160,.09);
+  --shadow-pop:0 4px 0 rgba(138,107,255,.18),0 16px 34px rgba(90,64,160,.16);
+  --q-bg:linear-gradient(160deg,#fff 0%,#fbf8ff 100%);--q-border:#b9a6ff;--q-band:linear-gradient(90deg,#8a6bff,#ff7eb3);--q-text:#2a2244;
+  --bar-bg:#ece6fb;--bar:linear-gradient(90deg,#8a6bff,#b39bff);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);color:var(--text);background:#f3f0f9;font-size:15px;line-height:1.45}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 16px 80px}
+h1{font-size:22px;margin:0 0 6px}
+.lead{color:#5d5478;margin:0 0 8px;max-width:760px}
+section{margin-top:36px;border-top:2px solid #ddd5ee;padding-top:18px}
+h2{font-size:19px;margin:0 0 4px}
+h2 small{font-weight:600;color:var(--text-dim);font-size:13px;margin-left:6px}
+.why{margin:0 0 14px;color:#5d5478;max-width:820px;font-size:14px}
+.set{display:flex;flex-wrap:wrap;gap:22px 20px;align-items:flex-start}
+figure{margin:0;width:360px;max-width:100%}
+figcaption{font-weight:800;font-size:15px;margin-bottom:6px}
+figcaption b{display:inline-block;background:var(--text);color:#fff;border-radius:6px;padding:1px 8px;margin-right:6px;font-size:13px}
+figcaption .rec{color:var(--accent);font-size:12px;margin-left:4px}
+.note{font-size:13px;color:#5d5478;margin:6px 2px 0}
+.ph{width:360px;max-width:100%;background:var(--page);border:1px solid #d6cdea;border-radius:26px;padding:12px 16px 16px;position:relative;overflow:hidden}
+.ph.room{padding:10px 10px 12px}
+.ph.tall{height:620px}
+.ic{width:1.15em;height:1.15em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.ic.fill{fill:currentColor;stroke:none}
+.row{display:flex;align-items:center;gap:8px;min-width:0}
+.sb{justify-content:space-between}
+.sp{flex:1}
+.dim{color:var(--text-dim)}
+.mono{font-variant-numeric:tabular-nums}
+.card{background:var(--surface);border:1.5px solid var(--border);border-radius:20px;box-shadow:var(--shadow);padding:15px}
+.qcard{background:var(--q-bg);border:2px solid var(--q-border);border-radius:20px;padding:20px 15px 15px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.qcard::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--q-band)}
+.qcard.yt{border-color:#f08a8a}.qcard.yt::before{background:linear-gradient(90deg,#e03131,#ff7eb3)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--border);background:var(--surface-2);font:inherit;font-weight:700;color:var(--text);white-space:nowrap;flex:0 0 auto}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:var(--shadow)}
+.btn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.btn.soft{color:var(--text-dim)}
+.btn.warn{background:#f5a13a;border-color:#f5a13a;color:#fff}
+.btn.white{background:#fff}
+.btn.big{height:48px;font-size:17px;font-weight:800}
+.btn.h44{height:44px}
+.btn.sm{height:32px;padding:0 11px;font-size:13px}
+.btn.grow{flex:1 1 0}
+.btn.round{width:40px;padding:0}
+.prog{background:var(--accent);color:#fff;font-weight:800;font-size:12.5px;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.cat{background:#f3eeff;border:1px solid var(--border);color:var(--accent);font-weight:700;font-size:12.5px;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.plain{font-size:12.5px;font-weight:700;color:var(--text-dim);white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.dots{display:inline-flex;gap:3px}.dots i{width:7px;height:7px;border-radius:50%;background:#e4dcf7}.dots i.on{background:var(--accent-2)}
+.ytb{display:inline-flex;align-items:center;gap:4px;background:var(--yt-soft);border:1.5px solid #f3a3a3;color:var(--yt);font-weight:800;font-size:12.5px;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.timer{background:var(--surface-2);border-radius:999px;padding:2px 12px;font-weight:800;font-size:15px;white-space:nowrap}
+.qtext{font-size:18.5px;font-weight:800;color:var(--q-text);line-height:1.45;margin:12px 0;word-break:keep-all}
+.bar{height:9px;border-radius:999px;background:var(--bar-bg);overflow:hidden}.bar i{display:block;height:100%;background:var(--bar);border-radius:999px}
+.inrow{display:flex;gap:8px;margin-top:14px}
+.input{flex:1;height:44px;border-radius:14px;border:1.5px solid var(--accent);background:var(--surface-2);padding:0 13px;display:flex;align-items:center;color:var(--text-dim);font-size:15px}
+.send{width:56px;height:44px;border-radius:999px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center}
+.items{display:flex;gap:8px;margin-top:10px}.items .btn{flex:1;height:32px;font-size:13px;background:#fff9;}
+.solobar{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.hearts{color:#e8526c;font-size:20px;letter-spacing:2px}
+.verdict{font-size:30px;font-weight:900;color:var(--ok);margin:12px 0 2px;line-height:1.2}
+.ans{margin:0 0 8px}.ans small{color:var(--text-dim);margin-right:6px}.ans b{font-size:21px;font-weight:900}
+.expl{font-size:15.5px;font-weight:600;margin:0 0 14px;word-break:keep-all}
+.next{display:flex;align-items:center;justify-content:center;gap:8px;height:22px;margin-top:8px;font-size:13px;font-weight:800;color:var(--accent)}
+.nd{display:inline-flex;gap:4px}.nd i{width:8px;height:8px;border-radius:50%;background:var(--accent)}.nd i.off{background:#ddd3fb}
+.topbar{display:flex;align-items:center;gap:8px;height:44px;margin-bottom:8px}
+.topbar .ttl{font-weight:900;font-size:16px;display:flex;align-items:center;gap:6px}
+.state{background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:12.5px;border-radius:999px;padding:2px 10px}
+.srow{display:flex;align-items:center;gap:10px;min-height:40px}
+.slabel{flex:0 0 56px;color:var(--text-dim);font-weight:800;font-size:13.5px}
+.num{width:56px;height:40px;border-radius:12px;border:1.5px solid var(--border);background:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.lrow{display:flex;align-items:center;gap:10px;min-height:44px;border-top:1px solid #f0eafb}
+.lrow .val{margin-left:auto;font-weight:800;display:flex;align-items:center;gap:4px;min-width:0}
+.lrow .val span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lrow .ic{color:var(--text-dim)}
+.chat{margin-top:10px;height:110px;display:flex;align-items:flex-end;justify-content:center;color:var(--text-dim);font-size:13.5px;padding-bottom:12px;background:#fbf9ff;border:1.5px solid var(--border);border-radius:14px}
+.back{position:absolute;inset:0;background:rgba(58,49,86,.42)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;padding:10px 16px 18px;box-shadow:0 -8px 30px rgba(58,49,86,.2)}
+.sheet.float{left:12px;right:12px;bottom:12px;border-radius:20px;padding:16px}
+.grab{width:36px;height:4px;border-radius:4px;background:#ddd5ee;margin:0 auto 10px}
+.shead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.shead b{font-size:17px;font-weight:900}
+.x{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text)}
+.sw{width:44px;height:26px;border-radius:999px;background:#ddd5ee;position:relative;flex:0 0 auto}.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0003}
+.sw.on{background:var(--accent)}.sw.on::after{left:21px}
+.cb{width:22px;height:22px;border-radius:7px;border:1.5px solid #cfc4ec;display:flex;align-items:center;justify-content:center;color:#fff;flex:0 0 auto}.cb.on{background:var(--accent);border-color:var(--accent)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}
+.cell{display:flex;align-items:center;gap:9px;height:42px;font-weight:700;border-top:1px solid #f0eafb}
+.conf h3{margin:4px 0 4px;font-size:19px;font-weight:900;text-align:center}
+.conf p{margin:0 0 14px;text-align:center;color:var(--text-dim);font-size:14.5px;word-break:keep-all;text-wrap:balance}
+.step{display:inline-flex;align-items:center;border:1.5px solid var(--border);border-radius:999px;background:var(--surface-2);height:36px}
+.step span{width:36px;height:100%;display:flex;align-items:center;justify-content:center}.step b{min-width:26px;text-align:center}
+.pin{width:92px;height:36px;border-radius:12px;border:1.5px solid var(--border);background:#fff;display:flex;align-items:center;justify-content:center;color:#b5abd0;font-size:13.5px;font-weight:700}
+.member{display:flex;align-items:center;gap:10px;background:var(--surface-2);border-radius:14px;padding:10px 12px}
+.av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#c96b5a,#7b3b33)}
+.hint{display:flex;align-items:center;gap:8px;height:28px;color:var(--text-dim);font-size:13.5px;font-weight:700}
+.hint em{font-style:normal;background:#cfcbd8;color:#fff;border-radius:999px;font-size:12px;padding:1px 9px}
+.foot{display:flex;align-items:center;gap:8px;border-top:1px dashed var(--border);padding-top:12px;margin-top:12px;min-height:52px}
+.lbl{font-size:12px;font-weight:800;color:var(--text-dim);margin:10px 2px 4px}
+.reveal{border:1.5px solid #ffb3d1;background:linear-gradient(150deg,#fff5fb,#f1fff7);border-radius:16px;padding:12px}
+ul.g{margin:0;padding:0 0 0 18px}ul.g li{margin:7px 0;word-break:keep-all}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid var(--border);border-radius:999px;background:var(--surface-2);padding:3px;margin-bottom:10px}
+.seg span{height:34px;display:flex;align-items:center;justify-content:center;border-radius:999px;font-weight:800;font-size:13.5px;color:var(--text-dim)}
+.seg span.on{background:#fff;color:var(--accent);box-shadow:0 1px 3px #5a40a022}
+.stat3{display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center}
+.stat3 div+div{border-left:1px solid #f0eafb}
+.stat3 small{display:block;color:var(--text-dim);font-size:12.5px}.stat3 b{font-size:26px;font-weight:900;line-height:1.2}
+.belt{width:54px;height:22px;border-radius:5px;background:linear-gradient(90deg,#3b6fd8 0 62%,#1d1b33 62% 86%,#3b6fd8 86%);border:2px solid #1d1b33;flex:0 0 auto}
+.wq p{margin:0}.wq .q{font-weight:800;word-break:keep-all}.wq .a{margin:6px 0 4px}.wq .a b{color:var(--ok);font-size:17px}.wq .e{color:var(--text-dim);font-size:14px;word-break:keep-all}
+.pinb{width:48px;height:56px;border-radius:14px;border:1.5px solid var(--border);background:var(--surface-2);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900}.pinb.on{background:#fff}.pinb.cur{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);background:#fff}
+.kline{height:3px;border-radius:3px;background:var(--accent)}
+@media (max-width:420px){.wrap{padding:14px 0 60px}h1,.lead,h2,.why,figcaption,.note{padding:0 14px}.set{gap:26px 0}.ph{border-radius:0;border-left:0;border-right:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+ <symbol id="chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+ <symbol id="x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M6 3l14 9-14 9z"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+ <symbol id="yt" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></symbol>
+ <symbol id="skip" viewBox="0 0 24 24"><path d="M5 4l10 8-10 8zM19 5v14"/></symbol>
+ <symbol id="stop" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/></symbol>
+ <symbol id="home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></symbol>
+ <symbol id="redo" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></symbol>
+ <symbol id="lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+ <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2M16 3.1a4 4 0 0 1 0 7.8M22 21v-2a4 4 0 0 0-3-3.9"/></symbol>
+ <symbol id="menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+ <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+ <symbol id="quiz" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></symbol>
+ <symbol id="send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4zM22 2 11 13"/></symbol>
+ <symbol id="back" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+</svg>
+
+<template id="t-solobar"><div class="solobar"><span class="hearts">♥♥♥</span><span class="sp"></span><span class="dim" style="font-size:13px;font-weight:700">맞힌 개수</span><b style="font-size:24px;font-weight:900">4</b><span class="btn sm white">그만하기</span></div></template>
+<template id="t-soloin"><div class="inrow"><div class="input">정답을 입력하세요</div><div class="send"><svg class="ic"><use href="#send"/></svg></div></div><div class="items"><span class="btn">힌트 1</span><span class="btn">초성 1</span><span class="btn">넘기기 1</span></div></template>
+<template id="t-top"><div class="topbar"><span class="ttl"><svg class="ic" style="color:var(--accent)"><use href="#quiz"/></svg>ㅇㅇ</span><span class="state">대기 중</span><span class="sp"></span><span class="btn white" style="padding:0 12px"><svg class="ic"><use href="#users"/></svg>1</span><span class="btn white round"><svg class="ic"><use href="#menu"/></svg></span></div></template>
+<template id="t-chat"><div class="card" style="margin-top:10px;padding:12px"><div class="chat" style="margin-top:0">유자는자유 님이 입장했습니다.</div></div></template>
+<template id="t-d5"><span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></span></template>
+<template id="t-reveal"><p class="verdict">정답!</p><p class="ans"><small>정답</small><b>엘리베이터</b></p><p class="expl">1852년 엘리샤 오티스는 케이블이 끊어져도 객실이 떨어지지 않는 안전장치를 갖춘 제품을 내놓았습니다.</p></template>
+<template id="t-qbg"><div class="qcard"><div class="row"><span class="prog">3 / 20</span><span class="cat">과학과 기술</span><span class="sp"></span><span class="timer">31초</span></div><p class="qtext" style="font-size:16px">환경에 유리한 특성을 지닌 개체가 살아남아 더 많은 자손을 남긴다는 뜻으로…</p><div class="bar"><i style="width:70%"></i></div></div><div class="card" style="margin-top:10px;height:300px"></div></template>
+
+<div class="wrap">
+<h1>모바일 화면 샘플 — 2026-12-01</h1>
+<p class="lead" style="background:#fff;border:2px solid var(--accent);border-radius:12px;padding:10px 14px"><b>찬종이 고른 것(12-01):</b> A-2 · B-2(+B-멈춤) · C-1 · D-2 · E-2 · F-1(+F-제보) · G-3(+G-창) · H-2 · I-2 · K-1 — 만들 때는 이것만 본다. 나머지는 견줘 보려고 남겨 둔 것.</p>
+<p class="lead">찬종-의견.md 의 지적(사진 1~17)마다 고칠 꼴을 2~3개씩 그렸습니다. 폭은 갤럭시 S25 화면 폭(360)과 같습니다. 묶음마다 하나씩 골라 주세요(예: "A-1, B-2 …"). <b style="color:var(--accent)">추천</b> 표시는 제 의견입니다. 색 · 글꼴 · 둥글기는 지금 사이트 값 그대로이고, 실제로 만들면 몇 px 차이는 날 수 있습니다.</p>
+
+<!-- A -->
+<section>
+<h2>A. 문제 카드 위 줄 <small>사진 2 · 3 · 10</small></h2>
+<p class="why">지금: 순번 · 분야 · 난이도 · 기출 · 시간이 한 줄에 다 들어가려다 분야와 난이도가 한 글자로 찌그러짐. 같이 하기 판에서는 여기에 문제 번호(#6843)와 방 분야 칩까지 끼어 있음 → 문제 번호 · 방 분야 칩은 세 안 모두에서 뺍니다.</p>
+<div class="set">
+<figure><figcaption><b>A-1</b>두 줄로 나눔</figcaption><div class="ph"><div data-t="solobar"></div>
+ <div class="qcard"><div class="row sb"><span class="prog">1번째</span><span class="timer">13초</span></div>
+ <div class="row" style="margin-top:8px"><span class="cat">문화·예술</span><span class="plain">쉬움 <span data-t="d5"></span></span><span class="ytb"><svg class="ic"><use href="#yt"/></svg>기출 ×2</span></div>
+ <p class="qtext">무른 지반 때문에 12세기 공사 도중부터 기울었고, 보강 공사를 거쳐 지금도 서 있는 이탈리아의 종탑은 무엇일까요?</p><div class="bar"><i style="width:60%"></i></div></div><div data-t="soloin"></div></div>
+ <p class="note">글자를 하나도 줄이지 않음. 카드가 한 줄(약 28px) 길어짐.</p></figure>
+<figure><figcaption><b>A-2</b>한 줄 — 칩 꼴을 벗김<span class="rec">추천</span></figcaption><div class="ph"><div data-t="solobar"></div>
+ <div class="qcard"><div class="row"><span class="prog">1번째</span><span class="plain" style="color:var(--accent)">문화·예술</span><span data-t="d5"></span><span class="ytb"><svg class="ic"><use href="#yt"/></svg>×2</span><span class="sp"></span><span class="timer">13초</span></div>
+ <p class="qtext">무른 지반 때문에 12세기 공사 도중부터 기울었고, 보강 공사를 거쳐 지금도 서 있는 이탈리아의 종탑은 무엇일까요?</p><div class="bar"><i style="width:60%"></i></div></div><div data-t="soloin"></div></div>
+ <p class="note">분야는 글자만, 난이도는 점만("쉬움" 글자 뺌), 기출은 "▶ ×2". 가장 긴 분야 이름 + 기출이 같이 와도 한 줄에 들어가는 폭.</p></figure>
+<figure><figcaption><b>A-3</b>기출은 카드 자체로 표시</figcaption><div class="ph"><div data-t="solobar"></div>
+ <div class="qcard yt"><div class="row"><span class="prog">1번째</span><span class="cat">문화·예술</span><span class="plain">쉬움 <span data-t="d5"></span></span><span class="sp"></span><span class="timer">13초</span></div>
+ <p class="qtext">무른 지반 때문에 12세기 공사 도중부터 기울었고, 보강 공사를 거쳐 지금도 서 있는 이탈리아의 종탑은 무엇일까요?</p><div class="bar"><i style="width:60%"></i></div>
+ <div class="row" style="margin-top:10px;justify-content:flex-end"><span class="ytb"><svg class="ic"><use href="#yt"/></svg>유튜브 기출 · 점수 2배</span></div></div><div data-t="soloin"></div></div>
+ <p class="note">기출 문제는 카드 테두리 · 띠가 빨갛게 바뀌고, 딱지는 시간 막대 아래로. 위 줄은 늘 같은 꼴.</p></figure>
+</div></section>
+
+<!-- B -->
+<section>
+<h2>B. 혼자 하기 해설 화면 아래쪽 <small>사진 4 · 5</small></h2>
+<p class="why">정하신 것: 안내 문구 없앰 · 그 자리에 "곧 넘어가요" 고정 · "그만두고 새로" → "다시하기" · 두 단추 높이 맞춤. 멈췄을 때도 단추가 같은 자리에 있게 그렸습니다(왼쪽 = 보조, 오른쪽 = 주 단추).</p>
+<div class="set">
+<figure><figcaption><b>B-1</b>단추 줄 아래에 "곧 넘어가요"<span class="rec">추천</span></figcaption><div class="ph"><div data-t="solobar"></div>
+ <div class="qcard"><div class="row"><span class="prog">4번째</span><span class="plain" style="color:var(--accent)">생활·상식</span><span data-t="d5"></span></div><div data-t="reveal"></div>
+ <div class="row"><span class="btn h44"><svg class="ic"><use href="#pause"/></svg>일시정지</span><span class="btn h44 grow white">다음 문제<svg class="ic"><use href="#arrow"/></svg></span></div>
+ <div class="next">곧 넘어가요 <span class="nd"><i></i><i></i><i class="off"></i></span></div></div><div data-t="soloin"></div></div>
+ <p class="note">말씀하신 그대로. 해설과 단추 사이가 붙고, 아래 한 줄은 늘 같은 높이.</p></figure>
+<figure><figcaption><b>B-2</b>"곧 넘어가요"를 단추 안으로</figcaption><div class="ph"><div data-t="solobar"></div>
+ <div class="qcard"><div class="row"><span class="prog">4번째</span><span class="plain" style="color:var(--accent)">생활·상식</span><span data-t="d5"></span></div><div data-t="reveal"></div>
+ <div class="row"><span class="btn h44"><svg class="ic"><use href="#pause"/></svg>일시정지</span><span class="btn h44 grow white">다음 문제 <span class="nd"><i></i><i></i><i class="off"></i></span></span></div></div><div data-t="soloin"></div></div>
+ <p class="note">글자 없이 점 셋이 단추 안에서 줄어듦. 가장 짧지만 처음 보는 사람은 점의 뜻을 모를 수 있음.</p></figure>
+<figure><figcaption><b>B-멈춤</b>멈췄을 때(두 안 공통)</figcaption><div class="ph"><div data-t="solobar"></div>
+ <div class="qcard"><div class="row"><span class="prog">4번째</span><span class="plain" style="color:var(--accent)">생활·상식</span><span data-t="d5"></span></div><div data-t="reveal"></div>
+ <div class="row"><span class="btn h44">다시하기</span><span class="btn h44 grow pri"><svg class="ic"><use href="#play"/></svg>이어 하기</span></div>
+ <div class="next" style="color:var(--text-dim)"><svg class="ic"><use href="#pause"/></svg>일시정지됨</div></div><div data-t="soloin"></div></div>
+ <p class="note">상자를 따로 만들지 않고 같은 줄의 단추만 바뀜. "일시정지됨"은 "곧 넘어가요" 자리에.</p></figure>
+</div></section>
+
+<!-- C -->
+<section>
+<h2>C. 혼자 하기 끝 화면 <small>사진 6</small></h2>
+<p class="why">지금: 위 카드 안에서 숫자 · 띠 · 포인트 줄이 제각각 놓이고 "맞힌 문제 6P(유튜브 기출 +1)"이 빽빽함. 틀린 문제 카드는 안쪽 여백이 좁음 → 카드 안쪽 여백은 모든 카드 15px 하나로.</p>
+<div class="set">
+<figure><figcaption><b>C-1</b>세 칸 숫자 + 띠 한 줄<span class="rec">추천</span></figcaption><div class="ph"><h3 style="margin:6px 0 10px;font-size:20px;font-weight:900">혼자 하기 끝</h3>
+ <div class="card"><div class="stat3"><div><small>이번 기록</small><b>5</b></div><div><small>최고</small><b>16</b></div><div><small>받은 포인트</small><b style="color:var(--accent)">+6P</b></div></div>
+ <div class="row" style="border-top:1px solid #f0eafb;margin-top:12px;padding-top:12px"><span class="belt"></span><b>블루벨트 I</b><span class="sp"></span><span class="dim" style="font-size:13px">다음 단계까지 2문제</span></div></div>
+ <div class="card wq" style="margin-top:10px"><p class="q">가수·배우 지망생을 발굴하고 훈련해 데뷔시키며, 활동 일정과 홍보·계약 등을 관리하는 회사를 무엇이라고 할까요?</p><p class="a"><small class="dim">정답</small> <b>기획사</b></p><p class="e">소속 연예인이 방송사 등에서 출연료를 받으면 그중 일정 비율을 연예 기획사에 지급합니다.</p></div>
+ <div class="row" style="margin-top:12px"><span class="btn h44 grow"><svg class="ic"><use href="#home"/></svg>로비</span><span class="btn h44 grow pri"><svg class="ic"><use href="#redo"/></svg>다시</span></div></div>
+ <p class="note">포인트 내역(기출 +1 · 돌려받음 16P)은 "+6P"를 누르면 작은 창으로. 화면에는 합계만.</p></figure>
+<figure><figcaption><b>C-2</b>가운데 큰 숫자</figcaption><div class="ph"><h3 style="margin:6px 0 10px;font-size:20px;font-weight:900">혼자 하기 끝</h3>
+ <div class="card" style="text-align:center"><small class="dim">이번 기록</small><div style="font-size:44px;font-weight:900;line-height:1.1">5</div>
+ <div class="row" style="justify-content:center;margin-top:6px"><span class="belt"></span><b>블루벨트 I</b><span class="dim" style="font-size:13px">· 최고 16</span></div>
+ <div class="row" style="justify-content:center;margin-top:10px"><span class="cat" style="font-size:13.5px;padding:3px 11px">+6P</span><span class="ytb">기출 +1</span><span class="plain">돌려받음 16P</span></div></div>
+ <div class="card wq" style="margin-top:10px"><p class="q">가수·배우 지망생을 발굴하고 훈련해 데뷔시키며, 활동 일정과 홍보·계약 등을 관리하는 회사를 무엇이라고 할까요?</p><p class="a"><small class="dim">정답</small> <b>기획사</b></p><p class="e">소속 연예인이 방송사 등에서 출연료를 받으면 그중 일정 비율을 연예 기획사에 지급합니다.</p></div>
+ <div class="row" style="margin-top:12px"><span class="btn h44 grow"><svg class="ic"><use href="#home"/></svg>로비</span><span class="btn h44 grow pri"><svg class="ic"><use href="#redo"/></svg>다시</span></div></div>
+ <p class="note">기록이 주인공. 포인트 내역은 작은 딱지 셋으로 한 줄.</p></figure>
+<figure><figcaption><b>C-3</b>왼쪽 숫자 · 오른쪽 두 줄</figcaption><div class="ph"><h3 style="margin:6px 0 10px;font-size:20px;font-weight:900">혼자 하기 끝</h3>
+ <div class="card"><div class="row" style="gap:14px"><div style="text-align:center;flex:0 0 76px"><small class="dim">이번 기록</small><div style="font-size:40px;font-weight:900;line-height:1.1">5</div></div>
+ <div style="flex:1;min-width:0"><div class="row"><span class="belt"></span><b>블루벨트 I</b></div><div class="dim" style="font-size:13px;margin-top:4px">최고 16 · 다음 단계까지 2문제</div><div style="margin-top:6px;font-weight:800"><span style="color:var(--accent)">+6P</span> <span class="dim" style="font-size:13px;font-weight:600">기출 +1 포함 · 돌려받음 16P</span></div></div></div></div>
+ <div class="card wq" style="margin-top:10px"><p class="q">가수·배우 지망생을 발굴하고 훈련해 데뷔시키며, 활동 일정과 홍보·계약 등을 관리하는 회사를 무엇이라고 할까요?</p><p class="a"><small class="dim">정답</small> <b>기획사</b></p><p class="e">소속 연예인이 방송사 등에서 출연료를 받으면 그중 일정 비율을 연예 기획사에 지급합니다.</p></div>
+ <div class="row" style="margin-top:12px"><span class="btn h44 grow"><svg class="ic"><use href="#home"/></svg>로비</span><span class="btn h44 grow pri"><svg class="ic"><use href="#redo"/></svg>다시</span></div></div>
+ <p class="note">지금 배치와 가장 비슷. 안쪽 상자를 없애고 줄을 왼쪽 정렬로 맞춤.</p></figure>
+</div></section>
+
+<!-- D -->
+<section>
+<h2>D. 방 대기 화면(방장) <small>사진 8 · 11</small></h2>
+<p class="why">지금: "자세히" 다음에 줄이 바뀌어 단추가 따로 놓이고, 개인전/분야/미니게임이 한 문장처럼 이어져 구분이 안 되며 길면 "…"로 잘림. 문제 수 칸이 숫자에 비해 넓고, [게임 시작]이 위에 떠 있음. 세 안 모두: 문제 수 칸 56px · 이름과 값 사이 간격 하나로 통일.</p>
+<div class="set">
+<figure><figcaption><b>D-1</b>설정 목록 줄(이름 — 지금 값)<span class="rec">추천</span></figcaption><div class="ph room"><div data-t="top"></div>
+ <div class="card"><div class="srow"><span class="slabel">문제 수</span><span class="num">20</span><span class="btn soft">50</span><span class="btn soft">100</span><span class="btn soft">200</span></div>
+ <div class="srow" style="margin-top:8px;margin-bottom:10px"><span class="slabel">난이도</span><span class="btn soft">초급</span><span class="btn on">중급</span><span class="btn soft">고급</span></div>
+ <div class="lrow"><span class="slabel">방 종류</span><div class="val"><span>퀴즈</span><svg class="ic"><use href="#chev"/></svg></div></div>
+ <div class="lrow"><span class="slabel">대결</span><div class="val"><span>개인전</span><svg class="ic"><use href="#chev"/></svg></div></div>
+ <div class="lrow"><span class="slabel">분야</span><div class="val"><span>역사와 사회 외 3</span><svg class="ic"><use href="#chev"/></svg></div></div>
+ <div class="lrow"><span class="slabel">미니게임</span><div class="val"><span class="sw"></span></div></div>
+ <span class="btn pri big" style="width:100%;margin-top:10px">게임 시작</span></div><div data-t="chat"></div></div>
+ <p class="note">가끔 바꾸는 것은 줄마다 이름과 값이 따로 → 구분이 분명하고 잘릴 일이 없음. 단점: 카드가 지금보다 약 40px 김(채팅 칸이 그만큼 줄어듦).</p></figure>
+<figure><figcaption><b>D-2</b>요약 칸 셋</figcaption><div class="ph room"><div data-t="top"></div>
+ <div class="card"><div class="srow"><span class="slabel">문제 수</span><span class="num">20</span><span class="btn soft">50</span><span class="btn soft">100</span><span class="btn soft">200</span></div>
+ <div class="srow" style="margin-top:8px"><span class="slabel">난이도</span><span class="btn soft">초급</span><span class="btn on">중급</span><span class="btn soft">고급</span></div>
+ <div class="stat3" style="margin-top:12px;border:1.5px solid var(--border);border-radius:14px;padding:8px 0;background:var(--surface-2)"><div><small>대결</small><b style="font-size:15px">개인전</b></div><div><small>분야</small><b style="font-size:15px">4개</b></div><div><small>미니게임</small><b style="font-size:15px">끔</b></div></div>
+ <span class="btn pri big" style="width:100%;margin-top:12px">게임 시작</span></div><div data-t="chat"></div></div>
+ <p class="note">가장 짧음. 칸을 누르면 그 설정 창이 열림. 분야는 이름 대신 개수("전체"/"4개")만 보여 길이가 늘 같음. 방 종류 바꾸기는 ☰ 로.</p></figure>
+<figure><figcaption><b>D-3</b>지금 틀 그대로 다듬기</figcaption><div class="ph room"><div data-t="top"></div>
+ <div class="card"><span class="btn pri big" style="width:100%;margin-bottom:12px">게임 시작</span>
+ <div class="srow"><span class="slabel">방 종류</span><b style="color:var(--accent)">퀴즈</b><span class="btn soft sm">모드 바꾸기</span></div>
+ <div class="srow" style="margin-top:8px"><span class="slabel">문제 수</span><span class="num">20</span><span class="btn soft">50</span><span class="btn soft">100</span><span class="btn soft">200</span></div>
+ <div class="srow" style="margin-top:8px"><span class="slabel">난이도</span><span class="btn soft">초급</span><span class="btn on">중급</span><span class="btn soft">고급</span></div>
+ <div class="srow" style="margin-top:8px"><span class="slabel">자세히</span><span class="btn grow" style="justify-content:space-between;font-size:13.5px"><span>개인전<span class="dim"> | </span>분야 4개<span class="dim"> | </span>미니게임 끔</span><svg class="ic"><use href="#chev"/></svg></span></div></div><div data-t="chat"></div></div>
+ <p class="note">"자세히"를 다른 줄과 같은 한 줄로. 세 값 사이에 세로 구분선, 분야는 개수만. [게임 시작]은 위에 두되 카드 폭에 맞춤.</p></figure>
+</div></section>
+
+<!-- E -->
+<section>
+<h2>E. 자세히 창 · 분야 고르기 <small>사진 9</small></h2>
+<p class="why">찾아본 것: 고를 것이 많고 여러 개를 고를 때는 알약 단추 나열보다 <b>체크 목록</b>이 표준(eBay · SAP · Baymard 지침 — 목록에 체크가 들어가면 아래에서 올라오는 창에 담음). 세 안 모두: 창이 아래에서 올라옴(F 와 같은 자리) · 방식/대결 줄의 이름↔값 간격은 대기 화면과 같게 · "전체" 글꼴 흠 고침.</p>
+<div class="set">
+<figure><figcaption><b>E-1</b>두 줄 체크 목록</figcaption><div class="ph tall room"><div data-t="qbg"></div><div class="back"></div>
+ <div class="sheet"><div class="grab"></div><div class="shead"><b>자세히</b><span class="x"><svg class="ic"><use href="#x"/></svg></span></div>
+ <div class="srow"><span class="slabel">방식</span><span class="btn on">퀴즈</span><span class="btn soft">노래</span></div>
+ <div class="srow" style="margin-top:8px"><span class="slabel">대결</span><span class="btn on">개인전</span><span class="btn soft">팀전</span></div>
+ <div class="srow" style="margin-top:8px"><span class="slabel">미니게임</span><span class="sw"></span></div>
+ <div class="srow" style="margin-top:8px"><span class="slabel">분야</span><span class="sp"></span><span class="dim" style="font-size:13px;font-weight:700">전체</span><span class="cb on"><svg class="ic"><use href="#check"/></svg></span></div>
+ <div class="grid2"><div class="cell"><span class="cb on"><svg class="ic"><use href="#check"/></svg></span>한국</div><div class="cell"><span class="cb on"><svg class="ic"><use href="#check"/></svg></span>역사와 사회</div><div class="cell"><span class="cb on"><svg class="ic"><use href="#check"/></svg></span>과학과 기술</div><div class="cell"><span class="cb on"><svg class="ic"><use href="#check"/></svg></span>문화와 예술</div><div class="cell"><span class="cb on"><svg class="ic"><use href="#check"/></svg></span>스포츠</div><div class="cell"><span class="cb on"><svg class="ic"><use href="#check"/></svg></span>생활</div><div class="cell"><span class="cb on"><svg class="ic"><use href="#check"/></svg></span>미디어와 콘텐츠</div></div></div></div>
+ <p class="note">단추 테두리를 없애고 체크 상자 + 이름. 한 창에 다 보임.</p></figure>
+<figure><figcaption><b>E-2</b>"전체" 스위치 — 끄면 목록이 펼쳐짐<span class="rec">추천</span></figcaption><div class="ph tall room"><div data-t="qbg"></div><div class="back"></div>
+ <div class="sheet"><div class="grab"></div><div class="shead"><b>자세히</b><span class="x"><svg class="ic"><use href="#x"/></svg></span></div>
+ <div class="srow"><span class="slabel">방식</span><span class="btn on">퀴즈</span><span class="btn soft">노래</span></div>
+ <div class="srow" style="margin-top:8px"><span class="slabel">대결</span><span class="btn on">개인전</span><span class="btn soft">팀전</span></div>
+ <div class="srow" style="margin-top:8px"><span class="slabel">미니게임</span><span class="sw"></span></div>
+ <div class="srow" style="margin-top:8px"><span class="slabel">분야</span><b>전체</b><span class="sp"></span><span class="sw on"></span></div>
+ <p class="lbl" style="margin-top:14px">↓ "전체"를 끄면</p>
+ <div class="srow"><span class="slabel">분야</span><b>4개 고름</b><span class="sp"></span><span class="sw"></span></div>
+ <div class="grid2"><div class="cell"><span class="cb"></span>한국</div><div class="cell"><span class="cb on"><svg class="ic"><use href="#check"/></svg></span>역사와 사회</div><div class="cell"><span class="cb on"><svg class="ic"><use href="#check"/></svg></span>과학과 기술</div><div class="cell"><span class="cb on"><svg class="ic"><use href="#check"/></svg></span>문화와 예술</div><div class="cell"><span class="cb"></span>스포츠</div><div class="cell"><span class="cb on"><svg class="ic"><use href="#check"/></svg></span>생활</div><div class="cell"><span class="cb"></span>미디어와 콘텐츠</div></div></div></div>
+ <p class="note">대부분의 방은 "전체"라서 평소에는 네 줄짜리 짧은 창. 분야를 고르고 싶을 때만 목록이 나옴(그림은 두 상태를 위아래로 같이 그린 것).</p></figure>
+<figure><figcaption><b>E-3</b>분야만 따로 한 줄 목록 창</figcaption><div class="ph tall room"><div data-t="qbg"></div><div class="back"></div>
+ <div class="sheet"><div class="grab"></div><div class="shead"><b>분야</b><span class="btn sm on">전체 고르기</span></div>
+ <div class="lrow" style="border-top:0"><b>한국</b><div class="val"><span class="cb on"><svg class="ic" style="color:#fff"><use href="#check"/></svg></span></div></div>
+ <div class="lrow"><b>역사와 사회</b><div class="val"><span class="cb on"><svg class="ic" style="color:#fff"><use href="#check"/></svg></span></div></div>
+ <div class="lrow"><b>과학과 기술</b><div class="val"><span class="cb on"><svg class="ic" style="color:#fff"><use href="#check"/></svg></span></div></div>
+ <div class="lrow"><b>문화와 예술</b><div class="val"><span class="cb on"><svg class="ic" style="color:#fff"><use href="#check"/></svg></span></div></div>
+ <div class="lrow"><b>스포츠</b><div class="val"><span class="cb"></span></div></div>
+ <div class="lrow"><b>생활</b><div class="val"><span class="cb on"><svg class="ic" style="color:#fff"><use href="#check"/></svg></span></div></div>
+ <div class="lrow"><b>미디어와 콘텐츠</b><div class="val"><span class="cb"></span></div></div>
+ <span class="btn pri h44" style="width:100%;margin-top:10px">확인</span></div></div>
+ <p class="note">D-1(목록 줄)과 짝. 대기 화면의 "분야" 줄을 누르면 이 창이 바로 열림(자세히 창을 거치지 않음). 휴대폰 설정 화면과 같은 꼴이지만 가장 김.</p></figure>
+</div></section>
+
+<!-- F -->
+<section>
+<h2>F. 팝업 자리 통일 <small>사진 7 · 14 · 16 · 17</small></h2>
+<p class="why">지금: 창마다 뜨는 높이가 다름(위 · 가운데). 정하신 것: 휴대폰에서는 모든 창이 아래에서. 글자 입력이 있는 창(방 코드 · 제보)은 자판 바로 위에 붙습니다. 묻는 창은 X 대신 [취소] 단추를 두어 두 단추가 엄지 자리에 나란히 옵니다. 안내 문구는 문장마다 줄을 나눠 한 낱말만 넘어가는 일이 없게 합니다.</p>
+<div class="set">
+<figure><figcaption><b>F-1</b>아래 끝에 붙는 창<span class="rec">추천</span></figcaption><div class="ph tall room"><div data-t="qbg"></div><div class="back"></div>
+ <div class="sheet conf"><div class="grab"></div><h3>방을 나갈까요?</h3><p>마지막 사람이라 나가면 방이 사라져요.</p>
+ <div class="row"><span class="btn big grow">취소</span><span class="btn big grow warn">나가기</span></div></div></div>
+ <p class="note">화면 아래 끝에 붙고 폭이 꽉 참. 휴대폰 앱에서 가장 흔한 꼴.</p></figure>
+<figure><figcaption><b>F-2</b>아래쪽에 뜬 카드</figcaption><div class="ph tall room"><div data-t="qbg"></div><div class="back"></div>
+ <div class="sheet float conf"><h3>그만하고 다시 할까요?</h3><p>지금까지 맞힌 개수로 끝나요.<br>안 쓴 아이템은 돌려받아요.</p>
+ <div class="row"><span class="btn big grow">취소</span><span class="btn big grow warn">다시하기</span></div></div></div>
+ <p class="note">지금 창 꼴(둥근 카드)을 그대로 두고 자리만 아래로. PC 창과 모양이 같음.</p></figure>
+<figure><figcaption><b>F-제보</b>제보 창 여백(두 안 공통)</figcaption><div class="ph room" style="height:420px"><div class="back"></div>
+ <div class="sheet"><div class="grab"></div><div class="shead"><b>제보</b><span class="x"><svg class="ic"><use href="#x"/></svg></span></div>
+ <div class="row"><span class="btn pri sm" style="height:36px">버그</span><span class="btn white sm" style="height:36px">어색함</span><span class="btn white sm" style="height:36px">제안</span><span class="btn white sm" style="height:36px">기타</span></div>
+ <div style="margin-top:12px;height:96px;border:1.5px solid var(--warn);border-radius:14px;background:var(--surface-2);padding:10px 12px;color:var(--text-dim)">무엇이 이상했나요?</div>
+ <div class="row" style="margin-top:12px"><span class="dim" style="font-size:13px">문제 3</span><span class="sp"></span><span class="btn h44">닫기</span><span class="btn h44 pri" style="opacity:.5">보내기</span></div></div></div>
+ <p class="note">칸 사이 12px 로 통일(종류 줄 ↔ 글 칸 ↔ 단추 줄). 문제 번호는 여기서도 숨김("문제 3"만).</p></figure>
+</div></section>
+
+<!-- G -->
+<section>
+<h2>G. 정원 · 잠금 <small>사진 12 · 다시 그림</small></h2>
+<p class="why">앞의 두 안은 접었습니다. 찾아본 것: 카카오톡 오픈채팅은 잠금(참여 코드)을 사람 목록에 두지 않고 <b>방 메뉴 → 방 관리 → 참여 코드</b>로 들어가 따로 넣습니다. Zoom 도 "보안" 칸 안의 한 줄입니다. 즉 <b>참여자 창에는 사람만</b> 두고, 정원 · 잠금은 "지금 값이 보이는 한 줄"로 두었다가 누르면 작은 창에서 바꾸는 꼴입니다. 숫자 4자리는 네 칸 상자로 받습니다(인증번호 넣는 꼴).</p>
+<div class="set">
+<figure><figcaption><b>G-3</b>☰ 메뉴의 "방 관리" 줄<span class="rec">추천</span></figcaption><div class="ph room" style="height:400px"><div class="back"></div>
+ <div class="sheet"><div class="grab"></div><div class="shead"><b>메뉴</b><span class="x"><svg class="ic"><use href="#x"/></svg></span></div>
+ <p class="lbl" style="margin-top:0">방 관리(방장)</p>
+ <div class="lrow" style="border-top:0"><b>정원</b><div class="val"><span>8명</span><svg class="ic"><use href="#chev"/></svg></div></div>
+ <div class="lrow"><b>방 잠금</b><div class="val"><svg class="ic" style="color:var(--accent)"><use href="#lock"/></svg><span>1234</span><svg class="ic"><use href="#chev"/></svg></div></div>
+ <div class="lrow"><b>게임 종료</b><div class="val"><svg class="ic"><use href="#chev"/></svg></div></div>
+ <p class="lbl">내 것</p>
+ <div class="lrow" style="border-top:0"><b>설정</b><div class="val"><svg class="ic"><use href="#chev"/></svg></div></div>
+ <div class="lrow"><b>안내</b><div class="val"><svg class="ic"><use href="#chev"/></svg></div></div>
+ <div class="lrow"><b>방 나가기</b><div class="val"><svg class="ic"><use href="#chev"/></svg></div></div></div></div>
+ <p class="note">카카오톡식. 방장 일(정원 · 잠금 · 게임 종료 — H-2 에서 고르신 것)이 ☰ 안 한 묶음에 모임. 참여자 창에는 사람 목록만 남음. 잠겨 있으면 줄에 번호가 보임(방장만).</p></figure>
+<figure><figcaption><b>G-4</b>참여자 창 위에 요약 칸 둘</figcaption><div class="ph room" style="height:400px"><div class="back"></div>
+ <div class="sheet"><div class="grab"></div><div class="shead"><b>참여자 1 / 8</b><span class="x"><svg class="ic"><use href="#x"/></svg></span></div>
+ <div class="stat3" style="grid-template-columns:1fr 1fr;border:1.5px solid var(--border);border-radius:14px;padding:8px 0;background:var(--surface-2);margin-bottom:10px"><div><small>정원</small><b style="font-size:15px">8명</b></div><div><small>잠금</small><b style="font-size:15px">꺼짐</b></div></div>
+ <div class="member"><span class="av"></span><b style="color:#e8445a">유자는자유</b><span class="sp"></span><b>2점</b></div></div></div>
+ <p class="note">대기 화면에서 고르신 D-2(요약 칸)와 같은 꼴. 사람 목록과 같은 창에 있어 찾기 쉽지만, 참여자 창이 두 가지 일을 함.</p></figure>
+<figure><figcaption><b>G-창</b>누르면 뜨는 작은 창(두 안 공통)</figcaption><div class="ph room" style="height:262px"><div class="back"></div>
+ <div class="sheet conf"><div class="grab"></div><h3>방 잠그기</h3><p>들어올 때 넣을 숫자 4자리를 정해요.</p>
+ <div class="row" style="justify-content:center;gap:10px;margin-bottom:16px"><span class="pinb on">1</span><span class="pinb on">2</span><span class="pinb cur"></span><span class="pinb"></span></div>
+ <div class="row"><span class="btn big grow">취소</span><span class="btn big grow pri" style="opacity:.5">잠그기</span></div></div></div>
+ <div class="ph room" style="height:206px;margin-top:10px"><div class="back"></div>
+ <div class="sheet conf"><div class="grab"></div><h3>정원</h3>
+ <div class="row" style="justify-content:center;gap:6px;margin:12px 0 4px"><span class="btn soft round">2</span><span class="btn soft round">3</span><span class="btn soft round">4</span><span class="btn soft round">5</span><span class="btn soft round">6</span><span class="btn soft round">7</span><span class="btn on round">8</span></div></div></div>
+ <p class="note">잠금: 네 칸 상자(48px) — 자판은 숫자판이 뜸. 이미 잠긴 방이면 [잠금 풀기] · [번호 바꾸기]. 정원: 숫자를 바로 고름(− / + 를 여러 번 누르지 않음 · 지금 인원보다 작은 수는 흐리게).</p></figure>
+</div></section>
+
+<!-- H -->
+<section>
+<h2>H. 같이 하기 판 — 단추 자리 고정 · 간격 <small>사진 10 · 13</small></h2>
+<p class="why">지금: [종료]가 문제 중에는 오른쪽 아래, 정답 공개 때는 가운데로 옮겨 다님. 문제–시간 막대–힌트–초성–선–넘기기 사이 간격이 제각각 → 세로 간격은 12px 하나로. 위 줄은 A 에서 고른 꼴을 씁니다.</p>
+<div class="set">
+<figure><figcaption><b>H-1</b>카드 맨 아래 한 줄이 늘 같은 자리</figcaption><div class="ph room"><p class="lbl" style="margin-top:0">문제 중</p>
+ <div class="qcard"><div class="row"><span class="prog">1 / 20</span><span class="plain" style="color:var(--accent)">과학과 기술</span><span class="dots"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="sp"></span><span class="timer">37초</span></div>
+ <p class="qtext" style="font-size:17px">우리가 사는 우주 말고도 다른 우주들이 존재한다는 가설적 개념을 영어로 무엇이라고 할까요?</p><div class="bar"><i style="width:88%"></i></div>
+ <div class="hint" style="margin-top:12px"><em>힌트</em><svg class="ic"><use href="#lock"/></svg>30초</div><div class="hint" style="margin-top:12px"><em>초성</em><svg class="ic"><use href="#lock"/></svg>15초</div>
+ <div class="foot"><span class="btn sm" style="height:36px;background:#f8c5d8;border-color:#f8c5d8;color:#fff"><svg class="ic"><use href="#skip"/></svg>넘기기</span><span class="sp"></span><span class="btn sm white" style="height:36px"><svg class="ic"><use href="#skip"/></svg>방장</span><span class="btn sm white" style="height:36px"><svg class="ic"><use href="#stop"/></svg>종료</span></div></div>
+ <p class="lbl">정답 공개</p>
+ <div class="qcard"><div class="row"><span class="prog">1 / 20</span><span class="plain" style="color:var(--accent)">과학과 기술</span><span class="dots"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+ <div class="reveal" style="margin-top:12px"><b style="color:var(--ok)">정답!</b> <b style="color:#e8445a;font-size:18px">유자는자유</b> <b style="color:var(--ok)">+1</b><p style="margin:6px 0 0;font-size:14px">정답 <b style="color:var(--ok)">멀티버스</b></p></div>
+ <div class="foot"><span class="dim" style="font-size:13.5px">1초 후 다음 문제</span><span class="sp"></span><span class="btn sm white" style="height:36px"><svg class="ic"><use href="#stop"/></svg>종료</span></div></div></div>
+ <p class="note">왼쪽 = 모두의 것(넘기기 투표 / 다음 문제 안내), 오른쪽 끝 = 방장 단추. [종료]는 두 상태에서 같은 자리. 문제 · 막대 · 힌트 · 초성 · 선 사이는 모두 12px.</p></figure>
+<figure><figcaption><b>H-2</b>[종료]는 ☰ 메뉴로<span class="rec">추천</span></figcaption><div class="ph room"><p class="lbl" style="margin-top:0">문제 중</p>
+ <div class="qcard"><div class="row"><span class="prog">1 / 20</span><span class="plain" style="color:var(--accent)">과학과 기술</span><span class="dots"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="sp"></span><span class="timer">37초</span></div>
+ <p class="qtext" style="font-size:17px">우리가 사는 우주 말고도 다른 우주들이 존재한다는 가설적 개념을 영어로 무엇이라고 할까요?</p><div class="bar"><i style="width:88%"></i></div>
+ <div class="hint" style="margin-top:12px"><em>힌트</em><svg class="ic"><use href="#lock"/></svg>30초</div><div class="hint" style="margin-top:12px"><em>초성</em><svg class="ic"><use href="#lock"/></svg>15초</div>
+ <div class="foot"><span class="btn sm" style="height:36px;background:#f8c5d8;border-color:#f8c5d8;color:#fff"><svg class="ic"><use href="#skip"/></svg>넘기기</span><span class="sp"></span><span class="btn sm white" style="height:36px"><svg class="ic"><use href="#skip"/></svg>방장 넘기기</span></div></div>
+ <p class="lbl">정답 공개</p>
+ <div class="qcard"><div class="row"><span class="prog">1 / 20</span><span class="plain" style="color:var(--accent)">과학과 기술</span><span class="dots"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+ <div class="reveal" style="margin-top:12px"><b style="color:var(--ok)">정답!</b> <b style="color:#e8445a;font-size:18px">유자는자유</b> <b style="color:var(--ok)">+1</b><p style="margin:6px 0 0;font-size:14px">정답 <b style="color:var(--ok)">멀티버스</b></p></div>
+ <div class="foot"><span class="dim" style="font-size:13.5px">1초 후 다음 문제</span></div></div></div>
+ <p class="note">게임 종료는 판에 한 번 쓸까 말까 한 단추라 ☰ 안 "게임 종료" 줄로. 카드에는 판 진행 단추만 남음. 단점: 종료하려면 두 번 누름.</p></figure>
+</div></section>
+
+<!-- I -->
+<section>
+<h2>I. 안내 창 <small>사진 1 · 15</small></h2>
+<p class="why">지금: 탭 줄이 옆으로 밀리고 창 전체에 가로 스크롤이 생김. 보면 아는 내용이 많음. 고칠 것(두 안 공통): 가로 스크롤 없앰 · 보면 아는 줄 뺌(공방에서 방을 고른다 · 잠긴 방 · 난이도 셋 · 점 다섯 개 …) · "게임 규칙 보기 / 처음 안내 다시 보기" 링크는 하나("게임별 규칙")만 남김. 아래 문구는 초안입니다.</p>
+<div class="set">
+<figure><figcaption><b>I-1</b>그 화면 안내만 — 탭 없음<span class="rec">추천</span></figcaption><div class="ph room" style="height:400px"><div class="back"></div>
+ <div class="sheet"><div class="grab"></div><div class="shead"><b>혼자 하기 안내</b><span class="x"><svg class="ic"><use href="#x"/></svg></span></div>
+ <ul class="g"><li>화면을 벗어나면 그 문제는 실패예요.</li><li>해설 화면에서는 멈출 수 있어요.</li><li>유튜브 기출 문제는 포인트가 2배예요.</li><li>안 쓴 아이템은 끝나면 돌려받아요.</li><li>최고 기록이 오르면 띠가 올라요.</li></ul>
+ <div class="lrow" style="margin-top:10px"><b>다른 안내</b><div class="val"><span class="dim" style="font-weight:600">같이 하기 · 포인트 · 이모티콘</span><svg class="ic"><use href="#chev"/></svg></div></div></div></div>
+ <p class="note">혼자 하기에서 열면 혼자 하기 것만. 방에서 열면 같이 하기 것만. 나머지는 맨 아래 한 줄로 들어감.</p></figure>
+<figure><figcaption><b>I-2</b>탭 넷을 한 줄에 꼭 맞게</figcaption><div class="ph room" style="height:400px"><div class="back"></div>
+ <div class="sheet"><div class="grab"></div><div class="shead"><b>안내</b><span class="x"><svg class="ic"><use href="#x"/></svg></span></div>
+ <div class="seg"><span>같이</span><span class="on">혼자</span><span>포인트</span><span>이모티콘</span></div>
+ <ul class="g"><li>화면을 벗어나면 그 문제는 실패예요.</li><li>해설 화면에서는 멈출 수 있어요.</li><li>유튜브 기출 문제는 포인트가 2배예요.</li><li>안 쓴 아이템은 끝나면 돌려받아요.</li><li>최고 기록이 오르면 띠가 올라요.</li></ul></div></div>
+ <p class="note">탭은 아이콘 없이 글자만, 폭을 넷으로 똑같이 나눠 밀리지 않음. 연 화면에 맞는 탭이 먼저 열림.</p></figure>
+</div></section>
+
+<!-- K -->
+<section>
+<h2>K. 방 위 막대의 색 줄 <small>사진 8~13</small></h2>
+<p class="why">지금: 방 종류 색 줄이 막대 아래 끝에 그어져 있는데, 둥근 단추가 막대보다 커서 줄이 단추를 가로지름.</p>
+<div class="set">
+<figure><figcaption><b>K-1</b>줄을 없앰 — 색은 아이콘으로<span class="rec">추천</span></figcaption><div class="ph room"><div data-t="top"></div><div class="card" style="height:60px"></div></div>
+ <p class="note">방 종류는 이미 제목 앞 아이콘 색으로 보임.</p></figure>
+<figure><figcaption><b>K-2</b>줄을 단추 아래로 내림</figcaption><div class="ph room"><div data-t="top"></div><div class="kline" style="margin:-2px 0 8px"></div><div class="card" style="height:60px"></div></div>
+ <p class="note">막대와 카드 사이에 간격을 두고 줄을 그음(단추와 4px 떨어짐).</p></figure>
+</div></section>
+</div>
+<script>
+document.querySelectorAll('[data-t]').forEach(function(el){var t=document.getElementById('t-'+el.dataset.t);if(t)el.replaceWith(t.content.cloneNode(true));});
+var h=location.hash.slice(1);if(h){var ss=document.querySelectorAll('section');ss.forEach(function(x,i){if(String(i)!==h)x.style.display='none';});document.querySelector('h1').style.display='none';document.querySelector('.lead').style.display='none';}
+</script>
+</body>
+</html>
