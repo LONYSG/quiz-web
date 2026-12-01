@@ -25,6 +25,7 @@ for (const l of readFileSync(H + '_도구/_taken.tsv', 'utf8').split('\n')) {
 const mineOut = new Set(args.map((x) => `새재료-${59 + +x}.json`));
 for (const f of readdirSync(OUT).filter((f) => /^새재료-\d+\.json$/.test(f) && mineOut.has(f) === false && +f.match(/\d+/)[0] >= 60)) {
   const j = JSON.parse(readFileSync(OUT + f, 'utf8'));
+  if (args.some((x) => new RegExp(`조각 ${x} `).test(j.made || ''))) continue; // 지금 다시 돌리는 조각이 다른 번호로 저장된 것(153~)
   for (const it of j.items) for (const s of [it.answer, ...(it.also || [])]) if (!taken.has(n(s))) taken.set(n(s), `${j.chunk}/${it.key}`);
 }
 const MAJ = new Set(['기술·의학', '문화·예술', '생활·상식', '스포츠·게임', '인문·사회', '자연과학', '한국']);
@@ -89,10 +90,17 @@ for (const nn of args) {
     if (j.grade && g !== +j.grade) why.push(`등급 ${j.grade} 조각인데 ${g}`);
     if (!why.length) {
       const c = await quoteOk(it.core); qStat[c === true ? 'ok' : c === null ? 'closed' : 'bad']++;
-      if (c === false) why.push('core quote 원문에 없음');
+      // v1.5(찬종 12-01 "너무 출처에 빡빡하게 하지 말고") — core 글자 대조가 틀려도 빼지 않는다: 표시만 하고 VERIFY 가 주소를 열어 뜻으로 본다. 막힌 사이트(나무위키 · 블로그)가 core 면 그대로 뺀다.
+      if (c === false && (!it.core?.url || !it.core?.quote || bad.test(it.core.url))) why.push('core 출처 없음/막힌 사이트');
+      else if (c === false) { it.coreUnverified = true; it.coreMismatch = true; }
       if (c === null) it.coreUnverified = true;
       const st = [];
-      for (const s of it.story || []) { const r = await quoteOk(s); qStat[r === true ? 'ok' : r === null ? 'closed' : 'bad']++; if (r !== false) st.push(r === null ? { ...s, unverified: true } : s); }
+      for (const s of it.story || []) {
+        const r = await quoteOk(s); qStat[r === true ? 'ok' : r === null ? 'closed' : 'bad']++;
+        // v1.5 — 설(legend: true) 줄은 주소만 있으면 남긴다(블로그 · 칼럼도 됨 · 글자 대조 틀려도 됨) — 카드에서 "이런 이야기도 있습니다"로 쓴다
+        if (r === false && s?.legend === true && s.url) st.push({ ...s, unverified: true });
+        else if (r !== false) st.push(r === null ? { ...s, unverified: true } : s);
+      }
       it.storyDropped = (it.story || []).length - st.length; it.story = st;
       if (st.length < 1) why.push(`story ${st.length}줄(대조 통과)`);
       if (it.hintIdea) { const r = await quoteOk(it.hintIdea); if (r === false) it.hintIdea = null; }
@@ -105,7 +113,10 @@ for (const nn of args) {
   try { r = keep.length ? await dictCheck(keep.map((it) => it.answer)) : []; } catch (e) { console.log('   (사전 조회 실패 — 표기는 wiki/none 으로만:', e.cause?.code || e.message, ')'); }
   const hit = new Map(r.map((x) => [x.word, x]));
   for (const it of keep) { const x = hit.get(it.answer); it.spelling = x?.found ? 'dict' : (/wikipedia\.org/.test(it.core.url) ? 'wiki' : 'none'); }
-  const no = 59 + +nn;
+  // 번호 = 59+NN 이 원칙이지만, 그 자리에 다른 조각의 파일이 이미 있으면(되살림 묶음 123 · 124 · 조각 64 · 65 → 153 · 154) 155 부터 빈 번호를 쓴다 — 덮어쓰지 않는다
+  let no = 59 + +nn;
+  const mine = (k) => { const f = `${OUT}새재료-${k}.json`; if (!existsSync(f)) return true; try { return new RegExp(`조각 ${nn} `).test(JSON.parse(readFileSync(f, 'utf8')).made || ''); } catch { return false; } };
+  if (!mine(no)) { const old = readdirSync(OUT).find((f) => /^새재료-\d+\.json$/.test(f) && new RegExp(`조각 ${nn} `).test((() => { try { return JSON.parse(readFileSync(OUT + f, 'utf8')).made || ''; } catch { return ''; } })())); no = old ? +old.match(/\d+/)[0] : 155; while (!mine(no)) no++; }
   const out = { done: true, chunk: `새재료-${no}`, lane: j.lane, grade: j.grade, made: `web newq 조각 ${nn} · ${new Date().toISOString().slice(0, 10)}`, items: keep };
   if (!DRY) {
     writeFileSync(`${OUT}새재료-${no}.json`, JSON.stringify(out, null, 1) + '\n');
