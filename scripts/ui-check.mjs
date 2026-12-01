@@ -662,6 +662,8 @@ const LABEL_WRAPS = `(() => {
     if (r.width === 0 || r.height === 0) continue;
     if (el.closest('.chat-log, .emoji-pop, .people-modal, .info-list, .keylist, .menu-modal, .confirm-modal')) continue;
     if (el.classList.contains('fit-text') || !(el.innerText || '').trim()) continue;
+    // ★ R135 D-2 — 두 줄 요약 칸(이름 줄 + 값 줄)은 일부러 두 줄이다(data-wrap-ok)
+    if (el.closest('[data-wrap-ok]')) continue;
     // ★ 글자 줄의 개수 = 글자(텍스트 노드) 줄 상자의 서로 다른 세로 위치 수 (아이콘·여백·높이와 무관)
     const tops = [];
     const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);

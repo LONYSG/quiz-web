@@ -129,7 +129,8 @@ export const M135_JS = `JSON.stringify((() => {
     if (!stacked) continue;
     const gaps = []; for (let i = 1; i < rs.length; i += 1) gaps.push(Math.round(rs[i].top - rs[i - 1].bottom));
     // 허락: PC 같이 하기 문제 카드는 문제 글을 남는 높이의 가운데에 둔다(R094 — 찬종 "문제 창을 좀 키워") → 문제 글 위아래 두 간격은 빼고 견준다
-    const cmp = gaps.filter((g, i) => mobile || !s.matches('.room .question-card') || !(kids[i].matches('.q-text, .song-play') || kids[i + 1].matches('.q-text, .song-play')));
+    // 허락: 알림 줄(.notice-line)은 바로 위 줄에 딸린 글(그 줄의 설명) — 낮은 휴대폰에서 위 줄에 4 로 붙인다(R133) → 그 간격은 견주지 않는다
+    const cmp = gaps.filter((g, i) => !kids[i + 1].matches('.notice-line') && (mobile || !s.matches('.room .question-card') || !(kids[i].matches('.q-text, .song-play') || kids[i + 1].matches('.q-text, .song-play'))));
     if (cmp.length > 1 && Math.max(...cmp) - Math.min(...cmp) > 1) bad.push('M-4 덩어리 간격 ' + nm(s) + ' ' + kids.map((k, i) => (i ? gaps[i - 1] + ' ' : '') + nm(k).split('.').slice(-1)[0]).join(' '));
   }
   const rowsBox = new Map();

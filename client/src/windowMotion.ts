@@ -78,7 +78,10 @@ function ghost(win: Element, hadBack: boolean): void {
     g.remove();
     back?.remove();
   };
-  g.addEventListener('animationend', done, { once: true });
+  // 안쪽 요소의 움직임 끝(animationend 는 거품처럼 올라온다)은 무시 — 그림자 자기 것만
+  g.addEventListener('animationend', (e) => {
+    if (e.target === g) done();
+  });
   window.setTimeout(done, durMs() + 120);
 }
 

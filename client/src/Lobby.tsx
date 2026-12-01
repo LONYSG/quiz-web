@@ -387,9 +387,17 @@ export default function Lobby({
   const gbHost = gb && snapshot.me.isHost ? gb : null;
   const inGameNow = !inLobby && !isResult;
   const [hostEndOpen, setHostEndOpen] = usePopup('host-end');
+  const isHostNow = snapshot.me.isHost;
   useEffect(() => {
-    setManageCtx(gbHost ? { socket, kind: gbHost.kind, maxPlayers: snapshot.room.maxPlayers, locked: gbHost.locked, password: gbHost.password, playerCount: snapshot.players.length, inGame: inGameNow } : null);
-  }, [socket, gbHost, gbHost?.kind, gbHost?.locked, gbHost?.password, snapshot.room.maxPlayers, snapshot.players.length, inGameNow]);
+    // 공방이 아닌 방(코드 방)의 방장도 "게임 종료" 줄은 있어야 한다(카드의 [종료]를 뺐다) — 정원 · 잠금 · 종류 줄은 공방 방만
+    setManageCtx(
+      gbHost
+        ? { socket, gongbang: true, kind: gbHost.kind, maxPlayers: snapshot.room.maxPlayers, locked: gbHost.locked, password: gbHost.password, playerCount: snapshot.players.length, inGame: inGameNow }
+        : isHostNow && inGameNow
+          ? { socket, gongbang: false, kind: 'quiz', maxPlayers: snapshot.room.maxPlayers, locked: false, password: null, playerCount: snapshot.players.length, inGame: true }
+          : null,
+    );
+  }, [socket, gbHost, gbHost?.kind, gbHost?.locked, gbHost?.password, isHostNow, snapshot.room.maxPlayers, snapshot.players.length, inGameNow]);
   useEffect(() => () => setManageCtx(null), []);
 
   /**
@@ -680,7 +688,24 @@ export default function Lobby({
     };
     window.addEventListener('resize', onResize);
     void document.fonts?.ready.then(fit);
-    return () => window.removeEventListener('resize', onResize);
+    // ★ R135 — 맞춘 뒤에 판 카드가 자라면(노래 공개의 표지 그림 · 늦게 온 소감 줄) 다시 잰다(360×740 노래 공개가 맞춘 뒤 25px 자라 넘쳤다)
+    //   맞춤이 끝난 크기는 직전에 알린 크기와 같아 다시 부르지 않는다(되풀이 없음)
+    let raf = 0;
+    const ro =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(() => {
+            if (typing() || !isMobileUi()) return;
+            window.cancelAnimationFrame(raf);
+            raf = window.requestAnimationFrame(fit);
+          })
+        : null;
+    const card = room.querySelector('.center-main > .question-card');
+    if (card && ro) ro.observe(card);
+    return () => {
+      window.removeEventListener('resize', onResize);
+      ro?.disconnect();
+      window.cancelAnimationFrame(raf);
+    };
   }, [
     state,
     snapshot.question?.epoch,

@@ -19,6 +19,8 @@ import { KIND_LABEL } from './kinds.js';
 
 export interface ManageCtx {
   socket: Socket;
+  /** 공방 방(정원 · 잠금 · 종류 줄) — 아니면 판 중 "게임 종료" 줄만 */
+  gongbang: boolean;
   kind: RoomKind;
   maxPlayers: number;
   locked: boolean;
@@ -110,6 +112,8 @@ export function ManageRows() {
   if (!c) return null;
   return (
     <div className="manage-rows" data-manage-rows>
+      {c.gongbang && (
+        <>
       <button type="button" className="menu-item manage-row" data-manage="cap" onClick={() => openPopup('room-cap')}>
         <span className="manage-name">정원</span>
         <span className="manage-val mono">{c.maxPlayers}명</span>
@@ -133,6 +137,8 @@ export function ManageRows() {
         <span className="manage-val">{KIND_LABEL[c.kind]}</span>
         <Icon icon={ChevronRight} />
       </button>
+        </>
+      )}
       {c.inGame && (
         <button type="button" className="menu-item manage-row" data-manage="end" onClick={() => openPopup('host-end')}>
           <span className="manage-name">게임 종료</span>

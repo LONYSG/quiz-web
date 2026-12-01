@@ -1889,6 +1889,10 @@ button.sum-cell {
   min-width: 0;
   cursor: pointer;
 }
+button.sum-cell > small,
+button.sum-cell > b {
+  line-height: 1.25; /* 두 줄 칸 높이 ≤ 56(M-8 · 옛 58) */
+}
 button.sum-cell > small {
   font-size: 0.72rem;
   font-weight: 700;
@@ -2186,9 +2190,10 @@ button.skip-btn.voted {
 .next-row button {
   margin-top: 0;
 }
-/* ★ R135 M-3 — 결과 화면 [다시 하기] · [로비로] 같은 높이 · 같은 세로 가운데(옛 54 · 42) */
+/* ★ R135 M-3 — 결과 화면 [다시 하기] · [로비로] 같은 높이 · 같은 세로 가운데(옛 54 · 42)
+   44 = 누르는 최소(48 로 하면 360×600 결과 화면이 3px 넘쳤다) */
 .next-row > button {
-  height: 48px;
+  height: 44px;
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
@@ -12591,6 +12596,8 @@ button.solo-royal-btn { margin: 0; min-width: 3.4em; }
    값 = PC 맞춤 ② fit-tight 와 같은 것(공개 칸 위 4 · 안 8/10 · 방장 줄 위 4/4) + 머리 아래 10 → 6 · 팀 줄 아래 8 → 4. 키 큰 화면은 넘치지 않으니 class 가 붙지 않는다(A-3) */
 /* ★ R135 A-4 — 카드 덩어리 사이는 간격 토큰 하나를 이 조건에서만 줄인다(옛: 머리 아래 6 · 공개 칸 위 4 · 방장 줄 위 4 를 따로) */
 :where(.ui-mobile) .room.fit-snug .question-card { --gap-block: 6px; }
+/* 마지막 맞춤(squeeze2 — 글자 0.75 · 채팅 한 줄에도 넘칠 때)은 PC fit-tight 와 같은 4(360×600 팀전 공개 + 해설이 3px 넘쳤다) */
+:where(.ui-mobile) .room.squeeze2 .question-card { --gap-block: 4px; }
 :where(.ui-mobile) .room.fit-snug .question-card .reveal { padding: 8px 10px; }
 :where(.ui-mobile) .room.fit-snug .team-bar { margin-bottom: 4px; }
 /* 공개 칸 안(정답 · 해설 위 8 → 4 · 소감 칸 8 → 4 · 진행 안내 위 8 → 4 · 칸 사이 6 → 4) · 판 아래 바깥 10 → 8 — 그래도 넘치면 옛 맞춤(글자 0.75 · 채팅 한 줄) */
