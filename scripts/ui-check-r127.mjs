@@ -531,7 +531,7 @@ export async function r127Flow(ctx, part = 'all') {
       await R.setInput('[data-solo-input]', await ansNow());
       await R.key('Enter');
       await R.waitFor("document.querySelector('[data-solo-next-btn]') !== null", 3000);
-      await R.waitFor("document.querySelector('.solo-next.on') !== null", 15000).catch(() => false);
+      await R.waitFor("document.querySelector('[data-solo-next]') !== null", 15000).catch(() => false); // ★ R135 B — 점 셋은 [다음 문제] 안(옛 .solo-next.on)
       t0 = Date.now();
       await realClick(R, '[data-solo-next-btn]');
       await R.waitFor("Number(document.querySelector('[data-solo-q]')?.dataset.soloQ ?? 0) === 3", 3000).catch(() => false);

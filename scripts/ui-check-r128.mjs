@@ -138,7 +138,8 @@ export async function r128Flow(ctx, part = 'all') {
           }
           const note = await S.evaluate("document.querySelector('[data-solo-pause-note]')?.innerText ?? ''");
           const pauseBtnText = await S.evaluate("document.querySelector('[data-solo-pause]')?.innerText ?? ''");
-          if (n === 1) record(`★★ R128 혼자 하기(${sz.n}) 해설 안내 한 줄 — 일시정지 · 화면 밖 자동 · 언제든지 이어 하기${sz === PC ? ' · [일시정지] 단추에 Alt+P' : ''}`, /일시정지할 수 있어요/.test(note) && /자동으로 멈추니/.test(note) && /언제든지 이어 할 수 있어요/.test(note) && (sz === M || /Alt\+P/.test(pauseBtnText)), `${note} / 단추 ${pauseBtnText}`);
+          // ★ R135 B-1(찬종 12-01 "그냥 안내문구 없애자. 어차피 버튼으로 유추 가능해") — 안내 한 줄은 없다 · [일시정지] 단추(PC 는 Alt+P)
+          if (n === 1) record(`★★ R128 → R135 혼자 하기(${sz.n}) 해설 — 안내 한 줄 없음 · [일시정지] 단추${sz === PC ? ' · Alt+P' : ''}`, note === '' && /일시정지/.test(pauseBtnText) && (sz === M || /Alt\+P/.test(pauseBtnText)), `${note} / 단추 ${pauseBtnText}`);
           // 일시정지 — PC: 1번 단추 · 2번 Alt+P · 기출 해설에서 링크 / 모바일: 1번 단추 · 기출 해설에서 링크
           let pausedBy = null;
           if (!shot.pause) pausedBy = 'button';

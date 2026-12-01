@@ -749,7 +749,7 @@ async function ensureServer() {
   bootedServer = spawn(process.execPath, [SERVER_ENTRY], {
     cwd: ROOT,
     // ★★ R123 — 검사 서버는 기본으로 콘텐츠 줄이기를 끈다(미니게임만 버튼 · 주제 고르기 같은 옛 화면을 시험하는 묶음) · --r123 만 실제 규칙(TRIM)
-    env: { ...process.env, ...(R123_ONLY || R124_ONLY || R125_ONLY || R125_PART || R127_PART || R128_PART || R129_ONLY || R130_PART || R132_PART || R133_PART ? {} : { TRIM_OFF: '1' }), PORT: String(PORT) },
+    env: { ...process.env, ...(R123_ONLY || R124_ONLY || R125_ONLY || R125_PART || R127_PART || R128_PART || R129_ONLY || R130_PART || R132_PART || R133_PART || R135_PART ? {} : { TRIM_OFF: '1' }), PORT: String(PORT) },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   let out = '';
@@ -1099,6 +1099,9 @@ const R130_PART = args.includes('--r130') ? 'all' : (args.find((a) => a.startsWi
 const R132_PART = args.includes('--r132') ? 'scroll' : (args.find((a) => a.startsWith('--r132=')) ?? '').slice(7);
 /** ★★ R133 — 방 위 막대 · 방 설정 요약 줄(`--r133[=bar|settings|shots]` · SHOT_DIR=r133 · 서버 GONGBANG=1 SOLO=1 BELT=1) — scripts/ui-check-r133.mjs */
 const R133_PART = args.includes('--r133') ? 'all' : (args.find((a) => a.startsWith('--r133=')) ?? '').slice(7);
+/** ★★★ R135 — "보기에 맞는가" 게이트 M(`--r135[=photos|motion|pairs]` · SHOT_DIR=r135 · R135_TAG=before|after · 서버 GONGBANG=1 SOLO=1 BELT=1 SOLO_TEST_TIME_MS=8000) — scripts/ui-check-r135.mjs
+ *   R135_M=1 이면 M 일반 검사가 모든 화면 훑기(--r130 · --r132 · 창 패밀리룩)에 같이 걸린다 */
+const R135_PART = args.includes('--r135') ? 'photos' : (args.find((a) => a.startsWith('--r135=')) ?? '').slice(7);
 /** ★ R042 D — 소리 전수 점검 (`--sound`): 클릭(PC)·터치 흉내(모바일)로 한 판 — 소리마다 호출·재생 경로를 본다 */
 const SOUND_ONLY = args.includes('--sound');
 // ★ R041 — 1536×864 = 15인치 FHD 125% (건우 노트북). lap2 = 같은 노트북 브라우저 안쪽 높이(주소창·탭을 뺀 추정치)
@@ -13067,6 +13070,11 @@ try {
   if (R124_ONLY) {
     const { r124Flow } = await import('./ui-check-r124.mjs');
     await r124Flow({ browser, BASE, ROOT, sleep, snap, record, realClick, realType, signUp, setTheme, newPage, touchDevice, withPg, ACCOUNT_PREFIX });
+    throw Object.assign(new Error('shots done'), { shotsDone: true });
+  }
+  if (R135_PART) {
+    const m = await import('./ui-check-r135.mjs');
+    await m.r135Flow({ browser, BASE, ROOT, sleep, snap, record, realClick, realType, signUp, setTheme, newPage, touchDevice, withPg, ACCOUNT_PREFIX }, R135_PART);
     throw Object.assign(new Error('shots done'), { shotsDone: true });
   }
   if (R133_PART) {

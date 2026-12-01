@@ -88,7 +88,7 @@ export async function screensPart(ctx, site, rows) {
 ${await page.evaluate(TREE_JS)}`);
         if (process.env.R130_PROBE && t === 'pastel' && !ok) console.log(`  · ${label} ${sz.w}×${sz.h} ${tag}\n${await page.evaluate(PROBE_JS(primary?.split(',')[0] ?? 'body'))}`);
         rows.push({ label, size: `${sz.w}×${sz.h}`, theme: t, sh: m.sh, ih: m.ih, primary: m.primary, spare: spare(m), clippedBy: m.clippedBy, inner: m.inner.join(' ; ') + ((m.cut ?? []).length ? ' 말줄임 ' + m.cut.join(',') : '') + (tag ? ` [${tag}]` : ''), ok });
-        if (!ok) bad.push(`${sz.w}×${sz.h} ${t}${tag ? ` [${tag}]` : ''}: sh ${m.sh}/ih ${m.ih} · 단추 ${m.primary} · 잘림 ${m.clippedBy ?? '-'} · 안쪽 ${m.inner.join(',') || '-'}${(m.cut ?? []).length ? ' · 말줄임 ' + m.cut.join(',') : ''}${m.sw > m.iw + 1 ? ` · 가로 ${m.sw}/${m.iw}` : ''}`);
+        if (!ok) bad.push(`${sz.w}×${sz.h} ${t}${tag ? ` [${tag}]` : ''}: sh ${m.sh}/ih ${m.ih} · 단추 ${m.primary} · 잘림 ${m.clippedBy ?? '-'} · 안쪽 ${m.inner.join(',') || '-'}${(m.cut ?? []).length ? ' · 말줄임 ' + m.cut.join(',') : ''}${m.sw > m.iw + 1 ? ` · 가로 ${m.sw}/${m.iw}` : ''}${(m.m135 ?? []).length ? ` · M ${m.m135.slice(0, 4).join(' | ')}` : ''}`);
       }
       if (AUDIT && (sz.n === 'm390' || sz.n === 'm360s')) {
         await setTheme(page, 'pastel');

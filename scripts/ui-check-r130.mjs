@@ -18,6 +18,7 @@ export const GATE_SIZES = [
   { w: 1920, h: 1080, n: 'fhd', pc: true },
   { w: 1280, h: 600, n: 'pc600', pc: true },
   { w: 1366, h: 620, n: 'pc620', pc: true },
+  { w: 360, h: 640, n: 'm360g', pc: false }, // ★ R135 — 찬종의 휴대폰(갤럭시 S25 · 삼성 인터넷 · 주소창 아래)
   { w: 360, h: 600, n: 'm360s', pc: false },
   { w: 360, h: 740, n: 'm360', pc: false },
   { w: 390, h: 660, n: 'm390s', pc: false },
@@ -75,13 +76,19 @@ export const PROBE_JS = (primary) => `(() => {
 })()`;
 
 export async function measure(page, primary) {
-  return JSON.parse(await page.evaluate(MEASURE_JS(primary)));
+  const m = JSON.parse(await page.evaluate(MEASURE_JS(primary)));
+  // ★★★ R135 M — R135_M=1 이면 "보기에 맞는가"(찌그러짐 · 한 줄 단추 · 간격 · 고아 줄 · 창 자리/움직임 · 누르는 넓이 …)를 같이 잰다
+  if (process.env.R135_M === '1') {
+    const { m135 } = await import('./ui-check-r135.mjs');
+    m.m135 = (await m135(page)).all;
+  }
+  return m;
 }
 
 /** 통과 조건: 페이지 스크롤 0(1px 여유) · 주 단추 아래 끝 ≤ 화면 높이 · 잘림 없음 · 안쪽 넘치는 스크롤 칸 0(allowInner 로 "원래 스크롤" 칸을 뺄 수 있다) */
 export function gateOk(m, allowInner = []) {
   const inner = m.inner.filter((s) => !allowInner.some((a) => s.includes(a)));
-  return m.sh <= m.ih + 1 && (m.primary === null || m.primary <= m.ih + 1) && !m.clippedBy && inner.length === 0 && m.sw <= m.iw + 1 && (m.cut ?? []).length === 0;
+  return m.sh <= m.ih + 1 && (m.primary === null || m.primary <= m.ih + 1) && !m.clippedBy && inner.length === 0 && m.sw <= m.iw + 1 && (m.cut ?? []).length === 0 && (m.m135 ?? []).length === 0;
 }
 
 /** 남는 px(음수 = 넘침) — 표에 쓰는 값: min(화면 높이 − 문서 높이, 화면 높이 − 주 단추 아래 끝) */
@@ -109,7 +116,7 @@ export async function scrollGate(page, opts) {
       const ok = gateOk(m, allowInner);
       if (process.env.R130_PROBE && t === themes[0]) console.log(`  · ${label} ${sz.w}×${sz.h}\n${await page.evaluate(PROBE_JS(primary))}`);
       if (rows) rows.push({ label, size: `${sz.w}×${sz.h}`, theme: t, sh: m.sh, ih: m.ih, primary: m.primary, spare: spare(m), clippedBy: m.clippedBy, inner: m.inner.join(' ; ') + ((m.cut ?? []).length ? ' 말줄임 ' + m.cut.join(',') : ''), ok });
-      if (!ok) bad.push(`${sz.w}×${sz.h} ${t}: sh ${m.sh}/ih ${m.ih} · 단추 ${m.primary} · 잘림 ${m.clippedBy ?? '-'} · 안쪽 ${m.inner.join(',') || '-'}${(m.cut ?? []).length ? ' · 말줄임 ' + m.cut.join(',') : ''}`);
+      if (!ok) bad.push(`${sz.w}×${sz.h} ${t}: sh ${m.sh}/ih ${m.ih} · 단추 ${m.primary} · 잘림 ${m.clippedBy ?? '-'} · 안쪽 ${m.inner.join(',') || '-'}${(m.cut ?? []).length ? ' · 말줄임 ' + m.cut.join(',') : ''}${(m.m135 ?? []).length ? ' · M ' + m.m135.slice(0, 4).join(' | ') : ''}`);
     }
   }
   if (gate) record(`★★ R130 스크롤 게이트 — ${label} (크기 ${sizes.length} × 테마 ${themes.length})`, bad.length === 0, bad.join(' / '));
