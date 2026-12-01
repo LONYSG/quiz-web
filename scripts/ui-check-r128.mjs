@@ -181,9 +181,14 @@ export async function r128Flow(ctx, part = 'all') {
         await S.waitFor("document.querySelector('[data-solo=\"end\"]') !== null", 15000);
         await S.waitFor("document.querySelector('[data-solo-promo]') === null", 8000).catch(() => false);
         await sleep(500);
-        const e = await J(S, "({ solo: Number(document.querySelector('[data-solo-earned]')?.dataset.soloEarnedSolo ?? -1), yt: Number(document.querySelector('[data-solo-earned-yt]')?.dataset.soloEarnedYt ?? 0), text: document.querySelector('[data-solo-earned]')?.innerText ?? '', score: Number(document.querySelector('[data-solo-score]')?.dataset.soloScore ?? -1) })");
-        record(`★★★ R128 혼자 하기 끝(${sz.n}) — "맞힌 문제 nP(유튜브 기출 +a)" · n = 맞힌 수 + 기출 수(기출 ${ytCorrect} · 보통 ${plainCorrect})`, e.score === ytCorrect + plainCorrect && e.solo === 2 * ytCorrect + plainCorrect && e.yt === ytCorrect && /유튜브 기출 \+/.test(e.text) === ytCorrect > 0, JSON.stringify(e));
+        // ★★★ R135 C-2 — 내역은 "+nP" 칸을 누르면 뜨는 창(맞힌 문제 · 유튜브 기출 줄)
+        await S.evaluate("document.querySelector('[data-solo-pts-open]')?.click()");
+        await S.waitFor("document.querySelector('[data-solo-pts-pop]') !== null", 3000).catch(() => false);
+        const e = await J(S, "({ solo: Number(document.querySelector('[data-solo-earned]')?.dataset.soloEarnedSolo ?? -1), yt: Number(document.querySelector('[data-solo-pts-pop] [data-solo-earned-yt]')?.dataset.soloEarnedYt ?? 0), text: document.querySelector('[data-solo-pts-pop]')?.innerText ?? '', score: Number(document.querySelector('[data-solo-score]')?.dataset.soloScore ?? -1) })");
+        record(`★★★ R128 → R135 혼자 하기 끝(${sz.n}) — 내역 창 "맞힌 문제 · 유튜브 기출 +a" · 합 = 맞힌 수 + 기출 수(기출 ${ytCorrect} · 보통 ${plainCorrect})`, e.score === ytCorrect + plainCorrect && e.solo === 2 * ytCorrect + plainCorrect && e.yt === ytCorrect && /유튜브 기출/.test(e.text) === ytCorrect > 0, JSON.stringify(e));
         await snap(S, `r128-solo-${sz.n}-end-points`);
+        await S.evaluate("document.querySelector('[data-solo-pts-pop] .popup-close')?.click()");
+        await sleep(300);
         await realClick(S, '[data-solo-lobby]').catch(() => undefined);
         await S.waitFor("document.querySelector('[data-gb-solo]') !== null", 8000).catch(() => false);
       }

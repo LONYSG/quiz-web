@@ -90,7 +90,7 @@ export async function gongbangFlow(ctx) {
     await H.click('만들기');
     await H.waitFor("location.pathname.startsWith('/r/') && document.querySelector('.stage') !== null", 10000);
     await sleep(500);
-    const room = JSON.parse(await ev(H, "JSON.stringify({ kindRow: document.querySelector('[data-gb-kind-row]') !== null, modes: [...document.querySelectorAll('.mode-row [data-mode]')].map((b) => b.dataset.mode), headKind: document.querySelector('.room-head')?.dataset.roomKind ?? null, count: document.querySelector('.room-count')?.innerText ?? '' })"));
+    const room = JSON.parse(await ev(H, "JSON.stringify({ kindRow: false, modes: [...document.querySelectorAll('.mode-row [data-mode]')].map((b) => b.dataset.mode), headKind: document.querySelector('.room-head')?.dataset.roomKind ?? null, count: document.querySelector('.room-count')?.innerText ?? '' })"));
     record('★★ R117 스위치 끔 — 방 안 = 옛 꼴(방식 칸 다섯 · 방 종류 줄 없음 · 머리 색 없음)', !room.kindRow && room.headKind === null && room.modes.includes('liar') && room.modes.includes('draw'), JSON.stringify(room));
     await shootAll(H, 'r117-off-room', null, [SIZES[0], SIZES[2]]);
     H.close();
@@ -258,7 +258,8 @@ export async function gongbangFlow(ctx) {
   const inRoom = await H.waitFor("location.pathname.startsWith('/r/') && document.querySelector('.stage') !== null", 8000);
   await sleep(600);
   const rs = JSON.parse(await ev(H, "JSON.stringify({ head: document.querySelector('.room-head')?.dataset.roomKind, cnt: document.querySelector('.room-count')?.innerText ?? '', kindRow: document.querySelector('[data-gb-kind-row]')?.dataset.gbKindRow, modes: [...document.querySelectorAll('.mode-row [data-mode]')].map((b) => b.dataset.mode).join(',') })"));
-  record('★★ R117 방 만들기(잠금 · 정원 9) → 방 안 — 머리 종류 quiz · 방 종류 줄 · 방식 칸은 퀴즈 안의 것만', inRoom && rs.head === 'quiz' && rs.kindRow === 'quiz' && !rs.modes.includes('liar') && !rs.modes.includes('draw') && rs.cnt.includes('/ 9명'), JSON.stringify(rs));
+  // ★★★ R135 D-3 — "방 종류" 줄은 카드에서 빠져 방 관리로(머리 종류로 본다)
+  record('★★ R117 방 만들기(잠금 · 정원 9) → 방 안 — 머리 종류 quiz · 방식 칸은 퀴즈 안의 것만', inRoom && rs.head === 'quiz' && !rs.modes.includes('liar') && !rs.modes.includes('draw') && rs.cnt.includes('/ 9명'), JSON.stringify(rs));
   await shootAll(H, 'r117-10-room-host', null);
 
   // [8] 손님 — 목록에서 잠긴 방 → 숫자판 · 틀림 → 맞음
@@ -299,50 +300,72 @@ export async function gongbangFlow(ctx) {
   record('★★ R117 잠긴 방 — 맞는 비밀번호면 들어간다', gIn, '');
   await sleep(600);
 
-  // [9] 방장 — 참여자 창(정원 · 잠금) · 초대 창 · 모드 바꾸기
+  // [9] 방장 — ★★★ R135 G: 정원 · 잠금 = ☰(휴대폰) · ⚙(PC) → 방 관리 → 작은 창 · 참여자 창은 사람 목록 + 제목 "참여자 n / 정원" · 자물쇠
   await H.setViewport(360, 740);
   await sleep(400);
-  await realClick(H, '#people-btn');
-  await waitSel(H, '.people-modal [data-gb-access="host"]');
+  await realClick(H, '#menu-btn');
+  await waitSel(H, '[data-manage="lock"]');
+  const lockVal = await ev(H, "document.querySelector('[data-manage=\"lock\"] .manage-val')?.innerText.trim() ?? ''");
+  record('★ R117 → R135 방 관리(방장 ☰) — 방 잠금 줄에 비밀번호 보임', lockVal.includes('2580'), lockVal);
+  await snap(H, 'r117-12-manage-m360-pastel');
+  await realClick(H, '[data-manage="lock"]');
+  await waitSel(H, '[data-manage-pop="lock-pop"]');
   const pw = await ev(H, "document.querySelector('[data-gb-access-pw]')?.innerText.trim() ?? ''");
-  record('★ R117 참여자 창(방장) — 정원 · 잠금 · 비밀번호 보임', pw.includes('2580'), pw);
-  await snap(H, 'r117-12-people-access-m360-pastel');
+  record('★ R117 → R135 방 잠금 창(방장) — 지금 번호 · [잠금 풀기] [번호 바꾸기]', pw.includes('2580') && (await has(H, '[data-gb-access-unlock]')) && (await has(H, '[data-gb-access-change]')), pw);
   await setTheme(H, 'night');
-  await snap(H, 'r117-12-people-access-m360-night');
+  await snap(H, 'r117-12-lock-m360-night');
   await setTheme(H, 'pastel');
   await press(H, 'Escape');
-  // 손님 참여자 창 — 한 줄만
+  // 손님 참여자 창 — 제목 "참여자 2 / 9" + 자물쇠 · 비밀번호 없음 · 정원/잠금 칸 없음
   await realClick(G, '#people-btn');
-  await waitSel(G, '.people-modal [data-gb-access="guest"]');
-  const gLine = await ev(G, "document.querySelector('[data-gb-access=\"guest\"]')?.innerText ?? ''");
-  record('★ R117 참여자 창(손님) — "정원 9명 · 잠긴 방" 한 줄 · 비밀번호 없음', gLine.includes('정원 9명') && gLine.includes('잠긴 방') && !gLine.includes('2580'), gLine);
+  await waitSel(G, '.people-modal [data-people-title]');
+  const gLine = await ev(G, "document.querySelector('[data-people-title]')?.innerText ?? ''");
+  const gLock = await has(G, '.people-modal .people-lock');
+  record('★ R117 → R135 참여자 창(손님) — 제목 "참여자 n / 9" · 자물쇠 · 비밀번호 없음', /\/\s*9/.test(gLine) && gLock && !gLine.includes('2580') && !(await has(G, '.people-modal [data-manage]')), `${gLine} 자물쇠 ${gLock}`);
   await snap(G, 'r117-13-people-guest-m360-pastel');
   await press(G, 'Escape');
-  // PC — 초대 창 아래 정원 · 잠금 + 한 줄
+  // PC — ⚙ → 방 관리 탭 → 정원 창(9 → 8) · 초대 창은 초대만
   await H.setViewport(1280, 720);
   await sleep(500);
   await realClick(H, '#invite-btn');
-  await waitSel(H, '.invite-pop [data-gb-access="host"]');
+  await sleep(400);
   const lockNote = await has(H, '[data-invite-lock-note]');
-  record('★ R117 초대 창(PC) — "잠긴 방이어도 이 링크로는 바로 들어와요" · 정원/잠금', lockNote, '');
+  record('★ R117 → R135 초대 창(PC) — 잠긴 방 한 줄 · 정원/잠금 칸 없음', lockNote && !(await has(H, '.invite-pop [data-manage]')), '');
+  await press(H, 'Escape');
+  await realClick(H, '[data-gear-btn]');
+  await sleep(300);
+  await realClick(H, '[data-gear-tab="manage"]');
+  await waitSel(H, '[data-manage="cap"]');
   for (const t of THEMES) {
     await setTheme(H, t);
-    await snap(H, `r117-14-invite-access-pc-${t}`);
+    await snap(H, `r117-14-manage-pc-${t}`);
   }
   await setTheme(H, 'pastel');
-  // 정원 줄이기(9 → 8) · 지금 인원(2)보다 작게는 버튼이 막힘
-  await realClick(H, '.invite-pop [data-gb-access-max] button[aria-label="정원 줄이기"]');
+  await realClick(H, '[data-manage="cap"]');
+  await waitSel(H, '[data-manage-pop="cap-pop"]');
+  // 정원 줄이기(9 → 8) · 지금 인원(2)보다 작게는 단추가 막힘
+  await realClick(H, '[data-gb-access-max] button[aria-label="정원 줄이기"]');
   await H.waitFor("(document.querySelector('.room-count')?.innerText ?? '').includes('/ 8명')", 3000);
   record('★ R117 정원 바꾸기(9 → 8) — 머리 인원 표시가 바로 바뀐다', (await ev(H, "document.querySelector('.room-count')?.innerText ?? ''")).includes('/ 8명'), '');
   await press(H, 'Escape');
-  await realClick(H, '#invite-btn');
-  await sleep(200);
-  await press(H, 'Escape');
 
+  // ★★★ R135 D-3 · G — 모드 바꾸기 창은 방 관리 "방 종류 ›"에서 연다(휴대폰 ☰ · PC ⚙ 탭)
+  const openMode = async (p) => {
+    const mobile = await ev(p, "document.documentElement.classList.contains('ui-mobile')");
+    if (mobile === true || mobile === 'true') {
+      await realClick(p, '#menu-btn');
+    } else {
+      await realClick(p, '[data-gear-btn]');
+      await sleep(300);
+      await realClick(p, '[data-gear-tab="manage"]');
+    }
+    await waitSel(p, '[data-manage="kind"]');
+    await realClick(p, '[data-manage="kind"]');
+  };
   // 모드 바꾸기 → 라이어
   await H.setViewport(360, 740);
   await sleep(400);
-  await realClick(H, '[data-gb-mode-btn]');
+  await openMode(H);
   await waitSel(H, '[data-gb-mode-pop]');
   await realClick(H, '[data-gb-mode-pop] [data-kind="liar"]');
   await sleep(200);
@@ -351,7 +374,7 @@ export async function gongbangFlow(ctx) {
   record('★ R117 → R123 모드 바꾸기 창 — 라이어 고름 → 인원 안내 없음 · "변경하기"', note.includes('"note":false') && note.includes('변경하기'), note);
   await shootAll(H, 'r117-15-mode', async (p) => {
     if (!(await has(p, '[data-gb-mode-pop]'))) {
-      await realClick(p, '[data-gb-mode-btn]');
+      await openMode(p);
       await waitSel(p, '[data-gb-mode-pop]');
       await realClick(p, '[data-gb-mode-pop] [data-kind="liar"]');
     }
@@ -359,7 +382,7 @@ export async function gongbangFlow(ctx) {
   await H.setViewport(360, 740);
   await sleep(300);
   if (!(await has(H, '[data-gb-mode-pop]'))) {
-    await realClick(H, '[data-gb-mode-btn]');
+    await openMode(H);
     await waitSel(H, '[data-gb-mode-pop]');
     await realClick(H, '[data-gb-mode-pop] [data-kind="liar"]');
   }

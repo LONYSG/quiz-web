@@ -181,15 +181,20 @@ export async function eachExtraWindow(ctx, st, o, cb) {
       await realClick(P, sel);
       return waitOpen('잠금 번호');
     },
+    // ★★★ R135 D-3 · G — 방 종류 바꾸기는 방 관리(휴대폰 ☰ · PC ⚙ 탭)의 "방 종류 ›"
     '모드 바꾸기': async () => {
       await room();
-      if (!(await has('[data-gb-mode-btn]'))) {
-        // 모바일 — 설정이 접혀 있으면 펼친다
-        if (await has('.settings-toggle, [data-settings-open]')) await realClick(P, '.settings-toggle, [data-settings-open]');
+      if (o.touch) {
+        await realClick(P, '#menu-btn');
         await sleep(400);
+      } else {
+        await realClick(P, '[data-gear-btn]');
+        await sleep(400);
+        if (await has('[data-gear-tab="manage"]')) await realClick(P, '[data-gear-tab="manage"]');
+        await sleep(300);
       }
-      if (!(await has('[data-gb-mode-btn]'))) return false;
-      await realClick(P, '[data-gb-mode-btn]');
+      if (!(await has('[data-manage="kind"]'))) return false;
+      await realClick(P, '[data-manage="kind"]');
       return waitOpen('모드 바꾸기');
     },
     참여자: async () => {

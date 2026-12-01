@@ -11887,6 +11887,21 @@ button.manage-row .manage-name { flex: 1 1 auto; }
 button.manage-row .manage-val { display: inline-flex; align-items: center; gap: 4px; color: var(--text-dim); font-weight: 700; }
 .menu-group { margin: 0; font-size: 0.75rem; font-weight: 800; color: var(--text-dim); }
 .menu-group + .manage-rows { margin-top: -6px; }
+/* 방장 ☰(방 관리 묶음이 있을 때): 줄이 13개까지 늘어 360×600 에 안 들어간다 → 방 관리는 한 줄씩(값이 보여야 한다) · "내 것"은 두 칸 · 줄 높이 44 */
+.menu-modal:has(.manage-rows) .menu-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.menu-modal:has(.manage-rows) :is(.menu-list > .menu-item, .manage-rows > .menu-item) {
+  min-height: 44px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.menu-modal:has(.manage-rows) .menu-list > .menu-item {
+  min-width: 0;
+  white-space: nowrap;
+}
 /* 작은 창(정원 · 방 잠그기) */
 .manage-pop { width: min(360px, calc(100vw - 24px)); box-sizing: border-box; display: flex; flex-direction: column; align-items: stretch; gap: var(--gap-block); }
 .manage-pop .lock-now { margin: 0; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 1.3rem; }

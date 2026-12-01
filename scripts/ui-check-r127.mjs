@@ -227,7 +227,11 @@ export async function r127Flow(ctx, part = 'all') {
       await realClick(page, menuBtn);
       await sleep(400);
       const m = await one(page);
-      record(`★★ R127 ${label} ☰ → 메뉴가 ☰ 단추 아래 · 오른쪽 끝 맞춤(가운데 아님)`, m?.id === menuId && mb && near(m.y, mb.b + 6) && near(m.r, wantRight.r), JSON.stringify({ m, mb, tools }));
+      // ★★★ R135 F-1 — 휴대폰은 모든 창이 화면 아래 끝(폭 가득) · PC 는 그대로 ☰ 아래 · 오른쪽 끝
+      const mob = /모바일/.test(label);
+      const vw = await J(page, '({ w: innerWidth, h: innerHeight })');
+      const same = (a, b) => (mob ? near(a.b, b.b) && near(a.r, b.r) : near(a.y, b.y) && near(a.r, b.r));
+      record(mob ? `★★ R127 → R135 ${label} ☰ → 메뉴가 화면 아래 끝 · 폭 가득` : `★★ R127 ${label} ☰ → 메뉴가 ☰ 단추 아래 · 오른쪽 끝 맞춤(가운데 아님)`, m?.id === menuId && (mob ? near(m.b, vw.h) && near(m.x, 0) && near(m.r, vw.w) : mb && near(m.y, mb.b + 6) && near(m.r, wantRight.r)), JSON.stringify({ m, mb, tools, vw }));
       const focusMenu = m?.focusIn;
       await realClick(page, '.sheet[data-sheet] .sheet-close');
       await sleep(300);
@@ -246,7 +250,7 @@ export async function r127Flow(ctx, part = 'all') {
         const w = await one(page);
         record(
           `★★ R127 ${label} ☰ → ${it.name} — 창이 뜬다(내용 있음) · 메뉴와 같은 위 · 같은 오른쪽 · [← 뒤로] 있음`,
-          w && w.id !== menuId && w.body > 0 && m && near(w.y, m.y) && near(w.r, m.r) && w.back,
+          w && w.id !== menuId && w.body > 0 && m && same(w, m) && w.back,
           JSON.stringify({ w, menu: m && { y: m.y, r: m.r } }),
         );
         if (!w) continue;
@@ -254,7 +258,7 @@ export async function r127Flow(ctx, part = 'all') {
         await realClick(page, '.sheet[data-sheet] > .sheet-head [data-pop-back]');
         await sleep(350);
         const back = await one(page);
-        record(`★★ R127 ${label} ${it.name} [← 뒤로] → 메뉴 목록(같은 자리)`, back?.id === menuId && near(back.y, m.y) && near(back.r, m.r), JSON.stringify(back));
+        record(`★★ R127 ${label} ${it.name} [← 뒤로] → 메뉴 목록(같은 자리)`, back?.id === menuId && same(back, m), JSON.stringify(back));
         // 다시 그 창 → [×] 로 전부 닫힘
         await realClick(page, it.sel);
         await sleep(450);
@@ -329,7 +333,7 @@ export async function r127Flow(ctx, part = 'all') {
       await realClick(P, '#friends-btn');
       await sleep(400);
       const fw = await one(P);
-      record('★★ R127 첫 화면 모바일 [친구] 창 = 메뉴와 같은 시트(같은 위 · 같은 오른쪽 · 같은 폭)', fw && mm && near(fw.y, mm.y) && near(fw.r, mm.r) && near(fw.w, mm.w), JSON.stringify({ fw, mm }));
+      record('★★ R127 첫 화면 모바일 [친구] 창 = 메뉴와 같은 시트(같은 위 · 같은 오른쪽 · 같은 폭)', fw && mm && near(fw.b, mm.b) && near(fw.r, mm.r) && near(fw.w, mm.w), JSON.stringify({ fw, mm }));
       await closeAll(P);
     }
     // 방 안
@@ -419,7 +423,7 @@ export async function r127Flow(ctx, part = 'all') {
       await realClick(S, '[data-solo-earn-more]');
       await sleep(450);
       const inf = await J(S, "({ sheet: document.querySelector('.sheet[data-sheet=info]') !== null, tab: document.querySelector('[data-info-tab][aria-selected=true]')?.dataset.infoTab ?? null, earn: document.querySelector('[data-info-points-earn]')?.innerText ?? '' })");
-      record(`★★ R127 혼자 하기(${sz.n}) "더 보기" → 안내 창 포인트 탭(혼자 하기 화면 위에서도 뜬다)`, inf.sheet && inf.tab === 'points' && /혼자 하기에서 맞히면 1P/.test(inf.earn), JSON.stringify(inf));
+      record(`★★ R127 혼자 하기(${sz.n}) "더 보기" → 안내 창 포인트 탭(혼자 하기 화면 위에서도 뜬다)`, inf.sheet && inf.tab === 'points' && /기출/.test(inf.earn) /* ★ R135 I-3 — "맞히면 1P"는 시작 화면에 보여 안내에서 뺐다 */, JSON.stringify(inf));
       await snap(S, `r127-${TAG}-solo-info-points-${sz.n}`);
       await closeAll(S);
       // 한 판(시험 서버 SOLO_TEST_TIME_MS — 짧게): 첫 문제를 맞히고 나머지는 시간 끝
@@ -438,7 +442,11 @@ export async function r127Flow(ctx, part = 'all') {
       await S.waitFor("document.querySelector('[data-solo=\"end\"]') !== null", 60000);
       await S.waitFor("document.querySelector('[data-solo-promo]') === null", 8000).catch(() => false);
       await sleep(500);
-      const e = await J(S, "({ got: Number(document.querySelector('[data-solo-earned]')?.dataset.soloEarned ?? -1), solo: Number(document.querySelector('[data-solo-earned]')?.dataset.soloEarnedSolo ?? -1), belt: Number(document.querySelector('[data-solo-earned]')?.dataset.soloEarnedBelt ?? -1), text: document.querySelector('[data-solo-earned]')?.innerText ?? '', score: Number(document.querySelector('[data-solo-score]')?.dataset.soloScore ?? -1) })");
+      // ★★★ R135 C-2 — 내역(맞힌 문제 · 띠)은 "+nP" 칸을 누르면 뜨는 창
+      await S.evaluate("document.querySelector('[data-solo-pts-open]')?.click()");
+      await S.waitFor("document.querySelector('[data-solo-pts-pop]') !== null", 3000).catch(() => false);
+      const e = await J(S, "({ got: Number(document.querySelector('[data-solo-earned]')?.dataset.soloEarned ?? -1), solo: Number(document.querySelector('[data-solo-earned]')?.dataset.soloEarnedSolo ?? -1), belt: Number(document.querySelector('[data-solo-earned]')?.dataset.soloEarnedBelt ?? -1), text: document.querySelector('[data-solo-pts-pop]')?.innerText ?? '', score: Number(document.querySelector('[data-solo-score]')?.dataset.soloScore ?? -1) })");
+      await press(S, 'Escape');
       record(`★★ R127 혼자 하기 끝(${sz.n}) — 얻은 포인트 = 맞힌 문제 nP + 띠 mP`, e.solo === e.score && e.got === e.solo + e.belt && /맞힌 문제/.test(e.text) === e.solo > 0, JSON.stringify(e));
       await snap(S, `r127-${TAG}-solo-end-${sz.n}`);
       // 끝 화면 → 시작 화면 — 새 잔액(맞힌 만큼 · 띠 더해짐)

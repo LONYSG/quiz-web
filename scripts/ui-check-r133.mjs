@@ -169,10 +169,27 @@ export async function r133Flow(ctx, part = 'all') {
     await touchDevice(P, 1280, 720, false);
     await sleep(300);
   };
+  /** ★★★ R135 — 방식 · 대결 · 미니게임 · 분야는 "방 설정" 창 안(요약 칸이 연다) → 창을 열고 누르고 닫는다 */
+  const clickSet = async (sel) => {
+    const here = await P.evaluate(`(() => { const b = document.querySelector(${JSON.stringify(sel)}); return !!(b && b.getClientRects().length); })()`);
+    if (!here) {
+      await P.evaluate("document.querySelector('[data-sum]')?.click()");
+      await P.waitFor("document.querySelector('.set-sheet') !== null", 3000).catch(() => false);
+      await sleep(350);
+    }
+    const ok = await clickP(sel);
+    await P.evaluate("document.querySelector('.set-sheet .sheet-close')?.click()");
+    await sleep(350);
+    return ok;
+  };
+  /** ★★★ R135 D-3 · G — 방 종류는 ⚙(PC) → 방 관리 → 방 종류 */
   const toKind = async (k) => {
     await pcP();
-    if (await P.evaluate(`document.querySelector('[data-gb-kind-row]')?.dataset.gbKindRow === '${k}'`)) return;
-    await clickP('[data-gb-mode-btn]');
+    if (await P.evaluate(`document.querySelector('.room-head')?.dataset.roomKind === '${k}'`)) return;
+    await P.evaluate("document.querySelector('[data-gear-btn]')?.click()");
+    await sleep(300);
+    await clickP('[data-gear-tab="manage"]');
+    await clickP('[data-manage="kind"]');
     await P.waitFor('document.querySelector("[data-gb-mode-pop]") !== null', 3000);
     await clickP(`[data-gb-mode-pop] [data-kind="${k}"]`);
     await clickP('[data-gb-mode-go]');
@@ -180,13 +197,15 @@ export async function r133Flow(ctx, part = 'all') {
   };
   const toMode = async (m) => {
     await toKind('quiz');
-    await clickP(`[data-mode="${m}"]`);
+    if (await P.evaluate(`document.querySelector('.settings')?.dataset.settingsMode === '${m}'`)) return;
+    await clickSet(`[data-mode="${m}"]`);
   };
+  const mgSwitch = (on) => clickSet(`.mg-set-row .switch input${on ? ':not(:checked)' : ':checked'}`);
   const scenes = [
     { key: 'quiz', label: '퀴즈 방', setup: async () => toMode('quiz') },
-    { key: 'team', label: '퀴즈 방 · 팀전', setup: async () => { await toMode('quiz'); await clickP('[data-team-toggle]'); } },
-    { key: 'mg', label: '퀴즈 방 · 미니게임 포함', setup: async () => { await clickP('[data-team-solo]'); await P.evaluate("(() => { const c = document.querySelector('.mg-check input'); if (c && !c.checked) c.click(); })()"); await sleep(500); } },
-    ...(songOn ? [{ key: 'song', label: '노래 방(퀴즈 방 · 방식 노래)', setup: async () => { await P.evaluate("(() => { const c = document.querySelector('.mg-check input'); if (c && c.checked) c.click(); })()"); await sleep(400); await toMode('song'); } }] : []),
+    { key: 'team', label: '퀴즈 방 · 팀전', setup: async () => { await toMode('quiz'); await clickSet('[data-team-toggle]'); } },
+    { key: 'mg', label: '퀴즈 방 · 미니게임 포함', setup: async () => { await clickSet('[data-team-solo]'); await mgSwitch(true); await sleep(500); } },
+    ...(songOn ? [{ key: 'song', label: '노래 방(퀴즈 방 · 방식 노래)', setup: async () => { await mgSwitch(false); await sleep(400); await toMode('song'); } }] : []),
     { key: 'draw', label: '캐치마인드 방', setup: async () => toKind('draw') },
     { key: 'liar', label: '라이어 방', setup: async () => toKind('liar') },
   ];
@@ -254,7 +273,7 @@ export async function r133Flow(ctx, part = 'all') {
     await touchDevice(G, 1280, 720, false);
     if (scene.key === 'quiz' || scene.key === 'mg' || scene.key === 'team') await P.setInput('.settings .count-input:not(.mg-rounds-input)', '5');
     await sleep(500);
-    await clickP('[data-team-solo]');
+    if (await P.evaluate("document.querySelector('[data-sum=\"team\"] b')?.innerText.trim() === '팀전'")) await clickSet('[data-team-solo]');
     const started = await clickP('[data-start-btn]');
     const ok = started && (await P.waitFor("['QUESTION_ACTIVE','DRAW','LIAR','QUESTION_RESOLVED'].includes(document.querySelector('.room')?.dataset.state)", 20000));
     if (!ok) {
@@ -264,9 +283,12 @@ export async function r133Flow(ctx, part = 'all') {
     await sleep(800);
     await measureBar(scene.label, '판 중');
     if (noEnd) return;
-    // 끝내기(방장 종료 → 확인)
+    // 끝내기(★★★ R135 H — ⚙ → 방 관리 → 게임 종료 → 확인)
     await pcP();
-    await P.evaluate("[...document.querySelectorAll('button')].find((b) => b.innerText.trim().endsWith('종료') && b.getClientRects().length)?.click()");
+    await P.evaluate("document.querySelector('[data-gear-btn]')?.click()");
+    await sleep(300);
+    await clickP('[data-gear-tab="manage"]');
+    await clickP('[data-manage="end"]');
     await sleep(500);
     await P.evaluate("[...document.querySelectorAll('.confirm-modal button, [role=alertdialog] button')].find((b) => b.innerText.includes('끝내기'))?.click()");
     await P.waitFor("['LOBBY','GAME_RESULT'].includes(document.querySelector('.room')?.dataset.state)", 15000);
@@ -313,29 +335,35 @@ export async function r133Flow(ctx, part = 'all') {
     await openRoom(G);
     const labels = shared.GAME_TOPICS.map((t) => t.label);
     const keys = shared.GAME_TOPICS.map((t) => t.topic);
-    const expect = (on) => (on.length === keys.length ? '전체' : `${on.slice(0, 2).map((k) => labels[keys.indexOf(k)]).join(' · ')}${on.length > 2 ? ` 외 ${on.length - 2}` : ''}`);
+    // ★★★ R135 D-2 · E-2 — 요약 칸 값 = 개수("전체" · "N개") · 창 = "전체" 스위치(끄면 체크 목록이 펼쳐짐)
+    const expect = (on) => (on.length === keys.length ? '전체' : `${on.length}개`);
+    void labels;
     const openTopics = async (page) => {
-      await page.evaluate("(() => { const t = document.querySelector('[data-topic-open]'); if (t && t.getClientRects().length) { t.click(); return; } document.querySelector('[data-more-open]')?.click(); })()");
-      await page.waitFor("document.querySelector('[data-topic]') !== null", 3000);
+      await page.evaluate("document.querySelector('[data-sum=\"topics\"]')?.click()");
+      await page.waitFor("document.querySelector('[data-topic-all]') !== null", 3000);
       await sleep(300);
+      // 목록이 접혀 있으면("전체" 켬) 스위치를 꺼서 펼친다(끄기만으로는 서버에 아무것도 안 간다)
+      if (!(await page.evaluate("document.querySelector('[data-topic]') !== null"))) {
+        await page.evaluate("document.querySelector('[data-topic-all]')?.click()");
+        await page.waitFor("document.querySelector('[data-topic]') !== null", 3000);
+        await sleep(200);
+      }
     };
     const closeSheet = async (page) => {
       await page.evaluate("document.querySelector('.sheet .sheet-close, .sheet .popup-close')?.click()");
       await sleep(400);
     };
-    const topicState = (page) => page.evaluate("JSON.stringify([...document.querySelectorAll('[data-topic]')].filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.dataset.topic))").then(JSON.parse);
-    const sumOf = async (page) => (await page.evaluate("document.querySelector('[data-topic-sum]')?.innerText.trim() ?? ''")) || '';
+    const topicState = (page) => page.evaluate("JSON.stringify([...document.querySelectorAll('[data-topic]')].filter((b) => b.checked).map((b) => b.dataset.topic))").then(JSON.parse);
+    const sumOf = async (page) => (await page.evaluate("document.querySelector('[data-sum=\"topics\"] [data-topic-sum]')?.innerText.trim() ?? ''")) || '';
     for (const [w, h, pc] of [[1280, 720, true], [390, 844, false], [360, 600, false]]) {
       const bad = [];
       await touchDevice(P, w, h, !pc);
       await touchDevice(G, w, h, !pc);
       await sleep(500);
       await openTopics(P);
-      // 전체 켬
-      await P.evaluate("[...document.querySelectorAll('[data-topic-all]')].find((b) => b.getAttribute('aria-pressed') !== 'true')?.click()");
-      await sleep(500);
       let on = await topicState(P);
-      if (on.length !== keys.length) bad.push(`전체 켬 → ${on.length}/${keys.length}`);
+      // 스위치를 끈 것만으로는 그대로 전체(목록은 모두 체크)
+      if (on.length !== keys.length) bad.push(`스위치 끔(펼침) → ${on.length}/${keys.length}(그대로 전체여야)`);
       // 셋 끄기(앞에서부터 0 · 2 · 4 번째)
       for (const k of [keys[0], keys[2], keys[4]]) {
         await P.evaluate(`document.querySelector('[data-topic=${JSON.stringify(k)}]')?.click()`);
@@ -365,24 +393,23 @@ export async function r133Flow(ctx, part = 'all') {
       const hint = await P.evaluate("document.querySelector('[data-notice-for=\"last-topic\"]') !== null");
       if (after.length !== 1) bad.push(`마지막 하나 끄기 → ${after.length}개`);
       if (!hint) bad.push('마지막 하나 안내 없음');
-      // 전체 끔 → 하나만 남음(첫 분야) · 안내
-      await P.evaluate("[...document.querySelectorAll('[data-topic-all]')].find((b) => b.getAttribute('aria-pressed') !== 'true')?.click()");
-      await sleep(400);
-      await P.evaluate("document.querySelector('[data-topic-all]')?.click()");
-      await sleep(400);
-      const offAll = await topicState(P);
-      if (offAll.length !== 1) bad.push(`전체 끔 → ${offAll.length}개(하나는 남아야)`);
-      // 되돌림(전체)
-      await P.evaluate("[...document.querySelectorAll('[data-topic-all]')].find((b) => b.getAttribute('aria-pressed') !== 'true')?.click()");
-      await sleep(400);
+      // "전체" 켬 → 모든 분야 · 목록 접힘
+      await P.evaluate("(() => { const s = document.querySelector('[data-topic-all]'); if (s && !s.checked) s.click(); })()");
+      await sleep(500);
+      const folded = await P.evaluate("document.querySelector('[data-topic]') === null");
+      const allBack = botSettings.every((st) => (st?.topics ?? []).length === keys.length);
+      if (!folded) bad.push('"전체" 켬 → 목록이 안 접힘');
+      if (!allBack) bad.push('"전체" 켬 → 봇이 받은 분야가 전체가 아님');
       await closeSheet(P);
       record(`★★ R133 B-6 ④⑦ 분야 요약 줄 · 분야 창 — ${w}×${h}`, bad.length === 0, bad.join(' | '));
     }
     // 손님: 창이 읽기 전용(누를 수 없다)
     await touchDevice(G, 390, 844, false);
     await sleep(400);
-    await openTopics(G);
-    const ro = await G.evaluate("[...document.querySelectorAll('[data-topic]')].every((b) => b.disabled)");
+    await G.evaluate("document.querySelector('[data-sum=\"topics\"]')?.click()");
+    await G.waitFor("document.querySelector('[data-topic-all]') !== null", 3000);
+    await sleep(300);
+    const ro = await G.evaluate("[...document.querySelectorAll('[data-topic-all], [data-topic], [data-team-solo], [data-mode]')].every((b) => b.disabled || b.tagName !== 'BUTTON' && b.tagName !== 'INPUT') && document.querySelector('[data-topic-all]').disabled");
     record('★★ R133 B-3 손님 — 분야 창은 읽기 전용', ro, ro ? '' : '손님이 누를 수 있다');
     await closeSheet(G);
   }
