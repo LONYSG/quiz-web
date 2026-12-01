@@ -27,14 +27,15 @@ export function exemptIp(c: ClientIp): boolean {
 /**
  * ★ CSP — 지금 화면이 쓰는 것만 연다:
  *   스크립트 = 자기 파일만(빌드에 인라인 스크립트 없음) · 스타일 = 인라인 style 속성이 많아 'unsafe-inline'
- *   그림 = 자기 · data:(소리 · 무음) · blob:(사진 올리기 미리보기) · 소리 = Apple 미리듣기(https) · data:(무음 한 토막)
+ *   그림 = 자기 · data:(소리 · 무음) · blob:(사진 올리기 미리보기) · 노래 표지(is1-ssl.mzstatic.com — R134) · 소리 = Apple 미리듣기(https) · data:(무음 한 토막)
  *   연결 = 자기(소켓 ws/wss 포함) · 끼워 넣기 금지(frame-ancestors 'none') · object 금지
  */
 export const CSP = [
   "default-src 'self'",
   "script-src 'self'",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  // ★★ R134 E — 노래 표지(iTunes 앨범 그림): 잰 값 = 곡 293 의 artworkUrl100 이 전부 is1-ssl.mzstatic.com(시험 · dev DB · data/minigame/song/items.json) → 그 출처 하나만(* 로 열지 않는다)
+  "img-src 'self' data: blob: https://is1-ssl.mzstatic.com",
   "media-src 'self' https: data: blob:",
   "connect-src 'self' ws: wss:",
   "font-src 'self' data:",

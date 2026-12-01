@@ -243,8 +243,20 @@ export const config = {
      */
     minigamePhaseScale: (() => {
       const v = Number(process.env.MINIGAME_PHASE_SCALE ?? 1);
-      return Number.isFinite(v) && v > 0 && v <= 5 ? v : 1;
+      // ★★ R134 — 검사가 단계를 붙잡아 둘 수 있게 상한 5 → 20(넘기기는 MINIGAME_TEST_STEP 의 minigame.testStep)
+      return Number.isFinite(v) && v > 0 && v <= 20 ? v : 1;
     })(),
+    /**
+     * ★★ R134 B-0 — 화면 검사가 단계(안내 · 진행 · 답 공개 · 순위)를 정해 놓고 재는 길. **검사용** — 실 서버에 두지 않는다(.env 에 넣지 말 것).
+     *   MINIGAME_PLAY_SCALE: 판 진행(play) 시간 배율(0 < x ≤ 20 · 기본 1) — 크기 13 을 다 잴 틈 · MINIGAME_MAX_ROUNDS: 판 수를 이만큼으로 자름(0 = 그대로)
+     */
+    minigamePlayScale: (() => {
+      const v = Number(process.env.MINIGAME_PLAY_SCALE ?? 1);
+      return Number.isFinite(v) && v > 0 && v <= 20 ? v : 1;
+    })(),
+    /** MINIGAME_TEST_STEP=1 — 방장이 minigame.testStep 으로 지금 단계를 바로 끝낸다(검사가 다 잰 뒤 넘긴다 · 검사용) */
+    minigameTestStep: process.env.MINIGAME_TEST_STEP === '1',
+    minigameMaxRounds: Math.max(0, Math.floor(Number(process.env.MINIGAME_MAX_ROUNDS ?? 0)) || 0),
     /**
      * ★ R058 (D-252) — 근접 오답을 남기지 않을 login_id 정규식(기본 봇 · 검사 계정 — shared NEAR_MISS_SKIP_LOGIN). **검사용** 덮어쓰기 — 봇 near 가 한 봇만 거르게 둔다
      */
@@ -259,7 +271,8 @@ export const config = {
   },
 } as const;
 
-export const CLIENT_DIST = path.join(ROOT, 'client', 'dist');
+/** ★★ R134 — 검사가 고치기 전 빌드를 따로 띄울 때만 CLIENT_DIST 로 다른 폴더(검사용 · 실 서버에 두지 않는다) */
+export const CLIENT_DIST = process.env.CLIENT_DIST ? path.resolve(process.env.CLIENT_DIST) : path.join(ROOT, 'client', 'dist');
 
 /**
  * ★ R039 — 표준 이모티콘 그림(Twemoji SVG). 서버 패키지 의존성(@twemoji/svg)에 들어 있다.

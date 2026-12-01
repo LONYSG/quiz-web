@@ -267,7 +267,7 @@ export function startMinigame(
     .sort((a, b) => a.joinOrder - b.joinOrder)
     .map((p) => ({ accountId: p.accountId, nickname: p.nickname, colorIndex: p.colorIndex, device: deviceOf(p.accountId) }));
   // ★ R052 — 퀴즈류는 문항 · 경험이 필요하다(게임 시작 때 올려 둔 것). 모자라면 null → 시작하지 않는다(부르는 쪽이 다른 것을 고른다)
-  const rounds = def.buildRounds(seed, {
+  const built = def.buildRounds(seed, {
     practice: opts.practice,
     participants: participants.map((p) => p.accountId),
     quiz: opts.practice ? null : (room.game?.minigameQuiz ?? null),
@@ -275,6 +275,9 @@ export function startMinigame(
     now,
     ignoreSeen: opts.ignoreSeen,
   });
+  // ★★ R134 B-0 — 검사용 판 수 자르기(MINIGAME_MAX_ROUNDS · 기본 0 = 그대로)
+  const maxR = config.tuning.minigameMaxRounds;
+  const rounds = built && maxR > 0 ? built.slice(0, maxR) : built;
   // ★ R074 (§A) — 그림 크기를 판 params 에 싣는다(화면이 받기 전에 칸을 잡는다 · 공개 때 칸이 바뀌지 않게)
   const dimsMap = room.game?.minigameQuiz?.data.imageDims;
   if (rounds && dimsMap && !opts.practice) for (const r of rounds) attachImageDims(r.params, dimsMap);
@@ -440,6 +443,16 @@ function maybeEndPlayEarly(room: Room, run: MinigameRun, now: number): void {
 // ─────────────────────────────────────────────────────────────────────────────
 // 진행 (tick)
 // ─────────────────────────────────────────────────────────────────────────────
+/** ★★ R134 B-0 — 검사용(MINIGAME_TEST_STEP=1 일 때만 소켓이 부른다): 지금 단계를 바로 끝낸다 — 화면 검사가 단계를 붙잡아 두고 다 잰 뒤 넘긴다 */
+export function testStepMinigame(room: Room): boolean {
+  const run = room.minigame;
+  if (!config.tuning.minigameTestStep || !run || room.state !== 'MINIGAME') return false;
+  const now = Date.now();
+  run.phaseEndsAt = now;
+  checkMinigame(room, now);
+  return true;
+}
+
 export function checkMinigame(room: Room, now: number): void {
   const run = room.minigame;
   if (!run || room.state !== 'MINIGAME') return;
@@ -477,7 +490,7 @@ export function checkMinigame(room: Room, now: number): void {
       break;
     case 'ready': {
       const spec = run.rounds[run.roundIndex]!;
-      setPhase(run, 'play', now, spec.playMs + MINIGAME_TIMING.LATENCY_GRACE_MS);
+      setPhase(run, 'play', now, Math.round(spec.playMs * config.tuning.minigamePlayScale) + MINIGAME_TIMING.LATENCY_GRACE_MS); // ★★ R134 — 배율은 검사용(기본 1)
       const idx = run.roundIndex;
       fire('라운드', run.dbId.then((id) => (id ? insertRound(id, idx, spec.itemKey, spec.params, spec.seed, spec.itemId ?? null) : undefined)));
       break;

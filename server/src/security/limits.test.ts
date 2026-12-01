@@ -121,4 +121,11 @@ describe('CSP', () => {
     expect(CSP).toContain("script-src 'self'");
     expect(CSP).not.toContain('unsafe-eval');
   });
+  // ★★ R134 E — 노래 표지 그림은 그 출처 하나만 연다(* · https: 로 열지 않는다)
+  it('그림은 자기 + 노래 표지 출처 하나', () => {
+    const img = CSP.split('; ').find((d) => d.startsWith('img-src')) ?? '';
+    expect(img).toContain('https://is1-ssl.mzstatic.com');
+    expect(img.split(' ')).not.toContain('*');
+    expect(img.split(' ')).not.toContain('https:');
+  });
 });

@@ -279,7 +279,19 @@ async function roomPart(ctx, site, rows) {
     return P.evaluate("[...document.querySelectorAll('[data-topic]')].map((b) => b.dataset.topic).pop()");
   };
   // 문제 모자람: 분야 하나 + 고급에서 "최대 (N)" 이 200 보다 작은 분야를 찾아 N+1 로(시험 DB 에서 고를 수 있는 수보다 많게)
+  // ★★ R134 D-3 — 시험 DB 는 분야마다 200 문제가 넘어 이 상태를 못 만들었다(R132 · R135) → 이 실행의 계정 전부가 "이미 본 문제"를
+  //   분류마다 둘만 남기고 넣는다(낼 수 있는 수 = 참가자 전원이 본 문제를 뺀 수 — countAvailableQuestions) · 다 재면 지운다(after) · 계정을 지우면 같이 지워진다(ON DELETE CASCADE)
+  const SEEN_SQL = `INSERT INTO question_experiences (account_id, question_id)
+    SELECT a.id, q.id FROM accounts a
+      JOIN (SELECT id FROM (SELECT q.id, row_number() OVER (PARTITION BY q.category_id ORDER BY q.id) AS rn
+                              FROM questions q WHERE q.status = 'approved' AND q.is_active AND q.question_type = 'short_answer') x WHERE rn > 2) q ON true
+     WHERE a.login_id LIKE $1
+    ON CONFLICT DO NOTHING`;
+  const seedSeen = async () => ctx.withPg(async (c) => (await c.query(SEEN_SQL, [`${String(ACCOUNT_PREFIX).toLowerCase()}%`])).rowCount);
+  const unseedSeen = async () => ctx.withPg(async (c) => (await c.query(`DELETE FROM question_experiences WHERE first_game_id IS NULL AND account_id IN (SELECT id FROM accounts WHERE login_id LIKE $1)`, [`${String(ACCOUNT_PREFIX).toLowerCase()}%`])).rowCount);
   const shortage = async () => {
+    const n0 = await seedSeen();
+    console.log(`  · R134 D-3 — 본 문제 씨앗 ${n0}줄(분류마다 둘만 남김)`);
     await toMode('quiz');
     await team(false);
     await mgCheck(false);
@@ -297,7 +309,14 @@ async function roomPart(ctx, site, rows) {
       }
     }
   };
-  H('퀴즈 · 분야 하나 + 고급 + 낼 수 있는 수보다 많이(문제 모자람 알림)', shortage, { ready: "document.querySelector('[data-notice=\"avail\"], .avail-line') !== null" });
+  H('퀴즈 · 분야 하나 + 고급 + 낼 수 있는 수보다 많이(문제 모자람 알림)', shortage, {
+    ready: "document.querySelector('[data-notice=\"avail\"], .avail-line') !== null",
+    after: async () => {
+      const n = await unseedSeen();
+      console.log(`  · R134 D-3 — 본 문제 씨앗 지움 ${n}줄`);
+      await allTopics();
+    },
+  });
   H('퀴즈 · 마지막 분야 끄기(알림)', async () => setCount(20), { open: reopenWith(lastTopicAct), ready: "document.querySelector('[data-notice-for=\"last-topic\"]') !== null" /* ★ R133 — 안내는 분야 창 안 */ });
   H('퀴즈 · 미니게임 포함 + 문제 수 3(미니게임 안 나옴 알림)', async () => { await allTopics(); await clickP('[data-level="intermediate"]'); await mgCheck(true); await setCount(3); }, { ready: "[...document.querySelectorAll('.settings .notice-line')].some((e) => e.innerText.includes('5개 이상'))" });
   H('퀴즈 · 문제 수 비움(잘못된 값 알림)', async () => mgCheck(false), { open: reopenWith(emptyCountAct), ready: "[...document.querySelectorAll('.settings .notice-line')].some((e) => e.innerText.trim().length > 0 && e.classList.contains('tone-bad'))" });

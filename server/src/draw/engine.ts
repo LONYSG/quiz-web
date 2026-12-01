@@ -130,6 +130,8 @@ export interface DrawRun {
 
 /** ★ 검사(봇 draw)는 짧게 — 값만 다르고 경로는 같다 */
 const ROUND_MS = Number(process.env.DRAW_ROUND_MS ?? DRAW.ROUND_MS);
+/** ★★ R134 — 화면 검사가 정답 공개를 크기 13 으로 잴 틈(검사용 · 실 서버에 두지 않는다) */
+const REVEAL_MS = Number(process.env.DRAW_REVEAL_MS ?? DRAW.REVEAL_MS);
 
 function shuffle<T>(arr: T[]): T[] {
   for (let i = arr.length - 1; i > 0; i -= 1) {
@@ -552,7 +554,7 @@ function endRound(room: Room, r: DrawRound, now: number): void {
   if (any) broadcastPlayers(room);
   r.phase = 'reveal';
   r.phaseStartedAt = now;
-  r.phaseEndsAt = now + DRAW.REVEAL_MS;
+  r.phaseEndsAt = now + REVEAL_MS;
   run.done += 1;
   for (const a of r.participants) {
     let s = run.experienced.get(a);

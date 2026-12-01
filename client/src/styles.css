@@ -12972,3 +12972,464 @@ button.pop-back {
   word-break: keep-all;
   text-wrap: balance;
 }
+
+/* =============================================================================
+   ★★ R134 A — 캐치마인드 휴대폰 틀(찬종 12-01 "음 그럼 대응 해야겠네" · 360×600 그리는 사람 −235px)
+   원인(잰 값 360×600 · R135 뒤): 머리 줄 125(배지 · 판 · 그리는 사람 · 주제 · 그릴 것 · 다른 제시어 · 남은 시간이 네 줄) + 정사각 캔버스 308(폭에 맞춘 aspect-ratio 1 ·
+   줄어들 수 없음) + 도구 칸 108(17개 · 세 줄 · 28~34px) + 채팅 142 + 위 막대 56 = 835.
+   고침: 방을 화면 높이에 묶고(휴대폰 DRAW) · 캔버스 칸은 폭의 정사각에서 시작해 모자란 만큼만 줄어든다(정사각 유지 — DrawStage 가 칸의 짧은 변) ·
+   채팅은 남는 자리를 받는다(입력 줄 + 두 줄 아래로는 안 줄어듦) · 도구 = 한 줄 6칸(DrawStage compact) · 낮은 휴대폰(높이 ≤ 760)은 머리 줄도 한 줄.
+   ============================================================================= */
+:where(.ui-mobile) .room[data-state='DRAW'] {
+  height: calc(100dvh - 18px);
+  min-height: 0;
+}
+:where(.ui-mobile) .room[data-state='DRAW'] .stage,
+:where(.ui-mobile) .room[data-state='DRAW'] .center {
+  flex: 1 1 0;
+  min-height: 0;
+}
+:where(.ui-mobile) .room[data-state='DRAW'] .center-main {
+  flex: 0 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+:where(.ui-mobile) .room[data-state='DRAW'] .center-main > .draw-card,
+:where(.ui-mobile) .room[data-state='DRAW'] .draw-body {
+  flex: 0 1 auto;
+  min-height: 0;
+}
+:where(.ui-mobile) .room[data-state='DRAW'] .draw-wrap {
+  flex: 0 1 auto;
+  width: 100%;
+  aspect-ratio: 1;
+  /* DrawStage 의 캔버스 바닥(160)과 같다 — 더 작게는 그림이 안 된다 */
+  min-height: 160px;
+}
+/* 채팅: 남는 자리를 받는다 · 바닥 = 입력 줄 + 두 줄 */
+:where(.ui-mobile) .room[data-state='DRAW'] .chat-card {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+:where(.ui-mobile) .room[data-state='DRAW'] .chat-wrap,
+:where(.ui-mobile) .room[data-state='DRAW'] .chat-log {
+  flex: 1 1 0;
+  height: auto;
+  min-height: 0;
+}
+:where(.ui-mobile) .room[data-state='DRAW'] .chat-wrap {
+  min-height: calc(2 * var(--draw-chat-line, 29px) + 16px);
+}
+/* 도구 한 줄(휴대폰 · compact): 펜 · 지우개 · 색 · 굵기 · 되돌리기 · [⋯] — 누르는 것 40 · 사이 8(docs/26 5절) · 옛 "좁은 폭 도구 띠 옆으로 밀기"(max-width 520 · overflow-x auto)는 작은 칸을 잘라 낸다 → 보임 */
+:where(.ui-mobile) .room[data-state='DRAW'] .draw-tools.draw-tools-compact {
+  display: block;
+  overflow: visible;
+}
+:where(.ui-mobile) .room[data-state='DRAW'] .draw-tools-compact .draw-toolrow {
+  display: grid;
+  grid-template-columns: repeat(6, 40px);
+  justify-content: center;
+  gap: 8px;
+}
+:where(.ui-mobile) .room[data-state='DRAW'] .draw-tools-compact .draw-tool.draw-ico,
+:where(.ui-mobile) .room[data-state='DRAW'] .draw-tools-compact .draw-color-dot {
+  width: 40px;
+  min-height: 40px;
+  height: 40px;
+}
+:where(.ui-mobile) .room[data-state='DRAW'] .draw-tools-compact .draw-width-btn.open,
+:where(.ui-mobile) .room[data-state='DRAW'] .draw-tools-compact .draw-more-btn.open {
+  border-color: var(--accent);
+}
+/* 작은 칸(색 · 굵기 · ⋯)은 도구 줄 위로 열린다(채팅을 덮지 않고 잠깐 그림 위에) */
+:where(.ui-mobile) .room[data-state='DRAW'] .draw-tools-compact .draw-color-pop {
+  top: auto;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  right: auto;
+  width: min(296px, calc(100vw - 32px));
+  margin-left: calc(min(296px, calc(100vw - 32px)) / -2);
+  gap: 8px;
+}
+:where(.ui-mobile) .room[data-state='DRAW'] .draw-tools-compact .draw-color-pop .draw-palette {
+  grid-template-columns: repeat(6, 40px);
+  justify-content: space-between;
+  gap: 8px;
+}
+:where(.ui-mobile) .room[data-state='DRAW'] .draw-tools-compact .draw-color-pop .draw-color {
+  width: 40px;
+  height: 40px;
+}
+:where(.ui-mobile) .room[data-state='DRAW'] .draw-tools-compact .draw-color-pop .draw-custom {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+:where(.ui-mobile) .room[data-state='DRAW'] .draw-tools-compact .draw-color-pop .draw-color-custom {
+  width: auto;
+  min-height: 40px;
+}
+:where(.ui-mobile) .room[data-state='DRAW'] .draw-tools-compact .draw-width-pop .draw-widths {
+  display: grid;
+  grid-template-columns: repeat(5, 40px);
+  justify-content: space-between;
+  gap: 8px;
+}
+:where(.ui-mobile) .room[data-state='DRAW'] .draw-tools-compact .draw-width-pop .draw-width {
+  width: 40px;
+  height: 40px;
+}
+:where(.ui-mobile) .room[data-state='DRAW'] .draw-more-row {
+  display: grid;
+  grid-template-columns: repeat(4, 40px);
+  justify-content: space-between;
+  gap: 8px;
+}
+:where(.ui-mobile) .room[data-state='DRAW'] .draw-more-row.draw-more-hints {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+:where(.ui-mobile) .room[data-state='DRAW'] .draw-tools-compact .draw-more-pop .draw-tool {
+  min-height: 40px;
+  height: 40px;
+  margin: 0;
+}
+:where(.ui-mobile) .room[data-state='DRAW'] .draw-more-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+:where(.ui-mobile) .room[data-state='DRAW'] .draw-tools-compact .draw-more-pop .draw-giveup {
+  width: 100%;
+}
+/* 다른 제시어(휴대폰): 아이콘 + 값 — 머리 줄 안 · 40 */
+.draw-head .draw-reroll {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 40px;
+  height: 40px;
+  min-height: 40px;
+  margin: 0;
+  padding: 0 6px;
+  font-size: 1.05rem;
+}
+.draw-head .draw-reroll-cost {
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+/* 낮은 휴대폰: 머리 줄 한 줄 — 판 · 그리는 사람 · 그릴 것(제시어) · 남은 시간(늘 보임) · 배지와 주제는 숨김(주제는 공개되면 힌트 칸 · 제시어 title) */
+@media (max-height: 760px) {
+  :where(.ui-mobile) .room[data-state='DRAW'] .draw-head {
+    flex-wrap: nowrap;
+    min-width: 0;
+    white-space: nowrap;
+  }
+  :where(.ui-mobile) .room[data-state='DRAW'] .draw-head .draw-badge,
+  :where(.ui-mobile) .room[data-state='DRAW'] .draw-head .draw-topic-part {
+    display: none;
+  }
+  :where(.ui-mobile) .room[data-state='DRAW'] .draw-head .draw-word {
+    flex: 0 1 auto;
+    min-width: 0;
+    flex-wrap: nowrap;
+  }
+  :where(.ui-mobile) .room[data-state='DRAW'] .draw-head .draw-who {
+    flex: 0 1 auto;
+    min-width: 2.5em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  /* 그리는 사람 자신에게는 "✎ 내 이름" 대신 제시어가 주인공(이름은 title) */
+  :where(.ui-mobile) .room[data-state='DRAW'] .draw-card:has([data-draw-tools]) .draw-head .draw-who,
+  :where(.ui-mobile) .room[data-state='DRAW'] .draw-card.draw-reveal .draw-head .draw-who {
+    display: none;
+  }
+  :where(.ui-mobile) .room[data-state='DRAW'] .draw-head .liar-left,
+  :where(.ui-mobile) .room[data-state='DRAW'] .draw-head .draw-keyword,
+  :where(.ui-mobile) .room[data-state='DRAW'] .draw-head .liar-round {
+    flex: none;
+  }
+}
+
+/* =============================================================================
+   ★★ R134 B · C — 미니게임 판 휴대폰 틀 하나(브리프 B-2 "판 25가지에 같은 틀이 있으면 틀에서 한 번에" · 찬종 11-25 "뒤에서 덧대지 말고 원천에서")
+   원인(잰 값 · R135 뒤 · tmp/r134/before-mg*.md): 휴대폰 방은 "판 = 제 높이 · 채팅 = 남는 높이(최소 240)"였다 —
+   ① 낮은 휴대폰: 판이 제 높이로 자라면(빙고 칸 · 풍선 · 사진) 채팅 240 을 더해 페이지가 넘쳤다(빙고 −297 · …)
+   ② 보통 휴대폰(390×844): 판이 작은 판(OX · 객관식 · 게이지 …)은 남는 높이가 전부 채팅으로 가 채팅이 화면의 절반을 넘었다(docs/26 1절 "주인공이 가장 크다")
+   고침(틀 하나): 휴대폰 MINIGAME 방 = 화면 높이에 묶음 · 채팅 = 입력 줄 + 세 줄(높이 ≤ 620 은 두 줄) 고정 · 판 = 나머지 전부(내용은 가운데) ·
+   판 안 그림 · 칸은 남는 높이에 맞춰 줄고(비율 유지 · 아래 판마다) · 높은 휴대폰에서는 단추 · 글자 · 그림이 남는 높이만큼 커진다(아래 판마다 — 빈 칸만 늘리지 않는다).
+   ============================================================================= */
+:where(.ui-mobile) .room[data-state='MINIGAME'] {
+  height: calc(100dvh - 18px);
+  min-height: 0;
+  --mg-chat-lines: 3;
+}
+@media (max-height: 620px) {
+  :where(.ui-mobile) .room[data-state='MINIGAME'] {
+    --mg-chat-lines: 2;
+  }
+}
+:where(.ui-mobile) .room[data-state='MINIGAME'] .stage,
+:where(.ui-mobile) .room[data-state='MINIGAME'] .center {
+  flex: 1 1 0;
+  min-height: 0;
+}
+:where(.ui-mobile) .room[data-state='MINIGAME'] .center-main {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+:where(.ui-mobile) .room[data-state='MINIGAME'] .center-main > .mg-card {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  /* 판 안 그림 · 칸이 남는 높이(cqh)를 안다 */
+  container-type: size;
+  container-name: mg;
+}
+/* 머리 줄은 위 · 나머지 덩어리는 판 한가운데(PC R095 와 같은 꼴) */
+:where(.ui-mobile) .room[data-state='MINIGAME'] .center-main > .mg-card > .mg-head + * {
+  margin-top: auto;
+}
+:where(.ui-mobile) .room[data-state='MINIGAME'] .center-main > .mg-card > :last-child:not(.mg-head) {
+  margin-bottom: auto;
+}
+:where(.ui-mobile) .room[data-state='MINIGAME'] .chat-card {
+  flex: 0 0 auto;
+  min-height: 0;
+}
+:where(.ui-mobile) .room[data-state='MINIGAME'] .chat-wrap,
+:where(.ui-mobile) .room[data-state='MINIGAME'] .chat-log {
+  flex: none;
+  height: calc(var(--mg-chat-lines) * var(--mg-chat-line, 30px) + 16px);
+  min-height: 0;
+}
+/* ── R134 B · C — 판 안: 단계 덩어리는 세로로 쌓이고 줄어들 수 있다 · 판마다 "그림 칸" 하나가 남는 높이를 받는다(낮으면 줄고 · 높으면 커짐) */
+:where(.ui-mobile) .room[data-state='MINIGAME'] .mg-card > :not(.mg-head) {
+  min-height: 0;
+  flex-shrink: 1;
+}
+:where(.ui-mobile) .room[data-state='MINIGAME'] .mg-card > .quiz-stage {
+  display: flex;
+  flex-direction: column;
+}
+/* 안내(규칙) — 그림이 남는 높이에 맞춰 준다(폭 150 까지) */
+:where(.ui-mobile) .room[data-state='MINIGAME'] .mg-rules {
+  flex: 0 1 auto;
+  display: flex;
+  flex-direction: column;
+}
+:where(.ui-mobile) .room[data-state='MINIGAME'] .mg-rules-art {
+  flex: 0 1 auto;
+  width: min(150px, max(64px, 100cqh - 250px));
+}
+/* 노래 소리 크기 — 휴대폰은 누르는 높이 40(docs/26 5절 · 막대 모양은 그대로) */
+:where(.ui-mobile) .song-vol input[type='range'] {
+  height: 40px;
+  margin: 0;
+}
+/* 순위 · 판 결과의 긴 목록(문항별 정리 · 내 답)은 그 칸 안에서 스크롤(원래 스크롤 칸 — 순위표는 늘 보인다) */
+:where(.ui-mobile) .room[data-state='MINIGAME'] .mg-final {
+  flex: 0 1 auto;
+  display: flex;
+  flex-direction: column;
+}
+:where(.ui-mobile) .room[data-state='MINIGAME'] .mg-final > :is(.ox-answers, .choice-answers, .which-summary) {
+  flex: 0 1 auto;
+  min-height: 48px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+/* 빙고 — 판(칸 격자)이 남는 높이를 받는다: 낮으면 칸이 낮아지고(40 까지) · 높으면 정사각까지 */
+:where(.ui-mobile) .room[data-state='MINIGAME'] .bingo-stage .bingo-board,
+:where(.ui-mobile) .room[data-state='MINIGAME'] .bingo-reveal .bingo-board {
+  flex: 1 1 0;
+  min-height: calc(var(--n, 4) * 40px + (var(--n, 4) - 1) * 5px);
+  max-height: min(420px, 100cqw - 2 * var(--pad-card));
+  grid-template-rows: repeat(var(--n, 4), minmax(0, 1fr));
+  margin-block: 0;
+}
+:where(.ui-mobile) .room[data-state='MINIGAME'] .bingo-reveal {
+  display: flex;
+  flex-direction: column;
+}
+:where(.ui-mobile) .room[data-state='MINIGAME'] .bingo-board .bingo-cell {
+  aspect-ratio: auto;
+  min-height: 0;
+}
+/* 풍선 — 그림 칸이 남는 높이(120 ~ 300) */
+:where(.ui-mobile) .room[data-state='MINIGAME'] .balloon-stage .balloon-box {
+  flex: none;
+  height: auto;
+}
+:where(.ui-mobile) .room[data-state='MINIGAME'] .balloon-stage .balloon-art {
+  height: clamp(96px, calc(100cqh - 275px), 300px);
+  width: clamp(96px, calc(100cqh - 275px), 300px);
+}
+/* 많이 말하기 · 겹치면 무효 — 판 중에 내 답 목록이 아래로 자라므로 위에 붙인다(가운데로 두면 목록이 위아래로 흔들린다) */
+:where(.ui-mobile) .room[data-state='MINIGAME'] .center-main > .mg-card > .mg-head + .topic-stage {
+  margin-top: 0;
+}
+/* ── R134 B — 판 결과(roundResult): 순위표는 늘 보이고(칸이 모자라면 순위표 안에서 스크롤 — PC 결과 순위 R066 · R102 와 같은 뜻) ·
+   위 공개 그림은 판 칸 높이(cqh)에 맞춰 준다 · 다른 사람 결과 그림(mg-thumbs)은 한 줄 · 긴 답 목록은 그 칸 안에서 */
+:where(.ui-mobile) .room[data-state='MINIGAME'] .mg-card > .mg-result {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  --mg-pic-h: clamp(56px, calc(100cqh - 305px), 180px);
+}
+:where(.ui-mobile) .room[data-state='MINIGAME'] .mg-result > :not(.mg-table, .mg-thumbs) {
+  flex: 0 1 auto;
+  min-height: 0;
+}
+:where(.ui-mobile) .room[data-state='MINIGAME'] .mg-result > .mg-table {
+  flex: 0 1 auto;
+  min-height: 62px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+:where(.ui-mobile) .room[data-state='MINIGAME'] .mg-result > .mg-thumbs {
+  flex: none;
+  flex-wrap: nowrap;
+  justify-content: center;
+}
+:where(.ui-mobile) .room[data-state='MINIGAME'] .mg-result .mg-thumb {
+  flex: 0 1 92px;
+  min-width: 0;
+  width: auto;
+}
+:where(.ui-mobile) .room[data-state='MINIGAME'] .mg-result .mg-thumb svg {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+/* 공개 그림(사진 · 원 · 각도 · 균형 · 풍선) */
+:where(.ui-mobile) .room[data-state='MINIGAME'] .mg-result .img-wrap.w-quiz-pic {
+  --img-maxh: var(--mg-pic-h);
+}
+:where(.ui-mobile) .room[data-state='MINIGAME'] .mg-result .quiz-img.dummy.quiz-pic {
+  width: auto;
+  height: var(--mg-pic-h);
+  max-width: 100%;
+  margin-inline: auto;
+}
+:where(.ui-mobile) .room[data-state='MINIGAME'] .mg-result :is(.mg-r051-result > svg, .balance-cutshow > svg) {
+  width: clamp(64px, calc(100cqh - 300px), 220px);
+  height: clamp(64px, calc(100cqh - 300px), 220px);
+}
+:where(.ui-mobile) .room[data-state='MINIGAME'] .mg-result .balloon-result .balloon-box.small,
+:where(.ui-mobile) .room[data-state='MINIGAME'] .mg-result .balloon-result .balloon-box.small .balloon-art {
+  width: clamp(64px, calc(100cqh - 280px), 150px);
+  height: clamp(64px, calc(100cqh - 280px), 150px);
+}
+/* 긴 답 목록(많이 말하기 · 겹치면 무효 · 순서 정답 · 빅맥 나라 표 · 놓친 답)은 그 칸 안에서 */
+:where(.ui-mobile) .room[data-state='MINIGAME'] .mg-result > :is(.topic-reveal, .quiz-reveal) {
+  display: flex;
+  flex-direction: column;
+}
+:where(.ui-mobile) .room[data-state='MINIGAME'] .mg-result :is(.many-people, .order-answer, .wp-table, .topic-missed) {
+  flex: 0 1 auto;
+  min-height: 48px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+/* ── R134 B — 판 진행: 낮은 판 칸(높이 560 아래)에서만 */
+@container mg (max-height: 560px) {
+  .quiz-stage {
+    gap: 6px;
+  }
+  .order-card {
+    min-height: 0;
+    padding: 6px 4px;
+    gap: 2px;
+  }
+}
+/* 순서대로 — 카드가 남는 높이를 나눠 받는다(44 ~ 88) */
+:where(.ui-mobile) .room[data-state='MINIGAME'] .order-stage .order-card {
+  min-height: clamp(44px, calc((100cqh - 285px) / 2), 120px);
+}
+/* 다른 하나 — 정사각 격자를 판 칸 높이에 맞춤 · 칸 사이 8(docs/26 5절) */
+:where(.ui-mobile) .room[data-state='MINIGAME'] .oddone-stage .oddone-grid {
+  width: min(calc(100% + 24px), calc(100cqh - 90px));
+  margin-inline: auto;
+  gap: 8px;
+}
+/* 균형 — 그림을 판 칸 높이에 맞춤 */
+:where(.ui-mobile) .room[data-state='MINIGAME'] .balance-stage .balance-svg {
+  width: min(100%, 420px, calc(100cqh - 90px));
+  margin-inline: auto;
+}
+/* 객관식 — 보기 사이 8(docs/26 5절) */
+:where(.ui-mobile) .room[data-state='MINIGAME'] .choice-grid {
+  gap: 8px;
+}
+/* 순서대로 카드 — 앱 기본 button 의 margin-top 14 가 카드마다 붙어 있었다(R118 ⓪ 과 같은 원인) */
+:where(.ui-mobile) .room[data-state='MINIGAME'] .order-stage .order-card {
+  margin: 0;
+}
+/* 객관식 순위 — 문항별 내 답의 질문 글은 휴대폰에서 줄을 바꿔 다 보인다(… 로 자르지 않음 · 목록은 그 칸 안에서) */
+:where(.ui-mobile) .room[data-state='MINIGAME'] .choice-answers .choice-a-q {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
+/* ── ★★ R134 C — 보통 휴대폰(390×844 등)에서 판이 채팅보다 작던 판: 판 칸이 커진 만큼 **내용**이 커진다(글자 · 단추 · 그림 — 빈 칸만 늘리지 않는다)
+   식 = 판 칸 높이(cqh)에서 다른 줄 몫을 뺀 값 · 아래 끝 = 지금 크기(낮은 휴대폰은 그대로) · 위 끝 = 정해 둔 최대 */
+:where(.ui-mobile) .room[data-state='MINIGAME'] .ox-btn {
+  min-height: clamp(96px, calc(100cqh - 280px), 240px);
+}
+:where(.ui-mobile) .room[data-state='MINIGAME'] .ox-btn .ox-mark {
+  font-size: clamp(3rem, calc((100cqh - 280px) / 3), 6rem);
+}
+:where(.ui-mobile) .room[data-state='MINIGAME'] .ox-statement:not(.small) {
+  font-size: clamp(1.2rem, 3.4cqh, 1.6rem);
+}
+:where(.ui-mobile) .room[data-state='MINIGAME'] .choice-opt {
+  min-height: clamp(52px, calc((100cqh - 220px) / 2.6), 130px);
+  font-size: clamp(1rem, 2.8cqh, 1.35rem);
+}
+:where(.ui-mobile) .room[data-state='MINIGAME'] .quiz-stage .quiz-num-input {
+  min-height: clamp(44px, 8cqh, 64px);
+}
+:where(.ui-mobile) .room[data-state='MINIGAME'] .quiz-stage .topic-title,
+:where(.ui-mobile) .room[data-state='MINIGAME'] .quiz-stage .which-stem {
+  font-size: clamp(1.05rem, 3.2cqh, 1.45rem);
+}
+:where(.ui-mobile) .room[data-state='MINIGAME'] .cake-art {
+  width: clamp(130px, calc(100cqh - 330px), 260px);
+}
+:where(.ui-mobile) .room[data-state='MINIGAME'] .typing-target {
+  font-size: clamp(1.15rem, 3.4cqh, 1.7rem);
+}
+/* 완벽한 원 — 판 칸이 낮으면 줄고(판 진행 잘림 75px) 높으면 폭까지 */
+:where(.ui-mobile) .room[data-state='MINIGAME'] .circle-stage .circle-pad {
+  width: min(100%, 92vw, 420px, calc(100cqh - 130px));
+  margin-inline: auto;
+}
+:where(.ui-mobile) .room[data-state='MINIGAME'] .minority-card {
+  aspect-ratio: auto;
+  max-height: none;
+  min-height: clamp(110px, calc(100cqh - 330px), 260px);
+}
+:where(.ui-mobile) .room[data-state='MINIGAME'] .gauge-track {
+  height: clamp(64px, calc(100cqh - 450px), 140px);
+}
+:where(.ui-mobile) .room[data-state='MINIGAME'] .tap-btn {
+  height: clamp(120px, calc(100cqh - 260px), 300px);
+}
+/* ★★ R134 D-1 — 휴대폰에서 40px 아래로 남은 누르는 것(R133 ⑥ 목록 · docs/26 5절): 위 막대 단추 35 → 40 · 결과 "이번 판 문제" · 로그인 · 가입 아래 줄 */
+:where(.ui-mobile) :is(.room-tools > button, .room-tools > .gb-menu, .room-tools > .invite > button, .room-tools > .rename > button, .room-tools > .prefs > .prefs-toggle, .gb-head .room-title > .gb-back) {
+  height: 40px;
+  min-width: 40px;
+}
+:where(.ui-mobile) button.fb-result-head {
+  min-height: 40px;
+}
+:where(.ui-mobile) :is(.report-link .link-btn, .yt-row .yt-link, .prefs > .prefs-toggle) {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+}

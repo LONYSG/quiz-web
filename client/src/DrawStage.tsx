@@ -13,17 +13,22 @@
 //   · 단축키(채팅 입력 중이 아닐 때 · 출제자만): P 펜 · E 지우개 · B 페인트통 · I 스포이드 · [ ] 굵기 · Ctrl+Z 되돌리기 · Ctrl+Y · Ctrl+Shift+Z 다시 실행(R090)
 // ★ 상태는 글자 + 기호(사무실 흑백 — D-324): 맞힌 사람 ✓ · 출제자 ✎.
 // ★★ R095 (D-352 · #116): 도구 · 되돌리기 줄 = 앱 아이콘(Lucide) · 이름은 aria-label/title · 팔레트 = 도구 줄 끝 "지금 색" 점 → 그 밑 팝업(12색 · 세부 색 · 최근 4)
+// ★★ R134 A (찬종 "작은 휴대폰 … 대응 해야겠네" · 360×600 그리는 사람 −235px): 휴대폰은
+//   ① (낮은 휴대폰 · 높이 ≤ 760 · styles) 머리 줄 한 줄(제시어 · 남은 시간은 늘 보임 · 배지 · 주제는 숨김 — 공개된 주제는 힌트 칸) ② 도구 한 줄 = 자주 쓰는 다섯(펜 · 지우개 · 색 · 굵기 · 되돌리기) + [⋯]
+//   (페인트통 · 스포이드 · 다시 실행 · 전체 지우기 · 힌트 셋 · 포기 — docs/26 1 · 2절 "자주 바꾸는 것만 펼치고 나머지는 한 단추") ③ 캔버스 = 남는 높이의 정사각(styles R134 A)
+//   좌표 · 굵기는 논리 1000 격자라 캔버스 크기가 서로 달라도 같은 자리 · 같은 비율(ui-check --r134 A-2)
 // =============================================================================
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Socket } from 'socket.io-client';
-import { Eraser, PaintBucket, Pencil, Pipette, Redo2, Trash2, Undo2, type LucideIcon } from 'lucide-react';
+import { Ellipsis, Eraser, PaintBucket, Pencil, Pipette, Redo2, RefreshCw, Trash2, Undo2, type LucideIcon } from 'lucide-react';
 import { DRAW, DRAW_ERASE_HEX, DRAW_HINT_KINDS, DRAW_HINT_LABEL, DRAW_PALETTE, DRAW_WIDTH_STEPS, floodFill, gridHash, hexToRgb, hintKind } from '@quiz/shared';
 import type { DrawStrokeView, DrawView, PlayerView } from './useRoom.js';
 import Icon from './Icon.js';
 import ConfirmModal from './ConfirmModal.js';
 import { fetchPoints } from './api.js';
 import { useDismiss } from './useDismiss.js';
+import { useUiMode } from './uiMode.js';
 
 interface Props {
   socket: Socket;
@@ -257,9 +262,23 @@ export default function DrawStage({ socket, view, players, serverNow }: Props) {
   const [color, setColorRaw] = useState<string>(DRAW_PALETTE[0]);
   const [recent, setRecent] = useState<string[]>([]);
   // ★ R095 — 팔레트 = 지금 색 점 하나 → 누르면 그 밑 팝업(12색 · 세부 색 · 최근 4) · 바깥 · Esc 로 닫힘
-  const [palOpen, setPalOpen] = useState(false);
-  const closePal = useCallback(() => setPalOpen(false), []);
-  useDismiss(palOpen, closePal, '.draw-toolrow');
+  const [palOpen, setPalOpenRaw] = useState(false);
+  // ★★ R134 A — 낮은 휴대폰의 굵기 칸 · [⋯] 칸(한 번에 하나만 열린다)
+  const [widthOpen, setWidthOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const setPalOpen = (f: boolean | ((o: boolean) => boolean)) => {
+    setWidthOpen(false);
+    setMoreOpen(false);
+    setPalOpenRaw(f);
+  };
+  const closePal = useCallback(() => {
+    setPalOpenRaw(false);
+    setWidthOpen(false);
+    setMoreOpen(false);
+  }, []);
+  useDismiss(palOpen || widthOpen || moreOpen, closePal, '.draw-toolrow');
+  // ★★ R134 A — 휴대폰은 늘 도구 한 줄 + [⋯](잰 값: 40px · 사이 8 로 도구 17개를 펼치면 390×844 에서도 4줄 184px — 캔버스가 338 → 약 240 으로 준다)
+  const compact = useUiMode() === 'mobile';
   const [penW, setPenW] = useState(1);
   const [eraseW, setEraseW] = useState(3);
   const setColor = (c: string) => {
@@ -420,30 +439,205 @@ export default function DrawStage({ socket, view, players, serverNow }: Props) {
   const hintChips = DRAW_HINT_KINDS.filter((k) => view.hints[k]);
   const TOOL_LABEL: Record<Tool, string> = { pen: '펜', eraser: '지우개', fill: '페인트통', pick: '스포이드' };
   const KEY: Record<Tool, string> = { pen: 'P', eraser: 'E', fill: 'B', pick: 'I' };
+  // ── 도구 단추(펼친 꼴 · 낮은 휴대폰 꼴이 같은 부품을 쓴다)
+  const toolBtn = (t: Tool) => (
+    <button
+      key={t}
+      type="button"
+      className={tool === t ? 'draw-tool draw-ico on' : 'draw-tool draw-ico'}
+      data-draw-tool={t}
+      aria-pressed={tool === t}
+      aria-label={TOOL_LABEL[t]}
+      title={`${TOOL_LABEL[t]} (${KEY[t]})`}
+      onClick={() => {
+        setTool(t);
+        if (compact) closePal();
+      }}
+    >
+      <Icon icon={TOOL_ICON[t]} />
+    </button>
+  );
+  const pickBtn = (
+    <button
+      key="pick"
+      type="button"
+      className={tool === 'pick' ? 'draw-tool draw-ico on' : 'draw-tool draw-ico'}
+      data-draw-tool="pick"
+      data-eyedropper={ED ? 'system' : 'canvas'}
+      aria-label="스포이드"
+      title={ED ? '스포이드 — 화면 어디든(다른 창, 모니터도) (I)' : '스포이드 — 그림 안에서 색 집기 (I)'}
+      onClick={() => {
+        if (compact) closePal();
+        void pick();
+      }}
+    >
+      <Icon icon={TOOL_ICON.pick} />
+    </button>
+  );
+  const colorDot = (
+    <button
+      key="dot"
+      type="button"
+      className={palOpen ? 'draw-color-dot open' : 'draw-color-dot'}
+      data-draw-color-dot={color}
+      aria-label={`색 고르기 — 지금 ${color}`}
+      aria-expanded={palOpen}
+      title="색 고르기"
+      onClick={() => setPalOpen((o) => !o)}
+    >
+      <span className="draw-swatch" style={{ background: color }} />
+    </button>
+  );
+  const colorPop = palOpen && (
+    <div className="draw-color-pop" data-draw-color-pop role="dialog" aria-label="색">
+      <div className="draw-palette" role="group" aria-label="색">
+        {DRAW_PALETTE.map((c) => (
+          <button
+            key={c}
+            type="button"
+            className={color === c && tool !== 'eraser' ? 'draw-color on' : 'draw-color'}
+            aria-label={c}
+            title={c}
+            data-draw-color={c}
+            onClick={() => {
+              setColor(c);
+              setPalOpen(false);
+            }}
+          >
+            <span className="draw-swatch" style={{ background: c }} />
+          </button>
+        ))}
+      </div>
+      <div className="draw-custom">
+        <label className="draw-color draw-color-custom" title="세부 색">
+          <input type="color" data-draw-custom value={color} onChange={(e) => setColor(e.target.value)} aria-label="세부 색" />
+          <span>세부 색</span>
+        </label>
+        {recent.map((c) => (
+          <button
+            key={c}
+            type="button"
+            className={color === c && tool !== 'eraser' ? 'draw-color on' : 'draw-color'}
+            data-draw-recent={c}
+            aria-label={`최근 ${c}`}
+            title={`최근 ${c}`}
+            onClick={() => {
+              setColor(c);
+              setPalOpen(false);
+            }}
+          >
+            <span className="draw-swatch" style={{ background: c }} />
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+  const widthDot = (w: number) => <span className="draw-width-dot" style={{ width: Math.max(3, Math.round(w * 0.7)), height: Math.max(3, Math.round(w * 0.7)) }} />;
+  const widths = (
+    <div className="draw-widths" role="group" aria-label={tool === 'eraser' ? '지우개 굵기' : '펜 굵기'}>
+      {DRAW_WIDTH_STEPS.map((w, i) => (
+        <button
+          key={w}
+          type="button"
+          className={widthIdx === i ? 'draw-width on' : 'draw-width'}
+          data-draw-width={w}
+          aria-pressed={widthIdx === i}
+          title={`굵기 ${w} ([ ])`}
+          onClick={() => {
+            setWidthIdx(i);
+            if (compact) closePal();
+          }}
+        >
+          {widthDot(w)}
+        </button>
+      ))}
+    </div>
+  );
+  const undoBtn = (
+    <button key="undo" type="button" className="draw-tool draw-ico" data-draw-undo aria-label="되돌리기" title="되돌리기 (Ctrl+Z)" disabled={hist.undo === 0 && !cur.current} onClick={undo}>
+      <Icon icon={Undo2} />
+    </button>
+  );
+  const redoBtn = (
+    <button key="redo" type="button" className="draw-tool draw-ico" data-draw-redo aria-label="다시 실행" title="다시 실행 (Ctrl+Y)" disabled={hist.redo === 0} onClick={redo}>
+      <Icon icon={Redo2} />
+    </button>
+  );
+  const clearBtn = (
+    <button
+      key="clear"
+      type="button"
+      className="draw-tool draw-ico"
+      data-draw-clear
+      aria-label="전체 지우기"
+      title="전체 지우기"
+      onClick={() => {
+        if (compact) closePal();
+        socket.emit('draw.clear', {});
+      }}
+    >
+      <Icon icon={Trash2} />
+    </button>
+  );
+  const hintBtns = DRAW_HINT_KINDS.map((k) => (
+    <button
+      key={k}
+      type="button"
+      className="draw-tool draw-hint-btn"
+      data-draw-hint-btn={k}
+      disabled={!view.hintsLeft.includes(k)}
+      title={view.hintsLeft.includes(k) ? `${DRAW_HINT_LABEL[k]} 공개(1회)` : '이미 공개했어요'}
+      onClick={() => socket.emit('draw.hint', { kind: k })}
+    >
+      {view.hintsLeft.includes(k) ? '' : '✓ '}
+      {DRAW_HINT_LABEL[k]}
+    </button>
+  ));
+  const giveUpBtn = (
+    <button
+      key="giveup"
+      type="button"
+      className="draw-tool draw-giveup"
+      data-draw-giveup-btn
+      title="이 그림을 포기하고 다음 사람에게(점수 없음)"
+      onClick={() => {
+        if (compact) closePal();
+        setGiveUpOpen(true);
+      }}
+    >
+      포기
+    </button>
+  );
+  const rerollTitle = rerollShort ? `포인트가 모자라요 (지금 ${myPoints}P)` : rerollCost > 0 ? `다른 제시어 (${rerollCost}P)` : '다른 제시어';
   return (
-    <section className={`card draw-card draw-${view.phase}`} data-draw-phase={view.phase} aria-live="polite">
+    <section
+      className={`card draw-card draw-${view.phase}${compact ? ' draw-compact' : ''}`}
+      data-draw-phase={view.phase}
+      data-draw-compact={compact ? '1' : undefined}
+      aria-live="polite"
+    >
       <header className="liar-head draw-head">
-        <span className="mg-badge">캐치마인드</span>
+        <span className="mg-badge draw-badge">캐치마인드</span>
         <span className="mono liar-round">
           {view.round} / {view.rounds}
         </span>
-        <span className="draw-who">
+        <span className="draw-who" title={compact ? `그리는 사람 ${nameOf(view.drawer)}` : undefined}>
           ✎ <strong style={{ color: colorOf(view.drawer) }}>{nameOf(view.drawer)}</strong>
         </span>
         <span className="draw-word">
           {view.nameKo ? (
-            <span>
+            <span className="draw-topic-part">
               주제 <strong data-draw-topic>{view.nameKo}</strong>
               {view.amDrawer && view.phase === 'draw' && !view.hints.topic && <span className="dim draw-secret"> (비공개)</span>}
             </span>
           ) : (
-            <span className="dim" data-draw-topic-hidden>
+            <span className="dim draw-topic-part" data-draw-topic-hidden>
               주제 ?
             </span>
           )}
           {view.keyword ? (
-            <span>
-              {view.phase === 'reveal' ? '정답' : '그릴 것'}{' '}
+            <span className="draw-kw-part" title={compact && view.nameKo ? `주제 ${view.nameKo}` : undefined}>
+              <span className="draw-kw-label">{view.phase === 'reveal' ? '정답' : '그릴 것'}</span>{' '}
               <strong className="draw-keyword" data-draw-keyword title={view.amDrawer && view.phase === 'draw' ? '채팅은 돼요 — 제시어와 글자 수는 말할 수 없어요(힌트는 버튼으로)' : undefined}>
                 {view.keyword}
               </strong>
@@ -453,11 +647,11 @@ export default function DrawStage({ socket, view, players, serverNow }: Props) {
           ) : view.spectating ? (
             <span className="dim">구경 중</span>
           ) : (
-            <span className="dim">채팅으로 정답!</span>
+            <span className="dim draw-tip">채팅으로 정답!</span>
           )}
           {view.phase === 'reveal' && view.gaveUp && (
-            <span className="draw-gaveup" data-draw-gaveup>
-              출제자가 포기했어요
+            <span className="draw-gaveup" data-draw-gaveup title="출제자가 포기했어요">
+              {compact ? '포기' : '출제자가 포기했어요'}
             </span>
           )}
           {view.phase === 'reveal' && view.diff ? (
@@ -465,19 +659,35 @@ export default function DrawStage({ socket, view, players, serverNow }: Props) {
               {['', '쉬움', '보통', '어려움'][view.diff]}
             </span>
           ) : null}
-          {view.canReroll && (
-            <button
-              type="button"
-              className="ghost tiny"
-              data-draw-reroll
-              data-cost={rerollCost}
-              disabled={rerollShort}
-              title={rerollShort ? `포인트가 모자라요 (지금 ${myPoints}P)` : undefined}
-              onClick={() => socket.emit('draw.reroll', {})}
-            >
-              {rerollCost > 0 ? `다른 제시어 ${rerollCost}P` : '다른 제시어'}
-            </button>
-          )}
+          {view.canReroll &&
+            (compact ? (
+              // ★★ R134 A — 낮은 휴대폰: 한 줄 머리에 들어가게 아이콘 + 값(이름은 aria-label · title)
+              <button
+                type="button"
+                className="draw-tool draw-ico draw-reroll"
+                data-draw-reroll
+                data-cost={rerollCost}
+                disabled={rerollShort}
+                aria-label={rerollTitle}
+                title={rerollTitle}
+                onClick={() => socket.emit('draw.reroll', {})}
+              >
+                <Icon icon={RefreshCw} />
+                {rerollCost > 0 && <span className="draw-reroll-cost">{rerollCost}P</span>}
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="ghost tiny"
+                data-draw-reroll
+                data-cost={rerollCost}
+                disabled={rerollShort}
+                title={rerollShort ? `포인트가 모자라요 (지금 ${myPoints}P)` : undefined}
+                onClick={() => socket.emit('draw.reroll', {})}
+              >
+                {rerollCost > 0 ? `다른 제시어 ${rerollCost}P` : '다른 제시어'}
+              </button>
+            ))}
         </span>
         <span className="mg-spacer" />
         <span className="mono liar-left">{left}초</span>
@@ -512,117 +722,85 @@ export default function DrawStage({ socket, view, players, serverNow }: Props) {
           />
         </div>
         <div className="draw-side">
-          {canDraw && (
-            <div className="draw-tools" data-draw-tools data-tool={tool}>
+          {canDraw && compact && (
+            // ★★ R134 A — 낮은 휴대폰: 한 줄 = 펜 · 지우개 · 색 · 굵기 · 되돌리기 · [⋯](나머지는 위로 열리는 작은 칸 하나)
+            <div className="draw-tools draw-tools-compact" data-draw-tools data-tool={tool} data-compact>
               <div className="draw-toolrow">
-                {(['pen', 'eraser', 'fill'] as const).map((t) => (
-                  <button key={t} type="button" className={tool === t ? 'draw-tool draw-ico on' : 'draw-tool draw-ico'} data-draw-tool={t} aria-pressed={tool === t} aria-label={TOOL_LABEL[t]} title={`${TOOL_LABEL[t]} (${KEY[t]})`} onClick={() => setTool(t)}>
-                    <Icon icon={TOOL_ICON[t]} />
-                  </button>
-                ))}
+                {toolBtn('pen')}
+                {toolBtn('eraser')}
+                {colorDot}
                 <button
                   type="button"
-                  className={tool === 'pick' ? 'draw-tool draw-ico on' : 'draw-tool draw-ico'}
-                  data-draw-tool="pick"
-                  data-eyedropper={ED ? 'system' : 'canvas'}
-                  aria-label="스포이드"
-                  title={ED ? '스포이드 — 화면 어디든(다른 창, 모니터도) (I)' : '스포이드 — 그림 안에서 색 집기 (I)'}
-                  onClick={() => void pick()}
+                  className={widthOpen ? 'draw-tool draw-ico draw-width-btn open' : 'draw-tool draw-ico draw-width-btn'}
+                  data-draw-width-btn={DRAW_WIDTH_STEPS[widthIdx]}
+                  aria-label={`${tool === 'eraser' ? '지우개' : '펜'} 굵기 — 지금 ${DRAW_WIDTH_STEPS[widthIdx]}`}
+                  aria-expanded={widthOpen}
+                  title="굵기"
+                  onClick={() => {
+                    const o = !widthOpen;
+                    closePal();
+                    setWidthOpen(o);
+                  }}
                 >
-                  <Icon icon={TOOL_ICON.pick} />
+                  {widthDot(DRAW_WIDTH_STEPS[widthIdx]!)}
                 </button>
+                {undoBtn}
                 <button
                   type="button"
-                  className={palOpen ? 'draw-color-dot open' : 'draw-color-dot'}
-                  data-draw-color-dot={color}
-                  aria-label={`색 고르기 — 지금 ${color}`}
-                  aria-expanded={palOpen}
-                  title="색 고르기"
-                  onClick={() => setPalOpen((o) => !o)}
+                  className={moreOpen ? 'draw-tool draw-ico draw-more-btn open' : 'draw-tool draw-ico draw-more-btn'}
+                  data-draw-more-btn
+                  aria-label="도구 더 보기 — 페인트통 · 스포이드 · 다시 실행 · 전체 지우기 · 힌트 · 포기"
+                  aria-expanded={moreOpen}
+                  title="더 보기"
+                  onClick={() => {
+                    const o = !moreOpen;
+                    closePal();
+                    setMoreOpen(o);
+                  }}
                 >
-                  <span className="draw-swatch" style={{ background: color }} />
+                  <Icon icon={Ellipsis} />
                 </button>
-                {palOpen && (
-                  <div className="draw-color-pop" data-draw-color-pop role="dialog" aria-label="색">
-                    <div className="draw-palette" role="group" aria-label="색">
-                      {DRAW_PALETTE.map((c) => (
-                        <button
-                          key={c}
-                          type="button"
-                          className={color === c && tool !== 'eraser' ? 'draw-color on' : 'draw-color'}
-                          aria-label={c}
-                          title={c}
-                          data-draw-color={c}
-                          onClick={() => {
-                            setColor(c);
-                            setPalOpen(false);
-                          }}
-                        >
-                          <span className="draw-swatch" style={{ background: c }} />
-                        </button>
-                      ))}
+                {colorPop}
+                {widthOpen && (
+                  <div className="draw-color-pop draw-width-pop" data-draw-width-pop role="dialog" aria-label="굵기">
+                    {widths}
+                  </div>
+                )}
+                {moreOpen && (
+                  <div className="draw-color-pop draw-more-pop" data-draw-more-pop role="dialog" aria-label="도구 더 보기">
+                    <div className="draw-more-row">
+                      {toolBtn('fill')}
+                      {pickBtn}
+                      {redoBtn}
+                      {clearBtn}
                     </div>
-                    <div className="draw-custom">
-                      <label className="draw-color draw-color-custom" title="세부 색">
-                        <input type="color" data-draw-custom value={color} onChange={(e) => setColor(e.target.value)} aria-label="세부 색" />
-                        <span>세부 색</span>
-                      </label>
-                      {recent.map((c) => (
-                        <button
-                          key={c}
-                          type="button"
-                          className={color === c && tool !== 'eraser' ? 'draw-color on' : 'draw-color'}
-                          data-draw-recent={c}
-                          aria-label={`최근 ${c}`}
-                          title={`최근 ${c}`}
-                          onClick={() => {
-                            setColor(c);
-                            setPalOpen(false);
-                          }}
-                        >
-                          <span className="draw-swatch" style={{ background: c }} />
-                        </button>
-                      ))}
-                    </div>
+                    <span className="draw-more-label dim">힌트</span>
+                    <div className="draw-more-row draw-more-hints">{hintBtns}</div>
+                    {giveUpBtn}
                   </div>
                 )}
               </div>
-              <div className="draw-widths" role="group" aria-label={tool === 'eraser' ? '지우개 굵기' : '펜 굵기'}>
-                {DRAW_WIDTH_STEPS.map((w, i) => (
-                  <button key={w} type="button" className={widthIdx === i ? 'draw-width on' : 'draw-width'} data-draw-width={w} aria-pressed={widthIdx === i} title={`굵기 ${w} ([ ])`} onClick={() => setWidthIdx(i)}>
-                    <span className="draw-width-dot" style={{ width: Math.max(3, Math.round(w * 0.7)), height: Math.max(3, Math.round(w * 0.7)) }} />
-                  </button>
-                ))}
+            </div>
+          )}
+          {canDraw && !compact && (
+            <div className="draw-tools" data-draw-tools data-tool={tool}>
+              <div className="draw-toolrow">
+                {toolBtn('pen')}
+                {toolBtn('eraser')}
+                {toolBtn('fill')}
+                {pickBtn}
+                {colorDot}
+                {colorPop}
               </div>
+              {widths}
               <div className="draw-editrow">
-                <button type="button" className="draw-tool draw-ico" data-draw-undo aria-label="되돌리기" title="되돌리기 (Ctrl+Z)" disabled={hist.undo === 0 && !cur.current} onClick={undo}>
-                  <Icon icon={Undo2} />
-                </button>
-                <button type="button" className="draw-tool draw-ico" data-draw-redo aria-label="다시 실행" title="다시 실행 (Ctrl+Y)" disabled={hist.redo === 0} onClick={redo}>
-                  <Icon icon={Redo2} />
-                </button>
-                <button type="button" className="draw-tool draw-ico" data-draw-clear aria-label="전체 지우기" title="전체 지우기" onClick={() => socket.emit('draw.clear', {})}>
-                  <Icon icon={Trash2} />
-                </button>
+                {undoBtn}
+                {redoBtn}
+                {clearBtn}
               </div>
               <span className="draw-tool-label dim">힌트</span>
-              {DRAW_HINT_KINDS.map((k) => (
-                <button
-                  key={k}
-                  type="button"
-                  className="draw-tool draw-hint-btn"
-                  data-draw-hint-btn={k}
-                  disabled={!view.hintsLeft.includes(k)}
-                  title={view.hintsLeft.includes(k) ? `${DRAW_HINT_LABEL[k]} 공개(1회)` : '이미 공개했어요'}
-                  onClick={() => socket.emit('draw.hint', { kind: k })}
-                >
-                  {view.hintsLeft.includes(k) ? '' : '✓ '}
-                  {DRAW_HINT_LABEL[k]}
-                </button>
-              ))}
-              <button type="button" className="draw-tool draw-giveup" data-draw-giveup-btn title="이 그림을 포기하고 다음 사람에게(점수 없음)" onClick={() => setGiveUpOpen(true)}>
-                포기
-              </button>
+              {hintBtns}
+              {giveUpBtn}
             </div>
           )}
           {giveUpOpen && view.phase === 'draw' && view.amDrawer && (

@@ -149,7 +149,7 @@ const privOf = (view: MinigameView) => (view.round?.private ?? null) as unknown 
 
 export function BingoBoard({ board, size, onPick, picked, disabled }: { board: Cell[]; size: number; onPick?: (i: number) => void; picked?: number | null; disabled?: boolean }) {
   return (
-    <div className="bingo-board" style={{ gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))` }} data-bingo-board>
+    <div className="bingo-board" style={{ gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))`, ["--n" as string]: String(size) }} data-bingo-board>
       {board.map((c, i) => (
         <button
           key={i}

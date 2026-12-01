@@ -751,7 +751,13 @@ async function ensureServer() {
   bootedServer = spawn(process.execPath, [SERVER_ENTRY], {
     cwd: ROOT,
     // ★★ R123 — 검사 서버는 기본으로 콘텐츠 줄이기를 끈다(미니게임만 버튼 · 주제 고르기 같은 옛 화면을 시험하는 묶음) · --r123 만 실제 규칙(TRIM)
-    env: { ...process.env, ...(R123_ONLY || R124_ONLY || R125_ONLY || R125_PART || R127_PART || R128_PART || R129_ONLY || R130_PART || R132_PART || R133_PART || R135_PART ? {} : { TRIM_OFF: '1' }), PORT: String(PORT) },
+    env: {
+      ...process.env,
+      ...(R123_ONLY || R124_ONLY || R125_ONLY || R125_PART || R127_PART || R128_PART || R129_ONLY || R130_PART || R132_PART || R133_PART || R134_PART || R135_PART ? {} : { TRIM_OFF: '1' }),
+      // ★★ R134 — 미니게임 단계를 붙잡아 두고(배율 20) 검사가 다 잰 뒤 minigame.testStep 으로 넘긴다 · 판 1 · 캐치마인드 정답 공개 90초
+      ...(R134_PART ? { GONGBANG: '1', SOLO: '1', BELT: '1', MINIGAME_TEST_STEP: '1', MINIGAME_PHASE_SCALE: '20', MINIGAME_PLAY_SCALE: '20', MINIGAME_MAX_ROUNDS: '1', DRAW_REVEAL_MS: '90000' } : {}),
+      PORT: String(PORT),
+    },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   let out = '';
@@ -1104,6 +1110,8 @@ const R133_PART = args.includes('--r133') ? 'all' : (args.find((a) => a.startsWi
 /** ★★★ R135 — "보기에 맞는가" 게이트 M(`--r135[=photos|motion|pairs]` · SHOT_DIR=r135 · R135_TAG=before|after · 서버 GONGBANG=1 SOLO=1 BELT=1 SOLO_TEST_TIME_MS=8000) — scripts/ui-check-r135.mjs
  *   R135_M=1 이면 M 일반 검사가 모든 화면 훑기(--r130 · --r132 · 창 패밀리룩)에 같이 걸린다 */
 const R135_PART = args.includes('--r135') ? 'photos' : (args.find((a) => a.startsWith('--r135=')) ?? '').slice(7);
+/** ★★ R134 — 캐치마인드 · 미니게임 판(`--r134[=draw|mg|all]` · SHOT_DIR=r134 · R134_TAG=before|after) — scripts/ui-check-r134.mjs · 단계를 붙잡는 검사용 서버 값을 아래에서 넣는다 */
+const R134_PART = args.includes('--r134') ? 'all' : (args.find((a) => a.startsWith('--r134=')) ?? '').slice(7);
 /** ★ R042 D — 소리 전수 점검 (`--sound`): 클릭(PC)·터치 흉내(모바일)로 한 판 — 소리마다 호출·재생 경로를 본다 */
 const SOUND_ONLY = args.includes('--sound');
 // ★ R041 — 1536×864 = 15인치 FHD 125% (건우 노트북). lap2 = 같은 노트북 브라우저 안쪽 높이(주소창·탭을 뺀 추정치)
@@ -13085,6 +13093,11 @@ try {
   if (R124_ONLY) {
     const { r124Flow } = await import('./ui-check-r124.mjs');
     await r124Flow({ browser, BASE, ROOT, sleep, snap, record, realClick, realType, signUp, setTheme, newPage, touchDevice, withPg, ACCOUNT_PREFIX });
+    throw Object.assign(new Error('shots done'), { shotsDone: true });
+  }
+  if (R134_PART) {
+    const m = await import('./ui-check-r134.mjs');
+    await m.r134Flow({ browser, BASE, ROOT, sleep, snap, record, realClick, realType, signUp, setTheme, newPage, touchDevice, withPg, ACCOUNT_PREFIX }, R134_PART);
     throw Object.assign(new Error('shots done'), { shotsDone: true });
   }
   if (R135_PART) {

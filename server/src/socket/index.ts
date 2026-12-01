@@ -63,7 +63,7 @@ import {
 } from '../game/question.js';
 import { broadcastPauseStatus, pauseIfNoActive, resumeGame } from '../game/pause.js';
 import { loadAllItemExperiences } from '../db/minigameItems.js';
-import { startPractice, stopMinigame, submitMinigame } from '../minigame/engine.js';
+import { startPractice, stopMinigame, submitMinigame, testStepMinigame } from '../minigame/engine.js';
 import { config } from '../config.js';
 import { refreshLobbyInfo } from '../lobby/info.js';
 import { destroyRoom } from '../rooms/lifecycle.js';
@@ -1291,6 +1291,13 @@ function registerRoomHandlers(socket: Socket): void {
     },
     ({ socket: s, room, session, payload }) => drawReply(s, drawHint(room, session.accountId, payload.kind)),
   );
+
+  // ── ★★ R134 B-0 — 검사용 단계 넘기기(MINIGAME_TEST_STEP=1 인 검사 서버에서만 · 방장) — 실 서버에서는 아무 일도 하지 않는다
+  if (config.tuning.minigameTestStep) {
+    onRoom(socket, 'minigame.testStep', { requireHost: true, allowedStates: ['MINIGAME'] }, ({ room }) => {
+      testStepMinigame(room);
+    });
+  }
 
   // ── ★★★ R050 — 로비 "미니게임 골라 하기" (방장 · 로비에서만 · 방 사람 전원 참가 · 연습 — 점수 · 포인트 없음)
   onRoom<{ key: string }>(
