@@ -191,3 +191,5 @@
   - 기기를 잃어버리면: 관리 화면에서 그 기기를 지운다 → 바로 끊긴다.
 - **네트워크 지킴이** `quizdojang-netwatch`(설치 스크립트 `ops/server/08-netwatch.sh` · 타이머 1분): 공유기에 ping → 2분 끊김 = `networkctl reconfigure` · 4분 = wpa · networkd 다시 시작 · 10분 = 다시 켜기(1시간에 한 번까지). 기록은 `/var/log/quizdojang-health.log` 에 같이.
   - 까닭: 2026-12-01 15:49~21:02 주소(DHCP 임대 2시간)를 잃고 5시간 13분 내려감 — 게임 서버만 보던 `quizdojang-health` 는 가만히 있었다(docs/20 12-01 밤). 와이파이 칩 = Intel Centrino 6230(2012) · 신호 놓침이 몰려서 난다 → **랜선(enp2s0 · 꽂기만 하면 됨)이 근본 해결**.
+- **와이파이 주소 고정** [됨 2026-12-01 21:40]: `/etc/netplan/60-static-wifi.yaml`(192.168.0.28/24 · 기본 길 192.168.0.1 · DNS 공유기 · 1.1.1.1 · 8.8.8.8) — 설치 `ops/server/09-static-ip.sh`(3분 안전줄) · 공유기(ipTIME)에도 이 주소를 서버 노트북에 수동 등록함(찬종). 랜선이 오면: 꽂기만 하면 enp2s0 이 DHCP 로 붙는다 → 그때 와이파이를 예비로 둘지(metric) 정한다. 되돌리기 = 그 파일 지우고 `netplan apply`.
+- **GEN 이 실 DB 에 싣는 길** [됨 2026-12-01 · G125]: 굴 `ssh -N -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -L 5435:127.0.0.1:5434 quizdojang` + `node scripts/g125-db.mjs 5435 quizweb -- node scripts/<스크립트>`(.env 주소에서 포트 · 이름만 바꿔 넘김) · 백업 `ssh quizdojang 'sudo -n quizdojang-backup <이름>'`.
