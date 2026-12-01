@@ -83,6 +83,8 @@ const BOARD_JS = `JSON.stringify((() => {
     kwSeen: kw ? seen(kw) : null, leftSeen: left ? seen(left) : null,
     // 판 칸 안에서 잘려 안 보이는 내용(판을 화면에 묶은 뒤 넘치면 페이지 대신 판 안이 잘린다 — 그것도 FAIL)
     clip: board ? Math.max(0, Math.round(board.scrollHeight - board.clientHeight)) : 0,
+    // 판 안 덩어리가 제 칸을 넘쳐 이웃을 덮음(칸이 내용보다 작게 줄었는데 넘침이 보임 — 스크롤 칸 · 그림 겹침 빼고) · 형제 덩어리끼리 겹침
+    spill: board ? (() => { const out = []; const isScroll = (e) => /(auto|scroll|hidden|clip)/.test(getComputedStyle(e).overflowY); const walk = (el, d) => { if (d > 3) return; let prev = null; for (const c of el.children) { if (!(c instanceof HTMLElement) || !vis(c)) continue; const cs0 = getComputedStyle(c); if (cs0.position === 'absolute' || cs0.position === 'fixed' || cs0.display.startsWith('inline')) continue; const r = c.getBoundingClientRect(); if (prev && r.top < prev.bottom - 3 && r.left < prev.right && r.right > prev.left) out.push('겹침 ' + (c.className || c.tagName).toString().split(' ')[0] + ' ' + Math.round(prev.bottom - r.top)); if (!isScroll(c) && c.tagName !== 'svg' && c.scrollHeight > c.clientHeight + 6 && c.clientHeight > 0) out.push('넘침 ' + (c.className || c.tagName).toString().split(' ')[0] + ' ' + (c.scrollHeight - c.clientHeight)); prev = r; walk(c, d + 1); } }; walk(board, 0); return [...new Set(out)].slice(0, 4); })() : [],
   };
 })())`;
 
@@ -142,11 +144,14 @@ async function gateState(ctx, page, rows, { label, phase, cGate = false, chatGam
       await setTheme(page, t);
       await sleep(100);
       const m = await measure(page, '.chat-foot');
+      // 닉네임 칸의 "…"은 원래 꼴(결과 그림 칸 · 순위 줄 — 10칸 닉네임은 어느 폭에서도 줄인다 · R051) — 게이트에서 빼고 표에만
+      m.cut = (m.cut ?? []).filter((c) => !c.startsWith('nick ') && !c.startsWith('nick.') && !c.startsWith('mg-nick'));
       const b = JSON.parse(await page.evaluate(BOARD_JS));
       const why = [];
       if (!gateOk(m, MG_SCROLL)) why.push(`스크롤 ${spare(m)}${m.inner.length ? ` 안쪽 ${m.inner.join(',')}` : ''}${(m.m135 ?? []).length ? ` M ${m.m135.slice(0, 3).join(' | ')}` : ''}${(m.cut ?? []).length ? ` 말줄임 ${m.cut.join(',')}` : ''}`);
       if (!sz.pc) {
         if (b.clip > 1) why.push(`판 안 잘림 ${b.clip}`);
+        if (b.spill.length) why.push(`판 안 ${b.spill.join(',')}`);
         if (b.small.length) why.push(`40px 아래 ${b.small.length}(${b.small.slice(0, 3).join(',')})`);
         if (b.tight.length) why.push(`8px 아래 ${b.tight.length}(${b.tight.slice(0, 2).join(',')})`);
         if (cGate && !chatGame && b.boardPct <= 50) why.push(`판 ${b.boardPct}%`);
@@ -157,7 +162,7 @@ async function gateState(ctx, page, rows, { label, phase, cGate = false, chatGam
         const e = await extra(sz, b);
         if (e) why.push(e);
       }
-      if (process.env.R134_TREE && t === 'pastel' && b.clip > 1) console.log(`  · 나무 ${label} ${phase} ${sz.w}×${sz.h} 잘림 ${b.clip}
+      if (process.env.R134_TREE && t === 'pastel' && (b.clip > 1 || b.spill.length)) console.log(`  · 나무 ${label} ${phase} ${sz.w}×${sz.h} 잘림 ${b.clip}
 ${await page.evaluate(TREE134)}`);
       const ok = why.length === 0;
       rows.push({ label, phase, size: `${sz.w}×${sz.h}`, n: sz.n, theme: t, spare: spare(m), b, ok, why: why.join(' / ') });

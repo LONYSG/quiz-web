@@ -13278,10 +13278,15 @@ button.pop-back {
 :where(.ui-mobile) .room[data-state='MINIGAME'] .mg-card > .mg-result {
   display: flex;
   flex-direction: column;
+  align-items: stretch; /* 옛 .mg-result 의 start 가 남으면 공개 칸이 글 폭만큼 좁아져 글이 세로로 길어진다(사진 공개 103px) */
   gap: 8px;
   --mg-pic-h: clamp(56px, calc(100cqh - 305px), 180px);
 }
 :where(.ui-mobile) .room[data-state='MINIGAME'] .mg-result > :not(.mg-table, .mg-thumbs) {
+  flex: none;
+}
+/* 안에 긴 목록이 있는 공개(많이 말하기 · 겹치면 무효 · 순서 · 빅맥 · 사진 해설)만 줄어들고 — 그 목록이 칸 안에서 스크롤한다 */
+:where(.ui-mobile) .room[data-state='MINIGAME'] .mg-result > :is(.topic-reveal, .quiz-reveal) {
   flex: 0 1 auto;
   min-height: 0;
 }
@@ -13297,7 +13302,7 @@ button.pop-back {
   justify-content: center;
 }
 :where(.ui-mobile) .room[data-state='MINIGAME'] .mg-result .mg-thumb {
-  flex: 0 1 92px;
+  flex: 0 1 clamp(56px, calc(100cqh - 313px), 92px);
   min-width: 0;
   width: auto;
 }
@@ -13317,8 +13322,8 @@ button.pop-back {
   margin-inline: auto;
 }
 :where(.ui-mobile) .room[data-state='MINIGAME'] .mg-result :is(.mg-r051-result > svg, .balance-cutshow > svg) {
-  width: clamp(64px, calc(100cqh - 300px), 220px);
-  height: clamp(64px, calc(100cqh - 300px), 220px);
+  width: clamp(56px, calc(100cqh - 320px), 220px);
+  height: clamp(56px, calc(100cqh - 320px), 220px);
 }
 :where(.ui-mobile) .room[data-state='MINIGAME'] .mg-result .balloon-result .balloon-box.small,
 :where(.ui-mobile) .room[data-state='MINIGAME'] .mg-result .balloon-result .balloon-box.small .balloon-art {
@@ -13345,6 +13350,25 @@ button.pop-back {
     min-height: 0;
     padding: 6px 4px;
     gap: 2px;
+  }
+  /* 사진 공개(사진 이름 · 사진 몇 년도 · 얼마게요 …)도 낮은 판에서는 그림 옆에 글 */
+  .room[data-state='MINIGAME'] .mg-card .mg-result > .quiz-reveal {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+  .room[data-state='MINIGAME'] .mg-card .mg-result > .quiz-reveal > :first-child {
+    flex: none;
+  }
+  .room[data-state='MINIGAME'] .mg-card .mg-result > .quiz-reveal > :not(:first-child) {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  /* 문항 그림 + 글(얼마게요 · 빅맥 · 얼마나 될까)은 낮은 판에서 나란히(그림이 글 위에 한 줄을 따로 먹지 않게) */
+  .quiz-stage .quiz-q {
+    grid-template-columns: minmax(0, 36%) minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
   }
   /* 고른 차례 숫자는 카드 위 왼쪽 모서리 딱지(빈 자리 한 줄 29px 를 잡지 않는다 — 고르면 나타나도 카드 높이가 안 바뀐다) */
   .order-card .order-num {
