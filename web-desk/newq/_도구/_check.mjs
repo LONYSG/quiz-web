@@ -101,8 +101,11 @@ for (const nn of args) {
         if (r === false && s?.legend === true && s.url) st.push({ ...s, unverified: true });
         else if (r !== false) st.push(r === null ? { ...s, unverified: true } : s);
       }
-      it.storyDropped = (it.story || []).length - st.length; it.story = st;
-      if (st.length < 1) why.push(`story ${st.length}줄(대조 통과)`);
+      it.storyDropped = (it.story || []).length - st.length; it.story0 = it.story || []; it.story = st;
+      // 2026-12-02 — 찬종 11-30 "이야기 약한 건 영상에나 · 알 가치 높으면 중복만 아니면 다 수집": story 가 한 줄도 안 남아도 빼지 않는다.
+      //   대조가 틀린 줄은 표시(unverified · mismatch)하고 남겨 VERIFY 가 주소를 열어 본다 · 줄이 아예 없으면 core 만으로 낸다(storyThin — gpt 가 짧게 쓰거나 need).
+      if (st.length < 1) { it.story = (it.story0 || []).filter((s) => s?.url && !bad.test(s.url)).map((s) => ({ ...s, unverified: true, mismatch: true })); it.storyThin = true; }
+      delete it.story0;
       if (it.hintIdea) { const r = await quoteOk(it.hintIdea); if (r === false) it.hintIdea = null; }
     }
     if (why.length) { cut.push({ key: it.key, answer: it.answer, why }); continue; }
