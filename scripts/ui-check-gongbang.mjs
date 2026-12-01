@@ -197,7 +197,7 @@ export async function gongbangFlow(ctx) {
   const nearNote = near ? await ev(H, "document.querySelector('.confirm-modal .confirm-note')?.innerText ?? ''") : '';
   record('★★ R117 빠른 입장 — 딱 맞는 방 없음 → "가장 비슷한 방" 창 + 어긋난 칸 한 줄', near && /방이에요/.test(nearNote), nearNote);
   if (near) await shootAll(H, 'r117-06-qj-near', null, [SIZES[0]]);
-  await ev(H, "document.querySelector('.confirm-modal .popup-close')?.click()");
+  await ev(H, "document.querySelector('.confirm-modal [data-confirm-cancel]')?.click()");
   await sleep(200);
   // 옵션 처음대로
   await realClick(H, '[data-quick-opts]');
@@ -431,7 +431,7 @@ export async function gongbangFlow(ctx) {
   await realClick(G, '[data-gb-report-send]');
   const reported = await G.waitFor("(document.querySelector('.confirm-modal[data-kind=\"gb-note\"] .confirm-title')?.innerText ?? '').includes('신고했어요')", 5000);
   record('★★ R117 신고 — 보내면 "신고했어요" 창', reported, '');
-  await ev(G, "document.querySelector('.confirm-modal .confirm-actions button')?.click()");
+  await ev(G, "document.querySelector('.confirm-modal .confirm-actions button.primary')?.click()");
   await sleep(200);
 
   // 가리기 — 방장 채팅이 손님 화면에서 사라진다(시스템 줄은 그대로)
@@ -466,7 +466,7 @@ export async function gongbangFlow(ctx) {
   await sleep(300);
   await realClick(G, 'button[aria-label="나가기"]');
   await sleep(300);
-  await ev(G, "document.querySelector('.confirm-modal .confirm-actions button')?.click()");
+  await ev(G, "document.querySelector('.confirm-modal .confirm-actions button.primary')?.click()");
   await G.waitFor("document.querySelector('[data-gb-home]') !== null", 6000);
   await sleep(800);
   const pc = JSON.parse(await ev(G, "JSON.stringify({ home: document.querySelector('[data-gb-home]')?.dataset.gbHome, lobby: document.querySelector('.gb-lobby') !== null, dir: document.querySelector('.gb-dir') !== null, friends: document.querySelector('.gb-tools #friends-btn')?.offsetParent !== null, menu: document.querySelector('#gb-menu-btn')?.offsetParent !== null })"));

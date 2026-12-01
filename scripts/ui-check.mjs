@@ -1839,7 +1839,7 @@ async function openHostEnd(page) {
 async function leaveViaUi(page) {
   await page.evaluate("document.querySelector('button[aria-label=\"나가기\"]')?.click()");
   await page.waitFor("document.querySelector('.confirm-modal[data-kind=\"leave\"]') !== null", 3000);
-  await page.evaluate("document.querySelector('.confirm-modal[data-kind=\"leave\"] .confirm-actions button')?.click()");
+  await page.evaluate("document.querySelector('.confirm-modal[data-kind=\"leave\"] .confirm-actions button.primary')?.click()");
 }
 /**
  * ★★★ R044 A-2 — **진짜 클릭**(CDP 마우스 입력). element.click() 은 화면에서 무엇이 덮고 있든 그 요소에 바로 눌린다 —
@@ -1872,12 +1872,12 @@ async function realClickAt(page, x, y) {
 }
 /** ★ R044 B — 맨 위 팝업을 ✕ 로 닫는다 ([취소] 버튼은 없앴다). 확인 팝업이 있으면 그것부터 */
 async function closeTop(page) {
-  await page.evaluate("(document.querySelector('.confirm-modal .popup-close') ?? [...document.querySelectorAll('.popup-close')].filter((b) => b.offsetParent !== null).pop())?.click()");
+  await page.evaluate("(document.querySelector('.confirm-modal [data-confirm-cancel]') ?? [...document.querySelectorAll('.popup-close')].filter((b) => b.offsetParent !== null).pop())?.click()");
   await sleep(150);
 }
 /** 확인 팝업의 첫 버튼(확정) */
 async function confirmFirst(page) {
-  await page.evaluate("document.querySelector('.confirm-modal .confirm-actions button')?.click()");
+  await page.evaluate("document.querySelector('.confirm-modal .confirm-actions button.primary')?.click()");
 }
 
 // -----------------------------------------------------------------------------
@@ -4875,7 +4875,7 @@ async function r068GamePlay(browser, prep) {
       await snap(H, '357-ceremony-emoji3-1536');
     } else {
       await openHostSkip(H);
-      await H.evaluate("document.querySelector('.confirm-modal[data-kind=\"host-skip\"] .confirm-actions button')?.click()");
+      await H.evaluate("document.querySelector('.confirm-modal[data-kind=\"host-skip\"] .confirm-actions button.primary')?.click()");
       await H.waitFor("document.querySelector('.reveal') !== null", 8000).catch(() => false);
       await sleep(400);
     }
@@ -10327,7 +10327,7 @@ async function r069GameFlow(browser) {
       const pc = JSON.parse(await H.evaluate(QLEN_PROBE));
       rows.push({ tag, chars: len, m360: m.m360, m360b: m.m360b, m390: m.m390, pc });
       await openHostSkip(H);
-      await H.evaluate("document.querySelector('.confirm-modal[data-kind=\"host-skip\"] .confirm-actions button')?.click()");
+      await H.evaluate("document.querySelector('.confirm-modal[data-kind=\"host-skip\"] .confirm-actions button.primary')?.click()");
       await sleep(1500);
     }
     console.log('  [r069] 지문 표');
@@ -10413,7 +10413,7 @@ async function r066ResultFlow(browser) {
     await H.waitFor("document.querySelector('.question-card .host-tools button') !== null || document.querySelector('.result-card') !== null", 60000).catch(() => false);
     if (await H.evaluate("document.querySelector('.result-card') !== null")) break;
     await openHostSkip(H);
-    await H.evaluate("document.querySelector('.confirm-modal[data-kind=\"host-skip\"] .confirm-actions button')?.click()");
+    await H.evaluate("document.querySelector('.confirm-modal[data-kind=\"host-skip\"] .confirm-actions button.primary')?.click()");
     await sleep(1500);
   }
   await H.waitFor("document.querySelector('.result-card') !== null", 90000).catch(() => false);
@@ -11231,7 +11231,7 @@ async function r061Flow(browser) {
   await G.evaluate("document.querySelector('.report-modal .popup-close')?.click()");
   // 방장이 1번을 넘긴다 → question.resolved → 목록에 들어간다
   await openHostSkip(H);
-  await H.evaluate("document.querySelector('.confirm-modal[data-kind=\"host-skip\"] .confirm-actions button')?.click()");
+  await H.evaluate("document.querySelector('.confirm-modal[data-kind=\"host-skip\"] .confirm-actions button.primary')?.click()");
   await G.waitFor(`document.querySelector('.reveal-card, .resolution, [data-reveal]') !== null || !document.querySelector('.question-card .qno[data-qno="${qid}"]')`, 8000).catch(() => false);
   await sleep(300);
   await openMenuM();
@@ -14132,7 +14132,7 @@ try {
       // ★ R043 C — 방장이 아니어도 칸을 누를 수 있다: **친구 신청만** (강퇴·차단·방장 넘기기는 없다)
       await guest.evaluate("document.querySelector('.seat-card.pickable')?.click()");
       await sleep(250);
-      const guestActs = await guest.evaluate("[...document.querySelectorAll('.person-card [data-person-acts] button, .confirm-modal .confirm-actions button')].map(b => b.dataset.act ?? b.innerText.trim()).join(',')");
+      const guestActs = await guest.evaluate("[...document.querySelectorAll('.person-card [data-person-acts] button, .confirm-modal .confirm-actions button.primary')].map(b => b.dataset.act ?? b.innerText.trim()).join(',')");
       record('★ R041 C → R043 C → R056 — 방장이 아니면 칸을 눌러도 친구 신청만(강퇴 · 차단 · 방장 넘기기 없음)', /friend|친구 신청/.test(guestActs) && !/kick|ban|host/.test(guestActs), guestActs);
       await guest.key('Escape', { code: 'Escape', vk: 27 });
       await sleep(150);

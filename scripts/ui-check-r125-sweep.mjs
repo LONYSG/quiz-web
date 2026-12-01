@@ -463,7 +463,7 @@ export async function r125SweepFlow(ctx) {
   const leaveRoom = async () => {
     await H.evaluate("document.querySelector('button[aria-label=\"나가기\"]')?.click()");
     await sleep(300);
-    await H.evaluate("document.querySelector('.confirm-modal .confirm-actions button')?.click()");
+    await H.evaluate("document.querySelector('.confirm-modal .confirm-actions button.primary')?.click()");
     await H.waitFor("document.querySelector('[data-gb-together]') !== null", 10000).catch(() => false);
     await sleep(600);
   };
@@ -512,7 +512,7 @@ export async function r125SweepFlow(ctx) {
   // 방에서 나간다
   await H.evaluate("document.querySelector('button[aria-label=\"나가기\"]')?.click()");
   await sleep(300);
-  await H.evaluate("document.querySelector('.confirm-modal .confirm-actions button')?.click()");
+  await H.evaluate("document.querySelector('.confirm-modal .confirm-actions button.primary')?.click()");
   await sleep(1000);
 
   // ━━━━━━━━ 3. 혼자 하기 — 시작(잔액) · 단계표 · 판(등급 점) · 끝 ━━━━━━━━

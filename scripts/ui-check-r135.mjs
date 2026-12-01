@@ -247,6 +247,22 @@ async function botLogin(BASE, loginId, nickname) {
   return { cookie };
 }
 
+/** ★ A-1 — 가장 긴 조합(세 자리 순번 · 가장 긴 분야 이름 · 등급 점 · 기출 · 남은 시간)이 위 줄 한 줄에 들어가나(줄어드는 칸 없음) — 지금 머리 줄을 복제해 글만 바꿔 잰다 */
+const A1_JS = (cat, prog) => `JSON.stringify((() => {
+  const h = document.querySelector('.question-card .q-head');
+  if (!h) return null;
+  const c = h.cloneNode(true);
+  c.style.position = 'absolute'; c.style.visibility = 'hidden'; c.style.left = '0'; c.style.top = '0'; c.style.width = h.clientWidth + 'px';
+  h.parentElement.appendChild(c);
+  const p = c.querySelector('.q-progress'); if (p) p.textContent = ${JSON.stringify(prog)};
+  const k = c.querySelector('.badge.cat'); if (k) k.textContent = ${JSON.stringify(cat)};
+  const t = c.querySelector('.q-timer'); if (t) t.textContent = '40초';
+  const shrunk = [...c.children].filter((x) => x.scrollWidth > x.clientWidth + 1).map((x) => x.className);
+  const r = { fits: c.scrollWidth <= c.clientWidth + 1 && shrunk.length === 0, need: c.scrollWidth, have: c.clientWidth, yt: !!c.querySelector('.yt-badge'), grade: !!c.querySelector('.grade-pill'), timer: !!t, shrunk };
+  c.remove();
+  return r;
+})())`;
+
 /** 이름 있는 단추의 자리(M-7) */
 const RECT_JS = (sels) => `JSON.stringify(${JSON.stringify(sels)}.map((s) => { const e = [...document.querySelectorAll(s)].find((x) => x.getClientRects().length > 0); if (!e) return null; const r = e.getBoundingClientRect(); return { s, x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) }; }))`;
 
@@ -315,6 +331,13 @@ export async function r135Flow(ctx, part = 'photos') {
   const ansOf = async (text) =>
     withPg(async (c) => (await c.query(`SELECT qa.answer_text FROM question_answers qa JOIN questions q ON q.id = qa.question_id WHERE q.question_text = $1 ORDER BY qa.is_primary DESC, qa.id LIMIT 1`, [text])).rows[0]?.answer_text ?? '');
 
+  const a1Rows = [];
+  let longestCat = '미디어와 콘텐츠';
+  try {
+    longestCat = await withPg(async (c) => (await c.query(`SELECT name FROM categories WHERE parent_id IS NULL ORDER BY char_length(name) DESC, name LIMIT 1`)).rows[0]?.name ?? longestCat);
+  } catch {
+    /* 표가 다르면 브리프의 예(가장 긴 분야 이름) */
+  }
   try {
     if (part === 'photos' || part === 'all') {
       // ══ 혼자 하기(사진 1 · 2 · 4 · 5 · 6 · 7) ══
@@ -354,6 +377,9 @@ export async function r135Flow(ctx, part = 'photos') {
         }
         await sleep(300);
         await take(S, 'p02', '혼자 하기 · 문제(기출)', sz);
+        const a1s = JSON.parse(await S.evaluate(A1_JS(longestCat, '100번째')));
+        a1Rows.push({ where: '혼자 하기', size: `${sz.w}×${sz.h}`, cat: longestCat, ...a1s });
+        record(`★★★ R135 A-1 위 줄 가장 긴 조합(100번째 · ${longestCat} · 점 · 기출 · 40초) — 혼자 하기 ${sz.n}`, Boolean(a1s?.fits), JSON.stringify(a1s));
         // p04 — 맞히고 해설(곧 넘어가요)
         const text = await S.evaluate("document.querySelector('[data-solo] .q-text')?.dataset.text ?? ''");
         await S.setInput('[data-solo-input]', await ansOf(text));
@@ -488,6 +514,10 @@ export async function r135Flow(ctx, part = 'photos') {
         await touchDevice(P, sz.w, sz.h, !sz.pc);
         await sleep(500);
         await take(P, 'p10', '같이 하기 · 문제 중(방장)', sz);
+        // A-1 가장 긴 조합
+        const a1 = JSON.parse(await P.evaluate(A1_JS(longestCat, '100 / 200')));
+        a1Rows.push({ where: '같이 하기', size: `${sz.w}×${sz.h}`, cat: longestCat, ...a1 });
+        record(`★★★ R135 A-1 위 줄 가장 긴 조합(100 / 200 · ${longestCat} · 점 · 기출 · 40초) 한 줄 · 줄어드는 칸 없음 — 같이 하기 ${sz.n}`, Boolean(a1?.fits), JSON.stringify(a1));
         const qRect = JSON.parse(await P.evaluate(RECT_JS(['[data-host-next]', '.action-bar', '.q-foot'])));
         const qFit = await P.evaluate("[...document.querySelector('.room')?.classList ?? []].filter((c) => c.startsWith('fit-')).join(',')");
         // p14 — ☰ → 제보(문제 제보)
@@ -548,8 +578,144 @@ export async function r135Flow(ctx, part = 'photos') {
       for (const t of table) lines.push(`| ${t.no} | ${t.label} | ${t.size} | ${t.n} | ${t.bad.join('<br>').replace(/\|/g, '/') || '-'} |`);
       lines.push('', '| 자리 고정(M-7) | 크기 | 판정 | 값 |', '|---|---|---|---|');
       for (const p of pairs) lines.push(`| ${p.what} | ${p.size} | ${p.ok ? 'OK' : 'FAIL'} | ${p.detail} |`);
+      lines.push('', '| A-1 가장 긴 조합 | 크기 | 분야 | 필요 폭 | 있는 폭 | 한 줄 | 줄어든 칸 |', '|---|---|---|---|---|---|---|');
+      for (const a of a1Rows) lines.push(`| ${a.where} | ${a.size} | ${a.cat} | ${a.need} | ${a.have} | ${a.fits ? 'OK' : 'FAIL'} | ${(a.shrunk ?? []).join(',') || '-'} |`);
       writeFileSync(path.join(dir, `photos-${TAG}.md`), lines.join('\n') + '\n');
       console.log(`  ★ R135 표 → tmp/r135/photos-${TAG}.md (${table.length}줄 · FAIL ${table.filter((t) => t.n > 0).length})`);
+    }
+
+    if (part === 'motion' || part === 'all') {
+      // ══ F-7 창 움직임 · F-2 자판 · M-7 복사 전후 · M-11b PC ↔ 휴대폰 같은 부품 ══
+      const P = await newPage(browser, 'r135-motion', true);
+      await touchDevice(P, 1280, 720, false);
+      await signUp(P, 'r135m', `움직임${short}`);
+      await P.waitFor("document.querySelector('[data-gb-home]') !== null", 8000);
+      await sleep(400);
+      await realClick(P, '.gb-make');
+      await P.waitFor("document.querySelector('[data-gb-title]') !== null", 5000);
+      await realType(P, '[data-gb-title]', '움직임 검사 방');
+      await realClick(P, '.modal .gb-wide');
+      await P.waitFor("location.pathname.startsWith('/r/') && document.querySelector('.stage') !== null", 10000);
+      const roomUrl = await P.evaluate('location.href');
+      const WIN = "[...document.querySelectorAll('.modal, .sheet-frame')].filter((w) => w.getClientRects().length && !w.closest('.r135-ghost'))";
+      const winInfo = () => P.evaluate(`JSON.stringify(${WIN}.map((w) => { const cs = getComputedStyle(w); return { el: w.className.split(' ').slice(0, 3).join('.'), anim: cs.animationName, dur: cs.animationDuration, ease: cs.animationTimingFunction }; }))`).then(JSON.parse);
+      const ghostInfo = () => P.evaluate("JSON.stringify([...document.querySelectorAll('.r135-ghost')].map((g) => { const cs = getComputedStyle(g); return { anim: cs.animationName, dur: cs.animationDuration, ease: cs.animationTimingFunction, pe: cs.pointerEvents }; }))").then(JSON.parse);
+      const motionRows = [];
+      for (const sz of [R135_SIZES[0], R135_SIZES[3]]) {
+        await touchDevice(P, sz.w, sz.h, !sz.pc);
+        await P.goto(roomUrl);
+        await P.waitFor("document.querySelector('.stage') !== null", 10000);
+        await sleep(600);
+        const opener = sz.pc ? '[data-gear-btn]' : '#menu-btn';
+        // 열림 — 이름 · 속도 · 곡선
+        await realClick(P, opener);
+        await sleep(60);
+        const open = await winInfo();
+        await sleep(400);
+        // 닫힘 — ✕ 를 진짜로 누른 직후 그림자의 움직임
+        await realClick(P, '.sheet-frame .sheet-close');
+        await sleep(40);
+        const close = await ghostInfo();
+        await sleep(500);
+        const leftover = await P.evaluate("document.querySelectorAll('.r135-ghost, .r135-ghost-back').length");
+        const wantOpen = sz.pc ? 'pop-in' : 'sheet-up';
+        const wantClose = sz.pc ? 'win-pop-out' : 'sheet-down';
+        const okOpen = open.length > 0 && open.every((o) => o.anim === wantOpen && o.dur === R135_SPEC.winDur);
+        const okClose = close.length > 0 && close.every((c) => c.anim === wantClose && c.dur === R135_SPEC.winDur && c.pe === 'none') && leftover === 0;
+        motionRows.push({ size: sz.n, open, close, leftover });
+        record(`★★★ R135 M-6b 창 열림 = ${wantOpen} ${R135_SPEC.winDur} — ${sz.n}`, okOpen, JSON.stringify(open));
+        record(`★★★ R135 M-6b 창 닫힘 = ${wantClose} ${R135_SPEC.winDur} · 누름 통과 · 끝나면 지움 — ${sz.n}`, okClose, JSON.stringify({ close, leftover }));
+        // 빠르게 열고 닫기 다섯 번(진짜 클릭) → 마지막 열기가 씹히지 않고 · 남은 그림자 없음
+        for (let i = 0; i < 5; i += 1) {
+          await realClick(P, opener);
+          await sleep(30);
+          await realClick(P, '.sheet-frame .sheet-close').catch(() => undefined);
+          await sleep(30);
+        }
+        await sleep(500);
+        await realClick(P, opener);
+        await sleep(350);
+        const openNow = (await winInfo()).length;
+        await press(P, 'Escape');
+        await sleep(500);
+        const ghosts = await P.evaluate("document.querySelectorAll('.r135-ghost, .r135-ghost-back').length");
+        record(`★★ R135 F-7 빠르게 열고 닫기 5번 → 다시 열림 · 그림자 남지 않음 — ${sz.n}`, openNow === 1 && ghosts === 0, JSON.stringify({ openNow, ghosts }));
+      }
+      // F-2 — 자판 흉내(휴대폰): 방 코드 창 · 제보 창이 자판 바로 위 · 입력 칸 · 주 단추가 가리지 않음
+      await touchDevice(P, 360, 640, true);
+      await P.goto(roomUrl);
+      await P.waitFor("document.querySelector('.stage') !== null", 10000);
+      await sleep(500);
+      const KB = 300;
+      const fakeKb = (on) => P.evaluate(`(() => { const vv = window.visualViewport; Object.defineProperty(vv, 'height', { configurable: true, get: () => innerHeight - ${on ? KB : 0} }); vv.dispatchEvent(new Event('resize')); return getComputedStyle(document.documentElement).getPropertyValue('--kb'); })()`);
+      await realClick(P, '#menu-btn');
+      await sleep(300);
+      await realClick(P, '.sheet [data-menu-report]');
+      await sleep(400);
+      await clickFirst(P, ['[data-report-pick="general"]']);
+      await sleep(400);
+      const kbv = await fakeKb(true);
+      await sleep(300);
+      const kbm = JSON.parse(await P.evaluate(`JSON.stringify((() => { const w = ${WIN}[0]; if (!w) return null; const r = w.getBoundingClientRect(); const ta = w.querySelector('textarea, input'); const go = [...w.querySelectorAll('button.primary')].pop(); return { bottom: Math.round(r.bottom), ih: innerHeight, input: ta ? Math.round(ta.getBoundingClientRect().bottom) : null, go: go ? Math.round(go.getBoundingClientRect().bottom) : null }; })())`));
+      const kbOk = kbm && Math.abs(kbm.bottom - (kbm.ih - KB)) <= 2 && (kbm.input ?? 0) <= kbm.ih - KB && (kbm.go ?? 0) <= kbm.ih - KB;
+      record(`★★★ R135 F-2 자판 위에 붙음(자판 ${KB}px 흉내 · --kb ${kbv.trim()}) — 제보 창 · 글 칸 · [보내기]가 자판 위`, Boolean(kbOk), JSON.stringify(kbm));
+      if (shots) await snap(P, `f2-keyboard-${TAG}-360x640`);
+      await fakeKb(false);
+      await press(P, 'Escape');
+      await sleep(400);
+      // M-7 — 초대 [코드 복사] 전 · 후 두 단추 자리(±1)
+      for (const sz of [R135_SIZES[0], R135_SIZES[3]]) {
+        await touchDevice(P, sz.w, sz.h, !sz.pc);
+        await P.goto(roomUrl);
+        await P.waitFor("document.querySelector('.stage') !== null", 10000);
+        await sleep(500);
+        if (sz.pc) await realClick(P, '#invite-btn');
+        else {
+          await realClick(P, '#menu-btn');
+          await sleep(300);
+          await realClick(P, '[data-menu="invite"]');
+        }
+        await sleep(400);
+        const rects = () => P.evaluate("JSON.stringify([...document.querySelectorAll('.invite-actions > button')].map((b) => { const r = b.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)]; }))").then(JSON.parse);
+        const b0 = await rects();
+        await realClick(P, '.invite-actions > button:first-child');
+        await sleep(250);
+        const b1 = await rects();
+        const same = b0.length === 2 && b1.length === 2 && b0.every((r, i) => r.every((v, j) => Math.abs(v - b1[i][j]) <= 1));
+        record(`★★★ R135 M-7 초대 [코드 복사] → "복사됨" 동안 두 단추 자리 그대로 — ${sz.n}`, same, JSON.stringify({ b0, b1 }));
+        await press(P, 'Escape');
+        await sleep(300);
+      }
+      // M-11b — PC ↔ 휴대폰 같은 부품 · 같은 차례(방 설정 창 · 방 관리 줄)
+      const orderOf = async (sz, open, root) => {
+        await touchDevice(P, sz.w, sz.h, !sz.pc);
+        await P.goto(roomUrl);
+        await P.waitFor("document.querySelector('.stage') !== null", 10000);
+        await sleep(500);
+        await open(sz);
+        await sleep(400);
+        const o = await P.evaluate(`JSON.stringify([...document.querySelectorAll(${JSON.stringify(root)})].filter((e) => e.getClientRects().length).map((e) => (e.querySelector('.set-label, .manage-name')?.innerText ?? e.innerText).trim().split('\\n')[0]))`).then(JSON.parse);
+        await press(P, 'Escape');
+        await sleep(300);
+        return o;
+      };
+      const openSet = async () => realClick(P, '[data-sum]');
+      const openManage = async (sz) => {
+        if (sz.pc) {
+          await realClick(P, '[data-gear-btn]');
+          await sleep(300);
+          await realClick(P, '[data-gear-tab="manage"]');
+        } else await realClick(P, '#menu-btn');
+      };
+      for (const [name, open, root] of [['방 설정 창', openSet, '.set-sheet .set-row'], ['방 관리 줄', openManage, '[data-manage]']]) {
+        const pc = await orderOf(R135_SIZES[3], open, root);
+        const mo = await orderOf(R135_SIZES[0], open, root);
+        record(`★★★ R135 M-11b PC ↔ 휴대폰 같은 줄 · 같은 차례 — ${name}`, pc.length > 0 && JSON.stringify(pc) === JSON.stringify(mo), JSON.stringify({ pc, mo }));
+      }
+      const dir = path.join(ROOT, 'tmp', 'r135');
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(path.join(dir, `motion-${TAG}.json`), JSON.stringify(motionRows, null, 1));
+      P.close();
     }
   } finally {
     await withPg(async (c) => {

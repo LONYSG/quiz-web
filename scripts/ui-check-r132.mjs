@@ -141,17 +141,42 @@ async function roomPart(ctx, site, rows) {
     await P.setInput('.settings .count-input:not(.mg-rounds-input)', String(n));
     await sleep(700);
   };
-  const mgCheck = async (want) => {
-    await P.evaluate(`(() => { const c = document.querySelector('.mg-check input'); if (c && c.checked !== ${want}) c.click(); })()`);
-    await sleep(500);
+  /** ★★★ R135 E — 방식 · 대결 · 미니게임 · 분야는 "방 설정" 창 안(요약 칸이 연다 · 코드 방의 방식 줄은 카드에 그대로) */
+  const clickSet = async (sel) => {
+    const here = await P.evaluate(`(() => { const b = document.querySelector(${JSON.stringify(sel)}); return !!(b && b.getClientRects().length); })()`);
+    let opened = false;
+    if (!here && (await P.evaluate("document.querySelector('[data-sum]') !== null"))) {
+      await P.evaluate("document.querySelector('[data-sum]')?.click()");
+      await P.waitFor("document.querySelector('.set-sheet') !== null", 3000).catch(() => false);
+      await sleep(300);
+      opened = true;
+    }
+    const ok = await clickP(sel);
+    if (opened) {
+      await P.evaluate("document.querySelector('.set-sheet .sheet-close')?.click()");
+      await sleep(300);
+    }
+    return ok;
   };
+  const mgCheck = async (want) => {
+    if (!(await P.evaluate("document.querySelector('[data-sum=\"mg\"]') !== null || document.querySelector('.mg-set-row') !== null"))) return;
+    const now = await P.evaluate("(document.querySelector('[data-sum=\"mg\"] b')?.innerText ?? '').trim()");
+    if ((now === '켬') === want) return;
+    await clickSet('.mg-set-row .switch input');
+  };
+  /** ★★★ R135 D-3 · G — 방 종류는 방 관리(휴대폰 ☰ · PC ⚙ 탭) "방 종류 ›" */
   const toKind = async (k) => {
     if (code) {
       await clickP(`[data-mode="${k === 'draw' ? 'draw' : k}"]`);
       return;
     }
-    if (await P.evaluate(`document.querySelector('[data-gb-kind-row]')?.dataset.gbKindRow === '${k}'`)) return;
-    await clickP('[data-gb-mode-btn]');
+    if (await P.evaluate(`document.querySelector('.room-head')?.dataset.roomKind === '${k}'`)) return;
+    if (await P.evaluate("document.documentElement.classList.contains('ui-mobile')")) await clickP('#menu-btn');
+    else {
+      await clickP('[data-gear-btn]');
+      await clickP('[data-gear-tab="manage"]');
+    }
+    await clickP('[data-manage="kind"]');
     await P.waitFor('document.querySelector("[data-gb-mode-pop]") !== null', 3000);
     await clickP(`[data-gb-mode-pop] [data-kind="${k}"]`);
     await clickP('[data-gb-mode-go]');
@@ -159,9 +184,14 @@ async function roomPart(ctx, site, rows) {
   };
   const toMode = async (m) => {
     await toKind('quiz');
-    await clickP(`[data-mode="${m}"]`);
+    if (await P.evaluate(`document.querySelector('.settings')?.dataset.settingsMode === '${m}'`)) return;
+    await clickSet(`[data-mode="${m}"]`);
   };
-  const team = async (on) => clickP(on ? '[data-team-toggle]' : '[data-team-solo]');
+  const team = async (on) => {
+    const now = await P.evaluate("(document.querySelector('[data-sum=\"team\"] b')?.innerText ?? '').trim()");
+    if (now && (now === '팀전') === on) return;
+    await clickSet(on ? '[data-team-toggle]' : '[data-team-solo]');
+  };
   const songOn = !(site.hidden?.modes ?? []).includes('song');
 
   const openRoom = (page) => async () => {
@@ -200,7 +230,10 @@ async function roomPart(ctx, site, rows) {
   // ★ R133 — 분야는 창 안(PC = 분야 줄 · 휴대폰 = "자세히" 줄이 연다) — 고르기 전에 연다 · 다 고른 뒤 닫는다
   const openTopics = async () => {
     if (await P.evaluate("document.querySelector('[data-topic]') !== null")) return;
-    await P.evaluate("(() => { const t = document.querySelector('[data-topic-open]'); if (t && t.getClientRects().length) { t.click(); return; } document.querySelector('[data-more-open]')?.click(); })()");
+    // ★★★ R135 E-2 — 요약 칸 "분야" → 방 설정 창 · "전체" 스위치가 켜져 있으면 꺼서 목록을 편다(끄기만으로는 안 보낸다)
+    await P.evaluate("document.querySelector('[data-sum=\"topics\"]')?.click()");
+    await P.waitFor("document.querySelector('[data-topic-all]') !== null", 3000);
+    if (!(await P.evaluate("document.querySelector('[data-topic]') !== null"))) await P.evaluate("document.querySelector('[data-topic-all]')?.click()");
     await P.waitFor("document.querySelector('[data-topic]') !== null", 3000);
     await sleep(250);
   };
@@ -237,7 +270,7 @@ async function roomPart(ctx, site, rows) {
   };
   const allTopics = async () => {
     await openTopics();
-    await P.evaluate("document.querySelector('[data-topic-all]:not([aria-pressed=\"true\"])')?.click()");
+    await P.evaluate("(() => { const s = document.querySelector('[data-topic-all]'); if (s && !s.checked) s.click(); })()");
     await sleep(600);
     await closeTopics();
   };

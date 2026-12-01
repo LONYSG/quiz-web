@@ -7,7 +7,7 @@
 /** 역할마다 허용 값(PC · 모바일 같은 값 — 모바일 뿌리 글자가 같다) */
 export const FAMILY = {
   // 창 틀 = 정본 카드(.card · .question-card · .chat-card 둥근 20 · 테두리) + 바탕 글 15px
-  frame: { rad: ['20px'], fs: [15], why: '정본 카드: 둥근 20 · 바탕 글 15px(메인 · 퀴즈 판 카드)' },
+  frame: { rad: ['20px', '20px 20px 0px 0px'], fs: [15], why: '정본 카드: 둥근 20 · 바탕 글 15px(메인 · 퀴즈 판 카드) · ★ R135 F-1 휴대폰 창은 아래 끝에 붙어 위 모서리만 둥글다' },
   // 창 제목 — 모든 창 같은 꼴
   title: { fs: [14.4, 19.2], fw: [800, 900], why: '창 제목 0.9rem 900 · 화면 제목 1.2rem 800' },
   // 칸 제목
@@ -17,8 +17,8 @@ export const FAMILY = {
   // 보통 단추(작은 단추 .tiny 는 따로)
   button: { fs: [15, 17.6, 20.8], fw: [700, 400], h: [38, 56], why: '보통 단추 15px 700 높이 42~44' },
   tiny: { fs: [12.5], fw: [700], h: [26, 34], why: '작은 단추 .ghost.tiny 0.78rem 700 높이 28' },
-  'icon-btn': { h: [27, 36], why: '아이콘 단추 28~29 동그라미 · 알약(모바일 방 머리 35 — 정본 퀴즈 판 모바일과 같음)' },
-  tab: { fs: [13.1], fw: [800], h: [30, 30], radIn: ['999px'], activeBorder: true, why: '탭 0.82rem 800 높이 30 · 고르면 --accent 테두리(채우지 않음)' },
+  'icon-btn': { h: [27, 44], why: '아이콘 단추 28~29 동그라미 · 알약(모바일 방 머리 35) · ★ R135 F-6 창 ✕ · < 는 누르는 상자 44(보이는 동그라미 28)' },
+  tab: { fs: [13.1], fw: [800], h: [30, 36], radIn: ['999px'], activeBorder: true, why: '탭 0.82rem 800 높이 30 · ★ R135 I-1 안내 탭 = 같은 폭 한 줄 36 · 고르면 --accent 테두리(채우지 않음)' },
   choice: { fs: [12.8, 13.6], fw: [700], h: [28, 41], radIn: ['999px'], why: '하나 고르기(.seg · .preset) — ★ R133 휴대폰 방 설정 · 방 만들기 · 빠른 입장 옵션은 누르는 것 40px(docs/26 5절)' },
   row: { fs: [15], fw: [700], radIn: ['12px'], why: '목록 줄 15px 700 둥근 12(--radius-sm)' },
   input: { fs: [15, 14.4], radIn: ['12px'], why: '입력칸 15px 둥근 12 높이 44(정본 퀴즈 판 입력칸)' },
@@ -40,6 +40,8 @@ export function compareFamily(sig, where) {
     // ★ R131 E-3 — 창 아홉에서 나온 글 단추가 아닌 것: 두 줄 고르기 칸(모드 바꾸기 gb-mode-item) · 펼치는 문제 줄(fb-q) ·
     //   문제 📝 칩(qreport-btn — 정본 퀴즈 판 문제 머리 줄에 같은 꼴) · 사진 + 이름 줄(people-row — 친구 창 줄과 같은 꼴) · 번호판 키(numpad-key — 44 높이 누름 칸)
     if (role === 'button' && /(gb-mode-item|fb-q|qreport-btn|people-row|numpad-key)/.test(s.cls)) continue;
+    // ★ R135 — 두 줄 요약 칸(대결 | 분야 | 미니게임) · 끝 화면 숫자 칸 · 띠 줄 · 정원 −/+(40 동그라미) — 글 단추가 아니다
+    if (role === 'button' && /(sum-cell|solo-stat|solo-strip|cap-btn)/.test(s.cls)) continue;
     if (role === 'button' && s.iconOnly) role = 'icon-btn'; // 글 없는 아이콘 단추(정원 − · +)
     if (role === 'frame' && (!/(sheet-frame|modal|ach-all-modal|notices-pop)/.test(s.cls) || /mg-cat/.test(s.cls))) continue;
     const f = FAMILY[role];

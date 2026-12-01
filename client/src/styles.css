@@ -27,7 +27,7 @@
      카드 · 창 안쪽 여백 하나 · 카드 안 덩어리 사이 세로 간격 하나 · 설정 줄 이름 칸 폭 하나(방 대기 · 방 설정 창 · 방 만들기 · 설정 창) */
   --pad-card: 15px;
   --gap-block: 12px;
-  --label-w: 4.6em;
+  --label-w: 4em; /* "미니게임"(가장 긴 이름 · 네 글자)이 들어가는 폭 — 4.6em 은 노래 곡 수 알약을 360 에서 둘째 줄로 밀었다(r133) */
   /* ★★★ R135 F-7 ("통일성이 중요해") — 창 열림 · 닫힘 움직임 하나(휴대폰 = 아래에서 올라옴 · PC = 제자리에서 커짐) · 속도 하나 · 곡선 하나
      단추 옆 작은 칸(이모티콘 고르기 · 색 고르기 · 말풍선 · 토스트)은 창이 아니다 — pop-in 그대로 · 속도 하나(--pop-dur) */
   --win-dur: 220ms;
@@ -1854,6 +1854,7 @@ button.primary kbd {
 }
 .set-label {
   flex: 0 0 var(--label-w);
+  white-space: nowrap;
   color: var(--text-dim);
   font-size: 0.85rem;
   font-weight: 800;
@@ -1868,18 +1869,15 @@ button.primary kbd {
   display: grid;
   grid-auto-columns: minmax(0, 1fr);
   grid-auto-flow: column;
-  border: var(--bw) solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--surface-2);
-  overflow: hidden;
+  gap: 8px; /* docs/26 5절 — 누르는 것 사이 8px */
 }
 button.sum-cell {
   margin: 0;
   min-height: 48px;
   padding: 6px 4px;
-  border: 0;
-  border-radius: 0;
-  background: none;
+  border: var(--bw) solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
   box-shadow: none;
   display: flex;
   flex-direction: column;
@@ -1890,9 +1888,6 @@ button.sum-cell {
   font: inherit;
   min-width: 0;
   cursor: pointer;
-}
-button.sum-cell + button.sum-cell {
-  border-left: 1px solid var(--border);
 }
 button.sum-cell > small {
   font-size: 0.72rem;
@@ -3811,6 +3806,10 @@ button.people-row.pickable:focus-visible {
   padding-left: 6px;
   padding-right: 6px;
   text-align: center;
+}
+/* 줄 안 숫자 칸은 옆 알약과 같은 높이 */
+.settings .preset-row > .count-input {
+  align-self: stretch;
 }
 
 /* ★ R042 검수 — PC 에 👥 가 보였다(새 상단 버튼 규칙이 숨김을 덮음) → 넓은 화면에서는 숨긴다 */
@@ -12097,7 +12096,8 @@ button.solo-item kbd { font-size: 0.7rem; }
 .solo-explain-actions > button { margin: 0; min-height: 44px; height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
 .solo-explain-actions > .solo-side-btn { flex: 0 0 var(--solo-side-w, 108px); padding-left: 8px; padding-right: 8px; }
 .solo-explain-actions > .solo-main-btn { flex: 1 1 auto; min-width: 0; }
-:where(.ui-pc) .solo-explain-actions { --solo-side-w: 150px; }
+:where(.ui-pc) .solo-explain-actions { --solo-side-w: 11.5em; } /* PC = 단축키 글(Alt+P)까지 · 글자 크기를 따라 커진다(1920 에서 172px 넘침 — r135 M-7) */
+.solo-explain-actions > .solo-side-btn { min-width: 0; overflow: hidden; white-space: nowrap; }
 .solo-explain-actions kbd { margin-left: 2px; }
 .solo-next-dots { display: inline-flex; gap: 5px; }
 .solo-next-dots span { width: 8px; height: 8px; border-radius: 99px; background: var(--border); transition: background 120ms ease, transform 200ms var(--ease-pop); }

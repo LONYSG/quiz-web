@@ -233,7 +233,7 @@ export async function r127Flow(ctx, part = 'all') {
       const same = (a, b) => (mob ? near(a.b, b.b) && near(a.r, b.r) : near(a.y, b.y) && near(a.r, b.r));
       record(mob ? `★★ R127 → R135 ${label} ☰ → 메뉴가 화면 아래 끝 · 폭 가득` : `★★ R127 ${label} ☰ → 메뉴가 ☰ 단추 아래 · 오른쪽 끝 맞춤(가운데 아님)`, m?.id === menuId && (mob ? near(m.b, vw.h) && near(m.x, 0) && near(m.r, vw.w) : mb && near(m.y, mb.b + 6) && near(m.r, wantRight.r)), JSON.stringify({ m, mb, tools, vw }));
       const focusMenu = m?.focusIn;
-      await realClick(page, '.sheet[data-sheet] .sheet-close');
+      await realClick(page, '.sheet[data-sheet] .sheet-close, .sheet[data-sheet] [data-confirm-cancel]');
       await sleep(300);
       const after = await J(page, `({ open: document.querySelectorAll('.sheet[data-sheet]').length, focus: document.activeElement?.id ?? document.activeElement?.className ?? '' })`);
       record(`★ R127 ${label} 메뉴 — 열면 초점이 창 안 · [×] 로 닫히면 초점이 ☰ 로`, focusMenu && after.open === 0 && after.focus === menuBtn.replace('#', ''), JSON.stringify({ focusMenu, after }));
@@ -262,7 +262,7 @@ export async function r127Flow(ctx, part = 'all') {
         // 다시 그 창 → [×] 로 전부 닫힘
         await realClick(page, it.sel);
         await sleep(450);
-        await realClick(page, '.sheet[data-sheet] .sheet-close');
+        await realClick(page, '.sheet[data-sheet] .sheet-close, .sheet[data-sheet] [data-confirm-cancel]');
         await sleep(350);
         record(`★ R127 ${label} ${it.name} [×] → 전부 닫힘`, (await sheetNow(page)).length === 0, '');
         // 기기 뒤로가기 = [← 뒤로](메뉴) → 한 번 더 = 닫힘
@@ -297,7 +297,7 @@ export async function r127Flow(ctx, part = 'all') {
         await sleep(450);
         const w = await one(page);
         record(`★★ R127 ${label} ${it.name} — 자기 단추 아래 · 오른쪽 끝 맞춤 · 메뉴를 거치지 않아 [← 뒤로] 없음`, w && near(w.y, br.b + 6) && near(w.r, br.r) && !w.back && w.body > 0, JSON.stringify({ w, br }));
-        await realClick(page, '.sheet[data-sheet] .sheet-close');
+        await realClick(page, '.sheet[data-sheet] .sheet-close, .sheet[data-sheet] [data-confirm-cancel]');
         await sleep(300);
         record(`★ R127 ${label} ${it.name} [×] → 닫힘`, (await sheetNow(page)).length === 0, '');
       }

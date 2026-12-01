@@ -211,7 +211,7 @@ export async function soloFlow(ctx) {
   await realClick(H, '.solo-quit');
   await waitSel(H, '.confirm-modal[data-kind="solo-quit"]');
   await snap(H, 'r118-12-quit-pc-pastel');
-  await H.evaluate("document.querySelector('.confirm-modal[data-kind=\"solo-quit\"] .confirm-actions button')?.click()");
+  await H.evaluate("document.querySelector('.confirm-modal[data-kind=\"solo-quit\"] .confirm-actions button.primary')?.click()");
   await H.waitFor("document.querySelector('[data-solo=\"end\"]') !== null", 8000);
   await H.waitFor("document.querySelector('[data-solo-promo]') !== null", 3000).catch(() => false);
   const p2 = await ev(H, "document.querySelector('[data-solo-promo]')?.innerText ?? ''");
@@ -276,7 +276,7 @@ export async function soloFlow(ctx) {
   // 방을 나와 혼자 하기 진행 화면
   await H.evaluate("document.querySelector('button[aria-label=\"나가기\"]')?.click()");
   await sleep(300);
-  await H.evaluate("document.querySelector('.confirm-modal .confirm-actions button')?.click()");
+  await H.evaluate("document.querySelector('.confirm-modal .confirm-actions button.primary')?.click()");
   await H.waitFor("document.querySelector('[data-gb-solo]') !== null", 8000);
   const lobVals = await J(H, M(['[data-gb-together]']));
   await realClick(H, '[data-gb-solo]');
@@ -296,7 +296,7 @@ export async function soloFlow(ctx) {
   await shoot(H, 'r118-18-play-m390');
   await realClick(H, '.solo-quit');
   await waitSel(H, '.confirm-modal[data-kind="solo-quit"]');
-  await H.evaluate("document.querySelector('.confirm-modal[data-kind=\"solo-quit\"] .confirm-actions button')?.click()");
+  await H.evaluate("document.querySelector('.confirm-modal[data-kind=\"solo-quit\"] .confirm-actions button.primary')?.click()");
   await H.waitFor("document.querySelector('[data-solo=\"end\"]') !== null", 8000);
 
   for (const s of bots) s.disconnect();

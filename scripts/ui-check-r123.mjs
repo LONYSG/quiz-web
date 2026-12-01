@@ -208,7 +208,7 @@ export async function r123Flow(ctx) {
   // 방에서 나간다
   await H.evaluate("document.querySelector('button[aria-label=\"나가기\"]')?.click()");
   await sleep(300);
-  await H.evaluate("document.querySelector('.confirm-modal .confirm-actions button')?.click()");
+  await H.evaluate("document.querySelector('.confirm-modal .confirm-actions button.primary')?.click()");
   await sleep(800);
   H.close();
 

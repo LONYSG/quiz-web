@@ -237,6 +237,23 @@ ${await page.evaluate(TREE_JS)}`);
       await sleep(500);
       return ok;
     };
+    /** ★★★ R135 E — 대결 · 방식은 "방 설정" 창 안(요약 칸이 연다) */
+    const clickSetH = async (sel) => {
+      const here = await H.evaluate(`(() => { const b = document.querySelector(${JSON.stringify(sel)}); return !!(b && b.getClientRects().length); })()`);
+      let opened = false;
+      if (!here && (await H.evaluate("document.querySelector('[data-sum]') !== null"))) {
+        await H.evaluate("document.querySelector('[data-sum]')?.click()");
+        await H.waitFor("document.querySelector('.set-sheet') !== null", 3000).catch(() => false);
+        await sleep(300);
+        opened = true;
+      }
+      const ok = await clickH(sel);
+      if (opened) {
+        await H.evaluate("document.querySelector('.set-sheet .sheet-close')?.click()");
+        await sleep(300);
+      }
+      return ok;
+    };
     const guests = [];
     for (let i = 0; i < 3; i += 1) {
       const b = await botLogin(BASE, `${ACCOUNT_PREFIX}_r132q${i}`.toLowerCase(), `판봇${i}${short}`);
@@ -309,9 +326,9 @@ ${await page.evaluate(TREE_JS)}`);
         await touchDevice(H, 1280, 720, false);
         await sleep(300);
         await toLobby();
-        await clickH('[data-team-solo]');
+        await clickSetH('[data-team-solo]');
         if (team) {
-          await clickH('[data-team-toggle]');
+          await clickSetH('[data-team-toggle]');
           await clickH('[data-team-auto]');
         }
         await setCount(3);
@@ -351,7 +368,7 @@ ${await page.evaluate(TREE_JS)}`);
       if (want('quiz') || want('result')) await quizGame('퀴즈 판 · 방장 · 4명', { team: false });
       if (want('team')) await quizGame('퀴즈 판 · 팀전 · 4명', { team: true });
       await toLobby();
-      await clickH('[data-team-solo]');
+      await clickSetH('[data-team-solo]');
       // ── 일시정지(모두 끊김 → 방장이 돌아옴)
       if (want('pause')) {
         await setCount(2);
@@ -380,7 +397,7 @@ ${await page.evaluate(TREE_JS)}`);
       else {
         const code = await makeRoom('quiz', '노래 판 검사 방');
         await joinBots(code);
-        await clickH('[data-mode="song"]');
+        await clickSetH('[data-mode="song"]');
         await sleep(600);
         await clickH('[data-start-btn]');
         const ok = await H.waitFor("document.querySelector('.room')?.dataset.state === 'QUESTION_ACTIVE' && document.querySelector('.song-play') !== null", 25000);
