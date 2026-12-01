@@ -180,3 +180,14 @@
 - **보안 점검**(하위 에이전트 · 코드 읽기): SQL 주입 없음(값은 전부 `$n`) · XSS 싱크 없음 · argon2id · 세션 토큰은 해시만 저장 · 관리자 주소 없음 · 보안 헤더 · `npm audit` 0. **높음 1**: 깨진 쿠키나 넘치는 id 요청 한 번으로 서버 프로세스가 끝남(async 라우트 · unhandledRejection) → **MAIN R131 A**. 중간: 아이디만 알면 남의 계정을 계속 잠글 수 있음 · 초기화 비밀번호 0000 이 공개 저장소에 · 친구 신청으로 아이디 훑기 · 비밀번호 최소 4자 → R131 B. 밖에서 `/.env` · `/.git/config` 를 열면 200 이지만 내용은 첫 화면(SPA 되돌림 · 858바이트) — 비밀 파일은 안 나간다.
 - **기록**: 판 · 방 · 혼자 하기 · 미니게임 · 포인트 · 제보는 DB 에 시각과 함께. 안 남는 것 = 로그인 성공/실패 · 방 들어옴 · 오류 스택 · 방문 수 → R131 C(로그인 기록 표 · 스택 · `npm run activity`). 방문 수는 Cloudflare 대시보드(Analytics)에 있다.
 - systemd 보안 점수(`systemd-analyze security quizdojang`) 8.4 — 더 조일 수 있다(PrivateDevices · ProtectKernel* · RestrictAddressFamilies · SystemCallFilter). R131 실 반영 때 설계가 같이(한 줄씩 넣고 서버가 뜨는지 확인).
+
+## 13. 밖에서 닿는 길 = Tailscale · 네트워크 지킴이 [됨 2026-12-01]
+
+- **Tailscale**(찬종 계정 · 기기 둘: `quizdojang` 100.70.250.35 · 작업 PC `nt750xgr-a31a` 100.127.68.54): 작업 PC 가 집 밖(핫스팟 · 카페)이어도 `ssh quizdojang` 이 된다. 밖에 연 포트는 없다(공유기 포트 열기 안 함).
+  - 작업 PC `~/.ssh/config`: `Host quizdojang` = HostName 100.70.250.35(어디서든) · `Host quizdojang-lan` = quizdojang.local(집 안 예비 · Tailscale 이 죽었을 때). 열쇠 · HostKeyAlias 는 둘 다 같다. 앞 설정 사본 `~/.ssh/config.bak-20261201`.
+  - 서버 ufw: `22/tcp on tailscale0 ALLOW`(더함) · 집 안 192.168.0.0/16 의 22 는 그대로. SSH 는 여전히 열쇠만(비밀번호 로그인 꺼짐) — Tailscale 계정이 뚫려도 열쇠가 없으면 못 들어온다.
+  - 실 반영 · GEN 굴(`ssh -N -L 5435:127.0.0.1:5434 quizdojang`) · video-sync 전부 같은 이름 `quizdojang` 그대로 쓴다(지시서 고칠 것 없음).
+  - 찬종 몫(관리 화면 login.tailscale.com/admin): ① `quizdojang` 기기 "Disable key expiry"(안 하면 180일 뒤 서버가 Tailscale 에서 빠진다) ② Settings → Device approval 켜기 ③ 구글 계정 2단계 인증.
+  - 기기를 잃어버리면: 관리 화면에서 그 기기를 지운다 → 바로 끊긴다.
+- **네트워크 지킴이** `quizdojang-netwatch`(설치 스크립트 `ops/server/08-netwatch.sh` · 타이머 1분): 공유기에 ping → 2분 끊김 = `networkctl reconfigure` · 4분 = wpa · networkd 다시 시작 · 10분 = 다시 켜기(1시간에 한 번까지). 기록은 `/var/log/quizdojang-health.log` 에 같이.
+  - 까닭: 2026-12-01 15:49~21:02 주소(DHCP 임대 2시간)를 잃고 5시간 13분 내려감 — 게임 서버만 보던 `quizdojang-health` 는 가만히 있었다(docs/20 12-01 밤). 와이파이 칩 = Intel Centrino 6230(2012) · 신호 놓침이 몰려서 난다 → **랜선(enp2s0 · 꽂기만 하면 됨)이 근본 해결**.
