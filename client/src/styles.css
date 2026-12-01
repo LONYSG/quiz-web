@@ -13208,13 +13208,21 @@ button.pop-back {
   min-height: 0;
 }
 /* ── R134 B · C — 판 안: 단계 덩어리는 세로로 쌓이고 줄어들 수 있다 · 판마다 "그림 칸" 하나가 남는 높이를 받는다(낮으면 줄고 · 높으면 커짐) */
-:where(.ui-mobile) .room[data-state='MINIGAME'] .mg-card > :not(.mg-head) {
+:where(.ui-mobile) .room[data-state='MINIGAME'] .mg-card > :not(.mg-head, .song-sound) {
   min-height: 0;
   flex-shrink: 1;
+}
+/* 노래 소리 띠는 줄지 않는다(줄면 듣기 단추 줄이 아래 덩어리를 덮는다) */
+:where(.ui-mobile) .room[data-state='MINIGAME'] .mg-card > .song-sound {
+  flex-shrink: 0;
 }
 :where(.ui-mobile) .room[data-state='MINIGAME'] .mg-card > .quiz-stage {
   display: flex;
   flex-direction: column;
+}
+/* 판 진행 덩어리는 제 높이 그대로(줄어드는 것은 그림 칸 하나 — 빙고 판 · 풍선 · 원 …) · 안 그러면 안내 글이 제 칸보다 작게 눌려 아래로 넘친다(빙고 24px) */
+:where(.ui-mobile) .room[data-state='MINIGAME'] .mg-card > .quiz-stage > :is(.circle-bar, .topic-title, .topic-scope, .quiz-num, .topic-form, .quiz-num-help, .which-stem, .quiz-ask, .photo-hint) {
+  flex-shrink: 0;
 }
 /* 안내(규칙) — 그림이 남는 높이에 맞춰 준다(폭 150 까지) */
 :where(.ui-mobile) .room[data-state='MINIGAME'] .mg-rules {
@@ -13224,7 +13232,7 @@ button.pop-back {
 }
 :where(.ui-mobile) .room[data-state='MINIGAME'] .mg-rules-art {
   flex: 0 1 auto;
-  width: min(150px, max(64px, 100cqh - 250px));
+  width: min(150px, max(56px, 100cqh - 275px));
 }
 /* 노래 소리 크기 — 휴대폰은 누르는 높이 40(docs/26 5절 · 막대 모양은 그대로) */
 :where(.ui-mobile) .song-vol input[type='range'] {
@@ -13352,17 +13360,35 @@ button.pop-back {
     gap: 2px;
   }
   /* 사진 공개(사진 이름 · 사진 몇 년도 · 얼마게요 …)도 낮은 판에서는 그림 옆에 글 */
-  .room[data-state='MINIGAME'] .mg-card .mg-result > .quiz-reveal {
+  .room[data-state='MINIGAME'] .mg-card .mg-result > .quiz-reveal:not(.wp-reveal) {
     flex-direction: row;
     align-items: center;
     gap: 10px;
   }
-  .room[data-state='MINIGAME'] .mg-card .mg-result > .quiz-reveal > :first-child {
+  .room[data-state='MINIGAME'] .mg-card .mg-result > .quiz-reveal:not(.wp-reveal) > :first-child {
     flex: none;
   }
-  .room[data-state='MINIGAME'] .mg-card .mg-result > .quiz-reveal > :not(:first-child) {
+  .room[data-state='MINIGAME'] .mg-card .mg-result > .quiz-reveal:not(.wp-reveal) > :not(:first-child) {
     flex: 1 1 0;
     min-width: 0;
+  }
+  /* 빙고 채우기 — 기본 안내 글("남이 많이 고를 …")은 낮은 판에서 뺀다(안내 단계 규칙 줄에 같은 뜻 · 브리프 B-1 ① 설명 글은 안내로) · 맞음/틀림 알림은 그대로 */
+  .room[data-state='MINIGAME'] .bingo-stage .quiz-num-help.topic-fb.dim {
+    display: none;
+  }
+  /* 안내(규칙) — 낮은 판에서는 그림을 왼쪽 작은 칸에 두고 글을 옆에(PC 꼴 · 위아래로 쌓으면 노래 판은 소리 띠까지 더해 37px 넘쳤다 · 좁힌 그림 칸에서 "퀴즈류" 딱지가 두 줄로 꺾였다) */
+  .room[data-state='MINIGAME'] .mg-card .mg-rules {
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+    gap: 12px;
+  }
+  .room[data-state='MINIGAME'] .mg-card .mg-rules-art {
+    width: 76px;
+  }
+  /* 다른 하나 공개 — 작은 격자(200)를 판 칸 높이에 맞춤 */
+  .room[data-state='MINIGAME'] .mg-card .mg-result .oddone-grid.small {
+    width: min(200px, calc(100cqh - 270px));
   }
   /* 문항 그림 + 글(얼마게요 · 빅맥 · 얼마나 될까)은 낮은 판에서 나란히(그림이 글 위에 한 줄을 따로 먹지 않게) */
   .quiz-stage .quiz-q {
@@ -13386,7 +13412,7 @@ button.pop-back {
 }
 /* 다른 하나 — 정사각 격자를 판 칸 높이에 맞춤 · 칸 사이 8(docs/26 5절) */
 :where(.ui-mobile) .room[data-state='MINIGAME'] .oddone-stage .oddone-grid {
-  width: min(calc(100% + 24px), calc(100cqh - 90px));
+  width: min(calc(100% + 24px), calc(100cqh - 100px));
   margin-inline: auto;
   gap: 8px;
 }
@@ -13454,15 +13480,43 @@ button.pop-back {
   height: clamp(120px, calc(100cqh - 260px), 300px);
 }
 /* ★★ R134 D-1 — 휴대폰에서 40px 아래로 남은 누르는 것(R133 ⑥ 목록 · docs/26 5절): 위 막대 단추 35 → 40 · 결과 "이번 판 문제" · 로그인 · 가입 아래 줄 */
-:where(.ui-mobile) :is(.room-tools > button, .room-tools > .gb-menu, .room-tools > .invite > button, .room-tools > .rename > button, .room-tools > .prefs > .prefs-toggle, .gb-head .room-title > .gb-back) {
+:where(.ui-mobile) :is(.room-tools > button, .gb-tools > button, .gb-tools > .social > #friends-btn, .room-tools > .social > #friends-btn, .room-tools > .gb-menu, .room-tools > .invite > button, .room-tools > .rename > button, .room-tools > .prefs > .prefs-toggle, .gb-head .room-title > .gb-back) {
+  /* docs/26 5절 = 높이 40 · 폭은 옛 2.3em(35) 그대로 — 폭까지 40 으로 하면 판 중 방장 막대에서 방 제목이 7.7자(R133 · R135 M-1 "방 제목 8자")
+     옆 여백도 0.7em → 0.5em(높이가 5 커진 만큼 제목 자리를 지킨다) */
   height: 40px;
-  min-width: 40px;
+  padding-inline: 0.5em;
 }
-:where(.ui-mobile) button.fb-result-head {
-  min-height: 40px;
+/* 결과 "이번 판 문제" · 로그인 · 가입 아래 줄 — 360×600(가장 낮은 휴대폰)에서는 40 으로 키우면 팀전 결과 17px · 가입 3px 넘친다(R132 게이트) → 높이 620 넘는 휴대폰만 */
+@media (min-height: 621px) {
+  :where(.ui-mobile) button.fb-result-head {
+    min-height: 40px;
+  }
+  :where(.ui-mobile) :is(.report-link .link-btn, .yt-row .yt-link, .prefs > .prefs-toggle) {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+  }
 }
-:where(.ui-mobile) :is(.report-link .link-btn, .yt-row .yt-link, .prefs > .prefs-toggle) {
-  min-height: 40px;
-  display: inline-flex;
-  align-items: center;
+/* ★★ R134 D-3 — "문제 모자람" 알림(지금 낼 수 있는 문제 …)은 R132 · R135 때 시험 DB 로 못 만들어 못 잼 → 처음 재니 PC 에서 마지막 줄이 한두 낱말(M-5 고아 줄 177/816px)
+   → R135 F-4 의 정해진 문장과 같은 규칙(낱말 안에서 안 끊고 줄 길이를 고르게) */
+.settings .notice-line {
+  word-break: keep-all;
+  text-wrap: balance;
+}
+/* 안내 그림의 갈래 딱지(퀴즈류 …)는 한 줄 */
+.mg-rules-art .quiz-rules-tag {
+  white-space: nowrap;
+}
+/* ★★ R134 D-1 예외 — 가장 낮은 휴대폰(높이 ≤ 620)의 결과 화면만 위 막대 단추를 옛 높이(2.3em = 35)로: 40 이면 팀전 결과가 4px 넘친다(R132 게이트 · 결과 카드는 R132 에서 이미 맞춘 화면) — 브리프 D-1 "안 되면 막대만 남기고 까닭 보고" */
+@media (max-height: 620px) {
+  :where(.ui-mobile) .room[data-state='GAME_RESULT'] :is(.room-tools > button, .room-tools > .social > #friends-btn, .room-tools > .gb-menu, .room-tools > .invite > button, .room-tools > .rename > button, .room-tools > .prefs > .prefs-toggle) {
+    height: 2.3em;
+  }
+}
+/* ★★ R134 D-3 — "문제 모자람" 알림(두 문장 두 줄)이 뜬 방 대기는 가장 낮은 휴대폰에서 8px 넘쳤다(처음 잰 상태 · 코드 방 360×600)
+   → 그 상태 · 그 높이에서만 설정 카드 덩어리 사이 토큰을 좁힌다(R135 0-2 — 토큰 값만) */
+@media (max-height: 620px) {
+  :where(.ui-mobile) .room .settings:has(.avail-line) {
+    --gap-block: 6px;
+  }
 }

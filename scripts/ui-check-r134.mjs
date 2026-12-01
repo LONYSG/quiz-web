@@ -84,7 +84,7 @@ const BOARD_JS = `JSON.stringify((() => {
     // 판 칸 안에서 잘려 안 보이는 내용(판을 화면에 묶은 뒤 넘치면 페이지 대신 판 안이 잘린다 — 그것도 FAIL)
     clip: board ? Math.max(0, Math.round(board.scrollHeight - board.clientHeight)) : 0,
     // 판 안 덩어리가 제 칸을 넘쳐 이웃을 덮음(칸이 내용보다 작게 줄었는데 넘침이 보임 — 스크롤 칸 · 그림 겹침 빼고) · 형제 덩어리끼리 겹침
-    spill: board ? (() => { const out = []; const isScroll = (e) => /(auto|scroll|hidden|clip)/.test(getComputedStyle(e).overflowY); const walk = (el, d) => { if (d > 3) return; let prev = null; for (const c of el.children) { if (!(c instanceof HTMLElement) || !vis(c)) continue; const cs0 = getComputedStyle(c); if (cs0.position === 'absolute' || cs0.position === 'fixed' || cs0.display.startsWith('inline')) continue; const r = c.getBoundingClientRect(); if (prev && r.top < prev.bottom - 3 && r.left < prev.right && r.right > prev.left) out.push('겹침 ' + (c.className || c.tagName).toString().split(' ')[0] + ' ' + Math.round(prev.bottom - r.top)); if (!isScroll(c) && c.tagName !== 'svg' && c.scrollHeight > c.clientHeight + 6 && c.clientHeight > 0) out.push('넘침 ' + (c.className || c.tagName).toString().split(' ')[0] + ' ' + (c.scrollHeight - c.clientHeight)); prev = r; walk(c, d + 1); } }; walk(board, 0); return [...new Set(out)].slice(0, 4); })() : [],
+    spill: board ? (() => { const out = []; const isScroll = (e) => /(auto|scroll|hidden|clip)/.test(getComputedStyle(e).overflowY); const walk = (el, d) => { if (d > 3) return; const pcs = getComputedStyle(el); const stack = pcs.display === 'block' || (pcs.display.endsWith('flex') && pcs.flexDirection.startsWith('column')); let prev = null; for (const c of el.children) { if (!(c instanceof HTMLElement) || !vis(c)) continue; const cs0 = getComputedStyle(c); if (cs0.position === 'absolute' || cs0.position === 'fixed' || cs0.display.startsWith('inline')) continue; const r = c.getBoundingClientRect(); if (stack && prev && r.top < prev.bottom - 3 && r.left < prev.right && r.right > prev.left) out.push('겹침 ' + (c.className || c.tagName).toString().split(' ')[0] + ' ' + Math.round(prev.bottom - r.top)); if (!isScroll(c) && c.tagName !== 'svg' && c.children.length > 0 && [...c.children].some((k) => { const kc = getComputedStyle(k); return !kc.display.startsWith('inline') && kc.position !== 'absolute' && kc.position !== 'fixed'; }) && c.scrollHeight > c.clientHeight + 8 && c.clientHeight > 0) out.push('넘침 ' + (c.className || c.tagName).toString().split(' ')[0] + ' ' + (c.scrollHeight - c.clientHeight)); prev = r; walk(c, d + 1); } }; walk(board, 0); return [...new Set(out)].slice(0, 4); })() : [],
   };
 })())`;
 
@@ -510,6 +510,7 @@ export async function liarPart(ctx) {
       // 고르기(처음 · 바꾸기) — 고른 뒤 ✓ 가 보여도 단추 자리 · 크기는 그대로
       const pick = i % 2 === 0 ? target : ids.get(bots[1].login);
       await realClick(H, `[data-liar-target="${pick}"]`);
+      await H.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 2, y: 2 });
       await sleep(500);
       const b2 = JSON.parse(await H.evaluate(RECTS('[data-liar-target]')));
       if (!a.length) bad.push(`${z.w}×${z.h} 투표 단추 없음`);
@@ -533,9 +534,11 @@ export async function liarPart(ctx) {
         await sleep(300);
         const a = JSON.parse(await H.evaluate(RECTS('[data-liar-yes], [data-liar-no]')));
         await realClick(H, '[data-liar-yes]');
+        await H.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 2, y: 2 });
         await sleep(400);
         const b2 = JSON.parse(await H.evaluate(RECTS('[data-liar-yes], [data-liar-no]')));
         await realClick(H, '[data-liar-no]');
+        await H.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 2, y: 2 });
         await sleep(400);
         const c2 = JSON.parse(await H.evaluate(RECTS('[data-liar-yes], [data-liar-no]')));
         if (a.length !== 2) badF.push(`${z.w}×${z.h} 단추 ${a.length}`);

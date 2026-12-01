@@ -151,17 +151,26 @@ export const M135_JS = `JSON.stringify((() => {
   const FIXED = '[data-fixed-text], .confirm-note, .confirm-title, .solo-pause-note, .paused-card p, .paused p.note, .modal p.note, .sheet-frame p.note, .info-list li, .gb-lock p, .notice-line';
   for (const e of document.querySelectorAll(FIXED)) {
     if (!vis(e) || e.closest(SKIP)) continue;
-    const rg = document.createRange(); rg.selectNodeContents(e);
-    // 줄 = 세로 가운데가 앞 줄의 위아래 안에 드는 상자 묶음(테두리 · 안쪽 여백이 있는 kbd 같은 상자도 같은 줄)
-    const qs = [...rg.getClientRects()].filter((q) => q.width >= 1 && q.height >= 1).map((q) => ({ l: q.left, r: q.right, t: q.top, b: q.bottom, c: (q.top + q.bottom) / 2 })).sort((a, b) => a.c - b.c);
-    const lines = [];
-    for (const q of qs) { const L = lines[lines.length - 1]; if (L && q.c <= L.b) { L.l = Math.min(L.l, q.l); L.r = Math.max(L.r, q.r); L.b = Math.max(L.b, Math.min(q.b, L.t + (L.b - L.t) * 1.5)); } else lines.push({ ...q }); }
-    if (lines.length < 2) continue;
-    const ws = lines.map((L) => L.r - L.l);
+    // ★★ R134 — 글쓴이가 <br> 로 나눈 문장은 문장마다 따로 잰다(나눈 줄은 고아 줄이 아니다 · 그 문장 안에서 꺾여 생긴 끝줄만 본다 — 문제 모자람 알림 두 문장)
+    const brs = [...e.querySelectorAll('br')];
+    const segs = [];
+    if (!brs.length) { const rg = document.createRange(); rg.selectNodeContents(e); segs.push(rg); }
+    else {
+      let from = null;
+      for (const br of [...brs, null]) { const rg = document.createRange(); if (from) rg.setStartAfter(from); else rg.setStart(e, 0); if (br) rg.setEndBefore(br); else rg.setEnd(e, e.childNodes.length); segs.push(rg); from = br; }
+    }
     const cs = getComputedStyle(e);
     const inner = e.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    const last = ws[ws.length - 1];
-    if (inner > 0 && last < inner * 0.25) bad.push('M-5 고아 줄 ' + nm(e) + ' "' + tx(e) + '…" 마지막 줄 ' + Math.round(last) + '/' + Math.round(inner) + 'px');
+    for (const rg of segs) {
+      // 줄 = 세로 가운데가 앞 줄의 위아래 안에 드는 상자 묶음(테두리 · 안쪽 여백이 있는 kbd 같은 상자도 같은 줄)
+      const qs = [...rg.getClientRects()].filter((q) => q.width >= 1 && q.height >= 1).map((q) => ({ l: q.left, r: q.right, t: q.top, b: q.bottom, c: (q.top + q.bottom) / 2 })).sort((a, b) => a.c - b.c);
+      const lines = [];
+      for (const q of qs) { const L = lines[lines.length - 1]; if (L && q.c <= L.b) { L.l = Math.min(L.l, q.l); L.r = Math.max(L.r, q.r); L.b = Math.max(L.b, Math.min(q.b, L.t + (L.b - L.t) * 1.5)); } else lines.push({ ...q }); }
+      if (lines.length < 2) continue;
+      const ws = lines.map((L) => L.r - L.l);
+      const last = ws[ws.length - 1];
+      if (inner > 0 && last < inner * 0.25) { bad.push('M-5 고아 줄 ' + nm(e) + ' "' + tx(e) + '…" 마지막 줄 ' + Math.round(last) + '/' + Math.round(inner) + 'px'); break; }
+    }
   }
   // ── M-6 창 자리 · M-6b 창 움직임(열린 창마다 — 갈래는 게이트 쪽이 견준다)
   const win = [];
