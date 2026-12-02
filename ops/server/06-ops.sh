@@ -97,6 +97,7 @@ R=$(grep -c . /var/log/quizdojang-health.log 2>/dev/null || echo 0); echo "  저
 DK=/dev/$(lsblk -ndo PKNAME "$(findmnt -no SOURCE /)")  # 켤 때마다 sda/sdb 가 바뀔 수 있다(카드 리더) — / 가 있는 디스크를 찾는다
 SM=$(smartctl -H $DK 2>/dev/null | awk -F: '/overall-health/{gsub(/ /,"",$2); print $2}'); RS=$(smartctl -A $DK 2>/dev/null | awk '$2=="Reallocated_Sector_Ct"{print $10}'); PS=$(smartctl -A $DK 2>/dev/null | awk '$2=="Current_Pending_Sector"{print $10}')
 [ "$SM" = PASSED ] && [ "${RS:-0}" = 0 ] && [ "${PS:-0}" = 0 ] && ok "디스크 건강(SMART $SM · 재할당 ${RS:-?} · 대기 ${PS:-?})" || bad "디스크 건강 확인 필요(SMART ${SM:-?} · 재할당 ${RS:-?} · 대기 ${PS:-?})"
+O=/var/lib/quizdojang-offsite; if [ -f $O/fail ]; then bad "클라우드 백업 실패 · $(cut -d" " -f2- $O/fail)"; elif [ -f $O/ok ] && [ $(( $(date +%s) - $(cut -d" " -f1 $O/ok) )) -lt 129600 ]; then ok "클라우드 백업 · $(cut -d" " -f2- $O/ok)"; else bad "클라우드 백업 36시간 넘게 안 됨(quizdojang-offsite)"; fi  # quizdojang-offsite (10 이 깖)
 [ -f /var/run/reboot-required ] && echo "  ※ 보안 업데이트로 재부팅 대기 중(새벽 5시에 저절로)"
 ip -br a | awk '$2=="UP"{print "  네트워크 "$1" "$3}'
 C
