@@ -99,6 +99,8 @@ export const avatarUploads = new WindowCounter(60_000, S.avatarPerMinute);
 export const clientErrorsByIp = new WindowCounter(60_000, S.clientErrorPerIpMinute);
 export const signupHour = new WindowCounter(60 * 60_000, S.signupPerIpHour);
 export const signupDay = new WindowCounter(24 * 60 * 60_000, S.signupPerIpDay);
+// ★★ R136 B-2 — 가입 **시도** IP 마다 시간당(형식이 맞으면 · 겹침으로 끝나도 센다) — 비밀번호 계산 전에 본다
+export const signupTryHour = new WindowCounter(60 * 60_000, S.signupTryPerIpHour);
 export const hashGate = new Gate(S.hashConcurrency, S.hashQueue);
 
 export const BUSY_MESSAGE = '지금 사람이 많아요. 잠시 뒤 다시 해 주세요.';

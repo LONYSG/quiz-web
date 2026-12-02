@@ -911,7 +911,8 @@ function R053Result({ view, mine, decimals }: { view: MinigameView; mine: Miniga
   }
   if (view.key === 'oddone') {
     const size = Number(p.size ?? 4);
-    const oddIndex = Number(p.oddIndex ?? 0);
+    // ★★ R136 B-4 — 정답 칸은 정답 공개 때 reveal 로 온다(params 에는 판 진행 중에만)
+    const oddIndex = Number(view.round?.reveal?.oddIndex ?? p.oddIndex ?? 0);
     return (
       <div className="mg-r051-result oddone-result">
         <div className="oddone-grid small" style={{ gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))` }} aria-hidden="true">

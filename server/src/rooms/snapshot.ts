@@ -438,7 +438,8 @@ function buildQuestionView(
     hintRevealed: revealed,
     generalHint: generalRevealed ? q.generalHint : null,
     hasGeneralHint: q.generalHint !== null,
-    questionId: q.questionId,
+    // ★★ R136 B-6 — 판정 전에는 겉 번호(정답 공개 뷰는 진짜 번호)
+    questionId: room.state === 'QUESTION_RESOLVED' ? q.questionId : q.publicId,
     song: q.song && room.site === 'friend' ? { previewUrl: q.song.entry.previewUrl, cover: q.song.entry.cover, durationMs: q.song.durationMs } : null,
     video: q.video ? { badge: true } : null,
   };

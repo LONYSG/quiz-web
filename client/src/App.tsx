@@ -174,12 +174,15 @@ export default function App() {
 
   // ── 인증되면 소켓을 연다
   const mustChange = Boolean(account?.mustChangePassword);
+  // ★★ R136 B-1 — 이 탭이 로그아웃하는 중(서버의 session.revoked 를 이 탭은 무시한다)
+  const loggingOut = useRef(false);
   useEffect(() => {
     // ★ R043 A-4 — 관리자가 초기화한 계정은 새 비밀번호를 정하기 전에는 소켓도 열지 않는다
     if (!account || mustChange) {
       setSocket(null);
       return undefined;
     }
+    loggingOut.current = false;
     // ★ 접속 주소를 하드코딩하지 않는다. 같은 오리진에 붙는다.
     const s = io({ transports: ['websocket', 'polling'] });
     setSocket(s);
@@ -188,6 +191,11 @@ export default function App() {
     // ★ R061 — 제보에 붙일 최근 소켓 이벤트 이름 20개(내용 없이)
     const untrack = trackReportEvents(s);
     s.on('connect', sendDevice);
+    // ★★ R136 B-1 — 서버가 세션이 없어졌다고 끊으면(다른 탭에서 로그아웃 · 관리자 비밀번호 초기화) 처음 화면으로(로그인).
+    //   이 탭이 로그아웃하는 중이면 doLogout 이 화면을 바꾼다 — 다시 읽지 않는다
+    s.on('session.revoked', () => {
+      if (!loggingOut.current) window.location.replace('/');
+    });
     window.addEventListener('qw:ui-mode', sendDevice);
     // ★★ R041 — 페이지를 떠나면(다른 주소 · 뒤로 가기 · 탭 닫기) 소켓을 **직접** 닫는다.
     //   원인 (ui-check 실측): 브라우저가 떠난 페이지를 뒤로 가기 캐시(bfcache)에 얼려 두면 소켓이 열린 채 남아
@@ -364,6 +372,7 @@ export default function App() {
   const dismissToast = useCallback(() => setNotice(null), []);
 
   const doLogout = useCallback(async () => {
+    loggingOut.current = true;
     try {
       await logout();
     } catch (err) {
@@ -404,7 +413,7 @@ export default function App() {
     // ★ R063 (D-256) — 맥락 줄은 사람 말로 · 번호가 없는 화면(로비 · 대기실 · 로그인 · 창)은 빈 줄 → 창에서 숨긴다
     // ★★★ R135 A-2 (찬종 12-01 "문제 고유 번호는 일반인에게 공개할 필요는 없을거 같은데? 공간만 차지하고 의미 없으니까 빼") — 보이는 줄에서는 번호를 뺀다(보내는 데이터의 questionId 는 그대로)
     const label = mg
-      ? [`미니게임 ${mgName}`, mg.round?.itemId && `(${mg.round.itemId})`].filter(Boolean).join(' ')
+      ? [`미니게임 ${mgName}`, mg.round?.itemId && !mg.round.itemId.startsWith('run-') && `(${mg.round.itemId})`].filter(Boolean).join(' ')
       : st === 'QUESTION_ACTIVE' && q
         ? `문제 ${q.index}`
         : st === 'QUESTION_RESOLVED' && q

@@ -104,6 +104,17 @@ describe('Origin 허용', () => {
     expect(originAllowed('https://x.trycloudflare.com.evil.example', null)).toBe(false);
     expect(originAllowed('null', null)).toBe(false);
   });
+  it('★★ R136 B-3 — 실 서버(PUBLIC_HOSTNAME 있음): https · 포트 없음만 — http · 다른 포트는 같은 이름이라도 거부', () => {
+    expect(originAllowed('https://quizdojang.com', 'quizdojang.com')).toBe(true);
+    expect(originAllowed('https://quizdojang.com:443', 'quizdojang.com')).toBe(true); // URL 이 기본 포트를 지운다
+    expect(originAllowed('http://quizdojang.com', 'quizdojang.com')).toBe(false);
+    expect(originAllowed('https://quizdojang.com:8443', 'quizdojang.com')).toBe(false);
+    expect(originAllowed('http://www.quizdojang.com:8080', 'quizdojang.com')).toBe(false);
+    expect(originAllowed('https://beta.quizdojang.com', 'quizdojang.com', 'beta.quizdojang.com')).toBe(true);
+    expect(originAllowed('http://beta.quizdojang.com', 'quizdojang.com', 'beta.quizdojang.com')).toBe(false);
+    // 개발 · 검사(localhost)는 그대로
+    expect(originAllowed('http://localhost:3001', 'quizdojang.com', null, 'localhost:3001')).toBe(true);
+  });
   it('★ R131 B-5 — 실 서버(PUBLIC_HOSTNAME 있음): 임시 주소 거부 · localhost Origin 은 localhost 로 바로 온 요청만 · 베타 주소 허락', () => {
     expect(originAllowed('https://abc-def-1.trycloudflare.com', 'quizdojang.com')).toBe(false);
     expect(originAllowed('http://localhost:3000', 'quizdojang.com', null, 'quizdojang.com')).toBe(false);

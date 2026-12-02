@@ -20,6 +20,11 @@ export function bindIo(server: Server): void {
   io = server;
 }
 
+/** ★ R136 B-1 — 붙어 있으면 io(HTTP 라우트가 소켓을 끊을 때 · 검사에서는 null) */
+export function ioIfBound(): Server | null {
+  return io;
+}
+
 /** ★ R116 — 공방 목록 묶음 방송에 쓴다(묶음 이름 dir:<자리>:<종류>) */
 export function ioServer(): Server {
   return requireIo();

@@ -36,7 +36,7 @@ const NOW = Date.now();
 
 function cq(): CurrentQuestion {
   return {
-    epoch: 3, index: 1, questionId: '10', text: '야구장에서 선수들이 대기하는 곳은?', categoryName: '스포츠',
+    epoch: 3, index: 1, questionId: '10', publicId: 'q-test', text: '야구장에서 선수들이 대기하는 곳은?', categoryName: '스포츠',
     answersNorm: new Set(['더그아웃', '덕아웃']), displayAnswer: '더그아웃', answersRaw: ['더그아웃', '덕아웃'],
     hint: 'ㄷㄱㅇㅇ', hintPushed: false, generalHint: null, generalHintPushed: false, explanation: null,
     experiencedAccountIds: new Set(), startedAt: NOW, endsAt: NOW + RULES.QUESTION_DURATION_MS, resolved: false,

@@ -192,6 +192,15 @@ const SCENARIO_ENV = {
     SEC_SOCKET_PER_ACCOUNT: '3',
     SEC_ANON_SOCKET_MS: '1500',
     SEC_ROOM_CREATE_PER_ACCOUNT: '3',
+    // ★★★ R136 — 실 서버와 같은 한 주소 설정(Origin 검사가 https · 포트까지 보는 조건) · 공방(목록 · 차단) · 새 한도를 작게 · 미니게임 단계 넘기기(검사용)
+    SITE_ONE: '1',
+    PUBLIC_HOSTNAME: 'quizdojang.test',
+    GONGBANG: '1',
+    SEC_SESSION_RECHECK_MS: '1000',
+    SEC_SIGNUP_TRY_PER_IP_HOUR: '8',
+    SEC_ACCOUNT_CACHE_IDLE_MS: '1500',
+    MINIGAME_TEST_STEP: '1',
+    MINIGAME_MAX_ROUNDS: '1',
   },
 };
 // ★★ R123 — 검사 서버는 기본으로 콘텐츠 줄이기를 끈다(TRIM_OFF=1 — 미니게임만 · 주제 고르기 · 노래 연대/장르 같은 옛 경로를 그대로 시험한다).
@@ -1093,6 +1102,16 @@ async function activeQuestionCount() {
     );
     return r.rows[0].n;
   });
+}
+
+/** ★★ R136 B-6 — 판 중 겉 번호(문항 q… · 항목 run-…) → 진짜 번호(검사 서버의 /debug/alias — 이 PC 자신만). 이미 진짜 번호면 그대로 */
+async function realIdOf(kind, id) {
+  if (id === null || id === undefined) return id;
+  const s = String(id);
+  if ((kind === 'question' && /^\d+$/.test(s)) || (kind === 'item' && !s.startsWith('run-'))) return s;
+  const r = await fetch(`${BASE}/debug/alias/${kind}/${encodeURIComponent(s)}`);
+  const j = await r.json().catch(() => ({}));
+  return j.real ?? null;
 }
 
 async function makeBots(n) {
@@ -5116,9 +5135,12 @@ async function scenarioPwReset() {
   log('\n[2] ★★ 관리자 초기화 → 0000 + 바꿔야 함');
   expect('★ 대상 계정 가입', (await post('/api/auth/signup', { loginId: target, password: 'origpw1', nickname: `P1${stamp}` })).status, 200);
   const { execFileSync } = await import('node:child_process');
-  execFileSync(process.execPath, ['scripts/reset-password.mjs', target], { cwd: ROOT, stdio: 'ignore' });
-  const l1 = await post('/api/auth/login', { loginId: target, password: '0000' });
-  expect('★★ 초기화 뒤 0000 으로 로그인된다', l1.status, 200);
+  // ★ R136 — R131 B-2 부터 임시 비밀번호는 0000 이 아니라 초기화마다 무작위(스크립트가 한 번 찍는다) → 찍힌 값을 읽는다(옛 단정은 R131 뒤로 늘 FAIL)
+  const out = execFileSync(process.execPath, ['scripts/reset-password.mjs', target], { cwd: ROOT, encoding: 'utf8' });
+  const temp = /임시 비밀번호:\s+(\S+)/.exec(out)?.[1] ?? '';
+  expectTrue('★ 초기화가 임시 비밀번호를 찍는다(무작위 · 0000 아님)', temp.length >= 4 && temp !== '0000', temp ? '(찍힘)' : out.slice(0, 200));
+  const l1 = await post('/api/auth/login', { loginId: target, password: temp });
+  expect('★★ 초기화 뒤 임시 비밀번호로 로그인된다', l1.status, 200);
   expect('★★★ 초기화한 계정 — 재설정 표시가 있다', l1.json.account?.mustChangePassword, true);
   const bot = new Bot('pw1');
   bot.cookie = l1.cookie;
@@ -7029,7 +7051,9 @@ async function scenarioMgAngle() {
 //   [C~G] 게임마다 입력 · 점수 식 · 순위 · 미입력 · 정답은 공개 때만
 // -----------------------------------------------------------------------------
 async function mgqAnswer(itemId) {
-  return withDb(async (c) => (await c.query(`SELECT game, payload FROM minigame_items WHERE item_id = $1`, [itemId])).rows[0]);
+  // ★★ R136 B-6 — 판 중 itemId 는 겉 번호(run-…) → 진짜 번호로
+  const real = await realIdOf('item', itemId);
+  return withDb(async (c) => (await c.query(`SELECT game, payload FROM minigame_items WHERE item_id = $1`, [real])).rows[0]);
 }
 async function mgqProduct(pid) {
   return withDb(async (c) => (await c.query(`SELECT payload FROM minigame_products WHERE product_id = $1`, [pid])).rows[0]?.payload);
@@ -7293,7 +7317,7 @@ async function scenarioMgQuiz() {
         const maxYear = new Date().getUTCFullYear();
         const guess = bot === b1 ? it.year : bot === b2 ? (it.year + 7 <= maxYear ? it.year + 7 : it.year - 7) : Math.max(1800, it.year - 40);
         const range = it.yearKind === 'circa' ? it.yearRange : null;
-        want.set(`${bot.loginId}|${mg.round.itemId}`, sh.photoyearError(guess, it.year, range));
+        want.set(`${bot.loginId}|${await realIdOf('item', mg.round.itemId)}`, sh.photoyearError(guess, it.year, range));
         if (bot === b3) return [{ delayMs: 100, input: { value: 1799, elapsedMs: 100 } }, { delayMs: 200, input: { value: new Date().getUTCFullYear() + 1, elapsedMs: 200 } }, { delayMs: 400, input: { value: guess, elapsedMs: 400 } }];
         return { delayMs: bot === b1 ? 300 : 500, input: { value: guess, elapsedMs: bot === b1 ? 300 : 500 } };
       });
@@ -8563,7 +8587,7 @@ async function mgOxTen(bots, host) {
       if (b.__mgDone.has(k)) return;
       b.__mgDone.add(k);
       void (async () => {
-        const id = mg.round.itemId;
+        const id = await realIdOf('item', mg.round.itemId);
         const it = items.get(id) ?? (await withDb(async (c) => (await c.query(`SELECT payload FROM minigame_items WHERE item_id = $1`, [id])).rows[0]?.payload ?? null));
         items.set(id, it);
         const r = mg.roundIndex;
@@ -8676,7 +8700,7 @@ async function mgSongPair(bots, host) {
       if (b.__mgDone.has(k)) return;
       b.__mgDone.add(k);
       void (async () => {
-        const id = mg.round.itemId;
+        const id = await realIdOf('item', mg.round.itemId);
         const it = items.get(id) ?? (await songItem(id));
         items.set(id, it);
         const r = mg.roundIndex;
@@ -9657,7 +9681,7 @@ async function scenarioRate() {
   let snapKeys = null;
   for (let i = 1; i <= 3; i += 1) {
     await rh.waitFor(() => rh.snapshot?.room.state === 'QUESTION_ACTIVE' && rh.snapshot.question?.index === i, 30000, `문제 ${i}`);
-    qids.push(String(rh.snapshot.question.questionId));
+    qids.push(String(await realIdOf('question', rh.snapshot.question.questionId)));
     const [ans] = await answersForText(rh.snapshot.question.text);
     rh.chat(ans);
     await rh.waitFor(() => rh.snapshot?.room.state === 'QUESTION_RESOLVED' && rh.snapshot.question?.index === i, 15000, `공개 ${i}`);
@@ -9872,7 +9896,8 @@ async function scenarioReport() {
   const row2 = await rowOf(r2.json.id);
   const curQ = await withDb(async (c) => (await c.query(`SELECT question_id::text FROM game_questions WHERE game_id = $1 AND question_index = $2`, [gameId, cur.index])).rows[0]?.question_id);
   expectTrue('★★★ 퀴즈 중 🐞 — 방 · 판 · 지금 문항 id · 순번(서버 값이 이긴다)', row2.room_id === h.snapshot.room.id && row2.game_id === gameId && row2.question_id === curQ && row2.question_index === cur.index && row2.screen === 'game:question', JSON.stringify({ row2, curQ, idx: cur.index }));
-  expectTrue('★★ 문제 단계에 questionId 가 클라로 온다(번호 표기 · 복사)', h.snapshot.question.questionId === curQ, `${h.snapshot.question.questionId} vs ${curQ}`);
+  // ★★ R136 B-6 — 판정 전에는 겉 번호(진짜 번호는 공개 자료와 이어진다) · 겉 번호는 서버 안에서 진짜 번호로 이어진다
+  expectTrue('★★ R136 B-6 — 문제 단계 questionId = 겉 번호(진짜 번호 아님 · 서버가 진짜로 되돌림)', h.snapshot.question.questionId !== curQ && !/^\d+$/.test(String(h.snapshot.question.questionId)) && (await realIdOf('question', h.snapshot.question.questionId)) === curQ, `${h.snapshot.question.questionId} vs ${curQ}`);
   // ③ 문제 단계 📝 — 사유만으로 · kind question
   const r3 = await send(g, { kind: 'question', text: '', reasons: ['answer', 'unclear'], screen: 'game:question', questionId: curQ });
   const row3 = await rowOf(r3.json.id);
@@ -10472,7 +10497,7 @@ async function scenarioSong() {
   };
   // ── 곡 1 — 판 중 제목 · 가수 없음 · 가수 = 본인 알림(채팅 안 나감) · 틀린 글 = 보통 채팅 · 제목 = 정답(글 숨김 + 시스템 줄)
   const q1 = await qStarted(1);
-  const p1 = await payloadOf(q1.questionId);
+  const p1 = await payloadOf(await realIdOf('question', q1.questionId));
   expectTrue('★★ 판 중 보내는 것 = 미리듣기 · 표지 · 곡 길이(제목 · 가수 글자 없음) · 지문 빈 글', q1.song?.previewUrl?.startsWith('https://') && q1.song.durationMs > 0 && q1.text === '' && !JSON.stringify(q1).includes(p1.title) && !JSON.stringify(q1).includes(p1.artist), JSON.stringify({ song: q1.song, text: q1.text }));
   await sleep(300);
   const c0 = host.mark();
@@ -10511,7 +10536,7 @@ async function scenarioSong() {
   expectTrue('★★ 방장 스킵 → host_skip', r3.reason === 'host_skip', r3.reason);
   // ── 곡 4 — 15초 초성(곡 17초 → 2초 뒤) · 시간 초과
   const q4 = await qStarted(4);
-  const p4 = await payloadOf(q4.questionId);
+  const p4 = await payloadOf(await realIdOf('question', q4.questionId));
   await b2.waitFor(() => hints.get(b2).length >= 1, 6000, '초성').catch(() => {});
   const want = p4.titleKo.trim().split(/\s+/).length;
   const got = hints.get(b2)[0] ?? '';
@@ -10550,7 +10575,7 @@ async function scenarioSong() {
   const g2 = host.mark();
   host.socket.emit('game.again', {});
   await host.waitFor(() => host.since(g2, 'question.started').length >= 1, 15000, '다시 하기 첫 곡');
-  const again1 = host.since(g2, 'question.started')[0].payload.questionId;
+  const again1 = await realIdOf('question', host.since(g2, 'question.started')[0].payload.questionId);
   expectTrue('★★ 다시 하기 — 첫 곡은 지난 판 5곡이 아님(경험 없는 곡 먼저)', !songIds.includes(again1), again1);
   host.socket.emit('host.forceEnd', {});
   await host.waitFor(() => host.since(g2, 'game.result').length > 0, 8000, '강제 종료').catch(() => {});
@@ -10632,11 +10657,13 @@ async function scenarioAttack() {
     Promise.all(Array.from({ length: 40 }, (_, i) => rawPost('/api/auth/login', { loginId: victim, password: `wrong${i}` }, { ip: ATK(1) }))),
   );
   log(`  응답: ${JSON.stringify(tally(brute))}`);
-  const right = await rawPost('/api/auth/login', { loginId: victim, password: 'rightpw1' }, { ip: ATK(91) });
-  log(`  잠긴 동안 맞는 비밀번호(다른 IP): ${right.status} ${right.json.message ?? ''}`);
+  // ★ R136 — R131 B-1 부터 잠금 열쇠 = 아이디 + IP(남이 내 계정을 잠그지 못하게) → 잠긴 것은 공격한 IP 쪽. 옛 단정(다른 IP 도 429)은 R131 뒤로 늘 FAIL 이었다
+  const right = await rawPost('/api/auth/login', { loginId: victim, password: 'rightpw1' }, { ip: ATK(1) });
+  const rightOther = await rawPost('/api/auth/login', { loginId: victim, password: 'rightpw1' }, { ip: ATK(92) });
+  log(`  잠긴 동안 맞는 비밀번호(공격한 IP): ${right.status} ${right.json.message ?? ''} · 다른 IP(주인): ${rightOther.status}`);
   if (!BEFORE) {
     expectTrue('★ 틀린 비밀번호는 5번까지만 계산된다(나머지는 429 · 503)', (tally(brute)[401] ?? 0) <= 5 + 2, JSON.stringify(tally(brute)));
-    expect('★ 잠긴 동안 맞는 비밀번호도 거부(429)', right.status, 429);
+    expect('★ 잠긴 동안 (공격한 IP 의) 맞는 비밀번호도 거부(429) · 다른 IP 의 주인은 들어간다(200 — R131 B-1)', [right.status, rightOther.status], [429, 200]);
     expectTrue('잠금 안내 문구', /잠시 막았어요/.test(right.json.message ?? ''), right.json.message);
     expectTrue('응답에 스택 · 경로 없음', !brute.some((r) => /at |\.ts|node_modules|C:/.test(r.text)), '');
     latOk('로그인 무차별');
@@ -10776,6 +10803,266 @@ async function scenarioAttack() {
     }
   }
 
+  // ===========================================================================
+  // ★★★ R136 — gpt 점검 1 · 1b 에서 나온 구멍(고치기 전 서버에서 FAIL → 고친 뒤 PASS). 세부 재현 순서는 tmp/security/ 에만
+  // ===========================================================================
+  const E = SCENARIO_ENV.attack;
+  const debugSec = async () => (await fetch(`${BASE}/debug/sec`).then((r) => (r.ok ? r.json() : null)).catch(() => null));
+  const tryOrigin = (origin, ip) =>
+    new Promise((resolve) => {
+      const s = io(BASE, { transports: ['websocket'], extraHeaders: { origin, 'cf-connecting-ip': ip }, reconnection: false });
+      s.on('connect', () => { s.close(); resolve('connected'); });
+      s.on('connect_error', (e) => { s.close(); resolve(`refused(${e.message})`); });
+      setTimeout(() => { s.close(); resolve('timeout'); }, 4000);
+    });
+  /** 미니게임 연습을 단계별로 넘기며 본다(MINIGAME_TEST_STEP) — onPhase(mg) 가 'next' 를 돌려주면 그 단계를 바로 끝낸다 */
+  async function stepPractice(h, key, onPhase, timeoutMs = 60000) {
+    const pf = h.mark();
+    const seen = new Set();
+    h.onMinigame = (mg) => {
+      if (!mg) return;
+      const k = `${mg.phase}:${mg.roundIndex}`;
+      if (seen.has(k)) return;
+      seen.add(k);
+      void Promise.resolve(onPhase(mg)).then((act) => {
+        if (act === 'next') h.socket.emit('minigame.testStep', {});
+      });
+    };
+    h.socket.emit('minigame.practice', { key });
+    await h.waitFor(() => h.since(pf, 'minigame.ended').length > 0, timeoutMs, `${key} 연습 끝`);
+    h.onMinigame = null;
+    return withDb(async (c) => (await c.query(`SELECT id::text FROM minigame_runs WHERE room_id = $1 AND minigame_key = $2 ORDER BY id DESC LIMIT 1`, [h.snapshot.room.id, key])).rows[0]?.id);
+  }
+
+  // ── 9. B-1 로그아웃 · 관리자 초기화 뒤 열린 소켓
+  log('\n[9] ★ R136 B-1 — 로그아웃 · 관리자 비밀번호 초기화(DB 세션 지움 — 다른 프로세스) 뒤 열린 소켓');
+  const lo = new Bot(`lo${stamp}`, { ip: ATK(20) });
+  await lo.auth();
+  await lo.connect();
+  const loRev = [];
+  lo.socket.on('session.revoked', (p) => loRev.push(p?.reason));
+  lo.createRoom('R136 로그아웃');
+  await lo.waitFor(() => lo.snapshot !== null, 6000, '방(로그아웃)');
+  const loOut = await lo.req('POST', '/api/auth/logout', {});
+  await sleep(500);
+  let loChat = '안 함';
+  if (lo.socket.connected) {
+    const m = lo.mark();
+    lo.socket.emit('chat.send', { text: '로그아웃 뒤 채팅', epoch: null });
+    await sleep(300);
+    loChat = lo.since(m, 'error')[0]?.code ?? '받아줌';
+  }
+  log(`  로그아웃 ${loOut.status} → 소켓 ${lo.socket.connected ? '열린 채' : '끊김'} · 끊긴 뒤 채팅 ${loChat} · 받은 알림 ${loRev.join(',') || '없음'}`);
+  expect('로그아웃 200', loOut.status, 200);
+  expectTrue('★ R136 B-1 로그아웃 → 그 세션의 소켓 끊김(session.revoked)', !lo.socket.connected && loRev.includes('logout'), `연결 ${lo.socket.connected} · 채팅 ${loChat} · 알림 ${loRev.join(',')}`);
+  const ar = new Bot(`ar${stamp}`, { ip: ATK(21) });
+  await ar.auth();
+  await ar.connect();
+  const arRev = [];
+  ar.socket.on('session.revoked', (p) => arRev.push(p?.reason));
+  ar.createRoom('R136 초기화');
+  await ar.waitFor(() => ar.snapshot !== null, 6000, '방(초기화)');
+  // reset-password.mjs 와 같은 일(그 계정 세션 전부 지움 — 서버와 다른 프로세스에서 DB 로만)
+  const t0Rev = Date.now();
+  await during('세션 다시 확인', async () => {
+    await withDb((c) => c.query(`DELETE FROM sessions WHERE account_id = (SELECT id FROM accounts WHERE login_id = $1)`, [ar.loginId]));
+    await ar.waitFor(() => !ar.socket.connected, Number(E.SEC_SESSION_RECHECK_MS) + 2500, '초기화 뒤 끊김').catch(() => {});
+  });
+  const revMs = Date.now() - t0Rev;
+  log(`  DB 세션 지움 → 소켓 ${ar.socket.connected ? '열린 채' : `끊김(${revMs}ms)`} · 알림 ${arRev.join(',') || '없음'}`);
+  expectTrue(`★ R136 B-1 관리자 초기화(DB 세션 지움) → ${Number(E.SEC_SESSION_RECHECK_MS) / 1000}초 간격 안에 소켓 끊김`, !ar.socket.connected && arRev.includes('revoked'), `연결 ${ar.socket.connected} · ${revMs}ms`);
+  latOk('세션 다시 확인');
+
+  // ── 10. B-2 겹치는 가입(이미 있는 아이디)
+  log('\n[10] ★ R136 B-2 — 겹치는 가입(이미 있는 아이디) — 한 IP 12번 · 40 IP 동시 + 다른 IP 로그인 지연');
+  const loginMs = async (ip) => {
+    const s = Date.now();
+    const r = await rawPost('/api/auth/login', { loginId: victim, password: 'rightpw1' }, { ip });
+    return { status: r.status, ms: Date.now() - s };
+  };
+  const baseLogin = await loginMs(ATK(31));
+  const dupOne = [];
+  for (let i = 0; i < 12; i += 1) dupOne.push(await rawPost('/api/auth/signup', { loginId: victim, password: 'pw123456', nickname: `겹${stamp}${i}` }, { ip: ATK(30) }));
+  log(`  한 IP 12번: ${JSON.stringify(tally(dupOne))}`);
+  const [dupMany, otherLogin] = await during('겹치는 가입 폭주', () =>
+    Promise.all([
+      Promise.all(Array.from({ length: 40 }, (_, i) => rawPost('/api/auth/signup', { loginId: victim, password: 'pw123456', nickname: `겹${stamp}m${i}` }, { ip: `203.0.113.${100 + i}` }))),
+      sleep(30).then(() => loginMs(ATK(32))),
+    ]),
+  );
+  log(`  40 IP 동시: ${JSON.stringify(tally(dupMany))} · 그동안 다른 IP 로그인 ${otherLogin.status} ${otherLogin.ms}ms(평소 ${baseLogin.ms}ms)`);
+  const tryMax = Number(E.SEC_SIGNUP_TRY_PER_IP_HOUR);
+  expect(`★ R136 B-2 한 IP 가입 시도 ${tryMax}번 뒤는 429(비밀번호 계산 전)`, [tally(dupOne)[409] ?? 0, tally(dupOne)[429] ?? 0], [tryMax, 12 - tryMax]);
+  expectTrue('★ R136 B-2 겹치는 가입 40개 동시 — 비밀번호 줄이 차지 않는다(503 없음 · 전부 409)', (tally(dupMany)[409] ?? 0) === 40, JSON.stringify(tally(dupMany)));
+  expectTrue('★ R136 B-2 그동안 다른 IP 로그인 정상(200 · 평소의 3배 + 0.3초 안)', otherLogin.status === 200 && otherLogin.ms <= baseLogin.ms * 3 + 300, `${otherLogin.status} ${otherLogin.ms}ms · 평소 ${baseLogin.ms}ms`);
+  latOk('겹치는 가입 폭주');
+
+  // ── 11. B-3 Origin — 실 주소(PUBLIC_HOSTNAME=quizdojang.test)는 https · 포트 없음만
+  log('\n[11] ★ R136 B-3 — 같은 이름의 http · 다른 포트 Origin');
+  const oOk = await tryOrigin('https://quizdojang.test', ATK(33));
+  const oHttp = await tryOrigin('http://quizdojang.test', ATK(33));
+  const oPort = await tryOrigin('https://quizdojang.test:8443', ATK(33));
+  log(`  https 그대로 ${oOk} · http ${oHttp} · :8443 ${oPort}`);
+  expect('실 주소 https Origin 은 붙는다', oOk, 'connected');
+  expectTrue('★ R136 B-3 http:// · 다른 포트 Origin 거부', oHttp.startsWith('refused') && oPort.startsWith('refused'), `${oHttp} · ${oPort}`);
+
+  // ── 12. B-4 다른 하나 찾기 · B-5 기기 시간 하한 · 연타
+  log('\n[12] ★ R136 B-4 · B-5 — 다른 하나 찾기 정답 칸 · 번개손 미리 계산 · 연타 몰아 보내기(연습 · 1판)');
+  const mh = new Bot(`mh${stamp}`, { ip: ATK(34) });
+  await mh.auth();
+  await mh.connect();
+  mh.createRoom('R136 미니게임');
+  await mh.waitFor(() => mh.snapshot !== null, 6000, '방(미니게임)');
+  const odd = { ready: null, play: null, reveal: null };
+  await stepPractice(mh, 'oddone', (mg) => {
+    if (mg.phase === 'ready') odd.ready = mg.round?.params ?? null;
+    if (mg.phase === 'play') {
+      odd.play = mg.round?.params ?? null;
+      const i = mg.round?.params?.oddIndex;
+      if (typeof i === 'number') mh.socket.emit('minigame.submit', { token: mg.token, roundIndex: mg.roundIndex, input: { index: i, elapsedMs: 900 } });
+      return null;
+    }
+    if (mg.phase === 'roundResult') odd.reveal = mg.round?.reveal ?? null;
+    return 'next';
+  });
+  log(`  준비 단계 params 에 oddIndex ${odd.ready && 'oddIndex' in odd.ready ? '있음' : '없음'} · 진행 ${odd.play?.oddIndex} · 공개 ${odd.reveal?.oddIndex}`);
+  expectTrue('★ R136 B-4 준비 단계에 정답 칸(oddIndex)이 없다', odd.ready !== null && !('oddIndex' in odd.ready), JSON.stringify(odd.ready));
+  expectTrue('★ R136 B-4 판 진행에는 격자를 그릴 칸이 온다 · 공개 때 같은 칸', typeof odd.play?.oddIndex === 'number' && odd.reveal?.oddIndex === odd.play.oddIndex, JSON.stringify({ play: odd.play?.oddIndex, reveal: odd.reveal }));
+  // 번개손 — 신호 30ms 뒤라고 미리 계산해 두고, 실제로는 1.5초 늦게 보낸다
+  let rxSignal = null;
+  const rxRun = await stepPractice(mh, 'reaction', async (mg) => {
+    if (mg.phase !== 'play') return 'next';
+    rxSignal = Number(mg.round?.params?.signalMs);
+    await sleep(rxSignal + 2000);
+    mh.socket.emit('minigame.submit', { token: mg.token, roundIndex: mg.roundIndex, input: { elapsedMs: rxSignal + 30 } });
+    return null;
+  });
+  const rxRow = (await mgRows(rxRun)).find((r) => r.login_id === mh.loginId);
+  log(`  번개손: 신고 ${rxSignal + 30}ms(신호 + 30) · 실제 도착 약 신호 + 2000ms → 기록 반응 ${rxRow?.value ?? '없음'} · input ${JSON.stringify(rxRow?.input)}`);
+  expectTrue('★ R136 B-5 번개손 — 미리 계산한 기기 시간(신호 + 30ms)은 서버 도착 시각 하한으로 올라간다(기록 ≥ 신호 + 900ms)', rxRow && Number(rxRow.input?.elapsedMs) >= rxSignal + 900, JSON.stringify(rxRow));
+  // 연타 — 0 을 보내 두고 3초 뒤 한도 끝 값을 한 번에
+  const tpRun = await stepPractice(mh, 'tap', async (mg) => {
+    if (mg.phase !== 'play') return 'next';
+    await sleep(200);
+    mh.socket.emit('minigame.submit', { token: mg.token, roundIndex: mg.roundIndex, input: { count: 0, elapsedMs: 200 } });
+    await sleep(2800);
+    mh.socket.emit('minigame.submit', { token: mg.token, roundIndex: mg.roundIndex, input: { count: 62, elapsedMs: 3000, final: true } });
+    return null;
+  });
+  const tpRow = (await mgRows(tpRun)).find((r) => r.login_id === mh.loginId);
+  log(`  연타: 0(0.2초) → 62(3초 · 한 번에) → 기록 ${tpRow?.value} · input ${JSON.stringify(tpRow?.input)}`);
+  expectTrue('★ R136 B-5 연타 — 한 번에 몰아 보낸 수는 그 사이 서버 시간만큼만 센다(< 62)', tpRow && Number(tpRow.value) < 62, JSON.stringify(tpRow));
+
+  // ── 13. B-6 내부 번호 — 일반 퀴즈(옆 방) · 미니게임(사진 · 그림 번호) · 제보
+  log('\n[13] ★ R136 B-6 — 마감 전 문항 번호 · 미니게임 항목 번호 · 그림 번호');
+  const qNow = await host.waitQuestion(qi, 15000);
+  const rs = host.mark();
+  host.socket.emit('state.resync', {});
+  await host.waitFor(() => host.since(rs, 'room.state').length > 0, 4000, '다시 받기');
+  const snapQid = host.snapshot?.question?.questionId;
+  const startedQid = [...host.events].reverse().find((e) => e.type === 'question.started' && e.index === qNow.index)?.payload?.questionId;
+  await judge('B-6 문항 번호');
+  const resolvedQid = [...host.events].reverse().find((e) => e.type === 'question.resolved')?.payload?.questionId;
+  log(`  문제 중 번호 ${startedQid} · 다시 받기 ${snapQid} · 정답 공개 ${resolvedQid}`);
+  expectTrue('★ R136 B-6 일반 퀴즈 — 문제 중 번호는 진짜 번호가 아니다(시작 · 다시 받기) · 공개 때 진짜 번호', /^\d+$/.test(String(resolvedQid)) && String(startedQid) !== String(resolvedQid) && String(snapQid) !== String(resolvedQid) && !/^\d+$/.test(String(startedQid)), JSON.stringify({ startedQid, snapQid, resolvedQid }));
+  // 미니게임만 — 사진 1판
+  const pv = { ready: null, play: null, result: null };
+  mh.onMinigame = (mg) => {
+    if (!mg?.round) return;
+    if (mg.phase === 'ready' && !pv.ready) pv.ready = { itemId: mg.round.itemId, imageId: mg.round.params?.imageId ?? null };
+    if (mg.phase === 'play' && !pv.play) pv.play = { itemId: mg.round.itemId, imageId: mg.round.params?.imageId ?? null, token: mg.token, roundIndex: mg.roundIndex };
+    if (mg.phase === 'roundResult' && !pv.result) pv.result = { itemId: mg.round.itemId };
+    if (mg.phase !== 'play') mh.socket.emit('minigame.testStep', {});
+  };
+  let ms = mh.mark();
+  mh.socket.emit('lobby.updateSettings', { questionCount: 5, minigameOnly: true, minigameRounds: 1, minigameKeys: ['photo'] });
+  await mh.waitFor(() => mh.since(ms, 'lobby.settingsUpdated').length > 0, 4000, '설정(사진)');
+  ms = mh.mark();
+  mh.socket.emit('game.start', {});
+  await mh.waitFor(() => pv.play !== null, 30000, '사진 판 진행');
+  const imgAlias = await mh.req('GET', `/api/minigame/image/${encodeURIComponent(String(pv.play.imageId))}`);
+  const rpt = await mh.req('POST', '/api/reports', { kind: 'other', text: 'R136 겉 번호 제보', screen: 'game:minigame', minigameKey: 'photo', minigameItem: pv.play.itemId });
+  await mh.waitFor(() => pv.result !== null, 60000, '사진 정답 공개');
+  const realImg = await withDb(async (c) => (await c.query(`SELECT image_ids FROM minigame_items WHERE item_id = $1`, [pv.result.itemId])).rows[0]?.image_ids?.[0] ?? null);
+  const imgReal = realImg ? await mh.req('GET', `/api/minigame/image/${encodeURIComponent(realImg)}`) : { status: 'no-image' };
+  const rptRow = rpt.json?.id ? await withDb(async (c) => (await c.query(`SELECT minigame_item FROM app_reports WHERE id = $1`, [rpt.json.id])).rows[0]) : null;
+  await mh.waitFor(() => mh.since(ms, 'game.result').length > 0, 30000, '사진 판 끝').catch(() => {});
+  mh.onMinigame = null;
+  log(`  사진: 준비 ${JSON.stringify(pv.ready)} · 진행 ${JSON.stringify({ itemId: pv.play.itemId, imageId: pv.play.imageId })} · 공개 ${pv.result.itemId}`);
+  log(`  그림 길(바깥 IP): 겉 번호 ${imgAlias.status} · 진짜 번호(${realImg}) ${imgReal.status} · 판 중 겉 번호로 낸 제보 → 저장 ${rptRow?.minigame_item}`);
+  expectTrue('★ R136 B-6 미니게임 — 준비 · 진행 중 항목 번호 · 그림 번호는 진짜 번호가 아니다', pv.ready && pv.play.itemId !== pv.result.itemId && pv.ready.itemId !== pv.result.itemId && pv.play.imageId !== realImg && !/^photo-/.test(String(pv.play.imageId)), JSON.stringify({ pv, realImg }));
+  expectTrue('★ R136 B-6 그림 길 — 겉 번호 200 · 바깥에서 진짜 번호 404', imgAlias.status === 200 && imgReal.status === 404, `${imgAlias.status} · ${imgReal.status}`);
+  expectTrue('★ R136 B-6 판 중 겉 번호로 낸 제보 → 진짜 항목 번호로 저장', rpt.status === 200 && rptRow?.minigame_item === pv.result.itemId, JSON.stringify({ st: rpt.status, row: rptRow, real: pv.result.itemId }));
+
+  // ── 14. B-7 아바타 — 앞머리만 맞는 깨진 그림
+  mh.leave();
+  await sleep(300);
+  log('\n[14] ★ R136 B-7 — 사진 올리기: 앞머리만 맞는 깨진 그림 · 진짜 webp');
+  const avSamples = JSON.parse(readFileSync(path.join(ROOT, 'server', 'src', 'http', 'avatarSamples.json'), 'utf8'));
+  const putAv = async (buf, type) => {
+    const r = await fetch(`${BASE}/api/avatar`, { method: 'PUT', headers: { cookie: mh.cookie ?? '', 'content-type': type, 'cf-connecting-ip': ATK(34) }, body: buf });
+    return r.status;
+  };
+  const brokenPng = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), Buffer.alloc(300, 0x41)]);
+  const avBroken = await putAv(brokenPng, 'image/png');
+  const avGood = await putAv(Buffer.from(avSamples.webp, 'base64'), 'image/webp');
+  log(`  깨진 png ${avBroken} · 크롬이 만든 256 webp ${avGood}`);
+  expect('★ R136 B-7 앞머리만 맞는 깨진 그림 → 400 · 진짜 그림 → 200', [avBroken, avGood], [400, 200]);
+
+  // ── 15. B-8 계정별 캐시 — 끊긴 뒤 지우고 다시 오면 되살아남 · 16. B-9 차단된 사람에게 공방 목록
+  log('\n[15] ★ R136 B-8 · [16] B-9 — 계정 캐시 지우기 · 방에서 차단된 사람의 공방 목록');
+  const gh = new Bot(`gh${stamp}`, { ip: ATK(35) });
+  const gx = new Bot(`gx${stamp}`, { ip: ATK(36) });
+  const gb = new Bot(`gb${stamp}`, { ip: ATK(37) });
+  const gj = new Bot(`gj${stamp}`, { ip: ATK(38) });
+  for (const b of [gh, gx, gb, gj]) {
+    await b.auth();
+    await b.connect();
+    trackGongbang(b);
+  }
+  gh.socket.emit('room.create', { title: 'R136 공방', kind: 'quiz', maxPlayers: 8 });
+  await gh.waitFor(() => gh.snapshot !== null, 6000, '공방 방');
+  const gCode = gh.snapshot.room.code;
+  const ghId = gh.snapshot.me.accountId;
+  // B-8: gx 가 gh 를 가린다 → 목록에서 빠짐 · 기기 · 이모지 캐시 채움 → 끊고 기다림 → 지워짐 → 다시 붙으면 여전히 빠짐
+  expect('가리기(PUT /api/people/blocks)', (await gx.req('PUT', `/api/people/blocks/${ghId}`, {})).status, 200);
+  gx.socket.emit('client.device', { kind: 'mobile' });
+  await gx.req('GET', '/api/emoji');
+  let mk = gx.mark();
+  gx.socket.emit('directory.watch', { kind: 'quiz' });
+  await gx.waitFor(() => gx.since(mk, 'directory.list').length > 0, 4000, '목록(가림)');
+  const hidBefore = !(lastList(gx)?.rooms ?? []).some((r) => r.code === gCode);
+  const c1 = await debugSec();
+  gx.disconnect();
+  await sleep(Number(E.SEC_ACCOUNT_CACHE_IDLE_MS) + 1200);
+  const c2 = await debugSec();
+  await gx.connect();
+  trackGongbang(gx);
+  gx.socket.emit('client.device', { kind: 'mobile' });
+  mk = gx.mark();
+  gx.socket.emit('directory.watch', { kind: 'quiz' });
+  await gx.waitFor(() => gx.since(mk, 'directory.list').length > 0, 4000, '목록(다시)');
+  const hidAfter = !(lastList(gx)?.rooms ?? []).some((r) => r.code === gCode);
+  log(`  캐시(끊기 전) ${JSON.stringify(c1?.caches ?? null)} → (끊고 ${E.SEC_ACCOUNT_CACHE_IDLE_MS}ms 뒤) ${JSON.stringify(c2?.caches ?? null)} · 가린 방 숨김 전 ${hidBefore} · 다시 붙은 뒤 ${hidAfter}`);
+  expectTrue('★ R136 B-8 끊긴 계정의 캐시(기기 · 숨김 · 이모지)가 지워진다', c1 && c2 && c2.caches.forgot > c1.caches.forgot && c2.caches.device < c1.caches.device && c2.caches.hides < c1.caches.hides && c2.caches.emojiOwned < c1.caches.emojiOwned, JSON.stringify({ c1: c1?.caches, c2: c2?.caches }));
+  expectTrue('★ R136 B-8 다시 붙으면 가린 사람의 방은 여전히 안 보인다(숨김 되살아남)', hidBefore && hidAfter, `${hidBefore} · ${hidAfter}`);
+  // B-9: gb 가 들어갔다가 차단당함 → 목록을 봄 → 다른 사람(gj)이 새 방을 만들어 목록이 바뀜(묶음 방송) → gb 의 목록에 차단된 방이 없어야
+  gb.join(gCode);
+  await gb.waitFor(() => gb.snapshot?.room.code === gCode, 6000, 'gb 입장');
+  gh.socket.emit('host.kick', { accountId: gb.snapshot.me.accountId, ban: true });
+  await gb.waitFor(() => gb.events.some((e) => e.type === 'room.kicked'), 4000, '차단');
+  mk = gb.mark();
+  gb.socket.emit('directory.watch', { kind: 'quiz' });
+  await gb.waitFor(() => gb.since(mk, 'directory.list').length > 0, 4000, '차단 뒤 목록');
+  gj.socket.emit('room.create', { title: 'R136 공방 둘', kind: 'quiz', maxPlayers: 8 });
+  await gj.waitFor(() => gj.snapshot !== null, 6000, '공방 방 둘');
+  await sleep(2500);
+  const gbLists = gb.since(mk, 'directory.list');
+  const shown = gbLists.filter((l) => (l.rooms ?? []).some((r) => r.code === gCode)).length;
+  log(`  차단된 gb 가 받은 목록 ${gbLists.length}번 · 그 방이 실린 것 ${shown}번`);
+  expectTrue('★ R136 B-9 방에서 차단된 사람 — 첫 목록 · 이후 갱신 모두 그 방이 없다', gbLists.length >= 2 && shown === 0, `받은 ${gbLists.length} · 실린 ${shown}`);
+  for (const b of [lo, ar, mh, gh, gx, gb, gj]) b.disconnect();
+
   const avgBase = lat.base.reduce((a, b) => a + b, 0) / lat.base.length;
   log(`\n  ★ 옆 방 판정 지연 요약: 기준선 평균 ${Math.round(avgBase)}ms · ${Object.entries(lat).filter(([k]) => k !== 'base').map(([k, v]) => `${k} ${v}ms`).join(' · ')}`);
   host.disconnect();
@@ -10869,7 +11156,7 @@ async function scenarioGongbang() {
   await w.waitFor(() => (lastList(w)?.rooms ?? []).some((r) => r.code === roomB.code), 3000, '목록에 잠긴 방');
   const rowB = lastList(w).rooms.find((r) => r.code === roomB.code);
   expect('★ 목록 줄 — 잠금', rowB?.locked, true);
-  expectTrue('★★ 목록에 비밀번호가 없다', !JSON.stringify(lastList(w)).includes('0371'), '');
+  expectTrue('★★ 목록에 비밀번호가 없다', !JSON.stringify(lastList(w)).includes('0371'), JSON.stringify(lastList(w)).match(/.{0,40}0371.{0,20}/)?.[0] ?? '');
   from = c.mark();
   c.join(roomB.code);
   await c.waitFor(() => c.since(from, 'error').length > 0, 3000, '비밀번호 없이');
@@ -11548,7 +11835,7 @@ const SCENARIOS = {
   // ★★★ R127 — 혼자 하기 맞힌 문제 1P (scripts/bot-r127.mjs)
   r127: () => makeR127({ makeBots, withDb, sleep, expect, expectTrue, checkSummary, answersForText, postJson, log }).r127(),
   // ★★★ R128 — 유튜브 기출(딱지 · 영상 줄 · 판 점수 2 · 포인트 2P) · 혼자 하기 해설 때 일시정지(서버 다시 켬 포함) (scripts/bot-r128.mjs)
-  r128: () => makeR128({ makeBots, withDb, sleep, expect, expectTrue, checkSummary, answersForText, postJson, log, startGame, restartServer }).r128(),
+  r128: () => makeR128({ makeBots, withDb, sleep, expect, expectTrue, checkSummary, answersForText, postJson, log, startGame, restartServer, realIdOf }).r128(),
   // ★★ R129 — 혼자 하기 아이템 왕도는 있다 (scripts/bot-r129.mjs)
   r129: () => makeR129({ makeBots, withDb, sleep, expect, expectTrue, checkSummary, answersForText, postJson, log, restartServer }).r129(),
   r129off: () => makeR129({ makeBots, withDb, sleep, expect, expectTrue, checkSummary, answersForText, postJson, log, restartServer }).r129off(),

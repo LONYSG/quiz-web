@@ -577,6 +577,7 @@ Cloudflare 터널 경유 RTT 133~257ms / 오프셋 −21 ~ +49.5ms.
 | `server.hello` | S→C | `{ serverTime, bootedAt, phase }` |
 | `session.established` | S→C | `{ accountId, nickname, serverTime }` |
 | `session.terminated` | S→C | `{ reason: 'another_connection' }` |
+| ★ `session.revoked` (R136) | S→C | `{ reason: 'logout' \| 'revoked' }` — 세션이 없어져(로그아웃 · 관리자 비밀번호 초기화 · 만료) 서버가 그 소켓을 끊기 직전에 보낸다. 화면은 처음 화면(로그인)으로 간다(로그아웃하는 탭 자신은 무시) · docs/21 3절 |
 
 ### 방 / 로비
 
@@ -990,7 +991,7 @@ R003 명세는 `room.playerJoined { player }` 처럼 변경분만 보내는 형�
 | 항목 | 내용 |
 |------|------|
 | 미니게임 키 | + `'price' \| 'worldprice' \| 'photo' \| 'estimate' \| 'which'`(퀴즈류) — 설정 `minigameKeys` 기본 열하나 전부 |
-| 보기 `round` | + `reveal`(정답 공개 roundResult 때만 — 가격 · 정답 · 값 · 빅맥 전체 rows) · `itemId` · `private.experienced`(이미 본 문항 — 그 문항 점수 0) · 판 결과 행 `extra.experienced` |
+| 보기 `round` | + `reveal`(정답 공개 roundResult 때만 — 가격 · 정답 · 값 · 빅맥 전체 rows) · `itemId`(★ R136 준비 · 판 진행 중에는 판마다 바뀌는 겉 번호 `run-NNNNNN` · 정답 공개 때 진짜 번호 · 그림 번호 `params.imageId` 도 겉 번호 — docs/21 9절) · `private.experienced`(이미 본 문항 — 그 문항 점수 0) · 판 결과 행 `extra.experienced` |
 | `minigame.submit` 숫자 셋 | `{ value, elapsedMs }` — value > 0 · 한 번(얼마게요 · 빅맥 · 얼마나). params: 얼마게요 `{ name, brand, category, imageId }` · 빅맥 `{ nameKo, unit, imageId, target{cc, countryKo}, shown[3 rows], fxAsOf }` · 얼마나 `{ question, unit, kind, imageId, displayDecimals }` |
 | `minigame.submit` 사진 | `{ text, elapsedMs }` 여러 번 — 맞으면 확정 · 틀리면 임시(시도 수) · params `{ imageId, revealMode, category, revealMs }` |
 | `minigame.feedback` (S→C · 새 · 친 사람에게만) | `{ token, roundIndex, correct, timeMs? , text? }` — 사진의 맞음/틀림 |
@@ -1032,7 +1033,7 @@ R003 명세는 `room.playerJoined { player }` 처럼 변경분만 보내는 형�
 |------|------|
 | 설정 `mode` | `'song'` 더함 · 새 칸 `songCount`(5~20 · 10) · `songCategories`(`'kr' \| 'pop' \| 'jpop'`[]) · `songDecades`(`'2000' \| '2010' \| '2020'`[]) · `songLegend`(bool · 기본 true) · `songGenres`(한국 장르 9종[]) — 보낸 것만 바꿈 · 검증 shared `validateSongSettings` · 실패 field `'song'` |
 | 상태 | **퀴즈와 같다**(QUESTION_ACTIVE → QUESTION_RESOLVED → … → GAME_RESULT) · `game.started.mode = 'song'` · `totalQuestions` = 곡 수 |
-| `question.started` · 스냅샷 `question` | `song: { previewUrl, cover(600판), durationMs } \| null`(퀴즈 문항 null) · `text` = '' · `categoryName` '노래' · `questionId` = 곡 id(song-NNNN) · `hasGeneralHint` false — 제목 · 가수는 보내지 않는다 |
+| `question.started` · 스냅샷 `question` | `song: { previewUrl, cover(600판), durationMs } \| null`(퀴즈 문항 null) · `text` = '' · `categoryName` '노래' · `questionId` = ★ R136 판정 전에는 **겉 번호**(곡 id 는 `question.resolved` 부터) · `hasGeneralHint` false — 제목 · 가수는 보내지 않는다 |
 | `question.hint` | 남은 15초 · 값 = titleKo 초성(낱말마다 · 띄어쓰기 유지) |
 | `question.resolved` · 스냅샷 `resolution` | `song: { id, title, artist, year, chips[], cover, winnerMs, failSkipped } \| null` · 매 곡 `rateAsk: true` |
 | `chat.send` (곡 진행 중) | 제목 정답 → 그 글은 `chat.message` 로 안 나가고 시스템 줄 "○○ 님 정답!" · 가수(제목 아님) → 글 안 나감 + 본인에게 `song.artistHint { epoch, message }` |

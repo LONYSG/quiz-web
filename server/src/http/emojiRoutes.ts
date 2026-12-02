@@ -16,6 +16,7 @@ import { safeRouter } from './safe.js';
 import { query } from '../db/pool.js';
 import { readSessionToken, resolveSession } from '../auth/session.js';
 import type { Site } from '@quiz/shared';
+import { registerAccountCache } from '../accountCache.js';
 
 export const emojiRouter = safeRouter();
 
@@ -133,6 +134,7 @@ export async function ownedEmojiIds(accountId: string): Promise<Set<number>> {
   try {
     const r = await query<{ emoji_id: number }>(`SELECT emoji_id FROM account_emojis WHERE account_id = $1`, [accountId]);
     const ids = new Set(r.rows.map((x) => x.emoji_id));
+    if (ownedCache.size > 200) pruneOwned(Date.now());
     ownedCache.set(accountId, { ids, at: Date.now() });
     return ids;
   } catch {
@@ -145,6 +147,11 @@ export async function ownedEmojiIds(accountId: string): Promise<Set<number>> {
  *   GET /api/emoji · emoji.send 가 채운다 · 뽑기 뒤 forgetOwned. 없으면 null(부르는 쪽이 한 번 읽는다)
  */
 const ownedCache = new Map<string, { ids: Set<number>; at: number }>();
+// ★★ R136 B-8 — 끊긴 뒤 지우기 + 넣을 때 60초 지난 것을 같이 지운다(소켓 없이 GET /api/emoji 만 부른 계정도 쌓이지 않게)
+registerAccountCache('emojiOwned', (id) => ownedCache.delete(id), () => ownedCache.size);
+function pruneOwned(now: number): void {
+  for (const [k, v] of ownedCache) if (now - v.at >= 60_000) ownedCache.delete(k);
+}
 export function ownedEmojiIdsCached(accountId: string): Set<number> | null {
   const c = ownedCache.get(accountId);
   return c && Date.now() - c.at < 60_000 ? c.ids : null;

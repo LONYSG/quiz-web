@@ -108,6 +108,18 @@ const EXTERNAL_URL = opt('--url', null);
 // ★★★ R119 — UICHECK_HOST=이름 이면 크롬이 그 이름을 이 PC 로 풀고(host-resolver-rules) 그 주소로 연다(서버가 받는 Host = 그 이름 — 한 주소 운영 확인)
 const MAP_HOST = (process.env.UICHECK_HOST ?? '').trim().toLowerCase() || null;
 const BASE = EXTERNAL_URL ?? `http://${MAP_HOST ?? 'localhost'}:${PORT}`;
+/** ★★ R136 B-6 — 판정 전 문항 번호는 겉 번호 → 진짜 번호(검사 서버 /debug/alias · 이 PC 자신만). 숫자면 그대로 */
+async function realQuestionId(id) {
+  if (id === null || id === undefined || /^\d+$/.test(String(id))) return id;
+  const j = await fetch(`${BASE}/debug/alias/question/${encodeURIComponent(String(id))}`).then((r) => r.json()).catch(() => ({}));
+  return j.real ?? null;
+}
+/** ★★ R136 B-6 — 미니게임 판 중 항목 번호(run-…)도 진짜 번호로 */
+async function realItemId(id) {
+  if (id === null || id === undefined || !String(id).startsWith('run-')) return id;
+  const j = await fetch(`${BASE}/debug/alias/item/${encodeURIComponent(String(id))}`).then((r) => r.json()).catch(() => ({}));
+  return j.real ?? null;
+}
 // ★ R038 — 휴대폰 폭 430 을 더했다 (큰 휴대폰)
 const WIDTHS = [320, 360, 390, 430, 480, 720];
 const STAMP = Date.now().toString(36).slice(-5);
@@ -5002,7 +5014,7 @@ async function r085Flow(browser) {
   const theme = (P, th) => P.evaluate(`document.documentElement.setAttribute('data-theme', ${JSON.stringify(th)})`);
   const over = (P) => P.evaluate('document.documentElement.scrollWidth - innerWidth');
   const stateOf = (P) => P.evaluate("(() => { const c = document.querySelector('.mg-card'); if (!c) return document.querySelector('.ranking') ? 'result' : ''; const k = [...c.classList].find((x) => x.startsWith('mg-') && !x.startsWith('mg-phase') && x !== 'mg-card'); return `${k?.slice(3)}:${c.dataset.phase}:${document.querySelector('.mg-round')?.innerText ?? ''}`; })()");
-  const answerOf = (id) => withPg(async (c) => (await c.query(`SELECT payload FROM minigame_items WHERE item_id = $1`, [id])).rows[0]?.payload ?? null);
+  const answerOf = async (id) => withPg(async (c) => (await c.query(`SELECT payload FROM minigame_items WHERE item_id = $1`, [await realItemId(id)])).rows[0]?.payload ?? null);
   const key = async (P, k, code) => {
     await P.send('Input.dispatchKeyEvent', { type: 'keyDown', key: k, code, windowsVirtualKeyCode: k.length === 1 ? k.toUpperCase().charCodeAt(0) : 39 });
     await P.send('Input.dispatchKeyEvent', { type: 'keyUp', key: k, code, windowsVirtualKeyCode: k.length === 1 ? k.toUpperCase().charCodeAt(0) : 39 });
@@ -5148,7 +5160,7 @@ async function r084Flow(browser) {
   const theme = (P, th) => P.evaluate(`document.documentElement.setAttribute('data-theme', ${JSON.stringify(th)})`);
   const over = (P) => P.evaluate('document.documentElement.scrollWidth - innerWidth');
   const stateOf = (P) => P.evaluate("(() => { const c = document.querySelector('.mg-card'); if (!c) return document.querySelector('.ranking') ? 'result' : ''; const k = [...c.classList].find((x) => x.startsWith('mg-') && !x.startsWith('mg-phase') && x !== 'mg-card'); return `${k?.slice(3)}:${c.dataset.phase}:${document.querySelector('.mg-round')?.innerText ?? ''}`; })()");
-  const itemOf = (id) => withPg(async (c) => (await c.query(`SELECT payload FROM minigame_items WHERE item_id = $1`, [id])).rows[0]?.payload ?? null);
+  const itemOf = async (id) => withPg(async (c) => (await c.query(`SELECT payload FROM minigame_items WHERE item_id = $1`, [await realItemId(id)])).rows[0]?.payload ?? null);
   const audioOf = (P) => P.evaluate("JSON.stringify({ src: document.querySelector('[data-song-audio]')?.getAttribute('src') ?? null, sound: document.querySelector('[data-song-sound]')?.dataset.songSound ?? null, unlocked: document.querySelector('[data-song-sound]')?.dataset.songUnlocked ?? null, listen: !!document.querySelector('[data-song-listen]'), vol: document.querySelector('[data-song-volume]')?.value ?? null })").then((s) => JSON.parse(s));
   const enterText = async (P, t) => {
     await P.setInput('[data-topic-input]', t);
@@ -6231,7 +6243,7 @@ async function r101Flow(browser) {
   await H.waitFor("document.querySelector('[data-song-cover]') !== null", 15000).catch(() => false);
   await sleep(1200);
   await fit('song-play');
-  const it = sQ ? await withPg(async (c) => (await c.query(`SELECT payload FROM minigame_items WHERE item_id = $1`, [sQ.questionId])).rows[0]?.payload ?? null) : null;
+  const it = sQ ? await withPg(async (c) => (await c.query(`SELECT payload FROM minigame_items WHERE item_id = $1`, [await realQuestionId(sQ.questionId)])).rows[0]?.payload ?? null) : null;
   await say(H, it?.title ?? '모름');
   await H.waitFor("document.querySelector('.reveal') !== null", 6000).catch(() => false);
   await sleep(1600);
@@ -6392,7 +6404,7 @@ async function r096Flow(browser) {
   };
   const theme = (P, th) => P.evaluate(`document.documentElement.setAttribute('data-theme', ${JSON.stringify(th)})`);
   const over = (P) => P.evaluate('document.documentElement.scrollWidth - innerWidth');
-  const itemOf = (id) => withPg(async (c) => (await c.query(`SELECT payload FROM minigame_items WHERE item_id = $1`, [id])).rows[0]?.payload ?? null);
+  const itemOf = async (id) => withPg(async (c) => (await c.query(`SELECT payload FROM minigame_items WHERE item_id = $1`, [await realItemId(id)])).rows[0]?.payload ?? null);
   const coverOf = (P) =>
     P.evaluate("JSON.stringify((() => { const c = document.querySelector('[data-song-cover]'); if (!c) return null; const b = c.getBoundingClientRect(); return { p: Number(c.dataset.progress), won: c.classList.contains('won'), done: c.classList.contains('done'), w: Math.round(b.width), h: Math.round(b.height), img: c.querySelector('img')?.getAttribute('src') ?? null, veil: getComputedStyle(c.querySelector('.song-cover-veil')).backgroundImage.slice(0, 40) }; })())").then((s) => JSON.parse(s));
   // ★★★ R099 — 가림막 비침 0: 칠한 색(투명 아닌 쪽)에 알파가 없다(rgb) · 가림막이 표지 칸을 다 덮는다(inset -1px)
@@ -6442,7 +6454,7 @@ async function r096Flow(browser) {
   await snap(G, 'play-0-m360');
   res.themes.push(['play m360', await over(G)]);
   res.veil = { p0: await veilOf(H), g0: await veilOf(G) };
-  const it1 = sQ ? await itemOf(sQ.questionId) : null;
+  const it1 = sQ ? await itemOf(await realQuestionId(sQ.questionId)) : null;
   // 가수 → 본인 알림(채팅에 안 나감)
   const chatBefore = await H.evaluate("document.querySelectorAll('.chat-line').length");
   await say(G, it1?.artist ?? '');

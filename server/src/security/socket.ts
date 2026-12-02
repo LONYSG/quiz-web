@@ -46,16 +46,21 @@ export function originAllowed(
 ): boolean {
   if (!origin) return true;
   let host: string;
+  let url: URL;
   try {
-    host = new URL(origin).hostname.toLowerCase();
+    url = new URL(origin);
+    host = url.hostname.toLowerCase();
   } catch {
     return false;
   }
   if (isLocalName(host)) return !publicHostname || requestHost === undefined || isLocalName(hostName(requestHost));
   if (/^[a-z0-9-]+\.trycloudflare\.com$/.test(host)) return !publicHostname;
-  if (publicHostname && (host === publicHostname || host === `www.${publicHostname}`)) return true;
-  if (friendHostname && host === friendHostname) return true;
-  return false;
+  const named = (publicHostname && (host === publicHostname || host === `www.${publicHostname}`)) || (friendHostname && host === friendHostname);
+  if (!named) return false;
+  // ★★ R136 B-3 — 실 서버(PUBLIC_HOSTNAME 있음)는 호스트 이름만이 아니라 https:// · 포트 없음(443)까지 견준다(gpt 점검 1 ④ —
+  //   같은 도메인의 다른 포트 · http 페이지도 통과하던 것). PUBLIC_HOSTNAME 이 없을 때(베타 주소만 둔 옛 설정)는 이름만 본다
+  if (publicHostname) return url.protocol === 'https:' && url.port === '';
+  return true;
 }
 
 /** socket.io 서버 옵션 — 메시지 크기 · 연결 시간 · Origin */

@@ -125,6 +125,8 @@ import {
   type SocketData,
 } from './guard.js';
 import { logErr } from '../log.js';
+import { startSessionCheck } from '../security/sessionCheck.js';
+import { bindAccountActive, cancelForget, scheduleForget } from '../accountCache.js';
 
 const BOOTED_AT = Date.now();
 
@@ -171,6 +173,10 @@ export function registerSocketHandlers(io: Server): void {
   bindIo(io);
   // ★★★ R116 — 공방 목록 1초 방송(스위치를 켰을 때만 돈다)
   startDirectory();
+  // ★★ R136 B-1 — 세션이 사라진 소켓 끊기(관리자 초기화 · 만료) — 붙은 로그인 소켓이 있을 때만 몇 초마다 한 질의
+  startSessionCheck(io);
+  // ★★ R136 B-8 — 계정별 메모리 캐시는 끊긴 뒤(30분 · 방에도 없을 때) 지운다 — "지금 쓰는 계정" = 소켓이 붙었거나 방에 있음
+  bindAccountActive((id) => socketByAccount.has(id) || Boolean(getRoomOfAccount(id)));
 
   // ── 핸드셰이크에서 세션을 확인한다.
   //   ★ 소켓 이벤트로 로그인하지 않는다. 이미 구워진 쿠키를 읽기만 한다.
@@ -229,6 +235,7 @@ export function registerSocketHandlers(io: Server): void {
       disconnectSocket(previousSocketId);
     }
     socketByAccount.set(accountId, socket.id);
+    cancelForget(accountId);
     // ★ R043 — 친구 상태 (접속 = 친구 목록을 읽어 둔다)
     onAccountOnline(accountId);
 
@@ -262,6 +269,7 @@ export function registerSocketHandlers(io: Server): void {
       if (socketByAccount.get(accountId) === socket.id) {
         socketByAccount.delete(accountId);
         onAccountOffline(accountId);
+        scheduleForget(accountId);
       }
       // ★★★ R118 — 솔로 판의 소켓이면 30초 시계(문제 시계는 그대로 간다)
       soloDisconnected(accountId, socket.id);

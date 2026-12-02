@@ -23,6 +23,7 @@ import { randomBytes, randomInt } from 'node:crypto';
 import { DEFAULT_LEVEL, DEFAULT_SONG_SETTINGS, DEFAULT_TOPICS, MINIGAME_ONLY_ROUNDS, RULES, selectableMinigameKeys, smallerTeam } from '@quiz/shared';
 import type { ChatEntry, Player, Room, RoomSettings } from './types.js';
 import { logLine } from '../log.js';
+import { registerAccountCache } from '../accountCache.js';
 
 const rooms = new Map<string, Room>();
 
@@ -44,6 +45,8 @@ export function setDevice(accountId: string, kind: DeviceKind): boolean {
 export function deviceOf(accountId: string): DeviceKind | null {
   return deviceOfAccount.get(accountId) ?? null;
 }
+// ★★ R136 B-8 — 끊긴 뒤 지우기(다시 붙으면 화면이 client.device 로 다시 알린다)
+registerAccountCache('device', (id) => deviceOfAccount.delete(id), () => deviceOfAccount.size);
 
 export const DEFAULT_SETTINGS: RoomSettings = {
   questionCount: 20,

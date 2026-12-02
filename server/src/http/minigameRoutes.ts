@@ -9,6 +9,8 @@ import { readSessionToken, resolveSession } from '../auth/session.js';
 import { loadMinigameImage } from '../db/minigameItems.js';
 import { drawTopics, liarTopics, loadTopicStore } from '../db/topics.js';
 import { loadSongMetas } from '../song/mode.js';
+import { resolveAlias } from '../security/aliases.js';
+import { clientIp } from '../security/http.js';
 
 export const minigameRouter = safeRouter();
 
@@ -23,7 +25,14 @@ minigameRouter.get('/image/:imageId', async (req, res) => {
     res.status(401).end();
     return;
   }
-  const img = await loadMinigameImage(id);
+  // ★★ R136 B-6 — 판에서는 겉 번호(판마다 바뀜)로 온다 → 진짜 번호로. 진짜 번호(photo-0001 꼴)는 이 PC 자신(봇 · 실험실 화면)만 —
+  //   바깥에서 진짜 번호로 그림을 다 받아 두면 겉 번호 그림과 바이트로 맞춰 문항 번호를 알아낼 수 있다
+  const real = resolveAlias('image', id) ?? (clientIp(req).local ? id : null);
+  if (!real) {
+    res.status(404).end();
+    return;
+  }
+  const img = await loadMinigameImage(real);
   // ★★★ R109 (D-369) — 제조사 상품 그림(product-page)은 지인 자리(베타 주소 · 지인 계정 — 계정은 /api 앞단이 막는다)에서만. 공개 자리는 주소를 알아도 404
   if (!img || (img.license === FRIEND_ONLY_IMAGE_LICENSE && res.locals.site !== 'friend')) {
     res.status(404).end();

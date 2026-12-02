@@ -16,7 +16,7 @@ import { SOLO_ITEMS, VIDEO_POINTS } from '../shared/dist/index.js';
 const VNO = 9128;
 const YT = 'AbCdEf12345';
 
-export function makeR128({ makeBots, withDb, sleep, expect, expectTrue, checkSummary, answersForText, postJson, log, startGame, restartServer }) {
+export function makeR128({ makeBots, withDb, sleep, expect, expectTrue, checkSummary, answersForText, postJson, log, startGame, restartServer, realIdOf }) {
   const idOf = async (bot) => withDb(async (c) => (await c.query(`SELECT id::text AS id FROM accounts WHERE login_id = $1`, [bot.loginId])).rows[0]?.id ?? null);
   /** POINTS_SQL 과 같은 식(서버 식이 바뀌면 함께) — R128 = + 같이 하기 기출 덤 */
   const balance = async (accountId) =>
@@ -107,7 +107,8 @@ export function makeR128({ makeBots, withDb, sleep, expect, expectTrue, checkSum
     for (let idx = 1; idx <= 8; idx += 1) {
       const q = await host.waitQuestion(idx, 20000);
       const st = host.since(from, 'question.started').find((e) => e.index === idx)?.payload;
-      const qid = st?.questionId ?? q.questionId;
+      // ★★ R136 B-6 — 판정 전 번호는 겉 번호 → 진짜 번호로(검사 서버 /debug/alias)
+      const qid = await realIdOf('question', st?.questionId ?? q.questionId);
       const ev = await expectOf(qid);
       const vid = ev !== null;
       if (Boolean(st?.video?.badge) !== vid) {

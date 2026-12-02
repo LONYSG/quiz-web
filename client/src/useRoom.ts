@@ -829,7 +829,8 @@ export function useRoom(socket: Socket | null): RoomHook {
       const receivedAt = performance.now();
       // ★ R065 — 제보 메뉴 최근 목록: play 단계에 들어선 판(문항 있는 게임은 문항마다)
       const m = p.minigame;
-      if (m && m.phase === 'play') noteRecentMinigame(m.token, m.roundIndex, m.key, m.round?.itemId ?? null);
+      // ★★ R136 B-6 — 정답 공개 때 한 번 더(판 중 겉 번호 → 진짜 번호로 바꾼다)
+      if (m && (m.phase === 'play' || m.phase === 'roundResult')) noteRecentMinigame(m.token, m.roundIndex, m.key, m.round?.itemId ?? null);
       setSnapshot((prev) => (prev ? { ...prev, room: { ...prev.room, state: p.state }, minigame: p.minigame ? { ...p.minigame, receivedAt } : null } : prev));
     };
     const onLiarState = (p: { state: string; liar: LiarView | null }) => {

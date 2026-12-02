@@ -211,8 +211,9 @@ const lastSent = new Map<string, string>();
 let timer: NodeJS.Timeout | null = null;
 
 /**
- * 1초마다 — 구독자가 있는 묶음만 다시 만들어 바뀌었으면 보낸다. 차단당한 사람의 목록에서 그 방을 빼는 것은 방송이 아니라
- *   watch 때 한 번 · 입장 때 서버가 다시 막는다(묶음 방송은 사람마다 다르게 만들지 않는다 — 차단은 그 방이 사는 동안뿐이라 드물다).
+ * 1초마다 — 구독자가 있는 묶음만 다시 만들어 바뀌었으면 보낸다.
+ *   ★★ R136 B-9 — 방에서 차단당한 사람은 따로 만들어 보낸다(첫 조회 · 이후 갱신 모두 그 방이 없다 · 입장은 서버가 다시 막는다).
+ *   (예전: watch 때 한 번만 빼고 묶음 방송에는 그 방이 다시 실렸다)
  */
 export function directoryTick(): void {
   const io = ioServer();
@@ -225,6 +226,12 @@ export function directoryTick(): void {
         continue;
       }
       // ★★★ R125 C2 — 안 볼 방장이 있는 사람 · "더 보기"로 100개 넘게 보는 사람은 따로 만들어 보낸다(바뀌었을 때만) · 나머지는 묶음 하나
+      // ★★ R136 B-9 — 이 묶음의 방에서 차단(강퇴 · 차단)당한 사람도 따로(묶음 방송에는 그 방이 다시 실렸다 — gpt 점검 1b)
+      const banned = new Set<string>();
+      for (const r of allRooms()) {
+        if (r.maxPlayers === undefined || r.site !== site || roomKindOf(r.settings.mode) !== kind) continue;
+        for (const a of r.bannedAccountIds) banned.add(a);
+      }
       const own: string[] = [];
       for (const id of ids) {
         const sk = io.sockets.sockets.get(id);
@@ -233,7 +240,11 @@ export function directoryTick(): void {
         const accountId = d.session?.accountId ?? null;
         const hide = accountId ? hidesOf(accountId) : NO_HIDE;
         const limit = d.dirLimit ?? GONGBANG.LIST_MAX;
-        if (hide.size === 0 && limit === GONGBANG.LIST_MAX) continue;
+        if (hide.size === 0 && limit === GONGBANG.LIST_MAX && !(accountId && banned.has(accountId))) {
+          // 묶음으로 돌아왔다 — 따로 보낸 마지막 글은 잊는다(다시 따로 받게 되면 처음부터 보낸다)
+          d.dirLast = undefined;
+          continue;
+        }
         own.push(id);
         const list = buildList(site, kind, accountId, hide, limit);
         const body = JSON.stringify(list);

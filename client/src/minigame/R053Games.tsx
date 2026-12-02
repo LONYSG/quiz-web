@@ -88,7 +88,10 @@ export function OddOneGrid({ socket, view, serverNow, mobile }: Props) {
   const size = Number(p.size ?? 4);
   const base = String(p.base ?? '1f436');
   const odd = String(p.odd ?? '1f431');
-  const oddIndex = Number(p.oddIndex ?? 0);
+  // ★★ R136 B-4 — 정답 칸은 판 진행(play)부터 온다(준비 단계에는 없다) · 정답 공개 때는 reveal 에. 모르는 동안은 격자를 숨긴다(칸 자리는 그대로)
+  const oddRaw = p.oddIndex ?? view.round?.reveal?.oddIndex;
+  const oddIndex = typeof oddRaw === 'number' ? oddRaw : -1;
+  const oddKnown = oddIndex >= 0;
   const playing = view.phase === 'play';
   const { key, t0: t0Recv } = usePlayT0(view, serverNow);
   // ★★ R063 (D-261 · 찬종 #18) — 그림 둘이 decode 되기 전엔 격자를 보이지 않고 시간을 세지 않는다("준비 중" — 보통 규칙 화면에서 이미 끝나 0초)
@@ -136,7 +139,7 @@ export function OddOneGrid({ socket, view, serverNow, mobile }: Props) {
     <div className={`quiz-stage oddone-stage${mobile ? ' m' : ''}`}>
       <TimeBar view={view} t0={t0} now={now} />
       {!imgReady && playing && <p className="oddone-wait dim">준비 중…</p>}
-      <div className="oddone-grid" style={{ gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))`, visibility: imgReady ? 'visible' : 'hidden' }} data-size={size} data-ready={imgReady ? '1' : '0'} role="grid" aria-label="그림 격자">
+      <div className="oddone-grid" style={{ gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))`, visibility: imgReady && oddKnown ? 'visible' : 'hidden' }} data-size={size} data-ready={imgReady ? '1' : '0'} role="grid" aria-label="그림 격자">
         {Array.from({ length: size * size }, (_, i) => (
           <button
             key={i}

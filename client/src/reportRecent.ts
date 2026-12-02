@@ -60,6 +60,16 @@ export function noteRecentQuestion(gameId: string | null, questionId: string, in
 }
 
 export function noteRecentMinigame(token: string, roundIndex: number, key: string, itemId: string | null) {
+  // ★★ R136 B-6 — 판 중에는 겉 번호(run-123456)가 오고 정답 공개 때 진짜 번호가 온다 → 같은 줄이면 번호만 바꿔 둔다
+  const k = itemId ? `m:${token}:${roundIndex}` : `m:${token}`;
+  const old = list.find((x) => x.key === k);
+  if (old) {
+    if (old.minigameItem !== itemId) {
+      list = list.map((x) => (x.key === k ? { ...x, minigameItem: itemId } : x));
+      save();
+    }
+    return;
+  }
   push({ key: itemId ? `m:${token}:${roundIndex}` : `m:${token}`, questionId: null, questionIndex: null, text: null, minigameKey: key, minigameItem: itemId, at: Date.now() });
 }
 

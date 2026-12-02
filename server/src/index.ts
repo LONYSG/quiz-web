@@ -45,6 +45,9 @@ const CLOSED_OPEN_FILES = new Set(['/favicon.svg', '/favicon-32.png', '/apple-to
 import { activeCount, getRoom, roomCount } from './rooms/registry.js';
 import { safe } from './http/safe.js';
 import { errMessage, logErr, logError, logLine } from './log.js';
+import { accountCacheSizes } from './accountCache.js';
+import { aliasCount, resolveAlias } from './security/aliases.js';
+import { sessionCheckStats } from './security/sessionCheck.js';
 
 const BOOTED_AT = Date.now();
 
@@ -149,6 +152,23 @@ async function main(): Promise<void> {
    *     ★ 정답은 담지 않지만, 운영 환경에서 내부 상태를 공개할 이유가 없다.
    */
   if (!config.isProduction) {
+    // ★★ R136 — 보안 쪽 잰 값(계정 캐시 크기 · 겉 번호 수 · 세션 다시 확인) — /debug/room 과 같은 조건(운영 아님 · 이 PC 자신만)
+    app.get('/debug/sec', (req, res) => {
+      if (!clientIp(req).local) {
+        res.status(404).json({ ok: false });
+        return;
+      }
+      res.json({ ok: true, caches: accountCacheSizes(), aliases: aliasCount(), sessionCheck: sessionCheckStats });
+    });
+    // ★★ R136 B-6 — 검사 도구(봇 · ui-check)가 판 중 겉 번호로 정답을 찾는 길(같은 조건 — 운영 아님 · 이 PC 자신만)
+    app.get('/debug/alias/:kind/:alias', (req, res) => {
+      const kind = req.params.kind;
+      if (!clientIp(req).local || (kind !== 'item' && kind !== 'image' && kind !== 'question')) {
+        res.status(404).json({ ok: false });
+        return;
+      }
+      res.json({ ok: true, real: resolveAlias(kind, req.params.alias) });
+    });
     app.get('/debug/room/:id', (req, res) => {
       // ★★ R107 (D-366) — 실 서버도 .env 가 NODE_ENV=development 라 이 경로가 터널 밖에 열려 있었다 → 이 PC 자신(루프백 · CF 헤더 없음)만
       if (!clientIp(req).local) {

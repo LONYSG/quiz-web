@@ -10,6 +10,7 @@ import { readSessionToken, resolveSession } from '../auth/session.js';
 import { siteOf } from '../site.js';
 import { buildList } from './index.js';
 import { loadHides } from './hides.js';
+import { scheduleForget } from '../accountCache.js';
 
 export const gongbangRouter = safeRouter();
 
@@ -19,6 +20,8 @@ gongbangRouter.get('/lists', async (req, res) => {
   if (!session) return void res.status(401).json({ ok: false });
   const site = siteOf(req);
   const hide = await loadHides(session.accountId);
+  // ★★ R136 B-8 — 소켓 없이 목록만 부른 계정도 쌓이지 않게(붙어 있으면 지우기 때 건너뛴다)
+  scheduleForget(session.accountId);
   const lists = Object.fromEntries(ROOM_KINDS.map((k) => [k, buildList(site, k, session.accountId, hide)]));
   res.setHeader('Cache-Control', 'no-store');
   res.json({ ok: true, lists });

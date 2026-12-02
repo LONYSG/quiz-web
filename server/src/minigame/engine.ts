@@ -47,6 +47,7 @@ import { TOPIC_KEYS, TOPIC_NEED } from './topicGames.js';
 import { topicsForKey } from '../db/topics.js';
 import { checkAchievements } from '../achievements.js';
 import { logErr } from '../log.js';
+import { makeAlias } from '../security/aliases.js';
 
 /** ★ R074 (§A) — params 안의 그림 id(imageId · a.imageId · b.imageId)마다 [폭, 높이] 를 params.imageDims 로 */
 export function attachImageDims(params: Record<string, unknown>, dims: ReadonlyMap<string, readonly [number, number]>): void {
@@ -57,6 +58,30 @@ export function attachImageDims(params: Record<string, unknown>, dims: ReadonlyM
     if (d) out[id] = [d[0], d[1]];
   }
   if (Object.keys(out).length) params.imageDims = out;
+}
+
+/**
+ * ★★ R136 B-6 — 판 하나의 내부 번호를 겉 번호로: 항목 번호(publicItemId — 정답 공개 전까지 화면에 이것만) ·
+ *   그림 번호(params.imageId · a/b.imageId · imageDims 열쇠 — 그림 길이 겉 번호를 받아 되돌린다).
+ *   진짜 번호는 spec.itemId 그대로(DB 기록 · 경험 · 정답 공개 뒤 화면 · 제보).
+ */
+export function aliasRound(spec: RoundSpec): void {
+  if (spec.itemId) spec.publicItemId = makeAlias('item', spec.itemId);
+  const seen = new Map<string, string>();
+  const swap = (id: unknown): unknown => {
+    if (typeof id !== 'string' || !id) return id;
+    let a = seen.get(id);
+    if (!a) seen.set(id, (a = makeAlias('image', id)));
+    return a;
+  };
+  const p = spec.params;
+  if ('imageId' in p) p.imageId = swap(p.imageId);
+  for (const side of ['a', 'b'] as const) {
+    const o = p[side] as { imageId?: unknown } | undefined;
+    if (o && typeof o === 'object' && 'imageId' in o) p[side] = { ...o, imageId: swap(o.imageId) };
+  }
+  const dims = p.imageDims as Record<string, [number, number]> | undefined;
+  if (dims) p.imageDims = Object.fromEntries(Object.entries(dims).map(([k, v]) => [swap(k) as string, v]));
 }
 
 export interface MinigameParticipant {
@@ -183,7 +208,8 @@ export function minigameView(room: Room, viewerAccountId: string): MinigameView 
             private: privateOf(def, spec, viewerAccountId, run.roundIndex, participating),
             // ★ R052 — 정답 · 값은 정답 공개 때만 (판 진행 중에는 보내지 않는다)
             reveal: run.phase === 'roundResult' ? (spec.reveal ?? null) : null,
-            itemId: spec.itemId ?? null,
+            // ★★ R136 B-6 — 정답 공개 전에는 겉 번호(판마다 바뀜) · 공개 때 진짜 번호(제보 · 복사)
+            itemId: run.phase === 'roundResult' ? (spec.itemId ?? null) : (spec.publicItemId ?? spec.itemId ?? null),
             asOf: spec.asOf ?? null,
             fxAsOf: spec.fxAsOf ?? null,
           }
@@ -281,6 +307,8 @@ export function startMinigame(
   // ★ R074 (§A) — 그림 크기를 판 params 에 싣는다(화면이 받기 전에 칸을 잡는다 · 공개 때 칸이 바뀌지 않게)
   const dimsMap = room.game?.minigameQuiz?.data.imageDims;
   if (rounds && dimsMap && !opts.practice) for (const r of rounds) attachImageDims(r.params, dimsMap);
+  // ★★ R136 B-6 — 마감 전에 가는 항목 번호 · 그림 번호를 판마다 바뀌는 겉 번호로(그림 크기 칸을 붙인 뒤 — 열쇠도 겉 번호로 바꾼다)
+  if (rounds && !opts.practice) for (const r of rounds) aliasRound(r);
   if (!rounds || rounds.length === 0) {
     console.log(`[minigame] ${room.id} ${def.info.name} 건너뜀 — 낼 수 있는 문항이 모자라다`);
     return false;

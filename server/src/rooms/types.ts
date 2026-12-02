@@ -236,6 +236,8 @@ export interface CurrentQuestion {
   /** 1-based */
   index: number;
   questionId: string;
+  /** ★★ R136 B-6 — 판정 전 화면에 보내는 겉 번호(문제마다 새것 · security/aliases). 진짜 번호는 정답 공개 때부터 */
+  publicId: string;
   text: string;
   /** ★ 화면에 보여줄 카테고리. **대분류**다 (소분류 이름은 힌트가 된다) */
   categoryName: string;

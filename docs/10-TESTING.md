@@ -1085,6 +1085,8 @@ offline 을 켜도 **이미 열린 WebSocket 이 끊기지 않아** PAUSED 가 �
 ## 79. ★★ R107 — 공격 묶음 · CSP 위반 · 고정 주소 갈래 (D-364~367)
 
 - **`node scripts/bot.mjs attack --url http://localhost:3401`** — 자기 서버(SCENARIO_ENV.attack: 한도를 작게 · `SEC_LOCAL_EXEMPT=0` · `HOST=0.0.0.0`). 옆 방(다른 IP 두 사람)이 판을 하는 동안 [1] 로그인 무차별(한 아이디 40개 동시) [2] IP 하나가 아이디를 바꿔 가며 [3] 가입 폭주 [4] 소켓 연결 폭주(로그인 없이 30) [5] 이벤트 폭주(600) [6] 큰 메시지(소켓 · HTTP 200KB) [7] 남의 Origin · 방 만들기 폭주 · 보안 헤더 [8] 가짜 IP 헤더(이 PC 의 LAN 주소로 붙어 `CF-Connecting-IP` 를 바꿔 가며) — 26 단정. 공격마다 옆 방 판정 지연을 같이 잰다(500ms 안 · 실측 2ms).
+  - ★★ R136 — [9]~[16] 23 단정 더함(합 49): [9] 로그아웃 · 관리자 초기화(DB 세션 지움) 뒤 열린 소켓이 끊기나(`session.revoked`) [10] 겹치는 가입 — 한 IP 시도 한도 · 40 IP 동시에도 503 없음 · 그동안 다른 IP 로그인 [11] 실 주소 Origin 의 http · 다른 포트 거부 [12] 다른 하나 찾기 준비 단계에 정답 칸 없음 · 번개손 미리 계산한 기기 시간 하한 · 연타 몰아 보내기 [13] 마감 전 문항 번호 · 미니게임 항목 · 그림 번호가 겉 번호 · 그림 길 진짜 번호 404(바깥) · 겉 번호 제보 → 진짜 번호 저장 [14] 앞머리만 맞는 깨진 사진 400 [15] 끊긴 계정 캐시 지움 · 다시 붙으면 숨김 되살아남(`/debug/sec`) [16] 방에서 차단된 사람의 공방 목록. 서버 값에 SITE_ONE · PUBLIC_HOSTNAME=quizdojang.test · GONGBANG · MINIGAME_TEST_STEP · MINIGAME_MAX_ROUNDS=1 · 새 한도(작게)를 더했다. 고치기 전 빌드 17 FAIL → 고친 뒤 49/49.
+  - 단위: `server/src/minigame/r136.test.ts`(정답 칸 · 하한 · 연타 · 겉 번호) · `server/src/http/avatarSize.test.ts`(크롬이 만든 webp · jpeg · png 256 + 잘린 파일) · `security/limits.test.ts`(Origin https · 포트).
   - IP 는 `CF-Connecting-IP` 로 흉내 낸다(봇은 루프백 — 서버가 믿는다 = 터널 뒤 사람). `Bot` 에 `{ ip }` 옵션.
   - **`--before`**: 고치기 전 서버에 대고 숫자만(단정 없음). R107 은 플레이 트리 빌드(`../quiz-web-play/server/dist`)를 검사 DB · 3402 로 띄워 쟀다 — 보고서 2절 표의 "전" 칸.
   - LAN IPv4 가 없으면 [8] 은 실패로 남긴다(통과 아님).

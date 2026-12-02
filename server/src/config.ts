@@ -175,6 +175,12 @@ export const config = {
     socketEventBurst: positiveInt('SEC_SOCKET_EVENT_BURST', 90),
     /** 소켓 메시지 하나의 최대 바이트(가장 큰 정상 메시지 = 그림 조각 · 원 그리기 점 — 실측 docs/21) */
     socketMaxBytes: positiveInt('SEC_SOCKET_MAX_BYTES', 64 * 1024),
+    /** ★ R136 B-1 — 붙은 로그인 소켓의 세션을 DB 에 다시 묻는 간격(관리자 초기화가 지운 세션을 알아챈다) */
+    sessionRecheckMs: positiveInt('SEC_SESSION_RECHECK_MS', 10_000),
+    /** ★ R136 B-8 — 소켓이 끊긴 뒤 이만큼 다시 안 오면(방에도 없으면) 계정별 메모리 캐시(기기 · 띠 · 숨김 · 이모지)를 지운다 */
+    accountCacheIdleMs: positiveInt('SEC_ACCOUNT_CACHE_IDLE_MS', 30 * 60_000),
+    /** ★ R136 B-2 — 가입 **시도**(형식이 맞는 것 · 비밀번호 계산 전) IP 마다 시간당 — 중복으로 끝나는 시도도 센다 */
+    signupTryPerIpHour: positiveInt('SEC_SIGNUP_TRY_PER_IP_HOUR', 20),
     /** 방 만들기 — 계정마다 n개 / 창 */
     roomCreatePerAccount: positiveInt('SEC_ROOM_CREATE_PER_ACCOUNT', 5),
     roomCreateWindowMs: positiveInt('SEC_ROOM_CREATE_WINDOW_MS', 10 * 60_000),

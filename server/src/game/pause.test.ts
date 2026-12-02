@@ -61,6 +61,7 @@ function question(over: Partial<CurrentQuestion> = {}): CurrentQuestion {
     epoch: 3,
     index: 1,
     questionId: '10',
+    publicId: 'q-test',
     text: '훈민정음을 창제한 조선의 왕은?',
     categoryName: '한국',
     answersNorm: new Set(['세종']),

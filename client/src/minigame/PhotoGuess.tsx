@@ -125,9 +125,10 @@ export default function PhotoGuess({ socket, view, serverNow, mobile }: Props) {
   // 확대 기준점 — 문항마다 다르게(가운데 근처)
   const origin = useMemo(() => {
     let h = 0;
-    for (const ch of String(view.round?.itemId ?? p.dummyShape ?? key)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    // ★★ R136 B-6 — 항목 번호는 정답 공개 때 바뀐다(겉 번호 → 진짜 번호) → 판 안에서 바뀌지 않는 그림 번호로
+    for (const ch of String(p.imageId ?? p.dummyShape ?? key)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
     return `${30 + (h % 40)}% ${30 + ((h >> 8) % 40)}%`;
-  }, [view.round?.itemId, p.dummyShape, key]);
+  }, [p.imageId, p.dummyShape, key]);
   const scale = mode === 'zoom' ? 4 - 3 * f : 1;
   const level = mode === 'mosaic' ? Math.max(1, Math.round(48 * (1 - f) ** 1.6)) : 1;
   const imageId = p.imageId as string | null;

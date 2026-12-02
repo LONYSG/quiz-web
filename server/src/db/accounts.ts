@@ -88,6 +88,19 @@ export async function createAccount(
   }
 }
 
+/**
+ * ★★ R136 B-2 — 가입 전에 겹침만 본다(비밀번호 계산 전 · 싼 질의 두 개). 겹치면 그 칸 · 없으면 null.
+ *   이것으로 끝나는 가입은 argon2 를 돌리지 않는다. 동시에 같은 이름이 들어오는 경우는 그대로 createAccount 의 UNIQUE 가 잡는다.
+ */
+export async function signupConflict(loginId: string, nickname: string): Promise<'login_id' | 'nickname' | null> {
+  const r = await query<{ l: boolean; n: boolean }>(
+    `SELECT EXISTS (SELECT 1 FROM accounts WHERE login_id = $1) AS l, EXISTS (SELECT 1 FROM accounts WHERE nickname = $2) AS n`,
+    [normalizeLoginId(loginId), nickname],
+  );
+  const row = r.rows[0];
+  return row?.l ? 'login_id' : row?.n ? 'nickname' : null;
+}
+
 export type UpdateNicknameResult = { ok: true } | { ok: false; conflict: 'nickname' };
 
 export async function updateNickname(

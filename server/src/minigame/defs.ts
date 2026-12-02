@@ -97,6 +97,8 @@ export interface RoundSpec {
   itemKey: string;
   /** ★ R052 — 퀴즈류 문항 id (minigame_rounds.item_id) */
   itemId?: string;
+  /** ★★ R136 B-6 — 정답 공개 전 화면에 보내는 겉 번호(판마다 바뀜 · engine aliasRound) */
+  publicItemId?: string;
   /** 모두에게 공개하는 판 설정 (화면이 그린다) */
   params: Record<string, unknown>;
   /** ★ R052 — 정답 공개(roundResult) 때만 화면에 보내는 것 (가격 · 정답 · 값 · 표) */
@@ -198,6 +200,20 @@ export interface MinigameDef {
 /** ★ 케이크 — 기기 시간이 서버에서 흐른 시간보다 이만큼까지는 길어도 받는다 (시계 잡음) */
 export const CAKE_EARLY_TOLERANCE_MS = 250;
 
+/**
+ * ★★ R136 B-5 — 기기 시간의 **하한**: 서버가 본 경과(판 시작 → 입력 도착) − 이 값.
+ *   기기 ms 를 쓰는 까닭(받는 · 보내는 지연을 빼서 사람마다 공평하게)은 지킨다 — 정직한 기기의 ms 는 "서버 경과 − 왕복 지연" 쯤이다.
+ *   실측 왕복(작업 PC → quizdojang.com · 12-02): 0.24~0.37초 · 기존 공정성 봇(cakelag · 번개손 · 각도)은 받기 400 + 보내기 400 = 왕복 800ms 기기를 "정상"으로 본다 → 1000ms(800 + 처리 여유 200). 600 으로 했다가 그 봇이 걸려 올림(R136 끝 점검).
+ *   그보다 짧게 신고한 값(조작 — 0.1초 반응 · 케이크 딱 맞춤을 미리 계산해 보내기)은 이 하한으로 올린다 = 조작으로 얻는 이득이 1초 안으로 묶인다.
+ */
+export const DEVICE_LAG_ALLOW_MS = 1000;
+
+/** 기기 ms 를 서버 하한으로 올린다(올렸으면 floored) */
+export function floorDeviceMs(elapsed: number, serverElapsedMs: number): { ms: number; floored: boolean } {
+  const floor = serverElapsedMs - DEVICE_LAG_ALLOW_MS;
+  return elapsed < floor ? { ms: floor, floored: true } : { ms: elapsed, floored: false };
+}
+
 const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -218,11 +234,13 @@ const cake: MinigameDef = {
   },
   parseInput(raw, spec, ctx) {
     const obj = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : null;
-    const elapsed = num(obj?.elapsedMs);
+    let elapsed = num(obj?.elapsedMs);
     if (elapsed === null || elapsed < 0 || elapsed > spec.playMs + 200) return null;
     // ★★ 실제로 흐른 것보다 긴 시간은 받지 않는다 (미리 계산해 보내기 막기).
     //   네트워크 지연은 기기 쪽 시간을 **짧게**만 만든다(늦게 받고 · 늦게 도착) — 정직한 느린 기기는 걸리지 않는다. 시계 잡음 여유 250ms
     if (elapsed > ctx.serverElapsedMs + CAKE_EARLY_TOLERANCE_MS) return null;
+    // ★★ R136 B-5 — 서버가 본 도착 시각으로 하한(조작한 "딱 맞춤"을 미리 보내기 막기)
+    elapsed = Math.min(floorDeviceMs(elapsed, ctx.serverElapsedMs).ms, Math.max(elapsed, spec.playMs));
     const target = Number(spec.params.targetMs);
     const err = (elapsed - target) / 1000;
     return { input: { elapsedMs: Math.round(elapsed * 10) / 10 }, value: Math.abs(err), error: err, elapsedMs: elapsed, provisional: false };
@@ -277,10 +295,12 @@ export function deviceElapsed(obj: Record<string, unknown> | null, spec: RoundSp
   // ★★ R064 (D-265 · 찬종 #29 사진 중 BAD_REQUEST) — "빨리 낼수록 이김" 게임(사진 · 타자 · 둘 중 · 다른 하나)은
   //   길게 온 시간이 이득이 없다(조작이면 짧게 보낸다) → 거절하지 않고 서버가 잰 흐른 시간으로 자른다.
   //   기기 시계 추정이 어긋난(재접속 · 터널 지연) 사람의 오답 · 정답이 통째로 버려지던 것.
-  if (capLate) return Math.min(elapsed, ctx.serverElapsedMs, spec.playMs);
+  // ★★ R136 B-5 — 짧게 온 시간은 서버가 본 도착 시각으로 하한(floorDeviceMs) — 길게 온 것을 자르는 것과 짝
+  //   (하한이 판 길이를 넘지는 않게 — 마감 여유 안에 늦게 온 입력)
+  if (capLate) return Math.min(floorDeviceMs(Math.min(elapsed, ctx.serverElapsedMs, spec.playMs), ctx.serverElapsedMs).ms, spec.playMs);
   if (elapsed > spec.playMs + 200) return null;
   if (elapsed > ctx.serverElapsedMs + CAKE_EARLY_TOLERANCE_MS) return null;
-  return elapsed;
+  return Math.min(floorDeviceMs(elapsed, ctx.serverElapsedMs).ms, Math.max(elapsed, spec.playMs));
 }
 
 // 번개손 — 누른 순간(판 시작부터 기기 ms) 하나만 받는다. 판정(성급 · 속음 · 반응 ms)은 서버가 판 구성으로 한다
@@ -792,11 +812,18 @@ const oddone: MinigameDef = {
   buildRounds(seed) {
     return oddoneRounds(seed).map((r, i) => ({
       itemKey: `oddone-${r.size}-${r.pair.base}-${r.pair.odd}`,
-      params: { size: r.size, base: r.pair.base, odd: r.pair.odd, oddIndex: r.oddIndex, penaltyMs: ODDONE_PENALTY_MS },
+      // ★★ R136 B-4 — 정답 칸(oddIndex)은 params 에 넣지 않는다(준비 단계부터 가던 것 — gpt 점검 1b). 판 진행(play)에 들어선 뒤에만
+      //   liveParams 로 붙는다(격자를 그리려면 어차피 화면이 알아야 한다) · 정답 공개 때 reveal · 판정은 secret
+      params: { size: r.size, base: r.pair.base, odd: r.pair.odd, penaltyMs: ODDONE_PENALTY_MS },
+      reveal: { oddIndex: r.oddIndex },
       secret: { oddIndex: r.oddIndex },
       playMs: ODDONE_PLAY_MS,
       seed: seed + i,
     }));
+  },
+  liveParams: {
+    times: () => [],
+    at: (spec) => ({ oddIndex: spec.secret?.oddIndex }),
   },
   // 판 그림 둘씩(같은 것 · 다른 것) — 자리(oddIndex)는 보내지 않는다
   preloadAll(rounds) {
@@ -883,6 +910,9 @@ const balloon: MinigameDef = {
   },
 };
 
+/** ★★ R136 B-5 — 연타 한 번 보낼 때 늘 수 있는 여유(화면은 0.25초마다 보낸다 — 그 사이 5번 + 시계 잡음) */
+export const TAP_STEP_SLACK = 3;
+
 // 연타 — 지금 횟수(임시 0.25초마다) · 마감 때 마지막 · 초당 20 넘으면 거부(기기 시간 무관 — 서버에서 흐른 시간으로)
 const tap: MinigameDef = {
   key: 'tap',
@@ -895,9 +925,16 @@ const tap: MinigameDef = {
     const obj = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : null;
     const c = num(obj?.count);
     if (c === null || !Number.isInteger(c) || c < 0) return null;
-    const limit = Math.ceil((Math.min(ctx.serverElapsedMs, TAP_PLAY_MS + 1500) / 1000) * TAP_MAX_PER_SEC) + 2;
+    const srv = Math.min(ctx.serverElapsedMs, TAP_PLAY_MS + 1500);
+    const limit = Math.ceil((srv / 1000) * TAP_MAX_PER_SEC) + 2;
     if (c > limit) return null;
-    return { input: { count: c }, value: c, error: null, elapsedMs: num(obj?.elapsedMs), extra: { count: c }, provisional: obj?.final !== true };
+    // ★★ R136 B-5 — 서버가 받은 만큼만 센다: 앞 입력에서 늘어난 수는 "그 사이 서버에서 흐른 시간 × 초당 한도"까지만(+ 여유 3).
+    //   예전에는 끝에 한 번에 큰 수를 보내도(앞에서 안 보내다가) 전체 한도 안이면 그대로 셌다. 줄어드는 값은 앞 값 그대로.
+    const prevCount = Number(ctx.prev?.extra?.count ?? 0);
+    const prevAt = Number(ctx.prev?.extra?.srvMs ?? 0);
+    const room = Math.ceil(((srv - prevAt) / 1000) * TAP_MAX_PER_SEC) + TAP_STEP_SLACK;
+    const counted = Math.max(prevCount, Math.min(c, prevCount + Math.max(0, room)));
+    return { input: { count: counted, ...(counted !== c ? { sent: c } : {}) }, value: counted, error: null, elapsedMs: num(obj?.elapsedMs), extra: { count: counted, srvMs: srv }, provisional: obj?.final !== true };
   },
 };
 

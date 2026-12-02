@@ -57,6 +57,7 @@ import { closeSongRun, pickNextSong, recordSongResolved, songAnswerSets, songRev
 import { airedVideoOf, videoRevealView } from '../db/videos.js';
 import { VIDEO_SCORE_MULT } from '@quiz/shared';
 import { logErr } from '../log.js';
+import { makeAlias } from '../security/aliases.js';
 
 /** ★★★ R128 — 이 문제를 맞힌 사람이 받는 판 점수(보통 1 · 유튜브 기출 2 — 찬종 2026-11-29 "같이하기에서 점수도 2배로") */
 export function questionGain(current: Pick<CurrentQuestion, 'video'>): number {
@@ -148,6 +149,7 @@ ${normalizeAnswer(q.explanation ?? '')}`;
     epoch: game.epoch,
     index: game.questionIndex,
     questionId: q.id,
+    publicId: makeAlias('question', q.id),
     text: q.text,
     categoryName: q.categoryName,
     grade: Number.isInteger(q.grade) && q.grade >= 1 && q.grade <= 5 ? q.grade : null,
@@ -243,6 +245,7 @@ function beginSongQuestion(room: Room, run: SongRun, participantIds: string[]): 
     epoch: game.epoch,
     index: game.questionIndex,
     questionId: e.id,
+    publicId: makeAlias('question', e.id),
     text: '',
     categoryName: '노래',
     answersNorm: sets.answersNorm,
@@ -308,8 +311,9 @@ function broadcastQuestionStarted(room: Room, current: CurrentQuestion): void {
     // ★★ R040 — 일반 힌트 **있음/없음 여부만** 처음부터 보낸다 (건우: "없으면 처음부터 없다고, 있으면 있다고").
     //   ★ 내용은 지금처럼 남은 30초에 question.generalHint 로 (R015 누출 방어 그대로). 여부는 힌트가 아니다.
     hasGeneralHint: current.generalHint !== null,
-    // ★ R061 — 문항 번호(questions.id) — 제보 · 복사용. 번호는 정답의 단서가 아니다
-    questionId: current.questionId,
+    // ★ R061 — 문항 번호(questions.id) — 제보 · 복사용.
+    // ★★ R136 B-6 — 번호는 공개 저장소의 문제 자료와 이어진다(노래 = song-0012 꼴) → 판정 전에는 겉 번호. 진짜 번호는 question.resolved 부터
+    questionId: current.publicId,
     // ★★★ R096 — 노래 맞히기: 미리듣기 · 앨범 표지(시계 공개 힌트 — C-3 · 표지 자체가 설계상 힌트다) · 곡 길이. 제목 · 가수는 공개 뒤에만
     song: current.song && room.site === 'friend' ? { previewUrl: current.song.entry.previewUrl, cover: current.song.entry.cover, durationMs: current.song.durationMs } : null,
     // ★★★ R128 — 유튜브 기출 딱지만(영상 번호 · 제목은 정답 공개 때 — 제목이 정답을 흘릴 수 있다)

@@ -7,9 +7,12 @@
 
 import { query } from '../db/pool.js';
 import { logErr } from '../log.js';
+import { registerAccountCache } from '../accountCache.js';
 
 const hides = new Map<string, ReadonlySet<string>>();
 const EMPTY: ReadonlySet<string> = new Set();
+// ★★ R136 B-8 — 끊긴 뒤 지우기(다시 목록을 볼 때 loadHides 가 읽는다)
+registerAccountCache('hides', (id) => hides.delete(id), () => hides.size);
 
 /** 메모리에 든 값(아직 안 읽었으면 빈 집합 — 처음 watch 가 읽는다) */
 export function hidesOf(accountId: string): ReadonlySet<string> {

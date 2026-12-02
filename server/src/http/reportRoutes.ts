@@ -14,6 +14,7 @@ import { createHash } from 'node:crypto';
 import type { Request } from 'express';
 import { safeRouter } from './safe.js';
 import { sweepTimes } from '../security/limits.js';
+import { resolveAlias } from '../security/aliases.js';
 import { config } from '../config.js';
 import { clientErrorsByIp, exemptIp, clientIp as realIp } from '../security/http.js';
 import { logError } from '../log.js';
@@ -159,7 +160,8 @@ reportRouter.post('/', async (req, res) => {
     res.status(400).json({ ok: false, message: parsed.error });
     return;
   }
-  const v = parsed.value;
+  // ★★ R136 B-6 — 판 중에 화면이 받은 겉 번호(run-123456)로 온 제보 → 진짜 항목 번호
+  const v = { ...parsed.value, minigameItem: parsed.value.minigameItem ? (resolveAlias('item', parsed.value.minigameItem) ?? parsed.value.minigameItem) : null };
   let ctx = await reportContext(session ? getRoomOfAccount(session.accountId) : undefined, session ? v : { questionIndex: null, minigameKey: null, questionId: null, minigameItem: null });
   // 클라가 준 문항 번호는 있는 것만
   if (ctx.questionId && v.questionId === ctx.questionId && !(await existsInDb('q', ctx.questionId))) ctx = { ...ctx, questionId: null, questionIndex: null };
