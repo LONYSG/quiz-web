@@ -10,7 +10,7 @@ const rd = (p) => JSON.parse(readFileSync(p, 'utf8'));
 const base = rd(VID + 'questions-3.json'); // 1회(양식 확정판)
 const ledger = rd(WEB + '회차.json');
 const eps = ledger.episodes || ledger;
-const outNo = { '04': 6, '05': 7, '06': 8, '07': 9, '08': 10, '09': 11 };
+const outNo = { '04': 6, '05': 7, '06': 8, '07': 9, '08': 10, '09': 11, '10': 12 };
 const intro = {
   '04': '72초 동안 잡혔다가 다시는 들리지 않은 우주의 전파 이야기를 비롯해, 오늘도 다섯 문제를 준비했습니다.',
   '05': '소설 속에만 있던 주소로 진짜 편지가 쏟아진 탐정 이야기를 비롯해, 오늘도 다섯 문제를 준비했습니다.',
@@ -18,12 +18,14 @@ const intro = {
   '07': '정면에서는 얼룩인데 옆에서 보면 해골이 되는 그림 이야기를 비롯해, 오늘도 다섯 문제를 준비했습니다.',
   '08': '도둑맞은 월드컵 트로피를 산책 나온 개가 찾아낸 이야기를 비롯해, 오늘도 다섯 문제를 준비했습니다.',
   '09': '쥐를 잡아 오랬더니 꼬리만 잘라 오고 쥐는 놓아준 도시 이야기를 비롯해, 오늘도 다섯 문제를 준비했습니다.',
+  '10': '성의 높은 창밖으로 내던져지고도 셋 다 살아남은 사람들 이야기를 비롯해, 오늘도 다섯 문제를 준비했습니다.',
 };
 const ALSO = { 에펠탑: ['에펠 탑'], 로제타석: ['로제타 스톤', '로제타 석'], '와우! 신호': ['와우 신호', '와우! 시그널', '와우 시그널'],
   청바지: ['블루진'], 병마용: ['병마용갱'], '창백한 푸른 점': ['페일 블루 닷'], '고별 교향곡': ['고별', '하이든 교향곡 45번'], '루퍼트 왕자의 눈물': ['루퍼트의 눈물', '루퍼트 왕자의 물방울'],
   감자칩: ['포테이토칩', '감자 칩'], 파리지옥: ['파리지옥풀'], '3점식 안전벨트': ['3점식 안전띠', '삼점식 안전벨트', '3점식 벨트'], '다모클레스의 검': ['다모클레스의 칼'], 아나모르포시스: ['아나모포시스', '왜상'],
   나이키: ['NIKE', 'Nike'], 웜뱃: ['웜바트'], QR코드: ['QR 코드', '큐알코드', '큐알 코드', '정보무늬'], '줄리메 컵': ['줄리메컵', '쥘 리메 컵', '쥘리메컵', '줄리메 트로피'], 제멜바이스: ['이그나츠 제멜바이스', '젬멜바이스', '제멜바이스 이그나츠'],
-  메트로놈: ['박절기'], 젠가: ['Jenga'], '코브라 효과': ['코브라효과', '코브라 이펙트'], 스윙바이: ['스윙 바이', '중력 도움', '중력도움', '중력 보조', '플라이바이'], '욕망의 길': ['희망선', '욕망선', '디자이어 패스'] };
+  메트로놈: ['박절기'], 젠가: ['Jenga'], '코브라 효과': ['코브라효과', '코브라 이펙트'], 스윙바이: ['스윙 바이', '중력 도움', '중력도움', '중력 보조', '플라이바이'], '욕망의 길': ['희망선', '욕망선', '디자이어 패스'],
+  카네이션: [], 캡차: ['CAPTCHA', '캡챠'], 전기수: [], 페트리코: ['페트리코르', 'petrichor'], '프라하 창밖 투척 사건': ['프라하 창문 투척 사건', '프라하 투척 사건', '프라하 창외 투척 사건'] };
 // 설명글 출처 — 2026-11-27 설계가 연 문서(각 새3.json 의 "설계 대조" 칸)
 const SRC = {
   청진기: ['· Wikipedia, 「René Laennec」(라에네크 『간접 청진법』 인용 포함)'],
@@ -59,6 +61,12 @@ const SRC = {
   젠가: ['· The Guardian, 「How we made Jenga」 (2015-03-30)', '· CLA, 「Jenga: The CLA member who built a gaming legacy」 (2023-06-13)', '· Jenga, 「About」', '· Wikipedia, 「Leslie Scott (game designer)」', '· Wikipedia, 「Irwin Toy」'],
   '코브라 효과': ['· Atlas Obscura, 「The Great Hanoi Rat Massacre of 1902 Did Not Go as Planned」', '· Made in China Journal, 「The Great Hanoi Rat Hunt: A Conversation with Michael G. Vann」 (2020-08-20)', '· Wikipedia, 「Perverse incentive」', '· Wikipedia, 「Great Hanoi Rat Massacre」'],
   스윙바이: ['· NASA History SP-4219, 「Voyager: The Grand Tour of Big Science」', '· NASA JPL, 「45 Years Ago: Voyager 2 Begins Its Epic Journey to the Outer Planets and Beyond」', '· NASA Science, 「Planetary Voyage」', "· NASA Science, 「NASA's Europa Clipper Zooming by Earth on Way to Jupiter's Icy Moon」 (2026-11-25)", '· PBS, 「The Farthest: The Man Behind the Mission」'],
+  // 10회 — 2026-12-02 설계가 다시 연 문서(하위 에이전트가 원문 대조 = 대조-10.json · 본문을 못 연 Nature 1964 · 국가유산청 해설은 뺌)
+  카네이션: ['· 한국민족문화대백과사전, 「어버이날」', '· 국가기록원, 「금주의 기록」 (2015년 5월 1주)', '· U.S. National Park Service, 「Anna Maria Jarvis」', "· Library of Congress, 「Mother's Day: Topics in Chronicling America」", "· HISTORY, 「Why the Founder of Mother's Day Turned Against It」 (2013-05-10)", "· TIME, 「The Tenacious Woman Who Helped Deliver Mother's Day to the U.S.」 (2015-05-07)", "· National Geographic, 「Mother's Day's Dark History」 (2012-05-12)", '· Wikipedia, 「Anna Jarvis」'],
+  캡차: ['· Science, 「reCAPTCHA: Human-Based Character Recognition via Web Security Measures」 (2008)', '· Phys.org(카네기멜런대 보도자료), 「Computer users are digitizing books quickly and accurately with Carnegie Mellon method」 (2008-08-14)', '· Google 공식 블로그, 「Teaching computers to read: Google acquires reCAPTCHA」 (2009-09-16)'],
+  전기수: ['· 한국민족문화대백과사전, 「전기수」', '· 조선왕조실록, 「정조실록 31권, 정조 14년 8월 10일」', '· 국가유산포털, 「계룡 강독사」', "· 서울신문, 「[김문이 만난사람] 고전소설 낭독하는 이 시대 '마지막 전기수' 정규헌 선생」 (2013-08-28)", "· 프레시안, 「'책을 음악적으로 읽는 풍속'에 외국인들 감탄」 (2007-11-22)"],
+  페트리코: ['· CSIRO, 「The smell of rain: how our scientists invented a new word」 (2015-03-31)', '· MIT News, 「Rainfall can release aerosols, study finds」 (2015-01-14)', '· Nature Microbiology, 「Developmentally regulated volatiles geosmin and 2-methylisoborneol attract a soil arthropod to Streptomyces bacteria promoting spore dispersal」 (2020)', '· Wikipedia, 「Petrichor」'],
+  '프라하 창밖 투척 사건': ['· Radio Prague International, 「Blood in Bohemia: the Second Defenestration of Prague and the window that changed Europe」', '· German History in Documents and Images, 「The War Begins—The Defenestration of Prague (May 1618)」', '· Encyclopedia.com, 「Prague, Defenestration of」', '· Wikipedia, 「Defenestrations of Prague」', '· Wikipedia, 「Bohemian Revolt」'],
   '욕망의 길': ['· 99% Invisible, 「Least Resistance: How Desire Paths Can Lead to Better Design」 (2016-01-25)', '· The State News, 「Desire paths: how the art of deviant pedestrianism shapes MSU campus」 (2023-10-18)', '· Wikipedia, 「Desire path」'],
 };
 // 읽는 글: [바꿀 글, 읽을 글] — 질문 · 힌트 · 해설 모두에 차례로
@@ -94,6 +102,12 @@ const SAY = {
   '코브라 효과': [['1902년', '천구백이 년'], ['1센트', '일 센트']],
   스윙바이: [['1965년', '천구백육십오 년'], ['NASA', '나사'], ['10년', '십 년'], ['1977년', '천구백칠십칠 년'], ['보이저 2호', '보이저 이호'], ['1989년', '천구백팔십구 년'], ['2025년', '이천이십오 년']],
   '욕망의 길': [],
+  카네이션: [['1908년', '천구백팔 년'], ['500송이', '오백 송이'], ['6년 뒤인', '육 년 뒤인'], ['1914년', '천구백십사 년'], ['5월 둘째', '오월 둘째'], ['5월만', '오월만'], ['1925년', '천구백이십오 년'],
+    ['1956년부터 5월 8일', '천구백오십육 년부터 오월 팔 일'], ['1973년', '천구백칠십삼 년']],
+  캡차: [['4억 4천만', '사억 사천만'], ['2009년', '이천구 년']],
+  전기수: [['2008년', '이천팔 년']],
+  페트리코: [['1964년', '천구백육십사 년'], ['MIT', '엠아이티']],
+  '프라하 창밖 투척 사건': [['1618년 5월 23일', '천육백십팔 년 오월 이십삼 일'], ['1618년', '천육백십팔 년'], ['1609년', '천육백구 년'], ['루돌프 2세', '루돌프 이세']],
 };
 // ★ 찬종 2026-11-27: 읽는 글에는 기호를 넣지 않는다 — "와우! 신호"를 "와우! (쉼) 신호"로 끊어 읽었다.
 //   이름(정답 · SAY 로 바꾼 낱말) 안의 기호 · 따옴표 · 괄호 · 가운뎃점을 뺀다. 문장 끝 . ! ? 와 쉼표는 둔다(억양). 화면 글(text)은 그대로.
