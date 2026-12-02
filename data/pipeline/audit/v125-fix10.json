@@ -1,0 +1,616 @@
+{
+ "done": true,
+ "note": "고침-10 11장 + 고침-11 2장: 짚은 곳 · 새 흠 판정 · 안 바뀐 칸 기계 대조(위반 0) · 질문이 바뀐 ready 3장(n7764 · n7783 · n7789)만 등급 · 알가치 · 블라인드 다시 · 나머지는 V124 값 그대로(add · answer 포함)",
+ "counts": {
+  "ok": 10,
+  "fix": 2,
+  "need": 1
+ },
+ "cards": [
+  {
+   "key": "n7361",
+   "status": "ready",
+   "verdict": "ok",
+   "changed": [
+    "explanation"
+   ],
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "체스 세계 챔피언 바비 피셔는 15 퍼즐도 능숙하게 풀었습니다.",
+     "resolved": true,
+     "how": "15 퍼즐을 주어로 하고 로이드가 발명·초기 유행과 무관했다는 story1 로 끝맺음"
+    }
+   ],
+   "newFlaws": [],
+   "note": "'자신이 발명했다고 주장한'은 quote 에 없는 말(뜻은 통용되는 배경). 걸리면 첫 문장을 '샘 로이드가 발명자로 알려지기도 했지만'으로.",
+   "gptNote": "15 퍼즐의 발명과 초기 유행에 얽힌 오해를 풀었습니다.",
+   "questionChanged": false,
+   "grade": 3,
+   "gradeWhy": "3 — 이름은 알 듯하나 설명 → 이름 떠올리기",
+   "worth": 2,
+   "worthKind": "취미세부",
+   "worthWhy": "퍼즐 취미 영역",
+   "blindClass": "match",
+   "blindAnswer": "15퍼즐",
+   "add": null,
+   "answer": {
+    "main": "15 퍼즐",
+    "also": [
+     "15퍼즐",
+     "피프틴 퍼즐",
+     "슬라이딩 퍼즐",
+     "15 puzzle",
+     "Fifteen puzzle",
+     "Gem Puzzle"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "15 퍼즐": 0,
+     "15퍼즐": 0,
+     "피프틴 퍼즐": 0,
+     "슬라이딩 퍼즐": 0
+    },
+    "wikiSeen": {
+     "15 퍼즐": "없음",
+     "15퍼즐": "없음",
+     "피프틴 퍼즐": "없음",
+     "슬라이딩 퍼즐": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "carried": "V124 값 그대로"
+  },
+  {
+   "key": "n7686",
+   "status": "ready",
+   "verdict": "ok",
+   "changed": [
+    "explanation"
+   ],
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "럼퍼드는 뮌헨에서 대포의 포신을 깎을 때 마찰열이 계속 나오는 것을 보았습니다.",
+     "resolved": true,
+     "how": "첫 문장에 칼로릭 이론을 세우고 마지막 문장에서 가정과 실험을 이어 끝맺음(core · story2 · story3 로 받쳐짐)"
+    }
+   ],
+   "newFlaws": [],
+   "note": "",
+   "gptNote": "포신을 깎는 실험이 칼로릭 이론의 어떤 가정에 의문을 던졌는지 밝혔습니다.",
+   "questionChanged": false,
+   "grade": 5,
+   "gradeWhy": "5 — 오래된 전문 개념(플로지스톤류) · 이름 낯섦",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "과학사 개념",
+   "blindClass": "match",
+   "blindAnswer": "칼로릭 이론",
+   "add": null,
+   "answer": {
+    "main": "칼로릭 이론",
+    "also": [
+     "열소설",
+     "열소 이론",
+     "열소",
+     "caloric theory"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "칼로릭 이론": 0,
+     "열소설": 1,
+     "열소 이론": 0,
+     "열소": 1
+    },
+    "wikiSeen": {
+     "칼로릭 이론": "없음",
+     "열소설": "→플로지스톤설",
+     "열소 이론": "없음",
+     "열소": "→플로지스톤설"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "carried": "V124 값 그대로"
+  },
+  {
+   "key": "n7689",
+   "status": "ready",
+   "verdict": "ok",
+   "changed": [
+    "explanation"
+   ],
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "발명한 데에는 안전 문제가 있었습니다. 당시 증기기관의 보일러에서 치명적인 폭발 사고가 잦았기 때문입니다.",
+     "resolved": true,
+     "how": "'~목적도 있었습니다'로 낮춰 story2 의 partly 와 맞춤"
+    }
+   ],
+   "newFlaws": [],
+   "note": "",
+   "gptNote": "더 안전한 대안을 찾는 일이 발명 이유 중 하나였다고 밝혔습니다.",
+   "questionChanged": false,
+   "grade": 4,
+   "gradeWhy": "4 — 열기관 이름 떠올리기 · 교양 밖 세부",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "공학 개념 · 알면 좋음",
+   "blindClass": "match",
+   "blindAnswer": "스털링 기관",
+   "add": null,
+   "answer": {
+    "main": "스털링 엔진",
+    "also": [
+     "스털링 기관",
+     "Stirling engine",
+     "스터링 엔진"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "스털링 엔진": 1,
+     "스털링 기관": 1,
+     "스터링 엔진": 0
+    },
+    "wikiSeen": {
+     "스털링 엔진": "→스털링 기관",
+     "스털링 기관": "없음",
+     "스터링 엔진": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "carried": "V124 값 그대로"
+  },
+  {
+   "key": "n7764",
+   "status": "ready",
+   "verdict": "ok",
+   "changed": [
+    "question",
+    "hint"
+   ],
+   "fixed": [
+    {
+     "field": "question",
+     "span": "토르티야로 속재료를 감싸 만드는 멕시코 음식",
+     "resolved": true,
+     "how": "밀가루 토르티야 · 감싸 말아 만든다는 말을 질문에 올려 타코 · 퀘사디야와 갈림"
+    }
+   ],
+   "newFlaws": [],
+   "note": "'속재료가 드러나지 않게 완전히'는 quote(wrapped around)보다 조금 구체적이나 뜻은 같은 풀어 쓰기. 힌트는 약하지만 정답 조각 없음.",
+   "gptNote": "밀가루 토르티야로 속을 완전히 감싸는 조리법을 질문에 넣고 힌트를 바꿨습니다.",
+   "questionChanged": true,
+   "grade": 1,
+   "gradeWhy": "1 — 누구나 아는 음식 · 감싸 만다는 단서가 곧 부리토",
+   "worth": 3,
+   "worthKind": "상식",
+   "worthWhy": "일상 음식 이름 · 상식",
+   "blindAnswer": "부리토",
+   "blindClass": "match",
+   "add": null,
+   "answer": {
+    "main": "부리토",
+    "also": [
+     "부리또",
+     "Burrito"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "부리토": 0,
+     "부리또": 0
+    },
+    "wikiSeen": {
+     "부리토": "있음",
+     "부리또": "→부리토"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "carried": "다시 매김(질문 바뀜)",
+   "oldGrade": 1,
+   "oldWorth": 3
+  },
+  {
+   "key": "n7783",
+   "status": "ready",
+   "verdict": "fix",
+   "changed": [
+    "question",
+    "explanation"
+   ],
+   "fixed": [
+    {
+     "field": "question",
+     "span": "푼 달걀을 익혀 돌돌 말고 썰어 내는 반찬",
+     "resolved": true,
+     "how": "'한국 반찬'을 넣어 다마고야키와 갈림"
+    },
+    {
+     "field": "explanation",
+     "span": "한국의 계란말이와 닮았는데 달콤한 맛이 특징입니다",
+     "resolved": false,
+     "how": "달콤한 맛은 다마고야키에 붙었으나 해설 둘째 문장의 주인공이 여전히 다마고야키이고 계란말이 이야기는 없음"
+    }
+   ],
+   "newFlaws": [
+    {
+     "field": "explanation",
+     "span": "계란말이와 닮은 일본 요리로 다마고야키가 있습니다. 다마고야키는 달걀을 여러 겹 말아 네모나게 만들고 달콤한 맛이 특징입니다.",
+     "why": "해설 주인공이 정답(계란말이)이 아니라 다마고야키. 해설만 읽으면 계란말이가 어떤 음식인지 한 줄도 없음(story1 · story2)",
+     "right": "계란말이를 주어로: 예) 계란말이는 달콤하고 네모난 일본 다마고야키에 빗대어 '한국의 답'이라고 소개되기도 합니다.(story1 범위 안)",
+     "kind": "form"
+    }
+   ],
+   "note": "",
+   "gptNote": "질문에 한국 반찬임을 밝히고 달콤한 맛은 다마고야키의 특징이라고 짚었습니다.",
+   "questionChanged": true,
+   "grade": 1,
+   "gradeWhy": "1 — 일상 반찬 · 푼 달걀을 말아 썬다는 단서가 곧 답",
+   "worth": 3,
+   "worthKind": "상식",
+   "worthWhy": "생활 속 기본 음식",
+   "blindAnswer": "계란말이",
+   "blindClass": "match",
+   "add": null,
+   "answer": {
+    "main": "계란말이",
+    "also": [
+     "달걀말이",
+     "gyeran-mari",
+     "rolled omelette"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "계란말이": 1,
+     "달걀말이": 1
+    },
+    "wikiSeen": {
+     "계란말이": "없음",
+     "달걀말이": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "carried": "다시 매김(질문 바뀜)",
+   "oldGrade": 1,
+   "oldWorth": 3
+  },
+  {
+   "key": "n7789",
+   "status": "ready",
+   "verdict": "ok",
+   "changed": [
+    "question"
+   ],
+   "fixed": [
+    {
+     "field": "question",
+     "span": "뼈 없는 닭고기 조각을 한입 크기로 튀겨 달콤하고 매콤한 소스를 입힌 음식",
+     "resolved": true,
+     "how": "'전통 과자에서 이름의 일부를 따온'으로 순살 양념치킨과 갈림(양념치킨은 그런 이름 유래가 아님)"
+    }
+   ],
+   "newFlaws": [],
+   "note": "읽기 부담: '~하는 요리로 ~따온 음식'으로 꾸밈이 두 겹 쌓이고 '요리로 … 음식'이 겹침. 두 문장으로 나누거나 '튀겨 소스를 입히는 요리인데, 이름의 일부는 전통 과자에서 따왔습니다. 무엇일까요?'가 더 읽기 쉬움. 이웃 순살 양념치킨은 이름 유래 단서로 갈리므로 맞지 않음(다만 유래를 모르는 사람은 헷갈릴 수 있음). 해설이 질문 단서를 일부 되풀이하나 쌀 반죽 · 꿀 설명이 새 사실이라 ok.",
+   "gptNote": "전통 과자에서 이름을 따왔다는 단서로 순살 양념치킨과 구분했습니다.",
+   "questionChanged": true,
+   "grade": 2,
+   "gradeWhy": "2 — 일상 음식이나 강정 유래 단서에서 이름으로 한 번 건넘",
+   "worth": 3,
+   "worthKind": "유래",
+   "worthWhy": "이름에 전통 과자 유래",
+   "blindAnswer": "닭강정",
+   "blindClass": "match",
+   "add": null,
+   "answer": {
+    "main": "닭강정",
+    "also": [
+     "dakgangjeong",
+     "dak-gangjeong"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "닭강정": 1
+    },
+    "wikiSeen": {
+     "닭강정": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "carried": "다시 매김(질문 바뀜)",
+   "oldGrade": 2,
+   "oldWorth": 3
+  },
+  {
+   "key": "n7821",
+   "status": "ready",
+   "verdict": "ok",
+   "changed": [
+    "hint"
+   ],
+   "fixed": [
+    {
+     "field": "hint",
+     "span": "로고 속 인물은 창업자 할랜드 샌더스입니다.",
+     "resolved": true,
+     "how": "창업자 이름을 빼고 호칭이 명예 칭호라는 말로 바꿔 답을 곧바로 가리키지 않음"
+    }
+   ],
+   "newFlaws": [],
+   "note": "'명예 칭호'는 재료 care 의 말(quote 는 Colonel persona). 정답 조각 없음.",
+   "gptNote": "창업자 이름 대신 로고 속 인물의 호칭이 어떤 것인지 알려 줍니다.",
+   "questionChanged": false,
+   "grade": 1,
+   "gradeWhy": "1 — 누구나 아는 브랜드 · 할아버지 얼굴이 곧 단서",
+   "worth": 3,
+   "worthKind": "상식",
+   "worthWhy": "대중 브랜드 상식",
+   "blindClass": "match",
+   "blindAnswer": "KFC",
+   "add": null,
+   "answer": {
+    "main": "KFC",
+    "also": [
+     "케이에프씨",
+     "켄터키 프라이드 치킨",
+     "Kentucky Fried Chicken"
+    ],
+    "spelling": "none",
+    "dictHits": {
+     "KFC": 0,
+     "케이에프씨": 0,
+     "켄터키 프라이드 치킨": 0
+    },
+    "wikiSeen": {
+     "KFC": "있음",
+     "케이에프씨": "→KFC",
+     "켄터키 프라이드 치킨": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "carried": "V124 값 그대로"
+  },
+  {
+   "key": "n7846",
+   "status": "need",
+   "verdict": "need",
+   "changed": [],
+   "fixed": [],
+   "newFlaws": [],
+   "note": "gpt need: 토마토 · 안달루시아만으로는 살모레호와도 겹쳐 가스파초만 가르는 재료 근거가 없음(고친 글 없음 · 1장)",
+   "gptNote": "토마토와 안달루시아만으로는 살모레호와도 겹쳐 두 수프를 구분하는 대표 재료나 조리법의 확인된 근거가 필요합니다.",
+   "reason": "토마토와 안달루시아만으로는 살모레호와도 겹쳐 두 수프를 구분하는 대표 재료나 조리법의 확인된 근거가 필요합니다."
+  },
+  {
+   "key": "n7264",
+   "status": "ready",
+   "verdict": "ok",
+   "changed": [
+    "explanation"
+   ],
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "옛날에는 어린아이 옷을 '깃'이라고도 했습니다.",
+     "resolved": true,
+     "how": "질문과 겹치는 문장을 빼고 기저귀 · 깃 · 삿깃으로 시작"
+    },
+    {
+     "field": "explanation",
+     "span": "'샅'과 이 말을 합친 '삿깃'과 '샷깃' 같은 형태도 있었습니다.",
+     "resolved": true,
+     "how": "기저귀의 뿌리 깃이 삿깃 · 샷깃에 들어 있다고 이어 정답 쪽으로 끝맺음(hintIdea quote 범위)"
+    }
+   ],
+   "newFlaws": [],
+   "note": "이야기라기보다 말 구성 설명이나 사실은 받쳐짐.",
+   "gptNote": "‘깃’이 들어간 옛말의 구성을 설명하고 기저귀와의 관계를 밝혔습니다.",
+   "questionChanged": false,
+   "grade": 3,
+   "gradeWhy": "3 — 기저귀는 일상어이나 옛말 깆 단서가 낯설어 풀이 어려움",
+   "worth": 3,
+   "worthKind": "유래",
+   "worthWhy": "일상어의 어원",
+   "blindClass": "match",
+   "blindAnswer": "기저귀",
+   "add": null,
+   "answer": {
+    "main": "기저귀",
+    "also": [],
+    "spelling": "dict",
+    "dictHits": {
+     "기저귀": 1
+    },
+    "wikiSeen": {
+     "기저귀": "있음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "carried": "V124 값 그대로"
+  },
+  {
+   "key": "n7863",
+   "status": "ready",
+   "verdict": "ok",
+   "changed": [
+    "explanation"
+   ],
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "리그가 실제로 문제 삼은 신발은 나이키 에어십이었습니다.",
+     "resolved": true,
+     "how": "NBA 를 밝히고 에어 조던 1 을 '금지된 신발'로 홍보했다는 말로 정답을 주인공으로 끝맺음(core quote)"
+    }
+   ],
+   "newFlaws": [],
+   "note": "",
+   "gptNote": "미국 프로농구가 문제 삼은 신발이 에어 조던 1의 광고로 어떻게 이어졌는지 밝혔습니다.",
+   "questionChanged": false,
+   "grade": 2,
+   "gradeWhy": "2 — 나이키 금지 마케팅 일화 · 이름 한 번 건넘",
+   "worth": 3,
+   "worthKind": "유래",
+   "worthWhy": "마케팅 유래 이야기",
+   "blindClass": "match",
+   "blindAnswer": "에어 조던",
+   "add": null,
+   "answer": {
+    "main": "에어 조던",
+    "also": [
+     "Air Jordan",
+     "에어조던",
+     "조던 1"
+    ],
+    "spelling": "none",
+    "dictHits": {
+     "에어 조던": 0,
+     "에어조던": 0,
+     "조던 1": 0
+    },
+    "wikiSeen": {
+     "에어 조던": "있음",
+     "에어조던": "→에어 조던",
+     "조던 1": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "carried": "V124 값 그대로"
+  },
+  {
+   "key": "n7165",
+   "status": "ready",
+   "verdict": "fix",
+   "changed": [
+    "hint"
+   ],
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "지지자들은 로망스어를 모어로 쓰는 9억 명이 넘는 사람이 이 언어로 쓰인 글을 이해할 수 있다고 봤습니다.",
+     "resolved": true,
+     "how": "힌트를 모리스 쪽 사실로 바꿔 해설과 겹침이 사라짐"
+    }
+   ],
+   "newFlaws": [
+    {
+     "field": "hint",
+     "span": "개발을 맡은 협회의 앨리스 밴더빌트 모리스는",
+     "why": "모리스가 협회(IALA) 사람이라는 관계가 story2 quote 에 없음(quote 는 모리스가 1920년대 초 국제 보조어 운동에 관심을 가졌다는 것뿐)",
+     "right": "앨리스 밴더빌트 모리스는 1920년대 초부터 국제 보조어 운동에 관심을 보였습니다.",
+     "kind": "outside"
+    }
+   ],
+   "note": "",
+   "gptNote": "힌트는 개발에 얽힌 인물로 바꾸고 로망스어 화자에 대한 이야기는 해설에 남겼습니다.",
+   "questionChanged": false,
+   "grade": 5,
+   "gradeWhy": "5 — 인공어 마니아 고유명사 · 초성도 어려움",
+   "worth": 1,
+   "worthKind": "고유명사",
+   "worthWhy": "생소한 인공어 이름",
+   "blindClass": "match",
+   "blindAnswer": "인터링구아",
+   "add": null,
+   "answer": {
+    "main": "인테르링구아",
+    "also": [
+     "인터링구아",
+     "Interlingua"
+    ],
+    "spelling": "wiki",
+    "dict": "사전 조회 0건 · 자동 검색이라 못 믿음 → 위키 한국어판 제목 기준"
+   },
+   "carried": "V124 값 그대로"
+  },
+  {
+   "key": "n7741",
+   "status": "ready",
+   "verdict": "ok",
+   "changed": [
+    "hint"
+   ],
+   "fixed": [
+    {
+     "field": "hint",
+     "span": "전투",
+     "resolved": true,
+     "how": "'고대의 싸움'으로 바꿈. 힌트에 전투 · 코끼리 · 전쟁 · 군용 조각 없음, 뜻은 hintIdea 그대로"
+    }
+   ],
+   "newFlaws": [],
+   "note": "",
+   "gptNote": "힌트의 전투를 싸움으로 바꿈",
+   "questionChanged": false,
+   "grade": 2,
+   "gradeWhy": "2 — 코끼리 단서는 쉬우나 전투 코끼리 이름 한 번 건넘",
+   "worth": 2,
+   "worthKind": "상식",
+   "worthWhy": "고대 전쟁 상식",
+   "blindClass": "near",
+   "blindAnswer": "전쟁 코끼리",
+   "add": "전쟁 코끼리",
+   "answer": {
+    "main": "전투 코끼리",
+    "also": [
+     "군용 코끼리",
+     "war elephant",
+     "코끼리 부대",
+     "전쟁 코끼리"
+    ],
+    "spelling": "none",
+    "dictHits": {
+     "전투 코끼리": 0,
+     "군용 코끼리": 0,
+     "코끼리 부대": 0
+    },
+    "wikiSeen": {
+     "전투 코끼리": "있음",
+     "군용 코끼리": "없음",
+     "코끼리 부대": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "carried": "V124 값 그대로"
+  },
+  {
+   "key": "n7166",
+   "status": "ready",
+   "verdict": "ok",
+   "changed": [
+    "hint"
+   ],
+   "fixed": [
+    {
+     "field": "hint",
+     "span": "현상",
+     "resolved": true,
+     "how": "'심리적 경험'으로 바꿈. 힌트에 설단 · 현상 · 혀끝 조각 없음, story1 의 psychological phenomenon 과 같은 뜻"
+    }
+   ],
+   "newFlaws": [],
+   "note": "",
+   "gptNote": "힌트의 심리 현상을 심리적 경험으로 바꿈",
+   "questionChanged": false,
+   "grade": 3,
+   "gradeWhy": "3 — 겪어 본 현상 · 이름은 한 번 떠올려야 함",
+   "worth": 3,
+   "worthKind": "개념",
+   "worthWhy": "일상 경험에 이름 있음",
+   "blindClass": "match",
+   "blindAnswer": "설단 현상",
+   "add": null,
+   "answer": {
+    "main": "설단 현상",
+    "also": [
+     "혀끝에서 맴도는 현상",
+     "TOT",
+     "Tip of the tongue"
+    ],
+    "spelling": "wiki",
+    "dict": "사전 조회 0건 · 자동 검색이라 못 믿음 → 위키 한국어판 제목 기준"
+   },
+   "carried": "V124 값 그대로"
+  }
+ ]
+}
