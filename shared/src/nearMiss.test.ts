@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { editDistanceWithin, nearestAnswer, NEAR_MISS_SKIP_LOGIN } from './nearMiss.js';
+import { editDistanceWithin, nearestAnswer } from './nearMiss.js';
+import { TEST_BOT_LOGIN, isTestBotLogin, statExcludedSql, notBotSql } from './statExclude.js';
 
 describe('근접 오답 (R058 · D-252)', () => {
   it('편집 거리 — 상한을 넘으면 null', () => {
@@ -35,12 +36,19 @@ describe('근접 오답 (R058 · D-252)', () => {
     expect(nearestAnswer('비타민cc', ['비타민c', '비타민cd'])?.kind).toBe('contains');
   });
 
-  it('봇 · 검사 계정 제외 규칙', () => {
-    const re = new RegExp(NEAR_MISS_SKIP_LOGIN, 'i');
+  it('검사 서버의 봇 아이디 모양(TEST_BOT_LOGIN — 실 서버는 보지 않는다)', () => {
+    const re = new RegExp(TEST_BOT_LOGIN, 'i');
+    expect(isTestBotLogin('BOT_01')).toBe(true);
+    expect(isTestBotLogin('botany')).toBe(true); // ★ 그래서 실 서버는 아이디 모양을 보지 않는다(R137)
     expect(['bot_01', 'uic3tk_fh', 'r10_a'].every((l) => re.test(l))).toBe(true);
     expect(['chanjong', 'robot'].some((l) => re.test(l))).toBe(false);
     // ★ R074 — 찬종 검사 계정(이름 전체) · 비슷한 사람 이름은 아님
     expect(['test', 'test2', 'timer136', 'timer1346'].every((l) => re.test(l))).toBe(true);
     expect(['tester', 'test3', 'mytest', 'timer1', 'timer13467', 'lonysg'].some((l) => re.test(l))).toBe(false);
+  });
+
+  it('통계 제외 SQL 조각 = 딱지 하나', () => {
+    expect(statExcludedSql('a')).toBe('a.stat_exclude IS NOT NULL');
+    expect(notBotSql('acc')).toBe("acc.stat_exclude IS DISTINCT FROM 'bot'");
   });
 });

@@ -193,3 +193,27 @@
   - 까닭: 2026-12-01 15:49~21:02 주소(DHCP 임대 2시간)를 잃고 5시간 13분 내려감 — 게임 서버만 보던 `quizdojang-health` 는 가만히 있었다(docs/20 12-01 밤). 와이파이 칩 = Intel Centrino 6230(2012) · 신호 놓침이 몰려서 난다 → **랜선(enp2s0 · 꽂기만 하면 됨)이 근본 해결**.
 - **와이파이 주소 고정** [됨 2026-12-01 21:40]: `/etc/netplan/60-static-wifi.yaml`(192.168.0.28/24 · 기본 길 192.168.0.1 · DNS 공유기 · 1.1.1.1 · 8.8.8.8) — 설치 `ops/server/09-static-ip.sh`(3분 안전줄) · 공유기(ipTIME)에도 이 주소를 서버 노트북에 수동 등록함(찬종). 랜선이 오면: 꽂기만 하면 enp2s0 이 DHCP 로 붙는다 → 그때 와이파이를 예비로 둘지(metric) 정한다. 되돌리기 = 그 파일 지우고 `netplan apply`.
 - **GEN 이 실 DB 에 싣는 길** [됨 2026-12-01 · G125]: 굴 `ssh -N -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -L 5435:127.0.0.1:5434 quizdojang` + `node scripts/g125-db.mjs 5435 quizweb -- node scripts/<스크립트>`(.env 주소에서 포트 · 이름만 바꿔 넘김) · 백업 `ssh quizdojang 'sudo -n quizdojang-backup <이름>'`.
+
+## 13. 운영자 메뉴(ops.bat)가 ssh 로 실 서버에 하는 일 (R137 · 2026-12-02)
+
+**계정 · 제보 · 예외 = 실 서버(노트북) · 개발 = 이 PC.** 옛 메뉴는 작업 PC 의 DATABASE_URL(= 11-30 16:05 에 멈춘 옛 Docker 사본)을 보고 있어서 실 서버에 아무 일도 안 했다.
+길: `ssh quizdojang 'cd /srv/quizdojang/current && sudo -u quiz node --env-file=.env scripts/remote-run.mjs <base64>'` — 인자(닉네임 · 메모의 한글 · 일본어 · 따옴표)는 JSON → base64 로 넘긴다(cmd · ssh · 원격 셸을 그대로 지남 · 시험함). 부를 수 있는 스크립트는 remote-run.mjs 의 목록뿐. 닿지 않으면 "서버에 닿지 않음 — 집 망 또는 Tailscale 확인".
+바꾸는 메뉴는 ① 보여 주기 ② y ③ 노트북 백업(6시간 안 덤프가 없으면 `sudo quizdojang-backup ops`) ④ 실행.
+
+| 메뉴 | 전(R136 까지) | 후(R137) |
+|---|---|---|
+| 4 상태 | 작업 PC Docker · 3000 · 터널 로그 | 노트북 `timeout 40 sudo quizdojang-status` + 이 PC 개발 서버 한 줄 |
+| 5 계정 목록 | 작업 PC 사본 DB | 노트북 `accounts-list.mjs`(딱지 표시 · 봇 딱지는 수만) |
+| 6 포인트 주기 | 사본 DB + 사본 백업 | 노트북 `points-grant.mjs`(보여 주기 = `accounts-list.mjs --show`) |
+| 7 비밀번호 초기화 | 사본 DB · 문구 "0000"(옛것) | 노트북 `reset-password.mjs <아이디>` → 무작위 6자 |
+| 8 · 13 제보 보기 | 사본 DB | 노트북 `reports-report.mjs --no-bots [--all]`(예외 사람 제보는 "(예외)") |
+| 9 문제 평가 보고 | 사본 DB | 노트북 `feedback-report.mjs --no-bots` |
+| 10 제보 처리 · 11 평가 채택 | 사본 DB | 노트북 `reports-handle.mjs` · `feedback-adopt.mjs` |
+| 12 DB 백업 | 사본 DB 덤프 | 노트북 `quizdojang-backup ops` → `scp` 로 backups/server/ |
+| 14 로그 | 작업 PC tmp/ops 로그(메모장) | 노트북 `journalctl -u quizdojang` · `-u cloudflared` 마지막 40줄 |
+| 19 백업 정리 | (그대로) | 이름만 "이 PC 사본 DB 백업 정리" |
+| 21 지인 표시 | 사본 DB | 노트북 `friend-set.mjs` |
+| **22 예외 · 봇 딱지(새)** | — | 노트북 `stat-exclude.mjs`: 아이디 또는 닉네임 → 계정 보기 → 1 예외 · 2 봇 · 3 떼기 → 메모 → y / 목록(예외만 · 봇까지) |
+| 1~3 · 15~18 · 20 | | 그대로(1~3 은 안내만 · 15~18 · 20 은 이 PC) |
+
+**통계에서 빼는 사람 = `accounts.stat_exclude` 에 값이 있는 사람(봇 · 예외)** — 실 서버는 아이디 모양을 보지 않는다. 예외 = 통계에서만 뺌(포인트 · 띠 · 제보 · 채택은 그대로) · 봇 = 그에 더해 포인트 주기 · 채택 거절. 딱지를 떼면 지난 기록도 다시 통계에 든다. 정본: shared/src/statExclude.ts.

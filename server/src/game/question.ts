@@ -619,7 +619,6 @@ function schedulePlayEvents(room: Room, cur: CurrentQuestion, reason: QuestionRe
         hintsShown: stageAtEnd,
         hasGeneralHint: cur.generalHint !== null,
         resolution: reason,
-        skipLogin: config.tuning.nearMissSkipLogin,
         rows,
         // ★ R116 (24 12-2) — 그때 등급 · 방 종류 · 그 문항 때 방 인원
         grade: game.pool.find((pq) => pq.id === cur.questionId)?.grade ?? null,

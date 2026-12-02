@@ -32,7 +32,6 @@ export interface PlayEventBatch {
   hintsShown: number;
   hasGeneralHint: boolean;
   resolution: string;
-  skipLogin: string;
   rows: readonly PlayEventRow[];
   /** ★ R116 (0040 · 24 12-2) — 그때 등급 · 방 종류 · 그 문항 때 방 인원 */
   grade?: number | null;
@@ -59,7 +58,7 @@ export async function insertPlayEvents(b: PlayEventBatch): Promise<number> {
          (kind, game_id, question_index, question_id, account_id, is_bot, level, text_hash,
           experienced, connected, joined_mid, won, correct_ms, late, hint_stage, wrong_count, first_ms,
           hints_shown, has_general_hint, resolution${ext ? ', grade, room_kind, room_size, device' : ''})
-       SELECT 'quiz', $1, $2, $3, a.id, a.login_id ~* $5, $4, $6,
+       SELECT 'quiz', $1, $2, $3, a.id, (a.stat_exclude IS NOT NULL OR $5::boolean), $4, $6,
               x.experienced, x.connected, x.joined_mid, x.won, x.correct_ms, x.late, x.hint_stage, x.wrong_count, x.first_ms,
               $7, $8, $9${ext ? ', $21::smallint, $22::text, $23::smallint, x.device' : ''}
          FROM unnest($10::bigint[], $11::boolean[], $12::boolean[], $13::boolean[], $14::boolean[],
@@ -71,7 +70,7 @@ export async function insertPlayEvents(b: PlayEventBatch): Promise<number> {
         b.questionIndex,
         b.questionId,
         b.level,
-        b.skipLogin,
+        false, // ★ R137 — is_bot = 통계 제외 딱지(봇 · 예외) · 통계는 이 칸 대신 accounts 를 이어 붙여 거른다
         b.textHash,
         b.hintsShown,
         b.hasGeneralHint,

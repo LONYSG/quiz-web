@@ -1712,6 +1712,7 @@ node scripts/ui-check-bundles.mjs r060    ★ 22개: (가) 사이 문구 셋 · 
 
 ```bash
 npm run bot -- near                       ★ 12개: 포함 · 포함됨 · 거리 ≤2 만 행 · 맞은 제출 · 먼 오답 · 경험자 · 공개 뒤 행 0 · 한 문제 한 사람 5행 · 봇 거르기(NEAR_MISS_SKIP_LOGIN) · 정규화 글
+npm run bot -- r137                       ★★ 33개(R137): 통계 제외 딱지 — 예외 계정 E 의 기록이 play-stats · hint-solve · question-stats · answer-near · feedback-report · activity 에서 빠지고 떼면 다시 듦 · is_bot · 근접 오답 · 포인트 · 채택 · 제보 "(예외)" · 실 서버 모드 가입은 아이디 모양을 안 봄
 node scripts/ui-check-bundles.mjs r056    ★ 26개(+4 A80): PC 안 누른 사람 접힘 · 채팅 넓음(316 > 120 · 스크롤 0) · 누른 사람 · 모바일 펼침 · 머리줄 눌러 펼침(채팅 ≥120) · 다시 접힘 · 그림 103-result-fb-pc-closed · opened
 npm run answers:near [-- --since 7]       근접 오답 보고(읽기만 · tmp/answer-near-report.md)
 ```

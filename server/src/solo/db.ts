@@ -15,13 +15,13 @@ import { getPool, query } from '../db/pool.js';
 /**
  * ★★ R129 — skipped = "왕도는 있다"로 건너뛴 문제 수(flags.skipped · 판 줄을 만드는 그 문장에 — 부팅 정리 · 판 끝 포인트 식이 여기서 읽는다)
  */
-export async function insertSoloRun(a: { accountId: string; device: string | null; site: string | null; skipLogin: string; belt: boolean; skipped?: number }): Promise<string> {
+export async function insertSoloRun(a: { accountId: string; device: string | null; site: string | null; belt: boolean; skipped?: number }): Promise<string> {
   const flags = a.skipped && a.skipped > 0 ? { pays: 1, skipped: a.skipped } : { pays: 1 };
   const r = await query<{ id: string }>(
     `INSERT INTO solo_runs (account_id, device, site, ramp_version, belt_version, is_bot, flags)
-     SELECT a.id, $2, $3, $4, $5, a.login_id ~* $6, $7::jsonb FROM accounts a WHERE a.id = $1
+     SELECT a.id, $2, $3, $4, $5, a.stat_exclude IS NOT NULL, $6::jsonb FROM accounts a WHERE a.id = $1
      RETURNING id::text`,
-    [a.accountId, a.device, a.site, SOLO_RAMP_VERSION, a.belt ? BELT_VERSION : null, a.skipLogin, JSON.stringify(flags)],
+    [a.accountId, a.device, a.site, SOLO_RAMP_VERSION, a.belt ? BELT_VERSION : null, JSON.stringify(flags)],
   );
   const id = r.rows[0]?.id;
   if (!id) throw new Error('solo_runs INSERT — 계정 없음');

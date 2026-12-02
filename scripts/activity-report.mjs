@@ -10,7 +10,8 @@
 //   npm run activity -- --since "2026-11-30 16:00"     ← 한국 시각부터(날짜만 써도 된다)
 //   npm run activity -- --account 12 | --account chulsoo   ← 한 사람만(계정 번호 또는 아이디)
 //   npm run activity -- --limit 50                     ← 판 · 혼자 하기 목록 줄 수(기본 30)
-//   npm run activity -- --with-bots                    ← 봇 · 검사 계정도 넣는다(기본은 뺀다 — shared NEAR_MISS_SKIP_LOGIN)
+//   npm run activity -- --with-bots                    ← 봇 딱지 계정도 넣는다(기본은 뺀다 — accounts.stat_exclude = 'bot' · R137)
+//   ★ R137 — 예외 딱지(stat_exclude = 'exception') 사람은 목록에 보이고 닉네임 뒤 "(예외)" · 사람 수 합계(접속 · 사람별 N명)에서는 뺀다
 //   서버 노트북: cd /srv/quizdojang/current && node scripts/activity-report.mjs --days 1
 //
 //   내는 것(쉬운 한국어 표 · 창 너비 100자 안):
@@ -64,10 +65,8 @@ if (!since || Number.isNaN(since.getTime())) {
   process.exit(1);
 }
 
-let SKIP = '^(bot|uic|r10_)|^(test|test2|timer136|timer1346)$';
 let beltLabel = (step) => (step === null || step === undefined ? '-' : `띠${step}`);
 try {
-  SKIP = (await import('../shared/dist/nearMiss.js')).NEAR_MISS_SKIP_LOGIN ?? SKIP;
   beltLabel = (await import('../shared/dist/solo.js')).beltLabel ?? beltLabel;
 } catch {
   /* 빌드 전 — 기본값 */
@@ -145,14 +144,17 @@ try {
     accountFilter = r[0].id;
   }
   const people = await q(
-    `SELECT id::text, login_id, nickname FROM accounts WHERE ($1::boolean OR login_id !~ $2) AND ($3::bigint IS NULL OR id = $3)`,
-    [WITH_BOTS, SKIP, accountFilter],
+    `SELECT id::text, login_id, nickname, stat_exclude FROM accounts
+      WHERE ($1::boolean OR stat_exclude IS DISTINCT FROM 'bot') AND ($2::bigint IS NULL OR id = $2)`,
+    [WITH_BOTS, accountFilter],
   );
   const ids = people.map((p) => p.id);
-  const nick = new Map(people.map((p) => [p.id, p.nickname]));
+  // ★ R137 — 닉네임 뒤 딱지 표시 · 사람 수 합계는 딱지 없는 사람만(counted)
+  const nick = new Map(people.map((p) => [p.id, `${p.nickname}${p.stat_exclude === 'exception' ? ' (예외)' : p.stat_exclude === 'bot' ? ' 🤖' : ''}`]));
+  const counted = new Set(people.filter((p) => !p.stat_exclude).map((p) => p.id));
   const P = [since, ids]; // $1 = 시작 · $2 = 계정들
 
-  console.log(`퀴즈도장 기록 요약 — ${kst(since)} 부터 지금까지(한국 시각)${accountFilter ? ` · 계정 #${accountFilter} ${nick.get(accountFilter) ?? ''}` : ''}${WITH_BOTS ? ' · 봇 포함' : ' · 봇 · 검사 계정 뺌'}`);
+  console.log(`퀴즈도장 기록 요약 — ${kst(since)} 부터 지금까지(한국 시각)${accountFilter ? ` · 계정 #${accountFilter} ${nick.get(accountFilter) ?? ''}` : ''}${WITH_BOTS ? ' · 봇 포함' : ' · 봇 딱지 계정 뺌'} · 사람 수 합계 = 딱지(예외 · 봇) 없는 사람만`);
   if (!hasAuth) console.log('  ★ auth_events 표가 아직 없다(마이그레이션 0045 전) — 로그인 · 가입 · 실패 칸은 비어 있다');
 
   // ── 같이 하기 판(봇만 있는 판은 뺀다 — 대상 계정이 한 명이라도 있는 판)
@@ -169,7 +171,7 @@ try {
   const solos = await q(
     `SELECT s.id::text, s.account_id::text AS a, s.started_at, s.ended_at, s.correct, s.end_reason, s.belt_before, s.belt_after, s.items,
             (SELECT coalesce(sum(amount), 0) FROM point_grants g WHERE g.reason = 'solo' AND g.ref_type = 'solo_run' AND g.ref_id = s.id)::int AS pts
-       FROM solo_runs s WHERE s.started_at >= $1 AND s.account_id::text = ANY($2) AND NOT coalesce(s.is_bot, false)
+       FROM solo_runs s WHERE s.started_at >= $1 AND s.account_id::text = ANY($2)
       ORDER BY s.started_at DESC`,
     P,
   );
@@ -214,12 +216,12 @@ try {
   for (const g of games) {
     const d = day(g.started_at);
     d.modes[g.mode] = (d.modes[g.mode] ?? 0) + 1;
-    for (const p of g.players ?? []) if (ids.includes(p.a)) d.who.add(p.a);
+    for (const p of g.players ?? []) if (counted.has(p.a)) d.who.add(p.a);
   }
   for (const s of solos) {
     const d = day(s.started_at);
     d.solo += 1;
-    d.who.add(s.a);
+    if (counted.has(s.a)) d.who.add(s.a);
   }
   for (const m of mgRuns) day(m.started_at).mg += 1;
   for (const e of earnRows) day(e.at).earn += Number(e.amount);
@@ -229,7 +231,7 @@ try {
   for (const a of auth) {
     const d = day(a.at);
     if (a.kind === 'login_fail') d.fail += 1;
-    if ((a.kind === 'login' || a.kind === 'signup') && a.a) d.who.add(a.a);
+    if ((a.kind === 'login' || a.kind === 'signup') && a.a && counted.has(a.a)) d.who.add(a.a);
   }
   h('날마다');
   const modeText = (m) => Object.entries(m).map(([k, n]) => `${MODE[k] ?? k}${n}`).join(' ') || '-';
@@ -296,7 +298,8 @@ try {
         ).map((r) => [r.a, r.bal]),
       )
     : new Map();
-  h(`사람별 ${per.size}명`);
+  const perCounted = [...per.keys()].filter((a) => counted.has(a)).length;
+  h(`사람별 ${perCounted}명${per.size > perCounted ? ` (+ 딱지 ${per.size - perCounted}명 — 합계에서 뺌)` : ''}`);
   table(
     [{ h: '닉네임', w: 14 }, { h: '번호', w: 6, r: true }, { h: '마지막 접속', w: 11 }, { h: '같이', w: 4, r: true }, { h: '혼자', w: 4, r: true }, { h: '기간 번P', w: 8, r: true }, { h: '기간 쓴P', w: 8, r: true }, { h: '잔액', w: 7, r: true }],
     [...per.entries()]

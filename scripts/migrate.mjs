@@ -51,6 +51,8 @@ async function explainLock(client) {
 async function main() {
   const client = new pg.Client({ connectionString: DATABASE_URL });
   await client.connect();
+  // ★ R137 — 마이그레이션의 RAISE NOTICE(예: 0046 이 딱지를 붙인 아이디 목록)를 그대로 찍는다
+  client.on('notice', (n) => { if (!/already exists, skipping/.test(n.message)) console.log(`[migrate]   ${n.message}`); });
   await client.query(`SET lock_timeout = '${LOCK_TIMEOUT}'`);
   await client.query(`SET statement_timeout = '${STATEMENT_TIMEOUT}'`);
 

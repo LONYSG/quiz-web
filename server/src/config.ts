@@ -12,7 +12,7 @@
 
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { NEAR_MISS_SKIP_LOGIN, NO_TRIM, RULES, TRIM } from '@quiz/shared';
+import { NO_TRIM, RULES, TRIM } from '@quiz/shared';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const ROOT = path.resolve(HERE, '..', '..');
@@ -264,9 +264,11 @@ export const config = {
     minigameTestStep: process.env.MINIGAME_TEST_STEP === '1',
     minigameMaxRounds: Math.max(0, Math.floor(Number(process.env.MINIGAME_MAX_ROUNDS ?? 0)) || 0),
     /**
-     * ★ R058 (D-252) — 근접 오답을 남기지 않을 login_id 정규식(기본 봇 · 검사 계정 — shared NEAR_MISS_SKIP_LOGIN). **검사용** 덮어쓰기 — 봇 near 가 한 봇만 거르게 둔다
+     * ★ R058 (D-252) · ★★ R137 — 근접 오답을 남기지 않는 사람 = 통계 제외 딱지(accounts.stat_exclude · 기본 null).
+     *   **검사 서버 전용** 덮어쓰기: env NEAR_MISS_SKIP_LOGIN(login_id 정규식)이 있으면 딱지 대신 그 정규식으로 거른다 —
+     *   bot.mjs near 시나리오가 한 봇(bot_nx)만 거르게 둔다. 실 서버(NODE_ENV=production)에서는 늘 null(아이디 모양을 보지 않는다).
      */
-    nearMissSkipLogin: process.env.NEAR_MISS_SKIP_LOGIN || NEAR_MISS_SKIP_LOGIN,
+    nearMissSkipLogin: (process.env.NODE_ENV !== 'production' && process.env.NEAR_MISS_SKIP_LOGIN) || null,
     /** ★ R046 — 끊긴 사람이 빠지기까지 (기본 60초). 테스트에서 줄인다 */
     disconnectRemoveMs: positiveInt('DISCONNECT_REMOVE_MS', RULES.DISCONNECT_REMOVE_MS),
     /** ★ 방장 이전 유예 (Q-29 · 기본 30초). 테스트에서 줄인다 */

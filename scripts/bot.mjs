@@ -75,6 +75,7 @@ import { makeR123 } from './bot-r123.mjs';
 import { makeR127 } from './bot-r127.mjs';
 import { makeR128 } from './bot-r128.mjs';
 import { makeR129 } from './bot-r129.mjs';
+import { makeR137 } from './bot-r137.mjs';
 import { guardExit } from './proc-lib.mjs';
 
 // ★★★ R060 (D-253) — 검사는 quizweb_test 만(실 DB 로 서버를 띄우지 않는다 · 없으면 npm run db:test-init)
@@ -179,6 +180,8 @@ const SCENARIO_ENV = {
   // ★★ R129 — 혼자 하기 아이템 왕도는 있다(해설은 진짜 시간 — 멈춤을 해설 중에 보낸다 · 문제 3초) · r129off = BELT 없음
   r129: { SOLO: '1', BELT: '1', SOLO_TEST_TIME_MS: '3000' },
   r129off: { SOLO: '1', SOLO_TEST_TIME_MS: '3000' },
+  // ★★ R137 — 통계 제외 딱지(예외 · 봇) — 같이 하기 2문제 + 혼자 하기 + 보고 스크립트 · 가입(실 서버 모드)
+  r137: { SOLO: '1', BELT: '1', SOLO_TEST_TIME_MS: '3000', RESOLVED_WAIT_MS: '200' },
   attack: {
     RESOLVED_WAIT_MS: '200',
     HOST: '0.0.0.0',
@@ -11839,6 +11842,8 @@ const SCENARIOS = {
   // ★★ R129 — 혼자 하기 아이템 왕도는 있다 (scripts/bot-r129.mjs)
   r129: () => makeR129({ makeBots, withDb, sleep, expect, expectTrue, checkSummary, answersForText, postJson, log, restartServer }).r129(),
   r129off: () => makeR129({ makeBots, withDb, sleep, expect, expectTrue, checkSummary, answersForText, postJson, log, restartServer }).r129off(),
+  // ★★ R137 — 통계 제외 딱지 (scripts/bot-r137.mjs)
+  r137: () => makeR137({ Bot, ROOT, DATABASE_URL, withDb, sleep, expect, expectTrue, checkSummary, answersForText, postJson, log }).r137(),
   trim: () => r123Scenarios().trim(),
 };
 function r123Scenarios() {

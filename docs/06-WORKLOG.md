@@ -8,6 +8,16 @@
 
 ---
 
+## 2026-12-02 — R137 '예외' 딱지(통계에서 빼는 사람) + ops.bat 계정 메뉴를 실 서버로 — 범위 검사
+- [x] A-1 마이그레이션 0046: `accounts.stat_exclude`('bot' · 'exception') · `stat_exclude_note` · `stat_exclude_at` · 옛 아이디 규칙에 맞는 계정에 한 번 'bot'(NOTICE 로 아이디 목록 — dev 사본 81 = 실 DB 에서 설계가 센 81 · 검사 DB 370) · migrate.mjs 가 NOTICE 를 찍는다
+- [x] A-2 규칙 하나 = 딱지만: `shared/src/statExclude.ts`(statExcludedSql · statIncludedSql · isBotSql · notBotSql · TEST_BOT_LOGIN) · NEAR_MISS_SKIP_LOGIN · points-admin-lib BOT_LOGIN 없앰 · 통계 스크립트 9개 + 포인트 둘이 딱지만 본다 · 계정 id 를 박은 쿼리 0
+- [x] A-2b 검사 · 개발 서버(NODE_ENV ≠ production)만 가입 때 아이디 모양 → 'bot' + 선물 없음 · 실 서버는 모두 선물 · 딱지 없음 / 근접 오답 검사용 env NEAR_MISS_SKIP_LOGIN 은 production 에서 무시
+- [x] A-3 기록 칸 is_bot(play_events · solo_runs) = 딱지 · 근접 오답은 딱지면 안 남김 · 포인트 · 띠 · 판 · 제보는 그대로
+- [x] A-4 (나) — 통계는 찍힌 is_bot 대신 늘 accounts 를 이어 붙여 지금 딱지로 거른다(떼면 지난 기록 다시 듦 · 지난 줄은 고치지 않음)
+- [x] B ops.bat: 4~14 · 21 · 새 22(예외 · 봇 딱지) = ssh quizdojang 으로 노트북 스크립트(`remote-run.mjs` — 인자 base64) · 바꾸기 전 노트북 백업(6시간 안이면 건너뜀) · 7 = 무작위 6자 · 12 = 노트북 백업 → backups/server · 14 = journalctl · 19 = "이 PC 사본" 이름 · 새 스크립트 `stat-exclude.mjs` · `accounts-list.mjs`
+- 확인: ai-out/R137.txt "확인" 표 · 봇 r137 33/33
+- 남은 것: ai-out/R137.txt ⑥
+
 ## 2026-12-02 — R136 보안 구멍 막기(gpt astra 코드 점검 1 · 1b) — 범위 검사
 - [x] A 공격 단정 [9]~[16] 23개(`bot.mjs attack` · 옛 26 + 23 = 49) — 고치기 전 빌드 17 FAIL → 고친 뒤 49/49. attack 서버 값 = 실 서버처럼 SITE_ONE · PUBLIC_HOSTNAME(quizdojang.test) · GONGBANG + 새 한도 작게
 - [x] B-1 로그아웃 → 그 세션 소켓 끊기 · 관리자 초기화(다른 프로세스) → 10초마다 붙은 로그인 소켓의 세션을 한 질의로 다시 확인(`security/sessionCheck.ts` · 이벤트 길에는 DB 안 더함) · 화면 `session.revoked` → 처음 화면

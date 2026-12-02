@@ -20,6 +20,7 @@ export * from './answerFlex.js';
 export * from './soloSure.js';
 export * from './video.js';
 export * from './nearMiss.js';
+export * from './statExclude.js';
 export type { MaskResult } from './mask.js';
 export {
   validateRoomSettings,

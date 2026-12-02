@@ -9,10 +9,10 @@
 //
 // ★ --yes 가 없으면 무엇을 할지만 찍고 멈춘다(쓰기 0).
 // ★ 한 트랜잭션: point_grants(reason feedback_adopted · ref question_feedback) + question_feedback.adopted_at · adopted_grant_id.
-// ★ 거부: 없는 번호 · 이미 채택 · 봇 · 검사 계정(검사 DB 에서만 --allow-bot) · 포인트 1~1000 밖 · 메모 200자 넘음.
+// ★ 거부: 없는 번호 · 이미 채택 · 봇 딱지 계정(R137 · 검사 DB 에서만 --allow-bot · 예외 딱지는 채택 됨) · 포인트 1~1000 밖 · 메모 200자 넘음.
 // =============================================================================
 import pg from 'pg';
-import { adminDb, die, isBotLogin, short } from './points-admin-lib.mjs';
+import { adminDb, die, isBotAccount, short } from './points-admin-lib.mjs';
 
 const args = process.argv.slice(2);
 const opt = (n, d) => (args.includes(n) && args[args.indexOf(n) + 1] !== undefined ? args[args.indexOf(n) + 1] : d);
@@ -32,7 +32,7 @@ try {
   await db.query('BEGIN');
   const f = (
     await db.query(
-      `SELECT f.id::text, f.vote, f.reasons, f.comment, f.adopted_at, a.id::text AS account_id, a.login_id, a.nickname, q.id::text AS qid, q.question_text
+      `SELECT f.id::text, f.vote, f.reasons, f.comment, f.adopted_at, a.id::text AS account_id, a.login_id, a.nickname, a.stat_exclude, q.id::text AS qid, q.question_text
          FROM question_feedback f JOIN accounts a ON a.id = f.account_id JOIN questions q ON q.id = f.question_id
         WHERE f.id = $1 FOR UPDATE OF f`,
       [id],
@@ -40,7 +40,7 @@ try {
   ).rows[0];
   if (!f) die(`설문 #${id} 가 없다`);
   if (f.adopted_at) die(`설문 #${id} 는 이미 채택됐다(${new Date(f.adopted_at).toISOString()})`);
-  if (isBotLogin(f.login_id) && !(isTest && args.includes('--allow-bot'))) die(`봇 · 검사 계정(${f.login_id})의 설문은 채택하지 않는다`);
+  if (isBotAccount(f) && !(isTest && args.includes('--allow-bot'))) die(`봇 · 검사 계정(${f.login_id})의 설문은 채택하지 않는다`);
   const what = `${f.nickname} +${points}P (문제 #${f.qid} ${short(f.question_text, 40)})${f.comment ? ` — 의견 "${short(f.comment, 40)}"` : ''}`;
   if (!yes) {
     await db.query('ROLLBACK');

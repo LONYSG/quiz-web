@@ -12,6 +12,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import pg from 'pg';
 import { short } from './points-admin-lib.mjs';
+// ★★ R137 — 봇 = 딱지(accounts.stat_exclude = 'bot') · 예외 사람은 빼지 않고 "예외" 표시(제보는 통계가 아니다)
+import { isBotSql, notBotSql } from '../shared/dist/statExclude.js';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -43,7 +45,7 @@ if (SINCE) {
   params.push(SINCE);
   where.push(`r.created_at >= $${params.length}::date`);
 }
-if (NO_BOTS) where.push(`(a.login_id IS NULL OR a.login_id !~ '^(bot|uic|r10_)')`);
+if (NO_BOTS) where.push(notBotSql('a'));
 // ★ R086 (D-343) — 맥락 보강(읽기만 · 저장 칸은 그대로): 판 방식(mode · 팀전) · 미니게임 판의 그 시각 라운드(item_key — 주제 게임은 'topic:<slug>')
 //   · 라이어 / 캐치마인드 판은 그 시각의 라운드(주제 · 제시어 · 라운드 번호 — 진행 중 라운드는 끝날 때 기록되므로 "제보 뒤 첫 기록 → 없으면 마지막")
 //   표가 없는 옛 DB(0032 · 0033 전)에서도 돌게 to_regclass 로 고른다.
@@ -58,7 +60,7 @@ const rows = (
   await db.query(
     `SELECT r.id::text, r.created_at, r.kind, r.text, r.reasons, r.screen, r.game_id::text, r.question_id::text, r.question_index,
             r.minigame_key, r.minigame_run_id::text, r.minigame_item, r.device, r.handled_at, r.note,
-            r.login_hint, r.ip_hash, coalesce(a.nickname, '(로그인 전)') AS nickname, coalesce(a.login_id ~ '^(bot|uic|r10_)', false) AS bot,
+            r.login_hint, r.ip_hash, coalesce(a.nickname, '(로그인 전)') AS nickname, coalesce(${isBotSql('a')}, false) AS bot, coalesce(a.stat_exclude = 'exception', false) AS exc,
             left(q.question_text, 41) AS qtext, q.display_answer AS qanswer,
             g.mode AS game_mode, ${TEAM ? 'g.team_mode' : 'false'} AS team_mode, mr.item_key AS mg_round_key, mr.round_index AS mg_round,
             ${LIAR ? 'lr.round AS liar_round, lr.topic AS liar_topic, lr.keyword AS liar_keyword' : 'null AS liar_round, null AS liar_topic, null AS liar_keyword'},
@@ -104,7 +106,7 @@ const bodyOf = (r) => [r.reasons.length ? `[${r.reasons.map(reasonOf).join(' · 
 const head = `앱 제보 ${rows.length}${ALL ? '(전부)' : '(처리 안 된 것)'}${SINCE ? ` · ${SINCE} 부터` : ''}${NO_BOTS ? ' · 봇 뺌' : ''}`;
 console.log(head);
 for (const r of rows) {
-  console.log(`\n#${r.id} · ${kst(r.created_at)} · ${r.nickname}${r.bot ? ' 🤖' : ''} · ${kindOf(r.kind)} · ${r.screen}${r.handled_at ? ` · ✔ ${r.note ?? '처리'}` : ''}`);
+  console.log(`\n#${r.id} · ${kst(r.created_at)} · ${r.nickname}${r.bot ? ' 🤖' : ''}${r.exc ? ' (예외)' : ''} · ${kindOf(r.kind)} · ${r.screen}${r.handled_at ? ` · ✔ ${r.note ?? '처리'}` : ''}`);
   const c = ctxOf(r);
   if (c) console.log(`  ${c}`);
   console.log(`  ${bodyOf(r).replace(/\n/g, '\n  ')}`);
@@ -132,7 +134,7 @@ const md = [
   '|---|---|---|---|---|---|---|---|',
   ...rows.map(
     (r) =>
-      `| ${r.id} | ${kst(r.created_at)} | ${cell(r.nickname)}${r.bot ? ' 🤖' : ''} | ${kindOf(r.kind)} | ${r.screen} | ${cell(ctxOf(r))} | ${cell(bodyOf(r))} | ${r.handled_at ? `✔ ${cell(r.note)}` : ''} |`,
+      `| ${r.id} | ${kst(r.created_at)} | ${cell(r.nickname)}${r.bot ? ' 🤖' : ''}${r.exc ? ' (예외)' : ''} | ${kindOf(r.kind)} | ${r.screen} | ${cell(ctxOf(r))} | ${cell(bodyOf(r))} | ${r.handled_at ? `✔ ${cell(r.note)}` : ''} |`,
   ),
   '',
   `## 문항별 ${byQ.size}`,

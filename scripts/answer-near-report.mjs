@@ -4,7 +4,7 @@
 //
 //   npm run answers:near                      ← 콘솔 요약 + tmp/answer-near-report.md(git 밖)
 //   npm run answers:near -- --since 7         ← 최근 7일만 (날짜 2026-10-21 도 된다)
-//   npm run answers:near -- --with-bots       ← 봇 · 검사 계정 행도(기본은 뺀다 — 서버도 안 남기지만 검사 서버가 덮어쓸 수 있다)
+//   npm run answers:near -- --with-bots       ← 통계 제외 딱지(봇 · 예외) 붙은 사람 행도(기본은 뺀다 — 서버도 안 남기지만 검사 서버가 덮어쓸 수 있고, 딱지 전 기록이 있다 · R137)
 //
 // ★ 표 near_misses(0022) — 정답에 가까운 틀린 제출만 · 정규화 글만 · 90일.
 // ★ 읽는 사람: GEN(복수정답 변형 추가 후보). 같은 글이 여러 사람에게서 나오면 변형 누락일 가능성이 크다.
@@ -14,7 +14,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import pg from 'pg';
-import { NEAR_MISS_SKIP_LOGIN } from '../shared/dist/index.js';
+import { statIncludedSql } from '../shared/dist/statExclude.js';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -42,9 +42,9 @@ try {
       `SELECT n.question_id::text qid, n.normalized, n.nearest, n.distance, n.kind, n.account_id::text acc, n.created_at
          FROM near_misses n JOIN accounts a ON a.id = n.account_id
         WHERE ($1::timestamptz IS NULL OR n.created_at >= $1)
-          AND ($2 OR a.login_id !~* $3)
+          AND ($2 OR ${statIncludedSql('a')})
         ORDER BY n.created_at`,
-      [since, withBots, NEAR_MISS_SKIP_LOGIN],
+      [since, withBots],
     )
   ).rows;
   const byQ = new Map();
@@ -89,7 +89,7 @@ try {
   const lines = [];
   lines.push('# 근접 오답 보고 (near_misses · R058 · D-252)');
   lines.push('');
-  lines.push(`- 범위: ${since ? `${since.toISOString().slice(0, 10)} 부터` : '전체(보관 90일)'} · ${withBots ? '봇 · 검사 계정 포함' : '봇 · 검사 계정 뺌'}`);
+  lines.push(`- 범위: ${since ? `${since.toISOString().slice(0, 10)} 부터` : '전체(보관 90일)'} · ${withBots ? '통계 제외 딱지(봇 · 예외) 포함' : '통계 제외 딱지(봇 · 예외) 뺌'}`);
   lines.push(`- 행 ${rows.length} · 문항 ${summary.length} · 포함 ${kinds.contains} · 포함됨 ${kinds.contained} · 거리 ${kinds.edit}`);
   lines.push('- ★ 읽는 법: "사람" 이 둘 이상인 글은 변형 누락 후보(GEN 이 정답 변형으로 넣을지 본다). 판정은 바꾸지 않는다 — 오타 허용 · 유사도 판정 없음(01 10장).');
   lines.push('');

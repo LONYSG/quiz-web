@@ -8,7 +8,7 @@
 //               별도 처리가 필요 없다. citext나 lower() 인덱스를 쓰면 규칙을 깨뜨린다
 // =============================================================================
 
-import { NEAR_MISS_SKIP_LOGIN, SIGNUP_GIFT_POINTS } from '@quiz/shared';
+import { SIGNUP_GIFT_POINTS, isTestBotLogin } from '@quiz/shared';
 import { query } from './pool.js';
 
 export interface AccountRow {
@@ -63,18 +63,22 @@ export async function createAccount(
   nickname: string,
 ): Promise<CreateAccountResult> {
   try {
-    // ★ R063 (D-260) — 가입 선물 50P 를 **같은 한 문장**에서(계정이 생기면 선물도 · 봇 · 검사 계정은 빼고)
+    // ★ R063 (D-260) — 가입 선물 50P 를 **같은 한 문장**에서(계정이 생기면 선물도)
+    // ★★ R137 — 실 서버(production)는 아이디 모양을 보지 않는다: 모두에게 선물 · 딱지 없음.
+    //   검사 · 개발 서버만 봇 아이디 모양(shared TEST_BOT_LOGIN)이면 'bot' 딱지를 붙이고 선물을 주지 않는다(지금까지처럼).
+    const login = normalizeLoginId(loginId);
+    const autoBot = process.env.NODE_ENV !== 'production' && isTestBotLogin(login);
     const result = await query<AccountRow>(
       `WITH a AS (
-         INSERT INTO accounts (login_id, password_hash, nickname)
-         VALUES ($1, $2, $3)
+         INSERT INTO accounts (login_id, password_hash, nickname, stat_exclude, stat_exclude_note, stat_exclude_at)
+         VALUES ($1, $2, $3, CASE WHEN $5::boolean THEN 'bot' END, CASE WHEN $5::boolean THEN '검사 서버 가입(아이디 모양)' END, CASE WHEN $5::boolean THEN now() END)
          RETURNING id, login_id, password_hash, nickname, created_at
        ), g AS (
          INSERT INTO point_grants (account_id, amount, reason, note)
-         SELECT id, $4, 'signup', '가입 선물' FROM a WHERE login_id !~ $5
+         SELECT id, $4, 'signup', '가입 선물' FROM a WHERE NOT $5::boolean
        )
        SELECT * FROM a`,
-      [normalizeLoginId(loginId), passwordHash, nickname, SIGNUP_GIFT_POINTS, NEAR_MISS_SKIP_LOGIN],
+      [login, passwordHash, nickname, SIGNUP_GIFT_POINTS, autoBot],
     );
     return { ok: true, account: result.rows[0]! };
   } catch (err) {

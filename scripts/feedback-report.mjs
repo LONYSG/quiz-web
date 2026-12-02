@@ -5,7 +5,7 @@
 //
 //   npm run feedback:report                        ← 전부
 //   npm run feedback:report -- --since 2026-10-21  ← 그날부터(갱신 시각 기준)
-//   npm run feedback:report -- --no-bots           ← 봇 · 검사 계정(bot_* · uic* · r10_*) 빼고
+//   npm run feedback:report -- --no-bots           ← 봇 딱지(accounts.stat_exclude = 'bot') 붙은 계정 빼고
 //   [--top 50]                                     ← 👎 많은 문제 몇 개
 //   ★ R059 — 👎 설문마다 번호(f#) · 채택 표시(✔ +5P) · "채택된 제보 사람별 합계(월별)" — 채택은 npm run feedback:adopt -- --id <f#> --yes
 //   ★★ R068 (docs/19 §7) — 3단계(👍 1 · 😐 0 · 👎 −1) · 그중 공개 중(at_reveal) 수 · ★ 찬종 표(lonysg · lonysg2 — 절대 신뢰)는 따로 열 ·
@@ -23,9 +23,10 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import pg from 'pg';
-// ★ R074 (§F ④) — 봇 · 검사 계정 = shared NEAR_MISS_SKIP_LOGIN 하나(test · test2 · timer136 · timer1346 포함)
-import { NEAR_MISS_SKIP_LOGIN } from '../shared/dist/nearMiss.js';
-const SKIP_SQL = `'${NEAR_MISS_SKIP_LOGIN.replace(/'/g, "''")}'`;
+// ★★ R137 — 아이디 모양으로 가르지 않는다: 통계 제외 딱지(accounts.stat_exclude) 하나(shared statExclude.ts)
+//   · 딱지(봇 · 예외)가 붙은 표는 셈(문제별 · 사유 합계 · 검토 후보 · 알가치 · 머리 숫자)에 넣지 않는다 — 의견 · 👎 설문 목록에는 "(봇)" · "(예외)" 로 보인다(채택은 예외도 된다)
+//   · --no-bots = 봇 딱지 계정은 목록에서도 뺀다
+import { STAT_EXCLUDE_LABEL, notBotSql } from '../shared/dist/statExclude.js';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -63,7 +64,7 @@ if (SINCE) {
   params.push(SINCE);
   where.push(`f.updated_at >= $${params.length}::date`);
 }
-if (NO_BOTS) where.push(`a.login_id !~ ${SKIP_SQL}`);
+if (NO_BOTS) where.push(notBotSql('a'));
 const W = where.join(' AND ');
 // ★ R068 — 찬종 계정(절대 신뢰 — 실수는 제보 코멘트로 교정)
 const CHANJONG = new Set(['lonysg', 'lonysg2']);
@@ -73,9 +74,9 @@ const HAS_ASKED = (await db.query(`SELECT 1 FROM information_schema.columns WHER
 const HAS_RATE_ASK = (await db.query(`SELECT 1 FROM information_schema.columns WHERE table_name = 'game_questions' AND column_name = 'rate_ask'`)).rowCount > 0;
 const ASKED_SQL = HAS_ASKED && HAS_RATE_ASK ? '(f.asked OR coalesce(gq.rate_ask, false)) AS asked' : HAS_ASKED ? 'f.asked' : HAS_RATE_ASK ? 'coalesce(gq.rate_ask, false) AS asked' : 'false AS asked';
 try {
-  const rows = (
+  const listRows = (
     await db.query(
-      `SELECT f.id::text AS fid, f.question_id::text, f.vote, f.reasons, f.comment, f.updated_at, f.adopted_at, g.amount AS adopted_amount, a.nickname, a.login_id,
+      `SELECT f.id::text AS fid, f.question_id::text, f.vote, f.reasons, f.comment, f.updated_at, f.adopted_at, g.amount AS adopted_amount, a.nickname, a.login_id, a.stat_exclude,
               f.account_id::text, f.game_id::text, f.at_reveal, ${ASKED_SQL}, (f.rate_grant_id IS NOT NULL) AS rated,
               EXTRACT(EPOCH FROM (f.created_at - gq.resolved_at))::float AS react_s
          FROM question_feedback f JOIN accounts a ON a.id = f.account_id LEFT JOIN point_grants g ON g.id = f.adopted_grant_id
@@ -84,7 +85,11 @@ try {
       params,
     )
   ).rows;
-  const qids = [...new Set(rows.map((r) => r.question_id))];
+  // ★ R137 — 셈은 딱지 없는 표만(rows) · 목록(의견 · 👎 설문)은 listRows 에 딱지 표시
+  const rows = listRows.filter((r) => !r.stat_exclude);
+  const tagged = listRows.length - rows.length;
+  const tagOf = (r) => (r.stat_exclude ? ` (${STAT_EXCLUDE_LABEL[r.stat_exclude] ?? r.stat_exclude})` : '');
+  const qids = [...new Set(listRows.map((r) => r.question_id))];
   const qs = new Map(
     (
       await db.query(
@@ -128,8 +133,16 @@ try {
   const weightOf = (r) => (CHANJONG.has(r.login_id) || !prank.has(`${r.account_id}|${r.game_id}`) ? 1 : 0);
   const per = new Map();
   const reasonTotal = Object.fromEntries(ORDER.map((c) => [c, 0]));
-  for (const r of rows) {
+  for (const r of listRows) {
     const p = per.get(r.question_id) ?? { up: 0, mid: 0, down: 0, upR: 0, midR: 0, downR: 0, cj: [], oUp: 0, oMid: 0, oDown: 0, reasons: {}, comments: [], w0: 0 };
+    if (r.stat_exclude) {
+      // ★ R137 — 딱지 표: 의견만 보이고 셈에는 넣지 않는다
+      if (r.comment) {
+        p.comments.push({ fid: r.fid, nick: `${r.nickname}${tagOf(r)}`, at: r.updated_at, text: r.comment, adopted: r.adopted_at ? r.adopted_amount : null });
+        per.set(r.question_id, p);
+      }
+      continue;
+    }
     // ★ R071 — 가중 0 표는 문제별 셈에서 뺀다(--raw 면 옛 셈 — 문제별은 전부 · 검토 후보만 장난 의심 판을 뺀다) · 의견은 그대로 보인다
     const w = weightOf(r);
     if (!w) p.w0 += 1;
@@ -178,7 +191,7 @@ try {
     return (w === 3 && p.oDown > p.oUp) || (w === 1 && p.oUp >= 2);
   });
   const prankList = [...byGame.entries()].filter(([k]) => prank.has(k)).map(([, g]) => g).sort((a, b) => b.n - a.n);
-  const head = `문제 평가 보고 — ${kst(Date.now())} (한국 시각)${SINCE ? ` · ${SINCE}부터` : ''}${NO_BOTS ? ' · 봇 제외' : ''}${RAW ? ' · --raw(옛 셈 · 가중 없음)' : ' · 가중 표'}`;
+  const head = `문제 평가 보고 — ${kst(Date.now())} (한국 시각)${SINCE ? ` · ${SINCE}부터` : ''}${NO_BOTS ? ' · 봇 제외' : ''}${tagged ? ` · 딱지(봇 · 예외) 표 ${tagged}행은 셈에서 뺌` : ''}${RAW ? ' · --raw(옛 셈 · 가중 없음)' : ' · 가중 표'}`;
   const whyOf = (g) => (RAW ? '한 판 전부 같은 버튼' : g.why.join(' · '));
   const short = (s, n) => ([...s].length > n ? `${[...s].slice(0, n).join('')}…` : s);
   const reasonsText = (o) =>
@@ -215,17 +228,17 @@ try {
   const mark = (amt) => (amt ? ` ✔ 채택 +${amt}P` : '');
   for (const c of comments) console.log(`  #${c.id} · f#${c.fid} · ${c.nick} · ${kst(c.at)} — ${c.text}${mark(c.adopted)}`);
   // ★ R059 — 👎 설문 하나하나(채택용 번호) · 채택 합계(월별 · 사람별)
-  const downRows = rows.filter((r) => r.vote === -1).sort((a, b) => b.updated_at - a.updated_at);
+  const downRows = listRows.filter((r) => r.vote === -1).sort((a, b) => b.updated_at - a.updated_at);
   const adoptedSum = (
     await db.query(
       `SELECT to_char(g.created_at AT TIME ZONE 'Asia/Seoul', 'YYYY-MM') AS month, a.nickname, a.login_id, count(*)::int AS n, sum(g.amount)::int AS points
          FROM point_grants g JOIN accounts a ON a.id = g.account_id
-        WHERE g.reason = 'feedback_adopted'${NO_BOTS ? ` AND a.login_id !~ ${SKIP_SQL}` : ''}
+        WHERE g.reason = 'feedback_adopted'${NO_BOTS ? ` AND ${notBotSql('a')}` : ''}
         GROUP BY 1, 2, 3 ORDER BY 1 DESC, 4 DESC, 5 DESC`,
     )
   ).rows;
   console.log(`\n👎 설문 ${downRows.length} — 채택: npm run feedback:adopt -- --id <f#> --yes`);
-  for (const r of downRows.slice(0, 30)) console.log(`  f#${r.fid} · #${r.question_id} · ${r.nickname} · ${r.reasons.map(labelOf).join(' · ')}${r.comment ? ` · "${short(r.comment, 40)}"` : ''}${mark(r.adopted_at ? r.adopted_amount : null)}`);
+  for (const r of downRows.slice(0, 30)) console.log(`  f#${r.fid} · #${r.question_id} · ${r.nickname}${tagOf(r)} · ${r.reasons.map(labelOf).join(' · ')}${r.comment ? ` · "${short(r.comment, 40)}"` : ''}${mark(r.adopted_at ? r.adopted_amount : null)}`);
   console.log(`\n채택된 제보 사람별 합계 ${adoptedSum.length}`);
   for (const x of adoptedSum) console.log(`  ${x.month} · ${x.nickname} — ${x.n}건 · ${x.points}P`);
 
@@ -281,7 +294,7 @@ try {
     '|---|---|---|---|---|---|---|',
     ...downRows.map((r) => {
       const cell = (x) => String(x ?? '').replace(/\|/g, '\\|').replace(/\n/g, ' ');
-      return `| ${r.fid} | #${r.question_id} ${cell(short(qs.get(r.question_id)?.question_text ?? '', 30))} | ${cell(r.nickname)} | ${kst(r.updated_at)} | ${r.reasons.map(labelOf).join(' · ')} | ${cell(r.comment)} | ${r.adopted_at ? `✔ +${r.adopted_amount}P` : ''} |`;
+      return `| ${r.fid} | #${r.question_id} ${cell(short(qs.get(r.question_id)?.question_text ?? '', 30))} | ${cell(`${r.nickname}${tagOf(r)}`)} | ${kst(r.updated_at)} | ${r.reasons.map(labelOf).join(' · ')} | ${cell(r.comment)} | ${r.adopted_at ? `✔ +${r.adopted_amount}P` : ''} |`;
     }),
     '',
     `## 채택된 제보 사람별 합계(월별) ${adoptedSum.length}`,

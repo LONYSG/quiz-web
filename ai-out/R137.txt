@@ -1,0 +1,112 @@
+===========================================
+ROUND: R137
+DATE: 2026-12-02
+TASK: '예외' 딱지(통계에서 빼는 사람) + ops.bat 계정 메뉴를 실 서버로 — 끝 점검 = 범위 검사(찬종 12-02)
+STATUS: 끝 — 커밋은 이 보고와 같이 · push
+===========================================
+
+[cmd 창 요약]
+통계에서 빼는 사람 = accounts.stat_exclude('bot' · 'exception') 하나 — 아이디 모양으로 가르는 곳은 실 서버 · 통계 스크립트에서 다 없앰
+마이그레이션 0046 = 칸 셋 + 옛 아이디 규칙 계정에 'bot' 한 번(dev 사본 81 = 설계가 실 DB 에서 센 81)
+ops.bat 계정 · 제보 · 예외 메뉴 = ssh quizdojang 으로 노트북에서(인자 base64) · 새 메뉴 22 = 예외 · 봇 딱지
+봇 r137 33/33 · lobby · game · result · solo · near · report · feedback 전부 통과 · vitest 940 · typecheck · build
+★ 실 반영 때 설계가 할 것 = ⑤ · 남은 것 = ⑥
+
+━━ ① 말한 것 → 한 것 / 못 한 것 ━━
+| 말한 것 | 한 것 |
+|---|---|
+| A-1 마이그레이션 0046 | 한 것 — `accounts.stat_exclude text CHECK ('bot','exception')` · `stat_exclude_note`(200자) · `stat_exclude_at` · 부분 인덱스. 이름은 지시 그대로 |
+| A-2 규칙 하나 = 딱지만 · shared 한 곳 | 한 것 — `shared/src/statExclude.ts`(statExcludedSql · statIncludedSql · isBotSql · notBotSql · STAT_EXCLUDE_LABEL). 옛 NEAR_MISS_SKIP_LOGIN(shared) · BOT_LOGIN(points-admin-lib) · 스크립트마다 따로 적힌 `'^(bot\|uic\|r10_)'` 넷(ops · reports-report · song-feedback · activity 기본값) 없앰. grep: 실 서버 동작 · 통계 스크립트에 login_id 정규식 0 · 계정 id 를 박은 쿼리 0 |
+| A-2b ① 0046 이 'bot' 한 번 + 아이디 목록 | 한 것 — NOTICE 로 "0046: bot 딱지 N 개 — 아이디들" · migrate.mjs 가 NOTICE 를 찍게 고침(실 반영 때 deploy 로그에 나온다). dev 사본 81(= 정규식에 맞던 81) · 검사 DB 370(= 맞던 370) |
+| A-2b ② 앞으로 봇이 만드는 계정 | 한 것 — **서버 쪽**(가입 함수)에서: NODE_ENV ≠ production 일 때만 shared TEST_BOT_LOGIN 에 맞으면 'bot' + 가입 선물 없음. 실 서버(production)는 아이디를 보지 않고 모두 선물. 까닭: 봇 스크립트 쪽에서 붙이면 bot.mjs · ui-check · load 등 가입하는 곳 여럿을 다 고쳐야 하고 하나라도 빠지면 그 봇 기록이 통계에 섞인다 — 서버 한 곳이 빠짐이 없다. 실 서버 모드는 봇 r137 [8] 로 단정(botany… · bot_… · uic… 가입 → 딱지 없음 · 선물 1) |
+| A-2b ③ 검사용 정규식 남긴 곳 표 | 아래 표 |
+| A-3 기록 칸 · 근접 오답 · 바꾸지 않는 것 | 한 것 — play_events.is_bot · solo_runs.is_bot = `a.stat_exclude IS NOT NULL` · near_misses 는 딱지면 INSERT 안 함. 포인트 · 띠 · 판 진행 · 제보 접수는 안 건드림(봇 r137: 예외 E 가 1번을 맞히고 점수 · 포인트 그대로) |
+| A-4 지난 기록 | (나) — ② |
+| A-5 통계 빠짐없이 | 한 것 — ③ 표 |
+| A-6 제보는 통계 아님 | 한 것 — reports-report: 예외 사람 제보는 --no-bots 에도 남고 "(예외)" · activity 의 새 제보 줄도 닉네임 "(예외)" · 평가 채택 · 포인트 주기는 예외에게 됨(봇 r137 [7]) |
+| B-1 새 메뉴 예외 · 봇 딱지 | 한 것 — 메뉴 **22**: 1 붙이기/떼기 · 2 예외 목록 · 3 봇까지 목록 → 아이디 또는 닉네임(일부만 써도 · 일본어 · 한글 그대로) → 계정 줄(아이디 · 닉네임 · 가입일 · 띠 · 혼자 최고 · 같이/혼자 판 수 · 지금 딱지) → 여럿이면 번호 고르기 → 1 예외 · 2 봇 · 3 떼기 → 메모 → 보여 주기 → y → 노트북 백업 → 실행. 이미 그 딱지면 "이미 있다"만 |
+| B-2 실 DB 에 · ssh · 한글/일본어 | 한 것 — `scripts/remote-run.mjs`(노트북에서 돎 · 부를 수 있는 스크립트 목록만) · 인자 = JSON → base64. 작업 PC → ssh → 노트북까지 `カイジ` · 한글 메모 · 따옴표 · `$HOME;` 가 그대로 가는 것을 실제로 시험(아래 확인) · 닿지 않으면 "서버에 닿지 않음 — 집 망 또는 Tailscale 확인" |
+| B-3 계정 메뉴 5~13 · 21 을 실 서버로 · 7 무작위 6자 · 12/19 · 4 | 한 것 — ④ 표 |
+| B-4 메뉴 맨 위 안내 줄 | 한 것 — "계정 · 제보 · 예외 = 실 서버(노트북 · ssh quizdojang) · 개발 = 이 PC" + 항목마다 [실 서버] |
+| C 문서 | 한 것 — docs/25 13절(메뉴 전/후 표 · 예외 한 줄 정본) · docs/03 accounts · near_misses 줄 · docs/06 · docs/13 A154 · docs/10 봇 r137 줄 · docs/07 옛 상수 줄에 "없어짐" |
+
+못 한 것:
+- **실 서버에서 새 메뉴의 읽기(22 목록 · 찾기 · 5 계정 목록)를 실제 DB 로는 못 돌렸다** — remote-run.mjs · stat-exclude.mjs · accounts-list.mjs 가 아직 노트북에 없고(배포 전) 실 DB 에 0046 칸도 없다. 대신: ① ssh 길 · 전송(base64)은 노트북에서 실제로 풀어 봄 ② 메뉴 4(노트북 상태) · 14(로그)는 실 서버에서 돌려 봄(읽기) ③ 22 · 5 는 "노트북에 아직 remote-run.mjs 가 없다 — R137 실 반영 뒤에 된다"로 멈추는 것까지 확인 ④ 스크립트 자체는 검사 DB 에서 봇으로 단정. → 실 반영 뒤 설계가 22 → 2 를 한 번 눌러 보면 끝(⑤).
+- 쓰기 메뉴(6 · 7 · 10 · 11 · 21 · 22 붙이기)는 실 서버에 시험하지 않았다(지시: 쓰기는 설계가 실 반영 뒤).
+
+A-2b ③ — 아이디 모양을 아직 보는 곳(검사에만):
+| 곳 | 무엇 | 왜 남겼나 |
+|---|---|---|
+| server/src/db/accounts.ts createAccount | NODE_ENV ≠ production 이면 TEST_BOT_LOGIN 에 맞는 가입 → 'bot' 딱지 · 선물 없음 | 봇 · ui-check · load 가 만드는 계정이 검사 DB 통계를 흐리지 않게(A-2b ②) |
+| server/src/config.ts nearMissSkipLogin + db/nearMisses.ts | env NEAR_MISS_SKIP_LOGIN 이 있으면(그리고 production 이 아니면) 딱지 대신 그 정규식으로 근접 오답을 거름 | bot.mjs near 시나리오가 bot_nx 하나만 거르고 다른 봇 행은 남기게(봇은 전부 'bot' 딱지라 딱지로는 그 시험을 못 한다) · 실 서버는 늘 null |
+| shared/src/statExclude.ts TEST_BOT_LOGIN | 위 둘이 쓰는 값(옛 NEAR_MISS_SKIP_LOGIN 과 같은 값) · 0046 SQL 에도 같은 글자 | 한 곳에 두고 "실 서버에서 안 씀"을 주석으로 |
+
+━━ ② A-4 에서 고른 길 — (나) 통계가 늘 accounts 를 이어 붙여 지금 딱지로 거른다 ━━
+- 까닭: ① 떼면 원래대로가 저절로 된다 — 지난 줄을 고치지 않으니 되돌릴 것이 없다(가 는 붙일 때 · 뗄 때 표 여러 개를 다시 써야 하고, 그 사이 들어온 줄 · 빠뜨린 표가 생기면 어긋난다) ② 통계 스크립트는 원래 accounts 를 이어 붙여 login_id 로 거르고 있었다 — 거르는 조건만 바꾸면 된다(새 join 은 play_events 하나) ③ 쓰기는 0 — 붙이기 · 떼기는 accounts 한 줄만.
+- 기록에 찍히는 is_bot 은 그대로 딱지로 찍는다(A-3) — 하지만 통계는 그 칸을 읽지 않는다(activity 의 혼자 하기 `NOT is_bot` 도 없앰). カイジ 의 12-01 줄(is_bot=false)은 고치지 않아도 딱지를 붙이는 순간 통계에서 빠진다.
+- 봇 r137 [5]→[6]: 예외를 붙인 채 → 뗀 뒤 같은 판을 다시 셈 — play-stats 1번 "봇만" → "힌트 전" · question-stats 사람 2 → 3 · hint-solve 표 바뀜 · answer-near 옛 줄 빠짐 → 다시 보임 · activity "(예외)" → 없음.
+
+━━ ③ A-5 표 — 통계 표(solo_answers · solo_runs · play_events · question_feedback · near_misses · answer_events · minigame_results)를 읽는 스크립트 ━━
+| 스크립트 | 무엇을 셈 | 고침 |
+|---|---|---|
+| question-stats.mjs | 문항 정답률 · 보이는 등급(play_events · 옛 판 어림) · 흔한 오답 · 👍👎 | 거르게 고침 — is_bot = 지금 딱지(play_events 에 accounts join) · near_misses · question_feedback 도 딱지 없는 사람만 |
+| play-stats-report.mjs | 판별 힌트 전/뒤 · 못 맞힘 · 틀린 제출 | 거르게 고침 — 사람 정답 ms · 틀린 제출 · "사람 있는 판" 모두 딱지 없는 사람만 |
+| hint-solve-report.mjs | 힌트 뒤 정답 집계 | 거르게 고침(위와 같은 셋) |
+| answer-near-report.mjs | 근접 오답(복수정답 보강) | 거르게 고침 — --with-bots 면 딱지 있는 사람도 |
+| answer-flex-report.mjs | 평가 "답" 사유 | 거르게 고침 |
+| feedback-report.mjs | 👍👎 문제별 셈 · 사유 합계 · 검토 후보 · 알가치 어긋남 · 머리 숫자 | 거르게 고침 — 딱지 표는 셈에 안 넣고 "딱지 표 N행은 셈에서 뺌" · 의견 · 👎 설문 목록에는 "(봇)" · "(예외)" 로 보임(채택용) · --no-bots = 봇 딱지 목록에서도 뺌 |
+| activity-report.mjs | 접속 사람 수 · 사람별 N명 · 판/혼자 목록 | 거르게 고침 — 봇 딱지 기본 숨김(--with-bots) · 예외는 보이고 "(예외)" · 접속 · 사람별 합계는 딱지 없는 사람만(뺀 수는 따로 적음) |
+| song-feedback.mjs | 노래 👍👎(R099 뒤 새 입력 없음) | 거르게 고침 — 예외는 늘 뺌 · --no-bots 면 봇 딱지도 |
+| reports-report.mjs | 제보(통계 아님) | 그대로 보임 — 봇 표시 = 딱지 · 예외 "(예외)" · --no-bots 는 봇 딱지만 뺌 |
+| points-grant · feedback-adopt(points-admin-lib) | 포인트 · 채택(통계 아님) | 봇 딱지만 거절 · 예외는 됨 |
+| solo_answers 를 읽는 곳 | 스크립트 0 — 서버(최근 본 문제 · 포인트 셈 · 판 끝)만 | 통계가 아님(그 사람 자기 판) · 그대로. 등급 · 시간 조정에 solo_answers 를 묶는 스크립트는 아직 없다 — 만들 때 statIncludedSql 을 쓰면 된다(statExclude.ts 머리 주석) |
+| g1xx-apply.mjs(13개) | 문항을 지울지 끌지 — "누가 한 번이라도 썼나" | 통계 아님 · 그대로 |
+| v027-*.mjs · bot*.mjs · ui-check*.mjs · r12x-check | 지난 판정 한 번짜리 · 검사 | 그대로 |
+
+━━ ④ ops 메뉴 — 어디 DB 를 보나(전 → 후) ━━
+| 메뉴 | 전 | 후 |
+|---|---|---|
+| 4 상태 | 작업 PC Docker · 3000 · 옛 터널 로그 | 노트북 `timeout 40 sudo quizdojang-status` + 이 PC 개발 서버 한 줄(실제로 돌려 봄) |
+| 5 계정 목록 | 작업 PC 사본(11-30 16:05) | 노트북 accounts-list.mjs(딱지 표시) |
+| 6 포인트 주기 | 사본 + 사본 백업 | 노트북 points-grant.mjs · 노트북 백업 |
+| 7 비밀번호 | 사본 · "0000" 문구 | 노트북 reset-password.mjs <아이디> → 무작위 6자 |
+| 8 · 13 제보 | 사본 | 노트북 reports-report.mjs |
+| 9 평가 보고 | 사본 | 노트북 feedback-report.mjs --no-bots |
+| 10 처리 · 11 채택 | 사본 | 노트북 reports-handle · feedback-adopt |
+| 12 백업 | 사본 덤프 | 노트북 `quizdojang-backup ops` → scp backups/server/ |
+| 14 로그 | 이 PC tmp/ops(메모장) | 노트북 journalctl 마지막 40줄(실제로 돌려 봄) |
+| 19 | "오래된 백업 정리" | 이름만 "이 PC 사본 DB 백업 정리"(하는 일 같음) |
+| 21 지인 | 사본 | 노트북 friend-set.mjs |
+| 22(새) | — | 노트북 stat-exclude.mjs |
+| 1~3 · 15~18 · 20 | 그대로 | 그대로 |
+- 바꾸는 메뉴의 백업: 노트북에 6시간(BACKUP_FRESH_HOURS) 안 덤프가 있으면 건너뜀 · 없으면 `sudo quizdojang-backup ops`(파일 이름 끝 -ops).
+- ops.mjs 는 이제 pg 를 직접 열지 않는다(작업 PC DATABASE_URL 을 안 봄).
+
+━━ ⑤ 실 반영 때 설계가 할 것 ━━
+1. `ssh quizdojang quizdojang-deploy <이 커밋>` — 마이그레이션 0046 이 있으니 deploy 가 먼저 백업(premigrate) 뒤 적용. 로그에 "0046: bot 딱지 81 개 — …"(설계가 센 81 과 같은지 · 아이디 목록에 사람 이름처럼 보이는 것이 없는지).
+2. ops.bat → 22 → 2(목록 — 읽기) 가 도는지 → 22 → 1 → "カイジ"(또는 terrorbeak) → 1(예외) → 메모 "OCR+AI 자동 입력 · 본인 확인 12-02" → y.
+3. ops.bat → 5 (계정 목록)이 실 서버 계정인지 한 번(가입 날짜 · カイジ 옆 [예외]).
+4. 실 서버의 보안 검사 계정(예: `sectest-…`)이 있으면 22 → 2(봇)으로.
+
+━━ ⑥ 남은 것 ━━
+- 메뉴 17(개발 DB 새로 복사)은 지시대로 그대로 — 아직 작업 PC 의 옛 Docker quizweb(11-30 16:05 사본)을 quizweb_dev 로 복사한다. 실 서버 데이터로 dev 를 채우려면 노트북 백업(12번이 이제 가져온다)을 복원하는 길이 필요 — 다음 라운드 후보.
+- feedback-report 를 --no-bots 없이 돌리면 전에는 봇 표가 문제별 셈에 들어갔다 → 이제 딱지 표는 늘 셈에서 빠지고 목록에만 보인다(규칙 하나에 맞춤 · ops 9 는 원래 --no-bots).
+- play-stats JSON 의 `skipLogin` 칸에는 이제 정규식 대신 "통계 제외 딱지(…)" 글이 들어간다(칸 이름은 읽는 곳이 있을 수 있어 그대로).
+- 봇 lobby 첫 판에서 "경험률이 참가자 수만큼 온다" 1번 FAIL(38/39) → 다시 두 번 39/39. 이 라운드가 건드린 길(가입 딱지 · 기록 칸)과 닿지 않는 경험률 방송이라 흔들림으로 본다.
+- 검사 DB 에 r137 봇 계정이 판마다 3개씩 쌓인다(이름을 판마다 새로 — 처음 보는 문제여야 해서).
+
+━━ 확인 ━━
+| 무엇 | 결과 |
+|---|---|
+| npm run typecheck | 통과 |
+| vitest | 74 파일 · 940 통과(shared statExclude 단정 둘 더함) |
+| npm run build | 통과 |
+| 마이그레이션 0046 — quizweb_test | 0045 · 0046 적용 · bot 딱지 370 = 정규식에 맞던 370 |
+| 마이그레이션 0046 — quizweb_dev | bot 딱지 81 = 정규식에 맞던 81(설계가 실 DB 에서 센 81 과 같음) |
+| 봇 r137(새) | 33/33 — ① 검사 서버 가입 = bot 저절로 · stat-exclude --find 닉네임 · --yes 없으면 쓰기 0 · 이미 있으면 그렇다고만 · --list 예외만 ② play_events.is_bot E 참 · N 거짓 · 근접 오답 E 없음 · N2 있음 ③ solo_runs.is_bot ④ 붙인 채: play-stats "봇만" · answer-near 옛 줄 빠짐 · feedback-report 셈에서 빠짐 + "(예외)" 목록 · --no-bots 봇 숨김 · activity "(예외)" · 합계에서 빠짐 · 제보 --no-bots 에 남고 "(예외)" ⑤ 뗀 뒤: play-stats "힌트 전" · hint-solve 바뀜 · question-stats 사람 +1 · answer-near 다시 보임 · activity 표시 없음 ⑥ 예외 포인트 주기 · 채택 됨 · 봇 딱지 거절 · /api/me/points 그대로 ⑦ 실 서버 모드 가입 botany… · bot_… · uic… → 딱지 없음 · 선물 1 · 검사 모드 bot_… → bot · 선물 0 |
+| 봇 lobby · game · result · solo | 39/39(첫 판 38/39 — ⑥) · 60/60 · 31/31 · 39/39 |
+| 봇 near · report · feedback(건드린 스크립트를 부르는 것) | 12/12 · 14/14 · 9/9 |
+| ops 실 서버 — 읽기만 | 4 상태(노트북 quizdojang-status 그대로 나옴) · 14 로그(journalctl) · 22→2 · 5 = "노트북에 아직 remote-run.mjs 가 없다"로 멈춤(배포 전이라 맞음) |
+| ssh 전송 | 작업 PC(Windows) → ssh → 노트북에서 base64 를 풀어 `["--find","カイジ","--note","OCR+AI 자동 입력 · 본인 확인 12-02 \"따옴표\" $HOME; rm -rf x"]` 그대로(셸이 아무것도 실행하지 않음) |
+| 돌리지 않은 것(범위 밖) | ui-check · 미니게임 · 캐치 · 노래 · 공방 |
+| 실 DB 에 쓴 것 | 0(노트북에 쓴 것은 시험용 /tmp 파일 하나 — 바로 지움) |

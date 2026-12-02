@@ -40,7 +40,7 @@
 
 | 테이블 | 역할 |
 |--------|------|
-| `accounts` | 계정. ★ R034 `prefs` (jsonb — 화면·소리 설정) |
+| `accounts` | 계정. ★ R034 `prefs` (jsonb — 화면·소리 설정) · ★★ R137(0046) `stat_exclude`('bot' 봇 · 검사 계정 / 'exception' 예외 사람 / NULL 보통) · `stat_exclude_note` · `stat_exclude_at` — **통계에서 빼는 사람 = stat_exclude 에 값이 있는 사람**(shared/src/statExclude.ts · 실 서버는 아이디 모양을 보지 않는다) |
 | `sessions` | 세션 (토큰 해시만 저장) |
 | `rooms` | 방 레코드 (참가자 목록은 메모리에만) |
 | `games` | 게임 단위 기록 |
@@ -477,7 +477,7 @@ DB가 로컬에만 있으므로 **이것이 유일한 안전장치다.**
 
 | 표 · 열 | 형식 | 규칙 |
 |---------|------|------|
-| `near_misses` | id bigserial · question_id FK · account_id FK(계정 지우면 같이) · game_id FK(null 허용 · 판 지우면 null) · normalized text(1~40자 — **정규화 글**) · nearest text(가장 가까운 정답 · 정규화) · distance smallint(편집 거리 — 포함 · 포함됨이면 길이 차) · kind text('contains' · 'contained' · 'edit') · created_at · 인덱스 question_id · created_at | 문제가 열려 있는 동안(공개 전 · 같은 epoch) **미경험자의 틀린 제출 가운데 정답에 가까운 것만** — 기준은 shared/src/nearMiss.ts(포함은 정답 2자 이상 · 포함됨은 제출 2자 이상 · 거리는 ≤ 2 · 2자 정답은 ≤ 1). 판정 · emit 이 끝난 뒤 void(판정 지연 0) · 한 판 한 문제 한 사람 5행(메모리 셈) · 봇 · 검사 계정(login_id `^(bot\|uic\|r10_)`)은 INSERT 의 SQL 이 거른다 · **보관 90일 — 서버 부팅 때 지움**(bootCleanup · 주기 작업 없음) |
+| `near_misses` | id bigserial · question_id FK · account_id FK(계정 지우면 같이) · game_id FK(null 허용 · 판 지우면 null) · normalized text(1~40자 — **정규화 글**) · nearest text(가장 가까운 정답 · 정규화) · distance smallint(편집 거리 — 포함 · 포함됨이면 길이 차) · kind text('contains' · 'contained' · 'edit') · created_at · 인덱스 question_id · created_at | 문제가 열려 있는 동안(공개 전 · 같은 epoch) **미경험자의 틀린 제출 가운데 정답에 가까운 것만** — 기준은 shared/src/nearMiss.ts(포함은 정답 2자 이상 · 포함됨은 제출 2자 이상 · 거리는 ≤ 2 · 2자 정답은 ≤ 1). 판정 · emit 이 끝난 뒤 void(판정 지연 0) · 한 판 한 문제 한 사람 5행(메모리 셈) · 통계 제외 딱지(accounts.stat_exclude — R137 · 옛: login_id 정규식) 붙은 사람은 INSERT 의 SQL 이 거른다 · **보관 90일 — 서버 부팅 때 지움**(bootCleanup · 주기 작업 없음) |
 - 보고: `npm run answers:near [-- --since 7 | 2026-10-21] [--with-bots]`(읽기만 · tmp/answer-near-report.md — 문항별 행 · 사람 수 · 예 · 정답). 반영(정답 변형 추가)은 GEN 몫.
 - `answer_events` 는 그대로 맞은 제출만(Q-52) — 틀린 제출은 이 표에만 · 원문 채팅은 여전히 DB 에 없다(01 9장).
 

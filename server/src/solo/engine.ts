@@ -244,7 +244,7 @@ export async function startSolo(
     }
     let runId: string;
     try {
-      runId = await insertSoloRun({ accountId, device: deviceOf(accountId), site, skipLogin: config.tuning.nearMissSkipLogin, belt: config.belt, skipped: royal?.from ?? 0 });
+      runId = await insertSoloRun({ accountId, device: deviceOf(accountId), site, belt: config.belt, skipped: royal?.from ?? 0 });
     } catch (err) {
       if (spendId) await setSpendAmount(spendId, 0).catch(() => undefined);
       throw err;

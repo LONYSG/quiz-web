@@ -15,6 +15,8 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import pg from 'pg';
+// ★★ R137 — 통계 제외 딱지(accounts.stat_exclude): 예외 사람은 늘 뺀다 · --no-bots 면 봇 딱지도(아이디 모양으로 가르지 않는다)
+import { statIncludedSql } from '../shared/dist/statExclude.js';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -67,7 +69,7 @@ if (since) {
   params.push(since.toISOString());
   where.push(`(res.input->'rate'->>'at')::timestamptz >= $${params.length}::timestamptz`);
 }
-if (NO_BOTS) where.push(`(a.login_id IS NULL OR a.login_id !~ '^(bot|uic|r10_)')`);
+where.push(NO_BOTS ? `(a.id IS NULL OR ${statIncludedSql('a')})` : `a.stat_exclude IS DISTINCT FROM 'exception'`);
 const rows = (
   await db.query(
     `SELECT ro.item_id, coalesce(ro.params->>'mode', '') = 'song' AS mode_board,

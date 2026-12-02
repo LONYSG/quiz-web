@@ -10,7 +10,7 @@
 // ★ 문항마다(hint-solve-report 와 같은 잣대): 나온 판 수 n · 사람 첫 정답 넷 — 힌트 전(< 10초) · 힌트만 15초(10~25초) · 초성 뒤(≥ 25초) · 못 맞힘 —
 //   비율 · 첫 정답 중앙 시간(ms) · 틀린 제출 수(사람 · matched 아님) · 건너뛰기 표 수(skip_votes_at_end 합) · 지금 등급(difficulty_score) · 알가치(worth) · 마지막 나온 날.
 //   ★ 빼는 것: 봇 · 검사 계정만 있는 판 · 정답 공개를 못 한 문항(aborted · resolved_at 없음). 봇만 맞힌 판은 "봇만" 으로 따로(못 맞힘에 안 넣는다 · 비율 분모에서 뺀다).
-// ★ 봇 · 검사 계정: login_id ~ shared NEAR_MISS_SKIP_LOGIN(서버 config.tuning.rateSkipLogin 기본값 · hint:solve · feedback-report 와 같은 값).
+// ★ 봇 · 검사 계정 · 예외 사람: 통계 제외 딱지(accounts.stat_exclude · R137 — 아이디 모양으로 가르지 않는다).
 // ★ 등급 어긋남 후보(n ≥ --min): 등급 4·5 인데 힌트 전 정답 ≥ 50% → "쉬움 의심" · 등급 1·2 인데 못 맞힘 ≥ 50% → "어려움 의심" ·
 //   등급 3 은 힌트 전 ≥ 70% → 쉬움 의심 · 못 맞힘 ≥ 60% → 어려움 의심.
 // ★ 출력: tmp/play-stats.md(상위 표 · git 밖) + data/pipeline/audit/play-stats-<YYYYMMDD>.json(전 문항 — 설계 · VERIFY 가 쓴다 · git 에 넣는다). DB 쓰기 없음.
@@ -43,12 +43,9 @@ if (!(MIN_N >= 1)) {
   process.exit(1);
 }
 
-let SKIP = '^(bot|uic|r10_)|^(test|test2|timer136|timer1346)$';
-try {
-  SKIP = (await import('../shared/dist/nearMiss.js')).NEAR_MISS_SKIP_LOGIN ?? SKIP;
-} catch {
-  /* 빌드 전 — 기본값 */
-}
+// ★★ R137 — 봇 · 검사 계정을 아이디 모양으로 가르지 않는다: 통계 제외 딱지(accounts.stat_exclude — 봇 · 예외) 하나(shared statExclude.ts)
+const { statIncludedSql } = await import('../shared/dist/statExclude.js');
+const SKIP = '통계 제외 딱지(accounts.stat_exclude — 봇 · 예외)';
 const kstDay = (d) => new Date(new Date(d).getTime() + 9 * 3600_000).toISOString().slice(0, 10);
 const kst = (d) => new Date(new Date(d).getTime() + 9 * 3600_000).toISOString().slice(0, 16).replace('T', ' ');
 
@@ -143,22 +140,20 @@ if (isMain) {
         where.push(`gq.started_at < ($${params.length}::date + 1)::timestamp AT TIME ZONE 'Asia/Seoul'`);
       }
     }
-    params.push(SKIP);
-    const skipP = `$${params.length}`;
     const rows = (
       await db.query(
         `SELECT gq.game_id::text, gq.question_index, gq.question_id::text, gq.started_at, gq.resolution, coalesce(gq.skip_votes_at_end, 0)::int AS skip,
                 q.difficulty_score AS grade, q.worth, left(q.question_text, 60) AS text, q.display_answer AS answer,
                 (SELECT min(e.response_ms) FROM answer_events e JOIN accounts a ON a.id = e.account_id
-                  WHERE e.game_id = gq.game_id AND e.question_index = gq.question_index AND e.accepted AND a.login_id !~ ${skipP}) AS human_ms,
+                  WHERE e.game_id = gq.game_id AND e.question_index = gq.question_index AND e.accepted AND ${statIncludedSql('a')}) AS human_ms,
                 (SELECT count(*) FROM answer_events e
                   WHERE e.game_id = gq.game_id AND e.question_index = gq.question_index AND e.accepted)::int AS any_ok,
                 (SELECT count(*) FROM answer_events e JOIN accounts a ON a.id = e.account_id
-                  WHERE e.game_id = gq.game_id AND e.question_index = gq.question_index AND NOT e.matched AND a.login_id !~ ${skipP})::int AS wrong
+                  WHERE e.game_id = gq.game_id AND e.question_index = gq.question_index AND NOT e.matched AND ${statIncludedSql('a')})::int AS wrong
            FROM game_questions gq
            JOIN questions q ON q.id = gq.question_id
           WHERE ${where.join(' AND ')}
-            AND EXISTS (SELECT 1 FROM game_players p JOIN accounts a ON a.id = p.account_id WHERE p.game_id = gq.game_id AND a.login_id !~ ${skipP})
+            AND EXISTS (SELECT 1 FROM game_players p JOIN accounts a ON a.id = p.account_id WHERE p.game_id = gq.game_id AND ${statIncludedSql('a')})
           ORDER BY gq.game_id, gq.question_index`,
         params,
       )
@@ -186,7 +181,7 @@ if (isMain) {
     const md = [
       `# 문항별 실측 — ${kst(Date.now())} (한국 시각) · ${scope}`,
       '',
-      `- 판 ${games} · 문항 ${all.length} · n(사람) ≥ ${MIN_N} 문항 **${enough.length}** · 봇 · 검사 계정(login_id ~ \`${SKIP}\`)만 있는 판 · 정답 공개 못 한 문항 제외`,
+      `- 판 ${games} · 문항 ${all.length} · n(사람) ≥ ${MIN_N} 문항 **${enough.length}** · ${SKIP}만 있는 판 · 정답 공개 못 한 문항 제외`,
       `- 등급 어긋남 후보: **쉬움 의심 ${easy.length}** · **어려움 의심 ${hard.length}** (등급 4·5 힌트 전 ≥ 50% · 등급 1·2 못 맞힘 ≥ 50% · 등급 3 은 70% / 60%)`,
       '- 넷: 사람이 처음 맞힌 response_ms — 힌트 전 < 10초 · 힌트만 10~25초 · 초성 뒤 ≥ 25초 · 못 맞힘 · (봇만 = 비율 분모에서 뺌) · 등급 · 알가치는 **지금** questions 값',
       '',

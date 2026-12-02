@@ -4,9 +4,11 @@
 // =============================================================================
 import { TEST_DB_NAME, dbNameOf } from './test-db.mjs';
 
-/** 봇 · 검사 계정 (shared NEAR_MISS_SKIP_LOGIN 과 같은 꼴) */
-export const BOT_LOGIN = /^(bot|uic|r10_)/i;
-export const isBotLogin = (login) => BOT_LOGIN.test(login ?? '');
+/**
+ * ★★ R137 — 봇 · 검사 계정 = 봇 딱지(accounts.stat_exclude = 'bot') 하나 · 아이디 모양으로 가르지 않는다.
+ *   예외 딱지('exception')는 포인트 · 채택을 막지 않는다(찬종: 통계에서만 뺀다). row 에 stat_exclude 칸을 같이 읽어 넘긴다.
+ */
+export const isBotAccount = (row) => row?.stat_exclude === 'bot';
 
 export function adminDb() {
   const url = process.env.DATABASE_URL ?? 'postgresql://quiz:quizlocal@localhost:5434/quizweb';

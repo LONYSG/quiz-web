@@ -10,7 +10,7 @@
 // ★ 무엇을 재나(D-311 hint-v7 효과): 문항마다 **사람이 처음 맞힌 때**(answer_events accepted · response_ms = 문항 시작 뒤 ms)로 넷에 넣는다 —
 //   힌트 전(< 10,000) · 힌트만 보이는 15초 안(10,000 ≤ ms < 25,000 — 일반 힌트는 남은 20초에 · 초성은 남은 5초에) · 초성 뒤(≥ 25,000) · 못 맞힘(timeout · skip_vote · host_skip).
 //   ★ 정답 공개를 못 한 문항(aborted · resolved_at 없음)은 뺀다. 봇 · 검사 계정만 맞힌 문항은 "봇만" 으로 따로(못 맞힘에 안 넣음).
-// ★ 봇 · 검사 계정: login_id ~ shared NEAR_MISS_SKIP_LOGIN(= 서버 config.tuning.rateSkipLogin 기본 '^(bot|uic|r10_)') — 그런 계정만 있는 판은 통째로 뺀다.
+// ★ 봇 · 검사 계정 · 예외 사람: 통계 제외 딱지(accounts.stat_exclude · R137) — 그런 계정만 있는 판은 통째로 뺀다.
 // ★ 등급 · 알가치: game_questions.grade · worth(0028 — R071 부터 기록)가 있으면 그것 · 없으면 지금의 questions.difficulty_score · worth.
 // ★ 힌트 없는 문항(questions.general_hint 비어 있음)은 등급 표와 따로 센다(지금 값 기준).
 // ★ 출력: 콘솔 표 + tmp/hint-solve.md(git 밖). DB 쓰기 없음.
@@ -42,13 +42,9 @@ if (GAMES && !gameIds.length) {
   process.exit(1);
 }
 
-let SKIP = '^(bot|uic|r10_)|^(test|test2|timer136|timer1346)$'; // ★ R074 — shared dist 가 없을 때의 기본값(같은 값)
-try {
-  SKIP = (await import('../shared/dist/nearMiss.js')).NEAR_MISS_SKIP_LOGIN ?? SKIP;
-} catch {
-  /* 빌드 전 — 기본값 */
-}
-const SKIP_RE = new RegExp(SKIP);
+// ★★ R137 — 봇 · 검사 계정을 아이디 모양으로 가르지 않는다: 통계 제외 딱지(accounts.stat_exclude — 봇 · 예외) 하나(shared statExclude.ts)
+const { statIncludedSql } = await import('../shared/dist/statExclude.js');
+const SKIP = '통계 제외 딱지(accounts.stat_exclude — 봇 · 예외)';
 const kst = (d) => new Date(new Date(d).getTime() + 9 * 3600_000).toISOString().slice(0, 16).replace('T', ' ');
 
 const db = new pg.Client({ connectionString: process.env.DATABASE_URL ?? 'postgresql://quiz:quizlocal@localhost:5434/quizweb' });
@@ -71,8 +67,6 @@ try {
       where.push(`gq.started_at < ($${params.length}::date + 1)::timestamp AT TIME ZONE 'Asia/Seoul'`);
     }
   }
-  params.push(SKIP);
-  const skipP = `$${params.length}`;
   const rows = (
     await db.query(
       `SELECT gq.game_id::text, gq.question_index, gq.question_id::text, gq.started_at, gq.resolution,
@@ -81,13 +75,13 @@ try {
               ${hasGrade ? '(gq.grade IS NOT NULL)' : 'false'} AS grade_logged,
               (nullif(btrim(coalesce(q.general_hint, '')), '') IS NOT NULL) AS has_hint,
               (SELECT min(e.response_ms) FROM answer_events e JOIN accounts a ON a.id = e.account_id
-                WHERE e.game_id = gq.game_id AND e.question_index = gq.question_index AND e.accepted AND a.login_id !~ ${skipP}) AS human_ms,
+                WHERE e.game_id = gq.game_id AND e.question_index = gq.question_index AND e.accepted AND ${statIncludedSql('a')}) AS human_ms,
               (SELECT count(*) FROM answer_events e
                 WHERE e.game_id = gq.game_id AND e.question_index = gq.question_index AND e.accepted)::int AS any_ok
          FROM game_questions gq
          JOIN questions q ON q.id = gq.question_id
         WHERE ${where.join(' AND ')}
-          AND EXISTS (SELECT 1 FROM game_players p JOIN accounts a ON a.id = p.account_id WHERE p.game_id = gq.game_id AND a.login_id !~ ${skipP})
+          AND EXISTS (SELECT 1 FROM game_players p JOIN accounts a ON a.id = p.account_id WHERE p.game_id = gq.game_id AND ${statIncludedSql('a')})
         ORDER BY gq.game_id, gq.question_index`,
       params,
     )
@@ -159,7 +153,7 @@ try {
   const md = [
     `# 힌트 뒤 정답 집계 — ${kst(Date.now())} (한국 시각) · ${scope}`,
     '',
-    `- 문항 ${rows.length} · 판 ${new Set(rows.map((r) => r.game_id)).size} · 봇 · 검사 계정(login_id ~ \`${SKIP}\`) 제외 · 등급 출처: game_questions.grade ${logged} · 지금의 questions.difficulty_score ${rows.length - logged}`,
+    `- 문항 ${rows.length} · 판 ${new Set(rows.map((r) => r.game_id)).size} · ${SKIP} 제외 · 등급 출처: game_questions.grade ${logged} · 지금의 questions.difficulty_score ${rows.length - logged}`,
     '- 넷: 사람이 처음 맞힌 response_ms(문항 시작 뒤) — 힌트 전 < 10초 · 힌트만 보이는 15초 안 10~25초 · 초성 뒤 ≥ 25초 · 못 맞힘 = timeout · skip_vote · host_skip · 봇만 = 봇 · 검사 계정만 맞힘',
     '',
   ];
