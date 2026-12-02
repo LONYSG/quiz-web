@@ -66,7 +66,7 @@ ${parts.map(([k, o]) => `  · ${k.split(' > ')[2]}: ${o.answers.length ? o.answe
   · 기준(배울 가치 · 사람 이름 아님 · 출처가 잡히는 것)에 맞는 것만 고른다. 목록이 모두 마땅치 않으면 목록 밖에서 골라도 되지만, 그때는 _있는정답.txt 대조를 지금처럼 한다.
   · "비슷한 이름 있음" 표시가 붙은 후보는 그 이름과 **같은 대상이면 버리고**, 다른 대상이면 써도 된다.
   · 결과 JSON 맨 위 "dropped" 에 지금처럼 버린 수를 적고, 더해 "fromList": 목록에서 고른 수 · "offList": 목록 밖에서 고른 수 를 적는다.
-${Object.entries(g.subs).map(([s, o]) => `  · ${s} 후보 ${o.keep.length}: ${o.keep.map((x) => x.name + (x.near ? `(비슷한 이름 있음: ${[...new Set(x.near.map((s) => s.replace(/^.*\((.*)\)$/, '$1')))].join(', ')})` : '')).join(' · ')}`).join('\n')}
+${p.subs.map((k) => [k.split(' > ')[2], g.subs[k] || g.subs[k.split(' > ')[2]]]).map(([s, o]) => { if (!o) throw new Error(`후보 없음: ${s}`); return [s, o]; }).map(([s, o]) => `  · ${s} 후보 ${o.keep.length}: ${o.keep.map((x) => x.name + (x.near ? `(비슷한 이름 있음: ${[...new Set(x.near.map((s) => s.replace(/^.*\((.*)\)$/, '$1')))].join(', ')})` : '')).join(' · ')}`).join('\n')}
 `;
   }
   writeFileSync(H + `보낼것/조각-${p.nn}.txt`, t + c);
