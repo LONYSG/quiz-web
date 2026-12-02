@@ -1,0 +1,17 @@
+import fs from 'node:fs';
+let s=fs.readFileSync('assemble.mjs','utf8').split('\n');
+const set=(prefix,line)=>{const i=s.findIndex(l=>l.startsWith(prefix));if(i<0)throw new Error(prefix);s[i]=line};
+set('const target=',"const target={171:4,172:4,173:4,174:4,175:4,176:4,177:4,178:4,179:5,180:5,181:5,182:5,183:5,184:5,185:5};");
+set('const content=',"const content={};for(const g of 'ABCDEFH')for(const c of R('k'+g+'.out.json'))content[c.key]=c;");
+set('const open=',"const open=[{id:'n8270|story3',result:'있음',copied:'위키 마시멜로: 약용 과자에서 유래 · 뿌리 펄프'},{id:'n8284|core',result:'있음',copied:'위키 중심 극한 정리 · 뜻'},{id:'n8381|story1',result:'있음',copied:'영어판 Specific data'},{id:'n8381|story2',result:'있음',copied:'영어판 Specific data'},{id:'n8381|story3',result:'있음',copied:'영어판 Specific data'},{id:'n8381|story4',result:'있음',copied:'영어판 gearbox numbers'},{id:'n8423|core',result:'있음',copied:'위키 수쿠크 첫 문장'},{id:'n8430|core',result:'있음',copied:'위키 사티아그라하 첫 문장'}];");
+set('const qc=',"const qc=R('quotecheck.json'),rt=R('retry.json'),r2=[];");
+set('const WIKIOK=',"const WIKIOK=[];");
+set('const BC=',"const BC={n8230:'same',n8243:'same',n8246:'miss',n8264:'same',n8281:'near',n8290:'near',n8322:'same',n8326:'near',n8328:'same',n8342:'same',n8382:'same',n8387:'same',n8409:'same',n8410:'miss',n8423:'near',n8426:'same',n8441:'same'};");
+set('const ADD=',"const ADD={n8230:'박공지붕',n8243:'베서머 공법',n8264:'은코 문자',n8322:'등 뒤의 칼 전설',n8328:'로지 리베터',n8342:'소라이츠 역설',n8382:'뢰로 삼각형',n8387:'헤어리 볼 정리',n8409:'플랑드르의 들판에서',n8426:'똔레삽 호수',n8441:'마이미바이러스'};");
+set('const EXTRA=',"const EXTRA={};");
+set('const MAIN=',"const MAIN={n8370:{main:'이중진자',also:['이중 진자','Double pendulum']}};");
+set('const SPELLNOTE=',"const SPELLNOTE={n8370:'위키 한국어판 제목 = 이중진자(이중 진자도 인정)',n8241:'위키 한국어판은 자카드 직기를 자카르 직기로 넘김 — 사전에는 없음 · 설계가 대표 표기를 정한다(자카르 직기를 인정 답에 넣을지)',n8325:'위키 한국어판 제목 = 윈저가(윈저 왕가가 그리로 넘어감) · 설계 확인',n8401:'위키 한국어판은 블룸스데이를 블룸즈데이로 넘김 · 설계 확인',n8284:'사전 = 중심극한정리(붙여 씀) · 위키 제목은 중심 극한 정리 — 둘 다 인정'};");
+let t=s.join('\n');
+t=t.replace(/skipped:\[[^\]]*\]/,"skipped:['need 33 (171:1 · 172:2 · 173:2 · 174:1 · 175:2 · 177:3 · 178:1 · 179:5 · 181:3 · 182:3 · 183:2 · 185:8)']");
+t=t.replace(/note:'재료 quote 건을[^']*'/,"note:'재료 quote 건을 이 창이 기계로 받아 대조(위키는 API 본문 · 그 밖은 직접/웨이백 · 못 연 8줄은 이 창이 직접 열어 확인) · 내용 짝짓기는 sonnet 하위 7 · 블라인드 haiku · 등급 · 알가치 sonnet 4(금 20 표본) · 설 대목은 설로 밝혔으면 ok(찬종 12-01)'");
+fs.writeFileSync('assemble.mjs',t);
