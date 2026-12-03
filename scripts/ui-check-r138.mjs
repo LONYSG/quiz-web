@@ -398,6 +398,41 @@ async function partF(ctx) {
   QG.close();
 }
 
+/** G 같이 하기 정답 공개 "곧 넘어감" = 점 다섯(1초마다 하나씩 꺼짐 · 글 없음) */
+async function partG(ctx) {
+  const { browser, BASE, ROOT, sleep, record, newPage, signUp, snap, touchDevice, answerCurrent } = ctx;
+  const Q = await newPage(browser, 'r138g', true);
+  await Q.setViewport(1280, 720);
+  await signUp(Q, 'gh', '점방장');
+  const code = await gbRoom(ctx, Q, 'R138 G 점');
+  const QG = await newPage(browser, 'r138g-g', true);
+  await touchDevice(QG, 360, 640);
+  await signUp(QG, 'gg', '점손님');
+  await QG.goto(`${BASE}/r/${code}`);
+  await QG.waitFor("document.querySelector('.stage') !== null", 10000);
+  await startBtn(Q);
+  await Q.waitFor("document.querySelector('.q-text') !== null", 20000).catch(() => false);
+  await sleep(800);
+  await answerCurrent(Q, QG);
+  await Q.waitFor("document.querySelector('.reveal-next [data-next-dots]') !== null", 8000).catch(() => false);
+  const seq = [];
+  for (let i = 0; i < 6; i += 1) {
+    const v = JSON.parse(await Q.evaluate("JSON.stringify((() => { const d = document.querySelector('.reveal-next [data-next-dots]'); return d ? { lit: d.querySelectorAll('span.lit').length, n: d.children.length, label: d.getAttribute('aria-label'), text: document.querySelector('.reveal-next').innerText.trim() } : null; })())"));
+    seq.push(v);
+    if (i === 1) {
+      await snap(Q, `g-dots-${TAG()}-pc`);
+      await snap(QG, `g-dots-${TAG()}-m360`);
+    }
+    await sleep(1000);
+  }
+  const lits = seq.filter(Boolean).map((v) => v.lit);
+  const ok = seq[0] && seq[0].n === 5 && seq[0].text === '' && /초 후 다음 문제/.test(seq[0].label) && lits.every((x, i) => i === 0 || x <= lits[i - 1]) && lits[0] >= 4 && Math.min(...lits) <= 2;
+  record('★★★ R138 G — 같이 하기 공개 = 점 다섯 · 1초마다 하나씩 꺼짐 · 글 "N초 후" 없음(뜻은 aria-label)', ok, JSON.stringify(seq));
+  writeFileSync(path.join(ROOT, 'tmp', 'r138', `${TAG()}-g.md`), `점 차례(1초마다): ${lits.join(' → ')}\n첫 aria-label: ${seq[0]?.label}\n`);
+  Q.close();
+  QG.close();
+}
+
 export async function r138Flow(ctx, partArg) {
   const parts = partArg === 'all' ? ['a'] : partArg.split(',');
   for (const p of parts) {
@@ -406,6 +441,7 @@ export async function r138Flow(ctx, partArg) {
     else if (p === 'c') await partC(ctx);
     else if (p === 'd') await partD(ctx);
     else if (p === 'f') await partF(ctx);
+    else if (p === 'g') await partG(ctx);
     else ctx.record(`R138 — 모르는 부분 ${p}`, false);
   }
 }

@@ -13908,16 +13908,16 @@ try {
       (await host.evaluate("document.querySelector('.reveal-next')?.innerText.trim() ?? 'x'")) === '',
     );
     const noticeUp = await host.waitFor(
-      "/\\d초 후 다음 문제/.test(document.querySelector('.reveal-next')?.innerText ?? '')",
+      "/\\d초 후 다음 문제/.test(document.querySelector('.reveal-next [data-next-dots]')?.getAttribute('aria-label') ?? '') && document.querySelectorAll('.reveal-next [data-next-dots] > span').length === 5", // ★ R138 G — 글 대신 점 다섯(뜻은 aria-label)
       6000,
     );
     const noticeAt = Date.now() - revealAt0;
     const cardH1 = await host.evaluate("document.querySelector('.question-card')?.getBoundingClientRect().height ?? 0");
     record('★★ R040 A-5 — "N초 후" 안내가 나와도 정답 카드 크기가 그대로다', cardH0 > 0 && Math.abs(cardH0 - cardH1) < 0.5, `${cardH0} → ${cardH1}`);
     record(
-      '★★★ R035 — 약 3초 뒤 "N초 후 다음 문제" 가 나온다 (5·4·3·2·1)',
+      '★★★ R035 → R138 G — 약 3초 뒤 점 다섯("N초 후 다음 문제" 는 aria-label)이 나온다 (5·4·3·2·1)',
       noticeUp && noticeAt >= 2300 && noticeAt <= 4200,
-      `${noticeAt}ms / "${await host.evaluate("document.querySelector('.reveal-next')?.innerText ?? ''")}"`,
+      `${noticeAt}ms / "${await host.evaluate("document.querySelector('.reveal-next [data-next-dots]')?.getAttribute('aria-label') ?? ''")}"`,
     );
     if (winnerShown) {
       const sizes = await host.evaluate(`(() => {
@@ -14487,7 +14487,7 @@ try {
     );
     record(
       '★★ 마지막 문제는 "N초 후 결과 화면" 으로 안내한다',
-      await host.waitFor("/\\d초 후 결과 화면/.test(document.querySelector('.reveal-next')?.innerText ?? '')", 6000),
+      await host.waitFor("/\\d초 후 결과 화면/.test(document.querySelector('.reveal-next [data-next-dots]')?.getAttribute('aria-label') ?? '')", 6000), // ★ R138 G
     );
     const resultUp = await host.waitFor("document.querySelector('.result-card') !== null", 12000);
     const waited = Date.now() - revealAt;

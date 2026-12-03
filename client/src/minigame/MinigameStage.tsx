@@ -8,6 +8,7 @@
 // ★ 시작 때 방에 없던 사람은 "구경 중" (입력이 없다).
 // =============================================================================
 
+import NextDots from '../NextDots.js';
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import type { Socket } from 'socket.io-client';
 import {
@@ -207,9 +208,9 @@ export default function MinigameStage({ socket, view, players, myAccountId, isHo
         {view.practice && <span className="badge mg-practice">연습</span>}
         {view.spectating && <span className="badge off">구경 중</span>}
         <span className="mg-spacer" />
-        {(view.phase === 'intro' || view.phase === 'rules' || view.phase === 'ready' || view.phase === 'roundResult' || view.phase === 'final') && (
-          <span className="mg-left mono">{leftSec}초</span>
-        )}
+        {(view.phase === 'intro' || view.phase === 'rules' || view.phase === 'ready') && <span className="mg-left mono">{leftSec}초</span>}
+        {/* ★★★ R138 G — 결과 단계(다음으로 곧 넘어감) = 점 부품(같이 하기 정답 공개와 같은 꼴) */}
+        {(view.phase === 'roundResult' || view.phase === 'final') && <NextDots total={5} lit={Math.min(5, leftSec)} label={`${leftSec}초 후 넘어가요`} className="mg-left" />}
         {view.practice && isHost && (
           <button type="button" className="ghost tiny" onClick={() => socket.emit('host.forceEnd', {})}>
             그만하기

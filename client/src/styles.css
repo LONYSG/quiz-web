@@ -12100,9 +12100,10 @@ button.solo-item kbd { font-size: 0.7rem; }
 :where(.ui-pc) .solo-explain-actions { --solo-side-w: 11.5em; } /* PC = 단축키 글(Alt+P)까지 · 글자 크기를 따라 커진다(1920 에서 172px 넘침 — r135 M-7) */
 .solo-explain-actions > .solo-side-btn { min-width: 0; overflow: hidden; white-space: nowrap; }
 .solo-explain-actions kbd { margin-left: 2px; }
-.solo-next-dots { display: inline-flex; gap: 5px; }
-.solo-next-dots span { width: 8px; height: 8px; border-radius: 99px; background: var(--border); transition: background 120ms ease, transform 200ms var(--ease-pop); }
-.solo-next-dots span.lit { background: var(--accent); transform: scale(1.2); }
+/* ★★★ R138 G — "곧 넘어감" 점 부품 하나(NextDots.tsx) — 혼자 하기 · 같이 하기 · 미니게임 · 캐치 · 라이어 같은 꼴 */
+.next-dots { display: inline-flex; align-items: center; gap: 5px; vertical-align: middle; }
+.next-dots span { width: 8px; height: 8px; border-radius: 99px; background: var(--border); transition: background 120ms ease, transform 200ms var(--ease-pop); }
+.next-dots span.lit { background: var(--accent); transform: scale(1.2); }
 /* "일시정지됨" 한 줄 — 단추 줄 아래 · 옅게 · 가운데 · 멈추지 않았을 때도 자리를 잡아 둔다(단추 줄이 움직이지 않게) */
 .solo-paused-line { margin: 0; min-height: 1.4em; display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 0.82rem; font-weight: 700; color: var(--text-dim); line-height: 1.4; }
 .belt-table-pop { width: min(420px, calc(100vw - 24px)); box-sizing: border-box; }

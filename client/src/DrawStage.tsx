@@ -19,6 +19,7 @@
 //   좌표 · 굵기는 논리 1000 격자라 캔버스 크기가 서로 달라도 같은 자리 · 같은 비율(ui-check --r134 A-2)
 // =============================================================================
 
+import NextDots from './NextDots.js';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Socket } from 'socket.io-client';
 import { Ellipsis, Eraser, PaintBucket, Pencil, Pipette, Redo2, RefreshCw, Trash2, Undo2, type LucideIcon } from 'lucide-react';
@@ -690,7 +691,8 @@ export default function DrawStage({ socket, view, players, serverNow }: Props) {
             ))}
         </span>
         <span className="mg-spacer" />
-        <span className="mono liar-left">{left}초</span>
+        {/* ★★★ R138 G — 정답 공개(다음 차례로 곧 넘어감)는 점 부품 */}
+        {view.phase === 'reveal' ? <NextDots total={5} lit={Math.min(5, left)} label={`${left}초 후 넘어가요`} className="liar-left" /> : <span className="mono liar-left">{left}초</span>}
       </header>
       <div className="circle-bar" aria-hidden="true">
         <span style={{ width: `${frac * 100}%` }} />

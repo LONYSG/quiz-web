@@ -9,6 +9,7 @@
 // ★ 상태는 글자 + 기호(사무실 흑백 — D-324): 차례 ▶ · 지목 ● · 설명 함 ✓ · 라이어 🕵 대신 글 "라이어".
 // =============================================================================
 
+import NextDots from './NextDots.js';
 import { useEffect, useRef, useState } from 'react';
 import type { Socket } from 'socket.io-client';
 import { LIAR, LIAR_STEPS, liarStep } from '@quiz/shared';
@@ -134,9 +135,14 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
           {view.round} / {view.rounds}판
         </span>
         <span className="mg-spacer" />
-        <span className="mono liar-left" data-liar-left>
-          {left}초
-        </span>
+        {/* ★★★ R138 G — 공개(다음 판으로 곧 넘어감)는 점 부품 · 그 밖 단계는 남은 초 */}
+        {ph === 'reveal' ? (
+          <NextDots total={5} lit={Math.min(5, left)} label={`${left}초 후 넘어가요`} className="liar-left" />
+        ) : (
+          <span className="mono liar-left" data-liar-left>
+            {left}초
+          </span>
+        )}
       </header>
       {/* ★ R101 — 단계 줄(늘 보임 · 지금 단계 강조 · 칸 안의 작은 글자로 세부) + 지금 할 일 */}
       <ol className="liar-steps" data-liar-steps aria-label="라이어 게임 단계">

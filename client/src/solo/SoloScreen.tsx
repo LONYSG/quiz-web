@@ -15,6 +15,7 @@
 //     끝 화면 틀린 문제 = 질문 · 정답 · 해설 전부(말줄임 없음 · 줄바꿈)
 // =============================================================================
 
+import NextDots from '../NextDots.js';
 import { useEffect, useRef, useState } from 'react';
 import type { Socket } from 'socket.io-client';
 import { createPortal } from 'react-dom';
@@ -838,11 +839,7 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
                     >
                       {last.nextAt === null ? '결과 보기' : '다음 문제'}{' '}
                       {last.nextAt !== null && countAt !== null && now >= countAt ? (
-                        <span className="solo-next-dots" role="img" aria-label="곧 넘어가요">
-                          {[1, 2, 3].map((i) => (
-                            <span key={i} className={dots >= i ? 'lit' : ''} />
-                          ))}
-                        </span>
+                        <NextDots total={3} lit={dots} label="곧 넘어가요" className="solo-next-dots" />
                       ) : (
                         <Icon icon={ArrowRight} />
                       )}

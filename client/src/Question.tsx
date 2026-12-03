@@ -17,6 +17,7 @@
 //   개별 요소에 white-space 를 다시 쓰지 않는다.
 // =============================================================================
 
+import NextDots from './NextDots.js';
 import { useEffect, useRef, useState } from 'react';
 import type { Socket } from 'socket.io-client';
 import { formatGapNsString, hintKind, RULES, type DifficultyLevel, type GameTopic } from '@quiz/shared';
@@ -425,10 +426,17 @@ export default function Question({
       {(active || resolution) && (
         <div className="action-bar q-foot" data-q-foot={active ? 'active' : 'resolved'}>
           {!active && resolution && (
-            <p className="reveal-next" aria-live="polite">
-              {showNext && nextRemainMs !== null
-                ? `${Math.ceil(nextRemainMs / 1000)}초 후 ${isLastQuestion ? '결과 화면' : song ? '다음 곡' : '다음 문제'}`
-                : ' '}
+            <p className="reveal-next">
+              {/* ★★★ R138 G — 글 "N초 후 다음 문제" 대신 점 다섯(남은 초 · 1초마다 하나씩 꺼짐) · 뜻은 aria-label */}
+              {showNext && nextRemainMs !== null ? (
+                <NextDots
+                  total={5}
+                  lit={Math.min(5, Math.ceil(nextRemainMs / 1000))}
+                  label={`${Math.ceil(nextRemainMs / 1000)}초 후 ${isLastQuestion ? '결과 화면' : song ? '다음 곡' : '다음 문제'}`}
+                />
+              ) : (
+                ' '
+              )}
             </p>
           )}
           {active && skip && (
