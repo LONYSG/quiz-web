@@ -2290,13 +2290,15 @@ async function shopFlow(browser) {
   record('★★★ D → R138 B 특별을 보내면 PC 는 입력창 위 큰 반응 없음 · 보낸 사람 칸에 그림', seatPic && pcFloat === 0, JSON.stringify({ seatPic, pcFloat }));
   record('★★ D 로그엔 "닉네임 + 작은 그림(32px)" 한 줄', (await specialLines(H)) === l0 + 1 && (await H.evaluate("document.querySelector('.chat-line .chat-special')?.getBoundingClientRect().width")) === 32, String(await H.evaluate("document.querySelector('.chat-line .chat-special')?.getBoundingClientRect().width")));
   // 큰 반응은 휴대폰에만 — 받는 쪽(H)을 휴대폰 크기로 바꿔 나머지를 본다
-  await H.setViewport(390, 844);
+  await touchDevice(H, 390, 844); // ★ R138 B — 휴대폰 꼴(ui-mobile)이어야 큰 반응이 뜬다
   await sleep(500);
   await altDigit(G, '1');
   await sleep(120);
   await altDigit(G, '1');
+  await sleep(120);
+  await altDigit(G, '1'); // ★ R138 B — PC 에서 보낸 첫 하나는 큰 반응이 없다 → 휴대폰 크기에서 셋
   const f3 = await H.waitFor("document.querySelectorAll('.special-layer .special-float').length === 3", 3000);
-  await sleep(300);
+  await sleep(750); // ★ R138 B — 튀어 오르는 움직임(650ms)이 끝난 뒤 자리를 잰다(휴대폰 80px 셋이 움직이는 동안 겹쳐 보였다)
   await snap(H, '121-special-float-3-m390');
   record('★★ D 3개 겹치면 옆으로 나란히 (동시 최대 3)', f3 && (await H.evaluate("(() => { const r = [...document.querySelectorAll('.special-float')].map((e) => e.getBoundingClientRect()); return r.length === 3 && r[0].right <= r[1].left + 1 && r[1].right <= r[2].left + 1; })()")));
   // ★ R064 (D-269) — R066 5초 5회: 4 · 5번째는 가고 6번째 → 특별 도배 방지 (보낸 사람 화면)
@@ -2310,11 +2312,11 @@ async function shopFlow(browser) {
   const locked = await G.evaluate("document.querySelector('.throttle-note') !== null");
   await snap(G, '122-special-locked-pc');
   record('★★★ D (D-314) 5초 안 6번째도 간다 · 도배 방지 안내 없음(보낸 사람 · 받는 사람)', !locked && (await H.evaluate("document.querySelector('.throttle-note') === null")), await G.evaluate("document.querySelector('.throttle-note')?.innerText ?? ''"));
-  record('★ D (D-314) 상대 화면에 6개 모두', (await specialLines(H)) === l0 + 6, String((await specialLines(H)) - l0));
+  record('★ D (D-314) 상대 화면에 7개 모두(R138 B 하나 더)', (await specialLines(H)) === l0 + 7, String((await specialLines(H)) - l0));
   await H.waitFor("document.querySelectorAll('.special-layer .special-float').length === 0", 4500);
   await sleep(200);
   await snap(H, '123-special-after-m390');
-  record('★★ D 3초 뒤 큰 반응은 사라지고 로그 줄만 남는다', (await floats(H)) === 0 && (await specialLines(H)) === l0 + 6);
+  record('★★ D 3초 뒤 큰 반응은 사라지고 로그 줄만 남는다', (await floats(H)) === 0 && (await specialLines(H)) === l0 + 7);
   // 특별이 잠겨도 표준 이모티콘은 간다
   const e0 = await H.evaluate("document.querySelectorAll('.chat-line .chat-emoji').length");
   await realClick(G, '.emoji-btn');
@@ -2338,6 +2340,7 @@ async function shopFlow(browser) {
   await snap(H, '124-special-float-night-m390');
   for (const p of [H, G]) await p.evaluate("document.documentElement.dataset.theme = 'pastel'");
   await H.waitFor("document.querySelectorAll('.special-layer .special-float').length === 0", 4500);
+  await touchDevice(H, 1280, 720, false);
   await H.setViewport(1280, 720);
   await sleep(400);
 
@@ -5820,7 +5823,7 @@ async function r091Flow(browser) {
       for (const P of [H, G]) {
         if (await P.evaluate("!!document.querySelector('[data-liar-guess-input]')")) {
           await P.setInput('[data-liar-guess-input]', '모르겠다');
-          await P.evaluate("document.querySelector('[data-liar-guess] form')?.requestSubmit()");
+          await P.evaluate("(document.querySelector('[data-liar-guess] form') ?? document.querySelector('.liar-dock form'))?.requestSubmit()");
         }
       }
     }
@@ -6330,7 +6333,7 @@ async function r101Flow(browser) {
     if (phase === 'final') await realClick(H, '[data-liar-yes]').catch(() => {});
     if (await H.evaluate("!!document.querySelector('[data-liar-guess-input]')")) {
       await H.setInput('[data-liar-guess-input]', '모르겠다');
-      await H.evaluate("document.querySelector('[data-liar-guess] form')?.requestSubmit()");
+      await H.evaluate("(document.querySelector('[data-liar-guess] form') ?? document.querySelector('.liar-dock form'))?.requestSubmit()");
     }
     await sleep(250);
   }
@@ -6907,7 +6910,7 @@ async function r088Flow(browser) {
       for (const P of [H, G]) {
         if (await P.evaluate("!!document.querySelector('[data-liar-guess-input]')")) {
           await P.setInput('[data-liar-guess-input]', '모르겠다');
-          await P.evaluate("document.querySelector('[data-liar-guess] form')?.requestSubmit()");
+          await P.evaluate("(document.querySelector('[data-liar-guess] form') ?? document.querySelector('.liar-dock form'))?.requestSubmit()");
         }
       }
     }
@@ -7200,7 +7203,7 @@ async function r087Flow(browser) {
       for (const P of [H, G]) {
         if (await P.evaluate("!!document.querySelector('[data-liar-guess-input]')")) {
           await P.setInput('[data-liar-guess-input]', '모르겠다');
-          await P.evaluate("document.querySelector('[data-liar-guess] form')?.requestSubmit()");
+          await P.evaluate("(document.querySelector('[data-liar-guess] form') ?? document.querySelector('.liar-dock form'))?.requestSubmit()");
         }
       }
     }
@@ -7460,11 +7463,11 @@ async function r082Flow(browser) {
       }
       if (await H.evaluate("!!document.querySelector('[data-liar-guess-input]')")) {
         await H.setInput('[data-liar-guess-input]', '모르겠다');
-        await H.evaluate("document.querySelector('[data-liar-guess] form')?.requestSubmit()");
+        await H.evaluate("(document.querySelector('[data-liar-guess] form') ?? document.querySelector('.liar-dock form'))?.requestSubmit()");
       }
       if (await G.evaluate("!!document.querySelector('[data-liar-guess-input]')")) {
         await G.setInput('[data-liar-guess-input]', '모르겠다');
-        await G.evaluate("document.querySelector('[data-liar-guess] form')?.requestSubmit()");
+        await G.evaluate("(document.querySelector('[data-liar-guess] form') ?? document.querySelector('.liar-dock form'))?.requestSubmit()");
       }
     }
     if (phase === 'reveal') {
@@ -9924,8 +9927,8 @@ async function r073TourFlow(browser) {
   await sleep(3000);
   record('★★ R073 §C 본 계정은 새로 고침해도 투어 없음', await H.evaluate("document.querySelector('[data-tour]') === null"));
   // ⓘ 놀이 탭 [처음 안내 다시 보기] → 투어 다시 · [건너뛰기]
-  await openGearTab(H, 'info');
-  await realClick(H, '[data-info-tab="play"]');
+  // ★ R135 I-4 뒤로 [처음 안내 다시 보기]는 ⚙ 설정 탭(옛 ⓘ 놀이 탭) — R138 끝 점검에서 낡은 길을 고침
+  await openGearTab(H, 'settings');
   await realClick(H, '[data-info-tour]');
   const rep = await H.waitFor("document.querySelector('[data-tour]')?.dataset.tourStep === '1'", 4000).catch(() => false);
   await realClick(H, '[data-tour-skip]');

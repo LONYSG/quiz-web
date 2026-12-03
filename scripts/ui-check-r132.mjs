@@ -163,7 +163,7 @@ async function roomPart(ctx, site, rows) {
   const mgCheck = async (want) => {
     if (!(await P.evaluate("document.querySelector('[data-sum=\"mg\"]') !== null || document.querySelector('.mg-set-row') !== null"))) return;
     const now = await P.evaluate("(document.querySelector('[data-sum=\"mg\"] b')?.innerText ?? '').trim()");
-    if ((now === '켬') === want) return;
+    if ((now !== '끔' && now !== '') === want) return; // ★ R138 D — 켠 값은 '켬' 또는 'n개'
     await clickSet('.mg-set-row .switch input');
   };
   /** ★★★ R135 D-3 · G — 방 종류는 방 관리(휴대폰 ☰ · PC ⚙ 탭) "방 종류 ›" */

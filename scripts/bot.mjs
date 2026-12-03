@@ -9483,7 +9483,8 @@ async function scenarioDraw() {
   expectTrue('★★★ R087 힌트 셋 — 글자 수(○ 꼴) · 초성(★ R095 전체 — 글자 수와 같은 길이 · R096 에서 낡은 기대 고침) · 주제 = 세트 이름 · 출제자 남은 힌트 0', /○/.test(hb.hints.length ?? '') && /글자/.test(hb.hints.length ?? '') && (hb.hints.initial ?? '').replace(/\s/g, '').length === (hb.hints.length?.match(/(\d+)글자/)?.[1] ? Number(hb.hints.length.match(/(\d+)글자/)[1]) : -1) && hb.hints.topic === lastView(host).nameKo && hb.nameKo === lastView(host).nameKo && lastView(host).hintsLeft.length === 0, JSON.stringify({ hints: hb.hints, left: lastView(host).hintsLeft }));
   host.socket.emit('draw.hint', { kind: 'length' }); // 두 번째 → 거름
   await sleep(200);
-  expectTrue('★★ R087 힌트 시스템 줄 셋 · 같은 힌트 두 번 거름', chats.slice(hintSys0).filter((c) => c.system && /공개했어요/.test(c.text)).length === 3, JSON.stringify(chats.slice(hintSys0).map((c) => c.text)));
+  // ★★★ R138 O — 힌트 공개 시스템 줄은 채팅에 쌓지 않는다(알약이 보여 준다)
+  expectTrue('★★ R087 → R138 O 힌트 공개 시스템 줄 없음(알약만) · 같은 힌트 두 번 거름', chats.slice(hintSys0).filter((c) => c.system && /공개했어요/.test(c.text)).length === 0, JSON.stringify(chats.slice(hintSys0).map((c) => c.text)));
   host.chat(`${kw1} 그려요`);
   await sleep(200);
   host.chat('3글자예요');
@@ -11890,7 +11891,10 @@ const SCENARIOS = {
   r137: () => makeR137({ Bot, ROOT, DATABASE_URL, withDb, sleep, expect, expectTrue, checkSummary, answersForText, postJson, log }).r137(),
   trim: () => r123Scenarios().trim(),
   // ★★★ R138 — 찬종 12-03 피드백 (scripts/bot-r138.mjs)
-  r138e: () => makeR138({ makeBots, Bot, withDb, sleep, expect, expectTrue, checkSummary, answersForText, postJson, log }).r138e(),
+  r138e: async () => {
+    await makeR138({ makeBots, Bot, withDb, sleep, expect, expectTrue, checkSummary, answersForText, postJson, log }).r138e();
+    return checkSummary();
+  },
 };
 function r123Scenarios() {
   return makeR123({ makeBots, Bot, withDb, sleep, expect, expectTrue, checkSummary, answersForText, log });

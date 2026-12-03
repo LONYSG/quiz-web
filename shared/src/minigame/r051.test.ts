@@ -27,7 +27,8 @@ describe('★★ 미니게임 목록 — 피지컬 여섯 · 판 수 3~5', () =>
   it('키 여섯 + 퀴즈류 다섯(R052) + 사진 연도(R068) + R080 셋 + R084 노래 둘 + R085 OX(맨 앞)', () =>
     expect(MINIGAMES.map((m) => m.key)).toEqual(['ox', 'song', 'songyear', 'bingo', 'order', 'many', 'unique', 'choice', 'cake', 'balance', 'reaction', 'typing', 'circle', 'angle', 'price', 'worldprice', 'photo', 'estimate', 'photoyear', 'which', 'minority', 'oddone', 'gauge', 'blackjack', 'tap']));
   it('피지컬 판 수 3~5 · 예상 1~2분', () => {
-    for (const m of MINIGAMES.filter((x) => x.kind === 'physical' && x.key !== 'blackjack') // ★ R138 M — 블랙잭은 한 판(딜러와 한 번 · 약 35초)) {
+    // ★ R138 M — 블랙잭은 한 판(딜러와 한 번 · 약 35초)
+    for (const m of MINIGAMES.filter((x) => x.kind === 'physical' && x.key !== 'blackjack')) {
       expect(m.rounds).toBeGreaterThanOrEqual(3);
       expect(m.rounds).toBeLessThanOrEqual(5);
       expect(m.estSec).toBeGreaterThanOrEqual(40);

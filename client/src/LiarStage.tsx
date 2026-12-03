@@ -356,7 +356,7 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
                   </button>
                   <span className="dim">오타거나 같은 뜻이면 — 나머지가 투표해요</span>
                 </div>
-              ) : (
+              ) : mobile && view.amLiar ? null : (
                 <p className="dim">라이어가 이의제기할지 정하는 중…</p>
               )}
             </div>
@@ -458,7 +458,7 @@ function LiarDock({ view, me, myTurn, todo, lastBoutLine, socket, nameOf, colorO
   else if (ph === 'guess' && view.amLiar) body = <GuessInput socket={socket} />;
   else if (ph === 'appeal' && view.amLiar)
     body = (
-      <div className="liar-dock-row">
+      <div className="liar-dock-row liar-appeal-me">
         {line('오타거나 같은 뜻이면 — 나머지가 투표해요')}
         <button type="button" className="primary liar-dock-btn" data-liar-appeal-btn onClick={() => socket.emit('liar.appeal', {})}>
           이의제기
@@ -466,6 +466,12 @@ function LiarDock({ view, me, myTurn, todo, lastBoutLine, socket, nameOf, colorO
       </div>
     );
   else if (ph === 'appealVote' && me && me !== view.liar) body = <AppealVote view={view} me={me} socket={socket} />;
+  else if (ph === 'appealVote' && me && me === view.liar)
+    body = (
+      <div data-liar-appeal-vote>
+        {line('다른 사람들이 정하는 중… 채팅으로 설득해 보세요')}
+      </div>
+    );
   else body = line(todo);
   return (
     <div className={`liar-dock ph-${ph}${myTurn ? ' my-turn' : ''}`} data-liar-dock={ph}>

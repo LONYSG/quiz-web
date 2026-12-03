@@ -525,7 +525,8 @@ export default function GameSettings({
       )}
     </>
   );
-  const mgSlotsNote = !topicM && !songM && shown.minigames && !mgOnly && minigameSlots(Number.isFinite(shown.questionCount) ? shown.questionCount : 0).length === 0 && (
+  // ★ R138 끝 점검 — 문제 수가 비었으면(잘못된 값 알림이 이미 뜸) 이 알림은 겹쳐 띄우지 않는다(360×600 두 줄 알림 8px 넘침)
+  const mgSlotsNote = !topicM && !songM && shown.minigames && !mgOnly && valid.ok && minigameSlots(Number.isFinite(shown.questionCount) ? shown.questionCount : 0).length === 0 && (
     <Notice name="mg-slots">문제가 5개 이상이어야 미니게임이 나와요</Notice>
   );
   const invalidNote = editable && !valid.ok && <Notice tone="bad" name="invalid">{valid.message}</Notice>;

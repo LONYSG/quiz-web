@@ -242,7 +242,9 @@ export function winMotionBad(m) {
 export function padBad(m) {
   if (m.ih < 640) return [];
   const want = m.mobile ? R135_SPEC.pad.mobile : R135_SPEC.pad.pc;
-  return (m.pads ?? []).filter((p) => Math.abs(p.l - want) > 0.5 || Math.abs(p.r - want) > 0.5).map((p) => `M-4 카드 안쪽 여백 ${p.el} ${p.l}/${p.r}(정한 값 ${want})`);
+  // ★★★ R138 O (샘플 D-1 "그림판 = 화면 폭 가득") — 휴대폰 캐치마인드 판 카드는 토큰 값(--pad-card)을 6 으로 줄인다(M-12 허락 · 보고 R138)
+  const allowPad = (p) => m.mobile && /^section\.card\.draw-card/.test(p.el);
+  return (m.pads ?? []).filter((p) => !allowPad(p)).filter((p) => Math.abs(p.l - want) > 0.5 || Math.abs(p.r - want) > 0.5).map((p) => `M-4 카드 안쪽 여백 ${p.el} ${p.l}/${p.r}(정한 값 ${want})`);
 }
 /** 한 화면의 M 전부 — measure() 가 부른다 */
 export async function m135(page) {
