@@ -1,4 +1,4 @@
-[GEN G128 — ★ **노래 새 곡 싣기(web song 결과 01~07 · 약 273곡) — iTunes 미리듣기 찾기 · 정답 표기 채우기 · 분류 칸 → items.json → 실 DB(굴 5435) · dev** : 실 DB 쓰기 · iTunes 공개 API 만 열기(다른 검색 없음) · 하위 에이전트 없이 · 어림 2~3시간(iTunes 조회가 대부분 — 3초 간격)]  (이 파일이 지시 전체 · DB 길 = 앞 판 `gen-G127.md` 0절 그대로 · 노래 칸 · 규칙 = docs/18 §10 · 본보기 스크립트 `scripts/g040-itunes.mjs`(조회 · 고르기) · `scripts/g049-song-variants.mjs` + `g049-song-hand.mjs`(표기 변형) · 검사 `scripts/song-check.mjs` · `scripts/g061-song.mjs` · 적재 `scripts/minigame-load.mjs --game song`) (설계 2026-12-03)
+[GEN G128 — ★ **A 노래 새 곡 싣기(web song 결과 01~07 · 약 273곡) — iTunes 미리듣기 찾기 · 정답 표기 채우기 · 분류 칸 → items.json → 실 DB(굴 5435) · dev + B 새 카드 13차 싣기(V126 ok 100장 전부 + 고침-12 ok 9장 · 맨 아래 6절)** : 실 DB 쓰기 · iTunes 공개 API 만 열기(다른 검색 없음) · 하위 에이전트 없이 · 어림 3~4시간(iTunes 조회가 대부분 — 3초 간격)]  (이 파일이 지시 전체 · DB 길 = 앞 판 `gen-G127.md` 0절 그대로 · 노래 칸 · 규칙 = docs/18 §10 · 본보기 스크립트 `scripts/g040-itunes.mjs`(조회 · 고르기) · `scripts/g049-song-variants.mjs` + `g049-song-hand.mjs`(표기 변형) · 검사 `scripts/song-check.mjs` · `scripts/g061-song.mjs` · 적재 `scripts/minigame-load.mjs --game song`) (설계 2026-12-03)
 
 실행 모델: Opus 5.5 (`claude --model claude-opus-5-5`)
 
@@ -42,6 +42,19 @@
  · dev 먼저: `node scripts/g125-db.mjs 5434 quizweb_dev -- node scripts/minigame-load.mjs --game song` (preview) → `--apply`. 그다음 실: 같은 꼴로 5435 quizweb · preview 에서 "쉼 N" 이 0 이 아니면 멈추고 보고(지금 활성 곡이 빠지면 안 된다) → `--apply`.
  · 실 활성 노래 수 전후(189 → ?) · 분류별(kr · pop · jpop) · 연대별 수를 보고에.
 
-━━ 보고 `ai-out/G128.txt`(짧게) ━━
+━━ 6. B — 새 카드 13차 싣기(V126 · 방법 = `gen-G127.md` 1 · 2 · 4절 그대로 · 스크립트 `scripts/g127-apply.mjs` 를 본떠 `g128-apply.mjs` · 꼬리표 '#g128-' · 멱등 · --undo · 카드 글은 한 글자도 고치지 않는다 · iTunes 조회가 도는 동안 한다) ━━
+찬종(12-03 그대로): > 빼지 말고 다 넣자. 난이도 높은 문제니까 당연히 어려운게 나오지.
+ · **13차**: 판정 `data/pipeline/audit/v126-newcards.json` 의 verdict ok **100장 전부**(알가치 1 · smallName 18장도 **뺌 없이** 싣는다 — 찬종). 카드 = `web-desk/tone/받은것/새카드-171.json` ~ `새카드-185.json` 의 같은 key(status ready) · 재료 = `web-desk/tone/보낼것/새재료-171.json` ~ `185`. fix 9(n8206 · n8249 · n8269 · n8309 · n8322 · n8387 · n8423 · n8444 · n8462) · need 33 은 싣지 않는다.
+ · **고침-12**: `data/pipeline/audit/v126-fix12.json` 의 ok **9장**(n7963 · n7986 · n7987 · n8001 · n8086 · n8166 · n8167 · n7783 · n7165) — 카드 = `web-desk/tone/받은것/새카드-고침-12.json` · 등급 · 알가치 = v126-fix12 값(다시 매긴 것 · carried). 이미 실 DB 에 있는 key 면 다시 싣지 않고 보고. fix 3(n8003 · n8024 · n8083) · need 2 는 싣지 않는다.
+ · 등급 · 알가치(· worthKind) = v126 값 그대로 · 인정 답 = v126 의 add · answer.also(G127 과 같은 게이트). V126 보고의 추가 가운데 싣는 장 것: n8230 +박공지붕 · n8243 +베서머 공법 · n8264 +은코 문자 · n8328 +로지 리베터 · n8342 +소라이츠 역설 · n8382 +뢰로 삼각형 · n8409 +플랑드르의 들판에서 · n8426 +똔레삽 호수 · n8441 +마이미바이러스(n8322 · n8387 · n8003 은 fix 라 이번에 안 실음).
+ · 대표 정답: n8370 → **이중진자**(옛 "이중 진자"는 인정 답). 설계 결정 — n8241 **자카드 직기** · n8325 **윈저 왕가** · n8401 **블룸스데이** 는 대표 그대로 두고 위키 꼴(자카르 직기 · 윈저가 · 블룸즈데이)을 인정 답에 더한다.
+ · 고침-12 의 대표 정답 바꾸기(G127 에서 fix 라 못 한 둘 — V125 정답 표기 표): n7963 초화산 · n8166 테르미도르의 반동 은 그 표대로(옛 정답 · 표의 인정 답은 인정 답으로 · 게이트에 걸리면 옛 정답 그대로 싣고 보고).
+ · 게이트(같은 정답 · 힌트/질문에 정답 글자 · 꼴) 그대로 — 걸리면 그 장은 싣지 않고 보고. 분류는 재료의 major · mid · sub.
+ · 먼저 읽기: 실 활성 문항 **8,799** · 맨 큰 id **#10125** 안팎 → 싣고 나서 8,799 + 실은 수. 끝 점검 = G127 4절(hint-check-active · grade-fresh-check · 다시 읽어 대조 · 다시 --apply → 실을 것 없음) · dev 도 같게.
+ · **10회 영상**: `찬종-유튜브링크.md` 에 10회 주소가 있고 장부(`web-desk/vscript/회차.json`)가 올림이면 video-sync 를 G127 3절 꼴로(카드 142 · 5311 · 9852 · 9850 · 9341 · 기출 45 → 50). 아직이면 건너뛰고 보고에 한 줄.
+ · 보고에 더할 것: 실은 수(13차 / 고침-12) · 못 실은 것과 까닭 · 새 카드 id 범위 · **실 DB 활성의 등급 분포(1~5 장수 · %)** · 대표 정답 · 인정 답 결과 · 되돌리기 명령.
+ · 안 부딪치게: MAIN R138 이 돈다 — `server/` · `shared/` · `client/` · `scripts/`(내 g128 파일 말고)는 add 하지 않는다. gpt 가 `web-desk/tone/받은것/새카드-고침-13.json` 을 쓰는 중일 수 있다 — 읽지 않는다.
+
+━━ 보고 `ai-out/G128.txt`(짧게 · A 노래 먼저 · B 카드 다음) ━━
  · 입력 273 → 뺌(삭제 목록 · 이미 있음 · 세글자 등 · 이유별 수) → iTunes strong / weak / 없음 수 → 실은 수 · 실 활성 전후 · 분류 · 연대 표 · weak · 없음 표 · 제목 다듬은 표(전 → 후) · titleKo 를 음차로 지은 곡 표(외국어 제목만).
 ■ 끝: 내 산출물만 **파일 이름으로** `git add`(data/ 는 이름으로만 · g128-raw 캐시도) · 커밋 전 `git fetch` → `git rebase --autostash` · push · "G128 끝" 한 줄 · 멈춘다. `찬종-확인.md` 에는 쓰지 않는다.
