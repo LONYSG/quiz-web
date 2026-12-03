@@ -33,7 +33,7 @@ import { usePopup } from './popup.js';
 import type { ChatView, QuestionView, ResolutionView, SkipView } from './useRoom.js';
 import Icon from './Icon.js';
 import { Lock, PartyPopper, SkipForward, Undo2 } from 'lucide-react';
-import { SongPlay, SongReveal, useSongMusicQuiet } from './SongStage.js';
+import { SongAnswerInfo, SongPlay, useSongMusicQuiet } from './SongStage.js';
 import { euroParticle } from './josa.js';
 import GradeDots from './GradeDots.js';
 import { VideoBadge, VideoBurst, VideoLine } from './VideoBits.js';
@@ -328,14 +328,10 @@ export default function Question({
       {/* ── ★★ 정답 공개 (8초) — 정답자 가장 크게 · 정답 · 해설 크게 · ★ R038 세레머니 · 뒷북 · 3초 뒤 "N초 후" */}
       {resolution && (
         <div key={resolution.epoch} className={`${winner ? 'reveal has-winner' : 'reveal'}${winner && resolution.video ? ' yt-win' : ''}`} data-yt-reveal={resolution.video ? resolution.video.no : undefined}>
-          {resSong ? (
-            /* ★★★ R096 — 노래 공개: 제목 크게 · 가수 한 단계 작게 · 칩 · "○○ 님이 n초 만에 맞혔어요 +1"(표지는 위 판 칸에서 전부 밝아진 것) · 정답자면 꽃가루 */
-            <div className="reveal-main song-reveal-main">
-              {winner && <Confetti />}
-              <SongReveal song={resSong} winner={winner} winnerMs={resSong.winnerMs} reasonTitle={resolveTitle(resolution, players)} altAnswer={altAnswer} />
-            </div>
-          ) : (
-          <div className="reveal-main">
+          {/* ★★★ R138 F (찬종 12-03 "정답자 나오면 위에 똑같이 뜨면 되는건데 … 몇초만에 맞힌지가 나오더라. 이 방식 이제 안쓰는 방식") —
+              노래도 퀴즈와 같은 공개(정답자 띠 · 정답 줄 · 소감 · 뒷북) · 곡 정보는 정답 · 해설 자리(정답 = 제목 · 해설 자리 = 가수 · 칩 · 연도 — 표지는 위 판 칸에서 전부 밝아진 것)
+              옛 노래 전용 꼴(SongReveal — "○○ 님이 n.n초 만에 맞혔어요 +1")은 지웠다 */}
+          <div className={resSong ? 'reveal-main song-reveal-main' : 'reveal-main'}>
             {winner ? (
               <>
                 {/* ★★★ R128 C-2 — 기출 맞힘 = 빨간 꽃가루 · 가장자리 빛 · +2P(보통 맞힘은 옛 꽃가루 그대로) */}
@@ -355,10 +351,10 @@ export default function Question({
                 </div>
               </>
             ) : (
-              <p className="reveal-title">{resolveTitle(resolution, players)}</p>
+              <p className="reveal-title">{resSong?.failSkipped ? '미리듣기를 못 불러와 넘겼어요' : resolveTitle(resolution, players)}</p>
             )}
             <p className={altAnswer ? 'reveal-answer has-alt' : 'reveal-answer'}>
-              정답 <strong>{resolution.displayAnswer}</strong>
+              정답 <strong data-song-title={resSong ? '' : undefined}>{resSong ? resSong.title : resolution.displayAnswer}</strong>
               {/* ★ R105 — 모바일은 줄을 늘릴 자리가 없다(360 · 390 에서 15px 넘침 — 보고 R105) → 같은 줄 오른쪽에 작게 · 넘치면 "…" */}
               {altAnswer && winner && (
                 <span className="reveal-alt-inline">
@@ -372,12 +368,11 @@ export default function Question({
                 "<b style={{ color: `var(--p${winner.colorIndex})` }}>{altAnswer}</b>"{euroParticle(altAnswer)} 정답 인정
               </p>
             )}
-            {/* ★★ R042 G — 해설은 자기 자리(최대 4줄) 안에서만: 줄바꿈 → 글자 맞춤(75%) → "…" */}
-            {resolution.explanation && <ExplainText text={resolution.explanation} />}
+            {/* ★★ R042 G — 해설은 자기 자리(최대 4줄) 안에서만: 줄바꿈 → 글자 맞춤(75%) → "…" · ★ R138 F 노래는 그 자리에 가수 · 칩 · 연도 */}
+            {resSong ? <SongAnswerInfo song={resSong} /> : resolution.explanation && <ExplainText text={resolution.explanation} />}
             {/* ★★★ R128 B-2 — 해설 끝 한 줄: 유튜브 아이콘 + 영상 제목 → 새 탭 · 그 문제 시각으로(해설이 없는 문제도) */}
             <VideoLine video={resolution.video} />
           </div>
-          )}
 
           {/* ★★★ 소감 칸 (R038 세레머니 → R040 "소감") — 정답자가 이 8초 동안 치는 채팅을 **모두에게 크게**. 정답자가 없으면 칸이 없다.
               ★ R040 — 좌우·상하 가운데 · 가로로 넘치면 줄바꿈 · 세로로 넘치면 "…" (채팅 로그에는 전체) */}

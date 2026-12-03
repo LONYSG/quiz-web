@@ -10518,7 +10518,8 @@ async function scenarioSong() {
   b2.chat(p1.title); // 뒷북(3초 안)
   await sleep(600);
   const chats1 = host.since(c1, 'chat').map((e) => e.text);
-  expectTrue('★★★ 제목 = 정답 · 맞힌 글은 채팅에 안 나감(시스템 줄 "○○ 님 정답!") · 공개에 제목 · 가수 · 칩 · 표지 600 · 맞힌 시간', r1.reason === 'correct' && r1.winnerAccountId === idOf(b3) && r1.song?.title === p1.title && r1.song?.artist === p1.artist && r1.song?.chips?.length >= 1 && /600x600bb/.test(r1.song?.cover ?? '') && r1.song?.winnerMs > 0 && sysLines.some((t) => /정답!/.test(t)) && chats1.filter((t) => t === p1.title).length <= 1, JSON.stringify({ reason: r1.reason, song: r1.song, sys: sysLines, chats1 }));
+  // ★★★ R138 F (찬종 12-03) — 정답 글도 퀴즈처럼 채팅에 그대로 · 옛 시스템 줄 "○○ 님 정답!" 없음(위 정답자 띠가 말한다)
+  expectTrue('★★★ 제목 = 정답 · R138 F 맞힌 글이 채팅에 그대로(퀴즈와 같게) · 시스템 줄 "정답!" 없음 · 공개에 제목 · 가수 · 칩 · 표지 600', r1.reason === 'correct' && r1.winnerAccountId === idOf(b3) && r1.song?.title === p1.title && r1.song?.artist === p1.artist && r1.song?.chips?.length >= 1 && /600x600bb/.test(r1.song?.cover ?? '') && !sysLines.some((t) => /정답!/.test(t)) && chats1.filter((t) => t === p1.title).length >= 1, JSON.stringify({ reason: r1.reason, song: r1.song, sys: sysLines, chats1 }));
   // ★★★ R125 C3 — 노래 공개에도 "○○로 정답 인정"(대표 제목으로 맞히면 줄 없음 = null · 인정어로 맞히면 그 표기 — 판정 뒤 winnerAnswerOf 그대로)
   expect('★★★ R125 C3 — 대표 제목으로 맞힘 → winnerAnswer null(줄 없음)', r1.winnerAnswer ?? null, null);
   const lateEv = host.since(c1, 'question.lateAnswers').pop();

@@ -11470,25 +11470,18 @@ button.preset.shake {
   min-height: 1.9rem;
   margin-top: 0; /* ★ R135 A-4 */
 }
-/* 공개 — 제목 크게 · 가수 한 단계 작게 · 칩 한 줄 · 맞힌 사람 줄 */
+/* 공개 — ★ R138 F: 퀴즈 공개 그대로 + 해설 자리에 가수 · 칩 · 연도 */
 .song-reveal-main {
   position: relative;
-  text-align: center;
 }
+/* ★ R138 F — 퀴즈 해설과 같은 자리 · 같은 왼쪽 맞춤(패밀리룩) */
 .song-reveal-text {
   display: grid;
-  justify-items: center;
+  justify-items: start;
   gap: 4px;
 }
 .song-reveal-text p {
   margin: 0;
-}
-.song-reveal-text .song-title {
-  font-size: 1.5rem;
-  font-weight: 900;
-  line-height: 1.25;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
 }
 .song-reveal-text .song-artist {
   font-size: 1.1rem;
@@ -11498,18 +11491,9 @@ button.preset.shake {
 .song-chips {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 6px;
   margin-top: 2px !important;
-}
-.song-winner {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 4px;
-  margin-top: 4px !important;
-  font-weight: 800;
 }
 /* 로비 설정 — 곡 0 인 칩은 흐리게(누를 수는 있다) · 칩 옆 수 */
 .song-set-empty {

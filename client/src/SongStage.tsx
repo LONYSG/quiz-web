@@ -5,7 +5,7 @@
 //   SongPlay   — 판 칸 가운데 앨범 표지(어둡게 가림) + 12시부터 시계 방향으로 밝아지는 부채꼴(곡 30초에 맞춰 · 퀴즈 시간 막대와 같은 tick · 같은 linear)
 //                · 정답자가 나오면 남은 구간을 재빨리 돌아 한 바퀴 → 강조(살짝 커지며 빛) · 스킵 · 시간 초과 = 강조 없이 전부 공개
 //                · 소리 띠(듣기 버튼 · 상태 · 볼륨 — 미니게임 노래 부품 그대로) · 재생 실패 보고(접속자 과반이면 서버가 그 곡을 넘긴다)
-//   SongReveal — 공개: 표지 크게(SongPlay 의 표지가 그 자리에서 전부 밝아진 것) · 제목 크게 · 가수 한 단계 작게 · 칩 한 줄 · "○○ 님이 n초 만에 맞혔어요 +1"
+//   SongAnswerInfo — 공개의 해설 자리(가수 · 칩 · 연도) — ★ R138 F: 정답자 띠 · 정답 줄 · 소감은 퀴즈 공개 그대로(옛 SongReveal 지움)
 //   (SongRate — R096 공개 화면 평가는 R099 에서 뺌 · 찬종 "평가는 나만 · 제보로")
 // ★ "Apple Music 미리듣기" 표기는 뺐다(찬종 2026-11-11 "완전히 빼" — 출처 근거는 docs/18 §10 저작권 메모에만).
 // =============================================================================
@@ -14,11 +14,9 @@ import { useEffect, useRef, useState } from 'react';
 import type { Socket } from 'socket.io-client';
 import { Headphones, Music, Play, Volume2 } from 'lucide-react';
 import Icon from './Icon.js';
-import Avatar from './Avatar.js';
 import { sfx, setMusicMode } from './sound.js';
 import { installSongUnlock, playSong, retrySong, setSongVolume, stopSong, useSongAudio } from './minigame/songAudio.js';
 import Notice from './Notice.js';
-import { euroParticle } from './josa.js';
 
 export interface SongPlayView {
   previewUrl: string;
@@ -151,26 +149,10 @@ export function SongPlay({
   );
 }
 
-/** 공개 — 제목 · 가수 · 칩 · 맞힌 사람 줄(표지는 SongPlay 가 그 자리에서 밝아진 것) */
-export function SongReveal({
-  song,
-  winner,
-  winnerMs,
-  reasonTitle,
-  altAnswer = null,
-}: {
-  song: SongRevealView;
-  winner: { accountId: string; nickname: string; colorIndex: number; avatarV?: number | null } | null;
-  winnerMs: number | null;
-  reasonTitle: string;
-  /** ★★★ R125 C3 — 대표 제목이 아닌 인정어로 맞혔으면 그 표기(퀴즈 공개 R105 와 같은 꼴 · 없으면 자리도 없다) */
-  altAnswer?: string | null;
-}) {
+/** ★★★ R138 F — 공개의 "해설 자리": 가수 · 칩 · 연도(제목은 퀴즈와 같은 정답 줄 · 정답자는 퀴즈와 같은 띠 · 표지는 SongPlay 가 그 자리에서 밝아진 것) */
+export function SongAnswerInfo({ song }: { song: SongRevealView }) {
   return (
-    <div className="song-reveal-text">
-      <p className="song-title" data-song-title>
-        {song.title}
-      </p>
+    <div className="song-reveal-text" data-song-info>
       <p className="song-artist">{song.artist}</p>
       <p className="song-chips">
         {song.chips.map((c) => (
@@ -180,20 +162,6 @@ export function SongReveal({
         ))}
         <span className="badge diff mono">{song.year}</span>
       </p>
-      {winner ? (
-        <p className="song-winner" data-song-winner>
-          <Avatar xs nickname={winner.nickname} colorIndex={winner.colorIndex} accountId={winner.accountId} avatarV={winner.avatarV} />
-          <span style={{ color: `var(--p${winner.colorIndex})` }}>{winner.nickname}</span> 님이{' '}
-          {winnerMs !== null ? <span className="mono">{(winnerMs / 1000).toFixed(1)}초</span> : null} 만에 맞혔어요 <span className="winner-plus">+1</span>
-        </p>
-      ) : (
-        <p className="song-winner dim">{song.failSkipped ? '미리듣기를 못 불러와 넘겼어요' : reasonTitle}</p>
-      )}
-      {winner && altAnswer && (
-        <p className="reveal-alt song-alt" data-song-alt>
-          "<b style={{ color: `var(--p${winner.colorIndex})` }}>{altAnswer}</b>"{euroParticle(altAnswer)} 정답 인정
-        </p>
-      )}
     </div>
   );
 }

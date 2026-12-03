@@ -635,11 +635,11 @@ function registerRoomHandlers(socket: Socket): void {
       //   ★ 동기 코드다. 정답 집합은 이미 메모리에 있으므로 await 가 필요 없다.
       const masked = maskForBroadcast(room, player.accountId, rawNfc);
 
-      // ── ★★★ R096 (D-353) — 노래 맞히기 판의 채팅 게이트(drawChatGate 꼴 · 판정은 위 judgeAnswer 그대로 = 제목)
-      //   ① 제목을 맞힘(정답자) → 그 글은 채팅에 안 나가고 시스템 줄(아래 단계 4 뒤) ② 가수를 침(제목 아님 · 곡 진행 중) → 본인에게만
-      //   "가수 말고 제목을" · 채팅에 안 나감(남에게 힌트가 된다) ③ 그 밖 = 보통 채팅(경험자 마스킹 · 공개 중 채팅 그대로)
+      // ── ★★★ R096 (D-353) — 노래 맞히기 판의 채팅 게이트(판정은 위 judgeAnswer 그대로 = 제목)
+      //   가수를 침(제목 아님 · 곡 진행 중) → 본인에게만 "가수 말고 제목을" · 채팅에 안 나감(남에게 힌트가 된다) · 그 밖 = 보통 채팅
+      //   ★★★ R138 F (찬종 12-03 "퀴즈 문제처럼 채팅에 정답 입력하다가 정답자 나오면 위에 똑같이 뜨면 되는건데") — 정답 글도 퀴즈처럼
+      //   채팅에 그대로 나간다(경험자 가리기도 퀴즈와 같은 maskForBroadcast) · 옛 "○○ 님 정답!" 시스템 줄은 없앴다(위 정답자 띠가 말한다)
       const songQ = room.state === 'QUESTION_ACTIVE' && room.currentQuestion?.song && !room.currentQuestion.resolved ? room.currentQuestion.song : null;
-      const songConsumed = !!songQ && outcome.accepted;
       if (songQ && !outcome.matched && matchSong(songQ.matcher, stripEmojiTokens(rawNfc)) === 'artist') {
         s.emit('song.artistHint', { epoch: room.currentQuestion!.epoch, message: '가수 말고 제목을 쳐 주세요!' });
         return;
@@ -656,7 +656,7 @@ function registerRoomHandlers(socket: Socket): void {
         ts: now,
         system: false,
       };
-      if (!songConsumed) pushChat(room, entry);
+      pushChat(room, entry);
 
       // ★★ 발신자 본인에게는 **원문**을 보낸다 (테스트 케이스 #16).
       //   ★ 근거: 자기가 무엇을 썼는지 모르면 대화가 불가능하다.
@@ -673,9 +673,7 @@ function registerRoomHandlers(socket: Socket): void {
         ts: entry.ts,
         system: false,
       };
-      if (songConsumed) {
-        // ★ R096 — 정답 글은 안 나간다(아래에서 시스템 줄)
-      } else if (masked === null) {
+      if (masked === null) {
         emitRoom(room, 'chat.message', chatBase);
       } else {
         emitRoomPerPlayer(room, 'chat.message', chatBase, (p) =>
@@ -710,8 +708,6 @@ function registerRoomHandlers(socket: Socket): void {
           // ★★ R038 — 뒷북의 기준점. 판정이 끝난 뒤에 적는다 (판정 블록은 그대로)
           if (room.currentQuestion) room.currentQuestion.winnerArrivedNs = arrivedNs;
           broadcastPlayers(room);
-          // ★ R096 — 노래: 정답 글 대신 시스템 줄(캐치마인드 꼴)
-          if (songConsumed) broadcastSystem(room, `${player.nickname} 님 정답!`);
         }
       } else if (outcome.matched && outcome.rejectReason === 'already_resolved') {
         // ★★ R038 — 간발의 차로 늦은 정답 → 뒷북 명단 (조건은 noteLateAnswer)

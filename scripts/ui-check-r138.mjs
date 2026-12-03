@@ -310,6 +310,94 @@ async function partD(ctx) {
   P.close();
 }
 
+/** 방 설정 창에서 방식 바꾸기(공방 퀴즈 방 — 방식 줄은 창 안) */
+async function setMode(ctx, P, mode) {
+  const { sleep } = ctx;
+  await P.evaluate("document.querySelector('[data-sum]')?.click()");
+  await P.waitFor("document.querySelector('.set-sheet') !== null", 4000);
+  await sleep(350);
+  await P.evaluate(`document.querySelector('.set-sheet button[data-mode="${mode}"]')?.click()`);
+  await sleep(700);
+  await P.evaluate("document.querySelector('.set-sheet .sheet-close')?.click()");
+  await sleep(400);
+}
+const startBtn = (P) => P.evaluate("[...document.querySelectorAll('button')].find((b) => b.innerText.trim() === '게임 시작')?.click()");
+
+/** F 노래 = 퀴즈 방식 — 정답 채팅이 채팅에 · 위 정답자 띠(퀴즈 .winner) · 해설 자리에 곡 정보 · 옛 "n.n초 만에" 없음 */
+async function partF(ctx) {
+  const { browser, BASE, ROOT, sleep, record, newPage, signUp, snap, realType, touchDevice, withPg, answerCurrent } = ctx;
+  const H = await newPage(browser, 'r138f-host', true);
+  await H.setViewport(1280, 720);
+  await signUp(H, 'fh', '노래방장');
+  const code = await gbRoom(ctx, H, 'R138 F 노래');
+  const G = await newPage(browser, 'r138f-g', true);
+  await touchDevice(G, 360, 640);
+  await signUp(G, 'fg', '노래손님');
+  await G.goto(`${BASE}/r/${code}`);
+  await G.waitFor("document.querySelector('.stage') !== null", 10000);
+  await setMode(ctx, H, 'song');
+  await H.evaluate("document.querySelector('[data-song-count-preset=\"5\"]')?.click()");
+  await sleep(400);
+  await startBtn(H);
+  await H.waitFor("document.querySelector('[data-song-cover] img') !== null", 20000).catch(() => false);
+  await sleep(1500);
+  await snap(H, `f-song-play-${TAG()}-pc`);
+  await snap(G, `f-song-play-${TAG()}-m360`);
+  const cover = await H.evaluate("document.querySelector('[data-song-cover] img')?.getAttribute('src') ?? ''");
+  const prefix = cover.replace(/\/[^/]*$/, '/');
+  const title = (await withPg((c) => c.query(`SELECT payload->>'title' t FROM minigame_items WHERE game = 'song' AND payload->'itunes'->>'artworkUrl100' LIKE $1 LIMIT 1`, [`${prefix}%`]))).rows[0]?.t ?? null;
+  record('R138 F — 곡 제목을 표지로 찾음(검사 준비)', !!title, JSON.stringify({ cover, title }));
+  if (!title) return;
+  await realType(G, '.chat-foot input', title);
+  await G.key('Enter');
+  await H.waitFor("document.querySelector('.reveal') !== null", 6000).catch(() => false);
+  await sleep(250);
+  await snap(H, `f-song-win-${TAG()}-pc`);
+  await snap(G, `f-song-win-${TAG()}-m360`);
+  await sleep(900);
+  const look = (P) => P.evaluate(`JSON.stringify({
+    winner: !!document.querySelector('.reveal .winner .winner-name'),
+    plus: document.querySelector('.reveal .winner-plus')?.innerText ?? null,
+    answer: document.querySelector('.reveal .reveal-answer strong')?.innerText ?? null,
+    info: !!document.querySelector('[data-song-info]'),
+    oldSeconds: /초 만에 맞혔어요/.test(document.body.innerText),
+    oldSys: [...document.querySelectorAll('.chat-system')].some((e) => /정답!/.test(e.innerText)),
+    chat: [...document.querySelectorAll('.chat-line')].some((e) => e.innerText.includes(${JSON.stringify(title)})),
+    ceremony: !!document.querySelector('.ceremony'),
+  })`).then((x) => JSON.parse(x));
+  const h = await look(H);
+  const g = await look(G);
+  await snap(H, `f-song-reveal-${TAG()}-pc`);
+  await snap(G, `f-song-reveal-${TAG()}-m360`);
+  for (const [n, v] of [['PC 1280(다른 사람 화면)', h], ['360×640(맞힌 사람)', g]]) {
+    record(`★★★ R138 F — ${n}: 정답 글이 채팅에 · 퀴즈 정답자 띠(.winner +1) · 정답 줄 = 제목 · 해설 자리 곡 정보 · 옛 "n초 만에" · "정답!" 시스템 줄 없음`, v.winner && v.chat && v.answer === title && v.info && !v.oldSeconds && !v.oldSys, JSON.stringify(v));
+  }
+  // 같은 순간 퀴즈(나란히 보기) — 퀴즈로 바꿔 한 문제
+  await H.waitFor("document.querySelector('.result-card, [data-result], .game-result') !== null || document.querySelectorAll('[data-song-cover]').length > 0", 3000).catch(() => false);
+  H.close();
+  G.close();
+  const Q = await newPage(browser, 'r138f-q', true);
+  await Q.setViewport(1280, 720);
+  await signUp(Q, 'fq', '퀴즈방장');
+  const code2 = await gbRoom(ctx, Q, 'R138 F 퀴즈 나란히');
+  const QG = await newPage(browser, 'r138f-qg', true);
+  await touchDevice(QG, 360, 640);
+  await signUp(QG, 'fqg', '퀴즈손님');
+  await QG.goto(`${BASE}/r/${code2}`);
+  await QG.waitFor("document.querySelector('.stage') !== null", 10000);
+  await startBtn(Q);
+  await Q.waitFor("document.querySelector('.q-text') !== null", 20000).catch(() => false);
+  await sleep(1200);
+  await snap(Q, `f-quiz-play-${TAG()}-pc`);
+  await answerCurrent(Q, QG);
+  await Q.waitFor("document.querySelector('.reveal') !== null", 6000).catch(() => false);
+  await sleep(1100);
+  await snap(Q, `f-quiz-reveal-${TAG()}-pc`);
+  await snap(QG, `f-quiz-reveal-${TAG()}-m360`);
+  Q.close();
+  QG.close();
+}
+
 export async function r138Flow(ctx, partArg) {
   const parts = partArg === 'all' ? ['a'] : partArg.split(',');
   for (const p of parts) {
@@ -317,6 +405,7 @@ export async function r138Flow(ctx, partArg) {
     else if (p === 'b') await partB(ctx);
     else if (p === 'c') await partC(ctx);
     else if (p === 'd') await partD(ctx);
+    else if (p === 'f') await partF(ctx);
     else ctx.record(`R138 — 모르는 부분 ${p}`, false);
   }
 }

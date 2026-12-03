@@ -6531,11 +6531,11 @@ async function r096Flow(browser) {
   await H.evaluate("(() => { window.__nextCover = null; const first = document.querySelector('[data-song-cover]'); const t0 = Date.now(); const look = () => { if (window.__nextCover) return; const c = document.querySelector('[data-song-cover]'); if (!c || !c.querySelector('img')) return; if (c !== first) window.__nextCover = { p: Number(c.dataset.progress), cssP: Number(getComputedStyle(c).getPropertyValue('--song-p')), done: c.classList.contains('done'), at: Date.now() - t0 }; else if (!c.classList.contains('done')) window.__nextCover = { same: true, p: Number(c.dataset.progress), cssP: Number(getComputedStyle(c).getPropertyValue('--song-p')), at: Date.now() - t0 }; if (window.__nextCover) mo.disconnect(); }; const mo = new MutationObserver(look); mo.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] }); })()");
   res.reveal = JSON.parse(
     await H.evaluate(
-      "JSON.stringify({ title: document.querySelector('[data-song-title]')?.innerText ?? '', artist: document.querySelector('.song-reveal-text .song-artist')?.innerText ?? '', chips: [...document.querySelectorAll('.song-chips .badge')].map((e) => e.innerText), winner: document.querySelector('[data-song-winner]')?.innerText ?? '', ceremony: document.querySelector('.ceremony-msg')?.innerText ?? '', rate: document.querySelectorAll('[data-song-rate], .reveal-fb').length, next: document.querySelector('.reveal-next')?.innerText ?? '', sys: document.querySelectorAll('.chat-system').length, lines: [...document.querySelectorAll('.chat-line')].map((e) => e.innerText).slice(-4) })",
+      "JSON.stringify({ title: document.querySelector('[data-song-title]')?.innerText ?? '', artist: document.querySelector('.song-reveal-text .song-artist')?.innerText ?? '', chips: [...document.querySelectorAll('.song-chips .badge')].map((e) => e.innerText), winner: document.querySelector('.reveal .winner-name')?.innerText ?? '', ceremony: document.querySelector('.ceremony-msg')?.innerText ?? '', rate: document.querySelectorAll('[data-song-rate], .reveal-fb').length, next: document.querySelector('.reveal-next')?.innerText ?? '', sys: document.querySelectorAll('.chat-system').length, lines: [...document.querySelectorAll('.chat-line')].map((e) => e.innerText).slice(-4) })",
     ),
   );
   res.reveal.sysDelta = res.reveal.sys - sysBefore;
-  res.reveal.gWinner = await G.evaluate("document.querySelector('[data-song-winner]')?.innerText ?? ''");
+  res.reveal.gWinner = await G.evaluate("document.querySelector('.reveal .winner-name')?.innerText ?? ''"); // ★ R138 F — 퀴즈와 같은 정답자 띠
   // ★ 공개 중에도 채팅 입력칸이 화면 안(소감 · 뒷북을 칠 수 있게) — PC 1280×720 · 1536×864 · m360 (첫 그림에서 1280 이 밀려 나간 것을 잡는 검사)
   const chatIn = (P) => P.evaluate("(() => { const i = document.querySelector('.chat-card input'); if (!i) return null; const b = i.getBoundingClientRect(); return Math.round(innerHeight - b.bottom); })()");
   await sleep(500);
@@ -6565,7 +6565,7 @@ async function r096Flow(browser) {
   await realClick(G, '.skip-btn').catch(() => undefined);
   await H.waitFor("document.querySelector('.reveal') !== null", 5000).catch(() => false);
   await sleep(1200);
-  res.skip = { h: await coverOf(H), winner: await H.evaluate("document.querySelector('.song-winner')?.innerText ?? ''") };
+  res.skip = { h: await coverOf(H), winner: await H.evaluate("document.querySelector('.reveal .reveal-title')?.innerText ?? ''") }; // ★ R138 F
   await snap(H, 'reveal-skip-pc');
   // 나머지 3곡 — 방장 넘기기(확인 팝업)로 빨리
   for (let i = 0; i < 3; i += 1) {
@@ -6590,7 +6590,8 @@ async function r096Flow(browser) {
   record('★★★ R096 판 0% — 표지(600) 거의 가림 · 머리 "노래 맞히기" · 힌트 줄 = 초성 한 줄(잠김 15초) · PC 표지 ≈ 288~360px · m360 표지 ≤ 칸 너비', Boolean(res.p0?.h && res.p0.h.p < 0.1 && /600x600bb/.test(res.p0.h.img ?? '') && res.p0.cat === '노래 맞히기' && res.p0.hint.rows === 1 && res.p0.hint.label === '초성' && res.p0.h.w >= 250 && res.p0.h.w <= 361 && res.p0.g && res.p0.g.w <= 340), JSON.stringify(res.p0));
   record('★★★ R096 가수 → 본인에게만 "가수 말고 제목" · 방장 채팅 줄 늘지 않음', Boolean(res.artist && /가수 말고 제목/.test(res.artist.notice) && res.artist.hostChatDelta === 0), JSON.stringify(res.artist));
   record('★★★ R096 판 50% — 부채꼴 절반 · 15초 초성 열림(퀴즈 힌트 자리 · 방장 · 손님 같음) · 2560 표지 ≤ 360', Boolean(res.p50?.h && res.p50.h.p >= 0.49 && res.p50.h.p <= 0.62 && res.p50.hint.open && res.p50.hint.open === res.p50.gHint.open && res.p50.big.w <= 361), JSON.stringify(res.p50));
-  record('★★★ R096 정답 — 표지 100% + 강조(won) · 손님도 · 공개 제목 · 가수 · 칩 · "님이 n초 만에 맞혔어요 +1" · 소감 칸 · ★ R099 평가 줄 없음 · "N초 후 다음 곡" · 맞힌 글은 채팅에 안 나감(시스템 줄 +1)', Boolean(res.won?.h && res.won.h.p === 1 && res.won.h.won && res.won.g?.won && res.reveal.title === it1?.title && res.reveal.artist === it1?.artist && res.reveal.chips.length >= 2 && /맞혔어요/.test(res.reveal.winner) && /맞혔어요/.test(res.reveal.gWinner) && /좋아요/.test(res.reveal.ceremony) && res.reveal.rate === 0 && /다음 곡|^\s*$/.test(res.reveal.next) && res.reveal.sysDelta >= 1 && !res.reveal.lines.some((l) => l.endsWith(it1?.title ?? '\u0000'))), JSON.stringify({ won: res.won, reveal: res.reveal }));
+  // ★★★ R138 F — 정답자 = 퀴즈와 같은 띠(.winner-name) · 맞힌 글은 채팅에 그대로 · 시스템 줄 "정답!" 없음 · G 점 다섯(글 "N초 후" 없음)
+  record('★★★ R096 → R138 F 정답 — 표지 100% + 강조(won) · 손님도 · 공개 제목 · 가수 · 칩 · 퀴즈 정답자 띠 · 소감 칸 · ★ R099 평가 줄 없음 · 맞힌 글이 채팅에 그대로(시스템 줄 없음)', Boolean(res.won?.h && res.won.h.p === 1 && res.won.h.won && res.won.g?.won && res.reveal.title === it1?.title && res.reveal.artist === it1?.artist && res.reveal.chips.length >= 2 && res.reveal.winner.length > 0 && res.reveal.gWinner.length > 0 && /좋아요/.test(res.reveal.ceremony) && res.reveal.rate === 0 && res.reveal.sysDelta === 0 && res.reveal.lines.some((l) => l.endsWith(it1?.title ?? '\u0000'))), JSON.stringify({ won: res.won, reveal: res.reveal }));
   record('★★★ R096 공개 중 채팅 입력칸이 화면 안 — PC 1280×720 · 1536×864 · m360(표지는 한 바퀴 뒤 한 단계 줄어든다)', Boolean(res.reveal.chatIn && [res.reveal.chatIn.pc, res.reveal.chatIn.lap, res.reveal.chatIn.m360].every((v) => typeof v === 'number' && v >= 0)), JSON.stringify(res.reveal.chatIn));
   record('★★ R099 노래 공개 — 평가 줄(👍 😐 👎 · 노래 사유) 없음(손님 m360)', res.reveal.rateRow === 0, String(res.reveal.rateRow));
   const vOk = (v) => v && v.opaque && v.covers;
@@ -13162,7 +13163,7 @@ try {
   }
   if (R138_PART) {
     const m = await import('./ui-check-r138.mjs');
-    await m.r138Flow({ browser, BASE, ROOT, sleep, snap, record, realClick, realClickAt, realType, signUp, setTheme, newPage, touchDevice, withPg, ACCOUNT_PREFIX, createRoom, cleanupAccounts }, R138_PART);
+    await m.r138Flow({ browser, BASE, ROOT, sleep, snap, record, realClick, realClickAt, realType, signUp, setTheme, newPage, touchDevice, withPg, ACCOUNT_PREFIX, createRoom, cleanupAccounts, answerCurrent }, R138_PART);
     throw Object.assign(new Error('shots done'), { shotsDone: true });
   }
   if (R135_PART) {
