@@ -166,11 +166,106 @@ async function partB(ctx) {
   G.close();
 }
 
+/** 지금 떠 있는 창(가장 위) 하나의 자리 */
+const WIN_JS = `JSON.stringify((() => {
+  const vis = (e) => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return r.width > 1 && r.height > 1 && cs.visibility !== 'hidden' && cs.display !== 'none'; };
+  const ws = [...document.querySelectorAll('.sheet, .sheet-frame, .modal, .person-card, .belt-table-pop, .shop-pop, .emoji-pop, [data-signup-gift]')].filter(vis).filter((w) => !w.closest('.r135-ghost'));
+  const top = ws.filter((w) => !ws.some((o) => o !== w && o.contains(w)));
+  const w = top[top.length - 1];
+  if (!w) return null;
+  const r = w.getBoundingClientRect();
+  const back = w.closest('.modal-back, .popup-back');
+  const sd = [...document.querySelectorAll('.sheet-dim')].find((d) => getComputedStyle(d).display !== 'none');
+  const dim = back && getComputedStyle(back).backgroundColor !== 'rgba(0, 0, 0, 0)' ? getComputedStyle(back).backgroundColor : sd ? getComputedStyle(sd).backgroundColor : null;
+  return { cls: (w.getAttribute('data-sheet') || w.className || '').toString().split(' ').slice(0, 2).join('.'), x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), cx: Math.round(r.left + r.width / 2), cy: Math.round(r.top + r.height / 2), dim };
+})())`;
+const BTN_JS = (sel) => `JSON.stringify((() => { const e = [...document.querySelectorAll(${JSON.stringify(sel)})].find((x) => x.getClientRects().length > 0); if (!e) return null; const r = e.getBoundingClientRect(); return { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), b: Math.round(r.bottom), cx: Math.round(r.left + r.width / 2), r: Math.round(r.right), label: (e.getAttribute('aria-label') || e.innerText || '').trim().slice(0, 10) }; })())`;
+
+/** C 창 자리 표 — PC 1280×720 · 공방 첫 화면 + 방 안 · 열리는 창 전부 */
+async function partC(ctx) {
+  const { browser, BASE, ROOT, sleep, record, newPage, signUp, snap, realClick } = ctx;
+  const VW = 1280, VH = 720;
+  const rows = ['| 화면 | 창 | 여는 단추 | 단추(가운데 x · 아래 y) | 창(왼 x · 위 y · 폭 · 가운데 x) | 판정 |', '|---|---|---|---|---|---|'];
+  const P = await newPage(browser, 'r138c', true);
+  await P.setViewport(VW, VH);
+  await signUp(P, 'ch', '창자리');
+  await sleep(800);
+  const esc = async () => {
+    for (let i = 0; i < 4; i += 1) {
+      const any = await P.evaluate(WIN_JS);
+      if (any === 'null') break;
+      await P.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+      await P.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+      await sleep(350);
+    }
+  };
+  /** 단추 아래인가(가운데 기준 · 화면 안으로 민 것 허용) · 가운데인가 */
+  const judge = (kind, b, w) => {
+    if (!w) return '창 없음';
+    if (kind === 'center') {
+      const ok = Math.abs(w.cx - VW / 2) <= 4 && Math.abs(w.cy - VH / 2) <= Math.max(8, VH / 2 - w.h / 2) && w.dim && w.dim !== 'rgba(0, 0, 0, 0)';
+      return ok ? '가운데 ✓' : `가운데 아님(cx ${w.cx})`;
+    }
+    if (!b) return '단추 없음';
+    const below = w.y >= b.b && w.y <= b.b + 16;
+    const want = Math.max(8, Math.min(VW - 8 - w.w, b.cx - w.w / 2));
+    const hx = Math.abs(w.x - want) <= 4;
+    return below && hx ? '단추 아래 ✓' : `단추 아래 아님(위 ${w.y - b.b} · 가로 ${w.x - Math.round(want)})`;
+  };
+  const one = async (screen, name, opener, kind, open) => {
+    await esc();
+    const b = opener ? JSON.parse(await P.evaluate(BTN_JS(opener))) : null;
+    await open();
+    await sleep(500);
+    const w = JSON.parse(await P.evaluate(WIN_JS));
+    const j = judge(kind, b, w);
+    rows.push(`| ${screen} | ${name} | ${b ? b.label || opener : opener ?? '—'} | ${b ? `${b.cx} · ${b.b}` : '—'} | ${w ? `${w.x} · ${w.y} · ${w.w} · ${w.cx}` : '—'} | ${j} |`);
+    record(`★★★ R138 C — ${screen} ${name}: ${kind === 'center' ? '화면 가운데' : '여는 단추 바로 아래'}`, /✓/.test(j), JSON.stringify({ b, w }));
+    await snap(P, `c-${TAG()}-${screen === '첫 화면' ? 'home' : 'room'}-${name.replace(/[^가-힣a-z0-9]/gi, '')}`);
+  };
+  const click = (sel, text = null) => async () => { await realClick(P, sel, text); };
+  const menuItem = (menuBtn, text) => async () => {
+    await realClick(P, menuBtn);
+    await sleep(400);
+    await P.evaluate(`(() => { const b = [...document.querySelectorAll('.menu-item')].find((x) => x.getClientRects().length && x.innerText.replace(/\\s+/g, '').includes(${JSON.stringify(text)})); b?.click(); })()`);
+  };
+  // ── 공방 첫 화면(PC)
+  const H = '첫 화면';
+  await one(H, '친구', '#friends-btn', 'below', click('#friends-btn'));
+  await one(H, '☰ 메뉴', '#gb-menu-btn', 'below', click('#gb-menu-btn'));
+  for (const t of ['방코드', '프로필', '포인트샵', '설정', '안내', '제보']) await one(H, `☰ → ${t}`, '#gb-menu-btn', 'below', menuItem('#gb-menu-btn', t));
+  // ── 방 안(PC)
+  await esc();
+  await gbRoom(ctx, P, 'R138 C 창 자리');
+  await sleep(800);
+  const R = '방 안';
+  const top = JSON.parse(await P.evaluate(`JSON.stringify([...document.querySelectorAll('.room-tools > * button, .room-tools > button')].filter((b) => b.getClientRects().length > 0).map((b) => ({ id: b.id, t: (b.getAttribute('aria-label') || b.innerText || '').trim() })))`));
+  for (const t of top) {
+    if (!t.id || t.id === 'menu-btn') continue;
+    const kind = 'below';
+    await one(R, t.t || t.id, `#${t.id}`, kind, click(`#${t.id}`));
+  }
+  await one(R, '설정 ⚙', '[data-gear-btn]', 'below', click('[data-gear-btn]'));
+  await one(R, '방 설정(요약 칸)', '[data-sum]', 'center', click('[data-sum]'));
+  await one(R, '나가기(확인)', 'button[aria-label="나가기"]', 'below', click('button[aria-label="나가기"]'));
+  // 창 안에서 여는 다음 창 → 가운데: ⚙ 설정 → 로그아웃(확인) · ☰(첫 화면은 위에서) 
+  await one(R, '⚙ → 로그아웃(창 안의 다음 창)', null, 'center', async () => {
+    await realClick(P, '[data-gear-btn]');
+    await sleep(450);
+    await realClick(P, '[data-sheet="prefs"] button', '로그아웃');
+  });
+  await esc();
+  table(ROOT, 'c', rows);
+  console.log(rows.join('\n'));
+  P.close();
+}
+
 export async function r138Flow(ctx, partArg) {
   const parts = partArg === 'all' ? ['a'] : partArg.split(',');
   for (const p of parts) {
     if (p === 'a') await partA(ctx);
     else if (p === 'b') await partB(ctx);
+    else if (p === 'c') await partC(ctx);
     else ctx.record(`R138 — 모르는 부분 ${p}`, false);
   }
 }

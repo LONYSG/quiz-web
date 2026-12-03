@@ -12233,20 +12233,21 @@ button.dir-more { display: block; margin: 8px auto; font-size: 0.82rem; }
 .sheet {
   position: fixed !important;
   inset: auto !important;
-  top: var(--sheet-top, 56px) !important;
-  right: var(--sheet-right, 12px) !important;
-  left: auto !important;
+  /* ★★★ R138 C — PC 가로 = Sheet.tsx 가 잰 --sheet-left(단추 가운데 아래 · 화면 안) · 가운데 창은 위도 --sheet-top-own */
+  top: var(--sheet-top-own, var(--sheet-top, 56px)) !important;
+  right: auto !important;
+  left: var(--sheet-left, auto) !important;
   bottom: auto !important;
   margin: 0 !important;
   height: auto !important;
-  max-height: calc(100dvh - var(--sheet-top, 56px) - 12px) !important;
+  max-height: calc(100dvh - var(--sheet-top-own, var(--sheet-top, 56px)) - 12px) !important;
   max-width: calc(100vw - 16px) !important;
   display: flex !important;
   flex-direction: column;
   overflow: hidden !important;
   z-index: 80 !important;
   box-sizing: border-box;
-  transform-origin: top right;
+  transform-origin: top center; /* R138 C — 단추 가운데 아래 */
   /* ★ R135 F-7 — 창 움직임은 "R135 F-7" 한 곳 */
   outline: none;
 }
@@ -12818,6 +12819,23 @@ button.solo-royal-btn { margin: 0; min-width: 3.4em; }
 }
 .modal-back > .sheet-dim {
   display: none !important;
+}
+/* ★★★ R138 C 2 — PC 가운데 창(방 설정 · 창 안의 다음 창)은 뒤를 어둡게(지금 있는 가운데 창 틀과 같게) */
+:where(.ui-pc) .sheet-dim.at-center {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 79;
+  background: rgba(20, 16, 40, 0.45);
+  pointer-events: none;
+  animation: win-fade-in var(--win-dur) var(--win-ease);
+}
+/* 투명한 .modal-back 안에서 열린 가운데 창(방 설정)도 같은 어둠 */
+:where(.ui-pc) .modal-back.clear:has(> .sheet-center) {
+  background: rgba(20, 16, 40, 0.45);
+}
+:where(.ui-pc) .sheet.sheet-center {
+  transform-origin: center center;
 }
 /* 닫힐 때 — main.tsx 가 빠지는 창을 복제해 이 꼴로 내려보낸다(누름은 아래로 통과 · 끝나면 지움) */
 .r135-ghost {

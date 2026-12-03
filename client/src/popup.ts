@@ -90,18 +90,47 @@ function visible(el: Element | null): el is HTMLElement {
   return !!el && (el as HTMLElement).offsetParent !== null && el.getBoundingClientRect().width > 0;
 }
 
-function pickAnchor(): Element | null {
+/** ★★★ R138 C — 창마다 "제 단추"(위 막대) — 단축키 · 다른 화면에서 열려도 그 단추가 보이면 그 아래 */
+const OWN_BUTTON: Record<string, string> = {
+  invite: '#invite-btn',
+  friends: '#friends-btn',
+  notices: '#bell-btn',
+  profile: '#rename-btn',
+  shop: '#shop-btn',
+  prefs: '[data-gear-btn], .prefs.gear > .prefs-toggle',
+  'feedback-last': '#feedback-last-btn',
+  'gb-menu': '#gb-menu-btn',
+  menu: '#menu-btn',
+};
+const TOP_BAR = '.room-tools, .room-head, .gb-head, .home-bar';
+
+function pickAnchor(id: string): Element | null {
   const p = pressedNow();
   // 위 막대의 단추만(그 안에 그려진 창 · 편집기 속 단추는 아니다 — 프로필 사진 편집기가 머리 줄 DOM 안에 있다)
-  if (p && p.closest('.room-tools, .room-head, .gb-head, .home-bar') && !p.closest('[role="dialog"], [role="alertdialog"], .modal, .modal-back, [data-sheet]')) return p;
-  for (const id of ['gb-menu-btn', 'menu-btn']) {
-    const el = document.getElementById(id);
-    if (visible(el)) return el;
+  if (p && p.closest(TOP_BAR) && !p.closest('[role="dialog"], [role="alertdialog"], .modal, .modal-back, [data-sheet]')) return p;
+  const own = OWN_BUTTON[id];
+  if (own) {
+    const el = [...document.querySelectorAll(own)].find((e) => visible(e) && e.closest(TOP_BAR));
+    if (el) return el;
+  }
+  // ★ R138 C — 휴대폰은 창이 아래 끝이라 자리 값은 쓰지 않지만 초점 돌려주기 · 옛 동작을 위해 ☰ 를 둔다. PC 는 없으면 가운데(오른쪽 위로 "떨어지지" 않는다)
+  if (document.documentElement.classList.contains('ui-mobile')) {
+    for (const bid of ['gb-menu-btn', 'menu-btn']) {
+      const el = document.getElementById(bid);
+      if (visible(el)) return el;
+    }
   }
   return null;
 }
 
-/** 창 자리 두 값(--sheet-top · --sheet-right) — 앵커 단추 아래 · 오른쪽 끝 맞춤(화면 밖으로 안 나가게) */
+/** ★★★ R138 C — 지금 창의 자리 방식: 단추 아래(anchor) · 화면 가운데(center) · 단추 가운데 x */
+let mode: 'anchor' | 'center' = 'anchor';
+let anchorCx = 0;
+export function sheetPlace(): { mode: 'anchor' | 'center'; cx: number } {
+  return { mode, cx: anchorCx };
+}
+
+/** 창 자리 값(--sheet-top · --sheet-right · 단추 가운데 x) — 앵커 단추 아래(가로는 Sheet.tsx 가 제 폭을 재서 단추 가운데 아래 · 화면 안으로) */
 export function placeSheet(): void {
   if (typeof document === 'undefined') return;
   const root = document.documentElement;
@@ -112,6 +141,7 @@ export function placeSheet(): void {
     if (r.width > 0) {
       top = Math.round(r.bottom + 6);
       right = Math.round(window.innerWidth - r.right);
+      anchorCx = Math.round(r.left + r.width / 2);
       // 모바일은 시트 하나(같은 폭 · 같은 오른쪽) — 위 막대 단추 묶음의 오른쪽 끝에 맞춘다([친구] 도 ☰ 와 같은 자리)
       const tools = root.classList.contains('ui-mobile') ? anchorEl.closest('.room-tools') : null;
       if (tools) right = Math.round(window.innerWidth - tools.getBoundingClientRect().right);
@@ -121,7 +151,10 @@ export function placeSheet(): void {
   top = Math.max(8, Math.min(top, window.innerHeight - 160));
   root.style.setProperty('--sheet-top', `${top}px`);
   root.style.setProperty('--sheet-right', `${right}px`);
+  window.dispatchEvent(new Event(SHEET_PLACED));
 }
+/** 자리 값이 바뀌었다(Sheet.tsx 가 가로를 다시 잰다) */
+export const SHEET_PLACED = 'qw:sheet-placed';
 
 // ── 모바일 기기 뒤로가기 — 창이 열려 있는 동안 기록 한 칸
 let histToken: string | null = null;
@@ -194,13 +227,13 @@ function restoreFocus(o: HTMLElement | null): void {
 
 /** 창 → 창 · 메뉴 → 창 사이를 정한다(openPopup 이 부른다) */
 /** 창이 잠깐 내준 자리(창 → 창 아닌 것 — 사진 편집기 · 사진 지우기 확인): 그 창이 다시 열리면 같은 자리 · 같은 뒤로 */
-let parked: { id: string; anchor: Element | null; stack: string[] } | null = null;
+let parked: { id: string; anchor: Element | null; stack: string[]; mode: 'anchor' | 'center' } | null = null;
 
 function beforeOpen(prev: string | null, id: string, back: boolean): void {
   if (!SHEET_POPUPS.has(id)) {
     if (prev !== null && SHEET_POPUPS.has(prev)) {
       dropHist();
-      parked = { id: prev, anchor: anchorEl, stack: [...stack] };
+      parked = { id: prev, anchor: anchorEl, stack: [...stack], mode };
     } else parked = null;
     stack = [];
     swapped = false;
@@ -211,19 +244,32 @@ function beforeOpen(prev: string | null, id: string, back: boolean): void {
   const p = pressedNow();
   const fromInside = prev !== null && SHEET_POPUPS.has(prev) && !!p && (p.closest('[data-sheet]') as HTMLElement | null)?.dataset.sheet === prev;
   if (back) {
-    swapped = true;
+    // 뒤로 — 앞 창의 제 자리로(☰ 메뉴 · ⚙ 는 제 단추 아래 · 단추가 없으면 가운데)
+    const was = mode;
+    anchorEl = pickAnchor(id);
+    mode = anchorEl ? 'anchor' : 'center';
+    swapped = was === mode;
   } else if (fromInside && prev) {
     stack.push(prev);
-    swapped = true;
+    // ★★★ R138 C 3 (찬종 12-03) — 창 안에서 여는 다음 창은 앞 창 자리를 이어받지 않고 화면 가운데.
+    //   ☰ 메뉴는 "단추 목록"이라 예외 — ☰ → 포인트샵 등은 ☰ 단추 아래 그 자리(R127 그대로 · 움직임 없이 내용만 바뀜)
+    if (MENU_POPUPS.has(prev)) swapped = true;
+    else {
+      swapped = false;
+      mode = 'center';
+    }
   } else if (back2) {
     // 편집기 · 확인에서 돌아옴 — 앞 자리 · 앞 뒤로 그대로(연 단추 · 초점 돌려줄 곳도 그대로)
     stack = back2.stack;
     swapped = false;
     anchorEl = back2.anchor;
+    mode = back2.mode;
   } else {
     stack = [];
     swapped = false;
-    anchorEl = pickAnchor();
+    anchorEl = pickAnchor(id);
+    // ★★★ R138 C 2 — 위 막대 밖의 단추(방 설정 요약 칸 등) · 제 단추가 없는 창 = 화면 가운데(오른쪽 위 기본 자리로 떨어지지 않는다)
+    mode = anchorEl ? 'anchor' : 'center';
     opener = (p as HTMLElement | null) ?? (document.activeElement as HTMLElement | null);
   }
   placeSheet();
@@ -243,7 +289,7 @@ export function sheetBack(): void {
 }
 
 /** 이 창에 [← 뒤로] 가 있나 · 움직임 없이 바뀐 창인가 */
-export function useSheetNav(id: string): { canBack: boolean; swapped: boolean } {
+export function useSheetNav(id: string): { canBack: boolean; swapped: boolean; center: boolean } {
   const cur = useCurrentPopup();
-  return { canBack: cur === id && stack.length > 0, swapped: cur === id && swapped };
+  return { canBack: cur === id && stack.length > 0, swapped: cur === id && swapped, center: cur === id && mode === 'center' };
 }

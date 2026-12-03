@@ -230,8 +230,10 @@ export async function r127Flow(ctx, part = 'all') {
       // ★★★ R135 F-1 — 휴대폰은 모든 창이 화면 아래 끝(폭 가득) · PC 는 그대로 ☰ 아래 · 오른쪽 끝
       const mob = /모바일/.test(label);
       const vw = await J(page, '({ w: innerWidth, h: innerHeight })');
-      const same = (a, b) => (mob ? near(a.b, b.b) && near(a.r, b.r) : near(a.y, b.y) && near(a.r, b.r));
-      record(mob ? `★★ R127 → R135 ${label} ☰ → 메뉴가 화면 아래 끝 · 폭 가득` : `★★ R127 ${label} ☰ → 메뉴가 ☰ 단추 아래 · 오른쪽 끝 맞춤(가운데 아님)`, m?.id === menuId && (mob ? near(m.b, vw.h) && near(m.x, 0) && near(m.r, vw.w) : mb && near(m.y, mb.b + 6) && near(m.r, wantRight.r)), JSON.stringify({ m, mb, tools, vw }));
+      // ★★★ R138 C — PC 는 ☰ 단추 가운데 아래(화면 밖이면 안으로) · 같은 자리 = 같은 위 + 같은 단추 아래
+      const under = (a) => mb && near(a.x, Math.max(8, Math.min(vw.w - 8 - a.w, Math.round(mb.x + mb.w / 2 - a.w / 2))), 3);
+      const same = (a, b) => (mob ? near(a.b, b.b) && near(a.r, b.r) : near(a.y, b.y) && under(a));
+      record(mob ? `★★ R127 → R135 ${label} ☰ → 메뉴가 화면 아래 끝 · 폭 가득` : `★★ R127 → R138 C ${label} ☰ → 메뉴가 ☰ 단추 가운데 아래(화면 안으로)`, m?.id === menuId && (mob ? near(m.b, vw.h) && near(m.x, 0) && near(m.r, vw.w) : mb && near(m.y, mb.b + 6) && under(m)), JSON.stringify({ m, mb, tools, vw, wantRight }));
       const focusMenu = m?.focusIn;
       await realClick(page, '.sheet[data-sheet] .sheet-close, .sheet[data-sheet] [data-confirm-cancel]');
       await sleep(300);
@@ -249,7 +251,7 @@ export async function r127Flow(ctx, part = 'all') {
         await sleep(500);
         const w = await one(page);
         record(
-          `★★ R127 ${label} ☰ → ${it.name} — 창이 뜬다(내용 있음) · 메뉴와 같은 위 · 같은 오른쪽 · [← 뒤로] 있음`,
+          `★★ R127 ${label} ☰ → ${it.name} — 창이 뜬다(내용 있음) · 메뉴와 같은 위 · ${mob ? '같은 오른쪽' : '같은 ☰ 단추 아래(R138 C)'} · [← 뒤로] 있음`,
           w && w.id !== menuId && w.body > 0 && m && same(w, m) && w.back,
           JSON.stringify({ w, menu: m && { y: m.y, r: m.r } }),
         );
@@ -296,7 +298,9 @@ export async function r127Flow(ctx, part = 'all') {
         await realClick(page, it.sel);
         await sleep(450);
         const w = await one(page);
-        record(`★★ R127 ${label} ${it.name} — 자기 단추 아래 · 오른쪽 끝 맞춤 · 메뉴를 거치지 않아 [← 뒤로] 없음`, w && near(w.y, br.b + 6) && near(w.r, br.r) && !w.back && w.body > 0, JSON.stringify({ w, br }));
+        const vwD = await J(page, '({ w: innerWidth })');
+        const wantX = w ? Math.max(8, Math.min(vwD.w - 8 - w.w, Math.round(br.x + br.w / 2 - w.w / 2))) : null;
+        record(`★★ R127 → R138 C ${label} ${it.name} — 자기 단추 가운데 아래(화면 안으로) · 메뉴를 거치지 않아 [← 뒤로] 없음`, w && near(w.y, br.b + 6) && near(w.x, wantX, 3) && !w.back && w.body > 0, JSON.stringify({ w, br, wantX }));
         await realClick(page, '.sheet[data-sheet] .sheet-close, .sheet[data-sheet] [data-confirm-cancel]');
         await sleep(300);
         record(`★ R127 ${label} ${it.name} [×] → 닫힘`, (await sheetNow(page)).length === 0, '');
@@ -386,7 +390,9 @@ export async function r127Flow(ctx, part = 'all') {
     await realClick(P, '[data-gear-report] [data-report-pick="general"]');
     await sleep(450);
     const rp = await one(P);
-    record('★★ R127 방 안 PC ⚙ → 제보 → 일반 제보 창이 ⚙ 자리를 넘겨받는다 · [← 뒤로] 있음', rp?.id === 'report' && gear && near(rp.y, gear.y) && near(rp.r, gear.r) && rp.back, JSON.stringify({ rp, gear }));
+    // ★★★ R138 C 3 (찬종 12-03) — 창 안에서 여는 다음 창은 앞 창 자리를 이어받지 않고 화면 가운데(뒤로는 그대로)
+    const vwR = await J(P, '({ w: innerWidth, h: innerHeight })');
+    record('★★ R127 → R138 C 방 안 PC ⚙ → 제보 → 일반 제보 창은 화면 가운데 · [← 뒤로] 있음', rp?.id === 'report' && near(rp.x + rp.w / 2, vwR.w / 2, 3) && rp.back, JSON.stringify({ rp, gear, vwR }));
     if (rp?.back) {
       await realClick(P, '.sheet[data-sheet] > .sheet-head [data-pop-back]');
       await sleep(350);
