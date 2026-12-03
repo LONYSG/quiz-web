@@ -8,6 +8,23 @@
 
 ---
 
+## 2026-12-03 — R138 찬종 12-03 피드백 + 샘플 12-03(A~O) — 범위 검사
+- [x] A 가입 선물 창 = 받는 즉시 어느 화면에서든(공방 첫 화면 70~106ms 뒤 · 전에는 안 뜸) · [뽑으러 가기] → 뽑기 · 투어 ① 선물 말 뺌
+- [ ] B 특별 이모티콘 — 내 칸 · 휴대폰 채팅 위(내 색 테두리)
+- [ ] C 창 자리 — 단추 아래 · 방 설정 가운데(PC)
+- [ ] D 미니게임 종류 고르기
+- [ ] E 미니게임은 퀴즈에서만(서버)
+- [ ] F 노래 = 퀴즈 방식(정답 채팅 · 정답자 띠)
+- [ ] G 점 다섯 부품
+- [ ] H 미니게임 보상 최대 2
+- [ ] I 노래 볼륨 45% · 계정 저장 · 뽑기 무게
+- [ ] J 끊긴 연결 다시 붙기 · 띠
+- [ ] K 이모지 문제 5%
+- [ ] L 초성 꼬리표
+- [ ] M 블랙잭(풍선 지움)
+- [ ] N 라이어 휴대폰 할 일 칸
+- [ ] O 캐치 휴대폰 그림판 최대
+
 ## 2026-12-02 — R137 '예외' 딱지(통계에서 빼는 사람) + ops.bat 계정 메뉴를 실 서버로 — 범위 검사
 - [x] A-1 마이그레이션 0046: `accounts.stat_exclude`('bot' · 'exception') · `stat_exclude_note` · `stat_exclude_at` · 옛 아이디 규칙에 맞는 계정에 한 번 'bot'(NOTICE 로 아이디 목록 — dev 사본 81 = 실 DB 에서 설계가 센 81 · 검사 DB 370) · migrate.mjs 가 NOTICE 를 찍는다
 - [x] A-2 규칙 하나 = 딱지만: `shared/src/statExclude.ts`(statExcludedSql · statIncludedSql · isBotSql · notBotSql · TEST_BOT_LOGIN) · NEAR_MISS_SKIP_LOGIN · points-admin-lib BOT_LOGIN 없앰 · 통계 스크립트 9개 + 포인트 둘이 딱지만 본다 · 계정 id 를 박은 쿼리 0

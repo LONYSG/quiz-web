@@ -9,7 +9,6 @@ import { Gift } from 'lucide-react';
 import Icon from './Icon.js';
 import { openPopup } from './popup.js';
 import { sfx } from './sound.js';
-import { isTourPending } from './Tour.js';
 
 interface Grant {
   id: string;
@@ -57,13 +56,12 @@ export default function GrantToast({ accountId }: { accountId: string }) {
         // ★ R067 — 지급을 받았으면 포인트샵 빨간 점이 잔액을 다시 읽는다
         if (all.length > 0) window.dispatchEvent(new Event('qw:grants'));
         const gift = all.filter((g) => g.reason === 'signup');
-        // ★★ R073 (D-319) — 투어를 아직 안 봤으면 가입 선물 창을 띄우지 않는다(투어 ①이 그 말을 한다) · 이미 본 계정에 뒤늦게 오면 옛 창 그대로
+        // ★★★ R138 A (찬종 12-03 "메인 화면에 들어오자마자 떠야함") — 가입 선물 창은 받는 즉시 어느 화면에서든(공방 첫 화면 포함).
+        //   옛 R073 은 투어를 안 본 계정(= 새 회원 전부)에게 이 창을 막고 방 안 투어 ①에 맡겨, 첫 화면에서는 아무것도 안 떴다.
+        //   투어 ①은 이제 가입 선물 말을 하지 않는다(같은 안내 두 번 없음).
         if (alive && gift.length > 0) {
-          void isTourPending().then((pending) => {
-            if (!alive || pending) return;
-            setSignup(gift.reduce((s, g) => s + g.amount, 0));
-            sfx('mg-final');
-          });
+          setSignup(gift.reduce((s, g) => s + g.amount, 0));
+          sfx('mg-final');
         }
         const t = grantToastText(all.filter((g) => g.reason !== 'signup'));
         if (!alive || !t) return;
@@ -87,7 +85,7 @@ export default function GrantToast({ accountId }: { accountId: string }) {
           <p className="signup-gift-title">
             가입 선물 <strong className="mono">{signup}P</strong>
           </p>
-          <p className="dim">포인트샵에서 이모티콘을 사 보세요</p>
+          <p className="dim">포인트로 이모티콘을 뽑아 보세요</p>
           <div className="signup-gift-actions">
             <button
               type="button"
@@ -99,7 +97,7 @@ export default function GrantToast({ accountId }: { accountId: string }) {
                 openPopup('shop');
               }}
             >
-              <Icon icon={Gift} /> 포인트샵 가기
+              <Icon icon={Gift} /> 뽑으러 가기
             </button>
             <button type="button" className="ghost" onClick={() => setSignup(null)}>
               닫기

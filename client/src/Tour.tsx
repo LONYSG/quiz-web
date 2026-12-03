@@ -8,15 +8,14 @@
 // ★ 단계: ① 🎁 포인트샵(PC 위 막대 · 모바일은 ☰ 를 열어 그 안의 포인트샵 줄) — 가입 선물 · 지금 NP
 //         ② 포인트샵을 열어 [뽑기 20P] ③ 창을 닫고 😊 ④ 😊 창을 열어 안내 카드(D-318 · 다시 보지 않음 체크 가능) → 끝.
 //   강조한 것을 사람이 직접 눌러도 다음 단계로 간다(① 포인트샵 열기 · ③ 😊 열기). 끝내거나 건너뛰면 tourSeen 저장.
-// ★ 가입 선물 창(D-289)은 ①로 합쳤다 — GrantToast 가 투어 전이면 창을 띄우지 않는다(isTourPending).
+// ★ 가입 선물 창(D-289)은 R138 A 부터 다시 따로 — 받는 즉시 어느 화면에서든(GrantToast) · ①은 선물 말을 하지 않는다.
 // ★ 화면: 구멍 둘레 네 판(누르기 막음 · 어둡게) — 구멍 안(강조한 것)은 눌린다. 말풍선은 구멍 아래(자리가 없으면 위).
 // =============================================================================
 
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
-import { SIGNUP_GIFT_POINTS } from '@quiz/shared';
 import { closePopup, openPopup, useCurrentPopup } from './popup.js';
-import { getFlag, setFlag, useFlag } from './accountFlags.js';
+import { setFlag, useFlag } from './accountFlags.js';
 import { whenPrefsLoaded } from './prefsSync.js';
 import { fetchShop } from './api.js';
 import { armEmojiHelp, EMOJI_HELP_CLOSED, openEmojiHelp } from './EmojiHelp.js';
@@ -30,11 +29,6 @@ export function replayTour(): void {
   replay = true;
   closePopup();
   emit();
-}
-/** 가입 선물 창을 투어 ①이 대신하나(계정 값을 받은 뒤 tourSeen 없음) */
-export async function isTourPending(): Promise<boolean> {
-  await whenPrefsLoaded();
-  return !getFlag('tourSeen');
 }
 
 type Step = 0 | 1 | 2 | 3;
@@ -217,7 +211,8 @@ export default function TourHost({ state, mobile }: Props) {
   const text: { title: string; lines: string[] } = [
     {
       title: mobile ? '☰ 메뉴 → 🎁 포인트샵' : '🎁 포인트샵',
-      lines: [`가입 선물로 ${SIGNUP_GIFT_POINTS}P를 드렸어요`, balance !== null ? `지금 ${balance.toLocaleString('ko-KR')}P` : ''].filter(Boolean),
+      // ★ R138 A — 가입 선물 말은 첫 화면의 가입 선물 창이 한다(여기서 또 하지 않는다)
+      lines: ['포인트를 쓰는 곳이에요', balance !== null ? `지금 ${balance.toLocaleString('ko-KR')}P` : ''].filter(Boolean),
     },
     { title: `뽑기 ${draw}P`, lines: ['포인트는 이모티콘 뽑기에 써요', '맞힌 문제 1개 = 1P'] },
     { title: '😊 이모티콘', lines: ['눌러서 열고 골라 보내요'] },

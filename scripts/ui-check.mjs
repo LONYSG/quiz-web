@@ -765,7 +765,8 @@ async function ensureServer() {
     // ★★ R123 — 검사 서버는 기본으로 콘텐츠 줄이기를 끈다(미니게임만 버튼 · 주제 고르기 같은 옛 화면을 시험하는 묶음) · --r123 만 실제 규칙(TRIM)
     env: {
       ...process.env,
-      ...(R123_ONLY || R124_ONLY || R125_ONLY || R125_PART || R127_PART || R128_PART || R129_ONLY || R130_PART || R132_PART || R133_PART || R134_PART || R135_PART ? {} : { TRIM_OFF: '1' }),
+      ...(R123_ONLY || R124_ONLY || R125_ONLY || R125_PART || R127_PART || R128_PART || R129_ONLY || R130_PART || R132_PART || R133_PART || R134_PART || R135_PART || R138_PART ? {} : { TRIM_OFF: '1' }),
+      ...(R138_PART ? { GONGBANG: '1', SOLO: '1', BELT: '1', ...(process.env.R138_ENV ? JSON.parse(process.env.R138_ENV) : {}) } : {}),
       // ★★ R134 — 미니게임 단계를 붙잡아 두고(배율 20) 검사가 다 잰 뒤 minigame.testStep 으로 넘긴다 · 판 1 · 캐치마인드 정답 공개 90초
       ...(R134_PART ? { GONGBANG: '1', SOLO: '1', BELT: '1', MINIGAME_TEST_STEP: '1', MINIGAME_PHASE_SCALE: '20', MINIGAME_PLAY_SCALE: '20', MINIGAME_MAX_ROUNDS: '1', DRAW_REVEAL_MS: '90000' } : {}),
       PORT: String(PORT),
@@ -1124,6 +1125,8 @@ const R133_PART = args.includes('--r133') ? 'all' : (args.find((a) => a.startsWi
 const R135_PART = args.includes('--r135') ? 'photos' : (args.find((a) => a.startsWith('--r135=')) ?? '').slice(7);
 /** ★★ R134 — 캐치마인드 · 미니게임 판(`--r134[=draw|mg|all]` · SHOT_DIR=r134 · R134_TAG=before|after) — scripts/ui-check-r134.mjs · 단계를 붙잡는 검사용 서버 값을 아래에서 넣는다 */
 const R134_PART = args.includes('--r134') ? 'all' : (args.find((a) => a.startsWith('--r134=')) ?? '').slice(7);
+/** ★★★ R138 — 찬종 12-03 피드백 + 샘플 12-03(`--r138=a|b|c|…|o` · 쉼표로 여럿 · SHOT_DIR=r138 · R138_TAG=before|after) — scripts/ui-check-r138.mjs · 서버 GONGBANG=1 SOLO=1 BELT=1 */
+const R138_PART = (args.find((a) => a.startsWith('--r138=')) ?? '').slice(7) || (args.includes('--r138') ? 'all' : '');
 /** ★ R042 D — 소리 전수 점검 (`--sound`): 클릭(PC)·터치 흉내(모바일)로 한 판 — 소리마다 호출·재생 경로를 본다 */
 const SOUND_ONLY = args.includes('--sound');
 // ★ R041 — 1536×864 = 15인치 FHD 125% (건우 노트북). lap2 = 같은 노트북 브라우저 안쪽 높이(주소창·탭을 뺀 추정치)
@@ -9882,7 +9885,7 @@ async function r073TourFlow(browser) {
   const t1 = await tourState(H);
   const w1 = await ringWraps(H, '#shop-btn');
   await snap(H, 'tour-1-pc');
-  record('★★★ R073 §C 새 계정 — 가입 선물 창 없음 · 로비에서 투어 ① 🎁 포인트샵 강조 · "가입 선물로 50P" · "지금 NP" · 말풍선 화면 안', !giftHome && t1?.step === 1 && w1 && /가입 선물로 50P/.test(t1.text) && /지금 \d+P/.test(t1.text) && t1.bubbleIn && !t1.gift, JSON.stringify({ giftHome, t1, w1 }));
+  record('★★★ R073 §C 새 계정 — (검사 아이디라 가입 선물 없음) · 로비에서 투어 ① 🎁 포인트샵 강조 · R138 A "포인트를 쓰는 곳"(선물 말은 첫 화면 창이 함) · "지금 NP" · 말풍선 화면 안', !giftHome && t1?.step === 1 && w1 && /포인트를 쓰는 곳/.test(t1.text) && !/가입 선물/.test(t1.text) && /지금 \d+P/.test(t1.text) && t1.bubbleIn && !t1.gift, JSON.stringify({ giftHome, t1, w1 }));
   // 덮인 곳은 눌리지 않는다(진짜 클릭 — 나가기 버튼)
   const cover = await realClick(H, 'button[aria-label="나가기"]');
   record('★★ R073 §C 투어 판이 다른 버튼을 덮는다(진짜 클릭이 판에 맞음 · 나가기 확인 안 뜸)', !cover.hit && (await H.evaluate("document.querySelector('.confirm-modal') === null")), JSON.stringify(cover));
@@ -11157,7 +11160,7 @@ async function r063Flow(browser) {
   await sleep(500);
   const shopLine = await H.evaluate("document.querySelector('.shop-points-sub')?.innerText ?? ''");
   const dotAfter = await H.evaluate("document.querySelector('#shop-btn [data-shop-dot]') !== null");
-  record('★★ E R066 가입 선물 창 "가입 선물 50P · 포인트샵" → [포인트샵 가기] 로 샵 · 빨간 점(열기 전 있음 · 연 뒤 없음) · 상점 설명 줄 없음', /가입 선물 50P/.test(toast) && /포인트샵/.test(toast) && dotBefore && !dotAfter && shopLine === '', JSON.stringify({ toast, dotBefore, dotAfter, shopLine, dotDiag }));
+  record('★★ E R066 가입 선물 창 "가입 선물 50P" → R138 A [뽑으러 가기] 로 샵 · 빨간 점(열기 전 있음 · 연 뒤 없음) · 상점 설명 줄 없음', /가입 선물 50P/.test(toast) && /뽑으러 가기/.test(toast) && dotBefore && !dotAfter && shopLine === '', JSON.stringify({ toast, dotBefore, dotAfter, shopLine, dotDiag }));
   await withPg((c) => c.query(`DELETE FROM point_grants WHERE account_id = $1 AND reason = 'signup'`, [hId]));
   // ── A 로그인 전 제보(m390) — 아이디 칸만 읽고 비밀번호는 안 읽는다
   const L = await newPage(browser, 'R063-anon', true);
@@ -13135,6 +13138,11 @@ try {
   if (R134_PART) {
     const m = await import('./ui-check-r134.mjs');
     await m.r134Flow({ browser, BASE, ROOT, sleep, snap, record, realClick, realType, signUp, setTheme, newPage, touchDevice, withPg, ACCOUNT_PREFIX }, R134_PART);
+    throw Object.assign(new Error('shots done'), { shotsDone: true });
+  }
+  if (R138_PART) {
+    const m = await import('./ui-check-r138.mjs');
+    await m.r138Flow({ browser, BASE, ROOT, sleep, snap, record, realClick, realClickAt, realType, signUp, setTheme, newPage, touchDevice, withPg, ACCOUNT_PREFIX, createRoom, cleanupAccounts }, R138_PART);
     throw Object.assign(new Error('shots done'), { shotsDone: true });
   }
   if (R135_PART) {
