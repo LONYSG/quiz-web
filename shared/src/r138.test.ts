@@ -11,3 +11,13 @@ describe('R138 E — 미니게임은 퀴즈 방식에서만', () => {
     expect(quizMinigamesOn({ minigames: true })).toBe(true);
   });
 });
+
+import { minigameReward } from './minigame.js';
+describe('R138 H — 미니게임 보상 최대 2', () => {
+  it('2명: 1위 2 · 3명 이상: 1위 2 · 2위 1 · 혼자 0', () => {
+    expect([1, 2].map((r) => minigameReward(r, 2))).toEqual([2, 0]);
+    for (const n of [3, 4, 5, 8]) expect([1, 2, 3, 4].map((r) => minigameReward(r, n))).toEqual([2, 1, 0, 0]);
+    expect(minigameReward(1, 1)).toBe(0);
+    for (let n = 1; n <= 10; n += 1) for (let r = 1; r <= n; r += 1) expect(minigameReward(r, n)).toBeLessThanOrEqual(2);
+  });
+});

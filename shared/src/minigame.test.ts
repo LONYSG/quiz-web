@@ -29,9 +29,9 @@ describe('등장 자리 — 10문제마다 · 마지막 뒤 없음 · 5~9 가운
 
 describe('보상 — 2명 · 3~4명 · 5명+ · 공동 · 혼자', () => {
   it('2명', () => expect([1, 2].map((r) => minigameReward(r, 2))).toEqual([2, 0]));
-  it('3~4명', () => expect([1, 2, 3, 4].map((r) => minigameReward(r, 4))).toEqual([3, 1, 0, 0]));
-  it('5명+', () => expect([1, 2, 3, 4].map((r) => minigameReward(r, 6))).toEqual([3, 2, 1, 0]));
-  it('공동 1위는 같은 점수', () => expect([minigameReward(1, 5), minigameReward(1, 5)]).toEqual([3, 3]));
+  it('3~4명 (R138 H 최대 2)', () => expect([1, 2, 3, 4].map((r) => minigameReward(r, 4))).toEqual([2, 1, 0, 0]));
+  it('5명+ (R138 H 최대 2)', () => expect([1, 2, 3, 4].map((r) => minigameReward(r, 6))).toEqual([2, 1, 0, 0]));
+  it('공동 1위는 같은 점수', () => expect([minigameReward(1, 5), minigameReward(1, 5)]).toEqual([2, 2]));
   it('혼자는 0', () => expect(minigameReward(1, 1)).toBe(0));
 });
 
@@ -99,7 +99,7 @@ describe('★★ R060 — 한 미니게임 안 동점은 공동 순위 (D-253)',
     const f = rankMinigameFinal([{ accountId: 'a', total: 4 }, { accountId: 'b', total: 4 }], 'none');
     expect(f.map((x) => minigameReward(x.rank, 2))).toEqual([2, 2]);
     const g = rankMinigameFinal([{ accountId: 'a', total: 9 }, { accountId: 'b', total: 9 }, { accountId: 'c', total: 9 }, { accountId: 'd', total: 1 }, { accountId: 'e', total: 0 }], 'none');
-    expect(g.map((x) => minigameReward(x.rank, 5))).toEqual([3, 3, 3, 0, 0]);
+    expect(g.map((x) => minigameReward(x.rank, 5))).toEqual([2, 2, 2, 0, 0]);
   });
   it("'timeSum'(어느 쪽?)은 시간 합이 작은 쪽 · 같으면 공동", () => {
     const f = rankMinigameFinal(

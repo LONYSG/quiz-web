@@ -6706,8 +6706,8 @@ async function mgRewardGame(host, others, key) {
   const rw = await withDb(async (c) =>
     (await c.query(`SELECT a.login_id, r.amount, r.rank FROM minigame_rewards r JOIN accounts a ON a.id = r.account_id WHERE r.run_id = $1 ORDER BY r.rank`, [runs[0].id])).rows,
   );
-  const want = members.map((_, i) => ({ id: members[i].loginId, amount: [3, 1, 0][i] ?? 0 })).filter((x) => x.amount > 0);
-  expect(`★★ ${key} 보상 — 3명: 1위 +3 · 2위 +1 (순서대로)`, rw.map((r) => [r.login_id, r.amount]), want.map((w) => [w.id, w.amount]));
+  const want = members.map((_, i) => ({ id: members[i].loginId, amount: [2, 1, 0][i] ?? 0 })).filter((x) => x.amount > 0); // ★ R138 H — 최대 2
+  expect(`★★ ${key} 보상 — 3명: 1위 +2 · 2위 +1 (순서대로 · R138 H)`, rw.map((r) => [r.login_id, r.amount]), want.map((w) => [w.id, w.amount]));
   await backToLobby(host, others);
   return runs[0].id;
 }
@@ -7505,7 +7505,7 @@ async function scenarioMgMinority() {
   expectTrue('★★ 바꾸기 — b4 는 마지막 선택(2) 으로 기록', of(b4).slice(0, 4).every((r) => r.input?.pick === 2), JSON.stringify(of(b4).map((r) => r.input)));
   expectTrue('★★★ 5판 모두 같은 수(3) → 전원 0', rows.filter((r) => r.round_index === 4).every((r) => r.points === 0));
   expectTrue('★★ 안 고름(b5) → 0 · submitted=false', of(b5).every((r) => r.points === 0 && !r.submitted));
-  log('\n[2] ★★ 퀴즈 판 — 3명 이상이면 자리에서 나온다 · 보상(b1 4점 · 1위 +3)');
+  log('\n[2] ★★ 퀴즈 판 — 3명 이상이면 자리에서 나온다 · 보상(b1 4점 · 1위 +2 — R138 H)');
   for (const b of [b4, b5]) {
     b.leave();
     await sleep(150);
@@ -7517,7 +7517,7 @@ async function scenarioMgMinority() {
   expect('★★ 3명 — 5문제 판 3번째 뒤 소수파', r3.map((r) => r.minigame_key), ['minority']);
   expect('★★★ R077 3명 → 선택지 1~2 (인원 − 1)', [...(b2.__choices?.values() ?? [])].pop(), '1,2');
   const rw = await withDb(async (c) => (await c.query(`SELECT a.login_id, r.amount FROM minigame_rewards r JOIN accounts a ON a.id = r.account_id WHERE r.run_id = $1 ORDER BY r.amount DESC`, [r3[0].id])).rows);
-  expect('★★ 보상 — 1위 b1 +3', rw.map((r) => [r.login_id, r.amount])[0], [b1.loginId, 3]);
+  expect('★★ 보상 — 1위 b1 +2(R138 H)', rw.map((r) => [r.login_id, r.amount])[0], [b1.loginId, 2]);
   await backToLobby(host, [b2, b3]);
   log('\n[3] ★★ 2명 방 — 자리 선정에서 빠진다(소수파만 골랐으면 그 자리 없음) · 골라 하기는 된다');
   b3.leave();
@@ -8390,7 +8390,7 @@ async function scenarioMgOnly() {
       [gid],
     )).rows.map((r) => [r.login_id, r.s]),
   );
-  expect('★★★ 보상(포인트) = 퀴즈 판 미니게임과 같다 — 3명 1위 +3 · 2위 +1 / 4명 1위 +3 · 2위 +1', rw, [[bots[0].loginId, 9], [bots[1].loginId, 3]]);
+  expect('★★★ 보상(포인트) = 퀴즈 판 미니게임과 같다 — R138 H 3명 · 4명 1위 +2 · 2위 +1', rw, [[bots[0].loginId, 6], [bots[1].loginId, 3]]);
   const fs = await withDb(async (c) => (await c.query(`SELECT a.login_id, p.final_score, p.final_rank, p.is_midgame_join FROM game_players p JOIN accounts a ON a.id = p.account_id WHERE p.game_id = $1 ORDER BY p.final_rank`, [gid])).rows);
   await sleep(300);
   expect('★★ game_players 최종 점수 · 순위(중간 입장 표시)', fs.map((r) => [r.login_id, r.final_score, r.final_rank, r.is_midgame_join]), [[bots[0].loginId, 10, 1, false], [bots[1].loginId, 7, 2, false], [bots[2].loginId, 4, 3, false], [late.loginId, 1, 4, true]]);

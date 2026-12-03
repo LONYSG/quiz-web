@@ -599,14 +599,15 @@ export function rankMinigameFinal(
 
 /**
  * ★★ 최종 순위 보상 (퀴즈 1문제 = 1점 기준 · 판 점수와 상점 포인트에 **모두** 들어간다).
- *   참가 2명: 1위 +2 · 3~4명: 1위 +3 · 2위 +1 · 5명 이상: 1위 +3 · 2위 +2 · 3위 +1. 공동 순위는 같은 점수.
+ *   ★★★ R138 H (찬종 12-03 "미니게임 보상 점수가 너무 큰거 같아. 최대 2점만") — 참가 2명: 1위 +2 · 3명 이상: 1위 +2 · 2위 +1. 공동 순위는 같은 점수.
+ *     (옛 R051: 3~4명 1위 +3 · 2위 +1 · 5명 이상 +3 · +2 · +1)
  *   ★ 판단: 참가 1명(혼자)은 보상 없음 — 겨룰 사람이 없다 (혼자 미니게임으로 포인트를 쌓지 않게).
  */
+export const MINIGAME_REWARD_MAX = 2;
 export function minigameReward(rank: number, participants: number): number {
   if (participants <= 1) return 0;
   if (participants === 2) return rank === 1 ? 2 : 0;
-  if (participants <= 4) return rank === 1 ? 3 : rank === 2 ? 1 : 0;
-  return rank === 1 ? 3 : rank === 2 ? 2 : rank === 3 ? 1 : 0;
+  return rank === 1 ? 2 : rank === 2 ? 1 : 0;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

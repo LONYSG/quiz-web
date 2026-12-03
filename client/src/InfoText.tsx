@@ -220,7 +220,7 @@ export default function InfoText({ view: viewP, onView, tab: tabP, onTab }: Prop
             <li>유튜브 기출 문제는 {VIDEO_POINTS}P예요(2배).</li>
             {site.solo && site.belt && <li>띠가 오르면 보너스 P예요.</li>}
             <li>팀전에서 이기면 보너스 P예요.</li>
-            <li>미니게임 1~3위는 보너스 P예요.</li>
+            <li>미니게임 1, 2위는 보너스 P예요(1위 +2 · 2위 +1).</li>
             <li>채택된 제보는 +{FEEDBACK_ADOPT_POINTS}P예요.</li>
           </ul>
         </div>

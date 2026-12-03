@@ -348,9 +348,9 @@ export default function MinigameStage({ socket, view, players, myAccountId, isHo
   );
 }
 
-/** ★ R060 — 보너스를 받는 순위(minigameReward — 둘 1위 · 3~4명 1 · 2위 · 5명 이상 1~3위). 둘이서 "1~3위" 로 적던 것 */
+/** ★ R060 — 보너스를 받는 순위(minigameReward — ★ R138 H: 둘 1위 · 셋 이상 1 · 2위) */
 function bonusRanks(n: number): string {
-  return n <= 2 ? '1위' : n <= 4 ? '1, 2위' : '1~3위';
+  return n <= 2 ? '1위' : '1, 2위';
 }
 
 function PlayView(props: { socket: Socket; view: MinigameView; serverNow: () => number; mobile: boolean }) {
