@@ -122,7 +122,7 @@ function fakeView(key: MinigameKey, phase: MinigamePhase, seed: number, over: La
         : {
             params: roundParams,
             playMs: quiz ? quiz.playMs : key === 'cake' ? 13000 : key === 'reaction' ? 5000 : key === 'typing' ? 30000 : key === 'circle' ? 8000 : 10000,
-            private: key === 'balance' ? { start: { top: 31, bottom: 70 } } : key === 'angle' ? { start: 58 } : quiz && sceneState === 'seen' ? { experienced: true } : null,
+            private: key === 'blackjack' ? { hand: ['AS', '6H'] } : key === 'balance' ? { start: { top: 31, bottom: 70 } } : key === 'angle' ? { start: 58 } : quiz && sceneState === 'seen' ? { experienced: true } : null,
             reveal: phase === 'roundResult' && quiz ? quiz.reveal : null,
             itemId: null,
           },
@@ -156,9 +156,7 @@ function fakeView(key: MinigameKey, phase: MinigamePhase, seed: number, over: La
     afterQuestionIndex: 10,
     receivedAt: performance.now() - (phase === 'play' ? playAgo : 0),
     lab:
-      key === 'balloon' && phase === 'play'
-        ? { elapsedMs: Number(new URLSearchParams(window.location.search).get('at') ?? 6500) }
-        : key === 'gauge' && phase === 'play'
+      key === 'gauge' && phase === 'play'
         ? { elapsedMs: Number(new URLSearchParams(window.location.search).get('at') ?? 700) }
         : key === 'photo' && phase === 'play'
         ? { elapsedMs: over.at ?? Number(new URLSearchParams(window.location.search).get('at') ?? 2000) }
@@ -315,20 +313,20 @@ function r052SceneBase(
   };
 }
 
-/** ★★ R054 — 풍선 · 연타 장면 (?state=popped 풍선 터짐) */
+/** ★★ R054 — 연타 장면 · ★★★ R138 M 블랙잭 장면(풍선 자리) */
 function r054Scene(key: MinigameKey) {
-  if (key !== 'balloon' && key !== 'tap') return null;
-  const popped = new URLSearchParams(window.location.search).get('state') === 'popped';
+  if (key !== 'blackjack' && key !== 'tap') return null;
   const row = (id: string, rank: number, points: number, extra: Record<string, unknown> | null, value: number | null, submitted = true) => ({ accountId: id, submitted, value, error: null, rank, points, extra });
-  if (key === 'balloon')
+  if (key === 'blackjack')
     return {
-      // ★ R063 — 펌프 규칙(딱 100 만점 · 넘으면 펑)
-      playMs: 12000,
-      params: { target: 100 },
-      reveal: {},
-      rows: popped
-        ? [row('lab3', 1, 4, { size: 100, popped: false }, 100), row('lab2', 2, 3, { size: 92, popped: false }, 92), row('lab1', 3, 0, { size: 108, popped: true }, 0), row('lab4', 3, 0, null, null, false)]
-        : [row('lab1', 1, 4, { size: 100, popped: false }, 100), row('lab3', 2, 3, { size: 92, popped: false }, 92), row('lab2', 3, 0, { size: 108, popped: true }, 0), row('lab4', 3, 0, null, null, false)],
+      playMs: 18000,
+      params: { dealerUp: 'KS', status: { lab1: 'playing', lab2: 'playing', lab3: 'stand', lab4: 'bust' }, rule: '' },
+      reveal: {
+        dealer: ['KS', '6H', '5D'],
+        hands: { lab1: ['AS', 'KH'], lab3: ['10S', '9C'], lab2: ['10D', '7C', 'AD'], lab4: ['9H', '8D', 'QS'] },
+        outcomes: { lab1: 'blackjack', lab3: 'push', lab2: 'lose', lab4: 'bust' },
+      },
+      rows: [row('lab1', 1, 2, { outcome: 'blackjack' }, 2), row('lab3', 2, 1, { outcome: 'push' }, 1), row('lab2', 3, 0, { outcome: 'lose' }, 0), row('lab4', 3, 0, { outcome: 'bust' }, 0)],
     };
   return {
     playMs: 10000,

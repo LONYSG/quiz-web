@@ -123,3 +123,48 @@ describe('R138 L — 초성 꼬리표(A-3)', () => {
     expect(wordHintTags('2002')).toEqual({ letters: 0, digits: 4 });
   });
 });
+
+import { bjDealerPlay, bjDeck, bjIsBlackjack, bjOutcome, bjTotalText, bjTotals } from './minigame/blackjack.js';
+import { minigameName, MINIGAMES } from './minigame.js';
+import { validateRoomSettings } from './settings.js';
+describe('R138 M — 블랙잭', () => {
+  it('덱 52장 · 겹침 없음 · 같은 시드 같은 순서', () => {
+    const d = bjDeck(42);
+    expect(d.length).toBe(52);
+    expect(new Set(d).size).toBe(52);
+    expect(bjDeck(42)).toEqual(d);
+    expect(bjDeck(43)).not.toEqual(d);
+  });
+  it('A 두 가지 합계 — A+6 = 7/17 · A+6+9 = 16 · A+K = 블랙잭 21 · A+A+9 = 21', () => {
+    expect(bjTotalText(['AS', '6H'])).toBe('7 / 17');
+    expect(bjTotalText(['AS', '6H', '9D'])).toBe('16');
+    expect(bjTotalText(['AS', 'KH'])).toBe('21');
+    expect(bjIsBlackjack(['AS', 'KH'])).toBe(true);
+    expect(bjTotalText(['AS', 'AH', '9D'])).toBe('21');
+    expect(bjTotals(['AS', 'AH', '9D']).best).toBe(21);
+    expect(bjTotalText(['KS', 'QH'])).toBe('20');
+    expect(bjTotalText(['AS', '5H'])).toBe('6 / 16');
+  });
+  it('딜러 — 16 이하 뽑기 · 17 이상(soft 17 포함) 멈춤', () => {
+    const q = ['5C', 'KD', '2H'];
+    expect(bjDealerPlay(['10S', '6H'], () => q.shift())).toEqual(['10S', '6H', '5C']);
+    expect(bjDealerPlay(['AS', '6H'], () => 'KD')).toEqual(['AS', '6H']); // soft 17 멈춤
+    expect(bjDealerPlay(['10S', '7H'], () => 'KD')).toEqual(['10S', '7H']);
+  });
+  it('승패 · 점수(블랙잭 · 이김 2 · 비김 1 · 짐 0)', () => {
+    expect(bjOutcome(['AS', 'KH'], ['10S', '9H'])).toEqual({ outcome: 'blackjack', points: 2 });
+    expect(bjOutcome(['AS', 'KH'], ['AD', 'QH'])).toEqual({ outcome: 'push', points: 1 });
+    expect(bjOutcome(['10S', '9H'], ['AD', 'QH'])).toEqual({ outcome: 'lose', points: 0 });
+    expect(bjOutcome(['10S', '9H', '5D'], ['10D', '6H', 'KC'])).toEqual({ outcome: 'bust', points: 0 });
+    expect(bjOutcome(['10S', '8H'], ['10D', '6H', 'KC'])).toEqual({ outcome: 'win', points: 2 });
+    expect(bjOutcome(['10S', '8H'], ['10D', '8C'])).toEqual({ outcome: 'push', points: 1 });
+    expect(bjOutcome(['10S', '7H'], ['10D', '8C'])).toEqual({ outcome: 'lose', points: 0 });
+  });
+  it('풍선 불기 → 블랙잭(목록 · 저장 설정 · 옛 기록 이름)', () => {
+    expect(MINIGAMES.some((m) => (m.key as string) === 'balloon')).toBe(false);
+    expect(minigameName('balloon')).toBe('풍선 불기(끝남)');
+    expect(minigameName('blackjack')).toBe('블랙잭');
+    const v = validateRoomSettings({ questionCount: 20, minigames: true, minigameKeys: ['balloon', 'tap'] });
+    expect(v.ok && v.settings.minigameKeys.includes('blackjack') && !v.settings.minigameKeys.includes('balloon' as never)).toBe(true);
+  });
+});

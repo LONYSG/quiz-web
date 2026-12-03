@@ -22,8 +22,6 @@ import {
   minorityControlsPc,
   minorityLine,
   type BalanceKind,
-  BALLOON_PUMP_MAX,
-  BALLOON_PUMP_MIN,
   MANY_PLAY_SEC,
   TAP_PLAY_MS,
   TYPING_PLAY_MS,
@@ -51,7 +49,8 @@ import { isReportOpen } from '../reportGuard.js';
 import WhichPick from './WhichPick.js';
 import PhotoYear from './PhotoYear.js';
 import { GaugeStop, MinorityPick, OddOneGrid, twemoji } from './R053Games.js';
-import { BalloonArt, BalloonBlow, TapRush } from './R054Games.js';
+import { TapRush } from './R054Games.js';
+import { BlackjackArt, BlackjackPlay, BlackjackResult } from './Blackjack.js';
 import { BingoPlay, BingoReveal, OrderPick, OrderReveal, orderBingoValueText } from './OrderBingo.js';
 import { ChoiceAnswers, ChoicePick, ChoiceReveal, ManyFinalReport, ManyReveal, ManyTalk, UniquePick, UniqueReveal, rememberRound, topicValueText } from './TopicGames.js';
 import { MINIGAME_ICONS } from './MinigameCatalog.js';
@@ -89,16 +88,16 @@ const PLAY = {
   minority: MinorityPick,
   oddone: OddOneGrid,
   gauge: GaugeStop,
-  // ★ R054
-  balloon: BalloonBlow,
+  // ★ R054 · ★★★ R138 M 풍선 → 블랙잭(판 화면은 아래에서 따로 — 이름 · 내 계정이 필요)
+  blackjack: () => null,
   tap: TapRush,
 } as const;
-const R053_KEYS = new Set(['minority', 'oddone', 'gauge', 'balloon', 'tap']);
+const R053_KEYS = new Set(['minority', 'oddone', 'gauge', 'tap']);
 const QUIZ_KEYS = new Set(['price', 'worldprice', 'photo', 'estimate', 'which', 'photoyear']);
 /** 진행 중 "n / m명 …" 의 말 */
 const TOPIC_KEYS = new Set(['many', 'unique', 'choice']);
 const ORDER_BINGO = new Set(['order', 'bingo']);
-const SUBMIT_WORD: Record<keyof typeof PLAY, string> = { ox: '고름', song: '맞힘', songyear: '냄', bingo: '부름', order: '고름', many: '참여', unique: '냄', choice: '고름', cake: '누름', balance: '확정', reaction: '누름', typing: '완성', circle: '그림', angle: '확정', price: '냄', worldprice: '냄', photo: '맞힘', estimate: '냄', which: '고름', photoyear: '냄', minority: '고름', oddone: '찾음', gauge: '멈춤', balloon: '멈춤', tap: '참여' }; // ★ R066 — 연타는 누르기 시작한 사람(D-276)
+const SUBMIT_WORD: Record<keyof typeof PLAY, string> = { ox: '고름', song: '맞힘', songyear: '냄', bingo: '부름', order: '고름', many: '참여', unique: '냄', choice: '고름', cake: '누름', balance: '확정', reaction: '누름', typing: '완성', circle: '그림', angle: '확정', price: '냄', worldprice: '냄', photo: '맞힘', estimate: '냄', which: '고름', photoyear: '냄', minority: '고름', oddone: '찾음', gauge: '멈춤', blackjack: '멈춤', tap: '참여' }; // ★ R066 — 연타는 누르기 시작한 사람(D-276)
 
 interface Props {
   socket: Socket;
@@ -281,7 +280,8 @@ export default function MinigameStage({ socket, view, players, myAccountId, isHo
       {view.key === 'typing' && (view.phase === 'ready' || view.phase === 'play') && (
         <TypingRace socket={socket} view={view} serverNow={serverNow} mobile={mobile} />
       )}
-      {view.phase === 'play' && view.key !== 'typing' && <PlayView socket={socket} view={view} serverNow={serverNow} mobile={mobile} />}
+      {view.phase === 'play' && view.key === 'blackjack' && <BlackjackPlay socket={socket} view={view} serverNow={serverNow} mobile={mobile} nameOf={nameOf} myAccountId={myAccountId} />}
+      {view.phase === 'play' && view.key !== 'typing' && view.key !== 'blackjack' && <PlayView socket={socket} view={view} serverNow={serverNow} mobile={mobile} />}
 
       {/* ★ R080 — 많이 말하기는 남의 참여도 안 보인다(D-330 ⑺ "남의 개수도 안 보임") */}
       {/* ★ R084 — 노래 맞히기도 남의 진행이 안 보인다 */}
@@ -291,7 +291,9 @@ export default function MinigameStage({ socket, view, players, myAccountId, isHo
         </p>
       )}
 
-      {view.phase === 'roundResult' && lastResult && (
+      {/* ★★★ R138 M — 블랙잭 결과는 딜러 뒤집기 + 이긴 순 줄(표 대신) */}
+      {view.phase === 'roundResult' && lastResult && view.key === 'blackjack' && <BlackjackResult view={view} myAccountId={myAccountId} nameOf={nameOf} />}
+      {view.phase === 'roundResult' && lastResult && view.key !== 'blackjack' && (
         <RoundResult view={view} result={lastResult} myAccountId={myAccountId} nameOf={nameOf} />
       )}
 
@@ -423,8 +425,8 @@ function readyDesc(view: MinigameView): string {
       return `${String(p.size ?? '')} × ${String(p.size ?? '')} 격자`;
     case 'gauge':
       return p.hidden ? '가운데가 가려져요 — 감으로!' : `왕복 ${(Number(p.periodMs ?? 0) / 1000).toFixed(1)}초`;
-    case 'balloon':
-      return '딱 100 — 넘으면 펑!';
+    case 'blackjack':
+      return '21에 가깝게 — 넘으면 짐!';
     case 'tap':
       return `${TAP_PLAY_MS / 1000}초 — 최대한 많이!`; // ★ R102
   }
@@ -498,8 +500,8 @@ function RulesArt({ k }: { k: MinigameView['key'] }) {
     }
     case 'minority':
     case 'oddone':
-    case 'balloon':
-      return <BalloonArt pct={180} />;
+    case 'blackjack':
+      return <BlackjackArt />;
     case 'tap':
     case 'gauge': {
       const I = { minority: Users, oddone: ScanSearch, gauge: Crosshair, tap: Hand }[k];
@@ -567,7 +569,6 @@ function RoundResult({
     if (view.key === 'minority') return r.extra?.pick ? `${String(r.extra.pick)}${r.extra.win ? ' 소수파!' : ''}` : '안 고름';
     if (view.key === 'oddone') return r.value !== null && r.submitted ? `${(r.value / 1000).toFixed(2)}초${r.extra?.wrong ? ` (+${Number(r.extra.wrong) * 2})` : ''}` : r.extra?.wrong ? `못 찾음 (${String(r.extra.wrong)}번 틀림)` : '못 찾음';
     if (view.key === 'gauge') return r.value !== null ? `${formatMinigameValue(r.value, d)}%` : '안 누름';
-    if (view.key === 'balloon') return r.extra?.popped ? `펑! (${Number(r.extra.size ?? 0)})` : r.value !== null && r.submitted ? `${r.value}${r.value === 100 ? ' 만점' : ''}` : '안 붊';
     if (view.key === 'tap') return r.value !== null ? `${r.value}번` : '안 누름';
     // ★ R051 — 번개손 실격 · 타자 미완은 값 대신 이유 (submitted 가 false 여도 진행률은 보인다)
     if (view.key === 'reaction' && r.extra?.foul) return r.extra.foul === 'fake' ? `속음(${fakeName(String(r.extra.fakeKind))})` : '성급!';
@@ -924,21 +925,6 @@ function R053Result({ view, mine, decimals }: { view: MinigameView; mine: Miniga
           ))}
         </div>
         <p className="mg-r051-big mono">{mine?.value !== null && mine?.value !== undefined && mine.submitted ? `${(mine.value / 1000).toFixed(2)}초` : '—'}</p>
-      </div>
-    );
-  }
-  if (view.key === 'balloon') {
-    const popped = mine?.extra?.popped === true;
-    return (
-      <div className="mg-r051-result balloon-result">
-        <div className="balloon-box small">
-          <BalloonArt pct={100 + Number(mine?.extra?.size ?? 0) * 1.6} popped={popped} />
-        </div>
-        <p className="mg-r051-big mono">{mine && mine.submitted ? (popped ? `펑! (${Number(mine.extra?.size ?? 0)})` : `${mine.value ?? 0}${mine.value === 100 ? ' 만점!' : ''}`) : '—'}</p>
-        {/* ★ R068 (찬종 #54) — 점수 규칙 한 줄 */}
-        <p className="dim balloon-rule" data-balloon-rule data-wrap-ok>
-          펌프 한 번에 {Number(view.round?.params?.pumpMin ?? BALLOON_PUMP_MIN)}~{Number(view.round?.params?.pumpMax ?? BALLOON_PUMP_MAX)}, 100 에 가까울수록 높은 순위예요. 넘으면 0점
-        </p>
       </div>
     );
   }

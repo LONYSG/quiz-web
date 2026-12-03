@@ -75,14 +75,19 @@ import {
   minorityChoices,
   minorityResult,
   oddoneRounds,
-  BALLOON_MAX_PUMPS,
-  BALLOON_PUMP_MAX,
-  BALLOON_PUMP_MIN,
-  BALLOON_PUMP_MS,
-  BALLOON_TARGET,
   TAP_MAX_PER_SEC,
+  BJ_PLAY_MS,
+  BJ_RESULT_MS,
+  BJ_RULE_LINE,
+  bjDealerPlay,
+  bjDeck,
+  bjIsBlackjack,
+  bjOutcome,
+  bjTotals,
+  type BjCard,
+  type BjOutcome,
+  type BjStatus,
   TAP_PLAY_MS,
-  balloonAfter,
 } from '@quiz/shared';
 import type { QuizData, QuizItem } from '../db/minigameItems.js';
 import type { TopicStore } from '../db/topics.js';
@@ -872,41 +877,82 @@ const gauge: MinigameDef = {
 // ★★★ R054 — 풍선 불기 · 연타 10초
 // ─────────────────────────────────────────────────────────────────────────────
 
-// ★★ R063 (D-261) 풍선 — 펌프 규칙(블랙잭 꼴): 입력 { pumps: n, stop? } — n 은 하나씩만 늘 수 있다.
-//   바람은 판 시드 + 계정으로 서버가 정한 순서(balloonAfter) — 누르면 그 사람에게만 바로 알린다(feedback) · 펑 · 그만이면 확정.
-//   12초가 지나면 마지막 값(provisional)을 그대로 쓴다(engine 마감 규칙).
-const balloon: MinigameDef = {
-  key: 'balloon',
-  info: minigameInfo('balloon'),
-  buildRounds(seed) {
-    return [0, 1, 2].map((i) => ({
-      itemKey: `balloon-${i + 1}`,
-      params: { target: BALLOON_TARGET, pumpMin: BALLOON_PUMP_MIN, pumpMax: BALLOON_PUMP_MAX },
-      playMs: BALLOON_PUMP_MS,
-      seed: seed + i,
-    }));
+// ★★★ R138 M — 블랙잭(풍선 불기 자리 · shared minigame/blackjack.ts 규칙)
+//   판 하나 · 52장 한 벌을 시드로 섞어 판을 만들 때 나눈다(딜러 두 장 · 참가자마다 두 장 · 참가 순서) — 나머지 덱 · 딜러 숨긴 카드 · 남의 손은
+//   secret 에만(뒤집기 전까지 화면에 안 보낸다) · 공개 = 딜러 보이는 한 장 + 사람마다 상태(뽑는 중 · 멈춤 · 버스트 · 블랙잭).
+//   입력 { act: 'hit' | 'stand', n: 지금 손 장수 } — 한 장 더는 같은 덱에서(먼저 온 순서) · 21 넘으면 버스트(확정) · 21 이면 저절로 멈춤 ·
+//   시간 끝 = 지금 손으로 멈춤(엔진 마감 규칙 · 안 낸 사람도 finalizeRound 가 두 장으로 계산). 판 점수 = 블랙잭 · 이김 2 · 비김 1 · 짐 0.
+type BjSecret = { deck: BjCard[]; ptr: number; dealer: BjCard[]; hands: Record<string, BjCard[]> };
+const bjSecretOf = (spec: RoundSpec) => spec.secret as BjSecret;
+const bjStatusOf = (spec: RoundSpec) => spec.params.status as Record<string, BjStatus>;
+const blackjack: MinigameDef = {
+  key: 'blackjack',
+  info: minigameInfo('blackjack'),
+  buildRounds(seed, ctx) {
+    const deck = bjDeck(seed);
+    let ptr = 0;
+    const take = () => deck[ptr++]!;
+    const dealer = [take(), take()];
+    const hands: Record<string, BjCard[]> = {};
+    const status: Record<string, BjStatus> = {};
+    for (const a of ctx.participants) {
+      hands[a] = [take(), take()];
+      status[a] = bjIsBlackjack(hands[a]!) ? 'blackjack' : 'playing';
+    }
+    return [{ itemKey: 'blackjack-1', params: { dealerUp: dealer[0], status, rule: BJ_RULE_LINE }, secret: { deck, ptr, dealer, hands } satisfies BjSecret, playMs: BJ_PLAY_MS, resultMs: BJ_RESULT_MS, seed }];
+  },
+  privateFor(spec, accountId) {
+    const hand = bjSecretOf(spec).hands[accountId];
+    return hand ? { hand } : null;
+  },
+  skipWait(spec, accountId) {
+    return bjStatusOf(spec)[accountId] === 'blackjack';
   },
   parseInput(raw, spec, ctx) {
     const obj = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : null;
-    const n = num(obj?.pumps);
-    const stop = obj?.stop === true;
-    const prevN = Number(ctx.prev?.input?.pumps ?? 0);
-    if (n === null || !Number.isInteger(n) || n < 0 || n > BALLOON_MAX_PUMPS) return null;
-    // 하나씩만 늘린다(그만은 같은 수) · 너무 빠른 펌프(0.08초 미만 간격)는 받지 않는다
-    if (stop ? n !== prevN : n !== prevN + 1) return null;
-    if (!stop && n > Math.ceil(ctx.serverElapsedMs / 80) + 1) return null;
     const who = ctx.accountId ?? '';
-    const r = balloonAfter(spec.seed, who, n);
-    const final = stop || r.popped;
+    const sec = bjSecretOf(spec);
+    const hand = sec.hands[who];
+    const status = bjStatusOf(spec);
+    if (!hand || status[who] !== 'playing') return null;
+    const act = obj?.act;
+    // 지금 손 장수와 맞아야 받는다(같은 단추 두 번 · 늦게 온 것 — 한 장씩만)
+    if ((act !== 'hit' && act !== 'stand') || num(obj?.n) !== hand.length) return null;
+    if (act === 'hit') {
+      if (ctx.serverElapsedMs > spec.playMs + 1500) return null;
+      const c = sec.deck[sec.ptr];
+      if (!c) return null;
+      sec.ptr += 1;
+      hand.push(c);
+    }
+    const t = bjTotals(hand);
+    const bust = t.hard > 21;
+    const final = act === 'stand' || bust || t.best === 21;
+    if (final) status[who] = bust ? 'bust' : 'stand';
     return {
-      input: { pumps: n, total: r.total, popped: r.popped, stop },
-      value: r.popped ? 0 : r.total,
+      input: { act, cards: [...hand] },
+      value: null, // 판 끝(finalizeRound)에 딜러와 견줘 정한다
       error: null,
       elapsedMs: ctx.serverElapsedMs,
-      extra: { size: r.total, popped: r.popped, pumps: n },
+      extra: { total: t.best, bust },
       provisional: !final,
-      feedback: { pumps: n, total: r.total, add: r.last, popped: r.popped, stop },
+      feedback: { hand: [...hand], status: status[who] },
     };
+  },
+  finalizeRound(spec) {
+    const sec = bjSecretOf(spec);
+    const status = bjStatusOf(spec);
+    // 딜러 — 숨긴 카드를 뒤집고 16 이하면 뽑고 17 이상이면 멈춤(모두 버스트여도 규칙대로 뒤집는다 — 화면이 보여 준다)
+    const dealer = bjDealerPlay(sec.dealer, () => sec.deck[sec.ptr++]);
+    const values = new Map<string, { value: number | null; extra?: Record<string, unknown> }>();
+    const outcomes: Record<string, BjOutcome> = {};
+    for (const [a, hand] of Object.entries(sec.hands)) {
+      if (status[a] === 'playing') status[a] = 'stand'; // 시간 끝 = 지금 손으로 멈춤
+      const o = bjOutcome(hand, dealer);
+      outcomes[a] = o.outcome;
+      values.set(a, { value: o.points, extra: { outcome: o.outcome, total: bjTotals(hand).best, cards: [...hand] } });
+    }
+    return { values, reveal: { dealer, dealerTotal: bjTotals(dealer).best, hands: sec.hands, outcomes } };
   },
 };
 
@@ -938,4 +984,4 @@ const tap: MinigameDef = {
   },
 };
 
-export const MINIGAME_DEFS: Record<MinigameKey, MinigameDef> = { ...MINIGAME_DEFS_PHYSICAL, ox, song, songyear, bingo, order, many, unique, choice, price, worldprice, photo, estimate, which, photoyear, minority, oddone, gauge, balloon, tap };
+export const MINIGAME_DEFS: Record<MinigameKey, MinigameDef> = { ...MINIGAME_DEFS_PHYSICAL, ox, song, songyear, bingo, order, many, unique, choice, price, worldprice, photo, estimate, which, photoyear, minority, oddone, gauge, blackjack, tap };

@@ -582,6 +582,45 @@ async function partL(ctx) {
   G.close();
 }
 
+/** M 블랙잭 화면(실험실 장면 — 판 · 결과 · ★ 스크롤 · 판 안 넘침은 실제 방에서 `R134_KEYS=blackjack ui-check --r134=mg` 가 잰다 — 실험실 쪽 페이지 스크롤은 표에만) — 휴대폰 3크기 + PC · 규칙 줄 · A 두 가지 합계 · 단추 화면 안 · 스크롤 없음 · 결과 줄 이긴 순 */
+async function partM(ctx) {
+  const { browser, BASE, ROOT, sleep, record, newPage, signUp, snap, touchDevice } = ctx;
+  const rows = ['| 크기 | 단계 | 규칙 줄 | 합계 | 단추 아래 끝 ≤ 화면 | 단추 높이 | 페이지 스크롤 | 결과 줄 차례 |', '|---|---|---|---|---|---|---|---|'];
+  const P = await newPage(browser, 'r138m', true);
+  await P.setViewport(1280, 720);
+  await signUp(P, 'mh', '블랙잭');
+  for (const sz of [{ w: 360, h: 600, n: 'm360s', m: true }, { w: 360, h: 640, n: 'm360g', m: true }, { w: 390, h: 844, n: 'm390', m: true }, { w: 1280, h: 720, n: 'pc', m: false }]) {
+    await touchDevice(P, sz.w, sz.h, sz.m);
+    for (const phase of ['play', 'roundResult']) {
+      await P.goto(`${BASE}/lab/minigame?scene=1&key=blackjack&phase=${phase}`);
+      await P.waitFor(phase === 'play' ? "document.querySelector('[data-bj-stage]') !== null" : "document.querySelector('[data-bj-rows]') !== null", 8000).catch(() => false);
+      await sleep(phase === 'play' ? 500 : 2200);
+      const m = JSON.parse(await P.evaluate(`JSON.stringify((() => {
+        const r = (sel) => { const e = document.querySelector(sel); if (!e) return null; const b = e.getBoundingClientRect(); return { t: Math.round(b.top), b: Math.round(b.bottom), h: Math.round(b.height) }; };
+        const btns = [...document.querySelectorAll('.bj-actions button')].map((x) => x.getBoundingClientRect());
+        return {
+          rule: document.querySelector('[data-bj-rule]')?.innerText ?? null,
+          sum: document.querySelector('.bj-me [data-bj-sum]')?.innerText ?? null,
+          note: document.querySelector('.bj-me .bj-sum-note')?.innerText ?? null,
+          btnBottom: btns.length ? Math.round(Math.max(...btns.map((b) => b.bottom))) : null,
+          btnH: btns.length ? Math.round(Math.min(...btns.map((b) => b.height))) : null,
+          page: document.scrollingElement.scrollHeight - innerHeight,
+          order: [...document.querySelectorAll('[data-bj-outcome]')].map((e) => e.dataset.bjOutcome),
+          dealer: document.querySelectorAll('.bj-result .bj-dealer .pc-card:not(.back)').length,
+          ih: innerHeight,
+        };
+      })())`));
+      rows.push(`| ${sz.w}×${sz.h} | ${phase} | ${m.rule ? '있음' : '—'} | ${m.sum ?? '—'}${m.note ? ` (${m.note})` : ''} | ${m.btnBottom ?? '—'} ≤ ${m.ih} | ${m.btnH ?? '—'} | ${m.page} | ${m.order.join(' → ') || '—'} |`);
+      if (phase === 'play') record(`★★★ R138 M — ${sz.w}×${sz.h} 블랙잭 판: 규칙 줄 · A 두 가지 합계 "7 / 17" + 작은 글 · [한 장 더][멈춤] 화면 안(≥ 44px)`, !!m.rule && m.sum === '7 / 17' && /1로 치면 7/.test(m.note ?? '') && m.btnBottom !== null && m.btnBottom <= m.ih && m.btnH >= 44, JSON.stringify(m));
+      else record(`★★★ R138 M — ${sz.w}×${sz.h} 블랙잭 결과: 딜러 세 장 다 뒤집힘 · 줄 = 블랙잭 → 비김 → 짐 → 버스트`, m.dealer === 3 && m.order.join(',') === 'blackjack,push,lose,bust', JSON.stringify(m));
+      await snap(P, `m-${phase}-${TAG()}-${sz.w}x${sz.h}`);
+    }
+  }
+  table(ROOT, 'm', rows);
+  console.log(rows.join('\n'));
+  P.close();
+}
+
 export async function r138Flow(ctx, partArg) {
   const parts = partArg === 'all' ? ['a'] : partArg.split(',');
   for (const p of parts) {
@@ -594,6 +633,7 @@ export async function r138Flow(ctx, partArg) {
     else if (p === 'i') await partI(ctx);
     else if (p === 'j') await partJ(ctx);
     else if (p === 'l') await partL(ctx);
+    else if (p === 'm') await partM(ctx);
     else ctx.record(`R138 — 모르는 부분 ${p}`, false);
   }
 }

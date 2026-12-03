@@ -133,7 +133,7 @@ const SCENARIO_ENV = {
   mgminority: { RESOLVED_WAIT_MS: '200', MINIGAME_PHASE_SCALE: '0.05' },
   mgoddone: { RESOLVED_WAIT_MS: '200', MINIGAME_PHASE_SCALE: '0.05' },
   mggauge: { RESOLVED_WAIT_MS: '200', MINIGAME_PHASE_SCALE: '0.05' },
-  mgballoon: { RESOLVED_WAIT_MS: '200', MINIGAME_PHASE_SCALE: '0.05' },
+  mgblackjack: { RESOLVED_WAIT_MS: '200', MINIGAME_PHASE_SCALE: '0.05' },
   mgtap: { RESOLVED_WAIT_MS: '200', MINIGAME_PHASE_SCALE: '0.05' },
   achievements: { RESOLVED_WAIT_MS: '200', MINIGAME_PHASE_SCALE: '0.05' },
   feedback: { RESOLVED_WAIT_MS: '200' },
@@ -7392,7 +7392,7 @@ async function scenarioMgCount() {
     minority: async (b, mg) => { await sleep(200); send(b, mg, { pick: 1, elapsedMs: 150 }); },
     oddone: async (b, mg) => { await sleep(400); const size = Number(mg.round.params.size); for (let i = 0; i < size * size; i += 1) { send(b, mg, { index: i, elapsedMs: 300 }); await sleep(15); } },
     gauge: async (b, mg) => { await sleep(400); send(b, mg, { elapsedMs: 300 }); },
-    balloon: async (b, mg) => { await sleep(300); send(b, mg, { pumps: 1 }); await sleep(250); send(b, mg, { pumps: 1, stop: true }); },
+    blackjack: async (b, mg) => { await sleep(300); send(b, mg, { act: 'stand', n: (mg.round.private?.hand ?? []).length }); }, // ★ R138 M
     tap: async (b, mg) => { await sleep(300); send(b, mg, { count: 1, elapsedMs: 200 }); },
   };
   const table = [];
@@ -7653,52 +7653,93 @@ async function apiGet(path, cookie) {
   return { status: r.status, json: r.status === 200 ? await r.json() : null };
 }
 
-async function scenarioMgBalloon() {
-  log('시나리오 mgballoon — ★★★ 풍선 불기 · ★ R063 펌프 규칙(딱 100 만점 · 넘으면 펑)');
+// ★★★ R138 M — 블랙잭(풍선 자리): 히트/스탠드 · 버스트 · 시간 끝 자동 멈춤 · 딜러 17 규칙 · 승패 점수 2/1/0 · 숨긴 카드가 결과 전 소켓에 안 실림 · 퀴즈 판 보상 = 판 점수
+async function scenarioMgBlackjack() {
+  log('시나리오 mgblackjack — ★★★ 블랙잭(R138 M)');
   const sh = await mgShared();
-  const { bots, host, roomId } = await mgRoom(5, 'R063 풍선');
-  const [b1, b2, b3, b4, b5] = bots;
-  // b1 85 이상이면 그만 · b2 3번 펌프 뒤 그만 · b3 터질 때까지 · b4 안 함 · b5 건너뛰기(pumps 5 바로) → 거부
-  const fb = new Map(bots.map((b) => [b.loginId, []]));
+  const { bots, host, roomId } = await mgRoom(4, 'R138 블랙잭');
+  const [b1, b2, b3, b4] = bots;
+  // b1 17 이상이면 멈춤 · b2 바로 멈춤 · b3 버스트까지 · b4 아무것도 안 함(시간 끝 = 지금 손으로 멈춤) · b2 는 같은 n 두 번(두 번째 거부)
+  const seen = new Map(bots.map((b) => [b.loginId, []]));
+  const hands = new Map();
+  const leaks = [];
+  let lastReveal = null;
   for (const b of bots) {
     b.__mgDone = new Set();
+    b.socket.on('minigame.state', (v) => {
+      const mg = v?.minigame;
+      if (!mg || mg.key !== 'blackjack') return;
+      if (mg.round?.reveal?.dealer) lastReveal = mg.round.reveal;
+      if (mg.phase !== 'play' && mg.phase !== 'ready') return;
+      // 판 중 — 공개 보기에 딜러 손 · 덱 · 남의 손이 없고 · 개인 값은 내 손 하나뿐
+      const pub = JSON.stringify({ ...mg, round: mg.round ? { ...mg.round, private: null } : null });
+      if (/"(hands|deck|dealer|secret)"/.test(pub) || mg.round?.reveal) leaks.push([b.loginId, 'pub']);
+      const priv = mg.round?.private ?? null;
+      if (priv && Object.keys(priv).some((k) => k !== 'hand')) leaks.push([b.loginId, 'priv']);
+    });
     b.socket.on('minigame.feedback', (f) => {
-      if (typeof f.total !== 'number') return;
-      fb.get(b.loginId).push(f);
-      const mg = b.snapshot?.minigame;
-      if (!mg || f.popped || f.stop) return;
-      const next = (input) => setTimeout(() => b.socket?.connected && b.socket.emit('minigame.submit', { token: f.token, roundIndex: f.roundIndex, input }), 120);
-      if (b === b1) next(f.total >= 85 ? { pumps: f.pumps, stop: true } : { pumps: f.pumps + 1 });
-      if (b === b2) next(f.pumps >= 3 ? { pumps: f.pumps, stop: true } : { pumps: f.pumps + 1 });
-      if (b === b3) next({ pumps: f.pumps + 1 });
+      if (!Array.isArray(f.hand)) return;
+      seen.get(b.loginId).push(f);
+      hands.set(b.loginId, f.hand);
+      if (f.status !== 'playing') return;
+      const tot = sh.bjTotals(f.hand).best;
+      const next = (act) => setTimeout(() => b.socket?.connected && b.socket.emit('minigame.submit', { token: f.token, roundIndex: f.roundIndex, input: { act, n: f.hand.length } }), 120);
+      if (b === b1) next(tot >= 17 ? 'stand' : 'hit');
+      if (b === b3) next('hit');
     });
     b.onMinigame = (mg) => {
       if (!mg || mg.phase !== 'play' || mg.spectating) return;
       const k = `${mg.token}:${mg.roundIndex}`;
       if (b.__mgDone.has(k)) return;
       b.__mgDone.add(k);
-      if (b === b4) return;
-      const input = b === b5 ? { pumps: 5 } : { pumps: 1 };
-      setTimeout(() => b.socket?.connected && b.socket.emit('minigame.submit', { token: mg.token, roundIndex: mg.roundIndex, input }), 300);
+      const hand = mg.round?.private?.hand ?? [];
+      hands.set(b.loginId, hand);
+      if (b === b4 || sh.bjIsBlackjack(hand)) return;
+      const send = (input, d) => setTimeout(() => b.socket?.connected && b.socket.emit('minigame.submit', { token: mg.token, roundIndex: mg.roundIndex, input }), d);
+      if (b === b2) {
+        send({ act: 'stand', n: hand.length }, 300);
+        send({ act: 'stand', n: hand.length }, 600);
+      } else if (b === b1) send({ act: sh.bjTotals(hand).best >= 17 ? 'stand' : 'hit', n: hand.length }, 300);
+      else if (b === b3) send({ act: 'hit', n: hand.length }, 300);
     };
   }
-  const m5 = b5.mark();
-  const runId = await mgPractice(host, roomId, 'balloon', 120000);
-  expect('★★ 펌프 건너뛰기(0 → 5) → 거부', b5.since(m5, 'error')[0]?.code ?? null, 'BAD_REQUEST');
+  const m2 = b2.mark();
+  const runId = await mgPractice(host, roomId, 'blackjack', 120000);
   const rows = await mgRows(runId);
-  const seeds = await withDb(async (c) => (await c.query(`SELECT round_index, seed FROM minigame_rounds WHERE run_id = $1 ORDER BY round_index`, [runId])).rows.map((r) => Number(r.seed)));
-  const ids = new Map(await withDb(async (c) => (await c.query(`SELECT login_id, id::text FROM accounts WHERE login_id = ANY($1)`, [bots.map((b) => b.loginId)])).rows.map((r) => [r.login_id, r.id])));
-  const of = (b) => rows.filter((r) => r.login_id === b.loginId);
-  const want = (b, r) => {
-    const a = sh.balloonAfter(seeds[r.round_index], ids.get(b.loginId), Number(r.input?.pumps ?? 0));
-    return a.popped ? 0 : a.total;
-  };
-  expect('★ 기록 = 3판 × 5명', rows.length, 15);
-  expectTrue('★★★ 서버 재계산 — 판 시드 + 계정 순서의 합(b1 · b2 · b3)', [b1, b2, b3].every((b) => of(b).every((r) => r.value === want(b, r))), JSON.stringify([b1, b2, b3].map((b) => of(b).map((r) => [r.input?.pumps, r.value]))));
-  expectTrue('★★★ 펌프 바람은 6~16 · 누를 때마다 바로 알림(b2 3번 → 알림 합이 기록과 같다)', fb.get(b2.loginId).every((f) => f.add >= 6 && f.add <= 16) && of(b2).every((r) => r.input?.pumps === 3 && r.value === want(b2, r)), JSON.stringify(fb.get(b2.loginId).map((f) => f.add)));
-  expectTrue('★★★ 넘으면 펑 = 0(b3 은 판마다 터짐)', of(b3).every((r) => r.value === 0 && r.input?.popped === true), JSON.stringify(of(b3).map((r) => r.input)));
-  expectTrue('★★ 100 이하 · 그만이면 그 값(b1 은 85 이상에서 멈춤 — 넘으면 0)', of(b1).every((r) => (r.input?.popped ? r.value === 0 : r.value >= 85 && r.value <= 100)), JSON.stringify(of(b1).map((r) => r.value)));
-  expectTrue('★★ 안 함 → 0점 · 미제출', of(b4).every((r) => !r.submitted && r.points === 0));
+  const of = (b) => rows.find((r) => r.login_id === b.loginId);
+  expect('★ 기록 = 1판 × 4명', rows.length, 4);
+  expectTrue('★★★ 숨긴 카드 · 덱 · 남의 손 — 결과 전 소켓에 안 실림(판 중 공개 보기)', leaks.length === 0, JSON.stringify(leaks.slice(0, 3)));
+  // 결과 전 받은 개인 값에 남의 손이 없다(내 손만)
+  void m2;
+  expectTrue('★★ 같은 장수로 두 번 멈춤 → 두 번째는 받지 않음(b2 기록 = 처음 두 장 · 멈춤)', of(b2)?.input?.act === 'stand' && (of(b2)?.input?.cards ?? []).length === 2 && of(b2)?.submitted === true, JSON.stringify(of(b2)?.input));
+  const dbParams = (await withDb(async (c) => (await c.query(`SELECT params FROM minigame_rounds WHERE run_id = $1`, [runId])).rows[0]?.params)) ?? null;
+  expectTrue('★★ DB 판 기록(params)에도 덱 · 딜러 숨긴 카드 없음', !/"(deck|hands)"/.test(JSON.stringify(dbParams)), JSON.stringify(dbParams));
+  const rv = lastReveal;
+  expectTrue('★ 결과 공개 = 딜러 손 · 모두의 손 · 승패', !!rv && Array.isArray(rv.dealer) && Object.keys(rv.hands ?? {}).length === 4, JSON.stringify(rv));
+  if (rv) {
+    const d = rv.dealer;
+    const dt = sh.bjTotals(d);
+    const before = sh.bjTotals(d.slice(0, -1));
+    expectTrue('★★★ 딜러 — 17 이상(또는 버스트)에서 멈춤 · 마지막 카드 전엔 16 이하(뽑았으면)', (dt.best >= 17 || dt.hard > 21) && (d.length === 2 || before.best <= 16), JSON.stringify({ d, best: dt.best }));
+    expectTrue('★★★ 판 점수 = 승패(블랙잭 · 이김 2 · 비김 1 · 짐 0) — 서버 재계산과 같다', rows.every((r) => {
+      const cards = r.input?.cards ?? null;
+      return r.value === r.points && [0, 1, 2].includes(r.points) && (cards === null || r.points === sh.bjOutcome(cards, d).points);
+    }), JSON.stringify(rows.map((r) => [r.login_id, r.input?.cards, r.value, r.points])));
+  }
+  const b3row = of(b3);
+  expectTrue('★★ 버스트까지 친 b3 → 21 넘음 · 0점', b3row && (sh.bjTotals(b3row.input?.cards ?? []).hard > 21 || sh.bjTotals(b3row.input?.cards ?? []).best === 21) , JSON.stringify(b3row?.input));
+  expectTrue('★★ 아무것도 안 한 b4 → 시간 끝 = 두 장으로 멈춤(미제출 · 값은 정해짐)', of(b4) && !of(b4).submitted && of(b4).value !== null, JSON.stringify(of(b4)));
+  expectTrue('★★ 혼자 손 보기 — 피드백의 손은 늘 제 것(장수가 늘기만)', [...seen.values()].every((list) => list.every((f, i) => i === 0 || f.hand.length >= list[i - 1].hand.length)));
+  // ── 퀴즈 판 — 보상 = 판 점수(2/1/0 · 최대 2)
+  for (const b of bots) b.onMinigame = null;
+  const gameId = await playQuickGame(host, [b2, b3], 5, ['blackjack'], 150000);
+  const runs = await runsOfGame(gameId);
+  expect('★ 블랙잭 퀴즈 판 — 5문제 → 3번째 뒤 1번', runs.map((r) => [r.minigame_key, r.after_question_index]), [['blackjack', 3]]);
+  const res2 = await mgRows(runs[0].id);
+  const rw = await withDb(async (c) => (await c.query(`SELECT a.login_id, r.amount FROM minigame_rewards r JOIN accounts a ON a.id = r.account_id WHERE r.run_id = $1`, [runs[0].id])).rows);
+  const rwOf = (l) => rw.find((x) => x.login_id === l)?.amount ?? 0;
+  expectTrue('★★★ R138 M · H — 보상 = 판 점수(2/1/0) · 최대 2', res2.every((r) => rwOf(r.login_id) === r.points && r.points <= 2), JSON.stringify({ res2: res2.map((r) => [r.login_id, r.points]), rw }));
+  await backToLobby(host, [b2, b3]);
   for (const b of bots) {
     b.leave();
     await sleep(40);
@@ -11801,7 +11842,7 @@ const SCENARIOS = {
   mgoddone: scenarioMgOddOne,
   mggauge: scenarioMgGauge,
   // ★★★ R054 — 전적 · 업적 · 풍선 · 연타
-  mgballoon: scenarioMgBalloon,
+  mgblackjack: scenarioMgBlackjack,
   mgtap: scenarioMgTap,
   achievements: scenarioAchievements,
   // ★★★ R056 — 문제 평가

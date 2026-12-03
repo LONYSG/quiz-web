@@ -74,6 +74,7 @@ export * from './minigame/song.js';
 export * from './minigame/ox.js';
 // ★★★ R053 — 미니게임 3차
 export * from './minigame/r053.js';
+export * from './minigame/blackjack.js';
 export * from './minigame/oddone-pairs.js';
 // ★★ R054 — 업적 · 미니게임 4차
 export * from './achievements.js';

@@ -5,7 +5,7 @@
 //   잰 것: 페이지 스크롤 · 입력 줄(.chat-foot)이 화면 안(R130 measure · R135_M=1 이면 M 게이트도) + 판 · 채팅 비율 · 채팅 보이는 줄 · 판 안 누르는 것 40px / 사이 8px ·
 //         캐치마인드 캔버스 변 · 머리 줄 줄 수 · 도구 줄 수 · 한 획의 자리(작은 캔버스 ↔ 큰 캔버스 · 크기 바꿈)
 //   표: tmp/r134/<tag>-draw.md · <tag>-mg.md · <tag>-c.md (R134_TAG=before|after · 기본 after) · 사진 docs/design/r134(SHOT_DIR)
-//   좁히기: R134_KEYS=bingo,balloon(미니게임) · R130_SIZES=m360s,m390(크기) · R134_PHASES=play,roundResult
+//   좁히기: R134_KEYS=bingo,blackjack(미니게임) · R130_SIZES=m360s,m390(크기) · R134_PHASES=play,roundResult
 // =============================================================================
 import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';

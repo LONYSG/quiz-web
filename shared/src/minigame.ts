@@ -41,8 +41,8 @@ export type MinigameKey =
   // ★ R060 — 'twothirds'(평균의 2/3) 삭제(찬종 — 둘이면 0 이 필승 · 직관적이지 않음 · D-253). DB 의 옛 행은 전적이라 그대로
   | 'oddone'
   | 'gauge'
-  // ★ R054
-  | 'balloon'
+  // ★ R054 · ★★★ R138 M 'balloon'(풍선 불기) → 'blackjack'
+  | 'blackjack'
   | 'tap'
   // ★ R068 — 사진 연도(docs/18 §8)
   | 'photoyear'
@@ -103,6 +103,10 @@ export interface MinigameInfo {
    *   되살리기 = 이 칸을 지운다(객관식은 GEN 보기 데이터 뒤 · 빙고는 찬종).
    */
   hidden?: boolean;
+  /**
+   * ★★★ R138 M — 보상을 순위(minigameReward)가 아니라 판 점수 합에서(블랙잭 — 딜러와의 승패 2 · 1 · 0 · 최대 MINIGAME_REWARD_MAX)
+   */
+  rewardFrom?: 'rank' | 'total';
 }
 
 /** ★ 순서가 표시 순서다 */
@@ -434,19 +438,21 @@ export const MINIGAMES: readonly MinigameInfo[] = [
     maxDecimals: 2,
   },
   // ★★★ R054 — 미니게임 4차 (데이터 없는 🟢 둘 — 심리전 · 반응)
+  // ★★★ R138 M — 블랙잭(풍선 불기 자리 · 찬종 12-03) — 딜러와의 승패: 블랙잭 · 이김 2 · 비김 1 · 짐 0 = 판 점수 = 보상(rewardFrom 'total')
   {
-    key: 'balloon',
-    name: '풍선 불기',
-    // ★ R063 (D-261) — 펌프 규칙(블랙잭 꼴)
-    oneLine: '펌프를 누를 때마다 바람이 들어가요 — 딱 100 이면 만점, 넘으면 펑!',
-    controlsPc: 'Space 펌프, Enter 그만',
-    controlsMobile: '[펌프]와 [그만]',
+    key: 'blackjack',
+    name: '블랙잭',
+    oneLine: '21에 가깝게! 넘으면 짐 · 딜러는 17 이상이면 멈춰요 · A = 1 또는 11',
+    controlsPc: 'Space 한 장 더, Enter 멈춤',
+    controlsMobile: '[한 장 더]와 [멈춤]',
     kind: 'physical',
-    rounds: 3,
-    estSec: 60,
+    rounds: 1,
+    estSec: 35,
     better: 'high',
-    unit: '%',
-    maxDecimals: 1,
+    unit: '점',
+    scoring: 'value',
+    rewardFrom: 'total',
+    fixedDecimals: 0,
   },
   {
     key: 'tap',
@@ -467,6 +473,16 @@ export const MINIGAME_KEYS: readonly MinigameKey[] = MINIGAMES.map((m) => m.key)
 
 export function minigameInfo(key: MinigameKey): MinigameInfo {
   return MINIGAMES.find((m) => m.key === key)!;
+}
+
+/** ★★★ R138 M — 없앤 미니게임(지난 판 기록 · 저장된 방 설정에 남은 옛 키) — 기록 화면은 이름만 "(끝남)"으로 · 저장 설정은 새 키로 */
+export const RETIRED_MINIGAMES: Readonly<Record<string, { name: string; replacedBy: MinigameKey | null }>> = {
+  balloon: { name: '풍선 불기(끝남)', replacedBy: 'blackjack' },
+  twothirds: { name: '평균의 2/3(끝남)', replacedBy: null },
+};
+/** 기록 · 제보 화면의 미니게임 이름 — 옛 키도 깨지지 않게 */
+export function minigameName(key: string): string {
+  return MINIGAMES.find((m) => m.key === key)?.name ?? RETIRED_MINIGAMES[key]?.name ?? key;
 }
 
 export function isMinigameKey(v: unknown): v is MinigameKey {

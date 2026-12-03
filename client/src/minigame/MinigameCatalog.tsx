@@ -11,7 +11,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
-  ArrowLeftRight, Balloon, CircleCheckBig, Disc3, Music, Grid3x3, ListChecks, ListOrdered, MessagesSquare, Shuffle, Beef, CalendarClock, Check, Circle, Gauge, Globe, Hand, Image as ImageIcon, Keyboard, Ruler, Scale, ScanSearch, Tag, TriangleRight, Users, Zap,
+  ArrowLeftRight, Spade, CircleCheckBig, Disc3, Music, Grid3x3, ListChecks, ListOrdered, MessagesSquare, Shuffle, Beef, CalendarClock, Check, Circle, Gauge, Globe, Hand, Image as ImageIcon, Keyboard, Ruler, Scale, ScanSearch, Tag, TriangleRight, Users, Zap,
   type LucideIcon,
 } from 'lucide-react';
 import { MINIGAMES as ALL_MINIGAMES, MINIGAME_EXAMPLES, minigameSelectable, type MinigameKey } from '@quiz/shared';
@@ -43,7 +43,7 @@ export const MINIGAME_ICONS: Record<MinigameKey, LucideIcon> = {
   minority: Users,
   oddone: ScanSearch,
   gauge: Gauge,
-  balloon: Balloon,
+  blackjack: Spade,
   tap: Hand,
 };
 

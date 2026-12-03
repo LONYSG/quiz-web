@@ -11,7 +11,7 @@
 // =============================================================================
 
 import { RULES } from './protocol.js';
-import { isMinigameKey, selectableMinigameKeys, type MinigameKey } from './minigame.js';
+import { isMinigameKey, RETIRED_MINIGAMES, selectableMinigameKeys, type MinigameKey } from './minigame.js';
 import { LIAR, LIAR_START_BLOCK, LIAR_TEAM_BLOCK, isLiarMode, isRoomMode, type LiarMode, type RoomMode } from './liar.js';
 import { DRAW, DRAW_START_BLOCK, DRAW_TEAM_BLOCK } from './draw.js';
 import { TEAM_EVEN_BLOCK } from './team.js';
@@ -314,11 +314,13 @@ export function validateRoomSettings(input: unknown, opts?: { hidden?: SiteHidde
       return { ok: false, field: 'minigames', message: '미니게임 설정 형식이 올바르지 않습니다.' };
     }
     // ★ R060 — **모르는 키는 버린다**(삭제한 'twothirds' 가 옛 설정 · 열린 화면에 남아 있어도 안 깨지게 — D-253)
-    minigameKeys = selectable.filter((k) => (raw.minigameKeys as unknown[]).includes(k));
+    // ★★★ R138 M — 없앤 미니게임의 옛 키는 그 자리를 이은 키로 읽는다(풍선 불기 → 블랙잭)
+    const asked = (raw.minigameKeys as unknown[]).map((k) => (typeof k === 'string' && RETIRED_MINIGAMES[k]?.replacedBy) || k);
+    minigameKeys = selectable.filter((k) => asked.includes(k));
     if (minigameKeys.length === 0) {
       // 고른 것이 전부 없어진 게임이면 전부로 · 정말 빈 목록은 그대로 거절
       // ★ R087 — 숨긴 것만 골라 둔 옛 설정도 같은 꼴(전부로)
-      if ((raw.minigameKeys as unknown[]).length > 0 && !(raw.minigameKeys as unknown[]).some((k) => isMinigameKey(k) && selectable.includes(k))) minigameKeys = [...selectable];
+      if (asked.length > 0 && !asked.some((k) => isMinigameKey(k) && selectable.includes(k))) minigameKeys = [...selectable];
       else return { ok: false, field: 'minigames', message: '미니게임은 하나 이상 골라야 합니다.' };
     }
   }

@@ -22,6 +22,7 @@ import {
   MINIGAME_TIMING,
   decimalsFor,
   minigameReward,
+  MINIGAME_REWARD_MAX,
   minigameSlots,
   rankMinigameFinal,
   rankRound,
@@ -630,7 +631,9 @@ function enterFinal(room: Room, run: MinigameRun, now: number): void {
     tiebreak,
   );
   const n = run.participants.length;
-  run.final = final.map((f) => ({ accountId: f.accountId, rank: f.rank, total: f.total, reward: run.practice ? 0 : minigameReward(f.rank, n) }));
+  // ★★★ R138 M — 승패로 점수가 나는 게임(블랙잭 — 2 · 1 · 0)은 등수 보상 대신 판 점수 합(최대 MINIGAME_REWARD_MAX) · 혼자면 0(그대로)
+  const byTotal = info.rewardFrom === 'total';
+  run.final = final.map((f) => ({ accountId: f.accountId, rank: f.rank, total: f.total, reward: run.practice || n <= 1 ? 0 : byTotal ? Math.max(0, Math.min(MINIGAME_REWARD_MAX, f.total)) : minigameReward(f.rank, n) }));
   // ★★ 보상 — 한 번만. 연습은 없음
   //   ★ R057 미니게임만: 게임 점수에는 **순위 점수**(참가자 수 − 최종 순위 + 1)를 더하고 보너스는 포인트로만(minigame_rewards)
   const series = run.series ? (room.game?.mgSeries ?? null) : null;

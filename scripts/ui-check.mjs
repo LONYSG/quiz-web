@@ -3501,7 +3501,7 @@ async function r053Flow(browser) {
 // -----------------------------------------------------------------------------
 // ★★ R054 — 전적 · 업적 창 · 업적 토스트 · 풍선 · 연타 (MG_R054=balloon,tap · MG_SKIP_R054 · UICHECK_STATS)
 // -----------------------------------------------------------------------------
-const R054_GAMES = (process.env.MG_R054 ?? 'balloon,tap').split(',').filter(Boolean);
+const R054_GAMES = (process.env.MG_R054 ?? 'tap').split(',').filter(Boolean); // ★ R138 M — 풍선 불기 지움
 async function r054Lab(browser) {
   const L = await newPage(browser, 'M5-lab', true); // ★ R097 — 따로 맥락(앞 가입 쿠키면 인증 화면 없음)
   await L.setViewport(1280, 720);
@@ -3509,7 +3509,6 @@ async function r054Lab(browser) {
   const num = { balloon: 90, tap: 91 };
   const scenes = [];
   for (const k of R054_GAMES) for (const ph of ['rules', 'play', 'roundResult', 'final']) scenes.push([k, ph, '', '']);
-  if (R054_GAMES.includes('balloon')) scenes.push(['balloon', 'roundResult', '&state=popped', 'popped']);
   for (const [k, ph, extra, tag] of scenes) {
     const name = `${num[k]}-scene-${k}-${ph}${tag ? `-${tag}` : ''}`;
     for (const [dev, w, h, touch] of [['pc', 1280, 720, false], ['m390', 390, 844, true]]) {
@@ -4514,28 +4513,7 @@ async function r068LabFlow(browser) {
   const after = ticks.filter((x) => x.t > 150 && x.played).length;
   record('★★★ R068 #55 고기 — 가린 뒤 똑딱 0(가리기 전에는 울림) · 찬종 "가리면 소리도 끊는다"', before > 0 && after === 0, JSON.stringify({ before, after, audio: await L.evaluate("document.documentElement.dataset.audio ?? ''"), ticks: ticks.slice(-6) }));
 
-  // #54 풍선 — 펌프 줄 · 결과 풍선 가운데 · 점수 규칙 한 줄
-  const mid = (sel) => `(() => { const r = document.querySelector('${sel}')?.getBoundingClientRect(); const c = document.querySelector('.mg-card')?.getBoundingClientRect(); return r && c ? Math.round((r.left + r.right) / 2 - (c.left + c.right) / 2) : null; })()`;
-  const bal = {};
-  for (const [dev, w, h, touch] of R068_DEVS) {
-    await touchDevice(L, w, h, touch);
-    if (!touch) await L.setViewport(w, h);
-    await L.goto(`${BASE}/lab/minigame?scene=1&key=balloon&phase=play&at=4000`);
-    await L.waitFor("document.querySelector('.balloon-stage') !== null", 8000).catch(() => false);
-    await sleep(400);
-    const play = JSON.parse(await L.evaluate(`JSON.stringify({ art: ${mid('.balloon-box .balloon-art')}, pump: ${mid('.balloon-actions')}, pct: ${mid('.balloon-pct')}, help: document.querySelector('.balloon-stage .quiz-num-help')?.innerText ?? '', label: (() => { const b = document.querySelector('[data-balloon-pump]'); if (!b) return null; const rg = document.createRange(); rg.selectNodeContents(b.firstChild); const t = rg.getBoundingClientRect(); const r = b.getBoundingClientRect(); return Math.round((t.left + t.right) / 2 - (r.left + r.right) / 2 + (b.querySelector('kbd') ? (b.querySelector('kbd').getBoundingClientRect().width + 6) / 2 : 0)); })() })`));
-    await snap(L, `350-balloon-play-${dev}`);
-    await L.goto(`${BASE}/lab/minigame?scene=1&key=balloon&phase=roundResult`);
-    await L.waitFor("document.querySelector('.balloon-result') !== null", 8000).catch(() => false);
-    await sleep(400);
-    const res = JSON.parse(await L.evaluate(`JSON.stringify({ art: ${mid('.balloon-result .balloon-art')}, big: ${mid('.balloon-result .mg-r051-big')}, rule: document.querySelector('[data-balloon-rule]')?.innerText ?? '' })`));
-    await snap(L, `351-balloon-result-${dev}`);
-    bal[dev] = { play, res };
-  }
-  await touchDevice(L, 1536, 864, false);
-  await L.setViewport(1536, 864);
-  const ok54 = Object.values(bal).every((b) => [b.play.art, b.play.pump, b.play.pct, b.play.label, b.res.art, b.res.big].every((x) => x !== null && Math.abs(x) <= 3) && /6/.test(b.play.help) && /16/.test(b.play.help) && /6/.test(b.res.rule));
-  record('★★ R068 #54 풍선 — 그림 · 펌프 줄 · [펌프] 글(버튼 안) · 숫자 · 결과 풍선이 가운데(±3px) · 점수 규칙 "한 번에 6~16" 이 판 · 결과에 한 줄(1536 · 2560 · m390)', ok54, JSON.stringify(bal));
+  // ★★★ R138 M — #54 풍선 검사는 풍선 불기를 지우며 뺐다(블랙잭 화면 검사 = ui-check --r138=m)
 
   // photoyear 그림 — play · reveal(판 결과) · result(최종) × 1536 · m390
   const pyImg = await withPg(async (c) => (await c.query(`SELECT image_ids[1] AS id FROM minigame_items WHERE game = 'photoyear' AND active ORDER BY item_id LIMIT 1`)).rows[0]?.id ?? null);
@@ -8097,7 +8075,7 @@ async function r077Overflow(browser) {
   // ★ 사진과 같은 꼴 — 미니게임만 · 여럿 고름(전부가 아니어서 이름이 줄줄이)
   await realClick(H, 'button[data-mode="minigame"]');
   await H.waitFor("document.querySelector('.mg-rounds-input') !== null", 4000).catch(() => false);
-  await selectMinigames(H, ['cake', 'balance', 'reaction', 'typing', 'circle', 'angle', 'price', 'worldprice', 'photo', 'estimate', 'which', 'minority', 'gauge', 'balloon']);
+  await selectMinigames(H, ['cake', 'balance', 'reaction', 'typing', 'circle', 'angle', 'price', 'worldprice', 'photo', 'estimate', 'which', 'minority', 'gauge', 'blackjack']);
   await sleep(600);
   const SIZES = [
     { n: 'lap2', set: (P) => P.send('Emulation.setDeviceMetricsOverride', { width: 1536, height: 695, deviceScaleFactor: 1.25, mobile: false }) },
@@ -10710,7 +10688,7 @@ async function r065Flow(browser) {
   await H.waitFor("document.querySelector('.mg-rounds-input') !== null", 4000);
   await H.setInput('.mg-rounds-input', '2');
   await sleep(300);
-  await selectMinigames(H, ['typing', 'balloon']);
+  await selectMinigames(H, ['typing', 'blackjack']); // ★ R138 M 풍선 → 블랙잭(Space = 한 장 더)
   await sleep(300);
   await G.evaluate("document.querySelector('.chat-card input')?.focus()");
   await G.key('b', { alt: true });
@@ -10727,7 +10705,7 @@ async function r065Flow(browser) {
   };
   const TA = "(() => { const t = document.querySelector('.report-modal .report-text'); const ae = document.activeElement; return JSON.stringify({ open: !!t, focus: ae === t, ae: ae === t ? '' : `${ae?.tagName}.${ae?.className}`, value: t?.value ?? null }); })()";
   // ★ 타자는 여러 판(play 여러 번) · 순서는 섞인다 — 둘 다 볼 때까지
-  for (let i = 0; i < 8 && !('balloon' in seen && 'typing' in seen); i += 1) {
+  for (let i = 0; i < 8 && !('blackjack' in seen && 'typing' in seen); i += 1) {
     if (!(await G.waitFor("document.querySelector('.mg-card[data-phase=\"play\"]') !== null", 90000).catch(() => false))) break;
     const k = await G.evaluate("(() => { const c = document.querySelector('.mg-card[data-phase=\"play\"]'); return c ? [...c.classList].find((x) => x.startsWith('mg-') && x !== 'mg-card' && !x.startsWith('mg-phase')).slice(3) : ''; })()");
     await sleep(700);
@@ -10749,7 +10727,7 @@ async function r065Flow(browser) {
   await G.waitFor("document.querySelector('[data-report-toast]') !== null", 4000).catch(() => false);
   await sleep(300);
   const row = await withPg(async (c) => (await c.query(`SELECT r.text, r.screen, r.minigame_key FROM app_reports r JOIN accounts a ON a.id = r.account_id WHERE a.login_id = $1 ORDER BY r.id DESC LIMIT 1`, [`${ACCOUNT_PREFIX}_tg`])).rows[0]);
-  const pumps = await withPg(async (c) => (await c.query(`SELECT count(*)::int AS n FROM minigame_results mr JOIN minigame_runs r ON r.id = mr.run_id JOIN accounts a ON a.id = mr.account_id WHERE r.room_id = $1 AND r.minigame_key = 'balloon' AND a.login_id = $2 AND mr.submitted`, [roomId, `${ACCOUNT_PREFIX}_tg`])).rows[0]?.n ?? -1);
+  const pumps = await withPg(async (c) => (await c.query(`SELECT count(*)::int AS n FROM minigame_results mr JOIN minigame_runs r ON r.id = mr.run_id JOIN accounts a ON a.id = mr.account_id WHERE r.room_id = $1 AND r.minigame_key = 'blackjack' AND a.login_id = $2 AND mr.submitted`, [roomId, `${ACCOUNT_PREFIX}_tg`])).rows[0]?.n ?? -1);
   // ★ 화면(screen)은 연 때 것 · 방의 판 · 미니게임 칸은 서버가 보낼 때의 방 상태로 붙인다(그대로)
   record('★★ R065 §C 맥락은 창을 연 때 것(화면 = 대기실 — 미니게임 화면 아님) · 풍선 제출 없음(Space 가 게임으로 안 감)', !!row && row.screen === 'room' && row.text.startsWith('제보 중') && pumps === 0, JSON.stringify({ row, pumps }));
 
@@ -10949,7 +10927,7 @@ async function r064Flow(browser) {
   };
   const LAB_SIZES = [{ w: 2560, h: 1313 }, { w: 1536, h: 864 }, { w: 1280, h: 720 }, { w: 390, h: 844, m: true }];
   const keys = JSON.parse(await L.evaluate("fetch('/api/minigames').then((r) => r.ok ? r.json() : null).then((j) => JSON.stringify((j?.minigames ?? []).map((m) => m.key))).catch(() => '[]')"));
-  const KEYS16 = keys.length ? keys : ['cake', 'balance', 'reaction', 'typing', 'circle', 'angle', 'price', 'worldprice', 'photo', 'estimate', 'which', 'minority', 'oddone', 'gauge', 'balloon', 'tap'];
+  const KEYS16 = keys.length ? keys : ['cake', 'balance', 'reaction', 'typing', 'circle', 'angle', 'price', 'worldprice', 'photo', 'estimate', 'which', 'minority', 'oddone', 'gauge', 'blackjack', 'tap'];
   for (const z of LAB_SIZES) {
     if (z.m) await touchDevice(L, z.w, z.h);
     else await L.setViewport(z.w, z.h);
@@ -11245,12 +11223,10 @@ async function r063Flow(browser) {
   await audit(X, '미니게임(PC)');
   // ★ R067 (D-295) — 소수점 없이 정수 초만(.cake-num) — 옛 "큰 정수 + 작은 소수" 는 없앴다
   const cake = JSON.parse(await X.evaluate("JSON.stringify({ big: document.querySelector('.cake-num')?.innerText, small: document.querySelector('.cake-small')?.innerText ?? null, name: document.body.innerText.includes('케이크') })"));
-  await X.goto(`${BASE}/lab/minigame?scene=1&key=balloon&phase=roundResult&seed=2024&state=popped`);
-  await sleep(800);
-  await snap(X, '142-balloon-pop-pc');
-  await X.goto(`${BASE}/lab/minigame?scene=1&key=balloon&phase=rules&seed=2024`);
+  // ★★★ R138 M — 풍선 불기 → 블랙잭(규칙 줄 "21에 가깝게")
+  await X.goto(`${BASE}/lab/minigame?scene=1&key=blackjack&phase=rules&seed=2024`);
   await sleep(600);
-  const bal = await X.evaluate("document.body.innerText.includes('딱 100')");
+  const bal = await X.evaluate("document.body.innerText.includes('21에 가깝게')");
   record('★★ F 고기 굽기 4단계(색 다름) · 정수 초만(R067 — 소수 없음) · 케이크 글자 없음 · 풍선 규칙 "딱 100"', meat === '0.00,0.55,1.00,1.50' && /^\d+$/.test(cake.big ?? '') && cake.small === null && !cake.name && bal, JSON.stringify({ meat, cake, bal }));
   await touchDevice(X, 390, 844);
   await X.goto(`${BASE}/lab/minigame?scene=1&key=photo&phase=play&seed=2024&hard=1`);
