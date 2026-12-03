@@ -13591,3 +13591,117 @@ button.pop-back {
 :where(.ui-mobile) .room.kb-fit[data-state='LIAR'] .center-main > .liar-card { overflow: hidden; }
 :where(.ui-mobile) .room.kb-fit[data-state='LIAR'] .liar-word { display: none; }
 .chat-input-row[hidden] { display: none !important; }
+
+/* =============================================================================
+   ★★★ R138 O — 캐치마인드 휴대폰 그림판 최대(샘플 D-1)
+   원인(잰 값 · R134 뒤 · tmp/r134/r138before-draw.md): 360×600 그리는 사람 캔버스 160(바닥) · 맞히는 사람 193 · 360×640 183 · 233 —
+   깎는 것 = 힌트 알약 줄 · 채팅 칸(입력 줄 + 두 줄 ≈ 142) · 도구 줄 · 맞힌 사람 줄.
+   고침: 채팅 기록 칸을 없애고(입력 줄만 남김 · 최근 두 줄은 그림판 아래쪽 위 말풍선 · 전체는 위 막대 💬 창) · 힌트 알약은 머리 줄 안 ·
+   그림판 = 남는 높이 전부를 받는 칸 안의 정사각(폭 가득에서 시작 · 모자라면 그만큼만 줄어듦 — DrawStage 가 칸의 짧은 변).
+   ============================================================================= */
+:where(.ui-mobile) .room[data-state='DRAW'] .center-main {
+  flex: 1 1 0;
+}
+:where(.ui-mobile) .room[data-state='DRAW'] .center-main > .draw-card {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+:where(.ui-mobile) .room[data-state='DRAW'] .draw-body {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+:where(.ui-mobile) .room[data-state='DRAW'] .draw-wrap {
+  flex: 1 1 0;
+  width: 100%;
+  aspect-ratio: auto;
+  min-height: 160px;
+  max-height: calc(100vw - 30px);
+}
+:where(.ui-mobile) .room[data-state='DRAW'] .chat-card {
+  flex: 0 0 auto;
+}
+:where(.ui-mobile) .room[data-state='DRAW'] .chat-card .chat-wrap {
+  display: none;
+}
+:where(.ui-mobile) .room[data-state='DRAW'] .draw-head {
+  flex-wrap: nowrap;
+  min-width: 0;
+  white-space: nowrap;
+}
+:where(.ui-mobile) .room[data-state='DRAW'] .draw-head .draw-badge,
+:where(.ui-mobile) .room[data-state='DRAW'] .draw-head .draw-topic-part,
+:where(.ui-mobile) .room[data-state='DRAW'] .draw-head .draw-tip {
+  display: none;
+}
+.draw-hints-inline {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+  min-width: 0;
+  overflow: hidden;
+}
+.draw-hints-inline .draw-hint-chip {
+  flex: none;
+  padding: 1px 8px;
+  font-size: 0.78rem;
+}
+.draw-hints-inline .hint-tag {
+  display: none;
+}
+:where(.ui-mobile) .room[data-state='DRAW'] .draw-head .liar-left {
+  font-size: 1.15rem;
+}
+/* 말풍선 두 줄 — 그림판 아래쪽 위(누름은 그림판으로) · 5초 보이고 1초 동안 옅어짐 */
+.draw-bubbles {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  pointer-events: none;
+  z-index: 2;
+}
+.draw-bubble {
+  max-width: 100%;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  font-size: 0.82rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  animation: draw-bubble 6s linear forwards;
+}
+@keyframes draw-bubble { 0%, 83% { opacity: 0.95; } 100% { opacity: 0; } }
+:where(.ui-mobile) .room[data-state='DRAW'] .draw-solved {
+  margin: 0;
+  font-size: 0.78rem;
+}
+.draw-chat-log { max-height: 50dvh; overflow-y: auto; }
+/* 키보드(kb-fit): 그림판이 줄어 키보드 위에 머리 줄 + 그림판 + 입력 줄이 다 보인다 */
+:where(.ui-mobile) .room.kb-fit[data-state='DRAW'] .center-main { flex: 1 1 0; }
+:where(.ui-mobile) .room.kb-fit[data-state='DRAW'] .chat-card { flex: 0 0 auto; }
+:where(.ui-mobile) .room.kb-fit[data-state='DRAW'] .draw-wrap { min-height: 120px; }
+/* 폭 가득 정사각(360 폭에서 약 330) — 휴대폰 캐치 방 · 판 카드 둘레를 줄인다 · 맞히는 사람 머리 줄은 힌트 알약이 있으면 그리는 사람 이름을 접는다(D-1) */
+:where(.ui-mobile) .room[data-state='DRAW'] { padding-left: 6px; padding-right: 6px; }
+:where(.ui-mobile) .room[data-state='DRAW'] .center-main > .draw-card { padding: 6px; }
+:where(.ui-mobile) .room[data-state='DRAW'] .draw-head:has(.draw-hints-inline) .draw-who { display: none; }
+:where(.ui-mobile) .room[data-state='DRAW'] .center-main > .draw-card { --pad-card: 6px; }
+/* 휴대폰 캐치: 위 막대 상태 알약(캐치마인드)은 판 머리 줄이 말한다 — 방 이름 자리를 돌려준다(💬 단추가 늘어서) */
+:where(.ui-mobile) .room[data-state='DRAW'] .room-head .state-pill { display: none; }
+/* 그리는 사람은 제시어가 주인공 — "그릴 것" 글 · 힌트 알약(자기가 공개한 것)은 접는다 */
+:where(.ui-mobile) .room[data-state='DRAW'] .draw-head .draw-kw-label { display: none; }
+:where(.ui-mobile) .room[data-state='DRAW'] .draw-card:has([data-draw-tools]) .draw-hints-inline { display: none; }
+:where(.ui-mobile) .room[data-state='DRAW'] .draw-head > * { flex-shrink: 0; }
+:where(.ui-mobile) .room[data-state='DRAW'] .draw-head > .draw-hints-inline { flex-shrink: 1; }
+/* 폭 가득 — 휴대폰 캐치 방은 바깥 여백도 줄인다(360 폭 그림판 ≈ 330) */
+:where(.ui-mobile) .wrap:has(.room[data-state='DRAW']) { padding-left: 2px; padding-right: 2px; }

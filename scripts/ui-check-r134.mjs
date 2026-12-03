@@ -127,6 +127,7 @@ export async function r134Flow(ctx, part = 'all') {
 }
 
 /** 한 상태를 크기 × 테마로 재고 판정 — cGate: C 게이트(판이 화면 절반 넘게 · 채팅 3줄 이상)를 걸지 */
+// ★★★ R138 O (D-1) — 휴대폰 캐치마인드는 채팅 기록 칸이 없다(그림판 위 말풍선 두 줄 · 전체는 💬 창) → 캐치 단정은 minLines 0
 async function gateState(ctx, page, rows, { label, phase, cGate = false, chatGame = false, sizes = sizesOf(), shot = null, still = null, extra = null, shotSizes: shotOnly = null, minLines = null }) {
   const { touchDevice, setTheme, sleep, snap, record } = ctx;
   const bad = [];
@@ -323,7 +324,7 @@ async function drawPart(ctx, site, rows) {
   const kwCheck = async (sz, b) => (b.kwSeen === false ? '제시어 안 보임' : b.leftSeen === false ? '남은 시간 안 보임' : null);
   // ① 그리는 사람 · 처음(다른 제시어 단추가 있는 10초 — 낮은 휴대폰만)
   const low = sizesOf().filter((z) => !z.pc && z.h <= 700);
-  await gateState(ctx, H, rows, { minLines: 2, label: '캐치마인드 그리는 사람', phase: '처음(다른 제시어)', sizes: low, still: drawing, extra: kwCheck, shot: 'draw-drawer-first' });
+  await gateState(ctx, H, rows, { minLines: 0, label: '캐치마인드 그리는 사람', phase: '처음(다른 제시어)', sizes: low, still: drawing, extra: kwCheck, shot: 'draw-drawer-first' });
   // ② 한 획의 자리(A-2): 그리는 사람 360×600(작은 캔버스) · 맞히는 사람 430×932(큰 캔버스) — 같은 논리 자리 · 같은 굵기 비율
   await strokeCheck(ctx, H, G);
   // ③ 힌트 셋 공개 → 그리는 사람 · 맞히는 사람
@@ -334,8 +335,8 @@ async function drawPart(ctx, site, rows) {
   // [⋯] 칸을 닫는다(다시 누름)
   if (await H.evaluate("document.querySelector('[data-draw-more-pop]') !== null")) await H.evaluate("document.querySelector('[data-draw-more-btn]')?.click()");
   await sleep(600);
-  await gateState(ctx, H, rows, { minLines: 2, label: '캐치마인드 그리는 사람', phase: '그리는 중(힌트 셋)', still: drawing, extra: kwCheck, shot: 'draw-drawer' });
-  await gateState(ctx, G, rows, { minLines: 2, label: '캐치마인드 맞히는 사람', phase: '그리는 중(힌트 셋)', still: drawing, extra: async (sz, b) => (b.leftSeen === false ? '남은 시간 안 보임' : null), shot: 'draw-guesser' });
+  await gateState(ctx, H, rows, { minLines: 0, label: '캐치마인드 그리는 사람', phase: '그리는 중(힌트 셋)', still: drawing, extra: kwCheck, shot: 'draw-drawer' });
+  await gateState(ctx, G, rows, { minLines: 0, label: '캐치마인드 맞히는 사람', phase: '그리는 중(힌트 셋)', still: drawing, extra: async (sz, b) => (b.leftSeen === false ? '남은 시간 안 보임' : null), shot: 'draw-guesser' });
   // ④ 맞힌 뒤(맞히는 사람)
   const kw = await H.evaluate("document.querySelector('[data-draw-keyword]')?.innerText ?? ''");
   if (kw) {
@@ -347,7 +348,7 @@ async function drawPart(ctx, site, rows) {
     await G.waitFor("document.querySelector('.draw-mine-ok') !== null || document.querySelector('.draw-card')?.dataset.drawPhase === 'reveal'", 5000);
     await G.evaluate('document.activeElement?.blur?.()');
     await sleep(400);
-    if ((await phaseOf(G)) === 'draw') await gateState(ctx, G, rows, { minLines: 2, label: '캐치마인드 맞히는 사람', phase: '맞힘', still: drawing, shot: 'draw-solved' });
+    if ((await phaseOf(G)) === 'draw') await gateState(ctx, G, rows, { minLines: 0, label: '캐치마인드 맞히는 사람', phase: '맞힘', still: drawing, shot: 'draw-solved' });
   }
   // ⑤ 정답 공개(출제자 포기 → 공개 · DRAW_REVEAL_MS 동안)
   if ((await phaseOf(H)) === 'draw') {
@@ -361,15 +362,15 @@ async function drawPart(ctx, site, rows) {
   if (!rv) record('★★ R134 캐치마인드 정답 공개 열기', false, await phaseOf(H));
   else {
     const revealing = async () => (await phaseOf(H)) === 'reveal';
-    await gateState(ctx, H, rows, { minLines: 2, label: '캐치마인드 그리는 사람', phase: '정답 공개', still: revealing, shot: 'draw-reveal' });
-    await gateState(ctx, G, rows, { minLines: 2, label: '캐치마인드 맞히는 사람', phase: '정답 공개', still: revealing, shot: 'draw-reveal-g' });
+    await gateState(ctx, H, rows, { minLines: 0, label: '캐치마인드 그리는 사람', phase: '정답 공개', still: revealing, shot: 'draw-reveal' });
+    await gateState(ctx, G, rows, { minLines: 0, label: '캐치마인드 맞히는 사람', phase: '정답 공개', still: revealing, shot: 'draw-reveal-g' });
   }
   // ⑥ 다음 판(다른 사람이 그림) — 방장 H 는 맞히는 사람
   const next = await H.waitFor("document.querySelector('.draw-card')?.dataset.drawPhase === 'draw'", 100000);
   if (next) {
     await sleep(600);
     const nowDrawer = await H.evaluate("document.querySelector('[data-draw-tools]') !== null");
-    if (!nowDrawer) await gateState(ctx, H, rows, { minLines: 2, label: '캐치마인드 맞히는 사람', phase: '다음 판(봇이 그림)', still: drawing, sizes: sizesOf().filter((z) => !z.pc), shot: 'draw-next' });
+    if (!nowDrawer) await gateState(ctx, H, rows, { minLines: 0, label: '캐치마인드 맞히는 사람', phase: '다음 판(봇이 그림)', still: drawing, sizes: sizesOf().filter((z) => !z.pc), shot: 'draw-next' });
   }
   for (const s of guests) s.close();
   H.close();

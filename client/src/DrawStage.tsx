@@ -38,6 +38,8 @@ interface Props {
   players: PlayerView[];
   myAccountId: string;
   serverNow: () => number;
+  /** ★★★ R138 O — 휴대폰: 그림판 아래쪽에 겹쳐 뜨는 최근 채팅 두 줄(몇 초 뒤 옅어짐 · 누름은 그림판으로 통과) */
+  bubbles?: { id: string; nickname: string; colorIndex: number; text: string; at: number }[];
 }
 
 type Tool = 'pen' | 'eraser' | 'fill' | 'pick';
@@ -85,7 +87,7 @@ function applyOp(g: CanvasRenderingContext2D, op: DrawStrokeView) {
   } else strokePath(g, op, 1);
 }
 
-export default function DrawStage({ socket, view, players, serverNow }: Props) {
+export default function DrawStage({ socket, view, players, serverNow, bubbles = [] }: Props) {
   const [, tick] = useState(0);
   useEffect(() => {
     const iv = setInterval(() => tick((n) => n + 1), 250);
@@ -240,7 +242,7 @@ export default function DrawStage({ socket, view, players, serverNow }: Props) {
     if (!el) return undefined;
     const fit = () => {
       const r = el.getBoundingClientRect();
-      const s = Math.max(160, Math.floor(Math.min(r.width, r.height)));
+      const s = Math.max(120, Math.floor(Math.min(r.width, r.height))); // ★ R138 O — 키보드가 뜬 휴대폰은 120 까지(옛 바닥 160)
       setSide((old) => (old === s ? old : s));
     };
     fit();
@@ -691,6 +693,21 @@ export default function DrawStage({ socket, view, players, serverNow }: Props) {
               </button>
             ))}
         </span>
+        {/* ★★★ R138 O (D-1) — 휴대폰: 힌트 알약은 머리 줄 안 한 줄(글자 수는 "2글자"로 짧게) */}
+        {compact && hintChips.length > 0 && view.phase === 'draw' && (
+          <span className="draw-hints draw-hints-inline" data-draw-hints={hintChips.join(',')}>
+            {hintChips.map((k) => (
+              <span key={k} className="draw-hint-chip" data-draw-hint={k}>
+                {k === 'length' ? <strong>{shortLength(view.hints.length)}</strong> : (
+                  <>
+                    {DRAW_HINT_LABEL[k]} <strong>{view.hints[k]}</strong>
+                  </>
+                )}
+                {k === 'initial' && <HintTagChips tags={view.hints.initialTags} />}
+              </span>
+            ))}
+          </span>
+        )}
         <span className="mg-spacer" />
         {/* ★★★ R138 G — 정답 공개(다음 차례로 곧 넘어감)는 점 부품 */}
         {view.phase === 'reveal' ? <NextDots total={5} lit={Math.min(5, left)} label={`${left}초 후 넘어가요`} className="liar-left" /> : <span className="mono liar-left">{left}초</span>}
@@ -698,7 +715,7 @@ export default function DrawStage({ socket, view, players, serverNow }: Props) {
       <div className="circle-bar" aria-hidden="true">
         <span style={{ width: `${frac * 100}%` }} />
       </div>
-      {hintChips.length > 0 && view.phase === 'draw' && (
+      {hintChips.length > 0 && view.phase === 'draw' && !compact && (
         <p className="draw-hints" data-draw-hints={hintChips.join(',')}>
           {hintChips.map((k) => (
             <span key={k} className="draw-hint-chip" data-draw-hint={k}>
@@ -723,6 +740,16 @@ export default function DrawStage({ socket, view, players, serverNow }: Props) {
             onPointerCancel={up}
             onPointerLeave={(e) => e.buttons === 0 && up()}
           />
+          {/* ★★★ R138 O (D-1) — 휴대폰 채팅 = 그림판 아래쪽 위에 겹친 말풍선 최근 두 줄(누름은 그림판으로 통과 · 전체는 위 막대 💬) */}
+          {compact && bubbles.length > 0 && (
+            <div className="draw-bubbles" aria-live="polite" data-draw-bubbles={bubbles.length}>
+              {bubbles.map((b) => (
+                <span key={b.id} className="draw-bubble">
+                  <b style={{ color: `var(--p${b.colorIndex})` }}>{b.nickname}</b> {b.text}
+                </span>
+              ))}
+            </div>
+          )}
         </div>
         <div className="draw-side">
           {canDraw && compact && (
@@ -844,4 +871,10 @@ export default function DrawStage({ socket, view, players, serverNow }: Props) {
       </div>
     </section>
   );
+}
+
+/** ★★★ R138 O — 글자 수 힌트 "○○ ○○○ (5글자, 띄어쓰기 있음)" → 휴대폰 알약 "5글자" */
+function shortLength(t: string | undefined): string {
+  const m = /(\d+)글자/.exec(t ?? '');
+  return m ? `${m[1]}글자` : (t ?? '');
 }

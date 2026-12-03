@@ -504,7 +504,7 @@ export function drawHint(room: Room, accountId: string, kind: DrawHintKind): Dra
     r.hints.initialTags = wordHintTags(r.keyword);
   }
   else r.hints.topic = r.nameKo;
-  broadcastSystem(room, { length: '출제자가 글자 수를 공개했어요', initial: '출제자가 초성을 공개했어요', topic: '출제자가 주제를 공개했어요' }[kind]);
+  // ★★★ R138 O — 힌트 공개 시스템 줄은 채팅에 쌓지 않는다(알약이 보여 준다 · 휴대폰은 채팅이 말풍선 두 줄뿐)
   console.log(`[draw] ${room.id} 라운드 ${r.no} 힌트 ${kind}`);
   broadcast(room);
   return 'ok';

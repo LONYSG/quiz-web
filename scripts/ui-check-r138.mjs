@@ -784,6 +784,76 @@ async function partN(ctx) {
   void release;
 }
 
+/** O 캐치마인드 휴대폰 — 말풍선 두 줄(입력 안 가림) · 💬 전체 채팅 창 · 키보드 흉내 270/300 에서 그림판 줄어 머리 · 그림판 · 입력 줄이 다 보임 */
+async function partO(ctx) {
+  const { browser, BASE, ROOT, sleep, record, newPage, signUp, snap, touchDevice, realClick, ACCOUNT_PREFIX } = ctx;
+  const { io: ioc } = await import('socket.io-client');
+  const rows = ['| 상태 | 크기 | 그림판 변 | 머리 줄 위 | 입력 줄 아래 ≤ 화면 | 말풍선 | 판정 |', '|---|---|---|---|---|---|---|'];
+  const H = await newPage(browser, 'r138o', true);
+  await touchDevice(H, 360, 640);
+  await signUp(H, 'oh', '캐치사람');
+  const login = `${ACCOUNT_PREFIX}_r138o0`.toLowerCase();
+  const b = await botLogin(BASE, login, `그림봇${String(ACCOUNT_PREFIX).slice(-3)}`);
+  const sk = ioc(BASE, { transports: ['websocket'], extraHeaders: { cookie: b.cookie }, reconnection: false });
+  await new Promise((r, j) => {
+    sk.once('connect', r);
+    setTimeout(() => j(new Error('봇 연결 8초')), 8000);
+  });
+  await gbRoom(ctx, H, 'R138 O 캐치', 'draw');
+  const code = await H.evaluate("location.pathname.split('/')[2]");
+  sk.emit('room.join', { roomId: code });
+  await sleep(800);
+  await H.evaluate("[...document.querySelectorAll('button')].find((x) => x.innerText.trim() === '게임 시작')?.click()");
+  await H.waitFor("document.querySelector('[data-draw-phase=\"draw\"]') !== null", 20000).catch(() => false);
+  await sleep(800);
+  const M = () => H.evaluate(`JSON.stringify((() => {
+    const c = document.querySelector('[data-draw-canvas]')?.getBoundingClientRect();
+    const head = document.querySelector('.draw-head')?.getBoundingClientRect();
+    const inp = document.querySelector('.chat-input-row')?.getBoundingClientRect();
+    const bub = [...document.querySelectorAll('.draw-bubble')].map((e) => e.getBoundingClientRect());
+    return { side: c ? Math.round(Math.min(c.width, c.height)) : 0, cBottom: c ? Math.round(c.bottom) : 0, headTop: head ? Math.round(head.top) : -1, inBottom: inp ? Math.round(inp.bottom) : 9999, inTop: inp ? Math.round(inp.top) : 0, bub: bub.length, bubBottom: bub.length ? Math.round(Math.max(...bub.map((x) => x.bottom))) : 0, ih: innerHeight, page: document.scrollingElement.scrollHeight - innerHeight, drawer: !!document.querySelector('[data-draw-tools]') };
+  })())`).then((x) => JSON.parse(x));
+  // 말풍선 — 봇이 채팅 두 줄
+  sk.emit('chat.send', { text: '음표?', epoch: null });
+  await sleep(250);
+  sk.emit('chat.send', { text: '악기', epoch: null });
+  await sleep(700);
+  for (const [w, h] of [[360, 600], [360, 640], [390, 844]]) {
+    await touchDevice(H, w, h);
+    await sleep(400);
+    const m = await M();
+    const ok = m.bub === 2 && m.bubBottom <= m.cBottom && m.bubBottom <= m.inTop && m.inBottom <= m.ih && m.page <= 0;
+    rows.push(`| 말풍선(${m.drawer ? '그리는 사람' : '맞히는 사람'}) | ${w}×${h} | ${m.side} | ${m.headTop} | ${m.inBottom} ≤ ${m.ih} | ${m.bub} | ${ok ? '✓' : '✗'} |`);
+    record(`★★★ R138 O — ${w}×${h} 말풍선 두 줄이 그림판 아래쪽 위(입력 줄 안 가림) · 스크롤 없음`, ok, JSON.stringify(m));
+    if (w === 360 && h === 640) await snap(H, `o-bubbles-${TAG()}-360x640`);
+  }
+  // 💬 전체 채팅 창
+  await touchDevice(H, 360, 640);
+  await sleep(300);
+  await realClick(H, '#draw-chat-btn');
+  await sleep(500);
+  const sheet = await H.evaluate("(() => { const s = document.querySelector('[data-sheet=\"draw-chat\"]'); return s ? s.innerText : null; })()");
+  await snap(H, `o-chat-sheet-${TAG()}-360x640`);
+  record('★★ R138 O — 위 막대 💬 → 전체 채팅 아래 창(봇 두 줄 보임)', !!sheet && /음표/.test(sheet) && /악기/.test(sheet), String(sheet).slice(0, 80));
+  await H.evaluate("document.querySelector('[data-sheet=\"draw-chat\"] .sheet-close')?.click()");
+  await sleep(400);
+  // 키보드 흉내
+  await H.evaluate("document.querySelector('.chat-input-row input')?.focus()");
+  for (const kb of [270, 300]) {
+    await touchDevice(H, 360, 640 - kb);
+    await sleep(500);
+    const m = await M();
+    const ok = m.headTop >= 0 && m.inBottom <= m.ih && m.side >= 100 && m.cBottom <= m.inTop + 1;
+    rows.push(`| 키보드 ${kb}px | 360×${640 - kb} | ${m.side} | ${m.headTop} | ${m.inBottom} ≤ ${m.ih} | ${m.bub} | ${ok ? '✓' : '✗'} |`);
+    record(`★★★ R138 O — 키보드 ${kb}px: 그림판이 줄어 머리 줄 + 그림판 + 입력 줄이 다 보임`, ok, JSON.stringify(m));
+    if (kb === 300) await snap(H, `o-kb-${TAG()}-360x340`);
+  }
+  table(ROOT, 'o', rows);
+  console.log(rows.join('\n'));
+  sk.close();
+  H.close();
+}
+
 export async function r138Flow(ctx, partArg) {
   const parts = partArg === 'all' ? ['a'] : partArg.split(',');
   for (const p of parts) {
@@ -798,6 +868,7 @@ export async function r138Flow(ctx, partArg) {
     else if (p === 'l') await partL(ctx);
     else if (p === 'm') await partM(ctx);
     else if (p === 'n') await partN(ctx);
+    else if (p === 'o') await partO(ctx);
     else ctx.record(`R138 — 모르는 부분 ${p}`, false);
   }
 }

@@ -26,7 +26,8 @@ import MobileMenu from './MobileMenu.js';
 import TourHost from './Tour.js';
 import InvitePopup from './InvitePopup.js';
 import Icon from './Icon.js';
-import { ArrowDown, Check, Keyboard, Link, LogOut, Menu, Send, SkipForward, Smile, Users } from 'lucide-react';
+import { ArrowDown, Check, Keyboard, Link, LogOut, Menu, MessageCircle, Send, SkipForward, Smile, Users } from 'lucide-react';
+import Sheet from './Sheet.js';
 import ChatText from './ChatText.js';
 import Countdown from './Countdown.js';
 import GameSettings from './GameSettings.js';
@@ -107,7 +108,7 @@ const FIT_CHAT_LINES = 6;
 const KEYBOARD_DROP_STATES = new Set(['GAME_RESULT', 'LOBBY', 'PAUSED']);
 /** ★ R075 (D-325) — 키보드가 올라온 동안 방을 보이는 영역(visualViewport)에 맞추는 상태(판 중) — 로비 · 결과는 옛 꼴(화면 스크롤) */
 // ★★★ R138 N — 라이어도(휴대폰 · 키보드가 떠도 할 일 칸이 키보드 바로 위 · 단계 줄 · 남은 시간은 위에)
-const KB_FIT_STATES = new Set(['QUESTION_ACTIVE', 'QUESTION_RESOLVED', 'LIAR']);
+const KB_FIT_STATES = new Set(['QUESTION_ACTIVE', 'QUESTION_RESOLVED', 'LIAR', 'DRAW']); // ★ R138 O — 캐치마인드도(그림판이 줄어 키보드 위에 다 보임)
 
 /** ★ R090 — 라이어 · 캐치마인드에서 제시어 주제를 하나도 안 골랐나(명시 목록이 빔) */
 function topicPickEmpty(st: { mode?: string; liarTopics?: string[] | null; drawTopics?: string[] | null }): boolean {
@@ -142,6 +143,8 @@ export default function Lobby({
   /** ★★ Q-82 — 게임 중 나가기 확인창 (마지막 활성자가 나가면 방이 즉시 사라진다) */
   const [confirmLeave, setConfirmLeave] = usePopup('leave');
   const [peopleOpen, setPeopleOpen] = usePopup('people');
+  // ★★★ R138 O — 휴대폰 캐치마인드 전체 채팅(아래 창 · 위 막대 👥 옆 💬)
+  const [drawChatOpen, setDrawChatOpen] = usePopup('draw-chat');
   const [menuOpen, setMenuOpen] = usePopup('menu');
   // ★ R066 (D-288) — 포인트샵을 아직 안 열었으면 ☰ · 메뉴 줄에 빨간 점
   const shopDot = useShopDot();
@@ -551,6 +554,19 @@ export default function Lobby({
   // ★★ 참여자 칸 — 마지막 메시지 · 반짝 · 정답자 반짝
   // ───────────────────────────────────────────────────────────────────────────
   const uiModeNow = useUiMode(); // ★ R138 B — 떠 있는 큰 반응이 휴대폰에만이라 위로 올림
+  // ★★★ R138 O (D-1) — 휴대폰 캐치마인드: 채팅은 그림판 위 말풍선 최근 두 줄(5초 뒤 옅어짐 — 6초면 뺀다) · 전체는 💬 창
+  const drawMobile = uiModeNow === 'mobile' && state === 'DRAW' && !!snapshot.draw && !snapshot.result;
+  const bubbleSeen = useRef(new Map<string, number>());
+  const bubbleAt = (id: string) => {
+    if (!bubbleSeen.current.has(id)) bubbleSeen.current.set(id, initialIds.current?.has(id) ? 0 : Date.now());
+    return bubbleSeen.current.get(id)!;
+  };
+  const drawBubbles = drawMobile
+    ? chat
+        .filter((m) => !m.system && m.accountId && !m.emojiId && Date.now() - bubbleAt(m.id) < 6000)
+        .slice(-2)
+        .map((m) => ({ id: m.id, nickname: m.nickname, colorIndex: m.colorIndex, text: m.text, at: bubbleAt(m.id) }))
+    : [];
   // ★★★ R138 N — 휴대폰 라이어 틀(C-1): 할 일 칸 자리 · 채팅 입력을 대신하는 단계
   const liarMobile = uiModeNow === 'mobile' && state === 'LIAR' && !!snapshot.liar && !snapshot.result;
   const [liarDock, setLiarDock] = useState<HTMLDivElement | null>(null);
@@ -1067,6 +1083,31 @@ export default function Lobby({
             <Icon icon={Users} />
             <span className="people-count">{snapshot.players.length}</span>
           </button>
+          {drawMobile && (
+            <button type="button" id="draw-chat-btn" className="ghost tiny people-btn" aria-label="채팅 전체" aria-expanded={drawChatOpen} onClick={() => setDrawChatOpen((v) => !v)}>
+              <Icon icon={MessageCircle} />
+            </button>
+          )}
+          {drawMobile && drawChatOpen && (
+            <Sheet id="draw-chat" className="modal draw-chat-sheet" title="채팅" onClose={() => setDrawChatOpen(false)}>
+              <div className="chat-log draw-chat-log">
+                {chat.slice(-40).map((m) =>
+                  m.system ? (
+                    <p key={m.id} className="chat-system">
+                      {m.text}
+                    </p>
+                  ) : (
+                    <p key={m.id} className="chat-line">
+                      <span className="nick" style={{ color: `var(--p${m.colorIndex})` }}>
+                        {m.nickname}
+                      </span>
+                      {m.emojiId ? <Emoji id={m.emojiId} size={24} className="chat-emoji" /> : <ChatText text={m.text} mine={m.accountId === snapshot.me.accountId} masked={m.masked} />}
+                    </p>
+                  ),
+                )}
+              </div>
+            </Sheet>
+          )}
           {/* ★ R063 — 제보(PC 위 막대 · 모바일은 ☰ 메뉴 안)
               ★★ R067 (D-300 · A91) — PC 는 ⚙ 창의 "제보" 탭으로 모았다(이 버튼 · ⓘ 는 PC 에서 숨김 — 모바일 ☰ 가 여는 창이라 남겨 둔다) */}
           {/* ★ R123 — "지난 판 문제"는 방 설정 카드에서 빼서 제보 버튼 옆(로비에서 · 내가 참가한 지난 판이 있을 때만) */}
@@ -1281,7 +1322,7 @@ export default function Lobby({
 
             {/* ── ★★★ R083 — 캐치마인드 판 */}
             {state === 'DRAW' && snapshot.draw && !snapshot.result && (
-              <DrawStage socket={socket} view={snapshot.draw} players={snapshot.players} myAccountId={snapshot.me.accountId} serverNow={serverNow} />
+              <DrawStage socket={socket} view={snapshot.draw} players={snapshot.players} myAccountId={snapshot.me.accountId} serverNow={serverNow} bubbles={drawBubbles} />
             )}
 
             {/* ── ★★★ R082 — 라이어 게임 판 */}
