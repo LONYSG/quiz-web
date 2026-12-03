@@ -51,7 +51,7 @@ import { BellButton, FriendsButton } from './SocialPopups.js';
 import ProfilePanel from './ProfilePanel.js';
 import ShopPanel, { useShopDot } from './ShopPanel.js';
 import MinigameStage from './minigame/MinigameStage.js';
-import LiarStage from './LiarStage.js';
+import LiarStage, { liarDockTakesChat } from './LiarStage.js';
 import DrawStage from './DrawStage.js';
 import MinigamePicker from './minigame/MinigamePicker.js';
 import { LastGameFeedback } from './QuestionFeedback.js';
@@ -106,7 +106,8 @@ const FIT_CHAT_LINES = 6;
  */
 const KEYBOARD_DROP_STATES = new Set(['GAME_RESULT', 'LOBBY', 'PAUSED']);
 /** ★ R075 (D-325) — 키보드가 올라온 동안 방을 보이는 영역(visualViewport)에 맞추는 상태(판 중) — 로비 · 결과는 옛 꼴(화면 스크롤) */
-const KB_FIT_STATES = new Set(['QUESTION_ACTIVE', 'QUESTION_RESOLVED']);
+// ★★★ R138 N — 라이어도(휴대폰 · 키보드가 떠도 할 일 칸이 키보드 바로 위 · 단계 줄 · 남은 시간은 위에)
+const KB_FIT_STATES = new Set(['QUESTION_ACTIVE', 'QUESTION_RESOLVED', 'LIAR']);
 
 /** ★ R090 — 라이어 · 캐치마인드에서 제시어 주제를 하나도 안 골랐나(명시 목록이 빔) */
 function topicPickEmpty(st: { mode?: string; liarTopics?: string[] | null; drawTopics?: string[] | null }): boolean {
@@ -188,7 +189,8 @@ export default function Lobby({
       pinToBottom();
       setNewBelow(false);
     }
-  }, [chat]);
+    // ★ R138 N — 휴대폰 라이어의 설명 줄도 새 줄이다
+  }, [chat, snapshot.liar?.says.length]);
   useEffect(() => {
     const el = logRef.current;
     if (!el) return undefined;
@@ -549,6 +551,29 @@ export default function Lobby({
   // ★★ 참여자 칸 — 마지막 메시지 · 반짝 · 정답자 반짝
   // ───────────────────────────────────────────────────────────────────────────
   const uiModeNow = useUiMode(); // ★ R138 B — 떠 있는 큰 반응이 휴대폰에만이라 위로 올림
+  // ★★★ R138 N — 휴대폰 라이어 틀(C-1): 할 일 칸 자리 · 채팅 입력을 대신하는 단계
+  const liarMobile = uiModeNow === 'mobile' && state === 'LIAR' && !!snapshot.liar && !snapshot.result;
+  const [liarDock, setLiarDock] = useState<HTMLDivElement | null>(null);
+  const liarHideChat = liarMobile && !!snapshot.liar && liarDockTakesChat(snapshot.liar, snapshot.me.accountId);
+  // 설명 · 변론은 채팅 안에 시스템 줄로 이어진다(C-1) — 처음 본 때(서버 시각)를 붙여 채팅 줄 사이에 끼운다
+  const saySeen = useRef(new Map<string, number>());
+  const liarSayLines = (() => {
+    if (!liarMobile || !snapshot.liar) return [] as { id: string; ts: number; text: string; color: number; who: string; auto: boolean; defense: boolean }[];
+    const lv = snapshot.liar;
+    return lv.says.map((x, i) => {
+      const id = `say:${lv.round}:${i}`;
+      if (!saySeen.current.has(id)) saySeen.current.set(id, serverNow());
+      const p = snapshot.players.find((pl) => pl.accountId === x.accountId);
+      return { id, ts: saySeen.current.get(id)!, text: x.text, color: p?.colorIndex ?? 0, who: p?.nickname ?? '?', auto: x.auto, defense: x.kind === 'defense' };
+    });
+  })();
+  // 단계가 바뀌어 할 일 칸이 입력이 아니게 되면(투표 등) 키보드를 내린다
+  const liarPhaseKey = snapshot.liar ? `${snapshot.liar.round}:${snapshot.liar.phase}:${snapshot.liar.bout}` : '';
+  useEffect(() => {
+    if (!liarHideChat) return;
+    const a = document.activeElement as HTMLElement | null;
+    if (a && a.tagName === 'INPUT' && !a.closest('.liar-dock')) a.blur();
+  }, [liarHideChat, liarPhaseKey]);
   // ★★ R039 — 참여자 칸의 이모티콘: 계정마다 마지막 이모티콘을 6초 동안
   const [emojiNow, setEmojiNow] = useState(() => Date.now());
   const lastEmojiOf = useMemo(() => {
@@ -1261,7 +1286,7 @@ export default function Lobby({
 
             {/* ── ★★★ R082 — 라이어 게임 판 */}
             {state === 'LIAR' && snapshot.liar && !snapshot.result && (
-              <LiarStage socket={socket} view={snapshot.liar} players={snapshot.players} myAccountId={snapshot.me.accountId} serverNow={serverNow} />
+              <LiarStage socket={socket} view={snapshot.liar} players={snapshot.players} myAccountId={snapshot.me.accountId} serverNow={serverNow} mobile={liarMobile} dock={liarDock} />
             )}
 
             {/* ── ★★ 문제 화면 (카드 하나) */}
@@ -1340,7 +1365,15 @@ export default function Lobby({
                   }
                 }}
               >
-                {chat.map((m) =>
+                {/* ★★★ R138 N — 휴대폰 라이어: 설명 · 변론 줄을 채팅 사이에(처음 본 때 순서) */}
+                {[...chat.map((m) => ({ k: 'c' as const, m, ts: m.ts })), ...liarSayLines.map((l) => ({ k: 's' as const, l, ts: l.ts }))]
+                  .sort((a, b) => a.ts - b.ts)
+                  .map((e) =>
+                  e.k === 's' ? (
+                    <p key={e.l.id} className="chat-system liar-say-line" data-liar-say-line>
+                      {e.l.defense ? '변론' : '설명'} · <b style={{ color: `var(--p${e.l.color})` }}>{e.l.who}</b> {e.l.auto ? '(…)' : `“${e.l.text}”`}
+                    </p>
+                  ) : (() => { const m = e.m; return (
                   m.system ? (
                     <p key={m.id} className="chat-system">
                       {m.text}
@@ -1376,7 +1409,8 @@ export default function Lobby({
                         <ChatText text={m.text} mine={m.accountId === snapshot.me.accountId} masked={m.masked} />
                       )}
                     </p>
-                  ),
+                  )
+                  ); })(),
                 )}
               </div>
               {newBelow && (
@@ -1411,7 +1445,9 @@ export default function Lobby({
                 <ChatText text={draft} mine={false} masked={false} />
               </div>
             )}
-            <div className="field-row chat-input-row" data-chat-drop>
+            {/* ★★★ R138 N — 휴대폰 라이어 "할 일 칸"(LiarStage 가 이 자리에 그린다) */}
+            {liarMobile && <div className="liar-dock-slot" ref={setLiarDock} />}
+            <div className="field-row chat-input-row" data-chat-drop hidden={liarHideChat}>
               <EmojiPicker slots={emojiSlots} onSend={sendEmoji} onInsert={insertEmoji} flash={emojiFlash} />
               <input
                 ref={inputRef}

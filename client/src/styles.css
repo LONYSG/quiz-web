@@ -13515,3 +13515,79 @@ button.pop-back {
 :where(.ui-mobile) .room[data-state='MINIGAME'] .bj-row { padding: 2px 8px; font-size: 0.8rem; }
 :where(.ui-mobile) .room[data-state='MINIGAME'] .bj-row-cards .pc-card { width: 22px; height: 30px; }
 :where(.ui-mobile) .room[data-state='MINIGAME'] .bj-row-cards .pc-md { display: none; }
+
+/* =============================================================================
+   ★★★ R138 N — 라이어 휴대폰 틀(샘플 C-1 "할 일 칸")
+   원인(잰 값 · R134 사진 r134-liar-final-360x640 — 투표 단추가 화면 밖): 휴대폰 전용 틀이 없어 단계가 쌓이면 판 카드가 화면보다 길어졌다.
+   고침: 방 = 화면 높이(DRAW · MINIGAME 틀과 같은 꼴) · 위 = 머리 · 단계 · 주제/키워드 한 줄(판 카드는 제 높이만) · 가운데 = 채팅(남는 높이 전부 ·
+   설명 · 변론은 채팅 안 시스템 줄) · 맨 아래 = 할 일 칸(채팅 입력 자리 — 단계마다 바뀜 · LiarStage LiarDock).
+   ============================================================================= */
+:where(.ui-mobile) .room[data-state='LIAR'] {
+  height: calc(100dvh - 18px);
+  min-height: 0;
+}
+:where(.ui-mobile) .room[data-state='LIAR'] .stage,
+:where(.ui-mobile) .room[data-state='LIAR'] .center {
+  flex: 1 1 0;
+  min-height: 0;
+}
+:where(.ui-mobile) .room[data-state='LIAR'] .center {
+  display: flex;
+  flex-direction: column;
+}
+:where(.ui-mobile) .room[data-state='LIAR'] .center-main {
+  flex: 0 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+:where(.ui-mobile) .room[data-state='LIAR'] .center-main > .liar-card {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  gap: 6px;
+}
+:where(.ui-mobile) .room[data-state='LIAR'] .chat-card {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+:where(.ui-mobile) .room[data-state='LIAR'] .chat-wrap,
+:where(.ui-mobile) .room[data-state='LIAR'] .chat-log {
+  flex: 1 1 0;
+  height: auto;
+  min-height: 0;
+}
+:where(.ui-mobile) .room[data-state='LIAR'] .liar-steps li { padding: 3px 2px; font-size: 0.78rem; }
+:where(.ui-mobile) .room[data-state='LIAR'] .liar-step-sub { display: none; }
+:where(.ui-mobile) .room[data-state='LIAR'] .liar-step-no { display: none; }
+:where(.ui-mobile) .room[data-state='LIAR'] .liar-word { padding: 6px 10px; gap: 4px 12px; font-size: 0.92rem; justify-content: space-between; }
+:where(.ui-mobile) .room[data-state='LIAR'] .liar-topic strong,
+:where(.ui-mobile) .room[data-state='LIAR'] .liar-mine strong { font-size: 1.05rem; }
+:where(.ui-mobile) .room[data-state='LIAR'] .liar-reveal p { margin: 2px 0; font-size: 0.9rem; }
+.liar-say-line { text-align: left; }
+.liar-tally-inline { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 10px; font-size: 0.8rem; }
+/* 할 일 칸 */
+.liar-dock { display: grid; gap: 6px; padding: 8px 10px; margin-bottom: 6px; border-radius: var(--radius-sm); background: var(--surface-2); }
+.liar-dock-line { margin: 0; font-size: 0.85rem; font-weight: 800; text-align: center; }
+.liar-dock-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.liar-dock-row .liar-dock-line { text-align: left; flex: 1 1 auto; min-width: 0; }
+.liar-dock-btn { margin: 0; min-height: 44px; flex: none; display: inline-flex; align-items: center; gap: 6px; }
+.liar-dock-head { margin: 0; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 0.85rem; }
+.liar-dock-vote .liar-people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.liar-dock-vote .liar-person { min-width: 0; min-height: 44px; padding: 6px 10px; display: flex; align-items: center; gap: 6px; justify-content: flex-start; background: var(--surface); }
+.liar-dock-vote .liar-person > span:not(.vote-check) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1 1 auto; text-align: left; }
+.liar-dock-final p { margin: 0; font-size: 0.8rem; }
+.liar-dock-final .liar-final-btns button { flex: 1 1 0; min-height: 48px; margin: 0; }
+.liar-dock .liar-appeal p { margin: 0 0 4px; font-size: 0.8rem; }
+.liar-dock .liar-appeal .liar-final-btns button { flex: 1 1 0; min-height: 44px; margin: 0; }
+.liar-dock .quiz-num { margin: 0; }
+.liar-dock .liar-help.mine { margin: 0 0 4px; text-align: left; }
+.liar-dock-say .quiz-num-input { box-shadow: 0 0 0 3px var(--accent-soft); border-color: var(--accent); }
+.liar-dock.my-turn { box-shadow: inset 0 0 0 var(--bw) var(--accent); animation: liar-dock-flash 1.2s ease-in-out 2; }
+@keyframes liar-dock-flash { 50% { box-shadow: inset 0 0 0 3px var(--accent); } }
+/* 키보드가 뜬 동안(kb-fit) — 판 카드는 위(단계 · 남은 시간)만 남기고 줄어든다 */
+:where(.ui-mobile) .room.kb-fit[data-state='LIAR'] .center-main > .liar-card { overflow: hidden; }
+:where(.ui-mobile) .room.kb-fit[data-state='LIAR'] .liar-word { display: none; }
+.chat-input-row[hidden] { display: none !important; }

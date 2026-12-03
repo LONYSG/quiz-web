@@ -621,6 +621,169 @@ async function partM(ctx) {
   P.close();
 }
 
+async function botLogin(BASE, loginId, nickname) {
+  let res = await fetch(`${BASE}/api/auth/signup`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ loginId, password: 'uic1234', nickname }) });
+  if (res.status !== 200) res = await fetch(`${BASE}/api/auth/login`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ loginId, password: 'uic1234' }) });
+  const cookie = (res.headers.getSetCookie?.() ?? []).map((c) => c.split(';')[0]).find((c) => /^qw_session[^=]*=/.test(c)) ?? '';
+  return { cookie };
+}
+
+/** N 라이어 휴대폰 "할 일 칸" — 7명 판(화면 사람 1 + 소켓 봇 6) 전 단계 · 휴대폰 4크기마다 할 일 칸 화면 안 · 스크롤 없음 · 키보드 흉내 */
+async function partN(ctx) {
+  const { browser, BASE, ROOT, sleep, record, newPage, signUp, snap, touchDevice, realType, realClick, withPg, ACCOUNT_PREFIX } = ctx;
+  const { io: ioc } = await import('socket.io-client');
+  const SIZES = [{ w: 360, h: 600 }, { w: 360, h: 640 }, { w: 390, h: 660 }, { w: 390, h: 844 }];
+  const rows = ['| 단계 | 크기 | 할 일 칸(위 · 아래) | 채팅 입력 | 페이지 스크롤 | 단계 줄 위 | 판정 |', '|---|---|---|---|---|---|---|'];
+  const short = String(ACCOUNT_PREFIX).slice(-4);
+  const H = await newPage(browser, 'r138n', true);
+  await touchDevice(H, 360, 640);
+  await signUp(H, 'nh', `라이어${short}`);
+  const bots = [];
+  for (let i = 0; i < 6; i += 1) {
+    const login = `${ACCOUNT_PREFIX}_r138n${i}`.toLowerCase();
+    const b = await botLogin(BASE, login, `봇${i}${short}`);
+    const sk = ioc(BASE, { transports: ['websocket'], extraHeaders: { cookie: b.cookie }, reconnection: false });
+    await new Promise((r, j) => {
+      sk.once('connect', r);
+      setTimeout(() => j(new Error('봇 연결 8초')), 8000);
+    });
+    bots.push({ s: sk, login });
+  }
+  const ids = await withPg(async (c) => new Map((await c.query('SELECT login_id, id::text FROM accounts WHERE login_id = ANY($1)', [bots.map((b) => b.login)])).rows.map((r) => [r.login_id, r.id])));
+  const hId = (await withPg((c) => c.query('SELECT id::text FROM accounts WHERE login_id = $1', [`${ACCOUNT_PREFIX}_nh`]))).rows[0]?.id;
+  // 봇 행동 — 설명/변론 차례면 바로 · 토론 · 투표 · 최종 · 이의 투표는 화면 사람이 다 잰 뒤(release)
+  let release = 0;
+  let firstVote = true;
+  const done = new Set();
+  const pend = [];
+  for (const [i, b] of bots.entries()) {
+    const me = ids.get(b.login);
+    b.s.on('liar.state', (p) => {
+      const v = p.liar;
+      if (!v) return;
+      const k = `${i}:${v.round}:${v.phase}:${v.bout}:${v.turn}:${v.phaseStartedAt}`;
+      if (done.has(k)) return;
+      done.add(k);
+      // 남 차례 · 변론 · 맞히기는 화면 사람이 잴 틈을 두고(설명 2.5초 · 변론 · 맞히기 4초)
+      if ((v.phase === 'describe' || v.phase === 'defense') && v.turn === me) setTimeout(() => b.s.emit('liar.say', { text: `봇${i} ${v.phase === 'defense' ? '변론' : '설명'}` }), v.phase === 'defense' ? 4000 : 2500);
+      else if (v.phase === 'discuss') pend.push(() => b.s.emit('liar.discussEnd', { on: true }));
+      else if (v.phase === 'vote' || v.phase === 'revote') {
+        const pool = (v.phase === 'revote' && v.candidates ? v.candidates : v.participants).filter((a) => a !== me);
+        // 첫 투표는 동률(재투표를 보려고) — 앞 셋은 봇0 · 뒤 셋은 봇1 · 재투표는 모두 봇0(봇0 은 봇1)
+        const t0 = ids.get(bots[0].login);
+        const t1 = ids.get(bots[1].login);
+        // 첫 투표 = 3 : 3 동률(봇0 · 봇2 · 봇3 → 봇1 / 봇1 · 봇4 · 봇5 → 봇0 · 화면 사람 → 봇2) → 재투표 = 모두 봇0(봇0 은 봇1)
+        const want = v.phase === 'vote' && firstVote ? [t1, t0, t1, t1, t0, t0][i] : me === t0 ? t1 : t0;
+        pend.push(() => b.s.emit('liar.vote', { target: pool.includes(want) ? want : pool[0] }));
+      } else if (v.phase === 'final') pend.push(() => b.s.emit('liar.final', { yes: true }));
+      else if (v.phase === 'guess' && v.amLiar) setTimeout(() => b.s.emit('liar.guess', { text: '틀린답' }), 4000);
+      else if (v.phase === 'appealVote') pend.push(() => b.s.emit('liar.appealVote', { yes: false }));
+    });
+  }
+  const flush = () => {
+    while (pend.length) pend.shift()();
+  };
+  // 방 만들기(라이어) · 봇 들어옴 · 시작
+  await H.goto(`${BASE}/`);
+  await gbRoom(ctx, H, 'R138 N 라이어', 'liar');
+  const code = await H.evaluate("location.pathname.split('/')[2]");
+  for (const b of bots) {
+    b.s.emit('room.join', { roomId: code });
+    await sleep(300);
+  }
+  await sleep(800);
+  await H.evaluate("document.querySelector('[data-start-btn]')?.click() ?? [...document.querySelectorAll('button')].find((b) => b.innerText.trim() === '게임 시작')?.click()");
+  const look = () => H.evaluate(`JSON.stringify((() => {
+    const v = document.querySelector('[data-liar-phase]');
+    const dock = document.querySelector('[data-liar-dock]');
+    const r = dock ? dock.getBoundingClientRect() : null;
+    const steps = document.querySelector('[data-liar-steps]')?.getBoundingClientRect();
+    const inp = document.querySelector('.chat-input-row');
+    const left = document.querySelector('.liar-card .liar-left')?.getBoundingClientRect();
+    return { ph: v?.dataset.liarPhase ?? '', dock: r ? { t: Math.round(r.top), b: Math.round(r.bottom) } : null, kind: dock?.dataset.liarDock ?? '', chat: !!(inp && !inp.hidden && inp.getClientRects().length), page: document.scrollingElement.scrollHeight - innerHeight, stepsTop: steps ? Math.round(steps.top) : null, leftTop: left ? Math.round(left.top) : null, ih: innerHeight, myTurn: !!document.querySelector('.liar-dock.my-turn'), say: !!document.querySelector('.liar-dock [data-liar-say-input]'), lines: document.querySelectorAll('[data-liar-say-line]').length };
+  })())`).then((x) => JSON.parse(x));
+  const seen = new Map();
+  const t0 = Date.now();
+  let lastKey = '';
+  while (Date.now() - t0 < 240000) {
+    const cur = await look();
+    if (cur.ph === '' && seen.size > 0 && (await H.evaluate("document.querySelector('.result-card, [data-result]') !== null"))) break;
+    const key = `${cur.ph}:${cur.myTurn}`;
+    if (!cur.ph || key === lastKey) {
+      // 차례 · 단계가 같으면 봇을 놓아 준다
+      if (cur.ph) flush();
+      if (cur.ph === 'reveal' && seen.has('reveal:false')) break;
+      await sleep(250);
+      continue;
+    }
+    lastKey = key;
+    const label = cur.ph === 'describe' || cur.ph === 'defense' ? `${cur.ph}${cur.myTurn ? '(내 차례)' : '(남 차례)'}` : cur.ph;
+    const res = [];
+    for (const sz of SIZES) {
+      await touchDevice(H, sz.w, sz.h);
+      await sleep(350);
+      const m = await look();
+      const ok = !!m.dock && m.dock.t >= 0 && m.dock.b <= m.ih && m.page <= 0 && m.stepsTop !== null && m.stepsTop >= 0;
+      res.push(ok);
+      rows.push(`| ${label} | ${sz.w}×${sz.h} | ${m.dock ? `${m.dock.t} · ${m.dock.b}` : '없음'} | ${m.chat ? '보임' : '숨김(할 일 칸)'} | ${m.page} | ${m.stepsTop} | ${ok ? '✓' : '✗'} |`);
+      if (sz.w === 360 && sz.h === 640) await snap(H, `n-${label.replace(/[()]/g, '-')}-${TAG()}-360x640`);
+    }
+    record(`★★★ R138 N — ${label}: 휴대폰 4크기 할 일 칸 화면 안 · 스크롤 없음 · 단계 줄 위에`, res.every(Boolean), rows.slice(-4).join(' '));
+    seen.set(key, true);
+    await touchDevice(H, 360, 640);
+    await sleep(300);
+    // 화면 사람 행동
+    if ((cur.ph === 'describe' || cur.ph === 'defense') && cur.myTurn) {
+      // 키보드 흉내(보이는 높이 360×640 → 360×340): 할 일 칸이 키보드 바로 위 · 단계 줄 · 남은 시간은 위에
+      await H.evaluate("document.querySelector('.liar-dock [data-liar-say-input]')?.focus()");
+      await sleep(200);
+      for (const kb of [270, 300]) {
+        await touchDevice(H, 360, 640 - kb);
+        await sleep(450);
+        const k = await look();
+        const ok = !!k.dock && k.dock.b <= k.ih && k.stepsTop !== null && k.stepsTop >= 0 && k.leftTop !== null && k.leftTop >= 0;
+        rows.push(`| ${label} 키보드 ${kb}px | 360×${640 - kb} | ${k.dock ? `${k.dock.t} · ${k.dock.b}` : '없음'} | — | ${k.page} | ${k.stepsTop} | ${ok ? '✓' : '✗'} |`);
+        record(`★★★ R138 N — ${label} 키보드 ${kb}px: 설명칸이 키보드 바로 위 · 단계 줄 · 남은 시간 보임`, ok, JSON.stringify(k));
+        if (kb === 300) await snap(H, `n-kb-${TAG()}-360x340`);
+      }
+      await touchDevice(H, 360, 640);
+      await sleep(300);
+      await realType(H, '.liar-dock [data-liar-say-input]', '제 설명');
+      await H.evaluate("document.querySelector('.liar-dock form button[type=submit]')?.click()");
+    } else if (cur.ph === 'discuss') {
+      await realClick(H, '.liar-dock [data-liar-discuss-end]');
+    } else if (cur.ph === 'vote' || cur.ph === 'revote') {
+      const b2 = ids.get(bots[2].login);
+      const t = cur.ph === 'vote' && firstVote && (await H.evaluate(`document.querySelector('.liar-dock [data-liar-target="${b2}"]') !== null`)) ? b2 : await H.evaluate("document.querySelector('.liar-dock [data-liar-target]')?.dataset.liarTarget ?? ''");
+      if (t) await realClick(H, `.liar-dock [data-liar-target="${t}"]`);
+      if (cur.ph === 'vote') firstVote = false;
+    } else if (cur.ph === 'final') {
+      await realClick(H, '.liar-dock [data-liar-yes]');
+    } else if (cur.ph === 'guess') {
+      if (await H.evaluate("document.querySelector('.liar-dock [data-liar-guess-input]') !== null")) {
+        await realType(H, '.liar-dock [data-liar-guess-input]', '틀린답');
+        await H.evaluate("document.querySelector('.liar-dock form button[type=submit]')?.click()");
+      }
+    } else if (cur.ph === 'appealVote') {
+      await realClick(H, '.liar-dock [data-liar-appeal-no]');
+    }
+    release += 1;
+    await sleep(300);
+    flush();
+  }
+  const phases = [...seen.keys()];
+  rows.push('', `본 단계: ${phases.join(' → ')}`);
+  record('★★ R138 N — 7명 판에서 본 단계(설명 · 토론 · 투표 · 재투표 · 변론 · 최종 · 공개)', ['describe', 'discuss', 'vote', 'final', 'reveal'].every((p) => phases.some((k) => k.startsWith(p))), phases.join(','));
+  const lines = await H.evaluate("document.querySelectorAll('[data-liar-say-line]').length");
+  rows.push(`채팅 안 설명 줄: ${lines}`);
+  table(ROOT, 'n', rows);
+  console.log(rows.join('\n'));
+  for (const b of bots) b.s.close();
+  H.close();
+  void hId;
+  void release;
+}
+
 export async function r138Flow(ctx, partArg) {
   const parts = partArg === 'all' ? ['a'] : partArg.split(',');
   for (const p of parts) {
@@ -634,6 +797,7 @@ export async function r138Flow(ctx, partArg) {
     else if (p === 'j') await partJ(ctx);
     else if (p === 'l') await partL(ctx);
     else if (p === 'm') await partM(ctx);
+    else if (p === 'n') await partN(ctx);
     else ctx.record(`R138 — 모르는 부분 ${p}`, false);
   }
 }

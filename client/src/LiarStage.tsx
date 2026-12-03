@@ -11,6 +11,8 @@
 
 import NextDots from './NextDots.js';
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { sfx } from './sound.js';
 import type { Socket } from 'socket.io-client';
 import { LIAR, LIAR_STEPS, liarStep } from '@quiz/shared';
 import type { LiarView, PlayerView } from './useRoom.js';
@@ -22,6 +24,26 @@ interface Props {
   players: PlayerView[];
   myAccountId: string;
   serverNow: () => number;
+  /** ★★★ R138 N — 휴대폰 틀(C-1): 위는 머리 · 단계 · 주제/키워드 한 줄만 · 할 일은 채팅 입력 자리(dock)로 */
+  mobile?: boolean;
+  /** 휴대폰 "할 일 칸" 자리(Lobby 의 채팅 입력 줄 위) */
+  dock?: HTMLElement | null;
+}
+
+/**
+ * ★★★ R138 N — 휴대폰 "할 일 칸"이 채팅 입력을 대신하나(true = 채팅 입력 줄을 숨김).
+ *   내 설명 · 변론 차례 · 투표 · 재투표 · 최종(고를 수 있는 사람) · 맞히기(라이어) · 이의 투표(고를 수 있는 사람)
+ */
+export function liarDockTakesChat(view: LiarView, myAccountId: string): boolean {
+  const me = view.participants.includes(myAccountId) ? myAccountId : null;
+  if (!me || view.spectating) return false;
+  const ph = view.phase;
+  if ((ph === 'describe' || ph === 'defense') && view.turn === me) return true;
+  if (ph === 'vote' || ph === 'revote') return true;
+  if (ph === 'final') return me !== view.accused;
+  if (ph === 'guess') return view.amLiar;
+  if (ph === 'appealVote') return me !== view.liar;
+  return false;
 }
 
 /** ★ R101 — 단계 칸 안의 작은 글자(재투표 · 죽일까 · 맞히기 · 이의제기 — 단계 수는 다섯 그대로) */
@@ -37,7 +59,7 @@ const STEP_NO = ['①', '②', '③', '④', '⑤'];
 
 const typing = (el: EventTarget | null) => el instanceof HTMLElement && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable);
 
-export default function LiarStage({ socket, view, players, myAccountId, serverNow }: Props) {
+export default function LiarStage({ socket, view, players, myAccountId, serverNow, mobile = false, dock = null }: Props) {
   const [, tick] = useState(0);
   useEffect(() => {
     const iv = setInterval(() => tick((n) => n + 1), 250);
@@ -80,6 +102,19 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
   const me = view.participants.includes(myAccountId) ? myAccountId : null;
   const ph = view.phase;
   const myTurn = view.turn !== null && view.turn === me && (ph === 'describe' || ph === 'defense');
+  // ★★★ R138 N ⑤ — 내 차례 알림(짧은 소리 · 효과음 볼륨을 따름 + 되는 기기는 짧은 진동) · PC 도
+  const turnKey = myTurn ? `${view.round}:${ph}:${view.bout}:${view.says.length}` : '';
+  const lastTurn = useRef('');
+  useEffect(() => {
+    if (!turnKey || lastTurn.current === turnKey) return;
+    lastTurn.current = turnKey;
+    sfx('mg-final');
+    try {
+      navigator.vibrate?.(120);
+    } catch {
+      /* 진동이 없는 기기 */
+    }
+  }, [turnKey]);
   const roundSays = view.says.filter((s) => s.kind === 'say');
   const saidSet = new Set(roundSays.map((s) => s.accountId));
   // 큰 줄 — 설명 단계: 바로 앞 설명 · 변론 · 죽일까 단계: 이 바퀴 변론
@@ -160,9 +195,11 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
           </li>
         ))}
       </ol>
-      <p className="liar-todo" data-liar-todo>
-        {todo}
-      </p>
+      {!mobile && (
+        <p className="liar-todo" data-liar-todo>
+          {todo}
+        </p>
+      )}
       <div className="circle-bar" aria-hidden="true">
         <span style={{ width: `${frac * 100}%` }} />
       </div>
@@ -184,7 +221,7 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
         )}
       </div>
 
-      {tallyLine && (
+      {tallyLine && !mobile && (
         <div className="liar-tally" data-liar-tally>
           <ul>
             {Object.entries(tallyLine.votes).map(([v, t]) => (
@@ -204,14 +241,14 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
           </p>
         </div>
       )}
-      {lastBoutLine && (
+      {lastBoutLine && !mobile && (
         <p className="liar-help" data-liar-saved>
           {lastBoutLine}
         </p>
       )}
 
       {/* ★ R087 — 큰 줄: 지금 단계의 설명 · 변론을 모두가 크게 */}
-      {showStageLine && (
+      {showStageLine && !mobile && (
         <div className={`liar-stage-line${stageSay?.kind === 'defense' ? ' defense' : ''}`} data-liar-stage-line={stageSay ? stageSay.kind : ''}>
           {stageSay ? (
             <>
@@ -229,10 +266,10 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
         </div>
       )}
 
-      {(ph === 'describe' || ph === 'defense') && myTurn && <SayInput key={`${view.round}:${ph}:${view.bout}:${view.says.length}`} socket={socket} defense={ph === 'defense'} />}
+      {!mobile && (ph === 'describe' || ph === 'defense') && myTurn && <SayInput key={`${view.round}:${ph}:${view.bout}:${view.says.length}`} socket={socket} defense={ph === 'defense'} />}
 
       {/* 순서 줄 — 이름 · 차례 · 설명 함 · 토론 단계는 아래 설명 모음이 대신 · 공개는 결과가 대신 */}
-      {ph !== 'discuss' && !revealish && (
+      {ph !== 'discuss' && !revealish && !mobile && (
         <ol className="liar-order liar-order-names" data-liar-order>
           {view.order.map((a) => (
             <li key={a} className={`${view.turn === a ? 'turn' : ''}${a === me ? ' me' : ''}${view.accused === a ? ' accused' : ''}`} data-liar-turn={view.turn === a ? '1' : ''}>
@@ -246,7 +283,7 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
       )}
 
       {/* ★ R101 — 자유 토론: 모든 사람의 설명을 한눈에 + [토론 끝](과반이면 바로 투표) */}
-      {ph === 'discuss' && (
+      {ph === 'discuss' && !mobile && (
         <div className="liar-discuss" data-liar-discuss>
           <ol className="liar-log-list liar-discuss-says" data-liar-discuss-says={view.order.length}>
             {view.order.map((a) => {
@@ -274,11 +311,11 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
         </div>
       )}
 
-      {(ph === 'vote' || ph === 'revote') && <VoteCards view={view} me={me} nameOf={nameOf} colorOf={colorOf} socket={socket} />}
+      {!mobile && (ph === 'vote' || ph === 'revote') && <VoteCards view={view} me={me} nameOf={nameOf} colorOf={colorOf} socket={socket} />}
 
-      {ph === 'final' && <FinalVote view={view} me={me} socket={socket} />}
+      {!mobile && ph === 'final' && <FinalVote view={view} me={me} socket={socket} />}
 
-      {ph === 'guess' && (
+      {ph === 'guess' && !mobile && (
         <div className="liar-guess" data-liar-guess>
           {view.outcome === 'caught' ? (
             <p>
@@ -294,7 +331,7 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
         </div>
       )}
 
-      {ph === 'appealVote' && <AppealVote view={view} me={me} socket={socket} />}
+      {!mobile && ph === 'appealVote' && <AppealVote view={view} me={me} socket={socket} />}
 
       {/* ★ R101 — 공개 화면: 이의제기(appeal) 동안에도 같은 뼈대 — 라이어에게만 [이의제기] 버튼이 그 안에(화면 전환 없음) */}
       {revealish && (
@@ -312,7 +349,7 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
               <p className="liar-result-line">
                 라이어 답 <strong>“{view.guess}”</strong> — 틀림
               </p>
-              {view.amLiar ? (
+              {view.amLiar && !mobile ? (
                 <div className="liar-appeal-me">
                   <button type="button" className="primary" data-liar-appeal-btn onClick={() => socket.emit('liar.appeal', {})}>
                     이의제기
@@ -328,6 +365,16 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
               {view.outcome === 'caught'
                 ? `찾았다! ${view.guessOk ? `라이어가 키워드도 맞힘(“${view.guess}”) +${view.mode === 'fool' ? LIAR.SCORE_LIAR_GUESS_FOOL : LIAR.SCORE_LIAR_GUESS}` : view.guess ? `라이어 답 “${view.guess}” — 틀림` : '라이어가 답을 못 냈어요'}`
                 : `${view.outcome === 'escaped' ? `시민 ${nameOf(view.accusedTried[view.accusedTried.length - 1] ?? null)} 님을 죽였어요` : `${view.bouts}바퀴 동안 라이어를 못 찾았어요`} — 라이어 승리 +${LIAR.SCORE_LIAR_ESCAPE}${view.guessOk ? `, 키워드도 맞힘(“${view.guess}”) +${LIAR.SCORE_LIAR_SURVIVE_GUESS}` : view.guess ? `, 라이어 답 “${view.guess}” — 틀림` : ''}`}
+            </p>
+          )}
+          {/* ★★★ R138 N — 휴대폰: 누가 누구를 찍었나는 판 중에 빼고 결과에서 한 번에 */}
+          {mobile && ph === 'reveal' && view.lastTally && (
+            <p className="liar-tally-inline dim" data-liar-tally-result>
+              {Object.entries(view.lastTally.votes).map(([v, t]) => (
+                <span key={v}>
+                  <span style={{ color: colorOf(v) }}>{nameOf(v)}</span>→{nameOf(t)}
+                </span>
+              ))}
             </p>
           )}
           {view.appeal && (
@@ -354,7 +401,7 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
       )}
 
       {/* ★ R087 — 설명 기록(기본 접힘 · Tab / H · 버튼) · 토론 단계는 설명 모음이 이미 펼쳐져 있다 */}
-      {ph !== 'discuss' && (
+      {ph !== 'discuss' && !mobile && (
         <div className={logOpen ? 'liar-log open' : 'liar-log'} data-liar-log={logOpen ? 'open' : 'closed'}>
           <button type="button" className="ghost tiny liar-log-btn" data-liar-log-toggle aria-expanded={logOpen} onClick={() => setLogOpen((o) => !o)}>
             설명 기록 {view.says.length} {logOpen ? '▴' : '▾'} <span className="dim liar-log-key">Tab</span>
@@ -375,7 +422,55 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
           )}
         </div>
       )}
+      {mobile && dock && createPortal(<LiarDock view={view} me={me} myTurn={myTurn} todo={todo} lastBoutLine={lastBoutLine} socket={socket} nameOf={nameOf} colorOf={colorOf} />, dock)}
     </section>
+  );
+}
+
+/**
+ * ★★★ R138 N — 휴대폰 "할 일 칸"(샘플 C-1 — 채팅 입력 자리가 단계마다 바뀜 · 엄지 자리)
+ *   설명 · 변론 내 차례 = 설명칸(강조) · 남 차례 = "○○ 님 차례" 한 줄(+ 채팅) · 토론 = [토론 끝](+ 채팅) · 투표 = 사람 단추 2열 ·
+ *   최종 = [죽인다][살린다] · 맞히기 = 맞히기 칸(라이어) · 이의제기 = [이의제기](라이어) · 이의 투표 = [인정][기각] · 그 밖 = 한 줄(+ 채팅)
+ */
+function LiarDock({ view, me, myTurn, todo, lastBoutLine, socket, nameOf, colorOf }: { view: LiarView; me: string | null; myTurn: boolean; todo: string; lastBoutLine: string | null; socket: Socket; nameOf: (id: string | null) => string; colorOf: (id: string) => string }) {
+  const ph = view.phase;
+  const line = (t: string) => (
+    <p className="liar-dock-line" data-liar-dock-line>
+      {t}
+    </p>
+  );
+  let body: React.ReactNode;
+  if ((ph === 'describe' || ph === 'defense') && myTurn) body = <SayInput key={`${view.round}:${ph}:${view.bout}:${view.says.length}`} socket={socket} defense={ph === 'defense'} dock />;
+  else if (ph === 'discuss')
+    body = (
+      <div className="liar-dock-row">
+        {lastBoutLine ? line(lastBoutLine) : line(todo)}
+        {me && (
+          <button type="button" className={view.myDiscussDone ? 'ghost picked liar-dock-btn' : 'primary liar-dock-btn'} data-liar-discuss-end onClick={() => socket.emit('liar.discussEnd', { on: !view.myDiscussDone })}>
+            토론 끝 <span className="mono">{view.discussDone}/{view.discussNeed}</span>
+            <VoteCheck on={view.myDiscussDone} />
+          </button>
+        )}
+      </div>
+    );
+  else if (ph === 'vote' || ph === 'revote') body = <VoteCards view={view} me={me} nameOf={nameOf} colorOf={colorOf} socket={socket} dock />;
+  else if (ph === 'final' && me && me !== view.accused) body = <FinalVote view={view} me={me} socket={socket} dock />;
+  else if (ph === 'guess' && view.amLiar) body = <GuessInput socket={socket} />;
+  else if (ph === 'appeal' && view.amLiar)
+    body = (
+      <div className="liar-dock-row">
+        {line('오타거나 같은 뜻이면 — 나머지가 투표해요')}
+        <button type="button" className="primary liar-dock-btn" data-liar-appeal-btn onClick={() => socket.emit('liar.appeal', {})}>
+          이의제기
+        </button>
+      </div>
+    );
+  else if (ph === 'appealVote' && me && me !== view.liar) body = <AppealVote view={view} me={me} socket={socket} />;
+  else body = line(todo);
+  return (
+    <div className={`liar-dock ph-${ph}${myTurn ? ' my-turn' : ''}`} data-liar-dock={ph}>
+      {body}
+    </div>
   );
 }
 
@@ -389,26 +484,31 @@ function VoteCheck({ on }: { on: boolean }) {
   );
 }
 
-function SayInput({ socket, defense }: { socket: Socket; defense: boolean }) {
+function SayInput({ socket, defense, dock = false }: { socket: Socket; defense: boolean; dock?: boolean }) {
   const [text, setText] = useState('');
   const ref = useRef<HTMLInputElement>(null);
+  // ★★★ R138 N — 내 차례가 오면 설명칸에 초점(휴대폰은 칸이 화면에 오게 — preventScroll 은 칸을 데려오지 않았다) ·
+  //   iOS 는 사람이 누르지 않으면 자판이 안 뜰 수 있다 → 칸이 반짝여 눈에 띄고 누르면 뜬다
   useEffect(() => {
-    ref.current?.focus({ preventScroll: true });
-  }, []);
+    const el = ref.current;
+    if (!el) return;
+    el.focus({ preventScroll: !dock });
+    if (dock) el.scrollIntoView({ block: 'nearest' });
+  }, [dock]);
   const send = () => {
     const t = text.trim();
     if (t) socket.emit('liar.say', { text: t });
   };
   return (
     <form
-      className="quiz-num topic-form liar-say-form mine"
+      className={`quiz-num topic-form liar-say-form mine${dock ? ' liar-dock-say' : ''}`}
       data-liar-say-form={defense ? 'defense' : 'say'}
       onSubmit={(e) => {
         e.preventDefault();
         send();
       }}
     >
-      <p className="liar-help mine">{defense ? `내 최후의 변론 — 한 줄(${LIAR.SAY_MAX}자, 키워드 금지)` : `내 차례 — 키워드 설명 한 줄(${LIAR.SAY_MAX}자, 키워드는 말할 수 없어요)`}</p>
+      <p className="liar-help mine">{dock ? (defense ? '내 차례 — 한마디로 변론' : '내 차례 — 한마디로 설명') : defense ? `내 최후의 변론 — 한 줄(${LIAR.SAY_MAX}자, 키워드 금지)` : `내 차례 — 키워드 설명 한 줄(${LIAR.SAY_MAX}자, 키워드는 말할 수 없어요)`}</p>
       <div className="quiz-num-row">
         <input
           ref={ref}
@@ -424,29 +524,41 @@ function SayInput({ socket, defense }: { socket: Socket; defense: boolean }) {
             if (e.key === 'Enter') {
               e.preventDefault();
               e.stopPropagation();
+              // ★★★ R138 N — 한글 조합 중 Enter 는 보내지 않는다(채팅칸과 같게 · 미완성 글자가 나가던 것)
+              if (e.nativeEvent.isComposing) return;
               send();
             }
           }}
         />
         <button type="submit" className="primary quiz-num-ok" disabled={!text.trim()}>
-          등록
+          {dock ? '보내기' : '등록'}
         </button>
       </div>
     </form>
   );
 }
 
-function VoteCards({ view, me, nameOf, colorOf, socket }: { view: LiarView; me: string | null; nameOf: (id: string | null) => string; colorOf: (id: string) => string; socket: Socket }) {
+function VoteCards({ view, me, nameOf, colorOf, socket, dock = false }: { view: LiarView; me: string | null; nameOf: (id: string | null) => string; colorOf: (id: string) => string; socket: Socket; dock?: boolean }) {
   // ★ R087 — 바퀴마다 전원 대상(살아난 사람도) · 재투표는 동률자만
   const pool = (view.phase === 'revote' && view.candidates ? view.candidates : view.participants).filter((a) => a !== me);
   return (
-    <div className="liar-vote" data-liar-vote>
-      <p className="liar-help dim">
-        {me ? '바꿔도 돼요(마지막 선택). 모두 고르면 바로 집계해요' : '구경 중'} ({view.votedCount}/{view.participants.length}명)
-      </p>
+    <div className={dock ? 'liar-vote liar-dock-vote' : 'liar-vote'} data-liar-vote>
+      {dock ? (
+        <p className="liar-dock-head">
+          <b>{view.phase === 'revote' ? '동률 — 다시 고르세요' : '라이어라고 생각하는 사람'}</b>
+          <span className="dim mono">
+            {view.votedCount}/{view.participants.length} 투표
+          </span>
+        </p>
+      ) : (
+        <p className="liar-help dim">
+          {me ? '바꿔도 돼요(마지막 선택). 모두 고르면 바로 집계해요' : '구경 중'} ({view.votedCount}/{view.participants.length}명)
+        </p>
+      )}
       <div className="liar-people">
         {pool.map((a) => (
           <button key={a} type="button" className={view.myVote === a ? 'liar-person picked' : 'liar-person'} data-liar-target={a} disabled={!me} onClick={() => socket.emit('liar.vote', { target: a })}>
+            {dock && <i className="bj-dot" style={{ background: colorOf(a) }} aria-hidden="true" />}
             <span style={{ color: colorOf(a) }}>{nameOf(a)}</span>
             <VoteCheck on={view.myVote === a} />
           </button>
@@ -456,10 +568,10 @@ function VoteCards({ view, me, nameOf, colorOf, socket }: { view: LiarView; me: 
   );
 }
 
-function FinalVote({ view, me, socket }: { view: LiarView; me: string | null; socket: Socket }) {
+function FinalVote({ view, me, socket, dock = false }: { view: LiarView; me: string | null; socket: Socket; dock?: boolean }) {
   const can = me !== null && me !== view.accused;
   return (
-    <div className="liar-final" data-liar-final>
+    <div className={dock ? 'liar-final liar-dock-final' : 'liar-final'} data-liar-final>
       <p>
         <span className="dim">{view.votedCount}명 냄. 살린다가 같거나 많으면 살아요</span>
       </p>
@@ -520,7 +632,11 @@ function GuessInput({ socket }: { socket: Socket }) {
       }}
     >
       <div className="quiz-num-row">
-        <input ref={ref} className="quiz-num-input topic-input" data-liar-guess-input maxLength={40} value={text} autoComplete="off" placeholder="키워드는?" aria-label="키워드 맞히기" onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && e.stopPropagation()} />
+        <input ref={ref} className="quiz-num-input topic-input" data-liar-guess-input maxLength={40} value={text} autoComplete="off" placeholder="키워드는?" aria-label="키워드 맞히기" onChange={(e) => setText(e.target.value)} onKeyDown={(e) => {
+            if (e.key !== 'Enter') return;
+            e.stopPropagation();
+            if (e.nativeEvent.isComposing) e.preventDefault(); // ★ R138 N — 한글 조합 중 Enter 는 보내지 않는다
+          }} />
         <button type="submit" className="primary quiz-num-ok" disabled={!text.trim()}>
           확인
         </button>
