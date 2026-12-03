@@ -36,18 +36,16 @@ import {
   type GameTopic,
 } from '@quiz/shared';
 import type { RoomSettings } from './useRoom.js';
-import { Gamepad2 } from 'lucide-react';
 import Sheet from './Sheet.js';
 import { useUiMode } from './uiMode.js';
-import Icon from './Icon.js';
+
 import { usePopup } from './popup.js';
-import MinigameCatalog from './minigame/MinigameCatalog.js';
 import TopicPicker, { loadLists } from './TopicPicker.js';
 import SongSettings, { loadMetas } from './SongSettings.js';
 import Notice from './Notice.js';
 import Switch from './Switch.js';
 import { siteInfo } from './site.js';
-import type { RoomKind } from '@quiz/shared';
+import type { MinigameKey, RoomKind } from '@quiz/shared';
 import ModeChange from './gongbang/ModeChange.js';
 import { GAME_LINE } from './gongbang/kinds.js';
 
@@ -97,14 +95,18 @@ export default function GameSettings({
   }, []);
 
   const editable = isHost && !settingsLocked;
-  const [catOpen, setCatOpen] = usePopup('minigame-catalog');
   const [modeOpen, setModeOpen] = usePopup('gb-mode');
   // ★★★ R135 E — "방 설정" 창 하나(PC · 휴대폰 — 방식 · 대결 · 미니게임 · 분야) · 연 칸의 줄로 · 분야 "전체"를 끄면 목록이 펼쳐짐(서버에 보내기 전)
   const [moreOpen, setMoreOpen] = usePopup('room-more');
   const [focusRow, setFocusRow] = useState<string | null>(null);
   const [customTopics, setCustomTopics] = useState(false);
+  // ★★★ R138 D — 미니게임 종류도 같은 꼴("전체" 스위치를 끄면 목록이 펼쳐짐 · 서버에는 하나를 빼는 순간 보냄)
+  const [customMg, setCustomMg] = useState(false);
   useEffect(() => {
-    if (!moreOpen) setCustomTopics(false);
+    if (!moreOpen) {
+      setCustomTopics(false);
+      setCustomMg(false);
+    }
   }, [moreOpen]);
   const mobile = useUiMode() === 'mobile';
   const valid = validateRoomSettings(draft, { trim: siteInfo().trim });
@@ -449,47 +451,79 @@ export default function GameSettings({
       )}
     </>
   );
-  /** ★★★ R050 — 미니게임 포함 · ★ R123 고르기 버튼 없음(TRIM.minigamePick) · ★★★ R135 E-1 — 켬/끔 = 스위치(docs/26 2절 "둘 = 스위치") */
+  /** ★★★ R050 — 미니게임 포함 · ★★★ R135 E-1 — 켬/끔 = 스위치(docs/26 2절 "둘 = 스위치")
+   *  ★★★ R138 D (찬종 12-03 "미니게임 종류 선택도 할 수 있게") — 켜면 아래 "종류 전체" 스위치 · 끄면 체크 목록(분야와 같은 꼴 · 알약 나열 없음) */
+  const mgAllKeys = selectableMinigameKeys();
+  const mgKeys = shown.minigameKeys ?? mgAllKeys;
+  const mgAllOn = mgKeys.length >= mgAllKeys.length && !customMg;
+  const [mgShake, setMgShake] = useState<string | null>(null);
+  const [mgLast, setMgLast] = useState(false);
+  const toggleMg = (k: MinigameKey) => {
+    const cur = draft.minigameKeys ?? mgAllKeys;
+    const has = cur.includes(k);
+    if (has && cur.length === 1) {
+      setMgLast(true);
+      setMgShake(null);
+      window.requestAnimationFrame(() => setMgShake(k));
+      window.setTimeout(() => setMgShake((s) => (s === k ? null : s)), 500);
+      return;
+    }
+    setMgLast(false);
+    push({ ...draft, minigameKeys: has ? cur.filter((x) => x !== k) : mgAllKeys.filter((x) => x === k || cur.includes(x)) });
+  };
   const mgRow = !topicM && !songM && (
-    <div className="set-row mg-set-row" data-focus-row="mg">
-      <span className="set-label">미니게임</span>
-      <div className="preset-row">
-        {mgOnly ? null : (
-          <Switch
-            checked={shown.minigames === true}
-            disabled={!editable}
-            label="미니게임 포함"
-            onChange={(on) => push({ ...draft, minigames: on, minigameKeys: siteInfo().trim.minigamePick ? selectableMinigameKeys() : (draft.minigameKeys ?? selectableMinigameKeys()) })}
-          />
-        )}
-        {!siteInfo().trim.minigamePick && (shown.minigames || mgOnly) && (
-          <button
-            type="button"
-            className="ghost tiny mg-cat-open"
-            data-mg-catalog-open
-            title={editable ? undefined : (shown.minigameKeys ?? selectableMinigameKeys()).map((k) => minigameInfo(k).name).join(', ')}
-            onClick={() => setCatOpen(true)}
-          >
-            <Icon icon={Gamepad2} /> {editable ? '미니게임 고르기' : '미니게임 보기'}{' '}
-            <span className="mono dim">
-              {(shown.minigameKeys ?? selectableMinigameKeys()).length}/{selectableMinigameKeys().length}
-            </span>
-          </button>
-        )}
+    <>
+      <div className="set-row mg-set-row" data-focus-row="mg">
+        <span className="set-label">미니게임</span>
+        <div className="preset-row">
+          {mgOnly ? null : (
+            <Switch
+              checked={shown.minigames === true}
+              disabled={!editable}
+              label="미니게임 포함"
+              onChange={(on) => push({ ...draft, minigames: on, minigameKeys: siteInfo().trim.minigamePick ? mgAllKeys : (draft.minigameKeys ?? mgAllKeys) })}
+            />
+          )}
+        </div>
       </div>
-    </div>
-  );
-  const catalog = catOpen && !siteInfo().trim.minigamePick && (
-    <MinigameCatalog
-      mode="select"
-      editable={editable}
-      selected={shown.minigameKeys ?? selectableMinigameKeys()}
-      onClose={() => setCatOpen(false)}
-      onConfirm={(keys) => {
-        setCatOpen(false);
-        push({ ...draft, minigames: mgOnly ? draft.minigames : true, minigameKeys: keys });
-      }}
-    />
+      {!siteInfo().trim.minigamePick && (shown.minigames || mgOnly) && (
+        <>
+          <div className="set-row topic-sheet-row" data-focus-row="mg-kinds">
+            <span className="set-label">종류</span>
+            <span className="set-value" data-mg-sum title={mgKeys.map((k) => minigameInfo(k).name).join(', ')}>
+              {mgAllOn ? '전체' : `${mgKeys.length}개 고름`}
+            </span>
+            <Switch
+              checked={mgAllOn}
+              disabled={!editable}
+              label="미니게임 종류 전체"
+              data={{ 'data-mg-all': '' }}
+              onChange={(on) => {
+                setMgLast(false);
+                if (on) {
+                  setCustomMg(false);
+                  if (mgKeys.length < mgAllKeys.length) push({ ...draft, minigameKeys: mgAllKeys });
+                } else setCustomMg(true);
+              }}
+            />
+          </div>
+          {!mgAllOn && (
+            <div className="topic-checks" role="group" aria-label="미니게임 종류" data-mg-list>
+              {mgAllKeys.map((k) => {
+                const on = mgKeys.includes(k);
+                return (
+                  <label key={k} className={`topic-check-row${mgShake === k ? ' shake' : ''}`}>
+                    <input type="checkbox" data-mg-key={k} aria-pressed={on} checked={on} disabled={!editable} onChange={() => toggleMg(k)} />
+                    <span>{minigameInfo(k).name}</span>
+                  </label>
+                );
+              })}
+              {mgLast && <Notice name="last-mg">미니게임은 하나는 남겨야 해요</Notice>}
+            </div>
+          )}
+        </>
+      )}
+    </>
   );
   const mgSlotsNote = !topicM && !songM && shown.minigames && !mgOnly && minigameSlots(Number.isFinite(shown.questionCount) ? shown.questionCount : 0).length === 0 && (
     <Notice name="mg-slots">문제가 5개 이상이어야 미니게임이 나와요</Notice>
@@ -509,7 +543,7 @@ export default function GameSettings({
         { k: 'team', name: '대결', val: teamOn ? '팀전' : '개인전' },
         ...(mode === 'quiz' ? [{ k: 'topics', name: '분야', val: allTopics ? '전체' : `${topics.length}개` }] : []),
         ...(songM ? [{ k: 'song', name: '분류', val: songCats.length === SONG_CATEGORIES.length ? '전체' : `${songCats.length}개` }] : []),
-        ...(mode === 'quiz' ? [{ k: 'mg', name: '미니게임', val: shown.minigames ? '켬' : '끔' }] : []),
+        ...(mode === 'quiz' ? [{ k: 'mg', name: '미니게임', val: !shown.minigames ? '끔' : mgKeys.length >= mgAllKeys.length || siteInfo().trim.minigamePick ? '켬' : `${mgKeys.length}개` }] : []),
       ];
   const openAt = (k: string) => {
     setFocusRow(k);
@@ -550,7 +584,6 @@ export default function GameSettings({
       {mgSlotsNote}
       {invalidNote}
       {modeOpen && gongbangKind && <ModeChange current={gongbangKind} onPick={toKind} onClose={() => setModeOpen(false)} />}
-      {catalog}
       {moreOpen && quizKind && (
         <SetSheet id="room-more" title="방 설정" focus={focusRow} onClose={() => setMoreOpen(false)}>
           {/* E-1 차례: 방식(+ 한 줄 설명) · 대결 · 미니게임 · 분야 / 노래: 방식 · 대결 · 분류 · 연대 … — 코드 방(공방 아님)은 방식 줄이 카드에 있다 */}

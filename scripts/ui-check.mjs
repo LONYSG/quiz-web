@@ -2755,15 +2755,34 @@ async function pickCard(H, key) {
 async function selectMinigames(H, keys) {
   // ★ R087 (D-344) — 숨긴 미니게임(빙고 · 이 노래 몇 년도 · 객관식)도 옛 회귀 검사는 그대로 — 검사 화면만 보이게
   await H.evaluate('window.__qwShowHidden?.(true)');
-  await realClick(H, '[data-mg-catalog-open]');
-  await H.waitFor("document.querySelector('.mg-cat') !== null", 4000);
+  // ★★★ R138 D — 고르기는 카드 창이 아니라 방 설정 창의 "종류" 체크 목록(분야와 같은 꼴) — 창을 열고 전체를 끄고 하나씩
+  if (!(await H.evaluate("document.querySelector('.set-sheet') !== null"))) {
+    await H.evaluate("(document.querySelector('[data-sum=\"mg\"]') ?? document.querySelector('[data-sum]'))?.click()");
+    await H.waitFor("document.querySelector('.set-sheet') !== null", 4000);
+    await sleep(350);
+  }
+  if (!(await H.evaluate("document.querySelector('[data-mg-all]') !== null"))) {
+    await H.evaluate("document.querySelector('.mg-set-row input[role=switch]')?.click()");
+    await H.waitFor("document.querySelector('[data-mg-all]') !== null", 4000);
+    await sleep(500);
+  }
+  if (!(await H.evaluate("document.querySelector('[data-mg-list]') !== null"))) {
+    await H.evaluate("document.querySelector('[data-mg-all]')?.click()");
+    await H.waitFor("document.querySelector('[data-mg-list]') !== null", 4000);
+    await sleep(200);
+  }
   const want = JSON.stringify(keys);
-  await H.evaluate(`(() => { const want = new Set(${want}); const cards = [...document.querySelectorAll('.mg-cat-card')];
-    for (const c of cards) if (want.has(c.dataset.key) && c.getAttribute('aria-pressed') !== 'true') c.click();
-    for (const c of [...document.querySelectorAll('.mg-cat-card')]) if (!want.has(c.dataset.key) && c.getAttribute('aria-pressed') === 'true') c.click(); })()`);
-  await sleep(200);
-  const on = await H.evaluate("[...document.querySelectorAll('.mg-cat-card[aria-pressed=\"true\"]')].map((b) => b.dataset.key).join(',')");
-  await H.evaluate("document.querySelector('[data-mg-confirm]')?.click()");
+  // 먼저 원하는 것을 켜고(빈 목록이 되지 않게) 그다음 나머지를 끈다 — 한 번 누를 때마다 서버에 간다
+  for (const pass of ['on', 'off']) {
+    const todo = JSON.parse(await H.evaluate(`JSON.stringify([...document.querySelectorAll('[data-mg-list] [data-mg-key]')].filter((c) => (${JSON.stringify(pass)} === 'on') === new Set(${want}).has(c.dataset.mgKey) && c.checked !== (${JSON.stringify(pass)} === 'on')).map((c) => c.dataset.mgKey))`));
+    for (const k of todo) {
+      await H.evaluate(`document.querySelector('[data-mg-list] [data-mg-key="${k}"]')?.click()`);
+      await sleep(250);
+    }
+  }
+  await sleep(300);
+  const on = await H.evaluate("[...document.querySelectorAll('[data-mg-list] [data-mg-key]')].filter((c) => c.checked).map((c) => c.dataset.mgKey).join(',')");
+  await H.evaluate("document.querySelector('.set-sheet .sheet-close')?.click()");
   await sleep(400);
   return on;
 }

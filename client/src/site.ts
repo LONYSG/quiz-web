@@ -29,7 +29,7 @@ let info: SiteInfo = { site: 'friend', split: false, open: true, hidden: { modes
 function readTrim(v: unknown): TrimFlags {
   if (!v || typeof v !== 'object') return TRIM;
   const o = v as Record<string, unknown>;
-  return { minigameOnly: o.minigameOnly !== false, minigamePick: o.minigamePick !== false, topicPick: o.topicPick !== false, songFilters: o.songFilters !== false };
+  return { minigameOnly: o.minigameOnly !== false, minigamePick: o.minigamePick === undefined ? TRIM.minigamePick : o.minigamePick !== false, minigamePractice: o.minigamePractice !== false, topicPick: o.topicPick !== false, songFilters: o.songFilters !== false };
 }
 
 export function siteInfo(): SiteInfo {

@@ -260,12 +260,63 @@ async function partC(ctx) {
   P.close();
 }
 
+/** D 미니게임 종류 고르기 — 방 설정 창 · 전체 스위치 · 체크 목록 · 요약 칸 · 스크롤 */
+async function partD(ctx) {
+  const { browser, ROOT, sleep, record, newPage, signUp, snap, realClick, touchDevice } = ctx;
+  const rows = ['| 크기 | 목록 칸 수 | 뺀 뒤 요약 | 페이지 스크롤 | 창 본문 스크롤(안) |', '|---|---|---|---|---|'];
+  const P = await newPage(browser, 'r138d', true);
+  await P.setViewport(1280, 720);
+  await signUp(P, 'dh', '고르기방장');
+  await gbRoom(ctx, P, 'R138 D 고르기');
+  await sleep(600);
+  for (const sz of [{ w: 1280, h: 720, n: 'pc', m: false }, { w: 360, h: 600, n: 'm360s', m: true }, { w: 360, h: 640, n: 'm360g', m: true }, { w: 390, h: 844, n: 'm390', m: true }]) {
+    if (sz.m) await touchDevice(P, sz.w, sz.h);
+    else await touchDevice(P, sz.w, sz.h, false);
+    await sleep(500);
+    await P.evaluate("document.querySelector('[data-sum=\"mg\"]')?.click()");
+    await P.waitFor("document.querySelector('.set-sheet') !== null", 3000);
+    await sleep(450);
+    // 미니게임 켜기
+    if (!(await P.evaluate("document.querySelector('[data-focus-row=\"mg-kinds\"]') !== null"))) await P.evaluate("document.querySelector('.mg-set-row [role=switch], .mg-set-row button')?.click()");
+    await P.waitFor("document.querySelector('[data-mg-all]') !== null", 3000).catch(() => false);
+    await sleep(700);
+    const allSw = await P.evaluate("document.querySelector('[data-mg-all]') !== null");
+    // 전체 끔 → 목록
+    if (!(await P.evaluate("document.querySelector('[data-mg-list]') !== null"))) await realClick(P, '[data-mg-all]');
+    await P.waitFor("document.querySelector('[data-mg-list]') !== null", 3000).catch(() => false);
+    await sleep(300);
+    const n = await P.evaluate("document.querySelectorAll('[data-mg-list] [data-mg-key]').length");
+    // 두 개 빼기(처음 크기에서만)
+    const before = await P.evaluate("document.querySelectorAll('[data-mg-list] [data-mg-key]:checked').length");
+    if (sz.n === 'pc') {
+      rows.push(`| (켰을 때 고른 수 = ${before} — 공방 퀴즈 방 기본 = 퀴즈형만 · 찬종 ⑧) | | | | |`);
+      await P.evaluate("document.querySelectorAll('[data-mg-list] [data-mg-key]:checked')[0]?.click()");
+      await sleep(300);
+      await P.evaluate("document.querySelectorAll('[data-mg-list] [data-mg-key]:checked')[0]?.click()");
+      await sleep(500);
+    }
+    const m = JSON.parse(await P.evaluate(`JSON.stringify({ page: document.scrollingElement.scrollHeight - innerHeight, body: (() => { const b = document.querySelector('.set-sheet .sheet-body'); return b ? b.scrollHeight - b.clientHeight : null; })(), sum: document.querySelector('[data-mg-sum]')?.innerText ?? '' })`));
+    await snap(P, `d-${TAG()}-${sz.n}`);
+    await P.evaluate("document.querySelector('.set-sheet .sheet-close')?.click()");
+    await sleep(400);
+    const cell = await P.evaluate("document.querySelector('[data-sum=\"mg\"] b')?.innerText ?? ''");
+    rows.push(`| ${sz.w}×${sz.h} | ${n} | 창 "${m.sum}" · 칸 "${cell}" | ${m.page} | ${m.body} |`);
+    record(`★★★ R138 D — ${sz.w}×${sz.h} 방 설정 미니게임: 종류 전체 스위치 · 끄면 체크 목록 ${n} · 페이지 스크롤 없음`, allSw && n >= 19 && m.page <= 0, JSON.stringify({ allSw, n, m }));
+    if (sz.n === 'pc') record(`★★★ R138 D — 두 개 빼면 창 요약 "${before - 2}개 고름" · 카드 요약 칸 "${before - 2}개"`, m.sum === `${before - 2}개 고름` && cell === `${before - 2}개`, JSON.stringify({ before, sum: m.sum, cell }));
+  }
+  const keys = await P.evaluate("fetch('/api/site').then(() => null)");
+  table(ROOT, 'd', rows);
+  console.log(rows.join('\n'));
+  P.close();
+}
+
 export async function r138Flow(ctx, partArg) {
   const parts = partArg === 'all' ? ['a'] : partArg.split(',');
   for (const p of parts) {
     if (p === 'a') await partA(ctx);
     else if (p === 'b') await partB(ctx);
     else if (p === 'c') await partC(ctx);
+    else if (p === 'd') await partD(ctx);
     else ctx.record(`R138 — 모르는 부분 ${p}`, false);
   }
 }
