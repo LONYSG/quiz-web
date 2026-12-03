@@ -468,6 +468,49 @@ async function partI(ctx) {
   C.close();
 }
 
+/** J 휴대폰이 잠깐 다른 앱(통화 · 카톡)에 갔다 옴 = pagehide(persisted 아님) + 숨김 30초 → 다시 보임 → 몇 초 안에 다시 붙나 */
+async function partJ(ctx) {
+  const { browser, BASE, ROOT, sleep, record, newPage, signUp, snap, touchDevice } = ctx;
+  const H = await newPage(browser, 'r138j-h', true);
+  await H.setViewport(1280, 720);
+  await signUp(H, 'jh', '연결방장');
+  const code = await gbRoom(ctx, H, 'R138 J 연결');
+  const G = await newPage(browser, 'r138j-g', true);
+  await touchDevice(G, 360, 640);
+  await signUp(G, 'jg', '연결손님');
+  await G.goto(`${BASE}/r/${code}`);
+  await G.waitFor("document.querySelector('.stage') !== null", 10000);
+  await sleep(1000);
+  const gid = await G.evaluate("document.querySelector('.seat-card.mine, [data-account]')?.dataset.account ?? null");
+  const hidden = Number(process.env.R138_J_HIDDEN_MS ?? 30000);
+  // 다른 앱으로: 숨김 + pagehide(persisted 아님 — 통화 · 카톡에서 돌아올 때 흔한 꼴)
+  await G.evaluate(`(() => {
+    Object.defineProperty(document, 'visibilityState', { get: () => window.__r138vis ?? 'visible', configurable: true });
+    Object.defineProperty(document, 'hidden', { get: () => (window.__r138vis ?? 'visible') === 'hidden', configurable: true });
+    window.__r138vis = 'hidden';
+    document.dispatchEvent(new Event('visibilitychange'));
+    window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: false }));
+    return true;
+  })()`);
+  await sleep(hidden);
+  const offAtHost = await H.evaluate(`(() => { const c = [...document.querySelectorAll('.seat-card')].find((e) => e.innerText.includes('연결손님')); return c ? c.classList.contains('offline') : null; })()`);
+  // 다시 보임
+  await G.evaluate("(() => { window.__r138vis = 'visible'; document.dispatchEvent(new Event('visibilitychange')); window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: false })); return true; })()");
+  const t0 = Date.now();
+  const back = await H.waitFor(`(() => { const c = [...document.querySelectorAll('.seat-card')].find((e) => e.innerText.includes('연결손님')); return c && !c.classList.contains('offline'); })()`, 15000).catch(() => false);
+  const ms = back ? Date.now() - t0 : null;
+  record(`★★★ R138 J — 휴대폰 크기 숨김 ${hidden / 1000}초(pagehide · persisted 아님) → 다시 보이면 다시 붙는다(방장 화면에서 접속 표시 돌아옴 · 5초 안)`, back && ms <= 5000, JSON.stringify({ offAtHost, ms }));
+  // 끊김 띠 — 보이는 채로 끊기면 0.6초 뒤 띠 · 다시 붙으면 사라짐
+  await G.evaluate("window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: false }))");
+  const bar = await G.waitFor("document.querySelector('[data-reconnect]') !== null", 3000).catch(() => false);
+  if (bar) await snap(G, `j-bar-${TAG()}-m360`);
+  const gone = await G.waitFor("document.querySelector('[data-reconnect]') === null", 6000).catch(() => false);
+  record('★★ R138 J — 끊긴 동안 화면 위 띠 "다시 연결하는 중…" · 붙으면 사라짐', bar && gone, JSON.stringify({ bar, gone }));
+  writeFileSync(path.join(ROOT, 'tmp', 'r138', `${TAG()}-j.md`), `숨김 ${hidden}ms 뒤 방장 화면 끊김 표시: ${offAtHost}\n다시 보임 → 다시 붙음: ${ms === null ? '안 붙음(15초)' : `${ms}ms`}\n띠: ${bar} · 사라짐: ${gone}\n`);
+  H.close();
+  G.close();
+}
+
 export async function r138Flow(ctx, partArg) {
   const parts = partArg === 'all' ? ['a'] : partArg.split(',');
   for (const p of parts) {
@@ -478,6 +521,7 @@ export async function r138Flow(ctx, partArg) {
     else if (p === 'f') await partF(ctx);
     else if (p === 'g') await partG(ctx);
     else if (p === 'i') await partI(ctx);
+    else if (p === 'j') await partJ(ctx);
     else ctx.record(`R138 — 모르는 부분 ${p}`, false);
   }
 }

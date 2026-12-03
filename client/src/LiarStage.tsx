@@ -51,9 +51,15 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
   const [notice, setNotice] = useState<{ text: string; at: number } | null>(null);
   useEffect(() => {
     const on = (p: { message: string }) => setNotice({ text: p.message, at: Date.now() });
+    // ★★★ R138 J — 투표 · 찬반 · 맞히기가 단계가 끝난 뒤 도착하면(서버 liar.rejected 'not_now') 짧게 알린다(전에는 듣는 곳이 없었다)
+    const onRejected = (p: { reason?: string }) => {
+      if (p?.reason === 'not_now') setNotice({ text: '표가 늦게 도착했어요', at: Date.now() });
+    };
     socket.on('liar.chatRejected', on);
+    socket.on('liar.rejected', onRejected);
     return () => {
       socket.off('liar.chatRejected', on);
+      socket.off('liar.rejected', onRejected);
     };
   }, [socket]);
   // ★ R087 — 설명 기록 패널(기본 접힘) · Tab 은 어디서나 · H 는 입력칸 밖에서

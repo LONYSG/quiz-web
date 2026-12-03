@@ -84,6 +84,8 @@ export default function App() {
   const [account, setAccount] = useState<Account | null>(null);
   const [loading, setLoading] = useState(true);
   const [socket, setSocket] = useState<Socket | null>(null);
+  /** ★ R138 J — 소켓이 끊겨 다시 붙는 중(화면 위 얇은 띠) */
+  const [offline, setOffline] = useState(false);
   const [pendingRoomId, setPendingRoomId] = useState<string | null>(roomIdFromPath());
   const [title, setTitle] = useState('');
   const [joinId, setJoinId] = useState('');
@@ -202,14 +204,47 @@ export default function App() {
     //   서버가 "아직 접속 중" 으로 봤다 → 모두 떠나도 일시정지가 안 되고, 접속 종료 표시가 늦었다(하트비트 시간까지).
     //   캐시에서 돌아오면(pageshow persisted) 다시 연결한다 — 서버가 방에 다시 붙여 준다(재접속과 같다).
     const onHide = () => s.disconnect();
-    const onShow = (e: PageTransitionEvent) => {
-      if (e.persisted && !s.connected) s.connect();
+    // ★★★ R138 J (12-02 라이어 판 — 휴대폰 두 사람 차례가 "(…)"로 넘어감) — 옛 길은 pageshow persisted=true 일 때만 다시 붙였다.
+    //   손으로 끊은 socket.io 는 스스로 다시 붙지 않는다 → 통화 · 카톡으로 갔다 와서 bfcache 가 아닌 채(persisted=false) 돌아오면 끊긴 채 남았다.
+    //   이제 화면이 다시 보이면(visibilitychange · pageshow persisted 상관없이 · focus · online) 끊겨 있으면 다시 붙인다
+    //   — 방에 다시 들어가는 것은 서버가 한다(재접속 = 이미 방 사람이면 자동으로 다시 붙임 · socket/index.ts).
+    const revive = () => {
+      if (loggingOut.current || s.connected || document.visibilityState === 'hidden') return;
+      s.connect();
     };
+    const onShow = () => revive();
+    const onVis = () => {
+      if (document.visibilityState === 'visible') revive();
+    };
+    // 끊김 표시(화면 위 얇은 띠 "다시 연결하는 중…") — 보이는 동안 0.6초 넘게 끊겨 있으면
+    let offTimer = 0;
+    const onDown = () => {
+      window.clearTimeout(offTimer);
+      offTimer = window.setTimeout(() => {
+        if (!s.connected && !loggingOut.current && document.visibilityState === 'visible') setOffline(true);
+      }, 600);
+      // 서버가 끊은 것(io server disconnect)이면 socket.io 가 스스로 다시 붙지 않는다 — 보이는 동안이면 곧 다시
+      window.setTimeout(revive, 1200);
+    };
+    const onUp = () => {
+      window.clearTimeout(offTimer);
+      setOffline(false);
+    };
+    s.on('disconnect', onDown);
+    s.on('connect', onUp);
     window.addEventListener('pagehide', onHide);
     window.addEventListener('pageshow', onShow);
+    document.addEventListener('visibilitychange', onVis);
+    window.addEventListener('focus', onShow);
+    window.addEventListener('online', onShow);
     return () => {
+      window.clearTimeout(offTimer);
+      setOffline(false);
       window.removeEventListener('pagehide', onHide);
       window.removeEventListener('pageshow', onShow);
+      document.removeEventListener('visibilitychange', onVis);
+      window.removeEventListener('focus', onShow);
+      window.removeEventListener('online', onShow);
       window.removeEventListener('qw:ui-mode', sendDevice);
       untrack();
       s.close();
@@ -700,6 +735,12 @@ export default function App() {
           ★ 화면 고정(fixed)이므로 문서 흐름에서의 위치는 의미가 없다.
             그래도 여기 두는 이유는 "표시 경로가 한 곳" 임을 코드로 드러내기 위함이다. */}
       <Toast content={notice} onDismiss={dismissToast} />
+      {/* ★★★ R138 J — 끊겨 있는 동안 화면 위 얇은 띠(새 색 없음 · 붙으면 사라짐) */}
+      {offline && account && (
+        <div className="reconnect-bar" role="status" aria-live="polite" data-reconnect>
+          다시 연결하는 중…
+        </div>
+      )}
       {/* ★★ R044 A-5 — 친구 초대 토스트 (게임 중에는 띄우지 않는다 — 숫자 · 점만) */}
       {socket && account && !mustChange && !(pendingRoomId && !room.snapshot) && (
         <InviteToast social={social} show={!inGameRef.current} onAccept={joinOther} />

@@ -13526,3 +13526,20 @@ button.pop-back {
     --gap-block: 6px;
   }
 }
+
+/* ★★★ R138 J — 끊김 띠(화면 위 얇게 · 누름은 아래로 통과 · 있는 토큰만) */
+.reconnect-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 130;
+  padding: 3px 12px;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--text);
+  background: var(--toast-bg);
+  border-bottom: var(--bw) solid var(--toast-border);
+  pointer-events: none;
+}
