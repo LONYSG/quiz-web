@@ -1,51 +1,47 @@
-[GEN G127 — ★ **새 카드 12차 싣기(V125 ok 94장 중 90장) + 고침-10 · 11 싣기(V125 ok 10장) + 인정 답 · 대표 정답 여덟 바꾸기 + 9회 영상 장부 → 실 DB(video-sync)** : 실 DB 쓰기(굴 5435) · dev 도 · 카드 글은 한 글자도 고치지 않는다 · 검색 없음 · 하위 에이전트 없이 · 어림 1시간]  (이 파일이 지시 전체 · 방법 = 앞 판 `gen-G126.md` 0 · 1 · 2 · 3절 그대로 · 스크립트 `scripts/g126-apply.mjs` 를 본떠 `g127-apply.mjs` · 앞 보고 `ai-out/G126.txt` · 판정 `ai-out/V125.txt`) (설계 2026-12-02)
+[GEN G128 — ★ **노래 새 곡 싣기(web song 결과 01~07 · 약 273곡) — iTunes 미리듣기 찾기 · 정답 표기 채우기 · 분류 칸 → items.json → 실 DB(굴 5435) · dev** : 실 DB 쓰기 · iTunes 공개 API 만 열기(다른 검색 없음) · 하위 에이전트 없이 · 어림 2~3시간(iTunes 조회가 대부분 — 3초 간격)]  (이 파일이 지시 전체 · DB 길 = 앞 판 `gen-G127.md` 0절 그대로 · 노래 칸 · 규칙 = docs/18 §10 · 본보기 스크립트 `scripts/g040-itunes.mjs`(조회 · 고르기) · `scripts/g049-song-variants.mjs` + `g049-song-hand.mjs`(표기 변형) · 검사 `scripts/song-check.mjs` · `scripts/g061-song.mjs` · 적재 `scripts/minigame-load.mjs --game song`) (설계 2026-12-03)
 
 실행 모델: Opus 5.5 (`claude --model claude-opus-5-5`)
 
 찬종이 한 말(그대로):
-> web 일거리 계속 줘 · 양질의 문제를 많이 (11-30)
-> 문항 글이 바뀌면 등급도 같은 판에서 다시 매겨라 — 제발 똑바로 (11-28)
-> 어려운 문제는 "오~ 이런 개념이" 하고 알 만한 개념이어야지, 자잘한 이름이면 안 된다 (11-17)
-> 이름은 진짜 goat 급 아니면 웬만하면 싣지 말자. (12-01)
+> 너무 올드하거나 비주류라서 있을 가치가 없음. (12-03 — 67곡을 지움 · 아래 "다시 넣지 않는 곡")
+> 다 유명하고 좋음. (12-03 — web 이 고른 곡 · 07 판정의 drop 7곡까지 전부 그대로 둔다)
+> 외국어곡들 정답 처리 넓게 해주는거 맞지? (12-03 — 띄어쓰기 · 한국어 음차 · 원어 다 맞게)
 
-━━ 0. 실 DB 에 닿는 길(G126 그대로) ━━
- · 굴: 배경 명령으로 `ssh -N -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -L 5435:127.0.0.1:5434 quizdojang`(이미 떠 있으면 그 굴을 쓴다).
- · 실 DB = `node scripts/g125-db.mjs 5435 quizweb -- node scripts/<스크립트>` · dev = `node scripts/g125-db.mjs 5434 quizweb_dev -- node scripts/<스크립트>`. 주소 값을 화면 · 보고 · 커밋에 찍지 않는다. `g127-apply.mjs` 에도 "db 가 quizweb 인데 포트가 5435 가 아니면 멈춘다" 줄.
- · 닿으면 먼저 읽기만: 활성 수(**8,699** 안팎) · 맨 큰 id(**#10025** 안팎). 크게 다르면 멈추고 보고.
- · 백업: `ssh quizdojang 'sudo -n quizdojang-backup g127'` → 파일 이름을 보고에.
- · ★ `ssh quizdojang` 이 안 닿으면 실 DB 쪽은 아무것도 하지 않고 dev 만 싣고 "굴 안 닿음 — dev 만"으로 보고.
- · 서버를 끄거나 다시 켜지 않는다 · `play.mjs` · `ops.bat` 1~3 을 치지 않는다 · 작업 PC 의 Docker `quizweb` 은 옛 사본이다.
- · ★ MAIN R137 이 같은 때 돌 수 있다(마이그레이션 0046 · 계정 · 통계 스크립트). R137 은 아직 실 서버에 안 올라갔다 — 이 판은 문항 표만 쓰고, 계정 · 기록 표와 `migrations/` · `scripts/` 의 R137 파일은 건드리지 않는다.
+━━ 0. 실 DB 에 닿는 길 · 백업 ━━
+ · `gen-G127.md` 0절 그대로(굴 5435 · `scripts/g125-db.mjs` · 주소 값 안 찍음 · 백업 `sudo -n quizdojang-backup g128` · 굴이 안 닿으면 dev 만).
+ · 닿으면 먼저 읽기만: `minigame_items` game='song' 활성 수 **189** · 쉼 **36** 안팎(12-03 설계가 67행 지움). 크게 다르면 멈추고 보고.
+ · MAIN R138 이 같은 때 돌 수 있다 — 이 판은 `data/minigame/song/` · `data/pipeline/audit/g128-*` · `scripts/g128-*.mjs` 와 minigame_items 의 song 행만 쓴다. client · server · shared · migrations 는 건드리지 않는다.
 
-━━ 1. 새 카드 12차 — V125 ok 94장 중 90장(멱등 · `--undo` · 꼬리표 '#g127-') ━━
- · 판정 `data/pipeline/audit/v125-newcards.json`(done true)의 verdict `ok` 인 key. 카드 = `web-desk/tone/받은것/새카드-156.json` ~ `새카드-170.json` 의 같은 key(status ready) · 재료 = `web-desk/tone/보낼것/새재료-156.json` ~ `170`.
- · ★ **이 넷은 싣지 않는다(찬종 12-02 고름 · 알가치 1 의 낯선 이름)**: n8161 피렌체 대성당 · n8162 포토시 은광 · n8165 바렌 도주 사건 · n7988 북위 49도선. 보고에 "뺌 4"로만. (n8065 육영공원 · n8068 1962년 화폐개혁은 싣는다.)
- · fix 12장 · need 10장은 싣지 않는다(gpt 고침-12 가 고친다 · 다음 판).
- · "못 맞춘 줄에 기대는 카드" 넷(n7886 · n7948 · n7967 · n8028)은 ok 이므로 싣는다.
- · **등급 · 알가치**: v125 의 `grade` · `worth`(· `worthKind`)를 그 카드에.
- · **인정 답**: v125 의 `add` 와 `answer.also`(G126 과 같은 게이트 · 같은 까닭 표). 더하려는 인정 답이 다른 활성 카드의 정답 · 인정 답과 같으면 더하지 않고 보고에. n8068 은 "화폐개혁"을 인정 답에 넣지 않는다(V125 — 너무 넓음).
- · ★ **대표 정답 바꾸기(V125 정답 표기 표 · 위키 제목)** — 싣는 장만: n7950 → **어린 앨버트 실험** · n8030 → **스포츠 중재 재판소** · n8121 → **단속 평형이론** · n8142 → **센타우루스자리 프록시마** · n8147 → **금성 일면통과** · n8163 → **무적함대**(n7963 초화산 · n8166 테르미도르의 반동은 fix 라 이번에 안 실음). 옛 정답과 V125 표의 인정 답은 모두 인정 답으로. 바꾼 뒤 "힌트 · 질문에 정답 글자" 게이트를 새 정답으로 다시 건다 — 걸리면 그 장은 옛 정답 그대로 싣고 보고.
- · ★ n8007 폴카 도트: 대표 정답은 **폴카 도트 그대로**(해설이 이름 이야기) · 인정 답에 **물방울무늬 · 물방울 무늬** 를 더한다(설계 결정 — 질문이 무늬 모양만 말하므로 둘 다 맞는 답).
- · 분류: 재료의 `major` · `mid` · `sub` 그대로. 소분류가 표에 없으면 '?' 표.
- · 게이트(같은 정답 검사 · 힌트에 정답 글자 · 꼴)는 그대로 — 걸리면 그 장은 싣지 말고 보고.
+━━ 1. 입력 ━━
+ · `web-desk/song/받은것/결과-01.json` ~ `결과-07.json` 의 `songs`(01 55 · 02 48 · 03 45 · 04 47 · 05 41 · 06 21 · 07 16 = 273). 07 의 `judge` 는 **전부 그대로 둔다**(찬종 — drop 7 도 남김) → 이 판에서 할 일 없음.
+ · 칸: title · alt · artist · year · lang · chart{source · year · rank} · famous. 결과마다 `opened`(연 차트 페이지)는 sources 로 옮긴다(곡의 chart.source 와 맞는 페이지 · 못 맞추면 그 조각의 opened 전부).
+ · ★ **다시 넣지 않는 곡**: `web-desk/song/삭제필요.md` 67곡(찬종이 지움) — 결과에 섞여 있으면 빼고 보고.
+ · 이미 있는 곡(items.json · 정규화 제목 + 가수)과 같으면 빼고 보고. **제목만 같고 가수가 다르면 다른 곡 — 넣는다**: 이번에 알려진 것 Beautiful(워너원 ↔ 크러쉬) · Happy(Pharrell Williams ↔ DAY6) · LILAC(아이유 ↔ 미세스 그린 애플(쉼)). 이때 두 곡의 titleVariants 가 서로 겹치는 경고는 괜찮다(정답 = 제목이라 어느 곡이든 그 제목이 맞음).
+ · 세글자(엠투엠) = V041 에서 "iTunes US 에 원곡 없음 · 믹스 판뿐"으로 rejected 였다 — 이번에도 원곡이 없으면 빼고 보고(믹스 판 쓰지 않음).
 
-━━ 2. 고침-10 · 11 — V125 ok 10장(새 카드로 싣는다 · 같은 꼬리표) ━━
- · 판정 `data/pipeline/audit/v125-fix10.json` 의 verdict `ok` 10장: n7361 · n7686 · n7689 · n7764 · n7789 · n7821 · n7264 · n7863(고침-10) · n7741 · n7166(고침-11 — G126 에서 힌트 막힘으로 못 실은 둘).
- · 카드 = `web-desk/tone/받은것/새카드-고침-10.json` · `새카드-고침-11.json` 의 같은 key(`changed` · `note` 칸은 카드 글이 아니다) · 재료 = 그 고침 묶음의 입력(`web-desk/tone/보낼것/새카드-고침-10.json` · `-11.json`)의 `material` 또는 `새재료-<chunk>.json`.
- · ★ 이 key 가 실 DB 에 이미 있으면(앞 판 꼬리표로) 다시 싣지 않고 보고에.
- · 등급 · 알가치 = v125-fix10 의 값(질문 바뀐 셋 n7764 · n7783 · n7789 는 다시 매긴 값 · 나머지는 carried 값).
- · fix 2(n7783 · n7165) · need 1(n7846)은 안 싣는다.
- · 1절과 같은 게이트(n7741 · n7166 의 힌트 막힘이 풀렸는지 꼭 보고).
+━━ 2. 제목 다듬기(정본) ━━
+ · 공식 제목에서 덧붙임을 뗀다: `(feat. …)` · `(Feat. …)` · ` - Clean Ver.` 꼴 · 괄호 속 영문 병기. 예: "Seven (feat. Latto) - Clean Ver." → **Seven** · "Fighting (Feat. 이영지)" → **Fighting** · "UNFORGIVEN (feat. Nile Rodgers)" → **UNFORGIVEN** · "SPOT! (feat. JENNIE)" → **SPOT!** · "Small girl (feat. 도경수)" → **Small girl** · "해야 (HEYA)" → **해야**(HEYA 는 변형) · "뛰어(JUMP)" → **뛰어**(JUMP 는 변형). 가수 칸의 "(feat. …)" · "(with …)"도 뗀다(최예나 · AKMU).
+ · 뗀 원래 꼴은 titleVariants 에 남겨도 된다(특수문자 규칙 song-check SPECIAL 을 넘으면 넣지 않음).
 
-━━ 3. 9회 영상 장부 → 실 DB(video-sync) ━━
- · 1 · 2 가 들어간 뒤: `node scripts/g125-db.mjs 5435 quizweb -- node scripts/video-sync.mjs --apply` → `--check` 다른 줄 0. 볼 것: **9회**(12-02 올림 · 주소 `찬종-유튜브링크.md` · 장부 uploaded) 다섯 문제(카드 id 1806 · 1493 · 8765 · 2049 · 9078)가 영상과 이어졌는지 · 기출 딱지 수(앞 40 → 45 이 맞는 값).
- · dev 에는 video-sync 를 쓰지 않는다(장부 id 는 실 DB id — G125 와 같음).
+━━ 3. iTunes 미리듣기 찾기(g040 방식 그대로 · 공개 API · 3초 간격 · 403/429 면 60초 쉼) ━━
+ · 계획 파일 `data/pipeline/audit/g128-plan.json` → 캐시 `data/pipeline/audit/g128-raw/itunes/` → 고른 것 `g128-itunes-picked.json`. 스크립트는 `scripts/g128-itunes.mjs`(g040 을 본떠 · pick() 규칙 그대로: 가수 대응 · 제목 대응 · Inst./Remix/Live/Karaoke/Sped Up/Acoustic 판 제외 · previewUrl 있음 · releaseDate 연도 ±2 · 여러 판이면 가장 이른 판).
+ · 검색어: "<가수 한글> <제목>" → "<가수 영문> <제목>" → alt 꼴. 가수 영문은 결과의 alt · 아는 공식 영문 표기(BTS · BLACKPINK · IU …).
+ · **strong 대응만 싣는다.** weak · 없음은 싣지 않고 보고 표(제목 · 가수 · 이유 · 가장 가까운 후보)에 — 설계가 본다. 미리듣기 주소는 HEAD 로 200 · 오디오인지 확인.
+ · 이 대응(가수 + 제목 + 연도)이 곧 "실제로 있는 곡" 확인이다 — 차트 순위를 다시 찾아보지 않는다.
 
-━━ 4. 끝 점검 ━━
- · 활성 수(실 · dev 각각: 앞 + 실은 수 — 실 8,699 + 100 = **8,799** 가 맞는 값) · `hint-check-active` 막힘 0 · `grade-fresh-check` 장부에 없음 0 · 새로 실은 카드를 실 DB 에서 다시 읽어 글 · 등급 · 알가치 · 정답 · 인정 답 대조(실은 수 = 읽은 수) · 다시 `--apply` → "실을 것 없음".
- · dev DB(quizweb_dev)에도 1 · 2 를 같게.
+━━ 4. 칸 채우기(기존 곡 꼴 그대로 · 본보기 = items.json 의 Gee) ━━
+ · id = 이어지는 `song-NNNN` · status `verified` · createdRound `G128` · qid null · chart = 결과의 chart(rank null 이면 null 순위 그대로) · tags = 기존 꼴(pool · 연대 · K-Pop/팝/J-Pop).
+ · category: lang ko → kr · en → pop · ja → jpop(단 05 의 Golden(HUNTR/X) · Soda Pop(Saja Boys) 은 lang 표시와 상관없이 **kr** · 케이팝 데몬 헌터스 곡 — 설계 결정). pool: kr 2000년 이후 → kpop-year · pop → pop · jpop → jpop(1999 First Love 는 jpop · legend true · legendWhy 한 줄).
+ · genre(kr 필수 · 9종 `SONG_KR_GENRES`): 곡마다 GEN 이 고르고 genreWhy 한 줄(기존 곡 분포와 같은 감).
+ · **titleKo**(초성 힌트 재료 · 한글 · 숫자 · 기호만): 한국어 제목은 그대로 · 영문/일본어 제목은 한국에서 흔히 읽는 한글 음차(예: Gee → 지 · DNA → 디엔에이 · うっせぇわ → 웃세와). 한국어 통용 제목이 있으면 그것(炎 → 호무라 · First Love → 퍼스트 러브).
+ · ★ **titleVariants = 정답 넓게(찬종)**: ① web 의 alt 전부 ② titleKo ③ iTunes KR · JP trackName(g049 ① 방식 · lookup country=KR · JP) ④ 영문 제목이면 한글 음차 한 가지 이상 · 한글 제목이면 공식 영문 표기 ⑤ 일본어 제목이면 원어 · 한국 통용 제목 · 한글 음차 · 로마자. 빠진 걸로 알려진 것: **DNA → 디엔에이** · **나의 X에게 → 나의 엑스에게**. 정본과 정규화로 같은 것 · 특수문자 규칙 넘는 것은 넣지 않음.
+ · artistVariants: 영문/한글 표기 둘 다(iTunes artistName 포함).
 
-━━ 보고 `ai-out/G127.txt`(G126 꼴 · 짧게) ━━
- 맨 위: 굴이 닿았나 · 백업 파일 · 실은 수(12차 / 고침) · 뺌 4 · 못 실은 것과 까닭 → 새 카드 id 범위 → 등급 분포(실은 장) · **실 DB 활성의 등급 분포(1~5 장수 · %)** → 대표 정답 바꾼 여섯 + 폴카 도트 인정 답(게이트 결과) → 인정 답 더한 수 · 안 더한 것과 까닭 → 소분류 '?' 표 → video-sync 결과 → 되돌리기 명령.
-■ 다른 창과 안 부딪치게: gpt 가 `web-desk/tone/받은것/새카드-고침-12.json` · `새카드-171~` 을 쓰는 중일 수 있다 — 읽지 않는다. MAIN R137 이 돈다 — 작업 트리의 `server/` · `shared/` · `scripts/`(내 g127 파일 말고) · `migrations/0046*` 는 MAIN 것이라 add 하지 않는다. `quizweb_test` 는 건드리지 않는다.
-■ 끝: 내 산출물만 **파일 이름으로** `git add`(data/ 는 이름으로만) · 커밋 전 `git fetch` → `git rebase --autostash` · push · "G127 끝" 한 줄 · 멈춘다. `찬종-확인.md` 에는 쓰지 않는다.
+━━ 5. 검사 → 싣기 ━━
+ · `node scripts/song-check.mjs` · `node scripts/g061-song.mjs` · `npx vitest run scripts/minigame-song.test.mjs` 통과(막힘 0 · 새 경고는 보고에).
+ · dev 먼저: `node scripts/g125-db.mjs 5434 quizweb_dev -- node scripts/minigame-load.mjs --game song` (preview) → `--apply`. 그다음 실: 같은 꼴로 5435 quizweb · preview 에서 "쉼 N" 이 0 이 아니면 멈추고 보고(지금 활성 곡이 빠지면 안 된다) → `--apply`.
+ · 실 활성 노래 수 전후(189 → ?) · 분류별(kr · pop · jpop) · 연대별 수를 보고에.
+
+━━ 보고 `ai-out/G128.txt`(짧게) ━━
+ · 입력 273 → 뺌(삭제 목록 · 이미 있음 · 세글자 등 · 이유별 수) → iTunes strong / weak / 없음 수 → 실은 수 · 실 활성 전후 · 분류 · 연대 표 · weak · 없음 표 · 제목 다듬은 표(전 → 후) · titleKo 를 음차로 지은 곡 표(외국어 제목만).
+■ 끝: 내 산출물만 **파일 이름으로** `git add`(data/ 는 이름으로만 · g128-raw 캐시도) · 커밋 전 `git fetch` → `git rebase --autostash` · push · "G128 끝" 한 줄 · 멈춘다. `찬종-확인.md` 에는 쓰지 않는다.
