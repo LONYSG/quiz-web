@@ -28,6 +28,7 @@ import {
   type RoomKind,
   type RoomListItem,
   type Site,
+  quizMinigamesOn,
 } from '@quiz/shared';
 import { config } from '../config.js';
 import { allRooms, findRoomByCodeOrId, getRoomOfAccount } from '../rooms/registry.js';
@@ -149,7 +150,7 @@ export function listItemOf(room: Room): RoomListItem {
     phase: waiting ? 'waiting' : 'playing',
     paused: room.state === 'PAUSED',
     progress: progressOf(room),
-    minigames: kind === 'quiz' && room.settings.mode !== 'minigame' && room.settings.minigames,
+    minigames: kind === 'quiz' && quizMinigamesOn(room.settings), // ★ R138 E — 노래 방은 목록에도 미니게임 표시 없음
     level: kind === 'quiz' ? room.settings.level : null,
   };
 }

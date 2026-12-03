@@ -76,6 +76,7 @@ import { makeR127 } from './bot-r127.mjs';
 import { makeR128 } from './bot-r128.mjs';
 import { makeR129 } from './bot-r129.mjs';
 import { makeR137 } from './bot-r137.mjs';
+import { makeR138 } from './bot-r138.mjs';
 import { guardExit } from './proc-lib.mjs';
 
 // ★★★ R060 (D-253) — 검사는 quizweb_test 만(실 DB 로 서버를 띄우지 않는다 · 없으면 npm run db:test-init)
@@ -182,6 +183,7 @@ const SCENARIO_ENV = {
   r129off: { SOLO: '1', SOLO_TEST_TIME_MS: '3000' },
   // ★★ R137 — 통계 제외 딱지(예외 · 봇) — 같이 하기 2문제 + 혼자 하기 + 보고 스크립트 · 가입(실 서버 모드)
   r137: { SOLO: '1', BELT: '1', SOLO_TEST_TIME_MS: '3000', RESOLVED_WAIT_MS: '200' },
+  r138e: { SONG_MODE_PLAY_MS: '4000', RESOLVED_WAIT_MS: '600', MINIGAME_PHASE_SCALE: '0.05' },
   attack: {
     RESOLVED_WAIT_MS: '200',
     HOST: '0.0.0.0',
@@ -11845,6 +11847,8 @@ const SCENARIOS = {
   // ★★ R137 — 통계 제외 딱지 (scripts/bot-r137.mjs)
   r137: () => makeR137({ Bot, ROOT, DATABASE_URL, withDb, sleep, expect, expectTrue, checkSummary, answersForText, postJson, log }).r137(),
   trim: () => r123Scenarios().trim(),
+  // ★★★ R138 — 찬종 12-03 피드백 (scripts/bot-r138.mjs)
+  r138e: () => makeR138({ makeBots, Bot, withDb, sleep, expect, expectTrue, checkSummary, answersForText, postJson, log }).r138e(),
 };
 function r123Scenarios() {
   return makeR123({ makeBots, Bot, withDb, sleep, expect, expectTrue, checkSummary, answersForText, log });

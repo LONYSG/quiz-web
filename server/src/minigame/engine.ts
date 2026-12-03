@@ -27,6 +27,7 @@ import {
   rankRound,
   type MinigameKey,
   type MinigamePhase,
+  quizMinigamesOn,
 } from '@quiz/shared';
 import {
   finishRun,
@@ -367,7 +368,8 @@ export function startMinigame(
 function maybeStartQuizMinigame(room: Room): boolean {
   const game = room.game;
   const current = room.currentQuestion;
-  if (!game || !current || !room.settings.minigames || game.mgSeries) return false;
+  // ★★★ R138 E — 퀴즈 방식이 아니면 절대 시작하지 않는다(12-02 노래 판 game 2271 에 반응속도가 끼어 돌았다 — 방식 검사가 없었다)
+  if (!game || !current || !quizMinigamesOn(room.settings) || game.mgSeries) return false;
   const idx = current.index;
   if (idx >= game.totalQuestions) return false; // ★ 마지막 문제 뒤에는 없다
   if (!minigameSlots(game.totalQuestions).includes(idx)) return false;

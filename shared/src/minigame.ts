@@ -502,6 +502,16 @@ export function selectableMinigameKeys(): MinigameKey[] {
 //   ★ 판단(브리핑의 빈틈): 10문제 판은 "10번째 = 마지막" 이라 위 규칙으로는 0회가 된다(9문제 판은 1회인데).
 //     → **10 규칙으로 한 번도 없고 문제 수가 5 이상이면 가운데 1회**로 메운다 (10문제 → 5번째 뒤).
 // ─────────────────────────────────────────────────────────────────────────────
+/**
+ * ★★★ R138 E (찬종 12-03 "노래 맞히기에서는 미니게임 아예 못하게 해. 미니게임은 퀴즈에서만") — 퀴즈 판 중간 미니게임이 켜져 있나.
+ *   방식이 퀴즈가 아니면(노래 · 캐치마인드 · 라이어 · 미니게임만) 저장된 minigames 값과 상관없이 꺼짐으로 읽는다.
+ *   저장 값은 지우지 않는다 — 퀴즈로 돌아오면 방장이 켜 둔 그대로 되살아난다(R138 판단).
+ *   (공방 · 혼자 하기에는 판 중간 미니게임 길이 없다 — 같은 판 엔진을 쓰는 방만 이 값을 본다)
+ */
+export function quizMinigamesOn(settings: { mode?: string; minigames?: boolean }): boolean {
+  return (settings.mode ?? 'quiz') === 'quiz' && settings.minigames === true;
+}
+
 export const MINIGAME_EVERY = 10;
 export const MINIGAME_MAX_PER_GAME = 10;
 export const MINIGAME_MIN_QUESTIONS = 5;

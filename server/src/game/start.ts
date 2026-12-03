@@ -28,7 +28,7 @@
 //   · ★ 출제 풀과 경험 기록을 게임 시작 때 메모리로 올린다 (D-054 성능 항목)
 // =============================================================================
 
-import { MINIGAMES, NICKNAME_LIMIT_HINT, levelInfo, nicknameFits, planGrades, teamStartBlock, validateRoomSettings } from '@quiz/shared';
+import { MINIGAMES, NICKNAME_LIMIT_HINT, levelInfo, nicknameFits, planGrades, quizMinigamesOn, teamStartBlock, validateRoomSettings } from '@quiz/shared';
 import { config } from '../config.js';
 import { countAvailableQuestions } from '../db/questions.js';
 import { loadExperienced, loadQuestionPool } from '../db/questionPool.js';
@@ -358,7 +358,7 @@ async function beginGame(room: Room, availableAtStart: number): Promise<boolean>
       songMode ? loadAllItemExperiences(participantIds(room)) : loadExperienced(participantIds(room)),
       // ★ R052 — 퀴즈류 미니게임 문항 · 경험 (켜져 있고 퀴즈류를 골랐을 때만)
       //   ★ R080 — 주제 세트 게임(많이 말하기 · 겹치면 무효)도 같은 자리(경험 'topic:<slug>' · 주제 세트 저장소)
-      !topicMode && !songMode && (settings.minigames || mgOnly) && settings.minigameKeys.some((k) => isQuizMinigameKey(k) || TOPIC_KEYS.has(k) || SONG_KEYS.has(k)) // ★ R084 — 이 노래 몇 년도?(songyear)도 song 항목을 쓴다
+      !topicMode && !songMode && (quizMinigamesOn(settings) || mgOnly) && settings.minigameKeys.some((k) => isQuizMinigameKey(k) || TOPIC_KEYS.has(k) || SONG_KEYS.has(k)) // ★ R084 — 이 노래 몇 년도?(songyear)도 song 항목을 쓴다
         ? Promise.all([
             loadQuizData(),
             loadAllItemExperiences(participantIds(room)),
@@ -368,7 +368,7 @@ async function beginGame(room: Room, availableAtStart: number): Promise<boolean>
       // ★★★ R082 — 라이어: 제시어(주제 세트 liar 항목) · 경험('liar|항목 id')
       topicMode ? Promise.all([loadTopicStore(), loadAllItemExperiences(participantIds(room))]).then(([store, exp]) => ({ store, exp })) : Promise.resolve(null),
       // ★ R090 (0035) — 객관식 5연속을 골랐으면 저장 보기(실패해도 시작은 한다 — 객관식만 빠짐)
-      !topicMode && !songMode && (settings.minigames || mgOnly) && settings.minigameKeys.includes('choice') ? loadChoiceOptions().catch(() => new Map<string, string[]>()) : Promise.resolve(null),
+      !topicMode && !songMode && (quizMinigamesOn(settings) || mgOnly) && settings.minigameKeys.includes('choice') ? loadChoiceOptions().catch(() => new Map<string, string[]>()) : Promise.resolve(null),
       // ★★★ R096 — 노래 맞히기: 방 설정 범위 안 곡(적재본 활성)
       songMode ? loadSongPool(settings) : Promise.resolve([] as SongEntry[]),
     ]);
