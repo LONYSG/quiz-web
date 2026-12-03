@@ -5359,7 +5359,7 @@ async function r084Flow(browser) {
   writeFileSync(path.join(ROOT, 'docs', 'design', process.env.SHOT_DIR ?? 'r084', 'r084.json'), JSON.stringify(rows, null, 1));
   const p = res.play;
   record('★★ R084 고르기 창 — 맨 앞 노래 맞히기 · 이 노래 몇 년도?(아이콘) · 둘 고름', cat.join() === 'song:icon,songyear:icon' && /song/.test(picked), JSON.stringify({ cat, picked }));
-  record('★★★ R084 규칙 — 아직 안 열린 화면(m360)은 [▶ 듣기] · 누르면 열림(버튼 사라짐) · 이미 조작한 PC 는 버튼 없이 열림 · 볼륨 70', Boolean(res.rules && res.rules.g0.listen && res.rules.g0.unlocked === '0' && res.rules.g1.unlocked === '1' && !res.rules.g1.listen && (res.rules.h0.listen || res.rules.h1.unlocked === '1') && res.rules.h0.vol === '70'), JSON.stringify(res.rules).replace(/data:audio[^"]+/g, 'data:…'));
+  record('★★★ R084 규칙 — 아직 안 열린 화면(m360)은 [▶ 듣기] · 누르면 열림(버튼 사라짐) · 이미 조작한 PC 는 버튼 없이 열림 · 볼륨 45(R138 I-1)', Boolean(res.rules && res.rules.g0.listen && res.rules.g0.unlocked === '0' && res.rules.g1.unlocked === '1' && !res.rules.g1.listen && (res.rules.h0.listen || res.rules.h1.unlocked === '1') && res.rules.h0.vol === '45'), JSON.stringify(res.rules).replace(/data:audio[^"]+/g, 'data:…'));
   record('★★★ R084 노래 판 — audio src = previewUrl(PC · m360) · ✗ 오답 · 남의 진행 줄 없음 · ★ R092 안내 "제목 … 한 사람만 +1" · 제목/가수 칸 없음', Boolean(p && p.url && p.a0.h.src === p.url && p.a0.g.src === p.url && p.wrongFb === 'wrong' && !p.submittedLine && /한 사람만 \+1/.test(p.help0.help) && /제목/.test(p.help0.ph) && p.help0.parts === 0), JSON.stringify(p));
   record('★★★ R092 가수 → "가수 말고 제목을 쳐 주세요"(warn 색 · 틀림과 다름) · 곡 계속 · 입력 열림', Boolean(p && p.gFb.fb === 'artist' && /warn/.test(p.gFb.cls) && /가수 말고 제목/.test(p.gFb.text) && p.gFb.input && p.stillPlay === 'play'), JSON.stringify(p?.gFb));
   record('★★★ R092 제목 맞힌 순간 곡 끝 → 공개(4초 안)', Boolean(p && p.ended && p.endMs < 4000), JSON.stringify({ ended: p?.ended, ms: p?.endMs }));
@@ -13163,7 +13163,7 @@ try {
   }
   if (R138_PART) {
     const m = await import('./ui-check-r138.mjs');
-    await m.r138Flow({ browser, BASE, ROOT, sleep, snap, record, realClick, realClickAt, realType, signUp, setTheme, newPage, touchDevice, withPg, ACCOUNT_PREFIX, createRoom, cleanupAccounts, answerCurrent }, R138_PART);
+    await m.r138Flow({ browser, BASE, ROOT, sleep, snap, record, realClick, realClickAt, realType, signUp, setTheme, newPage, touchDevice, withPg, ACCOUNT_PREFIX, createRoom, cleanupAccounts, answerCurrent, loginAs }, R138_PART);
     throw Object.assign(new Error('shots done'), { shotsDone: true });
   }
   if (R135_PART) {

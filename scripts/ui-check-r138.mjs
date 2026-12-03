@@ -433,6 +433,41 @@ async function partG(ctx) {
   QG.close();
 }
 
+/** I-2 노래 볼륨 계정 저장 — 다른 기기(새 창)에서 로그인하면 계정 값 · 옛 이 기기 값은 계정으로 한 번 옮김 · 새 계정 기본 45% */
+async function partI(ctx) {
+  const { browser, ROOT, sleep, record, newPage, signUp, loginAs, ACCOUNT_PREFIX } = ctx;
+  const rows = [];
+  const A = await newPage(browser, 'r138i-a', true);
+  await A.setViewport(1280, 720);
+  await signUp(A, 'ia', '볼륨하나');
+  await sleep(1500);
+  const before = await A.evaluate("localStorage.getItem('quiz.songVolume')");
+  // 이 기기에서 바꿈(사람이 슬라이더를 움직인 것과 같은 길 — songAudio 의 값 + 이벤트)
+  await A.evaluate("localStorage.setItem('quiz.songVolume', '0.3'); window.dispatchEvent(new Event('qw:song-volume'))");
+  await sleep(1500);
+  const saved = await A.evaluate("fetch('/api/auth/prefs').then((r) => r.json()).then((j) => j.prefs?.songVolume ?? null)");
+  // 다른 기기(새 창) — 이 기기 값 없음 → 계정 값
+  const B = await newPage(browser, 'r138i-b', true);
+  await B.setViewport(1280, 720);
+  await loginAs(B, `${ACCOUNT_PREFIX}_ia`, 'uic1234');
+  await sleep(2000);
+  const other = await B.evaluate("localStorage.getItem('quiz.songVolume')");
+  // 옛 이 기기 값이 있는 새 계정 → 계정으로 한 번
+  const C = await newPage(browser, 'r138i-c', true);
+  await C.setViewport(1280, 720);
+  await C.goto(ctx.BASE);
+  await C.evaluate("localStorage.setItem('quiz.songVolume', '0.6')");
+  await signUp(C, 'ic', '볼륨셋');
+  await sleep(2000);
+  const moved = await C.evaluate("fetch('/api/auth/prefs').then((r) => r.json()).then((j) => j.prefs?.songVolume ?? null)");
+  rows.push(`새 계정 이 기기 값: ${before} (없음 = 기본 45%)`, `바꾼 뒤 계정 값: ${saved}`, `다른 창 로그인 뒤 이 기기 값: ${other}`, `옛 이 기기 값 0.6 → 계정: ${moved}`);
+  record('★★★ R138 I-2 — 바꾼 노래 볼륨이 계정에(0.3) · 다른 창에서 로그인하면 그 값 · 옛 이 기기 값은 계정으로 한 번(0.6)', before === null && Number(saved) === 0.3 && Number(other) === 0.3 && Number(moved) === 0.6, rows.join(' / '));
+  writeFileSync(path.join(ROOT, 'tmp', 'r138', `${TAG()}-i.md`), rows.join('\n') + '\n');
+  A.close();
+  B.close();
+  C.close();
+}
+
 export async function r138Flow(ctx, partArg) {
   const parts = partArg === 'all' ? ['a'] : partArg.split(',');
   for (const p of parts) {
@@ -442,6 +477,7 @@ export async function r138Flow(ctx, partArg) {
     else if (p === 'd') await partD(ctx);
     else if (p === 'f') await partF(ctx);
     else if (p === 'g') await partG(ctx);
+    else if (p === 'i') await partI(ctx);
     else ctx.record(`R138 — 모르는 부분 ${p}`, false);
   }
 }

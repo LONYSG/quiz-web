@@ -14,6 +14,7 @@ import { getTheme, setTheme, THEMES, type ThemeId } from './theme.js';
 import { getEmojiInsert, getStoredSlots, setEmojiInsert, setStoredSlots } from './emojiCatalog.js';
 import { getFlag, setFlag } from './accountFlags.js';
 import { getStoredQuickJoin, setQuickJoin, QUICK_JOIN_EVENT } from './gongbang/store.js';
+import { setSongVolume, SONG_VOLUME_EVENT, storedSongVolume } from './minigame/songAudio.js';
 
 let signedIn = false;
 /** 계정 값을 적용하는 동안에는 다시 저장하지 않는다 (되먹임 방지) */
@@ -53,6 +54,8 @@ function current(): ServerPrefs {
     bgmTrack: s.bgm,
     bgmVer: s.bgmVer,
     bgmVolume: s.bgmVol,
+    // ★★★ R138 I-2 — 노래 볼륨(바꾼 적이 있을 때만 — 없으면 계정에도 없고 기본 45%)
+    ...(storedSongVolume() !== null ? { songVolume: storedSongVolume()! } : {}),
     sfxOn: s.sfxOn,
     sfxVolume: s.sfxVol,
     chatOn: s.chatOn,
@@ -96,6 +99,8 @@ function apply(p: ServerPrefs): boolean {
     //   계정에 곡이 아예 없으면 이 브라우저의 곡을 그대로 두고 다시 올린다
     if (p.bgmTrack !== undefined || p.bgmVer !== undefined) patch.bgm = migrateBgmPick(p.bgmTrack, p.bgmVer);
     if (typeof p.bgmVolume === 'number') patch.bgmVol = p.bgmVolume;
+    // ★★★ R138 I-2 — 로그인한 계정은 계정 값이 정본(어느 기기에서나 그 값으로 시작)
+    if (typeof p.songVolume === 'number') setSongVolume(p.songVolume, true);
     if (typeof p.sfxOn === 'boolean') patch.sfxOn = p.sfxOn;
     if (typeof p.sfxVolume === 'number') patch.sfxVol = p.sfxVolume;
     if (typeof p.chatOn === 'boolean') patch.chatOn = p.chatOn;
@@ -126,6 +131,7 @@ export function installPrefsSync(): void {
   window.addEventListener('qw:emoji-insert', scheduleSave);
   window.addEventListener('qw:flags', scheduleSave);
   window.addEventListener(QUICK_JOIN_EVENT, scheduleSave);
+  window.addEventListener(SONG_VOLUME_EVENT, scheduleSave);
 }
 
 /** 로그인 확인 직후 부른다. 로그아웃하면 onSignedOut */
@@ -135,7 +141,9 @@ export async function onSignedIn(): Promise<void> {
     const saved = await fetchPrefs();
     if (!signedIn) return;
     if (saved && Object.keys(saved).length > 0) {
-      if (apply(saved)) void savePrefs(current()).catch(() => undefined);
+      // ★ R138 I-2 — 옛 이 기기 값(localStorage)이 있고 계정 값이 없으면 한 번 옮긴다
+      const moveSong = typeof saved.songVolume !== 'number' && storedSongVolume() !== null;
+      if (apply(saved) || moveSong) void savePrefs(current()).catch(() => undefined);
     }
     else void savePrefs(current()).catch(() => undefined);
   } catch {

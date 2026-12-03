@@ -21,3 +21,47 @@ describe('R138 H — 미니게임 보상 최대 2', () => {
     for (let n = 1; n <= 10; n += 1) for (let r = 1; r <= n; r += 1) expect(minigameReward(r, n)).toBeLessThanOrEqual(2);
   });
 });
+
+import { pickSongWeighted, songWeightDecade, SONG_PICK_WEIGHTS } from './songMode.js';
+import { SONG_VOLUME_DEFAULT } from './minigame/song.js';
+describe('R138 I — 노래 볼륨 · 뽑기 무게', () => {
+  it('I-1 기본 볼륨 45%', () => expect(SONG_VOLUME_DEFAULT).toBe(0.45));
+  /** 칸마다 곡이 넉넉한 풀(나라 셋 × 연대 넷 × 20곡) */
+  const pool = (cats: string[]) =>
+    cats.flatMap((category) => [1995, 2005, 2015, 2022].flatMap((year) => Array.from({ length: 20 }, (_, i) => ({ category, year, id: `${category}-${year}-${i}` }))));
+  let seed = 12345;
+  const rnd = () => {
+    seed = (seed * 1103515245 + 12345) % 2147483648;
+    return seed / 2147483648;
+  };
+  const share = (picks: { category: string; year: number }[]) => {
+    const n = picks.length;
+    const d = { '2010': 0, '2020': 0, '2000': 0, old: 0 } as Record<string, number>;
+    let kr = 0;
+    for (const p of picks) {
+      d[songWeightDecade(p.year)]! += 1;
+      if (p.category === 'kr') kr += 1;
+    }
+    return { d: Object.fromEntries(Object.entries(d).map(([k, v]) => [k, (v / n) * 100])), kr: (kr / n) * 100 };
+  };
+  it('I-3 전체 분류 1만 번 — 연대 45 · 30 · 18 · 7(±3%p) · 한국 85(±3%p)', () => {
+    const p = pool(['kr', 'pop', 'jpop']);
+    const picks = Array.from({ length: 10_000 }, () => pickSongWeighted(p, rnd)!);
+    const s = share(picks);
+    for (const [k, w] of Object.entries(SONG_PICK_WEIGHTS.decade)) expect(Math.abs(s.d[k]! - w)).toBeLessThanOrEqual(3);
+    expect(Math.abs(s.kr - 85)).toBeLessThanOrEqual(3);
+  });
+  it('I-3 팝만 고르면 그 안에서 연대 무게만', () => {
+    const p = pool(['pop']);
+    const s = share(Array.from({ length: 10_000 }, () => pickSongWeighted(p, rnd)!));
+    expect(Math.abs(s.d['2010']! - 45)).toBeLessThanOrEqual(3);
+    expect(s.kr).toBe(0);
+  });
+  it('I-3 모자란 칸은 다른 칸이 채운다(20세기 곡이 없으면 나머지 셋 무게로)', () => {
+    const p = pool(['kr']).filter((c) => c.year !== 1995);
+    const s = share(Array.from({ length: 10_000 }, () => pickSongWeighted(p, rnd)!));
+    expect(s.d.old).toBe(0);
+    expect(Math.abs(s.d['2010']! - (45 / 93) * 100)).toBeLessThanOrEqual(3);
+    expect(pickSongWeighted([], rnd)).toBeNull();
+  });
+});

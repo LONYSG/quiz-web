@@ -33,7 +33,8 @@ export const SONG_TEXT_MAX = 40;
 /** 연도 입력 범위 */
 export const SONGYEAR_MIN = 1950;
 /** 볼륨 기본(0~1 — 화면 설정 · 효과음 끔과 별개) */
-export const SONG_VOLUME_DEFAULT = 0.7;
+/** ★★★ R138 I-1 (찬종 12-03 "기본 볼륨이 좀 크다") — 0.7 → 0.45 · 자기가 키운 값은 계정에(prefs.songVolume) */
+export const SONG_VOLUME_DEFAULT = 0.45;
 /** 같은 판 3곡이 한 pool 만 되지 않게 다시 고르는 횟수 */
 export const SONG_POOL_RETRIES = 12;
 

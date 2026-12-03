@@ -181,6 +181,8 @@ export interface ServerPrefs {
   /** ★ R104 — 곡을 고른 판 번호(없거나 옛 번호면 그 bgmTrack 은 옛 기본값 — 한 번 bell 로) */
   bgmVer?: number;
   bgmVolume?: number;
+  /** ★★★ R138 I-2 — 노래 맞히기 볼륨(0~1 · 바꾼 적이 있을 때만) */
+  songVolume?: number;
   sfxOn?: boolean;
   sfxVolume?: number;
   /** ★ R038 */

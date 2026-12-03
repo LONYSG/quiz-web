@@ -19,6 +19,7 @@ import {
   songInRange,
   songMatcher,
   type SongSettings,
+  pickSongWeighted,
 } from '@quiz/shared';
 import { loadQuizData, type QuizItem } from '../db/minigameItems.js';
 import { insertResults, insertRound, insertRun, insertRunPlayers, finishRun, recordItemExperiences } from '../db/minigames.js';
@@ -142,7 +143,7 @@ export async function loadSongMetas(): Promise<{ category: string; genre: string
 }
 
 /**
- * ★ 다음 곡 — 이 판에서 안 쓴 곡 중 **들은 사람이 적은 곡 먼저**(경험 'song|<id>' · 'songyear|<id>' 어느 쪽이든) · 같으면 무작위.
+ * ★ 다음 곡 — 이 판에서 안 쓴 곡 중 **들은 사람이 적은 곡 먼저**(경험 'song|<id>' · 'songyear|<id>' 어느 쪽이든) · 같으면 ★ R138 I-3 무게(연대 · 나라).
  *   @returns 곡과 그 곡을 들은 참가자(경험자 — 판정 제외 · 마스킹 · 배지 · 퀴즈 규칙 그대로)
  */
 export function pickNextSong(
@@ -163,7 +164,8 @@ export function pickNextSong(
       best = [e];
     } else if (n === min) best.push(e);
   }
-  const entry = best[rnd(best.length)]!;
+  // ★★★ R138 I-3 — 들은 사람이 가장 적은 곡들 안에서 연대 · 나라 무게(shared SONG_PICK_WEIGHTS)로
+  const entry = pickSongWeighted(best, () => rnd(1_000_000) / 1_000_000)!;
   return { entry, experiencedBy: new Set(heardBy(entry.id)) };
 }
 

@@ -39,3 +39,13 @@ describe('R112 prefs 곡', () => {
     expect(sanitizePrefs({ bgmTrack: 'waltz' })).toEqual({});
   });
 });
+
+// ★★★ R138 I-2 — 노래 볼륨을 계정에(0~1 · 둘째 자리로 · 숫자 아니면 버림)
+describe('R138 prefs songVolume', () => {
+  it('0~1 숫자만 · 범위 밖은 끝으로 · 글은 버림', () => {
+    expect(sanitizePrefs({ songVolume: 0.45 })).toEqual({ songVolume: 0.45 });
+    expect(sanitizePrefs({ songVolume: 1.7 })).toEqual({ songVolume: 1 });
+    expect(sanitizePrefs({ songVolume: -2 })).toEqual({ songVolume: 0 });
+    expect(sanitizePrefs({ songVolume: '0.5' })).toEqual({});
+  });
+});

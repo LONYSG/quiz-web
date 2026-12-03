@@ -188,3 +188,43 @@ export function validateSongSettings(raw: Partial<Record<keyof SongSettings, unk
 export function songNotEnoughMessage(available: number, wanted: number): string {
   return `고른 범위의 노래가 ${available}곡뿐이에요. 곡 수를 ${available}곡 이하로 줄이거나 범위를 넓혀 주세요. (요청 ${wanted}곡)`;
 }
+
+// =============================================================================
+// ★★★ R138 I-3 (찬종 12-03 "옛날노래(20세기)는 … 비중 좀 많이 줄여. 2010년대 히트곡들이 비중 제일 많게 하고 그다음 2020년대 그다음 2000년대.
+//   한국 노래가 대부분의 비중을 가져가고 팝송, 제이팝은 정말 유명한거만") — 노래 뽑기 무게 표 하나
+//   ① 나라 묶음(한국 · 외국 = 팝 + J-pop)을 먼저 고르고 ② 그 안에서 연대를 고르고 ③ 그 칸에서 고르게.
+//   고른 분류 · 남은 곡에 없는 칸은 빼고 나머지 무게로 다시 나눈다(멈추지 않음 — 한 분류만 고르면 그 안에서 연대 무게만).
+// =============================================================================
+export type SongWeightDecade = SongDecade | 'old';
+export const SONG_PICK_WEIGHTS: { readonly nation: Readonly<Record<'kr' | 'foreign', number>>; readonly decade: Readonly<Record<SongWeightDecade, number>> } = {
+  nation: { kr: 85, foreign: 15 },
+  decade: { '2010': 45, '2020': 30, '2000': 18, old: 7 },
+};
+export function songWeightDecade(year: number): SongWeightDecade {
+  return songDecadeOf(year) ?? 'old';
+}
+/** 무게대로 하나 — rnd01 = [0, 1) */
+function weighted<K extends string>(keys: readonly K[], w: (k: K) => number, rnd01: number): K {
+  const total = keys.reduce((a, k) => a + w(k), 0);
+  let x = rnd01 * total;
+  for (const k of keys) {
+    x -= w(k);
+    if (x < 0) return k;
+  }
+  return keys[keys.length - 1]!;
+}
+/**
+ * 후보 중 하나를 무게대로 고른다(후보 = 이 판에서 안 쓴 곡 중 들은 사람이 가장 적은 곡들 — pickNextSong 이 거른 뒤).
+ *   rnd01 = [0, 1) 난수 함수(테스트에서 고정). 후보가 비면 null.
+ */
+export function pickSongWeighted<T extends { category: string; year: number }>(cands: readonly T[], rnd01: () => number = Math.random): T | null {
+  if (cands.length === 0) return null;
+  const nationOf = (c: T): 'kr' | 'foreign' => (c.category === 'kr' ? 'kr' : 'foreign');
+  const nations = (['kr', 'foreign'] as const).filter((n) => cands.some((c) => nationOf(c) === n));
+  const nation = weighted(nations, (n) => SONG_PICK_WEIGHTS.nation[n], rnd01());
+  const inNation = cands.filter((c) => nationOf(c) === nation);
+  const decades = (['2010', '2020', '2000', 'old'] as const).filter((d) => inNation.some((c) => songWeightDecade(c.year) === d));
+  const decade = weighted(decades, (d) => SONG_PICK_WEIGHTS.decade[d], rnd01());
+  const cell = inNation.filter((c) => songWeightDecade(c.year) === decade);
+  return cell[Math.min(cell.length - 1, Math.floor(rnd01() * cell.length))]!;
+}

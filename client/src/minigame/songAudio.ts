@@ -5,7 +5,7 @@
 // ★ 자동 재생(iOS · 모바일): 사용자 조작 안에서 이 요소를 한 번 재생해야 그 뒤 곡을 코드로 틀 수 있다 →
 //   (1) 아무 조작(누르기 · 키)이 있을 때 요소가 비어 있으면 무음을 한 번 재생해 연다(효과음 잠금 해제와 같은 꼴 — sound.ts installAudioUnlock)
 //   (2) 그래도 막히면(NotAllowedError) 화면이 [▶ 듣기] 버튼을 보인다 — 누르면 그 자리에서 다시 튼다(같은 요소 → 그 뒤 곡은 자동)
-// ★ 볼륨은 효과음 · 배경음악 설정과 **별개**(노래는 게임 내용 — 끄면 게임이 안 된다) · 기본 70% · 이 기기에 남는다.
+// ★ 볼륨은 효과음 · 배경음악 설정과 **별개**(노래는 게임 내용 — 끄면 게임이 안 된다) · ★ R138 I 기본 45% · 바꾼 값은 이 기기 + 계정(prefsSync · songVolume)에 남는다.
 // ★ 실패: 'error' 이벤트 · 재생 거절(막힘 말고) · 8초 안에 소리가 안 나면 'failed' → 화면이 서버에 한 번 보고한다(과반이면 그 곡 건너뜀).
 // =============================================================================
 
@@ -218,7 +218,7 @@ export function stopSong(): void {
   if (state.url || state.status !== 'idle') set({ url: null, status: 'idle' });
 }
 
-export function setSongVolume(v: number): void {
+export function setSongVolume(v: number, fromAccount = false): void {
   const x = Math.max(0, Math.min(1, v));
   if (el) el.volume = x;
   try {
@@ -227,6 +227,19 @@ export function setSongVolume(v: number): void {
     // 저장 못 해도 지금 판은 바뀐다
   }
   set({ volume: x });
+  // ★★★ R138 I-2 — 사람이 바꾼 값은 계정에도(prefsSync 가 듣는다 · 계정 값을 적용할 때는 다시 보내지 않는다)
+  if (!fromAccount) window.dispatchEvent(new Event(SONG_VOLUME_EVENT));
+}
+export const SONG_VOLUME_EVENT = 'qw:song-volume';
+/** ★ R138 I-2 — 이 기기에 바꾼 값이 있나(옛 localStorage 값을 계정으로 한 번 옮길 때) · 지금 값 */
+export function storedSongVolume(): number | null {
+  try {
+    const raw = localStorage.getItem(VOL_KEY);
+    const v = Number(raw);
+    return raw !== null && Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : null;
+  } catch {
+    return null;
+  }
 }
 
 function subscribe(f: () => void): () => void {
