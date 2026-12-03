@@ -110,7 +110,7 @@ export interface DrawView {
   nameKo: string | null;
   keyword: string | null;
   /** ★ R087 — 공개된 힌트 · 출제자가 아직 쓸 수 있는 힌트 */
-  hints: { length?: string; initial?: string; topic?: string };
+  hints: { length?: string; initial?: string; initialTags?: import('@quiz/shared').HintTags | null; topic?: string };
   hintsLeft: ('length' | 'initial' | 'topic')[];
   /** ★ R088 — 공개 때 난이도 */
   diff?: number | null;
@@ -248,6 +248,8 @@ export interface QuestionView {
   selfExperienced: boolean;
   /** ★ 초성 힌트. 남은 15초부터만 값이 있다 (R034) */
   hint: string | null;
+  /** ★★★ R138 L — 힌트 꼬리표 재료(영문 · 숫자 수) */
+  hintTags?: import('@quiz/shared').HintTags | null;
   hintRevealed: boolean;
   /** ★★ R028 — 일반 힌트. 남은 30초부터 값이 있다 (R034. 없는 문제는 늘 null) */
   generalHint: string | null;
@@ -681,11 +683,11 @@ export function useRoom(socket: Socket | null): RoomHook {
       });
     };
 
-    const onHint = (p: { epoch: number; hint: string | null }) => {
+    const onHint = (p: { epoch: number; hint: string | null; tags?: import('@quiz/shared').HintTags | null }) => {
       setSnapshot((prev) => {
         // ★ 낡은 힌트를 새 문제에 붙이지 않는다. epoch 로 확인한다
         if (!prev?.question || prev.question.epoch !== p.epoch) return prev;
-        return { ...prev, question: { ...prev.question, hint: p.hint, hintRevealed: true } };
+        return { ...prev, question: { ...prev.question, hint: p.hint, hintTags: p.tags ?? null, hintRevealed: true } };
       });
     };
 

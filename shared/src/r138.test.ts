@@ -95,3 +95,31 @@ describe('R138 K — 이모지 문항 20문항에 1개 꼴', () => {
     expect(isEmojiQuestion('대한민국의 수도는?')).toBe(false);
   });
 });
+
+import { generateHint, hintTagLabels, hintTags, wordHintTags } from './hint.js';
+describe('R138 L — 초성 꼬리표(A-3)', () => {
+  const lab = (a: string) => hintTagLabels(hintTags(a)).map((x) => x.label).join(' + ');
+  it('표 — 아이폰15 · BTS · MP3 · 2002 · K리그 · Let It Be · 4·19 혁명 · 한 글자', () => {
+    expect([generateHint('아이폰15'), lab('아이폰15')]).toEqual(['ㅇㅇㅍ__', '_ 숫자 2']);
+    expect([generateHint('BTS'), lab('BTS')]).toEqual(['B__', '_ 영문 2']);
+    expect([generateHint('MP3'), lab('MP3')]).toEqual(['M__', '영문 1 + 숫자 1']);
+    expect([generateHint('2002'), lab('2002')]).toEqual(['____', '_ 숫자 4']);
+    expect([generateHint('K리그'), lab('K리그')]).toEqual(['Kㄹㄱ', '']);
+    expect([generateHint('Let It Be'), lab('Let It Be')]).toEqual(['L__ I_ B_', '_ 영문 4']);
+    expect([generateHint('4·19 혁명'), lab('4·19 혁명')]).toEqual(['_·__ㅎㅁ', '_ 숫자 3']);
+    expect([generateHint('금'), lab('금')]).toEqual(['ㄱ', '']);
+    expect([generateHint('A'), hintTags('A')]).toEqual([null, null]);
+  });
+  it('"_" 수 = 꼬리표 합(퀴즈 힌트)', () => {
+    for (const a of ['아이폰15', 'BTS', 'MP3', '2002', 'Let It Be', '4·19 혁명', 'iPhone 15 Pro', 'G20 정상회의', 'X-Men 2']) {
+      const h = generateHint(a)!;
+      const t = hintTags(a)!;
+      expect([...h].filter((c) => c === '_').length).toBe(t.letters + t.digits);
+    }
+  });
+  it('낱말마다 힌트(노래 · 캐치) — 힌트 없는 한 글자 낱말 "_" 도 센다', () => {
+    expect(wordHintTags('Love 2 Love')).toEqual({ letters: 6, digits: 1 });
+    expect(wordHintTags('러브 다이브')).toBeNull();
+    expect(wordHintTags('2002')).toEqual({ letters: 0, digits: 4 });
+  });
+});

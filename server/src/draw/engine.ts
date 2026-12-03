@@ -30,6 +30,8 @@ import {
   normalizeAnswer,
   type DrawColor,
   type DrawHintKind,
+  wordHintTags,
+  type HintTags,
 } from '@quiz/shared';
 import { emitRoom, emitRoomPerPlayer } from '../rooms/emit.js';
 import type { Player, Room } from '../rooms/types.js';
@@ -112,6 +114,8 @@ function emitHist(room: Room, r: DrawRound): void {
 export interface DrawHints {
   length?: string;
   initial?: string;
+  /** ★★★ R138 L — 초성 속 "_" 가 가린 영문 · 숫자 수(꼬리표) */
+  initialTags?: HintTags | null;
   topic?: string;
 }
 
@@ -495,7 +499,10 @@ export function drawHint(room: Room, accountId: string, kind: DrawHintKind): Dra
   if (!r || room.state !== 'DRAW' || r.phase !== 'draw') return 'not_now';
   if (accountId !== r.drawer || r.hints[kind]) return 'bad';
   if (kind === 'length') r.hints.length = drawLengthPattern(r.keyword);
-  else if (kind === 'initial') r.hints.initial = drawInitials(r.keyword);
+  else if (kind === 'initial') {
+    r.hints.initial = drawInitials(r.keyword);
+    r.hints.initialTags = wordHintTags(r.keyword);
+  }
   else r.hints.topic = r.nameKo;
   broadcastSystem(room, { length: '출제자가 글자 수를 공개했어요', initial: '출제자가 초성을 공개했어요', topic: '출제자가 주제를 공개했어요' }[kind]);
   console.log(`[draw] ${room.id} 라운드 ${r.no} 힌트 ${kind}`);

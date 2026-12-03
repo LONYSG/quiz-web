@@ -511,6 +511,77 @@ async function partJ(ctx) {
   G.close();
 }
 
+/** L 초성 꼬리표 — 퀴즈(PC 1280 · 360×600 · 360×640 · 390×844) — 섞인 정답 · 영문만 · 숫자 섞인 한글 문항만 잠깐 활성(끝나면 되돌림) */
+async function partL(ctx) {
+  const { browser, BASE, ROOT, sleep, record, newPage, signUp, snap, touchDevice, withPg } = ctx;
+  const rows = ['| 정답 | 힌트 | 꼬리표 | 크기 | 힌트 줄 줄 수 | 넘침 |', '|---|---|---|---|---|---|'];
+  const want = await withPg(async (c) => {
+    const pick = async (re) => (await c.query(`SELECT id::text, coalesce(hint_answer, display_answer) a FROM questions WHERE is_active AND status = 'approved' AND question_type = 'short_answer' AND coalesce(hint_answer, display_answer) ~ $1 ORDER BY id LIMIT 1`, [re])).rows[0];
+    const list = [await pick('^[0-9]+[A-Za-z]{2,}$'), await pick('^[A-Z]{3,4}$'), await pick('^[가-힣]+[0-9]+[가-힣]*$')].filter(Boolean);
+    await c.query(`DROP TABLE IF EXISTS _r138_active`);
+    await c.query(`CREATE TABLE _r138_active AS SELECT id FROM questions WHERE is_active`);
+    await c.query(`UPDATE questions SET is_active = (id = ANY($1::bigint[])) WHERE is_active`, [list.map((x) => x.id)]);
+    return list;
+  });
+  rows.push(`(문항: ${want.map((w) => `#${w.id} ${w.a}`).join(' · ')})`);
+  const H = await newPage(browser, 'r138l-h', true);
+  const G = await newPage(browser, 'r138l-g', true);
+  try {
+    await H.setViewport(1280, 720);
+    await signUp(H, 'lh', '초성방장');
+    const code = await gbRoom(ctx, H, 'R138 L 초성');
+    await touchDevice(G, 360, 600);
+    await signUp(G, 'lg', '초성손님');
+    await G.goto(`${BASE}/r/${code}`);
+    await G.waitFor("document.querySelector('.stage') !== null", 10000);
+    await H.evaluate("(() => { const i = document.querySelector('.count-input, [data-count-input]'); if (i) { const d = Object.getOwnPropertyDescriptor(i.constructor.prototype, 'value'); d.set.call(i, '3'); i.dispatchEvent(new Event('input', { bubbles: true })); i.dispatchEvent(new Event('change', { bubbles: true })); i.blur(); } })()");
+    await sleep(600);
+    await startBtn(H);
+    let lastEp = '';
+    for (let i = 0; i < want.length; i += 1) {
+      const up = await H.waitFor(`document.querySelector('.room')?.dataset.state === 'QUESTION_ACTIVE' && document.querySelector('.room')?.dataset.epoch !== ${JSON.stringify(lastEp)}`, 45000).catch(() => false);
+      if (!up) break;
+      lastEp = await H.evaluate("document.querySelector('.room')?.dataset.epoch ?? ''");
+      await H.waitFor("document.querySelector('.q-hint.open .hint-value') !== null", 30000).catch(() => false);
+      await sleep(600);
+      for (const [P, sz] of [[H, '1280×720'], [G, '360×600']]) {
+        const m = JSON.parse(await P.evaluate(`JSON.stringify((() => {
+          const row = document.querySelector('.q-hint.open .hint-value')?.closest('.q-hint');
+          if (!row) return null;
+          const lh = parseFloat(getComputedStyle(row).lineHeight) || 24;
+          const tags = [...row.querySelectorAll('.hint-tag')];
+          const kidH = Math.max(...[...row.children].map((c) => c.getBoundingClientRect().height));
+          const rh = row.getBoundingClientRect().height;
+          return { hint: row.querySelector('.hint-value').innerText, tags: tags.map((t) => t.innerText), lines: rh <= kidH * 1.5 + 8 ? 1 : 2, h: Math.round(row.getBoundingClientRect().height), over: Math.round(row.scrollWidth - row.clientWidth), page: document.documentElement.scrollWidth - innerWidth };
+        })())`));
+        if (!m) continue;
+        rows.push(`| ${want[i]?.a ?? ''} | ${m.hint} | ${m.tags.join(' + ') || '—'} | ${sz} | ${m.lines} | ${Math.max(m.over, m.page)} |`);
+        record(`★★★ R138 L — ${sz} 힌트 "${m.hint}" 꼬리표 ${m.tags.join(' + ')} · 한 줄 · 넘침 0`, m.tags.length >= 1 && m.lines === 1 && m.over <= 0 && m.page <= 0, JSON.stringify(m));
+        await snap(P, `l-hint-${i + 1}-${TAG()}-${sz.replace('×', 'x')}`);
+      }
+      // 다른 휴대폰 크기도(같은 문제)
+      for (const [w, h] of [[360, 640], [390, 844]]) {
+        await touchDevice(G, w, h);
+        await sleep(350);
+        const one = await G.evaluate("(() => { const row = document.querySelector('.q-hint.open .hint-value')?.closest('.q-hint'); if (!row) return null; const kidH = Math.max(...[...row.children].map((c) => c.getBoundingClientRect().height)); return row.getBoundingClientRect().height <= kidH * 1.5 + 8 ? 1 : 2; })()");
+        record(`★★ R138 L — ${w}×${h} 힌트 줄 한 줄`, one === 1, String(one));
+      }
+      await touchDevice(G, 360, 600);
+      await H.evaluate("document.querySelector('[data-host-skip], .host-skip')?.click()");
+      await sleep(200);
+    }
+  } finally {
+    await withPg(async (c) => {
+      await c.query(`UPDATE questions SET is_active = true WHERE id IN (SELECT id FROM _r138_active)`);
+      await c.query(`DROP TABLE IF EXISTS _r138_active`);
+    });
+  }
+  table(ROOT, 'l', rows);
+  console.log(rows.join('\n'));
+  H.close();
+  G.close();
+}
+
 export async function r138Flow(ctx, partArg) {
   const parts = partArg === 'all' ? ['a'] : partArg.split(',');
   for (const p of parts) {
@@ -522,6 +593,7 @@ export async function r138Flow(ctx, partArg) {
     else if (p === 'g') await partG(ctx);
     else if (p === 'i') await partI(ctx);
     else if (p === 'j') await partJ(ctx);
+    else if (p === 'l') await partL(ctx);
     else ctx.record(`R138 — 모르는 부분 ${p}`, false);
   }
 }

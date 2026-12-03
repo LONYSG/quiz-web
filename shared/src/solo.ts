@@ -329,6 +329,8 @@ export interface SoloQuestionView {
   /** 이 문제에서 연 힌트 · 초성(다시 붙을 때 다시 보이게) */
   hint?: string | null;
   initial?: string | null;
+  /** ★★★ R138 L — 초성 꼬리표 재료(초성을 연 뒤만) */
+  initialTags?: import('./hint.js').HintTags | null;
   /**
    * ★★★ R125 — 정답 지문(찬종 "미리 답을 준비해놓으면 서버 안거치고 바로바로") — R124 의 미리 보기 통(probe)을 갈음한다.
    *   화면은 친 답의 꼬리표(submitTags) 지문이 keys 에 있으면 곧바로 "정답!"(잠근 상자를 열어 정답 · 해설) · 없으면 곧바로 흔든다.

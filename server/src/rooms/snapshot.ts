@@ -154,6 +154,8 @@ export interface QuestionView {
    *   ★ 빼먹으면 재접속만으로 힌트를 미리 보는 우회로가 생긴다.
    */
   hint: string | null;
+  /** ★★★ R138 L — 힌트 꼬리표 재료(힌트와 같은 때만) */
+  hintTags: import('@quiz/shared').HintTags | null;
   /** 힌트가 이미 공개된 시점인가. null 힌트("힌트 없음")와 구분하기 위해 함께 보낸다 */
   hintRevealed: boolean;
   /**
@@ -435,6 +437,7 @@ function buildQuestionView(
     experiencedPlayers: experienced,
     selfExperienced: q.experiencedAccountIds.has(viewerAccountId),
     hint: revealed ? q.hint : null,
+    hintTags: revealed ? (q.hintTags ?? null) : null,
     hintRevealed: revealed,
     generalHint: generalRevealed ? q.generalHint : null,
     hasGeneralHint: q.generalHint !== null,

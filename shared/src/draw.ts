@@ -196,7 +196,7 @@ export function isDrawHintKind(v: unknown): v is DrawHintKind {
 /**
  * ★★ R095 (D-352 · 찬종 제보 #116 "캐치마인드 초성이 왜 한 글자만 나와?") — 초성 힌트 = **제시어 전체 초성**(D-344 "첫 글자" 개정)
  * 퀴즈 초성과 같은 함수(generateHint)를 **낱말마다** 불러 띄어쓰기를 남긴다: "구두" → "ㄱㄷ" · "라이온 킹" → "ㄹㅇㅇ ㅋ" · "Big Ben" → "B__ B__"
- * 숫자는 "_"(표시 쪽이 hintKind 로 "숫자 n자리") · 힌트를 못 만드는 한 글자 낱말(영문 · 숫자 · 기호)은 "_"(정답을 그대로 보이지 않게)
+ * 숫자는 "_"(표시 쪽이 R138 L 꼬리표 "_ 숫자 n") · 힌트를 못 만드는 한 글자 낱말(영문 · 숫자 · 기호)은 "_"(정답을 그대로 보이지 않게)
  */
 export function drawInitials(keyword: string): string {
   return keyword

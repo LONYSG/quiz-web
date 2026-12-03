@@ -19,11 +19,12 @@
 //   좌표 · 굵기는 논리 1000 격자라 캔버스 크기가 서로 달라도 같은 자리 · 같은 비율(ui-check --r134 A-2)
 // =============================================================================
 
+import HintTagChips from './HintTagChips.js';
 import NextDots from './NextDots.js';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Socket } from 'socket.io-client';
 import { Ellipsis, Eraser, PaintBucket, Pencil, Pipette, Redo2, RefreshCw, Trash2, Undo2, type LucideIcon } from 'lucide-react';
-import { DRAW, DRAW_ERASE_HEX, DRAW_HINT_KINDS, DRAW_HINT_LABEL, DRAW_PALETTE, DRAW_WIDTH_STEPS, floodFill, gridHash, hexToRgb, hintKind } from '@quiz/shared';
+import { DRAW, DRAW_ERASE_HEX, DRAW_HINT_KINDS, DRAW_HINT_LABEL, DRAW_PALETTE, DRAW_WIDTH_STEPS, floodFill, gridHash, hexToRgb } from '@quiz/shared';
 import type { DrawStrokeView, DrawView, PlayerView } from './useRoom.js';
 import Icon from './Icon.js';
 import ConfirmModal from './ConfirmModal.js';
@@ -702,7 +703,7 @@ export default function DrawStage({ socket, view, players, serverNow }: Props) {
           {hintChips.map((k) => (
             <span key={k} className="draw-hint-chip" data-draw-hint={k}>
               {DRAW_HINT_LABEL[k]} <strong>{view.hints[k]}</strong>
-              {k === 'initial' && hintKind(view.hints.initial) && <span className="hint-kind"> ({hintKind(view.hints.initial)!.label})</span>}
+              {k === 'initial' && <HintTagChips tags={view.hints.initialTags} />}
             </span>
           ))}
         </p>

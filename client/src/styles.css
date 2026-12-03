@@ -1068,12 +1068,31 @@ form button[type='submit'] {
   letter-spacing: 0.16em;
   color: var(--accent);
 }
-/* ★ R094 (D-351 · #124) — "____ · 숫자 4자리" */
-.hint-kind {
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: var(--text-dim);
+/* ★★★ R138 L — 초성 줄 끝 꼬리표(R094 "숫자 4자리"를 모든 경우로 · 샘플 A-3) — 색은 있는 토큰 둘(영문 = 강조 옅은 칩 · 숫자 = 알림 칩) */
+.hint-tag {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.5;
   white-space: nowrap;
+  vertical-align: middle;
+  letter-spacing: 0;
+}
+.hint-tag + .hint-tag {
+  margin-left: 4px;
+}
+.hint-tag-en {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.hint-tag-nu {
+  background: var(--toast-bg);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--toast-border);
 }
 @keyframes hint-in {
   from {

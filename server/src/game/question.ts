@@ -31,7 +31,7 @@
 // =============================================================================
 
 import { checkAchievements } from '../achievements.js';
-import { NEAR_MISS_PER_QUESTION, RULES, computeRanking, buildTeamResult, flexAnswerSet, generateHint, levelScores, nearestAnswer, normalizeAnswer, rankFinal, roomKindOf, skipThreshold, teamLabel } from '@quiz/shared';
+import { NEAR_MISS_PER_QUESTION, RULES, computeRanking, buildTeamResult, flexAnswerSet, generateHint, hintTags, levelScores, nearestAnswer, normalizeAnswer, rankFinal, roomKindOf, skipThreshold, teamLabel } from '@quiz/shared';
 import type { GameEndReason, QuestionResolution } from '@quiz/shared';
 import { endGame, grantTeamWin } from '../db/games.js';
 import { insertNearMiss } from '../db/nearMisses.js';
@@ -170,6 +170,7 @@ ${normalizeAnswer(q.explanation ?? '')}`;
     answersRaw: [...q.answersRaw],
     // ── 4. ★ 힌트를 미리 계산해 둔다. 보내지는 않는다
     hint: generateHint(q.hintAnswer ?? q.displayAnswer),
+    hintTags: hintTags(q.hintAnswer ?? q.displayAnswer),
     hintPushed: false,
     // ── 4-2. ★★ 일반 힌트 (R028). 있으면 남은 20초에 보낸다. 보내지는 않는다
     generalHint: q.generalHint,
@@ -261,6 +262,7 @@ function beginSongQuestion(room: Room, run: SongRun, participantIds: string[]): 
     displayAnswer: e.title,
     answersRaw: sets.answersRaw,
     hint: sets.hint,
+    hintTags: sets.hintTags,
     hintPushed: false,
     generalHint: null,
     generalHintPushed: false,
@@ -381,7 +383,7 @@ export function pushHintIfDue(room: Room, now: number): void {
   if (current.hintPushed) return;
   if (remain > RULES.HINT_REVEAL_AT_MS) return;
   current.hintPushed = true;
-  emitRoom(room, 'question.hint', { epoch: current.epoch, hint: current.hint });
+  emitRoom(room, 'question.hint', { epoch: current.epoch, hint: current.hint, tags: current.hintTags ?? null });
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

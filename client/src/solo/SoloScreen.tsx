@@ -15,6 +15,7 @@
 //     끝 화면 틀린 문제 = 질문 · 정답 · 해설 전부(말줄임 없음 · 줄바꿈)
 // =============================================================================
 
+import HintTagChips from '../HintTagChips.js';
 import NextDots from '../NextDots.js';
 import { useEffect, useRef, useState } from 'react';
 import type { Socket } from 'socket.io-client';
@@ -791,6 +792,7 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
                     {q.initial && (
                       <p className="q-hint open" data-solo-initial>
                         <span className="hint-label">초성</span> <span className="mono">{q.initial}</span>
+                        <HintTagChips tags={q.initialTags} />
                       </p>
                     )}
                   </div>

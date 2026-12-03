@@ -17,10 +17,11 @@
 //   개별 요소에 white-space 를 다시 쓰지 않는다.
 // =============================================================================
 
+import HintTagChips from './HintTagChips.js';
 import NextDots from './NextDots.js';
 import { useEffect, useRef, useState } from 'react';
 import type { Socket } from 'socket.io-client';
-import { formatGapNsString, hintKind, RULES, type DifficultyLevel, type GameTopic } from '@quiz/shared';
+import { formatGapNsString, RULES, type DifficultyLevel, type GameTopic } from '@quiz/shared';
 import QuestionText from './QuestionText.js';
 import Avatar from './Avatar.js';
 import ChatText from './ChatText.js';
@@ -312,8 +313,8 @@ export default function Question({
             <p key="c-open" className="q-hint open">
               <span className="hint-label">초성</span>{' '}
               {question.hint ? <span className="mono hint-value">{question.hint}</span> : <span className="dim">없음</span>}
-              {/* ★ R094 (D-351 · #124) — "____" 뿐이면 숫자라고 알려 준다(초성 규칙은 그대로 · 표시만) */}
-              {hintKind(question.hint) && <span className="hint-kind">({hintKind(question.hint)!.label})</span>}
+              {/* ★★★ R138 L — 줄 끝 꼬리표("_ 숫자 2" · "_ 영문 2" · "영문 1" "숫자 1") — R094 "숫자 n자리"를 모든 경우로 넓힘 */}
+              <HintTagChips tags={question.hintTags} />
             </p>
           ) : (
             <p className="q-hint locked">

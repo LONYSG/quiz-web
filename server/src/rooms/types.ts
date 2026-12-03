@@ -263,6 +263,8 @@ export interface CurrentQuestion {
    *   ★ 미리 보내면 개발자 도구로 30초 시점에 볼 수 있다.
    */
   hint: string | null;
+  /** ★★★ R138 L — 힌트 속 "_" 가 가린 영문 · 숫자 수(정답 글 없이 개수만 · 꼬리표) */
+  hintTags?: import('@quiz/shared').HintTags | null;
   /** 힌트를 이미 보냈는가. ★ 중복 push 를 막는다 */
   hintPushed: boolean;
   /**

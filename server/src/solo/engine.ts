@@ -44,6 +44,8 @@ import {
   type SoloQuestionView,
   type SoloResultView,
   type SoloWrongView,
+  hintTags,
+  type HintTags,
 } from '@quiz/shared';
 import { config } from '../config.js';
 import { loadSoloPool, type PoolQuestion } from '../db/questionPool.js';
@@ -76,6 +78,8 @@ interface SoloQ {
   usedHere: SoloItemKind[];
   hint: string | null;
   initial: string | null;
+  /** ★★★ R138 L — 초성 꼬리표 재료(초성을 연 뒤만) */
+  initialTags?: HintTags | null;
   /** ★★★ R125 — 정답 지문 · 잠근 정답 상자(화면이 맞음 · 틀림을 곧바로 안다 · R124 probe 를 갈음) */
   sure: SoloSure;
   /** ★★★ R128 — 유튜브 기출이면 그 영상(낸 때 정함) */
@@ -180,6 +184,7 @@ function questionView(run: SoloRun, c: SoloQ): SoloQuestionView {
     usedHere: [...c.usedHere],
     hint: c.hint,
     initial: c.initial,
+    initialTags: c.initialTags ?? null,
     sure: c.sure,
     video: c.video ? { badge: true } : null,
   };
@@ -437,6 +442,7 @@ export function soloItem(accountId: string, n: number, kind: SoloItemKind, now =
     const ini = generateHint(c.q.displayAnswer);
     if (!ini) return 'bad';
     c.initial = ini;
+    c.initialTags = hintTags(c.q.displayAnswer);
   }
   if (kind === 'hint') c.hint = c.q.generalHint;
   run.items.left[kind] -= 1;
@@ -446,7 +452,7 @@ export function soloItem(accountId: string, n: number, kind: SoloItemKind, now =
     resolve(run, 'skip', now);
     return 'ok';
   }
-  emit(run, 'solo.item', { n: c.n, kind, text: kind === 'hint' ? c.hint : c.initial, items: { ...run.items.left }, usedHere: [...c.usedHere] });
+  emit(run, 'solo.item', { n: c.n, kind, text: kind === 'hint' ? c.hint : c.initial, tags: kind === 'initial' ? (c.initialTags ?? null) : null, items: { ...run.items.left }, usedHere: [...c.usedHere] });
   return 'ok';
 }
 

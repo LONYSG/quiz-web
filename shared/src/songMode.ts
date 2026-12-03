@@ -126,7 +126,7 @@ export function songRangeCounts(items: readonly SongMeta[], s: SongSettings): {
 
 /**
  * ★ 초성 힌트(15초) — titleKo 를 낱말마다 퀴즈 초성 함수로(띄어쓰기 유지 · 캐치마인드 drawInitials 와 같은 꼴):
- *   "러브 다이브" → "ㄹㅂ ㄷㅇㅂ" · "2002" → "____"(화면이 hintKind 로 "숫자 4자리") · 못 만들면 null
+ *   "러브 다이브" → "ㄹㅂ ㄷㅇㅂ" · "2002" → "____"(화면이 R138 L 꼬리표 "_ 숫자 4") · 못 만들면 null
  */
 export function songInitials(titleKo: string | null | undefined): string | null {
   const t = (titleKo ?? '').trim();

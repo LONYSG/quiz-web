@@ -20,6 +20,8 @@ import {
   songMatcher,
   type SongSettings,
   pickSongWeighted,
+  wordHintTags,
+  type HintTags,
 } from '@quiz/shared';
 import { loadQuizData, type QuizItem } from '../db/minigameItems.js';
 import { insertResults, insertRound, insertRun, insertRunPlayers, finishRun, recordItemExperiences } from '../db/minigames.js';
@@ -170,10 +172,10 @@ export function pickNextSong(
 }
 
 /** 판정 · 마스킹 재료(퀴즈 CurrentQuestion 칸 꼴) */
-export function songAnswerSets(e: SongEntry): { answersNorm: Set<string>; answersFlex: Set<string>; answersRaw: string[]; hint: string | null; matcher: Map<string, string> } {
+export function songAnswerSets(e: SongEntry): { answersNorm: Set<string>; answersFlex: Set<string>; answersRaw: string[]; hint: string | null; hintTags: HintTags | null; matcher: Map<string, string> } {
   const matcher = songMatcher({ title: e.title, titleVariants: e.titleRaw, artist: e.artist, artistVariants: e.artistRaw });
   const answersNorm = new Set(e.titleRaw.map((t) => normalizeAnswer(t)).filter((x) => x.length > 0));
-  return { answersNorm, answersFlex: flexAnswerSet(e.titleRaw, answersNorm), answersRaw: e.titleRaw, hint: songInitials(e.titleKo), matcher };
+  return { answersNorm, answersFlex: flexAnswerSet(e.titleRaw, answersNorm), answersRaw: e.titleRaw, hint: songInitials(e.titleKo), hintTags: wordHintTags(e.titleKo), matcher };
 }
 
 export function songRevealOf(e: SongEntry): SongRevealInfo {

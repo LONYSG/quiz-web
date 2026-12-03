@@ -12,7 +12,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Socket } from 'socket.io-client';
-import { SOLO, SOLO_POINTS_PER_CORRECT, VIDEO_POINTS, openSoloSure, soloExplainMs, type SoloEndView, type SoloItemCounts, type SoloItemKind, type SoloMeView, type SoloQuestionView, type SoloResultView } from '@quiz/shared';
+import { SOLO, SOLO_POINTS_PER_CORRECT, VIDEO_POINTS, openSoloSure, soloExplainMs, type SoloEndView, type SoloItemCounts, type SoloItemKind, type SoloMeView, type SoloQuestionView, type SoloResultView, type HintTags } from '@quiz/shared';
 
 export type SoloPhase = 'start' | 'starting' | 'play' | 'end';
 
@@ -133,10 +133,10 @@ export function useSolo(socket: Socket, resume: boolean, serverNow: () => number
       }
       setS((x) => (x.q?.n === p.n && !x.last ? { ...x, wrongSeq: x.wrongSeq + 1 } : x));
     };
-    const onItem = (p: { n: number; kind: SoloItemKind; text: string | null; items: SoloItemCounts; usedHere: SoloItemKind[] }) =>
+    const onItem = (p: { n: number; kind: SoloItemKind; text: string | null; tags?: HintTags | null; items: SoloItemCounts; usedHere: SoloItemKind[] }) =>
       setS((x) =>
         x.q?.n === p.n
-          ? { ...x, q: { ...x.q, items: p.items, usedHere: p.usedHere, ...(p.kind === 'hint' ? { hint: p.text } : p.kind === 'initial' ? { initial: p.text } : {}) } }
+          ? { ...x, q: { ...x.q, items: p.items, usedHere: p.usedHere, ...(p.kind === 'hint' ? { hint: p.text } : p.kind === 'initial' ? { initial: p.text, initialTags: p.tags ?? null } : {}) } }
           : x,
       );
     const onCount = (p: { n: number; countAt: number; nextAt: number }) =>

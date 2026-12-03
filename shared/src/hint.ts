@@ -107,7 +107,7 @@ function hasHangul(s: string): boolean {
  *  · 그 외     → 그대로 (기호, 문장부호, 한자, 가나 등)
  * 영문자는 단어 단위 규칙이 필요하므로 여기서 처리하지 않는다.
  */
-function maskNonLetter(ch: string): string {
+function maskNonLetterBase(ch: string): string {
   const cp = ch.codePointAt(0)!;
   if (isHangulSyllable(cp)) return toChoseong(cp);
   if (isDigit(ch)) return '_';
@@ -122,7 +122,29 @@ function maskNonLetter(ch: string): string {
  *          null인 경우 클라이언트는 "이 문제는 힌트가 없습니다"를 표시한다 (Q-37)
  */
 export function generateHint(answer: unknown): string | null {
+  return buildHint(answer)?.hint ?? null;
+}
+
+/** ★★★ R138 L — 힌트 속 "_" 가 무엇을 가렸나(영문 글자 수 · 숫자 수) — 정답 글은 보내지 않고 개수만 */
+export interface HintTags {
+  letters: number;
+  digits: number;
+}
+
+/** generateHint 와 같은 규칙으로 힌트를 만들며 "_" 로 가린 영문 · 숫자를 센다(규칙은 한 곳 — 아래 본문) */
+function buildHint(answer: unknown): { hint: string; letters: number; digits: number } | null {
   if (typeof answer !== 'string') return null;
+  let letters = 0;
+  let digits = 0;
+  const hideLetter = () => {
+    letters += 1;
+    return '_';
+  };
+  const maskNonLetter = (ch: string): string => {
+    const r = maskNonLetterBase(ch);
+    if (r === '_') digits += 1;
+    return r;
+  };
 
   const pre = preprocess(answer);
   if (pre.length === 0) return null;
@@ -136,7 +158,7 @@ export function generateHint(answer: unknown): string | null {
   if (contentLength === 1) {
     // ★★ R028 — 한글 한 음절이면 초성 하나를 준다 ("금" → "ㄱ"). 그 외 한 글자는 힌트 없음
     const cp = content[0]!.codePointAt(0)!;
-    return isHangulSyllable(cp) ? toChoseong(cp) : null;
+    return isHangulSyllable(cp) ? { hint: toChoseong(cp), letters: 0, digits: 0 } : null;
   }
   if (contentLength < 1) return null;
 
@@ -155,7 +177,7 @@ export function generateHint(answer: unknown): string | null {
             firstLetterUsed = true;
             return ch;
           }
-          return '_';
+          return hideLetter();
         }
         return maskNonLetter(ch);
       })
@@ -173,7 +195,7 @@ export function generateHint(answer: unknown): string | null {
                 letterSeen = true;
                 return ch;
               }
-              return '_';
+              return hideLetter();
             }
             return maskNonLetter(ch);
           })
@@ -187,21 +209,44 @@ export function generateHint(answer: unknown): string | null {
   // "e" 나 "C++" 처럼 가릴 것이 없어 힌트가 정답 그 자체가 되는 경우를 잡는다.
   if (normalizeAnswer(hint) === normalizeAnswer(answer)) return null;
 
-  return hint;
+  return { hint, letters, digits };
+}
+
+/** ★★★ R138 L — 퀴즈 · 혼자 하기 초성 힌트(generateHint)의 꼬리표 재료 · 힌트가 없거나 "_" 가 없으면 null */
+export function hintTags(answer: unknown): HintTags | null {
+  const b = buildHint(answer);
+  return b && b.letters + b.digits > 0 ? { letters: b.letters, digits: b.digits } : null;
+}
+
+/** ★★★ R138 L — 낱말마다 힌트를 만드는 곳(노래 songInitials · 캐치 drawInitials — 힌트가 없는 한 글자 낱말은 "_" 하나)의 꼬리표 재료 */
+export function wordHintTags(text: unknown): HintTags | null {
+  if (typeof text !== 'string') return null;
+  let letters = 0;
+  let digits = 0;
+  for (const w of text.trim().split(/\s+/).filter(Boolean)) {
+    const b = buildHint(w);
+    if (b) {
+      letters += b.letters;
+      digits += b.digits;
+    } else if ([...w].length === 1 && !isHangulSyllable(w.codePointAt(0)!)) {
+      // songInitials · drawInitials 는 힌트 없는 낱말을 "_" 로 그린다 — 영문 한 글자 · 숫자 한 자리(그 밖 기호는 세지 않음)
+      if (isAsciiLetter(w)) letters += 1;
+      else if (isDigit(w)) digits += 1;
+    }
+  }
+  return letters + digits > 0 ? { letters, digits } : null;
 }
 
 /**
- * ★ R094 (D-351 · 찬종 제보 #124 "비어있는 _ 로만 되어있는 힌트는 숫자라는 것을 알려줘야 함")
- * 초성 힌트가 **"_" 와 기호뿐**(한글 초성 · 영문 · 그 밖 글자 0)이면 "_" 는 모두 숫자다(generateHint 가 숫자만 "_" 로 가리고,
- * 영문은 단어 첫 글자를 늘 보이므로 글자 없는 "_" 는 숫자뿐이다). 표시 쪽이 "숫자 n자리" 를 덧붙인다.
- *   "____" → 숫자 4자리 · "-__" · "_.__" · "__ __" → 숫자 n개(기호 · 띄어쓰기 사이) · "N__ Y___" · "_ㄱ" · null → null(그대로)
- * 힌트 만드는 규칙(generateHint)은 그대로 — 이 함수는 만든 힌트 문자열만 본다.
+ * ★★★ R138 L (찬종 12-03 "초성힌트에서 _ 로 되어있는거 사람들이 뭔지 잘 몰라해" · 샘플 A-3) — 힌트 줄 끝 꼬리표 글
+ *   숫자만 "_ 숫자 2" · 영문만 "_ 영문 2" · 섞이면 "영문 1" "숫자 1" 두 개. 없으면 빈 배열.
  */
-export function hintKind(hint: string | null | undefined): { kind: 'number'; digits: number; label: string } | null {
-  if (typeof hint !== 'string') return null;
-  const s = hint.trim();
-  if (!/^[_\s!-/:-@[-`{-~·×]+$/.test(s)) return null;
-  const digits = [...s].filter((ch) => ch === '_').length;
-  if (digits === 0) return null;
-  return { kind: 'number', digits, label: /^_+$/.test(s) ? `숫자 ${digits}자리` : `숫자 ${digits}개` };
+export function hintTagLabels(t: HintTags | null | undefined): { kind: 'en' | 'nu'; label: string }[] {
+  if (!t) return [];
+  if (t.letters > 0 && t.digits > 0) return [{ kind: 'en', label: `영문 ${t.letters}` }, { kind: 'nu', label: `숫자 ${t.digits}` }];
+  if (t.letters > 0) return [{ kind: 'en', label: `_ 영문 ${t.letters}` }];
+  if (t.digits > 0) return [{ kind: 'nu', label: `_ 숫자 ${t.digits}` }];
+  return [];
 }
+
+// (R094 hintKind "숫자 n자리" 는 ★★★ R138 L 의 hintTags · hintTagLabels 로 바뀌었다 — 모든 경우에 꼬리표)
