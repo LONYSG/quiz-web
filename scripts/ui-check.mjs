@@ -2282,23 +2282,22 @@ async function shopFlow(browser) {
   await realClick(G, '.chat-card input');
   const l0 = await specialLines(H);
   await altDigit(G, '1');
-  const f1 = await H.waitFor("document.querySelectorAll('.special-layer .special-float').length === 1", 3000);
-  await sleep(350);
-  await snap(H, '120-special-float-pc');
-  await sleep(400); // 튀어 오르는 애니메이션(650ms)이 끝난 뒤 크기를 잰다
-  const rPic = await rectOf(H, '.special-float-pic');
-  const rInput = await rectOf(H, '.chat-card input');
-  const nick = await H.evaluate("document.querySelector('.special-float-nick')?.innerText ?? ''");
-  const gNick = await G.evaluate("document.querySelector('.seat.me .seat-name, .seat.me .name')?.innerText ?? ''");
-  // ★ R064 (D-267) — PC 반응 층 특별 96 → 144px(1.5배)
-  record('★★★ D 특별을 보내면 상대 화면 입력창 **위에 큰 반응**(PC 144px · 닉네임)', f1 && rPic && Math.round(rPic.w) === 144 && rInput && rPic.b <= rInput.y && nick.length > 0, JSON.stringify({ rPic, inputTop: rInput?.y, nick, gNick }));
+  // ★★★ R138 B (찬종 12-03) — PC 는 큰 반응 없음 · 보낸 사람 참여자 칸에 그림(옛 R064 PC 144px 반응은 없앰)
+  const seatPic = await H.waitFor("[...document.querySelectorAll('.seat-card:not(.mine) .seat-emoji-pop img')].some((e) => e.getBoundingClientRect().width > 0)", 3000);
+  await sleep(750);
+  await snap(H, '120-special-seat-pc');
+  const pcFloat = await floats(H);
+  record('★★★ D → R138 B 특별을 보내면 PC 는 입력창 위 큰 반응 없음 · 보낸 사람 칸에 그림', seatPic && pcFloat === 0, JSON.stringify({ seatPic, pcFloat }));
   record('★★ D 로그엔 "닉네임 + 작은 그림(32px)" 한 줄', (await specialLines(H)) === l0 + 1 && (await H.evaluate("document.querySelector('.chat-line .chat-special')?.getBoundingClientRect().width")) === 32, String(await H.evaluate("document.querySelector('.chat-line .chat-special')?.getBoundingClientRect().width")));
+  // 큰 반응은 휴대폰에만 — 받는 쪽(H)을 휴대폰 크기로 바꿔 나머지를 본다
+  await H.setViewport(390, 844);
+  await sleep(500);
   await altDigit(G, '1');
   await sleep(120);
   await altDigit(G, '1');
   const f3 = await H.waitFor("document.querySelectorAll('.special-layer .special-float').length === 3", 3000);
   await sleep(300);
-  await snap(H, '121-special-float-3-pc');
+  await snap(H, '121-special-float-3-m390');
   record('★★ D 3개 겹치면 옆으로 나란히 (동시 최대 3)', f3 && (await H.evaluate("(() => { const r = [...document.querySelectorAll('.special-float')].map((e) => e.getBoundingClientRect()); return r.length === 3 && r[0].right <= r[1].left + 1 && r[1].right <= r[2].left + 1; })()")));
   // ★ R064 (D-269) — R066 5초 5회: 4 · 5번째는 가고 6번째 → 특별 도배 방지 (보낸 사람 화면)
   await altDigit(G, '1');
@@ -2314,7 +2313,7 @@ async function shopFlow(browser) {
   record('★ D (D-314) 상대 화면에 6개 모두', (await specialLines(H)) === l0 + 6, String((await specialLines(H)) - l0));
   await H.waitFor("document.querySelectorAll('.special-layer .special-float').length === 0", 4500);
   await sleep(200);
-  await snap(H, '123-special-after-pc');
+  await snap(H, '123-special-after-m390');
   record('★★ D 3초 뒤 큰 반응은 사라지고 로그 줄만 남는다', (await floats(H)) === 0 && (await specialLines(H)) === l0 + 6);
   // 특별이 잠겨도 표준 이모티콘은 간다
   const e0 = await H.evaluate("document.querySelectorAll('.chat-line .chat-emoji').length");
@@ -2336,9 +2335,11 @@ async function shopFlow(browser) {
   await altDigit(G, '1');
   await H.waitFor("document.querySelectorAll('.special-layer .special-float').length >= 1", 3000);
   await sleep(350);
-  await snap(H, '124-special-float-night-pc');
+  await snap(H, '124-special-float-night-m390');
   for (const p of [H, G]) await p.evaluate("document.documentElement.dataset.theme = 'pastel'");
   await H.waitFor("document.querySelectorAll('.special-layer .special-float').length === 0", 4500);
+  await H.setViewport(1280, 720);
+  await sleep(400);
 
   // 모바일 390 — 보낸 사람 자신도 본다 (같은 자리). 키보드 올라온 상태(390×470 + 입력 포커스)
   await G.setViewport(390, 844);

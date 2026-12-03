@@ -16,7 +16,7 @@ import { openPersonCard, setPersonActions, warmPerson, type PersonActions } from
 import { ReportButton } from './AppReport.js';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Socket } from 'socket.io-client';
-import { countEmojiTokens, formatExperienceRate, formatLevel, INLINE_EMOJI_MAX, nicknameFits, RULES, startBlockOf, type Team } from '@quiz/shared';
+import { countEmojiTokens, splitEmojiText, formatExperienceRate, formatLevel, INLINE_EMOJI_MAX, nicknameFits, RULES, startBlockOf, type Team } from '@quiz/shared';
 import Avatar from './Avatar.js';
 import ConfirmModal from './ConfirmModal.js';
 import KickFlow, { type KickTarget } from './KickFlow.js';
@@ -548,12 +548,23 @@ export default function Lobby({
   // ───────────────────────────────────────────────────────────────────────────
   // ★★ 참여자 칸 — 마지막 메시지 · 반짝 · 정답자 반짝
   // ───────────────────────────────────────────────────────────────────────────
+  const uiModeNow = useUiMode(); // ★ R138 B — 떠 있는 큰 반응이 휴대폰에만이라 위로 올림
   // ★★ R039 — 참여자 칸의 이모티콘: 계정마다 마지막 이모티콘을 6초 동안
   const [emojiNow, setEmojiNow] = useState(() => Date.now());
   const lastEmojiOf = useMemo(() => {
     const out: Record<string, { id: number; ids: number[]; key: string; at: number }> = {};
-    // ★ R066 (D-275 · 찬종 #37) — 채팅으로 보낸 이모티콘(입력창에 넣기 · emojiIds 가 붙은 것)은 글로 친다 → 칸에 띄우지 않는다(이모티콘 보내기만)
-    for (const m of chat) if (m.emojiId && m.accountId && !m.emojiIds?.length) out[m.accountId] = { id: m.emojiId, ids: [m.emojiId], key: m.id, at: Date.now() };
+    for (const m of chat) {
+      if (!m.accountId || m.system) continue;
+      // 😊 창에서 바로 보낸 것(emoji.send) — 무엇이든 칸에
+      if (m.emojiId && !m.emojiIds?.length) {
+        out[m.accountId] = { id: m.emojiId, ids: [m.emojiId], key: m.id, at: Date.now() };
+        continue;
+      }
+      // ★★★ R138 B (찬종 12-03 "자기 프로필 칸에는 뜨도록 해") — 입력창으로 보낸 특별 이모티콘도 칸에(이모티콘만 · 글과 섞여도).
+      //   ★ D-275(R066) 의 원래 뜻 = 보통 이모지(유니코드)를 입력창에 여러 번 나눠 치면 칸에 마지막 묶음이 뜨던 것 — 보통 이모지는 지금처럼 칸에 안 띄운다.
+      const sp = specialIdsOf(m);
+      if (sp.length > 0) out[m.accountId] = { id: sp[0]!, ids: sp, key: m.id, at: Date.now() };
+    }
     return out;
   }, [chat]);
   const emojiSeen = useRef(new Map<string, number>());
@@ -573,6 +584,8 @@ export default function Lobby({
     return emojiNow - at < RULES.SEAT_EMOJI_MS ? { id: e.id, ids: e.ids, key: e.key } : null;
   };
   // ── ★★★ R049 D — 특별 이모티콘 = **떠 있는 큰 반응** (채팅 입력창 바로 위 · 약 96px · 3초 · 동시 최대 3개 · 보낸 사람 닉네임)
+  //   ★★★ R138 B (찬종 12-03) — **휴대폰만**(휴대폰은 참여자 칸이 안 보인다) · PC 는 참여자 칸이 그 자리 · 보내는 길과 상관없이 ·
+  //   그림 둘레 = 보낸 사람 고유 색(--p{n}) 테두리
   //   ★ 찬종: "이 특별한 이모티콘은 공간을 좀더 차지해서 모두가 자세히 볼 수 있게 … 모바일에서는 채팅로그에 올라오지 않는 이상 안보이거든"
   //   → PC · 모바일 같은 자리(입력창 위)에 뜬다. 로그엔 "닉네임 + 작은 그림(32px)" 한 줄이 남는다.
   //   ★ 대안(로그 안에 크게 96px)은 specialDisplayMode() === 'inline' — 그림으로 비교하려고 남겨 둔 분기 (D-231)
@@ -580,19 +593,20 @@ export default function Lobby({
   const [floats, setFloats] = useState<{ key: string; id: number; nickname: string; colorIndex: number; at: number }[]>([]);
   const floatSeen = useRef<Set<string> | null>(null);
   if (floatSeen.current === null) floatSeen.current = new Set(chat.map((m) => m.id));
+  const floatOn = specialDisplay === 'float' && uiModeNow === 'mobile';
   useEffect(() => {
-    if (specialDisplay !== 'float') return;
     const seen = floatSeen.current!;
-    const fresh = chat.filter((m) => m.special && m.emojiId && !m.emojiIds?.length && !seen.has(m.id));
+    const fresh = chat.filter((m) => !m.system && !seen.has(m.id));
     if (fresh.length === 0) return;
     for (const m of fresh) seen.add(m.id);
+    if (!floatOn) return;
     const now = Date.now();
-    // ★ R057 — 채팅으로 보낸 이모티콘만 1~3개면 그중 특별인 것마다
-    const add = fresh.flatMap((m) =>
-      (m.emojiIds ?? [m.emojiId!]).filter((id) => isSpecialEmoji(id)).map((id, i) => ({ key: `${m.id}:${i}`, id, nickname: m.nickname, colorIndex: m.colorIndex, at: now })),
-    );
-    setFloats((prev) => [...prev, ...add].slice(-RULES.SPECIAL_FLOAT_MAX));
-  }, [chat, specialDisplay]);
+    const add = fresh.flatMap((m) => specialIdsOf(m).map((id, i) => ({ key: `${m.id}:${i}`, id, nickname: m.nickname, colorIndex: m.colorIndex, at: now })));
+    if (add.length > 0) setFloats((prev) => [...prev, ...add].slice(-RULES.SPECIAL_FLOAT_MAX));
+  }, [chat, floatOn]);
+  useEffect(() => {
+    if (!floatOn) setFloats([]);
+  }, [floatOn]);
   useEffect(() => {
     if (floats.length === 0) return undefined;
     const t = setInterval(() => {
@@ -634,7 +648,6 @@ export default function Lobby({
   const roomRef = useRef<HTMLDivElement>(null);
   const ceremonyCount = ceremony.length;
   // ★ R055 — PC ↔ 모바일이 바뀌면 화면 부품이 다시 그려진 **뒤에** 다시 잰다(전에는 resize 순간 — 아직 PC 배치일 때 — 재고 끝나 360 폭에서 81px 넘쳤다)
-  const uiModeNow = useUiMode();
   /** 키보드가 없을 때의 화면 높이 — 안드로이드는 키보드가 올라오면 innerHeight 가 줄어든다 */
   const fullHeight = useRef(0);
   useLayoutEffect(() => {
@@ -1374,10 +1387,10 @@ export default function Lobby({
             </div>
             <div className="chat-foot">
             {/* ★★★ R049 D — 떠 있는 큰 반응 (입력창 바로 위에 겹쳐 뜨는 층 · 문서 흐름 밖 · 누를 수 없다) */}
-            {specialDisplay === 'float' && floats.length > 0 && (
+            {floatOn && floats.length > 0 && (
               <div className="special-layer" aria-live="polite" aria-label="특별 이모티콘">
                 {floats.map((f) => (
-                  <span key={f.key} className="special-float">
+                  <span key={f.key} className="special-float" style={{ '--who': `var(--p${f.colorIndex})` } as React.CSSProperties}>
                     <Emoji id={f.id} size={RULES.SPECIAL_FLOAT_PX} className="special-float-pic" />
                     <span className="special-float-nick" style={{ color: `var(--p${f.colorIndex})` }}>
                       {f.nickname}
@@ -1450,6 +1463,13 @@ export default function Lobby({
 }
 
 /** ★ R033 — 상태 코드를 사람 말로 (영문 상태값을 화면에 그대로 내보이지 않는다) */
+/** ★ R138 B — 한 채팅 줄에 든 특별 이모티콘(😊 창 · 입력창 이모티콘만 · 글 속 :sp:N: 토큰 — 보내는 길과 상관없이) · 최대 3 */
+function specialIdsOf(m: { system?: boolean; emojiId?: number | null; emojiIds?: number[] | null; text?: string }): number[] {
+  if (m.system) return [];
+  const ids = m.emojiId ? (m.emojiIds?.length ? m.emojiIds : [m.emojiId]) : splitEmojiText(m.text ?? '').flatMap((p) => (p.kind === 'sp' ? [p.id] : []));
+  return ids.filter((id) => isSpecialEmoji(id)).slice(0, RULES.SPECIAL_FLOAT_MAX);
+}
+
 function stateLabel(state: string): string {
   switch (state) {
     case 'LOBBY':
