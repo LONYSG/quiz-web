@@ -10,7 +10,7 @@ const rd = (p) => JSON.parse(readFileSync(p, 'utf8'));
 const base = rd(VID + 'questions-3.json'); // 1회(양식 확정판)
 const ledger = rd(WEB + '회차.json');
 const eps = ledger.episodes || ledger;
-const outNo = { '04': 6, '05': 7, '06': 8, '07': 9, '08': 10, '09': 11, '10': 12 };
+const outNo = { '04': 6, '05': 7, '06': 8, '07': 9, '08': 10, '09': 11, '10': 12, '11': 13 };
 const intro = {
   '04': '72초 동안 잡혔다가 다시는 들리지 않은 우주의 전파 이야기를 비롯해, 오늘도 다섯 문제를 준비했습니다.',
   '05': '소설 속에만 있던 주소로 진짜 편지가 쏟아진 탐정 이야기를 비롯해, 오늘도 다섯 문제를 준비했습니다.',
@@ -19,13 +19,15 @@ const intro = {
   '08': '도둑맞은 월드컵 트로피를 산책 나온 개가 찾아낸 이야기를 비롯해, 오늘도 다섯 문제를 준비했습니다.',
   '09': '쥐를 잡아 오랬더니 꼬리만 잘라 오고 쥐는 놓아준 도시 이야기를 비롯해, 오늘도 다섯 문제를 준비했습니다.',
   '10': '성의 높은 창밖으로 내던져지고도 셋 다 살아남은 사람들 이야기를 비롯해, 오늘도 다섯 문제를 준비했습니다.',
+  '11': '사람이 원자로를 만들기 훨씬 전에 땅속에서 저절로 켜졌다 꺼지기를 되풀이한 원자로 이야기를 비롯해, 오늘도 다섯 문제를 준비했습니다.',
 };
 const ALSO = { 에펠탑: ['에펠 탑'], 로제타석: ['로제타 스톤', '로제타 석'], '와우! 신호': ['와우 신호', '와우! 시그널', '와우 시그널'],
   청바지: ['블루진'], 병마용: ['병마용갱'], '창백한 푸른 점': ['페일 블루 닷'], '고별 교향곡': ['고별', '하이든 교향곡 45번'], '루퍼트 왕자의 눈물': ['루퍼트의 눈물', '루퍼트 왕자의 물방울'],
   감자칩: ['포테이토칩', '감자 칩'], 파리지옥: ['파리지옥풀'], '3점식 안전벨트': ['3점식 안전띠', '삼점식 안전벨트', '3점식 벨트'], '다모클레스의 검': ['다모클레스의 칼'], 아나모르포시스: ['아나모포시스', '왜상'],
   나이키: ['NIKE', 'Nike'], 웜뱃: ['웜바트'], QR코드: ['QR 코드', '큐알코드', '큐알 코드', '정보무늬'], '줄리메 컵': ['줄리메컵', '쥘 리메 컵', '쥘리메컵', '줄리메 트로피'], 제멜바이스: ['이그나츠 제멜바이스', '젬멜바이스', '제멜바이스 이그나츠'],
   메트로놈: ['박절기'], 젠가: ['Jenga'], '코브라 효과': ['코브라효과', '코브라 이펙트'], 스윙바이: ['스윙 바이', '중력 도움', '중력도움', '중력 보조', '플라이바이'], '욕망의 길': ['희망선', '욕망선', '디자이어 패스'],
-  카네이션: [], 캡차: ['CAPTCHA', '캡챠'], 전기수: [], 페트리코: ['페트리코르', 'petrichor'], '프라하 창밖 투척 사건': ['프라하 창문 투척 사건', '프라하 투척 사건', '프라하 창외 투척 사건'] };
+  카네이션: [], 캡차: ['CAPTCHA', '캡챠'], 전기수: [], 페트리코: ['페트리코르', 'petrichor'], '프라하 창밖 투척 사건': ['프라하 창문 투척 사건', '프라하 투척 사건', '프라하 창외 투척 사건'],
+  '베를린 장벽': ['베를린장벽'], 이모지: ['에모지', 'emoji'], 벨크로: ['찍찍이', '벨크로 테이프'], '판도라의 상자': ['판도라 상자', '판도라의 항아리'], '오클로 천연원자로': ['오클로', '오클로 원자로', '오클로 천연 원자로', '오클로 자연 원자로', '오클로 자연원자로'] };
 // 설명글 출처 — 2026-11-27 설계가 연 문서(각 새3.json 의 "설계 대조" 칸)
 const SRC = {
   청진기: ['· Wikipedia, 「René Laennec」(라에네크 『간접 청진법』 인용 포함)'],
@@ -67,6 +69,12 @@ const SRC = {
   전기수: ['· 한국민족문화대백과사전, 「전기수」', '· 조선왕조실록, 「정조실록 31권, 정조 14년 8월 10일」', '· 국가유산포털, 「계룡 강독사」', "· 서울신문, 「[김문이 만난사람] 고전소설 낭독하는 이 시대 '마지막 전기수' 정규헌 선생」 (2013-08-28)", "· 프레시안, 「'책을 음악적으로 읽는 풍속'에 외국인들 감탄」 (2007-11-22)"],
   페트리코: ['· CSIRO, 「The smell of rain: how our scientists invented a new word」 (2015-03-31)', '· MIT News, 「Rainfall can release aerosols, study finds」 (2015-01-14)', '· Nature Microbiology, 「Developmentally regulated volatiles geosmin and 2-methylisoborneol attract a soil arthropod to Streptomyces bacteria promoting spore dispersal」 (2020)', '· Wikipedia, 「Petrichor」'],
   '프라하 창밖 투척 사건': ['· Radio Prague International, 「Blood in Bohemia: the Second Defenestration of Prague and the window that changed Europe」', '· German History in Documents and Images, 「The War Begins—The Defenestration of Prague (May 1618)」', '· Encyclopedia.com, 「Prague, Defenestration of」', '· Wikipedia, 「Defenestrations of Prague」', '· Wikipedia, 「Bohemian Revolt」'],
+  // 11회 — 2026-12-03 설계가 다시 연 문서(하위 에이전트가 원문 대조 = 대조-11.json · 대본과 어긋나는 위키 두 문서(Pandora's box · Natural nuclear fission reactor)와 못 연 문서는 뺌)
+  '베를린 장벽': ['· Berlin.de, 「Opening and fall of the Berlin Wall」', '· World History Commons, 「Gunter Schabowski Press Conference」', '· Chronik der Mauer, 「Chronik 1989 (9. November 1989)」', '· Wikipedia, 「Fall of the Berlin Wall」', '· Wikipedia, 「Berlin Wall」', '· Wikipedia, 「Harald Jäger」'],
+  이모지: ['· The Guardian, 「The inventor of emoji on his famous creations – and his all-time favorite」 (2016-10-27)', '· The Verge, 「How emoji conquered the world」 (2013-03-04)', '· MoMA, 「Shigetaka Kurita. Emoji. 1998-1999」', '· South China Morning Post(AP), 「Emojis: this Japanese man created them in 1998 – Apple and Google made them a global phenomenon」 (2017-09-21)', '· NTT, 「The Origin Story of Emoji: How NTT Revolutionized Communication」 (2020-03-28)', '· Wikipedia, 「Emoji」'],
+  벨크로: ['· SWI swissinfo.ch, 「How a Swiss invention hooked the world」 (2007-01-04)', '· Velcro Companies, 「Our Story」', '· NASA Spinoff, 「FAQ」', '· Wikipedia, 「Velcro」', '· Wikipedia, 「George de Mestral」'],
+  '판도라의 상자': ['· Perseus Digital Library, 「Hesiod, Works and Days」(Hugh G. Evelyn-White 영역, 1914)', '· Encyclopaedia Britannica, 「Pandora」', '· Wikipedia, 「Pandora」', '· Wikipedia, 「Erasmus」'],
+  '오클로 천연원자로': ['· Scientific American, 「The Workings of an Ancient Nuclear Reactor」 (2009-01-26)', '· IAEA, 「Meet Oklo, the Earth’s Two-billion-year-old only Known Natural Nuclear Reactor」 (2018-08-10)', '· IAEA Bulletin, 「Oklo - A Nuclear Reactor 1800 Million Years Ago」 (1975)', '· Uspekhi Fizicheskikh Nauk, 「The Oklo natural nuclear reactor」 (1977-11)'],
   '욕망의 길': ['· 99% Invisible, 「Least Resistance: How Desire Paths Can Lead to Better Design」 (2016-01-25)', '· The State News, 「Desire paths: how the art of deviant pedestrianism shapes MSU campus」 (2023-10-18)', '· Wikipedia, 「Desire path」'],
 };
 // 읽는 글: [바꿀 글, 읽을 글] — 질문 · 힌트 · 해설 모두에 차례로
@@ -108,6 +116,11 @@ const SAY = {
   전기수: [['2008년', '이천팔 년']],
   페트리코: [['1964년', '천구백육십사 년'], ['MIT', '엠아이티']],
   '프라하 창밖 투척 사건': [['1618년 5월 23일', '천육백십팔 년 오월 이십삼 일'], ['1618년', '천육백십팔 년'], ['1609년', '천육백구 년'], ['루돌프 2세', '루돌프 이세']],
+  '베를린 장벽': [['1989년 11월 9일', '천구백팔십구 년 십일월 구 일'], ['28년', '이십팔 년'], ['저녁 8시', '저녁 여덟 시'], ['TV', '티브이'], ['밤 11시 반', '밤 열한 시 반'], ['약 2만 명', '약 이만 명']],
+  이모지: [['176개', '백칠십육 개'], ['1999년', '천구백구십구 년'], ['1990년대', '천구백구십 년대'], ['NTT 도코모', '엔티티 도코모'], ['12칸짜리', '열두 칸짜리'], ['emotion', '이모션'], ['2016년', '이천십육 년']],
+  벨크로: [['1941년', '천구백사십일 년'], ['8년', '팔 년'], ['NASA', '나사'], ['1940년대', '천구백사십 년대']],
+  '판도라의 상자': [['1508년', '천오백팔 년']],
+  '오클로 천연원자로': [['약 20억 년', '약 이십억 년'], ['1972년', '천구백칠십이 년'], ['우라늄-235', '우라늄 이백삼십오'], ['0.720%', '영 점 칠이영 퍼센트'], ['0.717%', '영 점 칠일칠 퍼센트'], ['200kg', '이백 킬로그램']],
 };
 // ★ 찬종 2026-11-27: 읽는 글에는 기호를 넣지 않는다 — "와우! 신호"를 "와우! (쉼) 신호"로 끊어 읽었다.
 //   이름(정답 · SAY 로 바꾼 낱말) 안의 기호 · 따옴표 · 괄호 · 가운뎃점을 뺀다. 문장 끝 . ! ? 와 쉼표는 둔다(억양). 화면 글(text)은 그대로.
