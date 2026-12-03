@@ -182,6 +182,10 @@ export interface ActiveGame {
   stage3Count: number;
   /** ★★★ R069 — 등급 계획(길이 = 문항 수 · 문항 i 의 목표 등급 = gradePlan[i] · planGrades 로 섞음) · 가장 어려운 칸 등급 */
   gradePlan: number[];
+  /** ★★★ R138 K — 이모지 문항 자리(문항 번호 1부터 · planEmojiSlots) · 풀을 둘로 나눈 것(판 시작 때 한 번) */
+  emojiSlots?: Set<number>;
+  poolEmoji?: readonly import('../db/questionPool.js').PoolQuestion[];
+  poolPlain?: readonly import('../db/questionPool.js').PoolQuestion[];
   hardestGrade: number;
   /** ★ R069 — 목표 등급을 못 채워 다른 등급에서 낸 횟수 · 가장 어려운 칸을 알가치 3 으로 못 채운 횟수(관측값) */
   gradeFallbackCount: number;

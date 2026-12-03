@@ -50,6 +50,7 @@ import { emitRoom, emitRoomPerPlayer } from '../rooms/emit.js';
 import { activeCount, deviceOf } from '../rooms/registry.js';
 import { lateAnswersView, toPlayerView } from '../rooms/snapshot.js';
 import { selectNextQuestion } from './select.js';
+import type { PoolQuestion } from '../db/questionPool.js';
 import { winnerAnswerOf } from './answer.js';
 import type { CurrentQuestion, GameResultData, Player, Room } from '../rooms/types.js';
 import { SONG_MODE } from '@quiz/shared';
@@ -109,8 +110,11 @@ export function beginQuestion(room: Room): boolean {
   if (game.song) return beginSongQuestion(room, game.song, participantIds);
 
   // ── 1. 선정
-  const picked = selectNextQuestion({
-    pool: game.pool,
+  //   ★★★ R138 K — 이모지 자리면 이모지 문항 중 목표 등급 그대로(등급 비율 지킴) · 없으면 보통 문항 / 그 밖 자리는 보통 문항만(다 떨어지면 전체)
+  const targetGrade = game.gradePlan.length > 0 ? game.gradePlan[game.questionIndex % game.gradePlan.length] : undefined;
+  const wantEmoji = game.emojiSlots?.has(game.questionIndex + 1) ?? false;
+  const pick = (pool: readonly PoolQuestion[]) => selectNextQuestion({
+    pool,
     usedQuestionIds: game.usedQuestionIds,
     usedAnswerNorms: game.usedAnswerNorms,
     participantIds,
@@ -119,10 +123,14 @@ export function beginQuestion(room: Room): boolean {
     // ★★★ R116 (docs/24 6-2 가) — 공방 스위치가 켜져 있으면 2 · 3단계를 "가장 많은 사람이 안 본 묶음"에서만
     strictUnseen: config.gongbang,
     // ★★★ R069 — 이 문항의 목표 등급(계획) · 가장 어려운 칸 · 단계가 읽는 등급
-    ...(game.gradePlan.length > 0
-      ? { targetGrade: game.gradePlan[game.questionIndex % game.gradePlan.length], hardestGrade: game.hardestGrade, levelScores: levelScores(room.settings.level) }
-      : {}),
+    ...(targetGrade !== undefined ? { targetGrade, hardestGrade: game.hardestGrade, levelScores: levelScores(room.settings.level) } : {}),
   });
+  let picked: ReturnType<typeof selectNextQuestion> = null;
+  if (wantEmoji && game.poolEmoji && game.poolEmoji.length > 0) {
+    picked = pick(targetGrade !== undefined ? game.poolEmoji.filter((q) => q.grade === targetGrade) : game.poolEmoji);
+  }
+  if (!picked) picked = pick(game.poolPlain ?? game.pool);
+  if (!picked && game.poolPlain) picked = pick(game.pool);
   if (!picked) return false;
 
   const q = picked.question;

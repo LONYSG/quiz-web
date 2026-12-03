@@ -65,3 +65,33 @@ describe('R138 I — 노래 볼륨 · 뽑기 무게', () => {
     expect(pickSongWeighted([], rnd)).toBeNull();
   });
 });
+
+import { planEmojiSlots } from './emojiQuestion.js';
+import { isEmojiQuestion } from './solo.js';
+describe('R138 K — 이모지 문항 20문항에 1개 꼴', () => {
+  let seed = 777;
+  const rnd = () => {
+    seed = (seed * 1103515245 + 12345) % 2147483648;
+    return seed / 2147483648;
+  };
+  it('20문항 판 1만 번 — 평균 1.0 ± 0.1 · 10문항 판 평균 0.5 ± 0.1 · 첫 문제 없음 · 연달아 없음', () => {
+    for (const [n, want] of [[20, 1], [10, 0.5], [50, 2.5], [5, 0.25]] as const) {
+      let sum = 0;
+      for (let i = 0; i < 10_000; i += 1) {
+        const s = planEmojiSlots(n, rnd);
+        sum += s.size;
+        expect(s.has(1)).toBe(false);
+        for (const k of s) {
+          expect(k >= 2 && k <= n).toBe(true);
+          expect(s.has(k + 1)).toBe(false);
+        }
+      }
+      expect(Math.abs(sum / 10_000 - want)).toBeLessThanOrEqual(0.1);
+    }
+    expect(planEmojiSlots(1, rnd).size).toBe(0);
+  });
+  it('가르는 함수 하나(isEmojiQuestion — R124 그대로)', () => {
+    expect(isEmojiQuestion('🏝️🐦🦐🌊 — 이모지가 나타내는 나라·도시·명소는?')).toBe(true);
+    expect(isEmojiQuestion('대한민국의 수도는?')).toBe(false);
+  });
+});

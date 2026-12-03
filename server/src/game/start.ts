@@ -28,7 +28,7 @@
 //   · ★ 출제 풀과 경험 기록을 게임 시작 때 메모리로 올린다 (D-054 성능 항목)
 // =============================================================================
 
-import { MINIGAMES, NICKNAME_LIMIT_HINT, levelInfo, nicknameFits, planGrades, quizMinigamesOn, teamStartBlock, validateRoomSettings } from '@quiz/shared';
+import { MINIGAMES, NICKNAME_LIMIT_HINT, isEmojiQuestion, levelInfo, nicknameFits, planEmojiSlots, planGrades, quizMinigamesOn, teamStartBlock, validateRoomSettings } from '@quiz/shared';
 import { config } from '../config.js';
 import { countAvailableQuestions } from '../db/questions.js';
 import { loadExperienced, loadQuestionPool } from '../db/questionPool.js';
@@ -431,6 +431,10 @@ async function beginGame(room: Room, availableAtStart: number): Promise<boolean>
     stage3Count: 0,
     // ★★★ R069 — 등급 계획(다시 하기는 새로 섞는다 · docs/19 §5)
     gradePlan: noQuiz ? [] : planGrades(settings.questionCount, settings.level),
+    // ★★★ R138 K — 이모지 문항 20문항에 1개 꼴(자리를 미리 정하고 풀을 둘로)
+    emojiSlots: noQuiz ? new Set() : planEmojiSlots(settings.questionCount),
+    poolEmoji: noQuiz ? [] : pool.filter((q) => isEmojiQuestion(q.text)),
+    poolPlain: noQuiz ? [] : pool.filter((q) => !isEmojiQuestion(q.text)),
     hardestGrade: levelInfo(settings.level).hardest,
     gradeFallbackCount: 0,
     worthFallbackCount: 0,
