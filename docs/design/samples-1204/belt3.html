@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>샘플 12-05 — 띠 이모티콘 간소화</title>
+<link rel="stylesheet" href="../../../node_modules/pretendard/dist/web/variable/pretendardvariable.css">
+<style>
+:root,[data-theme='pastel']{
+  --font:'Pretendard Variable','Pretendard','Malgun Gothic',system-ui,sans-serif;
+  --page:radial-gradient(600px 300px at 10% -10%,#ffe3f1 0%,transparent 60%),radial-gradient(500px 350px at 110% 10%,#dcefff 0%,transparent 55%),radial-gradient(450px 300px at 50% 120%,#fff2c9 0%,transparent 60%),#fff8f0;
+  --surface:#fff;--surface-2:#f7f3ff;--surface-3:#efe8ff;--border:#e6dcf7;--text:#3a3156;--text-dim:#8d82a8;
+  --accent:#8a6bff;--accent-ink:#fff;--accent-soft:#efe9ff;--chat-bg:#fbf9ff;--radius:20px;--bw:1.5px;
+  --shadow:0 2px 0 rgba(138,107,255,.08),0 10px 26px rgba(90,64,160,.09);
+  --shadow-pop:0 4px 0 rgba(138,107,255,.18),0 16px 34px rgba(90,64,160,.16);
+  --p5:#1c7ed6;--p6:#7048e8;--shell:#f3f0f9;--shell-line:#ddd5ee;--shell-text:#5d5478;
+}
+[data-theme='night']{
+  --page:radial-gradient(600px 300px at 15% -10%,#2a2160 0%,transparent 60%),radial-gradient(500px 300px at 110% 20%,#13305a 0%,transparent 55%),#12142a;
+  --surface:#1d2040;--surface-2:#252950;--surface-3:#2e3360;--border:#353a6b;--text:#eef0ff;--text-dim:#9aa0cf;
+  --accent:#8f9bff;--accent-ink:#12142a;--accent-soft:#2c3170;--chat-bg:#181b38;
+  --shadow:0 10px 30px rgba(0,0,0,.35);--shadow-pop:0 0 0 1px rgba(143,155,255,.35),0 14px 40px rgba(0,0,0,.5);
+  --p5:#4dabf7;--p6:#9775fa;--shell:#0e1024;--shell-line:#2a2f5e;--shell-text:#b7bce6;color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);color:var(--text);background:var(--shell);font-size:15px;line-height:1.45}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 80px}
+h1{font-size:22px;margin:0 0 6px}
+.lead{color:var(--shell-text);margin:0 0 8px;max-width:860px}
+section{margin-top:34px;border-top:2px solid var(--shell-line);padding-top:18px}
+h2{font-size:19px;margin:0 0 4px}
+h2 small{font-weight:600;color:var(--text-dim);font-size:13px;margin-left:6px}
+.rec{display:inline-block;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:800;border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:2px}
+.why{margin:0 0 14px;color:var(--shell-text);max-width:880px;font-size:14px}
+.tools{position:sticky;top:0;z-index:20;display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:8px 0;background:var(--shell)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 13px;border-radius:999px;border:var(--bw) solid var(--border);background:var(--surface-2);font:inherit;font-weight:700;font-size:14px;color:var(--text);cursor:pointer;white-space:nowrap}
+.btn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+table.t{border-collapse:collapse;font-size:13.5px;background:var(--surface);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+table.t th,table.t td{border-bottom:1px solid var(--border);padding:6px 12px;text-align:left}
+table.t th{background:var(--surface-2);font-size:12.5px;color:var(--text-dim)}
+.levels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.lv{background:var(--page);border:1px solid var(--border);border-radius:var(--radius);padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+.lv b{font-size:14px}
+.lv .smalls{display:flex;align-items:flex-end;gap:14px}
+.lv .smalls span{display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--text-dim);font-weight:700;gap:2px}
+.night-strip{margin-top:10px;background:var(--page);border:1px solid var(--border);border-radius:var(--radius);padding:10px 14px;display:flex;gap:18px;align-items:center;color:var(--text);font-weight:800}
+
+/* ── 띠 이모티콘 ── */
+.be{display:block;overflow:visible}
+.be *{transform-box:view-box}
+.be .an{animation-duration:1.4s;animation-timing-function:ease-in-out;animation-fill-mode:both}
+.be .knot,.be .tl,.be .tr{transform-origin:60px 50px}
+.be .band{transform-origin:60px 50px}
+.be{--sw:1}.be[data-c=purple]{--sw:1.2}.be[data-c=brown]{--sw:1.3}.be[data-c=black]{--sw:1.45}
+.be .knot{animation-name:kn}.be .tl{animation-name:tl}.be .tr{animation-name:tr}.be .band{animation-name:bd}
+@keyframes kn{0%,24%{transform:scale(1.32) rotate(-8deg)}44%{transform:scale(.8)}54%{transform:scale(1.1)}66%{transform:scale(.96)}80%,100%{transform:none}}
+@keyframes tl{0%,22%{transform:rotate(-14deg)}44%{transform:rotate(52deg)}58%{transform:rotate(calc(-12deg*var(--sw)))}72%{transform:rotate(calc(7deg*var(--sw)))}86%{transform:rotate(calc(-3deg*var(--sw)))}100%{transform:none}}
+@keyframes tr{0%,22%{transform:rotate(14deg)}44%{transform:rotate(-52deg)}60%{transform:rotate(calc(12deg*var(--sw)))}74%{transform:rotate(calc(-7deg*var(--sw)))}88%{transform:rotate(calc(3deg*var(--sw)))}100%{transform:none}}
+@keyframes bd{0%,28%{transform:none}45%{transform:scaleX(.94)}56%{transform:scaleX(1.02)}72%,100%{transform:none}}
+/* 효과: 조이는 순간(44%)에 잠깐 */
+.be .fx{opacity:0;transform-origin:60px 50px}
+.be .fx.line{animation-name:fxl}.be .fx.star{animation-name:fxs}.be .fx.ring{animation-name:fxr}.be .bar.glow{animation-name:fxb}
+@keyframes fxl{0%,40%{opacity:0;transform:scale(.6)}47%{opacity:1;transform:scale(1)}62%,100%{opacity:0;transform:scale(1.25)}}
+@keyframes fxs{0%,42%{opacity:0;transform:scale(.3) rotate(-30deg)}54%{opacity:1;transform:scale(1.1)}70%{opacity:1;transform:scale(.95)}90%,100%{opacity:0;transform:scale(1.05)}}
+@keyframes fxr{0%,42%{opacity:0;transform:scale(.3)}48%{opacity:.9}75%,100%{opacity:0;transform:scale(1.5)}}
+@keyframes fxb{0%,44%{fill:#f0364b}54%{fill:#ffd0d6}70%{fill:#ff5a6c}100%{fill:#f0364b}}
+
+/* 실제 화면 틀 */
+.ctx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.card{background:var(--page);border:1px solid var(--border);border-radius:var(--radius);padding:14px;min-width:0}
+.card h3{margin:0 0 10px;font-size:14px;color:var(--text-dim)}
+.seat{position:relative;width:150px;height:84px;margin:58px auto 6px;background:var(--surface);border:2px solid var(--p5);border-radius:14px;box-shadow:var(--shadow);padding:8px 10px;font-weight:800;color:var(--p5);font-size:14px}
+.seat i{position:absolute;right:10px;bottom:6px;font-style:normal;color:var(--text);font-size:15px}
+.seat .be{position:absolute;left:50%;top:-52px;transform:translateX(-50%)}
+.phone{width:240px;margin:0 auto;background:var(--surface);border:1px solid var(--border);border-radius:22px;box-shadow:var(--shadow);padding:10px;display:flex;flex-direction:column;gap:8px}
+.phone .big{align-self:center;border:3px solid var(--p6);border-radius:22px;background:var(--surface);padding:6px;box-shadow:var(--shadow-pop)}
+.phone .chat{background:var(--chat-bg);border:1px solid var(--border);border-radius:12px;padding:6px 10px;font-size:13px}
+.phone .chat b{color:var(--p6)}
+.phone .inp{height:38px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border)}
+.pick{background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);padding:10px}
+.pick .hd{font-size:13px;font-weight:800;margin:0 0 8px;display:flex;justify-content:space-between}
+.pick .hd span{color:var(--text-dim)}
+.pick .g{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.pick .c{aspect-ratio:1;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;position:relative}
+.pick .c.lock .be{opacity:.28;filter:grayscale(1)}
+.pick .c.lock::after{content:'🔒';position:absolute;font-size:13px;right:3px;bottom:1px}
+@media (max-width:900px){.levels{grid-template-columns:repeat(3,1fr)}.ctx{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-theme="pastel">
+<div class="wrap">
+<h1>샘플 12-05 — 띠 이모티콘 간소화</h1>
+<p class="lead">실사 느낌을 걷어 내고 이모티콘답게 평평하고 굵게 그렸습니다. 가로 띠, 가운데 매듭 한 덩이, 아래로 늘어진 두 끝(한쪽에 막대, 블랙벨트만 빨강). 양끝을 당겨 매듭이 꽉 조여지고 살짝 튕긴 뒤 내려앉습니다. 숫자와 단계 표시는 없고 같은 색이면 같은 움직임입니다.</p>
+<div class="tools">
+  <button class="btn pri" id="replay">▶ 다시 보기</button>
+  <button class="btn on" data-th="pastel">🌞 파스텔</button>
+  <button class="btn" data-th="night">🌙 밤</button>
+  <button class="btn" id="slow">🐢 천천히 보기</button>
+</div>
+
+<section>
+<h2>색마다 더하는 것 <small>세 안 공통, 조이는 순간에만 잠깐</small></h2>
+<table class="t">
+<tr><th>화이트</th><td>조여지는 움직임만</td></tr>
+<tr><th>블루</th><td>매듭 둘레에 짧은 선 넷</td></tr>
+<tr><th>퍼플</th><td>선 + 반짝 둘, 끝이 조금 더 흔들림</td></tr>
+<tr><th>브라운</th><td>선 + 금빛 별 셋</td></tr>
+<tr><th>블랙</th><td>고리 + 금빛 별 넷, 빨간 막대가 번쩍</td></tr>
+</table>
+</section>
+
+<section id="A"><h2>A. 아주 단순 <small>단색 면 셋, 선 없음</small></h2>
+<p class="why">띠, 끝, 매듭을 색 두 톤만으로 나눴습니다. 가장 이모티콘답고 작은 칸에서 가장 또렷합니다.</p>
+<div class="levels" data-v="A"></div><div class="night-strip" data-theme="night" data-v="A"><span>밤</span></div></section>
+
+<section id="B"><h2>B. 조금 디테일 <span class="rec">추천</span> <small>겹침 선 하나, 매듭 주름 하나, 살짝 휜 띠</small></h2>
+<p class="why">A에 한 톤 어두운 선만 더해 띠가 매듭에서 이어져 나오는 느낌을 살렸습니다. 단순함은 지키면서 '묶인 띠'로 읽힙니다.</p>
+<div class="levels" data-v="B"></div><div class="night-strip" data-theme="night" data-v="B"><span>밤</span></div></section>
+
+<section id="C"><h2>C. 스티커풍 <small>굵은 외곽선</small></h2>
+<p class="why">굵은 선을 둘러 어떤 배경에서도 떨어져 보입니다. 화이트벨트와 밤 테마의 블랙벨트가 가장 잘 보이지만 조금 만화 같습니다.</p>
+<div class="levels" data-v="C"></div><div class="night-strip" data-theme="night" data-v="C"><span>밤</span></div></section>
+
+<section><h2>실제 화면에서 <small>B안 기준</small></h2>
+<div class="ctx">
+  <div class="card"><h3>PC 참여자 칸 위 (64px)</h3><div class="seat">호랑이기운<i>12</i><span id="seat"></span></div></div>
+  <div class="card"><h3>휴대폰 채팅 위 큰 반응 (120px)</h3><div class="phone"><div class="big" id="big"></div><div class="chat"><b>라면물조절</b> 블랙벨트 땄다</div><div class="inp"></div></div></div>
+  <div class="card"><h3>고르기 창, 특별 탭 맨 위 묶음 (44px)</h3><div class="pick"><p class="hd">띠 <span>3 / 5</span></p><div class="g" id="pick"></div></div></div>
+</div></section>
+</div>
+
+<script>
+const COL={
+  white:{n:'화이트벨트',c:'#fbf8ef',d:'#ddd5c2',o:'#a89f8b',bar:'#2b2b33'},
+  blue:{n:'블루벨트',c:'#3b8cf0',d:'#2468c4',o:'#17468a',bar:'#22222a'},
+  purple:{n:'퍼플벨트',c:'#9a5fe6',d:'#7239bd',o:'#4d2385',bar:'#22222a'},
+  brown:{n:'브라운벨트',c:'#a8643a',d:'#7d4522',o:'#532b12',bar:'#22222a'},
+  black:{n:'블랙벨트',c:'#43434f',d:'#26262f',o:'#111116',bar:'#f0364b'}
+};
+const star=(x,y,r,f)=>`<path class="fx star an" style="transform-origin:${x}px ${y}px" fill="${f}" d="M${x} ${y-r}Q${x+r*.18} ${y-r*.18} ${x+r} ${y}Q${x+r*.18} ${y+r*.18} ${x} ${y+r}Q${x-r*.18} ${y+r*.18} ${x-r} ${y}Q${x-r*.18} ${y-r*.18} ${x} ${y-r}Z"/>`;
+function fx(c){
+  const k=COL[c];let s='';
+  const lines=col=>`<g class="fx line an" stroke="${col}" stroke-width="4" stroke-linecap="round"><path d="M38 28l-7-8M82 28l7-8M32 76l-9 5M88 76l9 5"/></g>`;
+  if(c==='blue')s+=lines('#7fb6ff');
+  if(c==='purple')s+=lines('#c9a4ff')+star(22,24,8,'#ffd84d')+star(100,20,6,'#ffd84d');
+  if(c==='brown')s+=lines('#e2a877')+star(20,26,9,'#ffc933')+star(102,22,7,'#ffc933')+star(104,84,6,'#ffc933');
+  if(c==='black')s+=`<circle class="fx ring an" cx="60" cy="50" r="34" fill="none" stroke="#ff6b7d" stroke-width="4"/>`+star(18,24,9,'#ffc933')+star(104,20,8,'#ffc933')+star(14,84,6,'#ffc933')+star(108,82,7,'#ffc933');
+  return s;
+}
+function belt(v,c,size){
+  const k=COL[c];
+  // 끝 두 가닥: 매듭 가운데(60,50)에서 시작하는 굵은 선 → 매듭에서 이어져 나온다
+  const TL='M60 50L37 100',TR='M60 50L83 100';
+  const barD='M77.4 88L81.6 97';   // 오른쪽 끝의 막대(가닥 방향 그대로)
+  const W=19;
+  const ol=v==='C';
+  const tail=(d,cls,bar)=>`<g class="${cls} an">`+
+    (ol?`<path d="${d}" stroke="${k.o}" stroke-width="${W+6}"/>`:v==='B'?`<path d="${d}" stroke="${k.d}" stroke-width="${W+4}"/>`:c==='white'?`<path d="${d}" stroke="${k.o}" stroke-width="${W+2}" opacity=".5"/>`:'')+
+    `<path d="${d}" stroke="${v==='A'?k.d:k.c}" stroke-width="${W}"/>`+
+    (bar?`<path class="bar${c==='black'?' glow an':''}" d="${barD}" stroke="${k.bar}" stroke-width="${W}" style="${c==='black'?'stroke:currentColor;':''}"/>`:'')+`</g>`;
+  const bandD=v==='A'?'M14 40H106A6 6 0 0 1 112 46V54A6 6 0 0 1 106 60H14A6 6 0 0 1 8 54V46A6 6 0 0 1 14 40Z'
+    :'M13 37Q60 44 107 37A5 5 0 0 1 113 42V53A5 5 0 0 1 108 58Q60 65 12 58A5 5 0 0 1 7 53V42A5 5 0 0 1 13 37Z';
+  const band=`<g class="band an">`+
+    `<path d="${bandD}" fill="${k.c}" ${ol?`stroke="${k.o}" stroke-width="6" stroke-linejoin="round" paint-order="stroke"`:(v==='B'||c==='white'?`stroke="${k.d}" stroke-width="2"`:'')}/></g>`;
+  const knot=`<g class="knot an"><rect x="45" y="36" width="30" height="28" rx="9" fill="${v==='A'?k.c:k.c}" ${ol?`stroke="${k.o}" stroke-width="3"`:`stroke="${k.d}" stroke-width="${v==='A'?2.5:2.5}"`}/>`+
+    (v!=='A'?`<path d="M52 43L68 57" stroke="${k.d}" stroke-width="3.5" stroke-linecap="round"/>`:'')+`</g>`;
+  // 블랙 막대는 fill 애니메이션 대신 stroke 색을 쓴다
+  let s=`<svg class="be" data-v="${v}" data-c="${c}" width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" aria-label="${k.n}">`+
+    fx(c)+band+tail(TL,'tl',false)+tail(TR,'tr',true)+knot+`</svg>`;
+  return s;
+}
+function fill(){
+  document.querySelectorAll('.levels').forEach(el=>{const v=el.dataset.v;el.innerHTML=Object.keys(COL).map(c=>`<div class="lv"><b>${COL[c].n}</b>${belt(v,c,128)}<div class="smalls"><span>${belt(v,c,64)}참여자 칸</span><span>${belt(v,c,44)}고르기 칸</span></div></div>`).join('');});
+  document.querySelectorAll('.night-strip').forEach(el=>{const v=el.dataset.v;el.innerHTML='<span>밤</span>'+Object.keys(COL).map(c=>belt(v,c,64)+belt(v,c,44)).join('');});
+  document.getElementById('seat').innerHTML=belt('B','purple',64);
+  document.getElementById('big').innerHTML=belt('B','black',120);
+  document.getElementById('pick').innerHTML=Object.keys(COL).map((c,i)=>`<div class="c${i>2?' lock':''}">${belt('B',c,44)}</div>`).join('');
+}
+fill();
+const st=document.createElement('style');document.head.appendChild(st);
+/* 블랙 막대 번쩍: stroke 로 */
+st.textContent='.be .bar.glow{animation-name:fxb2}@keyframes fxb2{0%,44%{stroke:#f0364b}54%{stroke:#ffd0d6}70%{stroke:#ff5a6c}100%{stroke:#f0364b}}';
+document.getElementById('replay').onclick=fill;
+document.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{document.body.dataset.theme=b.dataset.th;document.querySelectorAll('[data-th]').forEach(x=>x.classList.toggle('on',x===b));});
+let slow=false;document.getElementById('slow').onclick=e=>{slow=!slow;e.target.classList.toggle('on',slow);st.textContent=st.textContent.replace(/\.be \.an\{animation-duration:[^}]*\}/,'')+(slow?'.be .an{animation-duration:4.2s!important}':'');fill();};
+/* 사진용: ?t=0.6 → 그 시점에서 멈춤 */
+const q=new URLSearchParams(location.search);
+if(q.has('t'))st.textContent+=`.be .an{animation-delay:-${+q.get('t')}s!important;animation-play-state:paused!important}.tools{position:static}`;
+if(q.get('th'))document.body.dataset.theme=q.get('th');
+</script>
+</body>
+</html>
