@@ -26,6 +26,7 @@ import { devOverrides } from './dev-env.mjs';
 import { portPids, windowPids } from './ops-lib.mjs';
 import { parseCodeChoice, playDir } from './play-tree.mjs';
 import { liveStartRefusal, refusalText } from './live-guard.mjs';
+import { dockerSpawnArgs } from './docker-bin.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 try { process.loadEnvFile?.(path.join(ROOT, '.env')); } catch { /* 없어도 됨 */ }
@@ -212,8 +213,10 @@ async function status() {
     console.log(`  ✗ ${e.message}`);
   }
   console.log('\n  [이 PC — 개발 · 검사]');
-  const docker = spawnSync('docker info', { shell: true, stdio: 'pipe' }).status === 0;
-  const dbUp = docker && out('docker inspect -f "{{.State.Health.Status}}" quiz-web-db').trim() === 'healthy';
+  // ★ R139 0부 — docker 는 docker-bin 으로(데스크탑 = WSL 안의 docker · 셸 없이 인자 배열)
+  const dockerRun = (args) => { const [c, a] = dockerSpawnArgs(args); return spawnSync(c, a, { stdio: 'pipe', encoding: 'utf8', windowsHide: true, timeout: 30_000 }); };
+  const docker = dockerRun(['info']).status === 0;
+  const dbUp = docker && (dockerRun(['inspect', '-f', '{{.State.Health.Status}}', 'quiz-web-db']).stdout ?? '').trim() === 'healthy';
   const devH = await healthOf(DEV_PORT);
   console.log(`  Docker ${docker ? '켜짐' : '꺼짐'} · 개발 · 검사 DB ${dbUp ? '정상' : '꺼짐'} · 개발 서버(${DEV_PORT}) ${devH ? `켜짐 · 기동 ${new Date(devH.bootedAt).toLocaleString('ko-KR')}` : '꺼짐'} · 개발 트리 HEAD ${out('git rev-parse --short HEAD').trim()}`);
   line();
