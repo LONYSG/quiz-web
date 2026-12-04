@@ -2,7 +2,7 @@
 
 2026-12-05 설계 창이 씀. 찬종: "큰 변경은 데스크탑(램 32GB)에서 개발만 하고, 내용 정리는 노트북에서."
 
-이 문서는 노트북의 저장소 구성을 보고 쓴 것이고, **데스크탑에서 직접 해 본 것은 아닙니다.** 막히는 단계가 있으면 그 화면의 글을 그대로 설계 창에 붙여 주세요.
+이 문서는 노트북의 저장소 구성을 보고 쓴 것이고, **데스크탑에서 직접 해 본 것은 아닙니다**(WSL 안 Docker 길은 12-05 에 새로 정한 것 · 처음 해 보는 길). 막히는 단계가 있으면 그 화면의 글을 그대로 설계 창에 붙여 주세요.
 
 ## 한눈에
 
@@ -18,18 +18,83 @@
 
 ---
 
-## 1. 프로그램 넷 설치 (데스크탑)
+## 먼저 알아 둘 것 — 이 데스크탑은 Docker Desktop 이 안 깔립니다
+
+데스크탑은 **Windows 10 IoT Enterprise LTSC 2021 (21H2 · 빌드 19044)** 입니다. Docker Desktop 은 더 새 윈도우(22H2)를 요구해서 설치를 거부합니다. 윈도우 업데이트로는 풀리지 않습니다.
+
+그래서 **WSL 2(윈도우 안의 리눅스) 안에 Docker 를 직접 설치**합니다. 빌드 19044 는 WSL 2 를 지원합니다.
+
+★ 이 방법은 저장소의 DB 도구가 "WSL 안의 Docker"를 부를 줄 알아야 됩니다. 그 손질이 **R139 의 0부**입니다. **0부가 끝나 GitHub 에 올라온 뒤에** 아래 4번(DB 옮기기)을 하세요. 1~3번은 그 전에 해 둬도 됩니다.
+
+## 1. 프로그램 설치 (데스크탑)
+
+### 1-1. Git · Node · Chrome · Claude Code
 
 | 프로그램 | 받는 곳 | 확인 |
 |---|---|---|
 | Git | git-scm.com | `git --version` |
 | Node.js 22 이상 (LTS) | nodejs.org | `node -v` 가 v22 이상 |
-| Docker Desktop | docker.com | 설치 뒤 한 번 켜서 고래 아이콘이 "running" |
 | Chrome | 보통 이미 있음 | 기본 자리(`C:\Program Files\Google\Chrome`)에 설치돼 있어야 화면 검사가 찾습니다 |
 
-노트북은 Node v22.18, Git 2.45, Docker 29 를 씁니다. 같은 큰 번호면 됩니다.
+노트북은 Node v22.18, Git 2.45 를 씁니다. 같은 큰 번호면 됩니다. Claude Code 도 설치하고 노트북과 같은 계정으로 로그인합니다.
 
-Claude Code 도 설치하고 노트북과 같은 계정으로 로그인합니다.
+### 1-2. WSL 2 + 우분투
+
+PowerShell 을 **관리자 권한**으로 열고:
+
+```
+wsl --install -d Ubuntu
+```
+
+끝나면 재부팅합니다. 다시 켜면 우분투 창이 저절로 떠서 **아이디와 비밀번호를 새로 만들라**고 합니다(이 리눅스 안에서만 쓰는 것 · 비밀번호는 칠 때 화면에 안 보이는 것이 정상).
+
+그다음 PowerShell(관리자)에서 한 번 더:
+
+```
+wsl --update
+wsl -l -v
+```
+
+마지막 줄의 표에서 Ubuntu 의 VERSION 이 **2** 면 됩니다. 1 이면 `wsl --set-version Ubuntu 2` 를 칩니다.
+
+"가상화가 꺼져 있다"는 오류가 나오면 메인보드 설정(BIOS)에서 가상화를 켜야 합니다. 메인보드나 CPU 이름을 설계 창에 알려 주세요.
+
+### 1-3. 우분투 안에 Docker 설치
+
+시작 메뉴에서 **Ubuntu** 를 열고 아래를 한 줄씩 붙여 넣습니다(비밀번호를 물으면 1-2 에서 만든 것).
+
+```
+printf "[boot]
+systemd=true
+" | sudo tee /etc/wsl.conf
+```
+
+PowerShell 에서 `wsl --shutdown` 을 한 번 치고, Ubuntu 를 다시 엽니다. 이어서:
+
+```
+curl -fsSL https://get.docker.com | sudo sh
+sudo usermod -aG docker $USER
+```
+
+Ubuntu 창을 닫았다 다시 열고 확인합니다.
+
+```
+docker run --rm hello-world
+```
+
+"Hello from Docker!" 가 보이면 됩니다. 그다음 **PowerShell 에서도** 되는지 봅니다.
+
+```
+wsl docker version
+```
+
+Client 와 Server 두 묶음이 다 나오면 준비 끝입니다.
+
+### 1-4. 알아 둘 것
+
+- 긴 판을 돌리는 동안 **Ubuntu 창을 하나 열어 둡니다**(최소화해도 됨). 창이 하나도 없으면 윈도우가 리눅스를 재워서 DB 가 같이 꺼질 수 있습니다.
+- 컴퓨터를 다시 켠 뒤에는 Ubuntu 창을 한 번 열고 `npm run db:up` 을 다시 칩니다.
+- 메모리는 따로 제한하지 않아도 됩니다(32GB 라 기본값으로 충분).
 
 ## 2. 저장소 내려받기
 
@@ -76,7 +141,7 @@ $env:DB_NAME = "quizweb_dev"; npm run db:backup
 
 `backups\quizweb_dev-날짜-시각.dump` 파일이 생깁니다. 이 파일을 3번 표대로 데스크탑의 `backups\` 폴더로 옮깁니다.
 
-**데스크탑에서** (Docker Desktop 이 켜진 상태로, 파일 이름은 실제 이름으로):
+**데스크탑에서** (R139 0부가 올라온 뒤 `git pull` 을 먼저 하고 · Ubuntu 창을 하나 연 상태로 · 파일 이름은 실제 이름으로):
 
 ```
 npm run db:up
