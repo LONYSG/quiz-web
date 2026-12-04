@@ -131,7 +131,7 @@ git config user.email "노트북과 같은 메일"
 
 문제·미니게임·이모티콘 데이터가 있어야 봇 시험과 화면 검사가 돕니다. 노트북의 개발용 DB 를 통째로 떠서 데스크탑에 붓습니다.
 
-덤프는 12-05 에 설계 창이 만들어 뒀습니다: 노트북의 `C:\work\quiz-webackups\quizweb_dev-20261205-desktop.dump`(약 195MB). 이 파일을 데스크탑의 `C:\work\quiz-webackups\` 폴더로 옮깁니다(폴더가 없으면 만듭니다).
+덤프는 12-05 에 설계 창이 만들어 뒀습니다: 노트북의 `C:\work\quiz-web\backups\quizweb_dev-20261205-desktop.dump`(약 195MB). 이 파일을 데스크탑의 `C:\work\quiz-web\backups\` 폴더로 옮깁니다(폴더가 없으면 만듭니다).
 
 나중에 새로 뜰 때는 노트북에서 `$env:DB_NAME = "quizweb_dev"; npm run db:backup` 을 칩니다.
 
