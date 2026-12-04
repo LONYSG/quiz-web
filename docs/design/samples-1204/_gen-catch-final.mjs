@@ -153,11 +153,12 @@ const pcDrawerA = ({ state = 'free', word = '야구방망이', hints = ['topic']
     chat: pchat(CHAT, '채팅'),
     main: `<div class="hgrp">${pcHead3('<span class="mine">내 차례</span>', `<i class="rrgh"></i>${kwPc(word)}<span class="rrw">${rr2(state)}${tip}</span>`, '', `${giveupBtn}<b class="tm">104초</b>`)}${bar()}</div>${give2(hints)}<div class="gbody ctr">${cv(430, drawing, over)}</div>${pcBar()}${pop}`,
   });
-const mDrawer = ({ h = 600, state = 'free', word = '야구방망이', hints = ['topic'], drawing = art('bat'), cvOver = '', over = '', barW = 86, tip = '', label = '' } = {}) =>
-  ph({ h, dock: '', over, label, card: `<div class="hgrp">${mHead3(`<i class="rrgh"></i><b class="kw">${word}</b><span class="rrw">${rr2(state, true)}${tip}</span>`)}${bar(barW)}</div>${give2(hints, true)}${cv(330, drawing, cvOver)}${mTools()}` });
+const mDrawer = ({ h = 600, state = 'free', word = '야구방망이', hints = ['topic'], drawing = art('bat'), cvOver = '', cvCls = '', over = '', barW = 86, tip = '', label = '' } = {}) =>
+  ph({ h, dock: '', over, label, card: `<div class="hgrp">${mHead3(`<i class="rrgh"></i><b class="kw">${word}</b><span class="rrw">${rr2(state, true)}${tip}</span>`)}${bar(barW)}</div>${give2(hints, true)}${cv(330, drawing, cvOver, cvCls)}${mTools()}` });
 
 // ── F1 그리는 사람 ──────────────────────────────────────────────
 const moreSheet = `<div class="back"></div><div class="sheet more"><div class="grab"></div><div class="mgrid">${[['bucket', '채우기'], ['pipette', '색 뽑기'], ['redo', '다시 실행'], ['trash', '모두 지우기']].map(([i, l]) => `<span class="mi">${tl(i)}<small>${l}</small></span>`).join('')}</div><span class="btn white giveupRow">${ic('flag')}이 그림 포기</span></div>`;
+const zoomOver = `<span class="zchip">2배</span><span class="zreset">${ic('shrink')}원래대로</span>`;
 const f1 = [
   variant(
     'F1',
@@ -167,6 +168,7 @@ const f1 = [
     '머리 줄은 <b>제시어가 정확히 한가운데</b>입니다. 다른 제시어 단추는 제시어 오른쪽에 작게 붙이고(보이는 크기 28, 누르는 영역은 44), 왼쪽에 같은 폭의 빈 자리를 두어 제시어가 밀리지 않습니다. 값 딱지(무료, 3P)도 작게. 머리 줄, 힌트 띠, 그림판, 도구 줄 사이는 <b>남는 높이를 위아래 똑같이 나눕니다</b>. 화면이 작아지면 간격이 줄 뿐 비율은 같습니다(360×600 과 360×640 을 견줘 보세요). PC 그림판은 430, 휴대폰은 두 크기 모두 <b>330</b>. 그리는 동안 휴대폰 채팅 입력 줄은 없습니다(위 말풍선 단추).',
   ),
   `<div class="var"><div class="cap"><b>F1 상태</b>휴대폰에서 [⋯] 를 눌렀을 때</div><div class="frames">${mDrawer({ h: 640, over: moreSheet, label: '휴대폰 360×640, [⋯] 를 누름' })}</div><p class="note">휴대폰 도구 줄에는 자주 쓰는 여섯(펜, 지우개, 색, 굵기, 되돌리기, ⋯)만 두고, 나머지는 [⋯] 안에 있습니다: 채우기, 색 뽑기, 다시 실행, 모두 지우기, 그리고 따로 떨어진 [이 그림 포기]. 포기는 한 번 더 묻습니다. PC 는 자리가 넉넉해 모두 도구 줄에 나와 있고 포기는 머리 줄 오른쪽(남은 시간 옆)입니다.</p></div>`,
+  `<div class="var"><div class="cap"><b>F1 상태</b>휴대폰에서 그림판을 두 손가락으로 확대했을 때</div><div class="frames">${mDrawer({ h: 640, cvCls: 'zoom', cvOver: zoomOver, label: '휴대폰 360×640, 그림판 2배' })}${mDrawer({ h: 600, cvCls: 'zoom', cvOver: zoomOver, label: '휴대폰 360×600, 그림판 2배' })}</div><p class="note">휴대폰에서 그리는 사람은 <b>그림판만</b> 두 손가락으로 벌려 확대할 수 있습니다(세밀한 그림용). 머리 줄, 힌트, 도구 줄은 그대로이고 화면 전체는 확대되지 않습니다. <b>한 손가락 = 그리기, 두 손가락 = 확대와 옮기기</b>. 확대 중에는 그림판 왼쪽 위에 배율 딱지("2배"), 오른쪽 위에 [원래대로] 단추(누르는 높이 44)가 뜨고, 원래 크기에서는 둘 다 없습니다. 맞히는 사람에게는 늘 전체 그림이 보입니다. 작은 지도(어디를 보고 있는지)는 그림을 가려서 넣지 않았습니다. PC 는 해당 없습니다.</p></div>`,
 ].join('');
 
 // ── F2 색 단추 ────────────────────────────────────────────────
@@ -190,6 +192,8 @@ const mGuess = (hint, { kb = false, label = '', over = '', bub = BUB } = {}) =>
     ? ph({ kb: true, top: false, label: label || '휴대폰 360×640, 자판 열림', card: `<div class="hgrp">${mHead3(gMid)}${bar()}</div>${hint}<div class="ctr">${cv(204, art('bat'))}</div>` })
     : ph({ label, over, card: `<div class="hgrp">${mHead3(gMid)}${bar()}</div>${hint}${cv(330, art('bat'), bubbles(bub))}` });
 const hintSheet = `<div class="back"></div><div class="sheet"><div class="grab"></div><b class="popt ctr">힌트</b><div class="shint"><span class="hchip">주제 <b>영화</b></span><span class="slots sw5">${LONGW.map((s) => `<i>${s}</i>`).join('')}</span></div><div class="sheetrow"><span class="btn white">닫기</span></div></div>`;
+const CHATLOG = [['모찌', '빗자루?'], ['하루', '젓가락 ㅋㅋ'], ['곰돌이', '골프채'], ['도리', '아 뭐지'], ['모찌', '방망이!'], ['감자', '하키채'], ['하루', '아 야구 쪽인가'], ['곰돌이', '배트?']];
+const chatSheet = `<div class="back"></div><div class="sheet chatsh"><div class="grab"></div><div class="clog"><i class="sbar"></i>${CHATLOG.map(([n, t]) => `<p>${av(n, 'xs')}${nm(n)} ${t}</p>`).join('')}</div><div class="mdock in">${`<span class="emo">${ic('smile')}</span><span class="inp">정답 또는 채팅</span><span class="snd">${ic('send')}전송</span>`}</div></div>`;
 const f3 = [
   variant(
     'F3',
@@ -203,6 +207,7 @@ const f3 = [
  <div class="col">${strip('휴대폰 힌트 없음', view2({ m: true }), 334)}${strip('휴대폰 짧은 힌트', view2({ slots: ['ㅇ', 'ㄱ', 'ㅂ', 'ㅁ', 'ㅇ'], topic: '사물', m: true }), 334)}${strip('휴대폰 8글자까지: 칸을 좁혀서 다 보임', view2({ slots: ['ㅇ', 'ㅇ', 'ㅅ', 'ㅋ', 'ㄹ', 'ㅋ', 'ㅇ', 'ㅋ'], topic: '사물', m: true, small: true }), 334)}${strip('휴대폰 9글자부터: 줄여 쓰고 누르면 창', view2({ topic: '영화', text: ['10글자', 'ㅎㄹㅍㅌㅇㅁㅂㅅㅇㄷ'], m: true }), 334)}</div>
  ${mGuess(view2({ topic: '영화', text: ['10글자', 'ㅎㄹㅍㅌㅇㅁㅂㅅㅇㄷ'], m: true }), { over: hintSheet, label: '휴대폰, 긴 힌트를 눌렀을 때', bub: [] })}
 </div><p class="note">띠 높이는 세 상태 모두 같습니다. PC 는 폭이 넉넉해 20글자까지 칸으로 다 보입니다. 휴대폰은 8글자까지 칸으로(7글자부터 칸을 좁힘), <b>9글자부터는 "10글자 ㅎㄹㅍ…" 처럼 줄여 쓰고 누르면 아래 창에서 전체</b>를 봅니다. 창은 [닫기] 하나.</p></div>`,
+  `<div class="var"><div class="cap"><b>F3 상태</b>휴대폰에서 지난 채팅 보기</div><div class="frames">${mGuess(view2({ slots: ['', '', '', '', ''], m: true }), { over: chatSheet, label: '휴대폰 360×640, 위 말풍선 단추를 누름', bub: [] })}</div><p class="note">그림 위에는 최근 채팅 두 줄만 말풍선으로 뜨고, 위 막대의 말풍선 단추를 누르면 채팅 기록이 아래 창으로 올라옵니다. <b>기록 칸 안에서만 위아래로 밀어</b> 지난 채팅을 PC 처럼 볼 수 있습니다(오른쪽 얇은 막대가 스크롤 표시). 화면 전체에는 스크롤이 없습니다. 입력 칸은 이때도 맨 아래입니다.</p></div>`,
 ].join('');
 
 // ── F4 정답 알림 ───────────────────────────────────────────────
@@ -272,26 +277,41 @@ const GAL = [
   ['tree', '나무', '유자'], ['heart', '하트', '모찌'], ['star', '별', '하루'], ['apple', '사과', '곰돌이'], ['cup', '컵', '도리'], ['moon', '달', '콩이'], ['flower', '꽃', '보리'], ['car', '자동차', '콩이'],
 ];
 const vdots = (n, of) => `<span class="vdots">${Array.from({ length: of }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}<b>${n} / ${of}</b></span>`;
-/** cap: both(닉네임 + 제시어) | nick(닉네임만) | badge(그림 모서리 프로필 딱지) */
-const vgrid = (n, { pick = -1, me = '감자', cls = '', cap = 'nick' } = {}) =>
-  `<div class="vgrid n${n} ${cls} c-${cap}">${GAL.slice(0, n)
-    .map(([k, w, d], i) => `<div class="vi ${i === pick ? 'on' : ''} ${d === me ? 'own' : ''}"><div class="gt">${art(k)}${i === pick ? `<span class="vck">${ic('check')}</span>` : ''}${d === me ? '<span class="vmine">내 그림</span>' : ''}${cap === 'badge' ? av(d, 'xs vav') : ''}</div>${cap === 'badge' ? '' : `<span class="vcap">${av(d, 'xs')}${nm(d)}${cap === 'both' ? `<small>${w}</small>` : ''}</span>`}</div>`)
+/** 한 쪽 — per 장씩 · page 쪽(0부터) · cols 칸 · size 그림 한 칸 · 그림 모서리에 프로필 딱지 */
+const vpage = (n, { per = 12, page = 0, cols = 4, size = 132, pick = -1, me = '감자' } = {}) =>
+  `<div class="vgrid pg" style="grid-template-columns:repeat(${cols},${size}px)">${GAL.slice(0, n)
+    .map((g, i) => [g, i])
+    .slice(page * per, page * per + per)
+    .map(([[k, , d], i]) => `<div class="vi ${i === pick ? 'on' : ''} ${d === me ? 'own' : ''}"><div class="gt">${art(k)}${i === pick ? `<span class="vck">${ic('check')}</span>` : ''}${d === me ? '<span class="vmine">내 그림</span>' : ''}${av(d, `xs vav ${size >= 120 ? 'lg' : ''}`)}</div></div>`)
     .join('')}</div>`;
+/** 쪽 점 — 지금 쪽은 길쭉한 점 · 고른 그림이 있는 쪽은 점에 체크 · PC 는 좌우 화살표 */
+const vpager = (pages, page, pickPage = -1, arrows = false) =>
+  pages < 2
+    ? '<div class="vpgr none"></div>'
+    : `<div class="vpgr">${arrows ? `<span class="pgb ${page === 0 ? 'dis' : ''}">${ic('left')}</span>` : ''}<span class="pgd">${Array.from({ length: pages }, (_, i) => `<i class="${i === page ? 'cur' : ''} ${i === pickPage ? 'pk' : ''}">${i === pickPage ? ic('check') : ''}</i>`).join('')}</span>${arrows ? `<span class="pgb ${page === pages - 1 ? 'dis' : ''}">${ic('right')}</span>` : ''}</div>`;
 const skipRow = `<div class="vfoot"><span class="btn white skip">${ic('skip')}건너뛰기</span></div>`;
 const voteHeadPc = (n, of, t = '17초') => `<div class="gh g3"><div class="gl"><span class="badge">그림왕 투표</span>${vdots(n, of)}</div><div class="gc"><b class="vt">최고의 그림은?</b></div><div class="gr"><span class="sp"></span><b class="tm">${t}</b></div></div>`;
 const voteHeadM = (n, of, t = '18') => `<div class="mh g3"><div class="gl">${vdots(n, of).replace('vdots', 'vdots m')}</div><div class="gc"><b class="vt">최고의 그림은?</b></div><div class="gr"><span class="sp"></span><b class="tm">${t}<small>초</small></b></div></div>`;
 const voteChat = pchat([['sys', '그림왕 투표'], ['모찌', '수박 누구야 ㅋㅋ'], ['하루', '고양이 잘 그렸다'], ['유자', '로켓 뽑아 줘']], '채팅');
-const pcVote = (n, opt = {}) => pc({ tags: {}, sc: Object.fromEntries([['모찌', 4], ['유자', 3], ['감자', 2], ['곰돌이', 1], ['하루', 0], ['도리', 0]]), chat: voteChat, main: `${voteHeadPc(3, 6)}${bar(60)}${vgrid(n, opt)}${skipRow}` });
-const mVote = (n, h, opt = {}, label = '') => ph({ h, label, dock: mDock('채팅'), card: `${voteHeadM(3, 6)}${bar(60)}${vgrid(n, opt)}${skipRow}` });
+/** 화면마다 한 쪽에 담는 장수 — PC 12(4칸 3줄) · 360×640 9(3칸 3줄) · 360×600 6(3칸 2줄) */
+const VP = { pc: { per: 12, cols: 4, size: 138 }, 640: { per: 9, cols: 3, size: 92 }, 600: { per: 6, cols: 3, size: 102 } };
+const pcVote = (n, { page = 0, pick = -1 } = {}) => {
+  const v = VP.pc, pages = Math.ceil(n / v.per);
+  return pc({ tags: {}, sc: Object.fromEntries([['모찌', 4], ['유자', 3], ['감자', 2], ['곰돌이', 1], ['하루', 0], ['도리', 0]]), chat: voteChat, main: `${voteHeadPc(3, 6)}${bar(60)}${vpage(n, { ...v, page, pick })}${vpager(pages, page, pick < 0 ? -1 : Math.floor(pick / v.per), true)}${skipRow}` }).replace('PC 1280×720', `PC 1280×720, ${n}장 = ${pages}쪽${pages > 1 ? ` (${page + 1}쪽째)` : ''}`);
+};
+const mVote = (n, h, { page = 0, pick = -1 } = {}) => {
+  const v = VP[h], pages = Math.ceil(n / v.per);
+  return ph({ h, label: `휴대폰 360×${h}, ${n}장 = ${pages}쪽 (${page + 1}쪽째)`, dock: mDock('채팅'), card: `${voteHeadM(3, 6)}${bar(60)}${vpage(n, { ...v, page, pick })}${vpager(pages, page, pick < 0 ? -1 : Math.floor(pick / v.per))}${skipRow}` });
+};
 const f7 = [
   variant(
     'F7',
     '결과 직전, 이번 판 그림 가운데 하나 고르기 (12장)',
     false,
-    pcVote(12, { pick: 5, cap: 'both' }) + mVote(12, 640, { pick: 5, cap: 'nick' }),
-    '마지막 그림이 끝나면 이번 판 그림을 한 화면에 모아 보여 줍니다. 그림을 누르면 고른 것(보라 테두리 + 체크, 다른 그림을 누르면 바뀜), <b>하나만</b> 고를 수 있고 [건너뛰기]도 됩니다. 모두 고르거나 건너뛰었거나 시간이 끝나면 결과로. 왼쪽 위 동그라미는 지금까지 고르거나 건너뛴 사람 수(넘기기 투표와 같은 꼴). <b>그린 순서대로</b> 놓이고 <b>누가 그렸는지</b> 보입니다(PC 는 프로필 + 닉네임 + 제시어, 휴대폰은 프로필 + 닉네임). 못 맞힌 그림도 후보이고, 내 그림은 흐리게 나와 고를 수 없습니다. 시간은 20초. 휴대폰은 채팅 입력이 맨 아래. ♪ 투표 시작, 고를 때 톡.',
+    pcVote(12, { pick: 5 }) + mVote(12, 640, { pick: 5 }) + mVote(12, 600, { pick: 5 }),
+    '마지막 그림이 끝나면 이번 판 그림을 모아 보여 줍니다. 그림을 누르면 고른 것(보라 테두리 + 체크, 다른 그림을 누르면 바뀜), <b>하나만</b> 고를 수 있고 [건너뛰기]도 됩니다. 모두 고르거나 건너뛰었거나 시간이 끝나면 결과로. 왼쪽 위는 지금까지 고르거나 건너뛴 사람 수. <b>그린 순서대로</b> 놓이고, 누가 그렸는지는 <b>그림 왼쪽 위 모서리의 프로필 딱지</b>로 보입니다(그 사람 색). 닉네임과 제시어 글줄을 빼서 그림이 커졌습니다. 못 맞힌 그림도 후보이고, 내 그림은 흐리게 나와 고를 수 없습니다. 시간은 20초. 그림이 한 쪽에 다 안 들어가면 <b>쪽으로 나눠 옆으로 넘깁니다</b>: 아래 점이 쪽 수, 길쭉한 점이 지금 쪽. 휴대폰은 옆으로 밀고, PC 는 좌우 화살표(점을 눌러도 됨). 한 쪽에 담는 장수는 화면 크기와 배율에 따라 달라집니다(PC 12장, 갤럭시 S25 9장, 아이폰 SE 6장). 휴대폰은 채팅 입력이 맨 아래. ♪ 투표 시작, 고를 때 톡.',
   ),
-  `<div class="var"><div class="cap"><b>F7 상태</b>그림이 20장일 때, 가장 작은 휴대폰</div><div class="frames">${pcVote(20, { cap: 'nick' })}${mVote(20, 640, { cap: 'badge' })}${mVote(20, 600, { cap: 'badge' }, '휴대폰 360×600 (아이폰 SE), 20장')}</div><p class="note">장수에 따라 칸 수가 바뀝니다. PC 와 휴대폰 모두 12장까지 4칸 3줄, 20장까지 5칸 4줄. 20장에서도 스크롤이 없습니다. 20장이면 PC 는 닉네임만, 휴대폰은 닉네임 쓸 자리가 없어 <b>그림 왼쪽 위 모서리에 프로필 동그라미</b>를 붙입니다(그 사람 색이라 누구 그림인지 바로 보임). 휴대폰 그림 한 칸은 61(누르기에 충분).</p></div>`,
+  `<div class="var"><div class="cap"><b>F7 상태</b>그림이 20장일 때, 고른 그림이 다른 쪽에 있을 때</div><div class="frames">${pcVote(20, { page: 1, pick: 5 })}${mVote(20, 640, { page: 1, pick: 5 })}${mVote(20, 600, { page: 2, pick: 5 })}</div><p class="note">20장이면 PC 는 2쪽, 갤럭시 S25 는 3쪽, 아이폰 SE 는 4쪽입니다. 어느 화면에도 스크롤은 없습니다. 고른 그림(6번째 고양이)이 지금 보는 쪽에 없을 때는 <b>그 쪽의 점에 체크</b>가 남아, 내가 이미 골랐고 어느 쪽에 있는지 알 수 있습니다. 쪽을 넘겨도 [건너뛰기]와 남은 시간은 제자리입니다.</p></div>`,
 ].join('');
 
 // ── F8 결과 ───────────────────────────────────────────────────
@@ -317,7 +337,7 @@ const f8 = [
     '순위 + 그림왕 한 줄',
     false,
     pcRes(`${winner}<div class="rks two">${rankRows()}</div>${award()}${resBtns}`) + mRes(`${winner}<div class="rks">${rankRows()}</div>${award(true)}<span class="sp"></span>${resBtns}`),
-    '순위(점수 = 맞힌 수) 아래에 그림왕 한 줄: 왕관, 이름, 뽑힌 그림과 표 수. 표가 같으면 그중 가장 빨리 맞혀진 그림이 이깁니다. 아무도 투표하지 않았으면 이 줄은 없습니다. ♪ 그림왕 발표 소리. <b>아이콘</b>: 12-04 샘플의 붓은 제가 Lucide 원본 선을 잘못 옮겨 자루가 짧게 끊겨 있었습니다(원본도 붓털과 자루 사이가 조금 떠 있는 그림). 그림왕에는 붓보다 뜻이 바로 읽히는 왕관으로 바꿨습니다.',
+    '순위(점수 = 맞힌 수) 아래에 그림왕 한 줄: 왕관, 이름, 뽑힌 그림과 표 수. 표가 같으면 그중 가장 빨리 맞혀진 그림이 이깁니다. 아무도 투표하지 않았으면 이 줄은 없습니다. 그림왕은 점수는 없지만 <b>업적("그림왕 5번")</b>으로 셉니다. ♪ 그림왕 발표 소리. <b>아이콘</b>: 12-04 샘플의 붓은 제가 Lucide 원본 선을 잘못 옮겨 자루가 짧게 끊겨 있었습니다(원본도 붓털과 자루 사이가 조금 떠 있는 그림). 그림왕에는 붓보다 뜻이 바로 읽히는 왕관으로 바꿨습니다.',
   ),
   `<div class="var"><div class="cap"><b>F8 상태</b>8명일 때</div><div class="frames">${mRes(`${winner}<div class="rks two8">${rankRows(RANK8)}</div>${award(true)}<span class="sp"></span>${resBtns}`, 600, '휴대폰 360×600 (아이폰 SE), 8명').replace('<small>6</small>', '<small>8</small>')}</div><p class="note">7명부터 휴대폰 순위는 두 줄로 나눕니다(가장 작은 휴대폰에서도 스크롤 없음). PC 는 지금도 두 줄이라 그대로 들어갑니다.</p></div>`,
 ].join('');
@@ -795,8 +815,39 @@ const CSS2 = `
 .rks.two8 .pt{font-size:14.5px}
 .rrgrid{grid-template-columns:repeat(5,auto);padding-bottom:38px}
 .popw.ask{min-width:232px}
+
+.vgrid.pg{gap:10px}
+.mcard .vgrid.pg{gap:8px}
+.vgrid.pg .gt{margin-bottom:0;border-radius:14px}
+.vav.lg{width:26px!important;height:26px!important;font-size:13px!important;left:6px;top:6px}
+.mcard .vav{width:22px!important;height:22px!important;font-size:11px!important;left:4px;top:4px}
+.mcard .vck{right:-5px;top:-5px}
+.vpgr{display:flex;align-items:center;justify-content:center;gap:14px;height:28px;flex:0 0 auto}
+.vpgr.none{height:0}
+.mcard .vpgr{height:24px}
+.pgd{display:inline-flex;align-items:center;gap:8px}
+.pgd i{width:10px;height:10px;border-radius:999px;background:#ddd5ee;display:flex;align-items:center;justify-content:center;color:#fff}
+.pgd i.cur{width:26px;background:var(--accent)}
+.pgd i.pk{width:18px;height:18px;background:#fff;border:2px solid var(--accent);color:var(--accent)}
+.pgd i.pk.cur{width:30px;background:var(--accent);color:#fff}
+.pgd i .ic{width:11px;height:11px;stroke-width:3.4}
+.pgb{width:44px;height:28px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;border:1.5px solid var(--border);background:#fff;color:var(--text)}
+.pgb .ic{width:16px;height:16px}
+.pgb.dis{opacity:.35}
+.cv.zoom>svg{transform:scale(2);transform-origin:68% 74%}
+.zchip{position:absolute;left:8px;top:8px;height:26px;padding:0 10px;border-radius:999px;background:rgba(58,49,86,.82);color:#fff;font-size:12.5px;font-weight:800;display:inline-flex;align-items:center;z-index:2}
+.zreset{position:absolute;right:6px;top:6px;height:44px;padding:0 14px;border-radius:999px;background:#fff;border:1.5px solid var(--border);box-shadow:var(--shadow);font-size:13.5px;font-weight:800;display:inline-flex;align-items:center;gap:5px;z-index:2}
+.zreset .ic{width:16px;height:16px}
+.sheet.chatsh{padding:10px 10px 10px;gap:8px}
+.clog{height:232px;background:var(--chat-bg);border:1.5px solid var(--border);border-radius:14px;padding:10px 18px 10px 12px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:9px;position:relative}
+.clog p{margin:0;display:flex;align-items:center;gap:6px;font-size:14.5px;white-space:nowrap}
+.clog .sbar{position:absolute;right:5px;top:46%;width:4px;height:46%;border-radius:4px;background:#c9bfe6}
+.mdock.in{border:0;box-shadow:none;padding:0;height:48px}
 `;
-const SYM2 = SYMBOLS.replace('</svg>', ` <symbol id="crown" viewBox="0 0 24 24"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294zM5 21h14"/></symbol>
+const SYM2 = SYMBOLS.replace('</svg>', ` <symbol id="left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+ <symbol id="right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+ <symbol id="shrink" viewBox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></symbol>
+ <symbol id="crown" viewBox="0 0 24 24"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294zM5 21h14"/></symbol>
  <symbol id="skip" viewBox="0 0 24 24"><path d="M5 4l10 8-10 8zM19 5v14"/></symbol>
 </svg>`);
 const sec = (id, title, small, why, body) => `<section id="${id}"><h2>${title}${small ? ` <small>${small}</small>` : ''}</h2><p class="why">${why}</p>${body}</section>`;
@@ -824,7 +875,7 @@ ${SYM2}
 <tr><td>F4 정답 알림</td><td>C4-3. 차례 끝 요약은 필요 없다, 다음 차례를 여기에 작게</td><td>판 전체가 바뀌는 알림 + 다음 차례, 요약 화면 없음</td></tr>
 <tr><td>F5 차례</td><td>C8-3</td><td>순서 숨김, 차례가 올 때 크게</td></tr>
 <tr><td>F6 다른 제시어</td><td>C7-1. 새로고침 아이콘만, 내 포인트는 안 보여도 됨, 모자라면 회색, 누르면 빨갛게 흔들리고 알림</td><td>아이콘 + 값 딱지, 회색 꺼짐, 빨강 흔들림 + "포인트 부족"</td></tr>
-<tr><td>F7 그림왕 투표</td><td>결과 직전에 그림들을 간략히 보여 주고 하나에 투표, 필수 아님</td><td>새 화면 (12장, 20장). 그린 순서대로, 그린 사람이 보임</td></tr>
+<tr><td>F7 그림왕 투표</td><td>결과 직전에 그림들을 간략히 보여 주고 하나에 투표, 필수 아님</td><td>새 화면 (12장, 20장). 그린 순서대로, 그림 모서리 프로필 딱지, 많으면 쪽 넘김</td></tr>
 <tr><td>F8 결과</td><td>C6-1. 붓 아이콘이 이상하다, 그림왕은 투표로</td><td>순위 + 그림왕 한 줄(왕관, 뽑힌 그림, 표 수)</td></tr>
 </table>
 </div>
@@ -837,6 +888,7 @@ ${sec('f6', 'F6. 다른 제시어', '첫 번 무료, 그다음 3P 부터 1P 씩'
 ${sec('f7', 'F7. 그림왕 투표', '새 화면', '', f7)}
 ${sec('f8', 'F8. 게임 결과', '', '', f8)}
 </div>
+<script>{const o=new URLSearchParams(location.search).get('only');if(o)document.querySelectorAll('section,.intro,table.t,h1,nav').forEach(e=>{if(e.id!==o)e.style.display='none'})}</script>
 <script>if(location.search.includes('check')){const bad=[];document.querySelectorAll('.pc,.phf,.gcard,.mcard,.pchat,.mdock,.hz,.mh,.gh,.vgrid,.sheet').forEach(e=>{if(e.scrollWidth>e.clientWidth+1||e.scrollHeight>e.clientHeight+1)bad.push(e.className+' '+e.scrollWidth+'/'+e.clientWidth+' '+e.scrollHeight+'/'+e.clientHeight)});document.title='CHECK '+bad.length+' :: '+bad.join(' | ')}</script>
 </body></html>
 `;

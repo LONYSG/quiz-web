@@ -45,6 +45,7 @@ const nk = (id, cls = '') => `<b class="nk ${cls}" style="color:var(--p${P[id].c
 const av = (id, cls = '') => `<i class="av ${cls}" style="background:var(--p${P[id].c})">${P[id].n[0]}</i>`;
 const meTag = '<em class="metag">나</em>';
 const dots3 = '<span class="dots"><i></i><i></i><i></i></span>';
+const CB = `<i class="cb">${I.check}</i>`;
 
 function seats(ord, me, turn) {
   const ids = ['me', ...ALL.map((p) => p.id).filter((x) => x !== 'me' && ord.includes(x))];
@@ -64,7 +65,7 @@ function hdr(pcMode, step, time, pct, o = {}) {
   return `<header class="lh"><span class="rd">2 / 5판</span><span class="stepc">${STEPS[step]}</span>${sub}<span class="sp"></span>${lt}</header>${bar}`;
 }
 function kw(role, hero) {
-  const wd = role === 'liar' ? '<strong class="wd sent">당신은 <span class="liarc">라이어</span>입니다.</strong>' : '<strong class="wd">떡볶이</strong>';
+  const wd = role === 'liar' ? '<strong class="wd sent">당신은 라이어입니다.</strong>' : '<strong class="wd">떡볶이</strong>';
   return `<div class="kw${hero ? ' hero' : ' band'}${role === 'liar' ? ' liar2' : ''}"><span class="tp">주제 <b>음식</b></span>${wd}</div>`;
 }
 /** 설명 표. o: {texts, upto(이 번호까지 씀), turn(id), me, vote, picked, pc, clickHint} */
@@ -76,21 +77,27 @@ function table(ord, o) {
     const done = o.upto === undefined || i < o.upto;
     const cls = [id === o.turn ? 'turn' : done ? 'done' : 'wait', id === o.me ? 'me' : '', o.vote && id === o.me ? 'self' : '', o.picked === id ? 'picked' : '', o.hot === id ? 'hot' : ''].join(' ');
     const tx = done && id !== o.turn ? (o.texts[id] ?? '') : id === o.turn ? (o.typing ? dots3 : '') : '';
-    const pk = o.vote ? `<i class="pk${o.picked === id ? ' on' : ''}${id === o.me ? ' none' : ''}">${o.picked === id ? I.check : ''}</i>` : '';
-    return `<li class="${cls}"><span class="who"><i class="no">${i + 1}</i>${nk(id)}${id === o.me ? meTag : ''}</span><span class="tx">${tx}</span>${pk}</li>`;
+    const pk = o.picked === id ? CB : '';
+    const who = two ? `<span class="who">${av(id)}${id === o.me ? meTag : ''}</span>` : `<span class="who"><i class="no">${i + 1}</i>${nk(id)}${id === o.me ? meTag : ''}</span>`;
+    return `<li class="${cls}">${who}<span class="tx">${tx}</span>${pk}</li>`;
   }).join('');
-  const style = o.pc ? ` style="grid-template-rows:repeat(${rows},auto)"` : '';
+  const style = o.pc ? ` style="grid-template-rows:repeat(${rows},minmax(32px,48px))"` : '';
   return `<ol class="sl fin${two ? ' two' : ''}${o.vote ? ' vote' : ''} n${n}"${style}>${li}</ol>`;
 }
 function dotsRow(label, n, on, small) {
   return `<div class="vp"><span>${label}</span><span class="skip-icons${small ? ' sm' : ''}">${Array.from({ length: n }, (_, i) => `<i class="${i < on ? 'on' : ''}"></i>`).join('')}</span><span class="num">${on} / ${n}</span></div>`;
 }
+/** 투표 공통 꼴: (단추 줄) + 진행 줄(이름, 동그라미, n / m). 카드 아래 가운데 */
+function vfoot(buttons, label, n, on, small) {
+  return `<div class="lf col vf">${buttons ? `<div class="fb">${buttons}</div>` : ''}${dotsRow(label, n, on, small)}</div>`;
+}
+const vbtn = (cls, label, on, icon = '') => `<button class="b vb ${cls}${on ? ' on' : ''}">${icon}<span>${label}</span>${on ? CB : ''}</button>`;
 function endBtn(n, on, voted, small) {
-  return `<div class="lf end"><div class="skip-box"><button class="skip-btn${voted ? ' voted' : ''}">${I.box} 토론 끝</button><span class="skip-icons${small ? ' sm' : ''}">${Array.from({ length: n }, (_, i) => `<i class="${i < on ? 'on' : ''}${i === Math.ceil(n / 2) - 1 + (n % 2 === 0 ? 1 : 0) ? ' goal' : ''}"></i>`).join('')}</span></div></div>`;
+  return vfoot(vbtn('pink one', '토론 끝', voted, I.box), '동의', n, on, small);
 }
 /** 채팅. mode: {tag, typed, ph} → 입력 칸이 설명 · 변론 · 답 칸으로 바뀐 상태 */
-function chat(lines, mode) {
-  const log = `<div class="log">${lines.map(([id, t]) => `<p>${nk(id)} ${t}</p>`).join('')}</div>`;
+function chat(lines, mode, scroll) {
+  const log = `<div class="log${scroll ? ' scroll' : ''}">${lines.map(([id, t]) => `<p>${nk(id)} ${t}</p>`).join('')}${scroll ? '<i class="sb"></i>' : ''}</div>`;
   const inp = mode
     ? `<div class="cin-in mode"><span class="say-tag">${mode.tag}</span>${mode.typed ? `<span class="typed">${mode.typed}</span>` : ''}<span class="caret"></span></div>`
     : '<div class="cin-in"></div>';
@@ -133,7 +140,7 @@ const assign = (role, me, hero, ord = ORD6) => (p) => ({
   card: hdr(p, 0, '3초', 100, { sub: '곧 시작' }) + (hero ? `<div class="lm">${kw(role, true)}${order(ord, me)}</div>` : kw(role) + `<div class="lm">${table(ord, { texts: T1, upto: 0, turn: ord[0], me, pc: p })}</div>`),
   chat: chat(C1),
 });
-const S1 = sec('F1', '1 배정', '키워드를 가운데에 크게 한 번 보여 준 뒤 위쪽 띠로 줄어듭니다. 주제는 작게, 키워드는 크게. 라이어에게는 "당신은 라이어입니다."가 뜨고 라이어 세 글자만 빨강입니다.', [
+const S1 = sec('F1', '1 배정', '키워드를 가운데에 크게 한 번 보여 준 뒤 위쪽 띠로 줄어듭니다. 주제는 작게, 키워드는 크게. 라이어에게는 "당신은 라이어입니다."가 뜨고 문장 전체가 빨강입니다.', [
   fig('F1-1', '크게 한 번', [pc('PC 시민', ORD6, assign('cit', 'me', true)), ph('휴대폰 시민', ORD6, assign('cit', 'me', true)), ph('휴대폰 라이어', ORD6, assign('liar', 'tiger', true))], '', '키워드 공개'),
   fig('F1-2', '띠로 줄어든 뒤', [pc('PC 라이어', ORD6, assign('liar', 'tiger', false), { me: 'tiger' }), ph('휴대폰 시민', ORD6, assign('cit', 'me', false)), ph('휴대폰 라이어', ORD6, assign('liar', 'tiger', false))], '이 띠는 판이 끝날 때까지 같은 자리에 있습니다.'),
 ]);
@@ -148,27 +155,29 @@ const S2 = sec('F2', '2 설명', '순서 표에 한 줄씩 쌓입니다. 칸에 
   fig('F2-1', '남의 차례 (6명)', [pc('PC', ORD6, explain(ORD6, { upto: 5, turn: 'off' }), { turn: 'off' }), ph('휴대폰', ORD6, explain(ORD6, { upto: 5, turn: 'off' }))], '5번 라면물조절의 글이 긴 글 예시입니다. PC는 한 칸에 20자쯤, 휴대폰은 15자쯤 보이고 나머지는 …. 글자 수를 숫자로 자르지 않고 칸 너비에 맞춰 자르므로 화면 크기와 배율에 따라 저절로 달라집니다.'),
   fig('F2-2', '내 차례 (채팅 칸이 설명 칸으로)', [pc('PC', ORD6, explain(ORD6, { upto: 2, turn: 'me', time: '24초', pct: 80, mode: { tag: '내 설명', typed: '빨갛고 매콤' } }), { turn: 'me' }), ph('휴대폰', ORD6, explain(ORD6, { upto: 2, turn: 'me', time: '24초', pct: 80, mode: { tag: '내 설명', typed: '빨갛고 매콤' } }))], '차례가 오면 커서가 저절로 들어가 있습니다. 보내면 칸은 다시 보통 채팅 칸이 됩니다. 설명은 최대 30초.'),
   fig('F2-3', '설명을 낸 순간 사람 창', [pc('PC', ORD6, explain(ORD6, { upto: 5, pop: { id: 'ramen', rounds: [['', T1.ramen]], acts: 'close' } })), ph('휴대폰', ORD6, explain(ORD6, { upto: 5, pop: { id: 'ramen', rounds: [['', T1.ramen]], acts: 'close' } }))], '창은 게임 카드 위에만 뜨고 채팅은 가리지 않습니다. 2초쯤 뒤 저절로 닫히고, 닫기를 눌러도 됩니다. 표의 칸을 누르면 언제든 같은 창이 다시 뜹니다.', '설명 공개'),
-  fig('F2-4', '10명', [pc('PC', ORD10, explain(ORD10, { upto: 9, turn: 'cat' }), { turn: 'cat' }), ph('휴대폰', ORD10, explain(ORD10, { upto: 9, turn: 'cat' })), ph('휴대폰 구형 360×600', ORD10, explain(ORD10, { upto: 9, turn: 'cat' }), { h600: true })], '휴대폰은 7명부터 두 줄(닉네임 위, 설명 아래) 칸으로 바뀌어 10명도 스크롤 없이 들어갑니다.'),
+  fig('F2-4', '10명', [pc('PC', ORD10, explain(ORD10, { upto: 9, turn: 'cat' }), { turn: 'cat' }), ph('휴대폰', ORD10, explain(ORD10, { upto: 9, turn: 'cat' })), ph('휴대폰 구형 360×600', ORD10, explain(ORD10, { upto: 9, turn: 'cat' }), { h600: true })], '휴대폰은 7명부터 닉네임을 숨기고 프로필 동그라미(그 사람 색, 첫 글자)와 설명만 한 줄로 보입니다. 설명이 두 배쯤 길게 보이고, 누르면 사람 창에서 닉네임을 봅니다. 줄 높이를 키워 카드 위아래를 고르게 씁니다.'),
   fig('F2-5', '두 바퀴 모드', [pc('PC 표는 2바퀴째만', ORD6, explain(ORD6, { texts: T2, upto: 4, turn: 'ramen', sub: '2바퀴' }), { turn: 'ramen' }), ph('휴대폰 표', ORD6, explain(ORD6, { texts: T2, upto: 4, turn: 'ramen', sub: '2바퀴' })), ph('휴대폰 사람 창', ORD6, explain(ORD6, { texts: T2, upto: 4, sub: '2바퀴', pop: { id: 'tiger', rounds: [['1바퀴', T1.tiger], ['2바퀴', T2.tiger]], acts: 'close' } }))], '표에는 2바퀴째 설명만 보이고, 사람 창에서 1바퀴와 2바퀴를 같이 봅니다. 2바퀴째 설명을 낸 순간에 뜨는 창도 같습니다.'),
 ]);
 
 // ── 3 토론 ──────────────────────────────────────────────
-const discuss = (ord, on, voted) => (p) => ({
+const C0 = [['mint', '일단 설명 다시 보자'], ['tiger', '나는 진짜 시민임'], ['ramen', '호랑이기운 설명이 제일 두루뭉술'], ['off', '그건 아무 음식이나 다 그렇지']];
+const discuss = (ord, on, voted, scroll) => (p) => ({
   card: hdr(p, 1, '41초', 68) + kw('cit') + `<div class="lm">${table(ord, { texts: T1, me: 'me', pc: p })}</div>` + endBtn(ord.length, on, voted, !p && ord.length > 6),
-  chat: chat(C2),
+  chat: chat(scroll ? C0 : C2, null, scroll),
 });
-const S3 = sec('F3', '3 토론', '[토론 끝]은 표 아래 가운데. 넘기기 투표와 같은 꼴(단추, 동그라미, 깃발 = 넘어가는 수)이고 그림은 투표함, 단축키는 Alt+S. 토론은 맨 아래 채팅으로 합니다.', [
-  fig('F3-1', '6명', [pc('PC', ORD6, discuss(ORD6, 2, false)), ph('휴대폰 누르기 전', ORD6, discuss(ORD6, 2, false)), ph('휴대폰 누른 뒤', ORD6, discuss(ORD6, 3, true))], '누른 뒤에는 단추가 흰 바탕으로 바뀔 뿐 크기와 자리는 그대로입니다.'),
-  fig('F3-2', '10명', [pc('PC', ORD10, discuss(ORD10, 4, false)), ph('휴대폰', ORD10, discuss(ORD10, 4, false)), ph('휴대폰 구형 360×600', ORD10, discuss(ORD10, 4, false), { h600: true })], '휴대폰 10명은 동그라미를 작게 해서 단추 옆 한 줄에 다 넣습니다.', '토론 끝 성립'),
+const S3 = sec('F3', '3 토론', '[토론 끝]은 표 아래 가운데. 전원이 눌러야 끝나고, 아니면 60초가 다 가면 끝납니다(과반이 아님). 그림은 투표함(넘기기의 ▷| 와 다른 그림), 단축키는 Alt+S. 토론은 맨 아래 채팅으로 합니다. 투표 공통 꼴: 카드 아래 가운데에 단추 줄, 그 아래 진행 줄(이름, 동그라미, 몇 명 중 몇 명). 고른 것에는 오른쪽 위 모서리에 체크 딱지가 붙고 고르지 않은 쪽은 흐려집니다. 토론 끝, 지목 투표, 최종 투표, 이의제기가 모두 이 꼴이고 색과 글만 다릅니다.', [
+  fig('F3-1', '6명', [pc('PC', ORD6, discuss(ORD6, 2, false)), ph('휴대폰 누르기 전', ORD6, discuss(ORD6, 2, false)), ph('휴대폰 누른 뒤', ORD6, discuss(ORD6, 3, true))], '누른 뒤에는 단추가 흰 바탕으로 바뀌고 모서리에 체크 딱지가 붙습니다. 글 자리와 단추 크기는 그대로입니다.'),
+  fig('F3-2', '10명', [pc('PC', ORD10, discuss(ORD10, 4, false)), ph('휴대폰', ORD10, discuss(ORD10, 4, false)), ph('휴대폰 구형 360×600', ORD10, discuss(ORD10, 4, false), { h600: true })], '휴대폰 7명부터는 닉네임을 숨기고 프로필 동그라미(그 사람 색)와 설명만 한 줄로 보입니다. 누르면 사람 창에서 닉네임과 설명 전체를 봅니다.', '토론 끝 성립'),
+  fig('F3-3', '채팅을 올려 볼 때', [pc('PC', ORD6, discuss(ORD6, 2, false, true)), ph('휴대폰', ORD6, discuss(ORD6, 2, false, true))], '채팅 기록 칸 안에서만 스크롤이 됩니다. 휴대폰도 PC처럼 손가락으로 올려 이전 채팅을 볼 수 있고, 올려 보는 동안 오른쪽에 얇은 스크롤 표시가 보입니다. 화면 전체는 스크롤되지 않습니다. 모든 단계에 똑같이 적용됩니다.'),
 ]);
 
 // ── 4 지목 투표 ─────────────────────────────────────────
 const vote = (ord, o = {}) => (p) => ({
-  card: hdr(p, 2, o.time ?? '14초', o.pct ?? 70, { sub: o.sub, warn: o.warn }) + kw('cit') + `<div class="lm">${table(ord, { texts: T1, me: 'me', pc: p, vote: true, picked: o.picked })}</div><div class="lf slim">${dotsRow('투표', ord.length, o.on ?? 2, !p && ord.length > 6)}</div>`,
+  card: hdr(p, 2, o.time ?? '14초', o.pct ?? 70, { sub: o.sub, warn: o.warn }) + kw('cit') + `<div class="lm">${table(ord, { texts: T1, me: 'me', pc: p, vote: true, picked: o.picked })}</div>${vfoot('', '투표', ord.length, o.on ?? 2, !p && ord.length > 6)}`,
   chat: chat(C2),
   ov: o.pop ? personPop(o.pop) : o.tie ? tiePop(o.tie) : '',
 });
-const S4 = sec('F4', '4 지목 투표', '투표 칸을 따로 두지 않습니다. 설명 표의 칸을 누르면 사람 창이 뜨고, 그 아래 [취소] [투표하기]. 내 칸은 누를 수 없습니다. 칸 오른쪽 동그라미 자리는 처음부터 비워 두어, 찍은 뒤에도 글 자리가 움직이지 않습니다.', [
+const S4 = sec('F4', '4 지목 투표', '투표 칸을 따로 두지 않습니다. 설명 표의 칸을 누르면 사람 창이 뜨고, 그 아래 [취소] [투표하기]. 내 칸은 누를 수 없습니다. 찍은 칸은 보라 테두리에 모서리 체크 딱지가 붙습니다(딱지는 칸 밖 모서리에 걸쳐 글 자리가 움직이지 않음). 진행 줄은 다른 투표와 같은 꼴입니다.', [
   fig('F4-1', '표 (찍기 전)', [pc('PC', ORD6, vote(ORD6)), ph('휴대폰', ORD6, vote(ORD6))]),
   fig('F4-2', '칸을 누르면 사람 창', [pc('PC', ORD6, vote(ORD6, { pop: { id: 'tiger', rounds: [['', T1.tiger]], acts: 'vote' } })), ph('휴대폰', ORD6, vote(ORD6, { pop: { id: 'ramen', rounds: [['', T1.ramen]], acts: 'vote' } })), ph('휴대폰 두 바퀴 모드', ORD6, vote(ORD6, { pop: { id: 'tiger', rounds: [['1바퀴', T1.tiger], ['2바퀴', T2.tiger]], acts: 'vote' } }))], '설명 때 뜨던 창과 같은 창이고 아래 단추만 다릅니다.'),
   fig('F4-3', '찍은 뒤', [pc('PC', ORD6, vote(ORD6, { picked: 'tiger', on: 4, time: '9초', pct: 45 })), ph('휴대폰', ORD6, vote(ORD6, { picked: 'tiger', on: 4, time: '9초', pct: 45 }))], '다른 칸을 눌러 다시 투표하면 바뀝니다. 누가 몇 표인지는 마감 전에는 보이지 않습니다.'),
@@ -183,7 +192,7 @@ const S5 = sec('F5', '5 동점', '동점자만 다시 뽑지 않습니다. 동�
 
 // ── 6 변론 ──────────────────────────────────────────────
 const DEF = ['아니 진짜 나 아니야', '뜨거울 때 먹는 건 맞잖아', '민트초코가 더 수상해'];
-const accBlock = (id, lines, two, me) => `<div class="acc fin"><div class="acc-who">${av(id, 'xl')}${nk(id, 'big')}${me ? meTag : ''}</div><div class="bub big">${lines.length ? lines.map((t) => `<p>${t}</p>`).join('') : dots3}</div><div class="said">${(two ? [['1바퀴', T1[id]], ['2바퀴', T2[id]]] : [['설명', T1[id]]]).map(([l, t]) => `<span class="chip">${l}</span><span class="st">${t}</span>`).join('')}</div></div>`;
+const accBlock = (id, lines, two, me, cmp) => `<div class="acc fin${cmp ? ' cmp' : ''}"><div class="acc-who">${av(id, 'xl')}${nk(id, 'big')}${me ? meTag : ''}</div><div class="bub big">${lines.length ? lines.map((t) => `<p>${t}</p>`).join('') : dots3}</div><div class="said">${(two ? [['1바퀴', T1[id]], ['2바퀴', T2[id]]] : [['설명', T1[id]]]).map(([l, t]) => `<span class="chip">${l}</span><span class="st">${t}</span>`).join('')}</div></div>`;
 const defense = (o) => (p) => ({
   card: hdr(p, 3, o.time ?? '12초', o.pct ?? 60) + kw(o.role ?? 'cit') + `<div class="lm">${accBlock('tiger', o.lines ?? DEF, o.two, o.me === 'tiger')}</div>`,
   chat: chat(o.me === 'tiger' ? [['tiger', DEF[0]], ['off', '오 변명 시작'], ['tiger', DEF[1]]] : [['tiger', DEF[0]], ['off', '오 변명 시작'], ['tiger', DEF[1]], ['tiger', DEF[2]]], o.mode),
@@ -194,12 +203,12 @@ const S6 = sec('F6', '6 변론', '세리머니처럼 채팅 칸 하나로 칩니
 ]);
 
 // ── 7 최종 투표 ─────────────────────────────────────────
-const fbtn = (cls, label, on) => `<button class="b sym ${cls}${on ? ' on' : ''}"><i class="ring">${on ? I.check : ''}</i><span>${label}</span><i class="ring ghost"></i></button>`;
+const fbtn = (cls, label, on) => vbtn(cls, label, on);
 const final = (o) => (p) => ({
-  card: hdr(p, 3, o.time ?? '11초', o.pct ?? 73, { sub: '최종 투표' }) + kw(o.role ?? 'cit') + `<div class="lm">${accBlock('tiger', DEF, false, o.me === 'tiger')}</div><div class="lf col">${o.me === 'tiger' ? '' : `<div class="fb">${fbtn('danger', '죽인다', o.pick === 'kill')}${fbtn('ghost', '살린다', o.pick === 'save')}</div>`}${dotsRow('투표', 5, o.on ?? 1, false)}</div>`,
+  card: hdr(p, 3, o.time ?? '11초', o.pct ?? 73, { sub: '최종 투표' }) + kw(o.role ?? 'cit') + `<div class="lm">${accBlock('tiger', DEF, false, o.me === 'tiger', true)}</div>${vfoot(o.me === 'tiger' ? '' : fbtn('danger', '죽인다', o.pick === 'kill') + fbtn('ghost', '살린다', o.pick === 'save'), '투표', 5, o.on ?? 1, false)}`,
   chat: chat(C2),
 });
-const S7 = sec('F7', '7 최종 투표', '빨강 [죽인다], 흰 [살린다]. 두 단추 모두 왼쪽에 빈 동그라미가 처음부터 있고 오른쪽에 같은 너비의 빈 자리를 두어, 누르기 전이나 뒤나 글이 단추 한가운데에 있습니다. 이 방식을 체크가 붙는 모든 단추에 씁니다.', [
+const S7 = sec('F7', '7 최종 투표', '빨강 [죽인다], 흰 [살린다]. 단추 안에는 글만 한가운데에 있습니다. 고르면 단추 오른쪽 위 모서리에 체크 딱지가 걸치고 고르지 않은 쪽이 흐려집니다. 단추 안에 아무것도 더해지지 않으므로 누르기 전이나 뒤나 좌우 대칭입니다. 체크가 붙는 모든 단추가 이 방식입니다.', [
   fig('F7-1', '누르기 전과 뒤', [ph('휴대폰 누르기 전', ORD6, final({})), ph('휴대폰 죽인다를 누른 뒤', ORD6, final({ pick: 'kill', on: 3, time: '7초', pct: 46 })), ph('휴대폰 살린다를 누른 뒤', ORD6, final({ pick: 'save', on: 3, time: '7초', pct: 46 }))]),
   fig('F7-2', 'PC, 지목된 사람', [pc('PC 누른 뒤', ORD6, final({ pick: 'kill', on: 3 })), ph('휴대폰 지목된 나', ORD6, final({ me: 'tiger', role: 'liar', on: 2 }))], '지목된 사람에게는 단추가 없고 진행 동그라미만 보입니다.', '최종 투표 마감'),
 ]);
@@ -219,7 +228,7 @@ function result(ord, o) {
   return (p) => {
     const tiles = `<div class="tiles"><div class="tile"><span>라이어</span><b>${nk('tiger')}</b></div><div class="tile"><span>키워드</span><b>떡볶이</b></div><div class="tile ${o.ansOk ? 'ok' : 'bad'}"><span>라이어의 답</span><b class="ans ${o.ansOk ? 'ok' : 'bad'}">${o.ans}</b></div></div>`;
     const pts = `<ul class="pts n${ord.length}">${ord.map((id) => { const v = o.pts[id] ?? 0; return `<li class="${id === 'tiger' ? 'liar' : ''}${v ? '' : ' zero'}">${nk(id)}${id === (o.me ?? 'me') ? meTag : ''}<b class="pt">${v ? '+' + v : '0'}</b></li>`; }).join('')}</ul>`;
-    const appeal = o.appeal ? `<div class="lf slim"><button class="b wide">이의제기</button></div>` : '';
+    const appeal = o.appeal ? `<div class="lf col vf"><div class="fb"><button class="b vb one">이의제기</button></div></div>` : '';
     return {
       card: hdr(p, 4, o.time ?? '8초', 80) + `<div class="lm"><div class="res fin"><p class="res-h ${o.win}">${o.win === 'citizen' ? '시민 승리' : '라이어 승리'}</p>${tiles}${pts}</div></div>${appeal}`,
       chat: chat(o.win === 'citizen' ? [['off', '잡았다 ㅋㅋㅋ'], ['ramen', '떡뽀끼는 좀'], ['mint', '거봐 나 아니라니까'], ['dawn', '다음 판 가자']] : [['off', '헐 민트초코 미안'], ['mint', '내가 아니라고 했잖아'], ['tiger', 'ㅋㅋㅋㅋㅋ'], ['dawn', '완전 속았네']]),
@@ -237,7 +246,7 @@ const S9 = sec('F9', '9 결과', '승패 한 줄, 세 칸(라이어, 키워드, 
 
 // ── 10 이의제기 ─────────────────────────────────────────
 const appealVote = (o) => (p) => ({
-  card: hdr(p, 4, o.time ?? '12초', o.pct ?? 80, { sub: '이의제기' }) + `<div class="lm"><div class="res fin"><div class="tiles two"><div class="tile big"><span>키워드</span><b>떡볶이</b></div><div class="tile big"><span>${nk('tiger')}의 답</span><b>떡뽀끼</b></div></div></div></div><div class="lf col">${o.me === 'tiger' ? '' : `<div class="fb">${fbtn('pri', '인정', o.pick === 'ok')}${fbtn('ghost', '기각', o.pick === 'no')}</div>`}${dotsRow('투표', 5, o.on ?? 1, false)}</div>`,
+  card: hdr(p, 4, o.time ?? '12초', o.pct ?? 80, { sub: '이의제기' }) + `<div class="lm"><div class="res fin"><div class="tiles two"><div class="tile big"><span>키워드</span><b>떡볶이</b></div><div class="tile big"><span>${nk('tiger')}의 답</span><b>떡뽀끼</b></div></div></div></div>${vfoot(o.me === 'tiger' ? '' : fbtn('pri', '인정', o.pick === 'ok') + fbtn('ghost', '기각', o.pick === 'no'), '투표', 5, o.on ?? 1, false)}`,
   chat: chat([['ramen', '떡뽀끼는 좀'], ['off', '오타잖아 인정해 주자'], ['mint', 'ㅋㅋㅋ 봐줌'], ['dawn', '안 돼 안 돼']]),
 });
 const S10 = sec('F10', '10 이의제기', '정체가 공개된 뒤 라이어의 답이 오답일 때만, 라이어의 결과 화면에 [이의제기] 단추가 뜹니다. 누르면 나머지 사람에게 두 낱말을 나란히 보여 주고 [인정] [기각]을 받습니다. 기호는 쓰지 않습니다. 단추와 진행 동그라미는 최종 투표와 같은 꼴입니다.', [
@@ -257,7 +266,7 @@ const extraCss = `
 .pcf .kw.band{flex-direction:row;align-items:center}
 .pcf .kw.band .tp{position:absolute;left:16px;top:50%;transform:translateY(-50%)}
 .ph .kw.band{min-height:0;padding:4px 12px 5px}
-.kw .wd.sent{color:var(--text);font-size:28px}
+.kw .wd.sent{color:var(--bad);font-size:28px}
 .ph .kw .wd.sent{font-size:20px;line-height:1.3}
 .kw.hero .wd.sent{font-size:52px}
 .ph .kw.hero .wd.sent{font-size:30px}
@@ -268,16 +277,48 @@ const extraCss = `
 .ph .sl.fin .who{gap:6px}
 .sl.fin .tx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sl.fin li.wait{cursor:default}
-.pcf .sl.fin.n10 li{min-height:40px;font-size:16px}
-.ph .sl.fin li{min-height:34px}
-.ph .sl.fin.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 6px}
-.ph .sl.fin.two li{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;gap:0 4px;min-height:40px;padding:3px 8px}
-.ph .sl.fin.two .who{grid-column:1;min-width:0;font-size:12.5px;gap:4px}
-.ph .sl.fin.two .who .nk{overflow:hidden;text-overflow:ellipsis}
-.ph .sl.fin.two .tx{grid-column:1;grid-row:2;font-size:12px;min-height:15px;line-height:15px}
-.ph .sl.fin.two .pk{grid-column:2;grid-row:1 / span 2}
-.ph .sl.fin.two .no{width:16px;height:16px;font-size:10px}
-.ph .sl.fin.two .metag{font-size:10px;padding:0 4px}
+.pcf .sl.fin.n10 li{font-size:16px}
+.sl.fin li{min-height:0}
+.lm>.sl.fin{flex:1 1 0;min-height:0;align-content:center}
+.ph .lm{flex:1 1 0;min-height:0}
+.ph .lm>.sl.fin{grid-auto-rows:minmax(28px,42px)}
+.ph .lm>.sl.fin.two{grid-auto-rows:minmax(32px,46px)}
+.ph .sl.fin.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.ph .sl.fin.two li{padding:2px 9px;gap:7px;font-size:13px}
+.ph .sl.fin.two .who{gap:3px}
+.ph .sl.fin.two .av{width:26px;height:26px;font-size:12.5px}
+.ph .sl.fin.two .metag{font-size:10px;padding:0 4px;margin-left:0}
+.ph .sl.fin.two li.wait .av{opacity:.45}
+.sl.fin li{position:relative}
+.cb{position:absolute;top:-8px;right:-6px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;border:2px solid var(--surface);display:inline-flex;align-items:center;justify-content:center;z-index:2;box-shadow:0 2px 6px rgba(58,49,86,.18)}
+.ph .sl .cb{width:20px;height:20px;top:-7px;right:-5px}
+/* 투표 공통 꼴 */
+.lf.vf{gap:10px;padding-top:14px}
+.ph .lf.vf{padding-top:10px;gap:9px}
+.b.vb{position:relative;min-height:48px;font-size:16px}
+.b.vb{flex-direction:row;flex-wrap:nowrap;height:48px}
+.b.vb>.ic{flex:0 0 auto;display:inline-block}
+.b.vb>span{text-align:center;white-space:nowrap}
+.fb .b.vb.one{flex:0 0 190px}
+.ph .fb .b.vb.one{flex:0 0 190px}
+.b.vb.pink{background:var(--accent-2);border-color:var(--accent-2);color:#fff;box-shadow:var(--shadow-pop);font-weight:900}
+.b.vb.pink.on{background:var(--surface);color:var(--accent-2);box-shadow:none}
+.b.vb.pink .cb{background:var(--accent-2)}
+.b.vb.danger .cb{background:var(--bad)}
+.b.vb.ghost.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.fb:has(.on) .b.vb:not(.on){opacity:.45;box-shadow:none}
+.vf .vp{min-height:22px}
+/* 채팅 기록 칸 안 스크롤 */
+.log{position:relative}
+.log.scroll{justify-content:flex-start}
+.log .sb{position:absolute;right:3px;top:22%;width:4px;height:44%;border-radius:2px;background:color-mix(in srgb,var(--text-dim) 45%,transparent)}
+.ph .log.scroll p:nth-last-child(n+4){display:block}
+/* 최종 투표 때 변론 묶음은 조금 작게 */
+.pcf .acc.fin.cmp{gap:8px}
+.pcf .acc.fin.cmp .av.xl{width:40px;height:40px;font-size:18px}
+.pcf .acc.fin.cmp .bub.big{min-height:0;padding:10px 26px;font-size:19px;gap:2px}
+.ph .acc.fin.cmp .bub.big{min-height:0;font-size:16.5px;padding:9px 14px;gap:2px}
+.ph .acc.fin.cmp{gap:7px}
 .pk{width:20px;height:20px;border-radius:50%;border:2px solid var(--border);background:var(--surface);flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;color:#fff}
 .pk.on{background:var(--accent);border-color:var(--accent)}
 .pk.none{visibility:hidden}
@@ -386,7 +427,7 @@ const html = `<!doctype html>
 <div class="wrap">
 <h1>라이어 게임 — 최종본 (12-05 에 고르신 것 + 다시 만든 것)</h1>
 <p class="lead">단계마다 하나씩입니다. 왼쪽은 PC(1280×720 을 줄여 보임), 오른쪽은 휴대폰(360×640). 6명 판과 10명 판을 같이 그렸습니다. 주제 음식, 키워드 떡볶이, 라이어는 호랑이기운, 나는 감자튀김.</p>
-<p class="lead">전 단계 공통: 휴대폰은 어느 단계에서도 채팅 입력이 맨 아래 / 치는 것(설명, 변론, 키워드 답)은 모두 그 채팅 칸 하나로 / 안내 문장 없음 / 스크롤 없음 / 누른 뒤에도 글 자리가 움직이지 않음. 보라색 ♪ 줄은 효과음이 나는 순간입니다.</p>
+<p class="lead">전 단계 공통: 휴대폰은 어느 단계에서도 채팅 입력이 맨 아래 / 치는 것(설명, 변론, 키워드 답)은 모두 그 채팅 칸 하나로 / 안내 문장 없음 / 화면 전체 스크롤 없음(채팅 기록 칸 안에서만 올려 볼 수 있음) / 누른 뒤에도 글 자리가 움직이지 않음. 보라색 ♪ 줄은 효과음이 나는 순간입니다.</p>
 <p id="fullp"><button id="fullbtn" style="height:36px;padding:0 14px;border-radius:999px;border:1.5px solid #e6dcf7;background:#fff;font:inherit;font-weight:700;cursor:pointer">PC 화면 실제 크기로 보기</button></p>
 <nav class="toc"><a href="#F1">1 배정</a><a href="#F2">2 설명</a><a href="#F3">3 토론</a><a href="#F4">4 지목 투표</a><a href="#F5">5 동점</a><a href="#F6">6 변론</a><a href="#F7">7 최종 투표</a><a href="#F8">8 키워드 맞히기</a><a href="#F9">9 결과</a><a href="#F10">10 이의제기</a></nav>
 ${[S1, S2, S3, S4, S5, S6, S7, S8, S9, S10].join('\n')}
@@ -397,7 +438,7 @@ b.addEventListener('click',function(){set(!document.body.classList.contains('ful
 var m=location.search.match(/[?&]f=([\\w-]+)/);if(m){document.body.classList.add('one');m[1].split(',').forEach(function(id){var e=document.getElementById(id);if(e)e.classList.add('show');});}
 // 넘침 검사: ?check 를 붙이면 프레임 밖으로 나간 화면을 빨갛게
 if(/[?&]check/.test(location.search)){var bad=[];document.querySelectorAll('.fr').forEach(function(f){var fr=f.getBoundingClientRect();var sc=f.classList.contains('pcf')&&!document.body.classList.contains('full')?1:1;f.querySelectorAll('.lc,.chat,.cin,.lf,.sl li,.pop,.pts li,.b').forEach(function(e){var r=e.getBoundingClientRect();if(r.bottom>fr.bottom+1||r.right>fr.right+1||r.top<fr.top-1){bad.push((f.closest('figure')||{}).id+' '+f.className+' '+e.className);e.style.outline='3px solid red';}});
-f.querySelectorAll('.lc').forEach(function(c){if(c.scrollHeight>c.clientHeight+1)bad.push((f.closest('figure')||{}).id+' '+f.className+' card inner overflow '+(c.scrollHeight-c.clientHeight));});});document.title='BAD '+bad.length+' :: '+bad.join(' | ');}
+f.querySelectorAll('.lm').forEach(function(m){var mr=m.getBoundingClientRect();Array.prototype.forEach.call(m.children,function(e){var r=e.getBoundingClientRect();if(r.top<mr.top-1||r.bottom>mr.bottom+1){bad.push((f.closest('figure')||{}).id+' '+f.className+' lm child overflow '+Math.round(Math.max(mr.top-r.top,r.bottom-mr.bottom)));e.style.outline='3px solid red';}});});f.querySelectorAll('.lc').forEach(function(c){if(c.scrollHeight>c.clientHeight+1)bad.push((f.closest('figure')||{}).id+' '+f.className+' card inner overflow '+(c.scrollHeight-c.clientHeight));});});document.title='BAD '+bad.length+' :: '+bad.join(' | ');}
 })();
 </script>
 </body>
