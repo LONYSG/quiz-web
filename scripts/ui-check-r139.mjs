@@ -1,0 +1,167 @@
+// =============================================================================
+// ★★★ R139 — 1부(찬종 12-04 피드백) · 2부(라이어 · 캐치 · 채팅) · 3부(업적) — `ui-check --r139=a,b,…`
+//   서버(ui-check.mjs 가 --r139 일 때 넣는다): GONGBANG=1 SOLO=1 BELT=1 SOLO_TEST_TIME_MS=30000 (+ R139_ENV='{"K":"V"}' 로 더)
+//   R139_TAG=before|after(기본 after) · 사진 docs/design/r139/<부>(SHOT_DIR) · 표 tmp/r139/<tag>-<part>.md
+//   부분: a 혼자 하기 포기
+// =============================================================================
+import { mkdirSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+
+const TAG = () => process.env.R139_TAG ?? 'after';
+
+export function table(ROOT, part, rows) {
+  const dir = path.join(ROOT, 'tmp', 'r139');
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(path.join(dir, `${TAG()}-${part}.md`), rows.join('\n') + '\n');
+}
+
+/** 스크롤 게이트 크기(5-1 · 지시서) — 휴대폰 셋 + PC 둘 */
+export const GATE_SIZES = [
+  { w: 360, h: 600, n: 'm360s', pc: false },
+  { w: 360, h: 640, n: 'm360g', pc: false },
+  { w: 390, h: 844, n: 'm390', pc: false },
+  { w: 1280, h: 720, n: 'pc', pc: true },
+  { w: 1536, h: 864, n: 'lap', pc: true },
+];
+
+/** 화면 전체 스크롤 0 (문서 높이 ≤ 화면) + 넘친 깊이 */
+export const SCROLL_JS = `JSON.stringify((() => { const se = document.scrollingElement; return { sh: se.scrollHeight, ih: innerHeight, sw: se.scrollWidth, iw: innerWidth, ok: se.scrollHeight <= innerHeight + 1 && se.scrollWidth <= innerWidth + 1 }; })())`;
+
+/** 요소 상자 */
+export const RECT = (sel) =>
+  `JSON.stringify((() => { const e = document.querySelector(${JSON.stringify(sel)}); if (!e) return null; const r = e.getBoundingClientRect(); return { x: Math.round(r.left * 10) / 10, y: Math.round(r.top * 10) / 10, w: Math.round(r.width * 10) / 10, h: Math.round(r.height * 10) / 10, b: Math.round(r.bottom * 10) / 10 }; })())`;
+
+/** 글 상자 중심 ↔ 칸 중심 차(가로 · 세로 · px) — 칸 안 글자(텍스트 노드 전체)의 상자 */
+export const CENTER_JS = (sel) => `JSON.stringify((() => {
+  const out = [];
+  for (const el of document.querySelectorAll(${JSON.stringify(sel)})) {
+    if (!el.getClientRects().length) continue;
+    const box = el.getBoundingClientRect();
+    if (box.width < 2 || box.height < 2) continue;
+    const cs = getComputedStyle(el);
+    const inner = { l: box.left + parseFloat(cs.borderLeftWidth) + parseFloat(cs.paddingLeft), r: box.right - parseFloat(cs.borderRightWidth) - parseFloat(cs.paddingRight), t: box.top + parseFloat(cs.borderTopWidth) + parseFloat(cs.paddingTop), b: box.bottom - parseFloat(cs.borderBottomWidth) - parseFloat(cs.paddingBottom) };
+    const rg = document.createRange();
+    rg.selectNodeContents(el);
+    const rs = [...rg.getClientRects()].filter((r) => r.width > 0 && r.height > 0);
+    if (!rs.length) continue;
+    const tl = Math.min(...rs.map((r) => r.left)), tr = Math.max(...rs.map((r) => r.right)), tt = Math.min(...rs.map((r) => r.top)), tb = Math.max(...rs.map((r) => r.bottom));
+    out.push({ text: (el.innerText || '').trim().slice(0, 24), dx: Math.round((((tl + tr) / 2) - ((box.left + box.right) / 2)) * 10) / 10, dy: Math.round((((tt + tb) / 2) - ((box.top + box.bottom) / 2)) * 10) / 10, w: Math.round(box.width), h: Math.round(box.height) });
+  }
+  return out;
+})())`;
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 1-A 혼자 하기 포기
+// ─────────────────────────────────────────────────────────────────────────────
+async function partA(ctx) {
+  const { browser, BASE, ROOT, sleep, record, newPage, touchDevice, signUp, realClick, snap } = ctx;
+  const J = async (P, js) => JSON.parse(await P.evaluate(js));
+  const rows = ['| 크기 | 문제 화면 스크롤 | 포기 단추(보통) | 한 번 누름 | 폭 같음 | 2초 뒤 풀림 | 두 번 → 해설(ms) | 해설 화면 스크롤 |', '|---|---|---|---|---|---|---|---|'];
+  const P = await newPage(browser, 'r139a', true);
+  await touchDevice(P, 1280, 720, false);
+  await signUp(P, 'r139a', `포기검사${Date.now().toString(36).slice(-3)}`);
+  for (const sz of GATE_SIZES) {
+    await touchDevice(P, sz.w, sz.h, !sz.pc);
+    if (sz.pc) await P.setViewport(sz.w, sz.h);
+    await P.goto(`${BASE}/`);
+    await P.waitFor("document.querySelector('[data-gb-solo]') !== null", 10000);
+    await sleep(400);
+    await realClick(P, '[data-gb-solo]');
+    await P.waitFor("document.querySelector('[data-solo-start]') !== null", 8000);
+    await sleep(300);
+    await realClick(P, '[data-solo-start]');
+    const okQ = await P.waitFor("document.querySelector('[data-solo-q]')?.dataset.soloPhase === 'question' && document.querySelector('[data-solo-giveup]') !== null", 15000);
+    if (!okQ) {
+      record(`★★★ R139 1-A 포기 단추가 뜬다 ${sz.n}`, false, '문제 · 단추 안 뜸');
+      continue;
+    }
+    await sleep(400);
+    const sc1 = await J(P, SCROLL_JS);
+    const b0 = await J(P, RECT('[data-solo-giveup]'));
+    const inp = await J(P, RECT('[data-solo-input]'));
+    record(`★★★ R139 1-A 문제 화면 스크롤 0 ${sz.w}×${sz.h}`, sc1.ok, JSON.stringify(sc1));
+    record(`★★ R139 1-A 포기 단추 높이 ≥ 40 · 화면 안 ${sz.n}`, b0 && b0.h >= 40 && b0.b <= sz.h, JSON.stringify(b0));
+    await snap(P, `a-giveup-idle-${TAG()}-${sz.w}x${sz.h}`);
+    // 한 번 누름 → "한 번 더 누르면 포기"(경고 색) · 폭 그대로
+    await realClick(P, '[data-solo-giveup]');
+    // 마우스를 단추 밖으로(PC 마우스 올림 꼴이 아니라 눌린 뒤 상태를 잰다)
+    await P.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 2, y: 2 });
+    await sleep(150);
+    const arm = await J(P, `JSON.stringify({ st: document.querySelector('[data-solo-giveup]')?.dataset.soloGiveup, txt: document.querySelector('[data-solo-giveup]')?.innerText.trim(), bg: getComputedStyle(document.querySelector('[data-solo-giveup]')).backgroundColor, focus: document.activeElement?.matches('[data-solo-input]') ?? false, phase: document.querySelector('[data-solo-q]')?.dataset.soloPhase })`);
+    const b1 = await J(P, RECT('[data-solo-giveup]'));
+    record(`★★★ R139 1-A 한 번 누름 = "한 번 더 누르면 포기" · 판 그대로 ${sz.n}`, arm.st === 'armed' && /한 번 더 누르면 포기/.test(arm.txt) && arm.phase === 'question', JSON.stringify(arm));
+    record(`★★ R139 1-A 누른 뒤 단추 폭 · 자리 그대로(±0.5) ${sz.n}`, b0 && b1 && Math.abs(b0.w - b1.w) <= 0.5 && Math.abs(b0.x - b1.x) <= 0.5 && Math.abs(b0.y - b1.y) <= 0.5, JSON.stringify({ b0, b1 }));
+    if (!sz.pc) record(`★ R139 1-A 누른 뒤에도 입력칸 초점(키보드가 내려가지 않음) ${sz.n}`, arm.focus, JSON.stringify(arm));
+    await snap(P, `a-giveup-armed-${TAG()}-${sz.w}x${sz.h}`);
+    // 2초 뒤 풀림
+    await sleep(2300);
+    const st2 = await P.evaluate("document.querySelector('[data-solo-giveup]')?.dataset.soloGiveup ?? 'none'");
+    record(`★★★ R139 1-A 2초 안에 다시 안 누르면 풀린다 ${sz.n}`, st2 === 'idle', st2);
+    // 두 번 누름(PC 는 Alt+S 두 번) → 해설
+    const t0 = Date.now();
+    if (sz.pc) {
+      await P.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 's', code: 'KeyS', modifiers: 1, windowsVirtualKeyCode: 83 });
+      await P.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 's', code: 'KeyS', modifiers: 1, windowsVirtualKeyCode: 83 });
+      await sleep(200);
+      const armK = await P.evaluate("document.querySelector('[data-solo-giveup]')?.dataset.soloGiveup ?? 'none'");
+      record(`★★ R139 1-A Alt+S 한 번 = 한 번 누름과 같다 ${sz.n}`, armK === 'armed', armK);
+      await P.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 's', code: 'KeyS', modifiers: 1, windowsVirtualKeyCode: 83 });
+      await P.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 's', code: 'KeyS', modifiers: 1, windowsVirtualKeyCode: 83 });
+    } else {
+      await realClick(P, '[data-solo-giveup]');
+      await sleep(120);
+      await realClick(P, '[data-solo-giveup]');
+    }
+    const okR = await P.waitFor("document.querySelector('[data-solo-reveal]') !== null", 5000);
+    const ms = Date.now() - t0;
+    const rv = await J(P, `JSON.stringify({ verdict: document.querySelector('.solo-verdict')?.innerText.trim(), lives: document.querySelector('[data-lives]')?.dataset.lives, reveal: document.querySelector('[data-solo-reveal]')?.dataset.soloReveal })`);
+    record(`★★★ R139 1-A 두 번 → 해설("포기" · 목숨 2) ${sz.n}`, okR && rv.verdict === '포기' && rv.lives === '2', JSON.stringify({ ms, ...rv }));
+    await sleep(400);
+    const sc2 = await J(P, SCROLL_JS);
+    record(`★★★ R139 1-A 해설 화면 스크롤 0 ${sz.w}×${sz.h}`, sc2.ok, JSON.stringify(sc2));
+    await snap(P, `a-giveup-reveal-${TAG()}-${sz.w}x${sz.h}`);
+    rows.push(`| ${sz.w}×${sz.h} | ${sc1.sh}/${sc1.ih} ${sc1.ok ? '✓' : '✗'} | ${b0?.w}×${b0?.h} | ${arm.st} | ${b0 && b1 && Math.abs(b0.w - b1.w) <= 0.5 ? '✓' : '✗'} | ${st2} | ${ms} | ${sc2.sh}/${sc2.ih} ${sc2.ok ? '✓' : '✗'} |`);
+    void inp;
+    // 판 끝내기(다음 크기를 새 판으로)
+    await P.evaluate("document.querySelector('.solo-quit')?.click()");
+    await sleep(300);
+    await P.evaluate("[...document.querySelectorAll('.confirm-modal button')].find((b) => b.innerText.includes('그만하기'))?.click()");
+    await sleep(800);
+  }
+  // 휴대폰 키보드가 올라온 높이(360×600 의 키보드 ≈ 260 → 360×340 · 390×844 → 390×584): 포기 단추 · 입력칸이 보인다
+  for (const [w, h, fw, fh] of [[360, 340, 360, 600], [390, 584, 390, 844]]) {
+    await touchDevice(P, fw, fh, true);
+    await P.goto(`${BASE}/`);
+    await P.waitFor("document.querySelector('[data-gb-solo]') !== null", 10000);
+    await sleep(300);
+    await realClick(P, '[data-gb-solo]');
+    await P.waitFor("document.querySelector('[data-solo-start]') !== null", 8000);
+    await realClick(P, '[data-solo-start]');
+    await P.waitFor("document.querySelector('[data-solo-giveup]') !== null", 15000);
+    // 키보드가 올라온 것처럼 높이만 줄인다(문제가 뜬 뒤)
+    await touchDevice(P, w, h, true);
+    await sleep(500);
+    // 휴대폰 브라우저는 자판이 뜨면 초점 받은 입력칸이 보이게 화면을 올린다(혼자 하기는 보이는 영역 맞춤을 쓰지 않는다 — 지금 그대로).
+    // → 입력칸이 보일 때 포기 단추도 같이 보이는가 = (입력칸 아래 끝 − 단추 위 끝) ≤ 보이는 높이 · 입력칸을 보이게 올린 뒤 둘 다 화면 안
+    await P.evaluate("document.querySelector('[data-solo-input]')?.scrollIntoView({ block: 'end' })");
+    await sleep(200);
+    const fit = await J(P, `JSON.stringify((() => { const r = (s) => document.querySelector(s)?.getBoundingClientRect(); const g = r('[data-solo-giveup]'), i = r('[data-solo-input]'); return { gTop: g && Math.round(g.top), iBottom: i && Math.round(i.bottom), span: g && i && Math.round(i.bottom - g.top), h: innerHeight, ok: !!g && !!i && i.bottom - g.top <= innerHeight && g.top >= -1 && i.bottom <= innerHeight + 1 }; })())`);
+    record(`★★★ R139 1-A 키보드 높이 ${w}×${h} — 포기 단추 · 입력칸이 보인다`, fit.ok, JSON.stringify(fit));
+    await snap(P, `a-giveup-kbd-${TAG()}-${w}x${h}`);
+    rows.push(`| 키보드 ${w}×${h} | — | 단추 위 ~ 입력 아래 ${fit.span}px / 보이는 높이 ${fit.h} ${fit.ok ? '✓' : '✗'} | | | | | |`);
+    await P.evaluate("document.querySelector('.solo-quit')?.click()");
+    await sleep(300);
+    await P.evaluate("[...document.querySelectorAll('.confirm-modal button')].find((b) => b.innerText.includes('그만하기'))?.click()");
+    await sleep(800);
+  }
+  table(ROOT, 'a', rows);
+  P.close();
+}
+
+export async function r139Flow(ctx, partArg) {
+  const parts = partArg.split(',');
+  for (const p of parts) {
+    if (p === 'a') await partA(ctx);
+    else ctx.record(`R139 — 모르는 부분 ${p}`, false);
+  }
+}

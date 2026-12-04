@@ -221,10 +221,12 @@ export function useSolo(socket: Socket, resume: boolean, serverNow: () => number
   const away = useCallback((n: number) => socket.emit('solo.away', { n }), [socket]);
   const quit = useCallback(() => socket.emit('solo.quit', {}), [socket]);
   const item = useCallback((n: number, kind: SoloItemKind) => socket.emit('solo.item', { n, kind }), [socket]);
+  // ★★★ R139 1-A — 포기(목숨 −1 · 서버가 시간 초과 길로 끝낸다)
+  const giveup = useCallback((n: number) => socket.emit('solo.giveup', { n }), [socket]);
   const next = useCallback((n: number, skip = false) => socket.emit('solo.next', skip ? { n, skip: true } : { n }), [socket]);
   const reset = useCallback(() => setS(INIT), []);
   // ★★★ R128 D — 해설 때 일시정지(단추 · Alt+P · 화면 밖 · 유튜브 링크) · 이어 하기
   const pause = useCallback((n: number, why: 'button' | 'away' | 'link') => socket.emit('solo.pause', { n, why }), [socket]);
   const resumePaused = useCallback(() => socket.emit('solo.resume', {}), [socket]);
-  return { s, start, answer, away, quit, item, next, reset, pause, resumePaused };
+  return { s, start, answer, away, quit, item, giveup, next, reset, pause, resumePaused };
 }

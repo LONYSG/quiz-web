@@ -35,6 +35,7 @@ import { usePopup } from './popup.js';
 import type { ChatView, QuestionView, ResolutionView, SkipView } from './useRoom.js';
 import Icon from './Icon.js';
 import { Lock, PartyPopper, SkipForward, Undo2 } from 'lucide-react';
+import SkipButton from './SkipButton.js';
 import { SongAnswerInfo, SongPlay, useSongMusicQuiet } from './SongStage.js';
 import { euroParticle } from './josa.js';
 import GradeDots from './GradeDots.js';
@@ -442,15 +443,16 @@ export default function Question({
           )}
           {active && skip && (
             <div className="skip-box">
-              <button
-                type="button"
-                className={skip.selfVoted ? 'skip-btn voted' : 'skip-btn'}
+              {/* ★★★ R139 1-A — 부품 하나(SkipButton) · 혼자 하기 포기와 같이 쓴다 */}
+              <SkipButton
+                icon={skip.selfVoted ? Undo2 : SkipForward}
+                label={skip.selfVoted ? '취소' : '넘기기'}
+                alt={['넘기기', '취소']}
+                tone={skip.selfVoted ? 'voted' : 'normal'}
                 disabled={skip.threshold === null}
-                aria-pressed={skip.selfVoted}
+                pressed={skip.selfVoted}
                 onClick={() => sendSkipVote(!skip.selfVoted)}
-              >
-                <Icon icon={skip.selfVoted ? Undo2 : SkipForward} /> {skip.selfVoted ? '취소' : '넘기기'}
-              </button>
+              />
               {skip.threshold === null ? (
                 <span className="skip-status note dim">혼자선 투표 불가</span>
               ) : (

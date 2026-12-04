@@ -310,6 +310,9 @@ export function soloRunPoints(a: { correct: number; skipped?: number; videoCorre
 }
 /** ★★★ R128 D — 해설 때 일시정지 단축키(PC · 지금 단축키와 안 겹침) */
 export const SOLO_PAUSE_KEY = 'Alt+P';
+/** ★★★ R139 1-A — 포기 단추: 처음 누른 뒤 "한 번 더 누르면 포기"가 떠 있는 시간 · 단축키(같이 하기 넘기기와 같다) */
+export const SOLO_GIVEUP_ARM_MS = 2000;
+export const SOLO_GIVEUP_KEY = 'Alt+S';
 
 export interface SoloQuestionView {
   /** 이 판의 몇 번째 문제(1부터) — 답 · 나감 신호에 같이 보낸다(늦게 온 답을 버린다) */
@@ -363,6 +366,8 @@ export interface SoloResultView {
   points?: number;
   /** ★★★ R128 D — 해설 때 멈췄다(멈춘 때 · 서버 시계) — 이어 하면 없어진다 */
   pausedAt?: number | null;
+  /** ★★★ R139 1-A — 포기 단추로 끝냈다(end 는 'timeout' 그대로 — 화면 글만 "포기") */
+  giveup?: boolean;
 }
 
 export interface SoloWrongView {

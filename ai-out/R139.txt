@@ -1,0 +1,53 @@
+===========================================
+ROUND: R139
+DATE: 2026-12-05 ~ (데스크탑 · 한 번에 길게 도는 판)
+TASK: 0부(DB 도구 확인) → 1부(12-04 피드백 A~I) → 2부(라이어 · 캐치 · 채팅 A~E) → 3부(업적 · 라이어 제시어 점검)
+STATUS: 진행 중 — 아래 한눈 표의 마지막 ✓ 다음 절부터 이어 한다
+===========================================
+
+━━ 한눈 표(부 · 절 · ✓/못 함 · 커밋) ━━
+| 부 | 절 | 상태 | 커밋 |
+|---|---|---|---|
+| 0부 | DB 도구 확인 · ops 상태 줄 | ✓ | fc131958 |
+| 1부 | A 혼자 하기 포기 단추 | ✓ | (이 절 커밋) |
+| 1부 | B 미니게임 연습 지움 | | |
+| 1부 | C 노래 ↔ 퀴즈 설정 따로 | | |
+| 1부 | D 뽑기 캡슐 빛 잔상 | | |
+| 1부 | E 반응속도 테스트 · 미니게임 가운데 | | |
+| 1부 | F 노래 연도 딱지 · 결과 순위표만 | | |
+| 1부 | G 방 관리 로비에서 | | |
+| 1부 | H 첫 화면 연락처 줄 | | |
+| 1부 | I 옛 검사 손질 | | |
+| 1부 | 점검 | | |
+| 2부 | A~E | | |
+| 3부 | A~C | | |
+
+━━ 0부 ━━
+- 데스크탑(Windows 10 IoT LTSC 2021 · WSL 2 docker): `npm run db:up` → quiz-web-db healthy · quizweb_dev(문항 10095) · quizweb_test 있음 · docker-bin = wsl 길.
+- typecheck · vitest 948 통과 · build · 봇 lobby 39/39 — 데스크탑에서 도구가 다 돈다.
+- 고친 것: `scripts/ops.mjs` 상태 줄의 `docker info` · `docker inspect`(셸 · Windows docker) → docker-bin(셸 없이 인자 배열). 데스크탑에서 "Docker 꺼짐"으로 잘못 나오던 길. 잰 값: dockerVia()=wsl · info 0 · inspect = healthy. play.mjs 는 건드리지 않음.
+- 커밋하지 않은 것: package-lock.json(데스크탑 npm install 이 libc 칸을 지운 것 — 코드 변경 아님 · 손대지 않음).
+
+━━ 1부 ━━
+
+▶ 1-A 혼자 하기 — 포기 단추
+- 원인(지금 동작): 모르는 문제는 마감 + 0.3초까지 기다려야 끝난다 — `server/src/solo/engine.ts` nextQuestion 의 setTimeout(limitMs + GRACE) → resolve('timeout') 하나뿐. 넘기기 아이템(solo.item skip)은 목숨 그대로 · 10P.
+- 만든 것
+  · 서버 `solo.giveup { n }` → `soloGiveup` → **resolve(run, 'timeout')** 그대로(새 판정 갈래 없음 · 목숨 −1 · 틀린 문제 목록 · 해설 흐름 · 끝 판정 같음). 결과 꼴에 `giveup: true` 만 더함(화면 글 "포기").
+  · solo_answers.end 는 CHECK 로 묶여 있어 **'timeout' 으로 적고**, 포기 수는 solo_runs.flags.giveups 로 가른다(1부 마이그레이션 없음 · 지시대로 한 줄).
+  · 화면: 같이 하기 넘기기 단추를 부품 하나(`client/src/SkipButton.tsx`)로 빼서 둘이 같이 쓴다 — 같은 꼴(button.skip-btn) · 같은 아이콘(SkipForward ▷|) · 같은 단축키 Alt+S. 자리 = 문제 카드 맨 아래 줄 왼쪽(같이 하기 넘기기 줄과 같은 꼴 action-bar q-foot). 혼자라 표 동그라미 없음.
+  · 두 번 누르기: 처음 누르면 2초 동안 "한 번 더 누르면 포기"(경고 색 --warn) · 그 안에 다시 눌러야 된다 · 창 없음 · 마지막 목숨도 같다. 단추 폭은 두 글 중 긴 쪽으로 미리 잡는다(글이 바뀌어도 폭 · 자리 0px 차 — docs/27 §1).
+  · 누를 때 입력칸 초점을 지킨다(onMouseDown preventDefault — 휴대폰 자판이 내려가지 않게 · 같이 하기 넘기기 단추에도 같이 붙음).
+  · 넘기기 아이템(10P · 목숨 그대로)은 그대로 — 아이템 줄(입력칸 아래)에 있고 포기는 카드 안 맨 아래 줄. 아이템 단축키 Alt+1·2·3 · 일시정지 Alt+P — Alt+S 와 겹치지 않음.
+- 잰 값
+  · 봇 r139a 15/15: 포기 → 결과 64 · 50 · 65ms(같은 PC) · 목숨 3 → 2 → 1 → 0 = 판 끝(lives) · 같은 문제 두 번 = 결과 하나 · 넘기기 아이템 = skip · 목숨 3 · DB end = skip,timeout,timeout,timeout · flags.giveups = 3 · 시간 초과 길은 giveup 없음.
+  · vitest `server/src/solo/giveup.test.ts` 3개(포기 = 시간 초과 길 · 목숨 0 판 끝 · 마감 뒤 거부).
+  · ui-check --r139=a 43/43(표 `tmp/r139/after-a.md`):
+    | 크기 | 문제 화면 스크롤 | 포기 단추 | 한 번 누름 | 폭 같음 | 2초 뒤 풀림 | 두 번 → 해설(ms · 클릭 둘 + 120ms 포함) | 해설 화면 스크롤 |
+    | 360×600 | 600/600 ✓ | 174×44 | armed | ✓ | idle | 648 | ✓ |
+    | 360×640 | 640/640 ✓ | 174×44 | armed | ✓ | idle | 635 | ✓ |
+    | 390×844 | 844/844 ✓ | 174×44 | armed | ✓ | idle | 633 | ✓ |
+    | 1280×720 | ✓ | 248×44 | armed | ✓ | idle | 380(Alt+S 두 번) | ✓ |
+    | 1536×864 | ✓ | 266×44 | armed | ✓ | idle | 378(Alt+S 두 번) | ✓ |
+    자판이 뜬 높이(360×340 · 390×584): 입력칸이 보이게 올린 화면에 포기 단추도 같이 보임(단추 위 ~ 입력 아래 127px).
+  · 사진 docs/design/r139/1부/a-giveup-{idle,armed,reveal,kbd}-after-*.png

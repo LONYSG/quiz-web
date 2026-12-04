@@ -101,7 +101,7 @@ interface SoloRun {
   recent: Set<string>;
   shownNorm: string;
   wrongs: SoloWrongView[];
-  flags: { fast: number; away: number; awayBetween: number; repeats: number; gradeFallback: number; reconnects: number; pauses: number; pausedMs: number; restored: number };
+  flags: { fast: number; away: number; awayBetween: number; repeats: number; gradeFallback: number; reconnects: number; pauses: number; pausedMs: number; restored: number; giveups?: number };
   /** ★★★ R128 — 맞힌 그때 기출이었던 문제 수(판 끝 포인트 덤) */
   videoCorrect: number;
   /** ★★★ R128 D — 해설 때 멈춤(멈춘 때 · 까닭) · null = 안 멈춤 */
@@ -504,6 +504,20 @@ export function soloAway(accountId: string, n: number): void {
   }
 }
 
+/**
+ * ★★★ R139 1-A — 포기(찬종 12-04 "라이프 하나 깎고 다음문제 넘어가는 버튼") — 시간 초과 길을 그대로 쓴다(새 판정 갈래 없음).
+ *   목숨 −1 · 틀린 문제 목록 · 해설 흐름 = 시간 초과와 같다. solo_answers.end 는 CHECK 로 묶여 있어 'timeout' 으로 적고
+ *   판 기록 flags.giveups 로 가른다(1부는 마이그레이션 없음 — 보고에 한 줄). 화면 글만 "포기"(view.giveup).
+ */
+export function soloGiveup(accountId: string, n: number, now = Date.now()): 'ok' | 'bad' {
+  const run = runs.get(accountId);
+  const c = run?.cur;
+  if (!run || !c || c.n !== n || c.resolved || now > c.endsAt + SOLO.GRACE_MS) return 'bad';
+  run.flags.giveups = (run.flags.giveups ?? 0) + 1;
+  resolve(run, 'timeout', now, true);
+  return 'ok';
+}
+
 export function soloQuit(accountId: string): boolean {
   const run = runs.get(accountId);
   if (!run) return false;
@@ -532,7 +546,7 @@ function answerRow(run: SoloRun, c: SoloQ, end: SoloAnswerRow['end'], ms: number
   };
 }
 
-function resolve(run: SoloRun, end: SoloQuestionEnd, now = Date.now()): void {
+function resolve(run: SoloRun, end: SoloQuestionEnd, now = Date.now(), giveup = false): void {
   const c = run.cur;
   if (!c || c.resolved) return;
   c.resolved = true;
@@ -570,6 +584,7 @@ function resolve(run: SoloRun, end: SoloQuestionEnd, now = Date.now()): void {
     // ★★★ R128 — 유튜브 기출 영상 줄(정답 뒤) · 이 문제로 받은 포인트(맞힘 1 · 기출 맞힘 2)
     video: c.video ? videoRevealView(c.video) : null,
     points: ok ? (c.video ? VIDEO_POINTS : SOLO_POINTS_PER_CORRECT) : 0,
+    ...(giveup ? { giveup: true } : {}),
   };
   run.last = view;
   emit(run, 'solo.result', view);

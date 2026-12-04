@@ -1,7 +1,7 @@
 // =============================================================================
 // ★★★ R118 (docs/24 4절) — 혼자 하기 소켓 이벤트. 스위치 SOLO 가 꺼져 있으면 전부 거절(INVALID_STATE) — 오늘과 같다.
 //
-//   화면 → 서버: solo.start { items?, royal? }(★★ R129 왕도는 있다) · solo.answer { n, text } · solo.away { n } · solo.quit {} · solo.sync {} · ★ R123 solo.item { n, kind } · solo.next { n, skip? }(R126 skip = 곧바로 다음 문제)
+//   화면 → 서버: solo.start { items?, royal? }(★★ R129 왕도는 있다) · solo.answer { n, text } · solo.away { n } · solo.quit {} · solo.sync {} · ★ R123 solo.item { n, kind } · solo.next { n, skip? }(R126 skip = 곧바로 다음 문제) · ★★★ R139 solo.giveup { n }(포기 = 시간 초과 길)
 //   서버 → 화면: solo.started { lives, firstAt }(★ R124 카운트다운 끝 · 첫 문제가 나가는 때) · solo.question · solo.result · solo.end · solo.state(다시 붙음) · solo.none(도는 판 없음) ·
 //               ★ R123 solo.wrong { n }(틀린 답 즉시) · solo.item { n, kind, text, items } · solo.count { n, countAt, nextAt }(해설 중 Enter)
 //   ★★★ R128 D — 화면 → 서버: solo.pause { n, why }(해설 때만) · solo.resume {} / 서버 → 화면: solo.paused { n, pausedAt, why } · solo.resumed { firstAt, lives, correct } ·
@@ -14,7 +14,7 @@ import { SOLO, isSoloItemKind, soloItemCounts, type SoloItemCounts, type SoloIte
 import { config } from '../config.js';
 import { getRoomOfAccount } from '../rooms/registry.js';
 import { on, parseObject, sayError, type SocketData } from '../socket/guard.js';
-import { attachSoloOrPaused, isPauseWhy, soloAnswer, soloAway, soloItem, soloNext, soloPause, soloQuit, soloResume, startSolo } from './engine.js';
+import { attachSoloOrPaused, isPauseWhy, soloAnswer, soloAway, soloGiveup, soloItem, soloNext, soloPause, soloQuit, soloResume, startSolo } from './engine.js';
 
 const OFF = '혼자 하기가 아직 열리지 않았어요.';
 const nOf = (obj: Record<string, unknown> | null): number | null => (obj && typeof obj.n === 'number' && Number.isInteger(obj.n) && obj.n > 0 && obj.n < 100_000 ? obj.n : null);
@@ -76,6 +76,22 @@ export function registerSoloHandlers(socket: Socket): void {
     ({ session, payload }) => {
       if (!config.solo) return;
       soloAway(session.accountId, payload.n);
+    },
+  );
+
+  // ★★★ R139 1-A — 포기(목숨 −1 · 시간 초과 길) — 문제 푸는 중만 · n 이 지금 문제와 다르면 버린다
+  on<{ n: number }>(
+    socket,
+    'solo.giveup',
+    {
+      parse: (raw) => {
+        const n = nOf(parseObject(raw));
+        return n === null ? null : { n };
+      },
+    },
+    ({ session, payload }) => {
+      if (!config.solo) return;
+      soloGiveup(session.accountId, payload.n, Date.now());
     },
   );
 

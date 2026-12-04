@@ -31,6 +31,8 @@ import {
   SOLO_POINTS_PER_CORRECT,
   SOLO_ITEM_MAX,
   SOLO_PAUSE_KEY,
+  SOLO_GIVEUP_ARM_MS,
+  SOLO_GIVEUP_KEY,
   SOLO_ROYAL_LABEL,
   SOLO_ROYAL_MIN_COLOR,
   NO_SOLO_ITEMS,
@@ -60,6 +62,7 @@ import { useShortcuts } from '../shortcuts.js';
 import { isMobileUi } from '../uiMode.js';
 import { BeltOf } from '../gongbang/Belt.js';
 import { fetchSoloMe, useSolo } from './useSolo.js';
+import SkipButton from '../SkipButton.js';
 import GradeDots from '../GradeDots.js';
 import { VideoBadge, VideoBurst, VideoLine } from '../VideoBits.js';
 
@@ -242,7 +245,7 @@ function BeltTable({ me, onClose }: { me: SoloMeView; onClose: () => void }) {
 }
 
 export default function SoloScreen({ socket, serverNow, resume, onClose, initialMe = null, onMe }: Props) {
-  const { s, start, answer, away, quit, item, next, reset, pause, resumePaused } = useSolo(socket, resume, serverNow);
+  const { s, start, answer, away, quit, item, giveup, next, reset, pause, resumePaused } = useSolo(socket, resume, serverNow);
   const belt = siteInfo().belt;
   const [me, setMe] = useState<SoloMeView | null>(initialMe);
   const [draft, setDraft] = useState('');
@@ -465,6 +468,26 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
   useShortcuts(
     SOLO_ITEMS.map((it) => ({ combo: `Alt+${it.key}`, fkey: null, label: it.label, when: s.phase === 'play', run: () => fireItem(it.kind), hideInList: true })),
   );
+
+  // ★★★ R139 1-A — 포기(목숨 −1 · 바로 해설) — 실수로 목숨을 잃지 않게 두 번: 처음 누르면 2초 동안 "한 번 더 누르면 포기"(경고 색) · 그 안에 다시 눌러야 된다
+  //   창을 띄우지 않는다(시간이 흐르는 판) · 마지막 목숨에서도 같다 · 단축키 = 같이 하기 넘기기와 같은 Alt+S
+  const [giveArm, setGiveArm] = useState(0);
+  const [giveSent, setGiveSent] = useState(0);
+  useEffect(() => {
+    if (!giveArm) return undefined;
+    const id = window.setTimeout(() => setGiveArm(0), SOLO_GIVEUP_ARM_MS);
+    return () => window.clearTimeout(id);
+  }, [giveArm]);
+  const pressGiveup = () => {
+    if (!q || !active || giveSent === q.n) return;
+    if (giveArm === q.n) {
+      setGiveArm(0);
+      setGiveSent(q.n);
+      giveup(q.n);
+    } else setGiveArm(q.n);
+    inputRef.current?.focus({ preventScroll: true });
+  };
+  useShortcuts([{ combo: SOLO_GIVEUP_KEY, fkey: null, label: '포기', when: active, run: pressGiveup, hideInList: true }]);
 
   const remain = q ? Math.max(0, q.endsAt - now) : 0;
   const ratio = q ? Math.max(0, Math.min(1, remain / q.limitMs)) : 0;
@@ -737,7 +760,7 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
 
   // ── 진행(안 A) · 해설 · 카운트
   const last = s.last;
-  const verdict = last ? (last.ok ? '정답!' : last.end === 'skip' ? '넘겼어요' : last.end === 'away' ? '화면을 벗어났어요' : '시간 끝') : '';
+  const verdict = last ? (last.ok ? '정답!' : last.end === 'skip' ? '넘겼어요' : last.end === 'away' ? '화면을 벗어났어요' : last.giveup ? '포기' : '시간 끝') : '';
   return (
     <div className="solo-screen solo-play" data-solo="play">
       <div className="solo-bar">
@@ -800,6 +823,23 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
                 <div className="q-timebar" aria-hidden="true">
                   <div className={`q-timebar-fill${urgent ? ' urgent' : ''}`} style={{ transform: `scaleX(${ratio})` }} />
                 </div>
+                {/* ★★★ R139 1-A — 포기 = 같이 하기 넘기기 투표 자리(카드 맨 아래 줄 왼쪽) · 같은 부품 · 같은 아이콘 · 혼자라 표 동그라미 없음 */}
+                {active && (
+                  <div className="action-bar q-foot solo-q-foot" data-q-foot="active">
+                    <div className="skip-box">
+                      <SkipButton
+                        icon={SkipForward}
+                        label={giveArm === q.n ? '한 번 더 누르면 포기' : '포기'}
+                        alt={['포기', '한 번 더 누르면 포기']}
+                        tone={giveArm === q.n ? 'confirm' : 'normal'}
+                        disabled={giveSent === q.n}
+                        kbd={mobile ? null : SOLO_GIVEUP_KEY}
+                        onClick={pressGiveup}
+                        data={{ 'data-solo-giveup': giveArm === q.n ? 'armed' : 'idle' }}
+                      />
+                    </div>
+                  </div>
+                )}
               </>
             )}
             {/* ★★★ R135 B(찬종 12-01 사진 4 · 5 — 샘플 B-2 + B-멈춤) — 단추 줄 하나: 왼쪽 보조 · 오른쪽 주 단추(남은 폭) · 둘 다 44px.

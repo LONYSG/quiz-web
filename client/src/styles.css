@@ -13705,3 +13705,16 @@ button.pop-back {
 :where(.ui-mobile) .room[data-state='DRAW'] .draw-head > .draw-hints-inline { flex-shrink: 1; }
 /* 폭 가득 — 휴대폰 캐치 방은 바깥 여백도 줄인다(360 폭 그림판 ≈ 330) */
 :where(.ui-mobile) .wrap:has(.room[data-state='DRAW']) { padding-left: 2px; padding-right: 2px; }
+
+/* =============================================================================
+   ★★★ R139 1-A — 넘기기 단추 부품(SkipButton.tsx) — 같이 하기 넘기기 투표 · 혼자 하기 포기
+   · 글이 바뀌어도 폭 그대로: 바뀔 글을 한 칸(grid 1/1)에 겹치고 지금 글만 보인다
+   · confirm = "한 번 더 누르면 포기"(경고 색 · 2초)
+   ============================================================================= */
+button.skip-btn .skip-btn-label { display: inline-grid; justify-items: center; }
+button.skip-btn .skip-btn-label > span { grid-area: 1 / 1; white-space: nowrap; }
+button.skip-btn .skip-btn-label > .skip-btn-alt { visibility: hidden; }
+button.skip-btn.confirm { background: var(--warn); border-color: var(--warn); color: #fff; }
+/* 혼자 하기 문제 카드 맨 아래 줄 = 같이 하기 넘기기 줄과 같은 자리 · 같은 꼴(action-bar q-foot) · 해설 단추 줄과 같은 높이 44 */
+.question-card.solo-q .action-bar.q-foot.solo-q-foot { margin-top: var(--gap-block); }
+.question-card.solo-q .action-bar.q-foot.solo-q-foot button.skip-btn { height: 44px; min-height: 44px; }

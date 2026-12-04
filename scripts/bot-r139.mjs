@@ -1,0 +1,86 @@
+// =============================================================================
+// ★★★ R139 봇 시나리오(bot.mjs 가 부른다 · SCENARIOS.r139a · …)
+//   r139a  1-A 혼자 하기 포기 — 포기 → 해설까지 ms(시간 초과 길과 견줌) · 목숨 3 → 2 → 1 → 판 끝 · 넘기기 아이템(목숨 그대로)과 같이 ·
+//          DB solo_answers end = timeout · solo_runs.flags.giveups
+//          (서버 = SOLO_TEST_TIME_MS 6초 · SOLO_TEST_NEXT_MS 150)
+// =============================================================================
+
+export function makeR139({ makeBots, withDb, sleep, expect, expectTrue, log }) {
+  const idOf = async (bot) => withDb(async (c) => (await c.query(`SELECT id::text AS id FROM accounts WHERE login_id = $1`, [bot.loginId])).rows[0]?.id ?? null);
+
+  async function r139a() {
+    log('시나리오 r139a — ★★★ R139 1-A 혼자 하기 포기(시간 초과 길 · 목숨 −1 · 아이템 넘기기와 따로)');
+    const [a] = await makeBots(1);
+    const aId = await idOf(a);
+    await withDb(async (c) => {
+      await c.query(`DELETE FROM solo_runs WHERE account_id = $1`, [aId]);
+      await c.query(`INSERT INTO point_grants (account_id, amount, reason, note) VALUES ($1, 100, 'admin', 'bot r139a')`, [aId]);
+    });
+    await a.connect();
+    a.leave?.();
+    await sleep(300);
+
+    const from = a.mark();
+    a.socket.emit('solo.start', { items: { hint: 0, initial: 0, skip: 1 } });
+    const nextQ = async (k) => {
+      await a.waitFor(() => a.since(from, 'solo.question').length >= k || a.since(from, 'solo.end').length > 0, 15000, `${k}번째 문제`);
+      return a.since(from, 'solo.question')[k - 1];
+    };
+    const resultOf = async (n) => {
+      await a.waitFor(() => a.since(from, 'solo.result').some((r) => r.n === n), 8000, `${n}번 결과`);
+      return a.since(from, 'solo.result').find((r) => r.n === n);
+    };
+    // ① 넘기기 아이템(목숨 그대로) — 포기와 다른 길
+    const q1 = await nextQ(1);
+    a.socket.emit('solo.item', { n: q1.n, kind: 'skip' });
+    const r1 = await resultOf(q1.n);
+    expectTrue('★ 넘기기 아이템 = end skip · 목숨 3 그대로(포기와 따로)', r1.end === 'skip' && r1.lives === 3 && !r1.giveup, JSON.stringify({ end: r1.end, lives: r1.lives }));
+    // ② 포기 세 번 — 목숨 3 → 2 → 1 → 0(판 끝) · 포기 → 결과 ms
+    const ms = [];
+    for (let k = 2; k <= 4; k += 1) {
+      const q = await nextQ(k);
+      await sleep(400);
+      const t0 = performance.now();
+      a.socket.emit('solo.giveup', { n: q.n });
+      const r = await resultOf(q.n);
+      ms.push(Math.round(performance.now() - t0));
+      expectTrue(`★★★ 포기 ${k - 1}번째 — 틀림 · end timeout · giveup 표시 · 목숨 ${4 - k + 0}`, r.ok === false && r.end === 'timeout' && r.giveup === true && r.lives === 4 - k + 0, JSON.stringify({ end: r.end, giveup: r.giveup, lives: r.lives }));
+      expectTrue(`★ 포기 ${k - 1}번째 — 정답 · 해설을 보여 준다(해설 흐름 그대로)`, typeof r.answer === 'string' && r.answer.length > 0 && 'explanation' in r, r.answer);
+      if (k < 4) {
+        // 같은 문제에 두 번 — 버린다(목숨이 두 번 깎이지 않음)
+        a.socket.emit('solo.giveup', { n: q.n });
+        await sleep(200);
+        expect(`★ 같은 문제 포기 두 번 → 결과 하나`, a.since(from, 'solo.result').filter((x) => x.n === q.n).length, 1);
+      }
+    }
+    log(`  포기 → 결과(ms): ${ms.join(' · ')}`);
+    expectTrue('★★ 포기 → 해설 뜨기까지 300ms 안(같은 PC · 서버가 시간 초과 길로 곧바로)', Math.max(...ms) <= 300, ms.join(','));
+    await a.waitFor(() => a.since(from, 'solo.end').length > 0, 8000, '판 끝');
+    const end = a.since(from, 'solo.end')[0];
+    expectTrue('★★★ 마지막 목숨에서 포기 → 판 끝(lives) · 틀린 문제 셋(포기 셋)', end.reason === 'lives' && end.wrongs.length === 3 && end.wrongs.every((w) => w.end === 'timeout'), JSON.stringify({ reason: end.reason, w: end.wrongs.length }));
+    expectTrue('★ 아이템 — 넘기기 1 씀 · 돌려받음 0', end.items?.used?.skip === 1 && end.items?.refunded === 0, JSON.stringify(end.items));
+    const db = await withDb(async (c) => {
+      const run = (await c.query(`SELECT id, end_reason, flags FROM solo_runs WHERE account_id = $1 ORDER BY id DESC LIMIT 1`, [aId])).rows[0];
+      const ans = (await c.query(`SELECT n, "end" FROM solo_answers WHERE run_id = $1 ORDER BY n`, [run.id])).rows;
+      return { run, ans };
+    });
+    expectTrue('★★ DB solo_answers — skip 1 · timeout 3(포기는 timeout 으로 적는다 · 1부 마이그레이션 없음)', db.ans.map((x) => x.end).join(',') === 'skip,timeout,timeout,timeout', db.ans.map((x) => x.end).join(','));
+    expectTrue('★★ DB solo_runs.flags.giveups = 3(포기를 가르는 칸)', db.run.flags?.giveups === 3 && db.run.end_reason === 'lives', JSON.stringify(db.run.flags));
+
+    // ③ 시간 초과 길과 견줌 — 마감 + 0.3초 뒤 서버가 보낸 결과의 늦음(같은 resolve)
+    const f2 = a.mark();
+    a.socket.emit('solo.start', {});
+    await a.waitFor(() => a.since(f2, 'solo.question').length > 0, 15000, '견줌 판 첫 문제');
+    const tq = a.since(f2, 'solo.question')[0];
+    await a.waitFor(() => a.since(f2, 'solo.result').length > 0, 12000, '시간 초과');
+    const tr = a.since(f2, 'solo.result')[0];
+    expectTrue('★ 시간 초과 = end timeout · giveup 없음 · 목숨 2(같은 길)', tr.end === 'timeout' && !tr.giveup && tr.lives === 2, JSON.stringify({ end: tr.end, g: tr.giveup }));
+    log(`  시간 초과 결과: 문제 한도 ${tq.limitMs}ms(+여유 300) 뒤 서버가 곧바로 보냄`);
+    a.socket.emit('solo.quit', {});
+    await a.waitFor(() => a.since(f2, 'solo.end').length > 0, 6000, '견줌 판 끝');
+    a.close?.();
+    return true;
+  }
+
+  return { r139a };
+}
