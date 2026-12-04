@@ -123,7 +123,7 @@ git config user.email "노트북과 같은 메일"
 | `C:\work\quiz-web\.env.dev` | `C:\work\quiz-web\.env.dev` | 작음 |
 | `C:\work\quiz-web\assets\emoji\` 안의 폴더들 | 같은 자리 | 23MB |
 | `C:\work\quiz-web\assets\minigame\` 안의 폴더들 | 같은 자리 | 159MB |
-| 개발용 DB 덤프 파일 하나 (아래 4번에서 만듦) | `C:\work\quiz-web\backups\` | 수십 MB |
+| `C:\work\quiz-web\backups\quizweb_dev-20261205-desktop.dump` (4번) | `C:\work\quiz-web\backups\` | 195MB |
 
 `.env` 두 파일은 열어 보거나 고치지 않고 그대로 복사하면 됩니다.
 
