@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>샘플 12-04 — 띠 이모티콘(혼자 하기에서 새 띠를 받으면 열리는 특별 이모티콘)</title>
+<link rel="stylesheet" href="../../../node_modules/pretendard/dist/web/variable/pretendardvariable.css">
+<style>
+/* ── 토큰: client/src/styles.css 의 파스텔 · 밤 값 그대로(새 색 없음 · 금빛 = --warn) ───────────── */
+:root,[data-theme='pastel']{
+  --font:'Pretendard Variable','Pretendard','Malgun Gothic',system-ui,sans-serif;
+  --page:radial-gradient(600px 300px at 10% -10%,#ffe3f1 0%,transparent 60%),radial-gradient(500px 350px at 110% 10%,#dcefff 0%,transparent 55%),radial-gradient(450px 300px at 50% 120%,#fff2c9 0%,transparent 60%),#fff8f0;
+  --surface:#fff;--surface-2:#f7f3ff;--surface-3:#efe8ff;--border:#e6dcf7;--text:#3a3156;--text-dim:#8d82a8;
+  --accent:#8a6bff;--accent-ink:#fff;--accent-2:#ff7eb3;--accent-soft:#efe9ff;--ok:#18b26b;--bad:#f2486a;--warn:#ff9f1c;
+  --chat-bg:#fbf9ff;--radius:20px;--radius-sm:12px;--bw:1.5px;
+  --shadow:0 2px 0 rgba(138,107,255,.08),0 10px 26px rgba(90,64,160,.09);
+  --shadow-pop:0 4px 0 rgba(138,107,255,.18),0 16px 34px rgba(90,64,160,.16);
+  --p0:#e8445a;--p1:#e57a00;--p3:#2f9e44;--p5:#1c7ed6;--p6:#7048e8;
+  --belt-white:#fbfaf6;--belt-blue:#2f6fd6;--belt-purple:#7b47c4;--belt-brown:#8b5a3a;--belt-black:#24242c;
+  --belt-bar:#18181d;--belt-bar-red:#e0393e;--belt-tape:#fff;--belt-edge:#2a2244;--belt-none:#cfcbd9;
+  --ease-pop:cubic-bezier(.34,1.56,.64,1);
+  --shell:#f3f0f9;--shell-line:#ddd5ee;--shell-text:#5d5478;
+}
+[data-theme='night']{
+  --page:radial-gradient(600px 300px at 15% -10%,#2a2160 0%,transparent 60%),radial-gradient(500px 300px at 110% 20%,#13305a 0%,transparent 55%),#12142a;
+  --surface:#1d2040;--surface-2:#252950;--surface-3:#2e3360;--border:#353a6b;--text:#eef0ff;--text-dim:#9aa0cf;
+  --accent:#8f9bff;--accent-ink:#12142a;--accent-2:#ff7ac6;--accent-soft:#2c3170;--ok:#4ff0a0;--bad:#ff6b8b;--warn:#ffcf5c;
+  --chat-bg:#181b38;
+  --shadow:0 10px 30px rgba(0,0,0,.35);--shadow-pop:0 0 0 1px rgba(143,155,255,.35),0 14px 40px rgba(0,0,0,.5);
+  --p0:#ff6b81;--p1:#ffa94d;--p3:#69db7c;--p5:#4dabf7;--p6:#9775fa;
+  --belt-white:#f4f3ee;--belt-blue:#4a86ee;--belt-purple:#9b6be2;--belt-brown:#a9714c;--belt-black:#0d0e16;
+  --belt-bar:#0d0e16;--belt-bar-red:#ff4d55;--belt-tape:#fff;--belt-edge:#c9ceff;--belt-none:#5b586c;
+  --shell:#0e1024;--shell-line:#2a2f5e;--shell-text:#b7bce6;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);color:var(--text);background:var(--shell);font-size:15px;line-height:1.45}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 16px 80px}
+h1{font-size:22px;margin:0 0 6px}
+.lead{color:var(--shell-text);margin:0 0 8px;max-width:820px}
+section{margin-top:36px;border-top:2px solid var(--shell-line);padding-top:18px}
+h2{font-size:19px;margin:0 0 4px}
+h2 small{font-weight:600;color:var(--text-dim);font-size:13px;margin-left:6px}
+.rec{display:inline-block;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:800;border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:2px}
+.why{margin:0 0 14px;color:var(--shell-text);max-width:860px;font-size:14px}
+.why b{color:var(--text)}
+.tools{position:sticky;top:0;z-index:20;display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:8px 0;background:var(--shell)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 13px;border-radius:999px;border:var(--bw) solid var(--border);background:var(--surface-2);font:inherit;font-weight:700;font-size:14px;color:var(--text);cursor:pointer;white-space:nowrap}
+.btn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+table.t{border-collapse:collapse;font-size:13.5px;background:var(--surface);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+table.t th,table.t td{border-bottom:1px solid var(--border);padding:6px 12px;text-align:left;vertical-align:middle}
+table.t th{background:var(--surface-2);font-size:12.5px;color:var(--text-dim)}
+.belt-ic{display:inline-block;vertical-align:middle}
+
+/* ── 단계 카드 ───────────────────────────────────────────────── */
+.levels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media (max-width:1100px){.levels{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.lv{background:var(--page);border:1px solid var(--border);border-radius:var(--radius);padding:12px 10px 12px;display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0}
+.lv-head{display:flex;align-items:center;gap:6px;font-weight:800;font-size:14px}
+.lv-head small{font-weight:700;color:var(--text-dim);font-size:12px}
+.lv-adds{font-size:12px;color:var(--text-dim);text-align:center;min-height:32px;margin:-4px 0 0;line-height:1.35}
+.big{width:140px;height:140px;display:flex;align-items:center;justify-content:center;background:var(--surface);border-radius:var(--radius-sm);border:1px solid var(--border)}
+.real{display:flex;gap:8px;align-items:flex-end;width:100%;justify-content:center}
+.real figcaption{font-size:11px;color:var(--text-dim);text-align:center;margin-top:3px;font-weight:700}
+.real figure{margin:0}
+/* 자리(seat) 흉내 — r138-end/120 사진의 PC 자리 칸 */
+.seat{width:96px;height:96px;background:var(--surface);border:var(--bw) solid var(--border);border-radius:var(--radius-sm);padding:6px 6px 4px;display:flex;flex-direction:column;gap:2px;overflow:hidden}
+.seat-name{display:flex;align-items:center;gap:4px;font-weight:800;font-size:11px;color:var(--p1);white-space:nowrap;overflow:hidden}
+.seat-name i{width:14px;height:14px;border-radius:50%;background:var(--p1);color:#fff;font-style:normal;font-size:9px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.seat-sub{font-size:8.5px;color:var(--text-dim);white-space:nowrap}
+.seat-emo{flex:1;display:flex;align-items:center;justify-content:center}
+/* 휴대폰 떠오름 흉내 — 80px · 보낸 사람 색 테두리(R138 B) · 닉 알약 */
+.float{display:inline-flex;flex-direction:column;align-items:center;gap:2px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.22))}
+.float-pic{width:80px;height:80px;padding:4px;border:3px solid var(--who,var(--border));border-radius:var(--radius-sm);background:var(--surface)}
+.float-nick{font-size:10.5px;font-weight:800;padding:1px 8px;border-radius:999px;background:var(--surface);border:1px solid var(--border);color:var(--who)}
+.night-strip{margin-top:12px;border-radius:var(--radius);padding:12px 14px;background:var(--page);display:flex;align-items:center;gap:18px;flex-wrap:wrap;border:1px solid var(--border)}
+.night-strip b{font-size:13px;color:var(--text-dim);min-width:72px}
+
+/* ── 이모티콘 그림(한 장 = SVG 하나 · 실제로는 움직이는 SVG 파일 한 장) ───────────── */
+.emo{display:inline-block;width:var(--s,96px);height:var(--s,96px);flex:0 0 auto}
+.emo svg{display:block;width:100%;height:100%}
+.emo svg *{transform-box:fill-box;transform-origin:center}
+.emo svg .vb{transform-box:view-box;transform-origin:50px 50px}
+/* 앱이 지금 특별 이모티콘에 거는 움직임(emoji-pop 650ms · 3초 뒤 사라짐)을 3초 고리로 흉내 */
+.emo .app{animation:app-pop 3s infinite}
+@keyframes app-pop{0%{transform:scale(.2) rotate(-25deg);opacity:0}12%{transform:scale(1.3) rotate(8deg);opacity:1}16%{transform:scale(.92) rotate(-4deg)}21.6%,92%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+.emo .ring{opacity:0;animation:ring 3s ease-out infinite}
+.emo .ring.r2{animation-delay:.25s}
+@keyframes ring{0%,20%{transform:scale(.55);opacity:0}24%{opacity:.95}52%,100%{transform:scale(1.6);opacity:0}}
+.emo .glow{opacity:.7;animation:glow 3s ease-in-out infinite}
+@keyframes glow{0%,16%{opacity:0}30%{opacity:1}55%{opacity:.5}78%{opacity:1}100%{opacity:.35}}
+.emo .spk{animation:spk 1.5s ease-in-out infinite}
+@keyframes spk{0%,100%{transform:scale(0) rotate(0);opacity:0}25%{transform:scale(1.25) rotate(45deg);opacity:1}55%{transform:scale(0) rotate(90deg);opacity:0}}
+.emo .shine{transform:translateX(-140px);animation:shine 3s ease-in-out infinite}
+.emo .shine.s2{animation-name:shine2}
+@keyframes shine{0%,30%{transform:translateX(-140px)}48%,100%{transform:translateX(140px)}}
+@keyframes shine2{0%,62%{transform:translateX(-140px)}80%,100%{transform:translateX(140px)}}
+.emo .rays{animation:rays 9s linear infinite}
+@keyframes rays{to{transform:rotate(360deg)}}
+.emo .pt{opacity:0;animation:rise 1.6s ease-out infinite}
+@keyframes rise{0%{transform:translateY(0) scale(1);opacity:0}15%{opacity:1}100%{transform:translateY(-52px) scale(.4);opacity:0}}
+/* A 매듭 */
+.emo .a-knot{animation:a-knot 3s var(--ease-pop) infinite}
+@keyframes a-knot{0%,9%{transform:scale(1.3,.55)}17%{transform:scale(.9,1.12)}23%,100%{transform:none}}
+.emo .swL,.emo .swR{transform-origin:50% 0}
+.emo .swL{animation:swL 3s ease-out infinite}.emo .swR{animation:swR 3s ease-out infinite}
+@keyframes swL{0%,10%{transform:rotate(32deg)}20%{transform:rotate(-14deg)}28%{transform:rotate(8deg)}36%,100%{transform:rotate(0)}}
+@keyframes swR{0%,10%{transform:rotate(-32deg)}20%{transform:rotate(14deg)}28%{transform:rotate(-8deg)}36%,100%{transform:rotate(0)}}
+.emo .lv3 .swL,.emo .lv4 .swL,.emo .lv5 .swL{animation-name:swL2}
+.emo .lv3 .swR,.emo .lv4 .swR,.emo .lv5 .swR{animation-name:swR2}
+@keyframes swL2{0%,10%{transform:rotate(32deg)}20%{transform:rotate(-14deg)}28%{transform:rotate(8deg)}36%{transform:rotate(0)}52%{transform:rotate(7deg)}68%{transform:rotate(-4deg)}84%,100%{transform:rotate(0)}}
+@keyframes swR2{0%,10%{transform:rotate(-32deg)}20%{transform:rotate(14deg)}28%{transform:rotate(-8deg)}36%{transform:rotate(0)}52%{transform:rotate(-7deg)}68%{transform:rotate(4deg)}84%,100%{transform:rotate(0)}}
+/* B 도장 */
+.emo .b-seal{transform:rotate(-5deg);animation:b-slam 3s infinite}
+@keyframes b-slam{0%,6%{transform:scale(1.9) rotate(-14deg);opacity:0;animation-timing-function:cubic-bezier(.6,0,.9,.4)}15%{transform:scale(.9) rotate(-4deg);opacity:1}20%{transform:scale(1.05) rotate(-6deg)}26%,100%{transform:rotate(-5deg);opacity:1}}
+.emo .b-shake{animation:b-shake 3s infinite}
+@keyframes b-shake{0%,14%{transform:none}15.5%{transform:translate(-3px,2px)}17%{transform:translate(3px,-2px)}18.5%{transform:translate(-2px,1px)}20%,100%{transform:none}}
+.emo .b-dot{opacity:0;animation:b-dot 3s ease-out infinite}
+@keyframes b-dot{0%,14%{transform:translate(0,0) scale(0);opacity:0}16%{transform:translate(0,0) scale(1.2);opacity:1}38%,100%{transform:translate(var(--dx),var(--dy)) scale(.5);opacity:0}}
+/* C 문장 */
+.emo .c-band{animation:c-band 3s var(--ease-pop) infinite}
+@keyframes c-band{0%,12%{transform:scaleX(0)}24%,100%{transform:scaleX(1)}}
+.emo .c-bob{animation:c-bob 3s ease-in-out infinite}
+@keyframes c-bob{0%,30%{transform:none}55%{transform:translateY(-2.5px)}80%,100%{transform:none}}
+.emo .c-leaf{animation:c-leaf 3s var(--ease-pop) infinite}
+@keyframes c-leaf{0%,14%{transform:scale(0)}26%,100%{transform:scale(1)}}
+.emo .c-wL{transform-origin:100% 60%;animation:c-wL 1.5s ease-in-out infinite}
+.emo .c-wR{transform-origin:0 60%;animation:c-wR 1.5s ease-in-out infinite}
+@keyframes c-wL{0%,100%{transform:rotate(0)}50%{transform:rotate(-12deg)}}
+@keyframes c-wR{0%,100%{transform:rotate(0)}50%{transform:rotate(12deg)}}
+.emo .c-crown{animation:c-crown 3s var(--ease-pop) infinite}
+@keyframes c-crown{0%,14%{transform:translateY(-26px);opacity:0}24%{transform:translateY(1px);opacity:1}28%,100%{transform:none;opacity:1}}
+.emo .c-star{animation:c-star 3s var(--ease-pop) infinite}
+@keyframes c-star{0%,10%{transform:scale(.3) rotate(-45deg);opacity:0}24%,100%{transform:none;opacity:1}}
+/* 멈춤(움직임 줄이기 · 고르기 창 칸): 마지막 모습 한 장 */
+.still .emo *,.emo.still *{animation:none!important}
+@media (prefers-reduced-motion:reduce){.emo *{animation:none!important}}
+/* 고르기 창 칸은 멈춘 그림 · 마우스를 올리면 움직임 */
+.emoji-cell:hover .emo.still *{animation:revert!important}
+
+/* ── 열림 알림 · 고르기 창 ─────────────────────────────────────── */
+.frames{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.fcap{font-weight:800;font-size:14px;margin:0 0 6px}
+.fcap small{font-weight:600;color:var(--text-dim)}
+.pc{width:820px;height:520px;max-width:100%;background:var(--page);border:1px solid var(--border);border-radius:14px;position:relative;overflow:hidden}
+.ph{width:360px;height:640px;background:var(--page);border:1px solid var(--border);border-radius:26px;position:relative;overflow:hidden}
+.ph.h600{height:600px}
+.ghost{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);position:absolute}
+.ghost-line{height:12px;border-radius:6px;background:var(--surface-3);margin:10px 15px}
+.dim-back{position:absolute;inset:0;background:color-mix(in srgb,#000 45%,transparent);display:flex;align-items:center;justify-content:center}
+.promo{position:relative;width:min(320px,calc(100% - 40px));background:var(--surface);border-radius:28px;padding:28px 12px 18px;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:var(--shadow-pop);overflow:hidden}
+.promo>*:not(.burst){position:relative}
+.burst{position:absolute;inset:-40%;background:repeating-conic-gradient(var(--accent-soft) 0 10deg,transparent 10deg 20deg);opacity:.8;animation:rays 6s linear infinite}
+.promo b{font-size:1.5rem}
+.promo small{font-weight:700;color:var(--text-dim)}
+.pts{font-weight:900;color:var(--accent);font-size:1.3rem;background:var(--accent-soft);border-radius:999px;padding:2px 14px}
+.unlock{margin-top:6px;width:calc(100% - 12px);display:flex;align-items:center;gap:10px;background:var(--surface-2);border-radius:var(--radius-sm);padding:10px 12px;text-align:left}
+.unlock-t{font-weight:800;font-size:14.5px;line-height:1.35}
+.unlock-s{font-size:12px;color:var(--text-dim);font-weight:700;margin-top:2px}
+.tap{font-size:11.5px;color:var(--text-dim);font-weight:700;margin-top:2px}
+/* 고르기 창(r138-end/110 사진 꼴) */
+.pick{width:430px;max-width:100%;background:var(--surface);border:var(--bw) solid var(--border);border-radius:var(--radius-sm);box-shadow:var(--shadow-pop);padding:10px 10px 12px}
+.pick-h{display:flex;align-items:center;justify-content:space-between;font-weight:800;margin:0 0 8px}
+.x{width:28px;height:28px;border-radius:50%;border:var(--bw) solid var(--border);display:inline-flex;align-items:center;justify-content:center;font-size:13px;color:var(--text-dim)}
+.pills{display:flex;gap:6px;align-items:center;margin-bottom:8px}
+.pill{font-size:12.5px;font-weight:700;border:var(--bw) solid var(--border);border-radius:999px;padding:3px 10px;color:var(--text-dim);background:var(--surface)}
+.pill.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.search{height:32px;border-radius:999px;background:var(--surface-2);border:var(--bw) solid var(--border);margin:6px 0 8px;display:flex;align-items:center;padding:0 12px;color:var(--text-dim);font-size:13px}
+.tabs{display:flex;gap:2px;margin-bottom:6px}
+.tab{flex:1;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;opacity:.55}
+.tab.on{background:var(--accent-soft);opacity:1}
+.grp-h{margin:4px 0 2px 4px;font-size:.78rem;font-weight:800}
+.grp-h span{color:var(--text-dim);font-weight:700}
+.cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:2px}
+.emoji-cell{height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;position:relative;border:0;background:transparent;padding:3px;cursor:pointer}
+.emoji-cell:hover{background:var(--surface-2)}
+.emoji-cell.locked .emo{filter:grayscale(1);opacity:.32}
+.lock{position:absolute;right:3px;bottom:3px;width:15px;height:15px;border-radius:50%;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center}
+.lock svg{width:9px;height:9px;stroke:var(--text-dim);fill:none;stroke-width:2.4;stroke-linecap:round}
+.ph-cell{width:34px;height:34px;border-radius:6px;background:var(--surface-3)}
+.tip{position:absolute;z-index:3;background:var(--text);color:var(--surface);font-size:12px;font-weight:700;border-radius:10px;padding:6px 10px;white-space:nowrap;box-shadow:var(--shadow)}
+.tip::after{content:"";position:absolute;left:var(--ax,20px);top:100%;border:6px solid transparent;border-top-color:var(--text)}
+.chatbox{position:absolute;left:10px;right:10px;bottom:10px;top:auto;background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:10px}
+.chatlog{background:var(--chat-bg);border:1px solid var(--border);border-radius:var(--radius-sm);height:120px}
+.chatfoot{display:flex;gap:8px;margin-top:8px}
+.chatfoot .in{flex:1;height:44px;border-radius:999px;border:var(--bw) solid var(--border);background:var(--surface-2)}
+.chatfoot .em{width:44px;height:44px;border-radius:50%;border:var(--bw) solid var(--accent);background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:20px}
+.chatfoot .send{width:78px;height:44px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:800;display:flex;align-items:center;justify-content:center}
+ul.dep{margin:4px 0 0;padding-left:20px;max-width:900px;font-size:14px}
+ul.dep li{margin:3px 0}
+code{font-size:12.5px;background:var(--surface-2);border-radius:5px;padding:0 4px}
+.tierrow td:first-child{white-space:nowrap;font-weight:800}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+<h1>띠 이모티콘 — 혼자 하기에서 새 띠를 받으면 열리는 특별 이모티콘 <small style="font-size:14px;color:var(--text-dim)">샘플 12-04 · 정적 시안(앱 코드 안 바꿈)</small></h1>
+<p class="lead">찬종 아이디어: 혼자 하기에서 <b>새 띠 색</b>에 오르면 그 띠 색의 특별 이모티콘이 열린다(포인트로 사지 않음). 높은 띠일수록 화려하게 — 롤 숙련도 감정표현처럼 단계마다 한 겹씩 더해진다. 세 방향(A 매듭 · B 도장 쾅 · C 문장 진화)을 같은 "단계마다 더하는 것" 표로 그렸다. 각 그림은 <b>실제 크기</b>(자리 38px · 휴대폰 떠오름 80px)와 큰 그림(140px)으로 함께 움직인다.</p>
+<div class="tools">
+  <button class="btn on" data-theme-btn="pastel">☀️ 파스텔</button>
+  <button class="btn" data-theme-btn="night">🌙 밤</button>
+  <button class="btn" id="still-btn">⏸ 움직임 멈춤(움직임 줄이기 설정일 때 모습)</button>
+  <span style="font-size:12.5px;color:var(--text-dim);font-weight:700">한 바퀴 = 3초(지금 특별 이모티콘이 떠 있는 시간 · 튀어 오름 0.65초 그대로)</span>
+</div>
+
+<section id="sec-belts">
+<h2>띠 목록(코드에 있는 그대로) <small>shared/src/solo.ts · 25칸 = 다섯 색 × I~V</small></h2>
+<p class="why">이모티콘은 <b>색이 바뀔 때만</b>(다섯 장) 준다 — I~V 단계마다 주면 25장이라 고르기 창이 길어지고, "새 띠" 순간의 무게가 흐려진다.</p>
+<table class="t" id="belt-table"><thead><tr><th>띠</th><th>그림</th><th>그 색이 시작되는 최고 기록</th><th>단계</th><th>띠 포인트(누적)</th></tr></thead><tbody></tbody></table>
+</section>
+
+<section id="sec-tiers">
+<h2>단계마다 더하는 것 <small>세 방향 공통 — 아래 띠일수록 한 겹씩 더 얹는다</small></h2>
+<table class="t"><tbody>
+<tr class="tierrow"><td>화이트</td><td>나타나는 움직임 하나뿐(묶임 · 쾅 · 띠 감김). 빛 없음.</td></tr>
+<tr class="tierrow"><td>블루</td><td>+ 띠 색 물결 고리 한 번(도장은 먹 튀김)</td></tr>
+<tr class="tierrow"><td>퍼플</td><td>+ 뒤에서 은은한 빛 · 반짝이 넷 · 계속 살짝 움직임(꼬리 흔들림 · 흔들 · 떠오름)</td></tr>
+<tr class="tierrow"><td>브라운</td><td>+ 금빛 테 · 빛줄기가 한 번 쓸고 감 · 반짝이 여섯 · 고리 두 겹</td></tr>
+<tr class="tierrow"><td>블랙</td><td>+ 뒤에서 도는 금빛 햇살 · 올라가는 빛 가루 · 빛줄기 두 번 · 금 글씨/왕관(방향마다) — 가장 화려</td></tr>
+</tbody></table>
+<p class="why" style="margin-top:8px">금빛은 새 색이 아니라 기존 <code>--warn</code>(파스텔 #ff9f1c · 밤 #ffcf5c)을 쓴다. 모든 효과는 그림 칸(정사각형) <b>안에서만</b> 일어난다 — 자리 칸의 닉네임 · 배지를 가리지 않는다(R044 C-2).</p>
+</section>
+
+<section id="sec-a"><h2>A. 띠 매듭 <small>매듭이 꽉 묶이고 두 꼬리가 흔들린다</small></h2>
+<p class="why">띠 그 자체. 화이트는 "묶였다" 한 번, 블랙은 금빛 햇살 앞에서 꼬리가 펄럭인다. <b>장점</b>: 무엇인지 바로 읽힌다(띠 = 매듭). <b>약점</b>: 다섯 장의 모양이 같아 38px 자리에서는 색과 빛으로만 갈린다.</p>
+<div class="levels" data-dir="A"></div><div class="night-strip" data-theme="night" data-strip="A"><b>밤 테마</b></div></section>
+
+<section id="sec-b"><h2>B. 도장 쾅 <small>띠 색 인주로 "도장"이 찍힌다 — 사이트 이름 퀴즈도장(도장 = 찍는 도장 + 도장(道場))</small></h2>
+<p class="why">위에서 내려와 쾅 찍힌다. 높은 띠일수록 먹이 튀고 · 땅이 울리고 · 블랙은 붉은 테 + 금 글씨. <b>장점</b>: 퀴즈도장만의 그림, 보내는 맛(쾅)이 크다. <b>약점</b>: 38px 에서 "도장" 글자가 작다(읽히긴 한다) · 화이트 도장은 흰 바탕에서 약하다(테두리로 보완).</p>
+<div class="levels" data-dir="B"></div><div class="night-strip" data-theme="night" data-strip="B"><b>밤 테마</b></div></section>
+
+<section id="sec-c"><h2>C. 띠 문장(紋章) 진화 <span class="rec">추천</span> <small>가운데 띠 메달은 같고, 둘레가 단계마다 자란다 — 롤 숙련도 감정표현과 같은 방식</small></h2>
+<p class="why">화이트 = 메달 하나 → 블루 = 테 → 퍼플 = 월계수 → 브라운 = 별 방패 + 금테 → 블랙 = 날개 + 왕관 + 햇살. <b>추천 까닭</b>: 단계가 <b>모양</b>으로 갈려서 38px 자리에서도 몇 번째 띠인지 보인다(빛 · 반짝이는 작게 보면 안 보이지만 모양은 보인다). 가운데 메달은 사이트의 띠 아이콘(접힌 띠 한 토막 · 막대)을 그대로 써서 기존 띠 표시와 한 식구로 읽힌다.</p>
+<div class="levels" data-dir="C"></div><div class="night-strip" data-theme="night" data-strip="C"><b>밤 테마</b></div></section>
+
+<section id="sec-unlock"><h2>열림 알림 <small>지금 있는 "띠 받는 순간" 창(혼자 하기 끝 화면 위)에 한 줄을 더한다 — 새 창을 만들지 않는다</small></h2>
+<p class="why">새 <b>색</b>을 받았을 때만 아래 줄이 붙는다(단계 I~V 가 오를 때는 지금 그대로). 그림은 추천안 C · 블루벨트. 창을 누르면 닫히는 것도 지금 그대로. 다른 방향을 고르면 그림만 바뀐다 — <button class="btn" style="height:28px;font-size:12.5px" data-unlock-dir="A">A로</button> <button class="btn" style="height:28px;font-size:12.5px" data-unlock-dir="B">B로</button> <button class="btn on" style="height:28px;font-size:12.5px" data-unlock-dir="C">C로</button></p>
+<div class="frames">
+  <div><p class="fcap">PC <small>혼자 하기 끝 화면 위 · 창 폭 320 그대로</small></p><div class="pc" id="unlock-pc"></div></div>
+  <div><p class="fcap">휴대폰 360×640</p><div class="ph" id="unlock-ph"></div></div>
+</div>
+</section>
+
+<section id="sec-picker"><h2>고르기 창 — ✨ 특별 탭의 맨 위 묶음 <small>지금 "치이카와 8/27" 처럼 묶음 머리 + 칸</small></h2>
+<p class="why">맨 위에 <b>"띠 이모티콘 2/5"</b> 묶음. 받은 것은 그대로, 아직인 것은 흐린 회색 + 자물쇠. 자물쇠 칸을 누르면 말풍선으로 "어떻게 여는지"만 알려 준다(가게로 보내지 않는다 — 사는 것이 아니므로). 칸 안 그림은 멈춘 한 장이고, 마우스를 올리면 움직인다(창이 시끄럽지 않게). 아래 예시 = 블루벨트까지 받은 사람.</p>
+<div class="frames">
+  <div><p class="fcap">PC <small>r138-end/110 사진의 창 꼴</small></p><div style="position:relative;padding-top:44px" id="pick-pc"></div></div>
+  <div><p class="fcap">휴대폰 360×600 <small>입력창 위 같은 칸</small></p><div class="ph h600" id="pick-ph"></div></div>
+</div>
+</section>
+
+<section id="sec-dep"><h2>코드에서 이 아이디어가 기대는 것 <small>지시서 쓸 때 볼 자리</small></h2>
+<ul class="dep">
+<li>띠 = <code>shared/src/solo.ts</code> 의 <code>BELT_COLORS</code>(white · blue · purple · brown · black) · <code>BELT_STARTS</code>(색 시작 기록 0 · 15 · 30 · 40 · 50) · 단계 I~V(<code>BELT_ROMAN</code>) · 받은 띠는 안 내려감(<code>nextBeltStep</code>). 색이 바뀐 순간은 끝 화면 <code>promo.change</code>(before → after)에서 이미 가른다(<code>client/src/solo/SoloScreen.tsx</code> "새 띠를 받았어요").</li>
+<li>특별 이모티콘 = <code>emojis</code> 표의 <code>kind='custom'</code> 그림(<code>/api/emoji/:id/image</code> · DB 에 <code>image</code> + <code>mime</code>) · 가진 것 = <code>account_emojis</code> · 묶음 = <code>emoji_themes</code>(가게 뽑기 값 <code>price</code> · 지인 자리 <code>restricted</code>). 띠 이모티콘은 <b>가게에 안 나오는 묶음</b>(뽑기 · 값 없음)으로 두고, 띠 색이 오를 때 서버가 <code>account_emojis</code> 에 넣는다(띠 포인트를 주는 <code>server/src/solo/db.ts</code> 같은 자리). 이미 블루 이상인 사람은 처음 한 번 채워 줘야 한다.</li>
+<li>그림은 지금 <code>&lt;img&gt;</code> 한 장(<code>client/src/Emoji.tsx</code>). 이 시안은 한 장 = <b>움직이는 SVG 한 장</b>(안에 CSS 움직임)으로 그렸다 — <code>&lt;img&gt;</code> 안 SVG 도 움직인다. 그래서 <code>mime = image/svg+xml</code> 이면 화면 코드는 거의 안 바뀐다. 단, 색은 그림 안에 박힌다(밤 테마용 색을 따로 쓰려면 두 장 또는 화면 쪽 그리기).</li>
+<li>시간: 자리 <code>SEAT_EMOJI_MS 3000</code> · 휴대폰 떠오름 <code>SPECIAL_FLOAT_MS 3000</code> · 튀어 오름 <code>emoji-pop 650ms</code> · 떠오름 크기 <code>SPECIAL_FLOAT_PX 96</code>(휴대폰은 CSS 로 80 + 보낸 사람 색 테두리). 시안의 한 바퀴도 3초.</li>
+<li>사무실 테마는 특별 이모티콘을 <code>:이름:</code> 글자로 바꾼다 — 띠 이모티콘도 같다(이름 예: <code>:블랙벨트:</code>). 도배 막기(특별 5초에 5번)도 그대로 걸린다.</li>
+<li>스위치 <code>BELT</code> 가 꺼져 있으면 띠가 없으므로 이 묶음도 감춘다.</li>
+</ul>
+</section>
+</div>
+
+<script>
+const BELTS=[
+  {k:'white',n:'화이트벨트',s:0,p:10},{k:'blue',n:'블루벨트',s:15,p:70},{k:'purple',n:'퍼플벨트',s:30,p:130},{k:'brown',n:'브라운벨트',s:40,p:190},{k:'black',n:'블랙벨트',s:50,p:250}];
+const ADDS=['나타나기만','+ 물결 고리','+ 빛 · 반짝이 · 계속 움직임','+ 금테 · 빛줄기 · 고리 두 겹','+ 햇살 · 빛 가루 · 빛줄기 두 번'];
+let UID=0;
+const cv=k=>`var(--belt-${k})`;
+/* 사이트 띠 아이콘(client/src/gongbang/Belt.tsx 그대로 · 단계 I) */
+function beltIcon(k,w=39,deg=0){
+  const h=Math.round(w*17/39),num=deg+1,bars=num<=3?num:num===4?1:0,hasV=num>=4;
+  const TW=1.35,G=1.04,VW=2.54,total=bars*TW+(hasV?(bars>0?G:0)+VW:0)+Math.max(0,bars-1)*G,st=22.5-total/2,vx=st+bars*(TW+G);
+  let r='';for(let i=0;i<bars;i++)r+=`<rect x="${(st+i*(TW+G)).toFixed(2)}" y="12.9" width="${TW}" height="6.2" style="fill:var(--belt-tape)"/>`;
+  if(hasV)r+=`<path d="M${vx.toFixed(2)} 12.9 L${(vx+VW/2).toFixed(2)} 19.1 L${(vx+VW).toFixed(2)} 12.9" fill="none" style="stroke:var(--belt-tape)" stroke-width="${TW}"/>`;
+  return `<svg class="belt-ic" width="${w}" height="${h}" viewBox="1 9.5 30 13"><rect x="2" y="10.5" width="28" height="11" rx="2.6" style="fill:${cv(k)}"/><line x1="4" y1="14.2" x2="16" y2="14.2" style="stroke:var(--belt-edge)" stroke-opacity=".22" stroke-width=".8"/><line x1="4" y1="17.8" x2="16" y2="17.8" style="stroke:var(--belt-edge)" stroke-opacity=".22" stroke-width=".8"/><rect x="17" y="11.3" width="11" height="9.4" style="fill:${k==='black'?'var(--belt-bar-red)':'var(--belt-bar)'}"/>${r}<rect x="2" y="10.5" width="28" height="11" rx="2.6" fill="none" style="stroke:var(--belt-edge)" stroke-width="1.6"/></svg>`;
+}
+const SPK='M0 -6 Q1 -1 6 0 Q1 1 0 6 Q-1 1 -6 0 Q-1 -1 0 -6Z';
+const SPOTS=[[18,20],[84,24],[80,80],[16,76],[50,8],[92,52],[8,48],[50,94]];
+function fx(lv,k,u,clipShape){
+  // 반환: [뒤 층, 앞 층(그림 위), 고리 층]
+  const gold='var(--warn)',main=lv===5?gold:(k==='white'?'var(--belt-edge)':cv(k));
+  let back='',front='',defs='';
+  if(lv>=5){let r='';for(let i=0;i<12;i++)r+=`<path d="M50 50 L${50+52*Math.cos((i*30-4)*Math.PI/180)} ${50+52*Math.sin((i*30-4)*Math.PI/180)} L${50+52*Math.cos((i*30+4)*Math.PI/180)} ${50+52*Math.sin((i*30+4)*Math.PI/180)}Z"/>`;
+    back+=`<g class="rays vb" style="fill:${gold}" opacity=".32">${r}</g>`;}
+  if(lv>=3){defs+=`<radialGradient id="g${u}"><stop offset="0" style="stop-color:${main}" stop-opacity=".75"/><stop offset=".55" style="stop-color:${main}" stop-opacity=".25"/><stop offset="1" style="stop-color:${main}" stop-opacity="0"/></radialGradient>`;
+    back+=`<circle class="glow" cx="50" cy="50" r="48" fill="url(#g${u})"/>`;}
+  if(lv>=2){back+=`<circle class="ring vb" cx="50" cy="50" r="30" fill="none" style="stroke:${main}" stroke-width="3"/>`;
+    if(lv>=4)back+=`<circle class="ring r2 vb" cx="50" cy="50" r="30" fill="none" style="stroke:${lv===5?cv(k==='black'?'bar-red':k):gold}" stroke-width="2"/>`;}
+  let shine='';
+  if(lv>=4){defs+=`<linearGradient id="sh${u}" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="c${u}">${clipShape}</clipPath>`;
+    shine=`<g clip-path="url(#c${u})"><g transform="rotate(20 50 50)"><rect class="shine" x="20" y="-30" width="26" height="160" fill="url(#sh${u})"/>${lv===5?`<rect class="shine s2" x="20" y="-30" width="16" height="160" fill="url(#sh${u})"/>`:''}</g></g>`;}
+  if(lv>=3){const n=lv===3?4:lv===4?6:8;for(let i=0;i<n;i++){const[x,y]=SPOTS[i];front+=`<g transform="translate(${x} ${y}) scale(${i%2?0.8:1.05})"><path class="spk" d="${SPK}" style="fill:${lv===3?'#fff':gold};stroke:${lv===3?cv(k):'var(--belt-edge)'};animation-delay:${-(i*0.37).toFixed(2)}s" stroke-width=".7"/></g>`;}}
+  if(lv>=5){for(let i=0;i<7;i++){front+=`<circle class="pt" cx="${18+i*11}" cy="${88-(i%3)*6}" r="${i%2?1.6:2.2}" style="fill:${gold};animation-delay:${-(i*0.23).toFixed(2)}s"/>`;}}
+  return {defs,back,front,shine};
+}
+function inkOn(k){return k==='white'?'var(--belt-bar)':'var(--belt-tape)';}
+function barOf(k){return k==='black'?'var(--belt-bar-red)':'var(--belt-bar)';}
+function emoA(lv,k,u){
+  const c=cv(k),e='var(--belt-edge)';
+  const band=`<path d="M6 45 Q24 40 42 42 L42 57 Q24 55 6 60 Z"/><path d="M94 45 Q76 40 58 42 L58 57 Q76 55 94 60 Z"/><rect x="38" y="35" width="24" height="28" rx="5"/>`;
+  const f=fx(lv,k,u,band);
+  const tail=(cls,tx,rot)=>`<g transform="translate(${tx} 56) rotate(${rot})"><g class="${cls}"><rect x="-6.5" y="0" width="13" height="36" rx="2" style="fill:${c};stroke:${e}" stroke-width="2"/><rect x="-5.5" y="24" width="11" height="9" style="fill:${barOf(k)}"/>${k!=='white'||true?`<rect x="-.7" y="25.5" width="1.4" height="6" style="fill:var(--belt-tape)"/>`:''}${lv>=4?`<rect x="-6.5" y="0" width="13" height="36" rx="2" fill="none" style="stroke:var(--warn)" stroke-width="1.2" opacity=".9"/>`:''}</g></g>`;
+  return `<svg viewBox="0 0 100 100"><defs>${f.defs}</defs>${f.back}<g class="app vb"><g class="lv${lv}">
+    ${tail('swL',45,24)}${tail('swR',55,-24)}
+    <g style="fill:${c};stroke:${e}" stroke-width="2"><path d="M6 45 Q24 40 42 42 L42 57 Q24 55 6 60 Z"/><path d="M94 45 Q76 40 58 42 L58 57 Q76 55 94 60 Z"/></g>
+    <g class="a-knot"><rect x="38" y="35" width="24" height="28" rx="5" style="fill:${c};stroke:${lv>=4?'var(--warn)':e}" stroke-width="${lv>=4?2.6:2}"/><path d="M41 44 Q50 48 59 44 M41 54 Q50 50 59 54" fill="none" style="stroke:${e}" stroke-opacity=".35" stroke-width="1.4"/></g>
+    ${f.shine}</g></g>${f.front}</svg>`;
+}
+function emoB(lv,k,u){
+  const c=cv(k),e='var(--belt-edge)';
+  const sealRect=`<rect x="20" y="20" width="60" height="60" rx="9"/>`;
+  const f=fx(lv,k,u,sealRect);
+  const txt=lv===5?'var(--warn)':inkOn(k);
+  const inner=k==='black'?'var(--belt-bar-red)':inkOn(k);
+  let dots='';
+  if(lv>=2){const n=lv===2?6:10;for(let i=0;i<n;i++){const a=i/n*Math.PI*2+.3,d=lv===2?18:26;dots+=`<circle class="b-dot" cx="${50+30*Math.cos(a)}" cy="${50+30*Math.sin(a)}" r="${i%2?2.2:3.2}" style="fill:${k==='white'?e:c};--dx:${(d*Math.cos(a)).toFixed(1)}px;--dy:${(d*Math.sin(a)).toFixed(1)}px"/>`;}}
+  return `<svg viewBox="0 0 100 100"><defs>${f.defs}</defs>${f.back}<g class="app vb"><g class="${lv>=3?'b-shake vb':''}">${dots}
+    <g class="b-seal"><rect x="20" y="20" width="60" height="60" rx="9" style="fill:${c};stroke:${lv>=4?'var(--warn)':e}" stroke-width="${lv>=4?3:2}"/>
+    <rect x="25.5" y="25.5" width="49" height="49" rx="5" fill="none" style="stroke:${inner}" stroke-width="${k==='black'?3:2}"/>
+    <text x="50" y="47.5" text-anchor="middle" font-size="21" font-weight="900" font-family="Pretendard Variable,Pretendard,Malgun Gothic,sans-serif" style="fill:${txt}">도</text>
+    <text x="50" y="70" text-anchor="middle" font-size="21" font-weight="900" font-family="Pretendard Variable,Pretendard,Malgun Gothic,sans-serif" style="fill:${txt}">장</text>
+    ${f.shine}</g></g></g>${f.front}</svg>`;
+}
+function star(ro,ri,n=8){let p=[];for(let i=0;i<n*2;i++){const r=i%2?ri:ro,a=(i*Math.PI/n)-Math.PI/2;p.push(`${(50+r*Math.cos(a)).toFixed(1)},${(50+r*Math.sin(a)).toFixed(1)}`);}return p.join(' ');}
+function emoC(lv,k,u){
+  const c=cv(k),e='var(--belt-edge)',gold='var(--warn)';
+  const clip=lv>=4?`<polygon points="${star(lv===5?42:46,lv===5?33:37)}"/>`:`<circle cx="50" cy="50" r="${lv>=2?36:26}"/>`;
+  const f=fx(lv,k,u,clip);
+  let deco='';
+  if(lv>=4)deco+=`<polygon class="c-star" points="${star(lv===5?42:46,lv===5?33:37)}" style="fill:${c};stroke:${gold}" stroke-width="2.4" stroke-linejoin="round"/>`;
+  if(lv===5){
+    const wing=`<path d="M27 50 C18 46 10 40 3 30 C5 38 7 42 10 46 C6 46 4 47 2 49 C7 52 12 54 16 55 C12 57 9 59 7 62 C14 62 21 60 28 57 Z" style="fill:${gold};stroke:${e}" stroke-width="1.4" stroke-linejoin="round"/>`;
+    deco=`<g class="c-wL">${wing}</g><g class="c-wR"><g transform="translate(100 0) scale(-1 1)">${wing}</g></g>`+deco;
+  }
+  if(lv>=2)deco+=`<circle cx="50" cy="50" r="34" fill="none" style="stroke:${lv>=4?gold:c}" stroke-width="4"/><circle cx="50" cy="50" r="36.3" fill="none" style="stroke:${e}" stroke-width=".9"/><circle cx="50" cy="50" r="31.7" fill="none" style="stroke:${e}" stroke-width=".9"/>`;
+  if(lv===2)deco+=[[50,16],[84,50],[50,84],[16,50]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.6" style="fill:${c};stroke:${e}" stroke-width="1"/>`).join('');
+  if(lv===3){let l='';for(let i=0;i<5;i++){const a=(135+i*22)*Math.PI/180,x=50+41*Math.cos(a),y=50+41*Math.sin(a),rot=(135+i*22)+90;
+      l+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="6.2" ry="2.8" transform="rotate(${rot.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;}
+    deco+=`<g class="c-leaf" style="fill:${c};stroke:${e}" stroke-width=".8">${l}</g><g transform="translate(100 0) scale(-1 1)"><g class="c-leaf" style="fill:${c};stroke:${e}" stroke-width=".8">${l}</g></g>`;}
+  const medal=`<circle cx="50" cy="50" r="26" style="fill:${c};stroke:${e}" stroke-width="2"/><circle cx="50" cy="50" r="20" style="fill:var(--surface);stroke:${e}" stroke-width="1.2"/>
+    <g class="c-band"><rect x="29" y="43.5" width="42" height="13" rx="2.6" style="fill:${c};stroke:${e}" stroke-width="1.6"/><rect x="55" y="44.4" width="12" height="11.2" style="fill:${barOf(k)}"/><rect x="60.3" y="46.4" width="1.5" height="7.2" style="fill:var(--belt-tape)"/></g>`;
+  const crown=lv===5?`<g class="c-crown"><polygon points="37,22 39,9 45,15 50,5 55,15 61,9 63,22" style="fill:${gold};stroke:${e}" stroke-width="1.4" stroke-linejoin="round"/><circle cx="50" cy="15" r="1.8" style="fill:var(--belt-bar-red)"/></g>`:'';
+  return `<svg viewBox="0 0 100 100"><defs>${f.defs}</defs>${f.back}<g class="app vb"><g class="${lv>=3?'c-bob':''}">${deco}${medal}${crown}${f.shine}</g></g>${f.front}</svg>`;
+}
+const MAKE={A:emoA,B:emoB,C:emoC};
+function emo(dir,lv,size,extra=''){const k=BELTS[lv-1].k;return `<span class="emo ${extra}" style="--s:${size}px" role="img" aria-label="${BELTS[lv-1].n} 이모티콘">${MAKE[dir](lv,k,++UID)}</span>`;}
+
+/* 띠 표 */
+document.querySelector('#belt-table tbody').innerHTML=BELTS.map(b=>`<tr><td><b>${b.n}</b> <small style="color:var(--text-dim)">${b.k}</small></td><td>${beltIcon(b.k,39)}</td><td>${b.s}개${b.s===0?' (첫 판을 끝내면)':''}</td><td>I · II · III · IV · V</td><td>${b.p}P${b.s?` (새 띠 +40)`:''}</td></tr>`).join('');
+
+/* 단계 카드 */
+for(const el of document.querySelectorAll('.levels')){
+  const d=el.dataset.dir;
+  el.innerHTML=BELTS.map((b,i)=>`<div class="lv"><div class="lv-head">${beltIcon(b.k,30)} ${b.n}</div><p class="lv-adds">${ADDS[i]}</p>
+   <div class="big">${emo(d,i+1,140)}</div>
+   <div class="real"><figure><div class="seat"><div class="seat-name"><i>O</i>Okqnvhab</div><div class="seat-sub">전체 6,507 중 1</div><div class="seat-emo">${emo(d,i+1,38)}</div></div><figcaption>자리 38px</figcaption></figure>
+   <figure><div class="float" style="--who:var(--p${[1,5,6,3,0][i]})"><div class="float-pic">${emo(d,i+1,66)}</div><span class="float-nick">닉네임</span></div><figcaption>휴대폰 떠오름 80</figcaption></figure></div></div>`).join('');
+}
+for(const el of document.querySelectorAll('[data-strip]')){const d=el.dataset.strip;el.insertAdjacentHTML('beforeend',BELTS.map((b,i)=>`<div style="display:flex;flex-direction:column;align-items:center;gap:4px">${emo(d,i+1,80)}<small style="font-size:11px;color:var(--text-dim);font-weight:700">${b.n}</small></div>`).join('')+`<div style="display:flex;gap:10px;align-items:center;margin-left:8px">${BELTS.map((b,i)=>emo(d,i+1,38)).join('')}<small style="font-size:11px;color:var(--text-dim);font-weight:700">38px</small></div>`);}
+
+/* 열림 알림 */
+function promoCard(dir){
+  return `<div class="promo" role="status"><div class="burst"></div>${beltIcon('blue',120,0)}<b>블루벨트 I</b><small>새 띠를 받았어요</small><span class="pts">+40P</span>
+  <div class="unlock">${emo(dir,2,60)}<div><div class="unlock-t">이제부터 블루벨트 이모티콘을 쓸 수 있어요</div><div class="unlock-s">채팅 이모티콘 ✨ 특별 탭에 들어갔어요</div></div></div><div class="tap">아무 곳이나 누르면 닫혀요</div></div>`;
+}
+function drawUnlock(dir){
+  document.getElementById('unlock-pc').innerHTML=`<div class="ghost" style="left:230px;top:24px;width:360px;height:470px"><div class="ghost-line" style="width:40%;margin-top:20px"></div><div class="ghost-line" style="width:70%"></div><div class="ghost-line" style="width:55%"></div><div class="ghost-line" style="width:80%;height:60px"></div></div><div class="dim-back">${promoCard(dir)}</div>`;
+  document.getElementById('unlock-ph').innerHTML=`<div class="ghost" style="left:12px;right:12px;top:60px;height:520px"><div class="ghost-line" style="width:40%;margin-top:20px"></div><div class="ghost-line" style="width:70%"></div><div class="ghost-line" style="width:80%;height:60px"></div></div><div class="dim-back">${promoCard(dir)}</div>`;
+}
+drawUnlock('C');
+for(const b of document.querySelectorAll('[data-unlock-dir]'))b.onclick=()=>{document.querySelectorAll('[data-unlock-dir]').forEach(x=>x.classList.toggle('on',x===b));drawUnlock(b.dataset.unlockDir);};
+
+/* 고르기 창 */
+const LOCK='<span class="lock"><svg viewBox="0 0 10 10"><rect x="2" y="4.5" width="6" height="4.5" rx="1"/><path d="M3.3 4.5V3a1.7 1.7 0 0 1 3.4 0v1.5"/></svg></span>';
+function picker(dir,owned,w){
+  const recent=['😀','😮','😭','😡','👏','🔥','🤔','🎉','☠️'];
+  return `<div class="pick" style="${w?`width:${w}px`:''}"><div class="pick-h">이모티콘 <span class="x">✕</span></div>
+  <div class="pills"><span class="pill on">바로 보내기</span><span class="pill">입력창에 넣기</span></div>
+  <div class="cells" style="margin-bottom:2px">${recent.map(e=>`<span class="emoji-cell" style="font-size:22px">${e}</span>`).join('')}</div>
+  <div class="search">🔍&nbsp; 찾기</div>
+  <div class="tabs">${['✨','😀','👋','🐶','🍔','⚽','🚗','💡','💯'].map((t,i)=>`<span class="tab ${i?'':'on'}">${t}</span>`).join('')}</div>
+  <div class="grp-h">띠 이모티콘 <span>${owned}/5</span></div>
+  <div class="cells">${BELTS.map((b,i)=>`<button class="emoji-cell ${i<owned?'':'locked'}" title="${i<owned?b.n+' 이모티콘':b.n+' — 혼자 하기 최고 기록 '+b.s+'개면 열려요'}" data-i="${i}">${emo(dir,i+1,34,'still')}${i<owned?'':LOCK}</button>`).join('')}</div>
+  <div class="grp-h" style="margin-top:6px">치이카와 <span>8/27</span></div>
+  <div class="cells">${Array.from({length:8},()=>`<span class="emoji-cell"><span class="ph-cell"></span></span>`).join('')}</div></div>`;
+}
+document.getElementById('pick-pc').innerHTML=picker('C',2)+`<div class="tip" style="left:104px;top:208px;--ax:24px">퍼플벨트 — 혼자 하기 최고 기록 30개면 열려요</div>`;
+document.getElementById('pick-ph').innerHTML=`<div class="ghost" style="left:12px;right:12px;top:14px;height:120px"><div class="ghost-line" style="width:50%;margin-top:18px"></div><div class="ghost-line" style="width:70%"></div></div>
+ <div class="chatbox" style="top:146px"><div class="chatlog" style="height:362px"></div><div class="chatfoot"><span class="em">☺</span><span class="in"></span><span class="send">전송</span></div></div>
+ <div style="position:absolute;left:14px;bottom:76px">${picker('C',2,332)}</div>
+ <div class="tip" style="left:66px;bottom:240px;--ax:34px">퍼플벨트 — 최고 기록 30개면 열려요</div>`;
+/* 자물쇠 칸 누르면 말풍선(시안용: 알림만) */
+document.addEventListener('click',ev=>{const c=ev.target.closest('.emoji-cell.locked');if(c)alert(c.title);});
+
+/* 테마 · 멈춤 · ?only= · ?theme= (찍기용) */
+function setTheme(t){document.documentElement.dataset.theme=t;document.querySelectorAll('[data-theme-btn]').forEach(b=>b.classList.toggle('on',b.dataset.themeBtn===t));}
+document.querySelectorAll('[data-theme-btn]').forEach(b=>b.onclick=()=>setTheme(b.dataset.themeBtn));
+document.getElementById('still-btn').onclick=e=>{document.body.classList.toggle('still');e.currentTarget.classList.toggle('on');};
+const q=new URLSearchParams(location.search);
+if(q.get('theme'))setTheme(q.get('theme'));
+if(q.get('still'))document.body.classList.add('still');
+if(q.get('only')){for(const s of document.querySelectorAll('section'))if(s.id!==q.get('only'))s.style.display='none';document.querySelector('h1').style.display=document.querySelector('.lead').style.display=document.querySelector('.tools').style.display='none';document.querySelector('#'+q.get('only')).style.marginTop='0';}
+if(q.get('t')){/* 특정 순간에서 멈춘 그림: 모든 움직임을 그 시점으로 */const t=+q.get('t');for(const el of document.querySelectorAll('.emo *, .burst')){el.style.animationPlayState='paused';const cs=getComputedStyle(el);if(cs.animationName!=='none'){const d=parseFloat(cs.animationDelay)||0;el.style.animationDelay=(d-t)+'s';}}}
+</script>
+</body>
+</html>
