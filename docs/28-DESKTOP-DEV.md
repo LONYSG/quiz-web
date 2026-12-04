@@ -24,7 +24,7 @@
 
 그래서 **WSL 2(윈도우 안의 리눅스) 안에 Docker 를 직접 설치**합니다. 빌드 19044 는 WSL 2 를 지원합니다.
 
-★ 이 방법은 저장소의 DB 도구가 "WSL 안의 Docker"를 부를 줄 알아야 됩니다. 그 손질이 **R139 의 0부**입니다. **0부가 끝나 GitHub 에 올라온 뒤에** 아래 4번(DB 옮기기)을 하세요. 1~3번은 그 전에 해 둬도 됩니다.
+저장소의 DB 도구는 Windows 에 `docker` 가 없으면 저절로 WSL 안의 Docker 를 부릅니다(`scripts/docker-bin.mjs` · 12-05 설계 창이 넣고 노트북에서 두 길 모두 시험함). 데스크탑에서 `git pull` 만 하면 됩니다.
 
 ## 1. 프로그램 설치 (데스크탑)
 
@@ -131,19 +131,15 @@ git config user.email "노트북과 같은 메일"
 
 문제·미니게임·이모티콘 데이터가 있어야 봇 시험과 화면 검사가 돕니다. 노트북의 개발용 DB 를 통째로 떠서 데스크탑에 붓습니다.
 
-**노트북에서** (PowerShell, `C:\work\quiz-web`):
+덤프는 12-05 에 설계 창이 만들어 뒀습니다: 노트북의 `C:\work\quiz-webackups\quizweb_dev-20261205-desktop.dump`(약 195MB). 이 파일을 데스크탑의 `C:\work\quiz-webackups\` 폴더로 옮깁니다(폴더가 없으면 만듭니다).
 
-```
-$env:DB_NAME = "quizweb_dev"; npm run db:backup
-```
+나중에 새로 뜰 때는 노트북에서 `$env:DB_NAME = "quizweb_dev"; npm run db:backup` 을 칩니다.
 
-`backups\quizweb_dev-날짜-시각.dump` 파일이 생깁니다. 이 파일을 3번 표대로 데스크탑의 `backups\` 폴더로 옮깁니다.
-
-**데스크탑에서** (R139 0부가 올라온 뒤 `git pull` 을 먼저 하고 · Ubuntu 창을 하나 연 상태로 · 파일 이름은 실제 이름으로):
+**데스크탑에서** (`git pull` 을 먼저 하고 · Ubuntu 창을 하나 연 상태로):
 
 ```
 npm run db:up
-npm run db:restore -- backups\quizweb_dev-날짜-시각.dump
+npm run db:restore -- backups\quizweb_dev-20261205-desktop.dump
 npm run db:migrate
 npm run db:dev-init
 npm run db:test-init

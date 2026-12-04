@@ -11,6 +11,7 @@
 // ★ R078 (D-333) — `--dev` 면 같은 방식으로 **개발 DB quizweb_dev**(npm run db:dev-init · ops 메뉴 17 = --refresh). 알가치 seed 는 검사 DB 만.
 // =============================================================================
 import { spawn, spawnSync } from 'node:child_process';
+import { dockerSpawnArgs } from './docker-bin.mjs';
 import { createReadStream, existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -29,7 +30,7 @@ const TARGET_URL = DEV ? DEV_DATABASE_URL : TEST_DATABASE_URL;
 const TAG = DEV ? 'dev-db' : 'test-db';
 
 function dexec(cmd, opts = {}) {
-  const r = spawnSync('docker', ['exec', CONTAINER, ...cmd], { encoding: 'utf8', ...opts });
+  const r = spawnSync(...dockerSpawnArgs(['exec', CONTAINER, ...cmd]), { encoding: 'utf8', ...opts });
   if (r.status !== 0) throw new Error(`${cmd.join(' ')} 실패 (exit=${r.status}): ${(r.stderr ?? '').slice(0, 400)}`);
   return (r.stdout ?? '').trim();
 }
@@ -55,10 +56,10 @@ if (!exists) {
   const code = await new Promise((resolve) => {
     let p;
     if (fromFile) {
-      p = spawn('docker', ['exec', '-i', CONTAINER, 'pg_restore', '-U', DB_USER, '-d', TEST_DB_NAME, '--no-owner', '--no-privileges'], { stdio: ['pipe', 'inherit', 'inherit'] });
+      p = spawn(...dockerSpawnArgs(['exec', '-i', CONTAINER, 'pg_restore', '-U', DB_USER, '-d', TEST_DB_NAME, '--no-owner', '--no-privileges']), { stdio: ['pipe', 'inherit', 'inherit'] });
       createReadStream(fromFile).pipe(p.stdin);
     } else {
-      p = spawn('docker', ['exec', CONTAINER, 'sh', '-c', `pg_dump -U ${DB_USER} -Fc ${LIVE_DB_NAME} | pg_restore -U ${DB_USER} -d ${TEST_DB_NAME} --no-owner --no-privileges`], { stdio: ['ignore', 'inherit', 'inherit'] });
+      p = spawn(...dockerSpawnArgs(['exec', CONTAINER, 'sh', '-c', `pg_dump -U ${DB_USER} -Fc ${LIVE_DB_NAME} | pg_restore -U ${DB_USER} -d ${TEST_DB_NAME} --no-owner --no-privileges`]), { stdio: ['ignore', 'inherit', 'inherit'] });
     }
     p.on('close', resolve);
   });

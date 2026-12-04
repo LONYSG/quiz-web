@@ -20,6 +20,7 @@
 // =============================================================================
 
 import { spawn } from 'node:child_process';
+import { dockerSpawnArgs } from './docker-bin.mjs';
 import { mkdir, readdir, unlink } from 'node:fs/promises';
 import { backupName, dbNameOf, keepCount, pickPrune } from './backup-prune.mjs';
 import path from 'node:path';
@@ -81,11 +82,10 @@ await mkdir(path.dirname(outFile), { recursive: true });
 //   컨테이너 안의 도구는 항상 서버와 같은 버전이다.
 console.log(`[backup] ${CONTAINER} → ${outFile}`);
 
-const child = spawn(
-  'docker',
-  ['exec', CONTAINER, 'pg_dump', '-U', DB_USER, '-d', DB_NAME, '-Fc'],
-  { stdio: ['ignore', 'pipe', 'inherit'], shell: process.platform === 'win32' },
-);
+// ★ 2026-12-05 — docker 를 부르는 길은 docker-bin.mjs 가 고른다(Docker Desktop 없는 PC 는 wsl 안의 docker · docs/28)
+const child = spawn(...dockerSpawnArgs(['exec', CONTAINER, 'pg_dump', '-U', DB_USER, '-d', DB_NAME, '-Fc']), {
+  stdio: ['ignore', 'pipe', 'inherit'],
+});
 
 const { createWriteStream } = await import('node:fs');
 const out = createWriteStream(outFile);

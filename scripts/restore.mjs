@@ -13,6 +13,7 @@
 // =============================================================================
 
 import { spawn } from 'node:child_process';
+import { dockerSpawnArgs } from './docker-bin.mjs';
 import { createReadStream, existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -46,10 +47,10 @@ if (!existsSync(abs)) {
 console.log(`[restore] ${abs} → ${CONTAINER}`);
 console.log('[restore] ★ 기존 데이터를 덮어씁니다.');
 
+// ★ 2026-12-05 — docker 를 부르는 길은 docker-bin.mjs 가 고른다(docs/28)
 const child = spawn(
-  'docker',
-  ['exec', '-i', CONTAINER, 'pg_restore', '-U', DB_USER, '-d', DB_NAME, '--clean', '--if-exists', '--no-owner'],
-  { stdio: ['pipe', 'inherit', 'inherit'], shell: process.platform === 'win32' },
+  ...dockerSpawnArgs(['exec', '-i', CONTAINER, 'pg_restore', '-U', DB_USER, '-d', DB_NAME, '--clean', '--if-exists', '--no-owner']),
+  { stdio: ['pipe', 'inherit', 'inherit'] },
 );
 
 createReadStream(abs).pipe(child.stdin);

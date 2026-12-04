@@ -1,4 +1,4 @@
-[MAIN R139 — ★★★ **한 번에 길게 도는 큰 판(찬종 12-05: "지시서 하나로 합치는게 좋을거 같은데. 순서만 정해주면 되잖아. 돌려놓고 자고 일어날거라서 한번에 길게")** — **0부**(Docker Desktop 없는 PC 용 DB 도구 손질 · 30~60분)를 먼저 하고, 세 부를 **이 순서로** 한다: **1부**(12-04 피드백 중 샘플 없이 정해진 것 — 혼자 하기 포기 단추 · 미니게임 연습 지움 · 노래 · 뽑기 캡슐 · 반응속도 테스트 · 방 관리 · 연락처 줄 · 옛 검사 손질 · 6~8시간) → **2부**(라이어 · 캐치마인드 개편 + 휴대폰 채팅 칸 안 스크롤 · 22~28시간) → **3부**(업적 개편 + 라이어 제시어 변형 점검 · 6~9시간). 합 34~45시간 어림 — 세션 한도에 걸리면 **끝낸 절까지 커밋 · push 하고 보고에 어디서 멈췄는지 적는다**(다시 같은 명령으로 부르면 보고를 읽고 이어서 한다)]
+[MAIN R139 — ★★★ **한 번에 길게 도는 큰 판(찬종 12-05: "지시서 하나로 합치는게 좋을거 같은데. 순서만 정해주면 되잖아. 돌려놓고 자고 일어날거라서 한번에 길게")** — **0부**(DB 도구 확인 · 5분)를 먼저 하고, 세 부를 **이 순서로** 한다: **1부**(12-04 피드백 중 샘플 없이 정해진 것 — 혼자 하기 포기 단추 · 미니게임 연습 지움 · 노래 · 뽑기 캡슐 · 반응속도 테스트 · 방 관리 · 연락처 줄 · 옛 검사 손질 · 6~8시간) → **2부**(라이어 · 캐치마인드 개편 + 휴대폰 채팅 칸 안 스크롤 · 22~28시간) → **3부**(업적 개편 + 라이어 제시어 변형 점검 · 6~9시간). 합 34~45시간 어림 — 세션 한도에 걸리면 **끝낸 절까지 커밋 · push 하고 보고에 어디서 멈췄는지 적는다**(다시 같은 명령으로 부르면 보고를 읽고 이어서 한다)]
 
 실행 모델: Opus 5.5 (`claude --model claude-opus-5-5`)
 
@@ -12,11 +12,8 @@
 - 각 부 머리의 "정해진 것" 묶음은 그 부를 시작할 때 다시 읽는다. `docs/27-OWNER-RULES.md` 는 판을 시작할 때 전부 읽는다.
 
 ════════════════════════════════════════════════════════════
-[0부(12-05 더함 · 맨 먼저 · 30~60분) — **Docker Desktop 없는 PC 에서도 DB 도구가 돌게**(찬종의 데스크탑 = Windows 10 IoT Enterprise LTSC 2021(19044) — Docker Desktop 이 설치를 거부한다 → WSL 2 안에 Docker 엔진을 직접 깐다 · 문서 `docs/28-DESKTOP-DEV.md`)]
-■ 지금: `scripts/backup.mjs:85` · `scripts/restore.mjs:50` · `scripts/db-test-init.mjs:32 · 58 · 61` 이 `spawn('docker', …)`(셸 없이)로 부른다 → Windows 에 `docker.exe` 가 없으면 죽는다. `package.json` 의 `db:up` · `db:down` 과 `scripts/ops.mjs:215-216` 은 셸로 `docker …` 를 부른다.
-■ 만들 것: `scripts/docker-bin.mjs` 하나 — 부르는 길을 한 번 정해 돌려준다: ① 환경 변수 `DOCKER_VIA_WSL=1` 이면 `wsl docker …` ② 아니면 Windows 에서 `docker` 가 있으면 지금 그대로 ③ 없고 `wsl docker version` 이 되면 `wsl docker …`(저절로) ④ 둘 다 없으면 한 줄 안내("Docker 를 찾지 못했어요 — docs/28")로 끝. 위 다섯 자리와 `db:up` · `db:down`(→ `node scripts/docker-bin.mjs compose up -d` 꼴) · ops.mjs 의 상태 줄이 이것을 쓴다. `wsl` 로 부를 때 stdin 으로 덤프를 흘려 넣는 길(`exec -i … pg_restore`)과 stdout 으로 받는 길(`pg_dump -Fc`)이 **바이트 그대로**(줄바꿈 변환 없이) 지나가는지 확인한다 — 덤프 → 복원 → 행 수 대조. `scripts/play.mjs`(실 서버용 · 작업 PC 에서 안 씀)는 건드리지 않는다.
-■ 재기(이 PC 에서 `DOCKER_VIA_WSL=1` 로 강제): `db:backup` → `db:test-init -- --refresh --from <그 파일>` → 검사 DB 의 문항 수 = 원본 · `db:up` · `db:down` 이 그 길로 도는지. 이 PC 의 WSL 에 docker 가 안 닿으면(Docker Desktop 의 WSL 연동이 꺼져 있으면) 그 사실과 못 잰 것을 보고에 적고, 코드는 넣되 "데스크탑에서 처음 확인"으로 표시.
-■ `docs/28-DESKTOP-DEV.md` 의 1번 · 4번이 이 코드와 맞는지 읽고 어긋난 줄을 고친다(명령 이름 · 환경 변수). 커밋 "R139 0부".
+[0부(12-05 · **설계 창이 이미 함** · 5분 확인만) — Docker Desktop 없는 PC(찬종의 데스크탑 = Windows 10 IoT Enterprise LTSC 2021 · WSL 2 안의 Docker 엔진 · `docs/28-DESKTOP-DEV.md`)에서도 DB 도구가 돌게 `scripts/docker-bin.mjs` 를 넣었다: `backup.mjs` · `restore.mjs` · `db-test-init.mjs` · `db:up` · `db:down` 이 이것으로 docker 를 부른다(Windows 에 docker 가 있으면 그대로 · 없으면 `wsl --exec docker` · `DOCKER_VIA_WSL=1/0` 으로 강제). 노트북에서 잰 것: 두 길의 덤프 크기 같음 · stdin 으로 넣은 덤프의 md5 같음 · 따옴표 든 psql · `sh -c "a | b"` · compose 통과.]
+■ 이 판이 **데스크탑에서 돌고 있으면**: 시작할 때 `npm run db:up` → `node scripts/docker-bin.mjs ps` 로 `quiz-web-db` 가 healthy 인지 보고, `quizweb_dev` · `quizweb_test` 가 있는지 본다(없으면 `npm run db:dev-init` · `npm run db:test-init`). 도구가 죽으면 원인을 고치고 보고 맨 위에 적는다. `scripts/ops.mjs:215-216` 의 상태 줄(셸로 `docker info`)은 아직 옛 길이다 — 데스크탑에서 "Docker 꺼짐"으로 잘못 나오면 docker-bin 을 쓰게 고친다. `scripts/play.mjs`(실 서버용)는 건드리지 않는다.
 
 ════════════════════════════════════════════════════════════
 [1부(옛 R139) — ★★ **찬종 12-04 피드백 중 샘플 없이 정해진 것 전부**: A 혼자 하기 포기 단추 · B 미니게임 연습 지움 · C 노래 판 ↔ 퀴즈 설정 따로 · D 뽑기 캡슐 빛 잔상 · E 번개손 → 반응속도 테스트 + 미니게임 설명 화면 가운데 맞춤 전수 · F 노래 연도 딱지 하나 · 결과는 순위표만 · G 방 관리를 로비에서 · H 첫 화면 하단 연락처 줄 · I R138 에서 남은 옛 검사 손질 : 범위 = client · server · shared(혼자 하기 · 미니게임 설명 · 노래 공개/결과 · 방 대기 · 공방 첫 화면 · 포인트샵 뽑기) · DB 마이그레이션 없음(있어야 하면 멈추고 보고) · 어림 6~8시간 · **글자 하나 끝날 때마다 커밋** · 하위 에이전트 없이 · **끝 점검 = 범위 검사**]  (1부의 범위 · 라이어 · 캐치마인드 · 업적은 2부 · 3부)
