@@ -1,0 +1,144 @@
+# 데스크탑에서 개발(MAIN) 돌리기 — 설치 순서
+
+2026-12-05 설계 창이 씀. 찬종: "큰 변경은 데스크탑(램 32GB)에서 개발만 하고, 내용 정리는 노트북에서."
+
+이 문서는 노트북의 저장소 구성을 보고 쓴 것이고, **데스크탑에서 직접 해 본 것은 아닙니다.** 막히는 단계가 있으면 그 화면의 글을 그대로 설계 창에 붙여 주세요.
+
+## 한눈에
+
+| 컴퓨터 | 하는 일 |
+|---|---|
+| 데스크탑 | MAIN 창만 (개발, 봇 시험, 화면 검사) |
+| 노트북 | 설계 창, GEN, VERIFY, 영상, 실서버 반영 |
+| 서버 노트북(우분투) | 실제 사이트. 지금 그대로 |
+
+세 컴퓨터는 GitHub로만 주고받습니다. 데스크탑에는 실서버 접속 설정을 넣지 않습니다.
+
+걸리는 시간은 내려받기 포함 1~2시간쯤입니다.
+
+---
+
+## 1. 프로그램 넷 설치 (데스크탑)
+
+| 프로그램 | 받는 곳 | 확인 |
+|---|---|---|
+| Git | git-scm.com | `git --version` |
+| Node.js 22 이상 (LTS) | nodejs.org | `node -v` 가 v22 이상 |
+| Docker Desktop | docker.com | 설치 뒤 한 번 켜서 고래 아이콘이 "running" |
+| Chrome | 보통 이미 있음 | 기본 자리(`C:\Program Files\Google\Chrome`)에 설치돼 있어야 화면 검사가 찾습니다 |
+
+노트북은 Node v22.18, Git 2.45, Docker 29 를 씁니다. 같은 큰 번호면 됩니다.
+
+Claude Code 도 설치하고 노트북과 같은 계정으로 로그인합니다.
+
+## 2. 저장소 내려받기
+
+**노트북과 같은 자리(`C:\work\quiz-web`)에 두는 것을 권합니다.** 지시서와 기록에 이 경로가 자주 나옵니다.
+
+```
+mkdir C:\work
+cd C:\work
+git clone https://github.com/LONYSG/quiz-web.git
+cd quiz-web
+npm install
+```
+
+처음 `git push` 할 때 GitHub 로그인 창이 뜨면 노트북과 같은 계정으로 로그인합니다. 이름표도 한 번 넣습니다(노트북에서 `git config user.name` · `git config user.email` 을 쳐서 나오는 값 그대로).
+
+```
+git config user.name "노트북과 같은 이름"
+git config user.email "노트북과 같은 메일"
+```
+
+## 3. GitHub 에 없는 것 세 가지를 노트북에서 옮기기
+
+비밀값과 큰 그림 파일은 저장소에 올라가지 않습니다. USB 나 집 안 공유 폴더로 직접 옮깁니다(메신저·메일·클라우드에 올리지 않습니다).
+
+| 노트북의 것 | 데스크탑의 같은 자리에 | 크기 |
+|---|---|---|
+| `C:\work\quiz-web\.env` | `C:\work\quiz-web\.env` | 작음 |
+| `C:\work\quiz-web\.env.dev` | `C:\work\quiz-web\.env.dev` | 작음 |
+| `C:\work\quiz-web\assets\emoji\` 안의 폴더들 | 같은 자리 | 23MB |
+| `C:\work\quiz-web\assets\minigame\` 안의 폴더들 | 같은 자리 | 159MB |
+| 개발용 DB 덤프 파일 하나 (아래 4번에서 만듦) | `C:\work\quiz-web\backups\` | 수십 MB |
+
+`.env` 두 파일은 열어 보거나 고치지 않고 그대로 복사하면 됩니다.
+
+## 4. 개발용 DB 옮기기
+
+문제·미니게임·이모티콘 데이터가 있어야 봇 시험과 화면 검사가 돕니다. 노트북의 개발용 DB 를 통째로 떠서 데스크탑에 붓습니다.
+
+**노트북에서** (PowerShell, `C:\work\quiz-web`):
+
+```
+$env:DB_NAME = "quizweb_dev"; npm run db:backup
+```
+
+`backups\quizweb_dev-날짜-시각.dump` 파일이 생깁니다. 이 파일을 3번 표대로 데스크탑의 `backups\` 폴더로 옮깁니다.
+
+**데스크탑에서** (Docker Desktop 이 켜진 상태로, 파일 이름은 실제 이름으로):
+
+```
+npm run db:up
+npm run db:restore -- backups\quizweb_dev-날짜-시각.dump
+npm run db:migrate
+npm run db:dev-init
+npm run db:test-init
+```
+
+| 줄 | 하는 일 |
+|---|---|
+| `db:up` | DB 컨테이너를 켭니다(처음엔 내려받느라 몇 분) |
+| `db:restore` | 덤프를 기본 DB(`quizweb`)에 붓습니다 |
+| `db:migrate` | 저장소의 최신 구조로 맞춥니다 |
+| `db:dev-init` | 개발 서버가 쓰는 `quizweb_dev` 를 만듭니다 |
+| `db:test-init` | 검사가 쓰는 `quizweb_test` 를 만듭니다 |
+
+`db:restore` 는 "덮어쓴다"는 경고를 보여 줍니다. 데스크탑은 빈 DB 라 괜찮습니다.
+
+## 5. 되는지 확인
+
+```
+npm run typecheck
+npm run build
+npm run dev
+```
+
+브라우저에서 `http://localhost:3001` 을 열어 첫 화면이 뜨고, 방을 만들어 문제가 나오면 준비 끝입니다. 확인 뒤 창에서 Ctrl+C 로 끕니다.
+
+3001 이 "이미 쓰는 중"이나 "권한 없음"으로 안 열리면 그 글을 설계 창에 붙여 주세요(노트북에서도 같은 일이 있어서 고친 적이 있습니다).
+
+## 6. MAIN 돌리기
+
+데스크탑의 `C:\work\quiz-web` 에서 Claude Code 를 열고 **노트북에서 쓰던 MAIN 명령을 그대로** 넣습니다. 지시서(`ai-out/briefs/main.md`)는 저장소에 들어 있어서 따로 옮길 것이 없습니다.
+
+시작 전에 한 줄만 먼저 칩니다. 노트북에서 고친 지시서를 받아 오는 줄입니다.
+
+```
+git pull
+```
+
+## 지킬 것
+
+1. **MAIN 은 한 번에 한 컴퓨터에서만.** 데스크탑에서 돌리는 동안 노트북에서 MAIN 을 열지 않습니다. 설계 창·GEN·VERIFY 는 노트북에서 평소대로 돌려도 됩니다.
+2. **데스크탑에서 실제 사이트를 켜지 않습니다.** `npm run dev`(3001, 개발용)만 씁니다. `ops.bat` 의 실서버·터널 메뉴, `npm run dev:tunnel`, `scripts/play.mjs` 는 쓰지 않습니다. 실제 사이트는 서버 노트북에서만 돕니다.
+3. **실서버 반영은 지금처럼 노트북의 설계 창이 합니다.** 데스크탑에서 "R○○○ 끝"이 나오면 노트북 설계 창에 그 말을 전해 주시면 됩니다. 보고와 사진은 GitHub 로 넘어옵니다.
+4. 데스크탑을 **절전으로 재우지 않습니다.** 긴 판을 돌리는 동안 Windows 설정의 전원에서 "절전 안 함"으로 둡니다. 모니터만 꺼지는 것은 괜찮습니다.
+5. 데스크탑의 DB 는 개발용 사본입니다. 지워져도 4번을 다시 하면 됩니다. 실제 계정·기록은 서버 노트북에만 있습니다.
+
+## 다음부터 (큰 판을 새로 돌릴 때)
+
+| 순서 | 어디서 | 할 일 |
+|---|---|---|
+| 1 | 노트북 | 설계 창이 지시서를 쓰고 올림 |
+| 2 | 데스크탑 | `git pull` → MAIN 명령 |
+| 3 | 데스크탑 | 멈춰 있으면 같은 명령 한 번 더 |
+| 4 | 노트북 | 설계 창에 "R○○○ 끝" → 확인 뒤 실서버 반영 |
+
+개발용 DB 는 문제가 크게 늘었을 때(GEN 이 새 카드를 많이 실은 뒤)만 4번으로 다시 옮기면 됩니다. 평소에는 그대로 써도 됩니다.
+
+## 안 옮겨도 되는 것
+
+- gpt(Codex) 설정: MAIN 이 gpt 를 부르는 일이 생기면 그때 설치합니다. 이번 R139 는 쓰지 않습니다.
+- 서버 접속(`ssh quizdojang`): 노트북에만 둡니다.
+- `tmp\`, `node_modules\`, 영상 작업 폴더: 필요 없습니다.
