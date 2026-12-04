@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>샘플 12-05 — 띠 이모티콘, 색과 효과</title>
+<link rel="stylesheet" href="../../../node_modules/pretendard/dist/web/variable/pretendardvariable.css">
+<style id="st">
+:root{
+  --font:'Pretendard Variable','Pretendard','Malgun Gothic',system-ui,sans-serif;
+  --page:radial-gradient(600px 300px at 10% -10%,#ffe3f1 0%,transparent 60%),radial-gradient(500px 350px at 110% 10%,#dcefff 0%,transparent 55%),radial-gradient(450px 300px at 50% 120%,#fff2c9 0%,transparent 60%),#fff8f0;
+  --surface:#fff;--surface-2:#f7f3ff;--border:#e6dcf7;--text:#3a3156;--text-dim:#8d82a8;
+  --accent:#8a6bff;--accent-ink:#fff;--accent-soft:#efe9ff;--bw:1.5px;
+  --shadow:0 2px 0 rgba(138,107,255,.08),0 10px 26px rgba(90,64,160,.09);
+  --shell:#f3f0f9;--shell-line:#ddd5ee;--shell-text:#5d5478;
+}
+.night{--page:radial-gradient(600px 300px at 15% -10%,#2a2160 0%,transparent 60%),#12142a;--surface:#1d2040;--surface-2:#252950;--border:#353a6b;--text:#eef0ff;--text-dim:#9aa0cf;--accent:#8f9bff;--accent-soft:#2c3170}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);color:var(--text);background:var(--shell);font-size:15px;line-height:1.45}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 80px}
+h1{font-size:22px;margin:0 0 6px}
+.lead{color:var(--shell-text);margin:0 0 8px;max-width:880px}
+section{margin-top:30px;border-top:2px solid var(--shell-line);padding-top:16px}
+h2{font-size:19px;margin:0 0 4px}
+h2 small{font-weight:600;color:var(--text-dim);font-size:13px;margin-left:6px}
+.rec{display:inline-block;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:800;border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:2px}
+.why{margin:0 0 12px;color:var(--shell-text);max-width:900px;font-size:14px}
+.tools{position:sticky;top:0;z-index:20;display:flex;gap:8px;align-items:center;padding:8px 0;background:var(--shell)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 14px;border-radius:999px;border:var(--bw) solid var(--border);background:var(--surface-2);font:inherit;font-weight:700;font-size:14px;color:var(--text);cursor:pointer}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.row{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.cd{background:var(--page);border:var(--bw) solid var(--border);border-radius:20px;padding:12px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:var(--shadow)}
+.cd b{font-size:14px;margin-bottom:10px}
+.strip .be{margin:4px 0}
+.cd .sm{display:flex;gap:18px;align-items:flex-end}
+.cd .sm span{display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--text-dim);font-weight:700}
+.strip{margin-top:10px;border-radius:18px;padding:10px 18px;display:flex;gap:26px;align-items:center;background:var(--page);color:var(--text);font-weight:800}
+.be{display:block;overflow:visible}
+.an{animation-duration:1.5s;animation-fill-mode:both;animation-timing-function:cubic-bezier(.3,.9,.4,1);transform-box:fill-box;transform-origin:center}
+@keyframes kBody{0%{transform:scale(.35) rotate(-40deg);opacity:0}28%{transform:scale(1.18) rotate(6deg);opacity:1}42%{transform:scale(.94) rotate(-2deg)}55%,100%{transform:scale(1) rotate(0)}}
+@keyframes kDraw{0%{stroke-dashoffset:100}32%,100%{stroke-dashoffset:0}}
+@keyframes kTail{0%,26%{transform:scaleY(0)}44%{transform:scaleY(1.25)}56%,100%{transform:scaleY(1)}}
+@keyframes kPopA{0%,30%{transform:scale(0) rotate(-60deg);opacity:0}46%{transform:scale(1.5) rotate(10deg);opacity:1}60%,100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes kPopB{0%,42%{transform:scale(0) rotate(-60deg);opacity:0}58%{transform:scale(1.5) rotate(10deg);opacity:1}72%,100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes kPopC{0%,54%{transform:scale(0) rotate(-60deg);opacity:0}70%{transform:scale(1.5) rotate(10deg);opacity:1}84%,100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes kFlash{0%,30%{opacity:0;transform:scale(.3)}44%{opacity:1;transform:scale(1.1)}75%{opacity:.9;transform:scale(1.2)}100%{opacity:0;transform:scale(1.4)}}
+@keyframes kRing{0%,30%{transform:scale(.25);opacity:0}36%{opacity:1}80%,100%{transform:scale(1.55);opacity:0}}
+@keyframes kRing2{0%,46%{transform:scale(.25);opacity:0}52%{opacity:1}96%,100%{transform:scale(1.55);opacity:0}}
+@keyframes kRise{0%,26%{transform:translateY(10px) scaleY(0);opacity:0}46%{transform:translateY(-3px) scaleY(1.35);opacity:1}64%{transform:scaleY(.9)}80%,100%{transform:scaleY(1);opacity:1}}
+@keyframes kFlick{0%,32%{opacity:0;transform:scale(.4)}38%{opacity:1;transform:scale(1.35)}46%{opacity:.15}54%{opacity:1;transform:scale(1.1)}62%{opacity:.4}70%,100%{opacity:1;transform:scale(1)}}
+@keyframes kHalo{0%,28%{opacity:0;transform:scale(.4)}45%{opacity:.55;transform:scale(1.15)}70%,100%{opacity:.28;transform:scale(1)}}
+@keyframes kWave{0%{stroke-dashoffset:100;transform:translateX(-14px)}40%{stroke-dashoffset:0;transform:translateX(3px)}55%,100%{stroke-dashoffset:0;transform:translateX(0)}}
+@keyframes kFlap{0%{transform:translateX(-40px) rotate(-18deg);opacity:0}30%{transform:translateX(4px) rotate(7deg);opacity:1}48%{transform:rotate(-5deg)}66%{transform:rotate(3deg)}82%,100%{transform:rotate(0)}}
+/* 실제 자리 */
+.real{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.box{background:var(--page);border:var(--bw) solid var(--border);border-radius:20px;padding:14px;min-height:230px;display:flex;flex-direction:column;gap:10px;align-items:center}
+.box>small{align-self:flex-start;font-weight:800;color:var(--text-dim)}
+.seat{position:relative;margin-top:58px;width:150px;height:78px;border-radius:14px;background:var(--surface);border:2px solid #1c7ed6;padding:8px 10px;font-weight:800;color:#1c7ed6}
+.seat .be{position:absolute;left:50%;top:-58px;margin-left:-32px}
+.seat i{position:absolute;right:10px;bottom:6px;font-style:normal;color:var(--text);font-weight:900}
+.big{width:140px;height:140px;border-radius:22px;background:var(--surface);border:3px solid #7048e8;display:grid;place-items:center;box-shadow:var(--shadow)}
+.chatl{width:220px;height:34px;border-radius:12px;background:var(--surface);border:var(--bw) solid var(--border);padding:6px 12px;font-size:13px}
+.pick{background:var(--surface);border-radius:14px;padding:10px;box-shadow:var(--shadow);width:100%}
+.pick h5{margin:0 0 8px;display:flex;justify-content:space-between;font-size:13px}
+.pick div{display:flex;gap:8px}
+.pick span{width:56px;height:56px;border-radius:12px;background:var(--surface-2);border:var(--bw) solid var(--border);display:grid;place-items:center}
+.pick span.lock{filter:grayscale(1);opacity:.45}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>샘플 12-05 — 띠 이모티콘, 색과 효과</h1>
+<p class="lead">띠를 자세히 그리는 대신 색과 효과에 힘을 줬습니다. 띠는 단순한 모양 하나이고, 높은 색일수록 효과가 한눈에 달라집니다. 화이트는 반짝 하나, 블루는 물결, 퍼플은 번개, 브라운은 금빛 불꽃과 별, 블랙은 붉은 기운과 금빛 테입니다. 숫자와 글자는 없고 같은 색이면 같은 움직임입니다. 한 번 재생하고 멈춥니다.</p>
+<div class="tools"><button class="btn pri" id="re">▶ 다시 보기</button><button class="btn" id="slow">천천히 보기</button></div>
+<div id="out"></div>
+</div>
+<script>
+const TIERS=[
+ {k:'white',n:'화이트벨트',m:'#ffffff',d:'#aaa2c4',l:'#f1eefa',bar:'#2b2b36'},
+ {k:'blue',n:'블루벨트',m:'#2f80ed',d:'#1a56b8',l:'#a9cdff',bar:'#16161d'},
+ {k:'purple',n:'퍼플벨트',m:'#9254e8',d:'#6226b4',l:'#d6bcff',bar:'#16161d'},
+ {k:'brown',n:'브라운벨트',m:'#a8642e',d:'#70390f',l:'#e6b989',bar:'#16161d'},
+ {k:'black',n:'블랙벨트',m:'#2d2d3a',d:'#ffc93c',l:'#5d5d72',bar:'#ff3b4e'},
+];
+const GOLD='#ffc93c',GOLD2='#fff0a8',RED='#ff3b4e',RED2='#ff9a5c';
+const an=(kf,extra='')=>`class="an" style="animation-name:${kf};${extra}"`;
+const star4=(x,y,r,f,kf,st='')=>`<path ${an(kf)} d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}Z" fill="${f}" ${st}/>`;
+const star5=(x,y,r,f,kf,st='')=>{let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;p+=`${(x+rr*Math.cos(a)).toFixed(1)},${(y+rr*Math.sin(a)).toFixed(1)} `}return `<polygon ${an(kf)} points="${p}" fill="${f}" ${st}/>`};
+const bolt=(x,y,s,rot,kf,d)=>`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><polygon ${an(kf)} points="1,-12 -7,2 -1,2 -4,12 7,-3 1,-3 5,-12" fill="#ffe14d" stroke="${d}" stroke-width="2" stroke-linejoin="round"/></g>`;
+const flame=(x,y,s,rot,c1,c2)=>`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><g ${an('kRise','transform-origin:50% 100%')}><path d="M0 0C-10 -3 -9 -15 -2 -26C-1 -19 4 -18 4 -24C10 -16 11 -6 6 -2C4 0 2 0 0 0Z" fill="${c1}"/><path d="M0 -1C-5 -3 -4 -9 0 -14C2 -10 5 -8 3 -3C2 -1 1 -1 0 -1Z" fill="${c2}"/></g></g>`;
+const ring=(r,c,w,kf)=>`<circle ${an(kf)} cx="50" cy="50" r="${r}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
+const wav=(x,y,w,c,kf)=>`<path ${an(kf)} d="M${x} ${y}q${w/4} -6 ${w/2} 0t${w/2} 0" fill="none" stroke="${c}" stroke-width="3.5" stroke-linecap="round"/>`;
+/* 색마다의 효과: [뒤, 앞] */
+function fx(t){
+  const st=`stroke="${t.d}" stroke-width="1.5" stroke-linejoin="round"`;
+  switch(t.k){
+  case 'white':return ['',star4(80,20,11,GOLD,'kPopB',`stroke="#e0a100" stroke-width="1.5" stroke-linejoin="round"`)];
+  case 'blue':return [ring(30,'#7db6ff',4,'kRing')+ring(30,'#bcd9ff',3,'kRing2')+`<circle ${an('kPopA')} cx="50" cy="52" r="41" fill="#d9eaff" stroke="#8fc0ff" stroke-width="3" stroke-dasharray="14 8" stroke-linecap="round"/>`,
+    wav(4,30,22,'#4d9bff','kPopA')+wav(74,78,22,'#4d9bff','kPopB')+`<circle ${an('kPopB')} cx="84" cy="22" r="5" fill="#7db6ff" ${st}/><circle ${an('kPopC')} cx="93" cy="34" r="3" fill="#bcd9ff"/><circle ${an('kPopC')} cx="14" cy="76" r="3.5" fill="#7db6ff" ${st}/>`];
+  case 'purple':{let rays='';for(let i=0;i<8;i++){const a=i*Math.PI/4+.39;rays+=`<line x1="${50+26*Math.cos(a)}" y1="${50+26*Math.sin(a)}" x2="${50+47*Math.cos(a)}" y2="${50+47*Math.sin(a)}" stroke="#cdb0ff" stroke-width="4" stroke-linecap="round"/>`}
+    return [`<g ${an('kFlash')}>${rays}</g>`+ring(30,'#b78cff',3,'kRing'),bolt(14,24,1.15,-18,'kFlick',t.d)+bolt(87,26,1.3,16,'kFlick',t.d)+bolt(84,80,.85,-10,'kPopC',t.d)];}
+  case 'brown':return [flame(22,40,1.05,-28,GOLD,GOLD2)+flame(36,24,1.25,-10,'#ffab1f',GOLD2)+flame(52,20,1.45,0,GOLD,GOLD2)+flame(67,25,1.25,12,'#ffab1f',GOLD2)+flame(80,41,1.05,30,GOLD,GOLD2)+ring(30,GOLD,3.5,'kRing'),
+    star5(13,70,8,GOLD,'kPopA',`stroke="#c98400" stroke-width="1.5" stroke-linejoin="round"`)+star5(88,66,9,GOLD,'kPopB',`stroke="#c98400" stroke-width="1.5" stroke-linejoin="round"`)+star5(50,92,6,GOLD2,'kPopC',`stroke="#c98400" stroke-width="1.5" stroke-linejoin="round"`)];
+  case 'black':{let fl='';const N=9;for(let i=0;i<N;i++){const deg=-130+i*(260/(N-1)),a=(deg-90)*Math.PI/180;fl+=flame(50+27*Math.cos(a),52+27*Math.sin(a),i%2?1.15:1.5,deg,RED,RED2)}
+    return [`<circle ${an('kHalo')} cx="50" cy="52" r="44" fill="${RED}"/>`+fl+ring(31,GOLD,4.5,'kRing')+ring(31,RED,3.5,'kRing2'),
+    star4(12,22,9,GOLD,'kPopA')+star4(90,18,11,GOLD,'kPopB')+star4(92,78,8,GOLD2,'kPopC',`stroke="${GOLD}" stroke-width="1.5"`)+star4(9,74,7,GOLD2,'kPopC',`stroke="${GOLD}" stroke-width="1.5"`)];}
+  }
+}
+/* A 고리 띠: 띠가 한 바퀴 휘감아 고리가 되고 두 끝이 톡 */
+function motifA(t){
+  const tail=(rot)=>`<g transform="translate(50 67) rotate(${rot})"><g ${an('kTail','transform-origin:50% 0')}><rect x="-6.5" y="0" width="13" height="25" rx="2.5" fill="${t.m}" stroke="${t.d}" stroke-width="2.5"/><rect x="-6.5" y="15" width="13" height="5.5" fill="${t.bar}"/></g></g>`;
+  return `${tail(28)}${tail(-28)}
+  <g transform="rotate(90 50 44)"><circle ${an('kDraw','transform-box:view-box')} cx="50" cy="44" r="22" pathLength="100" stroke-dasharray="100" fill="none" stroke="${t.d}" stroke-width="15.5"/><circle ${an('kDraw','transform-box:view-box')} cx="50" cy="44" r="22" pathLength="100" stroke-dasharray="100" fill="none" stroke="${t.m}" stroke-width="10.5"/></g>
+  <rect ${an('kPopA')} x="41" y="59" width="18" height="14" rx="4" fill="${t.m}" stroke="${t.d}" stroke-width="2.5"/>`;
+}
+/* B 엠블럼: 방패에 띠 한 줄 */
+let uid=0;
+function motifB(t){
+  const id='c'+(uid++),sh='M50 14L79 24V50C79 68 65 80 50 87C35 80 21 68 21 50V24Z';
+  return `<g ${an('kBody')}><path d="${sh}" fill="${t.l}" stroke="${t.d}" stroke-width="4" stroke-linejoin="round"/>
+  <clipPath id="${id}"><path d="${sh}"/></clipPath>
+  <g clip-path="url(#${id})"><path d="M21 24L50 14L79 24V31L50 21L21 31Z" fill="${t.m}" opacity=".35"/><rect x="18" y="42" width="64" height="16" fill="${t.m}"/><rect x="18" y="42" width="64" height="16" fill="none" stroke="${t.d}" stroke-width="2.5"/></g>
+  <path d="${sh}" fill="none" stroke="${t.d}" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M45 56L39 74H49L51 58ZM55 56L61 74H51L49 58Z" fill="${t.m}" stroke="${t.d}" stroke-width="2.5" stroke-linejoin="round"/><path d="M56.6 67L59.5 73.5H51.5L50.8 67Z" fill="${t.bar}"/>
+  <rect x="42" y="41" width="16" height="18" rx="4" fill="${t.m}" stroke="${t.d}" stroke-width="2.5"/></g>`;
+}
+/* C 펄럭이는 띠: 띠 한 가닥이 날아와 펄럭 */
+function motifC(t){
+  const p='M12 62C26 36 40 76 54 52S78 30 90 42';
+  return `<g ${an('kFlap','transform-origin:10% 60%')}><path d="${p}" fill="none" stroke="${t.d}" stroke-width="18" stroke-linecap="round"/><path d="${p}" fill="none" stroke="${t.m}" stroke-width="13" stroke-linecap="round"/><path d="${p}" pathLength="100" stroke-dasharray="0 80 8 12" fill="none" stroke="${t.bar}" stroke-width="13"/></g>`;
+}
+const MOT={A:motifA,B:motifB,C:motifC};
+function emo(v,t,px){
+  const [b,f]=fx(t);
+  return `<svg class="be" width="${px}" height="${px}" viewBox="-4 -4 108 108">${b}<g transform="translate(50 52) scale(.74) translate(-50 -50)">${MOT[v](t)}</g>${f}</svg>`;
+}
+const SEC=[
+ ['A','고리 띠','띠가 한 바퀴 휘감아 고리가 되고 두 끝이 톡 떨어집니다','가장 단순한 모양이라 효과가 주인공이 됩니다. 메달 리본처럼 보일 수 있습니다.',0],
+ ['B','띠 엠블럼','방패에 띠 한 줄. 쿵 하고 나타나며 효과가 터집니다','랭크 엠블럼처럼 읽히고 색면이 넓어 띠 색이 가장 잘 보입니다. 작은 칸에서도 또렷합니다.',1],
+ ['C','펄럭이는 띠','띠 한 가닥이 날아와 깃발처럼 펄럭입니다','움직임이 가장 가볍고 시원합니다. 멈춘 그림은 띠라기보다 리본에 가깝습니다.',0],
+];
+function build(){
+  uid=0;let h='';
+  for(const [v,name,sub,why,rec] of SEC){
+    h+=`<section><h2>${v}. ${name}${rec?'<span class="rec">추천</span>':''}<small>${sub}</small></h2><p class="why">${why}</p><div class="row">`+
+    TIERS.map(t=>`<div class="cd"><b>${t.n}</b>${emo(v,t,128)}<div class="sm"><span>${emo(v,t,64)}참여자 칸</span><span>${emo(v,t,44)}고르기 칸</span></div></div>`).join('')+
+    `</div><div class="strip night">밤${TIERS.map(t=>emo(v,t,72)+emo(v,t,44)).join('')}</div></section>`;
+  }
+  const R='B';
+  h+=`<section><h2>실제 자리에서<small>${R}안 기준</small></h2><div class="real">
+  <div class="box"><small>PC 참여자 칸 위 (64px)</small><div class="seat">호랑이기운${emo(R,TIERS[2],64)}<i>12</i></div></div>
+  <div class="box"><small>휴대폰 채팅 위 큰 반응 (120px)</small><div class="big">${emo(R,TIERS[4],120)}</div><div class="chatl"><b style="color:#7048e8">라면물조절</b> 블랙벨트 땄다</div></div>
+  <div class="box"><small>고르기 창, 특별 탭 맨 위 묶음 (44px)</small><div class="pick"><h5><span style="all:unset">띠</span><span style="all:unset;color:var(--text-dim)">3 / 5</span></h5><div>${TIERS.map((t,i)=>`<span class="${i>2?'lock':''}">${emo(R,t,44)}</span>`).join('')}</div></div></div>
+  </div></section>`;
+  document.getElementById('out').innerHTML=h;
+}
+build();
+const st=document.getElementById('st'),q=new URLSearchParams(location.search);
+if(q.has('t'))st.textContent+=`.be .an{animation-delay:-${+q.get('t')}s!important;animation-play-state:paused!important}.tools{position:static}`;
+let slow=false;
+document.getElementById('re').onclick=build;
+document.getElementById('slow').onclick=e=>{slow=!slow;e.target.style.borderColor=slow?'var(--accent)':'';let s=document.getElementById('sl');if(!s){s=document.createElement('style');s.id='sl';document.head.append(s)}s.textContent=slow?'.be .an{animation-duration:4.5s!important}':'';build()};
+</script>
+</body>
+</html>

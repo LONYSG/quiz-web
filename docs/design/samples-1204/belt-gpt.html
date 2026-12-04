@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>퀴즈도장 | 띠 이모티콘</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4effb;color:#2d2440;font-family:system-ui,"Malgun Gothic",sans-serif;word-break:keep-all}
+main{max-width:1120px;margin:auto;padding:44px 24px 70px}
+header,.intro,.title{display:flex;align-items:center;gap:12px}
+header{justify-content:space-between;margin-bottom:30px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(25px,4vw,40px);letter-spacing:-.065em}
+h2{font-size:23px;letter-spacing:-.05em}
+button{border:1px solid #b8a8da;border-radius:24px;background:#fff;color:#473467;font:inherit;font-weight:700;padding:10px 17px;cursor:pointer;white-space:nowrap}
+button:hover{background:#ece5ff}button:focus-visible{outline:3px solid #8a6bff}
+section{border:1px solid #dcd3e8;background:#fff;border-radius:22px;margin-bottom:26px;overflow:hidden}
+.intro{padding:23px 26px;align-items:flex-start;flex-direction:column;gap:5px}
+.intro p{font-size:14px;color:#655b72}.pick{border-radius:20px;background:#ede6ff;color:#6442a7;font-size:12px;font-weight:750;padding:4px 10px}
+.scroll{overflow-x:auto}table{width:100%;min-width:774px;border-spacing:0;table-layout:fixed;text-align:center}
+th{font-weight:650;font-size:13px}th:first-child{width:80px}
+thead th{padding:12px 0;color:#51465f;background:#f8f5fc;border-top:1px solid #ece6f3}
+.chip{display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid #0003;margin-right:6px}
+tbody th{font-size:12px;color:#736881}tbody td,tbody th{padding:5px 0;border-top:1px solid #eee9f4}
+td svg{display:block;margin:auto;overflow:visible}
+.night{background:#201f35;color:white}.night th{color:#ede8ff}.night td,.night th{border-color:#37354c}
+@keyframes streak{0%{opacity:0;transform:translate(-16px,10px) scale(.65)}35%{opacity:1;transform:translate(3px,-2px) scale(1.04)}65%,100%{opacity:1;transform:none}}
+@keyframes flutter{0%{opacity:0;transform:translateY(11px) scale(.35,.85)}30%{opacity:1;transform:scale(1.08,.94)}51%{transform:scale(.82,1.04)}73%,100%{opacity:1;transform:none}}
+@keyframes flare{0%,14%{opacity:0;transform:scale(.36) rotate(-16deg)}54%{opacity:1;transform:scale(1.06) rotate(2deg)}100%{opacity:1;transform:none}}
+@keyframes glint{0%,25%{opacity:0;transform:scale(.1)}62%{opacity:1;transform:scale(1.23)}100%{opacity:1;transform:none}}
+.body,.aura{transform-origin:64px 64px;animation:streak var(--t) both}
+.wing .body{animation-name:flutter}.aura{animation-name:flare}.glint{transform-box:fill-box;transform-origin:center;animation:glint var(--t) both}
+@media(max-width:820px){main{padding:24px 12px}.intro{padding:18px}header{margin-bottom:18px}.scroll{scrollbar-color:#b7a7ce #f4effb}}
+@media(prefers-reduced-motion:reduce){svg *{animation:none!important}}
+</style>
+<main>
+<header><h1>띠 이모티콘</h1><button type="button" id="replay">↻ 다시 보기</button></header>
+<div id="sheets"></div>
+</main>
+<script>
+const belts = [
+  ['화이트벨트','#fffdf8','#77788c','#bec0ce','#e5e3f1','#ffffff'],
+  ['블루벨트','#489aff','#24509a','#2965c9','#8adfff','#ddf8ff'],
+  ['퍼플벨트','#aa70ef','#60378d','#804bc7','#eea1ec','#ffecff'],
+  ['브라운벨트','#b77449','#683e35','#8d5038','#ffaf65','#fff1a8'],
+  ['블랙벨트','#29273e','#131323','#50425e','#ffbd54','#fff1ac']
+];
+const ideas = [
+  ['별똥띠','한 줄의 띠가 꼬리를 휘날리고, 높은 띠에서는 별빛이 궤적을 따라 터져요.'],
+  ['나비띠','접힌 띠가 나비처럼 날개를 펴고, 높은 띠에서는 빛의 날개가 한 겹 더 펼쳐져요.']
+];
+function path(d,fill,stroke='none',width=2){
+  return '<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+width+'" stroke-linejoin="round" stroke-linecap="round"/>';
+}
+function spark(x,y,r,color){
+  return '<g transform="translate('+x+' '+y+') scale('+r/10+')"><g class="glint">'+path('M0 -11 Q2 -2 10 0 Q2 2 0 11 Q-2 2 -10 0 Q-2 -2 0 -11Z',color)+'</g></g>';
+}
+function comet(i,main,line,fold,light,shine){
+  const trails=[
+    'M21 85 Q31 69 48 61','M36 98 Q50 89 61 78',
+    'M10 74 Q23 49 55 40','M48 103 Q63 95 73 83'
+  ];
+  const halo=i===4?path('M61 43 Q71 26 74 17 L80 31 L103 9 L101 30 L120 23 L109 42 L122 45 L99 61Z',light)+path('M73 43 L95 22 L91 39 L110 33 L98 50Z',shine):'';
+  const tail=path('M15 99 C35 98 44 87 51 69 C57 55 70 49 83 51 L90 63 C73 61 66 74 58 84 C47 100 32 106 12 107 L23 101Z',fold,line);
+  const front=path('M26 88 C45 76 42 51 60 40 C76 29 87 38 106 24 C105 44 94 54 75 56 C56 58 53 77 36 87 L28 91 L31 85Z',main,line);
+  return '<g class="aura">'+halo+trails.slice(0,i).map((d,n)=>path(d,'none',n%2?shine:light,3+n%2)).join('')+'</g><g class="body">'+tail+front+path('M61 45 Q70 38 86 38','none',i===0?'#d6d7e1':light,3)+'</g>';
+}
+function butterfly(i,main,line,fold,light,shine){
+  const outer=path('M62 65 Q43 18 9 23 Q8 43 24 54 L14 53 Q19 67 46 73Z',light);
+  const inner=path('M57 64 Q37 33 17 31 Q25 51 49 61Z',shine);
+  const lower=path('M50 77 Q29 77 22 97 Q41 96 54 82Z',light);
+  const back=path('M62 69 Q49 70 42 85 Q38 94 29 99 Q49 102 59 87 L64 78 L69 92 L74 87 L82 91 Q77 77 66 70Z',fold,line);
+  const loop=path('M64 68 C54 48 42 31 22 32 C17 52 31 73 54 74 Q60 74 64 68Z',main,line)
+    +path('M59 68 Q41 66 32 45 Q48 48 59 68Z',fold)
+    +path('M52 62 Q42 59 38 51 Q46 54 52 62Z',shine);
+  const mirror=s=>s+'<g transform="translate(128 0) scale(-1 1)">'+s+'</g>';
+  return '<g class="aura">'+mirror((i>=2?outer:'')+(i>=3?lower:'')+(i===4?inner:''))+'</g><g class="body">'+back+mirror(loop)+path('M58 68 Q59 59 67 60 Q73 63 69 72 Q65 78 58 73Z',main,line)+'</g>';
+}
+const stars=[[[102,63,5],[57,28,6],[83,82,8],[30,42,6],[114,68,5],[42,109,4]],[[87,25,5],[38,21,6],[95,87,7],[63,23,9],[111,76,5],[17,74,5]]];
+function icon(k,i,size){
+  const [,main,line,fold,light,shine]=belts[i];
+  const body=[comet,butterfly][k](i,main,line,fold,light,shine);
+  const dots=stars[k].slice(0,[0,1,2,3,6][i]).map(([x,y,r],j)=>spark(x,y,r,j%2?light:(i===4?'#ff91c5':light))).join('');
+  return '<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 128 128" class="'+(k?'wing':'comet')+'" style="--t:'+(1.2+i*.1)+'s">'+body+dots+'</svg>';
+}
+function sheet([name,desc],k){
+  const heads=belts.map(([label,color])=>'<th scope="col"><span class="chip" style="background:'+color+'"></span>'+label+'</th>').join('');
+  const rows=[128,64,44,64].map((size,n)=>'<tr class="'+(n===3?'night':'')+'"><th scope="row">'+(n===3?'밤 ':'')+size+'px</th>'+belts.map((_,i)=>'<td>'+icon(k,i,size)+'</td>').join('')+'</tr>').join('');
+  return '<section><div class="intro"><div class="title"><h2>'+name+'</h2>'+(k===0?'<span class="pick">추천</span>':'')+'</div><p>'+desc+'</p></div><div class="scroll" tabindex="0" role="region" aria-label="'+name+' 크기별 미리보기"><table><thead><tr><th scope="col">크기</th>'+heads+'</tr></thead><tbody>'+rows+'</tbody></table></div></section>';
+}
+function play(){document.getElementById('sheets').innerHTML=ideas.map(sheet).join('')}
+document.getElementById('replay').addEventListener('click',play);
+play();
+</script>
+</html>
