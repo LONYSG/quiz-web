@@ -48,7 +48,8 @@ const hintGive = (done = ['topic'], m = false) =>
 const hintView = (slots, topic, m = false, fresh = false, hideNone = false) =>
   `<div class="hz view ${m ? 'm' : ''}">${ic('bulb')}<b class="hzl">힌트</b>${slots ? `<span class="slots">${slots.map((s) => `<i>${s}</i>`).join('')}</span>` : hideNone ? '' : `<span class="hnone">글자 수 ?</span>`}${topic ? `<span class="hchip">주제 <b>${topic}</b>${fresh ? '<u>새 힌트</u>' : ''}</span>` : hideNone ? '' : `<span class="hnone">주제 ?</span>`}</div>`;
 const cv = (size, inner, over = '', cls = '') => `<div class="cv ${cls}" style="width:${size}px;height:${size}px">${inner}${over}</div>`;
-const bubbles = (lines) => `<div class="bubs">${lines.map(([n, t]) => `<span class="bub">${nm(n)} ${t}</span>`).join('')}</div>`;
+/** 새 채팅 말풍선 — 최대 4줄 · 한 줄 4초 뒤 페이드아웃(맨 위 = 가장 오래된 줄이 먼저 흐려짐) · top: 그리는 사람용(위쪽 · 손길 통과) */
+const bubbles = (lines, { fade = 0, top = false } = {}) => `<div class="bubs ${top ? 'top' : ''}">${lines.map(([n, t], i) => `<span class="bub ${i < fade ? 'fading' : ''}">${nm(n)} ${t}</span>`).join('')}</div>`;
 
 // ── PC 틀(1280×720 을 0.6 배로) ─────────────────────────────────
 const seat = (n, { score = 0, tag = '', tagc = '', me = false, cur = false, ord = '' } = {}) =>
@@ -158,7 +159,7 @@ const mDrawer = ({ h = 600, state = 'free', word = '야구방망이', hints = ['
 
 // ── F1 그리는 사람 ──────────────────────────────────────────────
 const moreSheet = `<div class="back"></div><div class="sheet more"><div class="grab"></div><div class="mgrid">${[['bucket', '채우기'], ['pipette', '색 뽑기'], ['redo', '다시 실행'], ['trash', '모두 지우기']].map(([i, l]) => `<span class="mi">${tl(i)}<small>${l}</small></span>`).join('')}</div><span class="btn white giveupRow">${ic('flag')}이 그림 포기</span></div>`;
-const zoomOver = `<span class="zchip">2배</span><span class="zreset">${ic('shrink')}원래대로</span>`;
+const zoomOver = (pct, max = false) => `<span class="zchip">${pct}%${max ? '<small>최대</small>' : ''}</span><span class="zreset">${ic('shrink')}원래대로</span>`;
 const f1 = [
   variant(
     'F1',
@@ -168,7 +169,7 @@ const f1 = [
     '머리 줄은 <b>제시어가 정확히 한가운데</b>입니다. 다른 제시어 단추는 제시어 오른쪽에 작게 붙이고(보이는 크기 28, 누르는 영역은 44), 왼쪽에 같은 폭의 빈 자리를 두어 제시어가 밀리지 않습니다. 값 딱지(무료, 3P)도 작게. 머리 줄, 힌트 띠, 그림판, 도구 줄 사이는 <b>남는 높이를 위아래 똑같이 나눕니다</b>. 화면이 작아지면 간격이 줄 뿐 비율은 같습니다(360×600 과 360×640 을 견줘 보세요). PC 그림판은 430, 휴대폰은 두 크기 모두 <b>330</b>. 그리는 동안 휴대폰 채팅 입력 줄은 없습니다(위 말풍선 단추).',
   ),
   `<div class="var"><div class="cap"><b>F1 상태</b>휴대폰에서 [⋯] 를 눌렀을 때</div><div class="frames">${mDrawer({ h: 640, over: moreSheet, label: '휴대폰 360×640, [⋯] 를 누름' })}</div><p class="note">휴대폰 도구 줄에는 자주 쓰는 여섯(펜, 지우개, 색, 굵기, 되돌리기, ⋯)만 두고, 나머지는 [⋯] 안에 있습니다: 채우기, 색 뽑기, 다시 실행, 모두 지우기, 그리고 따로 떨어진 [이 그림 포기]. 포기는 한 번 더 묻습니다. PC 는 자리가 넉넉해 모두 도구 줄에 나와 있고 포기는 머리 줄 오른쪽(남은 시간 옆)입니다.</p></div>`,
-  `<div class="var"><div class="cap"><b>F1 상태</b>휴대폰에서 그림판을 두 손가락으로 확대했을 때</div><div class="frames">${mDrawer({ h: 640, cvCls: 'zoom', cvOver: zoomOver, label: '휴대폰 360×640, 그림판 2배' })}${mDrawer({ h: 600, cvCls: 'zoom', cvOver: zoomOver, label: '휴대폰 360×600, 그림판 2배' })}</div><p class="note">휴대폰에서 그리는 사람은 <b>그림판만</b> 두 손가락으로 벌려 확대할 수 있습니다(세밀한 그림용). 머리 줄, 힌트, 도구 줄은 그대로이고 화면 전체는 확대되지 않습니다. <b>한 손가락 = 그리기, 두 손가락 = 확대와 옮기기</b>. 확대 중에는 그림판 왼쪽 위에 배율 딱지("2배"), 오른쪽 위에 [원래대로] 단추(누르는 높이 44)가 뜨고, 원래 크기에서는 둘 다 없습니다. 맞히는 사람에게는 늘 전체 그림이 보입니다. 작은 지도(어디를 보고 있는지)는 그림을 가려서 넣지 않았습니다. PC 는 해당 없습니다.</p></div>`,
+  `<div class="var"><div class="cap"><b>F1 상태</b>휴대폰에서 그림판을 두 손가락으로 확대했을 때</div><div class="frames">${mDrawer({ h: 640, label: '휴대폰 360×640, 100% (딱지 없음)' })}${mDrawer({ h: 640, cvCls: 'zoom z180', cvOver: zoomOver(180), label: '휴대폰 360×640, 확대 중 180%' })}${mDrawer({ h: 600, cvCls: 'zoom z400', cvOver: zoomOver(400, true), label: '휴대폰 360×600, 최대 400%' })}</div><p class="note">휴대폰에서 그리는 사람은 <b>그림판만</b> 두 손가락으로 벌려 확대할 수 있습니다(세밀한 그림용). 머리 줄, 힌트, 도구 줄은 그대로이고 화면 전체는 확대되지 않습니다. <b>한 손가락 = 그리기, 두 손가락 = 확대와 옮기기</b>. 배율은 <b>100% 가 기준이자 가장 작은 값</b>이라 그보다 줄어들지 않고, 벌리고 오므리는 대로 숫자가 바로바로 바뀝니다(최대 400%). <b>100% 가 아닌 동안에는 그림판 왼쪽 위에 지금 배율 딱지가 계속 떠 있고</b>, 오른쪽 위에 [원래대로] 단추(누르는 높이 44)가 같이 있습니다. 100% 로 돌아오면 둘 다 사라집니다. 맞히는 사람에게는 늘 전체 그림이 보입니다. PC 는 해당 없습니다.</p></div>`,
 ].join('');
 
 // ── F2 색 단추 ────────────────────────────────────────────────
@@ -185,12 +186,13 @@ const f2 = variant(
 const gTags = { 유자: { cur: true, tag: '그리는 중', tagc: 'acc' } };
 const gMid = `<span class="who">${ic('pencil')}${nm('유자')} 그리는 중</span>`;
 const BUB = [['하루', '젓가락 ㅋㅋ'], ['모찌', '방망이!']];
+const BUB4 = [['곰돌이', '골프채'], ['도리', '아 뭐지'], ['하루', '젓가락 ㅋㅋ'], ['모찌', '방망이!']];
 const LONGW = ['ㅎ', 'ㄹ', 'ㅍ', 'ㅌ', 'ㅇ', 'ㅁ', 'ㅂ', 'ㅅ', 'ㅇ', 'ㄷ'];
 const pcGuess = (hint, drawing = art('bat')) => pc({ tags: gTags, main: `<div class="hgrp">${pcHead3('', gMid, '')}${bar()}</div>${hint}<div class="gbody ctr">${cv(470, drawing)}</div>` });
-const mGuess = (hint, { kb = false, label = '', over = '', bub = BUB } = {}) =>
+const mGuess = (hint, { kb = false, label = '', over = '', bub = BUB, fade = 0 } = {}) =>
   kb
     ? ph({ kb: true, top: false, label: label || '휴대폰 360×640, 자판 열림', card: `<div class="hgrp">${mHead3(gMid)}${bar()}</div>${hint}<div class="ctr">${cv(204, art('bat'))}</div>` })
-    : ph({ label, over, card: `<div class="hgrp">${mHead3(gMid)}${bar()}</div>${hint}${cv(330, art('bat'), bubbles(bub))}` });
+    : ph({ label, over, card: `<div class="hgrp">${mHead3(gMid)}${bar()}</div>${hint}${cv(330, art('bat'), bubbles(bub, { fade }))}` });
 const hintSheet = `<div class="back"></div><div class="sheet"><div class="grab"></div><b class="popt ctr">힌트</b><div class="shint"><span class="hchip">주제 <b>영화</b></span><span class="slots sw5">${LONGW.map((s) => `<i>${s}</i>`).join('')}</span></div><div class="sheetrow"><span class="btn white">닫기</span></div></div>`;
 const CHATLOG = [['모찌', '빗자루?'], ['하루', '젓가락 ㅋㅋ'], ['곰돌이', '골프채'], ['도리', '아 뭐지'], ['모찌', '방망이!'], ['감자', '하키채'], ['하루', '아 야구 쪽인가'], ['곰돌이', '배트?']];
 const chatSheet = `<div class="back"></div><div class="sheet chatsh"><div class="grab"></div><div class="clog"><i class="sbar"></i>${CHATLOG.map(([n, t]) => `<p>${av(n, 'xs')}${nm(n)} ${t}</p>`).join('')}</div><div class="mdock in">${`<span class="emo">${ic('smile')}</span><span class="inp">정답 또는 채팅</span><span class="snd">${ic('send')}전송</span>`}</div></div>`;
@@ -207,7 +209,7 @@ const f3 = [
  <div class="col">${strip('휴대폰 힌트 없음', view2({ m: true }), 334)}${strip('휴대폰 짧은 힌트', view2({ slots: ['ㅇ', 'ㄱ', 'ㅂ', 'ㅁ', 'ㅇ'], topic: '사물', m: true }), 334)}${strip('휴대폰 8글자까지: 칸을 좁혀서 다 보임', view2({ slots: ['ㅇ', 'ㅇ', 'ㅅ', 'ㅋ', 'ㄹ', 'ㅋ', 'ㅇ', 'ㅋ'], topic: '사물', m: true, small: true }), 334)}${strip('휴대폰 9글자부터: 줄여 쓰고 누르면 창', view2({ topic: '영화', text: ['10글자', 'ㅎㄹㅍㅌㅇㅁㅂㅅㅇㄷ'], m: true }), 334)}</div>
  ${mGuess(view2({ topic: '영화', text: ['10글자', 'ㅎㄹㅍㅌㅇㅁㅂㅅㅇㄷ'], m: true }), { over: hintSheet, label: '휴대폰, 긴 힌트를 눌렀을 때', bub: [] })}
 </div><p class="note">띠 높이는 세 상태 모두 같습니다. PC 는 폭이 넉넉해 20글자까지 칸으로 다 보입니다. 휴대폰은 8글자까지 칸으로(7글자부터 칸을 좁힘), <b>9글자부터는 "10글자 ㅎㄹㅍ…" 처럼 줄여 쓰고 누르면 아래 창에서 전체</b>를 봅니다. 창은 [닫기] 하나.</p></div>`,
-  `<div class="var"><div class="cap"><b>F3 상태</b>휴대폰에서 지난 채팅 보기</div><div class="frames">${mGuess(view2({ slots: ['', '', '', '', ''], m: true }), { over: chatSheet, label: '휴대폰 360×640, 위 말풍선 단추를 누름', bub: [] })}</div><p class="note">그림 위에는 최근 채팅 두 줄만 말풍선으로 뜨고, 위 막대의 말풍선 단추를 누르면 채팅 기록이 아래 창으로 올라옵니다. <b>기록 칸 안에서만 위아래로 밀어</b> 지난 채팅을 PC 처럼 볼 수 있습니다(오른쪽 얇은 막대가 스크롤 표시). 화면 전체에는 스크롤이 없습니다. 입력 칸은 이때도 맨 아래입니다.</p></div>`,
+  `<div class="var"><div class="cap"><b>F3 상태</b>휴대폰 채팅: 새 채팅만 말풍선으로 떴다가 사라짐</div><div class="frames">${mGuess(view2({ slots: ['', '', '', '', ''], m: true }), { bub: BUB4, fade: 1, label: '① 새 채팅이 떠 있음 (최대 4줄, 맨 위 줄이 사라지는 중)' })}${mGuess(view2({ slots: ['', '', '', '', ''], m: true }), { bub: [], label: '② 다 사라진 뒤 (그림만 보임)' })}${mGuess(view2({ slots: ['', '', '', '', ''], m: true }), { over: chatSheet, label: '③ 말풍선이나 위 채팅 단추를 누름', bub: [] })}${mDrawer({ h: 640, cvOver: bubbles(BUB4.slice(1), { top: true }), label: '그리는 사람 휴대폰 (최대 3줄, 그림판 위쪽)' })}</div><p class="note">휴대폰에는 채팅 기록 칸이 없습니다. <b>새 채팅만 그림판 아래쪽 모서리에 말풍선으로 뜨고, 한 줄마다 4초 뒤 0.4초 동안 흐려지며 사라집니다</b>(한 번에 최대 4줄, 다섯째가 오면 가장 오래된 줄부터 밀려남). 채팅이 없으면 그림만 보입니다. 지난 채팅은 <b>말풍선을 누르거나 위 막대의 채팅 단추를 누를 때만</b> 아래 창으로 올라오고, 창 안의 기록 칸에서만 위아래로 밀어 봅니다(오른쪽 얇은 막대가 스크롤 표시, 화면 전체 스크롤 없음). 입력 칸은 늘 맨 아래입니다. 그리는 사람 휴대폰도 같은 방식인데, 그리는 손을 막지 않도록 말풍선은 <b>그림판 위쪽에 최대 3줄, 반투명</b>으로 뜨고 손길은 그대로 그림판에 닿습니다(지난 채팅은 위 채팅 단추로만). PC 는 채팅 칸이 늘 옆에 있어 그대로입니다.</p></div>`,
 ].join('');
 
 // ── F4 정답 알림 ───────────────────────────────────────────────
@@ -293,15 +295,22 @@ const skipRow = `<div class="vfoot"><span class="btn white skip">${ic('skip')}�
 const voteHeadPc = (n, of, t = '17초') => `<div class="gh g3"><div class="gl"><span class="badge">그림왕 투표</span>${vdots(n, of)}</div><div class="gc"><b class="vt">최고의 그림은?</b></div><div class="gr"><span class="sp"></span><b class="tm">${t}</b></div></div>`;
 const voteHeadM = (n, of, t = '18') => `<div class="mh g3"><div class="gl">${vdots(n, of).replace('vdots', 'vdots m')}</div><div class="gc"><b class="vt">최고의 그림은?</b></div><div class="gr"><span class="sp"></span><b class="tm">${t}<small>초</small></b></div></div>`;
 const voteChat = pchat([['sys', '그림왕 투표'], ['모찌', '수박 누구야 ㅋㅋ'], ['하루', '고양이 잘 그렸다'], ['유자', '로켓 뽑아 줘']], '채팅');
-/** 화면마다 한 쪽에 담는 장수 — PC 12(4칸 3줄) · 360×640 9(3칸 3줄) · 360×600 6(3칸 2줄) */
-const VP = { pc: { per: 12, cols: 4, size: 138 }, 640: { per: 9, cols: 3, size: 92 }, 600: { per: 6, cols: 3, size: 102 } };
+/** 한 화면에 다 들어가면 쪽을 만들지 않는다(누를 만한 크기일 때만) · 안 들어갈 때만 쪽으로 나눔
+ *  PC: 12장 4칸 3줄(138) · 20장 5칸 4줄(106) — 둘 다 1쪽
+ *  360×640: 12장 4칸 3줄(75) 1쪽 · 그보다 많으면 한 쪽 12장
+ *  360×600: 12장 4칸 3줄(75) 1쪽 · 그보다 많으면 한 쪽 9장(3칸 3줄 · 88) */
+const vp = (kind, n) => {
+  if (kind === 'pc') return n <= 12 ? { per: 12, cols: 4, size: 138 } : { per: 20, cols: 5, size: 106 };
+  if (n <= 12) return { per: 12, cols: 4, size: 75 };
+  return kind === 640 ? { per: 12, cols: 4, size: 75 } : { per: 9, cols: 3, size: 88 };
+};
 const pcVote = (n, { page = 0, pick = -1 } = {}) => {
-  const v = VP.pc, pages = Math.ceil(n / v.per);
+  const v = vp('pc', n), pages = Math.ceil(n / v.per);
   return pc({ tags: {}, sc: Object.fromEntries([['모찌', 4], ['유자', 3], ['감자', 2], ['곰돌이', 1], ['하루', 0], ['도리', 0]]), chat: voteChat, main: `${voteHeadPc(3, 6)}${bar(60)}${vpage(n, { ...v, page, pick })}${vpager(pages, page, pick < 0 ? -1 : Math.floor(pick / v.per), true)}${skipRow}` }).replace('PC 1280×720', `PC 1280×720, ${n}장 = ${pages}쪽${pages > 1 ? ` (${page + 1}쪽째)` : ''}`);
 };
 const mVote = (n, h, { page = 0, pick = -1 } = {}) => {
-  const v = VP[h], pages = Math.ceil(n / v.per);
-  return ph({ h, label: `휴대폰 360×${h}, ${n}장 = ${pages}쪽 (${page + 1}쪽째)`, dock: mDock('채팅'), card: `${voteHeadM(3, 6)}${bar(60)}${vpage(n, { ...v, page, pick })}${vpager(pages, page, pick < 0 ? -1 : Math.floor(pick / v.per))}${skipRow}` });
+  const v = vp(h, n), pages = Math.ceil(n / v.per);
+  return ph({ h, label: `휴대폰 360×${h}, ${n}장 = ${pages}쪽${pages > 1 ? ` (${page + 1}쪽째)` : ''}`, dock: mDock('채팅'), card: `${voteHeadM(3, 6)}${bar(60)}${vpage(n, { ...v, page, pick })}${vpager(pages, page, pick < 0 ? -1 : Math.floor(pick / v.per))}${skipRow}` });
 };
 const f7 = [
   variant(
@@ -309,9 +318,9 @@ const f7 = [
     '결과 직전, 이번 판 그림 가운데 하나 고르기 (12장)',
     false,
     pcVote(12, { pick: 5 }) + mVote(12, 640, { pick: 5 }) + mVote(12, 600, { pick: 5 }),
-    '마지막 그림이 끝나면 이번 판 그림을 모아 보여 줍니다. 그림을 누르면 고른 것(보라 테두리 + 체크, 다른 그림을 누르면 바뀜), <b>하나만</b> 고를 수 있고 [건너뛰기]도 됩니다. 모두 고르거나 건너뛰었거나 시간이 끝나면 결과로. 왼쪽 위는 지금까지 고르거나 건너뛴 사람 수. <b>그린 순서대로</b> 놓이고, 누가 그렸는지는 <b>그림 왼쪽 위 모서리의 프로필 딱지</b>로 보입니다(그 사람 색). 닉네임과 제시어 글줄을 빼서 그림이 커졌습니다. 못 맞힌 그림도 후보이고, 내 그림은 흐리게 나와 고를 수 없습니다. 시간은 20초. 그림이 한 쪽에 다 안 들어가면 <b>쪽으로 나눠 옆으로 넘깁니다</b>: 아래 점이 쪽 수, 길쭉한 점이 지금 쪽. 휴대폰은 옆으로 밀고, PC 는 좌우 화살표(점을 눌러도 됨). 한 쪽에 담는 장수는 화면 크기와 배율에 따라 달라집니다(PC 12장, 갤럭시 S25 9장, 아이폰 SE 6장). 휴대폰은 채팅 입력이 맨 아래. ♪ 투표 시작, 고를 때 톡.',
+    '마지막 그림이 끝나면 이번 판 그림을 모아 보여 줍니다. 그림을 누르면 고른 것(보라 테두리 + 체크, 다른 그림을 누르면 바뀜), <b>하나만</b> 고를 수 있고 [건너뛰기]도 됩니다. 모두 고르거나 건너뛰었거나 시간이 끝나면 결과로. 왼쪽 위는 지금까지 고르거나 건너뛴 사람 수. <b>그린 순서대로</b> 놓이고, 누가 그렸는지는 <b>그림 왼쪽 위 모서리의 프로필 딱지</b>로 보입니다(그 사람 색). 닉네임과 제시어 글줄을 빼서 그림이 커졌습니다. 못 맞힌 그림도 후보이고, 내 그림은 흐리게 나와 고를 수 없습니다. 시간은 20초. <b>한 화면에 누를 만한 크기로 다 들어가면 쪽을 만들지 않습니다</b>(12장은 PC 와 휴대폰 모두 한 화면). 정말 안 들어갈 때만 <b>쪽으로 나눠 옆으로 넘깁니다</b>: 아래 점이 쪽 수, 길쭉한 점이 지금 쪽. 휴대폰은 옆으로 밀고, PC 는 좌우 화살표(점을 눌러도 됨). 한 쪽에 담는 장수는 화면 크기와 배율에 따라 달라집니다(아래 표). 휴대폰은 채팅 입력이 맨 아래. ♪ 투표 시작, 고를 때 톡.',
   ),
-  `<div class="var"><div class="cap"><b>F7 상태</b>그림이 20장일 때, 고른 그림이 다른 쪽에 있을 때</div><div class="frames">${pcVote(20, { page: 1, pick: 5 })}${mVote(20, 640, { page: 1, pick: 5 })}${mVote(20, 600, { page: 2, pick: 5 })}</div><p class="note">20장이면 PC 는 2쪽, 갤럭시 S25 는 3쪽, 아이폰 SE 는 4쪽입니다. 어느 화면에도 스크롤은 없습니다. 고른 그림(6번째 고양이)이 지금 보는 쪽에 없을 때는 <b>그 쪽의 점에 체크</b>가 남아, 내가 이미 골랐고 어느 쪽에 있는지 알 수 있습니다. 쪽을 넘겨도 [건너뛰기]와 남은 시간은 제자리입니다.</p></div>`,
+  `<div class="var"><div class="cap"><b>F7 상태</b>그림이 20장일 때, 고른 그림이 다른 쪽에 있을 때</div><div class="frames">${pcVote(20, { pick: 5 })}${mVote(20, 640, { page: 1, pick: 5 })}${mVote(20, 600, { page: 1, pick: 5 })}</div><table class="t"><tr><th>화면</th><th>12장</th><th>20장</th></tr><tr><td>PC 1280×720</td><td>1쪽 (4칸 3줄, 그림 138)</td><td>1쪽 (5칸 4줄, 그림 106)</td></tr><tr><td>갤럭시 S25 (360×640)</td><td>1쪽 (4칸 3줄, 그림 75)</td><td>2쪽 (한 쪽 12장)</td></tr><tr><td>아이폰 SE (360×600)</td><td>1쪽 (4칸 3줄, 그림 75)</td><td>3쪽 (한 쪽 9장, 그림 88)</td></tr></table><p class="note">PC 는 20장도 한 화면에 들어가 쪽이 없습니다. 휴대폰은 20장이 한 화면에 누를 만한 크기로 안 들어가 쪽으로 나눕니다(갤럭시 S25 2쪽, 아이폰 SE 3쪽). 어느 화면에도 스크롤은 없습니다. 고른 그림(6번째 고양이)이 지금 보는 쪽에 없을 때는 <b>그 쪽의 점에 체크</b>가 남아, 내가 이미 골랐고 어느 쪽에 있는지 알 수 있습니다. 쪽을 넘겨도 [건너뛰기]와 남은 시간은 제자리입니다. 화면 크기와 배율이 달라지면 같은 규칙(한 칸이 누를 만한 크기인가)으로 한 쪽 장수가 정해집니다.</p></div>`,
 ].join('');
 
 // ── F8 결과 ───────────────────────────────────────────────────
@@ -533,6 +542,9 @@ table.t th{background:var(--surface-2);font-size:12.5px;color:var(--text-dim)}
 .inp{flex:1;height:44px;border-radius:14px;border:1.5px solid var(--border);background:var(--surface-2);display:flex;align-items:center;padding:0 12px;color:#b5abd0;font-size:14.5px;min-width:0;white-space:nowrap}
 .snd{height:44px;padding:0 15px;border-radius:999px;background:var(--accent);color:#fff;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:0 0 auto}
 .bubs{position:absolute;left:8px;bottom:8px;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.bub.fading{opacity:.35}
+.bubs.top{bottom:auto;top:8px}
+.bubs.top .bub{background:#ffffffd0}
 .bub{background:#fffffff2;border:1.5px solid var(--border);border-radius:999px;padding:3px 11px;font-size:13px;font-weight:600;box-shadow:var(--shadow)}
 .kb{flex:0 0 auto;margin:0 -8px -8px;background:#d5d8de;padding:8px 4px 10px;display:flex;flex-direction:column;gap:8px}
 .kr{display:flex;gap:5px;justify-content:center}
@@ -834,7 +846,9 @@ const CSS2 = `
 .pgb{width:44px;height:28px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;border:1.5px solid var(--border);background:#fff;color:var(--text)}
 .pgb .ic{width:16px;height:16px}
 .pgb.dis{opacity:.35}
-.cv.zoom>svg{transform:scale(2);transform-origin:68% 74%}
+.cv.zoom>svg{transform:scale(1.8);transform-origin:68% 74%}
+.cv.zoom.z400>svg{transform:scale(4);transform-origin:76% 80%}
+.zchip small{margin-left:5px;font-size:10.5px;font-weight:700;opacity:.8}
 .zchip{position:absolute;left:8px;top:8px;height:26px;padding:0 10px;border-radius:999px;background:rgba(58,49,86,.82);color:#fff;font-size:12.5px;font-weight:800;display:inline-flex;align-items:center;z-index:2}
 .zreset{position:absolute;right:6px;top:6px;height:44px;padding:0 14px;border-radius:999px;background:#fff;border:1.5px solid var(--border);box-shadow:var(--shadow);font-size:13.5px;font-weight:800;display:inline-flex;align-items:center;gap:5px;z-index:2}
 .zreset .ic{width:16px;height:16px}
