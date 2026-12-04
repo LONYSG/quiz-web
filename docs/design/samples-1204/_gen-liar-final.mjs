@@ -64,14 +64,16 @@ function hdr(pcMode, step, time, pct, o = {}) {
   const lt = time ? `<span class="lt${low}">${time}</span>` : '';
   const sub = o.sub ? `<span class="sub${o.warn ? ' warn' : ''}">${o.sub}</span>` : '';
   const bar = `<div class="bar${low}"><span style="width:${pct}%"></span></div>`;
+  const fool = o.fool ? '<span class="sub foolc">바보형</span>' : '';
   if (pcMode) {
-    return `<header class="lh"><span class="badge">라이어 게임</span><span class="rd">2 / 5판</span>${sub}<ol class="steps">${STEPS.map((s, i) => `<li class="${i === step ? 'on' : i < step ? 'done' : ''}">${s}</li>`).join('')}</ol><span class="sp"></span>${lt}</header>${bar}`;
+    return `<header class="lh"><span class="badge">라이어 게임</span><span class="rd">2 / 5판</span>${fool}${sub}<ol class="steps">${STEPS.map((s, i) => `<li class="${i === step ? 'on' : i < step ? 'done' : ''}">${s}</li>`).join('')}</ol><span class="sp"></span>${lt}</header>${bar}`;
   }
-  return `<header class="lh"><span class="rd">2 / 5판</span><span class="stepc">${STEPS[step]}</span>${sub}<span class="sp"></span>${lt}</header>${bar}`;
+  return `<header class="lh"><span class="rd">2 / 5판</span><span class="stepc">${STEPS[step]}</span>${fool}${sub}<span class="sp"></span>${lt}</header>${bar}`;
 }
 function kw(role, hero) {
-  const wd = role === 'liar' ? '<strong class="wd sent">당신은 라이어입니다.</strong>' : '<strong class="wd">떡볶이</strong>';
-  return `<div class="kw${hero ? ' hero' : ' band'}${role === 'liar' ? ' liar2' : ''}"><span class="tp">주제 <b>음식</b></span>${wd}</div>`;
+  const wd = role === 'liar' ? '<strong class="wd sent">당신은 라이어입니다.</strong>' : role === 'was' ? '<strong class="wd sent">당신이 라이어였습니다.</strong>' : role === 'fool' ? '<strong class="wd">떡꼬치</strong>' : '<strong class="wd">떡볶이</strong>';
+  const fake = role === 'was' ? '<span class="fake">받은 단어 <s>떡꼬치</s></span>' : '';
+  return `<div class="kw${hero ? ' hero' : ' band'}${role === 'liar' || role === 'was' ? ' liar2' : ''}${role === 'was' ? ' was' : ''}"><span class="tp">주제 <b>음식</b></span>${wd}${fake}</div>`;
 }
 /** 설명 표. o: {texts, upto(이 번호까지 씀), turn(id), me, vote, picked, pc, clickHint} */
 function table(ord, o) {
@@ -152,7 +154,7 @@ const S1 = sec('F1', '1 배정', '키워드를 가운데에 크게 한 번 보�
 
 // ── 2 설명 ──────────────────────────────────────────────
 const explain = (ord, o) => (p) => ({
-  card: hdr(p, 0, o.time ?? '18초', o.pct ?? 60, { sub: o.sub }) + kw(o.role ?? 'cit') + `<div class="lm">${table(ord, { texts: o.texts ?? T1, upto: o.upto, turn: o.turn, me: o.me ?? 'me', pc: p, typing: o.turn && o.turn !== (o.me ?? 'me') })}</div>`,
+  card: hdr(p, 0, o.time ?? '18초', o.pct ?? 60, { sub: o.sub, fool: o.fool }) + kw(o.role ?? 'cit') + `<div class="lm">${table(ord, { texts: o.texts ?? T1, upto: o.upto, turn: o.turn, me: o.me ?? 'me', pc: p, typing: o.turn && o.turn !== (o.me ?? 'me') })}</div>`,
   chat: chat(C1, o.mode),
   ov: o.pop ? personPop(o.pop) : '',
 });
@@ -223,7 +225,7 @@ const S7 = sec('F7', '7 최종 투표', '빨강 [죽인다], 흰 [살린다]. �
 
 // ── 8 키워드 맞히기 ─────────────────────────────────────
 const guess = (o) => (p) => ({
-  card: hdr(p, 4, o.time ?? '16초', o.pct ?? 80, { sub: '키워드 맞히기' }) + kw(o.role ?? 'cit') + `<div class="lm"><div class="rv"><span class="rv-l">라이어</span><div class="rv-n">${av('tiger', 'xl')}${nk('tiger', 'big')}${o.me === 'tiger' ? meTag : ''}</div><div class="slot"><span>라이어의 답</span><b>${o.typed ? dots3 : '?'}</b></div></div></div>`,
+  card: hdr(p, 4, o.time ?? '16초', o.pct ?? 80, { sub: '키워드 맞히기', fool: o.fool }) + kw(o.role ?? 'cit') + `<div class="lm"><div class="rv"><span class="rv-l">라이어</span><div class="rv-n">${av('tiger', 'xl')}${nk('tiger', 'big')}${o.me === 'tiger' ? meTag : ''}</div><div class="slot"><span>라이어의 답</span><b>${o.typed ? dots3 : '?'}</b></div></div></div>`,
   chat: chat(o.me === 'tiger' ? [['off', '잡았다 ㅋㅋㅋ'], ['mint', '거봐 나 아니라니까'], ['ramen', '맞히면 인정']] : [['off', '잡았다 ㅋㅋㅋ'], ['mint', '거봐 나 아니라니까'], ['ramen', '맞히면 인정'], ['me', '못 맞힐걸']], o.mode),
 });
 const S8 = sec('F8', '8 키워드 맞히기', '라이어가 누구인지 위에 크게 공개하고, 라이어는 맨 아래 채팅 칸에 답을 칩니다. PC도 휴대폰도 다음에 치는 첫 채팅이 곧 답입니다(칸에 "키워드 맞히기" 딱지).', [
@@ -234,11 +236,11 @@ const S8 = sec('F8', '8 키워드 맞히기', '라이어가 누구인지 위에 
 // ── 9 결과 ──────────────────────────────────────────────
 function result(ord, o) {
   return (p) => {
-    const tiles = `<div class="tiles"><div class="tile"><span>라이어</span><b>${nk('tiger')}</b></div><div class="tile"><span>키워드</span><b>떡볶이</b></div><div class="tile ${o.ansOk ? 'ok' : 'bad'}"><span>라이어의 답</span><b class="ans ${o.ansOk ? 'ok' : 'bad'}">${o.ans}</b></div></div>`;
+    const tiles = `<div class="tiles${o.fool ? ' four' : ''}"><div class="tile"><span>라이어</span><b>${nk('tiger')}</b></div><div class="tile"><span>키워드</span><b>떡볶이</b></div>${o.fool ? '<div class="tile"><span>라이어가 받은 단어</span><b>떡꼬치</b></div>' : ''}<div class="tile ${o.ansOk ? 'ok' : 'bad'}"><span>라이어의 답</span><b class="ans ${o.ansOk ? 'ok' : 'bad'}">${o.ans}</b></div></div>`;
     const pts = `<ul class="pts n${ord.length}">${ord.map((id) => { const v = o.pts[id] ?? 0; return `<li class="${id === 'tiger' ? 'liar' : ''}${v ? '' : ' zero'}">${nk(id)}${id === (o.me ?? 'me') ? meTag : ''}<b class="pt">${v ? '+' + v : '0'}</b></li>`; }).join('')}</ul>`;
     const appeal = o.appeal ? `<div class="lf col vf"><div class="fb"><button class="b vb one">이의제기</button></div></div>` : '';
     return {
-      card: hdr(p, 4, o.time ?? '8초', 80) + `<div class="lm"><div class="res fin"><p class="res-h ${o.win}">${o.win === 'citizen' ? '시민 승리' : '라이어 승리'}</p>${tiles}${pts}</div></div>${appeal}`,
+      card: hdr(p, 4, o.time ?? '8초', 80, { fool: o.fool }) + `<div class="lm"><div class="res fin"><p class="res-h ${o.win}">${o.win === 'citizen' ? '시민 승리' : '라이어 승리'}</p>${tiles}${pts}</div></div>${appeal}`,
       chat: chat(o.win === 'citizen' ? [['off', '잡았다 ㅋㅋㅋ'], ['ramen', '떡뽀끼는 좀'], ['mint', '거봐 나 아니라니까'], ['dawn', '다음 판 가자']] : [['off', '헐 민트초코 미안'], ['mint', '내가 아니라고 했잖아'], ['tiger', 'ㅋㅋㅋㅋㅋ'], ['dawn', '완전 속았네']]),
     };
   };
@@ -262,8 +264,30 @@ const S10 = sec('F10', '10 이의제기', '정체가 공개된 뒤 라이어의 
   fig('F10-2', '나머지 사람의 투표', [pc('PC 누른 뒤', ORD6, appealVote({ pick: 'ok', on: 3 })), ph('휴대폰 누르기 전', ORD6, appealVote({})), ph('휴대폰 누른 뒤', ORD6, appealVote({ pick: 'ok', on: 3 }))], '인정되면 결과 화면으로 돌아가 라이어의 답 칸이 초록으로 바뀌고 점수가 고쳐집니다.', '이의제기 결과'),
 ]);
 
+// ── 11 바보형 ───────────────────────────────────────────
+const foolReveal = (o) => (p) => ({
+  card: hdr(p, 4, '16초', 100, { sub: '키워드 맞히기', fool: true }) + `<div class="lm">${kw('was', true)}</div>`,
+  chat: chat([['off', '잡았다 ㅋㅋㅋ'], ['mint', '거봐 나 아니라니까'], ['ramen', '맞히면 인정']], o.mode),
+});
+const S11 = sec('F11', '11 바보형', '바보형에서는 라이어도 시민처럼 낱말을 받습니다(다른 낱말). 그래서 배정부터 최종 투표까지 라이어의 화면은 시민과 똑같고, 따로 그릴 것이 없습니다. 달라지는 곳은 셋뿐입니다: 머리 줄의 "바보형" 딱지, 정체가 공개되는 순간, 결과의 네 칸.', [
+  fig('F11-1', '머리 줄의 바보형 딱지', [pc('PC 라이어(본인은 모름)', ORD6, explain(ORD6, { upto: 3, turn: 'tiger', me: 'tiger', role: 'fool', fool: true, time: '24초', pct: 80, mode: { tag: '내 설명', typed: '꼬치에 꽂아 먹어요' } }), { me: 'tiger', turn: 'tiger' }), ph('휴대폰 라이어(본인은 모름)', ORD6, explain(ORD6, { upto: 3, turn: 'tiger', me: 'tiger', role: 'fool', fool: true, time: '24초', pct: 80, mode: { tag: '내 설명', typed: '꼬치에 꽂아 먹어요' } })), ph('휴대폰 시민', ORD6, explain(ORD6, { upto: 3, turn: 'tiger', fool: true, time: '24초', pct: 80 }))], '딱지는 판 수 옆에 작게 붙고 판 내내 같은 자리에 있습니다. 라이어의 띠에는 "당신은 라이어입니다." 대신 받은 낱말(떡꼬치)이 시민과 같은 꼴로 보입니다.'),
+  fig('F11-2', '정체 공개: 라이어 본인', [pc('PC 크게 한 번', ORD6, foolReveal({}), { me: 'tiger' }), ph('휴대폰 크게 한 번', ORD6, foolReveal({})), ph('휴대폰 띠로 줄어든 뒤', ORD6, guess({ me: 'tiger', role: 'was', fool: true, mode: { tag: '키워드 맞히기', typed: '떡볶이' } }))], '지목되어 죽는 순간, 라이어 본인에게 "당신이 라이어였습니다."가 배정 때 키워드처럼 크게 한 번 뜹니다(문장 전체 빨강). 받았던 낱말은 줄을 그어 가짜였음을 보입니다. 이어서 띠로 줄어들고 채팅 칸이 "키워드 맞히기"로 바뀝니다.', '정체 공개'),
+  fig('F11-3', '정체 공개: 보는 사람', [pc('PC', ORD6, guess({ typed: true, fool: true })), ph('휴대폰', ORD6, guess({ typed: true, fool: true }))], '기본형의 맞히기 화면과 같습니다. 라이어가 받은 낱말은 맞히는 동안 숨기고 결과에서 공개합니다.'),
+  fig('F11-4', '결과 네 칸', [pc('PC 6명', ORD6, result(ORD6, { win: 'citizen', ans: '떡뽀끼', pts: PT_C6, fool: true })), ph('휴대폰 6명', ORD6, result(ORD6, { win: 'citizen', ans: '떡뽀끼', pts: PT_C6, fool: true })), ph('휴대폰 10명', ORD10, result(ORD10, { win: 'citizen', ans: '떡뽀끼', pts: PT_C10, fool: true })), ph('휴대폰 구형 360×600, 10명', ORD10, result(ORD10, { win: 'citizen', ans: '떡뽀끼', pts: PT_C10, fool: true }), { h600: true })], '칸은 라이어, 키워드, 라이어가 받은 단어, 라이어의 답. PC는 한 줄 네 칸, 휴대폰은 두 칸씩 두 줄입니다.', '승패'),
+]);
+
 const extraCss = `
 /* ── 최종본에서 더한 것 ───────────── */
+.sub.foolc{background:var(--surface-3);color:var(--text-dim)}
+.kw .fake{font-size:13px;font-weight:700;color:var(--text-dim)}
+.kw .fake s{text-decoration-thickness:2px;opacity:.75}
+.kw.hero .fake{font-size:18px;margin-top:4px}
+.ph .kw.hero .fake{font-size:15px}
+.kw.band.was .fake{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:11.5px}
+.ph .kw.band.was .fake{display:none}
+.tiles.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ph .tiles.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ph .tiles.four .tile{flex-direction:row;justify-content:center;gap:8px;padding:5px 6px}
 :root{--p8:#9c5b3a;--p9:#5c7cfa}
 .lc{position:relative}
 .note.snd{font-size:13px;color:var(--accent);font-weight:700;margin-top:4px}
@@ -473,8 +497,8 @@ const html = `<!doctype html>
 <p class="lead">전 단계 공통: 휴대폰은 어느 단계에서도 채팅 입력이 맨 아래 / 치는 것(설명, 변론, 키워드 답)은 모두 그 채팅 칸 하나로 / 안내 문장 없음 / 화면 전체 스크롤 없음(채팅 기록 칸 안에서만 올려 볼 수 있음) / 누른 뒤에도 글 자리가 움직이지 않음. 보라색 ♪ 줄은 효과음이 나는 순간입니다.</p>
 <div id="clw"><p class="lead">휴대폰 채팅 기록 줄 수(카드에 텅 비는 높이만 채팅으로 돌림, 3줄에서 5줄 사이, 줄 단위로 맞춤):</p><table id="cl"></table></div>
 <p id="fullp"><button id="fullbtn" style="height:36px;padding:0 14px;border-radius:999px;border:1.5px solid #e6dcf7;background:#fff;font:inherit;font-weight:700;cursor:pointer">PC 화면 실제 크기로 보기</button></p>
-<nav class="toc"><a href="#F1">1 배정</a><a href="#F2">2 설명</a><a href="#F3">3 토론</a><a href="#F4">4 지목 투표</a><a href="#F5">5 동점</a><a href="#F6">6 변론</a><a href="#F7">7 최종 투표</a><a href="#F8">8 키워드 맞히기</a><a href="#F9">9 결과</a><a href="#F10">10 이의제기</a></nav>
-${[S1, S2, S3, S4, S5, S6, S7, S8, S9, S10].join('\n')}
+<nav class="toc"><a href="#F1">1 배정</a><a href="#F2">2 설명</a><a href="#F3">3 토론</a><a href="#F4">4 지목 투표</a><a href="#F5">5 동점</a><a href="#F6">6 변론</a><a href="#F7">7 최종 투표</a><a href="#F8">8 키워드 맞히기</a><a href="#F9">9 결과</a><a href="#F10">10 이의제기</a><a href="#F11">11 바보형</a></nav>
+${[S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11].join('\n')}
 </div>
 <script>
 (function(){var b=document.getElementById('fullbtn');function set(on){document.body.classList.toggle('full',on);b.textContent=on?'PC 화면 줄여서 보기':'PC 화면 실제 크기로 보기';}
