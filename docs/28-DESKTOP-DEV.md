@@ -64,9 +64,7 @@ wsl -l -v
 시작 메뉴에서 **Ubuntu** 를 열고 아래를 한 줄씩 붙여 넣습니다(비밀번호를 물으면 1-2 에서 만든 것).
 
 ```
-printf "[boot]
-systemd=true
-" | sudo tee /etc/wsl.conf
+printf '[boot]\nsystemd=true\n' | sudo tee /etc/wsl.conf
 ```
 
 PowerShell 에서 `wsl --shutdown` 을 한 번 치고, Ubuntu 를 다시 엽니다. 이어서:
