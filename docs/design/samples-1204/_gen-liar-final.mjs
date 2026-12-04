@@ -90,7 +90,7 @@ function table(ord, o) {
   return `<ol class="sl fin${two ? ' two' : ''}${o.vote ? ' vote' : ''} n${n}"${style}>${li}</ol>`;
 }
 function dotsRow(label, n, on, small, icon = I.box) {
-  return `<div class="vp"><span>${label}</span><span class="skip-icons${small ? ' sm' : ''}">${Array.from({ length: n }, (_, i) => `<i class="${i < on ? 'on' : ''}${i === n - 1 ? ' last' : ''}">${i === n - 1 ? icon : ''}</i>`).join('')}</span></div>`;
+  return `<div class="vp"><span>${label}</span><span class="skip-icons${small ? ' sm' : ''}">${Array.from({ length: n }, (_, i) => `<i class="${i < on ? 'on' : ''}"></i>`).join('')}</span></div>`;
 }
 /** 투표 공통 꼴: (단추 줄) + 진행 줄(이름, 동그라미, n / m). 카드 아래 가운데 */
 function vfoot(buttons, label, n, on, small, icon, inline) {
@@ -172,7 +172,7 @@ const discuss = (ord, on, voted, scroll) => (p) => ({
   card: hdr(p, 1, '41초', 68) + kw('cit') + `<div class="lm">${table(ord, { texts: T1, me: 'me', pc: p })}</div>` + endBtn(ord.length, on, voted, !p && ord.length > 6),
   chat: chat(scroll ? C0 : C2, null, scroll),
 });
-const S3 = sec('F3', '3 토론', '[토론 끝]은 표 아래 가운데. 전원이 눌러야 끝나고, 아니면 60초가 다 가면 끝납니다(과반이 아님). 그림은 투표함(넘기기의 ▷| 와 다른 그림), 단축키는 Alt+S. 토론은 맨 아래 채팅으로 합니다. 투표 공통 꼴: 카드 아래 가운데에 단추 줄, 그 아래 진행 줄(이름과 동그라미). 숫자는 적지 않습니다. 동그라미가 사람 수만큼 있고 마지막 동그라미 안에 그 투표의 그림이 들어갑니다(토론 끝 투표함, 지목 사람, 최종 의사봉, 이의제기 물음표). 휴대폰의 토론 끝만 자리를 아끼려고 단추와 동그라미를 한 줄에 둡니다. 고른 것에는 오른쪽 위 모서리에 체크 딱지가 붙고 고르지 않은 쪽은 흐려집니다. 토론 끝, 지목 투표, 최종 투표, 이의제기가 모두 이 꼴이고 색과 글만 다릅니다.', [
+const S3 = sec('F3', '3 토론', '[토론 끝]은 표 아래 가운데. 전원이 눌러야 끝나고, 아니면 60초가 다 가면 끝납니다(과반이 아님). 그림은 투표함(넘기기의 ▷| 와 다른 그림), 단축키는 Alt+S. 토론은 맨 아래 채팅으로 합니다. 투표 공통 꼴: 카드 아래 가운데에 단추 줄, 그 아래 진행 줄(이름과 동그라미). 숫자는 적지 않습니다. 동그라미가 사람 수만큼 있고 동그라미는 모두 같은 꼴이고 인원수만큼 있습니다. 휴대폰의 토론 끝만 자리를 아끼려고 단추와 동그라미를 한 줄에 둡니다. 고른 것에는 오른쪽 위 모서리에 체크 딱지가 붙고 고르지 않은 쪽은 흐려집니다. 토론 끝, 지목 투표, 최종 투표, 이의제기가 모두 이 꼴이고 색과 글만 다릅니다.', [
   fig('F3-1', '6명', [pc('PC', ORD6, discuss(ORD6, 2, false)), ph('휴대폰 누르기 전', ORD6, discuss(ORD6, 2, false)), ph('휴대폰 누른 뒤', ORD6, discuss(ORD6, 3, true))], '누른 뒤에는 단추가 흰 바탕으로 바뀌고 모서리에 체크 딱지가 붙습니다. 글 자리와 단추 크기는 그대로입니다. 휴대폰 6명 표는 줄 간격(줄 + 틈)이 44 이상입니다.'),
   fig('F3-2', '10명', [pc('PC', ORD10, discuss(ORD10, 4, false)), ph('휴대폰', ORD10, discuss(ORD10, 4, false)), ph('휴대폰 구형 360×600', ORD10, discuss(ORD10, 4, false), { h600: true })], '휴대폰 7명부터는 닉네임을 숨기고 프로필 동그라미(그 사람 색)와 설명만 한 줄로 보입니다. 누르면 사람 창에서 닉네임과 설명 전체를 봅니다.', '토론 끝 성립'),
   fig('F3-3', '채팅을 올려 볼 때', [pc('PC', ORD6, discuss(ORD6, 2, false, true)), ph('휴대폰', ORD6, discuss(ORD6, 2, false, true))], '채팅 기록 칸 안에서만 스크롤이 됩니다. 휴대폰도 PC처럼 손가락으로 올려 이전 채팅을 볼 수 있고, 올려 보는 동안 오른쪽에 얇은 스크롤 표시가 보입니다. 화면 전체는 스크롤되지 않습니다. 모든 단계에 똑같이 적용됩니다.'),

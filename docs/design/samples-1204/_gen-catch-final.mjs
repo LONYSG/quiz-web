@@ -801,7 +801,7 @@ const CSS2 = `
 .mcard .vi{font-size:11.5px}
 .vgrid .gt{width:100%!important;margin-bottom:2px;border-width:2px}
 .vi.on .gt{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-.vck{position:absolute;right:-7px;top:-7px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;box-shadow:0 0 0 2px #fff;z-index:1}
+.vck{position:absolute;top:-8px;right:-6px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;border:2px solid var(--surface);display:inline-flex;align-items:center;justify-content:center;font-size:13px;z-index:2;box-shadow:0 2px 6px rgba(58,49,86,.18)} /* 라이어 투표 체크 딱지(.cb)와 같은 부품 */
 .vck .ic{stroke-width:3}
 .vi.own .gt svg{opacity:.3}
 .vmine{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:11.5px;font-weight:800;color:var(--text-dim);background:#fff;border:1.5px solid var(--border);border-radius:999px;padding:1px 8px;white-space:nowrap}
@@ -833,7 +833,7 @@ const CSS2 = `
 .vgrid.pg .gt{margin-bottom:0;border-radius:14px}
 .vav.lg{width:26px!important;height:26px!important;font-size:13px!important;left:6px;top:6px}
 .mcard .vav{width:22px!important;height:22px!important;font-size:11px!important;left:4px;top:4px}
-.mcard .vck{right:-5px;top:-5px}
+.mcard .vck{width:20px;height:20px;top:-7px;right:-5px}
 .vpgr{display:flex;align-items:center;justify-content:center;gap:14px;height:28px;flex:0 0 auto}
 .vpgr.none{height:0}
 .mcard .vpgr{height:24px}
