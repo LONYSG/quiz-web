@@ -41,6 +41,7 @@ import { siteInfo } from '../site.js';
 import SoloScreen from '../solo/SoloScreen.js';
 import { MINE, loadSoloMe, putSoloMe, warmSoloMe } from '../mine.js';
 import { useWarm } from '../warm.js';
+import ContactLine from '../ContactLine.js';
 import type { SoloMeView } from '@quiz/shared';
 
 interface Props {
@@ -392,6 +393,8 @@ export default function GongbangHome({ socket, account, social, onJoinOther, onN
           </section>
         )}
       </div>
+      {/* ★★★ R139 1-H — PC 첫 화면 맨 아래 연락처 한 줄(휴대폰은 ☰ → 안내 맨 아래) */}
+      {pc && <ContactLine where="home" />}
 
       {menuOpen && (
         <HomeMenu

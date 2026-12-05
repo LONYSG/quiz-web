@@ -622,6 +622,57 @@ async function partG(ctx) {
   G.close();
 }
 
+// 1-H 연락처 줄 — PC 첫 화면 맨 아래 · 휴대폰 ☰ → 안내 맨 아래 · 방 안에는 없음
+async function partH(ctx) {
+  const { browser, BASE, ROOT, sleep, record, newPage, signUp, touchDevice, snap } = ctx;
+  const rows = ['| 크기 | 자리 | 줄 | 아래 끝 / 화면 | 스크롤 |', '|---|---|---|---|---|'];
+  const P = await newPage(browser, 'r139h', true);
+  await touchDevice(P, 1280, 720, false);
+  await signUp(P, 'r139h', `연락${Date.now().toString(36).slice(-3)}`);
+  for (const sz of GATE_SIZES) {
+    await touchDevice(P, sz.w, sz.h, !sz.pc);
+    await P.goto(`${BASE}/`);
+    await P.waitFor("document.querySelector('[data-gb-together]') !== null", 10000);
+    await sleep(700);
+    const home = JSON.parse(await P.evaluate("JSON.stringify((() => { const l = document.querySelector('[data-contact-line=\"home\"]'); const r = l?.getBoundingClientRect(); const play = document.querySelector('.lob2-play')?.getBoundingClientRect(); return { has: !!l, text: l?.innerText.replace(/\s+/g, ' ').trim() ?? '', bottom: r ? Math.round(r.bottom) : null, mail: document.querySelector('[data-contact-mail]')?.getAttribute('href') ?? null, playBottom: play ? Math.round(play.bottom) : null }; })())"));
+    const sc = JSON.parse(await P.evaluate(SCROLL_JS));
+    if (sz.pc) {
+      record(`★★★ R139 1-H PC 첫 화면 맨 아래 연락처 줄 — 화면 안 · 스크롤 0 ${sz.n}`, home.has && home.bottom <= sz.h && sc.ok && /문의 quizdojang@gmail.com/.test(home.text) && /제보/.test(home.text) && /© 2026 퀴즈도장/.test(home.text) && !/·/.test(home.text) && home.mail === 'mailto:quizdojang@gmail.com', JSON.stringify({ home, sc }));
+      await snap(P, `h-home-${TAG()}-${sz.w}x${sz.h}`);
+      // 메일 누름 → 복사 알림 · 제보 누름 → 제보 창
+      await P.evaluate("document.querySelector('[data-contact-mail]')?.addEventListener('click', (e) => e.preventDefault(), { once: true })");
+      await P.evaluate("document.querySelector('[data-contact-mail]')?.click()");
+      await sleep(250);
+      const copied = await P.evaluate("document.querySelector('[data-contact-copied]') !== null");
+      record(`★★ R139 1-H 메일 누름 → "주소를 복사했어요" ${sz.n}`, copied, '');
+      await snap(P, `h-copied-${TAG()}-${sz.w}x${sz.h}`);
+      await P.evaluate("document.querySelector('[data-contact-report]')?.click()");
+      await sleep(600);
+      const rep = await P.evaluate("document.querySelector('[data-sheet=\"report\"]') !== null");
+      record(`★★ R139 1-H 제보 → 제보 창 ${sz.n}`, rep, '');
+      await P.key('Escape', { code: 'Escape', vk: 27 }).catch(() => undefined);
+      await sleep(300);
+      rows.push(`| ${sz.w}×${sz.h} | 첫 화면 | ${home.text} | ${home.bottom}/${sz.h} | ${sc.sh}/${sc.ih} ${sc.ok ? '✓' : '✗'} |`);
+    } else {
+      record(`★★ R139 1-H 휴대폰 첫 화면에는 연락처 줄 없음 ${sz.n}`, !home.has && sc.ok, JSON.stringify({ home, sc }));
+      await P.evaluate("document.querySelector('#gb-menu-btn')?.click()");
+      await sleep(400);
+      await P.evaluate("[...document.querySelectorAll('.menu-item')].find((b) => /안내/.test(b.innerText))?.click()");
+      await P.waitFor("document.querySelector('[data-sheet=\"info\"]') !== null", 3000);
+      await sleep(500);
+      const info = JSON.parse(await P.evaluate("JSON.stringify((() => { const l = document.querySelector('[data-sheet=\"info\"] [data-contact-line=\"info\"]'); const sheet = document.querySelector('[data-sheet=\"info\"]'); if (l) l.scrollIntoView({ block: 'end' }); const kids = sheet ? [...sheet.querySelectorAll('*')].filter((e) => e.getClientRects().length) : []; const last = l ? Math.round(l.getBoundingClientRect().bottom) : null; const tap = [...(l?.querySelectorAll('a, button') ?? [])].map((e) => Math.round(e.getBoundingClientRect().height)); return { has: !!l, text: l?.innerText.replace(/\s+/g, ' ').trim() ?? '', last, tap }; })())"));
+      const sc2 = JSON.parse(await P.evaluate(SCROLL_JS));
+      record(`★★★ R139 1-H 휴대폰 ☰ → 안내 맨 아래 연락처 줄 · 누르는 것 ≥ 40 ${sz.n}`, info.has && /문의 quizdojang@gmail.com/.test(info.text) && info.tap.every((h) => h >= 40) && sc2.ok, JSON.stringify({ info, sc2 }));
+      await snap(P, `h-info-${TAG()}-${sz.w}x${sz.h}`);
+      rows.push(`| ${sz.w}×${sz.h} | ☰ → 안내 | ${info.text} | 누르는 높이 ${info.tap.join('·')} | ${sc2.sh}/${sc2.ih} ${sc2.ok ? '✓' : '✗'} |`);
+      await P.key('Escape', { code: 'Escape', vk: 27 }).catch(() => undefined);
+      await sleep(300);
+    }
+  }
+  table(ROOT, 'h', rows);
+  P.close();
+}
+
 export async function r139Flow(ctx, partArg) {
   const parts = partArg.split(',');
   for (const p of parts) {
@@ -632,6 +683,7 @@ export async function r139Flow(ctx, partArg) {
     else if (p === 'ename') await partEname(ctx);
     else if (p === 'f') await partF(ctx);
     else if (p === 'g') await partG(ctx);
+    else if (p === 'h') await partH(ctx);
     else ctx.record(`R139 — 모르는 부분 ${p}`, false);
   }
 }

@@ -14,6 +14,8 @@ import { createPortal } from 'react-dom';
 import InfoText, { setNextInfoTab, takeInfoTab, type InfoTabKey, type InfoView } from './InfoText.js';
 import Sheet from './Sheet.js';
 import { openPopup, usePopup } from './popup.js';
+import ContactLine from './ContactLine.js';
+import { useUiMode } from './uiMode.js';
 import { useDismiss } from './useDismiss.js';
 
 /** 안내 창을 연다(탭을 고르면 그 탭으로 — 예: 혼자 하기 아이템 칸의 "더 보기" → 포인트) */
@@ -33,10 +35,14 @@ export default function InfoHost() {
   }, [open]);
   const close = useCallback(() => setOpen(false), [setOpen]);
   useDismiss(open, close, '[data-sheet="info"], [data-info-open]');
+  const mobile = useUiMode() === 'mobile';
   if (!open) return null;
+  const inRoom = window.location.pathname.startsWith('/r/') || document.querySelector('[data-solo]') !== null;
   return createPortal(
     <Sheet id="info" className="infotip-pop" title="안내" onClose={close} inner={view !== 'main' ? () => setView('main') : null}>
       <InfoText view={view} onView={setView} tab={tab ?? undefined} onTab={setTab} />
+      {/* ★★★ R139 1-H — 휴대폰 = ☰ → 안내 맨 아래 연락처 한 줄(첫 화면에서 연 안내만 — 방 안 · 판 화면에는 없다) */}
+      {mobile && view === 'main' && !inRoom && <ContactLine where="info" />}
     </Sheet>,
     document.body,
   );

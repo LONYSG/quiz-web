@@ -11562,7 +11562,9 @@ button.manage-row .manage-val { display: inline-flex; align-items: center; gap: 
 
 /* ── PC — 휴대폰 판을 두 칸으로(왼쪽 로비 · 오른쪽 목록 · 위 오른쪽 [친구] · [☰]) */
 :where(.ui-pc) .wrap.narrow.home-wide.gb-main { max-width: 920px; }
-:where(.ui-pc) .gb-pc .gb-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; min-height: min(640px, calc(100dvh - 90px)); }
+:where(.ui-pc) .gb-pc .gb-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; min-height: min(640px, calc(100dvh - 90px - var(--contact-h, 0px))); }
+/* ★★★ R139 1-H — 맨 아래 연락처 줄 몫(줄 높이 + 위 여백)을 두 열 높이에서 뺀다(1280×720 에서 15px 넘쳤다) */
+:where(.ui-pc) .gb-pc:has(> .contact-home) { --contact-h: calc(0.78rem * 1.4 + 8px); }
 :where(.ui-pc) .gb-pc .gb-dir { min-height: 0; }
 
 /* =============================================================================
@@ -13460,3 +13462,14 @@ button.skip-btn.confirm { background: var(--warn); border-color: var(--warn); co
   padding-top: 1px;
   padding-bottom: 1px;
 }
+/* ★★★ R139 1-H — 연락처 한 줄(ContactLine) — 흐린 작은 글 · 가운데 · 줄 안 구분 = 간격(가운뎃점 없음) · PC 첫 화면 맨 아래 / 휴대폰 안내 창 맨 아래 */
+.contact-line { margin: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 16px; font-size: 0.78rem; font-weight: 700; color: var(--text-dim); line-height: 1.4; }
+.contact-line .contact-mail { color: inherit; text-decoration: none; }
+.contact-line .contact-mail:hover { color: var(--accent); text-decoration: underline; }
+.contact-line .link-btn.contact-report { color: inherit; font-weight: 700; font-size: inherit; text-decoration: none; }
+.contact-line .link-btn.contact-report:hover { color: var(--accent); text-decoration: underline; }
+.contact-mail-wrap { position: relative; display: inline-flex; }
+.contact-copied { position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); white-space: nowrap; padding: 4px 10px; border-radius: 99px; background: var(--text); color: var(--surface); font-size: 0.75rem; animation: pop-in var(--pop-dur, 0.14s) ease-out; pointer-events: none; }
+.contact-line.contact-home { flex: 0 0 auto; padding: 6px 0 2px; }
+.contact-line.contact-info { padding-top: var(--gap-block); margin-top: var(--gap-block); border-top: 1px dashed var(--border); }
+:where(.ui-mobile) .contact-line.contact-info :is(.contact-mail, .contact-report) { min-height: 40px; display: inline-flex; align-items: center; }
