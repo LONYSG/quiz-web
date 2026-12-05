@@ -18,17 +18,14 @@ describe('라이어 — 투표 · 찬반 · 점수', () => {
     expect(finalPasses(1, 2)).toBe(false);
     expect(finalPasses(0, 0)).toBe(false);
   });
-  it('점수 — 찾음(찍은 시민 +1 · 맞히면 라이어 +2) · 못 찾음 라이어 +3', () => {
-    expect(Object.fromEntries(liarRoundScores({ outcome: 'caught', liar: 'L', guessOk: false, hitters: ['a', 'b'] }))).toEqual({ a: 1, b: 1 });
-    expect(Object.fromEntries(liarRoundScores({ outcome: 'caught', liar: 'L', guessOk: true, hitters: ['a'] }))).toEqual({ a: 1, L: 2 });
-    // ★ R088 — 바보형은 들킨 뒤 맞히기 +1 · 안 들킴 +3 은 같음
-    expect(Object.fromEntries(liarRoundScores({ outcome: 'caught', liar: 'L', guessOk: true, hitters: ['a'], mode: 'fool' }))).toEqual({ a: 1, L: 1 });
-    expect(Object.fromEntries(liarRoundScores({ outcome: 'notfound', liar: 'L', guessOk: false, hitters: [], mode: 'fool' }))).toEqual({ L: 3 });
-    expect(Object.fromEntries(liarRoundScores({ outcome: 'notfound', liar: 'L', guessOk: false, hitters: ['a'] }))).toEqual({ L: 3 });
-    expect(Object.fromEntries(liarRoundScores({ outcome: 'escaped', liar: 'L', guessOk: false, hitters: [] }))).toEqual({ L: 3 });
-    // ★ R090 — 살아남은 라이어가 키워드도 맞히면 +1(기본형 · 바보형 같음)
-    expect(Object.fromEntries(liarRoundScores({ outcome: 'escaped', liar: 'L', guessOk: true, hitters: [] }))).toEqual({ L: 4 });
-    expect(Object.fromEntries(liarRoundScores({ outcome: 'notfound', liar: 'L', guessOk: true, hitters: ['a'], mode: 'fool' }))).toEqual({ L: 4 });
+  it('★★★ R139 점수 — 라이어 승 +3(맞히면 +1) · 시민 승 전원 +1 · 찍은 사람 +1 더 · 들킨 라이어가 맞히면 +1', () => {
+    const P = ['L', 'a', 'b', 'c'];
+    expect(Object.fromEntries(liarRoundScores({ outcome: 'caught', liar: 'L', guessOk: false, hitters: ['a', 'b'], participants: P }))).toEqual({ a: 2, b: 2, c: 1 });
+    expect(Object.fromEntries(liarRoundScores({ outcome: 'caught', liar: 'L', guessOk: true, hitters: ['a'], participants: P }))).toEqual({ a: 2, b: 1, c: 1, L: 1 });
+    expect(Object.fromEntries(liarRoundScores({ outcome: 'notfound', liar: 'L', guessOk: false, hitters: ['a'], participants: P }))).toEqual({ L: 3 });
+    expect(Object.fromEntries(liarRoundScores({ outcome: 'escaped', liar: 'L', guessOk: false, hitters: [], participants: P }))).toEqual({ L: 3 });
+    expect(Object.fromEntries(liarRoundScores({ outcome: 'escaped', liar: 'L', guessOk: true, hitters: [], participants: P }))).toEqual({ L: 4 });
+    expect(Object.fromEntries(liarRoundScores({ outcome: 'notfound', liar: 'L', guessOk: true, hitters: ['a'], participants: P }))).toEqual({ L: 4 });
   });
 });
 
@@ -49,12 +46,12 @@ describe('이의제기', () => {
     expect(appealPasses(0, 0)).toBe(false);
     expect(appealPasses(1, 2)).toBe(false);
   });
-  it('인정되면 각 경우의 맞히기 점수 그대로 — 세 outcome × 두 모드', () => {
-    const sc = (outcome: 'caught' | 'escaped' | 'notfound', mode: 'basic' | 'fool', yes: number, no: number) =>
-      liarRoundScores({ outcome, liar: 'L', guessOk: appealPasses(yes, no), hitters: ['a'], mode }).get('L') ?? 0;
-    expect([sc('caught', 'basic', 2, 1), sc('caught', 'fool', 2, 1), sc('escaped', 'basic', 2, 1), sc('escaped', 'fool', 2, 1), sc('notfound', 'basic', 2, 1), sc('notfound', 'fool', 2, 1)]).toEqual([2, 1, 4, 4, 4, 4]);
+  it('인정되면 각 경우의 맞히기 점수 그대로 — 세 outcome(★ R139 바보형도 같은 표)', () => {
+    const sc = (outcome: 'caught' | 'escaped' | 'notfound', yes: number, no: number) =>
+      liarRoundScores({ outcome, liar: 'L', guessOk: appealPasses(yes, no), hitters: ['a'], participants: ['L', 'a', 'b'] }).get('L') ?? 0;
+    expect([sc('caught', 2, 1), sc('escaped', 2, 1), sc('notfound', 2, 1)]).toEqual([1, 4, 4]);
     // 기각(동률)이면 지금처럼
-    expect([sc('caught', 'basic', 1, 1), sc('caught', 'fool', 0, 0), sc('escaped', 'basic', 1, 1), sc('notfound', 'fool', 0, 2)]).toEqual([0, 0, 3, 3]);
+    expect([sc('caught', 1, 1), sc('caught', 0, 0), sc('escaped', 1, 1), sc('notfound', 0, 2)]).toEqual([0, 0, 3, 3]);
   });
   it('시간 상수 — 버튼 8초 · 투표 10초', () => {
     expect([LIAR.APPEAL_MS, LIAR.APPEAL_VOTE_MS]).toEqual([8_000, 10_000]);
@@ -91,14 +88,14 @@ describe('설정 — 방식(mode)', () => {
 describe('R101 라이어 — 단계 줄 · 토론 · 시간', () => {
   it('단계 줄 다섯 칸 — 재투표 · 죽일까 · 맞히기 · 이의제기는 칸 안', () => {
     expect([...LIAR_STEPS]).toEqual(['설명', '토론', '투표', '변론', '결과']);
-    expect((['assign', 'describe', 'discuss', 'vote', 'revote', 'defense', 'final', 'guess', 'appeal', 'appealVote', 'reveal'] as const).map(liarStep)).toEqual([0, 0, 1, 2, 2, 3, 3, 4, 4, 4, 4]);
+    expect((['assign', 'describe', 'spotlight', 'discuss', 'vote', 'tie', 'revote', 'defense', 'final', 'guess', 'appeal', 'appealVote', 'reveal'] as const).map(liarStep)).toEqual([0, 0, 0, 1, 2, 2, 2, 3, 3, 4, 4, 4, 4]);
   });
-  it('[토론 끝] — 접속한 사람의 과반', () => {
-    expect([1, 2, 3, 4, 5, 6, 7, 8].map(discussNeed)).toEqual([1, 2, 2, 3, 3, 4, 4, 5]);
+  it('★★★ R139 [토론 끝] — 접속한 참가자 전원(과반이 아니다)', () => {
+    expect([1, 2, 3, 4, 5, 6, 7, 8, 10].map(discussNeed)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 10]);
   });
-  it('시간 — 토론 60 · 다시 토론 30 · 투표 20 · 재투표 15 · 죽일까 15 · 맞히기 20 · 공개 10 · 설명 · 변론 20 그대로', () => {
-    expect([LIAR.DISCUSS_MS, LIAR.REDISCUSS_MS, LIAR.VOTE_MS, LIAR.REVOTE_MS, LIAR.FINAL_MS, LIAR.GUESS_MS, LIAR.REVEAL_MS, LIAR.SAY_MS, LIAR.DEFENSE_MS]).toEqual([
-      60_000, 30_000, 20_000, 15_000, 15_000, 20_000, 10_000, 20_000, 20_000,
+  it('시간 — 토론 60 · 다시 토론 30 · 투표 20 · ★ R139 재투표 20 · 동점 창 2 · 설명 30 · 강조 2 · 죽일까 15 · 맞히기 20 · 공개 10 · 변론 20', () => {
+    expect([LIAR.DISCUSS_MS, LIAR.REDISCUSS_MS, LIAR.VOTE_MS, LIAR.REVOTE_MS, LIAR.TIE_MS, LIAR.SAY_MS, LIAR.SPOTLIGHT_MS, LIAR.FINAL_MS, LIAR.GUESS_MS, LIAR.REVEAL_MS, LIAR.DEFENSE_MS]).toEqual([
+      60_000, 30_000, 20_000, 20_000, 2_000, 30_000, 2_000, 15_000, 20_000, 10_000, 20_000,
     ]);
     expect('TALLY_MS' in LIAR).toBe(false);
     expect(LIAR.ASSIGN_MS).toBeLessThanOrEqual(3_000);

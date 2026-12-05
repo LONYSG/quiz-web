@@ -3,7 +3,7 @@
 //
 // ★★ R101 (찬종 실전 피드백 "정신이 없어 · 단계 표시 · 빠르게 지나가는 시간 없애 · 토론 넉넉하게"):
 //   describe 한 바퀴 → **discuss(자유 토론 60초 · 과반 [토론 끝] 이면 바로)** → vote · 살려서 다음 바퀴면 discuss 30초 → vote
-//   · tally(4초) 없앰 — 집계 즉시 변론 / 재투표 / 다음 바퀴(결과 줄 lastTally 는 다음 화면 위쪽에) · assign 은 3초(화면은 설명 화면 그대로)
+//   · tally(4초) 없앰 — 집계 즉시 변론 / 재투표 / 다음 바퀴 · assign 은 3초(화면은 설명 화면 그대로)
 // 라운드: ⓐ assign(주제 · 시민 = 키워드 / 라이어 = "당신이 라이어") → ⓑ describe(무작위 순서 · 차례인 사람만 채팅 한 줄 · 시간 지나면 "(…)")
 //   → ⓒ vote(모두 동시 · 자기 제외 · 바꿀 수 있음 · 채팅 열림) → tally(누가 누굴 찍었나) → 최다 1명 → ⓓ defense(지목된 사람 한 줄)
 //   → ⓔ final(죽일지/살릴지 — R087 개정: 아래 ★★ R087 바퀴)
@@ -12,14 +12,18 @@
 // 점수: shared liarRoundScores(시민 = 확정된 지목 투표에서 라이어를 찍은 사람 +1 · 라이어 못 들킴 +3 · 들켰지만 맞힘 +2) → player.score(포인트 아님).
 // 채팅: liarChatGate 가 판정한다 — 설명 · 항변 단계는 차례인 사람만 · 키워드(이름 · 변형)를 담은 글은 누구든 거부(공개 전까지).
 // ★★ R087 개정(D-344 · 찬종 테스트 1): 설명 · 변론은 **채팅이 아니라 설명칸**(liar.say — 차례인 사람만) · 채팅은 늘 누구나(키워드만 거부)
-//   · 투표 = 바퀴(LIAR.VOTE_BOUTS 3): 지목 투표(동률 → 동률자끼리 재투표 · 바퀴 안 LIAR.REVOTES 번까지 · 그래도 동률이면 그 바퀴 못 정함)
+//   · 투표 = 바퀴(LIAR.VOTE_BOUTS 3): 지목 투표(★ R139 동점 → 동점 창 → 전원 재투표 한 번 · 또 동점이면 못 찾음)
 //     → 변론 → 죽일지/살릴지(지목자 빼고 · 죽인다 > 살린다면 죽임) → 죽이면 공개(라이어면 찾음 · 시민이면 라이어 승) · 살리면 다음 바퀴(전원 대상)
 //     · 바퀴를 다 돌아도 못 죽이면 못 찾음(라이어 승). 옛 "재지목 2번 · 지목된 사람 제외" 는 이것으로 바뀌었다.
 // 기록: liar_rounds(0032) 한 라운드 한 행 · 경험 minigame_item_experiences('liar', 항목 id) — 전부 fire-and-forget.
+// ★★★ R139 2-A(찬종 12-04 · 12-05 최종본): 설명 · 변론 · 키워드 답 = **채팅 칸 하나**(liarChatGate 가 단계 · 차례로 가른다 — 옛 liar.say · liar.guess 길은 지움)
+//   · 설명 = 내 차례에 보낸 첫 글 → spotlight 2초(모두에게 그 사람 창 · 다음 사람 시간은 그 뒤부터) · 못 내면 [미제출](missing)
+//   · 토론 끝 = 접속한 참가자 전원(취소 가능 · 나간 사람 빠짐) · 지목 투표 동점 → tie 2초 → 전원 재투표 한 번 → 또 동점(표 없음) = 못 찾음
+//   · 변론 = 지목된 사람이 20초 동안 보낸 모든 글(채팅에도 그대로) · 맞히기 = 라이어의 다음 첫 글 · 점수 = shared liarRoundScores(R139)
 // =============================================================================
 
 import { randomInt } from 'node:crypto';
-import { LIAR, appealPasses, canAppeal, discussNeed, finalPasses, liarRoundScores, flexCanon, matchTopic, normalizeAnswer, tallyVotes, type LiarAppeal, type LiarMode, type LiarOutcome, type LiarPhase } from '@quiz/shared';
+import { LIAR, appealPasses, canAppeal, discussNeed, finalPasses, liarGuessForms, liarRoundScores, liarVoteResult, flexCanon, matchTopic, normalizeAnswer, type LiarAppeal, type LiarMode, type LiarOutcome, type LiarPhase } from '@quiz/shared';
 import { broadcastSystem } from '../rooms/systemChat.js';
 import { emitRoomPerPlayer } from '../rooms/emit.js';
 import type { Player, Room } from '../rooms/types.js';
@@ -54,21 +58,22 @@ export interface LiarRound {
   order: string[];
   turn: number;
   says: LiarSay[];
-  /** ★ R087 — 투표 바퀴(1부터) · 이 바퀴의 재투표 횟수 */
+  /** ★ R087 — 투표 바퀴(1부터) · ★ R139 — 이 바퀴에 동점 재투표를 했나(한 번뿐) */
   bout: number;
-  revotes: number;
+  revoted: boolean;
+  /** ★★★ R139 2-A — spotlight(설명 낸 사람 창 2초)의 그 사람 · tie(동점 창)의 표 */
+  spot: string | null;
+  tie: { counts: Record<string, number>; top: string[] } | null;
   phase: LiarPhase;
   phaseStartedAt: number;
   phaseEndsAt: number;
-  /** 지금 투표(계정 → 찍은 사람) · 재투표 후보 · 지목된 사람 · 이미 지목됐던 사람 */
+  /** 지금 투표(계정 → 찍은 사람) · 지목된 사람 · 이미 지목됐던 사람 */
   votes: Map<string, string>;
-  candidates: string[] | null;
   accused: string | null;
   accusedTried: string[];
   /** 지금 지목을 낳은 투표(확정되면 그 표로 시민 점수) */
   accuseVotes: Map<string, string>;
   finalVotes: Map<string, boolean>;
-  lastTally: { stage: 'vote' | 'revote'; votes: Record<string, string>; counts: Record<string, number>; top: string[] } | null;
   lastFinal: { yes: number; no: number; eligible: number; passed: boolean } | null;
   voteLog: LiarVoteLog[];
   outcome: LiarOutcome | null;
@@ -78,15 +83,15 @@ export interface LiarRound {
   appealVotes: Map<string, boolean>;
   appeal: LiarAppeal | null;
   scores: Record<string, number> | null;
-  /** ★ R101 — 자유 토론에서 [토론 끝] 을 누른 사람(과반이면 바로 투표) */
+  /** ★ R101 — 자유 토론에서 [토론 끝] 을 누른 사람(★ R139 전원이면 바로 투표) */
   discussDone: Set<string>;
 }
 
-/** ★ R087 — 설명(say) · 변론(defense) 한 줄 */
+/** ★ R087 — 설명(say) · 변론(defense) 한 줄 · ★★★ R139 — missing = 시간 안에 못 낸 설명(글 없음 · 화면은 [미제출] 딱지) · 변론은 그 사람이 보낸 글마다 한 줄 */
 export interface LiarSay {
   accountId: string;
   text: string;
-  auto: boolean;
+  missing: boolean;
   kind: 'say' | 'defense';
   bout: number;
 }
@@ -216,10 +221,13 @@ export interface LiarView {
   bouts: number;
   myVote: string | null;
   votedCount: number;
-  candidates: string[] | null;
+  /** ★★★ R139 2-A — 이 투표를 낼 수 있는 사람 수(진행 동그라미 개수) · 재투표인가 · 동점 창의 표 · 설명 강조 중인 사람 */
+  voteEligible: number;
+  revote: boolean;
+  tie: LiarRound['tie'];
+  spot: string | null;
   accused: string | null;
   accusedTried: string[];
-  lastTally: LiarRound['lastTally'];
   myFinal: boolean | null;
   lastFinal: LiarRound['lastFinal'];
   /** 공개(reveal · guess) 때만 */
@@ -271,11 +279,18 @@ export function liarView(room: Room, viewer: string): LiarView | null {
     bout: r.bout,
     bouts: T.VOTE_BOUTS,
     myVote: r.votes.get(viewer) ?? null,
-    votedCount: r.phase === 'final' ? r.finalVotes.size : r.votes.size,
-    candidates: r.candidates,
+    votedCount: r.phase === 'final' ? r.finalVotes.size : r.phase === 'appealVote' ? r.appealVotes.size : r.phase === 'discuss' ? r.discussDone.size : r.votes.size,
+    voteEligible:
+      r.phase === 'final'
+        ? live(room, r.participants).filter((a) => a !== r.accused).length
+        : r.phase === 'appealVote'
+          ? appealVoters(room, r).length
+          : live(room, r.participants).length,
+    revote: r.phase === 'revote' || r.revoted,
+    tie: r.phase === 'tie' || r.phase === 'revote' ? r.tie : null,
+    spot: r.phase === 'spotlight' ? r.spot : null,
     accused: r.accused,
     accusedTried: r.accusedTried,
-    lastTally: r.lastTally,
     myFinal: r.finalVotes.has(viewer) ? r.finalVotes.get(viewer)! : null,
     lastFinal: r.lastFinal,
     liar: open ? r.liar : null,
@@ -356,17 +371,17 @@ function startRound(room: Room, now: number): boolean {
     turn: 0,
     says: [],
     bout: 1,
-    revotes: 0,
+    revoted: false,
+    spot: null,
+    tie: null,
     phase: 'assign',
     phaseStartedAt: now,
     phaseEndsAt: now + T.ASSIGN_MS,
     votes: new Map(),
-    candidates: null,
     accused: null,
     accusedTried: [],
     accuseVotes: new Map(),
     finalVotes: new Map(),
-    lastTally: null,
     lastFinal: null,
     voteLog: [],
     outcome: null,
@@ -385,40 +400,47 @@ function startRound(room: Room, now: number): boolean {
 // ─────────────────────────────────────────────────────────────────────────────
 // 입력 — 채팅(설명 · 항변) · 투표 · 찬반 · 키워드 맞히기
 // ─────────────────────────────────────────────────────────────────────────────
-export type ChatGate = { ok: true } | { ok: false; reason: 'not_turn' | 'keyword' | 'too_long' | 'not_now'; message: string };
+export type ChatGate = { ok: true; consumed?: boolean } | { ok: false; reason: 'not_turn' | 'keyword' | 'too_long' | 'not_now'; message: string };
 
-/** ★ R087 — 라이어 판 채팅은 늘 누구나 · 키워드(이름 · 변형)를 담은 글만 거부(공개 전 · 스포 방지) */
-export function liarChatGate(room: Room, _accountId: string, text: string): ChatGate {
+/**
+ * ★★★ R139 2-A — 라이어 판 채팅 = 설명 · 변론 · 키워드 답을 받는 칸 하나(찬종 12-05 "1번으로 하자" · 서버가 단계 · 차례로 가른다 — 화면이 보낸 "이건 설명" 값을 믿지 않는다)
+ *   · 키워드(이름 · 변형)를 담은 글은 공개 전까지 누구든 거부(설명 · 변론 포함)
+ *   · describe + 지금 차례인 사람 → 그 첫 글이 설명(채팅 줄에는 안 남김 — 표 · 사람 창에) → spotlight 2초
+ *   · defense + 지목된 사람 → 변론 한 줄(변론 창에 쌓이고 채팅에도 평소처럼)
+ *   · guess + 라이어 → 그 첫 글이 키워드 답(채팅 줄에는 안 남김 — 답 칸에)
+ *   · 그 밖은 보통 채팅
+ */
+export function liarChatGate(room: Room, accountId: string, text: string): ChatGate {
   const r = room.game?.liar?.cur;
   if (!r || room.state !== 'LIAR') return { ok: true };
-  // ★ R091 — 이의제기 단계부터는 키워드가 공개라 채팅 자유(설득 — 음성 통화 전제)
-  if (r.phase !== 'reveal' && r.phase !== 'appeal' && r.phase !== 'appealVote' && mentionsKeyword(text, r)) return { ok: false, reason: 'keyword', message: '키워드는 말할 수 없어요' };
-  return { ok: true };
-}
-
-/** ★ R087 — 설명칸(liar.say): 설명 · 변론 단계의 차례인 사람만 · 60자 · 키워드 거부 → 기록하고 다음으로 */
-export function liarSay(room: Room, accountId: string, text: string): ChatGate {
-  const r = room.game?.liar?.cur;
-  if (!r || room.state !== 'LIAR' || (r.phase !== 'describe' && r.phase !== 'defense')) return { ok: false, reason: 'not_now', message: '지금은 설명 차례가 아니에요' };
-  const speaker = r.phase === 'describe' ? r.order[r.turn] : r.accused;
-  if (accountId !== speaker) {
-    const nick = speaker ? (room.players.get(speaker)?.nickname ?? '') : '';
-    return { ok: false, reason: 'not_turn', message: `${nick} 님 차례예요` };
-  }
   const t = text.trim();
-  if (!t) return { ok: false, reason: 'not_now', message: '한 줄을 적어 주세요' };
-  if ([...t].length > T.SAY_MAX) return { ok: false, reason: 'too_long', message: `한마디는 ${T.SAY_MAX}자까지예요` };
-  if (mentionsKeyword(t, r)) return { ok: false, reason: 'keyword', message: '키워드는 말할 수 없어요' };
-  r.says.push({ accountId, text: t, auto: false, kind: r.phase === 'defense' ? 'defense' : 'say', bout: r.bout });
-  advanceSay(room, r, Date.now());
+  // ★ R091 — 이의제기 단계부터는 키워드가 공개라 채팅 자유
+  const open = r.phase === 'reveal' || r.phase === 'appeal' || r.phase === 'appealVote';
+  if (r.phase === 'guess' && accountId === r.liar) {
+    if (!t) return { ok: false, reason: 'not_now', message: '답을 적어 주세요' };
+    guessIn(room, r, t);
+    return { ok: true, consumed: true };
+  }
+  if (!open && mentionsKeyword(t, r)) return { ok: false, reason: 'keyword', message: '키워드는 말할 수 없어요' };
+  const now = Date.now();
+  if (r.phase === 'describe' && r.order[r.turn] === accountId && r.participants.includes(accountId)) {
+    r.says.push({ accountId, text: t, missing: false, kind: 'say', bout: r.bout });
+    r.spot = accountId;
+    setPhase(r, 'spotlight', now, T.SPOTLIGHT_MS);
+    broadcast(room);
+    return { ok: true, consumed: true };
+  }
+  if (r.phase === 'defense' && r.accused === accountId) {
+    r.says.push({ accountId, text: t, missing: false, kind: 'defense', bout: r.bout });
+    broadcast(room);
+    return { ok: true };
+  }
   return { ok: true };
 }
 
-function advanceSay(room: Room, r: LiarRound, now: number): void {
-  if (r.phase === 'defense') {
-    startFinal(room, r, now);
-    return;
-  }
+/** 설명 차례 넘김(낸 사람은 spotlight 뒤 · 못 낸 사람은 시간 끝에 [미제출]) — 다음 사람은 SAY_MS 를 새로 받는다 */
+function nextTurn(room: Room, r: LiarRound, now: number): void {
+  r.spot = null;
   r.turn += 1;
   if (r.turn >= r.order.length) startDiscuss(r, now, T.DISCUSS_MS);
   else setPhase(r, 'describe', now, T.SAY_MS);
@@ -427,7 +449,7 @@ function advanceSay(room: Room, r: LiarRound, now: number): void {
 
 export type LiarInputResult = 'ok' | 'not_now' | 'bad';
 
-/** ★ R101 — [토론 끝](참가자만 · 다시 누르면 취소) · 접속한 참가자의 과반이면 바로 투표 */
+/** ★ R101 — [토론 끝](참가자만 · 다시 누르면 취소) · ★★★ R139 접속한 참가자 전원이면 바로 투표(나간 사람은 빠진다) */
 export function liarDiscussEnd(room: Room, accountId: string, on: boolean = true): LiarInputResult {
   const r = room.game?.liar?.cur;
   if (!r || room.state !== 'LIAR' || r.phase !== 'discuss') return 'not_now';
@@ -449,9 +471,8 @@ export function liarVote(room: Room, accountId: string, target: string): LiarInp
   const r = room.game?.liar?.cur;
   if (!r || room.state !== 'LIAR' || (r.phase !== 'vote' && r.phase !== 'revote')) return 'not_now';
   if (!r.participants.includes(accountId) || target === accountId) return 'bad';
-  // ★ R087 — 바퀴마다 전원 대상(살아난 사람도 — 찬종 "모든 사람을 대상으로") · 재투표는 동률자만
-  const allowed = r.phase === 'revote' && r.candidates ? r.candidates : r.participants;
-  if (!allowed.includes(target)) return 'bad';
+  // ★ R087 — 바퀴마다 전원 대상 · ★★★ R139 재투표도 전원 대상(동점자끼리가 아니다)
+  if (!r.participants.includes(target)) return 'bad';
   r.votes.set(accountId, target);
   // 접속자 전원이 냈으면 바로 집계
   if (live(room, r.participants).every((a) => r.votes.has(a))) endVote(room, r, Date.now());
@@ -469,21 +490,22 @@ export function liarFinal(room: Room, accountId: string, yes: boolean): LiarInpu
   return 'ok';
 }
 
-export function liarGuess(room: Room, accountId: string, text: string): LiarInputResult {
-  const r = room.game?.liar?.cur;
-  if (!r || room.state !== 'LIAR' || r.phase !== 'guess') return 'not_now';
-  if (accountId !== r.liar) return 'bad';
-  const t = text.trim().slice(0, 40);
-  if (!t) return 'bad';
-  r.guess = t;
-  r.guessOk = matchTopic(r.set.matcher, t) === r.itemId;
+/**
+ * ★★★ R139 2-A — 라이어의 키워드 답(채팅 칸의 다음 첫 글 — liarChatGate 가 부른다)
+ *   판정 = 그 꼴 그대로 + 앞말 · 끝 조사 · 물음 꼴을 뗀 꼴(shared liarGuessForms) 중 하나라도 이 항목이면 정답 · 오타는 아니다(이의제기로)
+ */
+export function liarGuessOk(r: Pick<LiarRound, 'set' | 'itemId'>, text: string): boolean {
+  return liarGuessForms(text).some((f) => matchTopic(r.set.matcher, f) === r.itemId);
+}
+function guessIn(room: Room, r: LiarRound, text: string): void {
+  r.guess = text.slice(0, 40);
+  r.guessOk = liarGuessOk(r, r.guess);
   const now = Date.now();
   // ★ R091 (D-348) — 오답이면 라이어에게 이의제기 기회(APPEAL_MS · 한 라운드 한 번 — 맞히기가 한 번뿐이라 저절로)
   if (canAppeal(r.guess, r.guessOk) && appealVoters(room, r).length > 0) {
     setPhase(r, 'appeal', now, T.APPEAL_MS);
     broadcast(room);
   } else endRound(room, r, now);
-  return 'ok';
 }
 
 /** ★ R091 — 이의제기 표를 낼 수 있는 사람: 그 라운드 참가자 중 라이어 빼고 지금 접속 중 */
@@ -534,39 +556,46 @@ function startDiscuss(r: LiarRound, now: number, ms: number): void {
 function startVote(room: Room, r: LiarRound, now: number, stage: 'vote' | 'revote'): void {
   r.votes = new Map();
   if (stage === 'vote') {
-    r.candidates = null;
-    r.revotes = 0;
+    r.revoted = false;
+    r.tie = null;
   }
   setPhase(r, stage, now, stage === 'vote' ? T.VOTE_MS : T.REVOTE_MS);
 }
 
+/**
+ * ★★★ R139 2-A — 집계: 한 사람이 가장 많으면 변론 · 첫 투표가 동점(표 없음 포함)이면 동점 창(tie) 2초 뒤 전원 재투표 한 번 ·
+ *   재투표도 동점이면 못 찾음(라이어 승 — 맞히기 기회는 준다). 옛 "동률자끼리 · 바퀴 안 2번 · 못 정하면 다음 바퀴"는 지웠다.
+ */
 function endVote(room: Room, r: LiarRound, now: number): void {
   const stage = r.phase as 'vote' | 'revote';
-  const t = tallyVotes(r.votes);
+  const t = liarVoteResult(r.votes);
   const votes = Object.fromEntries(r.votes);
-  r.lastTally = { stage, votes, counts: Object.fromEntries(t.counts), top: t.top };
-  r.voteLog.push({ stage, accusedNo: r.accusedTried.length + 1, bout: r.bout, votes, result: t.top.length === 1 ? t.top[0]! : null });
+  r.voteLog.push({ stage, accusedNo: r.accusedTried.length + 1, bout: r.bout, votes, result: t.accused });
   r.accused = null;
-  if (t.top.length === 1) {
-    r.accused = t.top[0]!;
+  if (t.accused) {
+    r.accused = t.accused;
     r.accuseVotes = new Map(r.votes);
-    r.candidates = null;
-  } else if (t.top.length > 1 && r.revotes < T.REVOTES) {
-    // 동률 → 동률자끼리 재투표(바퀴 안 REVOTES 번까지 · 공개를 잠깐 보여 준 뒤)
-    r.candidates = t.top;
-    r.revotes += 1;
-  } else {
-    // 그래도 동률 · 표 없음 → 이 바퀴는 못 정함(다음 바퀴 · 마지막 바퀴면 못 찾음)
-    r.candidates = null;
+    setPhase(r, 'defense', now, T.DEFENSE_MS);
+    broadcast(room);
+    return;
   }
-  // ★ R101 — 투표 결과 화면(옛 tally 4초)을 따로 띄우지 않는다 · 결과 줄(lastTally)은 다음 단계 화면 위쪽에 남는다
-  afterTally(room, r, now);
+  if (stage === 'vote') {
+    r.revoted = true;
+    r.tie = { counts: Object.fromEntries(t.counts), top: t.top };
+    setPhase(r, 'tie', now, T.TIE_MS);
+    broadcast(room);
+    return;
+  }
+  // 재투표도 동점(또는 표 없음) → 못 찾음
+  r.outcome = 'notfound';
+  setPhase(r, 'guess', now, T.GUESS_MS);
+  broadcast(room);
 }
 
-/** ★ R087 — 다음 바퀴(전원 대상 다시 투표) · 바퀴를 다 돌았으면 못 찾음 */
+/** ★ R087 — 다음 바퀴(전원 대상 다시 투표 · 짧은 토론 뒤) · 바퀴를 다 돌았으면 못 찾음 */
 function nextBout(room: Room, r: LiarRound, now: number): void {
   if (r.bout >= T.VOTE_BOUTS) {
-    // ★ R090 (D-347) — 못 찾음도 라이어에게 맞히기 기회(맞히면 +SCORE_LIAR_SURVIVE_GUESS)
+    // ★ R090 (D-347) — 못 찾음도 라이어에게 맞히기 기회
     r.outcome = 'notfound';
     setPhase(r, 'guess', now, T.GUESS_MS);
     broadcast(room);
@@ -574,25 +603,10 @@ function nextBout(room: Room, r: LiarRound, now: number): void {
   }
   r.bout += 1;
   r.accused = null;
-  // ★ R101 — 다시 투표하기 전에 짧은 토론(REDISCUSS_MS)
-  r.candidates = null;
-  r.revotes = 0;
+  r.tie = null;
+  r.revoted = false;
   startDiscuss(r, now, T.REDISCUSS_MS);
   broadcast(room);
-}
-
-function afterTally(room: Room, r: LiarRound, now: number): void {
-  if (r.accused) {
-    setPhase(r, 'defense', now, T.DEFENSE_MS);
-    broadcast(room);
-    return;
-  }
-  if (r.candidates) {
-    startVote(room, r, now, 'revote');
-    broadcast(room);
-    return;
-  }
-  nextBout(room, r, now);
 }
 
 function startFinal(room: Room, r: LiarRound, now: number): void {
@@ -635,7 +649,7 @@ function endRound(room: Room, r: LiarRound, now: number): void {
   // ★ R090 — 세 결과 모두 맞히기 단계를 거친다(안 냈으면 null 그대로)
   if (r.guess === null) r.guessOk = null;
   const hitters = [...r.accuseVotes.entries()].filter(([, t]) => t === r.liar).map(([a]) => a);
-  const scores = liarRoundScores({ outcome, liar: r.liar, guessOk: r.guessOk === true, hitters, mode: r.mode });
+  const scores = liarRoundScores({ outcome, liar: r.liar, guessOk: r.guessOk === true, hitters, participants: r.participants });
   r.scores = Object.fromEntries(scores);
   let any = false;
   for (const [a, n] of scores) {
@@ -705,14 +719,24 @@ export function checkLiar(room: Room, now: number): void {
       setPhase(r, 'describe', now, T.SAY_MS);
       broadcast(room);
       return;
-    case 'describe':
-    case 'defense': {
-      // 시간 지남 — "(…)" 로 넘어감
-      const who = r.phase === 'describe' ? r.order[r.turn] : r.accused;
-      if (who) r.says.push({ accountId: who, text: '(…)', auto: true, kind: r.phase === 'defense' ? 'defense' : 'say', bout: r.bout });
-      advanceSay(room, r, now);
+    case 'describe': {
+      // ★★★ R139 — 시간 안에 못 냄 → 강조 없이 다음 사람 · [미제출]로 남는다
+      const who = r.order[r.turn];
+      if (who) r.says.push({ accountId: who, text: '', missing: true, kind: 'say', bout: r.bout });
+      nextTurn(room, r, now);
       return;
     }
+    case 'spotlight':
+      nextTurn(room, r, now);
+      return;
+    case 'defense':
+      // ★★★ R139 — 변론 20초가 끝나면(그동안 보낸 글이 변론) 죽일까 살릴까
+      startFinal(room, r, now);
+      return;
+    case 'tie':
+      startVote(room, r, now, 'revote');
+      broadcast(room);
+      return;
     case 'discuss':
       startVote(room, r, now, 'vote');
       broadcast(room);

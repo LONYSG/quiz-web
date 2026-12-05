@@ -5,7 +5,7 @@
 //          (서버 = SOLO_TEST_TIME_MS 6초 · SOLO_TEST_NEXT_MS 150)
 // =============================================================================
 
-export function makeR139({ makeBots, withDb, sleep, expect, expectTrue, log }) {
+export function makeR139({ makeBots, withDb, sleep, expect, expectTrue, log, topicsLoad }) {
   const idOf = async (bot) => withDb(async (c) => (await c.query(`SELECT id::text AS id FROM accounts WHERE login_id = $1`, [bot.loginId])).rows[0]?.id ?? null);
 
   async function r139a() {
@@ -145,5 +145,150 @@ export function makeR139({ makeBots, withDb, sleep, expect, expectTrue, log }) {
     return true;
   }
 
-  return { r139a, r139b, r139c };
+  // ─────────────────────────────────────────────────────────────────────────────
+  // 2-A 라이어 규칙 — 한 판 전 흐름(n 명 · basic | fool) · 3라운드:
+  //   R1 설명(첫 사람은 미제출) → 토론 끝 전원(한 명 취소 뒤 다시) → 전원 라이어 지목 → 변론(라이어 글 둘) → 죽인다 → 맞히기 = "정답은 ○○인가요?"(널널한 판정) → 시민 승 · 찍은 사람 +2 · 라이어 +1
+  //   R2 동점 → 동점 창 → 전원 재투표로 시민 지목 → 죽인다 → 시민을 죽임 → 라이어 오타 답 → 이의제기 → 인정 → 라이어 3 + 1
+  //   R3 동점 → 재투표도 동점 → 못 찾음 → 답 없음 → 라이어 3
+  // ─────────────────────────────────────────────────────────────────────────────
+  async function r139liar(n, mode) {
+    log(`시나리오 r139liar — ★★★ R139 2-A 라이어 규칙 ${n}명 · ${mode}`);
+    if (mode === 'fool' && topicsLoad) topicsLoad(['--apply', '--allow-candidate']); // 바보형 낱말(fool)이 검사 DB 에 있게(옛 liarfool 과 같게)
+    const bots = await makeBots(n);
+    const [host] = bots;
+    for (const b of bots) await b.connect();
+    host.createRoom(`R139 라이어 ${n}`);
+    await host.waitFor(() => host.snapshot !== null, 6000, '방');
+    const roomId = host.snapshot.room.id;
+    for (const b of bots.slice(1)) {
+      b.join(roomId);
+      await b.waitFor(() => b.snapshot?.room.id === roomId, 6000, '입장');
+    }
+    const ids = await withDb(async (c) => new Map((await c.query(`SELECT id::text, login_id FROM accounts WHERE login_id = ANY($1)`, [bots.map((b) => b.loginId)])).rows.map((r) => [r.login_id, r.id])));
+    const idOf = (b) => ids.get(b.loginId);
+    const byId = new Map(bots.map((b) => [idOf(b), b]));
+    let m = host.mark();
+    host.socket.emit('lobby.updateSettings', { questionCount: 5, mode: 'liar', minigameRounds: 3, liarMode: mode });
+    await host.waitFor(() => host.since(m, 'lobby.settingsUpdated').some((e) => e.settings?.mode === 'liar'), 4000, '설정');
+    const views = new Map();
+    const log2 = { spot: [], missing: [], tie: [], reveal: [], foolSeen: [], chatSaid: [], cancel: false, kwRejected: false, maxSpotMs: 0, nextSayMs: [] };
+    const did = new Set();
+    const once = (k) => (did.has(k) ? false : (did.add(k), true));
+    const chat = (b, text) => b.socket.emit('chat.send', { text, epoch: null });
+    for (const b of bots) b.socket.on('chat.message', (msg) => { if (b === host) log2.chatSaid.push(msg.rawNfc ?? msg.text ?? ''); });
+    const act = (b, v) => {
+      const me = idOf(b);
+      const r = v.round;
+      const key = `${r}:${v.phase}:${v.bout}:${v.turn ?? ''}:${v.revote ? 1 : 0}`;
+      if (b === host) {
+        if (v.phase === 'spotlight' && once(`spot${r}${v.spot}`)) log2.spot.push({ r, who: v.spot, ms: v.phaseEndsAt - v.phaseStartedAt });
+        if (v.phase === 'describe' && v.turn && once(`say${r}${v.turn}`)) log2.nextSayMs.push(v.phaseEndsAt - v.phaseStartedAt);
+        if (v.phase === 'tie' && once(`tie${r}${v.bout}`)) log2.tie.push({ r, top: v.tie?.top ?? [], ms: v.phaseEndsAt - v.phaseStartedAt, need: v.voteEligible });
+        if (v.phase === 'reveal' && once(`rev${r}`)) log2.reveal.push({ r, outcome: v.outcome, liar: v.liar, guess: v.guess, guessOk: v.guessOk, scores: v.scores, appeal: v.appeal, says: v.says, foolWord: v.foolWord, keyword: v.keyword });
+      }
+      if (mode === 'fool' && v.phase === 'describe' && once(`fool${r}${me}`)) log2.foolSeen.push({ r, me, amLiar: v.amLiar, keyword: v.keyword });
+      if (!once(`${me}|${key}`)) return;
+      const liar = v.liar; // 공개 뒤에만
+      const roleLiar = views.get('liar' + r);
+      if (v.phase === 'describe' && v.turn === me) {
+        // 첫 차례(R1 의 첫 사람)는 안 냄 = 미제출 · 그 밖은 바로
+        if (r === 1 && v.order[0] === me) return;
+        setTimeout(() => chat(b, `설명 ${b.name} ${r}`), 120);
+      } else if (v.phase === 'discuss') {
+        b.socket.emit('liar.discussEnd', { on: true });
+        if (r === 1 && b === bots[1] && !log2.cancel) {
+          log2.cancel = true;
+          setTimeout(() => b.socket.emit('liar.discussEnd', { on: false }), 150);
+          setTimeout(() => b.socket.emit('liar.discussEnd', { on: true }), 400);
+        }
+      } else if (v.phase === 'vote' || v.phase === 'revote') {
+        const L = roleLiar;
+        const parts = v.participants;
+        const citizens = parts.filter((a) => a !== L);
+        // R1 = 전원 라이어 지목 · R2 첫 투표 = 돌려 찍기(모두 1표 = 동점) → 재투표 = 시민 C 지목 · R3 = 두 번 다 돌려 찍기(또 동점 → 못 찾음)
+        const cyc = parts[(parts.indexOf(me) + 1) % parts.length];
+        const C = citizens[0];
+        let target;
+        if (r === 1) target = me === L ? C : L;
+        else if (r === 2) target = v.phase === 'vote' ? cyc : me === C ? citizens[1] ?? L : C;
+        else target = cyc;
+        if (target && target !== me) setTimeout(() => b.socket.emit('liar.vote', { target }), 80 + Math.floor(Math.random() * 80));
+      } else if (v.phase === 'defense' && v.accused === me) {
+        setTimeout(() => chat(b, '저 아니에요'), 100);
+        setTimeout(() => chat(b, '진짜로요'), 700);
+      } else if (v.phase === 'final' && v.accused !== me) {
+        setTimeout(() => b.socket.emit('liar.final', { yes: true }), 100);
+      } else if (v.phase === 'guess' && v.amLiar) {
+        if (r === 1) setTimeout(() => chat(b, `정답은 ${views.get('kw' + r)}인가요?`), 150);
+        else if (r === 2) setTimeout(() => chat(b, `${views.get('kw' + r)}ㅋㅋ`), 150); // 오타 꼴 — 자동 정답 아님
+      } else if (v.phase === 'appeal' && v.amLiar) {
+        setTimeout(() => b.socket.emit('liar.appeal', {}), 100);
+      } else if (v.phase === 'appealVote' && !v.amLiar) {
+        setTimeout(() => b.socket.emit('liar.appealVote', { yes: true }), 100);
+      }
+    };
+    for (const b of bots) {
+      b.socket.on('liar.state', (p) => {
+        const v = p.liar;
+        if (!v) return;
+        // 라이어 · 키워드를 봇 밖 장부로(서버 확인용: 라이어인 봇의 amLiar · 시민 봇이 받은 키워드)
+        if (v.amLiar && v.phase !== 'reveal') views.set('liar' + v.round, idOf(b));
+        if (!v.amLiar && v.keyword && v.phase === 'describe') views.set('kw' + v.round, v.keyword);
+        act(b, v);
+      });
+    }
+    // 바보형: 라이어의 amLiar 는 공개 전 false — 라이어를 DB 가 아니라 서버 기록(liar_rounds)에서 알 수 없으니, 바보형은 맞히기 단계(amLiar true)에서 알게 된다.
+    //   투표 계획이 라이어를 알아야 하므로 바보형은 라운드 시작 때 서버 메모리 대신 "키워드가 남과 다른 사람"을 라이어로 본다.
+    if (mode === 'fool') {
+      for (const b of bots) b.socket.on('liar.state', (p) => {
+        const v = p.liar;
+        if (!v || v.phase !== 'describe') return;
+        const k = `fk${v.round}`;
+        const seen = views.get(k) ?? new Map();
+        seen.set(idOf(b), v.keyword);
+        views.set(k, seen);
+        if (seen.size === n) {
+          const cnt = new Map();
+          for (const w of seen.values()) cnt.set(w, (cnt.get(w) ?? 0) + 1);
+          for (const [a, w] of seen) if (cnt.get(w) === 1) views.set('liar' + v.round, a);
+          for (const [, w] of seen) if (cnt.get(w) > 1) views.set('kw' + v.round, w);
+        }
+      });
+    }
+    const g = host.mark();
+    host.socket.emit('game.start', {});
+    await host.waitFor(() => host.since(g, 'game.result').length > 0, 600000, '라이어 판 끝');
+    await sleep(500);
+    // ── 단정
+    const rv = log2.reveal;
+    expect(`★ ${n}명 ${mode} — 라운드 셋 공개`, rv.length, 3);
+    const r1 = rv[0], r2 = rv[1], r3 = rv[2];
+    expectTrue(`★★★ 미제출 — R1 첫 사람은 [미제출](missing · 글 없음)`, r1?.says?.some((s) => s.missing === true && s.text === '' && s.kind === 'say'), JSON.stringify(r1?.says?.slice(0, 2)));
+    expectTrue(`★★★ 설명 강조 2초(spotlight) · 낸 사람마다 · 못 낸 사람은 강조 없음`, log2.spot.length >= (n - 1) && log2.spot.every((x) => x.ms === 2000), JSON.stringify(log2.spot.slice(0, 3)));
+    expectTrue(`★★★ 강조 2초가 다음 사람 시간을 깎지 않음(차례마다 30초 그대로)`, log2.nextSayMs.length >= n && log2.nextSayMs.every((ms) => ms === 30000), JSON.stringify(log2.nextSayMs.slice(0, 5)));
+    expectTrue(`★★ 설명은 채팅 줄에 안 남음(설명 글 0) · 변론 글은 채팅에 남음`, !log2.chatSaid.some((t) => /^설명 /.test(t)) && log2.chatSaid.includes('저 아니에요'), JSON.stringify(log2.chatSaid.slice(-6)));
+    expectTrue(`★★★ R1 시민 승 — 라이어 맞힘("정답은 ○○인가요?") · 시민 전원 2(찍은 사람) · 라이어 1`, r1?.outcome === 'caught' && r1.guessOk === true && Object.entries(r1.scores ?? {}).every(([a, s]) => (a === r1.liar ? s === 1 : s === 2)), JSON.stringify({ o: r1?.outcome, g: r1?.guess, ok: r1?.guessOk, sc: r1?.scores }));
+    expectTrue(`★★★ R1 변론 글 둘이 변론으로 쌓임`, (r1?.says ?? []).filter((s) => s.kind === 'defense').map((s) => s.text).join('|') === '저 아니에요|진짜로요', JSON.stringify(r1?.says?.filter((s) => s.kind === 'defense')));
+    expectTrue(`★★★ R2 동점 → 동점 창 2초(전원 재투표)`, log2.tie.some((t) => t.r === 2 && t.ms === 2000 && t.top.length >= 2), JSON.stringify(log2.tie));
+    expectTrue(`★★★ R2 시민을 죽임 → 라이어 승 · 오타 답 → 이의제기 인정 → 라이어 3 + 1 · 시민 0`, r2?.outcome === 'escaped' && r2.appeal?.passed === true && r2.guessOk === true && r2.scores?.[r2.liar] === 4 && Object.keys(r2.scores ?? {}).length === 1, JSON.stringify({ o: r2?.outcome, ap: r2?.appeal, sc: r2?.scores }));
+    expectTrue(`★★★ R3 동점 → 재투표 또 동점 → 못 찾음 · 답 없음 → 라이어 3`, r3?.outcome === 'notfound' && r3.scores?.[r3.liar] === 3 && log2.tie.some((t) => t.r === 3), JSON.stringify({ o: r3?.outcome, sc: r3?.scores }));
+    expectTrue(`★★ 토론 끝 — 한 사람 취소 뒤 다시(전원이 눌러야 끝)`, log2.cancel, '');
+    if (mode === 'fool') {
+      const lr = log2.foolSeen.filter((x) => x.r === 1);
+      const liarId = r1?.liar;
+      const liarSaw = lr.find((x) => x.me === liarId);
+      expectTrue('★★★ 바보형 — 라이어도 amLiar false · 키워드 칸에 받은 낱말(시민과 같은 꼴) · 공개 전 진짜 키워드를 받지 않음', liarSaw && liarSaw.amLiar === false && typeof liarSaw.keyword === 'string' && liarSaw.keyword !== r1.keyword && liarSaw.keyword === r1.foolWord, JSON.stringify({ liarSaw, kw: r1?.keyword, fool: r1?.foolWord }));
+    }
+    const rows = await withDb(async (c) => (await c.query(`SELECT round, outcome, says, votes, scores FROM liar_rounds lr JOIN games g ON g.id = lr.game_id WHERE g.room_id = $1 ORDER BY lr.id DESC LIMIT 3`, [roomId])).rows);
+    expectTrue('★★ liar_rounds 3행 · 미제출 · 재투표 기록이 들어감', rows.length === 3 && rows.some((x) => (x.says ?? []).some((s) => s.missing)) && rows.some((x) => (x.votes ?? []).some((v) => v.stage === 'revote')), JSON.stringify(rows.map((x) => ({ r: x.round, o: x.outcome }))));
+    for (const b of bots) {
+      b.leave?.();
+      await sleep(40);
+      b.disconnect?.();
+    }
+    await sleep(500);
+    return true;
+  }
+
+  return { r139a, r139b, r139c, r139liar };
 }

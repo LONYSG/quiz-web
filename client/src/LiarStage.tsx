@@ -319,12 +319,12 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
         <div className="liar-guess" data-liar-guess>
           {view.outcome === 'caught' ? (
             <p>
-              ● <strong>{nameOf(view.liar)}</strong> 님이 라이어였어요! 키워드를 맞히면 +{view.mode === 'fool' ? LIAR.SCORE_LIAR_GUESS_FOOL : LIAR.SCORE_LIAR_GUESS}
+              ● <strong>{nameOf(view.liar)}</strong> 님이 라이어였어요! 키워드를 맞히면 +{view.mode === 'fool' ? LIAR.SCORE_LIAR_GUESS : LIAR.SCORE_LIAR_GUESS}
             </p>
           ) : (
             // ★ R090 (D-347) — 안 들키고 이겨도(시민을 죽임 · 못 찾음) 맞히기 기회 · 이때 라이어 공개
             <p data-liar-survived>
-              ● 라이어가 살아남았습니다 — <strong>{nameOf(view.liar)}</strong> 님이 라이어! 키워드를 맞히면 +{LIAR.SCORE_LIAR_SURVIVE_GUESS} 더
+              ● 라이어가 살아남았습니다 — <strong>{nameOf(view.liar)}</strong> 님이 라이어! 키워드를 맞히면 +{LIAR.SCORE_LIAR_GUESS} 더
             </p>
           )}
           {view.amLiar ? <GuessInput socket={socket} /> : <p className="dim">라이어가 키워드를 맞히는 중…</p>}
@@ -363,8 +363,8 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
           ) : (
             <p className="liar-result-line">
               {view.outcome === 'caught'
-                ? `찾았다! ${view.guessOk ? `라이어가 키워드도 맞힘(“${view.guess}”) +${view.mode === 'fool' ? LIAR.SCORE_LIAR_GUESS_FOOL : LIAR.SCORE_LIAR_GUESS}` : view.guess ? `라이어 답 “${view.guess}” — 틀림` : '라이어가 답을 못 냈어요'}`
-                : `${view.outcome === 'escaped' ? `시민 ${nameOf(view.accusedTried[view.accusedTried.length - 1] ?? null)} 님을 죽였어요` : `${view.bouts}바퀴 동안 라이어를 못 찾았어요`} — 라이어 승리 +${LIAR.SCORE_LIAR_ESCAPE}${view.guessOk ? `, 키워드도 맞힘(“${view.guess}”) +${LIAR.SCORE_LIAR_SURVIVE_GUESS}` : view.guess ? `, 라이어 답 “${view.guess}” — 틀림` : ''}`}
+                ? `찾았다! ${view.guessOk ? `라이어가 키워드도 맞힘(“${view.guess}”) +${view.mode === 'fool' ? LIAR.SCORE_LIAR_GUESS : LIAR.SCORE_LIAR_GUESS}` : view.guess ? `라이어 답 “${view.guess}” — 틀림` : '라이어가 답을 못 냈어요'}`
+                : `${view.outcome === 'escaped' ? `시민 ${nameOf(view.accusedTried[view.accusedTried.length - 1] ?? null)} 님을 죽였어요` : `${view.bouts}바퀴 동안 라이어를 못 찾았어요`} — 라이어 승리 +${LIAR.SCORE_LIAR_WIN}${view.guessOk ? `, 키워드도 맞힘(“${view.guess}”) +${LIAR.SCORE_LIAR_GUESS}` : view.guess ? `, 라이어 답 “${view.guess}” — 틀림` : ''}`}
             </p>
           )}
           {/* ★★★ R138 N — 휴대폰: 누가 누구를 찍었나는 판 중에 빼고 결과에서 한 번에 */}
@@ -514,13 +514,13 @@ function SayInput({ socket, defense, dock = false }: { socket: Socket; defense: 
         send();
       }}
     >
-      <p className="liar-help mine">{dock ? (defense ? '내 차례 — 한마디로 변론' : '내 차례 — 한마디로 설명') : defense ? `내 최후의 변론 — 한 줄(${LIAR.SAY_MAX}자, 키워드 금지)` : `내 차례 — 키워드 설명 한 줄(${LIAR.SAY_MAX}자, 키워드는 말할 수 없어요)`}</p>
+      <p className="liar-help mine">{dock ? (defense ? '내 차례 — 한마디로 변론' : '내 차례 — 한마디로 설명') : defense ? `내 최후의 변론 — 한 줄(${300}자, 키워드 금지)` : `내 차례 — 키워드 설명 한 줄(${300}자, 키워드는 말할 수 없어요)`}</p>
       <div className="quiz-num-row">
         <input
           ref={ref}
           className="quiz-num-input topic-input"
           data-liar-say-input
-          maxLength={LIAR.SAY_MAX}
+          maxLength={300}
           value={text}
           autoComplete="off"
           placeholder={defense ? '변론 한 줄' : '설명 한 줄'}

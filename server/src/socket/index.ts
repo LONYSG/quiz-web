@@ -106,7 +106,7 @@ import { emojiAllowedOn, emojiIdOfChar, isEmojiId, isSpecialEmoji, ownedEmojiIds
 import { broadcastSystem } from '../rooms/systemChat.js';
 import type { Room } from '../rooms/types.js';
 import { currentSeq, nextSeq } from '../seq.js';
-import { liarAppeal, liarAppealVote, liarChatGate, liarDiscussEnd, liarFinal, liarGuess, liarSay, liarVote } from '../liar/engine.js';
+import { liarAppeal, liarAppealVote, liarChatGate, liarDiscussEnd, liarFinal, liarVote } from '../liar/engine.js';
 import { noteSongFail } from '../song/mode.js';
 import { friendGate, hiddenFor, publicClosed, siteOf } from '../site.js';
 import { drawChatGate, drawClear, drawFill, drawGiveUp, drawHint, drawRedo, drawReroll, drawStroke, drawUndo, rerollCostNow, rerollTicket } from '../draw/engine.js';
@@ -564,12 +564,14 @@ function registerRoomHandlers(socket: Socket): void {
       let rawNfc = payload.text.normalize('NFC');
 
       // ── ★★★ R082 — 라이어 판: 설명 · 항변은 차례인 사람만 · 키워드를 담은 글은 거부(본인에게만 알림) · 차례 말은 기록하고 다음 차례로
+      // ★★★ R139 2-A — 라이어 채팅 칸 = 설명 · 변론 · 키워드 답도 받는다(서버가 단계 · 차례로 가른다 · 설명 · 답은 채팅 줄에 안 남김 = consumed)
       if (room.state === 'LIAR') {
         const gate = liarChatGate(room, player.accountId, rawNfc.trim());
         if (!gate.ok) {
           s.emit('liar.chatRejected', { reason: gate.reason, message: gate.message });
           return;
         }
+        if (gate.consumed) return;
       }
       // ── ★★★ R083 — 캐치마인드: 맞힌 글은 채팅에 안 보이고 시스템 줄 · 출제자 키워드 · 글자 수 힌트 거부(본인에게만)
       if (room.state === 'DRAW') {
@@ -1167,19 +1169,8 @@ function registerRoomHandlers(socket: Socket): void {
     },
     ({ socket: s, room, session, payload }) => liarReply(s, liarFinal(room, session.accountId, payload.yes)),
   );
-  onRoom<{ text: string }>(
-    socket,
-    'liar.guess',
-    {
-      allowedStates: ['LIAR'],
-      parse: (raw) => {
-        const text = parseString(parseObject(raw)?.text, 1, 40);
-        return text === null ? null : { text };
-      },
-    },
-    ({ socket: s, room, session, payload }) => liarReply(s, liarGuess(room, session.accountId, payload.text)),
-  );
-  // ★ R101 — [토론 끝](참가자 · on=false 면 취소) · 과반이면 바로 투표
+  // (★★★ R139 2-A — 옛 liar.guess · liar.say 길은 지웠다: 키워드 답 · 설명 · 변론은 채팅 칸 하나로 — 위 chat.send 의 liarChatGate)
+  // ★ R101 — [토론 끝](참가자 · on=false 면 취소) · ★ R139 전원이면 바로 투표
   onRoom<{ on: boolean }>(
     socket,
     'liar.discussEnd',
@@ -1206,23 +1197,6 @@ function registerRoomHandlers(socket: Socket): void {
     },
     ({ socket: s, room, session, payload }) => liarReply(s, liarAppealVote(room, session.accountId, payload.yes)),
   );
-  // ★ R087 (D-344) — 설명칸: 설명 · 변론(차례인 사람만) — 거부는 liar.chatRejected 로 본인에게만(채팅과 같은 알림 자리)
-  onRoom<{ text: string }>(
-    socket,
-    'liar.say',
-    {
-      allowedStates: ['LIAR'],
-      parse: (raw) => {
-        const text = parseString(parseObject(raw)?.text, 1, 200);
-        return text === null ? null : { text: text.normalize('NFC') };
-      },
-    },
-    ({ socket: s, room, session, payload }) => {
-      const gate = liarSay(room, session.accountId, payload.text);
-      if (!gate.ok) s.emit('liar.chatRejected', { reason: gate.reason, message: gate.message });
-    },
-  );
-
   // ── ★★★ R083 — 캐치마인드 입력(출제자만): 선 조각 · 전체 지우기 · 다른 제시어. 이상하거나 때가 아니면 조용히(draw.rejected — 본인에게만)
   const drawReply = (s: typeof socket, r: string) => {
     if (r !== 'ok') s.emit('draw.rejected', { reason: r });
