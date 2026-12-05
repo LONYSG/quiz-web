@@ -390,6 +390,8 @@ export interface PausedState {
 
 export interface Room {
   id: string;
+  /** ★★★ R141 D — 검사 길(/debug/next-questions · 운영 아님 · 이 PC 자신만): 다음 문제로 낼 id 차례(무작위에 기대지 않고 긴 문제를 낸다) */
+  testNextQuestionIds?: string[];
   /**
    * ★★★ R109 (D-369) — 방을 만든 주소의 자리('public' | 'friend'). 지인 전용 내용(노래 · 상품 그림 항목 · 치이카와)은 'friend' 일 때만 서버가 낸다.
    *   공개 방 ↔ 지인 방은 방 코드 · 초대 링크로 서로 들어가지 못한다.

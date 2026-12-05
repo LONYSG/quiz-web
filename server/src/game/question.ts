@@ -50,7 +50,7 @@ import { emitRoom, emitRoomPerPlayer } from '../rooms/emit.js';
 import { activeCount, deviceOf } from '../rooms/registry.js';
 import { lateAnswersView, toPlayerView } from '../rooms/snapshot.js';
 import { selectNextQuestion } from './select.js';
-import type { PoolQuestion } from '../db/questionPool.js';
+import { poolQuestionById, type PoolQuestion } from '../db/questionPool.js';
 import { winnerAnswerOf } from './answer.js';
 import type { CurrentQuestion, GameResultData, Player, Room } from '../rooms/types.js';
 import { SONG_MODE } from '@quiz/shared';
@@ -126,7 +126,12 @@ export function beginQuestion(room: Room): boolean {
     ...(targetGrade !== undefined ? { targetGrade, hardestGrade: game.hardestGrade, levelScores: levelScores(room.settings.level) } : {}),
   });
   let picked: ReturnType<typeof selectNextQuestion> = null;
-  if (wantEmoji && game.poolEmoji && game.poolEmoji.length > 0) {
+  // ★★★ R141 D — 검사 길(운영 아님): 정해 둔 id 가 있으면 그 문항을 먼저(한 벌에서 찾음 — 난이도 · 분야 거르기와 상관없이)
+  while (!picked && room.testNextQuestionIds?.length) {
+    const tq = poolQuestionById(room.testNextQuestionIds.shift()!);
+    if (tq && !game.usedQuestionIds.has(tq.id)) picked = { question: tq, stage: 1, experiencedAccountIds: new Set(participantIds.filter((a) => game.experienced.get(a)?.has(tq.id))), unexperiencedCount: participantIds.length, targetGrade: null, gradeFallback: false, worthFallback: false };
+  }
+  if (!picked && wantEmoji && game.poolEmoji && game.poolEmoji.length > 0) {
     picked = pick(targetGrade !== undefined ? game.poolEmoji.filter((q) => q.grade === targetGrade) : game.poolEmoji);
   }
   if (!picked) picked = pick(game.poolPlain ?? game.pool);

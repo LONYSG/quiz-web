@@ -1065,14 +1065,17 @@ async function measureScreen(page, screenName) {
           )
           .join(' / ')
       : `검사 ${m.items.length}개`;
-    // ★★ R035 — 모바일(좁은 화면)은 **화면 스크롤 하나만**. 칸 안 스크롤은 없다 (채팅도 스크롤하지 않는다)
+    // ★★★ R141 D — 옛 기대(R035 "모바일은 화면 스크롤 하나만 · 채팅도 스크롤 없음")는 R139 2-E(docs/27 §1 12-05 — 칸 안 스크롤은 된다 · 휴대폰 채팅도
+    //   칸 안에서 올려 본다)로 바뀌었다 → 지금 정본: **화면 전체 스크롤 0**(세로 · 가로) · 채팅 기록은 칸 안에서 올려 보기(overflow auto|scroll) ·
+    //   그 밖의 칸 안 스크롤 0(채팅 말고 넘치는 칸이 없다 — 옛 검사와 같은 엄격함)
     if (screenName !== '로그인') {
       const inner = await page.evaluate(INNER_SCROLLERS);
       const chatOverflow = await page.evaluate("document.querySelector('.chat-log') ? getComputedStyle(document.querySelector('.chat-log')).overflowY : 'none'");
+      const pg = JSON.parse(await page.evaluate("JSON.stringify((() => { const se = document.scrollingElement; return { sh: se.scrollHeight, ih: innerHeight }; })())"));
       record(
-        `★★ ${screenName} @${w}px — 화면 스크롤 하나만 (칸 안 스크롤 0 · 채팅도 스크롤 없음)`,
-        inner.length === 0 && (chatOverflow === 'hidden' || chatOverflow === 'none'),
-        `${inner.join(' / ')} chat=${chatOverflow}`,
+        `★★ ${screenName} @${w}px — 화면 전체 스크롤 0 · 채팅 기록은 칸 안에서 올려 보기 · 그 밖의 칸 안 스크롤 0`,
+        pg.sh <= pg.ih + 1 && inner.length === 0 && (chatOverflow === 'auto' || chatOverflow === 'scroll' || chatOverflow === 'none'),
+        `문서 ${pg.sh}/${pg.ih} · ${inner.join(' / ')} chat=${chatOverflow}`,
       );
     }
     record(
@@ -1579,6 +1582,11 @@ async function longFlow(browser, suffix = 'h') {
     ).rowCount,
   );
   console.log(`[long] 테스트 계정 경험 기록 ${marked}행 (나머지 문제 제외용)`);
+  // ★★★ R141 D — 경험 기록만으로는 긴 문제가 안 나왔다(R140: "긴 글 세 문제를 돌았다" 0건) — 원인: 방 기본 난이도(중급)의 출제 풀에
+  //   가장 긴 문제들이 들어 있지 않으면(등급 거르기) 경험이 없는 문제가 풀에 없어 무작위 문제가 나온다 → 검사 서버 길로 다음 문제를 정한다(무작위에 기대지 않음)
+  const roomKey = await host.evaluate('location.pathname.slice(3)');
+  const set = await fetch(`${BASE}/debug/next-questions`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ roomId: roomKey, ids }) }).then((r) => r.json()).catch(() => null);
+  console.log(`[long] 다음 문제 지정(/debug/next-questions) ${JSON.stringify(set)}`);
   await setQuestionCount(host, ids.length);
   await sleep(600);
   await host.click('게임 시작');

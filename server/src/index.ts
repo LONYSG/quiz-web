@@ -42,7 +42,7 @@ import { closedPageHtml } from './closedPage.js';
 
 // ★ R111 — 닫힌 공개 자리에서도 내는 파일(로고 그림만)
 const CLOSED_OPEN_FILES = new Set(['/favicon.svg', '/favicon-32.png', '/apple-touch-icon.png']);
-import { activeCount, getRoom, roomCount } from './rooms/registry.js';
+import { activeCount, findRoomByCodeOrId, getRoom, roomCount } from './rooms/registry.js';
 import { safe } from './http/safe.js';
 import { errMessage, logErr, logError, logLine } from './log.js';
 import { accountCacheSizes } from './accountCache.js';
@@ -168,6 +168,18 @@ async function main(): Promise<void> {
         return;
       }
       res.json({ ok: true, real: resolveAlias(kind, req.params.alias) });
+    });
+    // ★★★ R141 D — 검사 도구(ui-check main-layout R041 · R141 B)가 다음 문제를 정한다(긴 문제 — 무작위 · 난이도 거르기에 기대지 않음 · 같은 조건: 운영 아님 · 이 PC 자신만)
+    app.post('/debug/next-questions', (req, res) => {
+      const body = (req.body ?? {}) as { roomId?: unknown; ids?: unknown };
+      const room = typeof body.roomId === 'string' ? (findRoomByCodeOrId(body.roomId) ?? null) : null;
+      const ids = Array.isArray(body.ids) ? body.ids.filter((x): x is string => typeof x === 'string' && /^\d{1,12}$/.test(x)).slice(0, 50) : [];
+      if (!clientIp(req).local || !room) {
+        res.status(404).json({ ok: false });
+        return;
+      }
+      room.testNextQuestionIds = ids;
+      res.json({ ok: true, n: ids.length });
     });
     app.get('/debug/room/:id', (req, res) => {
       // ★★ R107 (D-366) — 실 서버도 .env 가 NODE_ENV=development 라 이 경로가 터널 밖에 열려 있었다 → 이 PC 자신(루프백 · CF 헤더 없음)만

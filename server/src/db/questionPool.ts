@@ -84,6 +84,11 @@ export async function poolFingerprint(): Promise<string> {
   return String(r.rows[0]?.fp ?? '');
 }
 
+/** ★★★ R141 D — 검사 길: 한 벌(난이도 · 분야를 거르기 전)에서 id 로 문항을 찾는다(없거나 아직 안 읽었으면 null) */
+export function poolQuestionById(id: string): PoolQuestion | null {
+  return shared?.all.find((q) => q.id === id) ?? null;
+}
+
 const FILTER_CACHE_MAX = 64;
 const filterKey = (f: PoolFilter) => `${f.level}|${[...f.topics].sort().join(',')}`;
 
