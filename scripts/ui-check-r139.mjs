@@ -687,6 +687,7 @@ export async function r139Flow(ctx, partArg) {
     else if (p === 'liar') await (await import('./ui-check-r139-liar.mjs')).liarFlow(ctx);
     else if (p === 'draw') await (await import('./ui-check-r139-draw.mjs')).drawFlow(ctx);
     else if (p === 'chat') await (await import('./ui-check-r139-chat.mjs')).chatFlow(ctx);
+    else if (p === 'ach') await (await import('./ui-check-r139-ach.mjs')).achFlow(ctx);
     else ctx.record(`R139 — 모르는 부분 ${p}`, false);
   }
 }

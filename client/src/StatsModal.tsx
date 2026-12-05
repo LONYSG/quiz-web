@@ -10,7 +10,8 @@ import { MINE, loadStats } from './mine.js';
 import { failed as warmFailed, useWarm } from './warm.js';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ACHIEVEMENTS, achievementDef } from '@quiz/shared';
+import { ACHIEVEMENTS } from '@quiz/shared';
+import AchievementList, { type AchievementProgress } from './AchievementList.js';
 import { Award, BarChart3 } from 'lucide-react';
 import Icon from './Icon.js';
 import PopupClose from './PopupClose.js';
@@ -21,6 +22,8 @@ interface Stats {
   minigames: { key: string; name: string; runs: number; wins: number; best: number | null; unit: string; better: 'low' | 'high'; accuracy: number | null }[];
   points: { correct: number; rewards: number; grants?: number; solo?: number; video?: number; soloVideo?: number; spent: number; balance: number; recent: { amount: number; reason: string; at: string }[] };
   achievements: { key: string; earnedAt: string }[];
+  /** ★★★ R139 3-B — 지금 내 값(못 딴 업적 옆) */
+  progress?: AchievementProgress;
 }
 
 /** 최고 기록 글 — 단위마다 */
@@ -54,7 +57,6 @@ export default function StatsModal({ onClose }: { onClose: () => void }) {
   }, [onClose]);
   const maxTopic = Math.max(1, ...(s?.quiz.byTopic.map((t) => t.n) ?? [1]));
   const earned = new Map(s?.achievements.map((a) => [a.key, a.earnedAt]) ?? []);
-  const extraKeys = [...earned.keys()].filter((k) => !ACHIEVEMENTS.some((a) => a.key === k));
   return createPortal(
     <div
       className="modal-back popup-back"
@@ -155,23 +157,7 @@ export default function StatsModal({ onClose }: { onClose: () => void }) {
           </div>
         )}
         {s && tab === 'ach' && (
-          <ul className="ach-list" data-loaded="1">
-            {[...ACHIEVEMENTS.map((a) => a.key), ...extraKeys].map((k) => {
-              const d = achievementDef(k);
-              const at = earned.get(k);
-              return (
-                <li key={k} className={at ? 'ach on' : 'ach'} data-ach={k}>
-                  <span className="ach-medal" aria-hidden="true">
-                    🏅
-                  </span>
-                  <span className="ach-text">
-                    <strong>{d.name}</strong>
-                    <span className="dim ach-desc" title={d.desc} data-wrap-ok>{at ? `${at.slice(0, 10)} 달성` : d.desc}</span>
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
+          <AchievementList earned={earned} progress={s.progress ?? null} />
         )}
       </div>
     </div>,

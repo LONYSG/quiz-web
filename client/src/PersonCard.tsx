@@ -11,8 +11,9 @@
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import { ACHIEVEMENTS, achievementDef, teamLabel, type Team } from '@quiz/shared';
+import AchievementList from './AchievementList.js';
 import { TeamTag } from './Team.js';
-import { Award, Ban, Check, Crown, EyeOff, Flag, UserCheck, UserMinus, UserPlus } from 'lucide-react';
+import { Award, Ban, Crown, EyeOff, Flag, UserCheck, UserMinus, UserPlus } from 'lucide-react';
 import Avatar from './Avatar.js';
 import Icon from './Icon.js';
 import PopupClose from './PopupClose.js';
@@ -241,7 +242,6 @@ function Card({ p, onClose }: { p: PersonRef; onClose: () => void }) {
 /** 전체 업적 — 깬 것 ✓ 날짜 · 안 깬 것 흐리게 + 조건 */
 export function AllAchievements({ p, onClose }: { p: PersonRef; onClose: () => void }) {
   const { earned, err } = useEarned(p.accountId);
-  const extra = earned ? [...earned.keys()].filter((k) => !ACHIEVEMENTS.some((a) => a.key === k)) : [];
   return (
     <Shell label={`${p.nickname} 전체 업적`} className="ach-all-modal" onClose={onClose}>
       <div className="pop-head">
@@ -254,23 +254,7 @@ export function AllAchievements({ p, onClose }: { p: PersonRef; onClose: () => v
       {err && <Notice tone="bad">업적을 불러오지 못했어요</Notice>}
       {!earned && !err && <div className="ach-all-wait" aria-hidden="true" />}
       {earned && (
-        <ul className="ach-list ach-all" data-loaded="1">
-          {[...ACHIEVEMENTS.map((a) => a.key), ...extra].map((k) => {
-            const d = achievementDef(k);
-            const at = earned.get(k);
-            return (
-              <li key={k} className={at ? 'ach on' : 'ach'} data-ach={k}>
-                <span className="ach-medal" aria-hidden="true">
-                  {at ? <Icon icon={Check} /> : '🏅'}
-                </span>
-                <span className="ach-text">
-                  <strong>{d.name}</strong>
-                  <span className="dim ach-desc" title={d.desc} data-wrap-ok>{at ? `${d.desc} (${day(at)} 달성)` : d.desc}</span>
-                </span>
-              </li>
-            );
-          })}
-        </ul>
+        <AchievementList earned={earned} extraClass="ach-all" />
       )}
     </Shell>
   );
