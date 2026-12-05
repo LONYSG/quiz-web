@@ -11,7 +11,7 @@ import { readSessionToken, resolveSession } from '../auth/session.js';
 import { getPoints } from '../db/points.js';
 import { claimUnseenGrants } from '../db/grants.js';
 import { getStats } from '../db/stats.js';
-import { listAchievements } from '../achievements.js';
+import { achievementProgress, listAchievements } from '../achievements.js';
 
 export const meRouter = safeRouter();
 
@@ -33,9 +33,10 @@ meRouter.get('/stats', async (req, res) => {
     res.status(401).json({ ok: false });
     return;
   }
-  const [stats, achievements] = await Promise.all([getStats(session.accountId), listAchievements(session.accountId)]);
+  const [stats, achievements, progress] = await Promise.all([getStats(session.accountId), listAchievements(session.accountId), achievementProgress(session.accountId)]);
   res.setHeader('Cache-Control', 'no-store');
-  res.json({ ok: true, ...stats, achievements });
+  // ★★★ R139 3-B — progress = 못 딴 업적 옆 지금 내 값
+  res.json({ ok: true, ...stats, achievements, progress });
 });
 
 // =============================================================================

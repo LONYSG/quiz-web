@@ -1,6 +1,6 @@
 // ★★ R054 — 업적 정의 · 연타 단위 검사
 import { describe, expect, it } from 'vitest';
-import { ACHIEVEMENTS, achievementDef } from '../achievements.js';
+import { ACHIEVEMENTS, RETIRED_ACHIEVEMENT_KEYS, achievementDef, achievementSeries } from '../achievements.js';
 import { MINIGAMES } from '../minigame.js';
 import { GAME_TOPICS } from '../settings.js';
 
@@ -12,10 +12,16 @@ describe('★★ 업적 정의', () => {
       expect(a.desc.length).toBeGreaterThan(0);
     }
   });
-  it('분야 7 × 2 · 연속 3 · 5 · 10 · 1위 1 · 10 · 기록 넷 · 테마', () => {
-    expect(ACHIEVEMENTS.filter((a) => a.group === 'topic').length).toBe(GAME_TOPICS.length * 2);
-    for (const k of ['first-correct', 'streak-3', 'streak-5', 'streak-10', 'mg-win-1', 'mg-win-10', 'cake-50ms', 'circle-95', 'reaction-200', 'typing-10s', 'theme-chiikawa'])
+  it('★★★ R139 3-A 새 목록(docs/27 §11) — 묶음 순서 · 단계 · 지운 키 없음', () => {
+    expect(ACHIEVEMENTS.filter((a) => a.series.startsWith('topic-')).length).toBe(GAME_TOPICS.length * 2);
+    for (const k of ['streak-10', 'streak-20', 'total-500', 'total-2000', 'game-win-30', 'game-win-100', 'mg-win-50', 'mg-win-200', 'reaction-200', 'cake-20ms', 'circle-95', 'liar-win-5', 'draw-king-5', 'video-50', 'theme-chiikawa'])
       expect(ACHIEVEMENTS.some((a) => a.key === k), k).toBe(true);
+    for (const k of RETIRED_ACHIEVEMENT_KEYS) expect(ACHIEVEMENTS.some((a) => a.key === k), k).toBe(false);
+    const order = achievementSeries().map((x) => x.series);
+    expect(order.slice(0, 1)).toEqual(['streak']);
+    expect(order.slice(-8)).toEqual(['total', 'game-win', 'mg-win', 'reaction', 'cake', 'circle', 'liar', 'draw-king', 'video', 'collect'].slice(-8));
+    for (const x of achievementSeries()) expect(x.steps.map((a) => a.target)).toEqual([...x.steps.map((a) => a.target)].sort((a, b) => (x.steps[0]!.lower ? b - a : a - b)));
+    expect(achievementDef('cake-20ms')).toMatchObject({ target: 0.02, lower: true, unit: '초' });
   });
   it('모르는 테마 키도 이름이 나온다', () => expect(achievementDef('theme-new').name).toBe('테마 완성'));
 });

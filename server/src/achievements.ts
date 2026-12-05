@@ -7,8 +7,8 @@
 // ★ 새로 얻으면: 본인에게 achievement.earned(토스트) + 방 채팅 한 줄("🏅 닉네임 — 업적") — 이모티콘 로그 꼴.
 // =============================================================================
 
-import { achievementDef } from '@quiz/shared';
-import { AWARD_SQL } from './db/achievementsSql.js';
+import { ACHIEVEMENTS, achievementDef } from '@quiz/shared';
+import { AWARD_SQL, PROGRESS_SQL } from './db/achievementsSql.js';
 import { query } from './db/pool.js';
 import { emitToPlayer } from './rooms/emit.js';
 import { broadcastSystem } from './rooms/systemChat.js';
@@ -38,6 +38,13 @@ export function checkAchievements(room: Room | null, accountIds: readonly string
 }
 
 export async function listAchievements(accountId: string): Promise<{ key: string; earnedAt: string }[]> {
-  const r = await query<{ key: string; earned_at: Date }>(`SELECT key, earned_at FROM achievements WHERE account_id = $1 ORDER BY earned_at`, [accountId]);
+  // ★★★ R139 3-A — 지운 업적(0048 전 DB · 옛 행)은 보이지 않게 — 지금 목록에 있는 키 · 테마만
+  const r = await query<{ key: string; earned_at: Date }>(`SELECT key, earned_at FROM achievements WHERE account_id = $1 AND (key = ANY($2) OR key LIKE 'theme-%') ORDER BY earned_at`, [accountId, ACHIEVEMENTS.map((a) => a.key)]);
   return r.rows.map((x) => ({ key: x.key, earnedAt: x.earned_at.toISOString() }));
+}
+
+/** ★★★ R139 3-B — 지금 내 값(못 딴 업적 옆 "312 / 500") */
+export async function achievementProgress(accountId: string): Promise<Record<string, unknown>> {
+  const r = await query<{ p: Record<string, unknown> }>(PROGRESS_SQL, [accountId]);
+  return r.rows[0]?.p ?? {};
 }

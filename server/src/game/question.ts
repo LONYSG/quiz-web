@@ -842,6 +842,8 @@ export function finishGame(
   );
 
   emitRoom(room, 'game.result', result);
+  // ★★★ R139 3-A — 판이 끝나면 참가자 업적(게임 1위 · 라이어 · 그림왕 — 판 끝 기록이 들어간 뒤 판정)
+  if (endReason === 'completed') checkAchievements(room, result.ranking.map((r) => r.accountId), 2500);
   // ★ R096 — 노래 판 기록 닫기(minigame_runs · players 최종 순위)
   if (game.song) closeSongRun(game.song, endReason === 'completed' || endReason === 'no_questions' ? 'completed' : 'force_ended', result.ranking.map((r) => ({ accountId: r.accountId, rank: r.rank, total: r.score })));
 

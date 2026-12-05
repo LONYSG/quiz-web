@@ -7842,49 +7842,62 @@ async function scenarioMgTap() {
 }
 
 async function scenarioAchievements() {
-  log('시나리오 achievements — ★★★ 업적 · 전적 (R054)');
+  log('시나리오 achievements — ★★★ 업적 · 전적 (R054 → ★★★ R139 3-A 새 목록)');
   const [host, guest] = await makeBots(2);
   await withDb((c) => c.query(`DELETE FROM achievements WHERE account_id IN (SELECT id FROM accounts WHERE login_id = ANY($1))`, [[host.loginId, guest.loginId]]));
-  // 봇의 옛 기록이 다시 판정되므로 "새로 얻은 것" 은 봇마다 다르다 — 이번 판에서 받은 알림이 표에 있는지만 본다
+  const hostId = await withDb(async (c) => (await c.query(`SELECT id::text FROM accounts WHERE login_id = $1`, [host.loginId])).rows[0].id);
+  // ★ 지나간 기록(라이어로 안 들키고 이김 5 · 그림왕 5) — 판이 끝나면(finishGame → checkAchievements) 준다
+  await withDb(async (c) => {
+    await c.query(`DELETE FROM liar_rounds WHERE game_id IS NULL AND liar_account_id = $1`, [hostId]);
+    await c.query(`DELETE FROM draw_rounds WHERE game_id IS NULL AND drawer_account_id = $1`, [hostId]);
+    await c.query(`INSERT INTO liar_rounds (game_id, round, topic, item_id, keyword, liar_account_id, outcome) SELECT NULL, g, 'food', 'x', '김밥', $1, CASE WHEN g % 2 = 0 THEN 'escaped' ELSE 'notfound' END FROM generate_series(1, 5) g`, [hostId]);
+    await c.query(`INSERT INTO draw_rounds (game_id, round, drawer_account_id, topic, item_id, keyword, outcome, king, king_votes) SELECT NULL, g, $1, 'thing', 'x', '공', 'some', true, 2 FROM generate_series(1, 5) g`, [hostId]);
+  });
   await host.connect();
   await guest.connect();
-  host.createRoom('R054 업적');
+  host.createRoom('R139 업적');
   await host.waitFor(() => host.snapshot !== null, 6000, '방');
   guest.join(host.snapshot.room.id);
   await guest.waitFor(() => guest.snapshot?.room.id === host.snapshot.room.id, 6000, '입장');
   const toasts = [];
   host.socket.on('achievement.earned', (p) => toasts.push(p));
   const h0 = host.mark();
-  // 3문제 판 — 방장이 모두 맞힌다
-  host.socket.emit('lobby.updateSettings', { questionCount: 3, minigames: false });
+  // 10문제 판 — 방장이 모두 맞힌다(연속 정답 10)
+  host.socket.emit('lobby.updateSettings', { questionCount: 10, minigames: false });
   await sleep(400);
   const g = host.mark();
   host.socket.emit('game.start', {});
   await host.waitFor(() => host.since(g, 'game.started').length > 0, 12000, '게임 시작');
-  for (let i = 0; i < 3; i += 1) {
+  for (let i = 0; i < 10; i += 1) {
     await host.waitFor(() => host.snapshot?.room.state === 'QUESTION_ACTIVE' && host.snapshot.question?.index === i + 1, 30000, `문제 ${i + 1}`);
     const q = host.snapshot.question;
-    const [ans] = await answersForText(q.text);
-    host.chat(ans);
-    await host.waitFor(() => host.snapshot?.room.state !== 'QUESTION_ACTIVE' || host.snapshot.question?.index !== i + 1, 30000, '맞힘');
+    const answers = await answersForText(q.text);
+    for (const ans of answers.slice(0, 4)) {
+      host.chat(ans);
+      const done = await host.waitFor(() => host.snapshot?.room.state !== 'QUESTION_ACTIVE' || host.snapshot.question?.index !== i + 1, 6000, '맞힘').then(() => true).catch(() => false);
+      if (done) break;
+    }
+    await host.waitFor(() => host.snapshot?.room.state !== 'QUESTION_ACTIVE' || host.snapshot.question?.index !== i + 1, 30000, `맞힘 ${i + 1} (답 ${answers.length})`);
   }
   await host.waitFor(() => host.snapshot?.room.state === 'GAME_RESULT', 60000, '결과');
-  await sleep(2500);
+  await sleep(4000);
   const rows = await withDb(async (c) => (await c.query(`SELECT key FROM achievements a JOIN accounts x ON x.id = a.account_id WHERE x.login_id = $1 ORDER BY key`, [host.loginId])).rows.map((r) => r.key));
   log(`  방장 업적 ${rows.join(' · ')} · 알림 ${toasts.map((t) => t.key).join(' · ')}`);
-  expectTrue('★★★ 첫 정답 · 연속 정답 3 — 표에 있다', rows.includes('first-correct') && rows.includes('streak-3'), rows.join(','));
-  expectTrue('★★ 알림(achievement.earned)이 본인에게 — 표에 있는 키만', toasts.length > 0 && toasts.every((t) => rows.includes(t.key) && typeof t.name === 'string'));
-  const sys = host.since(h0, 'chat').filter((m) => m.accountId === '' && /🏅/.test(m.text ?? ''));
-  expectTrue('★★ 방 채팅에 작은 한 줄(🏅 닉네임 — 업적)', sys.length === toasts.length, `${sys.length} / ${toasts.length}`);
+  expectTrue('★★★ R139 연속 정답 10(한 판 10문제 다 맞힘) · 완벽한 거짓말(라이어 안 들키고 5) · 그림왕 5번 — 판 끝에 표에', ['streak-10', 'liar-win-5', 'draw-king-5'].every((k) => rows.includes(k)), rows.join(','));
+  expectTrue('★★★ R139 지운 업적(첫 정답 · 연속 3 · 5 · 분야 10)은 생기지 않는다', !rows.some((k) => ['first-correct', 'streak-3', 'streak-5'].includes(k) || /^topic-.*-10$/.test(k)), rows.join(','));
+  expectTrue('★★ 알림(achievement.earned)이 본인에게 — 표에 있는 키만 · 이름만', toasts.length > 0 && toasts.every((t) => rows.includes(t.key) && typeof t.name === 'string'), JSON.stringify(toasts.map((t) => t.key)));
+  const hostNick = host.snapshot?.me?.nickname ?? '';
+  const sys = host.since(h0, 'chat').filter((m) => m.accountId === '' && /🏅/.test(m.text ?? '') && (m.text ?? '').includes(`${hostNick} —`));
+  expectTrue('★★ 방 채팅에 작은 한 줄(🏅 닉네임 — 업적) — 방장 것 = 방장 알림 수', sys.length === toasts.length, `${sys.length} / ${toasts.length}`);
   // 두 번 안 준다 — 같은 판을 다시 해도 알림 0
   const n0 = toasts.length;
   await backToLobby(host, [guest]);
   const g2 = await playQuickGame(host, [guest], 5, ['cake'], 120000).catch(() => null);
   void g2;
-  await sleep(2500);
-  const again = toasts.slice(n0).filter((t) => ['first-correct', 'streak-3'].includes(t.key));
+  await sleep(4000);
+  const again = toasts.slice(n0).filter((t) => ['streak-10', 'liar-win-5', 'draw-king-5'].includes(t.key));
   expect('★★ 같은 업적은 두 번 안 준다', again.length, 0);
-  // 전적 — 숫자가 표와 같은가
+  // 전적 · 지금 내 값
   const st = await apiGet('/api/me/stats', host.cookie);
   expect('★ /api/me/stats 200', st.status, 200);
   const db = await withDb(async (c) => (await c.query(
@@ -7894,9 +7907,15 @@ async function scenarioAchievements() {
   )).rows[0]);
   expect('★★★ 전적 맞힌 수 = answer_events.accepted(포인트 원천)', st.json?.quiz.correct, db.correct);
   expect('★★★ 전적 미니게임 1위 합 = minigame_players final_rank 1(2명 이상 · 연습 제외)', st.json?.minigames.reduce((s, m) => s + m.wins, 0), db.wins);
+  const pr = st.json?.progress ?? {};
+  expectTrue('★★★ R139 지금 내 값(progress) — 총 정답 = 맞힌 수 · 한 판 최고 연속 ≥ 10 · 라이어 이김 ≥ 5 · 그림왕 ≥ 5 · 미니게임 1위 = 전적', Number(pr.total) === db.correct && Number(pr.streak) >= 10 && Number(pr.liarWins) >= 5 && Number(pr.drawKing) >= 5 && Number(pr.mgWins) === db.wins, JSON.stringify(pr));
   const pts = await apiGet('/api/me/points', host.cookie);
   expect('★★ 전적 포인트 = /api/me/points', st.json?.points.balance, pts.json?.balance);
-  expectTrue('★ 업적 목록도 온다', Array.isArray(st.json?.achievements) && st.json.achievements.some((a) => a.key === 'first-correct'));
+  expectTrue('★ 업적 목록도 온다(지금 목록 키만)', Array.isArray(st.json?.achievements) && st.json.achievements.some((a) => a.key === 'streak-10') && !st.json.achievements.some((a) => a.key === 'first-correct'));
+  await withDb(async (c) => {
+    await c.query(`DELETE FROM liar_rounds WHERE game_id IS NULL AND liar_account_id = $1`, [hostId]);
+    await c.query(`DELETE FROM draw_rounds WHERE game_id IS NULL AND drawer_account_id = $1`, [hostId]);
+  });
   for (const b of [host, guest]) {
     b.leave();
     await sleep(40);
