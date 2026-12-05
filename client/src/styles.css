@@ -12207,6 +12207,11 @@ button.pop-back {
 :where(.ui-mobile) .room[data-state='MINIGAME'] .order-stage .order-card {
   min-height: 0;
 }
+/* ★★★ R140 F — 위 카드 칸(flex 1 1 0)의 부모 판 덩어리가 남는 높이를 받지 않아 카드 칸 기준이 0 → 카드가 눌려 안내 · "n / m명 고름" 줄과 겹치고
+   남는 높이는 위아래 빈 여백(margin auto)으로 갔다(360×600 · R139 사진에도) → 판 덩어리가 남는 높이를 받는다 */
+:where(.ui-mobile) .room[data-state='MINIGAME'] .mg-card > .quiz-stage.order-stage {
+  flex: 1 1 auto;
+}
 /* 다른 하나 — 정사각 격자를 판 칸 높이에 맞춤 · 칸 사이 8(docs/26 5절) */
 :where(.ui-mobile) .room[data-state='MINIGAME'] .oddone-stage .oddone-grid {
   width: min(100%, calc(100cqh - 100px)); /* ★ R140 A — 옛 100% + 24px 가 카드 안쪽 여백을 넘어 390×844 에서 옆 칸이 카드 테두리 밖 8px */
@@ -12996,3 +13001,14 @@ button.send-btn.liar-send { background: var(--accent-2); border-color: var(--acc
   .room[data-state='DRAW'] .chat-card .chat-input-row > input { order: -1; flex: 1 1 100%; min-width: 0; }
   .room[data-state='DRAW'] .chat-card .chat-input-row > .send-btn { margin-left: auto; }
 }
+
+/* =============================================================================
+   ★★★ R140 E-1 — 휴대폰 결과: 1위가 있는(우승 띠) 10명 결과가 360×600 · 360×640 에서 화면보다 길었다(퀴즈 공동 우승 +120 · +97 · 노래 +57 · +22 —
+   R139 1-F 는 0점 동점(우승 띠 없음)만 쟀다). 우승 띠 = 트로피 2rem + 이름 1.5rem 두 줄 = 69~96px.
+   → 휴대폰 맞춤 0단계(fit-snug — 넘칠 때만)에서 PC 맞춤 ②(R102)와 같은 꼴: 우승 띠 한 줄(트로피 작게 · "우승!" 옆에 이름) · 여백 줄임(글자 크기는 이름 칸만 PC 와 같은 1.3rem)
+   ============================================================================= */
+:where(.ui-mobile) .room.fit-snug .result-card .champion { gap: 8px; padding: 3px 10px; }
+:where(.ui-mobile) .room.fit-snug .result-card .champion-trophy { font-size: 1.3rem; }
+:where(.ui-mobile) .room.fit-snug .result-card .champion-names { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; }
+:where(.ui-mobile) .room.fit-snug .result-card .champion-names > p { margin: 0; }
+:where(.ui-mobile) .room.fit-snug .result-card .champion-name { font-size: 1.3rem; }

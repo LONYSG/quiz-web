@@ -124,7 +124,7 @@ const RESULT_JS = `JSON.stringify((() => {
   const ch = document.querySelector('.result-card .champion');
   const nicks = [...document.querySelectorAll('.result-card .ranking li .nick, .result-card .ranking li .name')].map((n) => ({ t: n.innerText, lines: Math.round(n.getBoundingClientRect().height / (parseFloat(getComputedStyle(n).lineHeight) || 20)), clip: n.scrollWidth > n.clientWidth + 1, ell: /…/.test(n.innerText) }));
   const se = document.scrollingElement;
-  return { rows: rs.length, vis: vis.length, champ: ch ? (ch.innerText || '').replace(/\\s+/g, ' ').slice(0, 80) : null, champH: ch ? Math.round(ch.getBoundingClientRect().height) : 0, nickBad: nicks.filter((n) => n.lines > 1 || n.clip || n.ell).map((n) => n.t), sh: se.scrollHeight, ih: innerHeight, ok: se.scrollHeight <= innerHeight + 1 && se.scrollWidth <= innerWidth + 1, chatLines: document.querySelector('.room')?.dataset.fitLines ?? '' };
+  const rc = document.querySelector('.result-card'); const kids = rc ? [...rc.children].map((k) => (k.className || k.tagName).toString().split(' ')[0] + ':' + Math.round(k.getBoundingClientRect().height)) : []; const chatH = Math.round(document.querySelector('.chat-card')?.getBoundingClientRect().height ?? 0); const room = document.querySelector('.room'); return { kids, chatH, cls: room?.className ?? '', qs: room?.dataset.qs, rows: rs.length, vis: vis.length, champ: ch ? (ch.innerText || '').replace(/\\s+/g, ' ').slice(0, 80) : null, champH: ch ? Math.round(ch.getBoundingClientRect().height) : 0, nickBad: nicks.filter((n) => n.lines > 1 || n.clip || n.ell).map((n) => n.t), sh: se.scrollHeight, ih: innerHeight, ok: se.scrollHeight <= innerHeight + 1 && se.scrollWidth <= innerWidth + 1, chatLines: document.querySelector('.room')?.dataset.fitLines ?? '' };
 })())`;
 
 async function realAnswer(BASE, withPg, payload) {
@@ -312,7 +312,9 @@ const LINE_JS = (sel) => `JSON.stringify((() => {
   const tops = new Set([...rg.getClientRects()].filter((r) => r.width > 0.5).map((r) => Math.round(r.top)));
   const r = e.getBoundingClientRect();
   const card = document.querySelector('.mg-card')?.getBoundingClientRect();
-  const sibs = [...(e.parentElement?.children ?? [])].filter((x) => x !== e && x.getClientRects().length && getComputedStyle(x).position !== 'absolute');
+  // 겹침 — 같은 판 덩어리 안의 다른 덩어리 · 그 안의 누르는 것(카드)까지(옛 꼴은 형제 상자만 봐서 눌린 카드가 넘쳐 겹친 것을 못 봤다)
+  const stage = e.closest('.quiz-stage, .topic-reveal, .mg-result') ?? e.parentElement;
+  const sibs = [...(stage?.querySelectorAll(':scope > *, :scope > * > button, :scope > * > * > button') ?? [])].filter((x) => x !== e && !x.contains(e) && !e.contains(x) && x.getClientRects().length && getComputedStyle(x).position !== 'absolute');
   const hit = sibs.filter((x) => { const b = x.getBoundingClientRect(); return b.bottom > r.top + 1 && b.top < r.bottom - 1; }).map((x) => x.className.split(' ')[0]);
   const se = document.scrollingElement;
   return { text: e.innerText.trim(), lines: tops.size, overX: e.scrollWidth > e.clientWidth + 1, outCard: card ? r.bottom > card.bottom + 1 || r.top < card.top - 1 : null, hit, page: se.scrollHeight <= innerHeight + 1 && se.scrollWidth <= innerWidth + 1 };
@@ -395,14 +397,16 @@ export async function partB(ctx) {
   const ns = (process.env.R140_B_NS ?? '3,6,10').split(',').map(Number);
   const modes = (process.env.R140_B_MODES ?? 'draw,liar,quiz,song').split(',');
   const maxLinesOk = Number(process.env.R140_B_MAXLINES ?? 1);
-  const gate = async (H, mode, n, label, shot) => {
-    for (const sz of PCS) {
-      await touchDevice(H, sz.w, sz.h, false);
+  const gate = async (H, mode, n, label, shot, sizes = PCS) => {
+    for (const sz of sizes) {
+      await touchDevice(H, sz.w, sz.h, !sz.pc);
       await sleep(500);
       const s = JSON.parse(await H.evaluate(SEAT_JS));
       const d = mode === 'draw' ? JSON.parse(await H.evaluate(MEASURE_JS)) : { none: true };
       const fsMin = s.nick.length ? Math.min(...s.nick.map((x) => x.fs)) : 0;
-      const ok = s.page && s.bad.length === 0 && s.maxLines <= maxLinesOk && (s.chars === null || s.chars >= 12) && (mode !== 'draw' || d.none || !d.side || d.side >= 420 || sz.n !== 'pc') && (s.chatLines === null || s.chatLines >= 6);
+      const king = label === '결과' && mode === 'draw' ? await H.evaluate("document.querySelector('[data-draw-king]') !== null") : null;
+      if (!sz.pc) { rows.push(`| ${mode} | ${n} | ${label}${king === null ? '' : king ? ' · 그림왕 줄' : ' · 그림왕 줄 없음 ✗'} | ${sz.w}×${sz.h} | — | — | — | — | — | — | — | ${s.page ? '0' : `✗ ${s.sh}`} |`); if (!s.page || king === false) fails.push({ mode, n, label, sz: sz.n, sh: s.sh, king }); if (shot && n === 10) await snap(H, `b-${mode}-${shot}-${n}p-${TAG()}-${sz.n}`); continue; }
+      const ok = (king !== false) && s.page && s.bad.length === 0 && s.maxLines <= maxLinesOk && (s.chars === null || s.chars >= 12) && (mode !== 'draw' || d.none || !d.side || d.side >= 420 || sz.n !== 'pc') && (s.chatLines === null || s.chatLines >= 6);
       rows.push(`| ${mode} | ${n} | ${label} | ${sz.w}×${sz.h} | ${s.seatW} | ${s.maxLines} · ${fsMin}px | ${s.bad.length ? s.bad.join(',') : '0'} | ${s.inW} · ${s.chars} | ${d.none ? '—' : d.side} | ${d.none ? '—' : d.gaps?.join('·')} | ${s.chatLines ?? '—'} | ${s.page ? '0' : `✗ ${s.sh}`} |`);
       if (!ok) fails.push({ mode, n, label, sz: sz.n, s: { ...s, nick: undefined }, d: d.none ? null : { side: d.side, gaps: d.gaps } });
       if (shot && n !== 3) await snap(H, `b-${mode}-${shot}-${n}p-${TAG()}-${sz.n}`);
@@ -477,7 +481,7 @@ export async function partB(ctx) {
         await H.evaluate("document.querySelector('.king-skip')?.click()");
         await H.waitFor("document.querySelector('.result-card') !== null", 25000).catch(() => false);
         await sleep(1200);
-        await gate(H, mode, n, '결과', 'result');
+        await gate(H, mode, n, '결과', 'result', GATE_SIZES); // ★ E-3 — 그림왕 줄이 있는 결과 × 다섯 크기
       }
       for (const b of bots) b.close();
       H.close();
