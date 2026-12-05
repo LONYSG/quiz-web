@@ -17,14 +17,25 @@
 //   ① (낮은 휴대폰 · 높이 ≤ 760 · styles) 머리 줄 한 줄(제시어 · 남은 시간은 늘 보임 · 배지 · 주제는 숨김 — 공개된 주제는 힌트 칸) ② 도구 한 줄 = 자주 쓰는 다섯(펜 · 지우개 · 색 · 굵기 · 되돌리기) + [⋯]
 //   (페인트통 · 스포이드 · 다시 실행 · 전체 지우기 · 힌트 셋 · 포기 — docs/26 1 · 2절 "자주 바꾸는 것만 펼치고 나머지는 한 단추") ③ 캔버스 = 남는 높이의 정사각(styles R134 A)
 //   좌표 · 굵기는 논리 1000 격자라 캔버스 크기가 서로 달라도 같은 자리 · 같은 비율(ui-check --r134 A-2)
+// ★★★ R139 2-D (찬종 12-05 최종본 catch-final F1~F8):
+//   머리 줄 = 왼쪽 판 수 · 가운데 제시어(정확히 한가운데 — 오른쪽 새로고침 단추와 같은 폭의 빈 자리를 왼쪽에) 또는 "○○ 그리는 중" · 오른쪽 남은 시간(PC 그리는 사람 [포기])
+//   힌트 띠(늘 같은 높이 — 그리는 사람 = 같은 폭 단추 셋 · 맞히는 사람 = 칸 · 없으면 "힌트 없음") → 그림판(정사각) → 도구 줄(그림 아래 가운데 한 줄)
+//   세로 간격 = 덩어리 사이 · 위아래 끝을 같은 비율(space-evenly — 그림판 한 변은 남는 높이에서 최소 간격을 뺀 값)
+//   정답 알림 = 그림판 전체가 바뀜(누가 · 정답 · +1점 · 다음 차례 작게) · 차례 알림(내 차례 크게 · 남은 작게) · 다른 제시어(무료 · 3P … · 모자라면 회색 → 누르면 빨강 흔들림 + "포인트 부족")
+//   휴대폰 그리는 사람 = 두 손가락 확대(100~400% · 그림판만) · 판 끝 = 그림왕 투표(DrawKing)
 // =============================================================================
 
 import HintTagChips from './HintTagChips.js';
 import NextDots from './NextDots.js';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Socket } from 'socket.io-client';
-import { Ellipsis, Eraser, PaintBucket, Pencil, Pipette, Redo2, RefreshCw, Trash2, Undo2, type LucideIcon } from 'lucide-react';
+import { Check, ChevronRight, Ellipsis, Eraser, Flag, Lightbulb, Minimize2, PaintBucket, Pencil, Pipette, Redo2, RefreshCw, Trash2, TriangleAlert, Undo2, type LucideIcon } from 'lucide-react';
 import { DRAW, DRAW_ERASE_HEX, DRAW_HINT_KINDS, DRAW_HINT_LABEL, DRAW_PALETTE, DRAW_WIDTH_STEPS, floodFill, gridHash, hexToRgb } from '@quiz/shared';
+import Avatar from './Avatar.js';
+import Sheet from './Sheet.js';
+import { usePopup } from './popup.js';
+import { sfx } from './sound.js';
+import DrawKing from './DrawKing.js';
 import type { DrawStrokeView, DrawView, PlayerView } from './useRoom.js';
 import Icon from './Icon.js';
 import ConfirmModal from './ConfirmModal.js';
@@ -38,8 +49,10 @@ interface Props {
   players: PlayerView[];
   myAccountId: string;
   serverNow: () => number;
-  /** ★★★ R138 O — 휴대폰: 그림판 아래쪽에 겹쳐 뜨는 최근 채팅 두 줄(몇 초 뒤 옅어짐 · 누름은 그림판으로 통과) */
+  /** ★★★ R139 2-D — 휴대폰: 그림판 모서리에 겹쳐 뜨는 새 채팅(맞히는 사람 4줄 · 그리는 사람 3줄 · 4초 뒤 0.4초 옅어짐) */
   bubbles?: { id: string; nickname: string; colorIndex: number; text: string; at: number }[];
+  /** 말풍선을 누르면 지난 채팅 창(Lobby 💬 창) */
+  onBubbles?: () => void;
 }
 
 type Tool = 'pen' | 'eraser' | 'fill' | 'pick';
@@ -87,7 +100,13 @@ function applyOp(g: CanvasRenderingContext2D, op: DrawStrokeView) {
   } else strokePath(g, op, 1);
 }
 
-export default function DrawStage({ socket, view, players, serverNow, bubbles = [] }: Props) {
+export default function DrawStage(props: Props) {
+  // ★★★ R139 2-D — 판 끝 그림왕 투표는 다른 화면(같은 카드 자리)
+  if (props.view.phase === 'king' && props.view.king) return <DrawKing socket={props.socket} view={props.view} king={props.view.king} players={props.players} myAccountId={props.myAccountId} serverNow={props.serverNow} />;
+  return <DrawBoard {...props} />;
+}
+
+function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = [], onBubbles }: Props) {
   const [, tick] = useState(0);
   useEffect(() => {
     const iv = setInterval(() => tick((n) => n + 1), 250);
@@ -97,6 +116,10 @@ export default function DrawStage({ socket, view, players, serverNow, bubbles = 
   const frac = Math.max(0, Math.min(1, (view.phaseEndsAt - serverNow()) / Math.max(1, view.phaseEndsAt - view.phaseStartedAt)));
   const nameOf = (id: string | null) => (id ? (players.find((p) => p.accountId === id)?.nickname ?? '나간 사람') : '');
   const colorOf = (id: string) => `var(--p${players.find((p) => p.accountId === id)?.colorIndex ?? 0})`;
+  const pl = (id: string | null) => (id ? players.find((p) => p.accountId === id) : undefined);
+  const av = (id: string | null, size: 'xs' | 'md' | 'lg' = 'md') => (
+    <Avatar nickname={nameOf(id) || '?'} colorIndex={pl(id)?.colorIndex ?? 0} accountId={id ?? undefined} avatarV={pl(id)?.avatarV ?? null} xs={size === 'xs'} large={size === 'lg'} />
+  );
   const canDraw = view.amDrawer && view.phase === 'draw';
 
   // ── op 목록 · 공용 격자(오프스크린 1000×1000 · 흰 바탕) · 격자에 넣은 op 수
@@ -235,21 +258,31 @@ export default function DrawStage({ socket, view, players, serverNow, bubbles = 
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sync]);
-  // ★ R087 — 캔버스 = 자리(wrap)의 정사각 최대 · 픽셀 = 화면 크기 × 배율
+  // ★★★ R139 2-D — 그림판 한 변 = 카드 안 남는 높이(다른 덩어리 높이 · 최소 간격 다섯을 뺀 값)와 카드 폭 중 작은 것 · 남는 높이는 space-evenly 가 같은 비율로 나눈다
+  //   (옛 R087 — 자리(wrap)의 정사각 최대: 그림판이 남는 높이를 다 먹어 간격이 위에 몰렸다)
+  const card = useRef<HTMLElement>(null);
   const [side, setSide] = useState(0);
   useEffect(() => {
-    const el = wrap.current;
+    const el = card.current;
     if (!el) return undefined;
     const fit = () => {
-      const r = el.getBoundingClientRect();
-      const s = Math.max(120, Math.floor(Math.min(r.width, r.height))); // ★ R138 O — 키보드가 뜬 휴대폰은 120 까지(옛 바닥 160)
+      const cs = getComputedStyle(el);
+      const padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+      const padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+      const kids = [...el.children].filter((k) => k !== wrap.current && (k as HTMLElement).offsetParent !== null && getComputedStyle(k).position !== 'absolute');
+      const others = kids.reduce((n, k) => n + k.getBoundingClientRect().height, 0);
+      const minGap = Number(cs.getPropertyValue('--draw-min-gap').trim().replace('px', '')) || 8;
+      const h = el.clientHeight - padY - others - minGap * (kids.length + 2);
+      const w = el.clientWidth - padX;
+      const s = Math.max(120, Math.floor(Math.min(w, h)));
       setSide((old) => (old === s ? old : s));
     };
     fit();
     const ro = new ResizeObserver(fit);
     ro.observe(el);
+    for (const k of el.children) if (k !== wrap.current) ro.observe(k);
     return () => ro.disconnect();
-  }, []);
+  }, [view.phase, view.amDrawer]);
   useEffect(() => {
     const c = canvas.current;
     if (!c || side <= 0) return;
@@ -294,7 +327,7 @@ export default function DrawStage({ socket, view, players, serverNow, bubbles = 
   const widthIdx = tool === 'eraser' ? eraseW : penW;
   const setWidthIdx = (i: number) => (tool === 'eraser' ? setEraseW : setPenW)(Math.max(0, Math.min(DRAW_WIDTH_STEPS.length - 1, i)));
   const mine = useRef(new Set<string>());
-  const cur = useRef<{ id: string; pending: number[]; last: number; lx: number; ly: number; color: string; width: number } | null>(null);
+  const cur = useRef<{ id: string; pending: number[]; last: number; lx: number; ly: number; color: string; width: number; sent: boolean; at: number } | null>(null);
   const toLogical = (e: { clientX: number; clientY: number }) => {
     const r = canvas.current!.getBoundingClientRect();
     const clamp = (v: number) => Math.max(0, Math.min(G, Math.round(v)));
@@ -304,7 +337,10 @@ export default function DrawStage({ socket, view, players, serverNow, bubbles = 
   const flush = (final: boolean) => {
     const c = cur.current;
     if (!c) return;
+    // ★★★ R139 2-D — 확대되는 휴대폰은 첫 조각을 손가락이 닿고 90ms 뒤에 보낸다(그 안에 두 번째 손가락이 오면 확대 — 점 하나가 찍히지 않게)
+    if (!final && !c.sent && zoomable && performance.now() - c.at < 90) return;
     if (c.pending.length > 0) {
+      c.sent = true;
       socket.emit('draw.stroke', { id: c.id, color: c.color, width: c.width, pts: c.pending });
       c.pending = [];
       c.last = performance.now();
@@ -318,9 +354,58 @@ export default function DrawStage({ socket, view, players, serverNow, bubbles = 
     setColor(`#${hex2(d[0]!)}${hex2(d[1]!)}${hex2(d[2]!)}`);
     setTool('pen');
   };
+  // ── ★★★ R139 2-D — 휴대폰 그리는 사람: 두 손가락 = 그림판만 확대 · 옮기기(100~400%) · 한 손가락 = 그리기
+  //   선 좌표는 화면이 아니라 그림 기준(toLogical 이 변형된 캔버스 자리로 잼) · 두 번째 손가락이 닿으면 아직 안 보낸 선은 지운다(오작동)
+  const [zoom, setZoom] = useState({ s: 1, x: 0, y: 0 });
+  const touches = useRef(new Map<number, { x: number; y: number }>());
+  const pinch = useRef<{ d: number; mx: number; my: number; s: number; x: number; y: number } | null>(null);
+  const clampZoom = (z: { s: number; x: number; y: number }) => {
+    const s2 = Math.max(1, Math.min(4, z.s));
+    const min = side - side * s2;
+    return { s: s2, x: Math.max(min, Math.min(0, z.x)), y: Math.max(min, Math.min(0, z.y)) };
+  };
+  const pinchStart = () => {
+    const [a, b] = [...touches.current.values()];
+    if (!a || !b) return;
+    const r = wrap.current!.getBoundingClientRect();
+    pinch.current = { d: Math.hypot(a.x - b.x, a.y - b.y), mx: (a.x + b.x) / 2 - r.left, my: (a.y + b.y) / 2 - r.top, s: zoom.s, x: zoom.x, y: zoom.y };
+  };
+  const pinchMove = () => {
+    const p = pinch.current;
+    const [a, b] = [...touches.current.values()];
+    if (!p || !a || !b) return;
+    const r = wrap.current!.getBoundingClientRect();
+    const mx = (a.x + b.x) / 2 - r.left;
+    const my = (a.y + b.y) / 2 - r.top;
+    const s2 = Math.max(1, Math.min(4, (p.s * Math.hypot(a.x - b.x, a.y - b.y)) / Math.max(1, p.d)));
+    // 처음 두 손가락 가운데 아래의 그림 점이 지금 가운데 아래에 오게
+    const cx = (p.mx - p.x) / p.s;
+    const cy = (p.my - p.y) / p.s;
+    setZoom(clampZoom({ s: s2, x: mx - cx * s2, y: my - cy * s2 }));
+  };
+  const zoomable = canDraw && compact;
   const down = (e: React.PointerEvent) => {
     if (!canDraw || e.button > 0) return;
     e.preventDefault();
+    if (zoomable && e.pointerType === 'touch') {
+      touches.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      (e.currentTarget as Element).setPointerCapture?.(e.pointerId);
+      if (touches.current.size >= 2) {
+        // 두 번째 손가락 — 그리던 선: 아직 안 보냈으면 지우고 · 보냈으면 거기서 끝
+        const c = cur.current;
+        if (c) {
+          if (!c.sent) {
+            ops.current = ops.current.filter((o) => o.id !== c.id);
+            mine.current.delete(c.id);
+            cur.current = null;
+            schedule();
+          } else flush(true);
+        }
+        pinchStart();
+        return;
+      }
+      if (pinch.current) return; // 확대 중 남은 손가락 하나는 그리지 않는다(다 뗄 때까지)
+    }
     const [x, y] = toLogical(e);
     if (tool === 'pick') {
       pickAt(x, y);
@@ -337,11 +422,18 @@ export default function DrawStage({ socket, view, players, serverNow, bubbles = 
     const c = tool === 'eraser' ? 'erase' : color;
     const w = DRAW_WIDTH_STEPS[widthIdx]!;
     mine.current.add(id);
-    cur.current = { id, pending: [x, y], last: performance.now(), lx: x, ly: y, color: c, width: w };
+    cur.current = { id, pending: [x, y], last: performance.now(), lx: x, ly: y, color: c, width: w, sent: false, at: performance.now() };
     ops.current.push({ id, kind: 'stroke', color: c, width: w, pts: [x, y] });
     schedule();
   };
   const move = (e: React.PointerEvent) => {
+    if (zoomable && e.pointerType === 'touch' && touches.current.has(e.pointerId)) {
+      touches.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pinch.current) {
+        pinchMove();
+        return;
+      }
+    }
     const c = cur.current;
     if (!c || !canDraw) return;
     // ★ R087 — 브라우저가 한 프레임에 합친 점까지 전부
@@ -359,7 +451,23 @@ export default function DrawStage({ socket, view, players, serverNow, bubbles = 
     schedule();
     if (performance.now() - c.last >= DRAW.CHUNK_MS || c.pending.length >= DRAW.MAX_CHUNK * 2 - 2) flush(false);
   };
-  const up = () => flush(true);
+  const up = (e?: React.PointerEvent) => {
+    if (e && zoomable && e.pointerType === 'touch') {
+      touches.current.delete(e.pointerId);
+      if (pinch.current) {
+        if (touches.current.size === 0) pinch.current = null;
+        else if (touches.current.size === 1) pinch.current = { ...pinch.current, d: 0 };
+        return;
+      }
+    }
+    flush(true);
+  };
+  useEffect(() => {
+    // 차례 · 단계가 바뀌면 원래 크기로
+    setZoom({ s: 1, x: 0, y: 0 });
+    touches.current.clear();
+    pinch.current = null;
+  }, [view.round, view.phase]);
   const undo = () => {
     flush(true);
     socket.emit('draw.undo', {});
@@ -422,10 +530,9 @@ export default function DrawStage({ socket, view, players, serverNow, bubbles = 
     return () => window.removeEventListener('keydown', on);
   }, []);
 
-  const solvedIds = new Set(view.solved.map((s) => s.accountId));
   // ★ R101 — 출제자 포기(확인 한 번)
   const [giveUpOpen, setGiveUpOpen] = useState(false);
-  // ★★ R123 — 유료 다른 제시어(5P): 버튼이 유료로 바뀔 때 내 포인트를 한 번 읽는다(모자라면 버튼을 끈다 · 서버가 다시 센다)
+  // ★★★ R139 2-C/2-D — 다른 제시어: 무료 → 3P · 4P …(언제나) · 값이 붙으면 내 포인트를 한 번 읽는다(모자라면 회색 — 서버가 다시 센다 · 남은 포인트는 보이지 않는다)
   const rerollCost = view.rerollCost ?? 0;
   const [myPoints, setMyPoints] = useState<number | null>(null);
   useEffect(() => {
@@ -437,59 +544,143 @@ export default function DrawStage({ socket, view, players, serverNow, bubbles = 
     };
   }, [view.canReroll, rerollCost, view.round]);
   const rerollShort = rerollCost > 0 && myPoints !== null && myPoints < rerollCost;
+  const [shake, setShake] = useState(0);
+  const [rerollAsk, setRerollAsk] = useState(false);
+  const doReroll = () => {
+    flush(true);
+    socket.emit('draw.reroll', {});
+    if (rerollCost > 0) setMyPoints((p) => (p === null ? p : p - rerollCost));
+  };
+  const onReroll = () => {
+    if (rerollShort) {
+      setShake(Date.now());
+      return;
+    }
+    if (ops.current.length > 0) setRerollAsk(true);
+    else doReroll();
+  };
   useEffect(() => {
-    if (view.phase !== 'draw') setGiveUpOpen(false);
+    if (view.phase !== 'draw') {
+      setGiveUpOpen(false);
+      setRerollAsk(false);
+    }
   }, [view.phase, view.round]);
-  const hintChips = DRAW_HINT_KINDS.filter((k) => view.hints[k]);
-  const TOOL_LABEL: Record<Tool, string> = { pen: '펜', eraser: '지우개', fill: '페인트통', pick: '스포이드' };
+  const [moreOpen2, setMoreOpen2] = usePopup('draw-more');
+  const [hintOpen, setHintOpen] = usePopup('draw-hint');
+
+  // ── 알림: 차례(내 차례 크게 · 남 작게) · 제시어 바꿈(맞히는 사람) · 효과음
+  const sinceStart = serverNow() - view.phaseStartedAt;
+  const turnAlert = view.phase === 'draw' && sinceStart < 2200 && sinceStart >= -500;
+  const [rerollNote, setRerollNote] = useState(0);
+  const lastRerolls = useRef<{ round: number; n: number }>({ round: view.round, n: view.rerolls ?? 0 });
+  useEffect(() => {
+    const n = view.rerolls ?? 0;
+    const prev = lastRerolls.current;
+    if (prev.round === view.round && n > prev.n && !view.amDrawer) setRerollNote(Date.now());
+    lastRerolls.current = { round: view.round, n };
+  }, [view.rerolls, view.round, view.amDrawer]);
+  const showRerollNote = rerollNote > 0 && Date.now() - rerollNote < 2000;
+  const soundKey = useRef('');
+  const hintCount = DRAW_HINT_KINDS.filter((k) => view.hints[k]).length;
+  const lastHints = useRef({ round: view.round, n: hintCount });
+  useEffect(() => {
+    const key = `${view.round}:${view.phase}`;
+    if (soundKey.current === key) return;
+    const first = soundKey.current === '';
+    soundKey.current = key;
+    if (first && sinceStart > 2500) return; // 늦게 들어온 사람은 지난 소리 없이
+    if (view.phase === 'draw' && view.amDrawer) sfx('go'); // 내 차례
+    else if (view.phase === 'reveal' && view.solved.length > 0) sfx('correct'); // 정답
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [view.round, view.phase]);
+  useEffect(() => {
+    const prev = lastHints.current;
+    if (prev.round === view.round && hintCount > prev.n && !view.amDrawer && view.phase === 'draw') sfx('hint'); // 새 힌트
+    lastHints.current = { round: view.round, n: hintCount };
+  }, [hintCount, view.round, view.amDrawer, view.phase]);
+
+  // ── 정답 알림의 작은 그림(그 순간의 격자)
+  const [revealImg, setRevealImg] = useState<string | null>(null);
+  useEffect(() => {
+    if (view.phase !== 'reveal') {
+      setRevealImg(null);
+      return;
+    }
+    const t = setTimeout(() => {
+      sync();
+      try {
+        setRevealImg(grid.current?.toDataURL('image/png') ?? null);
+      } catch {
+        setRevealImg(null);
+      }
+    }, 60);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [view.phase, view.round]);
+
+  const TOOL_LABEL: Record<Tool, string> = { pen: '펜', eraser: '지우개', fill: '채우기', pick: '색 뽑기' };
   const KEY: Record<Tool, string> = { pen: 'P', eraser: 'E', fill: 'B', pick: 'I' };
-  // ── 도구 단추(펼친 꼴 · 낮은 휴대폰 꼴이 같은 부품을 쓴다)
-  const toolBtn = (t: Tool) => (
+  // ── 도구 단추(PC 한 줄 · 휴대폰 한 줄 + [⋯] 창이 같은 부품을 쓴다)
+  const toolBtn = (t: Tool, labelled = false) => (
     <button
       key={t}
       type="button"
-      className={tool === t ? 'draw-tool draw-ico on' : 'draw-tool draw-ico'}
+      className={['draw-tool draw-ico', tool === t ? 'on' : '', labelled ? 'labelled' : ''].filter(Boolean).join(' ')}
       data-draw-tool={t}
       aria-pressed={tool === t}
       aria-label={TOOL_LABEL[t]}
       title={`${TOOL_LABEL[t]} (${KEY[t]})`}
       onClick={() => {
         setTool(t);
-        if (compact) closePal();
+        if (compact) {
+          closePal();
+          setMoreOpen2(false);
+        }
       }}
     >
       <Icon icon={TOOL_ICON[t]} />
+      {labelled && <span>{TOOL_LABEL[t]}</span>}
     </button>
   );
-  const pickBtn = (
+  const pickBtn = (labelled = false) => (
     <button
       key="pick"
       type="button"
-      className={tool === 'pick' ? 'draw-tool draw-ico on' : 'draw-tool draw-ico'}
+      className={['draw-tool draw-ico', tool === 'pick' ? 'on' : '', labelled ? 'labelled' : ''].filter(Boolean).join(' ')}
       data-draw-tool="pick"
       data-eyedropper={ED ? 'system' : 'canvas'}
-      aria-label="스포이드"
-      title={ED ? '스포이드 — 화면 어디든(다른 창, 모니터도) (I)' : '스포이드 — 그림 안에서 색 집기 (I)'}
+      aria-label="색 뽑기"
+      title={ED ? '색 뽑기 — 화면 어디든 (I)' : '색 뽑기 — 그림 안에서 (I)'}
       onClick={() => {
-        if (compact) closePal();
+        if (compact) {
+          closePal();
+          setMoreOpen2(false);
+        }
         void pick();
       }}
     >
       <Icon icon={TOOL_ICON.pick} />
+      {labelled && <span>색 뽑기</span>}
     </button>
   );
   const colorDot = (
     <button
       key="dot"
       type="button"
-      className={palOpen ? 'draw-color-dot open' : 'draw-color-dot'}
+      className={palOpen ? 'draw-tool draw-ico draw-color-dot open' : 'draw-tool draw-ico draw-color-dot'}
       data-draw-color-dot={color}
       aria-label={`색 고르기 — 지금 ${color}`}
       aria-expanded={palOpen}
       title="색 고르기"
       onClick={() => setPalOpen((o) => !o)}
     >
-      <span className="draw-swatch" style={{ background: color }} />
+      <span className="draw-palette-ico" aria-hidden="true">
+        <i style={{ background: '#e5383b' }} />
+        <i style={{ background: '#f6c90e' }} />
+        <i style={{ background: '#16a34a' }} />
+        <i style={{ background: '#2563eb' }} />
+      </span>
+      <span className="draw-now-color" style={{ background: color }} aria-hidden="true" />
     </button>
   );
   const colorPop = palOpen && (
@@ -513,9 +704,9 @@ export default function DrawStage({ socket, view, players, serverNow, bubbles = 
         ))}
       </div>
       <div className="draw-custom">
-        <label className="draw-color draw-color-custom" title="세부 색">
-          <input type="color" data-draw-custom value={color} onChange={(e) => setColor(e.target.value)} aria-label="세부 색" />
-          <span>세부 색</span>
+        <label className="draw-color draw-color-custom" title="다른 색">
+          <input type="color" data-draw-custom value={color} onChange={(e) => setColor(e.target.value)} aria-label="다른 색" />
+          <span>다른 색</span>
         </label>
         {recent.map((c) => (
           <button
@@ -562,319 +753,359 @@ export default function DrawStage({ socket, view, players, serverNow, bubbles = 
       <Icon icon={Undo2} />
     </button>
   );
-  const redoBtn = (
-    <button key="redo" type="button" className="draw-tool draw-ico" data-draw-redo aria-label="다시 실행" title="다시 실행 (Ctrl+Y)" disabled={hist.redo === 0} onClick={redo}>
+  const redoBtn = (labelled = false) => (
+    <button key="redo" type="button" className={labelled ? 'draw-tool draw-ico labelled' : 'draw-tool draw-ico'} data-draw-redo aria-label="다시 실행" title="다시 실행 (Ctrl+Y)" disabled={hist.redo === 0} onClick={() => { redo(); if (compact) setMoreOpen2(false); }}>
       <Icon icon={Redo2} />
+      {labelled && <span>다시 실행</span>}
     </button>
   );
-  const clearBtn = (
+  const clearBtn = (labelled = false) => (
     <button
       key="clear"
       type="button"
-      className="draw-tool draw-ico"
+      className={labelled ? 'draw-tool draw-ico labelled' : 'draw-tool draw-ico'}
       data-draw-clear
-      aria-label="전체 지우기"
-      title="전체 지우기"
+      aria-label="모두 지우기"
+      title="모두 지우기"
       onClick={() => {
-        if (compact) closePal();
+        if (compact) setMoreOpen2(false);
         socket.emit('draw.clear', {});
       }}
     >
       <Icon icon={Trash2} />
+      {labelled && <span>모두 지우기</span>}
     </button>
   );
-  const hintBtns = DRAW_HINT_KINDS.map((k) => (
-    <button
-      key={k}
-      type="button"
-      className="draw-tool draw-hint-btn"
-      data-draw-hint-btn={k}
-      disabled={!view.hintsLeft.includes(k)}
-      title={view.hintsLeft.includes(k) ? `${DRAW_HINT_LABEL[k]} 공개(1회)` : '이미 공개했어요'}
-      onClick={() => socket.emit('draw.hint', { kind: k })}
-    >
-      {view.hintsLeft.includes(k) ? '' : '✓ '}
-      {DRAW_HINT_LABEL[k]}
-    </button>
-  ));
-  const giveUpBtn = (
-    <button
-      key="giveup"
-      type="button"
-      className="draw-tool draw-giveup"
-      data-draw-giveup-btn
-      title="이 그림을 포기하고 다음 사람에게(점수 없음)"
-      onClick={() => {
-        if (compact) closePal();
-        setGiveUpOpen(true);
-      }}
-    >
-      포기
-    </button>
+  const sep = (k: string) => <span key={k} className="draw-sep" aria-hidden="true" />;
+
+  // ── 머리 줄 가운데: 제시어(그리는 사람 · 공개) — 오른쪽 새로고침 단추와 같은 폭의 빈 자리를 왼쪽에 둬 제시어가 정확히 한가운데
+  const kwLen = [...(view.keyword ?? '')].length;
+  const kwSize = kwLen >= 10 ? 'xl' : kwLen >= 6 ? 'l' : 's';
+  const rerollBtn = view.canReroll && (
+    <span className="draw-reroll-slot">
+      <button
+        key={shake}
+        type="button"
+        className={['draw-reroll', rerollShort ? 'short' : '', shake && Date.now() - shake < 600 ? 'shake' : ''].filter(Boolean).join(' ')}
+        data-draw-reroll
+        data-cost={rerollCost}
+        data-short={rerollShort ? '1' : undefined}
+        aria-label={rerollShort ? '다른 제시어 — 포인트 부족' : `다른 제시어 ${rerollCost > 0 ? `${rerollCost}P` : '무료'}`}
+        title={rerollShort ? '포인트 부족' : `다른 제시어 (${rerollCost > 0 ? `${rerollCost}P` : '무료'})`}
+        onClick={onReroll}
+      >
+        <Icon icon={RefreshCw} />
+        <span className="draw-reroll-cost">{rerollCost > 0 ? `${rerollCost}P` : '무료'}</span>
+      </button>
+      {shake > 0 && Date.now() - shake < 1500 && (
+        <span className="draw-short-note" role="status" data-draw-short>
+          <Icon icon={TriangleAlert} /> 포인트 부족
+        </span>
+      )}
+    </span>
   );
-  const rerollTitle = rerollShort ? `포인트가 모자라요 (지금 ${myPoints}P)` : rerollCost > 0 ? `다른 제시어 (${rerollCost}P)` : '다른 제시어';
+  const center =
+    view.keyword && (view.amDrawer || view.phase === 'reveal') ? (
+      <span className="draw-kw-center">
+        <span className="draw-reroll-slot ghost" aria-hidden="true" />
+        <strong className={`draw-keyword kw-${kwSize}`} data-draw-keyword>
+          {view.keyword}
+        </strong>
+        {view.phase === 'draw' && view.amDrawer ? rerollBtn || <span className="draw-reroll-slot ghost" aria-hidden="true" /> : <span className="draw-reroll-slot ghost" aria-hidden="true" />}
+      </span>
+    ) : (
+      <span className="draw-who" data-draw-who>
+        <Icon icon={Pencil} /> <strong style={{ color: colorOf(view.drawer) }}>{nameOf(view.drawer)}</strong> 그리는 중
+      </span>
+    );
+
+  // ── 힌트 띠(늘 같은 높이): 그리는 사람 = 같은 폭 단추 셋 · 맞히는 사람 = 칸(없으면 "힌트 없음")
+  const lenPattern = (view.hints.length ?? '').split(' (')[0] ?? '';
+  const initials = view.hints.initial ?? '';
+  const boxSrc = initials || lenPattern;
+  const boxChars = [...boxSrc];
+  const letterN = boxChars.filter((c) => c !== ' ').length;
+  const boxes = (all: boolean) => (
+    <span className="draw-boxes" data-draw-boxes={letterN}>
+      {(all ? boxChars : boxChars.slice(0, 8)).map((c, i) => (c === ' ' ? <span key={i} className="draw-box-gap" /> : <span key={i} className="draw-box">{initials && c !== '○' ? c : ''}</span>))}
+    </span>
+  );
+  const topicChip = view.hints.topic ? (
+    <span className="draw-topic-chip" data-draw-hint="topic">
+      주제 <b>{view.hints.topic}</b>
+    </span>
+  ) : null;
+  const shortHint = compact && letterN > 8;
+  const hintBand = (
+    <div className={view.amDrawer && view.phase === 'draw' ? 'draw-hintband giver' : 'draw-hintband'} data-draw-hintband data-draw-hints={DRAW_HINT_KINDS.filter((k) => view.hints[k]).join(',')}>
+      {view.amDrawer && view.phase === 'draw' ? (
+        DRAW_HINT_KINDS.map((k) => {
+          const used = !view.hintsLeft.includes(k);
+          return (
+            <button key={k} type="button" className={used ? 'draw-hint-btn used' : 'draw-hint-btn'} data-draw-hint-btn={k} disabled={used} title={used ? '이미 줬어요' : `${DRAW_HINT_LABEL[k]} 주기`} onClick={() => socket.emit('draw.hint', { kind: k })}>
+              <Icon icon={used ? Check : Lightbulb} /> {DRAW_HINT_LABEL[k]}
+            </button>
+          );
+        })
+      ) : !boxSrc && !topicChip ? (
+        <span className="draw-hint-none dim" data-draw-hint-none>
+          <Icon icon={Lightbulb} /> 힌트 없음
+        </span>
+      ) : shortHint ? (
+        <>
+          {topicChip}
+          <button type="button" className="draw-hint-more" data-draw-hint-more onClick={() => setHintOpen(true)}>
+            <b>{letterN}글자</b> <span className="draw-hint-ini">{boxChars.filter((c) => c !== ' ').slice(0, 6).join('')}…</span>
+            <Icon icon={ChevronRight} />
+          </button>
+        </>
+      ) : (
+        <>
+          {topicChip}
+          {boxSrc && boxes(true)}
+          {initials && <HintTagChips tags={view.hints.initialTags} />}
+        </>
+      )}
+    </div>
+  );
+
+  // ── 정답 알림(그림판 전체가 바뀜)
+  const solver = view.solved[0]?.accountId ?? null;
+  const last = view.round >= view.rounds && !view.nextDrawer;
+  const revealPane = view.phase === 'reveal' && (
+    <div className={solver ? 'draw-reveal-pane ok' : 'draw-reveal-pane'} data-draw-reveal={solver ? 'solved' : view.gaveUp ? 'gaveup' : 'timeout'}>
+      {revealImg && <img className="draw-reveal-img" src={revealImg} alt="" />}
+      {solver ? (
+        <>
+          <span className="draw-reveal-av">{av(solver, 'lg')}</span>
+          <p className="draw-reveal-title">
+            <b style={{ color: colorOf(solver) }}>{nameOf(solver)}</b> 정답!
+          </p>
+        </>
+      ) : (
+        <p className="draw-reveal-title">{view.gaveUp ? '포기했어요' : '시간 끝!'}</p>
+      )}
+      <span className="draw-reveal-kw" data-draw-reveal-kw>
+        {view.keyword}
+      </span>
+      {solver && view.scores?.[solver] ? <span className="draw-reveal-pt">+{view.scores[solver]}점</span> : null}
+      {view.nextDrawer ? (
+        <span className="draw-next" data-draw-next={view.nextDrawer}>
+          다음 차례 {av(view.nextDrawer, 'xs')} <b style={{ color: colorOf(view.nextDrawer) }}>{nameOf(view.nextDrawer)}</b>
+        </span>
+      ) : last ? (
+        <span className="draw-next" data-draw-next="king">
+          그림왕 투표로
+        </span>
+      ) : null}
+      <NextDots total={5} lit={Math.min(5, left)} label={`${left}초 후 넘어가요`} />
+    </div>
+  );
+  const turnPane =
+    turnAlert &&
+    (view.amDrawer ? (
+      <div className="draw-turn-pane mine" data-draw-turn="mine">
+        <span className="draw-turn-card">
+          {av(view.drawer, 'lg')}
+          <b>내 차례!</b>
+          <span className="draw-reveal-kw">{view.keyword}</span>
+        </span>
+      </div>
+    ) : (
+      <div className="draw-turn-pane other" data-draw-turn="other">
+        <span className="draw-turn-pill">
+          {av(view.drawer, 'xs')} <b style={{ color: colorOf(view.drawer) }}>{nameOf(view.drawer)}</b> 차례!
+        </span>
+      </div>
+    ));
+
+  const drawerSide = canDraw;
+  const cardClass = ['card', 'draw-card', `draw-${view.phase}`, compact ? 'draw-compact' : '', drawerSide ? 'giver' : 'guesser'].filter(Boolean).join(' ');
   return (
-    <section
-      className={`card draw-card draw-${view.phase}${compact ? ' draw-compact' : ''}`}
-      data-draw-phase={view.phase}
-      data-draw-compact={compact ? '1' : undefined}
-      aria-live="polite"
-    >
-      <header className="liar-head draw-head">
-        <span className="mg-badge draw-badge">캐치마인드</span>
-        <span className="mono liar-round">
-          {view.round} / {view.rounds}
-        </span>
-        <span className="draw-who" title={compact ? `그리는 사람 ${nameOf(view.drawer)}` : undefined}>
-          ✎ <strong style={{ color: colorOf(view.drawer) }}>{nameOf(view.drawer)}</strong>
-        </span>
-        <span className="draw-word">
-          {view.nameKo ? (
-            <span className="draw-topic-part">
-              주제 <strong data-draw-topic>{view.nameKo}</strong>
-              {view.amDrawer && view.phase === 'draw' && !view.hints.topic && <span className="dim draw-secret"> (비공개)</span>}
-            </span>
-          ) : (
-            <span className="dim draw-topic-part" data-draw-topic-hidden>
-              주제 ?
-            </span>
-          )}
-          {view.keyword ? (
-            <span className="draw-kw-part" title={compact && view.nameKo ? `주제 ${view.nameKo}` : undefined}>
-              <span className="draw-kw-label">{view.phase === 'reveal' ? '정답' : '그릴 것'}</span>{' '}
-              <strong className="draw-keyword" data-draw-keyword title={view.amDrawer && view.phase === 'draw' ? '채팅은 돼요 — 제시어와 글자 수는 말할 수 없어요(힌트는 버튼으로)' : undefined}>
-                {view.keyword}
-              </strong>
-            </span>
-          ) : view.mySolved ? (
-            <span className="draw-mine-ok">✓ 맞혔어요!</span>
-          ) : view.spectating ? (
-            <span className="dim">구경 중</span>
-          ) : (
-            <span className="dim draw-tip">채팅으로 정답!</span>
-          )}
-          {view.phase === 'reveal' && view.gaveUp && (
-            <span className="draw-gaveup" data-draw-gaveup title="출제자가 포기했어요">
-              {compact ? '포기' : '출제자가 포기했어요'}
-            </span>
-          )}
-          {view.phase === 'reveal' && view.diff ? (
-            <span className="dim draw-diff" data-draw-diff={view.diff}>
-              {['', '쉬움', '보통', '어려움'][view.diff]}
-            </span>
-          ) : null}
-          {view.canReroll &&
-            (compact ? (
-              // ★★ R134 A — 낮은 휴대폰: 한 줄 머리에 들어가게 아이콘 + 값(이름은 aria-label · title)
-              <button
-                type="button"
-                className="draw-tool draw-ico draw-reroll"
-                data-draw-reroll
-                data-cost={rerollCost}
-                disabled={rerollShort}
-                aria-label={rerollTitle}
-                title={rerollTitle}
-                onClick={() => socket.emit('draw.reroll', {})}
-              >
-                <Icon icon={RefreshCw} />
-                {rerollCost > 0 && <span className="draw-reroll-cost">{rerollCost}P</span>}
-              </button>
-            ) : (
-              <button
-                type="button"
-                className="ghost tiny"
-                data-draw-reroll
-                data-cost={rerollCost}
-                disabled={rerollShort}
-                title={rerollShort ? `포인트가 모자라요 (지금 ${myPoints}P)` : undefined}
-                onClick={() => socket.emit('draw.reroll', {})}
-              >
-                {rerollCost > 0 ? `다른 제시어 ${rerollCost}P` : '다른 제시어'}
-              </button>
-            ))}
-        </span>
-        {/* ★★★ R138 O (D-1) — 휴대폰: 힌트 알약은 머리 줄 안 한 줄(글자 수는 "2글자"로 짧게) */}
-        {compact && hintChips.length > 0 && view.phase === 'draw' && (
-          <span className="draw-hints draw-hints-inline" data-draw-hints={hintChips.join(',')}>
-            {hintChips.map((k) => (
-              <span key={k} className="draw-hint-chip" data-draw-hint={k}>
-                {k === 'length' ? <strong>{shortLength(view.hints.length)}</strong> : (
-                  <>
-                    {DRAW_HINT_LABEL[k]} <strong>{view.hints[k]}</strong>
-                  </>
-                )}
-                {k === 'initial' && <HintTagChips tags={view.hints.initialTags} />}
-              </span>
-            ))}
+    <section ref={card} className={cardClass} data-draw-phase={view.phase} data-draw-solved={view.solved.length} data-draw-compact={compact ? '1' : undefined} aria-live="polite">
+      <header className="draw-head">
+        <span className="draw-head-l">
+          {!compact && <span className="mg-badge draw-badge">캐치마인드</span>}
+          <span className="mono draw-round">
+            {view.round} / {view.rounds}
           </span>
-        )}
-        <span className="mg-spacer" />
-        {/* ★★★ R138 G — 정답 공개(다음 차례로 곧 넘어감)는 점 부품 */}
-        {view.phase === 'reveal' ? <NextDots total={5} lit={Math.min(5, left)} label={`${left}초 후 넘어가요`} className="liar-left" /> : <span className="mono liar-left">{left}초</span>}
+          {!compact && view.amDrawer && view.phase === 'draw' && <span className="draw-mine-chip">내 차례</span>}
+        </span>
+        <span className="draw-head-c">{center}</span>
+        <span className="draw-head-r">
+          {!compact && canDraw && (
+            <button type="button" className="ghost tiny draw-giveup" data-draw-giveup-btn title="이 그림을 포기하고 다음 사람에게(점수 없음)" onClick={() => setGiveUpOpen(true)}>
+              <Icon icon={Flag} /> 포기
+            </button>
+          )}
+          <span className="mono draw-left" data-draw-left={left}>
+            {left}
+            <small>초</small>
+          </span>
+        </span>
       </header>
-      <div className="circle-bar" aria-hidden="true">
+      <div className="circle-bar draw-timebar" aria-hidden="true">
         <span style={{ width: `${frac * 100}%` }} />
       </div>
-      {hintChips.length > 0 && view.phase === 'draw' && !compact && (
-        <p className="draw-hints" data-draw-hints={hintChips.join(',')}>
-          {hintChips.map((k) => (
-            <span key={k} className="draw-hint-chip" data-draw-hint={k}>
-              {DRAW_HINT_LABEL[k]} <strong>{view.hints[k]}</strong>
-              {k === 'initial' && <HintTagChips tags={view.hints.initialTags} />}
+      {hintBand}
+      <div className="draw-wrap" ref={wrap} style={side > 0 ? { width: side, height: side } : undefined} data-zoom={Math.round(zoom.s * 100)}>
+        <canvas
+          ref={canvas}
+          className={canDraw ? `draw-canvas can tool-${tool}` : 'draw-canvas'}
+          style={side > 0 ? { width: side, height: side, transform: zoom.s !== 1 ? `translate(${zoom.x}px, ${zoom.y}px) scale(${zoom.s})` : undefined } : undefined}
+          data-draw-canvas
+          data-side={side}
+          data-strokes={ops.current.length}
+          onPointerDown={down}
+          onPointerMove={move}
+          onPointerUp={up}
+          onPointerCancel={up}
+          onPointerLeave={(e) => e.buttons === 0 && e.pointerType !== 'touch' && up()}
+        />
+        {zoomable && zoom.s > 1.001 && (
+          <>
+            <span className="draw-zoom-badge" data-draw-zoom-badge>
+              {Math.round(zoom.s * 100)}%{zoom.s >= 3.99 ? <small> 최대</small> : null}
             </span>
-          ))}
-        </p>
-      )}
-      <div className="draw-body">
-        <div className="draw-wrap" ref={wrap}>
-          <canvas
-            ref={canvas}
-            className={canDraw ? `draw-canvas can tool-${tool}` : 'draw-canvas'}
-            style={side > 0 ? { width: side, height: side } : undefined}
-            data-draw-canvas
-            data-side={side}
-            data-strokes={ops.current.length}
-            onPointerDown={down}
-            onPointerMove={move}
-            onPointerUp={up}
-            onPointerCancel={up}
-            onPointerLeave={(e) => e.buttons === 0 && up()}
-          />
-          {/* ★★★ R138 O (D-1) — 휴대폰 채팅 = 그림판 아래쪽 위에 겹친 말풍선 최근 두 줄(누름은 그림판으로 통과 · 전체는 위 막대 💬) */}
-          {compact && bubbles.length > 0 && (
-            <div className="draw-bubbles" aria-live="polite" data-draw-bubbles={bubbles.length}>
-              {bubbles.map((b) => (
-                <span key={b.id} className="draw-bubble">
-                  <b style={{ color: `var(--p${b.colorIndex})` }}>{b.nickname}</b> {b.text}
-                </span>
-              ))}
-            </div>
-          )}
-        </div>
-        <div className="draw-side">
-          {canDraw && compact && (
-            // ★★ R134 A — 낮은 휴대폰: 한 줄 = 펜 · 지우개 · 색 · 굵기 · 되돌리기 · [⋯](나머지는 위로 열리는 작은 칸 하나)
-            <div className="draw-tools draw-tools-compact" data-draw-tools data-tool={tool} data-compact>
-              <div className="draw-toolrow">
-                {toolBtn('pen')}
-                {toolBtn('eraser')}
-                {colorDot}
-                <button
-                  type="button"
-                  className={widthOpen ? 'draw-tool draw-ico draw-width-btn open' : 'draw-tool draw-ico draw-width-btn'}
-                  data-draw-width-btn={DRAW_WIDTH_STEPS[widthIdx]}
-                  aria-label={`${tool === 'eraser' ? '지우개' : '펜'} 굵기 — 지금 ${DRAW_WIDTH_STEPS[widthIdx]}`}
-                  aria-expanded={widthOpen}
-                  title="굵기"
-                  onClick={() => {
-                    const o = !widthOpen;
-                    closePal();
-                    setWidthOpen(o);
-                  }}
-                >
-                  {widthDot(DRAW_WIDTH_STEPS[widthIdx]!)}
-                </button>
-                {undoBtn}
-                <button
-                  type="button"
-                  className={moreOpen ? 'draw-tool draw-ico draw-more-btn open' : 'draw-tool draw-ico draw-more-btn'}
-                  data-draw-more-btn
-                  aria-label="도구 더 보기 — 페인트통 · 스포이드 · 다시 실행 · 전체 지우기 · 힌트 · 포기"
-                  aria-expanded={moreOpen}
-                  title="더 보기"
-                  onClick={() => {
-                    const o = !moreOpen;
-                    closePal();
-                    setMoreOpen(o);
-                  }}
-                >
-                  <Icon icon={Ellipsis} />
-                </button>
-                {colorPop}
-                {widthOpen && (
-                  <div className="draw-color-pop draw-width-pop" data-draw-width-pop role="dialog" aria-label="굵기">
-                    {widths}
-                  </div>
-                )}
-                {moreOpen && (
-                  <div className="draw-color-pop draw-more-pop" data-draw-more-pop role="dialog" aria-label="도구 더 보기">
-                    <div className="draw-more-row">
-                      {toolBtn('fill')}
-                      {pickBtn}
-                      {redoBtn}
-                      {clearBtn}
-                    </div>
-                    <span className="draw-more-label dim">힌트</span>
-                    <div className="draw-more-row draw-more-hints">{hintBtns}</div>
-                    {giveUpBtn}
-                  </div>
-                )}
-              </div>
-            </div>
-          )}
-          {canDraw && !compact && (
-            <div className="draw-tools" data-draw-tools data-tool={tool}>
-              <div className="draw-toolrow">
-                {toolBtn('pen')}
-                {toolBtn('eraser')}
-                {toolBtn('fill')}
-                {pickBtn}
-                {colorDot}
-                {colorPop}
-              </div>
-              {widths}
-              <div className="draw-editrow">
-                {undoBtn}
-                {redoBtn}
-                {clearBtn}
-              </div>
-              <span className="draw-tool-label dim">힌트</span>
-              {hintBtns}
-              {giveUpBtn}
-            </div>
-          )}
-          {giveUpOpen && view.phase === 'draw' && view.amDrawer && (
-            <ConfirmModal
-              kind="draw-giveup"
-              title="이 그림을 포기할까요?"
-              note="점수 없이 정답을 공개하고 다음 사람에게 넘어가요"
-              actions={[
-                {
-                  label: '포기',
-                  tone: 'warn',
-                  onClick: () => {
-                    setGiveUpOpen(false);
-                    socket.emit('draw.giveUp', {});
-                  },
-                },
-              ]}
-              onCancel={() => setGiveUpOpen(false)}
-            />
-          )}
-          <p className="draw-solved" data-draw-solved={view.solved.length}>
-            {view.participants
-              .filter((a) => a !== view.drawer)
-              .map((a) => (
-                <span key={a} className={solvedIds.has(a) ? 'ok' : 'dim'} style={{ color: solvedIds.has(a) ? colorOf(a) : undefined }}>
-                  {solvedIds.has(a) ? '✓ ' : ''}
-                  {nameOf(a)}
-                  {view.scores?.[a] ? ` +${view.scores[a]}` : ''}
-                </span>
-              ))}
-            {view.phase === 'reveal' && view.scores?.[view.drawer] ? (
-              <span>
-                ✎ {nameOf(view.drawer)} +{view.scores[view.drawer]}
+            <button type="button" className="draw-zoom-reset" data-draw-zoom-reset onClick={() => setZoom({ s: 1, x: 0, y: 0 })}>
+              <Icon icon={Minimize2} /> 원래대로
+            </button>
+          </>
+        )}
+        {compact && bubbles.length > 0 && view.phase === 'draw' && (
+          <div className={drawerSide ? 'draw-bubbles top' : 'draw-bubbles'} aria-live="polite" data-draw-bubbles={bubbles.length} onClick={drawerSide ? undefined : onBubbles}>
+            {bubbles.slice(drawerSide ? -3 : -4).map((b) => (
+              <span key={b.id} className="draw-bubble" style={{ animationDelay: `${Math.max(0, 4000 - (Date.now() - b.at))}ms` }}>
+                <b style={{ color: `var(--p${b.colorIndex})` }}>{b.nickname}</b> {b.text}
               </span>
-            ) : null}
-          </p>
-        </div>
+            ))}
+          </div>
+        )}
+        {showRerollNote && view.phase === 'draw' && (
+          <div className="draw-turn-pane other" data-draw-reroll-note>
+            <span className="draw-turn-pill">
+              {av(view.drawer, 'xs')} <b style={{ color: colorOf(view.drawer) }}>{nameOf(view.drawer)}</b> 제시어 바꿈
+            </span>
+          </div>
+        )}
+        {turnPane}
+        {revealPane}
       </div>
+      {drawerSide && (
+        <div className={compact ? 'draw-toolrow compact' : 'draw-toolrow'} data-draw-tools data-tool={tool} data-compact={compact ? '1' : undefined}>
+          {toolBtn('pen')}
+          {toolBtn('eraser')}
+          {!compact && toolBtn('fill')}
+          {!compact && pickBtn()}
+          {sep('s1')}
+          {colorDot}
+          {compact ? (
+            <button
+              type="button"
+              className={widthOpen ? 'draw-tool draw-ico draw-width-btn open' : 'draw-tool draw-ico draw-width-btn'}
+              data-draw-width-btn={DRAW_WIDTH_STEPS[widthIdx]}
+              aria-label={`${tool === 'eraser' ? '지우개' : '펜'} 굵기 — 지금 ${DRAW_WIDTH_STEPS[widthIdx]}`}
+              aria-expanded={widthOpen}
+              title="굵기"
+              onClick={() => {
+                const o = !widthOpen;
+                closePal();
+                setWidthOpen(o);
+              }}
+            >
+              {widthDot(DRAW_WIDTH_STEPS[widthIdx]!)}
+            </button>
+          ) : (
+            <>
+              {sep('s2')}
+              {widths}
+            </>
+          )}
+          {sep('s3')}
+          {undoBtn}
+          {!compact && redoBtn()}
+          {!compact && clearBtn()}
+          {compact && (
+            <button type="button" className="draw-tool draw-ico draw-more-btn" data-draw-more-btn aria-label="도구 더 보기 — 채우기 · 색 뽑기 · 다시 실행 · 모두 지우기 · 이 그림 포기" aria-expanded={moreOpen2} title="더 보기" onClick={() => { closePal(); setMoreOpen2((o) => !o); }}>
+              <Icon icon={Ellipsis} />
+            </button>
+          )}
+          {colorPop}
+          {compact && widthOpen && (
+            <div className="draw-color-pop draw-width-pop" data-draw-width-pop role="dialog" aria-label="굵기">
+              {widths}
+            </div>
+          )}
+        </div>
+      )}
+      {compact && moreOpen2 && canDraw && (
+        <Sheet id="draw-more" className="modal draw-more-sheet" title="" label="도구 더 보기" bare onClose={() => setMoreOpen2(false)} data={{ drawMore: '1' }}>
+          <div className="draw-more-grid" data-draw-more-pop>
+            {toolBtn('fill', true)}
+            {pickBtn(true)}
+            {redoBtn(true)}
+            {clearBtn(true)}
+          </div>
+          <button
+            type="button"
+            className="ghost draw-giveup-wide"
+            data-draw-giveup-btn
+            onClick={() => {
+              setMoreOpen2(false);
+              setGiveUpOpen(true);
+            }}
+          >
+            <Icon icon={Flag} /> 이 그림 포기
+          </button>
+        </Sheet>
+      )}
+      {compact && hintOpen && (
+        <Sheet id="draw-hint" className="modal draw-hint-sheet" title="힌트" onClose={() => setHintOpen(false)} data={{ drawHintSheet: '1' }}>
+          <div className="draw-hint-full">
+            {topicChip}
+            {boxes(true)}
+            {initials && <HintTagChips tags={view.hints.initialTags} />}
+          </div>
+          <button type="button" className="ghost draw-giveup-wide" onClick={() => setHintOpen(false)}>
+            닫기
+          </button>
+        </Sheet>
+      )}
+      {rerollAsk && view.phase === 'draw' && view.amDrawer && (
+        <ConfirmModal
+          kind="draw-reroll"
+          title="그림이 지워져요"
+          actions={[
+            {
+              label: rerollCost > 0 ? `바꾸기 ${rerollCost}P` : '바꾸기',
+              tone: 'calm',
+              onClick: () => {
+                setRerollAsk(false);
+                doReroll();
+              },
+            },
+          ]}
+          onCancel={() => setRerollAsk(false)}
+        />
+      )}
+      {giveUpOpen && view.phase === 'draw' && view.amDrawer && (
+        <ConfirmModal
+          kind="draw-giveup"
+          title="이 그림을 포기할까요?"
+          note="점수 없이 정답을 공개하고 다음 사람에게 넘어가요"
+          actions={[
+            {
+              label: '포기',
+              tone: 'warn',
+              onClick: () => {
+                setGiveUpOpen(false);
+                socket.emit('draw.giveUp', {});
+              },
+            },
+          ]}
+          onCancel={() => setGiveUpOpen(false)}
+        />
+      )}
     </section>
   );
-}
-
-/** ★★★ R138 O — 글자 수 힌트 "○○ ○○○ (5글자, 띄어쓰기 있음)" → 휴대폰 알약 "5글자" */
-function shortLength(t: string | undefined): string {
-  const m = /(\d+)글자/.exec(t ?? '');
-  return m ? `${m[1]}글자` : (t ?? '');
 }

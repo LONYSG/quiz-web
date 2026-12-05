@@ -14,7 +14,9 @@ import FitText from './FitText.js';
 import type { GameResultView, PlayerView } from './useRoom.js';
 import Icon from './Icon.js';
 import { ResultFeedback } from './QuestionFeedback.js';
-import { RotateCcw } from 'lucide-react';
+import { Crown, RotateCcw } from 'lucide-react';
+import { Thumb } from './DrawKing.js';
+import { sfx } from './sound.js';
 import { TeamResultLine, TeamTag } from './Team.js';
 import type { Team } from '@quiz/shared';
 
@@ -62,6 +64,13 @@ export default function GameResult({ socket, players, result, isHost, myAccountI
     const t = window.setTimeout(() => window.dispatchEvent(new Event('qw:grants')), 1500);
     return () => window.clearTimeout(t);
   }, [myBonus, result.gameId]);
+  // ★★★ R139 2-D — 그림왕 발표 소리(결과 소리 뒤 조금 늦게 — 겹치지 않게)
+  const kingId = result.drawKing?.accountId ?? null;
+  useEffect(() => {
+    if (!kingId) return undefined;
+    const t = window.setTimeout(() => sfx('mg-final'), 900);
+    return () => window.clearTimeout(t);
+  }, [kingId, result.gameId]);
   const notice =
     result.endReason === 'completed' ? null : result.abortedNote ?? endReasonText(result.endReason);
 
@@ -97,7 +106,7 @@ export default function GameResult({ socket, players, result, isHost, myAccountI
       )}
 
       {/* ★★★ R139 1-F — 8명 이상이면 휴대폰에서 촘촘한 줄(many) · 10명 360×600 에서도 순위표 · 화면 스크롤 0 */}
-      <ol className={['ranking', twoCols ? 'two' : '', result.ranking.length >= 8 ? 'many' : ''].filter(Boolean).join(' ')} data-rank-n={result.ranking.length}>
+      <ol className={['ranking', twoCols ? 'two' : '', result.ranking.length >= 8 || (result.drawKing && result.ranking.length >= 4) ? 'many' : '', result.drawKing && result.ranking.length >= 6 ? 'king-two' : ''].filter(Boolean).join(' ')} data-rank-n={result.ranking.length}>
         {result.ranking.map((r) => (
           <li
             key={r.accountId}
@@ -125,6 +134,22 @@ export default function GameResult({ socket, players, result, isHost, myAccountI
         ))}
       </ol>
 
+      {/* ★★★ R139 2-D — 캐치마인드 그림왕 한 줄(왕관 · 이름 · 뽑힌 그림 · 표 수 — 없으면 줄 없음 · 점수 없음) */}
+      {result.drawKing && (
+        <p className="draw-king-line" data-draw-king={result.drawKing.accountId}>
+          <span className="draw-king-label">
+            <Icon icon={Crown} /> 그림왕
+          </span>
+          <span className="draw-king-who">
+            <Avatar xs nickname={result.drawKing.nickname} colorIndex={players.find((p) => p.accountId === result.drawKing!.accountId)?.colorIndex ?? 0} accountId={result.drawKing.accountId} avatarV={players.find((p) => p.accountId === result.drawKing!.accountId)?.avatarV} />
+            <FitText text={result.drawKing.nickname} className="draw-king-nick" style={{ color: `var(--p${players.find((p) => p.accountId === result.drawKing!.accountId)?.colorIndex ?? 0})` }} minPx={11} />
+          </span>
+          <span className="draw-king-pic">
+            <Thumb ops={result.drawKing.ops} size={32} />
+            <span className="draw-king-kw">{result.drawKing.keyword}</span> <b className="draw-king-votes">{result.drawKing.votes}표</b>
+          </span>
+        </p>
+      )}
       {notice && <p className="info">{notice}</p>}
 
       {/* ★★★ R056 — 이번 판 문제 평가(접이식 · 기본 펼침) — 정답 공개 때 못 누른 사람 · 기타 의견 */}

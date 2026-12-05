@@ -48,6 +48,7 @@ import { insertDrawRound, recordDrawExperience, recordDrawKing } from '../db/dra
 import { weightedPick } from '../liar/engine.js';
 import { broadcastSystem } from '../rooms/systemChat.js';
 import { logErr } from '../log.js';
+import { config } from '../config.js';
 
 /**
  * ★★ R089 (D-346) — 그림 = op 목록(순서 그대로 · 모든 화면이 공용 1000×1000 격자에 같은 순서로 그린다)
@@ -224,7 +225,9 @@ export function drawTurn(run: Pick<DrawRun, 'lap' | 'lastDrawer'>, participants:
   for (let pass = 0; pass < 2; pass += 1) {
     while (run.lap.length && !participants.includes(run.lap[0]!)) run.lap.shift();
     if (run.lap.length) return take ? run.lap.shift()! : run.lap[0]!;
-    run.lap = drawLapOrder(participants, run.lastDrawer, rnd);
+    run.lap = config.tuning.drawJoinOrder ? drawLapOrder(participants, run.lastDrawer, () => 0).sort((a, b) => participants.indexOf(a) - participants.indexOf(b)) : drawLapOrder(participants, run.lastDrawer, rnd);
+    // 검사용 입장순: 앞 바퀴 마지막 사람이 첫 차례면 맨 뒤로(잇따라 그리지 않게)
+    if (config.tuning.drawJoinOrder && run.lap.length > 1 && run.lap[0] === run.lastDrawer) run.lap.push(run.lap.shift()!);
   }
   return null;
 }
@@ -275,6 +278,8 @@ export interface DrawView {
   gaveUp: boolean;
   /** ★★★ R139 2-C — 정답 알림 때 다음 차례(마지막 그림이면 null) */
   nextDrawer: string | null;
+  /** ★★★ R139 2-D — 이번 차례에 제시어를 바꾼 횟수(맞히는 사람 화면의 "○○ 제시어 바꿈" 알림) */
+  rerolls: number;
   /** ★★★ R139 2-C — 그림왕 투표(phase king 일 때만) — 작은 그림 · 내 표 · 낸 사람 수 */
   king: { startedAt: number; endsAt: number; drawings: { no: number; drawer: string; keyword: string; ops: DrawThumbOp[] }[]; voters: string[]; voted: number; myVote: number | null | undefined; canVote: boolean } | null;
 }
@@ -313,6 +318,7 @@ export function drawView(room: Room, viewer: string): DrawView | null {
     scores: r.phase === 'reveal' ? r.scores : null,
     gaveUp: r.phase === 'reveal' && r.gaveUp,
     nextDrawer: r.phase === 'reveal' && !k ? r.nextDrawer : null,
+    rerolls: r.rerolls,
     king: k
       ? {
           startedAt: k.startedAt,
@@ -321,7 +327,7 @@ export function drawView(room: Room, viewer: string): DrawView | null {
           voters: k.voters,
           voted: k.votes.size,
           myVote: k.votes.has(viewer) ? k.votes.get(viewer)! : undefined,
-          canVote: !k.done && k.voters.includes(viewer) && !k.votes.has(viewer),
+          canVote: !k.done && k.voters.includes(viewer),
         }
       : null,
   };
@@ -711,12 +717,12 @@ function startKing(room: Room, run: DrawRun, now: number): boolean {
   return true;
 }
 
-/** ★★★ R139 2-C — 그림왕 표: 그림 번호(남의 그림) 또는 null(건너뛰기) · 한 번만(바꾸지 않음) */
+/** ★★★ R139 2-C — 그림왕 표: 그림 번호(남의 그림) 또는 null(건너뛰기) · 끝나기 전에는 바꿀 수 있다(최종본 F7 "다른 그림을 누르면 바뀜") · 모두 내면 바로 끝 */
 export function drawKingVote(room: Room, accountId: string, no: number | null): DrawResult {
   const run = room.game?.draw;
   const k = run?.king;
   if (!run || !k || k.done || room.state !== 'DRAW') return 'not_now';
-  if (!k.voters.includes(accountId) || k.votes.has(accountId)) return 'bad';
+  if (!k.voters.includes(accountId)) return 'bad';
   if (no !== null) {
     const d = run.gallery.find((x) => x.no === no);
     if (!d || d.drawer === accountId) return 'bad';
@@ -744,4 +750,33 @@ function endKing(room: Room, run: DrawRun): void {
   const gameId = room.game?.gameId ?? null;
   if (gameId && Object.keys(perRound).length) void recordDrawKing(gameId, perRound, pick?.no ?? null).catch((err) => logErr('[draw] ★ 그림왕 기록 실패:', err));
   finishGame(room, 'completed', null);
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// ★★★ R139 2-D — 검사 길(MINIGAME_TEST_STEP=1 인 검사 서버 · 방장만 — socket 이 막는다)
+// ─────────────────────────────────────────────────────────────────────────────
+/** 다음 차례를 target 으로(이번 바퀴 목록 맨 앞) */
+export function drawTestNextDrawer(room: Room, target: string): void {
+  const run = room.game?.draw;
+  if (!run) return;
+  run.lap = [target, ...run.lap.filter((a) => a !== target)];
+}
+/** 지금 단계를 바로 끝낸다(그리는 중 = 시간 끝 · 정답 알림 · 그림왕 = 다음 tick 이 넘긴다) */
+export function drawTestStep(room: Room): void {
+  const run = room.game?.draw;
+  if (!run?.cur || room.state !== 'DRAW') return;
+  if (run.king) run.king.endsAt = Date.now();
+  else run.cur.phaseEndsAt = Date.now();
+}
+/** 지금 그림의 제시어를 가장 긴 것으로(긴 힌트 · 머리 줄 넘침 검사) */
+export function drawTestLongWord(room: Room): void {
+  const run = room.game?.draw;
+  const r = run?.cur;
+  if (!run || !r || r.phase !== 'draw') return;
+  let best: { set: TopicSet; item: TopicSet['items'][number] } | null = null;
+  for (const set of drawTopics(run.store)) for (const item of set.items) if (item.draw && (!best || [...item.label].length > [...best.item.label].length)) best = { set, item };
+  if (!best) return;
+  setWord(r, best);
+  r.hints = {};
+  broadcast(room);
 }

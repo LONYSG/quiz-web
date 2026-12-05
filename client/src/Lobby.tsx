@@ -553,7 +553,8 @@ export default function Lobby({
   // ★★ 참여자 칸 — 마지막 메시지 · 반짝 · 정답자 반짝
   // ───────────────────────────────────────────────────────────────────────────
   const uiModeNow = useUiMode(); // ★ R138 B — 떠 있는 큰 반응이 휴대폰에만이라 위로 올림
-  // ★★★ R138 O (D-1) — 휴대폰 캐치마인드: 채팅은 그림판 위 말풍선 최근 두 줄(5초 뒤 옅어짐 — 6초면 뺀다) · 전체는 💬 창
+  // ★★★ R139 2-D — 휴대폰 캐치마인드: 기록 칸 없음 · 새 채팅만 그림판 모서리 말풍선(맞히는 사람 4줄 · 그리는 사람 3줄 · 한 줄 4초 뒤 0.4초 옅어짐 · 넘치면 오래된 것부터) ·
+  //   지난 채팅은 말풍선이나 위 💬 를 누를 때 아래 창(옛 R138 O — 두 줄 · 6초)
   const drawMobile = uiModeNow === 'mobile' && state === 'DRAW' && !!snapshot.draw && !snapshot.result;
   const bubbleSeen = useRef(new Map<string, number>());
   const bubbleAt = (id: string) => {
@@ -562,8 +563,8 @@ export default function Lobby({
   };
   const drawBubbles = drawMobile
     ? chat
-        .filter((m) => !m.system && m.accountId && !m.emojiId && Date.now() - bubbleAt(m.id) < 6000)
-        .slice(-2)
+        .filter((m) => !m.system && m.accountId && !m.emojiId && Date.now() - bubbleAt(m.id) < 4400)
+        .slice(-4)
         .map((m) => ({ id: m.id, nickname: m.nickname, colorIndex: m.colorIndex, text: m.text, at: bubbleAt(m.id) }))
     : [];
   // ★★★ R139 2-B — 라이어: 휴대폰도 맨 아래는 늘 채팅 입력 · 설명 · 변론 · 키워드 답은 채팅 칸이 그 모드가 된다(옛 R138 N 할 일 칸 · 설명 줄을 채팅 사이에 끼우던 것은 지움)
@@ -1304,7 +1305,7 @@ export default function Lobby({
 
             {/* ── ★★★ R083 — 캐치마인드 판 */}
             {state === 'DRAW' && snapshot.draw && !snapshot.result && (
-              <DrawStage socket={socket} view={snapshot.draw} players={snapshot.players} myAccountId={snapshot.me.accountId} serverNow={serverNow} bubbles={drawBubbles} />
+              <DrawStage socket={socket} view={snapshot.draw} players={snapshot.players} myAccountId={snapshot.me.accountId} serverNow={serverNow} bubbles={drawBubbles} onBubbles={() => setDrawChatOpen(true)} />
             )}
 
             {/* ── ★★★ R082 — 라이어 게임 판 */}

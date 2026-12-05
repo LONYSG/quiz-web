@@ -151,6 +151,8 @@ export interface DrawView {
   gaveUp?: boolean;
   /** ★★★ R139 2-C — 정답 알림 때 다음 차례(마지막 그림이면 null) */
   nextDrawer?: string | null;
+  /** ★★★ R139 2-D — 이번 차례 제시어 바꾼 횟수(맞히는 사람의 "제시어 바꿈" 알림) */
+  rerolls?: number;
   /** ★★★ R139 2-C — 그림왕 투표(phase king 일 때만) */
   king?: DrawKingView | null;
 }

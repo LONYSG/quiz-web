@@ -267,6 +267,8 @@ export const config = {
       const v = Number(process.env.LIAR_SCALE ?? 1);
       return Number.isFinite(v) && v > 0 && v <= 20 ? v : 1;
     })(),
+    /** ★★★ R139 2-C — 캐치 차례를 입장순으로(**검사용** · DRAW_TURN_ORDER=join — 옛 화면 검사 R083~R095 가 "방장이 먼저 그린다"에 기대어 짜여 있다 · 실 서버는 늘 무작위) */
+    drawJoinOrder: process.env.DRAW_TURN_ORDER === 'join' && process.env.NODE_ENV !== 'production',
     minigameMaxRounds: Math.max(0, Math.floor(Number(process.env.MINIGAME_MAX_ROUNDS ?? 0)) || 0),
     /**
      * ★ R058 (D-252) · ★★ R137 — 근접 오답을 남기지 않는 사람 = 통계 제외 딱지(accounts.stat_exclude · 기본 null).

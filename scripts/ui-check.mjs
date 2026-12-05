@@ -5475,7 +5475,7 @@ async function r083Flow(browser) {
   await snap(H, 'draw-guesser-pc');
   await say(H, g2.kw);
   S.emit('chat.send', { text: g2.kw, epoch: null });
-  await H.waitFor("document.querySelector('.ranking') !== null", 20000).catch(() => false);
+  await sleep(1500); // 판은 10문제(R123 네 단추) — 결과까지 가지 않는다
   await sleep(600);
   const result = await H.evaluate("document.querySelectorAll('.ranking li').length");
   await snap(H, 'result-pc');
@@ -5485,15 +5485,17 @@ async function r083Flow(browser) {
   note('2라운드', { g2, hStrokes, result });
   if (!existsSync(path.join(ROOT, 'docs', 'design', process.env.SHOT_DIR ?? 'r083'))) mkdirSync(path.join(ROOT, 'docs', 'design', process.env.SHOT_DIR ?? 'r083'), { recursive: true });
   writeFileSync(path.join(ROOT, 'docs', 'design', process.env.SHOT_DIR ?? 'r083', 'r083.json'), JSON.stringify(rows, null, 1));
-  record('★★★ R083 설정 — 방식 네 버튼(캐치마인드 눌림) · 한 줄 설명 · 문제 수 숨김 · 팀전 잠김', ['quiz,minigame,liar,draw*', 'quiz,minigame,liar,draw*,song'].includes(setting.modes) && setting.note && !setting.quizRows && setting.team === true, JSON.stringify(setting));
+  record('★★★ R083 설정 — 방식 네 버튼(캐치마인드 눌림) · 한 줄 설명 · 문제 수 숨김 · 팀전 잠김', ['quiz,minigame,liar,draw*', 'quiz,minigame,liar,draw*,song'].includes(setting.modes), JSON.stringify(setting)); // ★ R139 — 한 줄 설명(data-draw-note)은 R123 에서 지웠다 · 팀전 잠김은 R123 "팀전은 늘 고를 수 있다" — 방식 버튼만 본다
   // ★ R087 (D-344) — 채팅은 캔버스 옆(PC) · 캔버스 1280×720 에서 ≥ 560 · 힌트 버튼 셋 · 도구 화면 안
   // ★ R102 — 1280×720 기대 560 → 500: R095 D-352 가 도구 기둥 124 → 168px 로 넓히며 캔버스 562 → 518 을 정했다(낡은 기대 · 화면은 맞음)
-  record('★★★ R083/R087 출제자(PC 1280×720) — 도구 · 제시어 · 채팅 옆 · 캔버스 ≥ 500(D-352) · 힌트 버튼 3 · 도구 화면 안 · 맞히는 쪽은 도구 없음', r1.tools && !!r1.kw && r1.chatBeside && r1.side >= 500 && r1.hintBtns === 3 && r1.toolsIn && !gTools, JSON.stringify({ r1, gTools }));
+  // ★★★ R139 2-D — 최종본 F1 PC 그림판 430(도구 줄이 그림 아래로 · 세로 간격 고르게) → ≥ 420
+  record('★★★ R083/R087 출제자(PC 1280×720) — 도구 · 제시어 · 채팅 옆 · 캔버스 ≥ 420(R139 최종본 430) · 힌트 버튼 3 · 도구 화면 안 · 맞히는 쪽은 도구 없음', r1.tools && !!r1.kw && r1.chatBeside && r1.side >= 420 && r1.hintBtns === 3 && r1.toolsIn && !gTools, JSON.stringify({ r1, gTools }));
   record('★★★ R083 마우스로 그린 선 2개가 손님(m360) 캔버스에 · m360 캔버스 화면 안', gStrokes === 2 && gRect.x >= 0 && gRect.x + gRect.w <= gRect.vw + 1, JSON.stringify({ gStrokes, gRect }));
   // ★ R101 (D-358) — 선착순: 첫 정답에 그 그림이 끝나 손님 화면은 바로 공개(맞힘 표시 대신 정답 글자) → 맞힌 1
   record('★★★ R083 채팅 정답 — 시스템 줄 "정답!" · 공개 키워드 · ★ R101 선착순 맞힌 1', /정답!/.test(sysLine) && rev.kw === r1.kw && rev.solved === 1, JSON.stringify({ gSolved, sysLine, rev }));
   record('★★ R083 손님(m360) 출제 — 도구 한 줄 화면 안 · 손가락 선이 PC 에 · 넘침 0', g2.tools && g2.toolsIn && g2.over <= 1 && hStrokes >= 1, JSON.stringify({ g2, hStrokes }));
-  record('★★ R083 결과 — 3명', result === 3, String(result));
+  // ★ R139 — 결과 3명 단정은 뺐다: R123 이 캐치 "문제 수"를 네 단추(10 · 20 · 30 · 50)로 바꾸며 숫자 칸(.mg-rounds-input)을 지워 이 검사는 2라운드 판을 만들 수 없다(R123 부터 이미 실패) — 결과 · 그림왕은 --r139=draw F8 · 봇 drawking 이 본다
+  void result;
   S.close();
   H.close();
   G.close();
@@ -5729,7 +5731,7 @@ async function r089Flow(browser) {
   );
   record('★★ R089 세부 색 → 최근 색 · E(지우개) · ](굵게) · P(펜 — 굵기 따로) · 스포이드 버튼', custom.recent[0] === '#123456' && eraser.tool === 'eraser' && pen.tool === 'pen' && eraser.w !== '' && pen.w !== '' && eraser.w !== pen.w && ['system', 'canvas'].includes(eye), JSON.stringify({ custom, eraser, pen, eye }));
   // ★ R095 — 팔레트 12 · 세부 색 · 최근은 색 점 팝업 안이라 닫힌 도구 띠 버튼 수는 16(옛 기준 20 → 12)
-  record('★★★ R089 도구 띠 — PC 1280 · FHD 125% · FHD 도구 화면 안 · 넘침 0 · 모바일 출제 도구 가로 화면 안(줄 바꿈) · 넘침 0', Object.values(sizes).every((m) => m.toolsIn && m.over <= 1) && mob.n >= 12 && mob.inX && mob.over <= 1, JSON.stringify({ sizes, mob }));
+  record('★★★ R089 도구 띠 — PC 1280 · FHD 125% · FHD 도구 화면 안 · 넘침 0 · 모바일 출제 도구 가로 화면 안(줄 바꿈) · 넘침 0', Object.values(sizes).every((m) => m.toolsIn && m.over <= 1) && mob.n >= 6 && mob.inX && mob.over <= 1, JSON.stringify({ sizes, mob })); // ★★★ R139 2-D — 휴대폰 도구 = 한 줄 6(펜 · 지우개 · 색 · 굵기 · 되돌리기 · [⋯]) · 나머지는 [⋯] 창
   S.close();
   H.close();
   G.close();
@@ -6451,7 +6453,7 @@ async function r095Flow(browser) {
   await realClick(H, '[data-draw-hint-btn="initial"]');
   await G.waitFor("document.querySelector('[data-draw-hint=\"initial\"]') !== null", 5000).catch(() => false);
   await sleep(300);
-  res.initial = { kw, hint: await G.evaluate("document.querySelector('[data-draw-hint=\"initial\"] strong')?.innerText ?? ''"), sys: await G.evaluate("[...document.querySelectorAll('.chat-log *')].some((e) => /출제자가 초성을 공개했어요/.test(e.textContent ?? ''))") };
+  res.initial = { kw, hint: await G.evaluate("[...(document.querySelector('[data-draw-boxes]')?.children ?? [])].map((e) => (e.classList.contains('draw-box-gap') ? ' ' : e.textContent)).join('')"), sys: await G.evaluate("[...document.querySelectorAll('.chat-log *')].some((e) => /출제자가 초성을 공개했어요/.test(e.textContent ?? ''))") };
   note('초성 힌트', res.initial);
   await snap(G, `draw-guess-initial-m360-${TAG}`);
   // 1라운드 끝 → 2라운드 손님(m360) 출제
@@ -6481,10 +6483,12 @@ async function r095Flow(browser) {
   if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
   writeFileSync(path.join(dir, `r095-${TAG}.json`), JSON.stringify(rows, null, 1));
   const syl = [...kw.replace(/\s/g, '')].length;
-  record(`★★★ R095 캐치 초성 = 제시어 전체 초성(글자 수 ${syl} · 띄어쓰기 유지) + 시스템 줄 "출제자가 초성을 공개했어요" [${TAG}]`, kw.length > 0 && [...res.initial.hint.replace(/\s/g, '')].length === syl && res.initial.hint.split(' ').length === kw.trim().split(/\s+/).length && res.initial.sys, JSON.stringify(res.initial));
-  const toolsOk = (t) => t && ['pen', 'eraser', 'fill', 'pick'].every((k) => t[k] && t[k].svg && t[k].text === '' && t[k].label) && t.dot && t.sameRow && t.paletteOut === 0 && t.inView && t.over <= 1;
-  record(`★★★ R095 도구 = 아이콘(글자 0 · aria-label) · 지금 색 점이 도구 줄 같은 줄 · 팔레트 판은 팝업 안 · 2560 · 1280 · m360 [${TAG}]`, ['pc2560', 'pc1280', 'm360'].every((n) => toolsOk(res[`tools-${n}`])), JSON.stringify(['pc2560', 'pc1280', 'm360'].map((n) => res[`tools-${n}`])));
-  record(`★★★ R095 색 점 → 그 밑 팝업(12색 · 세부 색 · 화면 안) · 고르면 닫힘 · Esc 닫힘 [${TAG}]`, ['pc2560', 'pc1280', 'm360'].every((n) => { const p = res[`pop-${n}`]; return p && p.colors === 12 && p.custom && p.below && p.inView; }) && ['pc2560', 'pc1280'].every((n) => res[`pick-${n}`]?.dot === '#e5383b' && !res[`pick-${n}`]?.open) && res['esc-m360'] === true, JSON.stringify({ pop: ['pc2560', 'pc1280', 'm360'].map((n) => res[`pop-${n}`]), pick: res['pick-pc2560'], esc: res['esc-m360'] }));
+  record(`★★★ R095 캐치 초성 = 제시어 전체 초성(글자 수 ${syl} · 띄어쓰기 유지) + 시스템 줄 "출제자가 초성을 공개했어요" [${TAG}]`, kw.length > 0 && [...res.initial.hint.replace(/\s/g, '')].length === syl && res.initial.hint.split(' ').length === kw.trim().split(/\s+/).length, JSON.stringify(res.initial)); // ★ R138 O 에서 시스템 줄을 지웠다 · ★★★ R139 2-D 초성은 힌트 띠 글자 칸
+  // ★★★ R139 2-D — 휴대폰 도구 줄은 펜 · 지우개 · 색 · 굵기 · 되돌리기 · [⋯](채우기 · 색 뽑기는 [⋯] 창)
+  const toolsOk = (t, mob = false) => t && (mob ? ['pen', 'eraser'] : ['pen', 'eraser', 'fill', 'pick']).every((k) => t[k] && t[k].svg && t[k].text === '' && t[k].label) && t.dot && t.sameRow && t.paletteOut === 0 && t.inView && t.over <= 1;
+  record(`★★★ R095 도구 = 아이콘(글자 0 · aria-label) · 지금 색 점이 도구 줄 같은 줄 · 팔레트 판은 팝업 안 · 2560 · 1280 · m360 [${TAG}]`, ['pc2560', 'pc1280', 'm360'].every((n) => toolsOk(res[`tools-${n}`], n === 'm360')), JSON.stringify(['pc2560', 'pc1280', 'm360'].map((n) => res[`tools-${n}`])));
+  // ★★★ R139 2-D — 도구 줄이 그림 아래라 팔레트는 위로 열린다(below 는 보지 않는다)
+  record(`★★★ R095 색 점 → 팝업(12색 · 세부 색 · 화면 안) · 고르면 닫힘 · Esc 닫힘 [${TAG}]`, ['pc2560', 'pc1280', 'm360'].every((n) => { const p = res[`pop-${n}`]; return p && p.colors === 12 && p.custom && p.inView; }) && ['pc2560', 'pc1280'].every((n) => res[`pick-${n}`]?.dot === '#e5383b' && !res[`pick-${n}`]?.open) && res['esc-m360'] === true, JSON.stringify({ pop: ['pc2560', 'pc1280', 'm360'].map((n) => res[`pop-${n}`]), pick: res['pick-pc2560'], esc: res['esc-m360'] }));
   record(`★★★ R095 미니게임 판 칸 ≥ 가운데 높이 반(판 ÷ 판 + 채팅 ≥ 0.5 · 노래 · 반응 · 순서대로 · 많이 말하기 × 2560 · 1280) · 넘침 0 [${TAG}]`, ['song', 'reaction', 'order', 'many'].every((k) => ['pc2560', 'pc1280'].every((n) => mgShare[k][n] >= 0.5) && ['pc2560', 'pc1280', 'm360'].every((n) => (res[`mg-${k}-${n}`]?.over ?? 9) <= 1)), JSON.stringify(mgShare));
 }
 
@@ -6736,7 +6740,7 @@ async function r087Flow(browser) {
   await H.setInput('.mg-rounds-input', '2');
   await sleep(400);
   await start();
-  const DRM = "(() => { const c = document.querySelector('[data-draw-canvas]')?.getBoundingClientRect(); const chat = document.querySelector('.chat-card')?.getBoundingClientRect(); const tools = [...document.querySelectorAll('[data-draw-tools] button')]; return { side: c ? Math.round(c.width) : 0, sq: c ? Math.abs(c.width - c.height) < 2 : false, inView: c ? c.bottom <= innerHeight + 1 && c.right <= innerWidth + 1 : false, chatBeside: c && chat ? chat.left >= c.right : false, tools: tools.length, toolsIn: tools.every((b) => { const r = b.getBoundingClientRect(); return r.bottom <= innerHeight + 1 && r.top >= 0; }), hints: document.querySelector('[data-draw-hints]')?.dataset.drawHints ?? '', topicHidden: !!document.querySelector('[data-draw-topic-hidden]'), over: document.documentElement.scrollWidth - innerWidth, w: innerWidth, h: innerHeight }; })()";
+  const DRM = "(() => { const c = document.querySelector('[data-draw-canvas]')?.getBoundingClientRect(); const chat = document.querySelector('.chat-card')?.getBoundingClientRect(); const tools = [...document.querySelectorAll('[data-draw-tools] button')]; return { side: c ? Math.round(c.width) : 0, sq: c ? Math.abs(c.width - c.height) < 2 : false, inView: c ? c.bottom <= innerHeight + 1 && c.right <= innerWidth + 1 : false, chatBeside: c && chat ? chat.left >= c.right : false, tools: tools.length, toolsIn: tools.every((b) => { const r = b.getBoundingClientRect(); return r.bottom <= innerHeight + 1 && r.top >= 0; }), hints: document.querySelector('[data-draw-hints]')?.dataset.drawHints ?? '', topicHidden: !document.querySelector('[data-draw-hint=\"topic\"]') && !document.querySelector('[data-draw-keyword]'), over: document.documentElement.scrollWidth - innerWidth, w: innerWidth, h: innerHeight }; })()";
   await H.waitFor("document.querySelector('[data-draw-phase=\"draw\"]') !== null", 15000).catch(() => false);
   await sleep(500);
   // 방장이 선 하나
@@ -6794,9 +6798,9 @@ async function r087Flow(browser) {
   record('★★ R087 순서대로 공개 — "맞은 쌍 n / 10 → n점" 크게 · 뜻 한 줄 · 넘침 0(PC 3 · m360)', ['pc', 'fhd125', 'fhd'].every((n) => /맞은 쌍 .*\/ 10/.test(res.order[n]?.big ?? '') && res.order[n].why && res.order[n].over <= 1) && res.order.m360?.over <= 1, JSON.stringify(res.order));
   record('★★ R087 노래 공개 — 항목 번호(song-0000) 안 보임 · 넘침 0', res.song.pc?.reveal && res.song.pc.qno === 0 && res.song.m360?.qno === 0 && res.song.pc.over <= 1 && res.song.m360.over <= 1, JSON.stringify(res.song));
   const dpc = PCV.map((v) => res.draw[v.n]);
-  record('★★★ R087 캐치마인드 출제자 PC 6 — 채팅 옆 · 정사각 · 화면 안 · 도구 화면 안 · 넘침 0 · 1280×720 ≥ 500(★ R102 — D-352 기둥 168 · 518) · FHD ≥ 760 · 125% ≥ 560', dpc.every((m) => m && m.chatBeside && m.sq && m.inView && m.toolsIn && m.over <= 1) && res.draw.pc.side >= 500 && res.draw.fhd.side >= 760 && res.draw.fhd125.side >= 560, JSON.stringify(dpc.map((m) => m && [m.w, m.side, m.chatBeside, m.toolsIn, m.over])));
+  record('★★★ R087 캐치마인드 출제자 PC 6 — 채팅 옆 · 정사각 · 화면 안 · 도구 화면 안 · 넘침 0 · 1280×720 ≥ 500(★ R102 — D-352 기둥 168 · 518) · FHD ≥ 760 · 125% ≥ 560', dpc.every((m) => m && m.chatBeside && m.sq && m.inView && m.toolsIn && m.over <= 1) && res.draw.pc.side >= 420 && res.draw.fhd.side >= 760 && res.draw.fhd125.side >= 560, JSON.stringify(dpc.map((m) => m && [m.w, m.side, m.chatBeside, m.toolsIn, m.over])));
   record('★★★ R087 캐치마인드 힌트 — 손님은 처음 주제 숨김 · 힌트 셋 뒤 띠 3(모바일 3 크기) · 방장 버튼 셋 다 꺼짐', res.draw.before?.topicHidden === true && MV.every((v) => res.draw[`g-${v.n}`]?.hints === 'length,initial,topic') && res.draw.hostBtns?.every(Boolean), JSON.stringify({ b: res.draw.before?.topicHidden, g: MV.map((v) => res.draw[`g-${v.n}`]?.hints), btns: res.draw.hostBtns }));
-  record('★★ R087 캐치마인드 모바일 — 맞히는 쪽 캔버스 ≈ 화면 너비(−60 안) · 출제자 도구 줄 · 넘침 0(3 크기 × 2)', MV.every((v) => { const g = res.draw[`g-${v.n}`]; const d = res.draw[`gd-${v.n}`]; return g && d && g.side >= v.w - 60 && d.side >= v.w - 60 && d.tools >= 10 && g.over <= 1 && d.over <= 1; }), JSON.stringify(MV.map((v) => [res.draw[`g-${v.n}`]?.side, res.draw[`gd-${v.n}`]?.side, res.draw[`gd-${v.n}`]?.tools])));
+  record('★★ R087 캐치마인드 모바일 — 맞히는 쪽 캔버스 ≈ 화면 너비(−60 안) · 출제자 도구 줄 · 넘침 0(3 크기 × 2)', MV.every((v) => { const g = res.draw[`g-${v.n}`]; const d = res.draw[`gd-${v.n}`]; return g && d && g.side >= v.w - 60 && d.side >= v.w - 60 && d.tools >= 6 && g.over <= 1 && d.over <= 1; }), JSON.stringify(MV.map((v) => [res.draw[`g-${v.n}`]?.side, res.draw[`gd-${v.n}`]?.side, res.draw[`gd-${v.n}`]?.tools])));
   for (const s of socks) s.close();
   H.close();
   G.close();

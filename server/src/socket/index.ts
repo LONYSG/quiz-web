@@ -109,7 +109,7 @@ import { currentSeq, nextSeq } from '../seq.js';
 import { liarAppeal, liarAppealVote, liarChatGate, liarDiscussEnd, liarFinal, liarTestNextLiar, liarTestStep, liarVote } from '../liar/engine.js';
 import { noteSongFail } from '../song/mode.js';
 import { friendGate, hiddenFor, publicClosed, siteOf } from '../site.js';
-import { drawChatGate, drawClear, drawFill, drawGiveUp, drawHint, drawKingVote, drawRedo, drawReroll, drawStroke, drawUndo, rerollCostNow, rerollTicket } from '../draw/engine.js';
+import { drawChatGate, drawClear, drawFill, drawGiveUp, drawHint, drawKingVote, drawTestLongWord, drawTestNextDrawer, drawTestStep, drawRedo, drawReroll, drawStroke, drawUndo, rerollCostNow, rerollTicket } from '../draw/engine.js';
 import { setSpendAmount, spendPoints } from '../db/points.js';
 import {
   on,
@@ -1288,6 +1288,10 @@ function registerRoomHandlers(socket: Socket): void {
   if (config.tuning.minigameTestStep) {
     // ★★★ R139 2-B — 라이어도(검사 서버 · 방장)
     onRoom(socket, 'liar.testStep', { requireHost: true, allowedStates: ['LIAR'] }, ({ room }) => liarTestStep(room));
+    // ★★★ R139 2-D — 캐치 검사 길(차례 · 단계 넘기기 · 가장 긴 제시어)
+    onRoom(socket, 'draw.testStep', { requireHost: true, allowedStates: ['DRAW'] }, ({ room }) => drawTestStep(room));
+    onRoom(socket, 'draw.testLongWord', { requireHost: true, allowedStates: ['DRAW'] }, ({ room }) => drawTestLongWord(room));
+    onRoom<{ target: string }>(socket, 'draw.testNextDrawer', { requireHost: true, allowedStates: ['DRAW'], parse: (raw) => { const t = parseString(parseObject(raw)?.target, 1, 32); return t === null ? null : { target: t }; } }, ({ room, payload }) => drawTestNextDrawer(room, payload.target));
     onRoom<{ target: string }>(socket, 'liar.testNextLiar', { requireHost: true, allowedStates: ['LIAR'], parse: (raw) => { const t = parseString(parseObject(raw)?.target, 1, 32); return t === null ? null : { target: t }; } }, ({ room, payload }) => liarTestNextLiar(room, payload.target));
     onRoom(socket, 'minigame.testStep', { requireHost: true, allowedStates: ['MINIGAME'] }, ({ room }) => {
       testStepMinigame(room);

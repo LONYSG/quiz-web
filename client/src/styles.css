@@ -2543,8 +2543,6 @@ button {
     margin-top: 0;
   }
 
-
-
 /* =============================================================================
    ★★★ R039 — 모던·깔끔 정리 (A: 버그·스크롤·모바일 / B: 폰트·다이어트)
    ============================================================================= */
@@ -5457,13 +5455,6 @@ button.primary.tone-warn {
   align-self: center;
 }
 
-
-
-
-
-
-
-
 :where(.ui-mobile) .mg-result {
   grid-template-columns: minmax(0, 1fr);
 }
@@ -7402,25 +7393,6 @@ button.fb-q > span {
 
 /* ★★ R063 (D-258) — 미니게임 고르기 창: 머리 · 꼬리 고정 · 카드 목록만 스크롤(페이지 스크롤 0) */
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* ★★ R063 (D-261) — 고기 굽기: 큰 정수 · 작은 소수 · 익은 정도 글 */
 .meat-art.sizzle .meat-steam {
   animation: meat-steam 0.9s ease-in-out infinite alternate;
@@ -7709,21 +7681,10 @@ button.profile-photo {
 /* ★★ R064 (D-267 · 찬종 #28 "미니게임 고르기에서 글자가 막 다 튀어나가고") — 카드가 버튼이라 글이 꺾이지 않고 카드 밖으로 넘쳤다
    · PC 창을 넓힌다(2560 에서 한 줄 설명이 한 줄로) · 한 줄 설명은 설명문 — 카드 안에서 두 줄까지 · 이름 · 예시 · 판 수는 한 줄(넘치면 …) */
 
-
-
 /* 카드 높이는 내용대로(창 안 스크롤) — 카드에 overflow 를 주면 그리드 행이 눌린다(R064 m390 에서 봄) */
-
-
-
-
 
 /* ★★ R066 (D-281 · 찬종 #34 "설명이나 예시가 긴 것들은 … 표시만 돼서 내용 보이지도 않음 · 모바일 스타일로 세로 스크롤") —
    PC 도 한 줄에 카드 하나(세로 목록) · 카드 높이는 내용대로 · 이름 · 설명 · 예시 · 판 수 전부 생략 없이(줄을 나눠도 된다 — 설명문) */
-
-
-
-
-
 
 /* ★ R077 (D-327) — .mg-set-names(손님 이름 한 줄 · D-281) 없앰 — nowrap 줄이 flex 줄(.preset-row min-width auto)을 늘려 카드 밖으로 */
 
@@ -8101,11 +8062,6 @@ body.emoji-dragging {
 
 /* ★ R068 (찬종 #69 "미니게임 고르기에서 아이콘 중앙정렬하고 체크 박스도 좀 키우고 위치 정확하게") —
    아이콘 칸 · 체크 칸 모두 카드 세로 가운데 · 체크 18 → 24px(오른쪽 12px 고정) · 글은 체크 칸만큼 비운다 */
-
-
-
-
-
 
 /* ★ R068 (찬종 10-26 ② "사진이 잘리거나 특정 부분만 확대돼 보이는 것이 있다") — 미니게임 사진은 잘라내지 않는다:
    contain + 어두운 레터박스(세로 · 가로 사진 모두 전체가 보임 · 공개 화면도 같음). 원인 = 어느 쪽? 카드 사진이 4:3 cover 였다.
@@ -9793,63 +9749,14 @@ button.preset.shake {
 }
 /* ★ R101 — 단계 줄(① 설명 → ② 토론 → ③ 투표 → ④ 변론 → ⑤ 결과) · 지금 할 일 · 토론 칸 — 기존 칩 · 강조 토큰 그대로 */
 
-
-
-
-
-
-
-
-
 .liar-left {
   font-weight: 900;
   color: var(--accent);
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* ★ R091 (D-348) — 이의제기 버튼 · 공개 줄 */
 
-
-
-
-
-
 /* ★ R087 (D-344) — 큰 줄(지금 설명 · 변론) · 설명칸 · 이름만 순서 줄 · 설명 기록 패널 · 바퀴 */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 .set-note {
   margin: -2px 0 4px;
@@ -9861,111 +9768,20 @@ button.preset.shake {
    ★★★ R083 — 캐치마인드 (D-340) — 판 자리 = 정사각 캔버스 · 채팅 높이를 줄여 자리 확보(찬종 ⑵)
    캔버스 바탕은 모든 테마에서 흰색(색 4 가 늘 같은 뜻) · 상태는 글자 + 기호(✓ 맞힘 · ✎ 출제자 — D-324)
    ============================================================================= */
-.draw-card {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-height: 0;
-}
-.draw-who {
-  font-size: 0.95rem;
-}
-.draw-word {
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 6px;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.02rem;
-}
-.draw-keyword {
-  color: var(--accent);
-  font-size: 1.2rem;
-}
-.draw-mine-ok {
-  color: var(--ok);
-  font-weight: 800;
-}
+
 /* ★ R087 (D-344 · 찬종 "그림판 크기를 좀 더") — 자리(wrap)가 정하고 캔버스는 그 정사각 최대(DrawStage ResizeObserver · 인라인 크기)
    PC: 채팅을 옆으로 · 캔버스 옆에 도구 세로 줄 / 모바일: 화면 너비 전체(wrap 정사각) · 도구는 아래 한 줄 · 채팅 2줄 */
-.draw-body {
-  flex: 1 1 auto;
-  min-height: 0;
-  display: flex;
-  gap: 8px;
-}
-.draw-wrap {
-  position: relative;
-  flex: 1 1 auto;
-  min-width: 0;
-  min-height: 0;
-}
-.draw-canvas {
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  width: 100%;
-  aspect-ratio: 1;
-  background: #ffffff;
-  border-radius: 12px;
-  border: 2px solid color-mix(in srgb, var(--text-dim) 40%, transparent);
-  touch-action: none;
-  display: block;
-}
-.draw-canvas.can {
-  cursor: crosshair;
-}
-.draw-head .draw-word {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 2px 6px;
-  align-items: center;
-}
+
 /* 옆 기둥(PC) — 도구 2열 · 맞힌 사람 세로
    ★ R095 — 색 팝업이 기둥 밖(그림 위)으로 나와야 해서 기둥은 overflow 보임 · 긴 목록(맞힌 사람)만 제 칸에서 밀린다 · 도구 한 줄 5칸이라 124 → 168px */
-.draw-side {
-  flex: 0 0 auto;
-  width: 168px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-height: 0;
-  overflow: visible;
-}
-.draw-tools {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  grid-auto-rows: min-content;
-  gap: 4px;
-  align-content: start;
-}
+
+
 /* ★ R089 — 6칸 격자 · ★ R095 — 도구 줄(아이콘 4 + 색 점) · 굵기 · 되돌리기 줄 = 한 줄씩 · 힌트 = 2칸씩 */
-.draw-tools > .draw-hint-btn {
-  grid-column: span 2;
-  padding: 2px 0;
-  font-size: 0.78rem;
-}
-.draw-tools .draw-tool {
-  padding: 2px 2px;
-  min-height: 28px;
-  font-size: 0.8rem;
-}
+
+
 /* ★ R101 — 포기(출제자 · 힌트 아래 한 줄 · 기존 도구 버튼 꼴 + 주의 색 글자) */
-.draw-tools > .draw-giveup {
-  grid-column: 1 / -1;
-  margin-top: 4px;
-  color: var(--bad);
-  font-weight: 800;
-}
-.draw-gaveup {
-  font-weight: 800;
-  color: var(--bad);
-}
-.draw-tool-label,
-.draw-widths,
-.draw-toolrow,
-.draw-editrow {
+
+.draw-widths{
   grid-column: 1 / -1;
 }
 /* ★ R089 (D-346) — 굵기 5 · 팔레트 12(4 × 3) · 세부 색 + 최근 4 */
@@ -10003,11 +9819,7 @@ button.preset.shake {
   border-radius: 50%;
   background: var(--text);
 }
-.draw-color .draw-swatch {
-  width: 16px;
-  height: 16px;
-  border: 1px solid color-mix(in srgb, var(--text-dim) 50%, transparent);
-}
+
 .draw-color-custom input {
   width: 20px;
   height: 20px;
@@ -10016,76 +9828,7 @@ button.preset.shake {
   background: none;
   cursor: pointer;
 }
-.draw-canvas.can.tool-fill,
-.draw-canvas.can.tool-pick {
-  cursor: cell;
-}
-.draw-tool-label {
-  margin-top: 4px;
-  font-size: 0.78rem;
-  font-weight: 800;
-  text-align: center;
-}
-.draw-side .draw-solved {
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-start;
-  gap: 2px;
-  flex: 0 1 auto;
-  min-height: 0;
-  overflow-y: auto;
-}
-.draw-tool:disabled {
-  opacity: 0.55;
-  cursor: default;
-}
-.draw-hints {
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 8px;
-  justify-content: center;
-}
-.draw-hint-chip {
-  padding: 2px 10px;
-  border-radius: 999px;
-  border: 2px solid var(--accent);
-  font-size: 0.92rem;
-}
-.draw-hint-chip strong {
-  letter-spacing: 0.08em;
-}
-.draw-tool {
-  min-height: 34px;
-  padding: 4px 10px;
-  border-radius: 10px;
-  background: var(--surface-2);
-  border: 2px solid transparent;
-  font: inherit;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: inherit;
-  cursor: pointer;
-}
-.draw-tool.on {
-  border-color: var(--accent);
-}
-.draw-swatch {
-  display: inline-block;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  vertical-align: middle;
-}
-.draw-solved {
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 12px;
-  justify-content: center;
-  font-size: 0.9rem;
-  font-weight: 700;
-}
+
 /* ★ R094 (D-351 · 찬종 #125 "채팅창을 전반적으로 약간 줄이고 문제창을 넓게") — PC 퀴즈 문제 · 정답 공개 때
    문제 칸이 가운데 열 높이의 반 이상(예전엔 글 높이만 · 2560 에서 문제 309 : 채팅 926) · 남는 높이는 지문 위아래로 나눠 지문이 칸 한가운데 ·
    채팅은 나머지(아래 끝 120px 그대로) · 휴대폰(1열)은 그대로 */
@@ -10138,130 +9881,16 @@ button.preset.shake {
   flex-direction: column;
   gap: 8px;
 }
-:where(.ui-pc) .room[data-state='DRAW'] .center-main > .draw-card {
-  flex: 1 1 auto;
-}
+
 :where(.ui-pc) .room[data-state='DRAW'] .chat-card {
   flex: 0 0 clamp(230px, 20vw, 340px);
   min-height: 0;
 }
-/* 모바일: 캔버스 = 화면 너비 전체(정사각) · 도구 아래 한 줄 · 채팅 2줄 */
-:where(.ui-mobile) .room[data-state='DRAW'] .draw-body {
-  flex-direction: column;
-}
-:where(.ui-mobile) .room[data-state='DRAW'] .draw-wrap {
-  flex: none;
-  width: 100%;
-  aspect-ratio: 1;
-}
-:where(.ui-mobile) .room[data-state='DRAW'] .draw-side {
-  width: auto;
-  overflow: visible;
-  gap: 6px;
-}
-:where(.ui-mobile) .room[data-state='DRAW'] .draw-tools {
-  display: flex;
-  flex-direction: row;
-  /* ★ R089 — 도구가 늘어 두 줄 이상 허용 */
-  flex-wrap: wrap;
-  gap: 4px;
-  overflow-x: visible;
-}
-:where(.ui-mobile) .room[data-state='DRAW'] .draw-palette {
-  grid-template-columns: repeat(12, 1fr);
-  flex: 1 1 100%;
-}
-:where(.ui-mobile) .room[data-state='DRAW'] .draw-widths,
-:where(.ui-mobile) .room[data-state='DRAW'] .draw-custom {
-  flex: none;
-}
-:where(.ui-mobile) .room[data-state='DRAW'] .draw-tools .draw-tool {
-  flex: none;
-}
-:where(.ui-mobile) .room[data-state='DRAW'] .draw-tool-label {
-  display: none;
-}
-:where(.ui-mobile) .room[data-state='DRAW'] .draw-side .draw-solved {
-  flex-direction: row;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 2px 12px;
-}
-:where(.ui-mobile) .room[data-state='DRAW'] .chat-card {
-  flex: none;
-  min-height: 0;
-}
-:where(.ui-mobile) .room[data-state='DRAW'] .chat-wrap,
-:where(.ui-mobile) .room[data-state='DRAW'] .chat-log {
-  flex: none;
-  height: 60px;
-}
-@media (max-width: 520px) {
-  /* 도구 띠 한 줄(넘치면 옆으로 밀기) · 도움말 줄 숨김 */
-  .draw-tools {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    justify-content: flex-start;
-  }
-  .draw-tool {
-    flex: none;
-    min-height: 30px;
-    padding: 2px 6px;
-    font-size: 0.75rem;
-  }
-  .draw-swatch {
-    width: 14px;
-    height: 14px;
-  }
-  
-}
-
 /* ★★ R095 (D-352 · 찬종 #116 "페인트통 이런 식이 아니라 아이콘으로 · 팔레트 고르는 버튼은 너무 동떨어져 있고 팔레트판이라는 표시가 안 나")
    도구 = 앱 아이콘 세트(Lucide · 선 굵기 2) 정사각 버튼 · 고른 도구 = 기존 .on(강조 테두리) · 지금 색 = 도구 줄 끝 큰 점 하나 →
    누르면 그 밑 팝업 하나(12색 · 세부 색 · 최근 4) — 앱의 떠 있는 작은 창(.invite-pop · .infotip-pop)과 같은 바탕 · 테두리 · 둥근 정도 · 그림자 */
 /* 앱 기본 button 의 margin-top 14px 를 도구 칸 안에서는 0(옛 .draw-tools > .draw-tool 규칙을 칸 전체로) */
-.draw-tools button {
-  margin: 0;
-}
-.draw-toolrow,
-.draw-editrow {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 4px;
-}
-.draw-editrow {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-.draw-tools .draw-tool.draw-ico {
-  display: inline-grid;
-  place-items: center;
-  min-height: 34px;
-  padding: 0;
-  font-size: 1.2rem;
-  line-height: 1;
-}
-.draw-color-dot {
-  display: inline-grid;
-  place-items: center;
-  min-height: 34px;
-  padding: 0;
-  border-radius: 10px;
-  background: var(--surface-2);
-  border: 2px solid transparent;
-  cursor: pointer;
-  font: inherit;
-}
-.draw-color-dot.open {
-  border-color: var(--accent);
-}
-.draw-color-dot .draw-swatch {
-  width: 22px;
-  height: 22px;
-  border: 2px solid var(--surface);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--text-dim) 60%, transparent);
-}
+
 .draw-color-pop {
   position: absolute;
   top: calc(100% + 6px);
@@ -10283,10 +9912,7 @@ button.preset.shake {
   height: 28px;
   min-width: 0;
 }
-.draw-color-pop .draw-color .draw-swatch {
-  width: 18px;
-  height: 18px;
-}
+
 .draw-color-pop .draw-custom {
   justify-content: flex-start;
   gap: 4px;
@@ -10302,18 +9928,8 @@ button.preset.shake {
 .draw-color-pop .draw-color[data-draw-recent] {
   width: 28px;
 }
-:where(.ui-mobile) .room[data-state='DRAW'] .draw-toolrow {
-  flex: none;
-  grid-template-columns: repeat(5, 38px);
-}
-:where(.ui-mobile) .room[data-state='DRAW'] .draw-editrow {
-  flex: none;
-  grid-template-columns: repeat(3, 38px);
-}
-:where(.ui-mobile) .room[data-state='DRAW'] .draw-color-pop {
-  right: auto;
-  left: 0;
-}
+
+
 :where(.ui-mobile) .room[data-state='DRAW'] .draw-color-pop .draw-palette {
   grid-template-columns: repeat(6, 1fr);
   flex: none;
@@ -10720,9 +10336,7 @@ button.preset.shake {
 }
 
 /* ★ R088 — 캐치마인드 공개 난이도(작게) */
-.draw-diff {
-  font-size: 0.78rem;
-}
+
 
 /* ★ R090 (D-347) — 제시어 주제 고르기(라이어 · 캐치마인드) — 접히는 한 묶음 · 화면을 밀지 않게 목록은 높이 상한 */
 .topic-pick {
@@ -10923,13 +10537,6 @@ button.preset.shake {
 }
 /* 결과 — 곡별 한 줄 */
 
-
-
-
-
-
-
-
 /* ★★★ R135 L-2 (gpt 2 — 닉네임 10자 + 응답 시간이 폭을 다 써 곡명 · 가수명이 일찍 잘림) — 정답자 칸은 폭의 36% 까지 · 이름 위 · 시간 아래 두 줄 */
 
 
@@ -10994,8 +10601,6 @@ button.preset.shake {
   margin-top: 0;
   gap: 2px;
 }
-
-
 
 /* 문제 카드(R094 세로 flex) 안 부품은 줄지 않는다 — 공개 상자(overflow hidden)가 줄어 정답 · 맞힌 줄이 숨던 것(r101 두 번째 실행 · 노래 공개) → 넘치면 맞춤이 표지 · 그림을 줄인다 */
 :where(.ui-pc) .room .center-main > .question-card > * {
@@ -12333,162 +11938,9 @@ button.pop-back {
   display: flex;
   flex-direction: column;
 }
-:where(.ui-mobile) .room[data-state='DRAW'] .center-main > .draw-card,
-:where(.ui-mobile) .room[data-state='DRAW'] .draw-body {
-  flex: 0 1 auto;
-  min-height: 0;
-}
-:where(.ui-mobile) .room[data-state='DRAW'] .draw-wrap {
-  flex: 0 1 auto;
-  width: 100%;
-  aspect-ratio: 1;
-  /* DrawStage 의 캔버스 바닥(160)과 같다 — 더 작게는 그림이 안 된다 */
-  min-height: 160px;
-}
-/* 채팅: 남는 자리를 받는다 · 바닥 = 입력 줄 + 두 줄 */
-:where(.ui-mobile) .room[data-state='DRAW'] .chat-card {
-  flex: 1 0 auto;
-  display: flex;
-  flex-direction: column;
-}
-:where(.ui-mobile) .room[data-state='DRAW'] .chat-wrap,
-:where(.ui-mobile) .room[data-state='DRAW'] .chat-log {
-  flex: 1 1 0;
-  height: auto;
-  min-height: 0;
-}
-:where(.ui-mobile) .room[data-state='DRAW'] .chat-wrap {
-  min-height: calc(2 * var(--draw-chat-line, 29px) + 16px);
-}
-/* 도구 한 줄(휴대폰 · compact): 펜 · 지우개 · 색 · 굵기 · 되돌리기 · [⋯] — 누르는 것 40 · 사이 8(docs/26 5절) · 옛 "좁은 폭 도구 띠 옆으로 밀기"(max-width 520 · overflow-x auto)는 작은 칸을 잘라 낸다 → 보임 */
-:where(.ui-mobile) .room[data-state='DRAW'] .draw-tools.draw-tools-compact {
-  display: block;
-  overflow: visible;
-}
-:where(.ui-mobile) .room[data-state='DRAW'] .draw-tools-compact .draw-toolrow {
-  display: grid;
-  grid-template-columns: repeat(6, 40px);
-  justify-content: center;
-  gap: 8px;
-}
-:where(.ui-mobile) .room[data-state='DRAW'] .draw-tools-compact .draw-tool.draw-ico,
-:where(.ui-mobile) .room[data-state='DRAW'] .draw-tools-compact .draw-color-dot {
-  width: 40px;
-  min-height: 40px;
-  height: 40px;
-}
-:where(.ui-mobile) .room[data-state='DRAW'] .draw-tools-compact .draw-width-btn.open,
-:where(.ui-mobile) .room[data-state='DRAW'] .draw-tools-compact .draw-more-btn.open {
-  border-color: var(--accent);
-}
-/* 작은 칸(색 · 굵기 · ⋯)은 도구 줄 위로 열린다(채팅을 덮지 않고 잠깐 그림 위에) */
-:where(.ui-mobile) .room[data-state='DRAW'] .draw-tools-compact .draw-color-pop {
-  top: auto;
-  bottom: calc(100% + 8px);
-  left: 50%;
-  right: auto;
-  width: min(296px, calc(100vw - 32px));
-  margin-left: calc(min(296px, calc(100vw - 32px)) / -2);
-  gap: 8px;
-}
-:where(.ui-mobile) .room[data-state='DRAW'] .draw-tools-compact .draw-color-pop .draw-palette {
-  grid-template-columns: repeat(6, 40px);
-  justify-content: space-between;
-  gap: 8px;
-}
-:where(.ui-mobile) .room[data-state='DRAW'] .draw-tools-compact .draw-color-pop .draw-color {
-  width: 40px;
-  height: 40px;
-}
-:where(.ui-mobile) .room[data-state='DRAW'] .draw-tools-compact .draw-color-pop .draw-custom {
-  gap: 8px;
-  flex-wrap: wrap;
-}
-:where(.ui-mobile) .room[data-state='DRAW'] .draw-tools-compact .draw-color-pop .draw-color-custom {
-  width: auto;
-  min-height: 40px;
-}
-:where(.ui-mobile) .room[data-state='DRAW'] .draw-tools-compact .draw-width-pop .draw-widths {
-  display: grid;
-  grid-template-columns: repeat(5, 40px);
-  justify-content: space-between;
-  gap: 8px;
-}
-:where(.ui-mobile) .room[data-state='DRAW'] .draw-tools-compact .draw-width-pop .draw-width {
-  width: 40px;
-  height: 40px;
-}
-:where(.ui-mobile) .room[data-state='DRAW'] .draw-more-row {
-  display: grid;
-  grid-template-columns: repeat(4, 40px);
-  justify-content: space-between;
-  gap: 8px;
-}
-:where(.ui-mobile) .room[data-state='DRAW'] .draw-more-row.draw-more-hints {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-:where(.ui-mobile) .room[data-state='DRAW'] .draw-tools-compact .draw-more-pop .draw-tool {
-  min-height: 40px;
-  height: 40px;
-  margin: 0;
-}
-:where(.ui-mobile) .room[data-state='DRAW'] .draw-more-label {
-  font-size: 0.78rem;
-  font-weight: 800;
-}
-:where(.ui-mobile) .room[data-state='DRAW'] .draw-tools-compact .draw-more-pop .draw-giveup {
-  width: 100%;
-}
-/* 다른 제시어(휴대폰): 아이콘 + 값 — 머리 줄 안 · 40 */
-.draw-head .draw-reroll {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  min-width: 40px;
-  height: 40px;
-  min-height: 40px;
-  margin: 0;
-  padding: 0 6px;
-  font-size: 1.05rem;
-}
-.draw-head .draw-reroll-cost {
-  font-size: 0.78rem;
-  font-weight: 800;
-}
-/* 낮은 휴대폰: 머리 줄 한 줄 — 판 · 그리는 사람 · 그릴 것(제시어) · 남은 시간(늘 보임) · 배지와 주제는 숨김(주제는 공개되면 힌트 칸 · 제시어 title) */
-@media (max-height: 760px) {
-  :where(.ui-mobile) .room[data-state='DRAW'] .draw-head {
-    flex-wrap: nowrap;
-    min-width: 0;
-    white-space: nowrap;
-  }
-  :where(.ui-mobile) .room[data-state='DRAW'] .draw-head .draw-badge,
-  :where(.ui-mobile) .room[data-state='DRAW'] .draw-head .draw-topic-part {
-    display: none;
-  }
-  :where(.ui-mobile) .room[data-state='DRAW'] .draw-head .draw-word {
-    flex: 0 1 auto;
-    min-width: 0;
-    flex-wrap: nowrap;
-  }
-  :where(.ui-mobile) .room[data-state='DRAW'] .draw-head .draw-who {
-    flex: 0 1 auto;
-    min-width: 2.5em;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  /* 그리는 사람 자신에게는 "✎ 내 이름" 대신 제시어가 주인공(이름은 title) */
-  :where(.ui-mobile) .room[data-state='DRAW'] .draw-card:has([data-draw-tools]) .draw-head .draw-who,
-  :where(.ui-mobile) .room[data-state='DRAW'] .draw-card.draw-reveal .draw-head .draw-who {
-    display: none;
-  }
-  :where(.ui-mobile) .room[data-state='DRAW'] .draw-head .liar-left,
-  :where(.ui-mobile) .room[data-state='DRAW'] .draw-head .draw-keyword,
-  :where(.ui-mobile) .room[data-state='DRAW'] .draw-head .liar-round {
-    flex: none;
-  }
-}
+
+
+
 
 /* =============================================================================
    ★★ R134 B · C — 미니게임 판 휴대폰 틀 하나(브리프 B-2 "판 25가지에 같은 틀이 있으면 틀에서 한 번에" · 찬종 11-25 "뒤에서 덧대지 말고 원천에서")
@@ -13040,107 +12492,24 @@ button.pop-back {
 :where(.ui-mobile) .room[data-state='DRAW'] .center-main {
   flex: 1 1 0;
 }
-:where(.ui-mobile) .room[data-state='DRAW'] .center-main > .draw-card {
-  flex: 1 1 0;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-:where(.ui-mobile) .room[data-state='DRAW'] .draw-body {
-  flex: 1 1 0;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-:where(.ui-mobile) .room[data-state='DRAW'] .draw-wrap {
-  flex: 1 1 0;
-  width: 100%;
-  aspect-ratio: auto;
-  min-height: 160px;
-  max-height: calc(100vw - 30px);
-}
+
 :where(.ui-mobile) .room[data-state='DRAW'] .chat-card {
   flex: 0 0 auto;
 }
 :where(.ui-mobile) .room[data-state='DRAW'] .chat-card .chat-wrap {
   display: none;
 }
-:where(.ui-mobile) .room[data-state='DRAW'] .draw-head {
-  flex-wrap: nowrap;
-  min-width: 0;
-  white-space: nowrap;
-}
-:where(.ui-mobile) .room[data-state='DRAW'] .draw-head .draw-badge,
-:where(.ui-mobile) .room[data-state='DRAW'] .draw-head .draw-topic-part,
-:where(.ui-mobile) .room[data-state='DRAW'] .draw-head .draw-tip {
-  display: none;
-}
-.draw-hints-inline {
-  display: inline-flex;
-  flex-wrap: nowrap;
-  gap: 4px;
-  min-width: 0;
-  overflow: hidden;
-}
-.draw-hints-inline .draw-hint-chip {
-  flex: none;
-  padding: 1px 8px;
-  font-size: 0.78rem;
-}
-.draw-hints-inline .hint-tag {
-  display: none;
-}
-:where(.ui-mobile) .room[data-state='DRAW'] .draw-head .liar-left {
-  font-size: 1.15rem;
-}
-/* 말풍선 두 줄 — 그림판 아래쪽 위(누름은 그림판으로) · 5초 보이고 1초 동안 옅어짐 */
-.draw-bubbles {
-  position: absolute;
-  left: 6px;
-  right: 6px;
-  bottom: 6px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
-  pointer-events: none;
-  z-index: 2;
-}
-.draw-bubble {
-  max-width: 100%;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: var(--surface);
-  box-shadow: var(--shadow);
-  font-size: 0.82rem;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  animation: draw-bubble 6s linear forwards;
-}
-@keyframes draw-bubble { 0%, 83% { opacity: 0.95; } 100% { opacity: 0; } }
-:where(.ui-mobile) .room[data-state='DRAW'] .draw-solved {
-  margin: 0;
-  font-size: 0.78rem;
-}
+
 .draw-chat-log { max-height: 50dvh; overflow-y: auto; }
 /* 키보드(kb-fit): 그림판이 줄어 키보드 위에 머리 줄 + 그림판 + 입력 줄이 다 보인다 */
 :where(.ui-mobile) .room.kb-fit[data-state='DRAW'] .center-main { flex: 1 1 0; }
 :where(.ui-mobile) .room.kb-fit[data-state='DRAW'] .chat-card { flex: 0 0 auto; }
-:where(.ui-mobile) .room.kb-fit[data-state='DRAW'] .draw-wrap { min-height: 120px; }
+
 /* 폭 가득 정사각(360 폭에서 약 330) — 휴대폰 캐치 방 · 판 카드 둘레를 줄인다 · 맞히는 사람 머리 줄은 힌트 알약이 있으면 그리는 사람 이름을 접는다(D-1) */
 :where(.ui-mobile) .room[data-state='DRAW'] { padding-left: 6px; padding-right: 6px; }
-:where(.ui-mobile) .room[data-state='DRAW'] .center-main > .draw-card { padding: 6px; }
-:where(.ui-mobile) .room[data-state='DRAW'] .draw-head:has(.draw-hints-inline) .draw-who { display: none; }
-:where(.ui-mobile) .room[data-state='DRAW'] .center-main > .draw-card { --pad-card: 6px; }
+
 /* 휴대폰 캐치: 위 막대 상태 알약(캐치마인드)은 판 머리 줄이 말한다 — 방 이름 자리를 돌려준다(💬 단추가 늘어서) */
 :where(.ui-mobile) .room[data-state='DRAW'] .room-head .state-pill { display: none; }
-/* 그리는 사람은 제시어가 주인공 — "그릴 것" 글 · 힌트 알약(자기가 공개한 것)은 접는다 */
-:where(.ui-mobile) .room[data-state='DRAW'] .draw-head .draw-kw-label { display: none; }
-:where(.ui-mobile) .room[data-state='DRAW'] .draw-card:has([data-draw-tools]) .draw-hints-inline { display: none; }
-:where(.ui-mobile) .room[data-state='DRAW'] .draw-head > * { flex-shrink: 0; }
-:where(.ui-mobile) .room[data-state='DRAW'] .draw-head > .draw-hints-inline { flex-shrink: 1; }
 /* 폭 가득 — 휴대폰 캐치 방은 바깥 여백도 줄인다(360 폭 그림판 ≈ 330) */
 :where(.ui-mobile) .wrap:has(.room[data-state='DRAW']) { padding-left: 2px; padding-right: 2px; }
 
@@ -13358,3 +12727,181 @@ button.send-btn.liar-send { background: var(--accent-2); border-color: var(--acc
 :where(.ui-mobile) .room[data-state='LIAR'] .center-main { flex: 1 1 auto; }
 :where(.ui-mobile) .room[data-state='LIAR'] { --liar-line: 24px; } /* 잰 값: 한 줄 = 글 21 + 위아래 2 + 여유 */
 :where(.ui-mobile) .room[data-state='LIAR'] .chat-wrap { flex-basis: calc(var(--liar-line) * 3 + 22px); min-height: calc(var(--liar-line) * 3 + 22px); } /* 잰 값: 84 에서 온전한 줄 2(맨 위 줄이 반쯤 걸침) → +10 */
+
+/* =============================================================================
+   ★★★ R139 2-D — 캐치마인드 화면(최종본 catch-final.html F1~F8) — 있는 토큰 · 부품만
+   카드 = 머리 줄(3칸 격자 — 가운데 제시어가 정확히 한가운데) · 시간 막대 · 힌트 띠(늘 같은 높이) · 그림판(정사각 · 한 변은 DrawStage 가 잼) · 도구 줄(그림 아래 가운데)
+   세로 간격: space-evenly — 덩어리 사이와 위아래 끝이 같은 비율(그림판 한 변 = 남는 높이 − 최소 간격 × (덩어리 + 1))
+   ============================================================================= */
+.draw-card { --draw-min-gap: 8px; position: relative; display: flex; flex-direction: column; justify-content: space-evenly; align-items: stretch; gap: 0; min-height: 0; flex: 1 1 auto; overflow: hidden; }
+:where(.ui-mobile) .draw-card { --draw-min-gap: 6px; --pad-card: 10px; }
+.draw-head { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; min-height: 40px; }
+.draw-head-l { display: inline-flex; align-items: center; gap: 6px; min-width: 0; justify-self: start; }
+.draw-head-c { display: inline-flex; align-items: center; justify-content: center; min-width: 0; justify-self: center; }
+.draw-head-r { display: inline-flex; align-items: center; gap: 8px; justify-self: end; }
+.draw-round { font-weight: 800; color: var(--text-dim); }
+.draw-mine-chip { display: inline-flex; align-items: center; padding: 1px 8px; border-radius: 99px; background: var(--accent-2, #ec4899); color: #fff; font-size: 0.72rem; font-weight: 800; }
+.draw-left { font-weight: 900; font-size: 1.15rem; color: var(--accent); }
+.draw-left small { font-size: 0.7em; margin-left: 1px; }
+.draw-giveup { display: inline-flex; align-items: center; gap: 4px; margin: 0; min-height: 32px; }
+.draw-kw-center { display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
+.draw-keyword { color: var(--accent); font-weight: 900; font-size: 1.3rem; line-height: 1.15; text-align: center; word-break: keep-all; overflow-wrap: anywhere; }
+.draw-keyword.kw-l { font-size: 1.08rem; }
+.draw-keyword.kw-xl { font-size: 0.9rem; max-width: 12em; }
+.draw-who { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; white-space: nowrap; }
+.draw-who svg { width: 16px; height: 16px; color: var(--text-dim); }
+/* 다른 제시어 — 보이는 28 · 누르는 44 · 값 딱지는 모서리(값이 바뀌어도 단추 크기 · 옆 글 자리 그대로) */
+.draw-reroll-slot { position: relative; display: inline-flex; width: 28px; height: 28px; flex: none; }
+.draw-reroll { position: relative; margin: 0; padding: 0; width: 28px; height: 28px; min-height: 0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--surface-2); color: var(--text-dim); border: var(--bw) solid var(--border); box-shadow: none; }
+.draw-reroll::before { content: ''; position: absolute; inset: -8px; }
+.draw-reroll svg { width: 15px; height: 15px; }
+.draw-reroll-cost { position: absolute; right: -10px; bottom: -8px; padding: 0 4px; border-radius: 99px; background: var(--accent); color: #fff; font-size: 0.6rem; font-weight: 900; line-height: 1.5; white-space: nowrap; pointer-events: none; }
+.draw-reroll[data-cost='0'] .draw-reroll-cost { background: var(--good); }
+.draw-reroll.short { opacity: 0.45; filter: grayscale(1); }
+.draw-reroll.short .draw-reroll-cost { background: var(--text-dim); }
+.draw-reroll.shake { opacity: 1; filter: none; color: var(--bad); border-color: var(--bad); animation: draw-shake 0.4s ease; }
+.draw-reroll.shake .draw-reroll-cost { background: var(--bad); }
+@keyframes draw-shake { 0%, 100% { transform: none; } 20%, 60% { transform: translateX(-3px); } 40%, 80% { transform: translateX(3px); } }
+.draw-short-note { position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); z-index: 30; display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: 99px; background: var(--surface); color: var(--bad); border: var(--bw) solid var(--bad); font-size: 0.75rem; font-weight: 800; white-space: nowrap; box-shadow: var(--shadow-pop); }
+.draw-short-note svg { width: 13px; height: 13px; }
+.draw-timebar { margin: 0; }
+/* 힌트 띠 — 늘 같은 높이 · 내용 가운데 */
+.draw-hintband { display: flex; align-items: center; justify-content: center; gap: 6px; height: 44px; padding: 0 8px; border-radius: var(--radius-sm); background: var(--accent-soft, var(--surface-2)); border: var(--bw) solid var(--accent-line, var(--border)); min-width: 0; overflow: hidden; }
+.draw-hintband.giver { justify-content: space-evenly; gap: 6px; padding: 0 6px; }
+.draw-hint-btn { flex: 1 1 0; max-width: 150px; margin: 0; min-height: 34px; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; border-radius: 99px; background: var(--surface); color: var(--text); border: var(--bw) solid var(--border); font-weight: 800; font-size: 0.85rem; box-shadow: none; }
+.draw-hint-btn svg { width: 15px; height: 15px; color: var(--accent); }
+.draw-hint-btn.used { background: transparent; border-style: dashed; color: var(--text-dim); }
+.draw-hint-btn.used svg { color: var(--good); }
+.draw-hint-none { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; }
+.draw-hint-none svg { width: 15px; height: 15px; }
+.draw-topic-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: 99px; background: var(--surface); border: var(--bw) solid var(--border); font-size: 0.8rem; white-space: nowrap; }
+.draw-boxes { display: inline-flex; align-items: center; gap: 3px; min-width: 0; }
+.draw-box { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 26px; border-radius: 6px; background: var(--surface); border: var(--bw) solid var(--border); font-weight: 900; font-size: 0.85rem; }
+.draw-box-gap { width: 6px; }
+:where(.ui-mobile) .draw-boxes:has(.draw-box:nth-child(7)) .draw-box { width: 18px; }
+.draw-hint-more { margin: 0; min-height: 34px; display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; border-radius: 99px; background: var(--surface); border: var(--bw) solid var(--border); color: var(--text); box-shadow: none; font-size: 0.82rem; }
+.draw-hint-more svg { width: 14px; height: 14px; }
+.draw-hint-ini { letter-spacing: 1px; color: var(--text-dim); }
+.draw-hint-full { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 6px 0 12px; }
+.draw-hint-full .draw-boxes { flex-wrap: wrap; justify-content: center; max-width: 260px; row-gap: 6px; }
+/* 그림판 */
+.draw-wrap { position: relative; align-self: center; flex: none; overflow: hidden; border-radius: var(--radius-sm); border: var(--bw) solid var(--border); background: #fff; box-sizing: content-box; }
+.draw-canvas { display: block; background: #fff; touch-action: none; transform-origin: 0 0; }
+.draw-canvas.can { cursor: crosshair; }
+.draw-canvas.can.tool-fill { cursor: cell; }
+.draw-zoom-badge { position: absolute; left: 8px; top: 8px; z-index: 5; padding: 2px 8px; border-radius: 99px; background: rgba(40, 40, 60, 0.72); color: #fff; font-weight: 900; font-size: 0.75rem; pointer-events: none; }
+.draw-zoom-reset { position: absolute; right: 6px; top: 6px; z-index: 5; margin: 0; min-height: 44px; padding: 0 12px; display: inline-flex; align-items: center; gap: 4px; border-radius: 99px; background: var(--surface); color: var(--text); border: var(--bw) solid var(--border); box-shadow: var(--shadow-pop); font-weight: 800; font-size: 0.8rem; }
+.draw-zoom-reset svg { width: 14px; height: 14px; }
+/* 말풍선(휴대폰) — 맞히는 사람 왼쪽 아래 4줄(누르면 지난 채팅) · 그리는 사람 왼쪽 위 3줄(반투명 · 손길은 그림판으로) · 한 줄 4초 뒤 0.4초 옅어짐 */
+.draw-bubbles { position: absolute; left: 6px; bottom: 6px; z-index: 4; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; max-width: calc(100% - 12px); cursor: pointer; }
+.draw-bubbles.top { top: 6px; bottom: auto; pointer-events: none; cursor: default; }
+.draw-bubble { max-width: 100%; padding: 2px 8px; border-radius: 10px; background: rgba(255, 255, 255, 0.92); border: 1px solid var(--border); font-size: 0.75rem; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: var(--shadow); animation: draw-bubble-out 0.4s ease forwards; }
+.draw-bubbles.top .draw-bubble { background: rgba(255, 255, 255, 0.7); }
+.draw-bubble b { font-weight: 800; margin-right: 2px; }
+@keyframes draw-bubble-out { to { opacity: 0; } }
+/* 차례 알림(내 차례 크게 · 남은 작게) · 제시어 바꿈 알림 */
+.draw-turn-pane { position: absolute; inset: 0; z-index: 6; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.draw-turn-pane.other { align-items: flex-start; padding-top: 14px; }
+.draw-turn-card { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 16px 26px; border-radius: var(--radius); background: linear-gradient(160deg, #fff6fb, #f1fbf6); border: 2px solid var(--accent-2, #f9a8d4); box-shadow: var(--shadow-pop); animation: pop-in var(--pop-dur) var(--ease-pop); }
+.draw-turn-card b { font-size: 1.7rem; font-weight: 900; }
+.draw-turn-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px; border-radius: 99px; background: var(--surface); border: var(--bw) solid var(--border); box-shadow: var(--shadow-pop); font-weight: 800; animation: pop-in var(--pop-dur) var(--ease-pop); }
+/* 정답 알림 — 그림판 전체가 바뀜 */
+.draw-reveal-pane { position: absolute; inset: 0; z-index: 7; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 10px; background: linear-gradient(170deg, #fff6fb, #effbf5); border: 2px solid var(--accent-2, #f9a8d4); border-radius: inherit; animation: pop-in var(--pop-dur) var(--ease-pop); }
+.draw-reveal-img { width: 34%; aspect-ratio: 1; object-fit: contain; background: #fff; border: var(--bw) solid var(--border); border-radius: var(--radius-sm); }
+.draw-reveal-title { margin: 0; font-size: 1.5rem; font-weight: 900; text-align: center; }
+.draw-reveal-kw { display: inline-flex; padding: 3px 14px; border-radius: 99px; background: var(--surface); border: var(--bw) solid var(--border); font-weight: 800; }
+.draw-reveal-pt { color: var(--good); font-weight: 900; font-size: 1.1rem; }
+.draw-next { display: inline-flex; align-items: center; gap: 4px; padding: 3px 12px; border-radius: 99px; background: var(--surface); border: var(--bw) solid var(--border); font-size: 0.8rem; color: var(--text-dim); }
+.draw-next b { font-weight: 800; }
+:where(.ui-mobile) .draw-reveal-title { font-size: 1.3rem; }
+:where(.ui-mobile) .draw-reveal-pane { gap: 4px; }
+/* 도구 줄 — 그림 아래 가운데 한 줄(PC 와 휴대폰이 같은 꼴) */
+.draw-toolrow { position: relative; display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: nowrap; }
+.draw-toolrow .draw-tool, .draw-more-grid .draw-tool { margin: 0; }
+.draw-tool.draw-ico { width: 40px; height: 40px; min-height: 0; padding: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; background: var(--surface-2); color: var(--text); border: var(--bw) solid transparent; box-shadow: none; }
+:where(.ui-pc) .draw-tool.draw-ico { width: 34px; height: 34px; border-radius: 10px; }
+.draw-tool.draw-ico svg { width: 18px; height: 18px; }
+.draw-tool.draw-ico.on, .draw-tool.draw-ico.open { border-color: var(--accent); color: var(--accent); background: var(--surface); }
+.draw-tool.draw-ico:disabled { opacity: 0.4; }
+.draw-sep { width: 1px; height: 22px; background: var(--border); flex: none; }
+.draw-color-dot { position: relative; }
+.draw-palette-ico { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; width: 18px; height: 18px; }
+.draw-palette-ico i { border-radius: 50%; }
+.draw-now-color { position: absolute; right: 3px; bottom: 3px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--border); }
+.draw-toolrow .draw-widths { display: inline-flex; gap: 4px; }
+.draw-toolrow .draw-color-pop { top: auto; bottom: calc(100% + 6px); left: 50%; right: auto; transform: translateX(-50%); }
+.draw-more-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 6px 0 12px; }
+.draw-tool.draw-ico.labelled { width: auto; height: auto; padding: 10px 4px 6px; flex-direction: column; gap: 6px; background: transparent; font-size: 0.75rem; font-weight: 700; }
+.draw-tool.draw-ico.labelled svg { width: 22px; height: 22px; padding: 9px; box-sizing: content-box; border-radius: 12px; background: var(--surface-2); }
+.draw-giveup-wide { width: 100%; margin: 0; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.draw-giveup-wide svg { width: 16px; height: 16px; }
+/* 휴대폰 방 — 판 카드가 남는 높이 · 채팅은 입력 줄만(기록 칸 없음 — 말풍선 · 💬 창) */
+:where(.ui-mobile) .room[data-state='DRAW'] .center-main { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+:where(.ui-mobile) .room[data-state='DRAW'] .chat-card { flex: 0 0 auto; }
+:where(.ui-mobile) .room[data-state='DRAW'] .chat-card .chat-wrap { display: none; }
+:where(.ui-pc) .room[data-state='DRAW'] .center-main > .draw-card { flex: 1 1 auto; }
+/* 그림왕 투표(F7) */
+.draw-king .king-title { font-size: 1.1rem; font-weight: 900; }
+.king-area { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; touch-action: pan-y; }
+.king-grid { display: grid; gap: 10px; justify-content: center; }
+:where(.ui-mobile) .king-grid { gap: 8px; }
+.king-tile { position: relative; margin: 0; padding: 2px; border-radius: 12px; background: #fff; border: 2px solid var(--border); box-shadow: none; display: inline-flex; align-items: center; justify-content: center; }
+.king-tile.on { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft, rgba(124, 92, 255, 0.25)); }
+.king-tile.own { opacity: 0.45; }
+.king-tile:disabled { cursor: default; }
+.king-thumb { display: block; border-radius: 9px; }
+.king-av { position: absolute; left: -4px; top: -4px; z-index: 2; }
+.king-av .avatar { width: 20px; height: 20px; font-size: 0.62rem; border: 2px solid var(--surface); }
+.king-own { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 1px 8px; border-radius: 99px; background: var(--surface); border: 1px solid var(--border); font-size: 0.7rem; font-weight: 800; color: var(--text-dim); white-space: nowrap; }
+.king-pager { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 28px; }
+.king-dot { margin: 0; padding: 0; min-height: 0; width: 10px; height: 10px; border-radius: 99px; background: var(--border); border: 0; box-shadow: none; display: inline-flex; align-items: center; justify-content: center; position: relative; }
+.king-dot::before { content: ''; position: absolute; inset: -12px -6px; }
+.king-dot.on { width: 26px; background: var(--accent); }
+.king-dot.picked:not(.on) { width: 18px; height: 18px; background: var(--surface); border: 2px solid var(--accent); color: var(--accent); }
+.king-dot svg { width: 11px; height: 11px; stroke-width: 3; }
+.king-arrow { margin: 0; }
+.king-foot { display: flex; justify-content: center; }
+.king-skip { position: relative; margin: 0; min-height: 44px; min-width: 9.5em; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 99px; }
+.king-skip.on { border-color: var(--accent); color: var(--accent); }
+.king-skip svg { width: 16px; height: 16px; }
+/* 결과(F8) — 그림왕 한 줄 */
+.draw-king-line { display: flex; align-items: center; gap: 10px; margin: 0; padding: 8px 14px; border-radius: var(--radius-sm); background: var(--accent-soft, var(--surface-2)); border: 2px solid var(--accent); min-width: 0; }
+.draw-king-label { display: inline-flex; align-items: center; gap: 4px; color: var(--accent); font-weight: 800; white-space: nowrap; }
+.draw-king-label svg { width: 18px; height: 18px; }
+.draw-king-who { display: inline-flex; align-items: center; gap: 6px; flex: 1 1 auto; justify-content: center; min-width: 0; }
+.draw-king-pic { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 0.85rem; }
+.draw-king-pic .king-thumb { border: 1px solid var(--border); border-radius: 6px; background: #fff; }
+.draw-king-votes { color: var(--accent); }
+/* 누르는 것: 휴대폰 40 · PC 굵기 점 30 */
+:where(.ui-mobile) .draw-hintband { height: 48px; }
+:where(.ui-mobile) .draw-hint-btn, :where(.ui-mobile) .draw-hint-more { min-height: 40px; }
+:where(.ui-pc) .draw-toolrow .draw-width { width: 30px; height: 30px; min-height: 0; }
+:where(.ui-mobile) .king-grid { gap: 5px; }
+/* 휴대폰 캐치 채팅 = 입력 줄만 — 일반 휴대폰 채팅 바닥(min-height 240)을 풀어 판 카드가 남는 높이를 받는다 */
+:where(.ui-mobile) .room[data-state='DRAW'] .chat-card { min-height: 0; }
+:where(.ui-mobile) .draw-king .draw-head-l .vote-dots { flex-wrap: nowrap; }
+.king-foot { flex-direction: column; align-items: center; gap: 8px; }
+/* 그림왕 줄 — 한 줄(닉네임은 줄이지 않고 글자 크기로 맞춤 · FitText) · 휴대폰은 여백을 줄임 */
+.draw-king-who { flex-wrap: nowrap; }
+.draw-king-nick { font-weight: 800; white-space: nowrap; min-width: 0; }
+:where(.ui-mobile) .draw-king-line { padding: 6px 10px; gap: 6px; font-size: 0.85rem; }
+:where(.ui-mobile) .draw-king-label { font-size: 0.82rem; }
+/* ★★★ R139 2-D F8 — 캐치 결과(그림왕 줄이 있음) 7명부터 휴대폰 순위는 두 줄(최종본 F8 "7명부터 휴대폰 순위는 두 줄로" · 360×600 스크롤 0) · 닉네임은 FitText 로 맞춤 */
+:where(.ui-mobile) .room .ranking.king-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: column; grid-template-rows: repeat(5, auto); gap: 3px 5px; }
+:where(.ui-mobile) .room .ranking.king-two li { min-width: 0; padding-left: 6px; padding-right: 6px; gap: 4px; }
+:where(.ui-mobile) .room .ranking.king-two li .medal { display: none; }
+:where(.ui-mobile) .room .ranking.king-two li .avatar { width: 22px; height: 22px; font-size: 0.7rem; }
+:where(.ui-mobile) .room .ranking.king-two li .score { font-size: 0.85rem; }
+/* 그림왕 줄의 제시어는 글이라 줄여도 된다(닉네임은 줄이지 않는다) */
+.draw-king-pic { min-width: 0; flex: 0 1 auto; }
+.draw-king-kw { min-width: 0; max-width: 7em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-block; vertical-align: middle; }
+.draw-king-who { flex: 1 1 auto; min-width: 4em; }
+.draw-king-label { flex: none; }
+/* 6명부터(공동 우승 이름이 여러 줄이면 6명에서도 넘쳤다 — 잰 값 10명 판에서 4명이 나가 6명 · 360×600 +24) · 그림왕 줄은 닉네임이 먼저(제시어는 짧게) */
+:where(.ui-mobile) .room .ranking.king-two { grid-template-rows: repeat(5, auto); }
+:where(.ui-mobile) .draw-king-kw { max-width: 4.5em; }
+:where(.ui-mobile) .draw-king-who { min-width: 6em; }
+/* 값 딱지는 단추 모서리에 걸친다 — 단추 밖으로 나와도 잘리지 않게 */
+.draw-reroll { overflow: visible; }
+/* ★★★ R139 2-D — PC 캐치 양옆 참여자 칸: 120 에서는 닉네임이 글자마다 줄이 바뀌고 잘렸다(1280×720 사진) → 최소 150 · 그림판 칸은 그만큼 줄어든다(그림판 한 변 = 남는 높이 기준이라 그대로) */
+:where(.ui-pc) .room[data-state='DRAW'] .stage { grid-template-columns: clamp(150px, 11vw, 220px) minmax(0, 1fr) clamp(150px, 11vw, 220px); }

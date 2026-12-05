@@ -89,7 +89,7 @@ export const BUNDLES = [
   // ★ R079 — 팀전 1차(토글 · 두 색 칸 · PC 끌기 · 6:1 · 자동 배정 · 모바일 👥 사람 카드 팀 버튼 · 세 테마 · 사무실 B/R · 판 중 막대 · 결과 팀 줄 · 넘침 0)
   { id: 'r079', stage: 'minigame', args: ['--minigame'], env: MG({ UICHECK_R079: '1', SHOT_DIR: 'r079', MG_SKIP_LAB: '1', MG_SKIP_LIVE: '1', RESOLVED_WAIT_MS: '1500' }) },
   // ★ R085 — OX 10연속(고르기 창 · 큰 O/X · 키 바꾸기 · m360 버튼 · 가장 긴 문장 넘침 · 공개 · 최종 목록 · 세 테마)
-  { id: 'r089', stage: 'minigame', args: ['--minigame'], env: MG({ UICHECK_R089: '1', SHOT_DIR: 'r089', MG_SKIP_LAB: '1', MG_SKIP_LIVE: '1' }) },
+  { id: 'r089', stage: 'minigame', args: ['--minigame'], env: MG({ DRAW_TURN_ORDER: 'join', UICHECK_R089: '1', SHOT_DIR: 'r089', MG_SKIP_LAB: '1', MG_SKIP_LIVE: '1' }) },
   // ★ R096 — 노래 맞히기 방식(설정 칩 · 표지 부채꼴 0 · 50 · 정답 뒤 100 · 15초 초성 · 가수 알림 · 공개 · 평가 · 넘기기 · 결과 · 2560 · m360 · 세 테마)
   // ★ R101 — 페이지 스크롤 0 · 채팅 보이는 줄 ≥ 6 · 판 내용 잘림 0(창 6 크기 × 화면 23 · m360 참고) — 다음 라운드들도 돌린다 · r101-before = 고치기 전 그림
   { id: 'r101', stage: 'minigame', args: ['--minigame'], env: MG({ UICHECK_R101: '1', SHOT_DIR: 'r101', MG_SKIP_LAB: '1', MG_SKIP_LIVE: '1', RESOLVED_WAIT_MS: '9000', MINIGAME_PHASE_SCALE: '0.5' }) },
@@ -98,15 +98,15 @@ export const BUNDLES = [
   { id: 'r101-before', stage: 'minigame', args: ['--minigame'], env: MG({ UICHECK_R101: '1', SHOT_DIR: 'r101-before', MG_SKIP_LAB: '1', MG_SKIP_LIVE: '1', RESOLVED_WAIT_MS: '9000', MINIGAME_PHASE_SCALE: '0.5' }) },
   { id: 'r096', stage: 'minigame', args: ['--minigame'], env: MG({ UICHECK_R096: '1', SHOT_DIR: 'r096', MG_SKIP_LAB: '1', MG_SKIP_LIVE: '1', RESOLVED_WAIT_MS: '8000' }) },
   // ★ R095 — 캐치 초성 전체 · 도구 아이콘 · 색 점 팝업 · 미니게임 판:채팅(R095_TAG=before|after)
-  { id: 'r095', stage: 'minigame', args: ['--minigame'], env: MG({ UICHECK_R095: '1', SHOT_DIR: 'r095', MG_SKIP_LAB: '1', MG_SKIP_LIVE: '1' }) },
+  { id: 'r095', stage: 'minigame', args: ['--minigame'], env: MG({ DRAW_TURN_ORDER: 'join', UICHECK_R095: '1', SHOT_DIR: 'r095', MG_SKIP_LAB: '1', MG_SKIP_LIVE: '1' }) },
   { id: 'r093', stage: 'minigame', args: ['--minigame'], env: MG({ UICHECK_R093: '1', SHOT_DIR: 'r093', MG_SKIP_LAB: '1', MG_SKIP_LIVE: '1' }) },
   { id: 'r090', stage: 'minigame', args: ['--minigame'], env: MG({ UICHECK_R090: '1', SHOT_DIR: 'r090', MG_SKIP_LAB: '1', MG_SKIP_LIVE: '1' }) },
-  { id: 'r087', stage: 'minigame', args: ['--minigame'], env: MG({ UICHECK_R087: '1', SHOT_DIR: 'r087', MG_SKIP_LAB: '1', MG_SKIP_LIVE: '1', MINIGAME_PHASE_SCALE: '2' }) },
+  { id: 'r087', stage: 'minigame', args: ['--minigame'], env: MG({ DRAW_TURN_ORDER: 'join', UICHECK_R087: '1', SHOT_DIR: 'r087', MG_SKIP_LAB: '1', MG_SKIP_LIVE: '1', MINIGAME_PHASE_SCALE: '2' }) },
   { id: 'r085', stage: 'minigame', args: ['--minigame'], env: MG({ UICHECK_R085: '1', SHOT_DIR: 'r085', MG_SKIP_LAB: '1', MG_SKIP_LIVE: '1' }) },
   // ★ R084 — 노래 둘(고르기 창 · [▶ 듣기] · audio src · ✓ 제목/가수 · 공개 카드 · 연도 바꾸기 · 재생 실패 건너뜀 · 세 테마 · m360) — 소리 자체는 검사 안 함(A111)
   { id: 'r084', stage: 'minigame', args: ['--minigame'], env: MG({ UICHECK_R084: '1', SHOT_DIR: 'r084', MG_SKIP_LAB: '1', MG_SKIP_LIVE: '1' }) },
   // ★ R083 — 캐치마인드(방식 네 버튼 · 캔버스 · 도구 · 채팅 줄임 · 마우스/손가락 선 · 정답 시스템 줄 · 공개 · 결과 · 세 테마 · m360)
-  { id: 'r083', stage: 'minigame', args: ['--minigame'], env: MG({ UICHECK_R083: '1', SHOT_DIR: 'r083', MG_SKIP_LAB: '1', MG_SKIP_LIVE: '1' }) },
+  { id: 'r083', stage: 'minigame', args: ['--minigame'], env: MG({ DRAW_TURN_ORDER: 'join', UICHECK_R083: '1', SHOT_DIR: 'r083', MG_SKIP_LAB: '1', MG_SKIP_LIVE: '1' }) },
   // ★ R081 — 순서대로(카드 번호 · 취소 · 공개) · 빙고(채우기 · 판 · 호명 띠 · 결과) · 세 테마 · m360 — 단계 시간 그대로
   { id: 'r081', stage: 'minigame', args: ['--minigame'], env: MG({ UICHECK_R081: '1', SHOT_DIR: 'r081', MG_SKIP_LAB: '1', MG_SKIP_LIVE: '1', MINIGAME_PHASE_SCALE: '1' }) },
   // ★ R080 — 미니게임 1차 셋(많이 말하기 입력 · 공개 · 못 말한 것 · 제보 버튼 · 겹치면 무효 · 객관식 · 세 테마 · m360) — 단계 시간 그대로(공개를 찍는다)

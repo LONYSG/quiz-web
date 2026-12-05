@@ -164,7 +164,7 @@ describe('R139 2-C 캐치마인드 규칙', () => {
     expect(drawKingPick(d, [])).toBeNull();
   });
 
-  it('그림왕 투표 — 판 끝에 시작 · 자기 그림 못 고름 · 한 번만 · 모두 내면 바로 끝 · 기록(표 · 그림왕) · 결과에 그림왕', () => {
+  it('그림왕 투표 — 판 끝에 시작 · 자기 그림 못 고름 · 끝나기 전 바꿈 · 모두 내면 바로 끝 · 기록(표 · 그림왕) · 결과에 그림왕', () => {
     const r = begin(3, 3);
     for (let i = 0; i < 3; i += 1) {
       line(r, `s${i}`);
@@ -181,7 +181,9 @@ describe('R139 2-C 캐치마인드 규칙', () => {
     expect(eng.drawKingVote(r, 'p0', mine('p0'))).toBe('bad');
     expect(eng.drawKingVote(r, 'p0', 99)).toBe('bad');
     expect(eng.drawKingVote(r, 'p0', other('p0'))).toBe('ok');
-    expect(eng.drawKingVote(r, 'p0', null)).toBe('bad'); // 한 번만
+    expect(eng.drawKingVote(r, 'p0', null)).toBe('ok'); // 끝나기 전에는 바꿈(건너뛰기로)
+    expect(eng.drawView(r, 'p0')!.king!.myVote).toBeNull();
+    expect(eng.drawKingVote(r, 'p0', other('p0'))).toBe('ok');
     expect(eng.drawView(r, 'p0')!.king!.myVote).toBe(other('p0'));
     expect(eng.drawView(r, 'p1')!.king!.canVote).toBe(true);
     expect(eng.drawKingVote(r, 'p1', null)).toBe('ok');
