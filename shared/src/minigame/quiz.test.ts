@@ -4,7 +4,6 @@ import { MINIGAMES } from '../minigame.js';
 import {
   QUIZ_DUMMY,
   QUIZ_SPEC,
-  countryLabel,
   formatNumberInput,
   parseNumberInput,
   pctOff,
@@ -85,23 +84,19 @@ describe('★★★ 문항 선정 — 01 12장 3단계 (모두 본 문항 제외
   it('같은 시드 = 같은 선택', () => expect(pickQuizItems(pool, P, () => false, 5, 9)!.items).toEqual(pickQuizItems(pool, P, () => false, 5, 9)!.items));
 });
 
-describe('★ 얼마게요 1년 · 유로 지역 · 연습 더미 · 목록', () => {
+describe('★ 얼마게요 1년 · 연습 더미 · 목록', () => {
   const now = Date.parse('2026-10-17T00:00:00Z');
   it('1년 안은 낸다 · 넘으면 안 낸다', () => {
     expect(priceFresh('2026-01-01', now)).toBe(true);
     expect(priceFresh('2025-10-01', now)).toBe(false);
-  });
-  it('EU = 유로 지역', () => {
-    expect(countryLabel('EU', '유럽연합')).toBe('유로 지역');
-    expect(countryLabel('JP', '일본')).toBe('일본');
   });
   it('연습 더미는 누가 봐도 가짜 — "연습" 이 들어 있다', () => {
     for (const d of QUIZ_DUMMY.price) expect(d.name).toContain('연습');
     for (const d of QUIZ_DUMMY.estimate) expect(d.question).toContain('연습');
     for (const d of QUIZ_DUMMY.which) expect(d.stem).toContain('연습');
   });
-  it('퀴즈류 다섯 — kind quiz · 문항 수 = QUIZ_SPEC', () => {
-    for (const k of ['price', 'worldprice', 'photo', 'estimate', 'which'] as const) {
+  it('퀴즈류 넷 — kind quiz · 문항 수 = QUIZ_SPEC (★★★ R141 빅맥지수 지움)', () => {
+    for (const k of ['price', 'photo', 'estimate', 'which'] as const) {
       const m = MINIGAMES.find((x) => x.key === k)!;
       expect(m.kind).toBe('quiz');
       expect(m.rounds).toBe(QUIZ_SPEC[k].items);

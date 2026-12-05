@@ -15,8 +15,7 @@ import { ANGLE_PLAY_MS } from './minigame/angle.js';
 import { OX_PLAY_MS } from './minigame/ox.js';
 import { ODDONE_PENALTY_MS } from './minigame/r053.js';
 import { TAP_PLAY_MS } from './minigame/r054.js';
-import { SONG_PLAY_MS, SONGYEAR_PLAY_MS } from './minigame/song.js';
-import { CHOICE_PLAY_MS, MANY_PLAY_SEC, UNIQUE_PLAY_MS } from './minigame/topics.js';
+import { MANY_PLAY_SEC, UNIQUE_PLAY_MS } from './minigame/topics.js';
 
 /** ms → "10초" 의 숫자(소수는 한 자리) */
 const sec = (ms: number) => String(Math.round(ms / 100) / 10);
@@ -32,7 +31,6 @@ export type MinigameKey =
   | 'circle'
   | 'angle'
   | 'price'
-  | 'worldprice'
   | 'photo'
   | 'estimate'
   | 'which'
@@ -46,16 +44,11 @@ export type MinigameKey =
   | 'tap'
   // ★ R068 — 사진 연도(docs/18 §8)
   | 'photoyear'
-  // ★★★ R080 — 미니게임 1차(D-330 · D-337): 주제 세트 둘 + 퀴즈 문항 보기
+  // ★★★ R080 — 미니게임 1차(D-330 · D-337): 주제 세트 둘 (★★★ R141 — 객관식 5연속 · 빙고 · 노래 둘 · 빅맥지수 지움 → RETIRED_MINIGAMES)
   | 'many'
   | 'unique'
-  | 'choice'
   // ★★★ R081 — 미니게임 2차(D-338)
   | 'order'
-  | 'bingo'
-  // ★★★ R084 — 노래 둘(D-341 · docs/18 §10)
-  | 'song'
-  | 'songyear'
   // ★★★ R085 — OX 10연속(D-342 · docs/18 §11)
   | 'ox';
 
@@ -80,7 +73,7 @@ export interface MinigameInfo {
   unit: '초' | '%' | 'ms' | '°' | '년' | '개' | '점' | '쌍' | '줄';
   /**
    * ★ R052 — 판 점수 방식: 'rank'(판 순위 점수 — 기본) · 'correct'(맞히면 1점 · 최종 동점은 맞힌 문항 시간 합이 작은 쪽 — 어느 쪽?)
-   *   ★ R084 'value' — 판 값이 곧 판 점수(노래 맞히기 3 · 2 · 1 + 둘 다 1)
+   *   ★ R084 'value' — 판 값이 곧 판 점수(겹치면 무효 · 블랙잭)
    */
   scoring?: 'rank' | 'correct' | 'value';
   /**
@@ -97,12 +90,6 @@ export interface MinigameInfo {
   fixedDecimals?: number;
   /** 소수 표시 규칙의 최대 자리 (없으면 3 · 각도 2) */
   maxDecimals?: number;
-  /**
-   * ★★ R087 (D-344 · 찬종 테스트 1 "빙고 폐기 혹은 비활성화 · 목록에서 빼" · "노래 몇 년도 삭제" · 객관식 "보기 퀄리티") — 목록에서 뺌(코드는 남김)
-   *   카탈로그 · 고르기 · 기본 선택에 안 보이고 저장된 방 설정에 있어도 거른다. 검사 서버(QUIZ_TEST_SERVER) · ui-check 는 보인다(옛 회귀 검사 유지).
-   *   되살리기 = 이 칸을 지운다(객관식은 GEN 보기 데이터 뒤 · 빙고는 찬종).
-   */
-  hidden?: boolean;
   /**
    * ★★★ R138 M — 보상을 순위(minigameReward)가 아니라 판 점수 합에서(블랙잭 — 딜러와의 승패 2 · 1 · 0 · 최대 MINIGAME_REWARD_MAX)
    */
@@ -126,54 +113,7 @@ export const MINIGAMES: readonly MinigameInfo[] = [
     fixedDecimals: 0,
     scoring: 'correct',
   },
-  // ★★★ R084 (D-330 ⑻ · D-341) — 노래 둘(새것 먼저) · 소리는 각 화면이 Apple 미리듣기를 스트리밍
-  {
-    key: 'song',
-    // ★★ R096 (D-353 · 찬종 "캐치마인드·라이어처럼 따로 빼자") — 방식 'song' 으로 옮겨 미니게임 목록에서 뺀다(데이터 · 경험 키 'song|<id>' 그대로)
-    hidden: true,
-    name: '노래 맞히기',
-    oneLine: `${sec(SONG_PLAY_MS)}초 듣고 제목을 치세요! 3곡, 제일 먼저 맞힌 사람만 +1`,
-    controlsPc: '제목 입력 → Enter (계속 쳐도 돼요, 맞히면 바로 다음 곡). 소리를 켜 주세요',
-    controlsMobile: '입력 → 확인 (계속 쳐도 돼요). 소리를 켜 주세요',
-    kind: 'quiz',
-    rounds: 3,
-    estSec: 130,
-    better: 'high',
-    unit: '점',
-    fixedDecimals: 0,
-    scoring: 'value',
-    tiebreak: 'none',
-  },
-  {
-    key: 'songyear',
-    hidden: true,
-    name: '이 노래 몇 년도?',
-    oneLine: `${sec(SONGYEAR_PLAY_MS)}초 듣고 노래가 나온 해를 맞혀 보세요! 3곡, 가장 가까운 사람이 1등`,
-    controlsPc: '연도 4자리 입력 → Enter (바꿔도 돼요 — 마지막). 소리를 켜 주세요',
-    controlsMobile: '연도 4자리 → 확인 (바꿔도 돼요). 소리를 켜 주세요',
-    kind: 'quiz',
-    rounds: 3,
-    estSec: 100,
-    better: 'low',
-    unit: '년',
-    fixedDecimals: 0,
-  },
-  // ★★★ R081 (D-330 ⑹ ⑽ · D-338) — 빙고 · 순서대로(새것 먼저)
-  {
-    key: 'bingo',
-    hidden: true,
-    name: '빙고',
-    oneLine: '주제의 정답으로 4×4 판을 직접 채우고, 돌아가며 동시에 하나씩 불러요 — 2줄 먼저 빙고!',
-    controlsPc: '채우기는 입력 → Enter, 부르기는 내 판의 칸 클릭',
-    controlsMobile: '채우기는 입력 → 확인, 부르기는 내 판의 칸 톡',
-    kind: 'quiz',
-    rounds: 1,
-    estSec: 150,
-    better: 'high',
-    unit: '줄',
-    fixedDecimals: 0,
-    minPlayers: 2,
-  },
+  // ★★★ R081 (D-330 ⑹ ⑽ · D-338) — 순서대로
   {
     key: 'order',
     name: '순서대로',
@@ -217,22 +157,6 @@ export const MINIGAMES: readonly MinigameInfo[] = [
     scoring: 'value',
     tiebreak: 'none',
     minPlayers: 2,
-  },
-  {
-    key: 'choice',
-    hidden: true,
-    // ★ R090 (D-347) — 10 → 5 · 저장된 오답 보기(question_choices)만 · 데이터가 들어온 뒤 hidden 을 끈다
-    name: '객관식 5연속',
-    oneLine: `퀴즈 문제 5개를 보기 넷 중에서 — ${sec(CHOICE_PLAY_MS)}초 안에! 많이 맞히고, 같으면 빠른 사람`,
-    controlsPc: '1 ~ 4 키 또는 클릭',
-    controlsMobile: '보기를 톡',
-    kind: 'quiz',
-    rounds: 5,
-    estSec: 55,
-    better: 'low',
-    unit: 'ms',
-    fixedDecimals: 0,
-    scoring: 'correct',
   },
   {
     key: 'cake',
@@ -320,22 +244,6 @@ export const MINIGAMES: readonly MinigameInfo[] = [
     kind: 'quiz',
     rounds: 5,
     estSec: 110,
-    better: 'low',
-    unit: '%',
-    fixedDecimals: 1,
-  },
-  {
-    key: 'worldprice',
-    // ★ R110 — 뺐다(찬종 2026-11-20 "빅맥지수 그냥 전체 다 빼자. 별로 재미없음.") · 두 자리 모두 목록 · 뽑기 · 연습에 안 나온다
-    //   항목 · 그림 · 지난 판 기록은 둔다(전적의 옛 판은 이 이름으로 보인다) · 검사 서버는 숨김도 보이므로 옛 회귀 검사는 그대로 돈다
-    hidden: true,
-    name: '빅맥지수',
-    oneLine: '한국과 다른 나라 값을 보고, 그 나라에서는 원화로 얼마일지 맞혀 보세요!',
-    controlsPc: '숫자 입력 → Enter',
-    controlsMobile: '숫자 입력 → 확인',
-    kind: 'quiz',
-    rounds: 5,
-    estSec: 120,
     better: 'low',
     unit: '%',
     fixedDecimals: 1,
@@ -479,6 +387,12 @@ export function minigameInfo(key: MinigameKey): MinigameInfo {
 export const RETIRED_MINIGAMES: Readonly<Record<string, { name: string; replacedBy: MinigameKey | null }>> = {
   balloon: { name: '풍선 불기(끝남)', replacedBy: 'blackjack' },
   twothirds: { name: '평균의 2/3(끝남)', replacedBy: null },
+  // ★★★ R141 (찬종 12-06 "안하는 게임들 … 걍 다 삭제") — 숨겨 두던 다섯을 코드에서 지움 · 지난 판 기록 · 저장된 방 설정의 키만 남는다
+  song: { name: '노래 맞히기(끝남)', replacedBy: null },
+  songyear: { name: '이 노래 몇 년도?(끝남)', replacedBy: null },
+  bingo: { name: '빙고(끝남)', replacedBy: null },
+  choice: { name: '객관식 5연속(끝남)', replacedBy: null },
+  worldprice: { name: '빅맥지수(끝남)', replacedBy: null },
 };
 /** 기록 · 제보 화면의 미니게임 이름 — 옛 키도 깨지지 않게 */
 export function minigameName(key: string): string {
@@ -489,21 +403,15 @@ export function isMinigameKey(v: unknown): v is MinigameKey {
   return typeof v === 'string' && (MINIGAME_KEYS as readonly string[]).includes(v);
 }
 
-// ★★ R087 (D-344) — 숨긴 미니게임(hidden). 검사 서버는 보이게(옛 회귀 검사) — 서버는 env, 화면은 setShowHiddenMinigames(ui-check 가 부른다)
-const ENV = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env;
-let SHOW_HIDDEN = ENV?.QUIZ_TEST_SERVER === '1' || ENV?.MINIGAME_SHOW_HIDDEN === '1';
-export function setShowHiddenMinigames(on: boolean): void {
-  SHOW_HIDDEN = on;
-}
 // ★★★ R109 (D-369) — 이 자리(공개 주소)에서 숨기는 미니게임 — **화면만** 부른다(한 페이지 = 한 자리). 서버는 두 자리를 같이 받으므로
 //   이 스위치를 쓰지 않고 validateRoomSettings(…, { hidden }) 로 방마다 거른다
 let SITE_HIDDEN: readonly MinigameKey[] = [];
 export function setSiteHiddenMinigames(keys: readonly MinigameKey[]): void {
   SITE_HIDDEN = [...keys];
 }
-/** 고를 수 있는 미니게임인가(숨김이 아니거나 검사 · 이 자리에서 숨긴 것은 아님) */
+/** 고를 수 있는 미니게임인가(이 자리에서 숨긴 것은 아님) */
 export function minigameSelectable(key: MinigameKey): boolean {
-  return (SHOW_HIDDEN || !minigameInfo(key)?.hidden) && !SITE_HIDDEN.includes(key);
+  return !SITE_HIDDEN.includes(key);
 }
 /** 고를 수 있는 미니게임 — 표시 순서 */
 export function selectableMinigameKeys(): MinigameKey[] {

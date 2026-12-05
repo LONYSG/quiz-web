@@ -1,24 +1,15 @@
 // =============================================================================
-// ★★★ R080 — 미니게임 1차 (D-330 · D-337): 많이 말하기 · 겹치면 무효(주제 세트) · 객관식 5연속(퀴즈 문항 보기)
+// ★★★ R080 — 미니게임 1차 (D-330 · D-337): 많이 말하기 · 겹치면 무효(주제 세트) — ★★★ R141 객관식 5연속 지움
 //
 // ★ 많이 말하기(many): 주제 하나 · MANY_PLAY_SEC(30 · ★ R102 세트의 timeSec 은 안 씀) 동안 글 입력(Enter 마다) · 서버 판정 즉시 **본인에게만** ✓ / ✗ / 이미 말함
 //   (남의 답 · 남의 개수 안 보임 — countProvisional 없음 · 제출 수 줄도 화면이 숨긴다) · 끝나면 전원 목록 · 나만 말한 답 · 못 말한 것 공개.
 //   점수 = 맞힌 수 → 판 순위 점수(rankRound · 동점 공동). 0개는 값 없음(0점).
 // ★ 겹치면 무효(unique): 판마다 다른 주제(3판) · 15초 · ★ R099 여러 답 · 남과 겹친 항목은 전원 0 · 판 점수 = 안 겹친 정답 수(옛: 답 하나 · 혼자만 1).
-// ★ 객관식 5연속(choice · R090 10 → 5): 이 판의 출제 풀(game.pool)에서 **저장 보기(question_choices)가 있는** 알가치 ≥ 2 · 등급 1~3 · 이미 나온 문항 · 정답 제외 · 분야 섞어 5 ·
-//   보기 = 대표 정답 + 저장된 오답 셋(정답 변형과 겹치면 그 문항은 건너뜀 · 순서는 시드로 섞음). ★ R090 — 옛 "풀에서 다른 대표 정답 뽑기"는 지움(보기 퀄리티 — 찬종 테스트 1).
-//   고른 10문항은 game.usedQuestionIds · usedAnswerNorms 에 넣는다(본판이 뒤에 내지 않게). ★ 질문 경험으로 기록하지 않는다(보기로 본 것은 푼 게 아니다).
 // ★ 주제 고르기: kind closed · 항목 20 이상 · 이 게임에서 쓴 주제 제외(usedTopics) · 참가자 중 그 세트를 본 사람이 적은 순(전원 본 세트는 뒤로).
 //   경험 기록 = minigame_item_experiences(키 many/unique · item_key 'topic:<slug>').
 // =============================================================================
 
 import {
-  CHOICE_COUNT,
-  CHOICE_MAX_GRADE,
-  CHOICE_MIN_WORTH,
-  CHOICE_PLAY_MS,
-  CHOICE_READY_MS,
-  CHOICE_REVEAL_MS,
   MANY_PLAY_SEC,
   MANY_MAX_TRIES,
   MANY_REVEAL_MS,
@@ -31,19 +22,16 @@ import {
   manyReveal,
   matchTopic,
   minigameInfo,
-  flexCanon,
   normalizeAnswer,
   seededRandom,
   uniqueCount,
 } from '@quiz/shared';
-import { ambiguousHint, makeTopicSet, topicsForKey, type TopicSet } from '../db/topics.js';
+import { ambiguousHint, topicsForKey, type TopicSet } from '../db/topics.js';
 import type { BuildCtx, MinigameDef, RoundSpec } from './defs.js';
-import { deviceElapsed } from './defs.js';
-import { isTestServer } from '../db/testGuard.js';
 
-export const TOPIC_KEYS = new Set(['many', 'unique', 'order', 'bingo']);
+export const TOPIC_KEYS = new Set(['many', 'unique', 'order']);
 /** ★ R081 — 주제 세트 게임이 한 판에 쓰는 세트 수 */
-export const TOPIC_NEED: Readonly<Record<string, number>> = { many: 1, unique: UNIQUE_ROUNDS, order: ORDER_ROUNDS, bingo: 1 };
+export const TOPIC_NEED: Readonly<Record<string, number>> = { many: 1, unique: UNIQUE_ROUNDS, order: ORDER_ROUNDS };
 const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 
 function shuffle<T>(arr: T[], rnd: () => number): T[] {
@@ -263,142 +251,5 @@ export const unique: MinigameDef = {
     for (const [a, v] of r) values.set(a, { value: v.only.length > 0 ? v.only.length : null, extra: { only: v.only, dup: v.dup } });
     const shown = new Set([...found.values()].flat());
     return { values, reveal: { nameKo: spec.params.nameKo, labels: Object.fromEntries([...shown].map((id) => [id, labelOf.get(id) ?? id])) } };
-  },
-};
-
-// ─────────────────────────────────────────────────────────────────────────────
-// 객관식 5연속
-// ─────────────────────────────────────────────────────────────────────────────
-export interface ChoiceQ {
-  id: string;
-  text: string;
-  categoryName: string;
-  categoryMid?: string | null;
-  displayAnswer: string;
-  answersNorm: readonly string[];
-  /** ★ R090 — 정답 원문(저장 보기가 지운 꼴로 겹치는지 볼 때 · 없으면 대표 정답만) */
-  answersRaw?: readonly string[];
-  grade: number;
-  worth: number | null;
-}
-export interface ChoicePick {
-  q: ChoiceQ;
-  options: string[];
-  answer: number;
-}
-
-const glen = (s: string) => [...s].length;
-
-/** ★ R090 (D-347) — 저장 보기(question_choices) 셋을 쓸 수 있나: 셋 이상 · 서로 다름 · 정답(정규화 · 지운 꼴 · 변형)과 안 겹침 → 쓸 셋(아니면 null — 그 문항은 건너뜀) */
-export function storedDistractors(q: ChoiceQ, stored: readonly string[] | undefined, rnd: () => number, need = 3): string[] | null {
-  if (!stored || stored.length < need) return null;
-  const bad = new Set<string>();
-  for (const a of [q.displayAnswer, ...(q.answersRaw ?? [])]) {
-    bad.add(normalizeAnswer(a));
-    bad.add(flexCanon(a));
-  }
-  for (const n of q.answersNorm) bad.add(n);
-  const seen = new Set<string>();
-  for (const o of stored) {
-    const n = normalizeAnswer(o);
-    if (typeof o !== 'string' || !o.trim() || !n || bad.has(n) || bad.has(flexCanon(o)) || seen.has(n)) return null;
-    seen.add(n);
-  }
-  return shuffle([...stored], rnd).slice(0, need);
-}
-
-/** ★ 5문항 고르기 — **저장 보기가 있는 문항만**(R090) · 알가치 ≥ 2 · 등급 1~3 · 이미 나온 문항 · 정답 제외 · 분야(대분류) 돌아가며 · 정답끼리 겹치지 않게 */
-export function pickChoiceQuestions(
-  pool: readonly ChoiceQ[],
-  opts: { usedIds: ReadonlySet<string>; usedNorms: ReadonlySet<string>; seed: number; count?: number; options: ReadonlyMap<string, readonly string[]> },
-): ChoicePick[] | null {
-  const count = opts.count ?? CHOICE_COUNT;
-  const rnd = seededRandom((opts.seed ^ 0xc401ce) >>> 0);
-  const ok = pool.filter(
-    (q) =>
-      opts.options.has(q.id) &&
-      (q.worth ?? 2) >= CHOICE_MIN_WORTH &&
-      q.grade >= 1 &&
-      q.grade <= CHOICE_MAX_GRADE &&
-      !opts.usedIds.has(q.id) &&
-      !q.answersNorm.some((n) => opts.usedNorms.has(n)) &&
-      glen(q.displayAnswer) <= 30,
-  );
-  const byCat = new Map<string, ChoiceQ[]>();
-  for (const q of shuffle([...ok], rnd)) {
-    let a = byCat.get(q.categoryName);
-    if (!a) byCat.set(q.categoryName, (a = []));
-    a.push(q);
-  }
-  const cats = shuffle([...byCat.keys()], rnd);
-  const out: ChoicePick[] = [];
-  const norms = new Set<string>();
-  let guard = 0;
-  while (out.length < count && cats.some((c) => (byCat.get(c)?.length ?? 0) > 0) && guard++ < 5000) {
-    for (const c of cats) {
-      if (out.length >= count) break;
-      const list = byCat.get(c)!;
-      while (list.length) {
-        const q = list.shift()!;
-        if (q.answersNorm.some((n) => norms.has(n)) || norms.has(normalizeAnswer(q.displayAnswer))) continue;
-        const d = storedDistractors(q, opts.options.get(q.id), rnd);
-        if (!d) continue;
-        const options = shuffle([q.displayAnswer, ...d], rnd);
-        out.push({ q, options, answer: options.indexOf(q.displayAnswer) });
-        for (const n of q.answersNorm) norms.add(n);
-        norms.add(normalizeAnswer(q.displayAnswer));
-        break;
-      }
-    }
-  }
-  return out.length >= count ? out : null;
-}
-
-/** ★ R090 — 검사 서버(QUIZ_TEST_SERVER)만: 저장 보기가 없는 문항에 가짜 보기 셋(데이터가 오기 전에도 봇 · ui-check 가 돌게) */
-export function fakeChoiceOptions(pool: readonly ChoiceQ[], stored: ReadonlyMap<string, readonly string[]>): Map<string, readonly string[]> {
-  const m = new Map(stored);
-  for (const q of pool) if (!m.has(q.id)) m.set(q.id, ['가짜 보기 하나', '가짜 보기 둘', '가짜 보기 셋']);
-  return m;
-}
-
-const choiceSpec = (i: number, seed: number, p: { text: string; category: string; options: string[]; answer: number; questionId: string | null }): RoundSpec => ({
-  itemKey: p.questionId ? `q:${p.questionId}` : `choice-dummy-${i + 1}`,
-  params: { text: p.text, category: p.category, options: p.options, ...(p.questionId ? {} : { dummy: true }) },
-  reveal: { answer: p.answer, answerText: p.options[p.answer], questionId: p.questionId },
-  secret: { answer: p.answer },
-  playMs: CHOICE_PLAY_MS,
-  readyMs: CHOICE_READY_MS,
-  resultMs: CHOICE_REVEAL_MS,
-  seed: seed + i,
-});
-
-export const choice: MinigameDef = {
-  key: 'choice',
-  info: minigameInfo('choice'),
-  noItemExperience: true,
-  buildRounds(seed, ctx) {
-    const g = ctx.game;
-    if (!g || g.pool.length === 0) return null;
-    // ★ R090 — 저장 보기만(옛 풀 뽑기 보기는 쓰지 않는다) · 검사 서버는 가짜 보기로 채움
-    const stored = g.choiceOptions ?? new Map<string, readonly string[]>();
-    const options = isTestServer() ? fakeChoiceOptions(g.pool, stored) : stored;
-    const pick = pickChoiceQuestions(g.pool, { usedIds: g.usedQuestionIds, usedNorms: g.usedAnswerNorms, seed, options });
-    if (!pick) return null;
-    // ★ 본판이 이 5문제(와 같은 정답)를 뒤에 내지 않게
-    for (const p of pick) {
-      g.usedQuestionIds.add(p.q.id);
-      for (const n of p.q.answersNorm) g.usedAnswerNorms.add(n);
-    }
-    return pick.map((p, i) => choiceSpec(i, seed, { text: p.q.text, category: p.q.categoryName, options: p.options, answer: p.answer, questionId: p.q.id }));
-  },
-  parseInput(raw, spec, ctx) {
-    const obj = objOf(raw);
-    const c = num(obj?.choice);
-    const n = Array.isArray(spec.params.options) ? spec.params.options.length : 4;
-    if (c === null || !Number.isInteger(c) || c < 0 || c >= n) return null;
-    const elapsed = deviceElapsed(obj, spec, ctx, true);
-    if (elapsed === null) return null;
-    const correct = c === Number(spec.secret?.answer);
-    return { input: { choice: c, elapsedMs: Math.round(elapsed) }, value: correct ? Math.round(elapsed) : null, error: null, elapsedMs: elapsed, extra: { choice: c, correct }, provisional: false };
   },
 };

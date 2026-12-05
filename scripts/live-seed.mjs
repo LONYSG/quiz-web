@@ -8,7 +8,7 @@
 //   싣는 것(셋 다 파일의 verified 만 · 멱등 · 파일은 쓰지 않는다):
 //     1. 주제 세트       node scripts/topics-load.mjs --apply             (R080 · docs/18 §9  — 미니게임 '많이 말하기 · 겹치면 무효')
 //     2. 노래 · OX       node scripts/minigame-load.mjs --game song,ox --apply (R084 · R085 · docs/18 §10~11 — exit 2 = 안전장치: 넣을 것 0 · DB 그대로)
-//     3. 객관식 보기     node scripts/choice-load.mjs --apply             (R090 · 0035 — 객관식 5연속)
+//     (★★★ R141 — 3. 객관식 보기(choice-load)는 지움: 객관식 5연속을 지웠다 · question_choices 표는 그대로)
 //   ★ 실패해도 서버는 뜬다(play.mjs 와 같은 원칙 — 그 미니게임만 빠진다). 이 명령은 하나라도 실패하면 exit 1(deploy 가 경고만 찍는다).
 //
 //   쓰는 법:  node scripts/live-seed.mjs            (.env 의 DATABASE_URL · 셸에 있으면 그것이 이긴다)
@@ -44,10 +44,9 @@ export const SEEDS = [
   {
     name: '노래 · OX',
     args: ['scripts/minigame-load.mjs', '--game', 'song,ox', '--apply'],
-    line: (out) => [out.find((l) => l.startsWith('[active] song ')), out.find((l) => l.startsWith('[active] ox ')), out.find((l) => l.startsWith('[apply]'))].filter(Boolean).join(' · '),
+    line: (out) => [out.find((l) => l.startsWith('[active] song ')), out.find((l) => l.startsWith('[active] ox ')), out.find((l) => l.startsWith('[apply]')), out.find((l) => l.startsWith('[retired]'))].filter(Boolean).join(' · '),
     okCodes: [0, 2],
   },
-  { name: '객관식 보기', args: ['scripts/choice-load.mjs', '--apply'], line: (out) => out.find((l) => l.startsWith('객관식 보기')) },
 ];
 
 const DRY = process.argv.includes('--dry');
@@ -72,5 +71,5 @@ for (const s of SEEDS) {
     console.log(`[seed] ★ ${s.name} 실패(exit ${r.status}) ${sec}초 — ${tail.slice(0, 300)}`);
   }
 }
-if (!DRY) console.log(failed ? `[seed] ★ ${failed}개 실패 — 서버는 그대로 뜬다(그 미니게임만 빠진다)` : '[seed] 끝 — 셋 다 OK');
+if (!DRY) console.log(failed ? `[seed] ★ ${failed}개 실패 — 서버는 그대로 뜬다(그 미니게임만 빠진다)` : '[seed] 끝 — 둘 다 OK');
 process.exit(failed ? 1 : 0);

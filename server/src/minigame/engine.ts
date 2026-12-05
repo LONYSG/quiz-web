@@ -165,7 +165,6 @@ export interface MinigameView {
     itemId?: string | null;
     /** ★ R067 (D-299) — 수집 기준 날짜(준비 · 판 · 정답 공개 내내) · 빅맥은 환율 기준도 */
     asOf?: string | null;
-    fxAsOf?: string | null;
   } | null;
   participants: MinigameParticipant[];
   submittedCount: number;
@@ -209,7 +208,6 @@ export function minigameView(room: Room, viewerAccountId: string): MinigameView 
             // ★★ R136 B-6 — 정답 공개 전에는 겉 번호(판마다 바뀜) · 공개 때 진짜 번호(제보 · 복사)
             itemId: run.phase === 'roundResult' ? (spec.itemId ?? null) : (spec.publicItemId ?? spec.itemId ?? null),
             asOf: spec.asOf ?? null,
-            fxAsOf: spec.fxAsOf ?? null,
           }
         : null,
     participants: run.participants,
@@ -294,7 +292,6 @@ export function startMinigame(
   const built = def.buildRounds(seed, {
     participants: participants.map((p) => p.accountId),
     quiz: room.game?.minigameQuiz ?? null,
-    game: room.game,
     now,
     ignoreSeen: opts.ignoreSeen,
   });

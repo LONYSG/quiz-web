@@ -18,7 +18,6 @@ export interface MinigameExample {
 
 export const MINIGAME_EXAMPLES: Partial<Record<MinigameKey, MinigameExample>> = {
   price: { q: '신라면 1봉지', a: '약 1,000원', exclude: ['신라면'] },
-  worldprice: { q: '스타벅스 아메리카노 — 한국 값을 보고 미국 값을 원화로', a: '가장 가까운 사람이 1등', exclude: ['아메리카노'] },
   photo: { q: '사진 한 장', a: '에펠탑', exclude: ['에펠'] },
   estimate: { q: '남산서울타워 높이는?', a: '약 237m', exclude: ['남산타워', '남산서울타워', 'N서울타워'] },
   which: { q: '더 먼저 생긴 것은? 직지 vs 훈민정음', a: '직지', exclude: ['직지', '훈민정음'] },

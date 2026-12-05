@@ -36,13 +36,11 @@ import { loadAllItemExperiences, loadQuizData } from '../db/minigameItems.js';
 import { drawTopics, liarTopics, loadTopicStore, restrictTopics } from '../db/topics.js';
 /** ★ R090 — 제시어 주제를 하나도 안 골랐을 때 */
 const TOPIC_PICK_EMPTY = '제시어 주제를 하나 이상 골라 주세요.';
-import { loadChoiceOptions } from '../db/choices.js';
 import { startDrawGame } from '../draw/engine.js';
 import { startLiarGame } from '../liar/engine.js';
 import { DRAW, DRAW_START_BLOCK, LIAR, LIAR_START_BLOCK } from '@quiz/shared';
 import { TOPIC_KEYS } from '../minigame/topicGames.js';
 import { isQuizMinigameKey } from '../minigame/defs.js';
-import { SONG_KEYS } from '../minigame/songGames.js';
 import { insertGame, insertGamePlayers, setGameSite } from '../db/games.js';
 import { hiddenFor, quizDataFor } from '../site.js';
 import { setGamePlayerDevices } from '../db/minigames.js';
@@ -342,23 +340,16 @@ async function beginGame(room: Room, availableAtStart: number): Promise<boolean>
   let experienced;
   let minigameQuiz;
   let liarData;
-  let choiceOptions: Map<string, string[]> | null = null;
   let songPool: SongEntry[] = [];
   try {
-    [pool, experienced, minigameQuiz, liarData, choiceOptions, songPool] = await Promise.all([
-      // ★ R057 — 미니게임만은 퀴즈 풀이 필요 없다 · ★ R080 — 객관식 5연속을 골랐으면 보기 재료로 읽는다(실패해도 시작은 한다)
-      topicMode || songMode
-        ? Promise.resolve([])
-        : mgOnly
-        ? settings.minigameKeys.includes('choice')
-          ? loadQuestionPool(settings).catch(() => [])
-          : Promise.resolve([])
-        : loadQuestionPool(settings),
+    [pool, experienced, minigameQuiz, liarData, songPool] = await Promise.all([
+      // ★ R057 — 미니게임만은 퀴즈 풀이 필요 없다(★★★ R141 — 객관식 5연속을 지워 보기 재료로 읽는 길도 없다)
+      topicMode || songMode || mgOnly ? Promise.resolve([]) : loadQuestionPool(settings),
       // ★ R096 — 노래 판의 경험 = 미니게임 경험('song|<id>' — 메모리 game.experienced 에 그 키로)
       songMode ? loadAllItemExperiences(participantIds(room)) : loadExperienced(participantIds(room)),
       // ★ R052 — 퀴즈류 미니게임 문항 · 경험 (켜져 있고 퀴즈류를 골랐을 때만)
       //   ★ R080 — 주제 세트 게임(많이 말하기 · 겹치면 무효)도 같은 자리(경험 'topic:<slug>' · 주제 세트 저장소)
-      !topicMode && !songMode && (quizMinigamesOn(settings) || mgOnly) && settings.minigameKeys.some((k) => isQuizMinigameKey(k) || TOPIC_KEYS.has(k) || SONG_KEYS.has(k)) // ★ R084 — 이 노래 몇 년도?(songyear)도 song 항목을 쓴다
+      !topicMode && !songMode && (quizMinigamesOn(settings) || mgOnly) && settings.minigameKeys.some((k) => isQuizMinigameKey(k) || TOPIC_KEYS.has(k))
         ? Promise.all([
             loadQuizData(),
             loadAllItemExperiences(participantIds(room)),
@@ -367,8 +358,6 @@ async function beginGame(room: Room, availableAtStart: number): Promise<boolean>
         : Promise.resolve(null),
       // ★★★ R082 — 라이어: 제시어(주제 세트 liar 항목) · 경험('liar|항목 id')
       topicMode ? Promise.all([loadTopicStore(), loadAllItemExperiences(participantIds(room))]).then(([store, exp]) => ({ store, exp })) : Promise.resolve(null),
-      // ★ R090 (0035) — 객관식 5연속을 골랐으면 저장 보기(실패해도 시작은 한다 — 객관식만 빠짐)
-      !topicMode && !songMode && (quizMinigamesOn(settings) || mgOnly) && settings.minigameKeys.includes('choice') ? loadChoiceOptions().catch(() => new Map<string, string[]>()) : Promise.resolve(null),
       // ★★★ R096 — 노래 맞히기: 방 설정 범위 안 곡(적재본 활성)
       songMode ? loadSongPool(settings) : Promise.resolve([] as SongEntry[]),
     ]);
@@ -415,7 +404,6 @@ async function beginGame(room: Room, availableAtStart: number): Promise<boolean>
     experienced,
     usedQuestionIds: new Set(),
     usedAnswerNorms: new Set(),
-    choiceOptions,
     shownNorm: '',
     minigameBag: [],
     lastMinigameKey: null,

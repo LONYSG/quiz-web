@@ -6,13 +6,12 @@
 //   ★ R068 사진 연도: 사진(전체) + 정답 연도(대략이면 범위) · 제목 · 장소 · 내 오차 · 출처 / 표 값 = "1985년 (3년 차)"
 // =============================================================================
 
-import { WORLDPRICE_MAJOR, formatInt } from '@quiz/shared';
+import { formatInt } from '@quiz/shared';
 import { Check, X } from 'lucide-react';
 import Icon from '../Icon.js';
 import type { MinigameRoundRow, MinigameView } from '../useRoom.js';
 import { QuizImage, dimsOf } from './QuizParts.js';
 
-type Row = { cc: string; countryKo: string; localPrice: number; currency: string; krw: number };
 
 const fmtNum = (v: number, d: number) => v.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
 
@@ -55,47 +54,6 @@ export default function QuizReveal({ view, mine }: { view: MinigameView; mine: M
           {mine?.extra?.guess !== undefined && <p className="dim">나: {quizValueText(view, mine)}</p>}
           {attribution}
         </div>
-      </div>
-    );
-  }
-  if (view.key === 'worldprice') {
-    const rows = (rv.rows as Row[] | undefined) ?? [];
-    const target = (p.target as { cc: string; countryKo: string } | undefined)?.cc;
-    const shown = new Set(((p.shown as Row[] | undefined) ?? []).map((r) => r.cc));
-    const min = rows[0];
-    const max = rows[rows.length - 1];
-    return (
-      <div className="quiz-reveal wp-reveal">
-        <div>
-          <p className="quiz-name">
-            {String(p.nameKo ?? '')} — {String((p.target as { countryKo?: string } | undefined)?.countryKo ?? '')}
-          </p>
-          <p className="quiz-answer mono">{formatInt(Number(rv.targetKrw ?? 0))}원</p>
-          <p className="dim">
-            현지 {String(rv.targetLocal ?? '')} {String(rv.currency ?? '')}, 환율 기준 {String(rv.fxAsOf ?? '')}
-          </p>
-          {min && max && (
-            <p className="wp-minmax">
-              <span>가장 싼 곳 {min.countryKo} {formatInt(min.krw)}원</span>, <span>가장 비싼 곳 {max.countryKo} {formatInt(max.krw)}원</span>
-            </p>
-          )}
-          {mine?.extra?.guess !== undefined && <p className="dim">나: {quizValueText(view, mine)}</p>}
-        </div>
-        <ol className="wp-table" aria-label="전체 순위">
-          {rows.map((r, i) => (
-            <li
-              key={r.cc}
-              className={[r.cc === target ? 'target' : '', r.cc === 'KR' ? 'kr' : '', shown.has(r.cc) ? 'shown' : '', WORLDPRICE_MAJOR.includes(r.cc) ? 'major' : '', r.cc === 'EU' ? 'eu' : '']
-                .filter(Boolean)
-                .join(' ')}
-              data-cc={r.cc}
-            >
-              <span className="mono wp-rank">{i + 1}</span>
-              <span className="wp-country">{r.countryKo}</span>
-              <span className="mono wp-krw">{formatInt(r.krw)}원</span>
-            </li>
-          ))}
-        </ol>
       </div>
     );
   }

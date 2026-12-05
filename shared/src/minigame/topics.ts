@@ -1,5 +1,5 @@
 // =============================================================================
-// ★★★ 주제 세트 미니게임 공통 (R080 · D-330 · D-337) — 많이 말하기 · 겹치면 무효 · 객관식 10연속
+// ★★★ 주제 세트 미니게임 공통 (R080 · D-330 · D-337) — 많이 말하기 · 겹치면 무효 · 순서대로 (★★★ R141 — 객관식 5연속 · 빙고 지움)
 //
 // ★ 찬종 2026-11-08: "특정 주제에 관해 관련 정답을 최대한 많이 말하는 사람이 이기는 것" · 2차 ⑺ "30초 · 1판 · 점수는 맞힌 수 순위로 ·
 //   판 중 남의 답 안 보임 · 끝나면 공개 · 결과 화면에 '이건 왜 정답 아냐?' 제보 버튼" · ⑽ "여태 나온 아이디어는 전부 샘플로 조금씩".
@@ -26,19 +26,11 @@ export const MANY_WRONG_KEEP = 30;
 export const UNIQUE_ROUNDS = 3;
 export const UNIQUE_PLAY_MS = 15_000;
 export const UNIQUE_REVEAL_MS = 6_000;
-/** 객관식 5연속 — 문항 수 · 문항당 시간 · 공개 · 준비 (★ R090 — 찬종 "10개 연속이 아니라 5개 연속으로" · 10 → 5) */
-export const CHOICE_COUNT = 5;
-export const CHOICE_PLAY_MS = 7_000;
-export const CHOICE_REVEAL_MS = 1_500;
-export const CHOICE_READY_MS = 300;
-/** 객관식 — 고르는 문항: 알가치 ≥ 2(판정 전 null = 2) · 등급 1~3 */
-export const CHOICE_MIN_WORTH = 2;
-export const CHOICE_MAX_GRADE = 3;
 /** 입력 글 상한 */
 export const TOPIC_TEXT_MAX = 40;
 
 // ─────────────────────────────────────────────────────────────────────────────
-// ★★★ R081 — 순서대로 · 빙고 상수(플레이 뒤 바꾸기 쉽게 한 곳)
+// ★★★ R081 — 순서대로 상수(플레이 뒤 바꾸기 쉽게 한 곳)
 // ─────────────────────────────────────────────────────────────────────────────
 /** 순서대로 — 쓰지 않는 세트(원소 발견 연도는 상식 밖 — D-338) */
 export const ORDER_EXCLUDE: readonly string[] = ['element'];
@@ -58,36 +50,11 @@ export const ORDER_BASIS: Readonly<Record<string, string>> = {
   'worldcup-host': '개최',
   'kbo-team': '창단',
 };
-/** 빙고 — 세트 최소 항목 수(18 §9 minItems) · 판 한 변 · 이길 줄 수 · 채우기 · 호명 시간 · 호명 라운드 상한 */
-export const TOPIC_BINGO_MIN = 40;
-export const BINGO_SIZE = 4;
-export const BINGO_LINES_TO_WIN = 2;
-export const BINGO_FILL_MS = 30_000;
-export const BINGO_FILL_REVEAL_MS = 4_000;
-export const BINGO_CALL_MS = 8_000;
-export const BINGO_CALL_REVEAL_MS = 2_500;
-export const BINGO_CALL_ROUNDS = 12;
-
 /** ★ 순서대로 쌍 점수 — 낸 순서에서 앞뒤가 맞은 쌍 수(5장이면 0~10) */
 export function orderPairs(order: readonly string[], yearOf: (id: string) => number): number {
   let n = 0;
   for (let i = 0; i < order.length; i += 1) for (let j = i + 1; j < order.length; j += 1) if (yearOf(order[i]!) < yearOf(order[j]!)) n += 1;
   return n;
-}
-
-/** ★ 빙고 줄(칸 번호 목록) — 가로 · 세로 · 대각 둘 */
-export function bingoLines(size: number = BINGO_SIZE): number[][] {
-  const out: number[][] = [];
-  for (let r = 0; r < size; r += 1) out.push(Array.from({ length: size }, (_, c) => r * size + c));
-  for (let c = 0; c < size; c += 1) out.push(Array.from({ length: size }, (_, r) => r * size + c));
-  out.push(Array.from({ length: size }, (_, i) => i * size + i));
-  out.push(Array.from({ length: size }, (_, i) => i * size + (size - 1 - i)));
-  return out;
-}
-
-/** 다 칠해진 줄 수 */
-export function bingoLineCount(marked: readonly boolean[], size: number = BINGO_SIZE): number {
-  return bingoLines(size).filter((l) => l.every((i) => marked[i])).length;
 }
 
 export interface TopicItemLite {
@@ -239,9 +206,3 @@ export const ORDER_DUMMY: readonly { topic: string; nameKo: string; items: Topic
   { topic: 'dummy-sport', nameKo: '대회 첫 개최', items: dy('dummy-sport', [['근대 올림픽', 1896], ['동계 올림픽', 1924], ['FIFA 월드컵', 1930], ['아시안 게임', 1951], ['KBO 리그', 1982]]) },
 ];
 
-/** 객관식 연습 더미 3문항(보기 4 · 정답 첫 칸 — 서버가 섞는다) */
-export const CHOICE_DUMMY: readonly { text: string; category: string; options: [string, string, string, string] }[] = [
-  { text: '연습 — 무지개의 일곱 색 가운데 맨 위(바깥쪽) 색은?', category: '연습', options: ['빨강', '보라', '초록', '노랑'] },
-  { text: '연습 — 일주일의 첫날로 달력 맨 앞에 흔히 오는 요일은?', category: '연습', options: ['일요일', '수요일', '금요일', '목요일'] },
-  { text: '연습 — 물이 어는 온도(섭씨)는?', category: '연습', options: ['0도', '10도', '100도', '-10도'] },
-];

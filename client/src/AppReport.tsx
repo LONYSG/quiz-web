@@ -21,7 +21,7 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from '
 import { createPortal } from 'react-dom';
 import type { Socket } from 'socket.io-client';
 import { Bug, ListChecks, MessageSquareWarning, NotebookPen } from 'lucide-react';
-import { FEEDBACK_REASONS, REPORT_KINDS, REPORT_TEXT_MAX, minigameInfo, type MinigameKey } from '@quiz/shared';
+import { FEEDBACK_REASONS, REPORT_KINDS, REPORT_TEXT_MAX, minigameName } from '@quiz/shared';
 import Icon from './Icon.js';
 import PopupClose from './PopupClose.js';
 import { getEmojiInsert } from './emojiCatalog.js';
@@ -295,7 +295,7 @@ export function TopicReportButton({ topic, wrong, minigameKey = 'many' }: { topi
             questionIndex: null,
             minigameKey,
             at: Date.now(),
-            name: `${minigameInfo(minigameKey as MinigameKey)?.name ?? '미니게임'} (${topic})`,
+            name: `${minigameKey ? minigameName(minigameKey) : '미니게임'} (${topic})`,
             initialText: wrong.length ? `주제 ${topic}, 내 답 ${list} — 정답 아님 처리됨. 이건 왜 정답 아니에요?` : `주제 ${topic}: `,
             initialReasons: ['answer'],
             frozen: freeze(mobile),
@@ -494,7 +494,7 @@ function ReportWindow({ frozen, onClose, onBack = null }: { frozen: Frozen; onCl
 /** ★ R102 (#129) — 20 → 저장한 것 전부(200 · 한 판에 지나간 문항 전부 · 목록 안에서 스크롤) */
 const LIST_MAX = RECENT_MAX;
 const hhmm = (t: number) => new Date(t).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', hour12: false });
-const mgName = (key: string | null) => (key ? (minigameInfo(key as MinigameKey)?.name ?? key) : '');
+const mgName = (key: string | null) => (key ? minigameName(key) : ''); // ★★★ R141 — 지운 게임의 옛 제보도 "(끝남)" 이름
 
 /** 목록 한 줄 — "문제 3 · #2411 · 질문 앞 24자…" / "각도 맞히기 · photo-0012 · 00:40" */
 function RecentRow({ t, onPick }: { t: RecentTarget; onPick: () => void }) {

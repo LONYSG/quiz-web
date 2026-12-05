@@ -6,7 +6,7 @@
 // ★ 표가 없으면(0031 미적용) 빈 저장소 — 많이 말하기 · 겹치면 무효만 빠진다(게임 시작은 막지 않는다).
 // =============================================================================
 
-import { ORDER_EXCLUDE, ORDER_MIN_YEARS, TOPIC_BINGO_MIN, TOPIC_MIN_ITEMS, buildTopicMatcher, normalizeAnswer, pickedTopicSlugs, topicLabel } from '@quiz/shared';
+import { ORDER_EXCLUDE, ORDER_MIN_YEARS, TOPIC_MIN_ITEMS, buildTopicMatcher, normalizeAnswer, pickedTopicSlugs, topicLabel } from '@quiz/shared';
 import { query } from './pool.js';
 
 export interface TopicItem {
@@ -132,11 +132,6 @@ export function orderTopics(store: TopicStore | null | undefined): TopicSet[] {
   );
 }
 
-/** ★ R081 — 빙고: closed · 항목 TOPIC_BINGO_MIN 이상 */
-export function bingoTopics(store: TopicStore | null | undefined): TopicSet[] {
-  return (store?.sets ?? []).filter((s) => s.kind === 'closed' && s.items.length >= TOPIC_BINGO_MIN);
-}
-
 /** ★ R082 — 라이어 제시어가 있는 세트 · ★ R088 (18 §12) 머리 liar 가 true 인 open 세트만(closed 는 데이터가 이미 끔 — 코드로도) */
 export function liarTopics(store: TopicStore | null | undefined): TopicSet[] {
   return (store?.sets ?? []).filter((s) => s.kind === 'open' && s.liar && s.items.some((x) => x.liar));
@@ -194,5 +189,5 @@ export function restrictTopics(store: TopicStore, kind: 'liar' | 'draw', picked:
 
 /** 게임 키 → 쓸 수 있는 세트 */
 export function topicsForKey(key: string, store: TopicStore | null | undefined): TopicSet[] {
-  return key === 'order' ? orderTopics(store) : key === 'bingo' ? bingoTopics(store) : playableTopics(store);
+  return key === 'order' ? orderTopics(store) : playableTopics(store);
 }

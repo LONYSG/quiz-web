@@ -7101,7 +7101,7 @@ async function scenarioMgAngle() {
 }
 
 // -----------------------------------------------------------------------------
-// ★★★ R052 — 퀴즈류 미니게임 봇 (D-239) — `npm run bot -- mgquiz` (MGQ=common,price,worldprice,photo,estimate,which 로 고른다)
+// ★★★ R052 — 퀴즈류 미니게임 봇 (D-239) — `npm run bot -- mgquiz` (MGQ=common,price,photo,estimate,which 로 고른다 · ★★★ R141 빅맥지수 지움)
 //   자기 서버(SCENARIO_ENV): 정답 공개 대기 200ms · 판 진행 밖 단계 ×0.05
 //   ★ 시작할 때 봇 계정의 퀴즈류 경험(minigame_item_experiences)을 비운다(봇 계정만 — 몇 번 돌려도 같다)
 //   [B] 공통: 경험 기록(공개 순간 · 문항 × 참가자) · 두 번째 판에 같은 문항 안 나옴 · 일부가 본 문항 = 그 사람 0점 · "이미 본 문항" · 모자라면 건너뜀 → 다른 미니게임 · 연습 = 더미 · 기록 없음
@@ -7112,16 +7112,10 @@ async function mgqAnswer(itemId) {
   const real = await realIdOf('item', itemId);
   return withDb(async (c) => (await c.query(`SELECT game, payload FROM minigame_items WHERE item_id = $1`, [real])).rows[0]);
 }
-async function mgqProduct(pid) {
-  return withDb(async (c) => (await c.query(`SELECT payload FROM minigame_products WHERE product_id = $1`, [pid])).rows[0]?.payload);
-}
-/** 퀴즈류 판의 정답 숫자 (price · worldprice · estimate) */
+/** 퀴즈류 판의 정답 숫자 (price · estimate) */
 async function mgqNumber(key, itemId) {
   const it = await mgqAnswer(itemId);
-  if (key === 'price') return it.payload.priceKrw;
-  if (key === 'estimate') return it.payload.value;
-  const pr = await mgqProduct(it.payload.productId);
-  return pr.rows.find((r) => r.cc === it.payload.targetCc).krw;
+  return key === 'price' ? it.payload.priceKrw : it.payload.value;
 }
 async function mgqRun(gameId) {
   return withDb(async (c) => (await c.query(`SELECT id::text, minigame_key FROM minigame_runs WHERE game_id = $1 ORDER BY id`, [gameId])).rows);
@@ -7166,8 +7160,8 @@ function driveQuiz(bot, policy) {
 }
 
 async function scenarioMgQuiz() {
-  log('시나리오 mgquiz — ★★★ 퀴즈류 미니게임 (R052 · 얼마게요 · 빅맥지수 · 사진 · 얼마나 · 어느 쪽)');
-  const PARTS = (process.env.MGQ ?? 'common,price,worldprice,photo,estimate,which,photoyear').split(',');
+  log('시나리오 mgquiz — ★★★ 퀴즈류 미니게임 (R052 · 얼마게요 · 사진 · 얼마나 · 어느 쪽)');
+  const PARTS = (process.env.MGQ ?? 'common,price,photo,estimate,which,photoyear').split(',');
   const sh = await mgShared();
   const bots = await makeBots(4);
   const [b1, b2, b3, b4] = bots;
@@ -7268,16 +7262,10 @@ async function scenarioMgQuiz() {
     expectTrue('★★ 순위 1 · 2 · 3 · 판 점수 4 · 3 · 2', [b1, b2, b3].every((b, i) => of(b).every((r) => r.rank === i + 1 && r.points === 4 - i)));
     expectTrue('★★ 미입력 — 0점 · submitted=false', of(b4).every((r) => !r.submitted && r.points === 0));
     expectTrue('★★ 입력 원값 기록(value)', of(b2).every((r) => typeof r.input?.value === 'number'));
-    const secret = key === 'price' ? 'priceKrw' : key === 'estimate' ? '"value"' : 'targetKrw';
+    const secret = key === 'price' ? 'priceKrw' : '"value"';
     expectTrue(`★★ 정답(${secret})은 진행 중 보기(params)에 없다`, seenParams.length === 5 && seenParams.every((p) => JSON.stringify(p).indexOf(secret) < 0));
     const rv = b1.__mgViews.filter((v) => v.phase === 'roundResult' && v.reveal).map((v) => v.reveal);
     expectTrue('★★ 정답 공개 때 reveal 이 온다', rv.length >= 5);
-    if (key === 'worldprice') {
-      const r0 = rv[0];
-      expectTrue('★★ 빅맥 — 전체 순위 표(krw 오름차순 · 50행 안팎) · 환율 기준일', Array.isArray(r0.rows) && r0.rows.length >= 30 && r0.rows.every((x, i) => i === 0 || r0.rows[i - 1].krw <= x.krw) && typeof r0.fxAsOf === 'string', `${r0.rows?.length}`);
-      expectTrue('★★ 빅맥 — EU 는 "유로 지역" · 목표 나라로 나오지 않는다', rv.every((x) => !x.rows.some((y) => y.cc === 'EU' && y.countryKo !== '유로 지역')) && seenParams.every((p) => p.target.cc !== 'EU'));
-      expectTrue('★ 빅맥 — 보여 준 나라 3곳(한국 포함 · 목표 제외)', seenParams.every((p) => p.shown.length === 3 && p.shown.some((x) => x.cc === 'KR') && !p.shown.some((x) => x.cc === p.target.cc)));
-    }
     if (key === 'estimate') {
       // ★ R068 (찬종 10-26 ①) — 사진 없는 항목은 내지 않는다
       expectTrue('★★ R068 얼마나 — 고른 문항 모두 사진이 있다(params.imageId)', seenParams.every((p) => typeof p.imageId === 'string' && p.imageId.length > 0), JSON.stringify(seenParams.map((p) => p.imageId)));
@@ -7289,7 +7277,7 @@ async function scenarioMgQuiz() {
     }
     await backToLobby(b1, [b2, b3, b4]);
   };
-  for (const k of ['price', 'worldprice', 'estimate']) if (PARTS.includes(k)) await numberGame(k);
+  for (const k of ['price', 'estimate']) if (PARTS.includes(k)) await numberGame(k);
 
   if (PARTS.includes('photo')) {
     log('\n[photo] ★★★ 사진 — b1 틀림 → 맞힘(1초) · b2 바로 맞힘(0.5초) · b3 틀림만 · b4 안 침');
@@ -7436,7 +7424,6 @@ async function scenarioMgCount() {
     circle: async (b, mg) => { await sleep(1300); const pts = []; for (let i = 0; i <= 48; i += 1) { const a = (i / 48) * Math.PI * 2; pts.push([0.5 + 0.3 * Math.cos(a), 0.5 + 0.3 * Math.sin(a), i * 20]); } send(b, mg, { points: pts }); },
     angle: async (b, mg) => { await sleep(200); send(b, mg, { deg: 90, final: true }); },
     price: async (b, mg) => { await sleep(200); send(b, mg, { value: 1000 }); },
-    worldprice: async (b, mg) => { await sleep(200); send(b, mg, { value: 1000 }); },
     estimate: async (b, mg) => { await sleep(200); send(b, mg, { value: 1000 }); },
     // ★★★ R139 1-B — 퀴즈 판 사이 = 진짜 문항: 겉 번호 → 진짜 번호(검사 서버 /debug/alias) → DB 의 정답
     photo: async (b, mg) => {
@@ -8078,9 +8065,10 @@ async function scenarioSite() {
   // ── 1. 주소 · 계정
   const sPub = await p1.req('GET', '/api/site');
   const sBeta = await f1.req('GET', '/api/site');
-  expectTrue('★★ /api/site 공개 — site public · 노래 방식 숨김 · song · songyear · price 숨김 · worldprice 는 남음 · 베타 링크 없음',
+  // ★★★ R141 — 미니게임 노래 둘 · 빅맥지수를 지워 공개 숨김 = price 하나(얼마게요 — 상품 그림) · estimate 는 항목 하나만 지인 전용이라 남음
+  expectTrue('★★ /api/site 공개 — site public · 노래 방식 숨김 · price 숨김 · estimate 는 남음 · 베타 링크 없음',
     sPub.json.site === 'public' && sPub.json.split === true && sPub.json.hidden.modes.join() === 'song' &&
-      ['song', 'songyear', 'price'].every((k) => sPub.json.hidden.minigames.includes(k)) && !sPub.json.hidden.minigames.includes('worldprice') && sPub.json.publicUrl === null,
+      sPub.json.hidden.minigames.includes('price') && !sPub.json.hidden.minigames.includes('estimate') && sPub.json.publicUrl === null,
     JSON.stringify(sPub.json));
   expectTrue('★★ /api/site 베타 — site friend · 숨김 없음 · 공개 주소 링크', sBeta.json.site === 'friend' && sBeta.json.hidden.modes.length === 0 && sBeta.json.hidden.minigames.length === 0 && sBeta.json.publicUrl === `https://${PUB}`, JSON.stringify(sBeta.json));
   expectTrue('★ 베타 응답에만 X-Robots-Tag noindex', /noindex/.test(String(sBeta.headers['x-robots-tag'])) && sPub.headers['x-robots-tag'] === undefined, JSON.stringify([sBeta.headers['x-robots-tag'], sPub.headers['x-robots-tag']]));
@@ -8126,8 +8114,8 @@ async function scenarioSite() {
   const pubRoom = p1.snapshot.room;
   const betaRoom = f1.snapshot.room;
   expectTrue('★★ 방 자리 — 공개 방 public · 베타 방 friend', pubRoom.site === 'public' && betaRoom.site === 'friend', JSON.stringify([pubRoom.site, betaRoom.site]));
-  expectTrue('★★ ① 공개 방 기본 미니게임 목록에 song · songyear · price 없음 · 베타 방은 price 있음',
-    !pubRoom.settings.minigameKeys.some((k) => ['song', 'songyear', 'price'].includes(k)) && betaRoom.settings.minigameKeys.includes('price') && pubRoom.settings.minigameKeys.includes('worldprice'),
+  expectTrue('★★ ① 공개 방 기본 미니게임 목록에 price 없음 · 베타 방은 price 있음',
+    !pubRoom.settings.minigameKeys.includes('price') && betaRoom.settings.minigameKeys.includes('price') && pubRoom.settings.minigameKeys.includes('estimate'),
     JSON.stringify([pubRoom.settings.minigameKeys, betaRoom.settings.minigameKeys.length]));
   // 다른 자리 방에는 못 들어간다(코드 · 긴 id 둘 다)
   let m = f2.mark();
@@ -8147,9 +8135,9 @@ async function scenarioSite() {
   await sleep(400);
   expectTrue('★★ ① 공개 방 노래 방식 → BAD_REQUEST', p1.since(m, 'error').some((e) => e.code === 'BAD_REQUEST') && p1.snapshot.room.settings.mode !== 'song', JSON.stringify(p1.since(m, 'error')));
   m = p1.mark();
-  p1.socket.emit('lobby.updateSettings', { questionCount: 10, minigames: true, minigameKeys: ['price', 'worldprice'] });
+  p1.socket.emit('lobby.updateSettings', { questionCount: 10, minigames: true, minigameKeys: ['price', 'estimate'] });
   await p1.waitFor(() => p1.since(m, 'lobby.settingsUpdated').length > 0, 4000, '공개 설정');
-  expect('★★ ① 공개 방 price · worldprice 고름 → worldprice 만', p1.since(m, 'lobby.settingsUpdated').at(-1).settings.minigameKeys, ['worldprice']);
+  expect('★★ ① 공개 방 price · estimate 고름 → estimate 만', p1.since(m, 'lobby.settingsUpdated').at(-1).settings.minigameKeys, ['estimate']);
   // (★★★ R139 1-B — "공개 방 얼마게요 연습 → 거절" 단정은 지웠다: 연습 길 자체가 없다 · 고르기 단정은 위에 그대로)
   m = f1.mark();
   f1.socket.emit('lobby.updateSettings', { questionCount: 10, mode: 'song' });
@@ -8341,11 +8329,11 @@ async function scenarioSiteOne() {
     const im = await a.req('GET', `/api/emoji/${chi}/image`);
     expectTrue('★★ 메인 /api/emoji — 치이카와 테마 · 그림 · 가진 것 있음 · 그림 200', em.json.themes.some((t) => t.key === 'chiikawa') && em.json.ownedSpecial.includes(chi) && im.status === 200, JSON.stringify([em.json.themes?.map((t) => t.key), im.status]));
   } else log('  (치이카와 그림이 이 DB 에 없다 — 치이카와 확인은 건너뜀)');
-  // ── 4. 소켓 · 방 — 노래 방식이 된다 · 기본 미니게임에 song · songyear
+  // ── 4. 소켓 · 방 — 노래 방식이 된다 · 기본 미니게임 = 고를 수 있는 20(★★★ R141 — 미니게임 노래 둘 지움)
   for (const x of [a, b]) await x.connect();
   a.createRoom('R119 한 주소');
   await a.waitFor(() => a.snapshot !== null, 6000, '메인 방');
-  expectTrue('★★ 방 기본 미니게임에 song · songyear 있음', ['song', 'songyear'].every((k) => a.snapshot.room.settings.minigameKeys.includes(k)), JSON.stringify(a.snapshot.room.settings.minigameKeys));
+  expectTrue('★★ 방 기본 미니게임 20 · 지운 다섯 없음', a.snapshot.room.settings.minigameKeys.length === 20 && !['song', 'songyear', 'bingo', 'choice', 'worldprice'].some((k) => a.snapshot.room.settings.minigameKeys.includes(k)), JSON.stringify(a.snapshot.room.settings.minigameKeys));
   b.join(a.snapshot.room.code);
   await b.waitFor(() => b.snapshot !== null, 6000, 'beta 탭(소켓)으로 같은 방 입장');
   const m = a.mark();
@@ -8541,10 +8529,8 @@ async function scenarioMgOnly() {
   late.leave();
   await sleep(300);
   await mgTopicTrio(bots, host);
-  // ★★★ R081 — 순서대로 · 빙고
-  await mgOrderBingo(bots, host);
-  // ★★★ R084 — 노래 둘
-  await mgSongPair(bots, host);
+  // ★★★ R081 — 순서대로(★★★ R141 빙고 · 노래 둘 지움)
+  await mgOrder(bots, host);
   // ★★★ R085 — OX 10연속
   await mgOxTen(bots, host);
   for (const b of all) {
@@ -8556,21 +8542,18 @@ async function scenarioMgOnly() {
 }
 
 // =============================================================================
-// ★★★ R080 — 미니게임 1차 셋(많이 말하기 · 겹치면 무효 · 객관식 5연속)을 미니게임만 3개로 — mgonly 뒤에 이어서(같은 방 · 봇 셋)
-//   봇은 quizweb_test 의 topic_items 에서 정답을 읽어 친다 · 객관식은 questions 에서 질문 글로 정답을 찾는다
+// ★★★ R080 — 미니게임 1차(많이 말하기 · 겹치면 무효)를 미니게임만 2개로 — mgonly 뒤에 이어서(같은 방 · 봇 셋)
+//   봇은 quizweb_test 의 topic_items 에서 정답을 읽어 친다 · ★★★ R141 객관식 5연속 지움(3개 → 2개)
 // =============================================================================
 async function topicItemsOf(topic) {
   // ★ R081 — 긴 이름(통화 "달러(미국 · …)")은 입력칸 40자를 넘는다 → 괄호 앞만(사람도 그렇게 친다 · 판정은 괄호를 지운 꼴로 맞춘다)
   const rows = await withDb(async (c) => (await c.query(`SELECT id, name, variants FROM topic_items WHERE topic = $1 AND active ORDER BY seq`, [topic])).rows);
   return rows.map((r) => ({ ...r, name: r.name.length > 30 ? r.name.replace(/\s*\(.*$/, '') : r.name }));
 }
-async function answerOfQuestion(text) {
-  return withDb(async (c) => (await c.query(`SELECT display_answer FROM questions WHERE question_text = $1 LIMIT 1`, [text])).rows[0]?.display_answer ?? null);
-}
 async function mgTopicTrio(bots, host) {
-  log('\n[R080] 미니게임 1차 셋 — 많이 말하기 · 겹치면 무효 · 객관식 5연속 (미니게임만 3개)');
+  log('\n[R080] 미니게임 1차 — 많이 말하기 · 겹치면 무효 (미니게임만 2개)');
   const [b1, b2, b3] = bots;
-  const seen = { many: null, unique: [], choice: [] };
+  const seen = { many: null, unique: [] };
   const sub = (b, mg, input) => b.socket?.connected && b.socket.emit('minigame.submit', { token: mg.token, roundIndex: mg.roundIndex, input });
   const playDuring = new Map();
   const states = [];
@@ -8619,29 +8602,21 @@ async function mgTopicTrio(bots, host) {
             sub(b, mg, { text: t, elapsedMs: 600 });
             await sleep(120);
           }
-        } else if (mg.key === 'choice') {
-          const ans = await answerOfQuestion(p.text);
-          const opts = p.options ?? [];
-          if (b === b1) seen.choice.push({ opts, ans, idx: opts.indexOf(ans) });
-          const idx = opts.indexOf(ans);
-          if (b === b1) sub(b, mg, { choice: idx, elapsedMs: 800 });
-          else if (b === b2) sub(b, mg, { choice: (idx + 1) % 4, elapsedMs: 900 });
-          else if (mg.roundIndex > 0) sub(b, mg, { choice: (idx + 2) % 4, elapsedMs: 1000 }); // b3 — 첫 문항은 안 냄(7초 넘김)
         }
       })();
     };
   }
   let m = host.mark();
-  host.socket.emit('lobby.updateSettings', { questionCount: 5, minigameOnly: true, minigameRounds: 3, minigameKeys: ['many', 'unique', 'choice'] });
-  await host.waitFor(() => host.since(m, 'lobby.settingsUpdated').some((e) => e.settings?.minigameKeys?.join() === 'many,unique,choice'), 4000, '설정(셋)');
+  host.socket.emit('lobby.updateSettings', { questionCount: 5, minigameOnly: true, minigameRounds: 2, minigameKeys: ['many', 'unique'] });
+  await host.waitFor(() => host.since(m, 'lobby.settingsUpdated').some((e) => e.settings?.minigameKeys?.join() === 'many,unique'), 4000, '설정(둘)');
   const g = host.mark();
   host.socket.emit('game.start', {});
   await host.waitFor(() => host.since(g, 'game.started').length > 0, 12000, '게임 시작');
   const gid = host.since(g, 'game.started')[0].gameId;
-  await host.waitFor(() => host.since(g, 'game.result').length > 0, 240000, '결과(셋)');
+  await host.waitFor(() => host.since(g, 'game.result').length > 0, 240000, '결과(둘)');
   const res = host.since(g, 'game.result')[0].payload;
   const keys = await withDb(async (c) => (await c.query(`SELECT minigame_key k, end_reason e FROM minigame_runs WHERE game_id = $1 ORDER BY id`, [gid])).rows);
-  expectTrue('★★★ 셋 다 한 번씩 · 끝까지', keys.length === 3 && new Set(keys.map((r) => r.k)).size === 3 && keys.every((r) => r.e === 'completed'), JSON.stringify(keys));
+  expectTrue('★★★ 둘 다 한 번씩 · 끝까지', keys.length === 2 && new Set(keys.map((r) => r.k)).size === 2 && keys.every((r) => r.e === 'completed'), JSON.stringify(keys));
   // ── 많이 말하기
   const manyTok = states.find((v) => v.key === 'many')?.token;
   const fbs = fb.get(b1).filter((f) => f.result && f.token === manyTok);
@@ -8672,24 +8647,16 @@ async function mgTopicTrio(bots, host) {
   expectTrue('★★★ 기록 — input = { texts:[오답 · 정답 셋] }(같은 답 다시는 빠짐) · value = 안 겹친 정답 수 1', Array.isArray(uDb?.input?.texts) && uDb.input.texts.length === 4 && uDb.input.texts[0] === '틀린답xx' && Number(uDb.value) === 1 && uDb.points === 1, JSON.stringify(uDb));
   const uFinal = ur?.final ?? [];
   expect('★★ 최종 — 합계 b3 6 · b1 3 · b2 3 → b3 1등 · b1 · b2 공동 2등', [b3, b1, b2].map((b) => { const f = uFinal.find((x) => ids.get(x.accountId) === b.loginId); return [f?.total, f?.rank]; }), [[6, 1], [3, 2], [3, 2]]);
-  // ── 객관식
-  const cf = states.filter((v) => v.key === 'choice' && v.phase === 'final')[0];
-  const cRounds = cf?.roundResults ?? [];
-  // ★ R090 — 10 → 5 · 검사 서버는 저장 보기가 없으면 가짜 보기('가짜 보기 하나 · 둘 · 셋')
-  expectTrue('★★★ 객관식 5연속 — 5문항 · 보기 4 · 서로 다름 · 정답 들어 있음 · 오답 = 저장(검사 서버 가짜) 보기', cRounds.length === 5 && seen.choice.length === 5 && seen.choice.every((c) => c.opts.length === 4 && new Set(c.opts).size === 4 && c.idx >= 0 && c.opts.filter((o, i) => i !== c.idx).every((o) => /^가짜 보기/.test(o))), JSON.stringify(seen.choice.slice(0, 2)));
-  expect('★★★ 객관식 — 맞힌 수 b1 5 · b2 0 · b3 0(첫 문항 7초 넘김 = 안 냄)', [b1, b2, b3].map((b) => cRounds.filter((rr) => rowOf(rr.rows, b)?.points === 1).length), [5, 0, 0]);
-  expect('★★ 객관식 첫 문항 b3 = 미제출', rowOf(cRounds[0]?.rows ?? [], b3)?.submitted, false);
   // ── 경험 · 결과
-  // ★ R082 — 경험 PK 는 (계정 · 키 · 항목): 예전 판에서 본 주제는 옛 run_id 로 남는다 → 많이 말하기 · 겹치면 무효는 계정 · 주제로 · 객관식은 이 판 run 으로
+  // ★ R082 — 경험 PK 는 (계정 · 키 · 항목): 예전 판에서 본 주제는 옛 run_id 로 남는다 → 계정 · 주제로
   const exp = await withDb(async (c) => [
     ...(await c.query(`SELECT e.minigame_key k, e.item_key i FROM minigame_item_experiences e JOIN accounts a ON a.id = e.account_id WHERE a.login_id = $1 AND e.minigame_key IN ('many', 'unique') AND e.item_key = ANY($2) GROUP BY 1, 2 ORDER BY 1, 2`, [b1.loginId, [seen.many?.topic, ...seen.unique].map((t) => `topic:${t}`)])).rows,
-    ...(await c.query(`SELECT e.minigame_key k, e.item_key i FROM minigame_item_experiences e JOIN minigame_runs r ON r.id = e.run_id WHERE r.game_id = $1 AND e.minigame_key = 'choice' GROUP BY 1, 2`, [gid])).rows,
   ]);
   const has = (k, t) => exp.some((r) => r.k === k && r.i === `topic:${t}`);
-  expect('★★★ 경험 — topic:<slug>(많이 말하기 1 · 겹치면 무효 3) · 객관식은 없음', [has('many', seen.many?.topic), seen.unique.filter((t) => has('unique', t)).length, exp.filter((r) => r.k === 'choice').length], [true, 3, 0]);
+  expect('★★★ 경험 — topic:<slug>(많이 말하기 1 · 겹치면 무효 3)', [has('many', seen.many?.topic), seen.unique.filter((t) => has('unique', t)).length], [true, 3]);
   const allTopics = [seen.many?.topic, ...seen.unique];
   expect('★★ 한 게임 안 쓴 주제 안 겹침(4)', new Set(allTopics).size, 4);
-  expectTrue('★★ 결과 — 미니게임만 3/3 completed', res.mode === 'minigame' && res.minigameSeries?.done === 3 && res.endReason === 'completed', JSON.stringify({ m: res.mode, s: res.minigameSeries }));
+  expectTrue('★★ 결과 — 미니게임만 2/2 completed', res.mode === 'minigame' && res.minigameSeries?.done === 2 && res.endReason === 'completed', JSON.stringify({ m: res.mode, s: res.minigameSeries }));
   for (const b of bots) {
     b.onMinigame = null;
     b.socket.off('minigame.feedback', fbOn.get(b));
@@ -8794,167 +8761,11 @@ async function mgOxTen(bots, host) {
 }
 
 // =============================================================================
-// ★★★ R084 — 노래 맞히기 · 이 노래 몇 년도? (미니게임만 2개 — mgonly 뒤에 이어서 · 같은 방 · 봇 셋)
-//   봇은 오디오를 못 튼다 → 서버 이벤트로만: 제목 · 가수 · 오답 · 재생 실패 보고(과반 → 건너뜀) · 연도(바꾸기)
-//   정답은 quizweb_test minigame_items(game 'song' — R084 A 가 candidate 로 적재)의 payload 에서 읽는다
-//   ★★ R092 (D-349) 노래 맞히기 = 제목만 · 첫 사람만 +1 · 맞히면 곡 끝:
-//     판1 b2 가수(artist 알림 · 곡 계속) · b3 오답 · b1 제목(+1 · 곡 즉시 끝) · b3 늦은 제목(not_now) = 1 · 0 · 0 /
-//     판2 b2 · b3 실패 → 건너뜀(전원 0) / 판3 b3 제목(+1 · 끝) → b2 · b1 늦음 = 0 · 0 · 1  → 합 1 · 0 · 1
-//   몇 년도: 판1 b1 정확 · b2 +3 → +1(마지막) · b3 안 냄 = 3 · 2 · 0 / 판2 실패 과반 건너뜀 / 판3 b1 −5 · b2 정확 · b3 +2 = 1 · 3 · 2
-// =============================================================================
-async function songItem(itemId) {
-  return withDb(async (c) => (await c.query(`SELECT payload FROM minigame_items WHERE item_id = $1`, [itemId])).rows[0]?.payload ?? null);
-}
-async function mgSongPair(bots, host) {
-  log('\n[R084] 노래 둘 — 노래 맞히기 · 이 노래 몇 년도? (미니게임만 2개)');
-  const ag = host.mark();
-  host.socket.emit('game.again', {});
-  await host.waitFor(() => host.since(ag, 'game.countdownStarted').length > 0, 8000, '다시 하기(R084)');
-  host.socket.emit('game.cancelCountdown', {});
-  await sleep(400);
-  const [b1, b2, b3] = bots;
-  const nSong = await withDb(async (c) => (await c.query(`SELECT count(*)::int n FROM minigame_items WHERE game = 'song' AND active`)).rows[0].n);
-  if (nSong < 6) {
-    expectTrue('★ 노래 항목이 검사 DB 에 있어야 한다(minigame-load --game song --allow-candidate --apply)', false, `song 활성 ${nSong}`);
-    return;
-  }
-  const sub = (b, mg, input) => b.socket?.connected && b.socket.emit('minigame.submit', { token: mg.token, roundIndex: mg.roundIndex, input });
-  const states = [];
-  const fb = new Map(bots.map((b) => [b, []]));
-  const fbOn = new Map();
-  const during = new Map();
-  const items = new Map();
-  for (const b of bots) {
-    const h = (f) => fb.get(b).push(f);
-    fbOn.set(b, h);
-    b.socket.on('minigame.feedback', h);
-  }
-  // 아래 보낼 연도 — 정답과 겹치지 않게 · 범위(1950 ~ 올해) 안
-  const yOff = (y, d) => (y + d <= 2026 ? y + d : y - d);
-  for (const b of bots) {
-    b.__mgDone = new Set();
-    b.onMinigame = (mg) => {
-      if (b === host && mg) states.push(mg);
-      if (!mg || mg.phase !== 'play' || mg.spectating || !mg.round) return;
-      const k = `${mg.token}:${mg.roundIndex}`;
-      if (b.__mgDone.has(k)) return;
-      b.__mgDone.add(k);
-      void (async () => {
-        const id = await realIdOf('item', mg.round.itemId);
-        const it = items.get(id) ?? (await songItem(id));
-        items.set(id, it);
-        const r = mg.roundIndex;
-        // 순서를 지키려고 사람마다 기다렸다 보낸다(기기 시간은 서버가 흐른 시간으로 자른다 — 작게 보낸다)
-        if (mg.key === 'song') {
-          if (r === 0) {
-            if (b === b2) {
-              await sleep(300);
-              sub(b, mg, { text: String(it.artistVariants?.[0] ?? it.artist).toLowerCase(), elapsedMs: 15 }); // 가수 → artist
-            } else if (b === b3) {
-              await sleep(500);
-              sub(b, mg, { text: '이건노래아님zz', elapsedMs: 18 });
-              await sleep(1300);
-              sub(b, mg, { text: it.title, elapsedMs: 40 }); // 이미 끝난 곡 → not_now
-            } else {
-              await sleep(900);
-              during.set('song0', host.snapshot?.minigame?.submittedCount ?? -1);
-              sub(b, mg, { text: it.title, elapsedMs: 900 }); // 첫 제목 → +1 · 곡 끝
-            }
-          } else if (r === 1) {
-            if (b !== b1) {
-              await sleep(b === b2 ? 300 : 500);
-              sub(b, mg, { fail: true });
-            }
-          } else {
-            await sleep(b === b3 ? 300 : b === b2 ? 900 : 1300);
-            sub(b, mg, { text: it.title, elapsedMs: b === b3 ? 300 : 20 });
-          }
-        } else if (mg.key === 'songyear') {
-          const y = it.year;
-          if (r === 0) {
-            if (b === b1) sub(b, mg, { value: y, elapsedMs: 500 });
-            else if (b === b2) {
-              sub(b, mg, { value: yOff(y, 3), elapsedMs: 500 });
-              await sleep(300);
-              sub(b, mg, { value: yOff(y, 1), elapsedMs: 800 });
-              await sleep(300);
-              sub(b, mg, { value: 1900, elapsedMs: 900 }); // 범위 밖(1950~) — 거름
-            }
-          } else if (r === 1) {
-            if (b !== b1) {
-              await sleep(300);
-              sub(b, mg, { fail: true });
-            }
-          } else sub(b, mg, { value: b === b1 ? y - 5 : b === b2 ? y : yOff(y, 2), elapsedMs: 500 });
-        }
-      })();
-    };
-  }
-  const m = host.mark();
-  host.socket.emit('lobby.updateSettings', { questionCount: 5, minigameOnly: true, minigameRounds: 2, minigameKeys: ['song', 'songyear'] });
-  await host.waitFor(() => host.since(m, 'lobby.settingsUpdated').some((e) => e.settings?.minigameKeys?.join() === 'song,songyear'), 4000, '설정(노래)');
-  const g = host.mark();
-  host.socket.emit('game.start', {});
-  await host.waitFor(() => host.since(g, 'game.started').length > 0, 12000, '게임 시작');
-  const gid = host.since(g, 'game.started')[0].gameId;
-  await host.waitFor(() => host.since(g, 'game.result').length > 0, 240000, '결과(노래)');
-  const res = host.since(g, 'game.result')[0].payload;
-  await sleep(500);
-  const runs = await withDb(async (c) => (await c.query(`SELECT r.id, r.minigame_key k, r.end_reason e, array_agg(d.item_id ORDER BY d.round_index) items FROM minigame_runs r JOIN minigame_rounds d ON d.run_id = r.id WHERE r.game_id = $1 GROUP BY r.id ORDER BY r.id`, [gid])).rows);
-  expectTrue('★★★ 노래 둘 한 번씩 · 3곡씩 · 끝까지', runs.length === 2 && new Set(runs.map((r) => r.k)).size === 2 && runs.every((r) => r.items.length === 3 && r.e === 'completed'), JSON.stringify(runs.map((r) => [r.k, r.items, r.e])));
-  const allItems = runs.flatMap((r) => r.items);
-  expect('★★ 같은 판 두 게임이 같은 곡을 안 냄(6곡 다름)', new Set(allItems).size, 6);
-  const pools = await withDb(async (c) => (await c.query(`SELECT item_id, payload->>'pool' p FROM minigame_items WHERE item_id = ANY($1)`, [allItems])).rows);
-  const poolOf = new Map(pools.map((x) => [x.item_id, x.p]));
-  expectTrue('★★ 한 게임 3곡이 한 pool 만은 아님', runs.every((r) => new Set(r.items.map((i) => poolOf.get(i))).size > 1), JSON.stringify(runs.map((r) => r.items.map((i) => poolOf.get(i)))));
-  const ids = await withDb(async (c) => new Map((await c.query(`SELECT id::text, login_id FROM accounts WHERE login_id = ANY($1)`, [bots.map((b) => b.loginId)])).rows.map((r) => [r.id, r.login_id])));
-  const rowOf = (rows, b) => rows.find((r) => ids.get(r.accountId) === b.loginId);
-  const fbText = (b, tok, r) => fb.get(b).filter((f) => f.token === tok && f.roundIndex === r && f.result).map((f) => `${f.result}${f.part ? `:${f.part}` : ''}`);
-  // ── 노래 맞히기
-  const sTok = states.find((v) => v.key === 'song')?.token;
-  const sPlay = states.filter((v) => v.key === 'song' && v.phase === 'play' && v.round);
-  expectTrue('★★ 판 중 params = 미리듣기 주소뿐(제목 · 가수 · 그림 없음) · reveal null', sPlay.length > 0 && sPlay.every((v) => typeof v.round.params.previewUrl === 'string' && v.round.params.previewUrl.startsWith('https://') && !('title' in v.round.params) && !('artworkUrl' in v.round.params) && !v.round.reveal), JSON.stringify(sPlay[0]?.round));
-  expect('★★★ R092 노래 — 판정(나에게만): b2 가수 = artist(점수 없음) · b3 오답 · b1 제목 ✓ · b3 늦은 제목은 알림 없음', [fbText(b2, sTok, 0), fbText(b3, sTok, 0), fbText(b1, sTok, 0)], [['artist:artist'], ['wrong'], ['ok:title']]);
-  expect('★★ 노래 — b2 는 남의 판정을 못 받음', fb.get(b2).filter((f) => f.text === '이건노래아님zz').length, 0);
-  expect('★★ 노래 — 판 중 남의 진행 안 보임(submittedCount 0)', during.get('song0'), 0);
-  const sFinal = states.filter((v) => v.key === 'song' && v.phase === 'final')[0];
-  const sr = sFinal?.roundResults ?? [];
-  expect('★★★ R092 노래 판1 — 첫 제목 b1 만 +1 · 가수 b2 0 · b3 0', [b1, b2, b3].map((b) => rowOf(sr[0]?.rows ?? [], b)?.points), [1, 0, 0]);
-  const sPlay0 = states.find((v) => v.key === 'song' && v.phase === 'play' && v.roundIndex === 0);
-  const sRes0 = states.find((v) => v.key === 'song' && v.phase === 'roundResult' && v.roundIndex === 0);
-  expectTrue('★★★ R092 판1 첫 제목 → 곡 즉시 끝(가수 · 오답으로는 안 끝남 · 5초 안)', sRes0 && sPlay0 && sRes0.phaseStartedAt - sPlay0.phaseStartedAt < 5000 && sRes0.phaseStartedAt - sPlay0.phaseStartedAt >= 800, String((sRes0?.phaseStartedAt ?? 0) - (sPlay0?.phaseStartedAt ?? 0)));
-  expectTrue('★★ 공개 — 제목 · 가수 · 연도 · 앨범 그림 · ★ R092 winner = b1', Boolean(sRes0?.round?.reveal?.title && sRes0.round.reveal.artist && Number.isInteger(sRes0.round.reveal.year) && /^https:/.test(sRes0.round.reveal.artworkUrl ?? '')) && ids.get(sRes0.round.reveal.winner) === b1.loginId, JSON.stringify(sRes0?.round?.reveal));
-  const sRes1 = states.find((v) => v.key === 'song' && v.phase === 'roundResult' && v.roundIndex === 1);
-  expect('★★★ 노래 판2 — 재생 실패 과반(2/3) → 건너뜀 · 전원 0 · reveal.skipped', [sRes1?.round?.reveal?.skipped, sRes1?.round?.reveal?.fails, [b1, b2, b3].map((b) => rowOf(sr[1]?.rows ?? [], b)?.points).join('')], [true, 2, '000']);
-  expect('★★★ R092 노래 판3 — b3 먼저 → b3 만 +1(b2 · b1 늦음)', [b1, b2, b3].map((b) => rowOf(sr[2]?.rows ?? [], b)?.points ?? 0), [0, 0, 1]);
-  const tot = [b1, b2, b3].map((b) => sFinal?.final?.find((x) => ids.get(x.accountId) === b.loginId));
-  expectTrue('★★★ R092 노래 합 1 · 0 · 1 · b1 · b3 공동 1위 · b2 아래', tot.map((f) => f?.total).join() === '1,0,1' && tot[0]?.rank === 1 && tot[2]?.rank === 1 && tot[1]?.rank > 1, JSON.stringify(tot.map((f) => [f?.total, f?.rank])));
-  // ── 이 노래 몇 년도?
-  const yFinal = states.filter((v) => v.key === 'songyear' && v.phase === 'final')[0];
-  const yr = yFinal?.roundResults ?? [];
-  expect('★★★ 몇 년도 판1 — 오차 0 · 1(바꾼 마지막 답 · 범위 밖 거름) · 안 냄 → 3 · 2 · 0', [b1, b2, b3].map((b) => [rowOf(yr[0]?.rows ?? [], b)?.value ?? null, rowOf(yr[0]?.rows ?? [], b)?.points]), [[0, 3], [1, 2], [null, 0]]);
-  const yRes1 = states.find((v) => v.key === 'songyear' && v.phase === 'roundResult' && v.roundIndex === 1);
-  expect('★★ 몇 년도 판2 — 실패 과반 건너뜀 · 전원 0', [yRes1?.round?.reveal?.skipped, [b1, b2, b3].map((b) => rowOf(yr[1]?.rows ?? [], b)?.points).join('')], [true, '000']);
-  expect('★★★ 몇 년도 판3 — 오차 5 · 0 · 2 → 1 · 3 · 2', [b1, b2, b3].map((b) => [rowOf(yr[2]?.rows ?? [], b)?.value, rowOf(yr[2]?.rows ?? [], b)?.points]), [[5, 1], [0, 3], [2, 2]]);
-  const yPlay = states.find((v) => v.key === 'songyear' && v.phase === 'play' && v.round);
-  expectTrue('★★ 몇 년도 — 판 중 범위(1950 ~ 올해)만 · 연도 안 보냄', Boolean(yPlay && yPlay.round.params.min === 1950 && yPlay.round.params.max >= 2026 && !yPlay.round.reveal && !('year' in yPlay.round.params)), JSON.stringify(yPlay?.round?.params));
-  // ── 경험 · 결과
-  const exp = await withDb(async (c) => (await c.query(`SELECT e.minigame_key k, count(DISTINCT e.item_key)::int n FROM minigame_item_experiences e JOIN accounts a ON a.id = e.account_id WHERE a.login_id = $1 AND e.item_key = ANY($2) GROUP BY 1 ORDER BY 1`, [b1.loginId, allItems])).rows.map((r) => [r.k, r.n]));
-  expect('★★ 경험 — song|<id> 3 · songyear|<id> 3', exp, [['song', 3], ['songyear', 3]]);
-  expectTrue('★★ 결과 — 미니게임만 2/2 completed', res.mode === 'minigame' && res.minigameSeries?.done === 2 && res.endReason === 'completed', JSON.stringify({ m: res.mode, s: res.minigameSeries }));
-  for (const b of bots) {
-    b.onMinigame = null;
-    b.socket.off('minigame.feedback', fbOn.get(b));
-  }
-}
-
-// =============================================================================
-// ★★★ R081 — 순서대로 · 빙고 (미니게임만 2개 — mgonly 뒤에 이어서 · 같은 방 · 봇 셋)
+// ★★★ R081 — 순서대로 (미니게임만 1개 — mgonly 뒤에 이어서 · 같은 방 · 봇 셋) · ★★★ R141 빙고 지움
 //   순서대로: b1 정답 순서 · b2 뒤집은 순서 · b3 안 냄 → 쌍 10 · 0 · 없음
-//   빙고: b1 · b2 같은 16 항목을 같은 순서로 채움 · b3 안 채움(자동) · 부르기는 b1 · b2 가 한 줄 + 한 열 차례로 · b3 안 부름(자동)
 // =============================================================================
-async function mgOrderBingo(bots, host) {
-  log('\n[R081] 순서대로 · 빙고 (미니게임만 2개)');
+async function mgOrder(bots, host) {
+  log('\n[R081] 순서대로 (미니게임만 1개)');
   const ag = host.mark();
   host.socket.emit('game.again', {});
   await host.waitFor(() => host.since(ag, 'game.countdownStarted').length > 0, 8000, '다시 하기(R081)');
@@ -8962,15 +8773,7 @@ async function mgOrderBingo(bots, host) {
   await sleep(400);
   const [b1, b2, b3] = bots;
   const states = [];
-  const fb = new Map(bots.map((b) => [b, []]));
-  const fbOn = new Map();
-  for (const b of bots) {
-    const h = (f) => fb.get(b).push(f);
-    fbOn.set(b, h);
-    b.socket.on('minigame.feedback', h);
-  }
-  const plan = [0, 1, 2, 3, 4, 8, 12, 5, 6, 7, 9, 10, 11, 13, 14, 15];
-  const seen = { order: [], bingoTopic: null };
+  const seen = { order: [] };
   for (const b of bots) {
     b.__mgDone = new Set();
     b.onMinigame = (mg) => {
@@ -8991,37 +8794,22 @@ async function mgOrderBingo(bots, host) {
             await sleep(150);
             b.socket.emit('minigame.submit', { token: mg.token, roundIndex: mg.roundIndex, input: { order: right } });
           } else if (b === b2) b.socket.emit('minigame.submit', { token: mg.token, roundIndex: mg.roundIndex, input: { order: [...right].reverse() } });
-        } else if (mg.key === 'bingo' && p.phase === 'fill') {
-          if (b === b3) return;
-          if (b === b1) seen.bingoTopic = p.topic;
-          const items = await topicItemsOf(p.topic);
-          for (const it of [items[0], ...items.slice(0, 16)]) {
-            b.socket.emit('minigame.submit', { token: mg.token, roundIndex: mg.roundIndex, input: { text: it.name } });
-            await sleep(60);
-          }
-        } else if (mg.key === 'bingo' && p.phase === 'call') {
-          if (b === b3) return;
-          const board = mg.round.private?.board ?? [];
-          const offset = b === b1 ? 0 : 1;
-          const open = plan.filter((i) => board[i] && !board[i].marked);
-          const cell = open[offset] ?? open[0];
-          if (cell !== undefined) b.socket.emit('minigame.submit', { token: mg.token, roundIndex: mg.roundIndex, input: { cell } });
         }
       })();
     };
   }
   const m = host.mark();
-  host.socket.emit('lobby.updateSettings', { questionCount: 5, minigameOnly: true, minigameRounds: 2, minigameKeys: ['order', 'bingo'] });
-  await host.waitFor(() => host.since(m, 'lobby.settingsUpdated').some((e) => e.settings?.minigameKeys?.join() === 'bingo,order' || e.settings?.minigameKeys?.join() === 'order,bingo'), 4000, '설정(둘)');
+  host.socket.emit('lobby.updateSettings', { questionCount: 5, minigameOnly: true, minigameRounds: 1, minigameKeys: ['order'] });
+  await host.waitFor(() => host.since(m, 'lobby.settingsUpdated').some((e) => e.settings?.minigameKeys?.join() === 'order'), 4000, '설정(하나)');
   const g = host.mark();
   host.socket.emit('game.start', {});
   await host.waitFor(() => host.since(g, 'game.started').length > 0, 12000, '게임 시작');
   const gid = host.since(g, 'game.started')[0].gameId;
-  await host.waitFor(() => host.since(g, 'game.result').length > 0, 300000, '결과(둘)');
+  await host.waitFor(() => host.since(g, 'game.result').length > 0, 300000, '결과(하나)');
   const ids = await withDb(async (c) => new Map((await c.query(`SELECT id::text, login_id FROM accounts WHERE login_id = ANY($1)`, [bots.map((b) => b.loginId)])).rows.map((r) => [r.id, r.login_id])));
   const rowOf = (rows, b) => rows.find((r) => ids.get(r.accountId) === b.loginId);
   const keys = await withDb(async (c) => (await c.query(`SELECT minigame_key k, end_reason e FROM minigame_runs WHERE game_id = $1 ORDER BY id`, [gid])).rows);
-  expectTrue('★★★ 둘 다 한 번씩 · 끝까지', keys.length === 2 && new Set(keys.map((r) => r.k)).size === 2 && keys.every((r) => r.e === 'completed'), JSON.stringify(keys));
+  expectTrue('★★★ 순서대로 한 번 · 끝까지', keys.length === 1 && keys[0].k === 'order' && keys[0].e === 'completed', JSON.stringify(keys));
   // ── 순서대로
   const of = states.filter((v) => v.key === 'order' && v.phase === 'final')[0];
   const oR = of?.roundResults ?? [];
@@ -9030,29 +8818,12 @@ async function mgOrderBingo(bots, host) {
   expect('★★ 순서대로 — 판 점수 3 · 2 · 0', [b1, b2, b3].map((b) => oR.map((rr) => rowOf(rr.rows, b)?.points).join('')), ['333', '222', '000']);
   const oPlay = states.find((v) => v.key === 'order' && v.phase === 'play');
   expectTrue('★★ 순서대로 — 판 중 카드 5 · 연도 · 정답 안 보냄', oPlay?.round?.params?.cards?.length === 5 && !oPlay.round.reveal && !JSON.stringify(oPlay.round.params).includes('year'), JSON.stringify(oPlay?.round?.params?.cards?.[0] ?? null));
-  // ── 빙고
-  const fills = fb.get(b1).filter((f) => f.filled !== undefined).map((f) => f.result);
-  expect('★★★ 빙고 채우기 — ✓ · 이미 있음 · ✓ … (16칸 다 차면 full)', [fills[0], fills[1], fills.filter((x) => x === 'ok').length], ['ok', 'dup', 16]);
-  const bf = states.filter((v) => v.key === 'bingo' && v.phase === 'roundResult');
-  const fillRes = bf.find((v) => v.round?.reveal?.phase === 'fill');
-  expect('★★ 빙고 — 직접 채운 칸 b1 16 · b3 0(전부 자동)', [fillRes?.round?.reveal?.manual?.[[...ids].find(([, l]) => l === b1.loginId)?.[0]], fillRes?.round?.reveal?.manual?.[[...ids].find(([, l]) => l === b3.loginId)?.[0]]], [16, 0]);
-  const fin = states.filter((v) => v.key === 'bingo' && v.phase === 'final')[0];
-  const last = fin?.roundResults?.[fin.roundResults.length - 1]?.rows ?? [];
-  const at = [b1, b2, b3].map((b) => rowOf(last, b)?.extra?.bingoAt ?? null);
-  expectTrue('★★★ 빙고 — 같은 판 b1 · b2 같은 호명에 함께 빙고(공동) · 4번 안 · 한 명 남아 끝', at[0] !== null && at[0] === at[1] && at[0] <= 4 && (fin?.roundResults?.length ?? 0) - 1 === at[0], JSON.stringify({ at, rounds: fin?.roundResults?.length }));
-  expect('★★ 빙고 — 최종 b1 · b2 공동 1위', [b1, b2].map((b) => fin?.final?.find((f) => ids.get(f.accountId) === b.loginId)?.rank), [1, 1]);
-  const calls = states.filter((v) => v.key === 'bingo' && v.phase === 'roundResult' && v.round?.reveal?.phase === 'call').flatMap((v) => v.round.reveal.calls);
-  const b3id = [...ids].find(([, l]) => l === b3.loginId)?.[0];
-  expectTrue('★★ 빙고 — 안 부른 b3 는 자동 호명 · 같은 판 항목은 2판에 있음', calls.filter((c) => c.accountId === b3id).every((c) => c.auto) && calls.some((c) => c.accountId === b3id) && calls.filter((c) => c.accountId !== b3id).every((c) => c.onBoards >= 2), JSON.stringify(calls.slice(0, 4)));
   // ★ 경험은 (계정 · 키 · 항목) 하나 — 같은 봇이 예전 판에서 본 주제는 옛 run_id 로 남는다 → 계정 · 주제로 본다
   const exp = await withDb(async (c) =>
-    (await c.query(`SELECT e.minigame_key k, e.item_key i FROM minigame_item_experiences e JOIN accounts a ON a.id = e.account_id WHERE a.login_id = $1 AND e.item_key = ANY($2) GROUP BY 1, 2 ORDER BY 1, 2`, [b1.loginId, [...seen.order, seen.bingoTopic].map((t) => `topic:${t}`)])).rows,
+    (await c.query(`SELECT e.minigame_key k, e.item_key i FROM minigame_item_experiences e JOIN accounts a ON a.id = e.account_id WHERE a.login_id = $1 AND e.item_key = ANY($2) GROUP BY 1, 2 ORDER BY 1, 2`, [b1.loginId, seen.order.map((t) => `topic:${t}`)])).rows,
   );
-  expect('★★ 경험 — order 3 · bingo 1(topic:<slug>)', [exp.filter((r) => r.k === 'order' && seen.order.some((t) => r.i === `topic:${t}`)).length, exp.filter((r) => r.k === 'bingo' && r.i === `topic:${seen.bingoTopic}`).map((r) => r.i)], [3, [`topic:${seen.bingoTopic}`]]); // ★ R089 — 빙고도 이 판 주제만(예전 판에서 빙고로 본 주제가 이번 순서대로 주제와 겹치면 행이 하나 더) // ★ R085 — 빙고 주제를 예전 판에서 순서대로로도 봤으면 order 행이 하나 더(옛 run) → 이 판의 순서대로 주제만 센다
-  for (const b of bots) {
-    b.onMinigame = null;
-    b.socket.off('minigame.feedback', fbOn.get(b));
-  }
+  expect('★★ 경험 — order 3(topic:<slug> · 이 판 주제만)', exp.filter((r) => r.k === 'order' && seen.order.some((t) => r.i === `topic:${t}`)).length, 3);
+  for (const b of bots) b.onMinigame = null;
 }
 
 // =============================================================================
@@ -9091,12 +8862,12 @@ async function scenarioTopicSets() {
     for (const b of bots) {
       b.__d = new Set();
       b.onMinigame = (mg) => {
-        if (!mg || mg.phase !== 'play' || !mg.round || mg.key !== 'choice' || b.__d.has(`${mg.token}:${mg.roundIndex}`)) return;
+        if (!mg || mg.phase !== 'play' || !mg.round || mg.key !== 'ox' || b.__d.has(`${mg.token}:${mg.roundIndex}`)) return;
         b.__d.add(`${mg.token}:${mg.roundIndex}`);
-        b.socket.emit('minigame.submit', { token: mg.token, roundIndex: mg.roundIndex, input: { choice: 0, elapsedMs: 500 } });
+        b.socket.emit('minigame.submit', { token: mg.token, roundIndex: mg.roundIndex, input: { pick: true, elapsedMs: 500 } });
       };
     }
-    host.socket.emit('lobby.updateSettings', { questionCount: 5, minigameOnly: true, minigameRounds: 2, minigameKeys: ['many', 'unique', 'choice'] });
+    host.socket.emit('lobby.updateSettings', { questionCount: 5, minigameOnly: true, minigameRounds: 2, minigameKeys: ['many', 'unique', 'ox'] });
     await sleep(500);
     const g = host.mark();
     host.socket.emit('game.start', {});
@@ -9104,10 +8875,10 @@ async function scenarioTopicSets() {
     const gid = host.since(g, 'game.started')[0].gameId;
     await host.waitFor(() => host.since(g, 'game.result').length > 0, 120000, '결과');
     const keys = await withDb(async (c) => (await c.query(`SELECT minigame_key k FROM minigame_runs WHERE game_id = $1 ORDER BY id`, [gid])).rows.map((x) => x.k));
-    expect('★★★ 적재 세트 0 — 많이 말하기 · 겹치면 무효 빠지고 객관식만(2개)', keys, ['choice', 'choice']);
+    expect('★★★ 적재 세트 0 — 많이 말하기 · 겹치면 무효 빠지고 OX 만(2개 · ★★★ R141 객관식 지움 → 대조 = OX)', keys, ['ox', 'ox']);
     const used = await withDb(async (c) => (await c.query(`SELECT count(DISTINCT item_key)::int n FROM minigame_rounds d JOIN minigame_runs r ON r.id = d.run_id WHERE r.game_id = $1`, [gid])).rows[0].n);
-    expect('★★ 객관식 둘 — 한 게임 안 문항 겹치지 않음(5 × 2 = 10 · R090)', used, 10);
-    // ★ R081 — 연도 없는 세트 · 40 미만 세트만 있으면 순서대로 · 빙고는 안 뽑힘(많이 말하기는 됨 — 대조)
+    expect('★★ OX 둘 — 한 게임 안 문장 겹치지 않음(10 × 2 = 20)', used, 20);
+    // ★ R081 — 연도 없는 세트만 있으면 순서대로는 안 뽑힘(많이 말하기는 됨 — 대조 · ★★★ R141 빙고 지움)
     await withDb((c) => c.query(`UPDATE topic_sets SET active = (topic IN ('seoul-gu', 'kleague-team'))`));
     // ★ R088 (D-345 · 18 §9 scope) — 정답 범위 한 줄이 판 params 에 실린다(검사 DB 에만 잠깐 써 본다 — 끝의 되돌림 적재가 파일 값으로 되돌린다)
     await withDb((c) => c.query(`UPDATE topic_sets SET scope = CASE WHEN topic = 'seoul-gu' THEN '서울 25개 자치구' ELSE NULL END WHERE topic IN ('seoul-gu', 'kleague-team')`));
@@ -9121,7 +8892,7 @@ async function scenarioTopicSets() {
     await host.waitFor(() => host.since(ag, 'game.countdownStarted').length > 0, 8000, '다시 하기(R081)');
     host.socket.emit('game.cancelCountdown', {});
     await sleep(400);
-    host.socket.emit('lobby.updateSettings', { questionCount: 5, minigameOnly: true, minigameRounds: 2, minigameKeys: ['order', 'bingo', 'many'] });
+    host.socket.emit('lobby.updateSettings', { questionCount: 5, minigameOnly: true, minigameRounds: 2, minigameKeys: ['order', 'many'] });
     await sleep(500);
     const g2 = host.mark();
     host.socket.emit('game.start', {});
@@ -9129,7 +8900,7 @@ async function scenarioTopicSets() {
     const gid2 = host.since(g2, 'game.started')[0].gameId;
     await host.waitFor(() => host.since(g2, 'game.result').length > 0, 120000, '결과(R081)');
     const keys2 = await withDb(async (c) => (await c.query(`SELECT minigame_key k FROM minigame_runs WHERE game_id = $1 ORDER BY id`, [gid2])).rows.map((x) => x.k));
-    expect('★★★ 연도 없음 · 40 미만 세트만 — 순서대로 · 빙고 빠지고 많이 말하기만(2개 · 세트 둘)', keys2, ['many', 'many']);
+    expect('★★★ 연도 없는 세트만 — 순서대로 빠지고 많이 말하기만(2개 · 세트 둘)', keys2, ['many', 'many']);
     expectTrue('★★ R088 scope — 범위가 있는 세트만 판 params 에 한 줄(서울 구 · K리그는 없음)', [...scopes].includes('seoul-gu:서울 25개 자치구') && [...scopes].includes('kleague-team:'), JSON.stringify([...scopes]));
     for (const b of bots) {
       b.leave();

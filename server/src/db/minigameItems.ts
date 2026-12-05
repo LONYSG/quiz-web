@@ -1,7 +1,8 @@
 // =============================================================================
 // ★★★ 퀴즈류 미니게임 항목 (R052 · 0018 — D-239)
 //
-// ★ 적재본(minigame_items · minigame_products — scripts/minigame-load.mjs 가 verified 만 넣는다)을 읽는다.
+// ★ 적재본(minigame_items — scripts/minigame-load.mjs 가 verified 만 넣는다)을 읽는다.
+//   ★★★ R141 — minigame_products(빅맥지수 물품)는 읽지 않는다(빅맥지수 지움 · 표는 그대로)
 //   게임 시작 때 한 번 메모리로(퀴즈 출제 풀과 같은 꼴 — D-054) · 60초 캐시(여러 방이 동시에 시작해도 한 번 읽는다).
 // ★ 그림은 여기서 읽지 않는다 — 화면이 /api/minigame/image/:imageId 로 받는다.
 // =============================================================================
@@ -19,18 +20,8 @@ export interface QuizItem {
   asOf: string | null;
 }
 
-export interface QuizProduct {
-  productId: string;
-  payload: Record<string, unknown> & { rows: { cc: string; countryKo: string; localPrice: number; currency: string; krw: number }[] };
-  imageId: string | null;
-  /** ★ R067 — 가격 · 환율 기준 날짜(minigame_products.as_of · fx_as_of) */
-  asOf: string | null;
-  fxAsOf: string | null;
-}
-
 export interface QuizData {
   items: Record<QuizMinigameKey, QuizItem[]>;
-  products: Map<string, QuizProduct>;
   /** ★ R074 (§A · D-278 이어서) — 그림 id → [폭, 높이] (minigame_images.width · height). 화면이 받기 전에 칸 크기를 잡는다 */
   imageDims: Map<string, [number, number]>;
   /**
@@ -48,12 +39,9 @@ const TTL_MS = 60_000;
 
 export async function loadQuizData(force = false): Promise<QuizData> {
   if (!force && cache && Date.now() - cache.loadedAt < TTL_MS) return cache;
-  const [it, pr, im] = await Promise.all([
+  const [it, im] = await Promise.all([
     query<{ item_id: string; game: string; payload: Record<string, unknown>; image_ids: string[]; attribution: string | null; as_of: string | null }>(
       `SELECT item_id, game, payload, image_ids, attribution, to_char(as_of, 'YYYY-MM-DD') AS as_of FROM minigame_items WHERE active ORDER BY item_id`,
-    ),
-    query<{ product_id: string; payload: QuizProduct['payload']; image_id: string | null; as_of: string | null; fx_as_of: string | null }>(
-      `SELECT product_id, payload, image_id, to_char(as_of, 'YYYY-MM-DD') AS as_of, to_char(fx_as_of, 'YYYY-MM-DD') AS fx_as_of FROM minigame_products`,
     ),
     // ★ R074 — 크기만(그림 바이트는 읽지 않는다)
     query<{ image_id: string; width: number; height: number; license: string | null; attribution: string | null }>(`SELECT image_id, width, height, license, attribution FROM minigame_images`),
@@ -86,7 +74,6 @@ export async function loadQuizData(force = false): Promise<QuizData> {
   }
   cache = {
     items,
-    products: new Map(pr.rows.map((r) => [r.product_id, { productId: r.product_id, payload: r.payload, imageId: r.image_id, asOf: r.as_of, fxAsOf: r.fx_as_of }])),
     imageDims: new Map(im.rows.filter((r) => r.width > 0 && r.height > 0).map((r) => [r.image_id, [r.width, r.height] as [number, number]])),
     friendOnlyItemIds,
     friendOnlyImageIds,

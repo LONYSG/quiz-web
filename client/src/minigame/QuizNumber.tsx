@@ -6,7 +6,6 @@
 // =============================================================================
 
 import type { Socket } from 'socket.io-client';
-import { formatInt } from '@quiz/shared';
 import type { MinigameView } from '../useRoom.js';
 import { usePlayT0, useFrameNow } from './playClock.js';
 import { NumberInput, QuizImage, SeenBadge, dimsOf } from './QuizParts.js';
@@ -18,7 +17,6 @@ interface Props {
   mobile: boolean;
 }
 
-type ShownRow = { cc: string; countryKo: string; localPrice: number; currency: string; krw: number };
 
 export default function QuizNumber({ socket, view, serverNow }: Props) {
   const p = view.round?.params ?? {};
@@ -41,27 +39,6 @@ export default function QuizNumber({ socket, view, serverNow }: Props) {
             <p className="quiz-brand dim">{String(p.brand ?? '')}</p>
             <p className="quiz-name no-copy">{String(p.name ?? '')}</p>
             <p className="quiz-ask">얼마일까요? (원)</p>
-          </div>
-        </div>
-      )}
-      {view.key === 'worldprice' && (
-        <div className="quiz-q">
-          <QuizImage imageId={p.imageId as string | null} dims={dimsOf(p, p.imageId as string | null)} alt={String(p.nameKo ?? '')} className="quiz-pic" />
-          <div className="quiz-q-text" data-wrap-ok>
-            <p className="quiz-name no-copy">
-              {String(p.nameKo ?? '')} <span className="dim nowrap">({String(p.unit ?? '')})</span>
-            </p>
-            <ul className="wp-shown">
-              {((p.shown as ShownRow[] | undefined) ?? []).map((r) => (
-                <li key={r.cc}>
-                  <span className="wp-country">{r.countryKo}</span>
-                  <span className="mono wp-krw">{formatInt(r.krw)}원</span>
-                </li>
-              ))}
-            </ul>
-            <p className="quiz-ask">
-              <strong>{String((p.target as { countryKo?: string } | undefined)?.countryKo ?? '')}</strong>에서는 원화로 얼마?
-            </p>
           </div>
         </div>
       )}

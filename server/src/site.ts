@@ -13,7 +13,6 @@
 
 import type { IncomingMessage } from 'node:http';
 import {
-  FRIEND_ONLY_MINIGAMES,
   FRIEND_ONLY_MODES,
   MINIGAMES,
   NO_SITE_HIDDEN,
@@ -109,13 +108,13 @@ export function friendGate(site: Site, c: SiteConfig = config): boolean {
 // -----------------------------------------------------------------------------
 // 자리별 숨김 — 공개 쪽은 적재본을 읽을 때마다 다시 센다
 // -----------------------------------------------------------------------------
-let publicHiddenNow: SiteHidden = { modes: [...FRIEND_ONLY_MODES], minigames: [...FRIEND_ONLY_MINIGAMES] };
+let publicHiddenNow: SiteHidden = { modes: [...FRIEND_ONLY_MODES], minigames: [] };
 /** 잰 값(보고 · /api/site 에는 싣지 않는다) */
 export const publicCounts: Partial<Record<MinigameKey, { all: number; left: number }>> = {};
 
 export function computePublicHidden(d: QuizData): SiteHidden {
   const pub = publicQuizData(d);
-  const minigames: MinigameKey[] = [...FRIEND_ONLY_MINIGAMES];
+  const minigames: MinigameKey[] = [];
   for (const m of MINIGAMES) {
     if (!(QUIZ_MINIGAME_KEYS as readonly string[]).includes(m.key) || minigames.includes(m.key)) continue;
     const k = m.key as QuizMinigameKey;

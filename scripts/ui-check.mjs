@@ -1420,7 +1420,7 @@ async function r109Flow(browser) {
   const cards = (await openMgChecklist(H)).join(',');
   await sleep(400);
   const hasPrice = cards.split(',').includes('price');
-  record(`★ R109 ${tag} 미니게임 고르기 — 얼마게요 ${tag === 'public' ? '없음' : '있음'} · 빅맥지수 없음(R110 — 뺐다)`, hasPrice === (tag !== 'public') && !cards.split(',').includes('worldprice'), cards);
+  record(`★ R109 ${tag} 미니게임 고르기 — 얼마게요 ${tag === 'public' ? '없음' : '있음'} · 빅맥지수 없음(R141 — 지움)`, hasPrice === (tag !== 'public') && !cards.split(',').includes('worldprice'), cards);
   if (tag === 'one') {
     // 노래 맞히기는 R096 부터 방식(위 "노래 버튼")이다 — 미니게임 고르기에는 원래 없다
     record('★★ R119 한 주소 — 방식 줄에 노래 버튼', songBtn === true, String(songBtn));
@@ -2751,8 +2751,6 @@ async function r051Room(browser, label) {
 // ★★★ R139 1-I — pickCard(골라 하기 창 카드 → [시작]) 지움: 로비 골라 하기(연습)가 없어졌다 → startMgViaQuiz
 /** ★ R063 — 설정의 미니게임 고르기 창에서 keys 만 골라 [확정] · 확정한 목록을 돌려준다 */
 async function selectMinigames(H, keys) {
-  // ★ R087 (D-344) — 숨긴 미니게임(빙고 · 이 노래 몇 년도 · 객관식)도 옛 회귀 검사는 그대로 — 검사 화면만 보이게
-  await H.evaluate('window.__qwShowHidden?.(true)');
   // ★★★ R138 D — 고르기는 카드 창이 아니라 방 설정 창의 "종류" 체크 목록(분야와 같은 꼴) — 창을 열고 전체를 끄고 하나씩
   if (!(await H.evaluate("document.querySelector('.set-sheet') !== null"))) {
     await H.evaluate("(document.querySelector('[data-sum=\"mg\"]') ?? document.querySelector('[data-sum]'))?.click()");
@@ -3206,12 +3204,12 @@ async function r051Flow(browser) {
 }
 
 // -----------------------------------------------------------------------------
-// ★★★ R052 — 퀴즈류 다섯 화면 점검 (ui-check:minigame 에 이어서 · MG_QUIZ=price,worldprice,photo,estimate,which · MG_SKIP_R052)
+// ★★★ R052 — 퀴즈류 넷 화면 점검 (ui-check:minigame 에 이어서 · MG_QUIZ=price,photo,estimate,which · MG_SKIP_R052 · ★★★ R141 빅맥지수 지움)
 //   [1] 실험실 장면(더미 · 실제 그림 id) — 규칙 · 진행 · 정답 공개 · 최종 · 사진 zoom/mosaic(실제 그림) · 빅맥 전체 순위 표
 //   [2] 실제 퀴즈 판 — H(PC 1280) · G(390 터치): 5문제 판 · 미니게임 하나만 켬 · 두 사람이 3문제를 맞혀 넘김 → 미니게임
 //       숫자: H 키보드(정답 × 1.1) · G 톡 입력(정답 × 0.8) / 사진: H 틀림 → 맞힘 · G 맞힘 / 어느 쪽: H ← → · G 톡
 // -----------------------------------------------------------------------------
-const R052_GAMES = (process.env.MG_QUIZ ?? 'price,worldprice,photo,estimate,which').split(',').filter(Boolean);
+const R052_GAMES = (process.env.MG_QUIZ ?? 'price,photo,estimate,which').split(',').filter(Boolean);
 async function quizRoundItem(roomId) {
   return withPg(async (c) =>
     (
@@ -3250,7 +3248,7 @@ async function r052Lab(browser) {
   for (const k of R052_GAMES) for (const ph of ['rules', 'play', 'roundResult', 'final']) scenes.push([k, ph, '']);
   if (R052_GAMES.includes('photo')) scenes.push(['photo', 'play', `&image=${imgs.zoom}&mode=zoom&at=2500`, 'zoom-real-2s'], ['photo', 'play', `&image=${imgs.zoom}&mode=zoom&at=11000`, 'zoom-real-11s'], ['photo', 'play', `&image=${imgs.mosaic}&mode=mosaic&at=2500`, 'mosaic-real-2s'], ['photo', 'play', `&image=${imgs.mosaic}&mode=mosaic&at=11000`, 'mosaic-real-11s']);
   if (R052_GAMES.includes('price')) scenes.push(['price', 'play', `&image=${imgs.price}&state=seen`, 'real-seen']);
-  const num = { price: 70, worldprice: 71, photo: 72, estimate: 73, which: 74 };
+  const num = { price: 70, photo: 72, estimate: 73, which: 74 };
   for (const [k, ph, extra, tag] of scenes) {
     const name = `${num[k]}-scene-${k}-${ph}${tag ? `-${tag}` : ''}`;
     for (const [dev, w, h, touch] of [['pc', 1280, 720, false], ['m390', 390, 844, true]]) {
@@ -3277,14 +3275,7 @@ async function r052Lab(browser) {
       record(`★★ E 사진 ${tag} — 실제 그림(DB bytea)이 /api/minigame/image 로 보인다`, ok === true);
     }
   }
-  // 빅맥 전체 순위 표 · 주요국 · 이미 본 문항
-  if (R052_GAMES.includes('worldprice')) {
-    await touchDevice(L, 1280, 720, false);
-    await L.setViewport(1280, 720);
-    await L.goto(`${BASE}/lab/minigame?scene=1&key=worldprice&phase=roundResult&seed=2024`);
-    await L.waitFor("document.querySelectorAll('.wp-table li').length > 3", 5000);
-    record('★★ D 빅맥 정답 공개 — 전체 순위 표 · 목표국 강조 · 한국 강조 · 최저/최고', (await L.evaluate("[document.querySelectorAll('.wp-table li').length, document.querySelectorAll('.wp-table li.target').length, document.querySelectorAll('.wp-table li.kr').length, Boolean(document.querySelector('.wp-minmax'))].join()")) === '5,1,1,true');
-  }
+  // 이미 본 문항(★★★ R141 — 빅맥 전체 순위 표 검사 지움)
   if (R052_GAMES.includes('price')) {
     await L.goto(`${BASE}/lab/minigame?scene=1&key=price&phase=play&seed=2024&state=seen`);
     await L.waitFor("document.querySelector('.quiz-seen') !== null", 5000);
@@ -3326,7 +3317,7 @@ async function r052Live(browser, key) {
   await onlyMinigame(H, key);
   await sleep(300);
   if (!(await toMinigame(H, G))) throw new Error(`${key} 미니게임이 시작되지 않았다`);
-  const num = { price: 70, worldprice: 71, photo: 72, estimate: 73, which: 74 }[key];
+  const num = { price: 70, photo: 72, estimate: 73, which: 74 }[key];
   await sleep(500);
   await snap(H, `${num}-live-${key}-intro-pc`);
   const items = key === 'which' ? 10 : 5;
@@ -3343,7 +3334,7 @@ async function r052Live(browser, key) {
     const imgOk = await H.evaluate(`(() => { const xs = [...document.querySelectorAll('img.quiz-img')]; const cv = [...document.querySelectorAll('canvas.photo-canvas')].filter((c) => c.width > 0 && c.height > 0); return (xs.length + cv.length > 0 || '${key}' === 'which') && xs.every((x) => x.naturalWidth > 0); })()`);
       record(`★★ ${key} 진행 — 그림이 실제로 보인다(naturalWidth > 0)`, imgOk === true);
     }
-    if (key === 'price' || key === 'worldprice' || key === 'estimate') {
+    if (key === 'price' || key === 'estimate') {
       const ans = await quizAnswerNumber(row);
       await typeNumber(H, ans * 1.1, false);
       if (i === 0) {
@@ -4381,10 +4372,10 @@ async function r067BgmFlow(browser) {
   Q.close();
   writeFileSync(path.join(ROOT, 'docs', 'design', 'r067', 'bgm-log.json'), JSON.stringify(r067BgmFlow.rows, null, 1));
 }
-/** ★ R067 D — 기준 날짜: 얼마게요 · 빅맥 실제 판(미니게임만 · 손님 하나) — 준비 · 판 · 정답 공개 내내 머리줄 끝 같은 자리 */
+/** ★ R067 D — 기준 날짜: 얼마게요 실제 판(★★★ R141 빅맥 지움)(미니게임만 · 손님 하나) — 준비 · 판 · 정답 공개 내내 머리줄 끝 같은 자리 */
 const R067_ASOF = "JSON.stringify((() => { const el = document.querySelector('.mg-head [data-asof]'); const r = el?.getBoundingClientRect(); const head = document.querySelector('.mg-head')?.getBoundingClientRect(); return { phase: document.querySelector('.mg-card')?.dataset.phase ?? '', text: el?.innerText ?? '', asOf: el?.dataset.asof ?? '', fx: el?.dataset.fxAsof ?? '', right: r && head ? Math.round(head.right - r.right) : null, lines: el ? el.getClientRects().length : 0 }; })())";
 async function r067AsofFlow(browser) {
-  for (const key of ['price', 'worldprice']) {
+  for (const key of ['price']) {
     const H = await newPage(browser, `U-asof-${key}`, true);
     await H.setViewport(1536, 864);
     await signUp(H, `ua${key.slice(0, 3)}`, `기준${key.slice(0, 3)}`);
@@ -5165,219 +5156,7 @@ async function r085Flow(browser) {
   G.close();
 }
 
-// =============================================================================
-// ★★★ R084 — 노래 둘 화면 (D-341) (UICHECK_R084=1 · 묶음 r084 · docs/design/r084)
-//   방장 PC 1280×720 · 손님 m360 터치 · 소켓 손님 1 — 미니게임만 2개(노래 맞히기 · 이 노래 몇 년도?)
-//   [▶ 듣기] 버튼 · audio 요소 src = previewUrl · 입력 · ✓ 제목/가수 칸 · 공개 카드(앨범 그림 · 표기) · 연도 입력(바꾸기) ·
-//   재생 실패(화면 audio error) → 건너뜀 · 세 테마 · m360 넘침. ★ 소리가 실제로 나는지는 검사하지 않는다(찬종 A111) — 상태만 적는다
-// ★★ R092 (D-349) 개정 — 노래 맞히기 = 제목만 · 첫 사람만 +1 · 맞힌 순간 공개: 판1 방장 오답 → 손님 가수("가수 말고 제목" · warn 색)
-//   → 방장 제목 → 곡 즉시 끝 · 공개 "내가 … 맞혔어요" / 손님 "노래방장 님이 …" (✓ 제목/가수 칸 · 둘 다 +1 은 없어짐)
-// =============================================================================
-async function r084Flow(browser) {
-  const H = await newPage(browser, 'R084-host', true);
-  await H.setViewport(1280, 720);
-  await signUp(H, 'sgh', '노래방장');
-  const roomId = await createRoom(H, 'R084 노래');
-  const G = await newPage(browser, 'R084-g', true);
-  await signUp(G, 'sgg', '노래손님');
-  await r068Touch(G, 360, 740, true);
-  await G.goto(`${BASE}/r/${roomId}`);
-  await G.waitFor("document.querySelector('.stage') !== null", 8000).catch(() => false);
-  const [S] = await socketGuests(roomId, 1, 'sgs');
-  const rows = [];
-  const note = (k, v) => {
-    rows.push([k, v]);
-    console.log(`  [r084] ${k}: ${JSON.stringify(v)}`);
-  };
-  const theme = (P, th) => P.evaluate(`document.documentElement.setAttribute('data-theme', ${JSON.stringify(th)})`);
-  const over = (P) => P.evaluate('document.documentElement.scrollWidth - innerWidth');
-  const stateOf = (P) => P.evaluate("(() => { const c = document.querySelector('.mg-card'); if (!c) return document.querySelector('.ranking') ? 'result' : ''; const k = [...c.classList].find((x) => x.startsWith('mg-') && !x.startsWith('mg-phase') && x !== 'mg-card'); return `${k?.slice(3)}:${c.dataset.phase}:${document.querySelector('.mg-round')?.innerText ?? ''}`; })()");
-  const itemOf = async (id) => withPg(async (c) => (await c.query(`SELECT payload FROM minigame_items WHERE item_id = $1`, [await realItemId(id)])).rows[0]?.payload ?? null);
-  const audioOf = (P) => P.evaluate("JSON.stringify({ src: document.querySelector('[data-song-audio]')?.getAttribute('src') ?? null, sound: document.querySelector('[data-song-sound]')?.dataset.songSound ?? null, unlocked: document.querySelector('[data-song-sound]')?.dataset.songUnlocked ?? null, listen: !!document.querySelector('[data-song-listen]'), vol: document.querySelector('[data-song-volume]')?.value ?? null })").then((s) => JSON.parse(s));
-  const enterText = async (P, t) => {
-    await P.setInput('[data-topic-input]', t);
-    await P.evaluate("document.querySelector('.topic-form')?.requestSubmit()");
-    await sleep(300);
-  };
-  const enterYear = async (P, y) => {
-    await P.setInput('[data-songyear-input]', String(y));
-    await P.evaluate("document.querySelector('[data-songyear-input]')?.closest('form')?.requestSubmit()");
-    await sleep(300);
-  };
-  let sMg = null;
-  S.on('minigame.state', (p) => (sMg = p.minigame));
-  const subS = (input) => S.emit('minigame.submit', { token: sMg?.token, roundIndex: sMg?.roundIndex, input });
-
-  // ── 설정 — 미니게임만 · 2개 · 노래 둘 (고르기 창 그림)
-  await realClick(H, 'button[data-mode="minigame"]');
-  await H.waitFor("document.querySelector('.mg-rounds-input') !== null", 4000);
-  await H.setInput('.mg-rounds-input', '2');
-  await sleep(300);
-  // ★ R087 — 이 노래 몇 년도는 숨김(hidden) — 옛 검사는 검사 스위치로 그대로
-  await H.evaluate('window.__qwShowHidden?.(true)');
-  // ★ R085 — OX 가 맨 앞에 와서 노래 둘은 OX 다음(ox 를 빼고 앞 둘)
-  // ★★★ R139 1-I — 옛 고르기 창 카드 → 방 설정 창 체크 목록 순서(목록엔 아이콘이 없어 아이콘 검사 · catalog-pc 그림은 지움)
-  const cat = (await openMgChecklist(H)).filter((k) => k !== 'ox').slice(0, 2);
-  await closeSetSheet(H);
-  const picked = await selectMinigames(H, ['song', 'songyear']);
-  await H.evaluate("[...document.querySelectorAll('button')].find((b) => b.innerText.trim() === '게임 시작')?.click()");
-  const done = new Set();
-  const res = { rules: null, play: null, reveal: null, year: null, yearReveal: null, skipped: null, themes: [], result: null };
-  const t0 = Date.now();
-  while (Date.now() - t0 < 300000) {
-    const st = await stateOf(H);
-    if (st === 'result') break;
-    if (!st || done.has(st)) {
-      await sleep(150);
-      continue;
-    }
-    done.add(st);
-    const [key, phase, roundTxt] = st.split(':');
-    const round = Number((roundTxt ?? '').split('/')[0].trim()) || 0;
-    if (key === 'song' && phase === 'rules') {
-      await sleep(300);
-      const h0 = await audioOf(H);
-      const g0 = await audioOf(G);
-      await snap(H, 'song-rules-pc');
-      await snap(G, 'song-rules-m360');
-      await realClick(H, '[data-song-listen]').catch(() => undefined);
-      await realClick(G, '[data-song-listen]').catch(() => undefined);
-      await sleep(400);
-      res.rules = { h0, g0, h1: await audioOf(H), g1: await audioOf(G) };
-    }
-    if (key === 'song' && phase === 'play') {
-      await sleep(400);
-      const id = sMg?.round?.itemId;
-      const it = id ? await itemOf(id) : null;
-      const url = sMg?.round?.params?.previewUrl ?? null;
-      if (round === 1) {
-        const a0 = { h: await audioOf(H), g: await audioOf(G) };
-        const help0 = await H.evaluate("JSON.stringify({ help: document.querySelector('.topic-fb')?.innerText ?? '', ph: document.querySelector('[data-topic-input]')?.getAttribute('placeholder') ?? '', ask: document.querySelector('.song-ask')?.innerText ?? '', parts: document.querySelectorAll('[data-song-part]').length })").then((x) => JSON.parse(x));
-        await enterText(H, '아무노래아님');
-        const wrongFb = await H.evaluate("document.querySelector('.topic-fb')?.dataset.feedback ?? ''");
-        await enterText(G, it?.artist ?? ''); // ★ R092 — 가수 → 점수 없이 "가수 말고 제목"
-        const gFb = await G.evaluate("JSON.stringify({ fb: document.querySelector('.topic-fb')?.dataset.feedback ?? '', cls: document.querySelector('.topic-fb')?.className ?? '', text: document.querySelector('.topic-fb')?.innerText ?? '', color: getComputedStyle(document.querySelector('.topic-fb')).color, input: !document.querySelector('[data-topic-input]')?.disabled })").then((x) => JSON.parse(x));
-        await sleep(1200);
-        const a1 = { h: await audioOf(H), g: await audioOf(G) };
-        const submittedLine = await H.evaluate("document.querySelector('.mg-submitted') !== null");
-        const stillPlay = await H.evaluate("document.querySelector('.mg-card')?.dataset.phase ?? ''");
-        await snap(H, 'song-play-pc');
-        await snap(G, 'song-play-artist-m360');
-        res.themes.push(['song-play m360', await over(G)]);
-        await theme(G, 'office');
-        await sleep(200);
-        await snap(G, 'song-play-office-m360');
-        await theme(G, 'pastel');
-        // ★ R092 — 방장 제목 → 곡 즉시 끝
-        const tHit = Date.now();
-        await enterText(H, it?.title ?? '');
-        const ended = await H.waitFor("document.querySelector('.mg-card')?.dataset.phase === 'roundResult'", 4000).catch(() => false);
-        res.play = { url, a0, a1, help0, wrongFb, gFb, stillPlay, submittedLine, ended: Boolean(ended), endMs: Date.now() - tHit };
-      } else {
-        await enterText(H, it?.title ?? '');
-        await enterText(G, it?.title ?? '');
-        subS({ text: it?.artist ?? '' });
-      }
-    }
-    if (key === 'song' && phase === 'roundResult' && round === 1) {
-      await sleep(900);
-      const rv = JSON.parse(await H.evaluate("JSON.stringify({ title: document.querySelector('[data-song-title]')?.innerText ?? '', year: document.querySelector('[data-song-year]')?.dataset.songYear ?? '', art: (() => { const i = document.querySelector('[data-song-art]'); return i ? { w: i.naturalWidth, src: i.getAttribute('src') } : null; })(), credit: document.querySelector('.song-credit')?.innerText ?? '', all: document.querySelector('.mg-card')?.innerText ?? '', mine: document.querySelector('[data-song-winner]')?.innerText ?? '', rows: [...document.querySelectorAll('.mg-table li .mg-points')].map((e) => e.innerText).join(' '), audioStill: document.querySelector('[data-song-audio]')?.getAttribute('src') ?? null })"));
-      rv.gWinner = await G.evaluate("document.querySelector('[data-song-winner]')?.innerText ?? ''");
-      res.reveal = rv;
-      await snap(H, 'song-reveal-pc');
-      await snap(G, 'song-reveal-m360');
-      res.themes.push(['song-reveal m360', await over(G)]);
-      for (const th of ['office', 'night']) {
-        await theme(H, th);
-        await sleep(200);
-        await snap(H, `song-reveal-${th}-pc`);
-      }
-      await theme(H, 'pastel');
-    }
-    if (key === 'songyear' && phase === 'play') {
-      await sleep(400);
-      const id = sMg?.round?.itemId;
-      const it = id ? await itemOf(id) : null;
-      const y = Number(it?.year ?? 2000);
-      if (round === 1) {
-        await enterYear(H, y + 3 > 2026 ? y - 3 : y + 3);
-        await enterYear(H, y);
-        const sent = await H.evaluate("document.querySelector('[data-songyear-sent]')?.dataset.songyearSent ?? ''");
-        await enterYear(G, 1900);
-        const gOut = await G.evaluate("document.querySelector('.songyear-stage .quiz-num-help')?.className ?? ''");
-        await enterYear(G, y - 2);
-        const count = await H.evaluate("document.querySelector('.mg-submitted')?.innerText ?? ''");
-        await snap(H, 'songyear-play-pc');
-        await snap(G, 'songyear-play-m360');
-        res.themes.push(['songyear-play m360', await over(G)]);
-        res.year = { y, sent, gOut, count };
-        subS({ value: y + 1 > 2026 ? y - 1 : y + 1 });
-      } else if (round === 2) {
-        // 재생 실패 — 손님 화면의 audio 에서 error(실제 경로) + 소켓 손님 보고 → 2/3 과반 건너뜀
-        await G.evaluate("document.querySelector('[data-song-audio]')?.dispatchEvent(new Event('error'))");
-        await sleep(400);
-        const gState = await G.evaluate("document.querySelector('[data-notice-for=song-state]')?.innerText ?? ''");
-        await snap(G, 'songyear-fail-m360');
-        subS({ fail: true });
-        res.skipped = { gState };
-      } else {
-        await enterYear(H, y);
-        await enterYear(G, y);
-      }
-    }
-    if (key === 'songyear' && phase === 'roundResult') {
-      await sleep(700);
-      const rv = JSON.parse(await H.evaluate("JSON.stringify({ state: document.querySelector('[data-song-reveal]')?.dataset.songReveal ?? '', mine: document.querySelector('[data-song-mine]')?.innerText ?? '', skippedLine: document.querySelector('[data-song-skipped]')?.innerText ?? '', vals: [...document.querySelectorAll('.mg-table li .mg-value')].map((e) => e.innerText).join(' | ') })"));
-      if (round === 1) {
-        res.yearReveal = rv;
-        await snap(H, 'songyear-reveal-pc');
-        await snap(G, 'songyear-reveal-m360');
-        res.themes.push(['songyear-reveal m360', await over(G)]);
-      } else if (round === 2) {
-        res.skipped = { ...(res.skipped ?? {}), ...rv };
-        await snap(H, 'songyear-skipped-pc');
-      }
-    }
-    if (key === 'songyear' && phase === 'final') {
-      await sleep(300);
-      res.finalAudio = await audioOf(H);
-      await snap(H, 'songyear-final-pc');
-    }
-    await sleep(100);
-  }
-  await H.waitFor("document.querySelector('.ranking') !== null", 20000).catch(() => false);
-  await sleep(500);
-  res.result = await H.evaluate("document.querySelectorAll('.ranking li').length");
-  await snap(H, 'result-pc');
-  await snap(G, 'result-m360');
-  note('고르기 창', { cat, picked });
-  note('규칙(듣기)', res.rules);
-  note('노래 판', res.play);
-  note('노래 공개', res.reveal);
-  note('연도 판', res.year);
-  note('연도 공개', res.yearReveal);
-  note('건너뜀', res.skipped);
-  note('최종 소리', res.finalAudio);
-  note('넘침', res.themes);
-  if (!existsSync(path.join(ROOT, 'docs', 'design', process.env.SHOT_DIR ?? 'r084'))) mkdirSync(path.join(ROOT, 'docs', 'design', process.env.SHOT_DIR ?? 'r084'), { recursive: true });
-  writeFileSync(path.join(ROOT, 'docs', 'design', process.env.SHOT_DIR ?? 'r084', 'r084.json'), JSON.stringify(rows, null, 1));
-  const p = res.play;
-  // ★★★ R139 1-I — 고르기 창 → 체크 목록(아이콘 조건 뺌)
-  record('★★ R084 고르기 목록 — 맨 앞 노래 맞히기 · 이 노래 몇 년도? · 둘 고름', cat.join() === 'song,songyear' &&/song/.test(picked), JSON.stringify({ cat, picked }));
-  record('★★★ R084 규칙 — 아직 안 열린 화면(m360)은 [▶ 듣기] · 누르면 열림(버튼 사라짐) · 이미 조작한 PC 는 버튼 없이 열림 · 볼륨 45(R138 I-1)', Boolean(res.rules && res.rules.g0.listen && res.rules.g0.unlocked === '0' && res.rules.g1.unlocked === '1' && !res.rules.g1.listen && (res.rules.h0.listen || res.rules.h1.unlocked === '1') && res.rules.h0.vol === '45'), JSON.stringify(res.rules).replace(/data:audio[^"]+/g, 'data:…'));
-  record('★★★ R084 노래 판 — audio src = previewUrl(PC · m360) · ✗ 오답 · 남의 진행 줄 없음 · ★ R092 안내 "제목 … 한 사람만 +1" · 제목/가수 칸 없음', Boolean(p && p.url && p.a0.h.src === p.url && p.a0.g.src === p.url && p.wrongFb === 'wrong' && !p.submittedLine && /한 사람만 \+1/.test(p.help0.help) && /제목/.test(p.help0.ph) && p.help0.parts === 0), JSON.stringify(p));
-  record('★★★ R092 가수 → "가수 말고 제목을 쳐 주세요"(warn 색 · 틀림과 다름) · 곡 계속 · 입력 열림', Boolean(p && p.gFb.fb === 'artist' && /warn/.test(p.gFb.cls) && /가수 말고 제목/.test(p.gFb.text) && p.gFb.input && p.stillPlay === 'play'), JSON.stringify(p?.gFb));
-  record('★★★ R092 제목 맞힌 순간 곡 끝 → 공개(4초 안)', Boolean(p && p.ended && p.endMs < 4000), JSON.stringify({ ended: p?.ended, ms: p?.endMs }));
-  record('★★★ R084 노래 공개 — 앨범 그림 · 제목 · 연도 · ★ R096 "Apple Music" 표기 없음(찬종 "완전히 빼") · 공개 동안 노래 계속 · ★ R092 "내가 n초 만에 맞혔어요 +1" · 손님 "노래방장 님이"', Boolean(res.reveal && res.reveal.art && /300x300bb/.test(res.reveal.art.src ?? '') && res.reveal.title && /^\d{4}$/.test(res.reveal.year) && !/Apple/.test(res.reveal.credit) && !/Apple/.test(res.reveal.all ?? '') && /^내가 .*초 만에 맞혔어요/.test(res.reveal.mine) && /노래방장 님이 .*맞혔어요/.test(res.reveal.gWinner) && res.reveal.audioStill), JSON.stringify(res.reveal));
-  record('★★★ R084 연도 판 — 바꾼 마지막 답 · 범위 밖 안내 · 낸 사람 수 줄', Boolean(res.year && Number(res.year.sent) === res.year.y && /bad/.test(res.year.gOut) && /명/.test(res.year.count)), JSON.stringify(res.year));
-  record('★★★ R084 연도 공개 — 정확 · 표에 연도(정확/±)', Boolean(res.yearReveal && /정확/.test(res.yearReveal.mine) && /정확/.test(res.yearReveal.vals)), JSON.stringify(res.yearReveal));
-  record('★★★ R084 재생 실패(audio error) → "못 불러왔어요" · 과반 → 건너뜀 줄', Boolean(res.skipped && /못 불러왔어요/.test(res.skipped.gState) && res.skipped.state === 'skipped' && /넘어가요/.test(res.skipped.skippedLine)), JSON.stringify(res.skipped));
-  record('★★ R084 최종 — 노래 멈춤(src 없음) · 결과 3명 · m360 넘침 0', Boolean(res.finalAudio && !res.finalAudio.src && res.result === 3 && res.themes.every(([, o]) => o <= 1)), JSON.stringify({ f: res.finalAudio, r: res.result, t: res.themes }));
-  S.close();
-  H.close();
-  G.close();
-}
-
+// (★★★ R141 — R084 노래 둘 화면 검사(r084Flow)는 지웠다: 미니게임 노래 맞히기 · 이 노래 몇 년도? 를 지움 · 노래 방식은 r096Flow)
 // =============================================================================
 // ★★★ R083 — 캐치마인드 화면 (D-340) (UICHECK_R083=1 · 묶음 r083 · docs/design/r083)
 //   방장 PC 1280×720(1라운드 출제 — 마우스로 그림) · 손님 m360 터치(2라운드 출제 — 손가락) · 소켓 손님 1 · 2라운드
@@ -6663,22 +6442,20 @@ async function r087Flow(browser) {
   await sleep(500);
   const one = await J(H, "({ v: document.querySelector('.mg-rounds-input')?.value ?? '', min: document.querySelector('.mg-rounds-input')?.min ?? '' })");
   one.g = await G.evaluate("[...document.querySelectorAll('.set-value')].map((e) => e.innerText).join('|')");
-  // ★★★ R139 1-I — 옛 카탈로그(고르기 창) → 방 설정 창 미니게임 체크 목록(숨김 보기 스위치를 끄고 읽는다 · 그림 catalog-pc → mgset-pc)
-  await H.evaluate('window.__qwShowHidden?.(false)');
-  await sleep(200);
+  // ★★★ R139 1-I — 옛 카탈로그(고르기 창) → 방 설정 창 미니게임 체크 목록(그림 catalog-pc → mgset-pc) · ★★★ R141 숨김 보기 스위치 지움(숨긴 게임이 없다)
   const cat = { keys: await openMgChecklist(H), count: await H.evaluate("document.querySelector('[data-mg-sum]')?.innerText ?? ''") };
   await snap(H, 'mgset-pc');
   await closeSetSheet(H);
   note('미니게임 수 1 · 카탈로그', { one, cat });
 
-  // ── ② OX · 순서대로 · 노래 (미니게임만 3개 — 하나씩)
-  await H.setInput('.mg-rounds-input', '3');
+  // ── ② OX · 순서대로 (미니게임만 2개 — 하나씩 · ★★★ R141 노래 맞히기(미니게임) 지움)
+  await H.setInput('.mg-rounds-input', '2');
   await sleep(300);
-  await selectMinigames(H, ['ox', 'order', 'song']);
+  await selectMinigames(H, ['ox', 'order']);
   await start();
   const stateOf = (P) => P.evaluate("(() => { const c = document.querySelector('.mg-card'); if (!c) return document.querySelector('.ranking') ? 'result' : ''; const k = [...c.classList].find((x) => x.startsWith('mg-') && !x.startsWith('mg-phase') && x !== 'mg-card'); return `${k?.slice(3)}:${c.dataset.phase}:${document.querySelector('.mg-round')?.innerText ?? ''}`; })()");
   const OXM = "({ off: (() => { const b = document.querySelector('.ox-buttons')?.getBoundingClientRect(); const p = document.querySelector('.ox-buttons')?.parentElement?.getBoundingClientRect(); return b && p ? Math.round(Math.abs((b.left + b.right) / 2 - (p.left + p.right) / 2)) : null; })(), txt: [...document.querySelectorAll('.ox-btn')].map((b) => b.innerText.trim()).join(','), help: document.querySelector('[data-ox-mine]')?.innerText ?? '', over: document.documentElement.scrollWidth - innerWidth, w: innerWidth })";
-  const res = { ox: {}, order: {}, song: {}, draw: {} };
+  const res = { ox: {}, order: {}, draw: {} };
   const done = new Set();
   let oxQ = 0;
   const t0 = Date.now();
@@ -6729,18 +6506,10 @@ async function r087Flow(browser) {
       await snap(G, 'order-reveal-m360');
       await setPc(H, PCV[0]);
     }
-    if (k === 'song' && phase === 'roundResult' && !res.song.pc) {
-      await sleep(300);
-      res.song.pc = await J(H, "({ qno: document.querySelectorAll('.mg-result .qno').length, reveal: !!document.querySelector('.mg-result'), over: document.documentElement.scrollWidth - innerWidth })");
-      await snap(H, 'song-reveal-pc');
-      res.song.m360 = await J(G, "({ qno: document.querySelectorAll('.mg-result .qno').length, over: document.documentElement.scrollWidth - innerWidth })");
-      await snap(G, 'song-reveal-m360');
-    }
     await sleep(100);
   }
-  note('OX · 순서대로 · 노래', res.ox);
+  note('OX', res.ox);
   note('순서대로', res.order);
-  note('노래', res.song);
   await waitResultBack();
 
   // ── ③ 라이어 — ★★★ R139 2-B 화면을 새로 짜 옛 손잡이(설명칸 · 기록 패널) 검사는 지움(새 검사 --r139=liar)
@@ -6802,12 +6571,11 @@ async function r087Flow(browser) {
 
   if (!existsSync(path.join(ROOT, 'docs', 'design', process.env.SHOT_DIR ?? 'r087'))) mkdirSync(path.join(ROOT, 'docs', 'design', process.env.SHOT_DIR ?? 'r087'), { recursive: true });
   writeFileSync(path.join(ROOT, 'docs', 'design', process.env.SHOT_DIR ?? 'r087', 'r087.json'), JSON.stringify(rows, null, 1));
-  const HIDDEN = ['bingo', 'songyear', 'choice'];
-  record('★★★ R087 카탈로그 — 숨긴 셋(빙고 · 이 노래 몇 년도 · 객관식) 없음 · 미니게임 수 1 받음(최소 1)', cat.keys.length > 10 && !cat.keys.some((k) => HIDDEN.includes(k)) && one.v === '1' && one.min === '1' && /1개/.test(one.g), JSON.stringify({ one, cat }));
+  const GONE = ['bingo', 'song', 'songyear', 'choice', 'worldprice'];
+  record('★★★ R087 카탈로그 — 지운 다섯(R141 빙고 · 노래 둘 · 객관식 · 빅맥) 없음 · 20종 · 미니게임 수 1 받음(최소 1)', cat.keys.length === 20 && !cat.keys.some((k) => GONE.includes(k)) && one.v === '1' && one.min === '1' && /1개/.test(one.g), JSON.stringify({ one, cat }));
   const oxv = Object.entries(res.ox);
   record('★★★ R087 OX — 크기 9(PC 5 + 125% · 모바일 3) 버튼 가운데(≤ 2px) · 버튼 글자 O/X 만 · 넘침 0 · PC 키 안내 아래 줄 · 모바일 안내 없음', oxv.length === 9 && oxv.every(([, m]) => m.off !== null && m.off <= 2 && m.txt === 'O,X' && m.over <= 1) && oxv.filter(([n]) => !n.startsWith('m')).every(([, m]) => /^O, X 키 또는 ← → — \d+초$/.test(m.help) || /골랐어요/.test(m.help)) /* ★ R140 D-2 — R123(9f4fe400) 가운뎃점 정리로 "O · X 키" → "O, X 키" */ && oxv.filter(([n]) => n.startsWith('m')).every(([, m]) => !/키/.test(m.help)), JSON.stringify(res.ox));
   record('★★ R087 순서대로 공개 — "순서가 맞은 쌍 n / 10" 크게 한 줄(R140 F — 뜻 줄 없음) · 넘침 0(PC 3 · m360)', ['pc', 'fhd125', 'fhd'].every((n) => /^순서가 맞은 쌍 \d+ \/ 10$/.test((res.order[n]?.big ?? '').trim()) && !res.order[n].why && res.order[n].over <= 1) && res.order.m360?.over <= 1, JSON.stringify(res.order));
-  record('★★ R087 노래 공개 — 항목 번호(song-0000) 안 보임 · 넘침 0', res.song.pc?.reveal && res.song.pc.qno === 0 && res.song.m360?.qno === 0 && res.song.pc.over <= 1 && res.song.m360.over <= 1, JSON.stringify(res.song));
   const dpc = PCV.map((v) => res.draw[v.n]);
   record('★★★ R087 캐치마인드 출제자 PC 6 — 채팅 옆 · 정사각 · 화면 안 · 도구 화면 안 · 넘침 0 · 1280×720 ≥ 500(★ R102 — D-352 기둥 168 · 518) · FHD ≥ 760 · 125% ≥ 560', dpc.every((m) => m && m.chatBeside && m.sq && m.inView && m.toolsIn && m.over <= 1) && res.draw.pc.side >= 420 && res.draw.fhd.side >= 760 && res.draw.fhd125.side >= 560, JSON.stringify(dpc.map((m) => m && [m.w, m.side, m.chatBeside, m.toolsIn, m.over])));
   record('★★★ R087 캐치마인드 힌트 — 손님은 처음 주제 숨김 · 힌트 셋 뒤 띠 3(모바일 3 크기) · 방장 버튼 셋 다 꺼짐', res.draw.before?.topicHidden === true && MV.every((v) => res.draw[`g-${v.n}`]?.hints === 'length,initial,topic') && res.draw.hostBtns?.every(Boolean), JSON.stringify({ b: res.draw.before?.topicHidden, g: MV.map((v) => res.draw[`g-${v.n}`]?.hints), btns: res.draw.hostBtns }));
@@ -6819,9 +6587,9 @@ async function r087Flow(browser) {
 
 
 // =============================================================================
-// ★★★ R081 — 순서대로 · 빙고 화면 (D-338) (UICHECK_R081=1 · 묶음 r081 · docs/design/r081)
-//   방장 PC 1280×720 · 손님 m360 터치 · 소켓 손님 1 — 미니게임만 2개(순서대로 · 빙고)
-//   순서대로: 카드 번호 ①~⑤ · 다시 눌러 취소 · 공개(정답 · 연도 · 맞은 쌍 10) / 빙고: 채우기 입력 → 판 · 직접 n칸 · 호명(칸 누르기) · 칠함 · 호명 띠 · 결과 · 세 테마 · m360 4×4 넘침 0
+// ★★★ R081 — 순서대로 화면 (D-338) (UICHECK_R081=1 · 묶음 r081 · docs/design/r081)
+//   방장 PC 1280×720 · 손님 m360 터치 · 소켓 손님 1 — 미니게임만 1개(순서대로 · ★★★ R141 빙고 지움)
+//   순서대로: 카드 번호 ①~⑤ · 다시 눌러 취소 · 공개(정답 · 연도 · 맞은 쌍 10) · 세 테마
 // =============================================================================
 async function r081Flow(browser) {
   const H = await newPage(browser, 'R081-host', true);
@@ -6829,7 +6597,7 @@ async function r081Flow(browser) {
   await signUp(H, 'obh', '순서방장');
   const roomId = await createRoom(H, 'R081 미니게임');
   const G = await newPage(browser, 'R081-g', true);
-  await signUp(G, 'obg', '빙고손님');
+  await signUp(G, 'obg', '순서손님');
   await r068Touch(G, 360, 740, true);
   await G.goto(`${BASE}/r/${roomId}`);
   await G.waitFor("document.querySelector('.stage') !== null", 8000).catch(() => false);
@@ -6841,18 +6609,17 @@ async function r081Flow(browser) {
   };
   const theme = (P, th) => P.evaluate(`document.documentElement.setAttribute('data-theme', ${JSON.stringify(th)})`);
   const over = (P) => P.evaluate('document.documentElement.scrollWidth - innerWidth');
-  const itemsOf = (topic) => withPg(async (c) => (await c.query(`SELECT name FROM topic_items WHERE topic = $1 AND active ORDER BY seq`, [topic])).rows.map((r) => (r.name.length > 30 ? r.name.replace(/\s*\(.*$/, '') : r.name)));
   const stateOf = (P) => P.evaluate("(() => { const c = document.querySelector('.mg-card'); if (!c) return document.querySelector('.ranking') ? 'result' : ''; const k = [...c.classList].find((x) => x.startsWith('mg-') && !x.startsWith('mg-phase') && x !== 'mg-card'); return `${k?.slice(3)}:${c.dataset.phase}:${document.querySelector('.mg-round')?.innerText ?? ''}`; })()");
 
   await realClick(H, 'button[data-mode="minigame"]');
   await H.waitFor("document.querySelector('.mg-rounds-input') !== null", 4000);
-  await H.setInput('.mg-rounds-input', '2');
+  await H.setInput('.mg-rounds-input', '1');
   await sleep(300);
-  const picked = await selectMinigames(H, ['order', 'bingo']);
+  const picked = await selectMinigames(H, ['order']);
   await sleep(300);
   await H.evaluate("[...document.querySelectorAll('button')].find((b) => b.innerText.trim() === '게임 시작')?.click()");
   const done = new Set();
-  const res = { order: [], bingo: { calls: [] } };
+  const res = { order: [] };
   const t0 = Date.now();
   while (Date.now() - t0 < 300000) {
     const st = await stateOf(H);
@@ -6899,78 +6666,16 @@ async function r081Flow(browser) {
       await snap(H, 'order-reveal-office-pc');
       await theme(H, 'pastel');
     }
-    if (key === 'bingo' && phase === 'rules') await snap(H, 'bingo-rules-pc');
-    if (key === 'bingo' && phase === 'play' && st.includes('채우기')) {
-      const topic = await H.evaluate("document.querySelector('[data-topic]')?.dataset.topic ?? ''");
-      const names = await itemsOf(topic);
-      const enter = async (P, t) => {
-        await P.setInput('[data-topic-input]', t);
-        await P.evaluate("document.querySelector('.topic-form')?.requestSubmit()");
-        await sleep(120);
-      };
-      for (const n of names.slice(0, 6)) await enter(H, n);
-      await snap(H, 'bingo-fill-pc');
-      for (const n of names.slice(6, 16)) await enter(H, n);
-      for (const n of [names[0], names[20], names[21]]) await enter(G, n);
-      await sleep(300);
-      res.bingo.fillH = await H.evaluate("[...document.querySelectorAll('[data-bingo-cell]')].filter((c) => !c.classList.contains('empty')).length");
-      res.bingo.fillG = JSON.parse(await G.evaluate("JSON.stringify({ filled: [...document.querySelectorAll('[data-bingo-cell]')].filter((c) => !c.classList.contains('empty')).length, over: document.documentElement.scrollWidth - innerWidth, board: (() => { const r = document.querySelector('[data-bingo-board]')?.getBoundingClientRect(); return r ? [Math.round(r.left), Math.round(r.right), innerWidth] : null; })() })"));
-      await snap(G, 'bingo-fill-m360');
-    }
-    if (key === 'bingo' && phase === 'roundResult' && st.includes('채우기')) {
-      await sleep(300);
-      res.bingo.fillReveal = await G.evaluate("document.querySelector('[data-bingo-mine]')?.innerText ?? ''");
-      await snap(H, 'bingo-filled-pc');
-      await snap(G, 'bingo-filled-m360');
-    }
-    if (key === 'bingo' && phase === 'play' && st.includes('호명')) {
-      await realClick(H, '[data-bingo-cell]:not([data-on="1"]):not(:disabled)').catch(() => {});
-      await tapOn(G, '[data-bingo-cell]:not([data-on="1"]):not(:disabled)').catch(() => {});
-      if (res.bingo.calls.length === 0) {
-        await sleep(200);
-        await snap(H, 'bingo-call-pc');
-        await snap(G, 'bingo-call-m360');
-      }
-    }
-    if (key === 'bingo' && phase === 'roundResult' && st.includes('호명')) {
-      await sleep(250);
-      const r = JSON.parse(await H.evaluate("JSON.stringify({ band: Number(document.querySelector('[data-bingo-band]')?.dataset.bingoBand ?? 0), on: document.querySelectorAll('[data-bingo-cell][data-on=\"1\"]').length, newB: document.querySelector('[data-bingo-new]') !== null })"));
-      res.bingo.calls.push(r);
-      if (res.bingo.calls.length === 1) {
-        await snap(H, 'bingo-reveal-pc');
-        await snap(G, 'bingo-reveal-m360');
-        await theme(G, 'office');
-        await sleep(200);
-        await snap(G, 'bingo-reveal-office-m360');
-        await theme(G, 'night');
-        await sleep(200);
-        await snap(G, 'bingo-reveal-night-m360');
-        await theme(G, 'pastel');
-      }
-    }
-    if (key === 'bingo' && phase === 'final') {
-      await sleep(300);
-      res.bingo.final = await H.evaluate("document.querySelectorAll('.mg-final li').length");
-      await snap(H, 'bingo-final-pc');
-      await snap(G, 'bingo-final-m360');
-      res.bingo.overG = await over(G);
-    }
     await sleep(100);
   }
   note('순서대로', { order: res.order, reveal: res.orderReveal, g: res.gOrder });
-  note('빙고', res.bingo);
   if (!existsSync(path.join(ROOT, 'docs', 'design', process.env.SHOT_DIR ?? 'r081'))) mkdirSync(path.join(ROOT, 'docs', 'design', process.env.SHOT_DIR ?? 'r081'), { recursive: true });
   writeFileSync(path.join(ROOT, 'docs', 'design', process.env.SHOT_DIR ?? 'r081', 'r081.json'), JSON.stringify(rows, null, 1));
   const o0 = res.order[0] ?? {};
-  const b = res.bingo;
   record('★★★ R081 순서대로 — 누른 차례 ①②③ · 둘째를 다시 누르면 그것과 뒤 취소(1장 남음)', /1/.test(o0.nums ?? '') && (o0.nums ?? '').split(',').filter(Boolean).length === 3 && o0.cancelLeft === 1, JSON.stringify(o0));
   record('★★ R081 순서대로 m360 — 카드 5 · 화면 안 · 넘침 0', res.gOrder?.n === 5 && res.gOrder.inView && res.gOrder.over <= 1, JSON.stringify(res.gOrder));
   record('★★★ R081 순서대로 공개 — 정답 5줄 · 내 자리 다 맞음 · 맞은 쌍 10', res.orderReveal?.rows === 5 && res.orderReveal.ok === 5 && res.orderReveal.pairs === '10', JSON.stringify(res.orderReveal));
-  record('★★★ R081 빙고 채우기 — 방장 16칸 · 손님 3칸(m360 판 화면 안 · 넘침 0)', b.fillH === 16 && b.fillG?.filled === 3 && b.fillG.over <= 1 && b.fillG.board && b.fillG.board[0] >= 0 && b.fillG.board[1] <= b.fillG.board[2], JSON.stringify({ h: b.fillH, g: b.fillG }));
-  record('★★ R081 빙고 — 판 완성 뒤 "직접 채운 3칸 · 나머지 13칸은 자동"', /직접 채운 3칸/.test(b.fillReveal ?? ''), b.fillReveal ?? '');
-  record('★★★ R081 빙고 호명 — 띠 3명 · 칠한 칸이 늘어남 · 끝', b.calls.length >= 1 && b.calls[0].band === 3 && b.calls[b.calls.length - 1].on > b.calls[0].on - 1 && b.calls[0].on >= 1, JSON.stringify(b.calls.slice(0, 3)));
-  record('★★ R081 빙고 최종 — 3명 · m360 넘침 0', b.final === 3 && b.overG <= 1, JSON.stringify({ f: b.final, o: b.overG }));
-  record('★ R081 설정 — 둘 고름', picked.split(',').length === 2, picked);
+  record('★ R081 설정 — 순서대로 하나', picked === 'order', picked);
   S.close();
   H.close();
   G.close();
@@ -6978,9 +6683,9 @@ async function r081Flow(browser) {
 
 // =============================================================================
 // ★★★ R080 — 미니게임 1차 화면 (D-330 · D-337) (UICHECK_R080=1 · 묶음 r080 · docs/design/r080)
-//   방장 PC 1280×720 · 손님 m360 터치 · 소켓 손님 1 — 미니게임만 3개(많이 말하기 · 겹치면 무효 · 객관식 5연속)
+//   방장 PC 1280×720 · 손님 m360 터치 · 소켓 손님 1 — 미니게임만 2개(많이 말하기 · 겹치면 무효 · ★★★ R141 객관식 5연속 지움)
 //   많이 말하기: 입력 ✓ / 이미 말함 / ✗ · 판 중 남의 답·참여 수 없음 · 공개(나만 · 못 말한 것) · 제보 버튼(채워진 글) · 모바일 입력
-//   겹치면 무효: 같은 답 둘 = 겹침 · 혼자 = +1 · 객관식: 보기 넷 · 정답 표시 · 최종 10문제 정답 · 세 테마 · 넘침 0
+//   겹치면 무효: 같은 답 둘 = 겹침 · 혼자 = +1 · 세 테마 · 넘침 0
 // =============================================================================
 async function r080Flow(browser) {
   const H = await newPage(browser, 'R080-host', true);
@@ -7002,7 +6707,6 @@ async function r080Flow(browser) {
   const over = (P) => P.evaluate('document.documentElement.scrollWidth - innerWidth');
   // ★ R081 — 긴 이름(통화)은 괄호 앞만(입력칸 40자)
   const itemsOf = (topic) => withPg(async (c) => (await c.query(`SELECT name, variants FROM topic_items WHERE topic = $1 AND active ORDER BY seq`, [topic])).rows.map((r) => ({ ...r, name: r.name.length > 30 ? r.name.replace(/\s*\(.*$/, '') : r.name })));
-  const answerOf = (text) => withPg(async (c) => (await c.query(`SELECT display_answer FROM questions WHERE question_text = $1 LIMIT 1`, [text])).rows[0]?.display_answer ?? null);
   const stateOf = (P) => P.evaluate("(() => { const c = document.querySelector('.mg-card'); if (!c) return document.querySelector('.ranking') ? 'result' : ''; const k = [...c.classList].find((x) => x.startsWith('mg-') && !x.startsWith('mg-phase') && x !== 'mg-card'); return `${k?.slice(3)}:${c.dataset.phase}:${document.querySelector('.mg-round')?.innerText ?? ''}`; })()");
   let sMg = null;
   S.on('minigame.state', (p) => (sMg = p.minigame));
@@ -7010,14 +6714,14 @@ async function r080Flow(browser) {
   // ── 설정 — 미니게임만 · 3개 · 셋만
   await realClick(H, 'button[data-mode="minigame"]');
   await H.waitFor("document.querySelector('.mg-rounds-input') !== null", 4000);
-  await H.setInput('.mg-rounds-input', '3');
+  await H.setInput('.mg-rounds-input', '2');
   await sleep(300);
-  const picked = await selectMinigames(H, ['many', 'unique', 'choice']);
+  const picked = await selectMinigames(H, ['many', 'unique']);
   await sleep(300);
   await snap(H, 'settings-pc');
   await H.evaluate("[...document.querySelectorAll('button')].find((b) => b.innerText.trim() === '게임 시작')?.click()");
   const done = new Set();
-  const res = { many: null, unique: [], choice: [], report: null, themes: [] };
+  const res = { many: null, unique: [], report: null, themes: [] };
   const t0 = Date.now();
   while (Date.now() - t0 < 240000) {
     const st = await stateOf(H);
@@ -7131,44 +6835,11 @@ async function r080Flow(browser) {
       res.uniqueFinal = await H.evaluate("document.querySelector('.mg-card')?.innerText.slice(0, 300) ?? ''");
       await snap(H, 'unique-final-pc');
     }
-    if (key === 'choice' && phase === 'play') {
-      const text = await H.evaluate("document.querySelector('.choice-q')?.innerText.replace(/^\\S+\\s/, '') ?? ''");
-      const opts = JSON.parse(await H.evaluate("JSON.stringify([...document.querySelectorAll('[data-choice]')].map((b) => b.innerText.replace(/^\\d\\s*/, '').trim()))"));
-      const q = sMg?.round?.params;
-      const ans = await answerOf(String(q?.text ?? text));
-      const idx = (q?.options ?? opts).indexOf(ans);
-      if (res.choice.length === 0) await snap(H, 'choice-play-pc');
-      await realClick(H, `[data-choice="${Math.max(0, idx)}"]`);
-      await tapOn(G, `[data-choice="${(Math.max(0, idx) + 1) % 4}"]`).catch(() => {});
-      S.emit('minigame.submit', { token: sMg?.token, roundIndex: sMg?.roundIndex, input: { choice: 0, elapsedMs: 900 } });
-      res.choice.push({ n: opts.length, idx });
-      if (res.choice.length === 1) {
-        await sleep(150);
-        await snap(G, 'choice-play-m360');
-      }
-    }
-    if (key === 'choice' && phase === 'roundResult' && res.choice.length === 1) {
-      await sleep(150);
-      await snap(H, 'choice-reveal-pc');
-      res.choiceReveal = await H.evaluate("document.querySelectorAll('[data-choice-answer]').length");
-    }
-    if (key === 'choice' && phase === 'final') {
-      await sleep(300);
-      res.choiceFinal = JSON.parse(await H.evaluate("JSON.stringify({ answers: document.querySelectorAll('[data-choice-answers] li').length, ok: document.querySelectorAll('[data-choice-answers] li.ok').length })"));
-      await snap(H, 'choice-final-pc');
-      await snap(G, 'choice-final-m360');
-      res.themes.push(['choice-final m360', await over(G)]);
-      await theme(H, 'office');
-      await sleep(200);
-      await snap(H, 'choice-final-office-pc');
-      await theme(H, 'pastel');
-    }
     await sleep(100);
   }
   note('많이 말하기', res.many);
   note('제보 창', res.report);
   note('겹치면 무효', res.unique);
-  note('객관식', { n: res.choice.length, reveal: res.choiceReveal, final: res.choiceFinal });
   note('넘침', res.themes);
   if (!existsSync(path.join(ROOT, 'docs', 'design', process.env.SHOT_DIR ?? 'r080'))) mkdirSync(path.join(ROOT, 'docs', 'design', process.env.SHOT_DIR ?? 'r080'), { recursive: true });
   writeFileSync(path.join(ROOT, 'docs', 'design', process.env.SHOT_DIR ?? 'r080', 'r080.json'), JSON.stringify(rows, null, 1));
@@ -7181,9 +6852,8 @@ async function r080Flow(browser) {
   record('★★★ R099 겹치면 무효 판 — 3판 · 여러 답(✗ · ✓ · ✓ · 이미 냈어요) · "내가 낸 답 3개" 칩(목록 밖 취소선) · 입력칸 포커스 유지', res.unique.length === 3 && res.unique.every(uOk), JSON.stringify(res.unique.map((u) => ({ bad: u.bad, ok: u.ok, again: u.again, mid: u.mid }))));
   record('★★ R099 겹치면 무효 m360 — 입력칸 화면 안 · 넘침 0 · 손님 낸 답 2', res.unique[0]?.gMid?.inputIn && res.unique[0].gMid.over <= 1 && res.unique[0].gMid.count === 2, JSON.stringify(res.unique[0]?.gMid));
   record('★★★ R099 겹치면 무효 공개 — 사람마다 안 겹친 수(1 · 1 · 1) · 안 겹친 칩 ★ 3 · 겹친 칩 흐림 2 · 목록 밖 취소선 1 · 제보 버튼', res.unique.length === 3 && res.unique.every((u) => u.rv && u.rv.rows === '1,1,1' && u.rv.only === 3 && u.rv.dup === 2 && u.rv.out === 1 && u.rv.report), JSON.stringify(res.unique.map((u) => u.rv)));
-  record('★★★ R080 객관식(R090 5연속) — 5문항 · 보기 4 · 정답 표시 · 최종 정답 5줄(방장 다 맞힘)', res.choice.length === 5 && res.choice.every((c) => c.n === 4 && c.idx >= 0) && res.choiceReveal === 1 && res.choiceFinal?.answers === 5 && res.choiceFinal?.ok === 5, JSON.stringify({ c: res.choice.slice(0, 2), r: res.choiceReveal, f: res.choiceFinal }));
   record('★★ R080 모바일 넘침 0(공개 · 최종)', res.themes.every(([, o]) => o <= 1), JSON.stringify(res.themes));
-  record('★ R080 설정 — 셋 고름', picked === 'many,unique,choice' || picked.split(',').length === 3, picked);
+  record('★ R080 설정 — 둘 고름', picked === 'many,unique', picked);
   S.close();
   H.close();
   G.close();
@@ -7383,7 +7053,7 @@ async function r077Overflow(browser) {
   // ★ 사진과 같은 꼴 — 미니게임만 · 여럿 고름(전부가 아니어서 이름이 줄줄이)
   await realClick(H, 'button[data-mode="minigame"]');
   await H.waitFor("document.querySelector('.mg-rounds-input') !== null", 4000).catch(() => false);
-  await selectMinigames(H, ['cake', 'balance', 'reaction', 'typing', 'circle', 'angle', 'price', 'worldprice', 'photo', 'estimate', 'which', 'minority', 'gauge', 'blackjack']);
+  await selectMinigames(H, ['cake', 'balance', 'reaction', 'typing', 'circle', 'angle', 'price', 'photo', 'estimate', 'which', 'minority', 'gauge', 'blackjack']);
   await sleep(600);
   const SIZES = [
     { n: 'lap2', set: (P) => P.send('Emulation.setDeviceMetricsOverride', { width: 1536, height: 695, deviceScaleFactor: 1.25, mobile: false }) },
@@ -8167,11 +7837,7 @@ async function r074PhotoFlow(browser) {
   const tag = process.env.R074_TAG ?? 'after';
   const pick = async (game, port) =>
     withPg(async (c) => {
-      const imgCol = game === 'which' ? "(SELECT x FROM unnest(i.image_ids) x WHERE x LIKE '%-a' LIMIT 1)" : game === 'worldprice' ? 'NULL' : 'i.image_ids[1]';
-      if (game === 'worldprice') {
-        const r = await c.query(`SELECT im.image_id, im.width, im.height FROM minigame_products p JOIN minigame_images im ON im.image_id = p.image_id ORDER BY im.bytes DESC LIMIT 1`);
-        return r.rows[0] ?? null;
-      }
+      const imgCol = game === 'which' ? "(SELECT x FROM unnest(i.image_ids) x WHERE x LIKE '%-a' LIMIT 1)" : 'i.image_ids[1]';
       const r = await c.query(
         `SELECT im.image_id, im.width, im.height FROM minigame_items i JOIN minigame_images im ON im.image_id = ${imgCol}
           WHERE i.active AND i.game = $1 AND ${port ? 'im.height > im.width * 1.2' : 'im.width > im.height * 1.3'} ORDER BY im.bytes DESC LIMIT 1`,
@@ -8179,10 +7845,10 @@ async function r074PhotoFlow(browser) {
       );
       return r.rows[0] ?? null;
     });
-  // 게임 × (모드) — 그림을 쓰는 게임 전부(코드 확인: QuizImage 를 쓰는 곳 = photo · photoyear · price · estimate · which · worldprice)
-  const CASES = (process.env.R074_CASES ?? 'photo:zoom,photo:mosaic,photo:plain,photoyear,price,estimate,which,worldprice').split(',').map((x) => {
+  // 게임 × (모드) — 그림을 쓰는 게임 전부(코드 확인: QuizImage 를 쓰는 곳 = photo · photoyear · price · estimate · which)
+  const CASES = (process.env.R074_CASES ?? 'photo:zoom,photo:mosaic,photo:plain,photoyear,price,estimate,which').split(',').map((x) => {
     const [game, mode] = x.split(':');
-    return { game, mode: mode ?? '', port: game !== 'estimate' && game !== 'which' && game !== 'worldprice' && mode !== 'plain' };
+    return { game, mode: mode ?? '', port: game !== 'estimate' && game !== 'which' && mode !== 'plain' };
   });
   const sizes = R074_SIZES.filter((s) => !process.env.R074_SIZES || process.env.R074_SIZES.split(',').includes(s.n));
   const table = [];
@@ -8290,7 +7956,7 @@ async function r074PhotoFlow(browser) {
  *   판(play) 안 그림 칸 변화 · 공개(roundResult) 뒤 그림 칸 · 카드 · 문서 높이 변화 · 가운데 칸 넘침(PC) 을 본다.
  */
 async function r074PhotoLive(browser) {
-  const keys = (process.env.R074_LIVE ?? 'photo,photoyear,price,estimate,which,worldprice').split(',').filter(Boolean);
+  const keys = (process.env.R074_LIVE ?? 'photo,photoyear,price,estimate,which').split(',').filter(Boolean);
   const pc = SHOT_PC.find((s) => s.n === (process.env.R074_LIVE_PC ?? 'lap2')) ?? SHOT_PC[2];
   const tag = process.env.R074_TAG ?? 'after';
   const rows = [];
@@ -10239,7 +9905,7 @@ async function r064Flow(browser) {
   };
   const LAB_SIZES = [{ w: 2560, h: 1313 }, { w: 1536, h: 864 }, { w: 1280, h: 720 }, { w: 390, h: 844, m: true }];
   const keys = JSON.parse(await L.evaluate("fetch('/api/minigames').then((r) => r.ok ? r.json() : null).then((j) => JSON.stringify((j?.minigames ?? []).map((m) => m.key))).catch(() => '[]')"));
-  const KEYS16 = keys.length ? keys : ['cake', 'balance', 'reaction', 'typing', 'circle', 'angle', 'price', 'worldprice', 'photo', 'estimate', 'which', 'minority', 'oddone', 'gauge', 'blackjack', 'tap'];
+  const KEYS16 = keys.length ? keys : ['cake', 'balance', 'reaction', 'typing', 'circle', 'angle', 'price', 'photo', 'estimate', 'which', 'minority', 'oddone', 'gauge', 'blackjack', 'tap'];
   for (const z of LAB_SIZES) {
     if (z.m) await touchDevice(L, z.w, z.h);
     else await L.setViewport(z.w, z.h);
@@ -10814,11 +10480,6 @@ async function minigameFlow(browser) {
   if (process.env.UICHECK_R085) {
     await closeAllTabs(browser);
     await r085Flow(browser);
-  }
-  // ★ R084 — 노래 둘
-  if (process.env.UICHECK_R084) {
-    await closeAllTabs(browser);
-    await r084Flow(browser);
   }
   // ★ R083 — 캐치마인드
   if (process.env.UICHECK_R083) {

@@ -15,7 +15,7 @@ import Icon from '../Icon.js';
 import { sfx } from '../sound.js';
 import type { MinigameRoundRow, MinigameView } from '../useRoom.js';
 import { useFrameNow, usePlayT0 } from './playClock.js';
-import { isReportOpen, typingTarget } from '../reportGuard.js';
+import { isReportOpen } from '../reportGuard.js';
 import { TopicReportButton } from '../AppReport.js';
 
 interface Props {
@@ -26,20 +26,12 @@ interface Props {
 }
 type NameOf = (id: string) => { nickname: string; colorIndex: number } | undefined;
 
-/** ★ 판(token)마다 주제 이름 · 객관식 문항 기록 — 최종 결과(round 가 비는 단계)에서 쓴다 */
+/** ★ 판(token)마다 주제 이름 — 최종 결과(round 가 비는 단계)에서 쓴다 */
 const topicOfRun = new Map<string, string>();
-const choiceLog = new Map<string, Map<number, { text: string; options: string[]; answer: number | null }>>();
 export function rememberRound(view: MinigameView): void {
   const p = view.round?.params;
   if (!p) return;
   if (typeof p.nameKo === 'string') topicOfRun.set(view.token, p.nameKo);
-  if (view.key === 'choice' && Array.isArray(p.options)) {
-    let m = choiceLog.get(view.token);
-    if (!m) choiceLog.set(view.token, (m = new Map()));
-    const prev = m.get(view.roundIndex);
-    const ans = view.round?.reveal && typeof view.round.reveal.answer === 'number' ? view.round.reveal.answer : (prev?.answer ?? null);
-    m.set(view.roundIndex, { text: String(p.text ?? ''), options: p.options as string[], answer: ans });
-  }
 }
 
 export function useTimer(view: MinigameView, serverNow: () => number) {
@@ -387,97 +379,6 @@ export function UniqueReveal({ view, rows, myAccountId, nameOf }: { view: Miniga
   );
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// 객관식 5연속
-// ─────────────────────────────────────────────────────────────────────────────
-export function ChoicePick({ socket, view, serverNow, mobile }: Props) {
-  const p = view.round?.params ?? {};
-  const options = (p.options as string[] | undefined) ?? [];
-  const t = useTimer(view, serverNow);
-  const [picked, setPicked] = useState<{ key: string; c: number } | null>(null);
-  const mine = picked?.key === t.key ? picked.c : null;
-  const pick = (c: number) => {
-    if (!t.canPlay || mine !== null || t.t0 === null) return;
-    setPicked({ key: t.key, c });
-    sfx('mg-tap');
-    socket.emit('minigame.submit', { token: view.token, roundIndex: view.roundIndex, input: { choice: c, elapsedMs: performance.now() - t.t0 } });
-  };
-  useEffect(() => {
-    if (!t.canPlay) return undefined;
-    const on = (e: KeyboardEvent) => {
-      if (typingTarget(e) || e.repeat || e.ctrlKey || e.altKey || e.metaKey) return;
-      const n = Number(e.key);
-      if (!Number.isInteger(n) || n < 1 || n > options.length) return;
-      e.preventDefault();
-      e.stopPropagation();
-      pick(n - 1);
-    };
-    window.addEventListener('keydown', on, true);
-    return () => window.removeEventListener('keydown', on, true);
-  });
-  return (
-    <div className="quiz-stage choice-stage">
-      <div className="circle-bar" aria-hidden="true">
-        <span style={{ width: `${(mine !== null ? 0 : t.left) * 100}%` }} />
-      </div>
-      <p className="choice-q no-copy">
-        <span className="badge choice-cat">{String(p.category ?? '')}</span> {String(p.text ?? '')}
-      </p>
-      <div className="choice-grid">
-        {options.map((o, i) => (
-          <button key={i} type="button" className={`choice-opt${mine === i ? ' picked' : ''}${mine !== null && mine !== i ? ' other' : ''}`} data-choice={i} disabled={!t.canPlay || mine !== null} onClick={() => pick(i)}>
-            {!mobile && <span className="choice-key mono">{i + 1}</span>}
-            <span className="choice-text">{o}</span>
-          </button>
-        ))}
-      </div>
-      <p className="quiz-num-help dim">{mine !== null ? '골랐어요!' : view.spectating ? '구경 중이에요' : mobile ? '보기를 톡' : '1 ~ 4 키 또는 클릭'}</p>
-    </div>
-  );
-}
-
-export function ChoiceReveal({ view, mine }: { view: MinigameView; mine: MinigameRoundRow | undefined }) {
-  const p = view.round?.params ?? {};
-  const options = (p.options as string[] | undefined) ?? [];
-  const ans = Number(view.round?.reveal?.answer ?? -1);
-  const my = typeof mine?.extra?.choice === 'number' ? (mine.extra.choice as number) : null;
-  return (
-    <div className="choice-reveal" data-choice-reveal>
-      <p className="choice-q no-copy">{String(p.text ?? '')}</p>
-      <div className="choice-grid">
-        {options.map((o, i) => (
-          <span key={i} className={`choice-opt${i === ans ? ' answer' : ''}${my === i && i !== ans ? ' wrong' : ''}${my === i ? ' picked' : ''}`} data-choice-answer={i === ans ? '1' : undefined}>
-            <span className="choice-text">{o}</span>
-            {i === ans && <Icon icon={Check} />}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/** 최종 — 10문제 정답(내가 틀린 것 표시) */
-export function ChoiceAnswers({ view, myAccountId }: { view: MinigameView; myAccountId: string }) {
-  const log = choiceLog.get(view.token);
-  if (!log || log.size === 0) return null;
-  return (
-    <ol className="choice-answers" data-choice-answers>
-      {view.roundResults.map((rr) => {
-        const q = log.get(rr.roundIndex);
-        if (!q) return null;
-        const row = rr.rows.find((r) => r.accountId === myAccountId);
-        const ok = row?.extra?.correct === true;
-        return (
-          <li key={rr.roundIndex} className={view.spectating ? undefined : ok ? 'ok' : 'bad'}>
-            <span className="choice-a-q">{q.text}</span>
-            <strong className="choice-a-a">{q.answer !== null ? q.options[q.answer] : '?'}</strong>
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
-
 /** 판 결과 표의 값 글 */
 export function topicValueText(view: MinigameView, r: MinigameRoundRow): string {
   if (view.key === 'many') return `${Number(((r.extra?.found as unknown[]) ?? []).length)}개`;
@@ -488,6 +389,5 @@ export function topicValueText(view: MinigameView, r: MinigameRoundRow): string 
     const dup = ((ex.dup as unknown[]) ?? []).length;
     return !r.submitted && only === 0 && dup === 0 ? '안 냄' : `${only}개${dup ? `, 겹침 ${dup}` : ''}`;
   }
-  if (!r.submitted) return '안 고름';
-  return r.extra?.correct ? `정답 ${((r.value ?? 0) / 1000).toFixed(2)}초` : '오답';
+  return '—';
 }

@@ -55,7 +55,7 @@ export const BUNDLES = [
   { id: 'mg-r051-lab', stage: 'minigame', args: ['--minigame'], env: MG({ MG_SKIP_R051: '', MG_SKIP_LIVE: '1', SHOT_DIR: 'r051' }) },
   ...['reaction', 'typing', 'circle', 'angle'].map((g) => ({ id: `mg-r051-${g}`, stage: 'minigame', args: ['--minigame'], env: MG({ MG_SKIP_R051: '', MG_SKIP_LAB: '1', MG_GAMES: g, SHOT_DIR: 'r051' }) })),
   { id: 'mg-r052-lab', stage: 'minigame', args: ['--minigame'], env: MG({ MG_SKIP_R052: '', MG_SKIP_LIVE: '1', SHOT_DIR: 'r052' }) },
-  ...['price', 'worldprice', 'photo', 'estimate', 'which'].map((g) => ({ id: `mg-r052-${g}`, stage: 'minigame', args: ['--minigame'], env: MG({ MG_SKIP_R052: '', MG_SKIP_LAB: '1', MG_QUIZ: g, SHOT_DIR: 'r052' }) })),
+  ...['price', 'photo', 'estimate', 'which'].map((g) => ({ id: `mg-r052-${g}`, stage: 'minigame', args: ['--minigame'], env: MG({ MG_SKIP_R052: '', MG_SKIP_LAB: '1', MG_QUIZ: g, SHOT_DIR: 'r052' }) })),
   { id: 'mg-r053-lab', stage: 'minigame', args: ['--minigame'], env: MG({ MG_SKIP_R053: '', MG_SKIP_LIVE: '1', SHOT_DIR: 'r053' }) },
   ...['minority', 'oddone', 'gauge'].map((g) => ({ id: `mg-r053-${g}`, stage: 'minigame', args: ['--minigame'], env: MG({ MG_SKIP_R053: '', MG_SKIP_LAB: '1', MG_R053: g, SHOT_DIR: 'r053' }) })),
   // ★ R054
@@ -103,13 +103,12 @@ export const BUNDLES = [
   { id: 'r090', stage: 'minigame', args: ['--minigame'], env: MG({ UICHECK_R090: '1', SHOT_DIR: 'r090', MG_SKIP_LAB: '1', MG_SKIP_LIVE: '1' }) },
   { id: 'r087', stage: 'minigame', args: ['--minigame'], env: MG({ DRAW_TURN_ORDER: 'join', UICHECK_R087: '1', SHOT_DIR: 'r087', MG_SKIP_LAB: '1', MG_SKIP_LIVE: '1', MINIGAME_PHASE_SCALE: '2' }) },
   { id: 'r085', stage: 'minigame', args: ['--minigame'], env: MG({ UICHECK_R085: '1', SHOT_DIR: 'r085', MG_SKIP_LAB: '1', MG_SKIP_LIVE: '1' }) },
-  // ★ R084 — 노래 둘(고르기 창 · [▶ 듣기] · audio src · ✓ 제목/가수 · 공개 카드 · 연도 바꾸기 · 재생 실패 건너뜀 · 세 테마 · m360) — 소리 자체는 검사 안 함(A111)
-  { id: 'r084', stage: 'minigame', args: ['--minigame'], env: MG({ UICHECK_R084: '1', SHOT_DIR: 'r084', MG_SKIP_LAB: '1', MG_SKIP_LIVE: '1' }) },
+  // (★★★ R141 — r084 노래 둘 묶음 지움)
   // ★ R083 — 캐치마인드(방식 네 버튼 · 캔버스 · 도구 · 채팅 줄임 · 마우스/손가락 선 · 정답 시스템 줄 · 공개 · 결과 · 세 테마 · m360)
   { id: 'r083', stage: 'minigame', args: ['--minigame'], env: MG({ DRAW_TURN_ORDER: 'join', UICHECK_R083: '1', SHOT_DIR: 'r083', MG_SKIP_LAB: '1', MG_SKIP_LIVE: '1' }) },
-  // ★ R081 — 순서대로(카드 번호 · 취소 · 공개) · 빙고(채우기 · 판 · 호명 띠 · 결과) · 세 테마 · m360 — 단계 시간 그대로
+  // ★ R081 — 순서대로(카드 번호 · 취소 · 공개) · 세 테마 · m360 — 단계 시간 그대로(★★★ R141 빙고 지움)
   { id: 'r081', stage: 'minigame', args: ['--minigame'], env: MG({ UICHECK_R081: '1', SHOT_DIR: 'r081', MG_SKIP_LAB: '1', MG_SKIP_LIVE: '1', MINIGAME_PHASE_SCALE: '1' }) },
-  // ★ R080 — 미니게임 1차 셋(많이 말하기 입력 · 공개 · 못 말한 것 · 제보 버튼 · 겹치면 무효 · 객관식 · 세 테마 · m360) — 단계 시간 그대로(공개를 찍는다)
+  // ★ R080 — 미니게임 1차(많이 말하기 입력 · 공개 · 못 말한 것 · 제보 버튼 · 겹치면 무효 · 세 테마 · m360) — 단계 시간 그대로(공개를 찍는다 · ★★★ R141 객관식 지움)
   { id: 'r080', stage: 'minigame', args: ['--minigame'], env: MG({ UICHECK_R080: '1', SHOT_DIR: 'r080', MG_SKIP_LAB: '1', MG_SKIP_LIVE: '1', MINIGAME_PHASE_SCALE: '1' }) },
   // ★ R076 — 문제 카드 세로 흔들림 card-jitter(테마 셋 × PC 둘 · 모바일 둘 × 상태 다섯 · R076_TAG=before|after)
   { id: 'r076', stage: 'minigame', args: ['--minigame'], env: MG({ UICHECK_R076: '1', SHOT_DIR: 'r076', MG_SKIP_LAB: '1', MG_SKIP_LIVE: '1', RESOLVED_WAIT_MS: '8000' }) },

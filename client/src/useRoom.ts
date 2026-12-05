@@ -242,7 +242,6 @@ export interface MinigameView {
     itemId?: string | null;
     /** ★ R067 (D-299) — 수집 기준 날짜(준비 · 판 · 정답 공개 내내) · 빅맥은 환율 기준도 */
     asOf?: string | null;
-    fxAsOf?: string | null;
   } | null;
   participants: MinigameParticipantView[];
   submittedCount: number;

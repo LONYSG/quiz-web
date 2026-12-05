@@ -1,8 +1,8 @@
-// R080 — 많이 말하기 · 겹치면 무효 · 객관식 10연속 (순수 부분)
+// R080 — 많이 말하기 · 겹치면 무효 (순수 부분) · ★★★ R141 객관식 5연속 지움
 import { describe, expect, it } from 'vitest';
 import { TOPIC_DUMMY, buildTopicMatcher, manyReveal, matchTopic, uniqueCount } from '@quiz/shared';
 import { makeTopicSet } from '../db/topics.js';
-import { choice, fakeChoiceOptions, many, pickChoiceQuestions, pickTopicSets, unique, type ChoiceQ } from './topicGames.js';
+import { many, pickTopicSets, unique } from './topicGames.js';
 import type { ParsedInput, RoundSpec } from './defs.js';
 
 const items = [
@@ -124,46 +124,5 @@ describe('많이 말하기 · 겹치면 무효 판', () => {
     expect((fin.values.get('a')!.extra!.dup as string[]).length).toBe(2);
     expect((fin.values.get('c')!.extra!.dup as string[]).length).toBe(1);
     expect(Object.keys(fin.reveal!.labels as Record<string, string>).length).toBe(5);
-  });
-});
-
-const q = (id: string, cat: string, mid: string, ans: string, extra: Partial<ChoiceQ> = {}): ChoiceQ => ({ id, text: `문제 ${id}`, categoryName: cat, categoryMid: mid, displayAnswer: ans, answersNorm: [ans.toLowerCase().replace(/\s/g, '')], grade: 2, worth: 2, ...extra });
-
-describe('객관식 5연속(R090 — 저장 보기만)', () => {
-  const pool: ChoiceQ[] = [];
-  for (let i = 0; i < 40; i += 1) pool.push(q(String(i + 1), ['역사', '과학', '지리'][i % 3]!, `m${i % 6}`, `정답${i}`));
-  const opt = (ids: string[]) => new Map<string, readonly string[]>(ids.map((id) => [id, [`오답${id}a`, `오답${id}b`, `오답${id}c`]]));
-  const all = opt(pool.map((x) => x.id));
-  it('5문항 — 저장 보기 있는 문항만 · 알가치 · 등급 · 쓴 문항 · 쓴 정답 제외 · 정답 보기 안에 · 보기 = 정답 + 저장 셋', () => {
-    const p2 = [...pool, q('900', '역사', 'm0', '안나옴', { worth: 1 }), q('901', '역사', 'm0', '어려움', { grade: 5 })];
-    const r = pickChoiceQuestions(p2, { usedIds: new Set(['1']), usedNorms: new Set(['정답2']), seed: 3, options: opt([...pool.map((x) => x.id), '900', '901']) })!;
-    expect(r).toHaveLength(5);
-    const ids = r.map((x) => x.q.id);
-    for (const bad of ['1', '3', '900', '901']) expect(ids).not.toContain(bad);
-    for (const x of r) {
-      expect(x.options[x.answer]).toBe(x.q.displayAnswer);
-      expect(x.options.filter((o) => o !== x.q.displayAnswer).sort()).toEqual([`오답${x.q.id}a`, `오답${x.q.id}b`, `오답${x.q.id}c`]);
-    }
-    // 저장 보기 없는 문항은 안 나옴 · 4 문항뿐이면 null(그 판 후보에서 빠짐)
-    expect(pickChoiceQuestions(pool, { usedIds: new Set(), usedNorms: new Set(), seed: 1, options: opt(['1', '2', '3', '4']) })).toBeNull();
-    expect(pickChoiceQuestions(pool, { usedIds: new Set(), usedNorms: new Set(), seed: 1, options: new Map() })).toBeNull();
-  });
-  it('정답 변형과 겹치는 저장 보기(지운 꼴 포함)면 그 문항은 건너뜀', () => {
-    const qs = [q('a1', '역사', 'm', 'Wi-Fi', { answersRaw: ['Wi-Fi', '와이파이'] }), ...pool.slice(0, 8)];
-    const o = new Map<string, readonly string[]>([['a1', ['WiFi', '블루투스', 'LTE']], ...opt(pool.slice(0, 8).map((x) => x.id))]);
-    for (let seed = 1; seed < 30; seed += 1) expect(pickChoiceQuestions(qs, { usedIds: new Set(), usedNorms: new Set(), seed, options: o })!.map((x) => x.q.id)).not.toContain('a1');
-  });
-  it('판 만들기 — 고른 문항을 game 의 쓴 문항 · 쓴 정답에 넣는다 · 입력 판정 · 검사 서버 가짜 보기', () => {
-    const game = { pool: pool as never, usedQuestionIds: new Set<string>(), usedAnswerNorms: new Set<string>(), choiceOptions: all };
-    const rs = choice.buildRounds(9, { participants: ['a'], quiz: null, game, now: 0 })!;
-    expect(rs).toHaveLength(5);
-    expect(game.usedQuestionIds.size).toBe(5);
-    const s = rs[0]!;
-    const ans = Number(s.secret!.answer);
-    expect(choice.parseInput({ choice: ans, elapsedMs: 1200 }, s, { serverElapsedMs: 1500 })!.value).toBe(1200);
-    expect(choice.parseInput({ choice: (ans + 1) % 4, elapsedMs: 1200 }, s, { serverElapsedMs: 1500 })!.value).toBeNull();
-    expect(choice.parseInput({ choice: 4 }, s, { serverElapsedMs: 1500 })).toBeNull();
-    expect(choice.noItemExperience).toBe(true);
-    expect(fakeChoiceOptions(pool, new Map()).size).toBe(40);
   });
 });

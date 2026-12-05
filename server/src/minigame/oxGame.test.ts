@@ -48,7 +48,7 @@ const item = (x: ReturnType<typeof lite>, answer: boolean): QuizItem => ({
 });
 const ctxOf = (used = new Set<string>()): BuildCtx => ({
   participants: ['a'],
-  quiz: { data: { items: { ox: pool.map((x, i) => item(x, i % 2 === 0)) }, products: new Map(), imageDims: new Map(), loadedAt: 0 } as unknown as QuizData, experienced: new Map(), used },
+  quiz: { data: { items: { ox: pool.map((x, i) => item(x, i % 2 === 0)) }, imageDims: new Map(), loadedAt: 0 } as unknown as QuizData, experienced: new Map(), used },
   now: 0,
 });
 

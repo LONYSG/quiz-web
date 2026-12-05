@@ -5,14 +5,14 @@
 //   잰 것: 페이지 스크롤 · 입력 줄(.chat-foot)이 화면 안(R130 measure · R135_M=1 이면 M 게이트도) + 판 · 채팅 비율 · 채팅 보이는 줄 · 판 안 누르는 것 40px / 사이 8px ·
 //         캐치마인드 캔버스 변 · 머리 줄 줄 수 · 도구 줄 수 · 한 획의 자리(작은 캔버스 ↔ 큰 캔버스 · 크기 바꿈)
 //   표: tmp/r134/<tag>-draw.md · <tag>-mg.md · <tag>-c.md (R134_TAG=before|after · 기본 after) · 사진 docs/design/r134(SHOT_DIR)
-//   좁히기: R134_KEYS=bingo,blackjack(미니게임) · R130_SIZES=m360s,m390(크기) · R134_PHASES=play,roundResult
+//   좁히기: R134_KEYS=order,blackjack(미니게임) · R130_SIZES=m360s,m390(크기) · R134_PHASES=play,roundResult
 // =============================================================================
 import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { GATE_SIZES, measure, gateOk, spare } from './ui-check-r130.mjs';
 import { ORIGINAL_SCROLL } from './ui-check-r132.mjs';
 /** 원래 스크롤 칸 + 미니게임 순위 단계의 문항별 긴 목록(OX · 객관식 10문항 정리 — 순위표는 늘 보이고 그 아래 목록만 칸 안에서 · R134) */
-const MG_SCROLL = [...ORIGINAL_SCROLL, 'ox-answers', 'choice-answers', 'which-summary', 'mg-table', 'many-people', 'order-answer', 'wp-table', 'topic-missed'];
+const MG_SCROLL = [...ORIGINAL_SCROLL, 'ox-answers', 'which-summary', 'mg-table', 'many-people', 'order-answer', 'topic-missed'];
 
 /** 크기 12 + 이번 판 화면만 360×660(요즘 갤럭시 기본형 · 주소창 보일 때 어림) */
 export const R134_SIZES = [...GATE_SIZES.slice(0, 8), { w: 360, h: 660, n: 'm360m', pc: false }, ...GATE_SIZES.slice(8)];

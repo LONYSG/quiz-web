@@ -104,7 +104,7 @@ interface Payload {
 export function songEntryOf(it: Pick<QuizItem, 'id' | 'payload'>): SongEntry | null {
   const p = it.payload as Payload;
   const url = p.itunes?.previewUrl;
-  // ★ 연습 곡(SONG_DUMMY) trackId 규칙은 미니게임 연습 판 몫 — 방식 판에는 연습이 없어 그 두 곡(쏘리 쏘리 · Uptown Funk)도 낸다
+  // ★ 옛 연습 곡(SONG_DUMMY — R141 에 미니게임 노래와 함께 지움) 두 곡(쏘리 쏘리 · Uptown Funk)도 방식 판에서는 낸다
   if (typeof url !== 'string' || !url.startsWith('https://')) return null;
   if (typeof p.title !== 'string' || typeof p.artist !== 'string' || !Number.isInteger(p.year)) return null;
   return {
@@ -145,7 +145,7 @@ export async function loadSongMetas(): Promise<{ category: string; genre: string
 }
 
 /**
- * ★ 다음 곡 — 이 판에서 안 쓴 곡 중 **들은 사람이 적은 곡 먼저**(경험 'song|<id>' · 'songyear|<id>' 어느 쪽이든) · 같으면 ★ R138 I-3 무게(연대 · 나라).
+ * ★ 다음 곡 — 이 판에서 안 쓴 곡 중 **들은 사람이 적은 곡 먼저**(경험 'song|<id>' · 옛 미니게임 'songyear|<id>'(★★★ R141 지움 — 지난 기록) 어느 쪽이든) · 같으면 ★ R138 I-3 무게(연대 · 나라).
  *   @returns 곡과 그 곡을 들은 참가자(경험자 — 판정 제외 · 마스킹 · 배지 · 퀴즈 규칙 그대로)
  */
 export function pickNextSong(

@@ -51,7 +51,6 @@ import {
   photoyearMax,
   QUIZ_SPEC,
   PHOTO_REVEAL_MS,
-  countryLabel,
   flexCanon,
   normalizeAnswer,
   pctOff,
@@ -89,10 +88,8 @@ import {
 } from '@quiz/shared';
 import type { QuizData, QuizItem } from '../db/minigameItems.js';
 import type { TopicStore } from '../db/topics.js';
-import type { PoolQuestion } from '../db/questionPool.js';
-import { choice, many, unique } from './topicGames.js';
-import { bingo, order } from './topicGames2.js';
-import { song, songyear } from './songGames.js';
+import { many, unique } from './topicGames.js';
+import { order } from './topicGames2.js';
 import { ox } from './oxGame.js';
 
 export interface RoundSpec {
@@ -117,10 +114,9 @@ export interface RoundSpec {
   playMs: number;
   /**
    * ★ R067 (D-299 · 찬종 "가격·최신 정보가 중요한 건 수집 기준 날짜도 같이 표기") — 수집 기준 날짜('YYYY-MM-DD').
-   *   문제가 나온 때부터(준비 · 판 · 정답 공개) 화면에 보낸다(정답이 아니다). 얼마게요 · 얼마나 · 어느 쪽 = 항목 · 빅맥 = 상품 가격 + 환율(fxAsOf)
+   *   문제가 나온 때부터(준비 · 판 · 정답 공개) 화면에 보낸다(정답이 아니다). 얼마게요 · 얼마나 · 어느 쪽 = 항목
    */
   asOf?: string | null;
-  fxAsOf?: string | null;
   /** 이 판의 시드 */
   seed: number;
 }
@@ -148,8 +144,6 @@ export interface BuildCtx {
   participants: string[];
   /** 게임에 올려 둔 퀴즈류 문항 · 경험(연습 · 미니게임 포함이 꺼진 게임이면 null) */
   quiz: { data: QuizData; experienced: Map<string, Set<string>>; used?: Set<string>; /** ★ R080 — 주제 세트 · 이 게임에서 쓴 주제 */ topics?: TopicStore | null; usedTopics?: Set<string> } | null;
-  /** ★ R080 — 객관식(R090 5연속): 이 판의 출제 풀 · 쓴 문항 · 쓴 정답(연습 · 게임 밖이면 없음) */
-  game?: { pool: PoolQuestion[]; usedQuestionIds: Set<string>; usedAnswerNorms: Set<string>; /** ★ R090 — 객관식 저장 보기(문항 id → 오답 셋) */ choiceOptions?: ReadonlyMap<string, readonly string[]> | null } | null;
   now: number;
   /** ★ R066 (D-282) — 고른 미니게임이 모두 소재가 떨어졌을 때 한 번 더(모두 본 문항도) */
   ignoreSeen?: boolean;
@@ -432,28 +426,30 @@ const angle: MinigameDef = {
 export const MINIGAME_DEFS_PHYSICAL = { cake, balance, reaction, typing, circle, angle };
 
 // ─────────────────────────────────────────────────────────────────────────────
-// ★★★ R052 — 퀴즈류 다섯 (얼마게요 · 빅맥지수 · 사진 이름 맞히기 · 얼마나 될까 · 어느 쪽?)
+// ★★★ R052 — 퀴즈류 (얼마게요 · 사진 이름 맞히기 · 얼마나 될까 · 어느 쪽? — ★★★ R141 빅맥지수 지움)
 //   문항 = 판 하나. 선정은 pickQuizItems(01 12장 3단계 · 모두 본 문항 제외 · 모자라면 null → 건너뜀).
 //   정답은 secret(서버만) · 공개 때 reveal.
 // ─────────────────────────────────────────────────────────────────────────────
+/** ★★★ R141 — 판을 만드는 퀴즈류 키('song' 은 노래 방식의 자료 키만 — 미니게임 판 없음) */
+export type QuizRoundKey = Exclude<QuizMinigameKey, 'song'>;
 export function isQuizMinigameKey(k: string): k is QuizMinigameKey {
   return (QUIZ_MINIGAME_KEYS as readonly string[]).includes(k);
 }
 
 /** ★ R068 (찬종 10-26 "사진이 없는 미니게임 항목이 나온다") — 사진이 있어야 하는 게임과 필요한 장 수(어느 쪽? = 양쪽 둘).
- *  빅맥(worldprice)은 숫자 게임이라 사진 없음이 정상. 로더(minigame-load.mjs)도 같은 규칙으로 적재하지 않는다 */
+ *  로더(minigame-load.mjs)도 같은 규칙으로 적재하지 않는다 */
 export const NEEDS_IMAGE: Partial<Record<QuizMinigameKey, number>> = { price: 1, photo: 1, estimate: 1, which: 2, photoyear: 1 };
 export const hasNeededImages = (key: QuizMinigameKey, imageIds: readonly string[]) => imageIds.filter(Boolean).length >= (NEEDS_IMAGE[key] ?? 0);
 
 /** 문항 고르기 — 적재본에서 3단계 선정 */
-function pickFor(key: QuizMinigameKey, seed: number, ctx: BuildCtx, filter: (it: QuizItem) => boolean = () => true) {
+function pickFor(key: QuizRoundKey, seed: number, ctx: BuildCtx, filter: (it: QuizItem) => boolean = () => true) {
   if (!ctx.quiz) return null;
   const exp = ctx.quiz.experienced;
   // ★ R063 (D-258) — 고르기 창의 예시와 겹치는 문항은 뽑지 않는다 · ★ R068 사진이 모자란 항목도
   const pool = ctx.quiz.data.items[key].filter((it) => filter(it) && !isExampleItem(key, it.payload) && hasNeededImages(key, it.imageIds));
-  // ★ R066 (D-282) — 소재(빅맥 = 물품) 겹침 피하기 · 이번 게임에서 쓴 소재 먼저 피하기 · 다 떨어졌으면 본 것도
+  // ★ R066 (D-282) — 소재 겹침 피하기 · 이번 게임에서 쓴 소재 먼저 피하기 · 다 떨어졌으면 본 것도
   const used = (ctx.quiz.used ??= new Set<string>());
-  const materialOf = (it: QuizItem) => `${key}|${key === 'worldprice' ? `p:${String(it.payload.productId)}` : it.id}`;
+  const materialOf = (it: QuizItem) => `${key}|${it.id}`;
   const pick = pickQuizItems(pool, ctx.participants, (a, id) => exp.get(a)?.has(`${key}|${id}`) ?? false, QUIZ_SPEC[key].items, seed, { materialOf, avoid: used, ignoreSeen: ctx.ignoreSeen });
   if (pick) for (const it of pick.items) used.add(materialOf(it));
   return pick;
@@ -466,12 +462,12 @@ function itemAsOf(it: QuizItem, field: string): string | null {
   return dayOf(it.asOf) ?? dayOf(it.payload[field]);
 }
 
-function quizSpec(key: QuizMinigameKey, i: number, seed: number, base: Omit<RoundSpec, 'playMs' | 'seed' | 'readyMs' | 'resultMs'>): RoundSpec {
+function quizSpec(key: QuizRoundKey, i: number, seed: number, base: Omit<RoundSpec, 'playMs' | 'seed' | 'readyMs' | 'resultMs'>): RoundSpec {
   const q = QUIZ_SPEC[key];
   return { ...base, playMs: q.playMs, seed: seed + i, readyMs: q.readyMs, resultMs: q.revealMs };
 }
 
-/** 숫자 맞히기(얼마게요 · 빅맥 · 얼마나) 입력 — { value, elapsedMs } · 한 번만 */
+/** 숫자 맞히기(얼마게요 · 얼마나) 입력 — { value, elapsedMs } · 한 번만 */
 function parseNumber(raw: unknown, spec: RoundSpec): (ParsedInput & { provisional: boolean }) | null {
   const obj = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : null;
   const v = num(obj?.value);
@@ -506,50 +502,6 @@ const price: MinigameDef = {
         asOf: itemAsOf(it, 'priceAsOf'),
         experiencedBy: pick.experiencedBy.get(it.id),
       });
-    });
-  },
-  parseInput: (raw, spec) => parseNumber(raw, spec),
-};
-
-type WpRow = { cc: string; countryKo: string; localPrice: number; currency: string; krw: number };
-const worldprice: MinigameDef = {
-  key: 'worldprice',
-  info: minigameInfo('worldprice'),
-  buildRounds(seed, ctx) {
-    const make = (
-      i: number,
-      id: string,
-      prod: { nameKo?: unknown; unit?: unknown; rows: readonly WpRow[]; fxAsOf?: unknown; asOf?: unknown },
-      imageId: string | null,
-      targetCc: string,
-      shownCc: readonly string[],
-      real: boolean,
-      dates: { asOf: string | null; fxAsOf: string | null } = { asOf: null, fxAsOf: null },
-    ): RoundSpec => {
-      const rows = prod.rows.map((r) => ({ cc: r.cc, countryKo: countryLabel(r.cc, r.countryKo), localPrice: r.localPrice, currency: r.currency, krw: r.krw }));
-      const target = rows.find((r) => r.cc === targetCc)!;
-      const shown = shownCc.map((c) => rows.find((r) => r.cc === c)).filter(Boolean);
-      const sorted = [...rows].sort((a, b) => a.krw - b.krw);
-      return quizSpec('worldprice', i, seed, {
-        itemKey: id,
-        itemId: real ? id : undefined,
-        params: { nameKo: prod.nameKo, unit: prod.unit, imageId, target: { cc: target.cc, countryKo: target.countryKo }, shown, fxAsOf: prod.fxAsOf, dummy: !real },
-        reveal: { targetKrw: target.krw, targetLocal: target.localPrice, currency: target.currency, rows: sorted, fxAsOf: prod.fxAsOf, asOf: prod.asOf ?? null },
-        secret: { answer: target.krw },
-        ...(real ? dates : {}),
-      });
-    };
-    const prods = ctx.quiz?.data.products;
-    if (!prods) return null;
-    const pick = pickFor('worldprice', seed, ctx, (it) => prods.has(String(it.payload.productId)) && it.payload.targetCc !== 'EU');
-    if (!pick) return null;
-    return pick.items.map((it, i) => {
-      const pr = prods.get(String(it.payload.productId))!;
-      const sp = make(i, it.id, pr.payload, pr.imageId, String(it.payload.targetCc), it.payload.shownCc as string[], true, {
-        asOf: dayOf(pr.asOf) ?? dayOf(pr.payload.asOf),
-        fxAsOf: dayOf(pr.fxAsOf) ?? dayOf(pr.payload.fxAsOf),
-      });
-      return { ...sp, experiencedBy: pick.experiencedBy.get(it.id) };
     });
   },
   parseInput: (raw, spec) => parseNumber(raw, spec),
@@ -926,4 +878,4 @@ const tap: MinigameDef = {
   },
 };
 
-export const MINIGAME_DEFS: Record<MinigameKey, MinigameDef> = { ...MINIGAME_DEFS_PHYSICAL, ox, song, songyear, bingo, order, many, unique, choice, price, worldprice, photo, estimate, which, photoyear, minority, oddone, gauge, blackjack, tap };
+export const MINIGAME_DEFS: Record<MinigameKey, MinigameDef> = { ...MINIGAME_DEFS_PHYSICAL, ox, order, many, unique, price, photo, estimate, which, photoyear, minority, oddone, gauge, blackjack, tap };

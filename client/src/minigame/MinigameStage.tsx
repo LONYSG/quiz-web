@@ -26,7 +26,7 @@ import {
   TAP_PLAY_MS,
   TYPING_PLAY_MS,
 } from '@quiz/shared';
-import { BookOpenCheck, CalendarClock, Crosshair, Gamepad2, Hand, Globe2, ImageIcon, Keyboard, PartyPopper, Ruler, Scale, ScanSearch, Tag, Trophy, Users, Zap } from 'lucide-react';
+import { BookOpenCheck, CalendarClock, Crosshair, Gamepad2, Hand, ImageIcon, Keyboard, PartyPopper, Ruler, Scale, ScanSearch, Tag, Trophy, Users, Zap } from 'lucide-react';
 import Icon from '../Icon.js';
 import Avatar from '../Avatar.js';
 import DeviceIcon from '../DeviceIcon.js';
@@ -51,34 +51,27 @@ import PhotoYear from './PhotoYear.js';
 import { GaugeStop, MinorityPick, OddOneGrid, twemoji } from './R053Games.js';
 import { TapRush } from './R054Games.js';
 import { BlackjackArt, BlackjackPlay, BlackjackResult } from './Blackjack.js';
-import { BingoPlay, BingoReveal, OrderPick, OrderReveal, orderBingoValueText } from './OrderBingo.js';
-import { ChoiceAnswers, ChoicePick, ChoiceReveal, ManyFinalReport, ManyReveal, ManyTalk, UniquePick, UniqueReveal, rememberRound, topicValueText } from './TopicGames.js';
+import { OrderPick, OrderReveal, orderValueText } from './Order.js';
+import { ManyFinalReport, ManyReveal, ManyTalk, UniquePick, UniqueReveal, rememberRound, topicValueText } from './TopicGames.js';
 import { MINIGAME_ICONS } from './minigameIcons.js';
-import { SONG_KEYS, SongGuess, SongReveal, SongSound, SongYearPlay, songValueText } from './SongGames.js';
 import { OxAnswers, OxPick, OxReveal, oxValueText, rememberOx } from './OxGames.js';
 
 /** ★ 판 진행 화면 — 미니게임 키 → 컴포넌트 */
 const PLAY = {
   // ★★★ R085 — OX 10연속(D-342)
   ox: OxPick,
-  // ★★★ R084 — 노래 둘(D-341)
-  song: SongGuess,
-  songyear: SongYearPlay,
-  // ★★★ R080 — 미니게임 1차(D-337)
-  bingo: BingoPlay,
+  // ★★★ R080 — 미니게임 1차(D-337) · ★★★ R141 노래 둘 · 빙고 · 객관식 · 빅맥지수 지움
   order: OrderPick,
   many: ManyTalk,
   unique: UniquePick,
-  choice: ChoicePick,
   cake: CakeWait,
   balance: BalanceGuard,
   reaction: ReactionTap,
   typing: TypingRace,
   circle: CircleDraw,
   angle: AngleMatch,
-  // ★ R052 — 퀴즈류 다섯
+  // ★ R052 — 퀴즈류
   price: QuizNumber,
-  worldprice: QuizNumber,
   photo: PhotoGuess,
   estimate: QuizNumber,
   which: WhichPick,
@@ -93,11 +86,10 @@ const PLAY = {
   tap: TapRush,
 } as const;
 const R053_KEYS = new Set(['minority', 'oddone', 'gauge', 'tap']);
-const QUIZ_KEYS = new Set(['price', 'worldprice', 'photo', 'estimate', 'which', 'photoyear']);
+const QUIZ_KEYS = new Set(['price', 'photo', 'estimate', 'which', 'photoyear']);
 /** 진행 중 "n / m명 …" 의 말 */
-const TOPIC_KEYS = new Set(['many', 'unique', 'choice']);
-const ORDER_BINGO = new Set(['order', 'bingo']);
-const SUBMIT_WORD: Record<keyof typeof PLAY, string> = { ox: '고름', song: '맞힘', songyear: '냄', bingo: '부름', order: '고름', many: '참여', unique: '냄', choice: '고름', cake: '누름', balance: '확정', reaction: '누름', typing: '완성', circle: '그림', angle: '확정', price: '냄', worldprice: '냄', photo: '맞힘', estimate: '냄', which: '고름', photoyear: '냄', minority: '고름', oddone: '찾음', gauge: '멈춤', blackjack: '멈춤', tap: '참여' }; // ★ R066 — 연타는 누르기 시작한 사람(D-276)
+const TOPIC_KEYS = new Set(['many', 'unique']);
+const SUBMIT_WORD: Record<keyof typeof PLAY, string> = { ox: '고름', order: '고름', many: '참여', unique: '냄', cake: '누름', balance: '확정', reaction: '누름', typing: '완성', circle: '그림', angle: '확정', price: '냄', photo: '맞힘', estimate: '냄', which: '고름', photoyear: '냄', minority: '고름', oddone: '찾음', gauge: '멈춤', blackjack: '멈춤', tap: '참여' }; // ★ R066 — 연타는 누르기 시작한 사람(D-276)
 
 interface Props {
   socket: Socket;
@@ -142,8 +134,7 @@ export default function MinigameStage({ socket, view, players, myAccountId, isHo
         if (QUIZ_KEYS.has(view.key)) preloadQuizImages(view);
         if (view.preload) void preloadAll(view.preload);
         // ★ 케이크는 리듬을 들어야 한다 — 판 동안 배경음악을 끈다
-        // ★ R084 — 노래 둘도(노래가 곧 게임 — 공개까지 배경음악 끔)
-        if (view.key === 'cake' || view.key === 'reaction' || view.key === 'gauge' || SONG_KEYS.has(view.key)) setMusicMode('quiet');
+        if (view.key === 'cake' || view.key === 'reaction' || view.key === 'gauge') setMusicMode('quiet');
         else setMusicMode('minigame'); // ★ R066 — 중간에 들어온 사람(재접속 · 스냅샷)도
         sfx('mg-ready');
         break;
@@ -155,7 +146,7 @@ export default function MinigameStage({ socket, view, players, myAccountId, isHo
         if (view.key !== 'typing' && !isReportOpen()) (document.activeElement as HTMLElement | null)?.blur?.();
         break;
       case 'roundResult':
-        if (!SONG_KEYS.has(view.key)) setMusicMode('minigame');
+        setMusicMode('minigame');
         if (view.key === 'balance') sfx('mg-cut');
         else if (view.key !== 'which') sfx('mg-round');
         break;
@@ -201,7 +192,7 @@ export default function MinigameStage({ socket, view, players, myAccountId, isHo
         )}
         {view.roundIndex >= 0 && view.phase !== 'final' && view.phase !== 'outro' && (
           <span className="mg-round mono">
-            {view.key === 'bingo' ? (view.roundIndex === 0 ? '채우기' : `호명 ${view.roundIndex}`) : `${roundNo} / ${view.roundCount}판`}
+            {`${roundNo} / ${view.roundCount}판`}
           </span>
         )}
         {view.spectating && <span className="badge off">구경 중</span>}
@@ -212,9 +203,6 @@ export default function MinigameStage({ socket, view, players, myAccountId, isHo
         {/* ★ R067 (D-299) — 수집 기준 날짜: 머리줄 맨 끝 · 준비 · 판 · 정답 공개 내내 같은 자리 */}
         <AsOfNote view={view} />
       </header>
-
-      {/* ★★★ R084 — 노래 둘: 소리 띠(듣기 버튼 · 상태 · 볼륨) — 규칙 ~ 공개 내내 같은 자리(떼어지면 노래 멈춤) */}
-      {SONG_KEYS.has(view.key) && view.phase !== 'final' && view.phase !== 'outro' && <SongSound socket={socket} view={view} serverNow={serverNow} />}
 
       {view.phase === 'intro' && (
         <div className="mg-intro">
@@ -274,8 +262,7 @@ export default function MinigameStage({ socket, view, players, myAccountId, isHo
       {view.phase === 'play' && view.key !== 'typing' && view.key !== 'blackjack' && <PlayView socket={socket} view={view} serverNow={serverNow} mobile={mobile} />}
 
       {/* ★ R080 — 많이 말하기는 남의 참여도 안 보인다(D-330 ⑺ "남의 개수도 안 보임") */}
-      {/* ★ R084 — 노래 맞히기도 남의 진행이 안 보인다 */}
-      {view.phase === 'play' && !view.spectating && view.key !== 'many' && view.key !== 'song' && !(view.key === 'bingo' && view.roundIndex === 0) && (
+      {view.phase === 'play' && !view.spectating && view.key !== 'many' && (
         <p className="mg-submitted dim">
           {view.submittedCount} / {view.participants.length}명 {SUBMIT_WORD[view.key]}
         </p>
@@ -312,8 +299,7 @@ export default function MinigameStage({ socket, view, players, myAccountId, isHo
               );
             })}
           </ol>
-          {(view.key === 'which' || view.key === 'choice' || view.key === 'ox') && <WhichSummary view={view} nameOf={nameOf} />}
-          {view.key === 'choice' && <ChoiceAnswers view={view} myAccountId={myAccountId} />}
+          {(view.key === 'which' || view.key === 'ox') && <WhichSummary view={view} nameOf={nameOf} />}
           {view.key === 'ox' && <OxAnswers view={view} myAccountId={myAccountId} />}
           {view.key === 'many' && <ManyFinalReport view={view} myAccountId={myAccountId} />}
         </div>
@@ -340,16 +326,13 @@ function PlayView(props: { socket: Socket; view: MinigameView; serverNow: () => 
   return <C {...props} />;
 }
 
-/** ★ R067 — "기준 2026-10-17" · 빅맥은 "가격 기준 10-21 · 환율 10-17" (날짜가 없으면 안 그림) */
+/** ★ R067 — "기준 2026-10-17" (날짜가 없으면 안 그림 · ★★★ R141 빅맥의 환율 날짜 길 지움) */
 function AsOfNote({ view }: { view: MinigameView }) {
   const r = view.round;
-  if (!r?.asOf && !r?.fxAsOf) return null;
-  const md = (d: string) => d.slice(5);
-  const text = !r.fxAsOf ? `기준 ${r.asOf}` : r.asOf ? `가격 기준 ${md(r.asOf)}, 환율 ${md(r.fxAsOf)}` : `환율 기준 ${r.fxAsOf}`;
-  const title = r.fxAsOf ? `가격 ${r.asOf ?? '-'}, 환율 ${r.fxAsOf} 기준` : `${r.asOf} 기준으로 모은 값`;
+  if (!r?.asOf) return null;
   return (
-    <span className="mg-asof dim mono" title={title} data-asof={r.asOf ?? ''} data-fx-asof={r.fxAsOf ?? ''}>
-      {text}
+    <span className="mg-asof dim mono" title={`${r.asOf} 기준으로 모은 값`} data-asof={r.asOf}>
+      {`기준 ${r.asOf}`}
     </span>
   );
 }
@@ -359,20 +342,12 @@ function readyDesc(view: MinigameView): string {
   switch (view.key) {
     case 'order':
       return `${String(p.nameKo ?? '')} — 오래된 것부터 차례로`;
-    case 'bingo':
-      return p.phase === 'fill' ? `${String(p.nameKo ?? '')} — 내 판 채우기` : `호명 ${String(p.call ?? '')}`;
     case 'many':
       return `${String(p.nameKo ?? '')} — ${String(p.timeSec ?? MANY_PLAY_SEC)}초 동안 최대한 많이!`; // ★ R102 — 숫자는 상수에서
     case 'ox':
       return '';
-    case 'song':
-      return '곧 노래가 나와요 — 제목이나 가수!';
-    case 'songyear':
-      return '곧 노래가 나와요 — 몇 년도?';
     case 'unique':
       return `${String(p.nameKo ?? '')} — 남과 안 겹칠 답 여러 개`;
-    case 'choice':
-      return '';
     case 'cake': {
       const sp = Number(p.speed ?? 1);
       return `${p.durationSec}초${sp !== 1 ? `, ${sp}배속` : ''}, ${p.hideAfterSec}초 뒤 가려져요`;
@@ -389,8 +364,6 @@ function readyDesc(view: MinigameView): string {
       return '눈금 없이 — 감으로!';
     case 'price':
       return '얼마일까?';
-    case 'worldprice':
-      return `${String((p.target as { countryKo?: string } | undefined)?.countryKo ?? '')}에서는?`;
     case 'photo':
       return p.revealMode === 'zoom' ? '확대 → 점점 멀어져요' : p.revealMode === 'mosaic' ? '모자이크가 점점 풀려요' : '사진을 보고!';
     case 'estimate':
@@ -416,13 +389,9 @@ function readyDesc(view: MinigameView): string {
 function RulesArt({ k }: { k: MinigameView['key'] }) {
   switch (k) {
     case 'ox':
-    case 'song':
-    case 'songyear':
     case 'order':
-    case 'bingo':
     case 'many':
     case 'unique':
-    case 'choice':
       return (
         <div className="mg-rules-icon" aria-hidden="true">
           <Icon icon={MINIGAME_ICONS[k]} className="mg-rules-big" />
@@ -463,12 +432,11 @@ function RulesArt({ k }: { k: MinigameView['key'] }) {
         </svg>
       );
     case 'price':
-    case 'worldprice':
     case 'photo':
     case 'estimate':
     case 'which':
     case 'photoyear': {
-      const I = { price: Tag, worldprice: Globe2, photo: ImageIcon, estimate: Ruler, which: Scale, photoyear: CalendarClock }[k];
+      const I = { price: Tag, photo: ImageIcon, estimate: Ruler, which: Scale, photoyear: CalendarClock }[k];
       return (
         <div className="mg-rules-icon" aria-hidden="true">
           <Icon icon={I} className="mg-rules-big" />
@@ -543,9 +511,8 @@ function RoundResult({
     // ★ R052 — 퀴즈류는 입력 값 · % · 시간 · 맞음/틀림
     if (QUIZ_KEYS.has(view.key)) return quizValueText(view, r);
     if (TOPIC_KEYS.has(view.key)) return topicValueText(view, r);
-    if (SONG_KEYS.has(view.key)) return songValueText(view, r);
     if (view.key === 'ox') return oxValueText(r);
-    if (ORDER_BINGO.has(view.key)) return orderBingoValueText(view, r);
+    if (view.key === 'order') return orderValueText(view, r);
     // ★ R053
     if (view.key === 'minority') return r.extra?.pick ? `${String(r.extra.pick)}${r.extra.win ? ' 소수파!' : ''}` : '안 고름';
     if (view.key === 'oddone') return r.value !== null && r.submitted ? `${(r.value / 1000).toFixed(2)}초${r.extra?.wrong ? ` (+${Number(r.extra.wrong) * 2})` : ''}` : r.extra?.wrong ? `못 찾음 (${String(r.extra.wrong)}번 틀림)` : '못 찾음';
@@ -574,22 +541,15 @@ function RoundResult({
     }
   };
   return (
-    <div className={`mg-result${QUIZ_KEYS.has(view.key) || R053_KEYS.has(view.key) || TOPIC_KEYS.has(view.key) || ORDER_BINGO.has(view.key) || SONG_KEYS.has(view.key) || view.key === 'ox' ? ' wide' : ''}`}>
+    <div className={`mg-result${QUIZ_KEYS.has(view.key) || R053_KEYS.has(view.key) || TOPIC_KEYS.has(view.key) || view.key === 'order' || view.key === 'ox' ? ' wide' : ''}`}>
       {view.key === 'ox' ? (
         <OxReveal view={view} mine={view.spectating ? undefined : mine} />
-      ) : SONG_KEYS.has(view.key) ? (
-        // ★ R087 (D-344 · 찬종 "song-0287 같은 표기는 안 보여 줘도 됨") — 번호 숨김 · 제보 창 맥락(minigameItem)에는 그대로 남는다
-        <SongReveal view={view} mine={view.spectating ? undefined : mine} />
       ) : view.key === 'order' ? (
         <OrderReveal view={view} mine={view.spectating ? undefined : mine} />
-      ) : view.key === 'bingo' ? (
-        <BingoReveal view={view} rows={result.rows} myAccountId={myAccountId} nameOf={nameOf} />
       ) : view.key === 'many' ? (
         <ManyReveal view={view} rows={result.rows} myAccountId={myAccountId} nameOf={nameOf} />
       ) : view.key === 'unique' ? (
         <UniqueReveal view={view} rows={result.rows} myAccountId={myAccountId} nameOf={nameOf} />
-      ) : view.key === 'choice' ? (
-        <ChoiceReveal view={view} mine={view.spectating ? undefined : mine} />
       ) : QUIZ_KEYS.has(view.key) ? (
         <>
           <QuizReveal view={view} mine={view.spectating ? undefined : mine} />
@@ -627,9 +587,7 @@ function RoundResult({
           )}
         </div>
       )}
-      {/* ★ R081 — 빙고는 판(호명)마다 점수가 없다(끝난 판에서만) — 표 대신 판 · 호명 띠 · 최종 결과 */}
-      {/* ★ R084 — 노래가 재생 실패로 건너뛴 판은 표 없이(전원 0 · "1위" 셋이 어색하다) */}
-      {view.key !== 'bingo' && !(SONG_KEYS.has(view.key) && view.round?.reveal?.skipped === true) && <ol className="mg-table">
+      <ol className="mg-table">
         {result.rows.map((r) => {
           const p = nameOf(r.accountId);
           return (
@@ -646,7 +604,7 @@ function RoundResult({
             </li>
           );
         })}
-      </ol>}
+      </ol>
       {(view.key === 'circle' || view.key === 'angle') && (
         <div className="mg-thumbs" aria-label="모두의 결과">
           {result.rows.map((r) => (

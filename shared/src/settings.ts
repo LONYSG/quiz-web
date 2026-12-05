@@ -237,7 +237,7 @@ function isInt(value: unknown): value is number {
  */
 /**
  * ★★★ R109 — opts.hidden: 이 방의 자리에서 숨기는 방식 · 미니게임(공개 방 — 서버가 센 값). 숨긴 미니게임은 고를 수 있는 목록에서 빠지고
- *   (저장된 설정에 있어도 거른다 — hidden 과 같은 꼴) · 숨긴 방식은 거절한다. 없으면 오늘과 같다.
+ *   (저장된 설정에 있어도 거른다) · 숨긴 방식은 거절한다. 없으면 오늘과 같다.
  */
 export function validateRoomSettings(input: unknown, opts?: { hidden?: SiteHidden; trim?: TrimFlags }): SettingsValidation {
   const trim = opts?.trim ?? TRIM;
@@ -305,7 +305,7 @@ export function validateRoomSettings(input: unknown, opts?: { hidden?: SiteHidde
   if (raw.minigames !== undefined && typeof raw.minigames !== 'boolean') {
     return { ok: false, field: 'minigames', message: '미니게임 설정 형식이 올바르지 않습니다.' };
   }
-  // ★ R087 — 숨긴 미니게임(hidden)은 저장된 설정에 있어도 거른다(고를 수 있는 것만)
+  // ★ R109 — 이 자리에서 숨긴 미니게임은 저장된 설정에 있어도 거른다(고를 수 있는 것만)
   const siteHiddenKeys = opts?.hidden?.minigames ?? [];
   const selectable = selectableMinigameKeys().filter((k) => !siteHiddenKeys.includes(k));
   let minigameKeys: MinigameKey[] = [...selectable];
@@ -319,7 +319,7 @@ export function validateRoomSettings(input: unknown, opts?: { hidden?: SiteHidde
     minigameKeys = selectable.filter((k) => asked.includes(k));
     if (minigameKeys.length === 0) {
       // 고른 것이 전부 없어진 게임이면 전부로 · 정말 빈 목록은 그대로 거절
-      // ★ R087 — 숨긴 것만 골라 둔 옛 설정도 같은 꼴(전부로)
+      // ★★★ R141 — 지운 다섯(RETIRED · replacedBy null)만 골라 둔 옛 설정도 같은 꼴(전부로)
       if (asked.length > 0 && !asked.some((k) => isMinigameKey(k) && selectable.includes(k))) minigameKeys = [...selectable];
       else return { ok: false, field: 'minigames', message: '미니게임은 하나 이상 골라야 합니다.' };
     }

@@ -229,7 +229,7 @@ function r051Rows(key: 'reaction' | 'typing' | 'circle' | 'angle') {
  * ★★★ R052 — 퀴즈류 장면(더미 문항 · ?image=<그림 id> 를 주면 실제 그림 · ?mode=zoom|mosaic|plain · ?at=ms 사진 드러남 시각 · ?state=seen 이미 본 문항)
  */
 function r052Scene(key: MinigameKey, phase: MinigamePhase) {
-  if (!['price', 'worldprice', 'photo', 'estimate', 'which', 'photoyear'].includes(key)) return null;
+  if (!['price', 'photo', 'estimate', 'which', 'photoyear'].includes(key)) return null;
   const q = new URLSearchParams(window.location.search);
   const image = q.get('image');
   // ★ R074 — ?dims=w,h : 서버가 주는 그림 크기(params.imageDims)를 흉내 · 없으면 크기 모름(4:3 · 받은 뒤 크기)
@@ -258,16 +258,6 @@ function r052SceneBase(
         row('lab2', 3, 2, { guess: 5000, pct: -59.5 }, 0.904),
         row('lab4', 4, 0, null, null, false),
       ],
-    };
-  }
-  if (key === 'worldprice') {
-    const d = QUIZ_DUMMY.worldprice[0];
-    const rows = [...d.rows].sort((a, b) => a.krw - b.krw);
-    return {
-      playMs: 12000,
-      params: { nameKo: d.nameKo, unit: d.unit, imageId: image, target: { cc: 'XB', countryKo: '나나라(연습)' }, shown: d.rows.filter((r) => ['KR', 'XA', 'XC'].includes(r.cc)), fxAsOf: d.fxAsOf, dummy: !image },
-      reveal: { targetKrw: 8000, targetLocal: 8, currency: 'XBB', rows, fxAsOf: d.fxAsOf },
-      rows: [row('lab1', 1, 4, { guess: 7500, pct: -6.25 }, 0.065), row('lab3', 2, 3, { guess: 10000, pct: 25 }, 0.223), row('lab2', 3, 2, { guess: 4000, pct: -50 }, 0.693), row('lab4', 4, 0, null, null, false)],
     };
   }
   if (key === 'photo') {

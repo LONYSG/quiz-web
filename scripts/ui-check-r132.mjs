@@ -16,7 +16,7 @@ const TALL = new Set(['lap', 'fhd', 'm360', 'm390', 'm430']);
 /** 원래 스크롤인 칸(그 칸 안 스크롤이 맞다) — 채팅 목록 · 방 목록 · 지난 판 목록 */
 export const ORIGINAL_SCROLL = ['chat-log', 'dir-list', 'gb-list', 'fb-list', 'people-list', 'social-list', 'notices-list', 'ach-all', 'wrong-list',
   // ★★ R134 — 휴대폰 미니게임 판 결과 순위표 · 문항별 정리 · 답 목록(판 칸이 모자라면 그 칸 안에서 — PC 결과 순위 R066 · R102 와 같은 뜻 · docs/10 89장)
-  'mg-table', 'ox-answers', 'choice-answers', 'which-summary', 'many-people', 'order-answer', 'wp-table', 'topic-missed'];
+  'mg-table', 'ox-answers', 'which-summary', 'many-people', 'order-answer', 'topic-missed'];
 
 async function botLogin(BASE, loginId, nickname) {
   let res = await fetch(`${BASE}/api/auth/signup`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ loginId, password: 'uic1234', nickname }) });

@@ -1,5 +1,5 @@
 // =============================================================================
-// ★★★ 퀴즈류 미니게임 공통 (R052 · D-239) — 얼마게요 · 빅맥지수 · 사진 이름 맞히기 · 얼마나 될까 · 어느 쪽?
+// ★★★ 퀴즈류 미니게임 공통 (R052 · D-239) — 얼마게요 · 사진 이름 맞히기 · 얼마나 될까 · 어느 쪽?
 //
 // ★ 찬종: "퀴즈류 게임은 경험 해본것과 아닌것이 차이가 많이 나니까 한번만 나타나게 해야함." ·
 //   "연습 자체가 스포가 되는 게임들은 더미 데이터로 넣고 잘 돌아가는지만 확인할게."
@@ -10,10 +10,11 @@
 
 import { seededRandom } from '../balance.js';
 
-// ★ R084 — 'song' 은 적재본(minigame_items.game)의 키다. 노래 맞히기(song) · 이 노래 몇 년도?(songyear) 둘이 같은 항목을 쓴다
+// ★ R084 — 'song' 은 적재본(minigame_items.game)의 키다 — ★★★ R141 부터 노래 방식(song)만 읽는다(미니게임 노래 둘 지움 · QUIZ_SPEC 없음)
+// ★★★ R141 — 'worldprice'(빅맥지수) 지움 · DB 의 옛 항목은 loadQuizData 가 모르는 키라 건너뛴다
 // ★ R085 — 'ox'(OX 10연속 · 문장)
-export type QuizMinigameKey = 'price' | 'worldprice' | 'photo' | 'estimate' | 'which' | 'photoyear' | 'song' | 'ox';
-export const QUIZ_MINIGAME_KEYS: readonly QuizMinigameKey[] = ['price', 'worldprice', 'photo', 'estimate', 'which', 'photoyear', 'song', 'ox'];
+export type QuizMinigameKey = 'price' | 'photo' | 'estimate' | 'which' | 'photoyear' | 'song' | 'ox';
+export const QUIZ_MINIGAME_KEYS: readonly QuizMinigameKey[] = ['price', 'photo', 'estimate', 'which', 'photoyear', 'song', 'ox'];
 
 /** 한 미니게임의 문항 수 · 문항당 입력 시간(ms) · 정답 공개(ms) · 문항 사이 준비(ms) */
 /**
@@ -25,16 +26,13 @@ export const PHOTO_HINT_CHOSUNG_MS = 10_000;
 /** 사진 분류 → 일반 힌트 글 */
 export const PHOTO_CATEGORY_KO: Record<string, string> = { everyday: '생활용품', object: '물건', place: '장소', person: '인물', food: '음식', animal: '동물', logo: '로고' };
 
-export const QUIZ_SPEC: Record<QuizMinigameKey, { items: number; playMs: number; revealMs: number; readyMs: number }> = {
+export const QUIZ_SPEC: Record<Exclude<QuizMinigameKey, 'song'>, { items: number; playMs: number; revealMs: number; readyMs: number }> = {
   price: { items: 5, playMs: 12_000, revealMs: 3_000, readyMs: 1_500 },
-  worldprice: { items: 5, playMs: 12_000, revealMs: 3_000, readyMs: 1_500 },
   photo: { items: 5, playMs: 20_000, revealMs: 3_000, readyMs: 1_500 },
   estimate: { items: 5, playMs: 12_000, revealMs: 3_000, readyMs: 1_500 },
   which: { items: 10, playMs: 6_000, revealMs: 1_500, readyMs: 200 },
   // ★ R068 — 사진 연도: 시간은 사진 맞히기와 같게(20초) · 공개는 제목 · 장소 · 각자 오차가 있어 조금 길게
   photoyear: { items: 5, playMs: 20_000, revealMs: 4_000, readyMs: 1_500 },
-  // ★ R084 — 노래(값은 shared/minigame/song.ts 가 정본 — 여기는 자리만: 3곡 · 30초 · 공개 6초 · 준비 2초)
-  song: { items: 3, playMs: 30_000, revealMs: 6_000, readyMs: 2_000 },
   // ★ R085 — OX(값은 shared/minigame/ox.ts 가 정본)
   ox: { items: 10, playMs: 5_000, revealMs: 2_500, readyMs: 300 },
 };
@@ -109,7 +107,7 @@ export interface QuizPick<T> {
 
 /**
  * ★★ R066 (D-282 · 찬종 #46 "빅맥지수에서 같은 물품이 연속해서 나오지 않도록 … 웬만하면 5판 모두 다른 물품") — 고를 때 덧붙이는 것
- *   materialOf: 문항의 소재(빅맥 = 물품 · 그 밖 = 문항 자체) — 한 판 안에서 소재가 겹치지 않게 먼저 고르고 · 모자라면 연속만 피한다
+ *   materialOf: 문항의 소재(옛 빅맥 = 물품 · 지금은 모두 문항 자체 — R141 빅맥지수 지움) — 한 판 안에서 소재가 겹치지 않게 먼저 고르고 · 모자라면 연속만 피한다
  *   avoid: 이번 게임(시리즈)에서 이미 쓴 소재 — 먼저 피한다(모자라면 쓴다)
  *   ignoreSeen: 모두 본 문항도 받는다(★ R066 C3 — 고른 미니게임이 다 떨어졌을 때 멈추지 않게)
  */
@@ -184,16 +182,6 @@ export function priceFresh(priceAsOf: string, nowMs: number): boolean {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 빅맥지수 — 주요국 · 유로 지역
-// ─────────────────────────────────────────────────────────────────────────────
-/** 결과 표에서 강조하는 주요국 (브리핑 확정) */
-export const WORLDPRICE_MAJOR: readonly string[] = ['US', 'JP', 'CN', 'GB', 'DE', 'FR', 'IN', 'BR', 'AU', 'CA'];
-/** EU 는 나라가 아니다 — 표에 "유로 지역" 한 줄 · 목표 나라로 내지 않는다(설계 판단) */
-export function countryLabel(cc: string, countryKo: string): string {
-  return cc === 'EU' ? '유로 지역' : countryKo;
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
 // ★ 연습 판 더미 — 누가 봐도 가짜(스포 방지 · DB 를 보지 않는다)
 // ─────────────────────────────────────────────────────────────────────────────
 export const QUIZ_DUMMY = {
@@ -201,24 +189,6 @@ export const QUIZ_DUMMY = {
     { id: 'dummy-price-1', name: '연습용 상품 A', brand: '연습 브랜드', category: '기타', priceKrw: 12_345, note: '연습용 가짜 가격이에요.' },
     { id: 'dummy-price-2', name: '연습용 상품 B', brand: '연습 브랜드', category: '기타', priceKrw: 98_765, note: '연습용 가짜 가격이에요.' },
     { id: 'dummy-price-3', name: '연습용 상품 C', brand: '연습 브랜드', category: '기타', priceKrw: 1_234_567, note: '연습용 가짜 가격이에요.' },
-  ],
-  worldprice: [
-    {
-      id: 'dummy-worldprice-1',
-      productId: 'dummy',
-      nameKo: '연습용 햄버거',
-      unit: '1개',
-      targetCc: 'XB',
-      shownCc: ['KR', 'XA', 'XC'],
-      rows: [
-        { cc: 'KR', countryKo: '한국', localPrice: 5000, currency: 'KRW', krw: 5000 },
-        { cc: 'XA', countryKo: '가나라(연습)', localPrice: 3, currency: 'XAA', krw: 3000 },
-        { cc: 'XB', countryKo: '나나라(연습)', localPrice: 8, currency: 'XBB', krw: 8000 },
-        { cc: 'XC', countryKo: '다나라(연습)', localPrice: 6, currency: 'XCC', krw: 6000 },
-        { cc: 'XD', countryKo: '라나라(연습)', localPrice: 2, currency: 'XDD', krw: 2000 },
-      ],
-      fxAsOf: '2000-01-01',
-    },
   ],
   photo: [
     { id: 'dummy-photo-1', answer: '동그라미', altAnswers: ['원'], revealMode: 'zoom', explanation: '연습용 그림이에요.' },

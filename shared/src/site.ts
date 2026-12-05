@@ -8,8 +8,8 @@
 // | 무엇 | 까닭 | 가르는 기준 |
 // |---|---|---|
 // | 특별 이모티콘 테마(치이카와) | 캐릭터 저작권 | emoji_themes.restricted (0039) |
-// | 노래 맞히기(방식 song · 미니게임 song · songyear) | Apple 미리듣기 · 앨범 표지 | 게임 단위 — 아래 FRIEND_ONLY_MODES · FRIEND_ONLY_MINIGAMES |
-// | 제조사 상품 그림을 쓰는 항목(얼마게요 · 빅맥지수) | 허락받지 않은 상품 그림 | 그림 단위 — minigame_images.license = FRIEND_ONLY_IMAGE_LICENSE |
+// | 노래 맞히기(방식 song) | Apple 미리듣기 · 앨범 표지 | 게임 단위 — 아래 FRIEND_ONLY_MODES (★ R141 — 미니게임 노래 둘은 지움) |
+// | 제조사 상품 그림을 쓰는 항목(얼마게요) | 허락받지 않은 상품 그림 | 그림 단위 — minigame_images.license = FRIEND_ONLY_IMAGE_LICENSE |
 // | 항목 id 를 적어 둔 것 | (나중에 — 누가 내려 달라고 할 때) | FRIEND_ONLY_ITEM_IDS(지금 비어 있음) |
 //   · 공개 자리에서 한 게임의 남는 항목이 PUBLIC_MIN_ITEMS 보다 적으면 그 게임을 공개 목록에서 숨긴다(숫자는 서버가 센다).
 //   · 여기에 없는 것은 공개다(사진 · 어느 쪽 · 얼마나 · 사진 연도 · OX · 캐치마인드 · 라이어 · 이모지 · 일반 문항).
@@ -27,9 +27,6 @@ export function isSite(v: unknown): v is Site {
 
 /** 방식 단위 — 지인 방에서만 */
 export const FRIEND_ONLY_MODES: readonly RoomMode[] = ['song'];
-
-/** 미니게임 단위 — 지인 방에서만 */
-export const FRIEND_ONLY_MINIGAMES: readonly MinigameKey[] = ['song', 'songyear'];
 
 /** 그림 단위 — 이 라이선스 값의 그림 · 그 그림을 쓰는 항목은 지인 방에서만 */
 export const FRIEND_ONLY_IMAGE_LICENSE = 'product-page';

@@ -56,7 +56,7 @@ import YoutubeLink from './YoutubeLink.js';
 import ReportHost, { ReportButton, ReportLink, trackReportEvents, type ReportScreen } from './AppReport.js';
 import { clearRecentTargets } from './reportRecent.js';
 import { useCurrentPopup } from './popup.js';
-import { minigameInfo, type MinigameKey } from '@quiz/shared';
+import { minigameName } from '@quiz/shared';
 import { PersonCardHost } from './PersonCard.js';
 import ProfilePanel from './ProfilePanel.js';
 import ShopPanel from './ShopPanel.js';
@@ -443,7 +443,7 @@ export default function App() {
     // ★ R067 — ⚙ 창의 안내 탭은 안내(설정 창과 같은 팝업 id)
     const popScreen = popupNow === 'prefs' && getGearTab() === 'info' ? 'info' : popupNow ? POPUP_SCREEN[popupNow] : undefined;
     if (popScreen) screen = `${popScreen}${snap ? '@room' : ''}`;
-    const mgName = mg ? (minigameInfo(mg.key as MinigameKey)?.name ?? mg.key) : null;
+    const mgName = mg ? minigameName(mg.key) : null; // ★★★ R141 — 지운 게임 키도 "(끝남)" 이름으로
     const gameId = snap?.game?.gameId ?? snap?.result?.gameId ?? null;
     // ★ R063 (D-256) — 맥락 줄은 사람 말로 · 번호가 없는 화면(로비 · 대기실 · 로그인 · 창)은 빈 줄 → 창에서 숨긴다
     // ★★★ R135 A-2 (찬종 12-01 "문제 고유 번호는 일반인에게 공개할 필요는 없을거 같은데? 공간만 차지하고 의미 없으니까 빼") — 보이는 줄에서는 번호를 뺀다(보내는 데이터의 questionId 는 그대로)

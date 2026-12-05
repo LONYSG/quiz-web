@@ -1,6 +1,6 @@
 // ★★★ R109 (D-369) — 자리 판별 · 공개 숨김 · 설정 거르기
 import { describe, expect, it } from 'vitest';
-import { FRIEND_ONLY_MINIGAMES, minigameSelectable, NO_SITE_HIDDEN, PUBLIC_MIN_ITEMS, selectableMinigameKeys, setShowHiddenMinigames, validateRoomSettings, type QuizMinigameKey, type SiteHidden } from '@quiz/shared';
+import { minigameSelectable, NO_SITE_HIDDEN, PUBLIC_MIN_ITEMS, RETIRED_MINIGAMES, selectableMinigameKeys, validateRoomSettings, type QuizMinigameKey, type SiteHidden } from '@quiz/shared';
 import { betaRedirectFor, computePublicHidden, friendGate, hostOnly, publicClosedFor, siteOfHost, siteSplit } from './site.js';
 import { publicQuizData, type QuizData, type QuizItem } from './db/minigameItems.js';
 import { DEFAULT_SETTINGS } from './rooms/registry.js';
@@ -43,7 +43,7 @@ function item(game: QuizMinigameKey, id: string): QuizItem {
   return { id, game, payload: {}, imageIds: [id], attribution: null, asOf: null };
 }
 function data(counts: Partial<Record<QuizMinigameKey, [number, number]>>): QuizData {
-  const items = { price: [], worldprice: [], photo: [], estimate: [], which: [], photoyear: [], song: [], ox: [] } as unknown as QuizData['items'];
+  const items = { price: [], photo: [], estimate: [], which: [], photoyear: [], song: [], ox: [] } as unknown as QuizData['items'];
   const friendOnlyItemIds = new Set<string>();
   for (const [k, [all, restricted]] of Object.entries(counts) as [QuizMinigameKey, [number, number]][]) {
     for (let i = 0; i < all; i += 1) {
@@ -51,21 +51,21 @@ function data(counts: Partial<Record<QuizMinigameKey, [number, number]>>): QuizD
       if (i < restricted) friendOnlyItemIds.add(`${k}-${i}`);
     }
   }
-  return { items, products: new Map(), imageDims: new Map(), friendOnlyItemIds, friendOnlyImageIds: new Set(), loadedAt: Date.now() };
+  return { items, imageDims: new Map(), friendOnlyItemIds, friendOnlyImageIds: new Set(), loadedAt: Date.now() };
 }
 
 describe('공개 숨김 — 남는 항목 수로 센다', () => {
-  it('얼마게요 297 중 288 지인 전용 → 9 남음 → 숨김 · 빅맥지수 323 중 39 → 284 남음 → 그대로', () => {
-    const d = data({ price: [297, 288], worldprice: [323, 39], photo: [10, 0] });
+  it('얼마게요 297 중 288 지인 전용 → 9 남음 → 숨김 · 사진 300 중 39 → 261 남음 → 그대로', () => {
+    const d = data({ price: [297, 288], estimate: [300, 39], photo: [10, 0] });
     const h = computePublicHidden(d);
     expect(h.modes).toEqual(['song']);
-    expect(h.minigames).toEqual(expect.arrayContaining([...FRIEND_ONLY_MINIGAMES, 'price']));
-    expect(h.minigames).not.toContain('worldprice');
+    expect(h.minigames).toEqual(['price']);
+    expect(h.minigames).not.toContain('estimate');
     // 원래 적은 게임(지인 전용 0)은 숫자가 적어도 숨기지 않는다
     expect(h.minigames).not.toContain('photo');
     const pub = publicQuizData(d);
     expect(pub.items.price.length).toBe(9);
-    expect(pub.items.worldprice.length).toBe(284);
+    expect(pub.items.estimate.length).toBe(261);
     expect(pub.items.price.some((x) => d.friendOnlyItemIds.has(x.id))).toBe(false);
     expect(9).toBeLessThan(PUBLIC_MIN_ITEMS);
   });
@@ -76,7 +76,7 @@ describe('공개 숨김 — 남는 항목 수로 센다', () => {
 });
 
 describe('validateRoomSettings — 공개 방 숨김', () => {
-  const hidden = { modes: ['song' as const], minigames: ['song' as const, 'songyear' as const, 'price' as const] };
+  const hidden = { modes: ['song' as const], minigames: ['price' as const] };
   it('노래 방식은 거절', () => {
     const v = validateRoomSettings({ ...DEFAULT_SETTINGS, mode: 'song' }, { hidden });
     expect(v.ok).toBe(false);
@@ -92,30 +92,24 @@ describe('validateRoomSettings — 공개 방 숨김', () => {
   });
 });
 
-// ★ R110 — 빅맥지수를 뺐다(hidden) · 검사 서버 스위치를 끄면 고를 수 없고, 켜면(옛 회귀 검사) 보인다
-describe('R110 빅맥지수 빼기', () => {
-  it('일반 서버 — 목록 · 기본값 · 저장된 설정에서 빠진다(두 자리 모두)', () => {
-    setShowHiddenMinigames(false);
-    try {
-      expect(minigameSelectable('worldprice')).toBe(false);
-      expect(selectableMinigameKeys()).not.toContain('worldprice');
-      expect(selectableMinigameKeys()).toContain('price');
-      const pubHidden: SiteHidden = { modes: ['song'], minigames: ['song', 'songyear', 'price'] };
-      for (const h of [NO_SITE_HIDDEN, pubHidden]) {
-        const v = validateRoomSettings({ ...DEFAULT_SETTINGS, minigames: true, minigameKeys: ['worldprice', 'cake'] }, { hidden: h });
-        expect(v.ok && v.settings.minigameKeys).toEqual(['cake']);
-      }
-    } finally {
-      setShowHiddenMinigames(false);
+// ★★★ R141 — 숨겨 두던 다섯(빙고 · 노래 둘 · 객관식 · 빅맥지수)을 지웠다 — 어느 서버에서도 고를 수 없고 옛 설정에서 빠진다 · 옛 이름은 (끝남)
+describe('R141 숨긴 미니게임 다섯 지움', () => {
+  const gone = ['bingo', 'song', 'songyear', 'choice', 'worldprice'];
+  it('목록 · 기본값 · 저장된 설정에서 빠진다(두 자리 모두) · 고를 수 있는 것 = 20', () => {
+    expect(selectableMinigameKeys()).toHaveLength(20);
+    for (const k of gone) expect(selectableMinigameKeys()).not.toContain(k);
+    expect(minigameSelectable('price')).toBe(true);
+    const pubHidden: SiteHidden = { modes: ['song'], minigames: ['price'] };
+    for (const h of [NO_SITE_HIDDEN, pubHidden]) {
+      const v = validateRoomSettings({ ...DEFAULT_SETTINGS, minigames: true, minigameKeys: [...gone, 'cake'] }, { hidden: h });
+      expect(v.ok && v.settings.minigameKeys).toEqual(['cake']);
+      // 지운 것만 골라 둔 옛 설정 = 전부로
+      const all = validateRoomSettings({ ...DEFAULT_SETTINGS, minigames: true, minigameKeys: gone }, { hidden: h });
+      expect(all.ok && all.settings.minigameKeys.length).toBe(h === NO_SITE_HIDDEN ? 20 : 19);
     }
   });
-  it('검사 서버(QUIZ_TEST_SERVER) — 보인다', () => {
-    setShowHiddenMinigames(true);
-    try {
-      expect(minigameSelectable('worldprice')).toBe(true);
-    } finally {
-      setShowHiddenMinigames(false);
-    }
+  it('지난 판 기록 이름 = (끝남)', () => {
+    for (const k of gone) expect(RETIRED_MINIGAMES[k]?.name).toMatch(/\(끝남\)$/);
   });
 });
 

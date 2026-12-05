@@ -61,7 +61,7 @@ npm run typecheck
 npm run db:backup         # ★ 로컬 DB이므로 유일한 안전장치 · ★ R074 끝나면 backups/<DB 이름>-*.dump DB 이름마다 최신 3개만 남김(R100 — 5 → 3 · --keep N · BACKUP_KEEP · --keep 0 = 안 지움 · zip 그대로 · --prune-only = 정리만 · ops 메뉴 19) · ★ R100 ops 메뉴 6 · 7 · 10 · 11 앞 백업은 같은 DB 덤프가 6시간 안이면 건너뜀(BACKUP_FRESH_HOURS · 0 = 늘) · 메뉴 1 은 마이그레이션 적용 전 늘 뜸
 node scripts/mem-check.mjs   # ★ R100 메모리 점검(ops 메뉴 20) — 남은 검사용 chrome · 고아 node · --kill = 고아 · 6시간 넘은 검사 chrome 만 끝냄 + 임시 폴더 정리
 npm run activity          # ★★ R131 기록 요약(찬종이 없는 사이의 플레이) — 날마다 · 판 목록 · 혼자 하기 · 사람별 · 눈에 띄는 것(포인트 몰림 · 로그인 실패 · 새 제보) · --days N · --since "YYYY-MM-DD HH:MM" · --account <번호|아이디> · --limit · --with-bots (읽기만 · 노트북: cd /srv/quizdojang/current && node scripts/activity-report.mjs)
-node scripts/live-seed.mjs   # ★★ R131 씨앗 싣기(주제 세트 · 노래 · OX · 객관식 — 옛 play.mjs 메뉴 1 이 하던 것 · 멱등 · DATABASE_URL 만 · deploy 가 부른다)
+node scripts/live-seed.mjs   # ★★ R131 씨앗 싣기(주제 세트 · 노래 · OX — ★ R141 객관식 보기 지움 · 옛 play.mjs 메뉴 1 이 하던 것 · 멱등 · DATABASE_URL 만 · deploy 가 부른다)
 npm run play:stats        # ★ R074 문항별 실측(정답률 넷 · 첫 정답 중앙 시간 · 틀린 제출 · 건너뛰기 · 등급 어긋남 후보) → tmp/play-stats.md + data/pipeline/audit/play-stats-<날짜>.json · --since/--until/--games/--min (읽기만)
 npm run stats:questions   # R103 문항별 플레이 통계(노출 · 방/사람 정답률 · 힌트 단계 · 등급 어긋남) → data/stats/question-stats.json
 npm run hint:solve        # R071 힌트 뒤 정답 집계(등급 · 알가치별) → tmp/hint-solve.md

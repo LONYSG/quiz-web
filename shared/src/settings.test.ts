@@ -251,12 +251,12 @@ describe('★★★ 미니게임만 (R057)', () => {
   it('boolean 이 아니면 거부', () => {
     expect(validateRoomSettings({ ...base, minigameOnly: 'yes' }).ok).toBe(false);
   });
-  it('★ R087 — 숨긴 미니게임(빙고 · 이 노래 몇 년도 · 객관식)은 저장된 설정에 있어도 거른다 · 숨긴 것만이면 전부(보이는 것)', () => {
-    const a = validateRoomSettings({ ...base, minigameKeys: ['bingo', 'many', 'songyear', 'choice'] });
+  it('★★★ R141 — 지운 미니게임(빙고 · 노래 둘 · 객관식 · 빅맥)은 저장된 설정에 있어도 거른다 · 지운 것만이면 전부(20)', () => {
+    const a = validateRoomSettings({ ...base, minigameKeys: ['bingo', 'many', 'songyear', 'choice', 'song', 'worldprice'] });
     expect(a.ok && a.settings.minigameKeys).toEqual(['many']);
     const b = validateRoomSettings({ ...base, minigameKeys: ['bingo'] });
-    expect(b.ok && b.settings.minigameKeys.some((k) => k === 'bingo' || k === 'songyear' || k === 'choice')).toBe(false);
-    expect(b.ok && b.settings.minigameKeys.length).toBeGreaterThan(10);
+    expect(b.ok && (b.settings.minigameKeys as string[]).some((k) => ['bingo', 'songyear', 'choice', 'song', 'worldprice'].includes(k))).toBe(false);
+    expect(b.ok && b.settings.minigameKeys.length).toBe(20);
   });
 });
 

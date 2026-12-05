@@ -32,7 +32,7 @@ export const MG_FIT_JS = `JSON.stringify((() => {
   const out = [];
   if (c) {
     // 누르는 것 + 판 칸(빙고 · 카드 칸) — 보이는 것만
-    for (const b of card.querySelectorAll('button, input, [data-bingo-cell], .bj-hand, .order-card')) {
+    for (const b of card.querySelectorAll('button, input, .bj-hand, .order-card')) {
       if (!b.getClientRects().length || getComputedStyle(b).visibility === 'hidden') continue;
       const r = b.getBoundingClientRect();
       if (r.width < 1 || r.height < 1) continue;
@@ -137,7 +137,7 @@ async function longest(ctx, h, key) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// A — 미니게임 판 카드 맞춤(PC) 전수: 25종 × 설명 · 판(가장 긴) · 판 결과 · 최종 × 크기
+// A — 미니게임 판 카드 맞춤(PC) 전수: 20종(R141 — 숨긴 다섯 지움) × 설명 · 판(가장 긴) · 판 결과 · 최종 × 크기
 // ─────────────────────────────────────────────────────────────────────────────
 async function partA(ctx) {
   const { ROOT, sleep, record, touchDevice, snap } = ctx;
@@ -145,7 +145,7 @@ async function partA(ctx) {
   const only = process.env.R140_KEYS ? process.env.R140_KEYS.split(',') : null;
   const keys = sh.MINIGAMES.map((m) => m.key).filter((k) => sh.minigameSelectable(k)).filter((k) => !only || only.includes(k));
   const sizes = (process.env.R140_SIZES ?? 'pc,lap').split(',');
-  const snapKeys = (process.env.R140_SNAP ?? 'blackjack,angle,bingo').split(',');
+  const snapKeys = (process.env.R140_SNAP ?? 'blackjack,angle,order').split(',');
   const h = await mgHarness(ctx, 'r140a');
   const all = [];
   for (const key of keys) {

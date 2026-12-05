@@ -5,17 +5,13 @@ import { ANGLE_PLAY_MS } from './angle.js';
 import { OX_PLAY_MS } from './ox.js';
 import { ODDONE_PENALTY_MS } from './r053.js';
 import { TAP_PLAY_MS } from './r054.js';
-import { SONG_PLAY_MS, SONGYEAR_PLAY_MS } from './song.js';
-import { CHOICE_PLAY_MS, MANY_DEFAULT_SEC, MANY_PLAY_SEC, UNIQUE_PLAY_MS } from './topics.js';
+import { MANY_DEFAULT_SEC, MANY_PLAY_SEC, UNIQUE_PLAY_MS } from './topics.js';
 
 /** 설명 줄에 초가 나오는 게임 → 그 판 시간(초) */
 const PLAY_SEC: Record<string, number> = {
   ox: OX_PLAY_MS / 1000,
-  song: SONG_PLAY_MS / 1000,
-  songyear: SONGYEAR_PLAY_MS / 1000,
   many: MANY_PLAY_SEC,
   unique: UNIQUE_PLAY_MS / 1000,
-  choice: CHOICE_PLAY_MS / 1000,
   balance: BALANCE_PLAY_MS / 1000,
   angle: ANGLE_PLAY_MS / 1000,
   tap: TAP_PLAY_MS / 1000,

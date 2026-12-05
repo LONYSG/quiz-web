@@ -12,9 +12,11 @@
 //   ★★ R096 (D-353): song 새 칸(category · genre · titleKo · legend …) 받음 · status 'inactive'(넣지 않음 → DB active=false · 지우지 않음) ·
 //     안전장치 — --apply 에서 넣을 것이 0 인 게임이 하나라도 있으면 아무것도 쓰지 않고 exit 2(옛: 그 게임 활성 행 전부 쉬게 함 — 데이터 형식이 깨지면 노래가 통째로 빠졌다 · G061)
 //     dry-run 도 DB 를 읽기만 해서 "쉬게 될 것"(지금 활성인데 이번에 안 넣는 것)을 센다(연결 못 하면 그 줄만 빠진다)
+//   ★★★ R141 (찬종 12-06 숨긴 미니게임 다섯 지움): worldprice(빅맥지수)는 게임이 없다 — 읽지 · 넣지 않는다(파일 data/minigame/worldprice 는 그대로).
+//     --apply 마다 지운 게임(RETIRED_GAMES)의 DB 활성 행을 쉬게 한다(지우지 않는다 — 지난 판 기록 · 경험이 가리킨다) · minigame_products 는 건드리지 않는다
 //   [--allow-candidate]  candidate 도 넣는다 — ★ 검사 DB(quizweb_test · quizweb_dev) 또는 QUIZ_DEV_SERVER 만(실 quizweb 은 연결 전 exit 2 · topics-load 빗장 그대로)
 //
-// ★ 읽는 것: data/minigame/<game>/items*.json 전부(묶음 파일) + worldprice/products.json · 그림 assets/minigame/<game>/…
+// ★ 읽는 것: data/minigame/<game>/items*.json 전부(묶음 파일) · 그림 assets/minigame/<game>/…
 // ★ 형식 검사: docs/18 0~5절(g008-check 와 같은 규칙) — 모르는 칸 · 빠진 칸 · 숫자형 · 날짜 · id 꼴 · 게임별 규칙. 걸리면 그 항목 거부(목록)
 // ★ 넣는 것: status 'verified'(또는 이미 'loaded') 만 — candidate · rejected 는 넣지 않는다. 같은 id 는 갱신(멱등).
 //   payload = 파일 항목 그대로에서 verify 칸만 뺀 것. 그림은 bytea(minigame_images — 같은 그림 id 는 갱신).
@@ -38,13 +40,14 @@ const args = process.argv.slice(2);
 const APPLY = args.includes('--apply');
 const MARK = args.includes('--mark');
 const ALLOW_CANDIDATE = args.includes('--allow-candidate');
-const GAMES_ALL = ['price', 'worldprice', 'photo', 'estimate', 'which', 'photoyear', 'song', 'ox'];
-const GAMES = args.includes('--game') ? args[args.indexOf('--game') + 1].split(',') : GAMES_ALL;
+const GAMES_ALL = ['price', 'photo', 'estimate', 'which', 'photoyear', 'song', 'ox'];
+/** ★★★ R141 — 지운 미니게임의 항목 키(DB 행은 쉬게 둔다) */
+const RETIRED_GAMES = ['worldprice'];
+const GAMES = (args.includes('--game') ? args[args.indexOf('--game') + 1].split(',') : GAMES_ALL).filter((g) => !RETIRED_GAMES.includes(g));
 
 const COMMON = ['id', 'status', 'createdRound', 'sources', 'image', 'tags', 'verify'];
 const FIELDS = {
   price: ['name', 'brand', 'category', 'priceKrw', 'priceKind', 'priceAsOf', 'priceSources', 'bucket', 'note'],
-  worldprice: ['productId', 'targetCc', 'shownCc'],
   photo: ['answer', 'altAnswers', 'category', 'revealMode', 'explanation', 'difficulty'],
   estimate: ['kind', 'question', 'value', 'unit', 'displayDecimals', 'asOf', 'explanation'],
   which: ['kind', 'stem', 'a', 'b', 'answer', 'unit', 'margin', 'asOf'],
@@ -52,7 +55,7 @@ const FIELDS = {
   song: SONG_FIELDS,
   ox: OX_FIELDS,
 };
-const OPTIONAL = { estimate: ['note'], which: ['note', 'explanation'], price: [], photo: [], worldprice: [], photoyear: [], song: SONG_OPTIONAL, ox: OX_OPTIONAL };
+const OPTIONAL = { estimate: ['note'], which: ['note', 'explanation'], price: [], photo: [], photoyear: [], song: SONG_OPTIONAL, ox: OX_OPTIONAL };
 // ★ R084 — song 은 그림 칸이 없다(앨범 그림 = itunes.artworkUrl100 · 공개 때만) · ★ R085 ox 도(문장)
 const NO_IMAGE = new Set(['song', 'ox']);
 const commonOf = (g) => (NO_IMAGE.has(g) ? COMMON.filter((k) => k !== 'image') : COMMON);
@@ -92,7 +95,7 @@ function imageOf(g, img) {
 }
 
 /** 항목 형식 검사 — 문제 목록(빈 배열이면 통과) */
-function problems(g, it, products) {
+function problems(g, it) {
   const p = [];
   if (!new RegExp(`^${g}-\\d{4}$`).test(it.id ?? '')) p.push('id 꼴');
   for (const k of [...commonOf(g), ...FIELDS[g]]) if (it[k] === undefined) p.push(`칸 없음 ${k}`);
@@ -106,15 +109,6 @@ function problems(g, it, products) {
     if (!PRICE_CAT.includes(it.category)) p.push('category');
     if (!DATE.test(it.priceAsOf ?? '')) p.push('priceAsOf');
     if (typeof it.name !== 'string' || !it.name) p.push('name');
-  }
-  if (g === 'worldprice') {
-    const pr = products.get(it.productId);
-    if (!pr) p.push(`productId ${it.productId}`);
-    else {
-      const ccs = new Set(pr.rows.map((r) => r.cc));
-      if (it.targetCc === 'KR' || it.targetCc === 'EU' || !ccs.has(it.targetCc)) p.push(`targetCc ${it.targetCc}`);
-      if (!Array.isArray(it.shownCc) || it.shownCc.length !== 3 || !it.shownCc.includes('KR') || it.shownCc.includes(it.targetCc) || it.shownCc.some((c) => !ccs.has(c))) p.push('shownCc');
-    }
   }
   if (g === 'photo') {
     if (!PHOTO_CAT.includes(it.category)) p.push('category');
@@ -152,16 +146,6 @@ function problems(g, it, products) {
 const asOfOf = (g, it) => (g === 'price' ? it.priceAsOf : g === 'estimate' || g === 'which' ? it.asOf : null);
 
 // ── 읽기
-const products = new Map();
-const productImages = [];
-const pp = path.join(DATA_ROOT, 'worldprice/products.json');
-if (GAMES.includes('worldprice') && existsSync(pp)) {
-  for (const x of JSON.parse(readFileSync(pp, 'utf8')).products) {
-    products.set(x.productId, x);
-    const im = imageOf('worldprice', x.image);
-    if (im.image) productImages.push({ productId: x.productId, image: im.image });
-  }
-}
 const table = [];
 const rows = [];
 const rejected = [];
@@ -190,7 +174,7 @@ for (const g of GAMES) {
       }
       seen.add(it.id);
       if (!loadableStatus(it.status, ALLOW_CANDIDATE)) continue;
-      const pr = problems(g, it, products);
+      const pr = problems(g, it);
       if (pr.length) {
         rejected.push(`${it.id}: ${pr.join(' · ')}`);
         t.bad += 1;
@@ -250,7 +234,7 @@ if (ALLOW_CANDIDATE) {
 console.log(`[minigame-load] ${APPLY ? '★ 쓰기(--apply)' : 'dry-run (DB 를 쓰지 않는다)'} · DB ${dbNameOf(DB_URL)}${ALLOW_CANDIDATE ? ' · candidate 허용' : ''}`);
 console.log(`${pad('게임', 11)}${pad('파일', 14)}${pad('전체', 6)}${pad('verified', 9)}${pad('candidate', 10)}${pad('rejected', 9)}${pad('loaded', 7)}${pad('inactive', 9)}${pad('형식거부', 9)}${pad('그림없음', 9)}넣을 것`);
 for (const t of table) console.log(`${pad(t.game, 11)}${pad(t.files, 14)}${pad(t.total, 6)}${pad(t.verified, 9)}${pad(t.candidate, 10)}${pad(t.rejected, 9)}${pad(t.loaded ?? 0, 7)}${pad(t.inactive ?? 0, 9)}${pad(t.bad, 9)}${pad(t.noImage, 9)}${t.put}`);
-console.log(`합: 넣을 항목 ${rows.length} · 그림 ${new Set(rows.flatMap((r) => r.images.map((i) => i.imageId))).size + productImages.length} · 품목 ${products.size}`);
+console.log(`합: 넣을 항목 ${rows.length} · 그림 ${new Set(rows.flatMap((r) => r.images.map((i) => i.imageId))).size}`);
 if (rejected.length) console.log(`형식 거부 ${rejected.length}:\n  ${rejected.join('\n  ')}`);
 if (noImage.length) console.log(`그림 파일 없음(건너뜀) ${noImage.length}:\n  ${noImage.join('\n  ')}`);
 
@@ -315,17 +299,6 @@ try {
       [im.imageId, im.mime, im.width, im.height, im.bytes, readFileSync(im.file), im.license, im.attribution, im.sourceUrl],
     );
   };
-  for (const pi of productImages) await putImage(pi.image);
-  for (const [pid, x] of products) {
-    const { image, ...payload } = x;
-    void image;
-    const im = productImages.find((p) => p.productId === pid);
-    await db.query(
-      `INSERT INTO minigame_products (product_id, payload, image_id, as_of, fx_as_of) VALUES ($1,$2,$3,$4,$5)
-       ON CONFLICT (product_id) DO UPDATE SET payload=EXCLUDED.payload, image_id=EXCLUDED.image_id, as_of=EXCLUDED.as_of, fx_as_of=EXCLUDED.fx_as_of, loaded_at=now()`,
-      [pid, payload, im?.image.imageId ?? null, x.asOf, x.fxAsOf],
-    );
-  }
   for (const r of rows) {
     for (const im of r.images) await putImage(im);
     await db.query(
@@ -340,7 +313,10 @@ try {
   // 이번에 넣지 않은 항목(파일에서 빠짐 · verified 아님) → 쉬게 한다(지우지 않는다)
   // ★ R096 — 쉬게 할 대상은 파일이 있는 게임만(OFF_GAMES) · 파일 status inactive 항목도 여기서 쉬게 된다(지우지 않는다)
   const off = await db.query(`UPDATE minigame_items SET active=false WHERE game = ANY($1) AND active AND NOT (item_id = ANY($2)) RETURNING item_id, game`, [OFF_GAMES, putIds]);
+  // ★★★ R141 — 지운 게임(빅맥지수)의 활성 행을 쉬게 한다(지우지 않는다 · 다시 돌려도 0)
+  const retired = await db.query(`UPDATE minigame_items SET active=false WHERE game = ANY($1) AND active RETURNING item_id`, [RETIRED_GAMES]);
   await db.query('COMMIT');
+  if (retired.rowCount) console.log(`[retired] 지운 게임 ${RETIRED_GAMES.join(' · ')} 활성 ${retired.rowCount} → 쉼(지우지 않음)`);
   const after = await db.query(`SELECT game, count(*)::int n FROM minigame_items WHERE active GROUP BY game ORDER BY game`);
   const imgs = await db.query(`SELECT count(*)::int n, coalesce(sum(bytes),0)::bigint b FROM minigame_images`);
   console.log(`[apply] 넣음 ${rows.length} · 쉬게 함 ${off.rowCount} · 활성 ${after.rows.map((x) => `${x.game} ${x.n}`).join(' · ')} · 그림 ${imgs.rows[0].n}장 ${(Number(imgs.rows[0].b) / 1048576).toFixed(1)}MB`);

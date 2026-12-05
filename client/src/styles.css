@@ -1524,7 +1524,6 @@ button.primary kbd {
   }
 }
 
-
 /* ★ R033 — 결과 화면 우승자 */
 .champion {
   display: flex;
@@ -2351,14 +2350,12 @@ button.skip-btn.voted {
     margin-top: auto;
   }
 
-
 /* ★ R035 — 넓은 화면의 방에서는 아래 여백을 없앴으므로 토스트를 입력 줄 위로 띄운다.
    ★ 채팅 입력창(= 답안 입력)을 가리지 않는다 (D-032 겹침 검사가 그대로 잰다) */
 /* ★ R050 — 옛 @media (min-width: 1000px) → PC UI (html.ui-pc · uiMode.ts) */
   :where(.ui-pc) body:has(.room) .toast-layer{
     bottom: 84px;
   }
-
 
 /* =============================================================================
    ★★★ R038 — 플레이 피드백 (참여자 칸 글자 · 시간 막대 · 세레머니 · 뒷북 · 모바일)
@@ -2530,7 +2527,6 @@ button {
     font-size: 0.98rem;
   }
 
-
 /* ★ R038 — 모바일 전용 접속 종료자 내보내기 줄 (넓은 화면에서는 참여자 칸에 있으므로 숨긴다) */
 .mobile-kick {
   display: none;
@@ -2648,7 +2644,6 @@ body {
     font-size: 1rem;
   }
 
-
 /* ── ★ R039 B — 로그인 안내 (회원가입 먼저) */
 .join-hint {
   margin: 0 0 12px;
@@ -2761,7 +2756,6 @@ body {
   :where(.ui-mobile) .ceremony-msg:last-child{
     font-size: 1.3rem;
   }
-
 
 /* ── ★ R039 (스크린샷 검수) — 모바일: 채팅이 남는 높이를 채운다 (화면 아래가 비지 않게). 넘치면 화면 스크롤 하나 */
 /* ★ R050 — 옛 @media (max-width: 999px) → 모바일 UI (html.ui-mobile · uiMode.ts) */
@@ -3080,7 +3074,6 @@ img.emoji {
     padding-bottom: 4px;
   }
 
-
 /* ── R039 E 검수 — 모바일 고르기 창이 오른쪽으로 넘침 (버튼 기본 최소 폭·안쪽 여백이 칸을 밀었다) */
 .emoji-slots {
   grid-template-columns: repeat(10, minmax(0, 1fr));
@@ -3353,7 +3346,6 @@ button.skip-btn {
     overflow-y: auto;
     z-index: 80;
   }
-
 
 /* C-4 — 모바일 맞춤 글자 (Lobby 가 --qs 를 0.75~1 로 정한다). 스크롤 대신 글자를 줄인다 */
 /* ★ R050 — 옛 @media (max-width: 999px) → 모바일 UI (html.ui-mobile · uiMode.ts) */
@@ -3889,7 +3881,6 @@ button.people-row.pickable:focus-visible {
     font-size: calc(1.05rem * var(--qs, 1) * var(--ex, 1));
     max-height: calc(1.05rem * var(--qs, 1) * 1.55 * var(--explain-lines));
   }
-
 
 /* =============================================================================
    ★★★ R043 — 공통 부품 (재사용: 팝업 머리 줄 · ✕ · 로딩 버튼 · 확인 버튼 색)
@@ -4446,7 +4437,6 @@ button.primary.tone-warn {
     top: 52px;
   }
 
-
 /* =============================================================================
    ★★★ R045 A — 이모티콘은 어떤 글자도 가리지 않는다 (건우: "아직도 경험 수를 가린다. 흰색 박스가 침범한다")
    ★ 원인(그림 · 0.1초): 참여자 칸(세로 flex)에 이모티콘이 들어오면 자리를 더 달라고 하고, 경험률 줄(R043 에 overflow:hidden)이
@@ -4906,7 +4896,6 @@ button.primary.tone-warn {
   :where(.ui-mobile) .special-layer{
     gap: 8px;
   }
-
 
 /* =============================================================================
    ★★★ R050 — 질문 · 힌트 복사 막기 (noCopy.ts) · 기기 표시 🖥/📱 (DeviceIcon · uiMode.ts)
@@ -6014,23 +6003,7 @@ button.primary.tone-warn {
   font-weight: 800;
   color: var(--accent);
 }
-/* 빅맥 — 보여 준 나라 */
-.wp-shown {
-  list-style: none;
-  margin: 6px 0;
-  padding: 0;
-  display: grid;
-  gap: 4px;
-}
-.wp-shown li {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 6px 10px;
-  border-radius: 10px;
-  background: var(--surface-2);
-  font-weight: 800;
-}
+
 /* 사진 */
 .photo-frame {
   position: relative;
@@ -6232,55 +6205,9 @@ button.primary.tone-warn {
 .which-reveal {
   grid-template-columns: minmax(0, 1fr);
 }
-.wp-reveal {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-}
-.wp-minmax {
-  font-size: 0.85rem;
-  font-weight: 800;
-}
-.wp-table {
-  list-style: none;
-  margin: 0;
-  padding: 4px;
-  max-height: 260px;
-  overflow-y: auto;
-  border-radius: 12px;
-  background: var(--surface-2);
-  font-size: 0.82rem;
-}
-.wp-table li {
-  display: grid;
-  grid-template-columns: 2.4em minmax(0, 1fr) auto;
-  gap: 6px;
-  padding: 2px 6px;
-  border-radius: 6px;
-}
-.wp-table li.major {
-  font-weight: 800;
-}
-.wp-table li.major .wp-country::after {
-  content: ' ★';
-  color: var(--accent);
-  font-size: 0.8em;
-}
-.wp-table li.kr {
-  background: color-mix(in srgb, var(--accent) 16%, transparent);
-}
-.wp-table li.target {
-  background: var(--ok-soft);
-  color: var(--ok);
-  font-weight: 900;
-}
-.wp-table li.eu .wp-country {
-  font-style: italic;
-}
-.wp-rank {
-  color: var(--text-dim);
-}
+
 :where(.ui-mobile) .quiz-q,
-:where(.ui-mobile) .quiz-reveal,
-:where(.ui-mobile) .wp-reveal {
+:where(.ui-mobile) .quiz-reveal {
   grid-template-columns: minmax(0, 1fr);
 }
 :where(.ui-mobile) .quiz-pic {
@@ -7655,11 +7582,7 @@ button.profile-photo {
   overflow-wrap: anywhere;
   text-overflow: clip;
 }
-.wp-reveal .quiz-name,
-.wp-reveal > div > p.dim,
-.wp-minmax > span {
-  white-space: nowrap;
-}
+
 /* ★ R094 (D-351 · #123) — 번개손 결과 아래 줄: 칸이 좁으면 덩이(이름 · / 사유) 사이에서 먼저 줄바꿈 · 그래도 넘치면 어절에서 */
 .rx-result > p.rx-who {
   display: flex;
@@ -7673,14 +7596,7 @@ button.profile-photo {
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
-.wp-reveal > div {
-  min-width: 0;
-}
-.wp-reveal .quiz-name,
-.wp-reveal > div > p.dim {
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
+
 .lab-scene {
   max-width: clamp(900px, 58vw, 1500px);
 }
@@ -9471,58 +9387,12 @@ button.preset.shake {
   font-size: 0.85rem;
 }
 /* ★ R099 — 옛 겹치면 무효 공개 줄(답 하나 · +1 / 겹침 · 0) 꼴은 지웠다 — 이제 많이 말하기 공개 줄(.many-people) 그대로 */
-.choice-q {
-  margin: 4px 0;
-  font-size: 1.1rem;
-  font-weight: 700;
-  text-align: center;
-  word-break: keep-all;
-}
+
 .choice-cat {
   font-size: 0.75rem;
   vertical-align: middle;
 }
-.choice-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  width: 100%;
-}
-.choice-opt {
-  position: relative;
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  justify-content: center;
-  min-height: 52px;
-  padding: 8px 10px;
-  border-radius: 14px;
-  background: var(--surface-2);
-  border: 3px solid transparent;
-  font: inherit;
-  font-weight: 800;
-  color: inherit;
-  text-align: center;
-  word-break: keep-all;
-  cursor: pointer;
-}
-.choice-opt:disabled {
-  cursor: default;
-}
-.choice-opt.picked {
-  border-color: var(--accent);
-}
-.choice-opt.other {
-  opacity: 0.55;
-}
-.choice-opt.answer {
-  border-color: var(--ok);
-  background: var(--ok-soft);
-}
-.choice-opt.wrong {
-  border-color: var(--bad);
-  border-style: dashed;
-}
+
 .choice-key {
   position: absolute;
   top: 4px;
@@ -9530,48 +9400,10 @@ button.preset.shake {
   font-size: 0.8rem;
   color: var(--text-dim);
 }
-.choice-answers {
-  margin: 6px 0 0;
-  padding-left: 1.6em;
-  display: grid;
-  gap: 2px;
-  max-height: 132px;
-  overflow-y: auto;
-  font-size: 0.85rem;
-  text-align: left;
-}
-.choice-answers li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 8px;
-}
-.choice-answers li.bad .choice-a-a::after {
-  content: ' ✗';
-  color: var(--bad);
-}
-.choice-answers li.ok .choice-a-a::after {
-  content: ' ✓';
-  color: var(--ok);
-}
-.choice-a-q {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--text-dim);
-}
-.choice-a-a {
-  flex: none;
-}
+
 @media (max-width: 520px) {
-  .choice-grid {
-    gap: 6px;
-  }
-  .choice-opt {
-    min-height: 46px;
-    font-size: 0.95rem;
-  }
-  .many-people li {
+
+.many-people li {
     grid-template-columns: auto 1fr;
   }
   .many-people li .topic-chips {
@@ -9651,82 +9483,7 @@ button.preset.shake {
 .order-year {
   font-weight: 900;
 }
-.bingo-board {
-  display: grid;
-  gap: 5px;
-  width: min(420px, 100%);
-  margin: 4px auto;
-}
-.bingo-cell {
-  position: relative;
-  aspect-ratio: 1.35;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 3px;
-  border-radius: 10px;
-  background: var(--surface-2);
-  border: 2px solid transparent;
-  font: inherit;
-  font-size: 0.82rem;
-  font-weight: 800;
-  line-height: 1.15;
-  color: inherit;
-  text-align: center;
-  word-break: keep-all;
-  overflow: hidden;
-  cursor: pointer;
-}
-.bingo-cell:disabled {
-  cursor: default;
-  opacity: 1;
-}
-.bingo-cell.empty {
-  border-style: dashed;
-  border-color: color-mix(in srgb, var(--text-dim) 40%, transparent);
-  background: transparent;
-}
-.bingo-cell.on {
-  background: var(--ok-soft);
-  border-color: var(--ok);
-}
-.bingo-cell.picked {
-  border-color: var(--accent);
-}
-.bingo-label {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.bingo-check {
-  position: absolute;
-  top: 1px;
-  right: 4px;
-  font-size: 0.75rem;
-  color: var(--ok);
-}
-.bingo-band {
-  list-style: none;
-  margin: 2px 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 12px;
-  justify-content: center;
-  font-size: 0.85rem;
-}
-.bingo-new {
-  margin: 0;
-  text-align: center;
-  font-weight: 900;
-  color: var(--accent);
-}
-.bingo-left {
-  margin: 0;
-  text-align: center;
-  font-size: 0.85rem;
-}
+
 @media (max-width: 520px) {
   .order-cards {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -9734,10 +9491,7 @@ button.preset.shake {
   .order-card {
     min-height: 64px;
   }
-  .bingo-cell {
-    font-size: 0.72rem;
-    aspect-ratio: 1.15;
-  }
+
 }
 
 /* =============================================================================
@@ -9770,7 +9524,6 @@ button.preset.shake {
   font-size: 0.85rem;
 }
 
-
 /* =============================================================================
    ★★★ R083 — 캐치마인드 (D-340) — 판 자리 = 정사각 캔버스 · 채팅 높이를 줄여 자리 확보(찬종 ⑵)
    캔버스 바탕은 모든 테마에서 흰색(색 4 가 늘 같은 뜻) · 상태는 글자 + 기호(✓ 맞힘 · ✎ 출제자 — D-324)
@@ -9782,9 +9535,7 @@ button.preset.shake {
 /* 옆 기둥(PC) — 도구 2열 · 맞힌 사람 세로
    ★ R095 — 색 팝업이 기둥 밖(그림 위)으로 나와야 해서 기둥은 overflow 보임 · 긴 목록(맞힌 사람)만 제 칸에서 밀린다 · 도구 한 줄 5칸이라 124 → 168px */
 
-
 /* ★ R089 — 6칸 격자 · ★ R095 — 도구 줄(아이콘 4 + 색 점) · 굵기 · 되돌리기 줄 = 한 줄씩 · 힌트 = 2칸씩 */
-
 
 /* ★ R101 — 포기(출제자 · 힌트 아래 한 줄 · 기존 도구 버튼 꼴 + 주의 색 글자) */
 
@@ -9937,7 +9688,6 @@ button.preset.shake {
   width: 28px;
 }
 
-
 :where(.ui-mobile) .room[data-state='DRAW'] .draw-color-pop .draw-palette {
   grid-template-columns: repeat(6, 1fr);
   flex: none;
@@ -9981,9 +9731,7 @@ button.preset.shake {
   gap: 4px;
   font-weight: 700;
 }
-.song-sound-help {
-  font-size: 0.85rem;
-}
+
 .song-vol {
   display: inline-flex;
   align-items: center;
@@ -9999,13 +9747,7 @@ button.preset.shake {
   text-align: right;
   font-size: 0.8rem;
 }
-.song-ask {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  flex-wrap: wrap;
-}
+
 .song-parts {
   display: flex;
   justify-content: center;
@@ -10035,35 +9777,7 @@ button.preset.shake {
   font-weight: 900;
   color: var(--accent);
 }
-.song-reveal {
-  display: grid;
-  gap: 6px;
-  justify-items: center;
-  width: 100%;
-}
-.song-card {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  max-width: 100%;
-  padding: 8px 14px 8px 8px;
-  border-radius: 14px;
-  background: var(--surface-2);
-}
-.song-art {
-  flex: none;
-  width: 120px;
-  height: 120px;
-  border-radius: 10px;
-  object-fit: cover;
-  background: var(--surface);
-}
-.song-art.none {
-  display: grid;
-  place-items: center;
-  font-size: 2.4rem;
-  color: var(--text-dim);
-}
+
 .song-meta {
   min-width: 0;
   display: grid;
@@ -10072,64 +9786,28 @@ button.preset.shake {
 .song-meta p {
   margin: 0;
 }
-.song-title {
-  font-size: 1.3rem;
-  font-weight: 900;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
-}
+
 .song-artist {
   font-size: 1.05rem;
   font-weight: 700;
 }
-.song-year {
-  font-size: 1.1rem;
-  font-weight: 800;
-  color: var(--accent);
-}
+
 .song-credit {
   font-size: 0.75rem;
 }
-.song-mine {
-  margin: 0;
-  font-weight: 700;
-}
-.song-mine.ok {
-  color: var(--ok);
-}
-.song-skipped {
-  margin: 0;
-  font-weight: 700;
-  text-align: center;
-}
+
 [data-theme='office'] .song-part.ok {
   border-width: 2px;
 }
-[data-theme='office'] .song-art {
-  filter: grayscale(1);
-}
+
 @media (max-width: 520px) {
-  .song-art {
-    width: 84px;
-    height: 84px;
-  }
-  .song-title {
-    font-size: 1.1rem;
-  }
-  .song-card {
-    gap: 10px;
-  }
-  .song-vol input[type='range'] {
+
+.song-vol input[type='range'] {
     width: 80px;
   }
 }
 @media (max-width: 520px) {
-  /* ★ R084 그림 — 360 에서 도움말이 버튼 옆에 두 줄로 → 버튼 · 볼륨 한 줄 + 도움말 아래 한 줄 */
-  .song-sound-help {
-    order: 3;
-    flex-basis: 100%;
-    text-align: center;
-  }
+
 }
 
 /* =============================================================================
@@ -10341,7 +10019,6 @@ button.preset.shake {
 
 /* ★ R088 — 캐치마인드 공개 난이도(작게) */
 
-
 /* ★ R090 (D-347) — 제시어 주제 고르기(라이어 · 캐치마인드) — 접히는 한 묶음 · 화면을 밀지 않게 목록은 높이 상한 */
 .topic-pick {
   margin: 4px 0 0;
@@ -10542,7 +10219,6 @@ button.preset.shake {
 /* 결과 — 곡별 한 줄 */
 
 /* ★★★ R135 L-2 (gpt 2 — 닉네임 10자 + 응답 시간이 폭을 다 써 곡명 · 가수명이 일찍 잘림) — 정답자 칸은 폭의 36% 까지 · 이름 위 · 시간 아래 두 줄 */
-
 
 /* ★★ R099 — 사무실 테마의 "장식 0" 규칙(*:not(.mg-card) { background-image: none · filter: none !important })이
    가림막 그라데이션 · 흑백 필터를 지워 **표지가 처음부터 다 보였다**(R096 부터) → 같은 !important 로 되살린다(이 규칙이 뒤에 있어 이긴다) ·
@@ -11871,7 +11547,6 @@ button.pop-back {
 .vote-check { display: inline-block; width: 1.1em; margin-left: 2px; text-align: center; visibility: hidden; flex: 0 0 auto; }
 .vote-check.on { visibility: visible; }
 
-
 /* ★★★ R135 H — 같이 하기 문제 카드 맨 아래 줄(문제 중 · 정답 공개 같은 자리 · 같은 높이 40) */
 .action-bar.q-foot {
   flex-wrap: nowrap;
@@ -11947,9 +11622,6 @@ button.pop-back {
   display: flex;
   flex-direction: column;
 }
-
-
-
 
 /* =============================================================================
    ★★ R134 B · C — 미니게임 판 휴대폰 틀 하나(브리프 B-2 "판 25가지에 같은 틀이 있으면 틀에서 한 번에" · 찬종 11-25 "뒤에서 덧대지 말고 원천에서")
@@ -12044,29 +11716,7 @@ button.pop-back {
   display: flex;
   flex-direction: column;
 }
-:where(.ui-mobile) .room[data-state='MINIGAME'] .mg-final > :is(.ox-answers, .choice-answers, .which-summary) {
-  flex: 0 1 auto;
-  min-height: 48px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-/* 빙고 — 판(칸 격자)이 남는 높이를 받는다: 낮으면 칸이 낮아지고(40 까지) · 높으면 정사각까지 */
-:where(.ui-mobile) .room[data-state='MINIGAME'] .bingo-stage .bingo-board,
-:where(.ui-mobile) .room[data-state='MINIGAME'] .bingo-reveal .bingo-board {
-  flex: 1 1 0;
-  min-height: calc(var(--n, 4) * 40px + (var(--n, 4) - 1) * 5px);
-  max-height: min(420px, 100cqw - 2 * var(--pad-card));
-  grid-template-rows: repeat(var(--n, 4), minmax(0, 1fr));
-  margin-block: 0;
-}
-:where(.ui-mobile) .room[data-state='MINIGAME'] .bingo-reveal {
-  display: flex;
-  flex-direction: column;
-}
-:where(.ui-mobile) .room[data-state='MINIGAME'] .bingo-board .bingo-cell {
-  aspect-ratio: auto;
-  min-height: 0;
-}
+
 /* 많이 말하기 · 겹치면 무효 — 판 중에 내 답 목록이 아래로 자라므로 위에 붙인다(가운데로 두면 목록이 위아래로 흔들린다) */
 :where(.ui-mobile) .room[data-state='MINIGAME'] .center-main > .mg-card > .mg-head + .topic-stage {
   margin-top: 0;
@@ -12128,12 +11778,7 @@ button.pop-back {
   display: flex;
   flex-direction: column;
 }
-:where(.ui-mobile) .room[data-state='MINIGAME'] .mg-result :is(.many-people, .order-answer, .wp-table, .topic-missed) {
-  flex: 0 1 auto;
-  min-height: 48px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
+
 /* ── R134 B — 판 진행: 낮은 판 칸(높이 560 아래)에서만 */
 @container mg (max-height: 560px) {
   .quiz-stage {
@@ -12145,21 +11790,17 @@ button.pop-back {
     gap: 2px;
   }
   /* 사진 공개(사진 이름 · 사진 몇 년도 · 얼마게요 …)도 낮은 판에서는 그림 옆에 글 */
-  .room[data-state='MINIGAME'] .mg-card .mg-result > .quiz-reveal:not(.wp-reveal) {
+  .room[data-state='MINIGAME'] .mg-card .mg-result > .quiz-reveal {
     flex-direction: row;
     align-items: center;
     gap: 10px;
   }
-  .room[data-state='MINIGAME'] .mg-card .mg-result > .quiz-reveal:not(.wp-reveal) > :first-child {
+  .room[data-state='MINIGAME'] .mg-card .mg-result > .quiz-reveal > :first-child {
     flex: none;
   }
-  .room[data-state='MINIGAME'] .mg-card .mg-result > .quiz-reveal:not(.wp-reveal) > :not(:first-child) {
+  .room[data-state='MINIGAME'] .mg-card .mg-result > .quiz-reveal > :not(:first-child) {
     flex: 1 1 0;
     min-width: 0;
-  }
-  /* 빙고 채우기 — 기본 안내 글("남이 많이 고를 …")은 낮은 판에서 뺀다(안내 단계 규칙 줄에 같은 뜻 · 브리프 B-1 ① 설명 글은 안내로) · 맞음/틀림 알림은 그대로 */
-  .room[data-state='MINIGAME'] .bingo-stage .quiz-num-help.topic-fb.dim {
-    display: none;
   }
   /* 안내(규칙) — 낮은 판에서는 그림을 왼쪽 작은 칸에 두고 글을 옆에(PC 꼴 · 위아래로 쌓으면 노래 판은 소리 띠까지 더해 37px 넘쳤다 · 좁힌 그림 칸에서 "퀴즈류" 딱지가 두 줄로 꺾였다) */
   .room[data-state='MINIGAME'] .mg-card .mg-rules {
@@ -12223,20 +11864,12 @@ button.pop-back {
   width: min(100%, 420px, calc(100cqh - 90px));
   margin-inline: auto;
 }
-/* 객관식 — 보기 사이 8(docs/26 5절) */
-:where(.ui-mobile) .room[data-state='MINIGAME'] .choice-grid {
-  gap: 8px;
-}
+
 /* 순서대로 카드 — 앱 기본 button 의 margin-top 14 가 카드마다 붙어 있었다(R118 ⓪ 과 같은 원인) */
 :where(.ui-mobile) .room[data-state='MINIGAME'] .order-stage .order-card {
   margin: 0;
 }
-/* 객관식 순위 — 문항별 내 답의 질문 글은 휴대폰에서 줄을 바꿔 다 보인다(… 로 자르지 않음 · 목록은 그 칸 안에서) */
-:where(.ui-mobile) .room[data-state='MINIGAME'] .choice-answers .choice-a-q {
-  white-space: normal;
-  overflow: visible;
-  text-overflow: clip;
-}
+
 /* ── ★★ R134 C — 보통 휴대폰(390×844 등)에서 판이 채팅보다 작던 판: 판 칸이 커진 만큼 **내용**이 커진다(글자 · 단추 · 그림 — 빈 칸만 늘리지 않는다)
    식 = 판 칸 높이(cqh)에서 다른 줄 몫을 뺀 값 · 아래 끝 = 지금 크기(낮은 휴대폰은 그대로) · 위 끝 = 정해 둔 최대 */
 :where(.ui-mobile) .room[data-state='MINIGAME'] .ox-btn {
@@ -12248,10 +11881,7 @@ button.pop-back {
 :where(.ui-mobile) .room[data-state='MINIGAME'] .ox-statement:not(.small) {
   font-size: clamp(1.2rem, 3.4cqh, 1.6rem);
 }
-:where(.ui-mobile) .room[data-state='MINIGAME'] .choice-opt {
-  min-height: clamp(52px, calc((100cqh - 220px) / 2.6), 130px);
-  font-size: clamp(1rem, 2.8cqh, 1.35rem);
-}
+
 :where(.ui-mobile) .room[data-state='MINIGAME'] .quiz-stage .quiz-num-input {
   min-height: clamp(44px, 8cqh, 64px);
 }
@@ -12948,21 +12578,7 @@ button.send-btn.liar-send { background: var(--accent-2); border-color: var(--acc
   width: clamp(56px, calc(var(--mg-fit) - 296px), 220px);
   height: clamp(56px, calc(var(--mg-fit) - 296px), 220px);
 }
-/* 빙고 판 — 칸 격자가 남는 높이를 받는다(낮으면 칸이 낮아지고 40 까지 — 휴대폰과 같은 꼴) */
-:where(.ui-pc) .room[data-state='MINIGAME'] :is(.bingo-stage, .bingo-reveal) .bingo-board {
-  grid-template-rows: repeat(var(--n, 4), minmax(0, 1fr));
-  max-height: max(calc(var(--n, 4) * 40px + (var(--n, 4) - 1) * 5px), calc(var(--mg-fit) - 258px));
-}
-:where(.ui-pc) .room[data-state='MINIGAME'] :is(.bingo-stage, .bingo-reveal) .bingo-board .bingo-cell {
-  aspect-ratio: auto;
-  min-height: 0;
-}
-/* 긴 답 목록은 그 칸 안에서(칸 안 스크롤 — docs/27 §1) */
-:where(.ui-pc) .room[data-state='MINIGAME'] .mg-result :is(.many-people, .order-answer, .wp-table, .topic-missed) {
-  max-height: max(64px, calc(var(--mg-fit) - 212px));
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
+
 /* 블랙잭 판 — 예산이 모자라 여백을 줄인 때(fit-tight): 딜러 · 나 를 한 줄씩(휴대폰과 같은 꼴 · 글자 크기는 PC 그대로) · 패는 예산만큼(비율 유지 · 바닥 = 휴대폰 크기) */
 :where(.ui-pc) .room.fit-tight[data-state='MINIGAME'] .bj-stage { gap: 8px; }
 :where(.ui-pc) .room.fit-tight[data-state='MINIGAME'] .bj-felt { padding: 8px 12px; gap: 6px; }
@@ -12987,7 +12603,6 @@ button.send-btn.liar-send { background: var(--accent-2); border-color: var(--acc
 :where(.ui-pc) .room[data-state='MINIGAME'] .mg-card .img-wrap.box-ratio {
   width: min(100%, calc(max(56px, var(--img-maxh, 240px) - var(--fit-cut, 0px)) * var(--arn, 1.3333)));
 }
-:where(.ui-pc) .room.fit-tight[data-state='MINIGAME'] .wp-shown { margin: 4px 0; gap: 3px; }
 
 /* =============================================================================
    ★★★ R140 B — PC 캐치마인드: 참여자 칸 = 퀴즈 · 라이어 · 노래와 같은 칸 폭(.stage 기본 clamp(190px, 15vw, 300px) — 옛 R087 · R139 의 캐치만 좁힌 120 → 150 덧댐을 지움)
