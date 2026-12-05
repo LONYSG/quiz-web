@@ -124,7 +124,7 @@ const RESULT_JS = `JSON.stringify((() => {
   const ch = document.querySelector('.result-card .champion');
   const nicks = [...document.querySelectorAll('.result-card .ranking li .nick, .result-card .ranking li .name')].map((n) => ({ t: n.innerText, lines: Math.round(n.getBoundingClientRect().height / (parseFloat(getComputedStyle(n).lineHeight) || 20)), clip: n.scrollWidth > n.clientWidth + 1, ell: /…/.test(n.innerText) }));
   const se = document.scrollingElement;
-  const rc = document.querySelector('.result-card'); const kids = rc ? [...rc.children].map((k) => (k.className || k.tagName).toString().split(' ')[0] + ':' + Math.round(k.getBoundingClientRect().height)) : []; const chatH = Math.round(document.querySelector('.chat-card')?.getBoundingClientRect().height ?? 0); const room = document.querySelector('.room'); return { kids, chatH, cls: room?.className ?? '', qs: room?.dataset.qs, rows: rs.length, vis: vis.length, champ: ch ? (ch.innerText || '').replace(/\\s+/g, ' ').slice(0, 80) : null, champH: ch ? Math.round(ch.getBoundingClientRect().height) : 0, nickBad: nicks.filter((n) => n.lines > 1 || n.clip || n.ell).map((n) => n.t), sh: se.scrollHeight, ih: innerHeight, ok: se.scrollHeight <= innerHeight + 1 && se.scrollWidth <= innerWidth + 1, chatLines: document.querySelector('.room')?.dataset.fitLines ?? '' };
+  const rc = document.querySelector('.result-card'); const kids = rc ? [...rc.children].map((k) => (k.className || k.tagName).toString().split(' ')[0] + ':' + Math.round(k.getBoundingClientRect().height)) : []; const chatH = Math.round(document.querySelector('.chat-card')?.getBoundingClientRect().height ?? 0); const room = document.querySelector('.room'); return { kids, chatH, cls: room?.className ?? '', qs: room?.dataset.qs, rows: rs.length, vis: vis.length, champ: ch ? (ch.innerText || '').replace(/\\s+/g, ' ').slice(0, 80) : null, champH: ch ? Math.round(ch.getBoundingClientRect().height) : 0, two: getComputedStyle(document.querySelector('.result-card .ranking') ?? document.body).gridTemplateColumns.split(' ').length > 1, nickBad: nicks.filter((n) => n.lines > (getComputedStyle(document.querySelector('.result-card .ranking') ?? document.body).gridTemplateColumns.split(' ').length > 1 ? 2 : 1) || n.clip || n.ell).map((n) => n.t), sh: se.scrollHeight, ih: innerHeight, ok: se.scrollHeight <= innerHeight + 1 && se.scrollWidth <= innerWidth + 1, chatLines: document.querySelector('.room')?.dataset.fitLines ?? '' };
 })())`;
 
 async function realAnswer(BASE, withPg, payload) {
@@ -191,7 +191,7 @@ export async function partE1(ctx) {
       const m = JSON.parse(await H.evaluate(RESULT_JS));
       await snap(H, `e1-result-${mode}-${TAG()}-${sz.n}`);
       const ok = m.ok && m.rows >= 10 && m.vis >= 10 && !!m.champ && m.nickBad.length === 0;
-      rows.push(`| ${mode === 'song' ? '노래' : '퀴즈'} | ${sz.w}×${sz.h} | ${m.champ ? `${m.champ.slice(0, 40)}(${m.champH}px)` : '없음 ✗'} | ${m.vis}/${m.rows} | ${m.nickBad.length ? m.nickBad.join(', ') : '0'} | ${m.ok ? '0' : `+${m.sh - m.ih}`} |`);
+      rows.push(`| ${mode === 'song' ? '노래' : '퀴즈'} | ${sz.w}×${sz.h}${m.two ? ' (순위 두 줄)' : ''} | ${m.champ ? `${m.champ.slice(0, 40)}(${m.champH}px)` : '없음 ✗'} | ${m.vis}/${m.rows} | ${m.nickBad.length ? m.nickBad.join(', ') : '0'} | ${m.ok ? '0' : `+${m.sh - m.ih}`} |`);
       if (!ok) fails.push({ mode, sz: sz.n, m });
     }
     await touchDevice(H, 1280, 720, false);
@@ -491,4 +491,33 @@ export async function partB(ctx) {
   table(ROOT, 'b', rows);
   dump(ROOT, 'b', fails);
   record(`★★★ R140 B PC 참여자 칸 닉네임 ≤ ${maxLinesOk}줄 · 잘림 0 · 입력칸 한글 ≥ 12 · 그림판 ≥ 420(1280×720) · PC 채팅 ≥ 6줄 · 스크롤 0 (나쁜 칸 ${fails.length})`, fails.length === 0, JSON.stringify(fails.slice(0, 4)).slice(0, 1500));
+}
+
+// D-1 ② — 노래 판 0% PC 표지: 맞춤(--fit-cut)이 지금 내용보다 많이 줄인 채 남는가(재기만)
+export async function partSongCover(ctx) {
+  const { browser, BASE, sleep, newPage, signUp, touchDevice, record } = ctx;
+  const { sockBot } = await import('./ui-check-r139.mjs');
+  const stamp = Date.now().toString(36).slice(-3);
+  const M = await sockBot(ctx, `sc${stamp}`, `표지${stamp}`);
+  const room = await new Promise((r) => { M.once('room.state', (st) => r(st.room)); M.emit('room.create', { title: 'R140 표지', kind: 'quiz', maxPlayers: 8 }); });
+  const H = await newPage(browser, 'r140sc', true);
+  await touchDevice(H, 1280, 720, false);
+  await signUp(H, `scp${stamp}`, `보는${stamp}`);
+  await H.goto(`${BASE}/r/${room.code}`);
+  await H.waitFor("document.querySelector('.stage') !== null", 10000);
+  M.emit('lobby.updateSettings', { mode: 'song', minigameOnly: false, minigames: false, songCount: 5, questionCount: 5 });
+  await sleep(500);
+  M.emit('game.start', {});
+  await H.waitFor("document.querySelector('[data-song-cover]') !== null", 20000);
+  const J = "JSON.stringify((() => { const r = document.querySelector('.room'); const c = document.querySelector('[data-song-cover]'); const log = document.querySelector('.center > .chat-card .chat-log'); return { cut: r?.dataset.fitCut, lines: r?.dataset.fitLines, over: r?.dataset.fitOver, tight: r?.classList.contains('fit-tight'), cover: Math.round(c?.getBoundingClientRect().width ?? 0), chatLog: Math.round(log?.clientHeight ?? 0), card: Math.round(document.querySelector('.center-main')?.getBoundingClientRect().height ?? 0) }; })())";
+  const out = [];
+  for (const t of [300, 1500, 4000]) { await sleep(t); out.push(['t' + t, JSON.parse(await H.evaluate(J))]); }
+  await touchDevice(H, 1281, 720, false); await sleep(300); await touchDevice(H, 1280, 720, false); await sleep(500);
+  out.push(['흔든 뒤', JSON.parse(await H.evaluate(J))]);
+  console.log('  [songcover]', JSON.stringify(out));
+  console.log('  [songcover kids]', await H.evaluate("JSON.stringify([...document.querySelector('.center-main').children].map((c) => ({ c: c.className.split(' ').slice(0, 2).join('.'), h: Math.round(c.getBoundingClientRect().height), sh: c.scrollHeight, kids: [...c.children].map((k) => [k.className.toString().split(' ').slice(0, 2).join('.'), Math.round(k.getBoundingClientRect().height), k.scrollHeight, getComputedStyle(k).position, Math.round(k.getBoundingClientRect().bottom - c.getBoundingClientRect().top)]) })))"));
+  // 맞춤이 --fit-cut 을 뺀 순간(맞춤 처음과 같은 상태)의 카드 안 덩어리 — 같은 동기 코드 안에서 재고 되돌린다
+  console.log('  [songcover cut0]', await H.evaluate("(() => { const r = document.querySelector('.room'); const cut = r.style.getPropertyValue('--fit-cut'); const tight = r.classList.contains('fit-tight'); r.style.removeProperty('--fit-cut'); r.classList.remove('fit-tight'); const card = document.querySelector('.center-main > .question-card'); const out = { card: Math.round(card.getBoundingClientRect().height), sh: card.scrollHeight, kids: [...card.children].map((k) => [k.className.toString().split(' ').slice(0, 2).join('.'), Math.round(k.getBoundingClientRect().height), k.scrollHeight]), cover: Math.round(document.querySelector('[data-song-cover]').getBoundingClientRect().width), center: Math.round(document.querySelector('.center').clientHeight), chatMin: getComputedStyle(document.querySelector('.center > .chat-card')).minHeight }; r.style.setProperty('--fit-cut', cut); if (tight) r.classList.add('fit-tight'); return JSON.stringify(out); })()"));
+  record('R140 D-1 ② 노래 표지 재기', true, JSON.stringify(out));
+  M.close(); H.close();
 }

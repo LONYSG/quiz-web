@@ -800,14 +800,16 @@ export default function Lobby({
       };
       let o = over();
       let cut = 0;
-      // ★★★ R140 A — 미니게임 판은 여백을 먼저 줄이고(fit-tight) 그다음 판 그림(--fit-cut — 각도판 · 블랙잭 패 · 빙고 판 …)을 줄인다
-      //   (지시서 "여백 → 판 안 요소 크기" · docs/27 §1 "글자보다 여백을 먼저") — 퀴즈 · 노래(그림 · 표지)는 옛 차례 그대로
-      if (o > 0 && room.dataset.state === 'MINIGAME') {
+      // ★★★ R140 A · D-1 ② — 여백을 먼저 줄이고(fit-tight) 그다음 그림(--fit-cut — 판 그림 · 사진 · 노래 표지)을 줄인다
+      //   (지시서 "여백 → 판 안 요소 크기" · docs/27 §1 "글자보다 여백을 먼저"). 옛 R101 차례(그림 먼저)는 노래 1280×720 에서 표지를 바닥 96 까지 줄인 뒤
+      //   여백을 줄여 카드에 50px 가 남았다(카드 300 / 예산 350 — 여백 먼저면 표지 ≈146)
+      if (o > 0) {
         room.classList.add('fit-tight');
         o = over();
       }
-      for (let i = 0; i < 4 && o > 0 && cut < 600; i += 1) {
-        cut = Math.min(600, cut + o);
+      // ★ R140 — 그림 크기가 소수점으로 줄어 1px 이 남아(노래 표지 카드 351 / 350) ③ 채팅 줄이 깎이던 것 → 1px 여유 · 6번까지
+      for (let i = 0; i < 6 && o > 0 && cut < 600; i += 1) {
+        cut = Math.min(600, cut + o + 1);
         room.style.setProperty('--fit-cut', `${cut}px`);
         o = over();
       }

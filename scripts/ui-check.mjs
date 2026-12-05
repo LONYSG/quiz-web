@@ -6256,7 +6256,8 @@ async function r096Flow(browser) {
   await H.waitFor("document.querySelector('[data-song-cover]') !== null", 15000).catch(() => false);
   await sleep(400);
   // 곡 1 — 0%
-  res.p0 = { h: await coverOf(H), g: await coverOf(G), hint: await hintOf(H), sound: await H.evaluate("document.querySelector('[data-song-sound]')?.dataset.songSound ?? null"), cat: await H.evaluate("document.querySelector('.q-head .badge.cat')?.innerText ?? ''") };
+  // ★ R140 D-1 ② — R101(채팅 최소 6줄 D-358) · R138 F(노래 = 퀴즈 꼴 — 단추 줄)부터 1280×720 표지는 남는 높이만큼(옛 기대 288~360 은 낡음) → 표지가 288 아래면 판 카드가 예산을 다 쓴다(카드 + 채팅 최소 = 가운데 ± 6)
+  res.p0 = { fill: await H.evaluate("(() => { const c = document.querySelector('.center'); const m = document.querySelector('.center-main'); const ch = document.querySelector('.center > .chat-card'); return Math.round(c.clientHeight - m.getBoundingClientRect().height - 8 - parseFloat(getComputedStyle(ch).minHeight)); })()"), h: await coverOf(H), g: await coverOf(G), hint: await hintOf(H), sound: await H.evaluate("document.querySelector('[data-song-sound]')?.dataset.songSound ?? null"), cat: await H.evaluate("document.querySelector('.q-head .badge.cat')?.innerText ?? ''") };
   await snap(H, 'play-0-pc');
   await snap(G, 'play-0-m360');
   res.themes.push(['play m360', await over(G)]);
@@ -6376,7 +6377,7 @@ async function r096Flow(browser) {
   writeFileSync(path.join(ROOT, 'docs', 'design', process.env.SHOT_DIR ?? 'r096', 'r096.json'), JSON.stringify(rows, null, 1));
   const st = res.settings;
   record('★★★ R096 설정 — 방식 [노래] · 곡 수 기본 10 · 분류 셋 · 연대 셋 + 20세기 명곡 · 한국 장르 9(트로트 0 흐림) · 칩 수 · 곡이 넉넉하면 "곡뿐이에요" 경고 없음(★ R140 D-1 — R123 A 가 늘 보이던 "고른 범위의 노래 N곡" 줄을 지움) · 퀴즈 · 미니게임 줄 숨김 · 한국 끄면 장르 줄 없음', Boolean(st && st.mode === 'true' && st.count === '10' && st.cats.length === 3 && st.decades.length === 4 && st.genres.length === 9 && st.genres.some((x) => /트로트 0\(흐림\)/.test(x)) && st.avail === '' && !st.mgRow && !st.qRow && st.noKrGenres === 0 && res.mobileSettings.over <= 1), JSON.stringify({ st, m: res.mobileSettings }));
-  record('★★★ R096 판 0% — 표지(600) 거의 가림 · 머리 "노래 맞히기" · 힌트 줄 = 초성 한 줄(잠김 15초) · PC 표지 ≈ 288~360px · m360 표지 ≤ 칸 너비', Boolean(res.p0?.h && res.p0.h.p < 0.1 && /600x600bb/.test(res.p0.h.img ?? '') && res.p0.cat === '노래 맞히기' && res.p0.hint.rows === 1 && res.p0.hint.label === '초성' && res.p0.h.w >= 250 && res.p0.h.w <= 361 && res.p0.g && res.p0.g.w <= 340), JSON.stringify(res.p0));
+  record('★★★ R096 판 0% — 표지(600) 거의 가림 · 머리 "노래 맞히기" · 힌트 줄 = 초성 한 줄(잠김 15초) · PC 표지 = 남는 높이(채팅 6줄 먼저 · 최대 360) · m360 표지 ≤ 칸 너비', Boolean(res.p0?.h && res.p0.h.p < 0.1 && /600x600bb/.test(res.p0.h.img ?? '') && res.p0.cat === '노래 맞히기' && res.p0.hint.rows === 1 && res.p0.hint.label === '초성' && (res.p0.h.w >= 250 || res.p0.fill <= 6) && res.p0.h.w <= 361 && res.p0.g && res.p0.g.w <= 340), JSON.stringify(res.p0));
   record('★★★ R096 가수 → 본인에게만 "가수 말고 제목" · 방장 채팅 줄 늘지 않음', Boolean(res.artist && /가수 말고 제목/.test(res.artist.notice) && res.artist.hostChatDelta === 0), JSON.stringify(res.artist));
   record('★★★ R096 판 50% — 부채꼴 절반 · 15초 초성 열림(퀴즈 힌트 자리 · 방장 · 손님 같음) · 2560 표지 ≤ 360', Boolean(res.p50?.h && res.p50.h.p >= 0.49 && res.p50.h.p <= 0.62 && res.p50.hint.open && res.p50.hint.open === res.p50.gHint.open && res.p50.big.w <= 361), JSON.stringify(res.p50));
   // ★★★ R138 F — 정답자 = 퀴즈와 같은 띠(.winner-name) · 맞힌 글은 채팅에 그대로 · 시스템 줄 "정답!" 없음 · G 점 다섯(글 "N초 후" 없음)

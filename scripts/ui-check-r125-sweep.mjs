@@ -68,8 +68,10 @@ export async function r125SweepFlow(ctx) {
     await sleep(350);
   };
   const press = async (page, key, code = key, mods = 0) => {
-    const vk = key === 'Enter' ? 13 : key === 'Escape' ? 27 : key === 'F2' ? 113 : /^\d$/.test(key) ? 48 + Number(key) : /^[A-Z]$/.test(key) ? key.charCodeAt(0) : 0;
-    await page.send('Input.dispatchKeyEvent', { type: mods ? 'rawKeyDown' : 'keyDown', key, code, modifiers: mods, windowsVirtualKeyCode: vk });
+    const vk = key === 'Enter' ? 13 : key === 'Escape' ? 27 : key === 'Backspace' ? 8 : key === 'F2' ? 113 : /^\d$/.test(key) ? 48 + Number(key) : /^[A-Z]$/.test(key) ? key.charCodeAt(0) : 0;
+    // ★ R140 D-3 — 숫자는 글자(text)도 실어 보낸다(숫자 상자 PinBox 는 입력칸이라 글자가 있어야 들어간다 · 옛 화면 숫자판은 keydown 만 들었다)
+    const text = !mods && /^\d$/.test(key) ? key : undefined;
+    await page.send('Input.dispatchKeyEvent', { type: mods ? 'rawKeyDown' : 'keyDown', key, code, modifiers: mods, windowsVirtualKeyCode: vk, ...(text ? { text } : {}) });
     await page.send('Input.dispatchKeyEvent', { type: 'keyUp', key, code, modifiers: mods, windowsVirtualKeyCode: vk });
     await sleep(250);
   };
@@ -248,10 +250,12 @@ export async function r125SweepFlow(ctx) {
     await realClick(H, lockedSel);
     await waitSel(H, '[data-gb-lock-pop]', 4000).catch(() => false);
     await keyCheck(H, '잠긴 방 숫자판 숫자 키 · Backspace · Enter', R125_SIZES[7], async () => {
+      // ★ R140 D-3 — R135 G-4(f9978caa) 가 화면 숫자판을 지우고 네 칸 숫자 상자(PinBox · 숨은 input 하나)로 바꿨다 → 넣은 자리 수 = 그 input 값 길이
+      await H.evaluate("document.querySelector('[data-gb-lock-pop] .pinbox-input')?.focus()");
       for (const d of ['1', '2', '3']) await press(H, d, `Digit${d}`);
-      const three = await H.evaluate("[...document.querySelectorAll('[data-gb-lock-pop] .pin span')].filter((e) => e.textContent.trim()).length");
+      const three = await H.evaluate("document.querySelector('[data-gb-lock-pop] .pinbox-input')?.value.length ?? 0");
       await press(H, 'Backspace', 'Backspace');
-      const two = await H.evaluate("[...document.querySelectorAll('[data-gb-lock-pop] .pin span')].filter((e) => e.textContent.trim()).length");
+      const two = await H.evaluate("document.querySelector('[data-gb-lock-pop] .pinbox-input')?.value.length ?? 0");
       for (const d of ['9', '9']) await press(H, d, `Digit${d}`);
       await press(H, 'Enter');
       await sleep(800);
@@ -307,14 +311,21 @@ export async function r125SweepFlow(ctx) {
   await H.waitFor("location.pathname.startsWith('/r/') && document.querySelector('.stage') !== null", 10000);
   await sleep(800);
   const roomId = await H.evaluate("location.pathname.split('/')[2] ?? ''");
+  // ★★★ R140 D-3 — 옛 길([data-gb-mode-btn] → 창 · [data-gb-kind-row])은 R135 D-3 · R139 1-G(d74df6b4 — 방 관리 = 방 대기 칸)에서 없어져
+  //   바꾸기가 조용히 실패하고(waitFor 는 던지지 않음) 캐치 · 라이어 단계도 퀴즈 방이었다 → 방 대기 "방 관리" 칸 → "방 종류 ›" → 창 · 위 막대 data-room-kind 로 확인(못 바꾸면 기록)
   const toMode = async (kind) => {
-    await realClick(H, '[data-gb-mode-btn]');
+    if ((await H.evaluate("document.querySelector('[data-room-kind]')?.dataset.roomKind ?? ''")) === kind) return;
+    await realClick(H, '[data-room-manage]');
+    await waitSel(H, '[data-manage="kind"]');
+    await realClick(H, '[data-manage="kind"]');
     await waitSel(H, '[data-gb-mode-pop]');
     await sleep(200);
     await realClick(H, `[data-gb-mode-pop] [data-kind="${kind}"]`);
     await sleep(150);
     await realClick(H, '[data-gb-mode-go]');
-    await H.waitFor(`document.querySelector('[data-gb-kind-row]')?.dataset.gbKindRow === '${kind}'`, 6000);
+    const ok = await H.waitFor(`document.querySelector('[data-room-kind]')?.dataset.roomKind === '${kind}'`, 6000).then(() => true).catch(() => false);
+    if (!ok) record(`★ R125 방 종류 바꾸기 → ${kind}`, false, await H.evaluate("document.querySelector('[data-room-kind]')?.dataset.roomKind ?? ''"));
+    await H.evaluate("document.querySelector('.set-sheet .sheet-close, .manage-pop .sheet-close')?.click()");
     await sleep(500);
   };
   for (const kind of ['draw', 'liar', 'quiz']) {

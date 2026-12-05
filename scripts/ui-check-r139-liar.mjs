@@ -70,7 +70,7 @@ export async function liarFlow(ctx) {
     });
     const bots = [M];
     for (let i = 0; i < n - 2; i += 1) {
-      const b = await sockBot(ctx, `lb${n}${i}${stamp}`, `봇${i}닉네임${stamp}`.slice(0, 10));
+      const b = await sockBot(ctx, `lb${n}${i}${stamp}`, `봇${n}${i}닉네임${stamp}`.slice(0, 10) /* ★ R140 C — 인원을 넣지 않아 3 · 6 · 10명 방 봇 닉네임이 겹쳐 뒤 방 봇이 가입에 실패했다 */);
       b.emit('room.join', { roomId: room.code });
       bots.push(b);
       await sleep(80);

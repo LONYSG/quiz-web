@@ -215,7 +215,7 @@ async function partProbe(ctx) {
 }
 
 export async function r140Flow(ctx, partArg) {
-  const { partB, partC, partE1, partE2, partF } = await import('./ui-check-r140-parts.mjs');
+  const { partB, partC, partE1, partE2, partF, partSongCover } = await import('./ui-check-r140-parts.mjs');
   for (const p of partArg.split(',')) {
     if (p === 'a') await partA(ctx);
     else if (p === 'b') await partB(ctx);
@@ -224,6 +224,7 @@ export async function r140Flow(ctx, partArg) {
     else if (p === 'e1') await partE1(ctx);
     else if (p === 'e2') await partE2(ctx);
     else if (p === 'probe') await partProbe(ctx);
+    else if (p === 'songcover') await partSongCover(ctx);
     else ctx.record(`R140 — 모르는 부분 ${p}`, false);
   }
 }

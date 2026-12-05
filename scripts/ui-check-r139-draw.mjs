@@ -58,7 +58,7 @@ export async function drawFlow(ctx) {
     });
     const bots = [M];
     for (let i = 0; i < n - 2; i += 1) {
-      const b = await sockBot(ctx, `db${n}${i}${stamp}`, `그림봇${i}닉네임${stamp}`.slice(0, 10));
+      const b = await sockBot(ctx, `db${n}${i}${stamp}`, `그림봇${n}${i}닉${stamp}`.slice(0, 10) /* ★ R140 C — 옛 `그림봇${i}닉네임${stamp}`.slice(0, 10) 은 인원 · stamp 가 잘려 6명 방과 10명 방 봇 닉네임이 같았다 → 10명 방 봇 넷 가입 실패 · 서버가 끊음 · 말풍선 1줄(잇따라 돌릴 때만) */);
       b.emit('room.join', { roomId: room.code });
       bots.push(b);
       await sleep(80);
