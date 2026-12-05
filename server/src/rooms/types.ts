@@ -221,8 +221,6 @@ export interface QuestionLogEntry {
   responseMs: number | null;
   /** 이 문제를 이미 경험하고 있던 참가자 수 */
   experiencedCount: number;
-  /** ★ R096 — 노래 맞히기 판의 곡(공개된 곡만 — 중단된 곡은 제목 없이 id 만) */
-  song?: import('../song/mode.js').SongRevealInfo | { id: string } | null;
   /** ★★★ R128 — 유튜브 기출이면 그 영상(공개된 문제만) */
   video?: import('../db/videos.js').VideoRevealView | null;
 }

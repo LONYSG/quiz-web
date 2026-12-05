@@ -17,6 +17,7 @@ import Icon from './Icon.js';
 import { sfx, setMusicMode } from './sound.js';
 import { installSongUnlock, playSong, retrySong, setSongVolume, stopSong, useSongAudio } from './minigame/songAudio.js';
 import Notice from './Notice.js';
+import { songYearKnown } from '@quiz/shared';
 
 export interface SongPlayView {
   previewUrl: string;
@@ -160,53 +161,11 @@ export function SongAnswerInfo({ song }: { song: SongRevealView }) {
             {c}
           </span>
         ))}
-        <span className="badge diff mono">{song.year}</span>
+        {/* ★★★ R139 1-F — 연도 딱지 하나(연대는 서버가 연도를 모르는 곡에만 칩으로 보낸다) */}
+        {songYearKnown(song.year) && <span className="badge diff mono">{song.year}</span>}
       </p>
     </div>
   );
 }
 
-/** ★ 결과 화면 — 곡별 한 줄(작은 표지 · 제목 — 가수 · 누가 맞혔나 / 못 맞힘) · 접이식(기본 펼침) · 중단된 곡은 제목 없이 */
-export function SongResultList({
-  questions,
-  players,
-}: {
-  questions: { index: number; reason: string; winnerAccountId: string | null; responseMs: number | null; song?: Partial<SongRevealView> & { id: string } | null }[];
-  players: { accountId: string; nickname: string; colorIndex: number }[];
-}) {
-  const rows = questions.filter((q) => q.song);
-  if (!rows.length) return null;
-  const solved = rows.filter((q) => q.reason === 'correct').length;
-  return (
-    <details className="song-result" open data-song-result>
-      <summary>
-        {rows.length}곡 중 {solved}곡 맞힘
-      </summary>
-      <ol className="song-result-list">
-        {rows.map((q) => {
-          const s = q.song!;
-          const w = q.winnerAccountId ? players.find((p) => p.accountId === q.winnerAccountId) : null;
-          return (
-            <li key={q.index} data-song-row={s.id}>
-              {s.cover ? <img className="song-result-art" src={s.cover.replace('/600x600bb.', '/100x100bb.')} alt="" /> : <span className="song-result-art none" aria-hidden="true" />}
-              <span className="song-result-meta">
-                <span className="song-result-title">{s.title ?? '(중단된 곡)'}</span>
-                {s.artist && <span className="song-result-artist dim">{s.artist}</span>}
-              </span>
-              <span className="song-result-who">
-                {w ? (
-                  <>
-                    <span style={{ color: `var(--p${w.colorIndex})` }}>{w.nickname}</span>
-                    {q.responseMs !== null && <span className="mono dim"> {(q.responseMs / 1000).toFixed(1)}초</span>}
-                  </>
-                ) : (
-                  <span className="dim">{q.reason === 'aborted' ? '중단' : '못 맞힘'}</span>
-                )}
-              </span>
-            </li>
-          );
-        })}
-      </ol>
-    </details>
-  );
-}
+/* (★★★ R139 1-F — 결과 화면의 곡 목록(SongResultList)은 지웠다: 찬종 12-04 "결과 발표 때 노래 정보는 안나와도 되고 순위표만") */

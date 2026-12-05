@@ -461,7 +461,6 @@ export function resolveQuestionSync(
     // ★ 응답 시간은 "문제 시작 → 정답 확정" 이다. answer_events.response_ms 와 같은 기준이다
     responseMs: reason === 'correct' ? now - current.startedAt : null,
     experiencedCount: current.experiencedAccountIds.size,
-    ...(current.song ? { song: songRevealOf(current.song.entry) } : {}),
     ...(current.video ? { video: videoRevealView(current.video) } : {}),
   });
 
@@ -668,7 +667,6 @@ export function abortQuestionSync(room: Room): void {
     winnerAccountId: null,
     responseMs: null,
     experiencedCount: current.experiencedAccountIds.size,
-    ...(current.song ? { song: { id: current.questionId } } : {}),
   });
 
   if (game.gameId && !current.song) {

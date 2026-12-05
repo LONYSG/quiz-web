@@ -327,8 +327,6 @@ export interface GameResultView {
     winnerAccountId: string | null;
     responseMs: number | null;
     experiencedCount: number;
-    /** ★ R096 — 노래 판의 곡(중단된 곡은 id 만) */
-    song?: (Partial<import('./SongStage.js').SongRevealView> & { id: string }) | null;
   }[];
   /** ★ 사람별 요약 (Phase 4) */
   playerStats: {

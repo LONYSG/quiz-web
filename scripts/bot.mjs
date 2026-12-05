@@ -10665,8 +10665,10 @@ async function scenarioSong() {
   // ── 결과
   await host.waitFor(() => host.since(g, 'game.result').length > 0, 12000, '결과');
   const res = host.since(g, 'game.result')[0].payload;
-  const songIds = res.questions.map((q) => q.song?.id);
-  expectTrue('★★★ 결과 mode song · 곡 5 · 곡마다 제목 · 중복 0 · 1위 b3', res.mode === 'song' && res.questions.length === 5 && res.questions.every((q) => q.song?.title) && new Set(songIds).size === 5 && res.ranking[0].accountId === idOf(b3), JSON.stringify({ mode: res.mode, n: res.questions.length, songIds, r0: res.ranking[0] }));
+  // ★★★ R139 1-F — 결과는 순위표만(곡 정보 없음 · 찬종 12-04) → 지난 판 곡은 공개(question.resolved)에서
+  const songIds = host.since(g, 'question.resolved').map((e) => (e.payload ?? e).song?.id).filter(Boolean);
+  expectTrue('★★★ 결과 mode song · 곡 5 · 곡 정보 없음(순위표만) · 1위 b3', res.mode === 'song' && res.questions.length === 5 && res.questions.every((q) => q.song === undefined) && res.ranking[0].accountId === idOf(b3), JSON.stringify({ mode: res.mode, n: res.questions.length, r0: res.ranking[0] }));
+  expectTrue('★★★ R139 1-F 공개 딱지 — 연도가 있는 곡은 연대 칩 없음(연도 딱지 하나)', !(r1.song?.chips ?? []).some((c) => /년대|20세기/.test(c)) && Number(r1.song?.year) > 0, JSON.stringify(r1.song?.chips));
   // ── 기록 — minigame_runs('song') · 곡 round 5 · 정답 결과 · 평가 · 경험(접속자 3 × 5)
   await sleep(800);
   const rec = await withDb(async (c) => {

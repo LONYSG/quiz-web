@@ -143,11 +143,22 @@ export function songCover600(url: string | null | undefined): string | null {
 }
 
 /** 공개 칩 한 줄 — "한국 아이돌 · 2010년대" · "팝 · 20세기 명곡" */
+/**
+ * 정답 공개 딱지(나라 · 장르 · 연도 묶음 하나).
+ * ★★★ R139 1-F (찬종 12-04 "2000년대, 2005 이런식으로 연도 관련 딱지가 두개라서 둘중 하나만") — 연도 딱지는 **하나**:
+ *   연도가 있으면 연도(화면이 붙이는 `year` 딱지 — 여기서는 연대 · "20세기 명곡"을 넣지 않는다) · 연도가 없는 곡만 연대(또는 20세기 명곡).
+ */
 export function songChips(m: SongMeta): string[] {
   const cat = SONG_CATEGORIES.find((c) => c.key === m.category)?.label ?? null;
-  const d = songDecadeOf(m.year);
   const head = cat ? (m.category === 'kr' && m.genre ? `${cat} ${m.genre}` : cat) : null;
+  if (songYearKnown(m.year)) return [head].filter((x): x is string => !!x);
+  const d = songDecadeOf(m.year);
   return [head, d ? SONG_DECADES.find((x) => x.key === d)!.label : m.legend ? '20세기 명곡' : null].filter((x): x is string => !!x);
+}
+
+/** 연도를 아는 곡인가(0 · 빈 값 = 모름) */
+export function songYearKnown(year: number | null | undefined): year is number {
+  return typeof year === 'number' && Number.isInteger(year) && year > 0;
 }
 
 /** 설정 검증(validateRoomSettings 가 부른다) — 없으면 기본 · 틀리면 문구 */

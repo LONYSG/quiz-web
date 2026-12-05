@@ -473,6 +473,86 @@ async function partEname(ctx) {
   P.close();
 }
 
+/** 소켓 봇(가입 · 로그인) — 화면 없이 방에 들어가는 손님 */
+async function sockBot(ctx, tag, nick) {
+  const { BASE, sleep } = ctx;
+  const { io: ioc } = await import('socket.io-client');
+  const loginId = `${ctx.ACCOUNT_PREFIX}_${tag}`.toLowerCase();
+  let res = await fetch(`${BASE}/api/auth/signup`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ loginId, password: 'uic1234', nickname: nick }) });
+  if (res.status !== 200) res = await fetch(`${BASE}/api/auth/login`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ loginId, password: 'uic1234' }) });
+  const cookie = (res.headers.getSetCookie?.() ?? []).map((c) => c.split(';')[0]).find((c) => /^qw_session[^=]*=/.test(c)) ?? '';
+  const so = ioc(BASE, { transports: ['websocket'], extraHeaders: { cookie }, reconnection: false });
+  await new Promise((r) => so.once('connect', r));
+  so.on('room.state', (st) => (so.snap = st));
+  so.on('question.started', (q) => (so.epoch = q.epoch));
+  so.on('game.result', () => (so.result = true));
+  await sleep(150);
+  return so;
+}
+
+// 1-F 노래 — 정답 공개 연도 딱지 하나 · 결과는 순위표만(10명 · 가장 긴 닉네임 · 동점) · 스크롤 0
+async function partF(ctx) {
+  const { browser, BASE, ROOT, sleep, record, newPage, touchDevice, snap, signUp } = ctx;
+  const rows = ['| 크기 | 공개 연도 딱지 | 결과 — 곡 정보 | 결과 스크롤 | 순위 줄(보임/10) |', '|---|---|---|---|---|'];
+  const stamp = Date.now().toString(36).slice(-2);
+  const host = await sockBot(ctx, 'r139fh', `방장가나다라마${stamp}`.slice(0, 10));
+  const room = await new Promise((r) => { host.once('room.state', (st) => r(st.room)); host.emit('room.create', { title: 'R139 F 노래 결과', kind: 'quiz', maxPlayers: 10 }); });
+  const guests = [];
+  for (let i = 0; i < 8; i += 1) {
+    const g = await sockBot(ctx, `r139fg${i}`, `긴닉네임열글자${i}${stamp}`.slice(0, 10));
+    g.emit('room.join', { roomId: room.code });
+    guests.push(g);
+    await sleep(120);
+  }
+  const H = await newPage(browser, 'r139f', true);
+  await touchDevice(H, 1280, 720, false);
+  await signUp(H, 'r139f', `보는사람열글자닉${stamp}`.slice(0, 10));
+  await H.goto(`${BASE}/r/${room.code}`);
+  await H.waitFor("document.querySelector('.stage') !== null", 10000);
+  await sleep(600);
+  host.emit('lobby.updateSettings', { mode: 'song', minigameOnly: false, songCount: 5, questionCount: 5 });
+  await sleep(500);
+  host.result = false;
+  host.emit('game.start', {});
+  // 첫 곡 공개(방장 넘기기) — 연도 딱지
+  const until = Date.now() + 30000;
+  while (host.epoch == null && Date.now() < until) await sleep(100);
+  await sleep(1500);
+  host.emit('host.forceSkip', { epoch: host.epoch });
+  await H.waitFor("document.querySelector('[data-song-info]') !== null", 8000);
+  await sleep(600);
+  const chips = JSON.parse(await H.evaluate("JSON.stringify([...document.querySelectorAll('[data-song-info] .badge')].map((b) => b.innerText.trim()))"));
+  const yearChips = chips.filter((c) => /^[0-9]{4}$|년대|20세기/.test(c));
+  record('★★★ R139 1-F 정답 공개 — 연도 딱지 하나(연대 없음)', yearChips.length === 1 && /^[0-9]{4}$/.test(yearChips[0]), JSON.stringify(chips));
+  for (const [w, h, m] of [[1280, 720, false], [360, 640, true]]) {
+    await touchDevice(H, w, h, m);
+    await sleep(400);
+    await snap(H, `f-reveal-${TAG()}-${w}x${h}`);
+  }
+  await touchDevice(H, 1280, 720, false);
+  // 나머지 곡 넘기기 → 결과(전원 0점 = 동점)
+  const skipped = new Set([host.epoch]);
+  const until2 = Date.now() + 90000;
+  while (!host.result && Date.now() < until2) {
+    if (host.epoch != null && !skipped.has(host.epoch)) { skipped.add(host.epoch); await sleep(800); host.emit('host.forceSkip', { epoch: host.epoch }); }
+    await sleep(150);
+  }
+  await H.waitFor("document.querySelector('.result-card, [data-result]') !== null", 20000);
+  await sleep(800);
+  for (const sz of GATE_SIZES) {
+    await touchDevice(H, sz.w, sz.h, !sz.pc);
+    await sleep(500);
+    const sc = JSON.parse(await H.evaluate(SCROLL_JS));
+    const info = JSON.parse(await H.evaluate("JSON.stringify({ song: document.querySelector('[data-song-result], .song-result') !== null, cover: document.querySelectorAll('.result-card img[src*=mzstatic]').length, rows: (() => { const rs = [...document.querySelectorAll('.result-card .rank-row, .result-card li, .ranking li')]; const vis = rs.filter((r) => { const b = r.getBoundingClientRect(); return b.height > 0 && b.top >= 0 && b.bottom <= innerHeight + 1; }); return { all: rs.length, vis: vis.length }; })() })"));
+    await snap(H, `f-result-${TAG()}-${sz.w}x${sz.h}`);
+    rows.push(`| ${sz.w}×${sz.h} | ${chips.join(' · ')} | ${info.song || info.cover ? '있음 ✗' : '없음 ✓'} | ${sc.sh}/${sc.ih} ${sc.ok ? '✓' : '✗'} | ${info.rows.vis}/${info.rows.all} |`);
+    record(`★★★ R139 1-F 노래 결과 = 순위표만 · 10명 · 스크롤 0 ${sz.w}×${sz.h}`, !info.song && info.cover === 0 && sc.ok && info.rows.all >= 10 && info.rows.vis >= 10, JSON.stringify({ sc, info }));
+  }
+  table(ROOT, 'f', rows);
+  for (const so of [host, ...guests]) so.close();
+  H.close();
+}
+
 export async function r139Flow(ctx, partArg) {
   const parts = partArg.split(',');
   for (const p of parts) {
@@ -481,6 +561,7 @@ export async function r139Flow(ctx, partArg) {
     else if (p === 'd') await partD(ctx);
     else if (p === 'e') await partE(ctx);
     else if (p === 'ename') await partEname(ctx);
+    else if (p === 'f') await partF(ctx);
     else ctx.record(`R139 — 모르는 부분 ${p}`, false);
   }
 }

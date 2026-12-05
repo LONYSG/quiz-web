@@ -96,7 +96,8 @@ describe('R096 노래 방식 — 판정 재료', () => {
   it('공개 = 600 표지 · 칩', () => {
     const r = songRevealOf(e);
     expect(r.cover).toBe('https://is1-ssl.mzstatic.com/a/600x600bb.jpg');
-    expect(r.chips).toEqual(['한국 발라드', '2010년대']);
+    // ★★★ R139 1-F — 연도가 있으면 연대 칩 없음(연도 딱지 하나 — 화면이 year 로)
+    expect(r.chips).toEqual(['한국 발라드']);
   });
   it('미리듣기 실패 — 접속자 과반이면 넘김 · 같은 사람 두 번은 한 번', () => {
     const q = { entry: e, matcher: s.matcher, durationMs: 30_000 };

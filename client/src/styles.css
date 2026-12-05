@@ -11182,80 +11182,17 @@ button.preset.shake {
   margin-left: 2px;
 }
 /* 결과 — 곡별 한 줄 */
-.song-result {
-  margin-top: 10px;
-  text-align: left;
-}
-.song-result summary {
-  cursor: pointer;
-  font-weight: 800;
-  font-size: 0.95rem;
-}
-.song-result-list {
-  list-style: none;
-  margin: 6px 0 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 4px 12px;
-  max-height: 34vh;
-  overflow-y: auto;
-}
-.song-result-list li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-  padding: 3px 6px;
-  border-radius: var(--radius-sm);
-  background: var(--surface-2);
-}
-.song-result-art {
-  flex: none;
-  width: 32px;
-  height: 32px;
-  border-radius: 6px;
-  object-fit: cover;
-  background: var(--surface);
-}
-.song-result-meta {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  line-height: 1.2;
-}
-.song-result-title {
-  font-weight: 800;
-  font-size: 0.9rem;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.song-result-artist {
-  font-size: 0.78rem;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
+
+
+
+
+
+
+
+
 /* ★★★ R135 L-2 (gpt 2 — 닉네임 10자 + 응답 시간이 폭을 다 써 곡명 · 가수명이 일찍 잘림) — 정답자 칸은 폭의 36% 까지 · 이름 위 · 시간 아래 두 줄 */
-.song-result-who {
-  flex: 0 1 auto;
-  max-width: 36%;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  line-height: 1.2;
-  font-size: 0.85rem;
-  font-weight: 700;
-}
-.song-result-who > span:first-child {
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
+
+
 /* ★★ R099 — 사무실 테마의 "장식 0" 규칙(*:not(.mg-card) { background-image: none · filter: none !important })이
    가림막 그라데이션 · 흑백 필터를 지워 **표지가 처음부터 다 보였다**(R096 부터) → 같은 !important 로 되살린다(이 규칙이 뒤에 있어 이긴다) ·
    사무실은 --mask-bg 를 따로 안 정해(파스텔 연보라가 온다) 가림막 색 = 사무실 바탕 칸 --surface-2 */
@@ -11413,12 +11350,7 @@ button.preset.shake {
 }
 
 /* 노래 결과 곡 목록 — 맞춤 ② 에서 한 줄 높이(안에서 스크롤 — 순위 목록과 같은 꼴) · 채팅 6줄이 먼저 */
-:where(.ui-pc) .room.fit-tight .song-result-list {
-  /* ★ R102 — 3.6rem(1.5줄 — 둘째 줄이 반만 보였다) → 딱 한 줄 · 위 여백 줄임 */
-  max-height: 2.4rem;
-  margin-top: 2px;
-  overflow-y: auto;
-}
+
 /* ★ R102 — 맞춤 ② 에서 순위 목록은 3.5줄 높이까지(안에서 스크롤 — R066 꼴) — 결과 카드가 줄지 않아(실측 순위 188px)
    맞춤 ③ 이 채팅을 5줄로 깎던 것(노래 결과 1536×730 · 1280×720) · 채팅 6줄이 먼저 */
 :where(.ui-pc) .room-result.fit-tight .result-card > .ranking {
@@ -13520,3 +13452,11 @@ button.skip-btn.confirm { background: var(--warn); border-color: var(--warn); co
 /* 혼자 하기 문제 카드 맨 아래 줄 = 같이 하기 넘기기 줄과 같은 자리 · 같은 꼴(action-bar q-foot) · 해설 단추 줄과 같은 높이 44 */
 .question-card.solo-q .action-bar.q-foot.solo-q-foot { margin-top: var(--gap-block); }
 .question-card.solo-q .action-bar.q-foot.solo-q-foot button.skip-btn { height: 44px; min-height: 44px; }
+/* ★★★ R139 1-F — 휴대폰 결과 순위표 8명 이상(10명 · 360×600 에서 127px 넘쳤다 · 퀴즈 · 노래 같은 부품) — 줄 높이(위아래 여백)만 줄인다 · 글자 그대로 */
+:where(.ui-mobile) .room .ranking.many {
+  gap: 3px;
+}
+:where(.ui-mobile) .room .ranking.many li {
+  padding-top: 1px;
+  padding-bottom: 1px;
+}
