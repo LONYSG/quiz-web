@@ -40,3 +40,17 @@ export async function recordDrawExperience(accountIds: readonly string[], itemId
     [accountIds, itemId],
   );
 }
+
+/**
+ * ★★★ R139 2-C (0047) — 그림왕 투표 기록: 그림마다 받은 표(king_votes) · 그림왕 그림(king = true · 없으면 아무 행도 아님).
+ *   업적 "그림왕 N번"(3부)은 king = true 인 행의 drawer_account_id 를 센다.
+ */
+export async function recordDrawKing(gameId: string, votesByRound: Record<number, number>, kingRound: number | null): Promise<void> {
+  const rounds = Object.keys(votesByRound).map(Number);
+  await query(
+    `UPDATE draw_rounds d SET king_votes = v.n, king = (d.round = $4::int)
+       FROM unnest($2::int[], $3::int[]) AS v(round, n)
+      WHERE d.game_id = $1 AND d.round = v.round`,
+    [gameId, rounds, rounds.map((r) => votesByRound[r]!), kingRound ?? -1],
+  );
+}

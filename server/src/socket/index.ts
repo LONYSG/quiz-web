@@ -109,7 +109,7 @@ import { currentSeq, nextSeq } from '../seq.js';
 import { liarAppeal, liarAppealVote, liarChatGate, liarDiscussEnd, liarFinal, liarTestNextLiar, liarTestStep, liarVote } from '../liar/engine.js';
 import { noteSongFail } from '../song/mode.js';
 import { friendGate, hiddenFor, publicClosed, siteOf } from '../site.js';
-import { drawChatGate, drawClear, drawFill, drawGiveUp, drawHint, drawRedo, drawReroll, drawStroke, drawUndo, rerollCostNow, rerollTicket } from '../draw/engine.js';
+import { drawChatGate, drawClear, drawFill, drawGiveUp, drawHint, drawKingVote, drawRedo, drawReroll, drawStroke, drawUndo, rerollCostNow, rerollTicket } from '../draw/engine.js';
 import { setSpendAmount, spendPoints } from '../db/points.js';
 import {
   on,
@@ -1215,7 +1215,7 @@ function registerRoomHandlers(socket: Socket): void {
     ({ socket: s, room, session, payload }) => drawReply(s, drawStroke(room, session.accountId, payload)),
   );
   onRoom<Record<string, never>>(socket, 'draw.clear', { allowedStates: ['DRAW'], parse: () => ({}) }, ({ socket: s, room, session }) => drawReply(s, drawClear(room, session.accountId)));
-  // ★★ R123 (찬종) — 무료 1회 뒤 유료(5P · 그린 사람 포인트 · 한 차례 최대 3번) · 값은 뽑기처럼 한 트랜잭션(db/points spendPoints)
+  // ★★★ R139 2-C — 그리는 동안 언제나 · 첫 번 무료 → 3P · 4P …(그린 사람 포인트 · 횟수 제한 없음) · 값은 뽑기처럼 한 트랜잭션(db/points spendPoints) · 모자라면 거부
   onRoom<Record<string, never>>(socket, 'draw.reroll', { allowedStates: ['DRAW'], parse: () => ({}) }, async ({ socket: s, room, session }) => {
     const cost = rerollCostNow(room, session.accountId);
     if (cost === null) return drawReply(s, drawReroll(room, session.accountId));
@@ -1232,6 +1232,25 @@ function registerRoomHandlers(socket: Socket): void {
     else s.emit('points.changed', { balance: paid.balance });
     drawReply(s, r);
   });
+  // ★★★ R139 2-C — 그림왕 투표(판 끝) — { no: 그림 번호 } 또는 { no: null } = 건너뛰기
+  onRoom<{ no: number | null }>(
+    socket,
+    'draw.kingVote',
+    {
+      allowedStates: ['DRAW'],
+      parse: (raw) => {
+        const obj = parseObject(raw);
+        if (!obj) return null;
+        if (obj.no === null) return { no: null };
+        return typeof obj.no === 'number' && Number.isInteger(obj.no) && obj.no >= 1 ? { no: obj.no } : null;
+      },
+    },
+    ({ socket: s, room, session, payload }) => {
+      const r = drawKingVote(room, session.accountId, payload.no);
+      if (r === 'ok') s.emit('draw.kingVoted', { no: payload.no });
+      drawReply(s, r);
+    },
+  );
   // ★ R101 — 출제자 포기(그리는 중 · 횟수 제한 없음)
   onRoom<Record<string, never>>(socket, 'draw.giveUp', { allowedStates: ['DRAW'], parse: () => ({}) }, ({ socket: s, room, session }) => drawReply(s, drawGiveUp(room, session.accountId)));
   // ★ R089 (D-346) — 페인트통 · 되돌리기(출제자만)

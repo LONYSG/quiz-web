@@ -11,13 +11,16 @@ export const DRAW = {
   MIN_PLAYERS: 2,
   // ★ R123 (찬종 "라운드 수" → "문제 수" · 고르기 10 · 20 · 30 · 50 · 기본 10) — MIN 2 는 옛 저장값을 거절하지 않으려고 남김
   ROUNDS: { MIN: 2, MAX: 50, DEFAULT: 10 },
-  /** 그리기 시간 · 공개 · "다른 제시어" 가능 시간(처음부터) — ★ R101 (찬종 "그리기 시간 더 길어도 될듯" · 폼 120초) 90 → 120 */
+  /** 그리기 시간 · 정답 알림(다음 차례를 작게 같이 — ★★★ R139 2-C 차례 끝 요약 단계 없음) — ★ R101 (찬종 "그리기 시간 더 길어도 될듯" · 폼 120초) 90 → 120 */
   ROUND_MS: 120_000,
   REVEAL_MS: 5_000,
-  REROLL_MS: 10_000,
-  /** ★ R123 (찬종) — 무료 1회 뒤 한 번 더 바꿀 때마다 그린 사람의 포인트 · 한 차례 유료 최대 횟수(바꿀 때마다 10초 창이 새로) */
-  REROLL_PAID_COST: 5,
-  REROLL_PAID_MAX: 3,
+  /** ★★★ R139 2-C (찬종 12-05) — "다른 제시어"는 그리는 동안 언제나 · 횟수 제한 없음: 차례마다 첫 번 무료 · 그다음 3P · 4P · 5P …(1P 씩) · 바꾸면 그림 · 힌트를 지우고 남은 시간은 그대로
+   *   (옛 R123: 선 긋기 전 10초 안 · 무료 1 + 5P × 3번까지 — REROLL_MS · REROLL_PAID_COST · REROLL_PAID_MAX 지움) */
+  REROLL_PAID_START: 3,
+  /** ★★★ R139 2-C — 그림왕 투표(판 끝 · 결과 직전): 20초 · 모두 고르거나 건너뛰면 바로 끝 · 점수 없음 */
+  KING_MS: 20_000,
+  /** 그림왕 투표 화면에 보내는 작은 그림의 격자(0~KING_GRID) — 선 좌표를 이 격자로 줄이고 겹친 점 · 곧은 줄의 가운데 점을 뺀다(drawThumb) */
+  KING_GRID: 200,
   /** 논리 좌표(0~SIZE · 정사각 · 기기 크기 무관) */
   SIZE: 1000,
   /** 선 하나 점 수 · 한 라운드 선 수 · 한 조각 점 수 상한(서버 보호) */
@@ -29,9 +32,8 @@ export const DRAW = {
   /** 그리는 중 조각을 보내는 간격(ms) — ★ R087 (D-344 · 찬종 "선이 뚝뚝 끊겨") 200 → 50 */
   CHUNK_MS: 50,
   /** ★ R101 (찬종 "한 명이 맞추면 끝나는 걸로 · 선착순") — 먼저 맞힌 한 명이 나오면 그 그림은 끝.
-   *   점수: 맞힌 사람 +SCORE_SOLVER · 그린 사람 +SCORE_DRAWER · 아무도 못 맞히거나 포기 = 둘 다 0(옛 "맞힌 순서 3 · 2 · 1" 지움) */
-  SCORE_SOLVER: 2,
-  SCORE_DRAWER: 1,
+   *   ★★★ R139 2-C (찬종 12-05) 점수 = 맞힌 사람만 +1 · 그린 사람 점수 없음(옛 맞힌 +2 · 그린 +1 — SCORE_DRAWER 지움) */
+  SCORE_SOLVER: 1,
   /** ★ R088 (D-345 · 18 §12 "캐치마인드는 한 판에 섞는다") — 한 판의 diff 1 : 2 : 3 비율(세트 무관) · diff 없는 항목은 2 로 본다 */
   DIFF_MIX: [4, 4, 2] as readonly number[],
 } as const;
@@ -162,9 +164,115 @@ export function drawSolverScore(order: number): number {
   return order === 0 ? DRAW.SCORE_SOLVER : 0;
 }
 
-/** ★ R101 — 출제자 점수: 누가 맞혔으면 SCORE_DRAWER · 아무도 못 맞혔으면 0 */
-export function drawDrawerScore(solved: number): number {
-  return solved > 0 ? DRAW.SCORE_DRAWER : 0;
+/** ★★★ R139 2-C — 이번 차례에 이미 바꾼 횟수 → 이번에 바꾸는 값(0 = 무료 · 3 · 4 · 5 …) */
+export function drawRerollCost(used: number): number {
+  return used <= 0 ? 0 : DRAW.REROLL_PAID_START + used - 1;
+}
+
+/**
+ * ★★★ R139 2-C — 한 바퀴의 차례 순서: 그 바퀴를 시작할 때 접속한 사람을 무작위로 섞고,
+ *   앞 바퀴 마지막 사람(last)이 첫 차례면 다른 자리와 바꾼다(두 번 잇따라 그리지 않게 · 혼자면 그대로).
+ *   중간에 들어온 사람은 이 목록에 없다 → 다음 바퀴부터 그린다(이번 바퀴는 맞히기만).
+ *   rnd(n) = 0 ~ n-1 정수
+ */
+export function drawLapOrder(people: readonly string[], last: string | null, rnd: (n: number) => number): string[] {
+  const out = [...people];
+  for (let i = out.length - 1; i > 0; i -= 1) {
+    const j = rnd(i + 1);
+    [out[i], out[j]] = [out[j]!, out[i]!];
+  }
+  if (out.length > 1 && last !== null && out[0] === last) {
+    const j = 1 + rnd(out.length - 1);
+    [out[0], out[j]] = [out[j]!, out[0]!];
+  }
+  return out;
+}
+
+/**
+ * ★★★ R139 2-C — 그림왕: 표가 가장 많은 그림 · 동률이면 가장 빨리 맞혀진 그림(못 맞힌 그림 = 가장 느림) · 그래도 같으면 먼저 그린 그림.
+ *   표가 하나도 없으면 null(그림왕 없음 · 건너뛰기만 있어도 없음).
+ */
+export function drawKingPick(drawings: readonly { no: number; drawer: string; solvedMs: number | null }[], votes: Iterable<number | null>): { no: number; drawer: string; votes: number } | null {
+  const count = new Map<number, number>();
+  for (const v of votes) if (v !== null) count.set(v, (count.get(v) ?? 0) + 1);
+  let best: { no: number; drawer: string; votes: number; ms: number } | null = null;
+  for (const d of drawings) {
+    const n = count.get(d.no) ?? 0;
+    if (n === 0) continue;
+    const ms = d.solvedMs ?? Number.POSITIVE_INFINITY;
+    if (!best || n > best.votes || (n === best.votes && (ms < best.ms || (ms === best.ms && d.no < best.no)))) best = { no: d.no, drawer: d.drawer, votes: n, ms };
+  }
+  return best ? { no: best.no, drawer: best.drawer, votes: best.votes } : null;
+}
+
+/** 점 셋 (a, b, c) 에서 b 가 a–c 곧은 줄 위(격자 한 칸 안)에 있나 */
+function nearLine(ax: number, ay: number, bx: number, by: number, cx: number, cy: number): boolean {
+  const dx = cx - ax;
+  const dy = cy - ay;
+  const len = Math.hypot(dx, dy);
+  if (len === 0) return bx === ax && by === ay;
+  return Math.abs(dy * (bx - ax) - dx * (by - ay)) / len < 1;
+}
+
+/** 작은 그림 점 글자: 앞 점과의 차이 -31 ~ +31 = 글자 하나(DELTA_CHARS) · 그보다 크면 "~" + 절대 좌표 두 글자(36진) */
+const DELTA_CHARS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_';
+export function drawThumbEncode(pts: readonly number[]): string {
+  let out = '';
+  for (let i = 0; i < pts.length; i += 1) {
+    const v = pts[i]!;
+    const prev = i >= 2 ? pts[i - 2]! : null;
+    const d = prev === null ? null : v - prev;
+    if (d !== null && d >= -31 && d <= 31) out += DELTA_CHARS[d + 31];
+    else out += '~' + v.toString(36).padStart(2, '0');
+  }
+  return out;
+}
+export function drawThumbDecode(s: string): number[] {
+  const out: number[] = [];
+  for (let i = 0; i < s.length; ) {
+    if (s[i] === '~') {
+      out.push(parseInt(s.slice(i + 1, i + 3), 36));
+      i += 3;
+    } else {
+      out.push(out[out.length - 2]! + DELTA_CHARS.indexOf(s[i]!) - 31);
+      i += 1;
+    }
+  }
+  return out;
+}
+
+/** 작은 그림 op — 선 = 점 글자(p · drawThumbEncode) · 채우기 = 격자 좌표 */
+export type DrawThumbOp = { kind: 'fill'; color: string; x: number; y: number } | { kind?: undefined; color: string; width: number; p: string };
+
+/**
+ * ★★★ R139 2-C — 그림왕 투표용 작은 그림: 좌표 0~SIZE → 0~KING_GRID(정수) · 굵기도 같은 비율 ·
+ *   잇단 같은 점 · 곧은 줄(격자 한 칸 안) 가운데 점을 빼고 · 점은 앞 점과의 차이를 글자 하나로(drawThumbEncode) · 순서 그대로.
+ *   까닭(잰 값은 보고 2-C): 원본 그림 20장을 숫자 배열로 보내면 1MB 를 넘는다 — 투표 칸(휴대폰 3열 ≈ 100px · PC ≈ 180px)에는 이 격자로 충분하다.
+ */
+export function drawThumb<T extends { kind?: 'stroke' | 'fill'; color: string; width: number; pts: number[]; x?: number; y?: number }>(ops: readonly T[], grid: number = DRAW.KING_GRID): DrawThumbOp[] {
+  const k = grid / DRAW.SIZE;
+  const out: DrawThumbOp[] = [];
+  for (const op of ops) {
+    if (op.kind === 'fill') {
+      out.push({ kind: 'fill', color: op.color, x: Math.min(grid - 1, Math.round((op.x ?? 0) * k)), y: Math.min(grid - 1, Math.round((op.y ?? 0) * k)) });
+      continue;
+    }
+    const q: number[] = [];
+    for (let i = 0; i + 1 < op.pts.length; i += 2) {
+      const x = Math.round(op.pts[i]! * k);
+      const y = Math.round(op.pts[i + 1]! * k);
+      const n = q.length;
+      if (n >= 2 && q[n - 2] === x && q[n - 1] === y) continue;
+      if (n >= 4 && nearLine(q[n - 4]!, q[n - 3]!, q[n - 2]!, q[n - 1]!, x, y)) {
+        q[n - 2] = x;
+        q[n - 1] = y;
+        continue;
+      }
+      q.push(x, y);
+    }
+    if (q.length) out.push({ color: op.color, width: Math.max(1, Math.round(op.width * k * 10) / 10), p: drawThumbEncode(q) });
+  }
+  return out;
 }
 
 /** 점 배열 검사 — [x, y, x, y, …] 정수 0~SIZE · 짝수 길이 · 상한 */

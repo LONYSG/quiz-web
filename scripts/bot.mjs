@@ -143,6 +143,7 @@ const SCENARIO_ENV = {
   liarfool: { TOPIC_CACHE_MS: '0' },
   // ★ R083 — 캐치마인드 그림 90초 → 8초(아무도 못 맞히는 판)
   draw: { DRAW_ROUND_MS: '8000' },
+  drawking: { DRAW_REVEAL_MS: '600' },
   // ★ R096 — 곡 30초 → 17초(초성 15초 = 시작 2초 뒤) · 공개 2.5초(뒷북 · 평가)
   song: { SONG_MODE_PLAY_MS: '17000', RESOLVED_WAIT_MS: '2500' },
   mgcount: { MINIGAME_PHASE_SCALE: '0.05', DISCONNECT_REMOVE_MS: '1500' },
@@ -9155,39 +9156,42 @@ async function scenarioDraw() {
   host.socket.emit('game.start', {});
   await host.waitFor(() => host.since(g, 'game.started').length > 0, 12000, '시작');
   const started = host.since(g, 'game.started')[0];
-  // ── R1 — 출제 host
+  // ── R1 — ★★★ R139 2-C 차례는 바퀴마다 무작위 — 출제자(D)를 보기에서 읽고 나머지 둘(G1 · G2)이 맞힌다
   await host.waitFor(() => lastView(host)?.round === 1, 8000, 'R1');
-  const kw0 = lastView(host).keyword;
-  host.socket.emit('draw.reroll', {});
-  await host.waitFor(() => lastView(host)?.keyword && lastView(host).keyword !== kw0, 3000, '다른 제시어').catch(() => {});
-  const kw1 = lastView(host).keyword;
-  // ★ R123 — 무료 1회 뒤에는 유료(5P) — 버튼은 남고 값이 붙는다(값 · 잔액은 시나리오 r123 이 본다)
-  expectTrue('★★ 다른 제시어 1회 — 키워드 바뀜 · ★ R123 다음은 5P(canReroll · rerollCost 5)', kw1 && kw1 !== kw0 && lastView(host).canReroll === true && lastView(host).rerollCost === 5, JSON.stringify({ kw0, kw1, c: lastView(host).rerollCost }));
-  expectTrue('★★ 출제자만 키워드 · 나머지는 null', lastView(host).amDrawer && lastView(b2).keyword === null && lastView(b2).amDrawer === false, JSON.stringify({ b2: lastView(b2)?.keyword }));
-  host.socket.emit('draw.stroke', { id: 's1', color: '#111111', width: 6, pts: [100, 100, 200, 200, 300, 250] });
-  host.socket.emit('draw.stroke', { id: 's1', color: '#111111', width: 6, pts: [400, 300] });
-  host.socket.emit('draw.stroke', { id: 's2', color: '#e5383b', width: 18, pts: [500, 500, 600, 650] });
-  b2.socket.emit('draw.stroke', { id: 'x', color: '#111111', width: 6, pts: [1, 1, 2, 2] }); // 출제자 아님 → 거름
+  const D = bots.find((b) => idOf(b) === lastView(host).drawer);
+  const [G1, G2] = bots.filter((b) => b !== D);
+  await D.waitFor(() => lastView(D)?.keyword, 3000, '출제자 보기');
+  const kw0 = lastView(D).keyword;
+  D.socket.emit('draw.reroll', {});
+  await host.waitFor(() => lastView(D)?.keyword && lastView(D).keyword !== kw0, 3000, '다른 제시어').catch(() => {});
+  const kw1 = lastView(D).keyword;
+  // ★★★ R139 2-C — 무료 1회 뒤에는 3P부터(버튼은 남고 값이 붙는다 · 값 · 잔액은 시나리오 r123 이 본다)
+  expectTrue('★★ 다른 제시어 1회 — 키워드 바뀜 · ★ R139 다음은 3P(canReroll · rerollCost 3)', kw1 && kw1 !== kw0 && lastView(D).canReroll === true && lastView(D).rerollCost === 3, JSON.stringify({ kw0, kw1, c: lastView(D).rerollCost }));
+  expectTrue('★★ 출제자만 키워드 · 나머지는 null', lastView(D).amDrawer && lastView(G1).keyword === null && lastView(G1).amDrawer === false, JSON.stringify({ b2: lastView(G1)?.keyword }));
+  D.socket.emit('draw.stroke', { id: 's1', color: '#111111', width: 6, pts: [100, 100, 200, 200, 300, 250] });
+  D.socket.emit('draw.stroke', { id: 's1', color: '#111111', width: 6, pts: [400, 300] });
+  D.socket.emit('draw.stroke', { id: 's2', color: '#e5383b', width: 18, pts: [500, 500, 600, 650] });
+  G1.socket.emit('draw.stroke', { id: 'x', color: '#111111', width: 6, pts: [1, 1, 2, 2] }); // 출제자 아님 → 거름
   await sleep(400);
-  expectTrue('★★★ 선 조각 중계 — 다른 사람에게 3조각 · 출제자 아닌 선은 거름', strokesGot.get(b2) === 3 && strokesGot.get(b3) === 3, JSON.stringify([...strokesGot.values()]));
+  expectTrue('★★★ 선 조각 중계 — 다른 사람에게 3조각 · 출제자 아닌 선은 거름', strokesGot.get(G1) === 3 && strokesGot.get(G2) === 3, JSON.stringify([...strokesGot.values()]));
   // ── ★★ R087 (D-344) — 주제 기본 숨김 · 출제자 힌트 셋(각 1회) · 출제자 아닌 사람은 거름
-  expectTrue('★★ R087 주제 기본 숨김(R090 확인 — 찬종 "버튼 누르면 보여주고 아니면 보여주지 마") — 맞히는 사람 · 늦게 온 사람 topic · nameKo null · 출제자는 보임 · 힌트 셋 남음', lastView(b2).nameKo === null && lastView(b2).topic === null && lastView(b3).topic === null && lastView(host).nameKo && lastView(host).hintsLeft.length === 3, JSON.stringify({ b2: lastView(b2).nameKo, h: lastView(host).nameKo, left: lastView(host).hintsLeft }));
+  expectTrue('★★ R087 주제 기본 숨김(R090 확인 — 찬종 "버튼 누르면 보여주고 아니면 보여주지 마") — 맞히는 사람 · 늦게 온 사람 topic · nameKo null · 출제자는 보임 · 힌트 셋 남음', lastView(G1).nameKo === null && lastView(G1).topic === null && lastView(G2).topic === null && lastView(D).nameKo && lastView(D).hintsLeft.length === 3, JSON.stringify({ b2: lastView(G1).nameKo, h: lastView(D).nameKo, left: lastView(D).hintsLeft }));
   const hintSys0 = chats.length;
-  b2.socket.emit('draw.hint', { kind: 'length' }); // 출제자 아님 → 거름
+  G1.socket.emit('draw.hint', { kind: 'length' }); // 출제자 아님 → 거름
   await sleep(200);
-  for (const kind of ['length', 'initial', 'topic']) host.socket.emit('draw.hint', { kind });
-  await b2.waitFor(() => lastView(b2)?.hints?.topic, 3000, '힌트 셋').catch(() => {});
-  const hb = lastView(b2);
-  expectTrue('★★★ R087 힌트 셋 — 글자 수(○ 꼴) · 초성(★ R095 전체 — 글자 수와 같은 길이 · R096 에서 낡은 기대 고침) · 주제 = 세트 이름 · 출제자 남은 힌트 0', /○/.test(hb.hints.length ?? '') && /글자/.test(hb.hints.length ?? '') && (hb.hints.initial ?? '').replace(/\s/g, '').length === (hb.hints.length?.match(/(\d+)글자/)?.[1] ? Number(hb.hints.length.match(/(\d+)글자/)[1]) : -1) && hb.hints.topic === lastView(host).nameKo && hb.nameKo === lastView(host).nameKo && lastView(host).hintsLeft.length === 0, JSON.stringify({ hints: hb.hints, left: lastView(host).hintsLeft }));
-  host.socket.emit('draw.hint', { kind: 'length' }); // 두 번째 → 거름
+  for (const kind of ['length', 'initial', 'topic']) D.socket.emit('draw.hint', { kind });
+  await G1.waitFor(() => lastView(G1)?.hints?.topic, 3000, '힌트 셋').catch(() => {});
+  const hb = lastView(G1);
+  expectTrue('★★★ R087 힌트 셋 — 글자 수(○ 꼴) · 초성(★ R095 전체 — 글자 수와 같은 길이 · R096 에서 낡은 기대 고침) · 주제 = 세트 이름 · 출제자 남은 힌트 0', /○/.test(hb.hints.length ?? '') && /글자/.test(hb.hints.length ?? '') && (hb.hints.initial ?? '').replace(/\s/g, '').length === (hb.hints.length?.match(/(\d+)글자/)?.[1] ? Number(hb.hints.length.match(/(\d+)글자/)[1]) : -1) && hb.hints.topic === lastView(D).nameKo && hb.nameKo === lastView(D).nameKo && lastView(D).hintsLeft.length === 0, JSON.stringify({ hints: hb.hints, left: lastView(D).hintsLeft }));
+  D.socket.emit('draw.hint', { kind: 'length' }); // 두 번째 → 거름
   await sleep(200);
   // ★★★ R138 O — 힌트 공개 시스템 줄은 채팅에 쌓지 않는다(알약이 보여 준다)
   expectTrue('★★ R087 → R138 O 힌트 공개 시스템 줄 없음(알약만) · 같은 힌트 두 번 거름', chats.slice(hintSys0).filter((c) => c.system && /공개했어요/.test(c.text)).length === 0, JSON.stringify(chats.slice(hintSys0).map((c) => c.text)));
-  host.chat(`${kw1} 그려요`);
+  D.chat(`${kw1} 그려요`);
   await sleep(200);
-  host.chat('3글자예요');
+  D.chat('3글자예요');
   await sleep(300);
-  expect('★★★ 출제자 채팅 — 키워드 · 글자 수 힌트 거부', rejected.get(host), ['keyword', 'length_hint']);
+  expect('★★★ 출제자 채팅 — 키워드 · 글자 수 힌트 거부', rejected.get(D), ['keyword', 'length_hint']);
   late.join(roomId);
   await late.waitFor(() => late.snapshot?.room.id === roomId, 6000, '중간 입장');
   await sleep(300);
@@ -9202,20 +9206,20 @@ async function scenarioDraw() {
     b.socket.on('draw.fill', () => fills.set(b, fills.get(b) + 1));
     b.socket.on('draw.undo', (p) => undos.get(b).push(p.id));
   }
-  host.socket.emit('draw.fill', { id: 'f1', x: 10, y: 10, color: '#38bdf8' });
-  b2.socket.emit('draw.fill', { id: 'fx', x: 10, y: 10, color: '#38bdf8' }); // 출제자 아님 → 거름
-  host.socket.emit('draw.fill', { id: 'f2', x: 1000, y: 10, color: '#38bdf8' }); // 격자 밖 → 거름
+  D.socket.emit('draw.fill', { id: 'f1', x: 10, y: 10, color: '#38bdf8' });
+  G1.socket.emit('draw.fill', { id: 'fx', x: 10, y: 10, color: '#38bdf8' }); // 출제자 아님 → 거름
+  D.socket.emit('draw.fill', { id: 'f2', x: 1000, y: 10, color: '#38bdf8' }); // 격자 밖 → 거름
   await sleep(300);
-  host.socket.emit('draw.undo', {});
-  host.socket.emit('draw.undo', {});
+  D.socket.emit('draw.undo', {});
+  D.socket.emit('draw.undo', {});
   await sleep(300);
-  host.socket.emit('draw.stroke', { id: 's2', color: '#e5383b', width: 18, pts: [1, 1, 2, 2] }); // 되돌린 id 로 다시 → 거름
+  D.socket.emit('draw.stroke', { id: 's2', color: '#e5383b', width: 18, pts: [1, 1, 2, 2] }); // 되돌린 id 로 다시 → 거름
   await sleep(300);
-  expectTrue('★★★ R089 페인트통 op 하나 전원에게(출제자 아님 · 격자 밖 거름) · 되돌리기 둘 = 채우기 → 선 순(뒤에서부터) · 되돌린 id 다시 안 생김', [b2, b3, late].every((b) => fills.get(b) === 1 && undos.get(b).join() === 'f1,s2') && strokesGot.get(b2) === 3, JSON.stringify({ f: [...fills.values()], u: [...undos.values()], s: strokesGot.get(b2) }));
+  expectTrue('★★★ R089 페인트통 op 하나 전원에게(출제자 아님 · 격자 밖 거름) · 되돌리기 둘 = 채우기 → 선 순(뒤에서부터) · 되돌린 id 다시 안 생김', [G1, G2, late].every((b) => fills.get(b) === 1 && undos.get(b).join() === 'f1,s2') && strokesGot.get(G1) === 3, JSON.stringify({ f: [...fills.values()], u: [...undos.values()], s: strokesGot.get(G1) }));
   // ── ★★ R090 (D-347) — 다시 실행 · 전체 지우기도 되돌리기 · 새 작업이 오면 다시 실행 비움 — 받는 쪽마다 op 목록을 사건으로 따라가 서버와 같은지
-  const seen = new Map([b2, b3, late].map((b) => [b, ['s1']]));
-  const hists = new Map([host, b2].map((b) => [b, []]));
-  for (const b of [b2, b3, late]) {
+  const seen = new Map([G1, G2, late].map((b) => [b, ['s1']]));
+  const hists = new Map([D, G1].map((b) => [b, []]));
+  for (const b of [G1, G2, late]) {
     const L = () => seen.get(b);
     b.socket.on('draw.redo', (p) => L().push(p.op.id));
     b.socket.on('draw.undo', (p) => seen.set(b, L().filter((x) => x !== p.id)));
@@ -9223,86 +9227,99 @@ async function scenarioDraw() {
     b.socket.on('draw.ops', (p) => seen.set(b, p.ops.map((o) => o.id)));
     b.socket.on('draw.fill', (p) => L().push(p.id));
   }
-  for (const b of [host, b2]) b.socket.on('draw.hist', (p) => hists.get(b).push([p.undo, p.redo]));
-  const redoEv = new Map([b2].map((b) => [b, 0]));
-  b2.socket.on('draw.redo', () => redoEv.set(b2, redoEv.get(b2) + 1));
+  for (const b of [D, G1]) b.socket.on('draw.hist', (p) => hists.get(b).push([p.undo, p.redo]));
+  const redoEv = new Map([G1].map((b) => [b, 0]));
+  G1.socket.on('draw.redo', () => redoEv.set(b2, redoEv.get(G1) + 1));
   const step = async (ev) => {
-    host.socket.emit(ev, {});
+    D.socket.emit(ev, {});
     await sleep(150);
   };
-  b2.socket.emit('draw.redo', {}); // 출제자 아님 → 거름
+  G1.socket.emit('draw.redo', {}); // 출제자 아님 → 거름
   await step('draw.redo'); // s2 다시
   await step('draw.redo'); // f1 다시
-  const afterRedo = seen.get(b2).join();
+  const afterRedo = seen.get(G1).join();
   await step('draw.clear');
-  const afterClear = seen.get(b2).join();
+  const afterClear = seen.get(G1).join();
   await step('draw.undo'); // 지우기 되돌림 → 목록 통째
-  const afterUndoClear = seen.get(b3).join();
+  const afterUndoClear = seen.get(G2).join();
   await step('draw.redo'); // 다시 지움
   const afterRedoClear = seen.get(late).join();
   await step('draw.undo'); // 다시 되살림
-  host.socket.emit('draw.fill', { id: 'f3', x: 500, y: 500, color: '#2b9348' }); // 새 작업 → 다시 실행 비움
+  D.socket.emit('draw.fill', { id: 'f3', x: 500, y: 500, color: '#2b9348' }); // 새 작업 → 다시 실행 비움
   await sleep(150);
-  const redoBefore = redoEv.get(b2);
+  const redoBefore = redoEv.get(G1);
   await step('draw.redo'); // 할 것 없음 → 거름
-  const redoAfterNew = redoEv.get(b2) - redoBefore;
+  const redoAfterNew = redoEv.get(G1) - redoBefore;
   await step('draw.undo'); // f3
   await step('draw.undo'); // f1
   await step('draw.undo'); // s2
   await sleep(150);
-  const lastH = hists.get(host).at(-1);
+  const lastH = hists.get(D).at(-1);
   expectTrue(
     '★★★ R090 다시 실행 — 되돌린 둘 다시(s1 · s2 · f1) · 전체 지우기 → 되돌리면 목록 통째 · 다시 실행 = 다시 지움 · 새 작업 뒤 다시 실행 없음 · 세 받는 쪽 목록 같음 · 할 것 수(되돌리기 1 · 다시 실행 3)',
-    afterRedo === 's1,s2,f1' && afterClear === '' && afterUndoClear === 's1,s2,f1' && afterRedoClear === '' && redoAfterNew === 0 && [b2, b3, late].every((b) => seen.get(b).join() === 's1') && lastH?.join() === '1,3' && hists.get(b2).at(-1)?.join() === '1,3',
-    JSON.stringify({ afterRedo, afterClear, afterUndoClear, afterRedoClear, redoAfterNew, seen: [...seen.values()].map((x) => x.join()), lastH, h2: hists.get(b2).at(-1) }),
+    afterRedo === 's1,s2,f1' && afterClear === '' && afterUndoClear === 's1,s2,f1' && afterRedoClear === '' && redoAfterNew === 0 && [G1, G2, late].every((b) => seen.get(b).join() === 's1') && lastH?.join() === '1,3' && hists.get(G1).at(-1)?.join() === '1,3',
+    JSON.stringify({ afterRedo, afterClear, afterUndoClear, afterRedoClear, redoAfterNew, seen: [...seen.values()].map((x) => x.join()), lastH, h2: hists.get(G1).at(-1) }),
   );
   const c0 = chats.length;
-  // ★ R101 — 선착순: b2 · b3 가 거의 같이 쳐도 서버가 먼저 받은 b2 한 명만 · 그 자리에서 공개
-  b2.chat(kw1);
-  b3.chat(kw1);
+  // ★ R101 — 선착순: G1 · G2 가 거의 같이 쳐도 서버가 먼저 받은 G1 한 명만 · 그 자리에서 공개
+  G1.chat(kw1);
+  G2.chat(kw1);
   await host.waitFor(() => lastView(host)?.phase === 'reveal' && lastView(host).round === 1, 5000, 'R1 공개');
   const r1 = lastView(host);
   expect('★★ R089 공개 때 op 목록 = s1 하나(되돌린 둘 빠짐)', (r1.strokes ?? []).map((x) => x.id), ['s1']);
-  expect('★★★ R101 R1 — 먼저 맞힌 b2 한 명 · 점수 +2 · 출제 +1 · 첫 정답에 바로 공개(b3 는 정답 아님)', [r1.solved.map((s) => s.accountId), r1.scores], [[idOf(b2)], { [idOf(b2)]: 2, [idOf(host)]: 1 }]);
+  expect('★★★ R139 2-C R1 — 먼저 맞힌 G1 한 명 +1 · 그린 사람 0 · 첫 정답에 바로 공개(G2 는 정답 아님)', [r1.solved.map((s) => s.accountId), r1.scores], [[idOf(G1)], { [idOf(G1)]: 1 }]);
+  expectTrue('★★★ R139 2-C 정답 알림에 다음 차례(nextDrawer · 이번 바퀴 안 · 방금 그린 사람 아님 · 중간 입장자 아님)', !!r1.nextDrawer && r1.nextDrawer !== idOf(D) && r1.nextDrawer !== idOf(late), JSON.stringify({ next: r1.nextDrawer }));
   await sleep(300);
   const newChats = chats.slice(c0);
   expectTrue('★★★ 맞힌 글은 채팅에 안 보이고 시스템 줄 "정답!" 하나(선착순)', newChats.filter((c) => c.system && /정답!/.test(c.text)).length === 1 && newChats.filter((c) => c.text === kw1).length <= 1, JSON.stringify(newChats.map((c) => c.text)));
-  // ── R2 — 출제 b2 · 아무도 못 맞힘
+  // ── R2 — 아무도 못 맞힘
   await host.waitFor(() => lastView(host)?.round === 2 && lastView(host).phase === 'draw', 10000, 'R2');
-  expect('★★ R2 출제자 = 입장순 다음(b2) · 중간 입장자도 참가', [lastView(host).drawer, lastView(late)?.spectating], [idOf(b2), false]);
+  const D2 = lastView(host).drawer;
+  expectTrue('★★★ R139 2-C R2 출제자 = 정답 알림의 다음 차례 · 첫 바퀴(처음 셋) 안 · 중간 입장자는 맞히기만(구경 아님)', D2 === r1.nextDrawer && D2 !== idOf(late) && lastView(late)?.spectating === false, JSON.stringify({ D2, next: r1.nextDrawer, sp: lastView(late)?.spectating }));
   await host.waitFor(() => lastView(host)?.round === 2 && lastView(host).phase === 'reveal', 15000, 'R2 공개');
   expect('★★ R2 — 아무도 못 맞힘 · 점수 없음', [lastView(host).solved.length, lastView(host).scores], [0, {}]);
-  // ── R3 — 출제 b3 · host 오답 → 정답
+  // ── R3 — 오답 → 정답(출제자 아닌 첫 사람)
   await host.waitFor(() => lastView(host)?.round === 3 && lastView(host).phase === 'draw', 10000, 'R3');
   await sleep(200);
-  const kw3 = lastView(b3).keyword;
+  const D3b = all.find((b) => idOf(b) === lastView(host).drawer);
+  const S3 = [host, b2, b3].find((b) => b !== D3b);
+  const kw3 = lastView(D3b).keyword;
+  expectTrue('★★★ R139 2-C 첫 바퀴 = 처음 셋이 한 번씩(R1 · R2 · R3) · 중간 입장자 없음', new Set([idOf(D), D2, idOf(D3b)]).size === 3 && ![idOf(D), D2, idOf(D3b)].includes(idOf(late)), JSON.stringify([idOf(D), D2, idOf(D3b)]));
   const c1 = chats.length;
-  host.chat('혹시이건가zz');
+  S3.chat('혹시이건가zz');
   await sleep(300);
-  host.chat(kw3);
+  S3.chat(kw3);
   await host.waitFor(() => lastView(host)?.round === 3 && lastView(host).phase === 'reveal', 15000, 'R3 공개');
   expectTrue('★★ R3 — 오답은 보통 채팅으로 보임', chats.slice(c1).some((c) => c.text === '혹시이건가zz' && !c.system), JSON.stringify(chats.slice(c1).map((c) => c.text)));
-  expect('★★★ R101 R3 — host +2 · 출제 b3 +1', lastView(host).scores, { [idOf(host)]: 2, [idOf(b3)]: 1 });
-  // ── ★★★ R101 R4 — 출제 late(중간 입장자): 출제자 아닌 사람의 포기 = bad · 출제자 포기 → 바로 공개 · 점수 0 · gaveUp
+  expect('★★★ R139 2-C R3 — 맞힌 사람 +1 만', lastView(host).scores, { [idOf(S3)]: 1 });
+  // ── ★★★ R101 R4 — 둘째 바퀴 첫 차례(R3 출제자 아님): 출제자 아닌 사람의 포기 = bad · 출제자 포기 → 바로 공개 · 점수 0 · gaveUp
   await host.waitFor(() => lastView(host)?.round === 4 && lastView(host).phase === 'draw', 10000, 'R4');
+  const drawer4 = all.find((b) => idOf(b) === lastView(host).drawer);
+  expectTrue('★★★ R139 2-C 바퀴가 바뀔 때 잇따라 그리지 않음(R4 ≠ R3 출제자)', drawer4 !== D3b, JSON.stringify({ r3: idOf(D3b), r4: idOf(drawer4) }));
+  const nonDrawer = all.find((b) => b !== drawer4);
   const giveRej = [];
-  host.socket.on('draw.rejected', (p) => giveRej.push(p.reason));
-  host.socket.emit('draw.giveUp', {});
+  nonDrawer.socket.on('draw.rejected', (p) => giveRej.push(p.reason));
+  nonDrawer.socket.emit('draw.giveUp', {});
   await sleep(300);
   expectTrue('★★ R101 출제자 아닌 사람의 포기 → 거름(bad) · 그림 그대로', giveRej.includes('bad') && lastView(host).phase === 'draw', JSON.stringify({ giveRej, ph: lastView(host).phase }));
   const t4 = Date.now();
-  const drawer4 = all.find((b) => idOf(b) === lastView(host).drawer);
   drawer4.socket.emit('draw.giveUp', {});
   await host.waitFor(() => lastView(host)?.round === 4 && lastView(host).phase === 'reveal', 3000, 'R4 포기 공개');
   const r4 = lastView(host);
-  expectTrue('★★★ R101 포기 → 바로 공개(3초 안) · gaveUp · 점수 0 · 제시어 공개 · 시스템 줄 "출제자가 포기했어요"', Date.now() - t4 < 3000 && r4.gaveUp === true && Object.keys(r4.scores ?? {}).length === 0 && !!r4.keyword && chats.some((c) => c.system && /출제자가 포기했어요/.test(c.text)), JSON.stringify({ ms: Date.now() - t4, g: r4.gaveUp, s: r4.scores, k: r4.keyword }));
+  expectTrue('★★★ R101 포기 → 바로 공개(3초 안) · gaveUp · 점수 0 · 제시어 공개 · 시스템 줄 "출제자가 포기했어요" · 마지막 그림이라 다음 차례 없음', Date.now() - t4 < 3000 && r4.gaveUp === true && Object.keys(r4.scores ?? {}).length === 0 && !!r4.keyword && r4.nextDrawer === null && chats.some((c) => c.system && /출제자가 포기했어요/.test(c.text)), JSON.stringify({ ms: Date.now() - t4, g: r4.gaveUp, s: r4.scores, k: r4.keyword, n: r4.nextDrawer }));
+  // ── ★★★ R139 2-C 그림왕 투표 — 그림 4장 · 모두 건너뛰기 → 그림왕 없음
+  await host.waitFor(() => lastView(host)?.phase === 'king', 10000, '그림왕 투표');
+  const kv = lastView(host).king;
+  expectTrue('★★★ R139 2-C 판 끝 → 그림왕 투표(그림 4장 · 그린 순서 · 투표자 4명)', kv.drawings.map((d) => d.no).join() === '1,2,3,4' && kv.voters.length === 4, JSON.stringify({ d: kv.drawings.map((d) => d.no), v: kv.voters.length }));
+  for (const b of all) b.socket.emit('draw.kingVote', { no: null });
   await host.waitFor(() => host.since(g, 'game.result').length > 0, 15000, '결과');
   const res = host.since(g, 'game.result')[0].payload;
   const got = Object.fromEntries(res.ranking.map((r) => [r.accountId, r.score]));
-  expect('★★★ R101 결과 점수 합 — host 1 + 2 = 3 · b2 2 · b3 1 · 중간 입장 0(포기)', [host, b2, b3, late].map((b) => got[idOf(b)] ?? null), [3, 2, 1, 0]);
-  expect('★★ 결과 mode draw · completed', [res.mode, res.endReason], ['draw', 'completed']);
-  const rows = await withDb(async (c) => (await c.query(`SELECT round, outcome, rerolled, strokes_count s, drawer_account_id::text d FROM draw_rounds WHERE game_id = $1 ORDER BY round`, [started.gameId])).rows);
-  expect('★★★ draw_rounds 4행 — 결과(선착순 1명 = some · 포기 = none) · 다른 제시어 · 선 수 · 출제자', rows.map((r) => [r.round, r.outcome, r.rerolled, r.s, r.d]), [[1, 'some', true, 1, idOf(host)], [2, 'none', false, 0, idOf(b2)], [3, 'some', false, 0, idOf(b3)], [4, 'none', false, 0, idOf(late)]]);
+  const want = Object.fromEntries(all.map((b) => [idOf(b), (b === G1 ? 1 : 0) + (b === S3 ? 1 : 0)]));
+  expect('★★★ R139 2-C 결과 점수 = 맞힌 횟수(그린 사람 0)', all.map((b) => got[idOf(b)] ?? 0), all.map((b) => want[idOf(b)]));
+  expect('★★ 결과 mode draw · completed · 그림왕 없음(모두 건너뜀)', [res.mode, res.endReason, res.drawKing], ['draw', 'completed', null]);
+  const rows = await withDb(async (c) => (await c.query(`SELECT round, outcome, rerolled, strokes_count s, drawer_account_id::text d, king_votes kv, king FROM draw_rounds WHERE game_id = $1 ORDER BY round`, [started.gameId])).rows);
+  expect('★★★ draw_rounds 4행 — 결과(선착순 1명 = some · 포기 = none) · 다른 제시어 · 선 수 · 출제자 · 그림왕 표 0', rows.map((r) => [r.round, r.outcome, r.rerolled, r.s, r.d, r.kv, r.king]), [[1, 'some', true, 1, idOf(D), 0, false], [2, 'none', false, 0, D2, 0, false], [3, 'some', false, 0, idOf(D3b), 0, false], [4, 'none', false, 0, idOf(drawer4), 0, false]]);
   for (const b of all) {
     b.leave();
     await sleep(40);
@@ -11564,6 +11581,12 @@ const SCENARIOS = {
     return checkSummary();
   },
   draw: scenarioDraw,
+  // ★★★ R139 2-C — 캐치마인드 새 규칙 한 판(3 · 6 · 10명 × 2바퀴 + 그림왕)
+  drawking: async () => {
+    const m = makeR139({ makeBots, Bot, withDb, sleep, expect, expectTrue, checkSummary, answersForText, postJson, log, topicsLoad });
+    for (const n of (process.env.DRAW_NS ?? '3,6,10').split(',').map(Number)) await m.r139draw(n);
+    return checkSummary();
+  },
   // ★★★ R096 — 노래 맞히기 방식
   song: scenarioSong,
   mgcount: scenarioMgCount,

@@ -99,10 +99,30 @@ export interface DrawStrokeView {
   x?: number;
   y?: number;
 }
+/** ★★★ R139 2-C — 그림왕 투표 보기 · 작은 그림(op — 선 p = 점 글자 · drawThumbDecode) */
+export interface DrawKingView {
+  startedAt: number;
+  endsAt: number;
+  drawings: { no: number; drawer: string; keyword: string; ops: import('@quiz/shared').DrawThumbOp[] }[];
+  voters: string[];
+  voted: number;
+  myVote?: number | null;
+  canVote: boolean;
+}
+export interface DrawKingResult {
+  accountId: string;
+  nickname: string;
+  round: number;
+  keyword: string;
+  votes: number;
+  ops: import('@quiz/shared').DrawThumbOp[];
+}
+
 export interface DrawView {
   round: number;
   rounds: number;
-  phase: 'draw' | 'reveal';
+  /** ★★★ R139 2-C — king = 판 끝 그림왕 투표 */
+  phase: 'draw' | 'reveal' | 'king';
   phaseStartedAt: number;
   phaseEndsAt: number;
   /** ★ R087 — 주제는 기본 숨김(출제자 · [주제] 힌트 뒤 · 공개 뒤에만) */
@@ -129,6 +149,10 @@ export interface DrawView {
   scores: Record<string, number> | null;
   /** ★ R101 — 공개 때: 출제자가 포기했나 */
   gaveUp?: boolean;
+  /** ★★★ R139 2-C — 정답 알림 때 다음 차례(마지막 그림이면 null) */
+  nextDrawer?: string | null;
+  /** ★★★ R139 2-C — 그림왕 투표(phase king 일 때만) */
+  king?: DrawKingView | null;
 }
 
 /** ★★★ R082 — 라이어 판 보기(서버 liar/engine.ts LiarView 와 같은 꼴 · 사람마다 다름) */
@@ -347,6 +371,8 @@ export interface GameResultView {
   endedQuestionCount: number;
   totalQuestions: number;
   /** ★★★ R057 — 미니게임만 판이면 'minigame'(점수 = 순위 점수 합) */
+  /** ★★★ R139 2-C — 캐치마인드 그림왕(없으면 null) */
+  drawKing?: DrawKingResult | null;
   mode?: 'quiz' | 'minigame' | 'liar' | 'draw' | 'song';
   minigameSeries?: { done: number; total: number } | null;
   /** ★★★ R079 — 팀전 판의 팀 점수 · 승패 · 보너스(D-335) */

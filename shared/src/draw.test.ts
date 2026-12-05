@@ -1,12 +1,10 @@
 // R083 — 캐치마인드 순수 함수
 import { describe, expect, it } from 'vitest';
-import { DRAW, floodFill, gridHash, hexToRgb, drawDiffPlan, drawDrawerScore, drawInitials, drawLengthHint, drawLengthPattern, drawPointsOk, drawSolverScore, isDrawColor } from './draw.js';
+import { DRAW, floodFill, gridHash, hexToRgb, drawDiffPlan, drawInitials, drawLengthHint, drawLengthPattern, drawPointsOk, drawSolverScore, isDrawColor } from './draw.js';
 
 describe('캐치마인드', () => {
-  it('점수 — 맞힌 순서 3 · 2 · 1 · 1 · 출제자 = 맞힌 수(상한 3)', () => {
-    // ★ R101 — 선착순 한 명: 맞힌 사람 +2 · 그린 사람 +1 · 아무도 못 맞히면 0
-    expect([0, 1, 2].map(drawSolverScore)).toEqual([2, 0, 0]);
-    expect([0, 1, 5].map(drawDrawerScore)).toEqual([0, 1, 1]);
+  it('점수 — 선착순 한 명만 +1(★★★ R139 2-C · 그린 사람 점수 없음)', () => {
+    expect([0, 1, 2].map(drawSolverScore)).toEqual([1, 0, 0]);
     expect(DRAW.ROUND_MS).toBe(120_000);
   });
   it('글자 수 힌트 거부 · 보통 말은 통과', () => {

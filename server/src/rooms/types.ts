@@ -572,6 +572,8 @@ export interface GameResultData {
   minigameSeries: { done: number; total: number } | null;
   /** ★★★ R079 — 팀전 판이면 팀 점수 · 승패 · 보너스(D-335) · 아니면 null */
   teams: import('@quiz/shared').TeamResult | null;
+  /** ★★★ R139 2-C — 캐치마인드 판의 그림왕(투표로 · 없으면 null) — 그린 사람 · 몇 번째 그림 · 제시어 · 표 수 · 작은 그림 */
+  drawKing: import('../draw/engine.js').DrawKingResult | null;
 }
 
 /** 참가자 한 명의 경험률 (guide 6절 표기: "1,234문제 중 153문제 (12.4%)") */

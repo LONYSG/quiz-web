@@ -290,5 +290,131 @@ export function makeR139({ makeBots, withDb, sleep, expect, expectTrue, log, top
     return true;
   }
 
-  return { r139a, r139b, r139c, r139liar };
+
+  // ★★★ R139 2-C — 캐치마인드 새 규칙 한 판(n명 × 2바퀴 = 2n 그림) + 그림왕 투표
+  //   본 것: 바퀴마다 모두 한 번 · 잇따라 그리지 않음 · 정답 알림의 다음 차례 = 실제 다음 차례 · 맞힌 사람만 +1 · 그림이 있어도 바꾸기(무료) → 그림 지움 · 시간 그대로 ·
+  //   그림왕(자기 그림 거부 · 동률 = 빨리 맞혀진 그림) · 결과 drawKing · draw_rounds king_votes · king · 투표 화면 보내는 양
+  async function r139draw(n) {
+    log(`시나리오 drawking — ★★★ R139 2-C 캐치마인드 ${n}명 · 2바퀴 + 그림왕`);
+    const bots = await makeBots(n);
+    const [host] = bots;
+    for (const b of bots) await b.connect();
+    host.createRoom(`R139 캐치 ${n}`);
+    await host.waitFor(() => host.snapshot !== null, 6000, '방');
+    const roomId = host.snapshot.room.id;
+    for (const b of bots.slice(1)) {
+      b.join(roomId);
+      await b.waitFor(() => b.snapshot?.room.id === roomId, 6000, '입장');
+    }
+    const ids = await withDb(async (c) => new Map((await c.query(`SELECT id::text, login_id FROM accounts WHERE login_id = ANY($1)`, [bots.map((b) => b.loginId)])).rows.map((r) => [r.login_id, r.id])));
+    const idOf = (b) => ids.get(b.loginId);
+    const byId = new Map(bots.map((b) => [idOf(b), b]));
+    const rounds = 2 * n;
+    let m = host.mark();
+    host.socket.emit('lobby.updateSettings', { questionCount: 5, mode: 'draw', minigameRounds: rounds });
+    await host.waitFor(() => host.since(m, 'lobby.settingsUpdated').some((e) => e.settings?.mode === 'draw'), 4000, '설정');
+    const views = new Map(bots.map((b) => [b, []]));
+    const bytes = new Map(bots.map((b) => [b, []]));
+    let clears = 0;
+    for (const b of bots) {
+      b.socket.on('draw.state', (p) => {
+        if (!p.draw) return;
+        views.get(b).push(p.draw);
+        if (p.draw.phase === 'king') bytes.get(b).push(Buffer.byteLength(JSON.stringify(p)));
+      });
+    }
+    bots[1].socket.on('draw.clear', () => (clears += 1));
+    const last = (b) => views.get(b)[views.get(b).length - 1];
+    const g = host.mark();
+    host.socket.emit('game.start', {});
+    await host.waitFor(() => host.since(g, 'game.started').length > 0, 12000, '시작');
+    const started = host.since(g, 'game.started')[0];
+    const drawers = [];
+    const nexts = [];
+    const solvedBy = [];
+    let rerollOk = null;
+    for (let r = 1; r <= rounds; r += 1) {
+      await host.waitFor(() => last(host)?.round === r && last(host).phase === 'draw', 15000, `R${r}`);
+      const D = byId.get(last(host).drawer);
+      drawers.push(idOf(D));
+      await D.waitFor(() => last(D)?.round === r && last(D).keyword, 3000, '출제자 보기');
+      D.socket.emit('draw.stroke', { id: `s${r}`, color: '#111111', width: 6, pts: [100, 100, 400, 300, 700, 650] });
+      await sleep(120);
+      if (r === 2) {
+        // 그림이 있어도 바꿈(무료) → 그림 지움 · 남은 시간 그대로
+        const kw = last(D).keyword;
+        const ends = last(D).phaseEndsAt;
+        const c0 = clears;
+        D.socket.emit('draw.reroll', {});
+        await D.waitFor(() => last(D).keyword !== kw, 3000, '바꿈');
+        await sleep(150);
+        rerollOk = { kw: last(D).keyword !== kw, cleared: clears - c0, strokes: last(D).strokes.length, sameEnd: last(D).phaseEndsAt === ends, next: last(D).rerollCost };
+        D.socket.emit('draw.stroke', { id: `s${r}b`, color: '#e5383b', width: 18, pts: [200, 800, 800, 200] });
+        await sleep(120);
+      }
+      // 1번 그림은 늦게(1.2초) · 2번 그림은 바로 — 그림왕 동률 풀이(빨리 맞혀진 그림)를 보려고
+      if (r === 1) await sleep(1200);
+      // 맞히는 사람은 돌아가며(한 사람이 잇따라 치면 채팅 도배 막기에 걸린다)
+      const others = bots.filter((b) => b !== D);
+      const S = others[r % others.length];
+      const sRej = [];
+      const onRej = (p) => sRej.push(p);
+      S.socket.on('draw.chatRejected', onRej);
+      S.socket.on('error', onRej);
+      S.socket.emit('chat.send', { text: last(D).keyword, epoch: null });
+      setTimeout(() => { S.socket.off('draw.chatRejected', onRej); S.socket.off('error', onRej); if (sRej.length) log(`  [drawking] R${r} 맞히기 거부: ${JSON.stringify(sRej)} · 글 ${last(D).keyword}`); }, 1500);
+      solvedBy.push(idOf(S));
+      await host.waitFor(() => last(host)?.round === r && last(host).phase === 'reveal', 5000, `R${r} 공개`);
+      nexts.push(last(host).nextDrawer);
+    }
+    const lap1 = drawers.slice(0, n);
+    const lap2 = drawers.slice(n);
+    const all = bots.map(idOf).sort().join();
+    expectTrue(`★★★ R139 2-C ${n}명 — 바퀴마다 모두 한 번(1바퀴 · 2바퀴)`, [...lap1].sort().join() === all && [...lap2].sort().join() === all, JSON.stringify({ lap1, lap2 }));
+    expectTrue(`★★★ R139 2-C ${n}명 — 잇따라 그리지 않음(바퀴가 바뀔 때도)`, drawers.every((d, i) => i === 0 || d !== drawers[i - 1]), JSON.stringify(drawers));
+    expectTrue(`★★★ R139 2-C ${n}명 — 정답 알림의 다음 차례 = 실제 다음 차례 · 마지막은 없음`, nexts.slice(0, -1).every((x, i) => x === drawers[i + 1]) && nexts[nexts.length - 1] === null, JSON.stringify({ nexts, drawers }));
+    expectTrue(`★★★ R139 2-C ${n}명 — 그림이 있어도 다른 제시어(무료) · 그림 지움 · 남은 시간 그대로 · 다음은 3P`, rerollOk && rerollOk.kw && rerollOk.cleared === 1 && rerollOk.strokes === 0 && rerollOk.sameEnd && rerollOk.next === 3, JSON.stringify(rerollOk));
+    // ── 그림왕 투표
+    await host.waitFor(() => last(host)?.phase === 'king', 10000, '그림왕');
+    const kv = last(host).king;
+    expectTrue(`★★★ R139 2-C ${n}명 — 그림왕 투표: 그림 ${rounds}장(그린 순서 · 작은 그림) · 투표자 ${n}명`, kv.drawings.map((d) => d.no).join() === Array.from({ length: rounds }, (_, i) => i + 1).join() && kv.voters.length === n && kv.drawings.every((d) => Array.isArray(d.ops) && d.ops.length >= 1), JSON.stringify({ d: kv.drawings.length, v: kv.voters.length }));
+    const own = new Map();
+    drawers.forEach((d, i) => { if (!own.has(d)) own.set(d, []); own.get(d).push(i + 1); });
+    // 자기 그림 거부
+    const rej = [];
+    host.socket.on('draw.rejected', (p) => rej.push(p.reason));
+    host.socket.emit('draw.kingVote', { no: own.get(idOf(host))[0] });
+    await sleep(250);
+    expectTrue(`★★ R139 2-C ${n}명 — 자기 그림은 못 고름(bad)`, rej.includes('bad') && last(host).king.myVote === undefined, JSON.stringify({ rej, mv: last(host).king.myVote }));
+    // 표: 번갈아 1번 · 2번(자기 그림이면 다른 쪽 · 둘 다 자기 것이면 건너뛰기)
+    const tally = { 1: 0, 2: 0 };
+    bots.forEach((b, i) => {
+      const mine = own.get(idOf(b));
+      let t = i % 2 === 0 ? 1 : 2;
+      if (mine.includes(t)) t = t === 1 ? 2 : 1;
+      if (mine.includes(t)) t = null;
+      if (t !== null) tally[t] += 1;
+      b.socket.emit('draw.kingVote', { no: t });
+    });
+    await host.waitFor(() => host.since(g, 'game.result').length > 0, 15000, '결과');
+    const res = host.since(g, 'game.result')[0].payload;
+    const wantNo = tally[1] > tally[2] ? 1 : 2; // 동률이면 2번(빨리 맞혀짐)
+    expectTrue(`★★★ R139 2-C ${n}명 — 그림왕 = 표 많은 그림 · 동률이면 빨리 맞혀진 그림(표 1번 ${tally[1]} · 2번 ${tally[2]})`, res.drawKing?.round === wantNo && res.drawKing.accountId === drawers[wantNo - 1] && res.drawKing.votes === tally[wantNo] && Array.isArray(res.drawKing.ops), JSON.stringify({ k: res.drawKing && { ...res.drawKing, ops: res.drawKing.ops?.length }, tally }));
+    const got = Object.fromEntries(res.ranking.map((r) => [r.accountId, r.score]));
+    const want = {};
+    for (const a of solvedBy) want[a] = (want[a] ?? 0) + 1;
+    expectTrue(`★★★ R139 2-C ${n}명 — 점수 = 맞힌 횟수만(그린 사람 0)`, bots.every((b) => (got[idOf(b)] ?? 0) === (want[idOf(b)] ?? 0)), JSON.stringify({ got, want }));
+    const rows = await withDb(async (c) => (await c.query(`SELECT round, king_votes kv, king, drawer_account_id::text d, scores FROM draw_rounds WHERE game_id = $1 ORDER BY round`, [started.gameId])).rows);
+    expectTrue(`★★★ R139 2-C ${n}명 — draw_rounds ${rounds}행 · king_votes(1번 ${tally[1]} · 2번 ${tally[2]}) · 그림왕 한 행 · 그린 사람 점수 없음`, rows.length === rounds && rows[0].kv === tally[1] && rows[1].kv === tally[2] && rows.filter((r) => r.king).map((r) => r.round).join() === String(wantNo) && rows.every((r) => !(r.d in r.scores)), JSON.stringify(rows.map((r) => [r.round, r.kv, r.king])));
+    const kb = Math.max(...bytes.get(host));
+    log(`  [drawking] ${n}명 · 그림 ${rounds}장 — 투표 화면 한 번 보낸 양(한 사람) ${kb}B`);
+    for (const b of bots) {
+      b.leave();
+      await sleep(30);
+      b.disconnect();
+    }
+    return kb;
+  }
+
+  return { r139a, r139b, r139c, r139liar, r139draw };
 }
