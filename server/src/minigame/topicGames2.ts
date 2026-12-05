@@ -19,11 +19,9 @@ import {
   BINGO_SIZE,
   ORDER_BASIS,
   ORDER_CARDS,
-  ORDER_DUMMY,
   ORDER_PLAY_MS,
   ORDER_REVEAL_MS,
   ORDER_ROUNDS,
-  TOPIC_DUMMY,
   TOPIC_TEXT_MAX,
   bingoLineCount,
   matchTopic,
@@ -70,9 +68,7 @@ export const order: MinigameDef = {
   key: 'order',
   info: minigameInfo('order'),
   buildRounds(seed, ctx) {
-    const sets = ctx.practice
-      ? ORDER_DUMMY.map((d) => makeTopicSet({ topic: d.topic, nameKo: d.nameKo, kind: 'closed' }, d.items.map((x) => ({ id: x.id, name: x.name, year: x.year ?? null }))))
-      : topicsFor(ORDER_ROUNDS, seed, ctx, 'order');
+    const sets = topicsFor(ORDER_ROUNDS, seed, ctx, 'order');
     if (!sets || sets.length < ORDER_ROUNDS) return null;
     const rnd = seededRandom((seed ^ 0x0dde5) >>> 0);
     const rounds: RoundSpec[] = [];
@@ -83,7 +79,7 @@ export const order: MinigameDef = {
       const answer = [...cards].sort((a, b) => a.year - b.year);
       rounds.push({
         itemKey: `topic:${s.topic}`,
-        params: { topic: s.topic, nameKo: s.nameKo, ...(s.scope ? { scope: s.scope } : {}), basis: ORDER_BASIS[s.topic] ?? '연도', cards: shown.map((c) => ({ id: c.id, label: c.label })), ...(ctx.practice ? { dummy: true } : {}) },
+        params: { topic: s.topic, nameKo: s.nameKo, ...(s.scope ? { scope: s.scope } : {}), basis: ORDER_BASIS[s.topic] ?? '연도', cards: shown.map((c) => ({ id: c.id, label: c.label })) },
         reveal: { answer: answer.map((c) => ({ id: c.id, label: c.label, year: c.year })) },
         secret: { years: Object.fromEntries(cards.map((c) => [c.id, c.year])) },
         playMs: ORDER_PLAY_MS,
@@ -200,10 +196,7 @@ export const bingo: MinigameDef = {
   info: minigameInfo('bingo'),
   buildRounds(seed, ctx) {
     let set: TopicSet | null;
-    if (ctx.practice) {
-      const d = TOPIC_DUMMY[0]!;
-      set = makeTopicSet({ topic: d.topic, nameKo: d.nameKo, kind: 'closed' }, d.items.map((x) => ({ id: x.id, name: x.name, variants: [...(x.variants ?? [])] })));
-    } else set = topicsFor(1, seed, ctx, 'bingo')?.[0] ?? null;
+    set = topicsFor(1, seed, ctx, 'bingo')?.[0] ?? null;
     if (!set) return null;
     const st: BingoState = {
       topic: set.topic,
@@ -220,7 +213,7 @@ export const bingo: MinigameDef = {
       over: false,
       seed,
     };
-    const base = { topic: set.topic, nameKo: set.nameKo, ...(set.scope ? { scope: set.scope } : {}), size: BINGO_SIZE, toWin: BINGO_LINES_TO_WIN, ...(ctx.practice ? { dummy: true } : {}) };
+    const base = { topic: set.topic, nameKo: set.nameKo, ...(set.scope ? { scope: set.scope } : {}), size: BINGO_SIZE, toWin: BINGO_LINES_TO_WIN };
     const secret = { state: st } as unknown as Record<string, unknown>;
     const rounds: RoundSpec[] = [
       { itemKey: `topic:${set.topic}`, params: { ...base, phase: 'fill' }, secret, playMs: BINGO_FILL_MS, readyMs: 1_500, resultMs: BINGO_FILL_REVEAL_MS, seed },

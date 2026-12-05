@@ -1,6 +1,6 @@
 // R084 — 노래 맞히기 · 이 노래 몇 년도? (순수 부분)
 import { describe, expect, it } from 'vitest';
-import { SONG_FIRST_POINT, matchSong, songFailSkip, songMatcher, songWinner } from '@quiz/shared';
+import { SONG_DUMMY, SONG_FIRST_POINT, matchSong, songFailSkip, songMatcher, songWinner } from '@quiz/shared';
 import type { QuizData, QuizItem } from '../db/minigameItems.js';
 import type { BuildCtx, ParsedInput, RoundSpec } from './defs.js';
 import { pickSongs, song, songPool, songyear } from './songGames.js';
@@ -40,7 +40,7 @@ const item = (n: number, pool: string, extra: Record<string, unknown> = {}): Qui
   asOf: null,
 });
 const data = (items: QuizItem[]) => ({ items: { song: items }, products: new Map(), imageDims: new Map(), loadedAt: 0 }) as unknown as QuizData;
-const ctxOf = (items: QuizItem[], exp = new Map<string, Set<string>>(), used = new Set<string>()): BuildCtx => ({ practice: false, participants: ['a', 'b'], quiz: { data: data(items), experienced: exp, used }, now: Date.parse('2026-11-08') });
+const ctxOf = (items: QuizItem[], exp = new Map<string, Set<string>>(), used = new Set<string>()): BuildCtx => ({ participants: ['a', 'b'], quiz: { data: data(items), experienced: exp, used }, now: Date.parse('2026-11-08') });
 
 describe('곡 고르기', () => {
   it('미리듣기 없는 · 연습 곡은 뺀다', () => {
@@ -66,7 +66,20 @@ describe('곡 고르기', () => {
   });
 });
 
-const spec = (key: 'song' | 'songyear'): RoundSpec => song.buildRounds.call(null, 1, { practice: true, participants: ['a', 'b', 'c'], quiz: null, now: Date.parse('2026-11-08') })!.map((r) => (key === 'songyear' ? { ...r, params: { ...r.params, min: 1950, max: 2026 } } : r))[1]!;
+// 실제 판처럼 적재본 3곡(연습 곡 자료를 빌리되 trackId 는 바꿈) → 쏘리 쏘리 판을 고른다
+const fakeSongs: QuizItem[] = SONG_DUMMY.map((d, i) => ({
+  id: `song-9${i}`,
+  game: 'song',
+  payload: { title: d.title, titleVariants: [...d.titleVariants], artist: d.artist, artistVariants: [...d.artistVariants], year: d.year, pool: `pool${i}`, itunes: { ...d.itunes, trackId: d.itunes.trackId + 1 } },
+  imageIds: [],
+  attribution: null,
+  asOf: null,
+}));
+const spec = (key: 'song' | 'songyear'): RoundSpec => {
+  const def = key === 'song' ? song : songyear;
+  const r = def.buildRounds(1, { participants: ['a', 'b', 'c'], quiz: { data: data(fakeSongs), experienced: new Map(), used: new Set() }, now: Date.parse('2026-11-08') })!.find((x) => x.reveal?.title === '쏘리 쏘리')!;
+  return key === 'songyear' ? { ...r, params: { ...r.params, min: 1950, max: 2026 } } : r;
+};
 const feed = (def: typeof song, sp: RoundSpec, subs: Subs, acct: string, input: Record<string, unknown>, ms: number) => {
   const r = def.parseInput(input, sp, { serverElapsedMs: ms, prev: subs.get(acct), accountId: acct });
   if (r) subs.set(acct, r);

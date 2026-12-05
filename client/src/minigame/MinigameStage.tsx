@@ -53,7 +53,7 @@ import { TapRush } from './R054Games.js';
 import { BlackjackArt, BlackjackPlay, BlackjackResult } from './Blackjack.js';
 import { BingoPlay, BingoReveal, OrderPick, OrderReveal, orderBingoValueText } from './OrderBingo.js';
 import { ChoiceAnswers, ChoicePick, ChoiceReveal, ManyFinalReport, ManyReveal, ManyTalk, UniquePick, UniqueReveal, rememberRound, topicValueText } from './TopicGames.js';
-import { MINIGAME_ICONS } from './MinigameCatalog.js';
+import { MINIGAME_ICONS } from './minigameIcons.js';
 import { SONG_KEYS, SongGuess, SongReveal, SongSound, SongYearPlay, songValueText } from './SongGames.js';
 import { OxAnswers, OxPick, OxReveal, oxValueText, rememberOx } from './OxGames.js';
 
@@ -204,17 +204,11 @@ export default function MinigameStage({ socket, view, players, myAccountId, isHo
             {view.key === 'bingo' ? (view.roundIndex === 0 ? '채우기' : `호명 ${view.roundIndex}`) : `${roundNo} / ${view.roundCount}판`}
           </span>
         )}
-        {view.practice && <span className="badge mg-practice">연습</span>}
         {view.spectating && <span className="badge off">구경 중</span>}
         <span className="mg-spacer" />
         {(view.phase === 'intro' || view.phase === 'rules' || view.phase === 'ready') && <span className="mg-left mono">{leftSec}초</span>}
         {/* ★★★ R138 G — 결과 단계(다음으로 곧 넘어감) = 점 부품(같이 하기 정답 공개와 같은 꼴) */}
         {(view.phase === 'roundResult' || view.phase === 'final') && <NextDots total={5} lit={Math.min(5, leftSec)} label={`${leftSec}초 후 넘어가요`} className="mg-left" />}
-        {view.practice && isHost && (
-          <button type="button" className="ghost tiny" onClick={() => socket.emit('host.forceEnd', {})}>
-            그만하기
-          </button>
-        )}
         {/* ★ R067 (D-299) — 수집 기준 날짜: 머리줄 맨 끝 · 준비 · 판 · 정답 공개 내내 같은 자리 */}
         <AsOfNote view={view} />
       </header>
@@ -229,11 +223,7 @@ export default function MinigameStage({ socket, view, players, myAccountId, isHo
           </p>
           <p className="mg-intro-name">{info.name}</p>
           <p className="dim">
-            {view.practice
-              ? '연습 판 — 점수와 포인트는 없어요'
-              : view.series
-                ? `미니게임만 — ${view.series.total}개 이어서!`
-                : `${view.afterQuestionIndex ?? ''}번째 문제를 지나 잠깐 미니게임!`}
+            {view.series ? `미니게임만 — ${view.series.total}개 이어서!` : `${view.afterQuestionIndex ?? ''}번째 문제를 지나 잠깐 미니게임!`}
           </p>
         </div>
       )}
@@ -256,7 +246,7 @@ export default function MinigameStage({ socket, view, players, myAccountId, isHo
             {view.key === 'typing' && <p className="dim mg-rules-note">한글 짧은 문장, 영어, 한글 긴 문장 — {TYPING_PLAY_MS / 1000}초 안에 못 치면 친 만큼(%)으로</p>}
             {/* ★ R063 (D-259) — 내부 규칙 · 계산 설명은 적지 않는다(찬종 #17) — 판 수와 보상만 */}
             <p className="dim mg-rules-note">
-              {view.roundCount}판, {view.practice ? '연습' : `${bonusRanks(view.participants.length)}는 포인트도!`}
+              {view.roundCount}판, {`${bonusRanks(view.participants.length)}는 포인트도!`}
             </p>
           </div>
         </div>
@@ -317,7 +307,7 @@ export default function MinigameStage({ socket, view, players, myAccountId, isHo
                   </span>
                   <DeviceIcon device={(p as { device?: 'pc' | 'mobile' | null } | undefined)?.device} />
                   <span className="mg-total mono">{f.total}점</span>
-                  <span className={add > 0 ? 'mg-reward on mono' : 'mg-reward mono'}>{view.practice ? '연습' : add > 0 ? `+${add}` : '—'}</span>
+                  <span className={add > 0 ? 'mg-reward on mono' : 'mg-reward mono'}>{add > 0 ? `+${add}` : '—'}</span>
                 </li>
               );
             })}
@@ -327,7 +317,7 @@ export default function MinigameStage({ socket, view, players, myAccountId, isHo
           {view.key === 'ox' && <OxAnswers view={view} myAccountId={myAccountId} />}
           {view.key === 'many' && <ManyFinalReport view={view} myAccountId={myAccountId} />}
           <p className="dim mg-final-note">
-            {view.practice ? '연습' : `${bonusRanks(view.participants.length)}는 포인트도!`}
+            {`${bonusRanks(view.participants.length)}는 포인트도!`}
           </p>
         </div>
       )}
@@ -336,9 +326,7 @@ export default function MinigameStage({ socket, view, players, myAccountId, isHo
         <div className="mg-outro">
           <p className="mg-outro-line">
             {/* ★ R060 — 미니게임만이면 퀴즈로 가지 않는다(찬종 2026-10-21) */}
-            {view.practice
-              ? '로비로 돌아갑니다'
-              : view.series
+            {view.series
                 ? view.series.index >= view.series.total
                   ? '결과로!'
                   : '다음 미니게임으로!'

@@ -9,8 +9,8 @@ STATUS: 진행 중 — 아래 한눈 표의 마지막 ✓ 다음 절부터 이�
 | 부 | 절 | 상태 | 커밋 |
 |---|---|---|---|
 | 0부 | DB 도구 확인 · ops 상태 줄 | ✓ | fc131958 |
-| 1부 | A 혼자 하기 포기 단추 | ✓ | (이 절 커밋) |
-| 1부 | B 미니게임 연습 지움 | | |
+| 1부 | A 혼자 하기 포기 단추 | ✓ | 43c35c70 |
+| 1부 | B 미니게임 연습 지움 | ✓ | (이 절 커밋) |
 | 1부 | C 노래 ↔ 퀴즈 설정 따로 | | |
 | 1부 | D 뽑기 캡슐 빛 잔상 | | |
 | 1부 | E 반응속도 테스트 · 미니게임 가운데 | | |
@@ -51,3 +51,25 @@ STATUS: 진행 중 — 아래 한눈 표의 마지막 ✓ 다음 절부터 이�
     | 1536×864 | ✓ | 266×44 | armed | ✓ | idle | 378(Alt+S 두 번) | ✓ |
     자판이 뜬 높이(360×340 · 390×584): 입력칸이 보이게 올린 화면에 포기 단추도 같이 보임(단추 위 ~ 입력 아래 127px).
   · 사진 docs/design/r139/1부/a-giveup-{idle,armed,reveal,kbd}-after-*.png
+
+▶ 1-B 로비 '미니게임 골라 하기'(연습) 지우기
+- 원인(지금 동작): R138 D 가 화면만 스위치(TRIM.minigamePractice)로 가렸다 — 서버 `minigame.practice`(socket/index.ts) · `startPractice`(minigame/engine.ts) · 미니게임마다 `ctx.practice` 가짜 판 갈래(defs · oxGame · songGames · topicGames · topicGames2) · 화면 MinigamePicker · MinigameCatalog(연습 · 옛 고르기 창)가 다 남아 있었다. 검사 서버(TRIM_OFF=1)에서는 연습 단추가 다시 보였다.
+- 지운 것
+  · 서버: `minigame.practice` 처리기 · `startPractice` · 엔진의 practice 갈래(판 기록 · 보상 · 경험 · 업적 · 로비로 돌아가기 · 설정 잠금) · BuildCtx.practice · 미니게임 6파일의 가짜 판 갈래(여섯 퀴즈류 · OX · 노래 둘 · 주제 · 객관식 · 순서 · 빙고) · minigame.ended 의 practice · 보기(view)의 practice · insertRun 의 practice 값(DB 칸은 기본값 false · 옛 연습 기록은 통계 · 업적 SQL 이 계속 `NOT r.practice` 로 뺀다 — 뜻이 남아 둠).
+  · shared: TRIM.minigamePractice 스위치째.
+  · 화면: MinigamePicker.tsx · MinigameCatalog.tsx(통째 — 그림 표만 minigame/minigameIcons.ts 로) · 로비 단추 · MinigameStage 의 "연습" 딱지 · 연습 [그만하기] · 연습 안내 글 · Blackjack · TopicGames 의 연습 갈래 · useRoom 의 practice · CSS .mg-cat* · .mg-pick* · .mg-practice 규칙 47개.
+  · 줄 수: git diff --stat 로 보고 끝에(커밋 메시지).
+- 남긴 것: shared 의 가짜 자료(QUIZ_DUMMY 등)는 lab(/lab/minigame — 서버에 아무것도 안 보내는 가짜 보기)과 시험이 쓴다. 화면의 dummy 그림 갈래도 lab 이 쓴다. lab 은 운영 빌드에서도 /lab/ 로 열리지만(로그인한 사람 · 지금 그대로) 연습 길을 쓰지 않는다 — 서버에 보낼 길 자체가 없다.
+- 잰 값
+  · 봇 r139b 3/3: minigame.practice 를 보내도 minigame.state 0 · 방 LOBBY · 설정 안 잠김.
+  · 서버 시험 6파일 손질(연습 가짜 판 → 가짜 문항을 넣은 진짜 길) · vitest 75 파일 951 통과. 지운 단정 1(객관식 "연습이면 풀 없이 5문제 이하" — 연습에만 맞던 것).
+  · 옛 봇(연습 길로 미니게임을 열던 것)은 **퀴즈 판 사이 길**(mgStartViaQuiz: 5문제 · 그 미니게임만 켬 · 방장 넘기기로 가운데 자리까지 → 끝나면 강제 종료 → 로비)로 바꿨다:
+    | 봇 | 결과 | 바꾼 것 |
+    | mgreaction · mgtyping · mgcircle · mgangle · mgoddone · mggauge · mgblackjack · mgtap | 18 · 16 · 13 · 11 · 10 · 7 · 12 · 3 전부 통과 | mgPractice 가 새 길 |
+    | mgminority | 10/10 | "2명이라도 골라 하기(연습)는 된다" 단정 지움(2명이면 소수파는 어디서도 안 나온다) |
+    | mgcount | 20/20 | 둘이서 못 하는 소수파(3명부터) 뺌 · 사진은 진짜 문항이라 정답을 /debug/alias + DB 에서 찾아 냄 |
+    | report | 14/14 | 미니게임 중 제보 = 퀴즈 판 id · 진짜 문항 item 이 붙는다로 단정을 바꿈 |
+    | attack | 49/49 | 단계 넘기기 검사가 새 길 |
+    | site | 26/27 | 연습 거절 단정 지움 · ★ 남은 실패 1 = "항목 단위 estimate-0050"(미니게임만 방식 · 연습과 무관) — 판 params 의 번호가 R136 B-6 겉 번호(i…)라 단정이 진짜 번호를 못 본다(옛 실패로 보임 · 1-I 에서 손질) |
+  · 퀴즈 판 사이 길은 최소 인원을 지킨다(옛 연습 길만 무시했다) — 소수파는 3명부터.
+  · 환경: 데스크탑 검사 DB 에 앞서 돈 봇 lobby 가 bot_01 · bot_02 에 경험 8315행씩 남겨 두어 다음 봇이 "출제 0개"로 멈췄다 → 그 두 계정 경험 행을 지움(검사 DB 만).

@@ -4,13 +4,12 @@
 // 흐름 (상태 MINIGAME — 04 R050 표)
 //   intro(깜짝 이벤트 연출 3초 · 징글 · BGM 바뀜) → rules(규칙 안내 5초) →
 //   [ ready(1.5초) → play(판 길이 + 지연 여유) → roundResult(4초) ] × 판 수 → final(6초 · 보상) → outro(2초 · BGM 원래대로) →
-//   퀴즈: 다음 문제(없으면 결과) / 연습: 로비
+//   다음 문제(없으면 결과) — ★★★ R139 1-B 로비 연습 판은 지웠다(미니게임은 퀴즈 판 사이에서만)
 // ★ 등장: 퀴즈 판에서 "미니게임 포함" 이 켜져 있으면 정해진 자리(shared minigameSlots — 정답 공개 8초가 끝난 뒤)에.
 //   켜진 미니게임 중 무작위 · 한 바퀴 다 나오기 전에는 겹치지 않음(bag).
 // ★ 참가: 시작 때 방에 있던 사람만 · 중간 입장은 구경 · 끊긴 사람은 그 판 제출 없음(꼴찌).
 // ★ 일시정지: 미니게임 중에는 걸지 않는다(pause.ts 의 pausableFrom 에 MINIGAME 이 없다) — 끝나고 다음 문제에서 걸린다(모두 끊겼으면 그때 바로).
 // ★★ 보상은 돈이다 — final 에 들어갈 때 **한 번만**(run.rewarded) 메모리 점수에 더하고, DB 는 (run_id, account_id) UNIQUE.
-//   연습 판은 판 점수 · 포인트 · 경험 · 보상에 넣지 않는다(기록만 practice=true).
 // ★ tick 안에서 await 하지 않는다 — DB 는 전부 fire-and-forget(실패는 로그).
 // ★★★ R057 미니게임만(D-249): 문제 없이 미니게임 N개를 잇는다 — 깜짝 연출(intro)은 첫 미니게임만 · 끝나면 바로 다음(minigame.ended 없이) ·
 //   미니게임마다 순위 점수(참가자 수 − 최종 순위 + 1)를 게임 점수에 더한다(보너스는 포인트로만 — minigame_rewards) · N개가 끝나면 결과.
@@ -107,7 +106,6 @@ export interface MinigameRun {
   /** 화면이 판을 구별하는 표 (시드 문자열) */
   token: string;
   key: MinigameKey;
-  practice: boolean;
   seed: number;
   afterQuestionIndex: number | null;
   /** ★ R057 — 미니게임만 판의 몇 번째(1부터) / 몇 개 — 퀴즈 판 · 연습은 null */
@@ -152,7 +150,6 @@ function setPhase(run: MinigameRun, phase: MinigamePhase, now: number, ms: numbe
 export interface MinigameView {
   token: string;
   key: MinigameKey;
-  practice: boolean;
   phase: MinigamePhase;
   phaseStartedAt: number;
   phaseEndsAt: number;
@@ -193,7 +190,6 @@ export function minigameView(room: Room, viewerAccountId: string): MinigameView 
   return {
     token: run.token,
     key: run.key,
-    practice: run.practice,
     phase: run.phase,
     phaseStartedAt: run.phaseStartedAt,
     phaseEndsAt: run.phaseEndsAt,
@@ -280,12 +276,12 @@ function topicReady(room: Room, k: MinigameKey): boolean {
 export function startMinigame(
   room: Room,
   key: MinigameKey,
-  opts: { practice: boolean; afterQuestionIndex: number | null; series?: { index: number; total: number } | null; ignoreSeen?: boolean },
+  opts: { afterQuestionIndex: number | null; series?: { index: number; total: number } | null; ignoreSeen?: boolean },
 ): boolean {
   const def = MINIGAME_DEFS[key];
   if (!def || room.players.size === 0) return false;
-  // ★ R053 — 최소 인원(소수파 3명) — 퀴즈 판 자리에서는 뽑지 않는다(골라 하기 연습은 된다)
-  if (!opts.practice && room.players.size < (def.info.minPlayers ?? 1)) {
+  // ★ R053 — 최소 인원(소수파 3명) — 퀴즈 판 자리에서는 뽑지 않는다
+  if (room.players.size < (def.info.minPlayers ?? 1)) {
     console.log(`[minigame] ${room.id} ${def.info.name} 건너뜀 — ${def.info.minPlayers}명부터`);
     return false;
   }
@@ -296,10 +292,9 @@ export function startMinigame(
     .map((p) => ({ accountId: p.accountId, nickname: p.nickname, colorIndex: p.colorIndex, device: deviceOf(p.accountId) }));
   // ★ R052 — 퀴즈류는 문항 · 경험이 필요하다(게임 시작 때 올려 둔 것). 모자라면 null → 시작하지 않는다(부르는 쪽이 다른 것을 고른다)
   const built = def.buildRounds(seed, {
-    practice: opts.practice,
     participants: participants.map((p) => p.accountId),
-    quiz: opts.practice ? null : (room.game?.minigameQuiz ?? null),
-    game: opts.practice ? null : room.game,
+    quiz: room.game?.minigameQuiz ?? null,
+    game: room.game,
     now,
     ignoreSeen: opts.ignoreSeen,
   });
@@ -308,15 +303,15 @@ export function startMinigame(
   const rounds = built && maxR > 0 ? built.slice(0, maxR) : built;
   // ★ R074 (§A) — 그림 크기를 판 params 에 싣는다(화면이 받기 전에 칸을 잡는다 · 공개 때 칸이 바뀌지 않게)
   const dimsMap = room.game?.minigameQuiz?.data.imageDims;
-  if (rounds && dimsMap && !opts.practice) for (const r of rounds) attachImageDims(r.params, dimsMap);
+  if (rounds && dimsMap) for (const r of rounds) attachImageDims(r.params, dimsMap);
   // ★★ R136 B-6 — 마감 전에 가는 항목 번호 · 그림 번호를 판마다 바뀌는 겉 번호로(그림 크기 칸을 붙인 뒤 — 열쇠도 겉 번호로 바꾼다)
-  if (rounds && !opts.practice) for (const r of rounds) aliasRound(r);
+  if (rounds) for (const r of rounds) aliasRound(r);
   if (!rounds || rounds.length === 0) {
     console.log(`[minigame] ${room.id} ${def.info.name} 건너뜀 — 낼 수 있는 문항이 모자라다`);
     return false;
   }
   const gameId = room.game?.gameId ?? null;
-  const dbId = insertRun({ gameId: opts.practice ? null : gameId, roomId: room.id, key, practice: opts.practice, afterQuestionIndex: opts.afterQuestionIndex, seed })
+  const dbId = insertRun({ gameId, roomId: room.id, key, afterQuestionIndex: opts.afterQuestionIndex, seed })
     .then(async (id) => {
       await insertRunPlayers(
         id,
@@ -333,7 +328,6 @@ export function startMinigame(
   const run: MinigameRun = {
     token: String(seed),
     key,
-    practice: opts.practice,
     seed,
     afterQuestionIndex: opts.afterQuestionIndex,
     series: opts.series ?? null,
@@ -353,9 +347,8 @@ export function startMinigame(
   };
   room.minigame = run;
   room.state = 'MINIGAME';
-  if (opts.practice) room.settingsLocked = true;
   console.log(
-    `[minigame] ${room.id} ★ ${opts.practice ? '연습 ' : ''}${def.info.name} 시작 (참가 ${participants.length}명 · 판 ${rounds.length} · 시드 ${seed}` +
+    `[minigame] ${room.id} ★ ${def.info.name} 시작 (참가 ${participants.length}명 · 판 ${rounds.length} · 시드 ${seed}` +
       `${opts.afterQuestionIndex !== null ? ` · ${opts.afterQuestionIndex}번째 문제 뒤` : ''}${opts.series ? ` · 미니게임만 ${opts.series.index}/${opts.series.total}` : ''})`,
   );
   broadcast(room);
@@ -376,7 +369,7 @@ function maybeStartQuizMinigame(room: Room): boolean {
   if (!minigameSlots(game.totalQuestions).includes(idx)) return false;
   if (game.minigameDoneAt.includes(idx)) return false;
   game.minigameDoneAt.push(idx);
-  return startPicked(room, { practice: false, afterQuestionIndex: idx });
+  return startPicked(room, { afterQuestionIndex: idx });
 }
 
 /** 켜진 것 중 하나를 골라 시작 — ★ R052 고른 것이 문항 모자람 · 인원으로 안 되면 다른 것을(퀴즈류가 다 안 되면 피지컬만 남는다) */
@@ -404,7 +397,7 @@ function startPicked(room: Room, opts: Parameters<typeof startMinigame>[2]): boo
 export function startSeriesMinigame(room: Room): boolean {
   const s = room.game?.mgSeries;
   if (!s || s.done >= s.total) return false;
-  const opts = { practice: false, afterQuestionIndex: null, series: { index: s.done + 1, total: s.total } };
+  const opts = { afterQuestionIndex: null, series: { index: s.done + 1, total: s.total } };
   // ★★ R066 (D-282 · 찬종 #36 "퀴즈류 미니게임의 소재가 다 떨어졌다면 그 미니게임은 제외하고 나머지 … 최초 설정한 미니게임 수를 수행") —
   //   startPicked 가 소재 모자란 게임을 건너뛰고 다른 것을 고른다. 고른 게임이 **모두** 떨어졌으면 본 문항도 받아 계속(멈추지 않음)
   return startPicked(room, opts) || startPicked(room, { ...opts, ignoreSeen: true });
@@ -602,7 +595,7 @@ function endRound(room: Room, run: MinigameRun, now: number): void {
     ),
   );
   // ★ 퀴즈류(R052) — 정답이 공개되는 순간 접속 중인 참가자에게 경험 기록(01 12장) · 이 게임 메모리에도(다음 미니게임 선정)
-  if (def.info.kind === 'quiz' && !run.practice && !def.noItemExperience) {
+  if (def.info.kind === 'quiz' && !def.noItemExperience) {
     const witnesses = run.participants.filter((p) => room.players.get(p.accountId)?.connected).map((p) => p.accountId);
     const itemKey = run.rounds[idx]!.itemKey;
     const mq = room.game?.minigameQuiz;
@@ -633,11 +626,11 @@ function enterFinal(room: Room, run: MinigameRun, now: number): void {
   const n = run.participants.length;
   // ★★★ R138 M — 승패로 점수가 나는 게임(블랙잭 — 2 · 1 · 0)은 등수 보상 대신 판 점수 합(최대 MINIGAME_REWARD_MAX) · 혼자면 0(그대로)
   const byTotal = info.rewardFrom === 'total';
-  run.final = final.map((f) => ({ accountId: f.accountId, rank: f.rank, total: f.total, reward: run.practice || n <= 1 ? 0 : byTotal ? Math.max(0, Math.min(MINIGAME_REWARD_MAX, f.total)) : minigameReward(f.rank, n) }));
+  run.final = final.map((f) => ({ accountId: f.accountId, rank: f.rank, total: f.total, reward: n <= 1 ? 0 : byTotal ? Math.max(0, Math.min(MINIGAME_REWARD_MAX, f.total)) : minigameReward(f.rank, n) }));
   // ★★ 보상 — 한 번만. 연습은 없음
   //   ★ R057 미니게임만: 게임 점수에는 **순위 점수**(참가자 수 − 최종 순위 + 1)를 더하고 보너스는 포인트로만(minigame_rewards)
   const series = run.series ? (room.game?.mgSeries ?? null) : null;
-  if (!run.practice && !run.rewarded) {
+  if (!run.rewarded) {
     run.rewarded = true;
     let any = false;
     for (const f of run.final) {
@@ -674,7 +667,7 @@ function exitMinigame(room: Room, run: MinigameRun, reason: 'completed' | 'force
   const done = run.dbId.then((id) => (id ? finishRun(id, reason, finals) : undefined));
   fire('판 끝', done);
   // ★ R054 — 업적(미니게임 1위 · 기록) — 연습 아님 · 끝까지 간 판 · 최종 순위가 DB 에 들어간 뒤
-  if (reason === 'completed' && !run.practice) void done.then(() => checkAchievements(room, run.participants.map((p) => p.accountId), 300)).catch(() => undefined);
+  if (reason === 'completed') void done.then(() => checkAchievements(room, run.participants.map((p) => p.accountId), 300)).catch(() => undefined);
   room.minigame = null;
   console.log(`[minigame] ${room.id} 끝 (${reason})`);
   if (reason === 'abandoned') return;
@@ -695,13 +688,7 @@ function exitMinigame(room: Room, run: MinigameRun, reason: 'completed' | 'force
     finishGame(room, 'no_questions', '다음 미니게임을 지금 인원으로 할 수 없어 끝냈습니다.');
     return;
   }
-  if (run.practice) {
-    room.state = 'LOBBY';
-    room.settingsLocked = false;
-    emitRoom(room, 'minigame.ended', { state: room.state, practice: true, settingsLocked: false });
-    return;
-  }
-  emitRoom(room, 'minigame.ended', { state: room.state, practice: false });
+  emitRoom(room, 'minigame.ended', { state: room.state });
   if (reason === 'force_ended') return; // 호출자가 finishGame 을 부른다
   if (series) return; // 미니게임만 강제 종료 — 호출자가 끝낸다
   // ★ 다음 문제 — 미니게임 앞의 문제는 마지막이 아니었다(마지막 뒤에는 없다)
@@ -709,12 +696,12 @@ function exitMinigame(room: Room, run: MinigameRun, reason: 'completed' | 'force
   finishGame(room, 'no_questions', '출제할 수 있는 문제가 모두 소진되어 조기 종료되었습니다. 참가자 전원이 이미 경험한 문제만 남았습니다.');
 }
 
-/** ★ 방장이 끝냄 (host.forceEnd) — 연습이면 로비로, 퀴즈 판이면 미니게임을 닫고(보상 없음 — final 전이면) 호출자가 게임을 끝낸다 */
-export function stopMinigame(room: Room): 'practice' | 'game' | null {
+/** ★ 방장이 끝냄 (host.forceEnd) — 미니게임을 닫고(보상 없음 — final 전이면) 호출자가 게임을 끝낸다 · 닫은 게 있으면 true */
+export function stopMinigame(room: Room): boolean {
   const run = room.minigame;
-  if (!run) return null;
+  if (!run) return false;
   exitMinigame(room, run, 'force_ended');
-  return run.practice ? 'practice' : 'game';
+  return true;
 }
 
 /** 방이 사라질 때 (destroyRoom) */
@@ -724,8 +711,3 @@ export function abandonMinigame(room: Room): void {
   exitMinigame(room, run, 'abandoned');
 }
 
-/** 연습 판 (로비 "미니게임 골라 하기") */
-export function startPractice(room: Room, key: MinigameKey): boolean {
-  if (room.state !== 'LOBBY' || room.game !== null || room.minigame) return false;
-  return startMinigame(room, key, { practice: true, afterQuestionIndex: null });
-}

@@ -82,5 +82,24 @@ export function makeR139({ makeBots, withDb, sleep, expect, expectTrue, log }) {
     return true;
   }
 
-  return { r139a };
+  // 1-B — 로비 연습 길(minigame.practice)을 지웠다: 보내도 미니게임이 열리지 않고 방은 로비 그대로
+  async function r139b() {
+    log('시나리오 r139b — ★★★ R139 1-B 로비 미니게임 연습 길 없음');
+    const [host, b2] = await makeBots(2);
+    for (const b of [host, b2]) await b.connect();
+    host.createRoom('R139 B 연습 거부');
+    await host.waitFor(() => host.snapshot !== null, 6000, '방');
+    b2.join(host.snapshot.room.id);
+    await b2.waitFor(() => b2.snapshot?.room.id === host.snapshot.room.id, 6000, '입장');
+    const m = host.mark();
+    for (const key of ['reaction', 'ox', 'cake']) host.socket.emit('minigame.practice', { key });
+    await sleep(2500);
+    expect('★★★ minigame.practice 를 보내도 미니게임이 열리지 않는다(minigame.state 0)', host.since(m, 'minigame.state').length + b2.since(m, 'minigame.state').length, 0);
+    expect('★★ 방은 로비 그대로', host.snapshot?.room.state, 'LOBBY');
+    expectTrue('★ 설정이 잠기지 않는다(옛 연습은 settingsLocked)', host.snapshot?.room.settingsLocked !== true, String(host.snapshot?.room.settingsLocked));
+    for (const b of [host, b2]) b.close?.();
+    return true;
+  }
+
+  return { r139a, r139b };
 }

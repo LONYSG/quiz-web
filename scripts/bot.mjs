@@ -65,7 +65,7 @@
 
 import { spawn, spawnSync } from 'node:child_process';
 import { request as httpRequest } from 'node:http';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { appendFileSync, existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import pg from 'pg';
@@ -271,6 +271,8 @@ async function ensureServer() {
   let out = '';
   bootedServer.stdout.on('data', (c) => {
     out += c.toString();
+    // ★★★ R139 — BOT_SERVER_LOG=파일 이면 서버 줄을 그 파일에도(원인 찾기용)
+    if (process.env.BOT_SERVER_LOG) appendFileSync(process.env.BOT_SERVER_LOG, c);
   });
   bootedServer.stderr.on('data', (c) => {
     out += c.toString();
@@ -6516,9 +6518,8 @@ async function scenarioMinigame() {
     if (mg?.phase === 'ready' && mg.roundIndex === 1 && b3.socket?.connected) b3.disconnect();
     b3Policy(mg, recv);
   };
-  const pf = host.mark();
-  host.socket.emit('minigame.practice', { key: 'balance' });
-  await host.waitFor(() => host.snapshot?.room.state === 'MINIGAME', 5000, '연습 시작');
+  // ★★★ R139 1-B — 로비 연습 길을 지워 퀴즈 판 사이 길로 연다(mgStartViaQuiz)
+  const pf = await mgStartViaQuiz(host, 'balance');
   // 중간 입장 — b4 가 들어온다 → 구경
   if (!b4.socket?.connected) await b4.connect();
   b4.snapshot = null;
@@ -6526,14 +6527,13 @@ async function scenarioMinigame() {
   await b4.waitFor(() => b4.snapshot?.room.id === roomId, 6000, 'b4 입장');
   expectTrue('★★ 중간 입장 — 미니게임 보기에 spectating=true', b4.snapshot.minigame?.spectating === true, JSON.stringify(b4.snapshot.minigame?.spectating));
   b4.socket.emit('minigame.submit', { token: b4.snapshot.minigame?.token, roundIndex: b4.snapshot.minigame?.roundIndex ?? 0, input: { top: 50, bottom: 50, final: true } });
-  await host.waitFor(() => host.since(pf, 'minigame.ended').length > 0, 60000, '연습 끝');
-  expect('★★ 연습이 끝나면 로비로', host.snapshot.room.state, 'LOBBY');
-  const pr = await withDb(async (c) => (await c.query(`SELECT id::text, practice, game_id FROM minigame_runs WHERE room_id = $1 AND practice ORDER BY id DESC LIMIT 1`, [roomId])).rows[0]);
-  expectTrue('★ 연습 판 기록 — practice=true · 게임 없음', pr?.practice === true && pr.game_id === null);
-  const prw = await withDb(async (c) => (await c.query(`SELECT count(*)::int n FROM minigame_rewards WHERE run_id = $1`, [pr.id])).rows[0].n);
-  expect('★★ 연습 판 — 보상 0행 (포인트 없음)', prw, 0);
+  await host.waitFor(() => host.since(pf, 'minigame.ended').length > 0, 60000, '미니게임 끝');
+  expect('★★ 미니게임이 끝나면 퀴즈로(다음 문제)', host.snapshot.room.state === 'MINIGAME' ? 'MINIGAME' : 'QUIZ', 'QUIZ');
+  await mgQuizToLobby(host);
+  const pr = await withDb(async (c) => (await c.query(`SELECT id::text, practice, game_id FROM minigame_runs WHERE room_id = $1 AND minigame_key = 'balance' ORDER BY id DESC LIMIT 1`, [roomId])).rows[0]);
+  expectTrue('★ 판 기록 — practice=false · 게임 있음(퀴즈 판 사이)', pr?.practice === false && pr.game_id !== null, JSON.stringify(pr));
   const pres = await withDb(async (c) => (await c.query(`SELECT a.login_id, r.round_index, r.submitted, r.rank FROM minigame_results r JOIN accounts a ON a.id = r.account_id WHERE r.run_id = $1 ORDER BY r.round_index, r.rank`, [pr.id])).rows);
-  expect('★ 연습 판 기록 행 = 3판 × 3명 (중간 입장은 없다)', pres.length, 9);
+  expect('★ 판 기록 행 = 3판 × 3명 (중간 입장은 없다)', pres.length, 9);
   const b3rows = pres.filter((r) => r.login_id === b3.loginId);
   expectTrue('★★ 끊긴 사람 — 끊긴 뒤 판(2 · 3판)은 미제출 · 꼴찌', b3rows.filter((r) => r.round_index >= 1).every((r) => r.submitted === false && r.rank === 3), JSON.stringify(b3rows));
   expectTrue('★ 중간 입장 사람의 입력은 기록에 없다', !pres.some((r) => r.login_id === b4.loginId));
@@ -6545,7 +6545,9 @@ async function scenarioMinigame() {
   const cakeBots = [host, b2, b3, b4, bots[4], bots[5]];
   for (const b of cakeBots) {
     if (!b.socket?.connected) await b.connect();
-    if (b.snapshot?.room?.id !== roomId) {
+    // ★★★ R139 1-B — 퀴즈 판 중에 들어온 사람(b4)은 판이 끝나면 방에서 빠져 있을 수 있다 → 방장 명단으로 본다
+    if (b.snapshot?.room?.id !== roomId || !host.snapshot?.players?.some((x) => x.accountId === b.snapshot?.me?.accountId)) {
+      b.snapshot = null;
       b.join(roomId);
       await b.waitFor(() => b.snapshot?.room.id === roomId, 6000, '입장');
     }
@@ -6572,14 +6574,14 @@ async function scenarioMinigame() {
   }
   // 미리 계산해 보내기 — 판이 막 시작했는데 "10초 뒤에 눌렀다" (거부되어야 한다)
   const cheat = bots[5];
-  const pf2 = host.mark();
-  host.socket.emit('minigame.practice', { key: 'cake' });
+  const pf2 = await mgStartViaQuiz(host, 'cake');
   await host.waitFor(() => host.snapshot?.minigame?.phase === 'play', 15000, '케이크 1판');
   const cm = cheat.mark();
   cheat.socket.emit('minigame.submit', { token: host.snapshot.minigame.token, roundIndex: 0, input: { elapsedMs: 9990 } });
   await sleep(300);
   expect('★★ 미리 계산한 값(실제로 흐른 시간보다 긴 값) → 거부', cheat.since(cm, 'error')[0]?.code ?? null, 'BAD_REQUEST');
   await host.waitFor(() => host.since(pf2, 'minigame.ended').length > 0, 120000, '케이크 끝');
+  await mgQuizToLobby(host);
   const cr = await withDb(async (c) => (await c.query(`SELECT id::text FROM minigame_runs WHERE room_id = $1 AND minigame_key = 'cake' ORDER BY id DESC LIMIT 1`, [roomId])).rows[0]);
   const cres = await withDb(async (c) => (await c.query(`SELECT a.login_id, r.round_index, r.submitted, r.error, r.rank FROM minigame_results r JOIN accounts a ON a.id = r.account_id WHERE r.run_id = $1 ORDER BY r.round_index, a.login_id`, [cr.id])).rows);
   const errs = (id) => cres.filter((r) => r.login_id === id).map((r) => r.error);
@@ -6674,13 +6676,59 @@ async function mgRoom(n, title) {
   await sleep(300);
   return { bots, host, roomId };
 }
-/** 연습 판 하나 — 끝날 때까지 · 판 id */
-async function mgPractice(host, roomId, key, timeoutMs, during) {
+/**
+ * ★★★ R139 1-B — 미니게임 하나를 **퀴즈 판 사이 길로** 연다(로비 연습 길 minigame.practice 는 지웠다).
+ *   방장이 문제 수 5 · 미니게임 켬 · 그 종류 하나로 시작 → 방장 넘기기로 문제를 넘겨 미니게임 자리(5문제 판 = 가운데)까지.
+ *   돌려줌: 시작 표(mark) — 부르는 쪽이 minigame.ended 를 기다린다.
+ */
+async function mgStartViaQuiz(host, key, { count = 5 } = {}) {
+  let m = host.mark();
+  host.socket.emit('lobby.updateSettings', { mode: 'quiz', minigameOnly: false, questionCount: count, minigames: true, minigameKeys: [key] });
+  await host.waitFor(() => host.since(m, 'lobby.settingsUpdated').length > 0, 4000, `${key} 미니게임 켬`);
   const pf = host.mark();
-  host.socket.emit('minigame.practice', { key });
-  await host.waitFor(() => host.snapshot?.room.state === 'MINIGAME', 5000, `${key} 연습 시작`);
+  host.socket.emit('game.start', {});
+  const skipped = new Set();
+  const fail = async (msg) => {
+    await mgQuizToLobby(host).catch(() => undefined);
+    throw new Error(msg);
+  };
+  const until = Date.now() + 90000;
+  // 미니게임 상태 알림이 한 번이라도 왔으면 시작된 것(검사 서버에서 아주 짧게 끝나는 판을 놓치지 않게)
+  while (host.snapshot?.room.state !== 'MINIGAME' && host.since(pf, 'minigame.state').length === 0) {
+    if (Date.now() > until) await fail(`${key} 퀴즈 판 사이 미니게임이 안 나옴(상태 ${host.snapshot?.room.state})`);
+    if (host.since(pf, 'game.result').length > 0) await fail(`${key} 미니게임 없이 판이 끝남(인원 · 문항 부족?)`);
+    const ep = host.epoch?.();
+    if (host.snapshot?.room.state === 'QUESTION_ACTIVE' && ep !== null && ep !== undefined && !skipped.has(ep)) {
+      skipped.add(ep);
+      host.forceSkip();
+    }
+    await sleep(80);
+  }
+  return pf;
+}
+/** 퀴즈 판을 끝내고 로비로(방장 강제 종료 → 로비) · 미니게임을 열려고 넘긴 문제의 경험은 지운다(옛 연습 길은 문제를 쓰지 않았다 — 뒤 단계의 출제 풀을 줄이지 않게) */
+async function mgQuizToLobby(host) {
+  const gid = host.snapshot?.game?.gameId ?? host.snapshot?.room?.gameId ?? null;
+  const roomId = host.snapshot?.room?.id;
+  await withDb(async (c) => {
+    await c.query(`DELETE FROM question_experiences WHERE first_game_id IN (SELECT id FROM games WHERE room_id = $1 AND started_at > now() - interval '10 minutes' ORDER BY id DESC LIMIT 1)`, [roomId]);
+  }).catch((e) => console.log('[bot] 경험 지우기 실패:', e.message));
+  void gid;
+  if (host.snapshot?.room.state !== 'GAME_RESULT' && host.snapshot?.room.state !== 'LOBBY') {
+    host.socket.emit('host.forceEnd', {});
+    await host.waitFor(() => host.snapshot?.room.state === 'GAME_RESULT' || host.snapshot?.room.state === 'LOBBY', 15000, '강제 종료');
+  }
+  if (host.snapshot?.room.state !== 'LOBBY') {
+    host.socket.emit('game.toLobby', {});
+    await host.waitFor(() => host.snapshot?.room.state === 'LOBBY', 8000, '로비로');
+  }
+}
+/** 미니게임 판 하나 — 퀴즈 판 사이 길로 열고 끝날 때까지 · 로비로 돌아옴 · 판 id */
+async function mgPractice(host, roomId, key, timeoutMs, during) {
+  const pf = await mgStartViaQuiz(host, key);
   if (during) await during();
-  await host.waitFor(() => host.since(pf, 'minigame.ended').length > 0, timeoutMs, `${key} 연습 끝`);
+  await host.waitFor(() => host.since(pf, 'minigame.ended').length > 0, timeoutMs, `${key} 미니게임 끝`);
+  await mgQuizToLobby(host);
   const run = await withDb(async (c) => (await c.query(`SELECT id::text FROM minigame_runs WHERE room_id = $1 AND minigame_key = $2 ORDER BY id DESC LIMIT 1`, [roomId, key])).rows[0]);
   return run.id;
 }
@@ -7389,7 +7437,14 @@ async function scenarioMgCount() {
     price: async (b, mg) => { await sleep(200); send(b, mg, { value: 1000 }); },
     worldprice: async (b, mg) => { await sleep(200); send(b, mg, { value: 1000 }); },
     estimate: async (b, mg) => { await sleep(200); send(b, mg, { value: 1000 }); },
-    photo: async (b, mg) => { await sleep(400); send(b, mg, { text: sh.QUIZ_DUMMY.photo[mg.roundIndex % sh.QUIZ_DUMMY.photo.length].answer, elapsedMs: 300 }); },
+    // ★★★ R139 1-B — 퀴즈 판 사이 = 진짜 문항: 겉 번호 → 진짜 번호(검사 서버 /debug/alias) → DB 의 정답
+    photo: async (b, mg) => {
+      await sleep(400);
+      const pub = mg.round?.itemId;
+      const real = pub ? (await fetch(`${BASE}/debug/alias/item/${encodeURIComponent(pub)}`).then((r) => r.json()).catch(() => ({}))).real : null;
+      const ans = real ? await withDb(async (c) => (await c.query(`SELECT payload->>'answer' AS a FROM minigame_items WHERE item_id = $1`, [real])).rows[0]?.a) : null;
+      send(b, mg, { text: ans ?? '모름', elapsedMs: 300 });
+    },
     which: async (b, mg) => { await sleep(400); send(b, mg, { choice: 'a', elapsedMs: 300 }); },
     photoyear: async (b, mg) => { await sleep(300); send(b, mg, { value: 1990, elapsedMs: 250 }); }, // ★ R068
     minority: async (b, mg) => { await sleep(200); send(b, mg, { pick: 1, elapsedMs: 150 }); },
@@ -7399,7 +7454,8 @@ async function scenarioMgCount() {
     tap: async (b, mg) => { await sleep(300); send(b, mg, { count: 1, elapsedMs: 200 }); },
   };
   const table = [];
-  for (const key of Object.keys(ACT)) {
+  // ★★★ R139 1-B — 퀴즈 판 사이 길은 최소 인원을 지킨다 → 둘이서는 소수파(3명부터)를 뺀다(소수파 제출 수는 mgminority 가 본다)
+  for (const key of Object.keys(ACT).filter((k) => (sh.MINIGAMES.find((m) => m.key === k)?.minPlayers ?? 1) <= 2)) {
     let best = 0;
     let fired = new Set();
     for (const b of bots) {
@@ -7412,13 +7468,12 @@ async function scenarioMgCount() {
         ACT[key](b, mg).catch(() => undefined);
       };
     }
-    const pf = host.mark();
-    host.socket.emit('minigame.practice', { key });
-    await host.waitFor(() => host.snapshot?.room.state === 'MINIGAME', 5000, `${key} 연습 시작`);
+    const pf = await mgStartViaQuiz(host, key);
     await host.waitFor(() => best >= 2 || (host.snapshot?.minigame && (host.snapshot.minigame.roundIndex > 0 || host.snapshot.minigame.phase === 'final' || host.snapshot.minigame.phase === 'outro')), 60000, `${key} 첫 판`).catch(() => undefined);
     table.push({ key, count: best });
     expect(`★★ ${key} — 2명이 내면 놀이 중 2 / 2명`, best, 2);
     await host.waitFor(() => host.since(pf, 'minigame.ended').length > 0, 120000, `${key} 끝`).catch(() => undefined);
+    await mgQuizToLobby(host);
     for (const b of bots) b.onMinigame = null;
     await sleep(300);
   }
@@ -7529,8 +7584,7 @@ async function scenarioMgMinority() {
   const g2 = await playQuickGame(host, [b2], 5, ['minority'], 120000);
   expect('★★★ 2명 — 소수파 안 나옴', (await runsOfGame(g2)).length, 0);
   await backToLobby(host, [b2]);
-  const pr2 = await mgPractice(host, roomId, 'minority', 120000);
-  expectTrue('★ 2명 — 골라 하기(연습)는 된다', Boolean(pr2));
+  // (★★★ R139 1-B — "2명이라도 골라 하기(연습)는 된다" 단정은 지웠다: 연습 길이 없다 · 2명이면 소수파는 어디서도 안 나온다)
   for (const b of bots) {
     b.leave();
     await sleep(40);
@@ -7873,7 +7927,10 @@ async function scenarioMgDuo() {
   // ★ R121 — 나눠 돌리기(한 번에 20분 넘게 걸린다): MGD=A1(앞 절반) · A2(뒤 절반) · BC([B] · [C]만) · 없으면 전부
   const MGD = process.env.MGD ?? 'all';
   const half = Math.ceil(keys.length / 2);
-  const keysA = MGD === 'A1' ? keys.slice(0, half) : MGD === 'A2' ? keys.slice(half) : MGD === 'BC' ? [] : keys;
+  // ★★★ R139 1-B — 퀴즈 판 사이 길은 최소 인원을 지킨다(옛 연습 길만 무시했다) → 둘이서는 소수파(3명부터)를 뺀다
+  const duoKeys = keys.filter((k) => (sh.MINIGAMES.find((m) => m.key === k)?.minPlayers ?? 1) <= 2);
+  log(`  둘이서 못 하는 것(최소 인원): ${keys.filter((k) => !duoKeys.includes(k)).join(', ') || '없음'}`);
+  const keysA = MGD === 'A1' ? duoKeys.slice(0, half) : MGD === 'A2' ? duoKeys.slice(half) : MGD === 'BC' ? [] : duoKeys;
   // ── [A] 게임마다 연습 · 둘 다 안 냄
   const times = [];
   for (const key of keysA) {
@@ -7889,7 +7946,9 @@ async function scenarioMgDuo() {
     times.push(`${key} ${sec}s`);
     const fin = await withDb(async (c) => (await c.query(`SELECT final_rank FROM minigame_players WHERE run_id = $1 ORDER BY final_rank`, [runId])).rows.map((r) => r.final_rank));
     const run = await withDb(async (c) => (await c.query(`SELECT end_reason FROM minigame_runs WHERE id = $1`, [runId])).rows[0]);
-    expectTrue(`★★ [A] ${key} — 둘 다 안 냄 → 끝까지(${sec}초) · 공동 1위`, run?.end_reason === 'completed' && fin.length === 2 && fin.every((r) => r === 1), JSON.stringify({ e: run?.end_reason, fin }));
+    // ★★★ R139 1-B — 블랙잭은 안 내도 처음 받은 패로 승패가 갈린다(판 점수 2 · 1 · 0) → 끝까지만 본다
+    if (key === 'blackjack') expectTrue(`★★ [A] ${key} — 둘 다 안 냄 → 끝까지(${sec}초) · 둘 다 순위`, run?.end_reason === 'completed' && fin.length === 2, JSON.stringify({ e: run?.end_reason, fin }));
+    else expectTrue(`★★ [A] ${key} — 둘 다 안 냄 → 끝까지(${sec}초) · 공동 1위`, run?.end_reason === 'completed' && fin.length === 2 && fin.every((r) => r === 1), JSON.stringify({ e: run?.end_reason, fin }));
     await sleep(300);
   }
   log(`[A] 걸린 시간: ${times.join(' · ')}`);
@@ -7932,10 +7991,9 @@ async function scenarioMgDuo() {
   );
   expectTrue('★★★ [B] 보상 같음 — 둘이 공동 1위면 둘 다 +2 × 3', rw.length === 2 && rw.every((r) => r.s === 6 && r.r === 1), JSON.stringify(rw));
   await backToLobby(host, [guest]);
-  // ── [C-1] 연습 연타 — 손님이 놀이 중 끊김 · 방장이 내면 그 판은 바로 넘어간다
+  // ── [C-1] 연타(퀴즈 판 사이 — ★★★ R139 1-B 연습 길 지움) — 손님이 놀이 중 끊김 · 방장이 내면 그 판은 바로 넘어간다
   for (const b of bots) b.onMinigame = null;
-  m = host.mark();
-  host.socket.emit('minigame.practice', { key: 'tap' });
+  m = await mgStartViaQuiz(host, 'tap');
   await host.waitFor(() => host.snapshot?.minigame?.phase === 'play', 30000, '연타 놀이');
   guest.disconnect();
   await sleep(500);
@@ -7946,8 +8004,9 @@ async function scenarioMgDuo() {
   await host.waitFor(() => host.snapshot?.minigame?.phase !== 'play', 15000, '판 넘어감');
   const waited = Date.now() - tSub;
   expectTrue('★★ [C] 한 명 끊김 → 남은 한 명이 내면 바로 넘어간다(끊긴 사람을 기다리지 않음)', waited < 3000, `${waited}ms`);
-  await host.waitFor(() => host.since(m, 'minigame.ended').length > 0, 120000, '연습 끝');
-  expectTrue('★★ [C] 끊긴 채로도 연습이 끝까지 간다', host.since(m, 'minigame.ended').length > 0);
+  await host.waitFor(() => host.since(m, 'minigame.ended').length > 0, 120000, '미니게임 끝');
+  expectTrue('★★ [C] 끊긴 채로도 미니게임이 끝까지 간다', host.since(m, 'minigame.ended').length > 0);
+  await mgQuizToLobby(host);
   // ── [C-2] 미니게임만 2개 — 첫째 놀이 중 손님이 나감 → 혼자 남아도 끝까지(결과)
   await guest.connect();
   guest.join(roomId);
@@ -8068,10 +8127,7 @@ async function scenarioSite() {
   p1.socket.emit('lobby.updateSettings', { questionCount: 10, minigames: true, minigameKeys: ['price', 'worldprice'] });
   await p1.waitFor(() => p1.since(m, 'lobby.settingsUpdated').length > 0, 4000, '공개 설정');
   expect('★★ ① 공개 방 price · worldprice 고름 → worldprice 만', p1.since(m, 'lobby.settingsUpdated').at(-1).settings.minigameKeys, ['worldprice']);
-  m = p1.mark();
-  p1.socket.emit('minigame.practice', { key: 'price' });
-  await sleep(400);
-  expectTrue('★ ① 공개 방 얼마게요 연습 → 거절 · 로비 그대로', p1.since(m, 'error').length > 0 && p1.snapshot.room.state === 'LOBBY', JSON.stringify(p1.since(m, 'error')));
+  // (★★★ R139 1-B — "공개 방 얼마게요 연습 → 거절" 단정은 지웠다: 연습 길 자체가 없다 · 고르기 단정은 위에 그대로)
   m = f1.mark();
   f1.socket.emit('lobby.updateSettings', { questionCount: 10, mode: 'song' });
   await f1.waitFor(() => f1.since(m, 'lobby.settingsUpdated').some((e) => e.settings.mode === 'song'), 4000, '베타 노래 방식');
@@ -9957,15 +10013,17 @@ async function scenarioReport() {
   await sleep(300);
   await freshRoom(h, [g], '제보 미니게임');
   const roomId = h.snapshot.room.id;
-  const pf = h.mark();
-  h.socket.emit('minigame.practice', { key: 'which' });
+  // ★★★ R139 1-B — 퀴즈 판 사이 길로(연습 길 지움)
+  const pf = await mgStartViaQuiz(h, 'which');
   await h.waitFor(() => h.snapshot?.room.state === 'MINIGAME' && h.snapshot.minigame?.phase === 'play', 15000, '미니게임 play');
+  const mgGameId = await withDb(async (c) => (await c.query(`SELECT id::text FROM games WHERE room_id = $1 ORDER BY id DESC LIMIT 1`, [roomId])).rows[0]?.id);
   const r4 = await send(h, { kind: 'awkward', text: '보기가 겹쳐 보여요', screen: 'minigame:which:play', minigameKey: 'which' });
   const row4 = await rowOf(r4.json.id);
   const runId = await withDb(async (c) => (await c.query(`SELECT id::text FROM minigame_runs WHERE room_id = $1 ORDER BY id DESC LIMIT 1`, [roomId])).rows[0]?.id);
-  // ★ 연습 판은 가짜 문항(QUIZ_DUMMY)이라 item_id 가 없다 → null 이 맞다(실제 판이면 which-0246 꼴)
-  expectTrue('★★★ 미니게임 중(연습) — key · 미니게임 판 id · 퀴즈 판 없음 · 가짜 문항은 item 없음', row4.minigame_key === 'which' && row4.minigame_run_id === runId && row4.minigame_item === null && row4.game_id === null, JSON.stringify({ row4, runId }));
+  // 퀴즈 판 사이 미니게임 = 진짜 문항(which-… 꼴 item) · 퀴즈 판 id 있음
+  expectTrue('★★★ 미니게임 중 — key · 미니게임 판 id · 퀴즈 판 id · 문항 item', row4.minigame_key === 'which' && row4.minigame_run_id === runId && typeof row4.minigame_item === 'string' && String(row4.game_id) === String(mgGameId), JSON.stringify({ row4, runId, mgGameId }));
   await h.waitFor(() => h.since(pf, 'minigame.ended').length > 0, 60000, '미니게임 끝').catch(() => undefined);
+  await mgQuizToLobby(h);
   // ④' ★ R065 (D-270) — 제보 메뉴 최근 목록에서 고른 **지난** 대상(at): 판 · 미니게임 판은 제보자가 참가한 것만
   const at = new Date().toISOString();
   const r4b = await send(g, { kind: 'question', text: '', reasons: ['answer'], screen: 'room', questionId: curQ, questionIndex: cur.index, at });
@@ -10866,9 +10924,8 @@ async function scenarioAttack() {
       s.on('connect_error', (e) => { s.close(); resolve(`refused(${e.message})`); });
       setTimeout(() => { s.close(); resolve('timeout'); }, 4000);
     });
-  /** 미니게임 연습을 단계별로 넘기며 본다(MINIGAME_TEST_STEP) — onPhase(mg) 가 'next' 를 돌려주면 그 단계를 바로 끝낸다 */
+  /** 미니게임을 단계별로 넘기며 본다(MINIGAME_TEST_STEP) — onPhase(mg) 가 'next' 를 돌려주면 그 단계를 바로 끝낸다 · ★★★ R139 1-B 퀴즈 판 사이 길로 연다 */
   async function stepPractice(h, key, onPhase, timeoutMs = 60000) {
-    const pf = h.mark();
     const seen = new Set();
     h.onMinigame = (mg) => {
       if (!mg) return;
@@ -10879,9 +10936,10 @@ async function scenarioAttack() {
         if (act === 'next') h.socket.emit('minigame.testStep', {});
       });
     };
-    h.socket.emit('minigame.practice', { key });
-    await h.waitFor(() => h.since(pf, 'minigame.ended').length > 0, timeoutMs, `${key} 연습 끝`);
+    const pf = await mgStartViaQuiz(h, key);
+    await h.waitFor(() => h.since(pf, 'minigame.ended').length > 0, timeoutMs, `${key} 미니게임 끝`);
     h.onMinigame = null;
+    await mgQuizToLobby(h);
     return withDb(async (c) => (await c.query(`SELECT id::text FROM minigame_runs WHERE room_id = $1 AND minigame_key = $2 ORDER BY id DESC LIMIT 1`, [h.snapshot.room.id, key])).rows[0]?.id);
   }
 
@@ -11901,6 +11959,10 @@ const SCENARIOS = {
   // ★★★ R139 (scripts/bot-r139.mjs)
   r139a: async () => {
     await makeR139({ makeBots, Bot, withDb, sleep, expect, expectTrue, checkSummary, answersForText, postJson, log }).r139a();
+    return checkSummary();
+  },
+  r139b: async () => {
+    await makeR139({ makeBots, Bot, withDb, sleep, expect, expectTrue, checkSummary, answersForText, postJson, log }).r139b();
     return checkSummary();
   },
 };

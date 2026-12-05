@@ -54,7 +54,6 @@ import ShopPanel, { useShopDot } from './ShopPanel.js';
 import MinigameStage from './minigame/MinigameStage.js';
 import LiarStage, { liarDockTakesChat } from './LiarStage.js';
 import DrawStage from './DrawStage.js';
-import MinigamePicker from './minigame/MinigamePicker.js';
 import { LastGameFeedback } from './QuestionFeedback.js';
 import Notice from './Notice.js';
 import { siteInfo } from './site.js';
@@ -1298,8 +1297,6 @@ export default function Lobby({
                       <button type="button" className="primary big-btn" data-start-btn disabled={topicPickEmpty(snapshot.room.settings) || startBlock !== null} onClick={() => socket.emit('game.start', {})}>
                         게임 시작
                       </button>
-                      {/* ★★ R050 — 로비 "미니게임 골라 하기" (연습 판) · ★ R123 · R138 D TRIM.minigamePractice 이면 없음 */}
-                      {state === 'LOBBY' && !siteInfo().trim.minigamePractice && <MinigamePicker socket={socket} />}
                     </>
                   ) : (
                     <p className="note dim start-wait">방장이 게임을 시작할 때까지 기다려 주세요.</p>

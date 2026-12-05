@@ -231,7 +231,7 @@ export function ManyReveal({ view, rows, myAccountId, nameOf }: { view: Minigame
           </span>
         </details>
       )}
-      {!view.spectating && !view.practice && (
+      {!view.spectating && (
         <p className="topic-report-line">
           {wrong.length > 0 && <span className="dim">정답 아님 처리: {wrong.slice(-6).map((w) => `"${w}"`).join(', ')}</span>}
           <TopicReportButton topic={topic} wrong={wrong} />
@@ -243,7 +243,7 @@ export function ManyReveal({ view, rows, myAccountId, nameOf }: { view: Minigame
 
 /** 최종 결과 밑 — 제보 버튼만(주제는 판 기록에서) */
 export function ManyFinalReport({ view, myAccountId }: { view: MinigameView; myAccountId: string }) {
-  if (view.spectating || view.practice) return null;
+  if (view.spectating) return null;
   const row = view.roundResults[0]?.rows.find((r) => r.accountId === myAccountId);
   const wrong = (row?.extra?.wrong as string[] | undefined) ?? [];
   return (
@@ -378,7 +378,7 @@ export function UniqueReveal({ view, rows, myAccountId, nameOf }: { view: Miniga
           );
         })}
       </ul>
-      {!view.spectating && !view.practice && myWrong.length > 0 && (
+      {!view.spectating && myWrong.length > 0 && (
         <p className="topic-report-line">
           <TopicReportButton topic={topic} wrong={myWrong} />
         </p>

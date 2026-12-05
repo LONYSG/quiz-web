@@ -1,6 +1,6 @@
 // R080 — 많이 말하기 · 겹치면 무효 · 객관식 10연속 (순수 부분)
 import { describe, expect, it } from 'vitest';
-import { buildTopicMatcher, manyReveal, matchTopic, uniqueCount } from '@quiz/shared';
+import { TOPIC_DUMMY, buildTopicMatcher, manyReveal, matchTopic, uniqueCount } from '@quiz/shared';
 import { makeTopicSet } from '../db/topics.js';
 import { choice, fakeChoiceOptions, many, pickChoiceQuestions, pickTopicSets, unique, type ChoiceQ } from './topicGames.js';
 import type { ParsedInput, RoundSpec } from './defs.js';
@@ -86,9 +86,9 @@ const run = (def: typeof many, spec: RoundSpec, acct: string, texts: string[], s
 describe('많이 말하기 · 겹치면 무효 판', () => {
   it('많이 말하기 — ✓ / 이미 말함 / ✗ · 값 = 맞힌 수 · 정산', () => {
     // 항목 20 미만 세트는 못 쓴다 → sets(4 항목)는 걸러져 null
-    expect(many.buildRounds(1, { practice: false, participants: ['a', 'b'], quiz: { data: {} as never, experienced: new Map(), topics: { sets, loadedAt: 0 } }, now: 0 })).toBeNull();
+    expect(many.buildRounds(1, { participants: ['a', 'b'], quiz: { data: {} as never, experienced: new Map(), topics: { sets, loadedAt: 0 } }, now: 0 })).toBeNull();
     const big = makeTopicSet({ topic: 'big', nameKo: '나라', kind: 'closed', timeSec: 30 }, [...items, ...Array.from({ length: 20 }, (_, i) => ({ id: `x-${i}`, name: `가상국${i}` }))]);
-    const rs = many.buildRounds(1, { practice: false, participants: ['a', 'b'], quiz: { data: {} as never, experienced: new Map(), topics: { sets: [big], loadedAt: 0 } }, now: 0 })!;
+    const rs = many.buildRounds(1, { participants: ['a', 'b'], quiz: { data: {} as never, experienced: new Map(), topics: { sets: [big], loadedAt: 0 } }, now: 0 })!;
     expect(rs[0]!.playMs).toBe(30_000);
     expect(rs[0]!.itemKey).toBe('topic:big');
     const subs = new Map<string, ParsedInput & { provisional: boolean }>();
@@ -102,8 +102,12 @@ describe('많이 말하기 · 겹치면 무효 판', () => {
     expect((fin.reveal!.labels as Record<string, string>)['c-001']).toBe('대한민국');
   });
   it('★★★ R099 겹치면 무효 — 3판 다른 주제 · 여러 답 · 겹친 항목만 0 · 점수 = 안 겹친 정답 수 · 기록 input.texts', () => {
-    const rs = unique.buildRounds(5, { practice: true, participants: ['a', 'b'], quiz: null, now: 0 })!;
-    expect(new Set(rs.map((r) => r.itemKey)).size).toBe(3);
+    // 세트 셋(색깔 = 연습 자료를 빌림 · 나머지 둘은 20 항목 가짜) → 색깔 판으로 본다
+    const color = makeTopicSet({ topic: TOPIC_DUMMY[0]!.topic, nameKo: TOPIC_DUMMY[0]!.nameKo, kind: 'closed' }, TOPIC_DUMMY[0]!.items.map((x) => ({ ...x, variants: [...(x.variants ?? [])] })));
+    const filler = (t: string) => makeTopicSet({ topic: t, nameKo: t, kind: 'closed' }, Array.from({ length: 20 }, (_, i) => ({ id: `${t}-${i}`, name: `${t}항목${i}` })));
+    const all = unique.buildRounds(5, { participants: ['a', 'b'], quiz: { data: {} as never, experienced: new Map(), topics: { sets: [color, filler('f1'), filler('f2')], loadedAt: 0 } }, now: 0 })!;
+    expect(new Set(all.map((r) => r.itemKey)).size).toBe(3);
+    const rs = [all.find((r) => r.itemKey === `topic:${color.topic}`)!];
     expect(rs[0]!.playMs).toBe(15_000);
     const subs = new Map<string, ParsedInput & { provisional: boolean }>();
     const fa = run(unique, rs[0]!, 'a', ['빨강', '파란색', '빨간색', '틀린답', '틀린답', '노랑', '초록'], subs);
@@ -151,7 +155,7 @@ describe('객관식 5연속(R090 — 저장 보기만)', () => {
   });
   it('판 만들기 — 고른 문항을 game 의 쓴 문항 · 쓴 정답에 넣는다 · 입력 판정 · 검사 서버 가짜 보기', () => {
     const game = { pool: pool as never, usedQuestionIds: new Set<string>(), usedAnswerNorms: new Set<string>(), choiceOptions: all };
-    const rs = choice.buildRounds(9, { practice: false, participants: ['a'], quiz: null, game, now: 0 })!;
+    const rs = choice.buildRounds(9, { participants: ['a'], quiz: null, game, now: 0 })!;
     expect(rs).toHaveLength(5);
     expect(game.usedQuestionIds.size).toBe(5);
     const s = rs[0]!;
@@ -161,6 +165,5 @@ describe('객관식 5연속(R090 — 저장 보기만)', () => {
     expect(choice.parseInput({ choice: 4 }, s, { serverElapsedMs: 1500 })).toBeNull();
     expect(choice.noItemExperience).toBe(true);
     expect(fakeChoiceOptions(pool, new Map()).size).toBe(40);
-    expect(choice.buildRounds(9, { practice: true, participants: ['a'], quiz: null, now: 0 })!.length).toBeLessThanOrEqual(5);
   });
 });

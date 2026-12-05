@@ -24,7 +24,6 @@ import {
   EMOJI_PLACEHOLDER_RE,
   emojiOnlyTokens,
   INLINE_EMOJI_MAX,
-  isMinigameKey,
   isTeam,
   maskAnswers,
   matchSong,
@@ -33,13 +32,10 @@ import {
   protectEmojiTokens,
   RULES,
   roomKindOf,
-  SITE_TEXT,
   stripEmojiTokens,
   validateRoomSettings,
-  type MinigameKey,
   type Team,
   isDrawHintKind,
-  minigameSelectable,
   type DrawHintKind,
   TEAM_SOLO_END,
 } from '@quiz/shared';
@@ -63,7 +59,7 @@ import {
 } from '../game/question.js';
 import { broadcastPauseStatus, pauseIfNoActive, resumeGame } from '../game/pause.js';
 import { loadAllItemExperiences } from '../db/minigameItems.js';
-import { startPractice, stopMinigame, submitMinigame, testStepMinigame } from '../minigame/engine.js';
+import { stopMinigame, submitMinigame, testStepMinigame } from '../minigame/engine.js';
 import { config } from '../config.js';
 import { refreshLobbyInfo } from '../lobby/info.js';
 import { destroyRoom } from '../rooms/lifecycle.js';
@@ -1303,33 +1299,7 @@ function registerRoomHandlers(socket: Socket): void {
     });
   }
 
-  // ── ★★★ R050 — 로비 "미니게임 골라 하기" (방장 · 로비에서만 · 방 사람 전원 참가 · 연습 — 점수 · 포인트 없음)
-  onRoom<{ key: string }>(
-    socket,
-    'minigame.practice',
-    {
-      requireHost: true,
-      allowedStates: ['LOBBY'],
-      parse: (raw) => {
-        const obj = parseObject(raw);
-        // ★ R087 — 숨긴 미니게임(hidden)은 연습도 안 된다(검사 서버는 됨)
-        if (!obj || !isMinigameKey(obj.key) || !minigameSelectable(obj.key)) return null;
-        return { key: obj.key as string };
-      },
-    },
-    ({ socket: s, room, payload }) => {
-      if (room.settingsLocked || room.game) {
-        sayError(s, 'INVALID_STATE', '지금은 미니게임을 시작할 수 없습니다.');
-        return;
-      }
-      // ★ R109 — 공개 방은 지인 전용 미니게임을 연습으로도 못 연다
-      if (hiddenFor(room.site).minigames.includes(payload.key as MinigameKey)) {
-        sayError(s, 'BAD_REQUEST', SITE_TEXT.modeNotHere);
-        return;
-      }
-      if (!startPractice(room, payload.key as MinigameKey)) sayError(s, 'INVALID_STATE', '미니게임을 시작하지 못했습니다.');
-    },
-  );
+  // ── ★★★ R139 1-B — 로비 "미니게임 골라 하기"(연습 · minigame.practice)는 지웠다(찬종 12-04 "퀴즈 사이에만") — 받는 길이 없다
 
   // ── ★★ 재개 (T23). **방장만.** 자동 재개는 없다 (Q-30 확정)
   onRoom(
@@ -1809,13 +1779,13 @@ export function ejectPlayer(room: Room, accountId: string, reason: EjectReason):
 
 /**
  * ★★ R123 — 판을 지금 끝낸다(방장 강제 종료 · 팀전 혼자 남음이 같이 쓴다 — 옛 host.forceEnd 몸통 그대로).
- *   미니게임 중: 연습이면 로비로 · 퀴즈 판이면 미니게임을 닫고(보상 없음 — final 전이면) 게임을 끝낸다.
+ *   미니게임 중: 미니게임을 닫고(보상 없음 — final 전이면) 게임을 끝낸다.
  *   정답을 공개하지 않은 문제는 중단 기록(T11 / T13) · 마지막 문제 공개 중이면 completed(D-163).
  */
 export function endGameNow(room: Room, note: string): void {
   if (room.state === 'MINIGAME') {
-    const kind = stopMinigame(room);
-    if (kind === 'practice' || !room.game) return;
+    stopMinigame(room);
+    if (!room.game) return;
     finishGame(room, 'force_ended', note);
     return;
   }

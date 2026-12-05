@@ -47,7 +47,6 @@ const item = (x: ReturnType<typeof lite>, answer: boolean): QuizItem => ({
   asOf: null,
 });
 const ctxOf = (used = new Set<string>()): BuildCtx => ({
-  practice: false,
   participants: ['a'],
   quiz: { data: { items: { ox: pool.map((x, i) => item(x, i % 2 === 0)) }, products: new Map(), imageDims: new Map(), loadedAt: 0 } as unknown as QuizData, experienced: new Map(), used },
   now: 0,
@@ -64,7 +63,7 @@ describe('OX 판', () => {
     expect(r2.items.filter((it) => ids1.has(it.id)).length).toBeLessThanOrEqual(2);
   });
   it('입력 — O/X 만 · 바꾸기(마지막) · 맞으면 값 = ms · 틀리면 null', () => {
-    const sp = ox.buildRounds(1, { practice: true, participants: ['a'], quiz: null, now: 0 })![1]!; // 일주일은 8일 — 거짓
+    const sp = ox.buildRounds(1, ctxOf())!.find((r) => r.reveal?.answer === false)!; // 거짓 문장
     expect(ox.parseInput({ pick: 'O', elapsedMs: 100 }, sp, { serverElapsedMs: 500 })).toBeNull();
     const a = ox.parseInput({ pick: true, elapsedMs: 800 }, sp, { serverElapsedMs: 1000 })! as ParsedInput & { provisional: boolean };
     expect([a.value, a.extra?.correct, a.provisional]).toEqual([null, false, true]);

@@ -16,9 +16,9 @@ describe('세트 거름', () => {
   it('usedTopics 는 게임끼리 같이 쓴다', () => {
     const used = new Set(['element']);
     const q = { data: {} as never, experienced: new Map(), topics: store, usedTopics: used };
-    expect(topicsFor(1, 1, { practice: false, participants: ['a'], quiz: q, now: 0 }, 'bingo')!.map((s) => s.topic)).toEqual(['big']);
+    expect(topicsFor(1, 1, { participants: ['a'], quiz: q, now: 0 }, 'bingo')!.map((s) => s.topic)).toEqual(['big']);
     expect(used.has('big')).toBe(true);
-    expect(topicsFor(1, 1, { practice: false, participants: ['a'], quiz: q, now: 0 }, 'bingo')).toBeNull();
+    expect(topicsFor(1, 1, { participants: ['a'], quiz: q, now: 0 }, 'bingo')).toBeNull();
   });
 });
 
@@ -35,7 +35,8 @@ describe('순서대로', () => {
     expect(pickOrderCards(set('t', 12, (i) => 1950 + (i % 4)), 5, () => 0.3)).toBeNull();
   });
   it('판 · 입력 — 5장 다 눌러야 값 · 잘못된 id 거름', () => {
-    const rs = order.buildRounds(3, { practice: true, participants: ['a'], quiz: null, now: 0 })!;
+    const sets = ['o1', 'o2', 'o3'].map((t) => set(t, 8, (i) => 1950 + i * 5));
+    const rs = order.buildRounds(3, { participants: ['a'], quiz: { data: {} as never, experienced: new Map(), topics: { sets, loadedAt: 0 } }, now: 0 })!;
     expect(rs).toHaveLength(3);
     const s = rs[0]!;
     const ans = (s.reveal!.answer as { id: string }[]).map((x) => x.id);
@@ -56,7 +57,7 @@ describe('빙고', () => {
   });
   const big = set('bg', 50, () => null);
   const mk = (): { rs: ReturnType<typeof bingo.buildRounds>; st: BingoState } => {
-    const rs = bingo.buildRounds(11, { practice: false, participants: ['a', 'b', 'c'], quiz: { data: {} as never, experienced: new Map(), topics: { sets: [big], loadedAt: 0 } }, now: 0 })!;
+    const rs = bingo.buildRounds(11, { participants: ['a', 'b', 'c'], quiz: { data: {} as never, experienced: new Map(), topics: { sets: [big], loadedAt: 0 } }, now: 0 })!;
     return { rs, st: (rs![0]!.secret as { state: BingoState }).state };
   };
   it('채우기 — 맞으면 다음 칸 · 이미 있음 · 틀림 · 끝에 빈 칸 자동', () => {

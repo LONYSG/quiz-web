@@ -45,9 +45,7 @@ import {
   type MinigameInfo,
   type MinigameKey,
   type ReactionFake,
-  QUIZ_DUMMY,
   QUIZ_MINIGAME_KEYS,
-  QUIZ_PRACTICE_ITEMS,
   PHOTOYEAR_MIN,
   photoyearError,
   photoyearMax,
@@ -146,7 +144,6 @@ export interface ParsedInput {
 
 /** ★ R052 — 판 만들기에 필요한 것 (퀴즈류는 문항 · 경험이 있어야 한다) */
 export interface BuildCtx {
-  practice: boolean;
   /** 참가자 계정 */
   participants: string[];
   /** 게임에 올려 둔 퀴즈류 문항 · 경험(연습 · 미니게임 포함이 꺼진 게임이면 null) */
@@ -437,7 +434,7 @@ export const MINIGAME_DEFS_PHYSICAL = { cake, balance, reaction, typing, circle,
 // ─────────────────────────────────────────────────────────────────────────────
 // ★★★ R052 — 퀴즈류 다섯 (얼마게요 · 빅맥지수 · 사진 이름 맞히기 · 얼마나 될까 · 어느 쪽?)
 //   문항 = 판 하나. 선정은 pickQuizItems(01 12장 3단계 · 모두 본 문항 제외 · 모자라면 null → 건너뜀).
-//   정답은 secret(서버만) · 공개 때 reveal. 연습은 더미(QUIZ_DUMMY — DB 를 보지 않는다).
+//   정답은 secret(서버만) · 공개 때 reveal.
 // ─────────────────────────────────────────────────────────────────────────────
 export function isQuizMinigameKey(k: string): k is QuizMinigameKey {
   return (QUIZ_MINIGAME_KEYS as readonly string[]).includes(k);
@@ -496,11 +493,6 @@ const price: MinigameDef = {
   key: 'price',
   info: minigameInfo('price'),
   buildRounds(seed, ctx) {
-    if (ctx.practice) {
-      return QUIZ_DUMMY.price.slice(0, QUIZ_PRACTICE_ITEMS).map((d, i) =>
-        quizSpec('price', i, seed, { itemKey: d.id, params: { name: d.name, brand: d.brand, category: d.category, imageId: null, dummy: true }, reveal: { priceKrw: d.priceKrw, note: d.note }, secret: { answer: d.priceKrw } }),
-      );
-    }
     const pick = pickFor('price', seed, ctx, (it) => priceFresh(String(it.payload.priceAsOf), ctx.now));
     if (!pick) return null;
     return pick.items.map((it, i) => {
@@ -547,15 +539,6 @@ const worldprice: MinigameDef = {
         ...(real ? dates : {}),
       });
     };
-    if (ctx.practice) {
-      const d = QUIZ_DUMMY.worldprice[0]!;
-      const plan: [string, string[]][] = [
-        [d.targetCc, [...d.shownCc]],
-        ['XD', ['KR', 'XA', 'XB']],
-        ['XC', ['KR', 'XA', 'XD']],
-      ];
-      return plan.slice(0, QUIZ_PRACTICE_ITEMS).map(([t, shownCc], i) => make(i, `${d.id}-${i + 1}`, d, null, t, shownCc, false));
-    }
     const prods = ctx.quiz?.data.products;
     if (!prods) return null;
     const pick = pickFor('worldprice', seed, ctx, (it) => prods.has(String(it.payload.productId)) && it.payload.targetCc !== 'EU');
@@ -572,7 +555,6 @@ const worldprice: MinigameDef = {
   parseInput: (raw, spec) => parseNumber(raw, spec),
 };
 
-const DUMMY_SHAPE: Record<string, string> = { 'dummy-photo-1': 'circle', 'dummy-photo-2': 'triangle', 'dummy-photo-3': 'square' };
 // ★ R090 — 원꼴 · 지운 꼴(flexCanon) 둘 다 · 제출도 둘 다로 본다
 const answersOf = (a: string, alt: readonly string[]) => [...new Set([a, ...alt].flatMap((x) => [normalizeAnswer(x), flexCanon(x)]).filter(Boolean))];
 /** ★ R063 — 사진 난이도 3 의 시간 배수 */
@@ -582,16 +564,6 @@ const photo: MinigameDef = {
   key: 'photo',
   info: minigameInfo('photo'),
   buildRounds(seed, ctx) {
-    if (ctx.practice) {
-      return QUIZ_DUMMY.photo.slice(0, QUIZ_PRACTICE_ITEMS).map((d, i) =>
-        quizSpec('photo', i, seed, {
-          itemKey: d.id,
-          params: { imageId: null, dummyShape: DUMMY_SHAPE[d.id], revealMode: d.revealMode, revealMs: PHOTO_REVEAL_MS, dummy: true },
-          reveal: { answer: d.answer, explanation: d.explanation, attribution: null },
-          secret: { answers: answersOf(d.answer, d.altAnswers) },
-        }),
-      );
-    }
     const pick = pickFor('photo', seed, ctx);
     if (!pick) return null;
     return pick.items.map((it, i) => {
@@ -655,16 +627,6 @@ const estimate: MinigameDef = {
   key: 'estimate',
   info: minigameInfo('estimate'),
   buildRounds(seed, ctx) {
-    if (ctx.practice) {
-      return QUIZ_DUMMY.estimate.slice(0, QUIZ_PRACTICE_ITEMS).map((d, i) =>
-        quizSpec('estimate', i, seed, {
-          itemKey: d.id,
-          params: { question: d.question, unit: d.unit, kind: 'other', imageId: null, displayDecimals: d.displayDecimals, dummy: true },
-          reveal: { value: d.value, unit: d.unit, displayDecimals: d.displayDecimals, note: d.note, explanation: d.explanation, attribution: null },
-          secret: { answer: d.value },
-        }),
-      );
-    }
     const pick = pickFor('estimate', seed, ctx);
     if (!pick) return null;
     return pick.items.map((it, i) => {
@@ -687,16 +649,6 @@ const which: MinigameDef = {
   key: 'which',
   info: minigameInfo('which'),
   buildRounds(seed, ctx) {
-    if (ctx.practice) {
-      return QUIZ_DUMMY.which.slice(0, QUIZ_PRACTICE_ITEMS).map((d, i) =>
-        quizSpec('which', i, seed, {
-          itemKey: d.id,
-          params: { stem: d.stem, kind: d.kind, unit: d.unit, a: { label: d.a.label, imageId: null }, b: { label: d.b.label, imageId: null }, dummy: true },
-          reveal: { answer: d.answer, a: d.a.value, b: d.b.value, unit: d.unit, margin: null },
-          secret: { answer: d.answer },
-        }),
-      );
-    }
     const pick = pickFor('which', seed, ctx);
     if (!pick) return null;
     return pick.items.map((it, i) => {
@@ -735,16 +687,6 @@ const photoyear: MinigameDef = {
   key: 'photoyear',
   info: minigameInfo('photoyear'),
   buildRounds(seed, ctx) {
-    if (ctx.practice) {
-      return QUIZ_DUMMY.photoyear.slice(0, QUIZ_PRACTICE_ITEMS).map((d, i) =>
-        quizSpec('photoyear', i, seed, {
-          itemKey: d.id,
-          params: { imageId: null, dummyShape: d.shape, min: PHOTOYEAR_MIN, max: photoyearMax(ctx.now), dummy: true },
-          reveal: { year: d.year, yearRange: d.yearRange, title: d.title, place: d.place, attribution: null },
-          secret: { year: d.year, range: d.yearRange },
-        }),
-      );
-    }
     const pick = pickFor('photoyear', seed, ctx);
     if (!pick) return null;
     return pick.items.map((it, i) => {

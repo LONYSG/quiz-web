@@ -192,7 +192,7 @@ function fire(label: string, p: Promise<unknown>): void {
 /** 판 시작 — minigame_runs('song' · 연습 아님 · 방식 판) + 참가자 */
 export async function openSongRun(gameId: string | null, roomId: string, players: readonly { accountId: string; device: string | null; colorIndex: number }[]): Promise<string | null> {
   try {
-    const runId = await insertRun({ gameId, roomId, key: 'song', practice: false, afterQuestionIndex: null, seed: randomInt(2 ** 31) });
+    const runId = await insertRun({ gameId, roomId, key: 'song', afterQuestionIndex: null, seed: randomInt(2 ** 31) });
     await insertRunPlayers(runId, players);
     return runId;
   } catch (err) {

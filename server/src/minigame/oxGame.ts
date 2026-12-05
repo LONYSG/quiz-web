@@ -7,7 +7,7 @@
 // ★ 경험 기록 남김(item 단위 'ox|<id>' — 엔진) · 공개 = 정답(O/X) + 해설 · 판 중에는 정답 없음.
 // =============================================================================
 
-import { OX_DUMMY, OX_PLAY_MS, OX_READY_MS, OX_REVEAL_MS, minigameInfo, pickOxItems } from '@quiz/shared';
+import { OX_PLAY_MS, OX_READY_MS, OX_REVEAL_MS, minigameInfo, pickOxItems } from '@quiz/shared';
 import type { QuizItem } from '../db/minigameItems.js';
 import type { BuildCtx, MinigameDef, RoundSpec } from './defs.js';
 import { deviceElapsed } from './defs.js';
@@ -55,7 +55,6 @@ export const ox: MinigameDef = {
   info: minigameInfo('ox'),
   countProvisional: true,
   buildRounds(seed, ctx) {
-    if (ctx.practice) return OX_DUMMY.map((d, i) => spec(i, seed, { id: d.id, statement: d.statement, answer: d.answer, explanation: d.explanation, l1: d.l1, itemId: null }));
     const pick = pickOx(seed, ctx);
     if (!pick) return null;
     return pick.items.map((it, i) => {

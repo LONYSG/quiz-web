@@ -12,16 +12,16 @@ export interface NewRun {
   gameId: string | null;
   roomId: string;
   key: string;
-  practice: boolean;
   afterQuestionIndex: number | null;
   seed: number;
 }
 
 export async function insertRun(r: NewRun): Promise<string> {
   const res = await query<{ id: string }>(
-    `INSERT INTO minigame_runs (game_id, room_id, minigame_key, practice, after_question_index, seed)
-     VALUES ($1, $2, $3, $4, $5, $6) RETURNING id::text AS id`,
-    [r.gameId, r.roomId, r.key, r.practice, r.afterQuestionIndex, r.seed],
+    // ★★★ R139 1-B — 연습 판을 지웠다: practice 칸은 기본값(false) · 옛 연습 기록(true)은 통계 · 업적이 계속 뺀다
+    `INSERT INTO minigame_runs (game_id, room_id, minigame_key, after_question_index, seed)
+     VALUES ($1, $2, $3, $4, $5) RETURNING id::text AS id`,
+    [r.gameId, r.roomId, r.key, r.afterQuestionIndex, r.seed],
   );
   return res.rows[0]!.id;
 }

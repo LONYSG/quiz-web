@@ -25,7 +25,7 @@ describe('R066 사진 시간 힌트', () => {
 // ★★★ R077 (D-327 · 찬종 "인원 수보다 소수파 선택지가 적게") — 선택지 = 인원 − 1 (2~5) · 다섯 판 같은 n · 범위 밖 거부
 describe('R077 소수파 선택지 = 인원 − 1', () => {
   const def = MINIGAME_DEFS.minority;
-  const build = (n: number) => def.buildRounds(1, { practice: false, participants: Array.from({ length: n }, (_, i) => `a${i}`), quiz: null, now: 0 })!;
+  const build = (n: number) => def.buildRounds(1, { participants: Array.from({ length: n }, (_, i) => `a${i}`), quiz: null, now: 0 })!;
   it('3명 → 1~2 · 4명 → 1~3 · 5명 → 1~4 · 6 · 10명 → 1~5 · 다섯 판 같은 n', () => {
     expect([3, 4, 5, 6, 10].map((n) => (build(n)[0]!.params.choices as number[]).length)).toEqual([2, 3, 4, 5, 5]);
     expect(build(3).every((r) => (r.params.choices as number[]).join() === '1,2')).toBe(true);

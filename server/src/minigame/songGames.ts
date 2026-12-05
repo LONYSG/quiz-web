@@ -12,8 +12,6 @@
 // =============================================================================
 
 import {
-  QUIZ_PRACTICE_ITEMS,
-  SONG_DUMMY,
   SONG_DUMMY_TRACK_IDS,
   SONG_FIRST_POINT,
   SONG_MAX_TRIES,
@@ -96,15 +94,6 @@ function buildSongRounds(key: 'song' | 'songyear', seed: number, ctx: BuildCtx):
   const n = ctx.participants.length;
   const base = (i: number) => ({ playMs, readyMs: SONG_READY_MS, resultMs: SONG_REVEAL_MS, seed: seed + i });
   const yearParams = key === 'songyear' ? { min: SONGYEAR_MIN, max: songYearMax(ctx.now) } : {};
-  if (ctx.practice) {
-    return SONG_DUMMY.slice(0, Math.min(QUIZ_PRACTICE_ITEMS, SONG_ROUNDS)).map((d, i) => ({
-      ...base(i),
-      itemKey: d.id,
-      params: { previewUrl: d.itunes.previewUrl, ...yearParams, dummy: true },
-      reveal: revealOf(d as unknown as SongPayload),
-      secret: { matcher: songMatcher(d as unknown as SongCore), year: d.year, n } as unknown as Record<string, unknown>,
-    }));
-  }
   const pick = pickSongs(key, seed, ctx);
   if (!pick) return null;
   return pick.items.map((it, i) => {

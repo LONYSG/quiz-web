@@ -197,7 +197,6 @@ export interface MinigameRoundRow {
 export interface MinigameView {
   token: string;
   key: MinigameKey;
-  practice: boolean;
   phase: MinigamePhase;
   phaseStartedAt: number;
   phaseEndsAt: number;
@@ -841,12 +840,12 @@ export function useRoom(socket: Socket | null): RoomHook {
     const onDrawState = (p: { state: string; draw: DrawView | null }) => {
       setSnapshot((prev) => (prev ? { ...prev, room: { ...prev.room, state: p.state }, draw: p.draw } : prev));
     };
-    const onMinigameEnded = (p: { state: string; practice: boolean; settingsLocked?: boolean }) => {
+    const onMinigameEnded = (p: { state: string }) => {
       setSnapshot((prev) =>
         prev
           ? {
               ...prev,
-              room: { ...prev.room, state: p.state, settingsLocked: p.settingsLocked ?? prev.room.settingsLocked },
+              room: { ...prev.room, state: p.state },
               minigame: null,
             }
           : prev,

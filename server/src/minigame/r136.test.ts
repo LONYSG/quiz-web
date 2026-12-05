@@ -6,7 +6,7 @@ import { makeAlias, resolveAlias } from '../security/aliases.js';
 import { TAP_MAX_PER_SEC } from '@quiz/shared';
 
 describe('R136 B-4 다른 하나 찾기 — 정답 칸은 params 에 없다', () => {
-  const rounds = MINIGAME_DEFS.oddone.buildRounds(7, { practice: true, participants: ['a'], quiz: null, now: 0 })!;
+  const rounds = MINIGAME_DEFS.oddone.buildRounds(7, { participants: ['a'], quiz: null, now: 0 })!;
   it('params 에 oddIndex 없음 · secret · reveal 에 같은 값', () => {
     for (const r of rounds) {
       expect('oddIndex' in r.params).toBe(false);
@@ -27,7 +27,7 @@ describe('R136 B-5 기기 시간 하한', () => {
     expect(floorDeviceMs(1500, 2000)).toEqual({ ms: 1500, floored: false });
   });
   it('번개손 — 미리 계산한 짧은 반응은 서버 도착 시각으로 올라간다', () => {
-    const r = MINIGAME_DEFS.reaction.buildRounds(3, { practice: true, participants: ['a'], quiz: null, now: 0 })!.find((x) => !x.params.quickdraw) ?? MINIGAME_DEFS.reaction.buildRounds(3, { practice: true, participants: ['a'], quiz: null, now: 0 })![0]!;
+    const r = MINIGAME_DEFS.reaction.buildRounds(3, { participants: ['a'], quiz: null, now: 0 })!.find((x) => !x.params.quickdraw) ?? MINIGAME_DEFS.reaction.buildRounds(3, { participants: ['a'], quiz: null, now: 0 })![0]!;
     const signal = Number(r.params.signalMs);
     const honest = MINIGAME_DEFS.reaction.parseInput({ elapsedMs: signal + 250 }, r, { serverElapsedMs: signal + 250 + 300 });
     expect(honest?.input.elapsedMs).toBe(signal + 250); // 왕복 300ms 기기 — 그대로
@@ -35,13 +35,13 @@ describe('R136 B-5 기기 시간 하한', () => {
     expect(Number(cheat?.input.elapsedMs)).toBe(signal + 1500 - DEVICE_LAG_ALLOW_MS);
   });
   it('케이크 — 딱 맞춤을 미리 보내도 도착 시각 하한', () => {
-    const r = MINIGAME_DEFS.cake.buildRounds(1, { practice: true, participants: ['a'], quiz: null, now: 0 })![0]!;
+    const r = MINIGAME_DEFS.cake.buildRounds(1, { participants: ['a'], quiz: null, now: 0 })![0]!;
     const t = Number(r.params.targetMs);
     const out = MINIGAME_DEFS.cake.parseInput({ elapsedMs: t }, r, { serverElapsedMs: t + 2000 });
     expect(Number(out?.input.elapsedMs)).toBe(t + 2000 - DEVICE_LAG_ALLOW_MS);
   });
   it('연타 — 늘어난 수는 그 사이 서버 시간만큼만(몰아 보내기) · 꾸준히 보내면 그대로', () => {
-    const r = MINIGAME_DEFS.tap.buildRounds(1, { practice: true, participants: ['a'], quiz: null, now: 0 })![0]!;
+    const r = MINIGAME_DEFS.tap.buildRounds(1, { participants: ['a'], quiz: null, now: 0 })![0]!;
     const p0 = MINIGAME_DEFS.tap.parseInput({ count: 0 }, r, { serverElapsedMs: 200 })!;
     const burst = MINIGAME_DEFS.tap.parseInput({ count: 62, final: true }, r, { serverElapsedMs: 3000, prev: p0 })!;
     expect(burst.value).toBe(Math.ceil(2.8 * TAP_MAX_PER_SEC) + TAP_STEP_SLACK);

@@ -240,7 +240,7 @@ export function BlackjackResult({ view, myAccountId, nameOf }: { view: MinigameV
                 </span>
                 <span className="bj-row-total mono">{tot.hard > 21 ? tot.hard : tot.best}</span>
                 <b className="bj-row-out">{BJ_OUTCOME_LABEL[o]}</b>
-                <span className={`mg-reward mono${pts > 0 ? ' on' : ''}`}>{view.practice ? '연습' : pts > 0 ? `+${pts}` : '0'}</span>
+                <span className={`mg-reward mono${pts > 0 ? ' on' : ''}`}>{pts > 0 ? `+${pts}` : '0'}</span>
               </li>
             );
           })}

@@ -110,7 +110,6 @@ function fakeView(key: MinigameKey, phase: MinigamePhase, seed: number, over: La
   return {
     token: `lab-${key}-${phase}`,
     key,
-    practice: false,
     phase,
     phaseStartedAt: now,
     phaseEndsAt: now + 99_000,

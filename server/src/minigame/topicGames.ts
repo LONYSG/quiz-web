@@ -14,7 +14,6 @@
 
 import {
   CHOICE_COUNT,
-  CHOICE_DUMMY,
   CHOICE_MAX_GRADE,
   CHOICE_MIN_WORTH,
   CHOICE_PLAY_MS,
@@ -25,7 +24,6 @@ import {
   MANY_REVEAL_MS,
   MANY_WRONG_KEEP,
   ORDER_ROUNDS,
-  TOPIC_DUMMY,
   TOPIC_TEXT_MAX,
   UNIQUE_PLAY_MS,
   UNIQUE_REVEAL_MS,
@@ -95,7 +93,6 @@ export function pickTopicSets(
 }
 
 export function topicsFor(n: number, seed: number, ctx: BuildCtx, key = 'many'): TopicSet[] | null {
-  if (ctx.practice) return TOPIC_DUMMY.slice(0, n).map((d) => makeTopicSet({ topic: d.topic, nameKo: d.nameKo, kind: 'closed', timeSec: MANY_PLAY_SEC }, d.items.map((x) => ({ id: x.id, name: x.name, variants: [...(x.variants ?? [])] }))));
   const q = ctx.quiz;
   if (!q) return null;
   const used = (q.usedTopics ??= new Set<string>());
@@ -129,7 +126,7 @@ export const many: MinigameDef = {
     return [
       {
         itemKey: `topic:${s.topic}`,
-        params: { topic: s.topic, nameKo: s.nameKo, ...(s.scope ? { scope: s.scope } : {}), timeSec: MANY_PLAY_SEC, total: s.items.length, ...(ctx.practice ? { dummy: true } : {}) },
+        params: { topic: s.topic, nameKo: s.nameKo, ...(s.scope ? { scope: s.scope } : {}), timeSec: MANY_PLAY_SEC, total: s.items.length },
         secret: { matcher: s.matcher, items: s.items.map((x) => ({ id: x.id, label: x.label })), ambiguous: s.ambiguous } as unknown as Record<string, unknown>,
         playMs: MANY_PLAY_SEC * 1000, // ★ R102 (#130) — 세트의 timeSec(60 · 90)이 설명 줄 30초를 덮었다
         readyMs: 1_500,
@@ -208,7 +205,7 @@ export const unique: MinigameDef = {
     if (!sets) return null;
     return sets.map((s, i) => ({
       itemKey: `topic:${s.topic}`,
-      params: { topic: s.topic, nameKo: s.nameKo, ...(s.scope ? { scope: s.scope } : {}), ...(ctx.practice ? { dummy: true } : {}) },
+      params: { topic: s.topic, nameKo: s.nameKo, ...(s.scope ? { scope: s.scope } : {}) },
       secret: { matcher: s.matcher, items: s.items.map((x) => ({ id: x.id, label: x.label })), ambiguous: s.ambiguous } as unknown as Record<string, unknown>,
       playMs: UNIQUE_PLAY_MS,
       readyMs: 1_500,
@@ -380,13 +377,6 @@ export const choice: MinigameDef = {
   info: minigameInfo('choice'),
   noItemExperience: true,
   buildRounds(seed, ctx) {
-    if (ctx.practice) {
-      const rnd = seededRandom(seed >>> 0);
-      return CHOICE_DUMMY.slice(0, CHOICE_COUNT).map((d, i) => {
-        const options = shuffle([...d.options], rnd);
-        return choiceSpec(i, seed, { text: d.text, category: d.category, options, answer: options.indexOf(d.options[0]), questionId: null });
-      });
-    }
     const g = ctx.game;
     if (!g || g.pool.length === 0) return null;
     // ★ R090 — 저장 보기만(옛 풀 뽑기 보기는 쓰지 않는다) · 검사 서버는 가짜 보기로 채움
