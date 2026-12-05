@@ -481,6 +481,8 @@ export async function sockBot(ctx, tag, nick) {
   let res = await fetch(`${BASE}/api/auth/signup`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ loginId, password: 'uic1234', nickname: nick }) });
   if (res.status !== 200) res = await fetch(`${BASE}/api/auth/login`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ loginId, password: 'uic1234' }) });
   const cookie = (res.headers.getSetCookie?.() ?? []).map((c) => c.split(';')[0]).find((c) => /^qw_session[^=]*=/.test(c)) ?? '';
+  // ★ R140 — 가입 · 로그인이 다 실패하면(닉네임 겹침 등) 조용히 빈 봇이 되던 것 → 바로 알린다
+  if (!cookie) console.log(`  [sockBot] ★ 가입 · 로그인 실패 ${loginId} (${nick}) — 닉네임 겹침?`);
   const so = ioc(BASE, { transports: ['websocket'], extraHeaders: { cookie }, reconnection: false });
   await new Promise((r) => so.once('connect', r));
   so.on('room.state', (st) => (so.snap = st));

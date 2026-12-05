@@ -7872,7 +7872,10 @@ async function scenarioAchievements() {
     await host.waitFor(() => host.snapshot?.room.state === 'QUESTION_ACTIVE' && host.snapshot.question?.index === i + 1, 30000, `문제 ${i + 1}`);
     const q = host.snapshot.question;
     const answers = await answersForText(q.text);
-    for (const ans of answers.slice(0, 4)) {
+    // ★★★ R140 D-5 — 봇이 1.4초 안에 다섯 문제를 맞혀 도배 막기(5초 5글 → 5초 잠금 · D-228)에 걸리면 6번째 글은 버려진다 —
+    //   인정 답이 하나뿐인 문제(게임 2703 6번 "순자")는 한 번만 보내고 멈췄다 → 답을 돌려 가며 4번까지(잠금 뒤 같은 답도 다시)
+    for (let k = 0; k < 4 && answers.length; k += 1) {
+      const ans = answers[k % answers.length];
       host.chat(ans);
       const done = await host.waitFor(() => host.snapshot?.room.state !== 'QUESTION_ACTIVE' || host.snapshot.question?.index !== i + 1, 6000, '맞힘').then(() => true).catch(() => false);
       if (done) break;
@@ -8251,7 +8254,8 @@ async function scenarioSite() {
         const k = `${mg.token}:${mg.roundIndex}`;
         if (b.__done.has(k)) return;
         b.__done.add(k);
-        if (b === host) params.push(mg.round?.params);
+        // ★★★ R140 D-4 — 판 중 번호는 R136 B-6 겉 번호(항목 run-… · 그림 i…) → 진짜 번호는 아래에서 /debug/alias 로(옛 단정은 겉 번호에서 진짜 번호를 찾아 R136 부터 늘 실패)
+        if (b === host) params.push({ item: mg.round?.itemId ?? null, imageId: mg.round?.params?.imageId ?? null });
         setTimeout(() => b.socket?.connected && b.socket.emit('minigame.submit', { token: mg.token, roundIndex: mg.roundIndex, input: { value: 1000 } }), 200);
       };
     }
@@ -8266,9 +8270,20 @@ async function scenarioSite() {
   };
   const betaP = await estimateRun(f1, [f2], '베타');
   const pubP = await estimateRun(p1, [p2], '공개');
-  const hasX = (ps) => ps.some((x) => JSON.stringify(x ?? {}).includes(X));
-  expectTrue(`★★ 항목 단위 — ${X} 는 베타 방 첫 판에 나오고(유일하게 안 본 문항) 공개 방에는 안 나온다`, betaP.length === 5 && hasX(betaP) && pubP.length === 5 && !hasX(pubP),
-    JSON.stringify({ beta: betaP.map((x) => x?.imageId), pub: pubP.map((x) => x?.imageId) }));
+  const realOf = async (ps) => {
+    const out = [];
+    for (const x of ps) {
+      const item = await realIdOf('item', x.item);
+      const img = x.imageId ? (await (await fetch(`${BASE}/debug/alias/image/${encodeURIComponent(x.imageId)}`)).json().catch(() => ({}))).real ?? null : null;
+      out.push({ item, img });
+    }
+    return out;
+  };
+  const betaR = await realOf(betaP);
+  const pubR = await realOf(pubP);
+  const hasX = (rs) => rs.some((x) => x.item === X || x.img === X);
+  expectTrue(`★★ 항목 단위 — ${X} 는 베타 방 첫 판에 나오고(유일하게 안 본 문항) 공개 방에는 안 나온다(진짜 번호로 — R140 D-4)`, betaR.length === 5 && hasX(betaR) && pubR.length === 5 && !hasX(pubR) && [...betaR, ...pubR].every((x) => x.item),
+    JSON.stringify({ beta: betaR.map((x) => x.item), pub: pubR.map((x) => x.item) }));
   await clearSeen([p1.loginId, f1.loginId]);
 
   for (const b of [f1, f2, p1, p2]) b.disconnect();

@@ -12,7 +12,7 @@ import { GATE_SIZES, SCROLL_JS, sockBot } from './ui-check-r139.mjs';
 
 const SHOT_SIZES = new Set(['pc', 'm360g', 'm360s']);
 
-const MEASURE_JS = `JSON.stringify((() => {
+export const MEASURE_JS = `JSON.stringify((() => {
   const card = document.querySelector('.draw-card');
   if (!card) return { none: true };
   const cr = card.getBoundingClientRect();

@@ -800,6 +800,12 @@ export default function Lobby({
       };
       let o = over();
       let cut = 0;
+      // ★★★ R140 A — 미니게임 판은 여백을 먼저 줄이고(fit-tight) 그다음 판 그림(--fit-cut — 각도판 · 블랙잭 패 · 빙고 판 …)을 줄인다
+      //   (지시서 "여백 → 판 안 요소 크기" · docs/27 §1 "글자보다 여백을 먼저") — 퀴즈 · 노래(그림 · 표지)는 옛 차례 그대로
+      if (o > 0 && room.dataset.state === 'MINIGAME') {
+        room.classList.add('fit-tight');
+        o = over();
+      }
       for (let i = 0; i < 4 && o > 0 && cut < 600; i += 1) {
         cut = Math.min(600, cut + o);
         room.style.setProperty('--fit-cut', `${cut}px`);
@@ -823,20 +829,28 @@ export default function Lobby({
     };
     fit();
     const ro = new ResizeObserver(() => fit());
-    const watch = () => {
-      ro.disconnect();
-      const main = room.querySelector('.center-main');
-      if (main) for (const c of main.children) ro.observe(c);
-      const center = room.querySelector('.center');
-      if (center) ro.observe(center);
-    };
-    watch();
+    // ★★★ R140 A — 판 카드가 줄어든 채(overflow hidden) 안의 덩어리가 자라면(블랙잭 패 · 단계가 바뀐 미니게임 판) 카드 상자는 그대로라
+    //   카드만 보던 관찰이 다시 재지 않았다 → 카드 안 덩어리(한 단계 아래)도 보고 · 카드 안 덩어리가 바뀌면 다시 붙인다
     const mo = new MutationObserver(() => {
       watch();
       fit();
     });
-    const mainEl = room.querySelector('.center-main');
-    if (mainEl) mo.observe(mainEl, { childList: true });
+    const watch = () => {
+      ro.disconnect();
+      mo.disconnect();
+      const main = room.querySelector('.center-main');
+      if (main) {
+        mo.observe(main, { childList: true });
+        for (const c of main.children) {
+          ro.observe(c);
+          mo.observe(c, { childList: true });
+          for (const g of c.children) ro.observe(g);
+        }
+      }
+      const center = room.querySelector('.center');
+      if (center) ro.observe(center);
+    };
+    watch();
     void document.fonts?.ready.then(fit);
     return () => {
       ro.disconnect();

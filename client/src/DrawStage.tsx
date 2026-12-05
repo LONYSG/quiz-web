@@ -106,6 +106,20 @@ export default function DrawStage(props: Props) {
   return <DrawBoard {...props} />;
 }
 
+/**
+ * ★★★ R140 C — 말풍선 한 줄: 옅어지는 지연은 처음 그릴 때 한 번만 정한다(4초 − 이미 지난 시간).
+ *   옛 꼴은 그릴 때마다 animationDelay 를 "4초 − 지난 시간"으로 다시 넣었다 — 이미 돌고 있는 애니메이션은 시작 시각이 그대로라
+ *   다시 그릴 때마다 옅어짐이 앞당겨져(지난 시간이 두 번 빠짐) 4초가 아니라 약 2초 만에 옅어졌다.
+ */
+function DrawBubble({ b }: { b: { id: string; nickname: string; colorIndex: number; text: string; at: number } }) {
+  const [delay] = useState(() => Math.max(0, 4000 - (Date.now() - b.at)));
+  return (
+    <span className="draw-bubble" style={{ animationDelay: `${delay}ms` }}>
+      <b style={{ color: `var(--p${b.colorIndex})` }}>{b.nickname}</b> {b.text}
+    </span>
+  );
+}
+
 function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = [], onBubbles }: Props) {
   const [, tick] = useState(0);
   useEffect(() => {
@@ -976,9 +990,7 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
         {compact && bubbles.length > 0 && view.phase === 'draw' && (
           <div className={drawerSide ? 'draw-bubbles top' : 'draw-bubbles'} aria-live="polite" data-draw-bubbles={bubbles.length} onClick={drawerSide ? undefined : onBubbles}>
             {bubbles.slice(drawerSide ? -3 : -4).map((b) => (
-              <span key={b.id} className="draw-bubble" style={{ animationDelay: `${Math.max(0, 4000 - (Date.now() - b.at))}ms` }}>
-                <b style={{ color: `var(--p${b.colorIndex})` }}>{b.nickname}</b> {b.text}
-              </span>
+              <DrawBubble key={b.id} b={b} />
             ))}
           </div>
         )}

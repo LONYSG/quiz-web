@@ -765,9 +765,12 @@ async function ensureServer() {
     // ★★ R123 — 검사 서버는 기본으로 콘텐츠 줄이기를 끈다(미니게임만 버튼 · 주제 고르기 같은 옛 화면을 시험하는 묶음) · --r123 만 실제 규칙(TRIM)
     env: {
       ...process.env,
-      ...(R123_ONLY || R124_ONLY || R125_ONLY || R125_PART || R127_PART || R128_PART || R129_ONLY || R130_PART || R132_PART || R133_PART || R134_PART || R135_PART || R138_PART || R139_PART ? {} : { TRIM_OFF: '1' }),
+      ...(R123_ONLY || R124_ONLY || R125_ONLY || R125_PART || R127_PART || R128_PART || R129_ONLY || R130_PART || R132_PART || R133_PART || R134_PART || R135_PART || R138_PART || R139_PART || R140_PART ? {} : { TRIM_OFF: '1' }),
       ...(R138_PART ? { GONGBANG: '1', SOLO: '1', BELT: '1', ...(process.env.R138_ENV ? JSON.parse(process.env.R138_ENV) : {}) } : {}),
       ...(R139_PART ? { GONGBANG: '1', SOLO: '1', BELT: '1', SOLO_TEST_TIME_MS: '30000', ...(process.env.R139_ENV ? JSON.parse(process.env.R139_ENV) : {}) } : {}),
+      // ★★★ R140 D-3 — R125 sweep B6 캐치 키 검사는 방장이 그리는 차례에 기댄다 → 차례가 무작위가 된 R139 2-C(8d4f5bbf)부터 방장 차례가 안 와 실패 · 옛 캐치 묶음(R083~R095)과 같이 검사 서버만 입장순
+      ...(R125_ONLY || R125_PART ? { DRAW_TURN_ORDER: 'join' } : {}),
+      ...(R140_PART ? { GONGBANG: '1', SOLO: '1', BELT: '1', MINIGAME_TEST_STEP: '1', MINIGAME_PHASE_SCALE: '20', MINIGAME_PLAY_SCALE: '20', MINIGAME_MAX_ROUNDS: '1', ...(process.env.R140_ENV ? JSON.parse(process.env.R140_ENV) : {}) } : {}),
       // ★★ R134 — 미니게임 단계를 붙잡아 두고(배율 20) 검사가 다 잰 뒤 minigame.testStep 으로 넘긴다 · 판 1 · 캐치마인드 정답 공개 90초
       ...(R134_PART ? { GONGBANG: '1', SOLO: '1', BELT: '1', MINIGAME_TEST_STEP: '1', MINIGAME_PHASE_SCALE: '20', MINIGAME_PLAY_SCALE: '20', MINIGAME_MAX_ROUNDS: '1', DRAW_REVEAL_MS: '90000' } : {}),
       PORT: String(PORT),
@@ -1130,6 +1133,8 @@ const R134_PART = args.includes('--r134') ? 'all' : (args.find((a) => a.startsWi
 const R138_PART = (args.find((a) => a.startsWith('--r138=')) ?? '').slice(7) || (args.includes('--r138') ? 'all' : '');
 /** ★★★ R139 — 1부 · 2부 · 3부(`--r139=a,b,…` · SHOT_DIR=r139/1부 … · R139_TAG=before|after) — scripts/ui-check-r139.mjs · 서버 GONGBANG=1 SOLO=1 BELT=1 SOLO_TEST_TIME_MS=30000 */
 const R139_PART = (args.find((a) => a.startsWith('--r139=')) ?? '').slice(7);
+/** ★★★ R140 — R139 가 못 고친 것 · 못 잰 것(`--r140=a,b,…` · SHOT_DIR=r140 · R140_TAG=before|after) — scripts/ui-check-r140.mjs · 서버 GONGBANG=1 SOLO=1 BELT=1 MINIGAME_TEST_STEP=1 */
+const R140_PART = (args.find((a) => a.startsWith('--r140=')) ?? '').slice(7);
 /** ★ R042 D — 소리 전수 점검 (`--sound`): 클릭(PC)·터치 흉내(모바일)로 한 판 — 소리마다 호출·재생 경로를 본다 */
 const SOUND_ONLY = args.includes('--sound');
 // ★ R041 — 1536×864 = 15인치 FHD 125% (건우 노트북). lap2 = 같은 노트북 브라우저 안쪽 높이(주소창·탭을 뺀 추정치)
@@ -6052,7 +6057,7 @@ async function r101Flow(browser) {
   await sleep(600);
   await fit('settings-liar');
   await realClick(H, 'button[data-mode="song"]');
-  await H.waitFor("document.querySelector('[data-song-avail]')?.innerText.includes('곡 ·')", 6000).catch(() => false);
+  await H.waitFor("document.querySelector('[data-song-count], [data-sum=\"song\"]') !== null", 6000).catch(() => false); // ★ R140 D-1 — "고른 범위의 노래 N곡" 줄은 R123 A(9f4fe400)가 지움(모자랄 때만 경고)
   await sleep(400);
   await fit('settings-song');
 
@@ -6212,7 +6217,7 @@ async function r096Flow(browser) {
   // ── 설정 — 방식 [노래] · 칩 수
   await realClick(H, 'button[data-mode="song"]');
   await H.waitFor("document.querySelector('[data-song-count]') !== null", 4000).catch(() => false);
-  await H.waitFor("document.querySelector('[data-song-avail]')?.innerText.includes('곡 ·')", 6000).catch(() => false);
+  await H.waitFor("document.querySelector('[data-song-count], [data-sum=\"song\"]') !== null", 6000).catch(() => false); // ★ R140 D-1 — "고른 범위의 노래 N곡" 줄은 R123 A(9f4fe400)가 지움(모자랄 때만 경고)
   await sleep(300);
   // ★★★ R139 1-I — 분류 · 연대 · 장르는 R135 E 부터 "방 설정" 창 안(요약 칸 [분류] 을 눌러 연다) — 창을 연 채 읽는다
   const openSongSheet = async (P) => {
@@ -6224,11 +6229,11 @@ async function r096Flow(browser) {
   await openSongSheet(H);
   res.settings = JSON.parse(
     await H.evaluate(
-      "JSON.stringify({ mode: document.querySelector('[data-mode=\"song\"]')?.getAttribute('aria-pressed'), count: document.querySelector('[data-song-count]')?.value, cats: [...document.querySelectorAll('[data-song-cat]')].map((e) => e.innerText.replace(/\\s+/g, ' ')), decades: [...document.querySelectorAll('[data-song-decade],[data-song-legend]')].map((e) => e.innerText.replace(/\\s+/g, ' ')), genres: [...document.querySelectorAll('[data-song-genre]')].map((e) => e.innerText.replace(/\\s+/g, ' ') + (e.classList.contains('song-set-empty') ? '(흐림)' : '')), avail: document.querySelector('[data-song-avail]')?.innerText ?? '', mgRow: !!document.querySelector('.mg-set-row'), qRow: !!document.querySelector('.level-row') })",
+      "JSON.stringify({ mode: document.querySelector('[data-mode=\"song\"]')?.getAttribute('aria-pressed'), count: document.querySelector('[data-song-count]')?.value, cats: [...document.querySelectorAll('[data-song-cat]')].map((e) => e.innerText.replace(/\\s+/g, ' ')), decades: [...document.querySelectorAll('[data-song-decade],[data-song-legend]')].map((e) => e.innerText.replace(/\\s+/g, ' ')), genres: [...document.querySelectorAll('[data-song-genre]')].map((e) => e.innerText.replace(/\\s+/g, ' ') + (e.classList.contains('song-set-empty') ? '(흐림)' : '')), avail: document.querySelector('[data-notice-for=\"song-avail\"]')?.innerText ?? '', mgRow: !!document.querySelector('.mg-set-row'), qRow: !!document.querySelector('.level-row') })",
     ),
   );
   await snap(H, 'settings-pc');
-  await G.waitFor("document.querySelector('[data-song-avail]') !== null", 4000).catch(() => false);
+  await G.waitFor("document.querySelector('[data-sum=\"song\"], [data-sum]') !== null", 4000).catch(() => false);
   await sleep(500);
   await openSongSheet(G);
   res.mobileSettings = { over: await over(G), genres: await G.evaluate("document.querySelectorAll('[data-song-genre]').length") };
@@ -6256,7 +6261,7 @@ async function r096Flow(browser) {
   await snap(G, 'play-0-m360');
   res.themes.push(['play m360', await over(G)]);
   res.veil = { p0: await veilOf(H), g0: await veilOf(G) };
-  const it1 = sQ ? await itemOf(await realQuestionId(sQ.questionId)) : null;
+  let it1 = sQ ? await itemOf(await realQuestionId(sQ.questionId)) : null;
   // 가수 → 본인 알림(채팅에 안 나감)
   const chatBefore = await H.evaluate("document.querySelectorAll('.chat-line').length");
   await say(G, it1?.artist ?? '');
@@ -6300,6 +6305,8 @@ async function r096Flow(browser) {
   await theme(H, 'pastel');
   // 정답 — 방장이 채팅으로 제목 → 표지 100% + 강조 · 공개
   const sysBefore = await H.evaluate("document.querySelectorAll('.chat-system').length");
+  // ★★★ R140 D-1 ③ — 테마 · 확대 단계에 시간이 걸려(검사 서버 곡 30초) 첫 곡이 지나간 뒤 그 제목을 쳤다 → 칠 때 지금 곡을 다시 읽는다
+  it1 = sQ ? await itemOf(await realQuestionId(sQ.questionId)) : it1;
   await say(H, it1?.title ?? '');
   await H.waitFor("document.querySelector('.reveal') !== null", 5000).catch(() => false);
   await sleep(1600);
@@ -6307,7 +6314,9 @@ async function r096Flow(browser) {
   await sleep(500);
   res.won = { h: await coverOf(H), g: await coverOf(G) };
   // ★ R099 — 다음 곡 표지 칸이 **처음 그려진 프레임**을 잡아 둔다(새 칸 · 계산된 --song-p · 진행) — 옛 칸을 다시 쓰면 앞 곡 1 에서 되감기며 새 표지가 비쳤다
-  await H.evaluate("(() => { window.__nextCover = null; const first = document.querySelector('[data-song-cover]'); const t0 = Date.now(); const look = () => { if (window.__nextCover) return; const c = document.querySelector('[data-song-cover]'); if (!c || !c.querySelector('img')) return; if (c !== first) window.__nextCover = { p: Number(c.dataset.progress), cssP: Number(getComputedStyle(c).getPropertyValue('--song-p')), done: c.classList.contains('done'), at: Date.now() - t0 }; else if (!c.classList.contains('done')) window.__nextCover = { same: true, p: Number(c.dataset.progress), cssP: Number(getComputedStyle(c).getPropertyValue('--song-p')), at: Date.now() - t0 }; if (window.__nextCover) mo.disconnect(); }; const mo = new MutationObserver(look); mo.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] }); })()");
+  // ★★★ R140 D-1 ④ — R138 F 부터 다음 곡도 같은 표지 칸을 다시 쓴다(옛 기대 "새 칸"은 낡음) → 프레임으로 잰다: 다음 곡이 시작된 뒤 0.5초 동안
+  //   매 프레임 그림 주소 · 진행(--song-p 계산값) — 앞 곡 그림이 보이는 프레임(같은 주소 + 가림 열림) · 되감기(첫 순간 --song-p 가 큼 = 새 표지가 비침) 0 이어야 한다
+  await H.evaluate("(() => { window.__nextFrames = []; const first = document.querySelector('[data-song-cover]'); const oldSrc = first?.querySelector('img')?.getAttribute('src') ?? ''; let started = null; const tick = () => { const c = document.querySelector('[data-song-cover]'); if (c) { const img = c.querySelector('img'); const src = img?.getAttribute('src') ?? ''; const done = c.classList.contains('done') || c.classList.contains('won'); const reveal = !!document.querySelector('.reveal'); if (started === null && !reveal && !done && img) started = performance.now(); if (started !== null) window.__nextFrames.push({ t: Math.round(performance.now() - started), same: c === first, old: src === oldSrc, p: Number(c.dataset.progress), cssP: Math.round(Number(getComputedStyle(c).getPropertyValue('--song-p')) * 1000) / 1000, done }); } if (started === null || performance.now() - started < 500) setTimeout(tick, 8); }; tick(); })()");
   res.reveal = JSON.parse(
     await H.evaluate(
       "JSON.stringify({ title: document.querySelector('[data-song-title]')?.innerText ?? '', artist: document.querySelector('.song-reveal-text .song-artist')?.innerText ?? '', chips: [...document.querySelectorAll('.song-chips .badge')].map((e) => e.innerText), winner: document.querySelector('.reveal .winner-name')?.innerText ?? '', ceremony: document.querySelector('.ceremony-msg')?.innerText ?? '', rate: document.querySelectorAll('[data-song-rate], .reveal-fb').length, next: document.querySelector('.reveal-next')?.innerText ?? '', sys: document.querySelectorAll('.chat-system').length, lines: [...document.querySelectorAll('.chat-line')].map((e) => e.innerText).slice(-4) })",
@@ -6338,7 +6347,8 @@ async function r096Flow(browser) {
   // 곡 2 — 넘기기 투표(강조 없이 전부 공개)
   await H.waitFor("document.querySelector('.reveal') === null && document.querySelector('[data-song-cover]') !== null", 15000).catch(() => false);
   // ★ R099 — 다음 곡 첫 프레임: 새 칸(같은 칸 다시 쓰기 아님) · 계산된 --song-p 가 진행과 같다(되감기 없음) · 불투명
-  res.veil.next = { first: JSON.parse(await H.evaluate('JSON.stringify(window.__nextCover)')), v: await veilOf(H) };
+  await sleep(700);
+  { const fr = JSON.parse(await H.evaluate('JSON.stringify(window.__nextFrames)')); res.veil.next = { frames: fr.length, same: fr[0]?.same ?? null, leakOld: fr.filter((f) => f.old && f.cssP > 0.02).length, rewind: fr.filter((f) => f.cssP > 0.1).length, maxP: Math.max(0, ...fr.map((f) => f.cssP)), first: fr.slice(0, 3), v: await veilOf(H) }; }
   await sleep(500);
   await realClick(H, '.skip-btn').catch(() => undefined);
   await realClick(G, '.skip-btn').catch(() => undefined);
@@ -6365,7 +6375,7 @@ async function r096Flow(browser) {
   for (const [k, v] of Object.entries(res)) note(k, v);
   writeFileSync(path.join(ROOT, 'docs', 'design', process.env.SHOT_DIR ?? 'r096', 'r096.json'), JSON.stringify(rows, null, 1));
   const st = res.settings;
-  record('★★★ R096 설정 — 방식 [노래] · 곡 수 기본 10 · 분류 셋 · 연대 셋 + 20세기 명곡 · 한국 장르 9(트로트 0 흐림) · 칩 수 · 고른 범위 줄 · 퀴즈 · 미니게임 줄 숨김 · 한국 끄면 장르 줄 없음', Boolean(st && st.mode === 'true' && st.count === '10' && st.cats.length === 3 && st.decades.length === 4 && st.genres.length === 9 && st.genres.some((x) => /트로트 0\(흐림\)/.test(x)) && /고른 범위의 노래 \d+곡/.test(st.avail) && !st.mgRow && !st.qRow && st.noKrGenres === 0 && res.mobileSettings.over <= 1), JSON.stringify({ st, m: res.mobileSettings }));
+  record('★★★ R096 설정 — 방식 [노래] · 곡 수 기본 10 · 분류 셋 · 연대 셋 + 20세기 명곡 · 한국 장르 9(트로트 0 흐림) · 칩 수 · 곡이 넉넉하면 "곡뿐이에요" 경고 없음(★ R140 D-1 — R123 A 가 늘 보이던 "고른 범위의 노래 N곡" 줄을 지움) · 퀴즈 · 미니게임 줄 숨김 · 한국 끄면 장르 줄 없음', Boolean(st && st.mode === 'true' && st.count === '10' && st.cats.length === 3 && st.decades.length === 4 && st.genres.length === 9 && st.genres.some((x) => /트로트 0\(흐림\)/.test(x)) && st.avail === '' && !st.mgRow && !st.qRow && st.noKrGenres === 0 && res.mobileSettings.over <= 1), JSON.stringify({ st, m: res.mobileSettings }));
   record('★★★ R096 판 0% — 표지(600) 거의 가림 · 머리 "노래 맞히기" · 힌트 줄 = 초성 한 줄(잠김 15초) · PC 표지 ≈ 288~360px · m360 표지 ≤ 칸 너비', Boolean(res.p0?.h && res.p0.h.p < 0.1 && /600x600bb/.test(res.p0.h.img ?? '') && res.p0.cat === '노래 맞히기' && res.p0.hint.rows === 1 && res.p0.hint.label === '초성' && res.p0.h.w >= 250 && res.p0.h.w <= 361 && res.p0.g && res.p0.g.w <= 340), JSON.stringify(res.p0));
   record('★★★ R096 가수 → 본인에게만 "가수 말고 제목" · 방장 채팅 줄 늘지 않음', Boolean(res.artist && /가수 말고 제목/.test(res.artist.notice) && res.artist.hostChatDelta === 0), JSON.stringify(res.artist));
   record('★★★ R096 판 50% — 부채꼴 절반 · 15초 초성 열림(퀴즈 힌트 자리 · 방장 · 손님 같음) · 2560 표지 ≤ 360', Boolean(res.p50?.h && res.p50.h.p >= 0.49 && res.p50.h.p <= 0.62 && res.p50.hint.open && res.p50.hint.open === res.p50.gHint.open && res.p50.big.w <= 361), JSON.stringify(res.p50));
@@ -6374,7 +6384,7 @@ async function r096Flow(browser) {
   record('★★★ R096 공개 중 채팅 입력칸이 화면 안 — PC 1280×720 · 1536×864 · m360(표지는 한 바퀴 뒤 한 단계 줄어든다)', Boolean(res.reveal.chatIn && [res.reveal.chatIn.pc, res.reveal.chatIn.lap, res.reveal.chatIn.m360].every((v) => typeof v === 'number' && v >= 0)), JSON.stringify(res.reveal.chatIn));
   record('★★ R099 노래 공개 — 평가 줄(👍 😐 👎 · 노래 사유) 없음(손님 m360)', res.reveal.rateRow === 0, String(res.reveal.rateRow));
   const vOk = (v) => v && v.opaque && v.covers;
-  record('★★★ R099 가림막 비침 0 — 칠한 색 알파 없음 · 표지 칸 전부 덮음(0% PC · m360 · 30% · 사무실 · 밤 · 확대 125% · 줄인 움직임 · 다음 곡 첫 순간)', [res.veil?.p0, res.veil?.g0, res.veil?.p30?.v, res.veil?.office, res.veil?.night, res.veil?.zoom125, res.veil?.reduced, res.veil?.next?.v].every(vOk) && res.veil.p30.h.p >= 0.29 && res.veil.p30.h.p <= 0.45 && !!res.veil.next.first && !res.veil.next.first.same && res.veil.next.first.p < 0.1 && Math.abs(res.veil.next.first.cssP - res.veil.next.first.p) < 0.02 && res.veil.next.first.done === false, JSON.stringify(res.veil));
+  record('★★★ R099 가림막 비침 0 — 칠한 색 알파 없음 · 표지 칸 전부 덮음(0% PC · m360 · 30% · 사무실 · 밤 · 확대 125% · 줄인 움직임 · 다음 곡 첫 순간)', [res.veil?.p0, res.veil?.g0, res.veil?.p30?.v, res.veil?.office, res.veil?.night, res.veil?.zoom125, res.veil?.reduced, res.veil?.next?.v].every(vOk) && res.veil.p30.h.p >= 0.29 && res.veil.p30.h.p <= 0.45 && res.veil.next.frames >= 5 && res.veil.next.leakOld === 0 && res.veil.next.rewind === 0, JSON.stringify(res.veil));
   record('★★ R096 넘기기 — 표지 전부 공개 · 강조 없음 · "투표로 넘겼습니다"', Boolean(res.skip?.h && res.skip.h.p === 1 && !res.skip.h.won && /넘겼/.test(res.skip.winner)), JSON.stringify(res.skip));
   // ★★★ R139 1-I — 1-F(찬종 12-04 "결과 발표 때 노래 정보는 안나와도 되고 순위표만") — 곡 목록 0
   record('★★★ R096 → R139 1-F 결과 — 순위 3 · 곡 목록 없음(순위표만) · 노래 멈춤', Boolean(res.result && res.result.rank === 3 && res.result.songs === 0 && res.result.titles.length === 0), JSON.stringify(res.result));
@@ -6489,7 +6499,7 @@ async function r095Flow(browser) {
   record(`★★★ R095 도구 = 아이콘(글자 0 · aria-label) · 지금 색 점이 도구 줄 같은 줄 · 팔레트 판은 팝업 안 · 2560 · 1280 · m360 [${TAG}]`, ['pc2560', 'pc1280', 'm360'].every((n) => toolsOk(res[`tools-${n}`], n === 'm360')), JSON.stringify(['pc2560', 'pc1280', 'm360'].map((n) => res[`tools-${n}`])));
   // ★★★ R139 2-D — 도구 줄이 그림 아래라 팔레트는 위로 열린다(below 는 보지 않는다)
   record(`★★★ R095 색 점 → 팝업(12색 · 세부 색 · 화면 안) · 고르면 닫힘 · Esc 닫힘 [${TAG}]`, ['pc2560', 'pc1280', 'm360'].every((n) => { const p = res[`pop-${n}`]; return p && p.colors === 12 && p.custom && p.inView; }) && ['pc2560', 'pc1280'].every((n) => res[`pick-${n}`]?.dot === '#e5383b' && !res[`pick-${n}`]?.open) && res['esc-m360'] === true, JSON.stringify({ pop: ['pc2560', 'pc1280', 'm360'].map((n) => res[`pop-${n}`]), pick: res['pick-pc2560'], esc: res['esc-m360'] }));
-  record(`★★★ R095 미니게임 판 칸 ≥ 가운데 높이 반(판 ÷ 판 + 채팅 ≥ 0.5 · 노래 · 반응 · 순서대로 · 많이 말하기 × 2560 · 1280) · 넘침 0 [${TAG}]`, ['song', 'reaction', 'order', 'many'].every((k) => ['pc2560', 'pc1280'].every((n) => mgShare[k][n] >= 0.5) && ['pc2560', 'pc1280', 'm360'].every((n) => (res[`mg-${k}-${n}`]?.over ?? 9) <= 1)), JSON.stringify(mgShare));
+  record(`★★★ R095 미니게임 판 칸 ≥ 가운데 높이 40%(★ R101 이 반 → 40% · 채팅 최소 6줄 먼저 — 판 ÷ 판 + 채팅 ≥ 0.4 · 노래 · 반응 · 순서대로 · 많이 말하기 × 2560 · 1280) · 넘침 0 [${TAG}]`, ['song', 'reaction', 'order', 'many'].every((k) => ['pc2560', 'pc1280'].every((n) => mgShare[k][n] >= 0.4) && ['pc2560', 'pc1280', 'm360'].every((n) => (res[`mg-${k}-${n}`]?.over ?? 9) <= 1)), JSON.stringify(mgShare));
 }
 
 async function r094Flow(browser) {
@@ -6794,8 +6804,8 @@ async function r087Flow(browser) {
   const HIDDEN = ['bingo', 'songyear', 'choice'];
   record('★★★ R087 카탈로그 — 숨긴 셋(빙고 · 이 노래 몇 년도 · 객관식) 없음 · 미니게임 수 1 받음(최소 1)', cat.keys.length > 10 && !cat.keys.some((k) => HIDDEN.includes(k)) && one.v === '1' && one.min === '1' && /1개/.test(one.g), JSON.stringify({ one, cat }));
   const oxv = Object.entries(res.ox);
-  record('★★★ R087 OX — 크기 9(PC 5 + 125% · 모바일 3) 버튼 가운데(≤ 2px) · 버튼 글자 O/X 만 · 넘침 0 · PC 키 안내 아래 줄 · 모바일 안내 없음', oxv.length === 9 && oxv.every(([, m]) => m.off !== null && m.off <= 2 && m.txt === 'O,X' && m.over <= 1) && oxv.filter(([n]) => !n.startsWith('m')).every(([, m]) => /O · X 키/.test(m.help) || /골랐어요/.test(m.help)) && oxv.filter(([n]) => n.startsWith('m')).every(([, m]) => !/키/.test(m.help)), JSON.stringify(res.ox));
-  record('★★ R087 순서대로 공개 — "맞은 쌍 n / 10 → n점" 크게 · 뜻 한 줄 · 넘침 0(PC 3 · m360)', ['pc', 'fhd125', 'fhd'].every((n) => /맞은 쌍 .*\/ 10/.test(res.order[n]?.big ?? '') && res.order[n].why && res.order[n].over <= 1) && res.order.m360?.over <= 1, JSON.stringify(res.order));
+  record('★★★ R087 OX — 크기 9(PC 5 + 125% · 모바일 3) 버튼 가운데(≤ 2px) · 버튼 글자 O/X 만 · 넘침 0 · PC 키 안내 아래 줄 · 모바일 안내 없음', oxv.length === 9 && oxv.every(([, m]) => m.off !== null && m.off <= 2 && m.txt === 'O,X' && m.over <= 1) && oxv.filter(([n]) => !n.startsWith('m')).every(([, m]) => /^O, X 키 또는 ← → — \d+초$/.test(m.help) || /골랐어요/.test(m.help)) /* ★ R140 D-2 — R123(9f4fe400) 가운뎃점 정리로 "O · X 키" → "O, X 키" */ && oxv.filter(([n]) => n.startsWith('m')).every(([, m]) => !/키/.test(m.help)), JSON.stringify(res.ox));
+  record('★★ R087 순서대로 공개 — "순서가 맞은 쌍 n / 10" 크게 한 줄(R140 F — 뜻 줄 없음) · 넘침 0(PC 3 · m360)', ['pc', 'fhd125', 'fhd'].every((n) => /^순서가 맞은 쌍 \d+ \/ 10$/.test((res.order[n]?.big ?? '').trim()) && !res.order[n].why && res.order[n].over <= 1) && res.order.m360?.over <= 1, JSON.stringify(res.order));
   record('★★ R087 노래 공개 — 항목 번호(song-0000) 안 보임 · 넘침 0', res.song.pc?.reveal && res.song.pc.qno === 0 && res.song.m360?.qno === 0 && res.song.pc.over <= 1 && res.song.m360.over <= 1, JSON.stringify(res.song));
   const dpc = PCV.map((v) => res.draw[v.n]);
   record('★★★ R087 캐치마인드 출제자 PC 6 — 채팅 옆 · 정사각 · 화면 안 · 도구 화면 안 · 넘침 0 · 1280×720 ≥ 500(★ R102 — D-352 기둥 168 · 518) · FHD ≥ 760 · 125% ≥ 560', dpc.every((m) => m && m.chatBeside && m.sq && m.inView && m.toolsIn && m.over <= 1) && res.draw.pc.side >= 420 && res.draw.fhd.side >= 760 && res.draw.fhd125.side >= 560, JSON.stringify(dpc.map((m) => m && [m.w, m.side, m.chatBeside, m.toolsIn, m.over])));
@@ -12403,6 +12413,11 @@ try {
   if (R134_PART) {
     const m = await import('./ui-check-r134.mjs');
     await m.r134Flow({ browser, BASE, ROOT, sleep, snap, record, realClick, realType, signUp, setTheme, newPage, touchDevice, withPg, ACCOUNT_PREFIX }, R134_PART);
+    throw Object.assign(new Error('shots done'), { shotsDone: true });
+  }
+  if (R140_PART) {
+    const m = await import('./ui-check-r140.mjs');
+    await m.r140Flow({ browser, BASE, ROOT, sleep, snap, record, realClick, realClickAt, realType, signUp, setTheme, newPage, touchDevice, withPg, ACCOUNT_PREFIX, createRoom, cleanupAccounts, answerCurrent, loginAs }, R140_PART);
     throw Object.assign(new Error('shots done'), { shotsDone: true });
   }
   if (R139_PART) {

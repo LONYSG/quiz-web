@@ -8461,7 +8461,7 @@ button.preset.shake {
   --mg-fit: calc(100vh - 78px - var(--mg-chat-min) - var(--fit-cut, 0px));
 }
 :where(.ui-pc) .mg-card .photo-frame {
-  width: min(100%, calc(min(46vh, var(--mg-fit) - 235px) * 4 / 3));
+  width: min(100%, calc(min(46vh, var(--mg-fit) - 242px) * 4 / 3));
 }
 :where(.ui-pc) .mg-card .which-card {
   --which-h: max(80px, calc(var(--mg-fit) - max(256px, 240px + var(--mg-n, 2) * 37px)));
@@ -9874,9 +9874,6 @@ button.preset.shake {
   margin-bottom: auto;
 }
 /* ★ R087 — PC: 채팅을 판 옆으로(캔버스가 판 높이를 다 쓴다) · 양옆 참여자 칸을 조금 좁힘 */
-:where(.ui-pc) .room[data-state='DRAW'] .stage {
-  grid-template-columns: clamp(120px, 9vw, 220px) minmax(0, 1fr) clamp(120px, 9vw, 220px);
-}
 :where(.ui-pc) .room[data-state='DRAW'] .center {
   flex-direction: row;
 }
@@ -9890,8 +9887,12 @@ button.preset.shake {
 }
 
 :where(.ui-pc) .room[data-state='DRAW'] .chat-card {
-  flex: 0 0 clamp(230px, 20vw, 340px);
+  /* ★★★ R140 B — 열 나눔: 그림 카드가 도구 줄 폭(min-content)을 먼저 갖고 채팅이 나머지(최대 420) — 옛 고정 폭(20vw · 1280 에서 256)은 입력칸이 80px(한글 2자)였다 */
+  flex: 1 1 0;
+  max-width: 420px;
+  min-width: 0;
   min-height: 0;
+  container-type: inline-size;
 }
 /* ★★ R095 (D-352 · 찬종 #116 "페인트통 이런 식이 아니라 아이콘으로 · 팔레트 고르는 버튼은 너무 동떨어져 있고 팔레트판이라는 표시가 안 나")
    도구 = 앱 아이콘 세트(Lucide · 선 굵기 2) 정사각 버튼 · 고른 도구 = 기존 .on(강조 테두리) · 지금 색 = 도구 줄 끝 큰 점 하나 →
@@ -10311,7 +10312,7 @@ button.preset.shake {
   color: var(--text);
 }
 
-/* ★ R087 (D-344) — 순서대로 공개: 맞은 쌍을 크게 + 뜻 한 줄 */
+/* ★ R087 (D-344) — 순서대로 공개: 맞은 쌍을 크게(★ R140 F 뜻 줄 지움) */
 .order-pairs {
   display: grid;
   gap: 2px;
@@ -10324,10 +10325,6 @@ button.preset.shake {
 }
 .order-pairs-big strong {
   color: var(--accent);
-}
-.order-pairs-why {
-  margin: 0;
-  font-size: 0.82rem;
 }
 
 /* ★ R088 (D-345 · 18 §9 scope) — 주제 이름 아래 정답 범위 한 줄 */
@@ -10587,6 +10584,11 @@ button.preset.shake {
 :where(.ui-pc) .room .center > .center-main {
   flex-shrink: 1;
   min-height: 0;
+}
+/* ★★★ R140 D-2 — 위 min-height 0 이 같은 우선순위(0,3,0)의 R095 · R101 "미니게임 판 칸 ≥ 가운데 40%"(앞쪽 .center-main:has(> .mg-card))를 덮어
+   R101(bdf33dfb)부터 판 칸이 글 높이로만 줄어 있었다(1280×720 설명 단계 164 / 650 = 25%) → 판 칸 최소 40% 를 여기서 다시(우선순위 0,4,0 · 채팅 최소 6줄은 그대로 먼저) */
+:where(.ui-pc) .room .center > .center-main:has(> .mg-card) {
+  min-height: 40%;
 }
 /* ★★★ R139 2-B — 라이어 PC = 최종본(liar-final F1~F11): 판 카드 위 · 채팅 아래(퀴즈와 같은 꼴 · 옛 R101 "채팅을 판 옆으로"를 바꿈) ·
    판 카드는 제 높이 · 채팅이 남는 높이(PC 채팅 최소 6줄 — D-358 · 맞춤은 Lobby fit) */
@@ -12207,7 +12209,7 @@ button.pop-back {
 }
 /* 다른 하나 — 정사각 격자를 판 칸 높이에 맞춤 · 칸 사이 8(docs/26 5절) */
 :where(.ui-mobile) .room[data-state='MINIGAME'] .oddone-stage .oddone-grid {
-  width: min(calc(100% + 24px), calc(100cqh - 100px));
+  width: min(100%, calc(100cqh - 100px)); /* ★ R140 A — 옛 100% + 24px 가 카드 안쪽 여백을 넘어 390×844 에서 옆 칸이 카드 테두리 밖 8px */
   margin-inline: auto;
   gap: 8px;
 }
@@ -12394,7 +12396,7 @@ button.pop-back {
 .bj-other.st-bust b { color: var(--bad); }
 .bj-other.st-blackjack b { color: var(--ok); }
 .bj-dot { display: inline-block; width: 8px; height: 8px; border-radius: 99px; }
-.bj-other-name { max-width: 6em; overflow: hidden; text-overflow: ellipsis; }
+.bj-other-name { white-space: nowrap; } /* ★ R140 A — 닉네임은 "…" 로 줄이지 않는다(D-192 · 옛 max-width 6em + ellipsis) · 줄은 사람 단위로 꺾인다(flex-wrap) */
 .bj-art { display: flex; justify-content: center; gap: 6px; }
 .bj-result { display: flex; flex-direction: column; gap: var(--gap-block, 12px); }
 .bj-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
@@ -12910,11 +12912,87 @@ button.send-btn.liar-send { background: var(--accent-2); border-color: var(--acc
 :where(.ui-mobile) .draw-king-who { min-width: 6em; }
 /* 값 딱지는 단추 모서리에 걸친다 — 단추 밖으로 나와도 잘리지 않게 */
 .draw-reroll { overflow: visible; }
-/* ★★★ R139 2-D — PC 캐치 양옆 참여자 칸: 120 에서는 닉네임이 글자마다 줄이 바뀌고 잘렸다(1280×720 사진) → 최소 150 · 그림판 칸은 그만큼 줄어든다(그림판 한 변 = 남는 높이 기준이라 그대로) */
-:where(.ui-pc) .room[data-state='DRAW'] .stage { grid-template-columns: clamp(150px, 11vw, 220px) minmax(0, 1fr) clamp(150px, 11vw, 220px); }
 /* ★★★ R139 2-E — 휴대폰도 ↓(최신 메시지로) — 누르는 최소 40 */
 :where(.ui-mobile) .chat-down { width: 40px; height: 40px; }
 /* ★★★ R139 2-D — 누르는 것 사이 8(docs/26 5절 · R134 검사가 잰 값 6) — 힌트 단추 · 도구 줄 */
 .draw-hintband.giver { gap: 8px; }
 .draw-toolrow { gap: 8px; }
 :where(.ui-mobile) .draw-toolrow .draw-sep { margin: 0 -2px; }
+
+/* =============================================================================
+   ★★★ R140 A — PC 미니게임 판이 카드 아래로 잘림 · 채팅이 6줄 아래로(D-358) — 원인 한 곳:
+   PC 맞춤(Lobby.tsx fit)의 ① "그림 · 표지를 --fit-cut 만큼 줄임"을 사진 · 어느 쪽(--mg-fit · R074)만 받고 판 그림(각도판 · 원 · 균형 · 고기 · 빙고 판 ·
+   블랙잭 패 · 답 목록)은 고정 크기였다 → ① 이 헛돌고 ③ 채팅을 2줄까지 줄여도 넘쳤다(1280×720 블랙잭 554 · 각도 556 · 빙고 626 / 예산 350).
+   → 판 그림이 PC 높이 예산 --mg-fit(= 화면 − 위 막대 − 채팅 최소 6줄 − --fit-cut)을 받는다(휴대폰 판 칸 높이 cqh 와 같은 뜻 · 비율 유지 · 바닥 있음).
+   식의 빼는 값 = 그 단계 판 카드의 다른 덩어리 몫(잰 값 — tmp/r140 probe). 여백은 맞춤이 먼저 줄인다(fit-tight).
+   ============================================================================= */
+:where(.ui-pc) .room[data-state='MINIGAME'] .angle-stage .angle-pad:not(.result) {
+  width: min(100%, 560px, max(200px, calc((var(--mg-fit) - 214px) * 5 / 3)));
+}
+:where(.ui-pc) .room[data-state='MINIGAME'] .circle-stage .circle-pad:not(.result) {
+  width: min(100%, 52vh, 420px, max(160px, calc(var(--mg-fit) - 128px)));
+}
+:where(.ui-pc) .room[data-state='MINIGAME'] .balance-stage .balance-svg:not(.result) {
+  width: min(100%, 46vh, 400px, max(160px, calc(var(--mg-fit) - 138px)));
+}
+:where(.ui-pc) .room[data-state='MINIGAME'] .cake-stage .cake-art {
+  width: min(clamp(130px, 18vw, 190px), max(110px, calc((var(--mg-fit) - 234px) * 4 / 3)));
+}
+/* 판 결과의 원 · 균형 그림(휴대폰 R134 B 와 같은 자리) */
+:where(.ui-pc) .room[data-state='MINIGAME'] .mg-result :is(.mg-r051-result > svg, .balance-cutshow > svg) {
+  width: clamp(56px, calc(var(--mg-fit) - 296px), 220px);
+  height: clamp(56px, calc(var(--mg-fit) - 296px), 220px);
+}
+/* 빙고 판 — 칸 격자가 남는 높이를 받는다(낮으면 칸이 낮아지고 40 까지 — 휴대폰과 같은 꼴) */
+:where(.ui-pc) .room[data-state='MINIGAME'] :is(.bingo-stage, .bingo-reveal) .bingo-board {
+  grid-template-rows: repeat(var(--n, 4), minmax(0, 1fr));
+  max-height: max(calc(var(--n, 4) * 40px + (var(--n, 4) - 1) * 5px), calc(var(--mg-fit) - 258px));
+}
+:where(.ui-pc) .room[data-state='MINIGAME'] :is(.bingo-stage, .bingo-reveal) .bingo-board .bingo-cell {
+  aspect-ratio: auto;
+  min-height: 0;
+}
+/* 긴 답 목록은 그 칸 안에서(칸 안 스크롤 — docs/27 §1) */
+:where(.ui-pc) .room[data-state='MINIGAME'] .mg-result :is(.many-people, .order-answer, .wp-table, .topic-missed) {
+  max-height: max(64px, calc(var(--mg-fit) - 212px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+/* 블랙잭 판 — 예산이 모자라 여백을 줄인 때(fit-tight): 딜러 · 나 를 한 줄씩(휴대폰과 같은 꼴 · 글자 크기는 PC 그대로) · 패는 예산만큼(비율 유지 · 바닥 = 휴대폰 크기) */
+:where(.ui-pc) .room.fit-tight[data-state='MINIGAME'] .bj-stage { gap: 8px; }
+:where(.ui-pc) .room.fit-tight[data-state='MINIGAME'] .bj-felt { padding: 8px 12px; gap: 6px; }
+:where(.ui-pc) .room.fit-tight[data-state='MINIGAME'] .bj-side { flex-direction: row; justify-content: center; gap: 12px; flex-wrap: wrap; row-gap: 2px; }
+:where(.ui-pc) .room.fit-tight[data-state='MINIGAME'] .bj-label { width: 2.4em; text-align: center; }
+:where(.ui-pc) .room.fit-tight[data-state='MINIGAME'] .bj-cards { min-height: 0; }
+:where(.ui-pc) .room.fit-tight[data-state='MINIGAME'] .bj-actions button { min-height: 44px; }
+:where(.ui-pc) .room.fit-tight[data-state='MINIGAME'] .bj-sum-wrap { flex-direction: row; gap: 8px; }
+:where(.ui-pc) .room.fit-tight[data-state='MINIGAME'] .bj-state { width: 100%; text-align: center; min-height: 0; }
+:where(.ui-pc) .room.fit-tight[data-state='MINIGAME'] .bj-felt .pc-card.big { height: clamp(56px, calc((var(--mg-fit) - 240px) / 1.6), 88px); width: auto; aspect-ratio: 62 / 88; }
+:where(.ui-pc) .room.fit-tight[data-state='MINIGAME'] .bj-felt .pc-card:not(.big) { height: clamp(44px, calc((var(--mg-fit) - 240px) / 2.2), 62px); width: auto; aspect-ratio: 44 / 62; }
+/* 판 결과의 공개 칸(많이 말하기 · 겹치면 무효 · 순서 정답 · 어느 쪽 · 가격 …) — 예산을 넘으면 공개 칸 통째로 그 칸 안에서(머리 · 결과 표는 늘 보임 · 칸 안 스크롤 docs/27 §1) */
+:where(.ui-pc) .room[data-state='MINIGAME'] .mg-result > :is(.topic-reveal, .quiz-reveal) {
+  max-height: max(96px, calc(var(--mg-fit) - 160px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+/* 여백 줄임(fit-tight)에서 판 카드 머리 아래 · "냈어요" 줄 위 여백도(1~7px 넘치던 OX 최종 · 순서대로 판 · 얼마예요-세계 판) */
+:where(.ui-pc) .room.fit-tight[data-state='MINIGAME'] .mg-card > .mg-head { margin-bottom: 2px; }
+:where(.ui-pc) .room.fit-tight[data-state='MINIGAME'] .mg-card > .mg-submitted { margin-top: 0; }
+/* 미니게임 판(PC)의 그림 바닥 72 → 56(휴대폰 판 그림 바닥과 같음) — 얼마예요-세계 판 1280×720 이 바닥에 걸려 1px 넘쳤다 */
+:where(.ui-pc) .room[data-state='MINIGAME'] .mg-card .img-wrap.box-ratio {
+  width: min(100%, calc(max(56px, var(--img-maxh, 240px) - var(--fit-cut, 0px)) * var(--arn, 1.3333)));
+}
+:where(.ui-pc) .room.fit-tight[data-state='MINIGAME'] .wp-shown { margin: 4px 0; gap: 3px; }
+
+/* =============================================================================
+   ★★★ R140 B — PC 캐치마인드: 참여자 칸 = 퀴즈 · 라이어 · 노래와 같은 칸 폭(.stage 기본 clamp(190px, 15vw, 300px) — 옛 R087 · R139 의 캐치만 좁힌 120 → 150 덧댐을 지움)
+   → 한글 10자 닉네임이 다른 PC 화면과 같은 두 줄(옛 1280×720 다섯 줄 · 1536×864 네 줄).
+   열 나눔: 그림 카드 = 도구 줄이 한 줄로 들어가는 폭부터(min-content) · 채팅 = 나머지(최대 420).
+   채팅 칸이 좁으면(420 아래 — 1280×720) 입력칸이 한 줄 전체 · 이모티콘 · 보내기는 그 아래 줄(같은 부품 · 줄만 바꿈 — 캐치 채팅 칸은 세로가 넉넉하다)
+   ============================================================================= */
+:where(.ui-pc) .room[data-state='DRAW'] .center-main { flex: 1 1 0; min-width: min-content; }
+@container (max-width: 419px) {
+  .room[data-state='DRAW'] .chat-card .chat-input-row { flex-wrap: wrap; row-gap: 8px; }
+  .room[data-state='DRAW'] .chat-card .chat-input-row > input { order: -1; flex: 1 1 100%; min-width: 0; }
+  .room[data-state='DRAW'] .chat-card .chat-input-row > .send-btn { margin-left: auto; }
+}
