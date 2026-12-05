@@ -11835,8 +11835,9 @@ button.pop-back {
   .room[data-state='MINIGAME'] .mg-card .mg-rules {
     flex-direction: row;
     align-items: center;
+    justify-content: center;
     text-align: left;
-    gap: 12px;
+    gap: var(--gap-block, 12px);
   }
   .room[data-state='MINIGAME'] .mg-card .mg-rules-art {
     width: 76px;
