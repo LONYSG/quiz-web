@@ -68,7 +68,6 @@ export type DrawColor = (typeof DRAW_COLORS)[number] | 'erase';
 export const DRAW_WIDTHS = [6, 18] as const;
 
 export const DRAW_START_BLOCK = `캐치마인드는 ${DRAW.MIN_PLAYERS}명부터 할 수 있어요`;
-export const DRAW_TEAM_BLOCK = '팀전과 캐치마인드는 같이 켤 수 없어요.';
 
 /** ★ R089 (D-346) — 색은 팔레트 밖도(세부 색 · 스포이드) → '#rrggbb' 아무거나 · 'erase' = 흰색 선 */
 export function isDrawColor(v: unknown): v is DrawColor {

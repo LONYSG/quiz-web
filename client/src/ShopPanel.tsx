@@ -251,9 +251,11 @@ export default function ShopPanel({ onClosed }: Props) {
             // ★ 갓챠 — 캡슐이 흔들리다 열린다 (CSS 만). 누르면 바로 결과
             <button type="button" className="gacha" aria-label="뽑는 중 — 누르면 바로 보기" onClick={() => reveal(stage.result)}>
               <span className="gacha-capsule" aria-hidden="true">
-                <span className="gacha-top" />
+                {/* ★★★ R139 1-D — 빛은 뚜껑의 자식(같은 변형 · 같이 날아간다) — 옛날엔 형제라 뚜껑이 열린 뒤 제자리에 남았다(10번 중 10번) */}
+                <span className="gacha-top">
+                  <span className="gacha-shine" />
+                </span>
                 <span className="gacha-bottom" />
-                <span className="gacha-shine" />
               </span>
               <span className="gacha-tip">두근두근…</span>
             </button>

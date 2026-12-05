@@ -216,11 +216,85 @@ async function partC(ctx) {
   P.close();
 }
 
+// ─────────────────────────────────────────────────────────────────────────────
+// 1-D 뽑기 캡슐 — 열림 시작(1000ms)부터 80ms 간격 20장(애니메이션을 그 시각에 멈춰 찍는다 · 실제 시계와 무관하게 같은 시각끼리) · PC · 390×844 · 밤
+//   + 10번 뽑아 늘 · 가끔 재기: 열림 끝(1500ms 직전) 그림에서 뚜껑과 떨어진 빛(gacha-shine)의 거리
+// ─────────────────────────────────────────────────────────────────────────────
+async function partD(ctx) {
+  const { browser, BASE, ROOT, sleep, record, newPage, signUp, touchDevice, setTheme, withPg } = ctx;
+  const sharp = (await import('sharp')).default;
+  const dir = path.join(ROOT, 'docs', 'design', process.env.SHOT_DIR ?? 'r139');
+  mkdirSync(dir, { recursive: true });
+  const rows = ['| 크기 · 테마 | 열림 시작 ↔ 끝 빛-뚜껑 상대 위치 차(px) | 빛이 뚜껑을 따라감 | 10번 중 따라가지 않음 |', '|---|---|---|---|'];
+  /** 빛 중심 − 뚜껑 중심(화면 좌표) */
+  const REL = "JSON.stringify((() => { const c = (s) => { const b = document.querySelector(s)?.getBoundingClientRect(); return b ? [b.left + b.width / 2, b.top + b.height / 2] : null; }; const a = c('.gacha-shine'), t = c('.gacha-top'); return a && t ? [a[0] - t[0], a[1] - t[1]] : null; })())";
+  const SEEK = (t) => `(() => { for (const a of document.getAnimations()) { if (!a.effect?.target?.closest?.('.gacha')) continue; a.pause(); a.currentTime = ${t}; } return true; })()`;
+  /** 뚜껑이 돌아가므로 중심끼리의 거리는 같아야 한다(빛이 뚜껑에 붙어 있으면 회전해도 거리 그대로) */
+  const drift = async (P) => {
+    await P.evaluate(SEEK(1000));
+    const a = JSON.parse(await P.evaluate(REL));
+    await P.evaluate(SEEK(1480));
+    const b = JSON.parse(await P.evaluate(REL));
+    return a && b ? Math.round(Math.abs(Math.hypot(...a) - Math.hypot(...b)) * 10) / 10 : null;
+  };
+  for (const [i, sz] of [{ w: 1280, h: 720, n: 'pc', m: false, th: 'pastel' }, { w: 390, h: 844, n: 'm390', m: true, th: 'pastel' }, { w: 1280, h: 720, n: 'pc-night', m: false, th: 'night' }].entries()) {
+    const P = await newPage(browser, `r139d${i}`, true);
+    await touchDevice(P, sz.w, sz.h, sz.m);
+    await signUp(P, `r139d${i}`, `뽑기검사${i}${Date.now().toString(36).slice(-3)}`);
+    await withPg((c) => c.query(`INSERT INTO point_grants (account_id, amount, reason, note) SELECT id, 2000, 'admin', 'ui r139d' FROM accounts WHERE login_id = $1`, [`${ctx.ACCOUNT_PREFIX}_r139d${i}`]));
+    await P.goto(`${BASE}/`);
+    await sleep(800);
+    await setTheme(P, sz.th);
+    await P.evaluate("document.querySelector('#shop-btn')?.click()");
+    await P.waitFor("document.querySelector('.shop-pop .shop-draw:not([disabled])') !== null", 8000);
+    await sleep(300);
+    const drifts = [];
+    let frames = null;
+    for (let k = 0; k < 10; k += 1) {
+      if (k === 0) await P.evaluate("document.querySelector('.shop-draw:not([disabled])')?.click()");
+      else await P.evaluate("[...document.querySelectorAll('.gacha-result-actions button')].find((b) => /한 번 더/.test(b.innerText) && !b.disabled)?.click()");
+      // 캡슐이 뜨는 그 순간 움직임을 멈춘다(결과 넘김 1.5초는 그대로 흐르므로 곧바로)
+      const ok = await P.waitFor("document.querySelector('.gacha-capsule') !== null && (document.getAnimations().forEach((a) => a.effect?.target?.closest?.('.gacha') && a.pause()), true)", 5000);
+      if (!ok) { record(`R139 1-D 캡슐이 안 뜸 ${sz.n} ${k + 1}번째`, false, ''); break; }
+      if (k === 0) {
+        frames = [];
+        for (let f = 0; f < 20; f += 1) {
+          if (!(await P.evaluate("document.querySelector('.gacha') !== null"))) break;
+          await P.evaluate(SEEK(1000 + f * 80));
+          const box = JSON.parse(await P.evaluate("JSON.stringify((() => { const b = document.querySelector('.gacha').getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height }; })())"));
+          const shot = await P.send('Page.captureScreenshot', { format: 'png', clip: { x: box.x, y: Math.max(0, box.y - 40), width: box.w, height: Math.min(box.h, 150) + 40, scale: 1 } });
+          frames.push(Buffer.from(shot.data, 'base64'));
+        }
+      }
+      if (await P.evaluate("document.querySelector('.gacha') !== null")) drifts.push(await drift(P));
+      await P.evaluate("document.querySelector('.gacha')?.click()");
+      await P.waitFor("document.querySelector('.gacha-result') !== null", 3000);
+      await sleep(200);
+    }
+    if (frames?.length) {
+      const metas = await Promise.all(frames.map((f) => sharp(f).metadata()));
+      const fw = Math.min(...metas.map((m) => m.width)), fh = Math.min(...metas.map((m) => m.height));
+      const cw = Math.min(fw, 160);
+      await sharp({ create: { width: cw * frames.length, height: fh, channels: 4, background: '#ffffff' } })
+        .composite(await Promise.all(frames.map(async (f, j) => ({ input: await sharp(f).extract({ left: Math.max(0, Math.round((fw - cw) / 2)), top: 0, width: cw, height: fh }).toBuffer(), left: j * cw, top: 0 }))))
+        .png()
+        .toFile(path.join(dir, `d-gacha-strip-${TAG()}-${sz.n}.png`));
+      console.log(`  📸 d-gacha-strip-${TAG()}-${sz.n} (${frames.length}장)`);
+    }
+    const bad = drifts.filter((d) => d === null || d > 1).length;
+    rows.push(`| ${sz.n} · ${sz.th} | ${drifts.join(' · ')} | ${bad === 0 ? '예' : '아니오'} | ${bad}/${drifts.length} |`);
+    record(`★★★ R139 1-D 열리는 동안 빛이 뚜껑을 따라간다(상대 거리 차 ≤ 1px · 10번) ${sz.n}`, drifts.length === 10 && bad === 0, JSON.stringify(drifts));
+    P.close();
+  }
+  table(ROOT, 'd', rows);
+}
+
 export async function r139Flow(ctx, partArg) {
   const parts = partArg.split(',');
   for (const p of parts) {
     if (p === 'a') await partA(ctx);
     else if (p === 'c') await partC(ctx);
+    else if (p === 'd') await partD(ctx);
     else ctx.record(`R139 — 모르는 부분 ${p}`, false);
   }
 }
