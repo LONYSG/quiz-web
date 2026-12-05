@@ -4081,19 +4081,22 @@ button.primary.tone-warn {
   display: grid;
   gap: 10px;
 }
-/* ★ R043 — 일시정지: 재개 · 종료 한 줄 (세로 가운데) */
+/* ★ R043 — 일시정지: 재개 · 종료 한 줄 (세로 가운데) · ★★★ R141 G 카드 아래 가운데 */
 .paused-actions {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
 }
 .paused-actions button {
   margin: 0;
   min-height: 44px;
   height: 44px;
+  min-width: 112px;
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 4px;
 }
 /* ★ R043 검수 — 방 코드 칸: 자리표시 글자는 글자 간격을 벌리지 않는다 */
