@@ -5152,10 +5152,7 @@ button.primary.tone-warn {
   font-size: 1.05rem;
   font-weight: 900;
 }
-.mg-final-note {
-  margin: 6px 0 0;
-  font-size: 0.8rem;
-}
+
 .mg-outro {
   display: grid;
   place-items: center;
@@ -5566,8 +5563,13 @@ button.primary.tone-warn {
   gap: 6px;
 }
 .rx-demo span {
-  display: grid;
-  place-items: center;
+  /* ★★★ R139 1-E — 칸 속 글 가운데: 옛 grid 두 줄(번개 아이콘 줄 + 글 줄)은 글 줄의 줄 높이 여백이 아래에만 남아 묶음이 1.9px 위로 쏠렸다 → 세로 flex · 줄 높이 1 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  text-align: center;
   width: 68px;
   height: 64px;
   border-radius: 12px;
@@ -6130,7 +6132,7 @@ button.primary.tone-warn {
   position: relative;
   display: grid;
   gap: 6px;
-  align-content: start;
+  align-content: center; /* ★★★ R139 1-E — 옛 start: 두 카드 높이가 같을 때 그림 + 이름 묶음이 위로 1.9px 쏠렸다 */
   padding: 10px;
   border-radius: 16px;
   background: var(--surface-2);
@@ -6306,6 +6308,10 @@ button.primary.tone-warn {
   margin-inline: auto;
 }
 .minority-card {
+  /* ★★★ R139 1-E — 숫자 가운데: 앱 기본 단추 안쪽 여백(좌우 다름)을 쓰지 않고 칸 한가운데(360×600 에서 1.2px 오른쪽) */
+  display: grid;
+  place-items: center;
+  padding: 0;
   aspect-ratio: 3 / 4;
   max-height: 140px;
   border-radius: 14px;
@@ -13060,6 +13066,10 @@ button.pop-back {
     gap: 10px;
     align-items: start;
   }
+  /* ★★★ R139 1-E — 번호가 모서리 딱지로 빠진 낮은 판에서는 아래 빈 칸(::after — 번호 줄과 맞추던 것)도 뺀다: 남아 있으면 보기 글이 16px 위로 쏠렸다 */
+  .order-card::after {
+    content: none;
+  }
   /* 고른 차례 숫자는 카드 위 왼쪽 모서리 딱지(빈 자리 한 줄 29px 를 잡지 않는다 — 고르면 나타나도 카드 높이가 안 바뀐다) */
   .order-card .order-num {
     position: absolute;
@@ -13070,9 +13080,17 @@ button.pop-back {
     line-height: 1.2;
   }
 }
-/* 순서대로 — 카드가 남는 높이를 나눠 받는다(44 ~ 88) */
+/* 순서대로 — 카드가 남는 높이를 나눠 받는다(44 ~ 120)
+   ★★★ R139 1-E — 옛 식(100cqh − 285px) / 2 는 제목 · 안내가 한 줄일 때만 맞았다: 긴 주제(두 줄 제목) + 안내 두 줄이면 안내가 아래 "n / m명 고름" 줄과 겹쳤다(360×600)
+   → 카드 칸이 남는 높이를 flex 로 받는다(두 줄 = 같은 높이 1fr · 제목 · 안내는 제 높이) */
+:where(.ui-mobile) .room[data-state='MINIGAME'] .order-stage .order-cards {
+  flex: 1 1 0;
+  min-height: 0;
+  grid-auto-rows: minmax(0, 1fr);
+  max-height: calc(120px * 2 + 8px);
+}
 :where(.ui-mobile) .room[data-state='MINIGAME'] .order-stage .order-card {
-  min-height: clamp(44px, calc((100cqh - 285px) / 2), 120px);
+  min-height: 0;
 }
 /* 다른 하나 — 정사각 격자를 판 칸 높이에 맞춤 · 칸 사이 8(docs/26 5절) */
 :where(.ui-mobile) .room[data-state='MINIGAME'] .oddone-stage .oddone-grid {

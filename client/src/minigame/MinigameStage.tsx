@@ -244,9 +244,9 @@ export default function MinigameStage({ socket, view, players, myAccountId, isHo
             {view.key === 'cake' && <p className="dim mg-rules-note">블루투스 이어폰은 소리가 늦게 들려요 — 화면 숫자를 믿으세요</p>}
             {view.key === 'reaction' && <p className="dim mg-rules-note">진짜 신호는 초록 화면이에요. 노란 화면, 글자, 소리만 나오면 가짜예요</p>}
             {view.key === 'typing' && <p className="dim mg-rules-note">한글 짧은 문장, 영어, 한글 긴 문장 — {TYPING_PLAY_MS / 1000}초 안에 못 치면 친 만큼(%)으로</p>}
-            {/* ★ R063 (D-259) — 내부 규칙 · 계산 설명은 적지 않는다(찬종 #17) — 판 수와 보상만 */}
+            {/* ★ R063 (D-259) — 내부 규칙 · 계산 설명은 적지 않는다(찬종 #17) — 판 수만(★★★ R139 1-E "1~3위는 포인트도!" 지움 — 찬종 12-04) */}
             <p className="dim mg-rules-note">
-              {view.roundCount}판, {`${bonusRanks(view.participants.length)}는 포인트도!`}
+              {view.roundCount}판
             </p>
           </div>
         </div>
@@ -316,9 +316,6 @@ export default function MinigameStage({ socket, view, players, myAccountId, isHo
           {view.key === 'choice' && <ChoiceAnswers view={view} myAccountId={myAccountId} />}
           {view.key === 'ox' && <OxAnswers view={view} myAccountId={myAccountId} />}
           {view.key === 'many' && <ManyFinalReport view={view} myAccountId={myAccountId} />}
-          <p className="dim mg-final-note">
-            {`${bonusRanks(view.participants.length)}는 포인트도!`}
-          </p>
         </div>
       )}
 
@@ -336,11 +333,6 @@ export default function MinigameStage({ socket, view, players, myAccountId, isHo
       )}
     </section>
   );
-}
-
-/** ★ R060 — 보너스를 받는 순위(minigameReward — ★ R138 H: 둘 1위 · 셋 이상 1 · 2위) */
-function bonusRanks(n: number): string {
-  return n <= 2 ? '1위' : '1, 2위';
 }
 
 function PlayView(props: { socket: Socket; view: MinigameView; serverNow: () => number; mobile: boolean }) {
@@ -486,10 +478,11 @@ function RulesArt({ k }: { k: MinigameView['key'] }) {
         </div>
       );
     }
-    case 'minority':
-    case 'oddone':
+    // ★★★ R139 1-E — 블랙잭 줄이 소수파 · 다른 하나 찾기 사이에 끼어 그 둘의 설명에 트럼프 그림이 나왔다(R138 M) → 따로
     case 'blackjack':
       return <BlackjackArt />;
+    case 'minority':
+    case 'oddone':
     case 'tap':
     case 'gauge': {
       const I = { minority: Users, oddone: ScanSearch, gauge: Crosshair, tap: Hand }[k];

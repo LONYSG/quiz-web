@@ -289,12 +289,198 @@ async function partD(ctx) {
   table(ROOT, 'd', rows);
 }
 
+// ─────────────────────────────────────────────────────────────────────────────
+// 1-E 미니게임 가운데 맞춤 전수(게이트 M-3 를 미니게임 화면으로) — 고를 수 있는 종류 × 설명 · 판 · 판 결과 · 최종
+//   퀴즈 판 사이 길(방장 봇: 5문제 · 그 미니게임만 · 방장 넘기기) · 단계는 검사 서버가 붙잡는다(R139_ENV: MINIGAME_TEST_STEP · 배율 20)
+//   잰 것: 미니게임 카드 안의 "칸"(단추 · 알약 · 숫자 칸 — 바탕색이나 테두리가 있고 가운데 맞춤으로 그린 상자) 속 글 상자 중심 ↔ 칸 중심(가로 · 세로)
+// ─────────────────────────────────────────────────────────────────────────────
+const CELL_JS = `JSON.stringify((() => {
+  const card = document.querySelector('.mg-card');
+  if (!card) return [];
+  const out = [];
+  const seen = new Set();
+  for (const el of card.querySelectorAll('*')) {
+    if (!el.getClientRects().length) continue;
+    const cs = getComputedStyle(el);
+    if (cs.visibility === 'hidden' || Number(cs.opacity) === 0) continue;
+    const bg = cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && cs.backgroundColor !== 'transparent';
+    const bd = parseFloat(cs.borderTopWidth) > 0 && parseFloat(cs.borderBottomWidth) > 0 && cs.borderTopStyle !== 'none';
+    if (!bg && !bd && el.tagName !== 'BUTTON') continue;
+    const centered = cs.textAlign === 'center' || ((cs.display.includes('flex') || cs.display.includes('grid')) && (cs.justifyContent === 'center' || cs.placeItems.includes('center') || cs.justifyItems === 'center'));
+    if (!centered) continue;
+    const box = el.getBoundingClientRect();
+    if (box.width < 12 || box.height < 12 || box.width > 420 || box.height > 160) continue;
+    // 일부러 왼쪽부터 놓는 줄 · 카드(가운데 맞춤 칸이 아님): 곡 카드(표지 + 글) · 블랙잭 결과 줄(이름 · 패 · 합 · 승패)
+    // 어느 쪽? 카드는 요소 상자가 위아래 같음(13px · 그림 + 이름) — 글꼴 기준선 때문에 글 그림만 1.9px 위(결함 아님 · R139 잰 값)
+    if (el.matches('.song-card, .bj-row, .which-card')) continue;
+    // 칸의 내용 = 글자 · 그림(svg · img) — 모서리 딱지처럼 따로 놓인 것(position absolute · fixed)은 뺀다
+    const free = (n) => { for (let e = n.nodeType === 1 ? n : n.parentElement; e && e !== el; e = e.parentElement) { const p = getComputedStyle(e).position; if (p === 'absolute' || p === 'fixed') return false; } return true; };
+    const rs = [];
+    const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+      if (!n.textContent.trim() || !free(n) || n.parentElement?.closest('kbd')) continue;
+      const rg = document.createRange();
+      rg.selectNodeContents(n);
+      for (const r of rg.getClientRects()) if (r.width > 0.5 && r.height > 0.5) rs.push(r);
+    }
+    for (const g of el.querySelectorAll('svg, img, kbd')) if (free(g) && !g.closest('svg svg')) { const r = g.getBoundingClientRect(); if (r.width > 0.5) rs.push(r); }
+    const txt = (el.innerText || '').trim();
+    if (!txt && !el.querySelector('svg')) continue;
+    if (!rs.length) continue;
+    const tl = Math.min(...rs.map((r) => r.left)), tr = Math.max(...rs.map((r) => r.right)), tt = Math.min(...rs.map((r) => r.top)), tb = Math.max(...rs.map((r) => r.bottom));
+    const dx = Math.round(((tl + tr) / 2 - (box.left + box.right) / 2) * 10) / 10;
+    const dy = Math.round(((tt + tb) / 2 - (box.top + box.bottom) / 2) * 10) / 10;
+    const cls = (el.className && typeof el.className === 'string' ? el.className : el.tagName).split(' ').slice(0, 2).join('.');
+    const key = cls + '|' + txt.slice(0, 16);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({ cls, text: txt.replace(/\\s+/g, ' ').slice(0, 20), dx, dy, w: Math.round(box.width), h: Math.round(box.height) });
+  }
+  return out;
+})())`;
+async function partE(ctx) {
+  const { browser, BASE, ROOT, sleep, record, newPage, signUp, touchDevice, snap } = ctx;
+  const sh = await import('../shared/dist/index.js');
+  const { io: ioc } = await import('socket.io-client');
+  const only = process.env.R139_KEYS ? process.env.R139_KEYS.split(',') : null;
+  const keys = sh.MINIGAMES.map((m) => m.key).filter((k) => sh.minigameSelectable(k)).filter((k) => !only || only.includes(k));
+  const sizes = (process.env.R139_E_SIZES ?? 'pc,m360s').split(',');
+  const SZ = { pc: { w: 1280, h: 720, m: false }, m360s: { w: 360, h: 600, m: true }, m390: { w: 390, h: 844, m: true } };
+  // 방장 봇 + 손님 봇 둘(소수파 3명) · 사람 화면 H 는 손님
+  const short = String(ctx.ACCOUNT_PREFIX).slice(-4);
+  const bot = async (i) => {
+    const loginId = `${ctx.ACCOUNT_PREFIX}_r139e${i}`.toLowerCase();
+    let res = await fetch(`${BASE}/api/auth/signup`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ loginId, password: 'uic1234', nickname: `판${i}${short}` }) });
+    if (res.status !== 200) res = await fetch(`${BASE}/api/auth/login`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ loginId, password: 'uic1234' }) });
+    const cookie = (res.headers.getSetCookie?.() ?? []).map((c) => c.split(';')[0]).find((c) => /^qw_session[^=]*=/.test(c)) ?? '';
+    const so = ioc(BASE, { transports: ['websocket'], extraHeaders: { cookie }, reconnection: false });
+    await new Promise((r) => so.once('connect', r));
+    so.on('room.state', (st) => (so.snap = st));
+    so.on('question.started', (q) => (so.epoch = q.epoch));
+    so.on('game.result', () => (so.result = true));
+    await sleep(300);
+    return so;
+  };
+  const M = await bot(0);
+  const G1 = await bot(1);
+  const room = await new Promise((r) => { M.once('room.state', (st) => r(st.room)); M.emit('room.create', { title: 'R139 E 가운데', kind: 'quiz', maxPlayers: 8 }); });
+  G1.emit('room.join', { roomId: room.code });
+  const H = await newPage(browser, 'r139e', true);
+  await touchDevice(H, 1280, 720, false);
+  await signUp(H, 'r139e', `가운데${short}`);
+  await H.goto(`${BASE}/r/${room.code}`);
+  await H.waitFor("document.querySelector('.stage') !== null", 10000);
+  await sleep(800);
+  const all = [];
+  const toLobby = async () => {
+    M.emit('host.forceEnd', {});
+    await sleep(600);
+    M.emit('game.toLobby', {});
+    await sleep(900);
+  };
+  const phaseNow = () => H.evaluate("document.querySelector('.mg-card')?.dataset.phase ?? ''");
+  for (const key of keys) {
+    const name = sh.minigameInfo(key).name;
+    M.emit('lobby.updateSettings', { mode: 'quiz', minigameOnly: false, questionCount: 5, minigames: true, minigameKeys: [key] });
+    await sleep(400);
+    M.result = false;
+    M.epoch = null;
+    M.emit('game.start', {});
+    const skipped = new Set();
+    const until = Date.now() + 60000;
+    let on = false;
+    while (Date.now() < until) {
+      if (await H.evaluate("document.querySelector('.mg-card') !== null")) { on = true; break; }
+      if (M.result) break;
+      if (M.epoch !== null && !skipped.has(M.epoch)) { skipped.add(M.epoch); M.emit('host.forceSkip', { epoch: M.epoch }); }
+      await sleep(150);
+    }
+    if (!on) { record(`R139 1-E ${name}(${key}) — 퀴즈 판 사이로 안 나옴`, false, ''); await toLobby(); continue; }
+    const seenPh = new Set();
+    for (let guard = 0; guard < 14; guard += 1) {
+      const ph = await phaseNow();
+      if (!ph) break;
+      if (['rules', 'play', 'roundResult', 'final'].includes(ph) && !seenPh.has(ph)) {
+        seenPh.add(ph);
+        await sleep(ph === 'play' ? 1000 : 600);
+        for (const zn of sizes) {
+          const z = SZ[zn];
+          await touchDevice(H, z.w, z.h, z.m);
+          await sleep(350);
+          const cells = JSON.parse(await H.evaluate(CELL_JS));
+          // 누르는 것이 미니게임 카드 밖으로 나가는가(잘림)
+          const out = JSON.parse(await H.evaluate("JSON.stringify((() => { const c = document.querySelector('.mg-card')?.getBoundingClientRect(); if (!c) return []; return [...document.querySelectorAll('.mg-card button')].filter((b) => b.getClientRects().length && getComputedStyle(b).visibility !== 'hidden').map((b) => ({ t: (b.innerText || b.getAttribute('aria-label') || '').trim().slice(0, 12), r: b.getBoundingClientRect() })).filter((x) => x.r.bottom > c.bottom + 1 || x.r.top < c.top - 1).map((x) => ({ t: x.t, over: Math.round(x.r.bottom - c.bottom) })); })())"));
+          for (const o of out) all.push({ key, name, ph, size: zn, cls: 'CLIPPED', text: o.t, dx: 0, dy: o.over, w: 0, h: 0 });
+          if (process.env.R139_PROBE) console.log('  [probe]', key, ph, zn, await H.evaluate(`JSON.stringify([...document.querySelectorAll(${JSON.stringify(process.env.R139_PROBE)})].slice(0, 1).map((c) => { const b = c.getBoundingClientRect(); return { card: [Math.round(b.top), Math.round(b.bottom)], kids: [...c.children].map((k) => { const r = k.getBoundingClientRect(); const cs = getComputedStyle(k); return [k.tagName + '.' + k.className, Math.round(r.top * 10) / 10, Math.round(r.bottom * 10) / 10, cs.position, cs.marginTop, cs.marginBottom]; }), pad: [getComputedStyle(c).paddingTop, getComputedStyle(c).paddingBottom, getComputedStyle(c).borderTopWidth, getComputedStyle(c).borderBottomWidth] }; }))`));
+          for (const c of cells) all.push({ key, name, ph, size: zn, ...c });
+          if (zn === sizes[0] || key === 'reaction' || process.env.R139_SNAP_ALL) await snap(H, `e-${key}-${ph}-${TAG()}-${zn}`);
+        }
+        await touchDevice(H, 1280, 720, false);
+      }
+      M.emit('minigame.testStep', {});
+      await H.waitFor(`(document.querySelector('.mg-card')?.dataset.phase ?? '') !== ${JSON.stringify(ph)}`, 8000);
+      await sleep(250);
+    }
+    await toLobby();
+  }
+  // 표 — 종류 × 단계마다 가장 어긋난 칸
+  const bad = all.filter((c) => Math.abs(c.dx) > 1 || Math.abs(c.dy) > 1);
+  const rows = ['| 종류 | 단계 | 잰 칸 수 | 어긋난 칸(±1px 넘음) |', '|---|---|---|---|'];
+  for (const key of keys) {
+    for (const ph of ['rules', 'play', 'roundResult', 'final']) {
+      const here = all.filter((c) => c.key === key && c.ph === ph);
+      const b = bad.filter((c) => c.key === key && c.ph === ph);
+      rows.push(`| ${sh.minigameInfo(key).name} | ${ph} | ${here.length} | ${b.length ? b.map((c) => `${c.size} .${c.cls} "${c.text}" dx ${c.dx} dy ${c.dy}`).join('<br>') : '없음'} |`);
+    }
+  }
+  table(ROOT, 'e', rows);
+  writeFileSync(path.join(ROOT, 'tmp', 'r139', `${TAG()}-e.json`), JSON.stringify(all, null, 1));
+  record(`★★★ R139 1-E 미니게임 ${keys.length}종 칸 속 글 가운데(±1px) — 어긋난 칸 ${bad.length}`, bad.length === 0, JSON.stringify(bad.slice(0, 12)));
+  for (const so of [M, G1]) so.close();
+  H.close();
+}
+
+// 1-E 이름 — 방 설정 미니게임 체크 목록 · 미니게임 머리 줄에서 "반응속도 테스트"가 한 줄 · 안 잘림(4크기 + 1536×864)
+async function partEname(ctx) {
+  const { browser, ROOT, sleep, record, newPage, signUp, touchDevice, snap } = ctx;
+  const { gbRoom } = await import('./ui-check-r138.mjs');
+  const rows = ['| 크기 | 체크 목록 줄 수 | 글 폭 / 칸 폭 |', '|---|---|---|'];
+  const P = await newPage(browser, 'r139en', true);
+  await touchDevice(P, 1280, 720, false);
+  await signUp(P, 'r139en', `이름${Date.now().toString(36).slice(-3)}`);
+  await gbRoom(ctx, P, 'R139 E 이름');
+  await sleep(600);
+  for (const sz of GATE_SIZES) {
+    await touchDevice(P, sz.w, sz.h, !sz.pc);
+    await sleep(500);
+    await P.evaluate("document.querySelector('[data-sum=\"mg\"]')?.click()");
+    await P.waitFor("document.querySelector('.set-sheet') !== null", 3000);
+    await sleep(400);
+    if (!(await P.evaluate("document.querySelector('[data-mg-all]') !== null"))) await P.evaluate("document.querySelector('.mg-set-row [role=switch], .mg-set-row button')?.click()");
+    await P.waitFor("document.querySelector('[data-mg-all]') !== null", 3000).catch(() => false);
+    await sleep(300);
+    if (!(await P.evaluate("document.querySelector('[data-mg-list]') !== null"))) await P.evaluate("document.querySelector('[data-mg-all]')?.click()");
+    await P.waitFor("document.querySelector('[data-mg-list]') !== null", 3000).catch(() => false);
+    await sleep(300);
+    const m = JSON.parse(await P.evaluate(`JSON.stringify((() => { const i = document.querySelector('[data-mg-key="reaction"]'); const sp = i?.parentElement?.querySelector('span'); if (!sp) return null; i.scrollIntoView({ block: 'center' }); const rg = document.createRange(); rg.selectNodeContents(sp); const tops = new Set([...rg.getClientRects()].map((r) => Math.round(r.top))); return { text: sp.innerText, lines: tops.size, sw: sp.scrollWidth, cw: sp.clientWidth }; })())`));
+    await snap(P, `e-name-list-${TAG()}-${sz.w}x${sz.h}`);
+    rows.push(`| ${sz.w}×${sz.h} | ${m?.lines} | ${m?.sw} / ${m?.cw} |`);
+    record(`★★ R139 1-E "반응속도 테스트" 체크 목록 한 줄 · 안 잘림 ${sz.n}`, m && m.text === '반응속도 테스트' && m.lines === 1 && m.sw <= m.cw + 1, JSON.stringify(m));
+    await P.evaluate("document.querySelector('.set-sheet .sheet-close')?.click()");
+    await sleep(300);
+  }
+  table(ROOT, 'ename', rows);
+  P.close();
+}
+
 export async function r139Flow(ctx, partArg) {
   const parts = partArg.split(',');
   for (const p of parts) {
     if (p === 'a') await partA(ctx);
     else if (p === 'c') await partC(ctx);
     else if (p === 'd') await partD(ctx);
+    else if (p === 'e') await partE(ctx);
+    else if (p === 'ename') await partEname(ctx);
     else ctx.record(`R139 — 모르는 부분 ${p}`, false);
   }
 }

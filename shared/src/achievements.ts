@@ -31,7 +31,7 @@ export const ACHIEVEMENTS: readonly AchievementDef[] = [
   { key: 'mg-win-10', name: '미니게임 1위 10번', desc: '미니게임 최종 1위 10번', group: 'minigame' },
   { key: 'cake-50ms', name: '굽기 장인', desc: '고기 굽기에서 오차 0.05초(50ms) 이내', group: 'minigame' },
   { key: 'circle-95', name: '컴퍼스 손', desc: '완벽한 원에서 95% 이상', group: 'minigame' },
-  { key: 'reaction-200', name: '번개', desc: '번개손에서 200ms 미만', group: 'minigame' },
+  { key: 'reaction-200', name: '번개', desc: '반응속도 테스트에서 200ms 미만', group: 'minigame' },
   { key: 'typing-10s', name: '타자왕', desc: '타자 문장을 10초 안에 완성', group: 'minigame' },
   { key: 'theme-chiikawa', name: '치이카와 완성', desc: '치이카와 테마 이모티콘을 모두 모았다', group: 'collect' },
 ];

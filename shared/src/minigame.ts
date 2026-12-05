@@ -262,7 +262,7 @@ export const MINIGAMES: readonly MinigameInfo[] = [
   // ★★★ R051 — 미니게임 2차 (피지컬류 넷 · 예상 시간은 안내 3 + 규칙 5 + 판마다(준비 1.5 + 진행 + 결과 4) + 최종 6 + 돌아감 2)
   {
     key: 'reaction',
-    name: '번개손',
+    name: '반응속도 테스트',
     oneLine: '화면이 초록으로 바뀌는 순간 누르세요! 3판째부터는 가짜 신호도 — 먼저 누르면 실격',
     controlsPc: 'Space 또는 Enter — 한 번만',
     controlsMobile: '화면을 톡 — 한 번만',
