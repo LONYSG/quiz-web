@@ -2331,17 +2331,24 @@ button.skip-btn.voted {
     grid-auto-flow: row;
     grid-template-rows: none;
   }
-  /* ★★ 모바일 채팅은 스크롤하지 않는다 — 최근 메시지만 보이고 위쪽(오래된 것)은 잘린다 */
+  /* ★★★ R139 2-E (찬종 "화면 전체 스크롤만 금지 · 칸 안 스크롤은 된다 · 휴대폰도 PC처럼 이전 채팅을 올려 본다")
+     원인: R035(70cb98e8)가 "모바일 채팅은 스크롤하지 않는다"로 overflow hidden + justify-content flex-end(아래 붙임)를 두었다 —
+     flex-end 로 넘친 위쪽은 스크롤로도 닿지 않아 최근 몇 줄만 보였다.
+     고침: 칸 안 스크롤(overflow-y auto) · 아래 붙임은 첫 줄의 margin-top auto(줄이 적을 때만 아래로 · 넘치면 위로 스크롤) ·
+     올리는 손짓이 페이지를 끌지 않게 overscroll contain · 새 글 따라가기 · ↓ 단추는 PC 와 같은 Lobby 로직 */
   :where(.ui-mobile) .room .chat-log{
     height: 200px;
     flex: 0 0 auto;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
   }
-  :where(.ui-mobile) .chat-down{
-    display: none;
+  :where(.ui-mobile) .room .chat-log > :first-child{
+    margin-top: auto;
   }
 
 
@@ -12905,3 +12912,5 @@ button.send-btn.liar-send { background: var(--accent-2); border-color: var(--acc
 .draw-reroll { overflow: visible; }
 /* ★★★ R139 2-D — PC 캐치 양옆 참여자 칸: 120 에서는 닉네임이 글자마다 줄이 바뀌고 잘렸다(1280×720 사진) → 최소 150 · 그림판 칸은 그만큼 줄어든다(그림판 한 변 = 남는 높이 기준이라 그대로) */
 :where(.ui-pc) .room[data-state='DRAW'] .stage { grid-template-columns: clamp(150px, 11vw, 220px) minmax(0, 1fr) clamp(150px, 11vw, 220px); }
+/* ★★★ R139 2-E — 휴대폰도 ↓(최신 메시지로) — 누르는 최소 40 */
+:where(.ui-mobile) .chat-down { width: 40px; height: 40px; }
