@@ -1411,15 +1411,9 @@ async function r109Flow(browser) {
   await snapSizes(H, `r109-${tag}-lobby`, sizes);
   await H.setViewport(1280, 720);
   await sleep(300);
-  // 미니게임 고르기 창
-  if (!(await H.evaluate("document.querySelector('.mg-check input')?.checked === true"))) {
-    await realClick(H, '.mg-check input');
-    await H.waitFor("document.querySelector('[data-mg-catalog-open]') !== null", 4000);
-  }
-  await realClick(H, '[data-mg-catalog-open]');
-  await H.waitFor("document.querySelector('.mg-cat') !== null", 4000);
+  // ★★★ R139 1-I — 옛 고르기 창(.mg-cat 카드) 대신 방 설정 창의 미니게임 체크 목록에서 키를 읽는다
+  const cards = (await openMgChecklist(H)).join(',');
   await sleep(400);
-  const cards = await H.evaluate("[...document.querySelectorAll('.mg-cat-card')].map((c) => c.dataset.key).join(',')");
   const hasPrice = cards.split(',').includes('price');
   record(`★ R109 ${tag} 미니게임 고르기 — 얼마게요 ${tag === 'public' ? '없음' : '있음'} · 빅맥지수 없음(R110 — 뺐다)`, hasPrice === (tag !== 'public') && !cards.split(',').includes('worldprice'), cards);
   if (tag === 'one') {
@@ -1428,9 +1422,10 @@ async function r109Flow(browser) {
     const emo = JSON.parse(await H.evaluate("fetch('/api/emoji', { credentials: 'include' }).then((r) => r.json()).then((j) => JSON.stringify({ themes: (j.themes ?? []).map((t) => t.key), host: location.host }))"));
     record('★★ R119 한 주소 — 이모티콘 테마에 치이카와(메인 Host)', emo.themes.includes('chiikawa') && (!MAP_HOST || emo.host.startsWith(MAP_HOST)), JSON.stringify(emo));
   }
-  await snapSizes(H, `r109-${tag}-catalog`, sizes);
+  await snapSizes(H, `r109-${tag}-mgset`, sizes);
   await H.setViewport(1280, 720);
-  await H.evaluate("document.querySelector('[data-mg-confirm]')?.click()");
+  // ★★★ R139 1-I — [확정] 단추(옛 고르기 창) 대신 방 설정 창 닫기
+  await closeSetSheet(H);
   await sleep(400);
   // ⓘ → 출처 · 라이선스
   for (const s of sizes) {
@@ -2748,15 +2743,7 @@ async function r051Room(browser, label) {
   await sleep(500);
   return { H, G, roomId };
 }
-/** ★ R063 — 골라 하기 창(카드)에서 하나 골라 [시작] */
-async function pickCard(H, key) {
-  await H.evaluate(`document.querySelector('.mg-cat-card[data-key="${key}"]')?.scrollIntoView({ block: 'center' })`);
-  await sleep(150);
-  const c = await realClick(H, `.mg-cat-card[data-key="${key}"]`);
-  await sleep(100);
-  await realClick(H, '[data-mg-start]');
-  return c;
-}
+// ★★★ R139 1-I — pickCard(골라 하기 창 카드 → [시작]) 지움: 로비 골라 하기(연습)가 없어졌다 → startMgViaQuiz
 /** ★ R063 — 설정의 미니게임 고르기 창에서 keys 만 골라 [확정] · 확정한 목록을 돌려준다 */
 async function selectMinigames(H, keys) {
   // ★ R087 (D-344) — 숨긴 미니게임(빙고 · 이 노래 몇 년도 · 객관식)도 옛 회귀 검사는 그대로 — 검사 화면만 보이게
@@ -2792,12 +2779,87 @@ async function selectMinigames(H, keys) {
   await sleep(400);
   return on;
 }
+/** ★★★ R139 1-I — 방 설정 창을 열고(없으면) 미니게임을 켜 "종류 전체"를 끈 체크 목록을 편다 · 목록 키를 돌려준다(창은 열어 둔다) */
+async function openMgChecklist(P) {
+  if (!(await P.evaluate("document.querySelector('.set-sheet') !== null"))) {
+    await P.evaluate("(document.querySelector('[data-sum=\"mg\"]') ?? document.querySelector('[data-sum]'))?.click()");
+    await P.waitFor("document.querySelector('.set-sheet') !== null", 4000).catch(() => false);
+    await sleep(350);
+  }
+  if (!(await P.evaluate("document.querySelector('[data-mg-all]') !== null"))) {
+    await P.evaluate("document.querySelector('.mg-set-row [role=switch], .mg-set-row button')?.click()");
+    await P.waitFor("document.querySelector('[data-mg-all]') !== null", 4000).catch(() => false);
+    await sleep(500);
+  }
+  if (!(await P.evaluate("document.querySelector('[data-mg-list]') !== null"))) {
+    await P.evaluate("document.querySelector('[data-mg-all]')?.click()");
+    await P.waitFor("document.querySelector('[data-mg-list]') !== null", 4000).catch(() => false);
+    await sleep(200);
+  }
+  return JSON.parse(await P.evaluate("JSON.stringify([...document.querySelectorAll('[data-mg-list] [data-mg-key]')].map((c) => c.dataset.mgKey))"));
+}
+async function closeSetSheet(P) {
+  await P.evaluate("document.querySelector('.set-sheet .sheet-close')?.click()");
+  await sleep(300);
+}
+/** ★★★ R139 1-I — 퀴즈 판 설정: 문제 5(방 설정 창 안 문제 수 칸) · 미니게임 켬 · key 하나만 — 켠 목록을 돌려준다 */
+async function mgQuizSettings(H, key) {
+  if (!(await H.evaluate("document.querySelector('.set-sheet') !== null"))) {
+    await H.evaluate("(document.querySelector('[data-sum=\"mg\"]') ?? document.querySelector('[data-sum]'))?.click()");
+    await H.waitFor("document.querySelector('.set-sheet') !== null", 4000).catch(() => false);
+    await sleep(350);
+  }
+  await H.evaluate("(() => { const i = document.querySelector('.count-input:not(.mg-rounds-input), [data-count-input]'); if (i) { const d = Object.getOwnPropertyDescriptor(i.constructor.prototype, 'value'); d.set.call(i, '5'); i.dispatchEvent(new Event('input', { bubbles: true })); i.dispatchEvent(new Event('change', { bubbles: true })); i.blur(); } })()");
+  await sleep(400);
+  return selectMinigames(H, [key]); // 창을 닫고 돌아온다
+}
+/**
+ * ★★★ R139 1-I — 미니게임 하나를 퀴즈 판 사이로 연다(로비 골라 하기 · [data-mg-start] 연습 길은 R139 1-B 에서 지워졌다).
+ *   방장 H: 문제 5 · 미니게임 key 만 → [게임 시작] → 문제마다 "방장 넘기기" + 확인 → .mg-card 가 뜰 때까지(5문제 = 3번 뒤)
+ */
+async function startMgViaQuiz(H, key) {
+  const on = await mgQuizSettings(H, key);
+  if (on !== key) console.log(`  ★ R139 1-I 미니게임 '${key}' 만 켜지 못함: ${on}`);
+  await H.evaluate("(document.querySelector('[data-start-btn]') ?? [...document.querySelectorAll('button')].find((b) => b.innerText.trim() === '게임 시작'))?.click()");
+  let last = null;
+  const until = Date.now() + 180000;
+  while (Date.now() < until) {
+    if (await H.evaluate("document.querySelector('.mg-card') !== null")) return on;
+    const q = await H.evaluate("(() => { if (document.querySelector('.confirm-modal')) return ''; if (!document.querySelector('.question-card [data-host-next]')) return ''; return document.querySelector('.question-card .q-text')?.dataset.text ?? document.querySelector('.question-card .q-text')?.innerText ?? '?'; })()");
+    if (q && q !== last) {
+      last = q;
+      await openHostSkip(H);
+      await H.waitFor("document.querySelector('.confirm-modal[data-kind=\"host-skip\"]') !== null", 3000).catch(() => false);
+      await H.evaluate("document.querySelector('.confirm-modal[data-kind=\"host-skip\"] .confirm-actions button.primary')?.click()");
+    }
+    await sleep(250);
+  }
+  throw new Error(`${key} 미니게임이 퀴즈 판 사이로 나오지 않았다`);
+}
+/** ★★★ R139 1-I — 퀴즈 판 사이 미니게임이 끝난 뒤: 남은 문제를 방장이 넘겨 결과까지 → [로비로] */
+async function quizToLobby(H) {
+  await H.waitFor("document.querySelector('.mg-card') === null", 240000).catch(() => false);
+  let last = null;
+  const until = Date.now() + 180000;
+  while (Date.now() < until) {
+    if (await H.evaluate("document.querySelector('.ranking, .result-card') !== null")) break;
+    const q = await H.evaluate("(() => { if (document.querySelector('.confirm-modal')) return ''; if (!document.querySelector('.question-card [data-host-next]')) return ''; return document.querySelector('.question-card .q-text')?.dataset.text ?? document.querySelector('.question-card .q-text')?.innerText ?? '?'; })()");
+    if (q && q !== last) {
+      last = q;
+      await openHostSkip(H);
+      await H.waitFor("document.querySelector('.confirm-modal[data-kind=\"host-skip\"]') !== null", 3000).catch(() => false);
+      await H.evaluate("document.querySelector('.confirm-modal[data-kind=\"host-skip\"] .confirm-actions button.primary')?.click()");
+    }
+    await sleep(250);
+  }
+  await sleep(600);
+  await H.evaluate("[...document.querySelectorAll('button')].find((b) => b.innerText.trim() === '로비로')?.click()");
+  await H.waitFor("document.querySelector('[data-sum]') !== null && document.querySelector('.ranking, .result-card') === null", 10000).catch(() => false);
+  await sleep(500);
+}
 async function r051Start(H, key) {
-  await realClick(H, '#minigame-pick-btn');
-  await H.waitFor("document.querySelector('.mg-cat') !== null", 3000);
-  const c = await pickCard(H, key);
-  record(`★ R051 골라 하기 — "${key}" 항목이 화면 안에서 눌린다`, c.hit === true, JSON.stringify(c));
-  if (!(await waitPhase(H, 'intro', 8000))) throw new Error(`${key} 연습이 시작되지 않았다`);
+  // ★★★ R139 1-I — 로비 골라 하기(#minigame-pick-btn · 창 · [data-mg-start]) 대신 퀴즈 판 사이로 연다 · "골라 하기 항목이 눌린다" 검사는 지움(창이 없다)
+  await startMgViaQuiz(H, key);
 }
 async function r051Db(roomId, key) {
   return withPg(async (c) =>
@@ -3229,13 +3291,8 @@ async function r052Lab(browser) {
 
 /** 로비 설정 — 미니게임 하나만 · 문제 5 */
 async function onlyMinigame(H, key) {
-  if (!(await H.evaluate("document.querySelector('.mg-check input')?.checked === true"))) {
-    await realClick(H, '.mg-check input');
-    await H.waitFor("document.querySelector('[data-mg-catalog-open]') !== null", 4000);
-  }
-  // ★ R063 — 칩 나열 → 고르기 창(카드 · [확정])
-  const on = await selectMinigames(H, [key]);
-  await setQuestionCount(H, 5);
+  // ★★★ R139 1-I — 옛 체크 · 고르기 창 대신 방 설정 창(문제 5 · 미니게임 켬 · 체크 목록에서 하나만)
+  const on = await mgQuizSettings(H, key);
   record(`★ 설정 — 미니게임 '${key}' 하나만 켬`, on === key, on);
 }
 /** 퀴즈 판 시작 → 3문제를 두 사람이 맞혀 넘긴다 → 미니게임 시작(intro)까지 */
@@ -3408,6 +3465,8 @@ async function r053Lab(browser) {
 async function r053Live(browser, key) {
   const { H, G, roomId } = await r051Room(browser, `n${key.slice(0, 3)}`);
   const num = { minority: 80, oddone: 82, gauge: 83 }[key];
+  // ★★★ R139 1-I — 퀴즈 판 사이 길은 최소 인원을 지킨다(소수파 3명부터 · 옛 연습 길만 2명으로 열었다) → 소켓 손님 한 명(선택지는 그대로 1~2)
+  if (key === 'minority') await socketGuests(roomId, 1, 'n3s');
   await r051Start(H, key);
   await waitPhase(H, 'rules', 12000);
   await sleep(400);
@@ -3657,8 +3716,7 @@ async function r054Stats(browser) {
 // ★★★ R056 — 문제 평가(설문) · 작은 수정 넷 (UICHECK_R056=1 · SHOT_DIR=r056)
 //   R056_BEFORE=1 이면 옛 빌드로 "전" 그림만(골라 하기 가로 스크롤 · 이모티콘 "없어요")
 // =============================================================================
-/** 골라 하기 창 — 가로로 넘치나(창 scrollWidth > clientWidth) · 가장 넓은 칸 */
-const PICK_OVER = "JSON.stringify((() => { const p = document.querySelector('.mg-cat'); if (!p) return null; const items = [...p.querySelectorAll('.mg-cat-card')]; const w = Math.max(...items.map((i) => Math.round(i.scrollWidth))); return { pop: Math.round(p.clientWidth), scroll: Math.round(p.scrollWidth), over: p.scrollWidth - p.clientWidth, widest: w, white: items[0] ? getComputedStyle(items[0]).whiteSpace : null }; })())";
+// ★★★ R139 1-I — PICK_OVER(골라 하기 창 가로 넘침 잣대) 지움: 창이 없어졌다
 /** "없어요" 줄 수 · 너비 */
 const NONE_LINES = "JSON.stringify((() => { const el = [...document.querySelectorAll('.emoji-grid p')].find((p) => p.textContent.trim() === '없어요'); if (!el) return null; const r = document.createRange(); r.selectNodeContents(el); const tops = new Set([...r.getClientRects()].map((x) => Math.round(x.top))); return { lines: tops.size, w: Math.round(el.getBoundingClientRect().width) }; })())";
 async function r056PickerEmoji(H, tag) {
@@ -3671,16 +3729,7 @@ async function r056PickerEmoji(H, tag) {
     }
     await H.evaluate("window.dispatchEvent(new Event('resize'))");
     await sleep(500);
-    if (!(await H.evaluate("document.querySelector('.mg-cat') !== null"))) await realClick(H, '#minigame-pick-btn');
-    await H.waitFor("document.querySelector('.mg-cat') !== null", 5000);
-    await sleep(300);
-    const m = JSON.parse(await H.evaluate(PICK_OVER));
-    await snap(H, `94-${tag}-picker-${nm}`);
-    record(`★★ ${tag === 'before' ? '(전) ' : ''}E-a 골라 하기 ${nm} 가로 스크롤 ${tag === 'before' ? '있음(재현)' : '0'}`, tag === 'before' ? !!m && m.over > 0 : !!m && m.over <= 0, JSON.stringify(m));
-    await H.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
-    await H.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
-    await sleep(300);
-    if (await H.evaluate("document.querySelector('.mg-cat') !== null")) await realClick(H, '#minigame-pick-btn');
+    // ★★★ R139 1-I — E-a 골라 하기 창 가로 스크롤 검사 · 94 그림 지움(창이 없어졌다 · 방 설정 창 넘침은 R138 D 가 본다)
     await sleep(200);
     // 이모티콘 찾기 결과 없음
     await realClick(H, '.emoji-btn');
@@ -3940,7 +3989,8 @@ async function r057Flow(browser) {
   // ★ R063 — 칩 나열 → 고르기 창
   const tapOnly = await selectMinigames(H, ['tap']);
   await sleep(300);
-  const st = JSON.parse(await H.evaluate("JSON.stringify({ count: document.querySelector('.settings .count-input:not(.mg-rounds-input)') !== null, rounds: document.querySelector('.mg-rounds-input')?.value, n: document.querySelector('[data-mg-catalog-open] .mono')?.innerText ?? '', tier: document.querySelector('.settings [data-level]') !== null })"));
+  // ★★★ R139 1-I — n: 옛 고르기 창 버튼 숫자([data-mg-catalog-open] .mono) → 방 설정 요약 칸 값
+  const st =JSON.parse(await H.evaluate("JSON.stringify({ count: document.querySelector('.settings .count-input:not(.mg-rounds-input)') !== null, rounds: document.querySelector('.mg-rounds-input')?.value, n: document.querySelector('[data-sum=\"mg\"] b, [data-mg-sum]')?.innerText ?? '', tier: document.querySelector('.settings [data-level]') !== null })"));
   st.on = tapOnly.split(',');
   record('★★★ A 설정 — 미니게임만이면 문제 수 · 난이도 · 분야 숨김 · 미니게임 수 · 고르기만', !st.count && !st.tier && st.rounds === '2' && st.on.join() === 'tap', JSON.stringify(st));
   await G.waitFor("[...document.querySelectorAll('.settings .chip')].some((c) => c.innerText.trim() === '미니게임만')", 4000);
@@ -4282,19 +4332,12 @@ async function r067BgmAt(H, label) {
 }
 async function r067BgmFlow(browser) {
   r067BgmFlow.rows = [];
-  // ① 연습 1판(로비)
+  // ★★★ R139 1-I — ① 연습 1판(로비 골라 하기) 지움: 연습 길이 없어졌다 · 퀴즈 판 사이 첫 미니게임은 아래 ③ 이 그대로 본다
   const H = await newPage(browser, 'U-bgm', true);
   await H.setViewport(1536, 864);
   await signUp(H, 'ubg', '소리방장');
   await createRoom(H, 'R067 소리');
   await realClick(H, '.stage');
-  await sleep(1500);
-  await realClick(H, '#minigame-pick-btn');
-  await H.waitFor("document.querySelector('.mg-cat') !== null", 3000);
-  const startP = r067BgmAt(H, '① 연습 1판');
-  await pickCard(H, 'tap');
-  await startP;
-  await H.waitFor("document.querySelector('.mg-card') === null", 240000).catch(() => false);
   await sleep(1500);
   // ② 미니게임만 첫 판
   await realClick(H, 'button[data-mode="minigame"]');
@@ -4617,25 +4660,7 @@ async function r068RoomFlow(browser) {
   await H.setViewport(1536, 864);
   record('★★★ R068 #65 ⚙ 제보 탭 — 두 버튼이 창 안(넘침 없음 · 1536 · 2560 · 1280)', Object.values(gear).every((v) => v === true), JSON.stringify(gear));
 
-  // #69 미니게임 고르기 — 아이콘 · 체크 세로 가운데 · 체크 24px · 오른쪽 12px
-  const cat = {};
-  for (const [dev, w, h, touch] of R068_DEVS) {
-    await r068Touch(H, w, h, touch);
-    if (!touch) await H.setViewport(w, h);
-    await r068Show(H, 'button[data-mode="minigame"]');
-    await H.evaluate("document.querySelector('button[data-mode=\"minigame\"]')?.click()");
-    await sleep(300);
-    await r068Show(H, '[data-mg-catalog-open]');
-    if (touch) await tapOn(H, '[data-mg-catalog-open]');
-    else await realClick(H, '[data-mg-catalog-open]');
-    await H.waitFor("document.querySelector('.mg-cat') !== null", 4000).catch(() => false);
-    await sleep(300);
-    cat[dev] = JSON.parse(await H.evaluate("JSON.stringify([...document.querySelectorAll('.mg-cat-card')].slice(0, 4).map((c) => { const r = c.getBoundingClientRect(); const a = c.querySelector('.mg-cat-art').getBoundingClientRect(); const k = c.querySelector('.mg-cat-check')?.getBoundingClientRect(); const mid = (x) => Math.round((x.top + x.bottom) / 2 - (r.top + r.bottom) / 2); const ico = c.querySelector('.mg-cat-art svg')?.getBoundingClientRect(); return { art: mid(a), check: k ? mid(k) : null, size: k ? Math.round(k.width) : null, right: k ? Math.round(r.right - k.right) : null, ico: ico ? [Math.round((ico.left + ico.right) / 2 - (a.left + a.right) / 2), Math.round((ico.top + ico.bottom) / 2 - (a.top + a.bottom) / 2)] : null }; }))"));
-    await snap(H, `353-catalog-${dev}`);
-    await H.evaluate("document.querySelector('.mg-cat .popup-close')?.click()");
-    await sleep(200);
-    await r068HideSets(H);
-  }
+  // ★★★ R139 1-I — #69 고르기 창 카드(아이콘 · 체크 24px) 검사 · 353 그림 지움: 고르기 창(.mg-cat)이 없어졌다(종류는 방 설정 창 체크 목록 · R138 D)
   await r068Touch(H, 1536, 864, false);
   await H.setViewport(1536, 864);
   await r068Show(H, 'button[data-mode="quiz"]');
@@ -4643,7 +4668,6 @@ async function r068RoomFlow(browser) {
   await sleep(300);
   await r068HideSets(H);
   await r068Show(H, 'button[data-topic="korea"]');
-  record('★★★ R068 #69 고르기 — 아이콘 칸 · 체크 칸이 카드 세로 가운데(±2) · 아이콘이 칸 가운데(±1) · 체크 24px · 오른쪽 12px(1536 · 2560 · m390)', Object.values(cat).every((rows) => rows.length === 4 && rows.every((x) => Math.abs(x.art) <= 2 && Math.abs(x.check) <= 2 && x.size === 24 && Math.abs(x.right - 12) <= 1 && x.ico && Math.abs(x.ico[0]) <= 1 && Math.abs(x.ico[1]) <= 1)), JSON.stringify(cat));
 
   // #56 (R069 — 난이도는 셋 중 하나가 되어 끄기가 없다 → 같은 꼴인 분야 버튼으로) — PC 클릭 · m390 터치로 끄기 · 마지막 하나는 이유가 보인다
   const tierState = "JSON.stringify([...document.querySelectorAll('button[data-topic]')].map((b) => { const cs = getComputedStyle(b); return { t: b.dataset.topic, on: b.getAttribute('aria-pressed'), bg: cs.backgroundColor, bd: cs.borderTopColor, fg: cs.color }; }))";
@@ -5035,13 +5059,9 @@ async function r085Flow(browser) {
   await H.waitFor("document.querySelector('.mg-rounds-input') !== null", 4000);
   await H.setInput('.mg-rounds-input', '2');
   await sleep(300);
-  await realClick(H, '[data-mg-catalog-open]');
-  await H.waitFor("document.querySelector('.mg-cat') !== null", 4000).catch(() => false);
-  await sleep(300);
-  const first = await H.evaluate("document.querySelector('.mg-cat-card')?.dataset.key ?? ''");
-  await H.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
-  await H.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
-  await sleep(300);
+  // ★★★ R139 1-I — 맨 앞 칸: 옛 고르기 창 첫 카드 → 방 설정 창 미니게임 체크 목록 첫 칸
+  const first = (await openMgChecklist(H))[0] ?? '';
+  await closeSetSheet(H);
   const picked = await selectMinigames(H, ['ox']);
   await H.evaluate("[...document.querySelectorAll('button')].find((b) => b.innerText.trim() === '게임 시작')?.click()");
   const done = new Set();
@@ -5190,15 +5210,10 @@ async function r084Flow(browser) {
   await sleep(300);
   // ★ R087 — 이 노래 몇 년도는 숨김(hidden) — 옛 검사는 검사 스위치로 그대로
   await H.evaluate('window.__qwShowHidden?.(true)');
-  await realClick(H, '[data-mg-catalog-open]');
-  await H.waitFor("document.querySelector('.mg-cat') !== null", 4000).catch(() => false);
-  await sleep(300);
   // ★ R085 — OX 가 맨 앞에 와서 노래 둘은 OX 다음(ox 를 빼고 앞 둘)
-  const cat = JSON.parse(await H.evaluate("JSON.stringify([...document.querySelectorAll('.mg-cat-card')].filter((c) => c.dataset.key !== 'ox').slice(0, 2).map((c) => c.dataset.key + ':' + (c.querySelector('svg') ? 'icon' : '-')))"));
-  await snap(H, 'catalog-pc');
-  await H.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
-  await H.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
-  await sleep(300);
+  // ★★★ R139 1-I — 옛 고르기 창 카드 → 방 설정 창 체크 목록 순서(목록엔 아이콘이 없어 아이콘 검사 · catalog-pc 그림은 지움)
+  const cat = (await openMgChecklist(H)).filter((k) => k !== 'ox').slice(0, 2);
+  await closeSetSheet(H);
   const picked = await selectMinigames(H, ['song', 'songyear']);
   await H.evaluate("[...document.querySelectorAll('button')].find((b) => b.innerText.trim() === '게임 시작')?.click()");
   const done = new Set();
@@ -5342,7 +5357,8 @@ async function r084Flow(browser) {
   if (!existsSync(path.join(ROOT, 'docs', 'design', process.env.SHOT_DIR ?? 'r084'))) mkdirSync(path.join(ROOT, 'docs', 'design', process.env.SHOT_DIR ?? 'r084'), { recursive: true });
   writeFileSync(path.join(ROOT, 'docs', 'design', process.env.SHOT_DIR ?? 'r084', 'r084.json'), JSON.stringify(rows, null, 1));
   const p = res.play;
-  record('★★ R084 고르기 창 — 맨 앞 노래 맞히기 · 이 노래 몇 년도?(아이콘) · 둘 고름', cat.join() === 'song:icon,songyear:icon' && /song/.test(picked), JSON.stringify({ cat, picked }));
+  // ★★★ R139 1-I — 고르기 창 → 체크 목록(아이콘 조건 뺌)
+  record('★★ R084 고르기 목록 — 맨 앞 노래 맞히기 · 이 노래 몇 년도? · 둘 고름', cat.join() === 'song,songyear' &&/song/.test(picked), JSON.stringify({ cat, picked }));
   record('★★★ R084 규칙 — 아직 안 열린 화면(m360)은 [▶ 듣기] · 누르면 열림(버튼 사라짐) · 이미 조작한 PC 는 버튼 없이 열림 · 볼륨 45(R138 I-1)', Boolean(res.rules && res.rules.g0.listen && res.rules.g0.unlocked === '0' && res.rules.g1.unlocked === '1' && !res.rules.g1.listen && (res.rules.h0.listen || res.rules.h1.unlocked === '1') && res.rules.h0.vol === '45'), JSON.stringify(res.rules).replace(/data:audio[^"]+/g, 'data:…'));
   record('★★★ R084 노래 판 — audio src = previewUrl(PC · m360) · ✗ 오답 · 남의 진행 줄 없음 · ★ R092 안내 "제목 … 한 사람만 +1" · 제목/가수 칸 없음', Boolean(p && p.url && p.a0.h.src === p.url && p.a0.g.src === p.url && p.wrongFb === 'wrong' && !p.submittedLine && /한 사람만 \+1/.test(p.help0.help) && /제목/.test(p.help0.ph) && p.help0.parts === 0), JSON.stringify(p));
   record('★★★ R092 가수 → "가수 말고 제목을 쳐 주세요"(warn 색 · 틀림과 다름) · 곡 계속 · 입력 열림', Boolean(p && p.gFb.fb === 'artist' && /warn/.test(p.gFb.cls) && /가수 말고 제목/.test(p.gFb.text) && p.gFb.input && p.stillPlay === 'play'), JSON.stringify(p?.gFb));
@@ -6431,6 +6447,14 @@ async function r096Flow(browser) {
   await H.waitFor("document.querySelector('[data-song-count]') !== null", 4000).catch(() => false);
   await H.waitFor("document.querySelector('[data-song-avail]')?.innerText.includes('곡 ·')", 6000).catch(() => false);
   await sleep(300);
+  // ★★★ R139 1-I — 분류 · 연대 · 장르는 R135 E 부터 "방 설정" 창 안(요약 칸 [분류] 을 눌러 연다) — 창을 연 채 읽는다
+  const openSongSheet = async (P) => {
+    if (await P.evaluate("document.querySelector('.set-sheet') !== null")) return;
+    await P.evaluate("(document.querySelector('[data-sum=\"song\"]') ?? document.querySelector('[data-sum]'))?.click()");
+    await P.waitFor("document.querySelector('.set-sheet') !== null", 4000).catch(() => false);
+    await sleep(350);
+  };
+  await openSongSheet(H);
   res.settings = JSON.parse(
     await H.evaluate(
       "JSON.stringify({ mode: document.querySelector('[data-mode=\"song\"]')?.getAttribute('aria-pressed'), count: document.querySelector('[data-song-count]')?.value, cats: [...document.querySelectorAll('[data-song-cat]')].map((e) => e.innerText.replace(/\\s+/g, ' ')), decades: [...document.querySelectorAll('[data-song-decade],[data-song-legend]')].map((e) => e.innerText.replace(/\\s+/g, ' ')), genres: [...document.querySelectorAll('[data-song-genre]')].map((e) => e.innerText.replace(/\\s+/g, ' ') + (e.classList.contains('song-set-empty') ? '(흐림)' : '')), avail: document.querySelector('[data-song-avail]')?.innerText ?? '', mgRow: !!document.querySelector('.mg-set-row'), qRow: !!document.querySelector('.level-row') })",
@@ -6439,6 +6463,7 @@ async function r096Flow(browser) {
   await snap(H, 'settings-pc');
   await G.waitFor("document.querySelector('[data-song-avail]') !== null", 4000).catch(() => false);
   await sleep(500);
+  await openSongSheet(G);
   res.mobileSettings = { over: await over(G), genres: await G.evaluate("document.querySelectorAll('[data-song-genre]').length") };
   await snap(G, 'settings-guest-m360');
   // 분류에서 한국을 끄면 장르 줄이 사라진다 → 다시 켬
@@ -6446,6 +6471,9 @@ async function r096Flow(browser) {
   await sleep(400);
   res.settings.noKrGenres = await H.evaluate("document.querySelectorAll('[data-song-genre]').length");
   await realClick(H, '[data-song-cat="kr"]');
+  await sleep(300);
+  await H.evaluate("document.querySelector('.set-sheet .sheet-close')?.click()");
+  await G.evaluate("document.querySelector('.set-sheet .sheet-close')?.click()");
   await sleep(300);
   await realClick(H, '[data-song-count-preset="5"]');
   await sleep(300);
@@ -6581,7 +6609,8 @@ async function r096Flow(browser) {
   const vOk = (v) => v && v.opaque && v.covers;
   record('★★★ R099 가림막 비침 0 — 칠한 색 알파 없음 · 표지 칸 전부 덮음(0% PC · m360 · 30% · 사무실 · 밤 · 확대 125% · 줄인 움직임 · 다음 곡 첫 순간)', [res.veil?.p0, res.veil?.g0, res.veil?.p30?.v, res.veil?.office, res.veil?.night, res.veil?.zoom125, res.veil?.reduced, res.veil?.next?.v].every(vOk) && res.veil.p30.h.p >= 0.29 && res.veil.p30.h.p <= 0.45 && !!res.veil.next.first && !res.veil.next.first.same && res.veil.next.first.p < 0.1 && Math.abs(res.veil.next.first.cssP - res.veil.next.first.p) < 0.02 && res.veil.next.first.done === false, JSON.stringify(res.veil));
   record('★★ R096 넘기기 — 표지 전부 공개 · 강조 없음 · "투표로 넘겼습니다"', Boolean(res.skip?.h && res.skip.h.p === 1 && !res.skip.h.won && /넘겼/.test(res.skip.winner)), JSON.stringify(res.skip));
-  record('★★★ R096 결과 — 순위 3 · 곡 목록 5(제목 공개) · 노래 멈춤', Boolean(res.result && res.result.rank === 3 && res.result.songs === 5 && res.result.titles.every((t) => t && t !== '(중단된 곡)')), JSON.stringify(res.result));
+  // ★★★ R139 1-I — 1-F(찬종 12-04 "결과 발표 때 노래 정보는 안나와도 되고 순위표만") — 곡 목록 0
+  record('★★★ R096 → R139 1-F 결과 — 순위 3 · 곡 목록 없음(순위표만) · 노래 멈춤', Boolean(res.result && res.result.rank === 3 && res.result.songs === 0 && res.result.titles.length === 0), JSON.stringify(res.result));
   record('★★ R096 Apple 표기 0(설정 · 공개 · 결과) · m360 넘침 0', res.apple.every(([, a]) => !a) && res.themes.every(([, o]) => o <= 1), JSON.stringify({ apple: res.apple, t: res.themes }));
   S.disconnect();
 }
@@ -7014,13 +7043,12 @@ async function r087Flow(browser) {
   await sleep(500);
   const one = await J(H, "({ v: document.querySelector('.mg-rounds-input')?.value ?? '', min: document.querySelector('.mg-rounds-input')?.min ?? '' })");
   one.g = await G.evaluate("[...document.querySelectorAll('.set-value')].map((e) => e.innerText).join('|')");
-  await realClick(H, '[data-mg-catalog-open]');
-  await H.waitFor("document.querySelector('.mg-cat') !== null", 4000).catch(() => false);
-  await sleep(300);
-  const cat = await J(H, "({ keys: [...document.querySelectorAll('.mg-cat-card')].map((c) => c.dataset.key), count: document.querySelector('.mg-cat-count')?.innerText ?? '' })");
-  await snap(H, 'catalog-pc');
-  await H.key('Escape');
-  await sleep(300);
+  // ★★★ R139 1-I — 옛 카탈로그(고르기 창) → 방 설정 창 미니게임 체크 목록(숨김 보기 스위치를 끄고 읽는다 · 그림 catalog-pc → mgset-pc)
+  await H.evaluate('window.__qwShowHidden?.(false)');
+  await sleep(200);
+  const cat = { keys: await openMgChecklist(H), count: await H.evaluate("document.querySelector('[data-mg-sum]')?.innerText ?? ''") };
+  await snap(H, 'mgset-pc');
+  await closeSetSheet(H);
   note('미니게임 수 1 · 카탈로그', { one, cat });
 
   // ── ② OX · 순서대로 · 노래 (미니게임만 3개 — 하나씩)
@@ -9243,8 +9271,8 @@ async function r074BottomFlow(browser) {
     ['logout', async () => { await openBy('.prefs-toggle', '설정'); await H.evaluate("[...document.querySelectorAll('button')].find((b) => b.innerText.trim() === '로그아웃' && b.getClientRects().length)?.click()"); await sleep(350); }],
     ['photo', async () => { await openBy('#rename-btn', '프로필'); await H.evaluate("document.querySelector('button.profile-photo')?.click()"); await sleep(350); }],
     ['photo-delete', async () => { await openBy('#rename-btn', '프로필'); await H.evaluate("document.querySelector('button.profile-photo')?.click()"); await sleep(250); await H.evaluate("[...document.querySelectorAll('[role=menuitem]')].find((b) => /삭제/.test(b.innerText))?.click()"); await sleep(300); }],
-    ['minigame-pick', async () => { await H.evaluate("[...document.querySelectorAll('button')].find((b) => /골라 하기/.test(b.innerText) && b.getClientRects().length)?.click()"); await sleep(500); }],
-    ['minigame-catalog', async () => { if (!(await H.evaluate("document.querySelector('.mg-check input')?.checked === true"))) await H.evaluate("document.querySelector('.mg-check input')?.click()"); await sleep(250); await H.evaluate("document.querySelector('[data-mg-catalog-open]')?.click()"); await sleep(450); }],
+    // ★★★ R139 1-I — minigame-pick(골라 하기 창) 지움 · minigame-catalog(고르기 창) → 방 설정 창 미니게임 체크 목록
+    ['minigame-settings', async () => { await openMgChecklist(H); await sleep(250); }],
     ['kick', async () => { await H.evaluate("document.querySelector('.seat-card.pickable:not(.mine)')?.click()"); await sleep(400); }],
     ['person-card', async () => { await H.evaluate("document.querySelector('.seat-card.mine .avatar, .seat-card.mine .seat-top img, .seat-card.mine .seat-top .av')?.click()"); await sleep(400); }],
     ['stats', async () => { await openBy('#rename-btn', '프로필'); await H.evaluate("document.querySelector('.stats-open')?.click()"); await sleep(400); }],
@@ -10525,29 +10553,33 @@ async function r066Flow(browser) {
   // ── C1 · C2 방장이 미니게임을 고르는 동안 손님 화면 — 이름 줄 · 열린 창이 바로 따라감 · 생략 없음
   await realClick(H, 'button[data-mode="minigame"]');
   await H.waitFor("document.querySelector('.mg-rounds-input') !== null", 4000);
-  await realClick(G, '[data-mg-catalog-open]');
-  await G.waitFor("document.querySelector('.mg-cat') !== null", 4000);
-  const before = await G.evaluate("document.querySelector('.mg-cat-count')?.innerText ?? ''");
+  // ★★★ R139 1-I — 손님이 여는 창: 옛 고르기 창(.mg-cat · 3/17 · 카드 .on · 버튼 title) → 방 설정 창(보기)의 미니게임 체크 목록 · "N개 고름" · 종류 칸 title 에 이름
+  const gOpen = async () => {
+    await G.evaluate("document.querySelector('[data-sum]')?.click()");
+    await G.waitFor("document.querySelector('.set-sheet') !== null", 4000).catch(() => false);
+    await sleep(400);
+  };
+  await gOpen();
+  const before = await G.evaluate("document.querySelector('[data-mg-sum]')?.innerText ?? ''");
   await selectMinigames(H, ['angle', 'photo', 'balance']);
   await sleep(600);
-  const after = JSON.parse(await G.evaluate("JSON.stringify({ count: document.querySelector('.mg-cat-count')?.innerText ?? '', on: [...document.querySelectorAll('.mg-cat-card.on')].map((c) => c.dataset.key) })"));
-  // ★ R077 (D-327) — 이름 한 줄(D-281)은 없앴다 → 손님 "미니게임 보기" 버튼 title 에 이름 전체 · 줄 요소는 없어야
-  const names = await G.evaluate("(document.querySelector('[data-mg-names]') ? 'LINE ' : '') + (document.querySelector('[data-mg-catalog-open]')?.title ?? '')");
-  const ell = { pc: JSON.parse(await G.evaluate(NO_ELLIPSIS('.mg-cat'))) };
-  await snap(G, '181-catalog-guest-1536');
-  await auditAt(G, 'catalog-guest@1536');
-  await G.key('Escape');
+  const after = JSON.parse(await G.evaluate("JSON.stringify({ count: document.querySelector('[data-mg-sum]')?.innerText ?? '', on: [...document.querySelectorAll('[data-mg-list] [data-mg-key]')].filter((c) => c.checked).map((c) => c.dataset.mgKey) })"));
+  // ★ R077 (D-327) — 이름 한 줄(D-281)은 없앴다 → 이름 전체는 title 에 · 줄 요소는 없어야
+  const names = await G.evaluate("(document.querySelector('[data-mg-names]') ? 'LINE ' : '') + (document.querySelector('[data-mg-sum]')?.title ?? '')");
+  const ell = { pc: JSON.parse(await G.evaluate(NO_ELLIPSIS('.set-sheet'))) };
+  await snap(G, '181-mgset-guest-1536');
+  await auditAt(G, 'mgset-guest@1536');
+  await closeSetSheet(G);
   await touchDevice(G, 390, 844);
   await sleep(400);
-  await tapOn(G, '[data-mg-catalog-open]');
-  await G.waitFor("document.querySelector('.mg-cat') !== null", 4000);
-  ell.m = JSON.parse(await G.evaluate(NO_ELLIPSIS('.mg-cat')));
-  await snap(G, '181-catalog-guest-m390');
-  await auditAt(G, 'catalog-guest@m390');
-  await G.evaluate("document.querySelector('.mg-cat .popup-close')?.click()");
+  await gOpen();
+  ell.m = JSON.parse(await G.evaluate(NO_ELLIPSIS('.set-sheet')));
+  await snap(G, '181-mgset-guest-m390');
+  await auditAt(G, 'mgset-guest@m390');
+  await closeSetSheet(G);
   await touchDevice(G, 390, 844, false);
   await G.setViewport(1536, 864);
-  record('★★★ R066 C1 · C2 손님 — 방장이 고르는 대로 열린 창(3/17 · 켜진 셋)이 바로 · 버튼 title 에 이름(R077 — 이름 줄 없음) · 고르기 창은 생략(…) 없음(PC · m390)', /3\/17/.test(after.count) && after.on.length === 3 && !names.startsWith('LINE') && /각도|사진|균형/.test(names) && ell.pc.length === 0 && ell.m.length === 0, JSON.stringify({ before, after, names, ell }));
+  record('★★★ R066 C1 · C2 손님 — 방장이 고르는 대로 열린 방 설정 창(3개 고름 · 켜진 셋)이 바로 · 종류 칸 title 에 이름(R077 — 이름 줄 없음) · 생략(…) 없음(PC · m390)', /3개/.test(after.count) && after.on.length === 3 && !names.startsWith('LINE') && /각도|사진|균형/.test(names) && ell.pc.length === 0 && ell.m.length === 0, JSON.stringify({ before, after, names, ell }));
 
   // ── D1 ⓘ 안내 탭 넷
   await openGearTab(H, 'info'); // ★ R067 — ⓘ 는 ⚙ 의 안내 탭
@@ -10948,7 +10980,8 @@ async function r064Flow(browser) {
   if (true) await touchDevice(L, 390, 844, false);
   // 화면 — 방 대기실(방장 H): 고르기 창 · 제보 창 · 이모티콘 창 / 첫 화면(L): 전체 업적
   await H.evaluate("[...document.querySelectorAll('button')].find((b) => b.innerText.trim() === '로비로')?.click()");
-  await H.waitFor("document.querySelector('[data-mg-catalog-open]') !== null", 10000);
+  // ★★★ R139 1-I — 로비 돌아옴 표시: 옛 고르기 창 버튼 → 방 설정 요약 칸
+  await H.waitFor("document.querySelector('[data-sum]') !== null", 10000);
   await realClick(H, 'button[data-mode="minigame"]');
   await sleep(300);
   const SURF = [...R064_PC, { w: 390, h: 844, m: true }];
@@ -10957,14 +10990,13 @@ async function r064Flow(browser) {
     else await H.setViewport(z.w, z.h);
     await sleep(300);
     const tag = `${z.w}x${z.h}`;
-    // 고르기 창
-    await H.evaluate("document.querySelector('[data-mg-catalog-open]')?.click()");
-    await H.waitFor("document.querySelector('.mg-catalog') !== null", 4000).catch(() => false);
+    // ★★★ R139 1-I — 옛 고르기 창(.mg-catalog) 감사 · 154 그림 → 방 설정 창 미니게임 체크 목록(mgset)
+    await openMgChecklist(H);
     await sleep(350);
-    if (z.w === 2560) await snap(H, '154-catalog-2560');
-    if (z.m) await snap(H, '154-catalog-m390');
-    await auditAt(H, `catalog@${tag}`);
-    await H.key('Escape');
+    if (z.w === 2560) await snap(H, '154-mgset-2560');
+    if (z.m) await snap(H, '154-mgset-m390');
+    await auditAt(H, `mgset@${tag}`);
+    await closeSetSheet(H);
     await sleep(250);
     // 제보 창
     if (!z.m) {
@@ -11065,24 +11097,7 @@ async function r063Flow(browser) {
   await snap(G, '131-report-menu-m390');
   await pressKey(G, 'Escape', 'Escape', 27);
   record('★★★ A 제보 — PC ⚙ 의 "제보" 탭(R067) · 모바일은 ☰ 메뉴만 · 떠 있는 🐞 없음 · 대기실은 맥락 줄 숨김 · placeholder 한 줄', a1.btn && !a1.float && g1.menu && !g1.barBtn && !g1.float && ctxHidden && ph === '무엇이 이상했나요?', JSON.stringify({ a1, g1, ctxHidden, ph }));
-  // ── C 미니게임 고르기 창
-  if (!(await H.evaluate("document.querySelector('.mg-check input')?.checked === true"))) await realClick(H, '.mg-check input');
-  await H.waitFor("document.querySelector('[data-mg-catalog-open]') !== null", 4000);
-  await realClick(H, '[data-mg-catalog-open]');
-  await H.waitFor("document.querySelector('.mg-cat') !== null", 3000);
-  await sleep(300);
-  const CAT = "JSON.stringify((() => { const m = document.querySelector('.mg-cat'); const l = m.querySelector('.mg-cat-list'); const f = m.querySelector('.mg-cat-foot').getBoundingClientRect(); const r = m.getBoundingClientRect(); return { cards: m.querySelectorAll('.mg-cat-card').length, ex: m.querySelectorAll('.mg-cat-ex').length, page: document.documentElement.scrollHeight - innerHeight, inner: l.scrollHeight > l.clientHeight, top: Math.round(r.top), footIn: f.bottom <= innerHeight, confirm: !!m.querySelector('[data-mg-confirm]'), nth: /이번 판/.test(document.body.innerText) }; })())";
-  const c1 = JSON.parse(await H.evaluate(CAT));
-  await snap(H, '132-mg-catalog-pc');
-  await pressKey(H, 'Escape', 'Escape', 27);
-  await G.waitFor("document.querySelector('[data-mg-catalog-open]') !== null", 4000);
-  await tapOn(G, '[data-mg-catalog-open]');
-  await G.waitFor("document.querySelector('.mg-cat') !== null", 3000);
-  await sleep(300);
-  const c2 = JSON.parse(await G.evaluate(CAT));
-  await snap(G, '133-mg-catalog-m390');
-  await pressKey(G, 'Escape', 'Escape', 27);
-  record('★★★ C 고르기 창 — 카드 17 · 예시 6(R068 사진 연도) · 창 안에서만 스크롤(페이지 0) · 꼬리 보임 · 방장 [확정] · 손님은 보기만 · "이번 판 N번" 없음', c1.cards === 17 && c1.ex === 6 && c1.page <= 0 && c1.footIn && c1.top >= 0 && c1.confirm && !c1.nth && c2.cards === 17 && c2.page <= 0 && c2.footIn && !c2.confirm && c2.inner, JSON.stringify({ c1, c2 }));
+  // ★★★ R139 1-I — C 고르기 창(카드 17 · 예시 · [확정] · 손님 보기) 검사 · 132 · 133 그림 지움: 고르기 창(.mg-cat)이 없어졌다(방 설정 창 체크 목록은 R138 D 가 본다)
   // ── G④ 프로필 카드 하나(사람 → 사진 · 업적 + 친구 · 강퇴 · 차단)
   const gId = await withPg(async (c) => String((await c.query(`SELECT id FROM accounts WHERE login_id = $1`, [`${ACCOUNT_PREFIX}_og`])).rows[0].id));
   const hId = await withPg(async (c) => String((await c.query(`SELECT id FROM accounts WHERE login_id = $1`, [`${ACCOUNT_PREFIX}_oh`])).rows[0].id));
@@ -11715,23 +11730,24 @@ async function minigameLive(browser) {
   }
   await setTheme(N, 'night');
   await sleep(600);
-  // 설정 줄 — 미니게임 포함 체크
-  await realClick(H, '.mg-check input');
-  await H.waitFor("document.querySelector('.mg-check input')?.checked === true && document.querySelectorAll('.mg-set-row [data-minigame]').length === 6", 4000);
+  // ★★★ R139 1-I — 옛 "미니게임 포함" 체크 줄(R050 · .mg-check)은 R135 E · R138 D 가 방 설정 창 스위치 + 요약 칸으로 바꿨다 → 새 길로
+  await H.evaluate("document.querySelector('[data-sum=\"mg\"]')?.click()");
+  await H.waitFor("document.querySelector('.set-sheet') !== null", 4000);
+  await sleep(350);
+  if (!(await H.evaluate("document.querySelector('[data-mg-all]') !== null"))) await H.evaluate("document.querySelector('.mg-set-row input[role=switch]')?.click()");
+  await H.waitFor("document.querySelector('[data-mg-all]') !== null", 4000);
   await sleep(300);
   await snap(H, '40-lobby-minigame-setting-pc');
-  record('★★ D 로비 설정 — "미니게임 포함" 체크 → 손님 화면에도 "포함"', await G.waitFor("[...document.querySelectorAll('.mg-set-row .chip')].some((c) => c.innerText === '포함')", 4000));
+  await H.evaluate("document.querySelector('.set-sheet .sheet-close')?.click()");
+  await sleep(300);
+  record('★★ D 로비 설정 — 미니게임 켬 → 손님 요약 칸에도 "켬"', await G.waitFor("(document.querySelector('[data-sum=\"mg\"] b')?.innerText ?? '') !== '끔'", 4000));
   const fit = await H.evaluate("document.documentElement.scrollHeight <= innerHeight + 1");
   record('★★ D 로비 PC 1280×720 — 미니게임 줄이 생겨도 한 화면(스크롤 없음)', fit);
   await snap(G, '40-lobby-minigame-setting-m390');
-  // 골라 하기 팝업
-  await realClick(H, '#minigame-pick-btn');
-  await H.waitFor("document.querySelector('.mg-cat') !== null", 3000);
-  await snap(H, '41-lobby-minigame-pick-pc');
-  record('★ D 골라 하기 — 손님에게는 버튼이 없다', await G.evaluate("document.querySelector('#minigame-pick-btn') === null"));
+  // ★★★ R139 1-I — 골라 하기 팝업 그림(41) · "손님에게는 골라 하기 버튼이 없다" 지움: 골라 하기가 없어졌다
 
-  // 케이크
-  await pickCard(H, 'cake');
+  // 케이크 — ★★★ R139 1-I — 골라 하기 창 카드 대신 퀴즈 판 사이로 연다(startMgViaQuiz)
+  await startMgViaQuiz(H, 'cake');
   const pages = [
     ['pc', H],
     ['pc1920-night', N],
@@ -11781,12 +11797,11 @@ async function minigameLive(browser) {
   await waitPhase(H, 'final', 120000);
   await sleep(800);
   await snapAll('final');
-  record('★★ E 최종 결과 — 연습이라 보상 칸 "연습"', (await H.evaluate("[...document.querySelectorAll('.mg-final .mg-reward')].every((e) => e.innerText === '연습')")) === true);
+  // ★★★ R139 1-I — "연습이라 보상 칸 '연습'" · "연습이 끝나면 로비로" 지움: 연습 판이 없어졌다(퀴즈 판 사이 미니게임 뒤엔 퀴즈가 이어진다)
   await waitPhase(H, 'outro', 30000);
   await sleep(300);
   await snap(H, '42-cake-outro-pc');
-  await H.waitFor("document.querySelector('.mg-card') === null && document.querySelector('.lobby-card') !== null", 15000);
-  record('★★ D 연습이 끝나면 로비로 (모두)', await G.waitFor("document.querySelector('.lobby-card') !== null", 5000));
+  await H.waitFor("document.querySelector('.mg-card') === null", 15000).catch(() => false);
   const cakeDb = await withPg(async (c) =>
     (
       await c.query(
@@ -11809,10 +11824,9 @@ async function minigameLive(browser) {
       cakeDb.find((r) => r.login_id.endsWith('_mf'))?.submitted === false,
     JSON.stringify(cakeDb));
 
-  // 균형
-  await realClick(H, '#minigame-pick-btn');
-  await H.waitFor("document.querySelector('.mg-cat') !== null", 3000);
-  await pickCard(H, 'balance');
+  // 균형 — ★★★ R139 1-I — 케이크 뒤 남은 문제를 넘겨 로비로 → 퀴즈 판 사이로 다시 연다(옛 골라 하기 창 카드 대신)
+  await quizToLobby(H);
+  await startMgViaQuiz(H, 'balance');
   const snapB = async (name) => {
     for (const [n, p] of pages) await snap(p, `43-balance-${name}-${n}`);
   };
