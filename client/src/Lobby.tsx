@@ -107,7 +107,8 @@ const FIT_CHAT_LINES = 6;
 const KEYBOARD_DROP_STATES = new Set(['GAME_RESULT', 'LOBBY', 'PAUSED']);
 /** ★ R075 (D-325) — 키보드가 올라온 동안 방을 보이는 영역(visualViewport)에 맞추는 상태(판 중) — 로비 · 결과는 옛 꼴(화면 스크롤) */
 // ★★★ R138 N — 라이어도(휴대폰 · 키보드가 떠도 할 일 칸이 키보드 바로 위 · 단계 줄 · 남은 시간은 위에)
-const KB_FIT_STATES = new Set(['QUESTION_ACTIVE', 'QUESTION_RESOLVED', 'LIAR', 'DRAW']); // ★ R138 O — 캐치마인드도(그림판이 줄어 키보드 위에 다 보임)
+// ★★★ R141 B (찬종 12-06 "문제 먼저" — docs/27 §1 · D-325 의 "로비 · 결과는 옛 꼴(화면 스크롤 하나)"를 바꿈) — 방 대기 · 카운트다운 · 결과도 같은 길(입력칸이 보이는 영역 안 · 화면 스크롤 0)
+const KB_FIT_STATES = new Set(['LOBBY', 'COUNTDOWN', 'QUESTION_ACTIVE', 'QUESTION_RESOLVED', 'GAME_RESULT', 'LIAR', 'DRAW']); // ★ R138 O — 캐치마인드도(그림판이 줄어 키보드 위에 다 보임)
 
 /** ★ R090 — 라이어 · 캐치마인드에서 제시어 주제를 하나도 안 골랐나(명시 목록이 빔) */
 function topicPickEmpty(st: { mode?: string; liarTopics?: string[] | null; drawTopics?: string[] | null }): boolean {
@@ -697,7 +698,8 @@ export default function Lobby({
       const over = kbFit
         ? () => {
             // 문제 카드는 남는 높이까지 줄고 안이 넘치면 카드 안 스크롤(styles R075) — 글자를 줄여 그 넘침부터 없앤다
-            const card = room.querySelector('.center-main > .question-card');
+            // ★★★ R141 B — 방 대기 · 결과 카드도(같은 길) · 문제 카드는 문제 글 칸만 줄어 그 칸 안에서 스크롤 — 카드 자체 넘침 · 문제 글 넘침 둘 다 본다
+            const card = room.querySelector('.center-main > .question-card, .center-main > .lobby-card, .center-main > .result-card, .center-main > .card');
             const chat = room.querySelector('.chat-card');
             const pad = parseFloat(getComputedStyle(room).paddingBottom) || 0;
             const inCard = card ? card.scrollHeight - card.clientHeight : 0;

@@ -9047,6 +9047,52 @@ button.preset.shake {
 :where(.ui-mobile) .room.kb-fit .chat-log {
   min-height: 0;
 }
+/* ★★★ R141 B (찬종 12-06 "문제 먼저" · docs/27 §1) — 키보드가 뜬 동안: 문제 · 힌트 · 입력칸이 다 보이는 것이 먼저 · 채팅 기록은 남는 만큼(0줄도 됨)
+   ① 원인(R140 E-2 사진 · 360×340): 문제 카드가 남는 높이까지 줄 때 카드 안 덩어리도 같이 줄었다 — .q-hints { min-height: 0 }(R039 잠긴 힌트 칸) 이라
+     힌트 칸이 0 까지 눌리고 아래 [넘기기] 줄(.q-foot)이 그 위에 겹쳐 그려졌다. → 키보드가 뜬 동안 카드 안 덩어리는 줄지 않고(제 높이) ·
+     문제 글(.q-text) · 정답 공개(.reveal)만 줄어 **그 칸 안에서** 스크롤한다(화면 · 카드 전체 스크롤 없음 · 글자는 줄이지 않음).
+   줄이는 차례: 여백(카드 안쪽 · 덩어리 사이 토큰) → 채팅 기록(0줄까지 — 채팅 칸이 flex 로 먼저 내준다) → 문제 글 칸 안 스크롤.
+   ② 방 대기 · 결과도 같은 kb-fit 길(Lobby KB_FIT_STATES) — 카드는 남는 높이까지 · 넘치면 카드 안 스크롤.
+   ③ 채팅 기록이 0줄이면 빈 테두리 상자를 감춘다(자리만 차지하는 빈 칸 없음) — 기록 칸 높이를 재는 칸(container) */
+:where(.ui-mobile) .room.kb-fit {
+  --gap-block: 6px;
+  --pad-card: 10px;
+}
+:where(.ui-mobile) .room.kb-fit .center-main > .question-card > :not(.q-text, .reveal) {
+  flex-shrink: 0;
+}
+:where(.ui-mobile) .room.kb-fit .center-main > .question-card > :is(.q-text, .reveal) {
+  flex: 0 1 auto;
+  min-height: 2.6em;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+:where(.ui-mobile) .room.kb-fit .center-main > .question-card {
+  overflow-y: hidden;
+}
+:where(.ui-mobile) .room.kb-fit .center-main > :is(.lobby-card, .card:not(.question-card, .liar-card)) {
+  flex: 0 1 auto;
+  min-height: 0;
+  margin-bottom: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+:where(.ui-mobile) .room.kb-fit .chat-wrap {
+  container-type: size;
+  container-name: kbchat;
+}
+@container kbchat (max-height: 44px) {
+  .room.kb-fit .chat-log { visibility: hidden; }
+}
+/* 노래 판 — 키보드가 뜬 낮은 화면(가운데 칸 450 아래 · 아이폰 SE · 갤럭시 S25 에 키보드)에서는 표지를 접는다(꾸밈 · 듣기 단추 · 소리 띠 · 힌트 · 입력칸이 먼저 —
+   R141 재기: 360×340 · 360×380 에서 표지 136px 때문에 힌트 · [넘기기]가 카드 밖으로 밀렸다) */
+:where(.ui-mobile) .room.kb-fit .center {
+  container-type: size;
+  container-name: kbcenter;
+}
+@container kbcenter (max-height: 450px) {
+  .room.kb-fit .question-card .song-cover { display: none; }
+}
 /* ★ R075 (D-325 ③) — 글자 하한(75%) + 채팅 150px 에서도 넘치면(가장 긴 해설 · 360) 채팅 칸 = 입력창 + 한 줄 */
 :where(.ui-mobile) .room.squeeze2 .chat-card {
   min-height: 96px;
