@@ -64,8 +64,10 @@ export default function Prefs({ variant = 'footer', onLogout, tabs = false }: Pr
   const tabbed = tabs && variant === 'gear' && !mobile;
   // ★★★ R135 G (PC) — 방장이면 "방 관리" 탭(휴대폰 ☰ 의 방 관리 묶음과 같은 줄 · 같은 차례)
   const manage = useManageCtx();
-  const gearTabs = manage ? [{ id: 'manage' as GearTab, label: '방 관리' }, ...GEAR_TABS] : GEAR_TABS;
-  const tab: GearTab = tabbed ? (gearTab === 'manage' && !manage ? 'settings' : gearTab) : 'settings';
+  // ★★★ R139 1-G — 방 관리는 로비 [방 관리] 단추로 옮겼다 · ⚙ 에는 판 중 "게임 종료"만(판 화면에서 닿을 곳)
+  const manageHere = manage?.inGame === true;
+  const gearTabs = manageHere ? [{ id: 'manage' as GearTab, label: '게임' }, ...GEAR_TABS] : GEAR_TABS;
+  const tab: GearTab = tabbed ? (gearTab === 'manage' && !manageHere ? 'settings' : gearTab) : 'settings';
   // ★ R041 — 팝업은 한 번에 하나 (popup.ts). 방 밖(footer)도 같은 규칙
   const [open, setOpen] = usePopup('prefs');
   const [theme, setThemeState] = useState<ThemeId>(getTheme());
@@ -182,7 +184,7 @@ export default function Prefs({ variant = 'footer', onLogout, tabs = false }: Pr
             )
           }
         >
-          {tab === 'manage' && <ManageRows />}
+          {tab === 'manage' && <ManageRows endOnly />}
           {tab === 'info' && <InfoText />}
           {tab === 'report' && <ReportPick />}
           {tab === 'settings' && (

@@ -303,7 +303,8 @@ export async function gongbangFlow(ctx) {
   // [9] 방장 — ★★★ R135 G: 정원 · 잠금 = ☰(휴대폰) · ⚙(PC) → 방 관리 → 작은 창 · 참여자 창은 사람 목록 + 제목 "참여자 n / 정원" · 자물쇠
   await H.setViewport(360, 740);
   await sleep(400);
-  await realClick(H, '#menu-btn');
+  // ★★★ R139 1-G — 방 관리 = 로비 [방 설정] 요약 칸 옆 [방 관리] 단추(☰ · ⚙ 에서 옮김)
+  await realClick(H, '[data-room-manage]');
   await waitSel(H, '[data-manage="lock"]');
   const lockVal = await ev(H, "document.querySelector('[data-manage=\"lock\"] .manage-val')?.innerText.trim() ?? ''");
   record('★ R117 → R135 방 관리(방장 ☰) — 방 잠금 줄에 비밀번호 보임', lockVal.includes('2580'), lockVal);
@@ -332,9 +333,7 @@ export async function gongbangFlow(ctx) {
   const lockNote = await has(H, '[data-invite-lock-note]');
   record('★ R117 → R135 초대 창(PC) — 잠긴 방 한 줄 · 정원/잠금 칸 없음', lockNote && !(await has(H, '.invite-pop [data-manage]')), '');
   await press(H, 'Escape');
-  await realClick(H, '[data-gear-btn]');
-  await sleep(300);
-  await realClick(H, '[data-gear-tab="manage"]');
+  await realClick(H, '[data-room-manage]');
   await waitSel(H, '[data-manage="cap"]');
   for (const t of THEMES) {
     await setTheme(H, t);
@@ -351,14 +350,8 @@ export async function gongbangFlow(ctx) {
 
   // ★★★ R135 D-3 · G — 모드 바꾸기 창은 방 관리 "방 종류 ›"에서 연다(휴대폰 ☰ · PC ⚙ 탭)
   const openMode = async (p) => {
-    const mobile = await ev(p, "document.documentElement.classList.contains('ui-mobile')");
-    if (mobile === true || mobile === 'true') {
-      await realClick(p, '#menu-btn');
-    } else {
-      await realClick(p, '[data-gear-btn]');
-      await sleep(300);
-      await realClick(p, '[data-gear-tab="manage"]');
-    }
+    // ★★★ R139 1-G — PC · 휴대폰 같은 자리: 로비 [방 관리]
+    await realClick(p, '[data-room-manage]');
     await waitSel(p, '[data-manage="kind"]');
     await realClick(p, '[data-manage="kind"]');
   };

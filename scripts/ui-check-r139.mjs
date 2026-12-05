@@ -553,6 +553,75 @@ async function partF(ctx) {
   H.close();
 }
 
+// 1-G 방 관리 — 로비 [방 설정] 요약 칸 옆 [방 관리](방장만) · 창(PC 가운데 · 휴대폰 아래 끝) · ⚙ · ☰ 에서 빠짐
+async function partG(ctx) {
+  const { browser, BASE, ROOT, sleep, record, newPage, signUp, touchDevice, snap } = ctx;
+  const { gbRoom } = await import('./ui-check-r138.mjs');
+  const rows = ['| 크기 | 누구 | 단추 | 칸 높이(형제) | 줄 넘침 | 창 자리 | 창 줄 | 스크롤 |', '|---|---|---|---|---|---|---|---|'];
+  const H = await newPage(browser, 'r139g', true);
+  await touchDevice(H, 1280, 720, false);
+  await signUp(H, 'r139g', `관리방장${Date.now().toString(36).slice(-3)}`);
+  const code = await gbRoom(ctx, H, 'R139 G 방 관리');
+  const G = await newPage(browser, 'r139g2', true);
+  await touchDevice(G, 1280, 720, false);
+  await signUp(G, 'r139g2', `손님${Date.now().toString(36).slice(-3)}`);
+  await G.goto(`${BASE}/r/${code}`);
+  await G.waitFor("document.querySelector('.stage') !== null", 10000);
+  await sleep(800);
+  const M = `JSON.stringify((() => { const b = document.querySelector('[data-room-manage]'); const cells = [...document.querySelectorAll('[data-sum-cells] > button')]; const box = document.querySelector('[data-sum-cells]'); const hs = cells.map((c) => Math.round(c.getBoundingClientRect().height)); const clipped = cells.filter((c) => { const v = c.querySelector('b'); return v && v.scrollWidth > v.clientWidth + 1; }).length; return { has: !!b, h: b ? Math.round(b.getBoundingClientRect().height) : null, hs, over: box ? box.scrollWidth - box.clientWidth : null, clipped }; })())`;
+  for (const sz of [{ w: 1280, h: 720, n: 'pc', m: false }, { w: 1536, h: 864, n: 'lap', m: false }, { w: 360, h: 600, n: 'm360s', m: true }, { w: 360, h: 640, n: 'm360g', m: true }, { w: 390, h: 844, n: 'm390', m: true }]) {
+    for (const [who, P] of [['방장', H], ['손님', G]]) {
+      await touchDevice(P, sz.w, sz.h, sz.m);
+      await sleep(500);
+      const m = JSON.parse(await P.evaluate(M));
+      const sc = JSON.parse(await P.evaluate(SCROLL_JS));
+      let win = '—', wrows = '—';
+      if (who === '방장') {
+        const eq = m.hs.every((x) => Math.abs(x - m.hs[0]) <= 1);
+        record(`★★★ R139 1-G 방장 — 요약 칸 끝 [방 관리] · 형제와 같은 높이 · ≥ 44 · 줄 넘침 0 ${sz.n}`, m.has && eq && m.h >= 44 && m.over <= 0 && m.clipped === 0, JSON.stringify(m));
+        await snap(P, `g-host-${TAG()}-${sz.w}x${sz.h}`);
+        await P.evaluate("document.querySelector('[data-room-manage]')?.click()");
+        await P.waitFor("document.querySelector('.set-sheet [data-manage-rows]') !== null", 3000);
+        await sleep(500);
+        const w = JSON.parse(await P.evaluate("JSON.stringify((() => { const f = document.querySelector('.set-sheet'); const r = f.getBoundingClientRect(); return { cx: Math.round(r.left + r.width / 2), bottom: Math.round(r.bottom), w: Math.round(r.width), rows: [...f.querySelectorAll('[data-manage]')].map((x) => x.dataset.manage) }; })())"));
+        const ok = sz.m ? Math.abs(w.bottom - sz.h) <= 1 && w.w >= sz.w - 1 : Math.abs(w.cx - sz.w / 2) <= 2;
+        win = sz.m ? `아래 끝(bottom ${w.bottom}) · 폭 ${w.w}` : `가운데(중심 ${w.cx} / ${sz.w / 2})`;
+        wrows = w.rows.join(' · ');
+        record(`★★★ R139 1-G [방 관리] 창 — ${sz.m ? '아래 끝 · 폭 가득' : '화면 가운데'} · 정원 · 방 잠금 · 방 종류 ${sz.n}`, ok && w.rows.join() === 'cap,lock,kind', JSON.stringify(w));
+        const sc2 = JSON.parse(await P.evaluate(SCROLL_JS));
+        record(`★★ R139 1-G 창 연 화면 스크롤 0 ${sz.n}`, sc2.ok, JSON.stringify(sc2));
+        await snap(P, `g-win-${TAG()}-${sz.w}x${sz.h}`);
+        await P.evaluate("document.querySelector('.set-sheet .sheet-close')?.click()");
+        await sleep(400);
+        // ⚙ · ☰ 에 방 관리가 없다(로비)
+        if (sz.m) {
+          await P.evaluate("document.querySelector('#menu-btn')?.click()");
+          await sleep(500);
+          const inMenu = await P.evaluate("[...document.querySelectorAll('.menu-modal .menu-group')].map((g) => g.innerText).join('|')");
+          record(`★★ R139 1-G 휴대폰 ☰ — 방 관리 묶음 없음(로비) ${sz.n}`, !/방 관리/.test(inMenu) && !(await P.evaluate("document.querySelector('.menu-modal [data-manage-rows]') !== null")), inMenu);
+          await P.key('Escape', { code: 'Escape', vk: 27 }).catch(() => undefined);
+          await sleep(300);
+        } else {
+          await P.evaluate("document.querySelector('[data-gear-btn]')?.click()");
+          await sleep(500);
+          const tabs = await P.evaluate("[...document.querySelectorAll('[data-gear-tab]')].map((t) => t.innerText.trim()).join('|')");
+          record(`★★ R139 1-G PC ⚙ — 방 관리 탭 없음(로비) ${sz.n}`, !/방 관리/.test(tabs), tabs);
+          await P.key('Escape', { code: 'Escape', vk: 27 }).catch(() => undefined);
+          await sleep(300);
+        }
+      } else {
+        record(`★★★ R139 1-G 손님 — [방 관리] 단추도 자리도 없음 ${sz.n}`, !m.has, JSON.stringify(m));
+        await snap(P, `g-guest-${TAG()}-${sz.w}x${sz.h}`);
+      }
+      rows.push(`| ${sz.w}×${sz.h} | ${who} | ${m.has ? '있음' : '없음'} | ${m.h ?? '—'} (${m.hs.join('·')}) | ${m.over} | ${win} | ${wrows} | ${sc.sh}/${sc.ih} ${sc.ok ? '✓' : '✗'} |`);
+      record(`★★★ R139 1-G 방 대기 스크롤 0 ${who} ${sz.n}`, sc.ok, JSON.stringify(sc));
+    }
+  }
+  table(ROOT, 'g', rows);
+  H.close();
+  G.close();
+}
+
 export async function r139Flow(ctx, partArg) {
   const parts = partArg.split(',');
   for (const p of parts) {
@@ -562,6 +631,7 @@ export async function r139Flow(ctx, partArg) {
     else if (p === 'e') await partE(ctx);
     else if (p === 'ename') await partEname(ctx);
     else if (p === 'f') await partF(ctx);
+    else if (p === 'g') await partG(ctx);
     else ctx.record(`R139 — 모르는 부분 ${p}`, false);
   }
 }

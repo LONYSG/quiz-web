@@ -184,15 +184,9 @@ export async function eachExtraWindow(ctx, st, o, cb) {
     // ★★★ R135 D-3 · G — 방 종류 바꾸기는 방 관리(휴대폰 ☰ · PC ⚙ 탭)의 "방 종류 ›"
     '모드 바꾸기': async () => {
       await room();
-      if (o.touch) {
-        await realClick(P, '#menu-btn');
-        await sleep(400);
-      } else {
-        await realClick(P, '[data-gear-btn]');
-        await sleep(400);
-        if (await has('[data-gear-tab="manage"]')) await realClick(P, '[data-gear-tab="manage"]');
-        await sleep(300);
-      }
+      // ★★★ R139 1-G — 방 관리 = 로비 [방 관리]
+      await realClick(P, '[data-room-manage]');
+      await sleep(400);
       if (!(await has('[data-manage="kind"]'))) return false;
       await realClick(P, '[data-manage="kind"]');
       return waitOpen('모드 바꾸기');

@@ -186,9 +186,8 @@ export async function r133Flow(ctx, part = 'all') {
   const toKind = async (k) => {
     await pcP();
     if (await P.evaluate(`document.querySelector('.room-head')?.dataset.roomKind === '${k}'`)) return;
-    await P.evaluate("document.querySelector('[data-gear-btn]')?.click()");
-    await sleep(300);
-    await clickP('[data-gear-tab="manage"]');
+    // ★★★ R139 1-G — 방 관리 = 로비 [방 관리]
+    await clickP('[data-room-manage]');
     await clickP('[data-manage="kind"]');
     await P.waitFor('document.querySelector("[data-gb-mode-pop]") !== null', 3000);
     await clickP(`[data-gb-mode-pop] [data-kind="${k}"]`);

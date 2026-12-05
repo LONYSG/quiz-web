@@ -49,6 +49,9 @@ import type { MinigameKey, RoomKind, RoomMode } from '@quiz/shared';
 import { settingsForMode, teamActive } from '@quiz/shared';
 import ModeChange from './gongbang/ModeChange.js';
 import { GAME_LINE } from './gongbang/kinds.js';
+import Icon from './Icon.js';
+import { SlidersHorizontal } from 'lucide-react';
+import { ManageRows, useManageCtx } from './gongbang/RoomManage.js';
 
 /** Q-10 확정: UI 에 프리셋을 제공한다 */
 const PRESETS = [50, 100, 200] as const;
@@ -553,8 +556,13 @@ export default function GameSettings({
     setFocusRow(k);
     setMoreOpen(true);
   };
-  const sumCells = cells.length > 0 && (
-    <div className="sum-cells" role="group" aria-label="방 설정 요약" data-sum-cells>
+  // ★★★ R139 1-G (찬종 12-04 "방관리 메뉴가 '설정'에 들어가있는건 좀 찾기 어려운거 같아. 로비 화면에서 할 수 있도록") —
+  //   [방 설정] 요약 칸 줄 끝에 "방 관리" 칸(방장 · 공방 방에게만 · 다른 사람에게는 자리도 없음) → 창 하나(정원 · 방 잠금 · 방 종류) · PC 가운데 · 휴대폰 아래 끝
+  const manageCtx = useManageCtx();
+  const showManage = manageCtx !== null && manageCtx.gongbang && !manageCtx.inGame;
+  const [manageOpen, setManageOpen] = usePopup('room-manage');
+  const sumCells = (cells.length > 0 || showManage) && (
+    <div className={showManage ? 'sum-cells has-manage' : 'sum-cells'} role="group" aria-label="방 설정 요약" data-sum-cells>
       {cells.map((c) => (
         <button
           key={c.k}
@@ -571,6 +579,14 @@ export default function GameSettings({
           <b data-topic-sum={c.k === 'topics' ? '' : undefined}>{c.val}</b>
         </button>
       ))}
+      {showManage && (
+        <button type="button" className="sum-cell sum-manage" data-room-manage aria-haspopup="dialog" aria-label="방 관리" onClick={() => setManageOpen(true)}>
+          <small aria-hidden="true">
+            <Icon icon={SlidersHorizontal} />
+          </small>
+          <b>방 관리</b>
+        </button>
+      )}
     </div>
   );
 
@@ -587,6 +603,11 @@ export default function GameSettings({
       {sumCells}
       {mgSlotsNote}
       {invalidNote}
+      {manageOpen && showManage && (
+        <SetSheet id="room-manage" title="방 관리" onClose={() => setManageOpen(false)}>
+          <ManageRows />
+        </SetSheet>
+      )}
       {modeOpen && gongbangKind && <ModeChange current={gongbangKind} onPick={toKind} onClose={() => setModeOpen(false)} />}
       {moreOpen && quizKind && (
         <SetSheet id="room-more" title="방 설정" focus={focusRow} onClose={() => setMoreOpen(false)}>

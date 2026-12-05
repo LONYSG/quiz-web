@@ -722,13 +722,8 @@ export async function r135Flow(ctx, part = 'photos') {
         return o;
       };
       const openSet = async () => realClick(P, '[data-sum]');
-      const openManage = async (sz) => {
-        if (sz.pc) {
-          await realClick(P, '[data-gear-btn]');
-          await sleep(300);
-          await realClick(P, '[data-gear-tab="manage"]');
-        } else await realClick(P, '#menu-btn');
-      };
+      // ★★★ R139 1-G — 방 관리 = 로비 [방 관리](PC · 휴대폰 같은 자리)
+      const openManage = async () => realClick(P, '[data-room-manage]');
       for (const [name, open, root] of [['방 설정 창', openSet, '.set-sheet .set-row'], ['방 관리 줄', openManage, '[data-manage]']]) {
         const pc = await orderOf(R135_SIZES[3], open, root);
         const mo = await orderOf(R135_SIZES[0], open, root);

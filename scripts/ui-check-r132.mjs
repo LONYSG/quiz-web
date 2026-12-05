@@ -173,11 +173,8 @@ async function roomPart(ctx, site, rows) {
       return;
     }
     if (await P.evaluate(`document.querySelector('.room-head')?.dataset.roomKind === '${k}'`)) return;
-    if (await P.evaluate("document.documentElement.classList.contains('ui-mobile')")) await clickP('#menu-btn');
-    else {
-      await clickP('[data-gear-btn]');
-      await clickP('[data-gear-tab="manage"]');
-    }
+    // ★★★ R139 1-G — 방 관리 = 로비 [방 관리]
+    await clickP('[data-room-manage]');
     await clickP('[data-manage="kind"]');
     await P.waitFor('document.querySelector("[data-gb-mode-pop]") !== null', 3000);
     await clickP(`[data-gb-mode-pop] [data-kind="${k}"]`);

@@ -106,13 +106,16 @@ export function CapStepper({ value, low, onChange, name }: { value: number; low:
   );
 }
 
-/** 방 관리 줄들(☰ 메뉴 · ⚙ 탭 같은 부품) */
-export function ManageRows() {
+/**
+ * 방 관리 줄들 — ★★★ R139 1-G: 로비(방 대기)의 [방 관리] 창이 쓴다(정원 · 방 잠금 · 방 종류).
+ *   판 중에는 방 대기 카드가 없으므로 "게임 종료"만 ⚙ · ☰ 에 남는다(endOnly — 같은 부품).
+ */
+export function ManageRows({ endOnly = false }: { endOnly?: boolean } = {}) {
   const c = useManageCtx();
   if (!c) return null;
   return (
     <div className="manage-rows" data-manage-rows>
-      {c.gongbang && (
+      {c.gongbang && !endOnly && (
         <>
       <button type="button" className="menu-item manage-row" data-manage="cap" onClick={() => openPopup('room-cap')}>
         <span className="manage-name">정원</span>

@@ -59,10 +59,11 @@ export default function MobileMenu({ shopDot = false, onLastGame = null, canRena
     >
       <Sheet id="menu" className="modal menu-modal" title="메뉴" onClose={onClose}>
         {/* ★★★ R135 G-2 — 방장이면 맨 위 "방 관리" 묶음(정원 · 방 잠금 · 방 종류 · 게임 종료) · 그 아래 "내 것" */}
-        {manage && (
+        {/* ★★★ R139 1-G — 방 관리는 로비 [방 관리] 단추로 · ☰ 에는 판 중 "게임 종료"만 */}
+        {manage?.inGame && (
           <>
-            <p className="menu-group">방 관리</p>
-            <ManageRows />
+            <p className="menu-group">게임</p>
+            <ManageRows endOnly />
             <p className="menu-group">내 것</p>
           </>
         )}
