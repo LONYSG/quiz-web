@@ -117,7 +117,8 @@ export const MINIGAMES: readonly MinigameInfo[] = [
   {
     key: 'order',
     name: '순서대로',
-    oneLine: '카드 다섯 장 — 오래된 것부터 차례로 누르세요! 두 장씩 앞뒤 순서가 맞은 쌍마다 1점(10쌍, 3판)',
+    // ★★★ R141 C (찬종 12-06 "계산 부분 지움") — 옛 "… 두 장씩 앞뒤 순서가 맞은 쌍마다 1점(10쌍, 3판)"(360 폭 세 줄)
+    oneLine: '카드 다섯 장 — 오래된 것부터 차례로 누르세요!',
     controlsPc: '카드 클릭 또는 1 ~ 5 키(누른 순서대로 번호, 다시 누르면 취소)',
     controlsMobile: '카드를 차례로 톡(다시 톡하면 취소)',
     kind: 'quiz',
