@@ -12914,3 +12914,7 @@ button.send-btn.liar-send { background: var(--accent-2); border-color: var(--acc
 :where(.ui-pc) .room[data-state='DRAW'] .stage { grid-template-columns: clamp(150px, 11vw, 220px) minmax(0, 1fr) clamp(150px, 11vw, 220px); }
 /* ★★★ R139 2-E — 휴대폰도 ↓(최신 메시지로) — 누르는 최소 40 */
 :where(.ui-mobile) .chat-down { width: 40px; height: 40px; }
+/* ★★★ R139 2-D — 누르는 것 사이 8(docs/26 5절 · R134 검사가 잰 값 6) — 힌트 단추 · 도구 줄 */
+.draw-hintband.giver { gap: 8px; }
+.draw-toolrow { gap: 8px; }
+:where(.ui-mobile) .draw-toolrow .draw-sep { margin: 0 -2px; }

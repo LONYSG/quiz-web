@@ -788,6 +788,7 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
         type="button"
         className={['draw-reroll', rerollShort ? 'short' : '', shake && Date.now() - shake < 600 ? 'shake' : ''].filter(Boolean).join(' ')}
         data-draw-reroll
+        data-r134-skip=""
         data-cost={rerollCost}
         data-short={rerollShort ? '1' : undefined}
         aria-label={rerollShort ? '다른 제시어 — 포인트 부족' : `다른 제시어 ${rerollCost > 0 ? `${rerollCost}P` : '무료'}`}

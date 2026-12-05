@@ -421,6 +421,61 @@ export async function liarFlow(ctx) {
       const cells = await H.evaluate("document.querySelector('[data-liar-result-cells]')?.dataset.liarResultCells ?? ''");
       record('★★★ R139 2-B F11 결과 네 칸(라이어 · 키워드 · 받은 단어 · 라이어의 답)', cells === '4', cells);
       await gate('F11 결과 네 칸', { name: 'liar-final-F11-3' });
+
+      // ══ ★ 2부 점검 — 다음 바퀴(살린다가 이김): 2바퀴 토론 · 사람 창 꼴
+      M.result = false;
+      for (let i = 0; i < 300 && M.lv && !(M.lv.round === M.lv.rounds && M.lv.phase === 'reveal'); i += 1) {
+        if (lv()?.phase === 'final') for (const b of bots) b.emit('liar.final', { yes: false });
+        step();
+        await sleep(150);
+      }
+      step();
+      await H.waitFor("document.querySelector('.liar-card') === null", 15000).catch(() => false);
+      M.emit('game.toLobby', {});
+      await sleep(1200);
+      await startGame('basic');
+      for (let i = 0; i < 20 && !(M.lv?.round === 1 && M.lv?.phase); i += 1) await sleep(150);
+      const sayRound = async (bout) => {
+        for (let guard = 0; guard < n * 8; guard += 1) {
+          const v = lv();
+          if (!v || v.phase === 'discuss') break;
+          if (v.phase === 'describe' && v.bout === bout) {
+            const tb = bots.find((b) => b.snap?.me?.accountId === v.turn);
+            if (tb) {
+              await botSay(tb, `${bout}바퀴 설명 ${guard}`);
+              await sleep(350);
+            } else step();
+          } else step();
+          await sleep(250);
+        }
+      };
+      step(); // 배정 → 설명
+      await waitPh('describe', 8000);
+      await sayRound(1);
+      await waitPh('discuss', 8000);
+      for (const b of bots) b.emit('liar.discussEnd', { on: true });
+      await H.evaluate("document.querySelector('[data-liar-discuss-end]')?.click()");
+      await waitPh('vote', 8000);
+      const tgt = bots[1].snap?.me?.accountId;
+      for (const b of bots) b.emit('liar.vote', { target: b === bots[1] ? M.snap?.me?.accountId : tgt });
+      await H.evaluate(`document.querySelector('[data-liar-cell="${tgt}"]')?.click()`);
+      await sleep(250);
+      await H.evaluate("document.querySelector('[data-liar-pop-vote]')?.click()");
+      await waitPh('defense', 8000);
+      step();
+      await waitPh('final', 8000);
+      for (const b of bots) b.emit('liar.final', { yes: false });
+      await H.evaluate("document.querySelector('[data-liar-no]')?.click()");
+      // 살린다가 이기면 다음 바퀴 = 짧은 토론 → 다시 투표(설명은 다시 하지 않는다 — server nextBout) — 2바퀴 토론 화면에서 사람 창
+      await H.waitFor("document.querySelector('.liar-card')?.dataset.liarBout === '2'", 10000).catch(() => false);
+      await sleep(400);
+      const who = bots.map((b) => b.snap?.me?.accountId).find((id) => (lv()?.says ?? []).some((x) => x.accountId === id && x.kind === 'say' && !x.missing));
+      await H.evaluate(`document.querySelector('[data-liar-cell="${who}"]')?.click()`);
+      await sleep(400);
+      const tags = await H.evaluate("[...document.querySelectorAll('[data-liar-pop] .liar-saybox-tag')].map((e) => e.innerText).join(',')");
+      const bout = await H.evaluate("document.querySelector('.liar-card')?.dataset.liarBout ?? ''");
+      record('★★ R139 2-B 다음 바퀴(살린다 승) — 2바퀴 토론 · 사람 창은 1바퀴 설명 상자 그대로("설명")', bout === '2' && tags === '설명', JSON.stringify({ bout, tags }));
+      await gate('2바퀴 토론 · 사람 창', { name: 'liar-final-bout2' });
     }
     for (const b of bots) b.close();
     H.close();
