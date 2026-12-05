@@ -16,7 +16,7 @@ import { openPersonCard, setPersonActions, warmPerson, type PersonActions } from
 import { ReportButton } from './AppReport.js';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Socket } from 'socket.io-client';
-import { countEmojiTokens, splitEmojiText, formatExperienceRate, formatLevel, INLINE_EMOJI_MAX, nicknameFits, RULES, startBlockOf, type Team } from '@quiz/shared';
+import { countEmojiTokens, splitEmojiText, formatExperienceRate, formatLevel, INLINE_EMOJI_MAX, nicknameFits, RULES, startBlockOf, type Team, teamActive } from '@quiz/shared';
 import Avatar from './Avatar.js';
 import ConfirmModal from './ConfirmModal.js';
 import KickFlow, { type KickTarget } from './KickFlow.js';
@@ -915,7 +915,7 @@ export default function Lobby({
   const related = new Set([...social.friends, ...social.incoming, ...social.outgoing].map((f) => f.accountId));
   // ★★ R063 (D-262) — 사람을 누르면 **프로필 카드 하나**(사진 · 업적 + 친구 · 강퇴 · 차단 버튼). "어떻게 할까요?" 고르기 창은 없앴다
   // ★★★ R079 — 팀전: 로비 · 카운트다운에서 팀을 바꿀 수 있다(방장 누구나 · 본인 자기만) → 내 칸도 눌러 사람 카드(팀 버튼)를 연다
-  const teamOn = snapshot.room.settings.teamMode === true;
+  const teamOn = teamActive(snapshot.room.settings);
   const teamEditable = teamOn && inLobby;
   const setTeam = (accountId: string, team: Team) => socket.emit('lobby.setTeam', { accountId, team });
   const seatDrag = useSeatDrag(teamEditable && snapshot.me.isHost, setTeam);

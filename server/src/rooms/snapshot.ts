@@ -19,7 +19,7 @@
 import { hiddenFor } from '../site.js';
 import { config } from '../config.js';
 import { beltOf } from '../solo/belts.js';
-import { RULES, roomKindOf, skipThreshold, type RoomKind } from '@quiz/shared';
+import { RULES, roomKindOf, skipThreshold, type RoomKind, teamActive } from '@quiz/shared';
 import type { QuestionResolution, RoomState } from '@quiz/shared';
 import { activeCount, deviceOf } from './registry.js';
 import { minigameView } from '../minigame/engine.js';
@@ -238,7 +238,7 @@ export function toPlayerView(room: Room, player: Player, now = Date.now()): Play
     score: player.score,
     avatarV: player.avatarV,
     device: deviceOf(player.accountId),
-    team: room.settings.teamMode ? player.team : null,
+    team: teamActive(room.settings) ? player.team : null,
     ...(config.belt ? { belt: beltOf(player.accountId) } : {}),
   };
 }

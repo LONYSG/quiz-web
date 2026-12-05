@@ -77,12 +77,13 @@ describe('설정 — 방식(mode)', () => {
     const c = validateRoomSettings({ ...base, mode: 'liar', minigameOnly: true, minigameRounds: 5 });
     expect(c.ok && [c.settings.mode, c.settings.minigameOnly]).toEqual(['liar', false]);
     expect(validateRoomSettings({ ...base, mode: 'liar', minigameRounds: LIAR.ROUNDS.MAX + 1 }).ok).toBe(false);
-    expect(validateRoomSettings({ ...base, mode: 'liar', teamMode: true }).ok).toBe(false);
+    // ★★★ R139 1-C — 팀전 값은 남고 라이어에서는 꺼진 것으로 읽는다(거절하지 않는다)
+    expect(validateRoomSettings({ ...base, mode: 'liar', teamMode: true }).ok).toBe(true);
     expect(validateRoomSettings({ ...base, mode: 'oops' }).ok).toBe(false);
     // ★ R083 — 캐치마인드
     const d = validateRoomSettings({ ...base, mode: 'draw', minigameRounds: 3 });
     expect(d.ok && [d.settings.mode, d.settings.minigameOnly]).toEqual(['draw', false]);
-    expect(validateRoomSettings({ ...base, mode: 'draw', teamMode: true }).ok).toBe(false);
+    expect(validateRoomSettings({ ...base, mode: 'draw', teamMode: true }).ok).toBe(true);
   });
 });
 

@@ -158,10 +158,69 @@ async function partA(ctx) {
   P.close();
 }
 
+// ─────────────────────────────────────────────────────────────────────────────
+// 1-C 노래 판 화면에 미니게임 글 · 칸이 없다(요약 칸 · 방 설정 창) — 퀴즈에서 미니게임을 켜 둔 채 노래로
+// ─────────────────────────────────────────────────────────────────────────────
+const VISIBLE_MG_JS = `JSON.stringify((() => {
+  const out = [];
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n = w.nextNode(); n; n = w.nextNode()) {
+    if (!/미니게임/.test(n.textContent)) continue;
+    const el = n.parentElement;
+    if (!el || !el.getClientRects().length) continue;
+    const cs = getComputedStyle(el);
+    if (cs.visibility === 'hidden' || cs.display === 'none' || el.closest('[aria-hidden="true"]')) continue;
+    out.push(n.textContent.trim().slice(0, 40));
+  }
+  return out;
+})())`;
+async function partC(ctx) {
+  const { browser, ROOT, sleep, record, newPage, signUp, snap, touchDevice } = ctx;
+  const { gbRoom } = await import('./ui-check-r138.mjs');
+  const rows = ['| 크기 | 상태 | 보이는 "미니게임" 글 |', '|---|---|---|'];
+  const P = await newPage(browser, 'r139c', true);
+  await touchDevice(P, 1280, 720, false);
+  await signUp(P, 'r139c', `노래방장${Date.now().toString(36).slice(-3)}`);
+  await gbRoom(ctx, P, 'R139 C 노래');
+  await sleep(600);
+  // 퀴즈에서 미니게임 켬
+  await P.evaluate("document.querySelector('[data-sum=\"mg\"]')?.click()");
+  await P.waitFor("document.querySelector('.set-sheet') !== null", 3000);
+  await sleep(400);
+  if (!(await P.evaluate("document.querySelector('[data-mg-all]') !== null"))) await P.evaluate("document.querySelector('.mg-set-row [role=switch], .mg-set-row button')?.click()");
+  await P.waitFor("document.querySelector('[data-mg-all]') !== null", 3000).catch(() => false);
+  await sleep(400);
+  const mgOn = await P.evaluate("document.querySelector('[data-mg-all]') !== null");
+  // 노래로
+  await P.evaluate("document.querySelector('.set-sheet [data-mode=\"song\"]')?.click()");
+  await P.waitFor("document.querySelector('.set-sheet [data-mode=\"song\"][aria-pressed=\"true\"]') !== null", 4000).catch(() => false);
+  await sleep(500);
+  for (const sz of [{ w: 1280, h: 720, n: 'pc', m: false }, { w: 360, h: 640, n: 'm360g', m: true }, { w: 360, h: 600, n: 'm360s', m: true }]) {
+    await touchDevice(P, sz.w, sz.h, sz.m);
+    await sleep(500);
+    if (!(await P.evaluate("document.querySelector('.set-sheet') !== null"))) {
+      await P.evaluate("document.querySelector('[data-sum]')?.click()");
+      await P.waitFor("document.querySelector('.set-sheet') !== null", 3000).catch(() => false);
+      await sleep(400);
+    }
+    const inSheet = JSON.parse(await P.evaluate(VISIBLE_MG_JS));
+    await snap(P, `c-song-sheet-${TAG()}-${sz.w}x${sz.h}`);
+    await P.evaluate("document.querySelector('.set-sheet .sheet-close')?.click()");
+    await sleep(400);
+    const onCard = JSON.parse(await P.evaluate(VISIBLE_MG_JS));
+    await snap(P, `c-song-card-${TAG()}-${sz.w}x${sz.h}`);
+    rows.push(`| ${sz.w}×${sz.h} | 방 설정 창 | ${inSheet.join(' / ') || '없음'} |`, `| ${sz.w}×${sz.h} | 방 대기 카드 | ${onCard.join(' / ') || '없음'} |`);
+    record(`★★★ R139 1-C 노래 판 — 방 설정 창 · 방 대기 카드에 미니게임 글 · 칸 없음 ${sz.n}`, mgOn && inSheet.length === 0 && onCard.length === 0, JSON.stringify({ mgOn, inSheet, onCard }));
+  }
+  table(ROOT, 'c', rows);
+  P.close();
+}
+
 export async function r139Flow(ctx, partArg) {
   const parts = partArg.split(',');
   for (const p of parts) {
     if (p === 'a') await partA(ctx);
+    else if (p === 'c') await partC(ctx);
     else ctx.record(`R139 — 모르는 부분 ${p}`, false);
   }
 }

@@ -31,7 +31,7 @@
 // =============================================================================
 
 import { checkAchievements } from '../achievements.js';
-import { NEAR_MISS_PER_QUESTION, RULES, computeRanking, buildTeamResult, flexAnswerSet, generateHint, hintTags, levelScores, nearestAnswer, normalizeAnswer, rankFinal, roomKindOf, skipThreshold, teamLabel } from '@quiz/shared';
+import { NEAR_MISS_PER_QUESTION, RULES, computeRanking, buildTeamResult, flexAnswerSet, generateHint, hintTags, levelScores, nearestAnswer, normalizeAnswer, rankFinal, roomKindOf, skipThreshold, teamLabel, teamActive } from '@quiz/shared';
 import type { GameEndReason, QuestionResolution } from '@quiz/shared';
 import { endGame, grantTeamWin } from '../db/games.js';
 import { insertNearMiss } from '../db/nearMisses.js';
@@ -829,7 +829,7 @@ export function finishGame(
     mode: game.song ? 'song' : game.draw ? 'draw' : game.liar ? 'liar' : series ? 'minigame' : 'quiz',
     minigameSeries: series ? { done: series.done, total: series.total } : null,
     // ★★★ R079 (D-335) — 팀전 판: 팀 점수 = 팀원 score 합(방에 남은 사람 — 끊긴 사람 포함 · 나간 사람 빠짐) · 보너스는 끝까지 간 판만
-    teams: room.settings.teamMode ? buildTeamResult(rows.map((r) => ({ accountId: r.accountId, team: room.players.get(r.accountId)?.team ?? null, score: r.score })), endReason === 'completed') : null,
+    teams: teamActive(room.settings) ? buildTeamResult(rows.map((r) => ({ accountId: r.accountId, team: room.players.get(r.accountId)?.team ?? null, score: r.score })), endReason === 'completed') : null,
   };
 
   room.state = 'GAME_RESULT';

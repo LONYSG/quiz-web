@@ -37,8 +37,7 @@ import {
   type Team,
   isDrawHintKind,
   type DrawHintKind,
-  TEAM_SOLO_END,
-} from '@quiz/shared';
+  TEAM_SOLO_END, teamActive } from '@quiz/shared';
 import { closeRoom, findRoom, insertRoom, openRoomsHostedBy, updateRoomHost } from '../db/rooms.js';
 import { insertMidgamePlayer, recordExperiences } from '../db/gameQuestions.js';
 import { loadExperienced } from '../db/questionPool.js';
@@ -852,8 +851,8 @@ function registerRoomHandlers(socket: Socket): void {
         return;
       }
       // ★★★ R079 (D-335) — 켜는 순간 joinOrder 번갈아 자동 배정(블루부터)
-      const teamTurnedOn = valid.settings.teamMode && !room.settings.teamMode;
-      const teamTurnedOff = !valid.settings.teamMode && room.settings.teamMode;
+      const teamTurnedOn = teamActive(valid.settings) && !teamActive(room.settings);
+      const teamTurnedOff = !teamActive(valid.settings) && teamActive(room.settings);
       // ★ R123 (찬종) — 팀전은 인원과 상관없이 늘 고를 수 있다 · 시작만 짝수 인원(game/start.ts teamStartBlock)
 
       const diffChanged =
@@ -1495,7 +1494,7 @@ function returnToLobby(room: NonNullable<ReturnType<typeof getRoom>>): void {
 // -----------------------------------------------------------------------------
 /** ★★★ R079 — 팀을 바꿀 수 없는 이유(없으면 null): 팀전 꺼짐 · 판 중 */
 function teamChangeBlock(room: Room): string | null {
-  if (!room.settings.teamMode) return '팀전이 꺼져 있어요.';
+  if (!teamActive(room.settings)) return '팀전이 꺼져 있어요.';
   if (room.state !== 'LOBBY' && room.state !== 'COUNTDOWN') return '팀은 로비에서만 바꿀 수 있어요.';
   return null;
 }
@@ -1537,7 +1536,7 @@ async function onMidgameJoin(
         gameId: game.gameId,
         accountId: player.accountId,
         colorIndex: player.colorIndex,
-        team: room.settings.teamMode ? (player.team ?? null) : null,
+        team: teamActive(room.settings) ? (player.team ?? null) : null,
       });
     }
     const loaded = await loadExperienced([player.accountId]);
@@ -1634,7 +1633,7 @@ function attachToRoom(
     if (saved && room.game && saved.gameId === room.game.gameId && isInGame(room)) {
       added.player.score = saved.score;
       // ★ R079 — 같은 판에 돌아오면 팀도 그대로(적은 팀 배정을 덮는다)
-      if (room.settings.teamMode && saved.team) added.player.team = saved.team;
+      if (teamActive(room.settings) && saved.team) added.player.team = saved.team;
       restored = true;
     }
     room.departedScores.delete(session.accountId);
@@ -1752,7 +1751,7 @@ export function ejectPlayer(room: Room, accountId: string, reason: EjectReason):
   );
   if (nextHost) transferHost(room, nextHost, reason === 'timeout' ? 'grace' : 'left');
   // ★★ R123 (찬종) — 팀전 판 중 한 명만 남으면 끝낸다(2명 이상이면 계속 · 결과 화면은 판 끝 처리와 같다)
-  if (inGame && room.game && room.settings.teamMode && room.players.size === 1) {
+  if (inGame && room.game && teamActive(room.settings) && room.players.size === 1) {
     emitRoom(room, 'room.playerLeft', { accountId, players: playerViews(room), activeCount: activeCount(room) });
     broadcastSystem(room, TEAM_SOLO_END);
     endGameNow(room, TEAM_SOLO_END);

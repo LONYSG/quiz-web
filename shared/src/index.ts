@@ -42,6 +42,8 @@ export {
   pickedTopicSlugs,
   TOPIC_PICK_MAX,
   startBlockOf,
+  teamActive,
+  settingsForMode,
 } from './settings.js';
 export type {
   RoomSettingsInput,

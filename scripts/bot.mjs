@@ -11961,6 +11961,10 @@ const SCENARIOS = {
     await makeR139({ makeBots, Bot, withDb, sleep, expect, expectTrue, checkSummary, answersForText, postJson, log }).r139a();
     return checkSummary();
   },
+  r139c: async () => {
+    await makeR139({ makeBots, Bot, withDb, sleep, expect, expectTrue, checkSummary, answersForText, postJson, log }).r139c();
+    return checkSummary();
+  },
   r139b: async () => {
     await makeR139({ makeBots, Bot, withDb, sleep, expect, expectTrue, checkSummary, answersForText, postJson, log }).r139b();
     return checkSummary();

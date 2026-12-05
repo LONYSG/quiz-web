@@ -101,5 +101,49 @@ export function makeR139({ makeBots, withDb, sleep, expect, expectTrue, log }) {
     return true;
   }
 
-  return { r139a, r139b };
+  // 1-C — 방 종류 왕복(화면과 같은 값: shared settingsForMode) → 퀴즈 · 노래 설정 그대로 · 팀 배정 되살아남
+  async function r139c() {
+    log('시나리오 r139c — ★★★ R139 1-C 퀴즈 ↔ 노래 ↔ 캐치 ↔ 라이어 왕복');
+    const sh = await import('../shared/dist/index.js');
+    const bots = await makeBots(4);
+    const [host] = bots;
+    for (const b of bots) await b.connect();
+    host.createRoom('R139 C 왕복');
+    await host.waitFor(() => host.snapshot !== null, 6000, '방');
+    for (const b of bots.slice(1)) {
+      b.join(host.snapshot.room.id);
+      await b.waitFor(() => b.snapshot?.room.id === host.snapshot.room.id, 6000, '입장');
+    }
+    const send = async (next, label) => {
+      const m = host.mark();
+      const v = sh.validateRoomSettings(next, { trim: host.snapshot.site?.trim ?? sh.TRIM });
+      host.socket.emit('lobby.updateSettings', v.ok ? v.settings : next);
+      await host.waitFor(() => host.since(m, 'lobby.settingsUpdated').length > 0 || host.since(m, 'error').length > 0, 4000, label);
+      const err = host.since(m, 'error')[0];
+      expectTrue(`★ ${label} — 서버가 받는다`, !err, JSON.stringify(err ?? ''));
+      await sleep(150);
+      return host.snapshot.room.settings;
+    };
+    const QK = ['questionCount', 'level', 'topics', 'minigames', 'minigameKeys', 'teamMode'];
+    const pick = (st, ks) => JSON.stringify(Object.fromEntries(ks.map((k) => [k, st[k]])));
+    let st = await send({ ...host.snapshot.room.settings, questionCount: 25, level: 'advanced', topics: ['korea', 'science', 'media'], minigames: true, minigameKeys: ['reaction', 'cake', 'blackjack'], teamMode: true }, '퀴즈 설정 바꿈');
+    const q0 = pick(st, QK);
+    const teams0 = host.snapshot.players.map((p) => p.team).join(',');
+    expectTrue('★ 팀전 켜면 팀 배정', /blue/.test(teams0) && /red/.test(teams0), teams0);
+    st = await send(sh.settingsForMode(st, 'song'), '노래로');
+    st = await send({ ...st, songCount: 15, songCategories: ['kr', 'pop'] }, '노래 설정 바꿈');
+    const s0 = pick(st, ['songCount', 'songCategories']);
+    st = await send(sh.settingsForMode(st, 'draw', { drawRounds: () => 10 }), '캐치로');
+    expectTrue('★ 캐치 — 팀 딱지 안 보냄(팀전 꺼진 것으로 읽음)', host.snapshot.players.every((p) => p.team === null), host.snapshot.players.map((p) => p.team).join(','));
+    st = await send(sh.settingsForMode(st, 'liar', { liarRounds: () => 3 }), '라이어로');
+    st = await send(sh.settingsForMode(st, 'quiz'), '퀴즈로');
+    expect('★★★ 퀴즈로 돌아오면 처음 퀴즈 설정 그대로(문제 수 · 난이도 · 분야 · 미니게임 · 종류 · 팀)', pick(st, QK), q0);
+    expect('★★ 팀 배정도 그대로 되살아남', host.snapshot.players.map((p) => p.team).join(','), teams0);
+    st = await send(sh.settingsForMode(st, 'song'), '다시 노래로');
+    expect('★★★ 노래로 가면 노래 설정 그대로', pick(st, ['songCount', 'songCategories']), s0);
+    for (const b of bots) b.close?.();
+    return true;
+  }
+
+  return { r139a, r139b, r139c };
 }

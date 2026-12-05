@@ -45,7 +45,8 @@ import SongSettings, { loadMetas } from './SongSettings.js';
 import Notice from './Notice.js';
 import Switch from './Switch.js';
 import { siteInfo } from './site.js';
-import type { MinigameKey, RoomKind } from '@quiz/shared';
+import type { MinigameKey, RoomKind, RoomMode } from '@quiz/shared';
+import { settingsForMode, teamActive } from '@quiz/shared';
 import ModeChange from './gongbang/ModeChange.js';
 import { GAME_LINE } from './gongbang/kinds.js';
 
@@ -184,12 +185,14 @@ export default function GameSettings({
   const mgRounds = shown.minigameRounds ?? MINIGAME_ONLY_ROUNDS.DEFAULT;
   const keysOf = (s: RoomSettings) => s.minigameKeys ?? selectableMinigameKeys();
   // ★★★ R079 — 팀전 · ★ R123 늘 고를 수 있다(시작만 짝수 인원 — 시작 버튼 아래 한 줄)
-  const teamOn = shown.teamMode === true;
+  const teamOn = teamActive(shown);
+  /** ★★★ R139 1-C — 방식 바꾸기 한 곳(shared settingsForMode) — 퀴즈 · 노래 설정은 그대로 남는다(팀전도 지우지 않는다) */
+  const toMode = (k: RoomMode): RoomSettings =>
+    settingsForMode(draft, k, { liarRounds: (n) => clampFor('liar', n), drawRounds: (n) => clampFor('draw', n), allKeys: () => keysOf(draft) });
   /** ★ R117 — 모드 바꾸기 = 그 종류의 첫 방식으로(옛 방식 버튼과 같은 값) */
   const toKind = (k: RoomKind) => {
     setModeOpen(false);
-    if (k === 'quiz') push({ ...draft, mode: 'quiz', minigameOnly: false });
-    else push({ ...draft, mode: k, minigameOnly: false, teamMode: false, minigameRounds: clampFor(k, draft.minigameRounds) });
+    push(toMode(k));
   };
   const gbQuiz = gongbangKind === 'quiz';
   const modeName = songM ? '노래' : drawM ? '캐치마인드' : liar ? '라이어' : mgOnly ? '미니게임만' : '퀴즈';
@@ -217,13 +220,13 @@ export default function GameSettings({
       <div className="preset-row">
         {editable && gongbangKind && !gbQuiz ? null : editable ? (
           <>
-            {modeBtn('quiz', mode === 'quiz', '퀴즈', () => ({ ...draft, mode: 'quiz', minigameOnly: false }))}
+            {modeBtn('quiz', mode === 'quiz', '퀴즈', () => toMode('quiz'))}
             {!siteInfo().trim.minigameOnly &&
-              modeBtn('minigame', mgOnly, '미니게임만', () => ({ ...draft, mode: 'minigame', minigameOnly: true, minigameKeys: keysOf(draft), minigameRounds: draft.minigameRounds ?? MINIGAME_ONLY_ROUNDS.DEFAULT }))}
-            {!gongbangKind && modeBtn('liar', liar, '라이어', () => ({ ...draft, mode: 'liar', minigameOnly: false, teamMode: false, minigameRounds: clampFor('liar', draft.minigameRounds) }))}
-            {!gongbangKind && modeBtn('draw', drawM, '캐치마인드', () => ({ ...draft, mode: 'draw', minigameOnly: false, teamMode: false, minigameRounds: clampFor('draw', draft.minigameRounds) }))}
+              modeBtn('minigame', mgOnly, '미니게임만', () => toMode('minigame'))}
+            {!gongbangKind && modeBtn('liar', liar, '라이어', () => toMode('liar'))}
+            {!gongbangKind && modeBtn('draw', drawM, '캐치마인드', () => toMode('draw'))}
             {/* ★ R109 — 공개 주소에서는 노래 방식이 없다(지인 전용 · 서버도 막는다) */}
-            {!songHidden && modeBtn('song', songM, '노래', () => ({ ...draft, mode: 'song', minigameOnly: false }))}
+            {!songHidden && modeBtn('song', songM, '노래', () => toMode('song'))}
           </>
         ) : gongbangKind && !gbQuiz ? null : (
           <span className="chip on">{modeName}</span>

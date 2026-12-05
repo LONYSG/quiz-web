@@ -12,8 +12,8 @@
 
 import { RULES } from './protocol.js';
 import { isMinigameKey, RETIRED_MINIGAMES, selectableMinigameKeys, type MinigameKey } from './minigame.js';
-import { LIAR, LIAR_START_BLOCK, LIAR_TEAM_BLOCK, isLiarMode, isRoomMode, type LiarMode, type RoomMode } from './liar.js';
-import { DRAW, DRAW_START_BLOCK, DRAW_TEAM_BLOCK } from './draw.js';
+import { LIAR, LIAR_START_BLOCK, isLiarMode, isRoomMode, type LiarMode, type RoomMode } from './liar.js';
+import { DRAW, DRAW_START_BLOCK } from './draw.js';
 import { TEAM_EVEN_BLOCK } from './team.js';
 import { validateSongSettings, type SongSettings } from './songMode.js';
 import { SITE_TEXT, type SiteHidden } from './site.js';
@@ -377,15 +377,10 @@ export function validateRoomSettings(input: unknown, opts?: { hidden?: SiteHidde
   if (liarTopics === false) return { ok: false, field: 'liarTopics', message: '라이어 주제 형식이 올바르지 않습니다.' };
   const drawTopics = trim.topicPick ? null : topicList(raw.drawTopics);
   if (drawTopics === false) return { ok: false, field: 'drawTopics', message: '캐치마인드 주제 형식이 올바르지 않습니다.' };
-  if (mode === 'liar' && raw.teamMode === true) {
-    return { ok: false, field: 'teamMode', message: LIAR_TEAM_BLOCK };
-  }
+  // (★★★ R139 1-C — 라이어 · 캐치에서 팀전 값을 거절하던 줄을 지웠다: 값은 남고 그 방식에서는 꺼진 것으로 읽는다 — teamActive)
   // ── ★★★ R083 — 캐치마인드: 라운드(그림 수) 2~10 · 팀전과 같이 안 됨
   if (mode === 'draw' && (minigameRounds < DRAW.ROUNDS.MIN || minigameRounds > DRAW.ROUNDS.MAX)) {
     return { ok: false, field: 'minigameRounds', message: `캐치마인드 문제 수는 ${DRAW.ROUNDS.MIN}~${DRAW.ROUNDS.MAX} 사이여야 합니다.` };
-  }
-  if (mode === 'draw' && raw.teamMode === true) {
-    return { ok: false, field: 'teamMode', message: DRAW_TEAM_BLOCK };
   }
   // ── ★★★ R096 (D-353) — 노래 맞히기: 곡 수 5~20 · 분류 · 연대 · 20세기 명곡 · 한국 장르(없으면 기본 — 다른 방식에서도 값은 남는다)
   const song = validateSongSettings(raw, trim);
@@ -437,6 +432,29 @@ export function formatExperienceRate(experienced: number, total: number): string
 export function startBlockOf(s: { mode?: RoomMode; teamMode?: boolean }, playerCount: number): string | null {
   if (s.mode === 'draw' && playerCount < DRAW.MIN_PLAYERS) return DRAW_START_BLOCK;
   if (s.mode === 'liar' && playerCount < LIAR.MIN_PLAYERS) return LIAR_START_BLOCK;
-  if (s.teamMode === true && s.mode !== 'draw' && s.mode !== 'liar' && (playerCount < 2 || playerCount % 2 !== 0)) return TEAM_EVEN_BLOCK;
+  if (teamActive(s) && (playerCount < 2 || playerCount % 2 !== 0)) return TEAM_EVEN_BLOCK;
   return null;
+}
+
+/**
+ * ★★★ R139 1-C — 이 방식에서 팀전이 켜져 있나(찬종 12-04 "퀴즈에서 마지막으로 적용했던 세팅은 남아있어야지").
+ *   teamMode 는 퀴즈에서 고른 값을 그대로 지닌다 — 라이어 · 캐치(팀전 없음)로 바꿔도 지우지 않고, 그 방식에서는 꺼진 것으로 읽는다.
+ */
+export function teamActive(s: { mode?: RoomMode; teamMode?: boolean }): boolean {
+  return s.teamMode === true && s.mode !== 'draw' && s.mode !== 'liar';
+}
+
+/**
+ * ★★★ R139 1-C — 방식 바꾸기 한 곳(방 설정 창의 방식 단추 · 공방 모드 바꾸기).
+ *   바꾸는 것은 방식 · 그 방식만 쓰는 칸(라이어 · 캐치 판 수 범위)뿐 — 퀴즈 설정(문제 수 · 난이도 · 분야 · 미니게임 · 종류 · 팀) · 노래 설정은 손대지 않는다.
+ */
+export function settingsForMode<T extends { mode?: RoomMode; minigameOnly?: boolean; minigameRounds?: number; minigameKeys?: readonly string[] }>(
+  s: T,
+  mode: RoomMode,
+  opts: { liarRounds?: (n: number | undefined) => number; drawRounds?: (n: number | undefined) => number; allKeys?: () => readonly string[] } = {},
+): T {
+  if (mode === 'liar') return { ...s, mode, minigameOnly: false, minigameRounds: opts.liarRounds ? opts.liarRounds(s.minigameRounds) : s.minigameRounds } as T;
+  if (mode === 'draw') return { ...s, mode, minigameOnly: false, minigameRounds: opts.drawRounds ? opts.drawRounds(s.minigameRounds) : s.minigameRounds } as T;
+  if (mode === 'minigame') return { ...s, mode, minigameOnly: true, minigameKeys: s.minigameKeys ?? opts.allKeys?.() ?? [], minigameRounds: s.minigameRounds ?? MINIGAME_ONLY_ROUNDS.DEFAULT } as T;
+  return { ...s, mode, minigameOnly: false } as T;
 }
