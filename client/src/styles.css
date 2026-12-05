@@ -5017,10 +5017,12 @@ button.primary.tone-warn {
   100% { box-shadow: var(--shadow); }
 }
 /* 규칙 안내 */
+/* ★★★ R141 E — 그림 + 글 묶음이 카드 가운데(옛: 왼쪽에 붙음 · 찬종 사진 5) · 그림과 글 사이 = 덩어리 사이 토큰 */
 .mg-rules {
   display: flex;
   align-items: center;
-  gap: 16px;
+  justify-content: center;
+  gap: var(--gap-block, 12px);
   padding: 4px 0 8px;
 }
 .mg-rules-art {
@@ -11973,53 +11975,76 @@ button.pop-back {
 /* =============================================================================
    ★★★ R138 M — 블랙잭(샘플 12-03 B-1 · B-결과) — 초록 테이블 · 진짜 트럼프 꼴(그림 파일 없이) · 합계 알약 · 큰 단추 둘 · 아래 다른 사람 상태
    ★ 테이블 초록 · 카드 흰 바탕 · 빨강(♥♦)은 카드 그림의 색이라 토큰 밖(트럼프 꼴 그대로) — 그 밖 글자 · 알약 · 단추는 사이트 토큰
+   ★★★ R141 E (찬종 12-06 휴대폰 사진 넷) — 판 · 판 결과 같은 펠트 · 줄 = [이름 칸 | 카드 칸 | 알약 칸](이름 칸 = 알약 칸 폭 — 가운데 · 좌우 대칭) ·
+     카드 크기 = 휴대폰은 펠트 높이(cqh) · PC 는 높이 예산(--mg-fit) → 판 카드 높이를 다 쓴다(옛: 고정 크기 · 위아래 빈 띠 290 · 310px).
+     카드는 칸 안 제자리(--i)에 절대 위치 · 겹쳐 쌓는 폭 = 칸 폭에서(장 수가 많으면 좁게 · 숫자가 가려질 만큼이면 카드를 줄인다) ·
+     카드 = 왼쪽 위 숫자 + 가운데 문양 하나(작은 문양 없음 — 작은 화면에서 숫자 아래 문양이 가운데 문양과 겹쳤다).
    ============================================================================= */
 .bj-stage { display: flex; flex-direction: column; gap: var(--gap-block, 12px); align-items: stretch; }
-.bj-rule { margin: 0; text-align: center; font-size: 0.82rem; font-weight: 800; color: var(--text-dim); }
+.bj-bar-ghost { visibility: hidden; }
 .bj-felt {
-  display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
-  padding: 12px; border-radius: var(--radius);
+  /* 이름 칸 = 알약 칸(좌우 대칭) · 칸 사이 · 펠트 안쪽 */
+  --bj-side: 76px;
+  --bj-colgap: 8px;
+  --bj-padx: 12px;
+  --bj-pady: 10px;
+  --bj-rowgap: 8px;
+  --bj-state-h: 20px;
+  /* 카드 높이(높이로 정한 값) — 휴대폰 · PC 가 아래에서 덮는다 */
+  --bj-ch-h: 88px;
+  /* 카드 칸 폭 · 카드 폭(높이로 정한 값 · 칸 폭과 장 수로 줄인 값) · 겹쳐 쌓는 폭 — cqw = 펠트 폭(펠트가 칸) */
+  --bj-boxw: calc(100cqw - 2 * var(--bj-padx) - 2 * var(--bj-side) - 2 * var(--bj-colgap));
+  /* 폭이 모자라면: 앞 카드는 숫자 칸(카드 폭의 42% — 왼쪽 여백 8% + "10" 두 글자)만 보이게 겹치고, 그래도 넘치면 카드를 줄인다
+     → 카드 폭 = min(높이로 정한 폭, 칸 폭 / (1 + 0.42 × (장 수 − 1))) · R141 첫 재기: 최소 겹침 26px 고정이면 7장에서 30×43(390 폭도) */
+  --bj-cw: max(24px, min(calc(var(--bj-ch-h) * 0.705), calc(var(--bj-boxw) / (1 + 0.42 * (var(--n, 2) - 1)))));
+  --bj-ch: calc(var(--bj-cw) / 0.705);
+  container-type: inline-size;
+  container-name: bjfelt;
+  display: flex; flex-direction: column; justify-content: center; gap: var(--bj-rowgap);
+  padding: var(--bj-pady) var(--bj-padx); border-radius: var(--radius);
   background: radial-gradient(120% 90% at 50% 30%, #2f8f5b 0%, #1f6b43 70%, #185a37 100%);
   box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.12);
   color: #fff;
 }
-.bj-felt.small { padding: 10px; }
-.bj-side { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.bj-label { font-size: 0.75rem; font-weight: 800; opacity: 0.85; letter-spacing: 0.04em; }
-.bj-cards { display: flex; justify-content: center; gap: 6px; min-height: 64px; }
-.bj-cards.overlap { gap: 0; }
-.bj-cards.overlap > .pc-card + .pc-card { margin-left: -22px; }
+.bj-side { display: grid; grid-template-columns: var(--bj-side) minmax(0, 1fr) var(--bj-side); align-items: center; gap: var(--bj-colgap); }
+.bj-label { text-align: center; font-size: 0.85rem; font-weight: 800; opacity: 0.9; letter-spacing: 0.04em; }
+.bj-pill-slot { display: flex; justify-content: center; min-width: 0; }
+.bj-cards {
+  --bj-step: min(calc(var(--bj-cw) + 6px), calc((var(--bj-boxw) - var(--bj-cw)) / max(var(--k, 1) - 1, 1)));
+  --bj-x0: calc((var(--bj-boxw) - var(--bj-cw) - (var(--k, 1) - 1) * var(--bj-step)) / 2);
+  position: relative; height: var(--bj-ch); min-width: 0;
+}
+.bj-cards > .pc-card { position: absolute; top: 0; left: calc(var(--bj-x0) + var(--i, 0) * var(--bj-step)); width: var(--bj-cw); height: var(--bj-ch); }
 .pc-card {
   position: relative; display: inline-block; flex: none;
-  width: 44px; height: 62px; border-radius: 6px;
+  width: 44px; height: 62px; border-radius: 8px;
   background: #fff; color: #23202f;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
   font-weight: 900; line-height: 1;
   animation: bj-in var(--pop-dur, 0.14s) ease-out;
 }
-.pc-card.big { width: 62px; height: 88px; border-radius: 8px; }
 .pc-card.red { color: #d22b3c; }
 .pc-card.back {
   background: repeating-linear-gradient(45deg, var(--accent) 0 6px, var(--accent-2) 6px 12px);
   box-shadow: inset 0 0 0 3px #fff, 0 2px 4px rgba(0, 0, 0, 0.25);
 }
 .pc-card.flip { animation: bj-flip 0.36s ease-out; }
-.pc-tl, .pc-br { position: absolute; display: flex; flex-direction: column; align-items: center; font-size: 0.78rem; }
-.pc-card.big .pc-tl, .pc-card.big .pc-br { font-size: 0.95rem; }
-.pc-tl i, .pc-br i { font-style: normal; font-size: 0.8em; }
-.pc-tl { left: 4px; top: 4px; }
-.pc-br { right: 4px; bottom: 4px; transform: rotate(180deg); }
-.pc-md { position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.4rem; }
-.pc-card.big .pc-md { font-size: 2rem; }
+/* 왼쪽 위 = 숫자 · 문자만 · 가운데 아래쪽 = 큰 문양 하나(숫자 칸 아래에서 시작 — 겹치지 않는다) */
+.pc-tl { position: absolute; left: 8%; top: 6%; font-size: clamp(11px, calc(var(--bj-cw, 44px) * 0.27), 26px); line-height: 1.1; }
+.pc-md { position: absolute; inset: 32% 0 0 0; display: grid; place-items: center; font-size: calc(var(--bj-cw, 44px) * 0.5); line-height: 1; }
+/* 다른 사람 줄의 작은 카드 — 숫자 위 · 문양 아래(한 칸에 둘 · 안 겹침) */
+.pc-card.mini { width: 22px; height: 32px; border-radius: 4px; animation: none; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
+.pc-card.mini .pc-tl, .pc-card.mini .pc-md { position: static; inset: auto; font-size: 10px; line-height: 14px; height: 14px; display: block; overflow: visible; }
 @keyframes bj-in { from { transform: translateX(18px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes bj-flip { from { transform: rotateY(90deg); } to { transform: none; } }
-.bj-sum-wrap { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-:where(.ui-mobile) .room[data-state='MINIGAME'] .bj-sum-wrap { display: contents; }
-.bj-sum { padding: 2px 12px; border-radius: 999px; background: var(--surface); color: var(--text); font-size: 1rem; font-weight: 900; }
+/* 합계 알약 — 한 자리 · 넘으면 숫자 위 + "버스트" 아래(알약 안) · 결과 전 딜러 알약은 빈 자리(ghost) */
+.bj-sum { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; max-width: 100%; padding: 4px 10px; border-radius: 999px; background: var(--surface); color: var(--text); font-size: 1rem; font-weight: 900; line-height: 1.1; white-space: nowrap; }
+.bj-sum b { font-weight: 900; }
+.bj-sum small { font-size: 0.68rem; font-weight: 800; }
+.bj-sum.ghost { visibility: hidden; }
 .bj-sum.twentyone { background: var(--ok-soft); color: var(--ok); }
-.bj-sum.bust { background: var(--bad-soft); color: var(--bad); }
-.bj-sum-note { font-size: 0.7rem; font-weight: 700; opacity: 0.9; }
-.bj-state { margin: 0; min-height: 1.3em; font-size: 0.82rem; font-weight: 800; }
+.bj-sum.bust { background: var(--bad-soft); color: var(--bad); border-radius: 14px; }
+.bj-state { margin: 0; height: var(--bj-state-h); line-height: var(--bj-state-h); text-align: center; font-size: 0.85rem; font-weight: 800; white-space: nowrap; overflow: hidden; }
 .bj-state.bad { color: #ffd0d6; }
 .bj-state.good { color: #fff3b0; }
 .bj-actions { display: flex; gap: 10px; }
@@ -12030,43 +12055,47 @@ button.pop-back {
 .bj-other b { color: var(--text); }
 .bj-other.st-bust b { color: var(--bad); }
 .bj-other.st-blackjack b { color: var(--ok); }
-.bj-dot { display: inline-block; width: 8px; height: 8px; border-radius: 99px; }
+.bj-dot { display: inline-block; flex: none; width: 8px; height: 8px; border-radius: 99px; }
 .bj-other-name { white-space: nowrap; } /* ★ R140 A — 닉네임은 "…" 로 줄이지 않는다(D-192 · 옛 max-width 6em + ellipsis) · 줄은 사람 단위로 꺾인다(flex-wrap) */
-.bj-art { display: flex; justify-content: center; gap: 6px; }
-.bj-result { display: flex; flex-direction: column; gap: var(--gap-block, 12px); }
-.bj-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+/* 안내 화면 그림 — 그림 칸 폭에 맞춰(두 장 = 칸 폭) · 옛: 큰 카드 둘(98px)이 낮은 판 그림 칸 76px 밖으로 넘쳐 카드 테두리 · 글과 닿았다 */
+.bj-art { --bj-cw: calc(50cqw - 4px); container-type: inline-size; display: flex; justify-content: center; gap: 8px; width: 100%; }
+.bj-art > .pc-card { width: calc(50% - 4px); height: auto; aspect-ratio: 62 / 88; }
+/* 결과 — 다른 사람 줄(이긴 순) · 딜러 카드가 다 뒤집히기 전에는 자리만(보이지 않음 — 자리가 튀지 않게) */
+.bj-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; align-content: start; }
+.bj-rows.wait { visibility: hidden; }
 .bj-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto auto auto; align-items: center; gap: 8px; padding: 4px 8px; border-radius: var(--radius-sm); background: var(--surface-2); font-size: 0.85rem; }
-.bj-row.me { box-shadow: inset 0 0 0 var(--bw) var(--accent); }
-.bj-row-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 800; }
+.bj-row-name { font-weight: 800; min-width: 0; overflow-wrap: anywhere; line-height: 1.2; } /* ★ R141 — 좁으면 두 줄로 꺾는다("…" · 잘림 없음 — D-192 · 360 폭 10자 닉네임 + 작은 카드 넷) */
 .bj-row-cards { display: inline-flex; gap: 2px; }
-.bj-row-cards .pc-card { width: 22px; height: 30px; border-radius: 4px; animation: none; }
-.bj-row-cards .pc-tl { font-size: 0.6rem; left: 2px; top: 2px; }
-.bj-row-cards .pc-md, .bj-row-cards .pc-br { display: none; }
 .bj-row-total { font-weight: 900; }
 .bj-row.o-blackjack .bj-row-out, .bj-row.o-win .bj-row-out { color: var(--ok); }
 .bj-row.o-lose .bj-row-out, .bj-row.o-bust .bj-row-out { color: var(--bad); }
-/* 휴대폰 판 — 딜러 · 나 를 한 줄씩(이름 · 카드 · 합계 나란히)으로 접어 판 칸(남는 높이) 안에 다 들어가게 */
-:where(.ui-mobile) .room[data-state='MINIGAME'] .bj-stage { gap: 6px; }
-:where(.ui-mobile) .room[data-state='MINIGAME'] .bj-rule { font-size: 0.72rem; line-height: 1.3; }
-:where(.ui-mobile) .room[data-state='MINIGAME'] .bj-felt { padding: 8px 10px; gap: 6px; }
-:where(.ui-mobile) .room[data-state='MINIGAME'] .bj-side { flex-direction: row; justify-content: center; gap: 10px; flex-wrap: wrap; row-gap: 2px; }
-:where(.ui-mobile) .room[data-state='MINIGAME'] .bj-label { width: 2.4em; text-align: center; }
-:where(.ui-mobile) .room[data-state='MINIGAME'] .bj-cards { min-height: 0; }
-:where(.ui-mobile) .room[data-state='MINIGAME'] .pc-card { width: 34px; height: 48px; }
-:where(.ui-mobile) .room[data-state='MINIGAME'] .pc-card .pc-md { font-size: 1.05rem; }
-:where(.ui-mobile) .room[data-state='MINIGAME'] .pc-card .pc-br { display: none; }
-:where(.ui-mobile) .room[data-state='MINIGAME'] .pc-card.big { width: 46px; height: 64px; }
-:where(.ui-mobile) .room[data-state='MINIGAME'] .pc-card.big .pc-md { font-size: 1.5rem; }
-:where(.ui-mobile) .room[data-state='MINIGAME'] .bj-cards.overlap > .pc-card + .pc-card { margin-left: -16px; }
-:where(.ui-mobile) .room[data-state='MINIGAME'] .bj-sum-note { width: 100%; text-align: center; font-size: 0.66rem; }
-:where(.ui-mobile) .room[data-state='MINIGAME'] .bj-state { width: 100%; text-align: center; min-height: 0; font-size: 0.74rem; }
+/* ── 휴대폰: 판 덩어리가 판 카드의 남는 높이를 다 받고 · 펠트가 그 안의 남는 높이를 받는다(펠트 = 높이 칸 · 카드 = 펠트 높이에서) */
+:where(.ui-mobile) .room[data-state='MINIGAME'] .mg-card > .bj-stage { flex: 1 1 0; min-height: 0; margin-top: 0; margin-bottom: 0; }
+:where(.ui-mobile) .room[data-state='MINIGAME'] .bj-stage { gap: 8px; }
+:where(.ui-mobile) .room[data-state='MINIGAME'] .bj-felt {
+  --bj-side: 64px;
+  --bj-colgap: 6px;
+  --bj-padx: 10px;
+  --bj-pady: 8px;
+  --bj-rowgap: 6px;
+  --bj-state-h: 18px;
+  --bj-ch-h: clamp(44px, calc((100cqh - 2 * var(--bj-pady) - 2 * var(--bj-rowgap) - var(--bj-state-h)) / 2), 170px);
+  container-type: size;
+  flex: 1 1 0;
+  min-height: 136px;
+}
+:where(.ui-mobile) .room[data-state='MINIGAME'] .bj-sum { font-size: 0.88rem; padding: 3px 8px; }
+:where(.ui-mobile) .room[data-state='MINIGAME'] .bj-label { font-size: 0.78rem; }
+:where(.ui-mobile) .room[data-state='MINIGAME'] .bj-state { font-size: 0.78rem; }
 :where(.ui-mobile) .room[data-state='MINIGAME'] .bj-actions button { min-height: 44px; font-size: 1rem; }
 :where(.ui-mobile) .room[data-state='MINIGAME'] .bj-others { font-size: 0.74rem; gap: 2px 10px; }
-:where(.ui-mobile) .room[data-state='MINIGAME'] .bj-result { gap: 6px; }
-:where(.ui-mobile) .room[data-state='MINIGAME'] .bj-rows { gap: 2px; }
+:where(.ui-mobile) .room[data-state='MINIGAME'] .bj-rows { flex: 0 1 auto; min-height: 0; max-height: 46%; overflow-y: auto; overscroll-behavior: contain; gap: 2px; }
 :where(.ui-mobile) .room[data-state='MINIGAME'] .bj-row { padding: 2px 8px; font-size: 0.8rem; }
-:where(.ui-mobile) .room[data-state='MINIGAME'] .bj-row-cards .pc-card { width: 22px; height: 30px; }
-:where(.ui-mobile) .room[data-state='MINIGAME'] .bj-row-cards .pc-md { display: none; }
+/* ── PC: 카드 높이 = 높이 예산(--mg-fit · R140 A) − 판 카드의 다른 덩어리(머리 · 시간 막대 · 펠트 안쪽 · 상태 줄 · --bj-below = 펠트 아래 — 화면이 넣는다) */
+:where(.ui-pc) .room[data-state='MINIGAME'] .bj-felt { --bj-ch-h: clamp(40px, calc((var(--mg-fit) - 150px - var(--bj-below, 60px)) / 2), 124px); } /* 150 = 잰 값(1280×720 판 카드 330 − 카드 두 줄 104 − 펠트 아래 84 = 142) + 여유 8 */
+:where(.ui-pc) .room[data-state='MINIGAME'] .bj-rows { max-height: calc(3 * 34px); overflow-y: auto; overscroll-behavior: contain; }
+:where(.ui-pc) .room.fit-tight[data-state='MINIGAME'] .bj-stage { gap: 8px; }
+:where(.ui-pc) .room.fit-tight[data-state='MINIGAME'] .bj-actions button { min-height: 44px; }
 
 /* =============================================================================
    ★★★ R138 N — 라이어 휴대폰 틀(샘플 C-1 "할 일 칸")
@@ -12579,17 +12608,7 @@ button.send-btn.liar-send { background: var(--accent-2); border-color: var(--acc
   height: clamp(56px, calc(var(--mg-fit) - 296px), 220px);
 }
 
-/* 블랙잭 판 — 예산이 모자라 여백을 줄인 때(fit-tight): 딜러 · 나 를 한 줄씩(휴대폰과 같은 꼴 · 글자 크기는 PC 그대로) · 패는 예산만큼(비율 유지 · 바닥 = 휴대폰 크기) */
-:where(.ui-pc) .room.fit-tight[data-state='MINIGAME'] .bj-stage { gap: 8px; }
-:where(.ui-pc) .room.fit-tight[data-state='MINIGAME'] .bj-felt { padding: 8px 12px; gap: 6px; }
-:where(.ui-pc) .room.fit-tight[data-state='MINIGAME'] .bj-side { flex-direction: row; justify-content: center; gap: 12px; flex-wrap: wrap; row-gap: 2px; }
-:where(.ui-pc) .room.fit-tight[data-state='MINIGAME'] .bj-label { width: 2.4em; text-align: center; }
-:where(.ui-pc) .room.fit-tight[data-state='MINIGAME'] .bj-cards { min-height: 0; }
-:where(.ui-pc) .room.fit-tight[data-state='MINIGAME'] .bj-actions button { min-height: 44px; }
-:where(.ui-pc) .room.fit-tight[data-state='MINIGAME'] .bj-sum-wrap { flex-direction: row; gap: 8px; }
-:where(.ui-pc) .room.fit-tight[data-state='MINIGAME'] .bj-state { width: 100%; text-align: center; min-height: 0; }
-:where(.ui-pc) .room.fit-tight[data-state='MINIGAME'] .bj-felt .pc-card.big { height: clamp(56px, calc((var(--mg-fit) - 240px) / 1.6), 88px); width: auto; aspect-ratio: 62 / 88; }
-:where(.ui-pc) .room.fit-tight[data-state='MINIGAME'] .bj-felt .pc-card:not(.big) { height: clamp(44px, calc((var(--mg-fit) - 240px) / 2.2), 62px); width: auto; aspect-ratio: 44 / 62; }
+/* (★★★ R141 E — 블랙잭 PC 맞춤은 위 블랙잭 블록 한 곳으로 옮김: 카드 = 예산 식 · 딜러 · 나 한 줄 꼴이 기본) */
 /* 판 결과의 공개 칸(많이 말하기 · 겹치면 무효 · 순서 정답 · 어느 쪽 · 가격 …) — 예산을 넘으면 공개 칸 통째로 그 칸 안에서(머리 · 결과 표는 늘 보임 · 칸 안 스크롤 docs/27 §1) */
 :where(.ui-pc) .room[data-state='MINIGAME'] .mg-result > :is(.topic-reveal, .quiz-reveal) {
   max-height: max(96px, calc(var(--mg-fit) - 160px));

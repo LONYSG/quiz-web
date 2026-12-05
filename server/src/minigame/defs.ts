@@ -75,7 +75,7 @@ import {
   TAP_MAX_PER_SEC,
   BJ_PLAY_MS,
   BJ_RESULT_MS,
-  BJ_RULE_LINE,
+  BJ_START_CARDS,
   bjDealerPlay,
   bjDeck,
   bjIsBlackjack,
@@ -175,17 +175,6 @@ export interface MinigameDef {
    *   임시(provisional) 값이 하나라도 오면 "냈다" 로 센다. 그렇지 않으면 놀이 내내 0명으로 보인다.
    */
   countProvisional?: boolean;
-  /** ★ R080 — 퀴즈류지만 문항 경험을 남기지 않는다(객관식 5연속 — 보기로 본 것은 푼 게 아니다) */
-  noItemExperience?: boolean;
-  /** ★ R081 — 판 결과 뒤 미니게임을 여기서 끝낼까(빙고 — 한 명 빼고 전원 빙고). 없으면 판을 다 돈다 */
-  isOver?(spec: RoundSpec): boolean;
-  /**
-   * ★ R084 — 입력(임시 포함)이 들어올 때마다 "이 판을 지금 끝낼까"(노래 — 전원이 하나라도 맞힘 · 접속자 과반 재생 실패).
-   *   connected = 접속 중인 참가자. true 면 엔진이 바로 판을 끝낸다(정산은 finalizeRound)
-   */
-  earlyEnd?(spec: RoundSpec, subs: ReadonlyMap<string, ParsedInput & { provisional: boolean }>, connected: readonly string[]): boolean;
-  /** ★ R081 — 판을 일찍 끝낼 때 기다리지 않을 사람(빙고 — 이미 빙고한 사람은 호명하지 않는다) */
-  skipWait?(spec: RoundSpec, accountId: string): boolean;
   /**
    * ★ 입력 검사 · 판정 값 계산 (서버). 이상한 값이면 null(받지 않음).
    *   provisional = true 면 "아직 확정 아님"(균형 — 움직이는 동안 보내는 값 · 마감 때 마지막 것을 쓴다)
@@ -789,18 +778,16 @@ const blackjack: MinigameDef = {
     const dealer = [take(), take()];
     const hands: Record<string, BjCard[]> = {};
     const status: Record<string, BjStatus> = {};
+    // ★★★ R141 — 내 카드 1장으로 시작(둘째 장부터 내가 뽑는다 · 블랙잭은 첫 [한 장 더]에서) · 판 위 안내 줄(rule)은 없앰
     for (const a of ctx.participants) {
-      hands[a] = [take(), take()];
-      status[a] = bjIsBlackjack(hands[a]!) ? 'blackjack' : 'playing';
+      hands[a] = Array.from({ length: BJ_START_CARDS }, take);
+      status[a] = 'playing';
     }
-    return [{ itemKey: 'blackjack-1', params: { dealerUp: dealer[0], status, rule: BJ_RULE_LINE }, secret: { deck, ptr, dealer, hands } satisfies BjSecret, playMs: BJ_PLAY_MS, resultMs: BJ_RESULT_MS, seed }];
+    return [{ itemKey: 'blackjack-1', params: { dealerUp: dealer[0], status }, secret: { deck, ptr, dealer, hands } satisfies BjSecret, playMs: BJ_PLAY_MS, resultMs: BJ_RESULT_MS, seed }];
   },
   privateFor(spec, accountId) {
     const hand = bjSecretOf(spec).hands[accountId];
     return hand ? { hand } : null;
-  },
-  skipWait(spec, accountId) {
-    return bjStatusOf(spec)[accountId] === 'blackjack';
   },
   parseInput(raw, spec, ctx) {
     const obj = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : null;
@@ -822,7 +809,8 @@ const blackjack: MinigameDef = {
     const t = bjTotals(hand);
     const bust = t.hard > 21;
     const final = act === 'stand' || bust || t.best === 21;
-    if (final) status[who] = bust ? 'bust' : 'stand';
+    // ★★★ R141 — 처음 두 장 21(깔린 1장 + 첫 한 장 더) = 블랙잭 상태(판 중 다른 사람 줄에 "블랙잭!")
+    if (final) status[who] = bust ? 'bust' : bjIsBlackjack(hand) ? 'blackjack' : 'stand';
     return {
       input: { act, cards: [...hand] },
       value: null, // 판 끝(finalizeRound)에 딜러와 견줘 정한다

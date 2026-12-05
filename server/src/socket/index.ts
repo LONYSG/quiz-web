@@ -58,7 +58,7 @@ import {
 } from '../game/question.js';
 import { broadcastPauseStatus, pauseIfNoActive, resumeGame } from '../game/pause.js';
 import { loadAllItemExperiences } from '../db/minigameItems.js';
-import { stopMinigame, submitMinigame, testStepMinigame } from '../minigame/engine.js';
+import { stopMinigame, submitMinigame, testSetBlackjack, testStepMinigame } from '../minigame/engine.js';
 import { config } from '../config.js';
 import { refreshLobbyInfo } from '../lobby/info.js';
 import { destroyRoom } from '../rooms/lifecycle.js';
@@ -1295,6 +1295,23 @@ function registerRoomHandlers(socket: Socket): void {
     onRoom<{ target: string }>(socket, 'liar.testNextLiar', { requireHost: true, allowedStates: ['LIAR'], parse: (raw) => { const t = parseString(parseObject(raw)?.target, 1, 32); return t === null ? null : { target: t }; } }, ({ room, payload }) => liarTestNextLiar(room, payload.target));
     onRoom(socket, 'minigame.testStep', { requireHost: true, allowedStates: ['MINIGAME'] }, ({ room }) => {
       testStepMinigame(room);
+    });
+    // ★★★ R141 E — 블랙잭 패 정하기(검사 서버 · 방장 · 판 중)
+    const cards = (v: unknown) => (Array.isArray(v) && v.length <= 60 && v.every((c) => typeof c === 'string' && /^(A|[2-9]|10|J|Q|K)[SHDC]$/.test(c)) ? (v as string[]) : null);
+    onRoom<{ dealer: string[]; hands: string[][]; deck: string[]; status?: string[] }>(socket, 'minigame.testBlackjack', {
+      requireHost: true,
+      allowedStates: ['MINIGAME'],
+      parse: (raw) => {
+        const o = parseObject(raw);
+        const dealer = cards(o?.dealer);
+        const deck = cards(o?.deck);
+        const hands = Array.isArray(o?.hands) ? (o.hands as unknown[]).map(cards) : null;
+        if (!dealer || !deck || !hands || hands.some((h) => h === null)) return null;
+        const status = Array.isArray(o?.status) && (o.status as unknown[]).every((s) => ['playing', 'stand', 'bust', 'blackjack'].includes(String(s))) ? (o.status as string[]) : undefined;
+        return { dealer, deck, hands: hands as string[][], status };
+      },
+    }, ({ room, payload }) => {
+      testSetBlackjack(room, payload);
     });
   }
 

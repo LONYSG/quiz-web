@@ -426,15 +426,7 @@ export function submitMinigame(
   if (!parsed) return 'bad_input';
   subs.set(accountId, parsed);
   if (parsed.feedback) onFeedback?.(parsed.feedback);
-  // ★ R084 — 임시 입력으로도 판이 끝날 수 있는 게임(노래 — 전원이 하나라도 맞힘 · 접속자 과반 재생 실패)
-  const early = MINIGAME_DEFS[run.key].earlyEnd;
-  if (early) {
-    const connected = run.participants.filter((p) => room.players.get(p.accountId)?.connected).map((p) => p.accountId);
-    if (early(spec, subs, connected)) {
-      endRound(room, run, Date.now());
-      return 'ok';
-    }
-  }
+  // (★★★ R141 — 노래 미니게임의 earlyEnd · 빙고의 skipWait · isOver · 객관식의 noItemExperience 갈고리는 쓰는 게임이 없어 지웠다)
   // ★ R066 (D-276) — 소수파 · 연타는 첫 임시 값에서 제출 수를 알린다(명수가 오르게)
   if (parsed.provisional && !prev && MINIGAME_DEFS[run.key].countProvisional) broadcast(room);
   if (!parsed.provisional) {
@@ -449,12 +441,9 @@ export function submitMinigame(
 function maybeEndPlayEarly(room: Room, run: MinigameRun, now: number): void {
   if (run.phase !== 'play') return;
   const subs = run.submissions[run.roundIndex]!;
-  const spec = run.rounds[run.roundIndex]!;
-  const skip = MINIGAME_DEFS[run.key].skipWait;
   const waiting = run.participants.filter((p) => {
     const pl = room.players.get(p.accountId);
     if (!pl || !pl.connected) return false;
-    if (skip?.(spec, p.accountId)) return false;
     const s = subs.get(p.accountId);
     return !s || s.provisional;
   });
@@ -471,6 +460,31 @@ export function testStepMinigame(room: Room): boolean {
   const now = Date.now();
   run.phaseEndsAt = now;
   checkMinigame(room, now);
+  return true;
+}
+
+/**
+ * ★★★ R141 E — 검사용(MINIGAME_TEST_STEP=1 일 때만 소켓이 부른다): 블랙잭 판(play)의 패를 정한다 — 화면 검사가 장 수(1 · 2 · 5 · 7) ·
+ *   A 든 손 · 버스트 직전 · 딜러 장 수(2~6)를 만들어 잰다. hands = 참가자 차례(들어온 순)대로 · deck = 그 뒤 뽑힐 카드(딜러 뽑기 포함) · status 는 뽑는 중으로.
+ */
+export function testSetBlackjack(room: Room, p: { dealer: string[]; hands: string[][]; deck: string[]; status?: string[] }): boolean {
+  const run = room.minigame;
+  if (!config.tuning.minigameTestStep || !run || room.state !== 'MINIGAME' || run.key !== 'blackjack' || run.phase !== 'play') return false;
+  const spec = run.rounds[run.roundIndex];
+  if (!spec) return false;
+  const sec = spec.secret as { deck: string[]; ptr: number; dealer: string[]; hands: Record<string, string[]> };
+  const st = spec.params.status as Record<string, string>;
+  sec.dealer = [...p.dealer];
+  sec.deck = [...p.deck];
+  sec.ptr = 0;
+  run.participants.forEach((pp, i) => {
+    const h = p.hands[i] ?? p.hands[p.hands.length - 1] ?? [];
+    sec.hands[pp.accountId] = [...h];
+    st[pp.accountId] = p.status?.[i] ?? 'playing';
+  });
+  spec.params.dealerUp = sec.dealer[0];
+  run.submissions[run.roundIndex]?.clear();
+  broadcast(room);
   return true;
 }
 
@@ -500,9 +514,7 @@ export function checkMinigame(room: Room, now: number): void {
       break;
     case 'rules':
     case 'roundResult':
-      // ★ R081 — 빙고처럼 판을 다 돌기 전에 끝나는 게임(isOver)
-      const overSpec = run.phase === 'roundResult' ? run.rounds[run.roundIndex] : undefined;
-      if (run.roundIndex + 1 >= run.rounds.length || (overSpec && MINIGAME_DEFS[run.key].isOver?.(overSpec))) {
+      if (run.roundIndex + 1 >= run.rounds.length) {
         enterFinal(room, run, now);
         break;
       }
@@ -592,7 +604,7 @@ function endRound(room: Room, run: MinigameRun, now: number): void {
     ),
   );
   // ★ 퀴즈류(R052) — 정답이 공개되는 순간 접속 중인 참가자에게 경험 기록(01 12장) · 이 게임 메모리에도(다음 미니게임 선정)
-  if (def.info.kind === 'quiz' && !def.noItemExperience) {
+  if (def.info.kind === 'quiz') {
     const witnesses = run.participants.filter((p) => room.players.get(p.accountId)?.connected).map((p) => p.accountId);
     const itemKey = run.rounds[idx]!.itemKey;
     const mq = room.game?.minigameQuiz;

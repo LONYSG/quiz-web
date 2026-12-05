@@ -379,7 +379,7 @@ function readyDesc(view: MinigameView): string {
     case 'gauge':
       return p.hidden ? '가운데가 가려져요 — 감으로!' : `왕복 ${(Number(p.periodMs ?? 0) / 1000).toFixed(1)}초`;
     case 'blackjack':
-      return '21에 가깝게 — 넘으면 짐!';
+      return '21에 가깝게! 넘으면 져요'; // ★★★ R141 — 설명 한 줄과 같은 말
     case 'tap':
       return `${TAP_PLAY_MS / 1000}초 — 최대한 많이!`; // ★ R102
   }

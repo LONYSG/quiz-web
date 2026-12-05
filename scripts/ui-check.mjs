@@ -765,11 +765,12 @@ async function ensureServer() {
     // ★★ R123 — 검사 서버는 기본으로 콘텐츠 줄이기를 끈다(미니게임만 버튼 · 주제 고르기 같은 옛 화면을 시험하는 묶음) · --r123 만 실제 규칙(TRIM)
     env: {
       ...process.env,
-      ...(R123_ONLY || R124_ONLY || R125_ONLY || R125_PART || R127_PART || R128_PART || R129_ONLY || R130_PART || R132_PART || R133_PART || R134_PART || R135_PART || R138_PART || R139_PART || R140_PART ? {} : { TRIM_OFF: '1' }),
+      ...(R123_ONLY || R124_ONLY || R125_ONLY || R125_PART || R127_PART || R128_PART || R129_ONLY || R130_PART || R132_PART || R133_PART || R134_PART || R135_PART || R138_PART || R139_PART || R140_PART || R141_PART ? {} : { TRIM_OFF: '1' }),
       ...(R138_PART ? { GONGBANG: '1', SOLO: '1', BELT: '1', ...(process.env.R138_ENV ? JSON.parse(process.env.R138_ENV) : {}) } : {}),
       ...(R139_PART ? { GONGBANG: '1', SOLO: '1', BELT: '1', SOLO_TEST_TIME_MS: '30000', ...(process.env.R139_ENV ? JSON.parse(process.env.R139_ENV) : {}) } : {}),
       // ★★★ R140 D-3 — R125 sweep B6 캐치 키 검사는 방장이 그리는 차례에 기댄다 → 차례가 무작위가 된 R139 2-C(8d4f5bbf)부터 방장 차례가 안 와 실패 · 옛 캐치 묶음(R083~R095)과 같이 검사 서버만 입장순
       ...(R125_ONLY || R125_PART ? { DRAW_TURN_ORDER: 'join' } : {}),
+      ...(R141_PART ? { GONGBANG: '1', SOLO: '1', BELT: '1', MINIGAME_TEST_STEP: '1', MINIGAME_PHASE_SCALE: '20', MINIGAME_PLAY_SCALE: '20', MINIGAME_MAX_ROUNDS: '1', ...(process.env.R141_ENV ? JSON.parse(process.env.R141_ENV) : {}) } : {}),
       ...(R140_PART ? { GONGBANG: '1', SOLO: '1', BELT: '1', MINIGAME_TEST_STEP: '1', MINIGAME_PHASE_SCALE: '20', MINIGAME_PLAY_SCALE: '20', MINIGAME_MAX_ROUNDS: '1', ...(process.env.R140_ENV ? JSON.parse(process.env.R140_ENV) : {}) } : {}),
       // ★★ R134 — 미니게임 단계를 붙잡아 두고(배율 20) 검사가 다 잰 뒤 minigame.testStep 으로 넘긴다 · 판 1 · 캐치마인드 정답 공개 90초
       ...(R134_PART ? { GONGBANG: '1', SOLO: '1', BELT: '1', MINIGAME_TEST_STEP: '1', MINIGAME_PHASE_SCALE: '20', MINIGAME_PLAY_SCALE: '20', MINIGAME_MAX_ROUNDS: '1', DRAW_REVEAL_MS: '90000' } : {}),
@@ -1135,6 +1136,8 @@ const R138_PART = (args.find((a) => a.startsWith('--r138=')) ?? '').slice(7) || 
 const R139_PART = (args.find((a) => a.startsWith('--r139=')) ?? '').slice(7);
 /** ★★★ R140 — R139 가 못 고친 것 · 못 잰 것(`--r140=a,b,…` · SHOT_DIR=r140 · R140_TAG=before|after) — scripts/ui-check-r140.mjs · 서버 GONGBANG=1 SOLO=1 BELT=1 MINIGAME_TEST_STEP=1 */
 const R140_PART = (args.find((a) => a.startsWith('--r140=')) ?? '').slice(7);
+/** ★★★ R141 — 숨긴 미니게임 지움 · 키보드 화면 · 블랙잭 · 위 막대 · 일시정지(`--r141=e,f,g,b,c,rules` · SHOT_DIR=r141 · R141_TAG=before|after) — scripts/ui-check-r141.mjs */
+const R141_PART = (args.find((a) => a.startsWith('--r141=')) ?? '').slice(7);
 /** ★ R042 D — 소리 전수 점검 (`--sound`): 클릭(PC)·터치 흉내(모바일)로 한 판 — 소리마다 호출·재생 경로를 본다 */
 const SOUND_ONLY = args.includes('--sound');
 // ★ R041 — 1536×864 = 15인치 FHD 125% (건우 노트북). lap2 = 같은 노트북 브라우저 안쪽 높이(주소창·탭을 뺀 추정치)
@@ -12075,6 +12078,11 @@ try {
   if (R134_PART) {
     const m = await import('./ui-check-r134.mjs');
     await m.r134Flow({ browser, BASE, ROOT, sleep, snap, record, realClick, realType, signUp, setTheme, newPage, touchDevice, withPg, ACCOUNT_PREFIX }, R134_PART);
+    throw Object.assign(new Error('shots done'), { shotsDone: true });
+  }
+  if (R141_PART) {
+    const m = await import('./ui-check-r141.mjs');
+    await m.r141Flow({ browser, BASE, ROOT, sleep, snap, record, realClick, realClickAt, realType, signUp, setTheme, newPage, touchDevice, withPg, ACCOUNT_PREFIX, createRoom, cleanupAccounts, answerCurrent, loginAs }, R141_PART);
     throw Object.assign(new Error('shots done'), { shotsDone: true });
   }
   if (R140_PART) {

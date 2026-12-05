@@ -350,7 +350,8 @@ export const MINIGAMES: readonly MinigameInfo[] = [
   {
     key: 'blackjack',
     name: '블랙잭',
-    oneLine: '21에 가깝게! 넘으면 짐 · 딜러는 17 이상이면 멈춰요 · A = 1 또는 11',
+    // ★★★ R141 (찬종 12-06) — 설명은 한 줄 · 판 위 안내 줄은 없앰(옛 "… 넘으면 짐 · 딜러는 17 이상이면 멈춰요 · A = 1 또는 11")
+    oneLine: '21에 가깝게! 넘으면 져요',
     controlsPc: 'Space 한 장 더, Enter 멈춤',
     controlsMobile: '[한 장 더]와 [멈춤]',
     kind: 'physical',
