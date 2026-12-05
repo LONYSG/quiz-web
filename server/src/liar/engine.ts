@@ -31,6 +31,7 @@ import { broadcastPlayers, finishGame } from '../game/question.js';
 import { liarTopics, type TopicSet, type TopicStore } from '../db/topics.js';
 import { insertLiarRound, recordLiarExperience } from '../db/liar.js';
 import { logErr } from '../log.js';
+import { config } from '../config.js';
 
 export interface LiarVoteLog {
   stage: 'vote' | 'revote' | 'final';
@@ -108,6 +109,8 @@ export interface LiarRun {
   usedItems: Set<string>;
   cur: LiarRound | null;
   done: number;
+  /** ★★★ R139 — 검사용: 다음 판 라이어(liar.testNextLiar · 검사 서버만) */
+  testNextLiar?: string | null;
 }
 
 const T = LIAR;
@@ -123,7 +126,19 @@ function shuffle<T>(arr: T[]): T[] {
 function setPhase(r: LiarRound, phase: LiarPhase, now: number, ms: number): void {
   r.phase = phase;
   r.phaseStartedAt = now;
-  r.phaseEndsAt = now + ms;
+  r.phaseEndsAt = now + ms * config.tuning.liarScale; // ★★★ R139 — 검사 서버만 늘린다(LIAR_SCALE · 실 서버 1)
+}
+
+/** ★★★ R139 2-B — 검사용: 다음 판 라이어를 정한다(MINIGAME_TEST_STEP=1 인 검사 서버 · 방장) */
+export function liarTestNextLiar(room: Room, target: string): void {
+  const run = room.game?.liar;
+  if (run) run.testNextLiar = target;
+}
+
+/** ★★★ R139 2-B — 검사용: 지금 단계를 바로 끝낸다(MINIGAME_TEST_STEP=1 인 검사 서버 · 방장) — 다음 tick 이 넘긴다 */
+export function liarTestStep(room: Room): void {
+  const r = room.game?.liar?.cur;
+  if (r && room.state === 'LIAR') r.phaseEndsAt = Date.now();
 }
 
 /** 지금 이 방에 있고 접속 중인 사람 */
@@ -270,7 +285,8 @@ export function liarView(room: Room, viewer: string): LiarView | null {
     keyword: r.phase === 'reveal' || appealing ? r.keyword : isLiar ? (r.mode === 'fool' && !open ? r.foolWord : null) : part ? r.keyword : null,
     amLiar,
     mode: r.mode,
-    foolWord: r.phase === 'reveal' ? r.foolWord : null,
+    // ★★★ R139 2-B F11 — 바보형 정체 공개(맞히기 · 이의제기)에서 라이어 본인에게만 받았던 낱말(줄 그어 보임) · 보는 사람은 결과 전까지 숨김
+    foolWord: r.phase === 'reveal' ? r.foolWord : isLiar && r.mode === 'fool' && open ? r.foolWord : null,
     spectating: !part,
     participants: r.participants,
     order: r.order,
@@ -349,7 +365,9 @@ function startRound(room: Room, now: number): boolean {
     finishGame(room, run.done > 0 ? 'completed' : 'no_questions', '제시어가 모자라 라이어 게임을 끝냈습니다.');
     return false;
   }
-  const liar = pickLiar(participants, run.liarCount, run.lastLiar);
+  const forced = run.testNextLiar && participants.includes(run.testNextLiar) ? run.testNextLiar : null;
+  run.testNextLiar = null;
+  const liar = forced ?? pickLiar(participants, run.liarCount, run.lastLiar);
   run.liarCount.set(liar, (run.liarCount.get(liar) ?? 0) + 1);
   run.lastLiar = liar;
   run.lastTopic = word.set.topic;
@@ -376,7 +394,7 @@ function startRound(room: Room, now: number): boolean {
     tie: null,
     phase: 'assign',
     phaseStartedAt: now,
-    phaseEndsAt: now + T.ASSIGN_MS,
+    phaseEndsAt: now + T.ASSIGN_MS * config.tuning.liarScale,
     votes: new Map(),
     accused: null,
     accusedTried: [],

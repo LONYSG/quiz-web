@@ -489,23 +489,17 @@ export async function r125SweepFlow(ctx) {
   let liarOk = false;
   if (await has(H, '[data-start-btn]:not([disabled])')) {
     await realClick(H, '[data-start-btn]');
-    await H.waitFor("document.querySelector('[data-liar-log]') !== null", 15000).catch(() => false);
+    // ★★★ R139 2-B — 설명 기록 접기(Tab)는 지움(접는 것 없음) — 판 화면까지 가서 맞춤 · 글만 본다
+    await H.waitFor("document.querySelector('.liar-card') !== null", 15000).catch(() => false);
     await size(H, R125_SIZES[7]);
-    if (await has(H, '[data-liar-log]')) {
+    if (await has(H, '.liar-card')) {
       liarOk = true;
-      await keyCheck(H, '라이어 Tab 설명 기록 열기 · 닫기', R125_SIZES[7], async () => {
-        const a = await H.evaluate("document.querySelector('[data-liar-log]')?.dataset.liarLog");
-        await press(H, 'Tab', 'Tab');
-        const b = await H.evaluate("document.querySelector('[data-liar-log]')?.dataset.liarLog");
-        await press(H, 'Tab', 'Tab');
-        return a !== b;
-      });
       await checkFit(H, '라이어 판', R125_SIZES[7]);
       await scanText(H, '라이어 판');
       await snap(H, 'r125-liar-m390-pastel');
     }
   }
-  record('★ R125 B6 라이어 — 판 화면까지 갔다(Tab 검사 함)', liarOk, '');
+  record('★ R125 B6 라이어 — 판 화면까지 갔다', liarOk, '');
   g2.disconnect();
   g1.disconnect();
   await size(H, R125_SIZES[0]);

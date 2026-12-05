@@ -474,7 +474,7 @@ async function partEname(ctx) {
 }
 
 /** 소켓 봇(가입 · 로그인) — 화면 없이 방에 들어가는 손님 */
-async function sockBot(ctx, tag, nick) {
+export async function sockBot(ctx, tag, nick) {
   const { BASE, sleep } = ctx;
   const { io: ioc } = await import('socket.io-client');
   const loginId = `${ctx.ACCOUNT_PREFIX}_${tag}`.toLowerCase();
@@ -684,6 +684,7 @@ export async function r139Flow(ctx, partArg) {
     else if (p === 'f') await partF(ctx);
     else if (p === 'g') await partG(ctx);
     else if (p === 'h') await partH(ctx);
+    else if (p === 'liar') await (await import('./ui-check-r139-liar.mjs')).liarFlow(ctx);
     else ctx.record(`R139 — 모르는 부분 ${p}`, false);
   }
 }

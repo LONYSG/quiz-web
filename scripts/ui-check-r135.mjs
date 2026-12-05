@@ -41,7 +41,7 @@ export const M135_ALLOW = {
   cut: [
     ['.room-title h1', '방 제목(30자) — 한 줄 · 끝 "…"(R133)', 8],
     ['.dir-title, .dir-name, .gb-room-title', '공방 목록 방 제목 — 한 줄 "…"', 10],
-    ['.nick, .seat-nick, .people-nick, .pc-nick, .winner-name, .rank-nick, .person-nick, .liar-person > span, .song-result-who > span', '닉네임(10자) — 한 줄 "…"(PC 자리 칸은 FitText 가 글자를 줄여 3자 남짓)', 3],
+    ['.nick, .seat-nick, .people-nick, .pc-nick, .winner-name, .rank-nick, .person-nick, .liar-cell-nick, .song-result-who > span', '닉네임(10자) — 한 줄 "…"(PC 자리 칸은 FitText 가 글자를 줄여 3자 남짓)', 3],
     ['.set-more-val', '요약 줄 값(옛 꼴)', 99],
     ['.yt-line-title', '영상 제목 한 줄', 8],
     ['.song-title, .song-artist, .sr-title, .sr-artist', '곡명 · 가수명 한 줄', 6],

@@ -135,8 +135,8 @@ export interface DrawView {
 export interface LiarView {
   round: number;
   rounds: number;
-  /** ★ R101 — discuss 더함 · tally 뺌 */
-  phase: 'assign' | 'describe' | 'discuss' | 'vote' | 'revote' | 'defense' | 'final' | 'guess' | 'appeal' | 'appealVote' | 'reveal';
+  /** ★ R101 — discuss 더함 · tally 뺌 · ★★★ R139 spotlight(설명 낸 사람 창 2초) · tie(동점 창 2초) */
+  phase: 'assign' | 'describe' | 'spotlight' | 'discuss' | 'vote' | 'tie' | 'revote' | 'defense' | 'final' | 'guess' | 'appeal' | 'appealVote' | 'reveal';
   phaseStartedAt: number;
   phaseEndsAt: number;
   topic: string;
@@ -147,19 +147,23 @@ export interface LiarView {
   participants: string[];
   order: string[];
   turn: string | null;
-  /** ★ R087 — kind: 설명(say) · 변론(defense) · bout: 몇 바퀴째 */
-  says: { accountId: string; text: string; auto: boolean; kind: 'say' | 'defense'; bout: number }[];
+  /** ★ R087 — kind: 설명(say) · 변론(defense) · bout: 몇 바퀴째 · ★★★ R139 missing = 미제출(글 없음) */
+  says: { accountId: string; text: string; missing: boolean; kind: 'say' | 'defense'; bout: number }[];
   bout: number;
   bouts: number;
   /** ★ R088 — 기본형 · 바보형 · 공개 때 라이어가 받은 단어 */
   mode: 'basic' | 'fool';
   foolWord: string | null;
   myVote: string | null;
+  /** 지금 투표(토론 끝 · 지목 · 최종 · 이의) 낸 수 · 낼 수 있는 수(진행 동그라미) */
   votedCount: number;
-  candidates: string[] | null;
+  voteEligible: number;
+  /** ★★★ R139 — 재투표인가 · 동점 창의 표(tie · revote) · 설명 강조 중인 사람(spotlight) */
+  revote: boolean;
+  tie: { counts: Record<string, number>; top: string[] } | null;
+  spot: string | null;
   accused: string | null;
   accusedTried: string[];
-  lastTally: { stage: 'vote' | 'revote'; votes: Record<string, string>; counts: Record<string, number>; top: string[] } | null;
   myFinal: boolean | null;
   lastFinal: { yes: number; no: number; eligible: number; passed: boolean } | null;
   liar: string | null;

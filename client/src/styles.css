@@ -9780,10 +9780,7 @@ button.preset.shake {
 /* =============================================================================
    ★★★ R082 — 라이어 게임 (D-339) — 상태는 글자 + 기호(▶ 차례 · ● 지목 · ✓ 내 표 — 사무실 흑백 D-324)
    ============================================================================= */
-.liar-card {
-  display: grid;
-  gap: 8px;
-}
+
 .liar-head {
   display: flex;
   flex-wrap: wrap;
@@ -9795,322 +9792,70 @@ button.preset.shake {
   color: var(--text-dim);
 }
 /* ★ R101 — 단계 줄(① 설명 → ② 토론 → ③ 투표 → ④ 변론 → ⑤ 결과) · 지금 할 일 · 토론 칸 — 기존 칩 · 강조 토큰 그대로 */
-.liar-steps {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 4px;
-}
-.liar-steps li {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 4px;
-  align-items: baseline;
-  justify-content: center;
-  padding: 5px 6px;
-  border-radius: var(--radius-sm);
-  background: var(--chip-bg);
-  color: var(--text-dim);
-  font-weight: 700;
-  font-size: 0.92rem;
-  text-align: center;
-  word-break: keep-all;
-}
-.liar-steps li.done {
-  opacity: 0.6;
-}
-.liar-steps li.on {
-  background: var(--accent);
-  color: var(--accent-ink);
-  font-weight: 900;
-}
-.liar-step-sub {
-  font-size: 0.75rem;
-  font-weight: 700;
-  opacity: 0.9;
-}
-.liar-todo {
-  margin: 0;
-  text-align: center;
-  font-size: 1.05rem;
-  font-weight: 800;
-}
-.liar-discuss {
-  display: grid;
-  gap: 8px;
-}
-.liar-discuss-says {
-  max-height: none;
-}
-.liar-discuss-count {
-  align-self: center;
-  font-size: 0.9rem;
-}
+
+
+
+
+
+
+
+
+
 .liar-left {
   font-weight: 900;
   color: var(--accent);
 }
-.liar-word {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  align-items: center;
-  justify-content: center;
-  padding: 10px 12px;
-  border-radius: 14px;
-  background: var(--surface-2);
-  font-size: 1.05rem;
-}
-.liar-topic strong,
-.liar-mine strong {
-  font-size: 1.25rem;
-}
-.liar-mine.liar strong {
-  color: var(--bad);
-}
-.liar-mine.citizen strong {
-  color: var(--accent);
-}
-.liar-order {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 3px;
-  max-height: 210px;
-  overflow-y: auto;
-}
-.liar-order li {
-  display: grid;
-  grid-template-columns: minmax(70px, auto) 1fr;
-  gap: 4px 10px;
-  align-items: baseline;
-  padding: 3px 8px;
-  border-radius: 10px;
-}
-.liar-order li.turn {
-  background: var(--surface-2);
-  outline: 2px solid var(--accent);
-}
-.liar-order li.accused .liar-nick::after {
-  content: ' ●';
-}
-.liar-nick {
-  font-weight: 800;
-  word-break: keep-all;
-}
-.liar-say {
-  min-width: 0;
-  text-align: left;
-  overflow-wrap: anywhere;
-}
-.liar-say.defense {
-  grid-column: 2;
-  font-weight: 700;
-}
-.liar-help {
-  margin: 0;
-  text-align: center;
-  font-size: 0.92rem;
-}
-.liar-help.mine {
-  font-weight: 800;
-  color: var(--accent);
-}
-.liar-people {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  justify-content: center;
-}
-.liar-person {
-  position: relative;
-  min-width: 84px;
-  padding: 10px 14px;
-  border-radius: 12px;
-  background: var(--surface-2);
-  border: 3px solid transparent;
-  font: inherit;
-  font-weight: 800;
-  cursor: pointer;
-}
-.liar-person.picked {
-  border-color: var(--accent);
-}
-.liar-check {
-  margin-left: 4px;
-  color: var(--accent);
-}
-.liar-tally ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 14px;
-  justify-content: center;
-  font-size: 0.9rem;
-}
-.liar-result-line,
-.liar-reveal-main {
-  margin: 4px 0 0;
-  text-align: center;
-  font-size: 1.05rem;
-}
-.liar-final,
-.liar-guess,
-.liar-reveal {
-  text-align: center;
-}
-.liar-final p,
-.liar-guess p {
-  margin: 4px 0;
-}
-.liar-final-btns {
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-}
-.liar-final-btns .picked {
-  outline: 3px solid var(--accent);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* ★ R091 (D-348) — 이의제기 버튼 · 공개 줄 */
-.liar-appeal {
-  text-align: center;
-}
-.liar-appeal-me {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 12px;
-  align-items: center;
-  justify-content: center;
-}
-.liar-appeal-line {
-  margin: 2px 0 0;
-  text-align: center;
-  font-weight: 700;
-}
-.liar-appeal-line.ok {
-  color: var(--accent);
-}
-.liar-scores {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 14px;
-  justify-content: center;
-  margin: 4px 0 0;
-  font-weight: 800;
-}
-.liar-notice {
-  margin: 0;
-  text-align: center;
-  font-weight: 800;
-  color: var(--bad);
-}
+
+
+
+
+
+
 /* ★ R087 (D-344) — 큰 줄(지금 설명 · 변론) · 설명칸 · 이름만 순서 줄 · 설명 기록 패널 · 바퀴 */
-.liar-bout {
-  font-weight: 800;
-  color: var(--text-dim);
-}
-.liar-stage-line {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 12px;
-  align-items: baseline;
-  justify-content: center;
-  min-height: 3.2rem;
-  padding: 10px 14px;
-  border-radius: 14px;
-  border: 2px solid var(--border, var(--surface-2));
-  text-align: center;
-}
-.liar-stage-line.defense {
-  border-color: var(--accent);
-}
-.liar-stage-who {
-  font-weight: 900;
-  word-break: keep-all;
-}
-.liar-stage-text {
-  font-size: 1.35rem;
-  font-weight: 800;
-  overflow-wrap: anywhere;
-}
-.liar-say-form {
-  display: grid;
-  gap: 4px;
-}
-.liar-order-names {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 6px;
-  justify-content: center;
-  max-height: none;
-  overflow: visible;
-}
-.liar-order-names li {
-  display: inline-block;
-  padding: 2px 10px;
-}
-.liar-log {
-  display: grid;
-  gap: 4px;
-  justify-items: center;
-}
-.liar-log-key {
-  font-size: 0.75rem;
-  margin-left: 4px;
-}
-.liar-log-list {
-  list-style: none;
-  margin: 0;
-  padding: 6px 10px;
-  width: 100%;
-  box-sizing: border-box;
-  display: grid;
-  gap: 3px;
-  max-height: 220px;
-  overflow-y: auto;
-  border-radius: 12px;
-  background: var(--surface-2);
-}
-.liar-log-list li {
-  display: grid;
-  grid-template-columns: minmax(70px, auto) 1fr;
-  gap: 4px 10px;
-  align-items: baseline;
-}
-.liar-log-list li.defense .liar-say {
-  font-weight: 800;
-}
-@media (pointer: coarse) {
-  .liar-log-key {
-    display: none;
-  }
-}
-@media (max-width: 520px) {
-  .liar-stage-text {
-    font-size: 1.1rem;
-  }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 .set-note {
   margin: -2px 0 4px;
   font-size: 0.85rem;
 }
-@media (max-width: 520px) {
-  .liar-word {
-    font-size: 0.95rem;
-  }
-  .liar-person {
-    min-width: 0;
-    flex: 1 1 calc(50% - 6px);
-  }
-  .liar-order {
-    max-height: 170px;
-  }
-}
+
 
 /* =============================================================================
    ★★★ R083 — 캐치마인드 (D-340) — 판 자리 = 정사각 캔버스 · 채팅 높이를 줄여 자리 확보(찬종 ⑵)
@@ -10469,9 +10214,7 @@ button.preset.shake {
     width: 14px;
     height: 14px;
   }
-  .draw-card .liar-help {
-    display: none;
-  }
+  
 }
 
 /* ★★ R095 (D-352 · 찬종 #116 "페인트통 이런 식이 아니라 아이콘으로 · 팔레트 고르는 버튼은 너무 동떨어져 있고 팔레트판이라는 표시가 안 나")
@@ -10975,10 +10718,7 @@ button.preset.shake {
 .liar-mode-chip {
   font-size: 0.78rem;
 }
-.liar-fool-word {
-  margin: 2px 0 0;
-  text-align: center;
-}
+
 /* ★ R088 — 캐치마인드 공개 난이도(작게) */
 .draw-diff {
   font-size: 0.78rem;
@@ -11227,30 +10967,17 @@ button.preset.shake {
   min-height: var(--chat-min-h);
 }
 /* 채팅은 남는 높이만(기준 0) — 기준이 채팅 내용 높이면 긴 채팅이 판 칸을 눌러 판이 잘렸다(r101 첫 실행 로비 · 설정) */
-:where(.ui-pc) .room:not([data-state='DRAW'], [data-state='LIAR']) .center > .chat-card {
+:where(.ui-pc) .room:not([data-state='DRAW']) .center > .chat-card {
   flex: 1 1 0;
 }
 :where(.ui-pc) .room .center > .center-main {
   flex-shrink: 1;
   min-height: 0;
 }
-/* 라이어 — 캐치마인드처럼 채팅을 판 옆으로(토론 · 투표 내내 채팅이 길게) */
-:where(.ui-pc) .room[data-state='LIAR'] .center {
-  flex-direction: row;
-}
-:where(.ui-pc) .room[data-state='LIAR'] .center > .center-main {
-  flex: 1 1 auto;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-:where(.ui-pc) .room[data-state='LIAR'] .center-main > .liar-card {
-  flex: 1 1 auto;
-  align-content: start;
-}
+/* ★★★ R139 2-B — 라이어 PC = 최종본(liar-final F1~F11): 판 카드 위 · 채팅 아래(퀴즈와 같은 꼴 · 옛 R101 "채팅을 판 옆으로"를 바꿈) ·
+   판 카드는 제 높이 · 채팅이 남는 높이(PC 채팅 최소 6줄 — D-358 · 맞춤은 Lobby fit) */
 :where(.ui-pc) .room[data-state='LIAR'] .center > .chat-card {
-  flex: 0 0 clamp(260px, 24vw, 420px);
-  min-height: 0;
+  flex: 1 1 0;
 }
 /* 맞춤 ② — 그림을 줄여도 넘치면 여백만 줄인다(글자 크기는 그대로) */
 :where(.ui-pc) .room.fit-tight .card {
@@ -11267,16 +10994,9 @@ button.preset.shake {
   margin-top: 0;
   gap: 2px;
 }
-:where(.ui-pc) .room.fit-tight .liar-card {
-  gap: 4px;
-}
-:where(.ui-pc) .room.fit-tight .liar-word {
-  padding: 4px 10px;
-}
-:where(.ui-pc) .room.fit-tight .liar-stage-line {
-  min-height: 0;
-  padding: 6px 10px;
-}
+
+
+
 /* 문제 카드(R094 세로 flex) 안 부품은 줄지 않는다 — 공개 상자(overflow hidden)가 줄어 정답 · 맞힌 줄이 숨던 것(r101 두 번째 실행 · 노래 공개) → 넘치면 맞춤이 표지 · 그림을 줄인다 */
 :where(.ui-pc) .room .center-main > .question-card > * {
   flex-shrink: 0;
@@ -12536,8 +12256,8 @@ button.pop-back {
 /* ★★★ R135 L-5 — 라이어 투표 ✓ 자리(늘 잡아 둔다 · 고른 것만 보임) · 긴 닉네임은 단추 안에서 "…" */
 .vote-check { display: inline-block; width: 1.1em; margin-left: 2px; text-align: center; visibility: hidden; flex: 0 0 auto; }
 .vote-check.on { visibility: visible; }
-.liar-person { display: inline-flex; align-items: center; justify-content: center; min-width: 0; max-width: 100%; }
-.liar-person > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+
 /* ★★★ R135 H — 같이 하기 문제 카드 맨 아래 줄(문제 중 · 정답 공개 같은 자리 · 같은 높이 40) */
 .action-bar.q-foot {
   flex-wrap: nowrap;
@@ -13271,61 +12991,43 @@ button.pop-back {
   display: flex;
   flex-direction: column;
 }
+/* ★★★ R139 2-B 13 — 휴대폰 높이 나눔(찬종 12-05 — main.md 122 "약간 텅텅 빈다 싶은 공간만 … 채팅창 줄 수 차이가 화면마다 너무 크게 달라지면 이상하니까 적절히 조절해"):
+   채팅 기록 = 3~5줄(남는 높이를 먼저 받되 5줄에서 멈춤) · 그 밖의 높이는 게임 카드 · 카드가 모자라면 카드 안에서만 스크롤(화면 스크롤 0)
+   flex 키움 비율 1000 : 1 — 채팅 칸이 max 에 닿으면 남는 것은 카드로 간다 · 맨 아래는 늘 채팅 입력 */
+:where(.ui-mobile) .room[data-state='LIAR'] {
+  --liar-line: 31px;
+}
 :where(.ui-mobile) .room[data-state='LIAR'] .center-main {
-  flex: 0 1 auto;
+  flex: 1 1 auto;
   min-height: 0;
   display: flex;
   flex-direction: column;
 }
 :where(.ui-mobile) .room[data-state='LIAR'] .center-main > .liar-card {
-  flex: 0 1 auto;
+  flex: 1 1 auto;
   min-height: 0;
-  overflow: hidden;
-  gap: 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 :where(.ui-mobile) .room[data-state='LIAR'] .chat-card {
-  flex: 1 1 0;
+  flex: 1000 1 auto;
   min-height: 0;
+  max-height: calc(var(--liar-line) * 5 + 14px + var(--liar-foot, 76px));
   display: flex;
   flex-direction: column;
 }
-:where(.ui-mobile) .room[data-state='LIAR'] .chat-wrap,
+:where(.ui-mobile) .room[data-state='LIAR'] .chat-wrap {
+  flex: 1000 1 auto;
+  min-height: calc(var(--liar-line) * 3 + 14px);
+  max-height: calc(var(--liar-line) * 5 + 14px);
+  display: flex;
+  flex-direction: column;
+}
 :where(.ui-mobile) .room[data-state='LIAR'] .chat-log {
-  flex: 1 1 0;
+  flex: 1 1 auto;
   height: auto;
   min-height: 0;
 }
-:where(.ui-mobile) .room[data-state='LIAR'] .liar-steps li { padding: 3px 2px; font-size: 0.78rem; }
-:where(.ui-mobile) .room[data-state='LIAR'] .liar-step-sub { display: none; }
-:where(.ui-mobile) .room[data-state='LIAR'] .liar-step-no { display: none; }
-:where(.ui-mobile) .room[data-state='LIAR'] .liar-word { padding: 6px 10px; gap: 4px 12px; font-size: 0.92rem; justify-content: space-between; }
-:where(.ui-mobile) .room[data-state='LIAR'] .liar-topic strong,
-:where(.ui-mobile) .room[data-state='LIAR'] .liar-mine strong { font-size: 1.05rem; }
-:where(.ui-mobile) .room[data-state='LIAR'] .liar-reveal p { margin: 2px 0; font-size: 0.9rem; }
-.liar-say-line { text-align: left; }
-.liar-tally-inline { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 10px; font-size: 0.8rem; }
-/* 할 일 칸 */
-.liar-dock { display: grid; gap: 6px; padding: 8px 10px; margin-bottom: 6px; border-radius: var(--radius-sm); background: var(--surface-2); }
-.liar-dock-line { margin: 0; font-size: 0.85rem; font-weight: 800; text-align: center; }
-.liar-dock-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.liar-dock-row .liar-dock-line { text-align: left; flex: 1 1 auto; min-width: 0; }
-.liar-dock-btn { margin: 0; min-height: 44px; flex: none; display: inline-flex; align-items: center; gap: 6px; }
-.liar-dock-head { margin: 0; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 0.85rem; }
-.liar-dock-vote .liar-people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-.liar-dock-vote .liar-person { min-width: 0; min-height: 44px; padding: 6px 10px; display: flex; align-items: center; gap: 6px; justify-content: flex-start; background: var(--surface); }
-.liar-dock-vote .liar-person > span:not(.vote-check) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1 1 auto; text-align: left; }
-.liar-dock-final p { margin: 0; font-size: 0.8rem; }
-.liar-dock-final .liar-final-btns button { flex: 1 1 0; min-height: 48px; margin: 0; }
-.liar-dock .liar-appeal p { margin: 0 0 4px; font-size: 0.8rem; }
-.liar-dock .liar-appeal .liar-final-btns button { flex: 1 1 0; min-height: 44px; margin: 0; }
-.liar-dock .quiz-num { margin: 0; }
-.liar-dock .liar-help.mine { margin: 0 0 4px; text-align: left; }
-.liar-dock-say .quiz-num-input { box-shadow: 0 0 0 3px var(--accent-soft); border-color: var(--accent); }
-.liar-dock.my-turn { box-shadow: inset 0 0 0 var(--bw) var(--accent); animation: liar-dock-flash 1.2s ease-in-out 2; }
-@keyframes liar-dock-flash { 50% { box-shadow: inset 0 0 0 3px var(--accent); } }
-/* 키보드가 뜬 동안(kb-fit) — 판 카드는 위(단계 · 남은 시간)만 남기고 줄어든다 */
-:where(.ui-mobile) .room.kb-fit[data-state='LIAR'] .center-main > .liar-card { overflow: hidden; }
-:where(.ui-mobile) .room.kb-fit[data-state='LIAR'] .liar-word { display: none; }
 .chat-input-row[hidden] { display: none !important; }
 
 /* =============================================================================
@@ -13473,3 +13175,186 @@ button.skip-btn.confirm { background: var(--warn); border-color: var(--warn); co
 .contact-line.contact-home { flex: 0 0 auto; padding: 6px 0 2px; }
 .contact-line.contact-info { padding-top: var(--gap-block); margin-top: var(--gap-block); border-top: 1px dashed var(--border); }
 :where(.ui-mobile) .contact-line.contact-info :is(.contact-mail, .contact-report) { min-height: 40px; display: inline-flex; align-items: center; }
+
+/* =============================================================================
+   ★★★ R139 2-B — 투표 공통 부품(VoteParts.tsx) — 진행 동그라미(VoteDots = skip-icons 꼴 그대로) · 모서리 체크 딱지
+   ============================================================================= */
+.vote-dots.skip-icons:not([data-threshold]) { padding-top: 0; justify-content: center; } /* 넘기기(깃발 있음)는 옛 꼴 그대로 */
+.corner-check { position: absolute; top: -7px; right: -7px; width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--accent); color: #fff; border: 2px solid var(--surface); box-shadow: var(--shadow); opacity: 0; transform: scale(0.6); transition: opacity 140ms ease, transform 160ms var(--ease-pop); pointer-events: none; }
+.corner-check.on { opacity: 1; transform: none; }
+.corner-check svg { width: 13px; height: 13px; stroke-width: 3; }
+
+/* =============================================================================
+   ★★★ R139 2-B — 라이어 화면(최종본 liar-final.html F1~F11) — 있는 토큰 · 부품만(카드 · 알약 · 둥글기 · 간격 셋 · 색 토큰)
+   머리(판 · 단계 알약 · 남은 시간 · 막대) → 키워드 띠 → 가운데(단계) → 투표 줄(VoteDots) · 사람 창 · 동점 창은 카드 위(채팅을 가리지 않음)
+   ============================================================================= */
+.liar-card { position: relative; display: flex; flex-direction: column; gap: var(--gap-block); }
+.liar-card .liar-head { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; min-width: 0; }
+.liar-steps { display: inline-flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.liar-step { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 99px; font-size: 0.78rem; font-weight: 800; color: var(--text-dim); background: var(--surface-2); white-space: nowrap; }
+.liar-step.on { background: var(--accent); color: #fff; }
+.liar-sub { font-size: 0.74rem; white-space: nowrap; }
+.liar-timebar { margin: 0; }
+.liar-red { color: var(--bad); }
+/* 키워드 띠 — 주제 작게 · 키워드 크게(휴대폰 한 줄) */
+.liar-band { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 14px; border-radius: var(--radius-sm); background: var(--surface-2); }
+.liar-band-topic { flex: 0 0 auto; font-size: 0.78rem; font-weight: 700; color: var(--text-dim); white-space: nowrap; }
+.liar-band-topic b { color: var(--text); }
+.liar-band-word { flex: 1 1 auto; min-width: 0; text-align: center; font-size: 1.55rem; font-weight: 900; color: var(--accent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.liar-band.liar-me .liar-band-word { font-size: 1.25rem; color: var(--bad); }
+.liar-band-fool { flex: 0 0 auto; font-weight: 800; }
+.liar-band.flash { animation: liar-flash 900ms var(--ease-pop); transform-origin: center; }
+@keyframes liar-flash { 0% { transform: scale(1.35); } 60% { transform: scale(1.35); } 100% { transform: none; } }
+/* 배정 — 키워드(또는 "당신은 라이어입니다.")를 크게 한 번 */
+.liar-assign { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; min-height: 120px; }
+.liar-assign-word { margin: 0; font-size: 2.4rem; font-weight: 900; color: var(--accent); text-align: center; animation: pop-in 320ms var(--ease-pop); }
+.liar-assign-word.liar-red { color: var(--bad); font-size: 1.9rem; }
+.liar-body { display: flex; flex-direction: column; gap: var(--gap-block); min-height: 0; }
+/* 설명 표 — PC 2열 · 휴대폰 한 줄씩(6명 이하) · 휴대폰 7명 이상 2열(프로필 + 설명) */
+.liar-table { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.liar-table.pc { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: column; grid-template-rows: repeat(var(--liar-rows, 3), auto); }
+.liar-table.m.many { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.liar-table > li { min-width: 0; }
+button.liar-cell { position: relative; margin: 0; width: 100%; min-height: 40px; display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: var(--radius-sm); border: var(--bw) solid transparent; background: var(--surface-2); color: var(--text); font: inherit; text-align: left; cursor: pointer; box-shadow: none; }
+button.liar-cell.turn { border-color: var(--accent); background: var(--accent-soft); }
+button.liar-cell.picked { border-color: var(--accent); }
+button.liar-cell.other { opacity: 0.55; }
+button.liar-cell:disabled { cursor: default; opacity: 0.55; }
+.liar-cell-no { flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 800; color: var(--text-dim); background: var(--surface); }
+button.liar-cell.turn .liar-cell-no { background: var(--accent); color: #fff; }
+.liar-cell-nick { flex: 0 0 auto; max-width: 9em; font-weight: 800; font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.liar-cell-av { flex: 0 0 auto; display: inline-flex; }
+.liar-cell-say { flex: 1 1 auto; min-width: 0; font-size: 0.9rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.liar-me-tag { flex: 0 0 auto; padding: 0 6px; border-radius: 99px; font-size: 0.7rem; font-weight: 800; color: var(--text-dim); background: var(--surface); }
+.liar-missing { display: inline-flex; align-items: center; padding: 1px 8px; border-radius: 99px; font-size: 0.74rem; font-weight: 800; color: var(--text-dim); background: var(--border); }
+.liar-typing { display: inline-flex; gap: 4px; align-items: center; }
+.liar-typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); opacity: 0.4; animation: liar-dot 1.2s infinite ease-in-out; }
+.liar-typing i:nth-child(2) { animation-delay: 0.2s; }
+.liar-typing i:nth-child(3) { animation-delay: 0.4s; }
+.liar-typing.big { justify-content: center; margin: 6px 0; }
+.liar-typing.big i { width: 9px; height: 9px; }
+@keyframes liar-dot { 0%, 80%, 100% { opacity: 0.3; transform: none; } 40% { opacity: 1; transform: translateY(-2px); } }
+@media (prefers-reduced-motion: reduce) { .liar-typing i, .liar-band.flash { animation: none; } }
+/* 투표 줄 — 토론 끝 · 지목 · 최종 · 이의제기 같은 꼴(가운데 단추 줄 + 진행 동그라미) */
+.liar-votebar { display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: var(--gap-block); border-top: 1px dashed var(--border); }
+.liar-vbtns.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: min(100%, 360px); }
+button.liar-vbtn { position: relative; margin: 0; min-height: 44px; min-width: 9.5em; padding: 0 20px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 99px; border: var(--bw) solid var(--accent); background: var(--accent); color: #fff; font-weight: 900; font-size: 1rem; box-shadow: var(--shadow-pop); }
+button.liar-vbtn.kill { background: var(--bad); border-color: var(--bad); }
+button.liar-vbtn.save { background: var(--surface); color: var(--text); border-color: var(--border); box-shadow: none; }
+button.liar-vbtn.other { opacity: 0.45; }
+button.liar-vbtn[aria-pressed='true'] { box-shadow: none; }
+button.liar-vbtn kbd { background: transparent; color: inherit; border-color: currentColor; font-size: 0.7rem; }
+/* 변론 · 맞히기 — 사람(프로필 · 닉네임) + 큰 말풍선 + 그 사람의 설명 */
+.liar-defense, .liar-guess, .liar-result { display: flex; flex-direction: column; align-items: stretch; gap: var(--gap-block); }
+.liar-def-who { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.liar-def-who b { font-size: 1.25rem; font-weight: 900; }
+.liar-who-tag { font-weight: 900; font-size: 0.9rem; }
+.liar-bubble { margin: 0; padding: 12px 16px; border-radius: var(--radius-sm); background: var(--surface-2); text-align: center; font-size: 1.05rem; font-weight: 800; line-height: 1.5; min-height: 3em; display: flex; flex-direction: column; justify-content: center; }
+.liar-bubble p { margin: 0; overflow-wrap: anywhere; }
+.liar-sayboxes { display: flex; flex-direction: column; gap: 6px; }
+.liar-saybox { display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: var(--radius-sm); background: var(--accent-soft); }
+.liar-saybox-tag { flex: 0 0 auto; padding: 1px 8px; border-radius: 99px; font-size: 0.72rem; font-weight: 800; color: var(--accent); background: var(--surface); }
+.liar-saybox-text { flex: 1 1 auto; min-width: 0; font-weight: 700; font-size: 0.92rem; overflow-wrap: anywhere; }
+/* 결과 칸(라이어 · 키워드 · 라이어의 답 · 바보형은 받은 단어까지 넷) */
+.liar-cells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.liar-cells:has(> .liar-cellbox.wide:only-child) { grid-template-columns: minmax(0, 1fr); }
+.liar-cells:has(> .liar-cellbox:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.liar-cells.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.liar-cellbox { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 8px 6px; border-radius: var(--radius-sm); background: var(--surface-2); border: var(--bw) solid transparent; text-align: center; min-width: 0; }
+.liar-cellbox small { font-size: 0.72rem; font-weight: 700; color: var(--text-dim); white-space: nowrap; }
+.liar-cellbox b { font-size: 1.05rem; font-weight: 900; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.liar-cellbox.bad { border-color: var(--bad); }
+.liar-cellbox.bad b { color: var(--bad); }
+.liar-cellbox.ok { border-color: var(--ok); }
+.liar-win { margin: 0; text-align: center; font-size: 1.6rem; font-weight: 900; }
+.liar-win.ok { color: var(--ok); }
+.liar-scores { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.liar-scores > li { display: flex; align-items: center; gap: 6px; min-width: 0; padding: 5px 10px; border-radius: var(--radius-sm); background: var(--surface-2); border: var(--bw) solid transparent; }
+.liar-scores > li.liar { border-color: var(--bad); }
+.liar-score-nick { flex: 1 1 auto; min-width: 0; font-weight: 800; font-size: 0.88rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.liar-scores > li b { flex: 0 0 auto; color: var(--accent); }
+/* 사람 창 · 동점 창 — 게임 카드 위(채팅은 가리지 않음) · 한 번에 하나 */
+.liar-pop-back { position: absolute; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; padding: var(--pad-card); border-radius: inherit; background: color-mix(in srgb, var(--surface) 55%, transparent); backdrop-filter: blur(2px); }
+.liar-pop { position: relative; width: min(380px, 100%); max-height: 100%; overflow-y: auto; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--gap-block); padding: var(--pad-card); border-radius: var(--radius); border: var(--bw) solid var(--border); background: var(--surface); box-shadow: var(--shadow-pop); animation: pop-in var(--pop-dur, 0.14s) ease-out; }
+.liar-pop.spot { border-color: var(--accent); }
+.liar-pop-bar { position: absolute; top: 0; left: 14px; right: 14px; height: 3px; border-radius: 99px; overflow: hidden; background: var(--surface-2); }
+.liar-pop-bar span { display: block; height: 100%; background: var(--accent); transform-origin: left center; transition: transform 200ms linear; }
+.liar-pop-x { position: absolute; top: 6px; right: 6px; margin: 0; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; }
+.liar-pop-who { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.liar-pop-who b { font-size: 1.15rem; font-weight: 900; }
+.liar-pop-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.liar-pop-actions.one { grid-template-columns: minmax(0, 1fr); }
+.liar-pop-actions button { margin: 0; min-height: 44px; }
+.liar-pop.tie { align-items: center; text-align: center; }
+.liar-tie-title { margin: 0; font-size: 1.4rem; font-weight: 900; }
+.liar-tie-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; }
+.liar-tie-rows li { display: inline-flex; gap: 6px; font-weight: 800; }
+.liar-tie-note, .liar-tie-warn { margin: 0; font-weight: 800; }
+.liar-notice { margin: 0; text-align: center; font-size: 0.85rem; font-weight: 800; color: var(--bad); }
+/* 채팅 칸 라이어 모드(설명 · 변론 · 키워드 맞히기) — 분홍 테두리 + 딱지 + 분홍 보내기(보통 채팅과 확실히 구분) */
+.chat-input-row.liar-mode { position: relative; }
+.chat-input-row.liar-mode input { border-color: var(--accent-2); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-2) 30%, transparent); }
+.liar-mode-tag { position: absolute; top: -9px; left: 64px; z-index: 2; padding: 0 8px; border-radius: 99px; font-size: 0.72rem; font-weight: 900; line-height: 1.5; color: #fff; background: var(--accent-2); pointer-events: none; }
+button.send-btn.liar-send { background: var(--accent-2); border-color: var(--accent-2); white-space: nowrap; }
+/* 휴대폰 — 결과 · 점수 2열 · 바보형 결과 두 칸씩 두 줄 */
+:where(.ui-mobile) .liar-scores { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+:where(.ui-mobile) .liar-cells.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+:where(.ui-mobile) .liar-band-word { font-size: 1.35rem; }
+/* ★★★ R139 2-B 13 — 휴대폰 라이어 카드: 낮은 화면은 글자보다 여백부터(간격 토큰 값만 · 줄 40 = 누르는 최소) */
+:where(.ui-mobile) .room[data-state='LIAR'] .liar-card { --gap-block: 8px; --pad-card: 12px; }
+:where(.ui-mobile) .liar-table { gap: 5px; }
+:where(.ui-mobile) button.liar-cell { min-height: 40px; padding: 3px 10px; }
+:where(.ui-mobile) .liar-band { min-height: 40px; padding: 4px 12px; }
+:where(.ui-mobile) .liar-votebar { padding-top: 6px; gap: 6px; }
+:where(.ui-mobile) .liar-bubble { padding: 8px 12px; min-height: 2.5em; }
+@media (max-height: 620px) {
+  :where(.ui-mobile) .room[data-state='LIAR'] .liar-card { --gap-block: 6px; --pad-card: 10px; }
+  :where(.ui-mobile) .liar-table { gap: 4px; }
+  :where(.ui-mobile) .liar-band { min-height: 36px; }
+  :where(.ui-mobile) .liar-band-word { font-size: 1.2rem; }
+}
+:where(.ui-mobile) .room[data-state='LIAR'] .chat-card { --pad-card: 10px; }
+:where(.ui-mobile) .room[data-state='LIAR'] .center { gap: 8px; }
+/* ★★★ R139 2-B 13 — 휴대폰 라이어 채팅: 최종본처럼 닉네임(색) + 글 한 줄(줄 앞 프로필 그림 없음 — 줄 높이 31 → 22) · 줄어들 때는 채팅이 먼저(3줄까지) */
+:where(.ui-mobile) .room[data-state='LIAR'] { --liar-line: 22px; }
+:where(.ui-mobile) .room[data-state='LIAR'] .chat-line > .avatar { display: none; }
+:where(.ui-mobile) .room[data-state='LIAR'] .chat-line { padding-top: 1px; padding-bottom: 1px; line-height: 1.4; }
+:where(.ui-mobile) .room[data-state='LIAR'] .chat-card { flex-shrink: 1000; }
+:where(.ui-mobile) .room[data-state='LIAR'] .liar-votebar[data-liar-votebar='discuss'] { flex-direction: row; justify-content: center; gap: 12px; }
+:where(.ui-mobile) .room[data-state='LIAR'] .liar-table { gap: 3px; }
+:where(.ui-mobile) .room[data-state='LIAR'] button.liar-vbtn { min-height: 40px; }
+:where(.ui-mobile) .room[data-state='LIAR'] .liar-card { --pad-card: 10px; }
+:where(.ui-mobile) .room[data-state='LIAR'] .chat-card { --pad-card: 8px; }
+@media (max-height: 620px) {
+  :where(.ui-mobile) .room[data-state='LIAR'] .liar-card { --pad-card: 8px; --gap-block: 5px; }
+  :where(.ui-mobile) .room[data-state='LIAR'] .chat-wrap { min-height: calc(var(--liar-line) * 2 + 12px); }
+}
+.liar-vbtn-label { display: inline-flex; align-items: center; gap: 6px; }
+/* ★★★ R139 2-B — 닉네임은 "…"로 줄이지 않는다(D-192 · docs/27 §12) — 표 · 결과 칸 · 점수 칸 */
+.liar-cell-nick { max-width: none; overflow: visible; text-overflow: clip; }
+.liar-cellbox b { white-space: normal; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.25; }
+.liar-score-nick { overflow: visible; text-overflow: clip; }
+.liar-scores > li.mine { border-color: var(--accent); }
+.liar-scores > li .liar-me-tag { display: none; }
+:where(.ui-mobile) .liar-score-nick { font-size: 0.8rem; }
+:where(.ui-mobile) .liar-cellbox b { font-size: 0.95rem; }
+/* ★★★ R139 2-B 13 — 채팅은 3줄 아래로 줄지 않는다(B-13) · 판 카드가 모자라면 표만 카드 안에서 스크롤 — 투표 줄(단추 · 동그라미)은 카드 바닥에 붙어 늘 보인다 */
+@media (max-height: 620px) {
+  :where(.ui-mobile) .room[data-state='LIAR'] .chat-wrap { min-height: calc(var(--liar-line) * 3 + 12px); }
+}
+:where(.ui-mobile) .room[data-state='LIAR'] .liar-card .liar-votebar {
+  position: sticky;
+  bottom: calc(-1 * var(--pad-card));
+  z-index: 2;
+  background: var(--surface);
+  margin-bottom: calc(-1 * var(--pad-card));
+  padding-bottom: var(--pad-card);
+}
+/* 채팅 칸은 제 내용(기록 3줄 최소 + 입력 줄)보다 줄지 않는다 — 모자란 높이는 판 카드가 안에서 스크롤로 받는다(잰 값: 360×600 토론 누름 입력 줄이 18 밖) */
+:where(.ui-mobile) .room[data-state='LIAR'] .chat-card { min-height: min-content; }
+/* 채팅 기록은 3줄에서 시작해 남는 높이로만 5줄까지 큰다(판 카드가 먼저 · 카드 안 스크롤은 채팅이 3줄이어도 모자랄 때만) */
+:where(.ui-mobile) .room[data-state='LIAR'] .chat-card { flex: 1000 0 auto; }
+:where(.ui-mobile) .room[data-state='LIAR'] .chat-wrap { flex: 1000 0 calc(var(--liar-line) * 3 + 12px); min-height: calc(var(--liar-line) * 3 + 12px); }
+:where(.ui-mobile) .room[data-state='LIAR'] .center-main { flex: 1 1 auto; }
+:where(.ui-mobile) .room[data-state='LIAR'] { --liar-line: 24px; } /* 잰 값: 한 줄 = 글 21 + 위아래 2 + 여유 */
+:where(.ui-mobile) .room[data-state='LIAR'] .chat-wrap { flex-basis: calc(var(--liar-line) * 3 + 22px); min-height: calc(var(--liar-line) * 3 + 22px); } /* 잰 값: 84 에서 온전한 줄 2(맨 위 줄이 반쯤 걸침) → +10 */

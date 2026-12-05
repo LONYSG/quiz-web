@@ -100,17 +100,13 @@ export const BUNDLES = [
   // ★ R095 — 캐치 초성 전체 · 도구 아이콘 · 색 점 팝업 · 미니게임 판:채팅(R095_TAG=before|after)
   { id: 'r095', stage: 'minigame', args: ['--minigame'], env: MG({ UICHECK_R095: '1', SHOT_DIR: 'r095', MG_SKIP_LAB: '1', MG_SKIP_LIVE: '1' }) },
   { id: 'r093', stage: 'minigame', args: ['--minigame'], env: MG({ UICHECK_R093: '1', SHOT_DIR: 'r093', MG_SKIP_LAB: '1', MG_SKIP_LIVE: '1' }) },
-  { id: 'r091', stage: 'minigame', args: ['--minigame'], env: MG({ UICHECK_R091: '1', SHOT_DIR: 'r091', MG_SKIP_LAB: '1', MG_SKIP_LIVE: '1' }) },
   { id: 'r090', stage: 'minigame', args: ['--minigame'], env: MG({ UICHECK_R090: '1', SHOT_DIR: 'r090', MG_SKIP_LAB: '1', MG_SKIP_LIVE: '1' }) },
-  { id: 'r088', stage: 'minigame', args: ['--minigame'], env: MG({ UICHECK_R088: '1', SHOT_DIR: 'r088', MG_SKIP_LAB: '1', MG_SKIP_LIVE: '1' }) },
   { id: 'r087', stage: 'minigame', args: ['--minigame'], env: MG({ UICHECK_R087: '1', SHOT_DIR: 'r087', MG_SKIP_LAB: '1', MG_SKIP_LIVE: '1', MINIGAME_PHASE_SCALE: '2' }) },
   { id: 'r085', stage: 'minigame', args: ['--minigame'], env: MG({ UICHECK_R085: '1', SHOT_DIR: 'r085', MG_SKIP_LAB: '1', MG_SKIP_LIVE: '1' }) },
   // ★ R084 — 노래 둘(고르기 창 · [▶ 듣기] · audio src · ✓ 제목/가수 · 공개 카드 · 연도 바꾸기 · 재생 실패 건너뜀 · 세 테마 · m360) — 소리 자체는 검사 안 함(A111)
   { id: 'r084', stage: 'minigame', args: ['--minigame'], env: MG({ UICHECK_R084: '1', SHOT_DIR: 'r084', MG_SKIP_LAB: '1', MG_SKIP_LIVE: '1' }) },
   // ★ R083 — 캐치마인드(방식 네 버튼 · 캔버스 · 도구 · 채팅 줄임 · 마우스/손가락 선 · 정답 시스템 줄 · 공개 · 결과 · 세 테마 · m360)
   { id: 'r083', stage: 'minigame', args: ['--minigame'], env: MG({ UICHECK_R083: '1', SHOT_DIR: 'r083', MG_SKIP_LAB: '1', MG_SKIP_LIVE: '1' }) },
-  // ★ R082 — 라이어 게임(방식 세 버튼 · 배정 카드 · 설명 차례 · 투표 · 집계 · 항변 · 찬반 · 공개 · 결과 · 세 테마 · m360)
-  { id: 'r082', stage: 'minigame', args: ['--minigame'], env: MG({ UICHECK_R082: '1', SHOT_DIR: 'r082', MG_SKIP_LAB: '1', MG_SKIP_LIVE: '1' }) },
   // ★ R081 — 순서대로(카드 번호 · 취소 · 공개) · 빙고(채우기 · 판 · 호명 띠 · 결과) · 세 테마 · m360 — 단계 시간 그대로
   { id: 'r081', stage: 'minigame', args: ['--minigame'], env: MG({ UICHECK_R081: '1', SHOT_DIR: 'r081', MG_SKIP_LAB: '1', MG_SKIP_LIVE: '1', MINIGAME_PHASE_SCALE: '1' }) },
   // ★ R080 — 미니게임 1차 셋(많이 말하기 입력 · 공개 · 못 말한 것 · 제보 버튼 · 겹치면 무효 · 객관식 · 세 테마 · m360) — 단계 시간 그대로(공개를 찍는다)

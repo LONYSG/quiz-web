@@ -106,7 +106,7 @@ import { emojiAllowedOn, emojiIdOfChar, isEmojiId, isSpecialEmoji, ownedEmojiIds
 import { broadcastSystem } from '../rooms/systemChat.js';
 import type { Room } from '../rooms/types.js';
 import { currentSeq, nextSeq } from '../seq.js';
-import { liarAppeal, liarAppealVote, liarChatGate, liarDiscussEnd, liarFinal, liarVote } from '../liar/engine.js';
+import { liarAppeal, liarAppealVote, liarChatGate, liarDiscussEnd, liarFinal, liarTestNextLiar, liarTestStep, liarVote } from '../liar/engine.js';
 import { noteSongFail } from '../song/mode.js';
 import { friendGate, hiddenFor, publicClosed, siteOf } from '../site.js';
 import { drawChatGate, drawClear, drawFill, drawGiveUp, drawHint, drawRedo, drawReroll, drawStroke, drawUndo, rerollCostNow, rerollTicket } from '../draw/engine.js';
@@ -1267,6 +1267,9 @@ function registerRoomHandlers(socket: Socket): void {
 
   // ── ★★ R134 B-0 — 검사용 단계 넘기기(MINIGAME_TEST_STEP=1 인 검사 서버에서만 · 방장) — 실 서버에서는 아무 일도 하지 않는다
   if (config.tuning.minigameTestStep) {
+    // ★★★ R139 2-B — 라이어도(검사 서버 · 방장)
+    onRoom(socket, 'liar.testStep', { requireHost: true, allowedStates: ['LIAR'] }, ({ room }) => liarTestStep(room));
+    onRoom<{ target: string }>(socket, 'liar.testNextLiar', { requireHost: true, allowedStates: ['LIAR'], parse: (raw) => { const t = parseString(parseObject(raw)?.target, 1, 32); return t === null ? null : { target: t }; } }, ({ room, payload }) => liarTestNextLiar(room, payload.target));
     onRoom(socket, 'minigame.testStep', { requireHost: true, allowedStates: ['MINIGAME'] }, ({ room }) => {
       testStepMinigame(room);
     });

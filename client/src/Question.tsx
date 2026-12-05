@@ -36,6 +36,7 @@ import type { ChatView, QuestionView, ResolutionView, SkipView } from './useRoom
 import Icon from './Icon.js';
 import { Lock, PartyPopper, SkipForward, Undo2 } from 'lucide-react';
 import SkipButton from './SkipButton.js';
+import { VoteDots } from './VoteParts.js';
 import { SongAnswerInfo, SongPlay, useSongMusicQuiet } from './SongStage.js';
 import { euroParticle } from './josa.js';
 import GradeDots from './GradeDots.js';
@@ -459,20 +460,8 @@ export default function Question({
                 /* ★★ R039 (건우) — 숫자 없이: **접속 인원 수만큼** 아이콘, 투표마다 하나씩 채워진다.
                    ★ 넘어가는 지점(필요 표수)의 아이콘에는 깃발을 단다 — 몇 개 채우면 넘어가는지 숫자 없이 보인다.
                    ★ 누가 투표했는지는 표시하지 않는다 (guide 22절) — 앞에서부터 채운다 */
-                <span
-                  className="skip-icons"
-                  role="img"
-                  aria-label={`넘기기 ${skip.votes}표, ${skip.threshold}표면 넘어가요`}
-                  data-votes={skip.votes}
-                  data-threshold={skip.threshold}
-                >
-                  {Array.from({ length: Math.max(activeCount, skip.threshold ?? 0) }, (_, i) => (
-                    <i
-                      key={i}
-                      className={[i < skip.votes ? 'on' : '', i === (skip.threshold ?? 0) - 1 ? 'goal' : ''].filter(Boolean).join(' ') || undefined}
-                    />
-                  ))}
-                </span>
+                /* ★★★ R139 2-B — 진행 동그라미 부품 하나(VoteDots — 라이어 · 캐치와 같이 씀 · 넘기기 쪽 꼴 그대로: 깃발 = 넘어가는 지점) */
+                <VoteDots total={Math.max(activeCount, skip.threshold ?? 0)} filled={skip.votes} goal={skip.threshold} label={`넘기기 ${skip.votes}표, ${skip.threshold}표면 넘어가요`} />
               )}
             </div>
           )}

@@ -262,6 +262,11 @@ export const config = {
     })(),
     /** MINIGAME_TEST_STEP=1 — 방장이 minigame.testStep 으로 지금 단계를 바로 끝낸다(검사가 다 잰 뒤 넘긴다 · 검사용) */
     minigameTestStep: process.env.MINIGAME_TEST_STEP === '1',
+    /** ★★★ R139 2-B — 라이어 단계 길이 배율(**검사용** · 0 < x ≤ 20 · 기본 1) — 화면 검사가 짧은 단계(강조 2초 · 동점 2초)를 여러 크기로 찍을 틈 · 넘기기는 liar.testStep(MINIGAME_TEST_STEP=1) */
+    liarScale: (() => {
+      const v = Number(process.env.LIAR_SCALE ?? 1);
+      return Number.isFinite(v) && v > 0 && v <= 20 ? v : 1;
+    })(),
     minigameMaxRounds: Math.max(0, Math.floor(Number(process.env.MINIGAME_MAX_ROUNDS ?? 0)) || 0),
     /**
      * ★ R058 (D-252) · ★★ R137 — 근접 오답을 남기지 않는 사람 = 통계 제외 딱지(accounts.stat_exclude · 기본 null).
