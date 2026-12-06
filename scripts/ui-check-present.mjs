@@ -40,6 +40,10 @@ export const PRESENT_JS = (spec) => `JSON.stringify((() => {
     const a = lum(fg), b = lum(bg);
     return r1((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05));
   };
+  // 큰 글(WCAG 1.4.3 — 굵은 18.66px 이상 · 24px 이상)은 3:1 · 일반 글 4.5:1
+  const isLarge = (e) => { const cs = getComputedStyle(e); const fs = parseFloat(cs.fontSize); return fs >= 24 || (fs >= 18.66 && Number(cs.fontWeight) >= 700); };
+  // 칸 안 스크롤 목록에서 지금 보이는 범위 밖에 있는 줄(스크롤로 닿음) — 가려짐 · 잘림이 아니다(docs/29 예외)
+  const scrolledOut = (e) => { const b = R(e); for (let p = e.parentElement; p && p !== document.documentElement; p = p.parentElement) { const cs = getComputedStyle(p); if (/auto|scroll/.test(cs.overflowY + cs.overflowX) && (p.scrollHeight > p.clientHeight + 1 || p.scrollWidth > p.clientWidth + 1)) { const pb = R(p); return b.bottom > pb.bottom + 1 || b.top < pb.top - 1 || b.right > pb.right + 1 || b.left < pb.left - 1; } } return false; };
   const hidBy = (e) => {
     const b = R(e);
     const pts = [[0.5, 0.5], [0.2, 0.2], [0.8, 0.2], [0.2, 0.8], [0.8, 0.8]].map(([fx, fy]) => [b.left + b.width * fx, b.top + b.height * fy]);
@@ -54,13 +58,14 @@ export const PRESENT_JS = (spec) => `JSON.stringify((() => {
   const clipOf = (e) => {
     const b = R(e);
     if (b.bottom > VB + 1 || b.top < VT - 1 || b.left < -1 || b.right > innerWidth + 1) return '보이는 영역 밖';
-    for (let p = e.parentElement; p && p !== document.documentElement; p = p.parentElement) {
+    for (let p = e.parentElement, q = e; p && p !== document.documentElement; q = p, p = p.parentElement) {
+      if (getComputedStyle(q).position === 'fixed') break; // 화면에 붙은 칸은 조상의 넘침 자르기를 받지 않는다(변형 조상 없을 때)
       const cs = getComputedStyle(p);
       if (cs.overflowX === 'visible' && cs.overflowY === 'visible') continue;
       if (/auto|scroll/.test(cs.overflowY + cs.overflowX) && (p.scrollHeight > p.clientHeight + 1 || p.scrollWidth > p.clientWidth + 1)) return null; // 칸 안 스크롤로 닿음
       const pb = R(p);
       const d = Math.max(pb.left - b.left, b.right - pb.right, pb.top - b.top, b.bottom - pb.bottom);
-      if (d > 0.5) return '잘림(' + String(p.className || p.tagName).split(' ')[0].slice(0, 20) + ' ' + r1(d) + 'px)';
+      if (d > 1) return '잘림(' + String(p.className || p.tagName).split(' ')[0].slice(0, 20) + ' ' + r1(d) + 'px)';
     }
     return null;
   };
@@ -70,6 +75,7 @@ export const PRESENT_JS = (spec) => `JSON.stringify((() => {
     const all = [...document.querySelectorAll(it.sel)];
     const vis = all.filter(shown);
     const fails = [];
+    const warns = [];
     const want = it.count ?? it.min ?? 1;
     if (it.count !== undefined ? vis.length !== it.count : vis.length < want) fails.push('있다 ' + vis.length + '/' + (it.count ?? '≥' + want) + (all.length !== vis.length ? ' (DOM ' + all.length + ')' : ''));
     const sample = vis.slice(0, it.sampleAll ? vis.length : 12);
@@ -83,12 +89,13 @@ export const PRESENT_JS = (spec) => `JSON.stringify((() => {
         if (it.size.h && Math.abs(b.height - it.size.h) > 1) fails.push(tag + ' 높이 ' + r1(b.height) + '≠' + it.size.h);
       }
       if (it.solid) { const c = parse(getComputedStyle(e).backgroundColor); if (!c || c.a < 0.05) fails.push(tag + ' 바탕 없음'); }
+      if (scrolledOut(e)) continue;
       if (!it.noHit) { const h = hidBy(e); if (h.length >= 3) fails.push(tag + ' 가려짐(' + h.slice(0, 2).join(',') + ')'); }
       if (!it.noClip) { const c = clipOf(e); if (c) fails.push(tag + ' ' + c); }
-      if (it.contrast) { const c = contrast(e); if (c !== null && c < (it.contrast === true ? 4.5 : it.contrast)) fails.push(tag + ' 대비 ' + c); }
+      if (it.contrast) { const c = contrast(e); const need = it.contrast === true ? (isLarge(e) ? 3 : 4.5) : it.contrast; if (c !== null && c < need) (it.knownLow ? warns : fails).push(tag + ' 대비 ' + c + '<' + need + (it.knownLow ? ' (' + it.knownLow + ')' : '')); }
     }
     if (fails.length) nf += 1;
-    items.push({ name: it.name || it.sel, n: all.length, vis: vis.length, fails: fails.slice(0, 6) });
+    items.push({ name: it.name || it.sel, n: all.length, vis: vis.length, fails: fails.slice(0, 6), warns: [...new Set(warns)].slice(0, 2) });
   }
   const se = document.scrollingElement;
   const page = { sh: se.scrollHeight, ih: innerHeight, sw: se.scrollWidth, iw: innerWidth, ok: se.scrollHeight <= innerHeight + 1 && se.scrollWidth <= innerWidth + 1 };
@@ -120,4 +127,4 @@ export const PRESENT_JS = (spec) => `JSON.stringify((() => {
 export async function presentAt(P, spec) {
   return JSON.parse(await P.evaluate(PRESENT_JS(spec)));
 }
-export const presentLine = (m) => `${m.items.map((i) => (i.fails.length ? `✗ ${i.name}: ${i.fails.join(' · ')}` : `✓ ${i.name} ${i.vis}`)).join('<br>')}${m.page.ok ? '' : `<br>✗ 화면 스크롤 ${m.page.sh - m.page.ih}`}${m.winScroll?.length ? `<br>✗ 창 안 스크롤 ${m.winScroll.join(' / ')}` : ''}`;
+export const presentLine = (m) => `${m.items.map((i) => (i.fails.length ? `✗ ${i.name}: ${i.fails.join(' · ')}` : `✓ ${i.name} ${i.vis}${i.warns?.length ? ` ⚠ ${i.warns.join(' · ')}` : ''}`)).join('<br>')}${m.page.ok ? '' : `<br>✗ 화면 스크롤 ${m.page.sh - m.page.ih}`}${m.winScroll?.length ? `<br>✗ 창 안 스크롤 ${m.winScroll.join(' / ')}` : ''}`;

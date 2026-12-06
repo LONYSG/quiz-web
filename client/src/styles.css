@@ -13091,3 +13091,36 @@ html.tab-land .room.kb-fit .stage > .center > .chat-card { flex: 0 0 var(--tab-c
   overflow: hidden;
   --draw-min-gap: 4px;
 }
+/* ★★★ R143 A ③ — 판 머리 숫자 시계(캐치 · 그림왕 · 라이어 · 미니게임) = 같은 글자 크기 · 같은 굵기 · 같은 색(잰 값 전: 캐치 18.4 · 라이어 15 · 미니게임 13.1px 회색)
+   크기는 라이어 · 같이 하기 알약 숫자와 같은 0.95rem(자리를 덜 차지하는 쪽) · 같이 하기 · 혼자 하기 · 노래의 알약(.q-timer)은 있던 꼴 그대로 */
+.draw-left,
+.liar-left,
+.mg-head .mg-left.mono {
+  font-size: 0.95rem;
+  font-weight: 900;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.draw-left small { font-size: 1em; margin-left: 0; }
+.draw-left.urgent,
+.liar-left.urgent,
+.mg-head .mg-left.mono.urgent { color: var(--bad); }
+
+/* =============================================================================
+   ★★★ R143 C (화면 목록이 새로 잡음 — tmp/r143/before-catalog · 탐침 probe: 열린 방 14개면 첫 화면 · 공방 목록이 화면을 넘음 · 크롬 · 사파리 같음)
+   원인: 첫 화면 틀(.wrap.narrow)은 "최소" 화면 높이(min-height 100dvh)라 방 목록(.dir-list — 칸 안 스크롤 overflow auto)이 길어지면
+   틀째 늘어났다(PC 1232 / 720 · 휴대폰 1166 / 640) — 목록 칸 안 스크롤이 한 번도 걸리지 않았다(방이 적은 검사에서만 봐 왔다).
+   고침: 첫 화면 틀 = 화면 높이(넘으면 목록 칸 안에서 스크롤 — docs/27 §1) · PC 두 열 줄은 남는 높이까지.
+   ============================================================================= */
+.wrap.narrow.gb-main:has(> .gb-home) {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+}
+:where(.ui-pc) .gb-pc .gb-cols { grid-template-rows: minmax(0, 1fr); }
+.gb-home .gb-lobby { min-height: 0; }
+/* ★★★ R143 A — 캐치 판 머리 줄(남은 초)이 휴대폰에서 남는 높이를 따라 아래로 밀렸다(잰 값: 카드 위에서 숫자 가운데 360×600 36.5 · 360×640 45.5 · 390×844 89px —
+   R139 2-D space-evenly 가 머리 줄 위에도 같은 몫을 줬다) → 머리 줄은 카드 맨 위에 고정 · 남는 높이는 머리 줄 아래 덩어리 사이와 아래 끝에만 같은 몫(auto 여백) */
+.draw-card { justify-content: flex-start; }
+.draw-card > :not(.draw-head) { margin-top: auto; }
+.draw-card::after { content: ''; flex: 0 0 0; margin-top: auto; }
