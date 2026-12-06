@@ -1,0 +1,30 @@
+G130 — G129 판단 거리에서 찬종이 고른 인정 답 넷 싣기 (2026-12-06 · Opus 5.5 · 약 15분)
+
+■ 공통
+- 굴 5435 닿음 · 실 먼저 읽기: 활성 8,908 · 맨 큰 id #10234(G129 끝과 같음) / dev 활성 8,424 · #10228
+- 백업(노트북): /var/backups/quizdojang/quizweb-20261206-2032-g130.dump
+- 스크립트 scripts/g130-apply.mjs = g129-apply 꼴 그대로(입력만 넷을 안에 적음 · note '#g130 오답 인정' · --undo)
+- 카드 글(질문 · 힌트 · 해설 · 대표 정답) 고친 것 0
+
+■ 넣은 것(실 · dev 둘 다 4줄 · 문항 id 같음 — dev 맞춤 없음)
+| 문항 | 정답 | 더한 인정 답 |
+|---|---|---|
+| 1207 | 엘비스 프레슬리 | 엘비스 |
+| 1954 | 크리스마스 휴전 | 크리스마스의 휴전 |
+| 6755 | 크리스마스트리 | 트리 |
+| 1425 | 사그라다 파밀리아 | 사그라다 |
+- 안 고른 다섯(상대성이론 · 인플레이션 · 버라이어티 · 아티스틱 · 타이레놀)은 넣지 않음
+
+■ 걸린 것: 0
+- 다른 활성 문항의 정답 · 인정 답과 겹침 0("트리" 포함) · 질문에 드러남 0 · 힌트 막힘 0
+
+■ 끝 점검
+- 다시 --apply → 실 · dev 둘 다 "실을 것 없음"(이미 4)
+- hint-check-active 막힘 0(실 힌트 8,908 · dev 8,424)
+- 실 활성 문항 8,908 그대로 · dev 8,424 그대로
+- 결과 파일 data/pipeline/audit/g130-apply-quizweb.json · g130-apply-quizweb_dev.json(마지막 --apply 확인 판의 기록)
+
+■ 되돌리기
+- 실  node scripts/g125-db.mjs 5435 quizweb -- node scripts/g130-apply.mjs --undo
+- dev node scripts/g125-db.mjs 5434 quizweb_dev -- node scripts/g130-apply.mjs --undo
+  (note '#g130 오답 인정' 줄 4개만 지움)
