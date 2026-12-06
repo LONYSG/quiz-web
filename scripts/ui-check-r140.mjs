@@ -66,7 +66,7 @@ export async function mgHarness(ctx, tag = 'r140a') {
   const short = String(ctx.ACCOUNT_PREFIX).slice(-4);
   const bot = async (i) => {
     const loginId = `${ctx.ACCOUNT_PREFIX}_${tag}${i}`.toLowerCase();
-    let res = await fetch(`${BASE}/api/auth/signup`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ loginId, password: 'uic1234', nickname: `판${i}${short}` }) });
+    let res = await fetch(`${BASE}/api/auth/signup`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ loginId, password: 'uic1234', nickname: `판${tag.slice(-1)}${i}${short}` }) /* ★ R141 — 같은 실행의 다른 부분(a · f) 봇 닉네임이 겹쳐 가입이 안 되고 방 만들기를 끝없이 기다렸다 */ });
     if (res.status !== 200) res = await fetch(`${BASE}/api/auth/login`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ loginId, password: 'uic1234' }) });
     const cookie = (res.headers.getSetCookie?.() ?? []).map((c) => c.split(';')[0]).find((c) => /^qw_session[^=]*=/.test(c)) ?? '';
     const so = ioc(BASE, { transports: ['websocket'], extraHeaders: { cookie }, reconnection: false });

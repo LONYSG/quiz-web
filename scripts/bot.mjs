@@ -7223,16 +7223,7 @@ async function scenarioMgQuiz() {
     const g5 = await playQuickGame(b1, [b2, b3], 5, ['estimate'], 120000);
     expect('★★ 퀴즈류만 골랐는데 모두 모자라면 — 미니게임 없이 다음 문제', (await mgqRun(g5)).length, 0);
     await backToLobby(b1, [b2, b3]);
-    // 연습 — 더미 · 기록 없음
-    const before = (await withDb(async (c) => (await c.query(`SELECT count(*)::int n FROM minigame_item_experiences`)).rows[0].n));
-    for (const b of three) driveQuiz(b, () => ({ delayMs: 30, input: { value: 12345 } }));
-    const pid = await mgPractice(b1, roomId, 'price', 60000);
-    const prd = await mgqRounds(pid);
-    expect('★★ 연습 = 더미 3문항(누가 봐도 가짜 · DB 문항 아님)', prd.map((r) => r.item_key), ['dummy-price-1', 'dummy-price-2', 'dummy-price-3']);
-    expectTrue('★ 연습 — item_id 없음 · params.dummy', prd.every((r) => r.item_id === null && r.params.dummy === true));
-    expect('★★ 연습 — 경험 기록 0', (await withDb(async (c) => (await c.query(`SELECT count(*)::int n FROM minigame_item_experiences`)).rows[0].n)) - before, 0);
-    const prr = await mgqRows(pid);
-    expectTrue('★ 연습 — 더미 정답(12,345원)을 맞히면 오차 0', prr.filter((r) => r.round_index === 0).every((r) => Math.abs(r.value) < 1e-9));
+    // (★★★ R141 — "연습 = 더미 3문항" 단정 넷은 지웠다: 연습(로비 골라 하기)은 R139 1-B 에서 없어졌고 mgPractice 는 퀴즈 판 사이로 진짜 문항을 낸다 — 낡은 기대 · R139 이후 이 봇을 돌린 판이 없어 남아 있었다)
     await withDb((c) => c.query(`DELETE FROM minigame_item_experiences WHERE account_id IN (SELECT id FROM accounts WHERE login_id = ANY($1))`, [ids]));
   }
 
@@ -7700,11 +7691,12 @@ async function apiGet(path, cookie) {
 
 // ★★★ R138 M — 블랙잭(풍선 자리): 히트/스탠드 · 버스트 · 시간 끝 자동 멈춤 · 딜러 17 규칙 · 승패 점수 2/1/0 · 숨긴 카드가 결과 전 소켓에 안 실림 · 퀴즈 판 보상 = 판 점수
 async function scenarioMgBlackjack() {
-  log('시나리오 mgblackjack — ★★★ 블랙잭(R138 M)');
+  log('시나리오 mgblackjack — ★★★ 블랙잭(R138 M · ★★★ R141 E 1장 시작)');
   const sh = await mgShared();
   const { bots, host, roomId } = await mgRoom(4, 'R138 블랙잭');
   const [b1, b2, b3, b4] = bots;
-  // b1 17 이상이면 멈춤 · b2 바로 멈춤 · b3 버스트까지 · b4 아무것도 안 함(시간 끝 = 지금 손으로 멈춤) · b2 는 같은 n 두 번(두 번째 거부)
+  // b1 17 이상이면 멈춤 · b2 바로 멈춤(★ R141 — 깔린 1장 그대로 멈춤 · 막지 않음) · b3 버스트까지 · b4 아무것도 안 함(시간 끝 = 지금 손으로 멈춤) · b2 는 같은 n 두 번(두 번째 거부)
+  const startLens = [];
   const seen = new Map(bots.map((b) => [b.loginId, []]));
   const hands = new Map();
   const leaks = [];
@@ -7739,6 +7731,7 @@ async function scenarioMgBlackjack() {
       b.__mgDone.add(k);
       const hand = mg.round?.private?.hand ?? [];
       hands.set(b.loginId, hand);
+      startLens.push(hand.length);
       if (b === b4 || sh.bjIsBlackjack(hand)) return;
       const send = (input, d) => setTimeout(() => b.socket?.connected && b.socket.emit('minigame.submit', { token: mg.token, roundIndex: mg.roundIndex, input }), d);
       if (b === b2) {
@@ -7756,7 +7749,8 @@ async function scenarioMgBlackjack() {
   expectTrue('★★★ 숨긴 카드 · 덱 · 남의 손 — 결과 전 소켓에 안 실림(판 중 공개 보기)', leaks.length === 0, JSON.stringify(leaks.slice(0, 3)));
   // 결과 전 받은 개인 값에 남의 손이 없다(내 손만)
   void m2;
-  expectTrue('★★ 같은 장수로 두 번 멈춤 → 두 번째는 받지 않음(b2 기록 = 처음 두 장 · 멈춤)', of(b2)?.input?.act === 'stand' && (of(b2)?.input?.cards ?? []).length === 2 && of(b2)?.submitted === true, JSON.stringify(of(b2)?.input));
+  expect('★★★ R141 — 판 시작 손 = 모두 1장(둘째 장부터 내가 뽑는다)', startLens, [1, 1, 1, 1]);
+  expectTrue('★★ 같은 장수로 두 번 멈춤 → 두 번째는 받지 않음(b2 기록 = 깔린 1장 · 멈춤 — R141 1장만 들고 멈춰도 된다)', of(b2)?.input?.act === 'stand' && (of(b2)?.input?.cards ?? []).length === 1 && of(b2)?.submitted === true, JSON.stringify(of(b2)?.input));
   const dbParams = (await withDb(async (c) => (await c.query(`SELECT params FROM minigame_rounds WHERE run_id = $1`, [runId])).rows[0]?.params)) ?? null;
   expectTrue('★★ DB 판 기록(params)에도 덱 · 딜러 숨긴 카드 없음', !/"(deck|hands)"/.test(JSON.stringify(dbParams)), JSON.stringify(dbParams));
   const rv = lastReveal;
@@ -7773,7 +7767,7 @@ async function scenarioMgBlackjack() {
   }
   const b3row = of(b3);
   expectTrue('★★ 버스트까지 친 b3 → 21 넘음 · 0점', b3row && (sh.bjTotals(b3row.input?.cards ?? []).hard > 21 || sh.bjTotals(b3row.input?.cards ?? []).best === 21) , JSON.stringify(b3row?.input));
-  expectTrue('★★ 아무것도 안 한 b4 → 시간 끝 = 두 장으로 멈춤(미제출 · 값은 정해짐)', of(b4) && !of(b4).submitted && of(b4).value !== null, JSON.stringify(of(b4)));
+  expectTrue('★★ 아무것도 안 한 b4 → 시간 끝 = 깔린 1장으로 멈춤(미제출 · 값은 정해짐)', of(b4) && !of(b4).submitted && of(b4).value !== null, JSON.stringify(of(b4)));
   expectTrue('★★ 혼자 손 보기 — 피드백의 손은 늘 제 것(장수가 늘기만)', [...seen.values()].every((list) => list.every((f, i) => i === 0 || f.hand.length >= list[i - 1].hand.length)));
   // ── 퀴즈 판 — 보상 = 판 점수(2/1/0 · 최대 2)
   for (const b of bots) b.onMinigame = null;
@@ -8857,6 +8851,9 @@ async function scenarioTopicSets() {
   // ★ R087 — 위 all_s 는 ≥ : 파일이 지워진 옛 세트(G047 · G048 교체)는 DB 에 쉬는 채로 남는다
   // ── 적재된 세트가 모자라면 많이 말하기 · 겹치면 무효는 뽑히지 않는다(안내 없이 다른 게임) — 파일 상태와 무관하게 검사 DB 에서 전부 쉬게 하고 본다
   await withDb((c) => c.query(`UPDATE topic_sets SET active = false`));
+  // ★★★ R141 — 이 블록이 중간에 멈춰도(대기 시간 초과 등) 검사 DB 주제 세트를 되돌린다(옛: 끝의 되돌림만 — R141 점검 중 멈춰 세트 0 인 채 남아
+  //   다른 검사(라이어 · 순서대로 · 많이 말하기)가 안 됐다)
+  try {
   {
     const { bots, host } = await mgRoom(2, 'R080 주제 없음');
     for (const b of bots) {
@@ -8873,7 +8870,7 @@ async function scenarioTopicSets() {
     host.socket.emit('game.start', {});
     await host.waitFor(() => host.since(g, 'game.started').length > 0, 12000, '시작');
     const gid = host.since(g, 'game.started')[0].gameId;
-    await host.waitFor(() => host.since(g, 'game.result').length > 0, 120000, '결과');
+    await host.waitFor(() => host.since(g, 'game.result').length > 0, 240000, '결과'); // ★ R141 — 대조 = OX 두 판(입력을 바꿀 수 있어 문장마다 5초를 다 씀 · 약 110초)
     const keys = await withDb(async (c) => (await c.query(`SELECT minigame_key k FROM minigame_runs WHERE game_id = $1 ORDER BY id`, [gid])).rows.map((x) => x.k));
     expect('★★★ 적재 세트 0 — 많이 말하기 · 겹치면 무효 빠지고 OX 만(2개 · ★★★ R141 객관식 지움 → 대조 = OX)', keys, ['ox', 'ox']);
     const used = await withDb(async (c) => (await c.query(`SELECT count(DISTINCT item_key)::int n FROM minigame_rounds d JOIN minigame_runs r ON r.id = d.run_id WHERE r.game_id = $1`, [gid])).rows[0].n);
@@ -8907,7 +8904,9 @@ async function scenarioTopicSets() {
       b.disconnect();
     }
   }
-  r = topicsLoad(['--apply', '--allow-candidate']);
+  } finally {
+    r = topicsLoad(['--apply', '--allow-candidate']);
+  }
   const c3 = await cnt();
   expect('★★ 되돌림 — 다시 전부(봇 · ui-check 용)', c3.s, files.length);
   return checkSummary();

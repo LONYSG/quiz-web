@@ -770,7 +770,7 @@ async function ensureServer() {
       ...(R139_PART ? { GONGBANG: '1', SOLO: '1', BELT: '1', SOLO_TEST_TIME_MS: '30000', ...(process.env.R139_ENV ? JSON.parse(process.env.R139_ENV) : {}) } : {}),
       // ★★★ R140 D-3 — R125 sweep B6 캐치 키 검사는 방장이 그리는 차례에 기댄다 → 차례가 무작위가 된 R139 2-C(8d4f5bbf)부터 방장 차례가 안 와 실패 · 옛 캐치 묶음(R083~R095)과 같이 검사 서버만 입장순
       ...(R125_ONLY || R125_PART ? { DRAW_TURN_ORDER: 'join' } : {}),
-      ...(R141_PART ? { GONGBANG: '1', SOLO: '1', BELT: '1', MINIGAME_TEST_STEP: '1', MINIGAME_PHASE_SCALE: '20', MINIGAME_PLAY_SCALE: '20', MINIGAME_MAX_ROUNDS: '1', ...(process.env.R141_ENV ? JSON.parse(process.env.R141_ENV) : {}) } : {}),
+      ...(R141_PART ? { GONGBANG: '1', SOLO: '1', BELT: '1', DRAW_TURN_ORDER: 'join', MINIGAME_TEST_STEP: '1', MINIGAME_PHASE_SCALE: '20', MINIGAME_PLAY_SCALE: '20', MINIGAME_MAX_ROUNDS: '1', ...(process.env.R141_ENV ? JSON.parse(process.env.R141_ENV) : {}) } : {}),
       ...(R140_PART ? { GONGBANG: '1', SOLO: '1', BELT: '1', MINIGAME_TEST_STEP: '1', MINIGAME_PHASE_SCALE: '20', MINIGAME_PLAY_SCALE: '20', MINIGAME_MAX_ROUNDS: '1', ...(process.env.R140_ENV ? JSON.parse(process.env.R140_ENV) : {}) } : {}),
       // ★★ R134 — 미니게임 단계를 붙잡아 두고(배율 20) 검사가 다 잰 뒤 minigame.testStep 으로 넘긴다 · 판 1 · 캐치마인드 정답 공개 90초
       ...(R134_PART ? { GONGBANG: '1', SOLO: '1', BELT: '1', MINIGAME_TEST_STEP: '1', MINIGAME_PHASE_SCALE: '20', MINIGAME_PLAY_SCALE: '20', MINIGAME_MAX_ROUNDS: '1', DRAW_REVEAL_MS: '90000' } : {}),
@@ -6202,7 +6202,8 @@ async function r095Flow(browser) {
   const G = await newPage(browser, 'R095-g', true);
   await signUp(G, 'r95g', '그림손님');
   await r068Touch(G, 360, 740, true);
-  for (const [key, phase] of [['song', 'play'], ['reaction', 'play'], ['order', 'play'], ['many', 'play']]) {
+  // ★★★ R141 — 'song'(노래 맞히기 미니게임)은 지웠다 → 반응 · 순서대로 · 많이 말하기
+  for (const [key, phase] of [['reaction', 'play'], ['order', 'play'], ['many', 'play']]) {
     for (const [P, n, w, h] of [[H, 'pc2560', 2560, 1313], [H, 'pc1280', 1280, 720], [G, 'm360', 0, 0]]) {
       if (w) await P.setViewport(w, h);
       await P.goto(`${BASE}/lab/minigame?scene=1&room=1&key=${key}&phase=${phase}&seed=2024`);
@@ -6212,7 +6213,7 @@ async function r095Flow(browser) {
       await snap(P, `mg-${key}-${n}-${TAG}`);
     }
   }
-  const mgShare = Object.fromEntries(['song', 'reaction', 'order', 'many'].map((k) => [k, Object.fromEntries(['pc2560', 'pc1280', 'm360'].map((n) => [n, share(res[`mg-${k}-${n}`])]))]));
+  const mgShare = Object.fromEntries(['reaction', 'order', 'many'].map((k) => [k, Object.fromEntries(['pc2560', 'pc1280', 'm360'].map((n) => [n, share(res[`mg-${k}-${n}`])]))]));
   note('미니게임 판 비율(판 ÷ 판 + 채팅)', mgShare);
   note('미니게임 넘침', Object.fromEntries(Object.entries(res).filter(([k]) => k.startsWith('mg-')).map(([k, v]) => [k, v?.over ?? null])));
 
@@ -6290,7 +6291,7 @@ async function r095Flow(browser) {
   record(`★★★ R095 도구 = 아이콘(글자 0 · aria-label) · 지금 색 점이 도구 줄 같은 줄 · 팔레트 판은 팝업 안 · 2560 · 1280 · m360 [${TAG}]`, ['pc2560', 'pc1280', 'm360'].every((n) => toolsOk(res[`tools-${n}`], n === 'm360')), JSON.stringify(['pc2560', 'pc1280', 'm360'].map((n) => res[`tools-${n}`])));
   // ★★★ R139 2-D — 도구 줄이 그림 아래라 팔레트는 위로 열린다(below 는 보지 않는다)
   record(`★★★ R095 색 점 → 팝업(12색 · 세부 색 · 화면 안) · 고르면 닫힘 · Esc 닫힘 [${TAG}]`, ['pc2560', 'pc1280', 'm360'].every((n) => { const p = res[`pop-${n}`]; return p && p.colors === 12 && p.custom && p.inView; }) && ['pc2560', 'pc1280'].every((n) => res[`pick-${n}`]?.dot === '#e5383b' && !res[`pick-${n}`]?.open) && res['esc-m360'] === true, JSON.stringify({ pop: ['pc2560', 'pc1280', 'm360'].map((n) => res[`pop-${n}`]), pick: res['pick-pc2560'], esc: res['esc-m360'] }));
-  record(`★★★ R095 미니게임 판 칸 ≥ 가운데 높이 40%(★ R101 이 반 → 40% · 채팅 최소 6줄 먼저 — 판 ÷ 판 + 채팅 ≥ 0.4 · 노래 · 반응 · 순서대로 · 많이 말하기 × 2560 · 1280) · 넘침 0 [${TAG}]`, ['song', 'reaction', 'order', 'many'].every((k) => ['pc2560', 'pc1280'].every((n) => mgShare[k][n] >= 0.4) && ['pc2560', 'pc1280', 'm360'].every((n) => (res[`mg-${k}-${n}`]?.over ?? 9) <= 1)), JSON.stringify(mgShare));
+  record(`★★★ R095 미니게임 판 칸 ≥ 가운데 높이 40%(★ R101 이 반 → 40% · 채팅 최소 6줄 먼저 — 판 ÷ 판 + 채팅 ≥ 0.4 · 반응 · 순서대로 · 많이 말하기 × 2560 · 1280) · 넘침 0 [${TAG}]`, ['reaction', 'order', 'many'].every((k) => ['pc2560', 'pc1280'].every((n) => mgShare[k][n] >= 0.4) && ['pc2560', 'pc1280', 'm360'].every((n) => (res[`mg-${k}-${n}`]?.over ?? 9) <= 1)), JSON.stringify(mgShare));
 }
 
 async function r094Flow(browser) {

@@ -177,7 +177,8 @@ export const RULES_JS = `JSON.stringify((() => {
   const c = R(card); const cs = getComputedStyle(card);
   const inL = c.left + parseFloat(cs.paddingLeft), inR = c.right - parseFloat(cs.paddingRight);
   // 그림 칸 안의 실제 그림(넘친 것까지)
-  const artKids = art ? [...art.querySelectorAll('*')].filter((e) => e.getClientRects().length) : [];
+  // 그림 칸의 직계 자식(그림 덩어리)만 — SVG 안쪽 조각은 SVG 가 잘라 보이지 않는다(균형 그림의 viewBox 밖 조각을 넘침으로 세던 것)
+  const artKids = art ? [...art.children].filter((e) => e.getClientRects().length) : [];
   const aL = artKids.length ? Math.min(R(art).left, ...artKids.map((e) => R(e).left)) : R(art).left;
   const aR = artKids.length ? Math.max(R(art).right, ...artKids.map((e) => R(e).right)) : R(art).right;
   const t = R(text);
@@ -223,6 +224,7 @@ async function partE(ctx) {
   const people = (process.env.R141_PEOPLE ?? '3,8,10').split(',').map(Number);
   const out = [];
   const rulesOut = [];
+  const jumps = [];
   for (const n of people) {
     const h = await harness(ctx, 'e', n);
     const sizes = n === 3 ? SIZES5 : (process.env.R141_E_SIZES_N ?? 'm360s,m360g,pc').split(',');
@@ -261,9 +263,24 @@ async function partE(ctx) {
       const hands = Array.from({ length: n }, (_, i) => (i === n - 1 ? sc.me : sc.other));
       h.M.emit('minigame.testBlackjack', { dealer: sc.dealer, hands, deck: sc.deck, status: hands.map(() => 'stand') });
       await sleep(400);
+      // 판 → 결과 카드 크기 · 자리(같은 판 · 같은 크기) — 판에서 먼저 잰다
+      const playAt = {};
+      for (const zn of ['m360g', 'pc']) {
+        const z = SZ[zn];
+        await touchDevice(h.H, z.w, z.h, !z.pc);
+        await sleep(450);
+        playAt[zn] = JSON.parse(await h.H.evaluate("JSON.stringify((() => { const c = document.querySelector('.bj-me .bj-cards > .pc-card'); const f = document.querySelector('.bj-felt'); if (!c || !f) return null; const r = c.getBoundingClientRect(); const fr = f.getBoundingClientRect(); return { cw: Math.round(r.width), ch: Math.round(r.height), ft: Math.round(fr.top), fh: Math.round(fr.height) }; })())"));
+      }
       await h.step('play');
       await sleep(600 + 600 * 6);
       await measure(ctx, h, `result-${sc.id}`, sizes, out, { n, snap: n === 3 || (n === 10 && sc.id === 'd6-m7bust') });
+      for (const zn of ['m360g', 'pc']) {
+        const z = SZ[zn];
+        await touchDevice(h.H, z.w, z.h, !z.pc);
+        await sleep(450);
+        const ra = JSON.parse(await h.H.evaluate("JSON.stringify((() => { const c = document.querySelector('.bj-me .bj-cards > .pc-card'); const f = document.querySelector('.bj-felt'); if (!c || !f) return null; const r = c.getBoundingClientRect(); const fr = f.getBoundingClientRect(); return { cw: Math.round(r.width), ch: Math.round(r.height), ft: Math.round(fr.top), fh: Math.round(fr.height) }; })())"));
+        jumps.push({ n, id: sc.id, zn, play: playAt[zn], result: ra });
+      }
       await h.toLobby();
     }
     h.close();
@@ -278,8 +295,12 @@ async function partE(ctx) {
   }
   rows.push('', '설명 화면', '| 인원 | 크기 | 가로 꼴 | 그림↔글 간격 | 그림이 카드 안쪽에서 | 묶음 가운데 어긋남 | 글 줄 수 | 스크롤 0 |', '|---|---|---|---|---|---|---|---|');
   for (const r of rulesOut) rows.push(`| ${r.n} | ${r.size} | ${r.row ? '가로' : '세로'} | ${r.touch} | ${r.artInside} | ${r.mid} | ${r.lines} | ${r.scroll ? '✓' : '✗'} |`);
+  rows.push('', '판 → 결과(같은 판 · 같은 크기): 내 카드 폭×높이 · 펠트 위 · 높이', '| 인원 | 장면 | 크기 | 판 | 결과 |', '|---|---|---|---|---|');
+  for (const j of jumps) rows.push(`| ${j.n} | ${j.id} | ${j.zn} | ${j.play ? `${j.play.cw}×${j.play.ch} · ${j.play.ft} · ${j.play.fh}` : '—'} | ${j.result ? `${j.result.cw}×${j.result.ch} · ${j.result.ft} · ${j.result.fh}` : '—'} |`);
   table(ROOT, 'e', rows);
-  dump(ROOT, 'e', { out, rulesOut });
+  dump(ROOT, 'e', { out, rulesOut, jumps });
+  const jbad = jumps.filter((j) => !j.play || !j.result || Math.abs(j.play.ft - j.result.ft) > 1 || Math.abs(j.play.fh - j.result.fh) > 1 || (Math.abs(j.play.ch - j.result.ch) > 1 && j.id !== 'd6-m7bust' && j.id !== 'd5-m5'));
+  record(`★★ R141 E 판 → 결과 — 펠트 자리 · 높이 그대로 · 카드 크기 그대로(딜러가 5장 넘게 뽑아 폭이 모자란 때만 줄어듦 · 다른 칸 ${jbad.length})`, jbad.length === 0, JSON.stringify(jbad.slice(0, 4)));
   const meas = out.filter((r) => r.label !== 'start');
   const bad = meas.filter((r) => r.issues.length || r.ell || r.scroll || r.outside.length || r.rows.some((x) => x.pillBelow) || r.boxMid.some((x) => Math.abs(x) > 1) || (SZ[r.size]?.pc && Number(r.fit?.lines) < 6));
   const band = meas.filter((r) => r.band > 12);
@@ -374,9 +395,10 @@ async function partE1(ctx) {
     if (ph === 'play' && !measuredPlay) {
       measuredPlay = true;
       await sleep(400);
-      for (let i = 0; i < 3; i += 1) {
-        const n = await H.evaluate("document.querySelectorAll('.bj-me .bj-cards > .pc-card').length");
-        if (n >= 3) break;
+      // 터지지 않게(판이 바로 끝나 결과를 놓친다) — 2장까지 · 합 14 아래일 때만 한 장 더
+      for (let i = 0; i < 2; i += 1) {
+        const st = JSON.parse(await H.evaluate("JSON.stringify({ n: document.querySelectorAll('.bj-me .bj-cards > .pc-card').length, sum: Number((document.querySelector('.bj-me [data-bj-sum]')?.dataset.bjSum ?? '0').split('/').pop()) })"));
+        if (st.n >= 2 || st.sum >= 14) break;
         await H.evaluate("document.querySelector('[data-bj-hit]:not(:disabled)')?.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }))");
         await sleep(500);
       }
@@ -393,7 +415,7 @@ async function partE1(ctx) {
     }
     if (ph === 'roundResult') {
       measuredResult = true;
-      await sleep(1900);
+      await sleep(1300);
       for (const zn of SIZES5) {
         const z = SZ[zn];
         await touchDevice(H, z.w, z.h, !z.pc);
@@ -410,6 +432,11 @@ async function partE1(ctx) {
     const me = r.rows.find((x) => x.who === 'me') ?? {};
     rows.push(`| ${r.label} | ${r.size} | ${d.n}장 ${d.cw}×${d.ch} | ${me.n}장 ${me.cw}×${me.ch} | ${me.pill} | ${r.issues.join('<br>') || '0'} | ${r.band} (${r.gapTop}/${r.gapBot}) | ${r.boxMid.join(' / ')} | ${r.scroll} | ${SZ[r.size]?.pc ? r.fit?.lines : '—'} |`);
   }
+  // 판 → 결과 같은 크기 카드(같은 화면 크기끼리)
+  const pick = (l, zn) => out.find((r) => r.label === l && r.size === zn)?.rows.find((x) => x.who === 'me');
+  const jump = SIZES5.map((zn) => [zn, pick('play-1명', zn), pick('result-1명', zn)]).filter(([, a, b]) => a && b && (a.ch !== b.ch || a.cw !== b.cw));
+  rows.push('', `판 → 결과 내 카드 크기가 달라진 크기: ${jump.map(([zn, a, b]) => `${zn} ${a.cw}×${a.ch} → ${b.cw}×${b.ch}`).join(' · ') || '없음'}`);
+  record(`★★ R141 E 1명 판 → 결과 카드 크기 그대로(다른 크기 ${jump.length})`, jump.length === 0, JSON.stringify(jump));
   table(ROOT, 'e1', rows);
   const bad = out.filter((r) => r.issues.length || r.scroll || r.band > 12 || r.boxMid.some((x) => Math.abs(x) > 1) || (SZ[r.size]?.pc && Number(r.fit?.lines) < 6));
   record(`★★★ R141 E 블랙잭 1명 — 판 · 결과 × 다섯 크기(${out.length}칸) 겹침 0 · 빈 띠 ≤ 12% · 가운데 · 스크롤 0 · PC 채팅 6줄(나쁜 칸 ${bad.length})`, out.length === 10 && bad.length === 0, JSON.stringify(bad.slice(0, 4).map((r) => [r.label, r.size, r.issues, r.band, r.scroll, r.fit?.lines])));

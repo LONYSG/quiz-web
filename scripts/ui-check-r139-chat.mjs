@@ -97,6 +97,7 @@ export async function chatFlow(ctx) {
   };
   // ── 방 대기
   await pour(100);
+  await sleep(5500); // ★ R141 — 100줄 붓기는 봇 하나당 25줄이라 도배 잠금(5초 · D-228)에 걸린다 → 풀린 뒤 재기(옛: 첫 경우 새 글 두 줄이 버려져 가끔 실패)
   await check('방 대기', 'lobby');
   // ── 퀴즈(문제)
   M.emit('lobby.updateSettings', { mode: 'quiz', minigameOnly: false, questionCount: 5 });
