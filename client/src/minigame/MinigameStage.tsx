@@ -8,7 +8,7 @@
 // ★ 시작 때 방에 없던 사람은 "구경 중" (입력이 없다).
 // =============================================================================
 
-import NextDots from '../NextDots.js';
+import NextDots, { NEXT_DOTS, dotsLeft } from '../NextDots.js';
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import type { Socket } from 'socket.io-client';
 import {
@@ -199,7 +199,7 @@ export default function MinigameStage({ socket, view, players, myAccountId, isHo
         <span className="mg-spacer" />
         {(view.phase === 'intro' || view.phase === 'rules' || view.phase === 'ready') && <span className="mg-left mono">{leftSec}초</span>}
         {/* ★★★ R138 G — 결과 단계(다음으로 곧 넘어감) = 점 부품(같이 하기 정답 공개와 같은 꼴) */}
-        {(view.phase === 'roundResult' || view.phase === 'final') && <NextDots total={5} lit={Math.min(5, leftSec)} label={`${leftSec}초 후 넘어가요`} className="mg-left" />}
+        {(view.phase === 'roundResult' || view.phase === 'final') && <NextDots total={NEXT_DOTS} lit={dotsLeft(view.phaseEndsAt - serverNow())} label={`${leftSec}초 후 넘어가요`} className="mg-left" />}
         {/* ★ R067 (D-299) — 수집 기준 날짜: 머리줄 맨 끝 · 준비 · 판 · 정답 공개 내내 같은 자리 */}
         <AsOfNote view={view} />
       </header>
@@ -232,10 +232,7 @@ export default function MinigameStage({ socket, view, players, myAccountId, isHo
             {view.key === 'cake' && <p className="dim mg-rules-note">블루투스 이어폰은 소리가 늦게 들려요 — 화면 숫자를 믿으세요</p>}
             {view.key === 'reaction' && <p className="dim mg-rules-note">진짜 신호는 초록 화면이에요. 노란 화면, 글자, 소리만 나오면 가짜예요</p>}
             {view.key === 'typing' && <p className="dim mg-rules-note">한글 짧은 문장, 영어, 한글 긴 문장 — {TYPING_PLAY_MS / 1000}초 안에 못 치면 친 만큼(%)으로</p>}
-            {/* ★ R063 (D-259) — 내부 규칙 · 계산 설명은 적지 않는다(찬종 #17) — 판 수만(★★★ R139 1-E "1~3위는 포인트도!" 지움 — 찬종 12-04) */}
-            <p className="dim mg-rules-note">
-              {view.roundCount}판
-            </p>
+            {/* ★★★ R142 D7 (찬종 12-06 "'1판'이라고 써져 있는 것도 애매") — 판 수 줄은 뺐다(판 수는 판 머리 "1 / 3판"이 말한다 · 설명 화면 20종 같이) */}
           </div>
         </div>
       )}

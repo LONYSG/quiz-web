@@ -1055,7 +1055,7 @@ export default function Lobby({
 
   return (
     // ★ R075 — data-state · data-epoch 는 검사(ui-check r075 mobile-motion)가 상태마다 화면 움직임을 재는 표지(보이는 것 없음)
-    <div ref={roomRef} className={`room room-${phase}${kbOpen && KB_FIT_STATES.has(state) ? ' kb-fit' : ''}`} data-state={state} data-epoch={snapshot.question?.epoch ?? ''}>
+    <div ref={roomRef} className={`room room-${phase}${kbOpen && KB_FIT_STATES.has(state) ? ' kb-fit' : ''}`} data-state={state} data-draw-phase={state === 'DRAW' ? (snapshot.draw?.phase ?? undefined) : undefined} data-epoch={snapshot.question?.epoch ?? ''}>
       {/* ── ★★ 상단 바 하나 */}
       <header className={gb ? `room-head k-${gb.kind}` : 'room-head'} data-room-kind={gb?.kind}>
         <div className="room-title">

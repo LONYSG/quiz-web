@@ -39,7 +39,7 @@ export function loadMetas(): Promise<SongMeta[]> {
 const PRESETS = [5, 10, 15, 20];
 
 /** ★★ R133 — part: 'count' = 곡 수 줄 + 모자람 경고(휴대폰 카드) · 'rest' = 분류 · 연대 · 장르(휴대폰 "자세히" 창) · 'all' = 전부(PC) */
-export default function SongSettings({ value, editable, onChange, part = 'all' }: { value: SongSettingsValue; editable: boolean; onChange: (next: SongSettingsValue) => void; part?: 'all' | 'count' | 'rest' }) {
+export default function SongSettings({ value, editable, onChange, part = 'all', trailing = null }: { value: SongSettingsValue; editable: boolean; onChange: (next: SongSettingsValue) => void; part?: 'all' | 'count' | 'rest'; trailing?: React.ReactNode }) {
   const [metas, setMetas] = useState<SongMeta[] | null>(got);
   useEffect(() => {
     let alive = true;
@@ -95,6 +95,7 @@ export default function SongSettings({ value, editable, onChange, part = 'all' }
         ) : (
           <span className="set-value mono">{value.songCount}곡</span>
         )}
+        {trailing /* ★★★ R142 D1 — 방 관리 아이콘(첫 줄 맨 오른쪽) */}
       </div>}
       {showRest && <div className="set-row">
         <span className="set-label">분류</span>

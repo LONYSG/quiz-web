@@ -171,10 +171,16 @@ function Card({ p, onClose }: { p: PersonRef; onClose: () => void }) {
       )}
       {/* ★ R118 (docs/24 5-4) — 띠 크게 · "블루벨트 II" · 최고 기록 · 받은 날(스위치 BELT) */}
       {siteInfo().belt && <PersonBelt accountId={p.accountId} />}
-      <section className="person-ach" data-loaded={earned ? '1' : undefined}>
-        <h3>
-          <Icon icon={Award} /> 업적 <span className="mono dim">{earned ? `${earned.size}/${ACHIEVEMENTS.length}` : ''}</span>
-        </h3>
+      {/* ★★★ R142 D4 (찬종 12-06 "업적 정렬 이상함 · 공간 활용") — 띠 칸과 같은 폭 · 같은 옅은 칸 하나: 머리 줄(왼쪽 "업적 n/29" · 오른쪽 [전체 업적]) + 아래 딴 업적(없으면 한 줄) */}
+      <section className="person-ach" data-loaded={earned ? '1' : undefined} data-ach-block>
+        <div className="person-ach-head" data-ach-head>
+          <h3>
+            <Icon icon={Award} /> 업적 <span className="mono dim">{earned ? `${earned.size}/${ACHIEVEMENTS.length}` : ''}</span>
+          </h3>
+          <button type="button" className="ghost tiny person-all-btn" onClick={() => openPersonCard(p, 'all')}>
+            전체 업적
+          </button>
+        </div>
         {err && <Notice tone="bad">업적을 불러오지 못했어요</Notice>}
         {!earned && !err && <div className="person-ach-wait" aria-hidden="true" />}
         {earned && list.length === 0 && <p className="dim person-none">아직 깬 업적이 없어요</p>}
@@ -187,9 +193,6 @@ function Card({ p, onClose }: { p: PersonRef; onClose: () => void }) {
             ))}
           </ul>
         )}
-        <button type="button" className="ghost tiny person-all-btn" onClick={() => openPersonCard(p, 'all')}>
-          <Icon icon={Award} /> 전체 업적
-        </button>
       </section>
       {/* ★ R063 — 이 사람에게 할 수 있는 것(버튼만 · 설명 문장 없음) */}
       {acts && ((acts.friend === 'none' && acts.onFriend) || acts.onHost || acts.onKick || acts.onBan || acts.team || acts.onReport || acts.block) && (

@@ -234,6 +234,8 @@ export function BlackjackResult({ view, myAccountId, nameOf }: { view: MinigameV
   const dT = bjTotals(dealer);
   // 그릴 때마다 지금 화면 크기로 찾는다(화면 크기를 바꾸면 그 크기의 판 값 — 결과는 매 프레임 다시 그린다)
   const kept = feltMemo.get(sizeKey(view.token)) ?? null;
+  // ★★★ R142 D7 — 결과 줄 카드 칸 폭 = 가장 많은 장 수(다섯 장 넘으면 겹쳐 보임)
+  const maxCards = Math.max(1, ...rows.map((a) => (hands[a] ?? []).length));
   return (
     // ★ PC 카드 높이 식이 빼는 펠트 아래 몫(다른 사람 줄 — 3줄까지 · 넘으면 그 칸 안에서 스크롤)
     <div className="quiz-stage bj-stage bj-result" data-bj-result style={{ ['--bj-below' as string]: kept?.below ?? `${rows.length > 0 ? Math.min(3, rows.length) * 34 + 8 : 0}px` }}>
@@ -248,7 +250,8 @@ export function BlackjackResult({ view, myAccountId, nameOf }: { view: MinigameV
         stateTone={myOut === 'blackjack' || myOut === 'win' ? 'good' : myOut === 'lose' || myOut === 'bust' ? 'bad' : ''}
       />
       {rows.length > 0 && (
-        <ol className={`bj-rows${allShown ? '' : ' wait'}`} data-bj-rows>
+        // ★★★ R142 D7 (찬종 12-06 "공간을 미리 잡아 놓고 비교") — 줄마다 같은 칸: [점 · 닉네임(남는 폭)] [카드(가장 많은 줄 장 수만큼 미리 · 왼쪽부터)] [합계] [결과] [포인트] — 줄끼리 세로선이 맞는다
+        <ol className={`bj-rows${allShown ? '' : ' wait'}${maxCards >= 5 ? ' tight' : ''}`} data-bj-rows data-cols="bj" style={{ ['--bj-cards-w' as string]: `${22 + Math.max(0, maxCards - 1) * (maxCards >= 5 ? 14 : 24)}px` }}>
           {rows.map((a) => {
             const who = nameOf(a);
             const o = outcomes[a] ?? 'lose';
@@ -261,14 +264,14 @@ export function BlackjackResult({ view, myAccountId, nameOf }: { view: MinigameV
                 <span className="bj-row-name nick" style={{ color: `var(--p${who?.colorIndex ?? 0})` }}>
                   {who?.nickname ?? '나간 사람'}
                 </span>
-                <span className="bj-row-cards">
+                <span className="bj-row-cards" data-col="cards">
                   {cards.map((c, i) => (
                     <PlayingCard key={`${i}-${c}`} card={c} mini />
                   ))}
                 </span>
-                <span className="bj-row-total mono">{tot.hard > 21 ? tot.hard : tot.best}</span>
-                <b className="bj-row-out">{BJ_OUTCOME_LABEL[o]}</b>
-                <span className={`mg-reward mono${pts > 0 ? ' on' : ''}`}>{pts > 0 ? `+${pts}` : '0'}</span>
+                <span className="bj-row-total mono" data-col="total" data-col-edge="right">{tot.hard > 21 ? tot.hard : tot.best}</span>
+                <b className="bj-row-out" data-col="out">{BJ_OUTCOME_LABEL[o]}</b>
+                <span className={`mg-reward mono${pts > 0 ? ' on' : ''}`} data-col="pt" data-col-edge="right">{pts > 0 ? `+${pts}` : '0'}</span>
               </li>
             );
           })}

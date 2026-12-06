@@ -18,7 +18,7 @@
 // =============================================================================
 
 import HintTagChips from './HintTagChips.js';
-import NextDots from './NextDots.js';
+import NextDots, { NEXT_DOTS, dotsLeft } from './NextDots.js';
 import { useEffect, useRef, useState } from 'react';
 import type { Socket } from 'socket.io-client';
 import { formatGapNsString, RULES, type DifficultyLevel, type GameTopic } from '@quiz/shared';
@@ -433,8 +433,8 @@ export default function Question({
               {/* ★★★ R138 G — 글 "N초 후 다음 문제" 대신 점 다섯(남은 초 · 1초마다 하나씩 꺼짐) · 뜻은 aria-label */}
               {showNext && nextRemainMs !== null ? (
                 <NextDots
-                  total={5}
-                  lit={Math.min(5, Math.ceil(nextRemainMs / 1000))}
+                  total={NEXT_DOTS}
+                  lit={dotsLeft(nextRemainMs)}
                   label={`${Math.ceil(nextRemainMs / 1000)}초 후 ${isLastQuestion ? '결과 화면' : song ? '다음 곡' : '다음 문제'}`}
                 />
               ) : (

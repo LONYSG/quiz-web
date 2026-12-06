@@ -12769,14 +12769,141 @@ button.send-btn.liar-send { background: var(--accent-2); border-color: var(--acc
 .liar-table > li.vote { display: flex; align-items: stretch; gap: 6px; }
 .liar-table > li.vote > button.liar-cell { flex: 1 1 auto; min-width: 0; }
 .liar-pick-btn,
-.liar-pick-slot { flex: 0 0 3.4em; width: 3.4em; min-height: 40px; }
+.liar-pick-slot { flex: 0 0 54px; width: 54px; min-height: 40px; } /* 단추 글 크기(0.85rem)와 빈 자리의 em 이 달라 4.8px 어긋났다 → px 하나 */
 button.liar-pick-btn { margin: 0; padding: 0; border-radius: var(--radius-sm); border: var(--bw) solid var(--bad); background: var(--bad); color: #fff; font: inherit; font-size: 0.85rem; font-weight: 800; box-shadow: none; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; }
 button.liar-pick-btn.picked { background: var(--surface); color: var(--bad); }
 :where(.ui-mobile) .liar-table.many .liar-pick-btn,
-:where(.ui-mobile) .liar-table.many .liar-pick-slot { flex-basis: 2.9em; width: 2.9em; font-size: 0.78rem; }
+:where(.ui-mobile) .liar-table.many .liar-pick-slot { flex-basis: 44px; width: 44px; }
+:where(.ui-mobile) .liar-table.many .liar-pick-btn { font-size: 0.78rem; }
 /* F1 — 단계 알림: 판 가운데 한 줄 · 1.5초 · 입력을 막지 않음(창 밖은 눌림이 그대로 지나감) */
 .liar-cue-wrap { position: absolute; inset: 0; z-index: 25; display: flex; align-items: center; justify-content: center; pointer-events: none; padding: var(--pad-card); }
 .liar-cue { pointer-events: auto; margin: 0; max-width: 100%; padding: 10px 18px; border-radius: 999px; background: var(--surface); color: var(--text); border: var(--bw) solid var(--accent); box-shadow: var(--shadow); font-weight: 900; font-size: 1.05rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; animation: pop-in var(--pop-dur, 0.18s) var(--ease-pop, ease) both; }
 .liar-card.liar-vote .liar-cue,
 .liar-card.liar-revote .liar-cue,
 .liar-card.liar-final .liar-cue { border-color: var(--bad); color: var(--bad); }
+/* D8 — 넘김 점: 켜진 점이 1.2배로 커져 첫 점 왼쪽이 칸(overflow hidden)에 잘렸다 → 점 줄 양옆에 커진 만큼의 자리 */
+.next-dots { padding: 0 3px; }
+/* D10 — 캐치 PC 도구 줄 굵기 점 단추가 7px 아래로: 앱 기본 button 위 여백(margin-top)이 굵기 칸(.draw-width)에는 0 이 아니었다(도구 칸 .draw-tool 만 0) */
+.draw-toolrow .draw-width,
+.draw-width-pop .draw-width { margin: 0; }
+/* D11 — 캐치 색 창 칸이 빈칸: R139 2-D(f2de41c0)가 .draw-swatch 크기 규칙을 지워 색 점이 0×0 이었다 → 되살림(같은 크기 · 둥근 점) */
+.draw-swatch { display: inline-block; width: 18px; height: 18px; border-radius: 50%; vertical-align: middle; border: 1px solid color-mix(in srgb, var(--text-dim) 50%, transparent); box-sizing: border-box; }
+/* D9 — 결과 그림왕 줄 = 순위 줄과 같은 칸 구조(딱지 칸 = 순위 칸 폭 · 프사 · 닉네임 왼쪽부터 · 그림 · 표 = 점수 칸 오른쪽 끝) · 순위 표와 --gap-block 띄움
+   테두리는 순위 줄과 같은 두께(--bw — 1위 줄 테두리와 같은 자리) · 다른 순위 줄도 같은 두께의 투명 테두리(글 시작 세로선이 줄마다 같게) */
+.result-card .ranking li { border: var(--bw) solid transparent; }
+.result-card .ranking li.first { border-color: var(--reveal-border); }
+.result-card .draw-king-line { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; margin: var(--gap-block, 12px) 0 0; padding: 4px 10px; border: var(--bw) solid var(--accent); border-radius: var(--radius-sm); background: var(--accent-soft, var(--surface-2)); min-width: 0; }
+.room .result-card .draw-king-line { padding: 7px 12px; font-size: 1.08rem; }
+.room .result-card .draw-king-line .nick { font-size: 1.15rem; }
+.result-card .draw-king-line .draw-king-label { color: var(--accent); white-space: nowrap; display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0; }
+.result-card:has(.draw-king-line) .ranking li .rank,
+.result-card .draw-king-line .draw-king-label { flex: 0 0 4.6em; width: 4.6em; min-width: 4.6em; }
+.result-card .draw-king-line .fit-text { flex: 1 1 auto; min-width: 0; }
+.result-card .draw-king-line .draw-king-pic { margin-left: auto; flex-shrink: 0; }
+/* 휴대폰 두 열(6명 이상) — 순위 칸이 좁아 딱지는 왕관만(읽기 글은 그대로) · 칸 폭 = 순위 칸 폭 */
+:where(.ui-mobile) .room .result-card:has(.ranking.king-two) .draw-king-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+:where(.ui-mobile) .room .result-card:has(.ranking.king-two) .ranking li .rank,
+:where(.ui-mobile) .room .result-card:has(.ranking.king-two) .draw-king-line .draw-king-label { flex-basis: 2.2em; width: 2.2em; min-width: 2.2em; }
+:where(.ui-mobile) .room .result-card:has(.ranking.king-two) .draw-king-line { padding-left: 6px; padding-right: 6px; gap: 4px; font-size: 0.85rem; }
+:where(.ui-mobile) .room .result-card:has(.ranking.king-two) .draw-king-line .avatar { width: 22px; height: 22px; font-size: 0.7rem; }
+:where(.ui-mobile) .room .result-card:has(.ranking.many) .draw-king-line { padding-top: 4px; padding-bottom: 4px; }
+/* D12 — 그림왕 투표: 프사 딱지 = 그림 칸 안쪽(왼쪽 · 위 여백 --king-av-in) · 크기 --king-av(칸의 24% · 20~30px · 견본 .vav.lg) · 그림 · [건너뛰기] · 동그라미는 위로 */
+.king-av { left: var(--king-av-in, 6px); top: var(--king-av-in, 6px); }
+.king-av .avatar { width: var(--king-av, 24px); height: var(--king-av, 24px); font-size: calc(var(--king-av, 24px) * 0.45); border: 2px solid var(--surface); box-shadow: var(--shadow); }
+.draw-king .king-area { align-items: flex-start; }
+/* 휴대폰: 이 화면만 채팅 기록이 보인다(docs/27 §9 말풍선만 → 그림왕 투표는 기록 칸) — 카드는 내용 높이 · 남는 높이는 채팅 칸 */
+:where(.ui-mobile) .room[data-state='DRAW'][data-draw-phase='king'] .center-main { flex: 0 1 auto; }
+:where(.ui-mobile) .room[data-state='DRAW'][data-draw-phase='king'] .chat-card { flex: 1 1 0; min-height: 0; }
+:where(.ui-mobile) .room[data-state='DRAW'][data-draw-phase='king'] .chat-card .chat-wrap { display: flex; }
+:where(.ui-mobile) .draw-king .king-area { flex: 0 0 auto; }
+/* D7 — 블랙잭 카드 문양 = 카드 정가운데(조금 작게 · 숫자는 왼쪽 위 그대로) · 결과 줄 작은 카드도(숫자 왼쪽 위 작게 · 문양 가운데) */
+.pc-md { inset: 0; font-size: calc(var(--bj-cw, 44px) * 0.44); }
+.pc-card.mini { position: relative; display: inline-block; width: 22px; height: 32px; }
+.pc-card.mini .pc-tl { position: absolute; left: 2px; top: 1px; font-size: 8.5px; line-height: 10px; height: auto; }
+.pc-card.mini .pc-md { position: absolute; inset: 0; display: grid; place-items: center; font-size: 11px; line-height: 1; height: auto; padding-top: 5px; }
+/* D7 — 결과 줄: 칸 자리를 미리 고정(카드 칸 폭 = 가장 많은 장 수 --bj-cards-w · 왼쪽부터) → 줄끼리 세로선이 맞는다 */
+.bj-row { grid-template-columns: auto minmax(0, 1fr) var(--bj-cards-w, 46px) 2.2em 3.1em 2.1em; }
+.bj-row-cards { display: flex; justify-content: flex-start; width: var(--bj-cards-w, 46px); min-width: 0; }
+.bj-rows.tight .bj-row-cards > .pc-card.mini + .pc-card.mini { margin-left: -8px; }
+.bj-row-total { text-align: right; }
+.bj-row-out { text-align: left; white-space: nowrap; }
+.bj-row .mg-reward { text-align: right; justify-self: end; }
+:where(.ui-mobile) .bj-row { gap: 6px; }
+/* D7 — 미니게임 설명 화면(20종 같이): 판 카드가 넉넉하면(300 이상) 그림 위 · 글 아래 가운데(낮은 판만 옆으로) */
+@container mg (min-height: 300px) {
+  .room[data-state='MINIGAME'] .mg-card .mg-rules { flex-direction: column; text-align: center; justify-content: center; align-items: center; }
+  .room[data-state='MINIGAME'] .mg-card .mg-rules-art { width: min(150px, max(64px, 100cqh - 250px)); }
+}
+/* D1 — 방 관리 = 카드 첫 줄 맨 오른쪽 작은 동그라미 아이콘 단추(위 막대 단추와 같은 40 · 같은 꼴) · PC · 휴대폰 같은 자리 */
+.set-row > .set-manage-btn { margin: 0 0 0 auto; flex: 0 0 auto; width: 40px; height: 40px; min-height: 0; padding: 0; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; background: var(--surface-2); color: var(--text-dim); border: var(--bw) solid var(--border); box-shadow: none; }
+.set-row > .set-manage-btn svg { width: 18px; height: 18px; }
+.set-row > .preset-row + .set-manage-btn,
+.set-row > .chip + .set-manage-btn { margin-left: auto; }
+.set-row:has(> .set-manage-btn) > .preset-row { flex: 0 1 auto; min-width: 0; }
+/* D2 — 방 코드로 입장 창: 입력칸 + [입장]이 창 폭을 꽉 채운다(옛 R135 M-8 의 9.5em 고정 폭 → 반쯤 폭 · 오른쪽 빔) · 같은 높이 · 포커스 띠는 다른 입력칸과 같은 하나(테두리 + 옅은 띠 · 바깥 outline 없음) */
+.gb-code .field-row { align-items: stretch; }
+.gb-code .field-row > .code-input { flex: 1 1 auto; min-width: 0; width: auto; margin: 0; }
+.gb-code .field-row > button { flex: 0 0 auto; margin: 0; min-height: 44px; }
+.gb-code .field-row > .code-input:focus,
+.gb-code .field-row > .code-input:focus-visible { outline: none; }
+/* D4 — 프로필 업적 = 띠 칸과 같은 폭 · 같은 옅은 칸(바탕 · 둥글기 · 안쪽 여백) · 머리 줄 하나(업적 n/29 왼쪽 · [전체 업적] 오른쪽 · 세로 가운데) */
+.person-card .person-ach { background: var(--surface-2); border-radius: var(--radius-sm); padding: 10px 14px; margin: 8px 0 0; display: flex; flex-direction: column; gap: 6px; }
+.person-card .person-ach-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.person-card .person-ach-head h3 { margin: 0; }
+.person-card button.person-all-btn { margin: 0; flex: 0 0 auto; min-height: 40px; background: var(--surface); }
+.person-card .person-belt { margin: 10px 0 0; }
+/* D5 — 배경음악 알약 = 같은 폭 칸(들어가면 한 줄 다섯 · 좁으면 셋 · 둘 줄도 칸 폭 같음 · 글 가운데) */
+.seg.bgm-pick { display: grid; grid-template-columns: repeat(auto-fit, minmax(5.4em, 1fr)); border-radius: var(--radius-sm); }
+.seg.bgm-pick .seg-btn { text-align: center; justify-content: center; }
+/* D6 — 공방 목록 방 줄: 눌림 · 올림 음영이 카드 끝까지 닿는 각진 사각형(줄 둥글기 0 · 옆 여백 0)이라 레이아웃 칸이 드러났다
+   → 줄 자체를 둥근 칸(--radius-sm)으로 · 음영은 그 둥근 모양 안 · 누를 때는 앱 단추 눌림(살짝 작아짐) · 휴대폰 기본 탭 음영 끔 */
+button.dir-row { border-radius: var(--radius-sm); padding-left: 10px; padding-right: 10px; -webkit-tap-highlight-color: transparent; }
+button.dir-row:hover { background: var(--surface-2); }
+button.dir-row:active:not(:disabled) { background: var(--accent-soft); transform: scale(0.99); }
+button.dir-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+button.dir-row { border-bottom: 0; position: relative; }
+button.dir-row + button.dir-row::before { content: ''; position: absolute; top: 0; left: 10px; right: 10px; height: var(--bw); background: var(--border); pointer-events: none; }
+button.dir-row:hover::before, button.dir-row:hover + button.dir-row::before, button.dir-row:active::before, button.dir-row:active + button.dir-row::before { opacity: 0; }
+/* D13 — 라이어 휴대폰: 판 카드 아래가 텅 비고 [토론 끝] 줄이 위에 몰림(채팅 기록이 5줄에서 멈춰 남는 높이를 판 카드가 받았다)
+   → 채팅 기록이 남는 높이로 8줄까지 큰다(판 카드는 내용 높이 · 투표 줄이 카드 바닥) · 단계마다 채팅 줄 수 차이 = 투표 줄 높이만큼(2줄 남짓) */
+:where(.ui-mobile) .room[data-state='LIAR'] .chat-card { max-height: calc(var(--liar-line) * 8 + 22px + var(--liar-foot, 76px)); }
+:where(.ui-mobile) .room[data-state='LIAR'] .chat-wrap { max-height: calc(var(--liar-line) * 8 + 22px); }
+/* 채팅이 8줄을 다 받고도 남으면 판 카드가 받는다 — 그때 표 · 투표 줄 덩어리는 카드 안 세로 가운데(위에 몰리지 않게) */
+:where(.ui-mobile) .room[data-state='LIAR'] .liar-card.liar-discuss > .liar-body,
+:where(.ui-mobile) .room[data-state='LIAR'] .liar-card.liar-vote > .liar-body,
+:where(.ui-mobile) .room[data-state='LIAR'] .liar-card.liar-revote > .liar-body { margin-block: auto; }
+/* F3 — 라이어 사람 창 스크롤: 창이 라이어 카드 높이 안에 갇혀(max-height 100% · overflow auto) PC 처럼 판 카드가 낮으면 설명이 한 줄이어도 세로 막대가 생겼다
+   → 낮은 판(창 칸 높이 380 아래)에서는 사진 · 이름을 한 줄로 · 사진 작게 · 간격 토큰 작게(창 스크롤 0 — 가장 긴 상태는 R142 F3 표) */
+.liar-pop-back { container-type: size; container-name: lpop; }
+@container lpop (max-height: 380px) {
+  .liar-pop { gap: 8px; padding: 12px 14px; width: min(460px, 100%); }
+  .liar-pop-who { flex-direction: row; justify-content: center; gap: 10px; }
+  .liar-pop-who .avatar { width: 44px; height: 44px; font-size: 1.05rem; }
+  .liar-pop-actions button { min-height: 40px; }
+  .liar-pop .liar-saybox { padding-top: 6px; padding-bottom: 6px; }
+}
+@container lpop (max-height: 260px) {
+  .liar-pop { gap: 6px; padding: 8px 12px; }
+  .liar-pop-who .avatar { width: 32px; height: 32px; font-size: 0.85rem; }
+  .liar-pop .liar-saybox-text { font-size: 0.85rem; line-height: 1.3; }
+}
+/* F3 (2차 · 잰 값) — 창 칸 480 아래(PC 노트북 10명 · 두 바퀴)도 사진 · 간격을 줄인다 · 380 아래는 더 촘촘히 · 200 아래(휴대폰 키보드가 뜬 판)는 이름 한 줄 + 마지막 설명만(두 줄까지) */
+@container lpop (max-height: 480px) {
+  .liar-pop { gap: 8px; }
+  .liar-pop-who .avatar { width: 56px; height: 56px; font-size: 1.3rem; }
+  .liar-pop-who { gap: 4px; }
+}
+@container lpop (max-height: 380px) {
+  .liar-pop { gap: 6px; padding-top: 10px; padding-bottom: 10px; }
+  .liar-pop-who .avatar { width: 40px; height: 40px; font-size: 1rem; }
+  .liar-pop .liar-sayboxes { gap: 4px; }
+  .liar-pop .liar-saybox { padding-top: 4px; padding-bottom: 4px; }
+}
+@container lpop (max-height: 200px) {
+  .liar-pop { gap: 4px; padding: 6px 10px; }
+  .liar-pop-who .avatar { display: none; }
+  .liar-pop .liar-saybox:not(:last-child) { display: none; }
+  .liar-pop .liar-saybox-text { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .liar-pop-actions button { min-height: 40px; }
+  .liar-pop-bar { display: none; }
+}

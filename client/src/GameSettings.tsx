@@ -215,6 +215,18 @@ export default function GameSettings({
     </button>
   );
 
+  // ★★★ R142 D1 (찬종 12-06 "방관리 버튼이 너무 크게 · '방 관리'라는 말도 필요 없고 문제 수 5문제와 같은 라인 맨 우측") —
+  //   방장 · 공방 방에게만 · 카드 첫 줄(퀴즈 = 문제 수 · 라이어 = 모드 · 캐치 · 미니게임만 = 판 수 · 노래 = 곡 수) 맨 오른쪽 작은 동그라미 아이콘 단추(PC · 휴대폰 같은 자리 · 같은 꼴)
+  const manageCtx = useManageCtx();
+  const showManage = manageCtx !== null && manageCtx.gongbang && !manageCtx.inGame;
+  const [manageOpen, setManageOpen] = usePopup('room-manage');
+  const manageBtn = showManage ? (
+    <button type="button" className="set-manage-btn" data-room-manage aria-haspopup="dialog" aria-label="방 관리" title="방 관리" onClick={() => setManageOpen(true)}>
+      <Icon icon={SlidersHorizontal} />
+    </button>
+  ) : null;
+  const manageOn = (row: 'count' | 'liar' | 'rounds' | 'song') => (row === (liar ? 'liar' : drawM || mgOnly ? 'rounds' : songM ? 'song' : 'count') ? manageBtn : null);
+
   // ───────────────────────── 줄 부품(PC 카드 · 휴대폰 카드 · "자세히" 창이 같은 부품을 쓴다) ─────────────────────────
   /** (★★★ R117 의 "방 종류 + [모드 바꾸기]" 줄은 ★★★ R135 D-3 이 ☰ → 방 관리 "방 종류 ›"로 옮겼다 — 창(ModeChange)은 그대로 여기서 연다 · popup 'gb-mode') */
   /** 방식 — 공방 캐치 · 라이어 방은 방식 칸이 비어 줄째 숨긴다 · ★ R132 같은 글을 이 줄의 title 로도 */
@@ -296,6 +308,7 @@ export default function GameSettings({
             {LIAR_MODE_LABEL[liarMode]}
           </span>
         )}
+        {manageOn('liar')}
       </div>
       {/* ★★★ R142 F5 (찬종 12-06 "설명 바퀴 1,2 만") — 설명 바퀴 1 · 2(알약 둘 · 기본 1) */}
       <div className="set-row liar-laps-row" data-liar-laps-row>
@@ -326,7 +339,7 @@ export default function GameSettings({
   );
   const drawTopics = drawM && !siteInfo().trim.topicPick && <TopicPicker kind="draw" picked={shown.drawTopics} editable={editable} onChange={(next) => push({ ...draft, drawTopics: next })} />;
   const songValue = { songCount: shown.songCount ?? SONG_MODE.ROUNDS.DEFAULT, songCategories: shown.songCategories ?? DEFAULT_SONG_SETTINGS.songCategories, songDecades: shown.songDecades ?? DEFAULT_SONG_SETTINGS.songDecades, songLegend: shown.songLegend ?? true, songGenres: shown.songGenres ?? DEFAULT_SONG_SETTINGS.songGenres };
-  const song = (part: 'all' | 'count' | 'rest') => songM && <SongSettings part={part} value={songValue} editable={editable} onChange={(next) => push({ ...draft, ...next })} />;
+  const song = (part: 'all' | 'count' | 'rest') => songM && <SongSettings part={part} value={songValue} editable={editable} onChange={(next) => push({ ...draft, ...next })} trailing={part !== 'rest' ? manageOn('song') : null} />;
   /** ★ R123 — 캐치마인드 "문제 수"(네 버튼) · 라이어 "판 수" · 미니게임만 "미니게임 수" */
   const roundsRow = (mgOnly || topicM) && (
     <div className="set-row" data-rounds-row>
@@ -363,6 +376,7 @@ export default function GameSettings({
           {drawM ? '문제' : liar ? '판' : '개'}
         </span>
       )}
+      {manageOn('rounds')}
     </div>
   );
   /**
@@ -400,6 +414,7 @@ export default function GameSettings({
       ) : (
         <span className="set-value mono">{settings.questionCount}문제</span>
       )}
+      {manageOn('count')}
     </div>
   );
   /** ★ 출제 가능 수 (Q-21) — ★ R123 모자랄 때만 */
@@ -583,11 +598,8 @@ export default function GameSettings({
   };
   // ★★★ R139 1-G (찬종 12-04 "방관리 메뉴가 '설정'에 들어가있는건 좀 찾기 어려운거 같아. 로비 화면에서 할 수 있도록") —
   //   [방 설정] 요약 칸 줄 끝에 "방 관리" 칸(방장 · 공방 방에게만 · 다른 사람에게는 자리도 없음) → 창 하나(정원 · 방 잠금 · 방 종류) · PC 가운데 · 휴대폰 아래 끝
-  const manageCtx = useManageCtx();
-  const showManage = manageCtx !== null && manageCtx.gongbang && !manageCtx.inGame;
-  const [manageOpen, setManageOpen] = usePopup('room-manage');
-  const sumCells = (cells.length > 0 || showManage) && (
-    <div className={showManage ? 'sum-cells has-manage' : 'sum-cells'} role="group" aria-label="방 설정 요약" data-sum-cells>
+  const sumCells = cells.length > 0 && (
+    <div className="sum-cells" role="group" aria-label="방 설정 요약" data-sum-cells>
       {cells.map((c) => (
         <button
           key={c.k}
@@ -604,14 +616,6 @@ export default function GameSettings({
           <b data-topic-sum={c.k === 'topics' ? '' : undefined}>{c.val}</b>
         </button>
       ))}
-      {showManage && (
-        <button type="button" className="sum-cell sum-manage" data-room-manage aria-haspopup="dialog" aria-label="방 관리" onClick={() => setManageOpen(true)}>
-          <small aria-hidden="true">
-            <Icon icon={SlidersHorizontal} />
-          </small>
-          <b>방 관리</b>
-        </button>
-      )}
     </div>
   );
 

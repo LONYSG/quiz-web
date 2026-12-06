@@ -11,7 +11,7 @@ import { TAG, table, dump, gbCreateRoom } from './ui-check-r141.mjs';
 const SZ = Object.fromEntries(GATE_SIZES.map((s) => [s.n, s]));
 
 /** 키보드가 뜬 화면 잰 값 — 겹침(카드 안 덩어리 · 누르는 것 · 힌트 줄) · 입력칸 보임 · 화면 스크롤 · 채팅 줄 · 빈 테두리 상자 · 가려진 필수 글 */
-const KBX = `JSON.stringify((() => {
+export const KBX = `JSON.stringify((() => {
   const se = document.scrollingElement; const vv = window.visualViewport;
   const vt = vv ? vv.offsetTop : 0, vb = vv ? vv.offsetTop + vv.height : innerHeight;
   const R = (e) => e.getBoundingClientRect();

@@ -38,7 +38,8 @@ interface Props {
 export default function Sheet({ id, className, title, label, onClose, closable = true, inner = null, role = 'dialog', bare = false, data, place = true, children }: Props) {
   const nav = useSheetNav(id);
   const ref = useRef<HTMLDivElement>(null);
-  const showBack = inner !== null || nav.canBack;
+  // ★★★ R142 D3 (찬종 12-06 "로그아웃할까요에서 뒤로가기 버튼이 이상해 · pc 도") — 예/아니요를 묻는 확인 창(bare)에는 뒤로가기를 두지 않는다([취소]가 그 일 · 메뉴에서 열어도)
+  const showBack = inner !== null || (!bare && nav.canBack);
   // 열리면 초점이 창 안으로(안에 이미 초점이 있으면 그대로 — autoFocus 입력칸 · 확인 버튼)
   useEffect(() => {
     const el = ref.current;

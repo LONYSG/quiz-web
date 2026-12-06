@@ -136,14 +136,14 @@ export default function GameResult({ socket, players, result, isHost, myAccountI
 
       {/* ★★★ R139 2-D — 캐치마인드 그림왕 한 줄(왕관 · 이름 · 뽑힌 그림 · 표 수 — 없으면 줄 없음 · 점수 없음) */}
       {result.drawKing && (
+        // ★★★ R142 D9 (찬종 12-06 "그림왕 닉네임 혼자 가운데 · 3위와 딱 붙음 · 정렬 통일") — 순위 줄과 같은 칸: [딱지 = 순위 칸 폭] [프사] [닉네임] … [그림 · 표 = 점수 칸 오른쪽 끝]
+        //   순위 표와는 덩어리 사이 간격(--gap-block)으로 띄운다 · 테두리 두께는 순위 줄과 같은 --bw(글 시작 세로선이 같다)
         <p className="draw-king-line" data-draw-king={result.drawKing.accountId}>
-          <span className="draw-king-label">
-            <Icon icon={Crown} /> 그림왕
+          <span className="rank draw-king-label" data-col="rank">
+            <Icon icon={Crown} /> <span className="draw-king-word">그림왕</span>
           </span>
-          <span className="draw-king-who">
-            <Avatar xs nickname={result.drawKing.nickname} colorIndex={players.find((p) => p.accountId === result.drawKing!.accountId)?.colorIndex ?? 0} accountId={result.drawKing.accountId} avatarV={players.find((p) => p.accountId === result.drawKing!.accountId)?.avatarV} />
-            <FitText text={result.drawKing.nickname} className="draw-king-nick" style={{ color: `var(--p${players.find((p) => p.accountId === result.drawKing!.accountId)?.colorIndex ?? 0})` }} minPx={11} />
-          </span>
+          <Avatar nickname={result.drawKing.nickname} colorIndex={players.find((p) => p.accountId === result.drawKing!.accountId)?.colorIndex ?? 0} accountId={result.drawKing.accountId} avatarV={players.find((p) => p.accountId === result.drawKing!.accountId)?.avatarV} zoom />
+          <FitText text={result.drawKing.nickname} className="nick draw-king-nick" style={{ color: `var(--p${players.find((p) => p.accountId === result.drawKing!.accountId)?.colorIndex ?? 0})` }} minPx={11} />
           <span className="draw-king-pic">
             <Thumb ops={result.drawKing.ops} size={32} />
             <span className="draw-king-kw">{result.drawKing.keyword}</span> <b className="draw-king-votes">{result.drawKing.votes}표</b>

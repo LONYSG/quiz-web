@@ -226,12 +226,14 @@ export default function Prefs({ variant = 'footer', onLogout, tabs = false }: Pr
               onChange={(e) => setSoundPrefs({ bgmVol: Number(e.target.value) })}
             />
           </label>
-          <div className="seg">
+          {/* ★★★ R142 D5 — 곡 알약 다섯 = 같은 폭 칸(한 줄에 다 들어가면 한 줄 · 아니면 줄마다 같은 폭 · 가운데) */}
+          <div className="seg bgm-pick" data-bgm-row>
             {BGMS.map((b) => (
               <button
                 key={b.id}
                 type="button"
                 className={sound.bgm === b.id ? 'seg-btn active' : 'seg-btn'}
+                data-bgm={b.id}
                 aria-pressed={sound.bgm === b.id}
                 onClick={() => setSoundPrefs({ bgm: b.id, bgmOn: true })}
               >

@@ -13,7 +13,7 @@ import type { Socket } from 'socket.io-client';
 import { Vote, X } from 'lucide-react';
 import Avatar from './Avatar.js';
 import Icon from './Icon.js';
-import NextDots from './NextDots.js';
+import NextDots, { NEXT_DOTS, dotsLeft } from './NextDots.js';
 import { sfx } from './sound.js';
 import type { LiarView, PlayerView } from './useRoom.js';
 import { CornerCheck, VoteDots } from './VoteParts.js';
@@ -90,6 +90,14 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
     if (spot) setPop({ who: spot, mode: 'spot' });
     else setPop((p) => (p?.mode === 'spot' ? null : p));
   }, [spot]);
+  // ★★★ R142 F3 — 휴대폰에서 칸 · [찍기]를 눌러 여는 창은 키보드를 내린다(진짜 손가락으로 누르면 저절로 내려간다 — 단추에 초점이 가므로 · 키보드가 뜬 낮은 판에 창이 갇히지 않게)
+  const openPop = (who: string, mode: 'see' | 'vote') => {
+    if (mobile) {
+      const a = document.activeElement as HTMLElement | null;
+      if (a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA')) a.blur();
+    }
+    setPop({ who, mode });
+  };
   // 투표 창은 투표 단계에서만(단계가 바뀌면 닫는다)
   useEffect(() => {
     setPop((p) => (p?.mode === 'vote' && ph !== 'vote' && ph !== 'revote' ? null : p));
@@ -214,7 +222,7 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
               data-liar-turn={turn ? '1' : undefined}
               disabled={voteDisabled}
               aria-label={`${nameOf(a)} ${lastSay ? (lastSay.missing ? '미제출' : lastSay.text) : ''}`}
-              onClick={() => setPop({ who: a, mode: isVote ? 'vote' : 'see' })}
+              onClick={() => openPop(a, isVote ? 'vote' : 'see')}
             >
               {many ? (
                 <span className="liar-cell-av">
@@ -251,7 +259,7 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
               (voteDisabled ? (
                 <span className="liar-pick-slot" aria-hidden="true" data-col="pick" />
               ) : (
-                <button type="button" className={picked ? 'liar-pick-btn picked' : 'liar-pick-btn'} data-liar-pick={a} data-col="pick" aria-pressed={picked} aria-label={`${nameOf(a)} 찍기`} onClick={() => setPop({ who: a, mode: 'vote' })}>
+                <button type="button" className={picked ? 'liar-pick-btn picked' : 'liar-pick-btn'} data-liar-pick={a} data-col="pick" aria-pressed={picked} aria-label={`${nameOf(a)} 찍기`} onClick={() => openPop(a, 'vote')}>
                   찍기
                 </button>
               ))}
@@ -468,7 +476,7 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
         )}
         {(SUB[ph] || (view.revote && isVote) || lapSub) && <span className="chip liar-sub" data-liar-sub>{SUB[ph] ?? (lapSub || '다시 투표')}</span>}
         <span className="mg-spacer" />
-        {ph === 'reveal' ? <NextDots total={5} lit={Math.min(5, left)} label={`${left}초 후 넘어가요`} className="liar-left" /> : <span className="mono liar-left" data-liar-left>{left}초</span>}
+        {ph === 'reveal' ? <NextDots total={NEXT_DOTS} lit={dotsLeft(view.phaseEndsAt - now)} label={`${left}초 후 넘어가요`} className="liar-left" /> : <span className="mono liar-left" data-liar-left>{left}초</span>}
       </header>
       <div className="circle-bar liar-timebar" aria-hidden="true">
         <span style={{ width: `${frac * 100}%` }} />

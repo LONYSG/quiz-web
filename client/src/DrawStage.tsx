@@ -26,7 +26,7 @@
 // =============================================================================
 
 import HintTagChips from './HintTagChips.js';
-import NextDots from './NextDots.js';
+import NextDots, { NEXT_DOTS, dotsLeft } from './NextDots.js';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Socket } from 'socket.io-client';
 import { Check, ChevronRight, Ellipsis, Eraser, Flag, Lightbulb, Minimize2, PaintBucket, Pencil, Pipette, Redo2, RefreshCw, Trash2, TriangleAlert, Undo2, type LucideIcon } from 'lucide-react';
@@ -128,7 +128,6 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
     return () => clearInterval(iv);
   }, []);
   const left = Math.max(0, Math.ceil((view.phaseEndsAt - serverNow()) / 1000));
-  const frac = Math.max(0, Math.min(1, (view.phaseEndsAt - serverNow()) / Math.max(1, view.phaseEndsAt - view.phaseStartedAt)));
   const nameOf = (id: string | null) => (id ? (players.find((p) => p.accountId === id)?.nickname ?? '나간 사람') : '');
   const colorOf = (id: string) => `var(--p${players.find((p) => p.accountId === id)?.colorIndex ?? 0})`;
   const pl = (id: string | null) => (id ? players.find((p) => p.accountId === id) : undefined);
@@ -917,7 +916,7 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
           그림왕 투표로
         </span>
       ) : null}
-      <NextDots total={5} lit={Math.min(5, left)} label={`${left}초 후 넘어가요`} />
+      <NextDots total={NEXT_DOTS} lit={dotsLeft(view.phaseEndsAt - serverNow())} label={`${left}초 후 넘어가요`} />
     </div>
   );
   const turnPane =
@@ -963,9 +962,7 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
           </span>
         </span>
       </header>
-      <div className="circle-bar draw-timebar" aria-hidden="true">
-        <span style={{ width: `${frac * 100}%` }} />
-      </div>
+      {/* ★★★ R142 E4 (찬종 12-06 "타이머가 위에도 있고 아래에도 있다 → 하나만") — 머리 줄의 남은 초만 남기고 그 아래 줄어드는 막대는 뺐다 */}
       {hintBand}
       <div className="draw-wrap" ref={wrap} style={side > 0 ? { width: side, height: side } : undefined} data-zoom={Math.round(zoom.s * 100)}>
         <canvas

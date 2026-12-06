@@ -73,6 +73,9 @@ interface Props {
   serverNow: () => number;
 }
 
+/** ★★★ R142 D12 — 휴대폰 그림왕 투표에서 채팅 칸(입력 + 기록 서너 줄)에 남겨 두는 높이 */
+const KING_CHAT_MIN = 170;
+
 export default function DrawKing({ socket, king, players, myAccountId, serverNow }: Props) {
   const [, tick] = useState(0);
   useEffect(() => {
@@ -81,7 +84,6 @@ export default function DrawKing({ socket, king, players, myAccountId, serverNow
   }, []);
   const mobile = useUiMode() === 'mobile';
   const left = Math.max(0, Math.ceil((king.endsAt - serverNow()) / 1000));
-  const frac = Math.max(0, Math.min(1, (king.endsAt - serverNow()) / Math.max(1, king.endsAt - king.startedAt)));
   const pl = (id: string) => players.find((p) => p.accountId === id);
   // 내 표(서버 확인 draw.kingVoted · 스냅샷 myVote) · 낸 사람 수(draw.kingVotes)
   const [mine, setMine] = useState<number | null | undefined>(king.myVote);
@@ -110,8 +112,13 @@ export default function DrawKing({ socket, king, players, myAccountId, serverNow
   useLayoutEffect(() => {
     const el = area.current;
     if (!el) return undefined;
+    // ★★★ R142 D12 (찬종 12-06) — 휴대폰은 그림을 위로 몰고 아래 남는 자리를 채팅 칸으로: 그림 칸 높이 = 가운데 칸 − 채팅 몫(KING_CHAT_MIN) − 카드의 그림 칸 밖 높이 · 모자라면 쪽
+    const center = el.closest('.center') as HTMLElement | null;
+    const card = el.closest('.draw-king') as HTMLElement | null;
     const measure = () => {
-      const r = el.getBoundingClientRect();
+      const r0 = el.getBoundingClientRect();
+      const nonArea = card ? card.getBoundingClientRect().height - r0.height : 0;
+      const r = mobile && center ? { width: r0.width, height: Math.max(75, center.getBoundingClientRect().height - KING_CHAT_MIN - nonArea - 8) } : r0;
       const gap = mobile ? 5 : 10;
       const minTile = mobile ? 75 : 64;
       const maxTile = mobile ? 96 : 120;
@@ -133,6 +140,7 @@ export default function DrawKing({ socket, king, players, myAccountId, serverNow
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
+    if (mobile && center) ro.observe(center);
     return () => ro.disconnect();
   }, [mobile, n]);
   const per = fit.cols * fit.rows;
@@ -170,9 +178,7 @@ export default function DrawKing({ socket, king, players, myAccountId, serverNow
           </span>
         </span>
       </header>
-      <div className="circle-bar draw-timebar" aria-hidden="true">
-        <span style={{ width: `${frac * 100}%` }} />
-      </div>
+      {/* ★★★ R142 E4 — 남은 시간은 머리 줄 숫자 하나(줄어드는 막대 뺌 · 캐치 판과 같게) */}
       <div className="king-area" ref={area} onPointerDown={onDown} onPointerUp={onUp}>
         <div className="king-grid" style={{ gridTemplateColumns: `repeat(${fit.cols}, ${fit.tile}px)` }} data-king-grid={shown.length}>
           {shown.map((d) => {
@@ -193,7 +199,7 @@ export default function DrawKing({ socket, king, players, myAccountId, serverNow
                 onClick={() => vote(d.no)}
               >
                 <Thumb ops={d.ops} size={fit.tile - 4} />
-                <span className="king-av">
+                <span className="king-av" style={{ ['--king-av' as string]: `${Math.round(Math.min(30, Math.max(20, fit.tile * 0.24)))}px`, ['--king-av-in' as string]: `${Math.round(Math.max(4, fit.tile * 0.06))}px` }}>
                   <Avatar xs nickname={p?.nickname ?? '?'} colorIndex={p?.colorIndex ?? 0} accountId={d.drawer} avatarV={p?.avatarV ?? null} />
                 </span>
                 {own && <span className="king-own">내 그림</span>}

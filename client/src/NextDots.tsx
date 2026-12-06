@@ -5,6 +5,13 @@
 //   글자 "N초 후"는 없다 — 뜻은 aria-label. 꼴은 옛 혼자 하기 점(.solo-next-dots) 그대로(8px · --accent · 켜질 때 살짝 커짐).
 // =============================================================================
 
+/** ★★★ R142 D8 (찬종 12-06 "점 5개 하지 말고 3개만 · 넘기는 시간은 그대로") — 점 수 · 켜진 점: 마지막 windowMs(기본 5초)를 셋으로 나눠 하나씩 꺼진다 */
+export const NEXT_DOTS = 3;
+export function dotsLeft(remainMs: number, windowMs = 5_000, n = NEXT_DOTS): number {
+  const ms = Math.max(0, Math.min(windowMs, remainMs));
+  return Math.min(n, Math.ceil(ms / (windowMs / n)));
+}
+
 export default function NextDots({ total, lit, label, className = '' }: { total: number; lit: number; label: string; className?: string }) {
   return (
     <span className={`next-dots${className ? ` ${className}` : ''}`} role="img" aria-label={label} data-next-dots={lit}>
