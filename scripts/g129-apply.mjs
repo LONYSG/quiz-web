@@ -57,11 +57,17 @@ for (const r of QA) { if (!have.has(r.qid)) have.set(r.qid, []); have.get(r.qid)
 const who = (ids) => [...ids].map((id) => `#${id} ${qById.get(id).display_answer}`).join(' · ');
 
 const out = { round: TAG, db, at: new Date().toISOString(), mode, write: [], already: [], cut: [], skipCard: [] };
-for (const cd of cards) {
-  const q = qById.get(cd.id);
+for (let cd of cards) {
+  let q = qById.get(cd.id);
+  // id 는 실 DB 값 — dev 는 뒤에 실은 카드의 id 가 다르다 → 같은 대표 정답의 활성 문항이 하나뿐이면 그것
+  if (!q || q.display_answer !== cd.answer || !q.is_active) {
+    const same = Q.filter((x) => x.is_active && x.display_answer === cd.answer);
+    if (same.length === 1) { q = same[0]; out.idMap = [...(out.idMap ?? []), { id: cd.id, here: q.id }]; }
+  }
   if (!q) { out.skipCard.push({ id: cd.id, why: 'DB 에 없음' }); continue; }
   if (!q.is_active) { out.skipCard.push({ id: cd.id, why: '꺼짐' }); continue; }
   if (q.display_answer !== cd.answer) { out.skipCard.push({ id: cd.id, why: `대표 정답 다름: DB "${q.display_answer}" · 파일 "${cd.answer}"` }); continue; }
+  cd = { ...cd, id: q.id };
   const cur = have.get(cd.id) ?? [];
   const curK = new Set([key(q.display_answer), ...cur.map(key)]);
   const cand = [];
