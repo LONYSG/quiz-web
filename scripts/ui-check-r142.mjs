@@ -678,9 +678,14 @@ async function partHome(ctx) {
   }
   // D6 공방 목록 — 카드 눌림(누른 채)
   await touchDevice(H, 1280, 720, false);
+  // 목록에 방이 있어야 눌러 볼 수 있다 — 봇이 공방 퀴즈 방 하나
+  const rb = await sockBot(ctx, `gbp${st}`, `공방봇${st}`.slice(0, 10));
+  rb.emit('room.create', { title: 'R142 눌림 보기', kind: 'quiz', maxPlayers: 10 });
+  await sleep(800);
   await H.evaluate("document.querySelector('[data-gb-together]')?.click()");
   await sleep(1000);
-  const card = JSON.parse(await H.evaluate("JSON.stringify((() => { const c = document.querySelector('.gb-room, [data-gb-room], .room-card'); if (!c) return null; const r = c.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, cls: c.className }; })())"));
+  if (!(await H.evaluate("document.querySelector('button.dir-row') !== null"))) { await H.evaluate("document.querySelector('.dir-kind, [data-dir-kind]')?.click()"); await sleep(800); }
+  const card = JSON.parse(await H.evaluate("JSON.stringify((() => { const c = document.querySelector('button.dir-row'); if (!c) return null; const r = c.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, cls: c.className }; })())"));
   if (card) {
     await H.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: card.x, y: card.y });
     await sleep(150);
@@ -692,6 +697,7 @@ async function partHome(ctx) {
     await H.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 2, y: 2 });
     await H.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: 2, y: 2, button: 'left', clickCount: 1 });
   } else notes.push({ k: 'gb-press', none: true });
+  rb.close();
   table(ROOT, 'home', ['```', JSON.stringify(notes, null, 1), '```']);
   alignFlush(ROOT);
   await H.close();

@@ -107,7 +107,7 @@ export async function liarFlow(ctx) {
         const sc = JSON.parse(await H.evaluate(SCROLL_JS));
         const m = JSON.parse(await H.evaluate(MEASURE_JS));
         if (m.none) continue;
-        const okLines = sz.pc || m.lines === null || (m.lines >= 3 && m.lines <= 5);
+        const okLines = sz.pc || m.lines === null || (m.lines >= 3 && m.lines <= 8) /* ★ R142 D13 — 휴대폰 라이어 채팅 기록 최대 5 → 8줄 */;
         const ok = sc.ok && m.over.length === 0 && m.outside.length === 0 && !m.coverChat && m.small.length === 0;
         rows.push(`| ${n} | ${label} | ${sz.w}×${sz.h} | ${sc.ok ? '✓' : `✗ ${sc.sh}`} | ${m.over.length ? m.over.join('; ') : '0'} | ${m.outside.join(',') || '0'}${m.overBy ? ` (카드 안 스크롤 ${m.overBy} · 카드 ${m.cardH} · 채팅 ${m.chatH}/${m.logH})` : ''} | ${m.coverChat ? '✗' : '0'} | ${m.small.map((x) => `${x.t}:${x.h}`).join(',') || '0'} | ${sz.pc ? '—' : m.lines} |`);
         if (!ok) fails.push({ n, label, sz: sz.n, sc, m });
@@ -241,6 +241,7 @@ export async function liarFlow(ctx) {
     await sleep(250);
     await H.evaluate("document.querySelector('[data-liar-pop-vote]')?.click()");
     for (const b of bots) b.emit('liar.vote', { target: b === liarBot ? ids[0] : L });
+    if (process.env.R142_DEBUG) { await sleep(600); console.log('  [dbg] 재투표 뒤', JSON.stringify({ ph: await phase(), voted: M.lv?.votedCount, el: M.lv?.voteEligible, pop: await H.evaluate("!!document.querySelector('[data-liar-pop]')"), cue: await H.evaluate("document.querySelector('[data-liar-cue]')?.innerText ?? null"), cell: await H.evaluate(`!!document.querySelector('[data-liar-cell="${L}"]')`), L, ids })); }
     await waitPh('defense', 8000);
     liarBot.emit('chat.send', { text: '아니 진짜 나 아니야', epoch: null });
     await sleep(200);
@@ -249,7 +250,10 @@ export async function liarFlow(ctx) {
     liarBot.emit('chat.send', { text: '다른 사람이 더 수상해', epoch: null });
     await sleep(500);
     await gate('F6 변론', { name: 'liar-final-F6-1' });
+    if (process.env.R142_DEBUG) M.on('error', (e) => console.log('  [dbg] M 오류', JSON.stringify(e).slice(0, 200)));
+    if (process.env.R142_DEBUG) console.log('  [dbg] 방장', JSON.stringify({ host: M.snap?.room?.hostAccountId, me: M.snap?.me?.accountId }));
     step();
+    if (process.env.R142_DEBUG) { await sleep(1500); console.log('  [dbg] 변론 넘김 뒤', JSON.stringify({ dom: await phase(), srv: M.lv?.phase, ends: M.lv ? M.lv.phaseEndsAt - Date.now() : null, conn: M.connected })); }
     await waitPh('final', 8000);
     await sleep(300);
     await gate('F7 최종 투표', { name: 'liar-final-F7-1' });
@@ -482,5 +486,5 @@ export async function liarFlow(ctx) {
   }
   writeFileSync(path.join(dir, 'after-liar.md'), rows.join('\n') + '\n');
   writeFileSync(path.join(dir, 'after-liar-fails.json'), JSON.stringify(fails, null, 1));
-  record(`★★★ R139 2-B 라이어 — 상태 × 크기 스크롤 0 · 겹침 0 · 카드 밖 0 · 채팅 덮음 0 · 40 아래 0 · 휴대폰 채팅 줄 3~5`, fails.length === 0, JSON.stringify(fails.slice(0, 6)).slice(0, 1500));
+  record(`★★★ R139 2-B 라이어 — 상태 × 크기 스크롤 0 · 겹침 0 · 카드 밖 0 · 채팅 덮음 0 · 40 아래 0 · 휴대폰 채팅 줄 3~8`, fails.length === 0, JSON.stringify(fails.slice(0, 6)).slice(0, 1500));
 }

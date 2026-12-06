@@ -7745,11 +7745,13 @@ async function scenarioMgBlackjack() {
   const runId = await mgPractice(host, roomId, 'blackjack', 120000);
   const rows = await mgRows(runId);
   const of = (b) => rows.find((r) => r.login_id === b.loginId);
-  expect('★ 기록 = 1판 × 4명', rows.length, 4);
+  // ★★★ R142 D7 — 한 게임 3판(BJ_ROUNDS) — 옛 "1판 × 4명"
+  const ROUNDS = sh.BJ_ROUNDS ?? 3;
+  expect(`★ 기록 = ${ROUNDS}판 × 4명`, rows.length, ROUNDS * 4);
   expectTrue('★★★ 숨긴 카드 · 덱 · 남의 손 — 결과 전 소켓에 안 실림(판 중 공개 보기)', leaks.length === 0, JSON.stringify(leaks.slice(0, 3)));
   // 결과 전 받은 개인 값에 남의 손이 없다(내 손만)
   void m2;
-  expect('★★★ R141 — 판 시작 손 = 모두 1장(둘째 장부터 내가 뽑는다)', startLens, [1, 1, 1, 1]);
+  expect('★★★ R141 — 판 시작 손 = 모두 1장(둘째 장부터 내가 뽑는다 · R142 판마다)', startLens, Array.from({ length: ROUNDS * 4 }, () => 1));
   expectTrue('★★ 같은 장수로 두 번 멈춤 → 두 번째는 받지 않음(b2 기록 = 깔린 1장 · 멈춤 — R141 1장만 들고 멈춰도 된다)', of(b2)?.input?.act === 'stand' && (of(b2)?.input?.cards ?? []).length === 1 && of(b2)?.submitted === true, JSON.stringify(of(b2)?.input));
   const dbParams = (await withDb(async (c) => (await c.query(`SELECT params FROM minigame_rounds WHERE run_id = $1`, [runId])).rows[0]?.params)) ?? null;
   expectTrue('★★ DB 판 기록(params)에도 덱 · 딜러 숨긴 카드 없음', !/"(deck|hands)"/.test(JSON.stringify(dbParams)), JSON.stringify(dbParams));
@@ -7760,7 +7762,8 @@ async function scenarioMgBlackjack() {
     const dt = sh.bjTotals(d);
     const before = sh.bjTotals(d.slice(0, -1));
     expectTrue('★★★ 딜러 — 17 이상(또는 버스트)에서 멈춤 · 마지막 카드 전엔 16 이하(뽑았으면)', (dt.best >= 17 || dt.hard > 21) && (d.length === 2 || before.best <= 16), JSON.stringify({ d, best: dt.best }));
-    expectTrue('★★★ 판 점수 = 승패(블랙잭 · 이김 2 · 비김 1 · 짐 0) — 서버 재계산과 같다', rows.every((r) => {
+    const lastIdx = Math.max(...rows.map((r) => r.round_index));
+    expectTrue('★★★ 판 점수 = 승패(블랙잭 · 이김 2 · 비김 1 · 짐 0) — 서버 재계산과 같다(마지막 판 · 공개 딜러 손)', rows.filter((r) => r.round_index === lastIdx).every((r) => {
       const cards = r.input?.cards ?? null;
       return r.value === r.points && [0, 1, 2].includes(r.points) && (cards === null || r.points === sh.bjOutcome(cards, d).points);
     }), JSON.stringify(rows.map((r) => [r.login_id, r.input?.cards, r.value, r.points])));
@@ -7768,7 +7771,7 @@ async function scenarioMgBlackjack() {
   const b3row = of(b3);
   expectTrue('★★ 버스트까지 친 b3 → 21 넘음 · 0점', b3row && (sh.bjTotals(b3row.input?.cards ?? []).hard > 21 || sh.bjTotals(b3row.input?.cards ?? []).best === 21) , JSON.stringify(b3row?.input));
   expectTrue('★★ 아무것도 안 한 b4 → 시간 끝 = 깔린 1장으로 멈춤(미제출 · 값은 정해짐)', of(b4) && !of(b4).submitted && of(b4).value !== null, JSON.stringify(of(b4)));
-  expectTrue('★★ 혼자 손 보기 — 피드백의 손은 늘 제 것(장수가 늘기만)', [...seen.values()].every((list) => list.every((f, i) => i === 0 || f.hand.length >= list[i - 1].hand.length)));
+  expectTrue('★★ 혼자 손 보기 — 피드백의 손은 늘 제 것(같은 판 안에서 장수가 늘기만 · R142 판마다 새 손)', [...seen.values()].every((list) => list.every((f, i) => i === 0 || f.roundIndex !== list[i - 1].roundIndex || f.hand.length >= list[i - 1].hand.length)));
   // ── 퀴즈 판 — 보상 = 판 점수(2/1/0 · 최대 2)
   for (const b of bots) b.onMinigame = null;
   const gameId = await playQuickGame(host, [b2, b3], 5, ['blackjack'], 150000);
@@ -7777,7 +7780,9 @@ async function scenarioMgBlackjack() {
   const res2 = await mgRows(runs[0].id);
   const rw = await withDb(async (c) => (await c.query(`SELECT a.login_id, r.amount FROM minigame_rewards r JOIN accounts a ON a.id = r.account_id WHERE r.run_id = $1`, [runs[0].id])).rows);
   const rwOf = (l) => rw.find((x) => x.login_id === l)?.amount ?? 0;
-  expectTrue('★★★ R138 M · H — 보상 = 판 점수(2/1/0) · 최대 2', res2.every((r) => rwOf(r.login_id) === r.points && r.points <= 2), JSON.stringify({ res2: res2.map((r) => [r.login_id, r.points]), rw }));
+  // ★★★ R142 D7 — 3판: 보상 = 판 점수 합(최대 2 · 보상 규칙 그대로)
+  const sumOf = (l) => res2.filter((r) => r.login_id === l).reduce((a, r) => a + (r.points ?? 0), 0);
+  expectTrue('★★★ R138 M · H — 보상 = 판 점수 합(2/1/0 · R142 3판) · 최대 2', [...new Set(res2.map((r) => r.login_id))].every((l) => rwOf(l) === Math.min(2, sumOf(l))), JSON.stringify({ res2: res2.map((r) => [r.login_id, r.points]), rw }));
   await backToLobby(host, [b2, b3]);
   for (const b of bots) {
     b.leave();

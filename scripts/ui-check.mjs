@@ -3698,7 +3698,8 @@ async function r054Stats(browser) {
   const keyToSeries = new Map(achievementSeries().flatMap((x) => x.steps.map((st) => [st.key, x.series])));
   const dbKeys = await withPg(async (c) => (await c.query(`SELECT a.key FROM achievements a JOIN accounts x ON x.id = a.account_id WHERE x.login_id = 'bot_01'`)).rows.map((r) => r.key));
   const want = new Map();
-  for (const k of dbKeys) if (keyToSeries.has(k)) { const sr = keyToSeries.get(k); want.set(sr, [...(want.get(sr) ?? []), k].sort().join(',')); }
+  for (const k of dbKeys) if (keyToSeries.has(k)) { const sr = keyToSeries.get(k); want.set(sr, [...(want.get(sr) ?? []), k]); }
+  for (const [sr, ks] of want) want.set(sr, ks.sort().join(','));
   const shownOn = JSON.parse(await P.evaluate("JSON.stringify([...document.querySelectorAll('.ach.on')].map((e) => [e.dataset.ach, (e.dataset.achGot ?? '').split(',').filter(Boolean).sort().join(',')]))"));
   const sameGot = shownOn.length === want.size && shownOn.every(([sr, got]) => want.get(sr) === got);
   record('★★ B 업적 칸 — 밝은 칸 = 딴 업적의 묶음 수(지금 목록) · 칸마다 딴 단계 = DB', sameGot, `화면 ${JSON.stringify(shownOn)} · DB ${JSON.stringify([...want])} · DB 전체 행 ${dbKeys.length}(지운 업적 키 ${dbKeys.filter((k) => !keyToSeries.has(k)).length})`);

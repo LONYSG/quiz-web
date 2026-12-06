@@ -197,8 +197,14 @@ export default function Lobby({
   useEffect(() => {
     const el = logRef.current;
     if (!el) return undefined;
-    const ro = new ResizeObserver(() => pinToBottom());
+    // ★★★ R142 D13 — 휴대폰 라이어 채팅 칸 높이가 판 내용에 따라 바뀐다(8줄까지) → 칸이 줄 때 맨 아래를 따라가게: 칸 · 채팅 카드 둘 다 보고 다음 그림에서 한 번 더
+    const ro = new ResizeObserver(() => {
+      pinToBottom();
+      requestAnimationFrame(pinToBottom);
+    });
     ro.observe(el);
+    const card = el.closest('.chat-card');
+    if (card) ro.observe(card);
     const markUp = () => {
       // 다음 프레임에 실제로 맨 아래에서 벗어났는지 본다
       requestAnimationFrame(() => {
