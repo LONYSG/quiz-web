@@ -200,6 +200,19 @@ git pull
 
 ## 안 옮겨도 되는 것
 
-- gpt(Codex) 설정: MAIN 이 gpt 를 부르는 일이 생기면 그때 설치합니다. 이번 R139 는 쓰지 않습니다.
 - 서버 접속(`ssh quizdojang`): 노트북에만 둡니다.
 - `tmp\`, `node_modules\`, 영상 작업 폴더: 필요 없습니다.
+
+## gpt(Codex) 설치 — 2026-12-06(R143 부터 MAIN · VERIFY 가 gpt 사진 검수를 직접 부름)
+
+데스크탑 PowerShell 에서 차례로(노트북과 같은 판 0.173.0):
+
+```
+npm install -g @openai/codex@0.173.0
+codex login
+codex exec --skip-git-repo-check "OK 라고 한 줄만 답해"
+```
+
+- `codex login` 은 브라우저가 열리면 노트북에서 쓰는 것과 **같은 ChatGPT 계정**으로 로그인합니다. 로그인 파일(`%USERPROFILE%\.codexuth.json`)은 복사하거나 저장소에 넣지 않습니다.
+- 마지막 줄이 "OK" 를 돌려주면 끝입니다. 모델은 러너(`scripts/gpt-run.mjs --model astra`)가 정하므로 따로 설정하지 않아도 됩니다.
+- 러너는 일이 생기면 최소화된 새 창(`gpt-run.bat`)을 띄워 돌립니다 — 그 창은 닫지 않습니다.
