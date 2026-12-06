@@ -1,0 +1,86 @@
+{
+  "_": "★★★ R143 0-5 (docs/30 §5) — 사람이 들어가는 화면 · 상태 목록. 한 줄 = 화면 / 역할 · 단계 / 여는 동작(open — ui-check-r143.mjs catalogFlow 의 단계 이름) / 장면 기대(scene) / 반드시 보일 것(must — 기대 개수 · scripts/ui-check-present.mjs) / 허용한 칸 안 스크롤(scrollAllow) / 대표 환경(envs). pinned = 찬종이 잡았던 상태(고정 줄 — 지우지 않는다). 새 화면 · 역할 · 단계를 만들면 이 목록에 줄을 더한다(지시서에 적음).",
+  "clock": { "name": "판 머리 남은 초(숫자 하나)", "sel": ".q-timer.mono, [data-draw-left], [data-liar-left], .mg-left.mono, [data-mg-left]", "count": 1 },
+  "bars": { "name": "따로 한 줄 시계 막대(R143 A 뒤 0)", "sel": ".q-timebar, .liar-timebar, .draw-timebar", "count": 0 },
+  "rows": [
+    { "id": "home", "screen": "첫 화면", "open": "home", "scene": { "screen": "home" }, "must": [
+      { "name": "[같이 하기]", "sel": "[data-gb-together]", "count": 1, "contrast": true },
+      { "name": "[혼자 하기]", "sel": "[data-gb-solo]", "count": 1, "contrast": true },
+      { "name": "로고", "sel": "[data-brand-logo]", "min": 1 }
+    ] },
+    { "id": "menu", "screen": "창 — 메뉴(☰)", "open": "menu", "must": [ { "name": "메뉴 항목", "sel": ".menu-item", "min": 4, "contrast": true } ] },
+    { "id": "settings", "screen": "창 — 설정", "open": "settings", "must": [ { "name": "창", "sel": ".sheet-frame, .modal", "min": 1 } ] },
+    { "id": "profile", "screen": "창 — 프로필", "open": "profile", "must": [ { "name": "창", "sel": ".sheet-frame, .modal", "min": 1 } ] },
+    { "id": "code", "screen": "창 — 방 코드", "open": "code", "must": [ { "name": "방 코드 입력칸", "sel": ".sheet-frame input, .modal input", "min": 1 } ] },
+    { "id": "logout", "screen": "창 — 로그아웃 확인", "open": "logout", "pinned": true, "must": [
+      { "name": "확인 창", "sel": ".confirm-modal", "count": 1 },
+      { "name": "[취소] [로그아웃] 두 단추", "sel": ".confirm-modal .confirm-actions button", "count": 2, "contrast": true },
+      { "name": "뒤로가기 없음(R142)", "sel": ".confirm-modal .popup-back, .confirm-modal [data-back]", "count": 0 }
+    ] },
+    { "id": "gb-list", "screen": "공방 목록", "open": "gb-list", "must": [ { "name": "[방 만들기]", "sel": "[data-gb-make]", "count": 1, "contrast": true } ] },
+
+    { "id": "lobby-guest", "screen": "방 대기 — 손님(퀴즈)", "open": "q-lobby", "scene": { "screen": "room", "state": "LOBBY" }, "must": [
+      { "name": "방 대기 카드", "sel": ".center-main > .lobby-card", "count": 1 },
+      { "name": "채팅 입력칸", "sel": "[data-chat-input]", "count": 1 }
+    ] },
+    { "id": "quiz-q", "screen": "퀴즈 — 문제", "open": "q-question", "scene": { "state": "QUESTION_ACTIVE" }, "clock": true, "must": [
+      { "name": "문제 글", "sel": ".q-text", "count": 1, "contrast": true },
+      { "name": "[넘기기]", "sel": ".skip-btn", "count": 1 },
+      { "name": "채팅 입력칸", "sel": "[data-chat-input]", "count": 1 }
+    ] },
+    { "id": "quiz-hint", "screen": "퀴즈 — 힌트 열림", "open": "q-hint", "scene": { "state": "QUESTION_ACTIVE" }, "clock": true, "must": [
+      { "name": "열린 힌트", "sel": ".q-hint.open", "min": 1, "contrast": true }
+    ] },
+    { "id": "quiz-reveal", "screen": "퀴즈 — 정답 공개", "open": "q-reveal", "scene": { "state": "QUESTION_RESOLVED" }, "must": [
+      { "name": "정답 공개", "sel": ".reveal", "count": 1 },
+      { "name": "넘김 점 셋", "sel": ".q-foot .next-dots > *", "count": 3 }
+    ] },
+    { "id": "quiz-skip", "screen": "퀴즈 — 투표로 넘긴 화면", "open": "q-skip", "pinned": true, "scene": { "state": "QUESTION_RESOLVED" }, "must": [
+      { "name": "넘김 점 셋(R142)", "sel": ".q-foot .next-dots > *", "count": 3 },
+      { "name": "알림 띠 없음(R143 B)", "sel": ".toast", "count": 0 }
+    ] },
+    { "id": "result", "screen": "결과", "open": "q-result", "scene": { "state": "GAME_RESULT" }, "must": [
+      { "name": "결과 카드", "sel": ".result-card", "count": 1 },
+      { "name": "순위 줄", "sel": ".result-card .ranking li", "min": 3, "contrast": true }
+    ] },
+
+    { "id": "draw-guess", "screen": "캐치 — 맞히는 사람", "open": "d-guesser", "scene": { "state": "DRAW", "role": "guesser", "drawPhase": "draw" }, "clock": true, "must": [
+      { "name": "그림판", "sel": "[data-draw-canvas]", "count": 1, "size": { "min": 100 } },
+      { "name": "채팅 입력칸", "sel": "[data-chat-input]", "count": 1 }
+    ] },
+    { "id": "draw-draw", "screen": "캐치 — 그리는 사람", "open": "d-drawer", "scene": { "state": "DRAW", "role": "drawer", "drawPhase": "draw" }, "clock": true, "must": [
+      { "name": "그림판", "sel": "[data-draw-canvas].can", "count": 1, "size": { "min": 100 } },
+      { "name": "도구 줄", "sel": "[data-draw-tools] button", "min": 4 },
+      { "name": "제시어", "sel": "[data-draw-keyword]", "count": 1, "contrast": true }
+    ] },
+    { "id": "draw-colors", "screen": "캐치 — 색 창(그리는 사람)", "open": "d-colors", "pinned": true, "must": [
+      { "name": "색 창", "sel": "[data-draw-color-pop]", "count": 1 },
+      { "name": "색 단추 12", "sel": "[data-draw-color-pop] .draw-palette > button", "count": 12 },
+      { "name": "안쪽 색 점 12(R139 회귀 · R142 D11)", "sel": "[data-draw-color-pop] .draw-palette > button .draw-swatch", "count": 12, "solid": true, "size": { "min": 8 }, "noHit": true }
+    ] },
+    { "id": "draw-reveal", "screen": "캐치 — 정답 알림", "open": "d-reveal", "pinned": true, "scene": { "state": "DRAW", "drawPhase": "reveal" }, "must": [
+      { "name": "정답 알림 칸", "sel": "[data-draw-reveal]", "count": 1 },
+      { "name": "정답 글", "sel": "[data-draw-reveal-kw]", "count": 1, "contrast": true }
+    ] },
+
+    { "id": "liar-me", "screen": "라이어 — 내 설명 차례", "open": "l-me", "pinned": true, "scene": { "state": "LIAR", "liarMyTurn": true }, "clock": true, "must": [
+      { "name": "라이어 판", "sel": ".liar-card", "count": 1 },
+      { "name": "설명 = 채팅 입력칸", "sel": "[data-chat-input]", "count": 1 }
+    ] },
+    { "id": "liar-people", "screen": "라이어 — 사람 창", "open": "l-people", "pinned": true, "must": [
+      { "name": "사람 창", "sel": "[data-liar-pop]", "count": 1 }
+    ] },
+
+    { "id": "mg-rules", "screen": "미니게임 — 설명(OX)", "open": "m-rules", "scene": { "state": "MINIGAME", "mg": "rules" }, "clock": true, "must": [
+      { "name": "설명 한 줄", "sel": ".mg-rules-line", "count": 1, "contrast": true }
+    ] },
+    { "id": "mg-play", "screen": "미니게임 — 판(OX)", "open": "m-play", "scene": { "state": "MINIGAME", "mg": "play" }, "clock": true, "must": [
+      { "name": "OX 문장", "sel": "[data-ox-statement]", "count": 1, "contrast": true }
+    ] },
+
+    { "id": "solo-q", "screen": "혼자 하기 — 문제", "open": "s-question", "clock": true, "must": [
+      { "name": "문제 글", "sel": ".q-text", "count": 1, "contrast": true },
+      { "name": "답 입력칸", "sel": "[data-solo-input]", "count": 1 }
+    ] }
+  ]
+}

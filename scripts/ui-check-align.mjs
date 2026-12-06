@@ -17,7 +17,8 @@ export const ALIGN_JS = (spec) => `JSON.stringify((() => {
   const spec = ${JSON.stringify(spec)};
   const root = spec.root ? document.querySelector(spec.root) : document.body;
   const out = { fails: [], n: 0, none: !root };
-  if (!root) return out;
+  // ★★★ R143 0-3 (docs/30 §0 첫 구멍) — 대상을 못 찾으면 빈 결과로 넘어가지 않는다: 뿌리 없음 · 검사마다 기대 개수(min · 기본 1)에 못 미치면 A0 실패(c.opt 면 뺌)
+  if (!root) { out.fails.push({ k: 'A0', what: '뿌리 없음 ' + spec.root, d: 0 }); return out; }
   const vis = (e) => { if (!e || !e.getClientRects().length) return false; const cs = getComputedStyle(e); return cs.visibility !== 'hidden' && cs.display !== 'none' && Number(cs.opacity) > 0.05; };
   const R = (e) => e.getBoundingClientRect();
   const r1 = (x) => Math.round(x * 10) / 10;
@@ -36,7 +37,15 @@ export const ALIGN_JS = (spec) => `JSON.stringify((() => {
     return { l: Math.min(...rs.map((b) => b.left)), r: Math.max(...rs.map((b) => b.right)), t: Math.min(...rs.map((b) => b.top)), b: Math.max(...rs.map((b) => b.bottom)) };
   };
   const tokens = (e) => { const cs = getComputedStyle(e); return ['--gap-block', '--pad-card'].map((v) => parseFloat(cs.getPropertyValue(v))).filter((x) => x > 0); };
+  const found = (c) => {
+    if (c.k === 'A1') return all(c.row).reduce((n, row) => n + all(c.items, row).length, 0);
+    if (c.k === 'A2') return all(c.rows).filter((row) => row.matches(c.col) || row.querySelector(c.col)).length;
+    if (c.k === 'A4') return all(c.a).length && all(c.b).length ? 1 : 0;
+    return all(c.el || c.els).length;
+  };
   const run = (c) => {
+    const nf = found(c);
+    if (!c.opt && nf < (c.min ?? 1)) out.fails.push({ k: 'A0', what: c.k + ' 대상 ' + nf + '/' + (c.min ?? 1) + ' ' + String(c.row || c.rows || c.el || c.els || c.a).slice(0, 40), d: 0 });
     if (c.k === 'A1') {
       for (const row of all(c.row)) {
         const its = all(c.items, row);
@@ -160,8 +169,8 @@ export async function alignAt(H, screen, size, spec, rows, bad) {
   const by = {};
   for (const f of m.fails) by[f.k] = (by[f.k] ?? 0) + 1;
   const cell = (k) => (by[k] ? `✗${by[k]}` : '✓');
-  rows.push(`| ${screen} | ${size} | ${['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8'].map(cell).join(' | ')} | ${m.n} | ${m.fails.slice(0, 4).map((f) => `${f.k} ${f.what} ${f.d}`).join('<br>') || '—'} |`);
+  rows.push(`| ${screen} | ${size} | ${['A0', 'A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8'].map(cell).join(' | ')} | ${m.n} | ${m.fails.slice(0, 4).map((f) => `${f.k} ${f.what} ${f.d}`).join('<br>') || '—'} |`);
   if (m.fails.length) bad.push({ screen, size, fails: m.fails });
   return m;
 }
-export const ALIGN_HEAD = ['| 화면 | 크기 | A1 | A2 | A3 | A4 | A5 | A6 | A7 | A8 | 잰 수 | 걸린 것 |', '|---|---|---|---|---|---|---|---|---|---|---|---|'];
+export const ALIGN_HEAD = ['| 화면 | 크기 | A0(대상) | A1 | A2 | A3 | A4 | A5 | A6 | A7 | A8 | 잰 수 | 걸린 것 |', '|---|---|---|---|---|---|---|---|---|---|---|---|---|'];
