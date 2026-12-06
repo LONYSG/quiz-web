@@ -360,6 +360,9 @@ async function partKing(ctx) {
 const POP_JS = `JSON.stringify((() => { const p = document.querySelector('.liar-pop'); if (!p) return null; const b = document.querySelector('.liar-pop-back'); return { sh: p.scrollHeight, ch: p.clientHeight, scroll: p.scrollHeight > p.clientHeight + 1, popH: Math.round(p.getBoundingClientRect().height), backH: b ? Math.round(b.getBoundingClientRect().height) : null, says: p.querySelectorAll('.liar-saybox').length }; })())`;
 const CUE_JS = `JSON.stringify((() => { const c = document.querySelector('[data-liar-cue]'); if (!c) return null; const r = c.getBoundingClientRect(); const card = document.querySelector('.liar-card').getBoundingClientRect(); const input = document.querySelector('[data-chat-input]'); const ir = input?.getBoundingClientRect(); const rg = document.createRange(); rg.selectNodeContents(c); const tops = new Set([...rg.getClientRects()].map((x) => Math.round(x.top))); return { text: c.innerText, lines: tops.size, cut: c.scrollWidth > c.clientWidth + 1, mid: Math.round(((r.left + r.right) / 2 - (card.left + card.right) / 2) * 10) / 10, overInput: ir ? r.bottom > ir.top && r.top < ir.bottom : false, focus: document.activeElement?.matches('[data-chat-input]') ?? false }; })())`;
 const LIAR_VOTE_SPEC = { root: '.liar-card', checks: [{ k: 'A1', row: '.liar-table > li', items: ':scope > *' }] };
+// R143 — 토론 · 변론은 투표 스펙이 맞지 않는다(토론 줄은 단추 하나뿐 — 겹치는 짝 0 · 변론은 사람 표 대신 변론 칸) → 잰 것 0(A0)으로 걸렸다. 화면마다 맞는 것을 잰다
+const LIAR_DISCUSS_SPEC = { root: '.liar-card', checks: [{ k: 'A1', row: '.liar-table .liar-cell', items: ':scope > .liar-cell-no, :scope > .liar-cell-nick, :scope > .liar-me-tag', opt: true }, { k: 'A2', rows: '.liar-table > li', col: '.liar-cell-no, .liar-cell-av', edge: 'left', sameLeft: true, name: '줄 번호 · 얼굴 왼쪽' }] };
+const LIAR_DEFENSE_SPEC = { root: '.liar-card', checks: [{ k: 'A1', row: '.liar-def-who', items: ':scope > *' }] };
 
 async function partLiar(ctx) {
   const { browser, BASE, ROOT, sleep, record, newPage, signUp, touchDevice, snap, realClick } = ctx;
@@ -495,7 +498,7 @@ async function partLiar(ctx) {
         cueRows.push(`| ${n} | 토론 | ${zn} | ${c?.text ?? '—'} | ${c ? (c.lines <= 1 ? '✓' : `✗ ${c.lines}`) : '—'} | ${c?.cut ? '✗' : '0'} | ${c?.mid ?? '—'} | ${c?.overInput ? '✗' : '0'} | — |`);
       }
       await sleep(1600);
-      await at(ctx, H, `라이어 토론 ${n}명 ${laps}바퀴`, SIZES5, LIAR_VOTE_SPEC, { shot: `liar-discuss-${n}p-${laps}l`, shotSizes: ['m360s', 'm360g', 'pc'], extra: `JSON.stringify((() => { const card = document.querySelector('.liar-card').getBoundingClientRect(); const vb = document.querySelector('.liar-votebar')?.getBoundingClientRect(); const log = [...document.querySelectorAll('.chat-card:not([hidden]) .chat-log')].find((e) => e.getClientRects().length); return { below: vb ? Math.round(card.bottom - vb.bottom) : null, logH: log ? Math.round(log.getBoundingClientRect().height) : null }; })())` });
+      await at(ctx, H, `라이어 토론 ${n}명 ${laps}바퀴`, SIZES5, LIAR_DISCUSS_SPEC, { shot: `liar-discuss-${n}p-${laps}l`, shotSizes: ['m360s', 'm360g', 'pc'], extra: `JSON.stringify((() => { const card = document.querySelector('.liar-card').getBoundingClientRect(); const vb = document.querySelector('.liar-votebar')?.getBoundingClientRect(); const log = [...document.querySelectorAll('.chat-card:not([hidden]) .chat-log')].find((e) => e.getClientRects().length); return { below: vb ? Math.round(card.bottom - vb.bottom) : null, logH: log ? Math.round(log.getBoundingClientRect().height) : null }; })())` });
       // 사람 창(눌러 봄) — 두 바퀴 설명 둘 · F3 창 스크롤
       await touchDevice(H, 1280, 720, false);
       for (const zn of ['m360s', 'm360g', 'pc', 'lap']) {
@@ -573,7 +576,7 @@ async function partLiar(ctx) {
           cueRows.push(`| ${n} | 변론(나머지) | ${zn} | ${c?.text ?? '—'} | ${c ? (c.lines <= 1 ? '✓' : `✗ ${c.lines}`) : '—'} | ${c?.cut ? '✗' : '0'} | ${c?.mid ?? '—'} | ${c?.overInput ? '✗' : '0'} | — |`);
         }
         await sleep(1600);
-        await at(ctx, H, `라이어 변론 ${n}명`, ['m360s', 'pc'], LIAR_VOTE_SPEC, { shot: `liar-defense-${n}p-${laps}l` });
+        await at(ctx, H, `라이어 변론 ${n}명`, ['m360s', 'pc'], LIAR_DEFENSE_SPEC, { shot: `liar-defense-${n}p-${laps}l` });
         step();
         await waitPh('final', 8000);
         await sleep(150);
