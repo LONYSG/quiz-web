@@ -3692,9 +3692,16 @@ async function r054Stats(browser) {
   await P.waitFor("document.querySelector('.ach-list')?.dataset.loaded === '1'", 5000);
   await sleep(300);
   await snap(P, '92-achievements-pc');
-  const on = await P.evaluate("document.querySelectorAll('.ach.on').length");
-  const dbOn = await withPg(async (c) => (await c.query(`SELECT count(*)::int n FROM achievements a JOIN accounts x ON x.id = a.account_id WHERE x.login_id = 'bot_01'`)).rows[0].n);
-  record('★★ B 업적 칸 — 밝은 것 = 표의 행 수', on === dbOn, `${on} / ${dbOn}`);
+  // ★★★ R142 B — R139 3-A(업적 개편: 한 줄 = 한 묶음 · 단계가 둘이면 한 줄 · 지운 업적은 안 보임) 뒤로 "밝은 칸 = 표의 행 수" 는 낡았다(묶음 둘 단계를 다 딴 사람은 행 2 · 칸 1)
+  //   → 밝은 칸 = 그 계정이 딴 업적 행 중 지금 목록에 있는 키의 묶음 수(같은 묶음은 하나) · 칸마다 data-ach-got 가 DB 의 그 묶음 키와 같은지까지
+  const { achievementSeries } = await import(new URL('../shared/dist/index.js', import.meta.url).href);
+  const keyToSeries = new Map(achievementSeries().flatMap((x) => x.steps.map((st) => [st.key, x.series])));
+  const dbKeys = await withPg(async (c) => (await c.query(`SELECT a.key FROM achievements a JOIN accounts x ON x.id = a.account_id WHERE x.login_id = 'bot_01'`)).rows.map((r) => r.key));
+  const want = new Map();
+  for (const k of dbKeys) if (keyToSeries.has(k)) { const sr = keyToSeries.get(k); want.set(sr, [...(want.get(sr) ?? []), k].sort().join(',')); }
+  const shownOn = JSON.parse(await P.evaluate("JSON.stringify([...document.querySelectorAll('.ach.on')].map((e) => [e.dataset.ach, (e.dataset.achGot ?? '').split(',').filter(Boolean).sort().join(',')]))"));
+  const sameGot = shownOn.length === want.size && shownOn.every(([sr, got]) => want.get(sr) === got);
+  record('★★ B 업적 칸 — 밝은 칸 = 딴 업적의 묶음 수(지금 목록) · 칸마다 딴 단계 = DB', sameGot, `화면 ${JSON.stringify(shownOn)} · DB ${JSON.stringify([...want])} · DB 전체 행 ${dbKeys.length}(지운 업적 키 ${dbKeys.filter((k) => !keyToSeries.has(k)).length})`);
   await P.evaluate("document.documentElement.dataset.theme = 'night'");
   await sleep(200);
   await snap(P, '92-achievements-pc-night');
@@ -3708,18 +3715,27 @@ async function r054Stats(browser) {
   await sleep(600); // ★ R055 — 테마 바꾼 직후에 찍으면 색 넘어가는 중간이 찍힌다
   await snap(P, '92-stats-m390');
   await P.close?.();
-  // 업적 토스트 — 새 계정이 첫 문제를 맞힌다
+  // 업적 토스트 — ★★★ R142 B: "첫 정답" 업적은 R139 3-A 가 지웠다 → 지금 목록에서 검사가 혼자 딸 수 있는 "연속 정답 10"(한 판 10문제를 다 맞힘 · 판 끝에 판정)
+  //   알림은 이름만(D-274) — 토스트 글에 업적 이름 · 채팅 줄에 🏅
   const H = await newPage(browser, 'S-host', true);
   await H.setViewport(1280, 720);
   await signUp(H, 'ach', '업적방장');
   await createRoom(H, 'R054 업적');
-  await setQuestionCount(H, 5);
+  await setQuestionCount(H, 10);
   await H.evaluate("[...document.querySelectorAll('button')].find((b) => b.innerText.trim() === '게임 시작')?.click()");
-  await H.waitFor("document.querySelector('.question-card .q-text') !== null", 30000);
-  await answerCurrent(H, H);
-  const got = await H.waitFor("document.querySelector('.ach-toast') !== null", 8000);
+  let answered = 0;
+  for (let q = 0; q < 10; q += 1) {
+    const seen = await H.waitFor("document.querySelector('.room')?.dataset.state === 'QUESTION_ACTIVE' && document.querySelector('.question-card .q-text') !== null", 40000).catch(() => false);
+    if (!seen) break;
+    const ep = await H.evaluate("document.querySelector('.room')?.dataset.epoch ?? ''");
+    await answerCurrent(H, H);
+    answered += 1;
+    await H.waitFor(`document.querySelector('.room')?.dataset.epoch !== ${JSON.stringify(ep)} || document.querySelector('.result-card') !== null`, 40000).catch(() => false);
+  }
+  const got = await H.waitFor("document.querySelector('.ach-toast') !== null", 15000);
   await snap(H, '93-achievement-toast-pc');
-  record('★★★ B 업적 토스트 — 첫 정답 → "🏅 업적 — 첫 정답" · 채팅 한 줄', got && (await H.evaluate("(document.querySelector('.ach-toast')?.innerText ?? '').includes('첫 정답')")) && (await H.evaluate("(document.querySelector('.chat-log')?.innerText ?? '').includes('🏅')")));
+  const toastText = await H.evaluate("document.querySelector('.ach-toast')?.innerText ?? ''");
+  record(`★★★ B 업적 토스트 — 한 판 10문제 연속 정답(${answered}/10) → 토스트 "연속 정답 10"(이름만) · 채팅 한 줄`, got && toastText.includes('연속 정답 10') && (await H.evaluate("(document.querySelector('.chat-log')?.innerText ?? '').includes('🏅')")), toastText);
   await H.close?.();
 }
 // =============================================================================

@@ -369,6 +369,28 @@ export default function Lobby({
       document.documentElement.dataset.kbDropped = String(Number(document.documentElement.dataset.kbDropped ?? 0) + 1);
     }
   }, [state]);
+  /**
+   * ★★★ R142 E1 (찬종 12-06 "캐치마인드 한/영 키가 가끔 먹통") — 원인(잰 것): 채팅 칸은 판이 바뀌어도 다시 만들어지지 않고(교체 0) 한/영 키를 막는 처리도 없다.
+   *   PC 에서 판 카드의 단추(캐치 도구 · 굵기 · 힌트 · 다른 제시어 · 라이어 투표 · 토론 끝)를 누르면 초점이 그 단추로 옮겨 가고,
+   *   윈도 한글 IME 는 글 칸이 아닌 곳에서는 꺼져 있어 그 상태에서 누른 한/영 키는 아무 일도 하지 않는다(채팅 칸을 다시 눌러야 됨) = "가끔 먹통".
+   *   → PC 에서 채팅 칸에 초점이 있을 때 판 카드의 단추 · 그림판을 눌러도 초점은 채팅 칸에 남는다(단추의 click 은 그대로). 휴대폰은 그대로(키보드를 내려야 판이 보인다).
+   */
+  useEffect(() => {
+    const el = roomRef.current;
+    if (!el) return undefined;
+    const onDown = (e: MouseEvent) => {
+      if (isMobileUi()) return;
+      const t = e.target as HTMLElement | null;
+      if (!t || !t.closest('.draw-card, .liar-card')) return;
+      if (t.closest('input, textarea, [contenteditable="true"], select')) return;
+      const a = document.activeElement as HTMLElement | null;
+      if (!a || !a.matches('[data-chat-input]')) return;
+      if (!t.closest('button, canvas, [data-draw-canvas], .draw-wrap')) return;
+      e.preventDefault();
+    };
+    el.addEventListener('mousedown', onDown, true);
+    return () => el.removeEventListener('mousedown', onDown, true);
+  }, []);
   const inLobby = state === 'LOBBY' || state === 'COUNTDOWN';
   // ★ R123 — 인원 때문에 시작할 수 없는 이유(시작 버튼을 끄고 아래 한 줄)
   const startBlock = startBlockOf(snapshot.room.settings, snapshot.players.length);

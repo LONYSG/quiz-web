@@ -30,7 +30,7 @@ export async function harness(ctx, tag, n) {
   const short = String(ctx.ACCOUNT_PREFIX).slice(-4);
   const bot = async (i) => {
     const loginId = `${ctx.ACCOUNT_PREFIX}_${tag}${n}b${i}`.toLowerCase();
-    let res = await fetch(`${BASE}/api/auth/signup`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ loginId, password: 'uic1234', nickname: `닉네임긴봇${n}${i}${short}`.slice(0, 10) }) });
+    let res = await fetch(`${BASE}/api/auth/signup`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ loginId, password: 'uic1234', nickname: `닉네임긴${tag.slice(-1)}${n}${i}${short}`.slice(0, 10) /* ★ R142 — 같은 실행에서 harness 를 두 번 부르면(블랙잭 → 넘김 점) 닉네임이 겹쳐 봇 가입이 실패했다 → 태그 끝 글자 */ }) });
     if (res.status !== 200) res = await fetch(`${BASE}/api/auth/login`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ loginId, password: 'uic1234' }) });
     const cookie = (res.headers.getSetCookie?.() ?? []).map((c) => c.split(';')[0]).find((c) => /^qw_session[^=]*=/.test(c)) ?? '';
     if (!cookie) console.log(`  [r141] ★ 봇 가입 · 로그인 실패 ${loginId} ${res.status}`);

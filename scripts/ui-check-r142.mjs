@@ -187,6 +187,19 @@ async function partDraw(ctx) {
     out.push({ k: 'reroll-free', zn, v: JSON.parse(await H.evaluate(REROLL_JS)) });
     await snap(H, `draw-drawer-${TAG()}-${zn}`);
   }
+  // E1 — PC: 채팅 칸에 초점이 있을 때 도구 · 굵기 · 힌트 단추 · 그림판을 진짜로 눌러도 초점이 채팅 칸에 남는가(한/영 키가 듣는 곳)
+  await touchDevice(H, 1280, 720, false);
+  await sleep(300);
+  const e1keep = [];
+  for (const sel of ['.draw-toolrow button', '.draw-toolrow .draw-width', '[data-draw-hint-btn="topic"]', '[data-draw-canvas]']) {
+    await H.evaluate("document.querySelector('[data-chat-input]')?.focus()");
+    await sleep(80);
+    await realClick(H, sel).catch(() => null);
+    await sleep(150);
+    e1keep.push([sel, await H.evaluate("document.activeElement?.matches('[data-chat-input]') ?? false")]);
+  }
+  record(`★★★ R142 E1 PC — 판 단추 · 그림판을 눌러도 초점은 채팅 칸(한/영 키가 듣는 곳)`, e1keep.every(([, v]) => v), JSON.stringify(e1keep));
+  out.push({ k: 'e1-keep', v: e1keep });
   // 다른 제시어 한 번(무료) → 3P 딱지가 보이는지
   await touchDevice(H, 1280, 720, false);
   await sleep(300);
@@ -232,7 +245,7 @@ async function partDraw(ctx) {
     await touchDevice(H, 1280, 720, false);
     await ctx.setTheme(H, theme).catch(() => null);
     await sleep(400);
-    await H.evaluate("document.querySelector('[data-draw-color], .draw-color-btn, [data-tool=\"color\"]')?.click()");
+    await H.evaluate("document.querySelector('[data-draw-color-dot]')?.click()");
     await sleep(400);
     colors.push({ theme, zn: 'pc', v: JSON.parse(await H.evaluate(COLOR_JS)) });
     await snap(H, `draw-colorpop-${theme}-${TAG()}-pc`);
@@ -316,7 +329,7 @@ async function partKing(ctx) {
       });
       table(ROOT, `king-vote-${n}`, r.map((x) => `| ${x.zn} | 스크롤 ${x.sc.ok ? 0 : '✗'} | 프사 ${x.ex?.av}px 안쪽 ${x.ex?.inset?.join('/')} | 채팅 칸 ${x.ex?.chatH}px | 쪽 ${x.ex?.pages} | A ${x.a.fails.length ? '✗' : '✓'} |`));
       // 봇들이 H 그림이 아닌 것에 투표 → 끝
-      const gal = M.dv?.king?.thumbs ?? [];
+      const gal = M.dv?.king?.drawings ?? M.dv?.king?.thumbs ?? [];
       for (const b of bots) { const me = b.snap?.me?.accountId; const pick = gal.find((t) => t.drawer !== me); b.emit('draw.kingVote', { no: pick?.no ?? null }); }
       await H.evaluate("document.querySelector('[data-king-skip]')?.click()");
     } else record(`R142 D12 그림왕 투표를 못 봄 ${n}명`, false);
@@ -657,10 +670,9 @@ async function partHome(ctx) {
     await snap(H, `home-prefs-${TAG()}-${zn}`);
     await closeAll(ctx, H);
     // D4 프로필 업적
-    await openMenu(ctx, H);
-    await H.evaluate("document.querySelector('[data-menu=\"profile\"]')?.click()");
-    await sleep(700);
-    await alignAt(H, '프로필 업적 덩어리', zn, { root: 'body', checks: [{ k: 'A2', rows: '.ach-block, .profile-belt, [data-ach-block], .belt-box', col: ':scope', edge: 'left', name: '띠 칸 ↔ 업적 칸 왼쪽' }, { k: 'A2', rows: '.ach-block, .profile-belt, [data-ach-block], .belt-box', col: ':scope', edge: 'right', name: '띠 칸 ↔ 업적 칸 오른쪽' }, { k: 'A1', row: '.ach-head, [data-ach-head]', items: ':scope > *' }] }, alignRows, alignBad);
+    await H.evaluate("document.querySelector('[data-gb-me]')?.click()");
+    await sleep(900);
+    await alignAt(H, '프로필 업적 덩어리', zn, { root: 'body', checks: [{ k: 'A2', rows: '.person-card .person-belt, .person-card .person-belt-wait, .person-card [data-ach-block]', col: ':scope', edge: 'left', name: '띠 칸 ↔ 업적 칸 왼쪽' }, { k: 'A2', rows: '.person-card .person-belt, .person-card .person-belt-wait, .person-card [data-ach-block]', col: ':scope', edge: 'right', name: '띠 칸 ↔ 업적 칸 오른쪽' }, { k: 'A1', row: '[data-ach-head]', items: ':scope > *' }, { k: 'A5', el: '.person-card [data-ach-block]', xOnly: true }] }, alignRows, alignBad);
     await snap(H, `home-profile-${TAG()}-${zn}`);
     await closeAll(ctx, H);
   }
@@ -765,10 +777,13 @@ async function partDots(ctx) {
     if (kind === 'host-skip') h.M.emit('host.forceSkip', { epoch: ep });
     else {
       // 투표로 넘김: 봇 · 사람 모두 넘기기 투표
-      for (const b of h.bots) b.emit('skip.vote', { epoch: ep, on: true });
+      for (const b of h.bots) b.emit('skip.vote', { epoch: ep, vote: true });
       await h.H.evaluate("document.querySelector('.skip-btn')?.click()");
     }
     await h.H.waitFor("document.querySelector('.q-foot')?.dataset.qFoot === 'resolved'", 8000).catch(() => false);
+    // 점은 남은 5초부터(정답 공개 8초 중 3초 뒤) — 그때 잰다
+    await h.H.waitFor("document.querySelector('.q-foot .next-dots') !== null", 6000).catch(() => false);
+    await sleep(200);
     for (const zn of ['pc', 'm360g', 'm360s']) {
       const z = SZ[zn];
       await touchDevice(h.H, z.w, z.h, !z.pc);

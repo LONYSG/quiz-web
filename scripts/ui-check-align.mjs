@@ -58,7 +58,7 @@ export const ALIGN_JS = (spec) => `JSON.stringify((() => {
       out.n += 1;
       const v = xs.map(([, b]) => (c.edge === 'right' ? b.right : b.left));
       const d = Math.max(...v) - Math.min(...v);
-      if (d > 1) fail('A2', (c.name || c.col) + ' ' + c.edge, d);
+      if (d > 1) fail('A2', (c.name || c.col) + ' ' + c.edge + ' [' + xs.map(([row, b], i) => (row.className || row.tagName).toString().split(' ')[0] + ':' + r1(c.edge === 'right' ? b.right : b.left)).join(' ') + ']', d);
     } else if (c.k === 'A3') {
       for (const e of all(c.el)) {
         const p = c.within ? e.closest(c.within) : e.parentElement;
@@ -114,6 +114,8 @@ export const ALIGN_JS = (spec) => `JSON.stringify((() => {
         for (let p = e.parentElement; p && p !== document.documentElement; p = p.parentElement) {
           const cs = getComputedStyle(p);
           if (cs.overflowX === 'visible' && cs.overflowY === 'visible') continue;
+          // 칸 안 스크롤(overflow auto · scroll 이고 실제로 넘침)은 된다(docs/27 §1) — 스크롤로 닿는 줄은 잘림이 아니다(docs/29 예외)
+          if (/auto|scroll/.test(cs.overflowY + cs.overflowX) && (p.scrollHeight > p.clientHeight + 1 || p.scrollWidth > p.clientWidth + 1)) break;
           const pb = R(p);
           const d = Math.max(pb.left - b.left, b.right - pb.right, cs.overflowY === 'visible' ? 0 : pb.top - b.top, cs.overflowY === 'visible' ? 0 : b.bottom - pb.bottom);
           if (d > 0.5) { fail('A8', nm(e) + ' 잘림(' + nm(p) + ')', d); break; }

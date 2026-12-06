@@ -146,7 +146,8 @@ export const MINIGAMES: readonly MinigameInfo[] = [
     key: 'unique',
     name: '겹치면 무효',
     // ★★★ R099 (찬종 #126) — 여러 답 · 남과 겹친 답은 0 · 안 겹친 정답 수가 점수(판 값 = 판 점수 · 3판 합산)
-    oneLine: `${sec(UNIQUE_PLAY_MS)}초 동안 주제에 맞는 답을 여러 개! 남과 겹친 답은 0 — 안 겹친 정답 수로 순위, 3판`,
+    // ★★★ R142 A (찬종 12-06 객관식 "짧게") — 옛 "… 남과 겹친 답은 0 — 안 겹친 정답 수로 순위, 3판"
+    oneLine: `${sec(UNIQUE_PLAY_MS)}초 동안 주제에 맞는 답을 여러 개! 남과 겹치면 0점`,
     controlsPc: '입력 → Enter (여러 번 — 하나씩)',
     controlsMobile: '입력 → 확인 (여러 번 — 하나씩)',
     kind: 'quiz',

@@ -12907,3 +12907,18 @@ button.dir-row:hover::before, button.dir-row:hover + button.dir-row::before, but
   .liar-pop-actions button { min-height: 40px; }
   .liar-pop-bar { display: none; }
 }
+/* D9 (잰 값) — 순위 줄끼리도 프사 세로선이 11px 어긋났다(1~3위만 메달 🥇 이 순위 칸을 밀어냄 · 칸 최소 폭 2.6em) → 순위 칸 폭 고정(메달 + "10위"가 들어가는 3.4em) · 그림왕 줄이 있으면 4.6em */
+.result-card .ranking li .rank { flex: 0 0 3.4em; width: 3.4em; min-width: 3.4em; white-space: nowrap; }
+.result-card:has(.draw-king-line) .ranking li .rank { flex-basis: 4.6em; width: 4.6em; min-width: 4.6em; }
+/* 블랙잭 결과 줄 — PC 도 줄 높이를 휴대폰과 같게(작은 카드 32 + 위아래 2) — 판에서 잡은 펠트 아래 몫(줄 34)에 줄이 4px 넘쳐 마지막 줄이 칸에 걸렸다 */
+.bj-row { padding-top: 2px; padding-bottom: 2px; }
+/* D8 ③ — 휴대폰 "투표로 넘겼습니다" 화면에서 넘김 점이 안 보임: 가장 촘촘한 맞춤(squeeze2)이 정답 공개 줄(.q-foot)을 통째로 숨겼다(R130 무렵 — 그땐 "N초 후" 글 줄)
+   → 이제 그 줄은 점 셋(8px)뿐이라 숨기지 않고 점 높이만큼으로(같은 자리 · 정답 공개 화면과 같은 꼴) */
+:where(.ui-mobile) .room.squeeze2 .action-bar.q-foot[data-q-foot='resolved'] { display: flex; min-height: 0; height: 14px; margin-top: 2px; }
+:where(.ui-mobile) .room.squeeze2 .action-bar.q-foot[data-q-foot='resolved'] > * { min-height: 0; height: 14px; }
+/* D1 (잰 값) — 방 관리 아이콘이 들어간 첫 줄은 꺾이지 않는다(360 폭에서 문제 수 알약 200 이 둘째 줄로 내려갔다 · A1 24px) — 알약은 남는 폭을 나눠 갖고 옆 여백을 줄인다 */
+.set-row:has(> .set-manage-btn) > .preset-row { flex: 1 1 auto; flex-wrap: nowrap; gap: 4px; min-width: 0; }
+.set-row:has(> .set-manage-btn) > .preset-row > .preset { flex: 1 1 0; min-width: 0; padding-left: 4px; padding-right: 4px; }
+.set-row:has(> .set-manage-btn) > .preset-row > .count-input { flex: 0 0 52px; width: 52px; min-width: 0; }
+/* D9 (잰 값) — 휴대폰 그림왕 딱지 글자가 옛 규칙(0.82rem)으로 순위 칸(0.85rem)보다 작아 같은 4.6em 이 2.2px 짧았다 → 같은 글자 크기 */
+.result-card .draw-king-line .draw-king-label { font-size: 0.85rem; }
