@@ -12,6 +12,7 @@
 // ★ 새로 만드는 버튼과 배지는 styles.css 의 라벨 규칙을 그대로 받는다 (D-022).
 // =============================================================================
 
+import { markSkipVote } from './lateVote.js';
 import { openPersonCard, setPersonActions, warmPerson, type PersonActions } from './PersonCard.js';
 import { ReportButton } from './AppReport.js';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -244,7 +245,17 @@ export default function Lobby({
   useEffect(() => {
     const vv = window.visualViewport;
     if (!vv) return undefined;
-    let full = vv.height;
+    // ★★★ R143 D ① (찬종 12-06 아이패드 미니6 사진 2 · 6 — 키보드를 내린 뒤 판이 작은 꼴로 남음) —
+    //   원인(잰 값 · tmp/r143/before-kb.md): 옛 `full`(키보드 없는 보이는 높이)은 처음 값과 **가장 큰 값**만 기억했다 → 세로(보이는 높이 1003)에서 잰 값이
+    //   가로로 돌린 뒤에도 남아, 가로의 키보드 없는 높이(614)도 늘 1003 × 0.8 아래 = "키보드 열림"이 풀리지 않았다(내림 · 초점 남음 · 하드웨어 키보드 모두).
+    //   고침: 키보드 없는 높이를 **창 폭(방향)마다** 따로 잰다 · innerHeight(사파리 · 새 크롬은 키보드가 와도 그대로)도 바닥으로 넣는다.
+    const fullBy = new Map<number, number>();
+    const fullNow = () => {
+      const k = Math.round(window.innerWidth);
+      const f = Math.max(fullBy.get(k) ?? 0, window.innerHeight, typing() ? 0 : vv.height);
+      fullBy.set(k, f);
+      return f;
+    };
     let open = false;
     let saved = 0;
     const root = document.documentElement;
@@ -268,10 +279,9 @@ export default function Lobby({
       if (e.target instanceof HTMLInputElement && !open) saved = window.scrollY;
     };
     const onResize = () => {
-      if (vv.height < full * 0.8) {
+      if (vv.height < fullNow() * 0.8) {
         open = true;
       } else {
-        full = Math.max(full, vv.height);
         if (open) {
           open = false;
           window.scrollTo({ top: saved });
@@ -280,11 +290,25 @@ export default function Lobby({
       mark();
     };
     const onBlur = () => requestAnimationFrame(mark);
+    // ★★★ R143 D ④ (사진 6 — 세로로 돌린 뒤 방이 가로 때의 작은 높이로 화면 위에 남음) — 사파리는 회전 중 visualViewport resize 를
+    //   옛 값으로 한 번만 주고 끝날 수 있다(회전 애니메이션 뒤 값이 바뀌어도 이벤트가 안 옴) → 창 크기 · 방향이 바뀌면 다음 그림 · 0.25초 · 0.6초에 다시 잰다.
+    const timers: number[] = [];
+    const settle = () => {
+      for (const t of timers.splice(0)) window.clearTimeout(t);
+      requestAnimationFrame(onResize);
+      timers.push(window.setTimeout(onResize, 250), window.setTimeout(onResize, 600));
+    };
+    fullNow();
     document.addEventListener('focusin', onFocus);
     document.addEventListener('focusout', onBlur);
     vv.addEventListener('resize', onResize);
     vv.addEventListener('scroll', mark);
+    window.addEventListener('resize', settle);
+    window.addEventListener('orientationchange', settle);
     return () => {
+      for (const t of timers.splice(0)) window.clearTimeout(t);
+      window.removeEventListener('resize', settle);
+      window.removeEventListener('orientationchange', settle);
       document.removeEventListener('focusin', onFocus);
       document.removeEventListener('focusout', onBlur);
       vv.removeEventListener('resize', onResize);
@@ -502,7 +526,10 @@ export default function Lobby({
       fkey: 'F2',
       label: '넘기기 투표 / 취소',
       when: isActive && snapshot.skip?.threshold != null,
-      run: () => socket.emit('skip.vote', { vote: !snapshot.skip?.selfVoted, epoch }),
+      run: () => {
+        markSkipVote(); // ★★★ R143 B — 단축키(Alt+S)도 같은 길
+        socket.emit('skip.vote', { vote: !snapshot.skip?.selfVoted, epoch });
+      },
     },
     /* ★★ R043 A-9 (건우) — "스킵 투표와 이모티콘 말고는 쓸 일이 없다" → 아래 단축키는 **비활성화**(지우지 않고 주석).
        되돌리는 법: 이 주석을 풀면 그대로 다시 동작한다 (Question · Paused 의 qw:host-skip / qw:host-end 받는 쪽은 남아 있다).

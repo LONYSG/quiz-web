@@ -72,9 +72,6 @@ export default function WhichPick({ socket, view, serverNow, mobile }: Props) {
 
   return (
     <div className="quiz-stage which-stage">
-      <div className="circle-bar" aria-hidden="true">
-        <span style={{ width: `${(mine ? 0 : left) * 100}%` }} />
-      </div>
       <SeenBadge view={view} />
       <p className="which-stem no-copy">{String(p.stem ?? '')}</p>
       <div className="which-pair">

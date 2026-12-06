@@ -41,7 +41,7 @@ import Icon from './Icon.js';
 import ConfirmModal from './ConfirmModal.js';
 import { fetchPoints } from './api.js';
 import { useDismiss } from './useDismiss.js';
-import { useUiMode } from './uiMode.js';
+import { useFormFactor, useUiMode } from './uiMode.js';
 
 interface Props {
   socket: Socket;
@@ -288,7 +288,9 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
       const minGap = Number(cs.getPropertyValue('--draw-min-gap').trim().replace('px', '')) || 8;
       const h = el.clientHeight - padY - others - minGap * (kids.length + 2);
       const w = el.clientWidth - padX;
-      const s = Math.max(120, Math.floor(Math.min(w, h)));
+      // ★★★ R143 D — 키보드가 뜬 태블릿 가로(보이는 높이 214)에서는 120 바닥이 도구 줄을 카드 밖으로 밀었다 → 키보드가 뜬 동안 바닥 48(머리 줄 · 도구 줄 · 입력칸이 먼저)
+      const floor = document.documentElement.classList.contains('kb-open') ? 48 : 120;
+      const s = Math.max(floor, Math.floor(Math.min(w, h)));
       setSide((old) => (old === s ? old : s));
     };
     fit();
@@ -330,6 +332,8 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
   useDismiss(palOpen || widthOpen || moreOpen, closePal, '.draw-toolrow');
   // ★★ R134 A — 휴대폰은 늘 도구 한 줄 + [⋯](잰 값: 40px · 사이 8 로 도구 17개를 펼치면 390×844 에서도 4줄 184px — 캔버스가 338 → 약 240 으로 준다)
   const compact = useUiMode() === 'mobile';
+  // ★★★ R143 F — 태블릿 가로는 채팅 기록이 판 옆 열에 보인다 → 그림판 위 말풍선(휴대폰 꼴)은 끈다 · 도구 줄 · 머리 줄은 휴대폰 꼴(터치) 그대로
+  const tabLand = useFormFactor() === 'tablet-land';
   const [penW, setPenW] = useState(1);
   const [eraseW, setEraseW] = useState(3);
   const setColor = (c: string) => {
@@ -956,7 +960,7 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
               <Icon icon={Flag} /> 포기
             </button>
           )}
-          <span className="mono draw-left" data-draw-left={left}>
+          <span className={`mono draw-left${left <= 5 && left > 0 && view.phase === 'draw' ? ' urgent' : ''}`} data-draw-left={left}>
             {left}
             <small>초</small>
           </span>
@@ -988,7 +992,7 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
             </button>
           </>
         )}
-        {compact && bubbles.length > 0 && view.phase === 'draw' && (
+        {compact && !tabLand && bubbles.length > 0 && view.phase === 'draw' && (
           <div className={drawerSide ? 'draw-bubbles top' : 'draw-bubbles'} aria-live="polite" data-draw-bubbles={bubbles.length} onClick={drawerSide ? undefined : onBubbles}>
             {bubbles.slice(drawerSide ? -3 : -4).map((b) => (
               <DrawBubble key={b.id} b={b} />

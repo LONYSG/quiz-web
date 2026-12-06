@@ -18,6 +18,7 @@ import { sfx } from './sound.js';
 import type { LiarView, PlayerView } from './useRoom.js';
 import { CornerCheck, VoteDots } from './VoteParts.js';
 import { useShortcuts } from './shortcuts.js';
+import { useFormFactor } from './uiMode.js';
 
 interface Props {
   socket: Socket;
@@ -44,6 +45,9 @@ export const LIAR_CHAT_LABEL: Record<Exclude<LiarChatMode, null>, { badge: strin
 };
 
 const STEPS = ['설명', '토론', '투표', '변론', '결과'] as const;
+/** ★★★ R143 A — 마지막 5초 숫자 색(같이 하기 RULES.TIMER_URGENT_MS 와 같은 값 · 모든 판 머리 시계 같게) */
+const URGENT_SEC = 5;
+
 function stepOf(ph: LiarView['phase']): number {
   if (ph === 'assign' || ph === 'describe' || ph === 'spotlight') return 0;
   if (ph === 'discuss') return 1;
@@ -56,6 +60,8 @@ const SUB: Partial<Record<LiarView['phase'], string>> = { revote: '다시 투표
 type Pop = { who: string; mode: 'spot' | 'see' | 'vote' } | null;
 
 export default function LiarStage({ socket, view, players, myAccountId, serverNow, mobile = false }: Props) {
+  // ★★★ R143 F — 태블릿 가로(판 열 폭 700 안팎)는 PC 꼴: 7명 이상이어도 닉네임을 보인다
+  const tabLand = useFormFactor() === 'tablet-land';
   const [, tick] = useState(0);
   useEffect(() => {
     const iv = setInterval(() => tick((n) => n + 1), 200);
@@ -64,8 +70,6 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
   const ph = view.phase;
   const now = serverNow();
   const left = Math.max(0, Math.ceil((view.phaseEndsAt - now) / 1000));
-  const total = Math.max(1, view.phaseEndsAt - view.phaseStartedAt);
-  const frac = Math.max(0, Math.min(1, (view.phaseEndsAt - now) / total));
   const pl = (id: string | null) => (id ? (players.find((p) => p.accountId === id) ?? null) : null);
   const nameOf = (id: string | null) => pl(id)?.nickname ?? (id ? '나간 사람' : '');
   const colorOf = (id: string | null) => `var(--p${pl(id)?.colorIndex ?? 0})`;
@@ -203,7 +207,7 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
     );
 
   // ── 설명 표(설명 · 토론 · 투표 — 같은 표 · 투표 때는 칸을 눌러 사람 창 → 투표하기)
-  const many = mobile && view.order.length >= 7;
+  const many = mobile && !tabLand && view.order.length >= 7;
   const table = (
     <ol className={['liar-table', mobile ? 'm' : 'pc', many ? 'many' : ''].filter(Boolean).join(' ')} data-liar-table={view.order.length} style={{ '--liar-rows': Math.ceil(view.order.length / 2) } as React.CSSProperties}>
       {view.order.map((a, i) => {
@@ -476,11 +480,9 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
         )}
         {(SUB[ph] || (view.revote && isVote) || lapSub) && <span className="chip liar-sub" data-liar-sub>{SUB[ph] ?? (lapSub || '다시 투표')}</span>}
         <span className="mg-spacer" />
-        {ph === 'reveal' ? <NextDots total={NEXT_DOTS} lit={dotsLeft(view.phaseEndsAt - now)} label={`${left}초 후 넘어가요`} className="liar-left" /> : <span className="mono liar-left" data-liar-left>{left}초</span>}
+        {ph === 'reveal' ? <NextDots total={NEXT_DOTS} lit={dotsLeft(view.phaseEndsAt - now)} label={`${left}초 후 넘어가요`} className="liar-left" /> : <span className={`mono liar-left${left <= URGENT_SEC && left > 0 ? ' urgent' : ''}`} data-liar-left>{left}초</span>}
       </header>
-      <div className="circle-bar liar-timebar" aria-hidden="true">
-        <span style={{ width: `${frac * 100}%` }} />
-      </div>
+      {/* ★★★ R143 A — 남은 시간은 머리 줄 숫자 하나(줄어드는 막대 뺌 · 모든 게임 같게) */}
       {ph !== 'assign' && keyband}
       <div className="liar-body">{body}</div>
       {showNotice && (

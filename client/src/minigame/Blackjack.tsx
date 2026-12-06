@@ -163,9 +163,6 @@ export function BlackjackPlay({ socket, view, serverNow, mobile, nameOf, myAccou
   return (
     // ★ PC 카드 높이 식이 빼는 펠트 아래 몫(단추 줄 + 다른 사람 상태 줄 — PC 한 줄에 셋 꼴 · R141 재기: 8 · 10명이면 3줄이라 한 줄로 잡으면 채팅이 5줄로 줄었다)
     <div className="quiz-stage bj-stage" data-bj-stage style={{ ['--bj-below' as string]: below }}>
-      <div className="circle-bar" aria-hidden="true">
-        <span style={{ width: `${left * 100}%` }} />
-      </div>
       <Felt
         feltRef={feltRef}
         n={hand.length}
@@ -239,8 +236,6 @@ export function BlackjackResult({ view, myAccountId, nameOf }: { view: MinigameV
   return (
     // ★ PC 카드 높이 식이 빼는 펠트 아래 몫(다른 사람 줄 — 3줄까지 · 넘으면 그 칸 안에서 스크롤)
     <div className="quiz-stage bj-stage bj-result" data-bj-result style={{ ['--bj-below' as string]: kept?.below ?? `${rows.length > 0 ? Math.min(3, rows.length) * 34 + 8 : 0}px` }}>
-      {/* 판의 시간 막대 자리(펠트가 판과 같은 자리에 오게) */}
-      <div className="circle-bar bj-bar-ghost" aria-hidden="true" />
       <Felt
         height={kept?.h}
         n={Math.max(dealer.length, myHand?.length ?? 0)}

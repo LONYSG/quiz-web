@@ -68,9 +68,6 @@ export function OxPick({ socket, view, serverNow, mobile }: Props) {
   });
   return (
     <div className="quiz-stage ox-stage">
-      <div className="circle-bar" aria-hidden="true">
-        <span style={{ width: `${t.left * 100}%` }} />
-      </div>
       <p className="ox-statement no-copy" data-ox-statement>
         {p.category ? <span className="badge choice-cat">{String(p.category)}</span> : null} {String(p.statement ?? '')}
       </p>

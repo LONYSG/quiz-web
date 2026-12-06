@@ -28,9 +28,6 @@ export default function QuizNumber({ socket, view, serverNow }: Props) {
 
   return (
     <div className={`quiz-stage quiz-${view.key}`}>
-      <div className="circle-bar" aria-hidden="true">
-        <span style={{ width: `${left * 100}%` }} />
-      </div>
       <SeenBadge view={view} />
       {view.key === 'price' && (
         <div className="quiz-q">

@@ -23,15 +23,7 @@ interface Props {
 
 export const twemoji = (code: string) => `/emoji/${code}.svg`;
 
-function TimeBar({ view, t0, now }: { view: MinigameView; t0: number | null; now: number }) {
-  const playMs = view.round?.playMs ?? 10000;
-  const left = t0 !== null ? Math.max(0, 1 - (now - t0) / playMs) : 1;
-  return (
-    <div className="circle-bar" aria-hidden="true">
-      <span style={{ width: `${left * 100}%` }} />
-    </div>
-  );
-}
+// ★★★ R143 A — 판 안 시간 막대(TimeBar)는 뺐다: 남은 초는 판 머리 숫자(MinigameStage PLAY_CLOCK_HEAD)
 
 // ── 소수파 게임
 export function MinorityPick({ socket, view, serverNow, mobile }: Props) {
@@ -66,7 +58,6 @@ export function MinorityPick({ socket, view, serverNow, mobile }: Props) {
   });
   return (
     <div className="quiz-stage minority-stage">
-      <TimeBar view={view} t0={t0} now={now} />
       <p className="which-stem">가장 적게 고를 것 같은 숫자는?</p>
       <div className="minority-cards" role="group" aria-label="숫자 고르기" data-choices={n} style={{ '--n': n } as CSSProperties}>
         {choices.map((n) => (
@@ -137,7 +128,6 @@ export function OddOneGrid({ socket, view, serverNow, mobile }: Props) {
   };
   return (
     <div className={`quiz-stage oddone-stage${mobile ? ' m' : ''}`}>
-      <TimeBar view={view} t0={t0} now={now} />
       {!imgReady && playing && <p className="oddone-wait dim">준비 중…</p>}
       <div className="oddone-grid" style={{ gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))`, visibility: imgReady && oddKnown ? 'visible' : 'hidden' }} data-size={size} data-ready={imgReady ? '1' : '0'} role="grid" aria-label="그림 격자">
         {Array.from({ length: size * size }, (_, i) => (

@@ -172,7 +172,7 @@ export default function DrawKing({ socket, king, players, myAccountId, serverNow
           <strong className="king-title">최고의 그림은?</strong>
         </span>
         <span className="draw-head-r">
-          <span className="mono draw-left" data-draw-left={left}>
+          <span className={`mono draw-left${left <= 5 && left > 0 ? ' urgent' : ''}`} data-draw-left={left}>
             {left}
             <small>초</small>
           </span>

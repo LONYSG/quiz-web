@@ -28,9 +28,6 @@ export default function PhotoYear({ socket, view, serverNow, mobile }: Props) {
   const max = Number(p.max ?? new Date().getFullYear());
   return (
     <div className={`quiz-stage photo-stage photoyear-stage${mobile ? ' m' : ''}`}>
-      <div className="circle-bar" aria-hidden="true">
-        <span style={{ width: `${left * 100}%` }} />
-      </div>
       <SeenBadge view={view} />
       <div className="photo-frame" data-mode="plain">
         <QuizImage imageId={p.imageId as string | null} dims={dimsOf(p, p.imageId as string | null)} alt="찍은 해를 맞힐 사진" dummy={String(p.dummyShape ?? 'box')} className="photo-img" />

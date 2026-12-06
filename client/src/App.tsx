@@ -41,6 +41,8 @@ import { usePopup } from './popup.js';
 import { LoaderCircle } from 'lucide-react';
 import Lobby from './Lobby.js';
 import Prefs from './Prefs.js';
+import RotateAsk from './RotateAsk.js';
+import { isLateSkipVote } from './lateVote.js';
 import Toast, { type ToastContent } from './Toast.js';
 import { errorMessage, fetchMe, logout, type Account } from './api.js';
 import { forgetMine, warmMine } from './mine.js';
@@ -306,6 +308,8 @@ export default function App() {
   //     화면 종류와 무관하게 이 한 곳만 지나간다.
   useEffect(() => {
     if (!room.error) return;
+    // ★★★ R143 B — 늦게 닿은 넘기기 표("지금은 할 수 없습니다") — 이미 넘어간 문제라 알릴 것이 없다(lateVote.ts)
+    if (isLateSkipVote(room.error.code)) return;
     // ★ R117 — 잠긴 방은 숫자판 창이 말한다(room.lockRequired) — 위 알림을 겹쳐 띄우지 않는다
     if (siteInfo().gongbang && ['ROOM_LOCKED', 'WRONG_PASSWORD', 'PASSWORD_LOCKED'].includes(room.error.code)) {
       setPendingRoomId(null);
@@ -735,6 +739,8 @@ export default function App() {
           ★ 화면 고정(fixed)이므로 문서 흐름에서의 위치는 의미가 없다.
             그래도 여기 두는 이유는 "표시 경로가 한 곳" 임을 코드로 드러내기 위함이다. */}
       <Toast content={notice} onDismiss={dismissToast} />
+      {/* ★★★ R143 E — 휴대폰 가로 = 세로로 돌려 달라는 화면(#root 밖에 붙음 · 게임은 뒤에서 그대로) */}
+      <RotateAsk />
       {/* ★★★ R138 J — 끊겨 있는 동안 화면 위 얇은 띠(새 색 없음 · 붙으면 사라짐) */}
       {offline && account && (
         <div className="reconnect-bar" role="status" aria-live="polite" data-reconnect>

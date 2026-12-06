@@ -85,6 +85,8 @@ const PLAY = {
   blackjack: () => null,
   tap: TapRush,
 } as const;
+/** ★★★ R143 A — 판 진행 중 남은 시간을 판 안 막대로 보이던 게임 → 머리 줄 숫자로(막대는 뺐다). 각도 · 원 · 사진 맞히기는 지시 ④ 로 막대 그대로 · 케이크 · 균형 · 반응 · 타자 · 게이지는 시계 막대가 없었다 */
+const PLAY_CLOCK_HEAD = new Set<string>(['order', 'many', 'unique', 'ox', 'price', 'estimate', 'which', 'photoyear', 'minority', 'oddone', 'blackjack', 'tap']);
 const R053_KEYS = new Set(['minority', 'oddone', 'gauge', 'tap']);
 const QUIZ_KEYS = new Set(['price', 'photo', 'estimate', 'which', 'photoyear']);
 /** 진행 중 "n / m명 …" 의 말 */
@@ -197,7 +199,12 @@ export default function MinigameStage({ socket, view, players, myAccountId, isHo
         )}
         {view.spectating && <span className="badge off">구경 중</span>}
         <span className="mg-spacer" />
-        {(view.phase === 'intro' || view.phase === 'rules' || view.phase === 'ready') && <span className="mg-left mono">{leftSec}초</span>}
+        {/* ★★★ R143 A — 판 진행(play) 중에도 남은 초는 머리 줄 숫자 하나(판 안 시간 막대는 뺐다 · 각도 맞추기 · 완벽한 원 · 사진 맞히기는 지시 ④ — 막대 그대로) */}
+        {(view.phase === 'intro' || view.phase === 'rules' || view.phase === 'ready' || (view.phase === 'play' && PLAY_CLOCK_HEAD.has(view.key))) && (
+          <span className={`mg-left mono${view.phase === 'play' && leftSec <= 5 && leftSec > 0 ? ' urgent' : ''}`} data-mg-left={leftSec}>
+            {leftSec}초
+          </span>
+        )}
         {/* ★★★ R138 G — 결과 단계(다음으로 곧 넘어감) = 점 부품(같이 하기 정답 공개와 같은 꼴) */}
         {(view.phase === 'roundResult' || view.phase === 'final') && <NextDots total={NEXT_DOTS} lit={dotsLeft(view.phaseEndsAt - serverNow())} label={`${leftSec}초 후 넘어가요`} className="mg-left" />}
         {/* ★ R067 (D-299) — 수집 기준 날짜: 머리줄 맨 끝 · 준비 · 판 · 정답 공개 내내 같은 자리 */}

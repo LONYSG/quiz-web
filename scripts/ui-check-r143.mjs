@@ -6,7 +6,7 @@
 // =============================================================================
 import { existsSync, mkdirSync, writeFileSync, appendFileSync } from 'node:fs';
 import path from 'node:path';
-import { ENVS, closeAll, kb, kbDown, kbUp, openPage, resize, rotate, scene, sceneCheck, sceneLine, shot, signUpApi, writeTable } from './ui-check-pw.mjs';
+import { ENVS, closeAll, kb, kbDown, kbUp, openPage, pairOf, resize, rotate, scene, sceneCheck, sceneLine, shot, signUpApi, writeTable } from './ui-check-pw.mjs';
 import { sockBot } from './ui-check-r139.mjs';
 import { presentAt, presentLine } from './ui-check-present.mjs';
 import { ALIGN_JS } from './ui-check-align.mjs';
@@ -134,6 +134,8 @@ export const LAYOUT_JS = `JSON.stringify((() => {
     page: se.scrollHeight <= innerHeight + 1 && se.scrollWidth <= innerWidth + 1 ? 0 : Math.max(se.scrollHeight - innerHeight, se.scrollWidth - innerWidth),
     kbOpen: document.documentElement.classList.contains('kb-open'),
     fit: !!document.querySelector('.room.kb-fit'),
+    // 잘림 — 판 카드 안 필수 덩어리(머리 줄 · 도구 줄 · 그림판 · 힌트 줄)가 카드 밖 · 보이는 영역 밖으로
+    cut: (() => { const card = q('.center-main > .card'); if (!card) return []; const cr = card.getBoundingClientRect(); return [...card.querySelectorAll('.draw-head, .draw-toolrow, .draw-wrap, .q-head, .q-text, .liar-head, .mg-head')].filter(vis).filter((e) => { const r = e.getBoundingClientRect(); return r.bottom > cr.bottom + 1 || r.top < cr.top - 1 || r.bottom > vb + 1 || r.top < vt - 1; }).map((e) => String(e.className).split(' ')[0]); })(),
   };
 })())`;
 const layout = async (P) => JSON.parse(await P.evaluate(LAYOUT_JS));
@@ -207,6 +209,18 @@ async function partKb(ctx) {
           continue;
         }
         const bases = { [P.envName]: await layout(P) };
+        // 회전한 방향의 기준 = 그 방향으로 **바로 연** 같은 장면(다른 방 · 같은 인원 · 같은 역할) — 같은 사람이 새로고침하면 그리는 차례 · 설명 차례가 넘어간다(게임 규칙)
+        const pairEnv = pairOf(env);
+        if (pairEnv) {
+          try {
+            const r2 = await rig(ctx, { kind, n: sc === 'liar-me' ? 4 : 3, engine, env: pairEnv, tag: 'kq' });
+            if (await goScene(ctx, r2, sc)) bases[pairEnv] = await layout(r2.P);
+            await r2.close();
+          } catch (e) {
+            console.log(`  [kb] 기준 방 못 엶 ${pairEnv} ${sc}: ${e.message}`);
+          }
+        }
+        const turnScene = sc === 'drawer' || sc === 'liar-me';
         // 퀴즈 · 방 대기 카드는 글 높이(힌트가 열리면 자람) — 판 자리 비교는 가로(x · 폭)와 입력칸 자리만 · 그림판 · 라이어 표는 위치 · 크기 전부
         const keys = sc === 'quiz' || sc === 'lobby' ? ['x', 'w'] : ['x', 'y', 'w', 'h'];
         const name = `${engine}-${env}-${sc}`;
@@ -217,12 +231,12 @@ async function partKb(ctx) {
           ['키보드 내림(입력칸 밖 누름)', async () => kbDown(P), { kbOpen: false, back: true }],
           ['다시 올림', async () => kbUp(P), { kbOpen: true }],
           ['내림(키보드 단추 · 초점 남음)', async () => kbDown(P, { keepFocus: true }), { kbOpen: false, back: true }],
-          ['회전', async () => { await P.evaluate('document.activeElement?.blur()'); await rotate(P); }, { kbOpen: false, back: true, rotated: true }],
+          ['회전', async () => { await P.evaluate('document.activeElement?.blur()'); await rotate(P); }, { kbOpen: false, back: true }],
           ['회전한 채 올림', async () => kbUp(P), { kbOpen: true }],
           ['올린 채 되돌려 회전', async () => rotate(P), { kbOpen: true }],
           ['내림(초점 남음)', async () => kbDown(P, { keepFocus: true }), { kbOpen: false, back: true }],
           ['하드웨어 키보드(초점만 · 높이 그대로)', async () => { await P.evaluate("document.querySelector('[data-chat-input]')?.focus()"); await kb(P, 0, 0); }, { kbOpen: false, back: true }],
-          ['다시 접속(새로고침)', async () => { await P.evaluate('document.activeElement?.blur()'); await kb(P, 0, 0); await reopen(); }, { kbOpen: false, back: true }],
+          ...(turnScene ? [] : [['다시 접속(새로고침)', async () => { await P.evaluate('document.activeElement?.blur()'); await kb(P, 0, 0); await reopen(); }, { kbOpen: false, back: true }]]),
         ];
         for (let si = 0; si < steps.length; si += 1) {
           const [label, run, exp] = steps[si];
@@ -230,19 +244,14 @@ async function partKb(ctx) {
           await sleep(500);
           const chk = await sceneCheck(P, expect);
           const m = await layout(P);
-          if (exp.rotated && !bases[P.envName]) {
-            // 그 방향의 기준 = 그 방향으로 바로 연 판(같은 맥락에서 새로고침해 잰 값) — 잰 뒤 회전 직후 상태로 되돌릴 수 없으니 이 줄은 "회전 → 바로 연 판"을 대 본다
-            await reopen();
-            bases[P.envName] = await layout(P);
-          }
           const ref = bases[P.envName];
           const dd = same(m.board, ref?.board, keys);
           const kbOk = m.kbOpen === exp.kbOpen;
           const inOk = exp.kbOpen ? m.inputIn && m.inputHit && m.sendIn !== false : m.inputIn !== false;
           const backOk = exp.back ? dd.ok : true;
           const rv = m.reveal && m.boardIn ? same(m.reveal, m.boardIn) : null;
-          const ok = kbOk && inOk && backOk && m.page === 0;
-          rows.push(`| ${engine} | ${P.envName} | ${sc} | ${label} | ${chk.ok ? '✓' : '✗ ' + chk.diff.join(' ')} | ${m.kbOpen ? '○' : '×'}${kbOk ? '' : ' ✗'} | ${m.input ? (m.inputIn ? '✓' : `✗ 입력칸 ${Math.round(m.input.y)}~${Math.round(m.input.y + m.input.h)} / 보이는 ${m.vv.join('~')}`) + (m.inputHit === false ? ' 가려짐' : '') : '입력칸 없음'} | ${exp.back ? (dd.ok ? '✓' : `✗ ${dd.d}px (${fmtBox(m.board)} ↔ ${fmtBox(ref?.board)})`) : fmtBox(m.board)} | ${rv ? (rv.ok ? '✓ 같음' : `✗ ${rv.d}px (${fmtBox(m.reveal)})`) : '—'} | ${m.page ? '✗ ' + m.page : '0'} | ${chk.ok ? (ok ? '통과' : '실패') : '미측정'} |`);
+          const ok = kbOk && inOk && backOk && m.page === 0 && !m.cut.length;
+          rows.push(`| ${engine} | ${P.envName} | ${sc} | ${label} | ${chk.ok ? '✓' : '✗ ' + chk.diff.join(' ')} | ${m.kbOpen ? '○' : '×'}${kbOk ? '' : ' ✗'} | ${m.input ? (m.inputIn ? '✓' : `✗ 입력칸 ${Math.round(m.input.y)}~${Math.round(m.input.y + m.input.h)} / 보이는 ${m.vv.join('~')}`) + (m.inputHit === false ? ' 가려짐' : '') : '입력칸 없음'} | ${exp.back ? (dd.ok ? '✓' : `✗ ${dd.d}px (${fmtBox(m.board)} ↔ ${fmtBox(ref?.board)})`) : fmtBox(m.board)} | ${rv ? (rv.ok ? '✓ 같음' : `✗ ${rv.d}px (${fmtBox(m.reveal)})`) : '—'} | ${m.page ? '✗ ' + m.page : '0'}${m.cut.length ? ' · 잘림 ' + m.cut.join(',') : ''} | ${chk.ok ? (ok ? '통과' : '실패') : '미측정'} |`);
           if (chk.ok && !ok) fails.push(`${engine}/${P.envName}/${sc} ${label}`);
           if (!chk.ok) fails.push(`${engine}/${P.envName}/${sc} ${label} 미측정(${chk.diff.join(' ')})`);
           if (!/하드웨어|접속/.test(label)) await shot(P, sdir(ROOT), `kb-${name}-${si + 1}`);

@@ -12924,3 +12924,170 @@ button.dir-row:hover::before, button.dir-row:hover + button.dir-row::before, but
 .result-card .draw-king-line .draw-king-label { font-size: 0.85rem; }
 /* E3 (사진) — 키보드가 뜬 좁은 그림판에서 안내 말풍선이 "정답이 들어간 말…"로 잘렸다 → 안내 말풍선은 줄을 바꾼다(두 줄까지) */
 .draw-bubble.sys { white-space: normal; overflow: visible; text-overflow: clip; word-break: keep-all; overflow-wrap: anywhere; }
+
+/* =============================================================================
+   ★★★ R143 E (찬종 12-06 · docs/27 §1) — 휴대폰 가로 = "세로로 돌려 주세요" 화면(RotateAsk.tsx · uiMode detectForm 'phone-land')
+   화면 가득 · 기존 토큰(바탕 --page · 글 --text · 강조 --accent · 간격 --gap-block) · 새 색 · 새 꼴 없음.
+   뒤 화면(#root)은 그려진 채 숨긴다(display none — 화면 스크롤 0 · 게임 연결 · 시간 · 소리는 그대로) · 세로로 돌리면 바로 보인다.
+   ============================================================================= */
+.rotate-ask { display: none; }
+html.phone-land,
+html.phone-land body { overflow: hidden; }
+html.phone-land #root { display: none; }
+html.phone-land .rotate-ask {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap-block);
+  padding: var(--pad-card);
+  background: var(--page);
+  background-color: var(--surface);
+  color: var(--text);
+  text-align: center;
+}
+.rotate-ask-phone {
+  display: inline-flex;
+  color: var(--accent);
+  font-size: 44px;
+  animation: rotate-ask-turn 2.4s var(--win-ease) infinite;
+}
+.rotate-ask-phone svg { width: 1em; height: 1em; }
+.rotate-ask-text {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+@keyframes rotate-ask-turn {
+  0%, 20% { transform: rotate(-90deg); }
+  50%, 100% { transform: rotate(0deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rotate-ask-phone { animation: none; }
+}
+
+/* =============================================================================
+   ★★★ R143 F (찬종 12-06 · docs/27 §1) — 태블릿 가로 = 판 왼쪽 · 채팅 오른쪽 두 열(html.tab-land · uiMode detectForm 'tablet-land')
+   · 위 막대 · 참여자는 휴대폰 꼴(☰ · 사람 수 단추) 그대로 — PC 의 참여자 칸(seats)은 두지 않는다(휴대폰 규칙이 숨김)
+   · 방은 화면 높이에 묶고(화면 스크롤 0) · 왼쪽 = 판(퀴즈 문제 카드 · 캐치 그림판 · 라이어 표 · 미니게임 판 · 결과 · 방 대기) · 오른쪽 = 채팅 기록 + 입력칸
+   · 열 비율: PC 캐치(판 옆 채팅 · R140 B)와 같이 채팅 칸 최대 420 — 태블릿 폭(1024~1180)에서 판이 넓게 남도록 폭의 34%(최소 300)
+   · 키보드가 오면(kb-fit — 방이 보이는 영역에 맞춰짐) 채팅 열의 입력칸이 키보드 바로 위 · 판은 남은 높이에 맞춰 줄어듦(그림판은 정사각 그대로 · DrawStage)
+   · 캐치 휴대폰 말풍선(채팅 기록을 그림판 위에 띄우던 것)은 채팅 기록이 옆에 보이므로 끈다(DrawStage — tablet-land)
+   ============================================================================= */
+html.tab-land { --tab-chat-w: clamp(300px, 34vw, 420px); }
+html.tab-land .room:not(.kb-fit) {
+  height: calc(100dvh - 18px);
+  min-height: 0;
+}
+html.tab-land .room .stage {
+  flex: 1 1 0;
+  min-height: 0;
+}
+html.tab-land .room .stage > .center {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: var(--gap-block);
+}
+html.tab-land .room .stage > .center > .center-main {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+html.tab-land .room .stage > .center > .center-main > .card {
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+/* 판이 화면을 채우는 게임(캐치 · 미니게임 · 라이어)은 판 카드가 남는 높이 전부 */
+html.tab-land .room[data-state='DRAW'] .stage > .center > .center-main > .draw-card,
+html.tab-land .room[data-state='MINIGAME'] .stage > .center > .center-main > .mg-card,
+html.tab-land .room[data-state='LIAR'] .stage > .center > .center-main > .liar-card {
+  flex: 1 1 0;
+}
+html.tab-land .room[data-state='DRAW'] .stage > .center > .center-main > .draw-card { overflow: hidden; }
+html.tab-land .room .stage > .center > .chat-card {
+  flex: 0 0 var(--tab-chat-w);
+  width: var(--tab-chat-w);
+  min-width: 0;
+  min-height: 0;
+  max-height: none;
+  display: flex;
+  flex-direction: column;
+}
+html.tab-land .room .stage > .center > .chat-card .chat-wrap {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: none;
+}
+html.tab-land .room .stage > .center > .chat-card .chat-log {
+  flex: 1 1 0;
+  height: auto;
+  min-height: 0;
+  visibility: visible;
+}
+/* 키보드: 방이 보이는 영역에 맞춰진 동안도 두 열 그대로 · 채팅 기록은 남는 만큼(입력칸이 키보드 바로 위) */
+html.tab-land .room.kb-fit .stage > .center { flex-direction: row; }
+html.tab-land .room.kb-fit .stage > .center > .chat-card { flex: 0 0 var(--tab-chat-w); }
+
+/* =============================================================================
+   ★★★ R143 G · D (찬종 12-06 아이패드 사진 3 · 4 · 6) — 캐치 정답 알림 칸 = 그림판과 같은 자리 · 같은 크기 · 큰 화면에서는 그림도 크게
+   ① 원인(잰 값 · tmp/r143/before-kb.md "정답 알림 ↔ 그림판" 2~3px): 알림 칸은 그림판 테두리 **안쪽**(inset 0)에 제 테두리(2px)를 또 그렸다 —
+     그림판 테두리(1.5px)와 알림 테두리가 겹쳐 두 겹 · 칸이 그림판보다 한 테두리만큼 작다. → 알림 동안 그림판 테두리를 분홍으로 바꾸고 알림 칸은 테두리 없이 그 안을 채운다.
+   ② 그림이 칸 폭의 34% 로 묶여(사진 4 · 세로 아이패드 그림판 705 → 그림 240) 넓은 칸 안이 텅 비었다 → 그림 = 칸 높이에서 글 줄(약 230px)을 뺀 만큼(최대 폭 70%) —
+     휴대폰(그림판 330)에서는 옛 크기 그대로(≈ 110) · 태블릿 세로(705)에서 ≈ 470 · PC(560)에서 ≈ 330.
+   ============================================================================= */
+.draw-wrap:has(> .draw-reveal-pane) { border-color: var(--accent-2, #f9a8d4); }
+.draw-reveal-pane { border: 0; }
+.draw-reveal-img { width: auto; height: clamp(72px, calc(100% - 232px), 70%); max-width: 70%; }
+
+/* =============================================================================
+   ★★★ R143 A (찬종 12-06 "공간을 더 적게 차지하는 방식으로 해. 통일시켜.") — 판 남은 시간 = 머리 줄 숫자 하나(모든 게임)
+   줄어드는 막대(퀴즈 · 혼자 하기 · 노래 · 라이어 · 미니게임 판 안)는 뺐다. 마지막 5초 색은 같이 하기 숫자(.q-timer.urgent)의 꼴을 따른다 —
+   알약이 없는 숫자(캐치 · 그림왕 · 라이어 · 미니게임)는 같은 색(--bad) · 같은 뜀(pulse)만.
+   ============================================================================= */
+.draw-left.urgent,
+.liar-left.urgent,
+.mg-left.urgent {
+  color: var(--bad);
+  animation: pulse 1s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .draw-left.urgent,
+  .liar-left.urgent,
+  .mg-left.urgent { animation: none; }
+}
+
+/* =============================================================================
+   ★★★ R143 D ③ (찬종 12-06 아이패드 사진 1 · 5 — 키보드를 올리면 입력칸이 키보드 뒤)
+   원인(잰 값 · tmp/r143/before-kb.md · after1): 키보드가 뜬 동안 방 = 보이는 영역(.room.kb-fit { height: var(--vvh) } · R075)인데,
+   그 뒤에 온 판별 규칙 "방 = 화면 높이"(캐치 R138 O · 라이어 R139 · 미니게임 R134: .room[data-state] { height: calc(100dvh - 18px) } — 같은 우선순위 · 뒤 규칙이 이김)가
+   높이를 덮었다 → 방 위 끝은 보이는 영역에 붙는데 높이는 화면 전체 → 입력칸이 키보드 뒤(아이패드 미니 세로 1284 / 보이는 360~1003).
+   크롬 흉내(R141 B — 창 높이 자체를 줄임)에서는 100dvh 도 같이 줄어 안 드러났고, 사파리 · 새 크롬(창 높이 그대로 · visualViewport 만 줆)에서만 드러난다.
+   고침: 키보드가 뜬 동안의 방 높이는 판 종류와 상관없이 보이는 영역(우선순위를 판별 규칙보다 높게).
+   ============================================================================= */
+:where(.ui-mobile) .room.kb-fit[data-state] {
+  height: var(--vvh, 100dvh);
+  min-height: 0;
+}
+/* ★★★ R143 D ④ (사진 5 · 2 · 6 — 키보드가 뜨면 캐치 그림판이 작은 꼴로 굳음) — 원인(잰 값 after1 · 세로 그림판 122 / 보이는 643):
+   키보드 맞춤의 "카드는 남는 높이까지(flex 0 1 auto — 글 높이)" 규칙(R141 B)이 캐치 판 카드에도 걸려, 카드 높이는 그림판 크기로 · 그림판 크기는 카드 높이로
+   정해지는 고리가 됐다(DrawStage — 카드 안 남는 높이) → 처음 잰 작은 값에서 멈춤. 캐치 판 카드는 키보드가 떠도 남는 높이 전부를 받는다(그림판이 그 안에서 정사각으로 맞춤). */
+:where(.ui-mobile) .room.kb-fit[data-state='DRAW'] .center-main > .draw-card {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  --draw-min-gap: 4px;
+}

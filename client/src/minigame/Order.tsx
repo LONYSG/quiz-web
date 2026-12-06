@@ -56,9 +56,6 @@ export function OrderPick({ socket, view, serverNow, mobile }: Props) {
   const done = picked.length === cards.length && cards.length > 0;
   return (
     <div className="quiz-stage order-stage">
-      <div className="circle-bar" aria-hidden="true">
-        <span style={{ width: `${t.left * 100}%` }} />
-      </div>
       <p className="topic-title" data-topic={String(p.topic ?? '')}>
         <strong>{String(p.nameKo ?? '')}</strong>
         <span className="dim"> — 오래된 것부터 차례로 ({String(p.basis ?? '연도')}) </span>

@@ -490,7 +490,6 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
   useShortcuts([{ combo: SOLO_GIVEUP_KEY, fkey: null, label: '포기', when: active, run: pressGiveup, hideInList: true }]);
 
   const remain = q ? Math.max(0, q.endsAt - now) : 0;
-  const ratio = q ? Math.max(0, Math.min(1, remain / q.limitMs)) : 0;
   const urgent = active && remain <= 3000;
   const sec = Math.ceil(remain / 1000);
 
@@ -820,9 +819,7 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
                     )}
                   </div>
                 )}
-                <div className="q-timebar" aria-hidden="true">
-                  <div className={`q-timebar-fill${urgent ? ' urgent' : ''}`} style={{ transform: `scaleX(${ratio})` }} />
-                </div>
+                {/* ★★★ R143 A — 남은 시간은 머리 줄 숫자 하나(줄어드는 막대 뺌 · 같이 하기와 같게) */}
                 {/* ★★★ R139 1-A — 포기 = 같이 하기 넘기기 투표 자리(카드 맨 아래 줄 왼쪽) · 같은 부품 · 같은 아이콘 · 혼자라 표 동그라미 없음 */}
                 {active && (
                   <div className="action-bar q-foot solo-q-foot" data-q-foot="active">

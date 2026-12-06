@@ -36,6 +36,7 @@ import type { ChatView, QuestionView, ResolutionView, SkipView } from './useRoom
 import Icon from './Icon.js';
 import { Lock, PartyPopper, SkipForward, Undo2 } from 'lucide-react';
 import SkipButton from './SkipButton.js';
+import { markSkipVote } from './lateVote.js';
 import { VoteDots } from './VoteParts.js';
 import { SongAnswerInfo, SongPlay, useSongMusicQuiet } from './SongStage.js';
 import { euroParticle } from './josa.js';
@@ -195,32 +196,14 @@ export default function Question({
   const urgent = active && remainMs <= RULES.TIMER_WARN_MS;
 
   const sendSkipVote = (vote: boolean) => {
+    markSkipVote(); // ★★★ R143 B — 다른 사람 표로 이미 넘어간 뒤 닿으면 알림 띠를 띄우지 않는다(lateVote.ts)
     socket.emit('skip.vote', { vote, epoch: question.epoch });
   };
 
-  /** ★ 줄어드는 막대의 길이 (0~1). 문제 시간 30초 기준 */
-  /**
-   * ★★ R038 — 막대 = 남은 시간 ÷ **문제 시간(RULES.QUESTION_DURATION_MS)**.
-   *   ★ 옛 코드는 (endsAt − startedAt) 로 나눴다. 일시정지 뒤 재개하면 endsAt 이 미뤄지는데 startedAt 은 그대로라
-   *     분모가 커지고 → **막대가 남은 시간보다 짧게** 그려졌다 (R038 1장).
-   */
-  // ★ R096 — 노래는 곡 길이(30초)가 분모
+  // ★ R096 — 노래는 곡 길이(30초)가 분모(표지 공개 진행 — 놀이 부분 · 시계 막대가 아님)
   const durationMs = song?.durationMs ?? RULES.QUESTION_DURATION_MS;
-  const ratio = Math.max(0, Math.min(1, remainMs / durationMs));
   /** 마지막 5초 — 숫자가 빨갛게 뛴다 */
   const last5 = active && remainMs <= RULES.TIMER_URGENT_MS;
-  /**
-   * ★★ R038 — 막대 색을 **서서히** 바꾼다 (건우: "빨간색으로 자연스럽게 전환").
-   *   15→10초: 보라 → 주황 / 10→5초: 주황 → 빨강. 그 뒤는 빨강.
-   */
-  const toWarn = Math.max(0, Math.min(1, (RULES.TIMER_FADE_MS - remainMs) / (RULES.TIMER_FADE_MS - RULES.TIMER_WARN_MS)));
-  const toBad = Math.max(0, Math.min(1, (RULES.TIMER_WARN_MS - remainMs) / (RULES.TIMER_WARN_MS - RULES.TIMER_URGENT_MS)));
-  const barColor =
-    toBad > 0
-      ? `color-mix(in oklab, var(--bad) ${Math.round(toBad * 100)}%, var(--warn))`
-      : toWarn > 0
-        ? `color-mix(in oklab, var(--warn) ${Math.round(toWarn * 100)}%, var(--accent))`
-        : undefined;
   const winner =
     resolution?.reason === 'correct'
       ? players.find((p) => p.accountId === resolution.winnerAccountId) ?? null
@@ -278,15 +261,7 @@ export default function Question({
         <QuestionText text={question.text} />
       )}
 
-      {active && (
-        <div className="q-timebar" aria-hidden="true">
-          <div
-            className={`q-timebar-fill${last5 ? ' urgent' : ''}`}
-            data-ratio={ratio.toFixed(3)}
-            style={{ transform: `scaleX(${ratio})`, ...(barColor ? { background: barColor } : {}) }}
-          />
-        </div>
-      )}
+      {/* ★★★ R143 A (찬종 12-06 "공간을 더 적게 차지하는 방식으로 해. 통일시켜.") — 남은 시간은 머리 줄 숫자 하나 · 줄어드는 막대는 뺐다(그 높이는 판 · 채팅 칸으로) */}
 
       {/* ── ★★ R039 — 힌트 두 자리는 처음부터 **잠긴 칸**으로 보인다 (🔒 + 열리는 시점). 시간이 되면 열리며 내용이 나온다.
           ★ 건우: "힌트가 나타나기까지 비어 있어서 불균형해 보인다." → 빈 자리가 아니라 "곧 열릴 자리". 칸 높이는 같아 출렁이지 않는다.

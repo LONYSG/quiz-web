@@ -18,15 +18,7 @@ interface Props {
   mobile: boolean;
 }
 
-function Bar({ view, t0, now }: { view: MinigameView; t0: number | null; now: number }) {
-  const playMs = view.round?.playMs ?? 10000;
-  const left = t0 !== null ? Math.max(0, 1 - (now - t0) / playMs) : 1;
-  return (
-    <div className="circle-bar" aria-hidden="true">
-      <span style={{ width: `${left * 100}%` }} />
-    </div>
-  );
-}
+// ★★★ R143 A — 판 안 시간 막대(Bar)는 뺐다: 남은 초는 판 머리 숫자(MinigameStage PLAY_CLOCK_HEAD)
 
 // ── 연타 10초
 export function TapRush({ socket, view, serverNow, mobile }: Props) {
@@ -85,7 +77,6 @@ export function TapRush({ socket, view, serverNow, mobile }: Props) {
   });
   return (
     <div className="quiz-stage tap-stage">
-      <Bar view={view} t0={t0} now={now} />
       <p className="tap-count mono" data-count={n}>
         {n}
       </p>
