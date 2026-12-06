@@ -11988,7 +11988,7 @@ button.pop-back {
   height: clamp(120px, calc(100cqh - 260px), 300px);
 }
 /* ★★ R134 D-1 — 휴대폰에서 40px 아래로 남은 누르는 것(R133 ⑥ 목록 · docs/26 5절): 위 막대 단추 35 → 40 · 결과 "이번 판 문제" · 로그인 · 가입 아래 줄 */
-:where(.ui-mobile) :is(.room-tools > button, .gb-tools > button, .gb-tools > .social > #friends-btn, .room-tools > .social > #friends-btn, .room-tools > .gb-menu, .room-tools > .invite > button, .room-tools > .rename > button, .room-tools > .prefs > .prefs-toggle, .gb-head .room-title > .gb-back) {
+:where(.ui-mobile) :is(.room-tools > button, .gb-tools > button, .gb-tools > .social > #friends-btn, .room-tools > .social > #friends-btn, .room-tools > .gb-menu, .room-tools > .invite > button, .room-tools > .rename > button, .room-tools > .prefs > .prefs-toggle, .gb-head .room-title > .gb-back, .solo-head .room-title > .gb-back /* ★★★ R141 F — 혼자 하기 [뒤로]도(36×28 이었다) */) {
   /* docs/26 5절 = 높이 40 · 폭은 옛 2.3em(35) 그대로 — 폭까지 40 으로 하면 판 중 방장 막대에서 방 제목이 7.7자(R133 · R135 M-1 "방 제목 8자")
      옆 여백도 0.7em → 0.5em(높이가 5 커진 만큼 제목 자리를 지킨다) */
   height: 40px;
@@ -12025,6 +12025,8 @@ button.pop-back {
 @media (max-height: 620px) {
   :where(.ui-mobile) .room[data-state='GAME_RESULT'] :is(.room-tools > button, .room-tools > .social > #friends-btn, .room-tools > .gb-menu, .room-tools > .invite > button, .room-tools > .rename > button, .room-tools > .prefs > .prefs-toggle) {
     height: 2.3em;
+    /* ★★★ R141 F — 높이를 35 로 줄인 이 화면에서도 폭 = 높이(☰ 정원 · 40 폭이면 가로 타원이 됐다 — R141 F 재기 360×600 결과 40×35) */
+    min-width: 2.3em;
   }
 }
 /* ★★ R134 D-3 — "문제 모자람" 알림(두 문장 두 줄)이 뜬 방 대기는 가장 낮은 휴대폰에서 8px 넘쳤다(처음 잰 상태 · 코드 방 360×600)
