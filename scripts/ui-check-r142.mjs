@@ -346,7 +346,7 @@ async function partKing(ctx) {
       for (const b of bots) { b.emit('room.leave', {}); await sleep(200); }
       const ended = await H.waitFor("document.querySelector('.result-card .info')?.innerText.includes('사람이 모자라 게임이 끝났어요') === true", 8000).catch(() => false);
       record(`★★★ R142 E6 캐치 — 게임 중 혼자가 되면 즉시 결과("사람이 모자라 게임이 끝났어요")`, ended, '');
-      await at(ctx, H, '캐치 혼자 남아 끝', ['m360g', 'pc'], { root: '.result-card', checks: [] }, { shot: 'draw-e6-short' });
+      await at(ctx, H, '캐치 혼자 남아 끝', ['m360g', 'pc'], { root: '.result-card', checks: [{ k: 'A1', row: '.result-card ol > li', items: ':scope > *' }, { k: 'A2', rows: '.result-card ol > li', col: '.score', edge: 'right', name: '점수 오른쪽 끝' }] }, { shot: 'draw-e6-short' });
     }
     for (const b of bots) b.close();
     await H.close();
@@ -495,7 +495,7 @@ async function partLiar(ctx) {
         cueRows.push(`| ${n} | 토론 | ${zn} | ${c?.text ?? '—'} | ${c ? (c.lines <= 1 ? '✓' : `✗ ${c.lines}`) : '—'} | ${c?.cut ? '✗' : '0'} | ${c?.mid ?? '—'} | ${c?.overInput ? '✗' : '0'} | — |`);
       }
       await sleep(1600);
-      await at(ctx, H, `라이어 토론 ${n}명 ${laps}바퀴`, SIZES5, { root: '.liar-card', checks: [] }, { shot: `liar-discuss-${n}p-${laps}l`, shotSizes: ['m360s', 'm360g', 'pc'], extra: `JSON.stringify((() => { const card = document.querySelector('.liar-card').getBoundingClientRect(); const vb = document.querySelector('.liar-votebar')?.getBoundingClientRect(); const log = [...document.querySelectorAll('.chat-card:not([hidden]) .chat-log')].find((e) => e.getClientRects().length); return { below: vb ? Math.round(card.bottom - vb.bottom) : null, logH: log ? Math.round(log.getBoundingClientRect().height) : null }; })())` });
+      await at(ctx, H, `라이어 토론 ${n}명 ${laps}바퀴`, SIZES5, LIAR_VOTE_SPEC, { shot: `liar-discuss-${n}p-${laps}l`, shotSizes: ['m360s', 'm360g', 'pc'], extra: `JSON.stringify((() => { const card = document.querySelector('.liar-card').getBoundingClientRect(); const vb = document.querySelector('.liar-votebar')?.getBoundingClientRect(); const log = [...document.querySelectorAll('.chat-card:not([hidden]) .chat-log')].find((e) => e.getClientRects().length); return { below: vb ? Math.round(card.bottom - vb.bottom) : null, logH: log ? Math.round(log.getBoundingClientRect().height) : null }; })())` });
       // 사람 창(눌러 봄) — 두 바퀴 설명 둘 · F3 창 스크롤
       await touchDevice(H, 1280, 720, false);
       for (const zn of ['m360s', 'm360g', 'pc', 'lap']) {
@@ -573,7 +573,7 @@ async function partLiar(ctx) {
           cueRows.push(`| ${n} | 변론(나머지) | ${zn} | ${c?.text ?? '—'} | ${c ? (c.lines <= 1 ? '✓' : `✗ ${c.lines}`) : '—'} | ${c?.cut ? '✗' : '0'} | ${c?.mid ?? '—'} | ${c?.overInput ? '✗' : '0'} | — |`);
         }
         await sleep(1600);
-        await at(ctx, H, `라이어 변론 ${n}명`, ['m360s', 'pc'], { root: '.liar-card', checks: [] }, { shot: `liar-defense-${n}p-${laps}l` });
+        await at(ctx, H, `라이어 변론 ${n}명`, ['m360s', 'pc'], LIAR_VOTE_SPEC, { shot: `liar-defense-${n}p-${laps}l` });
         step();
         await waitPh('final', 8000);
         await sleep(150);
@@ -602,7 +602,7 @@ async function partLiar(ctx) {
         void keep;
         const ended = await H.waitFor("document.querySelector('.result-card .info')?.innerText.includes('사람이 모자라 게임이 끝났어요') === true", 8000).catch(() => false);
         record(`★★★ R142 F4 라이어 ${n}명 — 나가서 2명이 되면 즉시 결과("사람이 모자라 게임이 끝났어요")`, ended, '');
-        if (n === 6) await at(ctx, H, '라이어 2명 남아 끝', ['m360g', 'pc'], { root: '.result-card', checks: [] }, { shot: 'liar-f4-short' });
+        if (n === 6) await at(ctx, H, '라이어 2명 남아 끝', ['m360g', 'pc'], { root: '.result-card', checks: [{ k: 'A1', row: '.result-card ol > li', items: ':scope > *' }, { k: 'A2', rows: '.result-card ol > li', col: '.score', edge: 'right', name: '점수 오른쪽 끝' }] }, { shot: 'liar-f4-short' });
       }
       for (const b of bots) b.close();
       await H.close();

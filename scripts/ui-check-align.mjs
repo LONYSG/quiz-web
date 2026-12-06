@@ -166,6 +166,8 @@ export const ALIGN_JS = (spec) => `JSON.stringify((() => {
 /** 상태 하나를 재서 표 줄 · 실패 목록에 넣는다 */
 export async function alignAt(H, screen, size, spec, rows, bad) {
   const m = JSON.parse(await H.evaluate(ALIGN_JS(spec)));
+  // ★★★ R143 — 잰 것이 하나도 없으면(빈 스펙 · 표시 없음) 통과가 아니라 A0 실패(docs/30 §0 — R142 라이어 토론 · 변론 · 2명 끝 25줄이 잰 수 0 으로 ✓ 였다)
+  if (!m.n && !m.fails.length) m.fails.push({ k: 'A0', what: '잰 것 0', d: 0 });
   const by = {};
   for (const f of m.fails) by[f.k] = (by[f.k] ?? 0) + 1;
   const cell = (k) => (by[k] ? `✗${by[k]}` : '✓');
