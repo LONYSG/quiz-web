@@ -125,6 +125,8 @@ DB 쓰기: 허용(백업 뒤) / 불허          ← GEN · MAIN
 
 ### 5-1. MAIN
 
+- ★★★★ **검사 모델 = `docs/30-TEST-MODEL.md`(2026-12-06 · 찬종 "시간 오래 걸려도 되니까 제발 테스트 검증 잘 해봐" · gpt astra 와 같이 설계)** — 장면 확인 · 있다/보인다/쓸 수 있다 · 전이 · 두 엔진 · 화면 목록(매 판 전체) · `고치기 전 실패 → 고친 뒤 통과` 증거 · **화면을 바꾼 MAIN 판은 VERIFY 독립 판정을 통과해야 실 반영**. 아래 줄들과 겹치면 docs/30 이 앞선다.
+
 - **먼저 직전 보고서 → 브리핑 → 코드** 순으로 읽는다. 브리핑 속 사실은 코드·실측으로 확인한다.
 - **문제 데이터를 건드리지 않는다** (questions · question_answers · 힌트 · 분류 · `pipeline/` · `scripts/pipeline-*.mjs` · `docs/*-review.md`). DB 구조 변경은 MAIN 몫 — 고치기 전 `npm run db:backup`.
 - A → B → C 순서 · **단계마다 커밋** + 06-WORKLOG 체크박스.

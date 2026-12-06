@@ -3,6 +3,7 @@
 //     --brief  gpt 가 할 일 전체를 적은 md(부르는 창이 쓴다 · ai-talk 글이어도 된다)
 //     --out    gpt 가 쓸 수 있는 파일 전부(이것 말고는 쓰지 않는다 — 프롬프트에 박는다)
 //     --read   의견 묻기: 샌드박스 read-only · 답(마지막 메시지 전체)을 --out 첫 경로에 받는다
+//     --image  붙일 사진(쉼표로 여럿 · codex exec -i · 독립 사진 검수 docs/30)
 //     --effort low|medium|high(astra 는 주지 않으면 high · 12-06 찬종)
 //     --model  없으면 Codex 기본(~/.codex/config.toml) · astra = 상위 모델(아래 MODELS 표) · 그 밖의 값은 그대로 -m 으로
 //     --search 웹 검색 켜기(codex --search exec — --search 는 exec 앞 · 2026-11-27 재료 조사 시범)
@@ -62,10 +63,12 @@ function enqueue() {
   // ★ 12-06 찬종 "gpt astra 한테 맡겨 normal 이상으로 · sol 쓰지 말고" — --effort low|medium|high · astra 는 주지 않으면 high
   const effort = opt('--effort') || (model === 'astra' ? 'high' : '');
   const search = flag('--search');
+  // ★ 12-06 — 사진 붙이기(codex exec -i) · 독립 사진 검수(docs/30) — 쉼표로 여럿
+  const images = (opt('--image') || '').split(',').map((s) => s.trim()).filter(Boolean).map(rel);
   const label = (opt('--label') || path.basename(brief, path.extname(brief))).replace(/[^\p{L}\p{N}_-]+/gu, '-').slice(0, 40);
   const t = new Date();
   const id = `${local(t).replace(/[-:]/g, '').replace('T', '-').slice(0, 15)}${String(t.getMilliseconds()).padStart(3, '0')}-${label}`;
-  const job = { id, label, brief: rel(brief), out, read, model, effort, search, queuedAt: stamp() };
+  const job = { id, label, brief: rel(brief), out, read, model, effort, search, images, queuedAt: stamp() };
   writeJson(statusPath(id), { ...job, state: 'queued' });
   writeJson(`${QDIR}/${id}.json`, job);
   log(job, 'queued');
@@ -116,6 +119,7 @@ const runCodex = (job) => new Promise((resolve) => {
   const a = [...(job.search ? ['--search'] : []), 'exec', '-s', job.read ? 'read-only' : 'workspace-write', '--skip-git-repo-check', '-o', lastFile];
   if (job.model) a.push('-m', MODELS[job.model] || job.model);
   if (job.effort) a.push('-c', `model_reasoning_effort=${job.effort}`);
+  for (const f of job.images || []) a.push('-i', JSON.stringify(f));
   a.push('-');
   const p = spawn('codex', a, { shell: true, stdio: ['pipe', 'ignore', 'pipe'] });
   let err = '';
