@@ -108,7 +108,7 @@ describe('R142 F 라이어', () => {
     const r = begin(4);
     const liar = cur(r).liar;
     // R143 — 먼저 나가는 사람은 라이어가 아닌 사람(예전엔 order[1] — 4번에 1번 꼴로 라이어라, 둘째 나감이 헛돌아 시험이 흔들렸다)
-    r.players.delete(cur(r).order.find((id) => id !== liar)!);
+    r.players.delete(cur(r).order.find((id: string) => id !== liar)!);
     eng.checkLiar(r, Date.now());
     expect(r.finished).toBeUndefined();
     r.players.delete(liar);
