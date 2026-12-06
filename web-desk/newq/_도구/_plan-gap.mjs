@@ -1,11 +1,11 @@
 // web-desk/newq — 분야마다 모자란 난이도부터 채우는 조각 계획(2026-12-06 · 찬종 "단순히 난이도로 나눌게 아니라
 //   특정 분야에서 부족한 난이도를 먼저 채우는 느낌으로. 안 그러면 특정 카테고리만 어려운 게 몰리고 특정 카테고리는 쉬운 것만 몰릴 수도")
-//   node web-desk/newq/_도구/_plan-gap.mjs <조각 수> <첫 번호>   → 표(대분류 × 등급 지금 · 목표 · 모자람) + _plan-<첫>-<끝>.json
+//   node web-desk/newq/_도구/_plan-gap.mjs <조각 수> <첫 번호> [--skip _plan-151-175.json]   → 표(대분류 × 등급 지금 · 목표 · 모자람) + _plan-<첫>-<끝>.json
 //   목표 = 등급 1: 15 · 2: 25 · 3: 30 · 4: 20 · 5: 10%(찬종 · feedback-grade-distribution-target) — **대분류마다** 같은 목표.
 //   나누기: (대분류, 등급) 칸마다 모자람에 비례해 조각 수(가장 큰 나머지 방식). 수집 길은 등급 1 · 4 · 5 만
 //   (2 · 3 은 이미 목표보다 많다 — 넘친 것은 새로 모으지 않는 것으로만 줄인다).
 //   조각 안 두 소분류 = 그 대분류에서 그 등급이 가장 모자란 소분류 둘(같은 중분류 둘은 피함 · 이번 계획에서 이미 쓴 소분류는 뒤로).
-import { writeFileSync } from 'node:fs';
+import { writeFileSync, readFileSync } from 'node:fs';
 import { psql } from './_db.mjs';
 
 const N = +process.argv[2] || 25, FROM = +process.argv[3] || 151;
@@ -41,6 +41,9 @@ for (const c of cells) { c.q = (N * c.gap) / tot; c.k = Math.floor(c.q); }
 let rest = N - cells.reduce((a, c) => a + c.k, 0);
 for (const c of [...cells].sort((a, b) => (b.q - b.k) - (a.q - a.k))) { if (rest <= 0) break; c.k++; rest--; }
 const used = new Set();
+// --skip <앞 계획.json>[,…] : 앞 묶음이 이미 판 소분류(아직 DB 에 안 실려 모자람 수에 안 잡힌다)는 뒤로 돌린다
+const si = process.argv.indexOf('--skip');
+if (si > 0) for (const f of process.argv[si + 1].split(',')) for (const p of JSON.parse(readFileSync(new URL(f, import.meta.url), 'utf8'))) p.subs.forEach((k) => used.add(k));
 const plan = [];
 for (const c of [...cells].sort((a, b) => b.gap - a.gap)) {
   for (let j = 0; j < c.k; j++) {
