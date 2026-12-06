@@ -10,6 +10,13 @@
   "sel": ".q-timebar, .liar-timebar, .draw-timebar",
   "count": 0
  },
+ "clock2": {
+  "name": "판 안 두 번째 남은 초 숫자(R143 A 뒤 0)",
+  "sel": ".room .card *",
+  "ownText": "(^|— *)[0-9]+ *초$",
+  "not": ".q-timer, [data-draw-left], [data-liar-left], .mg-left, [data-mg-left], .next-dots, .chat-wrap, .paused",
+  "count": 0
+ },
  "rows": [
   {
    "id": "home",
@@ -454,6 +461,7 @@
     {
      "name": "카드",
      "sel": ".pc-card",
+     "fan": true,
      "min": 2,
      "size": {
       "min": 24

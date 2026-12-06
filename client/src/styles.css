@@ -13041,6 +13041,8 @@ html.tab-land .room .stage > .center > .chat-card .chat-log {
 /* 키보드: 방이 보이는 영역에 맞춰진 동안도 두 열 그대로 · 채팅 기록은 남는 만큼(입력칸이 키보드 바로 위) */
 html.tab-land .room.kb-fit .stage > .center { flex-direction: row; }
 html.tab-land .room.kb-fit .stage > .center > .chat-card { flex: 0 0 var(--tab-chat-w); }
+/* R143 F — 두 열이면 채팅 기록이 오른쪽에 늘 보인다 · 캐치 "채팅 전체" 단추는 같은 일을 두 번 하므로 뺀다(docs/29 #11) */
+html.tab-land #draw-chat-btn { display: none; }
 
 /* =============================================================================
    ★★★ R143 G · D (찬종 12-06 아이패드 사진 3 · 4 · 6) — 캐치 정답 알림 칸 = 그림판과 같은 자리 · 같은 크기 · 큰 화면에서는 그림도 크게

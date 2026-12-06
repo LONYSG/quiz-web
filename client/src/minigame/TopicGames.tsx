@@ -130,7 +130,7 @@ export function ManyTalk({ socket, view, serverNow, mobile }: Props) {
       <p className="topic-title" data-topic={String(p.topic ?? '')}>
         <strong>{String(p.nameKo ?? '')}</strong>
         <span className="dim"> — 최대한 많이! </span>
-        <span className="mono topic-left">{t.leftSec}초</span>
+        {/* ★★★ R143 A — 남은 초는 판 머리 숫자 하나(MinigameStage) · 여기 두 번째 숫자는 뺐다 */}
       </p>
       {/* ★ R088 (D-345 · 18 §9 scope) — 정답 범위 한 줄(없으면 안 보임) */}
       {p.scope ? <p className="topic-scope dim" data-topic-scope>{String(p.scope)}</p> : null}
@@ -281,7 +281,7 @@ export function UniquePick({ socket, view, serverNow, mobile }: Props) {
       <p className="topic-title" data-topic={String(p.topic ?? '')}>
         <strong>{String(p.nameKo ?? '')}</strong>
         <span className="dim"> — 남과 안 겹칠 답 여러 개! </span>
-        <span className="mono topic-left">{t.leftSec}초</span>
+        {/* ★★★ R143 A — 남은 초는 판 머리 숫자 하나(MinigameStage) · 여기 두 번째 숫자는 뺐다 */}
       </p>
       {/* ★ R088 (D-345 · 18 §9 scope) — 정답 범위 한 줄(없으면 안 보임) */}
       {p.scope ? <p className="topic-scope dim" data-topic-scope>{String(p.scope)}</p> : null}

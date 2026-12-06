@@ -87,8 +87,9 @@ export function OxPick({ socket, view, serverNow, mobile }: Props) {
           </button>
         ))}
       </div>
+      {/* ★★★ R143 A — 남은 초는 판 머리 숫자 하나 · 이 줄은 고르는 법만 */}
       <p className="quiz-num-help dim" data-ox-mine={mine === null ? '' : OX(mine)}>
-        {mine !== null ? `${OX(mine)} 골랐어요 — 바꿔도 돼요` : view.spectating ? '구경 중이에요' : mobile ? `${t.leftSec}초` : `O, X 키 또는 ← → — ${t.leftSec}초`}
+        {mine !== null ? `${OX(mine)} 골랐어요 — 바꿔도 돼요` : view.spectating ? '구경 중이에요' : mobile ? 'O · X 중 하나를 눌러요' : 'O, X 키 또는 ← →'}
       </p>
     </div>
   );

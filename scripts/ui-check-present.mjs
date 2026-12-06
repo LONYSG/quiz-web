@@ -44,13 +44,15 @@ export const PRESENT_JS = (spec) => `JSON.stringify((() => {
   const isLarge = (e) => { const cs = getComputedStyle(e); const fs = parseFloat(cs.fontSize); return fs >= 24 || (fs >= 18.66 && Number(cs.fontWeight) >= 700); };
   // 칸 안 스크롤 목록에서 지금 보이는 범위 밖에 있는 줄(스크롤로 닿음) — 가려짐 · 잘림이 아니다(docs/29 예외)
   const scrolledOut = (e) => { const b = R(e); for (let p = e.parentElement; p && p !== document.documentElement; p = p.parentElement) { const cs = getComputedStyle(p); if (/auto|scroll/.test(cs.overflowY + cs.overflowX) && (p.scrollHeight > p.clientHeight + 1 || p.scrollWidth > p.clientWidth + 1)) { const pb = R(p); return b.bottom > pb.bottom + 1 || b.top < pb.top - 1 || b.right > pb.right + 1 || b.left < pb.left - 1; } } return false; };
-  const hidBy = (e) => {
+  // fan: 펼친 카드 손(블랙잭) — 옆 카드에 덮이는 것은 그린 그대로다. 왼쪽 위 글자 자리(0.2,0.2)만 자기여야 한다.
+  const hidBy = (e, fan) => {
     const b = R(e);
     const pts = [[0.5, 0.5], [0.2, 0.2], [0.8, 0.2], [0.2, 0.8], [0.8, 0.8]].map(([fx, fy]) => [b.left + b.width * fx, b.top + b.height * fy]);
     const bad = [];
     for (const [x, y] of pts) {
       if (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) { bad.push('화면밖'); continue; }
       const t = document.elementFromPoint(x, y);
+      if (fan && t && !(x === pts[1][0] && y === pts[1][1])) { const o = t.closest(fan); if (o && o !== e && o.parentElement === e.parentElement) continue; }
       if (!t || !(t === e || e.contains(t) || t.contains(e))) bad.push(t ? (String(t.className || t.tagName).split(' ')[0]).slice(0, 24) : '없음');
     }
     return bad;
@@ -72,7 +74,9 @@ export const PRESENT_JS = (spec) => `JSON.stringify((() => {
   const items = [];
   let nf = 0;
   for (const it of spec.items || []) {
-    const all = [...document.querySelectorAll(it.sel)];
+    // ownText: 자기 글(자식 요소 글 빼고)이 이 식에 맞는 요소만 · not: 이 선택자 안쪽은 뺀다(R143 A — 판 안 두 번째 초 숫자)
+    const own = (e) => [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join('').trim();
+    const all = [...document.querySelectorAll(it.sel)].filter((e) => (!it.ownText || new RegExp(it.ownText).test(own(e))) && (!it.not || !e.closest(it.not)));
     const vis = all.filter(shown);
     const fails = [];
     const warns = [];
@@ -90,7 +94,7 @@ export const PRESENT_JS = (spec) => `JSON.stringify((() => {
       }
       if (it.solid) { const c = parse(getComputedStyle(e).backgroundColor); if (!c || c.a < 0.05) fails.push(tag + ' 바탕 없음'); }
       if (scrolledOut(e)) continue;
-      if (!it.noHit) { const h = hidBy(e); if (h.length >= 3) fails.push(tag + ' 가려짐(' + h.slice(0, 2).join(',') + ')'); }
+      if (!it.noHit) { const h = hidBy(e, it.fan ? it.sel : null); if (h.length >= 3) fails.push(tag + ' 가려짐(' + h.slice(0, 2).join(',') + ')'); }
       if (!it.noClip) { const c = clipOf(e); if (c) fails.push(tag + ' ' + c); }
       if (it.contrast) { const c = contrast(e); const need = it.contrast === true ? (isLarge(e) ? 3 : 4.5) : it.contrast; if (c !== null && c < need) (it.knownLow ? warns : fails).push(tag + ' 대비 ' + c + '<' + need + (it.knownLow ? ' (' + it.knownLow + ')' : '')); }
     }

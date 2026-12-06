@@ -106,10 +106,11 @@ describe('R142 F 라이어', () => {
 
   it('F4 도중에 방을 나가 2명이 되면 즉시 끝(사람이 모자라 …) · 3명이면 그대로', () => {
     const r = begin(4);
-    r.players.delete(cur(r).order[1]);
+    const liar = cur(r).liar;
+    // R143 — 먼저 나가는 사람은 라이어가 아닌 사람(예전엔 order[1] — 4번에 1번 꼴로 라이어라, 둘째 나감이 헛돌아 시험이 흔들렸다)
+    r.players.delete(cur(r).order.find((id) => id !== liar)!);
     eng.checkLiar(r, Date.now());
     expect(r.finished).toBeUndefined();
-    const liar = cur(r).liar;
     r.players.delete(liar);
     eng.checkLiar(r, Date.now());
     expect(r.finished).toEqual({ reason: 'no_questions', note: SHORT_HANDED_NOTE });
