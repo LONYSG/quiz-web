@@ -7,8 +7,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 const D = 'C:/work/quiz-web/';
 const H = D + 'web-desk/newq/';
-const psql = (sql) => execFileSync('psql', ['-h', 'localhost', '-p', '5434', '-U', 'quiz', '-d', 'quizweb', '-At', '-F', '\t'], {
-  input: sql, encoding: 'utf8', maxBuffer: 1 << 28, env: { ...process.env, PGPASSWORD: 'quizlocal', PGCLIENTENCODING: 'UTF8' } }).trim();
+import { psql } from './_db.mjs'; // ★ 12-06 실 DB(ssh) — 5434 는 11-30 사본
 const arg = (k) => { const i = process.argv.indexOf(k); return i < 0 ? null : (process.argv[i + 1] ?? ''); };
 
 const rows = psql(`select g.name_ko, m.name_ko, s.name_ko, q.is_active, q.display_answer

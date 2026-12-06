@@ -5,8 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 
 import { execFileSync } from 'node:child_process';
 const D = 'C:/work/quiz-web/';
 const H = D + 'web-desk/newq/';
-const psql = (sql) => execFileSync('psql', ['-h', 'localhost', '-p', '5434', '-U', 'quiz', '-d', 'quizweb', '-At', '-F', '\t'], {
-  input: sql, encoding: 'utf8', maxBuffer: 1 << 28, env: { ...process.env, PGPASSWORD: 'quizlocal', PGCLIENTENCODING: 'UTF8' } }).trim();
+import { psql } from './_db.mjs'; // ★ 12-06 실 DB(ssh) — 5434 는 11-30 사본
 
 // 1. 이미 있는 정답 — DB(활성 + 꺼짐) · 새재료-* · vstock · 영상 장부 · 앞 web 결과
 const rows = psql(`select q.id, q.is_active, q.display_answer, coalesce(string_agg(a.answer_text, '|'), '') from questions q
@@ -30,6 +29,7 @@ for (const [, a, f] of taken) { const k = a.trim(); if (!k) continue; const s = 
 const lines = [...byMain].sort((x, y) => x[0].localeCompare(y[0], 'ko')).map(([a, s]) => a);
 writeFileSync(H + '_있는정답.txt', `# 이미 게임에 있는 정답 ${lines.length}개 (${new Date().toISOString().slice(0, 10)} · 이 목록의 정답과 같은 대상은 재료로 만들지 않는다 · 다른 표기도 같은 대상이면 겹침)\n` + lines.join('\n') + '\n');
 
+if (process.argv.includes('--taken-only')) { console.log(`있는 정답 ${lines.length}줄(표기 ${taken.length}) · --taken-only 라 조각은 안 만듦`); process.exit(0); }
 // 2. 조각
 const MID = {};
 for (const l of readFileSync(D + 'data/pipeline/audit/g107-raw/categories.txt', 'utf8').split('\n').filter(Boolean)) {
