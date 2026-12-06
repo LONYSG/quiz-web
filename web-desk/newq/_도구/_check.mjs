@@ -87,7 +87,8 @@ for (const nn of args) {
     if (!MAJ.has(it.major)) why.push('대분류 이름 ' + it.major);
     else if (it.mid && !MID.has(`${it.major} > ${it.mid}`)) why.push('중분류 이름 ' + it.mid);
     const g = +it.gradeGuess;
-    if (j.grade && g !== +j.grade) why.push(`등급 ${j.grade} 조각인데 ${g}`);
+    // ★ 12-07 찬종 OK: 등급 5 조각에서 web 이 4 로 본 것은 살린다(등급 4 도 모자란다) — 3 이하만 뺀다. 그 밖의 조각은 그대로.
+    if (j.grade && g !== +j.grade && !(+j.grade === 5 && g === 4)) why.push(`등급 ${j.grade} 조각인데 ${g}`);
     if (!why.length) {
       const c = await quoteOk(it.core); qStat[c === true ? 'ok' : c === null ? 'closed' : 'bad']++;
       // v1.5(찬종 12-01 "너무 출처에 빡빡하게 하지 말고") — core 글자 대조가 틀려도 빼지 않는다: 표시만 하고 VERIFY 가 주소를 열어 뜻으로 본다. 막힌 사이트(나무위키 · 블로그)가 core 면 그대로 뺀다.
