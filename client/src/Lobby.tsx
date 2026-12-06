@@ -673,6 +673,36 @@ export default function Lobby({
    *   ★ 입력칸에 포커스가 있을 때(키보드가 올라온 동안)는 다시 재지 않는다 — 키보드 때문에 글자가 줄어들면 안 된다.
    */
   const roomRef = useRef<HTMLDivElement>(null);
+  // ★★★ R141 G — 판 카드(문제 카드) 높이를 기억해 둔다 → 일시정지 카드가 같은 높이로(판 화면에서 넘어올 때 틀이 안 튐 · 잰 값: 글 높이라 5~40px 달랐다)
+  //   끊겨서 새로고침으로 돌아오는 것이 보통 길이라(R015) 세션 저장소에도 둔다 — 같은 방 · 같은 화면 크기(폭 · 높이)일 때만 쓴다
+  const gameCardH = useRef(0);
+  const gameCardSize = useRef('');
+  const roomIdNow = snapshot.room.id;
+  useEffect(() => {
+    if (state !== 'QUESTION_ACTIVE' && state !== 'QUESTION_RESOLVED') return undefined;
+    const el = roomRef.current?.querySelector<HTMLElement>('.center-main > .question-card');
+    if (!el) return undefined;
+    const ro = new ResizeObserver(() => {
+      gameCardH.current = Math.round(el.getBoundingClientRect().height);
+      gameCardSize.current = `${window.innerWidth}x${window.innerHeight}`;
+      try {
+        sessionStorage.setItem('qw:gameCardH', JSON.stringify({ room: roomIdNow, w: window.innerWidth, vh: window.innerHeight, h: gameCardH.current }));
+      } catch {
+        /* 저장소 막힘 — 이 화면 안에서만 */
+      }
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [state, snapshot.question?.epoch, roomIdNow]);
+  const pausedCardH = (() => {
+    if (gameCardH.current > 0 && gameCardSize.current === `${window.innerWidth}x${window.innerHeight}`) return gameCardH.current;
+    try {
+      const v = JSON.parse(sessionStorage.getItem('qw:gameCardH') ?? 'null') as { room?: string; w?: number; vh?: number; h?: number } | null;
+      return v && v.room === roomIdNow && v.w === window.innerWidth && v.vh === window.innerHeight && typeof v.h === 'number' ? v.h : 0;
+    } catch {
+      return 0;
+    }
+  })();
   const ceremonyCount = ceremony.length;
   // ★ R055 — PC ↔ 모바일이 바뀌면 화면 부품이 다시 그려진 **뒤에** 다시 잰다(전에는 resize 순간 — 아직 PC 배치일 때 — 재고 끝나 360 폭에서 81px 넘쳤다)
   /** 키보드가 없을 때의 화면 높이 — 안드로이드는 키보드가 올라오면 innerHeight 가 줄어든다 */

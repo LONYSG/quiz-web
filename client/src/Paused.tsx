@@ -20,7 +20,7 @@ import { usePopup } from './popup.js';
 import Icon from './Icon.js';
 import Avatar from './Avatar.js';
 import { Pause, Play, Square } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import type { Socket } from 'socket.io-client';
 import type { PausedView, PlayerView } from './useRoom.js';
 
@@ -32,9 +32,11 @@ interface Props {
   /** ★ R141 — 누가 돌아왔나(connected) */
   players: PlayerView[];
   myAccountId: string;
+  /** ★ R141 — 멈추기 전 판 카드 높이(같은 높이로 · 0 이면 제 높이) */
+  cardH?: number;
 }
 
-export default function Paused({ socket, paused, serverNow, players, myAccountId }: Props) {
+export default function Paused({ socket, paused, serverNow, players, myAccountId, cardH = 0 }: Props) {
   /** ★ 방이 사라지기까지 남은 시간. 이것만 흐른다 */
   const [abandonInMs, setAbandonInMs] = useState(() => Math.max(0, paused.abandonAt - serverNow()));
 
@@ -60,9 +62,18 @@ export default function Paused({ socket, paused, serverNow, players, myAccountId
   /** ★ 멈춘 시점의 남은 시간. **고정값이다.** 흐르지 않는다 */
   const frozenSec = Math.ceil(paused.remainingMs / 1000);
   const back = players.filter((p) => p.connected).length;
+  // ★ R141 — 판 카드 높이를 받되 화면 전체 스크롤이 생기면 그만큼 덜 받는다(일시정지 때는 채팅 칸이 판 때보다 덜 줄어 1명 방 360×640 에서 4px 넘쳤다)
+  const [minH, setMinH] = useState(cardH);
+  useEffect(() => setMinH(cardH), [cardH]);
+  useLayoutEffect(() => {
+    if (minH <= 0) return;
+    const se = document.scrollingElement ?? document.documentElement;
+    const over = Math.ceil(se.scrollHeight - window.innerHeight);
+    if (over > 0) setMinH((h) => Math.max(0, h - over));
+  }, [minH]);
 
   return (
-    <section className="card paused-card" data-paused data-returned={`${paused.returned}/${paused.total}`}>
+    <section className="card paused-card" data-paused data-returned={`${paused.returned}/${paused.total}`} style={minH > 0 ? { minHeight: minH } : undefined}>
       <div className={`paused-hero${abandonSec <= 60 ? ' soon' : ''}`} role="timer" aria-label={`방이 사라지기까지 ${mm > 0 ? `${mm}분 ` : ''}${abandonSec % 60}초`}>
         <span className="paused-ico" aria-hidden="true">
           <Icon icon={Pause} />
