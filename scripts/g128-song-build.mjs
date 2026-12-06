@@ -81,8 +81,10 @@ for (const it of P.items) {
   const addA = (raw) => { const v = clean(raw); if (!v || C(v) === C(it.artist) || av.some((y) => C(y) === C(v)) || SPECIAL.test(v)) return; av.push(v); };
   for (const s of it.titleAlt) addT(s, 'web alt');
   addT(titleKo, 'titleKo');
-  addT(x.trackName, 'iTunes US');
-  for (const c of ['KR', 'JP']) if (pk.lookup?.[c]?.ok) addT(pk.lookup[c].trackName, `iTunes ${c}`);
+  // ★ G129(찬종 12-06 "번역은 빼고 소리나는 대로는 둠") — 한글 제목 곡이면 iTunes 의 영어 제목(번역일 수 있음)을 인정 답에 넣지 않는다 · 외국 곡 · J-pop 은 그대로 넓게
+  const hanTitle = /[가-힣]/.test(it.title);
+  if (!hanTitle || /[가-힣]/.test(x.trackName)) addT(x.trackName, 'iTunes US');
+  for (const c of ['KR', 'JP']) if (pk.lookup?.[c]?.ok && (!hanTitle || /[가-힣]/.test(pk.lookup[c].trackName))) addT(pk.lookup[c].trackName, `iTunes ${c}`);
   for (const s of ADD[n] ?? []) addT(s, 'GEN');
   for (const s of it.artistAlt) addA(s);
   addA(x.artistName);

@@ -42,6 +42,8 @@ const band = (g) => (g <= 2 ? 'easy' : g === 3 ? 'medium' : 'hard');
 const isNum = (s) => /^[\d\s.,-]+$/.test(s);
 // 찬종 12-03 — "빼지 말고 다 넣자" → 뺌 없음
 const SKIP = new Map([]);
+// G129 1부 3 — 질문 형태 게이트 오탐(명사 나열의 ㄴ 받침 "성인," · "소련,") — 설계 결정 · 이 두 key 만 예외(G113 꼴 · 다른 게이트 그대로)
+const FORM_OK = new Set(['n8281', 'n8329']);
 // 대표 정답 바꾸기 — n8370(V126 정답 표기 표) · 고침-12 의 n7963 · n8166(V125 정답 표기 표 · G127 에서 fix 라 못 한 둘)
 const MAIN = new Map([['n8370', '이중진자'], ['n7963', '초화산'], ['n8166', '테르미도르의 반동']]);
 // 설계가 더하는 인정 답 — 대표는 그대로 · 위키 꼴을 인정 답에(설계 결정 12-03)
@@ -203,7 +205,7 @@ function gateCard({ k, ans, variants, q, h, e, grade }) {
   const lc = lengthCheck(q); if (!lc.ok) fail.push(`④ 질문 ${lc.length}자 (적재 게이트)`);
   if (L(q) > 200) fail.push(`④ 질문 ${L(q)}자 > 200`);
   if (!/까요\?\s*$/.test(q)) fail.push('④ 질문 끝이 ~까요? 아님');
-  const fh = formHit(q); if (fh) fail.push(`④ 질문 형태 '${fh}'`);
+  const fh = formHit(q); if (fh && !FORM_OK.has(k)) fail.push(`④ 질문 형태 '${fh}'`);
   if (!(grade >= 1 && grade <= 5)) fail.push(`등급 ${grade}`);
   for (const tx of [q, e]) for (const aw of assertiveWords(tx)) warn.assert.push({ key: k, words: aw.words.join('·'), sentence: aw.sentence.slice(0, 70) });
   const vh = [ans, ...variants].filter((s) => VIDEO.has(key(s))); if (vh.length) fail.push(`⑥ 영상 정답과 겹침 ${vh.join('·')}`);
@@ -296,7 +298,7 @@ try {
       [id, 'gpt(Codex) 카드 · Claude V126 사실 확인',
         JSON.stringify({ v126: { verdict: r.verdict, set: p.set === 'A' ? 'newcards' : p.fixSet, blindAnswer: r.blindAnswer, blindClass: r.blindClass, add: r.add, claims: (r.claims ?? []).length, unopened: r.unopenedUsed?.length ? r.unopenedUsed : undefined }, material: `새재료-${p.chunk}`, key: p.key }),
         r.blindAnswer ?? null, r.blindClass === 'match' ? 'pass' : r.add ? 'ambiguous' : 'mismatch',
-        JSON.stringify({ round: 'g128' }), `${TAG} 새 카드 ${p.key} · 재료 ${src} · 사실 확인 V126 ok`]);
+        JSON.stringify({ round: 'g128' }), `${TAG} 새 카드 ${p.key} · 재료 ${src} · 사실 확인 V126 ok${FORM_OK.has(p.key) ? ' · G129 형태 게이트 오탐 예외(설계)' : ''}`]);
   }
   await c.query('commit');
 } catch (err) { await c.query('rollback'); console.error(`★ 되돌렸다 — ${err.message}`); await c.end(); process.exit(1); }
