@@ -1382,7 +1382,7 @@ export default function Lobby({
             )}
 
             {/* ── ★★ 일시정지 */}
-            {snapshot.paused && <Paused socket={socket} paused={snapshot.paused} serverNow={serverNow} players={snapshot.players} myAccountId={snapshot.me.accountId} />}
+            {snapshot.paused && <Paused socket={socket} paused={snapshot.paused} serverNow={serverNow} players={snapshot.players} myAccountId={snapshot.me.accountId} cardH={pausedCardH} />}
 
             {/* ── ★★ 결과 (순위 카드 하나) */}
             {snapshot.result && (
