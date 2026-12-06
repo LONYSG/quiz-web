@@ -8,7 +8,7 @@
 // ★ 연습 판(practice)은 세지 않는다.
 // =============================================================================
 
-import { GAME_TOPICS, MINIGAMES } from '@quiz/shared';
+import { GAME_TOPICS, MINIGAMES, RETIRED_MINIGAMES } from '@quiz/shared';
 import { query } from './pool.js';
 import { getPoints } from './points.js';
 
@@ -58,7 +58,7 @@ export async function getStats(accountId: string): Promise<Stats> {
       byTier: [1, 2, 3, 4, 5].map((g) => ({ tier: String(g), label: String(g), n: tierN(g) })),
       avgResponseMs: resp.rows[0]?.ms ? Number(resp.rows[0].ms) : null,
     },
-    minigames: MINIGAMES.map((m) => {
+    minigames: MINIGAMES.map((m): Stats['minigames'][number] => {
       const r = runMap.get(m.key);
       const b = bestMap.get(m.key);
       return {
@@ -71,7 +71,12 @@ export async function getStats(accountId: string): Promise<Stats> {
         better: m.better,
         accuracy: m.kind === 'quiz' && b && Number(b.total) > 0 ? Number(b.got) / Number(b.total) : null,
       };
-    }),
+    }).concat(
+      // ★★★ R141 — 지운 미니게임(빙고 · 노래 둘 · 객관식 · 빅맥 · 풍선 …)도 지난 기록이 있으면 "(끝남)" 이름으로 판 · 1위만(최고 기록은 없음) — 1위 합 = 업적 셈(지운 게임 1위도 셈)과 같다
+      Object.entries(RETIRED_MINIGAMES)
+        .filter(([k]) => Number(runMap.get(k)?.runs ?? 0) > 0)
+        .map(([k, v]) => ({ key: k, name: v.name, runs: Number(runMap.get(k)?.runs ?? 0), wins: Number(runMap.get(k)?.wins ?? 0), best: null, unit: '', better: 'high' as const, accuracy: null })),
+    ),
     points: { ...points, recent: spends.rows.map((s) => ({ amount: s.amount, reason: s.reason, at: s.created_at.toISOString() })) },
   };
 }
