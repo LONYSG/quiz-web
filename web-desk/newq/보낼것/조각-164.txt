@@ -1,0 +1,20 @@
+조각 164 — 새 문항 재료 10개(지시서대로 · chunk = "164") · ★ 새 방식: 소분류 두 칸만 판다
+- 길: 쉬움(등급 1) — 친구들 대부분이 들어 봤거나, 들으면 "아 그거!" 하는 것 · "lane": "easy" · "grade": 1
+- 칸(이 두 소분류에서만 · 반씩 비슷하게):
+  · 문화·예술 > 세계 영화 > 해외 드라마  (지금 게임에 25개)
+  · 문화·예술 > 팝·록 음악 > 1960~70년대  (지금 게임에 24개)
+- "major" = 칸의 첫 이름 · "mid" = 둘째 이름 · ★ "sub" = 셋째 이름(소분류)을 재료마다 더 적는다.
+- key: n9261 부터 차례로(n9261, n9262, …)
+- ★ 이 칸에 이미 있는 정답 — 이것과 같은 대상(다른 표기 · 영어 이름 포함)은 만들지 않는다. 프로젝트의 "_있는정답.txt"(전체 목록)도 그대로 피한다.
+  · 해외 드라마: CSI · X파일 · 그레이 아나토미 · 기묘한 이야기 · 닥터 후 · 데모고르곤 · 로스트 · 말괄량이 삐삐 · 바징가 · 브레이킹 배드 · 빅뱅 이론 · 셜록 · 셜록 · 왕좌의 게임 · 워킹 데드 · 워킹 데드 · 종이의 집 · 테디 · 폭스 리버 · 프렌즈 · 프렌즈 · 피벗 · 하이젠베르크 · 한자와 나오키 · 호도르
+  · 1960~70년대: Another Brick in the Wall · Hey Jude · Stairway to Heaven · 댄싱 퀸 · 돌리 파튼 · 디스코(꺼짐) · 디스코 · 마이 웨이 · 멜로트론 · 모타운(꺼짐) · 모타운 · 보헤미안 랩소디 · 브리티시 인베이전 · 사운드 오브 사일런스 · 소울 · 스크램블드 에그 · 스테잉 얼라이브 · 애비 로드 · 예스터데이 · 우드스톡 · 월 오브 사운드 · 이매진 · 지기 스타더스트 · 펑크 록 · 펑크 록(꺼짐) · 펫 사운즈(꺼짐) · 헤비메탈 · 호텔 캘리포니아
+- ★ 같은 꼴을 여럿 내지 않는다 — 예: "아카데미 ○○상" 다섯 · "○○선(배)" 넷처럼 이름만 바꾼 정답은 한 칸에 하나만(조각 67 에서 아카데미 상 다섯이 나왔다 · 문제가 다 비슷해진다).
+- ★ (12-01 새 규칙 · 지시서 v1.5) 널리 알려진 '설'(유래설 · 일화 · 속설 · 전해 오는 이야기)은 버리지 않는다 — story 줄에 "legend": true 를 붙여 낸다. 설 줄의 출처는 그 이야기가 실제로 돌고 있음을 보여 주는 페이지 하나면 된다(언론 칼럼 · 잡지 · 기관 · 회사 소개 글 · 블로그도 됨 · quote 는 연 페이지의 문장 그대로). 사실이 아니라고 밝혀진 설이면 그 사실도 한 줄 더(이쪽은 확실한 출처). core(질문이 물을 사실)와 정답은 지금처럼 확실한 출처로 잡고, 설을 core 로 삼지 않는다. 지어낸 이야기 · 살아 있는 사람에 대한 뜬소문은 설이 아니다.
+- ★ (12-01) 사람 이름은 정답으로 삼지 않는다 — 교과서에 나오거나 누구나 아는 사람(미켈란젤로 · 뉴턴 · 아인슈타인 · 마이클 잭슨 급)만 예외다. 사람이 재미있으면 그 사람이 만든 것 · 한 일 · 남긴 개념을 정답으로 잡는다.
+- 칸이 좁아도 기준은 그대로다: 어려운 것은 이름을 몰라도 "오~ 이런 개념이" 하는 배울 가치가 있는 것 — 자잘한 사람 이름 · 작은 지명 · 마니아만 아는 것은 내지 않는다. 쉬운 것은 정말 널리 아는 것만. 모자라면 10개를 못 채워도 된다.
+- ★★ 시범(새 방식): **아래 후보 목록에서 골라** 재료를 찾는다. 후보는 이미 게임에 있는 정답 · 대기 중인 재료와 기계로 대조해 같은 것을 지운 목록이다 — 새로 떠올려 겹치는지 대 보는 수고는 하지 않아도 된다.
+  · 기준(배울 가치 · 사람 이름 아님 · 출처가 잡히는 것)에 맞는 것만 고른다. 목록이 모두 마땅치 않으면 목록 밖에서 골라도 되지만, 그때는 _있는정답.txt 대조를 지금처럼 한다.
+  · "비슷한 이름 있음" 표시가 붙은 후보는 그 이름과 **같은 대상이면 버리고**, 다른 대상이면 써도 된다.
+  · 결과 JSON 맨 위 "dropped" 에 지금처럼 버린 수를 적고, 더해 "fromList": 목록에서 고른 수 · "offList": 목록 밖에서 고른 수 를 적는다.
+  · 해외 드라마 후보 38: 모던 패밀리 · 오피스 · 브루클린 나인-나인 · 굿 플레이스 · 테드 래소 · 섹스 앤 더 시티 · 길모어 걸스 · 웬즈데이(비슷한 이름 있음: 블랙 웬즈데이) · 하우스 오브 드래곤(비슷한 이름 있음: 하우스) · 위쳐 · 아바타: 아앙의 전설(비슷한 이름 있음: 아바타) · 닥터 하우스(비슷한 이름 있음: 하우스) · 굿 닥터 · 베터 콜 사울 · 프리즌 브레이크(비슷한 이름 있음: 브레이크) · 폴아웃 · 만달로리안 · 안도르 · 완다비전 · 문나이트(비슷한 이름 있음: 나이트) · 플래시(비슷한 이름 있음: 플래시오버) · 루시퍼 · 더 크라운 · 브리저튼 · 다운튼 애비 · 피키 블라인더스(비슷한 이름 있음: 키블라) · 퀸스 갬빗 · 뤼팽 · 다크 · 블랙 미러 · 퍼스트 러브 하츠코이 · 고독한 미식가 · 심야식당 · 고쿠센 · 상견니 · 진정령 · 멘탈리스트(비슷한 이름 있음: 리스트) · 스크럽스
+  · 1960~70년대 후보 49: Let It Be · Yellow Submarine · Here Comes the Sun · Come Together · My Sweet Lord · (I Can't Get No) Satisfaction · Paint It Black · Angie · My Generation · California Dreamin' · I Want to Hold Your Hand · Bridge over Troubled Water · The Boxer · Mr. Tambourine Man · Blowin' in the Wind · Like a Rolling Stone · House of the Rising Sun · Stand by Me · What a Wonderful World · Unchained Melody · Can't Help Falling in Love · Suspicious Minds · Respect · I Got You (I Feel Good) · We Will Rock You · We Are the Champions · Don't Stop Me Now · Somebody to Love · Desperado · Take It Easy · Whole Lotta Love · Smoke on the Water · Another Brick in the Wall, Part 2 · Wish You Were Here · Waterloo · How Deep Is Your Love · September · I Will Survive · Y.M.C.A. · Top of the World · (They Long to Be) Close to You · Piano Man · Rocket Man · Your Song · I Can See Clearly Now · Isn't She Lovely · Let the Sunshine In · Ain't No Mountain High Enough · Lean on Me
