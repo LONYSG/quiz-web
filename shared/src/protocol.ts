@@ -35,6 +35,9 @@ export type GameEndReason =
   | 'abandoned' // PAUSED 30분 초과 (Q-30 개정)
   | 'server_restart'; // 서버 프로세스 재시작으로 이어하기 불가 (R004 D-3)
 
+/** ★★★ R142 E6 · F4 — 게임 중 사람이 나가 최소 인원보다 적어져 끝낸 판의 결과 화면 한 줄(캐치마인드 혼자 · 라이어 2명) */
+export const SHORT_HANDED_NOTE = '사람이 모자라 게임이 끝났어요';
+
 /** 문제가 끝난 사유. aborted는 정답을 공개하지 않고 중단된 경우다. */
 export type QuestionResolution = 'correct' | 'timeout' | 'skip_vote' | 'host_skip' | 'aborted';
 

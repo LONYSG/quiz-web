@@ -75,12 +75,10 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
   // ── 알림(키워드 거부 · 늦은 표) — 카드 아래 한 줄(본인에게만)
   const [notice, setNotice] = useState<{ text: string; at: number } | null>(null);
   useEffect(() => {
-    const on = (p: { message: string }) => setNotice({ text: p.message, at: Date.now() });
+    // ★★★ R142 E3 — 키워드가 든 글의 거부 안내는 채팅 칸의 안내 줄로(useRoom · 캐치마인드와 같은 길) — 여기는 늦은 표만
     const onRejected = (p: { reason?: string }) => p?.reason === 'not_now' && setNotice({ text: '표가 늦게 도착했어요', at: Date.now() });
-    socket.on('liar.chatRejected', on);
     socket.on('liar.rejected', onRejected);
     return () => {
-      socket.off('liar.chatRejected', on);
       socket.off('liar.rejected', onRejected);
     };
   }, [socket]);
@@ -118,7 +116,7 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
 
   // 내 차례 알림(소리 · 진동) — 설명 · 변론 · 맞히기
   const mode = me ? liarChatMode(view, me) : null;
-  const modeKey = mode ? `${view.round}:${ph}:${view.bout}` : '';
+  const modeKey = mode ? `${view.round}:${ph}:${view.bout}:${view.lap ?? 1}` : '';
   const lastMode = useRef('');
   useEffect(() => {
     if (!modeKey || lastMode.current === modeKey) return;
@@ -131,6 +129,20 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
     }
   }, [modeKey]);
 
+  // ── ★★★ R142 F1 (찬종 12-06 "투표 때 알림이 없어서 놓친다") — 단계가 바뀌면 판 가운데에 한 줄(1.5초 · 누르면 닫힘 · 입력을 막지 않음)
+  const cue = phaseCue(view, me, nameOf);
+  const cueKey = cue ? `${view.round}:${ph}:${view.bout}:${view.lap ?? 1}:${view.turn ?? ''}` : '';
+  const [cueShown, setCueShown] = useState<{ key: string; text: string; at: number } | null>(null);
+  const lastCue = useRef('');
+  useEffect(() => {
+    if (!cueKey || !cue || lastCue.current === cueKey) return undefined;
+    lastCue.current = cueKey;
+    setCueShown({ key: cueKey, text: cue.text, at: Date.now() });
+    if (cue.sound) sfx(cue.sound);
+    const t = window.setTimeout(() => setCueShown((c) => (c?.key === cueKey ? null : c)), LIAR_CUE_MS);
+    return () => window.clearTimeout(t);
+  }, [cueKey]); // eslint-disable-line react-hooks/exhaustive-deps
+
   // [토론 끝] · Alt+S(넘기기와 같은 단축키 · 다른 그림)
   const discussToggle = () => me && ph === 'discuss' && socket.emit('liar.discussEnd', { on: !view.myDiscussDone });
   useShortcuts([{ combo: 'Alt+S', fkey: null, label: '토론 끝', when: ph === 'discuss' && !!me, run: discussToggle, hideInList: true }]);
@@ -138,6 +150,8 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
   const sayOf = (a: string) => view.says.filter((s) => s.accountId === a && s.kind === 'say');
   const defenseOf = (a: string, bout = view.bout) => view.says.filter((s) => s.accountId === a && s.kind === 'defense' && s.bout === bout);
   const isVote = ph === 'vote' || ph === 'revote';
+  // ★★★ R142 F5 — 두 바퀴 판의 설명 단계는 몇 바퀴째인지 단계 딱지에(한 바퀴 판은 없음)
+  const lapSub = (view.laps ?? 1) > 1 && (ph === 'describe' || ph === 'spotlight') ? `${view.lap ?? 1}바퀴` : '';
   const showNotice = notice && Date.now() - notice.at < 3000;
 
   // ── 키워드 띠
@@ -192,7 +206,7 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
         const voteDisabled = isVote && (mine || !me);
         const picked = isVote && view.myVote === a;
         return (
-          <li key={a}>
+          <li key={a} className={isVote ? 'vote' : undefined}>
             <button
               type="button"
               className={['liar-cell', turn ? 'turn' : '', mine ? 'mine' : '', picked ? 'picked' : '', isVote && !picked && view.myVote ? 'other' : ''].filter(Boolean).join(' ')}
@@ -232,6 +246,15 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
               </span>
               <CornerCheck on={picked} />
             </button>
+            {/* ★★★ R142 F2 (찬종 고름 "줄마다 [찍기] 단추 + 색 바뀜") — 투표 단계에만 · 나 · 구경꾼은 같은 폭의 빈 자리(줄 정렬이 무너지지 않게) */}
+            {isVote &&
+              (voteDisabled ? (
+                <span className="liar-pick-slot" aria-hidden="true" data-col="pick" />
+              ) : (
+                <button type="button" className={picked ? 'liar-pick-btn picked' : 'liar-pick-btn'} data-liar-pick={a} data-col="pick" aria-pressed={picked} aria-label={`${nameOf(a)} 찍기`} onClick={() => setPop({ who: a, mode: 'vote' })}>
+                  찍기
+                </button>
+              ))}
           </li>
         );
       })}
@@ -443,7 +466,7 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
             ))}
           </ol>
         )}
-        {(SUB[ph] || (view.revote && isVote)) && <span className="chip liar-sub" data-liar-sub>{SUB[ph] ?? '다시 투표'}</span>}
+        {(SUB[ph] || (view.revote && isVote) || lapSub) && <span className="chip liar-sub" data-liar-sub>{SUB[ph] ?? (lapSub || '다시 투표')}</span>}
         <span className="mg-spacer" />
         {ph === 'reveal' ? <NextDots total={5} lit={Math.min(5, left)} label={`${left}초 후 넘어가요`} className="liar-left" /> : <span className="mono liar-left" data-liar-left>{left}초</span>}
       </header>
@@ -477,6 +500,23 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
         />
       )}
       {ph === 'tie' && view.tie && <TiePop tie={view.tie} nameOf={nameOf} colorOf={colorOf} />}
+      {cueShown && !pop && ph !== 'tie' && (
+        <div className="liar-cue-wrap" aria-hidden="false">
+          <p
+            className="liar-cue"
+            role="status"
+            data-liar-cue={ph}
+            key={cueShown.key}
+            onPointerDown={(e) => {
+              // 누르면 바로 닫힘 — 채팅 칸 커서 · 휴대폰 키보드는 그대로(포커스를 가져가지 않는다)
+              e.preventDefault();
+              setCueShown(null);
+            }}
+          >
+            {cueShown.text}
+          </p>
+        </div>
+      )}
     </section>
   );
 }
@@ -603,3 +643,37 @@ function TiePop({ tie, nameOf, colorOf }: { tie: NonNullable<LiarView['tie']>; n
   );
 }
 
+
+/** ★★★ R142 F1 — 단계 알림 팝업이 보이는 시간 */
+export const LIAR_CUE_MS = 1500;
+
+/**
+ * ★★★ R142 F1 — 단계마다 "지금 뭘 하나" 한 줄(줄바꿈 없음 · 360×600 한 줄 · 가운뎃점 없음) · 소리는 기존 소리 중 이 단계에 아직 소리가 없는 것만.
+ *   spotlight(사람 창 2초) · tie(동점 창) · assign(큰 키워드) · reveal(결과)은 따로 창이 있어 알림 없음.
+ */
+export function phaseCue(view: LiarView, me: string | null, nameOf: (id: string | null) => string): { text: string; sound: Parameters<typeof sfx>[0] | null } | null {
+  const ph = view.phase;
+  switch (ph) {
+    case 'describe':
+      if (view.turn && view.turn === me) return { text: '내 차례! 설명하세요', sound: null };
+      return view.turn ? { text: `${nameOf(view.turn)} 님 설명 차례`, sound: null } : null;
+    case 'discuss':
+      return { text: '누가 라이어일까요? 토론하세요', sound: 'hint' };
+    case 'vote':
+      return { text: me ? '라이어를 찍으세요!' : '라이어 투표 중', sound: null };
+    case 'revote':
+      return { text: me ? '한 번 더 찍으세요!' : '다시 투표 중', sound: 'go' };
+    case 'defense':
+      return { text: view.accused === me ? '변론하세요!' : '변론을 들어 보세요', sound: null };
+    case 'final':
+      return { text: view.accused === me ? '죽일까 살릴까 투표 중' : me ? '죽일까요, 살릴까요?' : '죽일까 살릴까 투표 중', sound: 'go' };
+    case 'guess':
+      return { text: view.amLiar ? '키워드를 맞혀 보세요!' : '라이어가 키워드를 맞히는 중', sound: null };
+    case 'appeal':
+      return view.amLiar ? { text: '이의제기할까요?', sound: 'hint' } : null;
+    case 'appealVote':
+      return { text: view.amLiar || !me ? '이의제기 투표 중' : '라이어의 답, 인정할까요?', sound: 'go' };
+    default:
+      return null;
+  }
+}

@@ -76,6 +76,7 @@ import {
   BJ_PLAY_MS,
   BJ_RESULT_MS,
   BJ_START_CARDS,
+  BJ_ROUNDS,
   bjDealerPlay,
   bjDeck,
   bjIsBlackjack,
@@ -772,18 +773,21 @@ const blackjack: MinigameDef = {
   key: 'blackjack',
   info: minigameInfo('blackjack'),
   buildRounds(seed, ctx) {
-    const deck = bjDeck(seed);
-    let ptr = 0;
-    const take = () => deck[ptr++]!;
-    const dealer = [take(), take()];
-    const hands: Record<string, BjCard[]> = {};
-    const status: Record<string, BjStatus> = {};
-    // ★★★ R141 — 내 카드 1장으로 시작(둘째 장부터 내가 뽑는다 · 블랙잭은 첫 [한 장 더]에서) · 판 위 안내 줄(rule)은 없앰
-    for (const a of ctx.participants) {
-      hands[a] = Array.from({ length: BJ_START_CARDS }, take);
-      status[a] = 'playing';
-    }
-    return [{ itemKey: 'blackjack-1', params: { dealerUp: dealer[0], status }, secret: { deck, ptr, dealer, hands } satisfies BjSecret, playMs: BJ_PLAY_MS, resultMs: BJ_RESULT_MS, seed }];
+    // ★★★ R142 D7 (찬종 12-06 "1판 하지 말고 3라운드까지는") — 한 게임 = BJ_ROUNDS 판 · 판마다 새 덱(시드 + 판 번호) · 점수는 판 합
+    return Array.from({ length: BJ_ROUNDS }, (_, i) => {
+      const deck = bjDeck(seed + i);
+      let ptr = 0;
+      const take = () => deck[ptr++]!;
+      const dealer = [take(), take()];
+      const hands: Record<string, BjCard[]> = {};
+      const status: Record<string, BjStatus> = {};
+      // ★★★ R141 — 내 카드 1장으로 시작(둘째 장부터 내가 뽑는다 · 블랙잭은 첫 [한 장 더]에서) · 판 위 안내 줄(rule)은 없앰
+      for (const a of ctx.participants) {
+        hands[a] = Array.from({ length: BJ_START_CARDS }, take);
+        status[a] = 'playing';
+      }
+      return { itemKey: `blackjack-${i + 1}`, params: { dealerUp: dealer[0], status }, secret: { deck, ptr, dealer, hands } satisfies BjSecret, playMs: BJ_PLAY_MS, resultMs: BJ_RESULT_MS, seed: seed + i };
+    });
   },
   privateFor(spec, accountId) {
     const hand = bjSecretOf(spec).hands[accountId];

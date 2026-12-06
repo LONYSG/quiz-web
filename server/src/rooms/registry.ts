@@ -67,6 +67,8 @@ export const DEFAULT_SETTINGS: RoomSettings = {
   teamMode: false,
   // ★ R088 (D-345) — 라이어 모드 기본형
   liarMode: 'basic',
+  // ★★★ R142 F5 — 설명 바퀴 1
+  liarLaps: 1,
   // ★ R090 — 제시어 주제 기본(null = optIn 아닌 세트 전부)
   liarTopics: null,
   drawTopics: null,

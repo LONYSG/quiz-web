@@ -106,7 +106,7 @@ import { emojiAllowedOn, emojiIdOfChar, isEmojiId, isSpecialEmoji, ownedEmojiIds
 import { broadcastSystem } from '../rooms/systemChat.js';
 import type { Room } from '../rooms/types.js';
 import { currentSeq, nextSeq } from '../seq.js';
-import { liarAppeal, liarAppealVote, liarChatGate, liarDiscussEnd, liarFinal, liarTestNextLiar, liarTestStep, liarVote } from '../liar/engine.js';
+import { liarAppeal, liarAppealVote, liarChatGate, liarDiscussEnd, liarFinal, liarTestFirstSpeaker, liarTestNextLiar, liarTestStep, liarVote } from '../liar/engine.js';
 import { noteSongFail } from '../song/mode.js';
 import { friendGate, hiddenFor, publicClosed, siteOf } from '../site.js';
 import { drawChatGate, drawClear, drawFill, drawGiveUp, drawHint, drawKingVote, drawTestLongWord, drawTestNextDrawer, drawTestStep, drawRedo, drawReroll, drawStroke, drawUndo, rerollCostNow, rerollTicket } from '../draw/engine.js';
@@ -837,6 +837,8 @@ function registerRoomHandlers(socket: Socket): void {
         mode: 'minigameOnly' in payload && !('mode' in payload) ? undefined : room.settings.mode,
         // ★ R088 — 라이어 모드도 보낸 것만
         liarMode: room.settings.liarMode,
+        // ★ R142 F5 — 설명 바퀴도 보낸 것만
+        liarLaps: room.settings.liarLaps,
         // ★ R090 — 제시어 주제도 보낸 것만
         liarTopics: room.settings.liarTopics,
         drawTopics: room.settings.drawTopics,
@@ -1293,6 +1295,8 @@ function registerRoomHandlers(socket: Socket): void {
     onRoom(socket, 'draw.testLongWord', { requireHost: true, allowedStates: ['DRAW'] }, ({ room }) => drawTestLongWord(room));
     onRoom<{ target: string }>(socket, 'draw.testNextDrawer', { requireHost: true, allowedStates: ['DRAW'], parse: (raw) => { const t = parseString(parseObject(raw)?.target, 1, 32); return t === null ? null : { target: t }; } }, ({ room, payload }) => drawTestNextDrawer(room, payload.target));
     onRoom<{ target: string }>(socket, 'liar.testNextLiar', { requireHost: true, allowedStates: ['LIAR'], parse: (raw) => { const t = parseString(parseObject(raw)?.target, 1, 32); return t === null ? null : { target: t }; } }, ({ room, payload }) => liarTestNextLiar(room, payload.target));
+    // ★★★ R142 C — 검사 서버: 다음 판 설명 순서 맨 앞(내 설명 차례를 확실히 만난다)
+    onRoom<{ target: string }>(socket, 'liar.testFirstSpeaker', { requireHost: true, allowedStates: ['LIAR'], parse: (raw) => { const t = parseString(parseObject(raw)?.target, 1, 32); return t === null ? null : { target: t }; } }, ({ room, payload }) => liarTestFirstSpeaker(room, payload.target));
     onRoom(socket, 'minigame.testStep', { requireHost: true, allowedStates: ['MINIGAME'] }, ({ room }) => {
       testStepMinigame(room);
     });

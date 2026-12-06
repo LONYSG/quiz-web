@@ -50,7 +50,7 @@ interface Props {
   myAccountId: string;
   serverNow: () => number;
   /** ★★★ R139 2-D — 휴대폰: 그림판 모서리에 겹쳐 뜨는 새 채팅(맞히는 사람 4줄 · 그리는 사람 3줄 · 4초 뒤 0.4초 옅어짐) */
-  bubbles?: { id: string; nickname: string; colorIndex: number; text: string; at: number }[];
+  bubbles?: { id: string; nickname: string; colorIndex: number; text: string; at: number; local?: boolean }[];
   /** 말풍선을 누르면 지난 채팅 창(Lobby 💬 창) */
   onBubbles?: () => void;
 }
@@ -111,11 +111,12 @@ export default function DrawStage(props: Props) {
  *   옛 꼴은 그릴 때마다 animationDelay 를 "4초 − 지난 시간"으로 다시 넣었다 — 이미 돌고 있는 애니메이션은 시작 시각이 그대로라
  *   다시 그릴 때마다 옅어짐이 앞당겨져(지난 시간이 두 번 빠짐) 4초가 아니라 약 2초 만에 옅어졌다.
  */
-function DrawBubble({ b }: { b: { id: string; nickname: string; colorIndex: number; text: string; at: number } }) {
+function DrawBubble({ b }: { b: { id: string; nickname: string; colorIndex: number; text: string; at: number; local?: boolean } }) {
   const [delay] = useState(() => Math.max(0, 4000 - (Date.now() - b.at)));
+  // ★★★ R142 E3 — 보낸 사람에게만 보이는 안내(정답이 든 말 거부)는 시스템 글 꼴(이름 없음)
   return (
-    <span className="draw-bubble" style={{ animationDelay: `${delay}ms` }}>
-      <b style={{ color: `var(--p${b.colorIndex})` }}>{b.nickname}</b> {b.text}
+    <span className={b.local ? 'draw-bubble sys' : 'draw-bubble'} data-draw-bubble-local={b.local ? '1' : undefined} style={{ animationDelay: `${delay}ms` }}>
+      {!b.local && <b style={{ color: `var(--p${b.colorIndex})` }}>{b.nickname}</b>} {b.text}
     </span>
   );
 }
@@ -810,7 +811,8 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
         onClick={onReroll}
       >
         <Icon icon={RefreshCw} />
-        <span className="draw-reroll-cost">{rerollCost > 0 ? `${rerollCost}P` : '무료'}</span>
+        {/* ★★★ R142 E5 (찬종 12-06 "무료는 문구 빼고 포인트부터") — 첫 번(무료)은 아이콘만 · 3P 부터 보이는 색 딱지 */}
+        {rerollCost > 0 && <span className="draw-reroll-cost" data-draw-reroll-cost>{`${rerollCost}P`}</span>}
       </button>
       {shake > 0 && Date.now() - shake < 1500 && (
         <span className="draw-short-note" role="status" data-draw-short>
@@ -856,9 +858,11 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
       {view.amDrawer && view.phase === 'draw' ? (
         DRAW_HINT_KINDS.map((k) => {
           const used = !view.hintsLeft.includes(k);
+          // ★★★ R142 E2 — 초성을 공개하면 글자 수 힌트도 비활성(초성이 글자 수를 알려 준다 · 꼴은 기존 비활성 그대로 · 준 적은 없으니 체크 대신 전구)
+          const blocked = used && !view.hints[k];
           return (
-            <button key={k} type="button" className={used ? 'draw-hint-btn used' : 'draw-hint-btn'} data-draw-hint-btn={k} disabled={used} title={used ? '이미 줬어요' : `${DRAW_HINT_LABEL[k]} 주기`} onClick={() => socket.emit('draw.hint', { kind: k })}>
-              <Icon icon={used ? Check : Lightbulb} /> {DRAW_HINT_LABEL[k]}
+            <button key={k} type="button" className={used ? 'draw-hint-btn used' : 'draw-hint-btn'} data-draw-hint-btn={k} data-draw-hint-blocked={blocked ? '1' : undefined} disabled={used} title={blocked ? '초성에 글자 수가 이미 보여요' : used ? '이미 줬어요' : `${DRAW_HINT_LABEL[k]} 주기`} onClick={() => socket.emit('draw.hint', { kind: k })}>
+              <Icon icon={used && !blocked ? Check : Lightbulb} /> {DRAW_HINT_LABEL[k]}
             </button>
           );
         })

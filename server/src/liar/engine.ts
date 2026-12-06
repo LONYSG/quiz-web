@@ -32,6 +32,7 @@ import { liarTopics, type TopicSet, type TopicStore } from '../db/topics.js';
 import { insertLiarRound, recordLiarExperience } from '../db/liar.js';
 import { logErr } from '../log.js';
 import { config } from '../config.js';
+import { SHORT_HANDED_NOTE } from '@quiz/shared';
 
 export interface LiarVoteLog {
   stage: 'vote' | 'revote' | 'final';
@@ -58,6 +59,9 @@ export interface LiarRound {
   participants: string[];
   order: string[];
   turn: number;
+  /** ★★★ R142 F5 — 설명 바퀴(1부터) · 이 판의 설명 바퀴 수(방 설정 liarLaps 1 · 2) */
+  lap: number;
+  laps: number;
   says: LiarSay[];
   /** ★ R087 — 투표 바퀴(1부터) · ★ R139 — 이 바퀴에 동점 재투표를 했나(한 번뿐) */
   bout: number;
@@ -95,6 +99,8 @@ export interface LiarSay {
   missing: boolean;
   kind: 'say' | 'defense';
   bout: number;
+  /** ★★★ R142 F5 — 설명 바퀴(설명만 · 변론은 1) */
+  lap?: number;
 }
 
 export interface LiarRun {
@@ -111,6 +117,10 @@ export interface LiarRun {
   done: number;
   /** ★★★ R139 — 검사용: 다음 판 라이어(liar.testNextLiar · 검사 서버만) */
   testNextLiar?: string | null;
+  /** ★★★ R142 C — 검사용: 다음 판 설명 순서 맨 앞(liar.testFirstSpeaker · 검사 서버만) */
+  testFirstSpeaker?: string | null;
+  /** ★★★ R142 F5 — 설명 바퀴 수(판 시작 때 방 설정에서) */
+  laps: number;
 }
 
 const T = LIAR;
@@ -139,6 +149,28 @@ export function liarTestNextLiar(room: Room, target: string): void {
 export function liarTestStep(room: Room): void {
   const r = room.game?.liar?.cur;
   if (r && room.state === 'LIAR') r.phaseEndsAt = Date.now();
+}
+
+/** ★★★ R142 C — 검사 서버가 정한 사람을 설명 순서 맨 앞으로(한 판만) */
+function firstSpeaker(order: string[], run: LiarRun): string[] {
+  const t = run.testFirstSpeaker;
+  run.testFirstSpeaker = null;
+  if (!t || !order.includes(t)) return order;
+  return [t, ...order.filter((a) => a !== t)];
+}
+
+/** ★★★ R142 C — 검사용: 다음 판 설명 순서 맨 앞(MINIGAME_TEST_STEP=1 인 검사 서버 · 방장) */
+export function liarTestFirstSpeaker(room: Room, target: string): void {
+  const run = room.game?.liar;
+  if (!run) return;
+  // 배정 단계면 이번 판부터 · 아니면 다음 판
+  const r = run.cur;
+  if (r && r.phase === 'assign' && r.order.includes(target)) {
+    r.order = [target, ...r.order.filter((a) => a !== target)];
+    broadcast(room);
+    return;
+  }
+  run.testFirstSpeaker = target;
 }
 
 /** 지금 이 방에 있고 접속 중인 사람 */
@@ -232,6 +264,9 @@ export interface LiarView {
   order: string[];
   turn: string | null;
   says: LiarSay[];
+  /** ★★★ R142 F5 — 지금 설명 바퀴 · 이 판의 설명 바퀴 수 */
+  lap: number;
+  laps: number;
   bout: number;
   bouts: number;
   myVote: string | null;
@@ -292,6 +327,8 @@ export function liarView(room: Room, viewer: string): LiarView | null {
     order: r.order,
     turn: r.phase === 'describe' ? (r.order[r.turn] ?? null) : r.phase === 'defense' ? r.accused : null,
     says: r.says,
+    lap: r.lap,
+    laps: r.laps,
     bout: r.bout,
     bouts: T.VOTE_BOUTS,
     myVote: r.votes.get(viewer) ?? null,
@@ -347,6 +384,7 @@ export function startLiarGame(room: Room, store: TopicStore, experienced: Map<st
     usedItems: new Set(),
     cur: null,
     done: 0,
+    laps: Math.min(T.LAPS.MAX, Math.max(T.LAPS.MIN, room.settings.liarLaps ?? T.LAPS.DEFAULT)),
   };
   room.state = 'LIAR';
   return startRound(room, Date.now());
@@ -385,8 +423,10 @@ function startRound(room: Room, now: number): boolean {
     keys: keysOf(word.item),
     liar,
     participants,
-    order: shuffle([...participants]),
+    order: firstSpeaker(shuffle([...participants]), run),
     turn: 0,
+    lap: 1,
+    laps: run.laps,
     says: [],
     bout: 1,
     revoted: false,
@@ -439,27 +479,37 @@ export function liarChatGate(room: Room, accountId: string, text: string): ChatG
     guessIn(room, r, t);
     return { ok: true, consumed: true };
   }
-  if (!open && mentionsKeyword(t, r)) return { ok: false, reason: 'keyword', message: '키워드는 말할 수 없어요' };
+  if (!open && mentionsKeyword(t, r)) return { ok: false, reason: 'keyword', message: '키워드가 들어간 말은 보낼 수 없어요' };
   const now = Date.now();
   if (r.phase === 'describe' && r.order[r.turn] === accountId && r.participants.includes(accountId)) {
-    r.says.push({ accountId, text: t, missing: false, kind: 'say', bout: r.bout });
+    r.says.push({ accountId, text: cutSay(t), missing: false, kind: 'say', bout: r.bout, lap: r.lap });
     r.spot = accountId;
     setPhase(r, 'spotlight', now, T.SPOTLIGHT_MS);
     broadcast(room);
     return { ok: true, consumed: true };
   }
   if (r.phase === 'defense' && r.accused === accountId) {
-    r.says.push({ accountId, text: t, missing: false, kind: 'defense', bout: r.bout });
+    r.says.push({ accountId, text: cutSay(t), missing: false, kind: 'defense', bout: r.bout });
     broadcast(room);
     return { ok: true };
   }
   return { ok: true };
 }
 
-/** 설명 차례 넘김(낸 사람은 spotlight 뒤 · 못 낸 사람은 시간 끝에 [미제출]) — 다음 사람은 SAY_MS 를 새로 받는다 */
+/** ★★★ R142 F3 — 설명 · 변론 글자 수(사람 창에 창 스크롤이 안 생기는 수 · 화면 입력칸 maxLength 와 같은 값) */
+function cutSay(t: string): string {
+  return [...t].slice(0, T.SAY_MAX_CHARS).join('');
+}
+
+/** 설명 차례 넘김(낸 사람은 spotlight 뒤 · 못 낸 사람은 시간 끝에 [미제출]) — 다음 사람은 SAY_MS 를 새로 받는다
+ *  ★★★ R142 F5 — 한 바퀴를 다 돌면 설명 바퀴가 남았으면 같은 순서로 다시(나간 · 끊긴 사람 차례는 지금처럼 tick 이 바로 [미제출]로 넘김) */
 function nextTurn(room: Room, r: LiarRound, now: number): void {
   r.spot = null;
   r.turn += 1;
+  if (r.turn >= r.order.length && r.lap < r.laps) {
+    r.lap += 1;
+    r.turn = 0;
+  }
   if (r.turn >= r.order.length) startDiscuss(r, now, T.DISCUSS_MS);
   else setPhase(r, 'describe', now, T.SAY_MS);
   broadcast(room);
@@ -719,6 +769,11 @@ export function checkLiar(room: Room, now: number): void {
   const run = room.game?.liar;
   const r = run?.cur;
   if (!run || !r || room.state !== 'LIAR') return;
+  // ★★★ R142 F4 — 도중에 방을 나가 3명 미만이 되면 즉시 끝(지금까지 점수로 순위 · 끊긴 사람은 복귀 기다림이 끝나 방에서 빠질 때 센다)
+  if (room.players.size < T.MIN_PLAYERS) {
+    finishGame(room, run.done > 0 ? 'completed' : 'no_questions', SHORT_HANDED_NOTE);
+    return;
+  }
   // 설명 · 항변 차례인 사람이 끊겼으면 기다리지 않는다
   const speaker = r.phase === 'describe' ? r.order[r.turn] : r.phase === 'defense' ? r.accused : null;
   if (speaker && !room.players.get(speaker)?.connected) r.phaseEndsAt = Math.min(r.phaseEndsAt, now);
@@ -740,7 +795,7 @@ export function checkLiar(room: Room, now: number): void {
     case 'describe': {
       // ★★★ R139 — 시간 안에 못 냄 → 강조 없이 다음 사람 · [미제출]로 남는다
       const who = r.order[r.turn];
-      if (who) r.says.push({ accountId: who, text: '', missing: true, kind: 'say', bout: r.bout });
+      if (who) r.says.push({ accountId: who, text: '', missing: true, kind: 'say', bout: r.bout, lap: r.lap });
       nextTurn(room, r, now);
       return;
     }

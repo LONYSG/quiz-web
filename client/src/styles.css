@@ -12754,3 +12754,29 @@ button.send-btn.liar-send { background: var(--accent-2); border-color: var(--acc
   :where(.ui-mobile) .paused-time { font-size: 2.1rem; }
   :where(.ui-mobile) .paused-ico { width: 40px; height: 40px; font-size: 1.2rem; }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ★★★ R142 — 찬종 12-06 휴대폰 · PC 사진 19장 + 캐치마인드 · 라이어 동작
+   ═══════════════════════════════════════════════════════════════════════════ */
+/* E3 — 거부된 글의 안내(보낸 사람에게만) — 휴대폰 캐치 말풍선도 시스템 글 꼴(가운데 · 흐린 글색) */
+.draw-bubble.sys { color: var(--text-dim); text-align: center; }
+/* F2 — 라이어 투표 단계: 판 테두리 · 단계 딱지 빨강(죽인다 단추의 --bad · 새 색 아님) + 줄마다 [찍기](나 · 구경꾼 = 같은 폭 빈 자리) */
+.liar-card.liar-vote,
+.liar-card.liar-revote { border-color: var(--bad); box-shadow: 0 0 0 1px var(--bad), var(--shadow); }
+.liar-card.liar-vote .liar-step.on,
+.liar-card.liar-revote .liar-step.on { background: var(--bad); }
+.liar-card.liar-revote .liar-sub { background: var(--bad); color: #fff; border-color: var(--bad); }
+.liar-table > li.vote { display: flex; align-items: stretch; gap: 6px; }
+.liar-table > li.vote > button.liar-cell { flex: 1 1 auto; min-width: 0; }
+.liar-pick-btn,
+.liar-pick-slot { flex: 0 0 3.4em; width: 3.4em; min-height: 40px; }
+button.liar-pick-btn { margin: 0; padding: 0; border-radius: var(--radius-sm); border: var(--bw) solid var(--bad); background: var(--bad); color: #fff; font: inherit; font-size: 0.85rem; font-weight: 800; box-shadow: none; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; }
+button.liar-pick-btn.picked { background: var(--surface); color: var(--bad); }
+:where(.ui-mobile) .liar-table.many .liar-pick-btn,
+:where(.ui-mobile) .liar-table.many .liar-pick-slot { flex-basis: 2.9em; width: 2.9em; font-size: 0.78rem; }
+/* F1 — 단계 알림: 판 가운데 한 줄 · 1.5초 · 입력을 막지 않음(창 밖은 눌림이 그대로 지나감) */
+.liar-cue-wrap { position: absolute; inset: 0; z-index: 25; display: flex; align-items: center; justify-content: center; pointer-events: none; padding: var(--pad-card); }
+.liar-cue { pointer-events: auto; margin: 0; max-width: 100%; padding: 10px 18px; border-radius: 999px; background: var(--surface); color: var(--text); border: var(--bw) solid var(--accent); box-shadow: var(--shadow); font-weight: 900; font-size: 1.05rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; animation: pop-in var(--pop-dur, 0.18s) var(--ease-pop, ease) both; }
+.liar-card.liar-vote .liar-cue,
+.liar-card.liar-revote .liar-cue,
+.liar-card.liar-final .liar-cue { border-color: var(--bad); color: var(--bad); }

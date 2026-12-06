@@ -49,6 +49,8 @@ export interface ChatView {
   special?: boolean;
   /** ★ R057 — 채팅으로 보낸 이모티콘만 1~3개(반응 꼴) — emojiId 는 첫 번호 */
   emojiIds?: number[] | null;
+  /** ★★★ R142 E3 — 이 화면에만 있는 줄(보낸 사람에게만 · 서버가 거부한 글의 안내 — 시스템 글 꼴 · 휴대폰 캐치 말풍선에도) */
+  local?: boolean;
 }
 
 export interface ExperienceRate {
@@ -75,6 +77,8 @@ export interface RoomSettings {
   teamMode?: boolean;
   /** ★ R088 — 라이어 모드 */
   liarMode?: 'basic' | 'fool';
+  /** ★★★ R142 F5 — 라이어 설명 바퀴 1 · 2 */
+  liarLaps?: number;
   /** ★ R090 — 제시어 주제(null = 기본) */
   liarTopics?: string[] | null;
   drawTopics?: string[] | null;
@@ -174,7 +178,10 @@ export interface LiarView {
   order: string[];
   turn: string | null;
   /** ★ R087 — kind: 설명(say) · 변론(defense) · bout: 몇 바퀴째 · ★★★ R139 missing = 미제출(글 없음) */
-  says: { accountId: string; text: string; missing: boolean; kind: 'say' | 'defense'; bout: number }[];
+  says: { accountId: string; text: string; missing: boolean; kind: 'say' | 'defense'; bout: number; lap?: number }[];
+  /** ★★★ R142 F5 — 지금 설명 바퀴 · 이 판의 설명 바퀴 수(1 · 2) */
+  lap?: number;
+  laps?: number;
   bout: number;
   bouts: number;
   /** ★ R088 — 기본형 · 바보형 · 공개 때 라이어가 받은 단어 */
@@ -544,6 +551,16 @@ export function useRoom(socket: Socket | null): RoomHook {
     const onLeft = () => {
       setSnapshot(null);
       setChat([]);
+    };
+    // ★★★ R142 E3 (찬종 12-06 "정답이 든 채팅은 안 보내지는데 아무 알림이 없다") — 캐치마인드 · 라이어가 거부한 글은 보낸 사람의 채팅 칸에만 안내 한 줄
+    const onChatRejected = (p: { message?: string }) => {
+      if (!p?.message) return;
+      const ts = Date.now();
+      setChat((prev) => {
+        const last = prev[prev.length - 1];
+        const next = [...prev, { id: `local-${ts}-${prev.length}`, seq: last?.seq ?? 0, accountId: '', nickname: '', colorIndex: 0, text: p.message!, masked: false, ts, system: true, local: true }];
+        return next.length > 500 ? next.slice(next.length - 500) : next;
+      });
     };
 
     // ── Phase 2 이벤트
@@ -981,6 +998,8 @@ export function useRoom(socket: Socket | null): RoomHook {
     socket.on('room.connectionChanged', onConnectionChanged);
     socket.on('room.hostChanged', onHostChanged);
     socket.on('chat.message', onChat);
+    socket.on('draw.chatRejected', onChatRejected);
+    socket.on('liar.chatRejected', onChatRejected);
     socket.on('room.left', onLeft);
     // ★★ R041 — 방장이 강퇴·차단했다: 방 목록으로 돌아가고 짧게 알린다
     const onKicked = (p: { roomId: string; banned: boolean }) => {
@@ -1052,6 +1071,8 @@ export function useRoom(socket: Socket | null): RoomHook {
       socket.off('room.connectionChanged', onConnectionChanged);
       socket.off('room.hostChanged', onHostChanged);
       socket.off('chat.message', onChat);
+      socket.off('draw.chatRejected', onChatRejected);
+      socket.off('liar.chatRejected', onChatRejected);
       socket.off('room.left', onLeft);
       socket.off('room.kicked', onKicked);
       socket.off('lobby.settingsUpdated', onSettingsUpdated);

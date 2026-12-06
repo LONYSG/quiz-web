@@ -16,7 +16,7 @@ import { openPersonCard, setPersonActions, warmPerson, type PersonActions } from
 import { ReportButton } from './AppReport.js';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Socket } from 'socket.io-client';
-import { countEmojiTokens, splitEmojiText, formatExperienceRate, formatLevel, INLINE_EMOJI_MAX, nicknameFits, RULES, startBlockOf, type Team, teamActive } from '@quiz/shared';
+import { countEmojiTokens, splitEmojiText, formatExperienceRate, formatLevel, INLINE_EMOJI_MAX, LIAR, nicknameFits, RULES, startBlockOf, type Team, teamActive } from '@quiz/shared';
 import Avatar from './Avatar.js';
 import ConfirmModal from './ConfirmModal.js';
 import KickFlow, { type KickTarget } from './KickFlow.js';
@@ -564,14 +564,14 @@ export default function Lobby({
   };
   const drawBubbles = drawMobile
     ? chat
-        .filter((m) => !m.system && m.accountId && !m.emojiId && Date.now() - bubbleAt(m.id) < 4400)
+        .filter((m) => (m.local || (!m.system && m.accountId)) && !m.emojiId && Date.now() - bubbleAt(m.id) < 4400)
         .slice(-4)
-        .map((m) => ({ id: m.id, nickname: m.nickname, colorIndex: m.colorIndex, text: m.text, at: bubbleAt(m.id) }))
+        .map((m) => ({ id: m.id, nickname: m.nickname, colorIndex: m.colorIndex, text: m.text, at: bubbleAt(m.id), local: m.local }))
     : [];
   // ★★★ R139 2-B — 라이어: 휴대폰도 맨 아래는 늘 채팅 입력 · 설명 · 변론 · 키워드 답은 채팅 칸이 그 모드가 된다(옛 R138 N 할 일 칸 · 설명 줄을 채팅 사이에 끼우던 것은 지움)
   const liarMobile = uiModeNow === 'mobile' && state === 'LIAR' && !!snapshot.liar && !snapshot.result;
   const liarMode = state === 'LIAR' && !snapshot.result ? liarChatMode(snapshot.liar, snapshot.me.accountId) : null;
-  const liarModeKey = liarMode && snapshot.liar ? `${snapshot.liar.round}:${snapshot.liar.phase}:${snapshot.liar.bout}` : '';
+  const liarModeKey = liarMode && snapshot.liar ? `${snapshot.liar.round}:${snapshot.liar.phase}:${snapshot.liar.bout}:${snapshot.liar.lap ?? 1}` : '';
   useEffect(() => {
     // 내 차례 · 지목 · 맞히기가 되면 채팅 칸에 커서가 저절로
     if (liarModeKey) inputRef.current?.focus({ preventScroll: true });
@@ -1521,7 +1521,7 @@ export default function Lobby({
                 ref={inputRef}
                 data-chat-input
                 value={draft}
-                maxLength={RULES.CHAT_MAX_LENGTH}
+                maxLength={liarMode === 'say' || liarMode === 'defense' ? LIAR.SAY_MAX_CHARS : RULES.CHAT_MAX_LENGTH /* ★★★ R142 F3 — 설명 · 변론은 사람 창에 스크롤이 안 생기는 글자 수까지(넘치면 더 안 쳐짐 · 서버도 자름) */}
                 className={[judging ? 'judging' : '', lockedNow ? 'locked' : '', shaking ? 'input-shake' : ''].filter(Boolean).join(' ') || undefined}
                 placeholder={liarMode ? LIAR_CHAT_LABEL[liarMode].holder : undefined}
                 onChange={(e) => {

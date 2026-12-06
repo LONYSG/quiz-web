@@ -17,6 +17,8 @@ export const BJ_RESULT_MS = 6_500;
 export const BJ_DEALER_STAND = 17;
 /** ★★★ R141 — 처음 깔리는 내 카드 수(옛 2) */
 export const BJ_START_CARDS = 1;
+/** ★★★ R142 D7 — 한 게임 판 수(찬종 12-06 "3라운드까지는" · 다른 미니게임처럼 "1 / 3판") */
+export const BJ_ROUNDS = 3;
 
 export const BJ_SUITS = ['S', 'H', 'D', 'C'] as const;
 export const BJ_RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'] as const;

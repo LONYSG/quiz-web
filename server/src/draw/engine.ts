@@ -39,6 +39,7 @@ import {
   type DrawHintKind,
   wordHintTags,
   type HintTags,
+  SHORT_HANDED_NOTE,
 } from '@quiz/shared';
 import { emitRoom, emitRoomPerPlayer } from '../rooms/emit.js';
 import type { Player, Room } from '../rooms/types.js';
@@ -303,7 +304,7 @@ export function drawView(room: Room, viewer: string): DrawView | null {
     hints: r.hints,
     // ★ R088 — 공개 때 난이도(작게)
     diff: r.phase === 'reveal' ? (r.set.items.find((x) => x.id === r.itemId)?.diff ?? null) : null,
-    hintsLeft: amDrawer && r.phase === 'draw' ? (['length', 'initial', 'topic'] as const).filter((k) => !r.hints[k]) : [],
+    hintsLeft: amDrawer && r.phase === 'draw' ? (['length', 'initial', 'topic'] as const).filter((k) => !r.hints[k] && !(k === 'length' && r.hints.initial)) : [],
     drawer: r.drawer,
     amDrawer,
     spectating: !r.participants.includes(viewer),
@@ -573,6 +574,8 @@ export function drawHint(room: Room, accountId: string, kind: DrawHintKind): Dra
   const r = room.game?.draw?.cur;
   if (!r || room.state !== 'DRAW' || r.phase !== 'draw') return 'not_now';
   if (accountId !== r.drawer || r.hints[kind]) return 'bad';
+  // ★★★ R142 E2 — 초성을 공개한 뒤에는 글자 수를 줄 수 없다(초성이 글자 수를 이미 알려 준다 · 글자 수 먼저면 초성은 그대로 된다)
+  if (kind === 'length' && r.hints.initial) return 'bad';
   if (kind === 'length') r.hints.length = drawLengthPattern(r.keyword);
   else if (kind === 'initial') {
     r.hints.initial = drawInitials(r.keyword);
@@ -594,13 +597,13 @@ export function drawChatGate(room: Room, accountId: string, text: string): DrawC
   const r = room.game?.draw?.cur;
   if (!r || room.state !== 'DRAW' || r.phase !== 'draw') return { ok: true };
   if (accountId === r.drawer) {
-    if (drawMentions(text, r)) return { ok: false, reason: 'keyword', message: '제시어는 말할 수 없어요' };
+    if (drawMentions(text, r)) return { ok: false, reason: 'keyword', message: '정답이 들어간 말은 보낼 수 없어요' };
     if (drawLengthHint(text)) return { ok: false, reason: 'length_hint', message: '글자 수 힌트는 줄 수 없어요' };
     return { ok: true };
   }
   const already = r.solved.some((s) => s.accountId === accountId);
-  if (already) return drawMentions(text, r) ? { ok: false, reason: 'keyword', message: '이미 맞혔어요 — 정답은 비밀!' } : { ok: true };
-  if (!r.participants.includes(accountId)) return drawMentions(text, r) ? { ok: false, reason: 'keyword', message: '정답은 비밀!' } : { ok: true };
+  if (already) return drawMentions(text, r) ? { ok: false, reason: 'keyword', message: '정답이 들어간 말은 보낼 수 없어요' } : { ok: true };
+  if (!r.participants.includes(accountId)) return drawMentions(text, r) ? { ok: false, reason: 'keyword', message: '정답이 들어간 말은 보낼 수 없어요' } : { ok: true };
   if (matchTopic(r.set.matcher, text) !== r.itemId) {
     // ★ R088 — 겹치는 이름(서구 …)이면 본인에게 안내(채팅에는 안 나감 · 오답)
     const hint = ambiguousHint(r.set.ambiguous, text);
@@ -670,6 +673,11 @@ export function checkDraw(room: Room, now: number): void {
   const run = room.game?.draw;
   const r = run?.cur;
   if (!run || !r || room.state !== 'DRAW') return;
+  // ★★★ R142 E6 — 게임 중 방을 나가 혼자가 되면 즉시 끝(그림왕 투표 건너뜀 · 지금까지 점수로 순위) — 끊긴 사람은 복귀 기다림이 끝나 방에서 빠질 때 센다
+  if (room.players.size < DRAW.MIN_PLAYERS) {
+    finishGame(room, run.done > 0 ? 'completed' : 'no_questions', SHORT_HANDED_NOTE);
+    return;
+  }
   // 출제자가 끊겼으면 그 그림은 끝(맞힌 사람 점수만)
   if (r.phase === 'draw' && !room.players.get(r.drawer)?.connected) r.phaseEndsAt = Math.min(r.phaseEndsAt, now);
   if (now < r.phaseEndsAt) return;

@@ -176,6 +176,7 @@ export default function GameSettings({
   const songM = mode === 'song';
   const songHidden = siteInfo().hidden.modes.includes('song');
   const liarMode = shown.liarMode ?? 'basic';
+  const liarLaps = shown.liarLaps ?? LIAR.LAPS.DEFAULT;
   const mgOnly = mode === 'minigame';
   const roundsMin = drawM ? DRAW.ROUNDS.MIN : liar ? LIAR.ROUNDS.MIN : MINIGAME_ONLY_ROUNDS.MIN;
   const roundsMax = drawM ? DRAW.ROUNDS.MAX : liar ? LIAR.ROUNDS.MAX : MINIGAME_ONLY_ROUNDS.MAX;
@@ -293,6 +294,30 @@ export default function GameSettings({
         ) : (
           <span className="chip on" data-liar-mode-chip>
             {LIAR_MODE_LABEL[liarMode]}
+          </span>
+        )}
+      </div>
+      {/* ★★★ R142 F5 (찬종 12-06 "설명 바퀴 1,2 만") — 설명 바퀴 1 · 2(알약 둘 · 기본 1) */}
+      <div className="set-row liar-laps-row" data-liar-laps-row>
+        <span className="set-label">설명</span>
+        {editable ? (
+          <div className="preset-row">
+            {[1, 2].map((n) => (
+              <button
+                key={n}
+                type="button"
+                data-liar-laps-btn={n}
+                aria-pressed={liarLaps === n}
+                className={liarLaps === n ? 'preset active' : 'preset'}
+                onClick={() => liarLaps !== n && push({ ...draft, liarLaps: n })}
+              >
+                {n}바퀴
+              </button>
+            ))}
+          </div>
+        ) : (
+          <span className="chip on" data-liar-laps-chip>
+            {liarLaps}바퀴
           </span>
         )}
       </div>

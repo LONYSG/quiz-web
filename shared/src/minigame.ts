@@ -356,8 +356,9 @@ export const MINIGAMES: readonly MinigameInfo[] = [
     controlsPc: 'Space 한 장 더, Enter 멈춤',
     controlsMobile: '[한 장 더]와 [멈춤]',
     kind: 'physical',
-    rounds: 1,
-    estSec: 35,
+    // ★★★ R142 D7 — 한 게임 3판(판 합으로 순위 · 보상 최대 2 그대로)
+    rounds: 3,
+    estSec: 100,
     better: 'high',
     unit: '점',
     scoring: 'value',

@@ -84,6 +84,8 @@ describe('validateRoomSettings — 형식 방어', () => {
       // ★ R069 — 난이도 단계(옛 R025 difficulties 배열을 대신)
       'level',
       // ★ R088 — 라이어 모드
+      // ★ R142 F5 — 라이어 설명 바퀴
+      'liarLaps',
       'liarMode',
       'liarTopics',
       // ★ R050 — 미니게임 포함 · 넣을 미니게임

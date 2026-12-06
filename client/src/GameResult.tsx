@@ -71,8 +71,8 @@ export default function GameResult({ socket, players, result, isHost, myAccountI
     const t = window.setTimeout(() => sfx('mg-final'), 900);
     return () => window.clearTimeout(t);
   }, [kingId, result.gameId]);
-  const notice =
-    result.endReason === 'completed' ? null : result.abortedNote ?? endReasonText(result.endReason);
+  // ★★★ R142 E6 · F4 — 끝까지 간 판이라도 서버가 한 줄을 붙였으면(사람이 모자라 끝남 등) 보인다
+  const notice = result.abortedNote ?? (result.endReason === 'completed' ? null : endReasonText(result.endReason));
 
   // ★★ R035 — 결과 화면은 **순위 카드 하나**. 마지막 문제 정답 · 응답 속도 · 문제별 기록을 지웠다 (건우: "순위만 잘 보이게")
   return (

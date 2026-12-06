@@ -195,6 +195,8 @@ export interface RoomSettingsInput extends SongSettings {
   mode: RoomMode;
   /** ★ R088 (D-345) — 라이어 모드 'basic'(기본형 · 기본) · 'fool'(바보형) — 방식이 라이어일 때만 쓴다 · 다시 하기 이어받음 */
   liarMode: LiarMode;
+  /** ★★★ R142 F5 — 라이어 설명 바퀴 1 · 2(기본 1 · LIAR.LAPS) — 방식이 라이어일 때만 쓴다 · 다시 하기 이어받음 */
+  liarLaps: number;
   /**
    * ★ R090 (D-347 · 찬종 "방장이 주제를 체크/체크 해제") — 라이어 · 캐치마인드 제시어 주제(세트 slug 목록).
    *   null = 기본(optIn 아닌 세트 전부) · 저장된 slug 가 지금 없는 세트면 무시 · 고른 것이 0 이면 시작을 막는다
@@ -216,7 +218,7 @@ export type SettingsValidation =
   | { ok: true; settings: RoomSettingsInput }
   | {
       ok: false;
-      field: 'questionCount' | 'startMode' | 'countdownSec' | 'level' | 'topics' | 'minigames' | 'minigameRounds' | 'teamMode' | 'mode' | 'liarMode' | 'liarTopics' | 'drawTopics' | 'song';
+      field: 'questionCount' | 'startMode' | 'countdownSec' | 'level' | 'topics' | 'minigames' | 'minigameRounds' | 'teamMode' | 'mode' | 'liarMode' | 'liarLaps' | 'liarTopics' | 'drawTopics' | 'song';
       message: string;
     };
 
@@ -366,6 +368,11 @@ export function validateRoomSettings(input: unknown, opts?: { hidden?: SiteHidde
   if (raw.liarMode !== undefined && !isLiarMode(raw.liarMode)) {
     return { ok: false, field: 'liarMode', message: '라이어 모드 형식이 올바르지 않습니다.' };
   }
+  // ★★★ R142 F5 — 설명 바퀴(없으면 1)
+  const liarLaps = raw.liarLaps ?? LIAR.LAPS.DEFAULT;
+  if (!isInt(liarLaps) || liarLaps < LIAR.LAPS.MIN || liarLaps > LIAR.LAPS.MAX) {
+    return { ok: false, field: 'liarLaps', message: `설명 바퀴는 ${LIAR.LAPS.MIN}~${LIAR.LAPS.MAX} 사이여야 합니다.` };
+  }
   // ★ R090 — 제시어 주제(없으면 null = 기본)
   const topicList = (v: unknown): string[] | null | false => {
     if (v === undefined || v === null) return null;
@@ -401,6 +408,7 @@ export function validateRoomSettings(input: unknown, opts?: { hidden?: SiteHidde
       teamMode: raw.teamMode === true,
       mode,
       liarMode: isLiarMode(raw.liarMode) ? raw.liarMode : 'basic',
+      liarLaps,
       liarTopics,
       drawTopics,
       ...song.value,
