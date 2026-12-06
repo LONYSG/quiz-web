@@ -11886,7 +11886,8 @@ button.pop-back {
     gap: var(--gap-block, 12px);
   }
   .room[data-state='MINIGAME'] .mg-card .mg-rules-art {
-    width: 76px;
+    /* ★★★ R141 E — 76 고정이면 고정 폭 그림(고기 · 반응속도 · 균형 · 블랙잭)이 칸 밖으로 넘쳐 글과 겹쳤다 → 카드 폭의 36%(76~150) · 그림은 칸 폭을 따른다(아래) */
+    width: clamp(76px, 36%, 150px);
   }
   /* 다른 하나 공개 — 작은 격자(200)를 판 칸 높이에 맞춤 */
   .room[data-state='MINIGAME'] .mg-card .mg-result .oddone-grid.small {
@@ -12017,6 +12018,9 @@ button.pop-back {
   word-break: keep-all;
   text-wrap: balance;
 }
+/* ★★★ R141 E — 설명 그림이 그림 칸 폭을 따른다(R141 재기: 고정 폭 그림이 칸 밖으로 — 고기 굽기 150 · 반응속도 142 · 균형 · 블랙잭 98 → 글과 겹침 · 카드 안쪽 여백 넘음 · 묶음이 가운데에서 어긋남) */
+.mg-rules-art > :is(.cake-art, .mg-rules-svg, .rx-demo) { width: 100%; max-width: 100%; }
+.mg-rules-art .rx-demo span { width: auto; min-width: 0; }
 /* 안내 그림의 갈래 딱지(퀴즈류 …)는 한 줄 */
 .mg-rules-art .quiz-rules-tag {
   white-space: nowrap;
@@ -12132,8 +12136,8 @@ button.pop-back {
 .bj-actions { display: flex; gap: 10px; }
 .bj-actions button { flex: 1 1 0; margin: 0; min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 1.05rem; font-weight: 900; touch-action: manipulation; }
 .bj-actions kbd { font-size: 0.7rem; opacity: 0.8; }
-.bj-others { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; font-size: 0.8rem; color: var(--text-dim); }
-.bj-other { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.bj-others { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; font-size: 0.8rem; color: var(--text-dim); max-height: calc(2 * 1.4em + 4px); overflow-y: auto; overscroll-behavior: contain; flex-shrink: 0; } /* ★ R141 — 두 줄까지(넘치면 그 칸 안에서) — 8 · 10명이면 4~5줄로 꺾여 펠트 · 카드가 31×44 로 작아졌다(360×600) */
+.bj-other { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; line-height: 1.4; }
 .bj-other b { color: var(--text); }
 .bj-other.st-bust b { color: var(--bad); }
 .bj-other.st-blackjack b { color: var(--ok); }
@@ -12172,11 +12176,20 @@ button.pop-back {
 :where(.ui-mobile) .room[data-state='MINIGAME'] .bj-actions button { min-height: 44px; font-size: 1rem; }
 :where(.ui-mobile) .room[data-state='MINIGAME'] .bj-others { font-size: 0.74rem; gap: 2px 10px; }
 :where(.ui-mobile) .room[data-state='MINIGAME'] .bj-rows { flex: 0 1 auto; min-height: 0; max-height: 46%; overflow-y: auto; overscroll-behavior: contain; gap: 2px; }
+/* ★★★ R141 E — 결과가 판의 펠트 높이를 그대로 쓰면(kept) 다른 사람 줄은 남는 칸을 다 받아 그 안에서 스크롤 */
+:where(.ui-mobile) .room[data-state='MINIGAME'] .bj-felt.kept { flex: none; min-height: 0; }
+:where(.ui-mobile) .room[data-state='MINIGAME'] .bj-result:has(> .bj-felt.kept) .bj-rows { flex: 1 1 0; max-height: none; }
 :where(.ui-mobile) .room[data-state='MINIGAME'] .bj-row { padding: 2px 8px; font-size: 0.8rem; }
 /* ── PC: 카드 높이 = 높이 예산(--mg-fit · R140 A) − 판 카드의 다른 덩어리(머리 · 시간 막대 · 펠트 안쪽 · 상태 줄 · --bj-below = 펠트 아래 — 화면이 넣는다) */
 :where(.ui-pc) .room[data-state='MINIGAME'] .bj-felt { --bj-ch-h: clamp(40px, calc((var(--mg-fit) - 150px - var(--bj-below, 60px)) / 2), 124px); } /* 150 = 잰 값(1280×720 판 카드 330 − 카드 두 줄 104 − 펠트 아래 84 = 142) + 여유 8 */
-:where(.ui-pc) .room[data-state='MINIGAME'] .bj-rows { max-height: calc(3 * 34px); overflow-y: auto; overscroll-behavior: contain; }
+:where(.ui-pc) .room[data-state='MINIGAME'] .bj-rows { max-height: max(34px, calc(var(--bj-below, 110px) - 8px)); overflow-y: auto; overscroll-behavior: contain; } /* ★ R141 — 판의 펠트 아래 몫 안에서(결과로 바뀌어도 카드 크기 그대로) */
 :where(.ui-pc) .room.fit-tight[data-state='MINIGAME'] .bj-stage { gap: 8px; }
+/* ★ R141 — PC 블랙잭 카드는 판 · 결과 모두 같은 여백(잰 값: 판은 넘쳐 여백 줄임 fit-tight 가 걸리고 결과는 안 걸려 카드 위 여백 · 머리줄 간격이 달라 펠트가 15px 내려갔다)
+   → 블랙잭 카드는 늘 줄인 여백(fit-tight 와 같은 값) · 머리줄 바로 아래부터(가운데 맞춤 안 함) */
+:where(.ui-pc) .room[data-state='MINIGAME'] .mg-card.mg-blackjack:has(> .bj-stage) { padding-top: 8px; padding-bottom: 8px; }
+:where(.ui-pc) .room[data-state='MINIGAME'] .mg-card.mg-blackjack > .mg-head:has(+ .bj-stage) { margin-bottom: 2px; }
+:where(.ui-pc) .room[data-state='MINIGAME'] .mg-card.mg-blackjack .bj-stage { gap: 8px; }
+:where(.ui-pc) .room .center-main > .mg-card > .mg-head + .bj-stage { margin-top: 0; }
 :where(.ui-pc) .room.fit-tight[data-state='MINIGAME'] .bj-actions button { min-height: 44px; }
 
 /* =============================================================================

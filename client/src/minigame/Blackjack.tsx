@@ -11,8 +11,8 @@
 //   결과: 딜러 카드가 한 장씩 뒤집히고(장당 0.6초) 펠트 아래 다른 사람 줄(이긴 순 · 닉네임 · 작은 카드 · 합계 · 결과 · 점수) — 길면 그 칸 안에서 스크롤.
 // =============================================================================
 
-import { useEffect, useRef, useState } from 'react';
-import type { CSSProperties, ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import type { CSSProperties, ReactNode, Ref } from 'react';
 import type { Socket } from 'socket.io-client';
 import { BJ_FLIP_MS, BJ_OUTCOME_LABEL, BJ_OUTCOME_ORDER, BJ_STATUS_LABEL, bjRank, bjRed, bjSuitSymbol, bjTotalText, bjTotals, type BjOutcome, type BjStatus } from '@quiz/shared';
 import { sfx } from '../sound.js';
@@ -61,10 +61,17 @@ function SumPill({ cards, label, hidden = false, outcome }: { cards: readonly st
   );
 }
 
+/**
+ * ★★★ R141 E — 판에서 잰 펠트 높이(같은 판 · 같은 화면 크기) → 결과가 그대로 쓴다: 결과에는 단추 줄이 없어 펠트가 커지며 카드가 51 → 70 으로 튀었다(R141 재기 1명 360×600).
+ *   휴대폰 = 펠트 높이 그대로(다른 사람 줄은 남는 칸 안에서 스크롤) · PC = 카드 식이 빼는 펠트 아래 몫(--bj-below)을 판 값 그대로.
+ */
+const feltMemo = new Map<string, { h: number; below: string }>();
+const sizeKey = (token: string) => `${token}|${window.innerWidth}x${window.innerHeight}`;
+
 /** 펠트 — 딜러 줄 · 내 줄(판 · 결과 같은 틀) */
-function Felt({ n, dealer, me, state, stateTone }: { n: number; dealer: ReactNode; me: ReactNode; state: string; stateTone?: 'good' | 'bad' | '' }) {
+function Felt({ n, dealer, me, state, stateTone, feltRef, height }: { n: number; dealer: ReactNode; me: ReactNode; state: string; stateTone?: 'good' | 'bad' | ''; feltRef?: Ref<HTMLDivElement>; height?: number }) {
   return (
-    <div className="bj-felt" style={{ ['--n' as string]: String(Math.max(2, n)) }} data-bj-felt>
+    <div ref={feltRef} className={`bj-felt${height ? ' kept' : ''}`} style={{ ['--n' as string]: String(Math.max(2, n)), ...(height ? { height } : {}) }} data-bj-felt>
       {dealer}
       {me}
       <p className={`bj-state${stateTone ? ` ${stateTone}` : ''}`} data-bj-state-line>
@@ -141,14 +148,26 @@ export function BlackjackPlay({ socket, view, serverNow, mobile, nameOf, myAccou
 
   const others = view.participants.filter((p) => p.accountId !== myAccountId);
   const left = t0 !== null ? Math.max(0, 1 - (now - t0) / playMs) : 1;
+  const below = `${(canPlay ? 56 : 0) + (others.length > 0 ? 6 + 22 * Math.min(2, Math.ceil(others.length / 3)) : 0)}px`; // 다른 사람 상태 줄은 두 줄까지(넘치면 그 칸 안에서)
+  const feltRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = feltRef.current;
+    if (!el) return undefined;
+    const save = () => feltMemo.set(sizeKey(view.token), { h: Math.round(el.getBoundingClientRect().height), below });
+    save();
+    const ro = new ResizeObserver(save);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [view.token, below]);
   const state = view.spectating ? '' : myStatus === 'playing' ? (over ? '시간 끝, 지금 손으로 멈춰요' : '') : myStatus === 'stand' ? '멈췄어요, 딜러를 기다려요' : myStatus === 'bust' ? '넘었어요, 딜러를 기다려요' : BJ_STATUS_LABEL[myStatus];
   return (
     // ★ PC 카드 높이 식이 빼는 펠트 아래 몫(단추 줄 + 다른 사람 상태 줄 — PC 한 줄에 셋 꼴 · R141 재기: 8 · 10명이면 3줄이라 한 줄로 잡으면 채팅이 5줄로 줄었다)
-    <div className="quiz-stage bj-stage" data-bj-stage style={{ ['--bj-below' as string]: `${(canPlay ? 56 : 0) + (others.length > 0 ? 6 + 22 * Math.ceil(others.length / 3) : 0)}px` }}>
+    <div className="quiz-stage bj-stage" data-bj-stage style={{ ['--bj-below' as string]: below }}>
       <div className="circle-bar" aria-hidden="true">
         <span style={{ width: `${left * 100}%` }} />
       </div>
       <Felt
+        feltRef={feltRef}
         n={hand.length}
         dealer={<Side who="dealer" label="딜러" cards={<CardRow cards={dealerUp ? [dealerUp, null] : [null, null]} />} pill={dealerUp ? <SumPill cards={[dealerUp]} label={`${bjTotalText([dealerUp])} + ?`} /> : <SumPill cards={[]} />} />}
         me={<Side who="me" label={view.spectating ? '구경' : '나'} cards={view.spectating ? <div className="bj-cards" /> : <CardRow cards={hand} hand={hand.join(',')} />} pill={<SumPill cards={view.spectating ? [] : hand} />} />}
@@ -213,12 +232,15 @@ export function BlackjackResult({ view, myAccountId, nameOf }: { view: MinigameV
     .filter((a) => a !== myAccountId)
     .sort((a, b) => BJ_OUTCOME_ORDER.indexOf(outcomes[a] ?? 'lose') - BJ_OUTCOME_ORDER.indexOf(outcomes[b] ?? 'lose'));
   const dT = bjTotals(dealer);
+  // 그릴 때마다 지금 화면 크기로 찾는다(화면 크기를 바꾸면 그 크기의 판 값 — 결과는 매 프레임 다시 그린다)
+  const kept = feltMemo.get(sizeKey(view.token)) ?? null;
   return (
     // ★ PC 카드 높이 식이 빼는 펠트 아래 몫(다른 사람 줄 — 3줄까지 · 넘으면 그 칸 안에서 스크롤)
-    <div className="quiz-stage bj-stage bj-result" data-bj-result style={{ ['--bj-below' as string]: `${rows.length > 0 ? Math.min(3, rows.length) * 34 + 8 : 0}px` }}>
+    <div className="quiz-stage bj-stage bj-result" data-bj-result style={{ ['--bj-below' as string]: kept?.below ?? `${rows.length > 0 ? Math.min(3, rows.length) * 34 + 8 : 0}px` }}>
       {/* 판의 시간 막대 자리(펠트가 판과 같은 자리에 오게) */}
       <div className="circle-bar bj-bar-ghost" aria-hidden="true" />
       <Felt
+        height={kept?.h}
         n={Math.max(dealer.length, myHand?.length ?? 0)}
         dealer={<Side who="dealer" label="딜러" cards={<CardRow cards={dealer} backFrom={shown} flipFrom={1} />} pill={<SumPill cards={dealer} hidden={!allShown} label={dT.hard > 21 ? String(dT.hard) : String(dT.best)} />} />}
         me={<Side who="me" label={myHand ? '나' : '구경'} cards={myHand ? <CardRow cards={myHand} hand={myHand.join(',')} /> : <div className="bj-cards" />} pill={<SumPill cards={myHand ?? []} label={myHand && bjTotals(myHand).hard <= 21 ? String(bjTotals(myHand).best) : undefined} />} />}
