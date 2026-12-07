@@ -192,6 +192,7 @@ git pull
 - 화면 검사를 여러 개 같이 돌릴 때만 `--parallel` 을 붙입니다. 예: `node scripts/ui-check.mjs --catalog --env every --engine chromium --parallel` 와 `… --engine webkit --parallel` 를 두 창에서 같이.
 - 실행마다 포트 · 검사 서버 · 검사 DB 사본(`quizweb_test_p3101` 처럼)을 따로 씁니다. 끝나면 자기 것만 치웁니다. 강제로 끝나 DB 사본이 남아도 다음에 같은 포트를 쓰는 실행이 지웁니다.
 - 넷까지 같이 돌려도 결과가 혼자 돌린 것과 같았습니다(docs/30 §8). 노트북에서는 붙이지 않습니다(하나씩).
+- 여러 개를 줄 세워 넷씩 돌리려면 `scripts/ui-check-queue.sh <일 파일>`(한 줄 = 이름|ENV|인자 · docs/30 §8).
 
 ## 다음부터 (큰 판을 새로 돌릴 때)
 

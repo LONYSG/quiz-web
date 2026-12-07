@@ -40,6 +40,8 @@ export const CLOCK_STYLE_JS = `JSON.stringify((() => {
   const all = [...document.querySelectorAll(${JSON.stringify(CLOCK_SEL)})].filter((e) => vis(e) && !e.classList.contains('next-dots') && !e.closest('.next-dots'));
   const el = all[0];
   if (!el) return { n: 0, dots: [...document.querySelectorAll('.next-dots')].some(vis) };
+  // 남은 5초의 뜀(pulse — transform scale)이 상자를 키워 자리가 1.5px 흔들렸다 → 재는 동안만 움직임을 멈춘다(꼴 · 자리는 멈춘 상자로)
+  const animWas = el.style.animation; el.style.animation = 'none'; void el.offsetWidth;
   const st = () => { const cs = getComputedStyle(el); const r = el.getBoundingClientRect(); return { fs: cs.fontSize, fw: cs.fontWeight, color: cs.color, bg: cs.backgroundColor, radius: cs.borderTopLeftRadius, pad: [cs.paddingTop, cs.paddingRight, cs.paddingBottom, cs.paddingLeft].join(' '), h: Math.round(r.height * 10) / 10, lh: cs.lineHeight, ff: cs.fontFamily.split(',')[0].replace(/["']/g, '').trim(), num: cs.fontVariantNumeric }; };
   const base = st();
   const had = el.classList.contains('urgent');
@@ -65,7 +67,7 @@ export const CLOCK_STYLE_JS = `JSON.stringify((() => {
   const lines = (e) => { const by = new Map(); const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); for (let n = w.nextNode(); n; n = w.nextNode()) { if (!n.data.trim() || n.parentElement.closest('.avatar, [aria-hidden="true"]') || getComputedStyle(n.parentElement).visibility === 'hidden') continue; let box = n.parentElement; while (box !== e && getComputedStyle(box).display === 'inline') box = box.parentElement; if (!by.has(box)) by.set(box, []); const tops = by.get(box); const rg = document.createRange(); rg.selectNodeContents(n); for (const rr of rg.getClientRects()) if (rr.width > 0.5 && !tops.some((t) => Math.abs(t - (rr.top + rr.height / 2)) < 4)) tops.push(rr.top + rr.height / 2); } return Math.max(0, ...[...by.values()].map((t) => t.length)); };
   const wrapped = atoms.filter((a) => lines(a) > 1).map(nm);
   const clipped = atoms.filter((a) => { const b = a.getBoundingClientRect(); if (b.right > innerWidth + 0.5 || b.left < -0.5) return true; if (cr && (b.right > cr.right + 0.5 || b.left < cr.left - 0.5)) return true; for (let p = a.parentElement; p && p !== card; p = p.parentElement) { const cs = getComputedStyle(p); if (cs.overflowX === 'visible' && cs.overflowY === 'visible') continue; const pb = p.getBoundingClientRect(); if (b.right > pb.right + 0.5 || b.left < pb.left - 0.5 || b.top < pb.top - 0.5 || b.bottom > pb.bottom + 0.5) return true; } return (a.scrollWidth > a.clientWidth + 1 && getComputedStyle(a).overflowX !== 'visible'); }).map(nm);
-  return {
+  const out = {
     n: all.length, text: el.textContent.replace(/\\s+/g, ''), cls: String(el.className), isPill: el.classList.contains('q-timer'), comp: el.dataset.playClock ?? null,
     style: base, urgent, had,
     cy: cr ? Math.round((r.top + r.height / 2 - cr.top) * 10) / 10 : null,
@@ -78,6 +80,8 @@ export const CLOCK_STYLE_JS = `JSON.stringify((() => {
     card: cr ? box(card) : null, head: hb ? box(head) : null,
     over, wrapped, clipped,
   };
+  el.style.animation = animWas;
+  return out;
 })())`;
 
 const STYLE_KEYS = ['fs', 'fw', 'color', 'bg', 'radius', 'pad'];
@@ -578,13 +582,18 @@ async function partSweep(ctx) {
               if (kbMode) {
                 // 키보드 동안: 입력칸이 보이는 영역 안 · 가려지지 않음 · 판 카드 필수 덩어리 잘림 0(화면 밖 = 보이는 영역 밖으로 다시 셈)
                 const L = JSON.parse(await P.evaluate(LAYOUT_JS));
-                if (!L.inputIn || L.inputHit === false) bad.push(`키보드 위 입력칸 안 보임`);
-                if (L.cut.length) bad.push(`판 덩어리 잘림 ${L.cut.join(',')}`);
+                // 혼자 하기 입력칸은 [data-solo-input](LAYOUT_JS 는 채팅 입력칸만 본다) — 같은 식으로 따로
+                const solo = await P.evaluate("(() => { const i = document.querySelector('[data-solo-input]'); if (!i) return null; const r = i.getBoundingClientRect(); const vv = visualViewport; return r.top >= vv.offsetTop - 1 && r.bottom <= vv.offsetTop + vv.height + 1 && r.height > 0; })()");
+                const inputOk = solo !== null ? solo : L.inputIn && L.inputHit !== false;
+                let kbBad = false;
+                if (!inputOk) { bad.push(`키보드 위 입력칸 안 보임`); kbBad = true; }
+                if (L.cut.length) { bad.push(`판 덩어리 잘림(보이는 영역 밖) ${L.cut.join(',')}`); kbBad = true; }
+                m.kbBad = kbBad;
                 m.clip = m.clip.filter((c) => !/화면 밖/.test(c)); m.nClip = m.clip.length; // 키보드 뒤(보이는 영역 밖)는 사파리가 밀어 올린 자리 — 위 LAYOUT 으로 본다
               }
               if (m.pageV > 0 || m.pageH > 0) { sc += 1; bad.push(`스크롤 ${m.pageV}/${m.pageH}`); }
               if (m.nOver) { ov += 1; bad.push(`겹침 ${m.over.slice(0, 2).join(', ')}`); }
-              if (m.nClip) { cl += 1; bad.push(`잘림 ${m.clip.slice(0, 2).join(', ')}`); }
+              if (m.nClip) { cl += 1; bad.push(`잘림 ${m.clip.slice(0, 2).join(', ')}`); } else if (m.kbBad) cl += 1;
               if (m.nWrap) { wr += 1; bad.push(`줄바뀜 ${m.wrap.slice(0, 2).join(', ')}`); }
               const ux = m.scrollers.filter((x) => !SCROLL_OK.test(x));
               if (ux.length) { unexp += 1; bad.push(`칸 스크롤 ${ux.join(',')}`); }
@@ -736,7 +745,7 @@ async function partE2alt(ctx) {
     finally { await r?.close().catch(() => {}); }
   }
   rows.unshift(`R145 E2 안 둘(${T}) — 사진으로만(코드 안 바꿈)`, '');
-  writeTable(tdir(ROOT), `${T}-e2alt.md`, rows);
+  writeTable(tdir(ROOT), `${T}-e2alt${process.env.R145_SUFFIX ?? ''}.md`, rows);
   console.log(`[r145 e2alt] ${T}`);
 }
 
@@ -847,6 +856,46 @@ async function partLook(ctx) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
+// c — 각도 맞추기 "목표 58°": '목표' 있음 · 한 줄 · 숫자 글자 크기 그대로(고치기 전과 같은 값) · 줄 가운데(A3) · 화면 스크롤 0
+// ─────────────────────────────────────────────────────────────────────────────
+const ANGLE_JS = `JSON.stringify((() => {
+  const p = document.querySelector('.angle-target'); if (!p) return { found: false };
+  const stage = p.closest('.angle-stage') ?? p.parentElement;
+  const r = p.getBoundingClientRect(); const sr = stage.getBoundingClientRect(); const scs = getComputedStyle(stage);
+  const inL = sr.left + parseFloat(scs.paddingLeft), inR = sr.right - parseFloat(scs.paddingRight);
+  const tops = []; const w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+  for (let n = w.nextNode(); n; n = w.nextNode()) { if (!n.data.trim()) continue; const rg = document.createRange(); rg.selectNodeContents(n); for (const rr of rg.getClientRects()) if (rr.width > 0.5 && !tops.some((t) => rr.top < t.b - 2 && rr.bottom > t.t + 2)) tops.push({ t: rr.top, b: rr.bottom }); } // 세로로 겹치는 글 조각 = 같은 줄(작은 '목표'는 큰 숫자 줄 안)
+  const goal = p.querySelector('.angle-goal');
+  const se = document.scrollingElement;
+  return { found: true, text: p.textContent.replace(/\\s+/g, ' ').trim(), goal: !!goal, goalFs: goal ? getComputedStyle(goal).fontSize : null, numFs: getComputedStyle(p).fontSize, lines: tops.length,
+    centerD: Math.round(Math.abs((r.left + r.right) / 2 - (inL + inR) / 2) * 10) / 10, w: Math.round(r.width), stageW: Math.round(inR - inL), top: Math.round(r.top),
+    page: Math.max(0, se.scrollHeight - innerHeight, se.scrollWidth - innerWidth) };
+})())`;
+async function partC(ctx) {
+  const { ROOT, sleep } = ctx;
+  const T = TAG();
+  const rows = ['| 엔진 | 크기 | 글 | "목표" | 글자 크기(목표 · 숫자) | 줄 수 | 가운데 차 | 폭 / 판 폭 | 화면 스크롤 | 판정 |', '|---|---|---|---|---|---|---|---|---|---|'];
+  let fail = 0;
+  for (const eng of engines()) for (const en of envList(['pc', 'm360s', 'm360', 'fold-c', 'ipadmini-l'])) {
+    let r;
+    try {
+      r = await rig(ctx, { kind: 'quiz', n: 3, engine: eng, env: en, tag: 'ca', chat: 2 });
+      if (!(await toMinigame(ctx, r, 'angle', 'play'))) { fail += 1; rows.push(`| ${eng} | ${en} | 미측정 |||||||| 미측정 |`); continue; }
+      await sleep(400);
+      const m = JSON.parse(await r.P.evaluate(ANGLE_JS));
+      await shot(r.P, path.join(sdir(ROOT), 'c'), `c-${eng}-${en}`);
+      const ok = m.found && m.goal && m.lines === 1 && m.centerD <= 1 && m.page === 0;
+      if (!ok) fail += 1;
+      rows.push(`| ${eng} | ${en} | ${m.text} | ${m.goal ? '○' : '✗'} | ${m.goalFs ?? '-'} · ${m.numFs} | ${m.lines} | ${m.centerD} | ${m.w} / ${m.stageW} | ${m.page} | ${ok ? '통과' : '✗'} |`);
+    } catch (e) { fail += 1; rows.push(`| ${eng} | ${en} | 오류 ${String(e.message).slice(0, 80)} |||||||| 미측정 |`); }
+    finally { await r?.close().catch(() => {}); }
+  }
+  rows.unshift(`R145 C(${T}) — 각도 맞추기 '목표' · 실패/미측정 ${fail}`, '');
+  writeTable(tdir(ROOT), `${T}-c.md`, rows);
+  console.log(`[r145 c] ${T} 실패 ${fail}`);
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
 // f3 — 완벽한 원 판의 가운데 점 ↔ 판 바탕 대비(그래픽 3:1) · 세 테마 · 점 크기
 // ─────────────────────────────────────────────────────────────────────────────
 const DOT_JS = `JSON.stringify((() => {
@@ -900,6 +949,7 @@ export async function r145Flow(ctx, partArg) {
     if (parts.includes('sweep')) await partSweep(ctx);
     if (parts.includes('states')) await partStates(ctx);
     if (parts.includes('f3')) await partF3(ctx);
+    if (parts.includes('c')) await partC(ctx);
     if (parts.includes('long')) await partLong(ctx);
     if (parts.includes('look')) await partLook(ctx);
     if (parts.includes('compose')) await partCompose(ctx);

@@ -33,10 +33,13 @@ for (const a of A.filter((x) => x.m?.atoms)) {
   for (const x of a.m.atoms.filter((t) => t.k !== '시계')) {
     const y = pool.get(x.k)?.shift();
     if (!y) { inHead.push(`${x.k} 새로 생김`); continue; }
-    const rx = Math.round(((x.x - ha.x) - (y.x - hb.x)) * 10) / 10, ry = Math.round(((x.y - ha.y) - (y.y - hb.y)) * 10) / 10;
-    // 오른쪽 끝에 붙은 것(시계 왼쪽 이웃)은 시계 폭이 바뀌면 가로로 밀리는 것이 맞다 → 세로만 본다 · 글이 바뀐 것(초 · 시간 흐름)은 표시
+    // 세로 = 머리 줄 가운데에서 낱 요소 가운데까지(머리 줄 높이가 알약에 맞춰 바뀐 것은 빼고 "줄 안 세로 맞춤"만) · 가로 = 맨 왼쪽 낱 요소(왼쪽 기준선)만
+    //   (그 뒤 낱 요소의 가로는 앞 글 폭 — 무작위 문제의 분야 · 등급 글 · 제시어 — 에 따라 바뀐다)
+    const rx = Math.round(((x.x - ha.x) - (y.x - hb.x)) * 10) / 10;
+    const ry = Math.round(((x.y + x.h / 2 - (ha.y + ha.h / 2)) - (y.y + y.h / 2 - (hb.y + hb.h / 2))) * 10) / 10;
+    const first = a.m.atoms[0] === x;
     const txt = x.t !== y.t ? ` (글 ${y.t}→${x.t})` : '';
-    if (Math.abs(ry) > 1 || (Math.abs(rx) > 1 && x.x < ha.x + ha.w * 0.6)) inHead.push(`${x.k} ${rx},${ry}${txt}`);
+    if (Math.abs(ry) > 1 || (first && Math.abs(rx) > 1)) inHead.push(`${x.k} ${first ? rx : '-'},${ry}${txt}`);
     const ax = Math.round((x.x - y.x) * 10) / 10, ay = Math.round((x.y - y.y) * 10) / 10;
     if (Math.abs(ay) > 1 || Math.abs(ax) > 1) abs.push(`${x.k} ${ax},${ay}`);
   }
