@@ -557,7 +557,7 @@ export async function catalogFlow(ctx, { env = 'all', engine = 'both' }) {
             return;
           }
           let items = [...row.must];
-          if (row.clock) items.push(cat.clock, cat.bars, cat.clock2);
+          if (row.clock) items.push(cat.clock, cat.bars, cat.clock2, ...(cat.clockPart ? [cat.clockPart] : [])); // ★ R145 — 같은 부품(PlayClock)
           // 휴대폰 가로 = 세로로 돌려 달라는 화면만(R143 E) — 그 화면 하나가 보이고 뒤 화면은 숨김 · 화면 스크롤 0
           if (phoneLand(en)) items = [{ name: '세로로 돌려 달라는 화면', sel: '[data-rotate-ask]', count: 1 }, { name: '안내 글', sel: '.rotate-ask-text', count: 1, contrast: true }, { name: '뒤 화면 숨김', sel: '#root > *', count: 0 }];
           const m = await presentAt(P, { items, scrollAllow: row.scrollAllow ?? [] });

@@ -115,6 +115,12 @@
      "name": "뒤로가기 없음(R142)",
      "sel": ".confirm-modal .popup-back, .confirm-modal [data-back]",
      "count": 0
+    },
+    {
+     "name": "[로그아웃] = 빨강 단추(tone-danger · R145 B)",
+     "sel": ".confirm-modal .confirm-actions button.tone-danger",
+     "count": 1,
+     "contrast": true
     }
    ]
   },
@@ -177,7 +183,21 @@
      "sel": "[data-chat-input]",
      "count": 1
     }
-   ]
+   ],
+   "align": {
+    "root": ".question-card",
+    "checks": [
+     {
+      "k": "A1",
+      "row": ".q-head",
+      "items": ":scope > :not(.mg-spacer):not(.draw-head-l):not(.draw-head-c):not(.draw-head-r), :scope > .draw-head-l > *, :scope > .draw-head-c > *, :scope > .draw-head-r > *"
+     },
+     {
+      "k": "A8",
+      "els": ".q-head > *"
+     }
+    ]
+   }
   },
   {
    "id": "quiz-hint",
@@ -194,7 +214,21 @@
      "min": 1,
      "contrast": true
     }
-   ]
+   ],
+   "align": {
+    "root": ".question-card",
+    "checks": [
+     {
+      "k": "A1",
+      "row": ".q-head",
+      "items": ":scope > :not(.mg-spacer):not(.draw-head-l):not(.draw-head-c):not(.draw-head-r), :scope > .draw-head-l > *, :scope > .draw-head-c > *, :scope > .draw-head-r > *"
+     },
+     {
+      "k": "A8",
+      "els": ".q-head > *"
+     }
+    ]
+   }
   },
   {
    "id": "quiz-reveal",
@@ -282,7 +316,21 @@
      "sel": "[data-chat-input]",
      "count": 1
     }
-   ]
+   ],
+   "align": {
+    "root": ".draw-card",
+    "checks": [
+     {
+      "k": "A1",
+      "row": ".draw-head",
+      "items": ":scope > :not(.mg-spacer):not(.draw-head-l):not(.draw-head-c):not(.draw-head-r), :scope > .draw-head-l > *, :scope > .draw-head-c > *, :scope > .draw-head-r > *"
+     },
+     {
+      "k": "A8",
+      "els": ".draw-head > *"
+     }
+    ]
+   }
   },
   {
    "id": "draw-draw",
@@ -314,7 +362,21 @@
      "count": 1,
      "contrast": true
     }
-   ]
+   ],
+   "align": {
+    "root": ".draw-card",
+    "checks": [
+     {
+      "k": "A1",
+      "row": ".draw-head",
+      "items": ":scope > :not(.mg-spacer):not(.draw-head-l):not(.draw-head-c):not(.draw-head-r), :scope > .draw-head-l > *, :scope > .draw-head-c > *, :scope > .draw-head-r > *"
+     },
+     {
+      "k": "A8",
+      "els": ".draw-head > *"
+     }
+    ]
+   }
   },
   {
    "id": "draw-colors",
@@ -388,7 +450,21 @@
      "sel": "[data-chat-input]",
      "count": 1
     }
-   ]
+   ],
+   "align": {
+    "root": ".liar-card",
+    "checks": [
+     {
+      "k": "A1",
+      "row": ".liar-head",
+      "items": ":scope > :not(.mg-spacer):not(.draw-head-l):not(.draw-head-c):not(.draw-head-r), :scope > .draw-head-l > *, :scope > .draw-head-c > *, :scope > .draw-head-r > *"
+     },
+     {
+      "k": "A8",
+      "els": ".liar-head > *"
+     }
+    ]
+   }
   },
   {
    "id": "liar-people",
@@ -419,7 +495,21 @@
      "count": 1,
      "contrast": true
     }
-   ]
+   ],
+   "align": {
+    "root": ".mg-card",
+    "checks": [
+     {
+      "k": "A1",
+      "row": ".mg-head",
+      "items": ":scope > :not(.mg-spacer):not(.draw-head-l):not(.draw-head-c):not(.draw-head-r), :scope > .draw-head-l > *, :scope > .draw-head-c > *, :scope > .draw-head-r > *"
+     },
+     {
+      "k": "A8",
+      "els": ".mg-head > *"
+     }
+    ]
+   }
   },
   {
    "id": "mg-play",
@@ -437,7 +527,21 @@
      "count": 1,
      "contrast": true
     }
-   ]
+   ],
+   "align": {
+    "root": ".mg-card",
+    "checks": [
+     {
+      "k": "A1",
+      "row": ".mg-head",
+      "items": ":scope > :not(.mg-spacer):not(.draw-head-l):not(.draw-head-c):not(.draw-head-r), :scope > .draw-head-l > *, :scope > .draw-head-c > *, :scope > .draw-head-r > *"
+     },
+     {
+      "k": "A8",
+      "els": ".mg-head > *"
+     }
+    ]
+   }
   },
   {
    "id": "bj-play",
@@ -469,7 +573,21 @@
      "count": 2,
      "contrast": true
     }
-   ]
+   ],
+   "align": {
+    "root": ".mg-card",
+    "checks": [
+     {
+      "k": "A1",
+      "row": ".mg-head",
+      "items": ":scope > :not(.mg-spacer):not(.draw-head-l):not(.draw-head-c):not(.draw-head-r), :scope > .draw-head-l > *, :scope > .draw-head-c > *, :scope > .draw-head-r > *"
+     },
+     {
+      "k": "A8",
+      "els": ".mg-head > *"
+     }
+    ]
+   }
   },
   {
    "id": "bj-result",
@@ -525,7 +643,26 @@
      "sel": "[data-solo-input]",
      "count": 1
     }
-   ]
+   ],
+   "align": {
+    "root": "[data-solo-q]",
+    "checks": [
+     {
+      "k": "A1",
+      "row": ".q-head",
+      "items": ":scope > :not(.mg-spacer):not(.draw-head-l):not(.draw-head-c):not(.draw-head-r), :scope > .draw-head-l > *, :scope > .draw-head-c > *, :scope > .draw-head-r > *"
+     },
+     {
+      "k": "A8",
+      "els": ".q-head > *"
+     }
+    ]
+   }
   }
- ]
+ ],
+ "clockPart": {
+  "name": "판 시계 = 같은 부품(PlayClock · 옅은 알약 .q-timer) — R145",
+  "sel": "[data-play-clock].q-timer",
+  "count": 1
+ }
 }

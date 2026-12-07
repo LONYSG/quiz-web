@@ -166,7 +166,7 @@ async function partB(ctx) {
       await sleep(300);
       if (!ok) { fail += 1; rows.push(`| ${eng} | ${en} | ${key} | 미측정(판에 못 감) | | | | | | | 미측정 |`); continue; }
       const m = JSON.parse(await r.P.evaluate(MG_JS));
-      const al = JSON.parse(await r.P.evaluate(ALIGN_JS({ root: '.mg-card', checks: [{ k: 'A1', row: '.mg-head', items: ':scope > :is(.badge, .mg-round, .mg-left)' }, { k: 'A3', el: '.circle-pad, .angle-pad, .photo-frame', within: '.circle-stage, .angle-stage, .photo-stage' }, { k: 'A8', els: '.circle-pad, .angle-pad, .photo-frame' }] })));
+      const al = JSON.parse(await r.P.evaluate(ALIGN_JS({ root: '.mg-card', checks: [{ k: 'A1', row: '.mg-head', items: ':scope > :is(.badge, .mg-round, .mg-left, .q-timer)' }, { k: 'A3', el: '.circle-pad, .angle-pad, .photo-frame', within: '.circle-stage, .angle-stage, .photo-stage' }, { k: 'A8', els: '.circle-pad, .angle-pad, .photo-frame' }] })));
       const file = await shot(r.P, path.join(sdir(ROOT), 'b'), `b-${eng}-${en}-${key}`);
       const pass = al.fails.length === 0 && m.nums === 1 && m.num?.inHead && m.bars.length === 0 && m.secTexts <= 1 && m.page === 0 && (m.card?.bottom ?? 0) <= m.vh + 1;
       if (!pass) fail += 1;
@@ -211,7 +211,15 @@ async function partD(ctx) {
       const ok = await goScene(ctx, r, sc === 'guesser-hints' ? 'guesser' : sc);
       if (!ok) { fail += 1; rows.push(`| ${eng} | ${en} | ${sc} | 미측정(장면 못 감) | | | | | | | | 미측정 |`); continue; }
       if (sc === 'guesser-hints') { r.M.emit('draw.testLongWord', {}); await sleep(400); for (const kind of ['length', 'initial', 'topic']) { r.M.emit('draw.hint', { kind }); await sleep(250); } await sleep(500); }
-      const base = JSON.parse(await r.P.evaluate(LAYOUT_JS));
+      // ★ R145 F2 — 첫 측정 흔들림(V127: webkit · ipad-l 맞히는 사람 "키보드 전 그림판 300" 한 번 — 그림판이 자리 잡기 전) → 같은 값이 두 번 이어질 때까지 다시 잰다
+      let base = JSON.parse(await r.P.evaluate(LAYOUT_JS));
+      for (let g = 0; g < 12; g += 1) {
+        await sleep(250);
+        const again = JSON.parse(await r.P.evaluate(LAYOUT_JS));
+        const stable = JSON.stringify(again.boardIn) === JSON.stringify(base.boardIn) && JSON.stringify(again.input) === JSON.stringify(base.input);
+        base = again;
+        if (stable) break;
+      }
       await kbUp(r.P, '[data-chat-input]');
       await sleep(900);
       const s = await scene(r.P);
