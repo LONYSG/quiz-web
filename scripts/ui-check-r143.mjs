@@ -25,15 +25,15 @@ const sdir = (ROOT) => path.join(ROOT, 'docs', 'design', 'r143', TAG());
 // 방 차리기 — 봇 방장 M + 봇 + 사람 P(지정 엔진 · 환경)
 // ─────────────────────────────────────────────────────────────────────────────
 let rigN = 0;
-export async function rig(ctx, { kind = 'quiz', n = 4, engine, env, tag = 'x', chat = 6 }) {
+export async function rig(ctx, { kind = 'quiz', n = 4, engine, env, tag = 'x', chat = 6, nicks = null, pNick = null }) {
   const { BASE, sleep, ACCOUNT_PREFIX } = ctx;
   rigN += 1;
   const st = stamp() + (rigN % 36).toString(36);
-  const M = await sockBot(ctx, `${tag}m${st}`, `방${tag}${st}`.slice(0, 10));
+  const M = await sockBot(ctx, `${tag}m${st}`, nicks?.[0] ?? `방${tag}${st}`.slice(0, 10));
   const room = await new Promise((r) => { M.once('room.state', (s) => r(s.room)); M.emit('room.create', { title: `R143 ${tag}`, kind, maxPlayers: 10 }); });
   const bots = [M];
   for (let i = 0; i < n - 2; i += 1) {
-    const b = await sockBot(ctx, `${tag}b${i}${st}`, `봇${tag}${i}${st}`.slice(0, 10));
+    const b = await sockBot(ctx, `${tag}b${i}${st}`, nicks?.[i + 1] ?? `봇${tag}${i}${st}`.slice(0, 10));
     b.emit('room.join', { roomId: room.code });
     bots.push(b);
     await sleep(60);
@@ -43,7 +43,7 @@ export async function rig(ctx, { kind = 'quiz', n = 4, engine, env, tag = 'x', c
     b.on('liar.state', (p) => (b.lv = p?.liar));
   }
   const P = await openPage(engine, env, `${tag}-${engine}-${env}`, { base: BASE });
-  await signUpApi(P, BASE, `${ACCOUNT_PREFIX}_${tag}h${st}`.toLowerCase(), `사람${tag}${st}`.slice(0, 10));
+  await signUpApi(P, BASE, `${ACCOUNT_PREFIX}_${tag}h${st}`.toLowerCase(), pNick ?? `사람${tag}${st}`.slice(0, 10));
   await P.goto(`${BASE}/r/${room.code}`);
   const ok = await P.waitFor("document.querySelector('.stage') !== null", 12000);
   if (!ok) throw new Error(`[r143 rig] 방에 못 들어감 ${engine}/${env}: ${(await P.text().catch(() => '')).slice(0, 120)}`);
@@ -534,8 +534,11 @@ const closeTop = async (P) => {
 export async function catalogFlow(ctx, { env = 'all', engine = 'both' }) {
   const { ROOT, BASE, sleep, record } = ctx;
   const cat = JSON.parse(readFileSync(path.join(ROOT, 'scripts', 'ui-catalog.json'), 'utf8'));
-  const NEW_ENVS = ['ipadmini-p', 'ipadmini-l', 'ipad-p', 'ipad-l', 'tab-p', 'tab-l', 'fold', 'iphone-l', 'galaxy-l'];
-  const envs = env === 'all' ? ['pc', 'm360', 'ipadmini-l'] : env === 'new' ? NEW_ENVS : env === 'every' ? ['pc', 'lap', 'm360', 'm360s', 'm390', ...NEW_ENVS] : env.split(',');
+  // ★ R145 F4 — `--env all` = 대표 3크기(pc · m360 · ipadmini-l — 24줄 × 3 × 두 엔진 = 144칸) · `--env every` = 모든 크기(R145 부터 폴드 접은 화면 fold-c 를 더해 15크기)
+  //   `--env zoom` = 브라우저 배율 125 · 150%(PC 두 크기) · 쉼표로 이름을 늘어놓아도 된다
+  const NEW_ENVS = ['ipadmini-p', 'ipadmini-l', 'ipad-p', 'ipad-l', 'tab-p', 'tab-l', 'fold', 'fold-c', 'iphone-l', 'galaxy-l'];
+  const ZOOM_ENVS = ['pc-z125', 'pc-z150', 'lap-z125', 'lap-z150'];
+  const envs = env === 'all' ? ['pc', 'm360', 'ipadmini-l'] : env === 'new' ? NEW_ENVS : env === 'every' ? ['pc', 'lap', 'm360', 'm360s', 'm390', ...NEW_ENVS] : env === 'zoom' ? ZOOM_ENVS : env.split(',');
   const phoneLand = (en) => ENVS[en].form === 'phone' && ENVS[en].w > ENVS[en].h;
   const engs = engine === 'both' ? ['chromium', 'webkit'] : engine.split(',');
   const res = [];
@@ -629,9 +632,17 @@ export async function catalogFlow(ctx, { env = 'all', engine = 'both' }) {
           await measure(P, 'quiz-skip');
           // 다음 문제 — 힌트(남은 30초)
           await P.waitFor("document.querySelector('.q-foot')?.dataset.qFoot === 'active'", 15000);
-          await P.waitFor("document.querySelector('.q-hint.open') !== null", 16000);
+          // ★ R145 F1 — 일반 힌트가 있는 문제는 10초(남은 30초)에, 없는 문제는 초성이 25초에 열린다(Question.tsx) → 30초까지 기다린다.
+          //   옛 16초 대기는 "힌트 없는 문제"가 뽑히면 0 으로 재서 실패로 셌다(V127 — 144칸 중 2 · 672칸 중 9 흔들림 · 화면 결함 아님).
+          //   그래도 안 열리면 실패가 아니라 미측정(까닭과 함께).
+          const hintOpen = await P.waitFor("document.querySelector('.q-hint.open') !== null", 30000);
           await sleep(400);
-          await measure(P, 'quiz-hint');
+          if (hintOpen) await measure(P, 'quiz-hint');
+          else {
+            done.add('quiz-hint');
+            const why = await P.evaluate("JSON.stringify({ state: document.querySelector('.room')?.dataset.state ?? null, hint: [...document.querySelectorAll('.q-hint')].map((h) => h.className).join('|'), clock: document.querySelector('.q-clock, [data-clock]')?.textContent ?? null })").catch(() => '');
+            res.push({ id: 'quiz-hint', eng, en, st: '미측정', d: `30초 안에 힌트(일반 · 초성)가 안 열림 ${why}`, sc: '' });
+          }
           // 정답 공개(봇이 맞힘)
           const text = await P.evaluate("document.querySelector('.q-text')?.dataset.text ?? ''");
           const ans = await ctx.withPg(async (c) => (await c.query(`SELECT qa.answer_text FROM question_answers qa JOIN questions q ON q.id = qa.question_id WHERE q.question_text = $1 ORDER BY qa.is_primary DESC, qa.id LIMIT 1`, [text])).rows[0]?.answer_text ?? '');

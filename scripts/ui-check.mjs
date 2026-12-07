@@ -50,10 +50,28 @@ import WebSocket from 'ws';
 import { TEST_DATABASE_URL, assertTestServer, useTestDb } from './test-db.mjs';
 import { guardExit, rmDirRetry, sweepTemp } from './proc-lib.mjs';
 
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+// ★★★ R145 — `--parallel`(또는 UICHECK_PARALLEL=1): 실행마다 자기 포트 · 자기 검사 DB 사본(scripts/ui-check-parallel.mjs) · Playwright 길만
+const PARALLEL = process.argv.includes('--parallel') || process.env.UICHECK_PARALLEL === '1';
+let PAR = null;
+if (PARALLEL) {
+  const pwOnly = process.argv.some((a) => a === '--catalog' || /^--r14[345]=/.test(a));
+  if (!pwOnly) {
+    console.error('[ui-check] --parallel 은 Playwright 길(--catalog · --r143= · --r144= · --r145=)에서만 쓴다 — 옛 크롬 길은 남의 크롬을 끌 수 있다');
+    process.exit(1);
+  }
+  const { claimParallel } = await import('./ui-check-parallel.mjs');
+  PAR = await claimParallel({
+    ROOT,
+    candidates: process.env.UICHECK_PORT ? [Number(process.env.UICHECK_PORT)] : [3101, 3301, 4101, 5101, 6101],
+    templateUrl: process.env.DATABASE_URL ?? TEST_DATABASE_URL,
+  });
+  process.env.UICHECK_PORT = String(PAR.port);
+  process.env.DATABASE_URL = PAR.dbUrl;
+}
 // ★★★ R060 (D-253) — 검사는 quizweb_test 만(실 DB 로 서버를 띄우지 않는다 · 없으면 npm run db:test-init)
 await useTestDb('ui-check');
 
-const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SERVER_ENTRY = path.join(ROOT, 'server', 'dist', 'index.js');
 const CLIENT_INDEX = path.join(ROOT, 'client', 'dist', 'index.html');
 
@@ -765,12 +783,12 @@ async function ensureServer() {
     // ★★ R123 — 검사 서버는 기본으로 콘텐츠 줄이기를 끈다(미니게임만 버튼 · 주제 고르기 같은 옛 화면을 시험하는 묶음) · --r123 만 실제 규칙(TRIM)
     env: {
       ...process.env,
-      ...(R123_ONLY || R124_ONLY || R125_ONLY || R125_PART || R127_PART || R128_PART || R129_ONLY || R130_PART || R132_PART || R133_PART || R134_PART || R135_PART || R138_PART || R139_PART || R140_PART || R141_PART || R142_PART || R143_PART || R144_PART || CATALOG ? {} : { TRIM_OFF: '1' }),
+      ...(R123_ONLY || R124_ONLY || R125_ONLY || R125_PART || R127_PART || R128_PART || R129_ONLY || R130_PART || R132_PART || R133_PART || R134_PART || R135_PART || R138_PART || R139_PART || R140_PART || R141_PART || R142_PART || R143_PART || R144_PART || R145_PART || CATALOG ? {} : { TRIM_OFF: '1' }),
       ...(R138_PART ? { GONGBANG: '1', SOLO: '1', BELT: '1', ...(process.env.R138_ENV ? JSON.parse(process.env.R138_ENV) : {}) } : {}),
       ...(R139_PART ? { GONGBANG: '1', SOLO: '1', BELT: '1', SOLO_TEST_TIME_MS: '30000', ...(process.env.R139_ENV ? JSON.parse(process.env.R139_ENV) : {}) } : {}),
       // ★★★ R140 D-3 — R125 sweep B6 캐치 키 검사는 방장이 그리는 차례에 기댄다 → 차례가 무작위가 된 R139 2-C(8d4f5bbf)부터 방장 차례가 안 와 실패 · 옛 캐치 묶음(R083~R095)과 같이 검사 서버만 입장순
       ...(R125_ONLY || R125_PART ? { DRAW_TURN_ORDER: 'join' } : {}),
-      ...(R143_PART || R144_PART || CATALOG ? { GONGBANG: '1', SOLO: '1', BELT: '1', DRAW_TURN_ORDER: 'join', MINIGAME_TEST_STEP: '1', MINIGAME_PHASE_SCALE: '20', MINIGAME_PLAY_SCALE: '20', LIAR_SCALE: '20', DRAW_ROUND_MS: '600000', DRAW_REVEAL_MS: '600000', DRAW_KING_MS: '120000', CHAT_RATE_MAX: '1000', ...(process.env.R143_ENV ? JSON.parse(process.env.R143_ENV) : {}) } : {}),
+      ...(R143_PART || R144_PART || R145_PART || CATALOG ? { GONGBANG: '1', SOLO: '1', BELT: '1', DRAW_TURN_ORDER: 'join', MINIGAME_TEST_STEP: '1', MINIGAME_PHASE_SCALE: '20', MINIGAME_PLAY_SCALE: '20', LIAR_SCALE: '20', DRAW_ROUND_MS: '600000', DRAW_REVEAL_MS: '600000', DRAW_KING_MS: '120000', CHAT_RATE_MAX: '1000', ...(process.env.R143_ENV ? JSON.parse(process.env.R143_ENV) : {}) } : {}),
       ...(R142_PART ? { GONGBANG: '1', SOLO: '1', BELT: '1', DRAW_TURN_ORDER: 'join', MINIGAME_TEST_STEP: '1', MINIGAME_PHASE_SCALE: '20', MINIGAME_PLAY_SCALE: '20', LIAR_SCALE: '20', DRAW_REVEAL_MS: '60000', DRAW_KING_MS: '120000', ...(process.env.R142_ENV ? JSON.parse(process.env.R142_ENV) : {}) } : {}),
       ...(R141_PART ? { GONGBANG: '1', SOLO: '1', BELT: '1', DRAW_TURN_ORDER: 'join', MINIGAME_TEST_STEP: '1', MINIGAME_PHASE_SCALE: '20', MINIGAME_PLAY_SCALE: '20', MINIGAME_MAX_ROUNDS: '1', ...(process.env.R141_ENV ? JSON.parse(process.env.R141_ENV) : {}) } : {}),
       ...(R140_PART ? { GONGBANG: '1', SOLO: '1', BELT: '1', MINIGAME_TEST_STEP: '1', MINIGAME_PHASE_SCALE: '20', MINIGAME_PLAY_SCALE: '20', MINIGAME_MAX_ROUNDS: '1', ...(process.env.R140_ENV ? JSON.parse(process.env.R140_ENV) : {}) } : {}),
@@ -1150,6 +1168,8 @@ const R143_PART = (args.find((a) => a.startsWith('--r143=')) ?? '').slice(7);
 const CATALOG = args.includes('--catalog');
 /** ★★★ R144 — 이모지 지문 · 막대 셋 · 대비 · 아이패드 가로 키보드 힌트 줄 · 시계 세로 자리(`--r144=a,b,c,d,e`) — scripts/ui-check-r144.mjs */
 const R144_PART = (args.find((a) => a.startsWith('--r144=')) ?? '').slice(7);
+// ★★★ R145 — 판 시계 한 꼴 · 네 가지 합격 기준(scripts/ui-check-r145.mjs · `--r145=clock,d,e1,e2,sweep,states,compose`)
+const R145_PART = (args.find((a) => a.startsWith('--r145=')) ?? '').slice(7);
 /** ★ R042 D — 소리 전수 점검 (`--sound`): 클릭(PC)·터치 흉내(모바일)로 한 판 — 소리마다 호출·재생 경로를 본다 */
 const SOUND_ONLY = args.includes('--sound');
 // ★ R041 — 1536×864 = 15인치 FHD 125% (건우 노트북). lap2 = 같은 노트북 브라우저 안쪽 높이(주소창·탭을 뺀 추정치)
@@ -12038,13 +12058,14 @@ try {
 
   await ensureServer();
   // ★★★ R143 — Playwright 두 엔진 길은 옛 크롬(CDP)을 띄우지 않는다
-  if (R143_PART || R144_PART || CATALOG) {
+  if (R143_PART || R144_PART || R145_PART || CATALOG) {
     const uiHints0 = await setUiHints();
     console.log(`[ui-check] 테스트용 일반 힌트 ${uiHints0 ?? 0}건을 넣었다 (끝나면 되돌린다)`);
     const m = await import('./ui-check-r143.mjs');
     const ctx = { BASE, ROOT, sleep, record, withPg, ACCOUNT_PREFIX, cleanupAccounts, args, opt };
     if (R143_PART) await m.r143Flow(ctx, R143_PART);
     if (R144_PART) await (await import('./ui-check-r144.mjs')).r144Flow(ctx, R144_PART);
+    if (R145_PART) await (await import('./ui-check-r145.mjs')).r145Flow(ctx, R145_PART);
     if (CATALOG) await m.catalogFlow(ctx, { env: opt('--env', 'all'), engine: opt('--engine', 'both') });
     throw Object.assign(new Error('shots done'), { shotsDone: true });
   }
@@ -13881,6 +13902,10 @@ try {
   const restoredHints = await clearUiHints();
   console.log(`[ui-check] 테스트용 일반 힌트 ${restoredHints ?? 0}건을 되돌렸다`);
   stopServer();
+  if (PAR) {
+    await sleep(800);
+    await PAR.release();
+  }
 }
 
 // ★ R107 (D-366) — 이 묶음을 도는 동안 CSP 위반 0(보안 헤더가 화면을 깨지 않는다)

@@ -32,6 +32,14 @@ export const ENVS = {
   'tab-l': { w: 1024, h: 640, touch: true, dpr: 2.25, form: 'tablet', kb: 330, src: "Playwright devices['Galaxy Tab S9 landscape'] 1024×640" },
   // 폴드 펼침 — Playwright 기기 목록(1.65)의 Galaxy Z Fold 6 펼친 화면(보이는 영역 928×1004) — 거의 네모
   fold: { w: 928, h: 1004, touch: true, dpr: 2.25, form: 'tablet', kb: 330, src: "Playwright devices['Galaxy Z Fold 6'] 928×1004(펼침)" },
+  // ★★★ R145 — 폴드 접은 바깥 화면(찬종 12-07 "폴드류") — 갤럭시 Z 폴드5 커버 344×882 · 화소 배율 2.625(크롬 개발자 도구 기기 목록 "Galaxy Z Fold 5").
+  //   Playwright 1.65 기기 목록의 커버 화면은 Fold 6 Cover 484×1112 · Fold 7 Cover 360×764 뿐 — 360 보다 좁은 것이 없어 크롬 목록 값을 쓴다(지시서 "약 344"와 같음)
+  'fold-c': { w: 344, h: 882, touch: true, dpr: 2.625, form: 'phone', kb: 300, src: '크롬 개발자 도구 "Galaxy Z Fold 5"(접은 바깥 화면) 344×882 · 2.625' },
+  // ★★★ R145 — 브라우저 배율(찬종 노트북 = FHD · 윈도 125%): 배율 z 면 CSS 크기 = 화면 ÷ z · 화소 배율 × z(터치 없음 · PC)
+  'pc-z125': { w: 1024, h: 576, touch: false, dpr: 1.25, form: 'pc', src: '1280×720 에서 브라우저 125%' },
+  'pc-z150': { w: 853, h: 480, touch: false, dpr: 1.5, form: 'pc', src: '1280×720 에서 브라우저 150%' },
+  'lap-z125': { w: 1229, h: 691, touch: false, dpr: 1.5625, form: 'pc', src: '1536×864(FHD 윈도 125%) 에서 브라우저 125%' },
+  'lap-z150': { w: 1024, h: 576, touch: false, dpr: 1.875, form: 'pc', src: '1536×864(FHD 윈도 125%) 에서 브라우저 150%' },
   'iphone-l': { w: 734, h: 343, touch: true, dpr: 3, form: 'phone', kb: 200, src: "Playwright devices['iPhone 15 landscape'] 734×343" },
   'galaxy-l': { w: 780, h: 360, touch: true, dpr: 3, form: 'phone', kb: 200, src: "Playwright devices['Galaxy S24 landscape'] 780×360" },
 };
