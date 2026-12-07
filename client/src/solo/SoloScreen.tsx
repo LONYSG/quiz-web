@@ -52,6 +52,7 @@ import Icon from '../Icon.js';
 import Notice from '../Notice.js';
 import PopupClose from '../PopupClose.js';
 import QuestionText from '../QuestionText.js';
+import { PictureText } from '../Emoji.js';
 import type { PointBalance } from '../api.js';
 import { MINE, loadPoints, warmPoints } from '../mine.js';
 import { openInfo } from '../InfoHost.js';
@@ -696,12 +697,12 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
           <section className="card solo-wrongs" aria-label="틀린 문제" data-solo-wrongs>
             {e.wrongs.map((w) => (
               <div key={w.n} className="solo-wq" data-wq={w.n}>
-                <p className="solo-wq-text">{w.text}</p>
+                <p className="solo-wq-text"><PictureText text={w.text} /></p>
                 <p className="solo-wq-ans">
                   <small className="dim">정답</small> <b>{w.answer}</b>
                   <VideoLine video={w.video} compact />
                 </p>
-                {w.explanation && <p className="solo-wq-expl dim">{w.explanation}</p>}
+                {w.explanation && <p className="solo-wq-expl dim"><PictureText text={w.explanation} /></p>}
               </div>
             ))}
           </section>
@@ -797,7 +798,7 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
                 <p className="solo-answer">
                   <small className="dim">정답</small> <b>{last.answer}</b>
                 </p>
-                {last.explanation && <p className="solo-expl" data-solo-expl>{last.explanation}</p>}
+                {last.explanation && <p className="solo-expl" data-solo-expl><PictureText text={last.explanation} /></p>}
                 {/* ★★★ R128 B-2 — 영상 줄(누르면 새 탭 · 그 문제 시각 · 판은 일시정지 — 링크를 눌렀다고 목숨이 깎이거나 끝나지 않는다) */}
                 <VideoLine video={last.video} onOpen={() => doPause('link')} />
               </div>

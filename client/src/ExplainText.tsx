@@ -7,6 +7,7 @@
 // =============================================================================
 
 import { useLayoutEffect, useRef } from 'react';
+import { PictureText } from './Emoji.js';
 
 const MIN_SCALE = 0.75;
 
@@ -40,7 +41,8 @@ export default function ExplainText({ text }: { text: string }) {
   }, [text]);
   return (
     <p ref={ref} className="reveal-explain" data-wrap-ok>
-      {text}
+      {/* ★★★ R144 A — 해설 속 그림 이모지도 Twemoji(지문과 같은 부품) */}
+      <PictureText text={text} />
     </p>
   );
 }

@@ -25,6 +25,7 @@ import { FEEDBACK_REASONS, REPORT_KINDS, REPORT_TEXT_MAX, minigameName } from '@
 import Icon from './Icon.js';
 import PopupClose from './PopupClose.js';
 import { getEmojiInsert } from './emojiCatalog.js';
+import { PictureText } from './Emoji.js';
 import { getTheme } from './theme.js';
 import { closePopup, useCurrentPopup, usePopup } from './popup.js';
 import Sheet from './Sheet.js';
@@ -505,7 +506,8 @@ function RecentRow({ t, onPick }: { t: RecentTarget; onPick: () => void }) {
           <span className="rr-head">문제 {t.questionIndex}</span>
           {/* ★★★ R135 A-2 — 문제 번호(#id)는 보이지 않는다 */}
           <span className="rr-text dim" title={t.text ?? ''}>
-            {t.text}
+            {/* ★★★ R144 A — 질문 앞 글자 속 그림 이모지도 Twemoji */}
+            <PictureText text={t.text ?? ''} />
             {t.text && t.text.length >= 24 ? '…' : ''}
           </span>
           {/* ★ R102 (#129) — 공개된 정답(질문 앞 글자만으로는 어느 문제인지 못 알아본다) · 옛 저장분은 없음 */}

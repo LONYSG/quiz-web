@@ -119,3 +119,36 @@ export function protectEmojiTokens(text: string): { text: string; restore: (mask
     restore: (masked) => masked.replace(/[-]/g, (c) => toks[c.charCodeAt(0) - 0xe001] ?? ''),
   };
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// ★★★ R144 A (찬종 12-06 "속담에서 '아닌 밤중에 홍두깨' 2번째 같은 거") — 문항 지문 속 그림 이모지를 Twemoji SVG 로
+//   글자 그대로 두면 기기 글꼴이 그린다 → 그 글자가 없는 기기(윈도우 10 · 옛 안드로이드 · 옛 iOS)는 빈 네모(🪵 13.0 · 🪖)나
+//   글자 둘(🇺🇸 → "US")이 된다. 반응 이모티콘 · 미니게임 그림과 같은 /emoji/<code>.svg(@twemoji/svg)로 그린다.
+//   ★ 그림으로 바꾸는 묶음 = 그림으로 보이는 묶음만(Emoji_Presentation · FE0F · 깃발 · 키캡) — ♂ · © 처럼 글자 꼴 기호는 글자 그대로
+//     (shared/solo.ts isEmojiQuestion 이 세는 기준과 같다 + 키캡 1️⃣).
+// ─────────────────────────────────────────────────────────────────────────────
+const PICTURE_RE = /\p{Emoji_Presentation}|️|\p{Regional_Indicator}|⃣/u;
+
+/** Twemoji 파일 이름(코드) — 코드 포인트 16진수를 '-' 로 · FE0F 는 ZWJ 묶음이 아닐 때 뗀다(twemoji 규칙) */
+export function twemojiCode(g: string): string {
+  const s = g.includes('‍') ? g : g.replace(/️/g, '');
+  return [...s].map((c) => c.codePointAt(0)!.toString(16)).join('-');
+}
+
+export type PicturePart = { kind: 'text'; text: string } | { kind: 'pic'; text: string; code: string };
+
+/** 글 → 글자 · 그림(묶음 하나 = 그림 하나) 조각. 이어진 글자는 한 조각 */
+export function pictureParts(text: string): PicturePart[] {
+  const out: PicturePart[] = [];
+  if (!PICTURE_RE.test(text)) return text ? [{ kind: 'text', text }] : out;
+  segmenter ??= new Intl.Segmenter('und', { granularity: 'grapheme' });
+  for (const { segment } of segmenter.segment(text)) {
+    if (PICTURE_RE.test(segment)) out.push({ kind: 'pic', text: segment, code: twemojiCode(segment) });
+    else {
+      const last = out[out.length - 1];
+      if (last && last.kind === 'text') last.text += segment;
+      else out.push({ kind: 'text', text: segment });
+    }
+  }
+  return out;
+}

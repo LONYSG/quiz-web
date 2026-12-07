@@ -13,6 +13,7 @@ import type { MinigameView } from '../useRoom.js';
 import { useFrameNow, usePlayT0 } from './playClock.js';
 import { NumberInput, isDecoded, preloadAll } from './QuizParts.js';
 import { typingTarget } from '../reportGuard.js';
+import { twemoji } from '../emojiCatalog.js';
 
 interface Props {
   socket: Socket;
@@ -21,7 +22,8 @@ interface Props {
   mobile: boolean;
 }
 
-export const twemoji = (code: string) => `/emoji/${code}.svg`;
+// ★★★ R144 A — 한 곳(emojiCatalog.twemoji)으로 옮김 · 문항 지문 그림도 같은 길
+export { twemoji };
 
 // ★★★ R143 A — 판 안 시간 막대(TimeBar)는 뺐다: 남은 초는 판 머리 숫자(MinigameStage PLAY_CLOCK_HEAD)
 

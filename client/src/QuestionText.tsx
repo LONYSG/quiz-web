@@ -12,6 +12,7 @@
 
 import { splitSentences } from '@quiz/shared';
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { PictureText } from './Emoji.js';
 
 /** 기본 글자 크기(px) — R034 의 1.28rem(20.5px)에서 조금 줄였다 */
 const BASE_PX = 19;
@@ -94,7 +95,8 @@ export default function QuestionText({ text }: { text: string }) {
     >
       {lines.map((line, i) => (
         <span key={i} className="q-line">
-          {line}
+          {/* ★★★ R144 A — 그림 이모지는 Twemoji 그림(기기 글꼴에 없는 글자 = 빈 네모였다 · 🪵 🪖 🇺🇸) */}
+          <PictureText text={line} />
         </span>
       ))}
     </div>

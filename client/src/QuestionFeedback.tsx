@@ -19,11 +19,14 @@ import { usePopup } from './popup.js';
 import Sheet from './Sheet.js';
 import { QReportButton } from './AppReport.js';
 import { useUiMode } from './uiMode.js';
+import { PictureText } from './Emoji.js';
 
 // ── (나)(다) 결과 · 로비 목록 ─────────────────────────────────────────────────
 /** 모바일 접힌 줄에 보이는 질문 앞 글자 수 */
 const MOBILE_HEAD = 28;
-const headOf = (s: string, n: number) => ([...s].length > n ? `${[...s].slice(0, n).join('')}…` : s);
+// ★★★ R144 A — 글자 묶음(grapheme)으로 자른다(옛: 코드 포인트 — 🇺🇸 · 👨‍🏫 가 반으로 잘릴 수 있었다)
+const graphemes = (s: string) => [...new Intl.Segmenter('und', { granularity: 'grapheme' }).segment(s)].map((x) => x.segment);
+const headOf = (s: string, n: number) => { const g = graphemes(s); return g.length > n ? `${g.slice(0, n).join('')}…` : s; };
 
 function FeedbackRow({ item, open, onToggle }: { item: FeedbackItem; open: boolean; onToggle: () => void }) {
   const mobile = useUiMode() === 'mobile';
@@ -36,7 +39,7 @@ function FeedbackRow({ item, open, onToggle }: { item: FeedbackItem; open: boole
         <span className="fb-no mono">{item.index}</span>
         <button type="button" className="fb-q" aria-expanded={open} onClick={onToggle}>
           {/* ★ 질문은 복사 막기 그대로(R050) */}
-          <span className="fb-text no-copy" data-wrap-ok={open || undefined}>{shown}</span>
+          <span className="fb-text no-copy" data-wrap-ok={open || undefined}><PictureText text={shown} /></span>
           {(open || !mobile) && (
             <span className="fb-answer dim">
               정답 <strong>{item.answer}</strong>

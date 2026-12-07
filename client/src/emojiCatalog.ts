@@ -116,8 +116,11 @@ export function useEmojiCatalog(): typeof cache {
   return cache;
 }
 
+/** 표준 그림(Twemoji SVG) 길 — 코드(1fab5 · 1f1fa-1f1f8) → /emoji/<code>.svg (서버 @twemoji/svg) */
+export const twemoji = (code: string) => `/emoji/${code}.svg`;
+
 export function emojiSrc(e: EmojiMeta): string {
-  return e.kind === 'custom' ? `/api/emoji/${e.id}/image` : `/emoji/${e.code}.svg`;
+  return e.kind === 'custom' ? `/api/emoji/${e.id}/image` : twemoji(e.code ?? '');
 }
 
 // ── ★★★ R057 — 고르기 창 "바로 보내기 ⇄ 입력창에 넣기" (기본 바로 보내기 · 계정에도 저장 — prefsSync) ──
