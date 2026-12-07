@@ -1,0 +1,1465 @@
+{
+ "done": true,
+ "note": "고침-15 31장: 판정 sonnet 1 · changed 밖 칸은 기계 대조 · 질문이 바뀐 다섯(n9664 · n9709 · n9841 · n9930 · n9504)은 등급 · 알가치(sonnet) · 블라인드(haiku) 다시 · again n9041 은 세 칸 나란히 · 기준 값은 15차 판정(v127-newcards15) · n9041 은 v127-fix14 값을 옮김",
+ "counts": {
+  "fix": 7,
+  "need": 6,
+  "ok": 18
+ },
+ "cards": [
+  {
+   "key": "n9525",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "모래와 실트가 먼저 쌓이는 위치로 배후습지와 강가의 높이 차를 설명했습니다.",
+   "verdict": "fix",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "배후습지와 강 사이에 자연제방이 생기는 건 …",
+     "resolved": true,
+     "how": "배후습지와 강가의 높이 차를 주어로 세우고 story2 의 모래·실트·유속 감소 안에서 다시 썼다"
+    }
+   ],
+   "newFlaws": [
+    {
+     "field": "explanation",
+     "span": "배후습지와 강가의 높이 차는 홍수 때 물살이 느려지면서 생깁니다. 물에 실려 온 모래와 실트가 강 가까이에 먼저 가라앉기 때문입니다.",
+     "why": "해설이 여전히 강가에 자연제방이 먼저 쌓이는 이야기(주인공이 정답이 아님)이고 힌트의 '강 바로 옆에는 자연적으로 둑이 생깁니다'와 같은 사실이다 — 고치기 전 흠(form · 되풀이)이 그대로",
+     "right": "배후습지가 낮은 늪으로 남는 까닭(물이 빠지지 않고 고임)을 해설의 중심으로",
+     "kind": "form"
+    }
+   ],
+   "unsureLines": [],
+   "note": "여전히 강가에 먼저 쌓이는 쪽 이야기가 중심이라 힌트(강 옆 둑)와 가깝지만 모래·실트·물살이라는 새 사실이 있어 ok. 배후습지가 낮게 남는 까닭(core)은 안 나옴. · [이 창이 세 칸 나란히 다시 읽고 fix 로 올림]",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 4,
+   "gradeWhy": "4 — 지리 전문 용어 · 정의→이름",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "교과 지형 개념",
+   "blindAnswer": "배후습지",
+   "blindClass": "match",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "배후습지",
+    "also": [
+     "背後濕地"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "배후습지": 1
+    },
+    "wikiSeen": {
+     "배후습지": "있음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n9530",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "5·16 당일 최고회의 의장을 밝히고 그날 보낸 친서를 이어 설명했습니다.",
+   "verdict": "fix",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "국가재건최고회의 의장 장도영은 5·16 당일 … 친서를 보냈습니다.",
+     "resolved": true,
+     "how": "최고회의 의장 자리를 5·16 당일 장도영이 맡고 있었다고 먼저 밝히고 친서로 이었다(story1 안)"
+    }
+   ],
+   "newFlaws": [
+    {
+     "field": "explanation",
+     "span": "국가재건최고회의 의장 자리는 5·16 당일 장도영이 맡고 있었습니다. 장도영 의장은 그날 케네디 미국 대통령과 다그 하마슐드 유엔 사무총장에게 친서를 보냈습니다.",
+     "why": "주인공이 정답(국가재건최고회의)이 아니라 장도영이고, 친서 한 건으로 끝나 기구가 무엇을 했는지 · 이야기가 어디로 가는지 없다 — 고치기 전 흠(form)이 주어만 바뀌어 그대로",
+     "right": "기구가 한 일(입법 · 사법 · 행정을 겸함 · 의장이 바뀐 일)을 한 줄기로 맺는다",
+     "kind": "form"
+    }
+   ],
+   "unsureLines": [],
+   "note": "주어가 최고회의 의장 자리로 바뀌어 힌트(박정희 7월 의장)와 이어 읽힌다. · [이 창이 세 칸 나란히 다시 읽고 fix 로 올림]",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 4,
+   "gradeWhy": "4 — 이름 낯선 정치 기구 · 설명→이름",
+   "worth": 2,
+   "worthKind": "고유명사",
+   "worthWhy": "현대사 기구 이름",
+   "blindAnswer": "국가재건최고회의",
+   "blindClass": "match",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "국가재건최고회의",
+    "also": [
+     "국가 재건 최고 회의",
+     "최고회의"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "국가재건최고회의": 1,
+     "국가 재건 최고 회의": 1,
+     "최고회의": 0
+    },
+    "wikiSeen": {
+     "국가재건최고회의": "있음",
+     "국가 재건 최고 회의": "없음",
+     "최고회의": "→국가재건최고회의"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n9622",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "의회 소재를 되풀이한 구절을 걷어 내고 입법 수도라는 지위를 남겼습니다.",
+   "verdict": "fix",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "케이프타운은 의회가 있는 남아프리카공화국의 입법 수도입니다",
+     "resolved": true,
+     "how": "'의회가 있는' 되풀이를 걷고 입법 수도라는 지위만 남겼다(story2 안)"
+    }
+   ],
+   "newFlaws": [
+    {
+     "field": "explanation",
+     "span": "케이프타운은 남아프리카공화국의 입법 수도입니다.",
+     "why": "힌트의 '국회의사당이 이 도시에 있다'를 '입법 수도'로 바꿔 말한 것뿐이라 같은 사실이 두 칸에 있다(고치기 전과 같은 흠이 남음)",
+     "right": "의회와 다른 새 사실(행정 · 사법 수도가 어디인지 · 세 수도로 나뉜 까닭)로 바꾼다",
+     "kind": "repeat"
+    }
+   ],
+   "unsureLines": [],
+   "note": "입법 수도가 힌트의 국회의사당과 뜻이 가깝지만 지위 이름이라는 새 정보가 있다. 얇은 해설. · [이 창이 세 칸 나란히 다시 읽고 fix 로 올림]",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 4,
+   "gradeWhy": "4 — 별칭에서 도시로 · 이걸 어떻게 알아",
+   "worth": 2,
+   "worthKind": "상식",
+   "worthWhy": "도시 별칭 상식",
+   "blindAnswer": "케이프타운",
+   "blindClass": "match",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "케이프타운",
+    "also": [
+     "Cape Town",
+     "마더 시티",
+     "Mother City"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "케이프타운": 1,
+     "마더 시티": 0
+    },
+    "wikiSeen": {
+     "케이프타운": "있음",
+     "마더 시티": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n9630",
+   "status": "need",
+   "changed": [],
+   "gptNote": "회의를 소집한 인물과 언론 검열, 작가 피살 사건 외에 힌트로 쓸 독립된 단서가 필요합니다.",
+   "verdict": "need",
+   "fixed": [],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "",
+   "unchangedCheck": "—",
+   "again": false,
+   "reason": "gpt 가 need 로 돌려보냄(근거 재료 부족)"
+  },
+  {
+   "key": "n9644",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "뜻풀이가 빠진 이름 유래 대신 〈출애굽기〉가 기록한 첫날을 밝혔습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "성경에는 ‘만 후’라는 질문에서 만나의 이름이 유래했다는 이야기가 나옵니다.",
+     "resolved": true,
+     "how": "뜻 없는 이름 유래를 버리고 출애굽기가 기록한 첫날(둘째 달 보름)로 바꿨다(story2 안)"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 2,
+   "gradeWhy": "2 — 성경 속 널리 아는 음식 · 설명→이름",
+   "worth": 3,
+   "worthKind": "유래",
+   "worthWhy": "만나라는 말의 유래",
+   "blindAnswer": "만나",
+   "blindClass": "match",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "만나",
+    "also": [
+     "manna"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "만나": 2
+    },
+    "wikiSeen": {
+     "만나": "있음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n9648",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "방위선 묘사 대신 항해 지도 가운데 가장 오래된 유형이라는 단서를 썼습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "hint",
+     "span": "선들이 뻗어 나오는 중심에는 바람의 방향을 나타내는 그림이 놓여 있습니다.",
+     "resolved": true,
+     "how": "core 의 '가장 오래된 유형의 해도'로 교체해 질문과 겹치지 않는다"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 5,
+   "gradeWhy": "5 — 항해 지도 전문 용어 · 이름 낯섦",
+   "worth": 1,
+   "worthKind": "고유명사",
+   "worthWhy": "낯선 전문 용어 암기",
+   "blindAnswer": "포르톨라노 해도",
+   "blindClass": "match",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "포르톨라노",
+    "also": [
+     "포르톨라노 해도",
+     "포르톨란 해도",
+     "portolan chart",
+     "portolan"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "포르톨라노": 1,
+     "포르톨라노 해도": 0,
+     "포르톨란 해도": 0
+    },
+    "wikiSeen": {
+     "포르톨라노": "있음",
+     "포르톨라노 해도": "없음",
+     "포르톨란 해도": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n9650",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "조약을 맺은 두 나라와 조약의 성격, 서명 날짜와 장소를 밝혔습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "사라고사 조약에 서명한 카를 5세는 합스부르크가의 황제였습니다.",
+     "resolved": true,
+     "how": "조약이 카스티야와 포르투갈 사이 평화 조약이라는 성격과 서명 날짜·장소로 다시 썼다(core 안)"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [
+    {
+     "line": "core",
+     "relies": "카스티야와 포르투갈이 맺은 평화 조약 · 1529년 4월 22일 · 아라곤 왕국의 사라고사"
+    }
+   ],
+   "note": "core 기계 대조가 '없음(9/17)'이라 그 줄에만 기대는 구절은 unsureLines 로.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 5,
+   "gradeWhy": "5 — 마이너 조약 이름 · 숫자 단서",
+   "worth": 1,
+   "worthKind": "숫자",
+   "worthWhy": "조약 이름 암기",
+   "blindAnswer": "사라고사 조약",
+   "blindClass": "match",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "사라고사 조약",
+    "also": [
+     "사라고사 항복",
+     "사라고사 협정",
+     "Treaty of Zaragoza",
+     "Treaty of Saragossa"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "사라고사 조약": 0,
+     "사라고사 항복": 0,
+     "사라고사 협정": 0
+    },
+    "wikiSeen": {
+     "사라고사 조약": "있음",
+     "사라고사 항복": "없음",
+     "사라고사 협정": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n9662",
+   "status": "need",
+   "changed": [],
+   "gptNote": "배우의 좌우 배치와 카메라가 선을 넘을 때 생기는 혼란 외에 힌트로 쓸 독립된 단서가 필요합니다.",
+   "verdict": "need",
+   "fixed": [],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "",
+   "unchangedCheck": "—",
+   "again": false,
+   "reason": "gpt 가 need 로 돌려보냄(근거 재료 부족)"
+  },
+  {
+   "key": "n9664",
+   "status": "ready",
+   "changed": [
+    "question",
+    "explanation"
+   ],
+   "gptNote": "질문에 워너브러더스와 1926년을 넣어 바이타포니와 구별하고 해설에 첫 상영작을 남겼습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "question",
+     "span": "영화의 소리를 필름에 직접 싣지 않고 별도 음반에 담았던 초기 유성 영화 장치",
+     "resolved": true,
+     "how": "워너브러더스·1926년 단서를 질문에 더해 같은 방식의 다른 장치와 갈랐다"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "질문에 정답 글자 없음. 해설은 《돈 후안》만 남겨 질문의 워너·1926과 겹치지 않는다.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": true,
+   "grade": 5,
+   "gradeWhy": "5 — 영화사 장비 이름(바이타폰) · 애호가 영역 · 처음 듣는 이름",
+   "worth": 2,
+   "worthKind": "취미세부",
+   "worthWhy": "영화 기술사 취미 세부",
+   "blindAnswer": "바이타포닉",
+   "blindClass": "same",
+   "carried": "다시 매김(질문 바뀜)",
+   "oldGrade": 5,
+   "oldWorth": 1,
+   "add": "바이타포니",
+   "answer": {
+    "main": "바이타폰",
+    "also": [
+     "비타폰",
+     "Vitaphone",
+     "바이타포니"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "바이타폰": 0,
+     "비타폰": 0
+    },
+    "wikiSeen": {
+     "바이타폰": "없음",
+     "비타폰": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n9665",
+   "status": "need",
+   "changed": [],
+   "gptNote": "영사기와 곡면 스크린의 구성, 첫 상영 외에 힌트로 쓸 독립된 단서가 필요합니다.",
+   "verdict": "need",
+   "fixed": [],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "",
+   "unchangedCheck": "—",
+   "again": false,
+   "reason": "gpt 가 need 로 돌려보냄(근거 재료 부족)"
+  },
+  {
+   "key": "n9666",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "장르의 출발점이라는 평가와 겹치는 부분을 빼고 작품 길이에 대한 평가를 남겼습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "엘리엇은 《월장석》을 … 가장 길고 뛰어난 작품이라고까지 평했습니다. 이 장르를 만들어 낸 작가도 …",
+     "resolved": true,
+     "how": "질문과 겹친 출발점·장르 평가를 걷고 '가장 길다'는 평만 남겼다(core 안)"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "한 문장으로 얇지만 새 사실이다.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 5,
+   "gradeWhy": "5 — 세대 밖 외국 소설 · 마니아 세부",
+   "worth": 1,
+   "worthKind": "고유명사",
+   "worthWhy": "작품 이름 암기",
+   "blindAnswer": "월장석",
+   "blindClass": "match",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "월장석",
+    "also": [
+     "문스톤",
+     "The Moonstone"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "월장석": 1,
+     "문스톤": 1
+    },
+    "wikiSeen": {
+     "월장석": "있음",
+     "문스톤": "→월장석"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n9667",
+   "status": "need",
+   "changed": [],
+   "gptNote": "죽은 농노를 이용한 대출 계획과 2부 원고 소각 외에 힌트로 쓸 독립된 단서가 필요합니다.",
+   "verdict": "need",
+   "fixed": [],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "",
+   "unchangedCheck": "—",
+   "again": false,
+   "reason": "gpt 가 need 로 돌려보냄(근거 재료 부족)"
+  },
+  {
+   "key": "n9670",
+   "status": "need",
+   "changed": [],
+   "gptNote": "바자로프의 성격과 ‘허무주의’라는 말의 확산 외에 힌트로 쓸 작품의 단서가 필요합니다.",
+   "verdict": "need",
+   "fixed": [],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "",
+   "unchangedCheck": "—",
+   "again": false,
+   "reason": "gpt 가 need 로 돌려보냄(근거 재료 부족)"
+  },
+  {
+   "key": "n9701",
+   "status": "ready",
+   "changed": [
+    "hint",
+    "explanation"
+   ],
+   "gptNote": "힌트의 스와힐리어 뜻을 바로잡고 해설에는 영어 별명만 남겼습니다.",
+   "verdict": "fix",
+   "fixed": [
+    {
+     "field": "hint",
+     "span": "스와힐리어에서는 ‘야생의 개’라는 뜻의 이름으로도 불립니다.",
+     "resolved": true,
+     "how": "story3 대로 '야만스러운 개'로 바로잡았다"
+    },
+    {
+     "field": "explanation",
+     "span": "바센지는 짖는 방식이 다른 개들과 달라 영어권에서 ‘짖지 않는 개’라는 별명이 붙었습니다.",
+     "resolved": true,
+     "how": "짖는 방식 되풀이를 걷고 영어 별명 barkless dog 만 남겼다(story2 안)"
+    }
+   ],
+   "newFlaws": [
+    {
+     "field": "explanation",
+     "span": "바센지의 영어 별명은 ‘barkless dog’, 곧 ‘짖지 않는 개’입니다.",
+     "why": "질문이 이미 '짖지 않는 품종'이라고 말했고 해설은 그 말을 영어로 옮겨 되풀이할 뿐 새 사실이 없다(질문 · 해설 두 칸에 같은 사실)",
+     "right": "질문에 없는 사실(왜 짖지 못하나 · 어떻게 우는가 · 사냥 쓰임)로 바꾼다",
+     "kind": "repeat"
+    }
+   ],
+   "unsureLines": [],
+   "note": "질문의 '짖지 않는'과 뜻은 가깝지만 별명이라는 새 사실이 있다. · [이 창이 세 칸 나란히 다시 읽고 fix 로 올림]",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 4,
+   "gradeWhy": "4 — 개 품종 이름 · 애호가 영역",
+   "worth": 2,
+   "worthKind": "취미세부",
+   "worthWhy": "견종 취미 지식",
+   "blindAnswer": "바센지",
+   "blindClass": "match",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "바센지",
+    "also": [
+     "Basenji",
+     "콩고 개"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "바센지": 0,
+     "콩고 개": 0
+    },
+    "wikiSeen": {
+     "바센지": "있음",
+     "콩고 개": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n9705",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "질문에 나온 지명 유래와 호랑이 사냥을 덜고 한국표범 사례를 남겼습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "풍산개는 함경남도 풍산군에서 이름을 얻었습니다. 이 개는 시베리아호랑이뿐 아니라 한국표범을 …",
+     "resolved": true,
+     "how": "질문과 겹친 지명 유래·호랑이를 걷고 한국표범 사냥만 남겼다(story2 안)"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "한 줄로 얇다.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 2,
+   "gradeWhy": "2 — 풍산 지명 단서가 곧 이름",
+   "worth": 2,
+   "worthKind": "상식",
+   "worthWhy": "한국 토종개 상식",
+   "blindAnswer": "북청사자개",
+   "blindClass": "wide",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "풍산개",
+    "also": [
+     "豐山개",
+     "Pungsan dog",
+     "Poongsan dog"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "풍산개": 1,
+     "豐山개": 1
+    },
+    "wikiSeen": {
+     "풍산개": "있음",
+     "豐山개": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n9709",
+   "status": "ready",
+   "changed": [
+    "question"
+   ],
+   "gptNote": "붉은 옷의 빛깔에 붙은 이름을 묻는 문장으로 좁혔습니다.",
+   "verdict": "fix",
+   "fixed": [
+    {
+     "field": "question",
+     "span": "가톨릭 고위 성직자가 신앙을 위해 목숨도 내놓겠다는 뜻으로 입는 옷의 색은 무엇일까요?",
+     "resolved": false,
+     "how": "'붉은 옷의 빛깔에는 어떤 이름이 붙었을까요'로 바꿨으나 빨간색 같은 일반 색 답과 '추기경의 진홍색'이 아직 갈리지 않는다"
+    }
+   ],
+   "newFlaws": [
+    {
+     "field": "question",
+     "span": "입는 붉은 옷의 빛깔에는 어떤 이름이 붙었을까요",
+     "why": "질문이 고위 성직자(추기경)·붉은 옷을 이미 말해 정답 '추기경의 진홍색' 뜻이 그대로 들어가 있고, 이름을 묻는다 해도 '빨간색·진홍색'이 같이 맞는다(core quote: blood-like red)",
+     "right": "예: '추기경이 입는 붉은색에서 이름을 딴 새는 무엇일까요'처럼 답 형태를 좁히거나, 질문에서 '붉은 옷'을 빼고 다른 단서로",
+     "kind": "unique"
+    }
+   ],
+   "unsureLines": [],
+   "note": "인정 답에 빨간색 계열을 받을지 정해도 된다.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": true,
+   "grade": 3,
+   "gradeWhy": "3 — 추기경 붉은 옷은 알아도 색 이름 꼴 정답을 떠올리기 어려움 · 설명 → 이름",
+   "worth": 2,
+   "worthKind": "유래",
+   "worthWhy": "붉은 옷의 뜻은 알면 좋음",
+   "blindAnswer": "카디널 레드",
+   "blindClass": "same",
+   "carried": "다시 매김(질문 바뀜)",
+   "oldGrade": 3,
+   "oldWorth": 2,
+   "add": null,
+   "answer": {
+    "main": "추기경의 진홍색",
+    "also": [
+     "추기경의 붉은색",
+     "추기경 붉은 옷",
+     "홍의",
+     "Cardinal red"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "추기경의 진홍색": 0,
+     "추기경의 붉은색": 0,
+     "추기경 붉은 옷": 0,
+     "홍의": 2
+    },
+    "wikiSeen": {
+     "추기경의 진홍색": "없음",
+     "추기경의 붉은색": "없음",
+     "추기경 붉은 옷": "없음",
+     "홍의": "→붉은 셔츠"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n9728",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "디자이너의 이름과 원래 도안의 특징을 남겼습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "2010년에는 별도로 작가 세 사람이 ‘액세서블 아이콘 프로젝트’를 함께 시작했습니다",
+     "resolved": true,
+     "how": "곁가지 둘째 문장을 빼고 정답 기호의 원래 도안(쾨포드 · 스틱 피겨) 이야기로 마무리했다"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "'휠체어에 앉은 사람'은 질문과 겹치지만 쾨포드 · 선 몇 개가 새 사실이다.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 3,
+   "gradeWhy": "3 — 표지는 알지만 정식 이름 떠올리기",
+   "worth": 2,
+   "worthKind": "상식",
+   "worthWhy": "표지 정식 이름",
+   "blindAnswer": "장애인 국제 표지",
+   "blindClass": "same",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "국제 접근성 기호",
+    "also": [
+     "International Symbol of Access",
+     "ISA",
+     "국제 휠체어 기호",
+     "장애인 마크"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "국제 접근성 기호": 0,
+     "국제 휠체어 기호": 0,
+     "장애인 마크": 0
+    },
+    "wikiSeen": {
+     "국제 접근성 기호": "없음",
+     "국제 휠체어 기호": "없음",
+     "장애인 마크": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n9729",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "프랑스어라는 설명을 걷어 내고 표현의 직역을 밝혔습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "앙팡 테리블은 프랑스어에서 들어온 표현입니다.",
+     "resolved": true,
+     "how": "프랑스어라는 되풀이를 걷고 글자 그대로 '무서운 아이'라는 뜻을 밝혔다"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [
+    {
+     "line": "story2",
+     "relies": "글자 그대로 옮기면 ‘무서운 아이’라는 뜻"
+    }
+   ],
+   "note": "story2 quote 는 'Borrowed from French' 뿐이라 직역은 quote 에 없다(널리 알려진 직역이라 ok).",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 3,
+   "gradeWhy": "3 — 프랑스어 표현 · 설명 → 이름",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "외국어 표현 교양",
+   "blindAnswer": "앙팡 테리블",
+   "blindClass": "match",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "앙팡 테리블",
+    "also": [
+     "enfant terrible",
+     "무서운 아이",
+     "앙팡테리블"
+    ],
+    "spelling": "none",
+    "dictHits": {
+     "앙팡 테리블": 0,
+     "무서운 아이": 0,
+     "앙팡테리블": 0
+    },
+    "wikiSeen": {
+     "앙팡 테리블": "없음",
+     "무서운 아이": "있음",
+     "앙팡테리블": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n9765",
+   "status": "need",
+   "changed": [],
+   "gptNote": "에드 시런과 차트·판매 기록, 리틀 믹스를 위해 쓴 이야기 외에 힌트로 쓸 단서가 필요합니다.",
+   "verdict": "need",
+   "fixed": [],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "",
+   "unchangedCheck": "—",
+   "again": false,
+   "reason": "gpt 가 need 로 돌려보냄(근거 재료 부족)"
+  },
+  {
+   "key": "n9803",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "신인 지명권을 되풀이한 문장을 걷어 내고 선수단과 코치진을 넘겨받은 구단을 밝혔습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "신인 지명권도 그 팀으로 인계됐습니다.",
+     "resolved": true,
+     "how": "힌트와 겹친 문장을 삭제했다"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 3,
+   "gradeWhy": "3 — 해체 구단 · 야구팬 영역",
+   "worth": 1,
+   "worthKind": "취미세부",
+   "worthWhy": "해체 구단 이름",
+   "blindAnswer": "쌍방울 레이더스",
+   "blindClass": "match",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "쌍방울 레이더스",
+    "also": [
+     "쌍방울",
+     "Ssangbangwool Raiders"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "쌍방울 레이더스": 0,
+     "쌍방울": 0
+    },
+    "wikiSeen": {
+     "쌍방울 레이더스": "있음",
+     "쌍방울": "있음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n9821",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "온사리의 득점과 올림픽 첫 득점을 남기고 이름의 유래를 단정한 구절을 뺐습니다.",
+   "verdict": "fix",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "올림피코 골은 … 골에서 이름을 얻었습니다.",
+     "resolved": true,
+     "how": "'이름을 얻었다' 단정을 빼고 온사리가 우루과이를 상대로 넣은 이른 사례로만 썼다"
+    }
+   ],
+   "newFlaws": [
+    {
+     "field": "explanation",
+     "span": "올림피코 골의 이른 사례로는 1924년 아르헨티나의 세사레오 온사리가",
+     "why": "힌트가 이미 '1924년에 이름이 생겼다'고 말했고 해설도 같은 1924년 사건(온사리 골)이라 두 칸에 같은 사실이 있다. 또 '1924년'은 해설 quote 에 직접 없다",
+     "right": "힌트의 연도를 빼거나 해설을 온사리 골 이야기 하나로 하고 연도는 한 칸에만",
+     "kind": "repeat"
+    }
+   ],
+   "unsureLines": [],
+   "note": "'1924년'은 story2 quote 에 직접 없고 story1·올림픽 우승 시점에서 읽은 것. 힌트의 1924와 겹친다. · [이 창이 세 칸 나란히 다시 읽고 fix 로 올림]",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 4,
+   "gradeWhy": "4 — 축구 마니아 용어",
+   "worth": 2,
+   "worthKind": "취미세부",
+   "worthWhy": "축구 용어 · 유래 있음",
+   "blindAnswer": "코너킥 골",
+   "blindClass": "near",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "올림피코 골",
+    "also": [
+     "올림픽 골",
+     "Olympic goal",
+     "Olimpico goal",
+     "Gol Olímpico",
+     "골 올림피코",
+     "올림피코"
+    ],
+    "spelling": "none",
+    "dictHits": {
+     "올림피코 골": 0,
+     "올림픽 골": 0,
+     "골 올림피코": 0,
+     "올림피코": 0
+    },
+    "wikiSeen": {
+     "올림피코 골": "없음",
+     "올림픽 골": "없음",
+     "골 올림피코": "없음",
+     "올림피코": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n9841",
+   "status": "ready",
+   "changed": [
+    "question"
+   ],
+   "gptNote": "올림픽기 일반과 구별되도록 1920년에 게양된 깃발 한 점의 별칭을 물었습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "question",
+     "span": "1920년 대회에서 올림픽 사상 처음 게양한 올림픽기를 무엇이라고 부를까요?",
+     "resolved": true,
+     "how": "'한 점에는 어떤 별칭이 붙었을까요'로 바꿔 올림픽기 일반(오륜기)과 갈랐다"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "질문에 앤트워프 없음. 인정 답 '1920년 올림픽기'는 질문 말과 같아 그대로 맞게 될 수 있다.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": true,
+   "grade": 5,
+   "gradeWhy": "5 — 올림픽기 별칭(앤트워프기) 마니아 세부 · 처음 듣는 이름",
+   "worth": 1,
+   "worthKind": "일화",
+   "worthWhy": "깃발 별칭 일화 암기",
+   "blindAnswer": "안트베르펜 깃발",
+   "blindClass": "same",
+   "carried": "다시 매김(질문 바뀜)",
+   "oldGrade": 5,
+   "oldWorth": 1,
+   "add": null,
+   "answer": {
+    "main": "앤트워프기",
+    "also": [
+     "안트베르펜 올림픽기",
+     "1920년 올림픽기"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "앤트워프기": 0,
+     "안트베르펜 올림픽기": 0,
+     "1920년 올림픽기": 0
+    },
+    "wikiSeen": {
+     "앤트워프기": "없음",
+     "안트베르펜 올림픽기": "없음",
+     "1920년 올림픽기": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n9868",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "결과가 빠진 일화를 덜고 가황에서 황이 하는 일을 남겼습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "1839년 굿이어가 고무와 황의 혼합물을 … 떨어뜨렸다는 이야기도 있습니다.",
+     "resolved": true,
+     "how": "끊기던 일화를 삭제하고 가황에서 황이 가교 결합 재료라는 한 줄기로 끝냈다(story1 안)"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 4,
+   "gradeWhy": "4 — 화학 용어 · 정의→이름",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "교과 화학 개념",
+   "blindAnswer": "가교",
+   "blindClass": "near",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "가교 결합",
+    "also": [
+     "교차 결합",
+     "cross-link",
+     "crosslinking"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "가교 결합": 1,
+     "교차 결합": 0
+    },
+    "wikiSeen": {
+     "가교 결합": "없음",
+     "교차 결합": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n9927",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "동물권 논의에서 붙은 별칭과 싱어가 동물권 개념을 쓰지 않았다는 사실을 함께 밝혔습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "동물권의 아버지라고 불리기도 하는 피터 싱어는 공리주의 철학자였습니다. …",
+     "resolved": true,
+     "how": "'동물권 논의에서는'으로 정답 개념을 앞세우고 별칭과 개념 미사용의 어긋남으로 이었다(story1 안)"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "여전히 싱어 이야기가 중심이라 힌트와 같은 인물이지만 '별칭 vs 개념을 안 썼다'는 새 사실이라 ok.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 3,
+   "gradeWhy": "3 — 윤리 개념 · 설명→이름",
+   "worth": 3,
+   "worthKind": "상식",
+   "worthWhy": "사회에서 쓰는 개념",
+   "blindAnswer": "동물권",
+   "blindClass": "match",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "동물권",
+    "also": [
+     "동물의 권리",
+     "animal rights"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "동물권": 0,
+     "동물의 권리": 0
+    },
+    "wikiSeen": {
+     "동물권": "있음",
+     "동물의 권리": "→동물권"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n9929",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "멕시코에서 쓰는 이름을 밝혔습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "멕시코에서는 이 강을 다른 이름으로 부릅니다",
+     "resolved": true,
+     "how": "'리오브라보강'이라고 이름을 밝혀 끝맺었다"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [
+    {
+     "line": "story1",
+     "relies": "멕시코에서는 이 강을 리오브라보강이라고 부릅니다"
+    }
+   ],
+   "note": "story1 기계 대조 '없음(2/7)'. 리오브라보강은 인정 답에도 있어 해설과 같이 쓰인다.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 3,
+   "gradeWhy": "3 — 외국 강 이름 · 설명→이름",
+   "worth": 2,
+   "worthKind": "고유명사",
+   "worthWhy": "지리 세부",
+   "blindAnswer": "리오그란데강",
+   "blindClass": "match",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "리오그란데강",
+    "also": [
+     "리오그란데",
+     "Rio Grande",
+     "리오브라보강",
+     "Río Bravo"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "리오그란데강": 0,
+     "리오그란데": 0,
+     "리오브라보강": 0
+    },
+    "wikiSeen": {
+     "리오그란데강": "있음",
+     "리오그란데": "있음",
+     "리오브라보강": "→리오그란데강"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n9930",
+   "status": "ready",
+   "changed": [
+    "question"
+   ],
+   "gptNote": "동독과 국경을 맞댄 나라 가운데 독일의 분단으로 생긴 다른 한쪽을 가리켰습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "question",
+     "span": "1990년 독일이 다시 통일되기 전에 동독과 마주하고 있던 나라는 어디일까요?",
+     "resolved": true,
+     "how": "'통일로 동독과 한 나라가 된 분단 독일의 다른 한쪽'으로 바꿔 폴란드 같은 이웃을 배제했다"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "질문에 서독 글자 없음.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": true,
+   "grade": 1,
+   "gradeWhy": "1 — 동독의 짝 서독 · 단서가 곧바로 답",
+   "worth": 3,
+   "worthKind": "상식",
+   "worthWhy": "독일 분단의 기본 상식",
+   "blindAnswer": "서독",
+   "blindClass": "match",
+   "carried": "다시 매김(질문 바뀜)",
+   "oldGrade": 1,
+   "oldWorth": 3,
+   "add": null,
+   "answer": {
+    "main": "서독",
+    "also": [
+     "서독일",
+     "독일연방공화국",
+     "West Germany"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "서독": 4,
+     "서독일": 0,
+     "독일연방공화국": 1
+    },
+    "wikiSeen": {
+     "서독": "있음",
+     "서독일": "없음",
+     "독일연방공화국": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n9962",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "재료에 경위가 담긴 1951년 발견만 남겼습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "우연히 두 차례 발견됐습니다. 한 번은 1951년 …",
+     "resolved": true,
+     "how": "'두 차례' 예고를 빼고 1951년 우연 발견 한 가지로 끝맺었다(story1·2 안)"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 5,
+   "gradeWhy": "5 — 유기금속 화합물 이름 · 전공",
+   "worth": 1,
+   "worthKind": "고유명사",
+   "worthWhy": "낯선 화합물 이름",
+   "blindAnswer": "페로센",
+   "blindClass": "match",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "페로센",
+    "also": [
+     "Ferrocene",
+     "페로신"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "페로센": 0,
+     "페로신": 0
+    },
+    "wikiSeen": {
+     "페로센": "있음",
+     "페로신": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n9982",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "질문의 양력 설명을 덜고 엔진이 계속 작동할 수 있다는 사실을 남겼습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "날개의 뜨는 힘이 줄어든 현상을 가리키는 말이기 때문입니다.",
+     "resolved": true,
+     "how": "질문의 정의를 되풀이한 둘째 문장을 삭제했다"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "한 문장으로 얇다(story2 만 씀).",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 3,
+   "gradeWhy": "3 — 항공 용어 · 정의→이름",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "항공 개념",
+   "blindAnswer": "실속",
+   "blindClass": "match",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "실속",
+    "also": [
+     "스톨",
+     "stall"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "실속": 3,
+     "스톨": 3
+    },
+    "wikiSeen": {
+     "실속": "있음",
+     "스톨": "→실속"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n9504",
+   "status": "ready",
+   "changed": [
+    "question"
+   ],
+   "gptNote": "제주특별자치도와 비교하던 구절을 소속을 나타내는 말로 고쳤습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "question",
+     "span": "제주특별자치도처럼 이름은 시이지만",
+     "resolved": true,
+     "how": "'제주특별자치도에 속한 시 가운데'로 비교 대신 소속을 밝혔다"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "'시 가운데 … 곳'이라 제주시·서귀포시로 답할 소지가 약간 있다. 질문 끝이 '무엇이라고 부를까요'(구역 이름)라 ok.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": true,
+   "grade": 3,
+   "gradeWhy": "3 — 행정시 용어 · 설명 → 이름 · 일반인이 이름 떠올리기 어려움",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "제주 행정구역 개념",
+   "blindAnswer": "행정시",
+   "blindClass": "match",
+   "carried": "다시 매김(질문 바뀜)",
+   "oldGrade": 4,
+   "oldWorth": 2,
+   "add": null,
+   "answer": {
+    "main": "행정시",
+    "also": [
+     "제주 행정시",
+     "行政市"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "행정시": 0,
+     "제주 행정시": 0
+    },
+    "wikiSeen": {
+     "행정시": "있음",
+     "제주 행정시": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n9509",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "왕의 일족으로 한정하던 말을 빼고 인용에 나온 기록을 따랐습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "hint",
+     "span": "왕의 일족 자제들이",
+     "resolved": true,
+     "how": "'각 종족의 자제들'로 고쳐 quote 에서 벗어난 '왕의 일족' 한정을 뺐다"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "quote 는 '모든 종족'이라 '각 종족'은 거의 같은 뜻.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 5,
+   "gradeWhy": "5 — 백제 지방 조직 이름 · 전공 세부",
+   "worth": 1,
+   "worthKind": "고유명사",
+   "worthWhy": "제도 이름 암기",
+   "blindAnswer": "담로제",
+   "blindClass": "same",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": "담로제",
+   "answer": {
+    "main": "담로",
+    "also": [
+     "22담로",
+     "백제 담로",
+     "백제 22담로",
+     "擔魯",
+     "담로제"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "담로": 1,
+     "22담로": 0,
+     "백제 담로": 0,
+     "백제 22담로": 0
+    },
+    "wikiSeen": {
+     "담로": "있음",
+     "22담로": "없음",
+     "백제 담로": "없음",
+     "백제 22담로": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n9041",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "7년과 비용 청구를 되풀이하지 않고 인용에 있는 동방신기의 계약 분쟁을 담았습니다.",
+   "verdict": "fix",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "이 계약서가 마련된 뒤에는 … 관행이 됐습니다",
+     "resolved": true,
+     "how": "관행·시간 인과를 빼고 story1 의 2009년 동방신기 분쟁 사실로 바꿨다"
+    },
+    {
+     "field": "explanation",
+     "span": "전속계약 기간이 7년을 넘지 못하도록 하는 내용을 골자로 나왔습니다",
+     "resolved": true,
+     "how": "질문의 7년을 되풀이하지 않고 새 사실로 교체했다"
+    }
+   ],
+   "newFlaws": [
+    {
+     "field": "explanation",
+     "span": "전속계약 문제는 실제 분쟁으로도 드러났습니다",
+     "why": "세 번째 고침인데도 해설 첫 문장이 '표준전속계약서가 다루는 문제가 분쟁으로 드러났다'고 잇는다 — 재료 quote(동방신기 2009 소송)에는 이 계약서와 분쟁을 잇는 말이 없다(재료 밖 인과). 또 동방신기가 어떻게 됐는지 없이 '문제를 제기했습니다'에서 끝나 이야기가 끝맺지 않는다",
+     "right": "잇는 문장을 빼고 quote 에 있는 사실(2009년 세 멤버가 13년 계약 효력을 다툰 일 · 결과)만으로 맺거나 해설을 계약서가 한 일로 바꾼다",
+     "kind": "outside"
+    }
+   ],
+   "unsureLines": [],
+   "note": "세 칸 나란히: 질문 7년 · 힌트 연습생 비용 · 해설 2009년 분쟁으로 반복 없음. '다루는 문제가 분쟁으로 드러났다'는 연결 문장은 quote 보다 약간 앞서지만 인과 단정은 아니라 ok. · [이 창이 세 칸 나란히 다시 읽고 fix 로 올림]",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": true,
+   "questionChanged": false,
+   "grade": 4,
+   "gradeWhy": "4 — 이걸 어떻게 알아 · 긴 문서 이름",
+   "worth": 2,
+   "worthKind": "쓸모",
+   "worthWhy": "연예계 계약 상식 · 좁음",
+   "blindAnswer": "표준전속계약서",
+   "blindClass": "match",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "대중문화예술인 표준전속계약서",
+    "also": [
+     "표준전속계약서",
+     "연예인 표준계약서",
+     "가수 표준전속계약서"
+    ],
+    "spelling": "none",
+    "dictHits": {
+     "대중문화예술인 표준전속계약서": 0,
+     "표준전속계약서": 0,
+     "연예인 표준계약서": 0,
+     "가수 표준전속계약서": 0
+    },
+    "wikiSeen": {
+     "대중문화예술인 표준전속계약서": "없음",
+     "표준전속계약서": "없음",
+     "연예인 표준계약서": "없음",
+     "가수 표준전속계약서": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  }
+ ]
+}
