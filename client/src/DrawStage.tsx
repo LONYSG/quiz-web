@@ -42,6 +42,7 @@ import ConfirmModal from './ConfirmModal.js';
 import { fetchPoints } from './api.js';
 import { useDismiss } from './useDismiss.js';
 import { useFormFactor, useUiMode } from './uiMode.js';
+import { useHtmlClass } from './useHtmlClass.js';
 
 interface Props {
   socket: Socket;
@@ -274,6 +275,12 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
   }, [sync]);
   // ★★★ R139 2-D — 그림판 한 변 = 카드 안 남는 높이(다른 덩어리 높이 · 최소 간격 다섯을 뺀 값)와 카드 폭 중 작은 것 · 남는 높이는 space-evenly 가 같은 비율로 나눈다
   //   (옛 R087 — 자리(wrap)의 정사각 최대: 그림판이 남는 높이를 다 먹어 간격이 위에 몰렸다)
+  // ★★★ R143 F — 태블릿 가로는 채팅 기록이 판 옆 열에 보인다 → 그림판 위 말풍선(휴대폰 꼴)은 끈다 · 도구 줄 · 머리 줄은 휴대폰 꼴(터치) 그대로
+  const tabLand = useFormFactor() === 'tablet-land';
+  // ★★★ R144 D (gpt 지적 01 · R143 못 한 것 4 · 찬종 12-07 "고침") — 태블릿 가로에서 키보드가 떠 있는 동안(보이는 높이 614 − 키보드)
+  //   '힌트' 줄을 머리 줄 안으로 올려(한 줄) 그림판이 그 높이(띠 44 + 칸 사이)를 쓴다. 휴대폰 세로 · PC 머리 꼴은 그대로
+  const kbOpen = useHtmlClass('kb-open');
+  const hintInHead = tabLand && kbOpen;
   const card = useRef<HTMLElement>(null);
   const [side, setSide] = useState(0);
   useEffect(() => {
@@ -298,7 +305,8 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
     ro.observe(el);
     for (const k of el.children) if (k !== wrap.current) ro.observe(k);
     return () => ro.disconnect();
-  }, [view.phase, view.amDrawer]);
+    // ★★★ R144 D — 힌트 띠가 머리 줄로 오가면 카드 자식이 바뀐다(카드 크기는 그대로라 관찰자가 안 부른다) → 다시 잰다
+  }, [view.phase, view.amDrawer, hintInHead]);
   useEffect(() => {
     const c = canvas.current;
     if (!c || side <= 0) return;
@@ -332,8 +340,6 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
   useDismiss(palOpen || widthOpen || moreOpen, closePal, '.draw-toolrow');
   // ★★ R134 A — 휴대폰은 늘 도구 한 줄 + [⋯](잰 값: 40px · 사이 8 로 도구 17개를 펼치면 390×844 에서도 4줄 184px — 캔버스가 338 → 약 240 으로 준다)
   const compact = useUiMode() === 'mobile';
-  // ★★★ R143 F — 태블릿 가로는 채팅 기록이 판 옆 열에 보인다 → 그림판 위 말풍선(휴대폰 꼴)은 끈다 · 도구 줄 · 머리 줄은 휴대폰 꼴(터치) 그대로
-  const tabLand = useFormFactor() === 'tablet-land';
   const [penW, setPenW] = useState(1);
   const [eraseW, setEraseW] = useState(3);
   const setColor = (c: string) => {
@@ -855,9 +861,10 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
       주제 <b>{view.hints.topic}</b>
     </span>
   ) : null;
-  const shortHint = compact && letterN > 8;
+  // ★★★ R144 D — 머리 줄 안(한 줄)에서는 칸 줄 대신 "n글자 초성… ›" 한 단추(말줄임 · 누르면 전체 = 힌트 창)
+  const shortHint = (compact && letterN > 8) || (hintInHead && !!boxSrc);
   const hintBand = (
-    <div className={view.amDrawer && view.phase === 'draw' ? 'draw-hintband giver' : 'draw-hintband'} data-draw-hintband data-draw-hints={DRAW_HINT_KINDS.filter((k) => view.hints[k]).join(',')}>
+    <div className={['draw-hintband', view.amDrawer && view.phase === 'draw' ? 'giver' : '', hintInHead ? 'inhead' : ''].filter(Boolean).join(' ')} data-draw-hintband={hintInHead ? 'head' : ''} data-draw-hints={DRAW_HINT_KINDS.filter((k) => view.hints[k]).join(',')}>
       {view.amDrawer && view.phase === 'draw' ? (
         DRAW_HINT_KINDS.map((k) => {
           const used = !view.hintsLeft.includes(k);
@@ -945,7 +952,7 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
   const cardClass = ['card', 'draw-card', `draw-${view.phase}`, compact ? 'draw-compact' : '', drawerSide ? 'giver' : 'guesser'].filter(Boolean).join(' ');
   return (
     <section ref={card} className={cardClass} data-draw-phase={view.phase} data-draw-solved={view.solved.length} data-draw-compact={compact ? '1' : undefined} aria-live="polite">
-      <header className="draw-head">
+      <header className={hintInHead ? 'draw-head with-hint' : 'draw-head'}>
         <span className="draw-head-l">
           {!compact && <span className="mg-badge draw-badge">캐치마인드</span>}
           <span className="mono draw-round">
@@ -954,6 +961,7 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
           {!compact && view.amDrawer && view.phase === 'draw' && <span className="draw-mine-chip">내 차례</span>}
         </span>
         <span className="draw-head-c">{center}</span>
+        {hintInHead && hintBand}
         <span className="draw-head-r">
           {!compact && canDraw && (
             <button type="button" className="ghost tiny draw-giveup" data-draw-giveup-btn title="이 그림을 포기하고 다음 사람에게(점수 없음)" onClick={() => setGiveUpOpen(true)}>
@@ -967,7 +975,7 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
         </span>
       </header>
       {/* ★★★ R142 E4 (찬종 12-06 "타이머가 위에도 있고 아래에도 있다 → 하나만") — 머리 줄의 남은 초만 남기고 그 아래 줄어드는 막대는 뺐다 */}
-      {hintBand}
+      {!hintInHead && hintBand}
       <div className="draw-wrap" ref={wrap} style={side > 0 ? { width: side, height: side } : undefined} data-zoom={Math.round(zoom.s * 100)}>
         <canvas
           ref={canvas}

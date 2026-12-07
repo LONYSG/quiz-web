@@ -82,9 +82,7 @@ export default function PhotoGuess({ socket, view, serverNow, mobile }: Props) {
   const now = useFrameNow(playing);
   const elapsed = view.lab?.elapsedMs ?? (t0 !== null ? Math.max(0, now - t0) : 0);
   const f = Math.min(1, elapsed / revealMs); // 0 → 1 드러남
-  // ★ R060 — 남은 시간 막대(둘 다 못 맞히면 제한 시간까지 기다린다 — 얼마나 남았는지 보이게 · 숫자 셋과 같은 막대)
-  const playMs = view.round?.playMs ?? revealMs;
-  const left = Math.max(0, 1 - elapsed / playMs);
+  // ★★★ R144 B — 옛 R060 남은 시간 막대(playMs)는 뺐다 — 판 머리 숫자(MinigameStage)가 같은 playMs 까지 센다
   const [text, setText] = useState('');
   const [state, setState] = useState<{ key: string; correct: boolean; timeMs?: number; wrong: string[] } | null>(null);
   const mine = state?.key === key ? state : null;
@@ -135,9 +133,7 @@ export default function PhotoGuess({ socket, view, serverNow, mobile }: Props) {
 
   return (
     <div className={`quiz-stage photo-stage${mobile ? ' m' : ''}`}>
-      <div className="circle-bar" aria-hidden="true">
-        <span style={{ width: `${left * 100}%` }} />
-      </div>
+      {/* ★★★ R144 B (찬종 12-07) — 줄어드는 시간 막대는 뺐다: 남은 초는 판 머리 숫자 하나(MinigameStage · playMs 까지) */}
       <SeenBadge view={view} />
       {/* ★★ R074 (§A · 원칙 ②) — 사진 <img> 는 판 내내 **같은 요소**: 확대는 transform 만 · 모자이크는 그 위에 캔버스를 덮었다가 다 풀리면 걷는다
           (옛: 모자이크가 다 풀리는 순간 캔버스를 떼고 새 <img> 를 붙였다 — 공개 순간 요소 교체) */}

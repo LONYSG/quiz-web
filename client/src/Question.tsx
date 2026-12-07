@@ -483,7 +483,8 @@ export default function Question({
 
 /** ★ 정답 꽃가루 — 정답이 나왔을 때만. 조각 몇 개만 (과하지 않게) */
 function Confetti() {
-  const colors = ['var(--accent)', 'var(--accent-2)', 'var(--ok)', 'var(--warn)', 'var(--p5)'];
+  // ★★★ R144 C — 경고 색(--warn)이 대비 때문에 진한 주황(갈색)이 됨 → 꽃가루 주황은 있던 사람 색 --p1
+  const colors = ['var(--accent)', 'var(--accent-2)', 'var(--ok)', 'var(--p1)', 'var(--p5)'];
   return (
     <div className="confetti" aria-hidden="true">
       {Array.from({ length: 14 }, (_, i) => (

@@ -110,9 +110,7 @@ export default function CircleDraw({ socket, view, serverNow, mobile }: Props) {
 
   return (
     <div className={`circle-stage${mobile ? ' m' : ''}${mine ? ' done' : ''}`} data-done={mine ? '1' : '0'}>
-      <div className="circle-bar" aria-hidden="true">
-        <span style={{ width: `${(mine ? 0 : Math.max(0, 1 - elapsed / playMs)) * 100}%` }} />
-      </div>
+      {/* ★★★ R144 B (찬종 12-07) — 줄어드는 시간 막대는 뺐다: 남은 초는 판 머리 숫자 하나(MinigameStage · 이 게임의 제한 시간 playMs 까지) · 시간 끝 판정(over)은 막대와 무관 */}
       <svg
         ref={svgRef}
         className="circle-pad"

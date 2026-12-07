@@ -85,8 +85,12 @@ const PLAY = {
   blackjack: () => null,
   tap: TapRush,
 } as const;
-/** ★★★ R143 A — 판 진행 중 남은 시간을 판 안 막대로 보이던 게임 → 머리 줄 숫자로(막대는 뺐다). 각도 · 원 · 사진 맞히기는 지시 ④ 로 막대 그대로 · 케이크 · 균형 · 반응 · 타자 · 게이지는 시계 막대가 없었다 */
-const PLAY_CLOCK_HEAD = new Set<string>(['order', 'many', 'unique', 'ox', 'price', 'estimate', 'which', 'photoyear', 'minority', 'oddone', 'blackjack', 'tap']);
+/** ★★★ R143 A — 판 진행 중 남은 시간을 판 안 막대로 보이던 게임 → 머리 줄 숫자로(막대는 뺐다) · 케이크 · 균형 · 반응 · 타자 · 게이지는 시계 막대가 없었다
+ *  ★★★ R144 B (찬종 12-07) — 각도 맞추기 · 완벽한 원 · 사진 맞히기의 막대도 뺐다 → 같은 머리 숫자 */
+const PLAY_CLOCK_HEAD = new Set<string>(['order', 'many', 'unique', 'ox', 'price', 'estimate', 'which', 'photoyear', 'minority', 'oddone', 'blackjack', 'tap', 'angle', 'circle', 'photo']);
+/** ★★★ R144 B — 이 셋은 게임 자신의 제한 시간(round.playMs — 옛 막대가 0 이 되던 때 · 각도 · 원은 그때 입력이 닫힌다)까지 센다.
+ *  단계 끝(phaseEndsAt)은 거기에 전송 여유 1.5초가 더 붙어 있어, 그대로 세면 그리기가 이미 닫힌 뒤에도 "2초"가 남는다 */
+const OWN_LIMIT_CLOCK = new Set<string>(['angle', 'circle', 'photo']);
 const R053_KEYS = new Set(['minority', 'oddone', 'gauge', 'tap']);
 const QUIZ_KEYS = new Set(['price', 'photo', 'estimate', 'which', 'photoyear']);
 /** 진행 중 "n / m명 …" 의 말 */
@@ -110,7 +114,8 @@ export default function MinigameStage({ socket, view, players, myAccountId, isHo
     const iv = setInterval(() => tick((n) => n + 1), 250);
     return () => clearInterval(iv);
   }, []);
-  const leftSec = Math.max(0, Math.ceil((view.phaseEndsAt - serverNow()) / 1000));
+  const ownEnd = view.phase === 'play' && OWN_LIMIT_CLOCK.has(view.key) && view.round?.playMs ? view.phaseStartedAt + view.round.playMs : null;
+  const leftSec = Math.max(0, Math.ceil(((ownEnd ?? view.phaseEndsAt) - serverNow()) / 1000));
 
   // ── 소리 · 음악 (단계가 바뀔 때 한 번)
   const phaseKey = `${view.token}:${view.phase}:${view.roundIndex}`;
@@ -199,7 +204,7 @@ export default function MinigameStage({ socket, view, players, myAccountId, isHo
         )}
         {view.spectating && <span className="badge off">구경 중</span>}
         <span className="mg-spacer" />
-        {/* ★★★ R143 A — 판 진행(play) 중에도 남은 초는 머리 줄 숫자 하나(판 안 시간 막대는 뺐다 · 각도 맞추기 · 완벽한 원 · 사진 맞히기는 지시 ④ — 막대 그대로) */}
+        {/* ★★★ R143 A — 판 진행(play) 중에도 남은 초는 머리 줄 숫자 하나(판 안 시간 막대는 뺐다) · ★★★ R144 B 각도 · 원 · 사진 맞히기도 */}
         {(view.phase === 'intro' || view.phase === 'rules' || view.phase === 'ready' || (view.phase === 'play' && PLAY_CLOCK_HEAD.has(view.key))) && (
           <span className={`mg-left mono${view.phase === 'play' && leftSec <= 5 && leftSec > 0 ? ' urgent' : ''}`} data-mg-left={leftSec}>
             {leftSec}초

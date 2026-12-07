@@ -320,7 +320,7 @@ async function partB(ctx) {
 // ─────────────────────────────────────────────────────────────────────────────
 // A — 판 시계 표(전 → 후): 게임마다 "남은 초 숫자" · "줄어드는 막대"의 자리(y px) · 게임끼리 숫자 자리(오른쪽 끝 · 세로 가운데) 차
 // ─────────────────────────────────────────────────────────────────────────────
-const CLOCK_JS = `JSON.stringify((() => {
+export const CLOCK_JS = `JSON.stringify((() => {
   const vis = (e) => { if (!e || !e.getClientRects().length) return false; const cs = getComputedStyle(e); return cs.visibility !== 'hidden' && cs.display !== 'none'; };
   const num = [...document.querySelectorAll('.q-timer.mono, [data-draw-left], [data-liar-left], .mg-left.mono')].filter(vis);
   const bar = [...document.querySelectorAll('.q-timebar, .liar-timebar, .draw-timebar, .mg-card .circle-bar')].filter(vis);
