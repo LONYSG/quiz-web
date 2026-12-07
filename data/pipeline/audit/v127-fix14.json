@@ -1,0 +1,977 @@
+{
+ "done": true,
+ "note": "고침-14 19장: 판정 sonnet 1 · changed 밖 칸은 기계 대조 · 질문이 바뀐 n9267 · n9424 는 등급 · 알가치(sonnet) · 블라인드(haiku) 다시 · again 셋(n8387 · n8423 · n8444)은 질문 · 힌트 · 해설 나란히 되풀이 확인(판정자) · n8387 · n8423 · n8444 의 quote 기계 대조는 이번에 안 돌림([기계] ?)",
+ "counts": {
+  "ok": 16,
+  "need": 2,
+  "fix": 1
+ },
+ "cards": [
+  {
+   "key": "n9003",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "정답 속담을 중심에 두고 다른 속담은 이름만 들었습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "‘벼룩도 낯짝이 있다’는 속담에서는 이 작은 벌레에게도 체면이 있다고 말하죠",
+     "resolved": true,
+     "how": "뜻풀이를 지우고 정답 속담을 주인공으로 core 뜻(인색함)을 쓰고 다른 속담은 이름만 나열"
+    },
+    {
+     "field": "explanation",
+     "span": "벼룩을 사람의 행동에 빗댄 말은",
+     "resolved": true,
+     "how": "'벼룩이 등장하는 여러 속담'으로 낮춤(story1 quote 와 일치)"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "core 의 '잘거나 인색함' 중 '인색'만 씀 — 뜻을 하나로 단정하지 않는 선에서 허용.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 2,
+   "gradeWhy": "2 — 익숙한 속담 · 뜻풀이에서 이름 떠올리기",
+   "worth": 3,
+   "worthKind": "상식",
+   "worthWhy": "일상에서 쓰는 속담",
+   "blindAnswer": "벼룩의 간을 빼먹는다",
+   "blindClass": "match",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "벼룩의 간을 내먹는다",
+    "also": [
+     "벼룩의 간을 빼먹는다",
+     "벼룩의 간을 내어 먹는다",
+     "벼룩의 간"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "벼룩의 간을 내먹는다": 0,
+     "벼룩의 간을 빼먹는다": 0,
+     "벼룩의 간을 내어 먹는다": 0,
+     "벼룩의 간": 0
+    },
+    "wikiSeen": {
+     "벼룩의 간을 내먹는다": "없음",
+     "벼룩의 간을 빼먹는다": "없음",
+     "벼룩의 간을 내어 먹는다": "없음",
+     "벼룩의 간": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n9005",
+   "status": "need",
+   "changed": [],
+   "gptNote": "제나라 후궁 우희의 일화가 이 속담과 어떻게 이어지는지 보여 주는 인용이 필요합니다.",
+   "verdict": "need",
+   "fixed": [],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "status need — 판정하지 않음(changed 없음).",
+   "unchangedCheck": "—",
+   "again": false,
+   "reason": "gpt 가 need 로 돌려보냄(근거 재료 부족)"
+  },
+  {
+   "key": "n9010",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "소설이 나온 해와 수상 사실을 남기고 상의 종류를 단정하지 않았습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "바탕이 된 소설은 2015년 작품으로 문학상을 받은 바 있습니다",
+     "resolved": true,
+     "how": "'문학상'을 '상'으로 낮추고 2015년 소설로 먼저 나왔다는 문장으로 정리"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "질문이 이미 '동명 소설 원작'을 말해 새 사실은 2015년 · 수상뿐이라 되풀이 기운이 남음 — 애매해서 ok.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 3,
+   "gradeWhy": "3 — 작가·배우 단서 · 제목 떠올리기",
+   "worth": 2,
+   "worthKind": "취미세부",
+   "worthWhy": "드라마 제목 확인",
+   "blindAnswer": "보건교사 안은영",
+   "blindClass": "match",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "보건교사 안은영",
+    "also": [
+     "The School Nurse Files"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "보건교사 안은영": 0
+    },
+    "wikiSeen": {
+     "보건교사 안은영": "있음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n9041",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "아이돌 사례를 덜고 계약서의 7년 기준과 비용 청구 관행을 밝혔습니다.",
+   "verdict": "fix",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "표준전속계약서가 논의되던 무렵인 2009년, 동방신기 멤버 세 명이",
+     "resolved": true,
+     "how": "동방신기를 빼고 정답 문서를 주인공으로 바꿈"
+    }
+   ],
+   "newFlaws": [
+    {
+     "field": "explanation",
+     "span": "이 계약서가 마련된 뒤에는 연습생에게 들어간 비용을 데뷔 전에 청구하지 않는 것이 관행이 됐습니다",
+     "why": "hintIdea quote 는 '데뷔 전에 청구하지 못하고'(규정 내용)일 뿐 '마련된 뒤 관행이 됐다'는 인과 · 변화는 재료에 없음. 또 힌트('연습생 비용을 데뷔 전에 청구하는 문제도 다룹니다')를 되풀이함",
+     "right": "관행 · 시간 인과를 빼고 질문 · 힌트에 없는 재료 사실로 쓰거나 '비용 청구를 제한한다' 정도로 낮춤",
+     "kind": "outside"
+    },
+    {
+     "field": "explanation",
+     "span": "전속계약 기간이 7년을 넘지 못하도록 하는 내용을 골자로 나왔습니다",
+     "why": "질문의 '7년 안팎'을 되풀이하고, '골자로 나왔다'는 core quote 보다 센 말",
+     "right": "질문 · 힌트에 없는 사실로 교체(예: 2009년 동방신기 세 멤버의 전속계약 문제 제기를 사실 한 줄로, 계약서와의 연결은 재료 범위만)",
+     "kind": "repeat"
+    }
+   ],
+   "unsureLines": [],
+   "note": "",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 4,
+   "gradeWhy": "4 — 이걸 어떻게 알아 · 긴 문서 이름",
+   "worth": 2,
+   "worthKind": "쓸모",
+   "worthWhy": "연예계 계약 상식 · 좁음",
+   "blindAnswer": "표준전속계약서",
+   "blindClass": "match",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "대중문화예술인 표준전속계약서",
+    "also": [
+     "표준전속계약서",
+     "연예인 표준계약서",
+     "가수 표준전속계약서"
+    ],
+    "spelling": "none",
+    "dictHits": {
+     "대중문화예술인 표준전속계약서": 0,
+     "표준전속계약서": 0,
+     "연예인 표준계약서": 0,
+     "가수 표준전속계약서": 0
+    },
+    "wikiSeen": {
+     "대중문화예술인 표준전속계약서": "없음",
+     "표준전속계약서": "없음",
+     "연예인 표준계약서": "없음",
+     "가수 표준전속계약서": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n9042",
+   "status": "need",
+   "changed": [],
+   "gptNote": "질문과 힌트에 없는 옛 이름이나 차트 개편의 변화를 뒷받침하는 인용이 필요합니다.",
+   "verdict": "need",
+   "fixed": [],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "status need — 판정하지 않음(changed 없음).",
+   "unchangedCheck": "—",
+   "again": false,
+   "reason": "gpt 가 need 로 돌려보냄(근거 재료 부족)"
+  },
+  {
+   "key": "n9064",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "근거가 엇갈린 연도를 뺐습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "1983년",
+     "resolved": true,
+     "how": "연도를 뺌"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [
+    {
+     "line": "story1",
+     "relies": "인하대학교 후문 근처의 한 가게에서 처음 만들었다는 이야기"
+    }
+   ],
+   "note": "'~는 이야기가 있습니다'로 설임을 밝힘.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 2,
+   "gradeWhy": "2 — 흔한 길거리 빵 · 설명 → 이름",
+   "worth": 3,
+   "worthKind": "상식",
+   "worthWhy": "일상 음식 이름",
+   "blindAnswer": "계란빵",
+   "blindClass": "match",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "계란빵",
+    "also": [
+     "달걀빵"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "계란빵": 1,
+     "달걀빵": 1
+    },
+    "wikiSeen": {
+     "계란빵": "없음",
+     "달걀빵": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n9087",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "「잊지 말아요」의 인기가 후속작의 노래를 맡은 다비치에게 어떤 부담이었는지 밝혔습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "후속작의 노래를 맡은 가수는 부담을 느낀다고 밝혔습니다",
+     "resolved": true,
+     "how": "다비치로 이름을 밝히고 「잊지 말아요」의 인기가 부담이 됐다는 문장으로 정리"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [
+    {
+     "line": "story2",
+     "relies": "「아이리스」 후속작의 주제곡을 맡은 다비치"
+    }
+   ],
+   "note": "story2 quote 에는 가수 이름이 없고 '전작 아이리스1 OST'만 있음 — 다비치는 재료 text 에 의존. 애매해서 ok.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 4,
+   "gradeWhy": "4 — 드라마 주제곡 · 단서가 가수와 연도뿐",
+   "worth": 1,
+   "worthKind": "고유명사",
+   "worthWhy": "곡명 세부 암기",
+   "blindAnswer": "Dream",
+   "blindClass": "miss",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "잊지 말아요",
+    "also": [
+     "잊지말아요"
+    ],
+    "spelling": "none",
+    "dictHits": {
+     "잊지 말아요": 0,
+     "잊지말아요": 0
+    },
+    "wikiSeen": {
+     "잊지 말아요": "없음",
+     "잊지말아요": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n9122",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "강수량을 사막의 기준과 비교해 숫자가 뜻하는 바를 밝혔습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "렌소이스 마라녠시스에는 한 해 약 1,200밀리미터의 비가 내립니다.",
+     "resolved": true,
+     "how": "사막 기준 250mm 미만과 비교해 사막이 아니라는 '그래서'를 이음"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "story2 + story3 를 합친 비교로 care 의 허용 범위.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 5,
+   "gradeWhy": "5 — 낯선 외국 지명 · 이름 처음 듣는 사람 대부분",
+   "worth": 1,
+   "worthKind": "고유명사",
+   "worthWhy": "생소한 지명 암기",
+   "blindAnswer": "렌소이스 마라냥스 국립공원",
+   "blindClass": "same",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": "렌소이스 마라냥스 국립공원",
+   "answer": {
+    "main": "렌소이스 마라녠시스",
+    "also": [
+     "렌소이스 마라넨시스",
+     "렌소이스 마라냉세스 국립공원",
+     "Lençóis Maranhenses",
+     "렌소이스 마라냥스 국립공원"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "렌소이스 마라녠시스": 0,
+     "렌소이스 마라넨시스": 0,
+     "렌소이스 마라냉세스 국립공원": 0
+    },
+    "wikiSeen": {
+     "렌소이스 마라녠시스": "없음",
+     "렌소이스 마라넨시스": "없음",
+     "렌소이스 마라냉세스 국립공원": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n9127",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "씨름의 두 당사자를 밝히고 뿔의 기원을 신화의 한 판본으로 설명했습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "그중 하나에서는 강의 신 아켈로오스가 씨름을 하다가 뿔 하나를 뜯깁니다.",
+     "resolved": true,
+     "how": "헤라클레스와 아켈로오스의 씨름을 밝히고 풍요의 뿔 기원의 한 판본으로 끝맺음"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [
+    {
+     "line": "story2",
+     "relies": "뜯어낸 뿔이 풍요의 뿔이 됐다는 연결"
+    }
+   ],
+   "note": "quote 는 '씨름하다 뿔을 뜯었다'까지 — 풍요의 뿔과의 연결은 '이야기도 있습니다 · 판본' 말투로 설 처리돼 허용.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 3,
+   "gradeWhy": "3 — 신화 소재 · 풍요의 뿔 설명 → 이름",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "신화 상징",
+   "blindAnswer": "풍요의 뿔",
+   "blindClass": "match",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "풍요의 뿔",
+    "also": [
+     "아말테이아의 뿔",
+     "코르누코피아",
+     "Cornucopia",
+     "horn of plenty"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "풍요의 뿔": 0,
+     "아말테이아의 뿔": 0,
+     "코르누코피아": 0
+    },
+    "wikiSeen": {
+     "풍요의 뿔": "→코르누코피아",
+     "아말테이아의 뿔": "없음",
+     "코르누코피아": "있음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n9205",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "산의 모델과 그림을 그린 사람에 관한 두 대목을 모두 설로 밝혔습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "벤로먼드산을 본떴고",
+     "resolved": true,
+     "how": "두 대목 모두 '~는 이야기가 있습니다 · 이야기도 있습니다'로 설 처리"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 3,
+   "gradeWhy": "3 — 외국 영화사 · 로고 단서로 이름 떠올리기",
+   "worth": 2,
+   "worthKind": "취미세부",
+   "worthWhy": "영화사 이름 확인",
+   "blindAnswer": "파라마운트",
+   "blindClass": "match",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "파라마운트 픽처스",
+    "also": [
+     "파라마운트",
+     "Paramount Pictures"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "파라마운트 픽처스": 0,
+     "파라마운트": 0
+    },
+    "wikiSeen": {
+     "파라마운트 픽처스": "없음",
+     "파라마운트": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n9229",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "과일 이름을 마르멜로로 바로잡고 16세기 어원을 밝혔습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "모과 잼",
+     "resolved": true,
+     "how": "'마르멜로 잼을 뜻하던 포르투갈어 marmelada'로 바로잡음"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 2,
+   "gradeWhy": "2 — 일상 잼 이름 · 설명→이름 한 번",
+   "worth": 3,
+   "worthKind": "상식",
+   "worthWhy": "일상 음식 이름",
+   "blindAnswer": "마멀레이드",
+   "blindClass": "match",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "마멀레이드",
+    "also": [
+     "마말레이드",
+     "marmalade",
+     "Marmalade"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "마멀레이드": 1,
+     "마말레이드": 0
+    },
+    "wikiSeen": {
+     "마멀레이드": "있음",
+     "마말레이드": "→마멀레이드"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n9267",
+   "status": "ready",
+   "changed": [
+    "question"
+   ],
+   "gptNote": "제목의 뜻을 빼고 앨범과 보컬을 단서로 남겼습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "question",
+     "span": "노란 잠수함을 노래한 곡",
+     "resolved": true,
+     "how": "'보컬을 맡은 곡'으로 바꿔 제목 뜻 노출 제거"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "리볼버 수록 링고 보컬곡의 유일성은 재료 care 가 보증.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": true,
+   "grade": 3,
+   "gradeWhy": "3 — 곡은 유명하나 앨범 · 보컬 세부에서 떠올려야 함 · 설명 → 이름(팝 애호 영역)",
+   "worth": 2,
+   "worthKind": "취미세부",
+   "worthWhy": "팝 음악 취미 세부",
+   "blindAnswer": "Don't Pass Me By",
+   "blindClass": "miss",
+   "carried": "다시 매김(질문 바뀜)",
+   "oldGrade": 2,
+   "oldWorth": 2,
+   "add": null,
+   "answer": {
+    "main": "옐로 서브마린",
+    "also": [
+     "Yellow Submarine",
+     "옐로 서브머린"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "옐로 서브마린": 0,
+     "옐로 서브머린": 0
+    },
+    "wikiSeen": {
+     "옐로 서브마린": "있음",
+     "옐로 서브머린": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n9421",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "처음 생각을 억눌렀을 때 뒤이어 나타난 반동을 실험 결과로 붙였습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "곰이 생각날 때마다 종을 울리게 해 횟수를 셌습니다",
+     "resolved": true,
+     "how": "끝에 억누른 쪽의 반동 결과 한 문장을 더해 끝맺음"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "'더 자주 떠오르는'은 rebound 풀이로 허용 범위.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 4,
+   "gradeWhy": "4 — 심리 용어 이름 · 설명→이름",
+   "worth": 3,
+   "worthKind": "개념",
+   "worthWhy": "이런 용어가 있구나 반응",
+   "blindAnswer": "백곰 효과",
+   "blindClass": "same",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": "백곰 효과",
+   "answer": {
+    "main": "하얀 곰 효과",
+    "also": [
+     "흰곰 효과",
+     "역설적 과정 이론",
+     "아이러니 과정 이론",
+     "Ironic process theory",
+     "white bear effect",
+     "백곰 효과"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "하얀 곰 효과": 0,
+     "흰곰 효과": 0,
+     "역설적 과정 이론": 0,
+     "아이러니 과정 이론": 0
+    },
+    "wikiSeen": {
+     "하얀 곰 효과": "없음",
+     "흰곰 효과": "없음",
+     "역설적 과정 이론": "없음",
+     "아이러니 과정 이론": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n9423",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "비행기 부품이 하늘에서 떨어진다는 뜻이 분명하도록 어순을 고쳤습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "상어의 공격으로 숨질 가능성이 떨어지는 비행기 부품에 맞아 숨질 가능성보다",
+     "resolved": true,
+     "how": "'하늘에서 떨어진 비행기 부품'으로 어순을 풀어 뜻을 분명히 함"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 4,
+   "gradeWhy": "4 — 심리 학술 용어 · 정의→이름",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "심리 개념",
+   "blindAnswer": "가용성 휴리스틱",
+   "blindClass": "match",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "가용성 편향",
+    "also": [
+     "가용성 휴리스틱",
+     "가용성 어림짐작",
+     "Availability heuristic",
+     "availability bias"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "가용성 편향": 0,
+     "가용성 휴리스틱": 0,
+     "가용성 어림짐작": 0
+    },
+    "wikiSeen": {
+     "가용성 편향": "없음",
+     "가용성 휴리스틱": "있음",
+     "가용성 어림짐작": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n9424",
+   "status": "ready",
+   "changed": [
+    "question"
+   ],
+   "gptNote": "개념을 제시한 심리학자와 이름이 붙은 경위를 단서로 삼아 집중, 몰두, 삼매와 구분했습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "question",
+     "span": "주의가 그 활동에 모이는 심리 상태",
+     "resolved": true,
+     "how": "칙센트미하이의 심리학 개념 · 이름 유래 단서를 넣어 집중과 구분"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [
+    {
+     "line": "story2",
+     "relies": "인터뷰 참가자들이 자기 경험을 묘사한 말에서 이름이 붙었다"
+    }
+   ],
+   "note": "story2 quote 가 'using' 에서 잘려 묘사의 내용은 못 받침(질문은 거기까지만 말해 허용). 질문의 칙센트미하이 · 심리학 개념이 해설 문장과 일부 겹침 — 애매해서 ok.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": true,
+   "grade": 2,
+   "gradeWhy": "2 — 몰입은 일상어 · 칙센트미하이 단서에서 한 번 건너 떠올림",
+   "worth": 3,
+   "worthKind": "개념",
+   "worthWhy": "일상에서 쓰는 심리 개념",
+   "blindAnswer": "몰입(Flow)",
+   "blindClass": "match",
+   "carried": "다시 매김(질문 바뀜)",
+   "oldGrade": 1,
+   "oldWorth": 3,
+   "add": null,
+   "answer": {
+    "main": "몰입",
+    "also": [
+     "플로우",
+     "Flow",
+     "flow"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "몰입": 1,
+     "플로우": 0
+    },
+    "wikiSeen": {
+     "몰입": "있음",
+     "플로우": "→플로"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n9425",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "‘그 일’이 가리키는 대상을 해설 안에 밝혔습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "그 일을 직접 경험하면",
+     "resolved": true,
+     "how": "'나쁜 일을 직접 겪으면'으로 대상을 밝힘"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 3,
+   "gradeWhy": "3 — 심리 용어 · 정의→이름",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "심리 개념",
+   "blindAnswer": "낙관 편향",
+   "blindClass": "match",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "낙관 편향",
+    "also": [
+     "낙관주의 편향",
+     "비현실적 낙관주의",
+     "Optimism bias",
+     "optimistic bias",
+     "unrealistic optimism"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "낙관 편향": 0,
+     "낙관주의 편향": 0,
+     "비현실적 낙관주의": 0
+    },
+    "wikiSeen": {
+     "낙관 편향": "없음",
+     "낙관주의 편향": "없음",
+     "비현실적 낙관주의": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n8387",
+   "status": "ready",
+   "changed": [
+    "hint",
+    "explanation"
+   ],
+   "gptNote": "힌트는 수학 분야를 가리키고 해설에는 바람 모형에서 나오는 결론을 담았습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "털공 정리를 설명할 때는 빗으로 코코넛 표면의 털을 가지런히 눕혀 보려는 모습을 예로 들기도 합니다.",
+     "resolved": true,
+     "how": "질문과 겹치지 않는 바람 모형 → 회오리 결론(story2)으로 교체, '이상화' 한정어 유지"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [
+    {
+     "line": "story2",
+     "relies": "언제나 지구 어딘가에 회오리가 있어야 한다"
+    },
+    {
+     "line": "hint",
+     "relies": "이 명제는 위상수학에서 다룹니다"
+    }
+   ],
+   "note": "[기계] 가 모두 '?'. 새 힌트의 '위상수학'은 quote 로는 확인되지 않음(분야 소속이라 사실상 안전) — 애매해서 ok.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": true,
+   "questionChanged": false,
+   "grade": 5,
+   "gradeWhy": "5 — 위상수학 명제 이름 · 전공 영역",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "수학 명제 개념",
+   "blindAnswer": "헤어리 볼 정리",
+   "blindClass": "same",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": "헤어리 볼 정리",
+   "answer": {
+    "main": "털공 정리",
+    "also": [
+     "털 난 공 정리",
+     "hairy ball theorem",
+     "헤어리 볼 정리"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "털공 정리": 0,
+     "털 난 공 정리": 0
+    },
+    "wikiSeen": {
+     "털공 정리": "없음",
+     "털 난 공 정리": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n8423",
+   "status": "ready",
+   "changed": [
+    "hint",
+    "explanation"
+   ],
+   "gptNote": "힌트에는 증권 발행을, 해설에는 이 방식이 생긴 이유를 담았습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "수쿠크는 이자 지급을 금하는 이슬람 율법인 샤리아의 규정에 맞춰 고안된 채권입니다.",
+     "resolved": true,
+     "how": "힌트를 증권 발행으로 바꿔 이자 금지 이야기를 해설에만 둠"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [
+    {
+     "line": "story2",
+     "relies": "샤리아에 맞춰 고안된 채권"
+    }
+   ],
+   "note": "[기계] 가 '?'. 힌트의 증권 발행은 core quote 와 일치.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": true,
+   "questionChanged": false,
+   "grade": 4,
+   "gradeWhy": "4 — 금융 용어 이름 · 설명 → 이름",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "이슬람 금융 개념",
+   "blindAnswer": "무다라바",
+   "blindClass": "near",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "수쿠크",
+    "also": [
+     "Sukuk",
+     "이슬람 채권"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "수쿠크": 0,
+     "이슬람 채권": 0
+    },
+    "wikiSeen": {
+     "수쿠크": "있음",
+     "이슬람 채권": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n8444",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "개발 장소는 힌트에 두고 고안 당시의 목적에 관한 사실을 해설에 담았습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "그람 염색은 덴마크 세균학자 한스 크리스티안 그람이 1884년 베를린 시립 병원의 영안실에서 일하면서 개발한 방법입니다.",
+     "resolved": true,
+     "how": "장소 · 연도를 빼고 story2(구별하려던 방법이 아니었다)를 중심으로 바꿈"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [
+    {
+     "line": "story2",
+     "relies": "처음부터 세균의 종류를 구별하려고 만든 것은 아니었다"
+    }
+   ],
+   "note": "[기계] 가 '?'. 목적이 무엇이었는지는 말하지 않아 열린 끝이지만 재료 밖 사실을 더하지 않아 ok.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": true,
+   "questionChanged": false,
+   "grade": 3,
+   "gradeWhy": "3 — 학교 용어 · 정의 → 이름 · 일상에서 안 씀",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "교과 생물 개념",
+   "blindAnswer": "그람 염색",
+   "blindClass": "match",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "그람 염색",
+    "also": [
+     "그람염색",
+     "그램 염색",
+     "Gram stain",
+     "그람 염색법"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "그람 염색": 0,
+     "그람염색": 0,
+     "그램 염색": 0,
+     "그람 염색법": 1
+    },
+    "wikiSeen": {
+     "그람 염색": "있음",
+     "그람염색": "→그람 염색",
+     "그램 염색": "없음",
+     "그람 염색법": "→그람 염색"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  }
+ ]
+}
