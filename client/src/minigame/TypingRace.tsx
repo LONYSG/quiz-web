@@ -18,6 +18,7 @@ import type { MinigameView } from '../useRoom.js';
 import { useFrameNow, usePlayT0 } from './playClock.js';
 import { isReportOpen } from '../reportGuard.js';
 import Notice from '../Notice.js';
+import { SIZE_EVT as VFIT_SIZE_EVT } from '../viewportFit.js';
 
 interface Props {
   socket: Socket;
@@ -108,14 +109,14 @@ export default function TypingRace({ socket, view, serverNow, mobile }: Props) {
     setText('');
     dirty.current = false;
   }, [practice, playing]);
+  // ★★★ R146 — 키보드 높이가 바뀌면 문장 머리부터(옛: 이 게임만 visualViewport 를 따로 읽었다 — 미니게임 방이 맞춤 길 밖이던 때) → 맞춤 모듈(viewportFit)의 알림 하나로
   useEffect(() => {
-    if (!mobile || !canPlay || !window.visualViewport) return undefined;
-    const vv = window.visualViewport;
+    if (!mobile || !canPlay) return undefined;
     const on = () => {
       if (document.activeElement === inputRef.current) keepSentenceVisible();
     };
-    vv.addEventListener('resize', on);
-    return () => vv.removeEventListener('resize', on);
+    window.addEventListener(VFIT_SIZE_EVT, on);
+    return () => window.removeEventListener(VFIT_SIZE_EVT, on);
   }, [mobile, canPlay]);
 
   // 진행 글(임시) — 0.4초마다 바뀌었으면

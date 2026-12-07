@@ -26,6 +26,8 @@ export interface ViewportFit {
 }
 let state: ViewportFit = { kbOpen: false, low: false };
 const EVT = 'qw:vfit';
+/** 키보드가 떠 있는 채 보이는 높이가 바뀌었을 때(window 이벤트 · detail = 높이) */
+export const SIZE_EVT = 'qw:vfit-size';
 
 const typing = (): boolean => {
   const a = document.activeElement;
@@ -51,6 +53,7 @@ export function installViewportFit(): void {
   };
   let open = false;
   let saved = 0;
+  let lastH = 0;
   // 키보드 없는 보이는 높이(낮은 화면 판정) — 키보드가 떠 있는 동안은 옛 값을 둔다(옛 안드로이드는 키보드가 innerHeight 를 줄인다)
   let freeH = window.innerHeight;
   const mark = (): void => {
@@ -61,9 +64,14 @@ export function installViewportFit(): void {
     root.classList.toggle('kb-open', kbOn);
     root.classList.toggle('vh-low', low);
     if (kbOn && vv) {
-      root.style.setProperty('--vvh', `${Math.round(vv.height)}px`);
+      const h = Math.round(vv.height);
+      root.style.setProperty('--vvh', `${h}px`);
       root.style.setProperty('--vvt', `${Math.round(vv.offsetTop)}px`);
+      // 키보드가 떠 있는 채 보이는 높이가 바뀜(키보드 높이 · 막대 · 회전) → 맞춤을 다시 재는 화면(Lobby fit · 타자)에 알린다 — 화면 코드가 visualViewport 를 따로 읽지 않게
+      if (h !== lastH) window.dispatchEvent(new CustomEvent(SIZE_EVT, { detail: h }));
+      lastH = h;
     } else {
+      lastH = 0;
       root.style.removeProperty('--vvh');
       root.style.removeProperty('--vvt');
     }

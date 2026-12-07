@@ -44,6 +44,7 @@ import { useDismiss } from './useDismiss.js';
 import { useFormFactor, useUiMode } from './uiMode.js';
 import { useHtmlClass } from './useHtmlClass.js';
 import { PlayClock } from './PlayClock.js';
+import { useViewportFit } from './viewportFit.js';
 
 interface Props {
   socket: Socket;
@@ -282,6 +283,8 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
   //   '힌트' 줄을 머리 줄 안으로 올려(한 줄) 그림판이 그 높이(띠 44 + 칸 사이)를 쓴다. 휴대폰 세로 · PC 머리 꼴은 그대로
   const kbOpen = useHtmlClass('kb-open');
   const hintInHead = tabLand && kbOpen;
+  // ★★★ R146 A6 — 낮은 화면(키보드 없이 높이 600 아래 — 1280×720 의 브라우저 150% = 853×480 등)은 그림판이 작아(336) 말풍선 넷이 그림을 가렸다 → 둘만
+  const vfitLow = useViewportFit().low;
   // ★★★ R146 C (찬종 12-08 · docs/27 §1 — D-325 의 하나뿐인 예외) — 태블릿 가로 + 키보드가 뜬 동안 **그리는 사람**이 그림판 · 도구 줄을 건드리면
   //   채팅 입력칸의 초점을 풀어 키보드를 내린다(그림판 101 → 373). 채팅을 치려면 입력칸을 다시 누르면 된다(그림은 그대로).
   //   그림판: 닿은 그 획은 **그리지 않는다** — 키보드가 내려가며 그림판이 커지는 동안 좌표(toLogical = 그 순간 그림판 상자)가 바뀌어 선이 엉뚱한 자리로 튄다(R146 C 표).
@@ -1019,7 +1022,7 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
         )}
         {compact && !tabLand && bubbles.length > 0 && view.phase === 'draw' && (
           <div className={drawerSide ? 'draw-bubbles top' : 'draw-bubbles'} aria-live="polite" data-draw-bubbles={bubbles.length} onClick={drawerSide ? undefined : onBubbles}>
-            {bubbles.slice(drawerSide ? -3 : -4).map((b) => (
+            {bubbles.slice(vfitLow ? -2 : drawerSide ? -3 : -4).map((b) => (
               <DrawBubble key={b.id} b={b} />
             ))}
           </div>

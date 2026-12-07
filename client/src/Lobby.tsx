@@ -61,7 +61,7 @@ import { siteInfo } from './site.js';
 import { errorMessage, fetchLastFeedbackGame } from './api.js';
 import type { Social } from './useSocial.js';
 import { isMobileUi, useUiMode } from './uiMode.js';
-import { useViewportFit } from './viewportFit.js';
+import { SIZE_EVT as VFIT_SIZE_EVT, useViewportFit } from './viewportFit.js';
 // ★★★ R117 — 공방 방(스냅샷 room.gongbang 이 있을 때만)
 import { ManageWindows, setManageCtx } from './gongbang/RoomManage.js';
 import PersonReport from './gongbang/PersonReport.js';
@@ -751,13 +751,12 @@ export default function Lobby({
     window.addEventListener('resize', onResize);
     // ★★★ R146 A1 — 키보드가 떠 있는 채 보이는 높이가 바뀌면(키보드 높이 · 회전 · 막대) 맞춤을 다시(옛: 키보드가 처음 뜰 때 한 번만 — 360×640 + 키보드에서 표지가 큰 채로 남음)
     let raf = 0;
-    const vv = window.visualViewport;
     const onVv = () => {
       if (!room.classList.contains('kb-fit')) return;
       window.cancelAnimationFrame(raf);
       raf = window.requestAnimationFrame(fit);
     };
-    vv?.addEventListener('resize', onVv);
+    window.addEventListener(VFIT_SIZE_EVT, onVv);
     void document.fonts?.ready.then(fit);
     // ★ R135 — 맞춘 뒤에 판 카드가 자라면(노래 공개의 표지 그림 · 늦게 온 소감 줄) 다시 잰다(360×740 노래 공개가 맞춘 뒤 25px 자라 넘쳤다)
     //   맞춤이 끝난 크기는 직전에 알린 크기와 같아 다시 부르지 않는다(되풀이 없음)
@@ -773,7 +772,7 @@ export default function Lobby({
     if (card && ro) ro.observe(card);
     return () => {
       window.removeEventListener('resize', onResize);
-      vv?.removeEventListener('resize', onVv);
+      window.removeEventListener(VFIT_SIZE_EVT, onVv);
       ro?.disconnect();
       window.cancelAnimationFrame(raf);
     };
@@ -808,7 +807,7 @@ export default function Lobby({
       const chat = room.querySelector<HTMLElement>('.center > .chat-card');
       if (!center || !main || !chat) return;
       busy = true;
-      room.classList.remove('fit-tight');
+      room.classList.remove('fit-tight', 'fit-scroll');
       room.style.removeProperty('--fit-cut');
       room.style.removeProperty('--chat-lines');
       const side = getComputedStyle(center).flexDirection === 'row';
@@ -857,6 +856,12 @@ export default function Lobby({
         room.style.setProperty('--chat-lines', String(lines));
         o = over();
       }
+      // ★★★ R146 A7 — ④ 채팅 2줄까지 줄여도 넘치면(가장 긴 문제 + 정답 공개 · 1024×576 = 1280×720 의 125%) 카드가 잘려 넘김 점이 안 보였다 →
+      //   문제 카드를 남는 높이에 맞추고 정답 공개 상자 · 문제 글만 칸 안 스크롤(뜻한 칸 — docs/29) · 넘김 점 줄은 카드 아래 그대로
+      if (o > 0 && !side) {
+        room.classList.add('fit-scroll');
+        room.dataset.fitScroll = String(o);
+      } else delete room.dataset.fitScroll;
       room.dataset.fitCut = String(cut);
       room.dataset.fitLines = String(lines);
       room.dataset.fitOver = String(Math.max(0, o));

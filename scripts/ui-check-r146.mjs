@@ -5,7 +5,7 @@
 //   probe  — 장면 하나를 열어 여러 크기 · 키보드 높이로 잰다(고치는 동안 빨리 되풀이 · 사진) — R146_SCENES=song,mg-photo,… · R146_SIZES=360x800/480,360x580,…
 //            크기 = 폭x높이 · '/보이는 높이' 가 있으면 키보드 흉내(높이 − 보이는 = 키보드) · R146_BASE_ENV(기본 m360 · 폭 ≥ 700 이면 ipadmini-l)
 // =============================================================================
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { ENVS, closeAll, kb, kbDown, kbUp, openPage, scene, sceneLine, shot, signUpApi, writeTable } from './ui-check-pw.mjs';
 import { rig, goScene, engines, LAYOUT_JS } from './ui-check-r143.mjs';
@@ -208,6 +208,7 @@ async function partReveal(ctx) {
     try {
       P = await openPage(eng, en, 'rv-solo', { base: BASE });
       await signUpApi(P, BASE, `${ctx.ACCOUNT_PREFIX}_rs${stamp()}`.toLowerCase(), longNick());
+      await P.goto(`${BASE}/`);
       const acc = await P.evaluate("fetch('/api/auth/me').then((r) => r.json()).then((j) => j?.account?.accountId ?? null)");
       await fetch(`${BASE}/debug/solo-next`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ accountId: acc, ids: [soloQ, soloE] }) });
       await P.goto(`${BASE}/`);
@@ -434,7 +435,8 @@ async function partC(ctx) {
           const back = s2.board && s0.board && Math.abs(s2.board.w - s0.board.w) <= 1 && Math.abs(s2.board.y - s0.board.y) <= 1;
           row(eng, en, s0.form, role, '② 그림판 닿음', s1, s2, '키보드 내림 · 그림판 = 키보드 없는 크기 ±1 · 닿은 획 안 그림(튐 없음)', !s2.kbOpen && !s2.focus && back && s2.hash === s1.hash, ` · 내린 수 ${s2.drops}`);
         } else {
-          row(eng, en, s0.form, role, '② 그림판 닿음', s1, s2, drawer ? '키보드 그대로(내리지 않음) · 획 그려짐' : '키보드 그대로(내리지 않음)', s2.kbOpen && s2.focus && (!drawer || s2.hash !== s1.hash || !P.env.touch));
+          // 바꾸지 않는 꼴(맞히는 사람 · 휴대폰 · 태블릿 세로 · 폴드) — 기대 = 옛 빌드와 같은 결과(R146_TAG=before 표와 scripts/r146-cmp-c.mjs 로 견줌) · 새 길(내린 수)이 0 이어야
+          row(eng, en, s0.form, role, '② 그림판 닿음', s1, s2, '옛 빌드와 같음(새 길 안 탐 — 내린 수 0)', s2.drops === 0, ` · 내린 수 ${s2.drops}`);
         }
         // ③ 입력칸 다시 누름 → 올라옴 · 그림 그대로
         if (land && drawer) {
@@ -489,6 +491,60 @@ async function rotateP(P) {
   await new Promise((r) => setTimeout(r, 600));
 }
 
+// ─────────────────────────────────────────────────────────────────────────────
+// kbsheet — 키보드가 뜬 모든 게임 화면을 한 장에 나란히(통일성 ④) + 칸마다 무너짐 측정(A2 — 미니게임 입력 여섯 · 그리는 판 · OX · 블랙잭 · 반응속도)
+//   입력칸이 판 안에 있는 게임(사진 · 가격 · 어림 · 찍은 해 · 많이 말하기 · 안 겹치게 · 타자)은 그 입력칸에 초점을 둔다
+// ─────────────────────────────────────────────────────────────────────────────
+const KB_SCENES = ['quiz', 'song', 'solo', 'draw-guess', 'draw-draw', 'liar', 'mg-photo-play', 'mg-price-play', 'mg-estimate-play', 'mg-photoyear-play', 'mg-many-play', 'mg-unique-play', 'mg-typing-play', 'mg-ox-play', 'mg-angle-play', 'mg-circle-play', 'mg-blackjack-play', 'mg-reaction-play'];
+const BOARD_SIZE_JS = `JSON.stringify((() => { const c = document.querySelector('.mg-card'); if (!c) return null; const els = [...c.querySelectorAll('canvas, svg, .ox-btn, .bj-felt, .reaction-pad, .react-pad, button.reaction')].filter((e) => e.getClientRects().length); const big = els.map((e) => e.getBoundingClientRect()).sort((a, b) => b.width * b.height - a.width * a.height)[0]; return big ? Math.round(big.width) + '×' + Math.round(big.height) : null; })())`;
+async function partKbsheet(ctx) {
+  const { ROOT, sleep } = ctx;
+  const T = TAG();
+  const envs = envList(['m360', 'm360s']);
+  const scenes = process.env.R146_SCENES ? process.env.R146_SCENES.split(',') : KB_SCENES;
+  const rows = ['| 엔진 | 크기 | 장면 | 장면 기록 | 판 큰 칸(그림판 · 단추) | 걸린 것 |', '|---|---|---|---|---|---|'];
+  let n = 0, fail = 0;
+  const dir = path.join(sdir(ROOT), 'kbsheet');
+  for (const eng of engines()) for (const en of envs) {
+    const shots = [];
+    for (const scn of scenes) {
+      let S = null;
+      try {
+        S = await openScene(ctx, eng, en, scn);
+        if (!S.ok) throw new Error('장면 못 엶');
+        const own = await S.P.evaluate("!!document.querySelector('.mg-card input:not([type=range]):not([disabled]), .mg-card textarea')");
+        await kbUp(S.P, own ? '.mg-card input:not([type=range]):not([disabled]), .mg-card textarea' : '[data-chat-input], [data-solo-input]');
+        await sleep(700);
+        const s = await scene(S.P);
+        const { bad } = await measure(S.P, true);
+        const board = scn.startsWith('mg-') ? JSON.parse(await S.P.evaluate(BOARD_SIZE_JS)) : null;
+        n += 1;
+        if (bad.length) fail += 1;
+        rows.push(`| ${eng} | ${en} | ${scn}${own ? '(판 입력칸)' : ''} | ${sceneLine({ ...s, engine: eng, env: en }).split(' · ').slice(1).join(' · ')} | ${board ?? '-'} | ${bad.join(' · ') || '통과'} |`);
+        shots.push([scn, await shot(S.P, dir, `${eng}-${en}-${scn}`)]);
+      } catch (e) { n += 1; fail += 1; rows.push(`| ${eng} | ${en} | ${scn} | 오류 ${String(e.message).slice(0, 80)} | | 미측정 |`); }
+      finally { await S?.close().catch(() => {}); }
+    }
+    // 한 장에 나란히(6 열)
+    if (shots.length) {
+      const pw = await import('playwright');
+      const b = await pw.chromium.launch({ headless: true });
+      try {
+        const W = ENVS[en].w;
+        const html = `<html><body style="margin:0;padding:10px;background:#ccc;font:13px sans-serif;display:grid;grid-template-columns:repeat(6, ${W}px);gap:10px">${shots.map(([nm, f]) => `<div><div style="color:#222;margin:0 0 3px">${nm}</div><img src="data:image/png;base64,${readFileSync(f).toString('base64')}" style="display:block;width:${W}px;outline:1px solid #888"></div>`).join('')}</body></html>`;
+        const pg = await b.newPage({ viewport: { width: 6 * W + 70, height: 400 } });
+        await pg.setContent(html);
+        mkdirSync(path.join(sdir(ROOT), '..', 'look'), { recursive: true });
+        await pg.screenshot({ path: path.join(sdir(ROOT), '..', 'look', `kbsheet-${T}-${eng}-${en}.png`), fullPage: true });
+        await pg.close();
+      } finally { await b.close(); }
+    }
+  }
+  rows.unshift(`R146 키보드가 뜬 모든 게임(${T}) — 칸 ${n} · 걸림/미측정 ${fail} · 한 장 사진 docs/design/r146/look/kbsheet-${T}-<엔진>-<크기>.png`, '');
+  writeTable(tdir(ROOT), `${T}-kbsheet${process.env.R146_SUFFIX ?? ''}.md`, rows);
+  console.log(`[r146 kbsheet] ${T} 칸 ${n} 걸림 ${fail}`);
+}
+
 export async function r146Flow(ctx, partArg) {
   const parts = partArg.split(',');
   mkdirSync(tdir(ctx.ROOT), { recursive: true });
@@ -497,6 +553,7 @@ export async function r146Flow(ctx, partArg) {
     if (parts.includes('reveal')) await partReveal(ctx);
     if (parts.includes('b')) await partB(ctx);
     if (parts.includes('c')) await partC(ctx);
+    if (parts.includes('kbsheet')) await partKbsheet(ctx);
   } finally {
     await closeAll();
   }

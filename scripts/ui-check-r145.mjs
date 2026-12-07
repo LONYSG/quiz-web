@@ -502,8 +502,10 @@ export const BREAK_JS = `JSON.stringify((() => {
     over: over.slice(0, 6), nOver: over.length, clip: clip.slice(0, 6), nClip: clip.length, wrap: wrap.slice(0, 6), nWrap: wrap.length, textOver: textOver.slice(0, 4),
   };
 })())`;
+// ★★★ R146 0부 — 훑기 장면 열쇠(방 단계 · 캐치 단계 · 라이어 단계 · 내 차례 · 미니게임 단계 · 혼자 하기 단계)
+export const SWEEP_KEY_JS = "(() => { const r = document.querySelector('.room'); const q = document.querySelector('[data-solo-q]'); const l = document.querySelector('[data-liar-phase]'); const mg = document.querySelector('.mg-card'); return [r ? r.dataset.state : 'noroom', r ? (r.dataset.drawPhase || '') : '', l ? l.dataset.liarPhase : '', document.querySelector('[data-liar-chat-mode=say]') ? 'say' : '', mg ? mg.dataset.phase : '', q ? q.dataset.soloPhase : (document.querySelector('[data-solo]') ? document.querySelector('[data-solo]').dataset.solo : '')].join('|'); })()";
 // 허용한 칸 안 스크롤(뜻한 칸) — 이 밖의 칸이 스크롤되면 실패
-export const SCROLL_OK = /^(chat-|bubbles|q-text|dir-list|liar-table|liar-rows|king-area|ranking|result-|bj-rows|explain|reveal|mg-result|sheet|modal|draw-wrap|chat|msg|room-list|people)/;
+export const SCROLL_OK = /^(chat-|bubbles|q-text|solo-reveal|dir-list|liar-table|liar-rows|king-area|ranking|result-|bj-rows|explain|reveal|mg-result|sheet|modal|draw-wrap|chat|msg|room-list|people)/;
 function sweepSteps() {
   const ws = [];
   for (let w = 320; w <= 1920; w += 20) ws.push(w);
@@ -525,7 +527,7 @@ async function partSweep(ctx) {
   for (const eng of engines()) {
     const rows = ['| 장면 | 훑기 | 잰 칸 | 화면 스크롤 칸 | 겹침 칸 | 잘림 칸 | 줄바뀜 칸 | 뜻하지 않은 칸 안 스크롤 | 처음 걸린 크기 · 내용 |', '|---|---|---|---|---|---|---|---|---|'];
     const detail = [];
-    let failCells = 0, cells = 0;
+    let failCells = 0, cells = 0, invalidAll = 0;
     for (const scn of scenes) {
       for (const touch of [false, true]) {
         const env = touch ? 'm360' : 'pc';
@@ -556,6 +558,9 @@ async function partSweep(ctx) {
           }
           await sleep(2500);
           const s0 = await scene(P);
+          // ★★★ R146 0부 — 칸마다 장면이 처음과 같은지(docs/30 §1): 다르면(판이 끝나 정답 공개 · 다음 단계 · 혼자 하기 끝 화면 …) 그 단계로 돌아올 때까지 기다려 다시 재고, 끝내 다르면 무효로 따로 센다
+          const k0 = await P.evaluate(SWEEP_KEY_JS);
+          let invalid = 0;
           const steps = sweepSteps();
           for (const [label, list] of Object.entries(steps)) {
             if (touch && !label.startsWith('height')) continue; // 터치(휴대폰 · 태블릿)는 높이 훑기만(폭은 PC 창 줄이기)
@@ -574,6 +579,13 @@ async function partSweep(ctx) {
                 await P.pw.setViewportSize({ width: w, height: h });
                 await sleep(280);
               }
+              let k = await P.evaluate(SWEEP_KEY_JS);
+              if (k !== k0) {
+                const until = Date.now() + 25000;
+                while (Date.now() < until && k !== k0) { await sleep(300); k = await P.evaluate(SWEEP_KEY_JS); }
+                await sleep(400);
+              }
+              if (k !== k0) { invalid += 1; detail.push(`| ${eng} | ${scn} | ${touch ? (kbMode ? '터치+키보드' : '터치') : 'PC'} | ${kbMode ? `${w}×${h} 보이는 ${vh}` : `${w}×${h}`} | - | 무효(장면 ${k} ≠ 처음 ${k0}) |`); continue; }
               const m = JSON.parse(await P.evaluate(BREAK_JS));
               const s = await scene(P);
               if (s.rotate) continue; // 폰 가로(돌려 달라는 화면)
@@ -607,7 +619,9 @@ async function partSweep(ctx) {
             const f = sc + ov + cl + wr + unexp;
             failCells += Math.min(cnt, f);
             if (label === 'heightKb') await kb(P, 0, 0).catch(() => {});
-            rows.push(`| ${scn}${touch ? '(터치)' : ''} | ${label} ${list[0].join('×')}→${list.at(-1).join('×')} | ${cnt} | ${sc} | ${ov} | ${cl} | ${wr} | ${unexp} | ${first.slice(0, 160) || '—'} |`);
+            rows.push(`| ${scn}${touch ? '(터치)' : ''} | ${label} ${list[0].join('×')}→${list.at(-1).join('×')} | ${cnt} | ${sc} | ${ov} | ${cl} | ${wr} | ${unexp} | ${first.slice(0, 160) || '—'}${invalid ? ` · 무효 ${invalid}` : ''} |`);
+            invalidAll += invalid;
+            invalid = 0;
           }
           void s0;
         } catch (e) {
@@ -618,7 +632,7 @@ async function partSweep(ctx) {
         }
       }
     }
-    rows.unshift(`R145 크기 훑기(${T} · ${eng}) — 잰 칸 ${cells} · 걸린 칸 ${failCells}`, '', '판 진행 중 창 크기를 20px 씩 바꿔 가며 — PC 창(마우스): 폭 320→1920 × 높이 720 · 600 / 터치(휴대폰 · 태블릿 꼴): 폭 360 · 390 · 768 · 1280 × 높이 340→1080. 폰 가로(돌려 달라는 화면)는 빼고 셈.', '');
+    rows.unshift(`R145 크기 훑기(${T} · ${eng}) — 잰 칸 ${cells} · 걸린 칸 ${failCells} · 무효(장면 다름 — 안 셈) ${invalidAll}`, '', '판 진행 중 창 크기를 20px 씩 바꿔 가며 — PC 창(마우스): 폭 320→1920 × 높이 720 · 600 / 터치(휴대폰 · 태블릿 꼴): 폭 360 · 390 · 768 · 1280 × 높이 340→1080. 폰 가로(돌려 달라는 화면)는 빼고 셈.', '');
     rows.push('', '### 걸린 칸 전부', '| 엔진 | 장면 | 입력 | 크기 | ui | 걸린 것 |', '|---|---|---|---|---|---|', ...detail);
     writeTable(tdir(ROOT), `${T}-sweep-${eng}${process.env.R145_SUFFIX ?? ''}.md`, rows);
     console.log(`[r145 sweep] ${T} ${eng} 칸 ${cells} 걸림 ${failCells}`);

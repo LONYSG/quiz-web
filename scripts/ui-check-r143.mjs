@@ -12,6 +12,16 @@ import { presentAt, presentLine } from './ui-check-present.mjs';
 import { ALIGN_JS } from './ui-check-align.mjs';
 import { readFileSync } from 'node:fs';
 
+/** ★★★ R146 D1 — 폴드 접기 ↔ 펼치기: 창 크기와 화면(screen) 크기가 같이 바뀐다(Playwright 맥락의 screen 은 고정이라 페이지 안에서 덮어쓴다 — 두 엔진 같은 길) */
+async function foldTo(P, to) {
+  const e = ENVS[to];
+  await P.pw.evaluate(`(() => { for (const [k, v] of [['width', ${e.w}], ['height', ${e.h}], ['availWidth', ${e.w}], ['availHeight', ${e.h}]]) Object.defineProperty(window.screen, k, { configurable: true, get: () => v }); })()`);
+  await P.pw.setViewportSize({ width: e.w, height: e.h });
+  P.envName = to;
+  P.env = e;
+  await new Promise((r) => setTimeout(r, 900));
+}
+
 export const TAG = () => process.env.R143_TAG ?? 'after';
 const stamp = () => Date.now().toString(36).slice(-3);
 export const engines = () => {
@@ -210,7 +220,10 @@ async function partKb(ctx) {
         }
         const bases = { [P.envName]: await layout(P) };
         // 회전한 방향의 기준 = 그 방향으로 **바로 연** 같은 장면(다른 방 · 같은 인원 · 같은 역할) — 같은 사람이 새로고침하면 그리는 차례 · 설명 차례가 넘어간다(게임 규칙)
-        const pairEnv = pairOf(env);
+        // ★★★ R146 D1 — 폴드는 회전 대신 접기 ↔ 펼치기(짝 크기 · 화면 크기도 바뀜) · 휴대폰은 회전 = "세로로 돌려 달라는 화면" → 다시 세로면 원래 자리
+        const isPhone = ENVS[env]?.form === 'phone' && env !== 'fold-c';
+        const foldPair = env === 'fold' ? 'fold-c' : env === 'fold-c' ? 'fold' : null;
+        const pairEnv = foldPair ?? (isPhone ? null : pairOf(env));
         if (pairEnv) {
           try {
             const r2 = await rig(ctx, { kind, n: sc === 'liar-me' ? 4 : 3, engine, env: pairEnv, tag: 'kq' });
@@ -231,9 +244,23 @@ async function partKb(ctx) {
           ['키보드 내림(입력칸 밖 누름)', async () => kbDown(P), { kbOpen: false, back: true }],
           ['다시 올림', async () => kbUp(P), { kbOpen: true }],
           ['내림(키보드 단추 · 초점 남음)', async () => kbDown(P, { keepFocus: true }), { kbOpen: false, back: true }],
-          ['회전', async () => { await P.evaluate('document.activeElement?.blur()'); await rotate(P); }, { kbOpen: false, back: true }],
-          ['회전한 채 올림', async () => kbUp(P), { kbOpen: true }],
-          ['올린 채 되돌려 회전', async () => rotate(P), { kbOpen: true }],
+          ...(foldPair
+            ? [
+                [`접기 ↔ 펼치기(${foldPair})`, async () => { await P.evaluate('document.activeElement?.blur()'); await foldTo(P, foldPair); }, { kbOpen: false, back: true }],
+                ['바뀐 채 올림', async () => kbUp(P), { kbOpen: true }],
+                [`내리고 되돌림(${env})`, async () => { await kbDown(P); await foldTo(P, env); }, { kbOpen: false, back: true }],
+              ]
+            : isPhone
+              ? [
+                  ['회전 — 가로(세로로 돌려 달라는 화면)', async () => { await P.evaluate('document.activeElement?.blur()'); await rotate(P); }, { rotateAsk: true }],
+                  ['가로에서 입력칸 누름(입력칸 없음 — 돌려 달라는 화면 그대로)', async () => kbUp(P), { rotateAsk: true }],
+                  ['다시 세로로', async () => { await kbDown(P); await rotate(P); }, { kbOpen: false, back: true }],
+                ]
+              : [
+                  ['회전', async () => { await P.evaluate('document.activeElement?.blur()'); await rotate(P); }, { kbOpen: false, back: true }],
+                  ['회전한 채 올림', async () => kbUp(P), { kbOpen: true }],
+                  ['올린 채 되돌려 회전', async () => rotate(P), { kbOpen: true }],
+                ]),
           ['내림(초점 남음)', async () => kbDown(P, { keepFocus: true }), { kbOpen: false, back: true }],
           ['하드웨어 키보드(초점만 · 높이 그대로)', async () => { await P.evaluate("document.querySelector('[data-chat-input]')?.focus()"); await kb(P, 0, 0); }, { kbOpen: false, back: true }],
           ...(turnScene ? [] : [['다시 접속(새로고침)', async () => { await P.evaluate('document.activeElement?.blur()'); await kb(P, 0, 0); await reopen(); }, { kbOpen: false, back: true }]]),
@@ -242,6 +269,16 @@ async function partKb(ctx) {
           const [label, run, exp] = steps[si];
           await run();
           await sleep(500);
+          if (exp.rotateAsk) {
+            // 휴대폰 가로 — 돌려 달라는 화면 하나 · 화면 스크롤 0(입력칸 · 판은 뒤에 숨음 — 다시 세로가 되면 원래 자리인지 다음 줄이 본다)
+            const s9 = await scene(P);
+            const pg = await P.evaluate('Math.max(0, document.scrollingElement.scrollHeight - innerHeight)');
+            const ok9 = s9.rotate && pg === 0 && !s9.kbOpen;
+            rows.push(`| ${engine} | ${P.envName}(가로 ${P.pw.viewportSize().width}×${P.pw.viewportSize().height}) | ${sc} | ${label} | ✓ | ${s9.kbOpen ? '○ ✗' : '×'} | 돌려 달라는 화면 ${s9.rotate ? '○' : '✗ 없음'} | — | — | ${pg ? '✗ ' + pg : '0'} | ${ok9 ? '통과' : '실패'} |`);
+            if (!ok9) fails.push(`${engine}/${P.envName}/${sc} ${label}`);
+            await shot(P, sdir(ROOT), `kb-${name}-${si + 1}`);
+            continue;
+          }
           const chk = await sceneCheck(P, expect);
           const m = await layout(P);
           const ref = bases[P.envName];
