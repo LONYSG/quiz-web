@@ -13159,6 +13159,9 @@ html.tab-land.kb-open .draw-turn-card b { font-size: 1.1rem; }
 .draw-turn-pill { max-width: calc(100% - 8px); white-space: nowrap; min-width: 0; }
 .draw-turn-pill > .draw-turn-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .draw-turn-pill > :not(.draw-turn-name) { flex-shrink: 0; }
+/* 키보드가 뜬 동안(휴대폰 360×600 그림판 78~86px — 고친 빌드 E1)은 닉네임을 0 까지 줄여도 "차례!"가 넘쳤다 → 프로필 동그라미를 빼고 안쪽 여백을 줄인 작은 알약 */
+html.kb-open .draw-turn-pill { gap: 4px; padding: 4px 10px; font-size: 0.9rem; }
+html.kb-open .draw-turn-pill > .avatar { display: none; }
 
 /* =============================================================================
    ★★★ R145 A (찬종 12-07 "통일시켜" · 판 시계 = 같이 하기 퀴즈의 옅은 알약 + 진한 글자 · 세로 자리도 퀴즈와 같게)
@@ -13194,10 +13197,14 @@ html.tab-land.kb-open .draw-turn-card b { font-size: 1.1rem; }
 .mg-card > .mg-head { flex-wrap: nowrap; min-width: 0; }
 .mg-card > .mg-head > .mg-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mg-card > .mg-head > :not(.mg-name, .mg-spacer) { flex-shrink: 0; }
+:where(.ui-mobile) .mg-card > .mg-head > .mg-badge > .mg-badge-word { display: none; }
+:where(.ui-mobile) .mg-card > .mg-head > .mg-badge { padding-left: 8px; padding-right: 8px; }
 /* 캐치 머리 줄: 알약(옛 숫자보다 넓다 · 안쪽 여백 12px 씩)이 들어가며 좁은 화면에서 가운데 "○○ 그리는 중"이 알약 밑으로 깔렸다(고친 빌드 첫 사진 360×600 + 키보드)
    원인: 칸 나눔 minmax(0, 1fr) auto minmax(0, 1fr) — 가운데(auto)가 글 폭을 다 가져가고 양쪽 칸이 0 까지 줄어 오른쪽 알약이 칸 밖(왼쪽)으로 넘쳤다.
    → 양쪽 칸은 제 내용 폭 아래로 줄지 않고(남으면 같은 폭 — 가운데 정확히 한가운데) · 가운데가 줄며 그리는 사람 닉네임만 … */
 .draw-head:not(.with-hint) { grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr); }
+/* 가운데 칸은 칸 폭을 꽉 채우고(안에서 가운데 맞춤) 그 폭 아래로 줄 수 있게 — 가운데 칸이 제 글 폭(최소 내용 폭)으로 버티면 폭 320 에서 양옆 칸 위로 17px 넘쳤다(고친 빌드 크기 훑기) */
+.draw-head:not(.with-hint) > .draw-head-c { justify-self: stretch; }
 .draw-who { min-width: 0; max-width: 100%; }
 .draw-who > strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .draw-who > :is(svg, .lucide) { flex-shrink: 0; }
@@ -13205,4 +13212,18 @@ html.tab-land.kb-open .draw-turn-card b { font-size: 1.1rem; }
    배정 단계의 안 칸 이름이 같은 .liar-assign 이라 안 칸의 "가운데 모으기"(align-items · justify-content: center)가 카드에도 걸렸다 → 머리 줄이 글 폭으로 줄어 가운데.
    카드에서만 되돌린다(안 칸의 키워드 가운데는 그대로) */
 .liar-card.liar-assign { align-items: stretch; justify-content: flex-start; }
+/* ★★★ R145 E2 (아이패드 미니 가로 + 키보드: 보이는 높이 214 · 그림판 맞히는 130 · 그리는 86 — 고치기 전 tmp/r145/before-e2-*.md)
+   여백부터 줄인다: 판 카드 안 덩어리 사이 바닥(--draw-min-gap 4 → 2 · 그림판 크기 식이 덩어리 수 + 2 번 뺀다) · 카드 아래 안쪽 여백(10 → 4).
+   카드 위 안쪽 여백은 판 시계 자리 식(R145 A — 모든 게임 같은 값)이라 그대로 · 누르는 것 40px(머리 줄 · 도구 줄)도 그대로 */
+html.tab-land.kb-open .room[data-state='DRAW'] .stage > .center > .center-main > .draw-card { --draw-min-gap: 2px; padding-bottom: 4px; }
+/* ★★★ R145 (크기 훑기가 잡음 — 범위 밖 작은 것) 맞히는 사람 힌트 띠: 폭 320 ~ 340(폴드 접은 화면 344 근처)에서 [n글자 초성… ›] 단추가 띠 밖으로 11px 잘렸다
+   → 머리 줄 안 힌트(R144 D)와 같은 규칙을 띠에도: 단추 · 주제 칩이 줄며 글은 … */
+.draw-hintband .draw-hint-more { min-width: 0; max-width: 100%; overflow: hidden; }
+.draw-hintband .draw-hint-more > .draw-hint-ini { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.draw-hintband .draw-topic-chip { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* ★★★ R145 (시계 검사가 잡음 · 고치기 전 빌드에도 있음 tmp/r145/beforekb-clock-chromium.md) — 그림왕 투표 + 키보드(휴대폰 · 아이패드 세로):
+   판 카드가 채팅에 밀려 한 줄(약 30px)로 눌리고 머리 줄(시계 포함)이 9~23px 잘렸다. 원인: 키보드 동안 캐치 판 카드 = flex 1 1 0(R143 D ④ — 그림판 고리 끊기)이
+   그림왕 카드에도 걸려, 그림왕 화면의 "카드는 내용 높이 · 남는 높이는 채팅"(R142 D12 — 판 칸 flex 0 1 auto)에서 카드 몫이 0 이 됐다.
+   → 그림왕 카드만 내용 높이(키보드 동안 문제 · 판이 먼저 — docs/27 §1) */
+:where(.ui-mobile) .room.kb-fit[data-state='DRAW'] .center-main > .draw-card.draw-king { flex: 0 1 auto; }
 

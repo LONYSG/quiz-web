@@ -188,8 +188,9 @@ export default function MinigameStage({ socket, view, players, myAccountId, isHo
     // ★ R074 (§A) — --mg-n = 참가자 수(정답 공개 표 줄 수) · PC 그림 높이 예산이 이 수만큼 줄을 뺀다(styles R074 절)
     <section className={`card mg-card mg-${view.key} mg-phase-${view.phase}`} data-phase={view.phase} aria-live="polite" style={{ '--mg-n': String(Math.max(1, view.participants.length)) } as CSSProperties}>
       <header className="mg-head">
-        <span className="mg-badge">
-          <Icon icon={Gamepad2} /> 미니게임
+        {/* ★★★ R145 — 휴대폰은 딱지 글자를 빼고 아이콘만(위 막대에 이미 "미니게임" · 폭 344 에서 게임 이름이 … 로 잘렸다) */}
+        <span className="mg-badge" aria-label="미니게임">
+          <Icon icon={Gamepad2} /> <span className="mg-badge-word">미니게임</span>
         </span>
         <strong className="mg-name">{info.name}</strong>
         {/* ★★★ R057 — 미니게임만: 몇 번째 미니게임인지 */}
