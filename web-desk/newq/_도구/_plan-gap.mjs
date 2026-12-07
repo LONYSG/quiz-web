@@ -10,7 +10,7 @@ import { psql } from './_db.mjs';
 
 const N = +process.argv[2] || 25, FROM = +process.argv[3] || 151;
 const TARGET = { 1: 0.15, 2: 0.25, 3: 0.30, 4: 0.20, 5: 0.10 };
-const LANES = [1, 4, 5];
+const LANES = [4, 5]; // 12-07 찬종: 쉬움(1등급) 조각은 접는다
 const PER = 10;
 
 const rows = psql(`select g.name_ko, m.name_ko, s.name_ko, coalesce(q.difficulty_score, 0), count(q.id)
