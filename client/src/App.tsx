@@ -770,7 +770,7 @@ export default function App() {
           actions={[
             {
               label: '옮기기',
-              tone: 'warn',
+              tone: 'calm', // ★★★ R146 B — 묻는 창 단추 색은 빨강 · 보라 둘(찬종 12-08 · 옮기기 = 보라)
               onClick: () => {
                 setSwitchOpen(false);
                 socket?.emit('room.leave', {});

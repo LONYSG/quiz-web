@@ -64,7 +64,7 @@ export default function KickFlow({ socket, target, onClose, isHost }: Props) {
       actions={[
         {
           label: ban ? '차단하기' : '내보내기',
-          tone: ban ? 'danger' : 'warn',
+          tone: 'danger', // ★★★ R146 B — 내보내기도 빨강(잃는 것이 있는 일 · 찬종 12-08)
           onClick: () => {
             socket.emit('host.kick', { accountId: target.accountId, ban });
             onClose();

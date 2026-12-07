@@ -98,7 +98,13 @@ async function wait(id) {
 const prompt = (job) => {
   const outs = job.out.join(' · ');
   const head = `AGENTS.md 를 따른다. 이번 실행은 러너(scripts/gpt-run.mjs)가 부른 것이다(AGENTS.md 3-3). ${job.brief} 를 읽고 그대로 한다.`;
-  if (job.read) return `${head}\n이번은 읽기 모드다 — 파일을 쓰지 않는다(어떤 파일도). ai-talk 글은 쓰지 않는다. 묻지 말고 끝까지. 답 전체를 마지막 메시지로.`;
+  // ★★★ R146 D2 — 읽기 모드(사진 검수 등)에서 codex 가 지시 파일을 못 열었다(읽기 승인 · R143 · R145 · V127) → 지시 글을 프롬프트 본문에 그대로 붙인다(파일을 열 필요 없음)
+  if (job.read) {
+    let body = '';
+    try { body = fs.readFileSync(job.brief, 'utf8'); } catch {}
+    const inl = body && body.length <= 60000 ? `\n\n아래가 ${job.brief} 의 내용 전부다(파일을 열 필요 없다 — 이 글대로 한다):\n<<<지시\n${body.trim()}\n지시>>>` : '';
+    return `${head}${inl}\n이번은 읽기 모드다 — 파일을 쓰지 않는다(어떤 파일도). ai-talk 글은 쓰지 않는다. 묻지 말고 끝까지. 답 전체를 마지막 메시지로.`;
+  }
   return `${head}\n쓸 수 있는 파일 = ${outs} 뿐(그 밖의 파일은 쓰지 않는다). ai-talk 글은 쓰지 않는다. 묻지 말고 끝까지. JSON 결과는 다 쓴 뒤 한 번에 저장하고 맨 위에 "done": true. 마지막 메시지는 한 줄(무엇을 · 몇 장 · 걸린 것).`;
 };
 

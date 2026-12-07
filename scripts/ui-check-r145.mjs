@@ -104,7 +104,7 @@ async function themed(P, fn) {
 }
 
 // 미니게임까지(5문제 중간 1회) — 문제를 넘기며 기다리고, 원하는 단계까지 testStep
-async function toMinigame(ctx, r, key, want = 'play') {
+export async function toMinigame(ctx, r, key, want = 'play') {
   const { sleep } = ctx;
   r.M.emit('lobby.updateSettings', { mode: 'quiz', minigameOnly: false, questionCount: 5, minigames: true, minigameKeys: [key] });
   await sleep(400);
@@ -503,7 +503,7 @@ export const BREAK_JS = `JSON.stringify((() => {
   };
 })())`;
 // 허용한 칸 안 스크롤(뜻한 칸) — 이 밖의 칸이 스크롤되면 실패
-const SCROLL_OK = /^(chat-|bubbles|q-text|dir-list|liar-table|liar-rows|king-area|ranking|result-|bj-rows|explain|reveal|mg-result|sheet|modal|draw-wrap|chat|msg|room-list|people)/;
+export const SCROLL_OK = /^(chat-|bubbles|q-text|dir-list|liar-table|liar-rows|king-area|ranking|result-|bj-rows|explain|reveal|mg-result|sheet|modal|draw-wrap|chat|msg|room-list|people)/;
 function sweepSteps() {
   const ws = [];
   for (let w = 320; w <= 1920; w += 20) ws.push(w);

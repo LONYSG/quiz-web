@@ -61,6 +61,7 @@ import { siteInfo } from './site.js';
 import { errorMessage, fetchLastFeedbackGame } from './api.js';
 import type { Social } from './useSocial.js';
 import { isMobileUi, useUiMode } from './uiMode.js';
+import { useViewportFit } from './viewportFit.js';
 // ★★★ R117 — 공방 방(스냅샷 room.gongbang 이 있을 때만)
 import { ManageWindows, setManageCtx } from './gongbang/RoomManage.js';
 import PersonReport from './gongbang/PersonReport.js';
@@ -109,7 +110,7 @@ const KEYBOARD_DROP_STATES = new Set(['GAME_RESULT', 'LOBBY', 'PAUSED']);
 /** ★ R075 (D-325) — 키보드가 올라온 동안 방을 보이는 영역(visualViewport)에 맞추는 상태(판 중) — 로비 · 결과는 옛 꼴(화면 스크롤) */
 // ★★★ R138 N — 라이어도(휴대폰 · 키보드가 떠도 할 일 칸이 키보드 바로 위 · 단계 줄 · 남은 시간은 위에)
 // ★★★ R141 B (찬종 12-06 "문제 먼저" — docs/27 §1 · D-325 의 "로비 · 결과는 옛 꼴(화면 스크롤 하나)"를 바꿈) — 방 대기 · 카운트다운 · 결과도 같은 길(입력칸이 보이는 영역 안 · 화면 스크롤 0)
-const KB_FIT_STATES = new Set(['LOBBY', 'COUNTDOWN', 'QUESTION_ACTIVE', 'QUESTION_RESOLVED', 'GAME_RESULT', 'LIAR', 'DRAW']); // ★ R138 O — 캐치마인드도(그림판이 줄어 키보드 위에 다 보임)
+const KB_FIT_STATES = new Set(['LOBBY', 'COUNTDOWN', 'QUESTION_ACTIVE', 'QUESTION_RESOLVED', 'GAME_RESULT', 'LIAR', 'DRAW', 'MINIGAME']); // ★ R138 O — 캐치마인드도(그림판이 줄어 키보드 위에 다 보임) · ★★★ R146 A2 — 미니게임도(같은 길)
 
 /** ★ R090 — 라이어 · 캐치마인드에서 제시어 주제를 하나도 안 골랐나(명시 목록이 빔) */
 function topicPickEmpty(st: { mode?: string; liarTopics?: string[] | null; drawTopics?: string[] | null }): boolean {
@@ -241,83 +242,8 @@ export default function Lobby({
   // ★★★ R075 (D-325) — 키보드가 올라온 동안(모바일 · 입력창 포커스 · 보이는 높이 < 80%) <html class="kb-open"> +
   //   --vvh(보이는 높이) · --vvt(보이는 영역 위 끝) → 판 중에는 방이 그 영역에 딱 맞는다(position fixed — 브라우저가 화면을 밀어도 방이 따라온다 ·
   //   안드로이드 옛 꼴 = innerHeight 가 줆 · iOS · 새 크롬 = visualViewport 만 줆 — 둘 다 같은 값으로 맞춘다).
-  const [kbOpen, setKbOpen] = useState(false);
-  useEffect(() => {
-    const vv = window.visualViewport;
-    if (!vv) return undefined;
-    // ★★★ R143 D ① (찬종 12-06 아이패드 미니6 사진 2 · 6 — 키보드를 내린 뒤 판이 작은 꼴로 남음) —
-    //   원인(잰 값 · tmp/r143/before-kb.md): 옛 `full`(키보드 없는 보이는 높이)은 처음 값과 **가장 큰 값**만 기억했다 → 세로(보이는 높이 1003)에서 잰 값이
-    //   가로로 돌린 뒤에도 남아, 가로의 키보드 없는 높이(614)도 늘 1003 × 0.8 아래 = "키보드 열림"이 풀리지 않았다(내림 · 초점 남음 · 하드웨어 키보드 모두).
-    //   고침: 키보드 없는 높이를 **창 폭(방향)마다** 따로 잰다 · innerHeight(사파리 · 새 크롬은 키보드가 와도 그대로)도 바닥으로 넣는다.
-    const fullBy = new Map<number, number>();
-    const fullNow = () => {
-      const k = Math.round(window.innerWidth);
-      const f = Math.max(fullBy.get(k) ?? 0, window.innerHeight, typing() ? 0 : vv.height);
-      fullBy.set(k, f);
-      return f;
-    };
-    let open = false;
-    let saved = 0;
-    const root = document.documentElement;
-    const typing = () => {
-      const a = document.activeElement;
-      return Boolean(a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA'));
-    };
-    const mark = () => {
-      const on = open && typing() && isMobileUi();
-      root.classList.toggle('kb-open', on);
-      if (on) {
-        root.style.setProperty('--vvh', `${Math.round(vv.height)}px`);
-        root.style.setProperty('--vvt', `${Math.round(vv.offsetTop)}px`);
-      } else {
-        root.style.removeProperty('--vvh');
-        root.style.removeProperty('--vvt');
-      }
-      setKbOpen(on);
-    };
-    const onFocus = (e: FocusEvent) => {
-      if (e.target instanceof HTMLInputElement && !open) saved = window.scrollY;
-    };
-    const onResize = () => {
-      if (vv.height < fullNow() * 0.8) {
-        open = true;
-      } else {
-        if (open) {
-          open = false;
-          window.scrollTo({ top: saved });
-        }
-      }
-      mark();
-    };
-    const onBlur = () => requestAnimationFrame(mark);
-    // ★★★ R143 D ④ (사진 6 — 세로로 돌린 뒤 방이 가로 때의 작은 높이로 화면 위에 남음) — 사파리는 회전 중 visualViewport resize 를
-    //   옛 값으로 한 번만 주고 끝날 수 있다(회전 애니메이션 뒤 값이 바뀌어도 이벤트가 안 옴) → 창 크기 · 방향이 바뀌면 다음 그림 · 0.25초 · 0.6초에 다시 잰다.
-    const timers: number[] = [];
-    const settle = () => {
-      for (const t of timers.splice(0)) window.clearTimeout(t);
-      requestAnimationFrame(onResize);
-      timers.push(window.setTimeout(onResize, 250), window.setTimeout(onResize, 600));
-    };
-    fullNow();
-    document.addEventListener('focusin', onFocus);
-    document.addEventListener('focusout', onBlur);
-    vv.addEventListener('resize', onResize);
-    vv.addEventListener('scroll', mark);
-    window.addEventListener('resize', settle);
-    window.addEventListener('orientationchange', settle);
-    return () => {
-      for (const t of timers.splice(0)) window.clearTimeout(t);
-      window.removeEventListener('resize', settle);
-      window.removeEventListener('orientationchange', settle);
-      document.removeEventListener('focusin', onFocus);
-      document.removeEventListener('focusout', onBlur);
-      vv.removeEventListener('resize', onResize);
-      vv.removeEventListener('scroll', mark);
-      root.classList.remove('kb-open');
-      root.style.removeProperty('--vvh');
-      root.style.removeProperty('--vvt');
-    };
-  }, []);
+  // ★★★ R146 — 키보드 열림 · 낮은 화면은 앱 전체에서 한 번 잰다(viewportFit.ts — 옛 이 자리의 R075 · R143 D 잼을 옮김 · 혼자 하기도 같은 값)
+  const { kbOpen, low: vhLow } = useViewportFit();
 
   // ★ 억제 안내는 서버가 준 시각까지만 보여주고 스스로 사라진다
   // ★★ R048 (찬종: "알림 잘 띄워") — 남은 초를 매초 줄이며 보인다. 잠기는 순간 입력창이 한 번 떨린다
@@ -773,13 +699,15 @@ export default function Lobby({
     const fit = () => {
       const se = document.scrollingElement ?? document.documentElement;
       room.style.removeProperty('--qs');
-      room.classList.remove('squeeze', 'squeeze2', 'fit-snug');
+      room.style.removeProperty('--fit-art');
+      room.classList.remove('squeeze', 'squeeze2', 'fit-snug', 'fit-art-off');
       if (!isMobileUi()) {
         room.dataset.qs = '1';
         return;
       }
       // ★ R075 (D-325) — 키보드가 올라와 방이 보이는 영역에 맞춰진 동안(kb-fit): 넘침 = 채팅 칸(입력창)이 방 아래 끝을 넘은 만큼
-      const kbFit = room.classList.contains('kb-fit');
+      // ★★★ R146 — 미니게임 판은 판 안 그림 · 칸이 남는 높이(cqh)에 맞춰 줄어든다(R134) — 글자 · 채팅 줄 맞춤은 걸지 않는다(카드 넘침으로 재면 채팅만 커졌다)
+      const kbFit = room.classList.contains('kb-fit') && room.dataset.state !== 'MINIGAME';
       const over = kbFit
         ? () => {
             // 문제 카드는 남는 높이까지 줄고 안이 넘치면 카드 안 스크롤(styles R075) — 글자를 줄여 그 넘침부터 없앤다
@@ -795,6 +723,14 @@ export default function Lobby({
       // ★★ R132 (찬종 "스크롤 생기게 하지 말라고") — 글자를 줄이기 **전에** 여백부터(PC 맞춤 ② fit-tight 와 같은 값 · styles R132 fit-snug).
       //   옛 차례(R075)는 글자를 0.75 까지 줄인 뒤에야 칸을 줄였다 → 낮은 휴대폰 정답 공개 + 해설이 글자는 줄고도 26~118px 넘쳤다
       if (over() > 0) room.classList.add('fit-snug');
+      // ★★★ R146 A1 — 맞춤(kb-fit) 동안 그래도 넘치면 꾸밈 그림(노래 표지)을 넘친 만큼 줄이고 64 아래면 접는다(글자를 줄이기 전에 — 문제 · 힌트 · 입력칸이 먼저)
+      const art = kbFit ? room.querySelector<HTMLElement>('.question-card .song-cover') : null;
+      if (art && over() > 0) {
+        const side = Math.floor(art.getBoundingClientRect().width - over() - 1);
+        if (side < 64) room.classList.add('fit-art-off');
+        else room.style.setProperty('--fit-art', `${side}px`);
+        if (side >= 64 && over() > 0) room.classList.add('fit-art-off');
+      }
       let qs = 1;
       while (over() > 0 && qs > MOBILE_FIT_MIN) {
         qs = Math.max(MOBILE_FIT_MIN, Math.round((qs - 0.04) * 100) / 100);
@@ -813,10 +749,18 @@ export default function Lobby({
       fit();
     };
     window.addEventListener('resize', onResize);
+    // ★★★ R146 A1 — 키보드가 떠 있는 채 보이는 높이가 바뀌면(키보드 높이 · 회전 · 막대) 맞춤을 다시(옛: 키보드가 처음 뜰 때 한 번만 — 360×640 + 키보드에서 표지가 큰 채로 남음)
+    let raf = 0;
+    const vv = window.visualViewport;
+    const onVv = () => {
+      if (!room.classList.contains('kb-fit')) return;
+      window.cancelAnimationFrame(raf);
+      raf = window.requestAnimationFrame(fit);
+    };
+    vv?.addEventListener('resize', onVv);
     void document.fonts?.ready.then(fit);
     // ★ R135 — 맞춘 뒤에 판 카드가 자라면(노래 공개의 표지 그림 · 늦게 온 소감 줄) 다시 잰다(360×740 노래 공개가 맞춘 뒤 25px 자라 넘쳤다)
     //   맞춤이 끝난 크기는 직전에 알린 크기와 같아 다시 부르지 않는다(되풀이 없음)
-    let raf = 0;
     const ro =
       typeof ResizeObserver !== 'undefined'
         ? new ResizeObserver(() => {
@@ -829,6 +773,7 @@ export default function Lobby({
     if (card && ro) ro.observe(card);
     return () => {
       window.removeEventListener('resize', onResize);
+      vv?.removeEventListener('resize', onVv);
       ro?.disconnect();
       window.cancelAnimationFrame(raf);
     };
@@ -842,6 +787,7 @@ export default function Lobby({
     ceremonyCount,
     uiModeNow,
     kbOpen,
+    vhLow,
   ]);
 
   /**
@@ -1110,7 +1056,7 @@ export default function Lobby({
 
   return (
     // ★ R075 — data-state · data-epoch 는 검사(ui-check r075 mobile-motion)가 상태마다 화면 움직임을 재는 표지(보이는 것 없음)
-    <div ref={roomRef} className={`room room-${phase}${kbOpen && KB_FIT_STATES.has(state) ? ' kb-fit' : ''}`} data-state={state} data-draw-phase={state === 'DRAW' ? (snapshot.draw?.phase ?? undefined) : undefined} data-epoch={snapshot.question?.epoch ?? ''}>
+    <div ref={roomRef} className={`room room-${phase}${(kbOpen || vhLow) && KB_FIT_STATES.has(state) ? ' kb-fit' : ''}`} data-state={state} data-draw-phase={state === 'DRAW' ? (snapshot.draw?.phase ?? undefined) : undefined} data-epoch={snapshot.question?.epoch ?? ''}>
       {/* ── ★★ 상단 바 하나 */}
       <header className={gb ? `room-head k-${gb.kind}` : 'room-head'} data-room-kind={gb?.kind}>
         <div className="room-title">
@@ -1323,7 +1269,7 @@ export default function Lobby({
           actions={[
             {
               label: '나가기',
-              tone: 'warn',
+              tone: 'danger', // ★★★ R146 B
               onClick: () => {
                 setConfirmLeave(false);
                 onLeave(roomGoneOnLeave);

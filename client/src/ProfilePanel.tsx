@@ -245,7 +245,7 @@ export default function ProfilePanel({ accountId, nickname, colorIndex, avatarV,
           actions={[
             {
               label: '지우기',
-              tone: 'warn',
+              tone: 'danger', // ★★★ R146 B
               onClick: () => {
                 setPhotoDelOpen(false);
                 void deleteAvatar()

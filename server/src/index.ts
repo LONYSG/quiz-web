@@ -48,6 +48,7 @@ import { errMessage, logErr, logError, logLine } from './log.js';
 import { accountCacheSizes } from './accountCache.js';
 import { aliasCount, resolveAlias } from './security/aliases.js';
 import { sessionCheckStats } from './security/sessionCheck.js';
+import { soloTestNextIds } from './solo/engine.js';
 
 const BOOTED_AT = Date.now();
 
@@ -179,6 +180,17 @@ async function main(): Promise<void> {
         return;
       }
       room.testNextQuestionIds = ids;
+      res.json({ ok: true, n: ids.length });
+    });
+    // ★★★ R146 A7 — 혼자 하기도 다음 문제를 정한다(같은 조건: 운영 아님 · 이 PC 자신만) — 가장 긴 문제 · 해설의 정답 공개 화면을 모든 크기에서 잰다
+    app.post('/debug/solo-next', (req, res) => {
+      const body = (req.body ?? {}) as { accountId?: unknown; ids?: unknown };
+      const ids = Array.isArray(body.ids) ? body.ids.filter((x): x is string => typeof x === 'string' && /^\d{1,12}$/.test(x)).slice(0, 50) : [];
+      if (!clientIp(req).local || typeof body.accountId !== 'string' || !body.accountId) {
+        res.status(404).json({ ok: false });
+        return;
+      }
+      soloTestNextIds.set(body.accountId, ids);
       res.json({ ok: true, n: ids.length });
     });
     app.get('/debug/room/:id', (req, res) => {

@@ -200,7 +200,7 @@ export default function FriendList({ social, mode, inRoom, onJoin, pageSize }: P
           actions={[
             {
               label: '지우기',
-              tone: 'warn',
+              tone: 'danger', // ★★★ R146 B
               onClick: () => {
                 social.remove(delTarget.accountId);
                 setDelTarget(null);

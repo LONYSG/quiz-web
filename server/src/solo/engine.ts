@@ -351,6 +351,9 @@ export function soloDisconnected(accountId: string, socketId: string): void {
 // 문제 내기 · 판정
 // ─────────────────────────────────────────────────────────────────────────────
 
+/** ★★★ R146 A7 — 검사 길(index.ts /debug/solo-next · 운영 아님 · 이 PC 자신만): 계정마다 다음에 낼 문항 id 차례(가장 긴 문제 · 가장 긴 해설 — 무작위에 기대지 않음) */
+export const soloTestNextIds = new Map<string, string[]>();
+
 function nextQuestion(run: SoloRun): void {
   run.nextAt = null;
   run.firstAt = null;
@@ -359,7 +362,19 @@ function nextQuestion(run: SoloRun): void {
     return;
   }
   const target = soloGradeFor(run.correct + config.soloTest.rampShift);
-  const pick = pickSoloQuestion({ byGrade: run.byGrade, grade: target, usedIds: run.usedIds, usedAnswerNorms: run.usedAnswerNorms, recent: run.recent, shownNorm: run.shownNorm });
+  let pick: ReturnType<typeof pickSoloQuestion> = null;
+  const want = soloTestNextIds.get(run.accountId);
+  if (want && want.length > 0) {
+    const id = want.shift()!;
+    for (const [g, list] of run.byGrade) {
+      const hit = list.find((x) => x.id === id);
+      if (hit) {
+        pick = { question: hit, grade: g, repeated: false };
+        break;
+      }
+    }
+  }
+  if (!pick) pick = pickSoloQuestion({ byGrade: run.byGrade, grade: target, usedIds: run.usedIds, usedAnswerNorms: run.usedAnswerNorms, recent: run.recent, shownNorm: run.shownNorm });
   if (!pick) {
     void endSolo(run, 'no_questions');
     return;

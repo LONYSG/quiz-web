@@ -282,6 +282,19 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
   //   '힌트' 줄을 머리 줄 안으로 올려(한 줄) 그림판이 그 높이(띠 44 + 칸 사이)를 쓴다. 휴대폰 세로 · PC 머리 꼴은 그대로
   const kbOpen = useHtmlClass('kb-open');
   const hintInHead = tabLand && kbOpen;
+  // ★★★ R146 C (찬종 12-08 · docs/27 §1 — D-325 의 하나뿐인 예외) — 태블릿 가로 + 키보드가 뜬 동안 **그리는 사람**이 그림판 · 도구 줄을 건드리면
+  //   채팅 입력칸의 초점을 풀어 키보드를 내린다(그림판 101 → 373). 채팅을 치려면 입력칸을 다시 누르면 된다(그림은 그대로).
+  //   그림판: 닿은 그 획은 **그리지 않는다** — 키보드가 내려가며 그림판이 커지는 동안 좌표(toLogical = 그 순간 그림판 상자)가 바뀌어 선이 엉뚱한 자리로 튄다(R146 C 표).
+  //   도구 줄: 단추의 일(click)을 먼저 하고 그 뒤에 내린다(누르는 동안 줄이 움직이면 다른 단추가 눌린다).
+  //   맞히는 사람 · 휴대폰 · 태블릿 세로 · PC 는 그대로(키보드를 내리지 않는다 · PC 의 채팅 초점 남김 R142 E1 도 그대로).
+  const dropKbForBoard = (): boolean => {
+    if (!tabLand || !document.documentElement.classList.contains('kb-open')) return false;
+    const a = document.activeElement as HTMLElement | null;
+    if (!a || !(a.tagName === 'INPUT' || a.tagName === 'TEXTAREA')) return false;
+    a.blur();
+    document.documentElement.dataset.kbBoardDrop = String(Number(document.documentElement.dataset.kbBoardDrop ?? 0) + 1);
+    return true;
+  };
   const card = useRef<HTMLElement>(null);
   const [side, setSide] = useState(0);
   useEffect(() => {
@@ -412,6 +425,7 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
   const down = (e: React.PointerEvent) => {
     if (!canDraw || e.button > 0) return;
     e.preventDefault();
+    if (dropKbForBoard()) return; // ★★★ R146 C — 키보드만 내린다(이 획은 그리지 않음)
     if (zoomable && e.pointerType === 'touch') {
       touches.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
       (e.currentTarget as Element).setPointerCapture?.(e.pointerId);
@@ -1021,7 +1035,7 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
         {revealPane}
       </div>
       {drawerSide && (
-        <div className={compact ? 'draw-toolrow compact' : 'draw-toolrow'} data-draw-tools data-tool={tool} data-compact={compact ? '1' : undefined}>
+        <div className={compact ? 'draw-toolrow compact' : 'draw-toolrow'} data-draw-tools data-tool={tool} data-compact={compact ? '1' : undefined} onClick={() => { if (canDraw) dropKbForBoard(); }}>
           {toolBtn('pen')}
           {toolBtn('eraser')}
           {!compact && toolBtn('fill')}
@@ -1125,7 +1139,7 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
           actions={[
             {
               label: '포기',
-              tone: 'warn',
+              tone: 'danger', // ★★★ R146 B
               onClick: () => {
                 setGiveUpOpen(false);
                 socket.emit('draw.giveUp', {});

@@ -13,13 +13,13 @@ import { createPortal } from 'react-dom';
 import Sheet from './Sheet.js';
 
 /**
- * ★★ R043 A-10 — 버튼 색 규칙 (모든 확인 팝업 같은 규칙)
- *   danger = 빨강 · 가장 센 것 (차단 · 게임 강제 종료)
- *   warn   = 주황 · 되돌리기 어렵지만 덜 센 것 (강퇴 · 나가기 · 로그아웃 · 사진 지우기 · 친구 삭제)
- *   calm   = 보라(기본 강조) · 차분한 것 (방장 넘기기 · 문제 넘기기)
+ * ★★★ R146 B — 묻는 창 [하는 일] 단추 색은 둘뿐(찬종 12-08 · docs/27 §1 · R043 A-10 의 세 색을 바꿈)
+ *   danger = 빨강 · 잃는 것이 있는 일 (로그아웃 · 차단 · 게임 끝내기 · 내보내기 · 방 나가기 · 캐치 포기 · 친구 지우기 · 사진 지우기 · 혼자 하기 그만/다시하기)
+ *   calm   = 보라(기본 강조) · 그 밖 (방장 넘기기 · 문제 넘기기 · 다른 제시어 · 확인 · 방 옮기기)
  *   취소   = 기본 버튼
+ *   (옛 warn = 갈색 주황은 묻는 창에서 없앴다 — 경고 주황 토큰은 묻는 창 밖 · 방장 · 경험 딱지 · 경고 글에만)
  */
-export type ConfirmTone = 'danger' | 'warn' | 'calm';
+export type ConfirmTone = 'danger' | 'calm';
 
 export interface ConfirmAction {
   label: string;

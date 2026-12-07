@@ -67,6 +67,7 @@ import SkipButton from '../SkipButton.js';
 import GradeDots from '../GradeDots.js';
 import { VideoBadge, VideoBurst, VideoLine } from '../VideoBits.js';
 import { PlayClock } from '../PlayClock.js';
+import { useViewportFit } from '../viewportFit.js';
 
 interface Props {
   socket: Socket;
@@ -267,6 +268,8 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
   const [bought, setBought] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const mobile = isMobileUi();
+  // ★★★ R146 A4 — 키보드가 떴거나 낮은 화면이면 방과 같은 맞춤(보이는 영역에 딱 맞음 · viewportFit.ts 한 길)
+  const vfit = useViewportFit();
 
   // ★ R123 B1 — 내 기록은 판이 끝난 뒤에만 다시 받는다(시작 화면은 로비의 값으로 이미 다 그려져 있다) · 처음 값이 없으면 그때만 받는다
   useEffect(() => {
@@ -763,7 +766,7 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
   const last = s.last;
   const verdict = last ? (last.ok ? '정답!' : last.end === 'skip' ? '넘겼어요' : last.end === 'away' ? '화면을 벗어났어요' : last.giveup ? '포기' : '시간 끝') : '';
   return (
-    <div className="solo-screen solo-play" data-solo="play">
+    <div className={`solo-screen solo-play${mobile && (vfit.kbOpen || vfit.low) ? ' solo-fit' : ''}`} data-solo="play">
       <div className="solo-bar">
         <Lives n={s.lives} />
         <span className="solo-sp" />
@@ -975,7 +978,7 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
               '지금까지 맞힌 개수로 끝나요.'
             )
           }
-          actions={[{ label: pausedAt ? '다시하기' : '그만하기', tone: 'warn', onClick: () => { setQuitOpen(false); quit(); } }]}
+          actions={[{ label: pausedAt ? '다시하기' : '그만하기', tone: 'danger', onClick: () => { setQuitOpen(false); quit(); } }]} /* ★★★ R146 B — 빨강 */
           onCancel={() => setQuitOpen(false)}
         />
       )}

@@ -3988,16 +3988,15 @@ button.popup-close {
   margin: 0;
 }
 
-/* ★ A-10 — 확인 팝업 버튼 색 규칙: 빨강(가장 셈) · 주황(경고) · 보라(차분) · 취소는 기본 */
+/* ★★★ R146 B — 묻는 창 단추 색은 둘: 빨강(잃는 것이 있는 일) · 보라(그 밖 · primary 기본) · 취소는 기본 — 옛 주황(tone-warn)은 지움 */
 button.primary.tone-danger {
   background: var(--bad);
   border-color: var(--bad);
   color: #fff;
 }
-button.primary.tone-warn {
-  background: var(--warn);
-  border-color: var(--warn);
-  color: #fff;
+/* ★★★ R146 B — 밤 테마의 빨강 토큰은 밝다(#f28b82) → 흰 글 대비 2.39:1(옛 빨강 단추 다섯에도 있던 흠 · R146 B 표). 밤의 보라 단추와 같은 진한 글(--accent-ink #121212 · 대비 8:1 넘음) */
+[data-theme='night'] button.primary.tone-danger {
+  color: var(--accent-ink);
 }
 
 /* ★ A-1 — 방 목록 화면의 내 사진 */
@@ -9024,8 +9023,9 @@ button.preset.shake {
   /* clip — 브라우저가 입력 중 커서를 보이려 방 안을 스크롤하지 못하게(hidden 은 스크롤된다 — 잰 값 100px) */
   overflow: clip;
 }
-/* 위 막대(방 이름 · 참여자 · ☰)는 치는 동안 숨긴다 — 키보드를 내리면 다시 */
-:where(.ui-mobile) .room.kb-fit .room-head {
+/* 위 막대(방 이름 · 참여자 · ☰)는 치는 동안 숨긴다 — 키보드를 내리면 다시
+   ★★★ R146 — 맞춤(kb-fit)은 키보드 없이 낮은 화면(vh-low)에서도 걸린다 → 위 막대를 숨기는 것은 키보드가 떠 있을 때만(☰ · 참여자는 늘 닿게) */
+:where(.ui-mobile.kb-open) .room.kb-fit .room-head {
   display: none;
 }
 :where(.ui-mobile) .room.kb-fit .stage,
@@ -9085,7 +9085,8 @@ button.preset.shake {
 :where(.ui-mobile) .room.kb-fit .center-main > .question-card {
   overflow-y: hidden;
 }
-:where(.ui-mobile) .room.kb-fit .center-main > :is(.lobby-card, .card:not(.question-card, .liar-card)) {
+/* ★★★ R146 A2 — 미니게임 판 카드(.mg-card)는 뺀다: 판은 남는 높이를 다 받는 칸(R134 · container size)이라 "제 높이까지"로 두면 0 으로 눌린다 */
+:where(.ui-mobile) .room.kb-fit .center-main > :is(.lobby-card, .card:not(.question-card, .liar-card, .mg-card)) {
   flex: 0 1 auto;
   min-height: 0;
   margin-bottom: 0;
@@ -9105,8 +9106,13 @@ button.preset.shake {
   container-type: size;
   container-name: kbcenter;
 }
-@container kbcenter (max-height: 450px) {
-  .room.kb-fit .question-card .song-cover { display: none; }
+/* ★★★ R146 A1 — 위 "가운데 칸 450 아래면 표지 접기"(R141)는 360×800 + 키보드(보이는 480~580 · 가운데 칸 468~)에서 표지가 그대로 커 [넘기기] · 힌트 줄이 카드 밖으로 밀렸다
+   → 맞춤 함수(Lobby.tsx fit — 한 길)가 넘친 만큼 표지를 줄이고(--fit-art) 64 아래면 접는다(fit-art-off) · 줄이는 차례 = 여백 → 꾸밈 그림(표지) → 글자 → 채팅 기록 */
+:where(.ui-mobile) .room.kb-fit .question-card .song-cover {
+  width: min(360px, 100%, max(96px, calc(40vh - var(--fit-cut, 0px))), var(--fit-art, 360px));
+}
+:where(.ui-mobile) .room.kb-fit.fit-art-off .question-card .song-cover {
+  display: none;
 }
 /* ★ R075 (D-325 ③) — 글자 하한(75%) + 채팅 150px 에서도 넘치면(가장 긴 해설 · 360) 채팅 칸 = 입력창 + 한 줄 */
 :where(.ui-mobile) .room.squeeze2 .chat-card {
@@ -10499,6 +10505,16 @@ button.preset.shake {
 .gb-lobby { flex: 1 1 auto; display: flex; flex-direction: column; }
 .lob2-mid { margin: auto 0; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding-bottom: 6vh; }
 .lob2-mid .brand { margin: 0 0 6px; }
+/* ★★★ R146 A5 — 1024×576(1280×720 노트북 브라우저 125% · 1536×864 의 150%)에서 화면 스크롤 7px: 원인 = 위 꾸밈 여백 6vh(34.6px)가 줄지 않음
+   (가운데 덩어리 위 64 + 내용 484 + 꾸밈 34.6 + 틀 아래 16 = 583 > 576). 낮은 화면(높이 600 아래)은 글자보다 여백을 먼저 줄인다(docs/27 §1) → 꾸밈 여백 0.
+   높이 600 이상(PC 1280×720 · 아이폰 SE 360×600 포함)은 그대로 */
+@media (max-height: 599.98px) {
+  .lob2-mid { padding-bottom: 0; gap: 6px; }
+  /* ★★★ R146 A6 — 853×480(1280×720 의 브라우저 150% · 휴대폰 꼴)에서 45px 더 넘쳤다: 내용 463 = 로고 · 이름 · 프로필 · 띠 · [같이 하기][혼자 하기] 112 · 영상 줄.
+     여백(덩어리 사이 10 → 6 · 단추 줄 위 14 → 8)과 큰 두 단추의 높이(112 → 72 · 누르는 크기 44 위)를 줄인다 — 글자 · 그림은 그대로 */
+  .lob2-play { margin-top: 8px; }
+  .lob2-play button { min-height: 72px; }
+}
 button.lob2-me { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; background: none; border: 0; box-shadow: none; padding: 4px 12px; }
 .lob2-me .avatar.lg { width: 64px; height: 64px; font-size: 1.5rem; }
 .lob2-me .nick { font-size: 1.15rem; font-weight: 800; }
@@ -10737,6 +10753,41 @@ button.solo-quit { margin: 0 0 0 6px; }
 /* 휴대폰 — 키보드가 올라온 채로 다 보이게(카드 바로 아래 입력칸 · 화면 아래에 붙이지 않는다) */
 :where(.ui-mobile) .solo-play { gap: 10px; }
 /* (휴대폰 혼자 하기 문제 카드의 안쪽 여백 16/14/14 는 ★ R135 0-2 가 지웠다 — 카드 여백 하나) */
+/* ★★★ R146 A4 — 혼자 하기도 방과 같은 맞춤 한 길(viewportFit.ts — 키보드가 떴거나 키보드 없이 높이 600 아래):
+   옛: 혼자 하기에는 키보드 맞춤이 없어(키보드 잼이 방 화면에만 있었다) 사파리가 입력칸을 보이려 화면을 밀어 올리면 문제 · 머리 줄이 보이는 영역 위로 나가고,
+   낮은 화면(340~380)에서는 [포기] 줄이 입력칸과 겹쳤다(R145 범위 밖 표).
+   맞춤: 화면이 보이는 영역에 딱 맞는다(방 .room.kb-fit 과 같은 식 — 위 --vvt · 높이 --vvh) · 줄이는 차례 = 여백(덩어리 사이 · 카드 안쪽 토큰) → 문제 글 · 정답 공개 칸 안 스크롤.
+   머리 줄 · 힌트 · [포기] 줄 · 입력칸 · 목숨 줄은 줄지 않는다(자리 고정) · 옆 여백은 평소와 같은 16(키보드가 떠도 카드가 옆으로 안 움직임) */
+:where(.ui-mobile) .solo-play.solo-fit {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: var(--vvt, 0px);
+  height: var(--vvh, 100dvh);
+  box-sizing: border-box;
+  padding: 6px 16px;
+  overflow: clip;
+  gap: 6px;
+  --gap-block: 6px;
+  --pad-card: 10px;
+}
+:where(.ui-mobile) .solo-play.solo-fit > * {
+  flex-shrink: 0;
+}
+:where(.ui-mobile) .solo-play.solo-fit > .question-card {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: hidden;
+}
+:where(.ui-mobile) .solo-play.solo-fit > .question-card > :not(.q-text, .solo-reveal-big) {
+  flex-shrink: 0;
+}
+:where(.ui-mobile) .solo-play.solo-fit > .question-card > :is(.q-text, .solo-reveal-big) {
+  flex: 0 1 auto;
+  min-height: 2.6em;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
 
 /* ── ★★ R123 — 경고 · 주의 한 꼴(Notice.tsx) — 기본 문구(--text-dim)와 다른 색 · 자기 줄 · 앞에 표시 하나 */
 .notice-line {
@@ -11764,6 +11815,21 @@ button.pop-back {
   height: calc(var(--mg-chat-lines) * var(--mg-chat-line, 30px) + 16px);
   min-height: 0;
 }
+/* ★★★ R146 A2 · A9 — 미니게임 방도 보이는 영역 맞춤 한 길(.room.kb-fit — 키보드가 떴거나 키보드 없이 높이 600 아래 · viewportFit.ts).
+   판 카드는 남는 높이를 다 받고(container size 라 제 높이가 0 으로 셈 — 채팅 칸이 늘면 판이 30px 로 눌렸다 · R146 wip1 사진) 채팅 칸은 제 높이 ·
+   채팅 기록 줄 수는 보이는 높이(맞춤 칸 kbcenter)에 따라 1줄 → 0줄(docs/27 §1 "키보드 동안 문제 · 입력칸이 먼저 · 채팅 기록은 남는 만큼") */
+:where(.ui-mobile) .room.kb-fit[data-state='MINIGAME'] .chat-card,
+:where(.ui-mobile) .room.kb-fit.squeeze[data-state='MINIGAME'] .chat-card,
+:where(.ui-mobile) .room.kb-fit.squeeze2[data-state='MINIGAME'] .chat-card {
+  flex: 0 0 auto;
+}
+@container kbcenter (max-height: 560px) {
+  .room.kb-fit[data-state='MINIGAME'] .chat-card { --mg-chat-lines: 1; }
+}
+@container kbcenter (max-height: 360px) {
+  .room.kb-fit[data-state='MINIGAME'] .chat-card { --mg-chat-lines: 0; }
+  .room.kb-fit[data-state='MINIGAME'] .chat-wrap { display: none; }
+}
 /* ── R134 B · C — 판 안: 단계 덩어리는 세로로 쌓이고 줄어들 수 있다 · 판마다 "그림 칸" 하나가 남는 높이를 받는다(낮으면 줄고 · 높으면 커짐) */
 :where(.ui-mobile) .room[data-state='MINIGAME'] .mg-card > :not(.mg-head, .song-sound) {
   min-height: 0;
@@ -11968,6 +12034,19 @@ button.pop-back {
 }
 :where(.ui-mobile) .room[data-state='MINIGAME'] .ox-statement:not(.small) {
   font-size: clamp(1.2rem, 3.4cqh, 1.6rem);
+}
+/* ★★★ R146 A2 — 맞춤 동안 사진 맞히기의 사진 칸은 판 칸 높이(cqh)에 맞춰 4:3 그대로 준다(옛: 폭은 그대로 · 높이만 눌려 가는 띠 — 아이패드 미니 가로 + 키보드 R146 wip4t 사진).
+   빼는 몫 196 = 머리 줄 40 + 잠긴 초성 줄 24 + 입력 줄 53 + "n / m명 맞힘" 줄 24 + 덩어리 사이 · 카드 안쪽(잰 값) · 바닥 72(4:3 → 54) */
+:where(.ui-mobile) .room.kb-fit[data-state='MINIGAME'] .quiz-stage .photo-frame {
+  flex-shrink: 0;
+  width: min(100%, calc(46vh * 4 / 3), max(72px, calc((100cqh - 196px) * 4 / 3)));
+}
+/* ★★★ R146 A9 — 맞춤(낮은 화면 · 키보드) 동안에는 O · X 단추 바닥이 44(누르는 크기)까지 준다 — 옛 바닥 96 이 360~390 × 360~480 에서 채팅 입력 줄과 겹쳤다(R145 범위 밖 표) */
+:where(.ui-mobile) .room.kb-fit[data-state='MINIGAME'] .ox-btn {
+  min-height: clamp(44px, calc(100cqh - 280px), 240px);
+}
+:where(.ui-mobile) .room.kb-fit[data-state='MINIGAME'] .ox-btn .ox-mark {
+  font-size: clamp(1.8rem, calc((100cqh - 280px) / 3), 6rem);
 }
 
 :where(.ui-mobile) .room[data-state='MINIGAME'] .quiz-stage .quiz-num-input {
@@ -12507,6 +12586,43 @@ button.send-btn.liar-send { background: var(--accent-2); border-color: var(--acc
 :where(.ui-mobile) .room[data-state='LIAR'] .center-main { flex: 1 1 auto; }
 :where(.ui-mobile) .room[data-state='LIAR'] { --liar-line: 24px; } /* 잰 값: 한 줄 = 글 21 + 위아래 2 + 여유 */
 :where(.ui-mobile) .room[data-state='LIAR'] .chat-wrap { flex-basis: calc(var(--liar-line) * 3 + 22px); min-height: calc(var(--liar-line) * 3 + 22px); } /* 잰 값: 84 에서 온전한 줄 2(맨 위 줄이 반쯤 걸침) → +10 */
+
+/* ★★★ R146 A3 — 라이어 휴대폰 + 키보드 · 낮은 높이(보이는 340~480): 판 카드 자체가 칸 안 스크롤됐다(뜻한 칸 밖 — R145 범위 밖 표).
+   맞춤(.room.kb-fit — 키보드가 떴거나 키보드 없이 높이 600 아래) 동안:
+   ① 판 카드는 스크롤하지 않는다 — 넘칠 것은 참가자 표 칸 안 스크롤(뜻한 칸 · liar-table)
+   ② 설명 단계는 참가자 표를 "지금 차례" 한 줄로 접는다(내 제시어/주제 · 지금 차례 · 입력칸이 스크롤 없이 — 10명 방에서도) · 가운데 "내 차례!" 알림은 그대로(찬종 12-08)
+   ③ 채팅 기록은 남는 만큼(3줄 바닥을 풀어 0줄까지 — docs/27 §1 "키보드 동안 입력칸이 먼저") */
+:where(.ui-mobile) .room.kb-fit[data-state='LIAR'] .center-main > .liar-card {
+  overflow-y: hidden;
+}
+:where(.ui-mobile) .room.kb-fit[data-state='LIAR'] .liar-card > :not(.liar-body),
+:where(.ui-mobile) .room.kb-fit[data-state='LIAR'] .liar-body > :not(.liar-table) {
+  flex-shrink: 0;
+}
+:where(.ui-mobile) .room.kb-fit[data-state='LIAR'] .liar-card > .liar-body {
+  flex: 0 1 auto;
+  min-height: 0;
+}
+:where(.ui-mobile) .room.kb-fit[data-state='LIAR'] .liar-body > .liar-table {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+:where(.ui-mobile) .room.kb-fit[data-state='LIAR'] .liar-card.liar-describe .liar-table > li:not(:has(.liar-cell.turn)) {
+  display: none;
+}
+:where(.ui-mobile) .room.kb-fit[data-state='LIAR'] .liar-card.liar-describe .liar-table:has(.liar-cell.turn) {
+  grid-template-columns: minmax(0, 1fr);
+}
+:where(.ui-mobile) .room.kb-fit[data-state='LIAR'] .chat-card {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+:where(.ui-mobile) .room.kb-fit[data-state='LIAR'] .chat-wrap {
+  flex: 1 1 0;
+  min-height: 0;
+}
 
 /* =============================================================================
    ★★★ R139 2-D — 캐치마인드 화면(최종본 catch-final.html F1~F8) — 있는 토큰 · 부품만
