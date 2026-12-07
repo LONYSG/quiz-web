@@ -5726,7 +5726,8 @@ button.primary.tone-warn {
 }
 .circle-dot {
   fill: var(--text-dim);
-  opacity: 0.4;
+  /* ★★★ R145 F3 (gpt "중심점이 흐리다") — 옛 투명도 0.4: 판 바탕과 대비 약 1.5:1(그래픽 3:1 아래 · tmp/r145/before-f3.md) → 흐린 글 토큰 그대로 진하게(투명도 1) */
+  opacity: 1;
 }
 .circle-ink {
   fill: none;
@@ -5766,6 +5767,16 @@ button.primary.tone-warn {
 .angle-deg {
   color: var(--accent);
 }
+/* ★★★ R145 C — '목표' 두 글자: 숫자보다 작게(본문 글자 크기 1rem · 흐린 글 · 한 줄) · 기준선은 숫자와 같게 */
+.angle-goal {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-dim);
+  margin-right: 0.35em;
+  white-space: nowrap;
+  font-family: var(--font, inherit);
+}
+.angle-target { white-space: nowrap; }
 .angle-pad {
   width: min(100%, 560px);
   aspect-ratio: 200 / 120;
@@ -5996,6 +6007,10 @@ button.primary.tone-warn {
 .quiz-num-row .quiz-num-ok {
   flex: 0 0 auto;
   width: auto;
+  /* ★★★ R145 D (V127 · gpt 사진 — 사진 맞히기 [확인]이 입력칸보다 약 7px 아래) — 원인: 모든 단추의 기본 위 여백(button { margin-top: 14px })이
+     한 줄 맞춤(align-items: center)에 섞여 단추 상자 가운데가 14 ÷ 2 = 7px 내려갔다. 입력 줄(.quiz-num-row)의 단추는 위아래 여백 0 */
+  margin-top: 0;
+  margin-bottom: 0;
 }
 /* ★ R053 ⓪ 그림에서 — 정답 공개가 PC 의 왼쪽 220px 칸에 갇혀 글이 세로로 찌그러졌다 → 한 줄 전체 */
 .mg-result.wide {
@@ -8446,6 +8461,8 @@ button.preset.shake {
   visibility: hidden;
   animation: none;
 }
+/* ★★★ R145 D — 힌트가 오기 전 자리 = 같이 하기 퀴즈의 잠긴 힌트 꼴(.q-hint.locked) · 가운데 */
+.photo-hint.q-hint { justify-content: center; align-items: center; margin: 0; }
 
 /* =============================================================================
    ★★★ R074 (D-321) — 이모티콘 등록 안내 넷: 가 자동 시연 · 나 자리 줄 안내 + 흔들림 · 다 자리 메뉴 · 라 그림 카드
@@ -9583,10 +9600,6 @@ button.preset.shake {
 }
 /* ★ R101 — 단계 줄(① 설명 → ② 토론 → ③ 투표 → ④ 변론 → ⑤ 결과) · 지금 할 일 · 토론 칸 — 기존 칩 · 강조 토큰 그대로 */
 
-.liar-left {
-  font-weight: 900;
-  color: var(--accent);
-}
 
 /* ★ R091 (D-348) — 이의제기 버튼 · 공개 줄 */
 
@@ -12508,8 +12521,6 @@ button.send-btn.liar-send { background: var(--accent-2); border-color: var(--acc
 .draw-head-r { display: inline-flex; align-items: center; gap: 8px; justify-self: end; }
 .draw-round { font-weight: 800; color: var(--text-dim); }
 .draw-mine-chip { display: inline-flex; align-items: center; padding: 1px 8px; border-radius: 99px; background: var(--accent-2, #ec4899); color: #fff; font-size: 0.72rem; font-weight: 800; }
-.draw-left { font-weight: 900; font-size: 1.15rem; color: var(--accent); }
-.draw-left small { font-size: 0.7em; margin-left: 1px; }
 .draw-giveup { display: inline-flex; align-items: center; gap: 4px; margin: 0; min-height: 32px; }
 .draw-kw-center { display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
 .draw-keyword { color: var(--accent); font-weight: 900; font-size: 1.3rem; line-height: 1.15; text-align: center; word-break: keep-all; overflow-wrap: anywhere; }
@@ -13061,17 +13072,7 @@ html.tab-land #draw-chat-btn { display: none; }
    줄어드는 막대(퀴즈 · 혼자 하기 · 노래 · 라이어 · 미니게임 판 안)는 뺐다. 마지막 5초 색은 같이 하기 숫자(.q-timer.urgent)의 꼴을 따른다 —
    알약이 없는 숫자(캐치 · 그림왕 · 라이어 · 미니게임)는 같은 색(--bad) · 같은 뜀(pulse)만.
    ============================================================================= */
-.draw-left.urgent,
-.liar-left.urgent,
-.mg-left.urgent {
-  color: var(--bad);
-  animation: pulse 1s ease-in-out infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .draw-left.urgent,
-  .liar-left.urgent,
-  .mg-left.urgent { animation: none; }
-}
+/* ★★★ R145 — 위 규칙(알약 없는 숫자의 5초 색)은 지웠다: 모든 게임이 같은 부품(PlayClock · .q-timer)을 쓴다 */
 
 /* =============================================================================
    ★★★ R143 D ③ (찬종 12-06 아이패드 사진 1 · 5 — 키보드를 올리면 입력칸이 키보드 뒤)
@@ -13094,20 +13095,7 @@ html.tab-land #draw-chat-btn { display: none; }
   overflow: hidden;
   --draw-min-gap: 4px;
 }
-/* ★★★ R143 A ③ — 판 머리 숫자 시계(캐치 · 그림왕 · 라이어 · 미니게임) = 같은 글자 크기 · 같은 굵기 · 같은 색(잰 값 전: 캐치 18.4 · 라이어 15 · 미니게임 13.1px 회색)
-   크기는 라이어 · 같이 하기 알약 숫자와 같은 0.95rem(자리를 덜 차지하는 쪽) · 같이 하기 · 혼자 하기 · 노래의 알약(.q-timer)은 있던 꼴 그대로 */
-.draw-left,
-.liar-left,
-.mg-head .mg-left.mono {
-  font-size: 0.95rem;
-  font-weight: 900;
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
-}
-.draw-left small { font-size: 1em; margin-left: 0; }
-.draw-left.urgent,
-.liar-left.urgent,
-.mg-head .mg-left.mono.urgent { color: var(--bad); }
+/* ★★★ R145 — R143 A ③ 의 게임별 숫자 시계 꼴(캐치 · 그림왕 · 라이어 · 미니게임 보라 굵은 숫자)은 지웠다 → 같이 하기 퀴즈 알약 하나(PlayClock · .q-timer) */
 
 /* =============================================================================
    ★★★ R143 C (화면 목록이 새로 잡음 — tmp/r143/before-catalog · 탐침 probe: 열린 방 14개면 첫 화면 · 공방 목록이 화면을 넘음 · 크롬 · 사파리 같음)
@@ -13158,8 +13146,7 @@ html.tab-land .draw-head.with-hint > .draw-head-c { justify-self: start; }
    먼저 잰 표(tmp/r144/before-e.md): 움직임 4px 이하인 것만 — 라이어 PC +2 · 미니게임 +1.4(머리 줄 위 여백 · 그 아래 판 전체가 그만큼 내려감)
    맞추지 않은 것(움직임 > 4px · 보고 "못 한 것"): 노래 PC 23.2(카드 여백 10 — 표지 자리) · 캐치 PC 36(머리 줄 40 — 터치 단추 높이) · 라이어 휴대폰 21~23(카드 여백 9~11)
    캐치 휴대폰 31 은 이미 ±1 안 */
-:where(.ui-pc) .liar-card > .liar-head { margin-top: 2px; }
-.mg-card > .mg-head { margin-top: 1.4px; }
+/* (R145 A 가 아래 한 곳으로 바꿈 — 머리 줄 위 여백 2 · 1.4px 은 지웠다) */
 /* ★★★ R144 D — 작은 그림판(태블릿 가로 + 키보드 · 한 변 84~128)에서 "내 차례!" 알림 카드가 그림판 밖으로 넘치고 글이 두 줄("내 차 / 례!")이 됐다
    → 정해진 문장은 줄을 안 바꾼다(모든 크기) · 키보드가 뜬 태블릿 가로에서는 사진을 빼고 글을 줄인 작은 카드 */
 .draw-turn-card b { white-space: nowrap; }
@@ -13167,3 +13154,55 @@ html.tab-land.kb-open .draw-turn-card { gap: 2px; padding: 6px 12px; max-width: 
 /* 제시어는 머리 줄에 이미 보인다 → 카드에는 "내 차례!" 만(사진 · 제시어 알약은 작은 판에서 잘렸다) */
 html.tab-land.kb-open .draw-turn-card > :not(b) { display: none; }
 html.tab-land.kb-open .draw-turn-card b { font-size: 1.1rem; }
+/* ★★★ R145 E1 (V127 사진 07 — 남이 그릴 차례 알림 "○○ 차례!"가 태블릿 가로 + 키보드의 작은 그림판(84~128)에서 두 줄로 꺾이고 판 밖으로 넘침 · R144 는 "내 차례!"만 고침)
+   → 모든 크기: 알림 알약은 판 폭을 넘지 않고(옆 4px) 한 줄 · 닉네임만 … 로 줄인다 · "차례!"와 프로필은 줄지 않는다 */
+.draw-turn-pill { max-width: calc(100% - 8px); white-space: nowrap; min-width: 0; }
+.draw-turn-pill > .draw-turn-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.draw-turn-pill > :not(.draw-turn-name) { flex-shrink: 0; }
+
+/* =============================================================================
+   ★★★ R145 A (찬종 12-07 "통일시켜" · 판 시계 = 같이 하기 퀴즈의 옅은 알약 + 진한 글자 · 세로 자리도 퀴즈와 같게)
+   부품: client/src/PlayClock.tsx 하나(.q-timer 꼴 — 위 "타이머" 규칙) — 퀴즈 · 노래 · 혼자 하기 · 캐치 · 그림왕 · 라이어 · 미니게임이 같이 쓴다.
+   자리: 머리 줄 오른쪽 끝 · 카드 위 끝(테두리 바깥) → 알약 세로 가운데 = --clock-top + --clock-h ÷ 2 (모든 게임 · 모든 단계 · 같은 크기에서 같은 값).
+     옛 값(R144 E 표 · 고치기 전 tmp/r145/before-clock-*.md): 퀴즈 17 + 13.15 = 30.2 · 노래 PC 23.2(맞춤 ② 위 여백 8) · 혼자 하기 23 + … ·
+     라이어 휴대폰 21~23(카드 여백 토큰 8~12) · 캐치 PC 36(머리 줄 40 = 터치 단추 · 카드 여백 16) — 카드마다 · 상태마다 위 여백 규칙이 달랐다.
+   고침: 판 카드의 위 안쪽 여백을 한 식으로 — 위 여백 = --clock-top − 위 테두리 + (알약 높이 − 그 카드 머리 줄 높이) ÷ 2.
+     머리 줄이 알약보다 높은 캐치(40 — 터치 단추)는 위 여백이 그만큼 줄어 머리 줄 가운데가 알약 자리에 온다(머리 줄 안 다른 것은 그대로 가운데 맞춤).
+     맞춤 ②(PC 낮은 화면 .fit-tight)의 위 여백 8 · 블랙잭 8 · 라이어 휴대폰 토큰은 판 카드 위 여백에 더는 걸리지 않는다(아래 · 옆 여백 · 덩어리 사이는 그대로 줄인다).
+   ============================================================================= */
+:root {
+  --clock-h: calc(0.95rem * 1.6 + 2px); /* .q-timer: 글자 0.95rem × 줄 높이 1.6 + 위아래 1px */
+  --clock-top: 17px; /* 카드 위 끝 → 머리 줄 위(알약 높이의 머리 줄일 때) — 옛 같이 하기 퀴즈 값 */
+}
+.q-timer { line-height: 1.6; }
+/* 키보드가 떠도 같은 값(혼자 하기 · 미니게임은 kb-fit 길이 아니라 여기서 줄이면 게임끼리 5px 어긋났다 — 고친 빌드 첫 측정) */
+.question-card { --card-bt: calc(var(--bw) + 1px); }
+:is(.liar-card, .draw-card, .mg-card) { --card-bt: var(--bw); }
+.draw-card { --head-h: 40px; }
+:is(.question-card, .liar-card, .mg-card) > :is(.q-head, .liar-head, .mg-head) { min-height: var(--clock-h); margin-top: 0 !important; }
+.question-card > .q-head { align-items: center; }
+:is(.center-main > .question-card, .question-card.solo-q, .center-main > .liar-card, .center-main > .draw-card, .center-main > .mg-card) {
+  padding-top: calc(var(--clock-top) - var(--card-bt) + (var(--clock-h) - var(--head-h, var(--clock-h))) / 2) !important;
+}
+.draw-card > .draw-head { margin-top: 0 !important; }
+/* 머리 줄 안 딱지가 알약보다 높으면 머리 줄이 커져 알약 자리가 내려간다(고치기 전 잰 값: 라이어 다시 투표 딱지 → 머리 줄 26.8 · 시계 +1.3) → 머리 줄 딱지는 알약 높이 안 */
+.liar-head > .chip { padding-top: 1px; padding-bottom: 1px; line-height: 1.5; }
+/* 사무실 테마: 둥글기 0 규칙이 미니게임 판(.mg-card — 판 꼴은 그대로 두는 예외) 안의 시계에는 안 걸려 미니게임만 둥근 알약이었다 → 시계는 어느 판에서나 같은 꼴 */
+[data-theme='office'] .mg-card .q-timer { border-radius: 0 !important; }
+/* 미니게임 머리 줄은 줄을 바꾸지 않는다 — 고친 빌드 사파리 360 · 360×600 사진 맞히기에서 알약(옛 숫자보다 넓다)이 다음 줄로 떨어졌다(세로 차 34px).
+   → 한 줄 고정 · 좁으면 게임 이름만 … (docs/27 §1 긴 글은 … ) · 딱지 · 판 수 · 시계는 줄지 않는다 */
+.mg-card > .mg-head { flex-wrap: nowrap; min-width: 0; }
+.mg-card > .mg-head > .mg-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mg-card > .mg-head > :not(.mg-name, .mg-spacer) { flex-shrink: 0; }
+/* 캐치 머리 줄: 알약(옛 숫자보다 넓다 · 안쪽 여백 12px 씩)이 들어가며 좁은 화면에서 가운데 "○○ 그리는 중"이 알약 밑으로 깔렸다(고친 빌드 첫 사진 360×600 + 키보드)
+   원인: 칸 나눔 minmax(0, 1fr) auto minmax(0, 1fr) — 가운데(auto)가 글 폭을 다 가져가고 양쪽 칸이 0 까지 줄어 오른쪽 알약이 칸 밖(왼쪽)으로 넘쳤다.
+   → 양쪽 칸은 제 내용 폭 아래로 줄지 않고(남으면 같은 폭 — 가운데 정확히 한가운데) · 가운데가 줄며 그리는 사람 닉네임만 … */
+.draw-head:not(.with-hint) { grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr); }
+.draw-who { min-width: 0; max-width: 100%; }
+.draw-who > strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.draw-who > :is(svg, .lucide) { flex-shrink: 0; }
+/* ★★★ R145 A (검사가 새로 잡음 — 라이어 배정 단계에서 판 시계가 머리 줄 오른쪽 끝이 아니라 가운데 쪽 205px 안에) — 원인: 카드 꼴 이름(liar-${단계})과
+   배정 단계의 안 칸 이름이 같은 .liar-assign 이라 안 칸의 "가운데 모으기"(align-items · justify-content: center)가 카드에도 걸렸다 → 머리 줄이 글 폭으로 줄어 가운데.
+   카드에서만 되돌린다(안 칸의 키워드 가운데는 그대로) */
+.liar-card.liar-assign { align-items: stretch; justify-content: flex-start; }
+

@@ -14,6 +14,8 @@ import type { MinigameView } from '../useRoom.js';
 import { useFrameNow, usePlayT0 } from './playClock.js';
 import { QuizImage, SeenBadge, dimsOf, imageUrl, useRetryImage } from './QuizParts.js';
 import { isReportOpen } from '../reportGuard.js';
+import { Lock } from 'lucide-react';
+import Icon from '../Icon.js';
 
 interface Props {
   socket: Socket;
@@ -149,11 +151,19 @@ export default function PhotoGuess({ socket, view, serverNow, mobile }: Props) {
       </div>
       {/* ★ R063 (D-261) — 어려운 사진(d3)은 처음부터 다 보인다 · ★ R066 (D-283) 힌트: 6초 분류(d3) · 10초 초성(전부) — 서버가 그 시각 뒤에만 보낸다 */}
       {/* ★ R074 — 힌트 줄은 처음부터 자리를 잡는다(10초에 초성이 오면 카드가 한 줄 커지며 채팅을 밀었다) · 없을 땐 빈 줄 */}
-      {!((typeof p.generalHint === 'string' || typeof p.chosung === 'string') && canPlay && !mine?.correct) && (
-        <p className="photo-hint empty" aria-hidden="true">
-          &nbsp;
-        </p>
-      )}
+      {/* ★★★ R145 D (V127 사진 360 — 사진과 입력 줄 사이가 다른 덩어리 간격보다 넓게 빔) — 원인: 막대 자리가 아니라 이 힌트 줄 자리(R074 — 초성이 와도 카드가 안 커지게
+          처음부터 빈 줄로 잡아 둠)가 보이지 않는 빈 줄이라 사진 ↔ 입력 줄이 간격 + 빈 줄 + 간격으로 벌어져 보였다.
+          → 힌트가 오기 전에는 같이 하기 퀴즈와 같은 잠긴 힌트 꼴(초성 + 자물쇠)을 그 자리에 보인다 — 덩어리 사이는 간격 토큰 하나씩 · 자리는 그대로 */}
+      {!((typeof p.generalHint === 'string' || typeof p.chosung === 'string') && canPlay && !mine?.correct) &&
+        (canPlay && !mine?.correct ? (
+          <p className="photo-hint q-hint locked" data-photo-hint-locked>
+            <span className="hint-label">초성</span> <Icon icon={Lock} />
+          </p>
+        ) : (
+          <p className="photo-hint empty" aria-hidden="true">
+            &nbsp;
+          </p>
+        ))}
       {(typeof p.generalHint === 'string' || typeof p.chosung === 'string') && canPlay && !mine?.correct && (
         <p className="photo-hint" data-photo-hint>
           {typeof p.generalHint === 'string' && (

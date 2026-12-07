@@ -55,6 +55,7 @@ import { OrderPick, OrderReveal, orderValueText } from './Order.js';
 import { ManyFinalReport, ManyReveal, ManyTalk, UniquePick, UniqueReveal, rememberRound, topicValueText } from './TopicGames.js';
 import { MINIGAME_ICONS } from './minigameIcons.js';
 import { OxAnswers, OxPick, OxReveal, oxValueText, rememberOx } from './OxGames.js';
+import { PlayClock } from '../PlayClock.js';
 
 /** ★ 판 진행 화면 — 미니게임 키 → 컴포넌트 */
 const PLAY = {
@@ -204,16 +205,14 @@ export default function MinigameStage({ socket, view, players, myAccountId, isHo
         )}
         {view.spectating && <span className="badge off">구경 중</span>}
         <span className="mg-spacer" />
+        {/* ★ R067 (D-299) — 수집 기준 날짜: 준비 · 판 · 정답 공개 내내 같은 자리 · ★★★ R145 A — 판 시계가 머리 줄 맨 끝(모든 게임 같은 자리)이라 그 바로 왼쪽 */}
+        <AsOfNote view={view} />
         {/* ★★★ R143 A — 판 진행(play) 중에도 남은 초는 머리 줄 숫자 하나(판 안 시간 막대는 뺐다) · ★★★ R144 B 각도 · 원 · 사진 맞히기도 */}
         {(view.phase === 'intro' || view.phase === 'rules' || view.phase === 'ready' || (view.phase === 'play' && PLAY_CLOCK_HEAD.has(view.key))) && (
-          <span className={`mg-left mono${view.phase === 'play' && leftSec <= 5 && leftSec > 0 ? ' urgent' : ''}`} data-mg-left={leftSec}>
-            {leftSec}초
-          </span>
+          <PlayClock sec={leftSec} urgent={view.phase === 'play' && leftSec <= 5 && leftSec > 0} game="minigame" data-mg-left={leftSec} />
         )}
         {/* ★★★ R138 G — 결과 단계(다음으로 곧 넘어감) = 점 부품(같이 하기 정답 공개와 같은 꼴) */}
         {(view.phase === 'roundResult' || view.phase === 'final') && <NextDots total={NEXT_DOTS} lit={dotsLeft(view.phaseEndsAt - serverNow())} label={`${leftSec}초 후 넘어가요`} className="mg-left" />}
-        {/* ★ R067 (D-299) — 수집 기준 날짜: 머리줄 맨 끝 · 준비 · 판 · 정답 공개 내내 같은 자리 */}
-        <AsOfNote view={view} />
       </header>
 
       {view.phase === 'intro' && (

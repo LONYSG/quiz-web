@@ -43,6 +43,7 @@ import { fetchPoints } from './api.js';
 import { useDismiss } from './useDismiss.js';
 import { useFormFactor, useUiMode } from './uiMode.js';
 import { useHtmlClass } from './useHtmlClass.js';
+import { PlayClock } from './PlayClock.js';
 
 interface Props {
   socket: Socket;
@@ -943,7 +944,12 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
     ) : (
       <div className="draw-turn-pane other" data-draw-turn="other">
         <span className="draw-turn-pill">
-          {av(view.drawer, 'xs')} <b style={{ color: colorOf(view.drawer) }}>{nameOf(view.drawer)}</b> 차례!
+          {/* ★★★ R145 E1 — 정해진 문장은 한 줄 · 판 안: 닉네임이 길면 닉네임만 … 로 줄인다("차례!"는 안 잘림) */}
+          {av(view.drawer, 'xs')}
+          <b className="draw-turn-name" style={{ color: colorOf(view.drawer) }}>
+            {nameOf(view.drawer)}
+          </b>
+          <span className="draw-turn-tail">차례!</span>
         </span>
       </div>
     ));
@@ -968,10 +974,7 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
               <Icon icon={Flag} /> 포기
             </button>
           )}
-          <span className={`mono draw-left${left <= 5 && left > 0 && view.phase === 'draw' ? ' urgent' : ''}`} data-draw-left={left}>
-            {left}
-            <small>초</small>
-          </span>
+          <PlayClock sec={left} urgent={left <= 5 && left > 0 && view.phase === 'draw'} game="draw" data-draw-left={left} />
         </span>
       </header>
       {/* ★★★ R142 E4 (찬종 12-06 "타이머가 위에도 있고 아래에도 있다 → 하나만") — 머리 줄의 남은 초만 남기고 그 아래 줄어드는 막대는 뺐다 */}

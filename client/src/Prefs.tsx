@@ -300,7 +300,7 @@ export default function Prefs({ variant = 'footer', onLogout, tabs = false }: Pr
           actions={[
             {
               label: '로그아웃',
-              tone: 'warn',
+              tone: 'danger', // ★ R145 B (찬종 12-07) — 로그아웃 단추 = 빨강(갈색 주황 아님 · 다른 주황 자리는 그대로)
               onClick: () => {
                 setLogoutOpen(false);
                 onLogout();

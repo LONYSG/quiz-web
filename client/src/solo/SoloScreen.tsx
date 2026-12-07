@@ -66,6 +66,7 @@ import { fetchSoloMe, useSolo } from './useSolo.js';
 import SkipButton from '../SkipButton.js';
 import GradeDots from '../GradeDots.js';
 import { VideoBadge, VideoBurst, VideoLine } from '../VideoBits.js';
+import { PlayClock } from '../PlayClock.js';
 
 interface Props {
   socket: Socket;
@@ -788,7 +789,7 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
               <GradeDots grade={q.grade} />
               {/* ★★★ R128 — 유튜브 기출 딱지(맨 끝 · ×2 = 맞히면 2P) */}
               {q.video && <VideoBadge />}
-              {active && <span className={`q-timer mono${urgent ? ' urgent' : ''}`}>{sec}초</span>}
+              {active && <PlayClock sec={sec} urgent={urgent} game="solo" />}
             </div>
             {last ? (
               <div className={`solo-reveal-big${last.ok ? ' ok' : last.end === 'skip' ? ' skip' : ' bad'}${last.ok && q.video ? ' yt' : ''}`} data-solo-reveal={last.ok ? 'ok' : last.end}>

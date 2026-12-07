@@ -19,6 +19,7 @@ import type { LiarView, PlayerView } from './useRoom.js';
 import { CornerCheck, VoteDots } from './VoteParts.js';
 import { useShortcuts } from './shortcuts.js';
 import { useFormFactor } from './uiMode.js';
+import { PlayClock } from './PlayClock.js';
 
 interface Props {
   socket: Socket;
@@ -480,7 +481,7 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
         )}
         {(SUB[ph] || (view.revote && isVote) || lapSub) && <span className="chip liar-sub" data-liar-sub>{SUB[ph] ?? (lapSub || '다시 투표')}</span>}
         <span className="mg-spacer" />
-        {ph === 'reveal' ? <NextDots total={NEXT_DOTS} lit={dotsLeft(view.phaseEndsAt - now)} label={`${left}초 후 넘어가요`} className="liar-left" /> : <span className={`mono liar-left${left <= URGENT_SEC && left > 0 ? ' urgent' : ''}`} data-liar-left>{left}초</span>}
+        {ph === 'reveal' ? <NextDots total={NEXT_DOTS} lit={dotsLeft(view.phaseEndsAt - now)} label={`${left}초 후 넘어가요`} className="liar-left" /> : <PlayClock sec={left} urgent={left <= URGENT_SEC && left > 0} game="liar" data-liar-left="" />}
       </header>
       {/* ★★★ R143 A — 남은 시간은 머리 줄 숫자 하나(줄어드는 막대 뺌 · 모든 게임 같게) */}
       {ph !== 'assign' && keyband}

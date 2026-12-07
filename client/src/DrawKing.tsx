@@ -17,6 +17,7 @@ import Icon from './Icon.js';
 import { CornerCheck, VoteDots } from './VoteParts.js';
 import { sfx } from './sound.js';
 import { useUiMode } from './uiMode.js';
+import { PlayClock } from './PlayClock.js';
 
 const GRID = DRAW.KING_GRID;
 
@@ -172,10 +173,7 @@ export default function DrawKing({ socket, king, players, myAccountId, serverNow
           <strong className="king-title">최고의 그림은?</strong>
         </span>
         <span className="draw-head-r">
-          <span className={`mono draw-left${left <= 5 && left > 0 ? ' urgent' : ''}`} data-draw-left={left}>
-            {left}
-            <small>초</small>
-          </span>
+          <PlayClock sec={left} urgent={left <= 5 && left > 0} game="king" data-draw-left={left} />
         </span>
       </header>
       {/* ★★★ R142 E4 — 남은 시간은 머리 줄 숫자 하나(줄어드는 막대 뺌 · 캐치 판과 같게) */}

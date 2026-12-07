@@ -724,7 +724,7 @@ export default function App() {
             <ConfirmModal
               kind="logout"
               title="로그아웃할까요?"
-              actions={[{ label: '로그아웃', tone: 'warn', onClick: () => { setLogoutOpen(false); void doLogout(); } }]}
+              actions={[{ label: '로그아웃', tone: 'danger' /* ★ R145 B — 빨강 */, onClick: () => { setLogoutOpen(false); void doLogout(); } }]}
               onCancel={() => setLogoutOpen(false)}
             />
           )}

@@ -136,7 +136,9 @@ export default function AngleMatch({ socket, view, serverNow, mobile }: Props) {
   return (
     <div className={`angle-stage${mobile ? ' m' : ''}${done ? ' done' : ''}`} data-done={done ? '1' : '0'}>
       {/* ★★★ R144 B (찬종 12-07) — 줄어드는 시간 막대는 뺐다: 남은 초는 판 머리 숫자 하나(MinigameStage) · 시간 끝 판정(over)은 막대와 무관 */}
-      <p className="angle-target mono">
+      {/* ★★★ R145 C (찬종 12-07 고름) — 숫자가 맞출 값인지 지금 값인지 헷갈리지 않게 앞에 '목표' 두 글자만(숫자 크기 · 자리 · 가운데 맞춤 그대로) */}
+      <p className="angle-target mono" data-angle-target={target}>
+        <span className="angle-goal">목표</span>
         {target}
         <span className="angle-deg">°</span>
       </p>

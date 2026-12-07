@@ -42,6 +42,7 @@ import { SongAnswerInfo, SongPlay, useSongMusicQuiet } from './SongStage.js';
 import { euroParticle } from './josa.js';
 import GradeDots from './GradeDots.js';
 import { VideoBadge, VideoBurst, VideoLine } from './VideoBits.js';
+import { PlayClock } from './PlayClock.js';
 
 interface Props {
   socket: Socket;
@@ -237,7 +238,7 @@ export default function Question({
         {/* ★ 0 이 되어도 여기서 상태를 바꾸지 않는다. 서버 이벤트를 기다린다 */}
         {active &&
           (remainMs > 0 ? (
-            <span className={`q-timer mono${last5 ? ' urgent' : ''}`}>{sec}초</span>
+            <PlayClock sec={sec} urgent={last5} game={song ? 'song' : 'quiz'} />
           ) : (
             <span className="q-timer dim">결과 확인 중…</span>
           ))}
