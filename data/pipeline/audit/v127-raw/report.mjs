@@ -1,0 +1,67 @@
+import fs from 'node:fs';
+const R=(p)=>JSON.parse(fs.readFileSync(p,'utf8').replace(/^﻿/,''));
+const d=R('../v127-newcards.json'),f=R('../v127-fix13.json');
+const qc=R('quotecheck.json'),rt=R('retry.json');const st=new Map();for(const r of qc.res)st.set(r.key+'|'+r.part,r.status);for(const r of rt)st.set(r.key+'|'+r.part,r.now);
+const W='../../../../web-desk/tone/';
+const L=[];const P=(s='')=>L.push(s);
+const cnt=(a,fn)=>{const o={};for(const x of a){const k=fn(x);o[k]=(o[k]||0)+1}return o};
+const C=d.cards;
+const t={ok:0,fix:0,reject:0};for(const c of C)t[c.verdict]++;
+P('===========================================');P('ROUND: V127-2');P('DATE: 2026-12-07');P('TASK: 새 문항 카드 14차(새카드-210~235 · 238장) + 고침-13(12장) 판정');P('STATUS: 완료(2부) — 1부(R143 독립 판정)는 R143 이 아직이라 못 함');P('===========================================');P();
+P(`★ 한 줄: ready ${C.length}장 → ok ${t.ok} · fix ${t.fix} · reject ${t.reject} · need 63 건너뜀(drop 0) · 고침-13 ok ${f.counts.ok} · fix ${f.counts.fix} · need ${f.counts.need}`);
+P('★ 눈금 맞춤: 금 표본 20 중 등급 ±1 안 20/20 · 같음 20/20 · 알가치 같음 19/20 — 단 표본 카드가 판정자 지시서(v028 INSTRUCTIONS)의 금 표본과 같은 글이라 맞히기 쉽다(7절). 표본은 다른 카드와 같은 꼴(분야 · 해설 · 힌트 칸 채움)로 섞었다.');
+P();P('## 1. 묶음별 표 (재료 ↔ ready ↔ need ↔ ok · fix · 못 맞춘 줄)');
+P('| 묶음 | 재료 | ready | need | ok | fix | 못 맞춘 줄(기계 처음→다시) | 목표 등급 | 분야 |');P('|---|---|---|---|---|---|---|---|---|');
+const subj={};let tm=0,tn=0;
+const mat={};
+for(let n=210;n<=235;n++){const m=R(W+'보낼것/새재료-'+n+'.json'),c=R(W+'받은것/새카드-'+n+'.json');mat[n]=m.items.length;const rd=c.cards.filter(x=>x.status==='ready').length;
+ const first=qc.res.filter(r=>r.chunk===n&&!r.status.startsWith('있음')).length;const after=[...st].filter(([k,v])=>{const key=k.split('|')[0];return c.cards.some(x=>x.key===key)&&!/^(있음|거의)/.test(v)}).length;
+ const cc=d.chunks&&null;const sub=[...new Set(m.items.map(i=>i.sub))].slice(0,3).join(' / ');
+ const ok=C.filter(x=>x.chunk==String(n)&&x.verdict==='ok').length,fx=C.filter(x=>x.chunk==String(n)&&x.verdict==='fix').length;
+ P(`| ${n} | ${m.items.length} | ${rd} | ${m.items.length-rd} | ${ok} | ${fx} | ${first}→${after} | ${m.grade} | ${sub} |`)}
+P();P('못 맞춘 줄은 이 창이 위키 원문(wikitext)·웨이백으로 다시 열어 뜻으로 확인했다(위키 본문 추출이 표 · 각주를 빼 "없음"으로 나온 것이 대부분). 끝내 못 연 줄: n9005 한경 3줄(보안 페이지) — 카드는 fix. 위키 개정으로 글이 달라진 줄(n9064 연도)은 fix.');
+P();P('## 2. 고침-13 표 (12장)');P('| 키 | 정답 | 칸 | 판정 | 비고 |');P('|---|---|---|---|---|');
+for(const c of f.cards)P(`| ${c.key} | ${c.answer?.main||'(need)'} | ${(c.changed||[]).join('+')||'-'} | ${c.verdict} | ${(c.reason||c.note||'').replace(/\|/g,'/').slice(0,110)} |`);
+P();P('기계 대조: changed 밖 칸이 고치기 전과 글자 그대로인가 → 10장 모두 그대로(바뀜 0).');
+P('필수 확인 셋: ① n8249 — 해설의 두 이야기를 크래퍼 이름으로 잇는 말을 받치는 quote 는 story3("crap," 에서 잘림)·story4 뿐이라 이음 자체는 quote 밖이나 설로 밝혔고 주소가 그 통념 문서 → ok + note. ② n8444 — 개발자 · 연도 · 근무 장소 한 문장이라 사실 나열 · 힌트(베를린 시립 병원)와 장소가 겹침 → fix(repeat). ③ n8269 — 새 힌트는 질문과 겹치지 않음(ok), 단 해설의 시대 구절과 겹치고 "양식"은 quote 보다 풀어 쓴 말.');
+P('질문이 바뀐 둘: n8206 등급 4(전 4)·알가치 1(전 ?)·블라인드 짐노페디 일치 / n8024 등급 4·알가치 2·블라인드 "시티우스, 알티우스, 포르티우스"(이번엔 올림픽 정신이 아님 — 이웃 하나가 다른 꼴로 나옴 · 질문의 "처음 소개한"이 갈라 주므로 ok + note).');
+P();P('## 3. fix 마다 한 줄 (키 · 칸 · 구절 · 까닭 · kind)');
+for(const c of C.filter(x=>x.verdict!=='ok'))for(const x of c.fixes)P(`- ${c.key} ${c.answer.main} · ${x.field} · “${x.span.slice(0,60)}” · ${x.why.slice(0,170)} · ${x.kind}`);
+P();P('## 4. 설 대목이 있던 장 (설로 밝혔나)');
+for(const c of C.filter(x=>x.legend))P(`- ${c.key} ${c.answer.main} · ${c.legendNote.slice(0,100)} · ${c.verdict}`);
+P(`(총 ${C.filter(x=>x.legend).length}장 · 재료 쪽 legend 표시는 23장 — 판정자가 카드 글에 설 대목이 있는 장만 표시)`);
+P();P('## 5. 등급 표 (대분류 × 목표 → 판정)');
+const tg=cnt(C,c=>c.targetGrade+'>'+c.grade);
+for(const T of [5,4,1]){const sub=C.filter(c=>c.targetGrade===T);const dist=cnt(sub,c=>c.grade);P(`- 목표 ${T} (${sub.length}장) → 판정 분포 ${JSON.stringify(dist)} · 목표 안(±0) ${sub.filter(c=>c.grade===T).length}장 · ±1 안 ${sub.filter(c=>Math.abs(c.grade-T)<=1).length}장`)}
+P('- 전체 판정 분포: '+JSON.stringify(cnt(C,c=>c.grade)));
+const mats={};for(let n=210;n<=235;n++)for(const it of R(W+'보낼것/새재료-'+n+'.json').items)mats[it.key]=it.major;
+P();P('| 대분류 | 목표 5 → 판정 | 목표 4 → 판정 | 목표 1 → 판정 |');P('|---|---|---|---|');
+const majors=[...new Set(C.map(c=>mats[c.key]))];
+for(const mj of majors){const row=[5,4,1].map(T=>{const s=C.filter(c=>mats[c.key]===mj&&c.targetGrade===T);return s.length?`${s.length}장: ${JSON.stringify(cnt(s,c=>c.grade)).replace(/"/g,'')}`:'-'});P(`| ${mj} | ${row.join(' | ')} |`)}
+P();P('목표 5 인데 3 이하로 판정된 장:');for(const c of C.filter(c=>c.targetGrade===5&&c.grade<=3))P(`  ${c.key} ${c.answer.main} → ${c.grade} (${c.gradeWhy.slice(0,60)})`);
+P();P('목표 1 인데 2 이상으로 판정된 장:');for(const c of C.filter(c=>c.targetGrade===1&&c.grade>=2))P(`  ${c.key} ${c.answer.main} → ${c.grade} (${c.gradeWhy.slice(0,60)})`);
+P();P('## 6. 알가치 분포 · 알가치 1 · 자잘한 이름 · 인명 정답');
+P('알가치: '+JSON.stringify(cnt(C,c=>c.worth))+' · 종류: '+JSON.stringify(cnt(C,c=>c.worthKind)));
+P('알가치 1 · 자잘한 이름 표시(키 · 정답 · 등급 · 까닭) — 설계가 찬종에게 물을 표:');
+for(const c of C.filter(c=>c.smallName||c.worth===1))P(`  ${c.key} · ${c.answer.main} · 등급 ${c.grade} · ${(c.worthWhy||'').slice(0,40)}${c.smallName?'':' (알가치 1)'}`);
+P('인명 정답 표:');const pp=C.filter(c=>c.person);if(pp.length)for(const c of pp)P(`  ${c.key} ${c.answer.main} · ${c.person.tier} · ${c.person.why}`);else P('  (없음 — 판정자가 인명 정답으로 표시한 장 0)');
+P('대중문화 칸 등급 5 중 "본 사람만 아는 자잘한 설정" 표시: '+C.filter(c=>c.smallName&&c.targetGrade>=4&&/(드라마|영화|예능|애니|만화|게임|아이돌|웹툰)/.test(mats[c.key]+'')).map(c=>c.key+'('+c.answer.main+')').join(' · '));
+P();P('## 7. 블라인드에서 갈린 것 (질문만 · haiku)');
+P('일치 '+C.filter(c=>c.blindClass==='match').length+' / '+C.length+' · '+JSON.stringify(cnt(C.filter(c=>c.blindClass!=='match'),c=>c.blindClass))+'  (same=표기 · 다른 이름 → 인정 답 추가 · near=이웃 · wide=질문이 모자람 · miss=못 맞힘)');
+for(const c of C.filter(c=>c.blindClass!=='match'))P(`  ${c.key} ${c.answer.main} | ${c.blindClass} | 블라인드: ${c.blindAnswer}${c.add?' | 인정 답 추가: '+c.add:''}`);
+P();P('## 8. 정답 표기 표 (spelling 이 dict 가 아닌 장 · 위키 한국어판 대조)');
+for(const c of C.filter(c=>c.answer.spelling!=='dict').slice(0,200)){const w=Object.entries(c.answer.wikiSeen||{}).map(([k,v])=>k+':'+v).join(' ');P(`  ${c.key} ${c.answer.main} · ${c.answer.spelling} · 위키 ${w}${c.add?' · +'+c.add:''}`)}
+P('(표기 조회는 자동 · 사전은 검색 결과 건수만 · 직접 읽은 것 아님)');
+P();P('## 9. 가장 많이 나온 fix 의 꼴 셋');
+const fk=cnt(C.flatMap(c=>c.fixes),x=>x.kind);P(JSON.stringify(fk));
+P('1) 해설이 정답(주인공) 없이 곁가지 사람 · 사건만 말해 이야기가 안 섬(form 10 — 해설만 읽으면 누가 · 무엇이 빠짐: n9003 · 9005 · 9041 · 9087 · 9122 · 9127 · 9421 · 9425)');
+P('2) 해설이 질문 · 힌트 사실을 되풀이(repeat 2 + 고침-13 새 흠 3 — 고침 때 한 곳을 지우고 다른 곳(질문 · 힌트)과 겹침)');
+P('3) 위키가 바뀌어 quote 와 현재 글이 달라진 숫자(n9064 1983 ↔ 1984) · 설을 평서문으로 단정(n9205) · 질문이 답을 드러냄(n9267) · 정답 유일성(n9424)');
+P();P('## 10. 못 한 것 (까닭)');
+P('- 1부(R143 독립 판정) 전부 — R143 이 아직 끝나지 않아 차례대로 2부만 했다. 같은 명령으로 다시 부르면 R143 이 끝난 뒤 1부.');
+P('- 등급 · 알가치 금 표본이 지시서와 같은 글이라 눈금 맞춤이 후하게 나왔다 — 다른 눈금 표본으로 바꾸는 일은 설계 몫.');
+P('- 내용 짝짓기를 sonnet 하위 8에 맡기고 fix ≈ 9%(175장 중 16)로 낮게 나왔다 — 이 창은 못 맞춘 줄 · 해설 되풀이 상위 30장 · 이 창이 본 6장을 다시 읽었다(추가 fix 1: n9064). 나머지 ok 는 표본으로도 다시 읽지 않았다.');
+P('- 정답 표기는 자동 조회(사전 건수 · 위키 존재)이고 직접 읽지 않았다 · 나무위키는 열지 않음.');
+P('- 위키가 아닌 출처 중 못 연 줄: 한경 3줄(n9005) · 여행사 1줄(n9142 — 주소 페이지에 문장 없음 · 검색으로 일화 자체는 확인 · 설로 밝혀 ok).');
+P('- 블록 단위 블라인드 분류(same · near · miss)는 이 창이 haiku 답을 읽고 정함(자동 아님).');
+fs.writeFileSync('../../../../ai-out/V127-2.txt',L.join('\n')+'\n');console.log(L.length,'lines')

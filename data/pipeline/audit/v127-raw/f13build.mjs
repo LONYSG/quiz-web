@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+const R=(p)=>JSON.parse(fs.readFileSync(p,'utf8').replace(/^﻿/,''));
+const inp=new Map(R('web-desk/tone/보낼것/새카드-고침-13.json').items.map(i=>[i.key,i]));
+const out=new Map(R('web-desk/tone/받은것/새카드-고침-13.json').cards.map(c=>[c.key,c]));
+const D='data/pipeline/audit/v127-raw/';let txt='## V127 f13 (2건)\n\n',bl='';
+['n8206','n8024'].forEach((k,i)=>{const n=out.get(k),m=inp.get(k).material;const id='f13-00'+(i+1);
+ txt+=`### ${id}\n분야: ${m.major} > ${m.mid} > ${m.sub}\n질문: ${n.question}\n정답: ${n.answer}  (변형: ${n.also.join(' / ')})\n해설: ${n.explanation}\n힌트: ${n.hint}\n\n`;
+ bl+=`${id}\t${n.question}\n`});
+fs.writeFileSync(D+'f13.txt',txt);fs.writeFileSync(D+'f13.blind.txt',bl);console.log(txt);
+console.log(JSON.stringify(inp.get('n8249').material.story[2]));

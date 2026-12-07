@@ -1,0 +1,558 @@
+{
+ "done": true,
+ "note": "고침-13 12장: 짚은 곳 · 새 흠 판정 · 안 바뀐 칸 기계 대조(changed 밖 바뀜 0) · 질문이 바뀐 ready 2장(n8206 · n8024)만 등급 · 알가치 · 블라인드 다시 · 나머지는 V126 값 그대로(add · answer 포함)",
+ "counts": {
+  "ok": 7,
+  "fix": 3,
+  "need": 2
+ },
+ "mechanicalOutsideChanged": {
+  "n8206": [],
+  "n8249": [],
+  "n8269": [],
+  "n8309": [],
+  "n8322": [],
+  "n8387": [],
+  "n8423": [],
+  "n8444": [],
+  "n8003": [],
+  "n8024": []
+ },
+ "cards": [
+  {
+   "key": "n8206",
+   "status": "ready",
+   "changed": [
+    "question"
+   ],
+   "gptNote": "세 곡 전체를 묶은 곡집의 이름을 묻도록 고쳤습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "question",
+     "span": "세 피아노곡 가운데 … 곡 모음",
+     "resolved": true,
+     "how": "세 곡을 묶은 곡집의 이름을 묻는 꼴이 되어 정답(곡집)과 앞뒤가 맞는다"
+    }
+   ],
+   "newFlaws": [],
+   "note": "",
+   "questionChanged": true,
+   "grade": 4,
+   "gradeWhy": "4 — 설명 → 클래식 작품명 떠올리기 · R2 클래식 한 단계 올림 · 곡은 알아도 묶음 이름은 낯섦",
+   "worth": 1,
+   "worthKind": "고유명사",
+   "worthWhy": "작곡가 곡명 이름 암기",
+   "blindAnswer": "짐노페디",
+   "blindClass": "match",
+   "add": null,
+   "answer": {
+    "main": "짐노페디",
+    "also": [
+     "3개의 짐노페디",
+     "Gymnopédies",
+     "Trois Gymnopédies"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "짐노페디": 0,
+     "3개의 짐노페디": 0
+    },
+    "wikiSeen": {
+     "짐노페디": "있음",
+     "3개의 짐노페디": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "carried": "다시 매김(질문 바뀜)",
+   "oldGrade": 3,
+   "oldWorth": 1
+  },
+  {
+   "key": "n8249",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "변기의 발명과 영어 속어의 유래를 둘러싼 두 이야기를 크래퍼의 이름으로 이었습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "S자형 트랩 문장",
+     "resolved": true,
+     "how": "크래퍼 통념 둘(수세식 변기 발명 · crap 어원)을 한 줄기로 이어 끝맺음 — story2 · story3 · story4"
+    }
+   ],
+   "newFlaws": [],
+   "note": "두 이야기를 크래퍼의 이름으로 잇는 말: story3 quote 가 \"crap,\" 에서 잘려 \"그의 이름에서 나왔다\"는 대목이 quote 에 없으나, 주소(Thomas Crapper 문서)가 그 통념을 다루고 story4(중세 영어 기원)가 받쳐 설로 밝힌 문장이라 ok. 해설의 주인공은 정답(수세식 변기)이 아니라 크래퍼 — 질문 · 힌트가 크래퍼를 말하지 않으므로 \"이 이야기는 누구 이야기냐\"가 약간 낯설다(꼴 흠으로는 보지 않음)",
+   "questionChanged": false,
+   "grade": 2,
+   "gradeWhy": "2 — 물 내리는 위생 설비 → 수세식 변기 · 단서가 답에 가까움",
+   "worth": 2,
+   "worthKind": "상식",
+   "worthWhy": "발명사 일반 사물",
+   "blindClass": "match",
+   "blindAnswer": "수세식 변기",
+   "add": null,
+   "answer": {
+    "main": "수세식 변기",
+    "also": [
+     "수세식 화장실",
+     "워터 클로짓",
+     "Flush toilet",
+     "Water closet",
+     "WC"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "수세식 변기": 0,
+     "수세식 화장실": 0,
+     "워터 클로짓": 0
+    },
+    "wikiSeen": {
+     "수세식 변기": "없음",
+     "수세식 화장실": "→수세식 변소",
+     "워터 클로짓": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "carried": "V126 값 그대로"
+  },
+  {
+   "key": "n8269",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "정답과 소리가 닮은 어원 대신 건물이 쓰인 시대를 단서로 삼았습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "hint",
+     "span": "그 이름의 바탕이 된 말은 ‘방글라’입니다",
+     "resolved": true,
+     "how": "정답과 소리가 닮은 어원 힌트를 빼고 시대 단서로 바꿈"
+    }
+   ],
+   "newFlaws": [],
+   "note": "새 힌트 \"영국이 인도를 통치하던 시기에 현지에서 쓰인 건물 양식\"은 질문(벵골 양식)과 겹치지 않는다. 다만 quote(story2)는 영국 우편 기관이 쓰던 건물이라고만 하고 \"양식\"을 말하지 않아 약간 풀어 쓴 것 · 해설 첫 구절(\"영국이 벵골을 통치하던 시기\")이 힌트의 시대 단서와 겹친다",
+   "questionChanged": false,
+   "grade": 2,
+   "gradeWhy": "2 — 벵골 집 → 방갈로 · 일상 외래어 · 단서 간접",
+   "worth": 3,
+   "worthKind": "유래",
+   "worthWhy": "방갈로 말의 유래",
+   "blindClass": "match",
+   "blindAnswer": "방갈로",
+   "add": null,
+   "answer": {
+    "main": "방갈로",
+    "also": [
+     "bungalow"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "방갈로": 1
+    },
+    "wikiSeen": {
+     "방갈로": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "carried": "V126 값 그대로"
+  },
+  {
+   "key": "n8309",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "녹는점이 두 개라는 설명을 콜레스테릴 벤조에이트 한 물질로 좁혔습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "이 물질에는 녹는점이 두 개 · 레만은",
+     "resolved": true,
+     "how": "콜레스테릴 벤조에이트 한 물질로 좁히고 이름 없는 레만 대신 \"보고가 나왔다\"로 — story2 · story3 과 맞음"
+    }
+   ],
+   "newFlaws": [],
+   "note": "",
+   "questionChanged": false,
+   "grade": 2,
+   "gradeWhy": "2 — 액정 화면에서 쓰는 일상어 · 정의 → 이름 한 번 건넘",
+   "worth": 3,
+   "worthKind": "상식",
+   "worthWhy": "화면에 쓰는 일상 용어",
+   "blindClass": "match",
+   "blindAnswer": "액정",
+   "add": null,
+   "answer": {
+    "main": "액정",
+    "also": [
+     "액체 결정",
+     "liquid crystal",
+     "LC"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "액정": 2,
+     "액체 결정": 0
+    },
+    "wikiSeen": {
+     "액정": "없음",
+     "액체 결정": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "carried": "V126 값 그대로"
+  },
+  {
+   "key": "n8322",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "질문에 없던 음모론의 성격과 독일군 지도자들이 인정한 사실을 담았습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "첫 문장 되풀이 · \"도\"",
+     "resolved": true,
+     "how": "첫 문장을 story1(반유대주의 · 반공산주의)로 바꿔 질문과 다른 사실이 되었고 둘째 문장은 story3 으로 받쳐짐"
+    }
+   ],
+   "newFlaws": [],
+   "note": "첫 구절 \"패전의 책임을 국내에 돌리며\"는 질문의 되풀이에 가깝지만 새 사실(반유대주의 · 반공산주의)이 바로 이어져 ok",
+   "questionChanged": false,
+   "grade": 5,
+   "gradeWhy": "5 — 서양사 전문 용어 · 한국어 이름 처음 듣는 사람 대부분",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "역사 개념 · 유래 있음",
+   "blindClass": "same",
+   "blindAnswer": "등 뒤의 칼 전설",
+   "add": "등 뒤의 칼 전설",
+   "answer": {
+    "main": "배후중상설",
+    "also": [
+     "등 뒤의 칼 이야기",
+     "비수 꽂기 신화",
+     "Dolchstoßlegende",
+     "stab-in-the-back myth",
+     "등 뒤의 칼 전설"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "배후중상설": 0,
+     "등 뒤의 칼 이야기": 0,
+     "비수 꽂기 신화": 0
+    },
+    "wikiSeen": {
+     "배후중상설": "있음",
+     "등 뒤의 칼 이야기": "→배후중상설",
+     "비수 꽂기 신화": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "carried": "V126 값 그대로"
+  },
+  {
+   "key": "n8387",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "힌트에 나온 바람 이야기 대신 코코넛에 빗댄 설명을 넣었습니다.",
+   "verdict": "fix",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "지구 표면의 바람 문장 (힌트와 같은 사실)",
+     "resolved": true,
+     "how": "힌트와 겹치던 바람 문장은 빠졌다"
+    }
+   ],
+   "newFlaws": [
+    {
+     "field": "explanation",
+     "span": "털공 정리를 설명할 때는 빗으로 코코넛 표면의 털을 가지런히 눕혀 보려는 모습을 예로 들기도 합니다.",
+     "why": "질문이 이미 \"공을 덮은 털을 표면에 눕혀 빗으면 어딘가에는 꼭 삐죽하게 서는 자리가 남는다\"고 말해, 해설은 같은 빗질 비유의 공만 코코넛으로 바꿔 되풀이할 뿐 새 사실이 없다(질문 되풀이)",
+     "right": "질문 · 힌트가 말하지 않은 재료(story2 의 바람 소용돌이 쪽을 해설에 두고 힌트를 다른 줄로 바꾸는 등)로 이야기를 세운다",
+     "kind": "repeat"
+    }
+   ],
+   "note": "",
+   "questionChanged": false,
+   "grade": 5,
+   "gradeWhy": "5 — 위상수학 명제 이름 · 전공 영역",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "수학 명제 개념",
+   "blindClass": "same",
+   "blindAnswer": "헤어리 볼 정리",
+   "add": "헤어리 볼 정리",
+   "answer": {
+    "main": "털공 정리",
+    "also": [
+     "털 난 공 정리",
+     "hairy ball theorem",
+     "헤어리 볼 정리"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "털공 정리": 0,
+     "털 난 공 정리": 0
+    },
+    "wikiSeen": {
+     "털공 정리": "없음",
+     "털 난 공 정리": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "carried": "V126 값 그대로"
+  },
+  {
+   "key": "n8423",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "투자 수익을 돌려준다는 말을 덜고 채권이라는 점과 바탕이 된 율법을 밝혔습니다.",
+   "verdict": "fix",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "질문 되풀이(배당금)",
+     "resolved": true,
+     "how": "질문과 겹치던 배당금 문장은 빠지고 core(채권)와 story2(샤리아)로 바뀜"
+    }
+   ],
+   "newFlaws": [
+    {
+     "field": "explanation",
+     "span": "수쿠크는 이자 지급을 금하는 이슬람 율법인 샤리아의 규정에 맞춰 고안된 채권입니다.",
+     "why": "힌트가 이미 \"‘리바’라고 부르는 이자를 지급할 수 없어서 마련한 방식\"이라 말해, 해설의 핵심(이자 금지 때문에 고안)이 힌트의 되풀이 — 새로 더한 것은 \"샤리아\"라는 이름과 \"채권\"뿐",
+     "right": "힌트가 말하지 않은 재료(story2 의 투자 · 배당금 구조 등) 또는 힌트를 다른 줄로 바꿔 이자 금지 이야기를 해설에 둔다",
+     "kind": "repeat"
+    }
+   ],
+   "note": "",
+   "questionChanged": false,
+   "grade": 4,
+   "gradeWhy": "4 — 금융 용어 이름 · 설명 → 이름",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "이슬람 금융 개념",
+   "blindClass": "near",
+   "blindAnswer": "무다라바",
+   "add": null,
+   "answer": {
+    "main": "수쿠크",
+    "also": [
+     "Sukuk",
+     "이슬람 채권"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "수쿠크": 0,
+     "이슬람 채권": 0
+    },
+    "wikiSeen": {
+     "수쿠크": "있음",
+     "이슬람 채권": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "carried": "V126 값 그대로"
+  },
+  {
+   "key": "n8444",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "재료에서 확인되는 개발자와 연도, 근무 장소로 해설을 맺었습니다.",
+   "verdict": "fix",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "구별하려고 만든 방법은 아니었다 (목적 없음)",
+     "resolved": true,
+     "how": "목적 없이 끝나던 문장을 빼고 개발자 · 연도 · 장소 한 문장으로 바꿈 — story1 과 맞음"
+    }
+   ],
+   "newFlaws": [
+    {
+     "field": "explanation",
+     "span": "그람 염색은 덴마크 세균학자 한스 크리스티안 그람이 1884년 베를린 시립 병원의 영안실에서 일하면서 개발한 방법입니다.",
+     "why": "힌트가 이미 \"19세기 말 베를린의 한 시립 병원에서 개발됐습니다\"라 말해 장소가 되풀이되고, 새 정보는 개발자 이름 · 1884 · 영안실뿐인 사실 나열이다 — 정답(그람 염색)이 주인공인 이야기가 서지 않음. 재료의 story2(구별하려는 목적이 아니었다)가 이야기를 만들 거리",
+     "right": "story2 의 \"처음부터 세균을 구별하려던 방법은 아니었다\"를 해설의 중심으로 살리고 장소는 힌트에 맡긴다(목적은 재료에 없으니 쓰지 않는다)",
+     "kind": "repeat"
+    }
+   ],
+   "note": "",
+   "questionChanged": false,
+   "grade": 3,
+   "gradeWhy": "3 — 학교 용어 · 정의 → 이름 · 일상에서 안 씀",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "교과 생물 개념",
+   "blindClass": "match",
+   "blindAnswer": "그람 염색",
+   "add": null,
+   "answer": {
+    "main": "그람 염색",
+    "also": [
+     "그람염색",
+     "그램 염색",
+     "Gram stain",
+     "그람 염색법"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "그람 염색": 0,
+     "그람염색": 0,
+     "그램 염색": 0,
+     "그람 염색법": 1
+    },
+    "wikiSeen": {
+     "그람 염색": "있음",
+     "그람염색": "→그람 염색",
+     "그램 염색": "없음",
+     "그람 염색법": "→그람 염색"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "carried": "V126 값 그대로"
+  },
+  {
+   "key": "n8462",
+   "status": "need",
+   "changed": [],
+   "gptNote": "난센이 여권 발급을 추진한 경위나 국제연맹의 첫 발급을 뒷받침하는 인용이 필요합니다.",
+   "verdict": "need",
+   "reason": "난센이 여권 발급을 추진한 경위나 국제연맹의 첫 발급을 뒷받침하는 인용이 필요합니다.",
+   "fixed": [],
+   "newFlaws": []
+  },
+  {
+   "key": "n8003",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "수영복에서 이름을 땄다는 설명을 덜고 ‘탱크’가 당시 가리키던 곳을 밝혔습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "질문과 같은 사실 되풀이",
+     "resolved": true,
+     "how": "첫 문장을 빼고 \"탱크 = 수영장\"으로 풀어 끝맺음 — story1 이 받침"
+    }
+   ],
+   "newFlaws": [],
+   "note": "\"한때\"는 quote 의 시대 한정(1920년대)을 덜어 낸 어림이나 뜻은 같다",
+   "questionChanged": false,
+   "grade": 2,
+   "gradeWhy": "2 — 일상 옷 이름 · 민소매 단서에서 탱크톱으로 한 번 건넘",
+   "worth": 3,
+   "worthKind": "유래",
+   "worthWhy": "일상 옷 이름의 유래",
+   "blindClass": "same",
+   "blindAnswer": "탱크탑",
+   "add": "탱크탑",
+   "answer": {
+    "main": "탱크톱",
+    "also": [
+     "tank top",
+     "나시",
+     "탱크탑"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "탱크톱": 1,
+     "나시": 0
+    },
+    "wikiSeen": {
+     "탱크톱": "→민소매",
+     "나시": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "carried": "V126 값 그대로"
+  },
+  {
+   "key": "n8024",
+   "status": "ready",
+   "changed": [
+    "question",
+    "hint"
+   ],
+   "gptNote": "처음 소개된 자리를 질문에 넣고 문구의 뜻을 힌트로 옮겼습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "question",
+     "span": "‘삶에서 중요한 것은 …’ 문구(올림픽 정신과 겹침)",
+     "resolved": true,
+     "how": "질문에 쿠베르탱 · 1908 런던 환영 행사에서 처음 소개를 넣어 올림픽 정신 일반과 갈린다 — story1 이 받침"
+    },
+    {
+     "field": "hint",
+     "span": "1908년 런던 대회 … 조금 다른 문구",
+     "resolved": true,
+     "how": "문구의 뜻(이기는 것보다 잘 싸우는 것)을 힌트로 옮김 — core 가 받침"
+    }
+   ],
+   "newFlaws": [],
+   "note": "블라인드(질문만)가 이번에는 \"올림픽 정신\"이 아니라 \"시티우스, 알티우스, 포르티우스\"(올림픽 표어)를 냈다 — 질문의 \"처음 소개한(1908 런던)\"이 표어와는 맞지 않으므로 답이 둘이라고 보진 않으나, 질문만으로는 \"이 신조의 뜻\"이 안 보여 힌트가 뜻을 맡는 꼴 · 해설은 설로 밝혀 ok",
+   "questionChanged": true,
+   "grade": 4,
+   "gradeWhy": "4 — 1908 런던 · 쿠베르탱 소개라는 세부에서 이름 떠올리기 · 이걸 어떻게 알아",
+   "worth": 2,
+   "worthKind": "유래",
+   "worthWhy": "올림픽 의식 · 문구 유래",
+   "blindAnswer": "시티우스, 알티우스, 포르티우스",
+   "blindClass": "wide",
+   "add": null,
+   "answer": {
+    "main": "올림픽 신조",
+    "also": [
+     "올림픽 크리드",
+     "참가에 의의가 있다",
+     "Olympic Creed"
+    ],
+    "spelling": "none",
+    "dictHits": {
+     "올림픽 신조": 0,
+     "올림픽 크리드": 0,
+     "참가에 의의가 있다": 0
+    },
+    "wikiSeen": {
+     "올림픽 신조": "없음",
+     "올림픽 크리드": "없음",
+     "참가에 의의가 있다": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "carried": "다시 매김(질문 바뀜)",
+   "oldGrade": 4,
+   "oldWorth": 2
+  },
+  {
+   "key": "n8083",
+   "status": "need",
+   "changed": [],
+   "gptNote": "달러와 금의 교환 중단이 트리핀의 딜레마와 어떻게 이어지는지 뒷받침하는 인용이 필요합니다.",
+   "verdict": "need",
+   "reason": "달러와 금의 교환 중단이 트리핀의 딜레마와 어떻게 이어지는지 뒷받침하는 인용이 필요합니다.",
+   "fixed": [],
+   "newFlaws": []
+  }
+ ]
+}
