@@ -12083,6 +12083,10 @@ button.pop-back {
   flex-shrink: 0;
   width: min(100%, calc(46vh * 4 / 3), max(72px, calc((100cqh - 196px) * 4 / 3)));
 }
+/* 키보드가 떠 있는 동안은 "n / m명 맞힘" 줄(24)과 덩어리 사이 하나를 접어 두므로(아래 kb-open 규칙) 빼는 몫 160 — 196 그대로면 아이폰 SE + 키보드에서 사진이 72×54 로 작고 위가 70px 비었다(gpt 사진 검수 R146) */
+:where(.ui-mobile.kb-open) .room.kb-fit[data-state='MINIGAME'] .quiz-stage .photo-frame {
+  width: min(100%, calc(46vh * 4 / 3), max(72px, calc((100cqh - 160px) * 4 / 3)));
+}
 /* ★★★ R146 A9 — 맞춤(낮은 화면 · 키보드) 동안에는 O · X 단추 바닥이 44(누르는 크기)까지 준다 — 옛 바닥 96 이 360~390 × 360~480 에서 채팅 입력 줄과 겹쳤다(R145 범위 밖 표) */
 :where(.ui-mobile) .room.kb-fit[data-state='MINIGAME'] .ox-btn {
   min-height: clamp(44px, calc(100cqh - 280px), 240px);
