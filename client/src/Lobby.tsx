@@ -111,6 +111,7 @@ const KEYBOARD_DROP_STATES = new Set(['GAME_RESULT', 'LOBBY', 'PAUSED']);
 // ★★★ R138 N — 라이어도(휴대폰 · 키보드가 떠도 할 일 칸이 키보드 바로 위 · 단계 줄 · 남은 시간은 위에)
 // ★★★ R141 B (찬종 12-06 "문제 먼저" — docs/27 §1 · D-325 의 "로비 · 결과는 옛 꼴(화면 스크롤 하나)"를 바꿈) — 방 대기 · 카운트다운 · 결과도 같은 길(입력칸이 보이는 영역 안 · 화면 스크롤 0)
 const KB_FIT_STATES = new Set(['LOBBY', 'COUNTDOWN', 'QUESTION_ACTIVE', 'QUESTION_RESOLVED', 'GAME_RESULT', 'LIAR', 'DRAW', 'MINIGAME']); // ★ R138 O — 캐치마인드도(그림판이 줄어 키보드 위에 다 보임) · ★★★ R146 A2 — 미니게임도(같은 길)
+// ★★★ R146 — 키보드 없이 낮은 화면(vh-low)의 맞춤은 캐치에 걸지 않는다: 캐치 휴대폰 틀(R134 — 방 = 화면 높이 · 그림판이 남는 높이에 맞춰 줆)이 이미 맞추고, 맞춤 여백이 힌트 띠를 눌러 360~440 에서 힌트 단추가 머리 줄과 겹쳤다(R146 훑기 — 고치기 전엔 360~400)
 
 /** ★ R090 — 라이어 · 캐치마인드에서 제시어 주제를 하나도 안 골랐나(명시 목록이 빔) */
 function topicPickEmpty(st: { mode?: string; liarTopics?: string[] | null; drawTopics?: string[] | null }): boolean {
@@ -1061,7 +1062,7 @@ export default function Lobby({
 
   return (
     // ★ R075 — data-state · data-epoch 는 검사(ui-check r075 mobile-motion)가 상태마다 화면 움직임을 재는 표지(보이는 것 없음)
-    <div ref={roomRef} className={`room room-${phase}${(kbOpen || vhLow) && KB_FIT_STATES.has(state) ? ' kb-fit' : ''}`} data-state={state} data-draw-phase={state === 'DRAW' ? (snapshot.draw?.phase ?? undefined) : undefined} data-epoch={snapshot.question?.epoch ?? ''}>
+    <div ref={roomRef} className={`room room-${phase}${(kbOpen || (vhLow && state !== 'DRAW')) && KB_FIT_STATES.has(state) ? ' kb-fit' : ''}`} data-state={state} data-draw-phase={state === 'DRAW' ? (snapshot.draw?.phase ?? undefined) : undefined} data-epoch={snapshot.question?.epoch ?? ''}>
       {/* ── ★★ 상단 바 하나 */}
       <header className={gb ? `room-head k-${gb.kind}` : 'room-head'} data-room-kind={gb?.kind}>
         <div className="room-title">

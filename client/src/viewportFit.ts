@@ -58,8 +58,9 @@ export function installViewportFit(): void {
   let freeH = window.innerHeight;
   const mark = (): void => {
     const kbOn = open && typing() && isMobileUi();
-    // 키보드 없는 높이 = 글을 치지 않는 동안의 창 높이(innerHeight — 사파리는 키보드가 와도 그대로 · 화면 나누기 · 배율은 바뀐다)
-    if (!typing()) freeH = Math.round(window.innerHeight);
+    // 키보드 없는 높이 = 키보드가 떠 있지 않은 동안의 창 높이(innerHeight — 사파리는 키보드가 와도 그대로 · 화면 나누기 · 배율은 바뀐다)
+    //   ★ 입력칸에 초점만 있고 키보드가 없을 때(외장 키보드 · PC 배율 853×480 의 채팅 칸)도 지금 높이로 — 옛 "글을 치는 중이면 옛 값"은 라이어 내 차례(초점이 채팅 칸)에서 맞춤이 안 걸렸다(R146 훑기)
+    if (!open) freeH = Math.round(window.innerHeight);
     const low = isMobileUi() && formFactor() !== 'phone-land' && freeH < LOW_H;
     root.classList.toggle('kb-open', kbOn);
     root.classList.toggle('vh-low', low);
