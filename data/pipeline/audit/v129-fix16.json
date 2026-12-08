@@ -1,0 +1,2140 @@
+{
+ "done": true,
+ "note": "고침-16 48장: 판정 sonnet 1 · changed 밖 칸은 기계 대조(어긋남 0) · 질문이 바뀐 11장은 등급 · 알가치(sonnet) · 블라인드(haiku) 다시 · 나머지는 이전 판정 값을 옮김",
+ "counts": {
+  "ok": 37,
+  "fix": 4,
+  "need": 7
+ },
+ "cards": [
+  {
+   "key": "n10004",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "기구가 실제로 한 일과 개혁에 따른 반발을 이었습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "신돈은 전민변정도감의 판사를 직접 맡아",
+     "resolved": true,
+     "how": "기구가 한 일(땅·노비 환원)을 주어로 바꿈"
+    }
+   ],
+   "newFlaws": [],
+   "note": "",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 5,
+   "gradeWhy": "5 — 교과 밖 고려 임시 기구 이름 · 초성도 어려움",
+   "worth": 1,
+   "worthKind": "고유명사",
+   "worthWhy": "기구 이름 암기",
+   "blindAnswer": null,
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "전민변정도감",
+    "also": [
+     "田民辨整都監"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "전민변정도감": 1
+    },
+    "wikiSeen": {
+     "전민변정도감": "있음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n10021",
+   "status": "ready",
+   "changed": [
+    "question"
+   ],
+   "gptNote": "본문이 다섯 연이라는 단서로 좁히고 해설에는 맺음말까지 세면 여섯 연이 되는 까닭을 남겼습니다.",
+   "verdict": "fix",
+   "fixed": [
+    {
+     "field": "question",
+     "span": "남녀의 사랑을 노골적으로 노래해",
+     "resolved": true,
+     "how": "다섯 연 단서를 넣어 좁힘"
+    }
+   ],
+   "newFlaws": [
+    {
+     "field": "question",
+     "span": "다섯 연으로 이루어진 본문에 남녀의 사랑을 노골적으로 담아 조선 사대부에게 배척당한 《악장가사》 속 고려 가요는 무엇일까요?",
+     "why": "쌍화점도 악장가사 속 남녀상열지사 — 연 수 단서만이 가름(두 번째로 같은 이웃 답)",
+     "kind": "unique"
+    }
+   ],
+   "note": "쌍화점 등과 구별은 다섯 연 단서에 기댐 · 쌍화점도 악장가사 속 남녀상열지사 — 연 수 단서만이 가름(두 번째로 같은 이웃 답)",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": true,
+   "grade": 5,
+   "gradeWhy": "5 — 고려가요 마니아 작품명 · 단서가 전문 세부 · 초성도 어려움",
+   "worth": 1,
+   "worthKind": "고유명사",
+   "worthWhy": "작품 이름 암기",
+   "blindAnswer": "쌍화점",
+   "blindClass": "wide",
+   "carried": "질문이 바뀌어 등급 · 알가치 · 블라인드 다시",
+   "add": null,
+   "answer": {
+    "main": "만전춘별사",
+    "also": [
+     "만전춘",
+     "滿殿春別詞"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "만전춘별사": 1,
+     "만전춘": 1
+    },
+    "wikiSeen": {
+     "만전춘별사": "없음",
+     "만전춘": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n10030",
+   "status": "ready",
+   "changed": [
+    "question"
+   ],
+   "gptNote": "발매 월을 질문에 넣어 같은 해에 발표된 다른 유랑가요와 구분했습니다.",
+   "verdict": "fix",
+   "fixed": [
+    {
+     "field": "hint",
+     "span": "이 곡과 〈대지의 항구〉는 백년설의 대표작으로",
+     "resolved": true,
+     "how": "질문에 1940년 8월을 넣음"
+    }
+   ],
+   "newFlaws": [
+    {
+     "field": "question",
+     "span": "백년설이 1940년 8월에 발표한 곡으로 떠돌이의 삶을 노래한 일제강점기 가요는 무엇일까요?",
+     "why": "나그네 설움도 백년설 1940년 곡 — 질문 단서로는 못 가름(두 번째로 같은 이웃 답)",
+     "kind": "unique"
+    }
+   ],
+   "note": "힌트 자체는 여전히 나그네 설움에도 맞음. 8월 단서가 구별을 맡음 · 나그네 설움도 백년설 1940년 곡 — 질문 단서로는 못 가름(두 번째로 같은 이웃 답)",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": true,
+   "grade": 4,
+   "gradeWhy": "4 — 세대 밖 일제강점기 가요 · 설명 → 이름",
+   "worth": 1,
+   "worthKind": "고유명사",
+   "worthWhy": "옛 가요 이름 암기",
+   "blindAnswer": "나그네 설움",
+   "blindClass": "wide",
+   "carried": "질문이 바뀌어 등급 · 알가치 · 블라인드 다시",
+   "add": null,
+   "answer": {
+    "main": "번지 없는 주막",
+    "also": [
+     "번지없는 주막"
+    ],
+    "spelling": "none",
+    "dictHits": {
+     "번지 없는 주막": 0,
+     "번지없는 주막": 0
+    },
+    "wikiSeen": {
+     "번지 없는 주막": "없음",
+     "번지없는 주막": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n10067",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "힌트에 나온 배우 소개를 되풀이하지 않고 대사가 낳은 패러디를 남겼습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "김환희는 이 대사가",
+     "resolved": true,
+     "how": "배우 문장을 뺌"
+    }
+   ],
+   "newFlaws": [],
+   "note": "",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 2,
+   "gradeWhy": "2 — 유명 영화 대사 · 단서에 뜻이 있음",
+   "worth": 1,
+   "worthKind": "일화",
+   "worthWhy": "유행어 세대 기억",
+   "blindAnswer": null,
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "뭣이 중헌디",
+    "also": [
+     "뭣이 중헌디!",
+     "뭣이 중한디"
+    ],
+    "spelling": "none",
+    "dictHits": {
+     "뭣이 중헌디": 0,
+     "뭣이 중헌디!": 0,
+     "뭣이 중한디": 0
+    },
+    "wikiSeen": {
+     "뭣이 중헌디": "없음",
+     "뭣이 중헌디!": "없음",
+     "뭣이 중한디": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n10069",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "발음 설명을 덜고 표현이 유행한 시기를 담았습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "그 잡채의 재미는",
+     "resolved": true,
+     "how": "유행 시기 사실로 바꿈"
+    }
+   ],
+   "newFlaws": [],
+   "note": "2021년은 quote의 '작년 말'에서 풀어 쓴 것, 힌트의 커뮤니티 사용과 약간 겹침",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 2,
+   "gradeWhy": "2 — 인터넷 유행어 · 발음 단서로 한 번 건넘",
+   "worth": 1,
+   "worthKind": "일화",
+   "worthWhy": "유행어 세대 기억",
+   "blindAnswer": null,
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "그 잡채",
+    "also": [
+     "그잡채"
+    ],
+    "spelling": "none",
+    "dictHits": {
+     "그 잡채": 0,
+     "그잡채": 0
+    },
+    "wikiSeen": {
+     "그 잡채": "없음",
+     "그잡채": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n10085",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "공연의 시청률과 곡 수를 덜고 노래를 선보인 무대를 소개했습니다.",
+   "verdict": "fix",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "테스형!을 선보인 공연 방송은",
+     "resolved": true,
+     "how": "노래를 주어로 바꿈"
+    }
+   ],
+   "newFlaws": [
+    {
+     "field": "explanation",
+     "span": "KBS 비대면 콘서트",
+     "why": "quote에는 '대한민국 어게인 나훈아'뿐이고 KBS · 비대면은 재료에 없음",
+     "kind": "outside"
+    }
+   ],
+   "note": "",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 2,
+   "gradeWhy": "2 — 최근 히트곡 · 소크라테스 단서",
+   "worth": 2,
+   "worthKind": "취미세부",
+   "worthWhy": "대중가요 상식",
+   "blindAnswer": null,
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "테스형!",
+    "also": [
+     "테스형"
+    ],
+    "spelling": "none",
+    "dictHits": {
+     "테스형!": 0,
+     "테스형": 0
+    },
+    "wikiSeen": {
+     "테스형!": "있음",
+     "테스형": "→테스형!"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n10087",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "17.3%가 최종회 전국 시청률임을 밝혔습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "전국 시청률은 17.3%를 기록했습니다.",
+     "resolved": true,
+     "how": "최종회 시청률임을 밝힘"
+    }
+   ],
+   "newFlaws": [],
+   "note": "",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 3,
+   "gradeWhy": "3 — 예능 프로 이름 · 설명→이름",
+   "worth": 1,
+   "worthKind": "고유명사",
+   "worthWhy": "프로 이름 암기",
+   "blindAnswer": null,
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "현역가왕",
+    "also": [
+     "MBN 현역가왕"
+    ],
+    "spelling": "none",
+    "dictHits": {
+     "현역가왕": 0,
+     "MBN 현역가왕": 0
+    },
+    "wikiSeen": {
+     "현역가왕": "있음",
+     "MBN 현역가왕": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n10143",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "독일의 별도 장비 이야기를 덜고 영국의 암호명과 사용 승인 시점을 이었습니다.",
+   "verdict": "fix",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "한편 독일도 비슷한 연구 끝에",
+     "resolved": true,
+     "how": "독일 문장 삭제, 암호명 · 승인 시점으로 맺음"
+    }
+   ],
+   "newFlaws": [
+    {
+     "field": "explanation",
+     "span": "1943년 7월에야 승인을 내렸습니다",
+     "why": "힌트가 이미 고모라 작전(1943년 7월) 승인을 말해 같은 사실이 두 칸에 나옴",
+     "kind": "repeat"
+    }
+   ],
+   "note": "",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 4,
+   "gradeWhy": "4 — 전문 용어 · 설명 → 이름 · 이름 낯선 편",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "레이더 교란 원리 개념",
+   "blindAnswer": null,
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "채프",
+    "also": [
+     "윈도",
+     "Window",
+     "chaff",
+     "알루미늄 박편",
+     "Düppel",
+     "뒤펠"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "채프": 1,
+     "윈도": 1,
+     "알루미늄 박편": 0,
+     "뒤펠": 0
+    },
+    "wikiSeen": {
+     "채프": "없음",
+     "윈도": "있음",
+     "알루미늄 박편": "없음",
+     "뒤펠": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n10168",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "대상이 불명확한 허락 이야기를 빼고 샘플 수를 한 자료가 제시한 수치로 밝혔습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "그룹이 허락을 구하는 과정에서",
+     "resolved": true,
+     "how": "샘플 수 사실로 교체"
+    }
+   ],
+   "newFlaws": [],
+   "note": "자료마다 수가 달라 '소개한 자료도 있습니다'로 한정됨",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 5,
+   "gradeWhy": "5 — 마이너 앨범 · 마니아 세부",
+   "worth": 1,
+   "worthKind": "고유명사",
+   "worthWhy": "앨범 이름 암기",
+   "blindAnswer": null,
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "신스 아이 레프트 유",
+    "also": [
+     "Since I Left You"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "신스 아이 레프트 유": 0
+    },
+    "wikiSeen": {
+     "신스 아이 레프트 유": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n10205",
+   "status": "ready",
+   "changed": [
+    "hint",
+    "explanation"
+   ],
+   "gptNote": "힌트는 가죽의 결을 짚고 해설은 발명가와 그가 개량한 공정을 소개합니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "페이턴트 레더를 만들던 보이든의",
+     "resolved": true,
+     "how": "발명가 소개 + 정답 중심"
+    },
+    {
+     "field": "hint",
+     "span": "오늘날에는 대개 플라스틱이나",
+     "resolved": true,
+     "how": "결 고운 가죽 단서로 교체"
+    }
+   ],
+   "newFlaws": [],
+   "note": "",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 4,
+   "gradeWhy": "4 — 소재 전문 용어 · 에나멜은 알아도 이름 낯섦",
+   "worth": 2,
+   "worthKind": "취미세부",
+   "worthWhy": "가죽 소재 이름",
+   "blindAnswer": null,
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": "패턴트 레더",
+   "answer": {
+    "main": "페이턴트 레더",
+    "also": [
+     "에나멜 가죽",
+     "페이턴트 가죽",
+     "patent leather",
+     "패턴트 레더"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "페이턴트 레더": 0,
+     "에나멜 가죽": 1,
+     "페이턴트 가죽": 0
+    },
+    "wikiSeen": {
+     "페이턴트 레더": "없음",
+     "에나멜 가죽": "없음",
+     "페이턴트 가죽": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n10207",
+   "status": "ready",
+   "changed": [
+    "question"
+   ],
+   "gptNote": "개별 물질이 바뀌는 반응에서 새 어항에 그 흐름을 정착시키는 과정으로 질문의 대상을 좁혔습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "question",
+     "span": "암모니아가 아질산염을 거쳐",
+     "resolved": true,
+     "how": "새 어항에 정착시키는 과정으로 좁힘"
+    }
+   ],
+   "newFlaws": [],
+   "note": "사이클링 = 수조 싸이클링(인정 답)",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": true,
+   "grade": 4,
+   "gradeWhy": "4 — 정의 → 이름 · 일반인이 용어를 못 떠올림",
+   "worth": 2,
+   "worthKind": "쓸모",
+   "worthWhy": "어항 키우는 사람에게 쓸모",
+   "blindAnswer": "사이클링",
+   "blindClass": "same",
+   "carried": "질문이 바뀌어 등급 · 알가치 · 블라인드 다시",
+   "add": null,
+   "answer": {
+    "main": "수조 질소 순환",
+    "also": [
+     "어항 질소 순환",
+     "aquarium cycling",
+     "수조 싸이클링"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "수조 질소 순환": 0,
+     "어항 질소 순환": 0,
+     "수조 싸이클링": 0
+    },
+    "wikiSeen": {
+     "수조 질소 순환": "없음",
+     "어항 질소 순환": "없음",
+     "수조 싸이클링": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n10242",
+   "status": "ready",
+   "changed": [
+    "question",
+    "explanation"
+   ],
+   "gptNote": "무대에 인물이 홀로 있다는 단서를 넣고 해설은 재료에 있는 암시 기능만 남겼습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "question",
+     "span": "다른 등장인물에게 말을 건네지 않고",
+     "resolved": true,
+     "how": "무대에 홀로 있는 인물로 바꿈"
+    },
+    {
+     "field": "explanation",
+     "span": "앞으로 일어날 일을 암시",
+     "resolved": true,
+     "how": "암시로 낮춤"
+    }
+   ],
+   "newFlaws": [],
+   "note": "방백이 이웃이나 질문의 \"홀로 있는 인물\" 이 독백으로 가름",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": true,
+   "grade": 2,
+   "gradeWhy": "2 — 국어 학교 용어 · 설명에서 이름으로 한 번 건넘",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "교과 문학 개념",
+   "blindAnswer": "방백",
+   "blindClass": "near",
+   "carried": "질문이 바뀌어 등급 · 알가치 · 블라인드 다시",
+   "add": null,
+   "answer": {
+    "main": "독백",
+    "also": [
+     "모놀로그",
+     "monologue"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "독백": 1,
+     "모놀로그": 1
+    },
+    "wikiSeen": {
+     "독백": "있음",
+     "모놀로그": "→독백"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n10244",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "재료에 근거가 없는 구분 기준을 빼고 재료가 제시한 갈래를 남겼습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "무엇을 어떻게 보여 주느냐에 따라",
+     "resolved": true,
+     "how": "삭제"
+    }
+   ],
+   "newFlaws": [],
+   "note": "",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 1,
+   "gradeWhy": "1 — 누구나 아는 말 · 단서가 곧 정답",
+   "worth": 2,
+   "worthKind": "상식",
+   "worthWhy": "기본 상식 · 남는 게 적음",
+   "blindAnswer": null,
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "연극",
+    "also": [
+     "극",
+     "演劇"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "연극": 1,
+     "극": 5
+    },
+    "wikiSeen": {
+     "연극": "있음",
+     "극": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n10245",
+   "status": "ready",
+   "changed": [
+    "question",
+    "hint"
+   ],
+   "gptNote": "문학의 갈래를 묻고 힌트의 지시 범위를 인용문에 맞췄습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "hint",
+     "span": "조명이나 무대 효과",
+     "resolved": true,
+     "how": "동작이나 무대 효과로 맞춤"
+    },
+    {
+     "field": "question",
+     "span": "대본",
+     "resolved": true,
+     "how": "문학의 한 갈래로 바꿈"
+    }
+   ],
+   "newFlaws": [],
+   "note": "",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": true,
+   "grade": 3,
+   "gradeWhy": "3 — 문학 갈래 학교 용어 · 설명 → 이름",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "교과 문학 개념",
+   "blindAnswer": "희곡",
+   "blindClass": "match",
+   "carried": "질문이 바뀌어 등급 · 알가치 · 블라인드 다시",
+   "add": null,
+   "answer": {
+    "main": "희곡",
+    "also": [
+     "戱曲"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "희곡": 1
+    },
+    "wikiSeen": {
+     "희곡": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n10246",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "개정한 사람이 리스트임을 밝혔습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "라 캄파넬라의 개정본에는",
+     "resolved": true,
+     "how": "리스트가 고쳐 쓴으로 주체 밝힘"
+    }
+   ],
+   "newFlaws": [],
+   "note": "리스트가 개정했다는 말은 quote 밖이나 널리 알려진 사실",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 3,
+   "gradeWhy": "3 — 곡명 설명 → 이름 · 파가니니 연결",
+   "worth": 1,
+   "worthKind": "고유명사",
+   "worthWhy": "곡 이름 떠올리기",
+   "blindAnswer": null,
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "라 캄파넬라",
+    "also": [
+     "La Campanella",
+     "작은 종"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "라 캄파넬라": 0,
+     "작은 종": 0
+    },
+    "wikiSeen": {
+     "라 캄파넬라": "없음",
+     "작은 종": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n10261",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "머리가 하얗게 센 사람이 천자문을 지은 사람이라는 점을 밝혔습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "이 글을 하룻밤에 짓고",
+     "resolved": true,
+     "how": "지은이로 주체 밝힘"
+    }
+   ],
+   "newFlaws": [],
+   "note": "",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 2,
+   "gradeWhy": "2 — 천자문은 아는 이름 · 천지현황 단서로 한 번 건넘",
+   "worth": 3,
+   "worthKind": "상식",
+   "worthWhy": "한문 교양 상식",
+   "blindAnswer": null,
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "천자문",
+    "also": [
+     "千字文"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "천자문": 1
+    },
+    "wikiSeen": {
+     "천자문": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n10262",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "책의 편찬사 대신 맹자의 성장기에 얽힌 일화를 전승으로 밝혔습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "맹자의 이름을 딴 책 《맹자》는",
+     "resolved": true,
+     "how": "맹자 본인 일화로 바꿈"
+    }
+   ],
+   "newFlaws": [],
+   "note": "설을 전승 · 견해로 한정함",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 2,
+   "gradeWhy": "2 — 성선설 단서 · 맹자는 교과 상식",
+   "worth": 3,
+   "worthKind": "상식",
+   "worthWhy": "기본 교양 인물",
+   "blindAnswer": null,
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "맹자",
+    "also": [
+     "孟子"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "맹자": 4
+    },
+    "wikiSeen": {
+     "맹자": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n10265",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "서예의 글씨체라는 맥락에서 해서의 특징과 유래를 이었습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "서예에 쓰이는 해서체는",
+     "resolved": true,
+     "how": "서예의 글씨체로 이음"
+    }
+   ],
+   "newFlaws": [],
+   "note": "",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 1,
+   "gradeWhy": "1 — 붓글씨 단서가 곧 답 · 일상어",
+   "worth": 2,
+   "worthKind": "상식",
+   "worthWhy": "기본 낱말 확인",
+   "blindAnswer": null,
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "서예",
+    "also": [
+     "붓글씨",
+     "書藝"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "서예": 3,
+     "붓글씨": 1
+    },
+    "wikiSeen": {
+     "서예": "있음",
+     "붓글씨": "→서예"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n10266",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "힌트와 겹치는 글자 모양 설명을 덜고 처음 만든 사람과 때를 남겼습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "전통적인 영문 이탤릭체는",
+     "resolved": true,
+     "how": "삭제"
+    }
+   ],
+   "newFlaws": [],
+   "note": "",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 2,
+   "gradeWhy": "2 — 이탤릭체 일상 용어 · 설명 → 이름 한 번",
+   "worth": 3,
+   "worthKind": "상식",
+   "worthWhy": "글자체 일상 용어",
+   "blindAnswer": null,
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "이탤릭체",
+    "also": [
+     "기울임꼴",
+     "이탤릭",
+     "italic"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "이탤릭체": 1,
+     "기울임꼴": 0,
+     "이탤릭": 1
+    },
+    "wikiSeen": {
+     "이탤릭체": "있음",
+     "기울임꼴": "있음",
+     "이탤릭": "있음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n10287",
+   "status": "ready",
+   "changed": [
+    "question"
+   ],
+   "gptNote": "활강보다 방향 전환이 많다는 단서를 넣어 두 종목을 구분했습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "question",
+     "span": "기문을 넓게 배치해",
+     "resolved": true,
+     "how": "활강보다 방향 전환 많다는 단서 추가"
+    }
+   ],
+   "newFlaws": [],
+   "note": "슬라롬이 이웃이나 \"활강보다 방향 자주 · 대회전보다 빠른\" 이 슈퍼대회전으로 가름",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": true,
+   "grade": 4,
+   "gradeWhy": "4 — 스키 종목 세부 · 단서가 모호해 이름 떠올리기 어려움",
+   "worth": 2,
+   "worthKind": "취미세부",
+   "worthWhy": "스포츠 종목 세부",
+   "blindAnswer": "슬라롬",
+   "blindClass": "near",
+   "carried": "질문이 바뀌어 등급 · 알가치 · 블라인드 다시",
+   "add": null,
+   "answer": {
+    "main": "슈퍼대회전",
+    "also": [
+     "슈퍼 대회전",
+     "슈퍼G",
+     "슈퍼-G",
+     "Super-G",
+     "Super giant slalom"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "슈퍼대회전": 0,
+     "슈퍼 대회전": 0,
+     "슈퍼G": 0,
+     "슈퍼-G": 0
+    },
+    "wikiSeen": {
+     "슈퍼대회전": "없음",
+     "슈퍼 대회전": "없음",
+     "슈퍼G": "없음",
+     "슈퍼-G": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n10289",
+   "status": "ready",
+   "changed": [
+    "question"
+   ],
+   "gptNote": "공중에서 도는 횟수를 세 바퀴 반으로 명확히 했습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "question",
+     "span": "기본 점프의 세 바퀴 변형",
+     "resolved": true,
+     "how": "풀어 씀"
+    }
+   ],
+   "newFlaws": [],
+   "note": "",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": true,
+   "grade": 2,
+   "gradeWhy": "2 — 세 바퀴 반 단서로 한 번 건너면 트리플 악셀",
+   "worth": 2,
+   "worthKind": "취미세부",
+   "worthWhy": "피겨 기술 이름",
+   "blindAnswer": "트리플 악셀",
+   "blindClass": "match",
+   "carried": "질문이 바뀌어 등급 · 알가치 · 블라인드 다시",
+   "add": null,
+   "answer": {
+    "main": "트리플 악셀",
+    "also": [
+     "3회전 반 점프",
+     "트리플 액셀",
+     "Triple Axel"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "트리플 악셀": 0,
+     "3회전 반 점프": 0,
+     "트리플 액셀": 0
+    },
+    "wikiSeen": {
+     "트리플 악셀": "→악셀 점프",
+     "3회전 반 점프": "없음",
+     "트리플 액셀": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n10302",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "제작자의 동기를 추정한 부분을 빼고 난도를 올리는 사례만 남겼습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "두 번째 도전을 새롭게 느끼도록",
+     "resolved": true,
+     "how": "삭제"
+    }
+   ],
+   "newFlaws": [],
+   "note": "",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 3,
+   "gradeWhy": "3 — 게이머는 앎 · 일반인은 이름 못 떠올림",
+   "worth": 2,
+   "worthKind": "취미세부",
+   "worthWhy": "게임 용어 세부",
+   "blindAnswer": null,
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "뉴 게임 플러스",
+    "also": [
+     "New Game Plus",
+     "NG+",
+     "뉴게임플러스",
+     "2회차 모드"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "뉴 게임 플러스": 0,
+     "뉴게임플러스": 0,
+     "2회차 모드": 0
+    },
+    "wikiSeen": {
+     "뉴 게임 플러스": "없음",
+     "뉴게임플러스": "없음",
+     "2회차 모드": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n10323",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "힌트의 손짓 설명과 겹치던 대목을 판정이 바뀌는 기준으로 바꿨습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "이 손짓을 따라 하며",
+     "resolved": true,
+     "how": "문장을 판정 기준으로 교체"
+    }
+   ],
+   "newFlaws": [],
+   "note": "",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 4,
+   "gradeWhy": "4 — VAR 세부 절차 이름 · 일반인은 못 떠올림",
+   "worth": 2,
+   "worthKind": "취미세부",
+   "worthWhy": "축구 규칙 세부",
+   "blindAnswer": null,
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "온필드 리뷰",
+    "also": [
+     "OFR",
+     "on-field review",
+     "주심 직접 영상 확인"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "온필드 리뷰": 0,
+     "주심 직접 영상 확인": 0
+    },
+    "wikiSeen": {
+     "온필드 리뷰": "없음",
+     "주심 직접 영상 확인": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n10329",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "편찬자 이름을 재료 표기인 ‘진원정’으로 고쳤습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "진원량",
+     "resolved": true,
+     "how": "진원정으로 고침"
+    }
+   ],
+   "newFlaws": [],
+   "note": "",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 5,
+   "gradeWhy": "5 — 중국 바둑 격언집 이름 · 애호가 영역",
+   "worth": 1,
+   "worthKind": "고유명사",
+   "worthWhy": "고전 이름 암기",
+   "blindAnswer": null,
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "위기십결",
+    "also": [
+     "圍棋十訣",
+     "위기 십결",
+     "바둑 십결",
+     "围棋十诀"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "위기십결": 1,
+     "위기 십결": 1,
+     "바둑 십결": 0
+    },
+    "wikiSeen": {
+     "위기십결": "있음",
+     "위기 십결": "없음",
+     "바둑 십결": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n10350",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "연봉 조정 이야기를 빼고 이 권리를 명시한 단체협약을 짚었습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "같은 협약은 일정 경력을 채운 선수의 연봉 조정 제도를",
+     "resolved": true,
+     "how": "삭제, 제19조 명시로 맺음"
+    }
+   ],
+   "newFlaws": [],
+   "note": "",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 5,
+   "gradeWhy": "5 — MLB 단체협약 세부 · 숫자 · 마니아 영역",
+   "worth": 2,
+   "worthKind": "취미세부",
+   "worthWhy": "MLB 권리 세부",
+   "blindAnswer": null,
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": "10-5 룰",
+   "answer": {
+    "main": "텐 앤 파이브 권리",
+    "also": [
+     "10-and-5 rights",
+     "10 and 5 rights",
+     "10-and-5",
+     "텐 앤 파이브",
+     "10-5 룰"
+    ],
+    "spelling": "none",
+    "dictHits": {
+     "텐 앤 파이브 권리": 0,
+     "텐 앤 파이브": 0
+    },
+    "wikiSeen": {
+     "텐 앤 파이브 권리": "없음",
+     "텐 앤 파이브": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n10366",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "다른 곤충에는 없다는 뜻을 빼고 곤충 가운데 드문 특징으로 표현했습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "hint",
+     "span": "다른 곤충과 달리",
+     "resolved": true,
+     "how": "곤충 가운데 드물게로 낮춤"
+    }
+   ],
+   "newFlaws": [],
+   "note": "",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 1,
+   "gradeWhy": "1 — 개미지옥은 누구나 앎 · 단서가 곧바로 이어짐",
+   "worth": 3,
+   "worthKind": "상식",
+   "worthWhy": "일상 속 곤충 상식",
+   "blindAnswer": null,
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "개미지옥",
+    "also": [
+     "개미귀신",
+     "명주잠자리 애벌레",
+     "antlion"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "개미지옥": 1,
+     "개미귀신": 1,
+     "명주잠자리 애벌레": 0
+    },
+    "wikiSeen": {
+     "개미지옥": "없음",
+     "개미귀신": "→명주잠자리과",
+     "명주잠자리 애벌레": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n10407",
+   "status": "ready",
+   "changed": [
+    "hint",
+    "explanation"
+   ],
+   "gptNote": "출시 연도를 서서 타는 형태로 한정하고 해설에서 수상 오토바이 구상의 발전을 설명했습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "hint",
+     "span": "이런 수상 오토바이는 1973년에",
+     "resolved": true,
+     "how": "서서 타는 기종으로 한정"
+    },
+    {
+     "field": "explanation",
+     "span": "제트스키가 상품명으로 익숙해지기 전인",
+     "resolved": true,
+     "how": "제트스키로 대표되는 수상 오토바이 구상으로 바꿈"
+    }
+   ],
+   "newFlaws": [],
+   "note": "",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 2,
+   "gradeWhy": "2 — 제트스키 이름은 앎 · 설명→이름",
+   "worth": 3,
+   "worthKind": "유래",
+   "worthWhy": "상표 유래 상식",
+   "blindAnswer": null,
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "제트스키",
+    "also": [
+     "Jet Ski",
+     "제트 스키",
+     "개인용 수상 오토바이"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "제트스키": 1,
+     "제트 스키": 1,
+     "개인용 수상 오토바이": 0
+    },
+    "wikiSeen": {
+     "제트스키": "없음",
+     "제트 스키": "있음",
+     "개인용 수상 오토바이": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n10426",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "에버 기븐호 좌초와 그 결과를 한 사건으로 이었습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "에버 기븐호가 좌초해",
+     "resolved": true,
+     "how": "한 사건으로 맺음"
+    }
+   ],
+   "newFlaws": [],
+   "note": "",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 2,
+   "gradeWhy": "2 — 운하 이름 · 설명→이름",
+   "worth": 3,
+   "worthKind": "상식",
+   "worthWhy": "세계 지리 상식",
+   "blindAnswer": null,
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "수에즈 운하",
+    "also": [
+     "수에즈운하",
+     "Suez Canal"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "수에즈 운하": 1,
+     "수에즈운하": 1
+    },
+    "wikiSeen": {
+     "수에즈 운하": "없음",
+     "수에즈운하": "→수에즈 운하"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n10428",
+   "status": "ready",
+   "changed": [
+    "question"
+   ],
+   "gptNote": "두 강 유역의 여러 고대 사회를 아우르는 문명 이름을 묻도록 바꿨습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "question",
+     "span": "수메르의 도시들이 자라난",
+     "resolved": true,
+     "how": "수메르 낱말을 빼고 여러 사회를 아우르는 문명으로"
+    }
+   ],
+   "newFlaws": [],
+   "note": "",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": true,
+   "grade": 2,
+   "gradeWhy": "2 — 학교 세계사 상식 · 티그리스 · 유프라테스 단서가 곧바로",
+   "worth": 3,
+   "worthKind": "상식",
+   "worthWhy": "세계사 기본 상식",
+   "blindAnswer": "메소포타미아 문명",
+   "blindClass": "match",
+   "carried": "질문이 바뀌어 등급 · 알가치 · 블라인드 다시",
+   "add": null,
+   "answer": {
+    "main": "메소포타미아 문명",
+    "also": [
+     "메소포타미아",
+     "Mesopotamia"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "메소포타미아 문명": 1,
+     "메소포타미아": 1
+    },
+    "wikiSeen": {
+     "메소포타미아 문명": "→메소포타미아",
+     "메소포타미아": "있음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n10444",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "최초 개통의 범위를 핀란드로 한정했습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "2+1 도로는 핀란드에서 1991년에 처음",
+     "resolved": true,
+     "how": "핀란드의 첫 2+1 도로로 한정"
+    }
+   ],
+   "newFlaws": [],
+   "note": "",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 5,
+   "gradeWhy": "5 — 교통 설계 마니아 용어",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "교통 설계 개념",
+   "blindAnswer": null,
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "2+1 도로",
+    "also": [
+     "2플러스1 도로",
+     "2+1 road",
+     "와이드 싱글 2+1 도로"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "2+1 도로": 0,
+     "2플러스1 도로": 0,
+     "와이드 싱글 2+1 도로": 0
+    },
+    "wikiSeen": {
+     "2+1 도로": "없음",
+     "2플러스1 도로": "없음",
+     "와이드 싱글 2+1 도로": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n10445",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "재료에 없는 일반론을 덜고 시공을 잘못했을 때의 한계를 남겼습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "차로의 수를 줄이는 방식에 따라",
+     "resolved": true,
+     "how": "삭제, story3만 남김"
+    }
+   ],
+   "newFlaws": [],
+   "note": "",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 4,
+   "gradeWhy": "4 — 교통 전문 용어 · 설명→이름",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "도시 교통 개념",
+   "blindAnswer": null,
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "로드 다이어트",
+    "also": [
+     "차로 감축",
+     "도로 다이어트",
+     "road diet",
+     "lane reduction"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "로드 다이어트": 0,
+     "차로 감축": 0,
+     "도로 다이어트": 0
+    },
+    "wikiSeen": {
+     "로드 다이어트": "없음",
+     "차로 감축": "없음",
+     "도로 다이어트": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n9525",
+   "status": "need",
+   "verdict": "need",
+   "reason": "gpt 가 need 로 돌려보냄 — 배후습지 자체에서 물이 어떻게 고이거나 빠지는지 설명할 재료가 필요합니다. 남은 형성 과정은 질문과 힌트에 이미 나와 있습니다."
+  },
+  {
+   "key": "n9530",
+   "status": "need",
+   "verdict": "need",
+   "reason": "gpt 가 need 로 돌려보냄 — 친서 발송 뒤 국가재건최고회의가 한 일이나 의장 교체가 기구에 미친 영향을 설명할 재료가 필요합니다."
+  },
+  {
+   "key": "n9622",
+   "status": "need",
+   "verdict": "need",
+   "reason": "gpt 가 need 로 돌려보냄 — 별칭·도시의 역사적 순서·의회 소재지 외에 해설에 쓸 케이프타운의 사실이 필요합니다."
+  },
+  {
+   "key": "n9701",
+   "status": "need",
+   "verdict": "need",
+   "reason": "gpt 가 need 로 돌려보냄 — 바센지가 내는 소리나 사냥에서 맡는 역할처럼 질문과 힌트에 없는 사실을 뒷받침할 인용문이 필요합니다."
+  },
+  {
+   "key": "n9709",
+   "status": "ready",
+   "changed": [
+    "question"
+   ],
+   "gptNote": "빛깔 자체를 질문에서 제시하지 않고 옷 색에 붙은 이름을 물었습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "question",
+     "span": "입는 붉은 옷의 빛깔",
+     "resolved": true,
+     "how": "붉은 옷을 빼고 상징하는 색으로"
+    }
+   ],
+   "newFlaws": [],
+   "note": "진홍색 · 카디널 레드 · 붉은색이 인정 답에 걸림",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": true,
+   "grade": 4,
+   "gradeWhy": "4 — 이름을 질문 꼴로 떠올리기 어려움 · 교양 밖 세부",
+   "worth": 2,
+   "worthKind": "유래",
+   "worthWhy": "색 상징의 유래",
+   "blindAnswer": "진홍색",
+   "blindClass": "miss",
+   "carried": "질문이 바뀌어 등급 · 알가치 · 블라인드 다시",
+   "add": null,
+   "answer": {
+    "main": "추기경의 진홍색",
+    "also": [
+     "추기경의 붉은색",
+     "추기경 붉은 옷",
+     "홍의",
+     "Cardinal red"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "추기경의 진홍색": 0,
+     "추기경의 붉은색": 0,
+     "추기경 붉은 옷": 0,
+     "홍의": 2
+    },
+    "wikiSeen": {
+     "추기경의 진홍색": "없음",
+     "추기경의 붉은색": "없음",
+     "추기경 붉은 옷": "없음",
+     "홍의": "→붉은 셔츠"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n9821",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "힌트의 1924년 이야기와 겹치던 대목을 덜고 올림픽 본대회 첫 득점을 남겼습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "1924년 아르헨티나의 세사레오 온사리가",
+     "resolved": true,
+     "how": "2012년 올림픽 첫 득점으로 교체"
+    }
+   ],
+   "newFlaws": [],
+   "note": "",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 4,
+   "gradeWhy": "4 — 축구 마니아 용어",
+   "worth": 2,
+   "worthKind": "취미세부",
+   "worthWhy": "축구 용어 · 유래 있음",
+   "blindAnswer": null,
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "올림피코 골",
+    "also": [
+     "올림픽 골",
+     "Olympic goal",
+     "Olimpico goal",
+     "Gol Olímpico",
+     "골 올림피코",
+     "올림피코"
+    ],
+    "spelling": "none",
+    "dictHits": {
+     "올림피코 골": 0,
+     "올림픽 골": 0,
+     "골 올림피코": 0,
+     "올림피코": 0
+    },
+    "wikiSeen": {
+     "올림피코 골": "없음",
+     "올림픽 골": "없음",
+     "골 올림피코": "없음",
+     "올림피코": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n9041",
+   "status": "need",
+   "verdict": "need",
+   "reason": "gpt 가 need 로 돌려보냄 — 계약 기간과 연습생 비용 외에 계약서 자체를 설명할 확인된 사실이 필요합니다. 동방신기 분쟁 인용문으로는 계약서와의 관계를 확인할 수 없습니다."
+  },
+  {
+   "key": "n9625",
+   "status": "ready",
+   "changed": [
+    "question"
+   ],
+   "gptNote": "확인되지 않은 표어를 빼고 주도라는 사실로 물었습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "question",
+     "span": "모든 것의 시작",
+     "resolved": true,
+     "how": "확인 안 된 표어 삭제, 주도로 물음"
+    }
+   ],
+   "newFlaws": [],
+   "note": "",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": true,
+   "grade": 3,
+   "gradeWhy": "3 — 외국 지명 · 주도 이름 떠올리기",
+   "worth": 2,
+   "worthKind": "상식",
+   "worthWhy": "지리 세부",
+   "blindAnswer": "우수아이아",
+   "blindClass": "match",
+   "carried": "질문이 바뀌어 등급 · 알가치 · 블라인드 다시",
+   "add": null,
+   "answer": {
+    "main": "우수아이아",
+    "also": [
+     "Ushuaia",
+     "세계의 끝",
+     "Fin del Mundo",
+     "세상의 끝"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "우수아이아": 0,
+     "세계의 끝": 0,
+     "세상의 끝": 0
+    },
+    "wikiSeen": {
+     "우수아이아": "있음",
+     "세계의 끝": "있음",
+     "세상의 끝": "→세계의 끝"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n9641",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "확인되지 않은 이름 유래를 덜고 동방 정교회가 이 번역을 계속 쓰는 까닭을 담았습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "72명이 참여했다는 이야기",
+     "resolved": true,
+     "how": "확인된 동방 정교회 줄로 교체"
+    }
+   ],
+   "newFlaws": [],
+   "note": "",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 4,
+   "gradeWhy": "4 — 성경 번역본 이름 · 설명→이름",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "성경 교양",
+   "blindAnswer": null,
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "칠십인역",
+    "also": [
+     "70인역",
+     "셉투아진트",
+     "Septuagint",
+     "LXX"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "칠십인역": 0,
+     "70인역": 0,
+     "셉투아진트": 0
+    },
+    "wikiSeen": {
+     "칠십인역": "→70인역",
+     "70인역": "있음",
+     "셉투아진트": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n9925",
+   "status": "need",
+   "verdict": "need",
+   "reason": "gpt 가 need 로 돌려보냄 — 확인되지 않은 니체 인용문을 대체할 사례가 필요합니다. 나머지 줄은 의미와 가치, 지식을 다루는 질문과 힌트에 이미 쓰였습니다."
+  },
+  {
+   "key": "n9985",
+   "status": "need",
+   "verdict": "need",
+   "reason": "gpt 가 need 로 돌려보냄 — 코메트 사례를 대체할 확인된 사용 사례가 필요합니다. 나머지 줄은 질문의 비상 발전이나 힌트의 펌프 연결과 겹칩니다."
+  },
+  {
+   "key": "n9645",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "동방 정교회의 선택 이유를 유지하고 정답과 겹치는 글자를 피했습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "hint",
+     "span": "니케아 신경",
+     "resolved": true,
+     "how": "신앙고백문으로 바꿔 '신경' 조각 제거"
+    }
+   ],
+   "newFlaws": [],
+   "note": "",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 3,
+   "gradeWhy": "3 — 교회 용어 · 설명 → 이름 떠올리기",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "종교 교양 개념",
+   "blindAnswer": null,
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "사도신경",
+    "also": [
+     "사도신조",
+     "Apostles' Creed",
+     "Symbolum Apostolicum"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "사도신경": 1,
+     "사도신조": 0
+    },
+    "wikiSeen": {
+     "사도신경": "있음",
+     "사도신조": "→사도신경"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n9724",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "1988년 첫 도입 사실을 유지하고 협회 이름을 재료에 맞게 적었습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "hint",
+     "span": "합성수지 업계 단체",
+     "resolved": true,
+     "how": "플라스틱산업협회로 바꿔 '수지' 제거"
+    }
+   ],
+   "newFlaws": [],
+   "note": "",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 3,
+   "gradeWhy": "3 — 일상 표시지만 정식 이름 낯섦",
+   "worth": 3,
+   "worthKind": "쓸모",
+   "worthWhy": "분리배출에 쓰이는 표시",
+   "blindAnswer": null,
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "수지 식별 코드",
+    "also": [
+     "Resin identification code",
+     "RIC",
+     "플라스틱 재질 표시",
+     "재질 분류 번호"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "수지 식별 코드": 0,
+     "플라스틱 재질 표시": 0,
+     "재질 분류 번호": 0
+    },
+    "wikiSeen": {
+     "수지 식별 코드": "있음",
+     "플라스틱 재질 표시": "없음",
+     "재질 분류 번호": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n9882",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "이야기를 세는 표현을 바꿔 정답과 겹치는 글자를 피했습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "hint",
+     "span": "한 권에 여덟 편의 이야기",
+     "resolved": true,
+     "how": "여덟 개 이야기로 바꿔 '편의' 제거"
+    }
+   ],
+   "newFlaws": [],
+   "note": "",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 2,
+   "gradeWhy": "2 — 유명 베스트셀러 · 설명→이름",
+   "worth": 1,
+   "worthKind": "고유명사",
+   "worthWhy": "소설 이름 떠올리기",
+   "blindAnswer": null,
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "불편한 편의점",
+    "also": [],
+    "spelling": "none",
+    "dictHits": {
+     "불편한 편의점": 0
+    },
+    "wikiSeen": {
+     "불편한 편의점": "있음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n9361",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "정답과 겹치는 분류명을 빼고 북극이라는 서식지를 단서로 남겼습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "hint",
+     "span": "이빨 있는 고래",
+     "resolved": true,
+     "how": "북극 서식으로 교체"
+    }
+   ],
+   "newFlaws": [],
+   "note": "",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 2,
+   "gradeWhy": "2 — 외뿔 단서에서 이름 한 번 건넘",
+   "worth": 3,
+   "worthKind": "상식",
+   "worthWhy": "유니콘 뿔 유래 동물 상식",
+   "blindAnswer": null,
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "일각고래",
+    "also": [
+     "narwhal",
+     "외뿔고래"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "일각고래": 0,
+     "외뿔고래": 0
+    },
+    "wikiSeen": {
+     "일각고래": "→외뿔고래",
+     "외뿔고래": "있음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n10064",
+   "status": "ready",
+   "changed": [
+    "hint",
+    "explanation"
+   ],
+   "gptNote": "확인되지 않은 약 이름과 처방 수를 빼고 약재 등급과 책의 분량을 담았습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "explanation",
+     "span": "2천8백여 가지였던 처방",
+     "resolved": true,
+     "how": "확인된 줄(85권 30책)로 교체"
+    },
+    {
+     "field": "hint",
+     "span": "중국과 약재 이름이",
+     "resolved": true,
+     "how": "상품·중품·하품 등급으로 교체"
+    }
+   ],
+   "newFlaws": [],
+   "note": "",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": false,
+   "grade": 4,
+   "gradeWhy": "4 — 의서 이름 · 교과 세부",
+   "worth": 1,
+   "worthKind": "고유명사",
+   "worthWhy": "책 이름 암기",
+   "blindAnswer": null,
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김",
+   "add": null,
+   "answer": {
+    "main": "향약집성방",
+    "also": [
+     "鄕藥集成方"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "향약집성방": 1
+    },
+    "wikiSeen": {
+     "향약집성방": "있음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  },
+  {
+   "key": "n10124",
+   "status": "ready",
+   "changed": [
+    "question"
+   ],
+   "gptNote": "판정에서 확인된 1925년 말과 일곱 협정에 라인란트 조항을 더해 질문을 좁혔습니다.",
+   "verdict": "ok",
+   "fixed": [
+    {
+     "field": "question",
+     "span": "1925년 10월 ... 스위스",
+     "resolved": true,
+     "how": "1925년 말 · 일곱 협정 · 라인란트로 낮춤"
+    }
+   ],
+   "newFlaws": [],
+   "note": "",
+   "unchangedCheck": "changed 밖 칸 그대로(기계)",
+   "again": false,
+   "questionChanged": true,
+   "grade": 4,
+   "gradeWhy": "4 — 서양사 조약 이름 · 설명 → 이름 · R2 로 올림",
+   "worth": 1,
+   "worthKind": "고유명사",
+   "worthWhy": "조약 이름 암기",
+   "blindAnswer": "로카르노 조약",
+   "blindClass": "match",
+   "carried": "질문이 바뀌어 등급 · 알가치 · 블라인드 다시",
+   "add": null,
+   "answer": {
+    "main": "로카르노 조약",
+    "also": [
+     "로카르노 협정",
+     "Locarno Pact",
+     "Locarno Treaties"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "로카르노 조약": 1,
+     "로카르노 협정": 0
+    },
+    "wikiSeen": {
+     "로카르노 조약": "있음",
+     "로카르노 협정": "→로카르노 조약"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   }
+  }
+ ]
+}
