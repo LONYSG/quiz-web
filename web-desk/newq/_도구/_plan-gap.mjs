@@ -43,17 +43,19 @@ for (const c of [...cells].sort((a, b) => (b.q - b.k) - (a.q - a.k))) { if (rest
 const used = new Set();
 // --skip <앞 계획.json>[,…] : 앞 묶음이 이미 판 소분류(아직 DB 에 안 실려 모자람 수에 안 잡힌다)는 뒤로 돌린다
 const si = process.argv.indexOf('--skip');
-if (si > 0) for (const f of process.argv[si + 1].split(',')) for (const p of JSON.parse(readFileSync(new URL(f, import.meta.url), 'utf8'))) p.subs.forEach((k) => used.add(k));
+if (si > 0) for (const f of process.argv[si + 1].split(',')) for (const p of JSON.parse(readFileSync(new URL(f, import.meta.url), 'utf8'))) p.subs.forEach((k) => used.add(k + '|' + p.grade));
+// ★ 12-08: 앞 계획이 판 것은 (소분류, 등급) 짝으로 본다 — 소분류만 보면 한국처럼 소분류를 한 번씩 다 판 분야가 같은 두 칸만 되풀이했다. 이번 계획 안에서는 한 소분류 한 번(후보 파일의 열쇠가 소분류 이름)
+const inPlan = new Set();
 const plan = [];
 for (const c of [...cells].sort((a, b) => b.gap - a.gap)) {
   for (let j = 0; j < c.k; j++) {
     const subs = [...maj.get(c.g).subs].filter(([, S]) => S.n >= 8) // 아주 작은 칸(문항 8개 미만)은 목표 % 가 뜻이 없다
       .map(([k, S]) => ({ k, mid: S.mid, gap: need(S.g[c.grade], S.n, c.grade), have: S.g[c.grade], n: S.n }))
-      .sort((a, b) => (used.has(a.k) - used.has(b.k)) || (b.gap - a.gap) || (b.n - a.n));
+      .sort((a, b) => (inPlan.has(a.k) - inPlan.has(b.k)) || (used.has(a.k + '|' + c.grade) - used.has(b.k + '|' + c.grade)) || (b.gap - a.gap) || (b.n - a.n));
     const pick = [subs[0]];
-    const second = subs.find((s) => s !== subs[0] && s.mid !== subs[0].mid && !used.has(s.k)) || subs[1];
+    const second = subs.find((s) => s !== subs[0] && s.mid !== subs[0].mid && !inPlan.has(s.k) && !used.has(s.k + '|' + c.grade)) || subs.find((s) => s !== subs[0] && !inPlan.has(s.k)) || subs[1];
     if (second) pick.push(second);
-    pick.forEach((s) => used.add(s.k));
+    pick.forEach((s) => { inPlan.add(s.k); used.add(s.k + '|' + c.grade); });
     plan.push({ nn: String(FROM + plan.length), lane: c.grade === 1 ? 'easy' : 'hard', grade: c.grade, subs: pick.map((s) => s.k),
       why: `${c.g} 등급${c.grade} 모자람 ${c.gap} · ` + pick.map((s) => `${s.k.split(' > ')[2]} ${s.have}/${s.n}`).join(' · ') });
   }
