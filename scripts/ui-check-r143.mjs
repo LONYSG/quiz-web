@@ -719,6 +719,8 @@ export async function catalogFlow(ctx, { env = 'all', engine = 'both' }) {
           const r = await rig(ctx, { kind: 'liar', n: 4, engine: eng, env: en, tag: 'cl' });
           await goScene(ctx, r, 'liar-me');
           await measure(r.P, 'liar-me');
+          // ★★★ R146 — "내 차례! 설명하세요" 가운데 알림(1.5초 · 그대로 두기로 함 — 찬종 12-08)이 사라진 뒤 누른다(낮은 화면에서 그 알림이 둘째 칸 위에 떠 알림이 눌렸다)
+          await sleep(1900);
           await r.P.tap('.liar-cell:not(.mine)');
           await r.P.waitFor("document.querySelector('[data-liar-pop]') !== null", 4000);
           await sleep(300);

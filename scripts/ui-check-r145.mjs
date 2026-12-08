@@ -505,7 +505,7 @@ export const BREAK_JS = `JSON.stringify((() => {
 // ★★★ R146 0부 — 훑기 장면 열쇠(방 단계 · 캐치 단계 · 라이어 단계 · 내 차례 · 미니게임 단계 · 혼자 하기 단계)
 export const SWEEP_KEY_JS = "(() => { const r = document.querySelector('.room'); const q = document.querySelector('[data-solo-q]'); const l = document.querySelector('[data-liar-phase]'); const mg = document.querySelector('.mg-card'); return [r ? r.dataset.state : 'noroom', r ? (r.dataset.drawPhase || '') : '', l ? l.dataset.liarPhase : '', document.querySelector('[data-liar-chat-mode=say]') ? 'say' : '', mg ? mg.dataset.phase : '', q ? q.dataset.soloPhase : (document.querySelector('[data-solo]') ? document.querySelector('[data-solo]').dataset.solo : '')].join('|'); })()";
 // 허용한 칸 안 스크롤(뜻한 칸) — 이 밖의 칸이 스크롤되면 실패
-export const SCROLL_OK = /^(chat-|bubbles|q-text|solo-reveal|dir-list|liar-table|liar-rows|king-area|ranking|result-|bj-rows|explain|reveal|mg-result|sheet|modal|draw-wrap|chat|msg|room-list|people)/;
+export const SCROLL_OK = /^(chat-|bubbles|q-text|solo-reveal|solo-items-pick|topic-mine|dir-list|liar-table|liar-rows|king-area|ranking|result-|bj-rows|explain|reveal|mg-result|sheet|modal|draw-wrap|chat|msg|room-list|people)|\[soloItemsPick\]/; // ★ R146 — 혼자 하기 아이템 칸(첫 클래스가 card)
 function sweepSteps() {
   const ws = [];
   for (let w = 320; w <= 1920; w += 20) ws.push(w);

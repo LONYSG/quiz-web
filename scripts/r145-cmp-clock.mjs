@@ -49,5 +49,6 @@ for (const a of A.filter((x) => x.m?.atoms)) {
   rows.push(`| ${a.eng} | ${a.en} | ${a.scene} | ${dy},${dx} | ${inHead.join(' · ') || '0'} | ${abs.slice(0, 4).join(' · ') || '0'} | ${bad ? '✗ 확인' : '통과'} |`);
 }
 rows.unshift(`R145 정렬 ③ — 고치기 전 ↔ 고친 뒤 머리 줄 좌표 · 장면 ${n} · 머리 줄 안에서 움직인 것이 있는 장면 ${moved}`, '', '머리 줄 통째 움직임 = 시계 세로 자리를 퀴즈에 맞추며 카드 위 여백이 바뀐 양(의도). "머리 줄 안"은 그 움직임을 뺀 상대 자리 — 시계 말고는 0 이어야 한다.', '');
-writeFileSync(path.join(dir, 'cmp-clock.md'), rows.join('\n') + '\n');
+writeFileSync(path.join(dir, process.argv[4] ?? 'cmp-clock.md'), // ★ R146 — 넷째 인자 = 표 이름
+   rows.join('\n') + '\n');
 console.log(rows[0]);

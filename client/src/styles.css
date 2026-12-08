@@ -11241,6 +11241,13 @@ button.solo-royal-btn { margin: 0; min-width: 3.4em; }
   .solo-start .solo-belt { padding: 6px 12px; }
   .solo-start button.solo-go { margin-top: 0; }
 }
+/* ★★★ R146 A6 · A9 — 높이 600 아래(휴대폰 360×580 · 360×480 · 853×480 = 1280×720 의 브라우저 150%)에서 시작 화면이 넘쳐 [시작]이 잘림 · 화면 밖
+   (R145 "853×480 혼자 하기 문제 화면을 못 엶(미측정)"의 뿌리 — 검사도 [시작]을 못 눌렀다) → 띠 · 규칙 · [시작]은 줄지 않고 아이템 칸(목록)만 칸 안 스크롤(뜻한 칸 · docs/29).
+   넘칠 때만 줄어든다(flex-shrink) — 넘치지 않는 화면은 그대로 · 높이 700 아래 블록(R130)과 같은 조건 · 사파리 360×600(아이폰 SE)에서 3px 잘리던 것도(고치기 전에도 — 범위 밖 작은 흠) */
+@media (max-height: 700px) {
+  .solo-screen.solo-start > * { flex-shrink: 0; }
+  .solo-screen.solo-start > .solo-items-pick { flex: 0 1 auto; min-height: 72px; overflow-y: auto; overscroll-behavior: contain; }
+}
 
 /* =============================================================================
    ★★★ R130 D — 패밀리룩(찬종 2026-11-30 "세부 설정으로 들어갔을때 디자인들이 묘하게 다 달라 … 메인화면 기준으로 패밀리룩 통일" ·
@@ -11849,6 +11856,16 @@ button.pop-back {
 /* "n / m명 냄" 줄은 눌리지 않는다(판 덩어리가 먼저 준다 — 눌리면 위 덩어리가 그 줄 위로 넘쳐 겹친다) */
 :where(.ui-mobile) .room.kb-fit[data-state='MINIGAME'] .mg-card > .mg-submitted {
   flex-shrink: 0;
+}
+/* 키보드가 떠 있는 동안(글을 치는 중)은 진행 줄("n / m명 냄")을 접는다 — 아이폰 SE + 키보드(보이는 340)에서 판 덩어리가 그 줄 위로 넘쳐 겹쳤다(R146 kbsheet wip10).
+   줄이는 차례(docs/27 §1): 머리 줄 · 문제 · 입력칸 · [확인]이 먼저 · 진행 줄은 키보드를 내리면 다시 */
+:where(.ui-mobile.kb-open) .room.kb-fit[data-state='MINIGAME'] .mg-card > .mg-submitted,
+:where(.ui-mobile.kb-open) .room.kb-fit[data-state='MINIGAME'] .bj-others {
+  display: none;
+}
+/* 가격 · 어림 판 그림(옆 글과 한 줄)은 맞춤 동안 판 칸 높이에 맞춰 준다 — 바닥 56(옛 180 고정 — 아이폰 SE + 키보드에서 입력 줄이 카드 밖 1px) */
+:where(.ui-mobile) .room.kb-fit[data-state='MINIGAME'] .quiz-stage .img-wrap.w-quiz-pic {
+  --img-maxh: clamp(56px, calc(100cqh - 170px), 180px);
 }
 /* ── R134 B · C — 판 안: 단계 덩어리는 세로로 쌓이고 줄어들 수 있다 · 판마다 "그림 칸" 하나가 남는 높이를 받는다(낮으면 줄고 · 높으면 커짐) */
 :where(.ui-mobile) .room[data-state='MINIGAME'] .mg-card > :not(.mg-head, .song-sound) {

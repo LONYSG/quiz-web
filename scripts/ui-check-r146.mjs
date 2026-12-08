@@ -29,15 +29,18 @@ export async function openScene(ctx, eng, env, scn, { n = 3, nicks = null } = {}
     await sleep(800);
     return { P, close: () => P.close(), ok };
   }
-  if (scn === 'solo' || scn === 'solo-reveal') {
+  if (scn === 'solo' || scn === 'solo-reveal' || scn === 'solo-start') {
     const P = await openPage(eng, env, `r146-solo`, { base: BASE });
     await signUpApi(P, BASE, `${ctx.ACCOUNT_PREFIX}_s6${stamp()}`.toLowerCase(), longNick());
     await P.goto(`${BASE}/`);
     await P.waitFor("document.querySelector('[data-gb-solo]') !== null", 10000);
     await P.tap('[data-gb-solo]');
-    await P.waitFor("document.querySelector('[data-solo-start]') !== null", 8000);
+    const st0 = await P.waitFor("document.querySelector('[data-solo-start]') !== null", 8000);
+    if (!st0) await shot(P, path.join(sdir(ctx.ROOT), 'fail'), `solo-start-${eng}-${env}`);
+    if (scn === 'solo-start') { await sleep(600); return { P, close: () => P.close(), ok: st0 }; }
     await P.tap('[data-solo-start]');
     let ok = await P.waitFor("document.querySelector('[data-solo-q]')?.dataset.soloPhase === 'question' && !!document.querySelector('[data-solo-q] .q-text')", 20000);
+    if (!ok) await shot(P, path.join(sdir(ctx.ROOT), 'fail'), `solo-q-${eng}-${env}`);
     if (ok && scn === 'solo-reveal') {
       // [포기]는 두 번 눌러야(처음 = armed)
       for (let i = 0; i < 2; i += 1) { await P.evaluate("document.querySelector('[data-solo-giveup]')?.click()"); await sleep(400); }
@@ -62,6 +65,21 @@ export async function openScene(ctx, eng, env, scn, { n = 3, nicks = null } = {}
 /** 크기 글 → [w, h, visible|null] */
 const parseSize = (s) => { const m = /^(\d+)x(\d+)(?:\/(\d+))?$/.exec(s); if (!m) throw new Error(`크기 글 ${s}`); return [Number(m[1]), Number(m[2]), m[3] ? Number(m[3]) : null]; };
 
+const BLOCK_JS = `JSON.stringify((() => {
+  const vis = (e) => { if (!e || !e.getClientRects().length) return false; const cs = getComputedStyle(e); return cs.visibility !== 'hidden' && cs.display !== 'none' && cs.position !== 'absolute' && cs.position !== 'fixed'; };
+  const out = [];
+  for (const card of document.querySelectorAll('.center-main > .mg-card, .center-main > .question-card, .center-main > .liar-card, [data-solo-q]')) {
+    if (!vis(card)) continue;
+    const kids = [...card.children].filter(vis);
+    const nm = (e) => String(e.className).split(' ')[0] || e.tagName.toLowerCase();
+    // 덩어리 안 내용이 그 덩어리보다 큼(넘쳐 아래 덩어리 위로) — 스스로 스크롤하는 칸 · 그림(캔버스) 빼고
+    for (const k of kids) { const cs = getComputedStyle(k); if (cs.overflowY === 'visible' && k.scrollHeight > k.clientHeight + 2) { const sub = [...k.querySelectorAll('*')].filter(vis); const kb = k.getBoundingClientRect(); const lo = Math.max(...sub.map((x) => x.getBoundingClientRect().bottom), kb.bottom); if (lo > kb.bottom + 2) out.push(nm(k) + ' 넘침 ' + Math.round(lo - kb.bottom)); } }
+    // 이웃 덩어리끼리 세로 겹침
+    for (let i = 0; i + 1 < kids.length; i += 1) { const a = kids[i].getBoundingClientRect(), b = kids[i + 1].getBoundingClientRect(); if (a.bottom > b.top + 2 && b.height > 0 && a.height > 0) out.push(nm(kids[i]) + '×' + nm(kids[i + 1]) + ' ' + Math.round(a.bottom - b.top)); }
+  }
+  return out;
+})())`;
+
 /** 한 칸 재기 — 스크롤 · 겹침 · 잘림 · 줄바뀜 · 뜻하지 않은 칸 스크롤 + 키보드면 입력칸 · 판 덩어리 */
 export async function measure(P, kbMode) {
   const m = JSON.parse(await P.evaluate(BREAK_JS));
@@ -81,6 +99,9 @@ export async function measure(P, kbMode) {
   if (m.nWrap) bad.push(`줄바뀜 ${m.wrap.slice(0, 2).join(', ')}`);
   const ux = m.scrollers.filter((x) => !SCROLL_OK.test(x));
   if (ux.length) bad.push(`칸 스크롤 ${ux.join(',')}`);
+  // ★★★ R146 — 판 카드 안 덩어리끼리 겹침 · 덩어리 안 내용이 제 칸 밖으로 넘침(글 줄은 위 낱 요소 목록에 없어 "n / m명" 줄 겹침을 못 잡았다 — kbsheet wip10 사진)
+  const blk = JSON.parse(await P.evaluate(BLOCK_JS));
+  if (blk.length) bad.push(`판 덩어리 겹침/넘침 ${blk.slice(0, 3).join(', ')}`);
   return { m, bad };
 }
 
