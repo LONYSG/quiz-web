@@ -112,9 +112,11 @@ async function setSize(P, w, h, vis) {
     await kbUp(P, '[data-chat-input], [data-solo-input]', h - vis);
   } else {
     if (P.kbState?.h) await kbDown(P);
+    // R146_FOCUS=1 — 입력칸에 초점만 두고 키보드는 없음(안드로이드 뒤로 단추로 키보드만 내린 때 · 외장 키보드) — 맞춤이 옛 높이에 묶이는지(R146 끝 점검 노래 390×600)
+    if (process.env.R146_FOCUS) await P.evaluate("document.querySelector('[data-chat-input]')?.focus()");
     await P.pw.setViewportSize({ width: w, height: h });
   }
-  await new Promise((r) => setTimeout(r, 450));
+  await new Promise((r) => setTimeout(r, process.env.R146_FOCUS ? 900 : 450));
 }
 
 async function partProbe(ctx) {

@@ -11867,6 +11867,11 @@ button.pop-back {
 :where(.ui-mobile) .room.kb-fit[data-state='MINIGAME'] .quiz-stage .img-wrap.w-quiz-pic {
   --img-maxh: clamp(56px, calc(100cqh - 170px), 180px);
 }
+/* 키보드가 떠 있는 동안 그림 옆 이름 글(상품 이름 · 어림 문제)은 1rem · 줄 간격 1.3 — 세 줄짜리 상품 이름(모델 번호까지)이면 아이폰 SE + 키보드에서 입력 줄이 4px 밀렸다(R146 끝 점검 kbsheet · 무작위 상품) */
+:where(.ui-mobile.kb-open) .room.kb-fit[data-state='MINIGAME'] .quiz-stage .quiz-name {
+  font-size: 1rem;
+  line-height: 1.3;
+}
 /* ── R134 B · C — 판 안: 단계 덩어리는 세로로 쌓이고 줄어들 수 있다 · 판마다 "그림 칸" 하나가 남는 높이를 받는다(낮으면 줄고 · 높으면 커짐) */
 :where(.ui-mobile) .room[data-state='MINIGAME'] .mg-card > :not(.mg-head, .song-sound) {
   min-height: 0;
