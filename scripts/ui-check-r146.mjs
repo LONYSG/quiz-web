@@ -73,7 +73,7 @@ const BLOCK_JS = `JSON.stringify((() => {
     const kids = [...card.children].filter(vis);
     const nm = (e) => String(e.className).split(' ')[0] || e.tagName.toLowerCase();
     // 덩어리 안 내용이 그 덩어리보다 큼(넘쳐 아래 덩어리 위로) — 스스로 스크롤하는 칸 · 그림(캔버스) 빼고
-    for (const k of kids) { const cs = getComputedStyle(k); if (cs.overflowY === 'visible' && k.scrollHeight > k.clientHeight + 2) { const sub = [...k.querySelectorAll('*')].filter(vis); const kb = k.getBoundingClientRect(); const lo = Math.max(...sub.map((x) => x.getBoundingClientRect().bottom), kb.bottom); if (lo > kb.bottom + 2) out.push(nm(k) + ' 넘침 ' + Math.round(lo - kb.bottom)); } }
+    for (const k of kids) { const cs = getComputedStyle(k); if (cs.overflowY === 'visible' && k.scrollHeight > k.clientHeight + 2) { const sub = [...k.querySelectorAll('*')].filter(vis); const kb = k.getBoundingClientRect(); let lo = kb.bottom, who = ''; for (const x of sub) { const b = x.getBoundingClientRect().bottom; if (b > lo) { lo = b; who = nm(x); } } if (lo > kb.bottom + 2) out.push(nm(k) + ' 넘침 ' + Math.round(lo - kb.bottom) + (who ? '(' + who + ')' : '') + (${process.env.R146_DIAG ? 1 : 0} ? ' [' + Math.round(kb.height) + ' ' + cs.flexShrink + ' ' + cs.minHeight + ' ' + cs.height + ' ' + document.documentElement.className + ' ' + document.querySelector('.room')?.className + ']' : '')); } }
     // 이웃 덩어리끼리 세로 겹침
     for (let i = 0; i + 1 < kids.length; i += 1) { const a = kids[i].getBoundingClientRect(), b = kids[i + 1].getBoundingClientRect(); if (a.bottom > b.top + 2 && b.height > 0 && a.height > 0) out.push(nm(kids[i]) + '×' + nm(kids[i + 1]) + ' ' + Math.round(a.bottom - b.top)); }
   }
@@ -129,7 +129,7 @@ async function partProbe(ctx) {
       const env = process.env.R146_BASE_ENV ?? (sizes[0][0] >= 700 ? 'ipadmini-l' : 'm360');
       let S = null;
       try {
-        S = await openScene(ctx, eng, env, scn);
+        S = await openScene(ctx, eng, env, scn, { n: Number(process.env.R146_N ?? 3) });
         if (!S.ok) { rows.push(`| ${eng} | ${scn} | — | 장면 못 엶 | 미측정 |`); fails += 1; continue; }
         for (const [w, h, vis] of sizes) {
           await setSize(S.P, w, h, vis);

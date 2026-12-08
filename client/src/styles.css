@@ -12085,6 +12085,29 @@ button.pop-back {
 :where(.ui-mobile) .room.kb-fit[data-state='MINIGAME'] .ox-btn .ox-mark {
   font-size: clamp(1.8rem, calc((100cqh - 280px) / 3), 6rem);
 }
+/* ★★★ R146 A2 (끝 점검 kbsheet — 아이폰 SE + 키보드에서 세 줄 문장이 [O][X] 줄을 6px 밀었다) — 맞춤 동안 문장 글자 바닥 1.2rem → 1rem */
+:where(.ui-mobile) .room.kb-fit[data-state='MINIGAME'] .ox-statement:not(.small) {
+  font-size: clamp(1rem, 3.4cqh, 1.6rem);
+  margin: 2px 0 4px;
+}
+/* ★★★ R146 A2 (끝 점검 kbsheet) — 각도 판 · 번개손 판도 맞춤 동안 판 칸 높이(cqh)에 맞춘다:
+   옛 각도 판 = 폭 그대로(5:3 → 높이 190) · 번개손 = 바닥 46vh(키보드 동안 vh 는 그대로라 368) → 360×640 · 아이폰 SE + 키보드에서 판이 카드 밖으로 잘렸다(7~89px).
+   각도: 빼는 몫 = 머리 줄 · 목표 줄 · [확정] 줄 · 사이 · 카드 안쪽 ≈ 130(wip15 · 17 사진 — 190 · 160 은 위 빈 칸이 남아 판이 폭 120) · 바닥 폭 120(높이 72) · 목표 숫자도 줄어든다 / 번개손: 머리 줄 + 안쪽 ≈ 70(wip15 110 은 빈 칸 40) · 바닥 96 */
+:where(.ui-mobile) .room.kb-fit[data-state='MINIGAME'] .angle-stage {
+  gap: 4px;
+}
+:where(.ui-mobile) .room.kb-fit[data-state='MINIGAME'] .angle-target {
+  font-size: clamp(1.6rem, calc((100cqh - 200px) / 4), 3.4rem);
+}
+:where(.ui-mobile) .room.kb-fit[data-state='MINIGAME'] .angle-pad {
+  width: min(100%, 560px, max(120px, calc((100cqh - 130px) * 5 / 3)));
+}
+:where(.ui-mobile) .room.kb-fit[data-state='MINIGAME'] .rx-panel {
+  min-height: clamp(96px, calc(100cqh - 70px), 46vh);
+}
+:where(.ui-mobile) .room.kb-fit[data-state='MINIGAME'] .rx-big {
+  font-size: clamp(1.8rem, calc((100cqh - 100px) / 5), 4.4rem);
+}
 
 :where(.ui-mobile) .room[data-state='MINIGAME'] .quiz-stage .quiz-num-input {
   min-height: clamp(44px, 8cqh, 64px);
@@ -13081,6 +13104,9 @@ button.dir-row:hover::before, button.dir-row:hover + button.dir-row::before, but
    → 이제 그 줄은 점 셋(8px)뿐이라 숨기지 않고 점 높이만큼으로(같은 자리 · 정답 공개 화면과 같은 꼴) */
 :where(.ui-mobile) .room.squeeze2 .action-bar.q-foot[data-q-foot='resolved'] { display: flex; min-height: 0; height: 14px; margin-top: 2px; }
 :where(.ui-mobile) .room.squeeze2 .action-bar.q-foot[data-q-foot='resolved'] > * { min-height: 0; height: 14px; }
+/* ★★★ R146 A7 (끝 점검 — 고치기 전 빌드에도 있던 것) — 위 줄 높이 14 는 선(1) · 위 여백(맞춤 덩어리 간격 2)까지 든 높이라 점 칸 14 가 줄 밖(카드 안쪽 여백)으로 3px 넘쳤다
+   (아이폰 SE · 가장 긴 문제 공개 · 판 덩어리 검사 action-bar 넘침 3 · 두 엔진). 점(8 · 켜진 점 9.6)이 드는 11 로 — 줄 높이 · 자리는 그대로 */
+:where(.ui-mobile) .room.squeeze2 .action-bar.q-foot[data-q-foot='resolved'] > * { height: 11px; }
 /* D1 (잰 값) — 방 관리 아이콘이 들어간 첫 줄은 꺾이지 않는다(360 폭에서 문제 수 알약 200 이 둘째 줄로 내려갔다 · A1 24px) — 알약은 남는 폭을 나눠 갖고 옆 여백을 줄인다 */
 .set-row:has(> .set-manage-btn) > .preset-row { flex: 1 1 auto; flex-wrap: nowrap; gap: 4px; min-width: 0; }
 .set-row:has(> .set-manage-btn) > .preset-row > .preset { flex: 1 1 0; min-width: 0; padding-left: 4px; padding-right: 4px; }
