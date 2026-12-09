@@ -64,10 +64,20 @@ if (Test-Path $promptFile) { $t = (Get-Content $promptFile -Raw -Encoding UTF8).
 if ($prompt -match "[`"'``\r\n]") { Add-Content -Encoding UTF8 (Join-Path $dir 'launcher.log') "$(Get-Date -Format s) 할 말에 따옴표 · 줄 바꿈이 있어 띄우지 않음"; return }
 
 Set-Location $repo
-$pull = (& git pull --rebase --autostash 2>&1 | Out-String).Trim()
+# ★ DB(WSL 안 Docker)를 깨우고 붙잡아 둔다 — 원격 부팅 뒤에는 우분투 창이 없어 WSL 이 멈춰 있고(12-09 잰 것: 부팅 뒤 Stopped),
+#   창 없이 두면 쉬는 동안 다시 멈춘다. 보이지 않는 `wsl -e sleep infinity` 하나가 우분투 창 노릇을 한다(이미 있으면 더 띄우지 않는다).
+$keep = Get-CimInstance Win32_Process -Filter "Name='wsl.exe'" | Where-Object { $_.CommandLine -match 'sleep infinity' }
+if (-not $keep) { Start-Process wsl.exe -ArgumentList @('-e', 'sleep', 'infinity') -WindowStyle Hidden }
+$db = ''
+for ($i = 0; $i -lt 30; $i++) {
+  $db = (& wsl.exe -e sh -c "docker ps --format '{{.Names}} {{.Status}}' 2>&1 | head -3" | Out-String).Trim()
+  if ($db -match 'quiz-web-db Up .*\(healthy\)') { break }
+  Start-Sleep 3
+}
+$pull =(& git pull --rebase --autostash 2>&1 | Out-String).Trim()
 $cmd = "`$host.UI.RawUI.WindowTitle = 'Main (remote)'; Set-Location '$repo'; claude --dangerously-skip-permissions --model $model --name Main '$prompt'"
 $p = Start-Process powershell -ArgumentList @('-NoExit', '-ExecutionPolicy', 'Bypass', '-Command', $cmd) -WorkingDirectory $repo -PassThru
 Start-Sleep -Milliseconds 800
 $p.Refresh()
 [pscustomobject]@{ pid = $p.Id; started = $p.StartTime.ToString('o'); prompt = $prompt } | ConvertTo-Json | Set-Content $stateFile -Encoding UTF8
-Add-Content -Encoding UTF8 (Join-Path $dir 'launcher.log') "$(Get-Date -Format s) 띄움 pid $($p.Id) · 할 말: $prompt · git: $($pull -replace '\s+', ' ')"
+Add-Content -Encoding UTF8 (Join-Path $dir 'launcher.log') "$(Get-Date -Format s) 띄움 pid $($p.Id) · 할 말: $prompt · git: $($pull -replace '\s+', ' ') · db: $($db -replace '\s+', ' ')"
