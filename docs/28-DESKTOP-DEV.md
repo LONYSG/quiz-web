@@ -8,8 +8,11 @@
 - 설계 창(작업 노트북)이 데스크탑의 MAIN 을 시작 · 확인 · 중지한다. 길: 작업 노트북 → 서버 PC(늘 켜짐 · Tailscale) → 집 안 주소의 데스크탑(`ssh desktop` · 열쇠로만 · 비밀번호 접속 꺼 둠 · 데스크탑에는 실서버 접속 설정을 넣지 않는다 — 한 방향).
 - 데스크탑에 깐 것: OpenSSH 서버(윈도우에 든 2019년 판은 이 PC 에서 말없이 꺼져서 지우고 마이크로소프트 Win32-OpenSSH 10.4 를 깖 · `C:\Program Files\OpenSSH` · 설정 `C:\ProgramData\ssh\sshd_config`) · 방화벽 22 · 절전 끔 · 예약 작업 `QuizMain`.
 - **MAIN 띄우기** = `scripts/main-remote.ps1`(예약 작업 `QuizMain` 이 **로그인된 화면 세션**에서 돌림 → 찬종이 `claude4.bat Main` 을 누른 것과 같은 창이 화면에 뜬다 · 크롬 · WSL Docker 가 평소와 같다). 할 말은 `tmp\main-remote\prompt.txt`(없으면 "ai-out/briefs/main.md 읽고 진행") · 이미 떠 있으면 새로 띄우지 않는다 · `-Status` · `-Stop`. 노트북에서 보내는 법 = `scripts/desktop-ps.sh <ps1>`.
-- 그래서 **데스크탑은 켜져 있고 로그인돼 있어야** 한다(자동 로그인 · 원격 부팅은 따로 — 아래가 되면 여기에 적는다).
-- 12-09 에 해 본 것: 접속 · 비밀번호 접속 거절 · 시험 문장으로 창 띄우기 → 그 창이 node · git · WSL docker 를 읽어 파일에 적음 → 중지. **긴 판(R147)은 아직 원격으로 돌려 보지 않았다.**
+- **원격 부팅 · 끄기(12-09 20:31 해 봄)**: 끄기 = `ssh desktop "shutdown /s /t 5"` · 켜기 = 서버 PC 에서 `quiz-wake 74:56:3c:ca:6c:7e`(`ops/server/wake.py` · 매직 패킷 · 서버 PC 는 무선 · 데스크탑은 유선 · 같은 공유기) → 신호 뒤 20초쯤에 22번 문이 열림. BIOS(기가바이트 B650M K)는 Settings \ Power 의 ErP = Disabled 그대로(바꾼 것 없음 · Wake on LAN 항목은 따로 없음) · 윈도우 랜카드 "매직 패킷으로 깨우기" 켬 · 빠른 시작 끔(`powercfg /hibernate off`).
+- **자동 로그인**(netplwiz · 찬종이 직접 · 체크 칸이 안 보여 `PasswordLess\Device\DevicePasswordLessBuildVersion = 0` 을 넣음) → 깨운 뒤 사람이 없어도 바탕 화면까지 들어가고 sshd 도 저절로 켜진다. 그래서 끈 상태에서도 설계 창이 깨워서 MAIN 을 띄울 수 있다.
+- 부팅 뒤 WSL 은 멈춰 있다(Stopped) — `main-remote.ps1` 이 띄우기 전에 보이지 않는 `wsl -e sleep infinity` 로 깨워 붙잡고 DB healthy 를 기다린다(우분투 창을 열어 둘 필요 없음).
+- 겪은 것: ① 윈도우에 든 OpenSSH 를 지운 뒤 **재부팅 없이** 새 판을 깔았더니, 다음 재부팅 때 옛 판 지우기가 마무리되며 같은 이름(sshd) 서비스 등록을 같이 지웠다 → 새 판을 `msiexec /x` 로 지우고 다시 깔아 풂(설정 · 열쇠는 `C:\ProgramData\ssh` 에 남음). ② `ssh-keygen -A` 를 손으로 돌리면 호스트 열쇠 권한이 틀어져 sshd 가 열쇠를 못 읽는다 → 지우고 서비스 재시작.
+- 12-09 에 해 본 것: 접속 · 비밀번호 접속 거절 · 시험 문장으로 창 띄우기 → 그 창이 node · git · WSL docker 를 읽어 파일에 적음 → 중지. 원격 부팅 뒤에도 같은 시험 통과(DB healthy · 5434 · 크롬 자리 · 창을 닫아도 sshd 그대로). **긴 판(R147)은 아직 원격으로 돌려 보지 않았다.**
 
 **쓰는 때(찬종 12-05)**: 기본은 노트북(작업 PC)에서 MAIN 을 돌린다. 데스크탑은 **정말 큰 판이고 찬종이 집에 있을 때만** 쓴다. 원격으로 켜서 돌리는 것(깨우기 신호 + 화면 없이 실행)은 이야기만 하고 하지 않기로 했다. 12-05 에 이 문서대로 설치해 개발 서버에서 문제가 뜨는 것까지 확인했고, R139 가 첫 판이다.
 
