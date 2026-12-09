@@ -15,10 +15,12 @@
 #   gpt(큰 일):                  tmp\main-remote\gpt-queue.txt 에 한 줄에 일 하나(= `node scripts/gpt-run.mjs` 뒤에 올 인자 — `--brief … --out …`)를 적고
 #                                schtasks /run /tn QuizGpt → 화면 세션에서 줄을 세운다(러너가 제 일꾼 창을 스스로 띄운다 · 창은 gpt-run.bat)
 #                                진행 = -Status 맨 아래 gpt 줄 · 결과 파일은 데스크탑에 생기므로 설계 창이 ssh 로 커밋 · push 한다
+#   올리기(gpt 결과 등):          tmp\main-remote\push.txt — 첫 줄 = 커밋 글 · 둘째 줄부터 = 올릴 경로(한 줄에 하나) → schtasks /run /tn QuizPush
+#                                (ssh 세션에서는 git push 가 안 된다 — 윈도우 자격 증명 저장소는 화면 세션에서만 열린다 · 12-09 잰 것)
 #   ★ 창마다 한 번에 하나: 그 창이 이미 떠 있으면 새로 띄우지 않는다.
 #   ★ 이 스크립트는 git pull 과 WSL 깨우기만 하고 그 밖의 것은 건드리지 않는다. 모델 · 권한 값은 claude4.ps1 과 같다.
 # =============================================================================
-param([ValidateSet('Main', 'Gen', 'Verify', 'Gpt')][string]$Window = 'Main', [switch]$Register, [switch]$Status, [switch]$Stop)
+param([ValidateSet('Main', 'Gen', 'Verify', 'Gpt', 'Push')][string]$Window = 'Main', [switch]$Register, [switch]$Status, [switch]$Stop)
 
 $repo = Split-Path -Parent $PSScriptRoot
 $dir = Join-Path $repo 'tmp\main-remote'
@@ -39,7 +41,7 @@ function Get-State([string]$w) {
 }
 
 if ($Register) {
-  foreach ($w in ($all + 'Gpt')) {
+  foreach ($w in ($all + 'Gpt' + 'Push')) {
     $act = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$PSCommandPath`" -Window $w" -WorkingDirectory $repo
     $who = New-ScheduledTaskPrincipal -UserId "$env:USERDOMAIN\$env:USERNAME" -LogonType Interactive -RunLevel Limited
     $set = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero) -MultipleInstances IgnoreNew
@@ -65,6 +67,27 @@ if ($Status) {
 if ($Stop) {
   $s = Get-State $Window
   if ($s -and $s.alive) { & taskkill /PID $s.pid /T /F | Out-Null; "$Window 창을 닫음(pid $($s.pid) 와 그 아래 프로그램)" } else { "닫을 $Window 창이 없음" }
+  return
+}
+
+# ── 올리기: 적어 준 경로만 커밋하고 push 한다(화면 세션의 자격 증명으로) ──
+if ($Window -eq 'Push') {
+  $ev = Join-Path $dir 'events.log'
+  $f = Join-Path $dir 'push.txt'
+  if (-not (Test-Path $f)) { Add-Content -Encoding UTF8 $ev "$(Get-Date -Format s) [Push] 할 것 없음(push.txt 없음)"; return }
+  $lines = @(Get-Content $f -Encoding UTF8 | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+  Remove-Item $f -Force
+  Set-Location $repo
+  $msg = $lines[0]; $paths = @($lines | Select-Object -Skip 1)
+  $bad = @($paths | Where-Object { $_ -match '["''`;|&<>$*?]' -or $_ -match '^\s*[-/\]' -or $_ -match '\.\.' -or $_ -match '^[A-Za-z]:' -or -not (Test-Path $_) })
+  if (-not $msg -or $msg -match '["`$]' -or $paths.Count -eq 0 -or $bad.Count) { Add-Content -Encoding UTF8 $ev "$(Get-Date -Format s) [Push] 받지 않음 — 커밋 글이 없거나 경로가 없거나 틀림: $($bad -join ' | ')"; return }
+  & git add -- $paths 2>&1 | Out-Null
+  $c = (& git commit -m $msg -m 'Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>' -- $paths 2>&1 | Out-String).Trim() -replace '\s+', ' '
+  $r = (& git pull --rebase --autostash 2>&1 | Out-String).Trim() -replace '\s+', ' '
+  $u = (& git push 2>&1 | Out-String).Trim() -replace '\s+', ' '
+  $h = (& git log -1 --format='%h %s' 2>&1 | Out-String).Trim()
+  $ahead = (& git rev-list --count '@{u}..HEAD' 2>&1 | Out-String).Trim()
+  Add-Content -Encoding UTF8 $ev "$(Get-Date -Format s) [Push] 경로 $($paths.Count)개 · 커밋: $(if ($c.Length -gt 160) { $c.Substring(0,160) } else { $c }) · push: $(if ($u.Length -gt 160) { $u.Substring($u.Length-160) } else { $u }) · 지금 $h · 안 올린 커밋 $ahead"
   return
 }
 
