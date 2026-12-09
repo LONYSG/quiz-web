@@ -12,10 +12,13 @@
 #   상태:                        powershell -File scripts\main-remote.ps1 -Status            (세 창 모두 + 작업 창이 적은 기록 끝 12줄 — scripts/worker-log.mjs)
 #   중지:                        powershell -File scripts\main-remote.ps1 -Stop -Window Gen
 #
+#   gpt(큰 일):                  tmp\main-remote\gpt-queue.txt 에 한 줄에 일 하나(= `node scripts/gpt-run.mjs` 뒤에 올 인자 — `--brief … --out …`)를 적고
+#                                schtasks /run /tn QuizGpt → 화면 세션에서 줄을 세운다(러너가 제 일꾼 창을 스스로 띄운다 · 창은 gpt-run.bat)
+#                                진행 = -Status 맨 아래 gpt 줄 · 결과 파일은 데스크탑에 생기므로 설계 창이 ssh 로 커밋 · push 한다
 #   ★ 창마다 한 번에 하나: 그 창이 이미 떠 있으면 새로 띄우지 않는다.
 #   ★ 이 스크립트는 git pull 과 WSL 깨우기만 하고 그 밖의 것은 건드리지 않는다. 모델 · 권한 값은 claude4.ps1 과 같다.
 # =============================================================================
-param([ValidateSet('Main', 'Gen', 'Verify')][string]$Window = 'Main', [switch]$Register, [switch]$Status, [switch]$Stop)
+param([ValidateSet('Main', 'Gen', 'Verify', 'Gpt')][string]$Window = 'Main', [switch]$Register, [switch]$Status, [switch]$Stop)
 
 $repo = Split-Path -Parent $PSScriptRoot
 $dir = Join-Path $repo 'tmp\main-remote'
@@ -36,7 +39,7 @@ function Get-State([string]$w) {
 }
 
 if ($Register) {
-  foreach ($w in $all) {
+  foreach ($w in ($all + 'Gpt')) {
     $act = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$PSCommandPath`" -Window $w" -WorkingDirectory $repo
     $who = New-ScheduledTaskPrincipal -UserId "$env:USERDOMAIN\$env:USERNAME" -LogonType Interactive -RunLevel Limited
     $set = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero) -MultipleInstances IgnoreNew
@@ -55,12 +58,32 @@ if ($Status) {
   # 작업 창이 스스로 적는 기록(scripts/worker-log.mjs — 시작 · 말 받음 · 멈춤) 끝 12줄
   $ev = Join-Path $dir 'events.log'
   if (Test-Path $ev) { '── 기록(끝 12줄) ──'; Get-Content $ev -Encoding UTF8 -Tail 12 }
+  if (Test-Path (Join-Path $repo 'tmp\gpt-run')) { '── gpt 러너 ──'; Push-Location $repo; (& node scripts\gpt-run.mjs --status 2>&1 | Select-Object -First 16); Pop-Location }
   return
 }
 
 if ($Stop) {
   $s = Get-State $Window
   if ($s -and $s.alive) { & taskkill /PID $s.pid /T /F | Out-Null; "$Window 창을 닫음(pid $($s.pid) 와 그 아래 프로그램)" } else { "닫을 $Window 창이 없음" }
+  return
+}
+
+# ── gpt: 창을 띄우지 않고 러너에 줄만 세운다(러너가 화면 세션에서 제 일꾼 창을 띄운다) ──
+if ($Window -eq 'Gpt') {
+  $q = Join-Path $dir 'gpt-queue.txt'
+  if (-not (Test-Path $q)) { Add-Content -Encoding UTF8 $log "$(Get-Date -Format s) [Gpt] 줄 세울 것이 없음(gpt-queue.txt 없음)"; return }
+  $lines = @(Get-Content $q -Encoding UTF8 | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+  Remove-Item $q -Force
+  Set-Location $repo
+  $pull = (& git pull --rebase --autostash 2>&1 | Out-String).Trim()
+  $stamp = { (Get-Date).ToString('s') }
+  foreach ($ln in $lines) {
+    # 받는 꼴: --brief <파일> --out <경로들> [--옵션 [값]]… — 따옴표 · 셸 글자가 있으면 받지 않는다
+    if ($ln -notmatch '^--brief \S+ --out \S+( --[a-z]+( [^\s-]\S*)?)*$' -or $ln -match '["''`;|&<>$]') { Add-Content -Encoding UTF8 (Join-Path $dir 'events.log') "$(& $stamp) [Gpt] 받지 않음(꼴이 다름): $ln"; continue }
+    $out = (& node scripts\gpt-run.mjs ($ln -split ' ') 2>&1 | Out-String).Trim() -replace '\s+', ' '
+    Add-Content -Encoding UTF8 (Join-Path $dir 'events.log') "$(& $stamp) [Gpt] 줄 세움 · $ln · $out"
+  }
+  Add-Content -Encoding UTF8 $log "$(Get-Date -Format s) [Gpt] $($lines.Count)줄 처리 · git: $($pull -replace '\s+', ' ')"
   return
 }
 
