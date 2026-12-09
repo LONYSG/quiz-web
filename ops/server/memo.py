@@ -21,6 +21,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 BASE = os.environ.get("MEMO_PATH", "").rstrip("/")  # 예: /memo-0123abcd… (비면 옛 길 닫힘)
 FILE = os.environ.get("MEMO_FILE", "/var/lib/quizdojang-memo/memo.txt")
 PASS = os.environ.get("MEMO_PASS", "")  # 비면 뿌리 길 닫힘
+FONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "font.woff2")  # Pretendard Variable(사이트와 같은 글꼴 · 없으면 맑은 고딕)
 PASSFILE = os.path.join(os.path.dirname(FILE), "pass.json")
 
 
@@ -73,7 +74,8 @@ LOGIN = """<!doctype html>
 <meta name="robots" content="noindex,nofollow">
 <title>메모</title>
 <style>
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:'Malgun Gothic',system-ui,sans-serif;background:#fff8f0;color:#3a3156}
+@font-face{font-family:'Pretendard Variable';font-weight:45 920;font-display:swap;src:url('/font.woff2') format('woff2-variations')}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:'Pretendard Variable','Malgun Gothic',system-ui,sans-serif;background:#fff8f0;color:#3a3156}
 form{background:#fff;border:1.5px solid #e6dcf7;border-radius:20px;padding:15px;display:flex;gap:8px;align-items:center}
 input{font:inherit;font-size:15px;padding:9px 12px;border-radius:12px;border:1.5px solid #e6dcf7;background:#f7f3ff;color:#3a3156;width:11em}
 button{font:inherit;font-size:15px;font-weight:700;padding:8px 16px;border-radius:999px;border:1.5px solid #704aff;background:#704aff;color:#fff;cursor:pointer}
@@ -92,12 +94,17 @@ PAGE = """<!doctype html>
 <meta name="robots" content="noindex,nofollow">
 <title>메모</title>
 <style>
-html,body{height:100%;margin:0}
-body{display:flex;flex-direction:column;font-family:'Malgun Gothic',system-ui,sans-serif;background:#fff8f0;color:#3a3156}
-header{display:flex;align-items:center;gap:12px;padding:8px 12px;border-bottom:1.5px solid #e6dcf7;background:#fff}
-header b{font-size:15px}
-#st{font-size:13px;color:#746793;margin-left:auto}
-button{font:inherit;font-size:13px;font-weight:700;padding:6px 14px;border-radius:999px;border:1.5px solid #e6dcf7;background:#f7f3ff;color:#3a3156;cursor:pointer}
+@font-face{font-family:'Pretendard Variable';font-weight:45 920;font-style:normal;font-display:swap;src:url('/font.woff2') format('woff2-variations')}
+html,body{height:100%;margin:0;overflow:hidden}
+body{display:flex;flex-direction:column;font-family:'Pretendard Variable','Pretendard','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;background:#fff8f0;color:#3a3156}
+header{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1.5px solid #e6dcf7;background:#fff;min-width:0}
+header b{font-size:17px;font-weight:800;letter-spacing:-.01em;margin-right:4px}
+#st{font-size:13.6px;font-weight:600;color:#746793;margin-left:auto;white-space:nowrap}
+button{font:inherit;font-size:13.6px;font-weight:700;padding:6px 14px;border-radius:999px;border:1.5px solid #e6dcf7;background:#f7f3ff;color:#3a3156;cursor:pointer;white-space:nowrap}
+main{flex:1;min-height:0;display:flex;justify-content:center;padding:14px 12px 12px}
+textarea{flex:1;min-width:0;max-width:920px;box-sizing:border-box;border:1.5px solid #e6dcf7;border-radius:20px;outline:0;resize:none;padding:20px 22px;font-family:inherit;font-size:16px;font-weight:500;line-height:1.75;letter-spacing:-.005em;background:#fff;color:#2a2244;tab-size:2;white-space:pre-wrap;overflow-wrap:anywhere;word-break:keep-all;overflow-x:hidden;overflow-y:auto;box-shadow:0 2px 0 rgba(138,107,255,.08),0 10px 26px rgba(90,64,160,.09)}
+textarea:focus{border-color:#b9a6ff}
+@media (max-width:520px){main{padding:8px}textarea{padding:14px;font-size:15px;border-radius:14px}header{padding:8px 10px}}
 dialog{border:1.5px solid #e6dcf7;border-radius:20px;padding:15px;color:#3a3156}
 dialog::backdrop{background:rgba(20,16,40,.45)}
 dialog form{display:flex;flex-direction:column;gap:12px;width:15em}
@@ -105,10 +112,9 @@ dialog input{font:inherit;font-size:15px;padding:9px 12px;border-radius:12px;bor
 dialog div{display:flex;gap:8px}dialog div button{flex:1;font-size:15px;padding:8px 16px}
 #po{background:#704aff;border-color:#704aff;color:#fff}
 #pm{font-size:13.6px;font-weight:700;color:#db1038;min-height:1.4em}
-textarea{flex:1;border:0;outline:0;resize:none;padding:14px;font:14px/1.6 Consolas,'D2Coding','Malgun Gothic',monospace;background:#fff;color:#2a2244;tab-size:2;white-space:pre;overflow:auto}
 </style></head><body>
-<header><b>메모</b><button id="wrap" type="button">줄 바꿈 켜기</button><button id="all" type="button">전체 복사</button><button id="pw" type="button">암호 바꾸기</button><span id="st">불러오는 중</span></header>
-<textarea id="t" spellcheck="false" autocomplete="off"></textarea>
+<header><b>메모</b><button id="all" type="button">전체 복사</button><button id="pw" type="button">암호 바꾸기</button><span id="st">불러오는 중</span></header>
+<main><textarea id="t" spellcheck="false" autocomplete="off"></textarea></main>
 <dialog id="dlg"><form id="pf" method="dialog"><b>암호 바꾸기</b>
 <input id="p1" type="password" placeholder="새 암호" autocomplete="new-password">
 <input id="p2" type="password" placeholder="한 번 더" autocomplete="new-password">
@@ -135,7 +141,6 @@ async function save(){
 }
 t.addEventListener('input',()=>{dirty=true;say('고치는 중');clearTimeout(timer);timer=setTimeout(save,600)});
 document.getElementById('all').onclick=async()=>{try{await navigator.clipboard.writeText(t.value);say('전체 복사함')}catch(e){t.select();document.execCommand('copy');say('전체 복사함')}};
-document.getElementById('wrap').onclick=e=>{const on=t.style.whiteSpace!=='pre-wrap';t.style.whiteSpace=on?'pre-wrap':'pre';e.target.textContent=on?'줄 바꿈 끄기':'줄 바꿈 켜기'};
 const dlg=document.getElementById('dlg'),p1=document.getElementById('p1'),p2=document.getElementById('p2'),pm=document.getElementById('pm');
 document.getElementById('pw').onclick=()=>{p1.value=p2.value='';pm.textContent='';dlg.showModal();p1.focus()};
 document.getElementById('pc').onclick=()=>dlg.close();
@@ -174,7 +179,7 @@ class H(BaseHTTPRequestHandler):
         self.send_header("X-Robots-Tag", "noindex, nofollow")
         self.send_header("Referrer-Policy", "no-referrer")
         self.send_header("X-Content-Type-Options", "nosniff")
-        self.send_header("Content-Security-Policy", "default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; frame-ancestors 'none'; form-action 'self'")
+        self.send_header("Content-Security-Policy", "default-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; frame-ancestors 'none'; form-action 'self'")
         self.end_headers()
         self.wfile.write(body)
 
@@ -194,6 +199,8 @@ class H(BaseHTTPRequestHandler):
     def where(self):
         """이 요청이 어느 길인가: 'page' · 'data' · 'pass' · 'login' · 'need'(암호 필요) · None(404). 옛 긴 길은 암호 없이, 뿌리 길은 쿠키가 있어야."""
         p = self.path_only()
+        if p == "/font.woff2":
+            return "font"
         if BASE and p == BASE:
             return "page"
         if BASE and p == BASE + "/data":
@@ -213,6 +220,19 @@ class H(BaseHTTPRequestHandler):
 
     def do_GET(self):
         w = self.where()
+        if w == "font":
+            try:
+                with open(FONT, "rb") as f:
+                    body = f.read()
+            except FileNotFoundError:
+                return self.send(404, "text/plain; charset=utf-8", b"not found")
+            self.send_response(200)
+            self.send_header("Content-Type", "font/woff2")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "public, max-age=31536000, immutable")
+            self.end_headers()
+            self.wfile.write(body)
+            return
         if w == "page":
             return self.send(200, "text/html; charset=utf-8", PAGE.encode())
         if w == "data":
