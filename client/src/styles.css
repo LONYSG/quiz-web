@@ -13492,3 +13492,7 @@ html[data-form='phone']:not(.kb-open) .solo-play.solo-fit-wide > .question-card.
 html[data-form='phone']:not(.kb-open) .solo-play.solo-fit-wide > .question-card.solo-q > :not(.q-text, .solo-reveal-big) { flex-shrink: 0; }
 :where(.ui-pc) .solo-play > .question-card.solo-q > :is(.action-bar.q-foot.solo-q-foot, .solo-explain-actions),
 html[data-form='phone']:not(.kb-open) .solo-play.solo-fit-wide > .question-card.solo-q > :is(.action-bar.q-foot.solo-q-foot, .solo-explain-actions) { margin-top: auto; }
+/* 정답 공개(.revealed)는 해설 길이만큼 자란다(위 고정 높이가 아래 끝) — 고정 높이면 가장 긴 해설이 41~104px 칸 안에서 잘렸다(gpt R147 사진 검수 1순위 · tmp/r147/*-soloreveal.md).
+   문제 → 문제 사이 자리는 그대로(공개 동안만 자람 · 다음 문제에서 같은 높이) · 위 끝 = 화면 높이 − 목숨 줄 · 입력 줄 · 사이(넘으면 해설 칸 안 스크롤) */
+:where(.ui-pc) .solo-play > .question-card.solo-q.revealed,
+html[data-form='phone']:not(.kb-open) .solo-play.solo-fit-wide > .question-card.solo-q.revealed { height: auto; min-height: clamp(240px, calc(100dvh - 250px), 300px); max-height: max(240px, calc(100dvh - 170px)); }

@@ -229,7 +229,7 @@ export const HALF_JS = `JSON.stringify((() => {
   const top = lr.top + parseFloat(cs.borderTopWidth), bot = lr.bottom - parseFloat(cs.borderBottomWidth);
   if (bot - top < 2) return { log: true, h: 0, half: 0, full: 0 };
   let half = 0, full = 0;
-  for (const l of log.children) { const r = l.getBoundingClientRect(); if (r.height < 1) continue; if (r.bottom <= top + 0.5 || r.top >= bot - 0.5) continue; if (r.top < top - 0.5 || r.bottom > bot + 0.5) half += 1; else full += 1; }
+  for (const l of log.children) { const r = l.getBoundingClientRect(); if (r.height < 1) continue; if (r.bottom <= top + 1 || r.top >= bot - 1) continue; if (r.top < top - 1 || r.bottom > bot + 1) half += 1; else full += 1; /* 1px 너그러움 — 칸 안 스크롤 자리는 정수 px · 줄 상자는 소수(webkit m390 0.6px 잘림 = 눈에 안 보임 · R147 끝 점검) */ }
   return { log: true, h: Math.round(bot - top), half, full, atBottom: log.scrollHeight - log.scrollTop - log.clientHeight < 2, snap: log.dataset.snap ?? null, lines: [...log.children].slice(-4).map((l) => { const r = l.getBoundingClientRect(); return Math.round((r.top - top) * 10) / 10 + '~' + Math.round((r.bottom - top) * 10) / 10; }).join(' ') + ' / ' + Math.round(bot - top) };
 })())`;
 
@@ -285,7 +285,7 @@ async function partB(ctx) {
         if (H.log && H.half > 0) bad.push(`채팅 반 줄 ${H.half}`);
         n += 1; if (bad.length) fail += 1;
         await shot(S.P, path.join(sdir(ROOT), 'b'), `${eng}-${en}-${scn}-chat`);
-        rows.push(`| ${eng} | ${en} | ${scn} 채팅 | - | - | - | - | ${H.log ? `${H.h} · ${H.full} · ${H.half}` : '없음'} | ${bad.join(' · ') || '통과'} |`);
+        rows.push(`| ${eng} | ${en} | ${scn} 채팅 | - | - | - | - | ${H.log ? `${H.h} · ${H.full} · ${H.half}${H.half ? ' [' + H.lines + ' snap ' + H.snap + ' bottom ' + H.atBottom + ']' : ''}` : '없음'} | ${bad.join(' · ') || '통과'} |`);
       } catch (e) { n += 1; fail += 1; rows.push(`| ${eng} | ${en} | ${scn} | | | | | 오류 ${String(e.message).slice(0, 80)} | 미측정 |`); }
       finally { await S?.close().catch(() => {}); }
     }
@@ -591,6 +591,103 @@ async function partNotice(ctx) {
   console.log(`[r147 notice] ${T} 칸 ${n} 걸림 ${fail}`);
 }
 
+// G — 혼자 하기 + 키보드: 입력칸 아래 ~ 보이는 영역 아래 끝 빈 띠 ↔ 옆 여백(같은 토큰이면 그대로 — R146 기록만)
+async function partG(ctx) {
+  const { ROOT, sleep } = ctx;
+  const T = TAG();
+  const rows = ['| 엔진 | 기기 | 입력칸 아래 빈 띠(px) | 왼쪽 여백 · 오른쪽 여백(px) | 판(.solo-play) 아래 안쪽 여백 | 같은 값인가 |', '|---|---|---|---|---|---|'];
+  for (const eng of engines()) for (const en of envsOr(['m360', 'm360s'])) {
+    let S = null;
+    try {
+      S = await openScene(ctx, eng, en, 'solo');
+      await kbUp(S.P, '[data-solo-input]');
+      await sleep(800);
+      const g = JSON.parse(await S.P.evaluate(`JSON.stringify((() => { const vv = visualViewport; const i = document.querySelector('[data-solo-input]').closest('.solo-input') || document.querySelector('[data-solo-input]'); const r = i.getBoundingClientRect(); const play = document.querySelector('.solo-play'); const pr = play.getBoundingClientRect(); return { below: Math.round(vv.offsetTop + vv.height - r.bottom), left: Math.round(r.left), right: Math.round(innerWidth - r.right), padB: getComputedStyle(play).paddingBottom, playB: Math.round(vv.offsetTop + vv.height - pr.bottom) }; })())`));
+      rows.push(`| ${eng} | ${en} | ${g.below} | ${g.left} · ${g.right} | ${g.padB} (판 아래 ${g.playB}) | ${Math.abs(g.below - g.left) <= 2 ? '같음(그대로)' : '다름'} |`);
+    } catch (e) { rows.push(`| ${eng} | ${en} | 오류 ${String(e.message).slice(0, 60)} | | | |`); }
+    finally { await S?.close().catch(() => {}); }
+  }
+  writeTable(tdir(ROOT), `${T}-g${process.env.R147_SUFFIX ?? ''}.md`, rows);
+  console.log(`[r147 g] ${T}`);
+}
+
+// H 사진 — 흐린 글 전후 짝(파스텔 · 밤 · 아이폰 SE 360×600 · PC 1280×720): 첫 화면 · ☰ 메뉴 · 설정 창 · 방 대기 · 방 설정 창 · 혼자 하기 시작
+//   (퀴즈 판 · 정답 공개 · 결과는 화면 목록 사진 docs/design/r143/r147cat1 · r147dimbefore-every 를 쓴다) · 사진만 — 표 없음
+async function partDimShot(ctx) {
+  const { ROOT, BASE, sleep } = ctx;
+  const dir = path.join(sdir(ROOT), 'dimshot');
+  const setT = async (P, t) => { await P.evaluate(`document.documentElement.dataset.theme = '${t}'`); await sleep(200); };
+  for (const en of envsOr(['m360s', 'pc'])) for (const th of ['pastel', 'night']) {
+    const eng = 'chromium';
+    let P = null, S = null;
+    try {
+      P = await openPage(eng, en, `r147-dim-${en}-${th}`, { base: BASE });
+      await signUpApi(P, BASE, `${ctx.ACCOUNT_PREFIX}_dm${stamp()}`.toLowerCase(), `흐린글${stamp()}`.slice(0, 10));
+      await P.goto(`${BASE}/`);
+      await P.waitFor("document.querySelector('[data-gb-together]') !== null", 10000);
+      await setT(P, th); await sleep(400);
+      await shot(P, dir, `${en}-${th}-home`);
+      await P.tap('#gb-menu-btn'); await P.waitFor("document.querySelector('.menu-item') !== null", 4000); await sleep(300);
+      await shot(P, dir, `${en}-${th}-menu`);
+      await P.tap('[data-menu="settings"]'); await sleep(700);
+      await shot(P, dir, `${en}-${th}-settings`);
+      await P.pw.keyboard.press('Escape').catch(() => {}); await sleep(300);
+      await P.goto(`${BASE}/`); await P.waitFor("document.querySelector('[data-gb-solo]') !== null", 10000);
+      await setT(P, th);
+      await P.tap('[data-gb-solo]'); await P.waitFor("document.querySelector('[data-solo-start]') !== null", 8000); await sleep(600);
+      await shot(P, dir, `${en}-${th}-solo-start`);
+      S = await openScene(ctx, eng, en, 'lobby');
+      await setT(S.P, th); await sleep(400);
+      await shot(S.P, dir, `${en}-${th}-lobby`);
+      await S.P.evaluate("document.querySelector('[data-sum]')?.click()"); await sleep(800);
+      await shot(S.P, dir, `${en}-${th}-room-settings`);
+    } catch (e) { console.log(`[r147 dimshot] ${en} ${th} 오류 ${e.message}`); }
+    finally { await P?.close().catch(() => {}); await S?.close().catch(() => {}); }
+  }
+  console.log(`[r147 dimshot] ${TAG()} 사진 ${dir}`);
+}
+
+// gpt 지적(R147 사진 검수 1순위) — 혼자 하기 PC 정답 공개: 긴 해설이 두 줄 칸 안 스크롤로 잘리고 [다음] 줄 아래가 빔
+//   가장 긴 해설 문항(/debug/solo-next) × PC 네 크기 × 두 엔진: 해설 칸이 다 보이나(scrollHeight ≤ clientHeight) · [다음] 줄 아래 빈 높이 · 카드 안 자식 높이
+const SOLO_REV_JS = `JSON.stringify((() => { const c = document.querySelector('[data-solo-q]'); if (!c) return null; const cr = c.getBoundingClientRect(); const cs = getComputedStyle(c); const kids = [...c.children].filter((k) => k.getClientRects().length).map((k) => { const r = k.getBoundingClientRect(); return { k: String(k.className).split(' ').slice(0, 2).join('.'), top: Math.round(r.top - cr.top), h: Math.round(r.height), sh: k.scrollHeight, ch: k.clientHeight }; }); const ex = c.querySelector('.solo-reveal-big'); const act = c.querySelector('.solo-explain-actions'); const ar = act?.getBoundingClientRect(); return { cardH: Math.round(cr.height), padB: cs.paddingBottom, below: ar ? Math.round(cr.bottom - parseFloat(cs.paddingBottom) - ar.bottom) : null, exCut: ex ? ex.scrollHeight - ex.clientHeight : null, kids, page: Math.max(0, document.scrollingElement.scrollHeight - innerHeight) }; })())`;
+async function partSoloReveal(ctx) {
+  const { ROOT, BASE, sleep } = ctx;
+  const T = TAG();
+  const longEx = await ctx.withPg(async (c) => (await c.query(`SELECT id FROM questions WHERE status = 'approved' AND is_active AND question_type = 'short_answer' AND explanation IS NOT NULL ORDER BY length(explanation) DESC LIMIT 1`)).rows[0]?.id);
+  const rows = [`R147 혼자 하기 PC 정답 공개 가장 긴 해설(문항 ${longEx}) — 해설 잘림(scrollHeight − clientHeight) · [다음] 줄 아래 빈 높이`, '', '| 엔진 | 크기 | 카드 높이 | 해설 잘림 px | [다음] 아래 빈 높이 | 화면 스크롤 | 판정 | 자식(위 · 높이) |', '|---|---|---|---|---|---|---|---|'];
+  let n = 0, fail = 0;
+  for (const eng of engines()) for (const en of envsOr(['pc', 'lap', 'pc-z125', 'pc-z150'])) {
+    let S = null;
+    try {
+      S = await openScene(ctx, eng, en, 'solo-start');
+      const acc = await S.P.evaluate("fetch('/api/auth/me').then((r) => r.json()).then((j) => j?.account?.accountId ?? null)");
+      await fetch(`${BASE}/debug/solo-next`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ accountId: acc, ids: [String(longEx), String(longEx)] }) }).catch(() => {});
+      await S.P.tap('[data-solo-start]');
+      await S.P.waitFor("document.querySelector('[data-solo-q]')?.dataset.soloPhase === 'question' && !!document.querySelector('[data-solo-q] .q-text')", 20000);
+      await sleep(800);
+      let rev = false;
+      for (let t = 0; t < 4 && !rev; t += 1) {
+        for (let i = 0; i < 2; i += 1) { await S.P.evaluate("document.querySelector('[data-solo-giveup]')?.click()"); await sleep(500); }
+        rev = await S.P.waitFor("document.querySelector('[data-solo-reveal]') !== null", 4000);
+      }
+      if (!rev) throw new Error('정답 공개로 못 감');
+      await sleep(900);
+      const d = JSON.parse(await S.P.evaluate(SOLO_REV_JS));
+      await shot(S.P, path.join(sdir(ROOT), 'soloreveal'), `${eng}-${en}`);
+      const bad = [];
+      if (d.exCut > 1) bad.push(`해설 잘림 ${d.exCut}`);
+      // [다음] 아래 빈 높이 = '일시정지됨' 줄 자리(R135 — 늘 잡아 둠)라 기록만
+      if (d.page) bad.push(`화면 스크롤 ${d.page}`);
+      n += 1; if (bad.length) fail += 1;
+      rows.push(`| ${eng} | ${en} | ${d.cardH} | ${d.exCut} | ${d.below} | ${d.page} | ${bad.join(' · ') || '통과'} | ${d.kids.map((k) => `${k.k} ${k.top}·${k.h}${k.sh > k.ch + 1 ? `(sh${k.sh})` : ''}`).join(' / ')} |`);
+    } catch (e) { n += 1; fail += 1; rows.push(`| ${eng} | ${en} | | | | | 오류 ${String(e.message).slice(0, 60)} 미측정 | |`); }
+    finally { await S?.close().catch(() => {}); }
+  }
+  rows[0] += ` — 칸 ${n} · 걸림 ${fail}`;
+  writeTable(tdir(ROOT), `${T}-soloreveal${process.env.R147_SUFFIX ?? ''}.md`, rows);
+  console.log(`[r147 soloreveal] ${T} 칸 ${n} 걸림 ${fail}`);
+}
+
 export async function r147Flow(ctx, partArg) {
   const parts = partArg.split(',');
   mkdirSync(tdir(ctx.ROOT), { recursive: true });
@@ -601,8 +698,11 @@ export async function r147Flow(ctx, partArg) {
     if (parts.includes('d')) await partD(ctx);
     if (parts.includes('f')) await partF(ctx);
     if (parts.includes('e')) await partE(ctx);
+    if (parts.includes('g')) await partG(ctx);
     if (parts.includes('notice')) await partNotice(ctx);
     if (parts.includes('longdiag')) await partLongDiag(ctx);
+    if (parts.includes('dimshot')) await partDimShot(ctx);
+    if (parts.includes('soloreveal')) await partSoloReveal(ctx);
   } finally {
     await closeAll();
   }
