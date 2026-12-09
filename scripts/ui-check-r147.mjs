@@ -493,6 +493,40 @@ async function partLongDiag(ctx) {
   console.log(rows.join('\n'));
 }
 
+// ─────────────────────────────────────────────────────────────────────────────
+// E — 노래 · 퀴즈 · 미니게임 방: 입력칸에 초점을 둔 채(키보드 없음) 높이 600 ↔ 800 을 R147_E_N(기본 100)번 — 화면 스크롤이 0 이 아닌 횟수
+// ─────────────────────────────────────────────────────────────────────────────
+async function partE(ctx) {
+  const { ROOT, sleep } = ctx;
+  const T = TAG();
+  const N = Number(process.env.R147_E_N ?? 100);
+  const W = Number(process.env.R147_E_W ?? 390);
+  const rows = ['| 엔진 | 장면 | 바꾼 횟수 | 화면 스크롤 ≠ 0 | 그 높이 · 값(처음 몇) | 판정 |', '|---|---|---|---|---|---|'];
+  let n = 0, fail = 0;
+  for (const eng of engines()) for (const scn of (process.env.R146_SCENES ?? 'song,quiz,mg-photo-play').split(',')) {
+    let S = null;
+    try {
+      S = await openScene(ctx, eng, 'm390', scn);
+      if (!S.ok) throw new Error('장면 못 엶');
+      const bad = [];
+      for (let i = 0; i < N; i += 1) {
+        const h = [600, 800, 620, 760, 640, 700][i % 6];
+        await S.P.evaluate("document.querySelector('[data-chat-input]')?.focus({ preventScroll: true })");
+        await S.P.pw.setViewportSize({ width: W, height: h });
+        await sleep(350 + (i % 3) * 150);
+        const v = await S.P.evaluate('(() => { const se = document.scrollingElement; return Math.max(0, se.scrollHeight - innerHeight); })()');
+        if (v > 0) bad.push(`${h}:${v}`);
+      }
+      n += 1; if (bad.length) fail += 1;
+      rows.push(`| ${eng} | ${scn} | ${N} | ${bad.length} | ${bad.slice(0, 6).join(' ')} | ${bad.length ? '✗' : '통과'} |`);
+    } catch (e) { n += 1; fail += 1; rows.push(`| ${eng} | ${scn} | | | 오류 ${String(e.message).slice(0, 80)} | 미측정 |`); }
+    finally { await S?.close().catch(() => {}); }
+  }
+  rows.unshift(`R147 E 초점 둔 채 높이 바꾸기(${T}) — 칸 ${n} · 걸림 ${fail} · 폭 ${W}`, '');
+  writeTable(tdir(ROOT), `${T}-e${process.env.R147_SUFFIX ?? ''}.md`, rows);
+  console.log(`[r147 e] ${T} 칸 ${n} 걸림 ${fail}`);
+}
+
 export async function r147Flow(ctx, partArg) {
   const parts = partArg.split(',');
   mkdirSync(tdir(ctx.ROOT), { recursive: true });
@@ -502,6 +536,7 @@ export async function r147Flow(ctx, partArg) {
     if (parts.includes('c')) await partC(ctx);
     if (parts.includes('d')) await partD(ctx);
     if (parts.includes('f')) await partF(ctx);
+    if (parts.includes('e')) await partE(ctx);
     if (parts.includes('longdiag')) await partLongDiag(ctx);
   } finally {
     await closeAll();

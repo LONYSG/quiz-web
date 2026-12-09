@@ -13471,3 +13471,20 @@ html[data-form='phone'].kb-open .draw-hintband.inhead:has(> .draw-hint-slot) { b
 :where(.ui-mobile.kb-open) .room.kb-fit[data-state='LIAR'] .liar-card.liar-describe .liar-table:has(.liar-cell.turn) .liar-cell.turn .liar-cell-no { display: none; }
 :where(.ui-mobile.kb-open) .room.kb-fit[data-state='LIAR'] .liar-card.liar-describe .liar-table:has(.liar-cell.turn) .liar-cell.turn :is(.liar-cell-nick, .liar-me-tag) { display: inline-block; }
 :where(.ui-mobile.kb-open) .room.kb-fit[data-state='LIAR'] .liar-card.liar-describe .liar-table:has(.liar-cell.turn) .liar-cell.turn .liar-cell-nick { flex: 0 0 auto; white-space: nowrap; }
+
+/* =============================================================================
+   ★★★ R147 D — 혼자 하기 PC 문제 화면: 판 덩어리(목숨 줄 · 문제 카드 · 입력 줄)가 위에 붙고 아래 절반이 비었다(853×480 · 1024×576 · 1280×720 · 1536×864 — tmp/r147/before-d.md 위 몫 0.11~0.26)
+   → ① 덩어리를 세로 가운데로 ② 문제 카드 높이를 화면 높이로 정한다(문제 길이 · 힌트 · 정답 공개 · 해설에 따라 카드가 자라고 줄어 [포기] · 입력칸이 문제마다 7~21px 튀었다)
+     카드 안: 머리 줄 위 · [포기] 줄(정답 공개면 [다음] 줄)은 카드 아래 끝 · 넘치는 글은 문제 글 · 정답 공개 칸 안 스크롤(docs/29 q-text · solo-reveal)
+   휴대폰(키보드 맞춤 solo-fit 포함)은 건드리지 않는다
+   ============================================================================= */
+:where(.ui-pc) .solo-screen.solo-play,
+html[data-form='phone']:not(.kb-open) .solo-screen.solo-play.solo-fit-wide { justify-content: center; }
+:where(.ui-pc) .solo-play > .question-card.solo-q,
+html[data-form='phone']:not(.kb-open) .solo-play.solo-fit-wide > .question-card.solo-q { flex: 0 0 auto; height: clamp(240px, calc(100dvh - 250px), 300px); box-sizing: border-box; min-height: 0; overflow: hidden; }
+:where(.ui-pc) .solo-play > .question-card.solo-q > :is(.q-text, .solo-reveal-big),
+html[data-form='phone']:not(.kb-open) .solo-play.solo-fit-wide > .question-card.solo-q > :is(.q-text, .solo-reveal-big) { flex: 0 1 auto; min-height: 1.3em; overflow-y: auto; overscroll-behavior: contain; }
+:where(.ui-pc) .solo-play > .question-card.solo-q > :not(.q-text, .solo-reveal-big),
+html[data-form='phone']:not(.kb-open) .solo-play.solo-fit-wide > .question-card.solo-q > :not(.q-text, .solo-reveal-big) { flex-shrink: 0; }
+:where(.ui-pc) .solo-play > .question-card.solo-q > :is(.action-bar.q-foot.solo-q-foot, .solo-explain-actions),
+html[data-form='phone']:not(.kb-open) .solo-play.solo-fit-wide > .question-card.solo-q > :is(.action-bar.q-foot.solo-q-foot, .solo-explain-actions) { margin-top: auto; }
