@@ -3,7 +3,9 @@
 
 · 127.0.0.1 에서만 듣는다. 밖에서는 Cloudflare 터널의 길 규칙(/etc/cloudflared/config.yml 의 path)이 넘겨 준다.
 · 들어오는 길 둘(둘 다 서버의 환경 파일에만 있고 저장소에는 없다):
-  ① MEMO_PASS — memo.quizdojang.com 의 뿌리(/). 처음에 암호를 한 번 넣으면 그 브라우저는 쿠키로 기억한다. 다섯 번 틀리면 1분 막는다.
+  ① 암호 — memo.quizdojang.com 의 뿌리(/). 처음에 암호를 한 번 넣으면 그 브라우저는 쿠키로 기억한다. 다섯 번 틀리면 1분 막는다.
+     암호는 찬종이 쪽의 [암호 바꾸기]로 직접 정한다 → 글 옆 pass.json 에 소금 친 해시로만 남는다(원문은 어디에도 없다 · 바꾸면 다른 브라우저는 다시 넣어야 한다).
+     아직 한 번도 안 정했으면 환경 파일의 MEMO_PASS(처음 한 번용)가 암호다.
   ② MEMO_PATH — 짐작할 수 없는 긴 길(암호 없이 · 옮기는 동안만 남겨 둔 옛 길 · 비우면 닫힌다).
   그 밖의 길은 전부 404.
 · 저장 = 파일 하나(MEMO_FILE). 마지막에 저장한 쪽이 이긴다. 비밀번호 · 비밀값은 여기 적지 않는다.
@@ -17,8 +19,51 @@ import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 BASE = os.environ.get("MEMO_PATH", "").rstrip("/")  # 예: /memo-0123abcd… (비면 옛 길 닫힘)
+FILE = os.environ.get("MEMO_FILE", "/var/lib/quizdojang-memo/memo.txt")
 PASS = os.environ.get("MEMO_PASS", "")  # 비면 뿌리 길 닫힘
-COOKIE = hmac.new(PASS.encode(), b"quizdojang-memo-cookie-v1", hashlib.sha256).hexdigest() if PASS else ""
+PASSFILE = os.path.join(os.path.dirname(FILE), "pass.json")
+
+
+def pass_state():
+    try:
+        with open(PASSFILE, encoding="utf-8") as f:
+            return json.load(f)
+    except (FileNotFoundError, ValueError):
+        return None
+
+
+def pass_on():
+    return bool(pass_state() or PASS)
+
+
+def pass_hash(pw, salt):
+    return hashlib.pbkdf2_hmac("sha256", pw.encode("utf-8"), bytes.fromhex(salt), 200_000).hex()
+
+
+def pass_ok(pw):
+    st = pass_state()
+    if st:
+        return hmac.compare_digest(pass_hash(pw, st["salt"]), st["hash"])
+    return bool(PASS) and hmac.compare_digest(pw.encode("utf-8"), PASS.encode("utf-8"))
+
+
+def cookie_now():
+    st = pass_state()
+    key = bytes.fromhex(st["secret"]) if st else PASS.encode("utf-8")
+    return hmac.new(key, b"quizdojang-memo-cookie-v1", hashlib.sha256).hexdigest() if (st or PASS) else ""
+
+
+def pass_set(pw):
+    salt = os.urandom(16).hex()
+    st = {"salt": salt, "hash": pass_hash(pw, salt), "secret": os.urandom(32).hex()}
+    tmp = PASSFILE + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(st, f)
+    os.chmod(tmp, 0o600)
+    os.replace(tmp, PASSFILE)
+
+
+COOKIE_ATTR = "; Path=/; Max-Age=31536000; Secure; HttpOnly; SameSite=Strict"
 LOCK = threading.Lock()
 FAILS = []  # 틀린 시각들(초)
 
@@ -38,7 +83,6 @@ p{position:fixed;top:calc(50% + 44px);left:0;right:0;text-align:center;font-size
 <p>__MSG__</p>
 </body></html>
 """
-FILE = os.environ.get("MEMO_FILE", "/var/lib/quizdojang-memo/memo.txt")
 PORT = int(os.environ.get("MEMO_PORT", "4030"))
 MAX = 300_000
 
@@ -54,10 +98,22 @@ header{display:flex;align-items:center;gap:12px;padding:8px 12px;border-bottom:1
 header b{font-size:15px}
 #st{font-size:13px;color:#746793;margin-left:auto}
 button{font:inherit;font-size:13px;font-weight:700;padding:6px 14px;border-radius:999px;border:1.5px solid #e6dcf7;background:#f7f3ff;color:#3a3156;cursor:pointer}
+dialog{border:1.5px solid #e6dcf7;border-radius:20px;padding:15px;color:#3a3156}
+dialog::backdrop{background:rgba(20,16,40,.45)}
+dialog form{display:flex;flex-direction:column;gap:12px;width:15em}
+dialog input{font:inherit;font-size:15px;padding:9px 12px;border-radius:12px;border:1.5px solid #e6dcf7;background:#f7f3ff;color:#3a3156}
+dialog div{display:flex;gap:8px}dialog div button{flex:1;font-size:15px;padding:8px 16px}
+#po{background:#704aff;border-color:#704aff;color:#fff}
+#pm{font-size:13.6px;font-weight:700;color:#db1038;min-height:1.4em}
 textarea{flex:1;border:0;outline:0;resize:none;padding:14px;font:14px/1.6 Consolas,'D2Coding','Malgun Gothic',monospace;background:#fff;color:#2a2244;tab-size:2;white-space:pre;overflow:auto}
 </style></head><body>
-<header><b>메모</b><button id="wrap" type="button">줄 바꿈 켜기</button><button id="all" type="button">전체 복사</button><span id="st">불러오는 중</span></header>
+<header><b>메모</b><button id="wrap" type="button">줄 바꿈 켜기</button><button id="all" type="button">전체 복사</button><button id="pw" type="button">암호 바꾸기</button><span id="st">불러오는 중</span></header>
 <textarea id="t" spellcheck="false" autocomplete="off"></textarea>
+<dialog id="dlg"><form id="pf" method="dialog"><b>암호 바꾸기</b>
+<input id="p1" type="password" placeholder="새 암호" autocomplete="new-password">
+<input id="p2" type="password" placeholder="한 번 더" autocomplete="new-password">
+<span id="pm"></span>
+<div><button type="button" id="pc">취소</button><button type="submit" id="po">바꾸기</button></div></form></dialog>
 <script>
 const t=document.getElementById('t'),st=document.getElementById('st');
 let ver=0,dirty=false,timer=null,saving=false;
@@ -80,6 +136,14 @@ async function save(){
 t.addEventListener('input',()=>{dirty=true;say('고치는 중');clearTimeout(timer);timer=setTimeout(save,600)});
 document.getElementById('all').onclick=async()=>{try{await navigator.clipboard.writeText(t.value);say('전체 복사함')}catch(e){t.select();document.execCommand('copy');say('전체 복사함')}};
 document.getElementById('wrap').onclick=e=>{const on=t.style.whiteSpace!=='pre-wrap';t.style.whiteSpace=on?'pre-wrap':'pre';e.target.textContent=on?'줄 바꿈 끄기':'줄 바꿈 켜기'};
+const dlg=document.getElementById('dlg'),p1=document.getElementById('p1'),p2=document.getElementById('p2'),pm=document.getElementById('pm');
+document.getElementById('pw').onclick=()=>{p1.value=p2.value='';pm.textContent='';dlg.showModal();p1.focus()};
+document.getElementById('pc').onclick=()=>dlg.close();
+document.getElementById('pf').addEventListener('submit',async e=>{e.preventDefault();
+  if(p1.value!==p2.value){pm.textContent='두 칸이 다릅니다.';return}
+  try{const r=await fetch(api.replace(/data$/,'pass'),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({new:p1.value})});const j=await r.json();
+    if(!r.ok){pm.textContent=j.error||'바꾸지 못했습니다.';return}
+    dlg.close();say('암호를 바꿨습니다')}catch(x){pm.textContent='연결 안 됨'}});
 load(true);setInterval(()=>load(false),3000);
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
 </script></body></html>
@@ -118,27 +182,30 @@ class H(BaseHTTPRequestHandler):
         return self.path.split("?", 1)[0].rstrip("/")
 
     def authed(self):
-        if not PASS:
+        want = cookie_now()
+        if not want:
             return False
         for part in self.headers.get("Cookie", "").split(";"):
             k, _, v = part.strip().partition("=")
-            if k == "memo" and hmac.compare_digest(v, COOKIE):
+            if k == "memo" and hmac.compare_digest(v, want):
                 return True
         return False
 
     def where(self):
-        """이 요청이 어느 길인가: 'page' · 'data' · 'login' · None(404). 옛 긴 길은 암호 없이, 뿌리 길은 쿠키가 있어야."""
+        """이 요청이 어느 길인가: 'page' · 'data' · 'pass' · 'login' · 'need'(암호 필요) · None(404). 옛 긴 길은 암호 없이, 뿌리 길은 쿠키가 있어야."""
         p = self.path_only()
         if BASE and p == BASE:
             return "page"
         if BASE and p == BASE + "/data":
             return "data"
-        if PASS and p in ("", "/data", "/login"):
+        if BASE and p == BASE + "/pass":
+            return "pass"
+        if pass_on() and p in ("", "/data", "/pass", "/login"):
             if p == "/login":
                 return "login"
             if not self.authed():
                 return "need"
-            return "page" if p == "" else "data"
+            return {"": "page", "/data": "data", "/pass": "pass"}[p]
         return None
 
     def login_page(self, msg="", code=200):
@@ -177,7 +244,7 @@ class H(BaseHTTPRequestHandler):
             FAILS[:] = [t for t in FAILS if now - t < 60]
             if len(FAILS) >= 5:
                 return self.login_page("여러 번 틀렸습니다. 1분 뒤에 다시 해 주세요.", 429)
-            ok = hmac.compare_digest(got.encode(), PASS.encode())
+            ok = pass_ok(got)
             if not ok:
                 FAILS.append(now)
         if not ok:
@@ -185,10 +252,34 @@ class H(BaseHTTPRequestHandler):
             return self.login_page("암호가 다릅니다.", 401)
         self.send_response(303)
         self.send_header("Location", "/")
-        self.send_header("Set-Cookie", "memo=" + COOKIE + "; Path=/; Max-Age=31536000; Secure; HttpOnly; SameSite=Strict")
+        self.send_header("Set-Cookie", "memo=" + cookie_now() + COOKIE_ATTR)
         self.send_header("Cache-Control", "no-store")
         self.send_header("Content-Length", "0")
         self.end_headers()
+
+    def do_pass(self):
+        try:
+            n = int(self.headers.get("Content-Length", "0"))
+        except ValueError:
+            n = -1
+        if n < 0 or n > 2000:
+            return self.send(413, "text/plain; charset=utf-8", b"too large")
+        try:
+            new = json.loads(self.rfile.read(n).decode("utf-8")).get("new", "")
+        except (ValueError, AttributeError):
+            new = ""
+        if not isinstance(new, str) or len(new) < 4 or len(new) > 200:
+            return self.send(400, "application/json; charset=utf-8", json.dumps({"error": "암호는 네 글자 이상이어야 합니다."}).encode())
+        with LOCK:
+            pass_set(new)
+        body = b'{"ok": true}'
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Set-Cookie", "memo=" + cookie_now() + COOKIE_ATTR)  # 바꾼 이 브라우저는 그대로 들어와 있다
+        self.end_headers()
+        self.wfile.write(body)
 
     def do_POST(self):
         w = self.where()
@@ -196,6 +287,8 @@ class H(BaseHTTPRequestHandler):
             return self.do_login()
         if w == "need":
             return self.send(401, "text/plain; charset=utf-8", b"login")
+        if w == "pass":
+            return self.do_pass()
         if w != "data":
             return self.send(404, "text/plain; charset=utf-8", b"not found")
         try:
