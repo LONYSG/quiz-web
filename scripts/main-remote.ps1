@@ -79,8 +79,10 @@ if ($Window -eq 'Push') {
   Remove-Item $f -Force
   Set-Location $repo
   $msg = $lines[0]; $paths = @($lines | Select-Object -Skip 1)
-  $bad = @($paths | Where-Object { $_ -match '["''`;|&<>$*?]' -or $_ -match '^\s*[-/\]' -or $_ -match '\.\.' -or $_ -match '^[A-Za-z]:' -or -not (Test-Path $_) })
+  $bad = @($paths | Where-Object { $_ -match '["''`;|&<>$*?]' -or $_ -match '^\s*[-/\\]' -or $_ -match '\.\.' -or $_ -match '^[A-Za-z]:' -or -not (Test-Path $_) })
   if (-not $msg -or $msg -match '["`$]' -or $paths.Count -eq 0 -or $bad.Count) { Add-Content -Encoding UTF8 $ev "$(Get-Date -Format s) [Push] 받지 않음 — 커밋 글이 없거나 경로가 없거나 틀림: $($bad -join ' | ')"; return }
+  [Console]::OutputEncoding = [Text.Encoding]::UTF8   # git 이 내는 한글이 기록에서 깨지지 않게
+  $ErrorActionPreference = 'SilentlyContinue'          # git 은 진행 글을 stderr 로 낸다 — 오류로 싸이지 않게(결과는 아래 "안 올린 커밋"으로 본다)
   & git add -- $paths 2>&1 | Out-Null
   $c = (& git commit -m $msg -m 'Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>' -- $paths 2>&1 | Out-String).Trim() -replace '\s+', ' '
   $r = (& git pull --rebase --autostash 2>&1 | Out-String).Trim() -replace '\s+', ' '
