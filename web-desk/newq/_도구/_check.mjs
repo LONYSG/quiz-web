@@ -20,6 +20,7 @@ const n = (s) => normalizeAnswer(String(s ?? ''));
 const taken = new Map();
 for (const l of readFileSync(H + '_도구/_taken.tsv', 'utf8').split('\n')) {
   if (!l) continue; const [s, , f] = l.split('\t');
+  if (args.some((x) => s.startsWith(`새재료-${59 + +x}/`))) continue; // 지금 다시 돌리는 조각이 이미 _taken 에 들어가 있으면 제 자신과 겹친다고 나온다(12-09)
   for (const x of (f || '').split('|')) if (x && !taken.has(n(x))) taken.set(n(x), s);
 }
 const mineOut = new Set(args.map((x) => `새재료-${59 + +x}.json`));
@@ -117,6 +118,18 @@ for (const nn of args) {
   try { r = keep.length ? await dictCheck(keep.map((it) => it.answer)) : []; } catch (e) { console.log('   (사전 조회 실패 — 표기는 wiki/none 으로만:', e.cause?.code || e.message, ')'); }
   const hit = new Map(r.map((x) => [x.word, x]));
   for (const it of keep) { const x = hit.get(it.answer); it.spelling = x?.found ? 'dict' : (/wikipedia\.org/.test(it.core.url) ? 'wiki' : 'none'); }
+  // 12-09 찬종: 정답 = 표준국어대사전 표기 · 위키 표기는 인정 답. 정답이 사전에 없으면 인정 답(한글)도 사전에 물어,
+  //   ★ 기계로는 절대 맞바꾸지 않는다(글자가 비슷해도 다른 개념일 수 있다 · 찬종 12-09) — dictAlso 로 표시만 하고 VERIFY 가 사전 뜻풀이를 읽고 같은 대상일 때만 바꾼다
+  const lev = (a, b) => { const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let k = 1; k <= b.length; k++) d[0][k] = k; for (let i = 1; i <= a.length; i++) for (let k = 1; k <= b.length; k++) d[i][k] = Math.min(d[i - 1][k] + 1, d[i][k - 1] + 1, d[i - 1][k - 1] + (a[i - 1] === b[k - 1] ? 0 : 1)); return d[a.length][b.length]; };
+  const sq = (s) => String(s).replace(/[-^\s]/g, '');
+  const need = keep.filter((it) => it.spelling !== 'dict' && (it.also || []).some((s) => /^[가-힣\s]+$/.test(s)));
+  let r2 = [];
+  try { const ws = [...new Set(need.flatMap((it) => it.also.filter((s) => /^[가-힣\s]+$/.test(s))))]; r2 = ws.length ? await dictCheck(ws) : []; } catch (e) { console.log('   (인정 답 사전 조회 실패:', e.cause?.code || e.message, ')'); }
+  const hit2 = new Map(r2.map((x) => [x.word, x]));
+  for (const it of need) {
+    const inDict = it.also.filter((s) => hit2.get(s)?.found); if (!inDict.length) continue;
+    it.dictAlso = inDict; console.log('   인정 답이 사전에 있음(안 바꿈 · VERIFY 가 뜻을 보고 정함)', it.key, it.answer, '←', inDict.join(' · '));
+  }
   // 번호 = 59+NN 이 원칙이지만, 그 자리에 다른 조각의 파일이 이미 있으면(되살림 묶음 123 · 124 · 조각 64 · 65 → 153 · 154) 155 부터 빈 번호를 쓴다 — 덮어쓰지 않는다
   let no = 59 + +nn;
   const mine = (k) => { const f = `${OUT}새재료-${k}.json`; if (!existsSync(f)) return true; try { return new RegExp(`조각 ${nn} `).test(JSON.parse(readFileSync(f, 'utf8')).made || ''); } catch { return false; } };
