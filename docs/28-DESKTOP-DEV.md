@@ -8,6 +8,8 @@
 - 작업 노트북 = 설계 창(찬종이 말하는 곳 · 지시서 · 실 반영 · 사진 확인)과 영상 창. 데스크탑 = MAIN · GEN · VERIFY · gpt(Codex). 설계 창이 데스크탑의 창을 원격으로 띄우고(`QuizMain` · `QuizGen` · `QuizVerify`) 끝은 git 으로 받는다 → 핫스팟이 끊겨도 작업은 집에서 계속 돈다. 찬종이 직접 보고 싶으면 원격 데스크톱으로 들어가면 그 창들이 그대로 있다.
 - 아래 "한눈에" 표와 "데스크탑에는 실서버 접속 설정을 넣지 않습니다"는 **옛 것**이다: 12-09 에 데스크탑 전용 열쇠(`quiz-desktop-to-server`)를 실서버에 등록했다(찬종 "넣는다") → 데스크탑에서 `ssh quizdojang`(Tailscale) · `quizdojang-lan`(집 안)이 된다 = GEN 굴 5435 · ops.bat 이 노트북과 같은 이름으로 돈다. 노트북 열쇠와 따로라 한쪽만 끊을 수 있다. 실 반영(`quizdojang-deploy`)은 설계 창이 노트북에서 그대로 한다.
 - 데스크탑에 원래 있던 것: `.env` · 그림 자산 · 개발 DB · Codex(로그인됨) · Playwright. 없는 것: ffmpeg · 호스트 psql/docker(= `wsl docker` · `scripts/docker-bin.mjs`). 안 옮긴 것: `backups/`(2.2GB · 실 백업은 서버에) · 끝난 판의 판정 원본.
+- **작업 창 기록**(12-09 찬종 "시작할 때, 끝날 때 로그 잘 남겨서 파악이 용이하게"): 데스크탑 저장소의 `.claude/settings.local.json`(git 밖) 훅이 `scripts/worker-log.mjs` 를 부른다 → `tmp/main-remote/events.log` 에 한 줄씩 — `[창] 시작`(세션 · 커밋) · `말 받음`(받은 말) · `멈춤`(마지막 커밋 · 안 올린 커밋 수 · 커밋 안 한 파일 수 · 방금 쓴 보고 · Claude 의 마지막 말). 창 이름은 `QUIZ_WINDOW`(main-remote.ps1 · claude4.ps1 이 넣음). 설계 창은 `main-remote.ps1 -Status` 로 세 창 상태 + 기록 끝 12줄을 본다. "멈춤"은 Claude 가 대답을 마칠 때마다 찍힌다(판이 끝났거나 · 물음에서 멈췄거나 · 한도에 걸렸거나 — 마지막 말로 가른다).
+- 접속 예비 길: `ssh desktop-ts`(Tailscale 로 바로 · 서버 PC 를 안 거침).
 - 기억 폴더: 기준은 노트북(설계). 작업 창도 읽을 수 있게 `scripts/desktop-mem-sync.sh` 로 데스크탑에 한 방향 복사한다(데스크탑 작업 창이 적은 제 메모는 남긴다).
 - 지킬 것: **화면 검사는 한 PC 에서 한 번에 하나** — MAIN 과 화면 검사를 하는 VERIFY 를 데스크탑에서 같이 돌리지 않는다(카드 판정 VERIFY 는 같이 돌아도 된다). 집 전기 · 인터넷이 멈추면 작업 창이 다 멈춘다 → 노트북에서도 돌릴 수 있게 저장소 · DB 는 그대로 둔다.
 
