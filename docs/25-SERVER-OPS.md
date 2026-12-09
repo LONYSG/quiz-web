@@ -114,6 +114,7 @@
 
 ## 9. 다른 창이 알아야 할 것 [계획]
 
+- ★ 2026-12-09: 아래의 "작업 PC"는 이제 **데스크탑**이다(설계 · GEN · VERIFY · MAIN · gpt 가 거기서 돈다 · 영상만 작업 노트북 · docs/28). 데스크탑도 같은 이름 `quizdojang` 으로 실서버에 닿는다(전용 열쇠 `quiz-desktop-to-server`) — 명령은 그대로.
 - **GEN**(문제 싣기): 옮긴 뒤 실 DB 는 노트북에 있다. 작업 PC 에서 `ssh -N -L 5435:127.0.0.1:5434 quizdojang` 로 굴을 뚫고 `DATABASE_URL` 의 포트만 5435 로 바꿔 싣는다(작업 PC 의 5434 는 dev · 검사 DB 가 계속 쓴다). 지시서에 그 줄을 넣는다. 싣기 전 백업은 노트북에서(`ssh quizdojang quizdojang-backup`).
 - **MAIN**: dev · 검사는 지금처럼 작업 PC(3001 · quizweb_dev · quizweb_test). 실 서버를 건드리지 않는다는 규칙은 그대로. `play.json` 빌드 빗장은 실 서버가 작업 PC 에 없으므로 뜻이 없어진다 → 그 라운드에서 정리.
 - **설계**: 실 반영 = `ssh quizdojang quizdojang-deploy <커밋>` · 영상 장부 → DB = `video-sync` 를 굴(5435)로 · 유튜브 주소 옮기기도 같은 길.
