@@ -2,6 +2,7 @@
 
 2026-12-01 설계 창 · 찬종: "요소가 많을때는 나열하는게 아니라 별도 메뉴로 묶어서 펼쳐보기를 하든, 팝업을 띄우든 하는게 낫지. 디자인 기본이 안되어있네. ui/ux 지침서 같은거 읽어보고 우리 사이트에 적용 좀 해."
 읽은 글(연 문서만): Nielsen Norman Group 「Progressive Disclosure」 · 「Defer Secondary Content When Writing for Mobile Users」 · 「Touch Targets on Touchscreens」 · Android Open Source Project 「Android settings design guidelines」 · Volvo Cars Design System 「Chips — usage」.
+값(색 · 글자 크기 · 간격 · 둥글기 · 부품 치수)은 `docs/31-DESIGN.md` 에 있다(12-09) — 이 문서는 "무엇을 어디에 두는가", 31 은 "어떤 값으로 그리는가".
 이 문서는 docs/16 5-1(새 색 · 새 꼴 없음 · 스크롤 없음 · 정본 화면)에 **더하는** 것이다. 어긋나면 찬종의 말 > 5-1 > 이 문서.
 
 ## 1. 한 화면에는 지금 할 일 하나 — 나머지는 한 번 눌러서
