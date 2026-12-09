@@ -57,11 +57,11 @@ if ($Stop) {
 
 # ── 여기부터가 예약 작업이 돌리는 길: 화면에 MAIN 창을 띄운다 ──
 $s = Get-State
-if ($s -and $s.alive) { Add-Content (Join-Path $dir 'launcher.log') "$(Get-Date -Format s) 이미 떠 있음(pid $($s.pid)) — 새로 띄우지 않음"; return }
+if ($s -and $s.alive) { Add-Content -Encoding UTF8 (Join-Path $dir 'launcher.log') "$(Get-Date -Format s) 이미 떠 있음(pid $($s.pid)) — 새로 띄우지 않음"; return }
 
 $prompt = $defaultPrompt
 if (Test-Path $promptFile) { $t = (Get-Content $promptFile -Raw -Encoding UTF8).Trim(); if ($t) { $prompt = $t }; Remove-Item $promptFile -Force }
-if ($prompt -match "[`"'``\r\n]") { Add-Content (Join-Path $dir 'launcher.log') "$(Get-Date -Format s) 할 말에 따옴표 · 줄 바꿈이 있어 띄우지 않음"; return }
+if ($prompt -match "[`"'``\r\n]") { Add-Content -Encoding UTF8 (Join-Path $dir 'launcher.log') "$(Get-Date -Format s) 할 말에 따옴표 · 줄 바꿈이 있어 띄우지 않음"; return }
 
 Set-Location $repo
 $pull = (& git pull --rebase --autostash 2>&1 | Out-String).Trim()
@@ -70,4 +70,4 @@ $p = Start-Process powershell -ArgumentList @('-NoExit', '-ExecutionPolicy', 'By
 Start-Sleep -Milliseconds 800
 $p.Refresh()
 [pscustomobject]@{ pid = $p.Id; started = $p.StartTime.ToString('o'); prompt = $prompt } | ConvertTo-Json | Set-Content $stateFile -Encoding UTF8
-Add-Content (Join-Path $dir 'launcher.log') "$(Get-Date -Format s) 띄움 pid $($p.Id) · 할 말: $prompt · git: $($pull -replace '\s+', ' ')"
+Add-Content -Encoding UTF8 (Join-Path $dir 'launcher.log') "$(Get-Date -Format s) 띄움 pid $($p.Id) · 할 말: $prompt · git: $($pull -replace '\s+', ' ')"
