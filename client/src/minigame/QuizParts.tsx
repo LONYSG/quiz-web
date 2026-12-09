@@ -151,6 +151,20 @@ function RetryImg({ src, alt, className, dims }: { src: string; alt: string; cla
   );
 }
 
+/**
+ * ★★★ R147 C (D-299 자리 옮김) — 수집 기준 날짜 "기준 2026-10-17": 머리 줄이 아니라 판 안(상품 이름 · 문제 · 줄기 글 바로 아래 작은 글 한 줄) ·
+ *   PC · 태블릿 · 휴대폰 같은 자리 · 판 · 정답 공개 같은 자리(옛 머리 줄 자리는 휴대폰 폭 344 · 360 에서 게임 이름을 '얼…' 로 밀었다 — docs/26 §4)
+ */
+export function AsOfLine({ view }: { view: MinigameView }) {
+  const a = view.round?.asOf;
+  if (!a) return null;
+  return (
+    <p className="mg-asof dim mono" title={`${a} 기준으로 모은 값`} data-asof={a}>
+      {`기준 ${a}`}
+    </p>
+  );
+}
+
 /** "이미 본 문항" — 이 문항은 점수 0 */
 export function SeenBadge({ view }: { view: MinigameView }) {
   if (!view.round?.private?.experienced) return null;

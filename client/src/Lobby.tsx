@@ -54,13 +54,13 @@ import ProfilePanel from './ProfilePanel.js';
 import ShopPanel, { useShopDot } from './ShopPanel.js';
 import MinigameStage from './minigame/MinigameStage.js';
 import LiarStage, { LIAR_CHAT_LABEL, liarChatMode } from './LiarStage.js';
-import DrawStage from './DrawStage.js';
+import DrawStage, { DrawBubble } from './DrawStage.js';
 import { LastGameFeedback } from './QuestionFeedback.js';
 import Notice from './Notice.js';
 import { siteInfo } from './site.js';
 import { errorMessage, fetchLastFeedbackGame } from './api.js';
 import type { Social } from './useSocial.js';
-import { isMobileUi, useUiMode } from './uiMode.js';
+import { isMobileUi, useFormFactor, useUiMode } from './uiMode.js';
 import { SIZE_EVT as VFIT_SIZE_EVT, useViewportFit } from './viewportFit.js';
 // ★★★ R117 — 공방 방(스냅샷 room.gongbang 이 있을 때만)
 import { ManageWindows, setManageCtx } from './gongbang/RoomManage.js';
@@ -539,6 +539,10 @@ export default function Lobby({
   // ★★★ R139 2-D — 휴대폰 캐치마인드: 기록 칸 없음 · 새 채팅만 그림판 모서리 말풍선(맞히는 사람 4줄 · 그리는 사람 3줄 · 한 줄 4초 뒤 0.4초 옅어짐 · 넘치면 오래된 것부터) ·
   //   지난 채팅은 말풍선이나 위 💬 를 누를 때 아래 창(옛 R138 O — 두 줄 · 6초)
   const drawMobile = uiModeNow === 'mobile' && state === 'DRAW' && !!snapshot.draw && !snapshot.result;
+  // ★★★ R147 A ② (찬종 12-09 고름) — 휴대폰 + 키보드가 떠 있는 동안 새 채팅 말풍선은 그림판 위가 아니라 입력칸 바로 위 한 줄(가장 새 것 하나 ·
+  //   자리는 키보드 동안 늘 비워 둔다 — 말풍선이 떴다 사라져도 그림판 크기가 흔들리지 않게 · docs/27 §1) · 누르면 지난 채팅 창(그림판 위 말풍선과 같은 동작)
+  const formNow = useFormFactor();
+  const drawKbLine = drawMobile && formNow === 'phone' && kbOpen && snapshot.draw?.phase !== 'king';
   const bubbleSeen = useRef(new Map<string, number>());
   const bubbleAt = (id: string) => {
     if (!bubbleSeen.current.has(id)) bubbleSeen.current.set(id, initialIds.current?.has(id) ? 0 : Date.now());
@@ -789,6 +793,59 @@ export default function Lobby({
     kbOpen,
     vhLow,
   ]);
+
+  // ★★★ R147 B — 맞춤(.room.kb-fit — 키보드가 떴거나 키보드 없이 낮은 휴대폰 화면) 동안 채팅 기록 칸 높이를 **온전한 줄의 합**으로 맞춘다:
+  //   칸 높이가 줄 높이의 배수가 아니라 맨 위 줄이 반쯤 잘려 보였다(라이어 10명 + 키보드 · R146 사진). 기록 칸을 아래에 붙이고(가장 새 줄이 맨 아래)
+  //   아래에서부터 들어가는 줄만큼의 높이로 — 남는 한 줄 미만의 빈 자리는 기록 칸 위(바깥)에 둔다. 퀴즈 · 노래 · 미니게임 · 라이어 같은 길 하나(캐치 휴대폰은 기록 칸이 없다).
+  //   0줄이면 빈 테두리 상자를 감춘다(옛 kbchat 44px 규칙과 같은 뜻). 맞춤이 아니면 손대지 않는다(평소 화면 그대로).
+  useLayoutEffect(() => {
+    const log = logRef.current;
+    const wrap = log?.parentElement as HTMLElement | null | undefined;
+    const room = roomRef.current;
+    if (!log || !wrap || !room) return undefined;
+    const clear = () => {
+      for (const k of ['height', 'flex', 'align-self', 'visibility', 'padding-top']) log.style.removeProperty(k);
+      delete log.dataset.snap;
+    };
+    const snap = () => {
+      if (!room.classList.contains('kb-fit') || !isMobileUi() || getComputedStyle(wrap).display === 'none') {
+        clear();
+        return;
+      }
+      const avail = wrap.clientHeight;
+      // 위 안쪽 여백은 0 — 칸 안 스크롤의 위 여백 자리에는 바로 위 줄의 아래 끝이 비쳐 보인다(맨 아래로 붙였을 때 · 잰 값 8px)
+      log.style.paddingTop = '0px';
+      const cs = getComputedStyle(log);
+      const pad = parseFloat(cs.paddingBottom) + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth);
+      const lines = [...log.children] as HTMLElement[];
+      let used = 0;
+      let n = 0;
+      for (let i = lines.length - 1; i >= 0; i -= 1) {
+        const el = lines[i]!;
+        const h = el.getBoundingClientRect().height + (parseFloat(getComputedStyle(el).marginBottom) || 0);
+        if (pad + used + h > avail + 0.5) break;
+        used += h;
+        n += 1;
+      }
+      const h = Math.ceil(pad + used);
+      log.style.height = `${h}px`;
+      log.style.flex = '0 0 auto';
+      log.style.alignSelf = 'flex-end';
+      log.style.visibility = n === 0 ? 'hidden' : '';
+      log.dataset.snap = String(n);
+      pinToBottom();
+    };
+    snap();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => snap()) : null;
+    ro?.observe(wrap);
+    const mo = new MutationObserver(() => snap());
+    mo.observe(room, { attributes: true, attributeFilter: ['class'] });
+    return () => {
+      ro?.disconnect();
+      mo.disconnect();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [chat, snapshot.liar?.says.length, state, kbOpen, vhLow]);
 
   /**
    * ★★★ R101 (찬종 "채팅창이 너무 작다 · 정답공개할때 125% fhd 에서는 스크롤도 생김 · 어떠한 경우에도 화면에 스크롤이 생기면 안돼")
@@ -1514,6 +1571,13 @@ export default function Lobby({
             {draft.includes(':sp:') && (
               <div className="chat-preview" aria-label="보낼 모습" data-chat-drop>
                 <ChatText text={draft} mine={false} masked={false} />
+              </div>
+            )}
+            {drawKbLine && (
+              <div className="draw-kbline" data-draw-kbline={drawBubbles.length} onClick={() => setDrawChatOpen(true)}>
+                {drawBubbles.slice(-1).map((b) => (
+                  <DrawBubble key={b.id} b={b} />
+                ))}
               </div>
             )}
             <div className={liarMode ? `field-row chat-input-row liar-mode liar-mode-${liarMode}` : 'field-row chat-input-row'} data-chat-drop data-liar-chat-mode={liarMode ?? undefined}>

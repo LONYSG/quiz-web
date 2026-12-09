@@ -8,7 +8,7 @@
 import type { Socket } from 'socket.io-client';
 import type { MinigameView } from '../useRoom.js';
 import { usePlayT0, useFrameNow } from './playClock.js';
-import { NumberInput, QuizImage, SeenBadge, dimsOf } from './QuizParts.js';
+import { AsOfLine, NumberInput, QuizImage, SeenBadge, dimsOf } from './QuizParts.js';
 
 interface Props {
   socket: Socket;
@@ -35,7 +35,9 @@ export default function QuizNumber({ socket, view, serverNow }: Props) {
           <div className="quiz-q-text" data-wrap-ok>
             <p className="quiz-brand dim">{String(p.brand ?? '')}</p>
             <p className="quiz-name no-copy">{String(p.name ?? '')}</p>
-            <p className="quiz-ask">얼마일까요? (원)</p>
+            <AsOfLine view={view} />
+            {/* ★★★ R147 0-1 ⑤ (V129) — 단위 '원'은 입력칸 옆 한 곳만(옛 "얼마일까요? (원)" + 입력칸 옆 '원' 두 번) */}
+            <p className="quiz-ask">얼마일까요?</p>
           </div>
         </div>
       )}
@@ -44,6 +46,7 @@ export default function QuizNumber({ socket, view, serverNow }: Props) {
           {Boolean(p.imageId || p.dummy) && <QuizImage imageId={p.imageId as string | null} dims={dimsOf(p, p.imageId as string | null)} alt="" className="quiz-pic" />}
           <div className="quiz-q-text" data-wrap-ok>
             <p className="quiz-name no-copy">{String(p.question ?? '')}</p>
+            <AsOfLine view={view} />
             <p className="quiz-ask">
               단위: <span className="nowrap">{String(p.unit ?? '')}</span>
             </p>

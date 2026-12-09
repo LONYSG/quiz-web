@@ -229,19 +229,16 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
               aria-label={`${nameOf(a)} ${lastSay ? (lastSay.missing ? '미제출' : lastSay.text) : ''}`}
               onClick={() => openPop(a, isVote ? 'vote' : 'see')}
             >
-              {many ? (
-                <span className="liar-cell-av">
-                  <Avatar xs nickname={nameOf(a)} colorIndex={pl(a)?.colorIndex ?? 0} accountId={a} avatarV={pl(a)?.avatarV ?? null} />
-                </span>
-              ) : (
-                <>
-                  <span className="liar-cell-no mono">{i + 1}</span>
-                  <span className="liar-cell-nick" style={{ color: colorOf(a) }}>
-                    {nameOf(a)}
-                  </span>
-                  {mine && <span className="liar-me-tag">나</span>}
-                </>
-              )}
+              {/* ★★★ R147 B — 칸 셋을 늘 그리고 꼴은 CSS 가 고른다: 표(7명 미만) = 번호 + 닉네임 · 표(휴대폰 7명 이상 · many) = 동그라미만(12-05 2차) ·
+                  키보드 동안 접은 "지금 차례" 한 줄 = 인원과 상관없이 동그라미 + 닉네임(한글 10자까지 다 보임) + 설명(넘치면 …) */}
+              <span className="liar-cell-av">
+                <Avatar xs nickname={nameOf(a)} colorIndex={pl(a)?.colorIndex ?? 0} accountId={a} avatarV={pl(a)?.avatarV ?? null} />
+              </span>
+              <span className="liar-cell-no mono">{i + 1}</span>
+              <span className="liar-cell-nick" style={{ color: colorOf(a) }}>
+                {nameOf(a)}
+              </span>
+              {mine && <span className="liar-me-tag">나</span>}
               <span className="liar-cell-say">
                 {turn ? (
                   <span className="liar-typing" aria-label="설명 중">

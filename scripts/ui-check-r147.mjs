@@ -1,0 +1,510 @@
+// =============================================================================
+// ★★★ R147 1부 — R146 이 남긴 흠: 휴대폰 캐치 + 키보드 · 라이어 10명 접은 줄 닉네임 · 미니게임 머리 줄 이름 · 혼자 하기 낮은 PC · 긴 제시어 · 흐린 글 대비
+//   `ui-check --r147=a,b,c,d,f,dim [--parallel]` · R147_TAG=before|after · R143_ENGINE=chromium|webkit|both · R147_ENVS=… (칸마다 기본 있음)
+//   고치기 전 빌드 = CLIENT_DIST=tmp/r147/dist-before · 표 tmp/r147/<tag>-<part>[-<engine>].md · 사진 docs/design/r147/<tag>/…
+//   a   — 캐치 + 키보드(휴대폰 넷 × 맞히는/그리는): 그림판 한 변 · 보이는 높이 몫 · 그림판을 덮는 넓이 몫 · 힌트가 머리 줄 한 줄 · 키보드 내림 자리(옛 빌드와 견줌 JSON)
+//   b   — 라이어 10명 + 키보드: 접은 "지금 차례" 줄에 닉네임 글(다 보임) · 채팅 기록 맨 위 반 줄(퀴즈 · 노래 · 미니게임 · 라이어)
+//   c   — 모든 미니게임 × 폭 344 · 360 × '599초' × 가장 큰 판 수: 머리 줄 게임 이름이 … 없이 다 보이나 · 기준 날짜 자리
+//   d   — 혼자 하기 문제 화면(PC 네 크기): 판 덩어리 위 빈 높이 ↔ 아래 빈 높이 · [포기] · 입력칸 자리(문제 길이 · 정답 공개)
+//   f   — 캐치 그리는 사람 머리 줄 제시어(가장 긴 제시어) × 15크기: 줄 수 · 머리 줄 높이
+//   dim — (화면 목록 catalogFlow 안에서 늘 돈다 — R147 H) 이 파일은 DIM_JS 만 내보낸다
+// =============================================================================
+import { mkdirSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+import { ENVS, closeAll, kb, kbDown, kbUp, openPage, scene, sceneLine, shot, signUpApi, writeTable } from './ui-check-pw.mjs';
+import { rig, goScene, engines } from './ui-check-r143.mjs';
+import { longNick, toMinigame } from './ui-check-r145.mjs';
+import { openScene } from './ui-check-r146.mjs';
+
+export const TAG = () => process.env.R147_TAG ?? 'after';
+const tdir = (ROOT) => path.join(ROOT, 'tmp', 'r147');
+const sdir = (ROOT) => path.join(ROOT, 'docs', 'design', 'r147', TAG());
+const stamp = () => Date.now().toString(36).slice(-4);
+const envsOr = (def) => (process.env.R147_ENVS ? process.env.R147_ENVS.split(',') : def);
+const EVERY = ['pc', 'lap', 'm360', 'm360s', 'm390', 'ipadmini-p', 'ipadmini-l', 'ipad-p', 'ipad-l', 'tab-p', 'tab-l', 'fold', 'fold-c'];
+
+// ─────────────────────────────────────────────────────────────────────────────
+// H — 흐린 글(--text-dim) 대비: 글자색이 그 테마의 --text-dim 으로 계산되는 보이는 글 전부 ↔ 실제로 칠해진 바탕
+//   뺄 것: 꺼진 것(조상 투명도 < 0.95 — :disabled 0.45 · 끈 .chip 0.6 · 지난 칸 등 → '흐리게 한 것'으로 따로 셈) · 그라데이션 · 그림 바탕('잴 수 없음')
+// ─────────────────────────────────────────────────────────────────────────────
+export const DIM_JS = `JSON.stringify((() => {
+  const parse = (c) => { const m = String(c).match(/rgba?\\(([^)]+)\\)/); if (!m) return null; const v = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return { r: v[0], g: v[1], b: v[2], a: v.length > 3 ? v[3] : 1 }; };
+  const lum = (c) => { const f = (x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b); };
+  const hex = (c) => '#' + [c.r, c.g, c.b].map((x) => Math.round(x).toString(16).padStart(2, '0')).join('');
+  const probe = document.createElement('span'); probe.style.color = 'var(--text-dim)'; document.body.appendChild(probe);
+  const dimC = getComputedStyle(probe).color; probe.remove();
+  const bgOf = (e) => { const stack = []; let named = ''; for (let p = e; p; p = p.parentElement) { const cs = getComputedStyle(p); if (cs.backgroundImage && cs.backgroundImage !== 'none') return { img: true }; const c = parse(cs.backgroundColor); if (c && c.a > 0) { stack.push(c); if (!named) named = (p.className && String(p.className).split(' ')[0]) || p.tagName.toLowerCase(); if (c.a >= 0.99) break; } } let out = { r: 255, g: 255, b: 255 }; for (let i = stack.length - 1; i >= 0; i -= 1) { const c = stack[i]; out = { r: c.r * c.a + out.r * (1 - c.a), g: c.g * c.a + out.g * (1 - c.a), b: c.b * c.a + out.b * (1 - c.a) }; } return { c: out, named }; };
+  const out = { dim: dimC, n: 0, fails: [], faded: 0, img: 0, min: 99 };
+  const vvT = visualViewport ? visualViewport.offsetTop : 0, vvB = visualViewport ? visualViewport.offsetTop + visualViewport.height : innerHeight;
+  for (const e of document.querySelectorAll('body *')) {
+    const own = [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+    if (!own) continue;
+    const cs = getComputedStyle(e);
+    if (cs.color !== dimC) continue;
+    if (!e.getClientRects().length || cs.visibility === 'hidden' || cs.display === 'none') continue;
+    const r = e.getBoundingClientRect(); if (r.width < 1 || r.height < 1 || r.bottom < vvT || r.top > vvB) continue;
+    let o = 1; for (let p = e; p && p !== document.documentElement; p = p.parentElement) o *= Number(getComputedStyle(p).opacity);
+    if (o < 0.05) continue;
+    if (o < 0.95) { out.faded += 1; continue; }
+    const fg = parse(cs.color); const bg = bgOf(e);
+    if (bg.img) { out.img += 1; continue; }
+    out.n += 1;
+    const a = lum(fg), b = lum(bg.c);
+    const ratio = Math.round(((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)) * 100) / 100;
+    const fs = parseFloat(cs.fontSize); const large = fs >= 24 || (fs >= 18.66 && Number(cs.fontWeight) >= 700);
+    if (ratio < out.min) out.min = ratio;
+    if (ratio < (large ? 3 : 4.5)) out.fails.push({ ratio, bg: hex(bg.c), on: bg.named, el: (String(e.className).split(' ')[0] || e.tagName.toLowerCase()), text: e.textContent.trim().slice(0, 16) });
+  }
+  return out;
+})())`;
+
+// ─────────────────────────────────────────────────────────────────────────────
+// A — 캐치 그림판(키보드): 한 변 · 몫 · 덮는 넓이(기하 — 캔버스 상자와 겹치는 보이는 요소의 합집합 넓이 · 격자 24×24)
+// ─────────────────────────────────────────────────────────────────────────────
+const BOARD_JS = `JSON.stringify((() => {
+  const c = document.querySelector('[data-draw-canvas]');
+  if (!c) return null;
+  const cb = c.getBoundingClientRect();
+  const vv = visualViewport; const vh = vv ? vv.height : innerHeight;
+  const anc = new Set(); for (let p = c; p; p = p.parentElement) anc.add(p);
+  const effOp = (e) => { let o = 1; for (let p = e; p && p !== document.documentElement; p = p.parentElement) o *= Number(getComputedStyle(p).opacity); return o; };
+  const cover = [];
+  for (const e of document.querySelectorAll('body *')) {
+    if (anc.has(e) || e === c || c.contains(e)) continue;
+    if (!e.getClientRects().length) continue;
+    const cs = getComputedStyle(e); if (cs.visibility === 'hidden' || cs.display === 'none') continue;
+    const r = e.getBoundingClientRect(); if (r.width < 1 || r.height < 1) continue;
+    if (r.right <= cb.left || r.left >= cb.right || r.bottom <= cb.top || r.top >= cb.bottom) continue;
+    if (effOp(e) < 0.15) continue;
+    // 글이나 바탕이 있는 것만(빈 틀 상자 빼고)
+    const bgc = cs.backgroundColor; const hasBg = bgc && !/rgba\\(0, 0, 0, 0\\)|transparent/.test(bgc);
+    const hasText = [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+    if (!hasBg && !hasText && e.tagName !== 'IMG' && e.tagName !== 'svg') continue;
+    cover.push({ r, nm: (String(e.className?.baseVal ?? e.className).split(' ')[0] || e.tagName.toLowerCase()) });
+  }
+  const G = 24; let hit = 0; const who = {};
+  for (let i = 0; i < G; i += 1) for (let j = 0; j < G; j += 1) {
+    const x = cb.left + (i + 0.5) * cb.width / G, y = cb.top + (j + 0.5) * cb.height / G;
+    const k = cover.find((q) => x >= q.r.left && x <= q.r.right && y >= q.r.top && y <= q.r.bottom);
+    if (k) { hit += 1; who[k.nm] = (who[k.nm] ?? 0) + 1; }
+  }
+  const head = document.querySelector('.draw-head');
+  const hb = document.querySelector('.draw-hintband');
+  const hbr = hb ? hb.getBoundingClientRect() : null;
+  const hr = head ? head.getBoundingClientRect() : null;
+  const hintInHead = !!(hb && head && head.contains(hb));
+  // 힌트가 한 줄에 들어가는지: 힌트 띠 안 글 상자들의 세로 겹침 묶음 수 · 넘침(… 은 됨 — 줄바뀜만 실패)
+  let hintLines = 0;
+  if (hb) { const rs = [...hb.querySelectorAll('*')].filter((e) => e.getClientRects().length && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())).flatMap((e) => [...e.getClientRects()]).sort((a, b) => a.top - b.top); let last = -1e9; for (const q of rs) { if (q.top >= last - 1) { hintLines += 1; last = q.bottom; } else last = Math.max(last, q.bottom); } }
+  const bub = document.querySelector('[data-draw-bubbles], [data-draw-kbline]');
+  const bubR = bub ? bub.getBoundingClientRect() : null;
+  const inp = document.querySelector('[data-chat-input]'); const ir = inp ? inp.getBoundingClientRect() : null;
+  return { side: Math.round(cb.width), vh: Math.round(vh), share: Math.round(cb.width / vh * 100) / 100, cover: Math.round(hit / (G * G) * 1000) / 10, who, hintInHead, hintLines, headH: hr ? Math.round(hr.height) : null, hintH: hbr ? Math.round(hbr.height) : null, bubble: bub ? { kind: bub.dataset.drawKbline !== undefined ? 'kbline' : 'board', top: Math.round(bubR.top), bottom: Math.round(bubR.bottom), h: Math.round(bubR.height) } : null, inputTop: ir ? Math.round(ir.top) : null };
+})())`;
+// 키보드 내림 자리(옛 빌드와 1px 견줌) — 캐치 판 주요 상자
+const SNAP_JS = `JSON.stringify((() => { const o = {}; for (const [k, s] of [['card', '.draw-card'], ['head', '.draw-head'], ['hint', '.draw-hintband'], ['wrap', '.draw-wrap'], ['canvas', '[data-draw-canvas]'], ['tools', '[data-draw-tools]'], ['chat', '.chat-card'], ['input', '[data-chat-input]'], ['send', '.send-btn'], ['bubbles', '[data-draw-bubbles]']]) { const e = document.querySelector(s); if (!e || !e.getClientRects().length) { o[k] = null; continue; } const r = e.getBoundingClientRect(); o[k] = [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)]; } return o; })())`;
+
+// 0-1 ④ — 글끼리 겹침(캐치 판 + 말풍선 줄): 제 글이 있는 보이는 요소 쌍의 상자가 겹치면(한쪽이 다른 쪽을 품지 않을 때) — "○○ 차례!" 알약이 말풍선 글을 가림(V129 e1)
+const TEXT_OVER_JS = `JSON.stringify((() => {
+  const roots = [...document.querySelectorAll('.draw-card, [data-draw-kbline]')];
+  const els = [];
+  for (const r of roots) for (const e of r.querySelectorAll('*')) {
+    if (![...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue;
+    if (!e.getClientRects().length) continue;
+    const cs = getComputedStyle(e); if (cs.visibility === 'hidden') continue;
+    let o = 1; for (let p = e; p && p !== document.documentElement; p = p.parentElement) o *= Number(getComputedStyle(p).opacity);
+    if (o < 0.15) continue;
+    els.push(e);
+  }
+  const out = [];
+  for (let i = 0; i < els.length; i += 1) for (let j = i + 1; j < els.length; j += 1) {
+    const a = els[i], b = els[j]; if (a.contains(b) || b.contains(a)) continue;
+    const p = a.getBoundingClientRect(), q = b.getBoundingClientRect();
+    const w = Math.min(p.right, q.right) - Math.max(p.left, q.left), h = Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top);
+    if (w > 2 && h > 2) out.push((String(a.className).split(' ')[0] || a.tagName) + '×' + (String(b.className).split(' ')[0] || b.tagName) + ' ' + Math.round(w) + 'x' + Math.round(h));
+  }
+  return out;
+})())`;
+
+async function botChat(S, sleep, n = 3) {
+  const bots = S.r?.bots ?? [];
+  const talk = bots.slice(1).length ? bots.slice(1) : bots;
+  for (let i = 0; i < n; i += 1) { const b = talk[i % talk.length]; b?.emit('chat.send', { text: `그림 보고 하는 말 ${i + 1} 이건 뭘까요`, epoch: b.epoch ?? S.r?.M?.epoch ?? null }); await sleep(120); }
+}
+
+async function partA(ctx) {
+  const { ROOT, sleep } = ctx;
+  const T = TAG();
+  const envs = envsOr(['m360s', 'm360', 'm390', 'fold-c']);
+  const rows = ['| 엔진 | 기기 | 역할 | 키보드 | 그림판 한 변 | 보이는 높이 | 몫 | 덮는 넓이 % (누가) | 힌트 머리 줄 · 줄 수 | 말풍선 자리 | 판정 |', '|---|---|---|---|---|---|---|---|---|---|---|'];
+  const snaps = {};
+  let n = 0, fail = 0;
+  // 문턱 — 고친 뒤 잰 값에서 정함(아이폰 SE + 키보드 맞히는 0.49 · 그리는 0.36 · 360×640 0.54 · 0.43 · 390 0.65 · 0.60 — tmp/r147/wip-a-2.md) · 고치기 전 0.23 · 0.14
+  const MIN_SHARE_G = Number(process.env.R147_MIN_SHARE_G ?? 0.45);
+  const MIN_SHARE_D = Number(process.env.R147_MIN_SHARE_D ?? 0.33);
+  const MAX_COVER = Number(process.env.R147_MAX_COVER ?? 3); // 그림판을 덮는 넓이 몫 %
+  for (const eng of engines()) for (const en of envs) for (const scn of ['draw-guess', 'draw-draw']) {
+    let S = null;
+    try {
+      S = await openScene(ctx, eng, en, scn);
+      if (!S.ok) throw new Error('장면 못 엶');
+      // 키보드 내림(지금 꼴) — 자리 기록 · 말풍선 띄운 순간
+      await botChat(S, sleep, 3);
+      await sleep(350);
+      const down = JSON.parse(await S.P.evaluate(SNAP_JS));
+      const bdown = JSON.parse(await S.P.evaluate(BOARD_JS));
+      snaps[`${eng}|${en}|${scn}|down`] = down;
+      await shot(S.P, path.join(sdir(ROOT), 'a'), `${eng}-${en}-${scn}-down`);
+      // 키보드 올림 → 말풍선 셋
+      await kbUp(S.P, '[data-chat-input]');
+      await sleep(700);
+      await botChat(S, sleep, 3);
+      await sleep(350);
+      const B = JSON.parse(await S.P.evaluate(BOARD_JS));
+      const s = await scene(S.P);
+      snaps[`${eng}|${en}|${scn}|up`] = JSON.parse(await S.P.evaluate(SNAP_JS));
+      await shot(S.P, path.join(sdir(ROOT), 'a'), `${eng}-${en}-${scn}-kb`);
+      // 말풍선이 사라진 뒤(4초) — 그림판 크기가 흔들리지 않는가
+      await sleep(4200);
+      const B2 = JSON.parse(await S.P.evaluate(BOARD_JS));
+      const bad = [];
+      // 0-1 ④ — 차례가 바뀌는 순간(키보드 · 말풍선 셋 · "○○ 차례!" 알약 1.5초): 글끼리 겹침 0 — 맞히는 사람만(다음 그리는 사람 = 봇)
+      let over = [];
+      if (scn === 'draw-guess' && S.r) {
+        await botChat(S, sleep, 3);
+        const nextBot = S.r.bots[1]?.snap?.me?.accountId;
+        if (nextBot) S.r.M.emit('draw.testNextDrawer', { target: nextBot });
+        S.r.M.emit('draw.testStep', {});
+        await S.P.waitFor("document.querySelector('.room')?.dataset.drawPhase === 'reveal'", 8000);
+        S.r.M.emit('draw.testStep', {});
+        await S.P.waitFor("document.querySelector('[data-draw-turn]') !== null", 8000);
+        await botChat(S, sleep, 3);
+        await sleep(200);
+        over = JSON.parse(await S.P.evaluate(TEXT_OVER_JS));
+        await shot(S.P, path.join(sdir(ROOT), 'a'), `${eng}-${en}-${scn}-turn-kb`);
+        if (over.length) bad.push(`차례 알림 글 겹침 ${over.slice(0, 2).join(',')}`);
+      }
+      // 키보드 다시 내림 → 처음 자리와 같은가(같은 빌드 안 왕복)
+      await kbDown(S.P);
+      await sleep(700);
+      const back = JSON.parse(await S.P.evaluate(SNAP_JS));
+      if (!B) bad.push('그림판 없음');
+      else {
+        const need = scn === 'draw-guess' ? MIN_SHARE_G : MIN_SHARE_D;
+        if (B.share < need) bad.push(`그림판 몫 ${B.share} < ${need}`);
+        if (B.cover > MAX_COVER) bad.push(`덮임 ${B.cover}% > ${MAX_COVER}`);
+        if (B.hintLines > 1) bad.push(`힌트 ${B.hintLines}줄`);
+        if (B2 && B2.side !== B.side) bad.push(`말풍선 사라질 때 그림판 ${B.side}→${B2.side}`);
+        if (!s.kbOpen) bad.push('kb-open 아님');
+      }
+      const moved = Object.keys(down).filter((k) => k !== 'bubbles' && JSON.stringify(down[k]) !== JSON.stringify(back[k]));
+      if (moved.length) bad.push(`내린 뒤 자리 다름 ${moved.join(',')}`);
+      n += 1; if (bad.length) fail += 1;
+      rows.push(`| ${eng} | ${en} | ${scn === 'draw-guess' ? '맞히는' : '그리는'} | 내림 | ${bdown?.side ?? '-'} | ${bdown?.vh ?? '-'} | ${bdown?.share ?? '-'} | ${bdown?.cover ?? '-'} ${JSON.stringify(bdown?.who ?? {})} | ${bdown?.hintInHead ? '머리 줄' : '띠'} · ${bdown?.hintLines ?? '-'} | ${bdown?.bubble ? bdown.bubble.kind : '-'} | 기록 |`);
+      rows.push(`| ${eng} | ${en} | ${scn === 'draw-guess' ? '맞히는' : '그리는'} | 올림 | ${B?.side ?? '-'} | ${B?.vh ?? '-'} | ${B?.share ?? '-'} | ${B?.cover ?? '-'} ${JSON.stringify(B?.who ?? {})} | ${B?.hintInHead ? '머리 줄' : '띠'} · ${B?.hintLines ?? '-'} | ${B?.bubble ? `${B.bubble.kind} ${B.bubble.top}~${B.bubble.bottom} (입력 ${B.inputTop})` : '-'} | ${bad.join(' · ') || '통과'} |`);
+    } catch (e) { n += 1; fail += 1; rows.push(`| ${eng} | ${en} | ${scn} | | | | | | | 오류 ${String(e.message).slice(0, 80)} | 미측정 |`); }
+    finally { await S?.close().catch(() => {}); }
+  }
+  rows.unshift(`R147 A 캐치 + 키보드(${T}) — 칸 ${n} · 걸림 ${fail} · 문턱 몫 맞히는 ≥ ${MIN_SHARE_G} · 그리는 ≥ ${MIN_SHARE_D} · 덮임 ≤ ${MAX_COVER}%`, '');
+  writeTable(tdir(ROOT), `${T}-a${process.env.R147_SUFFIX ?? ''}.md`, rows);
+  writeFileSync(path.join(tdir(ROOT), `${T}-a-snap${process.env.R147_SUFFIX ?? ''}.json`), JSON.stringify(snaps, null, 1));
+  console.log(`[r147 a] ${T} 칸 ${n} 걸림 ${fail}`);
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// B — 라이어 10명 + 키보드 접은 줄 닉네임 · 채팅 기록 맨 위 반 줄
+// ─────────────────────────────────────────────────────────────────────────────
+const LIAR_ROW_JS = `JSON.stringify((() => {
+  const rows = [...document.querySelectorAll('.liar-table > li')].filter((li) => li.getClientRects().length);
+  const turn = document.querySelector('.liar-cell.turn');
+  const nick = turn ? turn.querySelector('.liar-cell-nick') : null;
+  const vis = nick && nick.getClientRects().length && getComputedStyle(nick).visibility !== 'hidden';
+  const av = turn ? !!turn.querySelector('.liar-cell-av .avatar, .liar-cell-av > *') && turn.querySelector('.liar-cell-av').getClientRects().length > 0 : false;
+  return { rows: rows.length, turn: !!turn, nick: vis ? nick.textContent.trim() : null, cut: vis ? nick.scrollWidth > nick.clientWidth + 1 : null, av, label: turn ? turn.getAttribute('aria-label') : null };
+})())`;
+export const HALF_JS = `JSON.stringify((() => {
+  const log = [...document.querySelectorAll('.room .chat-log')].find((e) => e.getClientRects().length && getComputedStyle(e).display !== 'none' && getComputedStyle(e).visibility !== 'hidden');
+  if (!log) return { log: false };
+  const lr = log.getBoundingClientRect(); const cs = getComputedStyle(log);
+  const top = lr.top + parseFloat(cs.borderTopWidth), bot = lr.bottom - parseFloat(cs.borderBottomWidth);
+  if (bot - top < 2) return { log: true, h: 0, half: 0, full: 0 };
+  let half = 0, full = 0;
+  for (const l of log.children) { const r = l.getBoundingClientRect(); if (r.height < 1) continue; if (r.bottom <= top + 0.5 || r.top >= bot - 0.5) continue; if (r.top < top - 0.5 || r.bottom > bot + 0.5) half += 1; else full += 1; }
+  return { log: true, h: Math.round(bot - top), half, full, atBottom: log.scrollHeight - log.scrollTop - log.clientHeight < 2, snap: log.dataset.snap ?? null, lines: [...log.children].slice(-4).map((l) => { const r = l.getBoundingClientRect(); return Math.round((r.top - top) * 10) / 10 + '~' + Math.round((r.bottom - top) * 10) / 10; }).join(' ') + ' / ' + Math.round(bot - top) };
+})())`;
+
+async function partB(ctx) {
+  const { ROOT, sleep } = ctx;
+  const T = TAG();
+  const envs = envsOr(['m360s', 'm360', 'm390', 'fold-c']);
+  const rows = ['| 엔진 | 기기 | 장면 | 접은 줄 | 닉네임 글 | 잘림 | 동그라미 | 채팅 기록(높이 · 온전한 줄 · 반 줄) | 판정 |', '|---|---|---|---|---|---|---|---|---|'];
+  let n = 0, fail = 0;
+  for (const eng of engines()) for (const en of envs) {
+    // 라이어 10명 — 내 차례 · 남 차례
+    for (const who of ['me', 'other']) {
+      let r = null;
+      try {
+        r = await rig(ctx, { kind: 'liar', n: 10, engine: eng, env: en, tag: `b7${who[0]}`, chat: 8, nicks: Array.from({ length: 10 }, () => longNick()), pNick: longNick() });
+        const { M, P, hId } = r;
+        M.emit('lobby.updateSettings', { questionCount: 5, mode: 'liar', minigameRounds: 2, liarMode: 'basic', liarLaps: 1 });
+        await sleep(400);
+        M.emit('game.start', {});
+        if (!(await P.waitFor("document.querySelector('.liar-card') !== null", 15000))) throw new Error('라이어 안 열림');
+        M.emit('liar.testNextLiar', { target: r.bots.at(-1).snap?.me?.accountId });
+        M.emit('liar.testFirstSpeaker', { target: who === 'me' ? hId : r.bots[1].snap?.me?.accountId });
+        await sleep(300);
+        M.emit('liar.testStep', {});
+        const ok = await P.waitFor(who === 'me' ? "document.querySelector('[data-liar-chat-mode=\"say\"]') !== null" : "document.querySelector('.liar-cell.turn') !== null", 15000);
+        if (!ok) throw new Error('설명 차례 안 옴');
+        await sleep(1900);
+        await kbUp(P, '[data-chat-input]');
+        await sleep(700);
+        const L = JSON.parse(await P.evaluate(LIAR_ROW_JS));
+        const H = JSON.parse(await P.evaluate(HALF_JS));
+        const bad = [];
+        if (L.rows !== 1) bad.push(`접은 줄 ${L.rows}줄`);
+        if (!L.nick) bad.push('닉네임 글 없음');
+        if (L.cut) bad.push('닉네임 잘림');
+        if (H.log && H.half > 0) bad.push(`채팅 반 줄 ${H.half}`);
+        n += 1; if (bad.length) fail += 1;
+        await shot(P, path.join(sdir(ROOT), 'b'), `${eng}-${en}-liar10-${who}`);
+        rows.push(`| ${eng} | ${en} | 라이어 10명 ${who === 'me' ? '내 차례' : '남 차례'} | ${L.rows} | ${L.nick ?? '-'} | ${L.cut ?? '-'} | ${L.av ? '○' : '×'} | ${H.log ? `${H.h} · ${H.full} · ${H.half}${H.half ? ' [' + H.lines + ' snap ' + H.snap + ']' : ''}` : '없음'} | ${bad.join(' · ') || '통과'} |`);
+      } catch (e) { n += 1; fail += 1; rows.push(`| ${eng} | ${en} | 라이어 10명 ${who} | | | | | 오류 ${String(e.message).slice(0, 80)} | 미측정 |`); }
+      finally { await r?.close().catch(() => {}); }
+    }
+    // 채팅 기록 반 줄 — 퀴즈 · 노래 · 미니게임(사진) · 라이어 4명
+    for (const scn of ['quiz', 'song', 'mg-ox-play', 'liar']) {
+      let S = null;
+      try {
+        S = await openScene(ctx, eng, en, scn);
+        if (!S.ok) throw new Error('장면 못 엶');
+        await kbUp(S.P, '[data-chat-input]');
+        await sleep(700);
+        const H = JSON.parse(await S.P.evaluate(HALF_JS));
+        const bad = [];
+        if (H.log && H.half > 0) bad.push(`채팅 반 줄 ${H.half}`);
+        n += 1; if (bad.length) fail += 1;
+        await shot(S.P, path.join(sdir(ROOT), 'b'), `${eng}-${en}-${scn}-chat`);
+        rows.push(`| ${eng} | ${en} | ${scn} 채팅 | - | - | - | - | ${H.log ? `${H.h} · ${H.full} · ${H.half}` : '없음'} | ${bad.join(' · ') || '통과'} |`);
+      } catch (e) { n += 1; fail += 1; rows.push(`| ${eng} | ${en} | ${scn} | | | | | 오류 ${String(e.message).slice(0, 80)} | 미측정 |`); }
+      finally { await S?.close().catch(() => {}); }
+    }
+  }
+  rows.unshift(`R147 B 라이어 접은 줄 · 채팅 반 줄(${T}) — 칸 ${n} · 걸림 ${fail}`, '');
+  writeTable(tdir(ROOT), `${T}-b${process.env.R147_SUFFIX ?? ''}.md`, rows);
+  console.log(`[r147 b] ${T} 칸 ${n} 걸림 ${fail}`);
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// C — 미니게임 머리 줄 게임 이름(가장 나쁜 꼴: '599초' · 가장 큰 판 수)
+// ─────────────────────────────────────────────────────────────────────────────
+const MG_KEYS = ['ox', 'order', 'many', 'unique', 'balance', 'reaction', 'typing', 'circle', 'angle', 'price', 'photo', 'estimate', 'photoyear', 'which', 'minority', 'oddone', 'gauge', 'blackjack', 'tap'];
+const MG_HEAD_JS = `JSON.stringify((() => {
+  const head = document.querySelector('.mg-card > .mg-head'); if (!head) return null;
+  const nm = head.querySelector('.mg-name'); const rd = head.querySelector('.mg-round'); const clk = head.querySelector('[data-mg-left], .mg-left');
+  const rc = (rd && rd.textContent) || ''; const m = rc.match(/\\/ *(\\d+)/);
+  if (rd) rd.textContent = (m ? m[1] : '10') + ' / ' + (m ? m[1] : '10') + '판';
+  const clockNum = clk ? [...clk.querySelectorAll('*'), clk].find((e) => /^\\d+$/.test(e.textContent.trim()) && [...e.childNodes].some((n) => n.nodeType === 3)) : null;
+  if (clockNum) clockNum.textContent = '599';
+  void head.offsetWidth;
+  const asof = document.querySelector('[data-asof]');
+  const inHead = asof ? head.contains(asof) : null;
+  const ar = asof ? asof.getBoundingClientRect() : null;
+  const hr = head.getBoundingClientRect();
+  return { name: nm ? nm.textContent : null, cut: nm ? nm.scrollWidth > nm.clientWidth + 1 : null, nameW: nm ? Math.round(nm.getBoundingClientRect().width) : null, nameNeed: nm ? nm.scrollWidth : null, round: rd ? rd.textContent : null, roundCut: rd ? rd.scrollWidth > rd.clientWidth + 1 : null, headH: Math.round(hr.height), asof: asof ? asof.textContent : null, asofInHead: inHead, asofTop: ar ? Math.round(ar.top - hr.bottom) : null };
+})())`;
+async function partC(ctx) {
+  const { ROOT, sleep } = ctx;
+  const T = TAG();
+  const envs = envsOr(['fold-c', 'm360s']);
+  const keys = process.env.R147_MG ? process.env.R147_MG.split(',') : MG_KEYS;
+  const rows = ['| 엔진 | 기기 | 게임 | 이름 | 필요 폭 · 받은 폭 | 이름 잘림 | 판 수 글 | 기준 날짜(자리) | 머리 줄 높이 | 판정 |', '|---|---|---|---|---|---|---|---|---|---|'];
+  let n = 0, fail = 0;
+  for (const eng of engines()) for (const en of envs) for (const key of keys) {
+    let r = null;
+    try {
+      r = await rig(ctx, { kind: 'quiz', n: 3, engine: eng, env: en, tag: `c7${key.slice(0, 2)}`, chat: 2 });
+      const ok = await toMinigame(ctx, r, key, 'play');
+      if (!ok) throw new Error('판 단계 못 감');
+      await sleep(700);
+      const H = JSON.parse(await r.P.evaluate(MG_HEAD_JS));
+      const bad = [];
+      if (!H) bad.push('머리 줄 없음');
+      else {
+        if (H.cut) bad.push(`이름 잘림(${H.nameW}/${H.nameNeed})`);
+        if (H.roundCut) bad.push('판 수 잘림');
+        if (H.asof && H.asofInHead) bad.push('기준 날짜가 머리 줄');
+      }
+      n += 1; if (bad.length) fail += 1;
+      await shot(r.P, path.join(sdir(ROOT), 'c'), `${eng}-${en}-${key}`);
+      rows.push(`| ${eng} | ${en} | ${key} | ${H?.name ?? '-'} | ${H?.nameNeed ?? '-'} · ${H?.nameW ?? '-'} | ${H?.cut ? '잘림' : '-'} | ${H?.round ?? '-'} | ${H?.asof ? `${H.asof} (${H.asofInHead ? '머리 줄' : '판 안'})` : '-'} | ${H?.headH ?? '-'} | ${bad.join(' · ') || '통과'} |`);
+    } catch (e) { n += 1; fail += 1; rows.push(`| ${eng} | ${en} | ${key} | | | | | | | 오류 ${String(e.message).slice(0, 80)} 미측정 |`); }
+    finally { await r?.close().catch(() => {}); }
+  }
+  rows.unshift(`R147 C 미니게임 머리 줄 이름(${T}) — 칸 ${n} · 걸림 ${fail} · 시계 '599초' · 판 수 'N / N판'(가장 큰 꼴로 바꿔 잼)`, '');
+  writeTable(tdir(ROOT), `${T}-c${process.env.R147_SUFFIX ?? ''}.md`, rows);
+  console.log(`[r147 c] ${T} 칸 ${n} 걸림 ${fail}`);
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// D — 혼자 하기 문제 화면(PC): 판 덩어리 위 빈 높이 ↔ 아래 빈 높이 · [포기] · 입력칸 자리
+// ─────────────────────────────────────────────────────────────────────────────
+const SOLO_GAP_JS = `JSON.stringify((() => {
+  const root = document.querySelector('[data-solo]') || document.querySelector('.solo');
+  const q = document.querySelector('[data-solo-q]');
+  if (!q) return null;
+  const inp = document.querySelector('[data-solo-input]'); const gv = document.querySelector('[data-solo-giveup]');
+  // 판 덩어리 = 문제 카드 + 입력 줄(보이는 것)의 위 끝 ~ 아래 끝
+  const parts = [q, inp, gv].filter((e) => e && e.getClientRects().length).map((e) => e.getBoundingClientRect());
+  const top = Math.min(...parts.map((r) => r.top)), bot = Math.max(...parts.map((r) => r.bottom));
+  // 위 막대(헤더)의 아래 끝 = 쓸 수 있는 위
+  const bar = document.querySelector('.solo-top, .solo-head, [data-solo-head], header');
+  const free0 = bar ? bar.getBoundingClientRect().bottom : 0;
+  const H = innerHeight;
+  const R = (e) => (e && e.getClientRects().length ? Math.round(e.getBoundingClientRect().top) : null);
+  return { above: Math.round(top - free0), below: Math.round(H - bot), share: Math.round((top - free0) / Math.max(1, (top - free0) + (H - bot)) * 100) / 100, inputTop: R(inp), giveupTop: R(gv), cardTop: Math.round(q.getBoundingClientRect().top), H };
+})())`;
+async function partD(ctx) {
+  const { ROOT, BASE, sleep } = ctx;
+  const T = TAG();
+  const envs = envsOr(['pc-z150', 'pc-z125', 'pc', 'lap']);
+  const rows = ['| 엔진 | 크기 | 상태 | 위 빈 높이 | 아래 빈 높이 | 위 몫 | 카드 위 · 입력칸 위 · [포기] 위 | 판정 |', '|---|---|---|---|---|---|---|---|'];
+  let n = 0, fail = 0;
+  const MIN_TOPSHARE = Number(process.env.R147_SOLO_SHARE ?? 0.3);
+  for (const eng of engines()) for (const en of envs) {
+    let P = null;
+    try {
+      P = await openPage(eng, en, `r147-solo-${en}`, { base: BASE });
+      await signUpApi(P, BASE, `${ctx.ACCOUNT_PREFIX}_d7${stamp()}`.toLowerCase(), longNick());
+      await P.goto(`${BASE}/`);
+      await P.waitFor("document.querySelector('[data-gb-solo]') !== null", 10000);
+      await P.tap('[data-gb-solo]');
+      await P.waitFor("document.querySelector('[data-solo-start]') !== null", 8000);
+      await P.tap('[data-solo-start]');
+      const ok = await P.waitFor("document.querySelector('[data-solo-q]')?.dataset.soloPhase === 'question' && !!document.querySelector('[data-solo-q] .q-text')", 20000);
+      if (!ok) throw new Error('문제 화면 안 열림');
+      await sleep(600);
+      const seen = [];
+      for (let k = 0; k < 3; k += 1) {
+        const G = JSON.parse(await P.evaluate(SOLO_GAP_JS));
+        await shot(P, path.join(sdir(ROOT), 'd'), `${eng}-${en}-q${k}`);
+        const bad = [];
+        if (G.share < MIN_TOPSHARE) bad.push(`위로 몰림(위 몫 ${G.share})`);
+        if (seen.length && (seen[0].inputTop !== G.inputTop || seen[0].giveupTop !== G.giveupTop)) bad.push(`자리 튐 입력 ${seen[0].inputTop}→${G.inputTop} 포기 ${seen[0].giveupTop}→${G.giveupTop}`);
+        seen.push(G);
+        n += 1; if (bad.length) fail += 1;
+        rows.push(`| ${eng} | ${en} | 문제 ${k + 1} | ${G.above} | ${G.below} | ${G.share} | ${G.cardTop} · ${G.inputTop} · ${G.giveupTop} | ${bad.join(' · ') || '통과'} |`);
+        // 다음 문제(포기 두 번 → 정답 공개 → 다음)
+        for (let i = 0; i < 2; i += 1) { await P.evaluate("document.querySelector('[data-solo-giveup]')?.click()"); await sleep(400); }
+        await P.waitFor("document.querySelector('[data-solo-q]')?.dataset.soloPhase !== 'question'", 8000);
+        await sleep(500);
+        const R = JSON.parse(await P.evaluate(SOLO_GAP_JS));
+        if (R) { n += 1; const b2 = R.share < MIN_TOPSHARE ? [`위로 몰림(위 몫 ${R.share})`] : []; if (b2.length) fail += 1; rows.push(`| ${eng} | ${en} | 정답 공개 ${k + 1} | ${R.above} | ${R.below} | ${R.share} | ${R.cardTop} · ${R.inputTop} · ${R.giveupTop} | ${b2.join(' · ') || '통과'} |`); }
+        if (k === 0) await shot(P, path.join(sdir(ROOT), 'd'), `${eng}-${en}-reveal`);
+        const nx = await P.evaluate("(() => { const b = document.querySelector('[data-solo-next-btn]'); if (b) { b.click(); return true; } return false; })()");
+        if (!nx) break;
+        if (!(await P.waitFor("document.querySelector('[data-solo-q]')?.dataset.soloPhase === 'question'", 10000))) break;
+        await sleep(500);
+      }
+    } catch (e) { n += 1; fail += 1; rows.push(`| ${eng} | ${en} | | | | | 오류 ${String(e.message).slice(0, 80)} | 미측정 |`); }
+    finally { await P?.close().catch(() => {}); }
+  }
+  rows.unshift(`R147 D 혼자 하기 세로 자리(${T}) — 칸 ${n} · 걸림 ${fail} · 문턱 위 몫 ≥ ${MIN_TOPSHARE}`, '');
+  writeTable(tdir(ROOT), `${T}-d${process.env.R147_SUFFIX ?? ''}.md`, rows);
+  console.log(`[r147 d] ${T} 칸 ${n} 걸림 ${fail}`);
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// F — 그리는 사람 머리 줄 제시어(가장 긴 제시어 — 서버 draw.testLongWord) × 15크기: 줄 수 1 · 머리 줄 높이 그대로
+// ─────────────────────────────────────────────────────────────────────────────
+const KW_JS = `JSON.stringify((() => {
+  const head = document.querySelector('.draw-head'); if (!head) return null;
+  const c = head.querySelector('.draw-head-c');
+  const kw = c ? [...c.querySelectorAll('*')].find((e) => e.matches('.draw-kw, [data-draw-kw], .draw-keyword, strong, b')) : null;
+  const target = kw || c;
+  const rs = target ? [...target.getClientRects()] : [];
+  // 글 줄 수 = 글 노드 상자들의 줄 묶음
+  const rng = document.createRange(); let lines = 0;
+  if (target) { rng.selectNodeContents(target); const rr = [...rng.getClientRects()].filter((q) => q.width > 0 && q.height > 0).sort((a, b) => a.top - b.top); let last = -1e9; for (const q of rr) { if (q.top >= last - 1) { lines += 1; last = q.bottom; } else last = Math.max(last, q.bottom); } }
+  const hr = head.getBoundingClientRect();
+  const text = target ? target.textContent.trim() : '';
+  const cut = target ? target.scrollWidth > target.clientWidth + 1 : null;
+  const l = head.querySelector('.draw-head-l')?.getBoundingClientRect(); const r = head.querySelector('.draw-head-r')?.getBoundingClientRect();
+  const cr = c ? c.getBoundingClientRect() : null;
+  return { text, lines, cut, headH: Math.round(hr.height), cls: target ? String(target.className) : '', symL: cr && l ? Math.round(cr.left - hr.left) : null, symR: cr && r ? Math.round(hr.right - cr.right) : null, center: cr ? Math.round((cr.left + cr.right) / 2 - (hr.left + hr.right) / 2) : null };
+})())`;
+async function partF(ctx) {
+  const { ROOT, sleep } = ctx;
+  const T = TAG();
+  const envs = envsOr([...EVERY, 'pc-z125', 'pc-z150']);
+  const rows = ['| 엔진 | 크기 | 제시어 | 줄 수 | … 줄임 | 머리 줄 높이 | 가운데 어긋남 | 판정 |', '|---|---|---|---|---|---|---|---|'];
+  let n = 0, fail = 0;
+  for (const eng of engines()) for (const en of envs) {
+    let S = null;
+    try {
+      S = await openScene(ctx, eng, en, 'draw-draw');
+      if (!S.ok) throw new Error('장면 못 엶');
+      await sleep(2000); // "내 차례!" 알림이 사라진 뒤
+      const K = JSON.parse(await S.P.evaluate(KW_JS));
+      const bad = [];
+      if (!K) bad.push('머리 줄 없음');
+      else {
+        if (K.lines > 1) bad.push(`제시어 ${K.lines}줄`);
+        if (K.headH > 48) bad.push(`머리 줄 ${K.headH}`);
+      }
+      n += 1; if (bad.length) fail += 1;
+      await shot(S.P, path.join(sdir(ROOT), 'f'), `${eng}-${en}`);
+      rows.push(`| ${eng} | ${en} | ${K?.text ?? '-'} | ${K?.lines ?? '-'} | ${K?.cut ? '…' : '-'} | ${K?.headH ?? '-'} | ${K?.center ?? '-'} | ${bad.join(' · ') || '통과'} |`);
+    } catch (e) { n += 1; fail += 1; rows.push(`| ${eng} | ${en} | | | | | 오류 ${String(e.message).slice(0, 80)} | 미측정 |`); }
+    finally { await S?.close().catch(() => {}); }
+  }
+  rows.unshift(`R147 F 긴 제시어 머리 줄(${T}) — 칸 ${n} · 걸림 ${fail}`, '');
+  writeTable(tdir(ROOT), `${T}-f${process.env.R147_SUFFIX ?? ''}.md`, rows);
+  console.log(`[r147 f] ${T} 칸 ${n} 걸림 ${fail}`);
+}
+
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 0-1 ① — 아이패드 미니 가로 · 퀴즈 · 10명 · 가장 긴 문제 · 힌트 둘 · 키보드: 판 카드 안 덩어리 높이 진단(R147_ENVS · 기본 ipadmini-l)
+// ─────────────────────────────────────────────────────────────────────────────
+async function partLongDiag(ctx) {
+  const { ROOT, BASE, sleep } = ctx;
+  const T = TAG();
+  const envs = envsOr(['ipadmini-l']);
+  const longQ = await ctx.withPg(async (c) => (await c.query(`SELECT id FROM questions WHERE status = 'approved' AND is_active AND question_type = 'short_answer' AND general_hint IS NOT NULL ORDER BY length(question_text) DESC LIMIT 1`)).rows[0]?.id);
+  const rows = [];
+  for (const eng of engines()) for (const en of envs) {
+    let r;
+    try {
+      r = await rig(ctx, { kind: 'quiz', n: 10, engine: eng, env: en, tag: 'l7', chat: 8, nicks: Array.from({ length: 9 }, () => longNick()), pNick: longNick() });
+      await fetch(`${BASE}/debug/next-questions`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ roomId: r.room.code, ids: [String(longQ)] }) });
+      if (!(await goScene(ctx, r, 'quiz'))) throw new Error('퀴즈 안 열림');
+      await r.P.waitFor("document.querySelectorAll('.q-hint.open').length >= 2", 30000);
+      await sleep(500);
+      await kbUp(r.P, '[data-chat-input]');
+      await sleep(800);
+      const d = await r.P.evaluate(`JSON.stringify((() => { const c = document.querySelector('.center-main > .question-card'); const cs = getComputedStyle(c); const kids = [...c.children].map((k) => { const r = k.getBoundingClientRect(); const s = getComputedStyle(k); return (String(k.className).split(' ')[0]) + ' h' + Math.round(r.height) + ' sh' + k.scrollHeight + ' ch' + k.clientHeight + ' mt' + s.marginTop + ' mb' + s.marginBottom + ' minh' + s.minHeight + ' fl' + s.flex; }); const m = document.querySelector('.center-main').getBoundingClientRect(); return { card: [Math.round(c.getBoundingClientRect().height), c.scrollHeight, c.clientHeight, cs.paddingTop, cs.paddingBottom, cs.rowGap, cs.display].join(' '), main: Math.round(m.height), center: Math.round(document.querySelector('.center').getBoundingClientRect().height), vv: visualViewport.height, kids }; })())`);
+      rows.push(`${eng} ${en}: ${d}`);
+      await shot(r.P, path.join(sdir(ROOT), 'long'), `${eng}-${en}-quiz10-kb`);
+    } catch (e) { rows.push(`${eng} ${en}: 오류 ${e.message}`); }
+    finally { await r?.close().catch(() => {}); }
+  }
+  writeTable(tdir(ROOT), `${T}-longdiag.md`, rows);
+  console.log(rows.join('\n'));
+}
+
+export async function r147Flow(ctx, partArg) {
+  const parts = partArg.split(',');
+  mkdirSync(tdir(ctx.ROOT), { recursive: true });
+  try {
+    if (parts.includes('a')) await partA(ctx);
+    if (parts.includes('b')) await partB(ctx);
+    if (parts.includes('c')) await partC(ctx);
+    if (parts.includes('d')) await partD(ctx);
+    if (parts.includes('f')) await partF(ctx);
+    if (parts.includes('longdiag')) await partLongDiag(ctx);
+  } finally {
+    await closeAll();
+  }
+}
+void ENVS; void kb; void sceneLine; void goScene;

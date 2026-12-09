@@ -206,8 +206,7 @@ export default function MinigameStage({ socket, view, players, myAccountId, isHo
         )}
         {view.spectating && <span className="badge off">구경 중</span>}
         <span className="mg-spacer" />
-        {/* ★ R067 (D-299) — 수집 기준 날짜: 준비 · 판 · 정답 공개 내내 같은 자리 · ★★★ R145 A — 판 시계가 머리 줄 맨 끝(모든 게임 같은 자리)이라 그 바로 왼쪽 */}
-        <AsOfNote view={view} />
+        {/* ★★★ R147 C — 수집 기준 날짜(D-299)는 머리 줄에서 판 안으로 옮겼다(QuizParts AsOfLine — 상품 이름 · 문제 · 줄기 글 아래) */}
         {/* ★★★ R143 A — 판 진행(play) 중에도 남은 초는 머리 줄 숫자 하나(판 안 시간 막대는 뺐다) · ★★★ R144 B 각도 · 원 · 사진 맞히기도 */}
         {(view.phase === 'intro' || view.phase === 'rules' || view.phase === 'ready' || (view.phase === 'play' && PLAY_CLOCK_HEAD.has(view.key))) && (
           <PlayClock sec={leftSec} urgent={view.phase === 'play' && leftSec <= 5 && leftSec > 0} game="minigame" data-mg-left={leftSec} />
@@ -335,16 +334,6 @@ function PlayView(props: { socket: Socket; view: MinigameView; serverNow: () => 
   return <C {...props} />;
 }
 
-/** ★ R067 — "기준 2026-10-17" (날짜가 없으면 안 그림 · ★★★ R141 빅맥의 환율 날짜 길 지움) */
-function AsOfNote({ view }: { view: MinigameView }) {
-  const r = view.round;
-  if (!r?.asOf) return null;
-  return (
-    <span className="mg-asof dim mono" title={`${r.asOf} 기준으로 모은 값`} data-asof={r.asOf}>
-      {`기준 ${r.asOf}`}
-    </span>
-  );
-}
 
 function readyDesc(view: MinigameView): string {
   const p = view.round?.params ?? {};

@@ -580,6 +580,8 @@ export async function catalogFlow(ctx, { env = 'all', engine = 'both' }) {
   const engs = engine === 'both' ? ['chromium', 'webkit'] : engine.split(',');
   const res = [];
   const T = TAG();
+  const { DIM_JS } = await import('./ui-check-r147.mjs');
+  const dimLog = [];
   try {
     for (const eng of engs) {
       for (const en of envs) {
@@ -605,6 +607,12 @@ export async function catalogFlow(ctx, { env = 'all', engine = 'both' }) {
             if (al.fails.length) m.fails += 1;
           }
           if (al?.fails.length) m.items.push({ name: '게이트 A', n: al.n, vis: al.n, fails: al.fails.slice(0, 4).map((f) => `${f.k} ${f.what} ${f.d}`) });
+          // ★★★ R147 H — 흐린 글(--text-dim) 대비: 그 테마의 흐린 글색으로 계산되는 보이는 글 전부(4.5 · 큰 글 3) — 꺼진 것(투명도 < 0.95)은 따로 셈 · R147_DIM=0 이면 끔
+          if (process.env.R147_DIM !== '0' && !phoneLand(en)) {
+            const d = JSON.parse(await P.evaluate(DIM_JS));
+            dimLog.push({ id, eng, en, ...d });
+            if (d.fails.length) { m.fails += 1; m.items.push({ name: '흐린 글 대비', n: d.n, vis: d.n, fails: d.fails.slice(0, 4).map((f) => `${f.el} '${f.text}' ${f.ratio} ${f.on} ${f.bg}`) }); }
+          }
           const file = await shot(P, sdir(ROOT), `cat-${eng}-${en}-${id}`);
           void file;
           res.push({ id, eng, en, st: m.fails ? '실패' : '측정', d: presentLine(m), sc: sceneLine(chk.scene) });
@@ -786,6 +794,7 @@ export async function catalogFlow(ctx, { env = 'all', engine = 'both' }) {
   const reached = res.filter((x) => x.st !== '미측정').length;
   const head = [`화면 목록 ${T} — 예정 ${plan} / 도달 ${reached} / 측정(통과) ${cnt('측정')} / 실패 ${cnt('실패')} / 미측정 ${cnt('미측정')}`, ''];
   writeTable(tdir(ROOT), `${T}-catalog-${engs.join('+')}-${envs.join('+')}.md`, [...head, ...rows]);
+  if (dimLog.length) writeFileSync(path.join(tdir(ROOT), `${T}-dim-${engs.join('+')}-${envs.join('+')}.json`), JSON.stringify(dimLog));
   console.log(`  [catalog] ${head[0]}`);
   record(`★★★ R143 0-5 화면 목록 — 실패 0 · 미측정 0`, cnt('실패') === 0 && cnt('미측정') === 0, head[0]);
 }

@@ -114,7 +114,7 @@ export default function DrawStage(props: Props) {
  *   옛 꼴은 그릴 때마다 animationDelay 를 "4초 − 지난 시간"으로 다시 넣었다 — 이미 돌고 있는 애니메이션은 시작 시각이 그대로라
  *   다시 그릴 때마다 옅어짐이 앞당겨져(지난 시간이 두 번 빠짐) 4초가 아니라 약 2초 만에 옅어졌다.
  */
-function DrawBubble({ b }: { b: { id: string; nickname: string; colorIndex: number; text: string; at: number; local?: boolean } }) {
+export function DrawBubble({ b }: { b: { id: string; nickname: string; colorIndex: number; text: string; at: number; local?: boolean } }) {
   const [delay] = useState(() => Math.max(0, 4000 - (Date.now() - b.at)));
   // ★★★ R142 E3 — 보낸 사람에게만 보이는 안내(정답이 든 말 거부)는 시스템 글 꼴(이름 없음)
   return (
@@ -278,11 +278,15 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
   // ★★★ R139 2-D — 그림판 한 변 = 카드 안 남는 높이(다른 덩어리 높이 · 최소 간격 다섯을 뺀 값)와 카드 폭 중 작은 것 · 남는 높이는 space-evenly 가 같은 비율로 나눈다
   //   (옛 R087 — 자리(wrap)의 정사각 최대: 그림판이 남는 높이를 다 먹어 간격이 위에 몰렸다)
   // ★★★ R143 F — 태블릿 가로는 채팅 기록이 판 옆 열에 보인다 → 그림판 위 말풍선(휴대폰 꼴)은 끈다 · 도구 줄 · 머리 줄은 휴대폰 꼴(터치) 그대로
-  const tabLand = useFormFactor() === 'tablet-land';
+  const form = useFormFactor();
+  const tabLand = form === 'tablet-land';
   // ★★★ R144 D (gpt 지적 01 · R143 못 한 것 4 · 찬종 12-07 "고침") — 태블릿 가로에서 키보드가 떠 있는 동안(보이는 높이 614 − 키보드)
   //   '힌트' 줄을 머리 줄 안으로 올려(한 줄) 그림판이 그 높이(띠 44 + 칸 사이)를 쓴다. 휴대폰 세로 · PC 머리 꼴은 그대로
   const kbOpen = useHtmlClass('kb-open');
-  const hintInHead = tabLand && kbOpen;
+  // ★★★ R147 A (찬종 12-09 고름) — 휴대폰 + 키보드가 떠 있는 동안도 같은 부품 · 같은 꼴: 힌트를 머리 줄 안 한 줄로(그림판이 그 높이를 쓴다) ·
+  //   새 채팅 말풍선은 그림판 위가 아니라 입력칸 바로 위 한 줄(Lobby — data-draw-kbline). 키보드를 내리면 지금 꼴 그대로.
+  const phoneKb = form === 'phone' && kbOpen;
+  const hintInHead = (tabLand && kbOpen) || phoneKb;
   // ★★★ R146 A6 — 낮은 화면(키보드 없이 높이 600 아래 — 1280×720 의 브라우저 150% = 853×480 등)은 그림판이 작아(336) 말풍선 넷이 그림을 가렸다 → 둘만
   const vfitLow = useViewportFit().low;
   // ★★★ R146 C (찬종 12-08 · docs/27 §1 — D-325 의 하나뿐인 예외) — 태블릿 가로 + 키보드가 뜬 동안 **그리는 사람**이 그림판 · 도구 줄을 건드리면
@@ -609,6 +613,8 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
   }, [view.phase, view.round]);
   const [moreOpen2, setMoreOpen2] = usePopup('draw-more');
   const [hintOpen, setHintOpen] = usePopup('draw-hint');
+  const [giveOpen, setGiveOpen] = usePopup('draw-hint-give');
+  const [kwFullOpen, setKwFullOpen] = usePopup('draw-kw-full');
 
   // ── 알림: 차례(내 차례 크게 · 남 작게) · 제시어 바꿈(맞히는 사람) · 효과음
   const sinceStart = serverNow() - view.phaseStartedAt;
@@ -852,14 +858,22 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
     view.keyword && (view.amDrawer || view.phase === 'reveal') ? (
       <span className="draw-kw-center">
         <span className="draw-reroll-slot ghost" aria-hidden="true" />
-        <strong className={`draw-keyword kw-${kwSize}`} data-draw-keyword>
+        {/* ★★★ R147 F — 제시어는 머리 줄 한 줄: 들어가는 만큼 보이고 넘치면 … · 잘렸을 때만 누르면 전체(아래 창) */}
+        <strong
+          className={`draw-keyword kw-${kwSize}`}
+          data-draw-keyword
+          onClick={(e) => {
+            const el = e.currentTarget;
+            if (el.scrollWidth > el.clientWidth + 1) setKwFullOpen(true);
+          }}
+        >
           {view.keyword}
         </strong>
         {view.phase === 'draw' && view.amDrawer ? rerollBtn || <span className="draw-reroll-slot ghost" aria-hidden="true" /> : <span className="draw-reroll-slot ghost" aria-hidden="true" />}
       </span>
     ) : (
       <span className="draw-who" data-draw-who>
-        <Icon icon={Pencil} /> <strong style={{ color: colorOf(view.drawer) }}>{nameOf(view.drawer)}</strong> 그리는 중
+        <Icon icon={Pencil} /> <strong style={{ color: colorOf(view.drawer) }}>{nameOf(view.drawer)}</strong> <span className="draw-who-tail">그리는 중</span>
       </span>
     );
 
@@ -883,7 +897,13 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
   const shortHint = (compact && letterN > 8) || (hintInHead && !!boxSrc);
   const hintBand = (
     <div className={['draw-hintband', view.amDrawer && view.phase === 'draw' ? 'giver' : '', hintInHead ? 'inhead' : ''].filter(Boolean).join(' ')} data-draw-hintband={hintInHead ? 'head' : ''} data-draw-hints={DRAW_HINT_KINDS.filter((k) => view.hints[k]).join(',')}>
-      {view.amDrawer && view.phase === 'draw' ? (
+      {view.amDrawer && view.phase === 'draw' && phoneKb ? (
+        // ★★★ R147 A ③ — 휴대폰 + 키보드: 힌트 주기 단추 셋을 머리 줄 안 한 단추로(누르면 같은 단추 셋이 든 아래 창 — 그림판이 그 줄 높이를 쓴다)
+        <button type="button" className="draw-hint-more draw-hint-give" data-draw-hint-give={view.hintsLeft.length} disabled={view.hintsLeft.length === 0} onClick={() => setGiveOpen(true)}>
+          <Icon icon={Lightbulb} /> <b>힌트</b>
+          <Icon icon={ChevronRight} />
+        </button>
+      ) : view.amDrawer && view.phase === 'draw' ? (
         DRAW_HINT_KINDS.map((k) => {
           const used = !view.hintsLeft.includes(k);
           // ★★★ R142 E2 — 초성을 공개하면 글자 수 힌트도 비활성(초성이 글자 수를 알려 준다 · 꼴은 기존 비활성 그대로 · 준 적은 없으니 체크 대신 전구)
@@ -894,6 +914,15 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
             </button>
           );
         })
+      ) : phoneKb && !boxSrc && !topicChip ? (
+        // ★★★ R147 A ① — 힌트가 없으면 자리만(힌트가 오면 그 자리에 — 머리 줄이 튀지 않게)
+        <span className="draw-hint-slot" data-draw-hint-none aria-hidden="true" />
+      ) : phoneKb && boxSrc ? (
+        // ★★★ R147 A ① — 휴대폰 머리 줄은 좁다 → 한 단추만(주제 · 칸 · 초성 전부는 누르면 힌트 창)
+        <button type="button" className="draw-hint-more" data-draw-hint-more onClick={() => setHintOpen(true)}>
+          <b>{letterN}글자</b> {initials && <span className="draw-hint-ini">{boxChars.filter((c) => c !== ' ').join('')}</span>}
+          <Icon icon={ChevronRight} />
+        </button>
       ) : !boxSrc && !topicChip ? (
         <span className="draw-hint-none dim" data-draw-hint-none>
           <Icon icon={Lightbulb} /> 힌트 없음
@@ -1020,7 +1049,7 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
             </button>
           </>
         )}
-        {compact && !tabLand && bubbles.length > 0 && view.phase === 'draw' && (
+        {compact && !tabLand && !phoneKb && bubbles.length > 0 && view.phase === 'draw' && (
           <div className={drawerSide ? 'draw-bubbles top' : 'draw-bubbles'} aria-live="polite" data-draw-bubbles={bubbles.length} onClick={drawerSide ? undefined : onBubbles}>
             {bubbles.slice(vfitLow ? -2 : drawerSide ? -3 : -4).map((b) => (
               <DrawBubble key={b.id} b={b} />
@@ -1102,6 +1131,34 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
             }}
           >
             <Icon icon={Flag} /> 이 그림 포기
+          </button>
+        </Sheet>
+      )}
+      {phoneKb && giveOpen && view.amDrawer && view.phase === 'draw' && (
+        <Sheet id="draw-hint-give" className="modal draw-hint-sheet" title="힌트 주기" onClose={() => setGiveOpen(false)} data={{ drawHintGive: '1' }}>
+          <div className="draw-hintband giver" data-draw-hints={DRAW_HINT_KINDS.filter((k) => view.hints[k]).join(',')}>
+            {DRAW_HINT_KINDS.map((k) => {
+              const used = !view.hintsLeft.includes(k);
+              const blocked = used && !view.hints[k];
+              return (
+                <button key={k} type="button" className={used ? 'draw-hint-btn used' : 'draw-hint-btn'} data-draw-hint-btn={k} data-draw-hint-blocked={blocked ? '1' : undefined} disabled={used} title={blocked ? '초성에 글자 수가 이미 보여요' : used ? '이미 줬어요' : `${DRAW_HINT_LABEL[k]} 주기`} onClick={() => { socket.emit('draw.hint', { kind: k }); setGiveOpen(false); }}>
+                  <Icon icon={used && !blocked ? Check : Lightbulb} /> {DRAW_HINT_LABEL[k]}
+                </button>
+              );
+            })}
+          </div>
+          <button type="button" className="ghost draw-giveup-wide" onClick={() => setGiveOpen(false)}>
+            닫기
+          </button>
+        </Sheet>
+      )}
+      {kwFullOpen && view.keyword && (
+        <Sheet id="draw-kw-full" className="modal draw-hint-sheet" title="제시어" onClose={() => setKwFullOpen(false)} data={{ drawKwFull: '1' }}>
+          <div className="draw-hint-full">
+            <span className="draw-reveal-kw">{view.keyword}</span>
+          </div>
+          <button type="button" className="ghost draw-giveup-wide" onClick={() => setKwFullOpen(false)}>
+            닫기
           </button>
         </Sheet>
       )}

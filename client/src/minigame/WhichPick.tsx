@@ -9,7 +9,7 @@ import type { Socket } from 'socket.io-client';
 import { sfx } from '../sound.js';
 import type { MinigameView } from '../useRoom.js';
 import { useFrameNow, usePlayT0 } from './playClock.js';
-import { QuizImage, SeenBadge } from './QuizParts.js';
+import { AsOfLine, QuizImage, SeenBadge } from './QuizParts.js';
 import { typingTarget } from '../reportGuard.js';
 
 interface Props {
@@ -74,6 +74,7 @@ export default function WhichPick({ socket, view, serverNow, mobile }: Props) {
     <div className="quiz-stage which-stage">
       <SeenBadge view={view} />
       <p className="which-stem no-copy">{String(p.stem ?? '')}</p>
+      <AsOfLine view={view} />
       <div className="which-pair">
         {card('a', a)}
         <span className="which-vs">VS</span>

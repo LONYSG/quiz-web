@@ -10,7 +10,7 @@ import { formatInt } from '@quiz/shared';
 import { Check, X } from 'lucide-react';
 import Icon from '../Icon.js';
 import type { MinigameRoundRow, MinigameView } from '../useRoom.js';
-import { QuizImage, dimsOf } from './QuizParts.js';
+import { AsOfLine, QuizImage, dimsOf } from './QuizParts.js';
 
 
 const fmtNum = (v: number, d: number) => v.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -49,6 +49,7 @@ export default function QuizReveal({ view, mine }: { view: MinigameView; mine: M
         <QuizImage imageId={p.imageId as string | null} dims={dimsOf(p, p.imageId as string | null)} alt={String(p.name ?? '')} className="quiz-pic small" />
         <div>
           <p className="quiz-name">{String(p.name ?? '')}</p>
+          <AsOfLine view={view} />
           <p className="quiz-answer mono">{formatInt(Number(rv.priceKrw ?? 0))}원</p>
           {rv.note ? <p className="quiz-note">{String(rv.note)}</p> : null}
           {mine?.extra?.guess !== undefined && <p className="dim">나: {quizValueText(view, mine)}</p>}
@@ -95,6 +96,7 @@ export default function QuizReveal({ view, mine }: { view: MinigameView; mine: M
         {Boolean(p.imageId || p.dummy) && <QuizImage imageId={p.imageId as string | null} dims={dimsOf(p, p.imageId as string | null)} alt="" className="quiz-pic small" />}
         <div>
           <p className="quiz-name" data-wrap-ok>{String(p.question ?? '')}</p>
+          <AsOfLine view={view} />
           <p className="quiz-answer mono">
             <span className="nowrap">
               {fmtNum(Number(rv.value ?? 0), d)} {String(rv.unit ?? '')}
@@ -140,6 +142,7 @@ export default function QuizReveal({ view, mine }: { view: MinigameView; mine: M
         {mine ? (mine.extra?.correct ? '맞혔어요!' : mine.submitted ? '아쉬워요' : '고르지 못했어요') : ''}
         {rv.margin ? `${mine ? ', ' : ''}차이 ${String(rv.margin)}${p.kind === 'earlier' ? '년' : '배'}` : ''}
       </p>
+      <AsOfLine view={view} />
       {/* ★ R109 — 어느 쪽? 에는 출처 줄이 없었다(그림 둘 — CC BY · BY-SA 는 표기 의무) */}
       {attribution}
     </div>
