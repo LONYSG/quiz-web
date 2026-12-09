@@ -102,7 +102,7 @@ header b{font-size:17px;font-weight:800;letter-spacing:-.01em;margin-right:4px}
 #st{font-size:13.6px;font-weight:600;color:#746793;margin-left:auto;white-space:nowrap}
 button{font:inherit;font-size:13.6px;font-weight:700;padding:6px 14px;border-radius:999px;border:1.5px solid #e6dcf7;background:#f7f3ff;color:#3a3156;cursor:pointer;white-space:nowrap}
 main{flex:1;min-height:0;display:flex;justify-content:center;padding:14px 12px 12px}
-textarea{flex:1;min-width:0;max-width:920px;box-sizing:border-box;border:1.5px solid #e6dcf7;border-radius:20px;outline:0;resize:none;padding:20px 22px;font-family:inherit;font-size:16px;font-weight:500;line-height:1.75;letter-spacing:-.005em;background:#fff;color:#2a2244;tab-size:2;white-space:pre-wrap;overflow-wrap:anywhere;word-break:keep-all;overflow-x:hidden;overflow-y:auto;box-shadow:0 2px 0 rgba(138,107,255,.08),0 10px 26px rgba(90,64,160,.09)}
+textarea{flex:1;min-width:0;box-sizing:border-box;border:1.5px solid #e6dcf7;border-radius:20px;outline:0;resize:none;padding:20px 22px;font-family:inherit;font-size:16px;font-weight:500;line-height:1.75;letter-spacing:-.005em;background:#fff;color:#2a2244;tab-size:2;white-space:pre-wrap;overflow-wrap:anywhere;word-break:keep-all;overflow-x:hidden;overflow-y:auto;box-shadow:0 2px 0 rgba(138,107,255,.08),0 10px 26px rgba(90,64,160,.09)}
 textarea:focus{border-color:#b9a6ff}
 @media (max-width:520px){main{padding:8px}textarea{padding:14px;font-size:15px;border-radius:14px}header{padding:8px 10px}}
 dialog{border:1.5px solid #e6dcf7;border-radius:20px;padding:15px;color:#3a3156}
