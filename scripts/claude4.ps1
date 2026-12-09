@@ -49,7 +49,7 @@ foreach ($name in $Names) {
     Write-Host ("[{0,-6}] 세션 없음 → 새로 --name {0}  {1}" -f $name, $model) -ForegroundColor Yellow
   }
   if ($DryRun) { continue }
-  $cmd = "`$host.UI.RawUI.WindowTitle = '$name'; Set-Location '$repo'; claude $claudeArgs"
+  $cmd = "`$host.UI.RawUI.WindowTitle = '$name'; `$env:QUIZ_WINDOW = '$name'; Set-Location '$repo'; claude $claudeArgs"   # QUIZ_WINDOW = 기록(scripts/worker-log.mjs)에 찍힐 창 이름
   Start-Process powershell -ArgumentList @('-NoExit', '-ExecutionPolicy', 'Bypass', '-Command', $cmd) -WorkingDirectory $repo
   Start-Sleep -Milliseconds 400
 }

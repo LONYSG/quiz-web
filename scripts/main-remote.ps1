@@ -9,7 +9,7 @@
 #   등록(한 번 · 설계 창이 함):  powershell -File scripts\main-remote.ps1 -Register
 #   시작:                        schtasks /run /tn QuizMain   (· QuizGen · QuizVerify)
 #                                할 말은 tmp\main-remote\prompt-<창>.txt · 없으면 고정 명령 "ai-out/briefs/<창>.md 읽고 진행"
-#   상태:                        powershell -File scripts\main-remote.ps1 -Status            (세 창 모두)
+#   상태:                        powershell -File scripts\main-remote.ps1 -Status            (세 창 모두 + 작업 창이 적은 기록 끝 12줄 — scripts/worker-log.mjs)
 #   중지:                        powershell -File scripts\main-remote.ps1 -Stop -Window Gen
 #
 #   ★ 창마다 한 번에 하나: 그 창이 이미 떠 있으면 새로 띄우지 않는다.
@@ -52,6 +52,9 @@ if ($Status) {
     if (-not $s) { "$w 창: 띄운 적 없음"; continue }
     "$w 창: " + $(if ($s.alive) { "떠 있음(pid $($s.pid))" } else { '없음(닫혔거나 끝남)' }) + " · 시작 $($s.started) · 할 말: $($s.prompt)"
   }
+  # 작업 창이 스스로 적는 기록(scripts/worker-log.mjs — 시작 · 말 받음 · 멈춤) 끝 12줄
+  $ev = Join-Path $dir 'events.log'
+  if (Test-Path $ev) { '── 기록(끝 12줄) ──'; Get-Content $ev -Encoding UTF8 -Tail 12 }
   return
 }
 
@@ -82,7 +85,7 @@ for ($i = 0; $i -lt 30; $i++) {
   Start-Sleep 3
 }
 $pull = (& git pull --rebase --autostash 2>&1 | Out-String).Trim()
-$cmd = "`$host.UI.RawUI.WindowTitle = '$Window (remote)'; Set-Location '$repo'; claude --dangerously-skip-permissions --model $($models[$Window]) --name $Window '$prompt'"
+$cmd = "`$host.UI.RawUI.WindowTitle = '$Window (remote)'; `$env:QUIZ_WINDOW = '$Window'; Set-Location '$repo'; claude --dangerously-skip-permissions --model $($models[$Window]) --name $Window '$prompt'"
 $p = Start-Process powershell -ArgumentList @('-NoExit', '-ExecutionPolicy', 'Bypass', '-Command', $cmd) -WorkingDirectory $repo -PassThru
 Start-Sleep -Milliseconds 800
 $p.Refresh()
