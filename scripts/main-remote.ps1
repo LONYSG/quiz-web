@@ -100,7 +100,10 @@ if ($Window -eq 'Gpt') {
   $lines = @(Get-Content $q -Encoding UTF8 | ForEach-Object { $_.Trim() } | Where-Object { $_ })
   Remove-Item $q -Force
   Set-Location $repo
-  $pull = (& git pull --rebase --autostash 2>&1 | Out-String).Trim()
+  # ★ 다른 작업 창(Main · Verify …)이 같은 폴더에서 고치는 중일 수 있다 → 여기서는 stash 를 쓰는 pull 을 하지 않는다
+  #   (남의 고치던 파일이 잠깐 사라진다). 겹치지 않을 때만 되는 빨리 감기만 하고, 안 되면 그대로 둔다(지시 파일이 없으면 러너가 알린다).
+  & git fetch 2>&1 | Out-Null
+  $pull = (& git merge --ff-only 2>&1 | Out-String).Trim()
   $stamp = { (Get-Date).ToString('s') }
   foreach ($ln in $lines) {
     # 받는 꼴: --brief <파일> --out <경로들> [--옵션 [값]]… — 따옴표 · 셸 글자가 있으면 받지 않는다
