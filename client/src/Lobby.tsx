@@ -61,7 +61,7 @@ import { siteInfo } from './site.js';
 import { errorMessage, fetchLastFeedbackGame } from './api.js';
 import type { Social } from './useSocial.js';
 import { isMobileUi, useFormFactor, useUiMode } from './uiMode.js';
-import { SIZE_EVT as VFIT_SIZE_EVT, useViewportFit } from './viewportFit.js';
+import { SIZE_EVT as VFIT_SIZE_EVT, useViewportFit, viewportFit } from './viewportFit.js';
 // ★★★ R117 — 공방 방(스냅샷 room.gongbang 이 있을 때만)
 import { ManageWindows, setManageCtx } from './gongbang/RoomManage.js';
 import PersonReport from './gongbang/PersonReport.js';
@@ -696,10 +696,10 @@ export default function Lobby({
   useLayoutEffect(() => {
     const room = roomRef.current;
     if (!room) return undefined;
-    const typing = () => {
-      const a = document.activeElement;
-      return Boolean(a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA'));
-    };
+    // ★★★ R147 E (통일성 ① · R146 못 한 것 2) — 키보드가 떴는지는 앱 전체에서 한 곳(viewportFit.kbOpen)만 본다.
+    //   옛 typing()(입력칸에 초점이 있으면 키보드로 봄 — R075 · R135)이 따로 있어, 초점은 있는데 키보드는 없을 때(안드로이드 뒤로 단추로 키보드만 내림 ·
+    //   외장 키보드 · 창 크기 바뀜) 크기가 바뀌어도 다시 맞추지 않고 옛 높이로 남았다 — 390×800 노래 화면 스크롤 31px(재현 tmp/r147/before-e.md 17/100 · 14/100)
+    const typing = () => viewportFit().kbOpen;
     if (!typing() || fullHeight.current === 0) fullHeight.current = window.innerHeight;
     const fit = () => {
       const se = document.scrollingElement ?? document.documentElement;
@@ -756,8 +756,9 @@ export default function Lobby({
     window.addEventListener('resize', onResize);
     // ★★★ R146 A1 — 키보드가 떠 있는 채 보이는 높이가 바뀌면(키보드 높이 · 회전 · 막대) 맞춤을 다시(옛: 키보드가 처음 뜰 때 한 번만 — 360×640 + 키보드에서 표지가 큰 채로 남음)
     let raf = 0;
+    // ★★★ R147 E — 맞춤 알림(qw:vfit-size)이 오면 언제나 다시 잰다(옛: kb-fit 동안만 — 키보드가 내려가는 순간의 크기 바뀜을 놓쳤다)
     const onVv = () => {
-      if (!room.classList.contains('kb-fit')) return;
+      if (!viewportFit().kbOpen) fullHeight.current = window.innerHeight;
       window.cancelAnimationFrame(raf);
       raf = window.requestAnimationFrame(fit);
     };
