@@ -527,6 +527,70 @@ async function partE(ctx) {
   console.log(`[r147 e] ${T} 칸 ${n} 걸림 ${fail}`);
 }
 
+// ─────────────────────────────────────────────────────────────────────────────
+// ★★★ R147 2부 2-4 — 점검 공지 토스트(게임 화면): 로비 목록 · 방 대기 · 퀴즈 · 결과 · 혼자 하기 · 정답 공개 · 캐치 · 라이어 × 아이폰 SE · 갤럭시 S25 · PC
+//   공지를 켠다(시험 DB 에 site_notice 한 줄 + 안쪽 API /internal/admin/notice — 검사 서버는 R143_ENV 로 ADMIN_INTERNAL_SECRET 을 받는다)
+//   판정: 토스트가 보임 · 화면 스크롤 0 · 공지 전과 좌표 같음(토스트만 더해짐) · 답 입력칸을 덮지 않음 · 끄면 사라짐
+// ─────────────────────────────────────────────────────────────────────────────
+const NOTICE_TEXT = '10분 뒤 서버 점검으로 잠깐 끊겨요(시험 공지 가장 긴 글은 팔십 자까지 들어가요)';
+const KEY_BOX_JS = `JSON.stringify((() => { const o = {}; let i = 0; for (const e of document.querySelectorAll('.room-head, .stage, .center-main, .center-main > *, .chat-card, [data-chat-input], .send-btn, [data-solo-q], [data-solo-input], .solo-bar, .gb-main, .wrap > .card, .gb-main .card')) { if (!e.getClientRects().length || e.closest('.toast-layer')) continue; const r = e.getBoundingClientRect(); o[(String(e.className).split(' ')[0] || e.tagName) + '#' + (i++)] = [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)]; } return o; })())`;
+const TOAST_JS = `JSON.stringify((() => { const t = [...document.querySelectorAll('.toast-layer .toast')].find((x) => x.textContent.includes(${JSON.stringify(NOTICE_TEXT.slice(0, 12))})); const se = document.scrollingElement; const out = { shown: !!t, pageV: Math.max(0, se.scrollHeight - innerHeight), pageH: Math.max(0, se.scrollWidth - innerWidth) }; if (t) { const r = t.getBoundingClientRect(); out.rect = [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)]; const inp = document.querySelector('[data-chat-input], [data-solo-input]'); if (inp && inp.getClientRects().length) { const q = inp.getBoundingClientRect(); const w = Math.min(r.right, q.right) - Math.max(r.left, q.left), h = Math.min(r.bottom, q.bottom) - Math.max(r.top, q.top); out.coverInput = w > 1 && h > 1 ? Math.round(w) + 'x' + Math.round(h) : 0; } } return out; })())`;
+async function partNotice(ctx) {
+  const { ROOT, BASE, sleep } = ctx;
+  const T = TAG();
+  const envs = envsOr(['m360s', 'm360', 'pc']);
+  const secret = JSON.parse(process.env.R143_ENV ?? '{}').ADMIN_INTERNAL_SECRET ?? '';
+  const push = () => fetch(`${BASE}/internal/admin/notice`, { method: 'POST', headers: { 'x-admin-internal': secret, 'content-type': 'application/json' }, body: '{}' }).then((r) => r.status).catch(() => 0);
+  const setNotice = async (on) => {
+    await ctx.withPg(async (c) => {
+      await c.query(`UPDATE site_notice SET active = false WHERE active`);
+      if (on) await c.query(`INSERT INTO site_notice (text, ends_at) VALUES ($1, now() + interval '30 minutes')`, [NOTICE_TEXT]);
+    });
+    return push();
+  };
+  const rows = ['| 엔진 | 기기 | 화면 | 토스트 | 화면 스크롤 | 움직인 상자 | 입력칸 덮음 | 끄면 사라짐 | 판정 |', '|---|---|---|---|---|---|---|---|---|'];
+  let n = 0, fail = 0;
+  const SCENES = ['home', 'lobby', 'quiz', 'result', 'solo', 'solo-reveal', 'draw-guess', 'liar'];
+  for (const eng of engines()) for (const en of envs) for (const scn of SCENES) {
+    let S = null;
+    try {
+      await setNotice(false);
+      S = await openScene(ctx, eng, en, scn === 'result' ? 'quiz' : scn);
+      if (!S.ok) throw new Error('장면 못 엶');
+      if (scn === 'result') {
+        S.r.M.emit('host.forceEnd', {});
+        await S.P.waitFor("document.querySelector('.result-card') !== null", 10000);
+        await sleep(800);
+      }
+      await S.P.evaluate("document.querySelectorAll('.toast-layer .ghost').forEach((b) => b.textContent.trim() === '닫기' && b.click())");
+      await sleep(400);
+      const before = JSON.parse(await S.P.evaluate(KEY_BOX_JS));
+      const code = await setNotice(true);
+      await sleep(900);
+      const t = JSON.parse(await S.P.evaluate(TOAST_JS));
+      const after = JSON.parse(await S.P.evaluate(KEY_BOX_JS));
+      const moved = Object.keys(before).filter((k) => after[k] && JSON.stringify(before[k]) !== JSON.stringify(after[k]));
+      await shot(S.P, path.join(sdir(ROOT), 'notice'), `${eng}-${en}-${scn}`);
+      await setNotice(false);
+      await sleep(900);
+      const gone = !JSON.parse(await S.P.evaluate(TOAST_JS)).shown;
+      const bad = [];
+      if (code !== 200) bad.push(`안쪽 API ${code}`);
+      if (!t.shown) bad.push('토스트 안 뜸');
+      if (t.pageV || t.pageH) bad.push(`스크롤 ${t.pageV}/${t.pageH}`);
+      if (moved.length) bad.push(`움직임 ${moved.slice(0, 3).join(',')}`);
+      if (t.coverInput) bad.push(`입력칸 덮음 ${t.coverInput}`);
+      if (!gone) bad.push('끄고도 남음');
+      n += 1; if (bad.length) fail += 1;
+      rows.push(`| ${eng} | ${en} | ${scn} | ${t.shown ? (t.rect ?? []).join(',') : '없음'} | ${t.pageV}/${t.pageH} | ${moved.length} | ${t.coverInput ?? '-'} | ${gone ? '○' : '✗'} | ${bad.join(' · ') || '통과'} |`);
+    } catch (e) { n += 1; fail += 1; rows.push(`| ${eng} | ${en} | ${scn} | | | | | | 오류 ${String(e.message).slice(0, 80)} 미측정 |`); }
+    finally { await S?.close().catch(() => {}); }
+  }
+  rows.unshift(`R147 2부 점검 공지 토스트(${T}) — 칸 ${n} · 걸림 ${fail}`, '');
+  writeTable(tdir(ROOT), `${T}-notice${process.env.R147_SUFFIX ?? ''}.md`, rows);
+  console.log(`[r147 notice] ${T} 칸 ${n} 걸림 ${fail}`);
+}
+
 export async function r147Flow(ctx, partArg) {
   const parts = partArg.split(',');
   mkdirSync(tdir(ctx.ROOT), { recursive: true });
@@ -537,6 +601,7 @@ export async function r147Flow(ctx, partArg) {
     if (parts.includes('d')) await partD(ctx);
     if (parts.includes('f')) await partF(ctx);
     if (parts.includes('e')) await partE(ctx);
+    if (parts.includes('notice')) await partNotice(ctx);
     if (parts.includes('longdiag')) await partLongDiag(ctx);
   } finally {
     await closeAll();

@@ -766,7 +766,7 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
   const last = s.last;
   const verdict = last ? (last.ok ? '정답!' : last.end === 'skip' ? '넘겼어요' : last.end === 'away' ? '화면을 벗어났어요' : last.giveup ? '포기' : '시간 끝') : '';
   return (
-    <div className={`solo-screen solo-play${mobile && (vfit.kbOpen || vfit.low) ? ' solo-fit' : ''}${mobile && vfit.low && !vfit.kbOpen && window.innerWidth >= 700 ? ' solo-fit-wide' : ''}`} data-solo="play">
+    <div className={`solo-screen solo-play${mobile && (vfit.kbOpen || vfit.low) ? ' solo-fit' : ''}${mobile && vfit.low && !vfit.kbOpen && window.innerWidth >= 700 && window.innerHeight >= 440 ? ' solo-fit-wide' : ''}`} data-solo="play">
       <div className="solo-bar">
         <Lives n={s.lives} />
         <span className="solo-sp" />
