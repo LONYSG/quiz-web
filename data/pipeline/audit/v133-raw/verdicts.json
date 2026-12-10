@@ -1,0 +1,546 @@
+{
+ "_note": "V133 — 고침-20 31장(ready 31 · need 0). 이 창이 장마다 고치기 전 ↔ 후를 나란히 읽고 `fixes.why` 가 사라졌는지 글로 견줌 · 질문이 바뀐 9장은 하위 sonnet 이 질문만 보고 답하는 블라인드(검색 없이) · 새 해설 · 힌트 21장은 하위 sonnet 둘이 문장마다 quote 로 독립 검토 · 바뀐 칸의 사실은 재료 quote 와 캐시한 원문 페이지(위키 · 백과 · 기사)로 직접 대조(막힌 sgsg.hankyung 403 한 줄은 snippet 표시 줄이라 쓰이지 않음) · 힌트는 GEN 이 쓰는 scripts/hint-check.mjs(checkHint)를 31장 전부에 그대로 돌림 · changed 밖 칸은 기계 대조(이상 0) · 겹침은 v133-raw/live-answers.json 22,697줄 + 미적재 카드(이상 0)",
+ "n12643": {
+  "verdict": "fix",
+  "advice": "해설 끝에 \"왜 때늦었는지\"를 넣는다 — 재료 story2 의 text 에 있는 까닭(유튜브 · SNS 등으로 이미 모두가 연결돼 있어 외국어 영화가 상을 받는 일이 새삼스럽지 않다)으로 끝맺는다. 출처 페이지(서울신문 2020-02-11)가 인용문 바로 뒤에서 같은 말을 한다(직접 열어 확인 — 재료 quote 는 첫 문장까지뿐이라 GEN 이 quote 를 보강할 수도 있다). 시점(아카데미 수상 뒤)과 다시 언급했다는 말은 이미 맞게 썼다.",
+  "note": "시점은 밝혀졌고 quote 에 없던 말은 덜었다. 그러나 V132 가 짚은 둘째 흠(왜 때늦었는지가 없어 이야기가 끝맺지 못함)이 그대로 — \"돌아봤습니다\"로 끝나 더 궁금하게만 남는다(찬종 11-20). 지시의 마지막 길(까닭 없으면 시점만)은 quote 가 짧을 때 열린 길인데 재료 story2 text · 출처 페이지에 까닭이 있다.",
+  "claims": [
+   {
+    "where": "explanation",
+    "text": "기생충 아카데미 수상 뒤 봉준호가 1인치의 장벽을 다시 언급(시점은 story2 text · 출처 날짜)",
+    "by": "story2"
+   },
+   {
+    "where": "explanation",
+    "text": "그때 한 말이 때늦은 소감이었을지도 모른다고 돌아봄",
+    "by": "story2"
+   }
+  ],
+  "newFlaws": [
+   {
+    "field": "explanation",
+    "span": "그때 한 말이 이미 때늦은 소감이었을지도 모른다고 돌아봤습니다",
+    "why": "왜 때늦었는지가 끝내 안 나온다 — V132 가 짚은 흠이 그대로. 재료 story2 text · 출처 페이지에 까닭(유튜브 · SNS 로 이미 모두가 연결)이 있다",
+    "kind": "form",
+    "by": "판정자"
+   }
+  ]
+ },
+ "n12669": {
+  "verdict": "ok",
+  "advice": "",
+  "note": "주인공이 SMP 로 서고 Sherlock = Clue + Note 한 줄이 새 사실. \"인정하지 않아\"가 quote 대로 바로잡힘. 질문 · 힌트 되풀이 없음. 샤이니는 재료 quote 밖이지만 출처 페이지가 \"곡 여러 개를 섞은 짜깁기 SMP\" 사례로 샤이니의 Sherlock 을 적는다(직접 확인).",
+  "claims": [
+   {
+    "where": "explanation",
+    "text": "샤이니 Sherlock 은 비트 중심 Clue 와 멜로디 중심 Note 를 섞은 곡",
+    "by": "story3"
+   },
+   {
+    "where": "explanation",
+    "text": "평론가들은 SMP 를 정식 장르로 인정하지 않음",
+    "by": "story1"
+   }
+  ]
+ },
+ "n12722": {
+  "verdict": "fix",
+  "advice": "부리 비유를 뺀 질문에 사취만의 단서가 하나도 없다. 인정 답 모래부리의 낱말(부리)을 피하되 질문에 사취다운 단서를 되돌린다 — 재료 안에서: 둑이 해안에 붙은 채 바다 쪽으로 뻗는다(story1: 만 입구를 막으면 사주) · 바깥 끝이 만 안의 물 흐름에 갈고리 모양으로 휘기도 한다(story2) 중 하나를 질문으로 올리고, 힌트는 연안류 줄(hintIdea)로 바꾼다. 사주 · 모래톱이 답이 되지 않게(실 DB 사주 #2398 은 다른 문항의 인정 답).",
+  "note": "answerleak 은 풀렸다(부리 · 모래톱이 빠짐). 그러나 남은 말(\"해안에서 바다 쪽으로 길게 뻗어 둑 모양\")은 사주 · 모래톱에도 맞아 블라인드가 사주로 답했다(사취는 같은 답 후보로 거론). 질문에 모래 · 모래부리의 \"모래\"는 남지만 지형을 풀 때 쓰는 말이라 문제 삼지 않음.",
+  "claims": [
+   {
+    "where": "question",
+    "text": "파도나 물살이 옮긴 모래 · 자갈이 해안에서 바다 쪽으로 길게 뻗어 둑 모양을 이룬 지형",
+    "by": "core"
+   }
+  ],
+  "newFlaws": [
+   {
+    "field": "question",
+    "span": "해안에서 바다 쪽으로 길게 뻗어 둑 모양을 이룬 지형",
+    "why": "부리 비유를 뺀 뒤 사취만의 단서가 없다 — 블라인드가 사주로 답함(사취도 거론) · 사주 · 모래톱에도 맞음",
+    "kind": "unique",
+    "by": "판정자"
+   }
+  ],
+  "blind": {
+   "answer": "사주",
+   "class": "wide",
+   "others": [
+    "사취",
+    "연안사주",
+    "해안사주"
+   ]
+  },
+  "fixedNote": true
+ },
+ "n12724": {
+  "verdict": "ok",
+  "advice": "",
+  "note": "질문이 \"바닷가에 생긴 지형으로 구분해\"로 좁아져 블라인드가 해안사구(높음 · 사구는 같은 말로 거론). 인정 답에 사구가 없고 실 DB 의 사구(#1474 인정 답)와 겹침 없음.",
+  "claims": [
+   {
+    "where": "question",
+    "text": "바닷바람이 모래사장의 모래를 육지 쪽으로 옮겨 쌓은 언덕",
+    "by": "core"
+   }
+  ],
+  "blind": {
+   "answer": "해안사구",
+   "class": "match",
+   "others": [
+    "사구(같은 말 — 인정 답에 넣지 않음)"
+   ]
+  }
+ },
+ "n12725": {
+  "verdict": "ok",
+  "advice": "",
+  "note": "지원자가 몰린 까닭이 quote 대로(무대가 노다지) · 264곳 · 오디션 모두 quote. 되풀이 없음.",
+  "claims": [
+   {
+    "where": "explanation",
+    "text": "한창 때 산하 클럽 264곳",
+    "by": "story1"
+   },
+   {
+    "where": "explanation",
+    "text": "무대에서 돈을 벌 수 있어 지원자가 몰림",
+    "by": "story2"
+   },
+   {
+    "where": "explanation",
+    "text": "미군 심사위원이 지켜보는 오디션",
+    "by": "story2"
+   }
+  ]
+ },
+ "n12726": {
+  "verdict": "ok",
+  "advice": "",
+  "note": "주인공이 그룹사운드로 바뀌었고 quote(블루스 · 소울 · 사이키델릭 유입 · 밴드 형태 · 한국 록 태동)에 받쳐짐. 다만 둘째 문장이 질문(\"1960년대 말 록 밴드\")과 일부 겹쳐 얇다 — 새 사실은 장르 유입 · 한국 록 태동.",
+  "claims": [
+   {
+    "where": "explanation",
+    "text": "블루스 · 소울 · 사이키델릭이 들어오던 1960년대 말에 그룹사운드 등장",
+    "by": "hintIdea"
+   },
+   {
+    "where": "explanation",
+    "text": "밴드 연주 시도가 이어지며 한국 록이 싹틈",
+    "by": "hintIdea"
+   }
+  ]
+ },
+ "n12744": {
+  "verdict": "ok",
+  "advice": "",
+  "note": "한 줄 사실이 1976 학원 이전 → 노량진 학원가 학생의 한 끼로 이야기가 섰다(story1 · core quote). \"이후\"가 24년 건너뛰지만 quote 가 말한 순서. 둘째 문장(노량진 학원가 학생)은 질문과 겹치지만 첫 문장(1976 학원 이전)이 새 사실이라 되풀이만은 아님.",
+  "claims": [
+   {
+    "where": "explanation",
+    "text": "1976년 종로 사설 학원이 정부 계획에 따라 외곽으로 이전",
+    "by": "story1"
+   },
+   {
+    "where": "explanation",
+    "text": "노량진 학원가 학생들이 간편한 한 끼로 즐겨 먹음",
+    "by": "core"
+   }
+  ]
+ },
+ "n12762": {
+  "verdict": "ok",
+  "advice": "",
+  "note": "\"이 훈령\"이 받는 것이 첫 문장에 생겼고(문체부 · 2021 · 훈령 — core) 둘째 문장이 질문에 없던 사실(중국 안 이름은 정할 힘이 없음 — story4). 첫 문장은 질문과 일부 겹치나 새 정보(주체 · 연도)가 붙음.",
+  "claims": [
+   {
+    "where": "explanation",
+    "text": "문화체육관광부가 2021년 훈령으로 정함",
+    "by": "core"
+   },
+   {
+    "where": "explanation",
+    "text": "중국 안에서 부르는 이름은 훈령의 적용 범위 밖",
+    "by": "story4"
+   }
+  ]
+ },
+ "n12764": {
+  "verdict": "ok",
+  "advice": "",
+  "note": "\"알 대신\"이 빠져 core quote 문장(명태의 창자를 채 썰어 양념에 버무린 젓갈) 그대로. 블라인드 창난젓(높음).",
+  "claims": [
+   {
+    "where": "question",
+    "text": "명태의 창자를 채 썰어 양념에 버무린 젓갈",
+    "by": "core"
+   }
+  ],
+  "blind": {
+   "answer": "창난젓",
+   "class": "match"
+  }
+ },
+ "n12785": {
+  "verdict": "ok",
+  "advice": "",
+  "note": "되풀이(\"12일 만에 취소\")가 사라지고 서양식 병원 · 첫 교육병원(core quote)으로 교체. 첫 문장의 광혜원 이름은 질문에 없던 이름이다.",
+  "claims": [
+   {
+    "where": "explanation",
+    "text": "처음 이름은 광혜원",
+    "by": "story1"
+   },
+   {
+    "where": "explanation",
+    "text": "조선 정부가 처음 세운 서양식 병원이자 첫 교육병원",
+    "by": "core"
+   }
+  ]
+ },
+ "n12789": {
+  "verdict": "ok",
+  "advice": "",
+  "note": "\"그만큼\"이 사라지고 속담 둘이 각각 quote 와 같다. 해설만 읽어 서고 주인공이 아욱국.",
+  "claims": [
+   {
+    "where": "explanation",
+    "text": "가을 아욱국은 막내 사위에게만 준다는 속담",
+    "by": "story1"
+   },
+   {
+    "where": "explanation",
+    "text": "삼 년 끓여 먹으면 살쪄 외짝 문으로 못 들어간다는 말",
+    "by": "story2"
+   }
+  ]
+ },
+ "n12806": {
+  "verdict": "ok",
+  "advice": "",
+  "note": "\"맛을 아느냐고 묻는\"이 빠졌고 질문에 정답 · 인정 답 낱말 없음(크랩버거 · 신구 · 롯데리아만). 블라인드는 모름(하위 모델이 이 광고를 모름 — 한국 사람에게는 신구 + 크랩버거가 곧 답). 등급 2 유지.",
+  "claims": [
+   {
+    "where": "question",
+    "text": "신구가 출연한 롯데리아 크랩버거 광고",
+    "by": "core"
+   }
+  ],
+  "blind": {
+   "answer": "모름(낮음)",
+   "class": "miss",
+   "others": []
+  }
+ },
+ "n12807": {
+  "verdict": "ok",
+  "advice": "",
+  "note": "\"과학\"이 빠졌다(회사 이름의 \"침대\"는 남지만 피할 수 없는 단서). 블라인드가 정답 문구를 높은 확신으로 맞힘 = 이 카피가 매우 유명 → 등급 2 유지. 힌트의 \"침대\"는 질문에 있는 조각이라 hint-check 통과.",
+  "claims": [
+   {
+    "where": "question",
+    "text": "에이스침대가 1993년 TV 광고에서 처음 선보인 문구",
+    "by": "core"
+   }
+  ],
+  "blind": {
+   "answer": "침대는 가구가 아닙니다 과학입니다",
+   "class": "match"
+  }
+ },
+ "n12845": {
+  "verdict": "ok",
+  "advice": "",
+  "note": "portable 이 \"휴대용\"으로 바로잡힘 · 제프 목이 이름을 붙인 사람으로 밝혀짐. \"워크맨에서 따온 이름\"은 quote(\"Walkman was very popular and Jeff Mock called his portable board Renderman\")가 말한 만큼.",
+  "claims": [
+   {
+    "where": "explanation",
+    "text": "제프 목이 자신의 휴대용 회로 기판을 렌더맨이라 부름",
+    "by": "story1"
+   },
+   {
+    "where": "explanation",
+    "text": "당시 유행하던 워크맨에서 따온 이름",
+    "by": "story1"
+   }
+  ]
+ },
+ "n12849": {
+  "verdict": "ok",
+  "advice": "",
+  "note": "\"인과\"와 연도 · 회사 이름이 모두 사라짐. 기다리면 무료가 중국 현지 플랫폼에 도입된 첫 사례라는 말은 재료 quote 가 뒷문장만 담았지만 출처 페이지의 앞 문장이 \"기다리면 무료는 … 텐센트동만에 정식 계약으로 도입\"이라 받쳐 준다(직접 열어 확인). (하위 검토가 이 줄을 의심으로 봤으나 페이지 앞 문장으로 확인됨)",
+  "claims": [
+   {
+    "where": "explanation",
+    "text": "카카오페이지의 급성장 비결로 꼽힘",
+    "by": "story1"
+   },
+   {
+    "where": "explanation",
+    "text": "국내 콘텐츠 플랫폼의 유료 모델이 중국 현지 플랫폼에 도입된 첫 사례",
+    "by": "story3"
+   }
+  ]
+ },
+ "n12864": {
+  "verdict": "ok",
+  "advice": "",
+  "note": "\"졸업 작품\"이 \"다닐 때 만든 작품들\"로 quote(student films)대로. 한 줄 사실이지만 질문 · 힌트와 겹치지 않음.",
+  "claims": [
+   {
+    "where": "explanation",
+    "text": "캘리포니아 예술대학에 다닐 때 만든 작품들이 바탕",
+    "by": "hintIdea"
+   }
+  ]
+ },
+ "n12887": {
+  "verdict": "ok",
+  "advice": "",
+  "note": "질문이 \"두루 가리키는\"으로 좁아져 블라인드가 빵(보통 — 카스텔라는 다른 답으로만 거론). 질문의 어원 줄(16세기 포르투갈어 → 일본어 → 한국)은 core quote 와 같다.",
+  "claims": [
+   {
+    "where": "question",
+    "text": "16세기 무렵 포르투갈어에서 일본어로 들어와 한국에 전해짐",
+    "by": "core"
+   }
+  ],
+  "blind": {
+   "answer": "빵",
+   "class": "match",
+   "others": [
+    "카스텔라(낮음)"
+   ]
+  }
+ },
+ "n12943": {
+  "verdict": "ok",
+  "advice": "",
+  "note": "\"짐바브웨\" 낱말이 질문에서 빠졌고 답은 그대로 선다(블라인드 높음). core · hintIdea quote 와 같은 사실만 남음.",
+  "claims": [
+   {
+    "where": "question",
+    "text": "철기 시대 후기 왕국의 수도였던 폐허 도시",
+    "by": "core"
+   },
+   {
+    "where": "question",
+    "text": "모르타르 없이 쌓은 11미터 돌벽",
+    "by": "hintIdea"
+   }
+  ],
+  "blind": {
+   "answer": "그레이트 짐바브웨",
+   "class": "match"
+  }
+ },
+ "n12966": {
+  "verdict": "ok",
+  "advice": "",
+  "note": "힌트의 \"사이 윌리엄스\"가 타자 이름으로 읽힌다 — 힌트는 고쳐짐. 다만 hint-check 가 인정 답 \"윌리엄스 시프트\"의 조각 \"윌리엄스\"를 힌트에서 잡아 BLOCK → 이 창이 인정 답을 손봄: 시프트(V132 권함) · 윌리엄스 시프트(이 BLOCK)를 뺌 → hint-check 통과. 부드로 시프트는 힌트에 없어 남김.",
+  "claims": [
+   {
+    "where": "hint",
+    "text": "1920년대에 타자 사이 윌리엄스를 상대로 처음 씀",
+    "by": "story1"
+   }
+  ],
+  "answerAlso": [
+   "인필드 시프트",
+   "infield shift",
+   "부드로 시프트"
+  ],
+  "alsoEdit": "시프트(V132 권함 · 너무 넓은 말) · 윌리엄스 시프트(힌트에 \"윌리엄스\"가 있어 hint-check BLOCK) 뺌"
+ },
+ "n12986": {
+  "verdict": "ok",
+  "advice": "",
+  "note": "되풀이 문장이 \"세 번째 아웃이 나와도 공이 살아 있어 가능\"(hintIdea quote)으로 바뀜. 새 사실이 있으나 이야기라기보다 규칙 설명 — 지시가 허락한 \"규칙이 생긴 까닭 쪽 줄\".",
+  "claims": [
+   {
+    "where": "explanation",
+    "text": "제4의 아웃이 인정되면 기록상 세 번째 아웃을 대신",
+    "by": "hintIdea"
+   },
+   {
+    "where": "explanation",
+    "text": "세 번째 아웃이 나와도 규칙상 공이 살아 있음",
+    "by": "hintIdea"
+   }
+  ]
+ },
+ "n13003": {
+  "verdict": "ok",
+  "advice": "",
+  "note": "\"조리법이 실려 있습니다\"가 \"나옵니다\"로 quote(mentions)대로. hint-check 통과.",
+  "claims": [
+   {
+    "where": "hint",
+    "text": "카렘의 책에 사과를 얹은 뒤집은 케이크가 나옴",
+    "by": "story2"
+   }
+  ]
+ },
+ "n12167": {
+  "verdict": "ok",
+  "advice": "",
+  "note": "질문이 core quote(시신을 바로 묻지 않고 · 돌축대나 평상 · 이엉 · 1~3년)와 같은 말로 돌아와 초분만의 단서가 섰다. 블라인드 초분(풀무덤 · 초빈은 같은 말). 가매장 · 이차장은 거론되지 않음.",
+  "claims": [
+   {
+    "where": "question",
+    "text": "시신을 바로 묻지 않고 돌 받침대나 평상에 관을 올려 이엉으로 덮어 1~3년 둠",
+    "by": "core"
+   }
+  ],
+  "blind": {
+   "answer": "초분",
+   "class": "match",
+   "others": [
+    "풀무덤(같은 말)",
+    "초빈(인정 답)"
+   ]
+  }
+ },
+ "n12344": {
+  "verdict": "ok",
+  "advice": "",
+  "note": "1971 · 매디슨 스퀘어 가든 · 난민 구호가 빠지고 \"해리슨이 기획 · 전례 없는 규모\"로 core · story1 quote(organised by … George Harrison · first-ever benefit of such magnitude)와 같다. 블라인드 높음.",
+  "claims": [
+   {
+    "where": "question",
+    "text": "조지 해리슨이 기획한 전례 없는 규모의 자선 공연",
+    "by": "core"
+   }
+  ],
+  "blind": {
+   "answer": "방글라데시를 위한 콘서트",
+   "class": "match"
+  }
+ },
+ "n12345": {
+  "verdict": "ok",
+  "advice": "",
+  "note": "1980년대 · \"평가받는다\"가 빠지고 \"초기 형태를 선보였다\"는 story2 quote(an early form … first introduced by JCS)와 같다. 힌트와 \"처음부터\"가 겹치는 정도(경고만).",
+  "claims": [
+   {
+    "where": "explanation",
+    "text": "대사를 노래가 대신하는 송스루",
+    "by": "story1"
+   },
+   {
+    "where": "explanation",
+    "text": "메가뮤지컬의 초기 형태를 선보임",
+    "by": "story2"
+   }
+  ]
+ },
+ "n12406": {
+  "verdict": "ok",
+  "advice": "",
+  "note": "되풀이가 사라지고 소련 밖 평의회(아일랜드) · 러시아 연방회의 이름 두 줄이 새 사실(story2 · story3 quote). 해설만 읽어도 서고 주인공이 소비에트.",
+  "claims": [
+   {
+    "where": "explanation",
+    "text": "소련 밖 사회주의 노동자 평의회에도 쓰임 · 아일랜드 사례",
+    "by": "story2"
+   },
+   {
+    "where": "explanation",
+    "text": "오늘날 러시아 연방의회의 연방회의 이름에도 같은 낱말",
+    "by": "story3"
+   }
+  ]
+ },
+ "n12507": {
+  "verdict": "ok",
+  "advice": "",
+  "note": "quote 에 없던 달군 돌 · 증기 문장이 사라지고 story1 · story3 quote(여러 언어로 퍼진 핀란드어 · 한국의 사우나는 자쿠지 · 온탕 · 증기실 등을 갖춘 시설)만 남음. 질문 · 힌트와 겹치지 않음.",
+  "claims": [
+   {
+    "where": "explanation",
+    "text": "여러 언어로 퍼진 핀란드어",
+    "by": "story1"
+   },
+   {
+    "where": "explanation",
+    "text": "한국에서는 자쿠지 · 온탕 · 샤워실 · 증기실 등을 갖춘 목욕 시설을 가리킴",
+    "by": "story3"
+   }
+  ]
+ },
+ "n12609": {
+  "verdict": "ok",
+  "advice": "",
+  "note": "육종 · 꽃빛 문장과 질문 되풀이 문장이 사라지고 story2(중국 요리) · story4(고양이 독성)가 새 사실. 두 사실이 이어지진 않지만 각각 quote 대로.",
+  "claims": [
+   {
+    "where": "explanation",
+    "text": "원추리속 일부 종의 꽃은 중국 요리에 쓰임",
+    "by": "story2"
+   },
+   {
+    "where": "explanation",
+    "text": "원추리속은 고양이에게 독이 되어 삼키면 목숨을 잃을 수도 있음",
+    "by": "story4"
+   }
+  ]
+ },
+ "n12288": {
+  "verdict": "ok",
+  "advice": "",
+  "note": "힌트에서 \"보\" 조각이 사라졌고(hint-check 통과) 같은 단서(자투리 천을 이어 만든 것)가 hintIdea quote 대로 남음.",
+  "claims": [
+   {
+    "where": "hint",
+    "text": "자투리 천을 여러 조각 이어 만들기도 함",
+    "by": "hintIdea"
+   }
+  ]
+ },
+ "n12369": {
+  "verdict": "ok",
+  "advice": "",
+  "note": "힌트에서 \"의약\"이 사라졌고(hint-check 통과) 1240년 · 프리드리히 2세 · 시초가 hintIdea quote 와 같다.",
+  "claims": [
+   {
+    "where": "hint",
+    "text": "신성로마제국 황제 프리드리히 2세가 1240년에 정한 법이 시초",
+    "by": "hintIdea"
+   }
+  ]
+ },
+ "n12483": {
+  "verdict": "ok",
+  "advice": "",
+  "note": "힌트에서 \"심판\"이 사라졌고(hint-check 통과 · 한 글자 \"볼\" 경고만) 이어폰으로 전달받은 단서가 hintIdea quote(earpieces)와 같다. \"판정을 맡은 사람\"은 지시가 예로 든 풀어 쓴 말.",
+  "claims": [
+   {
+    "where": "hint",
+    "text": "초기에는 판정을 맡은 사람이 볼 · 스트라이크 결과를 이어폰으로 전달받음",
+    "by": "hintIdea"
+   }
+  ]
+ },
+ "n12928": {
+  "verdict": "fix",
+  "advice": "새 힌트(같은 그리스도인에게 무력을 쓰지 못하게 한 규율 때문에 기사단장이 나폴레옹에게 항복했다)는 story1 quote 와 같지만 \"기사단장\"에 정답 조각 \"기사단\"이 들어 있어 hint-check 가 BLOCK(몰타 기사단 · 성 요한 기사단 · 구호기사단 3곳). 같은 단서를 \"기사단\"이 없는 말로 — 예: \"수장이 … 나폴레옹에게 항복했습니다\".",
+  "note": "원래 지적(질문이 한 외교 사절 · 우표 되풀이)은 풀렸다. 새 흠은 힌트 게이트 하나(scripts/hint-check.mjs checkHint 로 직접 돌림).",
+  "claims": [
+   {
+    "where": "hint",
+    "text": "같은 그리스도인에게 무력을 쓰지 못하게 한 규율 때문에 기사단장이 나폴레옹에게 항복",
+    "by": "story1"
+   }
+  ],
+  "newFlaws": [
+   {
+    "field": "hint",
+    "span": "기사단장이 나폴레옹에게 항복했습니다",
+    "why": "정답 조각 \"기사단\"(몰타 기사단 · 성 요한 기사단 · 구호기사단)이 힌트에 있어 hint-check BLOCK(partial) — 싣지 못함",
+    "kind": "hintblock",
+    "by": "판정자"
+   }
+  ]
+ }
+}

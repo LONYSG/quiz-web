@@ -1,0 +1,1830 @@
+{
+ "done": true,
+ "note": "V133 — 고침-20 31장(ready 31 · need 0). 이 창이 장마다 고치기 전 ↔ 후를 나란히 읽고 `fixes.why` 가 사라졌는지 글로 견줌 · 질문이 바뀐 9장은 하위 sonnet 이 질문만 보고 답하는 블라인드(검색 없이) · 새 해설 · 힌트 21장은 하위 sonnet 둘이 문장마다 quote 로 독립 검토 · 바뀐 칸의 사실은 재료 quote 와 캐시한 원문 페이지(위키 · 백과 · 기사)로 직접 대조(막힌 sgsg.hankyung 403 한 줄은 snippet 표시 줄이라 쓰이지 않음) · 힌트는 GEN 이 쓰는 scripts/hint-check.mjs(checkHint)를 31장 전부에 그대로 돌림 · changed 밖 칸은 기계 대조(이상 0) · 겹침은 v133-raw/live-answers.json 22,697줄 + 미적재 카드(이상 0)",
+ "counts": {
+  "ok": 28,
+  "fix": 3,
+  "need": 0,
+  "fold": 0
+ },
+ "adviceKeys": [
+  "n12643",
+  "n12722",
+  "n12928"
+ ],
+ "cards": [
+  {
+   "key": "n12643",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "아카데미 수상 뒤라는 시점을 밝히고 인용문에 없는 이유는 덜었습니다.",
+   "verdict": "fix",
+   "advice": "해설 끝에 \"왜 때늦었는지\"를 넣는다 — 재료 story2 의 text 에 있는 까닭(유튜브 · SNS 등으로 이미 모두가 연결돼 있어 외국어 영화가 상을 받는 일이 새삼스럽지 않다)으로 끝맺는다. 출처 페이지(서울신문 2020-02-11)가 인용문 바로 뒤에서 같은 말을 한다(직접 열어 확인 — 재료 quote 는 첫 문장까지뿐이라 GEN 이 quote 를 보강할 수도 있다). 시점(아카데미 수상 뒤)과 다시 언급했다는 말은 이미 맞게 썼다.",
+   "fixed": false,
+   "newFlaws": [
+    {
+     "field": "explanation",
+     "span": "그때 한 말이 이미 때늦은 소감이었을지도 모른다고 돌아봤습니다",
+     "why": "왜 때늦었는지가 끝내 안 나온다 — V132 가 짚은 흠이 그대로. 재료 story2 text · 출처 페이지에 까닭(유튜브 · SNS 로 이미 모두가 연결)이 있다",
+     "kind": "form",
+     "by": "판정자"
+    }
+   ],
+   "unsureLines": [],
+   "claims": [
+    {
+     "where": "explanation",
+     "text": "기생충 아카데미 수상 뒤 봉준호가 1인치의 장벽을 다시 언급(시점은 story2 text · 출처 날짜)",
+     "by": "story2"
+    },
+    {
+     "where": "explanation",
+     "text": "그때 한 말이 때늦은 소감이었을지도 모른다고 돌아봄",
+     "by": "story2"
+    }
+   ],
+   "note": "시점은 밝혀졌고 quote 에 없던 말은 덜었다. 그러나 V132 가 짚은 둘째 흠(왜 때늦었는지가 없어 이야기가 끝맺지 못함)이 그대로 — \"돌아봤습니다\"로 끝나 더 궁금하게만 남는다(찬종 11-20). 지시의 마지막 길(까닭 없으면 시점만)은 quote 가 짧을 때 열린 길인데 재료 story2 text · 출처 페이지에 까닭이 있다.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 31장 이상 0)",
+   "again": false,
+   "held": false,
+   "hintOnly": false,
+   "questionChanged": false,
+   "grade": 3,
+   "gradeWhy": "3 — 수상 소감 유명 발언 · 설명 → 이름 떠올리기",
+   "worth": 2,
+   "worthKind": "일화",
+   "worthWhy": "유명 발언 · 영화 영역",
+   "blindAnswer": "1인치 장벽",
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김(v132-newcards)",
+   "add": null,
+   "answer": {
+    "main": "1인치의 장벽",
+    "also": [
+     "1인치 장벽",
+     "자막의 장벽",
+     "one-inch-tall barrier"
+    ],
+    "spelling": "none",
+    "dictHits": {
+     "1인치의 장벽": 0,
+     "1인치 장벽": 0,
+     "자막의 장벽": 0
+    },
+    "wikiSeen": {
+     "1인치의 장벽": "없음",
+     "1인치 장벽": "없음",
+     "자막의 장벽": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "smallName": false
+  },
+  {
+   "key": "n12669",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "두 곡을 합친 사례를 넣고 평론가들의 판단을 바로잡았습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "newFlaws": [],
+   "unsureLines": [],
+   "claims": [
+    {
+     "where": "explanation",
+     "text": "샤이니 Sherlock 은 비트 중심 Clue 와 멜로디 중심 Note 를 섞은 곡",
+     "by": "story3"
+    },
+    {
+     "where": "explanation",
+     "text": "평론가들은 SMP 를 정식 장르로 인정하지 않음",
+     "by": "story1"
+    }
+   ],
+   "note": "주인공이 SMP 로 서고 Sherlock = Clue + Note 한 줄이 새 사실. \"인정하지 않아\"가 quote 대로 바로잡힘. 질문 · 힌트 되풀이 없음. 샤이니는 재료 quote 밖이지만 출처 페이지가 \"곡 여러 개를 섞은 짜깁기 SMP\" 사례로 샤이니의 Sherlock 을 적는다(직접 확인).",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 31장 이상 0)",
+   "again": false,
+   "held": false,
+   "hintOnly": false,
+   "questionChanged": false,
+   "grade": 5,
+   "gradeWhy": "5 — 팬 영역 비공식 용어 · 처음 듣는 이름",
+   "worth": 1,
+   "worthKind": "고유명사",
+   "worthWhy": "비공식 팬 용어",
+   "blindAnswer": "SM 사운드",
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김(v132-newcards)",
+   "add": null,
+   "answer": {
+    "main": "SMP",
+    "also": [
+     "SM Music Performance",
+     "SM 뮤직 퍼포먼스"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "SMP": 0,
+     "SM 뮤직 퍼포먼스": 0
+    },
+    "wikiSeen": {
+     "SMP": "없음",
+     "SM 뮤직 퍼포먼스": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "smallName": true
+  },
+  {
+   "key": "n12722",
+   "status": "ready",
+   "changed": [
+    "question"
+   ],
+   "gptNote": "다른 정답의 핵심 낱말을 빼고 지형의 모양으로 물었습니다.",
+   "verdict": "fix",
+   "advice": "부리 비유를 뺀 질문에 사취만의 단서가 하나도 없다. 인정 답 모래부리의 낱말(부리)을 피하되 질문에 사취다운 단서를 되돌린다 — 재료 안에서: 둑이 해안에 붙은 채 바다 쪽으로 뻗는다(story1: 만 입구를 막으면 사주) · 바깥 끝이 만 안의 물 흐름에 갈고리 모양으로 휘기도 한다(story2) 중 하나를 질문으로 올리고, 힌트는 연안류 줄(hintIdea)로 바꾼다. 사주 · 모래톱이 답이 되지 않게(실 DB 사주 #2398 은 다른 문항의 인정 답).",
+   "fixed": false,
+   "newFlaws": [
+    {
+     "field": "question",
+     "span": "해안에서 바다 쪽으로 길게 뻗어 둑 모양을 이룬 지형",
+     "why": "부리 비유를 뺀 뒤 사취만의 단서가 없다 — 블라인드가 사주로 답함(사취도 거론) · 사주 · 모래톱에도 맞음",
+     "kind": "unique",
+     "by": "판정자"
+    }
+   ],
+   "unsureLines": [],
+   "claims": [
+    {
+     "where": "question",
+     "text": "파도나 물살이 옮긴 모래 · 자갈이 해안에서 바다 쪽으로 길게 뻗어 둑 모양을 이룬 지형",
+     "by": "core"
+    }
+   ],
+   "note": "answerleak 은 풀렸다(부리 · 모래톱이 빠짐). 그러나 남은 말(\"해안에서 바다 쪽으로 길게 뻗어 둑 모양\")은 사주 · 모래톱에도 맞아 블라인드가 사주로 답했다(사취는 같은 답 후보로 거론). 질문에 모래 · 모래부리의 \"모래\"는 남지만 지형을 풀 때 쓰는 말이라 문제 삼지 않음.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 31장 이상 0)",
+   "again": false,
+   "held": false,
+   "hintOnly": false,
+   "questionChanged": true,
+   "grade": 4,
+   "gradeWhy": "4 — 정의 → 이름 · 교양 밖 지형 용어",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "지형 교과 개념",
+   "blindAnswer": "사주",
+   "blindOthers": [
+    "사취",
+    "연안사주",
+    "해안사주"
+   ],
+   "blindClass": "wide",
+   "carried": false,
+   "add": null,
+   "answer": {
+    "main": "사취",
+    "also": [
+     "모래부리",
+     "砂嘴",
+     "spit"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "사취": 6,
+     "모래부리": 1
+    },
+    "wikiSeen": {
+     "사취": "있음",
+     "모래부리": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "smallName": false
+  },
+  {
+   "key": "n12724",
+   "status": "ready",
+   "changed": [
+    "question"
+   ],
+   "gptNote": "바닷가에 생긴 유형의 이름을 묻도록 범위를 좁혔습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "newFlaws": [],
+   "unsureLines": [],
+   "claims": [
+    {
+     "where": "question",
+     "text": "바닷바람이 모래사장의 모래를 육지 쪽으로 옮겨 쌓은 언덕",
+     "by": "core"
+    }
+   ],
+   "note": "질문이 \"바닷가에 생긴 지형으로 구분해\"로 좁아져 블라인드가 해안사구(높음 · 사구는 같은 말로 거론). 인정 답에 사구가 없고 실 DB 의 사구(#1474 인정 답)와 겹침 없음.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 31장 이상 0)",
+   "again": false,
+   "held": false,
+   "hintOnly": false,
+   "questionChanged": true,
+   "grade": 3,
+   "gradeWhy": "3 — 교과 지형 용어 · 정의 → 이름",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "지형 교과 개념",
+   "blindAnswer": "해안사구",
+   "blindOthers": [
+    "사구(같은 말 — 인정 답에 넣지 않음)"
+   ],
+   "blindClass": "match",
+   "carried": false,
+   "add": null,
+   "answer": {
+    "main": "해안 사구",
+    "also": [
+     "해안사구",
+     "coastal dune"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "해안 사구": 1,
+     "해안사구": 1
+    },
+    "wikiSeen": {
+     "해안 사구": "없음",
+     "해안사구": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "smallName": false
+  },
+  {
+   "key": "n12725",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "수입이 좋아 지원자가 몰리고 오디션이 필요해진 흐름을 살렸습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "newFlaws": [],
+   "unsureLines": [],
+   "claims": [
+    {
+     "where": "explanation",
+     "text": "한창 때 산하 클럽 264곳",
+     "by": "story1"
+    },
+    {
+     "where": "explanation",
+     "text": "무대에서 돈을 벌 수 있어 지원자가 몰림",
+     "by": "story2"
+    },
+    {
+     "where": "explanation",
+     "text": "미군 심사위원이 지켜보는 오디션",
+     "by": "story2"
+    }
+   ],
+   "note": "지원자가 몰린 까닭이 quote 대로(무대가 노다지) · 264곳 · 오디션 모두 quote. 되풀이 없음.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 31장 이상 0)",
+   "again": false,
+   "held": false,
+   "hintOnly": false,
+   "questionChanged": false,
+   "grade": 4,
+   "gradeWhy": "4 — 세대 밖 대중음악사 용어 · 설명 → 이름",
+   "worth": 2,
+   "worthKind": "일화",
+   "worthWhy": "가요사 맥락",
+   "blindAnswer": "미8군 무대",
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김(v132-newcards)",
+   "add": null,
+   "answer": {
+    "main": "미8군 쇼",
+    "also": [
+     "미8군 무대",
+     "미8군쇼"
+    ],
+    "spelling": "none",
+    "dictHits": {
+     "미8군 쇼": 0,
+     "미8군 무대": 0,
+     "미8군쇼": 0
+    },
+    "wikiSeen": {
+     "미8군 쇼": "없음",
+     "미8군 무대": "없음",
+     "미8군쇼": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "smallName": false
+  },
+  {
+   "key": "n12726",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "그룹사운드가 한국 록의 태동에 어떤 역할을 했는지 설명했습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "newFlaws": [],
+   "unsureLines": [],
+   "claims": [
+    {
+     "where": "explanation",
+     "text": "블루스 · 소울 · 사이키델릭이 들어오던 1960년대 말에 그룹사운드 등장",
+     "by": "hintIdea"
+    },
+    {
+     "where": "explanation",
+     "text": "밴드 연주 시도가 이어지며 한국 록이 싹틈",
+     "by": "hintIdea"
+    }
+   ],
+   "note": "주인공이 그룹사운드로 바뀌었고 quote(블루스 · 소울 · 사이키델릭 유입 · 밴드 형태 · 한국 록 태동)에 받쳐짐. 다만 둘째 문장이 질문(\"1960년대 말 록 밴드\")과 일부 겹쳐 얇다 — 새 사실은 장르 유입 · 한국 록 태동.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 31장 이상 0)",
+   "again": false,
+   "held": false,
+   "hintOnly": false,
+   "questionChanged": false,
+   "grade": 3,
+   "gradeWhy": "3 — 세대 밖 말이나 들어 본 이름 · 설명 → 이름",
+   "worth": 2,
+   "worthKind": "취미세부",
+   "worthWhy": "가요사 용어",
+   "blindAnswer": "그룹사운드",
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김(v132-newcards)",
+   "add": null,
+   "answer": {
+    "main": "그룹사운드",
+    "also": [
+     "그룹 사운드",
+     "보컬 그룹"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "그룹사운드": 1,
+     "그룹 사운드": 1,
+     "보컬 그룹": 0
+    },
+    "wikiSeen": {
+     "그룹사운드": "없음",
+     "그룹 사운드": "없음",
+     "보컬 그룹": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "smallName": false
+  },
+  {
+   "key": "n12744",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "학원 이전에서 노량진 학생들의 간편한 한 끼로 이어지는 이야기를 담았습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "newFlaws": [],
+   "unsureLines": [],
+   "claims": [
+    {
+     "where": "explanation",
+     "text": "1976년 종로 사설 학원이 정부 계획에 따라 외곽으로 이전",
+     "by": "story1"
+    },
+    {
+     "where": "explanation",
+     "text": "노량진 학원가 학생들이 간편한 한 끼로 즐겨 먹음",
+     "by": "core"
+    }
+   ],
+   "note": "한 줄 사실이 1976 학원 이전 → 노량진 학원가 학생의 한 끼로 이야기가 섰다(story1 · core quote). \"이후\"가 24년 건너뛰지만 quote 가 말한 순서. 둘째 문장(노량진 학원가 학생)은 질문과 겹치지만 첫 문장(1976 학원 이전)이 새 사실이라 되풀이만은 아님.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 31장 이상 0)",
+   "again": false,
+   "held": false,
+   "hintOnly": false,
+   "questionChanged": false,
+   "grade": 2,
+   "gradeWhy": "2 — 컵밥은 일상어 · 설명에서 이름으로 한 번 건넘",
+   "worth": 2,
+   "worthKind": "상식",
+   "worthWhy": "대중 음식 이름 확인",
+   "blindAnswer": "컵밥",
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김(v132-newcards)",
+   "add": null,
+   "answer": {
+    "main": "컵밥",
+    "also": [],
+    "spelling": "wiki",
+    "dictHits": {
+     "컵밥": 0
+    },
+    "wikiSeen": {
+     "컵밥": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "smallName": false
+  },
+  {
+   "key": "n12762",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "훈령을 정한 기관과 시점, 실제 적용 범위를 밝혔습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "newFlaws": [],
+   "unsureLines": [],
+   "claims": [
+    {
+     "where": "explanation",
+     "text": "문화체육관광부가 2021년 훈령으로 정함",
+     "by": "core"
+    },
+    {
+     "where": "explanation",
+     "text": "중국 안에서 부르는 이름은 훈령의 적용 범위 밖",
+     "by": "story4"
+    }
+   ],
+   "note": "\"이 훈령\"이 받는 것이 첫 문장에 생겼고(문체부 · 2021 · 훈령 — core) 둘째 문장이 질문에 없던 사실(중국 안 이름은 정할 힘이 없음 — story4). 첫 문장은 질문과 일부 겹치나 새 정보(주체 · 연도)가 붙음.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 31장 이상 0)",
+   "again": false,
+   "held": false,
+   "hintOnly": false,
+   "questionChanged": false,
+   "grade": 4,
+   "gradeWhy": "4 — 중국어 표기 신치 · 뉴스 세부 · 질문 꼴로 떠올리기 어려움",
+   "worth": 2,
+   "worthKind": "일화",
+   "worthWhy": "김치 명칭 논란 · 뉴스 상식",
+   "blindAnswer": "신치(辛奇)",
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김(v132-newcards)",
+   "add": null,
+   "answer": {
+    "main": "신치",
+    "also": [
+     "辛奇",
+     "Xinqi"
+    ],
+    "spelling": "none",
+    "dictHits": {
+     "신치": 0
+    },
+    "wikiSeen": {
+     "신치": "→신치정"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "smallName": false
+  },
+  {
+   "key": "n12764",
+   "status": "ready",
+   "changed": [
+    "question"
+   ],
+   "gptNote": "알을 넣지 않는다는 뜻으로 읽히던 구절을 뺐습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "newFlaws": [],
+   "unsureLines": [],
+   "claims": [
+    {
+     "where": "question",
+     "text": "명태의 창자를 채 썰어 양념에 버무린 젓갈",
+     "by": "core"
+    }
+   ],
+   "note": "\"알 대신\"이 빠져 core quote 문장(명태의 창자를 채 썰어 양념에 버무린 젓갈) 그대로. 블라인드 창난젓(높음).",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 31장 이상 0)",
+   "again": false,
+   "held": false,
+   "hintOnly": false,
+   "questionChanged": true,
+   "grade": 3,
+   "gradeWhy": "3 — 창난젓 이름을 설명에서 떠올려야 함 · 젓갈 세부",
+   "worth": 2,
+   "worthKind": "상식",
+   "worthWhy": "전통 음식 이름 확인",
+   "blindAnswer": "창난젓",
+   "blindOthers": [],
+   "blindClass": "match",
+   "carried": false,
+   "add": null,
+   "answer": {
+    "main": "창난젓",
+    "also": [
+     "창란젓"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "창난젓": 1,
+     "창란젓": 1
+    },
+    "wikiSeen": {
+     "창난젓": "없음",
+     "창란젓": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "smallName": false
+  },
+  {
+   "key": "n12785",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "이름을 바꾸기까지 걸린 기간 대신 병원의 역사적 의미를 담았습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "newFlaws": [],
+   "unsureLines": [],
+   "claims": [
+    {
+     "where": "explanation",
+     "text": "처음 이름은 광혜원",
+     "by": "story1"
+    },
+    {
+     "where": "explanation",
+     "text": "조선 정부가 처음 세운 서양식 병원이자 첫 교육병원",
+     "by": "core"
+    }
+   ],
+   "note": "되풀이(\"12일 만에 취소\")가 사라지고 서양식 병원 · 첫 교육병원(core quote)으로 교체. 첫 문장의 광혜원 이름은 질문에 없던 이름이다.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 31장 이상 0)",
+   "again": false,
+   "held": false,
+   "hintOnly": false,
+   "questionChanged": false,
+   "grade": 4,
+   "gradeWhy": "4 — 광혜원은 알아도 제중원 이름은 교양 밖 세부",
+   "worth": 1,
+   "worthKind": "고유명사",
+   "worthWhy": "역사 기관 이름 암기",
+   "blindAnswer": "광혜원",
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김(v132-newcards)",
+   "add": null,
+   "answer": {
+    "main": "제중원",
+    "also": [
+     "광혜원",
+     "濟衆院"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "제중원": 1,
+     "광혜원": 1
+    },
+    "wikiSeen": {
+     "제중원": "있음",
+     "광혜원": "→제중원"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "smallName": true
+  },
+  {
+   "key": "n12789",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "앞 칸에 기대던 지시어를 빼고 속담을 바로 소개했습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "newFlaws": [],
+   "unsureLines": [],
+   "claims": [
+    {
+     "where": "explanation",
+     "text": "가을 아욱국은 막내 사위에게만 준다는 속담",
+     "by": "story1"
+    },
+    {
+     "where": "explanation",
+     "text": "삼 년 끓여 먹으면 살쪄 외짝 문으로 못 들어간다는 말",
+     "by": "story2"
+    }
+   ],
+   "note": "\"그만큼\"이 사라지고 속담 둘이 각각 quote 와 같다. 해설만 읽어 서고 주인공이 아욱국.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 31장 이상 0)",
+   "again": false,
+   "held": false,
+   "hintOnly": false,
+   "questionChanged": false,
+   "grade": 3,
+   "gradeWhy": "3 — 속담 단서로 이름 떠올리기 · 아욱국은 알려진 국",
+   "worth": 2,
+   "worthKind": "유래",
+   "worthWhy": "속담 속 음식 · 쓸모는 좁음",
+   "blindAnswer": "된장국",
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김(v132-newcards)",
+   "add": null,
+   "answer": {
+    "main": "아욱국",
+    "also": [
+     "아욱 된장국",
+     "아욱토장국"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "아욱국": 1,
+     "아욱 된장국": 0,
+     "아욱토장국": 0
+    },
+    "wikiSeen": {
+     "아욱국": "없음",
+     "아욱 된장국": "없음",
+     "아욱토장국": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "smallName": false
+  },
+  {
+   "key": "n12806",
+   "status": "ready",
+   "changed": [
+    "question"
+   ],
+   "gptNote": "대사의 뜻풀이를 빼고 모델과 제품으로 광고를 짚었습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "newFlaws": [],
+   "unsureLines": [],
+   "claims": [
+    {
+     "where": "question",
+     "text": "신구가 출연한 롯데리아 크랩버거 광고",
+     "by": "core"
+    }
+   ],
+   "note": "\"맛을 아느냐고 묻는\"이 빠졌고 질문에 정답 · 인정 답 낱말 없음(크랩버거 · 신구 · 롯데리아만). 블라인드는 모름(하위 모델이 이 광고를 모름 — 한국 사람에게는 신구 + 크랩버거가 곧 답). 등급 2 유지.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 31장 이상 0)",
+   "again": false,
+   "held": false,
+   "hintOnly": false,
+   "questionChanged": true,
+   "grade": 2,
+   "gradeWhy": "2 — 90년대 유명 광고 대사 · 이름 대신 문구 떠올림",
+   "worth": 1,
+   "worthKind": "일화",
+   "worthWhy": "광고 유행어 · 세대 기억 확인",
+   "blindAnswer": "모름(낮음)",
+   "blindOthers": [],
+   "blindClass": "miss",
+   "carried": false,
+   "add": null,
+   "answer": {
+    "main": "니들이 게맛을 알아",
+    "also": [
+     "니들이 게 맛을 알아",
+     "너희가 게맛을 알아"
+    ],
+    "spelling": "none",
+    "dictHits": {
+     "니들이 게맛을 알아": 0,
+     "니들이 게 맛을 알아": 0,
+     "너희가 게맛을 알아": 0
+    },
+    "wikiSeen": {
+     "니들이 게맛을 알아": "없음",
+     "니들이 게 맛을 알아": "없음",
+     "너희가 게맛을 알아": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "smallName": true
+  },
+  {
+   "key": "n12807",
+   "status": "ready",
+   "changed": [
+    "question"
+   ],
+   "gptNote": "문구의 핵심어를 빼고 광고주와 첫 공개 시점을 남겼습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "newFlaws": [],
+   "unsureLines": [],
+   "claims": [
+    {
+     "where": "question",
+     "text": "에이스침대가 1993년 TV 광고에서 처음 선보인 문구",
+     "by": "core"
+    }
+   ],
+   "note": "\"과학\"이 빠졌다(회사 이름의 \"침대\"는 남지만 피할 수 없는 단서). 블라인드가 정답 문구를 높은 확신으로 맞힘 = 이 카피가 매우 유명 → 등급 2 유지. 힌트의 \"침대\"는 질문에 있는 조각이라 hint-check 통과.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 31장 이상 0)",
+   "again": false,
+   "held": false,
+   "hintOnly": false,
+   "questionChanged": true,
+   "grade": 2,
+   "gradeWhy": "2 — 유명한 광고 문구 · 정확한 문구 떠올리기",
+   "worth": 1,
+   "worthKind": "일화",
+   "worthWhy": "광고 문구 · 세대 기억 확인",
+   "blindAnswer": "침대는 가구가 아닙니다 과학입니다",
+   "blindOthers": [],
+   "blindClass": "match",
+   "carried": false,
+   "add": null,
+   "answer": {
+    "main": "침대는 가구가 아닙니다 과학입니다",
+    "also": [
+     "침대는 과학입니다",
+     "침대는 과학"
+    ],
+    "spelling": "none",
+    "dictHits": {
+     "침대는 가구가 아닙니다 과학입니다": 0,
+     "침대는 과학입니다": 0,
+     "침대는 과학": 0
+    },
+    "wikiSeen": {
+     "침대는 가구가 아닙니다 과학입니다": "없음",
+     "침대는 과학입니다": "없음",
+     "침대는 과학": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "smallName": true
+  },
+  {
+   "key": "n12845",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "기판의 크기에 대한 추정을 빼고 이름을 붙인 사람을 밝혔습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "newFlaws": [],
+   "unsureLines": [],
+   "claims": [
+    {
+     "where": "explanation",
+     "text": "제프 목이 자신의 휴대용 회로 기판을 렌더맨이라 부름",
+     "by": "story1"
+    },
+    {
+     "where": "explanation",
+     "text": "당시 유행하던 워크맨에서 따온 이름",
+     "by": "story1"
+    }
+   ],
+   "note": "portable 이 \"휴대용\"으로 바로잡힘 · 제프 목이 이름을 붙인 사람으로 밝혀짐. \"워크맨에서 따온 이름\"은 quote(\"Walkman was very popular and Jeff Mock called his portable board Renderman\")가 말한 만큼.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 31장 이상 0)",
+   "again": false,
+   "held": false,
+   "hintOnly": false,
+   "questionChanged": false,
+   "grade": 4,
+   "gradeWhy": "4 — 픽사 소프트웨어 이름 · 이걸 어떻게 알아 · 설명 → 이름",
+   "worth": 2,
+   "worthKind": "취미세부",
+   "worthWhy": "IT·애니 기술 세부 · 취미 영역",
+   "blindAnswer": "렌더맨",
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김(v132-newcards)",
+   "add": null,
+   "answer": {
+    "main": "렌더맨",
+    "also": [
+     "RenderMan",
+     "Pixar RenderMan",
+     "픽사 렌더맨"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "렌더맨": 0,
+     "픽사 렌더맨": 0
+    },
+    "wikiSeen": {
+     "렌더맨": "없음",
+     "픽사 렌더맨": "있음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "smallName": false
+  },
+  {
+   "key": "n12849",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "근거가 직접 받치는 국내 성장과 중국 도입 사례로 정리했습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "newFlaws": [],
+   "unsureLines": [],
+   "claims": [
+    {
+     "where": "explanation",
+     "text": "카카오페이지의 급성장 비결로 꼽힘",
+     "by": "story1"
+    },
+    {
+     "where": "explanation",
+     "text": "국내 콘텐츠 플랫폼의 유료 모델이 중국 현지 플랫폼에 도입된 첫 사례",
+     "by": "story3"
+    }
+   ],
+   "note": "\"인과\"와 연도 · 회사 이름이 모두 사라짐. 기다리면 무료가 중국 현지 플랫폼에 도입된 첫 사례라는 말은 재료 quote 가 뒷문장만 담았지만 출처 페이지의 앞 문장이 \"기다리면 무료는 … 텐센트동만에 정식 계약으로 도입\"이라 받쳐 준다(직접 열어 확인). (하위 검토가 이 줄을 의심으로 봤으나 페이지 앞 문장으로 확인됨)",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 31장 이상 0)",
+   "again": false,
+   "held": false,
+   "hintOnly": false,
+   "questionChanged": false,
+   "grade": 2,
+   "gradeWhy": "2 — 카카오페이지 이용자는 아는 서비스 · 기다무 이름 한 번 건넘",
+   "worth": 2,
+   "worthKind": "상식",
+   "worthWhy": "웹툰 서비스 방식 · 취미 영역",
+   "blindAnswer": "기다리면 무료",
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김(v132-newcards)",
+   "add": null,
+   "answer": {
+    "main": "기다리면 무료",
+    "also": [
+     "기다무"
+    ],
+    "spelling": "none",
+    "dictHits": {
+     "기다리면 무료": 0,
+     "기다무": 0
+    },
+    "wikiSeen": {
+     "기다리면 무료": "없음",
+     "기다무": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "smallName": false
+  },
+  {
+   "key": "n12864",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "졸업 작품이라는 단정을 학생 때 만든 작품으로 바로잡았습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "newFlaws": [],
+   "unsureLines": [],
+   "claims": [
+    {
+     "where": "explanation",
+     "text": "캘리포니아 예술대학에 다닐 때 만든 작품들이 바탕",
+     "by": "hintIdea"
+    }
+   ],
+   "note": "\"졸업 작품\"이 \"다닐 때 만든 작품들\"로 quote(student films)대로. 한 줄 사실이지만 질문 · 힌트와 겹치지 않음.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 31장 이상 0)",
+   "again": false,
+   "held": false,
+   "hintOnly": false,
+   "questionChanged": false,
+   "grade": 3,
+   "gradeWhy": "3 — 2000년대 이전 카툰 · 단서 구체적이나 이름 떠올리기",
+   "worth": 2,
+   "worthKind": "취미세부",
+   "worthWhy": "애니 작품 이름 · 취미 영역",
+   "blindAnswer": "덱스터의 실험실",
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김(v132-newcards)",
+   "add": null,
+   "answer": {
+    "main": "덱스터의 실험실",
+    "also": [
+     "Dexter's Laboratory",
+     "덱스터스 래버러토리"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "덱스터의 실험실": 0,
+     "덱스터스 래버러토리": 0
+    },
+    "wikiSeen": {
+     "덱스터의 실험실": "있음",
+     "덱스터스 래버러토리": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "smallName": false
+  },
+  {
+   "key": "n12887",
+   "status": "ready",
+   "changed": [
+    "question"
+   ],
+   "gptNote": "한 종류의 과자 이름과 구별되도록 음식의 통칭을 물었습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "newFlaws": [],
+   "unsureLines": [],
+   "claims": [
+    {
+     "where": "question",
+     "text": "16세기 무렵 포르투갈어에서 일본어로 들어와 한국에 전해짐",
+     "by": "core"
+    }
+   ],
+   "note": "질문이 \"두루 가리키는\"으로 좁아져 블라인드가 빵(보통 — 카스텔라는 다른 답으로만 거론). 질문의 어원 줄(16세기 포르투갈어 → 일본어 → 한국)은 core quote 와 같다.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 31장 이상 0)",
+   "again": false,
+   "held": false,
+   "hintOnly": false,
+   "questionChanged": true,
+   "grade": 2,
+   "gradeWhy": "2 — 정답 빵은 일상어 · 구운 밀가루 음식이 곧바로 이어짐",
+   "worth": 3,
+   "worthKind": "유래",
+   "worthWhy": "일상 말의 외래 유래",
+   "blindAnswer": "빵",
+   "blindOthers": [
+    "카스텔라(낮음)"
+   ],
+   "blindClass": "match",
+   "carried": false,
+   "add": null,
+   "answer": {
+    "main": "빵",
+    "also": [
+     "pão",
+     "팡"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "빵": 4,
+     "팡": 2
+    },
+    "wikiSeen": {
+     "빵": "있음",
+     "팡": "있음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "smallName": false
+  },
+  {
+   "key": "n12928",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "질문과 해설에 없는 기사단의 규율을 단서로 골랐습니다.",
+   "verdict": "fix",
+   "advice": "새 힌트(같은 그리스도인에게 무력을 쓰지 못하게 한 규율 때문에 기사단장이 나폴레옹에게 항복했다)는 story1 quote 와 같지만 \"기사단장\"에 정답 조각 \"기사단\"이 들어 있어 hint-check 가 BLOCK(몰타 기사단 · 성 요한 기사단 · 구호기사단 3곳). 같은 단서를 \"기사단\"이 없는 말로 — 예: \"수장이 … 나폴레옹에게 항복했습니다\".",
+   "fixed": false,
+   "newFlaws": [
+    {
+     "field": "hint",
+     "span": "기사단장이 나폴레옹에게 항복했습니다",
+     "why": "정답 조각 \"기사단\"(몰타 기사단 · 성 요한 기사단 · 구호기사단)이 힌트에 있어 hint-check BLOCK(partial) — 싣지 못함",
+     "kind": "hintblock",
+     "by": "판정자"
+    }
+   ],
+   "unsureLines": [],
+   "claims": [
+    {
+     "where": "hint",
+     "text": "같은 그리스도인에게 무력을 쓰지 못하게 한 규율 때문에 기사단장이 나폴레옹에게 항복",
+     "by": "story1"
+    }
+   ],
+   "note": "원래 지적(질문이 한 외교 사절 · 우표 되풀이)은 풀렸다. 새 흠은 힌트 게이트 하나(scripts/hint-check.mjs checkHint 로 직접 돌림).",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 31장 이상 0)",
+   "again": false,
+   "held": false,
+   "hintOnly": false,
+   "questionChanged": false,
+   "grade": 4,
+   "gradeWhy": "4 — 이름 떠올리기 · 교양 밖 세부 · 이걸 어떻게 알아",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "영토 없는 기사단은 신기한 개념",
+   "blindAnswer": "몰타 기사단",
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김(v132-newcards)",
+   "add": null,
+   "answer": {
+    "main": "몰타 기사단",
+    "also": [
+     "Sovereign Military Order of Malta",
+     "SMOM",
+     "성 요한 기사단",
+     "구호기사단",
+     "Order of Malta"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "몰타 기사단": 1,
+     "성 요한 기사단": 0,
+     "구호기사단": 0
+    },
+    "wikiSeen": {
+     "몰타 기사단": "없음",
+     "성 요한 기사단": "없음",
+     "구호기사단": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "smallName": false
+  },
+  {
+   "key": "n12943",
+   "status": "ready",
+   "changed": [
+    "question"
+   ],
+   "gptNote": "왕국 이름을 빼고 유적을 가르는 돌벽의 특징을 살렸습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "newFlaws": [],
+   "unsureLines": [],
+   "claims": [
+    {
+     "where": "question",
+     "text": "철기 시대 후기 왕국의 수도였던 폐허 도시",
+     "by": "core"
+    },
+    {
+     "where": "question",
+     "text": "모르타르 없이 쌓은 11미터 돌벽",
+     "by": "hintIdea"
+    }
+   ],
+   "note": "\"짐바브웨\" 낱말이 질문에서 빠졌고 답은 그대로 선다(블라인드 높음). core · hintIdea quote 와 같은 사실만 남음.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 31장 이상 0)",
+   "again": false,
+   "held": false,
+   "hintOnly": false,
+   "questionChanged": true,
+   "grade": 4,
+   "gradeWhy": "4 — 세계사 유적 이름(R2 올림) · 단서가 전문 세부",
+   "worth": 1,
+   "worthKind": "고유명사",
+   "worthWhy": "유래는 해설에만 · 유적 이름",
+   "blindAnswer": "그레이트 짐바브웨",
+   "blindOthers": [],
+   "blindClass": "match",
+   "carried": false,
+   "add": null,
+   "answer": {
+    "main": "그레이트 짐바브웨",
+    "also": [
+     "Great Zimbabwe"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "그레이트 짐바브웨": 0
+    },
+    "wikiSeen": {
+     "그레이트 짐바브웨": "있음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "smallName": true
+  },
+  {
+   "key": "n12966",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "연대와 인명이 구별되도록 타자라는 말을 붙였습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "newFlaws": [],
+   "unsureLines": [],
+   "claims": [
+    {
+     "where": "hint",
+     "text": "1920년대에 타자 사이 윌리엄스를 상대로 처음 씀",
+     "by": "story1"
+    }
+   ],
+   "note": "힌트의 \"사이 윌리엄스\"가 타자 이름으로 읽힌다 — 힌트는 고쳐짐. 다만 hint-check 가 인정 답 \"윌리엄스 시프트\"의 조각 \"윌리엄스\"를 힌트에서 잡아 BLOCK → 이 창이 인정 답을 손봄: 시프트(V132 권함) · 윌리엄스 시프트(이 BLOCK)를 뺌 → hint-check 통과. 부드로 시프트는 힌트에 없어 남김.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 31장 이상 0)",
+   "again": false,
+   "held": false,
+   "hintOnly": false,
+   "questionChanged": false,
+   "grade": 3,
+   "gradeWhy": "3 — 수비 시프트 · 야구 용어 · 설명 → 이름",
+   "worth": 2,
+   "worthKind": "취미세부",
+   "worthWhy": "야구 전술 · 취미 세부",
+   "blindAnswer": "시프트",
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김(v132-newcards)",
+   "add": null,
+   "answer": {
+    "main": "수비 시프트",
+    "also": [
+     "인필드 시프트",
+     "infield shift",
+     "부드로 시프트"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "수비 시프트": 0,
+     "시프트": 1,
+     "인필드 시프트": 0,
+     "윌리엄스 시프트": 0
+    },
+    "wikiSeen": {
+     "수비 시프트": "없음",
+     "시프트": "있음",
+     "인필드 시프트": "없음",
+     "윌리엄스 시프트": "없음"
+    },
+    "note": "dictAlso 읽음: 사전 \"시프트\" = 미식축구 용어 → 다른 개념 · 인정 답 \"시프트\"는 너무 넓어 인정 답에서 빼기 권함",
+    "alsoBefore": [
+     "시프트",
+     "인필드 시프트",
+     "infield shift",
+     "윌리엄스 시프트",
+     "부드로 시프트"
+    ],
+    "alsoEdit": "시프트(V132 권함 · 너무 넓은 말) · 윌리엄스 시프트(힌트에 \"윌리엄스\"가 있어 hint-check BLOCK) 뺌"
+   },
+   "smallName": false
+  },
+  {
+   "key": "n12986",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "득점 취소를 되풀이하던 문장을 세 번째 아웃 뒤에도 공이 살아 있다는 규칙으로 바꿨습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "newFlaws": [],
+   "unsureLines": [],
+   "claims": [
+    {
+     "where": "explanation",
+     "text": "제4의 아웃이 인정되면 기록상 세 번째 아웃을 대신",
+     "by": "hintIdea"
+    },
+    {
+     "where": "explanation",
+     "text": "세 번째 아웃이 나와도 규칙상 공이 살아 있음",
+     "by": "hintIdea"
+    }
+   ],
+   "note": "되풀이 문장이 \"세 번째 아웃이 나와도 공이 살아 있어 가능\"(hintIdea quote)으로 바뀜. 새 사실이 있으나 이야기라기보다 규칙 설명 — 지시가 허락한 \"규칙이 생긴 까닭 쪽 줄\".",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 31장 이상 0)",
+   "again": false,
+   "held": false,
+   "hintOnly": false,
+   "questionChanged": false,
+   "grade": 5,
+   "gradeWhy": "5 — 제4의 아웃 · 규칙 마니아 세부 · 단서 모두 전문",
+   "worth": 2,
+   "worthKind": "취미세부",
+   "worthWhy": "야구 규칙 세부",
+   "blindAnswer": "어필 플레이",
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김(v132-newcards)",
+   "add": null,
+   "answer": {
+    "main": "제4의 아웃",
+    "also": [
+     "네 번째 아웃",
+     "포스 아웃 어필",
+     "fourth out"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "제4의 아웃": 0,
+     "네 번째 아웃": 0,
+     "포스 아웃 어필": 0
+    },
+    "wikiSeen": {
+     "제4의 아웃": "없음",
+     "네 번째 아웃": "없음",
+     "포스 아웃 어필": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "smallName": false
+  },
+  {
+   "key": "n13003",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "책이 케이크를 언급한다는 범위로 고쳤습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "newFlaws": [],
+   "unsureLines": [],
+   "claims": [
+    {
+     "where": "hint",
+     "text": "카렘의 책에 사과를 얹은 뒤집은 케이크가 나옴",
+     "by": "story2"
+    }
+   ],
+   "note": "\"조리법이 실려 있습니다\"가 \"나옵니다\"로 quote(mentions)대로. hint-check 통과.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 31장 이상 0)",
+   "again": false,
+   "held": false,
+   "hintOnly": false,
+   "questionChanged": false,
+   "grade": 3,
+   "gradeWhy": "3 — 타르트 타탱 · 프랑스 후식 · 설명 → 외국 이름(R1)",
+   "worth": 2,
+   "worthKind": "고유명사",
+   "worthWhy": "유래는 해설에만 · 후식 이름",
+   "blindAnswer": "타르트 타탱",
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김(v132-newcards)",
+   "add": null,
+   "answer": {
+    "main": "타르트 타탱",
+    "also": [
+     "Tarte Tatin",
+     "타르트 타틴"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "타르트 타탱": 0,
+     "타르트 타틴": 0
+    },
+    "wikiSeen": {
+     "타르트 타탱": "없음",
+     "타르트 타틴": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "smallName": false
+  },
+  {
+   "key": "n12167",
+   "status": "ready",
+   "changed": [
+    "question"
+   ],
+   "gptNote": "관을 두는 자리와 덮개에 더해 기간과 매장 방식까지 밝혔습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "newFlaws": [],
+   "unsureLines": [],
+   "claims": [
+    {
+     "where": "question",
+     "text": "시신을 바로 묻지 않고 돌 받침대나 평상에 관을 올려 이엉으로 덮어 1~3년 둠",
+     "by": "core"
+    }
+   ],
+   "note": "질문이 core quote(시신을 바로 묻지 않고 · 돌축대나 평상 · 이엉 · 1~3년)와 같은 말로 돌아와 초분만의 단서가 섰다. 블라인드 초분(풀무덤 · 초빈은 같은 말). 가매장 · 이차장은 거론되지 않음.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 31장 이상 0)",
+   "again": true,
+   "held": false,
+   "hintOnly": false,
+   "questionChanged": true,
+   "grade": 4,
+   "gradeWhy": "4 — 전통 장례 풍속 이름 · 설명→이름 · 이걸 어떻게 알아",
+   "worth": 2,
+   "worthKind": "유래",
+   "worthWhy": "전통 풍속 · 신기하나 좁은 쓸모",
+   "blindAnswer": "초분",
+   "blindOthers": [
+    "풀무덤(같은 말)",
+    "초빈(인정 답)"
+   ],
+   "blindClass": "match",
+   "carried": false,
+   "add": null,
+   "answer": {
+    "main": "초분",
+    "also": [
+     "초빈",
+     "草墳",
+     "草殯"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "초분": 2,
+     "초빈": 2
+    },
+    "wikiSeen": {
+     "초분": "→초분 (영화)",
+     "초빈": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "smallName": false
+  },
+  {
+   "key": "n12344",
+   "status": "ready",
+   "changed": [
+    "question"
+   ],
+   "gptNote": "재료가 뒷받침하는 기획자와 공연 규모로 대상을 좁혔습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "newFlaws": [],
+   "unsureLines": [],
+   "claims": [
+    {
+     "where": "question",
+     "text": "조지 해리슨이 기획한 전례 없는 규모의 자선 공연",
+     "by": "core"
+    }
+   ],
+   "note": "1971 · 매디슨 스퀘어 가든 · 난민 구호가 빠지고 \"해리슨이 기획 · 전례 없는 규모\"로 core · story1 quote(organised by … George Harrison · first-ever benefit of such magnitude)와 같다. 블라인드 높음.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 31장 이상 0)",
+   "again": true,
+   "held": false,
+   "hintOnly": false,
+   "questionChanged": true,
+   "grade": 4,
+   "gradeWhy": "4 — 1971년 공연 이름 · 세대 밖 팝 세부 · 정답 낯선 제목",
+   "worth": 2,
+   "worthKind": "취미세부",
+   "worthWhy": "팝 역사 취미 세부",
+   "blindAnswer": "방글라데시를 위한 콘서트",
+   "blindOthers": [],
+   "blindClass": "match",
+   "carried": false,
+   "add": null,
+   "answer": {
+    "main": "방글라데시를 위한 콘서트",
+    "also": [
+     "콘서트 포 방글라데시",
+     "방글라데시 콘서트",
+     "The Concert for Bangladesh"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "방글라데시를 위한 콘서트": 0,
+     "콘서트 포 방글라데시": 0,
+     "방글라데시 콘서트": 0
+    },
+    "wikiSeen": {
+     "방글라데시를 위한 콘서트": "→콘서트 포 방글라데시",
+     "콘서트 포 방글라데시": "있음",
+     "방글라데시 콘서트": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "smallName": false
+  },
+  {
+   "key": "n12345",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "근거에 없는 연대를 빼고 초기 형태를 선보였다는 내용만 남겼습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "newFlaws": [],
+   "unsureLines": [],
+   "claims": [
+    {
+     "where": "explanation",
+     "text": "대사를 노래가 대신하는 송스루",
+     "by": "story1"
+    },
+    {
+     "where": "explanation",
+     "text": "메가뮤지컬의 초기 형태를 선보임",
+     "by": "story2"
+    }
+   ],
+   "note": "1980년대 · \"평가받는다\"가 빠지고 \"초기 형태를 선보였다\"는 story2 quote(an early form … first introduced by JCS)와 같다. 힌트와 \"처음부터\"가 겹치는 정도(경고만).",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 31장 이상 0)",
+   "again": true,
+   "held": false,
+   "hintOnly": false,
+   "questionChanged": false,
+   "grade": 3,
+   "gradeWhy": "3 — 유명 뮤지컬 · 설명→이름",
+   "worth": 2,
+   "worthKind": "취미세부",
+   "worthWhy": "작품 이름 확인",
+   "blindAnswer": "지저스 크라이스트 수퍼스타",
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김(v132-fix19)",
+   "add": "지저스 크라이스트 수퍼스타",
+   "answer": {
+    "main": "지저스 크라이스트 슈퍼스타",
+    "also": [
+     "Jesus Christ Superstar",
+     "예수 그리스도 슈퍼스타",
+     "지저스 크라이스트 수퍼스타"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "지저스 크라이스트 슈퍼스타": 0,
+     "예수 그리스도 슈퍼스타": 0
+    },
+    "wikiSeen": {
+     "지저스 크라이스트 슈퍼스타": "있음",
+     "예수 그리스도 슈퍼스타": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "smallName": false
+  },
+  {
+   "key": "n12406",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "질문에 나오지 않은 러시아 안팎의 쓰임을 담았습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "newFlaws": [],
+   "unsureLines": [],
+   "claims": [
+    {
+     "where": "explanation",
+     "text": "소련 밖 사회주의 노동자 평의회에도 쓰임 · 아일랜드 사례",
+     "by": "story2"
+    },
+    {
+     "where": "explanation",
+     "text": "오늘날 러시아 연방의회의 연방회의 이름에도 같은 낱말",
+     "by": "story3"
+    }
+   ],
+   "note": "되풀이가 사라지고 소련 밖 평의회(아일랜드) · 러시아 연방회의 이름 두 줄이 새 사실(story2 · story3 quote). 해설만 읽어도 서고 주인공이 소비에트.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 31장 이상 0)",
+   "again": true,
+   "held": false,
+   "hintOnly": false,
+   "questionChanged": false,
+   "grade": 3,
+   "gradeWhy": "3 — 소련 이름 단서 · 설명 → 이름, 외래 고유어",
+   "worth": 3,
+   "worthKind": "유래",
+   "worthWhy": "소련 이름의 뜻",
+   "blindAnswer": "소비에트",
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김(v132-fix19)",
+   "add": null,
+   "answer": {
+    "main": "소비에트",
+    "also": [
+     "Soviet",
+     "소베트",
+     "노농평의회"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "소비에트": 1,
+     "소베트": 0,
+     "노농평의회": 0
+    },
+    "wikiSeen": {
+     "소비에트": "없음",
+     "소베트": "→소비에트",
+     "노농평의회": "→노동자평의회"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "smallName": false
+  },
+  {
+   "key": "n12507",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "증기의 이름에 관한 추정을 빼고 한국에서의 쓰임을 담았습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "newFlaws": [],
+   "unsureLines": [],
+   "claims": [
+    {
+     "where": "explanation",
+     "text": "여러 언어로 퍼진 핀란드어",
+     "by": "story1"
+    },
+    {
+     "where": "explanation",
+     "text": "한국에서는 자쿠지 · 온탕 · 샤워실 · 증기실 등을 갖춘 목욕 시설을 가리킴",
+     "by": "story3"
+    }
+   ],
+   "note": "quote 에 없던 달군 돌 · 증기 문장이 사라지고 story1 · story3 quote(여러 언어로 퍼진 핀란드어 · 한국의 사우나는 자쿠지 · 온탕 · 증기실 등을 갖춘 시설)만 남음. 질문 · 힌트와 겹치지 않음.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 31장 이상 0)",
+   "again": true,
+   "held": false,
+   "hintOnly": false,
+   "questionChanged": false,
+   "grade": 1,
+   "gradeWhy": "1 — 사우나는 누구나 앎 · 단서가 곧바로 답",
+   "worth": 3,
+   "worthKind": "상식",
+   "worthWhy": "일상 외래어 상식",
+   "blindAnswer": "사우나",
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김(v132-fix19)",
+   "add": null,
+   "answer": {
+    "main": "사우나",
+    "also": [
+     "sauna"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "사우나": 1
+    },
+    "wikiSeen": {
+     "사우나": "있음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "smallName": false
+  },
+  {
+   "key": "n12609",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "꽃이 피는 시간과 육종에 관한 문장 대신 식용과 고양이 독성을 담았습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "newFlaws": [],
+   "unsureLines": [],
+   "claims": [
+    {
+     "where": "explanation",
+     "text": "원추리속 일부 종의 꽃은 중국 요리에 쓰임",
+     "by": "story2"
+    },
+    {
+     "where": "explanation",
+     "text": "원추리속은 고양이에게 독이 되어 삼키면 목숨을 잃을 수도 있음",
+     "by": "story4"
+    }
+   ],
+   "note": "육종 · 꽃빛 문장과 질문 되풀이 문장이 사라지고 story2(중국 요리) · story4(고양이 독성)가 새 사실. 두 사실이 이어지진 않지만 각각 quote 대로.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 31장 이상 0)",
+   "again": true,
+   "held": false,
+   "hintOnly": false,
+   "questionChanged": false,
+   "grade": 4,
+   "gradeWhy": "4 — 학명 단서 · 설명→이름 · 낯선 이름",
+   "worth": 2,
+   "worthKind": "취미세부",
+   "worthWhy": "식물 이름",
+   "blindAnswer": "원추리",
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김(v132-fix19)",
+   "add": null,
+   "answer": {
+    "main": "원추리",
+    "also": [
+     "데이릴리",
+     "Daylily",
+     "Hemerocallis",
+     "원추리속"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "원추리": 1,
+     "데이릴리": 0,
+     "원추리속": 0
+    },
+    "wikiSeen": {
+     "원추리": "있음",
+     "데이릴리": "없음",
+     "원추리속": "있음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "smallName": false
+  },
+  {
+   "key": "n12288",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "자투리 천을 잇는 단서를 정답 조각 없이 풀었습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "newFlaws": [],
+   "unsureLines": [],
+   "claims": [
+    {
+     "where": "hint",
+     "text": "자투리 천을 여러 조각 이어 만들기도 함",
+     "by": "hintIdea"
+    }
+   ],
+   "note": "힌트에서 \"보\" 조각이 사라졌고(hint-check 통과) 같은 단서(자투리 천을 이어 만든 것)가 hintIdea quote 대로 남음.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 31장 이상 0)",
+   "again": false,
+   "held": true,
+   "hintOnly": true,
+   "questionChanged": false,
+   "grade": 1,
+   "gradeWhy": "1 — 일상어 · 단서가 곧 답",
+   "worth": 3,
+   "worthKind": "상식",
+   "worthWhy": "일상 생활 상식",
+   "blindAnswer": "보자기",
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김(v131-newcards)",
+   "add": null,
+   "answer": {
+    "main": "보자기",
+    "also": [
+     "보",
+     "褓"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "보자기": 2,
+     "보": 24
+    },
+    "wikiSeen": {
+     "보자기": "없음",
+     "보": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "smallName": false
+  },
+  {
+   "key": "n12369",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "시초가 된 법의 시기와 제정자를 남기고 정답 조각을 뺐습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "newFlaws": [],
+   "unsureLines": [],
+   "claims": [
+    {
+     "where": "hint",
+     "text": "신성로마제국 황제 프리드리히 2세가 1240년에 정한 법이 시초",
+     "by": "hintIdea"
+    }
+   ],
+   "note": "힌트에서 \"의약\"이 사라졌고(hint-check 통과) 1240년 · 프리드리히 2세 · 시초가 hintIdea quote 와 같다.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 31장 이상 0)",
+   "again": false,
+   "held": true,
+   "hintOnly": true,
+   "questionChanged": false,
+   "grade": 2,
+   "gradeWhy": "2 — 의약분업 · 뉴스 상식",
+   "worth": 3,
+   "worthKind": "상식",
+   "worthWhy": "뉴스 제도 상식",
+   "blindAnswer": "의약분업",
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김(v131-newcards)",
+   "add": null,
+   "answer": {
+    "main": "의약분업",
+    "also": [
+     "의약 분업",
+     "醫藥分業",
+     "separation of prescribing and dispensing",
+     "dispensing separation"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "의약분업": 1,
+     "의약 분업": 1
+    },
+    "wikiSeen": {
+     "의약분업": "→의약 분업",
+     "의약 분업": "있음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "smallName": false
+  },
+  {
+   "key": "n12483",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "이어폰으로 결과를 듣는 단서를 정답 조각 없이 풀었습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "newFlaws": [],
+   "unsureLines": [],
+   "claims": [
+    {
+     "where": "hint",
+     "text": "초기에는 판정을 맡은 사람이 볼 · 스트라이크 결과를 이어폰으로 전달받음",
+     "by": "hintIdea"
+    }
+   ],
+   "note": "힌트에서 \"심판\"이 사라졌고(hint-check 통과 · 한 글자 \"볼\" 경고만) 이어폰으로 전달받은 단서가 hintIdea quote(earpieces)와 같다. \"판정을 맡은 사람\"은 지시가 예로 든 풀어 쓴 말.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 31장 이상 0)",
+   "again": false,
+   "held": true,
+   "hintOnly": true,
+   "questionChanged": false,
+   "grade": 1,
+   "gradeWhy": "1 — 로봇 심판은 뉴스로 유명 · 단서가 곧바로 답",
+   "worth": 3,
+   "worthKind": "상식",
+   "worthWhy": "뉴스에 나오는 말",
+   "blindAnswer": "호크아이",
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김(v131-newcards)",
+   "add": null,
+   "answer": {
+    "main": "로봇 심판",
+    "also": [
+     "자동 볼 판정 시스템",
+     "자동 투구 판정 시스템",
+     "ABS 로봇 심판",
+     "Automated Ball-Strike System"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "로봇 심판": 0,
+     "자동 볼 판정 시스템": 0,
+     "자동 투구 판정 시스템": 0,
+     "ABS 로봇 심판": 0
+    },
+    "wikiSeen": {
+     "로봇 심판": "없음",
+     "자동 볼 판정 시스템": "없음",
+     "자동 투구 판정 시스템": "있음",
+     "ABS 로봇 심판": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "smallName": false
+  }
+ ]
+}
