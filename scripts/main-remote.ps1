@@ -20,13 +20,13 @@
 #   ★ 창마다 한 번에 하나: 그 창이 이미 떠 있으면 새로 띄우지 않는다.
 #   ★ 이 스크립트는 git pull 과 WSL 깨우기만 하고 그 밖의 것은 건드리지 않는다. 모델 · 권한 값은 claude4.ps1 과 같다.
 # =============================================================================
-param([ValidateSet('Main', 'Gen', 'Verify', 'Gpt', 'Push')][string]$Window = 'Main', [switch]$Register, [switch]$RegisterAgent, [switch]$Status, [switch]$Stop)
+param([ValidateSet('Main', 'Gen', 'Verify', 'Design', 'Gpt', 'Push')][string]$Window = 'Main', [switch]$Register, [switch]$RegisterAgent, [switch]$Status, [switch]$Stop)
 
 $repo = Split-Path -Parent $PSScriptRoot
 $dir = Join-Path $repo 'tmp\main-remote'
 $log = Join-Path $dir 'launcher.log'
-$models = @{ Main = 'claude-opus-5-5'; Gen = 'claude-opus-5-5'; Verify = 'claude-sonnet-5-5' }   # claude4.ps1 과 같게
-$all = @('Main', 'Gen', 'Verify')
+$models = @{ Main = 'claude-opus-5-5'; Gen = 'claude-opus-5-5'; Verify = 'claude-sonnet-5-5'; Design = 'claude-fable-5-2' }   # claude4.ps1 과 같게
+$all = @('Main', 'Gen', 'Verify', 'Design')   # Design = 설계 창(12-10 · 찬종 '설계 이식') — QuizDesign · 고정 할 말은 아래
 New-Item -ItemType Directory -Force $dir | Out-Null
 
 function Get-State([string]$w) {
@@ -133,6 +133,7 @@ $s = Get-State $Window
 if ($s -and $s.alive) { Add-Content -Encoding UTF8 $log "$(Get-Date -Format s) [$Window] 이미 떠 있음(pid $($s.pid)) — 새로 띄우지 않음"; return }
 
 $prompt = "ai-out/briefs/$($Window.ToLower()).md 읽고 진행"
+if ($Window -eq 'Design') { $prompt = '설계 창이다. 기억 폴더의 현재 상태 메모를 읽고 지금 상황을 표 하나로 짧게 말한 뒤 찬종의 말을 기다린다.' }
 $promptFile = Join-Path $dir "prompt-$Window.txt"
 if (Test-Path $promptFile) { $t = (Get-Content $promptFile -Raw -Encoding UTF8).Trim(); if ($t) { $prompt = $t }; Remove-Item $promptFile -Force }
 if ($prompt -match "[`"'``\r\n]") { Add-Content -Encoding UTF8 $log "$(Get-Date -Format s) [$Window] 할 말에 따옴표 · 줄 바꿈이 있어 띄우지 않음"; return }
