@@ -688,6 +688,65 @@ async function partSoloReveal(ctx) {
   console.log(`[r147 soloreveal] ${T} 칸 ${n} 걸림 ${fail}`);
 }
 
+// ─────────────────────────────────────────────────────────────────────────────
+// topic — 많이 말하기 · 겹치면 무효(주제 판)의 가장 긴 주제 이름 + 가장 긴 범위 글 × 휴대폰 넷 × 키보드 올림/내림
+//   R147 1부 끝 점검 kbsheet 가 무작위로 "대한민국 시군구(시도 포함)"(이름 15자 · 범위 50자)를 뽑아 아이폰 SE + 키보드에서
+//   "내가 낸 답 n개" 줄이 판 밖으로 36px 넘쳤다(R146 끝 점검은 짧은 주제라 통과) — 무작위에 맡기지 않고 가장 긴 글로 바꿔 잰다(C 의 '599초' 와 같은 법)
+//   글은 data/minigame/topics/*.json 에서 이름 길이 · 범위 길이가 가장 긴 것 · 내 답 칩 8개(칸 안 스크롤 칸)
+// ─────────────────────────────────────────────────────────────────────────────
+const LONG_TOPIC = { name: '대한민국 시군구(시도 포함)', scope: "서울시 · 대구광역시 · 제주시 · 분당구도 됩니다 · 서구 · 중구는 '부산 서구' 처럼" };
+const TOPIC_FILL_JS = `(() => {
+  const st = document.querySelector('.topic-stage'); if (!st) return false;
+  const s = st.querySelector('.topic-title strong'); if (s) s.textContent = ${JSON.stringify(LONG_TOPIC.name)};
+  let sc = st.querySelector('.topic-scope');
+  if (!sc) { sc = document.createElement('p'); sc.className = 'topic-scope dim'; sc.setAttribute('data-topic-scope', ''); st.querySelector('.topic-title').after(sc); }
+  sc.textContent = ${JSON.stringify(LONG_TOPIC.scope)};
+  const chips = st.querySelector('.topic-chips');
+  if (chips && !chips.children.length) for (const w of ['서울시', '부산 서구', '대구광역시', '제주시', '분당구', '수원시', '창원시', '고양시']) { const c = document.createElement('span'); c.className = 'topic-chip ok'; c.textContent = w; chips.appendChild(c); }
+  return true;
+})()`;
+const LONG_EST = '현존하는 가장 오래된 금속활자본 「직지」(백운화상초록불조직지심체요절)가 청주 흥덕사에서 인쇄된 해는?';
+// 얼마나 될까(어림) — 그림 옆 글 칸에서 가장 높이 접히는 문제 글(56자 · 끊기지 않는 긴 덩어리 '(백운화상초록불조직지심체요절)' — 글자 수 가장 긴 62자 TGV 문제는 통과 · 직지 문제가 1부 덧 kbsheet 에서 9px 넘침) · 그림 있는 판에서 글만 바꾼다
+const EST_FILL_JS = `(() => { const n = document.querySelector('.quiz-estimate .quiz-name'); if (!n) return false; n.textContent = ${JSON.stringify(LONG_EST)}; return !!document.querySelector('.quiz-estimate .quiz-pic, .quiz-estimate img'); })()`;
+const TOPIC_BOX_JS = `JSON.stringify((() => { const o = {}; for (const [k, s] of [['title', '.topic-title'], ['scope', '.topic-scope'], ['form', '.quiz-stage .topic-form, .quiz-stage form, .quiz-stage .quiz-num'], ['help', '.topic-fb'], ['mine', '.topic-mine'], ['qtext', '.quiz-estimate .quiz-q-text'], ['stage', '.quiz-stage'], ['card', '.mg-card']]) { const e = document.querySelector(s); if (!e || !e.getClientRects().length) { o[k] = null; continue; } const r = e.getBoundingClientRect(); o[k] = [Math.round(r.top), Math.round(r.height), e.scrollHeight > e.clientHeight + 1 ? 'S' : '']; } return o; })())`;
+async function partTopic(ctx) {
+  const { ROOT, sleep } = ctx;
+  const T = TAG();
+  const envs = envsOr(['m360s', 'm360', 'm390', 'fold-c']);
+  const keys = process.env.R147_MG ? process.env.R147_MG.split(',') : ['many', 'unique', 'estimate'];
+  const { measure } = await import('./ui-check-r146.mjs');
+  const rows = ['| 엔진 | 기기 | 게임 | 키보드 | 덩어리(위 · 높이 · S=칸 안 스크롤) | 판정 |', '|---|---|---|---|---|---|'];
+  let n = 0, fail = 0;
+  for (const eng of engines()) for (const en of envs) for (const key of keys) {
+    let r = null;
+    try {
+      r = await rig(ctx, { kind: 'quiz', n: 3, engine: eng, env: en, tag: `t7${key.slice(0, 2)}`, chat: 2 });
+      const ok = await toMinigame(ctx, r, key, 'play');
+      if (!ok) throw new Error('판 단계 못 감');
+      await sleep(700);
+      const FILL = key === 'estimate' ? EST_FILL_JS : TOPIC_FILL_JS;
+      const hasPic = await r.P.evaluate(FILL);
+      if (key !== 'estimate' && !hasPic) throw new Error('주제 판 없음');
+      for (const k of ['up', 'down']) {
+        if (k === 'up') await kbUp(r.P, '.mg-card input:not([type=range]):not([disabled])');
+        else await kbDown(r.P);
+        await sleep(700);
+        await r.P.evaluate(FILL);
+        await sleep(300);
+        const { bad } = await measure(r.P, k === 'up');
+        const B = JSON.parse(await r.P.evaluate(TOPIC_BOX_JS));
+        n += 1; if (bad.length) fail += 1;
+        await shot(r.P, path.join(sdir(ROOT), 'topic'), `${eng}-${en}-${key}-${k}`);
+        rows.push(`| ${eng} | ${en} | ${key}${key === 'estimate' ? (hasPic ? '(그림)' : '(그림 없음)') : ''} | ${k === 'up' ? '올림' : '내림'} | ${Object.entries(B).map(([a, v]) => `${a} ${v ? v.join('/') : '-'}`).join(' · ')} | ${bad.join(' · ') || '통과'} |`);
+      }
+    } catch (e) { n += 1; fail += 1; rows.push(`| ${eng} | ${en} | ${key} | | 오류 ${String(e.message).slice(0, 80)} | 미측정 |`); }
+    finally { await r?.close().catch(() => {}); }
+  }
+  rows.unshift(`R147 topic 주제 판 가장 긴 글(${T}) — 칸 ${n} · 걸림 ${fail} · 이름 "${LONG_TOPIC.name}" · 범위 ${LONG_TOPIC.scope.length}자 · 내 답 칩 8 · 어림 문제 ${LONG_EST.length}자`, '');
+  writeTable(tdir(ROOT), `${T}-topic${process.env.R147_SUFFIX ?? ''}.md`, rows);
+  console.log(`[r147 topic] ${T} 칸 ${n} 걸림 ${fail}`);
+}
+
 export async function r147Flow(ctx, partArg) {
   const parts = partArg.split(',');
   mkdirSync(tdir(ctx.ROOT), { recursive: true });
@@ -703,6 +762,7 @@ export async function r147Flow(ctx, partArg) {
     if (parts.includes('longdiag')) await partLongDiag(ctx);
     if (parts.includes('dimshot')) await partDimShot(ctx);
     if (parts.includes('soloreveal')) await partSoloReveal(ctx);
+    if (parts.includes('topic')) await partTopic(ctx);
   } finally {
     await closeAll();
   }

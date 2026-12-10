@@ -4197,7 +4197,8 @@ async function r060Flow(browser) {
       if (tag === 'lightyear') await snap(L, `111-unit-${tag}-reveal-${dev}`);
       await lab(`key=estimate&phase=play&unit=${encodeURIComponent(unit)}`, dev, 'play');
       const ask = JSON.parse(await L.evaluate("JSON.stringify((() => { const n0 = document.querySelector('.quiz-ask .nowrap'); const rg = document.createRange(); if (n0) rg.selectNodeContents(n0); const n = n0 ? { getClientRects: () => ({ length: new Set([...rg.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top))).size }) } : null; const u = document.querySelector('.quiz-num-unit'); const lh = u ? parseFloat(getComputedStyle(u).lineHeight) || parseFloat(getComputedStyle(u).fontSize) * 1.5 : 0; return { ask: n ? n.getClientRects().length : -1, unitH: u ? Math.round(u.getBoundingClientRect().height) : -1, lh: Math.round(lh) }; })())"));
-      record(`★★ (나) ${unit} 놀이 화면(${dev}) — "단위:" · 입력칸 옆 단위 한 줄`, ask.ask === 1 && ask.unitH > 0 && ask.unitH <= ask.lh + 2, JSON.stringify(ask));
+      // ★★★ R147 1부 덧 — "단위:" 줄은 없앴다(단위는 입력칸 옆 한 곳 — 가격 V129 ⑤ 와 같게) → 그 줄 없음(-1) + 입력칸 옆 단위 한 줄
+      record(`★★ (나) ${unit} 놀이 화면(${dev}) — "단위:" 줄 없음 · 입력칸 옆 단위 한 줄`, ask.ask === -1 && ask.unitH > 0 && ask.unitH <= ask.lh + 2, JSON.stringify(ask));
       if (tag === 'lightyear') await snap(L, `111-unit-${tag}-play-${dev}`);
     }
   }

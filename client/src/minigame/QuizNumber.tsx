@@ -47,9 +47,8 @@ export default function QuizNumber({ socket, view, serverNow }: Props) {
           <div className="quiz-q-text" data-wrap-ok>
             <p className="quiz-name no-copy">{String(p.question ?? '')}</p>
             <AsOfLine view={view} />
-            <p className="quiz-ask">
-              단위: <span className="nowrap">{String(p.unit ?? '')}</span>
-            </p>
+            {/* ★★★ R147 1부 덧 — 단위는 입력칸 옆 한 곳만(가격 0-1 ⑤ 와 같게 · 옛 "단위: 년" 줄 + 입력칸 옆 '년' 두 번) —
+                그림 옆 글 칸이 한 줄 줄어 아이폰 SE + 키보드에서 긴 문제(직지 56자)의 입력 줄 9px 넘침이 없어짐(`--r147=topic` estimate) */}
           </div>
         </div>
       )}
