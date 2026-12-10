@@ -91,7 +91,7 @@ export function Alerts({ onChange }: { onChange?: () => void }) {
       <div className="qa-cols">
         <div className="qa-col">
           <Sec
-            title={`알림${unread ? ` · 안 읽음 ${unread}` : ''}`}
+            title={unread ? `안 읽음 ${unread}` : '모두 읽음'} /* R149 E-6 — 큰 제목 "알림" 바로 아래에 같은 낱말을 또 쓰지 않는다 */
             id="list"
             tools={
               <button type="button" className="ghost tiny" disabled={!unread} onClick={() => void readAll()} data-qa-read-all>

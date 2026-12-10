@@ -218,6 +218,15 @@ describe('R148 알림 판단', () => {
     expect(a2.alerts.filter((a) => a.kind === 'gone')).toEqual([]); // 끝나서 닫힌 창은 "꺼짐" 이 아니다
     const b1 = detect(a0.next, { now: t1, desk: desk(W(false), [], t1), healthy: true });
     expect(b1.alerts.map((a) => a.kind)).toEqual(['gone']);
+    // ★ R149 A-3 — 일꾼이 남긴 까닭이 알림 글 · 기록 줄에 같이(없으면 지금 그대로 — 위 b1)
+    expect(b1.alerts[0]!.text).toBe('MAIN 창이 꺼졌어요 — 끝나지 않은 채로');
+    const why = '2026-12-10T12:00:25 [Main] 창 꺼짐 · 까닭: 터미널 프로세스 끝남(pid 3368 · 같이 든 창 Gen·Design) · 끝난 때 11:59:30~12:00:25 · 그 사이 새로 뜬 것 없음 · 오류 기록 없음';
+    const b2 = detect(a0.next, { now: t1, desk: desk(W(false), [why], t1), healthy: true });
+    // 알림 글은 원래 120자 상한(푸시 본문) — 까닭의 앞(무엇이 끝났나 · 같이 든 창 · 끝난 때)이 그 안에 들어간다 · 전체는 [작업] 기록 줄
+    expect(b2.alerts[0]!.text.startsWith('MAIN 창이 꺼졌어요 — 끝나지 않은 채로 · 터미널 프로세스 끝남(pid 3368 · 같이 든 창 Gen·Design) · 끝난 때 11:59:30~12:00:25')).toBe(true);
+    expect(b2.alerts[0]!.text.length).toBeLessThanOrEqual(120);
+    expect(feedOf([why], []).find((f) => f.kind === 'gone')!.text.startsWith('창 꺼짐 — 터미널 프로세스 끝남(pid 3368')).toBe(true);
+    expect(feedOf(['2026-12-10T12:00:25 [Main] 창 꺼짐'], []).find((f) => f.kind === 'gone')!.text).toBe('창 꺼짐');
     const lim = ["2026-12-10T12:00:20 [Main] 멈춤 · 커밋 c x · 안 올린 커밋 0 · 커밋 안 한 파일 0 · 마지막 말: You've hit your usage limit"];
     const c1 = detect(a0.next, { now: t1, desk: desk(W(true), lim, t1), healthy: true });
     expect(c1.alerts.map((a) => a.kind)).toEqual(['limit']);

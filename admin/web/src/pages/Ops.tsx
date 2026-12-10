@@ -1,7 +1,7 @@
 // ★★★ R147 2부 2-4 · 2-5 — 운영: 공지 · 방 · 서버 · 백업 · 로그(탭 다섯 — 고를 것 5 = 탭 줄)
 import { useState } from 'react';
 import { ApiError, ago, bytes, get, n, post, when } from '../api.js';
-import { Ask, Page, Result, Table, go, usePoll } from '../ui.js';
+import { Ask, Page, Result, Row, Sec, State, Table, go, usePoll } from '../ui.js';
 import { KIND } from './Dashboard.js';
 
 const TABS: [string, string][] = [
@@ -309,37 +309,39 @@ function Server() {
     setWait(false);
     d.reload();
   };
+  // ★ R149 B-1 (R148 gpt 사진 검수 2) — 한 문단처럼 이어진 글 → 항목 ↔ 값 줄(다른 칸과 같은 Row 꼴) · 다시 켜기는 옆 칸(기능 · API 그대로)
   return (
     <div className="qa-detail">
+      <Sec title="게임 서버" id="game">
+        <Row k="응답">{d.data ? d.data.healthy ? <State k="running">응답 함</State> : <State k="off">응답 없음</State> : '-'}</Row>
+        <Row k="버전">
+          <b className="mono">{st?.release ?? '-'}</b> <span className="dim">{st?.releaseAt ? when(st.releaseAt) : ''}</span>
+        </Row>
+        <Row k="지금">
+          접속 <b>{n(live?.online)}</b> · 방 <b>{n(live?.rooms)}</b> · 혼자 하기 <b>{n(live?.soloActive)}</b>
+        </Row>
+        <Row k="메모리">{st?.memTotal ? `${bytes(st.memUsed ?? 0)} / ${bytes(st.memTotal)}` : '-'}</Row>
+        <Row k="디스크">{st?.diskTotal ? `${bytes(st.diskUsed ?? 0)} / ${bytes(st.diskTotal)}` : '-'}</Row>
+        <Row k="자동 재시작">{st?.autoRestarts ?? '-'}</Row>
+        {Object.entries(st?.services ?? {}).map(([k, v]) => (
+          <Row key={k} k={<span className="mono">{k}</span>}>
+            {v}
+          </Row>
+        ))}
+        {plan && (
+          <Row k="다시 켜기 예약">
+            <b>{when(plan.at)}</b>{' '}
+            <button type="button" className="ghost tiny" onClick={() => void a.run('/api/server/restart/cancel')}>
+              예약 취소
+            </button>
+          </Row>
+        )}
+      </Sec>
       <section className="qa-sec">
         <div className="qa-sec-head">
-          <h2>게임 서버</h2>
+          <h2>다시 켜기</h2>
         </div>
         <div className="qa-box pad">
-          <p className="qa-line">
-            {d.data ? d.data.healthy ? <b className="ok-text">응답 함</b> : <b className="bad">응답 없음</b> : '-'} · 버전 <b className="mono">{st?.release ?? '-'}</b>{' '}
-            <span className="dim">{st?.releaseAt ? when(st.releaseAt) : ''}</span>
-          </p>
-          <p className="qa-line">
-            접속 <b>{n(live?.online)}</b> · 방 <b>{n(live?.rooms)}</b> · 혼자 하기 <b>{n(live?.soloActive)}</b>
-          </p>
-          <p className="qa-line dim">
-            메모리 {st?.memTotal ? `${bytes(st.memUsed ?? 0)} / ${bytes(st.memTotal)}` : '-'} · 디스크{' '}
-            {st?.diskTotal ? `${bytes(st.diskUsed ?? 0)} / ${bytes(st.diskTotal)}` : '-'} · 자동 재시작 {st?.autoRestarts ?? '-'}
-            {st?.services
-              ? ` · ${Object.entries(st.services)
-                  .map(([k, v]) => `${k} ${v}`)
-                  .join(' · ')}`
-              : ''}
-          </p>
-          {plan && (
-            <p className="qa-line">
-              ★ 다시 켜기 예약 {when(plan.at)}{' '}
-              <button type="button" className="ghost tiny" onClick={() => void a.run('/api/server/restart/cancel')}>
-                예약 취소
-              </button>
-            </p>
-          )}
           <div className="qa-row">
             <span className="qa-label">언제</span>
             <div className="seg">

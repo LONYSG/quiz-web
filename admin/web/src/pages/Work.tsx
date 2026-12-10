@@ -7,7 +7,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ApiError, ago, get, n, post } from '../api.js';
 import { Markdown } from '../md.js';
-import { Ask, Empty, Result, Sec, Sheet, State, usePoll } from '../ui.js';
+import { Ask, Empty, Result, Row, Sec, Sheet, State, usePoll } from '../ui.js';
 
 interface Stage {
   round: string;
@@ -665,6 +665,20 @@ function FeedSec({ feed }: { feed: Feed[] }) {
   );
 }
 
+// ★ R149 B-3 (R148 gpt 사진 검수 5) — 보고 맨 위 머리(첫 빈 줄 앞 · 12줄 안)의 상태 줄(STATUS · COMMIT · MIGRATION…)을 요약 칸으로 위에(글은 그대로 옮김 · 없으면 요약 칸 없음) · 본문은 글 그대로 전부
+const SUM_RE = /^(STATUS|COMMIT|MIGRATION)(\([^)]*\))?:\s*(.+)$/;
+const SUM_LABEL: Record<string, string> = { STATUS: '상태', COMMIT: '커밋', MIGRATION: '마이그레이션' };
+export function reportSummary(text: string): { k: string; v: string }[] {
+  const out: { k: string; v: string }[] = [];
+  const lines = text.split(/\r?\n/);
+  for (let i = 0; i < Math.min(lines.length, 12); i += 1) {
+    const l = lines[i]!;
+    if (i > 0 && !l.trim()) break;
+    const m = SUM_RE.exec(l);
+    if (m) out.push({ k: `${SUM_LABEL[m[1]!]}${m[2] ?? ''}`, v: m[3]! });
+  }
+  return out;
+}
 function ReportSheet({ name, onClose }: { name: string; onClose: () => void }) {
   const [t, setT] = useState<{ text: string } | { err: string } | null>(null);
   useEffect(() => {
@@ -679,9 +693,20 @@ function ReportSheet({ name, onClose }: { name: string; onClose: () => void }) {
       ) : 'err' in t ? (
         <p className="qa-result bad">{t.err}</p>
       ) : (
-        <pre className="qa-pre" data-qa-report-body>
-          {t.text}
-        </pre>
+        <>
+          {reportSummary(t.text).length > 0 && (
+            <div className="qa-box qa-sum" data-qa-report-sum>
+              {reportSummary(t.text).map((x) => (
+                <Row key={x.k} k={x.k}>
+                  {x.v}
+                </Row>
+              ))}
+            </div>
+          )}
+          <pre className="qa-pre" data-qa-report-body>
+            {t.text}
+          </pre>
+        </>
       )}
     </Sheet>
   );

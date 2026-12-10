@@ -169,7 +169,12 @@ export function Accounts() {
         head={['', '아이디', '닉네임', '가입', '마지막 활동', '잔액', '띠', '혼자 최고', '판(같이/혼자)', '딱지']}
         cols="accounts"
         rows={rows.map((r) => [
-          <input key="c" type="checkbox" aria-label="고르기" checked={picked.has(r.login_id)} onClick={(e) => e.stopPropagation()} onChange={() => toggle(r.login_id)} />,
+          // ★ R149 B-2 — 휴대폰(쌓인 표) 첫 줄 = 체크칸 · 닉네임 굵게 · 아이디 오른쪽 흐리게(긴 것은 …) — 펼친 표(PC)에서는 체크칸만 보이고 아이디 · 닉네임은 제 칸(admin.css .qa-acc-who)
+          <span key="c" className="qa-acc-who">
+            <input type="checkbox" aria-label="고르기" checked={picked.has(r.login_id)} onClick={(e) => e.stopPropagation()} onChange={() => toggle(r.login_id)} />
+            <b className="qa-acc-nick">{r.nickname}</b>
+            <span className="qa-acc-id mono dim">{r.login_id}</span>
+          </span>,
           <span className="mono">{r.login_id}</span>,
           <b className="qa-nick">{r.nickname}</b>,
           // 날짜 · 'n일 전'은 한 줄(휴대폰 좁은 칸에서 "2026-" / "12-10" 두 줄로 접혔다 — 표는 칸 안 가로 스크롤)

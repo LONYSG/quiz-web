@@ -97,6 +97,8 @@ export function fakeDesk(root, dataDir, variant = 'long') {
     flow: { web: { n: 6, of: 25, chunks: ['352', '353', '354', '355', '356', '357'] }, material: { n: 136, chunks: ['398', '399', '400', '401'] }, judge: { n: 49, chunks: ['392', '393', '394', '395', '396', '397'] }, fix: { n: 54, judgeN: 42, chunks: ['고침-19'] } },
     gpt: { jobs: [{ id: '20261210-144258427-고침-19', label: '고침-19', state: 'done', startedAt: '2026-12-10 14:42:58', endedAt: '2026-12-10 14:45:23', min: '2.4', last: '42장 저장을 마쳤습니다' }], running: 1, queued: 0, limited: variant === 'mixed' },
   };
+  // R149 A-3 — 일꾼이 남기는 가장 긴 "창 꺼짐 · 까닭" 줄(기록 줄이 무너지지 않는지 — 맨 끝 = 가장 새 줄)
+  ev.push(`${kst(now - 20_000)} [Gen] 창 꺼짐 · 까닭: 터미널 프로세스 끝남(pid 33680 · 같이 든 창 Main·Verify·Design) · 끝난 때 15:46:00~15:47:00 · 그 사이 새로 뜬 것 chrome-headless-shell.exe×4, node.exe×3, powershell.exe×2, conhost.exe×2, SearchFilterHost.exe, sleep.exe · 오류 기록 Application Error 1000(WindowsTerminal.exe), Windows Error Reporting 1001`);
   const status = { uptimeSec: 52_000, memUsedPct: 44, memUsedGb: 14.1, memTotalGb: 32, diskFreeGb: 512, db: 'healthy', windows, events: ev.slice(-200), gpt: '대기 0줄' };
   mkdirSync(dataDir, { recursive: true });
   const at = variant === 'off' ? new Date(now - 10 * 60_000).toISOString() : new Date(now).toISOString();
@@ -188,6 +190,13 @@ export const ALIGN_JS = `JSON.stringify((() => {
     const L = secs.map((s) => R(s).left), Rr = secs.map((s) => R(s).right);
     if (Math.max(...L) - Math.min(...L) > 1.01) add('A7', 'left ' + (col.className || '').split(' ')[0], Math.max(...L) - Math.min(...L));
     if (Math.max(...Rr) - Math.min(...Rr) > 1.01) add('A7', 'right ' + (col.className || '').split(' ')[0], Math.max(...Rr) - Math.min(...Rr));
+  }
+  // A9 (R149 E-5) — 본문(.qa-main > .qa-page)이 내용 칸(메뉴 뺀 폭 · 스크롤 막대 뺀 안쪽)의 가운데: 왼쪽 여백 ↔ 오른쪽 여백 차 ≤ 1px(docs/27 §1 가운데 · 좌우 대칭)
+  for (const pg of document.querySelectorAll('.qa-main > .qa-page')) {
+    if (!vis(pg)) continue;
+    const m = pg.parentElement; const mr = R(m); const pr = R(pg);
+    const l = pr.left - mr.left - m.clientLeft, rr = mr.left + m.clientLeft + m.clientWidth - pr.right;
+    if (Math.abs(l - rr) > 1.01) add('A9', 'qa-page 좌 ' + Math.round(l) + ' · 우 ' + Math.round(rr), Math.abs(l - rr));
   }
   // A8 — overflow hidden 상자(.qa-box · .qa-table-wrap · .qa-hbar · .qa-prog) 밖으로 나간 자식(… 줄임 글은 뺌 — 뜻한 줄임)
   for (const box of document.querySelectorAll('.qa-box, .qa-table-wrap, .qa-sheet, .qa-strip, .qa-tabs')) {
@@ -360,6 +369,11 @@ export async function shots148(c) {
         n += 1;
         if (bad.length) fail += 1;
         const file = `${engName}-${sz}-${name}.png`;
+        // ★ R149 — 칸마다 주요 부품 좌표(쪽 제목 · 칸 · 상자 · 줄 · 메뉴 · 요약 띠 · 아래 탭)를 남긴다 → 고치기 전 ↔ 뒤 견줌(고친 것 말고 다른 것이 움직였나)
+        try {
+          const geo = JSON.parse(await P.evaluate(`JSON.stringify([...document.querySelectorAll('.qa-page-title, .qa-sec, .qa-box, .qa-r, .qa-nav-item, .qa-strip > a, .qa-tab, .qa-sheet, .qa-table-wrap')].filter((e) => e.getClientRects().length).slice(0, 400).map((e) => { const r = e.getBoundingClientRect(); return [String(e.className).split(' ').slice(0, 2).join('.'), Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)]; }))`));
+          (c.geo ??= {})[`${engName}|${sz}|${name}`] = geo;
+        } catch { /* 좌표는 덤 */ }
         await P.screenshot({ path: path.join(c.SHOTS, file) });
         const cell = (x) => String(x).replace(/\|/g, '/');
         rows.push(`| ${engName} | ${sz} | ${name} | ${m.pageV}/${m.pageH} | ${cell(m.hscroll.join(',') || '-')} | ${cell(m.scrollers.join(',') || '-')} | ${cell(m.clip.join(',') || '-')} | ${cell(m.small.join(',') || '-')} | ${cell(m.wrap.join(',') || '-')} | ${m.stacked} | ${cell(al.join(' ; ') || '-')} | ${cell(dm.fails.join(' ; ') || '-')}${actErr ? ` · 누르기 실패 ${cell(actErr)}` : ''} | ${bad.length ? '✗' : '통과'} | ${file} |`);
@@ -386,6 +400,7 @@ export async function shots148(c) {
   const pr = ['', '## 쓴 색 짝(글자 / 바탕) — 가장 낮은 대비', '| 글자 / 바탕 | 가장 낮은 대비 | 기준 | 예 | 처음 본 곳 |', '|---|---|---|---|---|', ...[...pairs.entries()].sort((a, b) => a[1][0] - b[1][0]).map(([k, [v, need, ex, where]]) => `| ${k} | ${v.toFixed(2)} | ${need} | ${String(ex).replace(/\|/g, '/')} | ${where} |`)];
   const out = path.join(c.OUT, `admin-shots${only ? '-' + only.join('_') : ''}${onlySize ? '-' + onlySize.join('_') : ''}${onlyEng ? '-' + onlyEng : ''}.md`);
   writeFileSync(out, rows.concat(pr).join('\n') + '\n');
+  if (c.geo) writeFileSync(out.slice(0, -3) + '-geo.json', JSON.stringify(c.geo));
   console.log(rows[0], '→', out);
   return { n, fail };
 }

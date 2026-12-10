@@ -986,6 +986,18 @@ button.qa-r:active:not(:disabled) {
 .qa-sheet-body .qa-pre {
   overflow: visible;
 }
+/* ★ R149 B-3 — 보고 요약 칸(상태 · 커밋 · 마이그레이션): 줄 꼴(.qa-r) 그대로 · 값은 글 그대로 여러 줄로(줄이지 않음 — 이름은 첫 줄 기준선에) */
+.qa-sum {
+  flex: none;
+}
+.qa-sum > .qa-r {
+  align-items: baseline;
+}
+.qa-sum > .qa-r > .v {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
 :where(.ui-mobile) .qa-sheet-back {
   align-items: flex-end;
   padding: 0;
@@ -1259,6 +1271,40 @@ select,
 }
 .qa-nick {
   white-space: nowrap;
+}
+/* ★ R149 B-2 — 계정 목록 첫 칸(체크칸 + 닉네임 + 아이디): 펼친 표는 체크칸만(아이디 · 닉네임은 제 칸) · 쌓인 표(휴대폰)는 첫 줄 한 줄 =
+   체크칸 · 닉네임 굵게 · 아이디 오른쪽 흐리게(긴 것은 … — 아이디가 먼저 준다) · 아이디 · 닉네임 칸은 겹치므로 숨김 */
+.qa-acc-who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.qa-table-wrap:not(.stack) .qa-acc-who > :not(input) {
+  display: none;
+}
+.qa-table-wrap.stack .qa-table td:has(> .qa-acc-who) {
+  grid-column: 1 / -1;
+}
+.qa-table-wrap.stack .qa-table td:has(> .qa-acc-who) > .qa-acc-who {
+  width: 100%;
+}
+.qa-table-wrap.stack .qa-table tr:has(.qa-acc-who) > td:is([data-label='아이디'], [data-label='닉네임']) {
+  display: none;
+}
+.qa-acc-nick,
+.qa-acc-id {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.qa-acc-nick {
+  flex: 0 1 auto;
+}
+.qa-acc-id {
+  flex: 0 3 auto;
+  margin-left: auto;
 }
 .qa-tags {
   display: inline-flex;
@@ -1565,9 +1611,11 @@ select,
   width: 100%;
   box-sizing: border-box;
 }
-/* 넓은 화면(1920) — 내용 폭 위 끝(빈 상자가 화면을 채우지 않게) */
+/* 넓은 화면(1920) — 내용 폭 위 끝(빈 상자가 화면을 채우지 않게) · ★ R149 E-5 남는 폭의 가운데(왼쪽 메뉴는 제자리 · 좌우 여백 같게 — docs/27 §1) */
 .qa-main > .qa-page {
   max-width: 1500px;
+  margin-inline: auto;
+  width: 100%;
 }
 .qa-alert {
   color: inherit;

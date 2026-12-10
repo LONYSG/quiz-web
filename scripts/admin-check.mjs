@@ -150,7 +150,7 @@ async function startAdmin() {
     dataDir,
     cmdMode: 'fake',
     desktopMac: '74:56:3c:ca:6c:7e',
-    webDir: path.join(ROOT, 'admin', 'dist', 'web'),
+    webDir: process.env.ADMIN_WEB_DIR ? path.resolve(process.env.ADMIN_WEB_DIR) : path.join(ROOT, 'admin', 'dist', 'web'), // R149: 고치기 전 화면 빌드로 돌릴 때
     failDelayMs: 0,
     // R148 — 시험용 VAPID 열쇠(매번 새로) · 가짜 푸시 서비스(127.0.0.1:4199 · http) · 알림 판단은 시험이 직접 부른다
     ...(() => {

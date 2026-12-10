@@ -83,10 +83,12 @@ export function detect(prev: AlertState | null, x: Inputs): { alerts: NewAlert[]
       const was = prev.alive[w.name];
       const isAlive = next.alive[w.name];
       if (was && !isAlive && w.state !== 'ended' && !endedNow.has(w.name)) {
+        // ★ R149 A-3 — 일꾼이 같은 때 남긴 "창 꺼짐 — <까닭>" 이 있으면 알림 글에도(없으면 지금 그대로) · 글은 아래 120자 상한 그대로(전체 까닭은 [작업] 기록 줄)
+        const why = [...feed].reverse().find((f) => f.kind === 'gone' && f.who === w.name && f.text.startsWith('창 꺼짐 — '))?.text.slice(7);
         alerts.push({
           kind: 'gone',
           key: `gone:${w.name}:${w.since ?? ''}`,
-          text: `${w.label} 창이 꺼졌어요 — 끝나지 않은 채로`,
+          text: `${w.label} 창이 꺼졌어요 — 끝나지 않은 채로${why ? ` · ${why}` : ''}`, // 120자 상한은 아래 한 곳(푸시 본문)
           url: `/?w=${w.name}`,
         });
       }

@@ -108,7 +108,11 @@ export function humanize(e: RawEvent, prevCommit?: string): FeedItem[] {
         kind: 'stop',
         text: say ? `멈춤 — ${one(say, 100)}` : '멈춤',
       });
-  } else if (t.startsWith('창 꺼짐')) out.push({ ...base, kind: 'gone', text: '창 꺼짐' });
+  } else if (t.startsWith('창 꺼짐')) {
+    // ★ R149 A-3 — 일꾼이 남긴 까닭(터미널 프로세스 끝남 · 끝난 때 · 그 사이 새로 뜬 것 · 오류 기록)이 있으면 같이
+    const why = /· 까닭: (.+)$/.exec(t)?.[1];
+    out.push({ ...base, kind: 'gone', text: why ? `창 꺼짐 — ${one(why, 180)}` : '창 꺼짐' });
+  }
   else if (t.startsWith('창 뜸')) out.push({ ...base, kind: 'up', text: one(t, 60) });
   else if (e.who === 'Gpt') {
     const label = /--label (\S+)/.exec(t)?.[1];
