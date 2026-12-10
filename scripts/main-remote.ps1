@@ -155,10 +155,10 @@ $pull = (& git merge --ff-only 2>&1 | Out-String).Trim()
 if ($LASTEXITCODE -ne 0) { $pull = (& git merge --no-edit 2>&1 | Out-String).Trim(); if ($LASTEXITCODE -ne 0) { & git merge --abort 2>&1 | Out-Null; $pull = "합치기 실패 — 그대로 둠 · $pull" } }
 $cmd = "`$host.UI.RawUI.WindowTitle = '$Window (remote)'; `$env:QUIZ_WINDOW = '$Window'; Set-Location '$repo'; claude --dangerously-skip-permissions --model $($models[$Window]) --name $Window '$prompt'"
 # ★ (설계 12-10 · 찬종 "다음부턴 windows terminal로") 윈도우 10 의 옛 콘솔(conhost)이 창 크기가 바뀔 때 죽는다(12-07 · 12-08 · 12-10 원격 접속 순간 — MAIN 창이 꺼짐)
-#   → Windows Terminal(휴대용 판 C:ToolsWindowsTerminal · 제 안의 새 콘솔 OpenConsole 로 그린다)이 있으면 그 안에 띄운다. 없으면 예전처럼.
+#   → Windows Terminal(휴대용 판 C:\Tools\WindowsTerminal · 제 안의 새 콘솔 OpenConsole 로 그린다)이 있으면 그 안에 띄운다. 없으면 예전처럼.
 #   창은 터미널 프로그램 하나가 다 들고 있으므로, 상태 · 중지는 그 안의 powershell 을 번호로 잡는다(명령 글로 찾는다).
 $p = $null
-$wt = 'C:ToolsWindowsTerminalWindowsTerminal.exe'
+$wt = 'C:\Tools\WindowsTerminal\WindowsTerminal.exe'
 if (Test-Path $wt) {
   $enc = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($cmd))
   Start-Process $wt -ArgumentList @('-w', 'new', '-d', $repo, 'powershell', '-NoExit', '-ExecutionPolicy', 'Bypass', '-EncodedCommand', $enc) -WorkingDirectory $repo
