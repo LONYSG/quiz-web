@@ -2344,6 +2344,7 @@ npm run bot -- result    ★★ 결과 화면 데이터 / 공동 순위 / 다시
 - `f`: 가장 긴 제시어 × 15크기 줄 수 · 머리 줄 높이. `e`: 390 폭 초점 둔 채 600 ↔ 800 × R147_E_N(기본 100) — 화면 스크롤 ≠ 0 횟수. `g`: 혼자 하기 + 키보드 아래 띠(기록). `notice`: 점검 공지 토스트(2부). `dimshot`: 흐린 글 전후 사진(파스텔 · 밤).
 - ★ 흐린 글 대비(H): 화면 목록(`--catalog`)의 모든 줄에 늘 붙는다(DIM_JS — 글자색이 --text-dim 인 보이는 글 ↔ 실제로 칠해진 바탕 · 4.5 · 큰 글 3 · 꺼진 것 · 그라데이션 · 그림 바탕은 따로 셈) · 끄기 R147_DIM=0 · JSON tmp/r143/<T>-dim-*.json → `node tmp/r147/dim-sum.mjs <표> <json…>`.
 - 코드 셈 ⑥(r146-kbfit-code.mjs): Lobby 가 activeElement 로 키보드를 따로 판정하는 줄 0.
+- `topic`(1부 덧): 무작위에 맡기지 않는 가장 긴 글 — 겹치면 무효 · 많이 말하기 = 가장 긴 주제 이름 + 범위 글(data/minigame/topics) + 내 답 칩 8 · 얼마나 될까 = 그림 옆 글 칸이 가장 높이 접히는 문제(직지) — 휴대폰 넷 × 키보드 올림/내림 × R143_ENGINE · R146 measure(판 덩어리 넘침 포함). R147_MG 로 게임 고름.
 
 ## 94. ★★★ R146 — 보이는 영역 맞춤 한 길 · 묻는 창 단추 색 둘 · 태블릿 가로 그림판 키보드 내림 (`ui-check --r146=…` · D-396)
 - 서버 env 는 R143 과 같다. R146_TAG(before|after) · 옛 빌드 CLIENT_DIST=tmp/r146/dist-before(f8e0c253 뒤 · 클라이언트 같음) · R146_ENVS(쉼표 · `every` · `zoom`) · R143_ENGINE · 표 tmp/r146/<tag>-<part>.md · 사진 docs/design/r146/<tag>/(저장소 밖) · 근거 사진 docs/design/r146/look/.
