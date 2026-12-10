@@ -256,7 +256,8 @@ codex exec --skip-git-repo-check "OK 라고 한 줄만 답해"
 - **작업 창은 Windows Terminal 로만**: 휴대용 판 `C:\Tools\WindowsTerminal`(LTSC 라 스토어 없음). 예전 콘솔(conhost)은 원격 데스크톱 접속 순간 0xc0000409 로 죽는다 — 12-10 13:29 시험: 예전 콘솔 창 둘만 오류 · Windows Terminal 창 둘은 멀쩡(창 크기 바꾸기 포함). 12-10 오전에는 스크립트의 경로 역슬래시가 빠져 예전 콘솔로 떨어지고 있었다(9356ed8b 로 고침).
 - **폰**: 데스크탑 `~/.claude/settings.json` 에 `remoteControlAtStartup` · `agentPushNotifEnabled` 를 켬(12-10 · 사본 `settings.json.bak-20261210`). 새로 뜨는 창부터 폰에 보인다. 처음 한 번은 화면에서 `/remote-control` 동의가 필요할 수 있다.
 - **QuizAgent 번쩍임**: 1분마다 파란 PowerShell 창이 번쩍이던 것 → `conhost.exe --headless powershell …` 로 등록(12-10).
-- **기억 폴더**: 기준 = 데스크탑 `C:\Users\PCJ\.claude\projects\C--work-quiz-web\memory`. 12-10 에 노트북 것을 통째로 복사함. `scripts/desktop-mem-sync.sh`(노트북 → 데스크탑)는 이제 쓰지 않는다 — 돌리면 데스크탑의 새 메모를 덮는다.
+- **기억 폴더**: 기준 = 데스크탑 `C:\Users\PCJ\.claude\projects\C--work-quiz-web\memory`. 12-10 에 노트북 것을 통째로 복사함. `scripts/desktop-mem-sync.sh`(노트북 → 데스크탑)는 이제 쓰지 않는다.
+- **노트북 = 비상용 설계 창**(찬종 12-10 "유사시에 정상화를 위해 백업 느낌으로"): 원격 데스크톱이 안 되거나 데스크탑을 못 쓸 때만. 기억은 `bash scripts/mem-sync.sh push`(설계를 하는 PC 가 기억을 고친 턴 끝에 서버 PC `~/quiz-web-memory/` 로) · `pull`(넘겨받는 PC 가 맨 먼저 · 제 것은 `memory.bak-<때>` 로 남김)로 맞춘다. 노트북으로 넘어왔으면 `git pull` → `mem-sync.sh pull` → 일 → `push`, 데스크탑이 돌아오면 거기서 `pull`. 노트북에는 저장소 · dev DB · 열쇠 · `ssh desktop` · `scripts/desktop-ps.sh` 가 그대로 있다.
 - **개발용 DB**: 노트북 dev(활성 9,911 · G135 까지)를 12-10 에 떠서 `backups\quizweb_dev-20261210-133956.dump` 로 데스크탑에 둠 → 데스크탑 설계 창이 작업 창이 쉴 때 위 4번 순서로 붓는다(그 전까지 데스크탑 dev 는 12-05 사본).
 - **실 반영**: 데스크탑에서 `ssh quizdojang "sudo quizdojang-deploy <커밋>"` 이 된다(전용 열쇠 · sudo 확인 12-10). git push 는 화면 세션(설계 창)에서 그대로 된다.
 - **아직 노트북에 남은 것**: 영상(`C:\work\quiz-video` · ffmpeg) · `backups\` 옛 덤프 · 끝난 판의 올리지 않은 audit raw. **데스크탑 gpt(Codex)** 는 찬종이 윈도우 샌드박스 승인을 해야 돈다 — 노트북에서 부르던 길이 없어지므로 먼저 할 것.
