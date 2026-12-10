@@ -135,12 +135,8 @@ for ($i = 0; $i -lt 30; $i++) {
   if ($db -match 'quiz-web-db Up .*\(healthy\)') { break }
   Start-Sleep 3
 }
-# ★ 다른 작업 창이 같은 폴더에서 고치는 중일 수 있다(12-10 · 찬종 "충돌 안나게") → stash · rebase 를 쓰지 않는다
-#   (남의 고치던 파일이 잠깐 사라지고, 안 올린 커밋의 번호가 바뀐다). 빨리 감기 → 안 되면 그냥 합치기 → 그것도 안 되면 그대로 둔다.
-& git fetch 2>&1 | Out-Null
-$pull = (& git merge --ff-only 2>&1 | Out-String).Trim()
-if ($LASTEXITCODE -ne 0) { $pull = (& git merge --no-edit 2>&1 | Out-String).Trim(); if ($LASTEXITCODE -ne 0) { & git merge --abort 2>&1 | Out-Null; $pull = "합치기 실패 — 그대로 둠 · $pull" } }
-$cmd ="`$host.UI.RawUI.WindowTitle = '$Window (remote)'; `$env:QUIZ_WINDOW = '$Window'; Set-Location '$repo'; claude --dangerously-skip-permissions --model $($models[$Window]) --name $Window '$prompt'"
+$pull = (& git pull --rebase --autostash 2>&1 | Out-String).Trim()
+$cmd = "`$host.UI.RawUI.WindowTitle = '$Window (remote)'; `$env:QUIZ_WINDOW = '$Window'; Set-Location '$repo'; claude --dangerously-skip-permissions --model $($models[$Window]) --name $Window '$prompt'"
 $p = Start-Process powershell -ArgumentList @('-NoExit', '-ExecutionPolicy', 'Bypass', '-Command', $cmd) -WorkingDirectory $repo -PassThru
 Start-Sleep -Milliseconds 800
 $p.Refresh()
