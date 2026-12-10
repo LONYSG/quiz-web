@@ -253,7 +253,7 @@ codex exec --skip-git-repo-check "OK 라고 한 줄만 답해"
 
 ## 설계 이식 — 2026-12-10 (찬종 "설계도 데스크탑으로 · 모든 작업은 데스크탑에서만")
 - **설계 창**: `schtasks /run /tn QuizDesign` → `scripts/main-remote.ps1 -Window Design` 이 Windows Terminal 안에 `claude --model claude-fable-5-2 --name Design` 을 띄운다(고정 할 말 = 상태 메모 읽고 표 하나 · 다른 말은 `tmp\main-remote\prompt-Design.txt`). 닫기 `-Stop -Window Design` · 상태 `-Status`(네 창).
-- **작업 창은 Windows Terminal 로만**: 휴대용 판 `C:\Tools\WindowsTerminal`(LTSC 라 스토어 없음). 예전 콘솔(conhost)은 원격 데스크톱 접속 순간 0xc0000409 로 죽는다 — 12-10 13:29 시험: 예전 콘솔 창 둘만 오류 · Windows Terminal 창 둘은 멀쩡(창 크기 바꾸기 포함). 12-10 오전에는 스크립트의 경로 역슬래시가 빠져 예전 콘솔로 떨어지고 있었다(9356ed8b 로 고침).
+- **작업 창은 Windows Terminal 로만 · ★ R149 부터 창마다 제 터미널 프로세스**: `main-remote.ps1` 이 창마다 `C:\Tools\WT-<창>` 사본(바탕 = 휴대용 판 `C:\Tools\WindowsTerminal` · 같은 폴더 exe 로 연 창은 한 프로세스에 모이므로 폴더를 나눔 — docs/32 R149 A)에서 띄운다 · 영상 창 `C:\work\quiz-videoideo-wt.bat` 도 같은 식으로 바꿀 줄 = 바탕 exe 대신 `C:\Tools\WT-Video\WindowsTerminal.exe`(사본이 없으면 바탕 폴더를 robocopy) — 그 폴더는 영상 창이 고친다(R149 보고). 예전 콘솔(conhost)은 원격 데스크톱 접속 순간 0xc0000409 로 죽는다 — 12-10 13:29 시험: 예전 콘솔 창 둘만 오류 · Windows Terminal 창 둘은 멀쩡(창 크기 바꾸기 포함). 12-10 오전에는 스크립트의 경로 역슬래시가 빠져 예전 콘솔로 떨어지고 있었다(9356ed8b 로 고침).
 - **폰**: 데스크탑 `~/.claude/settings.json` 에 `remoteControlAtStartup` · `agentPushNotifEnabled` 를 켬(12-10 · 사본 `settings.json.bak-20261210`). 새로 뜨는 창부터 폰에 보인다. 처음 한 번은 화면에서 `/remote-control` 동의가 필요할 수 있다.
 - **QuizAgent 번쩍임**: 1분마다 파란 PowerShell 창이 번쩍이던 것 → `conhost.exe --headless powershell …` 로 등록(12-10).
 - **기억 폴더**: 기준 = 데스크탑 `C:\Users\PCJ\.claude\projects\C--work-quiz-web\memory`. 12-10 에 노트북 것을 통째로 복사함. `scripts/desktop-mem-sync.sh`(노트북 → 데스크탑)는 이제 쓰지 않는다.

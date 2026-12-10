@@ -40,6 +40,39 @@ function Get-State([string]$w) {
   return $s
 }
 
+# ★★★ R149 A-1 — 창마다 따로 된 터미널 프로세스(12-10 15:47 Main · Gen · Design 이 함께 꺼진 일 — 창 넷이 WindowsTerminal.exe 하나에 들어 있었다)
+#   휴대용 Windows Terminal(1.25)은 같은 폴더의 exe 로 연 창을 모두 한 프로세스에 모은다(-w new 여도 · "창마다 따로" 설정 없음 — 잰 것).
+#   다른 폴더의 exe 는 다른 프로세스가 된다(R149 시험 창 둘로 잼 — 한쪽 터미널을 죽여도 다른 쪽 · 진짜 창 그대로) →
+#   창마다 C:\Tools\WT-<창> 사본(바탕 C:\Tools\WindowsTerminal 을 그대로 복사 · settings.json 은 띄울 때마다 바탕 것으로)에서 띄운다.
+#   사본은 바탕 exe 판이 바뀌면 다시 복사한다(그 사본에서 도는 터미널이 없을 때만 — 쓰는 중인 파일은 덮지 않는다). 사본을 못 만들면 바탕 exe(예전처럼 한 프로세스).
+$wtBase = 'C:\Tools\WindowsTerminal'
+function Get-WtFor([string]$name) {
+  $bexe = Join-Path $wtBase 'WindowsTerminal.exe'
+  if (-not (Test-Path $bexe)) { return $null }
+  $dst = "C:\Tools\WT-$name"
+  $dexe = Join-Path $dst 'WindowsTerminal.exe'
+  try {
+    $busy = @(Get-CimInstance Win32_Process -Filter "Name='WindowsTerminal.exe'" | Where-Object { "$($_.ExecutablePath)" -like "$dst\*" }).Count
+    if (-not $busy) {
+      $bv = (Get-Item $bexe).VersionInfo.FileVersion
+      $dv = $(if (Test-Path $dexe) { (Get-Item $dexe).VersionInfo.FileVersion } else { '' })
+      if ($dv -ne $bv) { & robocopy.exe $wtBase $dst /MIR /XD settings /R:1 /W:1 /NFL /NDL /NJH /NJS /NP | Out-Null }
+      New-Item -ItemType Directory -Force (Join-Path $dst 'settings') | Out-Null
+      $bs = Join-Path $wtBase 'settings\settings.json'
+      if (Test-Path $bs) { Copy-Item $bs (Join-Path $dst 'settings\settings.json') -Force }
+    }
+  } catch { Add-Content -Encoding UTF8 $log "$(Get-Date -Format s) [$name] 터미널 사본 실패 — 바탕 터미널로: $($_.Exception.Message)" }
+  if (Test-Path $dexe) { return $dexe } else { return $bexe }
+}
+# 창의 powershell 이 든 터미널 프로세스(부모가 WindowsTerminal 이면 그 번호 · 시작 시각)
+function Get-TermOf([int]$psPid) {
+  $c = Get-CimInstance Win32_Process -Filter "ProcessId=$psPid" -ErrorAction SilentlyContinue
+  if (-not $c) { return $null }
+  $t = Get-Process -Id $c.ParentProcessId -ErrorAction SilentlyContinue
+  if ($t -and $t.ProcessName -eq 'WindowsTerminal') { return [pscustomobject]@{ pid = $t.Id; started = $t.StartTime.ToString('o'); path = "$($t.Path)" } }
+  return $null
+}
+
 # ★★★ R147 2부 2-6 — 데스크탑 일꾼 QuizAgent(1분마다 · 로그인된 화면 세션 · scripts/desktop-agent.ps1) — 따로 등록(-Register 와 같이 돌면 도는 Quiz 창을 건드리지 않게 이것만)
 function Register-Agent {
   # ★ (설계 12-10 · 찬종 "파란 화면이 순간적으로") powershell 을 바로 부르면 -WindowStyle Hidden 이어도 창이 1분마다 번쩍인다 → 창 없는 콘솔(conhost --headless) 안에서 돌린다
@@ -69,7 +102,15 @@ if ($Status) {
   foreach ($w in $all) {
     $s = Get-State $w
     if (-not $s) { "$w 창: 띄운 적 없음"; continue }
-    "$w 창: " + $(if ($s.alive) { "떠 있음(pid $($s.pid))" } else { '없음(닫혔거나 끝남)' }) + " · 시작 $($s.started) · 할 말: $($s.prompt)"
+    $term = ''
+    if ($s.alive) {
+      $t = Get-TermOf ([int]$s.pid)
+      if ($t) {
+        $mates = @($all | Where-Object { $_ -ne $w } | ForEach-Object { $o = Get-State $_; if ($o -and $o.alive) { $ot = Get-TermOf ([int]$o.pid); if ($ot -and $ot.pid -eq $t.pid) { $_ } } })
+        $term = " · 터미널 pid $($t.pid)$(if ($mates.Count) { '(같은 터미널: ' + ($mates -join '·') + ' — 옛 방식)' } else { '(따로)' })"
+      } else { $term = ' · 터미널 없음(옛 콘솔)' }
+    }
+    "$w 창: " + $(if ($s.alive) { "떠 있음(pid $($s.pid))" } else { '없음(닫혔거나 끝남)' }) + "$term · 시작 $($s.started) · 할 말: $($s.prompt)"
   }
   # 작업 창이 스스로 적는 기록(scripts/worker-log.mjs — 시작 · 말 받음 · 멈춤) 끝 12줄
   $ev = Join-Path $dir 'events.log'
@@ -138,8 +179,8 @@ if ($Probe) {
   if ($s -and $s.alive) { Add-Content -Encoding UTF8 $log "$(Get-Date -Format s) [Probe$Window] 이미 떠 있음(pid $($s.pid)) — 새로 띄우지 않음"; return }
   $cmd = "`$host.UI.RawUI.WindowTitle = '$Window (probe)'; Write-Host 'R148 시험 창 — 진짜 작업 창이 아니다(관리 페이지 띄우기 시험)'; Start-Sleep 900"
   $p = $null
-  $wt = 'C:\Tools\WindowsTerminal\WindowsTerminal.exe'
-  if (Test-Path $wt) {
+  $wt = Get-WtFor "Probe$Window"   # R149 A-1 — 시험 창도 제 사본(C:\Tools\WT-Probe<창>)에서 = 제 터미널 프로세스
+  if ($wt) {
     $enc = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($cmd))
     Start-Process $wt -ArgumentList @('-w', 'new', '-d', $repo, 'powershell', '-NoExit', '-ExecutionPolicy', 'Bypass', '-EncodedCommand', $enc) -WorkingDirectory $repo
     for ($i = 0; $i -lt 40 -and -not $p; $i++) {
@@ -151,8 +192,9 @@ if ($Probe) {
   if (-not $p) { $p = Start-Process powershell -ArgumentList @('-NoExit', '-ExecutionPolicy', 'Bypass', '-Command', $cmd) -WorkingDirectory $repo -PassThru }
   Start-Sleep -Milliseconds 800
   $p.Refresh()
-  [pscustomobject]@{ pid = $p.Id; started = $p.StartTime.ToString('o'); prompt = '(시험 창)'; wt = [bool](Test-Path $wt) } | ConvertTo-Json | Set-Content (Join-Path $dir "state-Probe$Window.json") -Encoding UTF8
-  Add-Content -Encoding UTF8 $log "$(Get-Date -Format s) [Probe$Window] 시험 창 띄움 pid $($p.Id) · Windows Terminal $([bool](Test-Path $wt))"
+  $t = Get-TermOf $p.Id
+  [pscustomobject]@{ pid = $p.Id; started = $p.StartTime.ToString('o'); prompt = '(시험 창)'; wt = [bool]$wt; wtPid = $(if ($t) { $t.pid } else { $null }); wtStarted = $(if ($t) { $t.started } else { $null }); wtPath = $(if ($t) { $t.path } else { $null }) } | ConvertTo-Json | Set-Content (Join-Path $dir "state-Probe$Window.json") -Encoding UTF8
+  Add-Content -Encoding UTF8 $log "$(Get-Date -Format s) [Probe$Window] 시험 창 띄움 pid $($p.Id) · 터미널 $(if ($t) { "pid $($t.pid) $($t.path)" } else { '없음' })"
   return
 }
 
@@ -186,9 +228,10 @@ $cmd = "`$host.UI.RawUI.WindowTitle = '$Window (remote)'; `$env:QUIZ_WINDOW = '$
 # ★ (설계 12-10 · 찬종 "다음부턴 windows terminal로") 윈도우 10 의 옛 콘솔(conhost)이 창 크기가 바뀔 때 죽는다(12-07 · 12-08 · 12-10 원격 접속 순간 — MAIN 창이 꺼짐)
 #   → Windows Terminal(휴대용 판 C:\Tools\WindowsTerminal · 제 안의 새 콘솔 OpenConsole 로 그린다)이 있으면 그 안에 띄운다. 없으면 예전처럼.
 #   창은 터미널 프로그램 하나가 다 들고 있으므로, 상태 · 중지는 그 안의 powershell 을 번호로 잡는다(명령 글로 찾는다).
+#   ★ R149 A-1: 창마다 제 사본(C:\Tools\WT-<창>)에서 띄운다 → 창마다 따로 된 터미널 프로세스(하나가 끝나도 다른 창은 그대로)
 $p = $null
-$wt = 'C:\Tools\WindowsTerminal\WindowsTerminal.exe'
-if (Test-Path $wt) {
+$wt = Get-WtFor $Window
+if ($wt) {
   $enc = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($cmd))
   Start-Process $wt -ArgumentList @('-w', 'new', '-d', $repo, 'powershell', '-NoExit', '-ExecutionPolicy', 'Bypass', '-EncodedCommand', $enc) -WorkingDirectory $repo
   for ($i = 0; $i -lt 40 -and -not $p; $i++) {
@@ -200,5 +243,6 @@ if (Test-Path $wt) {
 if (-not $p) { $p = Start-Process powershell -ArgumentList @('-NoExit', '-ExecutionPolicy', 'Bypass', '-Command', $cmd) -WorkingDirectory $repo -PassThru }
 Start-Sleep -Milliseconds 800
 $p.Refresh()
-[pscustomobject]@{ pid = $p.Id; started = $p.StartTime.ToString('o'); prompt = $prompt } | ConvertTo-Json | Set-Content (Join-Path $dir "state-$Window.json") -Encoding UTF8
-Add-Content -Encoding UTF8 $log "$(Get-Date -Format s) [$Window] 띄움 pid $($p.Id) · 할 말: $prompt · git: $($pull -replace '\s+', ' ') · db: $($db -replace '\s+', ' ')"
+$t = Get-TermOf $p.Id
+[pscustomobject]@{ pid = $p.Id; started = $p.StartTime.ToString('o'); prompt = $prompt; wtPid = $(if ($t) { $t.pid } else { $null }); wtStarted = $(if ($t) { $t.started } else { $null }); wtPath = $(if ($t) { $t.path } else { $null }) } | ConvertTo-Json | Set-Content (Join-Path $dir "state-$Window.json") -Encoding UTF8
+Add-Content -Encoding UTF8 $log "$(Get-Date -Format s) [$Window] 띄움 pid $($p.Id) · 터미널 $(if ($t) { "pid $($t.pid) $($t.path)" } else { '없음(옛 콘솔)' }) · 할 말: $prompt · git: $($pull -replace '\s+', ' ') · db: $($db -replace '\s+', ' ')"

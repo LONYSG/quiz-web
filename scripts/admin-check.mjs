@@ -24,8 +24,8 @@ import pg from 'pg';
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const PARTS = (args.find((a) => a.startsWith('--part='))?.slice(7) ?? 'sec,sec148,num,game,shots,push,speed').split(',');
-const OUT = path.join(ROOT, 'tmp', 'r148');
-const SHOTS = path.join(ROOT, 'docs', 'design', 'r148', 'look', 'admin');
+const OUT = process.env.ADMIN_CHECK_OUT ? path.resolve(process.env.ADMIN_CHECK_OUT) : path.join(ROOT, 'tmp', 'r148'); // R149: 판마다 표 폴더를 가를 수 있게
+const SHOTS = process.env.ADMIN_CHECK_SHOTS ? path.resolve(process.env.ADMIN_CHECK_SHOTS) : path.join(ROOT, 'docs', 'design', 'r148', 'look', 'admin');
 const R148 = await import('./admin-check-r148.mjs');
 const PUSH_PORT = 4199;
 mkdirSync(OUT, { recursive: true });
@@ -201,7 +201,9 @@ async function loginAdmin() {
 }
 const AS = (o) => A({ ...o, headers: { cookie: sess.cookie, ...(o.method && o.method !== 'GET' ? { origin: ORIGIN, 'x-csrf': sess.csrf } : {}), ...(o.headers ?? {}) } });
 
-const table = (rows) => ['| # | 요청 | 기대 | 실제 | 판정 |', '|---|---|---|---|---|', ...rows.map((r, i) => `| ${i + 1} | ${r[0]} | ${r[1]} | ${r[2]} | ${r[3] ? '통과' : '✗'} |`)];
+// ★ R149 E-3 — 판정 null = "기록만"(못 재는 것 · 통과로 세지 않고 따로 센다)
+const table = (rows) => ['| # | 요청 | 기대 | 실제 | 판정 |', '|---|---|---|---|---|', ...rows.map((r, i) => `| ${i + 1} | ${r[0]} | ${r[1]} | ${r[2]} | ${r[3] === null ? '기록만' : r[3] ? '통과' : '✗'} |`)];
+const tally = (rows) => { const m = rows.filter((x) => x[3] !== null); const k = rows.length - m.length; return `${m.filter((x) => x[3]).length}/${m.length} 통과${k ? ` · 기록만 ${k}(통과로 세지 않음)` : ''}`; };
 
 // ── ③ 보안 표
 async function partSec() {
@@ -702,9 +704,15 @@ async function partSec148() {
   const body = r.status === 200 ? JSON.parse(r.body).text : '';
   add(`보고 본문(${rep}) — <script> 든 본문`, '200 · JSON 글 그대로(화면은 글로만 — shots 의 "스크립트 실행됨" 0)', `${r.status} · ${String(r.headers['content-type']).split(';')[0]} · script 글 ${/<script>/.test(body) ? '있음(글)' : '없음'}`, r.status === 200 && /application\/json/.test(r.headers['content-type'] ?? '') && /<script>/.test(body));
   // ⑤ 알림 읽음 — id 꼴 거름(SQL 글 · 너무 많음)
-  r = await AS({ path: '/api/alerts/read', method: 'POST', body: { ids: ["1; DROP TABLE admin_alerts", "1' OR '1'='1", ...Array.from({ length: 500 }, (_, i) => String(i + 900000))] } });
+  //   ★ R149 E-3 — "200개까지만"을 실제로 잰다: 안 읽은 시험 알림 250개를 넣고 그 id 250개(+ SQL 글 둘)를 보냄 → 읽음 처리 = 200 · 남은 안 읽음 = 50
+  await pgq(DBN, `DELETE FROM admin_alerts WHERE key LIKE 'r149cap:%'`); // 관리 역할은 넣기 · 지우기 권한이 없다 → 주인 연결로
+  const capIds = (await pgq(DBN, `INSERT INTO admin_alerts (kind, key, text) SELECT 'test', 'r149cap:' || g, '상한 시험 ' || g FROM generate_series(1, 250) g RETURNING id`)).rows.map((x) => String(x.id));
+  r = await AS({ path: '/api/alerts/read', method: 'POST', body: { ids: ["1; DROP TABLE admin_alerts", "1' OR '1'='1", ...capIds] } });
   const still = (await adminMod.db.query(`SELECT to_regclass('admin_alerts') IS NOT NULL AS t`)).rows[0].t;
-  add('POST /api/alerts/read — SQL 글 · id 502개', '200 · 표 그대로 · 200개까지만', `${r.status} · 표 ${still ? '있음' : '없음'}`, r.status === 200 && still);
+  const capN = r.status === 200 ? JSON.parse(r.body).n : null;
+  const capLeft = (await pgq(DBN, `SELECT count(*)::int n FROM admin_alerts WHERE key LIKE 'r149cap:%' AND read_at IS NULL`)).rows[0].n;
+  await pgq(DBN, `DELETE FROM admin_alerts WHERE key LIKE 'r149cap:%'`); // 관리 역할은 넣기 · 지우기 권한이 없다 → 주인 연결로
+  add('POST /api/alerts/read — SQL 글 2 + 안 읽은 알림 id 250개', '200 · 표 그대로 · 읽음 200 · 남은 안 읽음 50', `${r.status} · 표 ${still ? '있음' : '없음'} · 읽음 ${capN} · 남음 ${capLeft}`, r.status === 200 && still && capN === 200 && capLeft === 50);
   // ⑥ 일꾼 받는 쪽(서버 PC 의 강제 명령) — 크기 · 꼴
   const { receive } = await import('../admin/dist/agentRecv.js');
   const tmpD = path.join(OUT, 'sec148-recv');
@@ -718,7 +726,7 @@ async function partSec148() {
   const sw = await A({ path: '/sw.js' });
   const mf = await A({ path: '/manifest.webmanifest' });
   add('/sw.js · /manifest.webmanifest', '200 · no-store · fetch 처리기 없음', `${sw.status} ${sw.headers['cache-control']} · ${mf.status} · fetch ${/addEventListener\('fetch'/.test(sw.body) ? '있음' : '없음'}`, sw.status === 200 && /no-store/.test(sw.headers['cache-control'] ?? '') && mf.status === 200 && !/addEventListener\('fetch'/.test(sw.body));
-  const out = [`R148 새 API 보안 표 — ${rows.filter((x) => x[3]).length}/${rows.length} 통과 · 시험 서버(관리 ${ADMIN_PORT}) · 시험 DB ${DBN}`, '', ...table(rows)];
+  const out = [`R148 새 API 보안 표 — ${tally(rows)} · 시험 서버(관리 ${ADMIN_PORT}) · 시험 DB ${DBN}`, '', ...table(rows)];
   writeFileSync(path.join(OUT, 'admin-sec148.md'), out.join('\n') + '\n');
   console.log(out[0]);
 }
@@ -764,7 +772,7 @@ async function partPushBody(srv, got, subsKeys, crypto) {
   try {
     await partPushRows(rows, got, subsKeys, crypto);
   } finally {
-    const out = [`R148 웹 푸시 · 알림 — ${rows.filter((x4) => x4[3]).length} / ${rows.length} 통과`, '', ...table(rows)];
+    const out = [`R148 웹 푸시 · 알림 — ${tally(rows)}`, '', ...table(rows)];
     writeFileSync(path.join(OUT, 'admin-push.md'), out.join('\n') + '\n');
     console.log(out[0]);
   }
@@ -772,7 +780,7 @@ async function partPushBody(srv, got, subsKeys, crypto) {
 async function partPushRows(rows, got, subsKeys, crypto) {
   const add = (req, want, gotv, ok) => {
     rows.push([req, want, String(gotv).replace(/\|/g, '/').slice(0, 160), ok]);
-    console.log('[push]', ok ? '○' : '✗', req, '·', String(gotv).slice(0, 100));
+    console.log('[push]', ok === null ? '·' : ok ? '○' : '✗', req, '·', String(gotv).slice(0, 100));
   };
   const mk = (p) => {
     const e = crypto.createECDH('prime256v1');
@@ -881,7 +889,7 @@ async function partPushRows(rows, got, subsKeys, crypto) {
       await P.click('[data-qa-push-on]').catch(() => {});
       await P.waitForTimeout(2500);
       const res = await P.locator('[data-qa-result]').textContent({ timeout: 5000 }).catch(() => '(결과 줄 없음 — 구독이 끝나지 않음)');
-      add('chromium [알림 켜기] — 진짜 푸시 서비스 구독', '(기록만 — 실기기에서 찬종)', res, true);
+      add('chromium [알림 켜기] — 진짜 푸시 서비스 구독', '(기록만 — 실기기에서 찬종)', res, null);
       const cdp = await ctx.newCDPSession(P);
       await cdp.send('ServiceWorker.enable');
       const regs = [];
@@ -903,17 +911,17 @@ async function partPushRows(rows, got, subsKeys, crypto) {
         await P.evaluate(() => navigator.serviceWorker.dispatchEvent(new MessageEvent('message', { data: { type: 'qa:open', url: '/?w=Main' } })));
         await P.waitForTimeout(800);
         const at = await P.evaluate(() => ({ path: location.pathname + location.search, sheet: !!document.querySelector('[data-qa-windetail="Main"], [data-qa-wsheet="Main"]') }));
-        add('chromium 알림 누름 → 그 줄이 있는 화면', '/?w=Main · MAIN 줄 펼침', JSON.stringify(at), at.path === '/?w=Main');
+        add('chromium 알림 누름 → 그 줄이 있는 화면', '주소 /?w=Main 그리고 MAIN 줄 펼침(창 열림) — 둘 다', JSON.stringify(at), at.path === '/?w=Main' && at.sheet); // R149 E-3: 합격 조건에 펼침까지
       } else add('chromium 서비스 워커 CDP', '등록 보임', '못 찾음', false);
     } else {
-      add(`${en} 푸시`, '(Playwright WebKit 은 웹 푸시가 없다 — 아이폰은 홈 화면 추가 뒤 실기기)', `PushManager ${info.push}`, true);
+      add(`${en} 푸시`, '(기록만 — Playwright WebKit 은 웹 푸시가 없다 · 아이폰은 홈 화면 추가 뒤 실기기)', `PushManager ${info.push}`, null);
     }
     } catch (e) {
       add(`${en} 브라우저 단계`, '끝까지', `멈춤: ${String(e.message).split('\n')[0].slice(0, 120)}`, false); // R148 이어 하기: 예전엔 webkit 이면 통과로 적었다(거짓 통과) — 멈추면 걸림
     }
     await b.close().catch(() => {});
   }
-  const out = [`R148 웹 푸시 · 알림 — ${rows.filter((x4) => x4[3]).length} / ${rows.length} 통과`, '', ...table(rows)];
+  const out = [`R148 웹 푸시 · 알림 — ${tally(rows)}`, '', ...table(rows)];
   writeFileSync(path.join(OUT, 'admin-push.md'), out.join('\n') + '\n');
   console.log(out[0]);
 }

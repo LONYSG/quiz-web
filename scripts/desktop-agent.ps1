@@ -42,6 +42,9 @@ $probe = ($prefix -ne 'Quiz')
 if ($Config -and -not $probe) { Log '-Config 시험 설정인데 taskPrefix 가 시험 이름이 아님 — 진짜 창을 건드릴 수 있어 쉰다'; return }
 if ((-not $Config) -and $probe) { Log '진짜 설정(tmp\main-remote\agent.json)에 시험 taskPrefix 가 들어 있음 — 쉰다(시험은 -Config 로)'; return }
 if ($Config) { $env:AGENT_COLLECT_CACHE = (Join-Path $wdir 'collect-cache.json') }
+# ★ R149 E-2 (V132 0부 §5-4) — -Config(시험)로 불렸거나 시험 창이면 끄기 · 다시 시작은 설정의 dry 값과 상관없이 글자만(시험 설정에 dry 를 빠뜨려도 진짜 shutdown.exe 가 돌지 않게)
+$dry = ([bool]$Config) -or $probe -or [bool]$cfg.dry
+$dryWhy = $(if ($Config -and -not $cfg.dry) { ' · -Config 라 dry 강제' } else { '' })
 $ALL = @('Main', 'Gen', 'Verify', 'Design')
 $KNOWN = @('shutdown', 'restart') + ($ALL | ForEach-Object { "open $_" }) + ($ALL | ForEach-Object { "close $_" }) + (@('Main', 'Gen', 'Verify') | ForEach-Object { "open $_ resume" })
 # "이어 하기"(R148 C-4) — 고정 글(따옴표 · 줄 바꿈 없음 — main-remote.ps1 이 그런 글은 거절한다)
@@ -68,17 +71,65 @@ $os = Get-CimInstance Win32_OperatingSystem
 $disk = Get-CimInstance Win32_LogicalDisk -Filter "DeviceID='C:'"
 $db = ''
 try { $db = (& wsl.exe -e sh -c "docker ps --filter name=quiz-web-db --format '{{.Status}}' 2>/dev/null | head -1" | Out-String).Trim() } catch { $db = '?' }
-$wins = @($ALL | ForEach-Object { Get-Win $_ })
+# 시험(-Config · 시험 창)이면 시험 창(state-Probe<창>.json)을 본다 — 이름은 그대로(Main …) · 진짜 창 파일은 읽지 않는다(R149 A-2 시험)
+$wins = @($ALL | ForEach-Object { if ($probe) { $x = Get-Win "Probe$_"; $x.name = $_; $x } else { Get-Win $_ } })
+# ★★★ R149 A-2 — 창이 든 터미널 프로세스(WindowsTerminal) 번호 · 시작 시각을 매분 적어 두고, 창이 꺼지면 "무엇이 끝났나"를 events.log 같은 줄에 남긴다
+#   (12-10 15:47 세 창이 함께 꺼졌을 때 무엇이 터미널을 끝냈는지 기록이 없었다 · 시스템 설정(감사 정책)은 바꾸지 않는다 — 가벼운 것만)
+#   까닭 = 터미널 프로세스가 끝났나(같이 든 다른 창) / 그대로인데 창 안 프로그램만 끝났나 · 끝난 때 어림(지난 확인 ~ 지금) ·
+#          그 사이 새로 뜬 프로세스 이름(아직 살아 있는 것 — 금방 끝난 것은 안 보인다) · 그 사이 응용 프로그램 오류 기록(Application 로그 오류 · 1000 이면 앱 이름)
+function Get-TermOf([string]$w) {
+  $f = Join-Path $dir "state-$(if ($probe) { "Probe$w" } else { $w }).json"
+  try { $s = Get-Content $f -Raw -Encoding UTF8 | ConvertFrom-Json } catch { return $null }
+  $c = Get-CimInstance Win32_Process -Filter "ProcessId=$([int]$s.pid)" -ErrorAction SilentlyContinue
+  if (-not $c) { return $null }
+  $t = Get-Process -Id $c.ParentProcessId -ErrorAction SilentlyContinue
+  if ($t -and $t.ProcessName -eq 'WindowsTerminal') { return @{ wt = $t.Id; wtStart = $t.StartTime.ToString('o') } }
+  return $null
+}
+function Get-GoneWhy([string]$w, $p, $prevAll, $prevAt, [datetime]$nowAt) {
+  $parts = @()
+  if ($p.wt) {
+    $tp = Get-Process -Id ([int]$p.wt) -ErrorAction SilentlyContinue
+    $same = [bool]($tp -and $tp.ProcessName -eq 'WindowsTerminal' -and $p.wtStart -and [math]::Abs(($tp.StartTime - [datetime]$p.wtStart).TotalSeconds) -lt 5)
+    if ($same) { $parts += "터미널 그대로(pid $($p.wt)) — 창 안 프로그램만 끝남" }
+    else {
+      $with = @($prevAll.Keys | Where-Object { $_ -ne $w -and $prevAll[$_].alive -and "$($prevAll[$_].wt)" -eq "$($p.wt)" })
+      $parts += "터미널 프로세스 끝남(pid $($p.wt)$(if ($with.Count) { ' · 같이 든 창 ' + ($with -join '·') }))"
+    }
+  } else { $parts += '터미널 번호 모름' }
+  if ($prevAt) {
+    $parts += "끝난 때 $($prevAt.ToString('HH:mm:ss'))~$($nowAt.ToString('HH:mm:ss'))"
+    $new = @(Get-CimInstance Win32_Process | Where-Object { $_.CreationDate -gt $prevAt } | Group-Object Name | Sort-Object Count -Descending | Select-Object -First 6 | ForEach-Object { if ($_.Count -gt 1) { "$($_.Name)×$($_.Count)" } else { $_.Name } })
+    $parts += "그 사이 새로 뜬 것 $(if ($new.Count) { $new -join ', ' } else { '없음' })"
+    $errs = @()
+    try { $errs = @(Get-WinEvent -FilterHashtable @{ LogName = 'Application'; Level = @(1, 2); StartTime = $prevAt; EndTime = $nowAt } -MaxEvents 4 -ErrorAction Stop | ForEach-Object { "$($_.ProviderName) $($_.Id)$(if ($_.Id -eq 1000 -and $_.Properties.Count) { '(' + $_.Properties[0].Value + ')' })" }) } catch { $errs = @() }
+    $parts += "오류 기록 $(if ($errs.Count) { $errs -join ', ' } else { '없음' })"
+  }
+  return ' · 까닭: ' + ($parts -join ' · ')
+}
 # 창이 뜨고 꺼진 것 — 지난번(agent-state.json)과 견줘 events.log 에 한 줄
 $stFile = Join-Path $wdir 'agent-state.json'
-$prev = @{}
-if (Test-Path $stFile) { try { (Get-Content $stFile -Raw -Encoding UTF8 | ConvertFrom-Json).PSObject.Properties | ForEach-Object { $prev[$_.Name] = [bool]$_.Value } } catch { $prev = @{} } }
-$now = @{}
-foreach ($w in $wins) {
-  $now[$w.name] = [bool]$w.alive
-  if ($prev.ContainsKey($w.name) -and $prev[$w.name] -ne $now[$w.name]) { if ($now[$w.name]) { Ev $w.name "창 뜸 · claude $($w.procs)개" } else { Ev $w.name '창 꺼짐' } }
+$prev = @{}; $prevAt = $null
+if (Test-Path $stFile) {
+  try {
+    (Get-Content $stFile -Raw -Encoding UTF8 | ConvertFrom-Json).PSObject.Properties | ForEach-Object {
+      if ($_.Name -eq '_at') { $prevAt = [datetime]$_.Value }
+      elseif ($_.Value -is [bool]) { $prev[$_.Name] = @{ alive = $_.Value } }   # R148 까지의 꼴(창 = 참/거짓)
+      else { $prev[$_.Name] = @{ alive = [bool]$_.Value.alive; wt = $_.Value.wt; wtStart = $_.Value.wtStart } }
+    }
+  } catch { $prev = @{} }
 }
-$now | ConvertTo-Json -Compress | Set-Content -Encoding UTF8 $stFile
+$nowAt = Get-Date
+$now = [ordered]@{ _at = $nowAt.ToString('o') }
+foreach ($w in $wins) {
+  $t = $(if ($w.alive) { Get-TermOf $w.name } else { $null })
+  $now[$w.name] = @{ alive = [bool]$w.alive; wt = $(if ($t) { $t.wt } else { $null }); wtStart = $(if ($t) { $t.wtStart } else { $null }) }
+  if ($prev.ContainsKey($w.name) -and $prev[$w.name].alive -ne [bool]$w.alive) {
+    if ($w.alive) { Ev $w.name "창 뜸 · claude $($w.procs)개$(if ($t) { " · 터미널 pid $($t.wt)" })" }
+    else { $why = ''; try { $why = Get-GoneWhy $w.name $prev[$w.name] $prev $prevAt $nowAt } catch { $why = " · 까닭: 재기 실패 $($_.Exception.Message)" }; Ev $w.name "창 꺼짐$why" }
+  }
+}
+$now | ConvertTo-Json -Compress -Depth 4 | Set-Content -Encoding UTF8 $stFile
 # 맨 글자로(Get-Content 의 줄은 PSPath 같은 덧붙은 속성을 달고 와 ConvertTo-Json 이 그것까지 펼친다 — 잰 값 137MB)
 $events = @(); if (Test-Path $evRead) { $events = @(Get-Content $evRead -Encoding UTF8 -Tail 200 | ForEach-Object { $t = [string]$_; if ($t.Length -gt 300) { $t.Substring(0, 300) } else { $t } }) }
 $gpt = ''
@@ -192,10 +243,10 @@ foreach ($j in $jobs) {
       if ($probe) { $t = "$t (시험 창)" }
       $done += @{ id = $j.id; ok = $true; text = $t }; Ev $w "닫기 — $t"
     } elseif ($name -eq 'shutdown') {
-      if ($cfg.dry) { $done += @{ id = $j.id; ok = $true; text = '(시험) shutdown.exe /s /t 60 /c 관리 페이지에서 끔' } }
+      if ($dry) { $done += @{ id = $j.id; ok = $true; text = "(시험$($dryWhy)) shutdown.exe /s /t 60 /c 관리 페이지에서 끔" } }
       else { Ev 'Agent' '데스크탑 끄기(1분 뒤)'; & shutdown.exe /s /t 60 /c '관리 페이지에서 끔'; $done += @{ id = $j.id; ok = $true; text = '1분 뒤 꺼짐' } }
     } elseif ($name -eq 'restart') {
-      if ($cfg.dry) { $done += @{ id = $j.id; ok = $true; text = '(시험) shutdown.exe /r /t 60 /c 관리 페이지에서 다시 시작' } }
+      if ($dry) { $done += @{ id = $j.id; ok = $true; text = "(시험$($dryWhy)) shutdown.exe /r /t 60 /c 관리 페이지에서 다시 시작" } }
       else { Ev 'Agent' '데스크탑 다시 시작(1분 뒤)'; & shutdown.exe /r /t 60 /c '관리 페이지에서 다시 시작'; $done += @{ id = $j.id; ok = $true; text = '1분 뒤 다시 시작' } }
     }
     Log "함: $name"
