@@ -1,0 +1,32 @@
+import fs from 'node:fs';
+const R=(p)=>JSON.parse(fs.readFileSync(p,'utf8').replace(/^﻿/,''));
+const d=R('../../v132-fix19.json');const cs=d.cards;const L=[];const P=(s='')=>L.push(s);
+const by=(v)=>cs.filter(c=>c.verdict===v);
+const adv=cs.filter(c=>c.advice);
+P('===========================================');P('ROUND: V132');P('DATE: 2026-12-11');P('TASK: 고침-19 42장 판정 — 2부');P('STATUS: 2부 완료');P('===========================================');P();
+P(`★ 한 줄: 고침-19 42장 → ok ${by('ok').length} · fix ${by('fix').length} · need ${by('need').length} · fold(접음 권함) ${by('fold').length} — **접음 권함 ${adv.length}장**(${adv.map(c=>c.key+' '+c.answer.main).join(' · ')}). ready 38 가운데 ok 29 · fix 6 · 접음 권함 3(n11369 · n11686 · n11761) · need 4(n12202 · n12404 · n12484 · n11746 — n11746 은 again 이라 접음 권함으로도 적음).`);P();
+P('★ 이 창이 직접 한 확인(하위 판정에 더한 것):');
+P('- `changed` 밖 칸이 고치기 전과 글자 그대로인가(기계): 42장 모두 이상 0(질문 · 힌트 · 해설 · 정답 · 인정 답). `changed` 에 있는데 글이 안 바뀐 칸도 0.');
+P('- 재료 quote 210줄 기계 대조: 있음 184 · 못 엶 13 · 없음 13 → n12344 7줄(위키 429)은 원문(wikitext)으로 전부 있음 · n12303 은 영어판 위키 본문에서 "Stalag VIII-A"(= 8A) · "약 400명"이 확인됨(core · story2 · story3 · hintIdea 는 britannica 403 — 질문의 수용소 번호는 위키로 받쳐짐) · n12342 는 영어판 Rock opera 본문에서 "The Who\'s … Tommy, released in May of 1969 … first fully realized record to be explicitly billed as a rock opera" 확인 · n11922 는 영어판 Pneumatic tube 본문에서 "invented by William Murdoch"(스코틀랜드 기술자) 확인.');
+P('- **n11686 게국지**(again + held): 질문이 기대는 core quote("게장 국물을 묵은지 김치와 함께 끓여 내는 음식")가 현재 위키 문서에 문장으로 없음 — 이 창이 페이지를 다시 열어 확인(서산 · 태안 향토 음식 · 게장 국물은 있으나 "묵은지와 함께 끓임"을 말하는 문장은 없고, 도리어 묵은지에 꽃게를 넣고 끓이는 것은 전통과 거리가 멀다고 적혀 있음). 판정자는 ok 로 봤으나 이 창이 **fold(접음 권함)** 으로 올림.');
+P('- 문제 줄을 정말 안 쓰게 됐나(held): n12305 커피 칸타타(story3 없음(0/7) 줄 해설에서 사라짐 · 남은 문장은 story2 로 받쳐짐) ✓ · n12403 고슴도치 딜레마(story1 1851 구절 지워짐 · 남은 문장은 story3 으로 받쳐짐) ✓ · n11686(위) ✗ · n11746 첫사랑 need(채시라 · 김희애 물망 줄이 문서에 없음).');
+P('- 힌트 게이트: n11642 조선책략("조선" 조각 힌트에서 빠짐 — "책"은 한 글자) ✓ · n12386 민간군사기업("민간군사" 조각 힌트에서 사라짐) ✓.');
+P('- unique 로 걸렸던 다섯: n12167 초분 → **fix**(고친 질문에도 가매장 · 복장(이차장)이 여전히 맞음 — 덜 좁혀짐) · n12202 화전놀이 need · n12342 록 오페라 ok(콘셉트 앨범을 대면 "극" 단서로 갈림) · n12529 맹장변 ok(앞서 나온 답 "식분"은 "이 변을 무엇이라고"에 안 맞아 좁혀짐 · 블라인드가 맹장변을 첫 답으로 냄 — 덧붙인 이웃 "연변"은 정답이 아님) · n11686 게국지(위 — 질문은 좁혀졌으나 문장 없음 줄 때문에 fold).');P();
+P('## 표 (키 · 정답 · 칸 · 판정 · 비고)');P('| 키 | 정답 | 고친 칸 | 판정 | 비고 |');P('|---|---|---|---|---|');
+for(const c of cs){const note=[...(c.newFlaws||[]).map(f=>`[${f.field}/${f.kind}] ${String(f.why).slice(0,110)}`),c.advice?'접음 권함':'',c.verdict==='need'?('need: '+String(c.needWhy||'').slice(0,80)):'',c.again?'again':'',c.held?'held':''].filter(Boolean).join(' / ');
+ P(`| ${c.key} | ${c.answer.main} | ${(c.changed||[]).join('+')||'-'} | ${c.verdict}${c.advice?'(접음 권함)':''} | ${note||'-'} |`)}
+P();
+P('## 질문이 바뀐 9장 — 등급 · 알가치 · 블라인드(다시 판정)');P('| 키 | 정답 | 목표 이전 값 → 이번 등급 | 알가치 | 블라인드 | 분류 |');P('|---|---|---|---|---|---|');
+const prev=new Map();for(const f of ['../../v131-newcards.json','../../v131-fix18.json','../../v130-newcards19.json','../../v130-newcards.json'])for(const c of R(f).cards)if(!prev.has(c.key))prev.set(c.key,c);
+for(const c of cs.filter(c=>c.questionChanged)){const p=prev.get(c.key);P(`| ${c.key} | ${c.answer.main} | ${p?.grade??'-'} → ${c.grade} | ${c.worth} | ${c.blindAnswer}${(c.blindOthers||[]).length?' (다른 답: '+c.blindOthers.join('/')+')':''} | ${c.blindClass}${c.add?' · add: '+c.add:''} |`)}
+P('금 앵커 4장 눈금: 2→2 · 3→3 · 4→4 · 5→5(전부 같음).');P();
+P('## 새 흠의 꼴 (판정 결과 fix · fold 의 흠)');
+const nf=cs.flatMap(c=>(c.newFlaws||[]).map(f=>f.kind+'/'+f.field));const cnt={};for(const k of nf)cnt[k]=(cnt[k]||0)+1;P(JSON.stringify(cnt));
+P('- 고쳐서 새로 생긴 흠은 "재료 밖 사실 · quote 보다 센 말"(n12344 1971년 뉴욕 · 난민 구호 · n12345 1980년대 · n12507 달군 돌 · 증기 · n12609 육종 · n11761 강을 따라)과 "되풀이"(n12406 · n12609 · n11369 · n11761)가 대부분. 고치면서 재료에 없는 배경 문장을 채워 넣는 버릇이 다시 나왔다.');
+P('- **again 아홉**: ok 5(n11401 · n11649 · n11750 · n11922 · n11948) · 접음 권함 4(n11369 몰스킨 · n11686 게국지 · n11746 첫사랑 · n11761 각주구검) — 세 번째 고침을 돌리지 않는다.');
+P('- need 4: n12202 화전놀이(core quote 에 꽃 단서가 없어 답청 · 꽃놀이와 갈리지 않음 — 타당) · n12404 파스칼의 내기(core 가 확인 안 되고 남은 줄만으로 "믿는 편이 이득"을 받칠 수 없음 — 타당) · n12484 연고지 제도(core · story2 · story3 가 모두 없음 — 타당) · n11746 첫사랑(채시라 · 김희애 물망 구절이 문서에 없고 확인된 줄은 이미 질문 · 해설에 쓰임 — 타당 · again 이라 접음 권함).');P();
+P('## 못 한 것');
+P('- n12303 의 britannica 4줄(core · story2 · story3 · hintIdea)은 403 으로 못 열었다(웨이백도 막힘). 질문의 "슈탈라크 8A"는 영어판 위키로, "약 400명"도 위키 story1 로 받쳐지나 "악장 제목이 요한계시록" 힌트는 britannica 줄에만 기댄다(그 줄은 gpt 가 고치지 않은 칸 — 이전 판정 그대로).');
+P('- n11922 의 story1(barcelona 503)·story2(postalmuseum 403)는 못 열었으나 해설의 "스코틀랜드 사람 윌리엄 머독" 은 영어판 위키(Pneumatic tube)로 받쳐진다.');
+P('- 나머지 칸의 등급 · 알가치 · `add` · `answer` 는 v131-newcards.json · v131-fix18.json 값을 그대로 옮겼다(n11642 는 v130-newcards19.json 값).');
+fs.writeFileSync('../../../../../ai-out/V132-2.txt',L.join('\n'));console.log(L.length);

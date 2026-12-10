@@ -1,0 +1,14 @@
+import fs from 'node:fs';
+const R=(p)=>JSON.parse(fs.readFileSync(p,'utf8').replace(/^﻿/,''));
+const inp=R('../../../../../web-desk/tone/보낼것/새카드-고침-19.json'),out=R('../../../../../web-desk/tone/받은것/새카드-고침-19.json');const om=new Map(out.cards.map(c=>[c.key,c]));
+const gold=R('../gold.json');
+const q=inp.items.filter(it=>{const o=om.get(it.key);return o.status==='ready'&&(o.changed||[]).includes('question')});
+const block=(key,cat,qs,a,vars,exp,hint)=>[`### ${key}`,`분야: ${cat}`,`질문: ${qs}`,`정답: ${a}${vars?.length?'  (변형: '+vars.join(' / ')+')':''}`,`해설: ${exp??'(없음)'}`,`힌트: ${hint??'(없음)'}`,''].join('\n');
+const items=q.map((it,i)=>{const o=om.get(it.key),m=it.material;return {key:`f-${String(i+1).padStart(2,'0')}`,card:it.key,t:block(`f-${String(i+1).padStart(2,'0')}`,[m.major,m.mid,m.sub].join(' > '),o.question,o.answer,o.also,o.explanation,o.hint)}});
+const anchors=[gold[2],gold[5],gold[7],gold[8]];const merged=[...items];
+anchors.forEach((g,k)=>{merged.splice(Math.min(merged.length,k*3+2),0,{key:`f-g${k+1}`,gold:g.grade,t:block(`f-g${k+1}`,'(분야 미상)',g.q,g.a,[],g.exp,g.hint)})});
+fs.writeFileSync('g.txt',`## V132-2 고침-19 등급·알가치 (${merged.length}건)\n\n`+merged.map(m=>m.t).join('\n'));
+fs.writeFileSync('qchanged.json',JSON.stringify(items.map(i=>i.card)));
+fs.writeFileSync('gmeta.json',JSON.stringify({order:merged.map(m=>m.key),cards:items.map(i=>({key:i.key,card:i.card})),anchors:merged.filter(m=>m.gold).map(m=>({key:m.key,gold:m.gold}))}));
+fs.writeFileSync('bl.txt',items.map(i=>`${i.key}\t${om.get(i.card).question.replace(/\s+/g,' ')}`).join('\n')+'\n');
+console.log(items.length,'cards +',anchors.length,'anchors',items.map(i=>i.card).join(','));

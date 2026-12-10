@@ -1,0 +1,87 @@
+===========================================
+ROUND: V132
+DATE: 2026-12-11
+TASK: 고침-19 42장 판정 — 2부
+STATUS: 2부 완료
+===========================================
+
+★ 한 줄: 고침-19 42장 → ok 29 · fix 6 · need 4 · fold(접음 권함) 3 — **접음 권함 4장**(n11369 몰스킨 · n11686 게국지 · n11746 첫사랑 · n11761 각주구검). ready 38 가운데 ok 29 · fix 6 · 접음 권함 3(n11369 · n11686 · n11761) · need 4(n12202 · n12404 · n12484 · n11746 — n11746 은 again 이라 접음 권함으로도 적음).
+
+★ 이 창이 직접 한 확인(하위 판정에 더한 것):
+- `changed` 밖 칸이 고치기 전과 글자 그대로인가(기계): 42장 모두 이상 0(질문 · 힌트 · 해설 · 정답 · 인정 답). `changed` 에 있는데 글이 안 바뀐 칸도 0.
+- 재료 quote 210줄 기계 대조: 있음 184 · 못 엶 13 · 없음 13 → n12344 7줄(위키 429)은 원문(wikitext)으로 전부 있음 · n12303 은 영어판 위키 본문에서 "Stalag VIII-A"(= 8A) · "약 400명"이 확인됨(core · story2 · story3 · hintIdea 는 britannica 403 — 질문의 수용소 번호는 위키로 받쳐짐) · n12342 는 영어판 Rock opera 본문에서 "The Who's … Tommy, released in May of 1969 … first fully realized record to be explicitly billed as a rock opera" 확인 · n11922 는 영어판 Pneumatic tube 본문에서 "invented by William Murdoch"(스코틀랜드 기술자) 확인.
+- **n11686 게국지**(again + held): 질문이 기대는 core quote("게장 국물을 묵은지 김치와 함께 끓여 내는 음식")가 현재 위키 문서에 문장으로 없음 — 이 창이 페이지를 다시 열어 확인(서산 · 태안 향토 음식 · 게장 국물은 있으나 "묵은지와 함께 끓임"을 말하는 문장은 없고, 도리어 묵은지에 꽃게를 넣고 끓이는 것은 전통과 거리가 멀다고 적혀 있음). 판정자는 ok 로 봤으나 이 창이 **fold(접음 권함)** 으로 올림.
+- 문제 줄을 정말 안 쓰게 됐나(held): n12305 커피 칸타타(story3 없음(0/7) 줄 해설에서 사라짐 · 남은 문장은 story2 로 받쳐짐) ✓ · n12403 고슴도치 딜레마(story1 1851 구절 지워짐 · 남은 문장은 story3 으로 받쳐짐) ✓ · n11686(위) ✗ · n11746 첫사랑 need(채시라 · 김희애 물망 줄이 문서에 없음).
+- 힌트 게이트: n11642 조선책략("조선" 조각 힌트에서 빠짐 — "책"은 한 글자) ✓ · n12386 민간군사기업("민간군사" 조각 힌트에서 사라짐) ✓.
+- unique 로 걸렸던 다섯: n12167 초분 → **fix**(고친 질문에도 가매장 · 복장(이차장)이 여전히 맞음 — 덜 좁혀짐) · n12202 화전놀이 need · n12342 록 오페라 ok(콘셉트 앨범을 대면 "극" 단서로 갈림) · n12529 맹장변 ok(앞서 나온 답 "식분"은 "이 변을 무엇이라고"에 안 맞아 좁혀짐 · 블라인드가 맹장변을 첫 답으로 냄 — 덧붙인 이웃 "연변"은 정답이 아님) · n11686 게국지(위 — 질문은 좁혀졌으나 문장 없음 줄 때문에 fold).
+
+## 표 (키 · 정답 · 칸 · 판정 · 비고)
+| 키 | 정답 | 고친 칸 | 판정 | 비고 |
+|---|---|---|---|---|
+| n12148 | 하늘과 바람과 별과 시 | explanation | ok | - |
+| n12162 | 수난이대 | explanation | ok | - |
+| n12167 | 초분 | question | fix | [question/unique] 1~3년 · 시신을 바로 묻지 않고 단서를 덜어 오히려 넓어짐. '두 차례 장례'는 가매장 · 복장제(이차장) 일반에도 맞음(core quote 의 초분만의 단서는 돌축대 · 평상 · 이엉뿐이라 가 |
+| n12183 | 악극 | explanation | ok | - |
+| n12202 | 화전놀이 | - | need | need: 답청이나 꽃놀이와 가르려면 꽃으로 음식을 만들어 먹는 풍속을 뒷받침하는 출처 문장이 필요합니다. |
+| n12225 | 장산곶매 | explanation | ok | - |
+| n12249 | 드럭 | explanation | ok | - |
+| n12267 | 정조 어찰첩 | explanation | ok | - |
+| n12269 | 수자기 | explanation | ok | - |
+| n12286 | 원삼 | explanation | ok | - |
+| n12303 | 시간의 종말을 위한 4중주 | question | ok | - |
+| n12305 | 커피 칸타타 | explanation | ok | held |
+| n12342 | 록 오페라 | question+explanation | ok | - |
+| n12344 | 방글라데시를 위한 콘서트 | question | fix | [question/outside] 재료 줄 어디에도 1971년 · 뉴욕 매디슨 스퀘어 가든 · 난민 구호가 없음(core quote 는 조지 해리슨이 기획한 자선 공연이라는 것뿐) |
+| n12345 | 지저스 크라이스트 슈퍼스타 | explanation | fix | [explanation/outside] story2 quote 'an early form of the genre was first introduced by Jesus Christ Superstar' 에는 1980년대도 '평가받는다'도 없 |
+| n12368 | 조건부 현금 이전 | explanation | ok | - |
+| n12386 | 민간군사기업 | hint | ok | - |
+| n12403 | 고슴도치 딜레마 | explanation | ok | held |
+| n12404 | 파스칼의 내기 | - | need | need: 힌트의 득실 비교와 해설의 천국 가정을 되풀이하지 않고 논증의 결론을 물을 수 있는 확인된 문장이 필요합니다. / held |
+| n12405 | 쿠릴타이 | explanation | ok | - |
+| n12406 | 소비에트 | explanation | fix | [explanation/repeat] 질문('러시아어로 평의회라는 뜻이며 소련의 이름에도 들어간 말')과 같은 사실 되풀이 — 평의회라는 뜻 · 소련 이름 유래 둘 다 이미 질문에 있고 해설에 새 사실이 없음 |
+| n12427 | 람빅 | question | ok | - |
+| n12481 | 전후기 리그제 | explanation | ok | - |
+| n12484 | 연고지 제도 | - | need | need: 초기 배정안과 OB 사례 외에 제도의 실제 시행이나 변화를 설명할 수 있는 확인된 문장이 필요합니다. / held |
+| n12488 | 혼계영 | explanation | ok | - |
+| n12507 | 사우나 | explanation | fix | [explanation/outside] 재료 어느 quote 에도 달군 돌 · 물 · 증기 · 그 증기를 가리키는 말이 없음. hintIdea quote 는 'Originally this word meant spirit or life'  |
+| n12529 | 맹장변 | question | ok | - |
+| n12588 | 재생에너지 공급인증서 | explanation | ok | - |
+| n12606 | 월하미인 | explanation | ok | - |
+| n12609 | 원추리 | explanation | fix | [explanation/outside] story3 quote 는 'hybridizers have not yet been able to produce a daylily with primarily blue flowers' 뿐 — 육종으로  / [explanation/repeat] 질문이 이미 '꽃 한 송이가 보통 하루 정도만 피는'과 학명의 '하루' 뜻을 말해 같은 사실이 두 칸에 있음(core · story1) |
+| n12623 | 헌팅턴병 | explanation | ok | - |
+| n12630 | Control-Alt-Delete | explanation | ok | - |
+| n11369 | 몰스킨 | explanation | fold(접음 권함) | [explanation/context] story1 quote 는 'reportedly favoured by artists and writers such as van Gogh, Picasso' 뿐 — 검은 기름천 수첩은 hintIdea( / [explanation/repeat] 힌트의 '작은 검은 수첩'(hintIdea)과 같은 사실이 해설에 다시 있음 / 접음 권함 / again |
+| n11401 | 밀과 체스판 문제 | explanation | ok | again |
+| n11649 | 초동 | explanation | ok | again |
+| n11686 | 게국지 | question | fold(접음 권함) | [question/outside] held 장의 문제 줄(core)이 아직 쓰임 — core quote("게장 국물을 묵은지 김치와 함께 끓여 내는 음식")가 현재 위키 문서에 문장으로 없다(이 창이 페이지를 다시 열어 확인: 서산 / 접음 권함 / again / held |
+| n11746 | 첫사랑 | - | need(접음 권함) | 접음 권함 / need: 방영 기간과 대본 수정이 이미 쓰였으므로 배역이나 작품에 관해 출처에서 확인되는 별도의 힌트가 필요합니다. / again / held |
+| n11750 | 서울의 달 | hint+explanation | ok | again |
+| n11761 | 각주구검 | question+explanation | fold(접음 권함) | [explanation/repeat] 질문이 이미 '칼이 물에 떨어진 자리를 배에 새긴 사람'을 말해 같은 줄거리가 두 칸에 있음(story1 · hintIdea). '초나라 사람'도 어느 quote 에도 없음 / [explanation/outside] quote(舟已行矣，而劍不行)에 '강'이 없음 / 접음 권함 / again |
+| n11922 | 기송관 | explanation | ok | again |
+| n11948 | 뉴 룩 | question | ok | again |
+| n11642 | 조선책략 | hint | ok | held |
+
+## 질문이 바뀐 9장 — 등급 · 알가치 · 블라인드(다시 판정)
+| 키 | 정답 | 목표 이전 값 → 이번 등급 | 알가치 | 블라인드 | 분류 |
+|---|---|---|---|---|---|
+| n12167 | 초분 | 4 → 4 | 2 | 초분 | match |
+| n12303 | 시간의 종말을 위한 4중주 | 5 → 5 | 1 | 시간의 끝을 위한 사중주 | same · add: 시간의 끝을 위한 사중주 |
+| n12342 | 록 오페라 | 3 → 3 | 2 | 록 오페라 | match |
+| n12344 | 방글라데시를 위한 콘서트 | 4 → 4 | 2 | 방글라데시를 위한 콘서트 | match |
+| n12427 | 람빅 | 5 → 5 | 2 | 람빅 | match |
+| n12529 | 맹장변 | 4 → 4 | 2 | 맹장변 (다른 답: 연변) | match |
+| n11686 | 게국지 | 4 → 4 | 1 | 게국지 | match |
+| n11761 | 각주구검 | 3 → 3 | 3 | 각주구검 | match |
+| n11948 | 뉴 룩 | 3 → 3 | 2 | 뉴 룩 | match |
+금 앵커 4장 눈금: 2→2 · 3→3 · 4→4 · 5→5(전부 같음).
+
+## 새 흠의 꼴 (판정 결과 fix · fold 의 흠)
+{"unique/question":1,"outside/question":2,"outside/explanation":4,"repeat/explanation":4,"context/explanation":1}
+- 고쳐서 새로 생긴 흠은 "재료 밖 사실 · quote 보다 센 말"(n12344 1971년 뉴욕 · 난민 구호 · n12345 1980년대 · n12507 달군 돌 · 증기 · n12609 육종 · n11761 강을 따라)과 "되풀이"(n12406 · n12609 · n11369 · n11761)가 대부분. 고치면서 재료에 없는 배경 문장을 채워 넣는 버릇이 다시 나왔다.
+- **again 아홉**: ok 5(n11401 · n11649 · n11750 · n11922 · n11948) · 접음 권함 4(n11369 몰스킨 · n11686 게국지 · n11746 첫사랑 · n11761 각주구검) — 세 번째 고침을 돌리지 않는다.
+- need 4: n12202 화전놀이(core quote 에 꽃 단서가 없어 답청 · 꽃놀이와 갈리지 않음 — 타당) · n12404 파스칼의 내기(core 가 확인 안 되고 남은 줄만으로 "믿는 편이 이득"을 받칠 수 없음 — 타당) · n12484 연고지 제도(core · story2 · story3 가 모두 없음 — 타당) · n11746 첫사랑(채시라 · 김희애 물망 구절이 문서에 없고 확인된 줄은 이미 질문 · 해설에 쓰임 — 타당 · again 이라 접음 권함).
+
+## 못 한 것
+- n12303 의 britannica 4줄(core · story2 · story3 · hintIdea)은 403 으로 못 열었다(웨이백도 막힘). 질문의 "슈탈라크 8A"는 영어판 위키로, "약 400명"도 위키 story1 로 받쳐지나 "악장 제목이 요한계시록" 힌트는 britannica 줄에만 기댄다(그 줄은 gpt 가 고치지 않은 칸 — 이전 판정 그대로).
+- n11922 의 story1(barcelona 503)·story2(postalmuseum 403)는 못 열었으나 해설의 "스코틀랜드 사람 윌리엄 머독" 은 영어판 위키(Pneumatic tube)로 받쳐진다.
+- 나머지 칸의 등급 · 알가치 · `add` · `answer` 는 v131-newcards.json · v131-fix18.json 값을 그대로 옮겼다(n11642 는 v130-newcards19.json 값).
