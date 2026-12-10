@@ -13,6 +13,7 @@
 import { splitSentences } from '@quiz/shared';
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { PictureText } from './Emoji.js';
+import { markFade } from './chatFade.js';
 
 /** 기본 글자 크기(px) — R034 의 1.28rem(20.5px)에서 조금 줄였다 */
 const BASE_PX = 19;
@@ -77,6 +78,8 @@ export default function QuestionText({ text }: { text: string }) {
       //     다시 그리지 않아 '0'(줄바꿈 금지) 이 그대로 남았다 → 긴 문장이 **칸 밖으로 잘렸다** (R039 1장)
       box.dataset.wrap = wrap ? '1' : '0';
       setFit((prev) => (prev.px === px && prev.wrap === wrap ? prev : { px, wrap }));
+      // ★★★ R149 C — 칸 안 스크롤이 되면 "아래로 더 있다" 흐림(chatFade.ts 같은 부품) — 그린 뒤 다시 잰다(글자 크기가 바뀐 줄바꿈까지)
+      requestAnimationFrame(() => markFade(box));
     };
     measure();
     const ro = new ResizeObserver(measure);

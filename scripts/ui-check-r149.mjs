@@ -11,7 +11,7 @@ import path from 'node:path';
 import { closeAll, kbUp, shot, writeTable } from './ui-check-pw.mjs';
 import { openScene } from './ui-check-r146.mjs';
 import { rig, goScene, engines } from './ui-check-r143.mjs';
-import { longNick, toMinigame } from './ui-check-r145.mjs';
+import { longNick, toMinigame, SWEEP_KEY_JS } from './ui-check-r145.mjs';
 
 export const TAG = () => process.env.R149_TAG ?? 'after';
 const tdir = (ROOT) => path.join(ROOT, 'tmp', 'r149');
@@ -36,7 +36,7 @@ const DECO_JS = `JSON.stringify((() => { const out = []; let n = 0;
     for (const p of ['::before', '::after']) { const s = getComputedStyle(e, p); if (s.content === 'none' || s.content === 'normal') continue; n += 1;
       const bad = [s.backgroundImage !== 'none' && 'img', parseFloat(s.borderTopLeftRadius) > 0 && 'radius', s.boxShadow !== 'none' && 'shadow'].filter(Boolean);
       if (!bad.length) continue;
-      const ok = p === '::before' && e.classList.contains('chat-log') && bad.length === 1 && bad[0] === 'img';
+      const ok = ((p === '::before' && e.classList.contains('chat-log')) || e.classList.contains('q-text')) && bad.length === 1 && bad[0] === 'img'; // 흐림(채팅 맨 위 · R149 C 문제 글 위아래)만 예외
       out.push({ el: (e.className && String(e.className).split(' ').slice(0, 2).join('.')) || e.tagName, p, bad: bad.join('+'), ok }); } }
   return { n, hits: out }; })())`;
 
@@ -54,7 +54,7 @@ async function toScene(ctx, r, scn) {
     await sleep(500);
     r.M.emit('game.start', {});
     await r.P.waitFor("document.querySelector('.question-card') !== null", 25000);
-  } else if (scn === 'mg-ox') await toMinigame(ctx, r, 'ox', 'play');
+  } else if (scn.startsWith('mg-')) await toMinigame(ctx, r, scn.slice(3), 'play');
   await sleep(1300);
 }
 
@@ -123,7 +123,18 @@ async function partTapQ(ctx) {
     try {
       r = await rig(ctx, { kind: 'quiz', n: 3, engine: eng, env: en, tag: 'e4', chat: 0 });
       await goScene(ctx, r, 'quiz');
-      await sleep(2500);
+      // 문제 둘을 정답 공개까지(봇이 맞힘 — R143 과 같은 길) → 그 뒤 끝내기 · "이번 판 문제"는 공개된 문제만 담는다
+      let prev = '';
+      for (let qi = 0; qi < 2; qi += 1) {
+        await r.P.waitFor(`(document.querySelector('.q-text')?.dataset.text ?? '') !== '' && document.querySelector('.q-text')?.dataset.text !== ${JSON.stringify('')} && !document.querySelector('.q-foot .next-dots')`, 20000);
+        const text = await r.P.evaluate("document.querySelector('.q-text')?.dataset.text ?? ''");
+        if (text === prev) { await sleep(1500); continue; }
+        prev = text;
+        const ans = await ctx.withPg(async (c) => (await c.query(`SELECT qa.answer_text FROM question_answers qa JOIN questions q ON q.id = qa.question_id WHERE q.question_text = $1 ORDER BY qa.is_primary DESC, qa.id LIMIT 1`, [text])).rows[0]?.answer_text ?? '');
+        r.bots[1].emit('chat.send', { text: ans, epoch: r.bots[1].epoch ?? r.M.epoch });
+        await r.P.waitFor("document.querySelector('.q-foot .next-dots') !== null", 12000);
+        await sleep(qi === 0 ? 6000 : 800);
+      }
       r.M.emit('host.forceEnd', {});
       if (!(await r.P.waitFor("document.querySelector('.result-card') !== null", 12000))) throw new Error('결과 화면 안 뜸');
       await sleep(900);
@@ -148,11 +159,16 @@ async function partTapQ(ctx) {
         const c = JSON.parse(await r.P.evaluate(FB_JS)).find((x) => x.id === id);
         closeOk = !c.open && c.ell && c.tap === '1' ? '통과' : `✗ ${JSON.stringify(c).slice(0, 90)}`;
       }
-      const pv = JSON.parse(await r.P.evaluate('JSON.stringify([document.documentElement.scrollHeight - innerHeight, document.documentElement.scrollWidth - innerWidth])'));
+      const pv0 = JSON.parse(await r.P.evaluate('JSON.stringify([document.documentElement.scrollHeight - innerHeight, document.documentElement.scrollWidth - innerWidth])'));
+      // 가장 긴 상태 — 줄을 모두 펼침(줄마다 세 줄 + 정답) · 화면 스크롤 0 이어야(넘치면 카드 안 스크롤 — 뜻한 칸 result-)
+      await r.P.evaluate("document.querySelectorAll('.fb-result .fb-row:not(.open) .fb-q').forEach((b) => b.click())"); await sleep(700);
+      await shot(r.P, sdir(ROOT), `tapq-${eng}-${en}-allopen`);
+      const pv1 = JSON.parse(await r.P.evaluate('JSON.stringify([document.documentElement.scrollHeight - innerHeight, document.documentElement.scrollWidth - innerWidth, (() => { const c = document.querySelector(".result-card"); return c ? [c.scrollHeight - c.clientHeight, getComputedStyle(c).overflowY] : null; })(), document.querySelector(".room")?.className])'));
+      const pv = [Math.max(pv0[0], pv1[0]), Math.max(pv0[1], pv1[1])];
       n += 1;
       const ok = a.length > 0 && !badCut.length && !badUncut.length && (!cut.length || (openOk === '통과' && closeOk === '통과')) && pv[0] <= 0 && pv[1] <= 0;
       if (!ok) fail += 1;
-      rows.push(`| ${eng} | ${en} | ${a.length} | ${cut.length}줄 · 걸림 ${badCut.length} | ${uncut.length}줄 · 걸림 ${badUncut.length} | ${openOk} | ${closeOk} | ${(cut[0] ?? a[0])?.deco ?? ''} | ${ok ? '통과' : '✗'}${pv[0] > 0 || pv[1] > 0 ? ` 화면 스크롤 ${pv}` : ''} |`);
+      rows.push(`| ${eng} | ${en} | ${a.length} | ${cut.length}줄 · 걸림 ${badCut.length} | ${uncut.length}줄 · 걸림 ${badUncut.length} | ${openOk} | ${closeOk} | ${(cut[0] ?? a[0])?.deco ?? ''} | ${ok ? '통과' : '✗'} · 화면 스크롤 접힘 ${pv0.slice(0, 2)} · 모두 펼침 ${pv1.slice(0, 2)} · 카드 안 ${JSON.stringify(pv1[2])} · ${String(pv1[3]).replace(/room |room-/g, '').slice(0, 60)} |`);
     } catch (e) {
       n += 1; fail += 1;
       rows.push(`| ${eng} | ${en} | 오류 ${String(e.message).split('\n')[0].slice(0, 90)} | | | | | | ✗ |`);
@@ -187,16 +203,17 @@ async function partDiag7(ctx) {
   const out = [`R149 E-7 진단(${TAG()})`, ''];
   const cases = (process.env.R149_D7 ?? 'song@m360s,quiz@m360s,mg-ox@m360s,song@m360,song@m390,mg-ox@ipadmini-l,quiz@ipadmini-l,draw-chat@ipadmini-l,song@ipadmini-l').split(',');
   for (const eng of engines()) for (const c of cases) {
-    const [scn, en] = c.split('@');
+    const [scn, en, kbFlag] = c.split('@');
     let r = null;
     try {
       const kind = scn.startsWith('draw') ? 'draw' : 'quiz';
       r = await rig(ctx, { kind, n: 3, engine: eng, env: en, tag: `d7${scn.slice(0, 2)}`, chat: 30 });
       await toScene(ctx, r, scn === 'draw-chat' ? 'draw-guess-only' : scn);
       if (scn === 'draw-chat') { await goScene(ctx, r, 'guesser'); await sleep(1200); }
+      if (kbFlag === 'kb') { await kbUp(r.P, '[data-chat-input]'); await sleep(900); }
       const d = JSON.parse(await r.P.evaluate(CHAT_JS));
-      out.push(`## ${eng} ${en} ${scn}`, '```', JSON.stringify(d, null, 1), '```');
-      await shot(r.P, sdir(ROOT), `diag7-${eng}-${en}-${scn}`);
+      out.push(`## ${eng} ${en} ${scn}${kbFlag ? ' 키보드' : ''}`, '```', JSON.stringify(d, null, 1), '```');
+      await shot(r.P, sdir(ROOT), `diag7-${eng}-${en}-${scn}${kbFlag ? '-kb' : ''}`);
     } catch (e) { out.push(`${eng} ${en} ${scn} 오류 ${String(e.message).split('\n')[0]}`); }
     finally { await r?.close().catch(() => {}); }
   }
@@ -212,20 +229,20 @@ const QC_LEN = {
   보통: '1942년 군용 총의 조준기용 투명 플라스틱 재료를 찾다가 어떤 물질이 발견되었는데, 너무 끈적여 쓰지 못했습니다. 1951년 코닥의 해리 쿠버 팀이 다시 시험했지만 쓰지 못했습니다. 이것은 무엇일까요?',
   가장긺: "영어로 같은 이름인 두 가지 그림이 있습니다. 하나는 라파엘로가 1516년 무렵 태피스트리(천에 짜 넣는 그림)를 만들려고 그린 실물 크기 밑그림들입니다. 다른 하나는 1843년 영국 잡지 '펀치'가 'No. 1'이라는 번호를 붙여 실은 존 리치의 그림 '실체와 그림자'로, 새 웨스트민스터 궁전 역사 벽화의 밑그림들을 비꼰 것입니다. 이 이름은 무엇일까요?",
 };
-const QCUT_JS = (card) => `JSON.stringify((() => {
+const QCUT_JS = (card) => /* R149 C */ `JSON.stringify((() => {
   const vv = visualViewport; const vt = vv.offsetTop, vb = vv.offsetTop + vv.height;
   const c = document.querySelector(${JSON.stringify(card)}); if (!c) return null;
   const q = c.querySelector('.q-text'); const qr = q.getBoundingClientRect(); const cs = getComputedStyle(q);
   const top = qr.top + q.clientTop, bot = qr.top + q.clientTop + q.clientHeight;
-  const rg = document.createRange(); rg.selectNodeContents(q);
-  const ls = []; for (const r of rg.getClientRects()) { if (r.width < 1 || r.height < 1) continue; const l = ls.find((x) => Math.abs(x.t - r.top) < 3); if (l) { l.b = Math.max(l.b, r.bottom); } else ls.push({ t: r.top, b: r.bottom }); }
+  const rects = []; const tw = document.createTreeWalker(q, NodeFilter.SHOW_TEXT); for (let t = tw.nextNode(); t; t = tw.nextNode()) { if (!t.data.trim()) continue; const rg = document.createRange(); rg.selectNodeContents(t); rects.push(...rg.getClientRects()); }
+  const ls = []; for (const r of rects) { if (r.width < 1 || r.height < 1) continue; const l = ls.find((x) => Math.abs(x.t - r.top) < 3); if (l) { l.b = Math.max(l.b, r.bottom); } else ls.push({ t: r.top, b: r.bottom }); }
   ls.sort((a, b) => a.t - b.t);
   const full = ls.filter((l) => l.t >= top - 0.5 && l.b <= bot + 0.5).length;
   const cutBot = ls.filter((l) => l.t < bot - 0.5 && l.b > bot + 0.5).map((l) => Math.round(bot - l.t));
   const cutTop = ls.filter((l) => l.t < top - 0.5 && l.b > top + 0.5).map((l) => Math.round(l.b - top));
   const over = q.scrollHeight - q.clientHeight;
   const ps = getComputedStyle(q, '::after'), pb = getComputedStyle(q, '::before');
-  const mark = { attr: q.dataset.fadeBottom ?? q.dataset.more ?? '', after: ps.content !== 'none' && ps.visibility !== 'hidden' ? ps.backgroundImage.slice(0, 40) : '', before: pb.content !== 'none' && pb.visibility !== 'hidden' ? pb.backgroundImage.slice(0, 40) : '' };
+  const mark = { attr: q.dataset.fadeBottom ?? q.dataset.more ?? '', after: ps.content !== 'none' && ps.visibility !== 'hidden' && ps.backgroundImage.startsWith('linear-gradient') ? ps.backgroundImage.slice(0, 40) : '', before: pb.content !== 'none' && pb.visibility !== 'hidden' && pb.backgroundImage.startsWith('linear-gradient') ? pb.backgroundImage.slice(0, 40) : '' /* R149: 그라데이션이 실제로 그려질 때만(무효 값이면 none) */ };
   const inVis = (e) => { if (!e || !e.getClientRects().length) return null; const r = e.getBoundingClientRect(); return r.top >= vt - 0.5 && r.bottom <= vb + 0.5; };
   const input = c.closest('.solo-play, .room')?.querySelector('[data-solo-input], [data-chat-input]');
   const hints = [...(c.querySelectorAll('.q-hint, .q-hints') ?? [])].filter((e) => e.getClientRects().length);
@@ -261,7 +278,9 @@ async function partQCut(ctx) {
           if (!kbOn) { geo.push(`| ${eng} | ${en} | ${scn} | ${lab} | ${g.cardTop} / ${g.cardBot} | ${g.h} | ${g.inputTop} |`); }
           n += 1;
           const marked = !!(g.mark.attr || g.mark.after || g.mark.before);
-          const ok = !g.cutBot.length && (g.over <= 1 || marked) && g.inputVis !== false && g.hintsVis !== false && g.page === 0;
+          // 걸친 줄(아래)은 "더 있다" 흐림(칸 바닥 sticky)이 덮어야 한다 · 넘치면 표시 · 입력칸 · 힌트 보임 · 화면 스크롤 0
+          const bottomFade = !!g.mark.after && g.mark.attr !== '' ? true : !!g.mark.after;
+          const ok = (!g.cutBot.length || bottomFade) && (g.over <= 1 || marked) && g.inputVis !== false && g.hintsVis !== false && g.page === 0;
           if (!ok) fail += 1;
           rows.push(`| ${eng} | ${en} | ${scn} | ${kbOn ? '뜸' : '없음'} | ${lab}(${text.length}자) | ${g.full}/${g.lines} · 칸 ${g.h}px · 줄 ${g.lh}px · ${g.fs} | ${g.cutBot.length ? `★ ${g.cutBot.join(',')}px 만 보임` : '없음'} | ${g.over > 1 ? `넘침 ${g.over}px · 표시 ${marked ? '있음' : '★ 없음'}` : '안 넘침'} | ${g.inputVis}/${g.hintsVis}/${g.fit} | ${g.page} | ${ok ? '통과' : '✗'} |`);
           if (kbOn && lab !== '짧음') await shot(S.P, sdir(ROOT), `qcut-${eng}-${en}-${scn}-${lab}`);
@@ -277,6 +296,63 @@ async function partQCut(ctx) {
   console.log(`[r149 qcut] ${T} 칸 ${n} 걸림 ${fail}`);
 }
 
+
+// D — 노래 화면 사파리 엔진의 가끔 나오는 화면 스크롤(R146 · R148 전체 훑기에서만 390×600~680) 재현율
+//   원래 훑기(R145 sweep 노래 · 터치 m360)와 같은 차례: 판 시작 → 2.5초 → 폭 360 높이 340→1080 → 폭 390 높이 340→720(20px · 한 칸 약 0.6초)
+//   R149_REP(기본 100)번 되풀이 · 걸린 칸마다 그 순간 상태(판 시작부터 걸린 시간 · 문제 번호 · 힌트 열림 · 카드 높이 · 맞춤 꼴 · 화면 아래로 넘친 요소)를 남긴다
+//   R149_REP_FRESH=1 이면 칸마다 새 창(같은 화면을 오래 다시 쓰는 것이 까닭인지 가르기)
+const SONG_STATE_JS = `JSON.stringify((() => { const se = document.scrollingElement; const room = document.querySelector('.room'); const card = document.querySelector('.question-card');
+  const over = [...document.querySelectorAll('body *')].filter((e) => { if (!e.getClientRects().length) return false; const r = e.getBoundingClientRect(); return r.bottom > innerHeight + 1 && getComputedStyle(e).position !== 'fixed'; }).slice(-4).map((e) => String(e.className).split(' ').slice(0, 2).join('.') + ':' + Math.round(e.getBoundingClientRect().bottom));
+  return { pageV: Math.max(0, se.scrollHeight - innerHeight), pageH: Math.max(0, se.scrollWidth - innerWidth), w: innerWidth, h: innerHeight, vv: Math.round(visualViewport.height),
+    t: Math.round(performance.now() - (window.__songT0 ?? 0)), q: document.querySelector('.q-progress, [data-q-index]')?.textContent?.trim().slice(0, 8) ?? '', hints: document.querySelectorAll('.q-hint.open').length,
+    cardH: card ? Math.round(card.getBoundingClientRect().height) : null, room: room?.className.replace(/\s+/g, ' ') ?? '', html: document.documentElement.className, state: room?.dataset.state, focus: document.activeElement?.tagName, cover: !!document.querySelector('.song-cover img')?.complete, over }; })())`;
+async function partSongRep(ctx) {
+  const { ROOT, sleep } = ctx;
+  const T = TAG();
+  const N = Number(process.env.R149_REP ?? 100);
+  const fresh = process.env.R149_REP_FRESH === '1';
+  const steps = [...Array.from({ length: 38 }, (_, i) => [360, 340 + i * 20]), ...Array.from({ length: 20 }, (_, i) => [390, 340 + i * 20])];
+  const rows = ['| 엔진 | 회 | 걸린 칸(크기 · 스크롤 · 시각 ms · 힌트 · 카드 · 맞춤 · 넘친 요소) | 무효 |', '|---|---|---|---|'];
+  const sum = {};
+  for (const eng of engines()) {
+    let hit = 0, runs = 0, cellsAll = 0, failCells = 0;
+    for (let i = 0; i < N; i += 1) {
+      let r = null;
+      const bad = [];
+      let invalid = 0;
+      try {
+        r = await rig(ctx, { kind: 'quiz', n: 3, engine: eng, env: 'm360', tag: `sr${i % 10}`, chat: 8, nicks: [longNick(), longNick(), longNick()], pNick: longNick() });
+        r.M.emit('lobby.updateSettings', { mode: 'song', questionCount: 5 });
+        await sleep(500);
+        r.M.emit('game.start', {});
+        await r.P.waitFor("document.querySelector('.question-card') !== null", 25000);
+        await r.P.evaluate('window.__songT0 = performance.now()');
+        await sleep(2500);
+        const k0 = await r.P.evaluate(SWEEP_KEY_JS);
+        for (const [w, h] of steps) {
+          await r.P.pw.setViewportSize({ width: w, height: h });
+          await sleep(280);
+          const k = await r.P.evaluate(SWEEP_KEY_JS);
+          if (k !== k0) { invalid += 1; continue; }
+          const s = JSON.parse(await r.P.evaluate(SONG_STATE_JS));
+          if (w !== 390 || h < 560) continue;
+          cellsAll += 1;
+          if (s.pageV > 0 || s.pageH > 0) { failCells += 1; bad.push(`${w}×${h} 스크롤 ${s.pageV}/${s.pageH} · ${s.t}ms · ${s.q} · 힌트 ${s.hints} · 카드 ${s.cardH} · ${s.room.match(/(kb-fit|squeeze2?|fit-[a-z-]+)/g)?.join(' ') ?? '-'} · ${s.html} · 초점 ${s.focus} · 넘침 ${s.over.join(',')}`); }
+        }
+        runs += 1;
+        if (bad.length) { hit += 1; await shot(r.P, sdir(ROOT), `songrep-${eng}-${i}`); }
+      } catch (e) { bad.push(`오류 ${String(e.message).split('\n')[0].slice(0, 80)}`); }
+      finally { await r?.close().catch(() => {}); }
+      if (bad.length || invalid) rows.push(`| ${eng} | ${i + 1} | ${bad.join(' / ') || '-'} | ${invalid} |`);
+      if (fresh) await closeAll().catch(() => {});
+    }
+    sum[eng] = `${eng}: 돈 회 ${runs}/${N} · 스크롤 난 회 ${hit} · 390×560~720 잰 칸 ${cellsAll} · 걸린 칸 ${failCells}`;
+    console.log(`[r149 songrep] ${T} ${sum[eng]}`);
+  }
+  rows.unshift(`R149 D 노래 훑기 되풀이(${T}${fresh ? ' · 회마다 새 브라우저' : ''}) — ${Object.values(sum).join(' · ')}`, '', '차례 = 원래 훑기(R145 sweep 노래 터치)와 같음: 판 시작 → 2.5초 → 폭 360 높이 340→1080 → 폭 390 높이 340→720(한 칸 약 0.6초). 걸린 칸만 적음.', '');
+  writeTable(tdir(ROOT), `${T}-songrep${fresh ? '-fresh' : ''}${process.env.R149_SUFFIX ?? ''}.md`, rows);
+}
+
 export async function r149Flow(ctx, partArg) {
   const parts = partArg.split(',');
   mkdirSync(tdir(ctx.ROOT), { recursive: true });
@@ -285,6 +361,7 @@ export async function r149Flow(ctx, partArg) {
     if (parts.includes('tapq')) await partTapQ(ctx);
     if (parts.includes('diag7')) await partDiag7(ctx);
     if (parts.includes('qcut')) await partQCut(ctx);
+    if (parts.includes('songrep')) await partSongRep(ctx);
   } finally {
     await closeAll();
   }

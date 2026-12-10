@@ -717,7 +717,8 @@ export default function Lobby({
       const se = document.scrollingElement ?? document.documentElement;
       room.style.removeProperty('--qs');
       room.style.removeProperty('--fit-art');
-      room.classList.remove('squeeze', 'squeeze2', 'fit-snug', 'fit-art-off');
+      room.style.removeProperty('--fit-card-max');
+      room.classList.remove('squeeze', 'squeeze2', 'fit-snug', 'fit-art-off', 'fit-card');
       if (!isMobileUi()) {
         room.dataset.qs = '1';
         return;
@@ -756,6 +757,15 @@ export default function Lobby({
       if (over() > 0) room.classList.add('squeeze');
       // ★ R075 (D-325 ③) — 그래도 넘치면(R040 C-4 m360 가장 긴 해설 #5700 16px · #5601 52px) 채팅 칸을 입력창 + 한 줄까지
       if (over() > 0) room.classList.add('squeeze2');
+      // ★★★ R149 덧(E-4 재다가 찾음 · 아이폰 SE 결과 화면 + "이번 판 문제" 펼침 = 화면 스크롤 62~68px) — 키보드 없는 휴대폰에서 그래도 넘치면
+      //   결과 · 방 대기 카드를 넘친 만큼 낮추고 카드 안 스크롤(맞춤 kb-fit 의 결과 · 방 대기 카드와 같은 길 — 화면 스크롤 0 · 문제 카드는 제 길이 따로 있다)
+      if (!kbFit && over() > 0) {
+        const c = room.querySelector<HTMLElement>('.center-main > :is(.result-card, .lobby-card)');
+        if (c) {
+          room.style.setProperty('--fit-card-max', `${Math.max(160, Math.floor(c.getBoundingClientRect().height - over()))}px`);
+          room.classList.add('fit-card');
+        }
+      }
       room.dataset.qs = String(qs);
       room.dataset.fitOver = String(Math.max(0, over()));
     };
@@ -786,7 +796,8 @@ export default function Lobby({
             raf = window.requestAnimationFrame(fit);
           })
         : null;
-    const card = room.querySelector('.center-main > .question-card');
+    // ★★★ R149 덧 — 결과 · 방 대기 카드도 지켜본다(옛: 문제 카드만 — 결과 화면의 "이번 판 문제" 목록이 늦게 오거나 펼쳐져 카드가 자라도 다시 맞추지 않아 화면이 스크롤됐다)
+    const card = room.querySelector('.center-main > :is(.question-card, .result-card, .lobby-card)');
     if (card && ro) ro.observe(card);
     return () => {
       window.removeEventListener('resize', onResize);
@@ -817,11 +828,13 @@ export default function Lobby({
     const room = roomRef.current;
     if (!log || !wrap || !room) return undefined;
     const clear = () => {
-      for (const k of ['height', 'flex', 'align-self', 'visibility', 'padding-top']) log.style.removeProperty(k);
+      for (const k of ['height', 'flex', 'margin-top', 'visibility', 'padding-top']) log.style.removeProperty(k);
       delete log.dataset.snap;
     };
     const snap = () => {
-      if (!room.classList.contains('kb-fit') || !isMobileUi() || getComputedStyle(wrap).display === 'none') {
+      // ★★★ R149 E-7 ① — 키보드 없는 휴대폰 맞춤의 마지막 단계(squeeze2 — "입력창 + 한 줄")도 같은 길: 노래 360×600(아이폰 SE)에서 기록 칸이 18px(줄 32px 의 반)로
+      //   반 줄만 보였다(360×640 은 35px — 1.1줄). 온 줄이 안 들어가면 0줄로 접고 입력칸만(docs/27 §1 "채팅 기록은 남는 만큼만")
+      if (!(room.classList.contains('kb-fit') || room.classList.contains('squeeze2')) || !isMobileUi() || getComputedStyle(wrap).display === 'none') {
         clear();
         return;
       }
@@ -843,7 +856,9 @@ export default function Lobby({
       const h = Math.ceil(pad + used);
       log.style.height = `${h}px`;
       log.style.flex = '0 0 auto';
-      log.style.alignSelf = 'flex-end';
+      // ★★★ R149 E-7 ② — 아래에 붙이기는 위 바깥 여백 auto(가로 flex 든 세로 flex 든 세로로 아래 끝) · 옛 align-self: flex-end 는 태블릿 가로의 기록 칸(세로 flex · R143)에서
+      //   가로 정렬이 되어 남는 자리(한 줄 미만)가 기록 칸 **아래**(입력칸 위)로 갔다 — 아이패드 미니 가로 + 키보드의 모든 게임에서 마지막 줄 ↔ 입력칸 29~32px(평소 6)
+      log.style.marginTop = 'auto';
       log.style.visibility = n === 0 ? 'hidden' : '';
       log.dataset.snap = String(n);
       pinToBottom();
