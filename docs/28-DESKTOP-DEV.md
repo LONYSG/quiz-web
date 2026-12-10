@@ -241,12 +241,23 @@ codex login
 codex exec --skip-git-repo-check "OK 라고 한 줄만 답해"
 ```
 
-- `codex login` 은 브라우저가 열리면 노트북에서 쓰는 것과 **같은 ChatGPT 계정**으로 로그인합니다. 로그인 파일(`%USERPROFILE%\.codexuth.json`)은 복사하거나 저장소에 넣지 않습니다.
+- `codex login` 은 브라우저가 열리면 노트북에서 쓰는 것과 **같은 ChatGPT 계정**으로 로그인합니다. 로그인 파일(`%USERPROFILE%\.codex\auth.json`)은 복사하거나 저장소에 넣지 않습니다.
 - 마지막 줄이 "OK" 를 돌려주면 끝입니다. 모델은 러너(`scripts/gpt-run.mjs --model astra`)가 정하므로 따로 설정하지 않아도 됩니다.
 - 러너는 일이 생기면 최소화된 새 창(`gpt-run.bat`)을 띄워 돌립니다 — 그 창은 닫지 않습니다.
 
 ## 데스크탑 일꾼 QuizAgent (R147 2부 · 2026-12-10 · docs/32 2-6)
 - `scripts/desktop-agent.ps1` — 로그인된 화면 세션에서 1분마다(로그온 때도): 상태(켜진 지 · 메모리 · 디스크 · WSL DB · Main/Gen/Verify 창 · events.log 끝 30줄 · gpt 줄)를 서버 PC 로 넣고, 관리 페이지가 쌓은 할 일(shutdown · restart · open/close Main|Gen|Verify — 그 밖은 버림)을 받아 실행 · 결과는 곧바로 한 번 더 보냄.
 - 등록: `powershell -File scripts\main-remote.ps1 -RegisterAgent`(따로 — `-Register` 도 끝에 같이 부른다). 12-10 이 PC 에 등록함.
-- 길: `tmp\main-remotegent.json` — 없으면 쉰다(지금). 실 서버로 = `{"mode":"ssh","host":"quizdojang-lan","user":"quizadmin","key":"C:\Users\pcj\.ssh\quiz_agent_ed25519"}`(이 일만 하는 열쇠 — 지금 데스크탑의 실서버 열쇠 quiz-desktop-to-server 는 쓰지 않는다 · 만드는 순서 docs/32 7절). 시험 = `{"mode":"local","dataDir":"tmp/r147/agent-data","dry":true}`.
-- 기록: `tmp\main-remotegent.log`. 시험 결과: `tmp/r147/agent-test.md`.
+- 길: `tmp\main-remote\agent.json` — 없으면 쉰다(지금). 실 서버로 = `{"mode":"ssh","host":"quizdojang-lan","user":"quizadmin","key":"C:\Users\pcj\.ssh\quiz_agent_ed25519"}`(이 일만 하는 열쇠 — 지금 데스크탑의 실서버 열쇠 quiz-desktop-to-server 는 쓰지 않는다 · 만드는 순서 docs/32 7절). 시험 = `{"mode":"local","dataDir":"tmp/r147/agent-data","dry":true}`.
+- 기록: `tmp\main-remote\agent.log`. 시험 결과: `tmp/r147/agent-test.md`.
+
+## 설계 이식 — 2026-12-10 (찬종 "설계도 데스크탑으로 · 모든 작업은 데스크탑에서만")
+- **설계 창**: `schtasks /run /tn QuizDesign` → `scripts/main-remote.ps1 -Window Design` 이 Windows Terminal 안에 `claude --model claude-fable-5-2 --name Design` 을 띄운다(고정 할 말 = 상태 메모 읽고 표 하나 · 다른 말은 `tmp\main-remote\prompt-Design.txt`). 닫기 `-Stop -Window Design` · 상태 `-Status`(네 창).
+- **작업 창은 Windows Terminal 로만**: 휴대용 판 `C:\Tools\WindowsTerminal`(LTSC 라 스토어 없음). 예전 콘솔(conhost)은 원격 데스크톱 접속 순간 0xc0000409 로 죽는다 — 12-10 13:29 시험: 예전 콘솔 창 둘만 오류 · Windows Terminal 창 둘은 멀쩡(창 크기 바꾸기 포함). 12-10 오전에는 스크립트의 경로 역슬래시가 빠져 예전 콘솔로 떨어지고 있었다(9356ed8b 로 고침).
+- **폰**: 데스크탑 `~/.claude/settings.json` 에 `remoteControlAtStartup` · `agentPushNotifEnabled` 를 켬(12-10 · 사본 `settings.json.bak-20261210`). 새로 뜨는 창부터 폰에 보인다. 처음 한 번은 화면에서 `/remote-control` 동의가 필요할 수 있다.
+- **QuizAgent 번쩍임**: 1분마다 파란 PowerShell 창이 번쩍이던 것 → `conhost.exe --headless powershell …` 로 등록(12-10).
+- **기억 폴더**: 기준 = 데스크탑 `C:\Users\PCJ\.claude\projects\C--work-quiz-web\memory`. 12-10 에 노트북 것을 통째로 복사함. `scripts/desktop-mem-sync.sh`(노트북 → 데스크탑)는 이제 쓰지 않는다 — 돌리면 데스크탑의 새 메모를 덮는다.
+- **개발용 DB**: 노트북 dev(활성 9,911 · G135 까지)를 12-10 에 떠서 `backups\quizweb_dev-20261210-133956.dump` 로 데스크탑에 둠 → 데스크탑 설계 창이 작업 창이 쉴 때 위 4번 순서로 붓는다(그 전까지 데스크탑 dev 는 12-05 사본).
+- **실 반영**: 데스크탑에서 `ssh quizdojang "sudo quizdojang-deploy <커밋>"` 이 된다(전용 열쇠 · sudo 확인 12-10). git push 는 화면 세션(설계 창)에서 그대로 된다.
+- **아직 노트북에 남은 것**: 영상(`C:\work\quiz-video` · ffmpeg) · `backups\` 옛 덤프 · 끝난 판의 올리지 않은 audit raw. **데스크탑 gpt(Codex)** 는 찬종이 윈도우 샌드박스 승인을 해야 돈다 — 노트북에서 부르던 길이 없어지므로 먼저 할 것.
+- 데스크탑이 꺼져 있을 때 켜기: 서버 PC 에서 `quiz-wake 74:56:3c:ca:6c:7e`(관리 페이지를 깔면 그 단추로).
