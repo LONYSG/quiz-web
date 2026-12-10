@@ -6,6 +6,7 @@ import { initTheme } from './theme.js';
 import { installPrefsSync } from './prefsSync.js';
 import { installUiMode } from './uiMode.js';
 import { installViewportFit } from './viewportFit.js';
+import { installChatFade } from './chatFade.js';
 import { installNoCopy } from './noCopy.js';
 import { installOffice } from './office.js';
 import { installWindowMotion } from './windowMotion.js';
@@ -20,6 +21,8 @@ initTheme();
 installUiMode();
 // ★★★ R146 — 키보드 열림 · 낮은 화면(보이는 영역 맞춤 한 길 — 방 · 혼자 하기가 같이 씀)
 installViewportFit();
+// ★★★ R148 2부 ② — 채팅 기록 칸 맨 위 "위로 더 있다" 가림(모든 .chat-log 같은 부품)
+installChatFade();
 // ★★ R050 — 질문 · 힌트 복사 막기 (전체 선택으로 복사할 때도 그 부분만 뺀다)
 installNoCopy();
 // ★ 소리는 첫 클릭·키 입력 뒤부터 (브라우저 자동재생 정책)

@@ -166,6 +166,9 @@ export default function Lobby({
   const [newBelow, setNewBelow] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const logRef = useRef<HTMLDivElement>(null);
+  // ★★★ R148 2부 — 휴대폰 캐치 [채팅] 아래 창: 열면 가장 새 글(맨 아래)부터 · 열린 동안 맨 아래에 있으면 새 글을 따라간다(올려 보는 중이면 그대로)
+  const drawLogRef = useRef<HTMLDivElement>(null);
+  const drawLogAtEnd = useRef(true);
   /** ★ 처음 받은 대화(스냅샷)는 반짝이지 않는다 — 들어오자마자 전부 반짝이면 이상하다 */
   const initialIds = useRef<Set<string> | null>(null);
   if (initialIds.current === null) initialIds.current = new Set(chat.map((m) => m.id));
@@ -197,6 +200,15 @@ export default function Lobby({
     }
     // ★ R138 N — 휴대폰 라이어의 설명 줄도 새 줄이다
   }, [chat, snapshot.liar?.says.length]);
+  // 캐치 [채팅] 아래 창 — 열 때 맨 아래 · 열린 동안 맨 아래에 있었으면 새 글을 따라감
+  useLayoutEffect(() => {
+    const el = drawLogRef.current;
+    if (!el) {
+      drawLogAtEnd.current = true;
+      return;
+    }
+    if (drawLogAtEnd.current) el.scrollTop = el.scrollHeight;
+  }, [chat, drawChatOpen]);
   useEffect(() => {
     const el = logRef.current;
     if (!el) return undefined;
@@ -1188,7 +1200,14 @@ export default function Lobby({
           )}
           {drawMobile && drawChatOpen && (
             <Sheet id="draw-chat" className="modal draw-chat-sheet" title="채팅" onClose={() => setDrawChatOpen(false)}>
-              <div className="chat-log draw-chat-log">
+              <div
+                className="chat-log draw-chat-log"
+                ref={drawLogRef}
+                onScroll={(e) => {
+                  const el = e.currentTarget;
+                  drawLogAtEnd.current = el.scrollHeight - el.scrollTop - el.clientHeight < 24;
+                }}
+              >
                 {chat.slice(-40).map((m) =>
                   m.system ? (
                     <p key={m.id} className="chat-system">

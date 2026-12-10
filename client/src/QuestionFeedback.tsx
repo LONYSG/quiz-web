@@ -32,6 +32,8 @@ function FeedbackRow({ item, open, onToggle }: { item: FeedbackItem; open: boole
   const mobile = useUiMode() === 'mobile';
   const full = item.full ?? item.text;
   const shown = open ? full : mobile ? headOf(full, MOBILE_HEAD) : item.text;
+  // ★★★ R148 2부 ③ — … 로 줄였을 때만 "누르면 전체" 표시(밑줄 점선 · 캐치 제시어와 같은 부품 .tap-more)
+  const cut = !open && shown !== full;
   return (
     <li className={`fb-row${open ? ' open' : ''}`} data-fb-question={item.questionId}>
       <div className="fb-row-head">
@@ -39,7 +41,7 @@ function FeedbackRow({ item, open, onToggle }: { item: FeedbackItem; open: boole
         <span className="fb-no mono">{item.index}</span>
         <button type="button" className="fb-q" aria-expanded={open} onClick={onToggle}>
           {/* ★ 질문은 복사 막기 그대로(R050) */}
-          <span className="fb-text no-copy" data-wrap-ok={open || undefined}><PictureText text={shown} /></span>
+          <span className={cut ? 'fb-text no-copy tap-more' : 'fb-text no-copy'} data-wrap-ok={open || undefined} data-tap-more={cut ? '1' : undefined}><PictureText text={shown} /></span>
           {(open || !mobile) && (
             <span className="fb-answer dim">
               정답 <strong>{item.answer}</strong>

@@ -188,3 +188,4 @@ ssh quizdojang "sudo -u quizadmin bash -c 'set -a; . /etc/quizdojang/admin.env; 
 - 닫기 시험: `main-remote.ps1 -Stop -Window <창> -Probe` 는 `state-Probe<창>.json` 만 본다(예전에는 -Probe 를 보지 않아 시험 일꾼의 close 가 진짜 창을 닫을 수 있었다).
 - 시험 창 예약 작업 `QuizProbe<창>`(시험이 등록 · 끝나면 지움) — 진짜 `Quiz<창>` 으로 시험하지 않는다.
 - ★ 이 PC 의 작업 창(Main · Gen · Verify · Design · 시험 창)은 **Windows Terminal 프로세스 하나**가 다 들고 있다(`-w new` 여도 프로세스는 하나 — 12-10 16:20 잰 것: WindowsTerminal.exe 1개 아래 OpenConsole 둘). 그 프로세스가 끝나면 떠 있던 창이 모두 함께 꺼진다 — 작업 창 · 시험에서 `WindowsTerminal` 을 이름으로 죽이지 않는다.
+- ★ 보내기(R148 끝 · 12-10 23:06 잰 것): PowerShell 5 는 바깥 프로그램으로 파이프할 때 글 앞에 BOM 을 붙인다 → 실 서버 받는 쪽(287b2a45)이 "JSON 아님"(65)으로 거절했고, 예전 일꾼은 종료 코드를 안 봐서 조용히 지나갔다. 이제 일꾼은 보낼 글을 BOM 없는 파일로 써서 표준 입력으로 넘기고(Start-Process -RedirectStandardInput) 종료 코드를 본다(실패는 agent.log "보내기 실패"). 받는 쪽이 R148 앞(64KB 한도)이라 "너무 큼"이면 상태 · 결과만(R147 꼴) 다시 보낸다 — R148 을 실 서버에 깔면 본문까지 간다.

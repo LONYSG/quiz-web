@@ -286,9 +286,13 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
   // ★★★ R147 A (찬종 12-09 고름) — 휴대폰 + 키보드가 떠 있는 동안도 같은 부품 · 같은 꼴: 힌트를 머리 줄 안 한 줄로(그림판이 그 높이를 쓴다) ·
   //   새 채팅 말풍선은 그림판 위가 아니라 입력칸 바로 위 한 줄(Lobby — data-draw-kbline). 키보드를 내리면 지금 꼴 그대로.
   const phoneKb = form === 'phone' && kbOpen;
-  const hintInHead = (tabLand && kbOpen) || phoneKb;
   // ★★★ R146 A6 — 낮은 화면(키보드 없이 높이 600 아래 — 1280×720 의 브라우저 150% = 853×480 등)은 그림판이 작아(336) 말풍선 넷이 그림을 가렸다 → 둘만
   const vfitLow = useViewportFit().low;
+  // ★★★ R148 2부 ① — 키보드 없이 낮은 휴대폰(360×360 ~ 390×400 · 화면 나누기 등)도 키보드 때와 같은 머리 줄 꼴(힌트 한 칸):
+  //   힌트 띠가 따로 한 줄을 먹어 그리는 사람 힌트 단추가 머리 줄과 겹치고(34×11 · 55×13) 맞히는 사람 [n글자…] 단추가 5~7px 잘렸다(R147 못 한 것 1).
+  //   판정은 viewportFit 한 길(low)로 — 따로 된 높이 판정을 만들지 않는다.
+  const phoneHead = phoneKb || (form === 'phone' && vfitLow);
+  const hintInHead = (tabLand && kbOpen) || phoneHead;
   // ★★★ R146 C (찬종 12-08 · docs/27 §1 — D-325 의 하나뿐인 예외) — 태블릿 가로 + 키보드가 뜬 동안 **그리는 사람**이 그림판 · 도구 줄을 건드리면
   //   채팅 입력칸의 초점을 풀어 키보드를 내린다(그림판 101 → 373). 채팅을 치려면 입력칸을 다시 누르면 된다(그림은 그대로).
   //   그림판: 닿은 그 획은 **그리지 않는다** — 키보드가 내려가며 그림판이 커지는 동안 좌표(toLogical = 그 순간 그림판 상자)가 바뀌어 선이 엉뚱한 자리로 튄다(R146 C 표).
@@ -317,7 +321,9 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
       const h = el.clientHeight - padY - others - minGap * (kids.length + 2);
       const w = el.clientWidth - padX;
       // ★★★ R143 D — 키보드가 뜬 태블릿 가로(보이는 높이 214)에서는 120 바닥이 도구 줄을 카드 밖으로 밀었다 → 키보드가 뜬 동안 바닥 48(머리 줄 · 도구 줄 · 입력칸이 먼저)
-      const floor = document.documentElement.classList.contains('kb-open') ? 48 : 120;
+      //   ★★★ R148 2부 ① — 키보드 없이 낮은 휴대폰(html.vh-low — 360×360 등)도 같은 바닥 48(웹킷 360×360 그리는 사람 도구 줄이 카드 밖 2px)
+      const rootCl = document.documentElement.classList;
+      const floor = rootCl.contains('kb-open') || rootCl.contains('vh-low') ? 48 : 120;
       const s = Math.max(floor, Math.floor(Math.min(w, h)));
       setSide((old) => (old === s ? old : s));
     };
@@ -615,6 +621,21 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
   const [hintOpen, setHintOpen] = usePopup('draw-hint');
   const [giveOpen, setGiveOpen] = usePopup('draw-hint-give');
   const [kwFullOpen, setKwFullOpen] = usePopup('draw-kw-full');
+  // ★★★ R148 2부 ③ — 제시어가 … 로 줄었을 때만 누를 수 있다는 표시(밑줄 점선 .tap-more) — 글자를 더 줄이지 않는다 · 칸 폭이 바뀔 때마다 다시 잰다
+  const kwRef = useRef<HTMLElement>(null);
+  const [kwCut, setKwCut] = useState(false);
+  useEffect(() => {
+    const el = kwRef.current;
+    if (!el) {
+      setKwCut(false);
+      return;
+    }
+    const m = () => setKwCut(el.scrollWidth > el.clientWidth + 1);
+    m();
+    const ro = new ResizeObserver(m);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [view.keyword, view.amDrawer, view.phase]);
 
   // ── 알림: 차례(내 차례 크게 · 남 작게) · 제시어 바꿈(맞히는 사람) · 효과음
   const sinceStart = serverNow() - view.phaseStartedAt;
@@ -860,8 +881,10 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
         <span className="draw-reroll-slot ghost" aria-hidden="true" />
         {/* ★★★ R147 F — 제시어는 머리 줄 한 줄: 들어가는 만큼 보이고 넘치면 … · 잘렸을 때만 누르면 전체(아래 창) */}
         <strong
-          className={`draw-keyword kw-${kwSize}`}
+          ref={kwRef}
+          className={`draw-keyword kw-${kwSize}${kwCut ? ' tap-more' : ''}`}
           data-draw-keyword
+          data-tap-more={kwCut ? '1' : undefined}
           onClick={(e) => {
             const el = e.currentTarget;
             if (el.scrollWidth > el.clientWidth + 1) setKwFullOpen(true);
@@ -897,7 +920,7 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
   const shortHint = (compact && letterN > 8) || (hintInHead && !!boxSrc);
   const hintBand = (
     <div className={['draw-hintband', view.amDrawer && view.phase === 'draw' ? 'giver' : '', hintInHead ? 'inhead' : ''].filter(Boolean).join(' ')} data-draw-hintband={hintInHead ? 'head' : ''} data-draw-hints={DRAW_HINT_KINDS.filter((k) => view.hints[k]).join(',')}>
-      {view.amDrawer && view.phase === 'draw' && phoneKb ? (
+      {view.amDrawer && view.phase === 'draw' && phoneHead ? (
         // ★★★ R147 A ③ — 휴대폰 + 키보드: 힌트 주기 단추 셋을 머리 줄 안 한 단추로(누르면 같은 단추 셋이 든 아래 창 — 그림판이 그 줄 높이를 쓴다)
         <button type="button" className="draw-hint-more draw-hint-give" data-draw-hint-give={view.hintsLeft.length} disabled={view.hintsLeft.length === 0} onClick={() => setGiveOpen(true)}>
           <Icon icon={Lightbulb} /> <b>힌트</b>
@@ -914,10 +937,10 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
             </button>
           );
         })
-      ) : phoneKb && !boxSrc && !topicChip ? (
+      ) : phoneHead && !boxSrc && !topicChip ? (
         // ★★★ R147 A ① — 힌트가 없으면 자리만(힌트가 오면 그 자리에 — 머리 줄이 튀지 않게)
         <span className="draw-hint-slot" data-draw-hint-none aria-hidden="true" />
-      ) : phoneKb && boxSrc ? (
+      ) : phoneHead && boxSrc ? (
         // ★★★ R147 A ① — 휴대폰 머리 줄은 좁다 → 한 단추만(주제 · 칸 · 초성 전부는 누르면 힌트 창)
         <button type="button" className="draw-hint-more" data-draw-hint-more onClick={() => setHintOpen(true)}>
           <b>{letterN}글자</b> {initials && <span className="draw-hint-ini">{boxChars.filter((c) => c !== ' ').join('')}</span>}
@@ -1134,7 +1157,7 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
           </button>
         </Sheet>
       )}
-      {phoneKb && giveOpen && view.amDrawer && view.phase === 'draw' && (
+      {phoneHead && giveOpen && view.amDrawer && view.phase === 'draw' && (
         <Sheet id="draw-hint-give" className="modal draw-hint-sheet" title="힌트 주기" onClose={() => setGiveOpen(false)} data={{ drawHintGive: '1' }}>
           <div className="draw-hintband giver" data-draw-hints={DRAW_HINT_KINDS.filter((k) => view.hints[k]).join(',')}>
             {DRAW_HINT_KINDS.map((k) => {

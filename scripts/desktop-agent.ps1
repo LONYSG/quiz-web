@@ -114,22 +114,45 @@ $resultsJson = '[]'
 if (Test-Path $resFile) { $t = (Get-Content $resFile -Raw -Encoding UTF8).Trim(); if ($t.StartsWith('[')) { $resultsJson = $t } elseif ($t.StartsWith('{')) { $resultsJson = "[$t]" } }
 $msg = '{"status":' + ($status | ConvertTo-Json -Depth 6 -Compress) + ',"work":' + $workJson + ',"bodies":' + $bodiesJson + ',"results":' + $resultsJson + '}'
 
-# ── 보내고 받기(한글이 ? 로 깨지지 않게 파이프 · 출력 모두 UTF-8)
+# ── 보내고 받기
+#   ★ R148 끝(12-10 23:06 잰 것): PowerShell 5 는 글을 바깥 프로그램으로 파이프할 때 맨 앞에 BOM(EF BB BF)을 붙인다($OutputEncoding 을 BOM 없는 UTF-8 로 둬도)
+#     → 실 서버의 받는 쪽(287b2a45 — BOM 을 떼지 않음)이 "JSON 아님"(종료 코드 65)으로 거절했다. 예전 일꾼은 종료 코드를 보지 않아 조용히 지나갔다.
+#     → 파이프를 쓰지 않는다: 보낼 글을 BOM 없는 UTF-8 파일로 쓰고 그 파일을 표준 입력으로(Start-Process -RedirectStandardInput) — 받는 글도 파일로.
 $out = ''
+$inF = Join-Path $wdir 'agent-send.tmp'; $outF = Join-Path $wdir 'agent-recv.tmp'; $errF = Join-Path $wdir 'agent-err.tmp'
 try {
+  [IO.File]::WriteAllText($inF, $msg, [Text.UTF8Encoding]::new($false))
   if ($cfg.mode -eq 'local') {
     $env:ADMIN_DATA_DIR = (Join-Path $repo $cfg.dataDir)
-    $out = ($msg | & node (Join-Path $repo 'admin\dist\agentRecv.js') | Out-String).Trim()
+    $exe = (Get-Command node).Source
+    $argv = @('"' + (Join-Path $repo 'admin\dist\agentRecv.js') + '"')
   } else {
-    $out = ($msg | & ssh.exe -i $cfg.key -o BatchMode=yes -o ConnectTimeout=10 "$($cfg.user)@$($cfg.host)" | Out-String).Trim()
+    $exe = (Get-Command ssh.exe).Source
+    $argv = @('-T', '-i', ('"' + $cfg.key + '"'), '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=10', "$($cfg.user)@$($cfg.host)")
   }
-  if ($LASTEXITCODE -ne 0) { throw "받는 쪽 종료 코드 $LASTEXITCODE" }
+  $send = {
+    $p = Start-Process -FilePath $exe -ArgumentList $argv -RedirectStandardInput $inF -RedirectStandardOutput $outF -RedirectStandardError $errF -NoNewWindow -Wait -PassThru
+    $e = ''; if (Test-Path $errF) { $e = ([IO.File]::ReadAllText($errF)).Trim() -replace '\s+', ' ' }
+    @{ code = $p.ExitCode; out = ([IO.File]::ReadAllText($outF, [Text.UTF8Encoding]::new($false))).Trim(); err = $e }
+  }
+  $r = & $send
+  # 실 서버가 아직 R148 앞(받는 쪽 한도 64KB · work · bodies 모름)이면 "너무 큼" → 상태 · 결과만(옛 꼴) 다시 보낸다 — 실 반영 전에도 관리 페이지의 데스크탑 상태가 멈추지 않게
+  if ($r.code -ne 0 -and $r.err -match '너무 큼') {
+    $bodiesJson = 'null'
+    $msg = '{"status":' + ($status | ConvertTo-Json -Depth 6 -Compress) + ',"results":' + $resultsJson + '}'
+    [IO.File]::WriteAllText($inF, $msg, [Text.UTF8Encoding]::new($false))
+    $r = & $send
+  }
+  $out = $r.out
+  if ($r.code -ne 0) { throw "받는 쪽 종료 코드 $($r.code) $($r.err.Substring(0, [Math]::Min(120, $r.err.Length)))" }
   if (Test-Path $resFile) { Remove-Item $resFile -Force }
   # 본문을 보냈으면 그제야 "보냈다" 표시(보내다 실패하면 다음 번에 다시 보낸다)
   if ($bodiesJson -ne 'null' -and $workJson -match '"bodiesHash":"([0-9a-f]{1,16})"') { & node (Join-Path $repo 'scripts\agent-collect.mjs') --sent $Matches[1] | Out-Null }
 } catch {
   Log "보내기 실패: $($_.Exception.Message)"
   return
+} finally {
+  foreach ($f in @($inF, $outF, $errF)) { if (Test-Path $f) { Remove-Item $f -Force -ErrorAction SilentlyContinue } }
 }
 $jobs = @(); if ($out -and $out -ne '[]') { try { $jobs = @(($out | ConvertFrom-Json) | Where-Object { $_ -and $_.id }) } catch { Log "받은 것이 JSON 아님: $($out.Substring(0, [Math]::Min(80, $out.Length)))"; $jobs = @() } }
 
