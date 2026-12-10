@@ -6,7 +6,14 @@ import { describe, expect, it } from 'vitest';
 import { COMMANDS, fakeCalls, makeRunner, sudoersLines } from './commands.js';
 import { redact } from './audit.js';
 import { lockMs, passwordProblem } from './auth.js';
-import { receive } from './agentRecv.js';
+import { createDecipheriv, createECDH, createHmac, createPublicKey, randomBytes, verify as cryptoVerify } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import { readBodies, receive } from './agentRecv.js';
+import { END_RE, feedOf, windowView } from './work.js';
+import { cleanSettings, DEFAULT_SETTINGS, detect, isQuiet } from './alerts.js';
+import { b64u, encrypt, makeVapidKeys, subProblem, unb64u, vapidHeader } from './push.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 import { DESKTOP_JOBS, readJobs, writeJobs } from './routes/ops.js';
 import { cookieHeader } from './app.js';
 import { internalAllowed } from '../../server/src/security/internalGate.js';
@@ -116,12 +123,171 @@ describe('데스크탑 끌어가기 — 받는 쪽', () => {
     expect(r2.out).toEqual([]);
     expect(readJobs(dir).find((j) => j.id === 'a')!.state).toBe('done');
   });
-  it('64KB 넘음 · JSON 아님 · 배열 거절', () => {
+  it('6MB 넘음 · JSON 아님 · 배열 거절(R148 — 보고 본문이 같이 와서 한도를 넓힘)', () => {
     const dir = mkdtempSync(path.join(os.tmpdir(), 'qa-'));
-    expect(receive(dir, 'x'.repeat(70_000)).problem).toBeTruthy();
+    expect(receive(dir, 'x'.repeat(6 * 1024 * 1024 + 1)).problem).toBeTruthy();
     expect(receive(dir, '{nope').problem).toBeTruthy();
     expect(receive(dir, '[]').problem).toBeTruthy();
     writeFileSync(path.join(dir, 'x'), '');
   });
-  it('할 일 이름은 여덟 개뿐', () => expect([...DESKTOP_JOBS].sort()).toEqual(['close Gen', 'close Main', 'close Verify', 'open Gen', 'open Main', 'open Verify', 'restart', 'shutdown']));
+  it('맨 앞 BOM 한두 개를 떼고 읽는다(PowerShell 5 파이프 — R148 에서 잰 것)', () => {
+    const dir = mkdtempSync(path.join(os.tmpdir(), 'qa-'));
+    expect(receive(dir, '﻿{"status":{"a":1}}').problem).toBeNull();
+    expect(receive(dir, '﻿﻿{"status":{"a":1}}').problem).toBeNull();
+  });
+  it('할 일 파일의 깨진 줄(null · 글자 · id 없음)은 버리고 나머지는 넘긴다(R148 — null 한 줄에 받는 쪽이 죽었음)', () => {
+    const dir = mkdtempSync(path.join(os.tmpdir(), 'qa-'));
+    writeFileSync(
+      path.join(dir, 'desktop-jobs.json'),
+      JSON.stringify([null, 'x', { name: 'open Main' }, { id: 'k', name: 'open Main', at: '', state: 'queued' }]),
+    );
+    const r = receive(dir, '{"status":{}}');
+    expect(r.problem).toBeNull();
+    expect(r.out).toEqual([{ id: 'k', name: 'open Main' }]);
+  });
+  it('할 일 이름은 열셋뿐(R148 — 설계 창 · 이어 하기) · 일꾼(desktop-agent.ps1)과 같은 목록', () => {
+    const want = ['close Design', 'close Gen', 'close Main', 'close Verify', 'open Design', 'open Gen', 'open Gen resume', 'open Main', 'open Main resume', 'open Verify', 'open Verify resume', 'restart', 'shutdown'];
+    expect([...DESKTOP_JOBS].sort()).toEqual(want);
+    // 일꾼 쪽 목록은 PowerShell 이 만든다 — 같은 규칙(네 창 open/close · 셋 resume · 전원 둘)인지 글자로 본다
+    const ps = readFileSync(path.join(__dirname, '..', '..', 'scripts', 'desktop-agent.ps1'), 'utf8');
+    expect(ps).toContain("$ALL = @('Main', 'Gen', 'Verify', 'Design')");
+    expect(ps).toContain("$KNOWN = @('shutdown', 'restart') + ($ALL | ForEach-Object { \"open $_\" }) + ($ALL | ForEach-Object { \"close $_\" }) + (@('Main', 'Gen', 'Verify') | ForEach-Object { \"open $_ resume\" })");
+  });
+  it('작업 상태 · 본문(R148): status 와 work 를 한 파일에 · 본문은 따로 · 이름 거름', () => {
+    const dir = mkdtempSync(path.join(os.tmpdir(), 'qa-'));
+    const r = receive(dir, JSON.stringify({ status: { windows: [] }, work: { repo: { ahead: 1 } }, bodies: { hash: 'h', reports: { R148: '본문', '../etc/passwd': 'x', 'R1<script>': 'y' }, todo: '## 00.' } }));
+    expect(r.problem).toBeNull();
+    expect(JSON.parse(readFileSync(path.join(dir, 'desktop-status.json'), 'utf8')).work).toEqual({ repo: { ahead: 1 } });
+    const b = readBodies(dir)!;
+    expect(Object.keys(b.reports)).toEqual(['R148']);
+    expect(b.todo).toBe('## 00.');
+  });
 });
+
+describe('R148 작업 화면 — 창 상태 · 기록', () => {
+  const ev = (w: string, t: string, at = '2026-12-10T10:00:00') => `${at} [${w}] ${t}`;
+  it('도는 중 / 기다리는 중 / 사용량 한도 / 끝남 / 꺼짐 / 안 떠 있음', () => {
+    const events = [
+      ev('Main', '시작 · 세션 a · 커밋 abc R148'),
+      ev('Main', '말 받음 · 진행'),
+      ev('Gen', '멈춤 · 커밋 d1 G136 싣기 · 안 올린 커밋 0 · 커밋 안 한 파일 0 · 마지막 말: 질문이 있어요'),
+      ev('Verify', "멈춤 · 커밋 d2 x · 안 올린 커밋 0 · 커밋 안 한 파일 0 · 마지막 말: You've hit your usage limit · resets 3pm"),
+      ev('Design', '멈춤 · 커밋 d3 G136 새 카드 싣기 · 안 올린 커밋 0 · 커밋 안 한 파일 0 · 마지막 말: G136 끝 — 실 207장'),
+    ];
+    const v = (n: string, alive: boolean, since?: string) => windowView({ name: n, alive, since }, n, events, null, null);
+    expect(v('Main', true).state).toBe('running');
+    expect(v('Gen', true).state).toBe('waiting');
+    expect(v('Verify', true).state).toBe('limit');
+    expect(v('Design', false, '2026-12-10T09:00:00Z').state).toBe('ended');
+    expect(v('Design', false, '2026-12-10T09:00:00Z').word).toBe('끝남 — G136 새 카드 싣기');
+    expect(v('Gen', false, '2026-12-10T09:00:00Z').state).toBe('off');
+    expect(v('Gen', false).state).toBe('never');
+  });
+  it('기록 → 사람 말: 기계 글 접음 · 커밋은 저장소 전체에서 바뀐 때 한 번 · 단계 · 끝 · gpt 끝', () => {
+    const f = feedOf(
+      [
+        ev('Main', '멈춤 · 커밋 aaa1 첫 · 안 올린 커밋 0 · 커밋 안 한 파일 0 · 마지막 말: 하나', '2026-12-10T10:00:00'),
+        ev('Gen', '멈춤 · 커밋 aaa1 첫 · 안 올린 커밋 0 · 커밋 안 한 파일 0 · 마지막 말: 둘', '2026-12-10T10:01:00'),
+        ev('Main', '말 받음 · <task-notification> <task-id>x</task-id>', '2026-12-10T10:02:00'),
+        ev('Main', '단계 3 / 8 작업 화면 보는 것 · R148', '2026-12-10T10:03:00'),
+        ev('Main', '멈춤 · 커밋 bbb2 R148 1부 · 안 올린 커밋 0 · 커밋 안 한 파일 0 · 마지막 말: R148 1부 끝 — bbb2', '2026-12-10T10:04:00'),
+      ],
+      [{ id: 'j', label: '고침-19', state: 'done', startedAt: '2026-12-10 10:00:00', endedAt: '2026-12-10 10:05:00', min: '2.4', last: '42장' }],
+    );
+    expect(f[0]!.who).toBe('Gpt');
+    expect(f.filter((x) => x.kind === 'commit').map((x) => x.text)).toEqual(['커밋 bbb2 R148 1부']);
+    expect(f.find((x) => x.machine)?.text).toBe('배경 일 알림(접음)');
+    expect(f.find((x) => x.kind === 'stage')?.text).toBe('단계 3 / 8 작업 화면 보는 것 · R148');
+    expect(f.find((x) => x.kind === 'end')?.text.startsWith('R148 1부 끝')).toBe(true);
+    expect(END_RE.test('R148 1부 끝 점검 시작')).toBe(false);
+  });
+});
+
+describe('R148 알림 판단', () => {
+  const now = new Date('2026-12-10T03:00:00Z'); // 서울 12:00
+  const desk = (windows: { name: string; alive: boolean; since?: string }[], events: string[], at = now) => ({ at: at.toISOString(), data: { windows, events }, work: null });
+  it('처음은 조용히 · 판 끝 한 번 · 창 꺼짐(끝남과 가름) · 한도 걸림/풀림 · 소식 없음 · 서버 두 번 잇따라', () => {
+    const W = (alive: boolean) => [{ name: 'Main', alive, since: '2026-12-10T01:00:00Z' }];
+    const a0 = detect(null, { now, desk: desk(W(true), []), healthy: true });
+    expect(a0.alerts).toEqual([]);
+    const t1 = new Date(now.getTime() + 30_000);
+    const a1 = detect(a0.next, { now: t1, desk: desk(W(true), ['2026-12-10T12:00:20 [Main] 멈춤 · 커밋 c R148 · 안 올린 커밋 0 · 커밋 안 한 파일 0 · 마지막 말: R148 1부 끝 — c'], t1), healthy: true });
+    expect(a1.alerts.map((a) => a.key)).toEqual(['end:R148 1부']);
+    const t2 = new Date(t1.getTime() + 30_000);
+    const a2 = detect(a1.next, { now: t2, desk: desk(W(false), ['2026-12-10T12:00:20 [Main] 멈춤 · 커밋 c R148 · 안 올린 커밋 0 · 커밋 안 한 파일 0 · 마지막 말: R148 1부 끝 — c'], t2), healthy: true });
+    expect(a2.alerts.filter((a) => a.kind === 'gone')).toEqual([]); // 끝나서 닫힌 창은 "꺼짐" 이 아니다
+    const b1 = detect(a0.next, { now: t1, desk: desk(W(false), [], t1), healthy: true });
+    expect(b1.alerts.map((a) => a.kind)).toEqual(['gone']);
+    const lim = ["2026-12-10T12:00:20 [Main] 멈춤 · 커밋 c x · 안 올린 커밋 0 · 커밋 안 한 파일 0 · 마지막 말: You've hit your usage limit"];
+    const c1 = detect(a0.next, { now: t1, desk: desk(W(true), lim, t1), healthy: true });
+    expect(c1.alerts.map((a) => a.kind)).toEqual(['limit']);
+    const c2 = detect(c1.next, { now: t2, desk: desk(W(true), [...lim, '2026-12-10T12:00:50 [Main] 말 받음 · 계속'], t2), healthy: true });
+    expect(c2.alerts.map((a) => a.kind)).toEqual(['unlimit']);
+    const t5 = new Date(now.getTime() + 5 * 60_000);
+    const d1 = detect(a0.next, { now: t5, desk: desk(W(true), [], now), healthy: true });
+    expect(d1.alerts.map((a) => a.kind)).toEqual(['silent']);
+    const s1 = detect(a0.next, { now: t1, desk: desk(W(true), [], t1), healthy: false });
+    expect(s1.alerts).toEqual([]);
+    const s2 = detect(s1.next, { now: t2, desk: desk(W(true), [], t2), healthy: false });
+    expect(s2.alerts.map((a) => a.kind)).toEqual(['server']);
+    const s3 = detect(s2.next, { now: t5, desk: desk(W(true), [], t5), healthy: true });
+    expect(s3.alerts.map((a) => a.kind)).toEqual(['serverup']);
+    for (const r of [a1, b1, c1, c2, d1, s2, s3]) for (const a of r.alerts) expect(a.url).toMatch(/^\/[A-Za-z0-9/_?=&#.-]*$/);
+  });
+  it('조용한 시간(서울 · 밤을 넘는 구간)', () => {
+    const s = { ...DEFAULT_SETTINGS, quiet: { on: true, from: '23:00', to: '07:00' } };
+    expect(isQuiet(s, new Date('2026-12-10T15:30:00Z'))).toBe(true); // 00:30
+    expect(isQuiet(s, new Date('2026-12-10T03:00:00Z'))).toBe(false); // 12:00
+    expect(cleanSettings({ kinds: {}, quiet: { on: true, from: '25:00', to: '07:00' } })).toBeNull();
+  });
+});
+
+describe('R148 웹 푸시', () => {
+  it('구독 주소: https + 알려진 푸시 서비스만', () => {
+    const k = { p256dh: Buffer.concat([Buffer.from([4]), Buffer.alloc(64, 1)]).toString('base64url'), auth: Buffer.alloc(16, 2).toString('base64url') };
+    expect(subProblem({ endpoint: 'https://fcm.googleapis.com/fcm/send/abc', ...k })).toBeNull();
+    expect(subProblem({ endpoint: 'https://web.push.apple.com/QW', ...k })).toBeNull();
+    expect(subProblem({ endpoint: 'http://fcm.googleapis.com/x', ...k })).toBeTruthy();
+    expect(subProblem({ endpoint: 'https://evil.example/fcm.googleapis.com', ...k })).toBeTruthy();
+    expect(subProblem({ endpoint: 'https://fcm.googleapis.com:8443/x', ...k })).toBeTruthy();
+    expect(subProblem({ endpoint: 'https://127.0.0.1/x', ...k })).toBeTruthy();
+    expect(subProblem({ endpoint: 'http://127.0.0.1:4199/x', ...k }, ['127.0.0.1:4199'])).toBeNull();
+    expect(subProblem({ endpoint: 'https://fcm.googleapis.com/x', p256dh: 'AAAA', auth: k.auth })).toBeTruthy();
+  });
+  it('내용 암호(RFC 8291) — 받는 쪽 열쇠로 풀면 그대로 · VAPID 서명이 공개 열쇠로 맞음', () => {
+    const ua = createECDH('prime256v1');
+    ua.generateKeys();
+    const auth = randomBytes(16);
+    const sub = { endpoint: 'https://fcm.googleapis.com/x', p256dh: b64u(ua.getPublicKey()), auth: b64u(auth) };
+    const msg = JSON.stringify({ title: '퀴즈도장 관리', body: 'MAIN — R148 1부 끝' });
+    const enc = encrypt(Buffer.from(msg), sub);
+    expect(decryptForTest(enc, ua, auth).toString()).toBe(msg);
+    const v = makeVapidKeys();
+    const h = vapidHeader(sub.endpoint, v.publicKey, v.privateKey, 'mailto:a@b.c');
+    const t = /t=([^,]+), k=(.+)$/.exec(h)!;
+    const [hd, bd, sg] = t[1]!.split('.');
+    expect(JSON.parse(Buffer.from(bd!, 'base64url').toString()).aud).toBe('https://fcm.googleapis.com');
+    const pub = unb64u(v.publicKey);
+    const key = createPublicKey({ key: { kty: 'EC', crv: 'P-256', x: b64u(pub.subarray(1, 33)), y: b64u(pub.subarray(33)) }, format: 'jwk' });
+    expect(cryptoVerify('sha256', Buffer.from(`${hd}.${bd}`), { key, dsaEncoding: 'ieee-p1363' }, Buffer.from(sg!, 'base64url'))).toBe(true);
+  });
+});
+
+/** 시험용 받는 쪽(브라우저가 하는 일) — RFC 8291 풀기 */
+export function decryptForTest(body: Buffer, ua: ReturnType<typeof createECDH>, auth: Buffer): Buffer {
+  const salt = body.subarray(0, 16);
+  const idlen = body[20]!;
+  const asPub = body.subarray(21, 21 + idlen);
+  const ct = body.subarray(21 + idlen);
+  const hm = (k: Buffer, d: Buffer) => createHmac('sha256', k).update(d).digest();
+  const shared = ua.computeSecret(asPub);
+  const ikm = hm(hm(auth, shared), Buffer.concat([Buffer.from('WebPush: info\0'), ua.getPublicKey(), asPub, Buffer.from([1])]));
+  const prk = hm(salt, ikm);
+  const cek = hm(prk, Buffer.from('Content-Encoding: aes128gcm\0\x01', 'binary')).subarray(0, 16);
+  const nonce = hm(prk, Buffer.from('Content-Encoding: nonce\0\x01', 'binary')).subarray(0, 12);
+  const d = createDecipheriv('aes-128-gcm', cek, nonce);
+  d.setAuthTag(ct.subarray(ct.length - 16));
+  const out = Buffer.concat([d.update(ct.subarray(0, ct.length - 16)), d.final()]);
+  expect(out[out.length - 1]).toBe(2);
+  return out.subarray(0, out.length - 1);
+}

@@ -1,34 +1,66 @@
 ﻿# =============================================================================
-# ★★★ R147 2부 2-6 — 데스크탑 일꾼(QuizAgent · 로그인된 화면 세션 · 1분마다) — docs/32 · docs/28
+# ★★★ R147 2부 2-6 · ★ R148 1부 B · C — 데스크탑 일꾼(QuizAgent · 로그인된 화면 세션 · 1분마다) — docs/32 · docs/28
 #   원칙: 서버 PC 는 데스크탑으로 들어가는 열쇠를 갖지 않는다 → 데스크탑이 스스로 알리고 스스로 할 일을 가져간다(끌어가기)
-#   ① 상태(켜진 지 · 메모리 · 디스크 · WSL DB · 세 창 · events.log 끝 30줄 · gpt 줄)를 서버 PC 로 보낸다
-#   ② 서버 PC 에 쌓인 할 일을 받아 실행하고 결과는 다음 번에 돌려보낸다
-#   할 수 있는 일(이름 고정): shutdown · restart · open Main|Gen|Verify · close Main|Gen|Verify — 그 밖은 버리고 그렇게 알린다
+#   ① 상태(켜진 지 · 램 · 디스크 · WSL DB · 네 창(Main · Gen · Verify · Design) · events.log 끝 200줄)
+#      + R148: scripts/agent-collect.mjs 가 모은 것(창별 단계 · 지시서 머리 · 저장소 · 보고 요약 20 · 문항 흐름 · 할 일 · gpt 줄)
+#      + 바뀌었을 때만 본문(보고 20 · 찬종-확인.md)을 서버 PC 로 보낸다
+#   ② 서버 PC 에 쌓인 할 일을 받아 실행하고 결과는 곧바로 한 번 더 보낸다
+#   할 수 있는 일(이름 고정 — admin/src/routes/ops.ts DESKTOP_JOBS 와 같은 글자): 아래 $KNOWN — 그 밖은 버리고 그렇게 알린다
+#   창이 뜨고 꺼진 것은 events.log 에 한 줄씩 적는다(관리 페이지 기록 · 알림의 근거)
 #   길(tmp\main-remote\agent.json):
 #     {"mode":"ssh","host":"quizdojang-lan","user":"quizadmin","key":"C:\\Users\\pcj\\.ssh\\quiz_agent_ed25519"}  ← 이 일만 하는 열쇠(서버는 command= 로 묶음)
 #     {"mode":"local","dataDir":"tmp\\r147\\agent-data","dry":true}                                                ← 시험(받는 쪽 = 이 PC 의 admin/dist/agentRecv.js · 끄기 · 다시 시작은 글자만)
+#     시험만: "taskPrefix":"QuizProbe" → 창 띄우기 · 닫기를 진짜 창 대신 이름만 다른 시험 창으로(예약 작업 QuizProbe<창> → main-remote.ps1 -Probe ·
+#             상태 state-Probe<창>.json — R148: 이 판을 띄운 설계 창을 건드리지 않게)
 #   등록: powershell -File scripts\main-remote.ps1 -RegisterAgent   (한 번 · 설계 창)
 # =============================================================================
-param([switch]$Once)
+#   ★ 시험은 -Config <tmp\r148\…\agent.json> 으로만(R148 · 12-10 15:47 사고 뒤): 진짜 설정 tmp\main-remote\agent.json 을 덮어쓰지 않는다.
+#     -Config 를 주면 이 일꾼이 쓰는 파일(agent-state · agent-results · agent.log · events.log · 보낸 표시 캐시)이 모두 그 설정 파일의 폴더에 생긴다
+#     (창 상태 state-*.json · 진짜 events.log 는 읽기만). -Config 로는 시험 창(taskPrefix 가 Quiz 가 아님)만 다룬다 — 아니면 일을 하지 않는다.
+param([switch]$Once, [string]$Config = '')
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
-$dir = Join-Path $repo 'tmp\main-remote'
+$dir = Join-Path $repo 'tmp\main-remote'      # 창 상태(state-*.json) · 진짜 기록을 읽는 곳
 New-Item -ItemType Directory -Force $dir | Out-Null
-$cfgFile = Join-Path $dir 'agent.json'
-$resFile = Join-Path $dir 'agent-results.json'
-$alog = Join-Path $dir 'agent.log'
+if ($Config) {
+  $cfgFile = $(if ([IO.Path]::IsPathRooted($Config)) { $Config } else { Join-Path $repo $Config })
+  $wdir = Split-Path -Parent $cfgFile           # 시험: 쓰는 파일은 모두 여기
+} else {
+  $cfgFile = Join-Path $dir 'agent.json'
+  $wdir = $dir
+}
+$resFile = Join-Path $wdir 'agent-results.json'
+$alog = Join-Path $wdir 'agent.log'
+$ev = Join-Path $wdir 'events.log'
+$evRead = Join-Path $dir 'events.log'
 function Log([string]$m) { Add-Content -Encoding UTF8 $alog "$(Get-Date -Format s) $m" }
+function Ev([string]$w, [string]$m) { Add-Content -Encoding UTF8 $ev "$(Get-Date -Format s) [$w] $m" }
 if (-not (Test-Path $cfgFile)) { Log '설정 없음(agent.json) — 쉰다'; return }
 $cfg = Get-Content $cfgFile -Raw -Encoding UTF8 | ConvertFrom-Json
-$KNOWN = @('shutdown', 'restart', 'open Main', 'open Gen', 'open Verify', 'close Main', 'close Gen', 'close Verify')
+$prefix = $(if ($cfg.taskPrefix) { "$($cfg.taskPrefix)" } else { 'Quiz' })
+$probe = ($prefix -ne 'Quiz')
+if ($Config -and -not $probe) { Log '-Config 시험 설정인데 taskPrefix 가 시험 이름이 아님 — 진짜 창을 건드릴 수 있어 쉰다'; return }
+if ((-not $Config) -and $probe) { Log '진짜 설정(tmp\main-remote\agent.json)에 시험 taskPrefix 가 들어 있음 — 쉰다(시험은 -Config 로)'; return }
+if ($Config) { $env:AGENT_COLLECT_CACHE = (Join-Path $wdir 'collect-cache.json') }
+$ALL = @('Main', 'Gen', 'Verify', 'Design')
+$KNOWN = @('shutdown', 'restart') + ($ALL | ForEach-Object { "open $_" }) + ($ALL | ForEach-Object { "close $_" }) + (@('Main', 'Gen', 'Verify') | ForEach-Object { "open $_ resume" })
+# "이어 하기"(R148 C-4) — 고정 글(따옴표 · 줄 바꿈 없음 — main-remote.ps1 이 그런 글은 거절한다)
+$RESUME = 'ai-out/briefs/{0}.md 읽고 이어서 진행 — 앞 창이 꺼졌다. 끝난 것은 두고 남은 것만 한다(git log · ai-out 보고 · tmp 기록 · events.log 로 어디까지 했는지 먼저 본다)'
 
+# 같은 창 이름(--name <창>)으로 도는 claude 수 — 창이 둘 뜨지 않았는지(R148 C-2)
+$script:claudeLines = $null
+function Count-Claude([string]$w) {
+  if ($null -eq $script:claudeLines) { $script:claudeLines = @(Get-CimInstance Win32_Process -Filter "Name='claude.exe'" | ForEach-Object { "$($_.CommandLine)" }) }
+  return @($script:claudeLines | Where-Object { $_ -match "--name $w(\s|$)" }).Count
+}
 function Get-Win([string]$w) {
   $f = Join-Path $dir "state-$w.json"
-  if (-not (Test-Path $f)) { return @{ name = $w; alive = $false } }
-  try { $s = Get-Content $f -Raw -Encoding UTF8 | ConvertFrom-Json } catch { return @{ name = $w; alive = $false } }
+  $procs = $(if ($w -like 'Probe*') { 0 } else { Count-Claude $w })
+  if (-not (Test-Path $f)) { return @{ name = $w; alive = $false; procs = $procs } }
+  try { $s = Get-Content $f -Raw -Encoding UTF8 | ConvertFrom-Json } catch { return @{ name = $w; alive = $false; procs = $procs } }
   $p = Get-Process -Id $s.pid -ErrorAction SilentlyContinue
   $alive = [bool]($p -and $p.ProcessName -eq 'powershell' -and [math]::Abs(($p.StartTime - [datetime]$s.started).TotalSeconds) -lt 5)
-  return @{ name = $w; alive = $alive; since = "$($s.started)" }
+  return @{ name = $w; alive = $alive; since = "$($s.started)"; procs = $procs }
 }
 
 # ── ① 상태
@@ -36,29 +68,53 @@ $os = Get-CimInstance Win32_OperatingSystem
 $disk = Get-CimInstance Win32_LogicalDisk -Filter "DeviceID='C:'"
 $db = ''
 try { $db = (& wsl.exe -e sh -c "docker ps --filter name=quiz-web-db --format '{{.Status}}' 2>/dev/null | head -1" | Out-String).Trim() } catch { $db = '?' }
-$ev = Join-Path $dir 'events.log'
+$wins = @($ALL | ForEach-Object { Get-Win $_ })
+# 창이 뜨고 꺼진 것 — 지난번(agent-state.json)과 견줘 events.log 에 한 줄
+$stFile = Join-Path $wdir 'agent-state.json'
+$prev = @{}
+if (Test-Path $stFile) { try { (Get-Content $stFile -Raw -Encoding UTF8 | ConvertFrom-Json).PSObject.Properties | ForEach-Object { $prev[$_.Name] = [bool]$_.Value } } catch { $prev = @{} } }
+$now = @{}
+foreach ($w in $wins) {
+  $now[$w.name] = [bool]$w.alive
+  if ($prev.ContainsKey($w.name) -and $prev[$w.name] -ne $now[$w.name]) { if ($now[$w.name]) { Ev $w.name "창 뜸 · claude $($w.procs)개" } else { Ev $w.name '창 꺼짐' } }
+}
+$now | ConvertTo-Json -Compress | Set-Content -Encoding UTF8 $stFile
 # 맨 글자로(Get-Content 의 줄은 PSPath 같은 덧붙은 속성을 달고 와 ConvertTo-Json 이 그것까지 펼친다 — 잰 값 137MB)
-$events = @(); if (Test-Path $ev) { $events = @(Get-Content $ev -Encoding UTF8 -Tail 30 | ForEach-Object { $t = [string]$_; if ($t.Length -gt 300) { $t.Substring(0, 300) } else { $t } }) }
+$events = @(); if (Test-Path $evRead) { $events = @(Get-Content $evRead -Encoding UTF8 -Tail 200 | ForEach-Object { $t = [string]$_; if ($t.Length -gt 300) { $t.Substring(0, 300) } else { $t } }) }
 $gpt = ''
 $gq = Join-Path $dir 'gpt-queue.txt'
 if (Test-Path $gq) { $gpt = "대기 $(@(Get-Content $gq -Encoding UTF8 | Where-Object { $_.Trim() }).Count)줄" }
 $status = [ordered]@{
   uptimeSec  = [int]((Get-Date) - $os.LastBootUpTime).TotalSeconds
   memUsedPct = [int](100 - 100 * $os.FreePhysicalMemory / $os.TotalVisibleMemorySize)
+  memUsedGb  = [math]::Round(($os.TotalVisibleMemorySize - $os.FreePhysicalMemory) / 1MB, 1)
+  memTotalGb = [math]::Round($os.TotalVisibleMemorySize / 1MB)
   diskFreeGb = [int]($disk.FreeSpace / 1GB)
   db         = $(if ($db -match 'healthy') { 'healthy' } elseif ($db) { $db.Substring(0, [Math]::Min(40, $db.Length)) } else { '꺼짐' })
-  windows    = @((Get-Win 'Main'), (Get-Win 'Gen'), (Get-Win 'Verify'))
+  windows    = $wins
   events     = $events
   gpt        = $gpt
 }
+
+# ── R148: 작업 화면에 보낼 것(node · 읽기만) — 실패해도 상태는 보낸다
+$OutputEncoding = [Text.UTF8Encoding]::new($false)
+[Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
+$workJson = 'null'; $bodiesJson = 'null'
+try {
+  $c = (& node (Join-Path $repo 'scripts\agent-collect.mjs') | Out-String).Trim()
+  if ($c.StartsWith('{"extra":')) {
+    # {"extra":X,"bodies":Y} 를 글 그대로 나눈다(PowerShell 5 의 JSON 다시 쓰기는 배열을 한 겹 더 싸고 느리다) — 글 안의 따옴표는 \" 라 이 표시가 글 안에 나오지 않는다
+    $i = $c.LastIndexOf(',"bodies":')
+    if ($i -gt 0) { $workJson = $c.Substring(9, $i - 9); $bodiesJson = $c.Substring($i + 10, $c.Length - $i - 11) }
+  }
+} catch { Log "모으기 실패: $($_.Exception.Message)" }
+
 # 결과는 글 그대로 붙인다(PowerShell 5 의 ConvertFrom-Json → ConvertTo-Json 은 배열을 한 겹 더 싸서 받는 쪽이 못 읽었다 — 시험에서 "가져감"에 멈춤)
 $resultsJson = '[]'
 if (Test-Path $resFile) { $t = (Get-Content $resFile -Raw -Encoding UTF8).Trim(); if ($t.StartsWith('[')) { $resultsJson = $t } elseif ($t.StartsWith('{')) { $resultsJson = "[$t]" } }
-$msg = '{"status":' + ($status | ConvertTo-Json -Depth 6 -Compress) + ',"results":' + $resultsJson + '}'
+$msg = '{"status":' + ($status | ConvertTo-Json -Depth 6 -Compress) + ',"work":' + $workJson + ',"bodies":' + $bodiesJson + ',"results":' + $resultsJson + '}'
 
 # ── 보내고 받기(한글이 ? 로 깨지지 않게 파이프 · 출력 모두 UTF-8)
-$OutputEncoding = [Text.UTF8Encoding]::new($false)
-[Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
 $out = ''
 try {
   if ($cfg.mode -eq 'local') {
@@ -67,7 +123,10 @@ try {
   } else {
     $out = ($msg | & ssh.exe -i $cfg.key -o BatchMode=yes -o ConnectTimeout=10 "$($cfg.user)@$($cfg.host)" | Out-String).Trim()
   }
+  if ($LASTEXITCODE -ne 0) { throw "받는 쪽 종료 코드 $LASTEXITCODE" }
   if (Test-Path $resFile) { Remove-Item $resFile -Force }
+  # 본문을 보냈으면 그제야 "보냈다" 표시(보내다 실패하면 다음 번에 다시 보낸다)
+  if ($bodiesJson -ne 'null' -and $workJson -match '"bodiesHash":"([0-9a-f]{1,16})"') { & node (Join-Path $repo 'scripts\agent-collect.mjs') --sent $Matches[1] | Out-Null }
 } catch {
   Log "보내기 실패: $($_.Exception.Message)"
   return
@@ -78,27 +137,43 @@ $jobs = @(); if ($out -and $out -ne '[]') { try { $jobs = @(($out | ConvertFrom-
 $done = @()
 foreach ($j in $jobs) {
   $name = "$($j.name)"
-  if ($KNOWN -notcontains $name) { $done += @{ id = $j.id; ok = 'dropped'; text = '모르는 일 이름 — 버림' }; Log "버림: $name"; continue }
+  if ($KNOWN -notcontains $name) { $done += @{ id = $j.id; ok = 'dropped'; text = '모르는 일 이름 — 버림' }; Log "버림: $name"; Ev 'Agent' "모르는 일 버림: $($name.Substring(0, [Math]::Min(40, $name.Length)))"; continue }
   try {
-    switch -Regex ($name) {
-      '^open (Main|Gen|Verify)$' {
-        $w = $Matches[1]; $s = Get-Win $w
-        if ($s.alive) { $done += @{ id = $j.id; ok = $true; text = '이미 떠 있음' } }
-        else { & schtasks.exe /run /tn "Quiz$w" | Out-Null; $done += @{ id = $j.id; ok = $true; text = "Quiz$w 띄움" } }
+    if ($name -match '^open (Main|Gen|Verify|Design)( resume)?$') {
+      $w = $Matches[1]; $resume = [bool]$Matches[2]
+      # 시험(taskPrefix 가 Quiz 가 아님) = 이름만 다른 시험 창(main-remote.ps1 -Probe · state-Probe<창>.json) — 진짜 창 · 할 말 파일을 건드리지 않는다
+      $sw = $(if ($probe) { "Probe$w" } else { $w })
+      $s = Get-Win $sw
+      if ($s.alive -or ((-not $probe) -and $s.procs -gt 0)) {
+        $done += @{ id = $j.id; ok = $true; text = '이미 떠 있음 — 새로 띄우지 않음' }; Ev $w '띄우기 요청 — 이미 떠 있어 그대로 둠'
+      } else {
+        if ($resume -and -not $probe) { ($RESUME -f $w.ToLower()) | Set-Content -Encoding UTF8 (Join-Path $dir "prompt-$w.txt") }
+        & schtasks.exe /run /tn "$prefix$w" | Out-Null
+        # 창이 둘 뜨지 않았는지 — 40초 안에 같은 창 이름의 claude 수(시험이면 시험 창 상태)를 센다
+        $n = 0
+        for ($i = 0; $i -lt 40; $i++) {
+          Start-Sleep 1
+          if ($probe) { $n = $(if ((Get-Win $sw).alive) { 1 } else { 0 }) } else { $script:claudeLines = $null; $n = Count-Claude $w }
+          if ($n -ge 1) { break }
+        }
+        $kind = $(if ($probe) { '시험 창' } else { 'claude' })
+        $warn = $(if ($n -gt 1) { ' ★ 둘 이상' } elseif ($n -eq 0) { ' ★ 40초 안에 안 보임' } else { '' })
+        $txt = "$prefix$w 띄움$(if ($resume) { '(이어 하기)' }) · 같은 창 $($kind) $($n)개$($warn)"
+        $done += @{ id = $j.id; ok = ($n -eq 1); text = $txt }; Ev $w $txt
       }
-      '^close (Main|Gen|Verify)$' {
-        $w = $Matches[1]
-        $t = (& powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'main-remote.ps1') -Stop -Window $w | Out-String).Trim()
-        $done += @{ id = $j.id; ok = $true; text = $t }
-      }
-      '^shutdown$' {
-        if ($cfg.dry) { $done += @{ id = $j.id; ok = $true; text = '(시험) shutdown.exe /s /t 60 /c 관리 페이지에서 끔' } }
-        else { & shutdown.exe /s /t 60 /c '관리 페이지에서 끔'; $done += @{ id = $j.id; ok = $true; text = '1분 뒤 꺼짐' } }
-      }
-      '^restart$' {
-        if ($cfg.dry) { $done += @{ id = $j.id; ok = $true; text = '(시험) shutdown.exe /r /t 60 /c 관리 페이지에서 다시 시작' } }
-        else { & shutdown.exe /r /t 60 /c '관리 페이지에서 다시 시작'; $done += @{ id = $j.id; ok = $true; text = '1분 뒤 다시 시작' } }
-      }
+    } elseif ($name -match '^close (Main|Gen|Verify|Design)$') {
+      $w = $Matches[1]
+      $args2 = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', (Join-Path $PSScriptRoot 'main-remote.ps1'), '-Stop', '-Window', $w)
+      if ($probe) { $args2 += '-Probe' }
+      $t = (& powershell.exe @args2 | Out-String).Trim()
+      if ($probe) { $t = "$t (시험 창)" }
+      $done += @{ id = $j.id; ok = $true; text = $t }; Ev $w "닫기 — $t"
+    } elseif ($name -eq 'shutdown') {
+      if ($cfg.dry) { $done += @{ id = $j.id; ok = $true; text = '(시험) shutdown.exe /s /t 60 /c 관리 페이지에서 끔' } }
+      else { Ev 'Agent' '데스크탑 끄기(1분 뒤)'; & shutdown.exe /s /t 60 /c '관리 페이지에서 끔'; $done += @{ id = $j.id; ok = $true; text = '1분 뒤 꺼짐' } }
+    } elseif ($name -eq 'restart') {
+      if ($cfg.dry) { $done += @{ id = $j.id; ok = $true; text = '(시험) shutdown.exe /r /t 60 /c 관리 페이지에서 다시 시작' } }
+      else { Ev 'Agent' '데스크탑 다시 시작(1분 뒤)'; & shutdown.exe /r /t 60 /c '관리 페이지에서 다시 시작'; $done += @{ id = $j.id; ok = $true; text = '1분 뒤 다시 시작' } }
     }
     Log "함: $name"
   } catch {
@@ -109,5 +184,9 @@ foreach ($j in $jobs) {
 if ($done.Count) {
   ConvertTo-Json -InputObject @($done) -Depth 4 -Compress | Set-Content -Encoding UTF8 $resFile
   # 결과는 곧바로 한 번 더 보낸다(다음 1분을 기다리지 않게)
-  if (-not $Once) { & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $PSCommandPath -Once | Out-Null }
+  if (-not $Once) {
+    $again = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $PSCommandPath, '-Once')
+    if ($Config) { $again += @('-Config', $cfgFile) }
+    & powershell.exe @again | Out-Null
+  }
 }

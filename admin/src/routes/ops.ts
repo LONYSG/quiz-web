@@ -61,7 +61,22 @@ export async function ensureRecentBackup(d: Deps, req: Request): Promise<void> {
 }
 
 // ── 데스크탑 자료(서버 PC 자료 폴더 — 일꾼이 끌어감)
-export const DESKTOP_JOBS = ['shutdown', 'restart', 'open Main', 'open Gen', 'open Verify', 'close Main', 'close Gen', 'close Verify'] as const;
+// R148: Design(설계 창 — 예약 작업 QuizDesign · 고정 할 말) · "이어 하기"(open <창> resume — 고정 할 말 하나 · scripts/desktop-agent.ps1 $RESUME) 를 더함
+export const DESKTOP_JOBS = [
+  'shutdown',
+  'restart',
+  'open Main',
+  'open Gen',
+  'open Verify',
+  'open Design',
+  'open Main resume',
+  'open Gen resume',
+  'open Verify resume',
+  'close Main',
+  'close Gen',
+  'close Verify',
+  'close Design',
+] as const;
 export type DesktopJobName = (typeof DESKTOP_JOBS)[number];
 export interface DesktopJob {
   id: string;
@@ -75,7 +90,12 @@ export interface DesktopJob {
 const jobsFile = (dir: string) => path.join(dir, 'desktop-jobs.json');
 const statusFile = (dir: string) => path.join(dir, 'desktop-status.json');
 export function readJobs(dir: string): DesktopJob[] {
-  return existsSync(jobsFile(dir)) ? (parseJson<DesktopJob[]>(readFileSync(jobsFile(dir), 'utf8')) ?? []) : [];
+  if (!existsSync(jobsFile(dir))) return [];
+  const raw = parseJson<unknown>(readFileSync(jobsFile(dir), 'utf8'));
+  // 깨진 줄(null · 글자 · id 없는 것)은 버린다 — 한 줄 때문에 일꾼 받기 전체가 멈추지 않게(R148 에서 잰 것: null 한 줄에 받는 쪽이 죽음)
+  return Array.isArray(raw)
+    ? (raw.filter((j) => j && typeof j === 'object' && typeof (j as DesktopJob).id === 'string') as DesktopJob[])
+    : [];
 }
 export function writeJobs(dir: string, jobs: DesktopJob[]): void {
   mkdirSync(dir, { recursive: true });
@@ -97,7 +117,10 @@ export function opsRoutes(app: express.Express, d: Deps, act: Act): void {
   // ── 점검 공지
   app.get('/api/notice', async (_req, res) => {
     const rows = (await db.query(`SELECT id::text, text, starts_at, ends_at, active, created_at FROM site_notice ORDER BY created_at DESC LIMIT 20`)).rows;
-    res.json({ rows, current: rows.find((r) => (r as { active: boolean; ends_at: Date }).active && new Date((r as { ends_at: Date }).ends_at) > new Date()) ?? null });
+    res.json({
+      rows,
+      current: rows.find((r) => (r as { active: boolean; ends_at: Date }).active && new Date((r as { ends_at: Date }).ends_at) > new Date()) ?? null,
+    });
   });
   const setNotice = async (req: Request, text: string, minutes: number) => {
     await db.tx(async (c) => {
@@ -123,7 +146,9 @@ export function opsRoutes(app: express.Express, d: Deps, act: Act): void {
     const r = await act(req, '공지 끄기', '공지', async () => {
       const x = await db.query(`UPDATE site_notice SET active = false WHERE active RETURNING text`);
       await game.notice();
-      return { summary: x.rowCount ? `"${(x.rows[0] as { text: string }).text}" 끔` : '켜진 공지 없음' };
+      return {
+        summary: x.rowCount ? `"${(x.rows[0] as { text: string }).text}" 끔` : '켜진 공지 없음',
+      };
     });
     res.json(r);
   });
@@ -132,7 +157,11 @@ export function opsRoutes(app: express.Express, d: Deps, act: Act): void {
   app.get('/api/rooms', async (_req, res) => {
     const live = await game.live();
     if (!live) throw new UserError('게임 서버가 답하지 않아요', 503);
-    res.json({ rooms: live.rooms, online: live.online, soloActive: live.soloActive });
+    res.json({
+      rooms: live.rooms,
+      online: live.online,
+      soloActive: live.soloActive,
+    });
   });
   app.post('/api/rooms/:code/close', async (req, res) => {
     const code = String(req.params.code).slice(0, 20);
@@ -156,7 +185,19 @@ export function opsRoutes(app: express.Express, d: Deps, act: Act): void {
   app.get('/api/server', async (_req, res) => {
     const [st, live, bk, healthy] = await Promise.all([status(), game.live(), backups(), game.health()]);
     const plan = existsSync(planFile(cfg.dataDir)) ? parseJson<{ at: string; minutes: number }>(readFileSync(planFile(cfg.dataDir), 'utf8')) : null;
-    res.json({ status: st, healthy, live: live ? { online: live.online, rooms: live.rooms.length, soloActive: live.soloActive } : null, lastBackup: bk.sort((a, b) => b.at.localeCompare(a.at))[0] ?? null, restartPlan: plan });
+    res.json({
+      status: st,
+      healthy,
+      live: live
+        ? {
+            online: live.online,
+            rooms: live.rooms.length,
+            soloActive: live.soloActive,
+          }
+        : null,
+      lastBackup: bk.sort((a, b) => b.at.localeCompare(a.at))[0] ?? null,
+      restartPlan: plan,
+    });
   });
   const doRestart = async (req: Request | null) => {
     const r = await run('restartGame');
@@ -176,7 +217,9 @@ export function opsRoutes(app: express.Express, d: Deps, act: Act): void {
         mkdirSync(cfg.dataDir, { recursive: true });
         writeFileSync(planFile(cfg.dataDir), JSON.stringify({ at, minutes: after }));
         schedule(at);
-        return { summary: `공지 켬 · ${after}분 뒤(${at}) 다시 켬 · 그때 접속 ${live?.online ?? '?'} · 방 ${live?.rooms.length ?? '?'}` };
+        return {
+          summary: `공지 켬 · ${after}분 뒤(${at}) 다시 켬 · 그때 접속 ${live?.online ?? '?'} · 방 ${live?.rooms.length ?? '?'}`,
+        };
       });
       res.json(r);
       return;
@@ -184,7 +227,9 @@ export function opsRoutes(app: express.Express, d: Deps, act: Act): void {
     const r = await act(req, '게임 서버 다시 켜기', '서버', async () => {
       const x = await run('restartGame');
       if (!x.ok) throw new UserError(`다시 켜기 실패: ${redact(x.err).slice(0, 120)}`, 500);
-      return { summary: `다시 켬 · 그때 접속 ${live?.online ?? '?'} · 방 ${live?.rooms.length ?? '?'} · 혼자 ${live?.soloActive ?? '?'}` };
+      return {
+        summary: `다시 켬 · 그때 접속 ${live?.online ?? '?'} · 방 ${live?.rooms.length ?? '?'} · 혼자 ${live?.soloActive ?? '?'}`,
+      };
     });
     res.json(r);
   });
@@ -223,7 +268,11 @@ export function opsRoutes(app: express.Express, d: Deps, act: Act): void {
   // ── 백업(내려받기 단추는 없다 — DB 통째가 웹으로 나가지 않게)
   app.get('/api/backups', async (_req, res) => {
     const [bk, st, s] = await Promise.all([backups(), run('backupState'), status()]);
-    res.json({ rows: bk.sort((a, b) => b.at.localeCompare(a.at)), running: /^(activating|active)/.test(st.out.trim()), offsite: s?.offsite ?? null });
+    res.json({
+      rows: bk.sort((a, b) => b.at.localeCompare(a.at)),
+      running: /^(activating|active)/.test(st.out.trim()),
+      offsite: s?.offsite ?? null,
+    });
   });
   app.post('/api/backups/now', async (req, res) => {
     const r = await act(req, '백업 뜨기', '백업', async () => {
@@ -236,7 +285,8 @@ export function opsRoutes(app: express.Express, d: Deps, act: Act): void {
 
   // ── 로그(가림 · 끝 200줄)
   app.get('/api/logs/:which', async (req, res) => {
-    const name: CommandName | null = req.params.which === 'game' ? 'logGame' : req.params.which === 'tunnel' ? 'logTunnel' : req.params.which === 'admin' ? 'logAdmin' : null;
+    const name: CommandName | null =
+      req.params.which === 'game' ? 'logGame' : req.params.which === 'tunnel' ? 'logTunnel' : req.params.which === 'admin' ? 'logAdmin' : null;
     if (!name) throw new UserError('없는 로그예요', 404);
     const r = await run(name);
     let lines = redact(r.out)
@@ -246,7 +296,11 @@ export function opsRoutes(app: express.Express, d: Deps, act: Act): void {
     if (req.query.errors === '1') lines = lines.filter((l) => /error|fail|오류|실패|✘|warn|exception|denied|refused/i.test(l));
     const q = typeof req.query.q === 'string' ? req.query.q.slice(0, 100) : '';
     if (q) lines = lines.filter((l) => l.toLowerCase().includes(q.toLowerCase()));
-    res.json({ ok: r.ok, lines, err: r.ok ? null : redact(r.err).slice(0, 300) });
+    res.json({
+      ok: r.ok,
+      lines,
+      err: r.ok ? null : redact(r.err).slice(0, 300),
+    });
   });
 
   // ── 데스크탑(작업 현황 · 전원) — 할 일은 이름으로 고정 · 일꾼이 1분마다 끌어간다
@@ -254,7 +308,14 @@ export function opsRoutes(app: express.Express, d: Deps, act: Act): void {
     const st = readDesktopStatus(cfg.dataDir);
     const age = st ? Math.round((Date.now() - new Date(st.at).getTime()) / 1000) : null;
     const jobs = readJobs(cfg.dataDir).map((j) => (j.state === 'queued' && Date.now() - new Date(j.at).getTime() > 60_000 ? { ...j, stale: true } : j));
-    res.json({ status: st?.data ?? null, at: st?.at ?? null, ageSec: age, on: age !== null && age < 180, jobs: jobs.slice(-15).reverse(), canWake: !!cfg.desktopMac });
+    res.json({
+      status: st?.data ?? null,
+      at: st?.at ?? null,
+      ageSec: age,
+      on: age !== null && age < 180,
+      jobs: jobs.slice(-15).reverse(),
+      canWake: !!cfg.desktopMac,
+    });
   });
   app.post('/api/desktop/job', async (req, res) => {
     const name = String(req.body?.name ?? '') as DesktopJobName;
@@ -264,12 +325,34 @@ export function opsRoutes(app: express.Express, d: Deps, act: Act): void {
     if ((name === 'shutdown' || name === 'restart') && windows.length && req.body?.confirmText !== (name === 'shutdown' ? '끄기' : '다시 시작')) {
       throw new UserError(`도는 창이 있어요(${windows.join(' · ')}) — "${name === 'shutdown' ? '끄기' : '다시 시작'}"를 쳐야 눌러요`);
     }
-    if (name.startsWith('open ') && windows.includes(name.slice(5))) throw new UserError('이미 떠 있어요');
+    // R148 C-3 — 창 닫기도 잃는 일: 그 창이 떠 있으면 "닫기"를 쳐야(화면 확인 창과 같은 글)
+    if (name.startsWith('close ') && windows.includes(name.split(' ')[1]!) && req.body?.confirmText !== '닫기') throw new UserError('그 창이 떠 있어요 — "닫기"를 쳐야 눌러요');
+    // "이미 떠 있어요"는 새 소식(3분 안)일 때만 — 데스크탑이 꺼졌다 켜지면 옛 상태의 창이 떠 있는 것으로 남아 띄우기가 막혔다(R148 끝 점검).
+    //   일꾼도 띄우기 전에 창을 다시 세므로(desktop-agent.ps1 — 이미 떠 있으면 그대로) 두 번 뜨지 않는다.
+    const fresh = !!st && Date.now() - new Date(st.at).getTime() < 180_000;
+    if (name.startsWith('open ') && fresh && windows.includes(name.split(' ')[1]!)) throw new UserError('이미 떠 있어요 — 새로 띄우지 않아요');
+    if (
+      name.startsWith('open ') &&
+      readJobs(cfg.dataDir).some((j) => j.name.split(' ')[1] === name.split(' ')[1] && j.name.startsWith('open ') && (j.state === 'queued' || j.state === 'taken'))
+    )
+      throw new UserError('띄우기를 이미 보냈어요 — 데스크탑이 가져가길 기다려요');
     const r = await act(req, '데스크탑 일', name, async () => {
       const jobs = readJobs(cfg.dataDir);
-      const j: DesktopJob = { id: randomBytes(6).toString('hex'), name, at: new Date().toISOString(), state: 'queued' };
+      const j: DesktopJob = {
+        id: randomBytes(6).toString('hex'),
+        name,
+        at: new Date().toISOString(),
+        state: 'queued',
+      };
       writeJobs(cfg.dataDir, [...jobs, j]);
-      return { summary: `${name} 넣음(#${j.id}) — 데스크탑이 1분 안에 가져감`, result: { ok: true, job: j, message: `${name} — 데스크탑이 가져가길 기다려요` } };
+      return {
+        summary: `${name} 넣음(#${j.id}) — 데스크탑이 1분 안에 가져감`,
+        result: {
+          ok: true,
+          job: j,
+          message: `${name} — 데스크탑이 가져가길 기다려요`,
+        },
+      };
     });
     res.json(r);
   });

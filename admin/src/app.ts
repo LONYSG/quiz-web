@@ -27,6 +27,7 @@ import {
 } from './auth.js';
 import { dataRoutes } from './routes/data.js';
 import { opsRoutes } from './routes/ops.js';
+import { workRoutes } from './routes/work.js';
 
 export interface Deps {
   cfg: AdminConfig;
@@ -53,7 +54,8 @@ const readCookie = (req: Request, name: string): string | null => {
   return null;
 };
 
-export const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'";
+export const CSP =
+  "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'";
 
 /** 바꾸는 일 하나 — 운영 기록을 성공 · 실패 모두 남긴다 */
 export type Act = (req: Request, action: string, target: string | null, fn: () => Promise<{ summary: string; result?: unknown }>) => Promise<unknown>;
@@ -166,7 +168,12 @@ export function makeApp(d: Deps): express.Express {
   app.get('/api/auth/state', async (req, res) => {
     const a = await authRow(db);
     const tok = typeof req.query.setup === 'string' ? req.query.setup : '';
-    res.json({ hasPassword: !!a.password_hash, loggedIn: !!req.adminSession, csrf: req.adminSession?.csrf ?? null, setup: tok ? await checkSetupToken(db, tok) : null });
+    res.json({
+      hasPassword: !!a.password_hash,
+      loggedIn: !!req.adminSession,
+      csrf: req.adminSession?.csrf ?? null,
+      setup: tok ? await checkSetupToken(db, tok) : null,
+    });
   });
   app.post('/api/auth/setup', async (req, res) => {
     const { token, password, password2 } = req.body ?? {};
@@ -178,7 +185,9 @@ export function makeApp(d: Deps): express.Express {
     const r = await useSetupToken(db, String(token ?? ''), password);
     await audit(db, req, '암호 정하기(설정 주소)', null, r === 'ok' ? '설정 주소로 새 암호 · 모든 세션 지움' : `거절: ${r}`, r === 'ok');
     if (r !== 'ok') {
-      res.status(410).json({ error: r === 'expired' ? '설정 주소가 만료됐어요(30분) — 새로 받아 주세요' : '이미 썼거나 틀린 설정 주소예요' });
+      res.status(410).json({
+        error: r === 'expired' ? '설정 주소가 만료됐어요(30분) — 새로 받아 주세요' : '이미 썼거나 틀린 설정 주소예요',
+      });
       return;
     }
     res.json({ ok: true });
@@ -188,8 +197,15 @@ export function makeApp(d: Deps): express.Express {
     if (!r.ok) {
       if (r.why === 'wrong' || r.why === 'locked') await new Promise((ok) => setTimeout(ok, cfg.failDelayMs));
       await audit(db, req, r.why === 'locked' ? '로그인 잠김' : '로그인 실패', null, r.why === 'locked' ? `잠김 ~${r.until.toISOString()}` : r.why, false);
-      if (r.why === 'unset') res.status(409).json({ error: '아직 암호가 없어요 — 서버에서 설정 주소를 받아 주세요' });
-      else if (r.why === 'locked') res.status(423).json({ error: `여러 번 틀려 잠겼어요 — ${Math.max(1, Math.ceil((r.until.getTime() - Date.now()) / 60000))}분 뒤에 다시`, until: r.until.toISOString() });
+      if (r.why === 'unset')
+        res.status(409).json({
+          error: '아직 암호가 없어요 — 서버에서 설정 주소를 받아 주세요',
+        });
+      else if (r.why === 'locked')
+        res.status(423).json({
+          error: `여러 번 틀려 잠겼어요 — ${Math.max(1, Math.ceil((r.until.getTime() - Date.now()) / 60000))}분 뒤에 다시`,
+          until: r.until.toISOString(),
+        });
       else res.status(401).json({ error: '암호가 맞지 않아요' });
       return;
     }
@@ -240,13 +256,25 @@ export function makeApp(d: Deps): express.Express {
 
   dataRoutes(app, d, act);
   opsRoutes(app, d, act);
+  workRoutes(app, d, act);
 
   // 없는 API
   app.use('/api', (_req, res) => res.status(404).json({ error: '없는 길이에요' }));
 
   // 화면(SPA) — 파일이 있으면 그 파일 · 그 밖은 index.html(화면이 로그인 상태를 묻는다)
   const web = cfg.webDir;
-  app.use(express.static(web, { index: false, maxAge: 0, setHeaders: (res) => res.set('Cache-Control', 'no-store') }));
+  app.use(
+    express.static(web, {
+      index: false,
+      maxAge: 0,
+      setHeaders: (res, file) => {
+        res.set('Cache-Control', 'no-store');
+        // R148 — 알림만 하는 서비스 워커(화면을 캐시하지 않는다) · 홈 화면에 추가(manifest)
+        if (file.endsWith('sw.js')) res.set('Service-Worker-Allowed', '/');
+        if (file.endsWith('.webmanifest')) res.type('application/manifest+json');
+      },
+    }),
+  );
   app.get(/^\/(?!api\/).*/, (_req, res) => {
     const f = path.join(web, 'index.html');
     if (!existsSync(f)) {
@@ -269,7 +297,10 @@ export function makeApp(d: Deps): express.Express {
 
 /** 사람에게 보일 한 줄 오류(400 등) */
 export class UserError extends Error {
-  constructor(message: string, readonly status = 400) {
+  constructor(
+    message: string,
+    readonly status = 400,
+  ) {
     super(message);
   }
 }

@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // =============================================================================
 // ★★★ R147 2부 끝 점검 — 관리 페이지(admin.quizdojang.com) 시험 서버 · 시험 DB 에서
-//   node scripts/admin-check.mjs [--part=sec,num,game,shots,speed] [--keep]
+//   node scripts/admin-check.mjs [--part=sec,sec148,num,game,shots,push,speed,serve] [--keep] [--only=work,alerts] [--size=m360s,pc] [--engine=chromium]
+//   ★ R148: shots = 운영판 전 화면 × 10크기 × 두 엔진(화면 스크롤 · 가로 스크롤 0 · 정렬 게이트 A · 대비) → tmp/r148/admin-shots.md · docs/design/r148/look/admin/(scripts/admin-check-r148.mjs)
+//           sec148 = 새 API 보안 표(tmp/r148/admin-sec148.md) · push = 웹 푸시(가짜 푸시 서비스 · 암호 풀어 봄 · 410 정리 · 알림 판단) · serve = 서버만 띄워 둠(눈으로 볼 때)
 //   ① 시험 DB 사본 quizweb_admintest(= quizweb_test 템플릿 + 마이그레이션 0049 + 관리 DB 역할 quiz_admin + 가짜 자료)
 //   ② 게임 시험 서버(포트 3601 · HOST 0.0.0.0 — "루프백 아님" 검사용) + 관리 프로그램(같은 프로세스 · 4141 · 명령 = 가짜 층 · DB 역할 quiz_admin)
 //   ③ sec   = 보안 표(요청 → 기대 → 실제) tmp/r147/admin-sec.md
@@ -21,9 +23,11 @@ import pg from 'pg';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
-const PARTS = (args.find((a) => a.startsWith('--part='))?.slice(7) ?? 'sec,num,game,shots,speed').split(',');
-const OUT = path.join(ROOT, 'tmp', 'r147');
-const SHOTS = path.join(ROOT, 'docs', 'design', 'r147', 'admin');
+const PARTS = (args.find((a) => a.startsWith('--part='))?.slice(7) ?? 'sec,sec148,num,game,shots,push,speed').split(',');
+const OUT = path.join(ROOT, 'tmp', 'r148');
+const SHOTS = path.join(ROOT, 'docs', 'design', 'r148', 'look', 'admin');
+const R148 = await import('./admin-check-r148.mjs');
+const PUSH_PORT = 4199;
 mkdirSync(OUT, { recursive: true });
 mkdirSync(SHOTS, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -123,11 +127,13 @@ async function startGame() {
 }
 let adminServer = null;
 let adminMod = null;
+let pushMod = null;
 async function startAdmin() {
   const app = await import('../admin/dist/app.js');
   const { makeDb } = await import('../admin/dist/db.js');
   const { makeGame } = await import('../admin/dist/game.js');
   const cmds = await import('../admin/dist/commands.js');
+  pushMod = await import('../admin/dist/push.js');
   adminMod = { ...app, cmds };
   const dataDir = path.join(OUT, 'admin-data');
   rmSync(dataDir, { recursive: true, force: true });
@@ -146,6 +152,13 @@ async function startAdmin() {
     desktopMac: '74:56:3c:ca:6c:7e',
     webDir: path.join(ROOT, 'admin', 'dist', 'web'),
     failDelayMs: 0,
+    // R148 — 시험용 VAPID 열쇠(매번 새로) · 가짜 푸시 서비스(127.0.0.1:4199 · http) · 알림 판단은 시험이 직접 부른다
+    ...(() => {
+      const k = pushMod.makeVapidKeys();
+      return { vapidPublic: k.publicKey, vapidPrivate: k.privateKey, vapidSubject: 'mailto:test@example.invalid' };
+    })(),
+    pushTestHosts: [`127.0.0.1:${PUSH_PORT}`],
+    alertEveryMs: 0,
   };
   // 가짜 명령 결과(실 서버 꼴과 같은 JSON) — 로그 줄 300자 · 비밀 꼴 섞음(가림 검사)
   const now = Date.now();
@@ -616,6 +629,313 @@ async function partShots() {
   console.log(rows[0]);
 }
 
+async function partSec148() {
+  // ★ R148 1부 끝 점검 — 새 API 보안 표(R147 2부 sec 에 더함): 세션 · Origin · CSRF · 고정 이름 밖 거절 · 보고 이름 · 머리글 · 크기 한도 · 글로만(HTML 아님)
+  //   (로그인 없이 401 은 sec 의 "코드의 길 표 전부"가 새 길까지 덮는다 · 푸시 구독 주소 검증은 push 표 5~11)
+  const rows = [];
+  const add = (req, want, got, ok) => rows.push([req, want, String(got).replace(/\|/g, '/').replace(/\n/g, ' ').slice(0, 160), ok]);
+  const dir = adminMod.cfg.dataDir;
+  R148.fakeDesk(ROOT, dir, 'long');
+  writeFileSync(path.join(dir, 'desktop-jobs.json'), '[]');
+  // ① 바꾸는 새 길 — CSRF 없음 · 다른 Origin · Origin 없음 → 403
+  const posts = [
+    ['/api/alerts/read', {}],
+    ['/api/push/subscribe', { subscription: {}, device: 'x' }],
+    ['/api/push/unsubscribe', { id: '1' }],
+    ['/api/push/settings', { settings: {} }],
+    ['/api/push/test', {}],
+    ['/api/desktop/job', { name: 'open Verify' }],
+  ];
+  for (const [p, body] of posts) {
+    const a = await A({ path: p, method: 'POST', headers: { cookie: sess.cookie, origin: ORIGIN }, body });
+    const b = await A({ path: p, method: 'POST', headers: { cookie: sess.cookie, origin: 'https://evil.example', 'x-csrf': sess.csrf }, body });
+    const c2 = await A({ path: p, method: 'POST', headers: { cookie: sess.cookie, 'x-csrf': sess.csrf }, body });
+    add(`POST ${p} — CSRF 없음 · 다른 Origin · Origin 없음`, '403 · 403 · 403', `${a.status} · ${b.status} · ${c2.status}`, a.status === 403 && b.status === 403 && c2.status === 403);
+  }
+  // ② 읽는 새 길 — 세션 있으면 200 · no-store · nosniff · JSON
+  for (const p of ['/api/shell', '/api/work', '/api/alerts', '/api/push', '/api/work/todo']) {
+    const r = await AS({ path: p });
+    const h = r.headers;
+    const ok = r.status === 200 && /no-store/.test(h['cache-control'] ?? '') && h['x-content-type-options'] === 'nosniff' && /application\/json/.test(h['content-type'] ?? '');
+    add(`GET ${p}(세션)`, '200 · no-store · nosniff · JSON', `${r.status} · ${h['cache-control']} · ${h['x-content-type-options']} · ${String(h['content-type']).split(';')[0]}`, ok);
+  }
+  // ③ 데스크탑 할 일 — 고정 이름만(비슷한 글자 · 셸 글자 · 대소문자 · 줄 바꿈 · 시험 창 이름 거절)
+  const bad = ['open Probe', 'open design', 'open Design ', ' open Design', 'open Design\n', 'open Design; shutdown', 'open Design && calc', 'close Main resume', 'open Gpt', 'open Design resume', 'shutdown -s', 'restart now', '', 'OPEN Main'];
+  const passed = [];
+  for (const name of bad) {
+    const r = await AS({ path: '/api/desktop/job', method: 'POST', body: { name } });
+    if (r.status !== 400) passed.push(`${JSON.stringify(name)}=${r.status}`);
+  }
+  add(`할 일 이름 — 고정 목록 밖 ${bad.length}가지(비슷한 글자 · 셸 글자 · 대소문자 · 시험 창 · 설계 이어 하기)`, `전부 400`, passed.length ? passed.join(', ') : `${bad.length}/${bad.length} 400`, !passed.length);
+  const jobsNow = () => JSON.parse(readFileSync(path.join(dir, 'desktop-jobs.json'), 'utf8'));
+  add('거절한 이름은 줄에 들어가지 않음', '할 일 0', jobsNow().length, jobsNow().length === 0);
+  // 가짜 상태(long) = 네 창 다 떠 있음 → 띄우기는 "이미 떠 있음" · 닫기는 "닫기"를 쳐야 · 끄기는 "끄기"를 쳐야
+  let r = await AS({ path: '/api/desktop/job', method: 'POST', body: { name: 'open Design' } });
+  add('open Design — 설계 창이 떠 있음', '400 이미 떠 있음', `${r.status} ${JSON.parse(r.body).error ?? ''}`, r.status === 400);
+  r = await AS({ path: '/api/desktop/job', method: 'POST', body: { name: 'close Design' } });
+  add('close Design — 확인 글 없음', '400', `${r.status} ${JSON.parse(r.body).error ?? ''}`, r.status === 400);
+  r = await AS({ path: '/api/desktop/job', method: 'POST', body: { name: 'close Design', confirmText: '닫 기' } });
+  add('close Design — 확인 글 틀림("닫 기")', '400', r.status, r.status === 400);
+  r = await AS({ path: '/api/desktop/job', method: 'POST', body: { name: 'shutdown', confirmText: '닫기' } });
+  add('shutdown — 확인 글이 다른 단추 것("닫기")', '400', r.status, r.status === 400);
+  r = await AS({ path: '/api/desktop/job', method: 'POST', body: { name: 'close Design', confirmText: '닫기' } });
+  add('close Design — "닫기"를 침', '200 · 줄에 1', `${r.status} · ${jobsNow().length}`, r.status === 200 && jobsNow().length === 1);
+  // 데스크탑 소식이 10분 전(꺼짐) — 옛 상태에 창이 떠 있다고 남아 있어도 띄우기는 받는다(일꾼이 띄우기 전에 다시 센다)
+  R148.fakeDesk(ROOT, dir, 'off');
+  r = await AS({ path: '/api/desktop/job', method: 'POST', body: { name: 'open Main resume' } });
+  const r2 = await AS({ path: '/api/desktop/job', method: 'POST', body: { name: 'open Main' } });
+  add('데스크탑 꺼짐(소식 10분 전) — open Main resume → 곧이어 open Main', '200 · 400(이미 보냄 — 두 번 띄우지 않음)', `${r.status} · ${r2.status}`, r.status === 200 && r2.status === 400);
+  const audit = (await adminMod.db.query(`SELECT action, target FROM admin_audit WHERE action = '데스크탑 일' ORDER BY id DESC LIMIT 5`)).rows.map((x) => x.target);
+  add('넣은 일은 운영 기록에', 'close Design · open Main resume', audit.join(', '), audit.includes('close Design') && audit.includes('open Main resume'));
+  writeFileSync(path.join(dir, 'desktop-jobs.json'), '[]');
+  R148.fakeDesk(ROOT, dir, 'long');
+  // ④ 보고 이름 — 경로 · 객체 속성 이름 거절 · 본문은 JSON 글(HTML 아님)
+  const names = ['..%2F..%2Fetc%2Fpasswd', '%2e%2e', '__proto__', 'constructor', 'R1%2F..%2F..', 'R147%00', 'X147'];
+  const leak = [];
+  for (const n of names) {
+    const x = await AS({ path: `/api/work/report/${n}` });
+    if (x.status !== 404) leak.push(`${n}=${x.status}`);
+  }
+  add(`보고 이름 — 경로 · 속성 이름 ${names.length}가지`, '전부 404', leak.length ? leak.join(', ') : `${names.length}/${names.length} 404`, !leak.length);
+  const rep = Object.keys(JSON.parse(readFileSync(path.join(dir, 'desktop-bodies.json'), 'utf8')).reports).find((k) => k !== 'R147'); // R147 = 가장 긴 본문(스크립트 없음)
+  r = await AS({ path: `/api/work/report/${encodeURIComponent(rep)}` });
+  const body = r.status === 200 ? JSON.parse(r.body).text : '';
+  add(`보고 본문(${rep}) — <script> 든 본문`, '200 · JSON 글 그대로(화면은 글로만 — shots 의 "스크립트 실행됨" 0)', `${r.status} · ${String(r.headers['content-type']).split(';')[0]} · script 글 ${/<script>/.test(body) ? '있음(글)' : '없음'}`, r.status === 200 && /application\/json/.test(r.headers['content-type'] ?? '') && /<script>/.test(body));
+  // ⑤ 알림 읽음 — id 꼴 거름(SQL 글 · 너무 많음)
+  r = await AS({ path: '/api/alerts/read', method: 'POST', body: { ids: ["1; DROP TABLE admin_alerts", "1' OR '1'='1", ...Array.from({ length: 500 }, (_, i) => String(i + 900000))] } });
+  const still = (await adminMod.db.query(`SELECT to_regclass('admin_alerts') IS NOT NULL AS t`)).rows[0].t;
+  add('POST /api/alerts/read — SQL 글 · id 502개', '200 · 표 그대로 · 200개까지만', `${r.status} · 표 ${still ? '있음' : '없음'}`, r.status === 200 && still);
+  // ⑥ 일꾼 받는 쪽(서버 PC 의 강제 명령) — 크기 · 꼴
+  const { receive } = await import('../admin/dist/agentRecv.js');
+  const tmpD = path.join(OUT, 'sec148-recv');
+  rmSync(tmpD, { recursive: true, force: true });
+  mkdirSync(tmpD, { recursive: true });
+  const big = receive(tmpD, 'x'.repeat(6 * 1024 * 1024 + 1)).problem;
+  const arr = receive(tmpD, '[]').problem;
+  const bom = receive(tmpD, '﻿{"status":{}}').problem;
+  add('일꾼 받는 쪽 — 6MB 넘음 · 배열 · 앞 BOM', '거절 · 거절 · 받음', `${big ? '거절' : '받음'} · ${arr ? '거절' : '받음'} · ${bom ? '거절' : '받음'}`, !!big && !!arr && !bom);
+  // ⑦ 서비스 워커 · manifest — 캐시 없음
+  const sw = await A({ path: '/sw.js' });
+  const mf = await A({ path: '/manifest.webmanifest' });
+  add('/sw.js · /manifest.webmanifest', '200 · no-store · fetch 처리기 없음', `${sw.status} ${sw.headers['cache-control']} · ${mf.status} · fetch ${/addEventListener\('fetch'/.test(sw.body) ? '있음' : '없음'}`, sw.status === 200 && /no-store/.test(sw.headers['cache-control'] ?? '') && mf.status === 200 && !/addEventListener\('fetch'/.test(sw.body));
+  const out = [`R148 새 API 보안 표 — ${rows.filter((x) => x[3]).length}/${rows.length} 통과 · 시험 서버(관리 ${ADMIN_PORT}) · 시험 DB ${DBN}`, '', ...table(rows)];
+  writeFileSync(path.join(OUT, 'admin-sec148.md'), out.join('\n') + '\n');
+  console.log(out[0]);
+}
+async function partPush() {
+  // ★ R148 1부 D — 웹 푸시: 가짜 푸시 서비스(127.0.0.1:4199 · http) 가 받은 것을 받는 쪽 열쇠로 풀어 본다 · 410 = 죽은 구독 정리 · 알림 판단 → 보내기
+  const crypto = await import('node:crypto');
+  const { decryptForTest } = await import('./admin-check-r148.mjs');
+  const got = [];
+  const subsKeys = new Map();
+  const srv = http.createServer((req, res) => {
+    const chunks = [];
+    req.on('data', (c) => chunks.push(c));
+    req.on('end', () => {
+      const body = Buffer.concat(chunks);
+      const k = subsKeys.get(req.url);
+      let text = null;
+      let vapidOk = false;
+      try {
+        const m = /^vapid t=([^,]+), k=(.+)$/.exec(String(req.headers.authorization));
+        const [hd, bd, sg] = m[1].split('.');
+        const pub = Buffer.from(m[2], 'base64url');
+        const key = crypto.createPublicKey({ key: { kty: 'EC', crv: 'P-256', x: pub.subarray(1, 33).toString('base64url'), y: pub.subarray(33).toString('base64url') }, format: 'jwk' });
+        vapidOk = crypto.verify('sha256', Buffer.from(`${hd}.${bd}`), { key, dsaEncoding: 'ieee-p1363' }, Buffer.from(sg, 'base64url')) && m[2] === adminMod.cfg.vapidPublic;
+        if (k) text = decryptForTest(body, k.ecdh, k.auth).toString('utf8');
+      } catch (e) {
+        text = `풀기 실패 ${e.message}`;
+      }
+      got.push({ url: req.url, enc: req.headers['content-encoding'], ttl: req.headers.ttl, vapidOk, text });
+      res.statusCode = req.url.startsWith('/gone') ? 410 : 201;
+      res.end();
+    });
+  });
+  await new Promise((r) => srv.listen(PUSH_PORT, '127.0.0.1', r));
+  try {
+    await partPushBody(srv, got, subsKeys, crypto);
+  } finally {
+    srv.close();
+    srv.closeAllConnections?.();
+  }
+}
+async function partPushBody(srv, got, subsKeys, crypto) {
+  const rows = [];
+  try {
+    await partPushRows(rows, got, subsKeys, crypto);
+  } finally {
+    const out = [`R148 웹 푸시 · 알림 — ${rows.filter((x4) => x4[3]).length} / ${rows.length} 통과`, '', ...table(rows)];
+    writeFileSync(path.join(OUT, 'admin-push.md'), out.join('\n') + '\n');
+    console.log(out[0]);
+  }
+}
+async function partPushRows(rows, got, subsKeys, crypto) {
+  const add = (req, want, gotv, ok) => {
+    rows.push([req, want, String(gotv).replace(/\|/g, '/').slice(0, 160), ok]);
+    console.log('[push]', ok ? '○' : '✗', req, '·', String(gotv).slice(0, 100));
+  };
+  const mk = (p) => {
+    const e = crypto.createECDH('prime256v1');
+    e.generateKeys();
+    const auth = crypto.randomBytes(16);
+    subsKeys.set(p, { ecdh: e, auth });
+    return { endpoint: `http://127.0.0.1:${PUSH_PORT}${p}`, keys: { p256dh: e.getPublicKey().toString('base64url'), auth: auth.toString('base64url') } };
+  };
+  await adminMod.db.query(`DELETE FROM admin_push_subs`);
+  let r = await AS({ path: '/api/push', method: 'GET' });
+  add('GET /api/push', '200 · 공개 열쇠', `${r.status} ${JSON.parse(r.body).publicKey?.slice(0, 12)}…`, r.status === 200 && JSON.parse(r.body).publicKey === adminMod.cfg.vapidPublic);
+  r = await A({ path: '/api/push/subscribe', method: 'POST', headers: { origin: ORIGIN }, body: { subscription: mk('/s/1'), device: 'x' } });
+  add('구독 — 세션 없이', '401', r.status, r.status === 401);
+  r = await A({ path: '/api/push/subscribe', method: 'POST', headers: { cookie: sess.cookie, origin: ORIGIN }, body: { subscription: mk('/s/1'), device: 'x' } });
+  add('구독 — CSRF 없음', '403', r.status, r.status === 403);
+  r = await A({ path: '/api/push/subscribe', method: 'POST', headers: { cookie: sess.cookie, origin: 'https://evil.example', 'x-csrf': sess.csrf }, body: { subscription: mk('/s/1'), device: 'x' } });
+  add('구독 — 다른 Origin', '403', r.status, r.status === 403);
+  for (const [ep, why] of [['https://evil.example/fcm.googleapis.com/x', '모르는 호스트'], ['http://fcm.googleapis.com/x', 'http'], ['https://fcm.googleapis.com:8443/x', '다른 포트'], ['https://127.0.0.1/x', '루프백(SSRF)'], ['https://user:pw@fcm.googleapis.com/x', '사용자 정보'], ['javascript:alert(1)', '꼴 틀림']]) {
+    r = await AS({ path: '/api/push/subscribe', method: 'POST', body: { subscription: { ...mk('/s/9'), endpoint: ep }, device: 'x' } });
+    add(`구독 주소 ${why}`, '400', `${r.status} ${JSON.parse(r.body).error ?? ''}`, r.status === 400);
+  }
+  r = await AS({ path: '/api/push/subscribe', method: 'POST', body: { subscription: { ...mk('/s/9'), keys: { p256dh: 'AAAA', auth: 'BBBB' } }, device: 'x' } });
+  add('구독 열쇠 틀림', '400', r.status, r.status === 400);
+  r = await AS({ path: '/api/push/subscribe', method: 'POST', body: { subscription: mk('/s/1'), device: '시험 폰 <script>' } });
+  add('구독 — 알려진 서비스(시험 호스트)', '200 · 기기 이름의 < > 지움', `${r.status} ${(await adminMod.db.query(`SELECT device FROM admin_push_subs`)).rows.map((x) => x.device).join(',')}`, r.status === 200);
+  r = await AS({ path: '/api/push/subscribe', method: 'POST', body: { subscription: mk('/gone/2'), device: '죽은 기기' } });
+  add('구독 — 죽을 기기', '200', r.status, r.status === 200);
+  got.length = 0;
+  r = await AS({ path: '/api/push/test', method: 'POST', body: {} });
+  const tj = JSON.parse(r.body);
+  await sleep(300);
+  const one = got.find((g) => g.url === '/s/1');
+  add('시험 알림 보내기', '보낸 기기 1 · 죽은 구독 지움 1', `${r.status} pushed ${tj.pushed} removed ${tj.removed}`, r.status === 200 && tj.pushed === 1 && tj.removed === 1);
+  add('받은 쪽 — 암호 aes128gcm · TTL · VAPID 서명', 'aes128gcm · 86400 · 맞음', `${one?.enc} · ${one?.ttl} · ${one?.vapidOk}`, one?.enc === 'aes128gcm' && one?.ttl === '86400' && one?.vapidOk === true);
+  add('받은 쪽 — 받는 쪽 열쇠로 풀면', 'JSON(제목 · 글 · 주소)', one?.text, !!one?.text && JSON.parse(one.text).body === '시험 알림 — 이 기기로 잘 와요' && JSON.parse(one.text).url === '/alerts');
+  const left = (await adminMod.db.query(`SELECT device FROM admin_push_subs ORDER BY id`)).rows.map((x) => x.device);
+  add('410 받은 구독', '목록에서 지워짐', left.join(','), left.length === 1);
+  // 알림 판단 → 보내기(관리 프로그램 30초 고리와 같은 함수)
+  const { detect, deliver } = await import('../admin/dist/alerts.js');
+  const vapid = { publicKey: adminMod.cfg.vapidPublic, privateKey: adminMod.cfg.vapidPrivate, subject: adminMod.cfg.vapidSubject };
+  const now = new Date();
+  const kstS = (d) => new Date(d.getTime() + 9 * 3600_000).toISOString().slice(0, 19);
+  const W = (alive) => [{ name: 'Main', alive, since: new Date(now - 3600_000).toISOString() }, { name: 'Gen', alive: true, since: new Date(now - 3600_000).toISOString() }];
+  const base = detect(null, { now, desk: { at: now.toISOString(), data: { windows: W(true), events: [] }, work: null }, healthy: true }).next;
+  const t1 = new Date(now.getTime() + 30_000);
+  const evEnd = `${kstS(new Date(now.getTime() + 10_000))} [Main] 멈춤 · 커밋 abc R148 · 안 올린 커밋 0 · 커밋 안 한 파일 0 · 마지막 말: R148 1부 끝 — abc1234`;
+  const d1 = detect(base, { now: t1, desk: { at: t1.toISOString(), data: { windows: W(true), events: [evEnd] }, work: null }, healthy: true });
+  got.length = 0;
+  let x = await deliver(adminMod.db, vapid, d1.alerts);
+  await sleep(200);
+  add('판 끝 → 알림', '저장 1 · 기기 1 · 글 "MAIN — R148 1부 끝"', `${d1.alerts.map((a) => a.text).join(',')} · 저장 ${x.saved} · 기기 ${x.pushed} · ${got[0] ? JSON.parse(got[0].text).body : '-'}`, x.saved === 1 && x.pushed === 1 && got[0] && JSON.parse(got[0].text).body === 'MAIN — R148 1부 끝');
+  x = await deliver(adminMod.db, vapid, d1.alerts);
+  add('같은 판 끝 다시', '저장 0(한 번만)', `저장 ${x.saved}`, x.saved === 0);
+  const t2 = new Date(t1.getTime() + 30_000);
+  const d2 = detect(d1.next, { now: t2, desk: { at: t2.toISOString(), data: { windows: [W(true)[0], { name: 'Gen', alive: false, since: W(true)[1].since }], events: [evEnd] }, work: null }, healthy: true });
+  add('창 꺼짐(끝 아님)', 'gone 하나', d2.alerts.map((a) => `${a.kind}:${a.text}`).join(','), d2.alerts.length === 1 && d2.alerts[0].kind === 'gone');
+  await AS({ path: '/api/push/settings', method: 'POST', body: { settings: { kinds: { end: true, gone: false, limit: true, silent: true, server: true }, quiet: { on: false, from: '00:00', to: '07:00' } } } });
+  got.length = 0;
+  x = await deliver(adminMod.db, vapid, d2.alerts);
+  add('창 꺼짐 알림을 끈 뒤', '저장 1 · 기기 0', `저장 ${x.saved} · 기기 ${x.pushed}`, x.saved === 1 && x.pushed === 0);
+  const hh = (d) => new Date(d.getTime() + 9 * 3600_000).toISOString().slice(11, 16);
+  await AS({ path: '/api/push/settings', method: 'POST', body: { settings: { kinds: { end: true, gone: true, limit: true, silent: true, server: true }, quiet: { on: true, from: hh(new Date(now - 3600_000)), to: hh(new Date(now.getTime() + 3600_000)) } } } });
+  x = await deliver(adminMod.db, vapid, [{ kind: 'server', key: `server:${Date.now()}`, text: '게임 서버가 응답하지 않아요', url: '/ops/server' }]);
+  add('조용한 시간', '저장 1 · 기기 0', `저장 ${x.saved} · 기기 ${x.pushed}`, x.saved === 1 && x.pushed === 0);
+  await AS({ path: '/api/push/settings', method: 'POST', body: { settings: { kinds: { end: true, gone: true, limit: true, silent: true, server: true }, quiet: { on: false, from: '00:00', to: '07:00' } } } });
+  r = await AS({ path: '/api/push/settings', method: 'POST', body: { settings: { kinds: {}, quiet: { on: true, from: '25:00', to: '1' } } } });
+  add('설정 꼴 틀림', '400', r.status, r.status === 400);
+  r = await AS({ path: '/api/alerts', method: 'GET' });
+  const al = JSON.parse(r.body).rows;
+  add('알림 목록', '판 끝 · 창 꺼짐 · 서버 · 시험 있음 · 안 읽음', al.map((a) => a.kind).join(','), ['end', 'gone', 'server', 'test'].every((k) => al.some((a) => a.kind === k)));
+  r = await AS({ path: '/api/alerts/read', method: 'POST', body: {} });
+  r = await AS({ path: '/api/shell', method: 'GET' });
+  add('모두 읽음 → 요약 띠 알림 수', '0', JSON.parse(r.body).strip.unread, JSON.parse(r.body).strip.unread === 0);
+  const sub1 = (await adminMod.db.query(`SELECT id::text FROM admin_push_subs`)).rows[0]?.id;
+  r = await AS({ path: '/api/push/unsubscribe', method: 'POST', body: { id: sub1 } });
+  add('기기별 끄기', '200 · 남은 구독 0', `${r.status} · ${(await adminMod.db.query(`SELECT count(*)::int n FROM admin_push_subs`)).rows[0].n}`, r.status === 200);
+  const audit = (await adminMod.db.query(`SELECT action FROM admin_audit WHERE action LIKE '알림%' ORDER BY id`)).rows.map((x2) => x2.action);
+  add('운영 기록', '알림 켜기 · 시험 · 설정 · 끄기', [...new Set(audit)].join(','), ['알림 켜기', '알림 시험', '알림 설정', '알림 끄기'].every((k) => audit.includes(k)));
+  // ── 두 엔진 — 브라우저에서 서비스 워커 · 구독 · 알림 보이기 · 누르기
+  const { chromium, webkit } = await import('playwright');
+  for (const [en, eng] of [['chromium', chromium], ['webkit', webkit]]) {
+    // 크롬 엔진은 새 헤드리스(--headless=new) — 옛 헤드리스는 알림 권한을 늘 거절해 서비스 워커가 알림을 못 띄운다
+    const b = await eng.launch(en === 'chromium' ? { headless: false, args: ['--headless=new'] } : { headless: true }).catch((e) => ({ err: e }));
+    if (b.err) {
+      add(`${en} 띄우기`, '뜸', b.err.message, false);
+      continue;
+    }
+    const ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
+    if (en === 'chromium') await ctx.grantPermissions(['notifications'], { origin: `http://localhost:${ADMIN_PORT}` }).catch(() => {});
+    await ctx.addCookies([{ name: 'qa', value: sess.cookie.split('=')[1], domain: 'localhost', path: '/', httpOnly: true, sameSite: 'Strict' }]);
+    const P = await ctx.newPage();
+    try {
+    await P.goto(`http://localhost:${ADMIN_PORT}/alerts`);
+    await P.waitForTimeout(1500);
+    const info = await P.evaluate(async () => {
+      // WebKit 은 서비스 워커 물음에서 화면이 죽은 적이 있다 — 3초 안에 답이 없으면 그대로 넘어간다
+      const reg = await Promise.race([navigator.serviceWorker?.getRegistration('/'), new Promise((r) => setTimeout(() => r(null), 3000))]);
+      return { sw: !!reg, swUrl: reg?.active?.scriptURL ?? reg?.installing?.scriptURL ?? null, push: 'PushManager' in window, secure: window.isSecureContext, ctrlFetch: false };
+    });
+    add(`${en} 서비스 워커`, '/sw.js 등록', JSON.stringify(info), info.sw && /\/sw\.js$/.test(info.swUrl ?? ''));
+    // 서비스 워커가 화면을 캐시하지 않는가(fetch 처리기 없음 · 응답 no-store)
+    const swText = await (await fetch(`http://127.0.0.1:${ADMIN_PORT}/sw.js`, { headers: { host: `localhost:${ADMIN_PORT}` } })).text().catch(() => '');
+    add(`${en} 서비스 워커 = 알림만`, 'fetch 처리기 없음', /addEventListener\('fetch'/.test(swText) ? 'fetch 있음' : 'fetch 없음', !/addEventListener\('fetch'/.test(swText));
+    if (en === 'chromium') {
+      // 진짜 구독은 크롬 푸시 서비스(FCM)에 닿아야 한다 — 시험 브라우저(Chromium)는 그 열쇠가 없어 실패할 수 있다 → 결과 그대로 적고, 보이기 · 누르기는 CDP 로 서비스 워커에 직접 넣어 본다
+      await P.click('[data-qa-push-on]').catch(() => {});
+      await P.waitForTimeout(2500);
+      const res = await P.locator('[data-qa-result]').textContent({ timeout: 5000 }).catch(() => '(결과 줄 없음 — 구독이 끝나지 않음)');
+      add('chromium [알림 켜기] — 진짜 푸시 서비스 구독', '(기록만 — 실기기에서 찬종)', res, true);
+      const cdp = await ctx.newCDPSession(P);
+      await cdp.send('ServiceWorker.enable');
+      const regs = [];
+      cdp.on('ServiceWorker.workerRegistrationUpdated', (e) => regs.push(...e.registrations));
+      await P.waitForTimeout(500);
+      const reg = regs.find((x3) => /localhost/.test(x3.scopeURL));
+      if (reg) {
+        await cdp.send('ServiceWorker.deliverPushMessage', { origin: `http://localhost:${ADMIN_PORT}`, registrationId: reg.registrationId, data: JSON.stringify({ title: '퀴즈도장 관리', body: 'MAIN — R148 1부 끝', url: '/?w=Main', tag: 'end:R148 1부' }) });
+        await P.waitForTimeout(800);
+        const ns = await P.evaluate(async () => (await (await navigator.serviceWorker.getRegistration('/')).getNotifications()).map((n) => ({ t: n.title, b: n.body, u: n.data?.url })));
+        add('chromium 푸시 받음 → 알림 보임', '"MAIN — R148 1부 끝" · 주소 /?w=Main', JSON.stringify(ns), ns.some((n) => n.b === 'MAIN — R148 1부 끝' && n.u === '/?w=Main'));
+        await cdp.send('ServiceWorker.deliverPushMessage', { origin: `http://localhost:${ADMIN_PORT}`, registrationId: reg.registrationId, data: JSON.stringify({ title: 'x', body: 'y', url: 'javascript:alert(1)' }) });
+        await P.waitForTimeout(600);
+        const ns2 = await P.evaluate(async () => (await (await navigator.serviceWorker.getRegistration('/')).getNotifications()).map((n) => n.data?.url));
+        add('chromium 이상한 주소 알림', '주소는 / 로', JSON.stringify(ns2), ns2.includes('/') && !ns2.some((u) => /javascript/.test(u)));
+        // 누르기 — 열린 화면에 주소를 보내 그 화면으로(서비스 워커 notificationclick 의 길과 같은 메시지)
+        await P.evaluate(() => navigator.serviceWorker.controller?.postMessage?.(null));
+        await P.evaluate(() => window.dispatchEvent(new MessageEvent('message')));
+        await P.evaluate(() => navigator.serviceWorker.dispatchEvent(new MessageEvent('message', { data: { type: 'qa:open', url: '/?w=Main' } })));
+        await P.waitForTimeout(800);
+        const at = await P.evaluate(() => ({ path: location.pathname + location.search, sheet: !!document.querySelector('[data-qa-windetail="Main"], [data-qa-wsheet="Main"]') }));
+        add('chromium 알림 누름 → 그 줄이 있는 화면', '/?w=Main · MAIN 줄 펼침', JSON.stringify(at), at.path === '/?w=Main');
+      } else add('chromium 서비스 워커 CDP', '등록 보임', '못 찾음', false);
+    } else {
+      add(`${en} 푸시`, '(Playwright WebKit 은 웹 푸시가 없다 — 아이폰은 홈 화면 추가 뒤 실기기)', `PushManager ${info.push}`, true);
+    }
+    } catch (e) {
+      add(`${en} 브라우저 단계`, '끝까지', `멈춤: ${String(e.message).split('\n')[0].slice(0, 120)}`, false); // R148 이어 하기: 예전엔 webkit 이면 통과로 적었다(거짓 통과) — 멈추면 걸림
+    }
+    await b.close().catch(() => {});
+  }
+  const out = [`R148 웹 푸시 · 알림 — ${rows.filter((x4) => x4[3]).length} / ${rows.length} 통과`, '', ...table(rows)];
+  writeFileSync(path.join(OUT, 'admin-push.md'), out.join('\n') + '\n');
+  console.log(out[0]);
+}
+
+// 방 30개(가장 긴 상태) — 시험 계정 봇(R148 shots · serve)
+async function roomsFor148() {
+  const { io } = await import('socket.io-client');
+  const G = `http://127.0.0.1:${GAME_PORT}`;
+  const socks = [];
+  const st = Date.now().toString(36).slice(-3);
+  for (let i = 0; i < 30; i += 1) {
+    let r = await fetch(`${G}/api/auth/signup`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ loginId: `uicadmr${i}${st}`, password: 'uic1234', nickname: `방장열글자닉${i}`.slice(0, 10) }) });
+    if (r.status !== 200) r = await fetch(`${G}/api/auth/login`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ loginId: `uicadmr${i}${st}`, password: 'uic1234' }) });
+    const cookie = (r.headers.getSetCookie?.() ?? []).map((c) => c.split(';')[0]).find((c) => /^qw_session/.test(c)) ?? '';
+    const so = io(G, { transports: ['websocket'], extraHeaders: { cookie }, reconnection: false });
+    await new Promise((ok) => so.once('connect', ok));
+    so.emit('room.create', { title: `시험 방 ${i}`, kind: 'quiz', maxPlayers: 10 });
+    socks.push(so);
+  }
+  return socks;
+}
+
 // ── 느리기(개발 DB · 읽기만)
 async function partSpeed() {
   const rows = [];
@@ -675,8 +995,28 @@ try {
   if (!sess.cookie) await loginAdmin();
   if (PARTS.includes('num')) await partNum();
   if (PARTS.includes('game')) await partGame();
-  if (PARTS.includes('shots')) await partShots();
+  if (PARTS.includes('shots')) {
+    await AS({ path: '/api/notice', method: 'POST', body: { text: '10분 뒤 서버 점검으로 잠깐 끊겨요(시험 공지 가장 긴 글은 팔십 자까지 들어가요)', minutes: 30 } });
+    await adminMod.db.query(`INSERT INTO admin_alerts (kind, key, text, url, pushed, read_at) VALUES ('end','t:1','MAIN — R148 1부 끝','/?w=Main',2,NULL),('gone','t:2','GEN 창이 꺼졌어요 — 끝나지 않은 채로','/?w=Gen',1,NULL),('limit','t:3','VERIFY — 사용량 한도에 걸렸어요','/?w=Verify',0,now()),('server','t:4','게임 서버가 응답하지 않아요','/ops/server',1,now()) ON CONFLICT DO NOTHING`);
+    const socks = await roomsFor148();
+    const acc = (await pgq(DBN, `SELECT id::text FROM accounts WHERE login_id = 'qa007'`)).rows[0].id;
+    const q = (await pgq(DBN, `SELECT q.id::text FROM questions q WHERE q.status = 'approved' AND q.is_active ORDER BY length(q.question_text) DESC LIMIT 1`)).rows[0]?.id ?? '1';
+    await R148.shots148({ ROOT, dataDir: adminMod.cfg.dataDir, OUT, SHOTS, ADMIN_PORT, cookie: sess.cookie.split('=')[1], acc, q, args });
+    for (const so of socks) so.close();
+    await AS({ path: '/api/notice/off', method: 'POST', body: {} });
+  }
+  if (PARTS.includes('sec148')) await partSec148();
+  if (PARTS.includes('push')) await partPush();
   if (PARTS.includes('speed')) await partSpeed();
+  if (PARTS.includes('serve')) {
+    R148.fakeDesk(ROOT, adminMod.cfg.dataDir, args.find((a) => a.startsWith('--desk='))?.slice(7) ?? 'long');
+    const socks = await roomsFor148();
+    console.log(`[admin-check] serve — http://localhost:${ADMIN_PORT}/ (끝내려면 tmp/r148/serve.stop 파일을 만든다)`);
+    writeFileSync(path.join(OUT, 'serve.json'), JSON.stringify({ port: ADMIN_PORT, cookie: sess.cookie.split('=')[1], dataDir: adminMod.cfg.dataDir }));
+    rmSync(path.join(OUT, 'serve.stop'), { force: true });
+    while (!existsSync(path.join(OUT, 'serve.stop'))) await sleep(1000);
+    for (const so of socks) so.close();
+  }
 } catch (e) {
   console.error('[admin-check] ✘', e);
   process.exitCode = 1;

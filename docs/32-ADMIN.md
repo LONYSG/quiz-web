@@ -1,4 +1,4 @@
-# 32. 관리 페이지 — admin.quizdojang.com (R147 2부 · 2026-12-10 · 정본)
+# 32. 관리 페이지 — admin.quizdojang.com (R147 2부 · R148 1부 운영판 · 2026-12-10 · 정본)
 
 찬종 12-09: "ops.bat 도 도메인 넣어서 관리 페이지로 옮겨주면 좋겠음. 언제든지 접속해서 관리 할 수 있도록. … 기존 ops 에서 필요한거만 남기고 더 추가되면 좋은 기능들 있다면 (서비스 관리 페이지 성격) 더 추가하고 체계화, 구체화 시켜."
 고른 것: 주소 admin.quizdojang.com · 로그인 = 전용 암호만 · 보는 화면 = 대시보드 · 문항 현황 · 플레이 통계 · 작업 현황(데스크탑) · 계정 목록 자세히 · 바꾸는 기능 = 계정 정지 · 서버 다시 켜기 · 데스크탑 전원 · 점검 공지 · 방 관리.
@@ -26,7 +26,7 @@
 - 게임 서버는 Host 가 관리 주소면 화면 · API · `/healthz` · 소켓 모두 404/거절(`ADMIN_HOSTNAME` · 기본 admin.quizdojang.com) — 터널 규칙이 빠져도 관리 주소에서 게임이 열리지 않는다.
 - 관리 프로그램은 Host 가 `ADMIN_HOSTS`(실 서버 = admin.quizdojang.com · 시험 = localhost)가 아니면 404.
 
-## 2. 화면 (메뉴 9 — PC 왼쪽 · 휴대폰 위 ☰ 창 하나에 목록)
+## 2. 화면 (★ R148: 운영판 — 메뉴 14 · 휴대폰 아래 탭 다섯 · PC 왼쪽 세로 메뉴 · 아래 R148 절이 R147 의 꼴을 바꾼다)
 | 메뉴 | 주소 | 보이는 것 | 할 수 있는 것 |
 |---|---|---|---|
 | 대시보드 | `/` | 카드 여섯(한 화면 · 30초마다 · 보일 때만): 지금(접속 · 방 종류별 · 혼자 하기 중) · 판 · 사람(오늘 / 어제 / 7일 — 방문 · 가입 · 같이 · 혼자 · 7일 종류별) · 서버(응답 · 켜진 지 · 버전 · 메모리 · 디스크 · 자동 재시작 · 재부팅 대기) · 백업(마지막 · 크기 · R2) · 처리 안 된 제보 · 데스크탑(켜짐 · 도는 창) | 카드를 누르면 그 화면 |
@@ -42,6 +42,53 @@
 | 로그인 · 처음 설정 | `/` · `/setup#토큰` | 암호 한 칸 · 잠김 알림 / 새 암호 두 칸(8자 이상) · 만료 · 쓴 주소 알림 | |
 
 확인 창 = 게임의 묻는 창 그대로([취소] [하는 일] · 잃는 일 빨강 · 그 밖 보라). 다시 켜기 · 데스크탑 끄기 / 다시 시작은 사람이 있으면 그 글("다시 켜기" · "끄기" · "다시 시작")을 쳐야 단추가 눌린다.
+
+## 2-R148. 운영판 꼴(R148 1부 · 찬종 12-10 "B 구성만 쓰고 테마는 A 테마로 밝게" · 시안 docs/design/r148/mock-B.dc.html)
+- **틀**: 머리 줄(왼쪽 "퀴즈도장 관리" · 오른쪽 데스크탑 한 줄 "● 데스크탑 켜짐 · 램 14 / 32GB" / "● 데스크탑 꺼짐 · 마지막 소식 n분 전" — 모든 화면 같은 자리 · 누르면 작업 화면 데스크탑 칸) → **요약 띠 넷**(도는 창 · 할 일(찬종-확인 00 의 "하실 것" 번호 줄 수) · 알림(안 읽은 수) · 사용량(알 수 있으면 "정상 / 한도" — 창 기록 · gpt 줄에 한도 글이 보일 때 · 모르면 "램 %" 로 바뀜 · 퍼센트를 지어내지 않는다)) → 내용 칸.
+- **메뉴 한 표**(`admin/web/src/App.tsx` MENU — PC · 휴대폰이 같은 차례): 작업(`/`) · 서버(`/ops/server`) · 계정 · 문항 │ 대시보드(`/dashboard`) · 제보 · 통계 · 공지 · 방 · 백업 · 로그 · 알림(`/alerts`) · 운영 기록 · 설정. 휴대폰 = 아래 탭 다섯(작업 · 서버 · 계정 · 문항 · 더보기 — 더보기 = 나머지 열 줄 · 안전 영역 위) · PC = 왼쪽 세로 메뉴 13rem(전 항목 · 알림 수 딱지).
+- **생김새**: 카드 대신 줄 · 칸 제목은 작은 굵은 흐린 글(상자 밖) · 흰 상자 안 줄들은 구분선 · 숫자 고정폭 · 상태 = 점(색) + 글자. 테마 하나(밝은 파스텔 · 옛 밤 테마와 설정 칸은 뺐다). 색 · 글자 = docs/31 2-4.
+- **스크롤**: 화면 전체 0 · 가로 0(어디서도). 머리 줄 · 요약 띠 · 아래 탭은 화면에 붙고 **내용 칸(.qa-main)만 세로로** 칸 안 스크롤(기록 · 표). 대시보드는 휴대폰 아이폰 SE(360×600)에서도 한 화면(줄을 합쳐 454/454px). 넓은 표는 자리가 모자라면 **줄 카드로 쌓는다**(`ui.tsx` Table — 펼친 표의 본래 폭 > 상자 폭이면 · 칸마다 작은 이름).
+- **[작업] 화면**(`/` · `pages/Work.tsx` · API `GET /api/work`): 휴대폰 차례 = 작업 창 넷 → 문항 흐름 → 기록 → 끝난 판 → 찬종이 할 일 → 데스크탑 → 보낸 일. PC(내용 폭 880 이상) 두 열 = 왼쪽(작업 창 · 문항 흐름 · 데스크탑 · 보낸 일) · 오른쪽(기록 · 끝난 판 · 할 일) — 열 안 차례는 휴대폰과 같다.
+  - **작업 창 줄**(설계 · MAIN · GEN · VERIFY): 이름 · "판 · 단계 n / m 이름" · 진행 막대 · 오른쪽 단추([띄우기] 보라 / [닫기] 빨강 테두리) · 아래 흐린 줄 "상태 · 걸린 시간 · “마지막 말”". 줄을 누르면 PC = 그 줄 아래 · 휴대폰 = 아래에서 올라오는 창: 단계 표 전체(끝 ✓ · 지금 ▶ · 단계마다 시작 시각) · 그 창 기록 끝 30줄 · 안 올린 커밋 · 커밋 안 한 파일(저장소 전체 — 창들이 같은 폴더) · 같은 창 claude 가 둘 이상이면 빨강 한 줄.
+  - **상태 낱말**(`admin/src/work.ts` windowView): 도는 중(떠 있고 마지막 기록이 멈춤이 아님) / 기다리는 중(떠 있고 마지막 기록이 "멈춤" — 배경 일이 도는 것일 수 있다) / 사용량 한도(그 창 마지막 기록 · 마지막 말에 한도 글) / 끝남 — <마지막 커밋 글>(창이 없고 마지막 멈춤이 "R148 1부 끝" 같은 판 끝을 말함) / 꺼짐(창이 없음 · 끝 아님) / 안 떠 있음(띄운 적 없음).
+  - **단계**: 작업 창이 스스로 `node scripts/worker-log.mjs stage <n> <m> <이름>` 을 부른다(docs/16 2-2) → `tmp/main-remote/stage-<창>.json` → 일꾼이 보냄. 단계 표가 없으면 "단계 표 없음"(막대 없음).
+  - **끝난 판**: `ai-out/` 의 R · G · V 보고(.txt) 가운데 git 마지막 커밋 시각 순 20 — 이름 · 날짜 · 맨 위 한 줄(`STATUS:` 줄 → "★ 한 줄:" → 첫 내용 줄) · 누르면 본문(글 그대로 · 고정폭 · 창 안 스크롤). 본문은 일꾼이 바뀌었을 때만(또는 60분마다) 보내고(하나 200KB 까지 — 넘으면 앞부분 + 잘림 표시) 화면은 누를 때 `GET /api/work/report/:이름` 으로 가져온다.
+  - **찬종이 할 일**: 저장소 `찬종-확인.md` 의 "## 00." 절 — 표 · 굵은 글 · 링크(http(s)만) · 목록 · 제목만 꾸밈(`md.tsx` — HTML 로 넣지 않는다) · [더 보기] = 파일 전체(`GET /api/work/todo`). 보기만.
+  - **기록**: events.log 끝 200줄을 사람 말로(창 시작 · 단계 · 말 받음 · 멈춤(마지막 말) · 커밋(저장소 전체에서 바뀐 때 한 번) · 판 끝 · 한도 · 창 뜸/꺼짐(일꾼이 적음) · gpt 줄 세움 / 끝(tmp/gpt-run) · 올리기 · 일꾼). `<task-notification>` 같은 기계 글은 접어 "배경 일 알림 n줄 접음". 창 거르기 알약(전부 · 설계 · MAIN · GEN · VERIFY · gpt) · 30줄 + [더 보기].
+- **누르는 것**(C): 창마다 [띄우기]([처음부터] = 고정 명령 · [이어 하기] = 고정 글 하나 — 자유 입력 없음 · 설계 창은 고정 명령만) · [닫기](빨강 · "닫기"를 쳐야 · 설계 창은 "설계 창이 일하는 중이면 그 일이 끊깁니다") · 데스크탑 [켜기](깨우기) [다시 시작] [끄기](빨강 · 도는 창이 있으면 그 이름을 보이고 글을 쳐야). 서버도 같은 글을 다시 본다(`/api/desktop/job` — 이름 13개 고정 · 떠 있는 창 띄우기 거절 · 같은 창 띄우기 줄 서 있으면 거절).
+
+## 2-R148-흐름. 문항 흐름판 — 어느 파일의 어느 칸을 세나(데스크탑 `scripts/agent-collect.mjs` flow() · 읽기만 · done 표시 없는 "쓰는 중" 파일은 세지 않는다)
+| 줄 | 센 것 | 파일 · 칸 | 누르면 |
+|---|---|---|---|
+| ① web 대기 | 0바이트(아직 안 받은) 결과 수 / 보낼 조각 수 | `web-desk/newq/받은것/결과-N.json` 크기 0 / `web-desk/newq/보낼것/조각-N.txt` 수 | 0바이트 결과 번호 |
+| ② 재료 | 검사 끝난 재료 가운데 카드가 아직 없는 장수 | `web-desk/tone/보낼것/새재료-N.json`(`done: true` · `items` 수) 가운데 `받은것/새카드-N.json`(done)이 없는 N | 그 N |
+| ③ 판정 대기 | 카드는 왔는데 판정 파일 어디에도 없는 장수 | `받은것/새카드-N.json`(done · `cards` · status 가 있으면 ready 만)의 key 가 `data/pipeline/audit/v*-newcards*.json` · `v*-fixN.json`(done · `cards`/`results`/`items` 의 key)에 없음 | 그 N |
+| ④ 고침 대기 | (가) 마지막 판정이 fix 인데 고침 결과가 없는 장수 / (나) 고침 결과는 왔는데 판정이 없는 장수 | (가) 판정 파일을 판 번호 순(같은 판이면 fix 가 뒤)으로 읽은 마지막 verdict = fix 이고, 그 key 가 그 판정의 고침 번호보다 큰 `받은것/새카드-고침-N.json`(done)에 없음 · (나) `새카드-고침-N.json`(done) 가운데 `v*-fixN.json` 이 없고 N 이 판정된 고침 번호의 가장 큰 것보다 큰 것 | (나)의 고침 묶음 |
+| ⑤ 실 DB 활성 | 관리 프로그램이 직접 | `questions` status approved · is_active · 등급(difficulty_score) 분포 ↔ 목표 3: 30 · 2: 25 · 4: 20 · 1: 15 · 5: 10 | — |
+- 파일 시각(mtime)은 쓰지 않는다 — git 으로 받은 PC 는 모든 파일 시각이 같다. ④(나)의 "가장 큰 것보다 큼"은 고침-2 ~ 11 무렵 판정이 v*-newcards 안에 들어가 fixN 파일이 없어서(그 묶음을 대기로 세지 않게). ④(가)는 어림 — 두 번 고쳐도 안 서서 버린 카드도 fix 로 남아 센다.
+- 못 센 칸은 "—" 와 까닭(일꾼이 보낸 `flow.error`).
+
+## 2-R148-알림. 관리 페이지 자체 알림(웹 푸시 · D)
+- **판단**(`admin/src/alerts.ts` detect — 관리 프로그램이 30초마다 · 일꾼이 보낸 상태 + 게임 서버 응답 · 상태는 자료 폴더 alert-state.json): ① 판 끝(기록의 멈춤 마지막 말 · 커밋 글에 "R148 1부 끝" · "G136 끝" — "끝 점검"은 아님) ② 창이 꺼짐(떠 있던 창이 다음 소식에 없음 · 판 끝으로 끝난 것은 빼고) ③ 사용량 한도 걸림 / 풀림(창 · gpt) ④ 데스크탑 소식 없음 3분(켜져 있던 것이) ⑤ 게임 서버 내려감(두 번 잇따라 응답 없음) / 다시 응답. 처음 켜질 때는 알림 없이 지금으로 맞춘다 · 데스크탑 소식이 끊긴 동안은 창 판단을 하지 않는다.
+- **한 번만**: `admin_alerts.key`(고유 — 예 `end:R148 1부` · `gone:Main:<띄운 시각>`) · 글은 한 줄 · 창 이름 · 판 이름 · 데스크탑 · 서버만(비밀값 · 계정 이름 없음) · 누르면 그 줄이 있는 화면(`/?w=Main` · `/ops/server` — 주소는 `/` 로 시작하는 글자만).
+- **보내기**(`admin/src/push.ts` — 새 의존성 없이 node:crypto): VAPID(RFC 8292 · ES256 JWT · 12시간) + 내용 암호(RFC 8291 aes128gcm) · TTL 24시간 · 404/410 = 죽은 구독 지움 · 기기별 실패 수. 종류별 켜고 끄기(판 끝 · 창 꺼짐 · 사용량 한도 · 데스크탑 소식 없음 · 게임 서버) · 조용한 시간 하나(서울 · 그 동안은 목록에만).
+- **기기**: 알림 화면 [알림 켜기] → 권한 → 구독(`/api/push/subscribe` — https + 알려진 푸시 서비스 호스트만: fcm.googleapis.com · android.googleapis.com · updates.push.services.mozilla.com · web.push.apple.com · *.push.apple.com · *.notify.windows.com · 포트 · 사용자 정보 없음) · 기기 이름(40자 · < > 지움) · 10대까지 · 기기별 [끄기] · [시험 알림].
+- **홈 화면에 추가**: `manifest.webmanifest`(이름 "퀴즈도장 관리" · 아이콘 = 게임 공식 로고 icon-192/512 · 빌드가 client/public 에서 복사) · 서비스 워커 `sw.js` = **push · notificationclick 만**(fetch 처리기 없음 — 화면을 캐시하지 않는다 · 응답은 모두 no-store 그대로). 아이폰은 사파리 공유 → "홈 화면에 추가" 한 뒤 그 아이콘으로 열어야 알림이 된다.
+- 표: `admin_alerts` · `admin_push_subs` · `admin_settings`(마이그레이션 0050 · 관리 DB 역할 권한은 admin-role.sql 끝 줄).
+
+## 2-R148-참고. 참고한 것(R148 1부 0 · 2026-12-10 — 실제로 연 주소만 · 코드는 가져오지 않음 · 배치와 정보 차례만)
+| 연 주소 | 본 날 | 가져온 생각 |
+|---|---|---|
+| https://github.com/tabler/tabler (★ 42.2k) · https://preview.tabler.io/ | 12-10 | 맨 위 숫자 줄 → 표 · 기록 피드는 카드가 아니라 "굵은 이름 + 한 일 + 시각" 한 줄씩 |
+| https://docs.tabler.io/ui/components/tables | 12-10 | 좁은 화면에서 표 한 줄을 쌓은 덩어리로 · 칸마다 작은 이름(data-label) · 긴 글 칸은 … → 우리 Table 쌓기 |
+| https://docs.tabler.io/ui/layout/navbars | 12-10 | 세로 메뉴는 좁으면 접힘(우리는 시안 B 대로 아래 탭) |
+| https://github.com/satnaing/shadcn-admin (★ 17.2k) · https://ui.shadcn.com/docs/components/sidebar | 12-10 | 왼쪽 메뉴 폭 고정(16rem 안팎) — 데모 https://shadcn-admin.netlify.app/ 는 자바스크립트 화면이라 내용을 못 엶 |
+| https://github.com/ColorlibHQ/AdminLTE (★ 45.7k) · https://adminlte.io/themes/v3/ | 12-10 | 요약 상자 넷(큰 숫자 하나 + 짧은 이름) → 요약 띠 · 메뉴 칸 옆 숫자 딱지 → 알림 수 · 할 일 줄에 나이 |
+| https://github.com/ant-design/ant-design-pro (★ 39.0k) | 12-10 | README 의 Monitor · Workplace 묶음 이름만 — 데모 https://preview.pro.ant.design/ 는 자바스크립트 화면이라 못 엶 |
+| https://github.com/louislam/uptime-kuma (★ 95.4k) · wiki Status-Page · src/components/HeartbeatBar.vue | 12-10 | 상태 = 색 + 칸(막대) · 폭에 맞춰 최근 것만 · 폰은 덧 글을 숨김 |
+| https://grafana.com/docs/grafana/latest/dashboards/build-dashboards/best-practices/ | 12-10 | 큰 것 → 자세한 것 · 손볼 것만 앞에 · 색은 뜻을 정해 씀(초록 = 됨 · 빨강 = 잃는 일 · 주황 = 대기/한도) |
+| https://www.nngroup.com/articles/dashboards-preattentive/ | 12-10 | 한눈에 · 색은 글자 · 모양을 거들 뿐(상태 = 점 + 글자) · 게이지보다 막대 |
+- 폰 아래 탭은 연 쪽 어디에도 없었다(모두 메뉴 접기) — 아래 탭은 찬종이 고른 시안 B 꼴(엄지가 닿는 자리)이라 그대로.
 
 ## 3. API (모두 `Cache-Control: no-store` · 세션 없으면 401 · 바꾸는 요청은 세션 + Origin + `X-CSRF`)
 | 길 | 읽기/쓰기 | 건드리는 표 · 명령 | 운영 기록 |
@@ -98,6 +145,14 @@
 7. 데스크탑 일꾼: 데스크탑에서 `ssh-keygen -t ed25519 -f %USERPROFILE%\.ssh\quiz_agent_ed25519 -N ""` → 공개 열쇠를 4 가 찍은 꼴로 서버 PC `~quizadmin/.ssh/authorized_keys` 에 → 데스크탑 `tmp\main-remote\agent.json` = `{"mode":"ssh","host":"quizdojang-lan","user":"quizadmin","key":"C:\\Users\\pcj\\.ssh\\quiz_agent_ed25519"}` → `powershell -File scripts\main-remote.ps1 -RegisterAgent`.
 8. 설정 주소를 만들어 찬종에게(아래).
 
+★ R148 1부 덧깔기(이미 깔린 287b2a45 위 · 설계 창 · 순서대로):
+1. `sudo quizdojang-deploy <R148 1부 커밋>` — 마이그레이션 0050(admin_alerts · admin_push_subs · admin_settings)이 같이 들어간다 · 관리 빌드(화면 · sw.js · manifest · 아이콘 복사) 포함.
+2. `ssh quizdojang 'sudo bash -s' < ops/server/11-admin.sh` — 덧깔기: 0050 표 권한(admin-role.sql 끝 줄) · VAPID 열쇠 새로(없을 때만) · sshd AllowUsers 에 quizadmin(이미 있으면 그대로 — 12-10 설계가 손으로 넣은 것) · 관리 프로그램 다시 켬. **비밀값 · 관리 암호 · 세션 · VAPID · 구독은 그대로**(있으면 두고 · 암호 · 세션 · 구독은 DB).
+3. 게임 서버 · 터널은 다시 켤 것 없음(게임 쪽 코드 · env 안 바뀜).
+4. 데스크탑: 일꾼 · 예약 작업은 그대로(QuizAgent 가 `scripts/desktop-agent.ps1` 를 부르므로 git 으로 받은 새 스크립트가 바로 돈다 — `-RegisterAgent` 다시 할 것 없음) · `tmp\main-remote\agent.json` 은 ssh 꼴 그대로. 일꾼이 보내는 글이 커졌다(보고 본문 · 바뀔 때만 · 6MB 한도) — 첫 1분 뒤 `/var/lib/quizdojang-admin/desktop-bodies.json` 이 생기는지.
+5. 확인: 휴대폰으로 admin.quizdojang.com → 아래 탭 · 작업 화면 창 넷 · 문항 흐름 숫자 · 끝난 판 · 할 일 → 알림 → [알림 켜기] → [시험 알림] 이 폰에 뜨는가 · 운영 기록에 알림 켜기 · 시험.
+되돌리기(R148 만): 앞 커밋으로 `quizdojang-deploy` — 0050 표는 남아도 무해(0050 머리말 되돌리기 SQL).
+
 깐 뒤 확인(한 줄씩):
 1. `curl -s -o /dev/null -w '%{http_code}' -H 'Host: admin.quizdojang.com' http://127.0.0.1:4040/robots.txt` → 200 · `… -H 'Host: quizdojang.com' …` → 404.
 2. `curl -s -o /dev/null -w '%{http_code}' -H 'Host: admin.quizdojang.com' http://127.0.0.1:3000/` → 404(게임이 관리 주소를 안 받음).
@@ -125,3 +180,11 @@ ssh quizdojang "sudo -u quizadmin bash -c 'set -a; . /etc/quizdojang/admin.env; 
 
 ## 9. 시험(끝 점검)
 `node scripts/admin-check.mjs` — 시험 DB 사본(quizweb_test + 0049 + quiz_admin 역할 + 가짜 자료) · 게임 시험 서버 · 관리 프로그램(명령 = 가짜 층 — 이 PC 에는 systemd 가 없다) → 보안 표 · 숫자 맞춤 · 게임 쪽(정지 · 방 닫기 · 공지) · 관리 화면 사진(5크기 × 파스텔 · 밤 × 두 엔진) · 느리기(개발 DB 읽기만). 단위 시험 `admin/src/admin.test.ts`(sudoers = 명령 표 · 안쪽 API 문지기 · 가림 · 잠금 길이 · 규칙 · 일꾼 받는 쪽). 게임 화면의 공지 토스트 = `ui-check --r147=notice`.
+
+### 9-1. 데스크탑 일꾼 시험 — 진짜 설정 · 진짜 창을 건드리지 않는 길(R148 · 12-10 15:47 세 창이 함께 꺼진 일 뒤)
+- 진짜 설정 `tmp\main-remote\agent.json`(ssh) 은 **읽기만** — 시험이 덮어쓰지 않는다(15:45 에 시험이 덮어써서 1분마다 도는 진짜 QuizAgent 가 시험 설정으로 돌았다).
+- 시험은 `powershell -File scripts\desktop-agent.ps1 -Once -Config tmp\r148\agent-t\agent.json` — 설정 `{"mode":"local","dataDir":"tmp\r148\agent-t\data","dry":true,"taskPrefix":"QuizProbe"}`. `-Config` 를 주면 일꾼이 쓰는 파일(agent-state · agent-results · agent.log · events.log · 보낸 표시 캐시)이 모두 그 폴더에 생긴다(창 상태 · 진짜 기록은 읽기만).
+- 막아 둔 것(일꾼이 스스로 쉰다): `-Config` 인데 taskPrefix 가 `Quiz` 그대로 → 쉰다 · 진짜 설정에 시험 taskPrefix 가 들어 있음 → 쉰다.
+- 닫기 시험: `main-remote.ps1 -Stop -Window <창> -Probe` 는 `state-Probe<창>.json` 만 본다(예전에는 -Probe 를 보지 않아 시험 일꾼의 close 가 진짜 창을 닫을 수 있었다).
+- 시험 창 예약 작업 `QuizProbe<창>`(시험이 등록 · 끝나면 지움) — 진짜 `Quiz<창>` 으로 시험하지 않는다.
+- ★ 이 PC 의 작업 창(Main · Gen · Verify · Design · 시험 창)은 **Windows Terminal 프로세스 하나**가 다 들고 있다(`-w new` 여도 프로세스는 하나 — 12-10 16:20 잰 것: WindowsTerminal.exe 1개 아래 OpenConsole 둘). 그 프로세스가 끝나면 떠 있던 창이 모두 함께 꺼진다 — 작업 창 · 시험에서 `WindowsTerminal` 을 이름으로 죽이지 않는다.

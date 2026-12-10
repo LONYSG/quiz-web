@@ -30,6 +30,14 @@ export interface AdminConfig {
   webDir: string;
   /** 틀린 답 늦춤(ms) — 시험은 0 */
   failDelayMs: number;
+  /** R148 웹 푸시 VAPID 열쇠(설치 스크립트가 서버에서 만든다 · 없으면 알림은 화면 안에만) */
+  vapidPublic: string;
+  vapidPrivate: string;
+  vapidSubject: string;
+  /** 시험만: 가짜 푸시 서비스 호스트(host:port) — 이 호스트는 http 도 받는다 */
+  pushTestHosts: string[];
+  /** 알림 판단 주기(ms · 0 = 돌리지 않음) */
+  alertEveryMs: number;
 }
 
 const env = (k: string, d = ''): string => process.env[k] ?? d;
@@ -40,7 +48,10 @@ export function loadConfig(): AdminConfig {
     port: Number(env('ADMIN_PORT', '4040')),
     host: env('ADMIN_HOST', '127.0.0.1'),
     databaseUrl: env('ADMIN_DATABASE_URL', env('DATABASE_URL', 'postgresql://quiz:quizlocal@localhost:5434/quizweb')),
-    hosts: env('ADMIN_HOSTS', 'admin.quizdojang.com').split(',').map((s) => s.trim().toLowerCase()).filter(Boolean),
+    hosts: env('ADMIN_HOSTS', 'admin.quizdojang.com')
+      .split(',')
+      .map((s) => s.trim().toLowerCase())
+      .filter(Boolean),
     gameUrl: env('ADMIN_GAME_URL', 'http://127.0.0.1:3000'),
     internalSecret: env('ADMIN_INTERNAL_SECRET'),
     sessionSecret: env('ADMIN_SESSION_SECRET'),
@@ -50,6 +61,14 @@ export function loadConfig(): AdminConfig {
     desktopMac: env('ADMIN_DESKTOP_MAC'),
     webDir: env('ADMIN_WEB_DIR', path.join(HERE, 'web')),
     failDelayMs: Number(env('ADMIN_FAIL_DELAY_MS', '500')),
+    vapidPublic: env('ADMIN_VAPID_PUBLIC'),
+    vapidPrivate: env('ADMIN_VAPID_PRIVATE'),
+    vapidSubject: env('ADMIN_VAPID_SUBJECT', 'mailto:quizdojang@gmail.com'),
+    pushTestHosts: env('ADMIN_PUSH_TEST_HOSTS')
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean),
+    alertEveryMs: Number(env('ADMIN_ALERT_EVERY_MS', '30000')),
   };
 }
 

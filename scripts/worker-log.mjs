@@ -10,10 +10,15 @@
 //   훅이 표준 입력으로 주는 JSON(session_id · transcript_path · prompt …)을 읽는다. 없어도 돈다.
 //   창 이름은 환경 변수 QUIZ_WINDOW(main-remote.ps1 · claude4.ps1 이 넣는다) — 없으면 "?".
 //
+//   ★ R148 — 단계(작업 창이 스스로 부른다 · docs/16 "단계 표"):
+//     node scripts/worker-log.mjs stage <n> <m> <단계 이름…> [--round R148]
+//     → events.log 에 "단계 n / m 이름" 한 줄 + tmp/main-remote/stage-<창>.json(판 · n · m · 이름 · 시각 · 단계 표 · 지난 단계 시작 시각)
+//     판 이름은 --round 가 없으면 ai-out/briefs/<창>.md 첫 줄의 "[MAIN R148 …" 에서 · 단계 표는 지시서의 "단계 표: 1 이름 · 2 이름 …" 줄에서
+//     단계 표가 없는 지시서면 `stage 0 0 -` → 화면은 "단계 표 없음"(막대 대신 걸린 시간만)
 //   적는 곳: tmp/main-remote/events.log (git 밖 · 설계 창이 `main-remote.ps1 -Status` 로 읽는다)
 //   ★ 어떤 일이 있어도 조용히 0 으로 끝난다 — 기록이 작업을 막거나 늦추면 안 된다.
 // =============================================================================
-import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -74,9 +79,57 @@ function freshReports() {
   }
 }
 
+/** 지시서 첫 줄에서 판 이름 · "단계 표:" 줄에서 단계 이름들 */
+export function briefInfo(text) {
+  const lines = String(text || '').split(/\r?\n/);
+  const head = lines.find((l) => l.trim()) || '';
+  const m = head.match(/^\[(?:MAIN|GEN|VERIFY|설계)\s+([RGV]\d+)/);
+  let table = [];
+  for (const l of lines.slice(0, 60)) {
+    const t = l.match(/단계 표[:：]\s*(.+)$/);
+    if (!t) continue;
+    table = t[1].replace(/[.。]\s*$/, '').split(/\s+·\s+/).map((x) => x.trim().match(/^(\d+)\s+(.+)$/)).filter(Boolean)
+      .map((x) => ({ n: Number(x[1]), name: x[2].trim().slice(0, 40) }));
+    if (table.length) break;
+  }
+  return { round: m ? m[1] : '', table };
+}
+
+function stageEvent(win, ts, args) {
+  const ri = args.indexOf('--round');
+  let round = '';
+  if (ri >= 0) { round = one(args[ri + 1], 30); args = args.slice(0, ri).concat(args.slice(ri + 2)); }
+  const n = Math.max(0, Math.min(99, parseInt(args[0], 10) || 0));
+  const m = Math.max(0, Math.min(99, parseInt(args[1], 10) || 0));
+  const name = one(args.slice(2).join(' '), 40) || '-';
+  let info = { round: '', table: [] };
+  try { info = briefInfo(readFileSync(path.join(ROOT, 'ai-out', 'briefs', `${win.toLowerCase()}.md`), 'utf8')); } catch { /* 지시서 없음 */ }
+  if (!round) round = info.round || '-';
+  const f = path.join(DIR, `stage-${win}.json`);
+  let prev = null;
+  try { prev = JSON.parse(readFileSync(f, 'utf8')); } catch { /* 처음 */ }
+  const hist = prev && prev.round === round && Array.isArray(prev.history) ? prev.history.filter((h) => h.n !== n).slice(-40) : [];
+  if (n > 0) hist.push({ n, name, at: ts });
+  hist.sort((a, b) => a.n - b.n);
+  const st = { window: win, round, n, m, name, at: ts, table: n > 0 ? info.table : [], history: hist };
+  mkdirSync(DIR, { recursive: true });
+  writeFileSync(`${f}.tmp`, JSON.stringify(st), 'utf8');
+  renameSync(`${f}.tmp`, f);
+  return n > 0 ? `단계 ${n} / ${m} ${name} · ${round}` : `단계 표 없음 · ${round}`;
+}
+
 try {
   const ev = process.argv[2] || 'event';
-  const inp = readStdin();
+  if (ev === 'stage') {
+    const win = process.env.QUIZ_WINDOW || '?';
+    const now = new Date();
+    const ts = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 19);
+    const what = stageEvent(win, ts, process.argv.slice(3));
+    mkdirSync(DIR, { recursive: true });
+    appendFileSync(path.join(DIR, 'events.log'), `${ts} [${win}] ${what}\n`, 'utf8');
+    process.exit(0);
+  }
+  const inp = ev === 'stage' ? {} : readStdin();
   const win = process.env.QUIZ_WINDOW || '?';
   const now = new Date();
   const ts = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 19);

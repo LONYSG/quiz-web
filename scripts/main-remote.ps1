@@ -20,7 +20,7 @@
 #   ★ 창마다 한 번에 하나: 그 창이 이미 떠 있으면 새로 띄우지 않는다.
 #   ★ 이 스크립트는 git pull 과 WSL 깨우기만 하고 그 밖의 것은 건드리지 않는다. 모델 · 권한 값은 claude4.ps1 과 같다.
 # =============================================================================
-param([ValidateSet('Main', 'Gen', 'Verify', 'Design', 'Gpt', 'Push')][string]$Window = 'Main', [switch]$Register, [switch]$RegisterAgent, [switch]$Status, [switch]$Stop)
+param([ValidateSet('Main', 'Gen', 'Verify', 'Design', 'Gpt', 'Push')][string]$Window = 'Main', [switch]$Register, [switch]$RegisterAgent, [switch]$Status, [switch]$Stop, [switch]$Probe)
 
 $repo = Split-Path -Parent $PSScriptRoot
 $dir = Join-Path $repo 'tmp\main-remote'
@@ -79,8 +79,10 @@ if ($Status) {
 }
 
 if ($Stop) {
-  $s = Get-State $Window
-  if ($s -and $s.alive) { & taskkill /PID $s.pid /T /F | Out-Null; "$Window 창을 닫음(pid $($s.pid) 와 그 아래 프로그램)" } else { "닫을 $Window 창이 없음" }
+  # ★ R148(12-10 15:47 사고 뒤): -Probe 면 시험 창(state-Probe<창>.json)만 본다 — 진짜 창 파일을 읽지도 닫지도 않는다
+  $sw = $(if ($Probe) { "Probe$Window" } else { $Window })
+  $s = Get-State $sw
+  if ($s -and $s.alive) { & taskkill /PID $s.pid /T /F | Out-Null; "$sw 창을 닫음(pid $($s.pid) 와 그 아래 프로그램)" } else { "닫을 $sw 창이 없음" }
   return
 }
 
@@ -126,6 +128,31 @@ if ($Window -eq 'Gpt') {
     Add-Content -Encoding UTF8 (Join-Path $dir 'events.log') "$(& $stamp) [Gpt] 줄 세움 · $ln · $out"
   }
   Add-Content -Encoding UTF8 $log "$(Get-Date -Format s) [Gpt] $($lines.Count)줄 처리 · git: $($pull -replace '\s+', ' ')"
+  return
+}
+
+# ── ★ R148 시험(-Probe): 진짜 작업 창 대신 이름만 다른 시험 창을 같은 길(Windows Terminal)로 띄운다 — claude · git · WSL 을 건드리지 않는다
+#   예약 작업 QuizProbe<창>(시험이 등록 · 끝나면 지움)이 부른다 · 상태 파일은 state-Probe<창>.json · 닫기 = -Stop -Window <창> -Probe
+if ($Probe) {
+  $s = Get-State "Probe$Window"
+  if ($s -and $s.alive) { Add-Content -Encoding UTF8 $log "$(Get-Date -Format s) [Probe$Window] 이미 떠 있음(pid $($s.pid)) — 새로 띄우지 않음"; return }
+  $cmd = "`$host.UI.RawUI.WindowTitle = '$Window (probe)'; Write-Host 'R148 시험 창 — 진짜 작업 창이 아니다(관리 페이지 띄우기 시험)'; Start-Sleep 900"
+  $p = $null
+  $wt = 'C:\Tools\WindowsTerminal\WindowsTerminal.exe'
+  if (Test-Path $wt) {
+    $enc = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($cmd))
+    Start-Process $wt -ArgumentList @('-w', 'new', '-d', $repo, 'powershell', '-NoExit', '-ExecutionPolicy', 'Bypass', '-EncodedCommand', $enc) -WorkingDirectory $repo
+    for ($i = 0; $i -lt 40 -and -not $p; $i++) {
+      Start-Sleep -Milliseconds 500
+      $c = Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" | Where-Object { $_.CommandLine -like "*$enc*" } | Sort-Object CreationDate -Descending | Select-Object -First 1
+      if ($c) { $p = Get-Process -Id $c.ProcessId -ErrorAction SilentlyContinue }
+    }
+  }
+  if (-not $p) { $p = Start-Process powershell -ArgumentList @('-NoExit', '-ExecutionPolicy', 'Bypass', '-Command', $cmd) -WorkingDirectory $repo -PassThru }
+  Start-Sleep -Milliseconds 800
+  $p.Refresh()
+  [pscustomobject]@{ pid = $p.Id; started = $p.StartTime.ToString('o'); prompt = '(시험 창)'; wt = [bool](Test-Path $wt) } | ConvertTo-Json | Set-Content (Join-Path $dir "state-Probe$Window.json") -Encoding UTF8
+  Add-Content -Encoding UTF8 $log "$(Get-Date -Format s) [Probe$Window] 시험 창 띄움 pid $($p.Id) · Windows Terminal $([bool](Test-Path $wt))"
   return
 }
 

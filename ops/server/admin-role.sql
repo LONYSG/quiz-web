@@ -24,3 +24,9 @@ GRANT SELECT, INSERT ON admin_audit TO quiz_admin;
 GRANT USAGE ON SEQUENCE admin_audit_id_seq TO quiz_admin;
 GRANT SELECT, INSERT, UPDATE ON site_notice TO quiz_admin;
 GRANT USAGE ON SEQUENCE site_notice_id_seq TO quiz_admin;
+-- R148(0050) — 관리 페이지 자체 알림 · 푸시 구독 · 알림 설정
+GRANT SELECT, INSERT, UPDATE ON admin_alerts TO quiz_admin;
+GRANT USAGE ON SEQUENCE admin_alerts_id_seq TO quiz_admin;
+GRANT SELECT, INSERT, UPDATE, DELETE ON admin_push_subs TO quiz_admin;
+GRANT USAGE ON SEQUENCE admin_push_subs_id_seq TO quiz_admin;
+GRANT SELECT, INSERT, UPDATE ON admin_settings TO quiz_admin;

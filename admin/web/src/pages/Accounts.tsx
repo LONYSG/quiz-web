@@ -27,7 +27,12 @@ export function Tags({ r }: { r: Pick<Row, 'is_friend' | 'stat_exclude' | 'suspe
   return (
     <span className="qa-tags">
       {r.online && <Badge k="online">접속 중</Badge>}
-      {r.suspended && <Badge k="suspended">정지{r.suspended_forever ? '' : r.suspended_until ? ` ~${when(r.suspended_until, false).slice(5)}` : ''}</Badge>}
+      {r.suspended && (
+        <Badge k="suspended">
+          정지
+          {r.suspended_forever ? '' : r.suspended_until ? ` ~${when(r.suspended_until, false).slice(5)}` : ''}
+        </Badge>
+      )}
       {r.is_friend && <Badge k="friend">지인</Badge>}
       {r.stat_exclude === 'exception' && <Badge k="exception">예외</Badge>}
       {r.stat_exclude === 'bot' && <Badge k="bot">bot</Badge>}
@@ -55,16 +60,36 @@ export function Accounts() {
   const [page, setPage] = useState(1);
   const [picked, setPicked] = useState<Set<string>>(new Set());
   const [grant, setGrant] = useState(false);
-  const qs = new URLSearchParams({ q: qq, sort, tag, online: online ? '1' : '', bots: bots ? '1' : '', days, page: String(page) });
-  const d = usePoll(() => get<{ rows: Row[]; total: number; page: number; pageSize: number; ms: number }>(`/api/accounts?${qs}`), 0, [qs.toString()]);
+  const qs = new URLSearchParams({
+    q: qq,
+    sort,
+    tag,
+    online: online ? '1' : '',
+    bots: bots ? '1' : '',
+    days,
+    page: String(page),
+  });
+  const d = usePoll(
+    () =>
+      get<{
+        rows: Row[];
+        total: number;
+        page: number;
+        pageSize: number;
+        ms: number;
+      }>(`/api/accounts?${qs}`),
+    0,
+    [qs.toString()],
+  );
   const rows = d.data?.rows ?? [];
   const pages = Math.max(1, Math.ceil((d.data?.total ?? 0) / (d.data?.pageSize ?? 50)));
-  const toggle = (id: string) => setPicked((s) => {
-    const x = new Set(s);
-    if (x.has(id)) x.delete(id);
-    else x.add(id);
-    return x;
-  });
+  const toggle = (id: string) =>
+    setPicked((s) => {
+      const x = new Set(s);
+      if (x.has(id)) x.delete(id);
+      else x.add(id);
+      return x;
+    });
   return (
     <Page
       title="계정"
@@ -90,24 +115,54 @@ export function Accounts() {
           <option value="balance">잔액</option>
           <option value="games">판 수</option>
         </select>
-        <select value={tag} onChange={(e) => { setTag(e.target.value); setPage(1); }} aria-label="딱지">
+        <select
+          value={tag}
+          onChange={(e) => {
+            setTag(e.target.value);
+            setPage(1);
+          }}
+          aria-label="딱지"
+        >
           {FILTERS.map(([v, l]) => (
             <option key={v} value={v}>
               {l}
             </option>
           ))}
         </select>
-        <select value={days} onChange={(e) => { setDays(e.target.value); setPage(1); }} aria-label="기간">
+        <select
+          value={days}
+          onChange={(e) => {
+            setDays(e.target.value);
+            setPage(1);
+          }}
+          aria-label="기간"
+        >
           <option value="">활동 전체</option>
           <option value="1">1일 안</option>
           <option value="7">7일 안</option>
           <option value="30">30일 안</option>
         </select>
         <label className="qa-check">
-          <input type="checkbox" checked={online} onChange={(e) => { setOnline(e.target.checked); setPage(1); }} /> 접속 중
+          <input
+            type="checkbox"
+            checked={online}
+            onChange={(e) => {
+              setOnline(e.target.checked);
+              setPage(1);
+            }}
+          />{' '}
+          접속 중
         </label>
         <label className="qa-check">
-          <input type="checkbox" checked={bots} onChange={(e) => { setBots(e.target.checked); setPage(1); }} /> bot 보이기
+          <input
+            type="checkbox"
+            checked={bots}
+            onChange={(e) => {
+              setBots(e.target.checked);
+              setPage(1);
+            }}
+          />{' '}
+          bot 보이기
         </label>
       </form>
       <Table
@@ -142,7 +197,17 @@ export function Accounts() {
           다음
         </button>
       </div>
-      {grant && <GrantFlow logins={[...picked]} onDone={() => { setGrant(false); setPicked(new Set()); d.reload(); }} onCancel={() => setGrant(false)} />}
+      {grant && (
+        <GrantFlow
+          logins={[...picked]}
+          onDone={() => {
+            setGrant(false);
+            setPicked(new Set());
+            d.reload();
+          }}
+          onCancel={() => setGrant(false)}
+        />
+      )}
     </Page>
   );
 }
@@ -235,7 +300,14 @@ export function GrantFlow({ logins, onDone, onCancel }: { logins: string[]; onDo
             <span className="qa-plan">
               {plan.map((p) => (
                 <span key={p.login} className={p.ok ? 'qa-plan-row' : 'qa-plan-row bad'}>
-                  <b>{p.nickname ?? p.login}</b> <span className="mono dim">{p.login}</span> {p.ok ? <span className="mono">{n(p.before)} → {n(p.after)}</span> : <span>{p.why}</span>}
+                  <b>{p.nickname ?? p.login}</b> <span className="mono dim">{p.login}</span>{' '}
+                  {p.ok ? (
+                    <span className="mono">
+                      {n(p.before)} → {n(p.after)}
+                    </span>
+                  ) : (
+                    <span>{p.why}</span>
+                  )}
                 </span>
               ))}
             </span>
@@ -249,20 +321,85 @@ export function GrantFlow({ logins, onDone, onCancel }: { logins: string[]; onDo
 }
 
 interface One {
-  account: Row & { stat_exclude_note: string | null; suspended_note: string | null; suspended_at: string | null; must_change_password: boolean };
-  points: { correct: number; video: number; minigame: number; solo: number; grants: number; spent: number };
-  grants: { id: string; created_at: string; amount: number; reason: string; note: string | null }[];
+  account: Row & {
+    stat_exclude_note: string | null;
+    suspended_note: string | null;
+    suspended_at: string | null;
+    must_change_password: boolean;
+  };
+  points: {
+    correct: number;
+    video: number;
+    minigame: number;
+    solo: number;
+    grants: number;
+    spent: number;
+  };
+  grants: {
+    id: string;
+    created_at: string;
+    amount: number;
+    reason: string;
+    note: string | null;
+  }[];
   spends: { id: string; created_at: string; amount: number; reason: string }[];
-  games: { id: string; started_at: string; mode: string; end_reason: string | null; final_rank: number | null; final_score: number | null; players: number }[];
-  solo: { recent: { id: string; started_at: string; correct: number; asked: number; end_reason: string | null }[]; best: number; runs: number };
-  logins: { at: string; kind: string; ip: string | null; user_agent: string | null }[];
-  reportsBy: { id: string; created_at: string; kind: string; text: string; handled_at: string | null }[];
-  reportsAbout: { id: string; created_at: string; kind: string; text: string; handled_at: string | null }[];
+  games: {
+    id: string;
+    started_at: string;
+    mode: string;
+    end_reason: string | null;
+    final_rank: number | null;
+    final_score: number | null;
+    players: number;
+  }[];
+  solo: {
+    recent: {
+      id: string;
+      started_at: string;
+      correct: number;
+      asked: number;
+      end_reason: string | null;
+    }[];
+    best: number;
+    runs: number;
+  };
+  logins: {
+    at: string;
+    kind: string;
+    ip: string | null;
+    user_agent: string | null;
+  }[];
+  reportsBy: {
+    id: string;
+    created_at: string;
+    kind: string;
+    text: string;
+    handled_at: string | null;
+  }[];
+  reportsAbout: {
+    id: string;
+    created_at: string;
+    kind: string;
+    text: string;
+    handled_at: string | null;
+  }[];
   room: { code: string; kind: string; state: string } | null;
   audit: { at: string; action: string; summary: string; ok: boolean }[];
 }
-const AUTH_KIND: Record<string, string> = { login: '로그인', login_fail: '실패', locked: '잠금', logout: '로그아웃', signup: '가입', password_change: '비밀번호 바꿈' };
-const GRANT_REASON: Record<string, string> = { admin: '운영자 지급', feedback_monthly_top: '이달의 제보왕', feedback_adopted: '제보 채택', team_win: '팀전 승리' };
+const AUTH_KIND: Record<string, string> = {
+  login: '로그인',
+  login_fail: '실패',
+  locked: '잠금',
+  logout: '로그아웃',
+  signup: '가입',
+  password_change: '비밀번호 바꿈',
+};
+const GRANT_REASON: Record<string, string> = {
+  admin: '운영자 지급',
+  feedback_monthly_top: '이달의 제보왕',
+  feedback_adopted: '제보 채택',
+  team_win: '팀전 승리',
+};
 
 export function AccountOne({ id }: { id: string }) {
   const d = usePoll(() => get<One>(`/api/accounts/${id}`), 0, [id]);
@@ -313,7 +450,15 @@ export function AccountOne({ id }: { id: string }) {
         <button type="button" className="ghost tiny" onClick={() => setAsk('friend')}>
           지인 {a.is_friend ? '끄기' : '켜기'}
         </button>
-        <button type="button" className="ghost tiny" onClick={() => { setTagKind(a.stat_exclude ? '' : 'exception'); setNote(''); setAsk('tag'); }}>
+        <button
+          type="button"
+          className="ghost tiny"
+          onClick={() => {
+            setTagKind(a.stat_exclude ? '' : 'exception');
+            setNote('');
+            setAsk('tag');
+          }}
+        >
           {a.stat_exclude ? '딱지 떼기' : '예외 · bot 딱지'}
         </button>
         {a.suspended ? (
@@ -321,7 +466,14 @@ export function AccountOne({ id }: { id: string }) {
             정지 풀기
           </button>
         ) : (
-          <button type="button" className="ghost tiny qa-danger" onClick={() => { setNote(''); setAsk('suspend'); }}>
+          <button
+            type="button"
+            className="ghost tiny qa-danger"
+            onClick={() => {
+              setNote('');
+              setAsk('suspend');
+            }}
+          >
             정지
           </button>
         )}
@@ -330,139 +482,199 @@ export function AccountOne({ id }: { id: string }) {
         </button>
       </div>
       <Result msg={msg} />
-      <div className="qa-detail qa-scroll" data-qa-scroll>
-        <section className="card qa-sec">
-          <h2>포인트</h2>
-          <p className="qa-big">
-            <b>{n(a.balance)}</b>
-            <small>P 잔액</small>
-          </p>
-          <p className="qa-line dim">
-            번 것 {n(earned)} = 맞힘 {n(p.correct)} · 유튜브 덤 {n(p.video)} · 미니게임 {n(p.minigame)} · 혼자 {n(p.solo)} · 지급 {n(p.grants)} / 쓴 것 {n(p.spent)}
-          </p>
-          <h3>지급</h3>
-          {d.data.grants.length ? (
-            <ul className="qa-list">
-              {d.data.grants.map((g) => (
-                <li key={g.id}>
-                  {when(g.created_at)} <b className="mono">+{g.amount}</b> {GRANT_REASON[g.reason] ?? g.reason} <span className="dim">{g.note}</span>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <Empty>지급 없음</Empty>
-          )}
-          <h3>쓴 것</h3>
-          {d.data.spends.length ? (
-            <ul className="qa-list">
-              {d.data.spends.map((g) => (
-                <li key={g.id}>
-                  {when(g.created_at)} <b className="mono">−{g.amount}</b> {g.reason}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <Empty>쓴 것 없음</Empty>
-          )}
-        </section>
-        <section className="card qa-sec">
-          <h2>최근 판 20</h2>
-          {d.data.room && (
-            <p className="qa-line">
-              지금 방 <b className="mono">{d.data.room.code}</b> {KIND[d.data.room.kind] ?? d.data.room.kind} · {d.data.room.state}
+      <div className="qa-detail">
+        <section className="qa-sec">
+          <div className="qa-sec-head">
+            <h2>포인트</h2>
+          </div>
+          <div className="qa-box pad">
+            <p className="qa-big">
+              <b>{n(a.balance)}</b>
+              <small>P 잔액</small>
             </p>
-          )}
-          {d.data.games.length ? (
-            <ul className="qa-list">
-              {d.data.games.map((g) => (
-                <li key={g.id}>
-                  {when(g.started_at)} {KIND[g.mode] ?? g.mode} · {g.final_rank ? `${g.final_rank}위` : '-'} / {g.players}명 · <span className="mono">{n(g.final_score)}점</span> {g.end_reason === 'admin_closed' ? <span className="dim">운영자가 닫음</span> : null}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <Empty>같이 한 판 없음</Empty>
-          )}
-          <h3>
-            혼자 하기 — 최고 <b className="mono">{d.data.solo.best}</b> · {n(d.data.solo.runs)}판
-          </h3>
-          {d.data.solo.recent.length ? (
-            <ul className="qa-list">
-              {d.data.solo.recent.map((s) => (
-                <li key={s.id}>
-                  {when(s.started_at)} <b className="mono">{s.correct}</b> / {s.asked} <span className="dim">{s.end_reason}</span>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <Empty>혼자 한 판 없음</Empty>
-          )}
+            <p className="qa-line dim">
+              번 것 {n(earned)} = 맞힘 {n(p.correct)} · 유튜브 덤 {n(p.video)} · 미니게임 {n(p.minigame)} · 혼자 {n(p.solo)} · 지급 {n(p.grants)} / 쓴 것 {n(p.spent)}
+            </p>
+            <h3>지급</h3>
+            {d.data.grants.length ? (
+              <ul className="qa-list">
+                {d.data.grants.map((g) => (
+                  <li key={g.id}>
+                    {when(g.created_at)} <b className="mono">+{g.amount}</b> {GRANT_REASON[g.reason] ?? g.reason} <span className="dim">{g.note}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <Empty>지급 없음</Empty>
+            )}
+            <h3>쓴 것</h3>
+            {d.data.spends.length ? (
+              <ul className="qa-list">
+                {d.data.spends.map((g) => (
+                  <li key={g.id}>
+                    {when(g.created_at)} <b className="mono">−{g.amount}</b> {g.reason}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <Empty>쓴 것 없음</Empty>
+            )}
+          </div>
         </section>
-        <section className="card qa-sec">
-          <h2>로그인 기록 30</h2>
-          {d.data.logins.length ? (
-            <ul className="qa-list">
-              {d.data.logins.map((l, i) => (
-                <li key={i} className="qa-ell">
-                  {when(l.at)} <b className={l.kind === 'login' ? undefined : 'bad'}>{AUTH_KIND[l.kind] ?? l.kind}</b> <span className="mono dim">{l.ip}</span> <span className="dim">{(l.user_agent ?? '').slice(0, 60)}</span>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <Empty>기록 없음(180일)</Empty>
-          )}
+        <section className="qa-sec">
+          <div className="qa-sec-head">
+            <h2>최근 판 20</h2>
+          </div>
+          <div className="qa-box pad">
+            {d.data.room && (
+              <p className="qa-line">
+                지금 방 <b className="mono">{d.data.room.code}</b> {KIND[d.data.room.kind] ?? d.data.room.kind} · {d.data.room.state}
+              </p>
+            )}
+            {d.data.games.length ? (
+              <ul className="qa-list">
+                {d.data.games.map((g) => (
+                  <li key={g.id}>
+                    {when(g.started_at)} {KIND[g.mode] ?? g.mode} · {g.final_rank ? `${g.final_rank}위` : '-'} / {g.players}명 ·{' '}
+                    <span className="mono">{n(g.final_score)}점</span> {g.end_reason === 'admin_closed' ? <span className="dim">운영자가 닫음</span> : null}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <Empty>같이 한 판 없음</Empty>
+            )}
+            <h3>
+              혼자 하기 — 최고 <b className="mono">{d.data.solo.best}</b> · {n(d.data.solo.runs)}판
+            </h3>
+            {d.data.solo.recent.length ? (
+              <ul className="qa-list">
+                {d.data.solo.recent.map((s) => (
+                  <li key={s.id}>
+                    {when(s.started_at)} <b className="mono">{s.correct}</b> / {s.asked} <span className="dim">{s.end_reason}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <Empty>혼자 한 판 없음</Empty>
+            )}
+          </div>
         </section>
-        <section className="card qa-sec">
-          <h2>제보</h2>
-          <h3>이 사람이 낸 제보</h3>
-          {d.data.reportsBy.length ? (
-            <ul className="qa-list">
-              {d.data.reportsBy.map((r) => (
-                <li key={r.id} className="qa-ell">
-                  {when(r.created_at, false)} {r.handled_at ? <span className="dim">처리됨</span> : <b>처리 안 됨</b>} {r.text}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <Empty>없음</Empty>
-          )}
-          <h3>이 사람이 신고된 제보</h3>
-          {d.data.reportsAbout.length ? (
-            <ul className="qa-list">
-              {d.data.reportsAbout.map((r) => (
-                <li key={r.id} className="qa-ell">
-                  {when(r.created_at, false)} {r.text}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <Empty>없음</Empty>
-          )}
-          <h3>운영 기록</h3>
-          {d.data.audit.length ? (
-            <ul className="qa-list">
-              {d.data.audit.map((r, i) => (
-                <li key={i} className="qa-ell">
-                  {when(r.at)} <b className={r.ok ? undefined : 'bad'}>{r.action}</b> <span className="dim">{r.summary}</span>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <Empty>없음</Empty>
-          )}
-          {a.stat_exclude_note && <p className="qa-line dim">딱지 메모: {a.stat_exclude_note}</p>}
-          {a.suspended && <p className="qa-line dim">정지 까닭: {a.suspended_note}</p>}
+        <section className="qa-sec">
+          <div className="qa-sec-head">
+            <h2>로그인 기록 30</h2>
+          </div>
+          <div className="qa-box pad">
+            {d.data.logins.length ? (
+              <ul className="qa-list">
+                {d.data.logins.map((l, i) => (
+                  <li key={i} className="qa-ell">
+                    {when(l.at)} <b className={l.kind === 'login' ? undefined : 'bad'}>{AUTH_KIND[l.kind] ?? l.kind}</b> <span className="mono dim">{l.ip}</span>{' '}
+                    <span className="dim">{(l.user_agent ?? '').slice(0, 60)}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <Empty>기록 없음(180일)</Empty>
+            )}
+          </div>
+        </section>
+        <section className="qa-sec">
+          <div className="qa-sec-head">
+            <h2>제보</h2>
+          </div>
+          <div className="qa-box pad">
+            <h3>이 사람이 낸 제보</h3>
+            {d.data.reportsBy.length ? (
+              <ul className="qa-list">
+                {d.data.reportsBy.map((r) => (
+                  <li key={r.id} className="qa-ell">
+                    {when(r.created_at, false)} {r.handled_at ? <span className="dim">처리됨</span> : <b>처리 안 됨</b>} {r.text}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <Empty>없음</Empty>
+            )}
+            <h3>이 사람이 신고된 제보</h3>
+            {d.data.reportsAbout.length ? (
+              <ul className="qa-list">
+                {d.data.reportsAbout.map((r) => (
+                  <li key={r.id} className="qa-ell">
+                    {when(r.created_at, false)} {r.text}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <Empty>없음</Empty>
+            )}
+            <h3>운영 기록</h3>
+            {d.data.audit.length ? (
+              <ul className="qa-list">
+                {d.data.audit.map((r, i) => (
+                  <li key={i} className="qa-ell">
+                    {when(r.at)} <b className={r.ok ? undefined : 'bad'}>{r.action}</b> <span className="dim">{r.summary}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <Empty>없음</Empty>
+            )}
+            {a.stat_exclude_note && <p className="qa-line dim">딱지 메모: {a.stat_exclude_note}</p>}
+            {a.suspended && <p className="qa-line dim">정지 까닭: {a.suspended_note}</p>}
+          </div>
         </section>
       </div>
 
-      {ask === 'grant' && <GrantFlow logins={[a.login_id]} onDone={() => { setAsk(null); d.reload(); }} onCancel={() => setAsk(null)} />}
-      {ask === 'reset' && <Ask title={`${a.nickname} 비밀번호를 초기화할까요?`} note="임시 비밀번호(6자)를 한 번만 보여 줘요 · 이 사람의 로그인은 모두 끊겨요" label="초기화" tone="danger" onOk={() => void doIt(`/api/accounts/${id}/reset-password`)} onCancel={() => setAsk(null)} />}
-      {ask === 'friend' && <Ask title={`${a.nickname} 지인 표시를 ${a.is_friend ? '끌' : '켤'}까요?`} label={a.is_friend ? '끄기' : '켜기'} onOk={() => void doIt(`/api/accounts/${id}/friend`, { on: !a.is_friend })} onCancel={() => setAsk(null)} />}
-      {ask === 'kick' && <Ask title={`${a.nickname} 접속을 끊을까요?`} note="로그인 세션을 지우고 접속을 끊어요 — 다시 로그인하면 돼요" label="끊기" tone="danger" onOk={() => void doIt(`/api/accounts/${id}/kick`)} onCancel={() => setAsk(null)} />}
-      {ask === 'unsuspend' && <Ask title={`${a.nickname} 정지를 풀까요?`} label="풀기" onOk={() => void doIt(`/api/accounts/${id}/unsuspend`)} onCancel={() => setAsk(null)} />}
+      {ask === 'grant' && (
+        <GrantFlow
+          logins={[a.login_id]}
+          onDone={() => {
+            setAsk(null);
+            d.reload();
+          }}
+          onCancel={() => setAsk(null)}
+        />
+      )}
+      {ask === 'reset' && (
+        <Ask
+          title={`${a.nickname} 비밀번호를 초기화할까요?`}
+          note="임시 비밀번호(6자)를 한 번만 보여 줘요 · 이 사람의 로그인은 모두 끊겨요"
+          label="초기화"
+          tone="danger"
+          onOk={() => void doIt(`/api/accounts/${id}/reset-password`)}
+          onCancel={() => setAsk(null)}
+        />
+      )}
+      {ask === 'friend' && (
+        <Ask
+          title={`${a.nickname} 지인 표시를 ${a.is_friend ? '끌' : '켤'}까요?`}
+          label={a.is_friend ? '끄기' : '켜기'}
+          onOk={() => void doIt(`/api/accounts/${id}/friend`, { on: !a.is_friend })}
+          onCancel={() => setAsk(null)}
+        />
+      )}
+      {ask === 'kick' && (
+        <Ask
+          title={`${a.nickname} 접속을 끊을까요?`}
+          note="로그인 세션을 지우고 접속을 끊어요 — 다시 로그인하면 돼요"
+          label="끊기"
+          tone="danger"
+          onOk={() => void doIt(`/api/accounts/${id}/kick`)}
+          onCancel={() => setAsk(null)}
+        />
+      )}
+      {ask === 'unsuspend' && (
+        <Ask title={`${a.nickname} 정지를 풀까요?`} label="풀기" onOk={() => void doIt(`/api/accounts/${id}/unsuspend`)} onCancel={() => setAsk(null)} />
+      )}
       {ask === 'tag' &&
         (a.stat_exclude ? (
-          <Ask title={`${a.nickname} 딱지(${a.stat_exclude === 'bot' ? 'bot' : '예외'})를 뗄까요?`} note="떼면 지난 기록도 통계에 다시 들어가요" label="떼기" onOk={() => void doIt(`/api/accounts/${id}/tag`, { kind: null })} onCancel={() => setAsk(null)} />
+          <Ask
+            title={`${a.nickname} 딱지(${a.stat_exclude === 'bot' ? 'bot' : '예외'})를 뗄까요?`}
+            note="떼면 지난 기록도 통계에 다시 들어가요"
+            label="떼기"
+            onOk={() => void doIt(`/api/accounts/${id}/tag`, { kind: null })}
+            onCancel={() => setAsk(null)}
+          />
         ) : (
           <Ask
             title={`${a.nickname} 에게 딱지를 붙일까요?`}
@@ -506,7 +718,14 @@ export function AccountOne({ id }: { id: string }) {
             </span>
           }
           label="정지"
-          onOk={() => (note.trim() ? void doIt(`/api/accounts/${id}/suspend`, { days: days === 'forever' ? 'forever' : Number(days), note }) : setMsg({ ok: false, text: '까닭을 적어 주세요' }))}
+          onOk={() =>
+            note.trim()
+              ? void doIt(`/api/accounts/${id}/suspend`, {
+                  days: days === 'forever' ? 'forever' : Number(days),
+                  note,
+                })
+              : setMsg({ ok: false, text: '까닭을 적어 주세요' })
+          }
           onCancel={() => setAsk(null)}
         />
       )}

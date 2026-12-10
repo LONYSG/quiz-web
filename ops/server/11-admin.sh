@@ -8,18 +8,41 @@
 # 하는 일: ① 리눅스 사용자 quizadmin · 자료 폴더 ② DB 역할 quiz_admin(admin-role.sql) ③ 비밀값 셋(DB 비밀번호 · 안쪽 API · 세션 HMAC —
 #   서버에서 만들어 환경 파일에만 · 화면에 찍지 않음 · 안쪽 API 비밀값은 게임 서버 .env 에도) ④ 도우미 · systemd 유닛 · sudoers(인자까지 고정)
 #   ⑤ 터널 규칙은 화면에 찍기만(config.yml 은 안 고친다 — 설계가 넣고 다시 건다) ⑥ 마지막에 설정 주소 만드는 법
+#   ★ R148: ⑦ 웹 푸시 VAPID 열쇠(서버에서 만들어 환경 파일에만 · 있으면 그대로) ⑧ sshd AllowUsers 에 quizadmin(데스크탑 일꾼 · 멱등 · sshd -t 뒤 reload)
+#   ★ 다시 돌려도(덧깔기) 비밀값 · 관리 암호 · 세션 · VAPID 열쇠 · 푸시 구독은 그대로다(값이 있으면 두고 · 암호 · 세션 · 구독은 DB 에 있다) — 관리 프로그램만 다시 켠다
 # ★ 게임 서버 .env 에 ADMIN_INTERNAL_SECRET 이 새로 들어가면 게임 서버를 다시 켜야 안쪽 API 가 열린다(접속자 0 일 때 — 이 스크립트는 켜지 않는다)
 # =============================================================================
 set -euo pipefail
 log() { echo "[admin $(date +%H:%M:%S)] $*"; }
 BASE=/srv/quizdojang; CUR=$BASE/current; GENV=$BASE/shared/.env
 AENV=/etc/quizdojang/admin.env; DATA=/var/lib/quizdojang-admin; HOSTNAME_ADMIN=admin.quizdojang.com
+SSHD_DROP=/etc/ssh/sshd_config.d/00-quizdojang.conf
+
+# ⑧ sshd AllowUsers — 데스크탑 일꾼(quizadmin · 강제 명령 열쇠)이 들어오게(R148 · 12-10 설계가 실 서버에서 손으로 더했던 것)
+#   AllowUsers 줄이 있을 때만 다룬다(없으면 모든 사용자가 되므로 건드리지 않음) · 바꾼 뒤 sshd -t 가 실패하면 되돌린다
+sshd_allow() { # $1 = add | del
+  [ -f $SSHD_DROP ] && grep -qE '^\s*AllowUsers\b' $SSHD_DROP || { log "sshd: $SSHD_DROP 에 AllowUsers 없음 — 그대로"; return 0; }
+  local has=0; grep -qE '^\s*AllowUsers\b.*\bquizadmin\b' $SSHD_DROP && has=1
+  if [ "$1" = add ] && [ $has = 1 ]; then log "sshd: AllowUsers 에 quizadmin 이미 있음 — 그대로"; return 0; fi
+  if [ "$1" = del ] && [ $has = 0 ]; then return 0; fi
+  cp -a $SSHD_DROP $SSHD_DROP.bak-admin
+  if [ "$1" = add ]; then sed -i -E 's/^(\s*AllowUsers\b.*)$/\1 quizadmin/' $SSHD_DROP; else sed -i -E '/^\s*AllowUsers\b/ s/[[:space:]]+quizadmin\b//' $SSHD_DROP; fi
+  if sshd -t; then
+    systemctl reload ssh 2>/dev/null || systemctl reload sshd
+    rm -f $SSHD_DROP.bak-admin
+    log "sshd: AllowUsers $([ "$1" = add ] && echo '+ quizadmin' || echo '- quizadmin') · sshd -t OK · reload"
+  else
+    mv $SSHD_DROP.bak-admin $SSHD_DROP
+    log "sshd: sshd -t 실패 — 되돌림(바꾸지 않음)"; return 1
+  fi
+}
 
 if [ "${REMOVE:-}" = 1 ]; then
   systemctl disable --now quizdojang-admin.service 2>/dev/null || true
   rm -f /etc/systemd/system/quizdojang-admin.service /etc/systemd/system/quizdojang-backup-admin.service /etc/sudoers.d/quizdojang-admin /usr/local/bin/quizdojang-admin-helper
   systemctl daemon-reload
   sudo -u postgres psql -p 5434 -q -c "REVOKE ALL ON ALL TABLES IN SCHEMA public FROM quiz_admin; REVOKE ALL ON ALL SEQUENCES IN SCHEMA public FROM quiz_admin; ALTER ROLE quiz_admin NOLOGIN;" quizweb || true
+  sshd_allow del || true
   log "되돌림: 서비스 · sudoers · 도우미 지움 · DB 역할 로그인 막음(표 admin_* 와 자료 폴더 $DATA · $AENV 는 남김 — 지우려면 손으로)"
   log "터널 config.yml 에서 $HOSTNAME_ADMIN 줄을 빼고 cloudflared 를 다시 켜 주세요"
   exit 0
@@ -52,6 +75,14 @@ setv ADMIN_HOST 127.0.0.1
 setv ADMIN_GAME_URL http://127.0.0.1:3000
 setv ADMIN_DATA_DIR $DATA
 [ -n "${DESKTOP_MAC:-}" ] && setv ADMIN_DESKTOP_MAC "$DESKTOP_MAC"
+# ⑦ 웹 푸시 VAPID 열쇠(R148) — 있으면 그대로(바꾸면 기기 구독이 모두 죽는다) · 비밀 열쇠는 화면에 찍지 않는다
+if [ -z "$(getv ADMIN_VAPID_PRIVATE)" ] || [ -z "$(getv ADMIN_VAPID_PUBLIC)" ]; then
+  read -r VPUB VPRV <<<"$(node -e "import('$CUR/admin/dist/push.js').then((m)=>{const k=m.makeVapidKeys();console.log(k.publicKey+' '+k.privateKey)})")"
+  [ -n "$VPUB" ] && [ -n "$VPRV" ] || { echo "VAPID 열쇠를 못 만듦"; exit 1; }
+  setv ADMIN_VAPID_PUBLIC "$VPUB"; setv ADMIN_VAPID_PRIVATE "$VPRV"; unset VPUB VPRV
+  log "웹 푸시 VAPID 열쇠 새로 만듦(환경 파일에만)"
+else log "웹 푸시 VAPID 열쇠 그대로(있음)"; fi
+[ -n "$(getv ADMIN_VAPID_SUBJECT)" ] || setv ADMIN_VAPID_SUBJECT "mailto:quizdojang@gmail.com"
 # 게임 서버 쪽(안쪽 API 비밀값 · 관리 주소 이름) — 바뀌었는지만 알린다
 CHG=0
 if ! grep -q "^ADMIN_INTERNAL_SECRET=$ISEC\$" $GENV; then
@@ -161,13 +192,16 @@ rm -f /tmp/quizdojang-admin.sudoers
 visudo -c >/dev/null && log "sudoers(인자까지 고정 9줄) · visudo -c OK"
 
 systemctl daemon-reload
-systemctl enable --now quizdojang-admin.service >/dev/null
+# 덧깔기 — 새 환경 값(VAPID 등)을 읽게 늘 다시 켠다(관리 암호 · 세션 · 구독은 DB 에 있어 그대로 · 게임은 안 건드림)
+systemctl enable quizdojang-admin.service >/dev/null
+systemctl restart quizdojang-admin.service
 sleep 2
 systemctl is-active --quiet quizdojang-admin && log "quizdojang-admin 켜짐(127.0.0.1:4040)" || { journalctl -u quizdojang-admin -n 20 --no-pager; exit 1; }
 
 # 데스크탑 일꾼이 붙을 자리(열쇠는 설계가 따로 넣는다 — docs/32 7절)
 install -d -o quizadmin -g quizadmin -m 700 /home/quizadmin/.ssh
 touch /home/quizadmin/.ssh/authorized_keys; chown quizadmin:quizadmin /home/quizadmin/.ssh/authorized_keys; chmod 600 /home/quizadmin/.ssh/authorized_keys
+sshd_allow add
 
 cat <<T
 

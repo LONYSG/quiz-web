@@ -1,8 +1,19 @@
 // ★★★ R147 2부 — 관리 화면 공통 부품(게임 부품 · 토큰 그대로: .card · button.primary · .ghost · .tiny · .badge · 묻는 창 ConfirmModal)
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { X } from 'lucide-react';
+import Icon from '../../../client/src/Icon.js';
 import ConfirmModal, { type ConfirmTone } from '../../../client/src/ConfirmModal.js';
 
-export function usePoll<T>(load: () => Promise<T>, everyMs = 30_000, deps: unknown[] = []): { data: T | null; error: string | null; reload: () => void; loading: boolean } {
+export function usePoll<T>(
+  load: () => Promise<T>,
+  everyMs = 30_000,
+  deps: unknown[] = [],
+): {
+  data: T | null;
+  error: string | null;
+  reload: () => void;
+  loading: boolean;
+} {
   const [data, setData] = useState<T | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -35,6 +46,22 @@ export function usePoll<T>(load: () => Promise<T>, everyMs = 30_000, deps: unkno
     return () => clearInterval(t);
   }, [reload, everyMs]);
   return { data, error, reload, loading };
+}
+
+/** 휴대폰 꼴인가(main.tsx 가 창 폭 760 으로 html.ui-mobile 을 단다) — 크기가 바뀌면 다시 그린다 */
+export function useIsMobile(): boolean {
+  const get = () => document.documentElement.classList.contains('ui-mobile');
+  const [m, setM] = useState(get);
+  useEffect(() => {
+    const on = () => setM(get());
+    window.addEventListener('resize', on);
+    window.addEventListener('qa:form', on);
+    return () => {
+      window.removeEventListener('resize', on);
+      window.removeEventListener('qa:form', on);
+    };
+  }, []);
+  return m;
 }
 
 export function Page({ title, sub, tools, children }: { title: ReactNode; sub?: ReactNode; tools?: ReactNode; children: ReactNode }) {
@@ -99,7 +126,14 @@ export function Ask({
           )}
         </>
       }
-      actions={[{ label, tone, disabled: !!need, onClick: () => (need ? undefined : onOk()) }]}
+      actions={[
+        {
+          label,
+          tone,
+          disabled: !!need,
+          onClick: () => (need ? undefined : onOk()),
+        },
+      ]}
       onCancel={onCancel}
     />
   );
@@ -117,19 +151,55 @@ export function Badge({ k, children }: { k: string; children: ReactNode }) {
   );
 }
 
-/** 칸 안 스크롤 표 — 머리 줄 고정 · 몸통만 스크롤 */
 /** 숫자 칸인가(숫자 · 퍼센트 · 초 · "a / b" · 맞춤 .num) — 숫자 열은 머리 · 칸 모두 오른쪽(docs/29 1번 세로선) */
 const isNumCell = (c: ReactNode): boolean => {
   if (typeof c === 'number') return true;
   if (typeof c === 'string') return /^[-+−]?[\d,.]+(%|초|P)?$|^[\d,]+ \/ [\d,]+$|^-$/.test(c.trim());
   const el = c as { props?: { className?: string } } | null;
-  return !!el?.props?.className && /num/.test(el.props.className);
+  return !!el?.props?.className && /num/.test(el.props.className);
 };
-export function Table({ head, rows, empty, onRow, cols }: { head: ReactNode[]; rows: ReactNode[][]; empty?: string; onRow?: (i: number) => void; cols?: string }) {
+const labelOf = (h: ReactNode): string => (typeof h === 'string' || typeof h === 'number' ? String(h) : '');
+/** 표 — 머리 줄 · 줄 구분선. ★ R148: 가로 스크롤 0 — 칸이 자리보다 넓으면 줄 카드로 쌓는다(.stack · 칸마다 data-label 이 작은 이름)
+ *  잰 값: 펼친 표의 본래 폭(scrollWidth)을 기억 → 상자 폭이 그보다 좁으면 쌓고, 넓어지면 다시 편다(ResizeObserver) */
+export function Table({
+  head,
+  rows,
+  empty,
+  onRow,
+  wide,
+}: {
+  head: ReactNode[];
+  rows: ReactNode[][];
+  empty?: string;
+  onRow?: (i: number) => void;
+  cols?: string;
+  wide?: number[];
+}) {
   const numCol = head.map((_, j) => rows.length > 0 && rows.every((r) => isNumCell(r[j])) && rows.some((r) => r[j] !== '-'));
+  const wrap = useRef<HTMLDivElement>(null);
+  const natural = useRef(0);
+  const [stack, setStack] = useState(false);
+  const [, setTick] = useState(0);
+  // 그릴 때마다 잰다: 펼친 꼴이면 표의 본래 폭(scrollWidth)을 기억하고 상자보다 넓으면 쌓는다 · 쌓인 꼴이면 상자가 본래 폭만큼 넓어졌을 때 편다
+  useLayoutEffect(() => {
+    const w = wrap.current;
+    const t = w?.querySelector('table');
+    if (!w || !t) return;
+    if (!stack) {
+      natural.current = t.scrollWidth;
+      if (natural.current > w.clientWidth + 1) setStack(true);
+    } else if (natural.current && natural.current <= w.clientWidth + 1) setStack(false);
+  });
+  useEffect(() => {
+    const w = wrap.current;
+    if (!w || typeof ResizeObserver === 'undefined') return undefined;
+    const ro = new ResizeObserver(() => setTick((x) => x + 1));
+    ro.observe(w);
+    return () => ro.disconnect();
+  }, []);
   return (
-    <div className="qa-table-wrap qa-scroll" data-qa-scroll>
-      <table className="qa-table" style={cols ? ({ '--qa-cols': cols } as React.CSSProperties) : undefined}>
+    <div ref={wrap} className={stack ? 'qa-table-wrap stack' : 'qa-table-wrap'} data-qa-table={stack ? 'stack' : 'table'}>
+      <table className="qa-table">
         <thead>
           <tr>
             {head.map((h, i) => (
@@ -148,9 +218,15 @@ export function Table({ head, rows, empty, onRow, cols }: { head: ReactNode[]; r
             </tr>
           ) : (
             rows.map((r, i) => (
-              <tr key={i} className={onRow ? 'qa-click' : undefined} onClick={onRow ? () => onRow(i) : undefined} tabIndex={onRow ? 0 : undefined} onKeyDown={onRow ? (e) => e.key === 'Enter' && onRow(i) : undefined}>
+              <tr
+                key={i}
+                className={onRow ? 'qa-click' : undefined}
+                onClick={onRow ? () => onRow(i) : undefined}
+                tabIndex={onRow ? 0 : undefined}
+                onKeyDown={onRow ? (e) => e.key === 'Enter' && onRow(i) : undefined}
+              >
                 {r.map((c, j) => (
-                  <td key={j} className={numCol[j] ? 'r' : undefined}>
+                  <td key={j} data-label={labelOf(head[j])} className={[numCol[j] ? 'r' : '', wide?.includes(j) ? 'wide' : ''].filter(Boolean).join(' ') || undefined}>
                     {c}
                   </td>
                 ))}
@@ -159,6 +235,93 @@ export function Table({ head, rows, empty, onRow, cols }: { head: ReactNode[]; r
           )}
         </tbody>
       </table>
+    </div>
+  );
+}
+
+/** 칸(섹션) — 작은 굵은 흐린 제목 + 오른쪽 도구 · 내용은 .qa-box(흰 상자 안 줄들) */
+export function Sec({
+  title,
+  tools,
+  children,
+  id,
+  box = true,
+  className,
+}: {
+  title: ReactNode;
+  tools?: ReactNode;
+  children: ReactNode;
+  id?: string;
+  box?: boolean;
+  className?: string;
+}) {
+  return (
+    <section className={className ? `qa-sec ${className}` : 'qa-sec'} id={id} data-qa-sec={id}>
+      <div className="qa-sec-head">
+        <h2>{title}</h2>
+        {tools && <div className="qa-sec-tools">{tools}</div>}
+      </div>
+      {box ? <div className="qa-box">{children}</div> : children}
+    </section>
+  );
+}
+
+/** 이름 · 값 한 줄 */
+export function Row({ k, children, to, onClick, chev }: { k: ReactNode; children?: ReactNode; to?: string; onClick?: () => void; chev?: boolean }) {
+  const inner = (
+    <>
+      <span className="k">{k}</span>
+      <span className="v">{children}</span>
+      {chev && (
+        <span className="qa-chev" aria-hidden="true">
+          ›
+        </span>
+      )}
+    </>
+  );
+  if (to)
+    return (
+      <A to={to} className="qa-r">
+        {inner}
+      </A>
+    );
+  if (onClick)
+    return (
+      <button type="button" className="qa-r" onClick={onClick}>
+        {inner}
+      </button>
+    );
+  return <div className="qa-r">{inner}</div>;
+}
+
+/** 상태 낱말 — 점(색) + 글자(색만으로 가르지 않는다) */
+export function State({ k, children }: { k: string; children: ReactNode }) {
+  return (
+    <span className={`qa-state ${k}`} data-qa-state={k}>
+      <i className="qa-dot" aria-hidden="true" />
+      <span className="qa-state-t">{children}</span>
+    </span>
+  );
+}
+
+/** 창 — 휴대폰 = 아래에서 올라옴 · PC = 가운데(게임 창 부품 .modal-back · .modal 위) · [닫기] 단추 */
+export function Sheet({ title, onClose, children, kind }: { title: ReactNode; onClose: () => void; children: ReactNode; kind?: string }) {
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', k);
+    return () => window.removeEventListener('keydown', k);
+  }, [onClose]);
+  return (
+    <div className="modal-back popup-back qa-sheet-back" onPointerDown={(e) => e.target === e.currentTarget && onClose()}>
+      <div className="modal qa-sheet" role="dialog" aria-modal="true" data-qa-sheet={kind ?? 'sheet'}>
+        <div className="qa-sheet-head">
+          <h2>{title}</h2>
+          <button type="button" className="ghost" onClick={onClose} data-qa-sheet-close>
+            <Icon icon={X} /> 닫기
+          </button>
+        </div>
+        <div className="qa-sheet-body">{children}</div>
+      </div>
     </div>
   );
 }
@@ -176,12 +339,18 @@ export function Bar({ v, max, tone = 'accent' }: { v: number; max: number; tone?
 export const go = (to: string): void => {
   window.history.pushState(null, '', to);
   window.dispatchEvent(new Event('qa:nav'));
+  // "/#todo" 같은 칸 주소 — 그려진 뒤 그 칸으로(내용 칸 안에서만 움직인다 — 화면 전체는 스크롤 0)
+  const h = to.split('#')[1];
+  const main = document.querySelector('[data-qa-main]');
+  if (h && /^[a-z]+$/.test(h)) setTimeout(() => document.getElementById(h)?.scrollIntoView({ block: 'start' }), 120);
+  else if (main) main.scrollTop = 0;
 };
-export function A({ to, children, className }: { to: string; children: ReactNode; className?: string }) {
+export function A({ to, children, className, ...rest }: { to: string; children: ReactNode; className?: string } & Record<`data-${string}`, string | undefined>) {
   return (
     <a
       href={to}
       className={className}
+      {...rest}
       onClick={(e) => {
         if (e.metaKey || e.ctrlKey || e.button !== 0) return;
         e.preventDefault();

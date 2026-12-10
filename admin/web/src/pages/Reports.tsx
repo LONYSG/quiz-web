@@ -28,7 +28,13 @@ interface Rep {
   category: string | null;
 }
 const kindOf = (r: Rep) => (r.target_account_id ? ['person', '사람'] : r.kind === 'question' ? ['question', '문제'] : ['general', '전반']);
-const KLABEL: Record<string, string> = { bug: '버그', awkward: '어색함', idea: '제안', other: '기타', question: '이 문제' };
+const KLABEL: Record<string, string> = {
+  bug: '버그',
+  awkward: '어색함',
+  idea: '제안',
+  other: '기타',
+  question: '이 문제',
+};
 
 export function Reports() {
   const [all, setAll] = useState(false);
@@ -52,7 +58,11 @@ export function Reports() {
   const run = async (undo: boolean) => {
     setAsk(null);
     try {
-      const r = await post<{ message: string }>('/api/reports/handle', { ids: [...picked], note, undo });
+      const r = await post<{ message: string }>('/api/reports/handle', {
+        ids: [...picked],
+        note,
+        undo,
+      });
       setMsg({ ok: true, text: r.message });
       setPicked(new Set());
       setNote('');
@@ -100,33 +110,59 @@ export function Reports() {
         <input placeholder="글 찾기" value={q} onChange={(e) => setQ(e.target.value)} />
       </form>
       <Result msg={msg} />
-      <div className="qa-rep-list qa-scroll" data-qa-scroll>
+      <div className="qa-rep-list qa-box">
         {rows.length === 0 && <p className="qa-empty dim">{d.loading ? '불러오는 중…' : '제보가 없어요'}</p>}
         {rows.map((r) => {
           const [k, kl] = kindOf(r);
           return (
-            <label key={r.id} className={picked.has(r.id) ? 'card qa-rep on' : 'card qa-rep'} data-qa-rep={r.id}>
+            <label key={r.id} className={picked.has(r.id) ? 'qa-rep-card on' : 'qa-rep-card'} data-qa-rep={r.id}>
               <input type="checkbox" checked={picked.has(r.id)} onChange={() => toggle(r.id)} aria-label="고르기" />
               <div className="qa-rep-body">
                 <p className="qa-rep-head">
                   <Badge k={k!}>{kl}</Badge> <span className="dim">{KLABEL[r.kind] ?? r.kind}</span> <span className="mono dim">#{r.id}</span> {when(r.created_at)}{' '}
-                  {r.handled_at ? <span className="dim">· 처리 {when(r.handled_at, false)} {r.note}</span> : null}
+                  {r.handled_at ? (
+                    <span className="dim">
+                      · 처리 {when(r.handled_at, false)} {r.note}
+                    </span>
+                  ) : null}
                 </p>
                 <p className="qa-rep-text">{r.text}</p>
                 <p className="qa-rep-meta dim">
-                  낸 사람 {r.account_id ? <A to={`/accounts/${r.account_id}`}>{r.nickname}({r.login_id})</A> : '로그인 전'}
+                  낸 사람{' '}
+                  {r.account_id ? (
+                    <A to={`/accounts/${r.account_id}`}>
+                      {r.nickname}({r.login_id})
+                    </A>
+                  ) : (
+                    '로그인 전'
+                  )}
                   {r.stat_exclude === 'bot' ? ' 🤖' : ''} · 화면 {r.screen}
                   {r.game_id ? ` · 판 #${r.game_id}` : ''}
                 </p>
                 {r.question_id && (
                   <p className="qa-rep-q">
-                    <A to={`/questions/${r.question_id}`}>문항 #{r.question_id}</A> {r.question_text} <b>→ {r.display_answer}</b> <span className="dim">{r.category} · 등급 {r.grade ?? '-'}</span>
+                    <A to={`/questions/${r.question_id}`}>문항 #{r.question_id}</A> {r.question_text} <b>→ {r.display_answer}</b>{' '}
+                    <span className="dim">
+                      {r.category} · 등급 {r.grade ?? '-'}
+                    </span>
                   </p>
                 )}
                 {r.target_account_id && (
                   <p className="qa-rep-q">
-                    대상 <A to={`/accounts/${r.target_account_id}`}>{r.target_nickname}({r.target_login})</A>
-                    {r.chat_excerpt?.length ? <span className="dim"> · {r.chat_excerpt.slice(-3).map((c) => `${c.nickname}: ${c.text}`).join(' / ')}</span> : null}
+                    대상{' '}
+                    <A to={`/accounts/${r.target_account_id}`}>
+                      {r.target_nickname}({r.target_login})
+                    </A>
+                    {r.chat_excerpt?.length ? (
+                      <span className="dim">
+                        {' '}
+                        ·{' '}
+                        {r.chat_excerpt
+                          .slice(-3)
+                          .map((c) => `${c.nickname}: ${c.text}`)
+                          .join(' / ')}
+                      </span>
+                    ) : null}
                   </p>
                 )}
               </div>
