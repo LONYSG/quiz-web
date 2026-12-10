@@ -42,7 +42,8 @@ function Get-State([string]$w) {
 
 # ★★★ R147 2부 2-6 — 데스크탑 일꾼 QuizAgent(1분마다 · 로그인된 화면 세션 · scripts/desktop-agent.ps1) — 따로 등록(-Register 와 같이 돌면 도는 Quiz 창을 건드리지 않게 이것만)
 function Register-Agent {
-  $act = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$(Join-Path $PSScriptRoot 'desktop-agent.ps1')`"" -WorkingDirectory $repo
+  # ★ (설계 12-10 · 찬종 "파란 화면이 순간적으로") powershell 을 바로 부르면 -WindowStyle Hidden 이어도 창이 1분마다 번쩍인다 → 창 없는 콘솔(conhost --headless) 안에서 돌린다
+  $act = New-ScheduledTaskAction -Execute 'conhost.exe' -Argument "--headless powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$(Join-Path $PSScriptRoot 'desktop-agent.ps1')`"" -WorkingDirectory $repo
   $who = New-ScheduledTaskPrincipal -UserId "$env:USERDOMAIN\$env:USERNAME" -LogonType Interactive -RunLevel Limited
   $set = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 5) -MultipleInstances IgnoreNew
   $trg = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(1) -RepetitionInterval (New-TimeSpan -Minutes 1)
