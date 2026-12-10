@@ -123,3 +123,13 @@ R107 보고서 6절이 표의 정본이다. 패치 수준(`npm audit fix`)만 �
 | 기기 시간 하한 | 기기가 신고한 ms 가 **"서버가 본 경과(판 시작 → 도착) − 1000ms"** 보다 짧으면 그 값으로 올린다(`DEVICE_LAG_ALLOW_MS` · defs.ts `floorDeviceMs`) — 케이크 · 번개손 · 게이지 · 타자 · 사진 · 어느 쪽 · 다른 하나 · OX · 객관식 · 노래. 길게 온 값을 서버 경과로 자르는 것(R064)과 짝. 정직한 기기의 값은 그대로(봇 미니게임 전/후 같음 — R136 보고 ③) |
 | 연타 | 앞 입력에서 늘어난 수는 **그 사이 서버 시간 × 초당 20 + 3** 까지만 센다(끝에 한 번에 몰아 보내기 막기 · 화면은 0.25초마다 보낸다) · 전체 상한(초당 20)은 그대로 |
 | 마감 전 내부 번호 | 일반 퀴즈 문항 번호(노래 모드 = 곡 번호) · 미니게임 항목 번호 · 미니게임 그림 번호 → **판마다 바뀌는 겉 번호**(`server/src/security/aliases.ts` — 메모리 표 · 6시간 · 5만 개). 정답 공개(`question.resolved` · 미니게임 `roundResult`)부터 진짜 번호. 제보(`/api/reports`)는 겉 번호를 진짜로 되돌려 저장 · 그림 길은 겉 번호만 받는다(진짜 번호는 **이 PC 자신만** — 바깥에서 진짜 번호로 그림을 다 받아 바이트로 맞추는 길을 막음). 검사 도구는 `/debug/alias`(운영 아님 · 이 PC 자신만) |
+
+## 10. 관리 페이지(admin.quizdojang.com) — R147 2부 · docs/32
+- **주소 · 프로그램 분리**: 관리 프로그램은 다른 프로세스 · 다른 리눅스 사용자(quizadmin) · 다른 DB 역할(quiz_admin) · 127.0.0.1:4040 만. Host 가 관리 주소가 아니면 404 · 게임 서버는 관리 주소 Host 로 온 화면 · API · `/healthz` · 소켓을 모두 404/거절(`ADMIN_HOSTNAME`). 게임 번들에 관리 화면 문자열 0.
+- **안쪽 API** `/internal/admin/*`(게임 서버): 루프백 + 터널 머리 없음(CF-Connecting-IP · X-Forwarded-For · Forwarded · CF-Ray · X-Real-IP · True-Client-IP) + 비밀값 머리(32자 이상 · 상수 시간) — 하나라도 틀리면 없는 길과 같은 404(`server/src/security/internalGate.ts`). 할 수 있는 일 넷(살아 있는 상태 · 방 닫기 · 접속 끊기 · 공지 밀기).
+- **로그인**: 암호 하나(찬종이 설정 주소에서 직접 · 8자 이상 · argon2id) · 설정 주소 = 32바이트 · 30분 · 한 번 · 해시만 · IP 와 상관없는 잠금(5번 → 5분 · 그 뒤 두 배 · 최대 1시간 · 잠긴 동안 맞는 암호도 거절 · 틀리면 0.5초 늦춤) · 세션 = HMAC 만 · 12시간 안 쓰면 · 14일 · `__Host-qa` Secure HttpOnly SameSite=Strict.
+- **바꾸는 요청** = 세션 + Origin(관리 주소) + CSRF 머리(세션에 묶인 값) — 하나라도 없으면 403. 모든 응답 no-store · noindex · CSP(self · inline 스크립트 없음) · frame-ancestors none · no-referrer.
+- **sudo** = 인자까지 고정 9줄(`admin/src/commands.ts` 표 = sudoers 파일 — 단위 시험이 견줌) · 그 밖의 sudo 없음.
+- **운영 기록** admin_audit — 바꾸는 일 전부 · 관리 DB 역할은 INSERT · SELECT 만 · 임시 비밀번호 · 토큰 · 암호는 남기지 않음(요약 글도 가림). 로그 화면도 세션 · 비밀번호 꼴을 가림.
+- **데스크탑 일꾼(끌어가기)**: 서버 PC 는 데스크탑 열쇠가 없다. 데스크탑이 전용 열쇠(서버 `authorized_keys` 의 `command="…agentRecv.js",restrict`)로 상태를 넣고 할 일을 받아 간다 · 일 이름 여덟 개 밖은 양쪽에서 버림.
+- 끝 점검 보안 표: `tmp/r147/admin-sec.md`(scripts/admin-check.mjs — 시험 서버 · 시험 DB).

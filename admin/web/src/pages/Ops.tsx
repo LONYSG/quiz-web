@@ -1,0 +1,367 @@
+// ★★★ R147 2부 2-4 · 2-5 — 운영: 공지 · 방 · 서버 · 백업 · 로그(탭 다섯 — 고를 것 5 = 탭 줄)
+import { useState } from 'react';
+import { ApiError, ago, bytes, get, n, post, when } from '../api.js';
+import { Ask, Page, Result, Table, go, usePoll } from '../ui.js';
+import { KIND } from './Dashboard.js';
+
+const TABS: [string, string][] = [
+  ['notice', '공지'],
+  ['rooms', '방'],
+  ['server', '서버'],
+  ['backups', '백업'],
+  ['logs', '로그'],
+];
+
+export function Ops({ tab }: { tab: string }) {
+  const t = TABS.some(([k]) => k === tab) ? tab : 'notice';
+  return (
+    <Page
+      title="운영"
+      tools={
+        <div className="seg" role="tablist">
+          {TABS.map(([k, l]) => (
+            <button key={k} type="button" role="tab" aria-selected={t === k} className={t === k ? 'seg-btn active' : 'seg-btn'} onClick={() => go(`/ops/${k}`)}>
+              {l}
+            </button>
+          ))}
+        </div>
+      }
+    >
+      {t === 'notice' && <Notice />}
+      {t === 'rooms' && <Rooms />}
+      {t === 'server' && <Server />}
+      {t === 'backups' && <Backups />}
+      {t === 'logs' && <Logs />}
+    </Page>
+  );
+}
+
+type Msg = { ok: boolean; text: string } | null;
+const useAct = (after?: () => void) => {
+  const [msg, setMsg] = useState<Msg>(null);
+  const run = async (url: string, body: unknown = {}) => {
+    try {
+      const r = await post<{ message?: string }>(url, body);
+      setMsg({ ok: true, text: r.message ?? '했어요' });
+      after?.();
+      return true;
+    } catch (e) {
+      setMsg({ ok: false, text: (e as ApiError).message });
+      return false;
+    }
+  };
+  return { msg, run, setMsg };
+};
+
+function Notice() {
+  const d = usePoll(() => get<{ rows: { id: string; text: string; starts_at: string; ends_at: string; active: boolean }[]; current: { text: string; ends_at: string } | null }>('/api/notice'), 30_000);
+  const [text, setText] = useState('');
+  const [min, setMin] = useState('30');
+  const [custom, setCustom] = useState('');
+  const [ask, setAsk] = useState<null | 'on' | 'off'>(null);
+  const a = useAct(d.reload);
+  const minutes = min === 'custom' ? Number(custom) : Number(min);
+  return (
+    <div className="qa-detail qa-scroll" data-qa-scroll>
+      <section className="card qa-sec">
+        <h2>점검 공지</h2>
+        <p className="qa-sub dim">게임 화면 아래 토스트(지금 알림과 같은 부품)로 · 들어올 때 한 번 + 켜는 순간 모두에게 · [닫기] 하면 그 공지는 다시 안 떠요</p>
+        {d.data?.current ? (
+          <p className="qa-line">
+            지금 켜짐: <b>{d.data.current.text}</b> <span className="dim">~{when(d.data.current.ends_at)}</span>{' '}
+            <button type="button" className="ghost tiny" onClick={() => setAsk('off')}>
+              끄기
+            </button>
+          </p>
+        ) : (
+          <p className="qa-line dim">켜진 공지 없음</p>
+        )}
+        <label className="qa-field">
+          <span>공지 글(80자까지)</span>
+          <input value={text} maxLength={80} onChange={(e) => setText(e.target.value)} placeholder="예: 10분 뒤 서버 점검으로 잠깐 끊겨요" data-qa-notice-text />
+        </label>
+        <div className="qa-row">
+          <span className="qa-label">보일 시간</span>
+          <div className="seg">
+            {[
+              ['10', '10분'],
+              ['30', '30분'],
+              ['60', '60분'],
+              ['custom', '직접'],
+            ].map(([v, l]) => (
+              <button key={v} type="button" className={min === v ? 'seg-btn active' : 'seg-btn'} onClick={() => setMin(v!)}>
+                {l}
+              </button>
+            ))}
+          </div>
+          {min === 'custom' && <input className="qa-num" inputMode="numeric" value={custom} onChange={(e) => setCustom(e.target.value.replace(/\D/g, ''))} aria-label="분" />}
+        </div>
+        <button type="button" className="primary" disabled={!text.trim() || !minutes} onClick={() => setAsk('on')} data-qa-notice-on>
+          공지 켜기
+        </button>
+        <Result msg={a.msg} />
+        <h3>지난 공지</h3>
+        <ul className="qa-list">
+          {(d.data?.rows ?? []).map((r) => (
+            <li key={r.id} className="qa-ell">
+              {when(r.starts_at)} ~ {when(r.ends_at).slice(11)} {r.active ? <b>켜짐</b> : <span className="dim">꺼짐</span>} {r.text}
+            </li>
+          ))}
+        </ul>
+      </section>
+      {ask === 'on' && (
+        <Ask
+          title={`공지를 ${minutes}분 켤까요?`}
+          note={
+            <span className="qa-preview" aria-label="게임 화면에서 보이는 모습">
+              <span className="toast">
+                <span className="toast-body">
+                  <span className="toast-message">{text}</span>
+                </span>
+                <span className="ghost tiny qa-fake-btn">닫기</span>
+              </span>
+            </span>
+          }
+          label="켜기"
+          onOk={() => {
+            setAsk(null);
+            void a.run('/api/notice', { text, minutes }).then((ok) => ok && setText(''));
+          }}
+          onCancel={() => setAsk(null)}
+        />
+      )}
+      {ask === 'off' && <Ask title="공지를 끌까요?" label="끄기" onOk={() => { setAsk(null); void a.run('/api/notice/off'); }} onCancel={() => setAsk(null)} />}
+    </div>
+  );
+}
+
+interface Room {
+  code: string;
+  kind: string;
+  state: string;
+  questionIndex: number | null;
+  players: number;
+  maxPlayers: number;
+  host: string | null;
+  createdAt: number;
+  locked: boolean;
+  people: { accountId: string; nickname: string; connected: boolean }[];
+}
+const STATE: Record<string, string> = { LOBBY: '대기', COUNTDOWN: '시작 직전', QUESTION_ACTIVE: '판 중', QUESTION_RESOLVED: '판 중', GAME_RESULT: '결과', PAUSED: '멈춤', LIAR: '판 중', DRAW: '판 중', MINIGAME: '판 중' };
+function Rooms() {
+  const d = usePoll(() => get<{ rooms: Room[]; online: number; soloActive: number }>('/api/rooms'), 30_000);
+  const [open, setOpen] = useState<string | null>(null);
+  const [ask, setAsk] = useState<Room | null>(null);
+  const a = useAct(d.reload);
+  const rooms = d.data?.rooms ?? [];
+  const cur = rooms.find((r) => r.code === open);
+  return (
+    <div className="qa-split">
+      <p className="qa-sub dim">
+        열린 방 {rooms.length} · 접속 {n(d.data?.online)} · 혼자 하기 중 {n(d.data?.soloActive)} · 30초마다 새로
+      </p>
+      {d.error && <p className="qa-result bad">{d.error}</p>}
+      <Result msg={a.msg} />
+      <Table
+        head={['코드', '종류', '상태', '사람', '방장', '만든 지', '잠금', '']}
+        rows={rooms.map((r) => [
+          <span className="mono">{r.code}</span>,
+          KIND[r.kind] ?? r.kind,
+          `${STATE[r.state] ?? r.state}${r.questionIndex ? ` ${r.questionIndex}번째` : ''}`,
+          `${r.players} / ${r.maxPlayers}`,
+          <span className="qa-ell">{r.host ?? '-'}</span>,
+          ago(new Date(r.createdAt).toISOString()),
+          r.locked ? '잠김' : '-',
+          <button type="button" className="ghost tiny qa-danger" onClick={(e) => { e.stopPropagation(); setAsk(r); }} data-qa-close-room={r.code}>
+            닫기
+          </button>,
+        ])}
+        onRow={(i) => setOpen(rooms[i]!.code === open ? null : rooms[i]!.code)}
+        empty={d.loading ? '불러오는 중…' : '열린 방이 없어요'}
+      />
+      {cur && (
+        <section className="card qa-sec">
+          <h3>
+            방 <span className="mono">{cur.code}</span> 사람
+          </h3>
+          <ul className="qa-list">
+            {cur.people.map((p) => (
+              <li key={p.accountId}>
+                <a href={`/accounts/${p.accountId}`} onClick={(e) => { e.preventDefault(); go(`/accounts/${p.accountId}`); }}>
+                  {p.nickname}
+                </a>{' '}
+                {p.connected ? <span className="dim">접속 중</span> : <span className="bad">끊김</span>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {ask && (
+        <Ask
+          title={`방 ${ask.code} 을(를) 닫을까요?`}
+          note={`안에 ${ask.players}명 — "운영자가 방을 닫았어요" 한 줄을 보고 로비로 가요${ask.state !== 'LOBBY' ? ' · 판 중이면 그 판은 끝난 것으로 기록' : ''}`}
+          label="방 닫기"
+          tone="danger"
+          onOk={() => {
+            const c = ask.code;
+            setAsk(null);
+            void a.run(`/api/rooms/${encodeURIComponent(c)}/close`);
+          }}
+          onCancel={() => setAsk(null)}
+        />
+      )}
+    </div>
+  );
+}
+
+interface Srv {
+  status: { uptimeSec?: number; release?: string; releaseAt?: string; memUsed?: number; memTotal?: number; diskUsed?: number; diskTotal?: number; rebootRequired?: boolean; autoRestarts?: number; services?: Record<string, string> } | null;
+  healthy: boolean;
+  live: { online: number; rooms: number; soloActive: number } | null;
+  restartPlan: { at: string; minutes: number } | null;
+}
+function Server() {
+  const d = usePoll(() => get<Srv>('/api/server'), 30_000);
+  const [ask, setAsk] = useState(false);
+  const [after, setAfter] = useState('0');
+  const [wait, setWait] = useState(false);
+  const a = useAct(d.reload);
+  const live = d.data?.live;
+  const busy = live ? live.online + live.rooms + live.soloActive : 0;
+  const st = d.data?.status;
+  const plan = d.data?.restartPlan;
+  const restart = async () => {
+    setAsk(false);
+    const ok = await a.run('/api/server/restart', { confirmText: '다시 켜기', afterMinutes: Number(after) });
+    if (!ok || Number(after) > 0) return;
+    setWait(true);
+    for (let i = 0; i < 60; i += 1) {
+      await new Promise((r) => setTimeout(r, 2000));
+      const h = await get<{ healthy: boolean }>('/api/server/health').catch(() => ({ healthy: false }));
+      if (h.healthy && i > 1) {
+        a.setMsg({ ok: true, text: `다시 켜졌어요(${(i + 1) * 2}초)` });
+        break;
+      }
+      if (i === 59) a.setMsg({ ok: false, text: '2분이 지나도 답이 없어요 — 로그를 봐 주세요' });
+    }
+    setWait(false);
+    d.reload();
+  };
+  return (
+    <div className="qa-detail qa-scroll" data-qa-scroll>
+      <section className="card qa-sec">
+        <h2>게임 서버</h2>
+        <p className="qa-line">
+          {d.data ? d.data.healthy ? <b className="ok-text">응답 함</b> : <b className="bad">응답 없음</b> : '-'} · 버전 <b className="mono">{st?.release ?? '-'}</b> <span className="dim">{st?.releaseAt ? when(st.releaseAt) : ''}</span>
+        </p>
+        <p className="qa-line">
+          접속 <b>{n(live?.online)}</b> · 방 <b>{n(live?.rooms)}</b> · 혼자 하기 <b>{n(live?.soloActive)}</b>
+        </p>
+        <p className="qa-line dim">
+          메모리 {st?.memTotal ? `${bytes(st.memUsed ?? 0)} / ${bytes(st.memTotal)}` : '-'} · 디스크 {st?.diskTotal ? `${bytes(st.diskUsed ?? 0)} / ${bytes(st.diskTotal)}` : '-'} · 자동 재시작 {st?.autoRestarts ?? '-'}
+          {st?.services ? ` · ${Object.entries(st.services).map(([k, v]) => `${k} ${v}`).join(' · ')}` : ''}
+        </p>
+        {plan && (
+          <p className="qa-line">
+            ★ 다시 켜기 예약 {when(plan.at)}{' '}
+            <button type="button" className="ghost tiny" onClick={() => void a.run('/api/server/restart/cancel')}>
+              예약 취소
+            </button>
+          </p>
+        )}
+        <div className="qa-row">
+          <span className="qa-label">언제</span>
+          <div className="seg">
+            {[
+              ['0', '지금'],
+              ['5', '공지 후 5분'],
+              ['10', '공지 후 10분'],
+              ['30', '공지 후 30분'],
+            ].map(([v, l]) => (
+              <button key={v} type="button" className={after === v ? 'seg-btn active' : 'seg-btn'} onClick={() => setAfter(v!)}>
+                {l}
+              </button>
+            ))}
+          </div>
+        </div>
+        <button type="button" className="primary tone-danger" disabled={wait} onClick={() => setAsk(true)} data-qa-restart>
+          {wait ? '다시 켜지길 기다리는 중…' : '게임 서버 다시 켜기'}
+        </button>
+        <Result msg={a.msg} />
+      </section>
+      {ask && (
+        <Ask
+          title={Number(after) ? `공지를 켜고 ${after}분 뒤 다시 켤까요?` : '게임 서버를 지금 다시 켤까요?'}
+          tone="danger"
+          note={`지금 접속 ${n(live?.online)} · 열린 방 ${n(live?.rooms)} · 혼자 하기 ${n(live?.soloActive)} — 판 중인 사람은 끊겨요`}
+          typeToConfirm={busy > 0 ? '다시 켜기' : null}
+          label={Number(after) ? '예약' : '다시 켜기'}
+          onOk={() => void restart()}
+          onCancel={() => setAsk(false)}
+        />
+      )}
+    </div>
+  );
+}
+
+const BK: Record<string, string> = { daily: '매일', deploy: '배포 전', admin: '손으로', other: '그 밖' };
+function Backups() {
+  const d = usePoll(() => get<{ rows: { file: string; at: string; bytes: number; kind: string }[]; running: boolean; offsite: { ok: boolean; at?: string; text?: string } | null }>('/api/backups'), 15_000);
+  const [ask, setAsk] = useState(false);
+  const a = useAct(d.reload);
+  return (
+    <div className="qa-split">
+      <p className="qa-sub dim">
+        내려받기는 없어요(DB 통째가 웹으로 나가지 않게) · 바깥(R2) {d.data?.offsite ? (d.data.offsite.ok ? `올림 됨 ${d.data.offsite.at ? ago(d.data.offsite.at) : ''}` : `실패 ${d.data.offsite.text ?? ''}`) : '-'}
+      </p>
+      <div className="qa-actions">
+        <button type="button" className="primary tiny" disabled={d.data?.running} onClick={() => setAsk(true)} data-qa-backup-now>
+          {d.data?.running ? '백업 뜨는 중…' : '지금 백업 뜨기'}
+        </button>
+      </div>
+      <Result msg={a.msg} />
+      <Table
+        head={['언제', '크기', '종류', '파일']}
+        rows={(d.data?.rows ?? []).map((b) => [when(b.at), bytes(b.bytes), BK[b.kind] ?? b.kind, <span className="mono qa-ell">{b.file}</span>])}
+        empty={d.loading ? '불러오는 중…' : '백업이 없어요'}
+      />
+      {ask && <Ask title="지금 백업을 뜰까요?" note="몇 초 ~ 몇 분 걸려요 · 끝나면 목록에 줄이 늘어요" label="백업 뜨기" onOk={() => { setAsk(false); void a.run('/api/backups/now'); }} onCancel={() => setAsk(false)} />}
+    </div>
+  );
+}
+
+function Logs() {
+  const [which, setWhich] = useState('game');
+  const [errors, setErrors] = useState(false);
+  const [q, setQ] = useState('');
+  const [auto, setAuto] = useState(true);
+  const d = usePoll(() => get<{ ok: boolean; lines: string[]; err: string | null }>(`/api/logs/${which}?errors=${errors ? '1' : ''}&q=${encodeURIComponent(q)}`), auto ? 30_000 : 0, [which, errors, q, auto]);
+  return (
+    <div className="qa-split">
+      <div className="qa-filters">
+        <div className="seg">
+          {[
+            ['game', '게임 서버'],
+            ['tunnel', '터널'],
+            ['admin', '관리'],
+          ].map(([v, l]) => (
+            <button key={v} type="button" className={which === v ? 'seg-btn active' : 'seg-btn'} onClick={() => setWhich(v!)}>
+              {l}
+            </button>
+          ))}
+        </div>
+        <label className="qa-check">
+          <input type="checkbox" checked={errors} onChange={(e) => setErrors(e.target.checked)} /> 오류만
+        </label>
+        <label className="qa-check">
+          <input type="checkbox" checked={auto} onChange={(e) => setAuto(e.target.checked)} /> 30초마다
+        </label>
+        <input placeholder="글 찾기" value={q} onChange={(e) => setQ(e.target.value)} />
+      </div>
+      {d.data?.err && <p className="qa-result bad">{d.data.err}</p>}
+      <pre className="qa-log qa-scroll" data-qa-scroll data-qa-log>
+        {(d.data?.lines ?? []).join('\n') || (d.loading ? '불러오는 중…' : '줄이 없어요')}
+      </pre>
+    </div>
+  );
+}

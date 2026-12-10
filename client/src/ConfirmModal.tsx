@@ -26,6 +26,8 @@ export interface ConfirmAction {
   tone?: ConfirmTone;
   /** 옛 이름 — tone 'danger' 와 같다 */
   danger?: boolean;
+  /** ★★★ R147 2부 — 누를 수 없음(관리 페이지: 글을 쳐야 눌리는 단추) · 게임 창은 쓰지 않는다 */
+  disabled?: boolean;
   onClick: () => void;
 }
 
@@ -72,7 +74,7 @@ export default function ConfirmModal({ title, note, actions, onCancel, kind, she
           취소
         </button>
         {actions.map((a, i) => (
-          <button key={a.label} type="button" className={`primary tone-${a.tone ?? (a.danger ? 'danger' : 'calm')}`} autoFocus={i === 0} onClick={a.onClick}>
+          <button key={a.label} type="button" className={`primary tone-${a.tone ?? (a.danger ? 'danger' : 'calm')}`} autoFocus={i === 0} disabled={a.disabled} onClick={a.onClick}>
             {a.label}
           </button>
         ))}

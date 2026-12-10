@@ -36,6 +36,11 @@ if [ "${OK:-0}" != 1 ]; then
   if [ "${MIG:-0}" = 1 ]; then say "마이그레이션이 적용된 뒤라 저절로 되돌리지 않는다 — 설계가 본다"; exit 1; fi
   ln -sfn "$PREV" $BASE/current; systemctl restart quizdojang; say "앞 코드로 되돌림: $(basename "$PREV")"; exit 1
 fi
+# ★★★ R147 2부 — 관리 프로그램도 같은 코드로 다시 켠다(깔려 있을 때만 · 안 떠도 게임 배포는 성공 — 경고만)
+if systemctl is-enabled --quiet quizdojang-admin 2>/dev/null; then
+  systemctl restart quizdojang-admin || true; sleep 2
+  systemctl is-active --quiet quizdojang-admin && say "관리 프로그램 다시 켬" || say "★ 관리 프로그램이 안 뜸 — 게임은 올렸다(journalctl -u quizdojang-admin)"
+fi
 OUT=$(curl -fsS -m 15 https://quizdojang.com/healthz >/dev/null 2>&1 && echo 열림 || echo "★ 안 열림")
 echo "$(date '+%F %T') $(cat $NEW/.release) $(basename $NEW) mig=${MIG:-0} out=$OUT" >> $LOG
 ls -dt $BASE/releases/*/ | tail -n +4 | xargs -r rm -rf

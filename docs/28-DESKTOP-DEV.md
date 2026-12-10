@@ -244,3 +244,9 @@ codex exec --skip-git-repo-check "OK 라고 한 줄만 답해"
 - `codex login` 은 브라우저가 열리면 노트북에서 쓰는 것과 **같은 ChatGPT 계정**으로 로그인합니다. 로그인 파일(`%USERPROFILE%\.codexuth.json`)은 복사하거나 저장소에 넣지 않습니다.
 - 마지막 줄이 "OK" 를 돌려주면 끝입니다. 모델은 러너(`scripts/gpt-run.mjs --model astra`)가 정하므로 따로 설정하지 않아도 됩니다.
 - 러너는 일이 생기면 최소화된 새 창(`gpt-run.bat`)을 띄워 돌립니다 — 그 창은 닫지 않습니다.
+
+## 데스크탑 일꾼 QuizAgent (R147 2부 · 2026-12-10 · docs/32 2-6)
+- `scripts/desktop-agent.ps1` — 로그인된 화면 세션에서 1분마다(로그온 때도): 상태(켜진 지 · 메모리 · 디스크 · WSL DB · Main/Gen/Verify 창 · events.log 끝 30줄 · gpt 줄)를 서버 PC 로 넣고, 관리 페이지가 쌓은 할 일(shutdown · restart · open/close Main|Gen|Verify — 그 밖은 버림)을 받아 실행 · 결과는 곧바로 한 번 더 보냄.
+- 등록: `powershell -File scripts\main-remote.ps1 -RegisterAgent`(따로 — `-Register` 도 끝에 같이 부른다). 12-10 이 PC 에 등록함.
+- 길: `tmp\main-remotegent.json` — 없으면 쉰다(지금). 실 서버로 = `{"mode":"ssh","host":"quizdojang-lan","user":"quizadmin","key":"C:\Users\pcj\.ssh\quiz_agent_ed25519"}`(이 일만 하는 열쇠 — 지금 데스크탑의 실서버 열쇠 quiz-desktop-to-server 는 쓰지 않는다 · 만드는 순서 docs/32 7절). 시험 = `{"mode":"local","dataDir":"tmp/r147/agent-data","dry":true}`.
+- 기록: `tmp\main-remotegent.log`. 시험 결과: `tmp/r147/agent-test.md`.

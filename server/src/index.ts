@@ -7,6 +7,7 @@
 // 현재 구현 상태는 docs/05-STATUS.md 를 본다.
 // =============================================================================
 
+import { adminHostBlock, adminInternalRouter } from './adminBridge.js';
 import { createServer } from 'node:http';
 import path from 'node:path';
 import express from 'express';
@@ -120,6 +121,13 @@ async function main(): Promise<void> {
   // ★★ R107 (D-366) — 보안 헤더(모든 응답) · Express 이름 숨김
   app.disable('x-powered-by');
   app.use(securityHeaders);
+  // ★★★ R147 2부 (docs/32) — 관리 주소 Host 로 온 요청은 게임이 아니다(404 — 터널 규칙이 빠져도 관리 주소에서 게임이 열리지 않게)
+  app.use(adminHostBlock);
+  // ★★★ R147 2부 — 안쪽 관리 API(루프백 · 터널 머리 없음 · 비밀값 — 하나라도 틀리면 없는 길과 같은 404)
+  app.use('/internal/admin', adminInternalRouter());
+  app.use('/internal', (_req, res) => {
+    res.status(404).type('text/plain').send('Not Found');
+  });
   app.use(express.json({ limit: '32kb' }));
 
   // ── 헬스체크. ★ DB에 접근하지 않는다 (docs/02-ARCHITECTURE.md 3장)

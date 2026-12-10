@@ -14,6 +14,8 @@
 // =============================================================================
 import pg from 'pg';
 import { adminDb, die, isBotAccount } from './points-admin-lib.mjs';
+// ★★★ R147 2부 — 거절 규칙은 관리 페이지와 한 곳(shared/src/adminRules.ts — 규칙을 두 군데 적지 않는다)
+const { grantProblem, parseLoginList } = await import('../shared/dist/adminRules.js');
 
 const args = process.argv.slice(2);
 const opt = (n, d) => (args.includes(n) && args[args.indexOf(n) + 1] !== undefined ? args[args.indexOf(n) + 1] : d);
@@ -23,12 +25,13 @@ const reason = opt('--reason', null);
 const note = opt('--note', null);
 const yes = args.includes('--yes');
 if (!login || !reason) die('사용: npm run points:grant -- --login <login_id> --points N --reason feedback_monthly_top|admin [--note "..."] --yes');
-if (!['feedback_monthly_top', 'admin'].includes(reason)) die('--reason 은 feedback_monthly_top 또는 admin (채택은 npm run feedback:adopt)');
-if (!Number.isInteger(points) || points < 1 || points > 1000) die('--points 는 1~1000 정수');
-if (note && [...note].length > 200) die('--note 는 200자까지');
+{
+  const prob = grantProblem(points, reason, note);
+  if (prob) die(prob);
+}
 
 // 같은 아이디를 두 번 적으면 한 번만
-const logins = [...new Set(login.split(/[\s,]+/).map((x) => x.trim()).filter(Boolean))];
+const logins = parseLoginList(login);
 if (!logins.length) die('--login 이 비었다');
 
 const { url, isTest } = adminDb();

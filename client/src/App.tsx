@@ -101,6 +101,40 @@ export default function App() {
 
   // ★ R044 진단 — App 이 몇 번 그려졌나 (ui-check 가 읽는다 · 화면에는 안 보인다)
   (window as unknown as { __qwAppRenders?: number }).__qwAppRenders = ((window as unknown as { __qwAppRenders?: number }).__qwAppRenders ?? 0) + 1;
+  // ★★★ R147 2부 (docs/32) — 점검 공지(관리 페이지): 이미 있는 토스트 부품 그대로(새 띠 · 새 줄 없음 — 어느 화면에도 밀림 · 스크롤 없음) ·
+  //   들어올 때 한 번 + 켜지는 순간 접속 중인 모두에게 한 번 · [닫기] 하면 그 공지(같은 번호 · 같은 글)는 다시 안 뜸 · 꺼지면 떠 있던 것도 내림
+  useEffect(() => {
+    if (!socket) return undefined;
+    const KEY = 'qw.noticeClosed';
+    const on = (v: { id: string; text: string; endsAt: number } | null) => {
+      if (!v) {
+        setNotice((cur) => (cur?.code === 'SITE_NOTICE' ? null : cur));
+        return;
+      }
+      const tag = `${v.id}:${v.text}`;
+      try {
+        if (localStorage.getItem(KEY) === tag) return;
+      } catch {
+        /* 저장소 없음 — 그냥 띄운다 */
+      }
+      if (v.endsAt <= Date.now()) return;
+      setNotice({
+        message: v.text,
+        code: 'SITE_NOTICE',
+        onClose: () => {
+          try {
+            localStorage.setItem(KEY, tag);
+          } catch {
+            /* 저장소 없음 */
+          }
+        },
+      });
+    };
+    socket.on('site.notice', on);
+    return () => {
+      socket.off('site.notice', on);
+    };
+  }, [socket]);
   const room = useRoom(socket);
   const [logoutOpen, setLogoutOpen] = usePopup('logout');
   const clock = useServerClock(socket);

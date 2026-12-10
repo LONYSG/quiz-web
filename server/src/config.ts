@@ -95,6 +95,13 @@ export const config = {
    */
   siteOne: (process.env.SITE_ONE ?? '').trim() === '1',
   /**
+   * ★★★ R147 2부 (docs/32) — 관리 페이지 주소(이 Host 로 온 요청은 게임 화면 · API · 소켓을 주지 않는다 — 404) · 쉼표로 여럿.
+   *   터널 규칙이 빠져 관리 주소가 게임 서버로 와도 게임이 열리지 않게.
+   */
+  adminHostnames: (process.env.ADMIN_HOSTNAME ?? 'admin.quizdojang.com').split(',').map((s) => s.trim().toLowerCase()).filter(Boolean),
+  /** ★★★ R147 2부 — 안쪽 관리 API(/internal/admin/*) 비밀값(32자 이상 · 설치 스크립트가 만든다) · 없으면 안쪽 API 전체가 404 */
+  adminInternalSecret: (process.env.ADMIN_INTERNAL_SECRET ?? '').trim(),
+  /**
    * ★★★ R116 (D-373 · docs/24 3-9) — 공방 스위치. '1' = 켬(방 종류 · 정원 · 잠금 · 목록 · 빠른 입장 · 모드 바꾸기 알림 · 미니게임 기본 퀴즈형 ·
    *   문제 고르기 2단계 "가장 많은 사람이 안 본 묶음부터" · 방 제목 · 닉네임 금칙어). 없거나 그 밖 = 오늘과 같다(목록 이벤트는 거절).
    */

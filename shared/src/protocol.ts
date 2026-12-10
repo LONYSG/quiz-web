@@ -33,7 +33,8 @@ export type GameEndReason =
   | 'force_ended' // 방장 강제 종료 (guide 25절)
   | 'no_questions' // 출제 가능 문제 소진으로 조기 종료 (Q-22)
   | 'abandoned' // PAUSED 30분 초과 (Q-30 개정)
-  | 'server_restart'; // 서버 프로세스 재시작으로 이어하기 불가 (R004 D-3)
+  | 'server_restart' // 서버 프로세스 재시작으로 이어하기 불가 (R004 D-3)
+  | 'admin_closed'; // ★★★ R147 2부 — 운영자가 관리 페이지에서 방을 닫음(마이그레이션 0049)
 
 /** ★★★ R142 E6 · F4 — 게임 중 사람이 나가 최소 인원보다 적어져 끝낸 판의 결과 화면 한 줄(캐치마인드 혼자 · 라이어 2명) */
 export const SHORT_HANDED_NOTE = '사람이 모자라 게임이 끝났어요';

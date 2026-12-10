@@ -380,3 +380,10 @@ docker exec quiz-web-db dropdb -U quiz --force quizweb_dev
 | 프로필 사진 지우기 (SQL 로) | 새로 접속·입장할 때 | 지금 방 안의 화면은 그 사람이 다시 들어올 때까지 옛 사진(브라우저 캐시) |
 | 이모티콘 등록·숨기기 | 서버 목록은 30초 안에 · 화면은 새로고침 뒤 | 이미 열린 화면의 고르기 창 |
 | DB 구조(`db:migrate`) | — | ★ 서버를 껐다 켜는 것이 안전하다 |
+
+---
+## ★★★ R147 2부 (2026-12-10) — 운영은 관리 페이지 admin.quizdojang.com 으로
+- 계정 목록 · 포인트 주기 · 비밀번호 초기화 · 제보 보기 / 처리 · 지인 · 예외 · bot 딱지 · 서버 상태 · 백업 · 로그 = 관리 페이지(docs/32). 정지 · 공지 · 방 닫기는 새로 생김.
+- ops.bat 번호가 바뀌었다: 남은 것 = 1 개발 서버 켜기 · 2 끄기 · 3 개발 DB 복사 · 4 플레이 트리 · 5 사본 백업 정리 · 6 메모리 점검(옛 15~20). 옛 실 서버 메뉴는 `node scripts/ops.mjs --fallback`(관리 페이지가 안 열릴 때만 · 번호는 옛 번호 그대로).
+- 새 표: admin_auth · admin_sessions · admin_audit · site_notice · accounts 정지 칸(suspended_until · suspended_forever · suspended_note · suspended_at) · games.end_reason 'admin_closed'(마이그레이션 0049).
+- 정지 계정 보기: `SELECT login_id, nickname, suspended_until, suspended_forever, suspended_note FROM accounts WHERE suspended_forever OR suspended_until > now();`

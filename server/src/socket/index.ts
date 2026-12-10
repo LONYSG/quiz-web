@@ -14,6 +14,7 @@
 //   그러면 seq 부여와 세션·방·권한·상태·스키마 검사를 빼먹을 수 없다.
 // =============================================================================
 
+import { bindAdminBridge, sendNoticeTo } from '../adminBridge.js';
 import { randomUUID } from 'node:crypto';
 import type { Server, Socket } from 'socket.io';
 import {
@@ -166,6 +167,17 @@ export function registerSocketHandlers(io: Server): void {
   // ★ R046 — 끊긴 채 60초가 지나면 tick 이 이 경로로 뺀다 (나간 것과 같다 · 점수는 같은 게임 동안 기억)
   onAwayExpired((room, accountId) => ejectPlayer(room, accountId, 'timeout'));
   bindIo(io);
+  // ★★★ R147 2부 — 관리 페이지 다리(방 닫기 · 접속 끊기는 지금 길 그대로 — 나가기 · 정답 공개 전 중단)
+  bindAdminBridge(io, {
+    eject: (roomId, accountId) => {
+      const r = getRoom(roomId);
+      if (r) ejectPlayer(r, accountId, 'left');
+    },
+    abortQuestion: (roomId) => {
+      const r = getRoom(roomId);
+      if (r && r.state === 'QUESTION_ACTIVE') abortQuestionSync(r);
+    },
+  });
   // ★★★ R116 — 공방 목록 1초 방송(스위치를 켰을 때만 돈다)
   startDirectory();
   // ★★ R136 B-1 — 세션이 사라진 소켓 끊기(관리자 초기화 · 만료) — 붙은 로그인 소켓이 있을 때만 몇 초마다 한 질의
@@ -206,6 +218,8 @@ export function registerSocketHandlers(io: Server): void {
 
   io.on('connection', (socket) => {
     const data = socket.data as SocketData;
+    // ★★★ R147 2부 — 켜진 점검 공지가 있으면 들어올 때 한 번(토스트)
+    sendNoticeTo(socket);
 
     socket.emit('server.hello', {
       serverTime: Date.now(),

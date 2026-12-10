@@ -1,0 +1,127 @@
+# 32. 관리 페이지 — admin.quizdojang.com (R147 2부 · 2026-12-10 · 정본)
+
+찬종 12-09: "ops.bat 도 도메인 넣어서 관리 페이지로 옮겨주면 좋겠음. 언제든지 접속해서 관리 할 수 있도록. … 기존 ops 에서 필요한거만 남기고 더 추가되면 좋은 기능들 있다면 (서비스 관리 페이지 성격) 더 추가하고 체계화, 구체화 시켜."
+고른 것: 주소 admin.quizdojang.com · 로그인 = 전용 암호만 · 보는 화면 = 대시보드 · 문항 현황 · 플레이 통계 · 작업 현황(데스크탑) · 계정 목록 자세히 · 바꾸는 기능 = 계정 정지 · 서버 다시 켜기 · 데스크탑 전원 · 점검 공지 · 방 관리.
+
+> 코드와 다르면 코드가 맞다 — 이 문서를 고친다. 코드 자리: `admin/`(서버 `admin/src` · 화면 `admin/web`) · 게임 쪽 다리 `server/src/adminBridge.ts` · `server/src/security/internalGate.ts` · 규칙 한 곳 `shared/src/adminRules.ts` · 마이그레이션 `migrations/0049_admin.sql` · 설치 `ops/server/11-admin.sh` · DB 역할 `ops/server/admin-role.sql` · 데스크탑 일꾼 `scripts/desktop-agent.ps1` · 끝 점검 `scripts/admin-check.mjs`.
+
+## 1. 구조
+
+```
+ 사람(PC · 휴대폰) ── https://admin.quizdojang.com
+   ▼
+ Cloudflare 터널(cloudflared · 서버 PC)  admin.quizdojang.com → http://127.0.0.1:4040   ·   quizdojang.com → http://127.0.0.1:3000(그대로)
+   ▼
+ 관리 프로그램 quizdojang-admin.service(사용자 quizadmin · 127.0.0.1:4040 만 · node admin/dist/index.js · 메모리 400M)
+   ├─ DB 역할 quiz_admin(연결 3개 묶음) ─────────────────────────────▶ PostgreSQL quizweb(5434)
+   ├─ 안쪽 API http://127.0.0.1:3000/internal/admin/*(비밀값 머리) ──▶ 게임 서버 quizdojang.service(사용자 quiz)
+   ├─ sudo 고정 명령 9줄(/etc/sudoers.d/quizdojang-admin) ──────────▶ systemctl · journalctl · 도우미(상태 · 백업 목록 · 깨우기)
+   └─ 자료 폴더 /var/lib/quizdojang-admin(데스크탑 상태 · 할 일 · 다시 켜기 예약)
+                                            ▲ ssh(전용 열쇠 · command= 강제 · 상태 넣기 · 할 일 받기만)
+ 데스크탑 일꾼 QuizAgent(1분마다 · scripts/desktop-agent.ps1) ─┘   ★ 서버 PC 는 데스크탑으로 들어가는 열쇠가 없다(끌어가기)
+```
+
+- 게임과 **다른 프로세스 · 다른 리눅스 사용자 · 다른 DB 역할**. 관리 프로그램이 죽어도 게임은 돈다(`Restart=always` · 게임 배포는 관리 빌드가 실패해도 성공 — 경고만).
+- 게임 번들(`client/dist`)에 관리 화면 코드 · 문구 0(끝 점검 보안 표 "게임 번들"). 관리 화면은 게임의 `client/src/styles.css` 를 그대로 가져와(색 · 글자 · 부품) 배치만 `admin/web/src/admin.css`(토큰만 · 새 색 없음).
+- 게임 서버는 Host 가 관리 주소면 화면 · API · `/healthz` · 소켓 모두 404/거절(`ADMIN_HOSTNAME` · 기본 admin.quizdojang.com) — 터널 규칙이 빠져도 관리 주소에서 게임이 열리지 않는다.
+- 관리 프로그램은 Host 가 `ADMIN_HOSTS`(실 서버 = admin.quizdojang.com · 시험 = localhost)가 아니면 404.
+
+## 2. 화면 (메뉴 9 — PC 왼쪽 · 휴대폰 위 ☰ 창 하나에 목록)
+| 메뉴 | 주소 | 보이는 것 | 할 수 있는 것 |
+|---|---|---|---|
+| 대시보드 | `/` | 카드 여섯(한 화면 · 30초마다 · 보일 때만): 지금(접속 · 방 종류별 · 혼자 하기 중) · 판 · 사람(오늘 / 어제 / 7일 — 방문 · 가입 · 같이 · 혼자 · 7일 종류별) · 서버(응답 · 켜진 지 · 버전 · 메모리 · 디스크 · 자동 재시작 · 재부팅 대기) · 백업(마지막 · 크기 · R2) · 처리 안 된 제보 · 데스크탑(켜짐 · 도는 창) | 카드를 누르면 그 화면 |
+| 계정 | `/accounts` | 줄: 고르기 · 아이디 · 닉네임 · 가입 · 마지막 활동(판 · 혼자 · 로그인 중 가장 늦은 것) · 잔액 · 띠 · 혼자 최고 · 판(같이/혼자) · 딱지(접속 중 · 정지(~날) · 지인 · 예외 · bot) | 찾기(아이디 · 닉네임 일부) · 정렬(가입 · 마지막 활동 · 잔액 · 판 수) · 거르기(딱지 · 기간 1/7/30일 · 접속 중) · bot 숨김(켜면 보임) · 한 쪽 50줄(표 칸 안 스크롤 · 이전/다음) · 여러 줄 골라 [포인트 주기] |
+| 계정 한 사람 | `/accounts/:id` | 포인트(잔액 · 번 것 종류별 · 지급 줄 · 쓴 줄) · 최근 판 20 · 지금 방 · 혼자 하기(최근 10 · 최고) · 로그인 기록 30 · 낸 제보 · 신고된 제보 · 운영 기록 · 딱지 메모 · 정지 까닭 | [포인트 주기] [비밀번호 초기화] [지인 켜기/끄기] [예외 · bot 딱지 / 떼기] [정지 / 풀기] [접속 끊기] |
+| 제보 | `/reports` | 처리 안 됨(기본) · 전부 · 종류(전반 · 문제 · 사람) · 글 찾기 · 카드: 종류 · 번호 · 언제 · 글 · 낸 사람(→ 계정) · 화면 · 판 · 문제(→ 문항 · 정답 · 분류 · 등급) · 사람(대상 → 계정 · 채팅 발췌) | 여러 장 골라 [처리 표시](메모 필수) [처리 풀기] |
+| 문항 | `/questions` · `/questions/:id` | 쓰는 문항 수 · 등급 1~5 수 · % ↔ 목표(3: 30 · 2: 25 · 4: 20 · 1: 15 · 5: 10) · 모자람/남음 · 분야 × 등급 · 알가치 · 최근 30일 주별 · 영상 문항 수 · 찾기(번호 · 문제 · 정답 · 인정 답) → 한 문항: 문제 · 정답 · 인정 답 · 힌트 · 해설 · 분류 · 등급 · 알가치 · 실린 날 · 기록(같이 · 혼자 — 나온 횟수 · 맞힌 · 넘긴 비율 · 가운데 시간) · 달린 제보 · 영상 | 보기만(고치는 단추 없음) |
+| 통계 | `/stats` | 기간 7 · 30 · 90 · 직접 — 날짜별(방문 · 가입 · 종류별 판 · 혼자 + 작은 막대) · 등급별 실제 정답률(뒤집힌 곳 ↕) · 판 크기 · 끝난 까닭 · 요일 × 시 · 너무 어려운 / 쉬운 문항 위 아래 30(나온 횟수 N 고름 · 기본 5) · 혼자 하기 · 띠 · 포인트 | 숫자마다 뜻 한 줄 · 예외 · bot 딱지 늘 뺌 |
+| 운영 | `/ops/notice` `rooms` `server` `backups` `logs` | 공지(지금 · 지난 20) · 방(코드 · 종류 · 상태 · 사람/정원 · 방장 · 만든 지 · 잠금 · 줄 누르면 사람) · 서버(응답 · 버전 · 접속 · 메모리 · 디스크 · 서비스 · 예약) · 백업(언제 · 크기 · 종류 · R2) · 로그(게임 · 터널 · 관리 끝 200줄 · 오류만 · 찾기 · 30초마다) | [공지 켜기](10 · 30 · 60 · 직접 — 확인 창에 게임 화면 모습 그대로) [끄기] · [방 닫기] · [게임 서버 다시 켜기](지금 · 공지 후 5 · 10 · 30분 · [예약 취소]) · [지금 백업 뜨기] |
+| 작업 | `/desktop` | 켜짐 / 꺼짐(마지막 알림 3분 넘으면 꺼짐) · 메모리 · 디스크 · DB · 세 창 · 보낸 일(기다림 → 가져감 → 끝 · 1분 넘게 안 가져가면 알림) · 기록 끝 30줄 · gpt 줄 | [켜기](깨우기) [끄기] [다시 시작](도는 창 있으면 글을 쳐야) · 창마다 [띄우기](떠 있으면 못 누름) [닫기] |
+| 운영 기록 | `/audit` | 언제 · 한 일 · 대상 · 요약 · IP · 결과(최근 300) | 거르기(한 일 · 날짜 · 대상) |
+| 설정 | `/settings` | 테마(파스텔 · 밤) | [암호 바꾸기](지금 + 새 둘 → 다른 기기 로그아웃) [이 기기 로그아웃] [모든 기기 로그아웃] |
+| 로그인 · 처음 설정 | `/` · `/setup#토큰` | 암호 한 칸 · 잠김 알림 / 새 암호 두 칸(8자 이상) · 만료 · 쓴 주소 알림 | |
+
+확인 창 = 게임의 묻는 창 그대로([취소] [하는 일] · 잃는 일 빨강 · 그 밖 보라). 다시 켜기 · 데스크탑 끄기 / 다시 시작은 사람이 있으면 그 글("다시 켜기" · "끄기" · "다시 시작")을 쳐야 단추가 눌린다.
+
+## 3. API (모두 `Cache-Control: no-store` · 세션 없으면 401 · 바꾸는 요청은 세션 + Origin + `X-CSRF`)
+| 길 | 읽기/쓰기 | 건드리는 표 · 명령 | 운영 기록 |
+|---|---|---|---|
+| GET `/api/auth/state` · POST `login` `setup` | 로그인 전 | admin_auth · admin_sessions | 로그인 · 실패 · 잠김 · 암호 정하기 |
+| POST `/api/auth/logout` `logout-all` `password` | 쓰기 | admin_sessions · admin_auth | 로그아웃 · 모든 기기 · 암호 바꾸기 |
+| GET `/api/dashboard` | 읽기 | auth_events · accounts · games · solo_runs · app_reports · 안쪽 API live | — |
+| GET `/api/accounts` `?q&sort&tag&online&bots&days&page` · GET `/api/accounts/:id` | 읽기 | 한 번에 모아 묻기(ACCOUNT_AGG) · 안쪽 API live | — |
+| POST `/api/accounts/grant/preview` → `/api/accounts/grant` | 쓰기 | point_grants INSERT(규칙 = adminRules.grantProblem · bot 거절) | 사람마다 "누구 +N · 까닭 · 전 → 후 · 메모" |
+| POST `/api/accounts/:id/reset-password` | 쓰기 | accounts(password_hash · must_change_password) · sessions DELETE · 안쪽 API kick | 발급 · 세션 · 접속 수(★ 임시 비밀번호는 응답에만 · 기록 없음) |
+| POST `/api/accounts/:id/friend` `tag` `suspend` `unsuspend` `kick` | 쓰기 | accounts 정한 열 · sessions · 안쪽 API kick | 전 → 후 · 메모 · 까닭 |
+| GET `/api/reports` · POST `/api/reports/handle` | 읽기 / 쓰기 | app_reports(handled_at · note) | 건수 · 메모 |
+| GET `/api/questions/summary` `search` `:id` | 읽기 | questions · categories · question_answers · game_questions · answer_events · solo_answers · video_questions | — |
+| GET `/api/stats?days=7|30|90|custom&from&to&n` | 읽기 | 위 표들(통계 묻기 9개 함께) | — |
+| GET `/api/audit` | 읽기 | admin_audit | — |
+| GET/POST `/api/notice` · POST `/api/notice/off` | 쓰기 | site_notice · 안쪽 API notice | 글 · 분 |
+| GET `/api/rooms` · POST `/api/rooms/:code/close` | 쓰기 | 안쪽 API close-room(games.end_reason admin_closed) | 방 · 사람 수 |
+| GET `/api/server` `health` · POST `/api/server/restart` `restart/cancel` | 쓰기 | sudo status · restartGame · site_notice · 자료 폴더 restart-plan | 그때 접속 · 방 · 혼자 |
+| GET `/api/backups` · POST `/api/backups/now` | 쓰기 | sudo backups · backupNow · backupState | 시작 |
+| GET `/api/logs/game|tunnel|admin?errors&q` | 읽기 | sudo journalctl(끝 200 · 가림) | — |
+| GET `/api/desktop` · POST `/api/desktop/job` `wake` | 쓰기 | 자료 폴더 desktop-jobs · sudo wake | 일 이름 |
+
+바꾸는 일의 공통 순서: 확인 창(화면) → 6시간 안 백업이 없으면 먼저 `quizdojang-backup-admin`(끝까지 기다림 · 실패하면 바꾸지 않음) → 실행 → 운영 기록(성공 · 실패 모두) → 결과 한 줄.
+
+## 4. 로그인 · 세션 · 잠금
+- **처음 한 번 / 암호를 잊었을 때** = 설정 주소(무작위 32바이트 · 30분 · sha256 만 저장 · 한 번 쓰면 죽음 · 쓰면 옛 암호 · 세션 전부 지움 · 잠금 풂). 만드는 법은 7절 끝.
+- 암호 8자 이상(게임 비밀번호 4자와 별개 — 화면 한 줄) · argon2id(게임과 같은 라이브러리 · 같은 세기).
+- 세션 쿠키 `__Host-qa`(Secure · HttpOnly · SameSite=Strict · Path=/ · 최대 14일) · 서버에는 토큰의 HMAC(ADMIN_SESSION_SECRET) 만 · 12시간 안 쓰면 · 14일이면 끝.
+- 잠금(IP 와 상관없이 — 암호가 하나): 5번 틀리면 5분 · 그 뒤(성공 전) 틀릴 때마다 두 배 10 · 20 · 40 · 최대 60분 · 잠긴 동안 맞는 암호도 거절(423) · 틀리면 0.5초 늦춤.
+- 머리: `Cache-Control: no-store` · `X-Robots-Tag: noindex, nofollow` · CSP `default-src 'self'; script-src 'self'; …; frame-ancestors 'none'` · `Referrer-Policy: no-referrer` · `X-Frame-Options: DENY` · robots.txt 전부 막음.
+
+## 5. 운영 기록(admin_audit)
+바꾸는 일은 하나도 빠짐없이(성공 · 실패): 시각 · 한 일 · 대상(`계정 12` · `방 ABCD` · `제보 3,4` …) · 요약(전 → 후 · 메모 — 토큰 · 암호 꼴은 가림) · IP · 기기 글. 관리 DB 역할은 INSERT · SELECT 만(UPDATE · DELETE 거절 — 끝 점검 보안 표).
+
+## 6. 권한
+| 무엇 | 값 |
+|---|---|
+| 리눅스 사용자 | `quizadmin`(시스템 · 암호 잠금 · 셸은 데스크탑 일꾼의 강제 명령용) |
+| 환경 파일 | `/etc/quizdojang/admin.env`(root:quizadmin 640 · ADMIN_DATABASE_URL · ADMIN_INTERNAL_SECRET · ADMIN_SESSION_SECRET · ADMIN_HOSTS · ADMIN_PORT 4040 · ADMIN_HOST 127.0.0.1 · ADMIN_GAME_URL · ADMIN_DATA_DIR · ADMIN_DESKTOP_MAC) |
+| 게임 서버 .env 에 더하는 것 | `ADMIN_INTERNAL_SECRET`(같은 값) · `ADMIN_HOSTNAME=admin.quizdojang.com` → 게임 서버 다시 켜야 안쪽 API 가 열림 |
+| DB 역할 `quiz_admin`(`ops/server/admin-role.sql`) | 읽기 = 모든 표 · 쓰기 = point_grants INSERT · accounts(password_hash · must_change_password · updated_at · is_friend · stat_exclude* · suspended*) UPDATE · sessions DELETE · app_reports(handled_at · note) UPDATE · admin_auth · admin_sessions · site_notice · admin_audit(INSERT · SELECT 만) · 연결 5 |
+| sudo(`/etc/sudoers.d/quizdojang-admin` · 인자까지 고정 9줄 = `admin/src/commands.ts` 표 · 단위 시험이 둘을 견줌) | 도우미 `status-json` · `backups-json` · `wake-desktop` · `systemctl start --no-block quizdojang-backup-admin.service` · `systemctl is-active quizdojang-backup-admin.service` · `systemctl restart quizdojang` · `journalctl -u quizdojang|cloudflared|quizdojang-admin -n 200 --no-pager -o short-iso` |
+| 안쪽 API(게임 서버 `/internal/admin/*`) | 루프백 + 터널 머리 없음(CF-Connecting-IP · X-Forwarded-For · Forwarded · CF-Ray · X-Real-IP · True-Client-IP) + `x-admin-internal` 비밀값(32자 이상 · 상수 시간) — 하나라도 틀리면 없는 길과 같은 404 |
+| 데스크탑 일꾼 열쇠 | 서버 PC `~quizadmin/.ssh/authorized_keys` 한 줄 `command="/usr/bin/node /srv/quizdojang/current/admin/dist/agentRecv.js",restrict …` — 상태 넣기 · 할 일 받기 한 스크립트만 · 개인 열쇠는 데스크탑 밖으로 안 나감 · 지금 데스크탑의 실 서버 열쇠(quiz-desktop-to-server)는 쓰지 않는다 |
+
+## 7. 설치(설계 창 · 순서대로) · 깐 뒤 확인 · 되돌리기 · 암호를 잊었을 때
+설치:
+1. 찬종: Cloudflare 에 `admin` 기록(터널 CNAME — 대시보드 또는 `cloudflared tunnel route dns <터널> admin.quizdojang.com`).
+2. 배포 명령 바꿈: `ssh quizdojang 'sudo bash -s' < ops/server/07-deploy-install.sh`(관리 빌드 · 다시 켜기 포함본 — /tmp/04-release.sh 도 같이 올림).
+3. 코드 올리기: `sudo quizdojang-deploy <커밋>` — 마이그레이션 0049 가 같이 적용된다(먼저 백업 — 배포 명령이 함).
+4. `ssh quizdojang 'sudo DESKTOP_MAC=74:56:3c:ca:6c:7e bash -s' < ops/server/11-admin.sh` — 사용자 · 비밀값 · DB 역할 · 도우미 · 유닛 · sudoers · 관리 프로그램 켬 · 터널 규칙 · 열쇠 줄 · 설정 주소 명령을 화면에 찍는다.
+5. 게임 서버 다시 켜기(접속자 0 일 때) — .env 에 안쪽 API 비밀값이 들어갔으므로.
+6. 터널: `/etc/cloudflared/config.yml` ingress 의 `http_status:404` 위에 4 가 찍은 세 줄 → `systemctl restart cloudflared`(접속자 0 일 때).
+7. 데스크탑 일꾼: 데스크탑에서 `ssh-keygen -t ed25519 -f %USERPROFILE%\.ssh\quiz_agent_ed25519 -N ""` → 공개 열쇠를 4 가 찍은 꼴로 서버 PC `~quizadmin/.ssh/authorized_keys` 에 → 데스크탑 `tmp\main-remote\agent.json` = `{"mode":"ssh","host":"quizdojang-lan","user":"quizadmin","key":"C:\\Users\\pcj\\.ssh\\quiz_agent_ed25519"}` → `powershell -File scripts\main-remote.ps1 -RegisterAgent`.
+8. 설정 주소를 만들어 찬종에게(아래).
+
+깐 뒤 확인(한 줄씩):
+1. `curl -s -o /dev/null -w '%{http_code}' -H 'Host: admin.quizdojang.com' http://127.0.0.1:4040/robots.txt` → 200 · `… -H 'Host: quizdojang.com' …` → 404.
+2. `curl -s -o /dev/null -w '%{http_code}' -H 'Host: admin.quizdojang.com' http://127.0.0.1:3000/` → 404(게임이 관리 주소를 안 받음).
+3. `curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3000/internal/admin/live` → 404(비밀값 없음).
+4. `sudo -u quizadmin sudo -n -l` → 9줄 그대로 · `sudo -u quizadmin sudo -n /usr/bin/systemctl restart cloudflared` → 거절.
+5. `sudo -u quizadmin sudo -n /usr/local/bin/quizdojang-admin-helper status-json | python3 -m json.tool` → JSON.
+6. 밖에서 https://admin.quizdojang.com → 로그인 화면 · 응답 머리 no-store · noindex(브라우저 개발자 도구).
+7. 설정 주소로 암호 → 로그인 → 대시보드 여섯 카드에 숫자(지금 접속 · 서버 버전 · 백업) · 데스크탑 카드 "켜짐"(일꾼이 1분 안에 알림).
+8. 공지 1분 켜기 → 게임 화면(휴대폰) 위에 토스트 → 끄기 → 사라짐.
+9. 작업 → [Verify 띄우기] → 1분 안 "가져감 → 끝" → 데스크탑에 창 → [닫기].
+10. 운영 기록에 위 일들이 다 있는가.
+
+되돌리기: `ssh quizdojang 'sudo REMOVE=1 bash -s' < ops/server/11-admin.sh`(서비스 · sudoers · 도우미 지움 · DB 역할 로그인 막음) → 터널 줄 빼고 cloudflared 다시 켬 → (필요하면) 게임 .env 의 ADMIN_* 두 줄 지우고 게임 서버 다시 켬. 표(admin_* · site_notice · accounts 정지 칸)는 남겨도 게임에 영향 없음 — 지우려면 0049 머리말의 되돌리기 SQL.
+
+**암호를 잊었을 때 · 처음 설정**(설계가 서버에서):
+```
+ssh quizdojang "sudo -u quizadmin bash -c 'set -a; . /etc/quizdojang/admin.env; set +a; node /srv/quizdojang/current/admin/dist/setupLink.js'"
+```
+→ `설정 주소(30분 · 한 번만): https://admin.quizdojang.com/setup#…` 를 찬종에게(메모장). 그 주소에서 새 암호를 두 번 넣으면 옛 암호 · 모든 세션이 죽는다. 설계 · MAIN 은 암호를 만들지 않는다(12-09).
+
+## 8. 뺀 것 · 하지 않는 것
+- **문제 평가(ops 9 · 11)**: 입력이 R099 에서 없어졌다 — dev DB `question_feedback` 334줄 · 마지막 2026-11-06 · 채택 0 → 옮기지 않았고 지난 기록 화면도 없다(필요하면 찬종이 말한다).
+- 실 반영 단추 · 문항 고치기 / 숨기기 · 관리자 여러 명 / 권한 단계 · 이메일 · 알림 보내기 · 포인트 깎기 · 계정 지우기 · 닉네임 바꿔 주기 · 게임 설정 스위치 · 메모장 합치기 · 개발 PC 메뉴(ops 15~20 — ops.bat 에 남음) · 백업 내려받기 · 관리 프로그램 자신을 다시 켜는 단추.
+- ops.bat: 웹으로 옮긴 메뉴(옛 4~14 · 21 · 22)와 죽은 메뉴(1~3 · 9 · 11)를 뺐다 — 남은 것 = 개발 PC 일 1~6. 실 서버 예비 길 = `node scripts/ops.mjs --fallback`(관리 페이지가 안 열릴 때 · 옛 ssh 스크립트 그대로).
+
+## 9. 시험(끝 점검)
+`node scripts/admin-check.mjs` — 시험 DB 사본(quizweb_test + 0049 + quiz_admin 역할 + 가짜 자료) · 게임 시험 서버 · 관리 프로그램(명령 = 가짜 층 — 이 PC 에는 systemd 가 없다) → 보안 표 · 숫자 맞춤 · 게임 쪽(정지 · 방 닫기 · 공지) · 관리 화면 사진(5크기 × 파스텔 · 밤 × 두 엔진) · 느리기(개발 DB 읽기만). 단위 시험 `admin/src/admin.test.ts`(sudoers = 명령 표 · 안쪽 API 문지기 · 가림 · 잠금 길이 · 규칙 · 일꾼 받는 쪽). 게임 화면의 공지 토스트 = `ui-check --r147=notice`.

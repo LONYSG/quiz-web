@@ -21,6 +21,9 @@ export interface AccountRow {
   must_change_password: boolean;
   /** ★ R109 — 베타(지인) 자리 계정(0039) */
   is_friend?: boolean;
+  /** ★★★ R147 2부 — 정지(0049 · 관리 페이지) — 지난 시각이면 정지 아님 · 끝없이 */
+  suspended_until?: Date | null;
+  suspended_forever?: boolean;
 }
 
 /** 아이디 정규화. 저장과 조회에 항상 같은 함수를 써야 한다. */
@@ -30,7 +33,7 @@ export function normalizeLoginId(loginId: string): string {
 
 export async function findAccountByLoginId(loginId: string): Promise<AccountRow | null> {
   const result = await query<AccountRow>(
-    `SELECT id, login_id, password_hash, nickname, created_at, must_change_password, is_friend
+    `SELECT id, login_id, password_hash, nickname, created_at, must_change_password, is_friend, suspended_until, suspended_forever
        FROM accounts WHERE login_id = $1`,
     [normalizeLoginId(loginId)],
   );

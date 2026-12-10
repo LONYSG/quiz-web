@@ -7,6 +7,7 @@
 //   값은 config.security · 정본 문서 docs/21-SECURITY.md
 // =============================================================================
 
+import { hostOnly } from '../site.js';
 import type { IncomingMessage } from 'node:http';
 import type { Server, Socket } from 'socket.io';
 import { config } from '../config.js';
@@ -70,6 +71,11 @@ export const socketServerOptions = {
   connectTimeout: 10_000,
   allowRequest: (req: IncomingMessage, cb: (err: string | null | undefined, ok: boolean) => void) => {
     const origin = req.headers.origin;
+    // ★★★ R147 2부 — 관리 주소 Host 로는 게임 소켓을 받지 않는다(docs/32)
+    if (config.adminHostnames.includes(hostOnly(req.headers.host))) {
+      cb('admin-host', false);
+      return;
+    }
     const ok = originAllowed(origin, config.publicHostname, config.friendHostname, req.headers.host ?? '');
     if (!ok) {
       console.warn(`[sec] 소켓 Origin 거부 ${String(origin).slice(0, 80)} host=${String(req.headers.host).slice(0, 60)}`);

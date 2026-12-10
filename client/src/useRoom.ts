@@ -1002,11 +1002,12 @@ export function useRoom(socket: Socket | null): RoomHook {
     socket.on('liar.chatRejected', onChatRejected);
     socket.on('room.left', onLeft);
     // ★★ R041 — 방장이 강퇴·차단했다: 방 목록으로 돌아가고 짧게 알린다
-    const onKicked = (p: { roomId: string; banned: boolean }) => {
+    const onKicked = (p: { roomId: string; banned: boolean; admin?: boolean }) => {
       onLeft();
       setError({
-        code: p.banned ? 'BANNED' : 'KICKED',
-        message: p.banned ? '방장이 이 방에서 차단했어요. 이 방에는 다시 들어갈 수 없어요.' : '방장이 이 방에서 내보냈어요.',
+        code: p.admin ? 'ADMIN_CLOSED' : p.banned ? 'BANNED' : 'KICKED',
+        // ★★★ R147 2부 — 운영자가 관리 페이지에서 방을 닫음(지금 "내보냄" 길 그대로 · 새 화면 없음)
+        message: p.admin ? '운영자가 방을 닫았어요' : p.banned ? '방장이 이 방에서 차단했어요. 이 방에는 다시 들어갈 수 없어요.' : '방장이 이 방에서 내보냈어요.',
         detail: null,
       });
     };

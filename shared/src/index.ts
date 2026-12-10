@@ -22,6 +22,7 @@ export * from './soloSure.js';
 export * from './video.js';
 export * from './nearMiss.js';
 export * from './statExclude.js';
+export * from './adminRules.js';
 export type { MaskResult } from './mask.js';
 export {
   validateRoomSettings,

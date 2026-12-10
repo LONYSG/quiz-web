@@ -1,0 +1,155 @@
+// =============================================================================
+// ★★★ R147 2부 (docs/32) — 관리 프로그램(quizdojang-admin · 다른 프로세스)과 게임 서버의 다리: 안쪽 전용 API /internal/admin/*
+//   셋 중 하나라도 틀리면 **없는 길과 똑같이 404**(있다는 것도 알리지 않는다):
+//   ① 루프백에서 온 요청만 ② 터널을 거친 머리(CF-Connecting-IP · X-Forwarded-For · Forwarded · CF-Ray · X-Real-IP)가 없음 ③ 두 프로그램만 아는 비밀값 머리(상수 시간 비교)
+//   할 수 있는 일: 살아 있는 상태 읽기 · 방 닫기(지금 "방 없어짐" 길 그대로 · end_reason admin_closed) · 한 계정 접속 끊기(방은 나간 것으로) · 점검 공지 밀어 주기
+//   + 관리 주소(admin.quizdojang.com)로 온 게임 요청은 404 · 점검 공지(site_notice)를 소켓으로
+// =============================================================================
+import type { NextFunction, Request, Response } from 'express';
+import express from 'express';
+import type { Server, Socket } from 'socket.io';
+import { config } from './config.js';
+import { internalAllowed } from './security/internalGate.js';
+import { hostOnly } from './site.js';
+import { allRooms, findRoomByCodeOrId, getRoomOfAccount } from './rooms/registry.js';
+import { emitToSocket, leaveIoRoom } from './rooms/emit.js';
+import { destroyRoom } from './rooms/lifecycle.js';
+import { soloRunCount } from './solo/engine.js';
+import { query } from './db/pool.js';
+import { logLine } from './log.js';
+
+
+let io: Server | null = null;
+/** 방 닫기 · 내보내기에 쓰는 게임 쪽 함수(소켓 모듈이 넘긴다 — 고리 import 를 피한다) */
+let hooks: { eject: (roomId: string, accountId: string) => void; abortQuestion: (roomId: string) => void } | null = null;
+export function bindAdminBridge(server: Server, h: NonNullable<typeof hooks>): void {
+  io = server;
+  hooks = h;
+}
+
+/** 관리 주소 Host 인가 */
+export const isAdminHost = (host: string | undefined): boolean => config.adminHostnames.includes(hostOnly(host));
+
+const notFound = (res: Response): void => {
+  res.status(404).type('text/plain').send('Not Found');
+};
+
+/** 관리 주소 Host 로 온 게임 요청 — 404(모든 길 · /healthz 포함) */
+export function adminHostBlock(req: Request, res: Response, next: NextFunction): void {
+  if (isAdminHost(req.headers.host)) {
+    notFound(res);
+    return;
+  }
+  next();
+}
+
+const sockets = (): Socket[] => (io ? [...io.sockets.sockets.values()] : []);
+const accountOf = (s: Socket): string | null => (s.data as { session?: { accountId?: string } } | undefined)?.session?.accountId ?? null;
+
+/** 한 계정의 접속을 끊는다 — 방에 있으면 먼저 "나간 것"으로(방장이면 넘김 — ejectPlayer 길) */
+export function kickAccount(accountId: string): number {
+  const room = getRoomOfAccount(accountId);
+  if (room && hooks) hooks.eject(room.id, accountId);
+  let n = 0;
+  for (const s of sockets()) {
+    if (accountOf(s) === accountId) {
+      s.emit('auth.revoked', { reason: 'admin' });
+      s.disconnect(true);
+      n += 1;
+    }
+  }
+  return n;
+}
+
+// ── 점검 공지(site_notice) — 켜진 것 하나 · 들어올 때 한 번 + 바뀌는 순간 모두에게
+export interface NoticeView {
+  id: string;
+  text: string;
+  endsAt: number;
+}
+let noticeCache: { at: number; v: NoticeView | null } = { at: 0, v: null };
+export async function currentNotice(force = false): Promise<NoticeView | null> {
+  if (!force && Date.now() - noticeCache.at < 15_000) return noticeCache.v && noticeCache.v.endsAt > Date.now() ? noticeCache.v : null;
+  try {
+    const r = await query<{ id: string; text: string; ends_at: Date }>(`SELECT id::text, text, ends_at FROM site_notice WHERE active AND starts_at <= now() AND ends_at > now() ORDER BY id DESC LIMIT 1`);
+    const row = r.rows[0];
+    noticeCache = { at: Date.now(), v: row ? { id: row.id, text: row.text, endsAt: row.ends_at.getTime() } : null };
+  } catch {
+    noticeCache = { at: Date.now(), v: null };
+  }
+  return noticeCache.v;
+}
+export async function pushNotice(): Promise<void> {
+  const v = await currentNotice(true);
+  io?.emit('site.notice', v);
+}
+export function sendNoticeTo(socket: Socket): void {
+  void currentNotice().then((v) => {
+    if (v) socket.emit('site.notice', v);
+  });
+}
+
+export function adminInternalRouter(): express.Router {
+  const r = express.Router();
+  r.use((req, res, next) => {
+    if (!internalAllowed(req.socket.remoteAddress, req.headers, config.adminInternalSecret)) {
+      notFound(res);
+      return;
+    }
+    next();
+  });
+  r.use(express.json({ limit: '4kb' }));
+  r.get('/live', (_req, res) => {
+    const ids = new Set<string>();
+    for (const s of sockets()) {
+      const a = accountOf(s);
+      if (a) ids.add(a);
+    }
+    const rooms = [...allRooms()].map((room) => ({
+      code: room.code,
+      kind: room.settings.mode ?? 'quiz',
+      state: room.state,
+      questionIndex: room.game?.questionIndex ?? null,
+      players: room.players.size,
+      maxPlayers: room.maxPlayers ?? 10,
+      host: room.players.get(room.hostAccountId)?.nickname ?? null,
+      createdAt: room.createdAt,
+      locked: !!room.password,
+      people: [...room.players.values()].map((p) => ({ accountId: p.accountId, nickname: p.nickname, connected: p.connected })),
+    }));
+    res.json({ online: ids.size, onlineIds: [...ids], rooms, soloActive: soloRunCount() });
+  });
+  r.post('/close-room', (req, res) => {
+    const room = findRoomByCodeOrId(String(req.body?.code ?? ''));
+    if (!room) {
+      res.json({ ok: false, people: 0 });
+      return;
+    }
+    const people = room.players.size;
+    hooks?.abortQuestion(room.id);
+    for (const p of room.players.values()) {
+      if (!p.socketId) continue;
+      emitToSocket(p.socketId, 'room.kicked', { roomId: room.id, banned: false, admin: true });
+      leaveIoRoom(p.socketId, room.id);
+    }
+    destroyRoom(room.id, 'admin_closed', '★ 운영자가 관리 페이지에서 닫음');
+    logLine('admin', '방 닫음', { room: room.id, people });
+    res.json({ ok: true, people });
+  });
+  r.post('/kick', (req, res) => {
+    const id = String(req.body?.accountId ?? '');
+    if (!/^\d{1,19}$/.test(id)) {
+      res.json({ ok: false, sockets: 0 });
+      return;
+    }
+    const n = kickAccount(id);
+    logLine('admin', '접속 끊음', { account: id, sockets: n });
+    res.json({ ok: true, sockets: n });
+  });
+  r.post('/notice', async (_req, res) => {
+    await pushNotice();
+    res.json({ ok: true });
+  });
+  r.use((_req, res) => notFound(res));
+  return r;
+}

@@ -20,7 +20,7 @@
 #   ★ 창마다 한 번에 하나: 그 창이 이미 떠 있으면 새로 띄우지 않는다.
 #   ★ 이 스크립트는 git pull 과 WSL 깨우기만 하고 그 밖의 것은 건드리지 않는다. 모델 · 권한 값은 claude4.ps1 과 같다.
 # =============================================================================
-param([ValidateSet('Main', 'Gen', 'Verify', 'Gpt', 'Push')][string]$Window = 'Main', [switch]$Register, [switch]$Status, [switch]$Stop)
+param([ValidateSet('Main', 'Gen', 'Verify', 'Gpt', 'Push')][string]$Window = 'Main', [switch]$Register, [switch]$RegisterAgent, [switch]$Status, [switch]$Stop)
 
 $repo = Split-Path -Parent $PSScriptRoot
 $dir = Join-Path $repo 'tmp\main-remote'
@@ -40,6 +40,18 @@ function Get-State([string]$w) {
   return $s
 }
 
+# ★★★ R147 2부 2-6 — 데스크탑 일꾼 QuizAgent(1분마다 · 로그인된 화면 세션 · scripts/desktop-agent.ps1) — 따로 등록(-Register 와 같이 돌면 도는 Quiz 창을 건드리지 않게 이것만)
+function Register-Agent {
+  $act = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$(Join-Path $PSScriptRoot 'desktop-agent.ps1')`"" -WorkingDirectory $repo
+  $who = New-ScheduledTaskPrincipal -UserId "$env:USERDOMAIN\$env:USERNAME" -LogonType Interactive -RunLevel Limited
+  $set = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 5) -MultipleInstances IgnoreNew
+  $trg = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(1) -RepetitionInterval (New-TimeSpan -Minutes 1)
+  $logon = New-ScheduledTaskTrigger -AtLogOn -User "$env:USERDOMAIN\$env:USERNAME"
+  Register-ScheduledTask -TaskName 'QuizAgent' -Action $act -Principal $who -Settings $set -Trigger @($trg, $logon) -Force | Out-Null
+  '등록됨: QuizAgent(1분마다 · 로그온 때도)'
+}
+if ($RegisterAgent) { Register-Agent; return }
+
 if ($Register) {
   foreach ($w in ($all + 'Gpt' + 'Push')) {
     $act = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$PSCommandPath`" -Window $w" -WorkingDirectory $repo
@@ -48,6 +60,7 @@ if ($Register) {
     Register-ScheduledTask -TaskName "Quiz$w" -Action $act -Principal $who -Settings $set -Force | Out-Null
     "등록됨: Quiz$w"
   }
+  Register-Agent
   return
 }
 
@@ -141,7 +154,21 @@ for ($i = 0; $i -lt 30; $i++) {
 $pull = (& git merge --ff-only 2>&1 | Out-String).Trim()
 if ($LASTEXITCODE -ne 0) { $pull = (& git merge --no-edit 2>&1 | Out-String).Trim(); if ($LASTEXITCODE -ne 0) { & git merge --abort 2>&1 | Out-Null; $pull = "합치기 실패 — 그대로 둠 · $pull" } }
 $cmd = "`$host.UI.RawUI.WindowTitle = '$Window (remote)'; `$env:QUIZ_WINDOW = '$Window'; Set-Location '$repo'; claude --dangerously-skip-permissions --model $($models[$Window]) --name $Window '$prompt'"
-$p = Start-Process powershell -ArgumentList @('-NoExit', '-ExecutionPolicy', 'Bypass', '-Command', $cmd) -WorkingDirectory $repo -PassThru
+# ★ (설계 12-10 · 찬종 "다음부턴 windows terminal로") 윈도우 10 의 옛 콘솔(conhost)이 창 크기가 바뀔 때 죽는다(12-07 · 12-08 · 12-10 원격 접속 순간 — MAIN 창이 꺼짐)
+#   → Windows Terminal(휴대용 판 C:ToolsWindowsTerminal · 제 안의 새 콘솔 OpenConsole 로 그린다)이 있으면 그 안에 띄운다. 없으면 예전처럼.
+#   창은 터미널 프로그램 하나가 다 들고 있으므로, 상태 · 중지는 그 안의 powershell 을 번호로 잡는다(명령 글로 찾는다).
+$p = $null
+$wt = 'C:ToolsWindowsTerminalWindowsTerminal.exe'
+if (Test-Path $wt) {
+  $enc = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($cmd))
+  Start-Process $wt -ArgumentList @('-w', 'new', '-d', $repo, 'powershell', '-NoExit', '-ExecutionPolicy', 'Bypass', '-EncodedCommand', $enc) -WorkingDirectory $repo
+  for ($i = 0; $i -lt 40 -and -not $p; $i++) {
+    Start-Sleep -Milliseconds 500
+    $c = Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" | Where-Object { $_.CommandLine -like "*$enc*" } | Sort-Object CreationDate -Descending | Select-Object -First 1
+    if ($c) { $p = Get-Process -Id $c.ProcessId -ErrorAction SilentlyContinue }
+  }
+}
+if (-not $p) { $p = Start-Process powershell -ArgumentList @('-NoExit', '-ExecutionPolicy', 'Bypass', '-Command', $cmd) -WorkingDirectory $repo -PassThru }
 Start-Sleep -Milliseconds 800
 $p.Refresh()
 [pscustomobject]@{ pid = $p.Id; started = $p.StartTime.ToString('o'); prompt = $prompt } | ConvertTo-Json | Set-Content (Join-Path $dir "state-$Window.json") -Encoding UTF8

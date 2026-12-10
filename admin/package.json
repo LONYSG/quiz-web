@@ -1,0 +1,22 @@
+{
+  "name": "@quiz/admin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "R147 2부 — 관리 페이지(admin.quizdojang.com) · 게임과 다른 프로세스 · docs/32",
+  "scripts": {
+    "build": "tsc -b && vite build --config web/vite.config.ts",
+    "start": "node dist/index.js",
+    "setup-link": "node dist/setupLink.js"
+  },
+  "dependencies": {
+    "@node-rs/argon2": "^2.2.0",
+    "@quiz/shared": "*",
+    "express": "^4.21.2",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/pg": "^8.11.10"
+  }
+}

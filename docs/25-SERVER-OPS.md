@@ -58,6 +58,8 @@
 | `quizdojang.service` | 게임 서버(`node server/dist/index.js` · 작업 폴더 current) | `User=quiz` · `EnvironmentFile=/srv/quizdojang/shared/.env` · `After=postgresql@18-main.service network-online.target` · `Restart=always` · `RestartSec=3` · 굳히기: `NoNewPrivileges` · `ProtectSystem=strict` · `ProtectHome` · `PrivateTmp` · `ReadWritePaths=` 쓰는 폴더만 · `MemoryMax=3G` |
 | `cloudflared.service` | 터널 | `After=quizdojang.service` · `Restart=always` · 설정 `/etc/cloudflared/config.yml`(터널 이름 quizdojang → http://127.0.0.1:3000) |
 | `quizdojang-memo.service` | 복붙용 메모장(12-09 · 찬종 "quizdojang 도메인으로 메모장 하나") | `ops/server/memo.py` → `/opt/quizdojang-memo/memo.py` · 시스템 파이썬 · 127.0.0.1:4030 · DynamicUser · 글 = `/var/lib/quizdojang-memo/memo.txt` · 붙인 파일 = 같은 폴더 `files/`(하나 50MB · 합 500MB · ✕ 를 누르면 그 자리에서 지워짐 · 올린 파일은 스크립트로 돌지 못하게 sandbox 로 내보냄) · 들어오는 길 = `memo.quizdojang.com`(처음에 암호 한 번 · 쿠키로 기억 · 다섯 번 틀리면 1분 막음 · DNS CNAME 은 찬종이 대시보드에서) · 암호(`MEMO_PASS`)와 옮기는 동안의 옛 긴 길(`MEMO_PATH`)은 `/etc/quizdojang-memo.env`(600 · **저장소에 적지 않는다**) · 터널 `config.yml` 맨 위에 규칙 둘(memo 주소 → 4030 · 옛 긴 길 → 4030 · 백업 `config.yml.bak-20261209-memo` · `-memo2`) · 게임 서버와 무관 · 없애기 = 규칙 지우고 `systemctl disable --now quizdojang-memo` → cloudflared 다시 켬 |
+| `quizdojang-admin.service` | ★ R147 2부 — 관리 페이지(admin.quizdojang.com · docs/32) | `node admin/dist/index.js` · `User=quizadmin` · 127.0.0.1:4040 · `EnvironmentFile=/etc/quizdojang/admin.env`(640 root:quizadmin) · `Restart=always` · `MemoryMax=400M` · `ProtectSystem=strict`(쓰기 = `/var/lib/quizdojang-admin`) · DB 역할 `quiz_admin` · sudo 9줄 고정(`/etc/sudoers.d/quizdojang-admin`) · 깔기 `ops/server/11-admin.sh` · 게임과 따로(죽어도 게임은 돈다 · 배포는 같이 다시 켬 — 안 떠도 게임 배포는 성공) |
+| `quizdojang-backup-admin.service` | ★ R147 2부 — 관리 페이지 [지금 백업 뜨기] · 바꾸는 일 앞 6시간 안 백업 | `quizdojang-backup admin`(파일 이름 꼬리 `-admin`) · 끝나면 offsite(R2) |
 | `quizdojang-health.timer` | 1분마다 `/healthz` · 세 번 연속 실패면 게임 서버 다시 켜고 기록 | 스스로 낫기 — 6절의 상태 화면에 지난 재시작 수 |
 | `quizdojang-backup.timer` | 매일 04:30 DB 백업 | 6절 |
 | `quizdojang-smart.timer` | 주 1회 디스크 건강 | 3절 |
@@ -226,3 +228,8 @@
 | 1~3 · 15~18 · 20 | | 그대로(1~3 은 안내만 · 15~18 · 20 은 이 PC) |
 
 **통계에서 빼는 사람 = `accounts.stat_exclude` 에 값이 있는 사람(봇 · 예외)** — 실 서버는 아이디 모양을 보지 않는다. 예외 = 통계에서만 뺌(포인트 · 띠 · 제보 · 채택은 그대로) · 봇 = 그에 더해 포인트 주기 · 채택 거절. 딱지를 떼면 지난 기록도 다시 통계에 든다. 정본: shared/src/statExclude.ts.
+
+## 14. 관리 페이지 admin.quizdojang.com (R147 2부 · 2026-12-10)
+- 정본은 `docs/32-ADMIN.md`(구조 · 화면 · API · 권한 · 설치 순서 · 깐 뒤 확인 · 되돌리기 · 암호를 잊었을 때).
+- 서버 PC 에 깔리는 것: 사용자 `quizadmin` · `/etc/quizdojang/admin.env` · `/var/lib/quizdojang-admin` · `quizdojang-admin.service` · `quizdojang-backup-admin.service` · `/usr/local/bin/quizdojang-admin-helper`(status-json · backups-json · wake-desktop) · `/etc/sudoers.d/quizdojang-admin` · DB 역할 `quiz_admin` · 게임 `.env` 에 `ADMIN_INTERNAL_SECRET` · `ADMIN_HOSTNAME` · 터널 규칙 한 덩이(admin → 4040) · `~quizadmin/.ssh/authorized_keys` 에 데스크탑 일꾼 열쇠 한 줄(command= 강제).
+- ops.bat 의 실 서버 메뉴(옛 4~14 · 21 · 22)는 이 페이지로 옮겼다 — 관리 페이지가 안 열릴 때 예비 길 = `node scripts/ops.mjs --fallback`(13절의 ssh 길 그대로).

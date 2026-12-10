@@ -56,6 +56,8 @@ export interface ToastContent {
   code?: string | null;
   /** ★ R066 — 버튼 하나(예: 다시 들어가기) */
   action?: { label: string; onClick: () => void } | null;
+  /** ★★★ R147 2부 — [닫기]를 눌렀을 때만(저절로 사라질 때는 안 부름 — 점검 공지를 닫으면 다시 안 띄움) */
+  onClose?: () => void;
 }
 
 interface Props {
@@ -105,7 +107,14 @@ export default function Toast({ content, onDismiss }: Props) {
             {content.action.label}
           </button>
         )}
-        <button type="button" className="ghost tiny" onClick={onDismiss}>
+        <button
+          type="button"
+          className="ghost tiny"
+          onClick={() => {
+            content.onClose?.();
+            onDismiss();
+          }}
+        >
           닫기
         </button>
       </div>

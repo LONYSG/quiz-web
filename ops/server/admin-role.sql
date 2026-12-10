@@ -1,0 +1,26 @@
+-- =============================================================================
+-- ★★★ R147 2부 — 관리 프로그램 DB 역할 quiz_admin (docs/32 6절) — 11-admin.sh 와 시험(scripts/admin-check.mjs)이 같이 쓴다 · 다시 돌려도 같은 결과
+--   psql -v pw='…' -v db=quizweb -v owner=quiz -f admin-role.sql
+--   읽기 = 전부 · 쓰기 = 이 판이 쓰는 표 · 열만 · admin_audit 은 INSERT · SELECT 만(지우거나 고치지 못함)
+-- =============================================================================
+SELECT format('CREATE ROLE quiz_admin LOGIN PASSWORD %L', :'pw') WHERE NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'quiz_admin') \gexec
+ALTER ROLE quiz_admin LOGIN PASSWORD :'pw' CONNECTION LIMIT 5;
+GRANT CONNECT ON DATABASE :"db" TO quiz_admin;
+GRANT USAGE ON SCHEMA public TO quiz_admin;
+REVOKE ALL ON ALL TABLES IN SCHEMA public FROM quiz_admin;
+REVOKE ALL ON ALL SEQUENCES IN SCHEMA public FROM quiz_admin;
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO quiz_admin;
+ALTER DEFAULT PRIVILEGES FOR ROLE :"owner" IN SCHEMA public GRANT SELECT ON TABLES TO quiz_admin;
+-- 바꾸는 일(관리 화면의 단추만)
+GRANT INSERT ON point_grants TO quiz_admin;
+GRANT USAGE ON SEQUENCE point_grants_id_seq TO quiz_admin;
+GRANT UPDATE (password_hash, must_change_password, updated_at, is_friend, stat_exclude, stat_exclude_note, stat_exclude_at, suspended_until, suspended_forever, suspended_note, suspended_at) ON accounts TO quiz_admin;
+GRANT DELETE ON sessions TO quiz_admin;
+GRANT UPDATE (handled_at, note) ON app_reports TO quiz_admin;
+GRANT SELECT, INSERT, UPDATE ON admin_auth TO quiz_admin;
+GRANT SELECT, INSERT, UPDATE, DELETE ON admin_sessions TO quiz_admin;
+GRANT USAGE ON SEQUENCE admin_sessions_id_seq TO quiz_admin;
+GRANT SELECT, INSERT ON admin_audit TO quiz_admin;
+GRANT USAGE ON SEQUENCE admin_audit_id_seq TO quiz_admin;
+GRANT SELECT, INSERT, UPDATE ON site_notice TO quiz_admin;
+GRANT USAGE ON SEQUENCE site_notice_id_seq TO quiz_admin;

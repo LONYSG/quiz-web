@@ -8,13 +8,15 @@
     "shared",
     "server",
     "client",
-    "pipeline"
+    "pipeline",
+    "admin"
   ],
   "engines": {
     "node": ">=22"
   },
   "scripts": {
     "build": "npm run build -w shared && npm run build -w server && npm run build -w client",
+    "build:admin": "npm run build -w admin",
     "dev": "node scripts/dev.mjs",
     "dev:client": "npm run dev -w client",
     "dev:tunnel": "node scripts/dev-tunnel.mjs",
@@ -22,7 +24,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "question:check": "node scripts/question-check.mjs",
-    "typecheck": "tsc -b shared server client pipeline",
+    "typecheck": "tsc -b shared server client pipeline admin && tsc -p admin/web --noEmit",
     "db:up": "node scripts/docker-bin.mjs compose up -d",
     "db:down": "node scripts/docker-bin.mjs compose down",
     "db:migrate": "node scripts/migrate.mjs",

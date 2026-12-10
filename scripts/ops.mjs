@@ -333,42 +333,47 @@ async function memCheck() {
   run('node scripts/mem-check.mjs --kill');
 }
 
+// ★★★ R147 2부 (docs/32) — 계정 · 제보 · 서버 · 백업 · 로그 · 지인 · 딱지(옛 4~14 · 21 · 22)는 관리 페이지 admin.quizdojang.com 으로 옮겼고
+//   옛 1~3(실 서버 켜기 — 안내만) · 9 · 11(문제 평가 — 입력이 R099 에서 없어짐)은 죽은 메뉴라 뺐다. 남는 것 = 이 PC(개발) 일 · 번호를 다시 매김.
+//   ★ 실 서버용 스크립트(scripts/accounts-list.mjs 등 · remote-run.mjs)와 옛 함수(listAccounts · grantPoints …)는 지우지 않는다 —
+//     관리 페이지가 안 열릴 때 설계가 쓰는 예비 길(node scripts/ops.mjs --fallback · 규칙 함수는 shared/src/adminRules.ts 를 같이 쓴다).
 const MENU = [
-  ['1', '(옮김) 실 서버 켜기 — ★ 실 서버는 서버 노트북(R131) · 여기서는 안내만', playOn],
-  ['2', '(옮김) 실 서버 켜기(빌드 건너뜀) — 안내만', () => run('node scripts/play.mjs --no-build --code=keep')],
-  ['3', '(옮김) 실 서버 · 터널 끄기 — 안내만', () => run('node scripts/play.mjs --stop')],
-  ['4', '[실 서버] 지금 상태 (노트북 quizdojang-status) + 이 PC 개발 서버 한 줄', status],
-  ['5', '[실 서버] 계정 목록 (잔액 · 가입 · 마지막 판 · 딱지)', listAccounts],
-  ['6', '[실 서버] 포인트 주기 (아이디 여러 개 — 쉼표 · 띄어쓰기)', grantPoints],
-  ['7', '[실 서버] 비밀번호 초기화 (무작위 6자 + 다음 로그인 때 바꾸게)', resetPassword],
-  ['8', '[실 서버] 제보 보기 — 처리 안 된 것', () => reports(false)],
-  ['9', '[실 서버] 문제 평가(👍/👎) 보고', () => remote('feedback-report.mjs', ['--no-bots'])],
-  ['10', '[실 서버] 제보 처리 표시', handleReports],
-  ['11', '[실 서버] 문제 평가 채택 (+5P)', adoptFeedback],
-  ['12', '[실 서버] DB 백업 뜨고 이 PC backups/server/ 로 가져오기', backupPull],
-  ['13', '[실 서버] 제보 보기 — 전부(처리된 것 포함)', () => reports(true)],
-  ['14', '[실 서버] 로그 보기 (게임 서버 · 터널 journalctl 마지막 40줄)', openLogs],
-  // ★ R074 (§F ①) — 백업은 만들 때마다 최신 5개만 남긴다 · 이 줄은 덤프 없이 정리만(지울 목록을 보여 주고 y)
-  // ★ R078 — 15~17 은 개발 서버 · 18 플레이 트리(브리핑 번호) → 백업 정리는 15 에서 19 로 옮겼다
-  ['15', `개발 서버 켜기 (이 트리 · ${DEV_PORT} · quizweb_dev · 새 창)`, devOn],
-  ['16', '개발 서버 끄기', devOff],
-  ['17', '개발 DB 새로 복사 (지금 quizweb 통째 · 몇 분)', devDbRefresh],
-  ['18', '플레이 트리 만들기 / 상태 (HEAD · 태그 · lock 해시 · 디스크)', () => run('node scripts/play.mjs --tree')],
-  ['19', `이 PC 사본 DB 백업 정리 (backups/ · DB 이름마다 최신 ${DEFAULT_KEEP}개만 남김 · zip · backups/server 는 그대로)`, pruneBackups],
-  ['20', '메모리 점검 · 정리 (남은 검사용 chrome · 고아 node · 임시 폴더)', memCheck],
-  ['21', '[실 서버] 지인 표시 켜기/끄기 (베타 주소에 들어갈 계정 · 아이디 여러 개)', friendSet],
-  ['22', '[실 서버] 예외 · 봇 딱지 붙이기/떼기/목록 (통계에서 빼는 사람 · 아이디 또는 닉네임)', statExclude],
+  ['1', `개발 서버 켜기 (이 트리 · ${DEV_PORT} · quizweb_dev · 새 창)`, devOn],
+  ['2', '개발 서버 끄기', devOff],
+  ['3', '개발 DB 새로 복사 (지금 quizweb 통째 · 몇 분)', devDbRefresh],
+  ['4', '플레이 트리 만들기 / 상태 (HEAD · 태그 · lock 해시 · 디스크)', () => run('node scripts/play.mjs --tree')],
+  ['5', `이 PC 사본 DB 백업 정리 (backups/ · DB 이름마다 최신 ${DEFAULT_KEEP}개만 남김 · zip · backups/server 는 그대로)`, pruneBackups],
+  ['6', '메모리 점검 · 정리 (남은 검사용 chrome · 고아 node · 임시 폴더)', memCheck],
   ['0', '끝'],
 ];
+const FALLBACK = [
+  ['4', '[실 서버] 지금 상태', status],
+  ['5', '[실 서버] 계정 목록', listAccounts],
+  ['6', '[실 서버] 포인트 주기', grantPoints],
+  ['7', '[실 서버] 비밀번호 초기화', resetPassword],
+  ['8', '[실 서버] 제보 보기 — 처리 안 된 것', () => reports(false)],
+  ['10', '[실 서버] 제보 처리 표시', handleReports],
+  ['12', '[실 서버] DB 백업 뜨고 이 PC 로 가져오기', backupPull],
+  ['13', '[실 서버] 제보 보기 — 전부', () => reports(true)],
+  ['14', '[실 서버] 로그 보기', openLogs],
+  ['21', '[실 서버] 지인 표시 켜기/끄기', friendSet],
+  ['22', '[실 서버] 예외 · 봇 딱지', statExclude],
+  ['0', '끝'],
+];
+void playOn;
+void adoptFeedback;
 
 async function main() {
-  console.log(`\n★ quiz-web 운영자 메뉴  — 계정 · 제보 · 예외 = 실 서버(노트북 · ssh quizdojang) · 개발 = 이 PC`);
-  console.log(`  (DB 를 바꾸는 일은 확인 → 노트북 백업(${freshHours(process.env)}시간 안 백업이 있으면 건너뜀) → 실행 · 12 는 늘 새로 뜸)`);
+  const fb = process.argv.includes('--fallback');
+  const menu = fb ? FALLBACK : MENU;
+  console.log(`
+★ quiz-web 운영자 메뉴 — 계정 · 제보 · 서버 관리는 admin.quizdojang.com${fb ? ' · ★ 예비 길(관리 페이지가 안 열릴 때만 — ssh 실 서버)' : ' · 여기는 이 PC(개발) 일'}`);
+  if (fb) console.log(`  (DB 를 바꾸는 일은 확인 → 노트북 백업(${freshHours(process.env)}시간 안 백업이 있으면 건너뜀) → 실행)`);
   for (;;) {
     console.log('');
-    for (const [k, label] of MENU) console.log(`  ${k.padStart(2)}  ${label}`);
+    for (const [k, label] of menu) console.log(`  ${k.padStart(2)}  ${label}`);
     const pick = (await rl.question('\n번호: ')).trim();
-    const item = MENU.find(([k]) => k === pick);
+    const item = menu.find(([k]) => k === pick);
     if (!item) { console.log('  없는 번호'); continue; }
     if (item[0] === '0') break;
     try { await item[2](); } catch (e) { console.log(`\n  ✗ ${e.message}`); }

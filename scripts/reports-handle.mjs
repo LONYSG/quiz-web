@@ -13,8 +13,12 @@ const ids = String(opt('--id', '')).split(',').filter(Boolean);
 const note = opt('--note', null);
 const undo = args.includes('--undo');
 if (!ids.length || ids.some((x) => !/^\d{1,19}$/.test(x))) die('--id N (여러 개는 쉼표)');
-if (!undo && !note) die('--note "R0xx 반영" 이 필요하다');
-if (note && [...note].length > 200) die('메모는 200자까지');
+// ★★★ R147 2부 — 메모 규칙은 관리 페이지와 한 곳(shared/src/adminRules.ts)
+const { requiredNoteProblem } = await import('../shared/dist/adminRules.js');
+if (!undo) {
+  const prob = requiredNoteProblem(note);
+  if (prob) die(prob === '메모를 적어 주세요' ? '--note "R0xx 반영" 이 필요하다' : prob);
+}
 
 const { url } = adminDb();
 const db = new pg.Client({ connectionString: url });
