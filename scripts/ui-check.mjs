@@ -72,7 +72,8 @@ if (PARALLEL) {
 // ★★★ R060 (D-253) — 검사는 quizweb_test 만(실 DB 로 서버를 띄우지 않는다 · 없으면 npm run db:test-init)
 await useTestDb('ui-check');
 
-const SERVER_ENTRY = path.join(ROOT, 'server', 'dist', 'index.js');
+// ★★★ R147 — 끝 점검 빌드의 서버를 따로 줄 수 있다(UICHECK_SERVER_ENTRY — 작업 트리가 다음 일로 바뀐 동안 worktree 의 서버로 끝 점검)
+const SERVER_ENTRY = process.env.UICHECK_SERVER_ENTRY ? path.resolve(ROOT, process.env.UICHECK_SERVER_ENTRY) : path.join(ROOT, 'server', 'dist', 'index.js');
 const CLIENT_INDEX = path.join(ROOT, 'client', 'dist', 'index.html');
 
 const args = process.argv.slice(2);
