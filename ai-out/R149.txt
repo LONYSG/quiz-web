@@ -2,7 +2,7 @@
 ROUND: R149
 DATE: 2026-12-11 (데스크탑 32GB · MAIN Opus 5.5 · 04:28 ~)
 TASK: A 작업 창이 한꺼번에 꺼지지 않게(창마다 따로 된 터미널 + 꺼진 까닭) · B 관리 화면 꼴 셋 · C 혼자 하기 + 키보드 긴 문제 반 줄 · D 노래 사파리 가끔 스크롤 원인 · E V132 0부가 찾은 것 일곱
-STATUS: 끝 — E-1 a60a1c8a(먼저 push · 설계가 04:50 실 반영) · A/E-2/E-3 d14fce7a · B/E-5/E-6/A-3 3adf72c2 · C/E-7/덧 dffe6cdf · 끝 손질(gpt 사진 검수 둘 · 보고) = 이 보고 커밋 · 끝 점검 걸림 0 · D = 재현 안 됨(잰 것 아래)
+STATUS: 끝 — E-1 a60a1c8a(먼저 push · 설계가 04:50 실 반영) · A/E-2/E-3 d14fce7a · B/E-5/E-6/A-3 3adf72c2 · C/E-7/덧 dffe6cdf · 끝 손질 7616f74e(실 반영은 이 커밋) · 끝 점검 걸림 0 · D = 재현 안 됨(잰 것 아래)
 MIGRATION: 없음 · env 없음 · 게임 서버 코드 없음(게임 화면 client · 관리 프로그램 admin · 데스크탑 스크립트만)
 ===========================================
 
@@ -19,7 +19,7 @@ MIGRATION: 없음 · env 없음 · 게임 서버 코드 없음(게임 화면 cli
 | 관리 [서버] · [계정] · 보고 · 알림 · 1920(B · E) | admin.quizdojang.com | 서버 = 항목 ↔ 값 줄(서비스는 한 줄) · 폰 계정 첫 줄 = 체크칸 · 닉네임 · 아이디 오른쪽 · 끝난 판 보고 맨 위 "상태" 요약 칸(세 줄까지) · 알림 칸 제목 "안 읽음 n" · 넓은 화면에서 본문 가운데 |
 
 ━━ 설계가 실 반영 때 할 것 ━━
-1. `sudo quizdojang-deploy <이 보고 커밋>` — 게임 화면(client) + 관리 프로그램(admin) 같이. 마이그레이션 · env · 게임 서버 코드 바뀜 없음.
+1. `sudo quizdojang-deploy 7616f74e`(또는 이 보고를 올린 커밋 — 코드는 7616f74e 와 같음) — 게임 화면(client) + 관리 프로그램(admin) 같이. 마이그레이션 · env · 게임 서버 코드 바뀜 없음.
 2. 관리 프로그램은 deploy 가 함께 다시 켠다(R148 처럼 11-admin.sh 다시 돌릴 것 없음 — 표 · 권한 바뀜 없음).
 3. 데스크탑: 할 것 없음. 일꾼(QuizAgent)은 git 의 새 desktop-agent.ps1 을 이미 부르고 있다(05:00 진짜 agent-state.json 이 새 꼴로 적힘 · 보내기 실패 없음). 창 띄우기 새 방식은 다음에 창이 뜰 때부터(지금 Main · Verify · Design 은 옛 터미널 3368 하나에 있음 — 일부러 다시 띄우지 않음).
 4. 영상 창(`C:\work\quiz-video\video-wt.bat` — 이 판은 읽기만): 같은 식으로 바꿀 줄 = 바탕 exe `C:\Tools\WindowsTerminal\WindowsTerminal.exe` 대신 `C:\Tools\WT-Video\WindowsTerminal.exe`(없으면 먼저 `robocopy C:\Tools\WindowsTerminal C:\Tools\WT-Video /MIR /XD settings` + settings.json 복사). 그 폴더는 영상 창이 고친다.
