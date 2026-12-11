@@ -669,19 +669,22 @@ form button[type='submit'] {
   position: sticky;
   z-index: 1;
   display: block;
-  height: 1.5em; /* 줄 높이 한 줄 — 0.7em(채팅)은 걸친 조각이 얇을 때 그 위쪽(투명에 가까운 곳)만 덮어 잘린 글자 머리가 그대로 보였다(R149 사진) */
   pointer-events: none;
   visibility: hidden;
 }
+/* ★★★ R150 B-1 — 띠를 줄 자리에 맞춘다(chatFade.ts fitBands 가 잰 px): 아래 띠 = 마지막 온 줄 하나(투명 → 칸 바탕) + 그 아래 걸친 조각(칸 바탕으로 꽉) ·
+   위 띠는 거꾸로. 흐려진 반 줄이 비쳐 "잘린 글"로 보이던 것(R149 gpt 1 · 1.5em 고정 띠가 줄 경계와 어긋남)을 없앤다. 잰 값이 없을 때(첫 그림)는 1.5em · 꽉 찬 부분 0 */
 .q-text::before {
   top: 0;
-  margin-bottom: -1.5em;
-  background: linear-gradient(var(--q-fade), transparent);
+  height: var(--q-band-t, 1.5em);
+  margin-bottom: calc(-1 * var(--q-band-t, 1.5em));
+  background: linear-gradient(var(--q-fade) var(--q-solid-t, 0px), transparent);
 }
 .q-text::after {
   bottom: 0;
-  margin-top: -1.5em;
-  background: linear-gradient(transparent, var(--q-fade));
+  height: var(--q-band-b, 1.5em);
+  margin-top: calc(-1 * var(--q-band-b, 1.5em));
+  background: linear-gradient(transparent, var(--q-fade) calc(100% - var(--q-solid-b, 0px)));
 }
 .q-text[data-fade-top='1']::before,
 .q-text[data-fade-bottom='1']::after {
@@ -8810,10 +8813,10 @@ button.preset.shake {
   background-image: linear-gradient(var(--chat-bg), transparent) !important;
 }
 [data-theme='office'] .q-text::before {
-  background-image: linear-gradient(var(--q-fade), transparent) !important;
+  background-image: linear-gradient(var(--q-fade) var(--q-solid-t, 0px), transparent) !important;
 }
 [data-theme='office'] .q-text::after {
-  background-image: linear-gradient(transparent, var(--q-fade)) !important;
+  background-image: linear-gradient(transparent, var(--q-fade) calc(100% - var(--q-solid-b, 0px))) !important;
 }
 [data-theme='office'] *:not(.mg-card, .mg-card *) {
   filter: none !important;
@@ -9190,6 +9193,19 @@ button.preset.shake {
 /* ★ R075 (D-325 ③) — 글자 하한(75%) + 채팅 150px 에서도 넘치면(가장 긴 해설 · 360) 채팅 칸 = 입력창 + 한 줄 */
 :where(.ui-mobile) .room.squeeze2 .chat-card {
   min-height: 96px;
+}
+/* ★★★ R150 B-2 — 그래도 기록이 0줄이면(Lobby.tsx snap · data-chat0) 빈 기록 칸 높이(--chat-free)를 노래 표지로 돌린다 — 입력칸 위 빈 띠 없음(퀴즈 + 키보드 0줄과 같은 꼴) */
+:where(.ui-mobile) .room.squeeze2[data-chat0] .chat-card {
+  min-height: auto; /* 제 내용(입력 줄 + 안쪽 여백)보다 줄지 않게 — 0 이면 표지가 반올림만큼 더 커질 때 입력 줄이 아래 여백으로 1~2px 파고들었다(잰 값) */
+  justify-content: flex-end; /* 표지가 폭 위 끝에 닿아 다 못 받은 높이는 입력 줄 위로(기록 칸 "남는 한 줄 미만은 위" 규칙과 같은 쪽 — 갤럭시 S25 14px) */
+}
+:where(.ui-mobile) .room.squeeze2[data-chat0] .chat-wrap {
+  flex: 0 0 0px;
+  min-height: 0;
+  overflow: hidden;
+}
+:where(.ui-mobile) .room.squeeze2[data-chat0] .question-card .song-cover:not(.done) {
+  width: min(360px, 100%, calc(max(96px, 40vh) + var(--chat-free, 0px)));
 }
 /* (R075 D-325 ② 의 힌트 줄 min-height 2.5rem · 1.95rem 은 ★★★ R135 A-4 가 지웠다 — 힌트 ↔ 초성 사이가 다른 곳보다 넓어 보인 원인) */
 

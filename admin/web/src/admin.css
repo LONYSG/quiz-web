@@ -1686,6 +1686,18 @@ select,
   min-height: 34px;
   padding: 5px 12px;
 }
+/* ★ R150 B-4 — 휴대폰 [계정] 거르기: 검색 칸 하나 + "거르기 — 지금 값 ›" 한 줄(줄 꼴 .qa-r) → 아래 창 안에서 고르기 칸 · 체크칸을 한 줄씩 */
+.qa-filters > .qa-filter-sum {
+  flex: 1 1 100%;
+}
+.qa-filters-sheet {
+  flex-direction: column;
+  align-items: stretch;
+}
+.qa-filters-sheet select {
+  flex: none;
+  width: 100%;
+}
 :where(.ui-mobile) .qa-dash .qa-mini th,
 :where(.ui-mobile) .qa-dash .qa-mini td {
   padding: 2px 12px;

@@ -24,8 +24,58 @@ function mark(el: HTMLElement): void {
 export function markFade(el: HTMLElement): void {
   const oy = getComputedStyle(el).overflowY;
   const scrolls = (oy === 'auto' || oy === 'scroll') && el.scrollHeight > el.clientHeight + 1;
-  setFlag(el, 'fadeTop', scrolls && el.scrollTop > 1);
-  setFlag(el, 'fadeBottom', scrolls && el.scrollTop + el.clientHeight < el.scrollHeight - 1);
+  const top = scrolls && el.scrollTop > 1;
+  const bottom = scrolls && el.scrollTop + el.clientHeight < el.scrollHeight - 1;
+  if (top || bottom) fitBands(el, top, bottom);
+  setFlag(el, 'fadeTop', top);
+  setFlag(el, 'fadeBottom', bottom);
+}
+
+// ★★★ R150 B-1 — 흐림 띠를 줄 자리에 맞춘다(gpt 사진 검수 R149-1 · 설계: 흐려진 반 줄이 "잘린 글"로 보였다 — 띠가 1.5em 고정이라 줄 경계와 어긋남)
+//   아래 띠 = [마지막 온 줄 하나: 투명 → 칸 바탕] + [그 아래 걸친 조각: 칸 바탕으로 꽉] · 위 띠는 거꾸로.
+//   글 줄 상자(텍스트 Range 의 사각형)를 재서 띠 높이(--q-band-b · -t)와 꽉 찬 부분(--q-solid-b · -t)을 px 로 넘긴다 — 새 꼴 · 새 색 없음(--q-fade 그대로).
+//   줄 높이는 글자 크기 · 이모티콘 그림으로 줄마다 달라 CSS 만으로는 못 맞춘다(R149 C 가 칸 높이를 줄 배수로 깎지 않은 까닭과 같다).
+function lineBoxes(el: HTMLElement): { t: number; b: number }[] {
+  const out: { t: number; b: number }[] = [];
+  const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+    if (!(n as Text).data.trim()) continue;
+    const rg = document.createRange();
+    rg.selectNodeContents(n);
+    for (const r of rg.getClientRects()) {
+      if (r.width < 1 || r.height < 1) continue;
+      const l = out.find((x) => Math.abs(x.t - r.top) < 3);
+      if (l) l.b = Math.max(l.b, r.bottom);
+      else out.push({ t: r.top, b: r.bottom });
+    }
+  }
+  return out.sort((a, b) => a.t - b.t);
+}
+const px = (n: number): string => `${Math.max(0, Math.round(n * 10) / 10)}px`;
+function fitBands(el: HTMLElement, top: boolean, bottom: boolean): void {
+  const ls = lineBoxes(el);
+  if (!ls.length) return;
+  const r = el.getBoundingClientRect();
+  const vt = r.top + el.clientTop;
+  const vb = vt + el.clientHeight;
+  if (bottom) {
+    const cut = ls.find((l) => l.t < vb - 0.5 && l.b > vb + 0.5); // 바닥에 걸친 줄
+    const above = ls.filter((l) => l.b <= (cut ? cut.t : vb) + 0.5 && l.t >= vt - 0.5);
+    const last = above[above.length - 1]; // 마지막 온 줄
+    const solidTop = cut ? cut.t - 1 : last ? last.b : vb;
+    const bandTop = last ? Math.min(last.t - 2, solidTop) : solidTop;
+    el.style.setProperty('--q-band-b', px(vb - bandTop));
+    el.style.setProperty('--q-solid-b', px(vb - solidTop));
+  }
+  if (top) {
+    const cut = ls.find((l) => l.t < vt - 0.5 && l.b > vt + 0.5); // 맨 위에 걸친 줄
+    const below = ls.filter((l) => l.t >= (cut ? cut.b : vt) - 0.5 && l.b <= vb + 0.5);
+    const first = below[0]; // 첫 온 줄
+    const solidBot = cut ? cut.b + 1 : first ? first.t : vt;
+    const bandBot = first ? Math.max(first.b + 2, solidBot) : solidBot;
+    el.style.setProperty('--q-band-t', px(bandBot - vt));
+    el.style.setProperty('--q-solid-t', px(solidBot - vt));
+  }
 }
 
 let installed = false;

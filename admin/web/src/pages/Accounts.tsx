@@ -1,7 +1,7 @@
 // ★★★ R147 2부 2-2 · 2-4 — 계정 목록(찬종 "자세히") · 계정 한 사람(쪽) · 포인트 주기 · 비밀번호 초기화 · 지인 · 딱지 · 정지 / 풀기 · 접속 끊기
 import { useState } from 'react';
 import { ApiError, ago, get, n, post, when } from '../api.js';
-import { A, Ask, Badge, Empty, Page, Result, Table, go, usePoll } from '../ui.js';
+import { A, Ask, Badge, Empty, Page, Result, Row as KRow, Sheet, Table, go, useIsMobile, usePoll } from '../ui.js';
 import { KIND } from './Dashboard.js';
 
 interface Row {
@@ -40,6 +40,18 @@ export function Tags({ r }: { r: Pick<Row, 'is_friend' | 'stat_exclude' | 'suspe
   );
 }
 
+const SORTS: [string, string][] = [
+  ['joined', '가입 최근'],
+  ['active', '마지막 활동'],
+  ['balance', '잔액'],
+  ['games', '판 수'],
+];
+const DAYS: [string, string][] = [
+  ['', '활동 전체'],
+  ['1', '1일 안'],
+  ['7', '7일 안'],
+  ['30', '30일 안'],
+];
 const FILTERS: [string, string][] = [
   ['', '전부'],
   ['friend', '지인'],
@@ -60,6 +72,72 @@ export function Accounts() {
   const [page, setPage] = useState(1);
   const [picked, setPicked] = useState<Set<string>>(new Set());
   const [grant, setGrant] = useState(false);
+  // ★ R150 B-4 — 휴대폰: 검색 칸 하나 + "거르기 — 지금 값 ›" 한 줄 → 누르면 아래 창(찬종 "나열하지 않는다" · docs/27 §1 · docs/26) · PC 는 한 줄에 펼친 꼴 그대로
+  const mobile = useIsMobile();
+  const [sheet, setSheet] = useState(false);
+  const label = (xs: [string, string][], v: string) => xs.find(([k]) => k === v)?.[1] ?? v;
+  const controls = (
+    <>
+      <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="정렬">
+        {SORTS.map(([v, l]) => (
+          <option key={v} value={v}>
+            {l}
+          </option>
+        ))}
+      </select>
+      <select
+        value={tag}
+        onChange={(e) => {
+          setTag(e.target.value);
+          setPage(1);
+        }}
+        aria-label="딱지"
+      >
+        {FILTERS.map(([v, l]) => (
+          <option key={v} value={v}>
+            {l}
+          </option>
+        ))}
+      </select>
+      <select
+        value={days}
+        onChange={(e) => {
+          setDays(e.target.value);
+          setPage(1);
+        }}
+        aria-label="기간"
+      >
+        {DAYS.map(([v, l]) => (
+          <option key={v} value={v}>
+            {l}
+          </option>
+        ))}
+      </select>
+      <label className="qa-check">
+        <input
+          type="checkbox"
+          checked={online}
+          onChange={(e) => {
+            setOnline(e.target.checked);
+            setPage(1);
+          }}
+        />{' '}
+        접속 중
+      </label>
+      <label className="qa-check">
+        <input
+          type="checkbox"
+          checked={bots}
+          onChange={(e) => {
+            setBots(e.target.checked);
+            setPage(1);
+          }}
+        />{' '}
+        bot 보이기
+      </label>
+    </>
+  );
+  const filterSum = [label(SORTS, sort), label(FILTERS, tag), label(DAYS, days), online ? '접속 중' : '', bots ? 'bot 보임' : ''].filter(Boolean).join(' · ');
   const qs = new URLSearchParams({
     q: qq,
     sort,
@@ -102,6 +180,7 @@ export function Accounts() {
     >
       <form
         className="qa-filters"
+        data-qa-filters
         onSubmit={(e) => {
           e.preventDefault();
           setPage(1);
@@ -109,69 +188,34 @@ export function Accounts() {
         }}
       >
         <input placeholder="아이디 · 닉네임 찾기" value={q} onChange={(e) => setQ(e.target.value)} data-qa-search />
-        <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="정렬">
-          <option value="joined">가입 최근</option>
-          <option value="active">마지막 활동</option>
-          <option value="balance">잔액</option>
-          <option value="games">판 수</option>
-        </select>
-        <select
-          value={tag}
-          onChange={(e) => {
-            setTag(e.target.value);
-            setPage(1);
-          }}
-          aria-label="딱지"
-        >
-          {FILTERS.map(([v, l]) => (
-            <option key={v} value={v}>
-              {l}
-            </option>
-          ))}
-        </select>
-        <select
-          value={days}
-          onChange={(e) => {
-            setDays(e.target.value);
-            setPage(1);
-          }}
-          aria-label="기간"
-        >
-          <option value="">활동 전체</option>
-          <option value="1">1일 안</option>
-          <option value="7">7일 안</option>
-          <option value="30">30일 안</option>
-        </select>
-        <label className="qa-check">
-          <input
-            type="checkbox"
-            checked={online}
-            onChange={(e) => {
-              setOnline(e.target.checked);
-              setPage(1);
-            }}
-          />{' '}
-          접속 중
-        </label>
-        <label className="qa-check">
-          <input
-            type="checkbox"
-            checked={bots}
-            onChange={(e) => {
-              setBots(e.target.checked);
-              setPage(1);
-            }}
-          />{' '}
-          bot 보이기
-        </label>
+        {mobile ? (
+          <div className="qa-box qa-filter-sum">
+            <KRow k="거르기" onClick={() => setSheet(true)} chev>
+              <span data-qa-filter-sum>{filterSum}</span>
+            </KRow>
+          </div>
+        ) : (
+          controls
+        )}
       </form>
+      {sheet && (
+        <Sheet title="거르기" onClose={() => setSheet(false)} kind="filters">
+          <div className="qa-filters qa-filters-sheet">{controls}</div>
+        </Sheet>
+      )}
       <Table
         head={['', '아이디', '닉네임', '가입', '마지막 활동', '잔액', '띠', '혼자 최고', '판(같이/혼자)', '딱지']}
         cols="accounts"
         rows={rows.map((r) => [
           // ★ R149 B-2 — 휴대폰(쌓인 표) 첫 줄 = 체크칸 · 닉네임 굵게 · 아이디 오른쪽 흐리게(긴 것은 …) — 펼친 표(PC)에서는 체크칸만 보이고 아이디 · 닉네임은 제 칸(admin.css .qa-acc-who)
           <span key="c" className="qa-acc-who">
-            <input type="checkbox" aria-label="고르기" checked={picked.has(r.login_id)} onClick={(e) => e.stopPropagation()} onChange={() => toggle(r.login_id)} />
+            <input
+              type="checkbox"
+              aria-label="고르기"
+              checked={picked.has(r.login_id)}
+              onClick={(e) => e.stopPropagation()}
+              onChange={() => toggle(r.login_id)}
+            />
             <b className="qa-acc-nick">{r.nickname}</b>
             <span className="qa-acc-id mono dim">{r.login_id}</span>
           </span>,
@@ -498,7 +542,8 @@ export function AccountOne({ id }: { id: string }) {
               <small>P 잔액</small>
             </p>
             <p className="qa-line dim">
-              번 것 {n(earned)} = 맞힘 {n(p.correct)} · 유튜브 덤 {n(p.video)} · 미니게임 {n(p.minigame)} · 혼자 {n(p.solo)} · 지급 {n(p.grants)} / 쓴 것 {n(p.spent)}
+              번 것 {n(earned)} = 맞힘 {n(p.correct)} · 유튜브 덤 {n(p.video)} · 미니게임 {n(p.minigame)} · 혼자 {n(p.solo)} · 지급 {n(p.grants)} / 쓴 것{' '}
+              {n(p.spent)}
             </p>
             <h3>지급</h3>
             {d.data.grants.length ? (
@@ -573,8 +618,8 @@ export function AccountOne({ id }: { id: string }) {
               <ul className="qa-list">
                 {d.data.logins.map((l, i) => (
                   <li key={i} className="qa-ell">
-                    {when(l.at)} <b className={l.kind === 'login' ? undefined : 'bad'}>{AUTH_KIND[l.kind] ?? l.kind}</b> <span className="mono dim">{l.ip}</span>{' '}
-                    <span className="dim">{(l.user_agent ?? '').slice(0, 60)}</span>
+                    {when(l.at)} <b className={l.kind === 'login' ? undefined : 'bad'}>{AUTH_KIND[l.kind] ?? l.kind}</b>{' '}
+                    <span className="mono dim">{l.ip}</span> <span className="dim">{(l.user_agent ?? '').slice(0, 60)}</span>
                   </li>
                 ))}
               </ul>
@@ -718,7 +763,13 @@ export function AccountOne({ id }: { id: string }) {
                   </button>
                 ))}
               </span>
-              <input placeholder="까닭(필수 · 200자 · 본인에게는 안 보임)" maxLength={200} value={note} onChange={(e) => setNote(e.target.value)} data-qa-suspend-note />
+              <input
+                placeholder="까닭(필수 · 200자 · 본인에게는 안 보임)"
+                maxLength={200}
+                value={note}
+                onChange={(e) => setNote(e.target.value)}
+                data-qa-suspend-note
+              />
               <span className="dim">정지하는 순간 로그인이 끊기고 방에서 나가요</span>
             </span>
           }

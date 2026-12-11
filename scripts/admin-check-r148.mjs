@@ -274,6 +274,7 @@ export const SCREENS = [
   ['work-off', '/', 'auth', 'off'],
   ['dashboard', '/dashboard', 'auth'],
   ['accounts', '/accounts', 'auth'],
+  ['accounts-filter', '/accounts', 'auth', 'filter'], // R150 B-4 — 휴대폰 거르기 창(PC 는 펼친 꼴 그대로라 누를 것 없음)
   ['account', '/accounts/{acc}', 'auth'],
   ['account-suspend', '/accounts/{acc}', 'auth', '정지'],
   ['account-grant', '/accounts/{acc}', 'auth', '포인트 주기'],
@@ -296,6 +297,7 @@ async function act148(c, P, act) {
   if (act === 'win') await P.click('[data-qa-win="Main"]');
   else if (act === 'report') await P.click('[data-qa-report="R147"]');
   else if (act === 'todo') await P.click('[data-qa-todo-more]');
+  else if (act === 'filter') { if (await P.$('.qa-filter-sum button')) await P.click('.qa-filter-sum button'); }
   else if (act === 'open') {
     fakeDesk(c.ROOT, c.dataDir, 'mixed');
     await P.reload();
@@ -310,6 +312,19 @@ async function act148(c, P, act) {
     await P.reload();
   } else if (act !== 'mobile') await P.getByRole('button', { name: act }).first().click();
 }
+// ★ R150 — 휴대폰 첫 화면: 보이는 바닥 = 아래 탭(.qa-tabs) 위 · 없으면 창 높이
+const R150_FIRST_JS = `JSON.stringify((() => {
+  const tabs = [...document.querySelectorAll('.qa-tabbar, .qa-tabs, nav.qa-bottom')].find((e) => e.getClientRects().length);
+  const visBot = Math.round(tabs ? tabs.getBoundingClientRect().top : innerHeight);
+  const btnE = document.querySelector('[data-qa-restart]');
+  const btn = btnE ? (() => { const r = btnE.getBoundingClientRect(); return { top: Math.round(r.top), bottom: Math.round(r.bottom), fits: r.bottom <= visBot + 0.5 }; })() : null;
+  const rows = [...document.querySelectorAll('.qa-box > .qa-r')].filter((e) => e.getClientRects().length).map((e) => Math.round(e.getBoundingClientRect().height));
+  const items = [...document.querySelectorAll('[data-qa-acc-row], .qa-acc-card, .qa-table-wrap tbody tr, .qa-stack > *')].filter((e) => e.getClientRects().length);
+  const firstItem = items[0] ? Math.round(items[0].getBoundingClientRect().top) : null;
+  const fullItems = items.filter((e) => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= visBot + 0.5; }).length;
+  const filt = document.querySelector('[data-qa-filters]');
+  return { visBot, btn, rowH: rows.length ? [Math.min(...rows), Math.max(...rows)] : null, nItems: items.length, firstItem, fullItems, filtH: filt ? Math.round(filt.getBoundingClientRect().height) : null };
+})())`;
 /** c = { ROOT, dataDir, OUT, SHOTS, ADMIN_PORT, cookie, acc, q, args } */
 export async function shots148(c) {
   const { chromium, webkit } = await import('playwright');
@@ -367,7 +382,15 @@ export async function shots148(c) {
         if (m.xss) bad.push(`★ 스크립트 실행됨 ${m.xss}`);
         if (actErr) bad.push(`누르기 실패 ${actErr}`);
         n += 1;
-        if (bad.length) fail += 1;
+        // ★ R150 B-3 · B-4 — 휴대폰 첫 화면(아래 탭 위까지): [서버] 다시 켜기 단추가 다 보이나 · [계정] 목록 첫 줄 위치 · 다 보이는 줄 수 · 거르기 칸 높이
+        if (w < 760 && (name === 'server' || name === 'accounts')) {
+          try {
+            const f = JSON.parse(await P.evaluate(R150_FIRST_JS));
+            (c.r150 ??= []).push([engName, sz, name, f]);
+            // (R150 B-3 은 줄 값만으로 못 닿아 그대로 둠 — 잰 값만 표에 · 걸림으로 세지 않는다 · tmp/r150/b3.md)
+          } catch (e) { bad.push(`R150 첫 화면 재기 실패 ${String(e.message).split(String.fromCharCode(10))[0].slice(0, 50)}`); }
+        }
+        if (bad.length) fail += 1; // R150: 첫 화면 재기 뒤에 센다(그 걸림도 판정에)
         const file = `${engName}-${sz}-${name}.png`;
         // ★ R149 — 칸마다 주요 부품 좌표(쪽 제목 · 칸 · 상자 · 줄 · 메뉴 · 요약 띠 · 아래 탭)를 남긴다 → 고치기 전 ↔ 뒤 견줌(고친 것 말고 다른 것이 움직였나)
         try {
@@ -397,7 +420,9 @@ export async function shots148(c) {
     await Promise.race([browser.close().catch(() => {}), new Promise((r) => setTimeout(r, 10_000))]);
   }
   rows.unshift(`R148 관리 화면(운영판) — 칸 ${n} · 걸림 ${fail} · 잰 글 ${dimN} · 가장 긴 상태(창 넷 도는 중 · 가장 긴 판 이름 · 마지막 말 260자 · 기록 200줄 · 보고 본문 200KB · 할 일 표 = 찬종-확인 00 · 계정 200 · 방 30 · 로그 300자) · 사진 docs/design/r148/look/admin/`, '');
-  const pr = ['', '## 쓴 색 짝(글자 / 바탕) — 가장 낮은 대비', '| 글자 / 바탕 | 가장 낮은 대비 | 기준 | 예 | 처음 본 곳 |', '|---|---|---|---|---|', ...[...pairs.entries()].sort((a, b) => a[1][0] - b[1][0]).map(([k, [v, need, ex, where]]) => `| ${k} | ${v.toFixed(2)} | ${need} | ${String(ex).replace(/\|/g, '/')} | ${where} |`)];
+  const r150 = c.r150?.length ? ['', '## R150 B-3 · B-4 — 휴대폰 첫 화면(아래 탭 위까지)', '| 엔진 | 크기 | 화면 | 보이는 바닥 | 다시 켜기 단추 위/아래(다 보임) | 줄 높이 최소/최대 | 목록 첫 줄 위 | 다 보이는 목록 줄 / 전체 | 거르기 칸 높이 |', '|---|---|---|---|---|---|---|---|---|',
+    ...c.r150.map(([e, z, nm, f]) => `| ${e} | ${z} | ${nm} | ${f.visBot} | ${f.btn ? `${f.btn.top}/${f.btn.bottom}(${f.btn.fits ? '다 보임' : '★ 밖'})` : '-'} | ${f.rowH ? f.rowH.join('/') : '-'} | ${f.firstItem ?? '-'} | ${f.fullItems} / ${f.nItems} | ${f.filtH ?? '-'} |`)] : [];
+  const pr = [...r150, '', '## 쓴 색 짝(글자 / 바탕) — 가장 낮은 대비', '| 글자 / 바탕 | 가장 낮은 대비 | 기준 | 예 | 처음 본 곳 |', '|---|---|---|---|---|', ...[...pairs.entries()].sort((a, b) => a[1][0] - b[1][0]).map(([k, [v, need, ex, where]]) => `| ${k} | ${v.toFixed(2)} | ${need} | ${String(ex).replace(/\|/g, '/')} | ${where} |`)];
   const out = path.join(c.OUT, `admin-shots${only ? '-' + only.join('_') : ''}${onlySize ? '-' + onlySize.join('_') : ''}${onlyEng ? '-' + onlyEng : ''}.md`);
   writeFileSync(out, rows.concat(pr).join('\n') + '\n');
   if (c.geo) writeFileSync(out.slice(0, -3) + '-geo.json', JSON.stringify(c.geo));

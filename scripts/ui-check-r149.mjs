@@ -185,7 +185,11 @@ async function partTapQ(ctx) {
 const CHAT_JS = `JSON.stringify((() => {
   const vis = (e) => e && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden';
   const l = [...document.querySelectorAll('.chat-log')].find(vis); const room = document.querySelector('.room'); const html = document.documentElement;
-  if (!l) return { none: true, cls: html.className, roomCls: room?.className };
+  // ★ R150 B-2 — 채팅 카드 안 입력칸 위 빈 띠(채팅 기록이 0줄이거나 숨었을 때 카드 안쪽 위 ↔ 입력 줄 위) · 입력 줄 아래 ↔ 카드 안쪽 아래
+  const cc = [...document.querySelectorAll('.chat-card')].find(vis); const ci = cc?.querySelector('[data-chat-input]'); const row = ci ? (ci.closest('form') ?? ci.parentElement) : null;
+  const card = cc && row ? (() => { const r = cc.getBoundingClientRect(), k = getComputedStyle(cc), w = row.getBoundingClientRect(); const inT = r.top + parseFloat(k.borderTopWidth) + parseFloat(k.paddingTop), inB = r.bottom - parseFloat(k.borderBottomWidth) - parseFloat(k.paddingBottom);
+    return { cardH: Math.round(r.height), pad: [k.paddingTop, k.paddingBottom].join('/'), minH: k.minHeight, rowH: Math.round(w.height), emptyAbove: Math.round(w.top - inT), belowRow: Math.round(inB - w.bottom), logShown: !!l, cover: Math.round(document.querySelector('.question-card .song-cover')?.getBoundingClientRect().width ?? 0), chat0: document.querySelector('.room')?.dataset.chat0 ?? '', page: Math.max(0, document.scrollingElement.scrollHeight - innerHeight) }; })() : null;
+  if (!l) return { none: true, cls: html.className, roomCls: room?.className, card };
   const lr = l.getBoundingClientRect(); const cs = getComputedStyle(l);
   const lines = [...l.children].filter((c) => c.getClientRects().length);
   const lh = lines.length ? Math.round(lines.at(-1).getBoundingClientRect().height) : null;
@@ -195,7 +199,7 @@ const CHAT_JS = `JSON.stringify((() => {
   const ir = inp?.getBoundingClientRect();
   const last = lines.at(-1)?.getBoundingClientRect();
   const chain = []; for (let e = l; e && e !== document.body && chain.length < 7; e = e.parentElement) { const c = getComputedStyle(e); chain.push([String(e.className).split(' ').slice(0, 2).join('.') || e.tagName, Math.round(e.getBoundingClientRect().height), c.flex, c.height, c.minHeight].join(' | ')); }
-  return { h: Math.round(lr.height), clientH: l.clientHeight, padT: cs.paddingTop, padB: cs.paddingBottom, lh, full, part, gapLastToInput: ir && last ? Math.round(ir.top - Math.min(last.bottom, lr.bottom)) : null, gapLogToInput: ir ? Math.round(ir.top - lr.bottom) : null,
+  return { card, h: Math.round(lr.height), clientH: l.clientHeight, padT: cs.paddingTop, padB: cs.paddingBottom, lh, full, part, gapLastToInput: ir && last ? Math.round(ir.top - Math.min(last.bottom, lr.bottom)) : null, gapLogToInput: ir ? Math.round(ir.top - lr.bottom) : null,
     padBottomInside: last ? Math.round(lr.bottom - last.bottom) : null, inputTop: ir ? Math.round(ir.top) : null, vh: innerHeight, docV: html.scrollHeight - innerHeight, html: html.className, room: room?.className, state: room?.dataset.state, chain };
 })())`;
 async function partDiag7(ctx) {
@@ -243,22 +247,32 @@ const QCUT_JS = (card) => /* R149 C */ `JSON.stringify((() => {
   const over = q.scrollHeight - q.clientHeight;
   const ps = getComputedStyle(q, '::after'), pb = getComputedStyle(q, '::before');
   const mark = { attr: q.dataset.fadeBottom ?? q.dataset.more ?? '', after: ps.content !== 'none' && ps.visibility !== 'hidden' && ps.backgroundImage.startsWith('linear-gradient') ? ps.backgroundImage.slice(0, 40) : '', before: pb.content !== 'none' && pb.visibility !== 'hidden' && pb.backgroundImage.startsWith('linear-gradient') ? pb.backgroundImage.slice(0, 40) : '' /* R149: 그라데이션이 실제로 그려질 때만(무효 값이면 none) */ };
+  // ★ R150 B-1 — 흐림 띠(::after 아래 · ::before 위) ∩ 줄 상자: 띠에 걸친 줄은 "띠 안 흐림 칸에 통째로" 이거나 "꽉 찬 칸(칸 바탕) 아래" 여야 한다 — 띠 경계에 걸쳐 반쯤 보이는 줄 = 걸림
+  //   꽉 찬 칸 = 그라데이션 끝 색 정지점(calc(100% - Npx) · 위 띠는 첫 정지점 Npx) · 정지점이 없으면 0(띠 전체가 흐림)
+  const solidOf = (img, side) => { const i = img.indexOf(side === 'b' ? 'calc(100% - ' : ') '); if (side === 'b') return i < 0 ? 0 : parseFloat(img.slice(i + 12)) || 0; const m = img.match(/\\) ([0-9.]+)px/); return m ? parseFloat(m[1]) : 0; };
+  const band = (pse, side) => { if (pse.content === 'none' || pse.visibility === 'hidden' || !pse.backgroundImage.startsWith('linear-gradient')) return null; const h = parseFloat(pse.height) || 0; const sol = solidOf(pse.backgroundImage, side);
+    const b0 = side === 'b' ? bot - h : top, b1 = side === 'b' ? bot : top + h; const s0 = side === 'b' ? bot - sol : top, s1 = side === 'b' ? bot : top + sol;
+    const half = ls.filter((l) => l.b > b0 + 0.5 && l.t < b1 - 0.5).filter((l) => { const inFade = side === 'b' ? l.t >= b0 - 0.5 && l.b <= s0 + 0.5 : l.t >= s1 - 0.5 && l.b <= b1 + 0.5; const inSolid = side === 'b' ? l.t >= s0 - 1 : l.b <= s1 + 1; return !inFade && !inSolid; }).map((l) => Math.round(l.t - b0));
+    return { h: Math.round(h * 10) / 10, solid: sol, half }; };
+  const bands = { b: band(ps, 'b'), t: band(pb, 't') };
   const inVis = (e) => { if (!e || !e.getClientRects().length) return null; const r = e.getBoundingClientRect(); return r.top >= vt - 0.5 && r.bottom <= vb + 0.5; };
   const input = c.closest('.solo-play, .room')?.querySelector('[data-solo-input], [data-chat-input]');
   const hints = [...(c.querySelectorAll('.q-hint, .q-hints') ?? [])].filter((e) => e.getClientRects().length);
   return { lines: ls.length, full, cutBot, cutTop, over, scrollT: Math.round(q.scrollTop), oy: cs.overflowY, h: Math.round(q.clientHeight), lh: ls.length ? Math.round(ls[0].b - ls[0].t) : 0, fs: cs.fontSize, pad: [cs.paddingTop, cs.paddingBottom].join('/'),
-    mark, inputVis: inVis(input), hintsVis: hints.length ? hints.every(inVis) : null, cardTop: Math.round(c.getBoundingClientRect().top), cardBot: Math.round(c.getBoundingClientRect().bottom), inputTop: input ? Math.round(input.getBoundingClientRect().top) : null, vis: Math.round(vv.height), page: Math.max(0, document.scrollingElement.scrollHeight - innerHeight), fit: document.querySelector('.solo-play, .room')?.className.match(/(solo-fit|kb-fit|squeeze2?|fit-[a-z-]+)/g)?.join(' ') ?? '' };
+    mark, bands, half: (bands.b?.half.length ?? 0) + (bands.t?.half.length ?? 0), inputVis: inVis(input), hintsVis: hints.length ? hints.every(inVis) : null, cardTop: Math.round(c.getBoundingClientRect().top), cardBot: Math.round(c.getBoundingClientRect().bottom), inputTop: input ? Math.round(input.getBoundingClientRect().top) : null, vis: Math.round(vv.height), page: Math.max(0, document.scrollingElement.scrollHeight - innerHeight), fit: document.querySelector('.solo-play, .room')?.className.match(/(solo-fit|kb-fit|squeeze2?|fit-[a-z-]+)/g)?.join(' ') ?? '' };
 })())`;
 // 문제 글을 바꿔 넣는다 — 앱과 같은 꼴(문장마다 .q-line · 좁은 칸 글자 크기 = QuestionText narrowPx: 150자 넘음 15 · 120~150 17 · 그 밖 19)
 const QSET_JS = (card, text) => `(() => { const q = document.querySelector(${JSON.stringify(card)} + ' .q-text'); if (!q) return false;
   const t = ${JSON.stringify(text)}; const parts = t.split(/(?<=[.?!])\\s+/);
   q.replaceChildren(...parts.map((p) => { const s = document.createElement('span'); s.className = 'q-line'; s.textContent = p; return s; }));
   if (q.dataset.narrow === '1') { const n = [...t].length; q.style.setProperty('--q-px', (n > 150 ? 15 : n >= 120 ? 17 : 19) + 'px'); q.dataset.wrap = '1'; }
-  q.scrollTop = 0; window.dispatchEvent(new Event('resize')); return true; })()`;
+  q.scrollTop = 0; window.dispatchEvent(new Event('resize'));
+  /* R150 B-1 — 앱은 글이 바뀌면 QuestionText 가 잰 뒤 다음 그림에서 markFade(띠 높이 다시 잼) — 여기는 DOM 을 직접 바꾸므로 같은 때 같은 길(scroll 잡기 → markFade)을 부른다 */
+  requestAnimationFrame(() => requestAnimationFrame(() => q.dispatchEvent(new Event('scroll')))); return true; })()`;
 async function partQCut(ctx) {
   const { ROOT, sleep } = ctx;
   const T = TAG();
-  const rows = ['| 엔진 | 기기 | 장면 | 키보드 | 문제 길이 | 줄(온 줄/전체) | 아래 반 줄 걸림 | 칸 넘침 · 표시 | 문제 · 힌트 · 입력칸 보임 | 화면 스크롤 | 판정 |', '|---|---|---|---|---|---|---|---|---|---|---|'];
+  const rows = ['| 엔진 | 기기 | 장면 | 키보드 | 문제 길이 | 줄(온 줄/전체) | 아래 반 줄 걸림 | 칸 넘침 · 표시 | 흐림 띠 ∩ 줄(R150 B-1) | 문제 · 힌트 · 입력칸 보임 | 화면 스크롤 | 판정 |', '|---|---|---|---|---|---|---|---|---|---|---|---|'];
   const geo = ['', '## 키보드 없을 때 배치(전 ↔ 후 견줌용) — 카드 위 · 아래 · 문제 글 칸 높이 · 입력칸 위', '| 엔진 | 기기 | 장면 | 문제 길이 | 카드 위 / 아래 | 문제 글 칸 높이 | 입력칸 위 |', '|---|---|---|---|---|---|---|'];
   let n = 0, fail = 0;
   for (const eng of engines()) for (const en of envsOr(['m360s', 'm360', 'm390'])) for (const scn of listOr('R149_QSCENES', ['solo', 'quiz'])) {
@@ -274,15 +288,16 @@ async function partQCut(ctx) {
           await S.P.evaluate(QSET_JS(card, text));
           await sleep(500);
           const g = JSON.parse(await S.P.evaluate(QCUT_JS(card)));
-          if (!g) { n += 1; fail += 1; rows.push(`| ${eng} | ${en} | ${scn} | ${kbOn ? '뜸' : '없음'} | ${lab} | 카드 없음 | | | | | ✗ |`); continue; }
+          if (!g) { n += 1; fail += 1; rows.push(`| ${eng} | ${en} | ${scn} | ${kbOn ? '뜸' : '없음'} | ${lab} | 카드 없음 | | | | | | ✗ |`); continue; }
           if (!kbOn) { geo.push(`| ${eng} | ${en} | ${scn} | ${lab} | ${g.cardTop} / ${g.cardBot} | ${g.h} | ${g.inputTop} |`); }
           n += 1;
           const marked = !!(g.mark.attr || g.mark.after || g.mark.before);
           // 걸친 줄(아래)은 "더 있다" 흐림(칸 바닥 sticky)이 덮어야 한다 · 넘치면 표시 · 입력칸 · 힌트 보임 · 화면 스크롤 0
           const bottomFade = !!g.mark.after && g.mark.attr !== '' ? true : !!g.mark.after;
-          const ok = (!g.cutBot.length || bottomFade) && (g.over <= 1 || marked) && g.inputVis !== false && g.hintsVis !== false && g.page === 0;
+          const ok = (!g.cutBot.length || bottomFade) && (g.over <= 1 || marked) && g.half === 0 && g.inputVis !== false && g.hintsVis !== false && g.page === 0;
+          const bandTxt = !g.bands.b && !g.bands.t ? '띠 없음' : [g.bands.b && `아래 ${g.bands.b.h}px(꽉 ${g.bands.b.solid})${g.bands.b.half.length ? ` ★ 반쯤 ${g.bands.b.half.join(',')}` : ''}`, g.bands.t && `위 ${g.bands.t.h}px(꽉 ${g.bands.t.solid})${g.bands.t.half.length ? ` ★ 반쯤 ${g.bands.t.half.join(',')}` : ''}`].filter(Boolean).join(' · ');
           if (!ok) fail += 1;
-          rows.push(`| ${eng} | ${en} | ${scn} | ${kbOn ? '뜸' : '없음'} | ${lab}(${text.length}자) | ${g.full}/${g.lines} · 칸 ${g.h}px · 줄 ${g.lh}px · ${g.fs} | ${g.cutBot.length ? `★ ${g.cutBot.join(',')}px 만 보임` : '없음'} | ${g.over > 1 ? `넘침 ${g.over}px · 표시 ${marked ? '있음' : '★ 없음'}` : '안 넘침'} | ${g.inputVis}/${g.hintsVis}/${g.fit} | ${g.page} | ${ok ? '통과' : '✗'} |`);
+          rows.push(`| ${eng} | ${en} | ${scn} | ${kbOn ? '뜸' : '없음'} | ${lab}(${text.length}자) | ${g.full}/${g.lines} · 칸 ${g.h}px · 줄 ${g.lh}px · ${g.fs} | ${g.cutBot.length ? `★ ${g.cutBot.join(',')}px 만 보임` : '없음'} | ${g.over > 1 ? `넘침 ${g.over}px · 표시 ${marked ? '있음' : '★ 없음'}` : '안 넘침'} | ${bandTxt} | ${g.inputVis}/${g.hintsVis}/${g.fit} | ${g.page} | ${ok ? '통과' : '✗'} |`);
           if (kbOn && lab !== '짧음') await shot(S.P, sdir(ROOT), `qcut-${eng}-${en}-${scn}-${lab}`);
         }
       }

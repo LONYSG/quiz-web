@@ -830,6 +830,16 @@ export default function Lobby({
     const clear = () => {
       for (const k of ['height', 'flex', 'margin-top', 'visibility', 'padding-top']) log.style.removeProperty(k);
       delete log.dataset.snap;
+      freeOff();
+    };
+    // ★★★ R150 B-2 (gpt R149 사진 검수 5) — 키보드 없는 마지막 맞춤(squeeze2)에서 기록이 0줄이면 채팅 카드는 남는 높이를 채우는 칸이라
+    //   입력칸 위에 빈 띠가 남았다(잰 값: 아이폰 SE 노래 18~20px · 갤럭시 S25 41~43px ↔ 같은 0줄 상태인 퀴즈 + 키보드 6px · tmp/r149/r150b2-diag7.md).
+    //   노래 표지가 있으면 그 빈 높이를 표지로 돌린다(--chat-free · 표지 폭 위 끝은 그대로 카드 폭) → 입력칸 위는 퀴즈 + 키보드와 같은 덩어리 사이 값만.
+    //   들어간 뒤 기록 칸이 0 으로 줄어 다시 재도 값을 지우지 않는다(맞춤이 다시 돌 때 · squeeze2 가 빠질 때만 푼다 — 오르내림 없음)
+    const freeOff = () => {
+      if (room.dataset.chat0 === undefined) return;
+      delete room.dataset.chat0;
+      room.style.removeProperty('--chat-free');
     };
     const snap = () => {
       // ★★★ R149 E-7 ① — 키보드 없는 휴대폰 맞춤의 마지막 단계(squeeze2 — "입력창 + 한 줄")도 같은 길: 노래 360×600(아이폰 SE)에서 기록 칸이 18px(줄 32px 의 반)로
@@ -861,6 +871,14 @@ export default function Lobby({
       log.style.marginTop = 'auto';
       log.style.visibility = n === 0 ? 'hidden' : '';
       log.dataset.snap = String(n);
+      if (n > 0 || room.classList.contains('kb-fit')) freeOff();
+      else if (room.dataset.chat0 === undefined && room.querySelector('.question-card .song-cover')) {
+        const free = Math.floor(avail);
+        if (free > 0) {
+          room.style.setProperty('--chat-free', `${free}px`);
+          room.dataset.chat0 = '1';
+        }
+      }
       pinToBottom();
     };
     snap();
