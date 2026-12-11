@@ -17,6 +17,9 @@ export const CONTRAST_JS = `JSON.stringify((() => {
   const name = (e) => (e.className && typeof e.className === 'string' && e.className.split(' ').filter(Boolean).slice(0, 2).join('.')) || e.tagName.toLowerCase();
   const vvT = visualViewport ? visualViewport.offsetTop : 0, vvB = visualViewport ? visualViewport.offsetTop + visualViewport.height : innerHeight;
   const out = { theme: document.documentElement.dataset.theme ?? '', n: 0, borders: 0, disabled: 0, img: 0, fails: [], pairs: {} };
+  // ★ R151 C — 아직 도는 움직임(끝없는 것 · 재기 전에 끝나는 것은 기다렸다)이 걸린 요소와 그 아래 = anim(따로 셈)
+  const animEls = new Set(document.getAnimations().filter((a) => a.playState === 'running' && a.effect && a.effect.target).map((a) => a.effect.target));
+  const inAnim = (e) => { for (let p = e; p; p = p.parentElement) if (animEls.has(p)) return true; return false; };
   const pair = (k, v, need, ex) => { const o = out.pairs[k]; if (!o || o[0] > v) out.pairs[k] = [v, need, ex]; };
   for (const e of document.querySelectorAll('body *')) {
     if (e.closest('.mg-card')) continue; // 미니게임 판 그림은 사무실에서도 제 색(R075 · 대비 규칙 밖)
@@ -35,7 +38,7 @@ export const CONTRAST_JS = `JSON.stringify((() => {
         const fg0 = parse(cs.color); const fg = mix(fg0, bg.c, (fg0.a ?? 1) * o);
         const v = ratio(fg, bg.c); const fs = parseFloat(cs.fontSize); const large = fs >= 24 || (fs >= 18.66 && Number(cs.fontWeight) >= 700); const need = large ? 3 : 4.5;
         out.n += 1; pair('글 ' + hex(fg) + ' / ' + hex(bg.c), v, need, name(e) + " '" + e.textContent.trim().slice(0, 12) + "'");
-        if (v < need) out.fails.push({ k: '글', ratio: v, need, fg: hex(fg), bg: hex(bg.c), el: name(e), text: e.textContent.trim().slice(0, 14), o: Math.round(o * 100) / 100 });
+        if (v < need) out.fails.push({ k: '글', ratio: v, need, fg: hex(fg), bg: hex(bg.c), el: name(e), text: e.textContent.trim().slice(0, 14), o: Math.round(o * 100) / 100, ...(inAnim(e) ? { anim: true } : {}) });
       }
     }
     if (dashed.length) {

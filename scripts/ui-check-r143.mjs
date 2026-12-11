@@ -617,8 +617,12 @@ export async function catalogFlow(ctx, { env = 'all', engine = 'both' }) {
             if (d.fails.length) { m.fails += 1; m.items.push({ name: '흐린 글 대비', n: d.n, vis: d.n, fails: d.fails.slice(0, 4).map((f) => `${f.el} '${f.text}' ${f.ratio} ${f.on} ${f.bg}`) }); }
           }
           if (process.env.R150_CONTRAST === '1' && !phoneLand(en)) {
-            const d = JSON.parse(await P.evaluate(CONTRAST_JS));
-            conLog.push({ id, eng, en, ...d });
+            // ★ R151 C — 들어오는 움직임(채팅 줄 · 이름 칸 투명도 0→1 등)이 끝난 뒤에 잰다(끝이 있는 움직임만 · 3초까지) — R150 파스텔 표의 "투명도 0.27~0.91" 채팅 줄은 움직이는 중에 잰 값이었다
+            await P.evaluate("Promise.race([Promise.all(document.getAnimations().filter((a) => a.playState === 'running' && Number.isFinite(a.effect?.getComputedTiming?.().endTime)).map((a) => a.finished.catch(() => {}))), new Promise((r) => setTimeout(r, 3000))]).then(() => true)").catch(() => {});
+            const d0 = JSON.parse(await P.evaluate(CONTRAST_JS));
+            // 끝없이 도는 움직임(깜빡임 등) 안의 글은 따로 셈(anim) — 걸림에 넣지 않는다
+            const d = { ...d0, fails: d0.fails.filter((f) => !(f.anim && f.o < 0.95)), animFails: d0.fails.filter((f) => f.anim && f.o < 0.95).length };
+            conLog.push({ id, eng, en, ...d0 });
             if (d.fails.length) { m.fails += 1; m.items.push({ name: `대비(${d.theme})`, n: d.n + d.borders, vis: d.n + d.borders, fails: d.fails.slice(0, 4).map((f) => `${f.k} ${f.el} '${f.text}' ${f.ratio}<${f.need} ${f.fg}/${f.bg}${f.o < 0.95 ? ' 투명도 ' + f.o : ''}`) }); }
           }
           const file = await shot(P, sdir(ROOT), `cat-${eng}-${en}-${id}`);
