@@ -130,6 +130,8 @@ export async function openPage(engine, envName, label, { base, seen = true } = {
     timezoneId: 'Asia/Seoul',
   });
   await ctx.addInitScript(KB_SHIM);
+  // ★ R150 C — QW_THEME=office|night|pastel: 첫 그림 전에 테마(theme.ts 와 같은 저장 열쇠)
+  if (process.env.QW_THEME) await ctx.addInitScript(`try { localStorage.setItem('qw.theme.v1', '${process.env.QW_THEME}'); } catch {}`);
   if (seen) await ctx.addInitScript("try { localStorage.setItem('qw.flag.tourSeen', '1'); localStorage.setItem('qw.flag.emojiHelpDismissed', '1'); localStorage.setItem('qw.flag.emojiDemoSeen', '1'); } catch {}");
   const page = await ctx.newPage();
   page.on('pageerror', (e) => (P.pageErrors ??= []).push(String(e.message).slice(0, 300)));

@@ -8911,6 +8911,51 @@ button.preset.shake {
   border-radius: 0;
   font-weight: 400;
 }
+/* ★★★ R150 C (V132-0 §6 "초급/고급 점선 · 흐린 글이 검은 바탕에 묻힘") — 사무실 테마 글 대비 4.5(큰 글 3) · 점선 테두리 3 · 새 색 없음(팔레트 7 안에서 한 단계 밝은 값으로)
+   잰 표: tmp/r150/c-before.md(화면 목록 15크기 × 두 엔진 · 걸린 칸 326) → 고친 뒤 c-after.md. 장식 0(R099) 그대로 — 바탕을 채우는 곳은 칸 바탕(--surface)뿐.
+   ① 손님용 읽기 칩(초급 · 고급 — 안 고른 것): 투명도 0.6 이 흐린 글을 #525252 · 점선을 #1c1c1c 로 만들었다 → 투명도 1 · 점선 = 흐림 #808080(고른 것 = 밝은 실선 그대로) */
+[data-theme='office'] .chip {
+  opacity: 1;
+  border-color: var(--text-dim);
+}
+/* ② 잠긴 힌트 줄: 투명도 0.45(글 #626262) → 투명도 1 · 흐린 글 · 이름표도 흐림(열린 힌트 = 밝은 글과 갈림) */
+[data-theme='office'] .q-hint.locked,
+[data-theme='office'] .q-hint.locked.none {
+  opacity: 1;
+  color: var(--text-dim);
+}
+[data-theme='office'] .q-hint.locked .hint-label {
+  color: var(--text-dim);
+}
+/* ③ 밝은 바탕(--accent #cccccc · --accent-2 #f2f2f2) 위 흰 글 #fff → 반전 글(--accent-ink #0c0c0c — cmd 선택 영역 꼴과 같은 짝) */
+[data-theme='office'] .liar-step.on,
+[data-theme='office'] button.liar-cell.turn .liar-cell-no,
+[data-theme='office'] .liar-mode-tag,
+[data-theme='office'] .draw-mine-chip,
+[data-theme='office'] .mg-badge {
+  color: var(--accent-ink);
+}
+/* ④ 라이어 줄 번호: 제 바탕(--surface)이 있어 줄에 마우스를 올린 반전(#cccccc) 때 글만 #0c0c0c 로 바뀌어 #0c0c0c 위 #0c0c0c 가 됐다 → 사무실은 바탕 없음(줄 바탕을 따름) */
+[data-theme='office'] .liar-cell-no {
+  background: transparent;
+}
+/* ⑤ 라이어 [설명 내기]: 주 단추 꼴(글 #cccccc · 바탕 없음)인데 라이어 쪽 규칙의 밝은 바탕 #f2f2f2 가 남았다 → 다른 주 단추와 같은 꼴 */
+[data-theme='office'] button.send-btn.liar-send {
+  background: transparent;
+  border-color: #262626;
+}
+/* ⑥ 미제출 딱지: 흐린 글 #808080 / 선색 바탕 #262626 = 3.83 → 보통 글 #cccccc */
+[data-theme='office'] .liar-missing {
+  color: var(--text);
+}
+/* ⑦ 캐치 그림판(흰 판 — 그림이 보여야 해 사무실에서도 흰색) 위에 뜨는 것: 말풍선(반투명 흰 바탕) · 차례 알림 · 정답 알림(그라데이션 바탕 — 장식 0 이 지워 투명)
+   위 밝은 글이 흰 판에 그대로 놓였다(1.61) → 칸 바탕(--surface #0c0c0c)을 깐다(사무실 다른 칸과 같은 바탕 · 새 색 없음) */
+[data-theme='office'] .draw-bubble,
+[data-theme='office'] .draw-bubbles.top .draw-bubble,
+[data-theme='office'] .draw-turn-card,
+[data-theme='office'] .draw-reveal-pane {
+  background-color: var(--surface);
+}
 /* 위 막대 — 가짜 제목줄 없음(배경 · 앞 글 · ─ ☐ ✕ 모두 뺐다) · 상태 알약은 글자만 */
 [data-theme='office'] .state-pill {
   background: transparent;

@@ -582,6 +582,9 @@ export async function catalogFlow(ctx, { env = 'all', engine = 'both' }) {
   const T = TAG();
   const { DIM_JS } = await import('./ui-check-r147.mjs');
   const dimLog = [];
+  // ★★★ R150 C — R150_CONTRAST=1: 보이는 글 전부 · 점선 테두리 대비(테마는 QW_THEME — openPage 가 첫 그림 전에 넣음)
+  const { CONTRAST_JS } = await import('./ui-check-r150.mjs');
+  const conLog = [];
   try {
     for (const eng of engs) {
       for (const en of envs) {
@@ -612,6 +615,11 @@ export async function catalogFlow(ctx, { env = 'all', engine = 'both' }) {
             const d = JSON.parse(await P.evaluate(DIM_JS));
             dimLog.push({ id, eng, en, ...d });
             if (d.fails.length) { m.fails += 1; m.items.push({ name: '흐린 글 대비', n: d.n, vis: d.n, fails: d.fails.slice(0, 4).map((f) => `${f.el} '${f.text}' ${f.ratio} ${f.on} ${f.bg}`) }); }
+          }
+          if (process.env.R150_CONTRAST === '1' && !phoneLand(en)) {
+            const d = JSON.parse(await P.evaluate(CONTRAST_JS));
+            conLog.push({ id, eng, en, ...d });
+            if (d.fails.length) { m.fails += 1; m.items.push({ name: `대비(${d.theme})`, n: d.n + d.borders, vis: d.n + d.borders, fails: d.fails.slice(0, 4).map((f) => `${f.k} ${f.el} '${f.text}' ${f.ratio}<${f.need} ${f.fg}/${f.bg}${f.o < 0.95 ? ' 투명도 ' + f.o : ''}`) }); }
           }
           const file = await shot(P, sdir(ROOT), `cat-${eng}-${en}-${id}`);
           void file;
@@ -794,6 +802,7 @@ export async function catalogFlow(ctx, { env = 'all', engine = 'both' }) {
   const reached = res.filter((x) => x.st !== '미측정').length;
   const head = [`화면 목록 ${T} — 예정 ${plan} / 도달 ${reached} / 측정(통과) ${cnt('측정')} / 실패 ${cnt('실패')} / 미측정 ${cnt('미측정')}`, ''];
   writeTable(tdir(ROOT), `${T}-catalog-${engs.join('+')}-${envs.join('+')}.md`, [...head, ...rows]);
+  if (conLog.length) writeFileSync(path.join(tdir(ROOT), `${T}-contrast-${engs.join('+')}-${envs.join('+')}.json`), JSON.stringify(conLog));
   if (dimLog.length) writeFileSync(path.join(tdir(ROOT), `${T}-dim-${engs.join('+')}-${envs.join('+')}.json`), JSON.stringify(dimLog));
   console.log(`  [catalog] ${head[0]}`);
   record(`★★★ R143 0-5 화면 목록 — 실패 0 · 미측정 0`, cnt('실패') === 0 && cnt('미측정') === 0, head[0]);
