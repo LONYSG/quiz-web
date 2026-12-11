@@ -53,7 +53,7 @@ const DAYS: [string, string][] = [
   ['30', '30일 안'],
 ];
 const FILTERS: [string, string][] = [
-  ['', '전부'],
+  ['', '딱지 전부'], // R150 gpt 사진 검수 3 — 요약 줄 · 창에서 '전부'만으로는 무엇을 거르는지 몰랐다
   ['friend', '지인'],
   ['exception', '예외'],
   ['suspended', '정지'],
