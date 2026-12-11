@@ -39,10 +39,15 @@ export function liarChatMode(view: LiarView | null | undefined, me: string): Lia
   if (view.phase === 'guess' && view.amLiar) return 'guess';
   return null;
 }
-export const LIAR_CHAT_LABEL: Record<Exclude<LiarChatMode, null>, { badge: string; send: string; holder: string }> = {
-  say: { badge: '내 설명', send: '설명 내기', holder: '키워드를 설명하세요' },
-  defense: { badge: '내 변론', send: '변론', holder: '변론하세요' },
-  guess: { badge: '키워드 맞히기', send: '답 내기', holder: '키워드는?' },
+/**
+ * ★ R151 B-1 (R150 gpt 사진 검수 2 — "키워드를 설명하…" 잘림) — 잰 것: 단추 "설명 내기"(4자)가 다른 게임 입력 줄 단추 "전송"(2자 · 78px)보다 약 30px 넓어 입력칸을 줄였다(tmp/r151/before-liar.md).
+ *   단추 = 다른 게임과 같은 폭 규칙(아이콘 + 두 글자 · 같은 여백) → "내기"(무엇을 내는지는 입력칸 위 딱지가 말한다)
+ *   안내 글 = 입력칸 안쪽 폭에 안 들어가는 가장 좁은 크기에서만 짧은 글(holderShort — 퀴즈 "정답 입력"과 같은 말 꼴) · 글자 크기는 그대로(Lobby useFitHolder)
+ */
+export const LIAR_CHAT_LABEL: Record<Exclude<LiarChatMode, null>, { badge: string; send: string; holder: string; holderShort: string }> = {
+  say: { badge: '내 설명', send: '내기', holder: '키워드를 설명하세요', holderShort: '설명 입력' },
+  defense: { badge: '내 변론', send: '내기', holder: '변론하세요', holderShort: '변론 입력' },
+  guess: { badge: '키워드 맞히기', send: '내기', holder: '키워드는?', holderShort: '키워드는?' },
 };
 
 const STEPS = ['설명', '토론', '투표', '변론', '결과'] as const;

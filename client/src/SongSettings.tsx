@@ -55,16 +55,17 @@ export default function SongSettings({ value, editable, onChange, part = 'all', 
     return all.filter((x) => (x === k ? !has : list.includes(x)));
   };
   const n = (c: number | undefined) => (counts ? <span className="mono dim song-set-n">{c ?? 0}</span> : null);
-  const chip = (on: boolean, label: string, count: number | undefined, onClick: () => void, data: Record<string, string>) =>
-    editable ? (
-      <button type="button" aria-pressed={on} className={`${on ? 'preset active' : 'preset'}${counts && !count ? ' song-set-empty' : ''}`} onClick={onClick} {...data}>
-        {label} {n(count)}
-      </button>
-    ) : (
-      <span className={`${on ? 'chip on' : 'chip'}${counts && !count ? ' song-set-empty' : ''}`} {...data}>
-        {label} {n(count)}
-      </span>
-    );
+  const chip = (on: boolean, label: string, count: number | undefined, onClick: () => void, data: Record<string, string>) => (
+    <button type="button" aria-pressed={on} className={`${on ? 'preset active' : 'preset'}${counts && !count ? ' song-set-empty' : ''}`} onClick={onClick} {...data}>
+      {label} {n(count)}
+    </button>
+  );
+  // ★ R151 B-2 (R150 gpt 사진 검수 4) — 손님은 칩을 늘어놓지 않고 고른 것만 글로(" · " 로 이음 · 난이도 줄 · "곡 수 10곡" 줄과 같은 꼴) — 안 고른 칩이 누를 수 있는 것처럼 보였다
+  const picked = (k: string, xs: (string | false)[]) => (
+    <span className="set-value" data-song-ro={k}>
+      {xs.filter(Boolean).join(' · ') || '-'}
+    </span>
+  );
   const kr = value.songCategories.includes('kr');
   const short = counts !== null && counts.total < value.songCount;
   const showCount = part !== 'rest';
@@ -99,16 +100,16 @@ export default function SongSettings({ value, editable, onChange, part = 'all', 
       </div>}
       {showRest && <div className="set-row">
         <span className="set-label">분류</span>
-        <div className="preset-row">
+        {editable ? <div className="preset-row">
           {SONG_CATEGORIES.map((c) =>
             chip(value.songCategories.includes(c.key), c.label, counts?.category[c.key], () => onChange({ ...value, songCategories: toggle<SongCategory>(value.songCategories, SONG_CATEGORIES.map((x) => x.key), c.key, true) }), { 'data-song-cat': c.key }),
           )}
-        </div>
+        </div> : picked('cat', SONG_CATEGORIES.map((c) => value.songCategories.includes(c.key) && c.label))}
       </div>}
       {/* ★ R123 (TRIM.songFilters) — 연대 · 20세기 명곡 · 한국 장르 칸을 끔(곡 풀 = 고른 분류의 전체) */}
       {showRest && !siteInfo().trim.songFilters && <div className="set-row">
         <span className="set-label">연대</span>
-        <div className="preset-row">
+        {editable ? <div className="preset-row">
           {SONG_DECADES.map((d) =>
             chip(value.songDecades.includes(d.key), d.label, counts?.decade[d.key], () => {
               const next = toggle<SongDecade>(value.songDecades, SONG_DECADES.map((x) => x.key), d.key, !value.songLegend);
@@ -116,16 +117,16 @@ export default function SongSettings({ value, editable, onChange, part = 'all', 
             }, { 'data-song-decade': d.key }),
           )}
           {chip(value.songLegend, '20세기 명곡', counts?.legend, () => (value.songLegend && value.songDecades.length === 0 ? undefined : onChange({ ...value, songLegend: !value.songLegend })), { 'data-song-legend': '' })}
-        </div>
+        </div> : picked('decade', [...SONG_DECADES.map((d) => value.songDecades.includes(d.key) && d.label), value.songLegend && '20세기 명곡'])}
       </div>}
       {showRest && kr && !siteInfo().trim.songFilters && (
         <div className="set-row">
           <span className="set-label">한국 장르</span>
-          <div className="preset-row topic-row">
+          {editable ? <div className="preset-row topic-row">
             {SONG_KR_GENRES.map((g) =>
               chip(value.songGenres.includes(g), g, counts?.genre[g], () => onChange({ ...value, songGenres: toggle<SongKrGenre>(value.songGenres, SONG_KR_GENRES, g, true) }), { 'data-song-genre': g }),
             )}
-          </div>
+          </div> : picked('genre', SONG_KR_GENRES.map((g) => value.songGenres.includes(g) && g))}
         </div>
       )}
       {/* ★ R123 — 평소 문구("고른 범위의 노래 N곡 · 들은 적 없는 곡부터")는 뺐다 · 모자랄 때만 경고(서버도 시작을 막는다) */}

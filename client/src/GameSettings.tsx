@@ -245,7 +245,7 @@ export default function GameSettings({
             {!songHidden && modeBtn('song', songM, '노래', () => toMode('song'))}
           </>
         ) : gongbangKind && !gbQuiz ? null : (
-          <span className="chip on">{modeName}</span>
+          <span className="set-value" data-mode-value>{modeName}</span>
         )}
       </div>
     </div>
@@ -276,7 +276,7 @@ export default function GameSettings({
             )}
           </>
         ) : (
-          <span className="chip on" data-team-chip={teamOn ? '' : undefined}>
+          <span className="set-value" data-team-chip={teamOn ? '' : undefined}>
             {teamOn ? '팀전' : '개인전'}
           </span>
         )}
@@ -304,7 +304,7 @@ export default function GameSettings({
             ))}
           </div>
         ) : (
-          <span className="chip on" data-liar-mode-chip>
+          <span className="set-value" data-liar-mode-chip>
             {LIAR_MODE_LABEL[liarMode]}
           </span>
         )}
@@ -329,7 +329,7 @@ export default function GameSettings({
             ))}
           </div>
         ) : (
-          <span className="chip on" data-liar-laps-chip>
+          <span className="set-value" data-liar-laps-chip>
             {liarLaps}바퀴
           </span>
         )}
@@ -425,24 +425,27 @@ export default function GameSettings({
       문제 수를 줄여야 시작할 수 있어요
     </Notice>
   );
-  /** ★★★ 난이도 (R069) — 초급 · 중급 · 고급 중 하나 */
+  /** ★★★ 난이도 (R069) — 초급 · 중급 · 고급 중 하나
+   *  ★ R151 B-2 (R150 gpt 사진 검수 4 — 손님에게 칩 셋이 다 보여 누를 수 있는 것처럼 보였다) — 손님은 고른 값만 글로(바로 위 "문제 수 20문제" 줄과 같은 꼴) · 방장은 칩 셋 그대로 */
   const levelRow = mode === 'quiz' && (
     <div className="set-row level-row">
       <span className="set-label">난이도</span>
-      <div className="preset-row" role="radiogroup" aria-label="난이도">
-        {DIFFICULTY_LEVELS.map((info) => {
-          const on = shown.level === info.level;
-          return editable ? (
-            <button key={info.level} type="button" role="radio" data-level={info.level} aria-checked={on} className={on ? 'preset active' : 'preset'} onClick={() => pickLevel(info.level)}>
-              {info.label}
-            </button>
-          ) : (
-            <span key={info.level} data-level={info.level} className={on ? 'chip on' : 'chip'}>
-              {info.label}
-            </span>
-          );
-        })}
-      </div>
+      {editable ? (
+        <div className="preset-row" role="radiogroup" aria-label="난이도">
+          {DIFFICULTY_LEVELS.map((info) => {
+            const on = shown.level === info.level;
+            return (
+              <button key={info.level} type="button" role="radio" data-level={info.level} aria-checked={on} className={on ? 'preset active' : 'preset'} onClick={() => pickLevel(info.level)}>
+                {info.label}
+              </button>
+            );
+          })}
+        </div>
+      ) : (
+        <span className="set-value" data-level-value={shown.level}>
+          {DIFFICULTY_LEVELS.find((info) => info.level === shown.level)?.label ?? '-'}
+        </span>
+      )}
     </div>
   );
   /**

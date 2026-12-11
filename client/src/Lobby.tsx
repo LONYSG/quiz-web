@@ -54,6 +54,7 @@ import ProfilePanel from './ProfilePanel.js';
 import ShopPanel, { useShopDot } from './ShopPanel.js';
 import MinigameStage from './minigame/MinigameStage.js';
 import LiarStage, { LIAR_CHAT_LABEL, liarChatMode } from './LiarStage.js';
+import { useFitHolder } from './fitHolder.js';
 import DrawStage, { DrawBubble } from './DrawStage.js';
 import { LastGameFeedback } from './QuestionFeedback.js';
 import Notice from './Notice.js';
@@ -165,6 +166,7 @@ export default function Lobby({
   /** ★★ R035 — 채팅을 올려 보는 중에 새 메시지가 왔는가 (↓ 버튼) */
   const [newBelow, setNewBelow] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  // ★ R151 B-1 — 라이어 입력칸 안내 글: 긴 글이 입력칸 안쪽 폭에 들어가면 그대로 · 아니면 짧은 글(글자 크기 그대로 · 줄여 끼우지 않음)
   const logRef = useRef<HTMLDivElement>(null);
   // ★★★ R148 2부 — 휴대폰 캐치 [채팅] 아래 창: 열면 가장 새 글(맨 아래)부터 · 열린 동안 맨 아래에 있으면 새 글을 따라간다(올려 보는 중이면 그대로)
   const drawLogRef = useRef<HTMLDivElement>(null);
@@ -570,6 +572,7 @@ export default function Lobby({
   const liarMobile = uiModeNow === 'mobile' && state === 'LIAR' && !!snapshot.liar && !snapshot.result;
   const liarMode = state === 'LIAR' && !snapshot.result ? liarChatMode(snapshot.liar, snapshot.me.accountId) : null;
   const liarModeKey = liarMode && snapshot.liar ? `${snapshot.liar.round}:${snapshot.liar.phase}:${snapshot.liar.bout}:${snapshot.liar.lap ?? 1}` : '';
+  const liarHolder = useFitHolder(inputRef, liarMode ? LIAR_CHAT_LABEL[liarMode].holder : '', liarMode ? LIAR_CHAT_LABEL[liarMode].holderShort : '');
   useEffect(() => {
     // 내 차례 · 지목 · 맞히기가 되면 채팅 칸에 커서가 저절로
     if (liarModeKey) inputRef.current?.focus({ preventScroll: true });
@@ -1647,7 +1650,7 @@ export default function Lobby({
                 value={draft}
                 maxLength={liarMode === 'say' || liarMode === 'defense' ? LIAR.SAY_MAX_CHARS : RULES.CHAT_MAX_LENGTH /* ★★★ R142 F3 — 설명 · 변론은 사람 창에 스크롤이 안 생기는 글자 수까지(넘치면 더 안 쳐짐 · 서버도 자름) */}
                 className={[judging ? 'judging' : '', lockedNow ? 'locked' : '', shaking ? 'input-shake' : ''].filter(Boolean).join(' ') || undefined}
-                placeholder={liarMode ? LIAR_CHAT_LABEL[liarMode].holder : undefined}
+                placeholder={liarMode ? liarHolder : undefined}
                 onChange={(e) => {
                   setDraft(e.target.value);
                   caretRef.current = e.target.selectionStart;
