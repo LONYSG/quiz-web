@@ -11,7 +11,7 @@ import { type Act, type Deps, UserError } from '../app.js';
 import { readBodies } from '../agentRecv.js';
 import { cleanSettings, DEFAULT_SETTINGS, deliver, detect, KIND_GROUPS, KIND_LABEL, readSettings, type AlertState, type Vapid } from '../alerts.js';
 import { subProblem } from '../push.js';
-import { feedOf, usageOf, windowsOf, type DeskStatus, type Work } from '../work.js';
+import { feedOf, gptRetry, usageOf, windowsOf, type DeskStatus, type Work } from '../work.js';
 import { readDesktopStatus, readJobs } from './ops.js';
 import { existsSync, readFileSync, writeFileSync, mkdirSync, renameSync } from 'node:fs';
 import path from 'node:path';
@@ -155,6 +155,7 @@ export function workRoutes(app: express.Express, d: Deps, act: Act): void {
             running: work.gpt.running,
             queued: work.gpt.queued,
             limited: work.gpt.limited,
+            retry: work.gpt.limited ? gptRetry(work) : null,
             line: st?.gpt ?? '',
           }
         : null,

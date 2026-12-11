@@ -11,6 +11,10 @@
 //     --wait   상태 파일이 끝날 때까지 기다렸다가(5초마다 · 최대 60분) 결과 한 줄을 찍는다. 없으면 id 만 찍고 끝
 //   node scripts/gpt-run.mjs --status   줄 · 도는 것 · 최근 10개
 //   node scripts/gpt-run.mjs --worker   일꾼(gpt-run.bat 이 이 꼴로 돈다 — 직접 칠 일 없음)
+//   node scripts/gpt-run.mjs --kick [--min 30] [--now <시각>] [--dry]   ★ R150 A-2 — 한도 지킴이(limit-watch.ps1)가 15분마다 부른다:
+//     일꾼이 안 돌고 · 줄 맨 앞 일이 한도(limit)로 멈췄고 · 멈춘 지 --min 분이 지났으면 일꾼을 다시 띄운다(같은 일 · 풀릴 때까지 — 횟수 상한 없음).
+//     한도가 아닌 실패(failed)는 줄에서 빠지므로 건드리지 않는다. 결과 한 줄 JSON {state: none|busy|not-limit|waiting|kicked, job, ended, next}
+//   시험: 환경 변수 GPT_RUN_DIR 를 주면 줄 · 상태 · 잠금 · 기록을 모두 그 폴더에서 본다(진짜 tmp/gpt-run 을 건드리지 않게)
 //
 // 흐름: 부르면 tmp/gpt-run/queue/<id>.json 에 일을 적고, 일꾼이 안 돌고 있으면 떨어진 새 창(최소화)으로 gpt-run.bat 을 띄운다.
 //   (Claude 창 안 배경 실행은 그 창이 한도로 끊기면 같이 죽었다 — gpt-cards 의 교훈) 일꾼은 줄을 한 번에 하나씩 차례로 돌고 줄이 비면 끝난다.
@@ -28,10 +32,10 @@ process.chdir(ROOT);
 
 // Codex 모델 이름(2026-11-27 ~/.codex/models_cache.json 에서 확인 · 짧은 시험 호출로 확인 — ai-out/R122.txt)
 const MODELS = { astra: 'gpt-6.2-astra', sol: 'gpt-6.2-sol' };
-const DIR = 'tmp/gpt-run';
+const DIR = process.env.GPT_RUN_DIR || 'tmp/gpt-run';
 const QDIR = `${DIR}/queue`;
-const LOCK = 'tmp/gpt-run.lock';
-const LOG = 'tmp/gpt-run.log';
+const LOCK = process.env.GPT_RUN_DIR ? `${DIR}/gpt-run.lock` : 'tmp/gpt-run.lock';
+const LOG = process.env.GPT_RUN_DIR ? `${DIR}/gpt-run.log` : 'tmp/gpt-run.log';
 const JOB_TIMEOUT_MS = 60 * 60 * 1000;
 const LIMIT_RE = /hit your usage limit|usage limit|rate limit|try again at|quota|\b429\b/i;
 
@@ -187,6 +191,29 @@ async function worker() {
   }
 }
 
+// ── ★ R150 A-2 — 한도로 멈춘 일을 다시 세운다(한도 지킴이가 부른다) ──
+const startWorker = () => spawnSync('powershell', ['-NoProfile', '-Command', `Start-Process -FilePath '${path.join(ROOT, 'gpt-run.bat')}' -WindowStyle Minimized`], { stdio: 'ignore', windowsHide: true });
+function kick() {
+  const min = Number(opt('--min') || 30);
+  const now = opt('--now') ? new Date(opt('--now')) : new Date();
+  const out = (o) => { console.log(JSON.stringify(o)); return o; };
+  if (lockPid()) return out({ state: 'busy' });
+  const head = queue()[0];
+  if (!head) return out({ state: 'none' });
+  const s = readJson(statusPath(head.id)) || {};
+  if (s.state !== 'limit') return out({ state: 'not-limit', job: head.id, was: s.state || '' });
+  const ended = s.endedAt ? new Date(s.endedAt.replace(' ', 'T')) : null;
+  const next = ended && !isNaN(ended) ? new Date(ended.getTime() + min * 60000) : now;
+  const iso = (t) => local(t).slice(0, 19);
+  if (now < next) return out({ state: 'waiting', job: head.id, ended: s.endedAt, next: iso(next) });
+  if (!flag('--dry')) {
+    setStatus(head.id, { kicks: (s.kicks || 0) + 1, kickedAt: stamp() });
+    log(head, 'kick', { last: `한도 지킴이 — ${s.kicks ? s.kicks + 1 + '번째 ' : ''}다시 띄움` });
+    startWorker();
+  }
+  return out({ state: 'kicked', job: head.id, ended: s.endedAt, next: iso(new Date(now.getTime() + min * 60000)), dry: flag('--dry') || undefined });
+}
+
 // ── 상태 ──
 function status() {
   const pid = lockPid();
@@ -198,6 +225,7 @@ function status() {
   for (const s of all) console.log(`| ${s.id} | ${s.state} | ${s.model || '기본'} | ${s.min ?? ''} | ${s.tokens ?? ''} | ${(s.last || '').replace(/\|/g, '/').slice(0, 80)} |`);
 }
 
-if (flag('--status')) status();
+if (flag('--kick')) kick();
+else if (flag('--status')) status();
 else if (flag('--worker')) process.exit(await worker());
 else { const id = enqueue(); if (flag('--wait')) await wait(id); else console.log(id); }

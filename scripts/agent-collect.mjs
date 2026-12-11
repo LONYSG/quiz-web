@@ -4,6 +4,7 @@
 //   node scripts/agent-collect.mjs            → {"extra":{…},"bodies":{…}|null}
 //   node scripts/agent-collect.mjs --pretty   → 사람이 읽게(시험)
 //   extra  = 창별 단계(tmp/main-remote/stage-<창>.json) · 지시서 머리 · 저장소(안 올린 커밋 · 커밋 안 한 파일) · 보고 요약 20 · 문항 흐름 · 할 일(찬종-확인 00) · gpt 줄
+//            · 한도 지킴이 상태(tmp/main-remote/limit-watch-state.json — R150 · 읽기만)
 //   bodies = 보고 본문 20 + 찬종-확인.md 전체 — 바뀌었을 때만(또는 60분마다 한 번) — 서버는 누를 때 화면에 준다
 //   ★ GEN · VERIFY 가 같은 폴더에서 쓰는 파일(web-desk · data/pipeline/audit)은 읽기만. "쓰는 중"(done 표시 없음 · 깨진 JSON)은 세지 않는다.
 //   ★ 어떤 일이 있어도 JSON 을 낸다(못 센 칸은 null + 까닭) — 일꾼을 멈추지 않게.
@@ -251,7 +252,23 @@ function gpt() {
     .slice(0, 10)
     .map((s) => ({ id: one(s.id, 80), label: one(s.label, 40), state: one(s.state, 12), startedAt: one(s.startedAt, 19), endedAt: one(s.endedAt, 19), min: one(s.min, 8), last: one(s.last, 200) }));
   const recent = all.filter((s) => s.endedAt && Date.now() - new Date(s.endedAt.replace(' ', 'T') + '+09:00').getTime() < 2 * 3600_000);
-  return { jobs: all, running: all.filter((s) => s.state === 'running').length, queued: all.filter((s) => s.state === 'queued').length, limited: recent.some((s) => s.state === 'failed' && LIMIT_RE.test(s.last)) };
+  // ★ R150 A-2 — gpt-run 은 한도를 state "limit" 로 적는다(failed 가 아님 — 예전 판단은 이것을 못 봤다) · 줄에 아직 남은 일만(지킴이가 다시 세우는 일)
+  const queued = new Set(ls(path.join(d, 'queue'), /\.json$/).map((f) => f.replace(/\.json$/, '')));
+  const held = all.some((s) => s.state === 'limit' && queued.has(s.id));
+  return { jobs: all, running: all.filter((s) => s.state === 'running').length, queued: all.filter((s) => s.state === 'queued').length, limited: held || recent.some((s) => s.state === 'failed' && LIMIT_RE.test(s.last)) };
+}
+
+// ── ★ R150 A-3 — 한도 지킴이(scripts/limit-watch.ps1)의 상태 파일(읽기만) — 창마다 지금 한 일 · 다음 재시도
+export function watchOf(j) {
+  if (!j || typeof j !== 'object') return null;
+  const t = (v) => (typeof v === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(v) ? v.slice(0, 19) : null);
+  const out = { at: t(j._at) };
+  for (const k of [...WINDOWS, 'Gpt']) {
+    const v = j[k];
+    if (!v || typeof v !== 'object') continue;
+    out[k] = { status: one(v.status, 20), retryAt: t(v.retryAt), resetAt: t(v.resetAt), lastRestart: t(v.lastRestart), armed: !!v.armed, pending: !!v.pending, job: one(v.job, 80) };
+  }
+  return out;
 }
 
 function main() {
@@ -276,6 +293,7 @@ function main() {
     extra.flow = { error: one(e.message, 120) };
   }
   extra.gpt = gpt();
+  extra.watch = watchOf(readJson(path.join(DIR, 'limit-watch-state.json')));
   // 본문 — 바뀌었거나 60분 지났을 때만
   const bodies = { reports: rep.bodies, todo: todoText.slice(0, TODO_MAX) };
   const hash = createHash('sha256').update(JSON.stringify(bodies)).digest('hex').slice(0, 16);

@@ -67,6 +67,9 @@ export function detect(prev: AlertState | null, x: Inputs): { alerts: NewAlert[]
   if (deskOn && st) {
     const feed = feedOf((st.events ?? []).map(String), work?.gpt?.jobs ?? []).filter((f) => f.at > prev.seenSince);
     const endedNow = new Set<string>();
+    const recentWatch = feedOf((st.events ?? []).map(String)).filter(
+      (f) => f.text.startsWith('한도 지킴이 — 닫고 다시 띄우는 중') && x.now.getTime() - new Date(f.at).getTime() < 5 * 60_000,
+    );
     for (const f of feed) {
       if (f.kind !== 'end') continue;
       const m = END_RE.exec(f.text);
@@ -82,7 +85,10 @@ export function detect(prev: AlertState | null, x: Inputs): { alerts: NewAlert[]
     for (const w of wins) {
       const was = prev.alive[w.name];
       const isAlive = next.alive[w.name];
-      if (was && !isAlive && w.state !== 'ended' && !endedNow.has(w.name)) {
+      // ★ R150 A-3 — 한도 지킴이가 닫고 다시 띄우는 짧은 틈은 "창 꺼짐"이 아니다(지킴이는 닫기 전에 그 줄을 먼저 적는다 · 새 알림 종류 없음)
+      //   (지난 판단 뒤의 줄만 보지 않고 최근 5분 — 그 줄과 "창 없음"이 서로 다른 판단 때 보일 수 있다)
+      const restarting = recentWatch.some((f) => f.who === w.name);
+      if (was && !isAlive && w.state !== 'ended' && !endedNow.has(w.name) && !restarting) {
         // ★ R149 A-3 — 일꾼이 같은 때 남긴 "창 꺼짐 — <까닭>" 이 있으면 알림 글에도(없으면 지금 그대로) · 글은 아래 120자 상한 그대로(전체 까닭은 [작업] 기록 줄)
         const why = [...feed].reverse().find((f) => f.kind === 'gone' && f.who === w.name && f.text.startsWith('창 꺼짐 — '))?.text.slice(7);
         alerts.push({

@@ -31,6 +31,8 @@ interface Win {
   lastAt: string | null;
   procs: number;
   events: string[];
+  /** ★ R150 A-3 — 한도인 창의 다음 재시도(한도 지킴이) */
+  retry?: string | null;
 }
 interface Feed {
   at: string;
@@ -95,6 +97,7 @@ interface WorkData {
     running: number;
     queued: number;
     limited: boolean;
+    retry?: string | null;
     line: string;
   } | null;
   usage: { known: boolean; limited: boolean; who: string[] };
@@ -223,6 +226,7 @@ export function Work() {
           <span className="k">gpt 줄</span>
           <span className="v">
             {x.gpt.limited ? <State k="limit">한도 걸림</State> : x.gpt.running ? <State k="running">도는 중</State> : <State k="never">쉼</State>}
+            {x.gpt.limited && x.gpt.retry ? <span className="dim num" data-qa-retry="Gpt"> · 다음 재시도 {x.gpt.retry.slice(11, 16)}</span> : null}
             <span className="dim"> · 기다림 {x.gpt.queued}</span>
           </span>
         </div>
@@ -390,6 +394,11 @@ function WinRow({
         </span>
         <span className="qa-win-meta">
           <State k={w.state}>{w.word}</State>
+          {w.state === 'limit' && w.retry ? (
+            <span className="num" data-qa-retry={w.name}>
+              · 다음 재시도 {w.retry.slice(11, 16)}
+            </span>
+          ) : null}
           {isAlive && w.since ? <span className="num">· {dur(w.since)}</span> : null}
           {w.lastSay ? <span className="say">· “{w.lastSay}”</span> : null}
         </span>

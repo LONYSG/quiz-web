@@ -251,9 +251,24 @@ codex exec --skip-git-repo-check "OK 라고 한 줄만 답해"
 - 길: `tmp\main-remote\agent.json` — 없으면 쉰다(지금). 실 서버로 = `{"mode":"ssh","host":"quizdojang-lan","user":"quizadmin","key":"C:\Users\pcj\.ssh\quiz_agent_ed25519"}`(이 일만 하는 열쇠 — 지금 데스크탑의 실서버 열쇠 quiz-desktop-to-server 는 쓰지 않는다 · 만드는 순서 docs/32 7절). 시험 = `{"mode":"local","dataDir":"tmp/r147/agent-data","dry":true}`.
 - 기록: `tmp\main-remote\agent.log`. 시험 결과: `tmp/r147/agent-test.md`.
 
+## 한도 지킴이 QuizWatch (12-11 찬종 "한도 돌아오면 알아서 이어서" · docs/27 §17 · R150 다짐)
+- **무엇**: `scripts/limit-watch.ps1` · 예약 작업 `QuizWatch`(15분마다 + 로그온 때 · 창 없는 콘솔) · 기록 `tmp\main-remote\limit-watch.log` · 상태 `tmp\main-remote\limit-watch-state.json`(창마다 status · retryAt · resetAt · lastRestart · pending — 일꾼이 관리 페이지로 보냄) · 미리 보기 `-DryRun`(아무것도 안 쓰고 창마다 판단을 한 줄씩).
+- **무엇을 보나**: 창(Main · Gen · Verify · Design)이 떠 있고(pid + 시작 시각 — 옛 번호를 다른 프로그램이 다시 받은 것을 가른다) 그 창의 **지금 세션 기록**(events.log 의 그 창 "시작 · 세션 <id>" 줄 가운데 창이 뜬 뒤 것 → 없으면(훅 줄이 빠짐) 창이 뜬 뒤 쓰인 기록 가운데 `agent-name` 이 그 창인 것)의 끝 4MB 에서 **하네스 한도 알림**(`"model":"<synthetic>"` + "You've hit your 5-hour limit · resets 12:50am (Asia/Seoul)") 뒤에 진짜 모델 대답이 없고 · 기록이 8분 넘게 안 바뀜.
+- **★ Claude Code 가 스스로 이어 간다(R150 에 12-09 기록 넷으로 잼)**: 한도 알림 바로 뒤에 "Usage limit reached · set to continue automatically at 12:50am" 줄이 붙고, 그 시각이 되면 **같은 세션이 스스로** "Usage limit reset · Continuing automatically" 로 이어 갔다(12-09 Main · Verify 둘 다 15:51 UTC). 그래서 지킴이는 그 세션을 죽이지 않는다:
+  - 자동 이어 하기가 걸려 있으면 → **리셋 시각 + 20분까지 기다린다** · 그때도 안 이어 갔으면 닫고 다시 띄운다.
+  - 자동 이어 하기 줄이 없으면 → 리셋 시각(+2분)까지 기다렸다가 닫고 다시 띄운다.
+  - 리셋 시각을 못 읽으면(글 꼴이 다름) → 곧바로 닫고 다시 띄운다(예전 규칙) · 아직 한도면 30분마다 다시.
+  - 닫기 전에 events.log 에 "limit-watch: restarting …" 을 먼저 적는다(관리 페이지가 그 짧은 틈을 "창 꺼짐" 알림으로 보내지 않게) · 띄우기 = `scripts\limit-watch\resume-<창>.txt` → `prompt-<창>.txt` → `schtasks /run /tn Quiz<창>` · 20초 뒤 떠 있나 본다 → 안 떴으면 다음 번(30분 뒤)에 **닫기 없이 다시 띄운다**(예전에는 창이 없으면 그냥 지나쳐 영영 안 떴다).
+  - 이어 하기 글 파일이 없으면 **닫지 않는다**(닫은 뒤에 못 띄우는 일이 없게).
+  - 이어 간 것을 보면 "limit-watch: going again …" 한 줄 → 관리 페이지 상태가 한도에서 도는 중으로.
+- **gpt**: gpt-run 은 한도를 state `limit` 로 적고 그 일을 줄에 남긴 채 일꾼을 끝낸다 → 지킴이가 `node scripts/gpt-run.mjs --kick --min 30` 으로 "일꾼 없음 · 줄 맨 앞이 limit · 멈춘 지 30분"이면 일꾼을 다시 띄운다(같은 일 · 풀릴 때까지 · 한도가 아닌 실패는 줄에서 빠지므로 안 건드림).
+- **잡는 글**(`$LIMIT`): hit your … limit(5-hour · weekly · Opus) · usage limit · limit reached/exceeded · rate limit · out of extra usage · quota exceeded. 리셋 시각을 읽는 꼴 = "resets 12:50am" · "resets 3pm" · "resets Dec 15, 9am". 실제 주간 한도 글은 아직 본 적 없음(과거 기록 97개에 한도 알림은 5시간 한도 넷뿐 — R150) — 주간 글이 다른 꼴이면 "못 읽음"으로 곧바로 · 30분마다 다시 해 본다(해는 없다 · 새 세션이 곧바로 멈춤).
+- **시험**: `-Windows A,B -StateDir <폴더> -SessionDir <폴더> -TaskPrefix QuizProbeLW -FakeNow <시각> -ResumeDir <폴더> -GptDir <폴더> -NoGpt -SettleSec n`(기본값 = 진짜 · QuizWatch 는 인자 없이 부른다). R150 시험 = `tmp/r150/lw-test.ps1`(시험 창 둘 · 가짜 세션 기록 · 22줄) · 표 `tmp/r150/limit-watch.md`.
+- **영상 창은 아직 안 본다**: Video 는 `C:\work\quiz-video\video-wt.bat` → cmd 안 `video.bat`(`claude --continue` · 할 말 인자 없음) — 상태 파일 · events 줄이 없고 세션 기록은 `C--work-quiz-video` 폴더. 넣으려면 영상 쪽 띄우개가 state 파일을 쓰고 할 말을 받을 수 있어야 한다(설계 거리 · R150).
+
 ## 설계 이식 — 2026-12-10 (찬종 "설계도 데스크탑으로 · 모든 작업은 데스크탑에서만")
 - **설계 창**: `schtasks /run /tn QuizDesign` → `scripts/main-remote.ps1 -Window Design` 이 Windows Terminal 안에 `claude --model claude-fable-5-2 --name Design` 을 띄운다(고정 할 말 = 상태 메모 읽고 표 하나 · 다른 말은 `tmp\main-remote\prompt-Design.txt`). 닫기 `-Stop -Window Design` · 상태 `-Status`(네 창).
-- **작업 창은 Windows Terminal 로만 · ★ R149 부터 창마다 제 터미널 프로세스**: `main-remote.ps1` 이 창마다 `C:\Tools\WT-<창>` 사본(바탕 = 휴대용 판 `C:\Tools\WindowsTerminal` · 같은 폴더 exe 로 연 창은 한 프로세스에 모이므로 폴더를 나눔 — docs/32 R149 A)에서 띄운다 · 영상 창 `C:\work\quiz-videoideo-wt.bat` 도 같은 식으로 바꿀 줄 = 바탕 exe 대신 `C:\Tools\WT-Video\WindowsTerminal.exe`(사본이 없으면 바탕 폴더를 robocopy) — 그 폴더는 영상 창이 고친다(R149 보고). 예전 콘솔(conhost)은 원격 데스크톱 접속 순간 0xc0000409 로 죽는다 — 12-10 13:29 시험: 예전 콘솔 창 둘만 오류 · Windows Terminal 창 둘은 멀쩡(창 크기 바꾸기 포함). 12-10 오전에는 스크립트의 경로 역슬래시가 빠져 예전 콘솔로 떨어지고 있었다(9356ed8b 로 고침).
+- **작업 창은 Windows Terminal 로만 · ★ R149 부터 창마다 제 터미널 프로세스**: `main-remote.ps1` 이 창마다 `C:\Tools\WT-<창>` 사본(바탕 = 휴대용 판 `C:\Tools\WindowsTerminal` · 같은 폴더 exe 로 연 창은 한 프로세스에 모이므로 폴더를 나눔 — docs/32 R149 A)에서 띄운다 · 영상 창 `C:\work\quiz-video\video-wt.bat` 도 같은 식으로 바꿀 줄 = 바탕 exe 대신 `C:\Tools\WT-Video\WindowsTerminal.exe`(사본이 없으면 바탕 폴더를 robocopy) — 그 폴더는 영상 창이 고친다(R149 보고). 예전 콘솔(conhost)은 원격 데스크톱 접속 순간 0xc0000409 로 죽는다 — 12-10 13:29 시험: 예전 콘솔 창 둘만 오류 · Windows Terminal 창 둘은 멀쩡(창 크기 바꾸기 포함). 12-10 오전에는 스크립트의 경로 역슬래시가 빠져 예전 콘솔로 떨어지고 있었다(9356ed8b 로 고침).
 - **폰**: 데스크탑 `~/.claude/settings.json` 에 `remoteControlAtStartup` · `agentPushNotifEnabled` 를 켬(12-10 · 사본 `settings.json.bak-20261210`). 새로 뜨는 창부터 폰에 보인다. 처음 한 번은 화면에서 `/remote-control` 동의가 필요할 수 있다.
 - **QuizAgent 번쩍임**: 1분마다 파란 PowerShell 창이 번쩍이던 것 → `conhost.exe --headless powershell …` 로 등록(12-10).
 - **기억 폴더**: 기준 = 데스크탑 `C:\Users\PCJ\.claude\projects\C--work-quiz-web\memory`. 12-10 에 노트북 것을 통째로 복사함. `scripts/desktop-mem-sync.sh`(노트북 → 데스크탑)는 이제 쓰지 않는다.

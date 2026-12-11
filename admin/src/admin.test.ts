@@ -9,7 +9,7 @@ import { lockMs, passwordProblem } from './auth.js';
 import { createDecipheriv, createECDH, createHmac, createPublicKey, randomBytes, verify as cryptoVerify } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { readBodies, receive } from './agentRecv.js';
-import { END_RE, feedOf, windowView } from './work.js';
+import { END_RE, feedOf, gptRetry, watchText, windowView, windowsOf } from './work.js';
 import { cleanSettings, DEFAULT_SETTINGS, detect, isQuiet } from './alerts.js';
 import { b64u, encrypt, makeVapidKeys, subProblem, unb64u, vapidHeader } from './push.js';
 
@@ -300,3 +300,50 @@ export function decryptForTest(body: Buffer, ua: ReturnType<typeof createECDH>, 
   expect(out[out.length - 1]).toBe(2);
   return out.subarray(0, out.length - 1);
 }
+
+describe('R150 한도 지킴이 — 기록 줄 · 다음 재시도 · gpt 한도 · 다시 띄우는 틈', () => {
+  const L = (t: string, w = 'Main') => `2026-12-11T01:10:00 [${w}] ${t}`;
+  it('지킴이 줄(ASCII) → 사람 말', () => {
+    expect(watchText('limit-watch: restarted after usage limit - next check 01:40')).toBe('한도 지킴이 — 다시 띄움 · 다음 확인 01:40');
+    expect(watchText('limit-watch: restarting after usage limit - session aaaa0001')).toBe('한도 지킴이 — 닫고 다시 띄우는 중');
+    expect(watchText('limit-watch: usage limit - waiting - auto-continue 00:50 - next check 01:10')).toBe('한도 지킴이 — 기다림 · 00:50 에 스스로 이어 감 · 다음 재시도 01:10');
+    expect(watchText('limit-watch: restart did not come up - schtasks QuizMain failed - next try 01:40')).toBe('한도 지킴이 — 다시 띄우기 안 됨 · 다음 재시도 01:40');
+    expect(watchText('limit-watch: going again after the limit reset - session aaaa0001')).toBe('한도 지킴이 — 한도가 풀려 다시 돎');
+    expect(watchText('limit-watch: gpt worker started again after usage limit - 20261211-job1')).toBe('한도 지킴이 — gpt 다시 띄움 · 20261211-job1');
+    expect(watchText('limit-watch: gpt usage limit - waiting - next try 10:30 - 20261211-job1')).toBe('한도 지킴이 — gpt 기다림 · 다음 재시도 10:30');
+    const f = feedOf([L('limit-watch: restarted after usage limit - next check 01:40')], []);
+    expect(f[0]).toMatchObject({ kind: 'limit', who: 'Main', text: '한도 지킴이 — 다시 띄움 · 다음 확인 01:40' });
+  });
+  it('한도인 창 줄에만 다음 재시도 · 한도가 풀리면 "다시 돎" 줄로 도는 중', () => {
+    const ev = [L("멈춤 · 커밋 c x · 마지막 말: You've hit your 5-hour limit · resets 12:50am (Asia/Seoul)"), L('limit-watch: usage limit - waiting - auto-continue 00:50 - next check 01:10')];
+    const watch = { status: 'waiting', retryAt: '2026-12-11T00:50:00', resetAt: '2026-12-11T00:50:00', lastRestart: null, armed: true, pending: false };
+    const v = windowView({ name: 'Main', alive: true, since: '2026-12-10T20:00:00+09:00' }, 'Main', ev, null, null, watch);
+    expect(v.state).toBe('limit');
+    expect(v.retry).toBe('2026-12-11T00:50:00+09:00');
+    const ok = windowView({ name: 'Main', alive: true }, 'Main', [...ev, L('limit-watch: going again after the limit reset - session a')], null, null, { ...watch, status: 'ok' });
+    expect(ok.state).toBe('running');
+    expect(ok.retry).toBeNull();
+    // 일꾼이 보낸 work.watch 로 창 넷에 들어간다
+    const wins = windowsOf({ windows: [{ name: 'Main', alive: true }], events: ev }, { watch: { at: '2026-12-11T01:10:00', Main: watch } });
+    expect(wins.find((w) => w.name === 'Main')!.retry).toBe('2026-12-11T00:50:00+09:00');
+    expect(wins.find((w) => w.name === 'Gen')!.retry).toBeNull();
+  });
+  it('gpt — state "limit"(gpt-run 이 적는 꼴)도 한도 줄 · 다음 재시도', () => {
+    const f = feedOf([], [{ id: 'j', label: 'look', state: 'limit', startedAt: '2026-12-11 10:00:00', endedAt: '2026-12-11 10:05:00', min: '5.0', last: 'usage limit' }]);
+    expect(f[0]).toMatchObject({ kind: 'limit', who: 'Gpt' });
+    expect(f[0]!.text).toContain('한도로 멈춤');
+    expect(gptRetry({ watch: { Gpt: { status: 'waiting', retryAt: '2026-12-11T10:35:00', resetAt: null, lastRestart: null, armed: false, pending: false } } })).toBe('2026-12-11T10:35:00+09:00');
+    expect(gptRetry({ watch: { Gpt: { status: 'busy', retryAt: null, resetAt: null, lastRestart: null, armed: false, pending: false } } })).toBeNull();
+  });
+  it('지킴이가 닫고 다시 띄우는 틈은 "창 꺼짐" 알림이 아니다 · 그 줄 없이 꺼지면 그대로 알림', () => {
+    const now = new Date('2026-12-10T16:10:30Z'); // 서울 01:10:30
+    const desk = (alive: boolean, events: string[], at = now) => ({ at: at.toISOString(), data: { windows: [{ name: 'Main', alive, since: '2026-12-10T20:00:00+09:00' }], events }, work: null });
+    const a0 = detect(null, { now, desk: desk(true, []), healthy: true });
+    const t1 = new Date(now.getTime() + 30_000);
+    const r = detect(a0.next, { now: t1, desk: desk(false, [L('limit-watch: restarting after usage limit - session aaaa0001')], t1), healthy: true });
+    expect(r.alerts.filter((a) => a.kind === 'gone')).toEqual([]);
+    const t9 = new Date(now.getTime() + 9 * 60_000);
+    const old = detect(a0.next, { now: t9, desk: desk(false, [L('limit-watch: restarting after usage limit - session aaaa0001')], t9), healthy: true });
+    expect(old.alerts.map((a) => a.kind)).toEqual(['gone']); // 5분이 지난 지킴이 줄은 덮지 않는다(다시 띄우기가 안 된 것)
+  });
+});

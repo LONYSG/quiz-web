@@ -57,11 +57,35 @@ const lastSay = (text: string): string => {
   return i < 0 ? '' : text.slice(i + 7).trim();
 };
 
+/** ★ R150 A-3 — 한도 지킴이(scripts/limit-watch.ps1 — 글은 ASCII 로 적는다)가 남긴 줄 → 사람 말 */
+export function watchText(t: string): string {
+  const hm = (k: string) => new RegExp(`${k} ([0-9]{2}:[0-9]{2})`).exec(t)?.[1];
+  const job = / - (\S+)$/.exec(t)?.[1] ?? '';
+  if (/restarting after usage limit/.test(t)) return '한도 지킴이 — 닫고 다시 띄우는 중';
+  if (/restarted after usage limit/.test(t)) return `한도 지킴이 — 다시 띄움${hm('next check') ? ` · 다음 확인 ${hm('next check')}` : ''}`;
+  if (/launched again after usage limit/.test(t)) return '한도 지킴이 — 다시 띄움(앞 번에 안 떠서)';
+  if (/restart did not come up/.test(t)) return `한도 지킴이 — 다시 띄우기 안 됨${hm('next try') ? ` · 다음 재시도 ${hm('next try')}` : ''}`;
+  if (/no resume text/.test(t)) return '한도 지킴이 — 이어 하기 글이 없어 그대로 둠';
+  if (/going again after the limit reset/.test(t)) return '한도 지킴이 — 한도가 풀려 다시 돎';
+  if (/gpt worker started again/.test(t)) return `한도 지킴이 — gpt 다시 띄움${job ? ` · ${one(job, 40)}` : ''}`;
+  if (/gpt usage limit - waiting/.test(t)) return `한도 지킴이 — gpt 기다림${hm('next try') ? ` · 다음 재시도 ${hm('next try')}` : ''}`;
+  if (/usage limit - waiting/.test(t)) {
+    const a = hm('auto-continue');
+    const n = hm('next check');
+    return `한도 지킴이 — 기다림${a ? ` · ${a} 에 스스로 이어 감` : ''}${n ? ` · 다음 재시도 ${n}` : ''}`;
+  }
+  return `한도 지킴이 — ${one(t.replace(/^limit-watch:\s*/, ''), 80)}`;
+}
+
 /** 기록 한 줄 → 사람이 읽는 한 줄(기계 글은 machine — 화면이 접는다) */
 export function humanize(e: RawEvent, prevCommit?: string): FeedItem[] {
   const t = e.text;
   const out: FeedItem[] = [];
   const base = { at: e.at, who: e.who };
+  if (t.startsWith('limit-watch:')) {
+    out.push({ ...base, kind: 'limit', text: watchText(t) });
+    return out;
+  }
   if (t.startsWith('시작')) out.push({ ...base, kind: 'start', text: '창 시작' });
   else if (t.startsWith('단계 표 없음'))
     out.push({
@@ -162,12 +186,13 @@ export function feedOf(events: string[], gptJobs: GptJob[] = []): FeedItem[] {
     out.push(...items);
   }
   for (const g of gptJobs) {
-    if (!g.endedAt || !['done', 'failed'].includes(g.state)) continue;
+    if (!g.endedAt || !['done', 'failed', 'limit'].includes(g.state)) continue;
     out.push({
       at: `${g.endedAt.replace(' ', 'T')}+09:00`,
       who: 'Gpt',
-      kind: g.state === 'failed' && LIMIT_RE.test(g.last) ? 'limit' : 'gpt',
-      text: `gpt ${one(g.label, 30)} ${g.state === 'done' ? '끝' : '실패'} · ${g.min}분 · ${one(g.last, 80)}`,
+      kind: g.state === 'limit' || (g.state === 'failed' && LIMIT_RE.test(g.last)) ? 'limit' : 'gpt',
+      // ★ R150 — gpt-run 은 한도를 state "limit" 로 적는다(그 일은 줄에 남아 지킴이가 다시 세운다)
+      text: `gpt ${one(g.label, 30)} ${g.state === 'done' ? '끝' : g.state === 'limit' ? '한도로 멈춤' : '실패'} · ${g.min}분 · ${one(g.last, 80)}`,
     });
   }
   return out.sort((a, b) => b.at.localeCompare(a.at));
@@ -201,6 +226,19 @@ export interface WinView {
   lastAt: string | null;
   procs: number;
   events: string[];
+  /** ★ R150 A-3 — 한도인 창의 다음 재시도(한도 지킴이 상태 · ISO +09:00) — 없으면 null */
+  retry: string | null;
+}
+
+/** 한도 지킴이 상태 한 칸(scripts/agent-collect.mjs watchOf) */
+export interface WatchEntry {
+  status: string;
+  retryAt: string | null;
+  resetAt: string | null;
+  lastRestart: string | null;
+  armed: boolean;
+  pending: boolean;
+  job?: string;
 }
 
 const WORD: Record<WinView['state'], string> = {
@@ -213,7 +251,14 @@ const WORD: Record<WinView['state'], string> = {
 };
 
 /** 창 하나의 상태 — 그 창의 마지막 기록을 본다 */
-export function windowView(w: WinRaw | undefined, name: string, events: string[], stage: StageInfo | null, brief: { round: string; title: string } | null): WinView {
+export function windowView(
+  w: WinRaw | undefined,
+  name: string,
+  events: string[],
+  stage: StageInfo | null,
+  brief: { round: string; title: string } | null,
+  watch: WatchEntry | null = null,
+): WinView {
   const mine = events.filter((l) => parseEvent(l)?.who === name);
   const last = mine.length ? parseEvent(mine[mine.length - 1]!) : null;
   const lastStop = [...mine]
@@ -248,7 +293,14 @@ export function windowView(w: WinRaw | undefined, name: string, events: string[]
     lastAt: last?.at ?? null,
     procs: Number(w?.procs ?? 0),
     events: mine.slice(-30),
+    retry: state === 'limit' ? retryOf(watch) : null,
   };
+}
+
+/** 지킴이가 아직 손을 놓지 않은 칸의 다음 재시도 시각(데스크탑 시계 · +09:00) */
+export function retryOf(x: WatchEntry | null | undefined): string | null {
+  if (!x || !x.retryAt || !['waiting', 'restarted', 'relaunched', 'relaunch-wait'].includes(x.status)) return null;
+  return /^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(x.retryAt) ? `${x.retryAt.slice(0, 19)}+09:00` : null;
 }
 
 export interface DeskStatus {
@@ -269,8 +321,15 @@ export interface Work {
   todo?: { title: string; count: number; section: string; bytes: number };
   flow?: Record<string, unknown>;
   gpt?: { jobs: GptJob[]; running: number; queued: number; limited: boolean };
+  /** ★ R150 A-3 — 한도 지킴이 상태(창 이름 · Gpt → 칸) */
+  watch?: ({ at?: string | null } & Partial<Record<string, WatchEntry | string | null>>) | null;
   at?: string;
 }
+const watchOf = (work: Work | null, k: string): WatchEntry | null => {
+  const v = work?.watch?.[k];
+  return v && typeof v === 'object' ? (v as WatchEntry) : null;
+};
+export const gptRetry = (work: Work | null): string | null => retryOf(watchOf(work, 'Gpt'));
 
 export function windowsOf(st: DeskStatus | null, work: Work | null): WinView[] {
   const events = (st?.events ?? []).map(String);
@@ -281,6 +340,7 @@ export function windowsOf(st: DeskStatus | null, work: Work | null): WinView[] {
       events,
       work?.stages?.[n]?.stage ?? null,
       work?.stages?.[n]?.brief ?? null,
+      watchOf(work, n),
     ),
   );
 }
