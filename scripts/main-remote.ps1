@@ -20,13 +20,19 @@
 #   ★ 창마다 한 번에 하나: 그 창이 이미 떠 있으면 새로 띄우지 않는다.
 #   ★ 이 스크립트는 git pull 과 WSL 깨우기만 하고 그 밖의 것은 건드리지 않는다. 모델 · 권한 값은 claude4.ps1 과 같다.
 # =============================================================================
-param([ValidateSet('Main', 'Gen', 'Verify', 'Design', 'Gpt', 'Push')][string]$Window = 'Main', [switch]$Register, [switch]$RegisterAgent, [switch]$Status, [switch]$Stop, [switch]$Probe)
+#   ★ R151 D — 영상 창(Video): 예약 작업 QuizVideo → C:\work\quiz-video\video-wt.bat → 이 스크립트 -Window Video
+#     (제 터미널 사본 C:\Tools\WT-Video · state-Video.json · events.log "시작" 줄 · 할 말 = prompt-Video.txt 가 있으면 `--continue` + 그 말, 없으면 `--continue` 만 — video.bat 과 같은 모델 · 같은 갈래)
+#     한도 지킴이(limit-watch.ps1)가 다른 창과 같은 길로 닫고 이어 하기 말로 다시 띄운다. QuizVideo 등록은 그대로(-Register 는 Video 를 건드리지 않는다).
+#   시험(R151): -StateDir <폴더>(상태 · 할 말 · 기록을 그 폴더에) · -Fake(claude 대신 기다리기만 하는 시험 창 · 터미널 사본 WT-Probe<창>) · -VideoDir · -SessionDir
+param([ValidateSet('Main', 'Gen', 'Verify', 'Design', 'Video', 'Gpt', 'Push')][string]$Window = 'Main', [switch]$Register, [switch]$RegisterAgent, [switch]$Status, [switch]$Stop, [switch]$Probe,
+  [string]$StateDir = '', [switch]$Fake, [string]$VideoDir = 'C:\work\quiz-video', [string]$SessionDir = '')
 
 $repo = Split-Path -Parent $PSScriptRoot
-$dir = Join-Path $repo 'tmp\main-remote'
+$dir = $(if ($StateDir) { $StateDir } else { Join-Path $repo 'tmp\main-remote' })
 $log = Join-Path $dir 'launcher.log'
-$models = @{ Main = 'claude-opus-5-5'; Gen = 'claude-opus-5-5'; Verify = 'claude-sonnet-5-5'; Design = 'claude-fable-5-2' }   # claude4.ps1 과 같게
-$all = @('Main', 'Gen', 'Verify', 'Design')   # Design = 설계 창(12-10 · 찬종 '설계 이식') — QuizDesign · 고정 할 말은 아래
+$models = @{ Main = 'claude-opus-5-5'; Gen = 'claude-opus-5-5'; Verify = 'claude-sonnet-5-5'; Design = 'claude-fable-5-2'; Video = 'claude-fable-5-2' }   # claude4.ps1 · video.bat 과 같게
+$all = @('Main', 'Gen', 'Verify', 'Design')   # Design = 설계 창(12-10 · 찬종 '설계 이식') — QuizDesign · 고정 할 말은 아래 · -Register 는 이 넷만
+$shown = $all + 'Video'                        # -Status 에 보이는 창(R151 D — 영상 창은 quiz-video 의 띄우개가 부른다)
 New-Item -ItemType Directory -Force $dir | Out-Null
 
 function Get-State([string]$w) {
@@ -99,14 +105,14 @@ if ($Register) {
 }
 
 if ($Status) {
-  foreach ($w in $all) {
+  foreach ($w in $shown) {
     $s = Get-State $w
     if (-not $s) { "$w 창: 띄운 적 없음"; continue }
     $term = ''
     if ($s.alive) {
       $t = Get-TermOf ([int]$s.pid)
       if ($t) {
-        $mates = @($all | Where-Object { $_ -ne $w } | ForEach-Object { $o = Get-State $_; if ($o -and $o.alive) { $ot = Get-TermOf ([int]$o.pid); if ($ot -and $ot.pid -eq $t.pid) { $_ } } })
+        $mates = @($shown | Where-Object { $_ -ne $w } | ForEach-Object { $o = Get-State $_; if ($o -and $o.alive) { $ot = Get-TermOf ([int]$o.pid); if ($ot -and $ot.pid -eq $t.pid) { $_ } } })
         $term = " · 터미널 pid $($t.pid)$(if ($mates.Count) { '(같은 터미널: ' + ($mates -join '·') + ' — 옛 방식)' } else { '(따로)' })"
       } else { $term = ' · 터미널 없음(옛 콘솔)' }
     }
@@ -201,6 +207,42 @@ if ($Probe) {
 # ── 여기부터가 예약 작업이 돌리는 길: 화면에 그 창을 띄운다 ──
 $s = Get-State $Window
 if ($s -and $s.alive) { Add-Content -Encoding UTF8 $log "$(Get-Date -Format s) [$Window] 이미 떠 있음(pid $($s.pid)) — 새로 띄우지 않음"; return }
+
+# ── ★ R151 D — 영상 창: quiz-video 폴더에서 · git · WSL 은 건드리지 않는다(영상 창은 DB 를 안 쓴다 · 예전 video.bat 도 안 했다)
+if ($Window -eq 'Video') {
+  $prompt = ''
+  $promptFile = Join-Path $dir 'prompt-Video.txt'
+  if (Test-Path $promptFile) { $prompt = (Get-Content $promptFile -Raw -Encoding UTF8).Trim(); Remove-Item $promptFile -Force }
+  if ($prompt -match "[`"'``\r\n]") { Add-Content -Encoding UTF8 $log "$(Get-Date -Format s) [Video] 할 말에 따옴표 · 줄 바꿈이 있어 띄우지 않음"; return }
+  # video.bat 과 같은 갈래: 이 폴더의 세션 기록이 있으면 이어 하기(--continue) · 없으면 새 세션 이름 Video
+  $sess = $(if ($SessionDir) { $SessionDir } else { Join-Path $env:USERPROFILE '.claude\projects\C--work-quiz-video' })
+  $cont = [bool](Get-ChildItem (Join-Path $sess '*.jsonl') -ErrorAction SilentlyContinue | Select-Object -First 1)
+  $how = $(if ($cont) { '--continue' } else { '--name Video' })
+  $line = "claude --dangerously-skip-permissions --model $($models.Video) $how$(if ($prompt) { " '$prompt'" })"
+  $cmd = "`$host.UI.RawUI.WindowTitle = 'Video (remote)'; `$env:QUIZ_WINDOW = 'Video'; Set-Location '$VideoDir'; $line"
+  if ($Fake) { $cmd = "`$host.UI.RawUI.WindowTitle = 'Video (R151 probe)'; Write-Host 'R151 시험 창 — 진짜 영상 창이 아니다(claude 를 띄우지 않음)'; Start-Sleep 3600" }
+  $p = $null
+  $wt = Get-WtFor $(if ($Fake) { 'ProbeVideo' } else { 'Video' })
+  if ($wt) {
+    $enc = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($cmd + "; # $([guid]::NewGuid().ToString('N').Substring(0, 8))"))
+    Start-Process $wt -ArgumentList @('-w', 'new', '-d', $VideoDir, 'powershell', '-NoExit', '-ExecutionPolicy', 'Bypass', '-EncodedCommand', $enc) -WorkingDirectory $VideoDir
+    for ($i = 0; $i -lt 40 -and -not $p; $i++) {
+      Start-Sleep -Milliseconds 500
+      $c = Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" | Where-Object { $_.CommandLine -like "*$enc*" } | Sort-Object CreationDate -Descending | Select-Object -First 1
+      if ($c) { $p = Get-Process -Id $c.ProcessId -ErrorAction SilentlyContinue }
+    }
+  }
+  if (-not $p) { $p = Start-Process powershell -ArgumentList @('-NoExit', '-ExecutionPolicy', 'Bypass', '-Command', $cmd) -WorkingDirectory $VideoDir -PassThru }
+  Start-Sleep -Milliseconds 800
+  $p.Refresh()
+  $t = Get-TermOf $p.Id
+  $said = $(if ($prompt) { $prompt } else { "($how)" })
+  [pscustomobject]@{ pid = $p.Id; started = $p.StartTime.ToString('o'); prompt = $said; cmd = $line; fake = [bool]$Fake; wtPid = $(if ($t) { $t.pid } else { $null }); wtStarted = $(if ($t) { $t.started } else { $null }); wtPath = $(if ($t) { $t.path } else { $null }) } | ConvertTo-Json | Set-Content (Join-Path $dir 'state-Video.json') -Encoding UTF8
+  # 영상 창은 quiz-web 의 훅(worker-log.mjs)이 없는 폴더라 "시작" 줄을 여기서 적는다(세션 번호는 모름 — 지킴이는 세션 기록 폴더의 새 기록으로 찾는다)
+  Add-Content -Encoding UTF8 (Join-Path $dir 'events.log') "$(Get-Date -Format s) [Video] 시작 · 띄우개 · $how$(if ($Fake) { ' · 시험 창' }) · 할 말: $said"
+  Add-Content -Encoding UTF8 $log "$(Get-Date -Format s) [Video] 띄움 pid $($p.Id) · 터미널 $(if ($t) { "pid $($t.pid) $($t.path)" } else { '없음(옛 콘솔)' }) · $line"
+  return
+}
 
 $prompt = "ai-out/briefs/$($Window.ToLower()).md 읽고 진행"
 if ($Window -eq 'Design') { $prompt = '설계 창이다. 기억 폴더의 현재 상태 메모를 읽고 지금 상황을 표 하나로 짧게 말한 뒤 찬종의 말을 기다린다.' }

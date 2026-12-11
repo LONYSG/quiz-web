@@ -267,7 +267,7 @@ export function Sec({
 }
 
 /** 이름 · 값 한 줄 */
-export function Row({ k, children, to, onClick, chev }: { k: ReactNode; children?: ReactNode; to?: string; onClick?: () => void; chev?: boolean }) {
+export function Row({ k, children, to, onClick, chev, qa }: { k: ReactNode; children?: ReactNode; to?: string; onClick?: () => void; chev?: boolean; qa?: string }) {
   const inner = (
     <>
       <span className="k">{k}</span>
@@ -287,7 +287,7 @@ export function Row({ k, children, to, onClick, chev }: { k: ReactNode; children
     );
   if (onClick)
     return (
-      <button type="button" className="qa-r" onClick={onClick}>
+      <button type="button" className="qa-r" onClick={onClick} data-qa-row={qa}>
         {inner}
       </button>
     );

@@ -4,13 +4,15 @@
 //   기록 줄(events.log)의 시각은 데스크탑 시계(서울 · 영역 표시 없음) — +09:00 으로 읽는다
 // =============================================================================
 
-export const WINDOWS = ['Design', 'Main', 'Gen', 'Verify'] as const;
+// ★ R151 D — Video = 영상 창(quiz-video · QuizVideo → video-wt.bat → main-remote.ps1 -Window Video) — 다른 창과 같은 줄 꼴 · 이어 하기 없음 · 멈춤 줄(훅) 없음 = 떠 있으면 도는 중
+export const WINDOWS = ['Design', 'Main', 'Gen', 'Verify', 'Video'] as const;
 export type WinName = (typeof WINDOWS)[number];
 export const WIN_LABEL: Record<string, string> = {
   Design: '설계',
   Main: 'MAIN',
   Gen: 'GEN',
   Verify: 'VERIFY',
+  Video: '영상',
   Gpt: 'gpt',
   Push: '올리기',
   Agent: '일꾼',

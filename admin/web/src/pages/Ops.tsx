@@ -1,7 +1,7 @@
 // ★★★ R147 2부 2-4 · 2-5 — 운영: 공지 · 방 · 서버 · 백업 · 로그(탭 다섯 — 고를 것 5 = 탭 줄)
 import { useState } from 'react';
 import { ApiError, ago, bytes, get, n, post, when } from '../api.js';
-import { Ask, Page, Result, Row, Sec, State, Table, go, usePoll } from '../ui.js';
+import { Ask, Page, Result, Row, Sec, Sheet, State, Table, go, useIsMobile, usePoll } from '../ui.js';
 import { KIND } from './Dashboard.js';
 
 const TABS: [string, string][] = [
@@ -280,6 +280,10 @@ function Server() {
   const [ask, setAsk] = useState(false);
   const [after, setAfter] = useState('0');
   const [wait, setWait] = useState(false);
+  // ★ R151 A — 휴대폰: "다시 켜기" 칸(언제 묶음 단추 + 단추)을 게임 서버 칸 끝 한 줄 "게임 서버 다시 켜기 ›"로 → 누르면 아래 창(R150 B-4 거르기와 같은 Sheet)
+  //   줄 오른쪽 값 = 지금 상태(예약 "공지 후 5분 · hh:mm" · 기다리는 중) · 없으면 비움 · 예약 취소도 창 안으로 · PC · 아이패드 가로는 그대로(기능 · API · 확인 물음 · 권한 같음)
+  const mobile = useIsMobile();
+  const [sheet, setSheet] = useState(false);
   const a = useAct(d.reload);
   const live = d.data?.live;
   const busy = live ? live.online + live.rooms + live.soloActive : 0;
@@ -309,6 +313,39 @@ function Server() {
     setWait(false);
     d.reload();
   };
+  // 휴대폰 창 안에서는 시각만(hh:mm — 예약은 2시간 안) · 날짜까지 쓰면 폴드 접은(344) 에서 [예약 취소]가 줄 끝에서 잘렸다(R151 사진)
+  const planRow = plan && (
+    <Row k="다시 켜기 예약">
+      <b>{mobile ? when(plan.at).slice(11) : when(plan.at)}</b>{' '}
+      <button type="button" className="ghost tiny" onClick={() => void a.run('/api/server/restart/cancel')}>
+        예약 취소
+      </button>
+    </Row>
+  );
+  const restartBox = (
+    <>
+      <div className="qa-row">
+        <span className="qa-label">언제</span>
+        <div className="seg">
+          {[
+            ['0', '지금'],
+            ['5', '공지 후 5분'],
+            ['10', '공지 후 10분'],
+            ['30', '공지 후 30분'],
+          ].map(([v, l]) => (
+            <button key={v} type="button" className={after === v ? 'seg-btn active' : 'seg-btn'} onClick={() => setAfter(v!)}>
+              {l}
+            </button>
+          ))}
+        </div>
+      </div>
+      <button type="button" className="primary tone-danger" disabled={wait} onClick={() => setAsk(true)} data-qa-restart>
+        {wait ? '다시 켜지길 기다리는 중…' : '게임 서버 다시 켜기'}
+      </button>
+      <Result msg={a.msg} />
+    </>
+  );
+  const rowVal = wait ? '다시 켜지길 기다리는 중…' : plan ? `공지 후 ${plan.minutes}분 · ${when(plan.at).slice(11)}` : '';
   // ★ R149 B-1 (R148 gpt 사진 검수 2) — 한 문단처럼 이어진 글 → 항목 ↔ 값 줄(다른 칸과 같은 Row 꼴) · 다시 켜기는 옆 칸(기능 · API 그대로)
   return (
     <div className="qa-detail">
@@ -344,41 +381,30 @@ function Server() {
             )}
           </Row>
         )}
-        {plan && (
-          <Row k="다시 켜기 예약">
-            <b>{when(plan.at)}</b>{' '}
-            <button type="button" className="ghost tiny" onClick={() => void a.run('/api/server/restart/cancel')}>
-              예약 취소
-            </button>
-          </Row>
-        )}
+        {!mobile && planRow}
       </Sec>
-      <section className="qa-sec">
-        <div className="qa-sec-head">
-          <h2>다시 켜기</h2>
+      {/* 따로 상자(거르기 줄과 같은 꼴) — 게임 서버 칸 안에 넣으면 › 때문에 값 세로선이 어긋난다(정렬 A2 14.7px · tmp/r151/a.md) */}
+      {mobile && (
+        <div className="qa-box">
+          <Row k="게임 서버 다시 켜기" onClick={() => setSheet(true)} chev qa="restart">
+            {rowVal}
+          </Row>
         </div>
-        <div className="qa-box pad">
-          <div className="qa-row">
-            <span className="qa-label">언제</span>
-            <div className="seg">
-              {[
-                ['0', '지금'],
-                ['5', '공지 후 5분'],
-                ['10', '공지 후 10분'],
-                ['30', '공지 후 30분'],
-              ].map(([v, l]) => (
-                <button key={v} type="button" className={after === v ? 'seg-btn active' : 'seg-btn'} onClick={() => setAfter(v!)}>
-                  {l}
-                </button>
-              ))}
-            </div>
+      )}
+      {!mobile && (
+        <section className="qa-sec">
+          <div className="qa-sec-head">
+            <h2>다시 켜기</h2>
           </div>
-          <button type="button" className="primary tone-danger" disabled={wait} onClick={() => setAsk(true)} data-qa-restart>
-            {wait ? '다시 켜지길 기다리는 중…' : '게임 서버 다시 켜기'}
-          </button>
-          <Result msg={a.msg} />
-        </div>
-      </section>
+          <div className="qa-box pad">{restartBox}</div>
+        </section>
+      )}
+      {mobile && sheet && (
+        <Sheet title="게임 서버 다시 켜기" onClose={() => setSheet(false)} kind="restart">
+          {planRow && <div className="qa-box">{planRow}</div>}
+          {restartBox}
+        </Sheet>
+      )}
       {ask && (
         <Ask
           title={Number(after) ? `공지를 켜고 ${after}분 뒤 다시 켤까요?` : '게임 서버를 지금 다시 켤까요?'}

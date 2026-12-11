@@ -69,6 +69,7 @@ export const DESKTOP_JOBS = [
   'open Gen',
   'open Verify',
   'open Design',
+  'open Video', // R151 D — 영상 창(이어 하기 없음)
   'open Main resume',
   'open Gen resume',
   'open Verify resume',
@@ -76,6 +77,7 @@ export const DESKTOP_JOBS = [
   'close Gen',
   'close Verify',
   'close Design',
+  'close Video',
 ] as const;
 export type DesktopJobName = (typeof DESKTOP_JOBS)[number];
 export interface DesktopJob {

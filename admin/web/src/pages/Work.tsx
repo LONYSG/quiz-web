@@ -455,12 +455,14 @@ function WinDetail({ w, repo }: { w: Win; repo: WorkData['repo'] }) {
 }
 
 function OpenAsk({ w, onCancel, onOk }: { w: Win; onCancel: () => void; onOk: (job: string) => void }) {
-  const canResume = w.name !== 'Design';
+  const canResume = w.name !== 'Design' && w.name !== 'Video'; // R151 D — 영상 창은 제 기억 · 상태 메모가 정본(고정 이어 하기 글 없음)
   const [resume, setResume] = useState(false);
   const fixed =
     w.name === 'Design'
       ? '고정 명령: 기억 폴더의 현재 상태 메모를 읽고 지금 상황을 표 하나로 말한 뒤 기다림'
-      : `고정 명령: ai-out/briefs/${w.name.toLowerCase()}.md 읽고 진행`;
+      : w.name === 'Video'
+        ? '영상 창: 지난 세션을 이어서 엶(할 말 없이)'
+        : `고정 명령: ai-out/briefs/${w.name.toLowerCase()}.md 읽고 진행`;
   return (
     <Ask
       kind="qa-open"
@@ -619,6 +621,7 @@ const WHO: [string, string][] = [
   ['Main', 'MAIN'],
   ['Gen', 'GEN'],
   ['Verify', 'VERIFY'],
+  ['Video', '영상'],
   ['Gpt', 'gpt'],
 ];
 const WHO_LABEL: Record<string, string> = {
@@ -626,6 +629,7 @@ const WHO_LABEL: Record<string, string> = {
   Main: 'MAIN',
   Gen: 'GEN',
   Verify: 'VERIFY',
+  Video: '영상',
   Gpt: 'gpt',
   Push: '올리기',
   Agent: '일꾼',

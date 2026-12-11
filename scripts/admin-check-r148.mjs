@@ -8,7 +8,7 @@ globalThis.__qaCrypto = __c;
 //   ALIGN_JS  — 정렬 게이트 A(docs/29): A1 줄 안 세로 가운데 · A2 열 세로선 · A7 칸 왼쪽 끝 · A8 상자 밖 잘림
 //   DIM_JS    — 대비: 보이는 글 전부(글자색 ↔ 실제로 칠해진 바탕 · 조상을 올라가며) — 4.5(큰 글 3) 아래 = 실패 · 쓴 색 짝 전부 셈
 // =============================================================================
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 
 const pad = (n) => String(n).padStart(2, '0');
@@ -33,8 +33,8 @@ export function fakeDesk(root, dataDir, variant = 'long') {
     [8, '2부 끝 점검'],
   ].map(([n, name]) => ({ n, name }));
   const hist = (upto) => table.filter((t) => t.n <= upto).map((t) => ({ ...t, at: kst(now - (9 - t.n) * 3600_000) }));
-  const W = ['Design', 'Main', 'Gen', 'Verify'];
-  const rounds = { Design: '-', Main: 'R148', Gen: 'G136', Verify: 'V132' };
+  const W = ['Design', 'Main', 'Gen', 'Verify', 'Video']; // R151 D — 영상 창(다섯째 줄 · 판 없음)
+  const rounds = { Design: '-', Main: 'R148', Gen: 'G136', Verify: 'V132', Video: '-' };
   const ev = [];
   for (let i = 0; i < 200; i += 1) {
     const w = W[i % 4];
@@ -285,7 +285,16 @@ export const SCREENS = [
   ['notice', '/ops/notice', 'auth'],
   ['rooms', '/ops/rooms', 'auth'],
   ['server', '/ops/server', 'auth'],
-  ['server-ask', '/ops/server', 'auth', '게임 서버 다시 켜기'],
+  ['server-ask', '/ops/server', 'auth', 'ask'], // R151 A — 휴대폰은 "게임 서버 다시 켜기 ›" 줄 → 창 → [게임 서버 다시 켜기] → 확인 물음 · PC 는 단추 바로
+  ['server-sheet', '/ops/server', 'auth', 'restartsheet'], // R151 A — 휴대폰 다시 켜기 창(PC 는 누를 것 없음)
+  ['server-plan', '/ops/server', 'auth'], // R151 A — 예약이 걸린 상태(restart-plan.json · 공지 후 5분)
+  ['server-plan-sheet', '/ops/server', 'auth', 'restartsheet'],
+  ['server-down', '/ops/server', 'auth'], // R151 A — 서버 응답 없음(가짜 /api/server 응답)
+  ['server-down-sheet', '/ops/server', 'auth', 'restartsheet'],
+  ['server-long', '/ops/server', 'auth'], // R151 A — 가장 긴 상태: 서비스 둘 안 켜짐(이름 · 상태 글) + 예약 30분 + 가장 긴 버전 글
+  ['server-long-sheet', '/ops/server', 'auth', 'restartsheet'],
+  ['server-sheet-closed', '/ops/server', 'auth', 'restartclose'], // R151 A — 창 열고 [닫기] → 첫 화면 그대로(줄 · 좌표 · 스크롤 0)
+  ['server-sheet-esc', '/ops/server', 'auth', 'restartesc'], // R151 A — 창 열고 Esc
   ['backups', '/ops/backups', 'auth'],
   ['logs', '/ops/logs', 'auth'],
   ['alerts', '/alerts', 'auth'],
@@ -297,7 +306,18 @@ async function act148(c, P, act) {
   if (act === 'win') await P.click('[data-qa-win="Main"]');
   else if (act === 'report') await P.click('[data-qa-report="R147"]');
   else if (act === 'todo') await P.click('[data-qa-todo-more]');
-  else if (act === 'filter') { if (await P.$('.qa-filter-sum button')) await P.click('.qa-filter-sum button'); }
+  else if (act === 'restartclose' || act === 'restartesc') {
+    if (await P.$('[data-qa-row="restart"]')) {
+      await P.click('[data-qa-row="restart"]');
+      await P.waitForTimeout(400);
+      if (act === 'restartesc') await P.keyboard.press('Escape');
+      else await P.click('[data-qa-sheet="restart"] [data-qa-sheet-close]');
+    }
+  } else if (act === 'restartsheet') { if (await P.$('[data-qa-row="restart"]')) await P.click('[data-qa-row="restart"]'); }
+  else if (act === 'ask') {
+    if (await P.$('[data-qa-row="restart"]')) { await P.click('[data-qa-row="restart"]'); await P.waitForTimeout(300); }
+    await P.click('[data-qa-restart]');
+  } else if (act === 'filter') { if (await P.$('.qa-filter-sum button')) await P.click('.qa-filter-sum button'); }
   else if (act === 'open') {
     fakeDesk(c.ROOT, c.dataDir, 'mixed');
     await P.reload();
@@ -323,7 +343,15 @@ const R150_FIRST_JS = `JSON.stringify((() => {
   const firstItem = items[0] ? Math.round(items[0].getBoundingClientRect().top) : null;
   const fullItems = items.filter((e) => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= visBot + 0.5; }).length;
   const filt = document.querySelector('[data-qa-filters]');
-  return { visBot, btn, rowH: rows.length ? [Math.min(...rows), Math.max(...rows)] : null, nItems: items.length, firstItem, fullItems, filtH: filt ? Math.round(filt.getBoundingClientRect().height) : null };
+  // ★ R151 A — 휴대폰 "게임 서버 다시 켜기 ›" 한 줄(있으면) · 그 오른쪽 값 · 창(열렸으면)의 안 스크롤
+  const rowE = document.querySelector('[data-qa-row="restart"]');
+  const row = rowE && rowE.getClientRects().length ? (() => { const r = rowE.getBoundingClientRect(); return { top: Math.round(r.top), bottom: Math.round(r.bottom), fits: r.bottom <= visBot + 0.5, v: (rowE.querySelector('.v')?.textContent ?? '').trim() }; })() : null;
+  const sh = document.querySelector('[data-qa-sheet="restart"] .qa-sheet-body');
+  // [예약 취소]가 제 줄 값 칸(.v — 넘치면 … 로 자르는 칸) 안에 다 보이나(R151 사진: 폴드 접은 344 에서 긴 날짜에 밀려 잘렸다)
+  const cancelE = sh ? [...sh.querySelectorAll('button')].find((b) => b.textContent.includes('예약 취소')) : null;
+  const cancel = cancelE ? (() => { const r = cancelE.getBoundingClientRect(); const v = cancelE.closest('.v') || cancelE.parentElement; const vr = v.getBoundingClientRect(); return { ok: r.width > 0 && r.right <= vr.right + 0.5 && r.left >= vr.left - 0.5 && v.scrollWidth <= v.clientWidth + 1, r: Math.round(r.right), vr: Math.round(vr.right) }; })() : null;
+  const sheet = sh ? { scroll: sh.scrollHeight - sh.clientHeight, top: Math.round(sh.closest('.qa-sheet').getBoundingClientRect().top), bottom: Math.round(sh.closest('.qa-sheet').getBoundingClientRect().bottom), cancel } : null;
+  return { row, sheet, visBot, btn, rowH: rows.length ? [Math.min(...rows), Math.max(...rows)] : null, nItems: items.length, firstItem, fullItems, filtH: filt ? Math.round(filt.getBoundingClientRect().height) : null };
 })())`;
 /** c = { ROOT, dataDir, OUT, SHOTS, ADMIN_PORT, cookie, acc, q, args } */
 export async function shots148(c) {
@@ -348,13 +376,22 @@ export async function shots148(c) {
       for (const [name, url, auth, act] of SCREENS) {
         if (only && !only.some((o) => name === o || name.startsWith(`${o}-`))) continue;
         if (act === 'mobile' && w >= 760) continue;
-        const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: dpr, hasTouch: touch, isMobile: false });
+        const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: dpr, hasTouch: touch, isMobile: false, ...(/^server-(down|long)/.test(name) ? { serviceWorkers: 'block' } : {}) }); // R151: 가짜 응답(route)은 서비스 워커가 낸 요청을 못 본다
         let stuck = false;
         const watch = new Promise((r) => setTimeout(() => { stuck = true; r('stuck'); }, 45_000));
         const one = (async () => {
         const P = await ctx.newPage();
         fakeDesk(c.ROOT, c.dataDir, 'long');
         if (auth) await ctx.addCookies([{ name: 'qa', value: c.cookie, domain: 'localhost', path: '/', httpOnly: true, sameSite: 'Strict' }]);
+        // ★ R151 A — [서버] 세 상태: 예약 걸림(진짜 관리 서버가 읽는 restart-plan.json) · 응답 없음(가짜 /api/server 응답 — 시험 서버 · 실 서버 안 건드림) · 보통
+        const planF = path.join(c.dataDir, 'restart-plan.json');
+        if (name.startsWith('server-plan')) writeFileSync(planF, JSON.stringify({ at: new Date(Date.now() + 5 * 60_000).toISOString(), minutes: 5 }));
+        else rmSync(planF, { force: true });
+        if (name.startsWith('server-long')) {
+          const nowL = Date.now();
+          await P.route('**/api/server', (r) => r.fulfill({ json: { status: { uptimeSec: 352000, release: 'a10a4255-hotfix-longest', releaseAt: new Date(nowL - 86400_000).toISOString(), memTotal: 16e9, memUsed: 15.9e9, diskTotal: 4.8e11, diskUsed: 4.79e11, autoRestarts: 12345, rebootRequired: true, services: { postgresql: 'active', quizdojang: 'activating', cloudflared: 'failed', 'quizdojang-admin': 'inactive' } }, healthy: false, live: { online: 12345, rooms: 999, soloActive: 888 }, lastBackup: null, restartPlan: { at: new Date(nowL + 30 * 60_000).toISOString(), minutes: 30 } } }));
+        }
+        if (name.startsWith('server-down')) await P.route('**/api/server', (r) => r.fulfill({ json: { status: null, healthy: false, live: null, lastBackup: null, restartPlan: null } }));
         await P.goto(`http://localhost:${c.ADMIN_PORT}${url.replace('{acc}', c.acc).replace('{q}', c.q)}`);
         await P.waitForTimeout(1100);
         let actErr = '';
@@ -383,11 +420,22 @@ export async function shots148(c) {
         if (actErr) bad.push(`누르기 실패 ${actErr}`);
         n += 1;
         // ★ R150 B-3 · B-4 — 휴대폰 첫 화면(아래 탭 위까지): [서버] 다시 켜기 단추가 다 보이나 · [계정] 목록 첫 줄 위치 · 다 보이는 줄 수 · 거르기 칸 높이
-        if (w < 760 && (name === 'server' || name === 'accounts')) {
+        if (w < 760 && (name.startsWith('server') || name === 'accounts')) {
           try {
             const f = JSON.parse(await P.evaluate(R150_FIRST_JS));
             (c.r150 ??= []).push([engName, sz, name, f]);
-            // (R150 B-3 은 줄 값만으로 못 닿아 그대로 둠 — 잰 값만 표에 · 걸림으로 세지 않는다 · tmp/r150/b3.md)
+            // ★ R151 A — 휴대폰(폭 760 아래 · 높이 상관없이) [서버] 첫 화면에 다시 켜기(줄이든 단추든)가 다 보여야 한다 · 창이 열렸으면 창 안 스크롤 0 · 창이 보이는 바닥 안
+            if (name.startsWith('server') && !name.endsWith('-ask')) {
+              const ok = (f.row && f.row.fits) || (f.btn && f.btn.fits && !f.row);
+              if (!name.endsWith('-sheet') && !ok) bad.push(`R151 다시 켜기 첫 화면 밖 ${f.row ? f.row.bottom : f.btn ? f.btn.bottom : '-'}>${f.visBot}`);
+              if (name.endsWith('-sheet') && f.row && !f.sheet) bad.push('R151 다시 켜기 창 안 열림');
+              if (/-(closed|esc)$/.test(name) && f.sheet) bad.push('R151 창이 안 닫힘');
+              if (f.sheet && f.sheet.scroll > 0) bad.push(`R151 창 안 스크롤 ${f.sheet.scroll}`);
+              if (f.sheet && /^server-(plan|long)-sheet$/.test(name) && !(f.sheet.cancel && f.sheet.cancel.ok)) bad.push(`R151 [예약 취소] 안 보임 ${f.sheet.cancel ? f.sheet.cancel.r + '>' + f.sheet.cancel.vr : '없음'}`);
+              const planned = name.startsWith('server-plan') || name.startsWith('server-long');
+              if (planned && f.row && !/\d+분 · \d\d:\d\d/.test(f.row.v)) bad.push(`R151 예약 값 없음 "${f.row.v}"`);
+              if (!planned && f.row && f.row.v) bad.push(`R151 예약 없는데 값 "${f.row.v}"`);
+            }
           } catch (e) { bad.push(`R150 첫 화면 재기 실패 ${String(e.message).split(String.fromCharCode(10))[0].slice(0, 50)}`); }
         }
         if (bad.length) fail += 1; // R150: 첫 화면 재기 뒤에 센다(그 걸림도 판정에)
@@ -420,8 +468,8 @@ export async function shots148(c) {
     await Promise.race([browser.close().catch(() => {}), new Promise((r) => setTimeout(r, 10_000))]);
   }
   rows.unshift(`R148 관리 화면(운영판) — 칸 ${n} · 걸림 ${fail} · 잰 글 ${dimN} · 가장 긴 상태(창 넷 도는 중 · 가장 긴 판 이름 · 마지막 말 260자 · 기록 200줄 · 보고 본문 200KB · 할 일 표 = 찬종-확인 00 · 계정 200 · 방 30 · 로그 300자) · 사진 docs/design/r148/look/admin/`, '');
-  const r150 = c.r150?.length ? ['', '## R150 B-3 · B-4 — 휴대폰 첫 화면(아래 탭 위까지)', '| 엔진 | 크기 | 화면 | 보이는 바닥 | 다시 켜기 단추 위/아래(다 보임) | 줄 높이 최소/최대 | 목록 첫 줄 위 | 다 보이는 목록 줄 / 전체 | 거르기 칸 높이 |', '|---|---|---|---|---|---|---|---|---|',
-    ...c.r150.map(([e, z, nm, f]) => `| ${e} | ${z} | ${nm} | ${f.visBot} | ${f.btn ? `${f.btn.top}/${f.btn.bottom}(${f.btn.fits ? '다 보임' : '★ 밖'})` : '-'} | ${f.rowH ? f.rowH.join('/') : '-'} | ${f.firstItem ?? '-'} | ${f.fullItems} / ${f.nItems} | ${f.filtH ?? '-'} |`)] : [];
+  const r150 = c.r150?.length ? ['', '## R150 B-3 · B-4 — 휴대폰 첫 화면(아래 탭 위까지)', '| 엔진 | 크기 | 화면 | 보이는 바닥 | R151 다시 켜기 줄 위/아래(다 보임) · 값 | R151 창 위/아래 · 안 스크롤 | 다시 켜기 단추 위/아래(다 보임) | 줄 높이 최소/최대 | 목록 첫 줄 위 | 다 보이는 목록 줄 / 전체 | 거르기 칸 높이 |', '|---|---|---|---|---|---|---|---|---|---|---|',
+    ...c.r150.map(([e, z, nm, f]) => `| ${e} | ${z} | ${nm} | ${f.visBot} | ${f.row ? `${f.row.top}/${f.row.bottom}(${f.row.fits ? '다 보임' : '★ 밖'}) · "${f.row.v}"` : '-'} | ${f.sheet ? `${f.sheet.top}/${f.sheet.bottom} · ${f.sheet.scroll}` : '-'} | ${f.btn ? `${f.btn.top}/${f.btn.bottom}(${f.btn.fits ? '다 보임' : '★ 밖'})` : '-'} | ${f.rowH ? f.rowH.join('/') : '-'} | ${f.firstItem ?? '-'} | ${f.fullItems} / ${f.nItems} | ${f.filtH ?? '-'} |`)] : [];
   const pr = [...r150, '', '## 쓴 색 짝(글자 / 바탕) — 가장 낮은 대비', '| 글자 / 바탕 | 가장 낮은 대비 | 기준 | 예 | 처음 본 곳 |', '|---|---|---|---|---|', ...[...pairs.entries()].sort((a, b) => a[1][0] - b[1][0]).map(([k, [v, need, ex, where]]) => `| ${k} | ${v.toFixed(2)} | ${need} | ${String(ex).replace(/\|/g, '/')} | ${where} |`)];
   const out = path.join(c.OUT, `admin-shots${only ? '-' + only.join('_') : ''}${onlySize ? '-' + onlySize.join('_') : ''}${onlyEng ? '-' + onlyEng : ''}.md`);
   writeFileSync(out, rows.concat(pr).join('\n') + '\n');

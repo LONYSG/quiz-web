@@ -145,12 +145,18 @@ describe('데스크탑 끌어가기 — 받는 쪽', () => {
     expect(r.problem).toBeNull();
     expect(r.out).toEqual([{ id: 'k', name: 'open Main' }]);
   });
-  it('할 일 이름은 열셋뿐(R148 — 설계 창 · 이어 하기) · 일꾼(desktop-agent.ps1)과 같은 목록', () => {
-    const want = ['close Design', 'close Gen', 'close Main', 'close Verify', 'open Design', 'open Gen', 'open Gen resume', 'open Main', 'open Main resume', 'open Verify', 'open Verify resume', 'restart', 'shutdown'];
+  it('할 일 이름은 열다섯뿐(R148 — 설계 창 · 이어 하기 · R151 D 영상 창 열기 · 닫기) · 일꾼(desktop-agent.ps1)과 같은 목록', () => {
+    const want = ['close Design', 'close Gen', 'close Main', 'close Verify', 'close Video', 'open Design', 'open Gen', 'open Gen resume', 'open Main', 'open Main resume', 'open Verify', 'open Verify resume', 'open Video', 'restart', 'shutdown'];
     expect([...DESKTOP_JOBS].sort()).toEqual(want);
     // 일꾼 쪽 목록은 PowerShell 이 만든다 — 같은 규칙(네 창 open/close · 셋 resume · 전원 둘)인지 글자로 본다
     const ps = readFileSync(path.join(__dirname, '..', '..', 'scripts', 'desktop-agent.ps1'), 'utf8');
-    expect(ps).toContain("$ALL = @('Main', 'Gen', 'Verify', 'Design')");
+    expect(ps).toContain("$ALL = @('Main', 'Gen', 'Verify', 'Design', 'Video')");
+    // R151 D — [작업] 창 줄에 영상 창이 다른 창과 같은 꼴로(이름 · 상태 낱말) · 떠 있으면 도는 중(훅 줄 없음) · 지킴이 한도 줄이면 사용량 한도
+    const vw = windowsOf({ windows: [{ name: 'Video', alive: true, since: '2026-12-11T10:00:00Z' }], events: ['2026-12-11T19:00:00 [Video] 시작 · 띄우개 · --continue · 할 말: (--continue)'] }, null);
+    expect(vw.map((w) => w.label)).toEqual(['설계', 'MAIN', 'GEN', 'VERIFY', '영상']);
+    expect(vw[4]!.state).toBe('running');
+    const vl = windowsOf({ windows: [{ name: 'Video', alive: true }], events: ['2026-12-11T19:30:00 [Video] limit-watch: usage limit - waiting - next check 20:02'] }, null);
+    expect(vl[4]!.state).toBe('limit');
     expect(ps).toContain("$KNOWN = @('shutdown', 'restart') + ($ALL | ForEach-Object { \"open $_\" }) + ($ALL | ForEach-Object { \"close $_\" }) + (@('Main', 'Gen', 'Verify') | ForEach-Object { \"open $_ resume\" })");
   });
   it('작업 상태 · 본문(R148): status 와 work 를 한 파일에 · 본문은 따로 · 이름 거름', () => {

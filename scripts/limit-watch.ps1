@@ -21,7 +21,7 @@
 # =============================================================================
 param(
   [switch]$Register, [switch]$DryRun,
-  [string[]]$Windows = @('Main', 'Gen', 'Verify', 'Design'),
+  [string[]]$Windows = @('Main', 'Gen', 'Verify', 'Design', 'Video'),   # R151 D: Video = the video window (quiz-video folder, video-wt.bat -> main-remote.ps1 -Window Video)
   [string]$StateDir = '',
   [string]$SessionDir = '',
   [string]$TaskPrefix = 'Quiz',
@@ -37,6 +37,9 @@ $ev = Join-Path $dir 'events.log'
 $log = Join-Path $dir 'limit-watch.log'
 $stFile = Join-Path $dir 'limit-watch-state.json'
 $proj = $(if ($SessionDir) { $SessionDir } else { Join-Path $env:USERPROFILE '.claude\projects\C--work-quiz-web' })
+# R151 D: a window that works in its own folder has its own transcript folder (Video = C:\work\quiz-video -> C--work-quiz-video)
+$OWN = @{ Video = 'C--work-quiz-video' }
+$projOf = { param($w) if ($SessionDir) { $SessionDir } elseif ($OWN.ContainsKey($w)) { Join-Path $env:USERPROFILE ('.claude\projects\' + $OWN[$w]) } else { $proj } }
 $Windows = @($Windows | ForEach-Object { "$_" -split ',' } | Where-Object { $_ })   # -File passes "A,B" as one string
 $LIMIT = '(hit your [^"]{0,24}limit|usage limit|limit reached|limit exceeded|rate.limit|out of extra usage|quota exceeded)'
 $RETRY_MIN = 30   # gap between two restarts of the same window
@@ -74,8 +77,11 @@ function Get-Win([string]$w) {
 # the transcript of the window's CURRENT session:
 #   1) the newest "[W] ... session <8 hex>" line in events.log written after the window started (worker-log.mjs SessionStart hook)
 #   2) else (hook line missing) the newest transcript written since the window started whose agent-name is the window (claude --name W)
+#   3) R151 D: a window with its own folder (Video - no quiz-web hooks there, and `claude --continue` may keep the old session name):
+#      the newest transcript of that folder written since the window started (only that window works there)
 function Get-SessionFile([string]$w, [datetime]$since) {
   $from = $since.AddMinutes(-1)
+  $proj = & $projOf $w
   if (Test-Path $ev) {
     $id = $null
     foreach ($l in (Get-Content $ev -Encoding UTF8 -Tail 4000)) {
@@ -90,6 +96,7 @@ function Get-SessionFile([string]$w, [datetime]$since) {
   foreach ($c in $cands) {
     if (((Read-Tail $c.FullName 1MB) -join "`n").Contains("`"agentName`":`"$w`"")) { return $c }   # written again every turn - the end is enough
   }
+  if ($OWN.ContainsKey($w) -and $cands.Count) { return $cands[0] }
   return $null
 }
 

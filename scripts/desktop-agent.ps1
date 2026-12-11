@@ -1,7 +1,7 @@
 ﻿# =============================================================================
 # ★★★ R147 2부 2-6 · ★ R148 1부 B · C — 데스크탑 일꾼(QuizAgent · 로그인된 화면 세션 · 1분마다) — docs/32 · docs/28
 #   원칙: 서버 PC 는 데스크탑으로 들어가는 열쇠를 갖지 않는다 → 데스크탑이 스스로 알리고 스스로 할 일을 가져간다(끌어가기)
-#   ① 상태(켜진 지 · 램 · 디스크 · WSL DB · 네 창(Main · Gen · Verify · Design) · events.log 끝 200줄)
+#   ① 상태(켜진 지 · 램 · 디스크 · WSL DB · 다섯 창(Main · Gen · Verify · Design · Video — R151 D) · events.log 끝 200줄)
 #      + R148: scripts/agent-collect.mjs 가 모은 것(창별 단계 · 지시서 머리 · 저장소 · 보고 요약 20 · 문항 흐름 · 할 일 · gpt 줄)
 #      + 바뀌었을 때만 본문(보고 20 · 찬종-확인.md)을 서버 PC 로 보낸다
 #   ② 서버 PC 에 쌓인 할 일을 받아 실행하고 결과는 곧바로 한 번 더 보낸다
@@ -45,7 +45,7 @@ if ($Config) { $env:AGENT_COLLECT_CACHE = (Join-Path $wdir 'collect-cache.json')
 # ★ R149 E-2 (V132 0부 §5-4) — -Config(시험)로 불렸거나 시험 창이면 끄기 · 다시 시작은 설정의 dry 값과 상관없이 글자만(시험 설정에 dry 를 빠뜨려도 진짜 shutdown.exe 가 돌지 않게)
 $dry = ([bool]$Config) -or $probe -or [bool]$cfg.dry
 $dryWhy = $(if ($Config -and -not $cfg.dry) { ' · -Config 라 dry 강제' } else { '' })
-$ALL = @('Main', 'Gen', 'Verify', 'Design')
+$ALL = @('Main', 'Gen', 'Verify', 'Design', 'Video')   # R151 D — Video = 영상 창(QuizVideo → video-wt.bat → main-remote.ps1 -Window Video · 이어 하기 없음)
 $KNOWN = @('shutdown', 'restart') + ($ALL | ForEach-Object { "open $_" }) + ($ALL | ForEach-Object { "close $_" }) + (@('Main', 'Gen', 'Verify') | ForEach-Object { "open $_ resume" })
 # "이어 하기"(R148 C-4) — 고정 글(따옴표 · 줄 바꿈 없음 — main-remote.ps1 이 그런 글은 거절한다)
 $RESUME = 'ai-out/briefs/{0}.md 읽고 이어서 진행 — 앞 창이 꺼졌다. 끝난 것은 두고 남은 것만 한다(git log · ai-out 보고 · tmp 기록 · events.log 로 어디까지 했는지 먼저 본다)'
@@ -213,7 +213,7 @@ foreach ($j in $jobs) {
   $name = "$($j.name)"
   if ($KNOWN -notcontains $name) { $done += @{ id = $j.id; ok = 'dropped'; text = '모르는 일 이름 — 버림' }; Log "버림: $name"; Ev 'Agent' "모르는 일 버림: $($name.Substring(0, [Math]::Min(40, $name.Length)))"; continue }
   try {
-    if ($name -match '^open (Main|Gen|Verify|Design)( resume)?$') {
+    if ($name -match '^open (Main|Gen|Verify|Design|Video)( resume)?$') {
       $w = $Matches[1]; $resume = [bool]$Matches[2]
       # 시험(taskPrefix 가 Quiz 가 아님) = 이름만 다른 시험 창(main-remote.ps1 -Probe · state-Probe<창>.json) — 진짜 창 · 할 말 파일을 건드리지 않는다
       $sw = $(if ($probe) { "Probe$w" } else { $w })
@@ -227,7 +227,7 @@ foreach ($j in $jobs) {
         $n = 0
         for ($i = 0; $i -lt 40; $i++) {
           Start-Sleep 1
-          if ($probe) { $n = $(if ((Get-Win $sw).alive) { 1 } else { 0 }) } else { $script:claudeLines = $null; $n = Count-Claude $w }
+          if ($probe) { $n = $(if ((Get-Win $sw).alive) { 1 } else { 0 }) } elseif ($w -eq 'Video') { $n = $(if ((Get-Win 'Video').alive) { 1 } else { 0 }) } else { $script:claudeLines = $null; $n = Count-Claude $w }   # 영상 창은 --continue 라 claude 줄에 --name 이 없다 → 상태 파일로
           if ($n -ge 1) { break }
         }
         $kind = $(if ($probe) { '시험 창' } else { 'claude' })
@@ -235,7 +235,7 @@ foreach ($j in $jobs) {
         $txt = "$prefix$w 띄움$(if ($resume) { '(이어 하기)' }) · 같은 창 $($kind) $($n)개$($warn)"
         $done += @{ id = $j.id; ok = ($n -eq 1); text = $txt }; Ev $w $txt
       }
-    } elseif ($name -match '^close (Main|Gen|Verify|Design)$') {
+    } elseif ($name -match '^close (Main|Gen|Verify|Design|Video)$') {
       $w = $Matches[1]
       $args2 = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', (Join-Path $PSScriptRoot 'main-remote.ps1'), '-Stop', '-Window', $w)
       if ($probe) { $args2 += '-Probe' }

@@ -64,6 +64,7 @@ const WL: Record<string, string> = {
   Gen: 'GEN',
   Verify: 'VERIFY',
   Design: '설계',
+  Video: '영상',
 };
 
 export function Dashboard() {
