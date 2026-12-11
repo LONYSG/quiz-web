@@ -55,7 +55,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PARALLEL = process.argv.includes('--parallel') || process.env.UICHECK_PARALLEL === '1';
 let PAR = null;
 if (PARALLEL) {
-  const pwOnly = process.argv.some((a) => a === '--catalog' || /^--r14[345678]=/.test(a));
+  const pwOnly = process.argv.some((a) => a === '--catalog' || /^--r14[3-9]=/.test(a));
   if (!pwOnly) {
     console.error('[ui-check] --parallel 은 Playwright 길(--catalog · --r143= · --r144= · --r145=)에서만 쓴다 — 옛 크롬 길은 남의 크롬을 끌 수 있다');
     process.exit(1);

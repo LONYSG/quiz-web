@@ -323,11 +323,27 @@ function Server() {
         <Row k="메모리">{st?.memTotal ? `${bytes(st.memUsed ?? 0)} / ${bytes(st.memTotal)}` : '-'}</Row>
         <Row k="디스크">{st?.diskTotal ? `${bytes(st.diskUsed ?? 0)} / ${bytes(st.diskTotal)}` : '-'}</Row>
         <Row k="자동 재시작">{st?.autoRestarts ?? '-'}</Row>
-        {Object.entries(st?.services ?? {}).map(([k, v]) => (
-          <Row key={k} k={<span className="mono">{k}</span>}>
-            {v}
+        {/* 서비스는 한 줄(R149 gpt 사진 검수 — 한 줄씩이면 휴대폰 첫 화면에서 [다시 켜기]가 밀려났다): 모두 active 면 그 낱말 + 개수 · 아니면 안 켜진 것만 이름과 상태 */}
+        {st?.services && Object.keys(st.services).length > 0 && (
+          <Row k="서비스">
+            {Object.values(st.services).every((v) => v === 'active') ? (
+              <>
+                <State k="running">active</State> <span className="dim">· {Object.keys(st.services).length}개</span>
+              </>
+            ) : (
+              <>
+                {Object.entries(st.services)
+                  .filter(([, v]) => v !== 'active')
+                  .map(([k, v]) => (
+                    <b key={k} className="bad">
+                      {k} {v}{' '}
+                    </b>
+                  ))}
+                <span className="dim">· 나머지 active</span>
+              </>
+            )}
           </Row>
-        ))}
+        )}
         {plan && (
           <Row k="다시 켜기 예약">
             <b>{when(plan.at)}</b>{' '}

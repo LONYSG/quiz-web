@@ -997,6 +997,11 @@ button.qa-r:active:not(:disabled) {
   white-space: normal;
   overflow-wrap: anywhere;
   text-align: left;
+  /* 세 줄까지(넘치면 …) — 전체는 바로 아래 본문 첫머리에 글 그대로(R149 gpt 사진 검수: 열 줄로 늘어나 본문까지 멀었다) */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
 }
 :where(.ui-mobile) .qa-sheet-back {
   align-items: flex-end;

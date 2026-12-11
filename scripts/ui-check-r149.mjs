@@ -353,6 +353,52 @@ async function partSongRep(ctx) {
   writeTable(tdir(ROOT), `${T}-songrep${fresh ? '-fresh' : ''}${process.env.R149_SUFFIX ?? ''}.md`, rows);
 }
 
+
+// D 결정적 재현 — 노래 판에서 힌트(초성)가 열리기 전 · 뒤를 크기별로(390 · 360 × 높이 600→720 · 터치 휴대폰 꼴 · 키보드 없음)
+//   가설: 표지 = 40vh(높이에 비례) · 키보드 없는 휴대폰 맞춤은 표지를 못 줄인다(표지 줄이기는 kb-fit 에만) → 힌트가 열려 카드가 커지면 넘친다.
+//   훑기가 느려질 때(전체 훑기 · 넷씩) 390 높이에 닿는 때가 힌트가 열린 뒤가 되어 "전체 훑기에서만" 보였다.
+async function partSongHint(ctx) {
+  const { ROOT, sleep } = ctx;
+  const T = TAG();
+  const rows = ['| 엔진 | 힌트 | 크기 | 화면 스크롤 | 카드 높이 · 표지 | 맞춤 꼴 | 넘친 요소 |', '|---|---|---|---|---|---|---|'];
+  let n = 0, fail = 0;
+  const sizes = [];
+  for (const w of [360, 390]) for (let h = 560; h <= 740; h += 20) sizes.push([w, h]);
+  for (const eng of engines()) {
+    let r = null;
+    try {
+      r = await rig(ctx, { kind: 'quiz', n: 3, engine: eng, env: 'm360', tag: 'sh', chat: 8, nicks: [longNick(), longNick(), longNick()], pNick: longNick() });
+      r.M.emit('lobby.updateSettings', { mode: 'song', questionCount: 5 });
+      await sleep(500);
+      r.M.emit('game.start', {});
+      await r.P.waitFor("document.querySelector('.question-card') !== null", 25000);
+      await r.P.evaluate('window.__songT0 = performance.now()');
+      await sleep(1500);
+      for (const phase of ['닫힘', '열림']) {
+        if (phase === '열림') {
+          const ok = await r.P.waitFor("document.querySelectorAll('.q-hint.open').length > 0", 45000);
+          if (!ok) { rows.push(`| ${eng} | 열림 | 45초 안에 힌트가 안 열림 | | | | |`); continue; }
+          await sleep(600);
+        }
+        for (const [w, h] of sizes) {
+          await r.P.pw.setViewportSize({ width: w, height: h });
+          await sleep(400);
+          const s = JSON.parse(await r.P.evaluate(SONG_STATE_JS));
+          const cov = await r.P.evaluate("(() => { const c = document.querySelector('.question-card .song-cover'); return c ? Math.round(c.getBoundingClientRect().width) : null; })()");
+          n += 1;
+          if (s.pageV > 0 || s.pageH > 0) fail += 1;
+          rows.push(`| ${eng} | ${phase}(${s.hints} · ${s.t}ms) | ${w}×${h} | ${s.pageV}/${s.pageH}${s.pageV > 0 ? ' ★' : ''} | ${s.cardH} · ${cov} | ${s.room.match(/(kb-fit|squeeze2?|fit-[a-z-]+)/g)?.join(' ') ?? '-'} | ${s.over.join(',')} |`);
+          if (s.pageV > 0 && w === 390) await shot(r.P, sdir(ROOT), `songhint-${eng}-${w}x${h}-${phase}`);
+        }
+      }
+    } catch (e) { rows.push(`| ${eng} | 오류 ${String(e.message).split('\n')[0].slice(0, 90)} | | | | | |`); }
+    finally { await r?.close().catch(() => {}); }
+  }
+  rows.unshift(`R149 D 노래 힌트 열림 전 · 뒤 × 크기(${T}) — 칸 ${n} · 화면 스크롤 칸 ${fail}`, '');
+  writeTable(tdir(ROOT), `${T}-songhint${process.env.R149_SUFFIX ?? ''}.md`, rows);
+  console.log(`[r149 songhint] ${T} 칸 ${n} 스크롤 ${fail}`);
+}
+
 export async function r149Flow(ctx, partArg) {
   const parts = partArg.split(',');
   mkdirSync(tdir(ctx.ROOT), { recursive: true });
@@ -362,6 +408,7 @@ export async function r149Flow(ctx, partArg) {
     if (parts.includes('diag7')) await partDiag7(ctx);
     if (parts.includes('qcut')) await partQCut(ctx);
     if (parts.includes('songrep')) await partSongRep(ctx);
+    if (parts.includes('songhint')) await partSongHint(ctx);
   } finally {
     await closeAll();
   }
