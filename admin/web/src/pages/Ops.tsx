@@ -1,5 +1,5 @@
 // ★★★ R147 2부 2-4 · 2-5 — 운영: 공지 · 방 · 서버 · 백업 · 로그(탭 다섯 — 고를 것 5 = 탭 줄)
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import { ApiError, ago, bytes, get, n, post, when } from '../api.js';
 import { Ask, Page, Result, Row, Sec, Seg, Sheet, State, Table, go, useIsMobile, usePoll } from '../ui.js';
 import { KIND } from './Dashboard.js';
@@ -377,12 +377,16 @@ function Server() {
               </>
             ) : (
               <>
+                {/* 두 줄로 갈 때 서비스 하나(이름 + 상태)와 "· 나머지 active" 는 한 덩어리로(R152 gpt 사진 검수 — active 만 다음 줄에 남았다) */}
+                {/* 덩어리 사이 빈칸은 덩어리 밖에(안에 두면 줄을 바꿀 자리가 없어 한 줄 … 이 된다) */}
                 {svcDown.map(([k, v]) => (
-                  <b key={k} className="bad">
-                    {k} {v}{' '}
-                  </b>
+                  <Fragment key={k}>
+                    <b className="bad qa-nobr">
+                      {k} {v}
+                    </b>{' '}
+                  </Fragment>
                 ))}
-                <span className="dim">· 나머지 active</span>
+                <span className="dim qa-nobr">· 나머지 active</span>
               </>
             )}
           </Row>

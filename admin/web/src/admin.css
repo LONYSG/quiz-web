@@ -453,6 +453,9 @@ body {
   -webkit-line-clamp: 2;
   overflow: hidden;
 }
+.qa-r.wrap2 > .v .qa-nobr {
+  white-space: nowrap; /* 낱말 덩어리(서비스 이름 + 상태 · "· 나머지 active")는 가르지 않는다 */
+}
 a.qa-r,
 button.qa-r {
   width: 100%;
