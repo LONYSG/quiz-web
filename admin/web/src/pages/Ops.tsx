@@ -1,7 +1,7 @@
 // ★★★ R147 2부 2-4 · 2-5 — 운영: 공지 · 방 · 서버 · 백업 · 로그(탭 다섯 — 고를 것 5 = 탭 줄)
 import { useState } from 'react';
 import { ApiError, ago, bytes, get, n, post, when } from '../api.js';
-import { Ask, Page, Result, Row, Sec, Sheet, State, Table, go, useIsMobile, usePoll } from '../ui.js';
+import { Ask, Page, Result, Row, Sec, Seg, Sheet, State, Table, go, useIsMobile, usePoll } from '../ui.js';
 import { KIND } from './Dashboard.js';
 
 const TABS: [string, string][] = [
@@ -284,11 +284,15 @@ function Server() {
   //   줄 오른쪽 값 = 지금 상태(예약 "공지 후 5분 · hh:mm" · 기다리는 중) · 없으면 비움 · 예약 취소도 창 안으로 · PC · 아이패드 가로는 그대로(기능 · API · 확인 물음 · 권한 같음)
   const mobile = useIsMobile();
   const [sheet, setSheet] = useState(false);
+  const [svcSheet, setSvcSheet] = useState(false);
   const a = useAct(d.reload);
   const live = d.data?.live;
   const busy = live ? live.online + live.rooms + live.soloActive : 0;
   const st = d.data?.status;
   const plan = d.data?.restartPlan;
+  const svc = st?.services && Object.keys(st.services).length > 0 ? st.services : null;
+  const svcN = svc ? Object.keys(svc).length : 0;
+  const svcDown = svc ? Object.entries(svc).filter(([, v]) => v !== 'active') : [];
   const restart = async () => {
     setAsk(false);
     const ok = await a.run('/api/server/restart', {
@@ -326,7 +330,8 @@ function Server() {
     <>
       <div className="qa-row">
         <span className="qa-label">언제</span>
-        <div className="seg">
+        {/* ★ R152 D-1 — 폴드 접은(344)에서 넷이 3 + 1 로 감겼다 → 한 줄에 안 들어가면 2 × 2(Seg) */}
+        <Seg label="언제">
           {[
             ['0', '지금'],
             ['5', '공지 후 5분'],
@@ -337,7 +342,7 @@ function Server() {
               {l}
             </button>
           ))}
-        </div>
+        </Seg>
       </div>
       <button type="button" className="primary tone-danger" disabled={wait} onClick={() => setAsk(true)} data-qa-restart>
         {wait ? '다시 켜지길 기다리는 중…' : '게임 서버 다시 켜기'}
@@ -346,6 +351,8 @@ function Server() {
     </>
   );
   const rowVal = wait ? '다시 켜지길 기다리는 중…' : plan ? `공지 후 ${plan.minutes}분 · ${when(plan.at).slice(11)}` : '';
+  // ★ R152 D-2 — 실제로 올 수 있는 가장 긴 값(tmp/r152/admin-before server-real): 버전(git 8자 + 날짜) · 지금(세 자리 수 셋)은 안 잘림 → 그대로(가짜 값에서만 잘림) ·
+  //   서비스(둘 deactivating)는 모든 크기에서 잘림 → PC 두 줄까지 · 휴대폰 한 줄 + 창
   // ★ R149 B-1 (R148 gpt 사진 검수 2) — 한 문단처럼 이어진 글 → 항목 ↔ 값 줄(다른 칸과 같은 Row 꼴) · 다시 켜기는 옆 칸(기능 · API 그대로)
   return (
     <div className="qa-detail">
@@ -360,22 +367,21 @@ function Server() {
         <Row k="메모리">{st?.memTotal ? `${bytes(st.memUsed ?? 0)} / ${bytes(st.memTotal)}` : '-'}</Row>
         <Row k="디스크">{st?.diskTotal ? `${bytes(st.diskUsed ?? 0)} / ${bytes(st.diskTotal)}` : '-'}</Row>
         <Row k="자동 재시작">{st?.autoRestarts ?? '-'}</Row>
-        {/* 서비스는 한 줄(R149 gpt 사진 검수 — 한 줄씩이면 휴대폰 첫 화면에서 [다시 켜기]가 밀려났다): 모두 active 면 그 낱말 + 개수 · 아니면 안 켜진 것만 이름과 상태 */}
-        {st?.services && Object.keys(st.services).length > 0 && (
-          <Row k="서비스">
-            {Object.values(st.services).every((v) => v === 'active') ? (
+        {/* 서비스는 한 줄(R149 gpt 사진 검수 — 한 줄씩이면 휴대폰 첫 화면에서 [다시 켜기]가 밀려났다): 모두 active 면 그 낱말 + 개수 · 아니면 안 켜진 것만 이름과 상태
+            ★ R152 D-2 — PC · 아이패드 가로: 두 줄까지(wrap) · 휴대폰: 아래 "한 줄 + 창" 상자로(실제로 올 수 있는 가장 긴 줄은 휴대폰에서 세 줄 — 두 줄로도 잘리고 SE 첫 화면에서 [다시 켜기] 줄을 14px 밀어냈다) */}
+        {svc && !mobile && (
+          <Row k="서비스" wrap>
+            {svcDown.length === 0 ? (
               <>
-                <State k="running">active</State> <span className="dim">· {Object.keys(st.services).length}개</span>
+                <State k="running">active</State> <span className="dim">· {svcN}개</span>
               </>
             ) : (
               <>
-                {Object.entries(st.services)
-                  .filter(([, v]) => v !== 'active')
-                  .map(([k, v]) => (
-                    <b key={k} className="bad">
-                      {k} {v}{' '}
-                    </b>
-                  ))}
+                {svcDown.map(([k, v]) => (
+                  <b key={k} className="bad">
+                    {k} {v}{' '}
+                  </b>
+                ))}
                 <span className="dim">· 나머지 active</span>
               </>
             )}
@@ -384,8 +390,20 @@ function Server() {
         {!mobile && planRow}
       </Sec>
       {/* 따로 상자(거르기 줄과 같은 꼴) — 게임 서버 칸 안에 넣으면 › 때문에 값 세로선이 어긋난다(정렬 A2 14.7px · tmp/r151/a.md) */}
+      {/* ★ R152 D-2 — 휴대폰 서비스 줄도 이 상자로(› 줄끼리 — 값 세로선 같음): 요약 한 줄(모두 active · 개수 / 안 켜진 수) → 누르면 서비스마다 한 줄씩 창 */}
       {mobile && (
         <div className="qa-box">
+          {svc && (
+            <Row k="서비스" onClick={() => setSvcSheet(true)} chev qa="services">
+              {svcDown.length === 0 ? (
+                <>
+                  <State k="running">active</State> <span className="dim">· {svcN}개</span>
+                </>
+              ) : (
+                <State k="off">{svcDown.length}개 안 켜짐</State>
+              )}
+            </Row>
+          )}
           <Row k="게임 서버 다시 켜기" onClick={() => setSheet(true)} chev qa="restart">
             {rowVal}
           </Row>
@@ -398,6 +416,17 @@ function Server() {
           </div>
           <div className="qa-box pad">{restartBox}</div>
         </section>
+      )}
+      {mobile && svcSheet && svc && (
+        <Sheet title="서비스" onClose={() => setSvcSheet(false)} kind="services">
+          <div className="qa-box">
+            {Object.entries(svc).map(([k, v]) => (
+              <Row key={k} k={k}>
+                <State k={v === 'active' ? 'running' : 'off'}>{v}</State>
+              </Row>
+            ))}
+          </div>
+        </Sheet>
       )}
       {mobile && sheet && (
         <Sheet title="게임 서버 다시 켜기" onClose={() => setSheet(false)} kind="restart">

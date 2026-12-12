@@ -4,14 +4,14 @@
    관리 페이지만의 개성 = 배치와 밀도: 카드 대신 줄 · 구분선 · 작은 굵은 흐린 칸 제목 · 숫자는 고정폭 · 상태 = 색 + 글자.
    테마는 밝은 파스텔 하나뿐(밤 · 사무실 없음).
    새 색 없음 — 흰 · 크림 · surface-2 바탕 위 글자색 넷만 같은 색상(H) · 채도로 밝기를 낮춘 "글자용 진한 값"(R144 방식 · docs/31 2-4):
-     --qa-ok-ink #107a49(--ok #18b26b 2.76 → 5.38) · --qa-bad-ink #d40f36(--bad 4.29 on accent-soft → 4.53) ·
+     --qa-ok-ink = --ok(R152 A 에서 게임 --ok 가 #107848 로 진해져 하나로 · 옛 #107a49) · --qa-bad-ink #d40f36(--bad 4.29 on accent-soft → 4.53) ·
      --qa-warn-ink #9b5a00(--warn 4.27 → 4.61) · --qa-accent-ink #6238ff(--accent 4.32 on accent-soft → 5.04)
    화면 전체 스크롤 0 — 틀(머리 줄 · 요약 띠 · 아래 탭)은 화면에 붙고 **내용 칸(.qa-main)만** 세로로 칸 안 스크롤(기록 · 표 — docs/32).
    가로 스크롤은 어디서도 0 — 넓은 표는 자리가 모자라면 줄 카드로 쌓는다(ui.tsx Table 이 잰다).
    ============================================================================= */
 :root,
 [data-theme] {
-  --qa-ok-ink: #107a49;
+  --qa-ok-ink: var(--ok); /* ★ R152 A — 게임 파스텔 --ok 가 같은 길로 #107848(L 26.8%)이 되어 따로 둔 #107a49(L 27.1%)와 사실상 같은 색 → 하나로(흰 5.52 · 크림 5.24 · surface-2 5.05 · accent-soft 4.67 · ok-soft 4.98) */
   --qa-bad-ink: #d40f36;
   --qa-warn-ink: #9b5a00;
   --qa-accent-ink: #6238ff;
@@ -442,6 +442,16 @@ body {
 }
 .qa-r > .v b {
   font-weight: 800;
+}
+/* ★ R152 D-2 — 값이 길 수 있는 줄(Row wrap — 서버 칸 버전 · 지금 · 서비스): 두 줄까지 · 넘치면 … · 이름 왼쪽 · 값 오른쪽 그대로(줄 세로 가운데 — 정렬 A1)
+   실제로 올 수 있는 가장 긴 서비스 줄(postgresql · quizdojang 둘 deactivating)이 모든 크기에서 한 줄 … 로 잘렸다(tmp/r152/admin-before) */
+.qa-r.wrap2 > .v {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
 }
 a.qa-r,
 button.qa-r {
@@ -1155,6 +1165,14 @@ select,
 }
 .seg-btn.active {
   background: var(--accent);
+}
+/* ★ R152 D-1 — 묶음 단추가 한 줄에 안 들어가면(Seg 가 잼) 같은 폭 칸 둘씩(넷이면 2 × 2) · 3 + 1 감김 없음.
+   단추 꼴(높이 · 글자 · 고른 것 색)은 그대로 · 두 줄 묶음의 둥글기는 작은 둥글기(게임 화면 .seg.bgm-pick 과 같은 길 — 알약 둥글기는 두 줄 상자에서 모서리 단추를 깎는다) */
+.seg.grid2 {
+  flex: 1 1 100%; /* 칸 꼴은 본래 폭이 줄어 "언제" 이름 옆으로 올라붙었다(사진) → 펼친 꼴처럼 제 줄 전체 */
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-radius: var(--radius-sm);
 }
 
 /* ── 표(머리 줄 · 줄 구분선) — 자리가 모자라면 줄 카드로 쌓는다(.stack · ui.tsx 가 잼) ── */

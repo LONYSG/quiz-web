@@ -266,8 +266,8 @@ export function Sec({
   );
 }
 
-/** 이름 · 값 한 줄 */
-export function Row({ k, children, to, onClick, chev, qa }: { k: ReactNode; children?: ReactNode; to?: string; onClick?: () => void; chev?: boolean; qa?: string }) {
+/** 이름 · 값 한 줄 · ★ R152 D-2 wrap = 값이 길면 두 줄까지(넘치면 …) — 실제로 올 수 있는 가장 긴 값이 한 줄에 안 들어가는 줄만(서버 칸 버전 · 지금 · 서비스) */
+export function Row({ k, children, to, onClick, chev, qa, wrap }: { k: ReactNode; children?: ReactNode; to?: string; onClick?: () => void; chev?: boolean; qa?: string; wrap?: boolean }) {
   const inner = (
     <>
       <span className="k">{k}</span>
@@ -291,7 +291,43 @@ export function Row({ k, children, to, onClick, chev, qa }: { k: ReactNode; chil
         {inner}
       </button>
     );
-  return <div className="qa-r">{inner}</div>;
+  return <div className={wrap ? 'qa-r wrap2' : 'qa-r'}>{inner}</div>;
+}
+
+/** 묶음 단추(.seg) — ★ R152 D-1(R151 gpt 사진 검수 4): 한 줄에 안 들어가면 같은 폭 칸 둘씩(.seg.grid2 — 넷이면 2 × 2) · 3 + 1 처럼 감기지 않게
+ *  잰 값: 펼친 꼴에서 첫 단추와 끝 단추의 윗변이 다르면(감김) 그때 상자 폭을 기억하고 칸 꼴로 · 상자가 그보다 넓어지면 다시 펴 본다(ResizeObserver — Table 과 같은 길)
+ *  단추 수가 홀수면 칸 꼴로 바꾸지 않는다(2 × 2 가 안 됨) */
+export function Seg({ children, label }: { children: ReactNode; label?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const wrapW = useRef(0);
+  const [grid, setGrid] = useState(false);
+  const [, setTick] = useState(0);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const bs = el.querySelectorAll<HTMLElement>(':scope > .seg-btn');
+    if (!grid) {
+      if (bs.length < 4 || bs.length % 2 !== 0) return;
+      const a = bs[0]!.getBoundingClientRect();
+      const b = bs[bs.length - 1]!.getBoundingClientRect();
+      if (b.top > a.top + 2) {
+        wrapW.current = el.clientWidth;
+        setGrid(true);
+      }
+    } else if (el.clientWidth > wrapW.current + 1) setGrid(false);
+  });
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof ResizeObserver === 'undefined') return undefined;
+    const ro = new ResizeObserver(() => setTick((x) => x + 1));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <div ref={ref} className={grid ? 'seg grid2' : 'seg'} data-qa-seg={grid ? 'grid' : 'line'} role="group" aria-label={label}>
+      {children}
+    </div>
+  );
 }
 
 /** 상태 낱말 — 점(색) + 글자(색만으로 가르지 않는다) */

@@ -293,6 +293,10 @@ export const SCREENS = [
   ['server-down-sheet', '/ops/server', 'auth', 'restartsheet'],
   ['server-long', '/ops/server', 'auth'], // R151 A — 가장 긴 상태: 서비스 둘 안 켜짐(이름 · 상태 글) + 예약 30분 + 가장 긴 버전 글
   ['server-long-sheet', '/ops/server', 'auth', 'restartsheet'],
+  ['server-real', '/ops/server', 'auth'], // R152 D-2 — 실제로 올 수 있는 가장 긴 값(버전 8자 + 날짜 · 접속/방/혼자 하기 세 자리 · 서비스 둘 deactivating + 예약 30분)
+  ['server-real-sheet', '/ops/server', 'auth', 'restartsheet'],
+  ['server-svc', '/ops/server', 'auth', 'svcsheet'], // R152 D-2 — 휴대폰 서비스 줄 → 창(서비스마다 한 줄 · 모두 active)
+  ['server-real-svc', '/ops/server', 'auth', 'svcsheet'], // R152 D-2 — 실제 가장 긴 값에서 서비스 창
   ['server-sheet-closed', '/ops/server', 'auth', 'restartclose'], // R151 A — 창 열고 [닫기] → 첫 화면 그대로(줄 · 좌표 · 스크롤 0)
   ['server-sheet-esc', '/ops/server', 'auth', 'restartesc'], // R151 A — 창 열고 Esc
   ['backups', '/ops/backups', 'auth'],
@@ -313,6 +317,7 @@ async function act148(c, P, act) {
       if (act === 'restartesc') await P.keyboard.press('Escape');
       else await P.click('[data-qa-sheet="restart"] [data-qa-sheet-close]');
     }
+  } else if (act === 'svcsheet') { if (await P.$('[data-qa-row="services"]')) await P.click('[data-qa-row="services"]'); // R152 D-2
   } else if (act === 'restartsheet') { if (await P.$('[data-qa-row="restart"]')) await P.click('[data-qa-row="restart"]'); }
   else if (act === 'ask') {
     if (await P.$('[data-qa-row="restart"]')) { await P.click('[data-qa-row="restart"]'); await P.waitForTimeout(300); }
@@ -353,6 +358,36 @@ const R150_FIRST_JS = `JSON.stringify((() => {
   const sheet = sh ? { scroll: sh.scrollHeight - sh.clientHeight, top: Math.round(sh.closest('.qa-sheet').getBoundingClientRect().top), bottom: Math.round(sh.closest('.qa-sheet').getBoundingClientRect().bottom), cancel } : null;
   return { row, sheet, visBot, btn, rowH: rows.length ? [Math.min(...rows), Math.max(...rows)] : null, nItems: items.length, firstItem, fullItems, filtH: filt ? Math.round(filt.getBoundingClientRect().height) : null };
 })())`;
+// ★★★ R152 D — "언제" 묶음(공지 후 5분이 든 .seg): 줄마다 단추 수 · 폭 → 한 줄(4) 또는 2 × 2(줄마다 둘 · 같은 폭 ±1 · 두 칸이 묶음 폭을 반씩) · 3 + 1 같은 꼴은 걸림
+//   서버 칸 값(.qa-detail .qa-r > .v): … 로 잘림(scrollWidth > clientWidth) · 줄 수(높이 ÷ 줄 높이)
+const R152_JS = `JSON.stringify((() => {
+  const segE = [...document.querySelectorAll('.seg')].find((s) => s.getClientRects().length && s.textContent.includes('공지 후 5분'));
+  let seg = null;
+  if (segE) {
+    const bs = [...segE.querySelectorAll('.seg-btn')].map((b) => b.getBoundingClientRect());
+    const rows = []; for (const r of bs) { const row = rows.find((x) => Math.abs(x.top - r.top) < 4); if (row) row.w.push(r.width); else rows.push({ top: r.top, w: [r.width] }); }
+    const layout = rows.map((x) => x.w.length).join('+');
+    const flat = rows.length === 1;
+    const grid = rows.length === 2 && rows.every((x) => x.w.length === 2) && Math.max(...bs.map((r) => r.width)) - Math.min(...bs.map((r) => r.width)) <= 1;
+    const sr = segE.getBoundingClientRect();
+    const inside = bs.every((r) => r.left >= sr.left - 0.5 && r.right <= sr.right + 0.5);
+    const cut = [...segE.querySelectorAll('.seg-btn')].some((b) => b.scrollWidth > b.clientWidth + 1);
+    // 칸 꼴(2 × 2)이면 펼친 꼴처럼 제 줄 전체 폭(부모 줄 안쪽 폭) · 이름("언제") 옆에 붙지 않음 — R152 사진으로 찾음
+    const pr = segE.parentElement.getBoundingClientRect(); const lab = segE.parentElement.querySelector('.qa-label');
+    const narrow = rows.length === 2 && (sr.width < pr.width - 1 || (lab && Math.abs(lab.getBoundingClientRect().top - sr.top) < 8));
+    seg = { layout, w: bs.map((r) => Math.round(r.width * 10) / 10).join('/'), segW: Math.round(sr.width), ok: (flat || grid) && inside && !cut && !narrow, why: [!(flat || grid) ? '한 줄도 2×2 도 아님' : '', !inside ? '묶음 밖' : '', cut ? '단추 글 잘림' : '', narrow ? '칸 꼴이 줄 폭보다 좁음/이름 옆 ' + Math.round(sr.width) + '<' + Math.round(pr.width) : ''].filter(Boolean).join(' ') };
+  }
+  const vs = [...document.querySelectorAll('.qa-detail .qa-r > .v, .qa-sheet .qa-r > .v')].filter((v) => v.getClientRects().length);
+  const kOf = (v) => (v.parentElement.querySelector('.k')?.textContent ?? '').trim();
+  // 글 줄 수 = 값 칸 안 글(단추 · 그림 빼고)의 줄 상자 윗변 가짓수 — 높이 ÷ 줄 높이는 [예약 취소] 단추(44px)가 든 줄을 두 줄로 셌다
+  const lines = (v) => { const tops = []; const w = document.createTreeWalker(v, NodeFilter.SHOW_TEXT); for (let t = w.nextNode(); t; t = w.nextNode()) { if (!t.textContent.trim() || t.parentElement.closest('button')) continue; const rg = document.createRange(); rg.selectNodeContents(t); for (const r of rg.getClientRects()) if (r.width > 0 && !tops.some((x) => Math.abs(x - r.top) < 6)) tops.push(r.top); } return tops.length; };
+  const trunc = vs.filter((v) => v.scrollWidth > v.clientWidth + 1 || v.scrollHeight > v.clientHeight + 1).map(kOf);
+  const multi = vs.filter((v) => lines(v) >= 2).map((v) => kOf(v) + ' ' + lines(v));
+  const over = vs.filter((v) => lines(v) >= 3).map((v) => kOf(v) + ' ' + lines(v));
+  const svcS = document.querySelector('[data-qa-sheet="services"] .qa-sheet-body');
+  const svc = svcS ? { scroll: svcS.scrollHeight - svcS.clientHeight, rows: svcS.querySelectorAll('.qa-r').length } : null;
+  return { seg, trunc, multi, over, svc };
+})())`;
 /** c = { ROOT, dataDir, OUT, SHOTS, ADMIN_PORT, cookie, acc, q, args } */
 export async function shots148(c) {
   const { chromium, webkit } = await import('playwright');
@@ -376,7 +411,7 @@ export async function shots148(c) {
       for (const [name, url, auth, act] of SCREENS) {
         if (only && !only.some((o) => name === o || name.startsWith(`${o}-`))) continue;
         if (act === 'mobile' && w >= 760) continue;
-        const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: dpr, hasTouch: touch, isMobile: false, ...(/^server-(down|long)/.test(name) ? { serviceWorkers: 'block' } : {}) }); // R151: 가짜 응답(route)은 서비스 워커가 낸 요청을 못 본다
+        const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: dpr, hasTouch: touch, isMobile: false, ...(/^server-(down|long|real|svc)/.test(name) ? { serviceWorkers: 'block' } : {}) }); // R151: 가짜 응답(route)은 서비스 워커가 낸 요청을 못 본다
         let stuck = false;
         const watch = new Promise((r) => setTimeout(() => { stuck = true; r('stuck'); }, 45_000));
         const one = (async () => {
@@ -390,6 +425,15 @@ export async function shots148(c) {
         if (name.startsWith('server-long')) {
           const nowL = Date.now();
           await P.route('**/api/server', (r) => r.fulfill({ json: { status: { uptimeSec: 352000, release: 'a10a4255-hotfix-longest', releaseAt: new Date(nowL - 86400_000).toISOString(), memTotal: 16e9, memUsed: 15.9e9, diskTotal: 4.8e11, diskUsed: 4.79e11, autoRestarts: 12345, rebootRequired: true, services: { postgresql: 'active', quizdojang: 'activating', cloudflared: 'failed', 'quizdojang-admin': 'inactive' } }, healthy: false, live: { online: 12345, rooms: 999, soloActive: 888 }, lastBackup: null, restartPlan: { at: new Date(nowL + 30 * 60_000).toISOString(), minutes: 30 } } }));
+        }
+        if (name === 'server-svc') { // R152 D-2 — 보통 상태(서비스 넷 active · 응답 함) — 시험 서버에는 도우미가 없어 서비스 줄이 안 나온다
+          await P.route('**/api/server', (r) => r.fulfill({ json: { status: { uptimeSec: 3600, release: '054b67c8', releaseAt: new Date(Date.now() - 3600_000).toISOString(), memTotal: 16e9, memUsed: 3e9, diskTotal: 4.8e11, diskUsed: 9e10, autoRestarts: 0, rebootRequired: false, services: { postgresql: 'active', quizdojang: 'active', cloudflared: 'active', 'quizdojang-admin': 'active' } }, healthy: true, live: { online: 3, rooms: 1, soloActive: 0 }, lastBackup: null, restartPlan: null } }));
+        }
+        if (name.startsWith('server-real')) {
+          // ★ R152 D-2 — 실제 값의 가장 긴 꼴: 버전 = 04-release.sh 의 git 8자 · 날짜(stat 시각) · 지금 = 세 자리 수 셋 · 서비스 = 관리 페이지가 열려 있으면 관리(quizdojang-admin) · 터널(cloudflared)은 active —
+          //   안 켜질 수 있는 둘(postgresql · quizdojang)이 가장 긴 상태 낱말(deactivating)일 때
+          const nowR = Date.now();
+          await P.route('**/api/server', (r) => r.fulfill({ json: { status: { uptimeSec: 352000, release: '054b67c8', releaseAt: new Date(nowR - 86400_000).toISOString(), memTotal: 16e9, memUsed: 15.9e9, diskTotal: 4.8e11, diskUsed: 4.79e11, autoRestarts: 999, rebootRequired: true, services: { postgresql: 'deactivating', quizdojang: 'deactivating', cloudflared: 'active', 'quizdojang-admin': 'active' } }, healthy: false, live: { online: 999, rooms: 999, soloActive: 999 }, lastBackup: null, restartPlan: { at: new Date(nowR + 30 * 60_000).toISOString(), minutes: 30 } } }));
         }
         if (name.startsWith('server-down')) await P.route('**/api/server', (r) => r.fulfill({ json: { status: null, healthy: false, live: null, lastBackup: null, restartPlan: null } }));
         await P.goto(`http://localhost:${c.ADMIN_PORT}${url.replace('{acc}', c.acc).replace('{q}', c.q)}`);
@@ -431,12 +475,29 @@ export async function shots148(c) {
               if (name.endsWith('-sheet') && f.row && !f.sheet) bad.push('R151 다시 켜기 창 안 열림');
               if (/-(closed|esc)$/.test(name) && f.sheet) bad.push('R151 창이 안 닫힘');
               if (f.sheet && f.sheet.scroll > 0) bad.push(`R151 창 안 스크롤 ${f.sheet.scroll}`);
-              if (f.sheet && /^server-(plan|long)-sheet$/.test(name) && !(f.sheet.cancel && f.sheet.cancel.ok)) bad.push(`R151 [예약 취소] 안 보임 ${f.sheet.cancel ? f.sheet.cancel.r + '>' + f.sheet.cancel.vr : '없음'}`);
-              const planned = name.startsWith('server-plan') || name.startsWith('server-long');
+              if (f.sheet && /^server-(plan|long|real)-sheet$/.test(name) && !(f.sheet.cancel && f.sheet.cancel.ok)) bad.push(`R151 [예약 취소] 안 보임 ${f.sheet.cancel ? f.sheet.cancel.r + '>' + f.sheet.cancel.vr : '없음'}`);
+              const planned = name.startsWith('server-plan') || name.startsWith('server-long') || name.startsWith('server-real');
               if (planned && f.row && !/\d+분 · \d\d:\d\d/.test(f.row.v)) bad.push(`R151 예약 값 없음 "${f.row.v}"`);
               if (!planned && f.row && f.row.v) bad.push(`R151 예약 없는데 값 "${f.row.v}"`);
             }
           } catch (e) { bad.push(`R150 첫 화면 재기 실패 ${String(e.message).split(String.fromCharCode(10))[0].slice(0, 50)}`); }
+        }
+        // ★ R152 D-1 같은 부품 — 모든 화면의 보이는 묶음 단추(.seg): 감겼으면 줄마다 단추 수가 같아야(3 + 1 같은 꼴 = 걸림)
+        try {
+          const sg = JSON.parse(await P.evaluate(`JSON.stringify([...document.querySelectorAll('.seg')].filter((s) => s.getClientRects().length).map((s) => { const rows = []; for (const b of s.querySelectorAll('.seg-btn')) { const t = b.getBoundingClientRect().top; const r = rows.find((x) => Math.abs(x.t - t) < 4); if (r) r.n++; else rows.push({ t, n: 1 }); } return rows.map((r) => r.n).join('+'); }).filter((l) => new Set(l.split('+')).size > 1))`));
+          if (sg.length) bad.push(`R152 묶음 단추 감김 ${sg.join(',')}`);
+        } catch {}
+        // ★★★ R152 D — [서버] 다시 켜기 "언제" 묶음 단추 꼴(한 줄 넷 · 아니면 2 × 2 같은 폭 — 3 + 1 은 걸림) · 서버 칸 값이 … 로 잘리는지(실제 가장 긴 값에서는 걸림 · 가짜 값은 셈만)
+        if (name.startsWith('server')) {
+          try {
+            const g = JSON.parse(await P.evaluate(R152_JS));
+            (c.r152 ??= []).push([engName, sz, name, g]);
+            if (g.seg && !g.seg.ok) bad.push(`R152 언제 묶음 ${g.seg.layout}${g.seg.why ? ' ' + g.seg.why : ''}`);
+            if (name.startsWith('server-real') && g.trunc.length) bad.push(`R152 실제 값 잘림 ${g.trunc.join(',')}`);
+            if (g.over.length) bad.push(`R152 값 세 줄 이상 ${g.over.join(',')}`);
+            if (name.endsWith('-svc') && w < 760 && !g.svc) bad.push('R152 서비스 창 안 열림');
+            if (g.svc && g.svc.scroll > 0) bad.push(`R152 서비스 창 안 스크롤 ${g.svc.scroll}`);
+          } catch (e) { bad.push(`R152 재기 실패 ${String(e.message).split(String.fromCharCode(10))[0].slice(0, 50)}`); }
         }
         if (bad.length) fail += 1; // R150: 첫 화면 재기 뒤에 센다(그 걸림도 판정에)
         const file = `${engName}-${sz}-${name}.png`;
@@ -447,7 +508,7 @@ export async function shots148(c) {
         } catch { /* 좌표는 덤 */ }
         await P.screenshot({ path: path.join(c.SHOTS, file) });
         const cell = (x) => String(x).replace(/\|/g, '/');
-        rows.push(`| ${engName} | ${sz} | ${name} | ${m.pageV}/${m.pageH} | ${cell(m.hscroll.join(',') || '-')} | ${cell(m.scrollers.join(',') || '-')} | ${cell(m.clip.join(',') || '-')} | ${cell(m.small.join(',') || '-')} | ${cell(m.wrap.join(',') || '-')} | ${m.stacked} | ${cell(al.join(' ; ') || '-')} | ${cell(dm.fails.join(' ; ') || '-')}${actErr ? ` · 누르기 실패 ${cell(actErr)}` : ''} | ${bad.length ? '✗' : '통과'} | ${file} |`);
+        rows.push(`| ${engName} | ${sz} | ${name} | ${m.pageV}/${m.pageH} | ${cell(m.hscroll.join(',') || '-')} | ${cell(m.scrollers.join(',') || '-')} | ${cell(m.clip.join(',') || '-')} | ${cell(m.small.join(',') || '-')} | ${cell(m.wrap.join(',') || '-')} | ${m.stacked} | ${cell(al.join(' ; ') || '-')} | ${cell(dm.fails.join(' ; ') || '-')}${actErr ? ` · 누르기 실패 ${cell(actErr)}` : ''} | ${bad.length ? '✗' + (bad.filter((b) => /^R15/.test(b)).length ? ' ' + cell(bad.filter((b) => /^R15/.test(b)).join(' ; ')) : '') : '통과'} | ${file} |`); // R152: 첫 화면 · 묶음 · 잘림 걸림(R150~R152)은 다른 칸에 없어서 판정 칸에 까닭을 적는다
         })();
         const res = await Promise.race([one.then(() => 'ok', (e) => 'err:' + String(e?.message ?? e).split('\n')[0].slice(0, 80)), watch]);
         if (res !== 'ok') {
@@ -468,9 +529,11 @@ export async function shots148(c) {
     await Promise.race([browser.close().catch(() => {}), new Promise((r) => setTimeout(r, 10_000))]);
   }
   rows.unshift(`R148 관리 화면(운영판) — 칸 ${n} · 걸림 ${fail} · 잰 글 ${dimN} · 가장 긴 상태(창 넷 도는 중 · 가장 긴 판 이름 · 마지막 말 260자 · 기록 200줄 · 보고 본문 200KB · 할 일 표 = 찬종-확인 00 · 계정 200 · 방 30 · 로그 300자) · 사진 docs/design/r148/look/admin/`, '');
+  const r152 = c.r152?.length ? ['', '## R152 D — [서버] "언제" 묶음 꼴 · 서버 칸 값 잘림', '| 엔진 | 크기 | 화면 | 언제 묶음(줄마다 단추 수 · 폭 · 묶음 폭) | 판정 | 잘린 값(… ) | 두 줄 값 |', '|---|---|---|---|---|---|---|',
+    ...c.r152.map(([e, z, nm, g]) => `| ${e} | ${z} | ${nm} | ${g.seg ? `${g.seg.layout} · ${g.seg.w} · ${g.seg.segW}` : '-'} | ${g.seg ? (g.seg.ok ? '통과' : '✗ ' + g.seg.why) : '-'} | ${g.trunc.join(', ') || '0'} | ${g.multi.join(', ') || '0'}${g.svc ? ` · 서비스 창 ${g.svc.rows}줄 · 안 스크롤 ${g.svc.scroll}` : ''} |`)] : [];
   const r150 = c.r150?.length ? ['', '## R150 B-3 · B-4 — 휴대폰 첫 화면(아래 탭 위까지)', '| 엔진 | 크기 | 화면 | 보이는 바닥 | R151 다시 켜기 줄 위/아래(다 보임) · 값 | R151 창 위/아래 · 안 스크롤 | 다시 켜기 단추 위/아래(다 보임) | 줄 높이 최소/최대 | 목록 첫 줄 위 | 다 보이는 목록 줄 / 전체 | 거르기 칸 높이 |', '|---|---|---|---|---|---|---|---|---|---|---|',
     ...c.r150.map(([e, z, nm, f]) => `| ${e} | ${z} | ${nm} | ${f.visBot} | ${f.row ? `${f.row.top}/${f.row.bottom}(${f.row.fits ? '다 보임' : '★ 밖'}) · "${f.row.v}"` : '-'} | ${f.sheet ? `${f.sheet.top}/${f.sheet.bottom} · ${f.sheet.scroll}` : '-'} | ${f.btn ? `${f.btn.top}/${f.btn.bottom}(${f.btn.fits ? '다 보임' : '★ 밖'})` : '-'} | ${f.rowH ? f.rowH.join('/') : '-'} | ${f.firstItem ?? '-'} | ${f.fullItems} / ${f.nItems} | ${f.filtH ?? '-'} |`)] : [];
-  const pr = [...r150, '', '## 쓴 색 짝(글자 / 바탕) — 가장 낮은 대비', '| 글자 / 바탕 | 가장 낮은 대비 | 기준 | 예 | 처음 본 곳 |', '|---|---|---|---|---|', ...[...pairs.entries()].sort((a, b) => a[1][0] - b[1][0]).map(([k, [v, need, ex, where]]) => `| ${k} | ${v.toFixed(2)} | ${need} | ${String(ex).replace(/\|/g, '/')} | ${where} |`)];
+  const pr = [...r150, ...r152, '', '## 쓴 색 짝(글자 / 바탕) — 가장 낮은 대비', '| 글자 / 바탕 | 가장 낮은 대비 | 기준 | 예 | 처음 본 곳 |', '|---|---|---|---|---|', ...[...pairs.entries()].sort((a, b) => a[1][0] - b[1][0]).map(([k, [v, need, ex, where]]) => `| ${k} | ${v.toFixed(2)} | ${need} | ${String(ex).replace(/\|/g, '/')} | ${where} |`)];
   const out = path.join(c.OUT, `admin-shots${only ? '-' + only.join('_') : ''}${onlySize ? '-' + onlySize.join('_') : ''}${onlyEng ? '-' + onlyEng : ''}.md`);
   writeFileSync(out, rows.concat(pr).join('\n') + '\n');
   if (c.geo) writeFileSync(out.slice(0, -3) + '-geo.json', JSON.stringify(c.geo));
