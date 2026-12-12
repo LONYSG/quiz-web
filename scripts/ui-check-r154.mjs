@@ -103,7 +103,7 @@ function judgeA(d) {
 
 // 퀴즈(팀) 결과까지 — 문제마다 한 봇이 맞힘(첫 정답이 문제를 닫는다) · 맞힌 수가 달라 메달 1 · 2 · 3위가 붙고 동점(같은 순위)도 생긴다
 //   계획: 2명 [A] · 4~6명 [A A B] (🥇 🥈) · 7명 이상 [A A A B B C D] (🥇 🥈 🥉 🥉 — 3위 동점)
-async function toResult(ctx, r, { team = false } = {}) {
+export async function toResult(ctx, r, { team = false } = {}) {
   const { sleep } = ctx;
   const nb = r.bots.length; // 방장 봇(M)도 맞힐 수 있다(4명 방 = 봇 3 → 🥇 🥈)
   const plan = nb >= 6 ? [0, 0, 0, 1, 1, 2, 3] : nb >= 3 ? [0, 0, 1] : [0];

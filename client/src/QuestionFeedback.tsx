@@ -20,7 +20,7 @@ import Sheet from './Sheet.js';
 import { QReportButton } from './AppReport.js';
 import { useUiMode } from './uiMode.js';
 import { PictureText } from './Emoji.js';
-import { markFade } from './chatFade.js';
+import { fitHalfRows, markFade } from './chatFade.js';
 
 // ── (나)(다) 결과 · 로비 목록 ─────────────────────────────────────────────────
 /** 모바일 접힌 줄에 보이는 질문 앞 글자 수 */
@@ -66,7 +66,7 @@ function useGameFeedbackItems(gameId: string, refresh = true) {
   return { items, err: !items && warmFailed(fbKey(gameId)) };
 }
 
-function FeedbackListView({ items, err }: { items: FeedbackItem[] | null; err: boolean }) {
+function FeedbackListView({ items, err, fitHalf = false }: { items: FeedbackItem[] | null; err: boolean; fitHalf?: boolean }) {
   const [openId, setOpenId] = useState<string | null>(null);
   // ★★★ R154 B — 목록이 칸 안 스크롤이면 "더 있다" 흐림(결과 순위표와 같은 부품 · chatFade.markFade · data-fade-scroll) — 펼친 줄 · 크기가 바뀌면 다시 잼
   //   (지난 판 문제 창 .fb-modal 은 목록이 스크롤하지 않아 표시가 붙지 않는다)
@@ -74,17 +74,28 @@ function FeedbackListView({ items, err }: { items: FeedbackItem[] | null; err: b
   useLayoutEffect(() => {
     const ol = olRef.current;
     if (!ol) return undefined;
-    const run = () => markFade(ol, false);
-    run();
-    const ro = new ResizeObserver(run);
+    // ★★★ R155 A — 칸 안 스크롤이면 칸 높이를 "온 줄 n개 + 다음 줄의 반"으로(chatFade.fitHalfRows · 결과 PC 순위표와 한꺼번에) → 흐림 표시
+    //   맞춘 높이가 칸 크기를 묶어 두므로 창 크기 · 테마(글꼴)가 바뀌면 칸 ResizeObserver 말고도 다시 맞춘다
+    const run = (force?: unknown) => {
+      if (ol.dataset.fitHalf != null) fitHalfRows(force === true);
+      markFade(ol, false);
+    };
+    run(true); // 목록 내용 · 펼친 줄이 바뀐 때는 꼭 다시 맞춘다
+    const ro = new ResizeObserver(() => run());
     for (const el of [ol, ...Array.from(ol.children)]) ro.observe(el);
-    return () => ro.disconnect();
+    window.addEventListener('resize', run);
+    window.addEventListener('qw:theme', run);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', run);
+      window.removeEventListener('qw:theme', run);
+    };
   }, [items, openId]);
   if (err) return <p className="dim fb-empty">문제 목록을 불러오지 못했어요.</p>;
   if (!items) return <div className="fb-wait" aria-hidden="true" />;
   if (items.length === 0) return <p className="dim fb-empty">문제가 없어요.</p>;
   return (
-    <ol className="fb-list" data-loaded="1" ref={olRef} data-fade-scroll="">
+    <ol className="fb-list" data-loaded="1" ref={olRef} data-fade-scroll="" data-fit-half={fitHalf ? '' : undefined}>
       {items.map((it) => (
         <FeedbackRow key={it.questionId} item={it} open={openId === it.questionId} onToggle={() => setOpenId((x) => (x === it.questionId ? null : it.questionId))} />
       ))}
@@ -130,7 +141,7 @@ export function ResultFeedback({ gameId }: { gameId: string }) {
           </span>
         )}
       </button>
-      {open && <FeedbackListView items={items} err={err} />}
+      {open && <FeedbackListView items={items} err={err} fitHalf />}
     </div>
   );
 }

@@ -25,15 +25,42 @@ const WAIT_ANIM = "Promise.race([Promise.all(document.getAnimations().filter((a)
 const norm = (h) => (h.length === 4 ? '#' + [...h.slice(1)].map((c) => c + c).join('') : h).toLowerCase();
 const near = (a, b) => { const x = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16)), y = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16)); return x.every((v, i) => Math.abs(v - y[i]) <= 3); };
 
+// ★★★ R155 B ② — 한 화면에 같이 나오는 사람 색 글 ↔ 뜻 색(--warn · --ok · --bad 글 · --ok 바탕) — 짝마다 가장 가까운 두 상자의 거리(px)와 예
+//   R152_MEAN=1 일 때만 · 표 <tag>-b-mean.md
+const MEAN_JS = "JSON.stringify((() => {" +
+  "const cs = getComputedStyle(document.documentElement); const v = (k) => cs.getPropertyValue(k).trim().toLowerCase();" +
+  "const hex = (c) => { const m = c.match(/rgba?\\(([^)]+)\\)/); if (!m) return null; const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); if (p.length > 3 && p[3] < 0.95) return null; return '#' + p.slice(0, 3).map((x) => Math.round(x).toString(16).padStart(2, '0')).join(''); };" +
+  "const nm = (h) => (h && h.length === 4 ? '#' + [...h.slice(1)].map((c) => c + c).join('') : h);" +
+  "const P = Array.from({ length: 10 }, (_, i) => nm(v('--p' + i))); const M = { warn: nm(v('--warn')), ok: nm(v('--ok')), bad: nm(v('--bad')) };" +
+  "const near = (a, b) => { if (!a || !b) return false; const x = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16)), y = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16)); return x.every((q, i) => Math.abs(q - y[i]) <= 3); };" +
+  "const per = [], mean = [];" +
+  "for (const el of document.querySelectorAll('body *')) {" +
+  "  const own = [...el.childNodes].some((n) => n.nodeType === 3 && n.data.trim()); const st = getComputedStyle(el);" +
+  "  if (st.visibility !== 'visible' || st.display === 'none' || +st.opacity < 0.5) continue; const r = el.getBoundingClientRect(); if (r.width < 1 || r.height < 1 || r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth) continue;" +
+  "  const box = [r.left, r.top, r.right, r.bottom]; const txt = (el.textContent || '').trim().slice(0, 16);" +
+  "  const fg = hex(st.color), bg = hex(st.backgroundColor);" +
+  "  if (own) { const pi = P.findIndex((p) => p !== M.warn && p !== M.ok && p !== M.bad ? near(fg, p) : near(fg, p) && el.closest('.nick, .avatar, .fit-text, .winner-name, .chat-nick, [class*=nick]')); if (pi >= 0 && !(near(fg, M.warn) && !el.closest('[class*=nick], .avatar, .winner-name')) && !(near(fg, M.ok) && !el.closest('[class*=nick], .avatar, .winner-name'))) per.push({ pi, box, txt });" +
+  "    for (const k of ['warn', 'ok', 'bad']) if (near(fg, M[k]) && !el.closest('[class*=nick], .avatar, .winner-name')) mean.push({ k: k + ' 글', box, txt }); }" +
+  "  if (near(bg, M.ok)) mean.push({ k: 'ok 바탕', box, txt });" +
+  "}" +
+  "const gap = (a, b) => { const dx = Math.max(0, a[0] - b[2], b[0] - a[2]), dy = Math.max(0, a[1] - b[3], b[1] - a[3]); return Math.round(Math.hypot(dx, dy)); };" +
+  "const best = {};" +
+  "for (const p of per) for (const m of mean) { const k = 'p' + p.pi + ' ↔ ' + m.k; const d = gap(p.box, m.box); if (!best[k] || d < best[k].d) best[k] = { d, a: p.txt, b: m.txt }; }" +
+  "return { P, M, nPer: per.length, nMean: mean.length, best };" +
+  "})())";
+
 async function partB(ctx) {
   const { ROOT, sleep } = ctx;
   const T = TAG();
   mkdirSync(sdir(ROOT), { recursive: true });
   const rows = ['| 엔진 | 크기 | 장면 | 테마 | 사람 색 글 수 | 사람 색 걸린 짝 · 가장 낮은 값 | 다른 대비 걸림 | 화면 스크롤 | 판정 |', '|---|---|---|---|---|---|---|---|---|'];
   const pairAll = new Map();
+  const meanRows = [];
   let n = 0, fail = 0;
   const themes = listOr('R152_THEMES', ['pastel', 'night', 'office']);
   const measure = async (P, eng, en, scene) => {
+    // ★ R155 B — 후보 색 사진: R152_VARS='--p1=#a74601'(쉼표로 여럿) → 뿌리 요소 style 로 덮어 칠함(CSSOM — CSP 걸림 없음 · 빌드 없이 · R152_THEMES=pastel 로만)
+    if (process.env.R152_VARS) await P.evaluate("(() => { const d = document.documentElement; " + process.env.R152_VARS.split(',').map((kv) => { const [k, v] = kv.split('='); return `d.style.setProperty(${JSON.stringify(k)}, ${JSON.stringify(v)});`; }).join(' ') + " return true; })()");
     for (const th of themes) {
       await P.evaluate(THEME_JS(th));
       await sleep(350);
@@ -57,6 +84,7 @@ async function partB(ctx) {
       const bad = [...(pf.length ? [`사람 색 ${pf.length}`] : []), ...(other.length ? [`다른 대비 ${other.length}`] : []), ...(sc.v || sc.h ? ['화면 스크롤'] : [])];
       if (bad.length) fail += 1;
       rows.push(`| ${eng} | ${en} | ${scene} | ${th} | ${pn} | ${pf.length ? pf.slice(0, 8).join(' · ') : '0'} | ${other.length ? other.slice(0, 3).map((f) => `${f.el} '${f.text}' ${f.ratio}<${f.need} ${f.fg}/${f.bg}`).join(' · ') : '0'} | ${sc.v ? '세로★' : '0'}/${sc.h ? '가로★' : '0'} | ${bad.length ? '✗ ' + bad.join(' · ') : '통과'} |`);
+      if (process.env.R152_MEAN && th !== 'office') { const mm = JSON.parse(await P.evaluate(MEAN_JS)); meanRows.push({ eng, en, scene, th, mm }); }
       if (th !== 'office') await shot(P, sdir(ROOT), `b-${scene}-${th}-${eng}-${en}`);
     }
     await P.evaluate(THEME_JS('pastel'));
@@ -110,6 +138,7 @@ async function partB(ctx) {
   rows.unshift(`R152 B 사람 이름 색 · 10명 방(${T}) — 칸 ${n} · 걸림 ${fail} · 사람 색 짝 ${pairAll.size}(걸린 짝 ${[...pairAll.values()].filter((o) => o.min < o.need).length}) · 사진 ${path.relative(ROOT, sdir(ROOT))}/b-*`, '');
   writeTable(tdir(ROOT), `${T}-b.md`, [...rows, '', '## 사람 색 짝(테마 · 색 · 글/바탕 — 가장 낮은 값)', '', ...pt]);
   writeFileSync(path.join(tdir(ROOT), `${T}-b-pairs.json`), JSON.stringify([...pairAll].map(([k, o]) => ({ k, min: o.min, need: o.need })), null, 1));
+  if (process.env.R152_MEAN) writeFileSync(path.join(tdir(ROOT), `${T}-b-mean.json`), JSON.stringify(meanRows, null, 1));
   console.log(`[r152 b] ${T} 칸 ${n} 걸림 ${fail} · 사람 색 걸린 짝 ${[...pairAll.values()].filter((o) => o.min < o.need).length}`);
 }
 

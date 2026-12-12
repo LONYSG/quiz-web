@@ -17,7 +17,7 @@ import { ResultFeedback } from './QuestionFeedback.js';
 import { Crown, RotateCcw } from 'lucide-react';
 import { Thumb } from './DrawKing.js';
 import { sfx } from './sound.js';
-import { markFade } from './chatFade.js';
+import { fitHalfRows, markFade } from './chatFade.js';
 import { TeamResultLine, TeamTag } from './Team.js';
 import type { Team } from '@quiz/shared';
 
@@ -87,17 +87,20 @@ export default function GameResult({ socket, players, result, isHost, myAccountI
     const card = cardRef.current;
     const ol = olRef.current;
     if (!card || !ol) return undefined;
-    const run = () => {
+    const run = (force?: unknown) => {
+      fitHalfRows(force === true); // ★★★ R155 A — PC 순위표 · 목록 칸 높이를 반 줄 걸치게(chatFade.fitHalfRows — 흐림 표시보다 먼저)
       markFade(card, false);
       markFade(ol, false);
     };
-    run();
-    const ro = new ResizeObserver(run);
+    run(true); // 처음 · 순위 내용이 바뀐 때는 꼭 다시 맞춘다(그 밖은 바깥 조건이 바뀐 때만 — chatFade.fitSig)
+    const ro = new ResizeObserver(() => run());
     for (const el of [card, ...Array.from(card.children)]) ro.observe(el);
     window.addEventListener('qw:theme', run);
+    window.addEventListener('resize', run); // ★ R155 A — 맞춘 높이는 칸 크기를 묶어 두므로 창이 커져도 칸 ResizeObserver 가 안 울린다
     return () => {
       ro.disconnect();
       window.removeEventListener('qw:theme', run);
+      window.removeEventListener('resize', run);
     };
   }, [result.gameId, result.ranking.length, !!result.drawKing, !!notice]);
 
@@ -133,7 +136,7 @@ export default function GameResult({ socket, players, result, isHost, myAccountI
       )}
 
       {/* ★★★ R139 1-F — 8명 이상이면 휴대폰에서 촘촘한 줄(many) · 10명 360×600 에서도 순위표 · 화면 스크롤 0 */}
-      <ol ref={olRef} data-fade-scroll="" className={['ranking', twoCols ? 'two' : '', result.ranking.length >= 8 || (result.drawKing && result.ranking.length >= 4) ? 'many' : '', result.drawKing && result.ranking.length >= 6 ? 'king-two' : ''].filter(Boolean).join(' ')} data-rank-n={result.ranking.length}>
+      <ol ref={olRef} data-fade-scroll="" data-fit-half="" className={['ranking', twoCols ? 'two' : '', result.ranking.length >= 8 || (result.drawKing && result.ranking.length >= 4) ? 'many' : '', result.drawKing && result.ranking.length >= 6 ? 'king-two' : ''].filter(Boolean).join(' ')} data-rank-n={result.ranking.length}>
         {result.ranking.map((r) => (
           <li
             key={r.accountId}
