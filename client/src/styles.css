@@ -92,7 +92,9 @@
      ★★★ R152 B (찬종 12-12 "흐린 색만 진하게") — 걸린 색만 · 같은 H · S 로 밝기만 낮춤: 이름 글이 놓이는 바탕(흰 · chat-bg · surface-2 · 고른 줄 accent-soft)
      과 프사 동그라미 위 흰 글 모두 4.5 이상이 되는 가장 밝은 값(tmp/r152/b-before.md · b-after.md). 안 걸린 p6 은 그대로.
      열 색끼리 색 차이(ΔE2000)가 지금 팔레트에서 가장 가까운 짝(p0–p7 9.9)보다 가까워지지 않게 잼 —
-     p9 는 4.5 까지 내리면 p6(보라)과 8.5 로 붙어 9.9 를 지키는 데서 멈춤(#3b62f9 · 흰 4.88 · chat-bg 4.67 · surface-2 4.47 · 고른 줄 4.13 = 남긴 것) */
+     p9 는 4.5 까지 내리면 p6(보라)과 8.5 로 붙어 9.9 를 지키는 데서 멈췄다(#3b62f9 · surface-2 4.47 · 고른 줄 4.13 = R152 남긴 것)
+     ★★★ R153 B — p9 는 같은 H · S 로 "훨씬 진한 쪽"으로 건너뜀: p6 과 다시 9.9 이상 벌어지는 가장 밝은 값 #0734e5(L 60.4 → 46.2 %)
+     — 흰 7.98 · chat-bg 7.64 · surface-2 7.30 · 고른 줄 6.75 · 프사 위 흰 글 7.98 · p6 과 ΔE 10.0 · p5 와 19.1(tmp/r153/b-calc.md) */
   --p0: #d21a33; /* 옛 #e8445a */
   --p1: #a35700; /* 옛 #e57a00 */
   --p2: #876600; /* 옛 #b58900 */
@@ -102,7 +104,7 @@
   --p6: #7048e8;
   --p7: #c82860; /* 옛 #d6336c */
   --p8: #7e4a2f; /* 옛 #9c5b3a — 대비만이면 #9b5a3a 였지만 진해진 p1(#a35700)과 작은 이름 글에서 같은 갈색처럼 보임(gpt 사진 검수 · ΔE 9.9) → 같은 H · S 로 밝기를 더 내려 p1 과 13.1(밝기로 가름) */
-  --p9: #3b62f9; /* 옛 #5c7cfa — 덜 진하게(위) */
+  --p9: #0734e5; /* 옛 #5c7cfa → R152 #3b62f9(덜 진하게) → ★ R153 B 건너뛰기(위) */
 }
 
 /* ★ R044 (건우) — 원색 테마 삭제 ("이상하고 컴포넌트 크기·배치가 약간 바뀐다" — 테두리 2.5px · 둥글기 16px 가 크기를 바꿨다) */
@@ -13088,7 +13090,11 @@ button.send-btn.liar-send { background: var(--accent-2); border-color: var(--acc
 :where(.ui-mobile) .draw-king-line { padding: 6px 10px; gap: 6px; font-size: 0.85rem; }
 :where(.ui-mobile) .draw-king-label { font-size: 0.82rem; }
 /* ★★★ R139 2-D F8 — 캐치 결과(그림왕 줄이 있음) 7명부터 휴대폰 순위는 두 줄(최종본 F8 "7명부터 휴대폰 순위는 두 줄로" · 360×600 스크롤 0) · 닉네임은 FitText 로 맞춤 */
-:where(.ui-mobile) .room .ranking.king-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: column; grid-template-rows: repeat(5, auto); gap: 3px 5px; }
+/* ★★★ R153 A — 두 열(격자)은 순위표 폭이 넉넉할 때만(@container rescard · 이 파일 R153 A 절) · 좁으면 한 열.
+   촘촘한 줄 부품(메달 숨김 · 프사 22 · 간격 4 · 아래 그림왕 줄의 왕관만 딱지 = 순위 칸 2.2em)은 한 열에서도 그대로 — 그림왕 줄의 이름 칸(한글 10자)이 여기서 나온다 */
+@container rescard (min-width: 480px) {
+  :where(.ui-mobile) .room .ranking.king-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: column; grid-template-rows: repeat(5, auto); gap: 3px 5px; }
+}
 :where(.ui-mobile) .room .ranking.king-two li { min-width: 0; padding-left: 6px; padding-right: 6px; gap: 4px; }
 :where(.ui-mobile) .room .ranking.king-two li .medal { display: none; }
 :where(.ui-mobile) .room .ranking.king-two li .avatar { width: 22px; height: 22px; font-size: 0.7rem; }
@@ -13179,11 +13185,14 @@ button.send-btn.liar-send { background: var(--accent-2); border-color: var(--acc
 :where(.ui-mobile) .room.fit-snug .result-card .champion-names > p { margin: 0; }
 :where(.ui-mobile) .room.fit-snug .result-card .champion-name { font-size: 1.3rem; }
 /* 그래도 넘치면(맞춤 다음 단계 squeeze — 우승 띠가 있는 8명 이상) 순위표를 두 줄로 — 캐치 결과(king-two · R139)와 같은 부품 · 같은 꼴(닉네임은 FitText 로 글자만 줄임 · … 없음) */
-:where(.ui-mobile) .room.squeeze .result-card .ranking.many:not(.king-two) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: column; grid-template-rows: repeat(5, auto); gap: 3px 5px; }
-:where(.ui-mobile) .room.squeeze .result-card .ranking.many:not(.king-two) li { min-width: 0; padding-left: 6px; padding-right: 6px; gap: 4px; }
-:where(.ui-mobile) .room.squeeze .result-card .ranking.many:not(.king-two) li .medal { display: none; }
-:where(.ui-mobile) .room.squeeze .result-card .ranking.many:not(.king-two) li .avatar { width: 22px; height: 22px; font-size: 0.7rem; }
-:where(.ui-mobile) .room.squeeze .result-card .ranking.many:not(.king-two) li .score { font-size: 0.85rem; }
+/* ★★★ R153 A — 두 열은 순위표 폭이 넉넉할 때만(@container rescard · 이 파일 R153 A 절) — 좁으면 한 열 그대로 · 넘치면 다음 맞춤(fit-card = 카드 안 스크롤) */
+@container rescard (min-width: 480px) {
+  :where(.ui-mobile) .room.squeeze .result-card .ranking.many:not(.king-two) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: column; grid-template-rows: repeat(5, auto); gap: 3px 5px; }
+  :where(.ui-mobile) .room.squeeze .result-card .ranking.many:not(.king-two) li { min-width: 0; padding-left: 6px; padding-right: 6px; gap: 4px; }
+  :where(.ui-mobile) .room.squeeze .result-card .ranking.many:not(.king-two) li .medal { display: none; }
+  :where(.ui-mobile) .room.squeeze .result-card .ranking.many:not(.king-two) li .avatar { width: 22px; height: 22px; font-size: 0.7rem; }
+  :where(.ui-mobile) .room.squeeze .result-card .ranking.many:not(.king-two) li .score { font-size: 0.85rem; }
+}
 /* ★★★ R141 G — 일시정지 카드 = 판 카드 자리 · 높이(판 화면 → 일시정지로 바뀌어도 틀이 안 튄다): 휴대폰 · PC 모두 가운데 칸의 판 카드처럼 남는 높이를 받는다 */
 .room[data-state='PAUSED'] .center-main > .paused-card { flex: 1 1 auto; min-height: 0; margin-bottom: 0; }
 :where(.ui-pc) .room[data-state='PAUSED'] .center-main > .paused-card { min-height: 40%; }
@@ -13235,14 +13244,30 @@ button.liar-pick-btn.picked { background: var(--surface); color: var(--bad); }
 .result-card .draw-king-line .draw-king-label { color: var(--accent); white-space: nowrap; display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0; }
 .result-card:has(.draw-king-line) .ranking li .rank,
 .result-card .draw-king-line .draw-king-label { flex: 0 0 4.6em; width: 4.6em; min-width: 4.6em; }
-.result-card .draw-king-line .fit-text { flex: 1 1 auto; min-width: 0; }
-.result-card .draw-king-line .draw-king-pic { margin-left: auto; flex-shrink: 0; }
-/* 휴대폰 두 열(6명 이상) — 순위 칸이 좁아 딱지는 왕관만(읽기 글은 그대로) · 칸 폭 = 순위 칸 폭 */
+.result-card .draw-king-line .fit-text { flex: 1 1 0; min-width: 7.25rem; } /* ★ R153 A 덧 — 이름 칸 = 남는 자리 전부(바탕 0 — 글자 크기에 따라 칸 폭이 바뀌지 않게: 옛 auto 는 FitText 가 글자를 줄이면 칸도 같이 줄어 옆 그림 칸이 그 자리를 가져가 줄인 글자도 넘쳐 두 줄이었다) · 바닥 = 한글 10자 × 11px(FitText 하한) */
+.result-card .draw-king-line .draw-king-pic { margin-left: auto; flex: 0 1 auto; min-width: 0; } /* ★ R153 A 덧 — 줄어드는 쪽은 그림 · 낱말(낱말은 위 7em · "…" 규칙 그대로) · 넉넉하면 줄지 않아 PC 자리 그대로 */
+/* =============================================================================
+   ★★★ R153 A — 결과 순위 줄 이름이 작은 폰 · 10명에서 세 줄 · 네 줄로 꺾였다(R152 사진 · 원래 꼴)
+   원인(잰 값 tmp/r153/a-before.md): 휴대폰 두 열 표(squeeze 의 8명 이상 · 캐치 king-two 6명 이상)는 열 하나가 150px 안팎이라
+   순위 46 · 프사 22 · 점수 21~30 · 간격 · 안쪽 여백을 빼면 이름 칸이 29~52px(한글 2~4자) — FitText 가 하한 11px 까지 줄이고도 넘쳐 줄을 바꿨다.
+   닉네임 규칙(docs/27 — 폭 10칸 · "…" 로 줄이지 않음 · 저해상도에서도 한글 10자)에서 이름 칸은 한글 10자 × 11px ≈ 110px 이 있어야 한 줄.
+   → 두 열은 순위표 폭이 그만큼 넉넉할 때만(열 하나 ≥ 고정 칸 약 125 + 이름 110 → 순위표 ≥ 480px — 휴대폰 세로는 모두 한 열 · 태블릿은 두 열 그대로).
+     좁으면 한 열(한 줄에 한 사람 · 줄 높이는 R139 many 의 촘촘한 줄) — 그래도 화면보다 길면 맞춤 다음 단계(fit-card = 결과 카드 안 스크롤 · 뜻한 칸)
+   잣대 = 결과 카드의 안쪽 폭(컨테이너 rescard — 휴대폰만 · PC 는 건드리지 않는다)
+   ============================================================================= */
+:where(.ui-mobile) .room .result-card { container: rescard / inline-size; }
+/* 휴대폰 캐치 결과 6명 이상(king-two — 두 열은 순위표 480 이상일 때만 · 위 R153 A) — 순위 칸이 좁아 딱지는 왕관만(읽기 글은 그대로) · 칸 폭 = 순위 칸 폭 */
 :where(.ui-mobile) .room .result-card:has(.ranking.king-two) .draw-king-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 :where(.ui-mobile) .room .result-card:has(.ranking.king-two) .ranking li .rank,
 :where(.ui-mobile) .room .result-card:has(.ranking.king-two) .draw-king-line .draw-king-label { flex-basis: 2.2em; width: 2.2em; min-width: 2.2em; }
 :where(.ui-mobile) .room .result-card:has(.ranking.king-two) .draw-king-line { padding-left: 6px; padding-right: 6px; gap: 4px; font-size: 0.85rem; }
 :where(.ui-mobile) .room .result-card:has(.ranking.king-two) .draw-king-line .avatar { width: 22px; height: 22px; font-size: 0.7rem; }
+/* ★ R153 A 덧 — 같은 촘촘한 그림왕 줄: 낱말 · 표 수를 그림 오른쪽에 두 줄로 쌓는다(줄 높이 = 그림 32px 안) — 한 줄로 늘어놓으면 5자 낱말(크리스마스)에서
+   이름 칸이 92px 로 줄어 10자 이름이 두 줄이었다(끝 점검 m360s · fold-c) · 쌓으면 그림 칸 ≈ 96px 로 5자까지 다 보이고 더 길면 7em 에서 "…" */
+:where(.ui-mobile) .room .result-card:has(.ranking.king-two) .draw-king-line .draw-king-pic { display: grid; grid-template-columns: auto minmax(0, auto); column-gap: 4px; row-gap: 0; align-items: center; font-size: 0.75rem; line-height: 1.15; }
+:where(.ui-mobile) .room .result-card:has(.ranking.king-two) .draw-king-line .draw-king-pic .king-thumb { grid-row: 1 / span 2; }
+:where(.ui-mobile) .room .result-card:has(.ranking.king-two) .draw-king-line .draw-king-pic .draw-king-kw,
+:where(.ui-mobile) .room .result-card:has(.ranking.king-two) .draw-king-line .draw-king-pic .draw-king-votes { grid-column: 2; justify-self: start; }
 :where(.ui-mobile) .room .result-card:has(.ranking.many) .draw-king-line { padding-top: 4px; padding-bottom: 4px; }
 /* D12 — 그림왕 투표: 프사 딱지 = 그림 칸 안쪽(왼쪽 · 위 여백 --king-av-in) · 크기 --king-av(칸의 24% · 20~30px · 견본 .vav.lg) · 그림 · [건너뛰기] · 동그라미는 위로 */
 .king-av { left: var(--king-av-in, 6px); top: var(--king-av-in, 6px); }

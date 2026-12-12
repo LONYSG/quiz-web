@@ -10071,7 +10071,13 @@ async function scenarioSong() {
   // ── 곡 1 — 판 중 제목 · 가수 없음 · 가수 = 본인 알림(채팅 안 나감) · 틀린 글 = 보통 채팅 · 제목 = 정답(글 숨김 + 시스템 줄)
   const q1 = await qStarted(1);
   const p1 = await payloadOf(await realIdOf('question', q1.questionId));
-  expectTrue('★★ 판 중 보내는 것 = 미리듣기 · 표지 · 곡 길이(제목 · 가수 글자 없음) · 지문 빈 글', q1.song?.previewUrl?.startsWith('https://') && q1.song.durationMs > 0 && q1.text === '' && !JSON.stringify(q1).includes(p1.title) && !JSON.stringify(q1).includes(p1.artist), JSON.stringify({ song: q1.song, text: q1.text }));
+  // ★★★ R153 C-1 — 옛 단정 `!JSON.stringify(q1).includes(p1.title)` 은 무작위 곡의 짧은 제목(예: "Up")이 미리듣기 · 표지 주소 글이나 칸 이름 안에
+  //   우연히 들어 있으면 거짓 실패(R152 끝 점검 1회). → 칸 이름 · 주소 꼴 값(http…)은 빼고 **글 값만** 제목 · 가수와 견준다(서버가 판 중 제목 · 가수를 안 보내는지라는 뜻은 그대로)
+  const textVals = (o, out = []) => { if (typeof o === 'string') { if (!/^(https?:)?\/\//i.test(o)) out.push(o); } else if (o && typeof o === 'object') for (const v of Object.values(o)) textVals(v, out); return out; };
+  const leaks = (o, needle) => !!needle && textVals(o).some((v) => v.includes(needle));
+  // 잣대 자체 시험(짧은 제목 곡을 골라 넣은 꼴): 주소 · 칸 이름에만 든 제목은 새는 것이 아니고 · 글 값에 든 제목은 잡는다
+  expectTrue('★ R153 C-1 잣대 — 짧은 제목 "Up"이 주소 · 칸 이름에만 있으면 안 샘 · 글 칸에 있으면 샘', !leaks({ song: { previewUrl: 'https://audio-ssl.example.com/Up/mzaf_Up.m4a', coverUrl: '//is1.example.com/Up.jpg', durationMs: 30000 }, text: '', Up: 1 }, 'Up') && leaks({ song: { previewUrl: 'https://x.example.com/a.m4a', hint: 'Up' }, text: '' }, 'Up') && leaks({ text: '노래 Up 맞혀요' }, 'Up'), '');
+  expectTrue('★★ 판 중 보내는 것 = 미리듣기 · 표지 · 곡 길이(제목 · 가수 글자 없음) · 지문 빈 글', q1.song?.previewUrl?.startsWith('https://') && q1.song.durationMs > 0 && q1.text === '' && !leaks(q1, p1.title) && !leaks(q1, p1.artist), JSON.stringify({ song: q1.song, text: q1.text, title: p1.title, artist: p1.artist }));
   await sleep(300);
   const c0 = host.mark();
   b2.chat(p1.artist);

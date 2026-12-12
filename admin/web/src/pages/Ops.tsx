@@ -293,6 +293,8 @@ function Server() {
   const svc = st?.services && Object.keys(st.services).length > 0 ? st.services : null;
   const svcN = svc ? Object.keys(svc).length : 0;
   const svcDown = svc ? Object.entries(svc).filter(([, v]) => v !== 'active') : [];
+  // ★★★ R153 C-2 (R152 gpt 사진 검수 4 — 요약은 "2개 안 켜짐"인데 창 안은 deactivating 같은 영어 낱말만) — 영어 낱말 앞에 한국어 한 낱말(PC · 휴대폰 같은 글 · 점 색 그대로)
+  const svcWord = (v: string) => (SVC_KO[v] ? `${SVC_KO[v]} · ${v}` : v);
   const restart = async () => {
     setAsk(false);
     const ok = await a.run('/api/server/restart', {
@@ -373,7 +375,7 @@ function Server() {
           <Row k="서비스" wrap>
             {svcDown.length === 0 ? (
               <>
-                <State k="running">active</State> <span className="dim">· {svcN}개</span>
+                <State k="running">{svcWord('active')}</State> <span className="dim">· {svcN}개</span>
               </>
             ) : (
               <>
@@ -382,11 +384,11 @@ function Server() {
                 {svcDown.map(([k, v]) => (
                   <Fragment key={k}>
                     <b className="bad qa-nobr">
-                      {k} {v}
+                      {k} {svcWord(v)}
                     </b>{' '}
                   </Fragment>
                 ))}
-                <span className="dim qa-nobr">· 나머지 active</span>
+                <span className="dim qa-nobr">· 나머지 {svcWord('active')}</span>
               </>
             )}
           </Row>
@@ -401,7 +403,7 @@ function Server() {
             <Row k="서비스" onClick={() => setSvcSheet(true)} chev qa="services">
               {svcDown.length === 0 ? (
                 <>
-                  <State k="running">active</State> <span className="dim">· {svcN}개</span>
+                  <State k="running">{svcWord('active')}</State> <span className="dim">· {svcN}개</span>
                 </>
               ) : (
                 <State k="off">{svcDown.length}개 안 켜짐</State>
@@ -426,7 +428,7 @@ function Server() {
           <div className="qa-box">
             {Object.entries(svc).map(([k, v]) => (
               <Row key={k} k={k}>
-                <State k={v === 'active' ? 'running' : 'off'}>{v}</State>
+                <State k={v === 'active' ? 'running' : 'off'}>{svcWord(v)}</State>
               </Row>
             ))}
           </div>
@@ -452,6 +454,15 @@ function Server() {
     </div>
   );
 }
+
+// ★★★ R153 C-2 — systemd 상태 낱말 → 한국어 한 낱말(그 밖의 낱말은 영어 그대로)
+const SVC_KO: Record<string, string> = {
+  active: '켜짐',
+  inactive: '꺼짐',
+  failed: '실패',
+  activating: '켜는 중',
+  deactivating: '끄는 중',
+};
 
 const BK: Record<string, string> = {
   daily: '매일',

@@ -51,7 +51,15 @@ export default function FitText({ text, className, style, minPx = 13, as = 'span
     });
     if (el.parentElement) ro.observe(el.parentElement);
     void document.fonts?.ready.then(fit);
-    return () => ro.disconnect();
+    // ★★★ R153 A — 테마가 바뀌면(사무실 = 고정폭 글꼴 — 같은 글이 더 넓다) 다시 잰다 · 그 글꼴을 그때 읽으면 다 읽은 뒤 한 번 더(fitHolder 와 같은 길)
+    //   옛: 자리 폭이 그대로라 다시 재지 않아 방 안에서 사무실로 바꾸면 결과 순위 이름이 칸 밖으로 넘쳤다(tmp/r153/before-a-*.md "이름 잘림" 사무실 칸)
+    window.addEventListener('qw:theme', fit);
+    document.fonts?.addEventListener?.('loadingdone', fit);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('qw:theme', fit);
+      document.fonts?.removeEventListener?.('loadingdone', fit);
+    };
   }, [text, minPx]);
 
   const cls = className ? `fit-text ${className}` : 'fit-text';

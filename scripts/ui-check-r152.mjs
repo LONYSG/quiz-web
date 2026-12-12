@@ -13,8 +13,10 @@ import { rig, goScene, engines } from './ui-check-r143.mjs';
 import { CONTRAST_JS } from './ui-check-r150.mjs';
 
 export const TAG = () => process.env.R152_TAG ?? 'after';
-const tdir = (ROOT) => path.join(ROOT, 'tmp', 'r152');
-const sdir = (ROOT) => path.join(ROOT, 'docs', 'design', 'r152', 'look', TAG());
+// R153 B — 다음 판이 같은 잣대로 잴 때 표 · 사진 폴더를 판 이름으로(R152_DIR=r153 → tmp/r153 · docs/design/r153/look/<tag>)
+const RD = () => process.env.R152_DIR ?? 'r152';
+const tdir = (ROOT) => path.join(ROOT, 'tmp', RD());
+const sdir = (ROOT) => path.join(ROOT, 'docs', 'design', RD(), 'look', TAG());
 const listOr = (k, def) => (process.env[k] ? process.env[k].split(',') : def);
 const THEME_JS = (th) => `(() => { try { localStorage.setItem('qw.theme.v1', '${th}'); } catch {} document.documentElement.dataset.theme = '${th}'; window.dispatchEvent(new CustomEvent('qw:theme', { detail: '${th}' })); return document.documentElement.dataset.theme; })()`;
 // 그 테마의 사람 색 열(계산된 값) — 글 색이 이 중 하나면 사람 색 글
