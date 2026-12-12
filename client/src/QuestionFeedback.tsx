@@ -9,7 +9,7 @@
 // ★ 미니게임 문항은 넣지 않는다(퀴즈 문제만).
 // =============================================================================
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ChevronDown, ChevronRight, ClipboardList } from 'lucide-react';
 import Icon from './Icon.js';
@@ -20,6 +20,7 @@ import Sheet from './Sheet.js';
 import { QReportButton } from './AppReport.js';
 import { useUiMode } from './uiMode.js';
 import { PictureText } from './Emoji.js';
+import { markFade } from './chatFade.js';
 
 // ── (나)(다) 결과 · 로비 목록 ─────────────────────────────────────────────────
 /** 모바일 접힌 줄에 보이는 질문 앞 글자 수 */
@@ -67,11 +68,23 @@ function useGameFeedbackItems(gameId: string, refresh = true) {
 
 function FeedbackListView({ items, err }: { items: FeedbackItem[] | null; err: boolean }) {
   const [openId, setOpenId] = useState<string | null>(null);
+  // ★★★ R154 B — 목록이 칸 안 스크롤이면 "더 있다" 흐림(결과 순위표와 같은 부품 · chatFade.markFade · data-fade-scroll) — 펼친 줄 · 크기가 바뀌면 다시 잼
+  //   (지난 판 문제 창 .fb-modal 은 목록이 스크롤하지 않아 표시가 붙지 않는다)
+  const olRef = useRef<HTMLOListElement>(null);
+  useLayoutEffect(() => {
+    const ol = olRef.current;
+    if (!ol) return undefined;
+    const run = () => markFade(ol, false);
+    run();
+    const ro = new ResizeObserver(run);
+    for (const el of [ol, ...Array.from(ol.children)]) ro.observe(el);
+    return () => ro.disconnect();
+  }, [items, openId]);
   if (err) return <p className="dim fb-empty">문제 목록을 불러오지 못했어요.</p>;
   if (!items) return <div className="fb-wait" aria-hidden="true" />;
   if (items.length === 0) return <p className="dim fb-empty">문제가 없어요.</p>;
   return (
-    <ol className="fb-list" data-loaded="1">
+    <ol className="fb-list" data-loaded="1" ref={olRef} data-fade-scroll="">
       {items.map((it) => (
         <FeedbackRow key={it.questionId} item={it} open={openId === it.questionId} onToggle={() => setOpenId((x) => (x === it.questionId ? null : it.questionId))} />
       ))}

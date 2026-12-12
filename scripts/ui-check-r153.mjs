@@ -134,7 +134,7 @@ async function toResult(ctx, r, { team = false } = {}) {
   await sleep(1000);
 }
 
-async function toKingResult(ctx, r) {
+export async function toKingResult(ctx, r) {
   const { sleep } = ctx;
   const { M, bots, P } = r;
   M.emit('lobby.updateSettings', { questionCount: 5, mode: 'draw', minigameRounds: 10 });

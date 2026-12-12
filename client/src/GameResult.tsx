@@ -7,7 +7,7 @@
 // ★ 동점자는 공동 순위 (guide 39절) · 접속 종료자 표시 · 다시 하기(5초 뒤 바로 시작) / 로비로.
 // =============================================================================
 
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import type { Socket } from 'socket.io-client';
 import Avatar from './Avatar.js';
 import FitText from './FitText.js';
@@ -17,6 +17,7 @@ import { ResultFeedback } from './QuestionFeedback.js';
 import { Crown, RotateCcw } from 'lucide-react';
 import { Thumb } from './DrawKing.js';
 import { sfx } from './sound.js';
+import { markFade } from './chatFade.js';
 import { TeamResultLine, TeamTag } from './Team.js';
 import type { Team } from '@quiz/shared';
 
@@ -73,10 +74,36 @@ export default function GameResult({ socket, players, result, isHost, myAccountI
   }, [kingId, result.gameId]);
   // ★★★ R142 E6 · F4 — 끝까지 간 판이라도 서버가 한 줄을 붙였으면(사람이 모자라 끝남 등) 보인다
   const notice = result.abortedNote ?? (result.endReason === 'completed' ? null : endReasonText(result.endReason));
+  // ★★★ R154 A — 메달이 붙는 줄이 하나라도 있으면 모든 줄에 같은 폭의 메달 자리(빈 줄은 빈 자리) → "n위" 글이 줄마다 같은 세로선
+  //   (옛 꼴: 메달이 글 앞에 붙어 1~3위 글만 오른쪽으로 25.8px 밀림 · tmp/r154/before-a-*). 메달이 아예 없는 판은 자리를 비우지 않는다.
+  //   메달을 숨기는 꼴(사무실 · 휴대폰 촘촘한 줄)은 빈 자리도 같이 숨는다(같은 .medal)
+  const anyMedal = result.ranking.some((r) => r.score > 0 && r.rank <= 3);
+  // ★★★ R154 B — 칸 안 스크롤의 "더 있다" 흐림(R149 문제 글과 같은 부품 chatFade.markFade): 휴대폰 = 결과 카드(맞춤 fit-card · 키보드 맞춤에서 카드 안 스크롤) ·
+  //   PC = 결과 카드 안 순위표(R066 — 순위 목록이 줄어 안에서 스크롤). 칸 안 스크롤일 때만 표시 · 밀면 chatFade 의 scroll 잡기가 다시 잰다.
+  //   칸 크기가 바뀌면(맞춤 단계 · 회전 · 테마 글꼴) 다시 잰다 — 카드 크기가 그대로여도 안 글이 바뀔 수 있어 자식도 본다
+  const cardRef = useRef<HTMLElement>(null);
+  const olRef = useRef<HTMLOListElement>(null);
+  useLayoutEffect(() => {
+    const card = cardRef.current;
+    const ol = olRef.current;
+    if (!card || !ol) return undefined;
+    const run = () => {
+      markFade(card, false);
+      markFade(ol, false);
+    };
+    run();
+    const ro = new ResizeObserver(run);
+    for (const el of [card, ...Array.from(card.children)]) ro.observe(el);
+    window.addEventListener('qw:theme', run);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('qw:theme', run);
+    };
+  }, [result.gameId, result.ranking.length, !!result.drawKing, !!notice]);
 
   // ★★ R035 — 결과 화면은 **순위 카드 하나**. 마지막 문제 정답 · 응답 속도 · 문제별 기록을 지웠다 (건우: "순위만 잘 보이게")
   return (
-    <section className="card result-card">
+    <section className="card result-card" ref={cardRef} data-fade-scroll="">
       {champs.length > 0 && (
         <div className="champion">
           <span className="champion-trophy" aria-hidden="true">
@@ -106,7 +133,7 @@ export default function GameResult({ socket, players, result, isHost, myAccountI
       )}
 
       {/* ★★★ R139 1-F — 8명 이상이면 휴대폰에서 촘촘한 줄(many) · 10명 360×600 에서도 순위표 · 화면 스크롤 0 */}
-      <ol className={['ranking', twoCols ? 'two' : '', result.ranking.length >= 8 || (result.drawKing && result.ranking.length >= 4) ? 'many' : '', result.drawKing && result.ranking.length >= 6 ? 'king-two' : ''].filter(Boolean).join(' ')} data-rank-n={result.ranking.length}>
+      <ol ref={olRef} data-fade-scroll="" className={['ranking', twoCols ? 'two' : '', result.ranking.length >= 8 || (result.drawKing && result.ranking.length >= 4) ? 'many' : '', result.drawKing && result.ranking.length >= 6 ? 'king-two' : ''].filter(Boolean).join(' ')} data-rank-n={result.ranking.length}>
         {result.ranking.map((r) => (
           <li
             key={r.accountId}
@@ -118,11 +145,11 @@ export default function GameResult({ socket, players, result, isHost, myAccountI
           >
             {/* ★ 동점자는 공동 순위다 (guide 39절). 서버가 계산해 보낸다 */}
             <span className="rank mono">
-              {r.score > 0 && r.rank <= 3 ? (
+              {anyMedal && (
                 <span className="medal" aria-hidden="true">
-                  {['🥇', '🥈', '🥉'][r.rank - 1]}
+                  {r.score > 0 && r.rank <= 3 ? ['🥇', '🥈', '🥉'][r.rank - 1] : ''}
                 </span>
-              ) : null}{' '}
+              )}
               {r.rank}위
             </span>
             <Avatar nickname={r.nickname} colorIndex={r.colorIndex} accountId={r.accountId} avatarV={players.find((p) => p.accountId === r.accountId)?.avatarV} zoom />

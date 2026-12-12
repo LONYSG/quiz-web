@@ -21,12 +21,21 @@ function mark(el: HTMLElement): void {
   setFlag(el, 'fadeTop', el.scrollTop > 1);
 }
 
-export function markFade(el: HTMLElement): void {
+// ★★★ R154 B — 결과 카드(휴대폰) · 결과 순위표(PC)에도 같은 부품(data-fade-scroll 이 붙은 칸 — GameResult) · fit=false 는 줄 맞춘 띠(R150 B-1)를 재지 않는다
+//   (줄 = 순위 줄 상자라 글 줄 상자로 재는 fitBands 가 맞지 않음 · 흐림 높이는 R149 값 1.5em 그대로)
+export function markFade(el: HTMLElement, fit = true): void {
   const oy = getComputedStyle(el).overflowY;
   const scrolls = (oy === 'auto' || oy === 'scroll') && el.scrollHeight > el.clientHeight + 1;
   const top = scrolls && el.scrollTop > 1;
   const bottom = scrolls && el.scrollTop + el.clientHeight < el.scrollHeight - 1;
-  if (top || bottom) fitBands(el, top, bottom);
+  if (fit && (top || bottom)) fitBands(el, top, bottom);
+  // ★ R154 B (gpt 사진 검수 1 · 2) — sticky 겹침의 top/bottom 은 칸 안쪽 여백 안에서 재진다 → 여백만큼 바깥으로(흐림 띠가 보이는 칸 바닥 · 꼭대기에 닿게).
+  //   맞춤 단계마다 카드 여백이 달라 잰 값을 넘긴다(--fade-pt · --fade-pb)
+  if (!fit && (top || bottom)) {
+    const cs = getComputedStyle(el);
+    el.style.setProperty('--fade-pt', cs.paddingTop);
+    el.style.setProperty('--fade-pb', cs.paddingBottom);
+  }
   setFlag(el, 'fadeTop', top);
   setFlag(el, 'fadeBottom', bottom);
 }
@@ -89,6 +98,7 @@ export function installChatFade(): void {
       if (!(el instanceof HTMLElement)) return;
       if (el.classList.contains('chat-log')) mark(el);
       else if (el.classList.contains('q-text')) markFade(el);
+      else if (el.dataset.fadeScroll != null) markFade(el, false);
     },
     { capture: true, passive: true },
   );
