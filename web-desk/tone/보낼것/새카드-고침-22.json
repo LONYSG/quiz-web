@@ -1,0 +1,862 @@
+{
+ "done": true,
+ "note": "고침-22 입력 · 새 카드 fix 10 · 문장 없음(held) 0 · 앞 고침에서 다시 걸림(again) 0 · 힌트 막힘 0",
+ "items": [
+  {
+   "key": "n13027",
+   "chunk": "411",
+   "fixes": [
+    {
+     "field": "explanation",
+     "span": "보르도액의 효과를 눈여겨본 미야르데는",
+     "why": "해설만 읽으면 미야르데가 누구인지 빠져 있고(재료도 직업을 주지 않음), story1 quote 는 효과가 아니라 '길가 포도나무에만 노균병이 없는 것'을 눈여겨본 것 — 순서가 뒤바뀜(약을 뿌린 줄 알게 되는 건 그다음)",
+     "right": "'미야르데'가 누구인지 한마디(재료에 있는 말로) + '길가 포도나무에만 노균병이 없는 것을 눈여겨봤다'로 시작하고 '보르도액의 효과를 눈여겨본'은 삭제",
+     "kind": "form"
+    },
+    {
+     "field": "explanation",
+     "span": "눈에 띄고 쓴맛이 나는 약을 뿌려 둔 것이었습니다",
+     "why": "story2 quote 는 'a mixture of CuSO4 and lime'(황산구리와 석회 혼합물)로 이 약이 곧 보르도액이라고 풀어 줘야 이야기가 정답으로 끝맺음. 지금은 '약'이라고만 해 정답(보르도액)과 이어지지 않음",
+     "right": "그 약이 황산구리와 석회를 섞은 것이었다(곧 보르도액의 시작)는 말로 끝맺음 — 단 질문이 이미 '황산구리와 생석회'를 말하므로 되풀이를 줄이는 쪽으로",
+     "kind": "context"
+    }
+   ],
+   "blind": "보르도액",
+   "card": {
+    "key": "n13027",
+    "answer": "보르도액",
+    "also": [
+     "보르도 믹스",
+     "Bordeaux mixture"
+    ],
+    "sub": "화초·원예",
+    "grade": 5,
+    "plan": {
+     "open": "포도밭의 약은 원래 무엇을 막았나",
+     "close": "지나가는 사람이 포도를 따 먹지 못하게 뿌렸다"
+    },
+    "question": "황산구리와 생석회를 섞어 만드는 원예용 살진균제는 무엇일까요?",
+    "hint": "이 약에 온통 파랗게 물든 일꾼들 때문에 앵무새라는 뜻의 별명이 붙었습니다.",
+    "explanation": "보르도액의 효과를 눈여겨본 미야르데는 포도밭에서 길가에 가장 가까운 나무들만 노균병에 걸리지 않은 것을 보았습니다. 알고 보니 행인들이 포도를 따 먹지 못하도록 그 나무들에 눈에 띄고 쓴맛이 나는 약을 뿌려 둔 것이었습니다.",
+    "used": [
+     "core",
+     "hintIdea",
+     "story1",
+     "story2"
+    ],
+    "status": "ready"
+   },
+   "material": {
+    "key": "n13027",
+    "answer": "보르도액",
+    "also": [
+     "보르도 믹스",
+     "Bordeaux mixture"
+    ],
+    "major": "생활·상식",
+    "mid": "반려동물·원예",
+    "sub": "화초·원예",
+    "gradeGuess": 5,
+    "core": {
+     "text": "황산구리와 생석회를 섞어 만든 살균제(살진균제)다.",
+     "url": "https://ko.wikipedia.org/wiki/%EB%B3%B4%EB%A5%B4%EB%8F%84%EC%95%A1",
+     "quote": "보르도액(Bordeaux mixture, 보르도 믹스)은 황산구리(CuSO4)와 생석회(CaO)의 혼합물로 살진균제로 사용된다."
+    },
+    "story": [
+     {
+      "text": "미야르데는 길가에 가장 가까운 포도나무에만 노균병이 보이지 않는 것을 눈여겨보았다.",
+      "url": "https://en.wikipedia.org/wiki/Bordeaux_mixture",
+      "quote": "Millardet then noted that vines closest to the roads did not show mildew, while all other vines were affected."
+     },
+     {
+      "text": "알아보니 그 나무들에는 지나가는 사람이 포도를 따 먹지 못하게, 눈에 띄고 쓴맛이 나는 약을 뿌려 둔 것이었다.",
+      "url": "https://en.wikipedia.org/wiki/Bordeaux_mixture",
+      "quote": "After inquiries, he found out those vines had been sprayed with a mixture of CuSO4 and lime to deter passersby from eating the grapes, since this treatment was both visible and bitter-tasting"
+     },
+     {
+      "text": "구리 이온이 흙에 쌓이기 때문에 계속 쓰면 중금속 오염이 생긴다.",
+      "url": "https://en.wikipedia.org/wiki/Bordeaux_mixture",
+      "quote": "Because the copper ions build up in the soil, continuous use will cause heavy metal pollution."
+     }
+    ],
+    "hintIdea": {
+     "text": "일꾼들이 온통 파랗게 물들어 '앵무새'라는 뜻의 별명이 붙었다.",
+     "url": "https://en.wikipedia.org/wiki/Bordeaux_mixture",
+     "quote": "The mixture was nicknamed perico, or \"parakeet\", because it would turn workers completely blue."
+    },
+    "legend": false,
+    "storyGood": true,
+    "care": "발표 연도가 한국어판과 영어판에서 달라 연도는 넣지 않음.",
+    "why": "포도 도둑을 막으려던 약이 병을 막는 약이 되었다.",
+    "spellNote": "",
+    "storyDropped": 0,
+    "spelling": "dict"
+   }
+  },
+  {
+   "key": "n13043",
+   "chunk": "412",
+   "fixes": [
+    {
+     "field": "question",
+     "span": "바다소목 포유류 가운데 목뼈가 여섯 개뿐인 무리",
+     "why": "바다소목에는 듀공도 있고(재료 care 도 '듀공은 대기 중인 별개 정답'이라 헷갈리지 않게 구분하라 함). 질문 · 힌트 어디에도 듀공과 가르는 단서가 없고, 재료엔 듀공의 목뼈 수가 없어 질문만 읽고는 매너티 · 듀공이 같이 맞을 수 있음",
+     "right": "듀공과 가르는 단서를 더함(재료 care 가 말한 꼬리 모양 등 — 재료 quote 에 그 사실이 있어야 함) 또는 질문을 '목뼈가 여섯 개뿐인'이 듀공과 달라지는 사실에 기대게",
+     "kind": "unique"
+    }
+   ],
+   "blind": "매너티",
+   "card": {
+    "key": "n13043",
+    "answer": "매너티",
+    "also": [
+     "manatee"
+    ],
+    "sub": "포유류",
+    "grade": 4,
+    "plan": {
+     "open": "어금니는 어떻게 교체될까",
+     "close": "뒤에서 난 어금니가 앞쪽으로 옮겨 간다"
+    },
+    "question": "바다소목 포유류 가운데 목뼈가 여섯 개뿐인 무리는 무엇일까요?",
+    "hint": "몸집에 비해 장이 길어서 보통 45미터쯤 됩니다.",
+    "explanation": "매너티의 어금니는 줄 뒤쪽에서 새로 나서 조금씩 앞으로 움직입니다. 컨베이어 벨트처럼 움직이는 새 어금니가 앞쪽의 이를 대신하는 방식입니다.",
+    "used": [
+     "core",
+     "hintIdea",
+     "story1",
+     "story3"
+    ],
+    "status": "ready"
+   },
+   "material": {
+    "key": "n13043",
+    "answer": "매너티",
+    "also": [
+     "manatee"
+    ],
+    "major": "자연과학",
+    "mid": "동물",
+    "sub": "포유류",
+    "gradeGuess": 4,
+    "core": {
+     "text": "매너티는 바다소목 매너티과에 속하는 포유동물이다.",
+     "url": "https://ko.wikipedia.org/wiki/%EB%A7%A4%EB%84%88%ED%8B%B0",
+     "quote": "매너티(영어: manatee)는 바다소목 매너티과에 속하는 포유동물의 총칭이다."
+    },
+    "story": [
+     {
+      "text": "어금니가 뒤에서 새로 나와 컨베이어 벨트처럼 천천히 앞으로 이동하며 교체된다.",
+      "url": "https://en.wikipedia.org/wiki/Manatee",
+      "quote": "Posterior molars erupt at the back of the row and slowly move forward to replace these like enamel crowns on a conveyor belt, similarly to elephants."
+     },
+     {
+      "text": "수면에서 새끼를 안고 젖을 먹이는 습성 때문에 뱃사람들이 인어로 오인하기도 했다.",
+      "url": "https://ko.wikipedia.org/wiki/%EB%A7%A4%EB%84%88%ED%8B%B0",
+      "quote": "수면에서 새끼를 안고 젖을 먹이는 습성이 있어 뱃사람들로부터 인어로 오인되기도 하며, '바다의 인어'라는 별명이 붙여졌다."
+     },
+     {
+      "text": "창자가 약 45m로, 몸집에 비해 유난히 길다.",
+      "url": "https://en.wikipedia.org/wiki/Manatee",
+      "quote": "Generally, the intestines are about 45 meters, unusually long for an animal of the manatee's size."
+     }
+    ],
+    "hintIdea": {
+     "text": "포유류로는 드물게 목뼈가 6개뿐이다.",
+     "url": "https://en.wikipedia.org/wiki/Manatee",
+     "quote": "The manatee is unusual among mammals in having just six cervical vertebrae"
+    },
+    "legend": false,
+    "care": "듀공은 이미 대기 중인 별개 정답이다. 질문이 듀공과 헷갈리지 않게 꼬리 모양 등으로 구분해야 한다.",
+    "why": "인어 이야기, 목뼈 6개, 계속 교체되는 이빨처럼 뜻밖의 특징이 많다.",
+    "spellNote": "",
+    "storyGood": true,
+    "storyDropped": 0,
+    "spelling": "wiki"
+   }
+  },
+  {
+   "key": "n13063",
+   "chunk": "413",
+   "fixes": [
+    {
+     "field": "question",
+     "span": "밀의 수확 잠재력과 낟알 품질에 호밀의 병과 환경을 견디는 성질을 합친 교배 작물",
+     "why": "정답 '라이밀' = 호밀(rye) + 밀. 질문이 '밀'과 '호밀'을 그대로 말해 이름 뜻풀이만으로 정답 글자(밀 · 라이)가 드러남",
+     "right": "'밀'·'호밀' 낱말을 직접 쓰지 말고 성질 쪽(수확량 · 낟알 품질 · 병과 환경 저항을 한 몸에 지닌 교배 곡물)으로 풀거나, 교배 부모를 힌트 이후로 미룸",
+     "kind": "answerleak"
+    }
+   ],
+   "blind": "트리티케일",
+   "card": {
+    "key": "n13063",
+    "answer": "라이밀",
+    "also": [
+     "트리티케일",
+     "triticale"
+    ],
+    "sub": "작물·과일",
+    "grade": 4,
+    "plan": {
+     "open": "두 작물을 교배하면 곧바로 씨를 받을 수 있을까",
+     "close": "처음 교배한 개체는 번식 능력이 없었다"
+    },
+    "question": "밀의 수확 잠재력과 낟알 품질에 호밀의 병과 환경을 견디는 성질을 합친 교배 작물은 무엇일까요?",
+    "hint": "대부분 가축 먹이로 재배하지만 아침 식사용 시리얼의 재료로도 쓰입니다.",
+    "explanation": "라이밀을 얻기 위해 밀과 호밀을 교배하면 처음 얻은 잡종은 번식할 수 없습니다. 콜히친이라는 물질로 염색체 세트 수를 늘리면 이 잡종도 번식할 수 있게 됩니다.",
+    "used": [
+     "core",
+     "hintIdea",
+     "story2"
+    ],
+    "status": "ready"
+   },
+   "material": {
+    "key": "n13063",
+    "answer": "라이밀",
+    "also": [
+     "트리티케일",
+     "triticale"
+    ],
+    "major": "자연과학",
+    "mid": "식물",
+    "sub": "작물·과일",
+    "gradeGuess": 4,
+    "core": {
+     "text": "밀의 수확량·품질에 호밀의 병·환경 저항성을 합친 밀과 호밀의 잡종 곡물",
+     "url": "https://en.wikipedia.org/wiki/Triticale",
+     "quote": "As a rule, triticale combines the yield potential and grain quality of wheat with the disease and environmental tolerance (including soil conditions) of rye."
+    },
+    "story": [
+     {
+      "text": "영문명 트리티케일은 밀속 학명 트리티쿰과 호밀속 학명 세칼레를 합친 말이다",
+      "url": "https://ko.wikipedia.org/wiki/%EB%9D%BC%EC%9D%B4%EB%B0%80",
+      "quote": "학명 \"트리티(코세)칼레\" 및 영문명 \"트리티케일\"은 밀속의 학명인 \"트리티쿰(Triticum)\"과 호밀속의 학명인 \"세칼레(Secale)\"를 조합해 만든 혼성어이다."
+     },
+     {
+      "text": "처음 만든 잡종은 씨를 맺지 못해, 콜히친으로 염색체를 배로 늘려야 번식할 수 있다",
+      "url": "https://en.wikipedia.org/wiki/Triticale",
+      "quote": "The resulting hybrid is sterile and must be treated with colchicine to induce polyploidy and thus the ability to reproduce itself."
+     },
+     {
+      "text": "드라마 스타트렉의 한 에피소드는 이 곡물에서 만들어 낸 가상의 곡물을 지키는 이야기다",
+      "url": "https://en.wikipedia.org/wiki/Triticale",
+      "quote": "An episode of the popular TV series Star Trek, \"The Trouble with Tribbles\", revolved around the protection of a grain developed from triticale."
+     }
+    ],
+    "hintIdea": {
+     "text": "주로 가축 먹이로 재배하지만 일부 시리얼에도 들어간다",
+     "url": "https://en.wikipedia.org/wiki/Triticale",
+     "quote": "It is grown mostly for forage or fodder, although some triticale-based foods can be purchased at health food stores, and it can be found in some breakfast cereals."
+    },
+    "legend": false,
+    "care": "",
+    "why": "밀과 호밀을 섞어 사람이 만든 곡물",
+    "spellNote": "한국어 위키백과 표제어는 '라이밀'. '트리티케일'도 정답으로 받음",
+    "storyDropped": 0,
+    "spelling": "dict"
+   }
+  },
+  {
+   "key": "n13065",
+   "chunk": "413",
+   "fixes": [
+    {
+     "field": "question",
+     "span": "야자 가운데 그 열매가 한국의 대추와 닮은 것",
+     "why": "정답 '대추야자'의 두 낱말(대추 · 야자)이 질문에 그대로 있음 — 정답 이름 핵심 낱말 노출",
+     "right": "'대추'·'야자'를 질문에서 빼고(예: 중동에서 주식에 가까울 만큼 널리 먹는 열매를 맺는 나무) 다른 단서로 좁힘. 단, '야자'를 빼면 힌트(국장의 나무)와 함께 좁혀지는지 확인",
+     "kind": "answerleak"
+    }
+   ],
+   "blind": "대추야자",
+   "card": {
+    "key": "n13065",
+    "answer": "대추야자",
+    "also": [
+     "date palm",
+     "대추야자나무",
+     "Phoenix dactylifera"
+    ],
+    "sub": "작물·과일",
+    "grade": 4,
+    "plan": {
+     "open": "오래된 씨앗에서 자란 나무도 열매를 맺었나",
+     "close": "싹을 틔운 뒤 수분에 성공해 열매가 자랐다"
+    },
+    "question": "중동에서 주식에 가까울 만큼 널리 먹는 열매를 맺는 야자 가운데 그 열매가 한국의 대추와 닮은 것은 무엇일까요?",
+    "hint": "사우디아라비아의 국장에도 이 야자나무가 들어 있습니다.",
+    "explanation": "2005년 이스라엘 연구진은 약 2천 년 된 대추야자 씨앗에서 싹을 틔웠습니다. 그 씨앗에서 자란 수나무의 꽃가루를 암나무에 옮겨 2021년에는 열매까지 얻었습니다.",
+    "used": [
+     "core",
+     "story1",
+     "story2",
+     "story3"
+    ],
+    "status": "ready"
+   },
+   "material": {
+    "key": "n13065",
+    "answer": "대추야자",
+    "also": [
+     "date palm",
+     "대추야자나무",
+     "Phoenix dactylifera"
+    ],
+    "major": "자연과학",
+    "mid": "식물",
+    "sub": "작물·과일",
+    "gradeGuess": 4,
+    "core": {
+     "text": "열매를 중동에서 주식에 가까울 만큼 널리 먹는 야자나무",
+     "url": "https://ko.wikipedia.org/wiki/%EB%8C%80%EC%B6%94%EC%95%BC%EC%9E%90",
+     "quote": "대추와 유사하게 생긴 열매는 식용하며, 중동 지역에서는 주식에 가까울 정도로 널리 먹는다."
+    },
+    "story": [
+     {
+      "text": "2005년 이스라엘 연구진이 약 2000년 된 씨앗을 싹 틔웠다",
+      "url": "https://en.wikipedia.org/wiki/Judean_date_palm",
+      "quote": "In 2005, a team of Israeli scientists sprouted a preserved 2,000-year-old seed, the oldest seed germinated with human-assistance."
+     },
+     {
+      "text": "2021년에는 그렇게 되살린 수나무 '므두셀라'의 꽃가루를 받은 암나무에서 열매가 열렸다",
+      "url": "https://en.wikipedia.org/wiki/Judean_date_palm",
+      "quote": "As of June 2021, dates have grown from the pollination of Hannah, one of the female specimens, by Methuselah."
+     },
+     {
+      "text": "사우디아라비아 국장에 그려진 야자나무가 이 나무다",
+      "url": "https://ko.wikipedia.org/wiki/%EB%8C%80%EC%B6%94%EC%95%BC%EC%9E%90",
+      "quote": "현 사우디아라비아의 국장에 새겨져 있는 야자나무도 이 대추야자나무이다."
+     }
+    ],
+    "hintIdea": {
+     "text": "성서에 여러 번 나오는 '종려나무'가 바로 이 나무다",
+     "url": "https://ko.wikipedia.org/wiki/%EB%8C%80%EC%B6%94%EC%95%BC%EC%9E%90",
+     "quote": "대추야자와 그 열매는 오래전부터 널리 알려졌던 것이며, 성서에 여러 차례 나오는 종려나무도 바로 이 대추야자나무를 의미하는 것이다"
+    },
+    "storyGood": true,
+    "legend": false,
+    "care": "대추나무와는 다른 식물",
+    "why": "2000년 잠든 씨앗이 싹을 틔워 열매까지 맺었다",
+    "spellNote": "",
+    "storyDropped": 0,
+    "spelling": "dict"
+   }
+  },
+  {
+   "key": "n13103",
+   "chunk": "415",
+   "fixes": [
+    {
+     "field": "explanation",
+     "span": "연구진은 주사 터널링 현미경을 써서 … 회사 이름의 머리글자 세 개를 써 보인 것입니다",
+     "why": "해설만 읽으면 '연구진'이 누구인지, '회사'가 어디인지, 언제인지 모름(IBM · 1989 가 재료 story1 text 에 있는데 빠짐)",
+     "right": "'1989년 IBM 연구진은 …' 처럼 누가 · 언제를 넣고 마지막 문장은 'IBM 세 글자를 써 보인 것'으로 끝맺기",
+     "kind": "form"
+    }
+   ],
+   "blind": "주사 터널링 현미경",
+   "card": {
+    "key": "n13103",
+    "answer": "주사 터널링 현미경",
+    "also": [
+     "STM",
+     "주사 터널 현미경",
+     "scanning tunneling microscope"
+    ],
+    "sub": "20세기 이후 발명",
+    "grade": 5,
+    "plan": {
+     "open": "원자를 볼 수 있게 되자 무엇까지 했나",
+     "close": "제논 원자로 회사 이름의 머리글자를 만들었다"
+    },
+    "question": "전기가 통하는 뾰족한 탐침과 표면 사이에서 양자 효과로 흐르는 전류를 읽어 원자 수준의 표면을 보는 장치는 무엇일까요?",
+    "hint": "개발자인 게르트 비니히와 하인리히 로러는 이 장치로 1986년 노벨 물리학상을 받았습니다.",
+    "explanation": "연구진은 주사 터널링 현미경을 써서 차갑게 식힌 니켈 결정 표면에 제논 원자 35개를 배열했습니다. 원자 하나하나를 옮겨 회사 이름의 머리글자 세 개를 써 보인 것입니다.",
+    "used": [
+     "core",
+     "hintIdea",
+     "story1",
+     "story2",
+     "story3"
+    ],
+    "status": "ready"
+   },
+   "material": {
+    "key": "n13103",
+    "answer": "주사 터널링 현미경",
+    "also": [
+     "STM",
+     "주사 터널 현미경",
+     "scanning tunneling microscope"
+    ],
+    "major": "기술·의학",
+    "mid": "발명·발견",
+    "sub": "20세기 이후 발명",
+    "gradeGuess": 5,
+    "core": {
+     "text": "표면을 원자 수준에서 영상화하는 주사 탐침 현미경의 한 종류",
+     "url": "https://en.wikipedia.org/wiki/Scanning_tunneling_microscope",
+     "quote": "A scanning tunneling microscope (STM) is a type of scanning probe microscope used for imaging surfaces at the atomic level."
+    },
+    "story": [
+     {
+      "text": "1989년 IBM 과학자들은 이 장치로 제논 원자 35개를 하나씩 배열해 'IBM' 글자를 썼다",
+      "url": "https://en.wikipedia.org/wiki/IBM_(atoms)",
+      "quote": "A scanning tunneling microscope was used to arrange 35 individual xenon atoms on a substrate of chilled crystal of nickel to spell out the three letter company initialism."
+     },
+     {
+      "text": "1981년에 개발했고 게르트 비니히와 하인리히 로러는 이 공로로 1986년 노벨 물리학상을 받았다",
+      "url": "https://en.wikipedia.org/wiki/Scanning_tunneling_microscope",
+      "quote": "Its development in 1981 earned its inventors, Gerd Binnig and Heinrich Rohrer, then at IBM Zürich, the Nobel Prize in Physics in 1986."
+     },
+     {
+      "text": "양자 터널링 개념을 바탕으로 작동한다",
+      "url": "https://en.wikipedia.org/wiki/Scanning_tunneling_microscope",
+      "quote": "STM is based on the concept of quantum tunneling."
+     }
+    ],
+    "hintIdea": {
+     "text": "아주 뾰족한 도체 바늘 끝으로 표면을 감지한다",
+     "url": "https://en.wikipedia.org/wiki/Scanning_tunneling_microscope",
+     "quote": "STM senses the surface by using an extremely sharp conducting tip that can distinguish features smaller than 0.1 nm with a 0.01 nm (10 pm) depth resolution."
+    },
+    "legend": false,
+    "storyGood": true,
+    "care": "원자힘 현미경 · 주사 전자 현미경과 구별할 것",
+    "why": "원자를 보는 데서 그치지 않고 옮겨서 글씨까지 썼다",
+    "hintRisk": true,
+    "spellNote": "한국어 위키 표제어를 따름",
+    "storyDropped": 0,
+    "spelling": "wiki"
+   }
+  },
+  {
+   "key": "n13105",
+   "chunk": "415",
+   "fixes": [
+    {
+     "field": "hint",
+     "span": "보통의 화성행 우주선도 햇빛의 압력으로 경로가 수천 킬로미터 달라질 수 있어 궤도를 계산할 때 그 힘을 반영합니다.",
+     "why": "질문이 이미 햇빛이 표면을 누르는 힘으로 나아간다고 말해, 힌트(햇빛의 압력)가 같은 사실을 되풀이 — 답에 가까워지는 새 단서가 없음(ok 재독에서 이 창이 잡음)",
+     "right": "질문에 없는 단서(story1 케플러의 혜성 꼬리 관찰 등 재료 안에서)로 바꾸기",
+     "kind": "repeat"
+    }
+   ],
+   "blind": "태양돛",
+   "card": {
+    "key": "n13105",
+    "answer": "태양돛",
+    "also": [
+     "태양 돛",
+     "솔라 세일",
+     "태양 범선",
+     "태양광 돛단배",
+     "solar sail"
+    ],
+    "sub": "20세기 이후 발명",
+    "grade": 5,
+    "plan": {
+     "open": "빛만으로 우주선을 밀 수 있었나",
+     "close": "두 우주선이 실제 추진에 성공했다"
+    },
+    "question": "우주선에 넓은 막을 펼쳐 햇빛이 표면을 누르는 힘으로 앞으로 나아가는 추진 장치는 무엇일까요?",
+    "hint": "보통의 화성행 우주선도 햇빛의 압력으로 경로가 수천 킬로미터 달라질 수 있어 궤도를 계산할 때 그 힘을 반영합니다.",
+    "explanation": "태양돛은 실제 우주선을 움직였습니다. 2010년에 발사된 이카로스와 2019년에 발사된 라이트세일 2가 이 방식으로 추진에 성공했습니다.",
+    "used": [
+     "core",
+     "hintIdea",
+     "story2"
+    ],
+    "status": "ready"
+   },
+   "material": {
+    "key": "n13105",
+    "answer": "태양돛",
+    "also": [
+     "태양 돛",
+     "솔라 세일",
+     "태양 범선",
+     "태양광 돛단배",
+     "solar sail"
+    ],
+    "major": "기술·의학",
+    "mid": "발명·발견",
+    "sub": "20세기 이후 발명",
+    "gradeGuess": 5,
+    "core": {
+     "text": "넓은 면에 햇빛이 가하는 복사압으로 우주선을 추진하는 방식",
+     "url": "https://en.wikipedia.org/wiki/Solar_sail",
+     "quote": "Solar sails (also known as lightsails, light sails, and photon sails) are a method of spacecraft propulsion using radiation pressure exerted by sunlight on large surfaces."
+    },
+    "story": [
+     {
+      "text": "케플러는 혜성 꼬리가 태양 반대쪽을 향하는 것을 보고 태양이 그 원인이라고 제안했다",
+      "url": "https://en.wikipedia.org/wiki/Solar_sail",
+      "quote": "Johannes Kepler observed that comet tails point away from the Sun and suggested that the Sun caused the effect."
+     },
+     {
+      "text": "이 방식을 추진에 성공적으로 쓴 우주선은 2010년 발사한 이카로스와 2019년 발사한 라이트세일 2호다",
+      "url": "https://en.wikipedia.org/wiki/Solar_sail",
+      "quote": "The two spacecraft to successfully use the technology for propulsion were IKAROS, launched in 2010, and LightSail-2, launched in 2019."
+     },
+     {
+      "text": "움직이는 부품이 적고 추진제를 쓰지 않아 여러 번 화물 운반에 쓸 가능성이 있다",
+      "url": "https://en.wikipedia.org/wiki/Solar_sail",
+      "quote": "Since they have few moving parts and use no propellant, they could potentially be used numerous times for the delivery of payloads."
+     }
+    ],
+    "hintIdea": {
+     "text": "화성으로 가는 보통 우주선도 햇빛의 압력 때문에 수천 km 밀려나 궤도를 짤 때 계산에 넣어야 한다",
+     "url": "https://en.wikipedia.org/wiki/Solar_sail",
+     "quote": "A typical spacecraft going to Mars, for example, will be displaced thousands of kilometers by solar pressure, so the effects must be accounted for in trajectory planning, which has been done since the time of the earliest interplanetary spacecraft of the 1960s."
+    },
+    "legend": false,
+    "storyGood": true,
+    "care": "태양풍을 쓰는 방식(전기 돛 · 자기 돛)이나 태양전지판과 다름",
+    "why": "연료 없이 햇빛만으로 가는 우주 돛단배",
+    "spellNote": "한국어 위키 '복사압' · 'IKAROS' 문서에서 '태양돛'을 씀",
+    "storyDropped": 0,
+    "spelling": "wiki"
+   }
+  },
+  {
+   "key": "n13110",
+   "chunk": "415",
+   "fixes": [
+    {
+     "field": "question",
+     "span": "오타를 노려",
+     "why": "정답 '타이포(typo)스쿼팅'의 타이포 = 오타. 질문이 이름의 뜻풀이를 그대로 옮겨 정답 글자 조각이 드러난다(재료 care 는 '오타'를 넣어 피싱과 구별하라 했으나, 같은 뜻을 '철자를 잘못 치는 실수' · '잘못 친 주소'로 풀면 구별도 되고 덜 드러난다)",
+     "right": "'오타' 대신 '글자를 잘못 눌러 틀린 주소를 치는 실수'처럼 풀어 쓰기",
+     "kind": "answerleak"
+    }
+   ],
+   "blind": "타이포스쿼팅",
+   "card": {
+    "key": "n13110",
+    "answer": "타이포스쿼팅",
+    "also": [
+     "typosquatting",
+     "URL 하이재킹"
+    ],
+    "sub": "정보 보안",
+    "grade": 5,
+    "plan": {
+     "open": "웹 주소 오타가 어디로 이어졌나",
+     "close": "항공사 사이트 대신 할인 여행 판매 사이트였다"
+    },
+    "question": "브라우저에 웹사이트 주소를 직접 입력할 때 나는 오타를 노려 이용자를 엉뚱한 사이트로 보내는 수법은 무엇일까요?",
+    "hint": "잘못 들어간 사이트의 내용까지 진짜와 비슷하면 사용자는 제대로 찾아왔다고 생각할 수 있습니다.",
+    "explanation": "타이포스쿼팅으로 에어프랑스의 공식 웹사이트를 찾던 이용자들이 할인 여행을 파는 사이트로 넘어간 사례가 있습니다. 항공사 이름을 이루는 영문자 두 개의 순서가 뒤바뀐 주소였습니다.",
+    "used": [
+     "core",
+     "hintIdea",
+     "story2"
+    ],
+    "status": "ready"
+   },
+   "material": {
+    "key": "n13110",
+    "answer": "타이포스쿼팅",
+    "also": [
+     "typosquatting",
+     "URL 하이재킹"
+    ],
+    "major": "기술·의학",
+    "mid": "컴퓨터·인터넷",
+    "sub": "정보 보안",
+    "gradeGuess": 5,
+    "core": {
+     "text": "이용자가 웹 주소를 칠 때 내는 오타를 노리는 수법",
+     "url": "https://en.wikipedia.org/wiki/Typosquatting",
+     "quote": "Typosquatting, also called URL hijacking, a sting site, a cousin domain, or a fake URL, is a form of cybersquatting which relies on mistakes such as typos made by Internet users when inputting a website address into a web browser."
+    },
+    "story": [
+     {
+      "text": "구글 주소를 살짝 틀린 goggle.com은 접속만 해도 악성코드가 대량 설치돼, 2006년 맥아피의 웹 안전 캠페인 소재가 됐다",
+      "url": "https://en.wikipedia.org/wiki/Typosquatting",
+      "quote": "Goggle.com, a typosquatted version of Google.com, was the subject of a 2006 web safety promotion by McAfee, a computer security company, which depicted the significant amounts of malware installed through drive-by downloads upon accessing the site at the time, such as a rogue anti-spyware program known as SpySheriff."
+     },
+     {
+      "text": "에어프랑스의 철자를 바꾼 주소는 이용자를 할인 여행을 파는 사이트로 빼돌렸다",
+      "url": "https://en.wikipedia.org/wiki/Typosquatting",
+      "quote": "Similarly, www.airfrance.com has been typosquatted by www.arifrance.com, diverting users to a website peddling discount travel (although it now redirects to a warning from Air France about malware)."
+     },
+     {
+      "text": "레고는 309건의 도메인 분쟁 절차에 약 50만 달러를 썼다",
+      "url": "https://en.wikipedia.org/wiki/Typosquatting",
+      "quote": "Lego, for example, has spent roughly US$500,000 on taking 309 cases through UDRP proceedings."
+     }
+    ],
+    "hintIdea": {
+     "text": "접속한 사람은 베낀 화면 때문에 진짜 사이트에 왔다고 속을 수 있다",
+     "url": "https://en.wikipedia.org/wiki/Typosquatting",
+     "quote": "Once on the typosquatter's site, the user may be tricked into thinking that they are actually on the real site through the use of copied or similar content."
+    },
+    "legend": false,
+    "storyGood": true,
+    "care": "피싱 · 사이버스쿼팅과 구별되도록 '오타'를 질문에 넣을 것",
+    "why": "손가락 실수 하나가 함정이 된다",
+    "spellNote": "한국어 위키 표제어를 따름",
+    "storyDropped": 0,
+    "spelling": "wiki"
+   }
+  },
+  {
+   "key": "n13123",
+   "chunk": "416",
+   "fixes": [
+    {
+     "field": "question",
+     "span": "수정란 하나에서 나온 여러 개체가 소화와 번식 같은 일을 나눠 맡으며 한 몸처럼 살아가는 바다 동물 무리",
+     "why": "질문만 읽으면 군체를 이루는 다른 바다 동물(히드로충류 군체 · 산호 · 이끼벌레 등)도 맞을 수 있어 정답이 둘 이상. 관해파리만의 단서(떠다니는 · 부레로 뜨고 제트 추진을 하는 군체 — story1 quote)가 질문에 없음",
+     "right": "'물에 떠다니며' · '몸이 뜨고 움직이는 일까지 나눠 맡는' 같은 단서를 더해 관해파리로 좁히기",
+     "kind": "unique"
+    }
+   ],
+   "blind": "군체",
+   "card": {
+    "key": "n13123",
+    "answer": "관해파리",
+    "also": [
+     "관해파리목",
+     "siphonophore"
+    ],
+    "sub": "어류·해양 생물",
+    "grade": 5,
+    "plan": {
+     "open": "한 생물이 얼마나 긴 고리를 이뤘나",
+     "close": "닝갈루 해안 인근에서 약 47미터 길이의 고리가 발견됐다"
+    },
+    "question": "수정란 하나에서 나온 여러 개체가 소화와 번식 같은 일을 나눠 맡으며 한 몸처럼 살아가는 바다 동물 무리는 무엇일까요?",
+    "hint": "생물 분류학자 린네가 1758년에 ‘포르투갈 군함’이라는 별명이 붙은 종을 이 무리에서 처음으로 기록했습니다.",
+    "explanation": "2020년 슈미트 해양연구소는 호주 닝갈루 해안 근처 바닷속 협곡에서 거대한 관해파리를 발견했다고 발표했습니다. 발견된 개체가 이룬 고리는 지름 약 15미터에 둘레가 약 47미터였습니다.",
+    "used": [
+     "core",
+     "hintIdea",
+     "story1",
+     "story2"
+    ],
+    "status": "ready"
+   },
+   "material": {
+    "key": "n13123",
+    "answer": "관해파리",
+    "also": [
+     "관해파리목",
+     "siphonophore"
+    ],
+    "major": "자연과학",
+    "mid": "동물",
+    "sub": "어류·해양 생물",
+    "gradeGuess": 5,
+    "core": {
+     "text": "개체와 군체의 경계가 흐릿한 자포동물 무리",
+     "url": "https://en.wikipedia.org/wiki/Siphonophore",
+     "quote": "Siphonophores are highly polymorphic and complex organisms, which blur the line between individual organisms (\"regular\" animals, built from organs and cells) and colonial organisms (e.g., corals, where each polyp can in principle live on its own)."
+    },
+    "story": [
+     {
+      "text": "하나의 수정란에서 생긴 개충들이 모여 번식·소화·부력·이동 등을 맡는 군체를 이룬다",
+      "url": "https://en.wikipedia.org/wiki/Siphonophore",
+      "quote": "Zooids are multicellular units that develop from a single fertilized egg and combine to create functional colonies able to reproduce, digest, float, maintain body positioning, and use jet propulsion to move."
+     },
+     {
+      "text": "2020년 호주 닝갈루 앞바다에서 고리 길이 약 47m의 개체가 발견됐고, 기록상 가장 긴 동물일 수 있다",
+      "url": "https://en.wikipedia.org/wiki/Siphonophore",
+      "quote": "On April 6, 2020, the Schmidt Ocean Institute announced the discovery of a giant Apolemia siphonophore in submarine canyons near Ningaloo Coast, measuring 15 m (49 ft) diameter with a ring approximately 47 m (154 ft) long, possibly the largest siphonophore, and longest animal, ever recorded."
+     },
+     {
+      "text": "Erenna sirena라는 종은 붉은빛을 내는 것이 확인된 두 번째 생물이었다",
+      "url": "https://en.wikipedia.org/wiki/Siphonophore",
+      "quote": "a siphonophore, Erenna sirena, was only the second life form found to produce a red light"
+     }
+    ],
+    "hintIdea": {
+     "text": "영어로 '포르투갈 군함'이라 불리는 바다 생물이 이 무리이며, 1758년 린네가 이 무리에서 처음 기술했다",
+     "url": "https://en.wikipedia.org/wiki/Siphonophore",
+     "quote": "Carl Linnaeus described the first siphonophore, the Portuguese man o' war, in 1758."
+    },
+    "legend": false,
+    "care": "해파리(이미 있는 정답)와 다른 대상 · 힌트에 '작은부레관해파리'라는 이름을 쓰면 정답이 드러남",
+    "why": "한 마리처럼 보이지만 여럿이 분업하는 동물",
+    "spellNote": "",
+    "storyGood": true,
+    "storyDropped": 0,
+    "spelling": "wiki"
+   }
+  },
+  {
+   "key": "n13124",
+   "chunk": "416",
+   "fixes": [
+    {
+     "field": "question",
+     "span": "아주 깊은 바다에 사는 동물들이 얕은 물에 사는 가까운 친척 종보다 큰 몸집을 갖는",
+     "why": "정답 '심해 거대증' = 깊은 바다(심해) + 큰 몸집(거대). 질문이 이름의 뜻풀이를 그대로 옮겨 정답 글자가 드러남. 힌트는 정답 낱말 조각 없음",
+     "right": "이름 뜻을 직접 풀지 말고 사례 · 현상으로 묻기(예: 같은 무리에서 수심이 깊은 곳에 사는 종일수록 몸이 유난히 커지는 경향 — 대왕등각류 · 대왕오징어는 이미 정답이라 쓰지 말 것) 또는 상위가 '정의 질문은 불가피'로 보면 note 로 내리기",
+     "kind": "answerleak"
+    }
+   ],
+   "blind": "심해 거대증",
+   "card": {
+    "key": "n13124",
+    "answer": "심해 거대증",
+    "also": [
+     "심해 거대화",
+     "deep-sea gigantism",
+     "abyssal gigantism"
+    ],
+    "sub": "어류·해양 생물",
+    "grade": 5,
+    "plan": {
+     "open": "작은 바닥 생물에게도 같은 경향이 있을까",
+     "close": "1밀리미터 체를 통과하는 무리에서는 반대 경향이 보인다"
+    },
+    "question": "아주 깊은 바다에 사는 동물들이 얕은 물에 사는 가까운 친척 종보다 큰 몸집을 갖는 경향을 무엇이라고 할까요?",
+    "hint": "낮은 수온이나 포식 압력이 줄어드는 환경 등이 가능한 이유로 제안됐습니다.",
+    "explanation": "심해 거대증은 동물의 크기와 수심이 늘 같은 방향으로 변한다는 법칙은 아닙니다. 1밀리미터짜리 체 눈을 통과할 만큼 작은 바닥 생물은 오히려 깊은 곳에 사는 종일수록 크기가 작아지는 경향을 보입니다.",
+    "used": [
+     "core",
+     "story1",
+     "story3"
+    ],
+    "status": "ready"
+   },
+   "material": {
+    "key": "n13124",
+    "answer": "심해 거대증",
+    "also": [
+     "심해 거대화",
+     "deep-sea gigantism",
+     "abyssal gigantism"
+    ],
+    "major": "자연과학",
+    "mid": "동물",
+    "sub": "어류·해양 생물",
+    "gradeGuess": 5,
+    "core": {
+     "text": "심해에 사는 종이 얕은 곳의 친척보다 커지는 경향",
+     "url": "https://en.wikipedia.org/wiki/Deep-sea_gigantism",
+     "quote": "In zoology, deep-sea gigantism, or abyssal gigantism, is the tendency for species of deep-sea dwelling animals to be larger than their shallower-water relatives across a large taxonomic range."
+    },
+    "story": [
+     {
+      "text": "설명으로는 낮은 수온, 먹이 부족, 적은 포식 압력, 많은 용존산소 등이 제안돼 있다",
+      "url": "https://en.wikipedia.org/wiki/Deep-sea_gigantism",
+      "quote": "Proposed explanations for this type of gigantism include necessary adaptation to colder temperature, food scarcity, reduced predation pressure and increased dissolved oxygen concentrations in the deep sea."
+     },
+     {
+      "text": "대왕등각류는 사육 상태에서 먹이 없이 5년을 버틸 수 있다",
+      "url": "https://en.wikipedia.org/wiki/Deep-sea_gigantism",
+      "quote": "they can also survive 5 years without food in captivity."
+     },
+     {
+      "text": "아주 작은 중형저서생물에서는 반대로 깊을수록 작아진다",
+      "url": "https://en.wikipedia.org/wiki/Deep-sea_gigantism",
+      "quote": "Deep-sea gigantism is not generally observed in the meiofauna (organisms that pass through a 1 mm (0.039 in) mesh), which actually exhibit the reverse trend of decreasing size with depth."
+     }
+    ],
+    "hintIdea": {
+     "text": "동물은 몸집이 클수록 대사 효율이 높아진다는 법칙이 설명에 쓰인다",
+     "url": "https://en.wikipedia.org/wiki/Deep-sea_gigantism",
+     "quote": "the larger an animal gets, the more efficient its metabolism becomes"
+    },
+    "legend": false,
+    "care": "대왕등각류·대왕오징어(이미 있는 정답)는 예시일 뿐 다른 대상",
+    "why": "먹을 것 없는 깊은 바다에서 오히려 몸집이 커진다",
+    "hintRisk": true,
+    "spellNote": "",
+    "storyDropped": 0,
+    "spelling": "wiki"
+   }
+  },
+  {
+   "key": "n13125",
+   "chunk": "416",
+   "fixes": [
+    {
+     "field": "explanation",
+     "span": "해당 바다 민달팽이의",
+     "why": "해설만 떼어 읽으면 '해당'이 가리키는 종이 없다(힌트의 '바다 민달팽이'는 무리 이름이고 이 실험은 Elysia chlorotica 한 종의 것 — story3 출처 문서가 Elysia chlorotica)",
+     "right": "실험한 종을 밝혀 쓰기(예: 'Elysia chlorotica라는 바다 민달팽이는' — 재료 story2 · story3 의 이름) · 첫 문장은 '큰 도움이 되는지는 분명하지 않다' 쪽으로 약하게",
+     "kind": "form"
+    }
+   ],
+   "blind": "클렙토플라스티",
+   "card": {
+    "key": "n13125",
+    "answer": "색소체 탈취",
+    "also": [
+     "도둑 색소체",
+     "엽록체 도둑질",
+     "kleptoplasty"
+    ],
+    "sub": "어류·해양 생물",
+    "grade": 5,
+    "plan": {
+     "open": "광합성을 막으면 곧바로 먹이가 필요할까",
+     "close": "광합성을 막아도 먹이 없이 오래 버틴 실험이 있었다"
+    },
+    "question": "조류를 먹은 동물이 그 안의 광합성에 쓰이는 구조만 소화하지 않고 몸속에 남겨 한동안 작동하게 하는 일을 무엇이라고 할까요?",
+    "hint": "이런 능력이 있는 바다 민달팽이는 태양 에너지로 움직이는 민달팽이라고도 불립니다.",
+    "explanation": "색소체 탈취로 광합성이 계속된다고 해서 그 광합성이 생존에 반드시 필요한 것은 아닙니다. 해당 바다 민달팽이의 광합성을 막아도 먹이 없이 오랫동안 살아남았다는 실험 결과가 있습니다.",
+    "used": [
+     "core",
+     "hintIdea",
+     "story3"
+    ],
+    "status": "ready"
+   },
+   "material": {
+    "key": "n13125",
+    "answer": "색소체 탈취",
+    "also": [
+     "도둑 색소체",
+     "엽록체 도둑질",
+     "kleptoplasty"
+    ],
+    "major": "자연과학",
+    "mid": "동물",
+    "sub": "어류·해양 생물",
+    "gradeGuess": 5,
+    "core": {
+     "text": "먹은 조류의 엽록체를 소화하지 않고 몸속에 두고 광합성에 쓰는 현상",
+     "url": "https://en.wikipedia.org/wiki/Kleptoplasty",
+     "quote": "The algae is eaten normally and partially digested, leaving the plastid intact. The plastids are maintained within the host, temporarily continuing photosynthesis and benefiting the host."
+    },
+    "story": [
+     {
+      "text": "이름은 '도둑'을 뜻하는 고대 그리스어에서 왔다",
+      "url": "https://en.wikipedia.org/wiki/Kleptoplasty",
+      "quote": "The word kleptoplasty is derived from Ancient Greek κλέπτης (kléptēs), meaning 'thief',"
+     },
+     {
+      "text": "바다 민달팽이 Elysia chlorotica에서는 최대 열 달까지 이어진다",
+      "url": "https://en.wikipedia.org/wiki/Kleptoplasty",
+      "quote": "The longest known kleptoplastic association, which can last up to ten months, is found in Elysia chlorotica"
+     },
+     {
+      "text": "광합성을 막아도 이 민달팽이가 먹이 없이 오래 살았다는 연구가 있다",
+      "url": "https://en.wikipedia.org/wiki/Elysia_chlorotica",
+      "quote": "showed that even when photosynthesis was blocked, the slugs could survive without food for a long time"
+     }
+    ],
+    "hintIdea": {
+     "text": "이런 능력을 지닌 동물은 '태양광으로 가는 바다 민달팽이'라고 불리기도 한다",
+     "url": "https://en.wikipedia.org/wiki/Kleptoplasty",
+     "quote": "the sacoglossans are sometimes referred to as \"solar-powered sea slugs\""
+    },
+    "legend": false,
+    "care": "광합성이 생존에 주는 실제 이득은 미미할 수 있음(영문 위키) — 단정하지 말 것",
+    "why": "동물이 먹이의 광합성 장치를 훔쳐 쓴다",
+    "hintRisk": true,
+    "spellNote": "한국어 위키백과 표제어 '색소체 탈취'",
+    "storyGood": true,
+    "storyDropped": 0,
+    "spelling": "wiki"
+   }
+  }
+ ]
+}
