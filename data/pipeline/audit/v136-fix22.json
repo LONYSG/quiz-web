@@ -1,0 +1,608 @@
+{
+ "done": true,
+ "note": "V136 — 고침-22 10장(ready 8 · need 2). 이 창이 직접(하위 에이전트는 블라인드 하나만 — 질문만 / 질문+힌트 두 단계, 정답 모르는 눈) 장마다 고치기 전 ↔ 후를 나란히 읽고 fixes.why 가 사라졌는지 글로 견줌 · 해설 · 힌트의 사실은 재료 quote 와 en 위키 원문(IBM_(atoms) · Bordeaux_mixture · API 로 직접 열어)으로 대조 · 힌트는 GEN 이 쓰는 scripts/hint-check.mjs(checkHint) 를 10장 전부에 정답 + 인정 답으로 그대로 돌림(BLOCK 0 · WARN 은 '었습니다' 같은 어미 · n13125 '바다 민달팽이' 만) · changed 밖 칸은 기계 대조(이상 0 · 이 파일 v136-raw/unchanged.mjs) · 겹침은 v136-raw/live-answers.json 22,885줄 + 미적재 카드(이상 0) · n13065 · n13123 블라인드는 질문만 읽으면 올리브 · 군체/히드라충류가 곁가지로 나오나 첫 답은 정답이고 힌트까지 읽으면 하나로 좁혀짐(힌트 의존 — 아래 unsureLines)",
+ "counts": {
+  "ok": 7,
+  "fix": 1,
+  "need": 2,
+  "fold": 0
+ },
+ "adviceKeys": [
+  "n13063"
+ ],
+ "cards": [
+  {
+   "key": "n13027",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "길가 포도나무의 관찰을 먼저 놓고 어떤 약을 뿌렸는지 밝혔습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "newFlaws": [],
+   "unsureLines": [],
+   "claims": [
+    {
+     "where": "explanation",
+     "text": "길가에 가장 가까운 포도나무들만 노균병에 걸리지 않은 것을 눈여겨봤다",
+     "by": "story1",
+     "note": "quote: vines closest to the roads did not show mildew"
+    },
+    {
+     "where": "explanation",
+     "text": "행인들이 포도를 따 먹지 못하게 눈에 띄고 쓴맛이 나는 약을 뿌려 둔 것",
+     "by": "story2",
+     "note": "quote: sprayed … to deter passersby from eating the grapes, … visible and bitter-tasting"
+    },
+    {
+     "where": "explanation",
+     "text": "그 약은 황산구리와 석회를 섞은 보르도액",
+     "by": "story2",
+     "note": "quote: a mixture of CuSO4 and lime + core(황산구리 · 생석회 혼합물 살진균제 = 보르도액)"
+    }
+   ],
+   "note": "고친 해설: 관찰('미야르데라는 사람은 … 길가에 가장 가까운 포도나무들만 노균병에 걸리지 않은 것을 눈여겨봤습니다') → 까닭('행인들이 포도를 따 먹지 못하게 … 눈에 띄고 쓴맛이 나는 약') → 이름 붙이기('그 약은 황산구리와 석회를 섞은 보르도액이었습니다') 차례로 바뀌어 '효과를 눈여겨본'이라는 뒤바뀜이 없어졌고 이야기가 정답으로 끝난다. en 위키 Bordeaux mixture 원문: 'Millardet then noted that vines closest to the roads did not show mildew … he found out those vines had been sprayed with a mixture of CuSO4 and lime to deter passersby … visible and bitter-tasting' — 일치. '미야르데라는 사람'은 재료에 직업이 없어 이름만 둔 것(원문에는 보르도대 식물학 교수 — 재료 밖이라 안 넣은 것이 맞다). 마지막 문장이 질문의 '황산구리와 생석회'를 한 번 되풀이하나 '곧 보르도액'으로 끝맺는 데 필요한 정도(생석회 → 석회로 줄임). 질문 · 힌트 그대로.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 이상 0)",
+   "again": false,
+   "held": false,
+   "hintOnly": false,
+   "questionChanged": false,
+   "grade": 4,
+   "gradeWhy": "4 — 원예 약제 이름 · 교양 밖 세부",
+   "worth": 2,
+   "worthKind": "취미세부",
+   "worthWhy": "원예 취미 세부",
+   "blindAnswer": "보르도액",
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김(v135-newcards)",
+   "add": null,
+   "answer": {
+    "main": "보르도액",
+    "also": [
+     "보르도 믹스",
+     "Bordeaux mixture"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "보르도액": 1,
+     "보르도 믹스": 0
+    },
+    "wikiSeen": {
+     "보르도액": "있음",
+     "보르도 믹스": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "smallName": false
+  },
+  {
+   "key": "n13043",
+   "status": "need",
+   "changed": [],
+   "gptNote": "목뼈 수나 꼬리 모양처럼 듀공과 매너티를 확실히 구별할 수 있는 근거가 필요합니다.",
+   "verdict": "need",
+   "advice": "",
+   "fixed": false,
+   "newFlaws": [],
+   "unsureLines": [],
+   "claims": [],
+   "note": "gpt need — 재료에 듀공과 가르는 줄이 없다는 판단이 맞다. 재료 줄을 하나씩 다시 읽음: core(바다소목 매너티과) · story1(어금니 컨베이어) · story2(수면에서 젖 먹이는 습성 → 인어로 오인 · 듀공도 같은 말을 듣는 동물) · story3(창자 45m) · hintIdea(목뼈 6개) — 꼬리 모양 · 사는 곳 · 종 수는 quote 에 없다(care 만 '꼬리 모양 등으로 구분'이라 했을 뿐 quote 없음). 질문 · 힌트 · 해설은 고치기 전과 그대로(기계). 카드는 새 재료(꼬리 · 서식지 줄 + quote)가 있어야 고칠 수 있다.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 이상 0)",
+   "again": false,
+   "held": false,
+   "hintOnly": false,
+   "questionChanged": false,
+   "grade": 4,
+   "gradeWhy": "4 — 목뼈 여섯 개 · 이걸 어떻게 알아 · 매너티 떠올리기",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "동물 분류 세부",
+   "blindAnswer": "매너티",
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김(v135-newcards)",
+   "add": null,
+   "answer": {
+    "main": "매너티",
+    "also": [
+     "manatee"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "매너티": 0
+    },
+    "wikiSeen": {
+     "매너티": "있음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "smallName": false
+  },
+  {
+   "key": "n13063",
+   "status": "ready",
+   "changed": [
+    "question"
+   ],
+   "gptNote": "두 곡식의 이름 대신 교배로 얻은 특성과 번식에 필요한 처리를 넣었습니다.",
+   "verdict": "fix",
+   "advice": "질문에 콜히친 처리를 넣은 탓에 해설의 둘째 문장('콜히친이라는 물질로 염색체 세트 수를 늘리면 … 번식할 수 있게 됩니다')이 질문에 이미 있는 말의 되풀이가 됐다. 질문에서 '콜히친 처리로 번식할 수 있게 만든' 대목을 빼고(두 곡식 교배 + 수확 · 낟알 품질 + 병 · 환경 저항까지만 — 블라인드가 이 앞부분만으로도 트리티케일을 가리킴) 해설의 '잡종은 번식할 수 없다 → 콜히친으로 배로 늘리면 번식' 이야기를 해설에만 둔다.",
+   "fixed": false,
+   "newFlaws": [
+    "해설이 질문을 되풀이(콜히친 · 번식 문장)"
+   ],
+   "unsureLines": [],
+   "claims": [
+    {
+     "where": "question",
+     "text": "두 곡식을 교배해 한쪽의 수확 잠재력과 낟알 품질에 다른 쪽의 병과 재배 환경을 견디는 성질을 합침",
+     "by": "core",
+     "note": "quote: combines the yield potential and grain quality of wheat with the disease and environmental tolerance of rye"
+    },
+    {
+     "where": "question",
+     "text": "콜히친 처리로 번식할 수 있게 만든",
+     "by": "story2",
+     "note": "quote: treated with colchicine to induce polyploidy and thus the ability to reproduce — 해설과 같은 사실"
+    }
+   ],
+   "note": "고친 질문에서 '밀'·'호밀'·'라이'·'트리티케일'이 다 사라졌다(기계). 블라인드(질문만 · 질문+힌트): 트리티케일 — 다른 후보 없음. 문제는 새로 생긴 흠: gpt 가 이름 풀이를 피하려고 story2(콜히친)를 질문에 끌어와 '콜히친 처리로 번식할 수 있게 만든'이라 썼는데, 해설이 바로 그 story2 로 쓰여 있어서 해설 둘째 문장이 질문의 마지막 절과 같은 사실이 된다(첫 문장 '처음 잡종은 번식 못 함'만 새 정보). 또 '한쪽의 … 다른 쪽의'가 길고 읽기 어렵다. 질문 앞부분(교배 + 성질 합침)만으로 충분히 하나로 좁혀진다. 힌트 · 해설은 고치기 전과 그대로(기계).",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 이상 0)",
+   "again": false,
+   "held": false,
+   "hintOnly": false,
+   "questionChanged": true,
+   "grade": 4,
+   "gradeWhy": "4 — 낯선 작물 이름이나 교배 · 성질 단서로 풀이 가능(고친 질문도 4 유지)",
+   "worth": 1,
+   "worthKind": "고유명사",
+   "worthWhy": "낯선 작물 이름",
+   "blindAnswer": "트리티케일",
+   "blindOthers": [],
+   "blindClass": "match",
+   "carried": false,
+   "add": null,
+   "answer": {
+    "main": "라이밀",
+    "also": [
+     "트리티케일",
+     "triticale"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "라이밀": 1,
+     "트리티케일": 0
+    },
+    "wikiSeen": {
+     "라이밀": "있음",
+     "트리티케일": "→라이밀"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "smallName": true
+  },
+  {
+   "key": "n13065",
+   "status": "ready",
+   "changed": [
+    "question",
+    "hint"
+   ],
+   "gptNote": "질문에는 성서와 열매의 식용 단서를 쓰고 힌트에서는 정답 조각을 뺐습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "newFlaws": [],
+   "unsureLines": [
+    "질문만 읽으면 올리브 · 무화과도 성서 + 중동 열매로 곁가지로 떠오를 수 있음(블라인드 곁가지 올리브) — 힌트(사우디 국장의 야자류 나무)가 하나로 좁힘"
+   ],
+   "claims": [
+    {
+     "where": "question",
+     "text": "성서에도 여러 차례 등장",
+     "by": "hintIdea",
+     "note": "quote: 성서에 여러 차례 나오는 종려나무도 바로 이 대추야자나무"
+    },
+    {
+     "where": "question",
+     "text": "중동에서는 열매를 주식에 가까울 만큼 널리 먹는",
+     "by": "core",
+     "note": "quote: 중동 지역에서는 주식에 가까울 정도로 널리 먹는다"
+    },
+    {
+     "where": "hint",
+     "text": "사우디아라비아의 국장에도 이 나무가 들어 있다",
+     "by": "story3",
+     "note": "quote: 현 사우디아라비아의 국장에 새겨져 있는 야자나무도 이 대추야자나무이다"
+    }
+   ],
+   "note": "고친 질문 '성서에도 여러 차례 등장하고 중동에서는 열매를 주식에 가까울 만큼 널리 먹는 나무는 무엇일까요?' — '대추' · '야자' · 인정 답의 낱말(date · palm · 대추야자나무) 모두 없음(기계). 힌트의 '이 야자나무' → '이 나무'로 정답 조각 '야자' 제거(hint-check BLOCK 0). 두 단서의 사실은 ko 위키 core quote('주식에 가까울 정도로 널리 먹는다') · hintIdea quote('성서에 여러 차례 나오는 종려나무도 바로 이 대추야자나무')로 받쳐진다. 블라인드: 질문만 → 대추야자(곁가지 올리브), 질문+힌트(사우디 국장) → 대추야자 하나. 올리브 · 무화과는 '주식에 가까울 만큼'과 국장 힌트에서 갈린다 — 질문만으로는 완전히 하나는 아니고 힌트가 마무리하는 꼴(unsureLines). 해설 그대로.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 이상 0)",
+   "again": false,
+   "held": false,
+   "hintOnly": false,
+   "questionChanged": true,
+   "grade": 3,
+   "gradeWhy": "3 — 대추야자는 흔한 열매 이름 · 성서 + 중동 주식 단서로 떠올리는 문제(고치기 전 질문의 \"대추를 닮은 야자\"보다 어려워 2 → 3)",
+   "worth": 2,
+   "worthKind": "상식",
+   "worthWhy": "식물 일반 상식",
+   "blindAnswer": "대추야자",
+   "blindOthers": [
+    "올리브(질문만 읽었을 때 곁가지 · 힌트에서 사라짐)"
+   ],
+   "blindClass": "match",
+   "carried": false,
+   "add": null,
+   "answer": {
+    "main": "대추야자",
+    "also": [
+     "date palm",
+     "대추야자나무",
+     "Phoenix dactylifera"
+    ],
+    "spelling": "dict",
+    "dictHits": {
+     "대추야자": 1,
+     "대추야자나무": 0
+    },
+    "wikiSeen": {
+     "대추야자": "있음",
+     "대추야자나무": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "smallName": false
+  },
+  {
+   "key": "n13103",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "실험한 해와 연구진의 소속, 원자로 쓴 글자를 밝혔습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "newFlaws": [],
+   "unsureLines": [],
+   "claims": [
+    {
+     "where": "explanation",
+     "text": "1989년 IBM 연구진",
+     "by": "story1",
+     "note": "페이지 직접 열어 확인: demonstration by IBM scientists in 1989 (quote 밖 · text 와 일치)"
+    },
+    {
+     "where": "explanation",
+     "text": "차갑게 식힌 니켈 결정 표면에 제논 원자 35개를 배열 · IBM 세 글자",
+     "by": "story1",
+     "note": "quote: arrange 35 individual xenon atoms on … chilled crystal of nickel to spell out the three letter company initialism"
+    }
+   ],
+   "note": "고친 해설: '1989년 IBM 연구진은 … 제논 원자 35개를 배열했습니다 … ‘IBM’ 세 글자를 써 보인 것입니다' — 누가(IBM 연구진) · 언제(1989) · 무엇(IBM 글자)이 해설만으로 선다. en 위키 IBM_(atoms) 원문을 직접 열어 대조: 'a demonstration by IBM scientists in 1989 … arrange 35 individual xenon atoms on a substrate of chilled crystal of nickel to spell out the three letter company initialism'. 재료 quote 에는 연도 · IBM 이 없고 story text 에만 있는데 원문에 있으니 지어 붙인 말 아님. 질문 · 힌트 그대로(기계). 힌트(비니히 · 로러 1986 노벨상)와 해설이 겹치지 않는다.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 이상 0)",
+   "again": false,
+   "held": false,
+   "hintOnly": false,
+   "questionChanged": false,
+   "grade": 4,
+   "gradeWhy": "4 — 정의→이름 · 전공 장치 · 이름 낯섦",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "과학 장치 개념",
+   "blindAnswer": "주사 터널링 현미경",
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김(v135-newcards)",
+   "add": null,
+   "answer": {
+    "main": "주사 터널링 현미경",
+    "also": [
+     "STM",
+     "주사 터널 현미경",
+     "scanning tunneling microscope"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "주사 터널링 현미경": 0,
+     "주사 터널 현미경": 0
+    },
+    "wikiSeen": {
+     "주사 터널링 현미경": "있음",
+     "주사 터널 현미경": "→주사 터널링 현미경"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "smallName": false
+  },
+  {
+   "key": "n13105",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "질문과 겹치는 힘의 원리 대신 화물 운반에 활용할 가능성을 담았습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "newFlaws": [],
+   "unsureLines": [],
+   "claims": [
+    {
+     "where": "hint",
+     "text": "추진제를 쓰지 않고 움직이는 부품도 적어서 화물 운반에 여러 번 활용할 가능성",
+     "by": "story3",
+     "note": "quote: few moving parts and use no propellant … numerous times for the delivery of payloads"
+    }
+   ],
+   "note": "고친 힌트 '추진제를 쓰지 않고 움직이는 부품도 적어서 화물 운반에 여러 번 활용할 가능성이 있습니다.' — story3 quote('Since they have few moving parts and use no propellant, they could potentially be used numerous times for the delivery of payloads')와 일치. 질문(햇빛이 표면을 누르는 힘으로 나아가는 추진 장치)은 '추진제 없음'을 말하지 않아 되풀이가 아니고 새 단서다. 정답 조각(태양 · 돛 · 세일 · 범선 · 솔라) 없음(hint-check BLOCK 0 · 직접도 확인). 흠 하나: '추진제를 쓰지 않고 움직이는 부품도 적어서'가 '움직이는'을 꾸밈말로 읽을지 동사로 읽을지 살짝 걸리나 뜻은 선다(흠 아님). 질문 · 해설 그대로.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 이상 0)",
+   "again": false,
+   "held": false,
+   "hintOnly": false,
+   "questionChanged": false,
+   "grade": 3,
+   "gradeWhy": "3 — 설명→이름 · 솔라 세일은 들어 본 사람 있음",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "과학 기술 개념",
+   "blindAnswer": "태양돛",
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김(v135-newcards)",
+   "add": null,
+   "answer": {
+    "main": "태양돛",
+    "also": [
+     "태양 돛",
+     "솔라 세일",
+     "태양 범선",
+     "태양광 돛단배",
+     "solar sail"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "태양돛": 0,
+     "태양 돛": 0,
+     "솔라 세일": 0,
+     "태양 범선": 0
+    },
+    "wikiSeen": {
+     "태양돛": "없음",
+     "태양 돛": "없음",
+     "솔라 세일": "없음",
+     "태양 범선": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "smallName": false
+  },
+  {
+   "key": "n13110",
+   "status": "ready",
+   "changed": [
+    "question"
+   ],
+   "gptNote": "철자를 틀리는 상황을 풀어 쓰고 비슷한 주소를 미리 차지한다는 단서를 넣었습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "newFlaws": [],
+   "unsureLines": [],
+   "claims": [
+    {
+     "where": "question",
+     "text": "웹사이트 주소를 직접 치다가 철자를 틀릴 때를 노려 비슷한 주소를 미리 차지해 다른 사이트로 보냄",
+     "by": "core",
+     "note": "quote: relies on mistakes such as typos made by Internet users when inputting a website address into a web browser (+ 해설의 에어프랑스 사례 diverting users)"
+    }
+   ],
+   "note": "고친 질문 '사람들이 브라우저에 웹사이트 주소를 직접 치다가 철자를 틀릴 때를 노려 비슷한 주소를 미리 차지해 다른 사이트로 보내는 수법은 무엇일까요?' — '오타' · 'typo' · 인정 답 낱말(typosquatting · URL 하이재킹)이 질문에 없다(기계). '직접 치다 틀린다' + '비슷한 주소를 미리 차지'로 피싱 · 사이버스쿼팅과 가르는 단서는 남아 있다(core quote: mistakes such as typos made by Internet users when inputting a website address into a web browser). 블라인드(질문만 · 질문+힌트): 타이포스쿼팅 — 같은 수법의 다른 이름 URL 하이재킹만 곁에(이미 인정 답). 피싱 · 파밍 · 사이버스쿼팅은 안 나옴. 힌트 · 해설 그대로.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 이상 0)",
+   "again": false,
+   "held": false,
+   "hintOnly": false,
+   "questionChanged": true,
+   "grade": 4,
+   "gradeWhy": "4 — 보안 용어 · 정의 → 이름(고친 질문도 4 유지)",
+   "worth": 3,
+   "worthKind": "쓸모",
+   "worthWhy": "인터넷 이용자 안전 쓸모",
+   "blindAnswer": "타이포스쿼팅",
+   "blindOthers": [
+    "URL 하이재킹(이미 인정 답)"
+   ],
+   "blindClass": "match",
+   "carried": false,
+   "add": null,
+   "answer": {
+    "main": "타이포스쿼팅",
+    "also": [
+     "typosquatting",
+     "URL 하이재킹"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "타이포스쿼팅": 0,
+     "URL 하이재킹": 0
+    },
+    "wikiSeen": {
+     "타이포스쿼팅": "있음",
+     "URL 하이재킹": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "smallName": false
+  },
+  {
+   "key": "n13123",
+   "status": "ready",
+   "changed": [
+    "question"
+   ],
+   "gptNote": "물에 뜨는 일과 물을 뿜어 움직이는 일까지 나눠 맡는다는 단서를 더했습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "newFlaws": [],
+   "unsureLines": [
+    "넓은 답 '군체 생물' · '히드라충류'가 곁가지로 가능(블라인드) — 첫 답이 정답이고 힌트가 좁힘"
+   ],
+   "claims": [
+    {
+     "where": "question",
+     "text": "수정란 하나에서 나온 여러 개체가 소화와 번식뿐 아니라 물에 뜨거나 물을 뿜어 움직이는 일까지 나눠 맡는",
+     "by": "story1",
+     "note": "quote: Zooids … develop from a single fertilized egg and combine to create functional colonies able to reproduce, digest, float, … use jet propulsion to move"
+    }
+   ],
+   "note": "고친 질문 '… 소화와 번식뿐 아니라 물에 뜨거나 물을 뿜어 움직이는 일까지 나눠 맡는 바다 동물 무리' — story1 quote('combine to create functional colonies able to reproduce, digest, float, maintain body positioning, and use jet propulsion to move')의 float · jet propulsion 을 옮긴 것으로 사실 일치. '해파리' · '관'은 질문에 없음(기계). 앞서 나온 이웃 답을 대 봄: 산호 · 이끼벌레(뜨지도 물을 뿜어 움직이지도 않음 → 안 맞음) · 히드라충(군체 히드로충류 가운데 일부만 뜸 — 블라인드가 곁가지로만 언급) · 군체(넓은 말: 블라인드 첫 답은 관해파리목, '군체 생물'은 곁가지로만 언급) — 첫 답은 정답이고 힌트('포르투갈 군함'이 이 무리의 종)까지 읽으면 관해파리목 하나로 좁혀진다. 힌트 · 해설 그대로. 다만 질문 끝이 '무엇일까요?'인데 '무리'를 묻는 꼴이라 '군체'라고 답한 사람이 억울할 수 있음 — 앞 판에서 짚은 부분은 고쳐졌다고 본다.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 이상 0)",
+   "again": false,
+   "held": false,
+   "hintOnly": false,
+   "questionChanged": true,
+   "grade": 5,
+   "gradeWhy": "5 — 낯선 분류군 이름(고친 질문도 5 유지)",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "생물 개념 · 신기한 군체",
+   "blindAnswer": "관해파리목",
+   "blindOthers": [
+    "군체 생물(넓은 말 · 곁가지)",
+    "히드라충류(넓은 말 · 곁가지)"
+   ],
+   "blindClass": "match",
+   "carried": false,
+   "add": null,
+   "answer": {
+    "main": "관해파리",
+    "also": [
+     "관해파리목",
+     "siphonophore"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "관해파리": 0,
+     "관해파리목": 0
+    },
+    "wikiSeen": {
+     "관해파리": "없음",
+     "관해파리목": "있음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "smallName": false
+  },
+  {
+   "key": "n13124",
+   "status": "need",
+   "changed": [],
+   "gptNote": "기존 정답 이름을 쓰지 않고 현상을 물을 수 있도록 사례 동물의 수심과 길이 또는 무게를 보여 주는 근거가 필요합니다.",
+   "verdict": "need",
+   "advice": "",
+   "fixed": false,
+   "newFlaws": [],
+   "unsureLines": [],
+   "claims": [],
+   "note": "gpt need — 재료에 '큰 몸집' · '깊은 바다'를 숫자 · 사례로 바꿀 보기가 없다는 판단이 맞다. 재료 줄을 하나씩 다시 읽음: core(심해 종이 얕은 친척보다 커지는 경향) · story1(설명: 낮은 수온 · 먹이 부족 · 포식 압력 · 산소) · story2(대왕등각류가 사육 중 5년 굶음 — 크기 · 수심 숫자 아님) · story3(작은 중형저서생물은 깊을수록 작아짐) · hintIdea(몸집이 클수록 대사 효율) — 수심 · 길이 · 무게 숫자나 '이런 동물이 이만큼 큼'이라는 줄이 없다. care 도 대왕등각류 · 대왕오징어는 이미 정답으로 있어 예시로 못 쓴다고 함. 질문 · 힌트 · 해설은 고치기 전 그대로(기계). 새 재료(수심별 몸집 보기 + quote)가 있어야 고칠 수 있다.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 이상 0)",
+   "again": false,
+   "held": false,
+   "hintOnly": false,
+   "questionChanged": false,
+   "grade": 4,
+   "gradeWhy": "4 — 전문 용어 · 정의→이름",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "생물 개념 · 신기한 경향",
+   "blindAnswer": "심해 거대증",
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김(v135-newcards)",
+   "add": null,
+   "answer": {
+    "main": "심해 거대증",
+    "also": [
+     "심해 거대화",
+     "deep-sea gigantism",
+     "abyssal gigantism"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "심해 거대증": 0,
+     "심해 거대화": 0
+    },
+    "wikiSeen": {
+     "심해 거대증": "있음",
+     "심해 거대화": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "smallName": false
+  },
+  {
+   "key": "n13125",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "실험한 바다 민달팽이의 종을 밝히고 광합성의 생존 효과를 단정하지 않았습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "newFlaws": [],
+   "unsureLines": [],
+   "claims": [
+    {
+     "where": "explanation",
+     "text": "엘리시아 클로로티카라는 바다 민달팽이는 광합성을 막은 뒤에도 먹이 없이 오랫동안 살아남았다",
+     "by": "story3",
+     "note": "quote: even when photosynthesis was blocked, the slugs could survive without food for a long time"
+    },
+    {
+     "where": "explanation",
+     "text": "광합성이 생존에 얼마나 도움이 되는지는 분명하지 않다",
+     "by": "care",
+     "note": "재료 care: 광합성이 생존에 주는 실제 이득은 미미할 수 있음(영문 위키) — 단정하지 말 것"
+    }
+   ],
+   "note": "고친 해설 '… 광합성이 계속돼도 그것이 생존에 얼마나 도움이 되는지는 분명하지 않습니다. 한 실험에서 엘리시아 클로로티카라는 바다 민달팽이는 광합성을 막은 뒤에도 먹이 없이 오랫동안 살아남았습니다.' — '해당 바다 민달팽이'가 가리키던 것이 종 이름(재료 story2 · story3 의 Elysia chlorotica)으로 서고, 한 줄 풀이('바다 민달팽이')가 붙어 해설만 읽어도 누가 · 무엇이 선다. 첫 문장도 재료 care('실제 이득은 미미할 수 있음 — 단정하지 말 것')에 맞게 '분명하지 않다'로 약해졌다(고치기 전 '반드시 필요한 것은 아닙니다'보다 안전). 사실은 story3 quote 'showed that even when photosynthesis was blocked, the slugs could survive without food for a long time'와 일치. hint-check WARN: 힌트의 '바다 민달팽이'가 해설과 겹침(어미 수준 아님) — 힌트가 무리 이름이고 해설이 그 종을 풀이한 것이라 흠 아님. 질문 · 힌트 그대로.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 이상 0)",
+   "again": false,
+   "held": false,
+   "hintOnly": false,
+   "questionChanged": false,
+   "grade": 5,
+   "gradeWhy": "5 — 학술 용어 · 이름 처음 듣는 사람 대부분",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "생물 개념 · 신기한 현상",
+   "blindAnswer": "클렙토플라스티",
+   "blindClass": "carried",
+   "carried": "이전 판정 값을 그대로 옮김(v135-newcards)",
+   "add": "클렙토플라스티",
+   "answer": {
+    "main": "색소체 탈취",
+    "also": [
+     "도둑 색소체",
+     "엽록체 도둑질",
+     "kleptoplasty",
+     "클렙토플라스티"
+    ],
+    "spelling": "wiki",
+    "dictHits": {
+     "색소체 탈취": 0,
+     "도둑 색소체": 0,
+     "엽록체 도둑질": 0
+    },
+    "wikiSeen": {
+     "색소체 탈취": "있음",
+     "도둑 색소체": "없음",
+     "엽록체 도둑질": "없음"
+    },
+    "note": "사전 검색 결과 건수는 자동 조회(직접 읽은 것 아님) → 위키 한국어판 제목 기준"
+   },
+   "smallName": false
+  }
+ ]
+}
