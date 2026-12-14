@@ -1,0 +1,363 @@
+## V135 내용 판정 D
+
+### n13107  (묶음 415 · 목표 등급 5)
+정답: 스테가노그래피  (인정 답: steganography / 은닉 기법)
+질문: 겉보기엔 평범한 글이나 물건 속에 메시지를 넣어 정보가 있다는 사실 자체를 감추는 기법은 무엇일까요?
+힌트: 편지의 멀쩡한 글줄 사이에 평소에는 보이지 않는 잉크로 글을 쓰는 방식이 한 예입니다.
+해설: 스테가노그래피의 오래된 사례로 히스티아이오스가 심부름꾼의 머리를 밀고 두피에 전갈을 남겼다는 이야기가 있습니다. 머리카락이 자라 메시지가 가려진 뒤 그를 보냈고, 받는 사람에게는 머리를 다시 밀어 보라고 전했다는 이야기입니다.
+gpt 가 쓴 재료칸(used): core, hintIdea, story1
+-- 재료 (core · story · hintIdea) — quote 가 판정 근거이고, [기계] 는 이 창이 주소를 열어 quote 가 페이지에 있는지 기계로 대조한 결과 --
+core [기계: 있음(발음 기호 · 서식 차이)] https://en.wikipedia.org/wiki/Steganography
+   text: 다른 메시지나 물건 속에 정보를 숨겨, 숨긴 것이 있다는 사실조차 드러나지 않게 하는 기법
+   quote: Steganography (/ˌstɛɡ.ə.ˈnɒɡ.rəf.i/ ⓘ, STEG-ə-NOG-rə-fee) is the practice of representing information within another message or physical object, in such a manner that the presence of the concealed information would not be evident to an unsuspecting person's examination.
+story1 [기계: 있음] {legend} https://en.wikipedia.org/wiki/Steganography
+   text: 헤로도토스의 『역사』에는 하인의 머리를 밀어 두피에 전갈을 새기고, 머리가 다시 자란 뒤 보냈다는 이야기가 나온다
+   quote: Histiaeus sent a message to his vassal, Aristagoras, by shaving the head of his most trusted servant, "marking" the message onto his scalp, then sending him on his way once his hair had regrown, with the instruction, "When thou art come to Miletus, bid Aristagoras shave thy head, and look thereon."
+story2 [기계: 있음] https://en.wikipedia.org/wiki/Steganography
+   text: 이 용어가 처음 기록된 것은 1499년 트리테미우스가 마법책으로 위장해 쓴 암호학 책이다
+   quote: The first recorded use of the term was in 1499 by Johannes Trithemius in his Steganographia, a treatise on cryptography and steganography, disguised as a book on magic.
+story3 [기계: 있음] https://en.wikipedia.org/wiki/Steganography
+   text: 그 책의 3권도 암호 기법을 숨긴 책이라는 사실은 1990년대 후반에야 두 사람이 각자 밝혀냈다
+   quote: It would take until the late 1990s when Jim Reeds and Thomas Ernst independently discovered that it too, was secretly a work of steganography.
+hintIdea [기계: 있음] https://en.wikipedia.org/wiki/Steganography
+   text: 사적인 편지의 줄 사이에 투명 잉크로 적은 글이 한 예다
+   quote: For example, the hidden message may be in invisible ink between the visible lines of a private letter.
+care: 암호화(내용을 못 읽게 함)와 구별할 것
+spelling: wiki · 한국어 위키 표제어를 따름
+
+### n13108  (묶음 415 · 목표 등급 5)
+정답: 워터링 홀 공격  (인정 답: 워터링 홀 / 워터링홀 / watering hole attack)
+질문: 어떤 조직의 사람들이 평소 자주 들르는 웹사이트에 악성코드가 숨어 있다가 방문자를 감염시키는 유형의 공격은 무엇일까요?
+힌트: 사용자들이 원래 드나들던 정상 사이트가 쓰이기 때문에 차단 목록에 올리기 까다롭습니다.
+해설: 워터링 홀 공격은 포식자가 물웅덩이 근처에서 먹잇감이 나타나기를 기다리는 행동에 빗댄 이름입니다. 2012년 보안업체 RSA의 블로그에서 이 이름을 붙였습니다.
+gpt 가 쓴 재료칸(used): core, hintIdea, story1, story2
+-- 재료 (core · story · hintIdea) — quote 가 판정 근거이고, [기계] 는 이 창이 주소를 열어 quote 가 페이지에 있는지 기계로 대조한 결과 --
+core [기계: 있음(wikiapi)] https://ko.wikipedia.org/wiki/%EC%9B%8C%ED%84%B0%EB%A7%81_%ED%99%80_%EA%B3%B5%EA%B2%A9
+   text: 표적 조직이 자주 찾는 웹사이트를 알아내 그곳에 악성코드를 심어 두는 공격
+   quote: 워터링 홀(watering hole)은 공격자가 조직의 사용자들이 자주 방문하는 웹사이트를 추측하거나 관찰한 다음, 해당 웹사이트 중 하나 이상을 사용하여 악성코드를 배포하는 컴퓨터 공격 전략이다.
+story1 [기계: 있음(wikiapi)] https://ko.wikipedia.org/wiki/%EC%9B%8C%ED%84%B0%EB%A7%81_%ED%99%80_%EA%B3%B5%EA%B2%A9
+   text: 이름은 포식자가 물웅덩이 근처에서 먹이를 노리며 기다리는 전략에서 왔다
+   quote: 이 이름은 자연계 포식자들이 물웅덩이 근처에서 먹이를 공격할 기회를 기다리는 전략에서 유래했다.
+story2 [기계: 있음(wikiapi)] https://ko.wikipedia.org/wiki/%EC%9B%8C%ED%84%B0%EB%A7%81_%ED%99%80_%EA%B3%B5%EA%B2%A9
+   text: 2012년 RSA 블로그에서 이 공격 전략에 이름을 붙였다
+   quote: 이 공격 전략은 2012년 RSA 블로그에서 명명되었다.
+story3 [기계: 있음] https://en.wikipedia.org/wiki/Watering_hole_attack
+   text: 2012년 12월 미국 외교협회 웹사이트가 인터넷 익스플로러의 제로데이 취약점을 노린 악성코드를 퍼뜨리고 있던 것이 발견됐다
+   quote: In December 2012, the Council on Foreign Relations website was found to be hosting malware targeting a zero-day vulnerability in Microsoft's Internet Explorer.
+hintIdea [기계: 있음(wikiapi)] https://ko.wikipedia.org/wiki/%EC%9B%8C%ED%84%B0%EB%A7%81_%ED%99%80_%EA%B3%B5%EA%B2%A9
+   text: 쉽게 차단 목록에 올릴 수 없는 정상 웹사이트를 통해 이뤄지는 것이 큰 위험이다
+   quote: 워터링 홀 공격의 가장 심각한 위험 중 하나는 쉽게 블랙리스트에 올릴 수 없는 합법적인 웹사이트를 통해 실행된다는 점이다.
+care: 피싱과 달리 미끼를 보내지 않고 길목에서 기다린다는 점을 살릴 것. 힌트에 '물웅덩이'를 쓰지 않기
+hintRisk: true (힌트가 정답 글자 조각을 가질 위험 표시 — 정답 낱말 하나하나와 힌트를 견줄 것)
+spelling: wiki · 한국어 위키 표제어를 따름
+
+### n13109  (묶음 415 · 목표 등급 5)
+정답: 부채널 공격  (인정 답: 사이드 채널 공격 / side-channel attack)
+질문: 기기의 처리 시간이나 전력 소비처럼 작동 중 뜻하지 않게 새어 나오는 단서로 비밀 정보를 알아내는 공격을 통틀어 무엇이라고 할까요?
+힌트: 연산에 걸린 시간이 조금씩 다른 것만으로도 암호에 쓰는 비밀키가 드러날 수 있습니다.
+해설: 부채널 공격에 이용될 만한 흔적은 암호 전신기에서도 발견됐습니다. 1943년 벨 전화회사의 기술자는 암호가 풀린 내용이 출력될 때 전기 신호를 화면에 그려 주는 오실로스코프에서 해독할 수 있는 신호를 관찰했습니다.
+gpt 가 쓴 재료칸(used): core, hintIdea, story1
+-- 재료 (core · story · hintIdea) — quote 가 판정 근거이고, [기계] 는 이 창이 주소를 열어 quote 가 페이지에 있는지 기계로 대조한 결과 --
+core [기계: 있음] https://en.wikipedia.org/wiki/Side-channel_attack
+   text: 처리 시간 · 전력 소비 · 전자기파 · 소리처럼 시스템이 뜻하지 않게 흘리는 정보를 이용해 비밀을 빼내는 공격
+   quote: In computer security, a side-channel attack is a type of security exploit that uses information inadvertently leaked by a system—such as timing, power consumption, or electromagnetic or acoustic emissions—to gain unauthorized access to sensitive information.
+story1 [기계: 있음] https://en.wikipedia.org/wiki/Side-channel_attack
+   text: 1943년에 벌써 벨 전화의 한 기술자가 암호 전신타자기의 해독 출력과 관련된 파형이 오실로스코프에 튀는 것을 관찰했다
+   quote: A recently declassified NSA document reveals that as far back as 1943, an engineer with Bell telephone observed decipherable spikes on an oscilloscope associated with the decrypted output of a certain encrypting teletype.
+story2 [기계: 있음] https://en.wikipedia.org/wiki/Side-channel_attack
+   text: 1980년대에 소련 도청 요원들은 IBM 전동타자기 안에 도청 장치를 심어, 눌린 키를 알아낼 수 있는 전기 잡음을 감시했다는 의심을 받았다
+   quote: In the 1980s, Soviet eavesdroppers were suspected of having planted bugs inside IBM Selectric typewriters to monitor the electrical noise generated as the type ball rotated and pitched to strike the paper; the characteristics of those signals could determine which key was pressed.
+story3 [기계: 있음] https://en.wikipedia.org/wiki/Side-channel_attack
+   text: 2017년 발견된 CPU 취약점 멜트다운과 스펙터는 캐시를 통한 이 방식으로 다른 프로세스의 메모리 내용을 빼낼 수 있었다
+   quote: In 2017, two CPU vulnerabilities (dubbed Meltdown and Spectre) were discovered, which can use a cache-based side channel to allow an attacker to leak memory contents of other processes and the operating system itself.
+hintIdea [기계: 있음] https://en.wikipedia.org/wiki/Side-channel_attack
+   text: 계산에 걸리는 시간의 차이만 관찰해도 비밀 키 전체를 알아낼 수 있을지 모른다
+   quote: Simply by observing variations in how long it takes to perform cryptographic operations, it might be possible to determine the entire secret key.
+care: 1980년대 사례는 '의심'이라는 한정어를 지우지 말 것
+hintRisk: true (힌트가 정답 글자 조각을 가질 위험 표시 — 정답 낱말 하나하나와 힌트를 견줄 것)
+spelling: wiki · 한국어 위키 표제어를 따름
+
+### n13110  (묶음 415 · 목표 등급 5)
+정답: 타이포스쿼팅  (인정 답: typosquatting / URL 하이재킹)
+질문: 브라우저에 웹사이트 주소를 직접 입력할 때 나는 오타를 노려 이용자를 엉뚱한 사이트로 보내는 수법은 무엇일까요?
+힌트: 잘못 들어간 사이트의 내용까지 진짜와 비슷하면 사용자는 제대로 찾아왔다고 생각할 수 있습니다.
+해설: 타이포스쿼팅으로 에어프랑스의 공식 웹사이트를 찾던 이용자들이 할인 여행을 파는 사이트로 넘어간 사례가 있습니다. 항공사 이름을 이루는 영문자 두 개의 순서가 뒤바뀐 주소였습니다.
+gpt 가 쓴 재료칸(used): core, hintIdea, story2
+-- 재료 (core · story · hintIdea) — quote 가 판정 근거이고, [기계] 는 이 창이 주소를 열어 quote 가 페이지에 있는지 기계로 대조한 결과 --
+core [기계: 있음] https://en.wikipedia.org/wiki/Typosquatting
+   text: 이용자가 웹 주소를 칠 때 내는 오타를 노리는 수법
+   quote: Typosquatting, also called URL hijacking, a sting site, a cousin domain, or a fake URL, is a form of cybersquatting which relies on mistakes such as typos made by Internet users when inputting a website address into a web browser.
+story1 [기계: 있음] https://en.wikipedia.org/wiki/Typosquatting
+   text: 구글 주소를 살짝 틀린 goggle.com은 접속만 해도 악성코드가 대량 설치돼, 2006년 맥아피의 웹 안전 캠페인 소재가 됐다
+   quote: Goggle.com, a typosquatted version of Google.com, was the subject of a 2006 web safety promotion by McAfee, a computer security company, which depicted the significant amounts of malware installed through drive-by downloads upon accessing the site at the time, such as a rogue anti-spyware program known as SpySheriff.
+story2 [기계: 있음] https://en.wikipedia.org/wiki/Typosquatting
+   text: 에어프랑스의 철자를 바꾼 주소는 이용자를 할인 여행을 파는 사이트로 빼돌렸다
+   quote: Similarly, www.airfrance.com has been typosquatted by www.arifrance.com, diverting users to a website peddling discount travel (although it now redirects to a warning from Air France about malware).
+story3 [기계: 있음] https://en.wikipedia.org/wiki/Typosquatting
+   text: 레고는 309건의 도메인 분쟁 절차에 약 50만 달러를 썼다
+   quote: Lego, for example, has spent roughly US$500,000 on taking 309 cases through UDRP proceedings.
+hintIdea [기계: 있음] https://en.wikipedia.org/wiki/Typosquatting
+   text: 접속한 사람은 베낀 화면 때문에 진짜 사이트에 왔다고 속을 수 있다
+   quote: Once on the typosquatter's site, the user may be tricked into thinking that they are actually on the real site through the use of copied or similar content.
+care: 피싱 · 사이버스쿼팅과 구별되도록 '오타'를 질문에 넣을 것
+spelling: wiki · 한국어 위키 표제어를 따름
+
+### n13121  (묶음 416 · 목표 등급 5)
+정답: 로렌치니 기관  (인정 답: 로렌치니 팽대부 / ampullae of Lorenzini)
+질문: 일부 물고기에서 피부의 구멍과 감각세포가 있는 끝부분이 젤로 찬 관으로 이어져 전기장의 변화를 알아차리는 기관은 무엇일까요?
+힌트: 상어는 민물의 다른 전기 감지 물고기보다 훨씬 약한 전기장에도 반응할 수 있습니다.
+해설: 로렌치니 기관은 물고기를 연구하던 이탈리아 의사 스테파노 로렌치니가 1679년에 자세히 기록했습니다. 당시에는 무슨 일을 하는지 몰랐고 1960년에야 기능이 확인됐습니다.
+gpt 가 쓴 재료칸(used): hintIdea, story1, story2, story3
+-- 재료 (core · story · hintIdea) — quote 가 판정 근거이고, [기계] 는 이 창이 주소를 열어 quote 가 페이지에 있는지 기계로 대조한 결과 --
+core [기계: 있음] {coreUnverified} https://en.wikipedia.org/wiki/Ampullae_of_Lorenzini
+   text: 상어 같은 물고기의 전기장을 감지하는 감각 기관
+   quote: Ampullae of Lorenzini (sing.: ampulla) are electroreceptors, sense organs able to detect electric fields.
+story1 [기계: 있음] https://en.wikipedia.org/wiki/Ampullae_of_Lorenzini
+   text: 1679년 이탈리아 의사 스테파노 로렌치니가 정확히 기술했지만 그때는 기능을 몰랐다
+   quote: later given an exact description by the Italian physician and ichthyologist Stefano Lorenzini in 1679, though their function was unknown.
+story2 [기계: 있음] https://en.wikipedia.org/wiki/Ampullae_of_Lorenzini
+   text: 1960년에 전기장을 감지하는 특수 수용 기관으로 확인됐다
+   quote: In 1960 the ampullae were identified as specialized receptor organs for sensing electric fields.
+story3 [기계: 있음] https://en.wikipedia.org/wiki/Ampullae_of_Lorenzini
+   text: 상어는 전기장에 대해 다른 어떤 동물보다 훨씬 민감하다
+   quote: Sharks are much more sensitive to electric fields than electroreceptive freshwater fish, and indeed than any other animal, with a threshold of sensitivity as low as 5 nV/cm.
+hintIdea [기계: 있음(직접 열어 — 도입부 문장)] https://en.wikipedia.org/wiki/Ampullae_of_Lorenzini
+   text: 피부의 구멍에서 이어진 관이 젤리로 채워져 있다
+   quote: Ampullae of Lorenzini, found in several basal groups of fishes, are jelly-filled canals connecting pores in the skin to sensory bulbs.
+care: '팽대부'도 정답으로 받기
+hintRisk: true (힌트가 정답 글자 조각을 가질 위험 표시 — 정답 낱말 하나하나와 힌트를 견줄 것)
+spelling: wiki · 국내 언론(주간경향 등)에서 '로렌치니 기관'으로 씀
+
+### n13122  (묶음 416 · 목표 등급 5)
+정답: 일주 수직 이동  (인정 답: 수직 이동 / 일주수직이동 / diel vertical migration / DVM)
+질문: 바다나 호수의 생물들이 밤에는 물 위쪽으로 올라왔다가 낮에는 다시 깊은 층으로 내려가는 움직임을 무엇이라고 할까요?
+힌트: 일식 때도 이 움직임이 갑자기 일어날 수 있습니다.
+해설: 제2차 세계대전 중 미 해군은 음파탐지기로 바다를 살피다 또 하나의 밑바닥처럼 보이는 층을 발견했습니다. 적 잠수함이 아니냐는 추측도 나왔지만, 일주 수직 이동을 하는 동물성 플랑크톤 등이 떼를 이뤄 음파를 흩뜨린 결과였습니다.
+gpt 가 쓴 재료칸(used): core, hintIdea, story2, story3, story4
+-- 재료 (core · story · hintIdea) — quote 가 판정 근거이고, [기계] 는 이 창이 주소를 열어 quote 가 페이지에 있는지 기계로 대조한 결과 --
+core [기계: 있음(wikiapi)] https://en.wikipedia.org/wiki/Diel_vertical_migration
+   text: 바다·호수의 생물이 밤에는 수면 가까이 올라오고 낮에는 깊이 내려가는 매일의 이동
+   quote: The migration occurs when organisms move up to the uppermost layer of the water at night and return to the bottom of the daylight zone of the oceans or to the dense, bottom layer of lakes during the day.
+story1 [기계: 있음(wikiapi)] https://en.wikipedia.org/wiki/Diel_vertical_migration
+   text: 생물량으로 따지면 세계에서 가장 큰 동시 이동이다
+   quote: In terms of biomass, DVM is the largest synchronous migration in the world.
+story2 [기계: 있음(wikiapi)] https://en.wikipedia.org/wiki/Diel_vertical_migration
+   text: 2차 대전 때 미 해군이 바다를 음파로 재다가 '심해 산란층'을 발견했다
+   quote: During World War II the U.S. Navy was taking sonar readings of the ocean when they discovered the deep scattering layer (DSL).
+story3 [기계: 있음(wikiapi)] https://en.wikipedia.org/wiki/Diel_vertical_migration
+   text: 당시에는 그 신호가 적 잠수함 때문일지 모른다는 추측도 있었다
+   quote: At the time, there was speculation that these readings may be attributed to enemy submarines.
+story4 [기계: 있음(wikiapi)] https://en.wikipedia.org/wiki/Diel_vertical_migration
+   text: 그 층은 동물플랑크톤 같은 생물 떼가 음파를 흩뜨려 가짜 바닥을 만든 것이었다
+   quote: The DSL was caused by large, dense groupings of organisms, like zooplankton, that scattered the sonar to create a false or second bottom.
+hintIdea [기계: 있음(wikiapi)] https://en.wikipedia.org/wiki/Diel_vertical_migration
+   text: 개기일식 때에도 갑자기 일어날 수 있다
+   quote: vertical migration can occur suddenly during a solar eclipse.
+hintRisk: true (힌트가 정답 글자 조각을 가질 위험 표시 — 정답 낱말 하나하나와 힌트를 견줄 것)
+spelling: wiki · 한국어 위키 문서 없음 · 사이언스타임즈가 '일주 수직 이동'으로 씀
+
+### n13123  (묶음 416 · 목표 등급 5)
+정답: 관해파리  (인정 답: 관해파리목 / siphonophore)
+질문: 수정란 하나에서 나온 여러 개체가 소화와 번식 같은 일을 나눠 맡으며 한 몸처럼 살아가는 바다 동물 무리는 무엇일까요?
+힌트: 생물 분류학자 린네가 1758년에 ‘포르투갈 군함’이라는 별명이 붙은 종을 이 무리에서 처음으로 기록했습니다.
+해설: 2020년 슈미트 해양연구소는 호주 닝갈루 해안 근처 바닷속 협곡에서 거대한 관해파리를 발견했다고 발표했습니다. 발견된 개체가 이룬 고리는 지름 약 15미터에 둘레가 약 47미터였습니다.
+gpt 가 쓴 재료칸(used): core, hintIdea, story1, story2
+-- 재료 (core · story · hintIdea) — quote 가 판정 근거이고, [기계] 는 이 창이 주소를 열어 quote 가 페이지에 있는지 기계로 대조한 결과 --
+core [기계: 있음] https://en.wikipedia.org/wiki/Siphonophore
+   text: 개체와 군체의 경계가 흐릿한 자포동물 무리
+   quote: Siphonophores are highly polymorphic and complex organisms, which blur the line between individual organisms ("regular" animals, built from organs and cells) and colonial organisms (e.g., corals, where each polyp can in principle live on its own).
+story1 [기계: 있음] https://en.wikipedia.org/wiki/Siphonophore
+   text: 하나의 수정란에서 생긴 개충들이 모여 번식·소화·부력·이동 등을 맡는 군체를 이룬다
+   quote: Zooids are multicellular units that develop from a single fertilized egg and combine to create functional colonies able to reproduce, digest, float, maintain body positioning, and use jet propulsion to move.
+story2 [기계: 있음] https://en.wikipedia.org/wiki/Siphonophore
+   text: 2020년 호주 닝갈루 앞바다에서 고리 길이 약 47m의 개체가 발견됐고, 기록상 가장 긴 동물일 수 있다
+   quote: On April 6, 2020, the Schmidt Ocean Institute announced the discovery of a giant Apolemia siphonophore in submarine canyons near Ningaloo Coast, measuring 15 m (49 ft) diameter with a ring approximately 47 m (154 ft) long, possibly the largest siphonophore, and longest animal, ever recorded.
+story3 [기계: 있음] https://en.wikipedia.org/wiki/Siphonophore
+   text: Erenna sirena라는 종은 붉은빛을 내는 것이 확인된 두 번째 생물이었다
+   quote: a siphonophore, Erenna sirena, was only the second life form found to produce a red light
+hintIdea [기계: 있음] https://en.wikipedia.org/wiki/Siphonophore
+   text: 영어로 '포르투갈 군함'이라 불리는 바다 생물이 이 무리이며, 1758년 린네가 이 무리에서 처음 기술했다
+   quote: Carl Linnaeus described the first siphonophore, the Portuguese man o' war, in 1758.
+care: 해파리(이미 있는 정답)와 다른 대상 · 힌트에 '작은부레관해파리'라는 이름을 쓰면 정답이 드러남
+spelling: wiki
+
+### n13124  (묶음 416 · 목표 등급 5)
+정답: 심해 거대증  (인정 답: 심해 거대화 / deep-sea gigantism / abyssal gigantism)
+질문: 아주 깊은 바다에 사는 동물들이 얕은 물에 사는 가까운 친척 종보다 큰 몸집을 갖는 경향을 무엇이라고 할까요?
+힌트: 낮은 수온이나 포식 압력이 줄어드는 환경 등이 가능한 이유로 제안됐습니다.
+해설: 심해 거대증은 동물의 크기와 수심이 늘 같은 방향으로 변한다는 법칙은 아닙니다. 1밀리미터짜리 체 눈을 통과할 만큼 작은 바닥 생물은 오히려 깊은 곳에 사는 종일수록 크기가 작아지는 경향을 보입니다.
+gpt 가 쓴 재료칸(used): core, story1, story3
+-- 재료 (core · story · hintIdea) — quote 가 판정 근거이고, [기계] 는 이 창이 주소를 열어 quote 가 페이지에 있는지 기계로 대조한 결과 --
+core [기계: 있음] https://en.wikipedia.org/wiki/Deep-sea_gigantism
+   text: 심해에 사는 종이 얕은 곳의 친척보다 커지는 경향
+   quote: In zoology, deep-sea gigantism, or abyssal gigantism, is the tendency for species of deep-sea dwelling animals to be larger than their shallower-water relatives across a large taxonomic range.
+story1 [기계: 있음] https://en.wikipedia.org/wiki/Deep-sea_gigantism
+   text: 설명으로는 낮은 수온, 먹이 부족, 적은 포식 압력, 많은 용존산소 등이 제안돼 있다
+   quote: Proposed explanations for this type of gigantism include necessary adaptation to colder temperature, food scarcity, reduced predation pressure and increased dissolved oxygen concentrations in the deep sea.
+story2 [기계: 있음] https://en.wikipedia.org/wiki/Deep-sea_gigantism
+   text: 대왕등각류는 사육 상태에서 먹이 없이 5년을 버틸 수 있다
+   quote: they can also survive 5 years without food in captivity.
+story3 [기계: 있음] https://en.wikipedia.org/wiki/Deep-sea_gigantism
+   text: 아주 작은 중형저서생물에서는 반대로 깊을수록 작아진다
+   quote: Deep-sea gigantism is not generally observed in the meiofauna (organisms that pass through a 1 mm (0.039 in) mesh), which actually exhibit the reverse trend of decreasing size with depth.
+hintIdea [기계: 있음] https://en.wikipedia.org/wiki/Deep-sea_gigantism
+   text: 동물은 몸집이 클수록 대사 효율이 높아진다는 법칙이 설명에 쓰인다
+   quote: the larger an animal gets, the more efficient its metabolism becomes
+care: 대왕등각류·대왕오징어(이미 있는 정답)는 예시일 뿐 다른 대상
+hintRisk: true (힌트가 정답 글자 조각을 가질 위험 표시 — 정답 낱말 하나하나와 힌트를 견줄 것)
+spelling: wiki
+
+### n13125  (묶음 416 · 목표 등급 5)
+정답: 색소체 탈취  (인정 답: 도둑 색소체 / 엽록체 도둑질 / kleptoplasty)
+질문: 조류를 먹은 동물이 그 안의 광합성에 쓰이는 구조만 소화하지 않고 몸속에 남겨 한동안 작동하게 하는 일을 무엇이라고 할까요?
+힌트: 이런 능력이 있는 바다 민달팽이는 태양 에너지로 움직이는 민달팽이라고도 불립니다.
+해설: 색소체 탈취로 광합성이 계속된다고 해서 그 광합성이 생존에 반드시 필요한 것은 아닙니다. 해당 바다 민달팽이의 광합성을 막아도 먹이 없이 오랫동안 살아남았다는 실험 결과가 있습니다.
+gpt 가 쓴 재료칸(used): core, hintIdea, story3
+-- 재료 (core · story · hintIdea) — quote 가 판정 근거이고, [기계] 는 이 창이 주소를 열어 quote 가 페이지에 있는지 기계로 대조한 결과 --
+core [기계: 있음] https://en.wikipedia.org/wiki/Kleptoplasty
+   text: 먹은 조류의 엽록체를 소화하지 않고 몸속에 두고 광합성에 쓰는 현상
+   quote: The algae is eaten normally and partially digested, leaving the plastid intact. The plastids are maintained within the host, temporarily continuing photosynthesis and benefiting the host.
+story1 [기계: 있음] https://en.wikipedia.org/wiki/Kleptoplasty
+   text: 이름은 '도둑'을 뜻하는 고대 그리스어에서 왔다
+   quote: The word kleptoplasty is derived from Ancient Greek κλέπτης (kléptēs), meaning 'thief',
+story2 [기계: 있음] https://en.wikipedia.org/wiki/Kleptoplasty
+   text: 바다 민달팽이 Elysia chlorotica에서는 최대 열 달까지 이어진다
+   quote: The longest known kleptoplastic association, which can last up to ten months, is found in Elysia chlorotica
+story3 [기계: 있음] https://en.wikipedia.org/wiki/Elysia_chlorotica
+   text: 광합성을 막아도 이 민달팽이가 먹이 없이 오래 살았다는 연구가 있다
+   quote: showed that even when photosynthesis was blocked, the slugs could survive without food for a long time
+hintIdea [기계: 있음] https://en.wikipedia.org/wiki/Kleptoplasty
+   text: 이런 능력을 지닌 동물은 '태양광으로 가는 바다 민달팽이'라고 불리기도 한다
+   quote: the sacoglossans are sometimes referred to as "solar-powered sea slugs"
+care: 광합성이 생존에 주는 실제 이득은 미미할 수 있음(영문 위키) — 단정하지 말 것
+hintRisk: true (힌트가 정답 글자 조각을 가질 위험 표시 — 정답 낱말 하나하나와 힌트를 견줄 것)
+spelling: wiki · 한국어 위키백과 표제어 '색소체 탈취'
+
+### n13126  (묶음 416 · 목표 등급 5)
+정답: 편측 무시  (인정 답: 편측 공간 무시 / 반측 무시 / hemispatial neglect)
+질문: 뇌졸중 뒤 시계를 그리면 숫자를 한쪽에 몰아넣는 등 뇌가 다친 쪽의 반대편 공간에 주의를 기울이지 못하는 증상은 무엇일까요?
+힌트: 오른쪽 뇌가 손상됐을 때 더 흔히 나타납니다.
+해설: 편측 무시는 머릿속에 떠올린 공간에서도 나타났습니다. 환자들에게 서로 다른 위치에서 바라본 풍경을 상상해 설명하게 하자 어느 위치를 떠올릴 때든 자기 오른쪽에 해당하는 지형지물만 말했습니다.
+gpt 가 쓴 재료칸(used): core, hintIdea, story1, story3
+-- 재료 (core · story · hintIdea) — quote 가 판정 근거이고, [기계] 는 이 창이 주소를 열어 quote 가 페이지에 있는지 기계로 대조한 결과 --
+core [기계: 있음] https://en.wikipedia.org/wiki/Hemispatial_neglect
+   text: 뇌 한쪽이 손상된 뒤 반대쪽 공간에 주의를 기울이지 못하고 알아차리지 못하는 상태
+   quote: Hemispatial neglect is a neuropsychological condition in which, after damage to one hemisphere of the brain (e.g. after a stroke), a deficit in attention and awareness towards the side of space opposite brain damage (contralesional space) is observed.
+story1 [기계: 있음] https://en.wikipedia.org/wiki/Hemispatial_neglect
+   text: 시계를 그리라면 12에서 6까지만 그리거나 숫자를 모두 한쪽에 몰아넣기도 한다
+   quote: If someone with neglect is asked to draw a clock, their drawing might show only the numbers 12 to 6, or all 12 numbers might be on one half of the clock face with the other half distorted or blank.
+story2 [기계: 있음] https://en.wikipedia.org/wiki/Hemispatial_neglect
+   text: 배고프다면서도 접시 왼쪽 음식을 먹지 않을 수 있다
+   quote: a patient with neglect might fail to eat the food on the left half of their plate, even though they complain of being hungry.
+story3 [기계: 있음] https://en.wikipedia.org/wiki/Hemispatial_neglect
+   text: 광장을 상상해 설명하게 해도 어느 지점에서든 오른쪽 건물만 말했다
+   quote: At each separate vantage point, patients consistently only described landmarks on the right side, ignoring the left side of the representation.
+hintIdea [기계: 있음] https://en.wikipedia.org/wiki/Hemispatial_neglect
+   text: 오른쪽 뇌가 손상됐을 때 가장 흔하다
+   quote: it is most common after damage to the right hemisphere.
+hintRisk: true (힌트가 정답 글자 조각을 가질 위험 표시 — 정답 낱말 하나하나와 힌트를 견줄 것)
+spelling: wiki
+
+### n13127  (묶음 416 · 목표 등급 5)
+정답: 외계인 손 증후군  (인정 답: 외계인 손 / alien hand syndrome / 닥터 스트레인지러브 증후군)
+질문: 자기 손이 의식적으로 시킨 적 없는 움직임을 마치 제멋대로 하는 것처럼 느끼는 여러 상태를 묶어 무엇이라고 할까요?
+힌트: 좌우 대뇌반구를 수술로 분리한 사람에게서 이 증상이 특히 잘 기록돼 있습니다.
+해설: 외계인 손 증후군이 있는 한 환자는 주로 쓰는 손으로 블라우스 단추를 잠그는 동안 반대편 손으로는 동시에 단추를 풀고 있었습니다.
+gpt 가 쓴 재료칸(used): core, hintIdea, story1
+-- 재료 (core · story · hintIdea) — quote 가 판정 근거이고, [기계] 는 이 창이 주소를 열어 quote 가 페이지에 있는지 기계로 대조한 결과 --
+core [기계: 있음] https://en.wikipedia.org/wiki/Alien_hand_syndrome
+   text: 팔다리가 의식적인 통제 없이 스스로 움직이는 것처럼 느껴지는 상태들을 묶은 말
+   quote: is a category of conditions in which a person experiences their limbs acting seemingly on their own, without conscious control over the actions.
+story1 [기계: 있음] https://en.wikipedia.org/wiki/Alien_hand_syndrome
+   text: 한 손이 블라우스 단추를 채우는 동안 다른 손이 푼 환자가 관찰됐다
+   quote: Another patient was observed to be buttoning up her blouse with her controlled dominant hand while the alien non-dominant hand, at the same time, was unbuttoning her blouse.
+story2 [기계: 있음] https://en.wikipedia.org/wiki/Alien_hand_syndrome
+   text: 의학 문헌의 첫 사례는 1908년 독일 신경정신의학자 쿠르트 골드슈타인이 보고했다
+   quote: The first known case described in the medical literature appeared in a detailed case report published in German in 1908 by the preeminent German neuro-psychiatrist, Kurt Goldstein.
+story3 [기계: 못 엶(영어 quote 가 한국어판 주소에 붙음 · 영어판 429) — 카드는 안 씀] https://ko.wikipedia.org/wiki/%EC%99%B8%EA%B3%84%EC%9D%B8_%EC%86%90_%EC%A6%9D%ED%9B%84%EA%B5%B0
+   text: 큐브릭 영화 속 인물의 이름을 딴 별명이 있다
+   quote: named after the eponymous scientist with the unruly limb in Stanley Kubrick's 1964 film.
+hintIdea [기계: 있음] https://en.wikipedia.org/wiki/Alien_hand_syndrome
+   text: 좌우 뇌를 수술로 분리한 사례에서 가장 잘 기록돼 있다
+   quote: Alien hand syndrome is best documented in cases where a person has had the two hemispheres of their brain surgically separated
+care: 진단명 하나가 아니라 여러 상태를 묶은 말
+hintRisk: true (힌트가 정답 글자 조각을 가질 위험 표시 — 정답 낱말 하나하나와 힌트를 견줄 것)
+spelling: wiki
+
+### n13128  (묶음 416 · 목표 등급 5)
+정답: 안면인식장애  (인정 답: 안면실인증 / 얼굴인식불능증 / 안면 인식 장애 / prosopagnosia / face blindness)
+질문: 물건을 보고 구별하는 데 문제가 없는데도 오랫동안 알고 지낸 사람이나 거울 속의 자신을 눈으로 보고 알아보기 어려운 상태는 무엇일까요?
+힌트: 뇌 아래쪽의 방추형 이랑이라는 부위가 이 증상과 관련돼 있습니다.
+해설: 안면인식장애에는 선천적으로 있거나 발달 과정에서 나타나는 유형도 있습니다. 이 유형의 유병률은 약 2~2.5퍼센트로 제시됩니다.
+gpt 가 쓴 재료칸(used): core, hintIdea, story3
+-- 재료 (core · story · hintIdea) — quote 가 판정 근거이고, [기계] 는 이 창이 주소를 열어 quote 가 페이지에 있는지 기계로 대조한 결과 --
+core [기계: 있음] https://en.wikipedia.org/wiki/Prosopagnosia
+   text: 다른 시각 능력과 지능은 괜찮은데 익숙한 얼굴을 알아보지 못하는 인지 장애
+   quote: is a cognitive disorder of face perception in which the ability to recognize familiar faces, including one's own face (self-recognition), is impaired, while other aspects of visual processing (e.g., object discrimination) and intellectual functioning (e.g., decision-making) remain intact.
+story1 [기계: 있음] https://en.wikipedia.org/wiki/Prosopagnosia
+   text: 1947년 독일 신경학자 요아힘 보다머가 이름을 붙였다
+   quote: The condition was not named until the term prosopagnosia was used in 1947 by Joachim Bodamer
+story2 [기계: 있음] https://en.wikipedia.org/wiki/Prosopagnosia
+   text: 『아내를 모자로 착각한 남자』를 쓴 올리버 색스 자신도 이 증상이 있었지만 오랫동안 몰랐다
+   quote: Sacks himself had prosopagnosia, but did not know it for much of his life.
+story3 [기계: 있음] https://en.wikipedia.org/wiki/Prosopagnosia
+   text: 선천성·발달성 형태의 유병률은 2~2.5%다
+   quote: but a congenital or developmental form of the disorder also exists, with a prevalence of 2–2.5%.
+hintIdea [기계: 있음] https://en.wikipedia.org/wiki/Prosopagnosia
+   text: 뇌의 방추이랑과 흔히 연결된다
+   quote: The brain area usually associated with prosopagnosia is the fusiform gyrus
+care: 널리 들어 본 말이라 등급 4가 맞을 수 있음 · 살아 있는 유명인 사례는 넣지 않음
+hintRisk: true (힌트가 정답 글자 조각을 가질 위험 표시 — 정답 낱말 하나하나와 힌트를 견줄 것)
+spelling: wiki · 한국어 위키백과 표제어 '안면인식장애'
+
+### n13129  (묶음 416 · 목표 등급 5)
+정답: 장소 세포  (인정 답: 장소세포 / place cell)
+질문: 동물이 주변 환경의 특정 지점에 들어설 때 활발해지는 해마의 신경세포를 무엇이라고 할까요?
+힌트: 이런 세포가 여럿 모여 머릿속에 공간의 지도를 그린다고 여겨집니다.
+해설: 장소 세포의 발화 양상은 갑자기 다른 패턴으로 바뀌기도 합니다. 이 변화를 ‘다시 지도 그리기’라는 뜻의 리매핑이라고 부릅니다.
+gpt 가 쓴 재료칸(used): core, hintIdea, story3
+-- 재료 (core · story · hintIdea) — quote 가 판정 근거이고, [기계] 는 이 창이 주소를 열어 quote 가 페이지에 있는지 기계로 대조한 결과 --
+core [기계: 있음] https://en.wikipedia.org/wiki/Place_cell
+   text: 동물이 환경의 특정 위치에 들어설 때 활성화되는 해마의 신경 세포
+   quote: A place cell is a kind of pyramidal neuron in the hippocampus that becomes active when an animal enters a particular place in its environment, which is known as the place field.
+story1 [기계: 있음] https://en.wikipedia.org/wiki/Place_cell
+   text: 1971년 존 오키프와 조너선 도스트롭스키가 쥐의 해마에서 처음 발견했다
+   quote: Place cells were first discovered by John O'Keefe and Jonathan Dostrovsky in 1971 in rats' hippocampuses.
+story2 [기계: 있음] https://en.wikipedia.org/wiki/Place_cell
+   text: 오키프는 이 발견으로 2014년 노벨 생리학·의학상을 받았다
+   quote: The 2014 Nobel Prize in Physiology or Medicine was awarded to John O'Keefe for the discovery of place cells
+story3 [기계: 있음] https://en.wikipedia.org/wiki/Place_cell
+   text: 환경의 냄새 같은 것이 바뀌면 발화 방식이 갑자기 바뀌는 '재배치'가 일어난다
+   quote: Place cells have the ability to suddenly change their firing pattern from one pattern to another, a phenomenon known as remapping.
+hintIdea [기계: 있음] https://en.wikipedia.org/wiki/Place_cell
+   text: 이 세포들이 모여 '인지 지도' 노릇을 한다고 여겨진다
+   quote: Place cells are thought to act collectively as a cognitive representation of a specific location in space, known as a cognitive map.
+care: 격자 세포(grid cell)와 구별
+hintRisk: true (힌트가 정답 글자 조각을 가질 위험 표시 — 정답 낱말 하나하나와 힌트를 견줄 것)
+spelling: wiki
+
+### n13130  (묶음 416 · 목표 등급 5)
+정답: 헵의 법칙  (인정 답: 헵 이론 / 헵 학습 / 헤브의 법칙 / Hebbian theory)
+질문: 한 신경세포가 다른 신경세포를 거듭 자극하면 둘 사이의 신호 전달이 더 강해진다고 보는 이론은 무엇일까요?
+힌트: 신경세포를 본뜬 모형에서 연결의 가중치를 바꾸는 규칙으로 표현할 수 있습니다.
+해설: 헵의 법칙은 ‘함께 활발해지는 신경세포는 함께 연결된다’는 말로 흔히 요약됩니다. 여기서 한 세포가 다른 세포를 자극한다는 인과관계가 성립하려면 첫 세포가 상대에게 아주 조금 앞서 활성화돼야 합니다.
+gpt 가 쓴 재료칸(used): core, hintIdea, story2, story3
+-- 재료 (core · story · hintIdea) — quote 가 판정 근거이고, [기계] 는 이 창이 주소를 열어 quote 가 페이지에 있는지 기계로 대조한 결과 --
+core [기계: 있음] https://en.wikipedia.org/wiki/Hebbian_theory
+   text: 한 신경 세포가 다른 세포를 반복해서 자극하면 둘 사이 시냅스 효율이 커진다는 이론
+   quote: Hebbian theory is a neuropsychological theory claiming that an increase in synaptic efficacy arises from a presynaptic cell's repeated and persistent stimulation of a postsynaptic cell.
+story1 [기계: 있음] https://en.wikipedia.org/wiki/Hebbian_theory
+   text: 도널드 헵이 1949년 책 『행동의 조직』에서 내놓았다
+   quote: Hebbian theory was introduced by Donald Hebb in his 1949 book The Organization of Behavior.
+story2 [기계: 있음] https://en.wikipedia.org/wiki/Hebbian_theory
+   text: 흔히 '함께 발화하는 뉴런은 함께 연결된다'로 요약된다
+   quote: The theory is often summarized as "Neurons that fire together, wire together."
+story3 [기계: 있음] https://en.wikipedia.org/wiki/Hebbian_theory
+   text: 그러나 헵은 '동시에'가 아니라 한쪽이 바로 먼저 발화해야 한다고 강조했다
+   quote: such causality can occur only if cell A fires just before, not at the same time as, cell B.
+hintIdea [기계: 있음] https://en.wikipedia.org/wiki/Hebbian_theory
+   text: 인공 신경망에서 뉴런 사이 가중치를 바꾸는 방법을 정하는 원리로도 쓰인다
+   quote: Hebb's principle can be described as a method of determining how to alter the weights between model neurons.
+hintRisk: true (힌트가 정답 글자 조각을 가질 위험 표시 — 정답 낱말 하나하나와 힌트를 견줄 것)
+spelling: wiki · 한국어 위키 표제어는 '헵 이론' · '헵의 법칙'도 통용
+
