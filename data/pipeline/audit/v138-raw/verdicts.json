@@ -1,0 +1,956 @@
+{
+ "_note": "V138 — 고침-23 48장(ready 48 · need 0). 이 창이 직접(하위 에이전트는 블라인드 넷만 — 질문만 / 질문+힌트 두 단계, 정답 모르는 눈, 질문을 고친 23장) 장마다 고치기 전 ↔ 후를 나란히 읽고 fixes.why 가 사라졌는지 글로 견줌 · 해설 · 힌트의 사실은 재료 quote 와 대조 · 기계: changed 밖 칸 이상 0(v138-raw/unchanged.mjs) · hint-check checkHint 48장 BLOCK 0(WARN 은 어미 · 연도 · 고유 낱말) · 두 글자 조각 직접 대조(v138-raw/frag.mjs) · 겹침 v138-raw/live-answers.json 23,184줄 + 미적재 카드 7 + 48장끼리 — 이상 0(v138-raw/dup.mjs)",
+ "n13149": {
+  "verdict": "fix",
+  "note": "고친 해설 '같은 ‘작’을 쓰는 말 가운데 법률에서 사정을 헤아릴 때 쓰는 ‘참작’도 술과 관련이 있다는 풀이가 있습니다' — 질문에 걸렸던 되풀이는 사라졌다. 그러나 새 문장의 '같은 작을 쓰는'과 '법률에서 사정을 헤아릴 때 쓰는'은 재료 quote('법률 용어인 참작도 술과 관련이 있다')에 없다(참작의 뜻풀이 · 한자 겹침은 재료 밖 · '사정을 헤아린다'는 질문의 '사정을 미루어 헤아리는 일'과도 겹침). 또 술과 어떻게 관련 있는지 없이 '관련이 있다'로 끝나 궁금하게만 남는다(찬종 11-20).",
+  "advice": "해설 둘째 문장을 quote 만큼으로: '법률 용어인 참작도 술과 관련이 있다고 합니다' 한 줄로(‘같은 작을 쓰는’ · ‘사정을 헤아릴 때 쓰는’ 빼기). 어떻게 관련 있는지가 재료에 없으면 짧게 맺는다(작정은 힌트에 이미 있으니 쓰지 않는다).",
+  "newFlaws": [
+   "재료 밖 덧붙임(같은 ‘작’ · 사정을 헤아릴 때 쓰는)",
+   "관련만 말하고 끝맺지 않음"
+  ],
+  "claims": [
+   {
+    "where": "explanation",
+    "text": "법률 용어 참작도 술과 관련이 있다",
+    "by": "story3",
+    "note": "quote: 법률 용어인 '참작'도 술과 관련이 있다."
+   },
+   {
+    "where": "explanation",
+    "text": "같은 ‘작’을 쓰는 말 가운데 법률에서 사정을 헤아릴 때 쓰는",
+    "by": "(없음)",
+    "note": "재료 밖"
+   }
+  ]
+ },
+ "n13262": {
+  "verdict": "ok",
+  "note": "고친 질문 '남편을 여읜 여성을 가리키는 말 가운데 남이 당사자에게 쓰면 실례가 될 수 있는 호칭' — '따라가지 못했다 · 따라 죽지' 한자 풀이 사라짐(기계). '실례' 단서는 care · story1(일인칭 낮춤말)에 맞는다. 블라인드: 질문만 → 미망인(곁가지 과부 · 홀어미) · 질문+힌트 → 미망인(과부). 곁가지 과부는 힌트('표준국어대사전이 풀이를 고쳤다')가 가름. 힌트 · 해설 그대로.",
+  "unsureLines": [
+   "질문만 읽으면 '과부'도 실례가 될 수 있는 호칭으로 곁가지 — 힌트가 가름"
+  ],
+  "claims": [
+   {
+    "where": "question",
+    "text": "남이 당사자에게 쓰면 실례가 될 수 있는 호칭",
+    "by": "care",
+    "note": "story1: 본래 스스로를 낮추어 이르던 일인칭 + care: 남이 이렇게 부르면 실례"
+   }
+  ],
+  "blind": {
+   "answer": "미망인",
+   "class": "match",
+   "others": [
+    "과부(곁가지)"
+   ]
+  },
+  "regrade": {
+   "grade": 3,
+   "why": "3 — 한자 풀이 단서가 빠져 실례가 되는 호칭 쪽으로 떠올려야 함(2 → 3)"
+  }
+ },
+ "n13266": {
+  "verdict": "ok",
+  "note": "고친 해설 '‘김 과장님 영부인’처럼 일상에서도 이 호칭을 쓸 수 있습니다' — core quote('대통령만이 아니라 ‘김 과장님 영부인’처럼 써도 된다')와 그대로. 질문의 '본래 남의 아내를 높여 부르는 말'을 되풀이하던 첫 문장이 사라지고 쓰임의 새 예로 바뀜. 영애 · 영식 문장은 story2 와 일치. 해설만 떼어 읽어도 '이 호칭'이 영부인으로 서고, 질문 · 힌트(대통령 배우자 · 권위주의 정권)와 안 겹친다.",
+  "claims": [
+   {
+    "where": "explanation",
+    "text": "‘김 과장님 영부인’처럼 일상에서도 쓸 수 있다",
+    "by": "core",
+    "note": "quote: 대통령만이 아니라 ‘김 과장님 영부인’처럼 써도 된다"
+   }
+  ]
+ },
+ "n13267": {
+  "verdict": "ok",
+  "note": "고친 질문 '마늘 향이 나는 산나물 가운데 울릉도산의 잎이 넓고 둥근 것' — '목숨 · 이어 · 춘궁기' 이름 풀이 사라짐(기계). story2 quote('울릉도산은 잎이 넓고 둥근 반면 강원도산은 길고 좁다')와 일치. 블라인드: 질문만 → 명이나물(곁가지 산마늘 = 이미 인정 답) · 힌트까지 → 명이나물. 인정 답 산마늘의 '마늘'이 질문에 있으나 같은 식물의 다른 이름이라 흠 아님(고치기 전에도 있던 꼴). 힌트 · 해설 그대로.",
+  "claims": [
+   {
+    "where": "question",
+    "text": "울릉도산은 잎이 넓고 둥근",
+    "by": "story2",
+    "note": "quote: 울릉도산은 잎이 넓고 둥근 반면, 강원도산은 잎이 길고 좁은 것이 특징이다"
+   },
+   {
+    "where": "question",
+    "text": "마늘 향이 나는 산나물",
+    "by": "core",
+    "note": "core: 마늘 맛과 향이 나는 산나물"
+   }
+  ],
+  "blind": {
+   "answer": "명이나물",
+   "class": "match",
+   "others": [
+    "산마늘(이미 인정 답)"
+   ]
+  },
+  "regrade": {
+   "grade": 4,
+   "why": "4 — 이름 유래 단서가 빠지고 울릉도산 잎 모양만 남음(3 → 4)"
+  }
+ },
+ "n13285": {
+  "verdict": "fix",
+  "note": "고친 질문 '2008년 헌법재판소가 광고 사업 독점에 헌법불합치 결정을 내린 기관의 뒤를 이어 판매 대행을 맡은 공기업은 어디일까요?' — '방송'은 사라졌고 '광고'는 한 번만 남았으며 `also` 에서 한국방송광고공사는 빠졌다(기계 확인). 그러나 블라인드가 질문만 · 질문+힌트 두 단계 모두 한국언론진흥재단이라 답함(정답 코바코 · 한국방송광고진흥공사는 곁가지에만). '판매 대행'이 무엇의 판매인지 빠졌고, '헌법재판소가 … 결정을 내린 기관'은 '결정을 내린 기관 = 헌법재판소'로도 읽혀 한 번에 안 잡힌다(찬종: 꼬지 않는다 · 핵심 사실은 질문에). 힌트('공익광고협의회가 산하')는 hint-check BLOCK 0 이나 정답 낱말 '광고' 두 글자가 힌트에 있다 — GEN 게이트는 통과하나 같은 눈으로 보면 걸릴 수 있다.",
+  "advice": "질문을 한 번에 읽히게: 결정의 대상 · 주체를 분명히 한다(예: 2008년 헌법재판소가 독점을 헌법불합치로 본 기관의 뒤를 이어 …). 앞 기관을 질문에서 설명하려면 story1(모든 방송국의 광고 영업 대행 · 수탁수수료 19%)을 쓰되 '방송 · 광고' 낱말은 한 번만. 어느 쪽이든 블라인드에서 코바코 · 한국방송광고진흥공사가 첫 답으로 나와야 한다.",
+  "newFlaws": [
+   "블라인드 두 단계 모두 오답(한국언론진흥재단) — 질문이 하나로 안 읽힘",
+   "주체 · 대상이 헷갈리는 긴 수식(결정을 내린 기관)"
+  ],
+  "unsureLines": [
+   "힌트 '공익광고'에 정답 낱말 '광고' 두 글자(hint-check BLOCK 0 · 갈래 낱말)"
+  ],
+  "claims": [
+   {
+    "where": "question",
+    "text": "2008년 헌법재판소가 광고 사업 독점에 헌법불합치 결정",
+    "by": "story2",
+    "note": "quote: 2008년 헌법재판소가 한국방송광고공사의 광고 사업 독점에 대해 “헌법불합치” 결정을 내렸고"
+   },
+   {
+    "where": "question",
+    "text": "뒤를 이어 판매 대행을 맡은 공기업",
+    "by": "core",
+    "note": "core: 광고판매대행 … 공기업"
+   }
+  ],
+  "blind": {
+   "answer": "한국언론진흥재단",
+   "class": "miss",
+   "others": [
+    "코바코",
+    "한국방송광고진흥공사"
+   ]
+  },
+  "regrade": {
+   "grade": 5,
+   "why": "5 — 이름 낯선 공기업 · 블라인드가 못 맞힘(5 유지)"
+  }
+ },
+ "n13286": {
+  "verdict": "ok",
+  "note": "고친 질문 '한글에서 같은 자모를 겹친 ㄲ과 서로 다른 자모를 묶은 ㅄ을 만드는 표기법을 통틀어' — '나란히' · '옆으로' 이름 풀이 사라짐(기계). core · story1 quote(같은 글자를 나란히 쓰는 각자병서 · 다른 글자를 나란히 쓰는 합용병서)의 두 예를 ㄲ · ㅄ 로 옮긴 것. 블라인드: 질문만 → 된소리 표기법(곁가지 각자병서 · 합용병서) · 질문+힌트 → 병서. 질문만으로는 첫 답이 정답이 아니나 ㅄ 이 된소리가 아니므로 '통틀어'가 갈라 주고 힌트가 마무리 — 곁가지로만 적음. 힌트에 '된소리'가 있어 연서 · 된소리 이웃을 가르지만 질문과 되풀이는 아님.",
+  "unsureLines": [
+   "질문만 읽으면 첫 답이 '된소리 표기법'(ㅄ 은 된소리가 아니라 곧 갈리나) — 힌트가 병서로 좁힘"
+  ],
+  "claims": [
+   {
+    "where": "question",
+    "text": "같은 자모를 겹친 ㄲ과 서로 다른 자모를 묶은 ㅄ",
+    "by": "story1",
+    "note": "quote: 같은 글자를 둘 나란히 쓰는 각자병서와 서로 다른 둘 또는 세 글자를 나란히 쓰는 합용병서를 구별"
+   }
+  ],
+  "blind": {
+   "answer": "병서",
+   "class": "near",
+   "others": [
+    "된소리 표기법(질문만)",
+    "각자병서 · 합용병서(부분)"
+   ]
+  },
+  "regrade": {
+   "grade": 4,
+   "why": "4 — 국어 문자 용어(4 유지)"
+  }
+ },
+ "n13287": {
+  "verdict": "fix",
+  "note": "고친 힌트 '15세기 문헌 대부분은 받침이 본래 형태와 다르게 소리 날 때 실제 소리에 맞춰 적었습니다' — 반대 이웃(종성부용초성)을 가리키던 흠은 사라졌다(표면형 표기 = 8글자 제한 쪽). 그러나 이 힌트는 재료 story1(15세기 문헌 대부분이 이 원칙에 따라 표면형을 적었다)의 사실이고 해설 첫 문장('15세기 문헌 대부분은 팔종성법을 따랐습니다')이 같은 줄이다 — '15세기 문헌 대부분'이 힌트 · 해설에 그대로(hint-check WARN 공유 낱말 '15세기 문헌'). 새 힌트가 해설의 사실을 앞질러 쓴 꼴이라 해설 첫 문장이 힌트 되풀이가 됨. 질문 · 해설은 그대로(기계).",
+  "advice": "힌트와 해설이 같은 줄(story1)을 쓰지 않게 갈라야 한다: 힌트에 story1(표면형 표기)을 두려면 해설 첫 문장을 story2 쪽(용비어천가 · 월인천강지곡 예외)에서 시작하게 하거나, 힌트를 재료의 다른 사실로. 재료가 얇으면 need 로.",
+  "newFlaws": [
+   "힌트 ↔ 해설이 같은 재료 줄(story1) 되풀이"
+  ],
+  "claims": [
+   {
+    "where": "hint",
+    "text": "15세기 문헌 대부분은 받침이 본래 형태와 다르게 소리 날 때 실제 소리에 맞춰 적었다",
+    "by": "story1",
+    "note": "quote: 15세기에 간행된 대부분의 문헌은 이 원칙에 따라 기저형과 표면형이 다를 경우 표면형을 표기했다 — 해설 첫 문장과 같은 줄"
+   }
+  ]
+ },
+ "n13308": {
+  "verdict": "ok",
+  "note": "고친 해설 '2010년 기준으로 미쟝센 단편영화제에서 대상이 나온 건 첫 회와 8회뿐이었습니다' — story3 quote('1·8회에만 대상이 탄생') + care(2010년 기준 시점 밝힘)와 일치. 질문의 '장르별 경쟁 부문'을 되풀이하던 문장이 사라지고 질문 · 힌트(집행위원회 감독)에 없는 새 사실이 됨. 해설만 읽어도 무엇이 · 언제 기준인지 선다.",
+  "claims": [
+   {
+    "where": "explanation",
+    "text": "2010년 기준으로 대상이 나온 건 1회와 8회뿐",
+    "by": "story3",
+    "note": "quote: 이 결과 1·8회에만 대상이 탄생했다 + 재료 text(2010년 기사 기준)"
+   }
+  ]
+ },
+ "n13326": {
+  "verdict": "ok",
+  "note": "고친 질문 '가뭄에 거센 바람까지 겹쳐 농업이 큰 피해를 본 시기' — '흙먼지 · 먼지' 사라짐(기계). 고친 힌트 '‘검은 눈보라’로 불린 폭풍은 대륙을 가로질러 뉴욕과 워싱턴까지 닿았습니다' — hintIdea quote(traveled cross-country, reaching as far as the East Coast … New York City and Washington, D.C.)와 일치 · 먼지구름 → 폭풍. 인정 답 '황진'(누런 먼지) · 'Dust' 낱말 없음. 블라인드: 질문만 → 더스트볼 · 힌트까지 → 더스트볼(곁가지 없음). '거센 바람'은 story2 의 high winds 와 맞음.",
+  "claims": [
+   {
+    "where": "question",
+    "text": "가뭄에 거센 바람까지 겹쳐 농업이 큰 피해",
+    "by": "core",
+    "note": "core: severe dust storms and arid weather … greatly damaged the agriculture + story2 high winds"
+   },
+   {
+    "where": "hint",
+    "text": "검은 눈보라로 불린 폭풍이 뉴욕과 워싱턴까지 닿았다",
+    "by": "hintIdea",
+    "note": "quote: traveled cross-country, reaching as far as the East Coast and striking such cities as New York City and Washington, D.C."
+   }
+  ],
+  "blind": {
+   "answer": "더스트볼",
+   "class": "match",
+   "others": []
+  },
+  "regrade": {
+   "grade": 3,
+   "why": "3 — 대공황 시기 교과 용어(3 유지 · 블라인드가 첫 답으로 맞힘)"
+  }
+ },
+ "n13346": {
+  "verdict": "ok",
+  "note": "고친 해설 '먹을 것과 마실 것이 떨어지자 하갈이 물을 찾아 나섰다는 이야기가 전해집니다' — 힌트와 겹치던 '두 언덕 사이를 일곱 번'이 사라짐(힌트의 사파 · 마르와 일곱 번 걷는 의식과 안 겹침). story1 quote('provisions ran out … searching for water')와 일치(마실 것은 provisions 의 풀이 — 뜻 안). 압둘 무탈립 전승 문장 그대로 · 설 말투('전해집니다 · 전승') 유지. 새 사실이 얇아졌다(물을 찾아 나섰다까지).",
+  "unsureLines": [
+   "첫 문장이 '물을 찾아 나섰다'에서 끝나 새 사실이 얇음(재료에 샘이 솟은 대목이 없음)"
+  ],
+  "claims": [
+   {
+    "where": "explanation",
+    "text": "먹을 것과 마실 것이 떨어지자 하갈이 물을 찾아 나섰다는 이야기가 전해진다",
+    "by": "story1",
+    "note": "quote: When their provisions ran out, Hagar ran back and forth … searching for water"
+   }
+  ]
+ },
+ "n13383": {
+  "verdict": "ok",
+  "note": "고친 질문 '옛 오락기나 컴퓨터에 들어 있는 음원 회로를 직접 제어해 만드는 전자 음악' — '칩' 사라짐(기계 · 인정 답 '칩 뮤직' 낱말도 없음). 음원 회로 = core quote(programmable sound generator sound chips)의 풀이이고 '직접 제어'는 PSG 를 프로그래밍해 쓴다는 뜻 안. 블라인드: 질문만 → 칩튠(곁가지 칩뮤직 · 8비트 음악 = 이미 인정 답) · 힌트까지 → 칩튠. 질문의 '전자 음악'은 갈래 낱말.",
+  "claims": [
+   {
+    "where": "question",
+    "text": "옛 오락기나 컴퓨터에 들어 있는 음원 회로를 직접 제어해 만드는 전자 음악",
+    "by": "core",
+    "note": "quote: made using the programmable sound generator (PSG) sound chips or synthesizers in vintage arcade machines, computers and video game consoles"
+   }
+  ],
+  "blind": {
+   "answer": "칩튠",
+   "class": "match",
+   "others": [
+    "칩뮤직(인정 답)",
+    "8비트 음악(인정 답)"
+   ]
+  },
+  "regrade": {
+   "grade": 3,
+   "why": "3 — 게임 음악 장르명(3 유지 · 블라인드가 첫 답으로 맞힘)"
+  }
+ },
+ "n13385": {
+  "verdict": "ok",
+  "note": "고친 질문 '돌아가는 음반을 손으로 움직이고 여러 음반의 소리를 섞어 새로운 리듬을 만드는 연주 예술' — '음반 재생기 · 턴테이블' 사라짐(기계). core quote(manipulating sounds … typically by using two or more turntables and a cross fader-equipped DJ mixer)와 hintIdea quote(physically manipulating the records)를 옮긴 것. 블라인드: 질문만 → 턴테이블리즘(곁가지 디제잉 · 스크래칭) · 힌트(DJ 바부 피아니스트 비유) → 턴테이블리즘. 곁가지 디제잉은 힌트가 가름 · 질문만으로도 첫 답이 정답.",
+  "unsureLines": [
+   "질문만 읽으면 '디제잉' · '스크래칭'이 곁가지(첫 답은 정답)"
+  ],
+  "claims": [
+   {
+    "where": "question",
+    "text": "돌아가는 음반을 손으로 움직이고 여러 음반의 소리를 섞어 새로운 리듬을 만드는 연주",
+    "by": "core",
+    "note": "quote: manipulating sounds and creating new music … beats, typically by using two or more turntables + hintIdea physically manipulating the records"
+   }
+  ],
+  "blind": {
+   "answer": "턴테이블리즘",
+   "class": "match",
+   "others": [
+    "디제잉(곁가지)",
+    "스크래칭(곁가지)"
+   ]
+  },
+  "regrade": {
+   "grade": 4,
+   "why": "4 — 디제잉 전문 용어(4 유지)"
+  }
+ },
+ "n13388": {
+  "verdict": "ok",
+  "note": "고친 질문 '아폴리네르의 넥타이 모양 시처럼 낱말을 배치해 시의 주제와 관련된 그림을 만드는 형식' — hintIdea quote(poems in the shape of a necktie)와 core quote(thematically related image)로 받쳐짐. 앞서 짚은 이웃 구체시: 블라인드 질문만 · 질문+힌트 모두 첫 답 칼리그램 · 구체시는 곁가지로만 — 아폴리네르 · 넥타이가 더해져 첫 답이 정답으로 좁혀졌다. 구체시가 완전히 안 맞는 것은 아니라(넓은 갈래) 곁가지로 적는다. 힌트(아폴리네르의 빗방울 · 분수 시)와 질문(아폴리네르의 넥타이 시)이 같은 시인의 작품 예라 힌트가 새 단서는 약함.",
+  "unsureLines": [
+   "질문만 읽으면 구체시(넓은 갈래)가 곁가지 — 아폴리네르 · 넥타이가 첫 답을 칼리그램으로 좁힘",
+   "힌트가 질문과 같은 시인(아폴리네르)의 작품 예 — 새 단서는 약함"
+  ],
+  "claims": [
+   {
+    "where": "question",
+    "text": "아폴리네르의 넥타이 모양 시",
+    "by": "hintIdea",
+    "note": "quote: with poems in the shape of a necktie, a fountain, and raindrops running down a window"
+   }
+  ],
+  "blind": {
+   "answer": "칼리그램",
+   "class": "match",
+   "others": [
+    "구체시(곁가지 · 넓은 갈래)"
+   ]
+  },
+  "regrade": {
+   "grade": 4,
+   "why": "4 — 아폴리네르 · 넥타이 단서가 붙어 이름을 떠올리기 쉬워짐(5 → 4)"
+  }
+ },
+ "n13408": {
+  "verdict": "fix",
+  "note": "고친 질문 '1823년 무렵 발명된 여섯 줄 악기로 기타처럼 프렛이 달려 있지만 첼로처럼 활로 켜는 것' — 비올라 다 감바와 갈렸다(블라인드 질문만 · 질문+힌트 모두 아르페지오네 · 곁가지 없음). 그러나 질문에 올린 '1823년 무렵 발명'이 힌트(그대로)의 첫 구절 '1823년 무렵 발명돼 10년 남짓 유행했습니다'와 같은 사실이라 힌트가 질문을 되풀이하게 됐다(질문이 말하지 않는 새 단서는 '10년 남짓 유행'뿐). 힌트는 `changed` 에 없어 그대로(기계).",
+  "advice": "힌트를 새 단서로 바꾼다 — 질문에 없는 사실만(예: core quote 의 '휜 다리(curved bridge)로 활을 쓴다' · 인정 답 '기타 첼로'와 겹치지 않는 줄). 해설(슈베르트 소나타 1871년 출판)과도 겹치지 않게. 재료가 얇으면 '10년 남짓 유행'만 남기는 길도 있다.",
+  "newFlaws": [
+   "힌트가 질문을 되풀이(1823년 무렵 발명)"
+  ],
+  "claims": [
+   {
+    "where": "question",
+    "text": "1823년 무렵 발명된 여섯 줄 악기, 기타처럼 프렛 · 첼로처럼 활",
+    "by": "core+story1",
+    "note": "quote: six-stringed … fretted and tuned like a guitar, but with a curved bridge so it can be bowed like a cello + around 1823"
+   }
+  ],
+  "blind": {
+   "answer": "아르페지오네",
+   "class": "match",
+   "others": []
+  },
+  "regrade": {
+   "grade": 5,
+   "why": "5 — 사라진 악기 이름(5 유지 · 블라인드가 첫 답으로 맞힘)"
+  }
+ },
+ "n13442": {
+  "verdict": "ok",
+  "note": "고친 질문 '북두칠성처럼 별들이 이루는 눈에 띄는 모양 가운데 공식 별자리가 아닌 것' — '별 무리 · 무리' 사라짐(기계 · 인정 답 낱말 '애스터리즘'도 없음). core quote(공식적인 별자리가 아니면서 … 모양을 이룬 것)에 맞음. 블라인드: 질문만 → 성군(곁가지 아스터리즘 = 이미 인정 답 · 별무리) · 힌트까지 → 성군. 해설 첫 문장 '성군을 이루는 별들'은 질문에 없는 이름 풀이로 이어져 되풀이 아님.",
+  "claims": [
+   {
+    "where": "question",
+    "text": "북두칠성처럼 별들이 이루는 눈에 띄는 모양 가운데 공식 별자리가 아닌 것",
+    "by": "core",
+    "note": "quote: 성군은 공식적인 별자리가 아니면서 지구상에서 보이는 하늘의 별들로 모양을 이룬 것을 말한다 + story1 Big Dipper"
+   }
+  ],
+  "blind": {
+   "answer": "성군",
+   "class": "match",
+   "others": [
+    "아스터리즘(인정 답)"
+   ]
+  },
+  "regrade": {
+   "grade": 4,
+   "why": "4 — 천문 용어(4 유지)"
+  }
+ },
+ "n13482": {
+  "verdict": "fix",
+  "note": "고친 힌트 '2023년 5월까지 프로 대회에서 한 번도 나온 적이 없습니다.' — 알바트로스 · 타수 되풀이는 사라졌다(인정 답 낱말 없음 · 기계). 그러나 날짜 '2023년 5월까지'를 프로 대회 문장에 붙였다: story3 quote('A condor has never been achieved during a professional tournament')에는 날짜가 없고, 2023년 5월 기준은 story2(파5 홀 기록 다섯 번)의 말이다. 두 줄을 합쳐 재료에 없는 '2023년 5월까지 프로에서 0번'을 만들었다. 해설(2023년 5월 기준 파5 다섯 차례)과 같은 날짜를 또 쓰는 점도 겹침. 질문 · 해설은 그대로(기계).",
+  "advice": "힌트에서 '2023년 5월까지'를 빼고 quote 대로 '프로 대회에서는 한 번도 나온 적이 없다고 소개됩니다'(소개됩니다 — 안전한 말투). 날짜는 해설에만 둔다.",
+  "newFlaws": [
+   "재료에 없는 날짜 붙임(프로 대회 문장에 2023년 5월까지)"
+  ],
+  "claims": [
+   {
+    "where": "hint",
+    "text": "프로 대회에서 한 번도 나온 적이 없다",
+    "by": "story3",
+    "note": "quote: A condor has never been achieved during a professional tournament (날짜 없음)"
+   }
+  ]
+ },
+ "n13488": {
+  "verdict": "ok",
+  "note": "고친 질문 '근대 5종의 마지막 순서로 코스를 돌며 사격 구간마다 50초 안에 표적 다섯 개를 맞히는 경기' — '달리다가 · 달리기' 사라짐(기계 · 정답 '런'의 번역어 없음). story2 quote(5 hits … in max. 50 seconds)와 core(달리기와 사격을 번갈아)를 '코스를 돌며 · 사격 구간마다'로 옮긴 것. 블라인드: 질문만 → 레이저 런(곁가지 복합 경기 = 힌트에 있는 옛 이름) · 힌트까지 → 레이저 런 하나. '코스를 돌며'는 에두른 말이나 뜻이 선다.",
+  "claims": [
+   {
+    "where": "question",
+    "text": "근대 5종의 마지막 순서로 코스를 돌며 사격 구간마다 50초 안에 표적 다섯 개",
+    "by": "story1+story2",
+    "note": "quote: the last event of the modern pentathlon + 5 hits … in max. 50 seconds + running and shooting"
+   }
+  ],
+  "blind": {
+   "answer": "레이저 런",
+   "class": "match",
+   "others": [
+    "복합 경기(힌트가 말하는 옛 이름)"
+   ]
+  },
+  "regrade": {
+   "grade": 5,
+   "why": "5 — 근대 5종 마지막 종목 이름(5 유지)"
+  }
+ },
+ "n13489": {
+  "verdict": "ok",
+  "note": "고친 질문 '레슬링에서 두 선수가 서서 겨루다가 매트에 넘어간 뒤 이어지는 국면을 프랑스어에서 온 말로' — '바닥 · 바닥에서' 사라짐(기계). 앞서 짚은 이웃 그라운드: 블라인드 질문만 · 질문+힌트 모두 파테르 하나(곁가지 그레코로만형 파테르뿐) — '프랑스어에서 온 말'이 그라운드(영어)를 가른다. 그래서 V137 이 권한 '그라운드' 인정 답 추가는 하지 않는다(add 를 null 로 둔다). 질문의 '넘어간 뒤'와 힌트의 '넘어뜨리거나 던졌을 때'는 비슷한 장면이나 힌트가 반칙 경우까지 더해 새 단서가 남는다(경미). 해설의 '바닥에라는 뜻'은 질문에 없는 이름 풀이.",
+  "unsureLines": [
+   "질문 '매트에 넘어간 뒤'와 힌트 '넘어뜨리거나 던졌을 때'가 비슷한 장면(경미)"
+  ],
+  "claims": [
+   {
+    "where": "question",
+    "text": "서서 겨루다가 매트에 넘어간 뒤 이어지는 국면 · 프랑스어에서 온 말",
+    "by": "story3+hintIdea",
+    "note": "quote: par terre now only occurs as a result of a takedown/throw + hintIdea 프랑스어에서 온 말"
+   }
+  ],
+  "blind": {
+   "answer": "파테르",
+   "class": "match",
+   "others": [
+    "그레코로만형 파테르"
+   ]
+  },
+  "regrade": {
+   "grade": 3,
+   "why": "3 — 레슬링 용어 · 빠떼루 아저씨(3 유지)"
+  },
+  "addOverride": "null"
+ },
+ "n13501": {
+  "verdict": "ok",
+  "note": "고친 질문 '17세기 후반 라켓이 표준 장비가 된 뒤에도 이름이 그대로 남은 프랑스 코트 경기의 프랑스어 명칭' — story1 quote(the name did not change)와 일치. 앞서 짚은 이웃 리얼 테니스: 블라인드 질문만 · 질문+힌트 모두 죄드폼(곁가지 펠로타 · 라켓볼은 다른 경기 · jeu de paume 표기뿐) — '프랑스어 명칭'이 리얼 테니스(영어명)를 가른다. 해설(삼부회 맹세)과 안 겹침. 힌트(1908 올림픽) 그대로.",
+  "claims": [
+   {
+    "where": "question",
+    "text": "17세기 후반 라켓이 표준 장비가 된 뒤에도 이름이 그대로 남은 프랑스 코트 경기의 프랑스어 명칭",
+    "by": "story1",
+    "note": "quote: Even when paddle-like bats, and finally racquets, became standard equipment for the game by the late 17th century, the name did not change."
+   }
+  ],
+  "blind": {
+   "answer": "죄드폼",
+   "class": "match",
+   "others": [
+    "jeu de paume(표기)"
+   ]
+  },
+  "regrade": {
+   "grade": 5,
+   "why": "5 — 마니아 고유명사(5 유지)"
+  }
+ },
+ "n13503": {
+  "verdict": "ok",
+  "note": "고친 해설 '테니스에서 베이글이라는 별명을 만든 선수는 해럴드 솔로몬과 에디 딥스입니다. 이 별명이 붙는 세트에서 포인트까지 하나도 내주지 않으면 드물게 나오는 ‘골든 세트’가 됩니다' — story1 quote(coined by players Harold Solomon and Eddie Dibbs)와 story2(extremely rare … golden set)에 일치. 해설의 주인공이 베이글(별명의 주인)로 바뀌었고 골든 세트는 덧붙임 한 문장. 힌트(선수 두 사람이 만든 별명 · 콜린스)와 '두 선수가 만든 별명'이 겹치나 이름이 새 사실이다(경미).",
+  "claims": [
+   {
+    "where": "explanation",
+    "text": "베이글이라는 별명을 만든 선수는 해럴드 솔로몬과 에디 딥스",
+    "by": "story1",
+    "note": "quote: The tennis term was coined by players Harold Solomon and Eddie Dibbs"
+   },
+   {
+    "where": "explanation",
+    "text": "포인트까지 하나도 내주지 않으면 드물게 나오는 골든 세트",
+    "by": "story2",
+    "note": "quote: An extremely rare type of bagel, where no point is lost, is called a golden set."
+   }
+  ]
+ },
+ "n13527": {
+  "verdict": "ok",
+  "note": "고친 힌트 '우주 배경 마이크로파의 파장별 분포가 이 물체에서 예상되는 곡선과 거의 완벽하게 일치합니다' — '복사' 사라짐(기계 · hint-check BLOCK 0). story3 quote(An almost perfect black-body spectrum is exhibited by the cosmic microwave background radiation)와 일치(마이크로파 = CMB 의 풀이). '이 물체'가 흑체를 가리켜 질문(받은 빛을 모두 흡수하는 물체)과 이어진다. 질문 · 해설 그대로.",
+  "claims": [
+   {
+    "where": "hint",
+    "text": "우주 배경 마이크로파의 파장별 분포가 흑체 곡선과 거의 완벽하게 일치",
+    "by": "story3",
+    "note": "quote: An almost perfect black-body spectrum is exhibited by the cosmic microwave background radiation"
+   }
+  ]
+ },
+ "n13530": {
+  "verdict": "fix",
+  "note": "고친 질문 '입자와 기본 힘을 미세한 일차원 물체의 진동으로 설명하는 이론 가운데 다섯 가지 버전이 M이론으로 연결된다고 보는 것' — 사실은 story2 quote(five superstring theories … different limits of … M-theory)에 맞다. 그러나 블라인드가 질문만으로는 첫 답을 '끈 이론'으로(초끈 이론은 곁가지), 질문+힌트에서야 초끈 이론(끈 이론은 곁가지)으로 답함 — V137 이 짚은 이웃 끈 이론이 여전히 맞게 읽힌다(인정 답에도 끈 이론 없음). 또 '이론 가운데 다섯 가지 버전이 … 연결된다고 보는 것'이 길어 '무엇의 다섯 버전인지' 한 번에 안 잡힌다. 초대칭 단서는 질문에 올라오지 않았다.",
+  "advice": "둘 중 하나: ① 질문에 '초대칭'(core quote: supersymmetric strings)을 넣어 끈 이론과 가른다 — 그러면 해설 첫 문장(초대칭을 바탕)이 되풀이되므로 해설도 맞춘다 ② 인정 답에 '끈 이론'을 더한다(live 겹침은 현재 0 — 더하면 다시 본다).",
+  "newFlaws": [
+   "이웃 답 끈 이론이 여전히 맞음(블라인드 첫 답)",
+   "질문 수식이 길어 한 번에 안 읽힘"
+  ],
+  "claims": [
+   {
+    "where": "question",
+    "text": "다섯 가지 버전이 M이론으로 연결된다고 보는",
+    "by": "story2",
+    "note": "quote: the five superstring theories (Type I, IIA, IIB, HO, HE) are regarded as different limits of a single theory tentatively called M-theory"
+   }
+  ],
+  "blind": {
+   "answer": "끈 이론",
+   "class": "wide",
+   "others": [
+    "초끈 이론"
+   ]
+  },
+  "regrade": {
+   "grade": 4,
+   "why": "4 — 초끈 이론 · M이론 연결 단서는 대중과학서 밖(3 → 4)"
+  }
+ },
+ "n13545": {
+  "verdict": "ok",
+  "note": "고친 해설 '해양의 환류는 흐름의 세기가 고르지 않습니다. 서쪽 경계에서는 흐름이 더 강하고 그 안쪽 전반에서는 더 약합니다' — story2 quote('서쪽 경계에서 흐름이 더 강하고 내부 전체에서는 흐름이 더 약하다')와 그대로(동쪽 경계 비교가 사라짐). '안쪽 전반'은 '내부 전체'의 풀이. 질문(쿠로시오가 서쪽 한 구간) · 힌트(안쪽의 쓰레기 지대)와 같은 사실이 아니다.",
+  "claims": [
+   {
+    "where": "explanation",
+    "text": "서쪽 경계에서는 흐름이 더 강하고 그 안쪽 전반에서는 더 약하다",
+    "by": "story2",
+    "note": "quote: 환류는 비대칭적이며, 서쪽 경계에서 흐름이 더 강하고 내부 전체에서는 흐름이 더 약하다."
+   }
+  ]
+ },
+ "n13564": {
+  "verdict": "ok",
+  "note": "고친 해설 끝 문장 '그 맛을 되살리려고 지금은 수확한 생두를 계절풍의 비바람에 서너 달 동안 노출합니다' — core quote(exposed to the monsoon rain and winds for about three to four months)와 일치 · 이야기가 지금의 몬순 커피로 끝맺음. '그 맛을 되살리려고'라는 목적은 재료 quote 에 직접 없는 연결(V137 이 권한 끝맺음)이고, 마지막 문장은 질문('몇 달 동안 습한 공기에 두어')과 같은 가공 사실이라 겹침이 있다(경미). 사라졌다에서 끝나던 흠은 고쳐졌다. '운송이 빨라지자 … 사라졌다'는 story2 quote 그대로.",
+  "unsureLines": [
+   "'맛을 되살리려고' 목적은 재료 quote 에 직접 없음(이야기 흐름상 연결)",
+   "마지막 문장이 질문의 가공 사실(몇 달 습한 공기)과 겹침"
+  ],
+  "claims": [
+   {
+    "where": "explanation",
+    "text": "지금은 수확한 생두를 계절풍의 비바람에 서너 달 동안 노출",
+    "by": "core",
+    "note": "quote: The harvested coffee seeds are exposed to the monsoon rain and winds for a period of about three to four months"
+   }
+  ]
+ },
+ "n13565": {
+  "verdict": "ok",
+  "note": "`also` 에 '커피 테이스팅' 더함 — core quote('Coffee cupping, or coffee tasting')가 같은 말이라고 함(근거 있음). live-answers 23,184줄 · 미적재 카드 · 48장끼리 겹침 0(기계). 질문 · 힌트 · 해설은 그대로(기계). 질문이 '우려낸 커피의 맛과 향을 평가하는 일'이라 커피 평가 · 관능 평가가 아닌 '커피 테이스팅' 한 말만 받는다.",
+  "claims": [
+   {
+    "where": "also",
+    "text": "커피 테이스팅",
+    "by": "core",
+    "note": "quote: Coffee cupping, or coffee tasting, is the practice of observing the tastes and aromas of brewed coffee"
+   }
+  ]
+ },
+ "n13566": {
+  "verdict": "ok",
+  "note": "고친 질문 '절벽과 동굴에 둥지를 트는 바닷새와 그 알을 찾도록 길러진 개 품종' — '퍼핀 · 노르웨이' 사라짐(기계 · 인정 답 '퍼핀 도그' 낱말도 없음). core quote(hunting of puffins and their eggs on inaccessible nesting places in caves and on cliffs)를 '바닷새'로 옮긴 것(puffin = 바다오리류 — 뜻 안). 블라인드: 질문만 → 노르웨이 룬데훈트(곁가지 퍼핀 사냥개) · 힌트까지 → 같음. 블라인드의 '노르웨이 룬데훈트' 표기는 인정 답 '룬데훈트'에 '노르웨이 '가 붙은 꼴(제안: 인정 답에 '노르웨이 룬데훈트'). 힌트 · 해설 그대로.",
+  "claims": [
+   {
+    "where": "question",
+    "text": "절벽과 동굴에 둥지를 트는 바닷새와 그 알을 찾도록 길러진",
+    "by": "core",
+    "note": "quote: developed for the hunting of puffins and their eggs on inaccessible nesting places in caves and on cliffs"
+   }
+  ],
+  "blind": {
+   "answer": "노르웨이 룬데훈트",
+   "class": "match",
+   "others": [
+    "퍼핀 사냥개(곁가지)"
+   ]
+  },
+  "regrade": {
+   "grade": 5,
+   "why": "5 — 마니아 견종(5 유지)"
+  }
+ },
+ "n13567": {
+  "verdict": "fix",
+  "note": "고친 질문 '애니메이션 〈코코〉에 등장하는 단테가 속하는 품종으로 아스텍의 불과 번개의 신에게서 이름을 딴 개' — '멕시코 · 털 없는' 사라짐(기계) · `also` 에서 '솔로' 빠짐(기계). core quote(from the Aztec god of fire and lightning Xolotl)와 story3(Dante)에 일치. 블라인드: 질문만 · 질문+힌트 모두 숄로이츠쿠인틀리(인정 답 표기) — 곁가지 없음. 그러나 새 질문이 올린 '아스텍의 신에게서 이름을 딴'은 해설(그대로) 첫 문장 '숄로이츠퀸틀의 이름은 아스텍 신 숄로틀에서 왔습니다'와 같은 사실이라 해설 첫 문장이 질문의 되풀이가 됐다(해설 둘째 문장은 새 사실). 해설은 `changed` 에 없어 그대로(기계).",
+  "advice": "해설 첫 문장을 질문에 없는 사실로 바꾼다 — story2(털 없는 개체는 이빨이 다 갖춰져 있지 않다) 가운데 힌트와 겹치지 않는 것. 이름 유래는 질문에 있으니 해설에서는 뺀다.",
+  "newFlaws": [
+   "해설 첫 문장이 질문(이름이 아스텍 신에게서)을 되풀이"
+  ],
+  "claims": [
+   {
+    "where": "question",
+    "text": "〈코코〉의 단테가 속하는 품종 · 아스텍의 불과 번개의 신에게서 이름을 딴",
+    "by": "story3+core",
+    "note": "quote: A Xolo named Dante stars in … Coco + from the Aztec god of fire and lightning Xolotl"
+   }
+  ],
+  "blind": {
+   "answer": "숄로이츠쿠인틀리",
+   "class": "match",
+   "others": []
+  },
+  "regrade": {
+   "grade": 4,
+   "why": "4 — 낯선 견종 이름이나 코코 · 단테 단서(4 유지)"
+  }
+ },
+ "n13581": {
+  "verdict": "ok",
+  "note": "고친 힌트 '척수에 돌이킬 수 없는 손상을 입힐 수 있습니다' — hintIdea quote(severe and irreversible injuries, including spinal cord injury)와 일치. 질문이 이미 말한 '금지(반칙)'를 되풀이하던 흠이 사라지고 새 단서(손상)로 바뀜. '타격' · 정답 낱말(래빗 · 펀치) 없음. 해설(뇌 손상 · 마비)과는 척수 / 뇌로 달라 겹침 경미.",
+  "claims": [
+   {
+    "where": "hint",
+    "text": "척수에 돌이킬 수 없는 손상을 입힐 수 있다",
+    "by": "hintIdea",
+    "note": "quote: severe and irreversible injuries, including spinal cord injury or even instant death"
+   }
+  ]
+ },
+ "n13582": {
+  "verdict": "ok",
+  "note": "고친 해설 끝 '그 뒤를 이은 아기토스는 중심점 주위의 곡선으로 움직임을 나타냅니다' — core quote(three elements of the Agitos encircling a central point symbolise motion)와 일치 · 이전 로고(story1~3) 다음 아기토스가 이어졌다는 끝맺음이 생김(주인공이 정답). '움직임'은 힌트('나는 움직인다')와 이어지나 같은 문장이 아님(경미). 로고 변천 문장 그대로.",
+  "claims": [
+   {
+    "where": "explanation",
+    "text": "그 뒤를 이은 아기토스는 중심점 주위의 곡선으로 움직임을 나타낸다",
+    "by": "core",
+    "note": "quote: The three elements of the Agitos … encircling a central point symbolise motion"
+   }
+  ]
+ },
+ "n13587": {
+  "verdict": "ok",
+  "note": "고친 질문 '튀르키예의 전통 씨름 가운데 상대의 바짓속에 팔을 넣어 제압하는 기술을 쓰는 종목' — '기름 · 오일' 사라짐(기계). story3 quote(controls his opponent by putting his arm through the latter's kisbet)와 일치. 블라인드: 질문만 → 야을르 귀레슈(인정 답의 변형 표기) · 질문+힌트 → 기름 씨름(같은 종목의 직역). 정답(오일 레슬링)이 아닌 이름으로만 답이 나온다 — 같은 종목을 가려낸 것이라 이웃 답은 아니나, 인정 답에 '기름 씨름'이 없다(제안: 인정 답에 '기름 씨름' · core 'oil wrestling'의 직역). 힌트('가죽 바지')와 '바짓속'이 같은 소재(경미).",
+  "unsureLines": [
+   "블라인드가 '오일 레슬링'이 아닌 같은 종목의 다른 이름(야을르 귀레슈 · 기름 씨름)으로 답함 — 인정 답 '기름 씨름' 제안",
+   "질문의 '바짓속'과 힌트의 '가죽 바지'가 같은 소재(경미)"
+  ],
+  "claims": [
+   {
+    "where": "question",
+    "text": "상대의 바짓속에 팔을 넣어 제압하는 기술",
+    "by": "story3",
+    "note": "quote: the wrestler aims to control his opponent by putting his arm through the latter's kisbet"
+   }
+  ],
+  "blind": {
+   "answer": "야을르 귀레슈",
+   "class": "same",
+   "others": [
+    "기름 씨름(직역)"
+   ]
+  },
+  "regrade": {
+   "grade": 4,
+   "why": "4 — 이름 단서(기름)가 빠지고 튀르키예 씨름 기술만 남음(3 → 4)"
+  }
+ },
+ "n13588": {
+  "verdict": "ok",
+  "note": "고친 힌트 '1987년에 시작된 기념 행사는 각국 위원회가 맡아 누구나 운동에 참여하도록 북돋웁니다' — hintIdea quote(First launched in 1987, it has been organised by NOCs … promote the practice of mass sport)만큼. '대중 달리기 · 핵심 행사'(quote 밖) 사라짐. 정답 조각(올림픽의 날 · 올림픽 데이) 없음(기계). '누구나'는 mass sport 의 풀이.",
+  "claims": [
+   {
+    "where": "hint",
+    "text": "1987년에 시작된 기념 행사는 각국 위원회가 맡아 누구나 운동에 참여하도록 북돋운다",
+    "by": "hintIdea",
+    "note": "quote: First launched in 1987, it has been organised by NOCs to celebrate Olympic Day and promote the practice of mass sport."
+   }
+  ]
+ },
+ "n13603": {
+  "verdict": "ok",
+  "note": "고친 해설 '스레싱은 사용자가 실행 중인 프로그램을 일부 닫거나 작업들이 메모리를 내놓을 때까지 계속될 수 있습니다' — story1 quote 와 일치. 질문(메모리 내용을 계속 갈아 끼우느라 느려지는)과 겹치던 첫 문장이 사라짐. 한 문장으로 짧으나 질문 · 힌트에 없는 새 사실(끝나는 조건).",
+  "claims": [
+   {
+    "where": "explanation",
+    "text": "프로그램을 일부 닫거나 작업들이 메모리를 내놓을 때까지 계속될 수 있다",
+    "by": "story1",
+    "note": "quote: The situation can continue indefinitely until the user closes some running applications or the active processes free up additional virtual memory resources."
+   }
+  ]
+ },
+ "n13606": {
+  "verdict": "ok",
+  "note": "고친 힌트 '기저 질환이 없는 사람에게도 충격만으로 생길 수 있습니다' — '심장' 사라짐(기계) · hintIdea quote(not caused by mechanical damage … not the result of heart disease)의 긍정 풀이. 고친 해설 '… 한 번의 박동 주기에서 약 0.04초에 불과합니다 … 3분 안에 심폐소생술과 자동심장충격기를 함께 사용했을 때 생존율은 58퍼센트에 이를 수 있습니다' — story2(about 40 milliseconds) · story3(within three minutes … as high as 58 percent)와 일치(40ms = 0.04초). 질문(공에 가슴을 맞은 직후 · 박동 주기의 특정 순간)과 힌트에 없는 새 사실. 질문은 바꾸지 않았다.",
+  "claims": [
+   {
+    "where": "hint",
+    "text": "기저 질환이 없는 사람에게도 충격만으로 생길 수 있다",
+    "by": "hintIdea",
+    "note": "quote: It is not caused by mechanical damage to the heart muscle … and is not the result of heart disease."
+   },
+   {
+    "where": "explanation",
+    "text": "한 번의 박동 주기에서 약 0.04초",
+    "by": "story2",
+    "note": "quote: window of about 40 milliseconds in the cardiac electrical cycle"
+   },
+   {
+    "where": "explanation",
+    "text": "3분 안에 CPR + AED 사용 시 생존율 58퍼센트",
+    "by": "story3",
+    "note": "quote: employed within three minutes of the impact, survival can be as high as 58 percent"
+   }
+  ]
+ },
+ "n13607": {
+  "verdict": "ok",
+  "note": "고친 질문 '무거운 물체에 몸이 끼이는 사고로 골격근이 손상된 뒤 심한 쇼크와 신부전이 나타나는 질환' — '짓눌린' 사라짐(기계). core quote(major shock and kidney failure after a crushing injury to skeletal muscle)를 옮김. 고친 힌트 '환자가 구조 직전에는 멀쩡해 보이다가 구조된 직후 급격히 악화하는 경우도 있습니다' — hintIdea quote(may be cheerful before recovery, but then may suddenly die — smiling death)와 일치 · '누르던 힘' 사라짐. 블라인드: 질문만 → 압궤 증후군(곁가지 횡문근융해증 · 크러쉬 증후군) · 힌트까지 → 같음. 횡문근융해증은 core 가 별칭(traumatic rhabdomyolysis)으로 적은 이름 — 인정 답에 없다(더 넓은 병이라 안 더하는 길도 있어 GEN 이 사전 뜻풀이로 보기).",
+  "unsureLines": [
+   "질문만 읽으면 '횡문근융해증'이 곁가지(core 가 별칭으로 적음) — 인정 답에 없음"
+  ],
+  "claims": [
+   {
+    "where": "question",
+    "text": "무거운 물체에 몸이 끼이는 사고로 골격근이 손상된 뒤 심한 쇼크와 신부전",
+    "by": "core",
+    "note": "quote: characterized by major shock and kidney failure after a crushing injury to skeletal muscle"
+   },
+   {
+    "where": "hint",
+    "text": "구조 직전에는 멀쩡해 보이다가 구조된 직후 급격히 악화",
+    "by": "hintIdea",
+    "note": "quote: the patient … may be cheerful before recovery, but then may suddenly die shortly thereafter … smiling death"
+   }
+  ],
+  "blind": {
+   "answer": "압궤 증후군",
+   "class": "match",
+   "others": [
+    "횡문근융해증(곁가지)",
+    "크러쉬 증후군(인정 답 꼴)"
+   ]
+  },
+  "regrade": {
+   "grade": 4,
+   "why": "4 — 응급의학 용어(4 유지 · 블라인드가 첫 답으로 맞힘)"
+  }
+ },
+ "n13608": {
+  "verdict": "ok",
+  "note": "고친 질문 '마라톤처럼 오래 달리는 동안 몸이 감당할 수 있는 양을 넘겨 마셔 전해질 균형이 깨지고 뇌 기능에 이상이 생기는 상태' — '물을 지나치게' 사라짐(기계). 고친 해설 '수분 중독이 생기면 세포가 부을 수 있습니다. 건강한 콩팥이 한 시간에 내보낼 수 있는 물의 양은 약 0.8~1리터입니다' — story2(This causes the cells to swell) · story3(approximately 800 millilitres to one litre per hour)와 quote 그대로(물이 세포 안으로 · 뇌에서도 사라짐). 블라인드: 질문만 → 물중독(곁가지 저나트륨혈증 · 수중독) · 힌트까지 → 같음. 곁가지 저나트륨혈증은 힌트에 있는 말(13% 저나트륨)로 인정 답에 없다 — 원인 쪽 용어(경미).",
+  "unsureLines": [
+   "질문 · 힌트에서 저나트륨혈증이 곁가지(원인 용어 · 인정 답에 없음)"
+  ],
+  "claims": [
+   {
+    "where": "explanation",
+    "text": "수분 중독이 생기면 세포가 부을 수 있다",
+    "by": "story2",
+    "note": "quote: This causes the cells to swell."
+   },
+   {
+    "where": "explanation",
+    "text": "건강한 콩팥이 한 시간에 내보낼 수 있는 물은 약 0.8~1리터",
+    "by": "story3",
+    "note": "quote: Healthy kidneys can excrete approximately 800 millilitres to one litre of fluid water per hour."
+   }
+  ],
+  "blind": {
+   "answer": "물중독",
+   "class": "match",
+   "others": [
+    "저나트륨혈증(곁가지)",
+    "수중독"
+   ]
+  },
+  "regrade": {
+   "grade": 3,
+   "why": "3 — 물 중독은 들어 본 말(3 유지)"
+  }
+ },
+ "n13609": {
+  "verdict": "ok",
+  "note": "고친 질문 '얼굴 한쪽이 처지거나 팔에 힘이 빠지고 말하기가 어려울 때 즉시 응급 신고를 하도록 알려 주는 뇌졸중 징후 확인법의 영어 약자' — '빠르게' 사라짐(기계). story1 quote(Time to call emergency services)를 옮김. 블라인드: 질문만 · 질문+힌트 모두 FAST(곁가지 BE-FAST = 이미 인정 답). '즉시'가 fast 와 가까운 뜻이라 번역어가 완전히 빠졌다고는 못 하나 '응급 신고를 한다'는 T 항목의 내용이고 정답이 영어 약자라 답이 드러나지 않음(unsure).",
+  "unsureLines": [
+   "'즉시'가 FAST(빠른)와 뜻이 가까움 — T(신고할 시간) 설명으로 쓰여 번역어 노출은 약함"
+  ],
+  "claims": [
+   {
+    "where": "question",
+    "text": "즉시 응급 신고를 하도록 알려 주는 뇌졸중 징후 확인법",
+    "by": "story1",
+    "note": "quote: Facial drooping, Arm (or leg) weakness, Speech difficulties and Time to call emergency services"
+   }
+  ],
+  "blind": {
+   "answer": "FAST",
+   "class": "match",
+   "others": [
+    "BE-FAST(인정 답)"
+   ]
+  },
+  "regrade": {
+   "grade": 3,
+   "why": "3 — 뇌졸중 FAST 는 보건 홍보로 알려짐(3 유지)"
+  }
+ },
+ "n13622": {
+  "verdict": "ok",
+  "note": "고친 힌트 '이 값은 우라늄 원자핵의 단면적과 대략 같습니다' — '단위' 사라짐(기계). hintIdea quote(A barn is approximately the cross-sectional area of a uranium nucleus)와 일치. 질문의 '원자핵의 단면적'과 비슷한 말이 있으나 힌트는 '우라늄'이라는 새 사실을 더함(경미). 질문 · 해설 그대로.",
+  "claims": [
+   {
+    "where": "hint",
+    "text": "우라늄 원자핵의 단면적과 대략 같다",
+    "by": "hintIdea",
+    "note": "quote: A barn is approximately the cross-sectional area of a uranium nucleus."
+   }
+  ]
+ },
+ "n13623": {
+  "verdict": "ok",
+  "note": "고친 질문 '코끼리나 판다 새끼가 식물을 소화하는 데 필요한 세균을 얻으려고 어미 몸에서 소화되고 남은 것을 받아먹는 행동' — '배설물' 사라짐(기계) · `also` 에서 '식분' 빠짐(기계). hintIdea quote(eat the feces of their mothers … to obtain the bacteria required to properly digest vegetation)를 옮김('소화되고 남은 것' = 배설물의 에두름). 블라인드: 질문만 · 질문+힌트 모두 첫 답이 '분식'(식분 글자를 뒤집은 오답) — 두 번 다 식분증은 곁가지로만 적음. 다른 이웃 개념은 안 나옴 — 풀이자의 착오로 보나, 첫 답이 정답이 아니었음을 적는다.",
+  "unsureLines": [
+   "블라인드 두 단계 모두 첫 답 '분식'(식분 뒤집힘) · 식분증은 곁가지 — 질문이 에두름이 큰 편"
+  ],
+  "claims": [
+   {
+    "where": "question",
+    "text": "코끼리나 판다 새끼가 … 어미 몸에서 소화되고 남은 것을 받아먹는 행동",
+    "by": "hintIdea",
+    "note": "quote: The young of elephants, giant pandas, koalas, and hippos eat the feces of their mothers … to obtain the bacteria required to properly digest vegetation"
+   }
+  ],
+  "blind": {
+   "answer": "분식(오답 · 식분 뒤집힘)",
+   "class": "miss",
+   "others": [
+    "식분증(곁가지)"
+   ]
+  },
+  "regrade": {
+   "grade": 4,
+   "why": "4 — 동물행동 용어(4 유지)"
+  }
+ },
+ "n13629": {
+  "verdict": "ok",
+  "note": "고친 질문 '총알이나 장약의 질량을 잴 때 쓰며 정확히 64.79891밀리그램에 해당하는 단위' — '낟알 · 보리' 사라짐(기계). story3 quote(Grains are commonly used to measure the mass of bullets and propellants)와 core(exactly 64.79891 milligrams)에 일치(장약 = propellants 의 풀이). 블라인드: 질문만 · 질문+힌트 모두 그레인 하나(곁가지 없음). 힌트(양궁 화살) · 해설과 안 겹침.",
+  "claims": [
+   {
+    "where": "question",
+    "text": "총알이나 장약의 질량을 잴 때 쓰며 정확히 64.79891밀리그램",
+    "by": "story3+core",
+    "note": "quote: Grains are commonly used to measure the mass of bullets and propellants + equal to exactly 64.79891 milligrams"
+   }
+  ],
+  "blind": {
+   "answer": "그레인",
+   "class": "match",
+   "others": []
+  },
+  "regrade": {
+   "grade": 5,
+   "why": "5 — 질량 단위 그레인(5 유지)"
+  }
+ },
+ "n13063": {
+  "verdict": "ok",
+  "note": "again(라이밀) — 고친 질문 '두 곡식을 교배해 한쪽의 수확 잠재력과 낟알 품질에 다른 쪽의 병과 열악한 재배 환경을 견디는 성질을 더한 작물' — '콜히친 처리로 번식할 수 있게 만든' 대목이 빠짐(기계 · 해설 둘째 문장이 새 사실로 선다). '밀 · 호밀 · 라이 · 트리티케일' 없음(기계). 블라인드: 질문만 · 질문+힌트 모두 트리티케일 하나(곁가지 없음). '열악한'은 core quote(environmental tolerance including soil conditions)의 풀이. 한 문장이 길지만 한 번에 읽히고 '한쪽 · 다른 쪽'이 수확 · 낟알 품질 / 병 · 환경으로 갈림. 두 번째 고침에서 풀렸으므로 접음 권함 아님.",
+  "claims": [
+   {
+    "where": "question",
+    "text": "두 곡식을 교배해 한쪽의 수확 잠재력과 낟알 품질에 다른 쪽의 병과 열악한 재배 환경을 견디는 성질을 더한 작물",
+    "by": "core",
+    "note": "quote: combines the yield potential and grain quality of wheat with the disease and environmental tolerance (including soil conditions) of rye"
+   }
+  ],
+  "blind": {
+   "answer": "트리티케일",
+   "class": "match",
+   "others": []
+  },
+  "regrade": {
+   "grade": 4,
+   "why": "4 — 낯선 작물 이름이나 교배 · 성질 단서(4 유지)"
+  }
+ },
+ "n13289": {
+  "verdict": "ok",
+  "note": "고친 힌트 '아이폰에서도 이 배열로 한글을 쓸 수 있습니다' — '입력 · 방식' 사라짐(기계 · hint-check BLOCK 0). hintIdea quote(삼성폰, 아이폰, 안드로이드폰 … 이용)와 같은 단서. 해설의 '한글 배열'과 낱말은 겹치나 같은 사실 아님. 질문 · 해설 글자 그대로(기계).",
+  "claims": [
+   {
+    "where": "hint",
+    "text": "아이폰에서도 쓸 수 있다",
+    "by": "hintIdea",
+    "note": "quote: 삼성폰, 아이폰, 안드로이드폰, 현재 피쳐폰에 이용되고 있다."
+   }
+  ]
+ },
+ "n13301": {
+  "verdict": "ok",
+  "note": "고친 힌트 '이론가 박영희는 1934년 이념을 얻는 대신 창작에서 잃은 것이 있다며 스스로를 비판했습니다' — '예술' 사라짐(기계). hintIdea quote('얻은 것은 이데올로기요, 잃은 것은 예술이었다')를 풀어 쓴 것이라 '창작에서'가 '예술'을 대신해 뜻이 조금 흐려졌으나 틀린 사실은 아님(힌트로는 약해짐 — 경미). 질문 · 해설 그대로.",
+  "claims": [
+   {
+    "where": "hint",
+    "text": "박영희가 1934년 이념을 얻는 대신 잃은 것이 있다며 자기비판",
+    "by": "hintIdea",
+    "note": "quote: 1934년 … 박영희가 \"얻은 것은 이데롤로기요, 잃은 것은 예술이었다\"고 자기비판"
+   }
+  ]
+ },
+ "n13323": {
+  "verdict": "ok",
+  "note": "고친 힌트 '화폐 가치를 서로 다른 금속에 묶어 두면 그 체계가 불안정해진다고 보는 학자들이 있습니다' — '제도' → '체계'(정답 · 인정 답 낱말 '제도' 사라짐 · 기계). hintIdea quote(Some scholars argued that bimetallism was inherently unstable)와 같은 사실. 질문 · 해설 그대로.",
+  "claims": [
+   {
+    "where": "hint",
+    "text": "서로 다른 금속에 묶어 두면 불안정해진다고 보는 학자들",
+    "by": "hintIdea",
+    "note": "quote: Some scholars argued that bimetallism was inherently unstable owing to Gresham's law"
+   }
+  ]
+ },
+ "n13441": {
+  "verdict": "ok",
+  "note": "고친 힌트 '맨눈으로 쉽게 볼 수 있는 별만 160개가 넘었습니다' — '자리' 사라짐(기계). hintIdea quote('쉽게 보이는 별이 160개 이상')와 일치('맨눈으로'는 '쉽게 보이는'의 풀이 — 재료 quote 에 '맨눈' 낱말은 없음, 경미). 질문(프톨레마이오스 48개 · 공식 별자리가 아닌 유일) · 해설과 안 겹침.",
+  "claims": [
+   {
+    "where": "hint",
+    "text": "쉽게 볼 수 있는 별만 160개가 넘었다",
+    "by": "hintIdea",
+    "note": "quote: 이 별자리는 … 쉽게 보이는 별이 160개 이상이어서 한번에 다루기 힘든 크기였다."
+   }
+  ]
+ },
+ "n13487": {
+  "verdict": "ok",
+  "note": "고친 힌트 '국제 대회를 주관하는 위원회 위원장의 서명이 자동 서명기로 들어갑니다' — '올림픽' 사라짐(기계). hintIdea quote(signed by autopen with the signatures of the president of the International Olympic …)와 같은 사실을 일반화한 것. 단서가 흐려졌으나 틀린 사실은 아님. 질문 · 해설 그대로.",
+  "claims": [
+   {
+    "where": "hint",
+    "text": "위원회 위원장의 서명이 자동 서명기로 들어간다",
+    "by": "hintIdea",
+    "note": "quote: signed by autopen with the signatures of the president of the International Olympic …"
+   }
+  ]
+ },
+ "n13546": {
+  "verdict": "ok",
+  "note": "고친 힌트 '종에 따라 씨앗이 어미 그루에 붙은 상태로 어린 개체가 자라기 시작합니다' — '나무' 사라짐(기계). story1 quote('어미식물 위에서 새끼식물이 자라기 때문에 … 태생 종자')와 일치('열매 → 씨앗'은 태생 종자의 풀이). 질문 · 해설 그대로.",
+  "claims": [
+   {
+    "where": "hint",
+    "text": "씨앗이 어미 그루에 붙은 상태로 어린 개체가 자라기 시작",
+    "by": "story1",
+    "note": "quote: 어미식물 위에서 새끼식물이 자라기 때문에 이런 종자를 태생 종자라고 부른다."
+   }
+  ]
+ },
+ "n13568": {
+  "verdict": "ok",
+  "note": "고친 힌트 '베두인 사냥꾼은 달리는 낙타에 이 개를 태웠다가 토끼 가까이에서 뛰어들게 하기도 했습니다' — '그레이하운드' 사라짐(기계 · 새 단서는 story3). story3 quote(ride close to their quarry on a camel holding such a dog, which would be thrown towards the prey while at speed)와 대체로 일치하나 '던져'가 '뛰어들게'로 약해짐(뜻은 안). 질문 · 해설 그대로.",
+  "claims": [
+   {
+    "where": "hint",
+    "text": "베두인 사냥꾼은 낙타에 개를 태웠다가 토끼 가까이에서 뛰어들게 했다",
+    "by": "story3",
+    "note": "quote: Bedouin hunters would sometimes ride close to their quarry on a camel holding such a dog, which would be thrown towards the prey while at speed"
+   }
+  ]
+ },
+ "n13590": {
+  "verdict": "ok",
+  "note": "고친 힌트 '2004년에는 이곳에서 양궁 종목이 열렸고 마라톤도 여기서 끝났습니다' — '경기장' 사라짐(기계). hintIdea quote(2004년 하계 올림픽 당시 양궁 경기장으로 사용 … 마라톤의 결승 지점)와 일치. 질문 · 해설 그대로.",
+  "claims": [
+   {
+    "where": "hint",
+    "text": "2004년에는 이곳에서 양궁이 열렸고 마라톤도 여기서 끝났다",
+    "by": "hintIdea",
+    "note": "quote: 본 경기장은 2004년 하계 올림픽 당시 양궁 경기장으로 사용되었으며, 마라톤의 결승 지점이기도 했다."
+   }
+  ]
+ }
+}
