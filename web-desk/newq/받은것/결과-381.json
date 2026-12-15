@@ -1,0 +1,428 @@
+{
+  "note": "브라우저: 씀",
+  "chunk": "381",
+  "lane": "hard",
+  "grade": 5,
+  "fromList": 0,
+  "offList": 10,
+  "items": [
+    {
+      "key": "n13601",
+      "answer": "교착 상태",
+      "also": ["데드락", "deadlock"],
+      "major": "기술·의학",
+      "mid": "컴퓨터·인터넷",
+      "sub": "소프트웨어·운영체제",
+      "gradeGuess": 5,
+      "core": {
+        "text": "병행 컴퓨팅에서 교착 상태는 어떤 무리의 구성원이 서로가 (자신 포함) 행동하기를 기다려 아무도 나아가지 못하는 상황이다.",
+        "url": "https://en.wikipedia.org/wiki/Deadlock_(computer_science)",
+        "quote": "In concurrent computing, deadlock is any situation in which no member of some group of entities can proceed because each waits for another member, including itself, to take action, such as sending a message or, more commonly, releasing a lock."
+      },
+      "story": [
+        {
+          "text": "발생 조건 네 가지는 코프먼이 1971년 글에서 처음 설명해 '코프먼 조건'으로 불린다.",
+          "url": "https://en.wikipedia.org/wiki/Deadlock_(computer_science)",
+          "quote": "These four conditions are known as the Coffman conditions from their first description in a 1971 article by Edward G. Coffman, Jr."
+        },
+        {
+          "text": "현재 운영체제 대부분은 이 현상을 예방하지 못한다.",
+          "url": "https://en.wikipedia.org/wiki/Deadlock_(computer_science)",
+          "quote": "Most current operating systems cannot prevent deadlocks."
+        },
+        {
+          "text": "아예 일어나지 않는다고 가정하고 무시하는 방법도 있는데, '타조 알고리즘'을 적용한 것이다.",
+          "url": "https://en.wikipedia.org/wiki/Deadlock_(computer_science)",
+          "quote": "In this approach, it is assumed that a deadlock will never occur. This is also an application of the Ostrich algorithm."
+        }
+      ],
+      "hintIdea": {
+        "text": "네 가지 조건이 한꺼번에 성립해야만 생긴다.",
+        "url": "https://en.wikipedia.org/wiki/Deadlock_(computer_science)",
+        "quote": "A deadlock situation on a resource can arise only if all of the following conditions occur simultaneously in a system:"
+      },
+      "legend": false,
+      "care": "'식사하는 철학자들 문제'는 이미 있는 다른 정답이다. 문항에서 그 이야기를 정답처럼 쓰지 않는다.",
+      "why": "서로 양보를 기다리다 영원히 멈추는 상황에 이름이 있다.",
+      "hintRisk": true,
+      "spellNote": "한국어 위키백과 표제어 '교착 상태'."
+    },
+    {
+      "key": "n13602",
+      "answer": "우선순위 역전",
+      "also": ["priority inversion"],
+      "major": "기술·의학",
+      "mid": "컴퓨터·인터넷",
+      "sub": "소프트웨어·운영체제",
+      "gradeGuess": 5,
+      "core": {
+        "text": "스케줄링에서 우선순위가 높은 작업이 낮은 작업에 간접적으로 밀려, 정해 둔 순위가 사실상 뒤집히는 상황이다.",
+        "url": "https://en.wikipedia.org/wiki/Priority_inversion",
+        "quote": "In computer science, priority inversion is a scenario in scheduling in which a high-priority task is indirectly superseded by a lower-priority task, effectively inverting the assigned priorities of the tasks."
+      },
+      "story": [
+        {
+          "text": "화성 탐사선 패스파인더는 착륙 며칠 뒤 기상 자료를 모으기 시작하고 얼마 지나지 않아 시스템 전체가 재부팅되며 자료를 잃기 시작했다.",
+          "url": "https://www.cs.cornell.edu/courses/cs614/1999sp/papers/pathfinder.html",
+          "quote": "But a few days into the mission, not long after Pathfinder started gathering meteorological data, the spacecraft began experiencing total system resets, each resulting in losses of data."
+        },
+        {
+          "text": "지구에서 짧은 C 프로그램을 올려 설정값을 FALSE에서 TRUE로 바꾸자 재부팅이 멈췄다.",
+          "url": "https://www.cs.cornell.edu/courses/cs614/1999sp/papers/pathfinder.html",
+          "quote": "A short C program was uploaded to the spacecraft, which when interpreted, changed the values of these variables from FALSE to TRUE. No more system resets occurred."
+        },
+        {
+          "text": "JPL 기술자들은 발사 전 시험에서도 한두 번 재부팅이 있었다고 나중에 털어놓은 것으로 전해진다.",
+          "url": "https://www.cs.cornell.edu/courses/cs614/1999sp/papers/pathfinder.html",
+          "quote": "David told us that the JPL engineers later confessed that one or two system resets had occurred in their months of pre-flight testing."
+        }
+      ],
+      "hintIdea": {
+        "text": "1997년 화성에 내려 처음에는 '흠 없는' 임무라고 불린 탐사선이 이 문제를 겪었다.",
+        "url": "https://www.cs.cornell.edu/courses/cs614/1999sp/papers/pathfinder.html",
+        "quote": "The Mars Pathfinder mission was widely proclaimed as \"flawless\" in the early days after its July 4th, 1997 landing on the Martian surface."
+      },
+      "legend": false,
+      "storyGood": true,
+      "care": "코넬 자료는 마이크로소프트 연구원이 강연을 듣고 전한 글이다.",
+      "why": "화성에 간 탐사선의 고장을 지구에서 값 몇 개를 바꿔 고쳤다.",
+      "hintRisk": true,
+      "spellNote": "한국어 위키백과 표제어 '우선순위 역전'."
+    },
+    {
+      "key": "n13603",
+      "answer": "스레싱",
+      "also": ["스래싱", "thrashing"],
+      "major": "기술·의학",
+      "mid": "컴퓨터·인터넷",
+      "sub": "소프트웨어·운영체제",
+      "gradeGuess": 5,
+      "core": {
+        "text": "실제 메모리가 지나치게 할당되어 페이지 교체와 페이지 부재가 끊임없이 이어지고, 대부분의 처리가 느려지는 현상이다.",
+        "url": "https://en.wikipedia.org/wiki/Thrashing_(computer_science)",
+        "quote": "In computer science, thrashing occurs in a system with memory paging when a computer's real memory (RAM) resources are overcommitted, leading to a constant state of paging (swapping, i.e. moving a page to disk) and page faults, slowing most application-level processing."
+      },
+      "story": [
+        {
+          "text": "사용자가 프로그램 일부를 닫거나 실행 중인 프로세스가 메모리를 내놓기 전까지 무기한 이어질 수 있다.",
+          "url": "https://en.wikipedia.org/wiki/Thrashing_(computer_science)",
+          "quote": "The situation can continue indefinitely until the user closes some running applications or the active processes free up additional virtual memory resources."
+        },
+        {
+          "text": "어느 시점에 가장 자주 접근하는 페이지 묶음을 '워킹 세트'라 부른다.",
+          "url": "https://en.wikipedia.org/wiki/Thrashing_(computer_science)",
+          "quote": "The pages most frequently accessed at any point are called the working set, which may change over time."
+        },
+        {
+          "text": "CPU가 페이지를 바꿔 넣느라 바빠 사용자 프로그램에 제대로 응답하지 못한다.",
+          "url": "https://en.wikipedia.org/wiki/Thrashing_(computer_science)",
+          "quote": "The CPU is busy swapping pages so much that it cannot respond to users' programs and interrupts as much as required."
+        }
+      ],
+      "hintIdea": {
+        "text": "이 말은 테이프를 쓰던 시절, 자료를 빠르게 읽고 쓸 때 테이프에서 나던 소리를 묘사하며 처음 쓰였다.",
+        "url": "https://en.wikipedia.org/wiki/Thrashing_(computer_science)",
+        "quote": "The term was first used during the tape operating system days to describe the sound the tapes made when data was being rapidly written to and read."
+      },
+      "legend": false,
+      "care": "",
+      "why": "컴퓨터가 일은 안 하고 자리 바꾸기만 하는 상태에 이름이 있다.",
+      "hintRisk": false,
+      "spellNote": "한국어 위키백과 표제어는 '스레싱'이며 '스래싱'도 그 문서로 넘어간다."
+    },
+    {
+      "key": "n13604",
+      "answer": "포크 폭탄",
+      "also": ["포크 밤", "fork bomb"],
+      "major": "기술·의학",
+      "mid": "컴퓨터·인터넷",
+      "sub": "소프트웨어·운영체제",
+      "gradeGuess": 5,
+      "core": {
+        "text": "프로세스가 자신을 끝없이 복제해 시스템 자원을 바닥내고 컴퓨터를 느리게 하거나 멈추게 하는 서비스 거부 공격이다.",
+        "url": "https://en.wikipedia.org/wiki/Fork_bomb",
+        "quote": "A fork bomb (also called rabbit virus or hydra virus) is a denial-of-service (DoS) attack against a computer where a process continually replicates itself to deplete available system resources, slowing down or crashing the system due to resource starvation."
+      },
+      "story": [
+        {
+          "text": "1978년 무렵 '웨빗(Wabbit)'이라는 초기 변종이 System/360에서 돌았다고 보고되어 있다.",
+          "url": "https://en.wikipedia.org/wiki/Fork_bomb",
+          "quote": "Around 1978, an early variant of a fork bomb called Wabbit was reported to run on a System/360."
+        },
+        {
+          "text": "유닉스 셸의 기호 몇 개짜리 한 줄 :(){ :|:& };: 이 대표적인 예이며 적어도 1999년부터 있었다.",
+          "url": "https://en.wikipedia.org/wiki/Fork_bomb",
+          "quote": "A classic example of a fork bomb is one written in Unix shell :(){ :|:& };:, dating back to at least 1999,"
+        },
+        {
+          "text": "한 사용자가 가질 수 있는 프로세스 수를 제한하면 시스템 전체로 피해가 번지는 것을 막을 수 있다.",
+          "url": "https://en.wikipedia.org/wiki/Fork_bomb",
+          "quote": "one way of preventing a fork bomb from severely affecting the entire system is to limit the maximum number of processes that a single user may own."
+        }
+      ],
+      "hintIdea": {
+        "text": "실행되면 프로세스 수가 기하급수적으로 늘어난다.",
+        "url": "https://en.wikipedia.org/wiki/Fork_bomb",
+        "quote": "This has the effect of causing an exponential growth in processes."
+      },
+      "legend": false,
+      "care": "문항과 해설에 실행 가능한 명령어를 그대로 싣지 않는 것이 안전하다.",
+      "why": "기호 몇 글자로 컴퓨터가 멈출 수 있다.",
+      "hintRisk": true,
+      "spellNote": "한국어 위키백과 표제어 '포크 폭탄'."
+    },
+    {
+      "key": "n13605",
+      "answer": "하이젠버그",
+      "also": ["heisenbug"],
+      "major": "기술·의학",
+      "mid": "컴퓨터·인터넷",
+      "sub": "소프트웨어·운영체제",
+      "gradeGuess": 5,
+      "core": {
+        "text": "들여다보려 하면 사라지거나 행동이 달라지는 것처럼 보이는 소프트웨어 버그다.",
+        "url": "https://en.wikipedia.org/wiki/Heisenbug",
+        "quote": "In computer programming jargon, a heisenbug is a software bug that seems to disappear or alter its behavior when one attempts to study it."
+      },
+      "story": [
+        {
+          "text": "이름은 불확정성 원리를 내놓은 물리학자 베르너 하이젠베르크를 빗댄 말장난이며, 관측자 효과를 가리킨다.",
+          "url": "https://en.wikipedia.org/wiki/Heisenbug",
+          "quote": "The term is a pun on the name of Werner Heisenberg, the physicist who first introduced the uncertainty principle, and it is a reference to the observer effect, which states that the act of observing a system inevitably alters its state."
+        },
+        {
+          "text": "불확정성 원리와 관측자 효과는 다른 개념인데 섞었다는 비판이 있다.",
+          "url": "https://en.wikipedia.org/wiki/Heisenbug",
+          "quote": "The term has been criticized because it confuses Heisenberg's uncertainty principle (to which it owes the name) with the observer effect in quantum mechanics, which are distinct concepts."
+        },
+        {
+          "text": "출력문을 넣거나 디버거로 돌리는 행위가 메모리 주소나 실행 타이밍을 바꿔 버리기 때문에 생긴다.",
+          "url": "https://en.wikipedia.org/wiki/Heisenbug",
+          "quote": "Heisenbugs occur because common attempts to debug a program, such as inserting output statements or running it with a debugger, usually have the side-effect of altering the behavior of the program in subtle ways, such as changing the memory addresses of variables and the timing of its execution."
+        }
+      ],
+      "hintIdea": {
+        "text": "답답한 개발자들은 농담 삼아 달의 모양 탓을 하기도 한다.",
+        "url": "https://en.wikipedia.org/wiki/Heisenbug",
+        "quote": "Frustrated programmers may humorously blame a heisenbug on the phase of the moon,"
+      },
+      "legend": false,
+      "care": "물리학자 '하이젠베르크'(이미 있는 정답)와는 다른 대상이다. 문항에 '버그'라는 낱말이 나오면 답에 가까워진다.",
+      "why": "보려고 하면 숨는 버그에 물리학자 이름을 붙였다.",
+      "hintRisk": false,
+      "spellNote": "한국어 위키백과 표제어 '하이젠버그'."
+    },
+    {
+      "key": "n13606",
+      "answer": "심장진탕",
+      "also": ["심장 진탕", "commotio cordis"],
+      "major": "기술·의학",
+      "mid": "의학·건강 상식",
+      "sub": "응급처치",
+      "gradeGuess": 5,
+      "core": {
+        "text": "심장 박동 주기의 결정적인 순간에 심장 바로 위를 맞아 심장 리듬이 깨지는 것이다.",
+        "url": "https://en.wikipedia.org/wiki/Commotio_cordis",
+        "quote": "Commotio cordis (Latin, \"agitation / disruption of the heart\") is a disruption of heart rhythm that occurs as a result of a blow to the area directly over the heart (the precordial region) at a critical instant during the cycle of a heartbeat."
+      },
+      "story": [
+        {
+          "text": "운동하는 남자아이들에게 자주 생기며, 야구공이 가슴을 때리는 경우가 가장 많다.",
+          "url": "https://en.wikipedia.org/wiki/Commotio_cordis",
+          "quote": "It often occurs in boys participating in sports, most commonly in baseball when a ball strikes a player in the chest."
+        },
+        {
+          "text": "심장 전기 주기 가운데 약 40밀리초 구간에 맞아야만 일어나 드물다.",
+          "url": "https://en.wikipedia.org/wiki/Commotio_cordis",
+          "quote": "Its rareness arises because it can occur only upon impact within a window of about 40 milliseconds in the cardiac electrical cycle."
+        },
+        {
+          "text": "3분 안에 심폐소생술과 자동심장충격기를 쓰면 생존율이 58%까지 될 수 있다.",
+          "url": "https://en.wikipedia.org/wiki/Commotio_cordis",
+          "quote": "If cardiopulmonary resuscitation (CPR) combined with the use of an automated external defibrillator is employed within three minutes of the impact, survival can be as high as 58 percent."
+        }
+      ],
+      "hintIdea": {
+        "text": "심장 근육이 다치거나 원래 심장병이 있어서 생기는 것이 아니다.",
+        "url": "https://en.wikipedia.org/wiki/Commotio_cordis",
+        "quote": "It is not caused by mechanical damage to the heart muscle or surrounding organs and is not the result of heart disease."
+      },
+      "legend": false,
+      "care": "생존한 선수의 실제 사례는 쓰지 않는다. 타격 시점 같은 세부 수치는 문항에 넣지 않아도 된다.",
+      "why": "멀쩡한 심장도 맞는 순간이 나쁘면 멈춘다.",
+      "hintRisk": false,
+      "spellNote": "한국어 위키백과 문서는 없다. 검색 결과에서 국내 자료의 '심장진탕·심장 진탕' 표기를 확인했다(그 페이지는 직접 열지 않았다)."
+    },
+    {
+      "key": "n13607",
+      "answer": "압궤 증후군",
+      "also": ["크러시 증후군", "압좌 증후군", "압박 증후군", "crush syndrome"],
+      "major": "기술·의학",
+      "mid": "의학·건강 상식",
+      "sub": "응급처치",
+      "gradeGuess": 5,
+      "core": {
+        "text": "골격근이 짓눌린 뒤에 심한 쇼크와 신부전이 나타나는 질환이다.",
+        "url": "https://en.wikipedia.org/wiki/Crush_syndrome",
+        "quote": "Crush syndrome (also traumatic rhabdomyolysis, Bywaters' syndrome, or smiling death) is a medical condition characterized by major shock and kidney failure after a crushing injury to skeletal muscle."
+      },
+      "story": [
+        {
+          "text": "일본 의사 미나미 세이고가 1923년 처음 보고했다.",
+          "url": "https://en.wikipedia.org/wiki/Crush_syndrome",
+          "quote": "Seigo Minami, a Japanese physician, first reported the crush syndrome in 1923."
+        },
+        {
+          "text": "영국 의사 바이워터스가 1941년 런던 대공습 때의 환자들에게서 이를 기술했다.",
+          "url": "https://en.wikipedia.org/wiki/Crush_syndrome",
+          "quote": "The syndrome was later described by British physician Eric Bywaters in patients during the 1941 wartime bombing of London (the Blitz)."
+        },
+        {
+          "text": "준비 없이 누르던 힘을 갑자기 풀 때 가장 치명적인 영향이 생길 수 있다.",
+          "url": "https://en.wikipedia.org/wiki/Crush_syndrome",
+          "quote": "The most devastating effects upon the body can occur when the crushing pressure is suddenly released, without proper preparation of the patient, causing reperfusion syndrome."
+        },
+        {
+          "text": "영국의 일반인 응급처치 권고는 15분 넘게 깔려 있던 사람을 풀어 주지 말라는 것이다.",
+          "url": "https://en.wikipedia.org/wiki/Crush_syndrome",
+          "quote": "current recommendation to nonprofessional first-aiders (in the UK) is to not release those with a crush injury who have been trapped for more than 15 minutes."
+        }
+      ],
+      "hintIdea": {
+        "text": "구조되기 전 밝아 보이던 사람이 곧 갑자기 숨질 수 있어 '미소 짓는 죽음'이라는 별명이 있다.",
+        "url": "https://en.wikipedia.org/wiki/Crush_syndrome",
+        "quote": "Without proper preparation, the patient, with pain control, may be cheerful before recovery, but then may suddenly die shortly thereafter. This sudden failure is called the \"smiling death\"."
+      },
+      "legend": false,
+      "care": "특정 재난이나 희생자를 소재로 삼지 않는다. 15분 기준은 영국 권고라고 밝힌다.",
+      "why": "깔린 사람을 구해 내는 순간이 오히려 위험할 수 있다.",
+      "hintRisk": true,
+      "spellNote": "한국어 위키백과 표제어는 '압궤증후군'이고 본문에 크러시·압좌·압박 증후군 표기가 함께 있다."
+    },
+    {
+      "key": "n13608",
+      "answer": "수분 중독",
+      "also": ["물 중독", "water intoxication"],
+      "major": "기술·의학",
+      "mid": "의학·건강 상식",
+      "sub": "응급처치",
+      "gradeGuess": 5,
+      "core": {
+        "text": "물을 지나치게 마셔 전해질 균형이 안전 범위를 벗어나면서 생길 수 있는, 치명적일 수 있는 뇌 기능 장애다.",
+        "url": "https://en.wikipedia.org/wiki/Water_intoxication",
+        "quote": "Water intoxication, also known as water poisoning, hyperhydration, overhydration, or water toxemia, is a potentially fatal disturbance in brain functions that can result when the normal balance of electrolytes in the body is pushed outside safe limits by excessive water intake."
+      },
+      "story": [
+        {
+          "text": "2002년 보스턴 마라톤 완주자를 조사하니 13%가 저나트륨혈증 상태였다.",
+          "url": "https://en.wikipedia.org/wiki/Water_intoxication",
+          "quote": "A study conducted on runners completing the 2002 Boston Marathon found that thirteen percent finished the race with hyponatremia."
+        },
+        {
+          "text": "세포 안으로 물이 들어가 세포가 붓는다.",
+          "url": "https://en.wikipedia.org/wiki/Water_intoxication",
+          "quote": "This causes the cells to swell."
+        },
+        {
+          "text": "건강한 콩팥이 내보낼 수 있는 물은 시간당 약 0.8~1리터다.",
+          "url": "https://en.wikipedia.org/wiki/Water_intoxication",
+          "quote": "Healthy kidneys can excrete approximately 800 millilitres to one litre of fluid water (0.84–1.04 quarts) per hour."
+        }
+      ],
+      "hintIdea": {
+        "text": "마라톤 주자가 달리면서 너무 많이 마시면 걸리기 쉽다.",
+        "url": "https://en.wikipedia.org/wiki/Water_intoxication",
+        "quote": "Marathon runners are susceptible to water intoxication if they drink too much while running."
+      },
+      "legend": false,
+      "care": "실제 사망 사례는 쓰지 않는다. 물을 적게 마시라는 말로 읽히지 않게 한다.",
+      "why": "몸에 좋은 물도 짧은 시간에 많이 마시면 위험하다.",
+      "hintRisk": true,
+      "spellNote": "한국어 위키백과 표제어 '수분 중독'('물 중독'이 넘어온다)."
+    },
+    {
+      "key": "n13609",
+      "answer": "FAST",
+      "also": ["패스트", "FAST 법칙", "BE-FAST"],
+      "major": "기술·의학",
+      "mid": "의학·건강 상식",
+      "sub": "응급처치",
+      "gradeGuess": 5,
+      "core": {
+        "text": "뇌졸중의 징후를 빨리 알아차리도록 만든, 영어 머리글자로 된 기억법이다.",
+        "url": "https://en.wikipedia.org/wiki/FAST_(stroke)",
+        "quote": "FAST is an acronym used as a mnemonic device to help early recognition and detection of the signs and symptoms of a stroke."
+      },
+      "story": [
+        {
+          "text": "얼굴 처짐, 팔(또는 다리) 힘 빠짐, 말하기 어려움, 그리고 응급 신고할 시간을 뜻한다.",
+          "url": "https://en.wikipedia.org/wiki/FAST_(stroke)",
+          "quote": "The acronym stands for Facial drooping, Arm (or leg) weakness, Speech difficulties and Time to call emergency services."
+        },
+        {
+          "text": "1998년 영국에서 뇌졸중 의사, 구급대원 등이 구급대원 교육용으로 만들었다.",
+          "url": "https://en.wikipedia.org/wiki/FAST_(stroke)",
+          "quote": "The FAST acronym was developed in the UK in 1998 by a group of stroke physicians, ambulance personnel, and an emergency department physician and was designed to be an integral part of a training package for ambulance staff."
+        },
+        {
+          "text": "균형과 시력 항목을 더한 확장판 BE-FAST도 있다.",
+          "url": "https://en.wikipedia.org/wiki/FAST_(stroke)",
+          "quote": "BE-FAST has shown promise and is currently being studied as an alternative method to the FAST acronym."
+        }
+      ],
+      "hintIdea": {
+        "text": "증상이 처음 나타난 시각을 적어 두었다가 알려 주는 것도 중요하다.",
+        "url": "https://en.wikipedia.org/wiki/FAST_(stroke)",
+        "quote": "It is also important to note the time the symptoms first started appearing and pass on this information"
+      },
+      "legend": false,
+      "care": "'뇌졸중'은 이미 있는 다른 정답이다. 문항은 확인법의 이름을 묻게 한다.",
+      "why": "네 글자만 외워 두면 뇌졸중 신호를 빨리 알아챌 수 있다.",
+      "hintRisk": false,
+      "spellNote": "국내 표기를 따로 확인하지 않아 원어 약자를 정답으로 두었다."
+    },
+    {
+      "key": "n13610",
+      "answer": "긴장성 기흉",
+      "also": ["tension pneumothorax"],
+      "major": "기술·의학",
+      "mid": "의학·건강 상식",
+      "sub": "응급처치",
+      "gradeGuess": 5,
+      "core": {
+        "text": "공기가 들어오는 구멍이 한 방향 밸브처럼 작동해, 숨 쉴 때마다 흉강에 공기가 쌓이고 빠져나가지 못하는 상태다.",
+        "url": "https://en.wikipedia.org/wiki/Pneumothorax",
+        "quote": "Tension pneumothorax occurs when the opening that allows air to enter the pleural space functions as a one-way valve, allowing more air to enter with every breath but none to escape."
+      },
+      "story": [
+        {
+          "text": "보통 급히 바늘을 찔러 압력을 빼는 방법으로 처치한다.",
+          "url": "https://en.wikipedia.org/wiki/Pneumothorax",
+          "quote": "Tension pneumothorax is usually treated with urgent needle decompression."
+        },
+        {
+          "text": "응급 상황이라 특히 상태가 심하면 영상 검사 전에 처치하기도 한다.",
+          "url": "https://en.wikipedia.org/wiki/Pneumothorax",
+          "quote": "In contrast, tension pneumothorax is a medical emergency and may be treated before imaging – especially if there is severe hypoxia, very low blood pressure, or an impaired level of consciousness."
+        },
+        {
+          "text": "심장이 반대편으로 밀리고 정맥혈이 심장으로 돌아오지 못해 쇼크에 빠진다.",
+          "url": "https://ko.wikipedia.org/wiki/%EA%B8%B0%ED%9D%89",
+          "quote": "한쪽 폐의 기흉으로 인하여 심장이 반대편으로 밀리면서 대정맥이 꺾이면서 정맥의 혈액이 심장을 돌아오지 못하여 쇼크 상태가 되고"
+        }
+      ],
+      "hintIdea": {
+        "text": "몸이 보상하려고 숨을 더 빠르고 크게 쉬면 상태가 더 나빠진다.",
+        "url": "https://en.wikipedia.org/wiki/Pneumothorax",
+        "quote": "The body compensates by increasing the respiratory rate and tidal volume (size of each breath), worsening the problem."
+      },
+      "legend": false,
+      "care": "바늘 처치는 훈련받은 의료인이 하는 것이라고 분명히 한다.",
+      "why": "숨을 쉴수록 가슴속 압력이 올라가는 응급 상황이다.",
+      "hintRisk": true,
+      "spellNote": "한국어 위키백과 '기흉' 문서의 '긴장성 기흉' 항목 표기."
+    }
+  ],
+  "dropped": { "dup": 0, "weakStory": 0, "noSource": 0, "other": 1 },
+  "opened": 21
+}
