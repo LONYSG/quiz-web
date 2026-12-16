@@ -97,11 +97,12 @@ for (const it of P.items.filter((x) => x.part === PART)) {
     addT(s, fromMelon ? '멜론 병기' : 'web alt');
   }
   if (title !== it.title) addT(it.title, '원래 제목');
-  const names = [[x.usName ?? x.trackName, 'iTunes US'], [pk.store === 'US+KR제목' ? x.trackName : null, 'iTunes KR'], [pk.lookup?.KR?.ok ? pk.lookup.KR.trackName : null, 'iTunes KR'], [pk.lookup?.JP?.ok ? pk.lookup.JP.trackName : null, 'iTunes JP']];
+  const names = [[x.usName ?? x.trackName, 'iTunes US'], [pk.store === 'US+KR제목' || pk.store === 'US+KR가수' ? x.trackName : null, 'iTunes KR'], [pk.lookup?.KR?.ok ? pk.lookup.KR.trackName : null, 'iTunes KR'], [pk.lookup?.JP?.ok ? pk.lookup.JP.trackName : null, 'iTunes JP']];
   for (const [n, src] of names) { if (!n) continue; if (hanTitle && !HAN.test(n)) continue; addT(n, src); }
   for (const s of fix.addTitle ?? []) addT(s, 'GEN');
   for (const s of it.artistAlt) addA(s);
   addA(x.artistName);
+  if (x.usArtist) addA(x.usArtist); // US+KR가수 대응: artistName = KR 이름 · usArtist = US 영문 이름
   if (pk.lookup?.KR?.ok) addA(pk.lookup.KR.artistName);
   for (const v of [title, ...tv]) own(v, id, title);
   haveTrack.set(x.trackId, id); haveTA.add(`${C(title)}|${C(it.artist)}`);

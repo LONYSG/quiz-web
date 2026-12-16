@@ -128,6 +128,15 @@ for (const it of todo) {
       if (g?.match === 'strong') { strong = { ...g, term, c }; break; }
       if (g && !weak) weak = { ...g, term, c };
       if (!kr) continue;
+      // ★ 12-16 GEN — 가수 영문 이름을 우리 표가 모르는 곡(포지션 ↔ Position · 테이 ↔ Tei): 차트 해 ±2 안의 결과를 KR 스토어 이름(가수 · 제목)으로 다시 맞춘다
+      const Y0 = it.yearHint ?? it.firstYear;
+      const unk = tr.results.filter((x) => x.kind === 'song' && x.previewUrl && !aOk(x) && Math.abs(Number(String(x.releaseDate).slice(0, 4)) - Y0) <= 2);
+      if (unk.length) {
+        await krNames(unk.map((x) => x.trackId));
+        const mappedA = unk.filter((x) => KRT[x.trackId]).map((x) => ({ ...x, usName: x.trackName, usArtist: x.artistName, trackName: KRT[x.trackId].trackName, artistName: KRT[x.trackId].artistName }));
+        const gA = pick(it, mappedA);
+        if (gA?.match === 'strong') { strong = { ...gA, term, c: 'US+KR가수' }; break; }
+      }
       const arts = tr.results.filter((x) => x.kind === 'song' && aOk(x));
       if (!arts.length) continue;
       await krNames(arts.map((x) => x.trackId));
