@@ -1,0 +1,355 @@
+## V145 내용 판정 B
+
+### n15048  (묶음 512 · 목표 등급 5)
+정답: 레이저디스크  (인정 답: 레이저 디스크 / LD / LaserDisc / 레이저비전 / 디스코비전 / 레이자디스크)
+질문: 가정에서 영상을 볼 수 있도록 판매된 최초의 광학식 기록 매체는 무엇일까요?
+힌트: 지름이 약 30센티미터로 축음기 음반과 비슷한 크기입니다.
+해설: 레이저디스크는 뒤에 나온 광학식 매체 대부분과 달리 완전히 디지털인 형식이 아닙니다. 북미에서 이 형식으로 처음 출시한 영화는 1978년의 《죠스》였습니다.
+gpt 가 쓴 재료칸(used): core, hintIdea, story1, story2
+-- 재료 (core · story · hintIdea) — quote 가 판정 근거이고, [기계] 는 이 창이 주소를 열어 quote 가 페이지에 있는지 기계로 대조한 결과 --
+core [기계: 있음(서식)] {coreUnverified} https://ko.wikipedia.org/wiki/레이저디스크
+   text: 필립스 · 파이오니아 · MCA 가 개발한, 최초의 상업용 광 디스크 저장 매체이자 홈 비디오 형식
+   quote: 레이저디스크(영어: LaserDisc, 문화어: 레이자디스크)는 홈 비디오 형식이며 최초의 상업용 광 디스크 저장 매체이다.
+story1 [기계: 있음(서식)] {unverified} https://ko.wikipedia.org/wiki/레이저디스크
+   text: 1978년 미국에서 MCA 의 브랜드 디스코비전이라는 이름으로 처음 팔렸고, 북미 첫 타이틀은 〈죠스〉였다.
+   quote: 북미에서 출시된 최초의 레이저디스크 타이틀은 1978년 12월 15일에 출시된 죠스의 MCA 디스코비전 에디션이었다.
+story2 [기계: 있음(서식)] {unverified} https://ko.wikipedia.org/wiki/레이저디스크
+   text: 대부분의 후기 광 디스크와 달리 완전히 디지털이 아니라 아날로그 비디오 신호를 저장했다.
+   quote: 대부분의 후기 광 디스크 형식과 달리 레이저디스크는 완전히 디지털이 아니다.
+story3 [기계: 있음] {unverified} https://ko.wikipedia.org/wiki/레이저디스크
+   text: 플레이어의 높은 가격과 녹화 기능 부재로 북미 · 유럽에서는 널리 퍼지지 못했지만 일본과 1990년대 홍콩에서는 인기가 높았다.
+   quote: 이러한 장점에도 불구하고, 주로 플레이어의 높은 가격과 녹화 기능의 부재로 인해 이 형식은 북미나 유럽에서 널리 채택되지 못했다.
+hintIdea [기계: 있음(서식)] https://ko.wikipedia.org/wiki/레이저디스크
+   text: 지름이 보통 300밀리미터로 12인치 축음기 음반과 비슷한 크기였다
+   quote: 디스크는 일반적으로 직경이 300 밀리미터 (11.8 in)이며, 12-인치 (305 mm) 축음기 음반과 유사한 크기이다.
+care: VHS · 베타맥스 · 블루레이는 이미 있으나 이 대상은 목록에 없음(확인함).
+dictAlso: null · spelling: dict
+
+### n15049  (묶음 512 · 목표 등급 5)
+정답: 드롭 프레임 타임코드  (인정 답: 드롭 프레임 / 드롭프레임 / drop-frame timecode / drop frame / DF 타임코드)
+질문: 영상에 붙인 시각을 실제 시계와 맞추려고 10분의 배수가 아닌 분마다 첫 두 장의 번호를 건너뛰는 방식은 무엇일까요?
+힌트: 초당 약 29.97장인 영상에 보정을 하지 않고 번호를 매기면 시계와 하루에 약 1분 반까지 차이가 납니다.
+해설: 드롭 프레임 타임코드에서 빠지는 것은 영상에 붙이는 번호입니다. 번호가 건너뛰어도 영상의 화면 자체는 빠지지 않습니다.
+gpt 가 쓴 재료칸(used): core, hintIdea, story2
+-- 재료 (core · story · hintIdea) — quote 가 판정 근거이고, [기계] 는 이 창이 주소를 열어 quote 가 페이지에 있는지 기계로 대조한 결과 --
+core [기계: 있음] {coreUnverified} https://en.wikipedia.org/wiki/SMPTE_timecode
+   text: 시간 표시가 실제 시계와 맞도록 매분 처음의 프레임 번호 두 개를 건너뛰되 10분 단위는 건너뛰지 않는 타임코드 방식
+   quote: In order to make an hour of timecode match an hour on the clock, drop-frame timecode skips frame numbers 0 and 1 of the first second of every minute, except when the number of minutes is divisible by ten.
+story1 [기계: 있음] {unverified} https://ko.wikipedia.org/wiki/NTSC
+   text: 컬러 NTSC 가 만들어질 때 프레임 속도를 30에서 약 29.97 프레임/초로 낮춘 타협에서 비롯되었다.
+   quote: 수평 라인 속도는 15,750 라인/초에서 약 15,734 라인/초 (3.579545 × 2/455 MHz = 9/572 MHz)로 감소되었고, 프레임 속도는 30 프레임/초에서 30/1.001 ≈ 29.970 프레임/초 (수평 라인 속도를 525 라인/프레임으로 나눈 값)로 감소되었다.
+story2 [기계: 있음] {unverified} https://en.wikipedia.org/wiki/SMPTE_timecode
+   text: 이름과 달리 실제 영상 프레임은 버려지거나 건너뛰지 않고, 건너뛰는 것은 번호뿐이다.
+   quote: In spite of what the name implies, no video frames are dropped or skipped when using drop-frame timecode.
+story3 [기계: 있음(서식)] {unverified} https://en.wikipedia.org/wiki/SMPTE_timecode
+   text: 번호를 건너뛰는 보정으로도 약 9시간 15분마다 한 프레임이 쌓이는 오차는 남는다.
+   quote: This causes timecode to skip 18 frames each ten minutes (18,000 frames @ 30 frame/s) and almost perfectly compensates for the difference in rate (but still accumulates 1 frame every 9 hours 15 minutes).
+hintIdea [기계: 있음] https://en.wikipedia.org/wiki/SMPTE_timecode
+   text: 보정하지 않으면 29.97 프레임/초 타임코드로 센 한 시간이 실제 시계의 한 시간보다 3.6초 길어진다
+   quote: The altered frame rate meant that an hour of timecode at a nominal frame rate of 29.97 frame/s was longer than an hour of wall-clock time by 3.6 seconds (for 29.97 non-drop timecode of 01:00:00:00 drop-frame timecode is 01:00:03;18 and for non-drop 00:59:56:12 drop-frame is 01:00:00;00), leading to an error of almost a minute and a half over a day.
+care: 한국어 위키에 이 대상의 문서가 없어 한국어 quote 는 NTSC 문서의 29.97 줄로 둠. quote 안 분수 표기 주의.
+hintRisk: true (힌트가 정답 글자 조각을 가질 위험 표시 — 정답 낱말 하나하나와 힌트를 견줄 것)
+dictAlso: null · spelling: wiki · 한국어 표기가 정해져 있지 않아 영어 drop-frame 도 받는다.
+
+### n15061  (묶음 513 · 목표 등급 5)
+정답: 이원집정부제  (인정 답: 반대통령제 / 이원행정부제 / 반의회제 / 혼합정부제 / semi-presidential system / dual executive)
+질문: 대통령이 임명한 내각이 의회의 신임을 받아야 하고 입법부와 행정부의 선거는 따로 치르는 통치 형태를 무엇이라고 할까요?
+힌트: 이 구조에서 국가원수는 의회를 해산할 수 있습니다.
+해설: 이원집정부제를 가리키는 말 가운데 ‘반대통령제’는 언론인 위베르 뵈브메리가 프랑스 제5공화국의 정치 형태를 묘사하며 처음 썼습니다. 이 말은 정치학자 모리스 뒤베르제의 1978년 연구를 통해 널리 알려졌습니다.
+gpt 가 쓴 재료칸(used): core, hintIdea, story1
+-- 재료 (core · story · hintIdea) — quote 가 판정 근거이고, [기계] 는 이 창이 주소를 열어 quote 가 페이지에 있는지 기계로 대조한 결과 --
+core [기계: 있음(서식)] https://ko.wikipedia.org/wiki/이원집정부제
+   text: 국민이 뽑은 대통령이 있으면서 내각은 의회의 신임을 받아야 하는 정부 형태
+   quote: 이원집정부제(二元執政府制) 또는 이원행정부제(二元行政府制, 영어: dual executive system), 반대통령제(半大統領制, 영어: semi-presidential system)는 입법부와 행정부 선거가 분리되지만, 대통령이 임명한 내각이 의회의 신임과 불신임의 대상이 되는 정부 형태이다.
+story1 [기계: 거의] https://ko.wikipedia.org/wiki/이원집정부제
+   text: '반대통령제'라는 말은 프랑스 제5공화국을 묘사하려고 언론인 위베르 뵈브메리가 처음 쓰고 정치학자 모리스 뒤베르제의 1978년 연구로 널리 퍼졌다(바이마르 공화국이 전형적 사례로 자주 언급된다).
+   quote: 독일의 바이마르 공화국(1919~1933)이 반대통령제의 전형적 사례로 자주 언급되지만, '반대통령제'라는 용어는 프랑스 제5공화국의 정치 형태 묘사를 위해 언론인 위베르 뵈브메리가 처음 사용하고 정치학자 모리스 뒤베르제의 1978년 연구에 의해 대중화되었다.
+story2 [기계: 있음(서식)] https://ko.wikipedia.org/wiki/이원집정부제
+   text: 뒤베르제는 이 제도를 대통령제와 의회제의 중간이 아니라, 의회 선거 결과에 따라 두 국면이 번갈아 나타나는 제도로 설명한다.
+   quote: 하지만 모리스 뒤베르제는 이원집정부제는 대통령제와 의회제의 중간 형태가 아니라, 의회의 선거 결과에 따라 대통령제적 국면과 의회제적 국면이 번갈아 나타나는 제도라고 설명한다.
+story3 [기계: 있음] https://ko.wikipedia.org/wiki/이원집정부제
+   text: 이원집정부제는 대통령제와 의원내각제 가운데 어느 요소에 초점을 두느냐에 따라 학자마다 이름이 달라 명칭이 통일되지 못했다.
+   quote: 명칭이 통일되지 못하고 있는 이유는, 이원집정부제가 대통령제와 의원내각제의 각 요소가 혼합된 절충적 정부 형태이기 때문에, 어떤 요소와 성질에 초점을 맞추느냐에 대한 학자들의 관점이 상이한 것에 기인한다.
+hintIdea [기계: 있음] https://ko.wikipedia.org/wiki/이원집정부제
+   text: 대통령은 총리 임명권과 의회 해산권을 갖지만, 의회는 내각을 불신임할 수는 있어도 대통령을 불신임할 수는 없다.
+   quote: 대통령은 총리임명권과 의회해산권을 가지나, 의회는 내각불신임권은 있지만 대통령에 대한 불신임권은 인정되지 않는다.
+care: 특정 나라 현직 지도자 · 현안은 쓰지 않는다. 한국에서는 분권형 대통령제라는 뜻으로도 쓰이니 제도 설명만.
+dictAlso: null · spelling: wiki · 한국어 위키 표제어는 이원집정부제(반대통령제 · 이원행정부제는 같은 말).
+
+### n15062  (묶음 513 · 목표 등급 5)
+정답: 연방평의회  (인정 답: 스위스 연방평의회 / 스위스 연방 평의회 / Federal Council)
+질문: 위원 일곱 명이 함께 국가원수이자 정부 수반 역할을 맡는 기구는 무엇일까요?
+힌트: 총선이 끝나면 의회가 위원들을 한꺼번에 뽑으며 임기는 4년입니다.
+해설: 연방평의회의 회의는 스위스 대통령이 주재합니다. 대통령은 다른 위원보다 특별한 권한을 갖지 않으며 위원들이 해마다 그 자리를 돌아가며 맡습니다.
+gpt 가 쓴 재료칸(used): core, story1, story2
+-- 재료 (core · story · hintIdea) — quote 가 판정 근거이고, [기계] 는 이 창이 주소를 열어 quote 가 페이지에 있는지 기계로 대조한 결과 --
+core [기계: 있음] https://en.wikipedia.org/wiki/Federal_Council_(Switzerland)
+   text: 스위스에서 7명의 위원이 함께 국가원수이자 정부 수반을 맡는 연방 내각
+   quote: Its seven members also serve as the collective head of state and government of Switzerland.
+story1 [기계: 있음] https://en.wikipedia.org/wiki/Federal_Council_(Switzerland)
+   text: 의장인 연방 대통령은 특별한 권한이 없고 동등자 가운데 첫째로서 일곱 위원이 해마다 돌아가며 맡는다.
+   quote: The president of the Swiss Confederation chairs the council, but exercises no particular authority; rather, the position is one of a first among equals and rotates among the seven Councillors annually.
+story2 [기계: 있음(서식)] https://en.wikipedia.org/wiki/Federal_Council_(Switzerland)
+   text: 연방의회 246명이 한 몸으로 뽑아 임기 4년이고, 소환이나 불신임 표결이 없다.
+   quote: The Federal Council is elected as a body by the 246 members of the Federal Assembly of Switzerland for a term of four years after each federal parliamentary election, without the possibility of recall or a vote of no confidence.
+story3 [기계: 있음(서식)] https://en.wikipedia.org/wiki/Federal_Council_(Switzerland)
+   text: 1848년 연방헌법이 만들면서 미국 헌법을 많이 참고하면서도 행정부만은 대통령제 대신 합의제(집정부제)를 택했다.
+   quote: While they drew heavily on the United States Constitution for the organisation of the federal state as a whole, they opted for the collegial rather than the presidential system for the executive branch of government (directorial system).
+hintIdea [기계: 있음(서식)] https://en.wikipedia.org/wiki/Federal_Council_(Switzerland)
+   text: 한 사람이 아니라 합의체가 국가원수인 나라는 보스니아 헤르체고비나 · 안도라 · 산마리노 · 니카라과 정도뿐이다
+   quote: Today, only four other states, Bosnia and Herzegovina, Andorra, San Marino, and Nicaragua have collective rather than individual heads of state.
+care: 정당 · 현직 위원 이야기는 쓰지 않는다(제도만). 정원 7명 · 임기 등 숫자는 위키 현재 판 기준.
+hintRisk: true (힌트가 정답 글자 조각을 가질 위험 표시 — 정답 낱말 하나하나와 힌트를 견줄 것)
+dictAlso: null · spelling: wiki · 한국어 위키 문서를 못 열어 표기 확인 못 함(연방평의회가 흔한 표기 · 스위스 연방 평의회로도 쓰임).
+
+### n15063  (묶음 513 · 목표 등급 5)
+정답: 에클레시아  (인정 답: 민회 / 아테네 민회 / ekklesia / ecclesia)
+질문: 고대 아테네에서 시민들이 광장을 떠나 회의장에 출석해 표를 던지던 총회는 무엇일까요?
+힌트: 손을 드는 것 외에 돌멩이를 세거나 깨진 도기 조각을 써서 표결하기도 했습니다.
+해설: 에클레시아는 아테네 외에도 고대 그리스의 여러 도시에서 열렸습니다. 아테네에서는 경찰대가 붉은 물감을 묻힌 밧줄을 들고 광장에 남은 시민들의 회의 참석을 독려했습니다.
+gpt 가 쓴 재료칸(used): story1, hintIdea, core
+-- 재료 (core · story · hintIdea) — quote 가 판정 근거이고, [기계] 는 이 창이 주소를 열어 quote 가 페이지에 있는지 기계로 대조한 결과 --
+core [기계: 없음(0/6)] {coreUnverified} https://ko.wikipedia.org/wiki/민회
+   text: 고대 그리스 폴리스에서 시민이 모여 나랏일을 정하던 총회
+   quote: 민회(고대 그리스어: έκκλησία)는 고대 그리스의 여러 폴리스에서 개최된 시민 총회이다.
+story1 [기계: 있음] https://en.wikipedia.org/wiki/Ecclesia_(ancient_Greece)
+   text: 아테네에서는 붉은 물감을 묻힌 밧줄을 든 경찰대 300명이 광장에서 얼쩡거리는 시민을 회의장으로 몰았고, 붉은 물감이 옷에 묻은 채 회의에 없으면 벌금을 물 수 있었다.
+   quote: A police force of 300 Scythian slaves carried red ochre-coloured ropes to induce the citizens who loitered in the agora of Athens to attend the meetings of the assembly.
+hintIdea [기계: 있음] https://en.wikipedia.org/wiki/Ecclesia_(ancient_Greece)
+   text: 손을 들어 표결하거나 돌멩이를 세거나 깨진 도기 조각으로 투표했다
+   quote: Votes were taken by a show of hands, counting of stones and voting using broken pottery.
+care: 로마의 민회(쿠리아 · 켄투리아 등)와 혼동하지 않게 아테네로 한정.
+dictAlso: ["민회"] · spelling: wiki · 한국어 위키 표제어는 민회(에클레시아로도 표기). 정답은 에클레시아 · 민회 모두 받는다.
+
+### n15064  (묶음 513 · 목표 등급 5)
+정답: 참심제  (인정 답: 참심원 / Schöffen / lay judge)
+질문: 형사재판에서 일반 시민이 직업 판사와 함께 사실을 판단하고 형량까지 의논하는 제도는 무엇일까요?
+힌트: 일본은 재판에 일반인을 참여시키는 방식을 마련할 때 이를 참고했습니다.
+해설: 참심제의 한 기원은 1850년 하노버 왕국입니다. 하노버의 법은 여러 나라에 빠르게 받아들여졌고, 이후 일반 시민과 판사가 함께 앉는 법정의 본보기가 됐습니다.
+gpt 가 쓴 재료칸(used): core, story1, story2
+-- 재료 (core · story · hintIdea) — quote 가 판정 근거이고, [기계] 는 이 창이 주소를 열어 quote 가 페이지에 있는지 기계로 대조한 결과 --
+core [기계: 있음(서식)] https://ko.wikipedia.org/wiki/참심제
+   text: 일반 시민이 직업 판사와 함께 재판부에 앉아 사실 인정과 형량까지 정하는 제도
+   quote: 참심제는 형사재판에서 일반 시민 중에서 발탁된 참심원과 직업 판사가 함께 평의를 실시해 사실인정 및 양형판단을 하는 제도이다.
+story1 [기계: 있음(서식)] https://ko.wikipedia.org/wiki/참심제
+   text: 주로 핀란드 · 독일 · 프랑스 · 노르웨이 · 스웨덴 등 유럽 대륙에서 쓰이고, 일본의 재판원제도도 이를 참고했다.
+   quote: 주로 핀란드와 독일, 프랑스, 노르웨이, 스웨덴 등의 유럽 대륙 국가에서 행해지며, 일본의 재판원제도도 이를 참고로 하고 있다.
+story2 [기계: 있음] https://en.wikipedia.org/wiki/Lay_judge
+   text: 1850년 하노버 왕국이 판사와 시민 판사를 섞은 제도를 처음 마련했고, 이것이 오늘날 독일 혼합 법원의 모델이 되었다.
+   quote: The Kingdom of Hanover during the Confederation was the first to provide a mixed system of judges and lay judges in 1850, which was quickly adopted by a number of other states, with the Hanoverian legislation providing the model for the contemporary Schöffengericht (lay judge or mixed court).
+story3 [기계: 있음] https://en.wikipedia.org/wiki/Lay_judge
+   text: 핀란드는 시민 판사를 넣는 목적을 시민의 상식적인 정의감을 재판에 들이는 것으로 둔다.
+   quote: The aim is to introduce their "common sense of justice" into the process.
+hintIdea [기계: 있음(서식)] https://en.wikipedia.org/wiki/Lay_judge
+   text: 배심제가 없는 나라에서 흔히 쓴다
+   quote: Lay judges are usually used when the country does not have juries.
+care: 배심제(시민끼리 평결)와 구별. 한국 국민참여재판 · 헌법 해석 이야기는 쓰지 않는다.
+dictAlso: null · spelling: dict
+
+### n15065  (묶음 513 · 목표 등급 5)
+정답: 국민발안  (인정 답: 국민 발안 / 시민발안 / 주민발안 / popular initiative / citizens initiative)
+질문: 일정 요건을 갖춘 청원으로 특정 안건을 공식 심의 절차에 올리는 직접 민주주의 방식은 무엇일까요?
+힌트: 가벼운 안건이 투표에 쏟아지는 일을 막기 위해 보통 등록 유권자의 서명을 일정 수 이상 받게 합니다.
+해설: 국민발안에는 제안이 먼저 의회로 넘어가는 간접 방식도 있습니다. 이 방식에서는 의회가 제안된 법을 받아들이지 않으면 정부가 그 안건을 국민투표에 부쳐야 하는 경우가 있습니다.
+gpt 가 쓴 재료칸(used): core, hintIdea, story1
+-- 재료 (core · story · hintIdea) — quote 가 판정 근거이고, [기계] 는 이 창이 주소를 열어 quote 가 페이지에 있는지 기계로 대조한 결과 --
+core [기계: 있음(서식)] https://en.wikipedia.org/wiki/Popular_initiative
+   text: 일정 수의 유권자 서명으로 법안 같은 안건을 직접 표결에 붙이게 할 수 있는 직접민주주의 제도
+   quote: A popular initiative, or people's initiative (also citizens' initiative, or civic initiative) is a form of direct democracy by which a petition meeting certain hurdles can force a legal procedure on a proposition.
+story1 [기계: 있음(서식)] https://en.wikipedia.org/wiki/Popular_initiative
+   text: 간접 발안은 안건이 먼저 입법부에 넘어가고, 입법부가 거부하면 정부가 국민투표에 붙여야 할 수 있다.
+   quote: In an indirect initiative, the proposed measure is first referred to the legislature, and then if the proposed law is rejected by the legislature, the government may be forced to put the proposition to a referendum.
+story2 [기계: 있음] https://en.wikipedia.org/wiki/Popular_initiative
+   text: 핀란드는 6개월 안에 5만 명이 서명하면 의회로 넘겨진다.
+   quote: If an initiative is able to attract the signatures of a total of 50,000 citizens within six months, it is forwarded to the Finnish Parliament for consideration; otherwise, it will lapse.
+story3 [기계: 있음(서식)] https://en.wikipedia.org/wiki/Popular_initiative
+   text: 폴란드는 투표권 있는 시민 10만 명 이상이 하원에 입법 발안을 낼 수 있다.
+   quote: The paragraph gives legislative initiative to any group of at least 100,000 citizens with voting rights to the Sejm, the lower house of Polish parliament.
+hintIdea [기계: 있음(서식)] https://en.wikipedia.org/wiki/Popular_initiative
+   text: 기준은 나라마다 다르지만 대개 등록 유권자의 서명이 일정 수 이상이어야 한다(엉터리 안건이 쏟아지는 것을 막으려는 문턱)
+   quote: The hurdles the petition has to meet vary between countries, typically a certain number of signatures by registered voters, to prevent a flood of frivolous measures on the ballot.
+care: 특정 나라의 지금 다투는 발안 안건은 쓰지 않는다(제도만). 한국어 위키 문서가 열리지 않아 영어 문서만.
+hintRisk: true (힌트가 정답 글자 조각을 가질 위험 표시 — 정답 낱말 하나하나와 힌트를 견줄 것)
+dictAlso: null · spelling: dict · 한국어 위키 문서를 못 열어 표기 확인 못 함(국민발안 · 국민발의 · 시민발안으로도 쓰임).
+
+### n15066  (묶음 513 · 목표 등급 5)
+정답: 이성의 간지  (인정 답: 이성의 계략 / 이성의 교지 / List der Vernunft / cunning of reason)
+질문: 사람들이 자신도 모르는 사이 더 큰 역사적 목적을 이루는 도구가 된다는 헤겔의 역사철학 개념은 무엇일까요?
+힌트: 헤겔의 《역사철학강의》에 나오는 개념입니다.
+해설: 이성의 간지는 인간의 해방을 향한 역사의 과정에 희생이 생기는 이유도 보여 줍니다. 헤겔이 설명한 과정에서 희생되는 것은 개인만이 아니라 민족이기도 합니다.
+gpt 가 쓴 재료칸(used): core, story1, story3
+-- 재료 (core · story · hintIdea) — quote 가 판정 근거이고, [기계] 는 이 창이 주소를 열어 quote 가 페이지에 있는지 기계로 대조한 결과 --
+core [기계: 있음(서식)] https://ko.wikipedia.org/wiki/이성의_간지
+   text: 헤겔이 말한, 인간이 제 욕심대로 움직이는 줄 알지만 사실은 이성이 자기 목적을 이루는 수단이 된다는 역사 개념
+   quote: 이성의 간지(독일어: List der Vernunft, 理性奸智)는 헤겔의 저서 《역사철학강의》에서 등장하는 개념으로, 이성(vernunft)이 자기의 목적을 실현하는 과정, 그 방법을 일컫는다.
+story1 [기계: 있음] https://en.wikipedia.org/wiki/Cunning_of_reason
+   text: 개인들은 자기 명예나 출세를 좇으며 자유롭게 행동한다고 믿지만 실제로는 객관적 역사 이성의 도구로 쓰인다.
+   quote: The cunning of reason is thus usually referred to when individuals are unaware that they are instruments of these higher purposes and are being appropriated by history, which makes use of them.
+story2 [기계: 있음] https://en.wikipedia.org/wiki/Cunning_of_reason
+   text: 마르크스는 헤겔의 변증법을 역사의 원리로 받아들이되 세계정신이라는 신비로운 생각은 걷어내고 사회 · 물질 조건을 강조했다.
+   quote: Roughly speaking, Marx adopted Hegel's dialectic as a principle of history, but freed it from the mystical idea of a world spirit and emphasized social and material conditions.
+story3 [기계: 있음] https://en.wikipedia.org/wiki/Cunning_of_reason
+   text: 이 개념은 이성이 개인의 열정을 부려 목적을 이룬다는 뜻이라 개인이 희생된다는 비판을 받았다.
+   quote: In the course of history, peoples and individuals are sacrificed to this goal of human liberation, and this sacrifice expresses the cunning of reason.
+hintIdea [기계: 있음] https://en.wikipedia.org/wiki/Cunning_of_reason
+   text: 개인은 스스로 이해하지 못하는 더 높은 필연을 위해 행동한다
+   quote: Individuals act in the service of a higher necessity that they themselves do not understand, thus establishing the absolute right, true morality.
+care: 위키 문장은 번역투가 많아 해설은 풀어 쓴다.
+hintRisk: true (힌트가 정답 글자 조각을 가질 위험 표시 — 정답 낱말 하나하나와 힌트를 견줄 것)
+dictAlso: ["이성의 교지"] · spelling: wiki · 한국어 위키 표제어는 이성의 간지(이성의 계략으로도 번역).
+
+### n15067  (묶음 513 · 목표 등급 5)
+정답: 몰리뉴 문제  (인정 답: 몰리눅스 문제 / 몰리노 문제 / 몰리뇌 문제 / Molyneux's problem / Molyneux's question)
+질문: 앞을 보지 못하던 사람이 시력을 얻자마자 손으로 익힌 물체를 눈으로 알아볼 수 있는지 묻는 사고실험은 무엇일까요?
+힌트: 존 로크가 1689년 《인간 오성론》에서 이 사고실험을 다뤘습니다.
+해설: 몰리뉴 문제와 비슷한 물음은 12세기 이븐 투파일의 철학 소설에도 나옵니다. 실제로 시력을 얻은 사람들을 조사했더니 물체를 눈으로 구별하는 능력은 손으로 구별하는 능력에 가까웠지만, 눈으로 본 물체와 손으로 만진 물체를 곧바로 연결하지는 못했습니다.
+gpt 가 쓴 재료칸(used): core, story1, story2, story3
+-- 재료 (core · story · hintIdea) — quote 가 판정 근거이고, [기계] 는 이 창이 주소를 열어 quote 가 페이지에 있는지 기계로 대조한 결과 --
+core [기계: 거의] https://en.wikipedia.org/wiki/Molyneux's_problem
+   text: 날 때부터 앞을 못 보다가 처음 눈을 뜬 사람이, 손으로만 알던 공과 정육면체를 눈으로 구별할 수 있느냐를 묻는 사고 실험
+   quote: Molyneux's problem is a thought experiment in philosophy concerning immediate recovery from blindness.
+story1 [기계: 있음(서식)] https://en.wikipedia.org/wiki/Molyneux's_problem
+   text: 윌리엄 몰리뉴가 로크에게 편지로 물었고, 로크가 《인간 오성론》(1689)에 실어 유명해졌다.
+   quote: It was first formulated by William Molyneux, and notably referenced in John Locke's An Essay Concerning Human Understanding (1689).
+story2 [기계: 있음(서식)] https://en.wikipedia.org/wiki/Molyneux's_problem
+   text: 12세기 이븐 투파일은 소설에서 비슷한 문제를 다루며 색깔을 두고 반대 답을 냈다.
+   quote: A similar problem was also addressed earlier in the 12th century by Ibn Tufail (Abubacer), in his philosophical novel, Hayy ibn Yaqdhan (Philosophus Autodidactus).
+story3 [기계: 있음] https://en.wikipedia.org/wiki/Molyneux's_problem
+   text: 2000년대 인도의 개안 수술 실험에서 눈을 뜬 사람들은 눈으로 보는 모양과 손으로 만지는 모양을 곧바로 이어 붙이지 못했다.
+   quote: Although after restoration of sight, the subjects could distinguish between objects visually almost as effectively as they would do by touch alone, they were unable to form the connection between an object perceived using the two different senses.
+hintIdea [기계: 있음(서식)] https://en.wikipedia.org/wiki/Molyneux's_problem
+   text: 버클리는 촉각의 세계와 시각의 세계 사이에 필연적 연결은 없고 경험으로만 이어진다고 결론지었다
+   quote: In 1709, in §95 of An Essay Towards a New Theory of Vision, George Berkeley also concluded that there was no necessary connection between a tactile world and a sight world—that a connection between them could be established only on the basis of experience.
+care: 정답 표기(몰리뉴/몰리눅스)는 한국어 문서 확인 필요. 정답에 사람 이름이 들어가지만 개념(사고 실험) 이름.
+hintRisk: true (힌트가 정답 글자 조각을 가질 위험 표시 — 정답 낱말 하나하나와 힌트를 견줄 것)
+dictAlso: null · spelling: wiki · 한국어 위키 문서를 못 열어 표기 확인 못 함(몰리뉴 문제 · 몰리눅스 문제로 쓰임).
+
+### n15068  (묶음 513 · 목표 등급 5)
+정답: 시계공 유추  (인정 답: 시계공 비유 / 시계공 논증 / 시계공 논쟁 / watchmaker analogy / watchmaker argument)
+질문: 윌리엄 페일리가 1802년 《자연신학》에서 복잡하게 설계된 물건에 만든 이가 있듯 자연에도 설계자가 있다고 주장한 논리는 무엇일까요?
+힌트: 진화생물학자 리처드 도킨스도 진화가 작동하는 방식을 설명한 1986년 책에서 이 주장을 다뤘습니다.
+해설: 시계공 유추는 자연의 복잡한 모습과 생물이 환경에 맞는 모습을 설계의 결과로 설명합니다. 찰스 다윈은 1859년에 자연선택으로 복잡성과 적응이 생길 수 있다는 다른 설명을 내놓았습니다.
+gpt 가 쓴 재료칸(used): core, story1, story3, hintIdea
+-- 재료 (core · story · hintIdea) — quote 가 판정 근거이고, [기계] 는 이 창이 주소를 열어 quote 가 페이지에 있는지 기계로 대조한 결과 --
+core [기계: 있음(서식)] https://ko.wikipedia.org/wiki/시계공_유추
+   text: 시계에 만든 사람이 있듯 자연에도 설계자가 있다고 보는 목적론적 논증
+   quote: 시계공 유추(watchmaker analogy or watchmaker argument) 또는 시계공 논쟁은 "하나의 설계는 한 설계자를 의미한다"라는 유추방식을 주장하는 목적론적 논증이다.
+story1 [기계: 있음(서식)] https://en.wikipedia.org/wiki/Watchmaker_analogy
+   text: 이 비유는 1802년 윌리엄 페일리가 《자연신학》에서 제시했다.
+   quote: The watchmaker analogy was given by William Paley in his 1802 book Natural Theology or Evidences of the Existence and Attributes of the Deity.
+story2 [기계: 있음(서식)] https://en.wikipedia.org/wiki/Watchmaker_analogy
+   text: 흄은 페일리가 책을 내기 전에 이미 시계 비유를 철학적으로 비판했고 자연선택의 개념을 어느 정도 예견했다.
+   quote: Before Paley published his book, David Hume (1711–1776) had already put forward a number of philosophical criticisms of the watch analogy, and to some extent anticipated the concept of natural selection.
+story3 [기계: 있음(서식)] https://en.wikipedia.org/wiki/Watchmaker_analogy
+   text: 도킨스는 1986년 책 《눈먼 시계공》에서 이 비유를 끌어와 진화의 작동 방식을 설명했다.
+   quote: Evolutionary biologist Richard Dawkins referred to the analogy in his 1986 book The Blind Watchmaker when explaining the mechanism of evolution.
+hintIdea [기계: 있음(서식)] https://en.wikipedia.org/wiki/Watchmaker_analogy
+   text: 1859년 다윈의 자연선택 책이 복잡성과 적응에 대한 다른 설명을 내놓았다
+   quote: The 1859 publication of Charles Darwin's book on natural selection put forward an alternative explanation to the watchmaker analogy, for complexity and adaptation.
+care: 창조론 · 지적설계 논쟁의 편을 들지 않고 논증이 무엇인지만. 힌트 인용문에 정답 말이 들어 있으니 힌트 글에서는 빼고 쓴다.
+hintRisk: true (힌트가 정답 글자 조각을 가질 위험 표시 — 정답 낱말 하나하나와 힌트를 견줄 것)
+dictAlso: null · spelling: wiki · 한국어 위키 표제어는 시계공 유추(시계공 비유 · 논증으로도 불림).
+
+### n15069  (묶음 513 · 목표 등급 5)
+정답: 기회원인론  (인정 답: 기회 원인론 / 우인론 / occasionalism)
+질문: 피조물끼리는 서로에게 직접 영향을 주지 못하며 사건을 일으키는 것은 신의 개입이라고 보는 철학 이론은 무엇일까요?
+힌트: 정신과 물질은 본질이 너무 달라 서로에게 영향을 줄 수 없다는 생각이 배경 가운데 하나입니다.
+해설: 기회원인론이 즐겨 드는 예는 불과 솜입니다. 불에 솜을 대면 솜이 타지만, 이 이론에 따르면 솜을 태우는 것은 불의 열이 아니라 그 순간 신이 직접 일으키는 작용입니다.
+gpt 가 쓴 재료칸(used): core, hintIdea, story1
+-- 재료 (core · story · hintIdea) — quote 가 판정 근거이고, [기계] 는 이 창이 주소를 열어 quote 가 페이지에 있는지 기계로 대조한 결과 --
+core [기계: 있음(서식)] https://ko.wikipedia.org/wiki/기회_원인론
+   text: 물질은 사건의 진짜 원인이 될 수 없고 모든 일은 신이 직접 일으킨다고 보는 인과 이론
+   quote: 기회 원인론(機會原因論) 또는 우인론(偶因論)은 창조된 물질은 사건의 작용인(作用因)이 될 수 없다고 주장하는 인과관계에 관한 이론이다.
+story1 [기계: 있음(서식)] https://en.wikipedia.org/wiki/Occasionalism
+   text: 이슬람 신학자 알가잘리의 예: 불과 솜이 닿으면 솜이 타는 것은 불의 열 때문이 아니라 신이 직접 개입해서다.
+   quote: In his famous example, when fire and cotton are placed in contact, the cotton is burned not because of the heat of the fire, but through God's direct intervention, a claim which he defended using logic.
+story2 [기계: 있음] https://en.wikipedia.org/wiki/Occasionalism
+   text: 흄도 사건들 사이에 필연적 연결이 없다는 데는 동의했지만, 그 자리를 신으로 채우는 데서는 멈췄다.
+   quote: Hume, however, stopped short when it came to the positive side of the theory, where God was called upon to replace such connections, complaining that "Our line is too short to fathom such immense abysses."
+story3 [기계: 있음] https://en.wikipedia.org/wiki/Occasionalism
+   text: 라이프니츠는 서로 다른 실체 사이에 작용인이 없다는 데 동의했으나, 인과의 환상은 예정조화에서 나온다고 보았다.
+   quote: The illusion of transient efficient causation, for Leibniz, arose out of the pre-established harmony between the alterations produced immanently within different substances.
+hintIdea [기계: 있음] https://en.wikipedia.org/wiki/Occasionalism
+   text: 정신과 물질은 본질이 너무 달라 서로 영향을 줄 수 없다는 이원론적 믿음이 이 이론의 동기 가운데 하나다
+   quote: One of the motivations for the theory is the dualist belief that mind and matter are so utterly different in their essences that one cannot affect the other.
+care: 위키 한국어 문서는 "기회 이원론"이라는 표현을 쓰므로 그 줄은 쓰지 않았다.
+dictAlso: null · spelling: dict · 한국어 위키 표제어는 기회 원인론(띄어쓰기 있음) · 우인론으로도 불림.
+
+### n15081  (묶음 514 · 목표 등급 5)
+정답: 인두제  (인정 답: 인두 방식 / capitation / capitation payment)
+질문: 등록 환자가 진료를 받았는지와 상관없이 의료기관에 환자별로 일정 기간의 진료비를 지급하는 방식은 무엇일까요?
+힌트: 예상되는 의료 이용량을 바탕으로 나이나 건강 상태에 따라 지급액을 달리하기도 합니다.
+해설: 인두제에서는 병을 치료하는 것보다 예방하는 편이 의료기관에 재정적으로 유리할 수 있습니다. 반면 환자의 건강 상태를 고려하지 않고 같은 금액을 지급하면 비용이 많이 드는 환자를 피할 유인도 생깁니다.
+gpt 가 쓴 재료칸(used): core, hintIdea, story1, story2
+-- 재료 (core · story · hintIdea) — quote 가 판정 근거이고, [기계] 는 이 창이 주소를 열어 quote 가 페이지에 있는지 기계로 대조한 결과 --
+core [기계: 있음] https://en.wikipedia.org/wiki/Capitation_(healthcare)
+   text: 진료를 했든 안 했든 맡은 사람 수만큼 정해진 금액을 기간마다 의료 제공자에게 주는 지급 방식
+   quote: It pays a set amount for each enrolled person assigned to them, per period of time, whether or not that person seeks care.
+story1 [기계: 있음] https://en.wikipedia.org/wiki/Capitation_(healthcare)
+   text: 환자 증상의 무거움과 관계없이 한 사람당 같은 금액을 주므로, 돈이 많이 드는 환자를 피할 유인이 생긴다.
+   quote: Pure capitation pays a set fee per patient, regardless of their degree of infirmity, giving physicians an incentive to avoid the most costly patients.
+story2 [기계: 있음(서식)] https://en.wikipedia.org/wiki/Capitation_(healthcare)
+   text: 병을 고치는 것보다 막는 쪽이 이익이라 예방 진료에 힘쓰게 된다.
+   quote: Providers who work under such plans focus on preventive health care, as there is a greater financial reward in the prevention of illness than in the treatment of the ill.
+story3 [기계: 있음(서식)] https://en.wikipedia.org/wiki/Capitation_(healthcare)
+   text: 영국에서는 1977~1989년 자원배분작업반이 연령 · 성별로 조정한 인구에 사망비를 곁들인 공식으로 재원을 나눴다.
+   quote: The Resource Allocation Working Party devised a formula which operated from 1977 to 1989, based on population adjusted for age and sex, weighted for morbidity by standardized mortality ratio.
+hintIdea [기계: 있음] https://en.wikipedia.org/wiki/Capitation_(healthcare)
+   text: 지급액은 그 환자가 평균적으로 쓸 것으로 예상되는 의료 이용량에 맞추며 보통 나이 · 건강 상태에 따라 달라진다.
+   quote: The amount of remuneration is based on the average expected health care utilization of that patient, with payment for patients generally varying by age and health status.
+care: 한국 제도의 현황(행위별수가제 중심)은 재료에 없음. 질문은 개념(지급 방식)만.
+hintRisk: true (힌트가 정답 글자 조각을 가질 위험 표시 — 정답 낱말 하나하나와 힌트를 견줄 것)
+dictAlso: null · spelling: wiki · capitation 의 한국어 표기는 인두제(人頭制)가 통용.
+
+### n15082  (묶음 514 · 목표 등급 5)
+정답: 근로장려세제  (인정 답: 근로장려금 / EITC / earned income tax credit / 근로소득세액공제)
+질문: 미국에서 일해서 버는 소득이 낮거나 중간 수준인 가구에 세금을 깎아 주고 경우에 따라 환급도 해 주는 제도는 무엇일까요?
+힌트: 미국의 빈곤율을 비롯한 대다수 소득 지표는 이 혜택을 소득에 넣어 계산하지 않습니다.
+해설: 근로장려세제는 미국에서 1975년 조세감면법의 일부로 법제화됐습니다. 미국은 이 제도를 빈곤을 줄이는 데 쓰면서 일을 시작하고 이어갈 수 있도록 돕는 데에도 활용합니다.
+gpt 가 쓴 재료칸(used): core, hintIdea, story1, story3
+-- 재료 (core · story · hintIdea) — quote 가 판정 근거이고, [기계] 는 이 창이 주소를 열어 quote 가 페이지에 있는지 기계로 대조한 결과 --
+core [기계: 있음(서식)] https://en.wikipedia.org/wiki/Earned_income_tax_credit
+   text: 일하는 저소득 · 중간소득 개인과 부부(특히 자녀가 있는 경우)에게 환급해 주는 세액공제 제도(미국 연방)
+   quote: The United States federal earned income tax credit or earned income credit (EITC or EIC) is a refundable tax credit for low- to moderate-income working individuals and couples, particularly those with children.
+story1 [기계: 있음(서식)] https://en.wikipedia.org/wiki/Earned_income_tax_credit
+   text: 러셀 롱이 제안하고 1975년 감세법의 일부로 포드 대통령이 서명해 시작되었다.
+   quote: Proposed by Russell Long and signed into law by President Gerald Ford as part of the Tax Reduction Act of 1975, the EITC provides an income tax credit to certain individuals.
+story2 [기계: 있음(서식)] https://en.wikipedia.org/wiki/Earned_income_tax_credit
+   text: 앞서 1969년 닉슨이 음의 소득세 꼴의 최저소득 보장을 담은 가족지원안을 냈으나 상원에서 통과되지 못했다.
+   quote: In 1969, Richard Nixon proposed the Family Assistance Plan, which included a guaranteed minimum income in the form of a negative income tax.
+story3 [기계: 거의] https://en.wikipedia.org/wiki/Earned_income_tax_credit
+   text: 미국의 가장 큰 빈곤 대책 가운데 하나이며 주로 "일하기를 북돋고 돕는" 데 쓰인다.
+   quote: Today, the EITC is one of the largest anti-poverty tools in the United States, and is mainly used to "promote and support work".
+hintIdea [기계: 있음] https://en.wikipedia.org/wiki/Earned_income_tax_credit
+   text: 빈곤율을 비롯한 대부분의 소득 지표는 이 공제를 셈에 넣지 않는다.
+   quote: Most income measures, including the poverty rate, do not account for the credit.
+care: 미국 제도가 근거. 한국의 근로장려금은 이 재료에 출처가 없음 — 질문은 개념 · 미국 기원만. 금액 · 요율 없음.
+hintRisk: true (힌트가 정답 글자 조각을 가질 위험 표시 — 정답 낱말 하나하나와 힌트를 견줄 것)
+dictAlso: null · spelling: wiki · 한국 용어는 근로장려세제(제도) · 근로장려금(지급액) 둘 다 쓰임.
+
+### n15083  (묶음 514 · 목표 등급 5)
+정답: 사전의료지시서  (인정 답: 사전의료의향서 / 리빙 윌 / 사전연명의료의향서 / living will / advance directive)
+질문: 질병 등으로 스스로 판단할 수 없게 됐을 때 어떤 치료를 받을지 미리 적어 두는 문서는 무엇일까요?
+힌트: 미국에서는 1991년부터 의료기관이 주법에 따라 환자가 이 문서를 작성할 권리가 있음을 안내해야 했습니다.
+해설: 사전의료지시서는 미국 일리노이주의 변호사 루이스 쿠트너가 1967년 연설에서 처음 제안했습니다. 본인이 살아 있지만 결정을 내릴 수 없을 때 쓰도록 만든 문서라서 ‘살아 있을 때 쓰는 유언’이라는 뜻의 이름도 붙었습니다.
+gpt 가 쓴 재료칸(used): core, hintIdea, story1, story2
+-- 재료 (core · story · hintIdea) — quote 가 판정 근거이고, [기계] 는 이 창이 주소를 열어 quote 가 페이지에 있는지 기계로 대조한 결과 --
+core [기계: 있음(서식)] https://en.wikipedia.org/wiki/Advance_healthcare_directive
+   text: 병 · 장애로 스스로 결정할 수 없게 될 때 어떤 의료를 해 달라고 미리 적어 두는 문서
+   quote: An advance healthcare directive, also known as living will, personal directive, advance directive, medical directive or advance decision, is a document in which a person specifies what actions should be taken for their health if they are no longer able to make decisions for themselves because of illness or incapacity.
+story1 [기계: 거의] https://en.wikipedia.org/wiki/Advance_healthcare_directive
+   text: 일리노이 변호사 루이스 커트너가 1967년 안락사협회 연설에서 처음 제안했고 1969년 법학 저널에 실렸다.
+   quote: It was first proposed by an Illinois attorney, Luis Kutner, in a speech to the Euthanasia Society of America in 1967 and published in a law journal in 1969.
+story2 [기계: 있음] https://en.wikipedia.org/wiki/Advance_healthcare_directive
+   text: 죽은 뒤가 아니라 살아 있으나 결정할 수 없을 때 쓰는 "유언"이라 "살아 있는 유언(living will)"이라 불렸다.
+   quote: Because this form of "will" was to be used while an individual was still alive (but no longer able to make decisions), it was dubbed the "living will".
+story3 [기계: 있음(서식)] https://en.wikipedia.org/wiki/Advance_healthcare_directive
+   text: 치료 지시 말고 대리인에게 결정을 맡기는 형태도 있다.
+   quote: Another form is a specific type of power of attorney or health care proxy, in which the person authorizes someone (an agent) to make decisions on their behalf when they are incapacitated.
+hintIdea [기계: 거의] https://en.wikipedia.org/wiki/Advance_healthcare_directive
+   text: 미국은 1991년 환자자기결정법으로 병원 · 요양원이 환자에게 이 권리를 알리도록 했다.
+   quote: The U.S. Patient Self-Determination Act (PSDA) went into effect in December 1991 and required healthcare providers (primarily hospitals, nursing homes, and home health agencies) to give patients information about their rights to make advance directives under state law.
+care: 한국의 사전연명의료의향서(연명의료결정법)는 이 재료에 출처가 없음 — 개념 · 기원만. 존엄사 논쟁 쪽으로 가지 않는다.
+hintRisk: true (힌트가 정답 글자 조각을 가질 위험 표시 — 정답 낱말 하나하나와 힌트를 견줄 것)
+dictAlso: null · spelling: wiki · 한국어로 사전의료지시서 · 사전의료의향서가 함께 쓰임.
+
