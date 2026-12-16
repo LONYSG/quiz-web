@@ -1,0 +1,175 @@
+===========================================
+ROUND: G153
+DATE: 2026-12-16
+TASK: 노래 후속 — ① G147 이 못 실은 292곡 다시 보기 ② 제이팝(결과-20) · 팝(결과-21) 후보 싣기
+STATUS: 완료 — 새 곡 134(① 75 · 제이팝 20 · 팝 39) · 실 노래 활성 2,309 → 2,443 · dev 같음
+===========================================
+■ 중간에 G154(새 카드 30차 · 고침-27 싣기)를 먼저 끝냄(설계 12-16 21:35 지시) — 굴 · 백업은 한 번에 한 일만
+■ iTunes: 공개 API 만 · 3초 간격 · 캐시 data/pipeline/audit/g153-raw/itunes/(앞 창이 받은 588개는 다시 받지 않음) · 호출 redo 190 · jp 87 · pop 85 · 403/429 없음
+■ 백업: /var/backups/quizdojang/quizweb-20261216-2156-g153.dump
+
+━━ ① 못 실은 곡 292곡(weak 64 · 없음 228) 다시 보기 ━━
+- 기계 strong 94 → GEN 이 94곡 전부 제목 · 가수 · 해 · 앨범을 눈으로 봄 → 뺌 26 · 이미 있음 4 → 64
+- 이어 weak · 없음 198곡 가운데 제목이 거의 같은 35곡을 눈으로 봄 → 같은 가수 · 같은 곡 · 원곡 판이 분명한 13곡을 손으로 옮김(새 검색 없음 · 받아 둔 결과 + 미리듣기 HEAD) → 2곡은 이미 있는 곡(내 사람 = song-0009 · 주문-MIROTIC = song-2192) → 11
+- 살린 수 75 = ⓐ 한글 제목 곡이 US 에 영어 제목으로만 → KR 로 맞춤 46(KR 가수 곡 목록 32 · US 영어 제목 → KR 한글 제목 14) · ⓑ 표기 차이(악센트 · feat · 한영 병기) 18 · GEN 손 대조 11
+- 끝내 못 실은 217: weak 131 · 없음 54 · 이미 있음 6 · GEN 뺌 26
+  · GEN 뺌 26 까닭: 다른 곡 · 다른 가수 · 다른 가수 조합 판 5(나쁜 남자 → 박화요비 'Bad boy' · Shine → 슈가볼 · 너를 보내고 Ⅱ · 사랑...후에 신혜성 & 옥주현 · When We Disco 듀엣 판) · 다시 녹음 · 다시 낸 판 3(연애소설(2021) · 키 작은 꼬마 이야기 2026 · 슬프도록 아름다운 2002) · 연주곡 2(살기 위해서 'Intrumental' — 철자 틀린 표기라 거름 낱말을 빠져나감 · 희재 Violin) · 이미 있는 곡의 다른 판 2(먼지가 되어 · 비의 랩소디) · 긴가민가(모음집 · 기념 앨범 · 다시 녹음인지 모름) 13 · 1980년대 곡 1(가시나무 1988) — 장별 까닭 data/pipeline/audit/g153-hand.json
+  · weak · 없음 가운데 원곡 판 없음(라이브 · 노래방 · 리믹스 · 커버 판뿐)이 가까운 후보인 곡 15줄 이상(노래방 'Originally Performed By' 판 8 · 라이브 · 리믹스) · 나머지는 iTunes 에 그 곡이 안 보이거나 제목 대응이 안 됨
+  · 표: data/pipeline/audit/g153-weak.json(sets.redo · jp · pop — 가까운 후보와 함께)
+- 살린 곡(전부):
+  song-2415 · Crazy In Love — Beyonce · 2003 · Dangerously in Love · ⓑ US 표기 차이(악센트 · feat · 병기)
+  song-2416 · 우린 제법 잘 어울려요 — 성시경 · 2002 · Melodie D’ Amour · ⓐ KR 가수 곡 목록
+  song-2417 · 유리창엔 비 — 햇빛촌 · 1990 · The Sunshine Village1. (햇빛촌1집) · ⓐ US 영어 제목 → KR 한글 제목
+  song-2418 · 지킬 수 없는 약속 — 신승훈 · 1993 · Shin Seung Hun The Best Of Remastered 2024 · ⓐ US 영어 제목 → KR 한글 제목
+  song-2419 · 미절 — 쿨 · 1999 · Cool 4.5 · ⓑ US 표기 차이(악센트 · feat · 병기)
+  song-2420 · Irreplaceable — Beyonce · 2006 · B'DAY (20th ANNIVERSARY DELUXE EDITION) · ⓑ US 표기 차이(악센트 · feat · 병기)
+  song-2421 · Check On It — Beyonce · 2005 · Check On It (feat. Bun B & Slim Thug) - EP · ⓑ US 표기 차이(악센트 · feat · 병기)
+  song-2422 · Single Ladies — Beyonce · 2008 · I AM...SASHA FIERCE (Deluxe Version) · ⓑ US 표기 차이(악센트 · feat · 병기)
+  song-2423 · 귀천도애 — 김민종 · 1996 · 김민종 3집 "귀천도애" · ⓐ KR 가수 곡 목록
+  song-2424 · 그리워 그리워 — 노을 · 2011 · 그리움 Longing - EP · ⓑ US 표기 차이(악센트 · feat · 병기)
+  song-2425 · 그녀가 웃잖아.... — 김형중 · 2004 · Kim Hyung Joong Vol. 2 · ⓐ KR 가수 곡 목록
+  song-2426 · 수취인 불명 — 프리스타일 · 2007 · 수취인불명 · ⓐ KR 가수 곡 목록
+  song-2427 · One More Time — 쥬얼리 · 2008 · Kitchi Island · ⓐ KR 가수 곡 목록
+  song-2428 · 체념 — 빅마마 · 2003 · Like The Bible · ⓑ US 표기 차이(악센트 · feat · 병기)
+  song-2429 · It's Raining — 비 · 2004 · It's Raining · ⓐ KR 가수 곡 목록
+  song-2430 · Puss — 지민, 아이언 · 2015 · 언프리티 랩스타 컴필레이션 · ⓐ KR 가수 곡 목록
+  song-2431 · 인사 — 범진 · 2021 · A Letter - Single · ⓐ US 영어 제목 → KR 한글 제목
+  song-2432 · 안부 — 별 · 2005 · Star · ⓑ US 표기 차이(악센트 · feat · 병기)
+  song-2433 · 어머님이 누구니 — 박진영 · 2015 · 24/34 - Single · ⓐ KR 가수 곡 목록
+  song-2434 · Oh Yeah — GD&TOP · 2011 · BIGBANG (Special Edition) · ⓑ US 표기 차이(악센트 · feat · 병기)
+  song-2435 · 슬픈 혼잣말 — 임창정 · 2002 · 구집(鳩集): C.J.2002 · ⓐ KR 가수 곡 목록
+  song-2436 · 흩어져 — 먼데이 키즈 · 2007 · New Sentimental - Single · ⓑ US 표기 차이(악센트 · feat · 병기)
+  song-2437 · 믿을진 모르겠지만… — 김진표 · 2001 · Remastering All About JP · ⓐ US 영어 제목 → KR 한글 제목
+  song-2438 · High High — GD&TOP · 2011 · GD&TOP · ⓑ US 표기 차이(악센트 · feat · 병기)
+  song-2439 · 안아줘 — 정준일 · 2011 · Lo9ve3r4s · ⓐ US 영어 제목 → KR 한글 제목
+  song-2440 · 거부 — 빅마마 · 2003 · Like The Bible · ⓑ US 표기 차이(악센트 · feat · 병기)
+  song-2441 · puzzle — C JAMM, BewhY · 2016 · Puzzle - Single · ⓐ KR 가수 곡 목록
+  song-2442 · 봄날 — 아이 · 2001 · 봄날 (Original Soundtrack) · ⓐ US 영어 제목 → KR 한글 제목
+  song-2443 · 비와 당신 — 럼블피쉬 · 2008 · Memory For You · ⓐ KR 가수 곡 목록
+  song-2444 · 넋두리 — 닐로 · 2016 · 넋두리 - Single · ⓐ KR 가수 곡 목록
+  song-2445 · 추억속의 재회 — 엠씨더맥스 · 2005 · Memory Traveler · ⓐ KR 가수 곡 목록
+  song-2446 · 난 남자다 — 김장훈 · 2000 · Innocence · ⓐ KR 가수 곡 목록
+  song-2447 · 축복 — 강성훈 · 2001 · 비상 (飛翔) · ⓐ KR 가수 곡 목록
+  song-2448 · 아낌없이 주는 나무 — 문희준 · 2002 · Messiah - The 2nd Album · ⓐ US 영어 제목 → KR 한글 제목
+  song-2449 · Lie — 가비엔제이 · 2008 · The Beginning · ⓐ KR 가수 곡 목록
+  song-2450 · 너뿐이야 — 박진영 · 2012 · Spring - 새로운 사랑에게 보내는 다섯곡의 노래 - EP · ⓐ KR 가수 곡 목록
+  song-2451 · 난 사랑에 빠졌죠 — 박지윤 · 2002 · MAN · ⓑ US 표기 차이(악센트 · feat · 병기)
+  song-2452 · 그 입술을 막아본다 — 에이트 · 2011 · 8eight - EP · ⓐ US 영어 제목 → KR 한글 제목
+  song-2453 · 바람이 불었으면 좋겠어 — 길구봉구 · 2013 · I Hope It's Breeze - Single · ⓐ US 영어 제목 → KR 한글 제목
+  song-2454 · Shut Up — 언니쓰 · 2016 · Shut Up (feat. 유희열) [From "언니들의 슬램덩크"] - Single · ⓐ KR 가수 곡 목록
+  song-2455 · I'm Coming — 비 · 2006 · Rain's World (Special Edition) · ⓐ KR 가수 곡 목록
+  song-2456 · 대낮에 한 이별 — 박진영 · 2007 · Back to Stage · ⓐ KR 가수 곡 목록
+  song-2457 · DUMB DUMB — 전소미 · 2021 · XOXO · ⓐ KR 가수 곡 목록
+  song-2458 · 혼잣말 — 김장훈 · 2000 · One Plus One · ⓐ KR 가수 곡 목록
+  song-2459 · 오렌지 — 서태지 · 2000 · Seotaiji VI · ⓐ US 영어 제목 → KR 한글 제목
+  song-2460 · 안녕이란 말 대신 — 비 · 2002 · N001 · ⓐ KR 가수 곡 목록
+  song-2461 · 스물다섯, 스물하나 — 자우림 · 2013 · Goodbye, grief. · ⓑ US 표기 차이(악센트 · feat · 병기)
+  song-2462 · Let Me Dance — 렉시 · 2003 · Lexury · ⓑ US 표기 차이(악센트 · feat · 병기)
+  song-2463 · 헤어지러 가는 길 — 임정희 · 2010 · 진짜일 리 없어 - EP · ⓐ KR 가수 곡 목록
+  song-2464 · 첫사랑 — 백아 · 2018 · Amor - Single · ⓐ US 영어 제목 → KR 한글 제목
+  song-2465 · 넌 감동이었어 — 성시경 · 2002 · Melodie D’ Amour · ⓐ KR 가수 곡 목록
+  song-2466 · 그래도 사랑합니다 — 일 락 · 1999 · 그래도 사랑합니다 - EP · ⓐ US 영어 제목 → KR 한글 제목
+  song-2467 · 아퍼 — 기리보이 · 2019 · 100년제전문대학 · ⓐ KR 가수 곡 목록
+  song-2468 · 가까운 듯 먼 그대여 — 카더가든 · 2021 · Closely Far Away - Single · ⓐ US 영어 제목 → KR 한글 제목
+  song-2469 · 내게로 와 — 체리필터 · 2002 · Made In Korea? · ⓑ US 표기 차이(악센트 · feat · 병기)
+  song-2470 · 요즘것들 — 행주, 양홍원, Hash Swan, 킬라그램 · 2017 · 쇼미더머니 6 Episode 1 - EP · ⓐ KR 가수 곡 목록
+  song-2471 · Supa Dupa Diva — 달샤벳 · 2011 · Supa Dupa Diva - EP · ⓐ KR 가수 곡 목록
+  song-2472 · 이별이 온다 — 에이트 · 2010 · The Bridge - EP · ⓐ US 영어 제목 → KR 한글 제목
+  song-2473 · 부치지 못한 편지 — DJ DOC · 2010 · 풍류 · ⓐ KR 가수 곡 목록
+  song-2474 · 한사람을 위한 마음 — 럼블피쉬 · 2008 · Memory For You · ⓐ KR 가수 곡 목록
+  song-2475 · 사계 — 거북이 · 2001 · The Land of Turtles · ⓐ KR 가수 곡 목록
+  song-2476 · 먼지가 되어 — 정준영, 로이킴 · 2012 · 슈퍼스타K4 TOP12, Pt. 1 · ⓐ KR 가수 곡 목록
+  song-2477 · Man In Love — 인피니트 · 2013 · New Challenge · ⓑ US 표기 차이(악센트 · feat · 병기)
+  song-2478 · Eung Eung — 에이핑크 · 2019 · Percent - EP · ⓑ US 표기 차이(악센트 · feat · 병기)
+  song-2538 · Don't Let Me Get Me — Pink · 2001 · M!ssundaztood · GEN 손 대조
+  song-2539 · 친구 — 안재욱 · 2003 · Reds In Anjaewook 4 · GEN 손 대조
+  song-2540 · 봄이여 오라 — MC 스나이퍼 · 2007 · How Bad Do U Want It · GEN 손 대조
+  song-2541 · Untouchable — Big4 · 2005 · Big4 of Voices In My Dream - Single · GEN 손 대조
+  song-2542 · 기다릴게... — 타이푼 · 2007 · 기다릴게... - Single · GEN 손 대조
+  song-2543 · Supersonic — 프로미스나인 · 2024 · Supersonic - Single · GEN 손 대조
+  song-2544 · Fast Forward — 전소미 · 2023 · GAME PLAN - EP · GEN 손 대조
+  song-2545 · Ah-Choo — 러블리즈 · 2015 · Lovelyz8 · GEN 손 대조
+  song-2546 · 사랑에 미치면 — 임정희 · 2007 · Before I Go J-Lim · GEN 손 대조
+  song-2547 · 우리 처음 — 란 · 2007 · I Love You · GEN 손 대조
+  song-2548 · MOVIE — 비투비 · 2017 · Feel'eM - EP · GEN 손 대조
+━━ ② 제이팝 · 팝 후보 ━━
+- 제이팝(결과-20 · 22곡): 실음 20 · 못 실음 2 — 絶対に誰も(ZYYG · weak — iTunes 는 'ぜったいに 誰も' · 같은 곡으로 보이나 기계 대응 밖이라 두었다 · 설계가 넣으라면 한 줄) · Butter-Fly(와다 코지 — iTunes 판이 '劇場サイズ#1' 극장판 길이 · 모음집이라 뺌)
+- 팝(결과-21 · 48곡): 계획에서 뺀 5(1980년 앞 Queen 4곡 — 찬종 12-16 2번 · Sorry — 삭제필요.md) → 43 → 실음 39 · 못 실음 4 — How Far I'll Go(Reprise 판뿐) · Mr. Brightside(리믹스 판) · Remember Me(모음집 'ICON: Disney Villains' 판 · 해 2011) · Single Ladies(① 에서 실은 song 과 같은 trackId)
+  · 손 고침: Calm Down 가수 = Rema(iTunes 판이 Rema 솔로 원곡 · 셀레나 고메즈는 인정 가수 이름으로) · Price Tag 해 2011(iTunes 해 2010 은 영화 OST 판 날짜) · いつも何度でも 해 2001
+- ★ 한국 쪽 근거가 약하다고 결과-20 에 적힌 제이팝(지시대로 실음 — 지우는 것은 찬종): 群青 · きらり · 白日 · 青春コンプレックス · Again · Crossing Field · いつも何度でも
+- 실은 곡:
+  song-2479 · 新時代 (신시대) — 아도 · 2022 · jpop 애니 OST
+  song-2480 · 怪物 (괴물) — 요아소비 · 2021 · jpop 애니 OST
+  song-2481 · 群青 (군청) — 요아소비 · 2020 · jpop J-pop
+  song-2482 · 死ぬのがいいわ (시누노가 이이와) — 후지이 카제 · 2020 · jpop J-pop
+  song-2483 · きらり (키라리) — 후지이 카제 · 2021 · jpop J-pop
+  song-2484 · 打上花火 (우치아게 하나비) — 다오코 × 요네즈 켄시 · 2017 · jpop 애니 OST
+  song-2485 · 白日 (하쿠지츠) — 킹 누 · 2019 · jpop J-pop
+  song-2486 · 東京フラッシュ (도쿄 플래시) — 바운디 · 2019 · jpop J-pop
+  song-2487 · 紅蓮の弓矢 (구렌노 유미야) — 링크드 호라이즌 · 2013 · jpop 애니 OST
+  song-2488 · 第ゼロ感 (제로감) — 텐피트 · 2022 · jpop 애니 OST
+  song-2489 · LOVE ROCKETS (러브 로켓츠) — 더 버스데이 · 2022 · jpop 애니 OST
+  song-2490 · 愛にできることはまだあるかい (사랑이 할 수 있는 건 아직 있을까) — 래드윔프스 · 2019 · jpop 애니 OST
+  song-2491 · 青春コンプレックス (청춘 콤플렉스) — 결속밴드 · 2022 · jpop 애니 OST
+  song-2492 · Again (어게인) — 유이 · 2009 · jpop 애니 OST
+  song-2493 · Crossing Field (크로싱 필드) — 리사 · 2012 · jpop 애니 OST
+  song-2494 · 雪の華 (유키노 하나) — 나카시마 미카 · 2003 · jpop J-pop
+  song-2495 · 花 (하나) — 오렌지 레인지 · 2004 · jpop J-pop
+  song-2496 · いつも何度でも (언제나 몇 번이라도) — 키무라 유미 · 2001 · jpop 애니 OST
+  song-2497 · 好きだから。 (스키다카라) — 유이카 · 2021 · jpop J-pop
+  song-2498 · STAY TUNE (스테이 튠) — 서치모스 · 2016 · jpop J-pop
+  song-2499 · This Is Me (디스 이즈 미) — Keala Settle & The Greatest Showman Ensemble · 2017 · pop 팝
+  song-2500 · A Million Dreams (어 밀리언 드림스) — Ziv Zaifman, Hugh Jackman, Michelle Williams · 2017 · pop 팝
+  song-2501 · Rewrite the Stars (리라이트 더 스타즈) — Zac Efron, Zendaya · 2017 · pop 팝
+  song-2502 · We Don't Talk About Bruno (위 돈트 토크 어바웃 브루노) — Carolina Gaitán - La Gaita, Mauro Castillo, Adassa, Rhenzy Feliz, Diane Guerrero, Stephanie Beatriz & Encanto - Cast · 2021 · pop 팝
+  song-2503 · Another Day of Sun (어나더 데이 오브 선) — La La Land Cast · 2016 · pop 팝
+  song-2504 · Love Is an Open Door (러브 이즈 언 오픈 도어) — Kristen Bell, Santino Fontana · 2013 · pop 팝
+  song-2505 · Sunflower (선플라워) — Post Malone, Swae Lee · 2018 · pop 힙합
+  song-2506 · Shake It Off (셰이크 잇 오프) — Taylor Swift · 2014 · pop 팝
+  song-2507 · Someone You Loved (썸원 유 러브드) — Lewis Capaldi · 2018 · pop 팝
+  song-2508 · Watermelon Sugar (워터멜론 슈가) — Harry Styles · 2019 · pop 팝
+  song-2509 · As It Was (애즈 잇 워즈) — Harry Styles · 2022 · pop 팝
+  song-2510 · Flowers (플라워스) — Miley Cyrus · 2023 · pop 팝
+  song-2511 · Anti-Hero (안티 히어로) — Taylor Swift · 2022 · pop 팝
+  song-2512 · Calm Down (캄 다운) — Rema · 2022 · pop 댄스
+  song-2513 · Shut Up and Dance (셧 업 앤 댄스) — Walk the Moon · 2014 · pop 록
+  song-2514 · Can't Stop the Feeling! (캔트 스톱 더 필링) — Justin Timberlake · 2016 · pop 댄스
+  song-2515 · Viva la Vida (비바 라 비다) — Coldplay · 2008 · pop 록
+  song-2516 · Yellow (옐로우) — Coldplay · 2000 · pop 록
+  song-2517 · Fix You (픽스 유) — Coldplay · 2005 · pop 록
+  song-2518 · Pompeii (폼페이) — Bastille · 2013 · pop 록
+  song-2519 · Radioactive (라디오액티브) — Imagine Dragons · 2012 · pop 록
+  song-2520 · Wake Me Up (웨이크 미 업) — Avicii · 2013 · pop 댄스
+  song-2521 · Titanium (타이타늄) — David Guetta, Sia · 2011 · pop 댄스
+  song-2522 · Faded (페이디드) — Alan Walker · 2015 · pop 댄스
+  song-2523 · Lean On (린 온) — Major Lazer, DJ Snake, MØ · 2015 · pop 댄스
+  song-2524 · Firework (파이어워크) — Katy Perry · 2010 · pop 팝
+  song-2525 · Dark Horse (다크 호스) — Katy Perry, Juicy J · 2013 · pop 팝
+  song-2526 · When I Was Your Man (웬 아이 워즈 유어 맨) — Bruno Mars · 2012 · pop 팝
+  song-2527 · Just Give Me a Reason (저스트 기브 미 어 리즌) — P!nk, Nate Ruess · 2012 · pop 팝
+  song-2528 · Somebody That I Used to Know (섬바디 댓 아이 유스드 투 노) — Gotye, Kimbra · 2011 · pop 팝
+  song-2529 · Numb (넘) — Linkin Park · 2003 · pop 록
+  song-2530 · In the End (인 디 엔드) — Linkin Park · 2000 · pop 록
+  song-2531 · Complicated (컴플리케이티드) — Avril Lavigne · 2002 · pop 팝
+  song-2532 · Halo (헤일로) — Beyoncé · 2008 · pop R&B
+  song-2533 · Price Tag (프라이스 태그) — Jessie J, B.o.B · 2011 · pop 팝
+  song-2534 · Hey, Soul Sister (헤이 소울 시스터) — Train · 2009 · pop 팝
+  song-2535 · Don't Let Me Down (돈트 렛 미 다운) — The Chainsmokers, Daya · 2016 · pop 댄스
+  song-2536 · Wrecking Ball (렉킹 볼) — Miley Cyrus · 2013 · pop 팝
+  song-2537 · That's What I Like (댓츠 왓 아이 라이크) — Bruno Mars · 2016 · pop R&B
+━━ 검사 → 싣기 ━━
+- g061-song 위반 0 · vitest minigame-song 10/10
+- minigame-load.mjs = origin/main 과 같은 판 · --game song 만 · preview 쉼 0(두 번 모두)
+- dev 2,309 → 2,432 → 2,443 · 실(굴 5435) 2,309 → 2,432 → 2,443(① 손 대조 11곡을 뒤에 한 번 더 실음)
+- 서버 다시 켤 것 없음(60초마다 다시 읽음 · G147 과 같음)
+
+━━ 실 활성 2,443 — 분류 × 연대 ━━
+  분류   1970 1980 1990 2000 2010 2020   합
+  kr        0    8  105  812  905  352  2182
+  pop       0    1    4   88  102   18   213
+  jpop      1    0    2    4   16   25    48
+  팝 · 제이팝 261곡 = 10.7%(목표 10% 넘김 · G147 끝 8.5%) · 제이팝 28 → 48
+
+■ 2,000곡 목표: 넘김(2,443)
+■ 되돌리기: items.json 의 createdRound 'G153' 줄을 빼고 minigame-load.mjs --game song --apply(빠진 줄은 DB 에서 active=false) · 백업 g153
+■ 막힌 것: 없음
