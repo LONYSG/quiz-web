@@ -19,6 +19,7 @@ import type { LiarView, PlayerView } from './useRoom.js';
 import { CornerCheck, VoteDots } from './VoteParts.js';
 import { useShortcuts } from './shortcuts.js';
 import { useFormFactor } from './uiMode.js';
+import { setHostVoteMenu } from './hostVoteMenu.js';
 import { PlayClock } from './PlayClock.js';
 import { markFade } from './chatFade.js';
 
@@ -169,15 +170,25 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
   //   누른 뒤 단계가 바뀔 때까지 다시 못 누름(꺼진 단추 꼴) · 단축키 없음(Alt+S 는 토론 끝)
   //   ★ R157 1부 — 휴대폰(세로 · 가로)에서는 아직 그리지 않는다(머리 줄 빈 폭 0~30px · 임시) — R157 2부에서 자리 정함.
   //     mobile 꼴(liarMobile)은 아이패드도 들어 있어 기준은 기기 꼴(useFormFactor)로 — 아이패드 · PC 는 단추
+  //   ★★★ R157 2부 (찬종 12-17) — 휴대폰(세로 · 가로)은 ≡ 메뉴 안 "게임 종료" 바로 위 항목(hostVoteMenu.ts → MobileMenu) · 같은 신호 · 같은 연타 막기
   const phoneForm = form === 'phone' || form === 'phone-land';
-  const hostVoteOn = isHost && !phoneForm && (ph === 'describe' || ph === 'spotlight' || ph === 'discuss');
+  const hostVoteCan = isHost && (ph === 'describe' || ph === 'spotlight' || ph === 'discuss');
+  const hostVoteOn = hostVoteCan && !phoneForm;
   const hvKey = `${view.round}:${ph}:${view.bout}:${view.lap ?? 1}:${view.turn ?? ''}`;
   const [hvSent, setHvSent] = useState('');
   const hostVote = () => {
-    if (!hostVoteOn || hvSent === hvKey) return;
+    if (!hostVoteCan || hvSent === hvKey) return;
     setHvSent(hvKey);
     socket.emit('liar.hostVote', {});
   };
+  const hostVoteRef = useRef(hostVote);
+  hostVoteRef.current = hostVote;
+  const hvMenu = hostVoteCan && phoneForm;
+  const hvMenuSent = hvSent === hvKey;
+  useEffect(() => {
+    setHostVoteMenu(hvMenu ? { sent: hvMenuSent, run: () => hostVoteRef.current() } : null);
+  }, [hvMenu, hvMenuSent]);
+  useEffect(() => () => setHostVoteMenu(null), []);
 
   // [토론 끝] · Alt+S(넘기기와 같은 단축키 · 다른 그림)
   const discussToggle = () => me && ph === 'discuss' && socket.emit('liar.discussEnd', { on: !view.myDiscussDone });

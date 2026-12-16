@@ -145,7 +145,7 @@ function partCmp(ctx) {
 }
 
 // 봇 한 판 — PC 방장(검사 페이지)이 진짜 단추를 누른다
-const PAGE_JS = `JSON.stringify((() => {
+export const PAGE_JS = `JSON.stringify((() => {
   const btn = document.querySelector('[data-liar-host-vote]');
   const card = document.querySelector('.liar-card');
   const notes = [...document.querySelectorAll('.chat-system')].filter((e) => e.getClientRects().length > 0).map((e) => e.textContent || '').filter((t) => t.includes(${JSON.stringify(NOTE)})).length;
@@ -153,7 +153,7 @@ const PAGE_JS = `JSON.stringify((() => {
   return { btn: !!btn, dis: btn ? btn.disabled : null, phase: card?.dataset.liarPhase ?? null, notes, cells };
 })())`;
 
-async function playOut(R, ms = 150_000) {
+export async function playOut(R, ms = 150_000) {
   const { M, bots, hostEmit } = R;
   const until = Date.now() + ms;
   while (Date.now() < until) {
@@ -310,7 +310,7 @@ async function partLook(ctx) {
 
 
 // ── 덤 — 웹킷 노래 화면 넘침: 원인 재기(칸마다 · 두 엔진 같은 크기) → tmp/r157/song-<tag>.md
-const SONG_JS = `JSON.stringify((() => {
+export const SONG_JS = `JSON.stringify((() => {
   const r1 = (v) => Math.round(v * 10) / 10;
   const h = (e) => (e ? r1(e.getBoundingClientRect().height) : null);
   const w = (e) => (e ? r1(e.getBoundingClientRect().width) : null);
@@ -347,7 +347,9 @@ async function partSong(ctx) {
         r = await rig(ctx, { kind: 'quiz', n: 3, engine: eng, env: 'm360', tag: `s7${eng[0]}` });
         r.M.emit('lobby.updateSettings', { mode: 'song', questionCount: 5 });
         // R157_SONG_FAIL=1 — 미리듣기 못 불러옴(실패 글 + [다시 듣기]) 꼴을 일부러 만든다(a5 대기열에서 우연히 나온 꼴 · before 에도 있는지)
-        if (process.env.R157_SONG_FAIL) await r.P.pw.route(/audio-ssl|\.m4a(\?|$)|\.aac(\?|$)/, (rt) => rt.abort());
+        // R157 2부 — R157_SONG_FAIL=play: 재생 거절(막힘 말고)을 페이지에 넣어 실패 꼴을 만든다(웹킷은 주소 막기가 소리에 안 걸린다 · 두 엔진 같은 길)
+        if (process.env.R157_SONG_FAIL === 'play') await r.P.evaluate("HTMLMediaElement.prototype.play = function () { return Promise.reject(new DOMException('검사 — 재생 거절', 'NotSupportedError')); }");
+        else if (process.env.R157_SONG_FAIL) await r.P.pw.route(/audio-ssl|\.m4a(\?|$)|\.aac(\?|$)/, (rt) => rt.abort());
         await sleep(500);
         r.M.emit('game.start', {});
         if (!(await r.P.waitFor("document.querySelector('.question-card .song-play') !== null", 25000))) throw new Error('노래 판 안 열림');
@@ -364,6 +366,7 @@ async function partSong(ctx) {
             seen.add(k);
             out.push({ eng, W, H: Hh, ...S });
             worst = Math.max(worst, S.over);
+            if (process.env.R157_SONG_SHOT) await shot(r.P, sdir(ROOT, 'song'), `${tag}${SUF()}-${eng}-${W}x${Hh}-${S.hints ? 'hint' : 'rev'}`).catch(() => {});
             rows.push(`| ${eng} | ${W}×${Hh} | ${S.hints ? '○' : '×'} | ${S.over} | ${S.vh40} · ${S.svh} · ${S.lvh} | ${S.coverCss} · ${S.cardInner} | ${S.fitCut || '—'} · ${S.fitArt || '—'} · ${S.chatFree || '—'} | ${S.room.join(' ')} | ${S.card.join(' ')} | ${S.sp.join(' ')} | ${S.sound.join(' ')} | ${S.cls} · ${S.fit} |`);
           }
           await sleep(1500);
@@ -506,6 +509,7 @@ async function partCand(ctx) {
 }
 
 export async function run(ctx, part) {
+  if (['menu', 'mland', 'mcmp', 'mgone', 'mbot', 'mhelp', 'mlook', 'srev', 'mother', 'shost'].includes(part)) return (await import('./ui-check-r157c.mjs')).run(ctx, part);
   if (part === 'ui') return partUi(ctx);
   if (part === 'cmp') return partCmp(ctx);
   if (part === 'bot') return partBot(ctx);

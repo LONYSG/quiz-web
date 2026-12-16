@@ -9998,6 +9998,7 @@ button.preset.shake {
   font-size: 0.9rem;
 }
 .song-listen {
+  margin: 0; /* ★★★ R157 2부 — 전역 button 위 여백 14 가 소리 줄을 54 로 키우고 단추를 글보다 8 아래로 내렸다(실패 꼴 · 막힘 꼴) → 소리 줄 = 단추 높이 40(듣는 중 꼴과 같음) */
   min-height: 40px;
   padding: 4px 18px;
   font-size: 1.05rem;
@@ -10520,11 +10521,13 @@ button.preset.shake {
 [data-theme='office'] .song-cover-veil {
   background-image: conic-gradient(from 0deg, transparent 0turn calc(var(--song-p) * 1turn), var(--surface-2) calc(var(--song-p) * 1turn) 1turn) !important;
 }
-/* ★ R096 — 공개 때 키 작은 화면(PC 1280×720 · 1536×864 · 폰)은 표지를 한 단계 줄여 채팅 입력칸이 화면 안에 남게(한 바퀴 다 돈 뒤 줄어든다) */
+/* ★ R096 — 공개 때 키 작은 화면(PC 1280×720 · 1536×864 · 폰)은 표지를 한 단계 줄여 채팅 입력칸이 화면 안에 남게
+   ★★★ R157 2부 (R157 1부 남긴 것 1) — 옛: 폭이 620ms 기다렸다 320ms 동안 줄었다(width 320ms ease 620ms) → 공개 글(143px)은 0ms 에 붙는데 표지는 큰 채라
+   0 ~ 0.7초 화면이 83~104px 넘쳤고(입력칸이 화면 밖) · 맞춤은 그새 글자를 0.75 로 줄였다 되돌렸다(잰 값 tmp/r157/before-srev.md). 폭은 공개 순간 끝 크기로(공개 글과 같은 틀) ·
+   가림막이 도는 움직임(--song-p 650ms)은 그대로 */
 @media (max-height: 900px) {
   .song-cover.done {
     width: min(360px, 100%, 23vh);
-    transition: --song-p 650ms cubic-bezier(0.2, 0.7, 0.2, 1), width 320ms ease 620ms;
   }
 }
 

@@ -17,6 +17,7 @@
 // =============================================================================
 
 import { useState } from 'react';
+import { useFormFactor } from './uiMode.js';
 import { BELT_NAMES, DRAW, FEEDBACK_ADOPT_POINTS, LIAR, RULES, SOLO_ROYAL_MIN_COLOR, VIDEO_POINTS, SONG_MODE, creditLinesFor, type RoomMode } from '@quiz/shared';
 import { siteInfo } from './site.js';
 import { EMOJI_HELP_EXTRA, EMOJI_HELP_LINES, openEmojiHelp } from './EmojiHelp.js';
@@ -44,6 +45,9 @@ export function takeInfoTab(): InfoTabKey | null {
 
 // ★ R123 (찬종 "설명하는 공간은 '안내' 메뉴에") — 방 설정에서 뺀 규칙 줄을 게임마다 짧게. 숫자는 상수에서 · 한 줄 ≤22자
 const sec = (ms: number) => ms / 1000;
+// ★★★ R157 2부 — 방장 [바로 투표] 줄: PC · 아이패드 = 머리 줄 단추 / 휴대폰(세로 · 가로) = ≡ 메뉴 안 항목
+const HOST_VOTE_LINE = '방장은 설명 · 토론 중에 [바로 투표]로 넘길 수 있어요.';
+const HOST_VOTE_LINE_PHONE = '방장은 설명 · 토론 중에 ≡ 메뉴 [바로 투표]로 넘겨요.'; // 휴대폰 한 줄("…메뉴의 …넘길 수 있어요."는 360 에서 "요."만 둘째 줄로 꺾였다)
 const GAME_RULES: readonly { mode: RoomMode; label: string; lines: readonly string[] }[] = [
   {
     mode: 'quiz',
@@ -77,7 +81,7 @@ const GAME_RULES: readonly { mode: RoomMode; label: string; lines: readonly stri
       '한 명이 라이어, 키워드를 몰라요.',
       '차례로 키워드를 한 줄씩 설명해요.',
       `${sec(LIAR.DISCUSS_MS)}초 토론하고 라이어를 투표해요.`,
-      '방장은 설명 · 토론 중에 [바로 투표]로 넘길 수 있어요.', // ★★★ R157
+      HOST_VOTE_LINE, // ★★★ R157 — 휴대폰은 ≡ 메뉴 안이라 글이 다르다(R157 2부 · 아래 그릴 때 바꿈)
       '지목되면 변론하고, 죽일지 정해요.',
       `살리면 다시 투표, ${LIAR.VOTE_BOUTS}바퀴까지예요.`,
       '라이어는 끝에 키워드를 맞혀 볼 수 있어요.',
@@ -109,6 +113,8 @@ interface Props {
 
 export default function InfoText({ view: viewP, onView, tab: tabP, onTab }: Props = {}) {
   const site = siteInfo();
+  const form = useFormFactor();
+  const phoneForm = form === 'phone' || form === 'phone-land';
   const tabs = TABS.filter((t) => t.key !== 'solo' || site.solo);
   const [tabS, setTabS] = useState<InfoTabKey>('play');
   const tab0 = tabP ?? tabS;
@@ -144,7 +150,7 @@ export default function InfoText({ view: viewP, onView, tab: tabP, onTab }: Prop
         </div>
         <ul className="info-list" data-rules-list={cur.mode}>
           {cur.lines.map((l) => (
-            <li key={l}>{l}</li>
+            <li key={l}>{l === HOST_VOTE_LINE && phoneForm ? HOST_VOTE_LINE_PHONE : l}</li>
           ))}
         </ul>
       </div>

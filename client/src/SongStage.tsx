@@ -117,9 +117,12 @@ export function SongPlay({
           {notice}
         </p>
       )}
-      <div className={`song-sound${blocked ? ' blocked' : ''}`} data-song-sound={st.status} data-song-unlocked={st.unlocked ? '1' : '0'}>
+      {/* ★★★ R157 2부 (R157 1부 남긴 것 2) — 미리듣기 실패 꼴도 소리 줄 한 줄(높이 40 = 보통 꼴): 옛 꼴은 "미리듣기를 못 불러왔어요" + [다시 듣기] + 소리 크기가
+          세 줄로 꺾여 40 → 100(좁으면 125)px 이 됐고, 키보드 없는 휴대폰 맞춤은 표지를 줄이는 단계가 없어(표지 줄임은 키보드 맞춤 kb-fit 만) 그만큼 화면이 넘쳤다
+          (잰 값 tmp/r157/song-before-fail.md · 2부 표 tmp/r157/sfail-*.md). → 글을 "못 불러왔어요"로 줄이고 실패 동안은 소리 크기를 뺀다(나는 소리가 없다 · 다시 들으면 돌아온다) */}
+      <div className={`song-sound${blocked ? ' blocked' : ''}${failed ? ' failed' : ''}`} data-song-sound={st.status} data-song-unlocked={st.unlocked ? '1' : '0'}>
         {failed && (
-          <Notice as="span" className="song-state" name="song-state">미리듣기를 못 불러왔어요</Notice>
+          <Notice as="span" className="song-state" name="song-state">못 불러왔어요</Notice>
         )}
         {needTap ? (
           <button
@@ -140,11 +143,13 @@ export function SongPlay({
             <Icon icon={Headphones} /> {st.status === 'playing' ? '듣는 중' : st.status === 'loading' ? '불러오는 중…' : ''}
           </span>
         )}
+        {!failed && (
         <label className="song-vol">
           <Icon icon={Volume2} />
           <input type="range" min={0} max={100} step={5} value={Math.round(st.volume * 100)} aria-label="노래 소리 크기" data-song-volume onChange={(e) => setSongVolume(Number(e.target.value) / 100)} />
           <span className="mono song-vol-n">{Math.round(st.volume * 100)}</span>
         </label>
+        )}
       </div>
     </div>
   );

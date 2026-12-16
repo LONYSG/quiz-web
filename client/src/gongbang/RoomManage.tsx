@@ -110,11 +110,13 @@ export function CapStepper({ value, low, onChange, name }: { value: number; low:
  * 방 관리 줄들 — ★★★ R139 1-G: 로비(방 대기)의 [방 관리] 창이 쓴다(정원 · 방 잠금 · 방 종류).
  *   판 중에는 방 대기 카드가 없으므로 "게임 종료"만 ⚙ · ☰ 에 남는다(endOnly — 같은 부품).
  */
-export function ManageRows({ endOnly = false }: { endOnly?: boolean } = {}) {
+export function ManageRows({ endOnly = false, children = null }: { endOnly?: boolean; children?: ReactNode } = {}) {
   const c = useManageCtx();
   if (!c) return null;
   return (
     <div className="manage-rows" data-manage-rows>
+      {/* ★★★ R157 2부 — 휴대폰 ☰ 의 "바로 투표"(라이어 설명 · 토론 · 방장) — "게임 종료" 바로 위(MobileMenu 가 넣는다 · PC ⚙ 는 넣지 않는다) */}
+      {children}
       {c.gongbang && !endOnly && (
         <>
       <button type="button" className="menu-item manage-row" data-manage="cap" onClick={() => openPopup('room-cap')}>

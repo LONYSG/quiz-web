@@ -7,13 +7,14 @@
 //   초대는 링크를 복사하고 메뉴에 "복사됨" 을 잠깐 보인다.
 // =============================================================================
 
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { Bell, Bug, ClipboardList, Gift, Info, Link, LogOut, Pencil, Settings, UserPlus } from 'lucide-react';
+import { Bell, Bug, ClipboardList, Gift, Info, Link, LogOut, Pencil, Settings, UserPlus, Vote } from 'lucide-react';
 import { useOpenBugReport } from './AppReport.js';
 import Sheet from './Sheet.js';
 import Icon from './Icon.js';
 import { ManageRows, useManageCtx } from './gongbang/RoomManage.js';
+import { useHostVoteMenu } from './hostVoteMenu.js';
 
 interface Props {
   canRename: boolean;
@@ -39,6 +40,21 @@ interface Props {
 export default function MobileMenu({ shopDot = false, onLastGame = null, canRename, onInvite, onFriends, onNotices, noticeCount, friendWaiting, onProfile, onShop, onSettings, onInfo, onLeave, onClose }: Props) {
   const openReport = useOpenBugReport();
   const manage = useManageCtx();
+  // ★★★ R157 2부 — 휴대폰 방장 · 라이어 설명/토론 단계에만 "바로 투표"(게임 종료 바로 위) · 그 밖에는 줄 자체가 없다
+  const hv = useHostVoteMenu();
+  // 메뉴가 열린 채 단계가 넘어가 줄이 빠지면 아래 줄이 그 자리로 올라오지 않아도(창은 아래 끝에 붙어 위가 내려온다) 300ms 동안은 누름을 받지 않는다
+  //   — 사라지는 순간 그 자리를 누른 손가락이 다른 줄(✕ · 게임 종료)로 가지 않게 · 초점이 그 줄에 있었으면 창으로
+  const hadHv = useRef(false);
+  const guardUntil = useRef(0);
+  const sheetBox = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (hadHv.current && !hv) {
+      guardUntil.current = performance.now() + 300;
+      const a = document.activeElement;
+      if (!a || a === document.body) sheetBox.current?.querySelector<HTMLElement>('.menu-modal')?.focus({ preventScroll: true });
+    }
+    hadHv.current = !!hv;
+  }, [hv]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
@@ -52,9 +68,17 @@ export default function MobileMenu({ shopDot = false, onLastGame = null, canRena
 
   return createPortal(
     <div
+      ref={sheetBox}
       className="modal-back popup-back clear"
       onPointerDown={(e) => {
+        if (performance.now() < guardUntil.current) return;
         if (e.target === e.currentTarget) onClose();
+      }}
+      onClickCapture={(e) => {
+        if (performance.now() < guardUntil.current) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
       }}
     >
       <Sheet id="menu" className="modal menu-modal" title="메뉴" onClose={onClose}>
@@ -63,7 +87,22 @@ export default function MobileMenu({ shopDot = false, onLastGame = null, canRena
         {manage?.inGame && (
           <>
             <p className="menu-group">게임</p>
-            <ManageRows endOnly />
+            <ManageRows endOnly>
+              {hv && (
+                <button
+                  type="button"
+                  className="menu-item"
+                  data-menu="host-vote"
+                  disabled={hv.sent}
+                  onClick={() => {
+                    onClose();
+                    hv.run();
+                  }}
+                >
+                  <Icon icon={Vote} /> 바로 투표
+                </button>
+              )}
+            </ManageRows>
             <p className="menu-group">내 것</p>
           </>
         )}
