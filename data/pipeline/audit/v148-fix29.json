@@ -1,0 +1,819 @@
+{
+ "done": true,
+ "note": "고침-29 15장(ready 15) — V147 fix 15 전부 · 앞 판이 짚은 흠이 고쳐졌는지 전·후 글 대조(이 창이 15장 전부 읽음) · 질문을 고친 4장(n15150 · n15164 · n15169 · n15228)과 힌트를 고친 n15243 은 블라인드 haiku(질문만 · 질문+힌트) · 질문을 고친 4장 등급 · 알가치는 이 창이 다시 매김 · changed 밖 칸 글자 대조(기계 p2-unchanged 이상 0) · 힌트 게이트(checkHint) 15장 중 block 1(n15164) · 사실 확인: 한국어 위키(모든 데모의 어머니) · 영어 위키(inert-pair effect)를 직접 열어 본문 대조",
+ "counts": {
+  "ready": 15,
+  "ok": 13,
+  "fix": 2,
+  "need": 0
+ },
+ "cards": [
+  {
+   "key": "n15147",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "감염자가 드문 집단의 사례임을 밝히고 양성 판정의 의미를 풀었습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "explanation",
+     "kind": "form",
+     "fixed": true,
+     "note": "\"감염자가 드문 집단의 검사 결과\"로 조건을 밝히고 \"양성이 나와도 대부분은 감염자가 아니었다\"로 끝맺음. \"드문\"은 재료 text(유병률 2%)에서 온 말이고 quote 줄에는 population B 의 69명 · 20명만 있다 — 해석이 quote 와 같은 방향이라 ok"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "해설 둘째 문장 끝 \"20명뿐이었습니다 · 대부분은 감염자가 아니었던 겁니다\"는 69명 가운데 20명이 감염자라는 숫자의 풀이라 quote 범위 안.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 이상 0 · p2-unchanged)",
+   "again": false,
+   "hintOnly": false,
+   "questionChanged": false,
+   "hintGate": [],
+   "grade": 4,
+   "gradeWhy": "4 — 인지 편향 학술 용어 · 정의에서 이름 떠올리기",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "판단 오류를 이르는 학술 개념",
+   "carried": true,
+   "blindAnswer": null,
+   "blindOthers": [],
+   "blindAnswerWithHint": null,
+   "blindOthersWithHint": [],
+   "blindClass": null,
+   "blindClassWithHint": null,
+   "answer": {
+    "main": "기저율 오류",
+    "also": [
+     "기저율 무시",
+     "기저율 편향",
+     "base rate fallacy",
+     "base rate neglect",
+     "기저율 간과"
+    ],
+    "spelling": "wiki",
+    "note": ""
+   },
+   "smallName": false
+  },
+  {
+   "key": "n15150",
+   "status": "ready",
+   "changed": [
+    "question"
+   ],
+   "gptNote": "기대 수명과 구별되도록 생존과 사망률을 정리한 자료임을 밝혔습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "question",
+     "kind": "unique",
+     "fixed": true,
+     "note": "질문에 \"생존과 사망률을 정리하고 … 계산하는 데 쓰는 자료\"가 들어가 기대수명(값)과 갈림 — 블라인드 A · B 둘 다 \"생명표\" · 기대수명 안 나옴"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "질문의 \"생존과 사망률\"이 인정 답 \"사망생존표 · 사망표\"의 낱말과 겹치나 정의를 말한 것이고 정답 \"생명표\" 글자는 아님 — 약한 note.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 이상 0 · p2-unchanged)",
+   "again": false,
+   "hintOnly": false,
+   "questionChanged": true,
+   "hintGate": [],
+   "grade": 3,
+   "gradeWhy": "3 — 질문이 생존 · 사망률 · 기대 여명을 풀어 줘 뉴스의 통계청 \"생명표\"로 이어짐 · 설명→이름(V147 은 4)",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "통계 개념 · 기대수명의 바탕",
+   "carried": false,
+   "blindAnswer": "생명표",
+   "blindOthers": [],
+   "blindAnswerWithHint": "생명표",
+   "blindOthersWithHint": [],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "answer": {
+    "main": "생명표",
+    "also": [
+     "사망표",
+     "사망생존표",
+     "사망생잔표",
+     "life table"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false
+  },
+  {
+   "key": "n15164",
+   "status": "ready",
+   "changed": [
+    "question",
+    "explanation",
+    "hint"
+   ],
+   "gptNote": "회사 이름과 힌트의 인정 답 조각을 빼고 모건이 맡은 일을 밝혔습니다.",
+   "verdict": "fix",
+   "advice": "힌트의 \"은행\"(국법은행 · 주법은행)이 인정 답 \"1907년 은행 패닉 · 은행 공황\"의 조각이라 게이트가 막는다 — 힌트 낱말을 바꾸거나 그 인정 답 둘을 뺀다.",
+   "fixed": false,
+   "pointed": [
+    {
+     "field": "question",
+     "kind": "answerleak",
+     "fixed": true,
+     "note": "\"니커보커 신탁 회사\"가 \"미국의 한 신탁 회사\"로 — 질문에 인정 답 낱말(니커보커) 없음 · 블라인드 A(mid) · B(high) 둘 다 1907년 공황"
+    },
+    {
+     "field": "explanation",
+     "kind": "form",
+     "fixed": true,
+     "note": "\"금융가 J.P. 모건이 시장에 자금을 공급해 중앙은행이 할 일을 맡은 셈입니다\"로 풀이 · quote(\"모건이 그 역할을 한 형태\")와 같은 뜻"
+    }
+   ],
+   "newFlaws": [
+    {
+     "field": "hint",
+     "kind": "hintblock",
+     "span": "국법은행과 주법은행의 자산보다",
+     "why": "checkHint block: 힌트의 \"은행\"이 인정 답 \"1907년 은행 패닉\" · \"1907년 은행 공황\"의 두 글자 조각(partial frag 은행). V147 의 block(\"위기\")은 풀렸지만 다른 조각에서 다시 막힘(warn: 7년 — 1897년 ⊃ 1907년 조각)",
+     "right": "힌트의 \"은행\"을 \"금융기관\"처럼 바꾸거나 인정 답에서 \"1907년 은행 패닉 · 1907년 은행 공황\"을 뺀다(재료 core 가 \"1907년 은행 패닉\"을 별칭으로 적었다 — 둘 중 하나)"
+    }
+   ],
+   "unsureLines": [],
+   "note": "질문의 날짜 단서 \"10월 22일\"만으로 1907년 공황으로 가는 사람이 적을 수 있다(블라인드 A 는 mid) — 판정은 그대로. 새 힌트(\"1897년부터 10년\")는 quote(1897년에서 10년 동안 244% · 97%)와 같다. 단 위 newFlaws: 힌트 게이트 block.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 이상 0 · p2-unchanged)",
+   "again": false,
+   "hintOnly": false,
+   "questionChanged": true,
+   "hintGate": [
+    "은행"
+   ],
+   "grade": 5,
+   "gradeWhy": "5 — 날짜 · 신탁 회사 단서만 · 마이너 경제사 이름(니커보커를 질문에서 뺐다 — 한 단계 더 어렵지는 않으나 5 유지)",
+   "worth": 1,
+   "worthKind": "일화",
+   "worthWhy": "연도 · 사건 세부 암기",
+   "carried": false,
+   "blindAnswer": "1907년 공황(니커보커 신탁 사태)",
+   "blindOthers": [],
+   "blindAnswerWithHint": "1907년 금융 공황(니커보커 신탁 위기)",
+   "blindOthersWithHint": [],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "answer": {
+    "main": "1907년 공황",
+    "also": [
+     "1907년 은행 공황",
+     "니커보커 위기",
+     "Panic of 1907",
+     "1907년 패닉",
+     "1907년 은행 패닉"
+    ],
+    "spelling": "wiki",
+    "note": ""
+   },
+   "smallName": true
+  },
+  {
+   "key": "n15169",
+   "status": "ready",
+   "changed": [
+    "question",
+    "explanation"
+   ],
+   "gptNote": "운용 방식을 묻고 해설에 초기 상품을 만든 존 보글을 소개했습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "question",
+     "kind": "unique",
+     "fixed": true,
+     "note": "\"투자신탁을 운용 방식으로 나눌 때\"로 갈래를 좁힘 — 블라인드 A · B 둘 다 인덱스 펀드 · ETF 안 나옴"
+    },
+    {
+     "field": "explanation",
+     "kind": "form",
+     "fixed": true,
+     "note": "\"존 보글이 만든 초기 인덱스 펀드\"로 사람 풀이 · 숫자 모두 quote 대로"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "V147 이 짚은 보글 풀이 · ETF 구분 모두 고쳐짐. 해설 \"존 보글이 만든 초기 인덱스 펀드\"는 quote 의 \"it\" = First Index Investment Trust 를 옮긴 것.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 이상 0 · p2-unchanged)",
+   "again": false,
+   "hintOnly": false,
+   "questionChanged": true,
+   "hintGate": [],
+   "grade": 3,
+   "gradeWhy": "3 — 투자신탁 갈래를 짚어 주고 방식을 풀어 쓴 질문 · 금융 용어 설명→이름",
+   "worth": 3,
+   "worthKind": "쓸모",
+   "worthWhy": "돈 관리에 쓰이는 상품",
+   "carried": false,
+   "blindAnswer": "인덱스 펀드",
+   "blindOthers": [],
+   "blindAnswerWithHint": "인덱스 펀드",
+   "blindOthersWithHint": [],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "answer": {
+    "main": "인덱스 펀드",
+    "also": [
+     "지수 펀드",
+     "index fund",
+     "인덱스펀드",
+     "index tracker"
+    ],
+    "spelling": "wiki",
+    "note": ""
+   },
+   "smallName": false
+  },
+  {
+   "key": "n15170",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "첫 계좌의 유래에 여러 이야기가 있음을 밝혔습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "explanation",
+     "kind": "legend",
+     "fixed": true,
+     "note": "첫 계좌 유래는 \"여러 이야기가 있는데, 대개 … 비롯됐다고 봅니다\"로 · 이름 유래는 \"~는 설명이 있습니다\"로 — quote(\"Various narrations … most trace back\")와 같은 강도. 이름 유래 대목 전체가 설로 걸림"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "V147 이 권한 대표 표기 \"유러달러\" 맞바꿈은 이번 고침 범위 밖이라 그대로(also 에 \"유러달러\"는 이미 있음 — 설계가 GEN 에 넘길 것).",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 이상 0 · p2-unchanged)",
+   "again": false,
+   "hintOnly": false,
+   "questionChanged": false,
+   "hintGate": [],
+   "grade": 4,
+   "gradeWhy": "4 — 이름이 유로와 헷갈리는 금융 전문 용어",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "금융 용어 · 이름 뜻이 의외",
+   "carried": true,
+   "blindAnswer": null,
+   "blindOthers": [],
+   "blindAnswerWithHint": null,
+   "blindOthersWithHint": [],
+   "blindClass": null,
+   "blindClassWithHint": null,
+   "answer": {
+    "main": "유로달러",
+    "also": [
+     "Eurodollar",
+     "유러달러"
+    ],
+    "spelling": "wiki",
+    "note": "dictAlso 읽음 — 사전 유러달러(Eurodollar) = 유럽 은행에 예금되어 있는 달러 → 같은 대상(사전은 유럽 은행으로 좁게 풀었으나 같은 개념) → 맞바꿈 권함(대표 유러달러 · 유로달러는 인정 답)"
+   },
+   "smallName": false
+  },
+  {
+   "key": "n15187",
+   "status": "ready",
+   "changed": [
+    "explanation",
+    "also"
+   ],
+   "gptNote": "시연자와 공개한 기술을 밝히고 질문에 그대로 나오는 인정 답 두 개를 뺐습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "explanation",
+     "kind": "form",
+     "fixed": true,
+     "note": "엥겔바트 · 1968년 · 마우스 · 화면 속 창 · 한 시스템이 해설에 들어옴(한국어 위키 본문에 NLS 가 창 · 마우스 등을 처음 보여 준 시연이라고 있음 — 이 창이 페이지를 직접 열어 확인)"
+    },
+    {
+     "field": "also",
+     "kind": "answerleak",
+     "fixed": true,
+     "note": "인정 답 \"엥겔바트의 1968년 시연\" · \"1968년 엥겔바트 데모\" 둘 뺌 — 지금 also 는 영어 이름 하나뿐"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "해설 첫 문장이 질문이 이미 준 사실(엥겔바트 · 1968년 · 한 시스템)을 한 번 되풀이한다 — 해설만 읽어 서게 하려던 대가라 ok + note. 인정 답에 줄임말 \"데모의 어머니\"는 없다(필요하면 add 후보).",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 이상 0 · p2-unchanged)",
+   "again": false,
+   "hintOnly": false,
+   "questionChanged": false,
+   "hintGate": [],
+   "grade": 4,
+   "gradeWhy": "4 — IT 역사 별명 · 설명 → 이름 · 애호가 영역",
+   "worth": 2,
+   "worthKind": "취미세부",
+   "worthWhy": "IT 역사 세부",
+   "carried": true,
+   "blindAnswer": null,
+   "blindOthers": [],
+   "blindAnswerWithHint": null,
+   "blindOthersWithHint": [],
+   "blindClass": null,
+   "blindClassWithHint": null,
+   "answer": {
+    "main": "모든 데모의 어머니",
+    "also": [
+     "The Mother of All Demos"
+    ],
+    "spelling": "wiki",
+    "note": ""
+   },
+   "smallName": false
+  },
+  {
+   "key": "n15190",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "두 사람과 미닉스의 관계를 밝히고 마이크로커널 설계를 명시했습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "explanation",
+     "kind": "form",
+     "fixed": true,
+     "note": "\"앤드루 티넌바움의 운영체제 미닉스\" · \"마이크로커널 설계\"로 풀어 씀 — quote(MINIX · Tanenbaum · microkernel superior)대로 · 상대가 지지한 설계라는 말 뺌"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "해설의 \"이론과 설계의 아름다움으로 보면 마이크로커널 설계가 더 낫다고 인정\" = quote \"superior from a theoretical and aesthetical point of view\".",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 이상 0 · p2-unchanged)",
+   "again": false,
+   "hintOnly": false,
+   "questionChanged": false,
+   "hintGate": [],
+   "grade": 5,
+   "gradeWhy": "5 — 컴퓨터 역사 마니아 일화 · 이름 처음 듣는 사람 다수",
+   "worth": 1,
+   "worthKind": "일화",
+   "worthWhy": "IT 역사 논쟁 이름 암기",
+   "carried": true,
+   "blindAnswer": null,
+   "blindOthers": [],
+   "blindAnswerWithHint": null,
+   "blindOthersWithHint": [],
+   "blindClass": null,
+   "blindClassWithHint": null,
+   "answer": {
+    "main": "티넌바움-토르발스 논쟁",
+    "also": [
+     "탄넨바움-토르발스 논쟁",
+     "Tanenbaum–Torvalds debate",
+     "리눅스는 구식이다 논쟁",
+     "마이크로커널 논쟁",
+     "타넨바움-토르발스 논쟁"
+    ],
+    "spelling": "wiki",
+    "note": ""
+   },
+   "smallName": true
+  },
+  {
+   "key": "n15202",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "한국어와 영어 이름의 유래를 한 줄기로 엮었습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "explanation",
+     "kind": "form",
+     "fixed": true,
+     "note": "\"도\"가 가리킬 앞 문장이 없던 흠이 \"이름에는 우유처럼 된다는 뜻이 담겨 있습니다 → 영어 emulsion 도 젖을 짜다\"로 한 줄기가 됨"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "해설이 이름 유래 두 줄뿐이라 이야기는 짧으나 끝맺음 됨.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 이상 0 · p2-unchanged)",
+   "again": false,
+   "hintOnly": false,
+   "questionChanged": false,
+   "hintGate": [],
+   "grade": 3,
+   "gradeWhy": "3 — 학교 화학 용어 · 에멀션은 일상어",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "교과 개념 · 화장품 등과 연결",
+   "carried": true,
+   "blindAnswer": null,
+   "blindOthers": [],
+   "blindAnswerWithHint": null,
+   "blindOthersWithHint": [],
+   "blindClass": null,
+   "blindClassWithHint": null,
+   "answer": {
+    "main": "유화액",
+    "also": [
+     "에멀션",
+     "에멀젼",
+     "유탁액",
+     "emulsion"
+    ],
+    "spelling": "wiki",
+    "note": "dictAlso 읽음 — 사전 에멀션 · 유탁액(乳濁液) 둘 다 = 액체에 액체 방울 또는 액정이 분산되어 있는 콜로이드계(우유 · 크림 따위 · =유제) → 같은 대상 → 인정 답 유지(둘 다 이미 있음). 대표 맞바꿈은 선택 — 해설이 한자 이름 풀이(우유와 같이 된다)라 유탁액이면 맞음"
+   },
+   "smallName": false
+  },
+  {
+   "key": "n15207",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "초우라늄 원소의 첫 자리에서 넵투늄의 이름이 나온 까닭을 풀었습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "explanation",
+     "kind": "form",
+     "fixed": true,
+     "note": "주어가 정답(초우라늄 원소 — 우라늄 다음 칸부터 · 첫 원소 넵투늄)이 됨. \"우라늄에 대응하는 행성이 천왕성\"은 quote 밖 상식(우라늄 이름의 유래)이나 quote(\"Neptune follows Uranus … follows uranium\")가 같은 뜻으로 이어 줌"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "힌트가 넵투늄을 이미 말했고 해설도 넵투늄을 다루나, 힌트는 \"자연에서 발견되는 예외\" · 해설은 이름 유래라 다른 사실 — repeat 아님.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 이상 0 · p2-unchanged)",
+   "again": false,
+   "hintOnly": false,
+   "questionChanged": false,
+   "hintGate": [],
+   "grade": 4,
+   "gradeWhy": "4 — 교과 용어 정의→이름 · 숫자 기준 · 어른이 잊음",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "화학 교과 개념",
+   "carried": true,
+   "blindAnswer": null,
+   "blindOthers": [],
+   "blindAnswerWithHint": null,
+   "blindOthersWithHint": [],
+   "blindClass": null,
+   "blindClassWithHint": null,
+   "answer": {
+    "main": "초우라늄 원소",
+    "also": [
+     "초우라늄",
+     "초우라늄 원소들",
+     "transuranium element",
+     "transuranic element"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false
+  },
+  {
+   "key": "n15209",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "용어를 처음 제안한 사람과 원자핵에 붙들리는 전자가 무엇인지 밝혔습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "explanation",
+     "kind": "form",
+     "fixed": true,
+     "note": "\"네빌 시지윅이 1927년에 처음 제안\" · \"4~6주기의 금속 · 안쪽 d · f 오비탈이 가장 바깥 s 전자에 미치는 핵의 힘을 가려 주지 못해 s 전자 두 개가 더 단단히 붙들린다\" — 영어 위키 본문(inert-pair effect 문서) 직접 확인: 4~6주기 · shield · \"more tightly held\" 있음"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "해설이 길어졌으나(세 문장) 한 줄기(누가 제안 → 왜 쌍이 남나)로 읽힘.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 이상 0 · p2-unchanged)",
+   "again": false,
+   "hintOnly": false,
+   "questionChanged": false,
+   "hintGate": [],
+   "grade": 5,
+   "gradeWhy": "5 — 전공 수준 학술 용어 · 이름 처음 듣는 사람 다수",
+   "worth": 1,
+   "worthKind": "개념",
+   "worthWhy": "전공 세부 화학 개념",
+   "carried": true,
+   "blindAnswer": null,
+   "blindOthers": [],
+   "blindAnswerWithHint": null,
+   "blindOthersWithHint": [],
+   "blindClass": null,
+   "blindClassWithHint": null,
+   "answer": {
+    "main": "불활성 쌍 효과",
+    "also": [
+     "비활성 쌍 효과",
+     "불활성 전자쌍 효과",
+     "비활성 전자쌍 효과",
+     "inert-pair effect"
+    ],
+    "spelling": "wiki",
+    "note": ""
+   },
+   "smallName": true
+  },
+  {
+   "key": "n15210",
+   "status": "ready",
+   "changed": [
+    "explanation",
+    "hint"
+   ],
+   "gptNote": "폴링이 제안한 방법을 풀어 쓰고 힌트는 수소가 기준이 된 사실에 맞췄습니다.",
+   "verdict": "fix",
+   "advice": "해설에 \"화학자 라이너스 폴링이\"처럼 사람 풀이 한마디를 넣는다(문장 순서만 바뀌고 풀이가 아직 없다).",
+   "fixed": false,
+   "pointed": [
+    {
+     "field": "explanation",
+     "kind": "form",
+     "fixed": false,
+     "note": "앞 판이 짚은 \"라이너스 폴링\" 사람 풀이(화학자)가 해설 어디에도 없다 — 문장 순서만 바뀜(1932년을 앞으로 · \"전기 음성도를 수치로 매기는 방법\"). 폴링이 무엇을 한 사람인지는 문장에서 읽히나 누구인지 한마디는 여전히 없음"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "새 힌트(\"여러 원소와 공유 결합을 이루는 수소가 값을 비교하는 기준\")는 hintIdea 와 같다 · 게이트 통과. 단 해설에서 짚은 사람 풀이는 안 고쳐짐 → fix 로 남김.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 이상 0 · p2-unchanged)",
+   "again": false,
+   "hintOnly": false,
+   "questionChanged": false,
+   "hintGate": [],
+   "grade": 3,
+   "gradeWhy": "3 — 화학 학교 용어 · 정의 → 이름 · 어른이 잊은 교과",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "교과 화학 개념",
+   "carried": true,
+   "blindAnswer": null,
+   "blindOthers": [],
+   "blindAnswerWithHint": null,
+   "blindOthersWithHint": [],
+   "blindClass": null,
+   "blindClassWithHint": null,
+   "answer": {
+    "main": "전기 음성도",
+    "also": [
+     "전기음성도",
+     "electronegativity",
+     "폴링 척도"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false
+  },
+  {
+   "key": "n15227",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "기업 사례를 참고한 주체를 네트워크 중심전 이론으로 밝혔습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "explanation",
+     "kind": "form",
+     "fixed": true,
+     "note": "\"네트워크 중심전을 설명한 책은\"(어느 책인지 모름)이 \"네트워크 중심전 이론은 … 실마리를 얻었습니다\"로 — quote 의 \"This book\"(1999 년 책)을 이론으로 옮긴 것이라 뜻은 같다"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "힌트(1998년 학술지)와 해설(기업 사례)이 다른 사실이라 \"책\"이 헷갈리던 흠은 풀림.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 이상 0 · p2-unchanged)",
+   "again": false,
+   "hintOnly": false,
+   "questionChanged": false,
+   "hintGate": [],
+   "grade": 4,
+   "gradeWhy": "4 — 군사 이론 용어 · 설명→이름 · 교양 밖",
+   "worth": 2,
+   "worthKind": "취미세부",
+   "worthWhy": "군사 개념 · 마니아 영역",
+   "carried": true,
+   "blindAnswer": null,
+   "blindOthers": [],
+   "blindAnswerWithHint": null,
+   "blindOthersWithHint": [],
+   "blindClass": null,
+   "blindClassWithHint": null,
+   "answer": {
+    "main": "네트워크 중심전",
+    "also": [
+     "네트워크중심전",
+     "망중심전",
+     "NCW",
+     "network-centric warfare",
+     "net-centric warfare"
+    ],
+    "spelling": "wiki",
+    "note": ""
+   },
+   "smallName": false
+  },
+  {
+   "key": "n15228",
+   "status": "ready",
+   "changed": [
+    "question"
+   ],
+   "gptNote": "미사일과 포탄을 아우르며 목표 지점을 정확히 맞히는 무기임을 밝혔습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "question",
+     "kind": "unique",
+     "fixed": true,
+     "note": "\"지정한 목표 지점을 높은 정확도로 맞히도록 만든 미사일이나 포탄을 통틀어\"로 정밀의 갈래를 질문에 넣음 — 블라인드 A · B 둘 다 정밀 유도 무기 · 유도탄 안 나옴"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "경고(warn)만: 해설 \"였습니다\" 공유 — 문제 아님.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 이상 0 · p2-unchanged)",
+   "again": false,
+   "hintOnly": false,
+   "questionChanged": true,
+   "hintGate": [],
+   "grade": 3,
+   "gradeWhy": "3 — \"높은 정확도로 맞히도록 만든\"이 이름의 \"정밀\"을 풀어 줌 · 뉴스 용어 설명→이름",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "군사 개념",
+   "carried": false,
+   "blindAnswer": "정밀 유도무기",
+   "blindOthers": [],
+   "blindAnswerWithHint": "정밀 유도 무기",
+   "blindOthersWithHint": [],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "answer": {
+    "main": "정밀 유도 무기",
+    "also": [
+     "정밀유도무기",
+     "스마트 폭탄",
+     "스마트 무기",
+     "지능형 폭탄",
+     "PGM",
+     "smart bomb",
+     "precision-guided munition"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false
+  },
+  {
+   "key": "n15243",
+   "status": "ready",
+   "changed": [
+    "hint",
+    "explanation"
+   ],
+   "gptNote": "힌트는 무사의 전투 의무와 보수의 관계로 바꾸고 해설에서는 옛 무사로 통일했습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "unique",
+     "fixed": true,
+     "note": "칼 이야기를 빼고 \"전투 의무의 대가로 가문 대대로 보수를 받았다\"로 — 이웃 폐도령이 아니라 질록 처분을 가리킴(블라인드 B 질록 처분). 질문만(A)은 \"금록공채\"(채권 쪽)로 답해 질문의 \"조치\"를 놓침 — 약한 note"
+    },
+    {
+     "field": "explanation",
+     "kind": "form",
+     "fixed": true,
+     "note": "\"사족\"이 \"옛 무사들\"로 통일"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "힌트 · 질문이 둘 다 \"대대로 보수 · 급여\"를 말해 겹치나 힌트는 무사 · 전투 의무라는 새 단서를 더해 약한 repeat. 인정 답 \"녹봉 처분\"의 \"녹봉\"은 힌트에 없음(게이트 통과).",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 이상 0 · p2-unchanged)",
+   "again": false,
+   "hintOnly": false,
+   "questionChanged": false,
+   "hintGate": [],
+   "grade": 5,
+   "gradeWhy": "5 — 일본사 전문 용어 · 이름 처음 듣는 사람 대부분",
+   "worth": 1,
+   "worthKind": "고유명사",
+   "worthWhy": "낯선 제도 이름 암기",
+   "carried": true,
+   "blindAnswer": "금록공채(금록공채증서 발행)",
+   "blindOthers": [],
+   "blindAnswerWithHint": "질록 처분",
+   "blindOthersWithHint": [],
+   "blindClass": "wide",
+   "blindClassWithHint": "match",
+   "answer": {
+    "main": "질록 처분",
+    "also": [
+     "질록처분",
+     "秩禄処分",
+     "질록 폐지",
+     "녹봉 처분"
+    ],
+    "spelling": "wiki",
+    "note": ""
+   },
+   "smallName": true
+  },
+  {
+   "key": "n15247",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "간디가 붙인 표현과 그 뜻만 남겼습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "explanation",
+     "kind": "outside",
+     "fixed": true,
+     "note": "quote 밖의 해석 문장(\"소비와 생산이 그만큼 중요하다고 본 겁니다\")을 빼고 \"스와라지의 영혼 · 스와라지는 스스로 다스린다는 뜻\"만 남김 — 두 문장이 짧으나 끝맺음 됨"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "해설이 두 문장으로 짧다 — 이야기는 서나 읽을거리는 적음(약한 note).",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 이상 0 · p2-unchanged)",
+   "again": false,
+   "hintOnly": false,
+   "questionChanged": false,
+   "hintGate": [],
+   "grade": 4,
+   "gradeWhy": "4 — 세계사 교과 용어 · 설명→이름 · 이름 낯섦",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "교과 세계사 개념",
+   "carried": true,
+   "blindAnswer": null,
+   "blindOthers": [],
+   "blindAnswerWithHint": null,
+   "blindOthersWithHint": [],
+   "blindClass": null,
+   "blindClassWithHint": null,
+   "answer": {
+    "main": "스와데시 운동",
+    "also": [
+     "스와데시",
+     "Swadeshi movement",
+     "국산품 애용 운동",
+     "스와데쉬",
+     "스와데쉬 운동"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false
+  }
+ ]
+}
