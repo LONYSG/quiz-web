@@ -29,6 +29,12 @@ const BAD0 = /\b(instrumental|inst\.?|remix|live|karaoke|sped up|slowed|acoustic
 // 한국 곡의 다른 말 · 다른 편곡 판(12-16 GEN — 1부에서 Japanese/JP/JPN/Chinese/Ballad Version 이 골라졌다) · 일본 판 앨범
 const FOREIGN_VER = /[([][^)\]]*\b(japanese|japan|jpn|jp|chinese|chn|mandarin|english|eng|ballad)\b[^)\]]*[)\]]/i;
 const FOREIGN_ALBUM = /\bjapan(ese)?\b/i;
+// 다른 편곡 · 다시 부른 판(12-16 GEN — 3부에서 Club Mix · Techno Version · Slow Ver. · 2016 Version · Dialog Version 이 골라졌다):
+//   괄호 안에 Version/Ver/Mix/Edit 가 있으면 원곡 · 한국어 · 풀 · 앨범 · 라디오 · 리마스터 · 솔로 · EXO-K 꼴만 통과 · 대사 · 내레이션 판은 늘 뺀다
+const VER_WORD = /\b(ver\.?|version|mix|edit)\b/i;
+const VER_OK = /\b(original|orig|korean|kor|full|album|radio|remaster(ed)?|single|main|extended|clean|solo|exo-k)\b/i;
+const VER_NEVER = /\b(dialog(ue)?|narration|narr\.?)\b|대사|내레이션/i;
+const OTHER_VER = (t) => (String(t).match(/[([][^)\]]*[)\]]/g) ?? []).some((b) => VER_NEVER.test(b) || (VER_WORD.test(b) && !VER_OK.test(b)));
 const BAD = { test: (s) => BAD0.test(s) || /\bMR\b(?!\.)/.test(s) }; // MR 반주판(대문자 · 마침표 없음) — Mr. Chu · Mr. Simple 은 통과
 let calls = 0; let last = 0;
 
@@ -51,6 +57,7 @@ export function pick(it, results) {
   const an = [it.artist, it.lead, ...(it.artistAlt ?? []), ...(it.leadAlt ?? [])].filter(Boolean).map(NA).filter((s) => s.length >= 2 || /[가-힣]/.test(s));
   const tn = [it.title, ...(it.titleAlt ?? [])].filter(Boolean).map(norm).filter(Boolean);
   const ok = results.filter((x) => x.kind === 'song' && x.previewUrl && !BAD.test(x.trackName) && !BAD.test(String(x.collectionName ?? '').replace(/\bLive\b(?= ?(in|at))/i, ''))
+    && !OTHER_VER(x.trackName)
     && !(it.genre === 'KPOP' && (FOREIGN_VER.test(x.trackName) || FOREIGN_ALBUM.test(String(x.collectionName ?? '')))));
   const artistOk = (x) => { const n = NA(x.artistName); return an.some((s) => n.includes(s) || (s.includes(n) && n.length >= 2)); };
   const titleOk = (x) => { const n = norm(stripFeat(x.trackName)); return n && tn.includes(n); };
