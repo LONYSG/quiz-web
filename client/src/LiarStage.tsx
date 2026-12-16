@@ -8,7 +8,7 @@
 //   · 안내 문구 없음 · 접는 것 없음 · 누가 누구를 찍었나 없음 · 체크는 모서리 딱지(CornerCheck) · 가운데 맞춤 · 좌우 대칭
 // =============================================================================
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import type { Socket } from 'socket.io-client';
 import { Vote, X } from 'lucide-react';
 import Avatar from './Avatar.js';
@@ -20,6 +20,7 @@ import { CornerCheck, VoteDots } from './VoteParts.js';
 import { useShortcuts } from './shortcuts.js';
 import { useFormFactor } from './uiMode.js';
 import { PlayClock } from './PlayClock.js';
+import { markFade } from './chatFade.js';
 
 interface Props {
   socket: Socket;
@@ -214,8 +215,34 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
 
   // ── 설명 표(설명 · 토론 · 투표 — 같은 표 · 투표 때는 칸을 눌러 사람 창 → 투표하기)
   const many = mobile && !tabLand && view.order.length >= 7;
+  // ★★★ R156 B (찬종 12-16 "전부 보이기") — 휴대폰 표가 칸 안 스크롤일 때(키보드 · 낮은 화면 · 사람이 많음):
+  //   ① 차례가 바뀌면 지금 차례 칸이 표 칸 안에 온전히 보이게 **표 안에서만** 민다(scrollTop 을 직접 셈 — scrollIntoView 는 바깥 화면까지 움직일 수 있다) ·
+  //      손으로 표를 밀어 본 뒤에도 다음 차례가 오면 다시 그 칸으로 · 표 칸 크기가 바뀌어도(키보드 오름 · 채팅 줄) 그 칸이 보이게
+  //   ② "더 있다" 흐림 = 있는 부품(chatFade.markFade · data-fade-scroll — R154 결과 순위표와 같은 mask · 새 부품 없음)
+  const tableRef = useRef<HTMLOListElement>(null);
+  const turnNow = ph === 'describe' ? view.turn : null;
+  const sayCount = view.says.length;
+  useLayoutEffect(() => {
+    const ol = tableRef.current;
+    if (!ol || !mobile) return undefined;
+    const fit = (): void => {
+      const li = ol.querySelector<HTMLElement>('.liar-cell.turn')?.closest('li');
+      if (li && ol.scrollHeight > ol.clientHeight + 1) {
+        const top = li.getBoundingClientRect().top - (ol.getBoundingClientRect().top + ol.clientTop) + ol.scrollTop;
+        const pt = parseFloat(getComputedStyle(ol).paddingTop) || 0;
+        const bottom = top + li.getBoundingClientRect().height;
+        if (top - pt < ol.scrollTop) ol.scrollTop = Math.max(0, top - pt);
+        else if (bottom > ol.scrollTop + ol.clientHeight) ol.scrollTop = bottom - ol.clientHeight;
+      }
+      markFade(ol, false);
+    };
+    fit();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(fit) : null;
+    ro?.observe(ol);
+    return () => ro?.disconnect();
+  }, [mobile, turnNow, sayCount, view.order.length, ph]);
   const table = (
-    <ol className={['liar-table', mobile ? 'm' : 'pc', many ? 'many' : ''].filter(Boolean).join(' ')} data-liar-table={view.order.length} style={{ '--liar-rows': Math.ceil(view.order.length / 2) } as React.CSSProperties}>
+    <ol ref={tableRef} className={['liar-table', mobile ? 'm' : 'pc', many ? 'many' : ''].filter(Boolean).join(' ')} data-liar-table={view.order.length} data-fade-scroll={mobile ? '' : undefined} style={{ '--liar-rows': Math.ceil(view.order.length / 2) } as React.CSSProperties}>
       {view.order.map((a, i) => {
         const says = sayOf(a);
         const lastSay = says[says.length - 1] ?? null;
@@ -235,7 +262,7 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
               onClick={() => openPop(a, isVote ? 'vote' : 'see')}
             >
               {/* ★★★ R147 B — 칸 셋을 늘 그리고 꼴은 CSS 가 고른다: 표(7명 미만) = 번호 + 닉네임 · 표(휴대폰 7명 이상 · many) = 동그라미만(12-05 2차) ·
-                  키보드 동안 접은 "지금 차례" 한 줄 = 인원과 상관없이 동그라미 + 닉네임(한글 10자까지 다 보임) + 설명(넘치면 …) */}
+                  (R156 B — 키보드 동안 "지금 차례" 한 줄로 접던 꼴은 없앴다 — 키보드가 떠 있어도 위 두 꼴 그대로) */}
               <span className="liar-cell-av">
                 <Avatar xs nickname={nameOf(a)} colorIndex={pl(a)?.colorIndex ?? 0} accountId={a} avatarV={pl(a)?.avatarV ?? null} />
               </span>

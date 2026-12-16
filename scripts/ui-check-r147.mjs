@@ -216,11 +216,13 @@ async function partA(ctx) {
 // ─────────────────────────────────────────────────────────────────────────────
 const LIAR_ROW_JS = `JSON.stringify((() => {
   const rows = [...document.querySelectorAll('.liar-table > li')].filter((li) => li.getClientRects().length);
+  const all = document.querySelectorAll('.liar-table > li').length;
+  const many = !!document.querySelector('.liar-table.many');
   const turn = document.querySelector('.liar-cell.turn');
   const nick = turn ? turn.querySelector('.liar-cell-nick') : null;
   const vis = nick && nick.getClientRects().length && getComputedStyle(nick).visibility !== 'hidden';
   const av = turn ? !!turn.querySelector('.liar-cell-av .avatar, .liar-cell-av > *') && turn.querySelector('.liar-cell-av').getClientRects().length > 0 : false;
-  return { rows: rows.length, turn: !!turn, nick: vis ? nick.textContent.trim() : null, cut: vis ? nick.scrollWidth > nick.clientWidth + 1 : null, av, label: turn ? turn.getAttribute('aria-label') : null };
+  return { rows: rows.length, all, many, turn: !!turn, nick: vis ? nick.textContent.trim() : null, cut: vis ? nick.scrollWidth > nick.clientWidth + 1 : null, av, label: turn ? turn.getAttribute('aria-label') : null };
 })())`;
 export const HALF_JS = `JSON.stringify((() => {
   const log = [...document.querySelectorAll('.room .chat-log')].find((e) => e.getClientRects().length && getComputedStyle(e).display !== 'none' && getComputedStyle(e).visibility !== 'hidden');
@@ -237,7 +239,7 @@ async function partB(ctx) {
   const { ROOT, sleep } = ctx;
   const T = TAG();
   const envs = envsOr(['m360s', 'm360', 'm390', 'fold-c']);
-  const rows = ['| 엔진 | 기기 | 장면 | 접은 줄 | 닉네임 글 | 잘림 | 동그라미 | 채팅 기록(높이 · 온전한 줄 · 반 줄) | 판정 |', '|---|---|---|---|---|---|---|---|---|'];
+  const rows = ['| 엔진 | 기기 | 장면 | 보이는 칸(R156 — 옛: 접은 줄) | 닉네임 글 | 잘림 | 동그라미 | 채팅 기록(높이 · 온전한 줄 · 반 줄) | 판정 |', '|---|---|---|---|---|---|---|---|---|'];
   let n = 0, fail = 0;
   for (const eng of engines()) for (const en of envs) {
     // 라이어 10명 — 내 차례 · 남 차례
@@ -262,9 +264,11 @@ async function partB(ctx) {
         const L = JSON.parse(await P.evaluate(LIAR_ROW_JS));
         const H = JSON.parse(await P.evaluate(HALF_JS));
         const bad = [];
-        if (L.rows !== 1) bad.push(`접은 줄 ${L.rows}줄`);
-        if (!L.nick) bad.push('닉네임 글 없음');
-        if (L.cut) bad.push('닉네임 잘림');
+        // ★★★ R156 B — 잣대를 바꿈: 옛 "키보드 동안 지금 차례 한 줄로 접힘(1줄)" → 찬종 12-16 "전부 보이기"(칸 전부 · 7명 이상은 두 열 동그라미 꼴 그대로 = 닉네임 없음 · 동그라미 있음)
+        if (L.rows !== L.all) bad.push(`보이는 칸 ${L.rows}/${L.all}`);
+        if (!L.many && !L.nick) bad.push('닉네임 글 없음');
+        if (!L.many && L.cut) bad.push('닉네임 잘림');
+        if (L.many && !L.av) bad.push('동그라미 없음');
         if (H.log && H.half > 0) bad.push(`채팅 반 줄 ${H.half}`);
         n += 1; if (bad.length) fail += 1;
         await shot(P, path.join(sdir(ROOT), 'b'), `${eng}-${en}-liar10-${who}`);

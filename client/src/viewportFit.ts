@@ -19,6 +19,13 @@ import { formFactor, isMobileUi } from './uiMode.js';
 export const LOW_H = 600;
 /** 보이는 높이가 이만큼 줄면 키보드(또는 키보드 막대)가 떴다 — 주소창이 접히고 펴지는 양(약 50)보다 조금 작게 · 외장 키보드 막대 74~ 는 잡는다 */
 export const KB_MIN_PX = 48;
+/**
+ * ★★★ R156 A — 키보드가 창(innerHeight) 자체를 줄이는 꼴(옛 안드로이드)에서 "열림"으로 칠 만큼 창이 낮아진 양.
+ *   아래 막대(주소창 + 도구 줄 — 크롬 56 · 삼성 인터넷 약 96 · 막대 둘 120)가 숨었다 나오는 양보다 크고,
+ *   키보드가 뜨며 막대가 같이 숨는 때(창이 "키보드 − 막대"만 줆 — 가장 작은 휴대폰 키보드 260 − 막대 120 = 140)보다 작아야 한다.
+ *   (겹치는 꼴 — 사파리 · 새 크롬 · 삼성 · 아이패드 짧은 막대 74~ — 은 창은 그대로 · 보이는 높이만 줄어 KB_MIN_PX 로 잡는다)
+ */
+export const KB_RESIZE_PX = 130;
 
 export interface ViewportFit {
   kbOpen: boolean;
@@ -42,14 +49,29 @@ export function viewportFit(): ViewportFit {
 export function installViewportFit(): void {
   const vv = window.visualViewport;
   const root = document.documentElement;
-  // ★★★ R143 D ① — 키보드 없는 높이는 창 폭(방향)마다 따로 · innerHeight(사파리 · 새 크롬은 키보드가 와도 그대로)도 바닥으로
+  // ★★★ R143 D ① — 키보드 없는 창 높이는 창 폭(방향)마다 따로
+  // ★★★ R156 A — 열림을 두 길로 나눠 잰다(옛: "보이는 높이 < 기억한 키보드 없는 높이 − 48" 한 길):
+  //   ① 겹치는 키보드(사파리 · 새 크롬 · 삼성 인터넷 · 아이패드 짧은 막대): 창(innerHeight)은 그대로 · 보이는 높이만 준다 → 창 − 보이는 ≥ KB_MIN_PX
+  //      → 이때 창 높이는 그 자체가 지금 막대 꼴의 키보드 없는 높이다(기억을 그 값으로 바꾼다)
+  //   ② 창을 줄이는 키보드(옛 안드로이드): 창 = 보이는 · 기억한 키보드 없는 창 − 지금 창 ≥ KB_RESIZE_PX
+  //   옛 길의 결함(찬종 12-16 삼성 인터넷 사진): 글 치는 중엔 기억을 큰 쪽으로만 올렸다 → 키보드가 뜨며 아래 막대(약 96)가 숨어 창이 커진 값이 붙들림
+  //     → 뒤로 가기로 키보드만 내리면(초점 남음) 막대가 돌아와 보이는 높이가 그만큼 작아 "열림"이 남았다(초점이 빠져야 꺼짐 = 화면 한 번 터치).
+  //     막대가 숨고 나오는 양(56~120)은 ② 문턱보다 작고 ① 에선 창 − 보이는 = 0 → 열림이 아니다.
   const fullBy = new Map<number, number>();
   const fullNow = (): number => {
     const k = Math.round(window.innerWidth);
-    // ★★★ R146 — 글을 치지 않는 동안(키보드가 뜰 수 없음)의 높이가 곧 키보드 없는 높이다 → 그 값으로 바꾼다(옛: 가장 큰 값만 — 창을 낮게 줄이면 "키보드 열림"으로 셌다)
-    const f = typing() || !vv ? Math.max(fullBy.get(k) ?? 0, window.innerHeight) : Math.max(window.innerHeight, vv.height);
+    const ih = window.innerHeight;
+    // 글을 치지 않는 동안(키보드가 뜰 수 없음) · 겹치는 키보드가 떠 있는 동안 = 지금 창 높이가 키보드 없는 높이 · 창을 줄이는 꼴로 치는 중이면 큰 쪽(키보드가 줄인 창을 기억하지 않게)
+    const overlay = !!vv && ih - vv.height >= KB_MIN_PX;
+    const f = !typing() || overlay ? ih : Math.max(fullBy.get(k) ?? 0, ih);
     fullBy.set(k, f);
     return f;
+  };
+  const kbNow = (): boolean => {
+    if (!vv) return false;
+    const full = fullNow();
+    const ih = window.innerHeight;
+    return ih - vv.height >= KB_MIN_PX || full - ih >= KB_RESIZE_PX;
   };
   let open = false;
   let saved = 0;
@@ -85,7 +107,7 @@ export function installViewportFit(): void {
     if (e.target instanceof HTMLInputElement && !open) saved = window.scrollY;
   };
   const onResize = (): void => {
-    if (vv && vv.height < fullNow() - KB_MIN_PX) {
+    if (kbNow()) {
       open = true;
     } else if (open) {
       open = false;
