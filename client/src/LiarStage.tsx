@@ -29,6 +29,8 @@ interface Props {
   myAccountId: string;
   serverNow: () => number;
   mobile?: boolean;
+  /** ★★★ R157 — 내가 방장인가(머리 줄 [바로 투표] — 설명 · 토론 단계에만) */
+  isHost?: boolean;
 }
 
 /** ★★★ R139 2-B — 채팅 칸이 지금 무엇을 받나(서버와 같은 갈래 — liarChatGate) · null = 보통 채팅 */
@@ -66,7 +68,7 @@ const SUB: Partial<Record<LiarView['phase'], string>> = { revote: '다시 투표
 
 type Pop = { who: string; mode: 'spot' | 'see' | 'vote' } | null;
 
-export default function LiarStage({ socket, view, players, myAccountId, serverNow, mobile = false }: Props) {
+export default function LiarStage({ socket, view, players, myAccountId, serverNow, mobile = false, isHost = false }: Props) {
   // ★★★ R143 F — 태블릿 가로(판 열 폭 700 안팎)는 PC 꼴: 7명 이상이어도 닉네임을 보인다
   const tabLand = useFormFactor() === 'tablet-land';
   const [, tick] = useState(0);
@@ -161,6 +163,17 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
     const t = window.setTimeout(() => setCueShown((c) => (c?.key === cueKey ? null : c)), LIAR_CUE_MS);
     return () => window.clearTimeout(t);
   }, [cueKey]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // ★★★ R157 (찬종 12-16 안 1) — 방장 [바로 투표]: 설명(describe · spotlight) · 토론(discuss)에서만 · 누르면 바로(확인 창 없음 — 템포가 목적) ·
+  //   누른 뒤 단계가 바뀔 때까지 다시 못 누름(꺼진 단추 꼴) · 단축키 없음(Alt+S 는 토론 끝)
+  const hostVoteOn = isHost && (ph === 'describe' || ph === 'spotlight' || ph === 'discuss');
+  const hvKey = `${view.round}:${ph}:${view.bout}:${view.lap ?? 1}:${view.turn ?? ''}`;
+  const [hvSent, setHvSent] = useState('');
+  const hostVote = () => {
+    if (!hostVoteOn || hvSent === hvKey) return;
+    setHvSent(hvKey);
+    socket.emit('liar.hostVote', {});
+  };
 
   // [토론 끝] · Alt+S(넘기기와 같은 단축키 · 다른 그림)
   const discussToggle = () => me && ph === 'discuss' && socket.emit('liar.discussEnd', { on: !view.myDiscussDone });
@@ -510,6 +523,23 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
         )}
         {(SUB[ph] || (view.revote && isVote) || lapSub) && <span className="chip liar-sub" data-liar-sub>{SUB[ph] ?? (lapSub || '다시 투표')}</span>}
         <span className="mg-spacer" />
+        {hostVoteOn && (
+          /* ★★★ R157 — 꼴 = 퀴즈 방 [방장 넘기기](host-next) 그대로 · 자리 = 판 시계 바로 왼쪽 · 머리 줄 빈 폭이 모자라면 아이콘만(styles.css R157 · @container liarhead) */
+          <button
+            type="button"
+            className="host-next liar-host-vote"
+            data-liar-host-vote=""
+            aria-label="바로 투표"
+            title="바로 투표"
+            disabled={hvSent === hvKey}
+            aria-pressed={hvSent === hvKey}
+            onMouseDown={(e) => e.preventDefault() /* 채팅 칸 커서 · 휴대폰 키보드는 그대로 */}
+            onClick={hostVote}
+          >
+            <Icon icon={Vote} />
+            <span className="liar-hv-label">바로 투표</span>
+          </button>
+        )}
         {ph === 'reveal' ? <NextDots total={NEXT_DOTS} lit={dotsLeft(view.phaseEndsAt - now)} label={`${left}초 후 넘어가요`} className="liar-left" /> : <PlayClock sec={left} urgent={left <= URGENT_SEC && left > 0} game="liar" data-liar-left="" />}
       </header>
       {/* ★★★ R143 A — 남은 시간은 머리 줄 숫자 하나(줄어드는 막대 뺌 · 모든 게임 같게) */}

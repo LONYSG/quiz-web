@@ -77,6 +77,7 @@ const GAME_RULES: readonly { mode: RoomMode; label: string; lines: readonly stri
       '한 명이 라이어, 키워드를 몰라요.',
       '차례로 키워드를 한 줄씩 설명해요.',
       `${sec(LIAR.DISCUSS_MS)}초 토론하고 라이어를 투표해요.`,
+      '방장은 설명 · 토론 중에 [바로 투표]로 넘길 수 있어요.', // ★★★ R157
       '지목되면 변론하고, 죽일지 정해요.',
       `살리면 다시 투표, ${LIAR.VOTE_BOUTS}바퀴까지예요.`,
       '라이어는 끝에 키워드를 맞혀 볼 수 있어요.',

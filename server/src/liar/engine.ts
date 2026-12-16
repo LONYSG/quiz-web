@@ -35,12 +35,16 @@ import { config } from '../config.js';
 import { SHORT_HANDED_NOTE } from '@quiz/shared';
 
 export interface LiarVoteLog {
-  stage: 'vote' | 'revote' | 'final';
+  /** ★★★ R157 — 'hostVote' = 방장이 [바로 투표]로 넘긴 자리(표 없음 · from = 넘긴 단계 · lap · turn = 그때 설명 바퀴 · 차례 0부터) */
+  stage: 'vote' | 'revote' | 'final' | 'hostVote';
   accusedNo: number;
   /** ★ R087 — 몇 바퀴째 */
   bout: number;
   votes: Record<string, string | boolean>;
   result: string | null;
+  from?: LiarPhase;
+  lap?: number;
+  turn?: number;
 }
 
 export interface LiarRound {
@@ -525,6 +529,30 @@ export function liarDiscussEnd(room: Room, accountId: string, on: boolean = true
   if (on) r.discussDone.add(accountId);
   else r.discussDone.delete(accountId);
   maybeEndDiscuss(room, r, Date.now());
+  return 'ok';
+}
+
+/**
+ * ★★★ R157 (찬종 12-16 안 1 "방장 바로 투표") — 방장이 설명(describe · spotlight) · 토론(discuss) 중에 누르면
+ *   남은 설명 차례(두 바퀴 판이면 남은 바퀴까지) · 토론을 끊고 **보통 때와 똑같은 지목 투표**로 넘어간다(투표 뒤 절차 · 점수 그대로).
+ *   · 방장만 · 그 세 단계만 — 그 밖 · 방장 아님 = 조용히 무시(상태 안 바뀜 · 'not_now' | 'bad' 를 돌려줄 뿐 소켓은 아무것도 보내지 않는다)
+ *   · 차례가 안 온 사람의 설명은 넣지 않는다(빈칸 — [미제출]이 아니다) · 방장이 구경꾼 · 라이어여도 된다 · 연타 · 겹침은 단계 검사로 한 번만
+ *   · 기록 = liar_rounds.votes(투표 기록 JSON)에 { stage: 'hostVote' } 한 줄(있는 틀 · 마이그레이션 없음)
+ */
+export const HOST_VOTE_NOTE = '방장이 바로 투표로 넘겼습니다.';
+export function liarHostVote(room: Room, accountId: string): LiarInputResult {
+  const r = room.game?.liar?.cur;
+  if (!r || room.state !== 'LIAR') return 'not_now';
+  if (room.hostAccountId !== accountId) return 'bad';
+  if (r.phase !== 'describe' && r.phase !== 'spotlight' && r.phase !== 'discuss') return 'not_now';
+  const now = Date.now();
+  const from = r.phase;
+  r.voteLog.push({ stage: 'hostVote', accusedNo: r.accusedTried.length + 1, bout: r.bout, votes: {}, result: null, from, lap: r.lap, turn: r.turn });
+  r.spot = null;
+  startVote(room, r, now, 'vote');
+  broadcastSystem(room, HOST_VOTE_NOTE);
+  broadcast(room);
+  console.log(`[liar] ${room.id} 라운드 ${r.no} — 방장 바로 투표(${from === 'discuss' ? '토론' : `설명 ${r.lap}바퀴 ${r.turn + 1}번째 차례`} · 투표 ${r.bout}바퀴)`);
   return 'ok';
 }
 

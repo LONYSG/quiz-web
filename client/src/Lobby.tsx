@@ -577,6 +577,15 @@ export default function Lobby({
     // 내 차례 · 지목 · 맞히기가 되면 채팅 칸에 커서가 저절로
     if (liarModeKey) inputRef.current?.focus({ preventScroll: true });
   }, [liarModeKey]);
+  // ★★★ R157 — 방장 [바로 투표]로 내 설명 차례가 끊기면(설명 칸 → 곧장 투표) 치던 글은 버린다(낸 것만 남는다 · 채팅으로 새지 않게).
+  //   설명 단계가 투표로 바로 가는 길은 바로 투표 하나뿐 — 시간 끝 · 낸 뒤 넘어감(spotlight · 다음 차례 · 토론)은 그대로 둔다
+  const liarPhaseNow = state === 'LIAR' ? (snapshot.liar?.phase ?? null) : null;
+  const liarPrev = useRef<{ mode: typeof liarMode; phase: string | null }>({ mode: null, phase: null });
+  useEffect(() => {
+    const was = liarPrev.current;
+    liarPrev.current = { mode: liarMode, phase: liarPhaseNow };
+    if (was.mode === 'say' && was.phase === 'describe' && liarPhaseNow === 'vote') setDraft('');
+  }, [liarMode, liarPhaseNow]);
   // ★★ R039 — 참여자 칸의 이모티콘: 계정마다 마지막 이모티콘을 6초 동안
   const [emojiNow, setEmojiNow] = useState(() => Date.now());
   const lastEmojiOf = useMemo(() => {
@@ -1478,7 +1487,7 @@ export default function Lobby({
 
             {/* ── ★★★ R082 — 라이어 게임 판 */}
             {state === 'LIAR' && snapshot.liar && !snapshot.result && (
-              <LiarStage socket={socket} view={snapshot.liar} players={snapshot.players} myAccountId={snapshot.me.accountId} serverNow={serverNow} mobile={liarMobile} />
+              <LiarStage socket={socket} view={snapshot.liar} players={snapshot.players} myAccountId={snapshot.me.accountId} serverNow={serverNow} mobile={liarMobile} isHost={snapshot.me.isHost} />
             )}
 
             {/* ── ★★ 문제 화면 (카드 하나) */}

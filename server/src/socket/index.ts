@@ -107,7 +107,7 @@ import { emojiAllowedOn, emojiIdOfChar, isEmojiId, isSpecialEmoji, ownedEmojiIds
 import { broadcastSystem } from '../rooms/systemChat.js';
 import type { Room } from '../rooms/types.js';
 import { currentSeq, nextSeq } from '../seq.js';
-import { liarAppeal, liarAppealVote, liarChatGate, liarDiscussEnd, liarFinal, liarTestFirstSpeaker, liarTestNextLiar, liarTestStep, liarVote } from '../liar/engine.js';
+import { liarAppeal, liarAppealVote, liarChatGate, liarDiscussEnd, liarFinal, liarHostVote, liarTestFirstSpeaker, liarTestNextLiar, liarTestStep, liarVote } from '../liar/engine.js';
 import { noteSongFail } from '../song/mode.js';
 import { friendGate, hiddenFor, publicClosed, siteOf } from '../site.js';
 import { drawChatGate, drawClear, drawFill, drawGiveUp, drawHint, drawKingVote, drawTestLongWord, drawTestNextDrawer, drawTestStep, drawRedo, drawReroll, drawStroke, drawUndo, rerollCostNow, rerollTicket } from '../draw/engine.js';
@@ -1199,6 +1199,11 @@ function registerRoomHandlers(socket: Socket): void {
     },
     ({ socket: s, room, session, payload }) => liarReply(s, liarDiscussEnd(room, session.accountId, payload.on)),
   );
+  // ★★★ R157 (찬종 12-16) — 방장 [바로 투표](설명 · 토론 중 → 지목 투표). 방장 아님 · 다른 단계 = 조용히 무시:
+  //   requireHost(NOT_HOST 오류 창) · allowedStates(INVALID_STATE — 판이 막 끝난 순간의 늦은 누름) · liarReply(늦은 표 안내)를 쓰지 않는다(상태 · 방장 검사는 liarHostVote 안) — 방장이 넘어가는 순간 · 연타의 둘째 표에 알림이 뜨면 안 된다
+  onRoom<Record<string, never>>(socket, 'liar.hostVote', { parse: () => ({}) }, ({ room, session }) => {
+    liarHostVote(room, session.accountId);
+  });
   // ★ R091 (D-348) — 이의제기(라이어만 · 맞히기 오답 직후) · 인정/기각(라이어 빼고)
   onRoom<Record<string, never>>(socket, 'liar.appeal', { allowedStates: ['LIAR'], parse: () => ({}) }, ({ socket: s, room, session }) => liarReply(s, liarAppeal(room, session.accountId)));
   onRoom<{ yes: boolean }>(
