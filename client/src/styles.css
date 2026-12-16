@@ -10823,6 +10823,8 @@ button.gb-make { display: inline-flex; align-items: center; gap: 0.35em; padding
 .manage-rows { display: flex; flex-direction: column; gap: 6px; }
 button.manage-row { display: flex; align-items: center; gap: 8px; width: 100%; margin: 0; min-height: 44px; text-align: left; }
 button.manage-row .manage-name { flex: 1 1 auto; }
+/* ★★★ R158 ② — 아이콘 있는 방 관리 줄(휴대폰 · 아이패드 ☰ "게임 종료") = 메뉴 줄(.menu-item)과 같은 아이콘 ↔ 글 틈 10 → 글 시작선 = 초대 · 바로 투표 */
+button.manage-row.has-ico { gap: 10px; }
 button.manage-row .manage-val { display: inline-flex; align-items: center; gap: 4px; color: var(--text-dim); font-weight: 700; }
 .menu-group { margin: 0; font-size: 0.75rem; font-weight: 800; color: var(--text-dim); }
 .menu-group + .manage-rows { margin-top: -6px; }

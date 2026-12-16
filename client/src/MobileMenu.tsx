@@ -87,7 +87,7 @@ export default function MobileMenu({ shopDot = false, onLastGame = null, canRena
         {manage?.inGame && (
           <>
             <p className="menu-group">게임</p>
-            <ManageRows endOnly>
+            <ManageRows endOnly endIcon>
               {hv && (
                 <button
                   type="button"

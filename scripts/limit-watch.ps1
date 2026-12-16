@@ -29,7 +29,10 @@ param(
   [string]$GptDir = '',
   [switch]$NoGpt,
   [string]$ResumeDir = '',
-  [int]$SettleSec = 20
+  [int]$SettleSec = 20,
+  # R158 3: windows that may "stop by themselves" on the grace notice, and the prefix of their end commit ("R157 <end>")
+  [string]$RoundPrefix = 'Main=R,Gen=G,Verify=V',
+  [string]$GitDir = ''
 )
 $repo = Split-Path -Parent $PSScriptRoot
 $dir = $(if ($StateDir) { $StateDir } else { Join-Path $repo 'tmp\main-remote' })
@@ -153,6 +156,59 @@ function Get-Limit($f) {
   return @{ notice = $notice; text = $text; armed = $armed }
 }
 
+# ---- R158 3: the window stopped BY ITSELF on the harness grace notice (seen 12-16 22:28, Main + Gen) ----
+#   The harness first sends a user line "[Usage limit reached; a short grace allowance remains ... end by telling the user ...]".
+#   The window then wraps up and ends its turn itself. If the real limit notice ("model":"<synthetic>") never comes
+#   and Claude did not arm "continue automatically", nothing resumes the session - Get-Limit above sees nothing.
+#   Stopped by itself = ALL of (narrow on purpose - closing a working window is far worse than a late restart):
+#     a) a grace notice line (the real user line, not a quote of it inside a tool result) in the tail
+#     b) after it: no synthetic limit notice (old path), no "continue automatically" / "limit reset" line, no
+#        "[Earlier usage-limit notes no longer apply" line (all mean Claude handles it or it already went on)
+#     c) the last real line (user/assistant) is an assistant line with stop_reason end_turn = turn over, waiting
+#        for input (a pending tool call / AskUserQuestion, a tool result or a new prompt = still working)
+#     d) some assistant text after the notice says limit (Korean "han-do" or "usage limit") - the window's own words
+#     e) quiet: the newest timestamped line is >= SELF_QUIET_MIN old (not the file time - metadata lines without a
+#        timestamp are rewritten long after the turn, e.g. 1e428d84 file time 00:17, last line 22:29)
+#     f) (checked by the caller) the round is not finished: no "<prefix><n> <end>" commit since the window started
+$SELF_QUIET_MIN = 15
+$GRACE_RE = '"type":"user".*"message":\{"role":"user","content":"\[Usage limit reached;'
+$HANDLED_RE = '("subtype":"informational".*(continue automatically|limit reset))|("content":"\[Earlier usage-limit notes no longer apply)'
+$SAYS_LIMIT = '(\uD55C\uB3C4|usage limit)'   # han-do (limit) - .NET regex escapes keep this file ASCII
+function Get-SelfStop($f) {
+  $lines = @(Read-Tail $f.FullName)
+  $g = -1
+  for ($i = $lines.Count - 1; $i -ge 0; $i--) { if ($lines[$i] -match $GRACE_RE) { $g = $i; break } }
+  if ($g -lt 0) { return $null }
+  $notice = & $tsOf $lines[$g]
+  $lastTs = $notice; $lastReal = $null; $says = $false
+  for ($i = $g + 1; $i -lt $lines.Count; $i++) {
+    $l = $lines[$i]
+    if ($l -match '"model":\s*"<synthetic>"') { return $null }   # the real notice came - the old path owns it
+    if ($l -match $HANDLED_RE) { return $null }
+    $t = & $tsOf $l; if ($t -and $t -gt $lastTs) { $lastTs = $t }
+    # a real line: a user turn ("type":"user","message":{"role":"user" - prompt, notification, tool result) or a model reply
+    #   ("message":{"model":"claude-..." - in replies the top-level "type" comes AFTER the message object)
+    if ($l -match '^\{[^{]*"type":"user","message":\{"role":"user"' -or $l -match '^\{[^{]*"message":\{"model":"claude-') { $lastReal = $l }
+    if (-not $says -and $l -match '"type":"assistant"' -and $l -match '"model":"claude-') {
+      try { $j = $l | ConvertFrom-Json; foreach ($c in @($j.message.content)) { if ($c.type -eq 'text' -and $c.text -match $SAYS_LIMIT) { $says = $true } } } catch {}
+    }
+  }
+  if (-not $lastReal) { return $null }
+  if (-not ($lastReal -match '"type":"assistant"' -and $lastReal -match '"stop_reason":"end_turn"')) { return $null }
+  if (-not $says) { return $null }
+  return @{ notice = $notice; last = $lastTs }
+}
+$prefixOf = @{}
+foreach ($kv in ($RoundPrefix -split ',')) { $p = $kv -split '='; if ($p.Count -eq 2 -and $p[0]) { $prefixOf[$p[0].Trim()] = $p[1].Trim() } }
+function Get-RoundDone([string]$w, [datetime]$since) {
+  if (-not $prefixOf.ContainsKey($w)) { return 'n/a' }
+  $gd = $(if ($GitDir) { $GitDir } else { $repo })
+  try { $r = (& node (Join-Path $PSScriptRoot 'limit-watch\round-done.mjs') $prefixOf[$w] $since.ToString('s') $gd 2>$null | Out-String).Trim() } catch { $r = '' }
+  if ($r -like 'done*') { return 'done' }
+  if ($r -eq 'open') { return 'open' }
+  return 'unknown'   # cannot tell - treated as finished (left alone)
+}
+
 function Stop-Win([string]$w, $win) {
   # same as main-remote.ps1 -Stop: the window's powershell and everything under it (claude) - checked to be that very process just above
   & taskkill.exe /PID $win.pid /T /F | Out-Null
@@ -211,6 +267,19 @@ foreach ($w in $Windows) {
   $f = Get-SessionFile $w $win.started
   if (-not $f) { Note "$w alive, no session file"; $s.status = 'no-session'; $state[$w] = $s; continue }
   $lim = Get-Limit $f
+  $self = $null
+  if (-not $lim -and $prefixOf.ContainsKey($w)) {
+    $self = Get-SelfStop $f
+    if ($self) {
+      $sq = ($now - $self.last).TotalMinutes
+      if ($sq -lt $SELF_QUIET_MIN) { Note "$w stopped itself on the grace notice but only $([int]$sq)m quiet"; $state[$w] = $s; continue }
+      $rd = Get-RoundDone $w $win.started
+      if ($rd -ne 'open') { Note "$w stopped itself on the grace notice but the round is $rd - left as it is"; $state[$w] = $s; continue }
+      # same path as a limit without a readable reset time: restart now (the retry gap still applies); if the limit
+      # is still on, the new session gets the real notice with a reset time and the old path waits for it
+      $lim = @{ notice = $self.notice; text = ''; armed = $false; self = $true; quiet = $sq }
+    }
+  }
   if (-not $lim) {
     Note "$w session $($f.BaseName.Substring(0,8)) not limited"
     # it went on (Claude's own auto-continue at the reset, or our restart) - one line so the admin page stops showing the limit
@@ -218,7 +287,7 @@ foreach ($w in $Windows) {
     if ($s.status -and $s.status -ne 'ok') { $s.status = 'ok'; $s.retryAt = $null }
     $state[$w] = $s; continue
   }
-  $quiet = ($now - $f.LastWriteTime).TotalMinutes
+  $quiet = $(if ($lim.self) { $lim.quiet } else { ($now - $f.LastWriteTime).TotalMinutes })
   if ($quiet -lt $QUIET_MIN) { Note "$w limited but still writing ($([int]$quiet)m)"; $state[$w] = $s; continue }   # still writing - not stopped yet
   $reset = Get-Reset $lim.text $lim.notice
   $due = $(if ($reset) { $reset.AddMinutes($(if ($lim.armed) { $GRACE_MIN } else { 2 })) } else { $lim.notice })
@@ -244,10 +313,10 @@ foreach ($w in $Windows) {
     $s.status = 'no-resume'; $s.notice = $nkey; $state[$w] = $s
     continue
   }
-  Say "$w limited (session $($s.session) quiet $([int]$quiet)m$(if ($reset) { ' reset ' + (& $hm $reset) })$(if ($lim.armed) { ' auto-continue did not happen' })) - restarting with resume prompt"
+  Say "$w limited (session $($s.session) quiet $([int]$quiet)m$(if ($reset) { ' reset ' + (& $hm $reset) })$(if ($lim.armed) { ' auto-continue did not happen' })$(if ($lim.self) { ' stopped itself on the grace notice' })) - restarting with resume prompt"
   if ($DryRun) { continue }
   # the events line goes first: the admin page then reads the short gap as a restart, not as "window closed"
-  Ev $w "limit-watch: restarting after usage limit - session $($s.session)"
+  Ev $w "limit-watch: restarting after usage limit$(if ($lim.self) { ' (stopped itself on the grace notice)' }) - session $($s.session)"
   Stop-Win $w $win
   Start-Sleep 3
   $err = Start-Win $w

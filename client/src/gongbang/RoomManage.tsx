@@ -11,7 +11,7 @@ import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } fro
 import { createPortal } from 'react-dom';
 import type { Socket } from 'socket.io-client';
 import { GONGBANG, minPlayersOf, type RoomKind } from '@quiz/shared';
-import { ChevronRight, Lock, Minus, Plus } from 'lucide-react';
+import { ChevronRight, CircleStop, Lock, Minus, Plus } from 'lucide-react';
 import Icon from '../Icon.js';
 import PopupClose from '../PopupClose.js';
 import { openPopup, usePopup } from '../popup.js';
@@ -109,8 +109,10 @@ export function CapStepper({ value, low, onChange, name }: { value: number; low:
 /**
  * 방 관리 줄들 — ★★★ R139 1-G: 로비(방 대기)의 [방 관리] 창이 쓴다(정원 · 방 잠금 · 방 종류).
  *   판 중에는 방 대기 카드가 없으므로 "게임 종료"만 ⚙ · ☰ 에 남는다(endOnly — 같은 부품).
+ *   ★★★ R158 ② — endIcon: 휴대폰 · 아이패드 ☰(MobileMenu — 같은 부품) 의 "게임" 묶음은 다른 메뉴 줄이 모두 아이콘 + 글이라 "게임 종료"에도 아이콘(CircleStop — 같은 Lucide 선 아이콘 묶음의 "정지" · 처음 쓴 빈 네모(Square)는 바로 위 "바로 투표"의 체크 상자 아이콘과 짝으로 읽혀 바꿈 — gpt 사진 검수) · 글 시작선 = 초대 · 바로 투표.
+ *   PC ⚙ "게임" 탭은 이 줄이 혼자 서 있어(이웃 줄 없음) 그대로 · 방 관리 창(정원 · 잠금 · 방 종류)은 판 밖이라 이 줄이 없다
  */
-export function ManageRows({ endOnly = false, children = null }: { endOnly?: boolean; children?: ReactNode } = {}) {
+export function ManageRows({ endOnly = false, endIcon = false, children = null }: { endOnly?: boolean; endIcon?: boolean; children?: ReactNode } = {}) {
   const c = useManageCtx();
   if (!c) return null;
   return (
@@ -145,7 +147,8 @@ export function ManageRows({ endOnly = false, children = null }: { endOnly?: boo
         </>
       )}
       {c.inGame && (
-        <button type="button" className="menu-item manage-row" data-manage="end" onClick={() => openPopup('host-end')}>
+        <button type="button" className={endIcon ? 'menu-item manage-row has-ico' : 'menu-item manage-row'} data-manage="end" onClick={() => openPopup('host-end')}>
+          {endIcon && <Icon icon={CircleStop} />}
           <span className="manage-name">게임 종료</span>
           <span className="manage-val" />
           <Icon icon={ChevronRight} />
