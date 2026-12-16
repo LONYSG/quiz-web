@@ -24,4 +24,16 @@
  · 이 key 가 DB 에 이미 있으면 다시 싣지 않고 보고에.
  · 보고 `ai-out/G148.txt`(G145 꼴 · 짧게 — 실 · dev 칸을 나눈다 · 실 DB 활성의 등급 분포(1~5 장수 · %)와 목표(3: 30 · 2: 25 · 4: 20 · 1: 15 · 5: 10)에 견준 한 줄). 산출물 이름은 g148 로(`scripts/g148-apply.mjs` · `g148-verify.mjs` · `ai-out/G148.txt` · `data/pipeline/audit/g148-*` · 임시 폴더 `tmp/g148/`).
  · 지금 같은 PC 에서 설계 창 · MAIN(R156 — `client/` · `scripts/ui-check*` · 검사 서버) · gpt(고침-25)가 같이 돈다. MAIN 의 파일 · 테스트 서버 · dev 서버를 건드리지 않는다 · dev DB 는 **더하기만**. 노래(G147)의 `--apply` 가 도는 중이면 끝난 뒤에 시작한다(굴 · 백업은 한 번에 한 일만).
- · 끝: 내 산출물만 파일 이름으로 `git add` · `git mv ai-out/briefs/gen-next.md ai-out/briefs/gen-G148.md` · 커밋(제목에 `G148 끝`) → `git fetch` → 뒤처져 있으면 `git pull --rebase`(`--autostash` 없이 · 안 되면 `git merge origin/main`) → push · "G148 끝" 한 줄 → **G147 의 다음 부로 돌아간다**. `찬종-확인.md` 에는 쓰지 않는다.
+ · 끝: 내 산출물만 파일 이름으로 `git add` · 커밋(제목에 `G148 끝` — ★ 이 파일은 아직 옮기지 않는다 · 아래 "이어서 G149" 를 바로 한다) → `git fetch` → 뒤처져 있으면 `git pull --rebase`(`--autostash` 없이 · 안 되면 `git merge origin/main`) → push · "G148 끝" 한 줄 → **G147 의 다음 부로 돌아간다**. `찬종-확인.md` 에는 쓰지 않는다.
+
+════════════════════════════════════════════════════════════
+[이어서 — GEN G149 — ★ **고침-25 싣기(V142 ok 45장)** : G148 을 끝내고 커밋 · push 한 뒤 바로 이어서 · 실 DB → dev · 카드 글은 한 글자도 고치지 않는다 · 어림 20분]  (방법 = `ai-out/briefs/gen-G146.md`(고침-24 싣기 — 그 파일이 가리키는 `gen-G139.md` 의 고침 싣기 절)를 그대로 따르고 **아래 적은 것만 바꾼다** · 스크립트 `scripts/g146-apply.mjs` 를 본떠 `g149-apply.mjs` · `g146-verify.mjs` → `g149-verify.mjs` · 꼬리표 '#g149-' · 판정 `ai-out/V142.txt`)
+ · **첫 값** = G148 끝 값(실 10,757 + G148 이 실은 수 · dev 10,273 + 같은 수 — G148 보고의 값과 맞춰 본다). 끝 점검 최대값 = 그 값 + 45. 백업 `ssh quizdojang 'sudo -n quizdojang-backup g149'`.
+ · **싣는 것**: 판정 `data/pipeline/audit/v142-fix25.json`(51장 = ok 45 · fix 6 · need 0)의 verdict `ok` 45장(스크립트로 다시 세어 맞춰 본다 — hintOnly 2장 · again 5장 + 대기천 · needRetry 7장 포함). 카드 = `web-desk/tone/받은것/새카드-고침-25.json` 의 같은 key · 재료 = `web-desk/tone/보낼것/새카드-고침-25.json` 의 `material` · `chunk`. 등급 · 알가치 · `add` · `answer` = v142-fix25 값(질문이 바뀐 장 · needRetry 는 새로 매긴 값).
+ · ★ **인정 답은 고친 카드의 `also` 가 기준**: n14163 밤섬에 "율도" · n14285 아기장수 설화에 "아기장수" · n14549 델피니움에 "참제비고깔" · n14570 캔디데이트에 "후보자" · "후보" · n14349 배채법에 "북채법"이 다시 들어가지 않게 · n13989 마라톤 수영에는 "오픈워터 수영"을 더한다.
+ · 판정이 권한 인정 답(`add`): n14307 상화 + **상화떡**(게이트가 정하는 대로).
+ · again 장(n13743 절미운동은 fix 라 안 싣는다 · n13869 · n13888 · n13905 · n13989 · n14062 · n14043)은 24차 카드다 — 분류 · 재료는 고침-25 입력의 `material` · `chunk` 로.
+ · fix 6장(n14142 마리이야기 · n14164 독살 · n14250 아리아드네의 실 · n14546 철쭉 · n14588 마라톤의 벽 · n14610 큰부리새)은 싣지 않는다(다음 고침 묶음에 얹는다). ※ 스크립트로 verdict 를 읽어 거른다 — 위 again 목록과 다르면 판정 파일이 맞다.
+ · `FORM_OK` 는 빈 채로. 게이트에 걸리면 싣지 말고 보고. 이 key 가 DB 에 이미 있으면 다시 싣지 않고 보고에.
+ · 보고 `ai-out/G149.txt`(G146 꼴 · 짧게 · 실 DB 활성의 등급 분포 한 줄). 산출물 이름 g149.
+ · 끝: 내 산출물만 파일 이름으로 `git add` · **이때 `git mv ai-out/briefs/gen-next.md ai-out/briefs/gen-G148.md`**(G148 끝에서는 옮기지 말고 여기서 옮긴다 — 이 파일에 두 판이 다 있다) · 커밋(제목에 `G149 끝`) → fetch → push · "G149 끝" 한 줄 → **G147(노래)로 돌아간다**.
