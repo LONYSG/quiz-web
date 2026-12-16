@@ -1,0 +1,101 @@
+[
+{"key":"n14682","verdict":"ok","claims":[
+{"where":"question","text":"여러 항공사가 저마다의 편명으로 같은 비행편을 판매","by":"core"},
+{"where":"question","text":"실제 비행은 한 항공사가 맡지만","by":"story3"},
+{"where":"hint","text":"같은 항공 동맹에 속한 회사들이 맺는 계약에 흔히 포함됩니다","by":"hintIdea"},
+{"where":"explanation","text":"코드셰어라는 말은 콴타스와 아메리칸항공이 1989년에 만들었습니다","by":"story1"},
+{"where":"explanation","text":"이듬해 호주와 미국의 여러 도시를 잇는 노선에서 두 회사 간 첫 코드셰어 항공편을 제공했습니다","by":"story1"}],
+"fixes":[],"unsureLines":[],"legend":false,"legendNote":"","note":"also 에 공동운항 있음(표기 여럿 확인). 이웃 개념 항공 동맹은 질문이 판매 방식으로 좁힘.","wikiOnlyBone":false,"minor":false,"personAnswer":false,"personTier":"","personWhy":"","why":"","hintGate":[]},
+{"key":"n14683","verdict":"fix","claims":[
+{"where":"question","text":"수면 바로 아래의 맨 앞부분이 둥글게 튀어나오도록 만든 구조","by":"core"},
+{"where":"hint","text":"파도의 골이 배 앞에서 일어난 파도의 마루와 만나 물결을 줄입니다","by":"hintIdea"},
+{"where":"explanation","text":"선박 설계자 데이비드 테일러가 고안한 것으로 알려져 있습니다","by":"story2"},
+{"where":"explanation","text":"이 구조를 단 대형 선박은 구조가 비슷한 다른 배보다 일반적으로 연료 효율이 12~15% 높습니다","by":"story1","note":"quote 는 '이것이 없는 비슷한 배'(similar vessels without them) 와 비교. 카드의 '구조가 비슷한 다른 배'는 비교 대상(없는 배)이 빠져 뜻이 흐려짐"}],
+"fixes":[{"field":"explanation","span":"구조가 비슷한 다른 배보다","why":"story1 quote: similar vessels without them — 이 구조가 없는 비슷한 배와 비교","right":"이 구조가 없는 비슷한 배보다","kind":"context"}],
+"unsureLines":[],"legend":false,"legendNote":"","note":"질문의 '둥글게 튀어나온 맨 앞부분'은 이름 뜻(구상=공 모양, 선수=앞)을 말로 푼 정의 — answerleak 아님(낱말 그대로는 없음).","wikiOnlyBone":true,"minor":false,"personAnswer":false,"personTier":"","personWhy":"","why":"해설 비교 대상 '구조가 비슷한 배' — 원문은 이 구조가 없는 비슷한 배","hintGate":[]},
+{"key":"n14684","verdict":"fix","claims":[
+{"where":"question","text":"한 나라의 항공사가 다른 나라 위를 지나거나 그 나라에 내려 영업할 수 있도록 정한 권리 묶음","by":"core"},
+{"where":"hint","text":"첫 번째 권리에 해당하는 비행은 상대국 땅에 내리지 않고 상공만 지나갑니다","by":"story2"},
+{"where":"explanation","text":"1944년 시카고 협약에서 국제선 운항을 어디까지 허용할지를 두고 의견이 엇갈린 끝에 정리됐습니다","by":"story1"}],
+"fixes":[{"field":"explanation","span":"항공의 자조는","why":"오타 — 정답 이름 '항공의 자유'","right":"항공의 자유는","kind":"form"}],
+"unsureLines":[],"legend":false,"legendNote":"","note":"해설이 한 문장뿐이고 이야기 끝맺음이 약함(재료 story3 · hintIdea 미사용) — 판정은 오타만 fix.","wikiOnlyBone":false,"minor":false,"personAnswer":false,"personTier":"","personWhy":"","why":"해설 오타 '항공의 자조'","hintGate":[]},
+{"key":"n14685","verdict":"fix","claims":[
+{"where":"question","text":"속도가 붙으면 아래 달린 구조물에 받는 힘으로 몸통을 물 위로 들어 올려 저항을 줄이는 선박","by":"core"},
+{"where":"hint","text":"1919년에 시속 114km의 수상 세계 기록을 세워 약 20년간 조지한 사례","by":"story1"},
+{"where":"explanation","text":"제작과 정비가 복잡해 널리 보급되는 데 한계가 있었습니다","by":"story3"}],
+"fixes":[{"field":"hint","span":"약 20년간 조지한 사례","why":"오타 — story1: which stood for two decades(20년간 유지)","right":"약 20년간 유지된 사례","kind":"form"}],
+"unsureLines":[],"legend":false,"legendNote":"","note":"해설 한 문장 — 이야기 끝맺음 약함. 하이드로포일 표기는 also 에 있음.","wikiOnlyBone":true,"minor":false,"personAnswer":false,"personTier":"","personWhy":"","why":"힌트 오타 '조지한'","hintGate":[]},
+{"key":"n14686","verdict":"ok","claims":[
+{"where":"question","text":"방향을 자북 기준으로 재고 10도 단위로 나타낸 01부터 36까지의 표기","by":"core"},
+{"where":"hint","text":"무전으로는 15를 '십오'라고 하지 않고 한 자리씩 읽습니다","by":"hintIdea"},
+{"where":"explanation","text":"활주로 번호는 지구 자기장이 변하면 달라질 수 있습니다","by":"story2"},
+{"where":"explanation","text":"런던 스탠스테드 공항은 2009년에 밤사이 05와 23을 04와 22로 바꿨습니다","by":"story3"}],
+"fixes":[],"unsureLines":[],"legend":false,"legendNote":"","note":"'영국'은 누구나 아는 배경.","wikiOnlyBone":false,"minor":false,"personAnswer":false,"personTier":"","personWhy":"","why":"","hintGate":[]},
+{"key":"n14687","verdict":"fix","claims":[
+{"where":"question","text":"조조선의 바깥 철판이 뚫려도 안쪽 벽이 남아 기름이 바로 새는 위험을 줄이는 구조","by":"core","note":"'조조선' 오타(유조선)"},
+{"where":"hint","text":"침수된 배를 구조할 때 공기 압력을 이용해 들어찬 물을 빼낼 수 있습니다","by":"hintIdea"},
+{"where":"explanation","text":"1989년 알래스카에서 엑손 발데즈호 기름 조출 사고가 난 뒤 미국 항구 사이를 오갈 새 조조선에 의무화됐습니다","by":"story1","note":"'조출' '조조선' 오타"}],
+"fixes":[
+{"field":"question","span":"조조선의","why":"오타 — 유조선(double-hulled tanker)","right":"유조선의","kind":"form"},
+{"field":"explanation","span":"기름 조출 사고","why":"오타 — oil spill = 유출","right":"기름 유출 사고","kind":"form"},
+{"field":"explanation","span":"새 조조선에","why":"오타 — new oil tankers = 새 유조선","right":"새 유조선에","kind":"form"}],
+"unsureLines":[],"legend":false,"legendNote":"","note":"사실은 story1 과 맞음(가는 '미국 항구 사이를 오갈 새 유조선').","wikiOnlyBone":false,"minor":false,"personAnswer":false,"personTier":"","personWhy":"","why":"질문 · 해설에 '조조선' '조출' 오타","hintGate":[]},
+{"key":"n14688","verdict":"ok","claims":[
+{"where":"question","text":"혼잡한 공항에서 지정된 날짜와 시각에 뜨고 내릴 수 있도록 조정 기관이 내주는 허가","by":"core"},
+{"where":"hint","text":"배정받은 시간을 지키려고 빈 비행기를 띄우기도 합니다","by":"hintIdea"},
+{"where":"explanation","text":"공항 슬롯은 항공사끼리 거래할 수 있습니다","by":"story2"},
+{"where":"explanation","text":"런던 히스로의 이른 아침 도착 시간을 확보하기 위해 오만항공이 출발과 도착 권리 한 쌍에 7,500만 달러를 지불한 사례가 2016년에 보도됐습니다","by":"story3"}],
+"fixes":[],"unsureLines":[],"legend":false,"legendNote":"","note":"7,500만 달러는 quote 의 '최고가'인데 카드가 '최고가'를 빼 단정은 덜 셈 — 뜻은 같음.","wikiOnlyBone":true,"minor":false,"personAnswer":false,"personTier":"","personWhy":"","why":"","hintGate":[]},
+{"key":"n14690","verdict":"fix","claims":[
+{"where":"question","text":"밤이나 악천후에 비행기가 활주로에 정확히 접근하도록 가까운 거리에서 전파로 조도하는 시스템","by":"core","note":"'조도' 오타(유도)"},
+{"where":"hint","text":"내려가는 각도는 보통 수평면을 기준으로 3도","by":"hintIdea"},
+{"where":"explanation","text":"1929년 미국에서 시험을 시작했습니다","by":"story1"},
+{"where":"explanation","text":"국제민간항공기구가 정밀 접근을 위한 첫 국제 표준으로 채택해 1950년에 발행했습니다","by":"story2"}],
+"fixes":[{"field":"question","span":"전파로 조도하는","why":"오타 — guidance = 유도","right":"전파로 유도하는","kind":"form"}],
+"unsureLines":[],"legend":false,"legendNote":"","note":"질문이 '계기 · 착륙'을 쓰지 않고 풀어 말함(ok).","wikiOnlyBone":false,"minor":false,"personAnswer":false,"personTier":"","personWhy":"","why":"질문 오타 '조도'","hintGate":[]},
+{"key":"n14701","verdict":"ok","claims":[
+{"where":"question","text":"괄호가 널리 쓰이기 전 수학식의 여러 항을 한 묶음으로 표시하려고 항 위에 가로로 그어 놓던 선","by":"core"},
+{"where":"hint","text":"로마 숫자에 붙여 값에 1,000을 곱한다는 뜻으로도 썼습니다","by":"hintIdea"},
+{"where":"explanation","text":"비니큘럼은 오늘날 제곱근 표시의 일부로 남아 있습니다","by":"story1"},
+{"where":"explanation","text":"데카르트는 1637년에 당시 독일에서 쓰던 제곱근 표시와 이 선을 합쳤습니다","by":"story1"}],
+"fixes":[],"unsureLines":[],"legend":false,"legendNote":"","note":"데카르트 첫 등장에 한마디 풀이(프랑스 수학자 · 철학자)가 없음 — 교과서급이라 ok. 인정 답 '윗줄 · 상선'은 질문의 '항 위에 · 선'과 겹칠 수 있음. 한국어 표기 비니큘럼/빈쿨룸 also 있음.","wikiOnlyBone":false,"minor":false,"personAnswer":false,"personTier":"","personWhy":"","why":"","hintGate":[]},
+{"key":"n14702","verdict":"ok","claims":[
+{"where":"question","text":"스페인어에서 영어로 이름이 전해진 부호","by":"core"},
+{"where":"question","text":"오늘날 일상에서 시간이나 수량이 대략 얼마인지를 나타낼 때 붙이는 것","by":"hintIdea"},
+{"where":"hint","text":"컴퓨터의 아스키 문자 표에서는 126번","by":"story3"},
+{"where":"explanation","text":"틸데는 필사할 때 글자를 줄여 썼다는 표시로 사용됐습니다","by":"story1"},
+{"where":"explanation","text":"옛 갈리시아포르투갈어에서는 라틴어의 n이 빠진 자리에 작은 n을 다른 글자 위에 적던 관습에서 이 표시가 나왔습니다","by":"story2"}],
+"fixes":[],"unsureLines":[],"legend":false,"legendNote":"","note":"물결표 also 있음. '갈리시아포르투갈어'는 갈리시아-포르투갈어(하이픈) 표기 권장.","wikiOnlyBone":false,"minor":false,"personAnswer":false,"personTier":"","personWhy":"","why":"","hintGate":[]},
+{"key":"n14703","verdict":"ok","claims":[
+{"where":"question","text":"결론 앞에 놓으며 점 하나가 위에, 나머지가 아래에 자리하는 표시","by":"core"},
+{"where":"hint","text":"20세기 유럽 대륙에서는 쓰임이 크게 줄었지만 영어권에서는 계속 널리 쓰였습니다","by":"hintIdea"},
+{"where":"explanation","text":"스위스 수학자 요한 란은 점으로 만든 삼각형을 위로 두든 아래로 두든 같은 뜻으로 썼습니다","by":"story1"},
+{"where":"explanation","text":"수학 표기의 역사를 다룬 기록에 따르면","by":"story1"}],
+"fixes":[],"unsureLines":[],"legend":false,"legendNote":"","note":"한국어 표기가 그러므로 기호 · 따라서 기호로 갈림(also 둘 다 있음). 힌트는 정답을 특정하지 못하는 일반 단서라 약하지만 위험은 없음. 해설이 질문의 '점 하나 위'와 다른 방향도 썼다고 해 이야기가 이어짐.","wikiOnlyBone":false,"minor":false,"personAnswer":false,"personTier":"","personWhy":"","why":"","hintGate":[]},
+{"key":"n14704","verdict":"ok","claims":[
+{"where":"question","text":"거리를 재면 그 값이 0에 한없이 가까워지는 직선","by":"core"},
+{"where":"hint","text":"가로와 세로뿐 아니라 비스듬한 방향으로 놓이는 경우도 있습니다","by":"hintIdea"},
+{"where":"explanation","text":"영어 이름은 '함께 떨어지지 않다'라는 뜻의 그리스어에서 왔습니다","by":"story1"},
+{"where":"explanation","text":"원뿔에서 얻는 곡선을 연구한 아폴로니오스는 곡선과 교차하지 않는 모든 직선을 이 말로 불렀습니다","by":"story2"}],
+"fixes":[],"unsureLines":[],"legend":false,"legendNote":"","note":"질문 '두 길 사이의 거리'는 곡선과 직선을 가리키는 말인데 '길'이 낯설어 약간 꼬임(읽힘). 해설 '모든 직선'은 quote 의 '모든 선'보다 약간 좁지만 뜻 같음.","wikiOnlyBone":false,"minor":false,"personAnswer":false,"personTier":"","personWhy":"","why":"","hintGate":[]},
+{"key":"n14705","verdict":"ok","claims":[
+{"where":"question","text":"주장이 틀렸다고 가정한 뒤 모순된 결론이 나오는 것을 보여 원래 주장을 증명하는 방법","by":"core"},
+{"where":"hint","text":"고대 그리스 수학자들은 기본 명제를 증명하는 데 이 방법을 사용했습니다","by":"story1"},
+{"where":"explanation","text":"소크라테스가 상대와 묻고 답하며 주장을 따져 보는 데 쓴 방법이기도 합니다","by":"story2","note":"quote 는 플라톤 초기 대화편이 소크라테스의 대화를 담아 이 논법을 문답법으로 끌어올렸다는 것 — 뜻 거의 같음"},
+{"where":"explanation","text":"불교 중관 철학에서도 사물에 변하지 않는 본질이 있다는 생각을 검토하고 성립할 수 없는 결론이 나온다는 것을 보이는 데 이 방식을 썼습니다","by":"story3","note":"'변하지 않는'은 essentialist 의 풀이"}],
+"fixes":[],"unsureLines":[],"legend":false,"legendNote":"","note":"등급 3 으로 쉬워질 낱말(재료 care). 힌트가 질문과 겹치지 않음. 소크라테스 · 중관 철학은 한마디 풀이가 해설 안에 있음.","wikiOnlyBone":false,"minor":false,"personAnswer":false,"personTier":"","personWhy":"","why":"","hintGate":["방법"]},
+{"key":"n14706","verdict":"ok","claims":[
+{"where":"question","text":"다이아몬드를 품은 대표적인 암석으로 오늘날 채굴되는 다이아몬드의 가장 중요한 공급원","by":"story3"},
+{"where":"hint","text":"당근처럼 아래로 갈수록 좁아지는 수직 통로를 이루는 경우가 많습니다","by":"hintIdea"},
+{"where":"explanation","text":"남아프리카공화국의 도시 킴벌리에서 이름을 얻었습니다","by":"story1"},
+{"where":"explanation","text":"1869년 이곳에서 83.5캐럿짜리 다이아몬드가 발견되자 사람들이 채굴에 몰려들었고 '빅 홀'이라 불리는 노천 광산이 생겼습니다","by":"story1"}],
+"fixes":[],"unsureLines":[],"legend":false,"legendNote":"","note":"질문의 '가장 중요한 공급원'은 quote(most important source) 와 같음. 킴벌리암 also 있음.","wikiOnlyBone":false,"minor":false,"personAnswer":false,"personTier":"","personWhy":"","why":"","hintGate":[]},
+{"key":"n14707","verdict":"fix","claims":[
+{"where":"question","text":"화성의 지각을 이루는 암석 가운데 현무암과 함께 발견되고","by":"hintIdea"},
+{"where":"question","text":"지구에서는 남아메리카 서부의 큰 산맥에 흔한 암석","by":"core"},
+{"where":"hint","text":"판이 서로 다가가는 경계에서 이 암석이 두드러지는 것은 지구 판 구조 운동의 특징","by":"story3"},
+{"where":"explanation","text":"영어 이름은 이 암석이 많이 나는 안데스산맥에서 왔습니다","by":"core","note":"질문의 '남아메리카 서부의 큰 산맥에 흔한'과 같은 사실을 되풀이"},
+{"where":"explanation","text":"이 이름이 처음 쓰인 것은 1826년입니다","by":"story1"}],
+"fixes":[{"field":"explanation","span":"영어 이름은 이 암석이 많이 나는 안데스산맥에서 왔습니다","why":"질문이 이미 '남아메리카 서부의 큰 산맥에 흔한 암석'으로 말한 사실을 해설이 이름 유래로 되풀이 — 해설 첫 문장이 새 정보가 없음. 1826년 크리스티안 레오폴트 폰 부흐가 처음 붙였다(story1) 쪽을 앞세울 것","right":"새 사실(1826년 폰 부흐 명명 · 땅콩버터 정도의 끈적임 story2)로 교체","kind":"repeat"}],
+"unsureLines":[],"legend":false,"legendNote":"","note":"질문이 안데스를 말로 풀어 이름 유래 단서를 줌(answerleak 은 낱말 그대로가 아니라 ok). 질문 '지구에서 흔한'은 quote '압도적' 보다 약하게 말해 괜찮음. 중학 교과서 가능 — 쉬워질 수 있음.","wikiOnlyBone":false,"minor":false,"personAnswer":false,"personTier":"","personWhy":"","why":"해설 첫 문장이 질문의 안데스 단서를 되풀이(repeat)","hintGate":["암석"]}
+]
