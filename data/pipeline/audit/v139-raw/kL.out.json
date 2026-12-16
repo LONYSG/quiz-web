@@ -1,0 +1,55 @@
+[
+{"key":"n14122","verdict":"fix","claims":[
+{"where":"question","text":"엄지를 펼 때 손목 가까운 엄지 쪽 손등에 깊게 드러나는 삼각형의 오목한 부분","by":"core","note":""},
+{"where":"question","text":"엄지를 펼 때 더 깊게 드러난다","by":"hintIdea","note":""},
+{"where":"hint","text":"이곳을 눌렀을 때 아프면 손배뼈가 부러졌는지 살핍니다","by":"story2","note":""},
+{"where":"explanation","text":"해부학적코담배갑이라는 이름은 이 오목한 자리에 가루 코담배를 올리고 들이마시던 관습에서 왔습니다","by":"story1","note":"'이 오목한 자리'가 어디인지 해설만으로는 모름(손등 · 엄지 쪽이 빠짐)"}
+],"fixes":[
+{"field":"explanation","span":"이 오목한 자리에 가루 코담배를","why":"해설만 읽으면 '이 오목한 자리'가 어디인지 없음(질문을 봐야 앎). 엄지 쪽 손등이라는 자리가 빠짐","right":"'엄지 쪽 손등의 오목한 자리'처럼 자리를 해설 안에 적는다","kind":"form"}
+],"unsureLines":[],"legend":false,"legendNote":"","note":"이름 유래는 quote 가 '붙여졌다'로 단정해 설이 아님. 질문의 '해부학에서는'은 정답 앞머리 '해부학적'과 닿지만 일반어라 leak 로 보지 않음(핵심 낱말 코담배 · 갑은 질문 · 힌트에 없음). '손목 가까운'은 quote 에 없으나 위치 풀이로 뜻 같음.","wikiOnlyBone":false,"minor":true,"personAnswer":false,"personTier":"","personWhy":"","why":"해설만 읽으면 '이 오목한 자리'가 어디인지 빠짐(form)","hintGate":[]},
+{"key":"n14123","verdict":"ok","claims":[
+{"where":"question","text":"테니스 선수의 라켓 쥔 팔에서 뼈가 더 단단해진다","by":"story1","note":""},
+{"where":"question","text":"뼈가 받는 부담에 맞춰 변한다는 이론","by":"core","note":""},
+{"where":"hint","text":"무중력 상태에 머물면 우주비행사의 뼈 밀도가 줄어듭니다","by":"hintIdea","note":""},
+{"where":"explanation","text":"볼프의 법칙은 인공 고관절을 넣은 뒤에도 관찰할 수 있습니다","by":"story3","note":"quote 는 '고관절 치환 결과로 생길 수 있다' — 관찰 가능이라는 풀이 정도, 뜻 같음"},
+{"where":"explanation","text":"보형물이 뼈 대신 하중을 받으면 그 부위의 뼈 밀도가 줄어드는 응력 차폐가 생길 수 있습니다","by":"story3","note":"'하중을 대신 받는다'는 quote 앞 문맥(text 요약)에 기댐, 응력 차폐 정의로 뜻 같음"}
+],"fixes":[],"unsureLines":[],"legend":false,"legendNote":"","note":"질문에 '이론'만 쓰고 '법칙'은 안 써 answerleak 아님. 힌트(무중력에서 뼈 밀도 감소)와 해설(보형물 응력 차폐)은 같은 원리의 다른 예라 repeat 아님. 이웃 답(뼈 재형성 이론 등) 질문 조건이 '부담에 맞춰 변한다'로 볼프에 맞음.","wikiOnlyBone":false,"minor":false,"personAnswer":false,"personTier":"","personWhy":"","why":"","hintGate":[]},
+{"key":"n14125","verdict":"ok","claims":[
+{"where":"question","text":"투아타라와 여러 도마뱀에서 발견되는 광수용 기관","by":"story3","note":""},
+{"where":"question","text":"일반적인 시각 기관과 별도로 밝기를 감지","by":"core","note":""},
+{"where":"hint","text":"사람을 비롯한 포유류에는 없지만 먼 친척 멸종 동물에는 있었습니다","by":"hintIdea","note":"quote 는 포유류에는 없고 단궁류의 멸종 구성원 · 수궁류에는 있었다"},
+{"where":"explanation","text":"프란츠 라이디히는 1872년 도마뱀을 연구하다 두정안을 발견했습니다","by":"story1","note":""},
+{"where":"explanation","text":"1918년 홀름그렌은 망막의 원추세포를 닮은 세포를 확인했습니다","by":"story2","note":"quote 는 '그는'이라 연도 · 이름이 quote 에 직접 없고 text 요약으로 받침(주소는 있음)"},
+{"where":"explanation","text":"원시적인 빛 감지 기관이라고 추정했습니다","by":"story2","note":""}
+],"fixes":[],"unsureLines":[],"legend":false,"legendNote":"","note":"질문에 '눈 · 정수리'가 없어 answerleak 아님. 송과안 · 세 번째 눈이 인정 답이라 이웃 충돌 없음. 해설의 연도 · 이름은 story2 quote 가 앞 문장을 받는 '그는'이라 text 로 받침 — 애매하여 ok. 쉬운 힌트는 아니나 정답을 가리지는 않음.","wikiOnlyBone":true,"minor":false,"personAnswer":false,"personTier":"","personWhy":"","why":"","hintGate":[]},
+{"key":"n14126","verdict":"ok","claims":[
+{"where":"question","text":"겉모습이 지렁이를 닮아","by":"core","note":"quote 는 '작은 것들은 지렁이만하다' — 닮았다는 풀이, 뜻 가까움"},
+{"where":"question","text":"땅속에서 살며 피부에 덮인 눈으로 밝고 어두운 정도만 구별","by":"hintIdea","note":""},
+{"where":"hint","text":"종에 따라 알을 낳기도 하지만 약 75%는 새끼를 낳습니다","by":"story2","note":""},
+{"where":"explanation","text":"무족영원은 코와 입 사이에 촉수가 있습니다","by":"story3","note":""},
+{"where":"explanation","text":"이 촉수는 냄새를 맡는 데 쓰이는 것으로 추정됩니다","by":"story3","note":"quote '아마도 후각과 관련된 용도' — 추정으로 썼음"}
+],"fixes":[],"unsureLines":[],"legend":false,"legendNote":"","note":"정답 이름 뜻(다리 없는 영원)을 질문 · 힌트가 옮기지 않음(care 지킴). 질문의 '지렁이를 닮아'는 quote(작은 것은 지렁이만 하다)보다 약간 넓은 풀이이나 뜻 같아 ok.","wikiOnlyBone":false,"minor":false,"personAnswer":false,"personTier":"","personWhy":"","why":"","hintGate":[]},
+{"key":"n14127","verdict":"ok","claims":[
+{"where":"question","text":"코스타리카 몬테베르데 북쪽의 약 4제곱킬로미터에만 살다가 사라진 양서류","by":"story2","note":"quote 는 '작은 고지대에 풍부했던' — '에만'은 text 요약에 기댐, core 의 코스타리카 고유종과 맞물려 뜻 같음"},
+{"where":"hint","text":"수컷의 등은 빨간색이나 주황색을 띠었습니다","by":"hintIdea","note":""},
+{"where":"hint","text":"암컷과 색이 크게 달랐습니다","by":"hintIdea","note":"quote 에는 암컷 대목이 없고 text 괄호 요약(전혀 다른 색)에 기댐"},
+{"where":"explanation","text":"파충류학자 제이 새비지가 1966년 처음 기술했습니다","by":"story3","note":""},
+{"where":"explanation","text":"마지막 수컷이 1989년 5월 15일에 목격됐습니다","by":"story1","note":""},
+{"where":"explanation","text":"그 뒤 국제자연보전연맹은 이 종을 멸종으로 분류했습니다","by":"story1","note":""}
+],"fixes":[],"unsureLines":[],"legend":false,"legendNote":"","note":"힌트 '암컷과 색이 크게 달랐다'는 quote 에 직접 없음(text 괄호) — 뜻 같고 유일 판별에 영향 없어 ok. 멸종 원인은 쓰지 않아 care 지킴. 힌트에 정답 낱말(황금 · 두꺼비) 없음.","wikiOnlyBone":true,"minor":false,"personAnswer":false,"personTier":"","personWhy":"","why":"","hintGate":[]},
+{"key":"n14128","verdict":"ok","claims":[
+{"where":"question","text":"양서류의 피부를 침범해","by":"core","note":"core quote 에는 피부 대목이 없고 core text(양서류 피부병)에 기댐, 질병 설명으로 상식 범위"},
+{"where":"question","text":"여러 종의 급격한 개체 감소와 멸종 원인으로 지목되는 진균성 질환","by":"core","note":""},
+{"where":"hint","text":"야생에서 이 질환을 막는 방법은 아직 발견되지 않았습니다","by":"hintIdea","note":""},
+{"where":"explanation","text":"항아리곰팡이병의 결과는 양서류에 따라 달랐습니다","by":"story1","note":""},
+{"where":"explanation","text":"산발적으로 죽는 경우도 있었습니다","by":"story1","note":""},
+{"where":"explanation","text":"감염 개체가 전부 죽는 경우도 있었습니다","by":"story1","note":"quote '100%의 치사율' — 뜻 같음"}
+],"fixes":[],"unsureLines":[],"legend":false,"legendNote":"","note":"질문의 '진균성 질환'은 정답 갈래(곰팡이병)의 번역이나 갈래를 밝히는 말이라 허용. 힌트의 '질환'은 정답 '병'의 번역어이고 질문에도 있음 — 게이트에 올림. 해설이 짧고 일반적이나 형 · 주인공 문제는 없음.","wikiOnlyBone":true,"minor":false,"personAnswer":false,"personTier":"","personWhy":"","why":"","hintGate":["질환"]},
+{"key":"n14129","verdict":"ok","claims":[
+{"where":"question","text":"갈라파고스 제도에서만 발견되며","by":"core","note":"core quote 에는 갈라파고스 대목이 없고 text 에 기댐 — 널리 알려진 사실"},
+{"where":"question","text":"물속에서 해조류를 먹는 유일한 도마뱀","by":"core","note":"quote 'Unique among modern lizards ... forage in the sea for algae'"},
+{"where":"hint","text":"삼킨 소금은 콧구멍 쪽 분비샘으로 걸러 재채기하듯 내뿜습니다","by":"hintIdea","note":"quote 는 '혈액에서 걸러' — '삼킨'은 풀이, 뜻 가까움"},
+{"where":"explanation","text":"엘니뇨로 먹이가 두 해 동안 줄어들자 일부 바다이구아나의 몸길이는 최대 20%까지 줄었습니다","by":"story1","note":""},
+{"where":"explanation","text":"갓 부화한 새끼는 해조류 소화에 필요한 세균을 얻으려고 큰 개체의 배설물을 먹습니다","by":"story2","note":"quote 'mainly feed on feces ... gaining the bacteria' — '얻으려고'는 목적 풀이, 뜻 가까움"}
+],"fixes":[],"unsureLines":[],"legend":false,"legendNote":"","note":"목표 등급 5 인데 이름이 널리 알려져 쉬운 편(care 도 인정). 인정 답 '갈라파고스바다이구아나'에는 갈라파고스가 들어 있으나 정답 본 이름이 아니라 leak 로 보지 않음. 해설이 두 사실(몸길이 · 배설물)을 이어 붙여 한 줄거리는 아님 — 둘 다 정답 주인공이라 fix 는 아님.","wikiOnlyBone":true,"minor":false,"personAnswer":false,"personTier":"","personWhy":"","why":"","hintGate":[]}
+]
