@@ -1,0 +1,482 @@
+{
+ "done": true,
+ "note": "고침-28 9장(ready 9) — 앞 판이 짚은 흠이 고쳐졌는지 전·후 글 대조(이 창이 읽음) · 질문을 고친 2장(n15063 · n15126)은 블라인드 haiku(질문만 · 질문+힌트) · 그 2장 등급 · 알가치는 이 창이 다시 매김 · changed 밖 칸 글자 대조(기계) · 힌트 게이트(checkHint) 9장 막힘 0",
+ "counts": {
+  "ready": 9,
+  "ok": 9,
+  "fix": 0,
+  "need": 0
+ },
+ "cards": [
+  {
+   "key": "n15041",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "협회 이름에서 인정 답이 드러나는 부분을 덜었습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "hint",
+     "fixed": true,
+     "note": "협회 이름의 인공지능이 빠지고 \"미국의 관련 학회\"로 — 인정 답 낱말 없음 · 게이트 통과"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "새 힌트가 질문 · 해설과 다른 사실(1984년 회의에서 처음 등장)이라 흠 없음. \"관련 학회\"가 조금 뭉툭하나 읽힘.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 이상 0 · p2-unchanged)",
+   "again": false,
+   "hintOnly": false,
+   "questionChanged": false,
+   "hintGate": [],
+   "grade": 3,
+   "gradeWhy": "3 — 뉴스에 나오는 말 · 정의→이름이라 한 번 떠올려야 함",
+   "worth": 3,
+   "worthKind": "개념",
+   "worthWhy": "AI 뉴스에 나오는 쓸 만한 말",
+   "carried": true,
+   "blindAnswer": null,
+   "blindOthers": [],
+   "blindAnswerWithHint": null,
+   "blindOthersWithHint": [],
+   "blindClass": null,
+   "blindClassWithHint": null,
+   "answer": {
+    "main": "AI 겨울",
+    "also": [
+     "인공지능의 겨울",
+     "AI winter",
+     "AI윈터"
+    ],
+    "spelling": "wiki",
+    "note": ""
+   },
+   "smallName": false
+  },
+  {
+   "key": "n15045",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "사고실험의 상황과 보스트롬이 이를 소개한 이유를 해설에 밝혔습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "explanation",
+     "fixed": true,
+     "note": "첫 문장이 시나리오(클립 목표 · 지구 자원)를 한 구절로 먼저 말하고 보스트롬이 예측이 아니라 위험을 보이려 했다고 끝맺음 — story2 quote 그대로"
+    }
+   ],
+   "newFlaws": [
+    {
+     "field": "explanation",
+     "kind": "repeat",
+     "why": "첫 문장이 질문의 시나리오를 되풀이(앞 판이 요구한 form 풀이의 대가) — fix 까지는 아님"
+    }
+   ],
+   "unsureLines": [],
+   "note": "앞 판이 \"이 시나리오\"의 풀이를 요구해 생긴 첫 문장이 질문의 시나리오를 한 번 다시 말한다(약한 repeat · 해설만 읽어 서려면 불가피) — ok + note.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 이상 0 · p2-unchanged)",
+   "again": false,
+   "hintOnly": false,
+   "questionChanged": false,
+   "hintGate": [],
+   "grade": 4,
+   "gradeWhy": "4 — 사고실험 이름 · 설명→이름 · 일반인은 이름이 낯섦",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "AI 위험을 보여 주는 개념",
+   "carried": true,
+   "blindAnswer": null,
+   "blindOthers": [],
+   "blindAnswerWithHint": null,
+   "blindOthersWithHint": [],
+   "blindClass": null,
+   "blindClassWithHint": null,
+   "answer": {
+    "main": "클립 극대화기",
+    "also": [
+     "종이클립 극대화기",
+     "페이퍼클립 맥시마이저",
+     "paperclip maximizer",
+     "클립 최대화기",
+     "종이 클립 극대화기"
+    ],
+    "spelling": "wiki",
+    "note": ""
+   },
+   "smallName": false
+  },
+  {
+   "key": "n15063",
+   "status": "ready",
+   "changed": [
+    "question",
+    "also"
+   ],
+   "gptNote": "질문을 시민 총회의 역할에 맞추고 로마의 총회도 가리키는 ‘민회’를 인정 답에서 뺐습니다.",
+   "verdict": "ok",
+   "advice": "인정 답 \"민회\" 되돌리기 검토",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "explanation",
+     "fixed": true,
+     "note": "고쳐짐"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "질문이 \"고대 아테네\"로 좁혀져 \"민회\"도 맞는 답이 됐다(블라인드 A 의 첫 답이 \"민회(에클레시아)\"). 그런데 V146 권고로 인정 답에서 \"민회\"를 뺐으니 **\"민회\"만 쓴 사람이 틀림으로 채점될 수 있다** → 인정 답에 \"민회\"를 되돌릴지 설계가 정할 것(질문이 아테네로 좁아졌으니 로마 민회와는 안 섞임). 한국어 위키 \"민회\"는 지금 다른 문서.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 이상 0 · p2-unchanged)",
+   "again": false,
+   "hintOnly": false,
+   "questionChanged": true,
+   "hintGate": [],
+   "grade": 4,
+   "gradeWhy": "4 — 질문이 고대 아테네 시민 총회의 표결이라고 직접 말해 이름만 떠올리면 됨(전 판 4 와 같음)",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "민주정 교양 개념",
+   "carried": false,
+   "blindAnswer": "민회(에클레시아)",
+   "blindOthers": [],
+   "blindAnswerWithHint": "에클레시아(민회)",
+   "blindOthersWithHint": [],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "answer": {
+    "main": "에클레시아",
+    "also": [
+     "아테네 민회",
+     "ekklesia",
+     "ecclesia"
+    ],
+    "spelling": "wiki",
+    "note": ""
+   },
+   "smallName": false
+  },
+  {
+   "key": "n15066",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "질문의 개념 풀이와 겹치지 않도록 마르크스가 강조한 점을 단서로 썼습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "hint",
+     "fixed": true,
+     "note": "힌트가 마르크스가 변증법을 역사에 적용하며 사회 · 물질 조건을 강조했다(story2 quote)로 바뀜 — 질문과 다른 사실"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "힌트가 정답을 좁히는 힘은 약하나(헤겔 · 마르크스 계보) 되풀이는 아님. 해설 둘째 문장은 그대로.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 이상 0 · p2-unchanged)",
+   "again": false,
+   "hintOnly": false,
+   "questionChanged": false,
+   "hintGate": [],
+   "grade": 5,
+   "gradeWhy": "5 — 헤겔 학술 개념 이름 · 전공 수준 · 초성도 어려움",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "철학 개념 용어",
+   "carried": true,
+   "blindAnswer": null,
+   "blindOthers": [],
+   "blindAnswerWithHint": null,
+   "blindOthersWithHint": [],
+   "blindClass": null,
+   "blindClassWithHint": null,
+   "answer": {
+    "main": "이성의 간지",
+    "also": [
+     "이성의 계략",
+     "이성의 교지",
+     "List der Vernunft",
+     "cunning of reason"
+    ],
+    "spelling": "wiki",
+    "note": ""
+   },
+   "smallName": false
+  },
+  {
+   "key": "n15090",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "크리스텐슨이 이 용어를 처음 썼다고 밝히고 고객에게 집중하는 전략이 불리해질 수 있는 이유로 맺었습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "explanation",
+     "fixed": true,
+     "note": "\"파괴적 기술이라는 말을 처음 쓴 클레이턴 크리스텐슨\"으로 사람 풀이가 붙고 고객에 집중하라는 조언이 거꾸로 작용한다는 결론으로 끝맺음"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "조지프 바워는 풀이 없이 \"함께 쓴\"으로만 나온다(공저자 정도라 읽힘). 마지막 문장(\"기존 고객의 요구에만 집중하면 새 시장이나 저가 시장에서 시작되는 변화를 놓칠 수 있다\")은 story2 결론 + core 를 이은 풀이 — 뜻은 안 달라지나 한 quote 에 그대로 있지는 않음(ok + note).",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 이상 0 · p2-unchanged)",
+   "again": false,
+   "hintOnly": false,
+   "questionChanged": false,
+   "hintGate": [],
+   "grade": 3,
+   "gradeWhy": "3 — 경영 용어 · 설명→이름 · 뉴스에 가끔 나옴",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "경영 개념",
+   "carried": true,
+   "blindAnswer": null,
+   "blindOthers": [],
+   "blindAnswerWithHint": null,
+   "blindOthersWithHint": [],
+   "blindClass": null,
+   "blindClassWithHint": null,
+   "answer": {
+    "main": "파괴적 혁신",
+    "also": [
+     "와해성 혁신",
+     "와해적 혁신",
+     "파괴적 기술",
+     "disruptive innovation"
+    ],
+    "spelling": "wiki",
+    "note": ""
+   },
+   "smallName": false
+  },
+  {
+   "key": "n15102",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "우라늄-235와의 차이를 바로잡고 질문에 나온 변환 과정은 덜었습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "explanation",
+     "fixed": true,
+     "note": "\"우라늄-235와 달리\"로 바로잡음(story1 quote \"달리\") · 질문과 되풀이되던 둘째 문장 삭제"
+    },
+    {
+     "field": "explanation",
+     "fixed": true,
+     "note": "\"우라늄-235와 달리\"로 바로잡음(story1 quote \"달리\") · 질문과 되풀이되던 둘째 문장 삭제"
+    }
+   ],
+   "newFlaws": [
+    {
+     "field": "explanation",
+     "kind": "form",
+     "why": "해설 한 문장 · 끝맺음 약함(질문 · 힌트와 함께 읽으면 섬)"
+    }
+   ],
+   "unsureLines": [],
+   "note": "해설이 한 문장으로 줄어 이야기가 끝맺지 않는다(토륨-232 는 혼자서는 안 된다에서 멈춤 · story2 한 달가량 붕괴 · story3 시험 가동은 힌트가 이미 씀) — 새 흠이라기보다 약함. ok + note(필요하면 설계가 한 줄 보강).",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 이상 0 · p2-unchanged)",
+   "again": false,
+   "hintOnly": false,
+   "questionChanged": false,
+   "hintGate": [],
+   "grade": 4,
+   "gradeWhy": "4 — 토륨 원전 · 232 단서를 읽어야 함 · 낯선 이름",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "에너지 기술 개념",
+   "carried": true,
+   "blindAnswer": null,
+   "blindOthers": [],
+   "blindAnswerWithHint": null,
+   "blindOthersWithHint": [],
+   "blindClass": null,
+   "blindClassWithHint": null,
+   "answer": {
+    "main": "토륨 연료 사이클",
+    "also": [
+     "토륨 원전",
+     "토륨 원자로",
+     "토륨 연료 순환",
+     "thorium fuel cycle"
+    ],
+    "spelling": "wiki",
+    "note": ""
+   },
+   "smallName": false
+  },
+  {
+   "key": "n15126",
+   "status": "ready",
+   "changed": [
+    "question"
+   ],
+   "gptNote": "물과 뭍을 떠도는 영혼을 위로한다는 단서로 다른 의례와 구분했습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "question",
+     "fixed": true,
+     "note": "질문에 물과 뭍(core quote 의 \"물과 육지\") 단서가 들어 시식 · 우란분재와 갈림"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "블라인드: 질문만 → 수륙재(다른 후보 시식회 · mid) · 질문+힌트 → 수륙재(水陸齋)(다른 후보 아귀 시식 · 우란분재 · mid) — V146 의 시식 · 우란분절로 감 → 수륙재로 고쳐짐. \"물과 뭍\"이 이름(水陸)의 뜻이라 쉬워짐(등급 5 → 4). 해설 · 힌트는 그대로.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 이상 0 · p2-unchanged)",
+   "again": false,
+   "hintOnly": false,
+   "questionChanged": true,
+   "hintGate": [],
+   "grade": 4,
+   "gradeWhy": "4 — 질문에 물과 뭍(水陸)이 들어 이름 뜻으로 가까워짐(전 판 5 → 한 단계 쉬워짐)",
+   "worth": 2,
+   "worthKind": "유래",
+   "worthWhy": "조선 불교 의례",
+   "carried": false,
+   "blindAnswer": "수륙재",
+   "blindOthers": [
+    "시식회"
+   ],
+   "blindAnswerWithHint": "수륙재(水陸齋)",
+   "blindOthersWithHint": [
+    "아귀 시식(施食)",
+    "우란분재"
+   ],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "answer": {
+    "main": "수륙재",
+    "also": [
+     "水陸齋",
+     "수륙 재"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false
+  },
+  {
+   "key": "n15062",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "선출 주체를 국회의원들로 풀어 썼습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "hint",
+     "fixed": true,
+     "note": "\"의회\" → \"국회의원들\"로 — 게이트 통과 · story2 quote(연방의회 246명)와 뜻 같음"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "\"국회의원들\"은 스위스 연방의회 의원의 풀어 씀(힌트만 읽으면 스위스 의회라는 풀이는 약함). 질문 · 해설 글자 그대로(기계).",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 이상 0 · p2-unchanged) · hintOnly: changed=[\"hint\"] 힌트만",
+   "again": false,
+   "hintOnly": true,
+   "questionChanged": false,
+   "hintGate": [],
+   "grade": 4,
+   "gradeWhy": "4 — 스위스 제도 · 이걸 어떻게 알아 · 설명 → 이름",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "정치 제도 세부",
+   "carried": true,
+   "blindAnswer": null,
+   "blindOthers": [],
+   "blindAnswerWithHint": null,
+   "blindOthersWithHint": [],
+   "blindClass": null,
+   "blindClassWithHint": null,
+   "answer": {
+    "main": "연방평의회",
+    "also": [
+     "스위스 연방평의회",
+     "스위스 연방 평의회",
+     "Federal Council"
+    ],
+    "spelling": "wiki",
+    "note": ""
+   },
+   "smallName": false
+  },
+  {
+   "key": "n15083",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "안내 의무가 있는 곳을 병원과 요양원 등의 예로 풀어 썼습니다.",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "hint",
+     "fixed": true,
+     "note": "\"의료기관\" → \"병원과 요양원 등\"으로 — 게이트 통과 · hintIdea quote(hospitals · nursing homes)와 같음"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "질문 · 해설 글자 그대로(기계). 새 힌트에 정답 · 인정 답 조각 없음.",
+   "unchangedCheck": "changed 밖 칸 그대로(기계 · 이상 0 · p2-unchanged) · hintOnly: changed=[\"hint\"] 힌트만",
+   "again": false,
+   "hintOnly": true,
+   "questionChanged": false,
+   "hintGate": [],
+   "grade": 3,
+   "gradeWhy": "3 — 연명의료 뉴스로 알려졌으나 이름 떠올리기",
+   "worth": 3,
+   "worthKind": "쓸모",
+   "worthWhy": "누구에게나 쓸모 있는 문서",
+   "carried": true,
+   "blindAnswer": null,
+   "blindOthers": [],
+   "blindAnswerWithHint": null,
+   "blindOthersWithHint": [],
+   "blindClass": null,
+   "blindClassWithHint": null,
+   "answer": {
+    "main": "사전의료지시서",
+    "also": [
+     "사전의료의향서",
+     "리빙 윌",
+     "사전연명의료의향서",
+     "living will",
+     "advance directive"
+    ],
+    "spelling": "wiki",
+    "note": ""
+   },
+   "smallName": false
+  }
+ ]
+}

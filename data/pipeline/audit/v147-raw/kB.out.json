@@ -1,0 +1,88 @@
+[
+{"key":"n15165","verdict":"ok","claims":[
+{"where":"question","text":"유럽 여러 나라가 19세기 협력 기구","by":"core"},
+{"where":"question","text":"종이돈은 각자 두고 동전의 기준을 맞추려 한","by":"story2","note":""},
+{"where":"hint","text":"금 대신 은으로 주화를 만드는 편이 유리해질 만큼 은값이 떨어진 때","by":"hintIdea"},
+{"where":"explanation","text":"이름은 1866년 초 영국 언론에 등장했습니다","by":"story1"},
+{"where":"explanation","text":"영국은 이 기구에 참여하지 않는다는 점을 분명히 하려는 이름이었습니다","by":"story1"}],
+"fixes":[],"unsureLines":[{"line":"core","relies":"질문의 19세기 유럽 통화 협력 기구 (core 줄 coreUnverified 표시)"}],"legend":false,"legendNote":"","note":"core 가 coreUnverified 라 unsureLines. 스칸디나비아 통화 동맹은 지폐까지 갔다고 story2 가 가르므로 질문(종이돈은 각자)이 좁힘.","wikiOnlyBone":false,"minor":false,"personAnswer":false,"personTier":"","personWhy":"","why":"","hintGate":[]},
+{"key":"n15166","verdict":"ok","claims":[
+{"where":"question","text":"갚지 못할 때 보전받기로 하고 그 대가를 지급하는 금융 계약","by":"core","note":"미리는 질문 쪽 풀이(보험료 선지급 성격)"},
+{"where":"hint","text":"2008년 금융 위기 때 이 계약으로 보장을 많이 팔았던 AIG는 미국 정부의 대출을 받아야 했습니다","by":"story3"},
+{"where":"explanation","text":"보험과 닮았지만 보장을 사는 사람이 해당 채권을 갖고 있을 필요가 없습니다","by":"story2"},
+{"where":"explanation","text":"실제 손실을 입어야만 보전받는 것도 아닙니다","by":"story2"}],
+"fixes":[],"unsureLines":[{"line":"core","relies":"질문의 정의 전체 (core 줄 coreUnverified 표시)"}],"legend":false,"legendNote":"","note":"질문이 보증보험 등과 갈리는지는 금융 계약 · 신용 사고 꼴이라 ok. 질문의 미리 지급은 quote 에 없는 말이나 뜻이 달라지지 않음.","wikiOnlyBone":false,"minor":false,"personAnswer":false,"personTier":"","personWhy":"","why":"","hintGate":[]},
+{"key":"n15167","verdict":"ok","claims":[
+{"where":"question","text":"손실로 맡겨 둔 돈이 부족해졌을 때 중개 회사가 고객에게 돈을 더 넣으라고 하는 일","by":"core"},
+{"where":"hint","text":"처음에 맡겨야 하는 돈과 거래를 이어 가기 위해 남겨 둬야 하는 최소 금액이 따로 있습니다","by":"hintIdea"},
+{"where":"explanation","text":"마진 콜에 응하지 못하면 보유 자산이 강제로 팔릴 수 있습니다","by":"story1"},
+{"where":"explanation","text":"이런 매도가 가격을 더 끌어내리면 다른 거래에서도 마진 콜이 이어져 매도가 연쇄적으로 일어날 수 있습니다","by":"story2","note":"가격을 끌어내린다는 중간 고리는 quote 에 직접 없으나 domino effect 풀이 안"}],
+"fixes":[],"unsureLines":[{"line":"core","relies":"질문의 정의 (core 줄 coreUnverified 표시)"},{"line":"story1","relies":"해설 첫 문장 강제 청산 · 연쇄 매도 (story1 unverified 표시)"}],"legend":false,"legendNote":"","note":"힌트가 질문(유지 증거금 쪽)과 겹치는 편이라 힌트로서 약함 · 새 단서는 초기 증거금뿐. 판정은 ok.","wikiOnlyBone":false,"minor":false,"personAnswer":false,"personTier":"","personWhy":"","why":"","hintGate":[]},
+{"key":"n15168","verdict":"ok","claims":[
+{"where":"question","text":"투자자가 원하면 빚을 그 회사 주식으로 바꿀 수 있는 금융 상품","by":"core"},
+{"where":"hint","text":"만기가 정해져 있고 그때까지 정기적으로 이자가 지급됩니다","by":"hintIdea"},
+{"where":"explanation","text":"전환사채가 처음 발행된 곳은 1843년 뉴욕의 이리 철도회사였습니다","by":"story1"},
+{"where":"explanation","text":"주식을 받을 권리도 함께 얻는 만큼 수익률은 그런 권리가 없는 비슷한 채권보다 대체로 낮습니다","by":"story3"}],
+"fixes":[],"unsureLines":[],"legend":false,"legendNote":"","note":"신주인수권부사채 · 교환사채와는 질문의 그 회사 주식 · 빚을 바꿈으로 갈림. 힌트는 일반 채권에도 맞아 약하나 정답을 드러내지는 않음. 해설 두 문장은 이야기가 이어지지는 않음(역사 + 수익률).","wikiOnlyBone":true,"minor":false,"personAnswer":false,"personTier":"","personWhy":"","why":"","hintGate":[]},
+{"key":"n15169","verdict":"fix","claims":[
+{"where":"question","text":"정해 둔 주식시장 기준의 움직임을 따라가도록 만든 금융 상품","by":"core","note":"상장지수펀드(ETF)도 같은 말로 읽힘"},
+{"where":"hint","text":"운용을 맡기는 데 드는 보수가 낮은 편입니다","by":"hintIdea"},
+{"where":"explanation","text":"인덱스 펀드의 초기 사례인 보글의 상품은 출시 당시 경쟁사들의 조롱을 받기도 했습니다","by":"story1"},
+{"where":"explanation","text":"1,100만 달러로 출발한 운용 자산은 1999년 11월에 1,000억 달러에 이르렀습니다","by":"story2"}],
+"fixes":[
+{"field":"question","span":"따라가도록 만든 금융 상품은 무엇일까요","why":"금융 상품 하나만 말해 지수를 따르는 ETF(상장지수펀드)도 질문 · 힌트(보수 낮음)에 모두 맞음","right":"질문에 펀드(투자신탁) 꼴임을 좁히거나 인정 답 · 질문에서 ETF 를 가르는 말을 더함","kind":"unique"},
+{"field":"explanation","span":"보글의 상품","why":"사람 이름 보글이 처음 나오는데 풀이가 없음(성만 있음)","right":"존 보글이 만든 초기 인덱스 펀드(story1 text 의 존 보글 사용)","kind":"form"}],
+"unsureLines":[],"legend":false,"legendNote":"","note":"출시 때 비미국적 · 보글의 어리석음 별명은 해설에 쓰지 않았음. story1 [거의].","wikiOnlyBone":true,"minor":false,"personAnswer":false,"personTier":"","personWhy":"","why":"질문만으로 ETF 도 맞고(unique) 해설에 보글이 풀이 없이 나옴(form)","hintGate":[]},
+{"key":"n15170","verdict":"fix","claims":[
+{"where":"question","text":"미국 밖의 은행이나 해외 지점에 미국 돈으로 맡긴 예금","by":"core"},
+{"where":"hint","text":"두바이나 싱가포르의 금융기관에 맡긴 돈도 조건에 맞으면 여기에 해당합니다","by":"story4"},
+{"where":"explanation","text":"유로달러는 유럽연합의 유로화가 생기기 전부터 쓰인 이름입니다","by":"story1"},
+{"where":"explanation","text":"첫 계좌는 공산권 정부가 미국 돈을 해외에 맡기면서 생겼고","by":"story2","note":"quote 는 여러 이야기 중 대부분이 그렇게 거슬러 올라간다는 설 대목인데 평문으로 단정"},
+{"where":"explanation","text":"이름은 한 은행이 통신에 쓰던 주소인 Eurobank 에서 왔다는 이야기가 있습니다","by":"story3","note":"설로 밝힘"}],
+"fixes":[
+{"field":"explanation","span":"첫 계좌는 공산권 정부가 미국 돈을 해외에 맡기면서 생겼고","why":"story2 quote 는 Various narrations are given 으로 첫 계좌 유래가 여러 이야기이고 most trace back 일 뿐인데 사실로 단정","right":"첫 계좌의 유래는 여러 이야기가 있지만 대부분 공산권 정부가 미국 돈을 해외에 맡긴 데서 비롯됐다고 봅니다","kind":"legend"}],
+"unsureLines":[],"legend":true,"legendNote":"첫 계좌 유래: 평문 단정(아니오) · Eurobank 이름 유래: 설로 밝힘(예)","note":"아시아달러는 일부 아시아 금융 중심지 예금의 별칭이라 질문의 미국 밖 예금 전체와는 갈림. 한국어 위키 없이 영어판만.","wikiOnlyBone":false,"minor":false,"personAnswer":false,"personTier":"","personWhy":"","why":"설인 첫 계좌 유래를 평문으로 단정","hintGate":[]},
+{"key":"n15182","verdict":"ok","claims":[
+{"where":"question","text":"조직 안 소통 방식이 그 조직이 만드는 시스템의 구조에도 드러난다는 주장","by":"core"},
+{"where":"hint","text":"주로 소프트웨어를 설계할 때 인용되지만 애초에는 기술 분야 전반을 염두에 둔 생각","by":"hintIdea"},
+{"where":"explanation","text":"컴퓨터 과학자 멜빈 콘웨이가 1967년에 제안했습니다","by":"story1"},
+{"where":"explanation","text":"웹사이트를 분석한 1997년 논문에서는 사이트에 무엇을 싣고 어떻게 배치하는지가 이용자의 필요보다 제작 조직 내부의 관심사를 더 잘 보여 주는 경우가 많다고 지적했습니다","by":"story3","note":"quote 는 웹사이트 사용성 문제를 다룬 논문 · 분석했다는 말은 약한 풀어쓰기"}],
+"fixes":[],"unsureLines":[],"legend":false,"legendNote":"","note":"1997년 논문이 콘웨이의 법칙의 예라는 연결 문장이 없음(저자 이름도 생략). 판정 ok.","wikiOnlyBone":false,"minor":false,"personAnswer":false,"personTier":"","personWhy":"","why":"","hintGate":[]},
+{"key":"n15183","verdict":"ok","claims":[
+{"where":"question","text":"왜 필요한지 살펴보지 않고 관례처럼 불필요한 지시를 끼워 넣는 방식","by":"core"},
+{"where":"hint","text":"제2차 세계대전 뒤 활주로를 만들고 나무로 깎은 헤드폰을 쓰면 비행기로 물자가 다시 올 거라고 믿었던 의식에 빗댄 말","by":"hintIdea"},
+{"where":"explanation","text":"프로그램이 알아서 치우는 자료에 삭제 명령을 따로 붙이는 것이 한 예","by":"story3"},
+{"where":"explanation","text":"이 용어는 1991년에 나온 컴퓨터 은어 사전에도 실렸습니다","by":"story1"}],
+"fixes":[],"unsureLines":[],"legend":false,"legendNote":"","note":"질문의 프로그램을 짤 때가 이름의 프로그래밍 풀이에 가깝지만 정의 말투라 ok. 힌트가 카고(물자) · 컬트(의식)를 풀어 쉬움 - 비슷한 말이라 ok.","wikiOnlyBone":false,"minor":false,"personAnswer":false,"personTier":"","personWhy":"","why":"","hintGate":[]},
+{"key":"n15184","verdict":"ok","claims":[
+{"where":"question","text":"다른 곳의 데이터를 가리킬 자리에 넣어 가리키는 대상이 없음을 나타내는 특수한 값","by":"core"},
+{"where":"hint","text":"이 개념을 도입한 사람은 훗날 이를 십억 달러짜리 실수라고 불렀습니다","by":"hintIdea"},
+{"where":"explanation","text":"토니 호어가 1965년 프로그래밍 언어 ALGOL W에 넣었다고 밝힌 개념입니다","by":"story1"},
+{"where":"explanation","text":"자바에서는 이 값을 통해 실제 데이터에 접근하려 하면 오류가 납니다","by":"story2","note":"quote 는 널 참조에 대한 접근이 NullPointerException 을 일으킨다"}],
+"fixes":[],"unsureLines":[],"legend":false,"legendNote":"","note":"질문의 가리키는 · 없음이 이름 풀이(포인터 · 널)와 가깝지만 정의를 말한 것이라 ok. 호어는 이름 + 한 일로 풀림. 인정 답 널 참조 포함.","wikiOnlyBone":true,"minor":false,"personAnswer":false,"personTier":"","personWhy":"","why":"","hintGate":[]},
+{"key":"n15185","verdict":"ok","claims":[
+{"where":"question","text":"여러 일을 처리할 때 어느 일이 먼저 끝나느냐에 따라 뜻밖의 결과가 나오는 상황","by":"core"},
+{"where":"hint","text":"전자식 계수기의 숫자가 바뀌는 순간 각 자리가 동시에 바뀌지 않으면 잠깐 엉뚱한 값이 나타날 수 있습니다","by":"hintIdea"},
+{"where":"explanation","text":"같은 자원에 한 번에 한 작업만 접근하게 하는 방법으로 경쟁 상태를 막을 수 있습니다","by":"story2","note":"quote 는 상호 배제 사용 · 풀이는 일반 지식"},
+{"where":"explanation","text":"하드웨어로 무작위 숫자를 만들 때는 경쟁 상태를 일부러 이용하기도 합니다","by":"story3"}],
+"fixes":[],"unsureLines":[],"legend":false,"legendNote":"","note":"힌트가 비전문가에게 낯설지만 새 단서이고 정답을 드러내지 않음.","wikiOnlyBone":false,"minor":false,"personAnswer":false,"personTier":"","personWhy":"","why":"","hintGate":[]},
+{"key":"n15187","verdict":"fix","claims":[
+{"where":"question","text":"1968년 스탠퍼드 연구소의 기술을 한 시스템으로 공개한 엥겔바트의 컴퓨터 시연","by":"core","note":"1968년은 core quote 에 없고 text 에만 있음(사실은 맞음)"},
+{"where":"hint","text":"시연이 끝나자 청중이 일어서서 박수를 보냈습니다","by":"hintIdea"},
+{"where":"explanation","text":"모든 데모의 어머니에서 선보인 개념과 기술은 훗날 애플 매킨토시와 마이크로소프트 윈도의 그래픽 화면에 영향을 주었습니다","by":"story3"}],
+"fixes":[
+{"field":"explanation","span":"모든 데모의 어머니에서 선보인 개념과 기술은","why":"해설만 읽으면 이것이 누구의 · 언제의 · 무엇을 보여 준 시연인지 없음(엥겔바트 · 1968년 · 마우스 창 같은 요소가 빠짐)","right":"더글러스 엥겔바트가 1968년에 보여 준 시연 '모든 데모의 어머니'의 개념과 기술은 ... (story1 의 한 시스템에서 공개한 요소 한 줄 포함)","kind":"form"}],
+"unsureLines":[],"legend":false,"legendNote":"","note":"질문 · 해설의 시연은 정답 데모의 번역어라 불가피. 인정 답 엥겔바트의 1968년 시연은 질문 주어 그대로라 별명 답으로 부적절(데이터 쪽 확인).","wikiOnlyBone":false,"minor":false,"personAnswer":false,"personTier":"","personWhy":"","why":"해설이 누가 · 언제 · 무엇을 없이 영향만 말함(form)","hintGate":["시연"]},
+{"key":"n15188","verdict":"ok","claims":[
+{"where":"question","text":"유닉스 계열에서 실행이 끝났는데도 작업 목록에 기록이 남아 있는 상태","by":"core"},
+{"where":"hint","text":"실행 중인 작업을 종료하는 명령도 여기에는 효과가 없습니다","by":"story2"},
+{"where":"explanation","text":"이름은 끝난 작업을 일을 시킨 쪽에서 아직 거두어 가지 않았다는 비유에서 왔습니다","by":"story1","note":"died / reaped 비유 · 일을 시킨 쪽은 부모 프로세스의 풀어쓰기"}],
+"fixes":[],"unsureLines":[],"legend":false,"legendNote":"","note":"해설이 좀비라는 비유(죽었는데 남아 있음)를 한마디 더 풀면 좋음 · 판정은 ok. 고아 프로세스와는 질문(실행 끝남)으로 갈림.","wikiOnlyBone":false,"minor":false,"personAnswer":false,"personTier":"","personWhy":"","why":"","hintGate":[]},
+{"key":"n15189","verdict":"ok","claims":[
+{"where":"question","text":"2016년 한 개발자가 자바스크립트용 코드 묶음을 배포 서비스에서 내렸다가 운영사가 직접 복구한 일","by":"core"},
+{"where":"question","text":"운영사가 직접 복구","by":"story1"},
+{"where":"hint","text":"내려간 코드의 최종판은 열한 줄에 불과했습니다","by":"hintIdea"},
+{"where":"explanation","text":"사건 뒤 코드 묶음을 마음대로 내릴 수 없도록 규칙이 바뀌었습니다","by":"story2"},
+{"where":"explanation","text":"배포한 지 24시간이 넘고 다른 프로젝트가 그 코드에 의존하면 삭제할 수 없게 됐습니다","by":"story2"}],
+"fixes":[],"unsureLines":[],"legend":false,"legendNote":"","note":"규칙을 바꾼 주체(npm 운영사)는 해설에 없으나 질문의 운영사로 읽힘. 좋고 나쁨 평가 없음.","wikiOnlyBone":false,"minor":false,"personAnswer":false,"personTier":"","personWhy":"","why":"","hintGate":[]}
+]
