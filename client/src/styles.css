@@ -13800,3 +13800,24 @@ html[data-form='phone']:not(.kb-open) .solo-play.solo-fit-wide > .question-card.
 :is(.result-card > .ranking, .fb-list, .liar-table[data-fade-scroll])[data-fade-bottom='1'] { -webkit-mask-image: linear-gradient(#000 calc(100% - 1.5em), var(--fade-mask-end)); mask-image: linear-gradient(#000 calc(100% - 1.5em), var(--fade-mask-end)); }
 :is(.result-card > .ranking, .fb-list, .liar-table[data-fade-scroll])[data-fade-top='1'] { -webkit-mask-image: linear-gradient(var(--fade-mask-end), #000 1.5em); mask-image: linear-gradient(var(--fade-mask-end), #000 1.5em); }
 :is(.result-card > .ranking, .fb-list, .liar-table[data-fade-scroll])[data-fade-top='1'][data-fade-bottom='1'] { -webkit-mask-image: linear-gradient(var(--fade-mask-end), #000 1.5em, #000 calc(100% - 1.5em), var(--fade-mask-end)); mask-image: linear-gradient(var(--fade-mask-end), #000 1.5em, #000 calc(100% - 1.5em), var(--fade-mask-end)); }
+
+/* =============================================================================
+   ★★★ R157 — 라이어 방장 [바로 투표](찬종 12-16 안 1) — 머리 줄 오른쪽 · 판 시계 바로 왼쪽 · 방장에게만 · 설명 · 토론 단계에만
+   꼴 = 퀴즈 방 [방장 넘기기](button.host-next) 그대로: 기본 단추(옅은 바탕 · 테두리 · 둥글기 999 · 굵기 700) + 안쪽 0 14px · 글 0.88rem · 아이콘 틈 4.
+   다른 것은 높이 하나 — 머리 줄 안이라 판 시계 알약과 같은 높이(--clock-h)로(같은 줄 세로 가운데 · 머리 줄 높이가 바뀌지 않게).
+   시계와의 틈 = 머리 줄 gap 8(다른 칸 사이와 같은 값) · 줄어들지 않는다(빈 폭은 mg-spacer 가 내준다 — 아이패드 · PC 360px 넘게 남음 · tmp/r157/a-space.md).
+   휴대폰(mobile 꼴)은 1부에서 그리지 않는다(LiarStage hostVoteOn) — 자리는 2부.
+   ============================================================================= */
+.liar-card > .liar-head > button.host-next.liar-host-vote {
+  flex: 0 0 auto;
+  margin: 0;
+  height: var(--clock-h);
+  min-height: 0;
+  box-sizing: border-box;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.88rem;
+  line-height: 1;
+}

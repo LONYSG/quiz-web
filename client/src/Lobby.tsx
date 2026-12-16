@@ -731,6 +731,13 @@ export default function Lobby({
       room.style.removeProperty('--fit-art');
       room.style.removeProperty('--fit-card-max');
       room.classList.remove('squeeze', 'squeeze2', 'fit-snug', 'fit-art-off', 'fit-card');
+      // ★★★ R157 덤(R156 남긴 것 1 — 노래 화면 넘침) — 기록 0줄일 때 노래 표지에 돌려준 빈 높이(--chat-free · data-chat0 · 아래 R150 B-2)도 맞춤의 결과라 여기서 같이 푼다.
+      //   옛: 이 값은 아래 snap 이 class 바뀜(MutationObserver — 이 함수가 다 끝난 뒤의 microtask)에서만 풀었다 → 판 카드가 자라 맞춤이 다시 돌 때(힌트 줄 30px ·
+      //   공개 · 창 크기) 옛 값이 붙은 큰 표지로 넘침을 재고 squeeze2 를 다시 걸었고, 이어 온 snap 은 chat0 가 이미 있어 값을 새로 재지 않았다
+      //   → 힌트 전 빈 높이만큼 큰 표지가 남아 화면이 넘쳤다(잰 값 tmp/r157/song-probe.md · 두 엔진 같은 길 — R156 이 본 웹킷 37px 은 그때의 내용 · 시각 차이).
+      //   지금: 맞춤은 표지 덤 없이 재고, 기록이 0줄이면 snap(class 바뀜 뒤)이 지금의 빈 높이로 다시 준다.
+      delete room.dataset.chat0;
+      room.style.removeProperty('--chat-free');
       if (!isMobileUi()) {
         room.dataset.qs = '1';
         return;

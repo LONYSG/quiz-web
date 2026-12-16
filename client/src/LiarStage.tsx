@@ -70,7 +70,8 @@ type Pop = { who: string; mode: 'spot' | 'see' | 'vote' } | null;
 
 export default function LiarStage({ socket, view, players, myAccountId, serverNow, mobile = false, isHost = false }: Props) {
   // ★★★ R143 F — 태블릿 가로(판 열 폭 700 안팎)는 PC 꼴: 7명 이상이어도 닉네임을 보인다
-  const tabLand = useFormFactor() === 'tablet-land';
+  const form = useFormFactor();
+  const tabLand = form === 'tablet-land';
   const [, tick] = useState(0);
   useEffect(() => {
     const iv = setInterval(() => tick((n) => n + 1), 200);
@@ -166,7 +167,10 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
 
   // ★★★ R157 (찬종 12-16 안 1) — 방장 [바로 투표]: 설명(describe · spotlight) · 토론(discuss)에서만 · 누르면 바로(확인 창 없음 — 템포가 목적) ·
   //   누른 뒤 단계가 바뀔 때까지 다시 못 누름(꺼진 단추 꼴) · 단축키 없음(Alt+S 는 토론 끝)
-  const hostVoteOn = isHost && (ph === 'describe' || ph === 'spotlight' || ph === 'discuss');
+  //   ★ R157 1부 — 휴대폰(세로 · 가로)에서는 아직 그리지 않는다(머리 줄 빈 폭 0~30px · 임시) — R157 2부에서 자리 정함.
+  //     mobile 꼴(liarMobile)은 아이패드도 들어 있어 기준은 기기 꼴(useFormFactor)로 — 아이패드 · PC 는 단추
+  const phoneForm = form === 'phone' || form === 'phone-land';
+  const hostVoteOn = isHost && !phoneForm && (ph === 'describe' || ph === 'spotlight' || ph === 'discuss');
   const hvKey = `${view.round}:${ph}:${view.bout}:${view.lap ?? 1}:${view.turn ?? ''}`;
   const [hvSent, setHvSent] = useState('');
   const hostVote = () => {
@@ -524,7 +528,7 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
         {(SUB[ph] || (view.revote && isVote) || lapSub) && <span className="chip liar-sub" data-liar-sub>{SUB[ph] ?? (lapSub || '다시 투표')}</span>}
         <span className="mg-spacer" />
         {hostVoteOn && (
-          /* ★★★ R157 — 꼴 = 퀴즈 방 [방장 넘기기](host-next) 그대로 · 자리 = 판 시계 바로 왼쪽 · 머리 줄 빈 폭이 모자라면 아이콘만(styles.css R157 · @container liarhead) */
+          /* ★★★ R157 — 꼴 = 퀴즈 방 [방장 넘기기](host-next) 그대로 · 자리 = 판 시계 바로 왼쪽 · 아이패드 · PC 만(휴대폰 자리는 R157 2부) · css = styles.css R157 절 */
           <button
             type="button"
             className="host-next liar-host-vote"
@@ -664,7 +668,10 @@ function PersonPop({
           <Avatar large nickname={name} colorIndex={player?.colorIndex ?? 0} accountId={who} avatarV={player?.avatarV ?? null} />
           <b style={{ color }}>{name}</b>
         </div>
-        <SayBoxes says={says.length ? says : [{ accountId: who, text: '', missing: true, kind: 'say', bout: 1 }]} />
+        {/* ★★★ R157 — 낸 설명이 하나도 없는 사람(차례가 아직 안 옴 · 방장 [바로 투표]로 차례가 없었음) = 설명 상자 없음(표 칸이 빈칸인 것과 같게 · SayBoxes 가 빈 목록이면 안 그림).
+            예전 자리 채움은 [미제출]이라 설명 단계에서 차례 전 사람을 눌러도 "미제출"로 보였다 — 미제출은 서버가 missing 으로 준 것만.
+            ("설명" 딱지만 있는 빈 상자는 gpt 사진 검수 1 — 글이 빠진 것처럼 보였다) */}
+        <SayBoxes says={says} />
         {mode === 'vote' && (
           <div className="confirm-actions liar-pop-actions">
             <button type="button" data-liar-pop-cancel onClick={onClose}>
