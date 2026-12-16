@@ -100,6 +100,7 @@ for (const it of P.items.filter((x) => x.part === PART)) {
   const names = [[x.usName ?? x.trackName, 'iTunes US'], [pk.store === 'US+KR제목' || pk.store === 'US+KR가수' ? x.trackName : null, 'iTunes KR'], [pk.lookup?.KR?.ok ? pk.lookup.KR.trackName : null, 'iTunes KR'], [pk.lookup?.JP?.ok ? pk.lookup.JP.trackName : null, 'iTunes JP']];
   for (const [n, src] of names) { if (!n) continue; if (hanTitle && !HAN.test(n)) continue; addT(n, src); }
   for (const s of fix.addTitle ?? []) addT(s, 'GEN');
+  for (const s of fix.dropTitle ?? []) { const i = tv.indexOf(s); if (i >= 0) tv.splice(i, 1); } // GEN 손 고침 — 판 이름 같은 잘못 든 변형
   for (const s of it.artistAlt) addA(s);
   addA(x.artistName);
   if (x.usArtist) addA(x.usArtist); // US+KR가수 대응: artistName = KR 이름 · usArtist = US 영문 이름
@@ -107,13 +108,13 @@ for (const it of P.items.filter((x) => x.part === PART)) {
   for (const v of [title, ...tv]) own(v, id, title);
   haveTrack.set(x.trackId, id); haveTA.add(`${C(title)}|${C(it.artist)}`);
   const decade = `${Math.floor(year / 10) * 10}년대`;
-  const legend = pool === 'kpop-classic';
+  const legend = year < 2000; // g061: 20세기 곡은 legend 판정 필수(팝도 — 12-16 GEN · 2000년 차트의 1999년 발매 팝)
   const ch = it.chart;
   const row = {
     id, status: 'verified', createdRound: 'G147', title, titleVariants: tv, artist: it.artist, artistVariants: av, year,
     itunes: { trackId: x.trackId, country: pk.store === 'KR가수목록' ? 'KR' : 'US', trackName: x.usName ?? x.trackName, artistName: x.artistName, collectionName: x.collectionName, previewUrl: x.previewUrl, previewSec: 30, artworkUrl100: x.artworkUrl100, releaseDate: x.releaseDate, fetchedAt: TODAY },
     pool, category, genre, ...(g.genreWhy ? { genreWhy: fix.genreWhy ?? g.genreWhy } : {}), titleKo,
-    ...(legend ? { legend: true, legendWhy: `${ch?.source ?? '차트'} ${ch?.year ?? ''} ${ch?.rank ? ch.rank + '위' : ''} — 1990년대 대표곡(멜론 연간 10위권)`.replace(/\s+/g, ' ').trim() } : {}),
+    ...(legend ? { legend: true, legendWhy: `${ch?.source ?? '차트'} ${ch?.year ?? ''} ${ch?.rank ? ch.rank + '위' : ''} — ${ch?.year && ch.year >= 2000 ? `${year}년 발매 · 그다음 해 연간 차트 상위` : '1990년대 대표곡(멜론 연간 10위권)'}`.replace(/\s+/g, ' ').trim() } : {}),
     chart: ch ? { source: ch.source, year: ch.year, rank: ch.rank ?? null } : null,
     qid: null,
     sources: (it.sources ?? []).map((s) => ({ url: s.url, note: s.note, fetchedAt: TODAY })),
