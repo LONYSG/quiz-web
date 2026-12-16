@@ -1,0 +1,480 @@
+{
+  "fromList": 0,
+  "offList": 10,
+  "chunk": "460",
+  "lane": "hard",
+  "grade": 5,
+  "note": "브라우저: 못 씀(확장 없음). 위키백과를 받아(영어 action=raw 에서 위키 표기를 뗌 · 한국어는 api.php extracts) quote 를 스크립트로 대조함: 50줄 중 50줄 일치.",
+  "items": [
+    {
+      "key": "n15181",
+      "answer": "하이젠버그",
+      "also": [
+        "Heisenbug",
+        "하이젠 버그"
+      ],
+      "major": "기술·의학",
+      "mid": "컴퓨터·인터넷",
+      "sub": "프로그래밍 용어",
+      "gradeGuess": 5,
+      "core": {
+        "text": "살펴보려 하면 사라지거나 행동이 바뀌는 소프트웨어 버그",
+        "url": "https://en.wikipedia.org/wiki/Heisenbug",
+        "quote": "In computer programming jargon, a heisenbug is a software bug that seems to disappear or alter its behavior when one attempts to study it."
+      },
+      "story": [
+        {
+          "text": "이름은 불확정성 원리를 낸 물리학자 하이젠베르크의 이름과 버그를 합친 언어유희다.",
+          "url": "https://ko.wikipedia.org/wiki/하이젠버그",
+          "quote": "이 용어는 양자역학에서 입자의 위치와 운동량을 동시에 정확히 측정할 수 없다는 불확정성 원리를 제안한 독일의 물리학자 베르너 하이젠베르크의 이름과 컴퓨터 결함을 의미하는 버그를 결합한 학술적 언어유희이다."
+        },
+        {
+          "text": "1985년 짐 그레이가 소프트웨어 고장에 관한 논문에서 이 말을 써서, 지금도 그가 만든 말로 잘못 알려지기도 한다.",
+          "url": "https://en.wikipedia.org/wiki/Heisenbug",
+          "quote": "The term was used in 1985 by Jim Gray, in a paper about software failures, and is sometimes mistakenly attributed to him because of this publication."
+        },
+        {
+          "text": "늘 같게 재현되는 \"단단한 버그\"는 보어의 원자 모델에서 이름을 딴 보어버그라고 한다.",
+          "url": "https://en.wikipedia.org/wiki/Heisenbug",
+          "quote": "A bohrbug, by way of contrast, is a \"good, solid bug\"."
+        }
+      ],
+      "hintIdea": {
+        "text": "최적화해 만든 프로그램에서만 나타나고, 디버깅하려고 최적화를 끄면 사라지는 버그가 대표적인 예다.",
+        "url": "https://en.wikipedia.org/wiki/Heisenbug",
+        "quote": "One common example of a heisenbug is a bug that appears when the program is compiled with an optimizing compiler, but not when the same program is compiled without optimization (as is often done for the purpose of examining it with a debugger)."
+      },
+      "storyGood": false,
+      "legend": false,
+      "care": "",
+      "why": "버그를 잡으려고 보는 것 자체가 버그를 숨기는 물리학 말장난 같은 현상",
+      "hintRisk": false,
+      "spellNote": ""
+    },
+    {
+      "key": "n15182",
+      "answer": "콘웨이의 법칙",
+      "also": [
+        "Conway's law",
+        "컨웨이의 법칙",
+        "콘웨이 법칙"
+      ],
+      "major": "기술·의학",
+      "mid": "컴퓨터·인터넷",
+      "sub": "프로그래밍 용어",
+      "gradeGuess": 5,
+      "core": {
+        "text": "시스템의 구조가 그것을 만든 조직의 소통 구조를 닮는다는 법칙",
+        "url": "https://en.wikipedia.org/wiki/Conway%27s_law",
+        "quote": "Conway's law describes the link between communication structure of organizations and the systems they design."
+      },
+      "story": [
+        {
+          "text": "컴퓨터 과학자 멜빈 콘웨이가 1967년에 제안한 생각이다.",
+          "url": "https://en.wikipedia.org/wiki/Conway%27s_law",
+          "quote": "It is named after the computer scientist and programmer Melvin Conway, who introduced the idea in 1967."
+        },
+        {
+          "text": "복잡한 제품은 그것을 만든 조직의 구조를 본뜬 모양이 되기 쉽다는 말로 풀이된다.",
+          "url": "https://en.wikipedia.org/wiki/Conway%27s_law",
+          "quote": "In colloquial terms, it means complex products end up \"shaped like\" the organizational structure they are designed in or designed for."
+        },
+        {
+          "text": "웹사이트가 이용자 필요보다 조직 내부 사정을 거울처럼 비춘다는 1997년 논문의 지적이 예로 든다.",
+          "url": "https://en.wikipedia.org/wiki/Conway%27s_law",
+          "quote": "Nigel Bevan stated in a 1997 paper, regarding usability issues in websites: \"Organizations often produce web sites with a content and structure which mirrors the internal concerns of the organization rather than the needs of the users of the site.\""
+        }
+      ],
+      "hintIdea": {
+        "text": "주로 소프트웨어 설계에서 쓰이지만 원래는 기술 분야 전반을 향한 말이었다.",
+        "url": "https://en.wikipedia.org/wiki/Conway%27s_law",
+        "quote": "The law is applied primarily in the field of software architecture, though Conway directed it more broadly and its assumptions and conclusions apply to most technical fields."
+      },
+      "storyGood": false,
+      "legend": false,
+      "care": "",
+      "why": "코드 구조가 사실은 회사 조직도의 그림자라는 개발 현장의 속설이자 연구로 확인된 관찰",
+      "hintRisk": true,
+      "spellNote": ""
+    },
+    {
+      "key": "n15183",
+      "answer": "카고 컬트 프로그래밍",
+      "also": [
+        "화물 숭배 프로그래밍",
+        "cargo cult programming",
+        "카고 컬트 코딩"
+      ],
+      "major": "기술·의학",
+      "mid": "컴퓨터·인터넷",
+      "sub": "프로그래밍 용어",
+      "gradeGuess": 5,
+      "core": {
+        "text": "왜 필요한지 모른 채 쓸모없는 코드나 구조를 의식처럼 끼워 넣는 프로그래밍 방식",
+        "url": "https://en.wikipedia.org/wiki/Cargo_cult_programming",
+        "quote": "Cargo cult programming is a style of computer programming characterized by the ritual inclusion of code or program structures that serve no real purpose."
+      },
+      "story": [
+        {
+          "text": "이 말은 1991년 1월에 나온 컴퓨터 은어 사전 Jargon File 2.5.1판에 실렸다.",
+          "url": "https://en.wikipedia.org/wiki/Cargo_cult_programming",
+          "quote": "The term \"cargo-cult programming\" appeared in version 2.5.1 of the Jargon File, a glossary of computing slang, released in January 1991."
+        },
+        {
+          "text": "이해하지 못하는 코드를 다른 곳에서 복사해 붙여 넣는 경우에도 쓴다.",
+          "url": "https://en.wikipedia.org/wiki/Cargo_cult_programming",
+          "quote": "The term cargo cult programmer may apply when anyone inexperienced with the problem at hand copies some program code from one place to another with little understanding of how it works or whether it is required."
+        },
+        {
+          "text": "가비지 컬렉션이 알아서 치우는 객체에 삭제 코드를 또 넣는 것이 예로 꼽힌다.",
+          "url": "https://en.wikipedia.org/wiki/Cargo_cult_programming",
+          "quote": "Some examples are adding unnecessary comments to self-explanatory code, overzealous adherence to the conventions of a programming paradigm, or adding deletion code for objects that garbage collection automatically collects."
+        }
+      ],
+      "hintIdea": {
+        "text": "2차 대전 뒤 멜라네시아에서 활주로를 닦고 나무 헤드폰을 쓰며 물자가 다시 오기를 빈 의식에서 따온 말이다.",
+        "url": "https://en.wikipedia.org/wiki/Cargo_cult_programming",
+        "quote": "In Feynman's description, after the end of the Second World War, practitioners believed that air delivery of cargo would resume if they carried out the proper rituals, such as building runways, lighting fires next to them, and wearing headphones carved from wood while sitting in fabricated control towers."
+      },
+      "storyGood": false,
+      "legend": false,
+      "care": "",
+      "why": "비행기가 오라고 가짜 관제탑을 세운 의식에 빗댄, 모양만 흉내 낸 코딩",
+      "hintRisk": true,
+      "spellNote": ""
+    },
+    {
+      "key": "n15184",
+      "answer": "널 포인터",
+      "also": [
+        "널 참조",
+        "null pointer",
+        "null reference",
+        "NULL"
+      ],
+      "major": "기술·의학",
+      "mid": "컴퓨터·인터넷",
+      "sub": "프로그래밍 용어",
+      "gradeGuess": 5,
+      "core": {
+        "text": "아무 객체도 가리키지 않는다는 뜻으로 예약된 값을 가진 포인터",
+        "url": "https://ko.wikipedia.org/wiki/널_포인터",
+        "quote": "널 포인터(null pointer)는 유효한 객체를 참조하지 않는 포인터를 나타내기 위해 예약된 값을 갖는다."
+      },
+      "story": [
+        {
+          "text": "토니 호어가 1965년 ALGOL W 언어에서 이 개념을 처음 넣었다고 2009년에 밝혔다.",
+          "url": "https://en.wikipedia.org/wiki/Null_pointer",
+          "quote": "In 2009, Tony Hoare stated that he invented the null reference in 1965 as part of the ALGOL W language."
+        },
+        {
+          "text": "자바에서는 이것을 건드리면 NullPointerException 이라는 예외가 난다.",
+          "url": "https://ko.wikipedia.org/wiki/널_포인터",
+          "quote": "Java에서, 널 참조에 대한 접근은 NullPointerException (NPE)을 초래하는데, 이것은 오류 처리 코드에 의해 잡힐 수 있지만 선호되는 것은 이러한 예외들이 절대 일어나지 않게 하는 것이다."
+        },
+        {
+          "text": "관계형 데이터베이스의 널 값은 \"값 없음\"이 아니라 \"알려지지 않은 값\"이라 두 널을 같다고 보지 않는다.",
+          "url": "https://ko.wikipedia.org/wiki/널_포인터",
+          "quote": "대부분의 프로그래밍 언어에서 널 포인터는 \"값 없음\"을 의미하지만, 관계형 데이터베이스에서 널 값은 \"알려지지 않은 값\"을 의미한다."
+        }
+      ],
+      "hintIdea": {
+        "text": "이것을 만든 사람 스스로 \"십억 달러짜리 실수\"라고 부른 것이다.",
+        "url": "https://en.wikipedia.org/wiki/Null_pointer",
+        "quote": "It is one of the most common types of software weaknesses, and Tony Hoare, who introduced the concept, has referred to it as a \"billion dollar mistake\"."
+      },
+      "storyGood": false,
+      "legend": false,
+      "care": "",
+      "why": "만든 사람이 직접 \"십억 달러짜리 실수\"라고 후회한 프로그래밍의 흔한 함정",
+      "hintRisk": true,
+      "spellNote": ""
+    },
+    {
+      "key": "n15185",
+      "answer": "경쟁 상태",
+      "also": [
+        "레이스 컨디션",
+        "race condition",
+        "경쟁 위험",
+        "race hazard"
+      ],
+      "major": "기술·의학",
+      "mid": "컴퓨터·인터넷",
+      "sub": "프로그래밍 용어",
+      "gradeGuess": 5,
+      "core": {
+        "text": "결과가 통제할 수 없는 사건의 순서나 타이밍에 따라 달라져 예상 못 한 결과가 나오는 상태",
+        "url": "https://ko.wikipedia.org/wiki/경쟁_상태",
+        "quote": "경쟁 상태(race condition) 또는 경쟁 위험(race hazard)은 일렉트로닉스, 소프트웨어 또는 다른 시스템에서 시스템의 실질적인 동작이 통제할 수 없는 사건의 순서나 타이밍에 의존하게 되어 예상치 못하거나 일관성 없는 결과를 초래하는 상태를 말한다."
+      },
+      "story": [
+        {
+          "text": "이 용어는 이미 1954년 데이비드 허프먼의 박사 학위 논문에서 쓰였다.",
+          "url": "https://ko.wikipedia.org/wiki/경쟁_상태",
+          "quote": "'경쟁 상태'라는 용어는 1954년, 예를 들어 데이비드 A. 허프먼의 박사 학위 논문 \"순차 스위칭 회로의 합성(The synthesis of sequential switching circuits)\"에서 사용되었다."
+        },
+        {
+          "text": "상호 배제를 쓰면 경쟁 상태를 막을 수 있다.",
+          "url": "https://ko.wikipedia.org/wiki/경쟁_상태",
+          "quote": "상호 배제를 사용하면 경쟁 상태를 방지할 수 있다."
+        },
+        {
+          "text": "일부러 경쟁 상태를 이용해 하드웨어 난수 발생기를 만들기도 한다.",
+          "url": "https://en.wikipedia.org/wiki/Race_condition",
+          "quote": "Race conditions are also intentionally used to create hardware random number generators and physically unclonable functions."
+        }
+      ],
+      "hintIdea": {
+        "text": "카운터의 모든 비트가 정확히 동시에 바뀌지 않으면 잘못된 값이 잠깐 나타나는 것도 같은 현상이다.",
+        "url": "https://ko.wikipedia.org/wiki/경쟁_상태",
+        "quote": "카운터의 모든 비트가 정확히 동시에 변경되지 않으면 잘못된 일치를 트리거할 수 있는 중간 패턴이 나타난다."
+      },
+      "storyGood": false,
+      "legend": false,
+      "care": "",
+      "why": "코드가 같아도 실행 순서의 운에 따라 결과가 바뀌는 병행 프로그래밍의 대표 버그",
+      "hintRisk": true,
+      "spellNote": ""
+    },
+    {
+      "key": "n15186",
+      "answer": "하트블리드",
+      "also": [
+        "Heartbleed",
+        "heartbleed 버그",
+        "OpenSSL 하트블리드"
+      ],
+      "major": "기술·의학",
+      "mid": "컴퓨터·인터넷",
+      "sub": "소프트웨어·운영체제",
+      "gradeGuess": 5,
+      "core": {
+        "text": "2014년 4월에 발견된 OpenSSL 암호화 라이브러리의 소프트웨어 버그",
+        "url": "https://ko.wikipedia.org/wiki/하트블리드",
+        "quote": "하트블리드(영어: Heartbleed)는 2014년 4월에 발견된 오픈 소스 암호화 라이브러리인 OpenSSL의 소프트웨어 버그이다."
+      },
+      "story": [
+        {
+          "text": "이 이름은 피가 흐르는 심장 로고와 도메인을 만든 핀란드 보안 업체의 기술자가 지었다.",
+          "url": "https://ko.wikipedia.org/wiki/하트블리드",
+          "quote": "이 버그의 이름은 버그를 대중에게 설명할 목적으로, 피가 흘러내리는 심장의 로고를 만들어 도메인 Heartbleed.com를 시작한 핀란드의 보안 업체인 코데노미콘의 한 기술자가 지은 것이다."
+        },
+        {
+          "text": "이 결함으로 하트비트 한 번마다 응용 프로그램 메모리를 최대 64킬로바이트씩 엿볼 수 있었다.",
+          "url": "https://ko.wikipedia.org/wiki/하트블리드",
+          "quote": "이 결함은 매 하트비트마다 응용 프로그램 메모리의 최대 64 킬로바이트를 들추어내는데 이용될 수 있었다."
+        },
+        {
+          "text": "하트비트 확장을 구현할 때 경계 검사가 빠져 생긴 입력 검증 오류가 원인이었다.",
+          "url": "https://en.wikipedia.org/wiki/Heartbleed",
+          "quote": "It resulted from improper input validation (due to a missing bounds check) in the implementation of the TLS heartbeat extension."
+        }
+      ],
+      "hintIdea": {
+        "text": "허용된 것보다 더 많은 데이터를 읽게 하는 버퍼 초과 읽기로 분류되는 결함이다.",
+        "url": "https://ko.wikipedia.org/wiki/하트블리드",
+        "quote": "이 버그는 버퍼 초과 읽기로 분류되는데, 소프트웨어가 허용된 것보다 더 많은 데이터를 읽게 하는 상황을 가리킨다."
+      },
+      "storyGood": false,
+      "legend": false,
+      "care": "",
+      "why": "인터넷 암호화의 심장에서 피처럼 비밀이 샌 사건, 이름까지 로고로 만든 최초급 브랜드 버그",
+      "hintRisk": false,
+      "spellNote": ""
+    },
+    {
+      "key": "n15187",
+      "answer": "모든 데모의 어머니",
+      "also": [
+        "The Mother of All Demos",
+        "엥겔바트의 1968년 시연",
+        "1968년 엥겔바트 데모"
+      ],
+      "major": "기술·의학",
+      "mid": "컴퓨터·인터넷",
+      "sub": "소프트웨어·운영체제",
+      "gradeGuess": 5,
+      "core": {
+        "text": "1968년 12월 9일 더글러스 엥겔바트가 샌프란시스코에서 한 획기적인 컴퓨터 시연",
+        "url": "https://ko.wikipedia.org/wiki/모든_데모의_어머니",
+        "quote": "모든 데모의 어머니(The Mother of All Demos)는 스탠퍼드 연구소의 증강 연구 센터에서 개발한 것을 소급하여 명명한 획기적인 컴퓨터 데모였다."
+      },
+      "story": [
+        {
+          "text": "마우스 · 창 · 하이퍼텍스트 · 화상 회의 · 실시간 공동 편집 같은 요소를 한 시스템에서 처음 공개적으로 보여 줬다.",
+          "url": "https://ko.wikipedia.org/wiki/모든_데모의_어머니",
+          "quote": "엥겔바트의 프레젠테이션은 이러한 모든 요소를 단일 시스템에서 공개적으로 시연한 최초의 사례였다."
+        },
+        {
+          "text": "약 1,000명의 컴퓨터 전문가가 강당에서 이 시연을 지켜봤다.",
+          "url": "https://ko.wikipedia.org/wiki/모든_데모의_어머니",
+          "quote": "약 1,000명의 컴퓨터 전문가들이 시연을 지켜보기 위해 강당에 참석했다."
+        },
+        {
+          "text": "이 개념과 기술은 훗날 애플 매킨토시와 마이크로소프트 윈도의 그래픽 사용자 인터페이스에 영향을 줬다.",
+          "url": "https://ko.wikipedia.org/wiki/모든_데모의_어머니",
+          "quote": "기본 개념과 기술은 1980년대와 1990년대에 애플 매킨토시와 마이크로소프트 윈도우 그래픽 사용자 인터페이스 운영 체제에 영향을 미쳤다."
+        }
+      ],
+      "hintIdea": {
+        "text": "시연이 끝나자 청중이 일어서 박수를 보냈다.",
+        "url": "https://ko.wikipedia.org/wiki/모든_데모의_어머니",
+        "quote": "시연을 마쳤을 때 청중은 기립 박수를 보냈다."
+      },
+      "storyGood": false,
+      "legend": false,
+      "care": "",
+      "why": "지금 컴퓨터의 거의 모든 것이 이미 1968년 90분 시연에 들어 있었다는 놀라움",
+      "hintRisk": true,
+      "spellNote": ""
+    },
+    {
+      "key": "n15188",
+      "answer": "좀비 프로세스",
+      "also": [
+        "defunct process",
+        "zombie process",
+        "좀비"
+      ],
+      "major": "기술·의학",
+      "mid": "컴퓨터·인터넷",
+      "sub": "소프트웨어·운영체제",
+      "gradeGuess": 5,
+      "core": {
+        "text": "실행은 끝났지만 프로세스 테이블에 항목이 남아 있는 유닉스 계열의 프로세스",
+        "url": "https://en.wikipedia.org/wiki/Zombie_process",
+        "quote": "On Unix and Unix-like computer operating systems, a zombie process or defunct process is a process that has completed execution (via the exit system call) but still has an entry in the process table: it is a process in the \"terminated state\"."
+      },
+      "story": [
+        {
+          "text": "이름은 자식 프로세스가 \"죽었지만\" 부모가 아직 \"거두지\" 않았다는 비유에서 나왔다.",
+          "url": "https://en.wikipedia.org/wiki/Zombie_process",
+          "quote": "In the term's metaphor, the child process has \"died\" but has not yet been \"reaped\"."
+        },
+        {
+          "text": "보통 프로세스와 달리 kill 명령으로도 좀비를 없앨 수 없다.",
+          "url": "https://en.wikipedia.org/wiki/Zombie_process",
+          "quote": "Unlike normal processes, the kill command has no effect on a zombie process."
+        },
+        {
+          "text": "부모가 죽어 버려진 채 계속 실행되는 고아 프로세스와는 다르다.",
+          "url": "https://en.wikipedia.org/wiki/Zombie_process",
+          "quote": "Zombie processes should not be confused with orphan processes, a process that is still executing, but whose parent has died."
+        }
+      ],
+      "hintIdea": {
+        "text": "ps 명령의 상태 열에 Z 로 나타난다.",
+        "url": "https://en.wikipedia.org/wiki/Zombie_process",
+        "quote": "Zombies can be identified in the output from the Unix ps command by the presence of a \"Z\" in the \"STAT\" column."
+      },
+      "storyGood": false,
+      "legend": false,
+      "care": "",
+      "why": "죽었는데 명부에만 남아 안 사라지는 프로세스, kill 도 안 듣는다는 반전",
+      "hintRisk": true,
+      "spellNote": ""
+    },
+    {
+      "key": "n15189",
+      "answer": "레프트패드 사건",
+      "also": [
+        "left-pad 사건",
+        "left-pad",
+        "레프트 패드 사건",
+        "npm 레프트패드 사건"
+      ],
+      "major": "기술·의학",
+      "mid": "컴퓨터·인터넷",
+      "sub": "소프트웨어·운영체제",
+      "gradeGuess": 5,
+      "core": {
+        "text": "2016년 3월 한 개발자가 npm 에서 left-pad 패키지를 내려 수많은 프로젝트가 빌드되지 않은 사건",
+        "url": "https://en.wikipedia.org/wiki/Npm_left-pad_incident",
+        "quote": "On March 22, 2016, programmer Azer Koçulu took down the left-pad package that he had published to npm (a package manager for JavaScript)."
+      },
+      "story": [
+        {
+          "text": "npm 은 패키지가 내려간 지 두 시간 만에 직접 되살렸다.",
+          "url": "https://en.wikipedia.org/wiki/Npm_left-pad_incident",
+          "quote": "Two hours after the package was removed from npm, the company behind the platform, npm, Inc., manually restored the package."
+        },
+        {
+          "text": "이 뒤로 npm 은 24시간이 지나고 다른 프로젝트가 쓰는 패키지는 지울 수 없게 막았다.",
+          "url": "https://en.wikipedia.org/wiki/Npm_left-pad_incident",
+          "quote": "Later, npm disabled the ability to remove a package if more than 24 hours have elapsed since its publishing date and at least one other project depends on it."
+        },
+        {
+          "text": "이 사건은 모듈식 프로그래밍에서 공급망 공격의 가능성을 보여 줬다는 논의를 낳았다.",
+          "url": "https://en.wikipedia.org/wiki/Npm_left-pad_incident",
+          "quote": "The removal of left-pad has prompted discussion regarding the intentional self-sabotage of software as acts of protest and brought attention to the elevated possibility of supply chain attacks in modular programming."
+        }
+      ],
+      "hintIdea": {
+        "text": "그 패키지는 최종판이 11줄뿐인 아주 단순한 코드였다.",
+        "url": "https://en.wikipedia.org/wiki/Npm_left-pad_incident",
+        "quote": "left-pad has been characterized as being extremely simple, consisting of only 11 lines of code in the final version authored by Koçulu, shown below:"
+      },
+      "storyGood": false,
+      "legend": false,
+      "care": "",
+      "why": "11줄짜리 코드 하나가 사라지자 인터넷의 큰 서비스가 줄줄이 멈춘 의존성 취약성의 상징",
+      "hintRisk": true,
+      "spellNote": ""
+    },
+    {
+      "key": "n15190",
+      "answer": "티넌바움-토르발스 논쟁",
+      "also": [
+        "탄넨바움-토르발스 논쟁",
+        "Tanenbaum–Torvalds debate",
+        "리눅스는 구식이다 논쟁",
+        "마이크로커널 논쟁"
+      ],
+      "major": "기술·의학",
+      "mid": "컴퓨터·인터넷",
+      "sub": "소프트웨어·운영체제",
+      "gradeGuess": 5,
+      "core": {
+        "text": "1992년 앤드루 타넨바움과 리누스 토르발스가 리눅스 커널 설계를 두고 인터넷에서 벌인 글 논쟁",
+        "url": "https://en.wikipedia.org/wiki/Tanenbaum%E2%80%93Torvalds_debate",
+        "quote": "Starting in 1992, Andrew S. Tanenbaum and Linus Torvalds had a written debate over the Internet regarding the Linux kernel and kernel architecture in general."
+      },
+      "story": [
+        {
+          "text": "토르발스는 이튿날 미닉스에 다중 스레드가 없는 설계 결함이 있다고 맞받았다.",
+          "url": "https://en.wikipedia.org/wiki/Tanenbaum%E2%80%93Torvalds_debate",
+          "quote": "He did so a day later, arguing that MINIX has inherent design flaws (naming the lack of multithreading as a specific example), while acknowledging that he finds the microkernel kernel design to be superior \"from a theoretical and aesthetical\" point of view."
+        },
+        {
+          "text": "토르발스는 자신이 여가에 만들어 공짜로 나눠 주는데 당시 미닉스는 공짜가 아니었다고 맞섰다.",
+          "url": "https://en.wikipedia.org/wiki/Tanenbaum%E2%80%93Torvalds_debate",
+          "quote": "He also claimed that since he was developing the Linux kernel in his spare time and giving it away for free (Tanenbaum's MINIX was not free at that time), Tanenbaum should not object to his efforts."
+        },
+        {
+          "text": "이 논쟁은 가끔 플레임 워(감정 섞인 말싸움)로 불린다.",
+          "url": "https://en.wikipedia.org/wiki/Tanenbaum%E2%80%93Torvalds_debate",
+          "quote": "The debate has sometimes been considered a flame war."
+        }
+      ],
+      "hintIdea": {
+        "text": "BSD 계열은 소송 때문에 약 2년간 개발이 더뎠고, 법적 문제가 없던 리눅스가 더 많은 지지를 얻었다.",
+        "url": "https://en.wikipedia.org/wiki/Tanenbaum%E2%80%93Torvalds_debate",
+        "quote": "The lawsuit slowed development of the free-software descendants of BSD for nearly two years while their legal status was in question."
+      },
+      "storyGood": false,
+      "legend": false,
+      "care": "",
+      "why": "\"리눅스는 구식이다\"라는 교수의 도발에서 시작해 마이크로커널 대 모놀리식 논쟁의 고전이 된 말싸움",
+      "hintRisk": true,
+      "spellNote": "위키백과 한국어 표제어를 열지 못해 Tanenbaum 을 \"티넌바움\"으로 적었다. 한국어 표기가 갈려 also 에 탄넨바움 · 타넨바움 꼴을 함께 둔다."
+    }
+  ],
+  "dropped": {
+    "dup": 3,
+    "weakStory": 0,
+    "noSource": 2,
+    "other": 0
+  },
+  "opened": 14
+}
