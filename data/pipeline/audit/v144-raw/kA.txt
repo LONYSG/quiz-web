@@ -1,0 +1,283 @@
+## V144 내용 판정 A
+
+### n14821  (묶음 501 · 목표 등급 5)
+정답: 가공 경화  (인정 답: 변형 경화 / work hardening / strain hardening)
+질문: 금속에 힘을 줘 모양을 바꾼 뒤 힘을 빼도 그 모양이 남을 때 재료가 더 단단해지는 현상은 무엇일까요?
+힌트: 순수한 구리와 알루미늄의 강도를 높이는 데 쓰입니다.
+해설: 가공 경화가 계속되면 모양을 잡던 재료가 도리어 부러지기 쉬워집니다. 그래서 작업 도중 중간중간 풀림 처리를 하기도 합니다.
+gpt 가 쓴 재료칸(used): core, story1, story2
+-- 재료 (core · story · hintIdea) — quote 가 판정 근거이고, [기계] 는 이 창이 주소를 열어 quote 가 페이지에 있는지 기계로 대조한 결과 --
+core [기계: 있음(서식)] https://ko.wikipedia.org/wiki/가공_경화
+   text: 금속이 소성 변형을 받으면서 오히려 단단해지는 현상
+   quote: 가공 경화(加工硬化, work hardening, strain hardening) 현상은 소성 변형으로 금속이나 고분자가 단단해지는 현상을 말한다.
+story1 [기계: 거의] https://en.wikipedia.org/wiki/Work_hardening
+   text: 순수한 구리와 알루미늄은 가공 경화로만 강하게 만들 수 있다.
+   quote: Some materials cannot be work-hardened at low temperatures, such as indium, but others can be strengthened only via work hardening, such as pure copper and aluminum.
+story2 [기계: 있음] https://en.wikipedia.org/wiki/Work_hardening
+   text: 구리를 두드려 모양을 잡다 보면 너무 단단해져 부러지기 때문에, 중간중간 다시 풀림(어닐링)을 해 준다.
+   quote: If work continues beyond a certain hardness the metal will tend to fracture when worked and so it may be re-annealed periodically as shaping continues.
+story3 [기계: 있음] https://en.wikipedia.org/wiki/Work_hardening
+   text: 절삭 때 앞선 칼질이 표면을 굳혀 뒤따르는 칼날을 상하게 하는 것은 원치 않는 가공 경화다.
+   quote: An example of undesirable work hardening is during machining when early passes of a cutter inadvertently work-harden the workpiece surface, causing damage to the cutter during the later passes.
+hintIdea [기계: 있음(서식)] https://en.wikipedia.org/wiki/Work_hardening
+   text: 두드리고 눌러 모양을 바꾸는 냉간 가공은 경도와 항복강도, 인장강도를 높인다
+   quote: The cold working of the metal increases the hardness, yield strength, and tensile strength.
+hintRisk: true (힌트가 정답 글자 조각을 가질 위험 표시 — 정답 낱말 하나하나와 힌트를 견줄 것)
+dictAlso: null · spelling: dict · 변형 경화도 쓰이나 한국어 위키 표제어는 가공 경화
+
+### n14822  (묶음 501 · 목표 등급 5)
+정답: 시효 경화  (인정 답: 석출 경화 / 입자 경화 / precipitation hardening / age hardening)
+질문: 합금을 높은 온도에서 몇 시간 유지해 힘을 받아도 쉽게 휘거나 늘어나지 않게 하는 열처리 기술은 무엇일까요?
+힌트: 항공기 리벳에 쓰이는 일부 알루미늄 합금은 첫 열처리 뒤 설치할 때까지 드라이아이스에 보관합니다.
+해설: 시효 경화에서 ‘시효’는 합금 속 성분 일부가 별도로 분리되어 나오기까지의 시간 지연을 가리킵니다.
+gpt 가 쓴 재료칸(used): core, story1, story2, hintIdea
+-- 재료 (core · story · hintIdea) — quote 가 판정 근거이고, [기계] 는 이 창이 주소를 열어 quote 가 페이지에 있는지 기계로 대조한 결과 --
+core [기계: 있음(서식)] https://ko.wikipedia.org/wiki/시효_경화
+   text: 알루미늄 · 마그네슘 · 니켈 · 타이타늄 합금 등의 항복 강도를 높이는 열처리 기술
+   quote: 시효경화(時效硬化, precipitation hardening) 또는 석출 경화(age hardening), 입자 경화(particle hardening)는 알루미늄, 마그네슘, 니켈, 타이타늄의 대부분 구조용 합금과 일부 강철, 스테인리스강, 듀플렉스 스테인리스강을 포함한 가공 가능한 재료의 항복 강도를 높이기 위해 사용되는 열처리 기술이다.
+story1 [기계: 있음(서식)] https://ko.wikipedia.org/wiki/시효_경화
+   text: 일반적인 뜨임과 달리 합금을 몇 시간 동안 고온에 두어야 하며, 이 시간 지연을 시효라고 부른다.
+   quote: 일반적인 뜨임과 달리, 합금은 석출이 일어나도록 몇 시간 동안 고온 상태를 유지해야 한다.
+story2 [기계: 있음] https://ko.wikipedia.org/wiki/시효_경화
+   text: 이 시간 지연을 "시효(aging)"라고 부른다.
+   quote: 이 시간 지연을 "시효(aging)"라고 부른다.
+story3 [기계: 있음(서식)] https://ko.wikipedia.org/wiki/시효_경화
+   text: 용체화 처리와 시효 처리를 묶어 금속 시방서에서는 STA로 줄여 쓰기도 한다.
+   quote: 용체화 처리와 시효 처리는 금속의 시방서 및 인증서에서 때때로 "STA"로 약칭된다.
+hintIdea [기계: 있음(서식)] https://ko.wikipedia.org/wiki/시효_경화
+   text: 항공기 리벳용 알루미늄 합금은 열처리 직후 설치될 때까지 드라이아이스 속에 보관된다
+   quote: 예를 들어, 항공기 구조용 리벳을 만드는 데 사용되는 일부 알루미늄 합금은 초기 열처리 후 설치될 때까지 드라이아이스 속에 보관된다.
+hintRisk: true (힌트가 정답 글자 조각을 가질 위험 표시 — 정답 낱말 하나하나와 힌트를 견줄 것)
+dictAlso: null · spelling: dict · 석출 경화와 시효 경화를 모두 받는다
+
+### n14823  (묶음 501 · 목표 등급 5)
+정답: 소결  (인정 답: sintering / frittage)
+질문: 가루 상태의 재료를 녹는점 아래에서 가열해 하나의 덩어리로 만드는 과정은 무엇일까요?
+힌트: 광석에 이 과정을 거쳐 만든 덩어리도 있습니다.
+해설: 소결은 텅스텐이나 몰리브데넘처럼 녹는점이 유난히 높은 금속의 모양을 잡는 데 자주 쓰입니다.
+gpt 가 쓴 재료칸(used): core, story1, story3
+-- 재료 (core · story · hintIdea) — quote 가 판정 근거이고, [기계] 는 이 창이 주소를 열어 quote 가 페이지에 있는지 기계로 대조한 결과 --
+core [기계: 거의] https://ko.wikipedia.org/wiki/소결
+   text: 분말을 녹는점 이하로 가열해 한 덩어리로 굳히는 과정
+   quote: 소결(燒結, 영어: sintering, frittage)은 분말 입자들이 열적 활성화 과정을 거쳐 하나의 덩어리로 되는 과정을 말한다.
+story1 [기계: 있음(서식)] https://en.wikipedia.org/wiki/Sintering
+   text: 텅스텐이나 몰리브데넘처럼 녹는점이 아주 높은 금속은 녹이는 대신 소결로 모양을 만든다.
+   quote: Since the sintering temperature does not have to reach the melting point of the material, sintering is often chosen as the shaping process for materials with extremely high melting points, such as tungsten and molybdenum.
+story2 [기계: 있음(서식)] https://en.wikipedia.org/wiki/Sintering
+   text: 소결이라는 낱말은 중세 고지 독일어 sinter에서 왔고, 영어 cinder와 같은 뿌리다.
+   quote: The word sinter comes from the Middle High German sinter, a cognate of English cinder.
+story3 [기계: 있음] https://ko.wikipedia.org/wiki/소결
+   text: 용광로에서 주철을 만들 때 쓰는 원료로, 광석을 소결해 덩어리로 만든 것이 소결광이다.
+   quote: 소결광(燒結鑛) => 소결하여 덩어리로 만든 광석.
+hintIdea [기계: 있음(서식)] https://en.wikipedia.org/wiki/Sintering
+   text: 금속 가루를 소결하는 분야를 분말 야금이라 한다
+   quote: The study of sintering in metallurgical powder-related processes is known as powder metallurgy.
+dictAlso: null · spelling: dict
+
+### n14824  (묶음 501 · 목표 등급 5)
+정답: 코르텐강  (인정 답: 내후성강 / 내후성 강 / weathering steel / corten steel / COR-TEN)
+질문: 겉에 안정된 녹 층이 생겨 페인트를 칠할 필요가 없는 강철은 무엇일까요?
+힌트: 1933년에 주로 석탄이나 광석을 실어 나르는 철도 화차에 쓰려고 특허를 냈습니다.
+해설: 코르텐강의 이름은 상표 COR-TEN에서 왔습니다. 상표에는 부식에 버티는 성질과 당기는 힘을 견디는 성질이 담겼습니다.
+gpt 가 쓴 재료칸(used): core, story1, story2
+-- 재료 (core · story · hintIdea) — quote 가 판정 근거이고, [기계] 는 이 창이 주소를 열어 quote 가 페이지에 있는지 기계로 대조한 결과 --
+core [기계: 있음(서식)] https://en.wikipedia.org/wiki/Weathering_steel
+   text: 표면에 안정된 녹 층이 생겨 페인트칠이 필요 없어지는 강철
+   quote: Weathering steel, often called corten steel (from the trademark COR-TEN) is a group of steel alloys that form a stable external layer of rust that eliminates the need for painting.
+story1 [기계: 있음(서식)] https://en.wikipedia.org/wiki/Weathering_steel
+   text: 코르텐이라는 이름은 내식성과 인장강도라는 두 특징에서 왔다.
+   quote: The name COR-TEN refers to the two distinguishing properties of this type of steel: corrosion resistance and tensile strength.
+story2 [기계: 있음(서식)] https://en.wikipedia.org/wiki/Weathering_steel
+   text: 1933년 미국 US 스틸이 철도 석탄 화차용으로 특허를 냈고, 녹이 스스로 보호막이 되는 성질은 뒤늦게 알려진 덤이었다.
+   quote: In 1933 the United States Steel Corporation decided to commercialize the results of their studies and patented a steel with exceptional mechanical resistance, primarily for use in railroad hopper cars, for the handling of heavy bulk loads including coal, metal ores, other mineral products and grain.
+story3 [기계: 있음] https://en.wikipedia.org/wiki/Weathering_steel
+   text: 1926년쯤 인 성분도 부식 저항에 도움이 된다는 것이 알려졌다.
+   quote: 1926 it was discovered that phosphorus content also helps with the corrosion resistance.
+hintIdea [기계: 있음] https://en.wikipedia.org/wiki/Weathering_steel
+   text: 1964년 뉴저지 턴파이크 위에 놓인 고가도로가 이 강철을 쓴 첫 고속도로 구조물로 여겨진다
+   quote: This overpass is believed to be the first highway structure application of weathering steel.
+hintRisk: true (힌트가 정답 글자 조각을 가질 위험 표시 — 정답 낱말 하나하나와 힌트를 견줄 것)
+dictAlso: null · spelling: wiki · 한국어 위키 표제어를 못 열어 영어 문서를 썼다. 코르텐은 상표 COR-TEN에서 온 이름이고 내후성강이 일반 이름
+
+### n14825  (묶음 501 · 목표 등급 5)
+정답: 금속 피로  (인정 답: 피로 파괴 / 피로 / fatigue / metal fatigue)
+질문: 한번 가할 때는 금속의 모양이 영구히 바뀔 만큼 크지 않은 힘도 되풀이해서 가하면 재료가 끊어질 수 있는 현상은 무엇일까요?
+힌트: 이 현상을 연구하면서 힘이 가장 셀 때의 크기보다 힘이 오르내리는 폭이 중요하다는 결론이 나왔습니다.
+해설: 금속 피로의 역사에는 상업용 제트 여객기 코메트의 1954년 사고가 있습니다. 기체가 공중에서 부서지는 사고가 잇따르자 제작사들은 고고도 항공기를 다시 설계했고 사각형 창을 타원형으로 바꿨습니다.
+gpt 가 쓴 재료칸(used): core, story1, story3, hintIdea
+-- 재료 (core · story · hintIdea) — quote 가 판정 근거이고, [기계] 는 이 창이 주소를 열어 quote 가 페이지에 있는지 기계로 대조한 결과 --
+core [기계: 있음(서식)] https://ko.wikipedia.org/wiki/금속_피로
+   text: 금속이 항복강도보다 작은 힘을 반복해서 받다가 결국 부서지는 현상
+   quote: 피로(疲勞, 영어: fatigue)는 금속 등의 재료가 항복강도보다 작은 응력을 반복적으로 받는 것이다.
+story1 [기계: 있음(서식)] https://ko.wikipedia.org/wiki/금속_피로
+   text: 철사를 구부렸다 폈다 반복하면 끊어지는 것이 피로 파괴의 전형적인 예다.
+   quote: 철사를 구부렸다 폈다를 반복하면 절단되는데, 이는 피로 파괴(fatigue fracture)의 전형적인 예이다.
+story2 [기계: 있음] https://en.wikipedia.org/wiki/Fatigue_(material)
+   text: 19세기에는 철도 차축이 갑자기 부러지는 것을 금속이 결정화했기 때문이라 여겼지만 이는 틀린 것으로 밝혀졌다.
+   quote: In the nineteenth century, the sudden failing of metal railway axles was thought to be caused by the metal crystallising because of the brittle appearance of the fracture surface, but this has since been disproved.
+story3 [기계: 있음(서식)] https://en.wikipedia.org/wiki/Fatigue_(material)
+   text: 1954년 세계 첫 상업용 제트 여객기 코메트가 공중분해 사고를 겪은 뒤, 사각 창을 타원형 창으로 바꿨다.
+   quote: 1954: The world's first commercial jetliner, the de Havilland Comet, suffers disaster as three planes break up in mid-air, causing de Havilland and all other manufacturers to redesign high altitude aircraft and in particular replace square apertures like windows with oval ones.
+hintIdea [기계: 있음] https://en.wikipedia.org/wiki/Fatigue_(material)
+   text: 뵐러는 철도 차축을 연구해 응력 진폭이 최대 응력보다 중요하다고 보고 피로 한도 개념을 도입했다
+   quote: He concludes that cyclic stress range is more important than peak stress and introduces the concept of endurance limit.
+care: 한국어 위키 문서 표제어가 「피로」라 url 은 금속_피로 리디렉션으로 적었다
+hintRisk: true (힌트가 정답 글자 조각을 가질 위험 표시 — 정답 낱말 하나하나와 힌트를 견줄 것)
+dictAlso: null · spelling: dict · 금속 피로 · 피로 파괴 모두 받는다
+
+### n14826  (묶음 501 · 목표 등급 5)
+정답: 지오데식 돔  (인정 답: 측지 돔 / 측지적 돔 / geodesic dome)
+질문: 삼각형 면들이 이어져 공의 절반이나 밑을 잘라 낸 공처럼 생긴 건축물은 무엇일까요?
+힌트: 디즈니월드 엡콧에서 1982년에 문을 연 스페이스십 어스가 이 구조로 지어졌습니다.
+해설: 지오데식 돔은 제1차 세계대전이 끝난 뒤 천문관에 처음 쓰일 구조로 설계됐습니다. 광학회사 자이스의 수석 기술자가 자신이 만든 천체 투영기를 넣으려고 고안했습니다.
+gpt 가 쓴 재료칸(used): core, hintIdea, story1, story3
+-- 재료 (core · story · hintIdea) — quote 가 판정 근거이고, [기계] 는 이 창이 주소를 열어 quote 가 페이지에 있는지 기계로 대조한 결과 --
+core [기계: 거의] https://ko.wikipedia.org/wiki/지오데식_돔
+   text: 삼각형 격자로 이루어진 반구형 건축물
+   quote: 측지 돔(geodesic dome, 측지적 돔, 지오데식 돔)은 측지 다면체로 이루어진 반구형 또는 바닥이 일부 잘린 구형의 건축물이다.
+story1 [기계: 거의] https://en.wikipedia.org/wiki/Geodesic_dome
+   text: 최초의 지오데식 돔은 1차 세계대전 뒤 자이스 광학회사의 기술자가 천체 투영기를 담으려고 설계한 천문관이었다.
+   quote: The first geodesic dome was designed after World War I by Walther Bauersfeld, chief engineer of Carl Zeiss Jena, an optical company, for a planetarium to house his planetarium projector.
+story2 [기계: 있음] https://en.wikipedia.org/wiki/Geodesic_dome
+   text: 풀러가 이 구조를 좋아한 까닭은 무게에 비해 아주 튼튼하고, 구가 가장 작은 표면적으로 가장 큰 부피를 둘러싸기 때문이다.
+   quote: The geodesic dome appealed to Fuller because it was extremely strong for its weight, its "omnitriangulated" surface provided an inherently stable structure, and because a sphere encloses the greatest volume for the least surface area.
+story3 [기계: 있음(서식)] https://en.wikipedia.org/wiki/Geodesic_dome
+   text: 1982년 문을 연 디즈니월드 엡콧의 스페이스십 어스가 가장 유명한 지오데식 돔 가운데 하나다.
+   quote: On October 1, 1982, one of the most famous geodesic domes, Spaceship Earth at Epcot in Walt Disney World Resort in Bay Lake, Florida, just outside of Orlando opened.
+hintIdea [기계: 있음(서식)] https://ko.wikipedia.org/wiki/지오데식_돔
+   text: 삼각형 모서리와 면으로 응력을 분산시켜 얇은 껍질만으로 하중을 지탱한다
+   quote: 삼각형 모서리와 면으로 응력을 분산시켜 얇은 껍질 만으로 하중을 지탱할 수 있다.
+hintRisk: true (힌트가 정답 글자 조각을 가질 위험 표시 — 정답 낱말 하나하나와 힌트를 견줄 것)
+dictAlso: null · spelling: wiki · 지오데식 돔 · 측지 돔 모두 받는다
+
+### n14827  (묶음 501 · 목표 등급 5)
+정답: 쉴드 공법  (인정 답: 실드 공법 / 쉴드 / 터널 굴착 방패 / tunnelling shield / shield tunneling)
+질문: 큰 지하 통로를 팔 때 작업자 쪽으로 흙이 무너지지 않게 구조물을 앞세우는 공법은 무엇일까요?
+힌트: 1869년 런던 템스강 밑을 지나는 타워 서브웨이를 만들 때 원통형 장치가 처음 쓰였습니다.
+해설: 쉴드 공법에 쓰인 초기 직사각형 장치는 개발자 마크 이점바드 브루넬이 1818년에 공동으로 특허를 냈습니다. 브루넬이 물에 잠긴 나무를 뚫는 배좀벌레의 껍데기에서 설계에 착안했다는 이야기가 전해집니다.
+gpt 가 쓴 재료칸(used): core, story1, story2, story3
+-- 재료 (core · story · hintIdea) — quote 가 판정 근거이고, [기계] 는 이 창이 주소를 열어 quote 가 페이지에 있는지 기계로 대조한 결과 --
+core [기계: 있음(서식)] https://en.wikipedia.org/wiki/Tunnelling_shield
+   text: 무너지기 쉬운 땅을 팔 때 일꾼을 낙반에서 지켜 주는 임시 방호 구조물을 앞세우는 터널 공법
+   quote: A tunnelling shield is a protective structure used during the excavation of large, human-made tunnels.
+story1 [기계: 있음] https://en.wikipedia.org/wiki/Tunnelling_shield
+   text: 최초의 성공한 직사각형 터널 방패는 마크 이점바드 브루넬이 개발해 1818년 특허를 냈다.
+   quote: The first successful rectangular tunnelling shield was developed by Marc Isambard Brunel and patented with Lord Cochrane in January 1818.
+story2 [기계: 있음(서식)] {legend} https://en.wikipedia.org/wiki/Tunnelling_shield
+   text: 브루넬이 나무를 뚫는 배좀벌레의 껍데기에서 설계 영감을 얻었다고 한다.
+   quote: Brunel is said to have been inspired in his design by the shell of the shipworm, a mollusc whose efficiency at boring through submerged timber he observed while working in a shipyard.
+story3 [기계: 있음] https://en.wikipedia.org/wiki/Tunnelling_shield
+   text: 1869년 그레이트헤드가 런던 템스 강 밑 타워 서브웨이에 처음으로 원통형 방패를 썼다.
+   quote: Greathead was the first to use a cylindrical tunnelling shield, in the construction of the Tower Subway under the River Thames in central London in 1869.
+hintIdea [기계: 있음(서식)] https://en.wikipedia.org/wiki/Tunnelling_shield
+   text: 1840년 비치가 원형 단면이 브루넬의 직사각형보다 낫다고 처음 제안했다
+   quote: In 1840, Alfred Ely Beach, editor of Scientific American journal, was the first to suggest a circular design would be superior to Brunel's rectangular design.
+hintRisk: true (힌트가 정답 글자 조각을 가질 위험 표시 — 정답 낱말 하나하나와 힌트를 견줄 것)
+dictAlso: ["실드 공법"] · spelling: wiki · 쉴드/실드 표기가 갈리고 한국어 위키 표제어를 못 열었다. 국내에서는 쉴드 TBM · 쉴드 공법이 흔하다
+
+### n14828  (묶음 501 · 목표 등급 5)
+정답: 숏크리트  (인정 답: 쇼크리트 / 뿜어붙이기 콘크리트 / shotcrete / 건나이트 / gunite)
+질문: 재료를 호스로 보낼 수 있게 배합해 벽이나 천장에 흘러내리지 않게 붙이는 시공법으로 건식과 습식 방식이 있는 것은 무엇일까요?
+힌트: 젖은 반죽을 쓰는 방식은 1950년대에 고안됐습니다.
+해설: 숏크리트는 1907년 박제사 칼 에이클리가 시카고 박물관의 허물어져 가는 정면을 수리하려고 만든 시공법입니다.
+gpt 가 쓴 재료칸(used): story1, story3, hintIdea
+-- 재료 (core · story · hintIdea) — quote 가 판정 근거이고, [기계] 는 이 창이 주소를 열어 quote 가 페이지에 있는지 기계로 대조한 결과 --
+core [기계: 거의] {coreUnverified} https://en.wikipedia.org/wiki/Shotcrete
+   text: 호스로 보낸 콘크리트나 모르타르를 압축공기로 면에 쏘아 붙이는 시공법
+   quote: Shotcrete, gunite (), or sprayed concrete is concrete or mortar conveyed through a hose and pneumatically projected at high velocity onto a surface.
+story1 [기계: 있음(서식)] https://en.wikipedia.org/wiki/Shotcrete
+   text: 1907년 박제사 칼 에이클리가 시카고 박물관의 무너져 가는 정면을 고치려고 발명했다.
+   quote: Shotcrete, then known as gunite, was invented in 1907 by American taxidermist Carl Akeley to repair the crumbling façade of the Field Columbian Museum in Chicago (the old Palace of Fine Arts from the World's Columbian Exposition).
+story2 [기계: 있음] https://en.wikipedia.org/wiki/Shotcrete
+   text: 에이클리가 박제 작업에 이 콘크리트를 썼다는 증거는 없다.
+   quote: There is no evidence that Akeley ever used sprayable concrete in his taxidermy work, as is sometimes suggested.
+story3 [기계: 있음] https://en.wikipedia.org/wiki/Shotcrete
+   text: 젖은 반죽을 쓰는 습식 방식은 1950년대에야 고안됐고 그전에는 건식 방식이었다.
+   quote: The dry-mix process was used until the wet-mix process was devised in the 1950s.
+hintIdea [기계: 있음] https://en.wikipedia.org/wiki/Shotcrete
+   text: 벽과 천장에 붙도록 끈적하게 배합하되 호스로 보낼 만큼은 묽어지는 성질이 있다
+   quote: The concrete or mortar is formulated to be sticky and resist flowing when at rest to allow use on walls and ceilings, but exhibit sufficient shear thinning to be easily plumbable through hoses.
+care: 터널 벽 시공 사례는 재료에 없다
+dictAlso: null · spelling: wiki · 숏크리트/쇼크리트 표기가 갈리고 한국어 위키 표제어를 못 열었다
+
+### n14829  (묶음 501 · 목표 등급 5)
+정답: 트레미  (인정 답: 트레미 공법 / 트레미관 / tremie)
+질문: 물속에 콘크리트를 부을 때 쓰는 장비로 물 위로 나온 윗부분에 깔때기가 달린 것은 무엇일까요?
+힌트: 강이나 바다를 가로지르는 다리의 기초를 만드는 데 쓰입니다.
+해설: 트레미의 아래 끝은 막 부은 콘크리트에 담가 둡니다. 새 콘크리트가 밑에서부터 차오르며 물을 밀어내기 때문에 반죽 속 시멘트가 씻겨 나가는 일을 줄일 수 있습니다.
+gpt 가 쓴 재료칸(used): core, story1, story3, hintIdea
+-- 재료 (core · story · hintIdea) — quote 가 판정 근거이고, [기계] 는 이 창이 주소를 열어 quote 가 페이지에 있는지 기계로 대조한 결과 --
+core [기계: 있음] https://en.wikipedia.org/wiki/Tremie
+   text: 물속에 콘크리트를 부어 넣을 때 쓰는 위쪽이 깔때기 꼴인 방수 관
+   quote: A tremie is usually used to pour concrete underwater in a way that avoids washout of cement from the mix due to turbulent water contact with the concrete while it is flowing.
+story1 [기계: 있음] https://en.wikipedia.org/wiki/Tremie
+   text: 관의 아래 끝을 막 부은 콘크리트 속에 계속 담가 두어 시멘트가 물에 씻겨 나가는 것을 막는다.
+   quote: The lower end of the pipe is kept immersed in fresh concrete so that concrete rising from the bottom displaces the water above it, thus limiting washing out of the cement content of the fresh concrete at the exposed upper surface.
+story2 [기계: 있음] https://en.wikipedia.org/wiki/Tremie
+   text: 관 속에 굳어 막히지 않도록 콘크리트를 붓는 속도를 맞춰야 한다.
+   quote: Concrete must be poured at a rate which avoids setting in the tremie.
+story3 [기계: 있음(서식)] https://en.wikipedia.org/wiki/Tremie
+   text: 다리 기초인 케이슨이나 말뚝 시공에 쓰인다.
+   quote: Common applications include: Caissons, which are the foundations of bridges, among other things, that span bodies of water.
+hintIdea [기계: 거의] https://en.wikipedia.org/wiki/Tremie
+   text: 위쪽 끝에 깔때기 모양 호퍼가 달려 물 위에 나와 있는 약 250mm 굵기의 방수 관이다
+   quote: A tremie is a watertight pipe, usually of about 250 mm inside diameter (150 to 300 mm), with a conical hopper at its upper end above the water level.
+dictAlso: null · spelling: dict · 한국어 위키 문서를 못 열었다. 트레미/트레미 공법 모두 받는다
+
+### n14841  (묶음 502 · 목표 등급 5)
+정답: 단계 연소 사이클  (인정 답: 다단 연소 사이클 / closed cycle / 닫힌 사이클 / staged combustion cycle / staged combustion / 단계연소)
+질문: 로켓에서 추진제 일부를 미리 태워 펌프를 돌리고 그때 나온 기체도 주연소실로 보내는 방식은 무엇일까요?
+힌트: 추진제 두 종류를 사용하는 로켓의 동력 방식입니다.
+해설: 단계 연소 사이클은 뜨겁고 압력이 높은 기체가 터빈과 배관을 지나는 만큼 설계가 까다롭습니다.
+gpt 가 쓴 재료칸(used): core, story1, story2, hintIdea
+-- 재료 (core · story · hintIdea) — quote 가 판정 근거이고, [기계] 는 이 창이 주소를 열어 quote 가 페이지에 있는지 기계로 대조한 결과 --
+core [기계: 있음(서식)] https://en.wikipedia.org/wiki/Staged_combustion_cycle
+   text: 추진제가 예비 연소기와 주 연소실을 차례로 거치며 단계적으로 타는 이액 추진 로켓 엔진의 동력 방식(닫힌 사이클)
+   quote: The staged combustion cycle (sometimes known as topping cycle, preburner cycle, or closed cycle) is a power cycle of a bipropellant rocket engine.
+story1 [기계: 있음(서식)] https://en.wikipedia.org/wiki/Staged_combustion_cycle
+   text: 예비 연소기에서 추진제 일부를 먼저 태운 가스로 터보펌프를 돌린 뒤 그 가스를 주 연소실에 넣어 완전히 태운다.
+   quote: In the preburner, a small portion of propellant is partly combusted under non-stoichiometric conditions, increasing the volume of flow driving the turbopumps that feed the engine with propellant.
+story2 [기계: 있음] https://en.wikipedia.org/wiki/Staged_combustion_cycle
+   text: 추진제가 전부 주 연소실로 가서 연료 효율이 높고 추력도 키울 수 있지만, 뜨겁고 압력 높은 가스가 터빈과 배관에 가혹해 공학적으로 복잡하다.
+   quote: The disadvantage is engineering complexity, partly a result of the preburner exhaust of hot and highly pressurized gas which, particularly when oxidizer-rich, produces extremely harsh conditions for turbines and plumbing.
+story3 [기계: 있음] https://en.wikipedia.org/wiki/Staged_combustion_cycle
+   text: 소련 N1 달 로켓이 취소된 뒤 쿠즈네초프는 NK-33 기술을 없애라는 명령을 받았지만 대신 엔진 수십 기를 창고에 보관했다.
+   quote: After the abandonment of the N1, Kuznetsov was ordered to destroy the NK-33 technology, but instead he warehoused dozens of the engines.
+hintIdea [기계: 있음(서식)] https://en.wikipedia.org/wiki/Staged_combustion_cycle
+   text: 주 연소실에 닿지 않고 일부 추진제가 버려지는 열린 방식(가스 발생기)과 반대로, 모든 추진제가 주 연소실로 가는 방식이다.
+   quote: The staged combustion cycle is sometimes referred to as closed cycle, as opposed to the gas generator, or open cycle where a portion of propellant never reaches the main combustion chamber.
+hintRisk: true (힌트가 정답 글자 조각을 가질 위험 표시 — 정답 낱말 하나하나와 힌트를 견줄 것)
+dictAlso: null · spelling: wiki
+
+### n14842  (묶음 502 · 목표 등급 5)
+정답: 핫 스테이징  (인정 답: 핫스테이징 / hot staging / hot-staging)
+질문: 로켓이 아래쪽 단을 떼어 내기 직전에 위쪽 단의 엔진을 켜는 분리 방식은 무엇일까요?
+힌트: 소유스와 프로톤-M 같은 로켓에 쓰였습니다.
+해설: 핫 스테이징을 쓰면 로켓의 단을 떼어 내는 작업이 덜 복잡해질 수 있고 발사체가 실을 수 있는 짐의 양도 조금 늘어납니다.
+gpt 가 쓴 재료칸(used): core, story2, story4
+-- 재료 (core · story · hintIdea) — quote 가 판정 근거이고, [기계] 는 이 창이 주소를 열어 quote 가 페이지에 있는지 기계로 대조한 결과 --
+core [기계: 있음] https://en.wikipedia.org/wiki/Multistage_rocket
+   text: 다음 단 엔진을 단이 분리되기 전에 먼저 점화하는 로켓 단 분리 방식
+   quote: Hot-staging is a type of rocket staging in which the next stage fires its engines before separation instead of after.
+story1 [기계: 있음] https://en.wikipedia.org/wiki/Multistage_rocket
+   text: 핫 스테이징 동안 이전 단은 엔진 출력을 낮춘다.
+   quote: During hot-staging, the earlier stage throttles down its engines.
+story2 [기계: 있음] https://en.wikipedia.org/wiki/Multistage_rocket
+   text: 단 분리가 덜 복잡해지고 부스터에 작은 추가 탑재 능력이 생긴다.
+   quote: Hot-staging may reduce the complexity of stage separation, and gives a small extra payload capacity to the booster.
+story3 [기계: 있음(서식)] https://en.wikipedia.org/wiki/Multistage_rocket
+   text: 거의 다 쓴 단의 가속도가 추진제를 탱크 바닥에 눌러 주므로 추진제를 가라앉히는 보조 모터(얼리지 모터)가 필요 없다.
+   quote: It also eliminates the need for ullage motors, as the acceleration from the nearly spent stage keeps the propellants settled at the bottom of the tanks.
+story4 [기계: 거의] https://en.wikipedia.org/wiki/Multistage_rocket
+   text: 소유즈 · 프로톤-M 같은 소련 시대 러시아 로켓에 쓰였다.
+   quote: Hot-staging is used on Soviet-era Russian rockets such as Soyuz and Proton-M.
+story5 [기계: 있음(서식)] https://en.wikipedia.org/wiki/Multistage_rocket
+   text: 스페이스X는 스타십 첫 비행 뒤 핫 스테이징을 쓰도록 고쳤고, 이렇게 한 로켓 중 가장 크며 재사용 발사체로는 처음이다.
+   quote: SpaceX retrofitted their Starship rocket to use hot staging after its first flight, making it the largest rocket ever to do so, as well as the first reusable vehicle to use hot staging.
+hintIdea [기계: 있음] https://en.wikipedia.org/wiki/Multistage_rocket
+   text: 이 방식에서는 이전 단이 엔진 출력을 줄이는 동안 다음 단이 이미 불을 켠다.
+   quote: During hot-staging, the earlier stage throttles down its engines.
+care: 다단 로켓(이미 있음)의 한 기법이라 질문은 "단 분리 직전 점화 방식"으로 좁게 물을 것
+hintRisk: true (힌트가 정답 글자 조각을 가질 위험 표시 — 정답 낱말 하나하나와 힌트를 견줄 것)
+dictAlso: null · spelling: wiki
+
