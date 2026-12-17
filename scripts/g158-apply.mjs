@@ -31,7 +31,7 @@ const S = a[a.indexOf('--set') + 1];
 if (!['a', 'b', 'c'].includes(S)) throw new Error('--set a|b|c');
 const TAG = `G158${S}`;
 const MARK = `#g158${S}-`;
-const EXPECT = { a: 117, b: 119, c: null }[S]; // c 는 V150.txt 3부 숫자와 맞춰 본다(스크립트는 세어 적기만)
+const EXPECT = { a: 117, b: 119, c: 95 }[S]; // c = ai-out/V150.txt 3부 ok 95(설계 지시: 스크립트로 세어 맞춰 본다)
 const AUD = (f) => path.join(ROOT, 'data/pipeline/audit', f);
 const J = (p) => JSON.parse(readFileSync(path.join(ROOT, p), 'utf8').replace(/^﻿/, ''));
 const key = (s) => normalizeAnswer(s).replace(/[^\p{L}\p{N}]/gu, '');
@@ -149,7 +149,7 @@ for (const r of VA.cards) {
   if (!card || !mat) throw new Error(`카드 · 재료 없음 ${r.key}`);
   if (card.status !== 'ready') throw new Error(`ready 아님 ${r.key}`);
   // ★ GEN 12-16: '가로로'(가로 + 로 — 맞는 말)는 '로로' 깨짐이 아니다 — 그 낱말만 지우고 훑는다(n14701 질문 '가로로 그어 놓던 선')
-  const gb = GARBLE.filter((w) => [card.question, card.hint, card.explanation].some((t) => ['가로로', '세로로', '경로로', '통로로', '회로로', '도로로', '항로로', '수로로', '진로로'].reduce((s0, w0) => s0.replaceAll(w0, ''), t ?? '').includes(w)));
+  const gb = GARBLE.filter((w) => [card.question, card.hint, card.explanation].some((t) => ['가로로', '세로로', '경로로', '통로로', '회로로', '도로로', '항로로', '수로로', '진로로', '클로로'].reduce((s0, w0) => s0.replaceAll(w0, ''), t ?? '').includes(w)));
   if (gb.length) { skipped.push({ key: r.key, set: `33차 ${S}`, why: `${WHY_GARBLE}: ${gb.join(' · ')}` }); continue; }
   T.push({ set: 'A', key: r.key, chunk: r.chunk, card, mat, ver: r });
 }
