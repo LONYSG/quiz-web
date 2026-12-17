@@ -1,0 +1,482 @@
+{
+ "done": true,
+ "chunk": "새재료-531",
+ "lane": "hard",
+ "grade": 5,
+ "made": "web newq 조각 472 · 2026-12-17",
+ "items": [
+  {
+   "key": "n15421",
+   "answer": "케르크호프스의 원리",
+   "also": [
+    "Kerckhoffs's principle",
+    "커크호프의 원리"
+   ],
+   "major": "기술·의학",
+   "mid": "컴퓨터·인터넷",
+   "sub": "정보 보안",
+   "gradeGuess": 5,
+   "core": {
+    "text": "암호 체계는 열쇠만 빼고 모든 것이 알려져도 안전해야 한다는 원칙",
+    "url": "https://en.wikipedia.org/wiki/Kerckhoffs%27s_principle",
+    "quote": "The principle holds that a cryptosystem should be secure, even if everything about the system, except the key, is public knowledge."
+   },
+   "story": [
+    {
+     "text": "암호학자들은 이 원칙을 널리 받아들이지만, 숨겨서 지키는 방식은 그렇지 않다",
+     "url": "https://en.wikipedia.org/wiki/Kerckhoffs%27s_principle",
+     "quote": "This concept is widely embraced by cryptographers, in contrast to security through obscurity, which is not."
+    },
+    {
+     "text": "수학자 클로드 섀넌은 이를 '적은 시스템을 알고 있다'는 말로 바꿔 표현했다",
+     "url": "https://en.wikipedia.org/wiki/Kerckhoffs%27s_principle",
+     "quote": "Kerckhoffs's principle was phrased by the American mathematician Claude Shannon as \"the enemy knows the system\""
+    },
+    {
+     "text": "비밀로 둘 것은 새어 나갔을 때 바꾸는 비용이 가장 적은 것이어야 한다는 점을 짚는다",
+     "url": "https://en.wikipedia.org/wiki/Kerckhoffs%27s_principle",
+     "quote": "However, Kerckhoffs's principle points out that the things kept secret ought to be those least costly to change if inadvertently disclosed."
+    }
+   ],
+   "hintIdea": {
+    "text": "이 생각을 내놓은 19세기 사람은 HEC 파리의 독일어 교수였다",
+    "url": "https://en.wikipedia.org/wiki/Kerckhoffs%27s_principle",
+    "quote": "Auguste Kerckhoffs was a professor of German language at HEC Paris."
+   },
+   "legend": false,
+   "care": "해설에서 '설계를 공개해야만 안전하다'로 넓히지 않는다",
+   "why": "자물쇠의 구조를 다 알아도 열쇠만 없으면 못 여는 것이 좋은 암호라는 발상",
+   "hintRisk": true,
+   "spellNote": "한국어 위키백과 표제어 '케르크호프스의 원리'를 따름",
+   "storyGood": true,
+   "storyDropped": 0,
+   "spelling": "wiki"
+  },
+  {
+   "key": "n15422",
+   "answer": "동형 암호",
+   "also": [
+    "동형암호",
+    "Homomorphic encryption",
+    "준동형 암호"
+   ],
+   "major": "기술·의학",
+   "mid": "컴퓨터·인터넷",
+   "sub": "정보 보안",
+   "gradeGuess": 5,
+   "core": {
+    "text": "암호화한 데이터를 풀지 않고 그대로 계산할 수 있는 암호 방식",
+    "url": "https://en.wikipedia.org/wiki/Homomorphic_encryption",
+    "quote": "Homomorphic encryption is a form of encryption that allows computations to be performed on encrypted data without first having to decrypt it."
+   },
+   "story": [
+    {
+     "text": "이런 방식을 완전하게 만드는 문제는 1978년, RSA가 발표된 지 1년 안에 제기됐다",
+     "url": "https://en.wikipedia.org/wiki/Homomorphic_encryption",
+     "quote": "The problem of constructing a fully homomorphic encryption scheme was first proposed in 1978, within a year of publishing of the RSA scheme."
+    },
+    {
+     "text": "30년 넘게 해법이 있는지조차 분명하지 않았다",
+     "url": "https://en.wikipedia.org/wiki/Homomorphic_encryption",
+     "quote": "For more than 30 years, it was unclear whether a solution existed."
+    },
+    {
+     "text": "2009년 크레이그 젠트리가 처음으로 그럴듯한 구성 방법을 내놓았다",
+     "url": "https://en.wikipedia.org/wiki/Homomorphic_encryption",
+     "quote": "Craig Gentry, using lattice-based cryptography, described the first plausible construction for a fully homomorphic encryption scheme in 2009."
+    }
+   ],
+   "hintIdea": {
+    "text": "데이터를 잠근 채로 외부 클라우드에 맡겨 처리하게 할 수 있다",
+    "url": "https://en.wikipedia.org/wiki/Homomorphic_encryption",
+    "quote": "This allows data to be encrypted and outsourced to commercial cloud environments for processing, all while encrypted."
+   },
+   "legend": false,
+   "care": "",
+   "why": "내용을 못 보는 사람에게 계산을 시킬 수 있다는 발상",
+   "hintRisk": true,
+   "spellNote": "한국어 위키백과 표제어는 '동형암호'",
+   "storyGood": true,
+   "storyDropped": 0,
+   "spelling": "wiki"
+  },
+  {
+   "key": "n15423",
+   "answer": "퍼징",
+   "also": [
+    "퍼즈 테스팅",
+    "Fuzzing",
+    "Fuzz testing"
+   ],
+   "major": "기술·의학",
+   "mid": "컴퓨터·인터넷",
+   "sub": "정보 보안",
+   "gradeGuess": 5,
+   "core": {
+    "text": "프로그램에 엉터리이거나 예상 밖이거나 무작위인 입력을 자동으로 넣어 결함을 찾는 시험 기법",
+    "url": "https://en.wikipedia.org/wiki/Fuzzing",
+    "quote": "In programming and software development, fuzzing or fuzz testing is an automated software testing technique that involves providing invalid, unexpected, or random data as inputs to a computer program."
+   },
+   "story": [
+    {
+     "text": "바턴 밀러 팀은 시험한 유닉스 유틸리티의 25~33%를 멈춰 세웠다",
+     "url": "https://en.wikipedia.org/wiki/Fuzzing",
+     "quote": "Miller's team was able to crash 25 to 33 percent of the utilities that they tested."
+    },
+    {
+     "text": "밀러는 무작위하고 구조 없는 데이터의 느낌을 떠올리게 하는 이름을 원했다",
+     "url": "https://en.wikipedia.org/wiki/Fuzzing",
+     "quote": "I wanted a name that would evoke the feeling of random, unstructured data."
+    },
+    {
+     "text": "1983년 애플의 스티브 캡스는 무작위 입력을 만드는 도구 '더 몽키'를 만들었다",
+     "url": "https://en.wikipedia.org/wiki/Fuzzing",
+     "quote": "In 1983, Steve Capps at Apple developed \"The Monkey\""
+    }
+   ],
+   "hintIdea": {
+    "text": "옛날에는 쓰레기통에서 꺼낸 천공 카드를 프로그램에 넣어 보기도 했다",
+    "url": "https://en.wikipedia.org/wiki/Fuzzing",
+    "quote": "Programmers would use punched cards that were pulled from the trash or card decks of random numbers as input to computer programs."
+   },
+   "legend": false,
+   "care": "",
+   "why": "아무거나 마구 넣어 보는 것이 정식 보안 점검법",
+   "spellNote": "한국어 위키백과 표제어 '퍼징'",
+   "storyGood": true,
+   "storyDropped": 0,
+   "spelling": "wiki"
+  },
+  {
+   "key": "n15424",
+   "answer": "에어 갭",
+   "also": [
+    "에어갭",
+    "Air gap",
+    "망 분리(물리적)"
+   ],
+   "major": "기술·의학",
+   "mid": "컴퓨터·인터넷",
+   "sub": "정보 보안",
+   "gradeGuess": 5,
+   "core": {
+    "text": "중요한 컴퓨터망을 인터넷 같은 안전하지 않은 망에서 물리적으로 떼어 놓는 보안 방법",
+    "url": "https://en.wikipedia.org/wiki/Air_gap_(networking)",
+    "quote": "An air gap, air wall, air gapping or disconnected network is a network security measure employed on one or more computers to ensure that a secure computer network is physically isolated from unsecured networks, such as the public Internet or an unsecured local area network."
+   },
+   "story": [
+    {
+     "text": "바깥과 자료를 주고받으려면 USB 같은 매체에 담아 직접 들고 옮겨야 한다",
+     "url": "https://en.wikipedia.org/wiki/Air_gap_(networking)",
+     "quote": "To move data between the outside world and the air-gapped system, it is necessary to write data to a physical medium such as a USB flash drive, and physically move it between computers."
+    },
+    {
+     "text": "스턱스넷 같은 악성코드는 이동식 매체의 허점을 타고 이렇게 떼어 놓은 시스템까지 감염시키도록 만들어졌다",
+     "url": "https://en.wikipedia.org/wiki/Air_gap_(networking)",
+     "quote": "have been designed to infect air-gapped systems by exploiting security holes related to the handling of removable media."
+    },
+    {
+     "text": "복권 추첨 기계나 난수 발생기도 부정을 막으려고 망에서 완전히 떼어 놓아야 한다",
+     "url": "https://en.wikipedia.org/wiki/Air_gap_(networking)",
+     "quote": "National and state lottery game machines or random number generators, which are required to be completely isolated from networks to prevent lottery fraud"
+    }
+   ],
+   "hintIdea": {
+    "text": "이름은 배관에서 수질을 지키려고 두는 틈에 빗댄 것이다",
+    "url": "https://en.wikipedia.org/wiki/Air_gap_(networking)",
+    "quote": "analogous to the air gap used in plumbing to maintain water quality."
+   },
+   "legend": false,
+   "care": "'망 분리'는 논리적 분리도 포함하는 말이라 정답 인정 범위에 주의",
+   "why": "가장 확실한 방화벽은 선을 아예 잇지 않는 것",
+   "hintRisk": true,
+   "spellNote": "한국어 위키백과에서 '에어 갭 (네트워킹)'으로 씀",
+   "storyDropped": 0,
+   "spelling": "wiki"
+  },
+  {
+   "key": "n15425",
+   "answer": "크리덴셜 스터핑",
+   "also": [
+    "Credential stuffing",
+    "자격 증명 스터핑"
+   ],
+   "major": "기술·의학",
+   "mid": "컴퓨터·인터넷",
+   "sub": "정보 보안",
+   "gradeGuess": 5,
+   "core": {
+    "text": "어딘가에서 훔친 아이디·비밀번호 묶음을 다른 사이트에 자동으로 대량 입력해 계정에 들어가는 공격",
+    "url": "https://en.wikipedia.org/wiki/Credential_stuffing",
+    "quote": "Credential stuffing is a type of cyberattack in which the attacker collects stolen account credentials, typically consisting of lists of usernames or email addresses and the corresponding passwords (often from a data breach), and then uses the credentials to gain unauthorized access to user accounts on other systems through large-scale automated login requests directed against a web application."
+   },
+   "story": [
+    {
+     "text": "비밀번호를 추측하거나 무작정 대입하지 않는다는 점에서 다른 비밀번호 공격과 다르다",
+     "url": "https://en.wikipedia.org/wiki/Credential_stuffing",
+     "quote": "Unlike credential cracking, credential stuffing attacks do not attempt to use brute force or guess any passwords"
+    },
+    {
+     "text": "전 구글 담당자에 따르면 로그인 성공률은 최대 2%로, 훔친 정보 100만 건이면 계정 2만 개 넘게 차지할 수 있다",
+     "url": "https://en.wikipedia.org/wiki/Credential_stuffing",
+     "quote": "According to former Google click fraud czar Shuman Ghosemajumder, credential stuffing attacks have up to a 2% login success rate, meaning that one million stolen credentials can take over 20,000 accounts."
+    },
+    {
+     "text": "이 이름은 당시 미 국방부 부차관보를 지내던 수밋 아가월이 붙였다",
+     "url": "https://en.wikipedia.org/wiki/Credential_stuffing",
+     "quote": "The term was coined by Sumit Agarwal, co-founder of Shape Security, who was serving as Deputy Assistant Secretary of Defense at the Pentagon at the time."
+    }
+   ],
+   "hintIdea": {
+    "text": "많은 사람이 여러 사이트에서 같은 비밀번호를 돌려 쓰기 때문에 통한다",
+    "url": "https://en.wikipedia.org/wiki/Credential_stuffing",
+    "quote": "Credential stuffing attacks are possible because many users reuse the same username/password combination across multiple sites"
+   },
+   "legend": false,
+   "care": "'무차별 대입 공격'(이미 있는 정답)과 구별되게 질문을 써야 함",
+   "why": "비밀번호를 돌려 쓰면 왜 위험한지가 바로 보임",
+   "hintRisk": true,
+   "spellNote": "한국어 위키백과 표제어 '크리덴셜 스터핑'",
+   "storyDropped": 0,
+   "spelling": "wiki"
+  },
+  {
+   "key": "n15426",
+   "answer": "자기유변 유체",
+   "also": [
+    "자기유변유체",
+    "MR 유체",
+    "Magnetorheological fluid"
+   ],
+   "major": "기술·의학",
+   "mid": "발명·발견",
+   "sub": "20세기 이후 발명",
+   "gradeGuess": 5,
+   "core": {
+    "text": "자기장을 걸면 점성이 크게 늘어 고체에 가깝게 변하는 액체",
+    "url": "https://en.wikipedia.org/wiki/Magnetorheological_fluid",
+    "quote": "A magnetorheological fluid (MR fluid, or MRF) is a type of smart fluid which, when subjected to a magnetic field, greatly increases in apparent viscosity, to the point of becoming a viscoelastic solid."
+   },
+   "story": [
+    {
+     "text": "자동차 서스펜션 '마그네라이드'의 댐퍼에는 잘 자화되는 철 입자를 기름에 섞은 이 액체가 들어 있다",
+     "url": "https://en.wikipedia.org/wiki/MagneRide",
+     "quote": "The dampers are filled with magnetorheological fluid, a mixture of easily magnetized iron particles in a synthetic hydrocarbon oil."
+    },
+    {
+     "text": "이 서스펜션은 2002.5년형 캐딜락 세빌 STS에서 처음 선보였다",
+     "url": "https://en.wikipedia.org/wiki/MagneRide",
+     "quote": "Originally licensed only to General Motors vehicles, it debuted on the 2002.5 Cadillac Seville STS."
+    },
+    {
+     "text": "미 육군 연구소는 이 액체로 방탄복을 강화하는 연구에 자금을 댔다",
+     "url": "https://en.wikipedia.org/wiki/Magnetorheological_fluid",
+     "quote": "The U.S. Army Research Office is currently funding research into using MR fluid to enhance body armor."
+    }
+   ],
+   "hintIdea": {
+    "text": "힘을 전달하는 정도를 전자석으로 조절할 수 있다",
+    "url": "https://en.wikipedia.org/wiki/Magnetorheological_fluid",
+    "quote": "The upshot is that the fluid's ability to transmit force can be controlled with an electromagnet"
+   },
+   "legend": false,
+   "care": "자성 유체(ferrofluid)와 다른 것. 방탄복 연구의 지원 시점은 오래된 서술일 수 있음",
+   "why": "자석을 대면 액체가 굳고 떼면 다시 흐른다",
+   "hintRisk": true,
+   "spellNote": "한국어 위키백과 단독 문서는 없고 동음이의 문서에 '자기유변유체'로 나옴",
+   "storyGood": true,
+   "storyDropped": 0,
+   "spelling": "wiki"
+  },
+  {
+   "key": "n15427",
+   "answer": "재귀 반사",
+   "also": [
+    "재귀반사",
+    "역반사",
+    "역반사체",
+    "Retroreflector"
+   ],
+   "major": "기술·의학",
+   "mid": "발명·발견",
+   "sub": "20세기 이후 발명",
+   "gradeGuess": 5,
+   "core": {
+    "text": "빛을 산란을 최소화해 들어온 광원 쪽으로 되돌려 보내는 장치나 표면",
+    "url": "https://en.wikipedia.org/wiki/Retroreflector",
+    "quote": "A retroreflector (sometimes called a retroflector or cataphote) is a device or surface that reflects light or other radiation back to its source with minimum scattering."
+   },
+   "story": [
+    {
+     "text": "도로 표면, 도로 표지판, 차량, 옷에 쓰인다",
+     "url": "https://en.wikipedia.org/wiki/Retroreflector",
+     "quote": "Retroreflection (sometimes called retroflection) is used on road surfaces, road signs, vehicles, and clothing"
+    },
+    {
+     "text": "아폴로 11·14·15호 우주인은 레이저 거리 측정 실험을 위해 달에 이 반사기를 두고 왔다",
+     "url": "https://en.wikipedia.org/wiki/Retroreflector",
+     "quote": "Astronauts on the Apollo 11, 14, and 15 missions left retroreflectors on the Moon as part of the Lunar Laser Ranging Experiment."
+    },
+    {
+     "text": "달에 둔 반사기는 관측 조건이 좋아도 몇 초에 광자 하나 정도만 돌아온다",
+     "url": "https://en.wikipedia.org/wiki/Retroreflector",
+     "quote": "Even under good viewing conditions, only a single reflected photon is received every few seconds."
+    }
+   ],
+   "hintIdea": {
+    "text": "대표적인 형태 하나는 고양이 눈이 번쩍이는 광학 구조를 닮아 '캣츠 아이'라 불린다",
+    "url": "https://en.wikipedia.org/wiki/Retroreflector",
+    "quote": "The term cat's eye derives from the resemblance of the cat's eye retroreflector to the optical system that produces the well-known phenomenon of \"glowing eyes\" or eyeshine in cats and other vertebrates"
+   },
+   "legend": false,
+   "care": "정답은 원리(재귀 반사)로 받고 장치 이름(역반사체)도 인정. 달 광자 수 문장은 루노호트 반사기 문단에 있으니 특정 반사기로 좁히지 않는다",
+   "why": "밤에 표지판이 운전자에게만 유난히 밝은 까닭",
+   "hintRisk": true,
+   "spellNote": "한국어 위키백과 표제어는 '역반사체'('재귀반사'에서 넘어옴). 일상에서 많이 쓰는 '재귀 반사'를 택함",
+   "storyGood": true,
+   "storyDropped": 0,
+   "spelling": "wiki"
+  },
+  {
+   "key": "n15428",
+   "answer": "광촉매",
+   "also": [
+    "Photocatalyst",
+    "광촉매 작용"
+   ],
+   "major": "기술·의학",
+   "mid": "발명·발견",
+   "sub": "20세기 이후 발명",
+   "gradeGuess": 5,
+   "core": {
+    "text": "빛을 받아 반응을 빠르게 해 주는 물질(이것이 있을 때 광반응이 가속된다)",
+    "url": "https://en.wikipedia.org/wiki/Photocatalysis",
+    "quote": "In chemistry, photocatalysis is the acceleration of a photoreaction in the presence of a photocatalyst"
+   },
+   "story": [
+    {
+     "text": "이산화 타이타늄은 스스로 깨끗해지는 유리에 쓰인다",
+     "url": "https://en.wikipedia.org/wiki/Photocatalysis",
+     "quote": "Titanium dioxide takes part in self-cleaning glass."
+    },
+    {
+     "text": "1972년 후지시마 아키라와 혼다 겐이치가 자외선을 쬔 전극에서 물이 분해되는 것을 발견하며 큰 전기를 맞았다",
+     "url": "https://en.wikipedia.org/wiki/Photocatalysis",
+     "quote": "A breakthrough occurred in 1972, when Akira Fujishima and Kenichi Honda discovered that electrochemical photolysis of water occurred"
+    },
+    {
+     "text": "흔히 자외선이나 가시광선을 받으면 자유 라디칼을 만들어 내는 고체다",
+     "url": "https://en.wikipedia.org/wiki/Photocatalysis",
+     "quote": "In many cases, the catalyst is a solid that upon irradiation with UV- or visible light generates electron–hole pairs that generate free radicals."
+    }
+   ],
+   "hintIdea": {
+    "text": "물 처리, 표면 살균, 유기 오염물 분해에 널리 쓰인다",
+    "url": "https://en.wikipedia.org/wiki/Photocatalysis",
+    "quote": "Photocatalysis is widely applied in water treatment, surface sterilization, and the degradation of organic contaminants."
+   },
+   "legend": false,
+   "care": "광합성·일반 촉매와 구별되게 질문을 쓴다. 시중 '광촉매 시공'의 효과를 보증하는 말은 넣지 않는다",
+   "why": "햇빛만으로 때가 분해되는 유리의 원리",
+   "spellNote": "한국어 위키백과 표제어 '광촉매'",
+   "storyDropped": 0,
+   "spelling": "wiki"
+  },
+  {
+   "key": "n15429",
+   "answer": "에어 커튼",
+   "also": [
+    "에어커튼",
+    "에어 도어",
+    "Air curtain",
+    "Air door"
+   ],
+   "major": "기술·의학",
+   "mid": "발명·발견",
+   "sub": "20세기 이후 발명",
+   "gradeGuess": 5,
+   "core": {
+    "text": "공기·오염 물질·날벌레가 한 공간에서 다른 공간으로 넘어가지 못하게 막는 장치",
+    "url": "https://en.wikipedia.org/wiki/Air_door",
+    "quote": "An air door or air curtain is a device used to prevent air, contaminants, or flying insects from moving from one open space to another."
+   },
+   "story": [
+    {
+     "text": "병원 수술실에서 바이러스에 오염된 공기로부터 환자를 지키는 데 쓰여 왔다",
+     "url": "https://en.wikipedia.org/wiki/Air_door",
+     "quote": "Air curtains have been used in hospital operating rooms to protect patients from virus-contaminated air."
+    },
+    {
+     "text": "데우지 않는 것은 냉동·냉장 창고에 흔히 함께 쓴다",
+     "url": "https://en.wikipedia.org/wiki/Air_door",
+     "quote": "Non-heated air curtains are often used in conjunction with cold storage and refrigerated rooms."
+    },
+    {
+     "text": "건물 안팎의 압력 차이가 되도록 없을 때 가장 잘 작동한다",
+     "url": "https://en.wikipedia.org/wiki/Air_door",
+     "quote": "Air doors work best when the pressure differential between the inside and outside of the building is as close to neutral as possible."
+    }
+   ],
+   "hintIdea": {
+    "text": "하역장이나 차량 출입구처럼 문을 열어 둬야 하는 곳에 자주 쓴다",
+    "url": "https://en.wikipedia.org/wiki/Air_door",
+    "quote": "Air doors are often used where doors are required to stay open for operational purposes, such as at loading docks and vehicle entrances."
+   },
+   "legend": false,
+   "care": "20세기 발명 시점은 연 문서에서 확인하지 못해 적지 않음. 난이도는 등급 5보다 낮을 수 있음",
+   "why": "가게 문이 활짝 열려 있어도 냉기가 덜 새는 까닭",
+   "hintRisk": true,
+   "spellNote": "한국어 위키백과 표제어 '에어커튼'",
+   "storyDropped": 0,
+   "spelling": "dict"
+  },
+  {
+   "key": "n15430",
+   "answer": "노카본지",
+   "also": [
+    "NCR지",
+    "감압지",
+    "감압 복사지",
+    "Carbonless copy paper"
+   ],
+   "major": "기술·의학",
+   "mid": "발명·발견",
+   "sub": "20세기 이후 발명",
+   "gradeGuess": 5,
+   "core": {
+    "text": "맨 윗장에 쓴 내용이 먹지 없이 아랫장에 옮겨지도록 만든 코팅 종이",
+    "url": "https://en.wikipedia.org/wiki/Carbonless_copy_paper",
+    "quote": "is a type of coated paper designed to transfer information written on the top sheet to the sheets beneath."
+   },
+   "story": [
+    {
+     "text": "눌러 쓰면 염료 캡슐이 터져 점토층과 반응하면서 글자가 찍힌다",
+     "url": "https://en.wikipedia.org/wiki/Carbonless_copy_paper",
+     "quote": "When pressure is applied (from writing or impact printing), the dye capsules rupture and react with the clay to duplicate the markings made to the top sheet."
+    },
+    {
+     "text": "NCR사가 처음 생산했고 1953년 6월 30일 특허를 출원했다",
+     "url": "https://en.wikipedia.org/wiki/Carbonless_copy_paper",
+     "quote": "The NCR Corporation first produced carbonless copy paper and applied for a patent on June 30, 1953."
+    },
+    {
+     "text": "약자 NCR은 만든 회사 이름(National Cash Register)에 뜻을 거꾸로 끼워 맞춘 것이기도 하다",
+     "url": "https://en.wikipedia.org/wiki/Carbonless_copy_paper",
+     "quote": "a backronym derived from its creator National Cash Register"
+    }
+   ],
+   "hintIdea": {
+    "text": "청구서나 영수증처럼 사본이 필요한 사무 서식에 쓰였다",
+    "url": "https://en.wikipedia.org/wiki/Carbonless_copy_paper",
+    "quote": "Carbonless paper was used as business stationery requiring one or more copies of the original, such as invoices and receipts."
+   },
+   "legend": false,
+   "care": "감열지(이미 있는 정답)·먹지와 다른 것",
+   "why": "먹지가 없는데 뒷장에 글씨가 찍히는 까닭",
+   "spellNote": "국내 인쇄 쪽에서 쓰는 '노카본지'를 택함(한국어 위키백과 표제어는 확인하지 않음)",
+   "storyGood": true,
+   "storyDropped": 0,
+   "spelling": "dict"
+  }
+ ]
+}
