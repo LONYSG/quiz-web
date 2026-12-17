@@ -69,6 +69,7 @@ import PersonReport from './gongbang/PersonReport.js';
 import { blockPerson, isBlocked, unblockPerson } from './gongbang/store.js';
 import { KIND_ICON } from './gongbang/kinds.js';
 import { closePopup } from './popup.js';
+import { syncFootSplit } from './footSplit.js';
 
 interface Props {
   socket: Socket;
@@ -738,6 +739,8 @@ export default function Lobby({
       //   지금: 맞춤은 표지 덤 없이 재고, 기록이 0줄이면 snap(class 바뀜 뒤)이 지금의 빈 높이로 다시 준다.
       delete room.dataset.chat0;
       room.style.removeProperty('--chat-free');
+      // ★★★ R159 ② — 아래 줄 두 줄 꼴 판정을 재기 전에(창 크기 바뀜의 resize 맞춤이 ResizeObserver 보다 먼저 돈다 — footSplit.ts)
+      syncFootSplit(room);
       if (!isMobileUi()) {
         room.dataset.qs = '1';
         return;
@@ -776,6 +779,18 @@ export default function Lobby({
       if (over() > 0) room.classList.add('squeeze');
       // ★ R075 (D-325 ③) — 그래도 넘치면(R040 C-4 m360 가장 긴 해설 #5700 16px · #5601 52px) 채팅 칸을 입력창 + 한 줄까지
       if (over() > 0) room.classList.add('squeeze2');
+      // ★★★ R159 ① (설계 안 A · R158 시험 빌드 그대로) — 키보드 없는 휴대폰 맞춤의 **맨 끝**: 그래도 넘치면 노래 표지를 넘친 만큼 줄이고 64 아래면 접는다
+      //   (위 R146 A1 키보드 맞춤과 같은 길 · 같은 변수 --fit-art · 같은 아래 한도). 맨 끝 단계라 안 넘치는 장면은 걸리지 않는다(1px 도 그대로).
+      //   표지가 없는 화면(퀴즈 · 캐치 · 라이어 · 대기실)은 art 가 없어 이 단계가 없다. 넉넉해지면 맞춤이 처음부터 다시 재며 --fit-art 를 지우고 시작해 되돌아온다.
+      //   옛: 이 단계가 없어 아이폰 SE 사람 방장 노래 화면이 34~60px 스크롤(R158 ① 원인 표)
+      if (!kbFit && over() > 0) {
+        const art = room.querySelector<HTMLElement>('.question-card .song-cover');
+        if (art) {
+          const side = Math.floor(art.getBoundingClientRect().width - over() - 1);
+          if (side < 64) room.classList.add('fit-art-off');
+          else room.style.setProperty('--fit-art', `${side}px`);
+        }
+      }
       // ★★★ R149 덧(E-4 재다가 찾음 · 아이폰 SE 결과 화면 + "이번 판 문제" 펼침 = 화면 스크롤 62~68px) — 키보드 없는 휴대폰에서 그래도 넘치면
       //   결과 · 방 대기 카드를 넘친 만큼 낮추고 카드 안 스크롤(맞춤 kb-fit 의 결과 · 방 대기 카드와 같은 길 — 화면 스크롤 0 · 문제 카드는 제 길이 따로 있다)
       if (!kbFit && over() > 0) {

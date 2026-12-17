@@ -784,12 +784,12 @@ async function ensureServer() {
     // ★★ R123 — 검사 서버는 기본으로 콘텐츠 줄이기를 끈다(미니게임만 버튼 · 주제 고르기 같은 옛 화면을 시험하는 묶음) · --r123 만 실제 규칙(TRIM)
     env: {
       ...process.env,
-      ...(R123_ONLY || R124_ONLY || R125_ONLY || R125_PART || R127_PART || R128_PART || R129_ONLY || R130_PART || R132_PART || R133_PART || R134_PART || R135_PART || R138_PART || R139_PART || R140_PART || R141_PART || R142_PART || R143_PART || R144_PART || R145_PART || R146_PART || R147_PART || R148_PART || R149_PART || R151_PART || R152_PART || R153_PART || R154_PART || R155_PART || R156_PART || R157_PART || R158_PART || CATALOG ? {} : { TRIM_OFF: '1' }),
+      ...(R123_ONLY || R124_ONLY || R125_ONLY || R125_PART || R127_PART || R128_PART || R129_ONLY || R130_PART || R132_PART || R133_PART || R134_PART || R135_PART || R138_PART || R139_PART || R140_PART || R141_PART || R142_PART || R143_PART || R144_PART || R145_PART || R146_PART || R147_PART || R148_PART || R149_PART || R151_PART || R152_PART || R153_PART || R154_PART || R155_PART || R156_PART || R157_PART || R158_PART || R159_PART || CATALOG ? {} : { TRIM_OFF: '1' }),
       ...(R138_PART ? { GONGBANG: '1', SOLO: '1', BELT: '1', ...(process.env.R138_ENV ? JSON.parse(process.env.R138_ENV) : {}) } : {}),
       ...(R139_PART ? { GONGBANG: '1', SOLO: '1', BELT: '1', SOLO_TEST_TIME_MS: '30000', ...(process.env.R139_ENV ? JSON.parse(process.env.R139_ENV) : {}) } : {}),
       // ★★★ R140 D-3 — R125 sweep B6 캐치 키 검사는 방장이 그리는 차례에 기댄다 → 차례가 무작위가 된 R139 2-C(8d4f5bbf)부터 방장 차례가 안 와 실패 · 옛 캐치 묶음(R083~R095)과 같이 검사 서버만 입장순
       ...(R125_ONLY || R125_PART ? { DRAW_TURN_ORDER: 'join' } : {}),
-      ...(R143_PART || R144_PART || R145_PART || R146_PART || R147_PART || R148_PART || R149_PART || R151_PART || R152_PART || R153_PART || R154_PART || R155_PART || R156_PART || R157_PART || R158_PART || CATALOG ? { GONGBANG: '1', SOLO: '1', BELT: '1', DRAW_TURN_ORDER: 'join', MINIGAME_TEST_STEP: '1', MINIGAME_PHASE_SCALE: '20', MINIGAME_PLAY_SCALE: '20', LIAR_SCALE: '20', DRAW_ROUND_MS: '600000', DRAW_REVEAL_MS: '600000', DRAW_KING_MS: '120000', CHAT_RATE_MAX: '1000', ...(process.env.R143_ENV ? JSON.parse(process.env.R143_ENV) : {}) } : {}),
+      ...(R143_PART || R144_PART || R145_PART || R146_PART || R147_PART || R148_PART || R149_PART || R151_PART || R152_PART || R153_PART || R154_PART || R155_PART || R156_PART || R157_PART || R158_PART || R159_PART || CATALOG ? { GONGBANG: '1', SOLO: '1', BELT: '1', DRAW_TURN_ORDER: 'join', MINIGAME_TEST_STEP: '1', MINIGAME_PHASE_SCALE: '20', MINIGAME_PLAY_SCALE: '20', LIAR_SCALE: '20', DRAW_ROUND_MS: '600000', DRAW_REVEAL_MS: '600000', DRAW_KING_MS: '120000', CHAT_RATE_MAX: '1000', ...(process.env.R143_ENV ? JSON.parse(process.env.R143_ENV) : {}) } : {}),
       ...(R142_PART ? { GONGBANG: '1', SOLO: '1', BELT: '1', DRAW_TURN_ORDER: 'join', MINIGAME_TEST_STEP: '1', MINIGAME_PHASE_SCALE: '20', MINIGAME_PLAY_SCALE: '20', LIAR_SCALE: '20', DRAW_REVEAL_MS: '60000', DRAW_KING_MS: '120000', ...(process.env.R142_ENV ? JSON.parse(process.env.R142_ENV) : {}) } : {}),
       ...(R141_PART ? { GONGBANG: '1', SOLO: '1', BELT: '1', DRAW_TURN_ORDER: 'join', MINIGAME_TEST_STEP: '1', MINIGAME_PHASE_SCALE: '20', MINIGAME_PLAY_SCALE: '20', MINIGAME_MAX_ROUNDS: '1', ...(process.env.R141_ENV ? JSON.parse(process.env.R141_ENV) : {}) } : {}),
       ...(R140_PART ? { GONGBANG: '1', SOLO: '1', BELT: '1', MINIGAME_TEST_STEP: '1', MINIGAME_PHASE_SCALE: '20', MINIGAME_PLAY_SCALE: '20', MINIGAME_MAX_ROUNDS: '1', ...(process.env.R140_ENV ? JSON.parse(process.env.R140_ENV) : {}) } : {}),
@@ -1195,6 +1195,8 @@ const R156_PART = (args.find((a) => a.startsWith('--r156=')) ?? '').slice(7);
 const R157_PART = (args.find((a) => a.startsWith('--r157=')) ?? '').slice(7);
 // ★★★ R158 — 사람 방장 노래 아래 줄 · ≡ 메뉴 게임 종료 아이콘(scripts/ui-check-r158.mjs · `--r158=foot,…`)
 const R158_PART = (args.find((a) => a.startsWith('--r158=')) ?? '').slice(7);
+// ★★★ R159 — 노래 아래 줄 넘침 닫기(맞춤 끝 표지 줄이기) · 아래 줄 두 줄 꼴(scripts/ui-check-r159.mjs · `--r159=scan,rev,skip,look,cmp,cover`)
+const R159_PART = (args.find((a) => a.startsWith('--r159=')) ?? '').slice(7);
 /** ★ R042 D — 소리 전수 점검 (`--sound`): 클릭(PC)·터치 흉내(모바일)로 한 판 — 소리마다 호출·재생 경로를 본다 */
 const SOUND_ONLY = args.includes('--sound');
 // ★ R041 — 1536×864 = 15인치 FHD 125% (건우 노트북). lap2 = 같은 노트북 브라우저 안쪽 높이(주소창·탭을 뺀 추정치)
@@ -12085,7 +12087,7 @@ try {
 
   await ensureServer();
   // ★★★ R143 — Playwright 두 엔진 길은 옛 크롬(CDP)을 띄우지 않는다
-  if (R143_PART || R144_PART || R145_PART || R146_PART || R147_PART || R148_PART || R149_PART || R151_PART || R152_PART || R153_PART || R154_PART || R155_PART || R156_PART || R157_PART || R158_PART || CATALOG) {
+  if (R143_PART || R144_PART || R145_PART || R146_PART || R147_PART || R148_PART || R149_PART || R151_PART || R152_PART || R153_PART || R154_PART || R155_PART || R156_PART || R157_PART || R158_PART || R159_PART || CATALOG) {
     const uiHints0 = await setUiHints();
     console.log(`[ui-check] 테스트용 일반 힌트 ${uiHints0 ?? 0}건을 넣었다 (끝나면 되돌린다)`);
     const m = await import('./ui-check-r143.mjs');
@@ -12105,6 +12107,7 @@ try {
     if (R156_PART) await (await import('./ui-check-r156.mjs')).r156Flow(ctx, R156_PART);
     if (R157_PART) await (await import('./ui-check-r157.mjs')).r157Flow(ctx, R157_PART);
     if (R158_PART) await (await import('./ui-check-r158.mjs')).r158Flow(ctx, R158_PART);
+    if (R159_PART) await (await import('./ui-check-r159.mjs')).r159Flow(ctx, R159_PART);
     if (CATALOG) await m.catalogFlow(ctx, { env: opt('--env', 'all'), engine: opt('--engine', 'both') });
     throw Object.assign(new Error('shots done'), { shotsDone: true });
   }

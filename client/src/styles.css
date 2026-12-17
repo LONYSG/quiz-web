@@ -9317,6 +9317,27 @@ button.preset.shake {
 :where(.ui-mobile) .room.squeeze2[data-chat0] .question-card .song-cover:not(.done) {
   width: min(360px, 100%, calc(max(96px, 40vh) + var(--chat-free, 0px)));
 }
+/* ★★★ R159 ① (안 A) — 키보드 없는 휴대폰 맞춤 맨 끝(Lobby.tsx fit · squeeze2 뒤)에서도 넘치면 표지를 --fit-art 까지(64 아래면 fit-art-off 로 접음) — 키보드 맞춤 R146 A1 과 같은 변수 · 같은 꼴.
+   기록 0줄(data-chat0)이면 snap 이 비운 기록 칸 높이(--chat-free)도 줄인 표지 위에 얹는다(맞춤은 기록 칸이 있는 채로 넘침을 쟀다 — 얹지 않으면 입력칸 위에 빈 띠: R150 B-2 꼴) */
+:where(.ui-mobile) .room:not(.kb-fit) .question-card .song-cover:not(.done) {
+  width: min(360px, 100%, max(96px, calc(40vh - var(--fit-cut, 0px))), var(--fit-art, 360px));
+}
+:where(.ui-mobile) .room.squeeze2[data-chat0]:not(.kb-fit) .question-card .song-cover:not(.done) {
+  width: min(360px, 100%, calc(max(96px, 40vh) + var(--chat-free, 0px)), calc(var(--fit-art, 360px) + var(--chat-free, 0px)));
+}
+:where(.ui-mobile) .room.fit-art-off:not(.kb-fit) .question-card .song-cover {
+  display: none;
+}
+/* 정답 공개 표지(.done — R096 · R157 끝 크기)도 같은 변수로 — 공개 판(정답 · 해설 줄)이 붙어 넘칠 때 맞춤이 .done 표지를 줄인다
+   (R158 시험안은 .done 을 빼 두어 아이폰 SE 사람 방장 3명 시간 끝 공개가 11px 넘쳤다 — tmp/r159/a1-rev-c3.md) · 안 넘치면 --fit-art 가 없어 그대로 */
+:where(.ui-mobile) .room:not(.kb-fit) .question-card .song-cover.done {
+  width: min(360px, 100%, max(96px, calc(40vh - var(--fit-cut, 0px))), var(--fit-art, 360px));
+}
+@media (max-height: 900px) {
+  :where(.ui-mobile) .room:not(.kb-fit) .question-card .song-cover.done {
+    width: min(360px, 100%, 23vh, var(--fit-art, 360px));
+  }
+}
 /* (R075 D-325 ② 의 힌트 줄 min-height 2.5rem · 1.95rem 은 ★★★ R135 A-4 가 지웠다 — 힌트 ↔ 초성 사이가 다른 곳보다 넓어 보인 원인) */
 
 /* =============================================================================
@@ -11960,6 +11981,24 @@ button.pop-back {
   margin-left: auto;
   padding: 0 14px;
   font-size: 0.88rem;
+}
+/* ★★★ R159 ② — 한 줄에 안 서면(Question.tsx data-split — 폭으로만 판정) 단추 줄 + 점 줄: [넘기기] 왼쪽 · [방장 넘기기] 오른쪽 끝이 같은 줄(세로 가운데) ·
+   점(깃발 포함)은 그 아래 줄에 온 폭으로 [넘기기] 왼쪽 선에서 시작. 넘기기 상자는 풀어(contents) 세 덩어리가 줄의 칸이 된다 — 틈은 옛 값(줄 사이 8 · 단추 ↔ 점 12).
+   손님 화면([방장 넘기기] 없음)도 같은 규칙(옛 꺾인 꼴과 좌표 같음). 한 줄에 서는 폭은 attribute 가 없어 옛 꼴 그대로 */
+.action-bar.q-foot[data-split] {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+.action-bar.q-foot[data-split] > .skip-box {
+  display: contents;
+}
+.action-bar.q-foot[data-split] > button.host-next {
+  order: 1;
+}
+.action-bar.q-foot[data-split] > .skip-box > .vote-dots {
+  order: 2;
+  flex: 1 0 100%;
+  min-width: 0;
 }
 /* 낮은 휴대폰 맞춤(fit-snug) — 정답 공개 줄은 누르는 것 없이 글 한 줄("N초 후 다음 문제")이라 40 을 잡지 않는다(팀전 공개 + 해설 360×640 5px · 360×600 6~45px 넘쳤다)
    마지막 맞춤(squeeze2)에서도 넘치면 그 글 줄을 뺀다(다음 문제는 저절로 온다 · 스크롤이 더 나쁘다 — 찬종 11-30) */

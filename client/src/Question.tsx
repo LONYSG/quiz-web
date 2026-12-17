@@ -19,7 +19,7 @@
 
 import HintTagChips from './HintTagChips.js';
 import NextDots, { NEXT_DOTS, dotsLeft } from './NextDots.js';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { Socket } from 'socket.io-client';
 import { formatGapNsString, RULES, type DifficultyLevel, type GameTopic } from '@quiz/shared';
 import QuestionText from './QuestionText.js';
@@ -38,6 +38,7 @@ import { Lock, PartyPopper, SkipForward, Undo2 } from 'lucide-react';
 import SkipButton from './SkipButton.js';
 import { markSkipVote } from './lateVote.js';
 import { VoteDots } from './VoteParts.js';
+import { syncFootSplit } from './footSplit.js';
 import { SongAnswerInfo, SongPlay, useSongMusicQuiet } from './SongStage.js';
 import { euroParticle } from './josa.js';
 import GradeDots from './GradeDots.js';
@@ -91,6 +92,28 @@ export default function Question({
   const remainMs = rem.at === question.endsAt ? rem.ms : Math.max(0, question.endsAt - serverNow());
   const [, setTick] = useState(0);
   /** 강제 스킵·강제 종료 확인 — ★ R041 팝업 (한 번에 하나) */
+  // ★★★ R159 ② — 아래 줄(.q-foot)이 한 줄에 안 서면 "단추 줄 + 점 줄" 두 줄 꼴(data-split): [넘기기] · [방장 넘기기]가 같은 줄(세로 가운데) · 점은 그 아래 온 폭.
+  //   옛: 넘기기 상자(.skip-box) 안에서만 점이 꺾여 [방장 넘기기]가 덩어리 전체 높이 가운데에 떴고 10명은 점이 두 줄(깃발이 윗줄 점에 겹침 · gpt R158 2 · 3).
+  //   판정 = 폭만(단추 글은 rem · 점은 px — 맞춤의 글자 줄임 --qs · 여백 fit-snug 과 무관) → 맞춤과 오르내리지 않음. 한 줄에 서면 attribute 없음 = 옛 꼴 그대로.
+  const footRef = useRef<HTMLDivElement | null>(null);
+  const skipDotsN = active && skip && skip.threshold !== null ? Math.max(activeCount, skip.threshold ?? 0) : 0;
+  useLayoutEffect(() => {
+    const foot = footRef.current;
+    if (!foot) return undefined;
+    const sync = () => syncFootSplit(foot.parentElement);
+    sync();
+    if (typeof ResizeObserver === 'undefined') return undefined;
+    // 줄 폭(창 크기) · 단추 폭(글꼴이 늦게 옴)이 바뀌면 다시
+    const ro = new ResizeObserver(sync);
+    ro.observe(foot);
+    for (const el of foot.querySelectorAll<HTMLElement>(':scope > .skip-box > button.skip-btn, :scope > button.host-next')) ro.observe(el);
+    let live = true;
+    void document.fonts?.ready.then(() => live && sync());
+    return () => {
+      live = false;
+      ro.disconnect();
+    };
+  }, [active, skipDotsN, isHost, Boolean(skip)]);
   const [skipOpen, setSkipOpen] = usePopup('host-skip');
   const [endOpen, setEndOpen] = usePopup('host-end');
   const confirming: 'skip' | 'end' | null = skipOpen ? 'skip' : endOpen ? 'end' : null;
@@ -403,7 +426,7 @@ export default function Question({
             문제 중 = 왼쪽 [넘기기](투표) + 안내 · 오른쪽 끝 [방장 넘기기](방장만) / 정답 공개 = 왼쪽 "N초 후 다음 문제"
             [종료]는 카드에서 뺐다 → ☰ → 방 관리 → "게임 종료"(PC ⚙ → 방 관리) — 같은 확인 창(host-end) */}
       {(active || resolution) && (
-        <div className="action-bar q-foot" data-q-foot={active ? 'active' : 'resolved'}>
+        <div ref={footRef} className="action-bar q-foot" data-q-foot={active ? 'active' : 'resolved'}>
           {!active && resolution && (
             <p className="reveal-next">
               {/* ★★★ R138 G — 글 "N초 후 다음 문제" 대신 점 다섯(남은 초 · 1초마다 하나씩 꺼짐) · 뜻은 aria-label */}
