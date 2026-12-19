@@ -23,7 +23,7 @@
 // =============================================================================
 
 import { randomInt } from 'node:crypto';
-import { LIAR, appealPasses, canAppeal, discussNeed, finalPasses, liarGuessForms, liarRoundScores, liarVoteResult, flexCanon, matchTopic, normalizeAnswer, type LiarAppeal, type LiarMode, type LiarOutcome, type LiarPhase } from '@quiz/shared';
+import { LIAR, appealPasses, canAppeal, discussNeed, finalPasses, liarGuessForms, liarRoundScores, liarVoteResult, flexCanon, matchTopic, normalizeAnswer, type LiarAppeal, type LiarMode, type LiarOutcome, type LiarPhase, type LiarVerdict } from '@quiz/shared';
 import { broadcastSystem } from '../rooms/systemChat.js';
 import { emitRoomPerPlayer } from '../rooms/emit.js';
 import type { Player, Room } from '../rooms/types.js';
@@ -73,6 +73,8 @@ export interface LiarRound {
   /** ★★★ R139 2-A — spotlight(설명 낸 사람 창 2초)의 그 사람 · tie(동점 창)의 표 */
   spot: string | null;
   tie: { counts: Record<string, number>; top: string[] } | null;
+  /** ★★★ R161 3-2 — 결과 알림(verdict 단계 동안) */
+  verdict?: LiarVerdict | null;
   phase: LiarPhase;
   phaseStartedAt: number;
   phaseEndsAt: number;
@@ -279,6 +281,8 @@ export interface LiarView {
   voteEligible: number;
   revote: boolean;
   tie: LiarRound['tie'];
+  /** ★★★ R161 3-2 — 결과 알림(verdict 단계만) */
+  verdict: LiarVerdict | null;
   spot: string | null;
   accused: string | null;
   accusedTried: string[];
@@ -345,6 +349,7 @@ export function liarView(room: Room, viewer: string): LiarView | null {
           : live(room, r.participants).length,
     revote: r.phase === 'revote' || r.revoted,
     tie: r.phase === 'tie' || r.phase === 'revote' ? r.tie : null,
+    verdict: r.phase === 'verdict' ? (r.verdict ?? null) : null,
     spot: r.phase === 'spotlight' ? r.spot : null,
     accused: r.accused,
     accusedTried: r.accusedTried,
@@ -684,8 +689,41 @@ function endVote(room: Room, r: LiarRound, now: number): void {
   }
   // 재투표도 동점(또는 표 없음) → 못 찾음
   r.outcome = 'notfound';
-  setPhase(r, 'guess', now, T.GUESS_MS);
+  toVerdict(room, r, now, { kind: 'notfound', who: null, next: 'guess', from: 'revote' });
+}
+
+/**
+ * ★★★ R161 3-2(찬종 12-20 "라이어였습니다 / 시민이었습니다 같은 알림") — 결과를 모두에게 가운데 알림으로 읽힐 사이 단계(VERDICT_MS) ·
+ *   다음 단계(맞히기 · 다시 토론)는 이 단계가 끝난 뒤 제 시간 그대로 시작한다 · 놓친 사람을 위해 채팅에도 시스템 줄 한 번
+ */
+export function liarVerdictText(v: LiarVerdict, nameOf: (id: string) => string): string {
+  const n = v.who ? nameOf(v.who) : '';
+  if (v.kind === 'liar') return `${n} 님은 라이어였습니다`;
+  if (v.kind === 'citizen') return `${n} 님은 시민이었습니다`;
+  if (v.kind === 'alive') return `${n} 님이 살았습니다`;
+  // ★★★ R161 덧 1(찬종 "동점이 2연속 나오면 라이어 승리 규칙은 동의 · 알림은 떠야") — 재투표도 동점이면 더 또렷하게
+  return v.from === 'revote' ? '또 동점! 라이어를 찾지 못했습니다' : '라이어를 찾지 못했습니다';
+}
+function toVerdict(room: Room, r: LiarRound, now: number, v: LiarVerdict): void {
+  r.verdict = v;
+  setPhase(r, 'verdict', now, T.VERDICT_MS);
+  broadcastSystem(room, liarVerdictText(v, (id) => room.players.get(id)?.nickname ?? '나간 사람'));
   broadcast(room);
+}
+function endVerdict(room: Room, r: LiarRound, now: number): void {
+  const v = r.verdict;
+  r.verdict = null;
+  // 마지막 바퀴에서 살림 → "라이어를 찾지 못했습니다"를 한 번 더(읽을 시간) 뒤 맞히기
+  if (v && v.kind === 'alive' && v.next === 'guess') {
+    toVerdict(room, r, now, { kind: 'notfound', who: null, next: 'guess', from: 'final' });
+    return;
+  }
+  if (!v || v.next === 'guess') {
+    setPhase(r, 'guess', now, T.GUESS_MS);
+    broadcast(room);
+    return;
+  }
+  nextBout(room, r, now);
 }
 
 /** ★ R087 — 다음 바퀴(전원 대상 다시 투표 · 짧은 토론 뒤) · 바퀴를 다 돌았으면 못 찾음 */
@@ -723,18 +761,17 @@ function endFinal(room: Room, r: LiarRound, now: number): void {
   if (passed) {
     if (accused === r.liar) {
       r.outcome = 'caught';
-      setPhase(r, 'guess', now, T.GUESS_MS);
-      broadcast(room);
+      toVerdict(room, r, now, { kind: 'liar', who: accused, next: 'guess', from: 'final' });
       return;
     }
     // ★ 시민을 죽임 → 라이어 승(기본 라이어 게임 규칙 — D-344 · 찬종 "원래 그거") · ★ R090 — 그래도 맞히기 기회(맞히면 +1)
     r.outcome = 'escaped';
-    setPhase(r, 'guess', now, T.GUESS_MS);
-    broadcast(room);
+    toVerdict(room, r, now, { kind: 'citizen', who: accused, next: 'guess', from: 'final' });
     return;
   }
-  // 살림 → 다음 바퀴(전원 대상)
-  nextBout(room, r, now);
+  // 살림 → 다음 바퀴(전원 대상) · 마지막 바퀴면 못 찾음(맞히기) — ★★★ R161 3-2: 먼저 "{닉} 님이 살았습니다"
+  if (r.bout >= T.VOTE_BOUTS) r.outcome = 'notfound';
+  toVerdict(room, r, now, { kind: 'alive', who: accused, next: r.bout >= T.VOTE_BOUTS ? 'guess' : 'discuss', from: 'final' });
 }
 
 function endRound(room: Room, r: LiarRound, now: number): void {
@@ -848,6 +885,9 @@ export function checkLiar(room: Room, now: number): void {
       return;
     case 'final':
       endFinal(room, r, now);
+      return;
+    case 'verdict':
+      endVerdict(room, r, now);
       return;
     case 'guess':
       r.guessOk = false;

@@ -188,6 +188,7 @@ reportRouter.post('/', async (req, res) => {
 //   로그인 안 해도 받는다(로그인 화면 오류도) · IP 당 분당 10(SEC_CLIENT_ERROR_PER_IP_MINUTE) · 본문 2KB · 같은 줄은 log.ts 가 1분에 한 번.
 // -----------------------------------------------------------------------------
 const CLIENT_ERROR_MAX_BYTES = 2048;
+const imeSuspectCount = new Map<string, number>();
 const short = (v: unknown, n: number): string => (typeof v === 'string' ? v.replace(/[\r\n]+/g, ' ').slice(0, n) : '');
 
 reportRouter.post('/client-error', async (req, res) => {

@@ -218,7 +218,8 @@ export function useSolo(socket: Socket, resume: boolean, serverNow: () => number
     },
     [socket, serverNow],
   );
-  const away = useCallback((n: number) => socket.emit('solo.away', { n }), [socket]);
+  // ★★★ R161 4-3 — 까닭(hidden · blur2s · blur(휴대폰)) · 직전 키를 같이(서버 기록)
+  const away = useCallback((n: number, why = 'blur', key = '') => socket.emit('solo.away', { n, why, key }), [socket]);
   const quit = useCallback(() => socket.emit('solo.quit', {}), [socket]);
   const item = useCallback((n: number, kind: SoloItemKind) => socket.emit('solo.item', { n, kind }), [socket]);
   // ★★★ R139 1-A — 포기(목숨 −1 · 서버가 시간 초과 길로 끝낸다)

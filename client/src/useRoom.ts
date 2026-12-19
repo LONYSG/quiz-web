@@ -166,7 +166,7 @@ export interface LiarView {
   round: number;
   rounds: number;
   /** ★ R101 — discuss 더함 · tally 뺌 · ★★★ R139 spotlight(설명 낸 사람 창 2초) · tie(동점 창 2초) */
-  phase: 'assign' | 'describe' | 'spotlight' | 'discuss' | 'vote' | 'tie' | 'revote' | 'defense' | 'final' | 'guess' | 'appeal' | 'appealVote' | 'reveal';
+  phase: 'assign' | 'describe' | 'spotlight' | 'discuss' | 'vote' | 'tie' | 'revote' | 'defense' | 'final' | 'verdict' | 'guess' | 'appeal' | 'appealVote' | 'reveal';
   phaseStartedAt: number;
   phaseEndsAt: number;
   topic: string;
@@ -194,6 +194,8 @@ export interface LiarView {
   /** ★★★ R139 — 재투표인가 · 동점 창의 표(tie · revote) · 설명 강조 중인 사람(spotlight) */
   revote: boolean;
   tie: { counts: Record<string, number>; top: string[] } | null;
+  /** ★★★ R161 3-2 — 결과 알림(verdict 단계만 · 서버 LiarVerdict) */
+  verdict?: { kind: 'liar' | 'citizen' | 'alive' | 'notfound'; who: string | null; next: 'guess' | 'discuss'; from: 'final' | 'revote' } | null;
   spot: string | null;
   accused: string | null;
   accusedTried: string[];

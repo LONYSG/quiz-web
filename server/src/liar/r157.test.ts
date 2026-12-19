@@ -81,6 +81,9 @@ function toPhase(r: any, ph: LiarPhase) {
   expect(cur(r).phase).toBe('final');
   if (ph === 'final') return;
   finalAll(r, true);
+  expect(cur(r).phase).toBe('verdict'); // ★★★ R161 3-2 — 결과 알림
+  if (ph === 'verdict') return;
+  step(r, LIAR.VERDICT_MS + 1);
   expect(cur(r).phase).toBe('guess');
   if (ph === 'guess') return;
   if (ph === 'reveal') { step(r, LIAR.GUESS_MS + 1); expect(cur(r).phase).toBe('reveal'); return; }
@@ -92,7 +95,7 @@ function toPhase(r: any, ph: LiarPhase) {
   void other;
 }
 
-const PHASES: LiarPhase[] = ['assign', 'describe', 'spotlight', 'discuss', 'vote', 'tie', 'revote', 'defense', 'final', 'guess', 'appeal', 'appealVote', 'reveal'];
+const PHASES: LiarPhase[] = ['assign', 'describe', 'spotlight', 'discuss', 'vote', 'tie', 'revote', 'defense', 'final', 'verdict', 'guess', 'appeal', 'appealVote', 'reveal'];
 const OK_PHASES = new Set<LiarPhase>(['describe', 'spotlight', 'discuss']);
 
 /** 상태 사진(바뀌었는지 견줌 — 시간 값 빼고) */
@@ -335,6 +338,10 @@ describe('R157 방장 바로 투표', () => {
     step(r, LIAR.DEFENSE_MS + 1);
     expect(cur(r).phase).toBe('final');
     finalAll(r, false);
+    expect(cur(r).phase).toBe('verdict');
+    expect(cur(r).verdict).toMatchObject({ kind: 'alive', who: cit[0], next: 'discuss' });
+    expect(eng.liarHostVote(r, 'p0')).toBe('not_now');
+    step(r, LIAR.VERDICT_MS + 1);
     expect(cur(r).phase).toBe('discuss');
     expect(cur(r).bout).toBe(2);
     // 짧은 토론(다음 바퀴)에서도 바로 투표
@@ -344,6 +351,8 @@ describe('R157 방장 바로 투표', () => {
     voteAll(r, liar);
     step(r, LIAR.DEFENSE_MS + 1);
     finalAll(r, true);
+    expect(cur(r).phase).toBe('verdict');
+    step(r, LIAR.VERDICT_MS + 1);
     expect(cur(r).phase).toBe('guess');
     expect(cur(r).outcome).toBe('caught');
     expect(eng.liarHostVote(r, 'p0')).toBe('not_now');
@@ -371,6 +380,8 @@ describe('R157 방장 바로 투표', () => {
     step(r, LIAR.DEFENSE_MS + 1);
     finalAll(r, true);
     expect(cur(r).outcome).toBe('escaped');
+    expect(cur(r).verdict).toMatchObject({ kind: 'citizen' }); // ★★★ R161 3-2 — "… 님은 시민이었습니다"
+    step(r, LIAR.VERDICT_MS + 1);
     step(r, LIAR.GUESS_MS + 1);
     expect(cur(r).phase).toBe('reveal');
     step(r, LIAR.REVEAL_MS + 1);
@@ -392,6 +403,7 @@ describe('R157 방장 바로 투표', () => {
       step(r, LIAR.DEFENSE_MS + 1);
       finalAll(r, true);
       expect(cur(r).outcome).toBe('caught');
+      step(r, LIAR.VERDICT_MS + 1);
       eng.liarChatGate(r, 'p3', cur(r).keyword);
       expect(cur(r).phase).toBe('reveal');
       return { scores: cur(r).scores, outcome: cur(r).outcome, guessOk: cur(r).guessOk, total: [...r.players.values()].map((p: any) => p.score) };

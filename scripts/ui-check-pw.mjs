@@ -40,6 +40,12 @@ export const ENVS = {
   'pc-z150': { w: 853, h: 480, touch: false, dpr: 1.5, form: 'pc', src: '1280×720 에서 브라우저 150%' },
   'lap-z125': { w: 1229, h: 691, touch: false, dpr: 1.5625, form: 'pc', src: '1536×864(FHD 윈도 125%) 에서 브라우저 125%' },
   'lap-z150': { w: 1024, h: 576, touch: false, dpr: 1.875, form: 'pc', src: '1536×864(FHD 윈도 125%) 에서 브라우저 150%' },
+  // ★★★ R161 5-1 — 넓은 모니터(찬종 화면 = QHD 2560×1440 · 윈도 배율 100 · 125 · 150% · 4K)
+  'pc-fhd': { w: 1920, h: 1080, touch: false, dpr: 1, form: 'pc', src: 'FHD 100%(= 4K 200%)' },
+  'pc-q150': { w: 1707, h: 960, touch: false, dpr: 1.5, form: 'pc', src: 'QHD 2560×1440 · 윈도 150%' },
+  'pc-q125': { w: 2048, h: 1152, touch: false, dpr: 1.25, form: 'pc', src: 'QHD 2560×1440 · 윈도 125%' },
+  'pc-qhd': { w: 2560, h: 1440, touch: false, dpr: 1, form: 'pc', src: 'QHD 100%(= 4K 150%) · 찬종 화면' },
+  'pc-uhd': { w: 3840, h: 2160, touch: false, dpr: 1, form: 'pc', src: '4K 100%' },
   'iphone-l': { w: 734, h: 343, touch: true, dpr: 3, form: 'phone', kb: 200, src: "Playwright devices['iPhone 15 landscape'] 734×343" },
   'galaxy-l': { w: 780, h: 360, touch: true, dpr: 3, form: 'phone', kb: 200, src: "Playwright devices['Galaxy S24 landscape'] 780×360" },
 };
@@ -106,7 +112,17 @@ const browsers = new Map();
 export async function launch(engine) {
   if (browsers.has(engine)) return browsers.get(engine);
   const pw = await import('playwright');
-  const b = await pw[engine].launch({ headless: true });
+  // ★★★ R161 1 — 'chrome-h' · 'msedge-h' = 화면에 뜨는 진짜 크롬 · 엣지(운영체제 키 입력 · 진짜 입력기 재현 장치 — scripts/ime-rig/)
+  //   창의 pid 는 표식 인자(--qw-tag)로 찾는다(Playwright 1.65 Browser 에 process() 가 없다)
+  const hm = /^(chrome|msedge)-h$/.exec(engine);
+  let b;
+  if (hm) {
+    const tag = `qwh${Date.now().toString(36)}`;
+    b = await pw.chromium.launch({ headless: false, channel: hm[1], args: ['--window-position=40,30', `--window-size=${process.env.R161_WIN ?? '1400,860'}`, `--qw-tag=${tag}`] });
+    const { execFileSync } = await import('node:child_process');
+    const exe = hm[1] === 'msedge' ? 'msedge.exe' : 'chrome.exe';
+    b.osPid = Number(execFileSync('powershell', ['-NoProfile', '-c', `(Get-CimInstance Win32_Process -Filter "Name='${exe}'" | ? { $_.CommandLine -like '*${tag}*' -and $_.CommandLine -notlike '*--type=*' } | select -First 1).ProcessId`], { encoding: 'utf8' }).trim());
+  } else b = await pw[engine].launch({ headless: true });
   browsers.set(engine, b);
   return b;
 }
@@ -120,7 +136,8 @@ export async function openPage(engine, envName, label, { base, seen = true } = {
   const env = ENVS[envName];
   if (!env) throw new Error(`환경 없음: ${envName}`);
   const b = await launch(engine);
-  const ctx = await b.newContext({
+  const headed = /-h$/.test(engine);
+  const ctx = await b.newContext(headed ? { viewport: null, locale: 'ko-KR', timezoneId: 'Asia/Seoul' } : {
     viewport: { width: env.w, height: env.h },
     screen: env.screen ?? { width: env.w, height: env.h },
     deviceScaleFactor: env.dpr,
@@ -129,7 +146,7 @@ export async function openPage(engine, envName, label, { base, seen = true } = {
     locale: 'ko-KR',
     timezoneId: 'Asia/Seoul',
   });
-  await ctx.addInitScript(KB_SHIM);
+  if (!headed) await ctx.addInitScript(KB_SHIM);
   // ★ R150 C — QW_THEME=office|night|pastel: 첫 그림 전에 테마(theme.ts 와 같은 저장 열쇠)
   if (process.env.QW_THEME) await ctx.addInitScript(`try { localStorage.setItem('qw.theme.v1', '${process.env.QW_THEME}'); } catch {}`);
   if (seen) await ctx.addInitScript("try { localStorage.setItem('qw.flag.tourSeen', '1'); localStorage.setItem('qw.flag.emojiHelpDismissed', '1'); localStorage.setItem('qw.flag.emojiDemoSeen', '1'); } catch {}");
@@ -140,6 +157,7 @@ export async function openPage(engine, envName, label, { base, seen = true } = {
     envName,
     env,
     label,
+    osPid: b.osPid ?? null,
     pw: page,
     ctx,
     kbState: { h: 0, top: 0 },

@@ -10925,7 +10925,7 @@ button.manage-row .manage-val { display: inline-flex; align-items: center; gap: 
      단추 = .big-btn · .primary · .ghost · 창 = ConfirmModal · 색 = 앱 토큰(--ok · --bad · --accent · *-soft)
    ============================================================================= */
 .gb-solo { align-items: stretch; }
-:where(.ui-pc) .wrap.narrow.home-wide.gb-main:has(.gb-solo) { max-width: 560px; }
+:where(.ui-pc) .wrap.narrow.home-wide.gb-main:has(.gb-solo) { max-width: 35rem; } /* ★★★ R161 4-2 — 옛 560px: 큰 PC 에서 글자(뿌리 24px)만 커지고 판 폭은 그대로라 곁 단추(11.5em = 276px)가 판의 반을 넘어 [다음 문제] 글이 가운데에서 37px 벗어났다 → 글자와 같은 단위(뿌리 16px 에서 560 그대로) */
 .solo-screen { display: flex; flex-direction: column; gap: 12px; flex: 1 1 auto; min-height: 0; }
 .solo-screen > .card { margin: 0; }
 .solo-head { flex: 0 0 auto; }
@@ -11117,6 +11117,12 @@ button.solo-item kbd { font-size: 0.7rem; }
 :where(.ui-pc) .solo-explain-actions { --solo-side-w: 11.5em; } /* PC = 단축키 글(Alt+P)까지 · 글자 크기를 따라 커진다(1920 에서 172px 넘침 — r135 M-7) */
 .solo-explain-actions > .solo-side-btn { min-width: 0; overflow: hidden; white-space: nowrap; }
 .solo-explain-actions kbd { margin-left: 2px; }
+/* ★★★ R161 4-2 — [다음 문제] · [결과 보기] · [이어 하기] 글을 카드 가운데 세로선에: 곁 단추(일시정지 · 다시하기)가 있으면 그 폭 + 사이만큼 오른쪽 안쪽 여백을 더 줘
+   글 상자의 가운데 = 줄(카드 안쪽)의 가운데 · 점 · 화살표 · Enter 는 단추 오른쪽 끝에 따로(절대 자리 — 글을 밀지 않는다 · 누른 뒤에도 그대로) */
+.solo-explain-actions > .solo-main-btn { position: relative; }
+.solo-explain-actions > .solo-main-btn > .solo-main-label { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.solo-explain-actions > .solo-main-btn > .solo-main-tail { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); display: inline-flex; align-items: center; gap: 6px; pointer-events: none; }
+.solo-explain-actions > .solo-side-btn + .solo-main-btn { padding-left: 16px; padding-right: calc(16px + var(--solo-side-w, 108px) + 8px); }
 /* ★★★ R138 G — "곧 넘어감" 점 부품 하나(NextDots.tsx) — 혼자 하기 · 같이 하기 · 미니게임 · 캐치 · 라이어 같은 꼴 */
 .next-dots { display: inline-flex; align-items: center; gap: 5px; vertical-align: middle; }
 .next-dots span { width: 8px; height: 8px; border-radius: 99px; background: var(--border); transition: background 120ms ease, transform 200ms var(--ease-pop); }
@@ -11174,7 +11180,7 @@ button.solo-strip { cursor: pointer; }
 .solo-wq .solo-wq-ans b { color: var(--ok); }
 .solo-wq .solo-wq-ans small { display: inline; font-size: 0.78em; margin-right: 2px; }
 .solo-wq .solo-wq-expl { font-size: clamp(0.72rem, 0.66rem + 0.3vw, 0.82rem); font-weight: 600; line-height: 1.4; }
-:where(.ui-pc) .wrap.narrow.home-wide.gb-main:has(.solo-end .solo-wrongs) { max-width: 760px; }
+:where(.ui-pc) .wrap.narrow.home-wide.gb-main:has(.solo-end .solo-wrongs) { max-width: 47.5rem; } /* ★★★ R161 — 같은 까닭(뿌리 16px 에서 760 그대로) */
 /* ★★ R124 — 시작 카운트다운(같이 하기 Countdown 부품 그대로 · 문제 카드 가운데) */
 .solo-countdown { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 8rem; }
 .solo-countdown .countdown-box .countdown-big { font-size: 2.6rem; }
@@ -12784,6 +12790,10 @@ button.skip-btn.confirm { background: var(--warn); border-color: var(--warn); co
 .liar-red { color: var(--bad); }
 /* 키워드 띠 — 주제 작게 · 키워드 크게(휴대폰 한 줄) */
 .liar-band { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 14px; border-radius: var(--radius-sm); background: var(--surface-2); }
+/* ★★★ R161 3-3 ⓑ — 늘 보이는 "지금 단계 + 할 일" 한 줄(머리 줄 바로 아래 · 알림 줄 글 단계 0.85rem 800 · 흐린 글 · 가운데 · 한 줄 넘치면 …) ·
+   휴대폰 키보드가 떠 있으면(키보드 맞춤 kb-fit) 숨긴다 — 참가자 표 · 입력칸이 먼저(단계 딱지는 남음) */
+.liar-now { margin: 0; text-align: center; font-size: 0.85rem; font-weight: 800; line-height: 1.5; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: none; }
+:where(.ui-mobile) .room.kb-fit[data-state='LIAR'] .liar-now { display: none; }
 .liar-band-topic { flex: 0 0 auto; font-size: 0.78rem; font-weight: 700; color: var(--text-dim); white-space: nowrap; }
 .liar-band-topic b { color: var(--text); }
 .liar-band-word { flex: 1 1 auto; min-width: 0; text-align: center; font-size: 1.55rem; font-weight: 900; color: var(--accent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -12823,7 +12833,10 @@ button.liar-cell.turn .liar-cell-no { background: var(--accent); color: #fff; }
 @media (prefers-reduced-motion: reduce) { .liar-typing i, .liar-band.flash { animation: none; } }
 /* 투표 줄 — 토론 끝 · 지목 · 최종 · 이의제기 같은 꼴(가운데 단추 줄 + 진행 동그라미) */
 .liar-votebar { display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: var(--gap-block); border-top: 1px dashed var(--border); }
-.liar-vbtns.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: min(100%, 360px); }
+.liar-vbtns.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: min(100%, 22.5rem); }
+/* ★★★ R161 3-4(찬종 12-20 "qhd 에서 죽인다/살린다 버튼이 겹쳐 보임") — 원인: 상자는 px(360) 고정인데 단추 최소 폭 9.5em 은 PC 뿌리 글자(15~24px)를 따라 커져
+   1920×1080 약 14px · 2560×1440 약 52px 겹쳤다. → 상자도 글자와 같은 단위(22.5rem = 뿌리 16px 에서 360 그대로) · 칸 안에서는 최소 폭을 풀어 칸을 넘지 않게 */
+.liar-vbtns.two > button.liar-vbtn { min-width: 0; }
 button.liar-vbtn { position: relative; margin: 0; min-height: 44px; min-width: 9.5em; padding: 0 20px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 99px; border: var(--bw) solid var(--accent); background: var(--accent); color: #fff; font-weight: 900; font-size: 1rem; box-shadow: var(--shadow-pop); }
 button.liar-vbtn.kill { background: var(--bad); border-color: var(--bad); }
 button.liar-vbtn.save { background: var(--surface); color: var(--text); border-color: var(--border); box-shadow: none; }
@@ -13161,6 +13174,14 @@ button.send-btn.liar-send { background: var(--accent-2); border-color: var(--acc
 :where(.ui-mobile) .draw-king-who { min-width: 6em; }
 /* 값 딱지는 단추 모서리에 걸친다 — 단추 밖으로 나와도 잘리지 않게 */
 .draw-reroll { overflow: visible; }
+/* ★★★ R161 2-2 — PC "제시어 변경" 단추 = [포기]와 같은 꼴(ghost tiny · 높이 40 · 아이콘 + 글 · 값은 글 뒤 같은 줄) · 왼쪽 빈 칸은 같은 단추를 안 보이게(폭이 같아 제시어가 가운데) */
+.draw-reroll-slot.labelled { width: auto; height: auto; }
+.draw-reroll.labelled { width: auto; height: auto; min-height: 40px; padding: 3px 12px; gap: 4px; border-radius: 999px; background: transparent; color: var(--text); font-weight: 700; white-space: nowrap; }
+.draw-reroll.labelled::before { inset: 0; }
+.draw-reroll.labelled svg { width: 1em; height: 1em; flex: none; }
+.draw-reroll.labelled .draw-reroll-cost { position: static; margin-left: 2px; font-size: 0.72rem; line-height: 1.6; }
+.draw-reroll-slot.ghost .draw-reroll.labelled { visibility: hidden; pointer-events: none; display: inline-flex; align-items: center; justify-content: center; border: var(--bw) solid transparent; }
+.draw-head .draw-giveup { min-height: 40px; } /* PC 에만 있는 단추(휴대폰은 ≡ 메뉴 · 도구 더 보기) */
 /* ★★★ R139 2-E — 휴대폰도 ↓(최신 메시지로) — 누르는 최소 40 */
 :where(.ui-mobile) .chat-down { width: 40px; height: 40px; }
 /* ★★★ R139 2-D — 누르는 것 사이 8(docs/26 5절 · R134 검사가 잰 값 6) — 힌트 단추 · 도구 줄 */
@@ -13707,6 +13728,8 @@ html.kb-open .draw-turn-pill > .avatar { display: none; }
    원인: 칸 나눔 minmax(0, 1fr) auto minmax(0, 1fr) — 가운데(auto)가 글 폭을 다 가져가고 양쪽 칸이 0 까지 줄어 오른쪽 알약이 칸 밖(왼쪽)으로 넘쳤다.
    → 양쪽 칸은 제 내용 폭 아래로 줄지 않고(남으면 같은 폭 — 가운데 정확히 한가운데) · 가운데가 줄며 그리는 사람 닉네임만 … */
 .draw-head:not(.with-hint) { grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr); }
+/* ★★★ R161 2-2 — 양쪽 칸 바닥 = 둘 중 큰 내용 폭(DrawStage 가 잰 --draw-side) → 좁아도 두 칸이 같은 폭이라 제시어가 머리 줄 가운데(옛: 내용 폭이 달라 17~36px 벗어남) */
+.draw-head:not(.with-hint) { grid-template-columns: minmax(var(--draw-side, max-content), 1fr) minmax(0, auto) minmax(var(--draw-side, max-content), 1fr); }
 /* 가운데 칸은 칸 폭을 꽉 채우고(안에서 가운데 맞춤) 그 폭 아래로 줄 수 있게 — 가운데 칸이 제 글 폭(최소 내용 폭)으로 버티면 폭 320 에서 양옆 칸 위로 17px 넘쳤다(고친 빌드 크기 훑기) */
 .draw-head:not(.with-hint) > .draw-head-c { justify-self: stretch; }
 .draw-who { min-width: 0; max-width: 100%; }
@@ -13789,8 +13812,12 @@ html[data-form='phone']:is(.kb-open, .vh-low) .draw-hintband.inhead:has(> .draw-
    ============================================================================= */
 :where(.ui-pc) .solo-screen.solo-play,
 html[data-form='phone']:not(.kb-open) .solo-screen.solo-play.solo-fit-wide { justify-content: center; }
+/* ★★★ R161 4-1(찬종 12-20 "아이템 여러 개 쓰면 퀴즈 내부에 스크롤 · 스크롤 없어야 해") — 원인: 카드 높이가 px(240~300)로 묶였는데 안의 글은 rem 이라
+   PC 뿌리 글자(15~24px)를 따라 커지고 힌트 · 초성 칸은 안 줄어 문제 글 칸이 줄며 스크롤(1920×1080 에서 화면은 620px 비는데 둘째 줄이 가려짐).
+   → 높이를 고정하지 않고 바닥(min-height)만: 글자와 같은 단위(15rem ~ 18.75rem = 뿌리 16px 에서 240 ~ 300 그대로)로 화면 높이를 따라 · 내용이 바닥보다 크면(가장 긴 문제 + 힌트 + 초성)
+   그때만 카드가 자란다(정답 공개와 같은 방식 · 위 끝 = 화면 − 목숨 줄 · 입력 줄) · 아이템을 안 쓴 문제끼리는 [포기] · 입력칸 자리가 같다(R147 D 목적 그대로) */
 :where(.ui-pc) .solo-play > .question-card.solo-q,
-html[data-form='phone']:not(.kb-open) .solo-play.solo-fit-wide > .question-card.solo-q { flex: 0 0 auto; height: clamp(240px, calc(100dvh - 250px), 300px); box-sizing: border-box; min-height: 0; overflow: hidden; }
+html[data-form='phone']:not(.kb-open) .solo-play.solo-fit-wide > .question-card.solo-q { flex: 0 0 auto; height: auto; min-height: clamp(15rem, calc(100dvh - 250px), 18.75rem); max-height: max(15rem, calc(100dvh - 170px)); box-sizing: border-box; overflow: hidden; }
 :where(.ui-pc) .solo-play > .question-card.solo-q > :is(.q-text, .solo-reveal-big),
 html[data-form='phone']:not(.kb-open) .solo-play.solo-fit-wide > .question-card.solo-q > :is(.q-text, .solo-reveal-big) { flex: 0 1 auto; min-height: 1.3em; overflow-y: auto; overscroll-behavior: contain; }
 :where(.ui-pc) .solo-play > .question-card.solo-q > :not(.q-text, .solo-reveal-big),
@@ -13800,7 +13827,7 @@ html[data-form='phone']:not(.kb-open) .solo-play.solo-fit-wide > .question-card.
 /* 정답 공개(.revealed)는 해설 길이만큼 자란다(위 고정 높이가 아래 끝) — 고정 높이면 가장 긴 해설이 41~104px 칸 안에서 잘렸다(gpt R147 사진 검수 1순위 · tmp/r147/*-soloreveal.md).
    문제 → 문제 사이 자리는 그대로(공개 동안만 자람 · 다음 문제에서 같은 높이) · 위 끝 = 화면 높이 − 목숨 줄 · 입력 줄 · 사이(넘으면 해설 칸 안 스크롤) */
 :where(.ui-pc) .solo-play > .question-card.solo-q.revealed,
-html[data-form='phone']:not(.kb-open) .solo-play.solo-fit-wide > .question-card.solo-q.revealed { height: auto; min-height: clamp(240px, calc(100dvh - 250px), 300px); max-height: max(240px, calc(100dvh - 170px)); }
+html[data-form='phone']:not(.kb-open) .solo-play.solo-fit-wide > .question-card.solo-q.revealed { height: auto; min-height: clamp(15rem, calc(100dvh - 250px), 18.75rem); max-height: max(15rem, calc(100dvh - 170px)); }
 /* =============================================================================
    ★★★ R154 A — 결과 순위 줄 "n위" 글의 세로선(R153 gpt 사진 검수 2): 메달(🥇🥈🥉)이 글 앞에 붙어 1~3위 줄의 글만 25.8px 오른쪽(tmp/r154/before-a-*)
    → 메달이 붙는 판은 모든 줄에 같은 폭의 메달 자리(GameResult anyMedal — 메달 없는 줄은 빈 자리) · 순위 칸 폭(3.4em · 그림왕 판 4.6em) · 프사 · 이름 · 점수 열 그대로.

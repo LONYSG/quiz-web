@@ -8,6 +8,8 @@
 // =============================================================================
 
 import { useCallback, useSyncExternalStore } from 'react';
+import { chatField, returnFocusToChat } from './chatFocus.js';
+import { isMobileUi } from './uiMode.js';
 
 let current: string | null = null;
 const listeners = new Set<() => void>();
@@ -37,7 +39,7 @@ export function closePopup(id?: string): void {
   if (wasSheet) {
     dropHist();
     restoreFocus(opener);
-  }
+  } else returnFocusToChat(); // ★★★ R161 1-3 — 작은 칸(이모티콘 · 색 등)이 닫혀도 PC 는 채팅 칸으로(치는 칸이 없는 화면 · 휴대폰은 아무 일 없음)
   emit();
 }
 
@@ -218,6 +220,11 @@ function closeSheetsFromHistory(): void {
 
 function restoreFocus(o: HTMLElement | null): void {
   opener = null;
+  // ★★★ R161 1-3 — 방 · 혼자 하기(치는 칸이 있는 화면)에서 연 창은 닫히면 채팅 칸으로(PC) — 연 단추로 돌아가면 그다음 글이 아무 데도 안 들어갔다
+  if (!isMobileUi() && chatField() && (!o || o.closest('.room, [data-solo]'))) {
+    returnFocusToChat();
+    return;
+  }
   if (!o) return;
   window.setTimeout(() => {
     const a = document.activeElement;

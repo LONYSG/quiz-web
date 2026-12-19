@@ -67,6 +67,9 @@ import SkipButton from '../SkipButton.js';
 import GradeDots from '../GradeDots.js';
 import { VideoBadge, VideoBurst, VideoLine } from '../VideoBits.js';
 import { PlayClock } from '../PlayClock.js';
+
+/** ★★★ R161 4-3 — PC 는 초점을 잃은 채 이만큼 넘게 이어져야 벗어남(검색하고 돌아오기는 2초 안에 못 한다) */
+const SOLO_BLUR_GRACE_MS = 2000;
 import { useViewportFit } from '../viewportFit.js';
 
 interface Props {
@@ -358,21 +361,62 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
   }, [showEnd, s.end]);
 
   // 화면을 벗어나면 그 문제는 실패(4-5)
+  // ★★★ R161 4-3(찬종 12-19 gidp 기록 "화면을 벗어난 적이 없는데 스킵") — 원인: 창 blur 한 번에 바로 벗어남이었다.
+  //   Alt+1~3(아이템)을 누르고 Alt 를 떼면 윈도 크롬 · 엣지가 브라우저 메뉴로 초점을 옮겨 blur 가 났다(R161 재현 장치로 잰 것).
+  //   → ⓐ Alt 를 떼도 메뉴로 안 감(chatFocus.installAltMenuGuard) ⓑ PC 는 blur 만으로 실패시키지 않는다 — 탭이 실제로 가려졌거나(hidden)
+  //     초점을 잃은 채 2초가 넘을 때만(그 사이 돌아오면 답 칸 초점 복구 · 시간은 그대로 흐름) ⓒ 까닭(hidden / blur 지속 · 직전 키)을 서버 기록에.
+  //   휴대폰은 지금 규칙 그대로(다른 앱으로 가면 hidden · blur 도 그대로 바로).
   const active = s.phase === 'play' && s.q !== null && s.last === null;
   useEffect(() => {
     if (!active || !s.q) return;
     const n = s.q.n;
-    const onVis = () => {
-      if (document.visibilityState === 'hidden') away(n);
+    let lastKey = '';
+    let blurT = 0;
+    const onKey = (e: KeyboardEvent) => {
+      lastKey = [e.altKey && e.key !== 'Alt' ? 'Alt+' : '', e.ctrlKey && e.key !== 'Control' ? 'Ctrl+' : '', e.key.length === 1 ? 'char' : e.key].join('');
     };
-    const onBlur = () => away(n);
+    const onVis = () => {
+      if (document.visibilityState === 'hidden') away(n, 'hidden', lastKey);
+    };
+    const onBlur = () => {
+      if (isMobileUi()) return away(n, 'blur', lastKey);
+      window.clearTimeout(blurT);
+      blurT = window.setTimeout(() => {
+        if (!document.hasFocus()) away(n, 'blur2s', lastKey);
+      }, SOLO_BLUR_GRACE_MS);
+    };
+    const onFocus = () => {
+      window.clearTimeout(blurT);
+      window.setTimeout(() => document.querySelector<HTMLInputElement>('[data-solo-input]')?.focus({ preventScroll: true }), 0);
+    };
     document.addEventListener('visibilitychange', onVis);
+    document.addEventListener('keydown', onKey, true);
     window.addEventListener('blur', onBlur);
+    window.addEventListener('focus', onFocus);
     return () => {
+      window.clearTimeout(blurT);
       document.removeEventListener('visibilitychange', onVis);
+      document.removeEventListener('keydown', onKey, true);
       window.removeEventListener('blur', onBlur);
+      window.removeEventListener('focus', onFocus);
     };
   }, [active, s.q, away]);
+
+  // ★★★ R161 1-3 — PC 혼자 하기: 화면 안 누름은 답 칸 초점을 빼앗지 않는다(문제 글 · 목숨 줄 · 아이템 칸을 누르면 초점이 body 로 떨어져
+  //   그다음 친 답이 아무 데도 안 들어갔다 — R161 재현 장치 os-board). 글 치는 칸 · 링크는 그대로 · 단추의 click 은 그대로.
+  useEffect(() => {
+    const onDown = (e: MouseEvent) => {
+      if (isMobileUi() || e.button !== 0) return;
+      const t = e.target as HTMLElement | null;
+      if (!t || !t.closest('.solo-screen')) return;
+      const a = document.activeElement as HTMLElement | null;
+      if (!a || !a.matches('[data-solo-input]')) return;
+      if (t.closest('input, textarea, [contenteditable="true"], select, label, a[href], [data-own-focus]')) return;
+      e.preventDefault();
+    };
+    document.addEventListener('mousedown', onDown, true);
+    return () => document.removeEventListener('mousedown', onDown, true);
+  }, []);
 
   // ★★★ R128 D — 해설 단계(정답 + 해설 · 점 카운트 · 다음 문제 전)에서만 멈출 수 있다 · 멈춘 판 = last.pausedAt
   const pausedAt = s.last?.pausedAt ?? null;
@@ -856,7 +900,14 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
                       다시하기
                     </button>
                     <button type="button" className="primary solo-main-btn" data-solo-resume disabled={skipSent === last.n} onClick={skipNow}>
-                      <Icon icon={Play} /> 이어 하기 {!mobile && <kbd className="dim">Enter</kbd>}
+                      <span className="solo-main-label" data-align="center">
+                        <Icon icon={Play} /> 이어 하기
+                      </span>
+                      {!mobile && (
+                        <span className="solo-main-tail">
+                          <kbd className="dim">Enter</kbd>
+                        </span>
+                      )}
                     </button>
                   </>
                 ) : (
@@ -881,13 +932,17 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
                       onPointerDown={(e) => e.preventDefault()}
                       onClick={skipNow}
                     >
-                      {last.nextAt === null ? '결과 보기' : '다음 문제'}{' '}
-                      {last.nextAt !== null && countAt !== null && now >= countAt ? (
-                        <NextDots total={3} lit={dots} label="곧 넘어가요" className="solo-next-dots" />
-                      ) : (
-                        <Icon icon={ArrowRight} />
-                      )}
-                      {!mobile && <kbd className="dim">Enter</kbd>}
+                      {/* ★★★ R161 4-2(찬종 12-20 "다음 문제 넘어가기 버튼이 중앙 정렬이 아니더라") — 글은 카드 가운데 세로선에(1px) ·
+                          점 · 화살표 · Enter 표시는 단추 오른쪽 끝 제자리(글을 밀지 않음 · 점이 켜져도 안 밀림) — css R161 4-2 */}
+                      <span className="solo-main-label" data-align="center">{last.nextAt === null ? '결과 보기' : '다음 문제'}</span>
+                      <span className="solo-main-tail">
+                        {last.nextAt !== null && countAt !== null && now >= countAt ? (
+                          <NextDots total={3} lit={dots} label="곧 넘어가요" className="solo-next-dots" />
+                        ) : (
+                          <Icon icon={ArrowRight} />
+                        )}
+                        {!mobile && <kbd className="dim">Enter</kbd>}
+                      </span>
                     </button>
                   </>
                 )}

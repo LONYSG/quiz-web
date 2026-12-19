@@ -40,6 +40,9 @@ export const LIAR = {
   VOTE_MS: 20_000,
   REVOTE_MS: 20_000,
   TIE_MS: 2_000,
+  /** ★★★ R161 3-2(찬종 12-20 "라이어였습니다 / 시민이었습니다 같은 알림") — 최종 투표 · 재투표 동점 뒤 결과 알림을 읽는 사이 단계('verdict') ·
+   *   뒤 단계(키워드 맞히기 20초 · 다시 토론)의 시간은 줄지 않는다(이 단계가 끝난 뒤에 시작) */
+  VERDICT_MS: 2_500,
   /** ⓓ 최후의 항변 */
   DEFENSE_MS: 20_000,
   /** ⓔ 죽일지 / 살릴지 — ★ R101 10 → 15 */
@@ -71,7 +74,17 @@ export function isLiarMode(v: unknown): v is LiarMode {
 export const LIAR_MODE_LABEL: Record<LiarMode, string> = { basic: '기본형', fool: '바보형' };
 
 /** ★ R101 — 'discuss' 더함 · 'tally' 뺌 · ★★★ R139 2-A — 'spotlight'(설명 낸 사람 창 2초) · 'tie'(동점 창 2초) 더함 */
-export type LiarPhase = 'assign' | 'describe' | 'spotlight' | 'discuss' | 'vote' | 'tie' | 'revote' | 'defense' | 'final' | 'guess' | 'appeal' | 'appealVote' | 'reveal';
+export type LiarPhase = 'assign' | 'describe' | 'spotlight' | 'discuss' | 'vote' | 'tie' | 'revote' | 'defense' | 'final' | 'verdict' | 'guess' | 'appeal' | 'appealVote' | 'reveal';
+/**
+ * ★★★ R161 3-2 — 결과 알림('verdict' 단계): liar = 죽임 + 라이어 · citizen = 죽임 + 시민 · alive = 살림 · notfound = 재투표도 동점(표 없음)
+ *   next = 다음 단계(guess = 키워드 맞히기 · discuss = 다시 토론) · from = 앞 단계(판 그림을 그대로 둔다)
+ */
+export interface LiarVerdict {
+  kind: 'liar' | 'citizen' | 'alive' | 'notfound';
+  who: string | null;
+  next: 'guess' | 'discuss';
+  from: 'final' | 'revote';
+}
 
 /**
  * ★ R101 (찬종 "지금 어떤 단계인지 표시가 명확하지 않아") — 화면 맨 위 단계 줄 다섯 칸.
@@ -92,6 +105,7 @@ export function liarStep(phase: LiarPhase): number {
       return 2;
     case 'defense':
     case 'final':
+    case 'verdict':
       return 3;
     default:
       return 4;

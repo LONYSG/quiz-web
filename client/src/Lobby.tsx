@@ -20,6 +20,7 @@ import type { Socket } from 'socket.io-client';
 import { countEmojiTokens, splitEmojiText, formatExperienceRate, formatLevel, INLINE_EMOJI_MAX, LIAR, nicknameFits, RULES, startBlockOf, type Team, teamActive } from '@quiz/shared';
 import Avatar from './Avatar.js';
 import ConfirmModal from './ConfirmModal.js';
+import { returnFocusToChat } from './chatFocus.js';
 import KickFlow, { type KickTarget } from './KickFlow.js';
 import PeoplePanel from './PeoplePanel.js';
 import { openPopup, usePopup, useCurrentPopup } from './popup.js';
@@ -347,21 +348,48 @@ export default function Lobby({
    *   윈도 한글 IME 는 글 칸이 아닌 곳에서는 꺼져 있어 그 상태에서 누른 한/영 키는 아무 일도 하지 않는다(채팅 칸을 다시 눌러야 됨) = "가끔 먹통".
    *   → PC 에서 채팅 칸에 초점이 있을 때 판 카드의 단추 · 그림판을 눌러도 초점은 채팅 칸에 남는다(단추의 click 은 그대로). 휴대폰은 그대로(키보드를 내려야 판이 보인다).
    */
+  //   ★★★ R161 1-3(찬종 12-20 "한/영 키 눌러도 영타로만 · 예전에도 말했던 건데") — 판 카드 단추 · 그림판만 덮던 것을 **방 전체**로:
+  //   R161 재현 장치(진짜 한글 입력기 · tmp/r161/before-ime.md)로 잰 길 — 채팅 기록 · 참가자 칸(tabIndex) · 머리 줄 · 판 글 · 대기실 단추를 누르면
+  //   초점이 body · 단추로 떨어지고 되돌리는 코드가 없었다(그다음 친 글은 아무 데도 안 들어감). 글 치는 칸 · 링크 · 채팅 기록의 글 고르기(끌기)는 뺀다 —
+  //   채팅 기록은 끌지 않고 누르기만 했으면 손을 뗀 뒤 채팅 칸으로 되돌린다(스크롤 막대 끌기도 그대로 됨).
+  // ★★★ R161 1-3 — PC: 방에 들어올 때(방 코드 · 목록 · 링크) · 판 단계가 바뀔 때 초점이 body 면 채팅 칸으로(재현 장치 home-code — 들어온 뒤 친 글이 아무 데도 안 들어갔다)
+  useEffect(() => {
+    returnFocusToChat(120);
+  }, [state]);
   useEffect(() => {
     const el = roomRef.current;
     if (!el) return undefined;
+    let downInLog = false;
     const onDown = (e: MouseEvent) => {
-      if (isMobileUi()) return;
+      if (isMobileUi() || e.button !== 0) return;
       const t = e.target as HTMLElement | null;
-      if (!t || !t.closest('.draw-card, .liar-card')) return;
-      if (t.closest('input, textarea, [contenteditable="true"], select')) return;
+      if (!t) return;
       const a = document.activeElement as HTMLElement | null;
       if (!a || !a.matches('[data-chat-input]')) return;
-      if (!t.closest('button, canvas, [data-draw-canvas], .draw-wrap')) return;
+      if (t.closest('input, textarea, [contenteditable="true"], select, label, a[href], [data-own-focus]')) return;
+      if (t.closest('.chat-log')) {
+        downInLog = true;
+        return;
+      }
       e.preventDefault();
     };
+    const onUp = () => {
+      if (!downInLog) return;
+      downInLog = false;
+      window.setTimeout(() => {
+        const sel = window.getSelection();
+        if (sel && !sel.isCollapsed && String(sel).trim()) return; // 글을 골랐다 — 복사할 수 있게 그대로
+        const a = document.activeElement;
+        if (a && a !== document.body && !a.closest('.chat-log')) return;
+        inputRef.current?.focus({ preventScroll: true });
+      }, 0);
+    };
     el.addEventListener('mousedown', onDown, true);
-    return () => el.removeEventListener('mousedown', onDown, true);
+    window.addEventListener('mouseup', onUp, true);
+    return () => {
+      el.removeEventListener('mousedown', onDown, true);
+      window.removeEventListener('mouseup', onUp, true);
+    };
   }, []);
   const inLobby = state === 'LOBBY' || state === 'COUNTDOWN';
   // ★ R123 — 인원 때문에 시작할 수 없는 이유(시작 버튼을 끄고 아래 한 줄)

@@ -27,7 +27,7 @@
 
 import HintTagChips from './HintTagChips.js';
 import NextDots, { NEXT_DOTS, dotsLeft } from './NextDots.js';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { Socket } from 'socket.io-client';
 import { Check, ChevronRight, Ellipsis, Eraser, Flag, Lightbulb, Minimize2, PaintBucket, Pencil, Pipette, Redo2, RefreshCw, Trash2, TriangleAlert, Undo2, type LucideIcon } from 'lucide-react';
 import { DRAW, DRAW_ERASE_HEX, DRAW_HINT_KINDS, DRAW_HINT_LABEL, DRAW_PALETTE, DRAW_WIDTH_STEPS, floodFill, gridHash, hexToRgb } from '@quiz/shared';
@@ -544,18 +544,18 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
   // ★ 단축키(출제자 · 입력칸 밖): P · E · B · I · [ ] · Ctrl+Z
   const keyRef = useRef<(e: KeyboardEvent) => void>(() => {});
   keyRef.current = (e: KeyboardEvent) => {
-    if (!canDraw || typing(e.target)) return;
-    // ★ R090 — Ctrl+Y · Ctrl+Shift+Z = 다시 실행(한글 자판 ㅛ · ㅋ 도)
-    if ((e.ctrlKey || e.metaKey) && (e.key === 'y' || e.key === 'Y' || e.key === 'ㅛ' || (e.shiftKey && (e.key === 'z' || e.key === 'Z' || e.key === 'ㅋ')))) {
+    if (!canDraw) return;
+    // ★★★ R161 2-1(찬종 12-20 "컨트롤 z 가 안 먹힐 때가 있음") — 원인: 이 처리가 typing(e.target)(입력칸에 초점이면 그만둠)로 시작했는데
+    //   R142 E1 뒤로 PC 는 초점이 늘 채팅 칸에 있다 → 거의 매번 그만두고 그 키는 채팅 칸의 글 되돌리기로 갔다 · 글자 판정도 e.key('z' · 'ㅋ')라 조합 중('Process')엔 빠졌다.
+    //   → 그리는 사람 · 그리는 단계(canDraw)면 초점이 어디든 그림 되돌리기 · 다시 실행이 먼저(자판 자리 e.code · 한글 · Caps Lock 무관 · 기본 동작 막음).
+    //   맞히는 사람 · 다른 단계 · 다른 게임은 이 처리가 없다(채팅 칸 글 되돌리기 그대로). 한 글자 도구 키(아래)는 지금처럼 입력 중엔 받지 않는다.
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.code === 'KeyZ' || e.code === 'KeyY')) {
       e.preventDefault();
-      redo();
+      if (e.code === 'KeyY' || e.shiftKey) redo();
+      else undo();
       return;
     }
-    if ((e.ctrlKey || e.metaKey) && (e.key === 'z' || e.key === 'Z' || e.key === 'ㅋ')) {
-      e.preventDefault();
-      undo();
-      return;
-    }
+    if (typing(e.target)) return;
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     const k = e.key.toLowerCase();
     const map: Record<string, () => void> = {
@@ -636,6 +636,64 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
     ro.observe(el);
     return () => ro.disconnect();
   }, [view.keyword, view.amDrawer, view.phase]);
+
+  // ★★★ R161 2-2 — 머리 줄 대칭 · [제시어 변경] 글 단추가 들어가는지(잰 것 — tmp/r161/before-draw.md · after-draw.md):
+  //   ① 양쪽 칸이 minmax(max-content, 1fr) 라 좁을 때 왼쪽(캐치마인드 · 판 수 · 내 차례)과 오른쪽([포기] · 시계) 폭이 달라 제시어가 가운데에서 17~36px 벗어났다(옛 흠)
+  //      → 두 칸의 바닥을 둘 중 큰 내용 폭으로 같게(--draw-side) — 제시어 = 머리 줄 가운데(1px)
+  //   ② 1280×720 에서 가장 긴 제시어는 글 단추 둘(제시어 변경 + 왼쪽 같은 폭 빈 자리)을 넣으면 제시어 칸이 0px 가 됐다(2자 제시어도 안 들어감 — 머리 줄 529 중 양쪽 칸 172 씩)
+  //      → 세 단: 들어가면 "제시어 변경" → 안 되면 짧은 "변경" → 그래도 제시어가 잘리면 아이콘(휴대폰 꼴 · 이름 "제시어 변경") — 제시어는 늘 온전히 · 가운데
+  const headRef = useRef<HTMLElement>(null);
+  const [rerollTier, setRerollTier] = useState<0 | 1 | 2>(0);
+  const tierW = useRef<[number, number]>([0, 0]);
+  useLayoutEffect(() => {
+    const head = headRef.current;
+    if (!head) return undefined;
+    // 칸의 제 내용 폭(줄지 않았을 때) — 칸이 이미 좁아져 글이 꺾였어도 참 폭을 잰다(잠깐 max-content 로 재고 되돌림 · 같은 틀 안이라 그려지지 않는다)
+    const nat = (el: HTMLElement | null) => {
+      if (!el) return 0;
+      const prev = el.style.cssText;
+      el.style.width = 'max-content';
+      el.style.minWidth = 'max-content';
+      const w = el.getBoundingClientRect().width;
+      el.style.cssText = prev;
+      return w;
+    };
+    const fit = () => {
+      if (head.classList.contains('with-hint')) {
+        head.style.removeProperty('--draw-side');
+        return;
+      }
+      const side = Math.ceil(Math.max(nat(head.querySelector<HTMLElement>('.draw-head-l')), nat(head.querySelector<HTMLElement>('.draw-head-r'))));
+      head.style.setProperty('--draw-side', `${side}px`);
+      if (compact) return;
+      const btn = head.querySelector('.draw-reroll-slot.labelled:not(.ghost)');
+      if (btn && rerollTier < 2) tierW.current[rerollTier as 0 | 1] = btn.getBoundingClientRect().width;
+      const kw = kwRef.current;
+      if (!kw) return;
+      const cs = getComputedStyle(head);
+      const inner = head.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      const gap = parseFloat(cs.columnGap) || 0;
+      const kgap = parseFloat(getComputedStyle(kw.parentElement ?? kw).columnGap) || 0;
+      const avail = inner - 2 * side - 2 * gap;
+      const fits = (w: number) => w > 0 && kw.scrollWidth + 2 * w + 2 * kgap + 1 <= avail;
+      // 가장 앞의 들어가는 단(잰 폭이 없으면 그 단을 그려서 잰다 → 다음 틀에 다시)
+      let t: 0 | 1 | 2 = 2;
+      for (const i of [0, 1] as const) {
+        if (tierW.current[i] === 0) { t = i; break; }
+        if (fits(tierW.current[i])) { t = i; break; }
+      }
+      setRerollTier(t);
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(head);
+    for (const k of head.children) ro.observe(k);
+    return () => ro.disconnect();
+  }, [view.keyword, view.phase, view.amDrawer, view.round, rerollCost, rerollShort, rerollTier, compact, hintInHead]);
+  useLayoutEffect(() => {
+    tierW.current = [0, 0];
+    setRerollTier(0);
+  }, [view.keyword, view.round, rerollCost, compact]);
 
   // ── 알림: 차례(내 차례 크게 · 남 작게) · 제시어 바꿈(맞히는 사람) · 효과음
   const sinceStart = serverNow() - view.phaseStartedAt;
@@ -850,23 +908,34 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
   // ── 머리 줄 가운데: 제시어(그리는 사람 · 공개) — 오른쪽 새로고침 단추와 같은 폭의 빈 자리를 왼쪽에 둬 제시어가 정확히 한가운데
   const kwLen = [...(view.keyword ?? '')].length;
   const kwSize = kwLen >= 10 ? 'xl' : kwLen >= 6 ? 'l' : 's';
+  // ★★★ R161 2-2(찬종 12-20 "아이콘만 있으니 제시어 변경 키라는 걸 못 알아본다 · PC 는 새로고침 아이콘과 설명이 든 단추") —
+  //   PC(휴대폰 꼴이 아닐 때) = 아이콘 + "제시어 변경"(+ 두 번째부터 값) · [포기]와 같은 단추 꼴(ghost tiny · 높이 40) · 휴대폰 = 아이콘만 그대로(공간 없음).
+  //   머리 줄 가운데 대칭: 왼쪽 빈 칸에 같은 단추를 보이지 않게 그려 폭을 똑같이(제시어가 판 가운데 세로선 — 1px)
+  const rerollLabelled = !compact && rerollTier < 2;
+  const rerollName = rerollShort ? '제시어 변경 — 포인트 부족' : `제시어 변경${rerollCost > 0 ? ` ${rerollCost}P` : ''}`;
+  const rerollInner = (
+    <>
+      <Icon icon={RefreshCw} />
+      {rerollLabelled && <span className="draw-reroll-text">{rerollTier === 0 ? '제시어 변경' : '변경'}</span>}
+      {/* ★★★ R142 E5 (찬종 12-06 "무료는 문구 빼고 포인트부터") — 첫 번(무료)은 값 없음 · 3P 부터 보이는 색 딱지 */}
+      {rerollCost > 0 && <span className="draw-reroll-cost" data-draw-reroll-cost>{`${rerollCost}P`}</span>}
+    </>
+  );
   const rerollBtn = view.canReroll && (
-    <span className="draw-reroll-slot">
+    <span className={rerollLabelled ? 'draw-reroll-slot labelled' : 'draw-reroll-slot'}>
       <button
         key={shake}
         type="button"
-        className={['draw-reroll', rerollShort ? 'short' : '', shake && Date.now() - shake < 600 ? 'shake' : ''].filter(Boolean).join(' ')}
+        className={[rerollLabelled ? 'ghost tiny draw-reroll labelled' : 'draw-reroll', rerollShort ? 'short' : '', shake && Date.now() - shake < 600 ? 'shake' : ''].filter(Boolean).join(' ')}
         data-draw-reroll
         data-r134-skip=""
         data-cost={rerollCost}
         data-short={rerollShort ? '1' : undefined}
-        aria-label={rerollShort ? '다른 제시어 — 포인트 부족' : `다른 제시어 ${rerollCost > 0 ? `${rerollCost}P` : '무료'}`}
-        title={rerollShort ? '포인트 부족' : `다른 제시어 (${rerollCost > 0 ? `${rerollCost}P` : '무료'})`}
+        aria-label={rerollName}
+        title={rerollName}
         onClick={onReroll}
       >
-        <Icon icon={RefreshCw} />
-        {/* ★★★ R142 E5 (찬종 12-06 "무료는 문구 빼고 포인트부터") — 첫 번(무료)은 아이콘만 · 3P 부터 보이는 색 딱지 */}
-        {rerollCost > 0 && <span className="draw-reroll-cost" data-draw-reroll-cost>{`${rerollCost}P`}</span>}
+        {rerollInner}
       </button>
       {shake > 0 && Date.now() - shake < 1500 && (
         <span className="draw-short-note" role="status" data-draw-short>
@@ -875,10 +944,18 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
       )}
     </span>
   );
+  const rerollGhost =
+    rerollLabelled && rerollBtn && view.phase === 'draw' && view.amDrawer ? (
+      <span className="draw-reroll-slot labelled ghost" aria-hidden="true">
+        <span className={['ghost tiny draw-reroll labelled', rerollShort ? 'short' : ''].filter(Boolean).join(' ')}>{rerollInner}</span>
+      </span>
+    ) : (
+      <span className="draw-reroll-slot ghost" aria-hidden="true" />
+    );
   const center =
     view.keyword && (view.amDrawer || view.phase === 'reveal') ? (
       <span className="draw-kw-center">
-        <span className="draw-reroll-slot ghost" aria-hidden="true" />
+        {rerollGhost}
         {/* ★★★ R147 F — 제시어는 머리 줄 한 줄: 들어가는 만큼 보이고 넘치면 … · 잘렸을 때만 누르면 전체(아래 창) */}
         <strong
           ref={kwRef}
@@ -1027,7 +1104,7 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
   const cardClass = ['card', 'draw-card', `draw-${view.phase}`, compact ? 'draw-compact' : '', drawerSide ? 'giver' : 'guesser'].filter(Boolean).join(' ');
   return (
     <section ref={card} className={cardClass} data-draw-phase={view.phase} data-draw-solved={view.solved.length} data-draw-compact={compact ? '1' : undefined} aria-live="polite">
-      <header className={hintInHead ? 'draw-head with-hint' : 'draw-head'}>
+      <header ref={headRef} className={hintInHead ? 'draw-head with-hint' : 'draw-head'}>
         <span className="draw-head-l">
           {!compact && <span className="mg-badge draw-badge">캐치마인드</span>}
           <span className="mono draw-round">
@@ -1039,7 +1116,7 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
         {hintInHead && hintBand}
         <span className="draw-head-r">
           {!compact && canDraw && (
-            <button type="button" className="ghost tiny draw-giveup" data-draw-giveup-btn title="이 그림을 포기하고 다음 사람에게(점수 없음)" onClick={() => setGiveUpOpen(true)}>
+            <button type="button" className="ghost tiny draw-giveup" data-draw-giveup-btn data-draw-head-btn title="이 그림을 포기하고 다음 사람에게(점수 없음)" onClick={() => setGiveUpOpen(true)}>
               <Icon icon={Flag} /> 포기
             </button>
           )}

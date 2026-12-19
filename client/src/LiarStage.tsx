@@ -22,6 +22,7 @@ import { useFormFactor } from './uiMode.js';
 import { setHostVoteMenu } from './hostVoteMenu.js';
 import { PlayClock } from './PlayClock.js';
 import { markFade } from './chatFade.js';
+import ConfirmModal from './ConfirmModal.js';
 
 interface Props {
   socket: Socket;
@@ -133,7 +134,9 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
     else if (ph === 'vote' && was === 'discuss') sfx('go'); // 토론 끝 → 투표
     else if (ph === 'tie') sfx('hint'); // 동점
     else if (ph === 'defense' || (was === 'revote' && ph === 'guess') || (was === 'vote' && ph === 'guess')) sfx('mg-round'); // 투표 마감
-    else if (ph === 'guess') sfx('mg-final'); // 정체 공개
+    else if (ph === 'verdict') {
+      /* ★★★ R161 3-2 — 결과 알림의 소리는 알림(phaseCue)이 낸다(정체 공개 mg-final · 살림 mg-round) */
+    } else if (ph === 'guess' && was !== 'verdict') sfx('mg-final'); // 정체 공개
     else if (ph === 'reveal') sfx(view.appeal ? (view.appeal.passed ? 'correct' : 'result') : 'result'); // 승패 · 이의제기 결과
   }, [ph, view.round, view.appeal]);
 
@@ -154,6 +157,7 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
 
   // ── ★★★ R142 F1 (찬종 12-06 "투표 때 알림이 없어서 놓친다") — 단계가 바뀌면 판 가운데에 한 줄(1.5초 · 누르면 닫힘 · 입력을 막지 않음)
   const cue = phaseCue(view, me, nameOf);
+  const nowLine = liarNowLine(view, me, nameOf);
   const cueKey = cue ? `${view.round}:${ph}:${view.bout}:${view.lap ?? 1}:${view.turn ?? ''}` : '';
   const [cueShown, setCueShown] = useState<{ key: string; text: string; at: number } | null>(null);
   const lastCue = useRef('');
@@ -176,11 +180,22 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
   const hostVoteOn = hostVoteCan && !phoneForm;
   const hvKey = `${view.round}:${ph}:${view.bout}:${view.lap ?? 1}:${view.turn ?? ''}`;
   const [hvSent, setHvSent] = useState('');
-  const hostVote = () => {
+  // ★★★ R161 3-1(찬종 12-20 "투표 건너뛰기 할 때 확인 알림창이 떠야 · 중요한 결정 앞에는 항상 확인") — R157 의 "바로(확인 없음)"를 뒤집음:
+  //   PC 머리 줄 단추 · 휴대폰 ≡ 메뉴 항목 둘 다 누르면 묻는 창([취소] [넘기기] · 보라) → [넘기기]에서 보냄. 창이 떠 있는 사이 단계가 넘어가면 저절로 닫힘.
+  const [hvAsk, setHvAsk] = useState('');
+  const hostVoteSend = () => {
+    setHvAsk('');
     if (!hostVoteCan || hvSent === hvKey) return;
     setHvSent(hvKey);
     socket.emit('liar.hostVote', {});
   };
+  const hostVote = () => {
+    if (!hostVoteCan || hvSent === hvKey) return;
+    setHvAsk(hvKey);
+  };
+  useEffect(() => {
+    if (hvAsk && (hvAsk !== hvKey || !hostVoteCan)) setHvAsk('');
+  }, [hvAsk, hvKey, hostVoteCan]);
   const hostVoteRef = useRef(hostVote);
   hostVoteRef.current = hostVote;
   const hvMenu = hostVoteCan && phoneForm;
@@ -367,7 +382,8 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
         </div>
       </>
     );
-  } else if (isVote) {
+  } else if (isVote || (ph === 'verdict' && view.verdict?.from === 'revote')) {
+    // ★★★ R161 3-2 — 결과 알림(verdict) 동안 판은 앞 단계 그림 그대로(재투표 동점 = 투표 표 · 최종 투표 = 변론 판)
     body = (
       <>
         {table}
@@ -376,7 +392,7 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
         </div>
       </>
     );
-  } else if (ph === 'defense' || ph === 'final') {
+  } else if (ph === 'defense' || ph === 'final' || ph === 'verdict') {
     const who = view.accused;
     const lines = who ? defenseOf(who).map((s) => s.text) : [];
     const said = who ? sayOf(who) : [];
@@ -391,15 +407,15 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
           {lines.length ? lines.slice(-3).map((t, i) => <p key={i}>{t}</p>) : <p className="liar-typing big" aria-label="변론 중"><i /><i /><i /></p>}
         </div>
         <SayBoxes says={said} />
-        {ph === 'final' && (
+        {(ph === 'final' || ph === 'verdict') && (
           <div className="liar-votebar" data-liar-votebar="final">
             {can && (
               <div className="liar-vbtns two">
-                <button type="button" className={['liar-vbtn', 'kill', view.myFinal === false ? 'other' : ''].filter(Boolean).join(' ')} data-liar-yes aria-pressed={view.myFinal === true} onClick={() => socket.emit('liar.final', { yes: true })}>
+                <button type="button" className={['liar-vbtn', 'kill', view.myFinal === false ? 'other' : ''].filter(Boolean).join(' ')} data-liar-yes aria-pressed={view.myFinal === true} disabled={ph === 'verdict'} onClick={() => socket.emit('liar.final', { yes: true })}>
                   <span className="liar-vbtn-label">죽인다</span>
                   <CornerCheck on={view.myFinal === true} />
                 </button>
-                <button type="button" className={['liar-vbtn', 'save', view.myFinal === true ? 'other' : ''].filter(Boolean).join(' ')} data-liar-no aria-pressed={view.myFinal === false} onClick={() => socket.emit('liar.final', { yes: false })}>
+                <button type="button" className={['liar-vbtn', 'save', view.myFinal === true ? 'other' : ''].filter(Boolean).join(' ')} data-liar-no aria-pressed={view.myFinal === false} disabled={ph === 'verdict'} onClick={() => socket.emit('liar.final', { yes: false })}>
                   <span className="liar-vbtn-label">살린다</span>
                   <CornerCheck on={view.myFinal === false} />
                 </button>
@@ -557,6 +573,12 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
         )}
         {ph === 'reveal' ? <NextDots total={NEXT_DOTS} lit={dotsLeft(view.phaseEndsAt - now)} label={`${left}초 후 넘어가요`} className="liar-left" /> : <PlayClock sec={left} urgent={left <= URGENT_SEC && left > 0} game="liar" data-liar-left="" />}
       </header>
+      {/* ★★★ R161 3-3 ⓑ — 늘 보이는 "지금 단계 + 할 일" 한 줄(휴대폰 키보드가 떠 있으면 css 가 숨김 — 단계 딱지만) */}
+      {nowLine && (
+        <p className="liar-now" data-liar-now={ph} aria-live="polite">
+          {nowLine}
+        </p>
+      )}
       {/* ★★★ R143 A — 남은 시간은 머리 줄 숫자 하나(줄어드는 막대 뺌 · 모든 게임 같게) */}
       {ph !== 'assign' && keyband}
       <div className="liar-body">{body}</div>
@@ -583,6 +605,9 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
             setPop(null);
           }}
         />
+      )}
+      {hvAsk && hvAsk === hvKey && hostVoteCan && (
+        <ConfirmModal kind="liar-host-vote" title="바로 투표로 넘길까요?" actions={[{ label: '넘기기', tone: 'calm', onClick: hostVoteSend }]} onCancel={() => setHvAsk('')} />
       )}
       {ph === 'tie' && view.tie && <TiePop tie={view.tie} nameOf={nameOf} colorOf={colorOf} />}
       {cueShown && !pop && ph !== 'tie' && (
@@ -742,19 +767,32 @@ export const LIAR_CUE_MS = 1500;
 export function phaseCue(view: LiarView, me: string | null, nameOf: (id: string | null) => string): { text: string; sound: Parameters<typeof sfx>[0] | null } | null {
   const ph = view.phase;
   switch (ph) {
-    case 'describe':
-      if (view.turn && view.turn === me) return { text: '내 차례! 설명하세요', sound: null };
-      return view.turn ? { text: `${nameOf(view.turn)} 님 설명 차례`, sound: null } : null;
+    // ★★★ R161 3-3(찬종 12-20 "단계마다 현재 단계 안내창을 많이 · 다들 무슨 단계인지 헷갈려한다") — 빠진 전환마다 알림을 더했다:
+    //   배정 · 설명 두 바퀴째 · 지목 결과 · 결과(verdict) · 몇 번째 투표(다시 토론). 글은 정체를 드러내지 않는다(배정은 모두 같은 글)
+    case 'assign':
+      return view.spectating ? null : { text: '제시어를 확인하세요', sound: null };
+    case 'describe': {
+      const lap2 = (view.laps ?? 1) > 1 && (view.lap ?? 1) > 1 && view.order[0] === view.turn ? '두 바퀴째! ' : '';
+      if (view.turn && view.turn === me) return { text: `${lap2}내 차례! 설명하세요`, sound: null };
+      return view.turn ? { text: `${lap2}${nameOf(view.turn)} 님 설명 차례`, sound: null } : null;
+    }
     case 'discuss':
-      return { text: '누가 라이어일까요? 토론하세요', sound: 'hint' };
+      return view.bout > 1 ? { text: `${view.bout}번째 투표! 다시 토론하세요`, sound: 'hint' } : { text: '누가 라이어일까요? 토론하세요', sound: 'hint' };
     case 'vote':
       return { text: me ? '라이어를 찍으세요!' : '라이어 투표 중', sound: null };
     case 'revote':
       return { text: me ? '한 번 더 찍으세요!' : '다시 투표 중', sound: 'go' };
     case 'defense':
-      return { text: view.accused === me ? '변론하세요!' : '변론을 들어 보세요', sound: null };
+      return { text: view.accused === me ? '내가 지목됐어요! 변론하세요' : `${nameOf(view.accused)} 님이 지목됐습니다`, sound: null };
     case 'final':
       return { text: view.accused === me ? '죽일까 살릴까 투표 중' : me ? '죽일까요, 살릴까요?' : '죽일까 살릴까 투표 중', sound: 'go' };
+    case 'verdict': {
+      // ★★★ R161 3-2 — 결과 알림(본인 화면도 같은 글 · 바보형 라이어 본인은 "당신이 라이어였습니다."가 먼저)
+      const v = view.verdict;
+      if (!v) return null;
+      if (v.kind === 'liar' && v.who === me && view.mode === 'fool') return { text: '당신이 라이어였습니다.', sound: 'mg-final' };
+      return { text: verdictText(v, nameOf), sound: v.kind === 'alive' ? 'mg-round' : 'mg-final' };
+    }
     case 'guess':
       return { text: view.amLiar ? '키워드를 맞혀 보세요!' : '라이어가 키워드를 맞히는 중', sound: null };
     case 'appeal':
@@ -763,5 +801,60 @@ export function phaseCue(view: LiarView, me: string | null, nameOf: (id: string 
       return { text: view.amLiar || !me ? '이의제기 투표 중' : '라이어의 답, 인정할까요?', sound: 'go' };
     default:
       return null;
+  }
+}
+
+/** ★★★ R161 3-2 — 결과 알림 글(서버 liarVerdictText 와 같은 글 — 채팅 시스템 줄) */
+export function verdictText(v: NonNullable<LiarView['verdict']>, nameOf: (id: string | null) => string): string {
+  if (v.kind === 'liar') return `${nameOf(v.who)} 님은 라이어였습니다`;
+  if (v.kind === 'citizen') return `${nameOf(v.who)} 님은 시민이었습니다`;
+  if (v.kind === 'alive') return `${nameOf(v.who)} 님이 살았습니다`;
+  return v.from === 'revote' ? '또 동점! 라이어를 찾지 못했습니다' : '라이어를 찾지 못했습니다'; // ★★★ R161 덧 1
+}
+
+/**
+ * ★★★ R161 3-3 ⓑ — 알림이 사라진 뒤에도 늘 보이는 "지금 단계 + 내가 할 일" 한 줄(판 머리 줄 바로 아래 · 휴대폰 키보드가 떠 있으면 숨김 — 단계 딱지만)
+ *   짧은 한 줄 · 로직 설명 없음(docs/27 §2) · 가운뎃점 대신 띄어쓰기 · 정체를 드러내지 않는다
+ */
+export function liarNowLine(view: LiarView, me: string | null, nameOf: (id: string | null) => string): string {
+  const ph = view.phase;
+  switch (ph) {
+    case 'assign':
+      return view.spectating ? '제시어를 나누는 중' : '제시어를 확인하세요';
+    case 'describe':
+      if (view.turn && view.turn === me) return '내 차례  채팅 칸에 설명을 쓰세요';
+      return view.turn ? `${nameOf(view.turn)} 님 설명 차례` : '설명 차례';
+    case 'spotlight':
+      return view.spot ? `${nameOf(view.spot)} 님이 설명했어요` : '설명 차례';
+    case 'discuss':
+      if (!me) return '토론 중';
+      return view.myDiscussDone ? '토론 끝  다른 사람을 기다리는 중' : '누가 라이어일까요  다 됐으면 토론 끝';
+    case 'vote':
+      if (!me) return '투표 중';
+      if (view.myVote) return '투표했어요  다른 사람을 기다리는 중';
+      return '라이어 같은 사람을 찍으세요';
+    case 'revote':
+      // ★★★ R161 덧 1 — 재투표 동안 "또 동점이면 라이어 승리"가 늘 보이게
+      if (!me) return '다시 투표 중  또 동점이면 라이어 승리';
+      return view.myVote ? '투표했어요  또 동점이면 라이어 승리' : '다시 투표  또 동점이면 라이어 승리';
+    case 'tie':
+      return '동점  모두 다시 투표해요';
+    case 'defense':
+      return view.accused === me ? '변론하세요  채팅 칸에 쓰세요' : `${nameOf(view.accused)} 님 변론 듣는 중`;
+    case 'final':
+      if (!me || view.accused === me) return '죽일까 살릴까 투표 중';
+      return view.myFinal === null ? '죽인다 또는 살린다를 누르세요' : '투표했어요  다른 사람을 기다리는 중';
+    case 'verdict':
+      return view.verdict ? verdictText(view.verdict, nameOf) : '';
+    case 'guess':
+      return view.amLiar ? '키워드를 맞혀 보세요  채팅 칸에 쓰세요' : '라이어가 키워드를 맞히는 중';
+    case 'appeal':
+      return view.amLiar ? '이의제기할까요?' : '라이어가 이의제기를 고르는 중';
+    case 'appealVote':
+      return view.amLiar || !me ? '이의제기 투표 중' : '라이어의 답  인정할까요?';
+    case 'reveal':
+      return '이번 판 결과';
+    default:
+      return '';
   }
 }

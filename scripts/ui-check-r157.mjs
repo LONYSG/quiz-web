@@ -49,6 +49,11 @@ export const SIZES = [
   { n: 'ipadmini-l', env: 'ipadmini-l', w: 1133, h: 614, grp: 'tablet' },
   { n: 'pc', env: 'pc', w: 1280, h: 720, grp: 'pc' },
   { n: 'pc1920', env: 'pc', w: 1920, h: 1080, grp: 'pc' },
+  // ★★★ R161 5-1 — 넓은 모니터(QHD 150% · 125% · 100% · 4K)
+  { n: 'q150', env: 'pc', w: 1707, h: 960, grp: 'pc' },
+  { n: 'q125', env: 'pc', w: 2048, h: 1152, grp: 'pc' },
+  { n: 'qhd', env: 'pc', w: 2560, h: 1440, grp: 'pc' },
+  { n: 'uhd', env: 'pc', w: 3840, h: 2160, grp: 'pc' },
 ];
 export const sizesOf = () => (process.env.R157_SIZES ? SIZES.filter((s) => process.env.R157_SIZES.split(',').includes(s.n)) : SIZES);
 const kbOf = (s) => ENVS[s.env]?.kb ?? 0;

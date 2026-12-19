@@ -64,17 +64,21 @@ export function registerSoloHandlers(socket: Socket): void {
     },
   );
 
-  on<{ n: number }>(
+  on<{ n: number; why: string; key: string }>(
     socket,
     'solo.away',
     {
       parse: (raw) => {
-        const n = nOf(parseObject(raw));
-        return n === null ? null : { n };
+        const o = parseObject(raw);
+        const n = nOf(o);
+        const s = (v: unknown) => (typeof v === 'string' ? v.replace(/[^\w+:-]/g, '').slice(0, 24) : '');
+        return n === null ? null : { n, why: s(o?.why), key: s(o?.key) };
       },
     },
     ({ session, payload }) => {
       if (!config.solo) return;
+      // ★★★ R161 4-3 — 벗어남 까닭을 서버 기록에(찬종 12-19 gidp "벗어난 적이 없는데") — hidden · blur2s(PC 2초 넘게 초점 잃음) · blur(휴대폰) · 직전 키
+      console.log(`[solo] away ${session.accountId} n=${payload.n} why=${payload.why || '-'} key=${payload.key || '-'}`);
       soloAway(session.accountId, payload.n);
     },
   );

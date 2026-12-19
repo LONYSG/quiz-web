@@ -5,6 +5,8 @@ import { installAudioUnlock } from './sound.js';
 import { initTheme } from './theme.js';
 import { installPrefsSync } from './prefsSync.js';
 import { installUiMode } from './uiMode.js';
+import { installImeWatch } from './imeWatch.js';
+import { installAltMenuGuard } from './chatFocus.js';
 import { installViewportFit } from './viewportFit.js';
 import { installChatFade } from './chatFade.js';
 import { installNoCopy } from './noCopy.js';
@@ -19,6 +21,8 @@ import './styles.css';
 initTheme();
 // ★★ R050 — PC/모바일 판정(넓은 화면 + 키보드 환경만 PC) · 첫 렌더 전에 html 클래스를 붙인다 (D-232)
 installUiMode();
+installImeWatch(); // ★★★ R161 1-4 — 한/영 먹통 현장 기록
+installAltMenuGuard(); // ★★★ R161 1-3 — Alt 를 떼어도 브라우저 메뉴로 초점이 가지 않게
 // ★★★ R146 — 키보드 열림 · 낮은 화면(보이는 영역 맞춤 한 길 — 방 · 혼자 하기가 같이 씀)
 installViewportFit();
 // ★★★ R148 2부 ② — 채팅 기록 칸 맨 위 "위로 더 있다" 가림(모든 .chat-log 같은 부품)

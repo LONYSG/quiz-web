@@ -160,6 +160,8 @@ export interface DrawRun {
   roundsTotal: number;
   /** ★★★ R139 2-C — 이번 바퀴에 남은 차례(앞에서부터) */
   lap: string[];
+  /** ★★★ R161 2-3 — 이번 바퀴에 실제로 그린 순서(새 바퀴를 짤 때 앞 바퀴 자리 → 무게 · drawLapOrder prev) */
+  lapDrawn?: string[];
   gallery: DrawGalleryItem[];
   king: DrawKing | null;
   kingResult: DrawKingResult | null;
@@ -221,12 +223,20 @@ export function pickDrawWord(
  * ★★★ R139 2-C — 다음 차례: 이번 바퀴 목록의 앞에서(지금 접속한 사람만) · 목록이 비면 지금 접속한 사람으로 새 바퀴(drawLapOrder).
  *   take = false 면 꺼내지 않고 보기만(정답 알림의 "다음 차례") — 그때 새 바퀴를 만들어 두므로 실제 차례와 같다.
  */
-export function drawTurn(run: Pick<DrawRun, 'lap' | 'lastDrawer'>, participants: readonly string[], take: boolean, rnd: (n: number) => number = randomInt): string | null {
+export function drawTurn(run: Pick<DrawRun, 'lap' | 'lastDrawer' | 'lapDrawn'>, participants: readonly string[], take: boolean, rnd: (n: number) => number = randomInt): string | null {
   if (!participants.length) return null;
   for (let pass = 0; pass < 2; pass += 1) {
     while (run.lap.length && !participants.includes(run.lap[0]!)) run.lap.shift();
-    if (run.lap.length) return take ? run.lap.shift()! : run.lap[0]!;
-    run.lap = config.tuning.drawJoinOrder ? drawLapOrder(participants, run.lastDrawer, () => 0).sort((a, b) => participants.indexOf(a) - participants.indexOf(b)) : drawLapOrder(participants, run.lastDrawer, rnd);
+    if (run.lap.length) {
+      if (!take) return run.lap[0]!;
+      const who = run.lap.shift()!;
+      (run.lapDrawn ??= []).push(who);
+      return who;
+    }
+    // ★★★ R161 2-3 — 새 바퀴: 앞 바퀴에 그린 순서(lapDrawn)로 무게(일찍 그린 사람일수록 앞자리 확률 ↑) · 첫 바퀴는 고르게
+    const prev = run.lapDrawn?.length ? run.lapDrawn : null;
+    run.lapDrawn = [];
+    run.lap = config.tuning.drawJoinOrder ? drawLapOrder(participants, run.lastDrawer, () => 0).sort((a, b) => participants.indexOf(a) - participants.indexOf(b)) : drawLapOrder(participants, run.lastDrawer, rnd, prev);
     // 검사용 입장순: 앞 바퀴 마지막 사람이 첫 차례면 맨 뒤로(잇따라 그리지 않게)
     if (config.tuning.drawJoinOrder && run.lap.length > 1 && run.lap[0] === run.lastDrawer) run.lap.push(run.lap.shift()!);
   }
@@ -344,7 +354,7 @@ function broadcast(room: Room): void {
 export function startDrawGame(room: Room, store: TopicStore, experienced: Map<string, Set<string>>): boolean {
   const game = room.game;
   if (!game) return false;
-  game.draw = { roundsTotal: room.settings.minigameRounds, lap: [], gallery: [], king: null, kingResult: null, diffPlan: drawDiffPlan(room.settings.minigameRounds), store, experienced, lastDrawer: null, lastTopic: null, usedItems: new Set(), cur: null, done: 0 };
+  game.draw = { roundsTotal: room.settings.minigameRounds, lap: [], lapDrawn: [], gallery: [], king: null, kingResult: null, diffPlan: drawDiffPlan(room.settings.minigameRounds), store, experienced, lastDrawer: null, lastTopic: null, usedItems: new Set(), cur: null, done: 0 };
   room.state = 'DRAW';
   return startRound(room, Date.now());
 }

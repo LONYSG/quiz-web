@@ -11,6 +11,7 @@
 import { useEffect, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import Sheet from './Sheet.js';
+import { returnFocusToChat } from './chatFocus.js';
 
 /**
  * ★★★ R146 B — 묻는 창 [하는 일] 단추 색은 둘뿐(찬종 12-08 · docs/27 §1 · R043 A-10 의 세 색을 바꿈)
@@ -62,6 +63,8 @@ export default function ConfirmModal({ title, note, actions, onCancel, kind, she
     window.addEventListener('keydown', onKey, true);
     return () => window.removeEventListener('keydown', onKey, true);
   }, [onCancel]);
+  // ★★★ R161 1-3 — 창이 닫히면 초점은 채팅 칸으로(PC · 방 · 혼자 하기) — 자동 초점 단추가 사라져 body 로 떨어지던 것
+  useEffect(() => () => returnFocusToChat(), []);
 
   // ★★★ R135 F-3 (찬종 12-01 사진 7 · 17 — 샘플 F-1) — 묻는 창은 X 없이 [취소] [하는 일] 두 단추(같은 폭 · 48px · 하는 일이 오른쪽 · 색은 그대로)
   //   바깥 누르기 · Esc = 취소(그대로) · Enter = 하는 일(첫 초점 — R038 그대로)

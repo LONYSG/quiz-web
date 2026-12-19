@@ -114,6 +114,11 @@ describe('R139 2-A 라이어 규칙', () => {
     eng.liarVote(r, 'p1', 'p3');
     eng.liarVote(r, 'p2', 'p3');
     eng.liarVote(r, 'p3', 'p2');
+    // ★★★ R161 3-2 · 덧 1 — 결과 알림(verdict "또 동점! …") 뒤 맞히기
+    expect(cur(r).phase).toBe('verdict');
+    expect(cur(r).verdict).toEqual({ kind: 'notfound', who: null, next: 'guess', from: 'revote' });
+    vi.setSystemTime(Date.now() + LIAR.VERDICT_MS + 1);
+    eng.checkLiar(r, Date.now());
     expect(cur(r).phase).toBe('guess');
     expect(cur(r).outcome).toBe('notfound');
   });
@@ -129,6 +134,9 @@ describe('R139 2-A 라이어 규칙', () => {
     vi.setSystemTime(Date.now() + LIAR.TIE_MS + 1);
     eng.checkLiar(r, Date.now());
     vi.setSystemTime(Date.now() + LIAR.REVOTE_MS + 1);
+    eng.checkLiar(r, Date.now());
+    expect([cur(r).phase, cur(r).outcome]).toEqual(['verdict', 'notfound']);
+    vi.setSystemTime(Date.now() + LIAR.VERDICT_MS + 1);
     eng.checkLiar(r, Date.now());
     expect([cur(r).phase, cur(r).outcome]).toEqual(['guess', 'notfound']);
   });
@@ -150,7 +158,13 @@ describe('R139 2-A 라이어 규칙', () => {
     eng.checkLiar(r, Date.now());
     expect(cur(r).phase).toBe('final');
     for (const a of others) eng.liarFinal(r, a, true);
+    expect([cur(r).phase, cur(r).outcome]).toEqual(['verdict', 'caught']);
+    expect(cur(r).verdict).toMatchObject({ kind: 'liar', who: liar, next: 'guess' });
+    const t0 = Date.now();
+    vi.setSystemTime(t0 + LIAR.VERDICT_MS + 1);
+    eng.checkLiar(r, Date.now());
     expect([cur(r).phase, cur(r).outcome]).toEqual(['guess', 'caught']);
+    expect(cur(r).phaseEndsAt - cur(r).phaseStartedAt).toBe(LIAR.GUESS_MS); // 맞히기 시간은 줄지 않는다
     const g = eng.liarChatGate(r, liar, `정답은 ${cur(r).keyword}인가요?`);
     expect(g).toEqual({ ok: true, consumed: true });
     expect(cur(r).phase).toBe('reveal');
