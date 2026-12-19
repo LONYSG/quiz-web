@@ -1,0 +1,45 @@
+R160 끝 — 사이트 아이콘을 칸에 꽉 차게(찬종 안 B · 2026-12-19) · 데스크탑 · Opus 5.5
+
+■ 한 줄
+홈 화면 아이콘 3장(180 · 192 · 512)은 보라→분홍 번짐이 칸 전체를 채운 불투명 네모로, 탭 아이콘 2장(svg · 32)은 로고를 1.2배로 키워 바꿨다.
+앱 안의 로고(BrandLogo.tsx · quizdojang-logo.svg)는 건드리지 않았다. 캐시는 아이콘 · manifest 주소에 ?v=20261219 꼬리를 붙여 끊었다.
+
+■ 잰 표(client/public · tmp/r160/measure.mjs · sharp 로 픽셀을 셈)
+| 파일 | 크기 | 투명 픽셀 | 반투명 | 흰 그림이 닿는 가장 먼 곳(반지름 대비) | 그림 |
+|---|---|---|---|---|---|
+| apple-touch-icon.png | 180×180 | 0 / 32400 | 0 | 78.4% | app-icon.svg |
+| icon-192.png | 192×192 | 0 / 36864 | 0 | 78.7% | app-icon.svg |
+| icon-512.png | 512×512 | 0 / 262144 | 0 | 79.0% | app-icon.svg |
+| favicon-32.png | 32×32 | 234 / 1024(모서리) | 104(가장자리) | — | tab-icon.svg |
+| favicon.svg | 벡터 512 | 바탕 투명 | — | — | tab-icon.svg 그대로 |
+· maskable 안전 구역 = 가운데 지름 80% 원(반지름의 80%) → 흰 테두리 · Q 가장 바깥이 79.0% 라 **안에 들어온다**(여유 1% ≈ 512 에서 2.6px — 테두리 둥근 모서리 바깥이 가장 먼 곳).
+
+■ 고친 파일
+· scripts/logo-icons.mjs — 새 그림 두 장(docs/design/logo/icon-20261219/app-icon.svg · tab-icon.svg)에서 다섯을 전부 뽑게 다시 씀(머리 주석에 다시 뽑는 법 · ?v 바꾸는 곳). 앱 아이콘은 바탕을 #8a6bff 로 깔고 그려 투명 0.
+· client/public/apple-touch-icon.png · icon-192.png · icon-512.png · favicon-32.png · favicon.svg — 새로 뽑음
+· client/public/manifest.webmanifest — 192 · 512 에 "purpose": "any maskable" · src 에 ?v=20261219(background_color · theme_color 그대로)
+· client/index.html — 아이콘 3 · manifest 링크에 ?v=20261219 · 주석 R160 으로
+· admin/web — 빌드 때 client/public 의 다섯을 그대로 복사한다(admin/web/vite.config.ts) → 그림은 자동으로 같다(admin/dist/web 의 다섯이 client/public 과 바이트까지 같음을 cmp 로 확인).
+  admin/web/public/manifest.webmanifest 도 purpose "any maskable" · ?v 꼬리 · admin/web/index.html 링크 ?v 꼬리.
+  admin/web/public/sw.js 의 알림 아이콘(/icon-192.png · /favicon-32.png)은 꼬리 없이 둠 — 알림 그림이라 1시간 뒤 새 그림으로 바뀐다.
+· server/src/closedPage.ts — 닫힌 동안 페이지의 favicon 링크에 ?v 꼬리(한 줄 · 꼴 바뀜 없음)
+
+■ 캐시를 어떻게 했나
+· 본 것: client 에는 서비스 워커가 없다(navigator.serviceWorker 없음). admin 의 sw.js 는 알림만 하고 fetch 를 가로채지 않는다. 서버(express.static)는 아이콘 · manifest 에 Cache-Control: public, max-age=3600 → 브라우저와 Cloudflare 가 최대 1시간 옛 그림을 쥔다. index.html 은 no-cache 라 늘 새로 받는다.
+· 한 것: 링크 주소 자체를 바꿨다(?v=20261219). index.html 이 새로 내려가면 새 주소를 부르므로 브라우저 · Cloudflare 캐시가 바로 끊긴다(Cloudflare 기본 캐시 열쇠에 쿼리가 들어간다). 파일 이름은 그대로라 옛 주소(/icon-192.png)도 계속 200.
+· 닫힌 동안 문(CLOSED_OPEN_FILES)은 req.path 로 보므로 꼬리가 붙어도 그대로 열린다.
+· 그림을 또 바꾸면: 스크립트를 돌리고 꼬리 날짜를 바꾼다(client/index.html · 두 manifest · admin/web/index.html · closedPage.ts).
+
+■ 확인
+· 미리보기 docs/design/r160/icon-preview.png — 새 앱 아이콘을 아이폰 둥근 네모(22.5%) · 안드로이드 원 · 안드로이드 둥근 네모(25%)로 깎아 120px(점선 = 80% 안전 구역) · 60px. 세 모양 모두 Q · 흰 테두리가 깎이지 않는다(원에서도 테두리 모서리가 점선 안).
+  새 탭 아이콘 16px · 32px 를 밝은 탭 · 어두운 탭 위에 + 16px 8배 확대(Chrome 이 그린 것). 16px 에서 Q 와 흰 테가 읽힌다(1배 화면이라 원래 이 정도로 흐림) → 흰 테 22 그대로 둠.
+· 빌드 dist 를 실제 서버(server/dist · 검사 DB · 포트 3160)로 띄워: /, /manifest.webmanifest?v=…, 아이콘 다섯 모두 200 · 바른 content-type · manifest JSON 읽힘(아이콘 2줄 · any maskable). 정적 서버만으로도 같은 결과.
+· npm run typecheck 통과 · npm run build · npm run build:admin 통과 · dist/index.html 에 ?v 꼬리가 그대로 남음(vite 가 건드리지 않음).
+· 첫 화면 사진 docs/design/r160/lobby-pc.png — 로그인 화면의 앱 안 로고가 그대로(기울어진 번짐 네모 + 얇은 흰 테 + Q). client/src 는 한 줄도 바뀌지 않았다. 로비(로그인 뒤)까지는 가지 않았다 — 같은 BrandLogo 라 로그인 화면으로 갈음.
+· 전체 ui-check 는 돌리지 않음(브리프대로).
+
+■ 설계가 실 반영할 때 볼 것
+1. 실 서버에 올린 뒤 https://quizdojang.com/manifest.webmanifest?v=20261219 · /icon-512.png?v=20261219 가 200 인지.
+2. 아이폰: 이미 홈 화면에 추가한 아이콘은 iOS 가 다시 받지 않는다 → 지운 뒤 다시 "홈 화면에 추가"해야 새 그림. 안드로이드 크롬도 설치된 바로가기는 며칠 걸리거나 다시 추가해야 할 수 있다. 찬종에게 이 한 줄을 같이 전한다.
+3. PC 탭 · 즐겨찾기: 크롬은 즐겨찾기 아이콘을 따로 쥐고 있어 그 페이지를 한 번 다시 열어야 바뀐다.
+4. Cloudflare 캐시를 비울 필요는 없다(주소가 바뀌었으므로).

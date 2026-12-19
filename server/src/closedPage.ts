@@ -36,7 +36,7 @@ export function closedPageHtml(): string {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>퀴즈도장</title>
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261219">
 <style>
   :root { color-scheme: light; }
   * { box-sizing: border-box; }
