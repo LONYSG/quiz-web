@@ -13,6 +13,7 @@ import { query } from './pool.js';
 
 export interface AccountRow {
   id: string; // bigint 는 pg 가 문자열로 준다
+  /** ★★★ R162 — 손님은 아이디 · 비밀번호가 없다(로그인 길은 login_id 로 찾으니 손님 줄은 나오지 않는다) */
   login_id: string;
   password_hash: string;
   nickname: string;
@@ -73,8 +74,8 @@ export async function createAccount(
     const autoBot = process.env.NODE_ENV !== 'production' && isTestBotLogin(login);
     const result = await query<AccountRow>(
       `WITH a AS (
-         INSERT INTO accounts (login_id, password_hash, nickname, stat_exclude, stat_exclude_note, stat_exclude_at)
-         VALUES ($1, $2, $3, CASE WHEN $5::boolean THEN 'bot' END, CASE WHEN $5::boolean THEN '검사 서버 가입(아이디 모양)' END, CASE WHEN $5::boolean THEN now() END)
+         INSERT INTO accounts (login_id, password_hash, nickname, signed_up_at, stat_exclude, stat_exclude_note, stat_exclude_at)
+         VALUES ($1, $2, $3, now(), CASE WHEN $5::boolean THEN 'bot' END, CASE WHEN $5::boolean THEN '검사 서버 가입(아이디 모양)' END, CASE WHEN $5::boolean THEN now() END)
          RETURNING id, login_id, password_hash, nickname, created_at
        ), g AS (
          INSERT INTO point_grants (account_id, amount, reason, note)
@@ -99,10 +100,12 @@ export async function createAccount(
  * ★★ R136 B-2 — 가입 전에 겹침만 본다(비밀번호 계산 전 · 싼 질의 두 개). 겹치면 그 칸 · 없으면 null.
  *   이것으로 끝나는 가입은 argon2 를 돌리지 않는다. 동시에 같은 이름이 들어오는 경우는 그대로 createAccount 의 UNIQUE 가 잡는다.
  */
-export async function signupConflict(loginId: string, nickname: string): Promise<'login_id' | 'nickname' | null> {
+export async function signupConflict(loginId: string, nickname: string, selfId: string | null = null): Promise<'login_id' | 'nickname' | null> {
+  // ★★★ R162 — 닉네임은 회원 · 손님 모두와 겹치면 안 된다(사칭 · 헷갈림) — 다만 가입하는 손님 자기 이름(selfId)은 그대로 가져갈 수 있다
   const r = await query<{ l: boolean; n: boolean }>(
-    `SELECT EXISTS (SELECT 1 FROM accounts WHERE login_id = $1) AS l, EXISTS (SELECT 1 FROM accounts WHERE nickname = $2) AS n`,
-    [normalizeLoginId(loginId), nickname],
+    `SELECT EXISTS (SELECT 1 FROM accounts WHERE login_id = $1) AS l,
+            EXISTS (SELECT 1 FROM accounts WHERE nickname = $2 AND guest_swept_at IS NULL AND ($3::bigint IS NULL OR id <> $3::bigint)) AS n`,
+    [normalizeLoginId(loginId), nickname, selfId],
   );
   const row = r.rows[0];
   return row?.l ? 'login_id' : row?.n ? 'nickname' : null;
@@ -115,10 +118,14 @@ export async function updateNickname(
   nickname: string,
 ): Promise<UpdateNicknameResult> {
   try {
-    await query(`UPDATE accounts SET nickname = $2, updated_at = now() WHERE id = $1`, [
-      accountId,
-      nickname,
-    ]);
+    // ★★★ R162 — 회원끼리는 DB 부분 고유 색인 · 손님이 쓰는 이름도 거절(같은 문장에서 — 손님 줄은 색인에 없다) · 손님 줄은 바꾸지 않는다
+    const r = await query(
+      `UPDATE accounts SET nickname = $2, updated_at = now()
+        WHERE id = $1 AND NOT is_guest
+          AND NOT EXISTS (SELECT 1 FROM accounts g WHERE g.nickname = $2 AND g.id <> $1 AND g.is_guest AND g.guest_swept_at IS NULL)`,
+      [accountId, nickname],
+    );
+    if ((r.rowCount ?? 0) === 0) return { ok: false, conflict: 'nickname' };
     return { ok: true };
   } catch (err) {
     if ((err as { code?: string }).code === '23505') return { ok: false, conflict: 'nickname' };
@@ -158,4 +165,10 @@ export async function savePrefs(accountId: string, prefs: Record<string, unknown
     accountId,
     JSON.stringify(prefs),
   ]);
+}
+
+/** ★★★ R162 — 손님 계정인가(친구 신청 대상 거르기 등 · 없는 계정은 false) */
+export async function isGuestAccount(accountId: string): Promise<boolean> {
+  const r = await query<{ g: boolean }>(`SELECT is_guest AS g FROM accounts WHERE id = $1`, [accountId]);
+  return r.rows[0]?.g === true;
 }

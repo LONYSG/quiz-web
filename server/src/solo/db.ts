@@ -9,7 +9,8 @@
 //     한 판에 한 줄(point_grants_solo_uq · 0043) · 새 코드가 연 판만(flags.pays — 지난 판은 소급하지 않는다).
 // =============================================================================
 
-import { BELT_VERSION, SOLO, SOLO_POINTS_PER_CORRECT, VIDEO_POINTS, SOLO_RAMP_VERSION, beltPointsDue, nextBeltStep, soloRunPoints, type SoloEndReason, type SoloQuestionEnd } from '@quiz/shared';
+import { grantBeltNow } from '../auth/guest.js';
+import { BELT_VERSION, SOLO, SOLO_POINTS_PER_CORRECT, VIDEO_POINTS, SOLO_RAMP_VERSION, soloRunPoints, type SoloEndReason, type SoloQuestionEnd } from '@quiz/shared';
 import { getPool, query } from '../db/pool.js';
 
 /**
@@ -81,6 +82,8 @@ export interface SoloFinish {
   soloPoints: number;
   /** ★★★ R128 — soloPoints 가운데 유튜브 기출 덤(보여 주기만) */
   videoPoints: number;
+  /** ★★★ R162 — 손님 판(띠를 주지 않았다) */
+  isGuest?: boolean;
 }
 
 /** ★★ R127 — 판 하나의 맞힘 포인트 한 줄(이미 있으면 넘어감 · 0 이면 줄 없음) — 판 끝 트랜잭션 안에서 */
@@ -112,24 +115,17 @@ export async function finishSoloRun(a: {
   const client = await getPool().connect();
   try {
     await client.query('BEGIN');
-    const acc = await client.query<{ solo_best: number; belt_step: number | null }>(`SELECT solo_best, belt_step FROM accounts WHERE id = $1 FOR UPDATE`, [a.accountId]);
+    const acc = await client.query<{ solo_best: number; belt_step: number | null; is_guest: boolean }>(`SELECT solo_best, belt_step, is_guest FROM accounts WHERE id = $1 FOR UPDATE`, [a.accountId]);
     const bestBefore = Number(acc.rows[0]?.solo_best ?? 0);
     const beltBefore = acc.rows[0]?.belt_step ?? null;
     const best = Math.max(bestBefore, a.correct);
     let beltAfter: number | null = beltBefore;
     let points = 0;
-    if (a.belt) {
-      beltAfter = nextBeltStep(beltBefore, best);
-      if (beltBefore === null || beltAfter > beltBefore) {
-        const g = await client.query<{ s: string }>(`SELECT coalesce(sum(amount), 0)::text AS s FROM point_grants WHERE account_id = $1 AND reason = 'belt'`, [a.accountId]);
-        points = beltPointsDue(beltAfter, Number(g.rows[0]?.s ?? 0));
-        if (points > 0) {
-          await client.query(
-            `INSERT INTO point_grants (account_id, amount, reason, ref_type, ref_id, note, seen_at) VALUES ($1, $2, 'belt', 'solo_run', $3, $4, now())`,
-            [a.accountId, points, a.runId, `띠 칸 ${beltBefore ?? '-'} → ${beltAfter}`],
-          );
-        }
-      }
+    // ★★★ R162 — 손님은 띠를 **계산만** 하고 주지 않는다(기록 · 최고는 남김 → 가입 순간 auth/guest convertGuest 가 같은 식으로 한꺼번에)
+    if (a.belt && acc.rows[0]?.is_guest !== true) {
+      const b = await grantBeltNow(client, a.accountId, best, beltBefore, { type: 'solo_run', id: a.runId });
+      beltAfter = b.after;
+      points = b.points;
     }
     // ★★ R127 — 맞힌 문제 1P씩(띠 포인트와 따로 · 한 판에 한 번)
     // ★★★ R128 — 유튜브 기출 덤(맞힌 그때 기출이었던 문제마다 +1P · 같은 한 줄 · 내역 글에 갈래)
@@ -150,7 +146,7 @@ export async function finishSoloRun(a: {
       [a.runId, a.correct, a.asked, a.reason, JSON.stringify(a.flags), bestBefore, beltBefore, a.belt ? beltAfter : null, a.items ? JSON.stringify(a.items) : null],
     );
     await client.query('COMMIT');
-    return { best, bestBefore, beltBefore, beltAfter, points, soloPoints, videoPoints };
+    return { best, bestBefore, beltBefore, beltAfter, points, soloPoints, videoPoints, isGuest: acc.rows[0]?.is_guest === true };
   } catch (err) {
     await client.query('ROLLBACK').catch(() => undefined);
     throw err;
@@ -163,15 +159,17 @@ export interface SoloMeRow {
   best: number;
   runs: number;
   belt: number | null;
+  /** ★★★ R162 */
+  isGuest: boolean;
 }
 
 export async function readSoloMe(accountId: string): Promise<SoloMeRow> {
-  const r = await query<{ solo_best: number; belt_step: number | null; runs: string }>(
-    `SELECT a.solo_best, a.belt_step, (SELECT count(*) FROM solo_runs WHERE account_id = a.id AND ended_at IS NOT NULL)::text AS runs FROM accounts a WHERE a.id = $1`,
+  const r = await query<{ solo_best: number; belt_step: number | null; runs: string; is_guest: boolean }>(
+    `SELECT a.solo_best, a.belt_step, a.is_guest, (SELECT count(*) FROM solo_runs WHERE account_id = a.id AND ended_at IS NOT NULL)::text AS runs FROM accounts a WHERE a.id = $1`,
     [accountId],
   );
   const row = r.rows[0];
-  return { best: Number(row?.solo_best ?? 0), runs: Number(row?.runs ?? 0), belt: row?.belt_step ?? null };
+  return { best: Number(row?.solo_best ?? 0), runs: Number(row?.runs ?? 0), belt: row?.belt_step ?? null, isGuest: row?.is_guest === true };
 }
 
 /** 띠 칸(세션 · 사람 카드) — 열이 없으면(0041 전) null */

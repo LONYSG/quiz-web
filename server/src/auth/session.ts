@@ -47,6 +47,12 @@ export interface SessionInfo {
   mustChangePassword: boolean;
   /** ★ R109 (D-369) — 베타(지인) 자리에 들어갈 수 있는 계정(accounts.is_friend · 0039) */
   isFriend: boolean;
+  /** ★★★ R162 — 손님(가입 전 · 아이디 없음 · 0051) */
+  isGuest: boolean;
+  /** ★★★ R162 — 손님 프로필 색(--p0~p9 · 같은 이름 손님끼리 다름) · 회원 null */
+  guestColor: number | null;
+  /** ★★★ R162 — 쿠키 만료(손님은 올 때마다 30일로 늘린다 — /api/auth/me 가 쿠키를 다시 굽는다) */
+  expiresAt: Date;
 }
 
 interface SessionRow {
@@ -57,24 +63,32 @@ interface SessionRow {
   avatar_v: string | null;
   must_change_password: boolean;
   is_friend: boolean;
+  is_guest: boolean;
+  guest_color: number | null;
+  seen_old: boolean;
 }
+
+/** ★★★ R162 — 마지막으로 온 때(accounts.last_seen_at)를 이보다 자주 쓰지 않는다 · 손님 세션 만료도 이 간격으로 늘린다 */
+export const SEEN_WRITE_MS = 60 * 60_000;
 
 /** 새 세션을 만들고 쿠키를 굽는다. */
 export async function createSession(
   res: Response,
   accountId: string,
   userAgent: string | undefined,
-): Promise<void> {
+): Promise<string> {
   const token = randomBytes(32).toString('base64url');
   const expiresAt = new Date(Date.now() + RULES.SESSION_TTL_MS);
 
-  await query(
+  const r = await query<{ id: string }>(
     `INSERT INTO sessions (account_id, token_hash, expires_at, user_agent)
-     VALUES ($1, $2, $3, $4)`,
+     VALUES ($1, $2, $3, $4) RETURNING id::text`,
     [accountId, hashToken(token), expiresAt, userAgent?.slice(0, 300) ?? null],
   );
 
   setSessionCookie(res, token, expiresAt);
+  // ★★★ R162 — 새 세션 id(손님 → 회원 가입 때 붙은 소켓을 새 세션으로 옮긴다)
+  return r.rows[0]!.id;
 }
 
 /**
@@ -150,25 +164,28 @@ export async function resolveSession(token: string | null): Promise<SessionInfo 
   if (!token) return null;
 
   const result = await query<SessionRow>(
-    `SELECT s.id, s.account_id, s.expires_at, a.nickname, a.must_change_password, a.is_friend,
+    `SELECT s.id, s.account_id, s.expires_at, a.nickname, a.must_change_password, a.is_friend, a.is_guest, a.guest_color,
+            a.last_seen_at < now() - make_interval(secs => $2) AS seen_old,
             (extract(epoch from av.updated_at) * 1000)::bigint::text AS avatar_v
        FROM sessions s
        JOIN accounts a ON a.id = s.account_id
        LEFT JOIN account_avatars av ON av.account_id = a.id
-      WHERE s.token_hash = $1 AND s.expires_at > now()`,
-    [hashToken(token)],
+      WHERE s.token_hash = $1 AND s.expires_at > now() AND a.guest_swept_at IS NULL`,
+    [hashToken(token), SEEN_WRITE_MS / 1000],
   );
   const row = result.rows[0];
   if (!row) return null;
 
+  // ★★★ R162 — 손님은 "올 때마다 30일"(30일 안 오면 지우기와 짝) — 쓰기는 한 시간에 한 번만 · 회원은 옛 규칙(15일 미만일 때만)
   const remaining = row.expires_at.getTime() - Date.now();
-  if (remaining < RULES.SESSION_SLIDING_THRESHOLD_MS) {
-    const nextExpiry = new Date(Date.now() + RULES.SESSION_TTL_MS);
-    await query(`UPDATE sessions SET expires_at = $2, last_seen_at = now() WHERE id = $1`, [
-      row.id,
-      nextExpiry,
-    ]);
+  const slideAt = row.is_guest ? RULES.SESSION_TTL_MS - SEEN_WRITE_MS : RULES.SESSION_SLIDING_THRESHOLD_MS;
+  let expiresAt = row.expires_at;
+  if (remaining < slideAt) {
+    expiresAt = new Date(Date.now() + RULES.SESSION_TTL_MS);
+    await query(`UPDATE sessions SET expires_at = $2, last_seen_at = now() WHERE id = $1`, [row.id, expiresAt]);
   }
+  // ★★★ R162 — 마지막으로 온 때(한 시간에 한 번) — 손님 지우기 기준 · 회원도 같이 적는다(관리 페이지 "마지막 온 때")
+  if (row.seen_old) await query(`UPDATE accounts SET last_seen_at = now() WHERE id = $1`, [row.account_id]);
 
   return {
     sessionId: row.id,
@@ -177,7 +194,15 @@ export async function resolveSession(token: string | null): Promise<SessionInfo 
     avatarV: row.avatar_v === null ? null : Number(row.avatar_v),
     mustChangePassword: row.must_change_password === true,
     isFriend: row.is_friend === true,
+    isGuest: row.is_guest === true,
+    guestColor: row.is_guest === true ? row.guest_color ?? 0 : null,
+    expiresAt,
   };
+}
+
+/** ★★★ R162 — 쿠키를 세션 만료에 맞춰 다시 굽는다(손님 "올 때마다 30일" — 화면이 처음 열 때 /api/auth/me) */
+export function refreshSessionCookie(res: Response, token: string, expiresAt: Date): void {
+  setSessionCookie(res, token, expiresAt);
 }
 
 export async function destroySession(token: string | null): Promise<void> {

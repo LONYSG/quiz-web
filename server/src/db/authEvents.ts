@@ -10,7 +10,7 @@ import { clientIp } from '../security/http.js';
 import { logError, logLine } from '../log.js';
 import { query } from './pool.js';
 
-export type AuthEventKind = 'signup' | 'login' | 'login_fail' | 'logout' | 'locked' | 'password_change';
+export type AuthEventKind = 'signup' | 'login' | 'login_fail' | 'logout' | 'locked' | 'password_change' | 'guest' | 'guest_signup';
 
 export const AUTH_EVENT_KEEP_DAYS = 180;
 const PRUNE_EVERY_MS = 24 * 60 * 60_000;
@@ -27,7 +27,9 @@ export async function recordAuthEvent(req: Request, kind: AuthEventKind, input: 
   const ip = clientIp(req).ip.slice(0, 64);
   const ua = req.headers['user-agent']?.slice(0, 300) ?? null;
   const loginId = kind === 'login_fail' || kind === 'locked' ? (input.loginId ?? '').slice(0, 40) || null : null;
-  logLine('auth', KIND_TEXT[kind], { account: input.accountId ?? null, id: loginId, ip, ...(input.note ? { note: input.note } : {}) });
+  // ★★★ R162 — 손님 줄은 서버 출력에 IP 를 남기지 않는다(표에는 다른 줄처럼 180일 · 관리 페이지 숫자용)
+  const guestKind = kind === 'guest' || kind === 'guest_signup';
+  logLine('auth', KIND_TEXT[kind], { account: input.accountId ?? null, id: loginId, ...(guestKind ? {} : { ip }), ...(input.note ? { note: input.note } : {}) });
   try {
     await query(`INSERT INTO auth_events (kind, account_id, login_id, ip, user_agent) VALUES ($1, $2, $3, $4, $5)`, [
       kind,
@@ -48,6 +50,8 @@ const KIND_TEXT: Record<AuthEventKind, string> = {
   logout: '로그아웃',
   locked: '잠김',
   password_change: '비밀번호 바꿈',
+  guest: '손님 시작',
+  guest_signup: '손님 가입',
 };
 
 /** 180일 지난 줄 지우기 — 지운 수 */

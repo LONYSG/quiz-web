@@ -38,7 +38,7 @@ import {
   type Team,
   isDrawHintKind,
   type DrawHintKind,
-  TEAM_SOLO_END, teamActive } from '@quiz/shared';
+  TEAM_SOLO_END, teamActive, GUEST_REROLL_TEXT } from '@quiz/shared';
 import { closeRoom, findRoom, insertRoom, openRoomsHostedBy, updateRoomHost } from '../db/rooms.js';
 import { insertMidgamePlayer, recordExperiences } from '../db/gameQuestions.js';
 import { loadExperienced } from '../db/questionPool.js';
@@ -98,6 +98,7 @@ import { setBelt } from '../solo/belts.js';
 import { readBeltSteps } from '../solo/db.js';
 import { applyCreateExtras, bannedTextMessage, checkRoomPassword, lockMessage, needsPassword, onModeChanged, parseCreateExtras, registerGongbangHandlers, startDirectory, type CreateExtras } from '../gongbang/index.js';
 import { roomCreateLimited } from '../security/socket.js';
+import { clientIp } from '../security/http.js';
 import { initFriends, onAccountOffline, onAccountOnline, registerFriendHandlers } from '../social/friends.js';
 
 /** ★ R043 — 방을 만드는 중인 계정 (연타 무시) */
@@ -122,6 +123,7 @@ import {
 } from './guard.js';
 import { logErr } from '../log.js';
 import { startSessionCheck } from '../security/sessionCheck.js';
+import { startGuestSweep } from '../auth/guest.js';
 import { bindAccountActive, cancelForget, scheduleForget } from '../accountCache.js';
 
 const BOOTED_AT = Date.now();
@@ -182,6 +184,8 @@ export function registerSocketHandlers(io: Server): void {
   startDirectory();
   // ★★ R136 B-1 — 세션이 사라진 소켓 끊기(관리자 초기화 · 만료) — 붙은 로그인 소켓이 있을 때만 몇 초마다 한 질의
   startSessionCheck(io);
+  // ★★★ R162 — 30일 안 온 손님 지우기(하루 한 번 · 지금 소켓 · 방 · 혼자 하기 중인 계정은 건너뜀)
+  startGuestSweep((id) => socketByAccount.has(id) || Boolean(getRoomOfAccount(id)) || soloRunning(id));
   // ★★ R136 B-8 — 계정별 메모리 캐시는 끊긴 뒤(30분 · 방에도 없을 때) 지운다 — "지금 쓰는 계정" = 소켓이 붙었거나 방에 있음
   bindAccountActive((id) => socketByAccount.has(id) || Boolean(getRoomOfAccount(id)));
 
@@ -206,6 +210,10 @@ export function registerSocketHandlers(io: Server): void {
           sessionId: session.sessionId,
           avatarV: session.avatarV,
           mustChangePassword: session.mustChangePassword,
+          // ★★★ R162 — 손님(막을 것은 guard memberOnly) · 손님 색 · IP(손님 방 차단 — 기록에 안 남김)
+          isGuest: session.isGuest,
+          guestColor: session.guestColor,
+          ip: clientIp(socket.request).ip,
         };
         // ★★★ R118 (docs/24 5-4) — 띠 칸을 세션과 같은 길로(닉네임 · 사진처럼 로그인 때 한 번 · 솔로가 끝나 오르면 엔진이 고친다)
         if (config.belt) setBelt(session.accountId, (await readBeltSteps([session.accountId])).get(session.accountId) ?? null);
@@ -380,6 +388,8 @@ function registerRoomHandlers(socket: Socket): void {
         const extras = parseCreateExtras(obj);
         return extras ? { title, extras } : null;
       },
+      // ★★★ R162 — 손님은 방을 못 만든다(있는 방 들어가기는 됨) → 화면이 가입 안내 창
+      memberOnly: 'room',
     },
     async ({ socket: s, session, payload }) => {
       // ★★ R043 — 만들기 연타: 처리 중인 요청이 있으면 조용히 무시한다 (옛: 두 번째가 DB 제약에 걸려 "이미 만든 방" 오류가 떴다)
@@ -1241,6 +1251,8 @@ function registerRoomHandlers(socket: Socket): void {
     const cost = rerollCostNow(room, session.accountId);
     if (cost === null) return drawReply(s, drawReroll(room, session.accountId));
     if (cost === 0) return drawReply(s, drawReroll(room, session.accountId));
+    // ★★★ R162 — 손님은 첫 번(무료)만 · 판 도중이라 가입 권유 창 없이 한 줄만(spendPoints 도 다시 막는다)
+    if (session.isGuest) return sayError(s, 'BAD_REQUEST', GUEST_REROLL_TEXT);
     const ticket = rerollTicket(room);
     const paid = await spendPoints(session.accountId, cost, 'draw-reroll', ticket, () => rerollTicket(room) === ticket && rerollCostNow(room, session.accountId) === cost);
     if (!paid.ok) {
@@ -1655,11 +1667,16 @@ function attachToRoom(
     sendError(socket, 'ROOM_NOT_FOUND');
     return false;
   }
+  // ★★★ R162 — 이 방에서 차단된 손님의 IP 로 새 손님이 오면 막는다(쿠키를 지우고 다시 오는 길 · 모든 들어오는 길 — 목록 · 코드 · 빠른 입장 · 초대)
+  if (reason === 'join' && session.isGuest && session.ip && room.bannedGuestIps?.has(session.ip) && !room.players.has(session.accountId)) {
+    sayError(socket, 'BANNED', '이 방에서 차단되어 들어갈 수 없습니다.');
+    return false;
+  }
 
   // ★ R046 — "접속 끊김" 이 보이던 사람이 돌아왔나 (5초 표시 유예를 넘겼다) → 채팅에 "다시 들어왔습니다"
   const before = room.players.get(session.accountId);
   const wasShownAway = Boolean(before && !before.connected && before.disconnectedAt !== null && Date.now() - before.disconnectedAt >= RULES.DISCONNECT_DISPLAY_GRACE_MS);
-  const added = addPlayer(room, session.accountId, session.nickname, socket.id, session.avatarV);
+  const added = addPlayer(room, session.accountId, session.nickname, socket.id, session.avatarV, { isGuest: session.isGuest === true, guestColor: session.guestColor ?? null, ip: session.ip });
   if (!added.ok) {
     // ★ R116 — 공방 방은 정원을 알린다(옛 글 "(최대 10명)" 은 공방 방에서 틀린 말이다)
     if (room.maxPlayers !== undefined) sendError(socket, 'ROOM_FULL', null, `방이 가득 찼어요. (정원 ${room.maxPlayers}명)`);
@@ -1768,7 +1785,11 @@ export function ejectPlayer(room: Room, accountId: string, reason: EjectReason):
   // ★ 점수 되살림은 **타의(끊김)로 빠진 사람이 같은 게임에 돌아올 때만** (건우 확정). 그 밖에는 지운다(0점부터)
   if (reason === 'timeout' && inGame && room.game) room.departedScores.set(accountId, { gameId: room.game.gameId, score: target.score, team: target.team });
   else room.departedScores.delete(accountId);
-  if (reason === 'ban') room.bannedAccountIds.add(accountId);
+  if (reason === 'ban') {
+    room.bannedAccountIds.add(accountId);
+    // ★★★ R162 — 손님이면 IP 도(쿠키를 지우고 새 손님으로 다시 오는 길) · 회원은 계정만(지금 그대로)
+    if (target.isGuest && target.guestIp) (room.bannedGuestIps ??= new Set()).add(target.guestIp);
+  }
 
   // 당사자 화면 — 아직 붙어 있으면 방에서 떼고 알린다
   if (target.socketId) {

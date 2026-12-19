@@ -196,10 +196,11 @@ export function activeCount(room: Room): number {
   return n;
 }
 
-/** 색상 배정. 아직 쓰이지 않은 가장 작은 인덱스를 준다 */
-export function pickColorIndex(room: Room): number {
+/** 색상 배정. 아직 쓰이지 않은 가장 작은 인덱스를 준다 · ★★★ R162 — 손님은 자기 프로필 색이 비어 있으면 그 색(같은 이름 손님끼리 다른 색) */
+export function pickColorIndex(room: Room, prefer: number | null = null): number {
   const used = new Set<number>();
   for (const player of room.players.values()) used.add(player.colorIndex);
+  if (prefer !== null && prefer >= 0 && prefer < RULES.MAX_PLAYERS && !used.has(prefer)) return prefer;
   for (let i = 0; i < RULES.MAX_PLAYERS; i += 1) if (!used.has(i)) return i;
   return 0;
 }
@@ -221,9 +222,16 @@ export function addPlayer(
   nickname: string,
   socketId: string,
   avatarV: number | null = null,
+  guest: { isGuest: boolean; guestColor: number | null; ip?: string } | null = null,
 ): AddPlayerResult {
   const existing = room.players.get(accountId);
   if (existing) {
+    // ★★★ R162 — 방 안에서 가입했으면 손님 표시가 풀린다(다시 붙을 때 세션 값으로)
+    if (guest) {
+      existing.isGuest = guest.isGuest;
+      existing.guestColor = guest.guestColor;
+      existing.guestIp = guest.isGuest ? guest.ip : undefined;
+    }
     existing.connected = true;
     existing.socketId = socketId;
     existing.disconnectedAt = null;
@@ -245,7 +253,10 @@ export function addPlayer(
   const player: Player = {
     accountId,
     nickname,
-    colorIndex: pickColorIndex(room),
+    colorIndex: pickColorIndex(room, guest?.isGuest ? guest.guestColor : null),
+    isGuest: guest?.isGuest === true,
+    guestColor: guest?.isGuest ? guest.guestColor : null,
+    guestIp: guest?.isGuest ? guest.ip : undefined,
     joinOrder: room.nextJoinOrder++,
     connected: true,
     socketId,
@@ -299,11 +310,18 @@ export function removePlayer(room: Room, accountId: string): Player | null {
  * 없으면 null.
  */
 export function nextHostCandidate(room: Room, excludeAccountId: string): Player | null {
+  // ★★★ R162 — 회원에게 먼저(가장 먼저 들어온 회원) · 회원이 없으면 가장 먼저 들어온 손님(방이 죽지 않게)
   let best: Player | null = null;
   for (const player of room.players.values()) {
     if (!player.connected) continue;
     if (player.accountId === excludeAccountId) continue;
-    if (!best || player.joinOrder < best.joinOrder) best = player;
+    if (!best) {
+      best = player;
+      continue;
+    }
+    const a = player.isGuest ? 1 : 0;
+    const b = best.isGuest ? 1 : 0;
+    if (a < b || (a === b && player.joinOrder < best.joinOrder)) best = player;
   }
   return best;
 }

@@ -5,7 +5,7 @@
 // =============================================================================
 
 import { safeRouter } from './safe.js';
-import { beltNextNeed, type SoloMeView } from '@quiz/shared';
+import { beltNextNeed, nextBeltStep, type SoloMeView } from '@quiz/shared';
 import { config } from '../config.js';
 import { readSessionToken, resolveSession } from '../auth/session.js';
 import { readBeltCard, readSoloMe } from '../solo/db.js';
@@ -26,6 +26,8 @@ soloRouter.get('/me', async (req, res, next) => {
       // ★★★ R128 D — 해설 때 멈춘 판(메모리 · DB) — 혼자 하기에 들어오면 이어 할지 묻는다
       paused: config.solo ? await soloPausedExists(session.accountId) : false,
       ...(config.belt ? { belt: me.belt, next: beltNextNeed(me.belt, me.best) } : {}),
+      // ★★★ R162 — 손님: 가입하면 받을 띠(본인 화면에만 · 판을 한 번도 안 했으면 null)
+      ...(config.belt && me.isGuest ? { guestBelt: me.runs > 0 ? nextBeltStep(null, me.best) : null } : {}),
     };
     res.setHeader('Cache-Control', 'no-store');
     res.json({ ok: true, ...view });

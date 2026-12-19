@@ -23,6 +23,8 @@ import {
   removeRelation,
   requestFriend,
 } from '../db/friends.js';
+import { isGuestAccount } from '../db/accounts.js';
+import { GUEST_NO_FRIEND } from '@quiz/shared';
 import { allRooms, getRoom, getRoomOfAccount } from '../rooms/registry.js';
 import { emitToSocket } from '../rooms/emit.js';
 import { on, parseObject, parseString } from '../socket/guard.js';
@@ -183,6 +185,7 @@ export function registerFriendHandlers(socket: Socket): void {
         const accountId = obj.accountId === undefined || obj.accountId === null ? null : parseDbId(obj.accountId);
         return loginId || accountId ? { loginId, accountId } : null;
       },
+      memberOnly: 'friend', // ★★★ R162 — 손님은 친구 신청을 못 보낸다
     },
     async ({ socket: s, session, payload }) => {
       // ★ R044 A-1 — 단계별 시간. 300ms 를 넘으면 서버 로그에 남긴다 (로컬 실측은 약 8ms — 느린 환경에서 어디가 걸리는지 보려고)
@@ -198,6 +201,8 @@ export function registerFriendHandlers(socket: Socket): void {
       const tFind = performance.now();
       if (!target) return result(s, 'request', false, '그 아이디를 찾을 수 없어요.');
       if (target === session.accountId) return result(s, 'request', false, '자기 자신에게는 신청할 수 없어요.');
+      // ★★★ R162 — 손님에게는 보낼 수 없다(손님은 친구 목록에 안 뜬다)
+      if (await isGuestAccount(target)) return result(s, 'request', false, GUEST_NO_FRIEND);
       const r = await requestFriend(session.accountId, target);
       const tSave = performance.now();
       if (tSave - t0 > 300) {
@@ -211,7 +216,7 @@ export function registerFriendHandlers(socket: Socket): void {
     },
   );
 
-  on<{ accountId: string; accept: boolean }>(socket, 'friends.respond', { parse: parseAccount }, async ({ socket: s, session, payload }) => {
+  on<{ accountId: string; accept: boolean }>(socket, 'friends.respond', { parse: parseAccount, memberOnly: 'friend' }, async ({ socket: s, session, payload }) => {
     if (payload.accept) {
       const ok = await acceptFriend(session.accountId, payload.accountId);
       if (!ok) return result(s, 'respond', false, '이미 처리된 신청이에요.');
@@ -237,7 +242,7 @@ export function registerFriendHandlers(socket: Socket): void {
   }
 
   // ── ★★ 초대 — 내 방으로. 친구 · 접속 중 · 아직 내 방에 없는 사람만 · 같은 사람에게 20초에 한 번
-  on<{ accountId: string; accept: boolean }>(socket, 'friends.invite', { parse: parseAccount }, async ({ socket: s, session, payload }) => {
+  on<{ accountId: string; accept: boolean }>(socket, 'friends.invite', { parse: parseAccount, memberOnly: 'invite' }, async ({ socket: s, session, payload }) => {
     const room = getRoomOfAccount(session.accountId);
     if (!room) return result(s, 'invite', false, '방 안에서만 초대할 수 있어요.');
     if (!(await areFriends(session.accountId, payload.accountId))) return result(s, 'invite', false, '친구만 초대할 수 있어요.');

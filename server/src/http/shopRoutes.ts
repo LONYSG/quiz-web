@@ -11,6 +11,7 @@
 // ★ 값: emoji_themes.price. 검사용 덮어쓰기 SHOP_PRICE_OVERRIDE(config.tuning) — 실제 서버에선 0.
 // =============================================================================
 
+import { GUEST_GATE } from '@quiz/shared';
 import { safeRouter } from './safe.js';
 import { randomInt } from 'node:crypto';
 import { readSessionToken, resolveSession } from '../auth/session.js';
@@ -64,7 +65,13 @@ shopRouter.post('/draw', async (req, res) => {
   try {
     await client.query('BEGIN');
     // ★ 같은 계정의 동시 뽑기를 직렬로 — 계정 행 잠금
-    await client.query(`SELECT id FROM accounts WHERE id = $1 FOR UPDATE`, [session.accountId]);
+    const acc = await client.query<{ is_guest: boolean }>(`SELECT is_guest FROM accounts WHERE id = $1 FOR UPDATE`, [session.accountId]);
+    // ★★★ R162 — 손님은 뽑기를 못 한다(포인트를 쓰는 일 · 잠근 줄에서 다시 본다)
+    if (acc.rows[0]?.is_guest !== false) {
+      await client.query('ROLLBACK');
+      res.status(403).json({ ok: false, code: 'GUEST', what: 'shop', message: GUEST_GATE.shop });
+      return;
+    }
     // ★ R050 — 포인트 식은 db/points.ts 한 곳 (맞힌 문제 + 미니게임 보상 − 쓴 것)
     const bal = await client.query<PointsRow>(POINTS_SQL, [session.accountId]);
     const balance = pointsFromRow(bal.rows[0]).balance;

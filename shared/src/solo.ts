@@ -402,6 +402,8 @@ export interface SoloEndView {
   /** ★★ R129 — "왕도는 있다"를 산 판이면 건너뛴 문제 수 · 값(끝 화면 "n문제 건너뜀") */
   royal?: { skipped: number; price: number } | null;
   wrongs: SoloWrongView[];
+  /** ★★★ R162 — 손님: 가입하면 받을 띠 칸(지금 기록으로 계산만 · 본인 화면에만 "가입하면 블루벨트 II") */
+  guestBelt?: number | null;
 }
 
 /** 시작 화면 · 로비가 읽는 내 기록(GET /api/solo/me) */
@@ -415,4 +417,6 @@ export interface SoloMeView {
   running: boolean;
   /** ★★★ R128 D — 해설 때 멈춘 판이 있으면 true(서버를 다시 켜도 남는다 — 혼자 하기에 들어오면 이어 할지 묻는다) */
   paused?: boolean;
+  /** ★★★ R162 — 손님: 가입하면 받을 띠 칸(판을 한 번도 안 했으면 null) */
+  guestBelt?: number | null;
 }

@@ -17,7 +17,7 @@
 // =============================================================================
 
 import type { Socket } from 'socket.io';
-import type { RoomState } from '@quiz/shared';
+import { GUEST_GATE, type GuestGate, type RoomState } from '@quiz/shared';
 import { nextSeq } from '../seq.js';
 import { getRoom } from '../rooms/registry.js';
 import type { Player, Room } from '../rooms/types.js';
@@ -31,6 +31,10 @@ export interface SocketSession {
   avatarV: number | null;
   /** ★ R043 — 관리자가 초기화한 계정 */
   mustChangePassword?: boolean;
+  /** ★★★ R162 — 손님 · 손님 프로필 색 · 접속 IP(손님 방 차단용 — 기록에는 안 남김) */
+  isGuest?: boolean;
+  guestColor?: number | null;
+  ip?: string;
 }
 
 /** socket.data 에 담기는 것 */
@@ -62,6 +66,8 @@ export type ErrorCode =
   | 'ROOM_LOCKED'
   | 'WRONG_PASSWORD'
   | 'PASSWORD_LOCKED'
+  // ★★★ R162 — 손님은 못 하는 일(detail.what = GUEST_GATE 키 — 화면이 가입 안내 창)
+  | 'GUEST'
   | 'INTERNAL';
 
 const ERROR_MESSAGES: Record<ErrorCode, string> = {
@@ -89,6 +95,7 @@ const ERROR_MESSAGES: Record<ErrorCode, string> = {
   ROOM_LOCKED: '잠긴 방이에요 — 비밀번호 4자리를 넣어 주세요.',
   WRONG_PASSWORD: '비밀번호가 틀렸어요.',
   PASSWORD_LOCKED: '비밀번호를 너무 많이 틀렸어요. 잠시 뒤 다시 해 주세요.',
+  GUEST: '가입하면 할 수 있어요.',
   INTERNAL: '서버에서 문제가 발생했습니다.',
 };
 
@@ -134,6 +141,15 @@ export interface GuardOptions<P> {
   allowedStates?: readonly RoomState[];
   /** 페이로드 스키마 검증. 통과하면 파싱된 값을, 실패하면 null 을 반환한다 */
   parse?: (raw: unknown) => P | null;
+  /** ★★★ R162 — 회원만(손님이면 GUEST + 막힌 것 — 화면이 가입 안내 창) */
+  memberOnly?: GuestGate;
+}
+
+/** ★★★ R162 — 손님이면 거절하고 true(부르는 쪽은 바로 끝낸다) */
+export function refuseGuest(socket: Socket, session: SocketSession, what: GuestGate): boolean {
+  if (!session.isGuest) return false;
+  sendError(socket, 'GUEST', what, GUEST_GATE[what]);
+  return true;
 }
 
 type Handler<P> = (ctx: Ctx<P>) => void | Promise<void>;
@@ -162,6 +178,7 @@ export function on<P = unknown>(
       sendError(socket, 'PASSWORD_CHANGE_REQUIRED');
       return;
     }
+    if (options.memberOnly && refuseGuest(socket, session, options.memberOnly)) return;
     const payload = parsePayload(socket, event, options, raw);
     if (payload === undefined) return;
 
@@ -195,6 +212,7 @@ export function onRoom<P = unknown>(
       sendError(socket, 'PASSWORD_CHANGE_REQUIRED');
       return;
     }
+    if (options.memberOnly && refuseGuest(socket, session, options.memberOnly)) return;
 
     // 2. 방 소속
     const room = data.roomId ? getRoom(data.roomId) : undefined;

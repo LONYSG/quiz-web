@@ -10,6 +10,7 @@
 // ★ 바꾸면 방 안 사람들에게 바로 알린다(참여자 목록에 사진 버전이 실린다).
 // =============================================================================
 
+import { refuseGuestHttp } from '../auth/guest.js';
 import express from 'express';
 import { safeRouter } from './safe.js';
 import { avatarUploads } from '../security/http.js';
@@ -108,6 +109,7 @@ avatarRouter.put('/', raw, async (req, res) => {
     res.status(401).json({ ok: false });
     return;
   }
+  if (refuseGuestHttp(res, session, 'avatar')) return; // ★★★ R162 — 손님은 사진을 못 올린다
   // ★★ R131 B-6 — 사진 올리기 계정당 분당 5번(SEC_AVATAR_PER_MINUTE)
   if (!avatarUploads.hit(session.accountId)) {
     res.status(429).json({ ok: false, message: '사진을 너무 자주 바꿨어요. 잠시 뒤 다시 해 주세요.' });
@@ -151,6 +153,7 @@ avatarRouter.delete('/', async (req, res) => {
     res.status(401).json({ ok: false });
     return;
   }
+  if (refuseGuestHttp(res, session, 'avatar')) return; // ★★★ R162 — 손님은 사진을 못 올린다
   const room = getRoomOfAccount(session.accountId);
   if (room && room.state !== 'LOBBY') {
     res.status(409).json({ ok: false, message: '게임 중에는 사진을 바꿀 수 없습니다.' });

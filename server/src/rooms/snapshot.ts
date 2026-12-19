@@ -48,6 +48,8 @@ export interface PlayerView {
   team: import('@quiz/shared').Team | null;
   /** ★★★ R118 (docs/24 5-4) — 띠 칸 0~24 · null = 띠 없음. 스위치 BELT 가 꺼져 있으면 칸 자체가 없다 */
   belt?: number | null;
+  /** ★★★ R162 — 손님(띠 자리에 "손님" 딱지 · 띠 · 사진 · 업적 자리는 비움) — 회원이면 칸이 없다 */
+  guest?: true;
 }
 
 export interface RoomSnapshot {
@@ -239,7 +241,8 @@ export function toPlayerView(room: Room, player: Player, now = Date.now()): Play
     avatarV: player.avatarV,
     device: deviceOf(player.accountId),
     team: teamActive(room.settings) ? player.team : null,
-    ...(config.belt ? { belt: beltOf(player.accountId) } : {}),
+    ...(config.belt ? { belt: player.isGuest ? null : beltOf(player.accountId) } : {}),
+    ...(player.isGuest ? { guest: true as const } : {}),
   };
 }
 

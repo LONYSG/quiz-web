@@ -119,11 +119,20 @@ export function disconnectOtherSessionSocket(accountId: string, keepSessionId: s
   return true;
 }
 
-export function patchAccountSession(accountId: string, patch: { nickname?: string; avatarV?: number | null }): void {
+export function patchAccountSession(
+  accountId: string,
+  patch: { nickname?: string; avatarV?: number | null; sessionId?: string; isGuest?: boolean; guestColor?: number | null },
+): void {
   const sid = socketOfAccount(accountId);
   if (!sid || !io) return;
-  const data = io.sockets.sockets.get(sid)?.data as { session?: { nickname: string; avatarV?: number | null } } | undefined;
+  const data = io.sockets.sockets.get(sid)?.data as
+    | { session?: { nickname: string; avatarV?: number | null; sessionId?: string; isGuest?: boolean; guestColor?: number | null } }
+    | undefined;
   if (!data?.session) return;
   if (patch.nickname !== undefined) data.session.nickname = patch.nickname;
   if (patch.avatarV !== undefined) data.session.avatarV = patch.avatarV;
+  // ★★★ R162 — 손님이 가입하면 세션을 새로 돌린다(세션 고정 막기) — 붙은 소켓은 끊지 않고 새 세션 id 로 옮긴다(방 안 가입 · 세션 다시 확인이 옛 id 로 끊지 않게)
+  if (patch.sessionId !== undefined) data.session.sessionId = patch.sessionId;
+  if (patch.isGuest !== undefined) data.session.isGuest = patch.isGuest;
+  if (patch.guestColor !== undefined) data.session.guestColor = patch.guestColor;
 }

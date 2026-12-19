@@ -49,6 +49,11 @@ export interface Player {
    * ★★★ R079 (D-335) — 팀전 팀. 팀전을 켜는 순간 joinOrder 번갈아 자동 · 새 입장은 적은 팀.
    *   팀전을 끄면 값은 남되 화면에는 안 보낸다(snapshot 이 teamMode 일 때만 보냄 · 다시 켜면 다시 자동).
    */
+  /** ★★★ R162 — 손님(가입 전) · 손님 프로필 색(같은 이름 손님끼리 다름 — 방 색 고를 때 먼저) */
+  isGuest?: boolean;
+  guestColor?: number | null;
+  /** 손님일 때 접속 IP(이 방에서 차단되면 bannedGuestIps 에 — 기록에는 안 남김) */
+  guestIp?: string;
   team: import('@quiz/shared').Team | null;
 }
 
@@ -468,6 +473,8 @@ export interface Room {
   emptySince: number | null;
   /** ★ R041 — 이 방에서 차단한 계정. 방이 살아 있는 동안만 (방은 사람이 다 나가면 사라진다) */
   bannedAccountIds: Set<string>;
+  /** ★★★ R162 — 내보낸(차단) **손님**의 IP — 쿠키를 지우고 새 손님으로 다시 오는 것을 막는다(회원 차단은 계정만 · 지금 그대로) */
+  bannedGuestIps?: Set<string>;
   /**
    * ★★ R046 — 끊겨서(타의) 빠진 사람의 그 게임 점수. 같은 게임에 다시 들어오면 되살린다 (건우 확정).
    *   ★ 자의(나가기 · 옮기기)나 강퇴 · 차단으로 빠진 사람은 지운다(0점부터). 게임이 끝나 로비로 가면 비운다.

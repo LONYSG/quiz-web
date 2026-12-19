@@ -13,7 +13,7 @@ import type { Socket } from 'socket.io';
 import { SOLO, isSoloItemKind, soloItemCounts, type SoloItemCounts, type SoloItemKind } from '@quiz/shared';
 import { config } from '../config.js';
 import { getRoomOfAccount } from '../rooms/registry.js';
-import { on, parseObject, sayError, type SocketData } from '../socket/guard.js';
+import { on, parseObject, sayError, sendError, type SocketData } from '../socket/guard.js';
 import { attachSoloOrPaused, isPauseWhy, soloAnswer, soloAway, soloGiveup, soloItem, soloNext, soloPause, soloQuit, soloResume, startSolo } from './engine.js';
 
 const OFF = '혼자 하기가 아직 열리지 않았어요.';
@@ -42,7 +42,8 @@ export function registerSoloHandlers(socket: Socket): void {
     }
     const fail = await startSolo(s, session.accountId, (s.data as SocketData).site ?? null, payload.items, arrivedAt, payload.royal);
     // ★ R123 — 사람 말이 제목(오류 코드는 화면에 안 보인다)
-    if (fail) sayError(s, fail.code === 'RATE' ? 'RATE_LIMITED' : fail.code === 'NO_QUESTIONS' ? 'NOT_ENOUGH_QUESTIONS' : 'INVALID_STATE', fail.message);
+    if (fail?.code === 'GUEST') sendError(s, 'GUEST', 'item', fail.message);
+    else if (fail) sayError(s, fail.code === 'RATE' ? 'RATE_LIMITED' : fail.code === 'NO_QUESTIONS' ? 'NOT_ENOUGH_QUESTIONS' : 'INVALID_STATE', fail.message);
     },
   );
 

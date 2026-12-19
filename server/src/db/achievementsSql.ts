@@ -154,6 +154,8 @@ SELECT jsonb_build_object(
 export const AWARD_SQL = `
 INSERT INTO achievements (account_id, key, earned_at, value, game_id, run_id, backfilled)
 SELECT account_id, key, earned_at, value, game_id, run_id, $2::boolean FROM (${ACHIEVEMENTS_SQL}) a
+-- ★★★ R162 — 손님은 업적을 쌓지 않는다(가입 뒤 판부터 — 가입하면 다음 판정 때 그때까지의 기록으로 따진다)
+WHERE NOT EXISTS (SELECT 1 FROM accounts g WHERE g.id = a.account_id AND g.is_guest)
 ON CONFLICT (account_id, key) DO NOTHING
 RETURNING account_id::text, key
 `;

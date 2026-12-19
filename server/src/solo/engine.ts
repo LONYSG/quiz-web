@@ -46,6 +46,8 @@ import {
   type SoloWrongView,
   hintTags,
   type HintTags,
+  GUEST_GATE,
+  nextBeltStep,
 } from '@quiz/shared';
 import { config } from '../config.js';
 import { loadSoloPool, type PoolQuestion } from '../db/questionPool.js';
@@ -194,7 +196,7 @@ function questionView(run: SoloRun, c: SoloQ): SoloQuestionView {
 // 시작 · 이어받기
 // ─────────────────────────────────────────────────────────────────────────────
 
-export type StartFail = { code: 'BUSY' | 'RATE' | 'NO_QUESTIONS' | 'DB' | 'POINTS'; message: string };
+export type StartFail = { code: 'BUSY' | 'RATE' | 'NO_QUESTIONS' | 'DB' | 'POINTS' | 'GUEST'; message: string };
 
 /** ★★ R129 — 이 판에서 건너뛴 문제 수(왕도는 있다 · 없으면 0) */
 const skippedOf = (run: SoloRun) => Math.max(0, run.items.royal?.from ?? 0);
@@ -244,6 +246,8 @@ export async function startSolo(
     let spendId: string | null = null;
     if (cost > 0) {
       const paid = await spendPoints(accountId, cost, 'solo-item', null);
+      // ★★★ R162 — 손님은 아이템 · 왕도를 못 산다(포인트를 쓰는 일) → 화면이 가입 안내 창
+      if (!paid.ok && paid.reason === 'guest') return { code: 'GUEST', message: GUEST_GATE.item };
       if (!paid.ok) return { code: 'POINTS', message: paid.reason === 'insufficient' ? `포인트가 모자라요 (지금 ${paid.balance}P)` : '지금은 시작할 수 없어요. 잠시 뒤 다시 해 주세요.' };
       spendId = paid.spendId;
     }
@@ -887,6 +891,8 @@ async function endSolo(run: SoloRun, reason: SoloEndReason): Promise<void> {
       ...(royal ? { royal: { skipped: royal.from, price: royal.price } } : {}),
       wrongs: run.wrongs.slice(-SOLO.LIVES),
       ...(itemsRec ? { items: { bought: run.items.bought, used: run.items.used, spent: run.items.spent, refunded } } : {}),
+      // ★★★ R162 — 손님: 띠는 주지 않고 "가입하면 ○○벨트"(이번 판까지의 최고로 계산)
+      ...(config.belt && f.isGuest ? { guestBelt: nextBeltStep(null, f.best) } : {}),
     };
   } catch (err) {
     logErr('[solo] ★ 판 끝 기록 실패:', err);

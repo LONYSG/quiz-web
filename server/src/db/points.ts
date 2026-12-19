@@ -73,13 +73,18 @@ export async function spendPoints(
   reason: string,
   ref: string | null,
   stillOk: () => boolean = () => true,
-): Promise<{ ok: true; balance: number; spendId: string } | { ok: false; reason: 'insufficient' | 'stale' | 'error'; balance: number }> {
+): Promise<{ ok: true; balance: number; spendId: string } | { ok: false; reason: 'insufficient' | 'stale' | 'error' | 'guest'; balance: number }> {
   const client = await getPool().connect();
   try {
     await client.query('BEGIN');
-    await client.query(`SELECT id FROM accounts WHERE id = $1 FOR UPDATE`, [accountId]);
+    const acc = await client.query<{ is_guest: boolean }>(`SELECT is_guest FROM accounts WHERE id = $1 FOR UPDATE`, [accountId]);
     const bal = await client.query<PointsRow>(POINTS_SQL, [accountId]);
     const balance = pointsFromRow(bal.rows[0]).balance;
+    // ★★★ R162 — 손님은 한 푼도 못 쓴다(쌓이기만 · 가입하면 풀림) — 쓰는 길이 전부 여기(+ 뽑기 shopRoutes)를 지난다
+    if (acc.rows[0]?.is_guest !== false) {
+      await client.query('ROLLBACK');
+      return { ok: false, reason: 'guest', balance };
+    }
     if (balance < amount) {
       await client.query('ROLLBACK');
       return { ok: false, reason: 'insufficient', balance };
