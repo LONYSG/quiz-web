@@ -190,6 +190,7 @@ async function imeFlow(ctx) {
           continue;
         }
         const { P } = o;
+        if (process.env.R161_NO_FOCUS_EMU) await (await P.ctx.newCDPSession(P.pw)).send('Emulation.setFocusEmulationEnabled', { enabled: false }).catch(() => {});
         let stuck = 0, outside = 0, okN = 0, miss = 0;
         const samples = [];
         await front(P.osPid);
@@ -369,6 +370,13 @@ async function liarFlow(ctx) {
         let m = await note(R, role, '바로 투표 누름');
         T.push([role, '확인 창', m.confirm ? '뜸' : '★안 뜸', '', '', R.M.lv?.phase === v0.phase ? '단계 그대로' : '★단계 넘어감']);
         await shot(R.P, sdir(ROOT, 'liar'), `hostvote-ask-${role}`);
+        for (const [zn, w, h] of sizes(['fhd', 'qhd', 'uhd'])) {
+          await setSize(R.P, w, h);
+          const mm = JSON.parse(await R.P.evaluate("JSON.stringify((() => { const m = document.querySelector('.confirm-modal'); if (!m) return null; const r = m.getBoundingClientRect(); const t = m.querySelector('.confirm-title'); const bs = [...m.querySelectorAll('.confirm-actions > button')].map((b) => b.getBoundingClientRect()); const lines = t ? Math.round(t.getBoundingClientRect().height / parseFloat(getComputedStyle(t).lineHeight || '20')) : 0; return { w: Math.round(r.width), title: t?.innerText, titleLines: lines, over: bs.length === 2 ? Math.round(bs[0].right - bs[1].left) : null, root: parseFloat(getComputedStyle(document.documentElement).fontSize) }; })())"));
+          T.push([role, `확인 창 ${zn}`, mm ? `폭 ${mm.w} · 뿌리 ${mm.root}` : '★없음', mm ? `제목 ${mm.titleLines}줄` : '', '', mm ? `단추 사이 ${-mm.over}px` : '']);
+          await shot(R.P, sdir(ROOT, 'liar'), `hostvote-ask-${zn}`);
+        }
+        await setSize(R.P, 1280, 720);
         await R.P.click('취소');
         await sleep(400);
         m = await note(R, role, '취소');
@@ -699,6 +707,8 @@ async function awayFlow(ctx) {
   const rows = [['엔진', '경우', '횟수', '벗어남', '그 뒤 글 들어감', '비고']];
   const openSolo = async (eng) => {
     const s = await openScene(ctx, eng, 'pc', 'solo');
+    // ★ Playwright 는 페이지가 늘 초점을 가진 척한다(포커스 흉내) → 창 blur 가 페이지에 안 온다 — 진짜 창 초점으로(이 검사의 뜻)
+    await (await s.P.ctx.newCDPSession(s.P.pw)).send('Emulation.setFocusEmulationEnabled', { enabled: false }).catch(() => {});
     await front(s.P.osPid);
     await osClick(s.P, '[data-solo-input]', { dx: 20 });
     return s;

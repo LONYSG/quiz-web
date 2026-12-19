@@ -7,7 +7,7 @@
 //   ★ 정상일 때 한/영 키는 입력기가 먹어서 페이지에 keydown 이 오지 않는다(R161 재현 장치로 잰 것) — 페이지에 keydown 이 왔다 = 입력기가 꺼진 칸이다.
 //   같이 보내는 것: 직전 초점 이동 10개(무엇 → 무엇 · 누가: 누름 / 키 / 코드 / 창 blur · focus) · 단계 · 브라우저. 글 내용 · 닉네임은 보내지 않는다.
 //   한도: 이 브라우저에서 하루 3건(localStorage) · 서버도 계정당 하루 5건.
-// 기록 보는 법: 실 서버 `journalctl -u quizweb --since today | grep ime-suspect`(서버 출력 [client-error] 줄 · account · detail).
+// 기록 보는 법: 실 서버 `journalctl -u quizdojang --since today | grep ime-suspect`(서버 출력 [client-error] 줄 · account · detail).
 // =============================================================================
 
 import { isMobileUi } from './uiMode.js';

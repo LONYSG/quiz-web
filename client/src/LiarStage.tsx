@@ -86,7 +86,8 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
   const nameOf = (id: string | null) => pl(id)?.nickname ?? (id ? '나간 사람' : '');
   const colorOf = (id: string | null) => `var(--p${pl(id)?.colorIndex ?? 0})`;
   const me = view.participants.includes(myAccountId) ? myAccountId : null;
-  const step = stepOf(ph);
+  // ★★★ R161 3-2 — 결과 알림(verdict): 정체가 드러나면 "결과" · 살림은 아직 "변론" 칸(다음이 다시 토론)
+  const step = ph === 'verdict' && view.verdict?.kind === 'alive' ? 3 : stepOf(ph);
 
   // ── 알림(키워드 거부 · 늦은 표) — 카드 아래 한 줄(본인에게만)
   const [notice, setNotice] = useState<{ text: string; at: number } | null>(null);

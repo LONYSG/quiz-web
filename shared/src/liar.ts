@@ -105,7 +105,6 @@ export function liarStep(phase: LiarPhase): number {
       return 2;
     case 'defense':
     case 'final':
-    case 'verdict':
       return 3;
     default:
       return 4;

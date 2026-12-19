@@ -389,6 +389,10 @@ async function partMbot(ctx) {
         await sleep(350);
         const closed = !(await R.P.evaluate("!!document.querySelector('.menu-modal')"));
         if (!closed) fails.push('메뉴 안 닫힘');
+        // ★★★ R161 3-1 — 바로 투표는 묻는 창을 거친다 → [넘기기]를 누른다(창이 없으면 걸림)
+        if (!(await R.P.waitFor("!!document.querySelector('[data-kind=\"liar-host-vote\"]')", 3000))) fails.push('묻는 창 없음');
+        await R.P.pw.tap('[data-kind="liar-host-vote"] button.tone-calm', { timeout: 4000 }).catch(() => fails.push('[넘기기] 누르기 실패'));
+        await sleep(350);
         // 연타 흉내 — 곧장 다시 열어 본다(항목이 없어야)
         await openMenu(R.P);
         const M1 = JSON.parse(await R.P.evaluate(MENU_JS));

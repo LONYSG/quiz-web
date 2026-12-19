@@ -195,7 +195,10 @@ async function partBot(ctx) {
         if (!pre.btn) fails.push('단추 없음');
         // 연타(두 번 빠르게) — 진짜 누름
         await R.P.pw.click('[data-liar-host-vote]', { timeout: 4000 }).catch(() => fails.push('누르기 실패'));
-        await R.P.pw.click('[data-liar-host-vote]', { timeout: 600, force: true }).catch(() => {});
+        // ★★★ R161 3-1 — 바로 투표는 묻는 창을 거친다(옛 "연타 두 번"의 둘째 누름은 이제 창 바깥 = 취소라 뺐다) → 창 하나 · [넘기기] 연타(두 번) → 한 번만 넘어감
+        if (!(await R.P.waitFor("document.querySelectorAll('[data-kind=\"liar-host-vote\"]').length === 1", 3000))) fails.push('묻는 창 없음(또는 둘)');
+        await R.P.pw.click('[data-kind="liar-host-vote"] button.tone-calm', { timeout: 4000 }).catch(() => fails.push('[넘기기] 누르기 실패'));
+        await R.P.pw.click('[data-kind="liar-host-vote"] button.tone-calm', { timeout: 500, force: true }).catch(() => {});
         await sleep(1500);
         const post = JSON.parse(await R.P.evaluate(PAGE_JS));
         const v = R.M.lv;

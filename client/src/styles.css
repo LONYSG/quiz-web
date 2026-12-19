@@ -4436,7 +4436,7 @@ button.primary.tone-danger {
 }
 /* ★ ✕ 는 제목 위 줄(오른쪽 위) — 제목 옆을 비우지 않는다 (옛: 양옆 26px 를 비워 긴 닉네임 제목이 문장 중간에서 꺾였다) */
 .confirm-modal {
-  width: min(420px, calc(100vw - 32px));
+  width: min(26.25rem, calc(100vw - 32px)); /* ★★★ R161 3-4 쓸기 — 옛 420px: 큰 PC 에서 글(제목 1.15rem)만 커지고 창은 그대로(px 상자 + rem 속) → 글자와 같은 단위(뿌리 16px 에서 420 그대로) */
   padding-top: 38px;
 }
 /* 좁으면 닉네임 다음에서만 줄이 바뀐다 (닉네임 · "님을 …" 은 각자 한 덩어리) */
