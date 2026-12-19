@@ -15,12 +15,26 @@ export interface Account {
   avatarV?: number | null;
   /** ★ R043 — 관리자가 초기화한 계정 (새 비밀번호 화면만) */
   mustChangePassword?: boolean;
+  /** ★★★ R162 — 손님(가입 전 · 임시 이름) · 손님 프로필 색(--p0~p9) */
+  isGuest?: boolean;
+  guestColor?: number | null;
+}
+
+/** ★★★ R162 — 손님이 가입하면 받은 것(가입 응답) */
+export interface FromGuest {
+  carry: number;
+  gift: number;
+  belt: number | null;
+  beltPoints: number;
 }
 
 export interface ApiError {
   ok: false;
   field?: string;
   message?: string;
+  /** ★★★ R162 — 'GUEST' = 손님은 못 하는 일(what = 막힌 것 — 화면이 가입 안내 창) */
+  code?: string;
+  what?: string;
 }
 
 async function post<T>(pathname: string, body?: unknown): Promise<T> {
@@ -41,11 +55,18 @@ export async function signup(
   password: string,
   nickname: string,
 ): Promise<Account> {
-  const r = await post<{ ok: true; account: Account }>('/api/auth/signup', {
-    loginId,
-    password,
-    nickname,
-  });
+  return (await signupFull(loginId, password, nickname)).account;
+}
+
+/** ★★★ R162 — 가입(손님 접속이면 그 줄을 회원으로 — fromGuest 에 받은 것) */
+export async function signupFull(loginId: string, password: string, nickname: string): Promise<{ account: Account; fromGuest: FromGuest | null }> {
+  const r = await post<{ ok: true; account: Account; fromGuest?: FromGuest }>('/api/auth/signup', { loginId, password, nickname });
+  return { account: r.account, fromGuest: r.fromGuest ?? null };
+}
+
+/** ★★★ R162 — [바로 시작] 손님 계정(이미 접속이 있으면 그것) */
+export async function startGuest(): Promise<Account> {
+  const r = await post<{ ok: true; account: Account }>('/api/auth/guest');
   return r.account;
 }
 

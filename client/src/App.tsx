@@ -44,7 +44,10 @@ import Prefs from './Prefs.js';
 import RotateAsk from './RotateAsk.js';
 import { isLateSkipVote } from './lateVote.js';
 import Toast, { type ToastContent } from './Toast.js';
-import { errorMessage, fetchMe, logout, type Account } from './api.js';
+import { errorMessage, fetchMe, logout, startGuest, type Account, type FromGuest } from './api.js';
+import FirstScreen from './FirstScreen.js';
+import GuestHost from './GuestHost.js';
+import { setGuestMode, setPlaying } from './guest.js';
 import { forgetMine, warmMine } from './mine.js';
 import { useRoom } from './useRoom.js';
 import { useSocial } from './useSocial.js';
@@ -141,6 +144,12 @@ export default function App() {
   // ★★ R043 C — 친구 · 알림. 새 알림은 🔔 숫자로. **게임 중이 아닐 때만** 짧은 알림 한 줄을 띄운다 (게임 중에는 숫자만)
   const inGameRef = useRef(false);
   inGameRef.current = Boolean(room.snapshot && !['LOBBY', 'GAME_RESULT'].includes(room.snapshot.room.state));
+  // ★★★ R162 — 판 도중에는 가입 권유(안내 창 · 가입 창)를 띄우지 않는다 · 손님인가(막힌 단추 · 표시)
+  setPlaying(inGameRef.current);
+  setGuestMode(account?.isGuest === true);
+  // ★★★ R162 — 로그인 전 첫 화면 ⇄ 로그인 · 회원가입 화면 · 손님이 이미 있는 계정으로 로그인하러 감
+  const [authMode, setAuthMode] = useState<null | 'login' | 'signup'>(null);
+  const [guestLogin, setGuestLogin] = useState(false);
   // ★★ R044 A-4 (건우: "굳이 위에 알림 띄우지 말자. 어차피 메뉴 아이콘에 빨간 점이 들어온다") — 화면 위 알림 한 줄을 끈다.
   //   친구 신청은 친구 버튼 숫자 · ☰ 점으로만, 초대는 아래 초대 토스트(InviteToast)로. 되살리려면 아래 주석을 푼다 (D-214)
   const onNewNotice = useCallback((_n: { kind: string; fromNickname: string }) => {
@@ -445,6 +454,11 @@ export default function App() {
   const dismissToast = useCallback(() => setNotice(null), []);
 
   const doLogout = useCallback(async () => {
+    // ★★★ R162 — 손님의 "로그인"(☰ · ⚙ 의 같은 자리 · Prefs 가 미리 물음) = 이미 있는 계정으로 로그인하는 화면(로그인하면 서버가 손님 접속을 끊는다)
+    if (account?.isGuest) {
+      setGuestLogin(true);
+      return;
+    }
     loggingOut.current = true;
     try {
       await logout();
@@ -452,10 +466,30 @@ export default function App() {
       setNotice({ message: errorMessage(err) });
     }
     setAccount(null);
+    setAuthMode(null);
     forgetMine();
     // ★ R065 — 제보 메뉴 최근 목록은 로그아웃 때 비운다
     clearRecentTargets();
     window.history.replaceState(null, '', '/');
+  }, [account?.isGuest]);
+
+  // ★★★ R162 — [바로 시작] → 손님 계정(실패하면 글)
+  const goGuest = useCallback(async (): Promise<string | null> => {
+    try {
+      const a = await startGuest();
+      forgetMine();
+      await warmMine();
+      setAccount(a);
+      return null;
+    } catch (err) {
+      return errorMessage(err, '지금은 시작할 수 없어요. 잠시 뒤 다시 해 주세요.');
+    }
+  }, []);
+  // ★★★ R162 — 손님이 가입했다(같은 accountId · 이름 · 손님 표시 풀림) — 가입 선물 창은 GrantToast 가 다시 받는다(key)
+  const onGuestSignedUp = useCallback((a: Account, _f: FromGuest | null) => {
+    forgetMine();
+    void warmMine();
+    setAccount((prev) => (prev ? { ...prev, ...a, isGuest: false, guestColor: null } : a));
   }, []);
 
   // ★★ R033 — 서버 시각 오프셋 **표시**를 뺐다 (건우: "굳이 표기할 필요 없지 않나").
@@ -526,11 +560,52 @@ export default function App() {
       };
     }
 
+    if (!account && authMode === null) {
+      return {
+        narrow: true,
+        body: <FirstScreen onGuest={goGuest} onAuth={(m) => setAuthMode(m)} pendingRoomId={pendingRoomId} />,
+        foot: (
+          <>
+            <Prefs />
+            <ReportLink />
+            <p className="yt-row">
+              <YoutubeLink />
+            </p>
+          </>
+        ),
+      };
+    }
+
+    // ★★★ R162 — 손님이 이미 있는 계정으로 로그인(로그인하면 지금 손님 기록은 버린다 — 서버)
+    if (account?.isGuest && guestLogin) {
+      return {
+        narrow: true,
+        body: (
+          <AuthScreen
+            initialMode="login"
+            guest
+            onBack={() => setGuestLogin(false)}
+            onAuthed={async (a) => {
+              forgetMine();
+              await warmMine();
+              setGuestLogin(false);
+              setAccount(a);
+              void fetchMe().then((me) => me && setAccount((prev) => (prev ? { ...prev, ...me.account } : prev)));
+            }}
+            pendingRoomId={null}
+          />
+        ),
+        foot: <ReportLink />,
+      };
+    }
+
     if (!account) {
       return {
         narrow: true,
         body: (
           <AuthScreen
+            initialMode={authMode ?? 'login'}
+            onBack={() => setAuthMode(null)}
             onAuthed={async (a) => {
               // ★★★ R125 B1 — 로비 첫 그림의 내 값(띠 · 포인트)을 받은 뒤 넘어간다(최대 1.5초)
               forgetMine();
@@ -788,7 +863,9 @@ export default function App() {
       {/* ★ R054 — 업적 토스트 */}
       {socket && account && <AchievementToast socket={socket} />}
       {/* ★ R059 — 제보 채택 · 보너스 포인트 알림(로그인 뒤 한 번) */}
-      {account && !mustChange && <GrantToast accountId={account.accountId} />}
+      {account && !mustChange && <GrantToast key={account.isGuest ? 'guest' : 'member'} accountId={account.accountId} />}
+      {/* ★★★ R162 — 손님: 가입 안내 창 · 가입 창 */}
+      {account?.isGuest && <GuestHost account={account} onSignedUp={onGuestSignedUp} />}
       {/* ★ R061 — 🐞 제보(어느 화면이든 · Alt+B) · 📝 문항 피드백 창 · 복사/접수 알림 */}
       {/* ★ R063 — 로그인 전(로그인 · 비밀번호 바꾸기)에도 창은 뜬다(서버는 그 두 화면만 비로그인 허용) */}
       <ReportHost ctx={reportCtx} />

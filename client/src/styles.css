@@ -13892,3 +13892,71 @@ html[data-form='phone']:not(.kb-open) .solo-play.solo-fit-wide > .question-card.
   font-size: 0.88rem;
   line-height: 1;
 }
+
+/* =============================================================================
+   ★★★ R162 — 손님(게스트): 첫 화면 · 손님 딱지 · 가입 안내 창 · 가입 창 · 결과 한 줄
+   새 색 · 새 꼴 없음 — 로고(.brand) · 큰 단추 · 공방 종류 칸(.dir-kind) · 딱지(.badge) · 묻는 창 · 간격 토큰만(docs/31)
+   ============================================================================= */
+/* 첫 화면 — 한 화면 주인공 = [바로 시작] · 세로 가운데 · 낮은 화면은 여백부터 줄인다 */
+.first-screen { display: flex; flex-direction: column; align-items: center; gap: var(--gap-block); text-align: center; margin: auto 0; padding: 4vh 0 2vh; }
+.first-screen .brand { margin: 0; }
+.first-screen .first-start { margin: 0; width: min(100%, 20rem); min-height: 56px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.first-screen .first-note { margin: calc(var(--gap-block) * -0.5) 0 0; font-size: 0.85rem; }
+.first-screen .first-auth { margin: 0; display: inline-flex; align-items: center; gap: 10px; font-size: 0.9rem; }
+.first-screen .first-auth .link-btn { min-height: 40px; padding: 0 6px; }
+.first-screen .first-invite { margin: 0; }
+.first-screen [data-alert], .first-screen .notice { margin: 0; }
+/* ⓑ 게임 넷 — 공방 종류 칸 꼴 그대로(누르는 칸이 아님 · 커서 없음) */
+.first-games { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: min(100%, 26rem); }
+.first-games .first-game { cursor: default; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 2px; border-radius: var(--radius-sm); background: var(--surface); color: var(--kc); border: var(--bw) solid var(--border); }
+.first-games .first-game svg { width: 1.25em; height: 1.25em; }
+.first-games .first-game b { font-size: 0.8rem; white-space: nowrap; }
+.first-games .first-game.k-solo { --kc: var(--accent); }
+/* ⓒ 살아 있는 숫자 한 줄(높이 고정 — 숫자가 오기 전에도 자리만) */
+.first-live { margin: 0; min-height: 1.5em; font-size: 0.95rem; font-weight: 700; color: var(--text); }
+.first-live b { color: var(--accent); }
+@media (max-height: 599.98px) {
+  .first-screen { padding: 0; gap: 8px; }
+  .first-screen .brand-mark { width: 48px; height: 48px; }
+  .first-screen .brand h1 { margin-top: 6px; }
+}
+/* 로그인 · 회원가입 화면 [← 뒤로](창 머리의 뒤로 단추와 같은 꼴 · 왼쪽 위) */
+.auth-back-row { display: flex; justify-content: flex-start; margin: 4px 0 -8px; }
+.auth-back-row .auth-back { margin: 0; }
+
+/* "손님" 딱지 — .badge 그대로 · 줄 안에서 줄어들지 않게 */
+.guest-badge { flex: none; white-space: nowrap; line-height: 1.3; }
+.chat-line .chat-guest { margin: 0 4px 0 -2px; vertical-align: 1px; font-size: 0.66rem; padding: 0 6px; }
+.lob2-guest { gap: 6px; }
+.lob2-guest b { color: var(--accent); }
+.gb-tools .gb-signup { margin: 0; min-height: 32px; padding: 3px 12px; }
+.person-guest { margin: 0; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.person-guest button { margin: 0; }
+
+/* 가입하면 받는 것 — 옅은 칸 하나(띠 칸 · 업적 칸과 같은 surface-2 · 둥글기) */
+.guest-perks { width: 100%; box-sizing: border-box; background: var(--surface-2); border: var(--bw) solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; text-align: left; }
+.guest-perks-title { margin: 0 0 4px; font-size: 0.82rem; font-weight: 800; color: var(--text-dim); }
+.guest-perks ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.guest-perks li { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; font-weight: 700; }
+.guest-perks li svg { flex: none; color: var(--accent); width: 1em; height: 1em; }
+.guest-perks li b { color: var(--accent); }
+.guest-perks li .dim { font-weight: 600; font-size: 0.8rem; }
+.guest-perks.compact { padding: 8px 12px; }
+.guest-perks.compact ul { flex-direction: row; flex-wrap: wrap; gap: 4px 12px; }
+.guest-perks.compact li { font-size: 0.82rem; }
+.guest-perks.compact li .dim { display: none; }
+/* 가입 창 — 가입 화면과 같은 칸(label · input 그대로) */
+.guest-signup { width: min(24rem, calc(100vw - 32px)); box-sizing: border-box; }
+.guest-signup .guest-perks { margin-bottom: var(--gap-block); }
+.guest-signup-form { display: flex; flex-direction: column; gap: 10px; }
+.guest-signup-form label { margin: 0; }
+.guest-signup-form button[type='submit'] { margin-top: 2px; }
+
+/* 결과 화면 · 혼자 하기 끝 — 한 줄(글 + 작은 [가입하기]) · 다른 줄을 밀지 않게 높이 = 작은 단추 */
+.guest-result-line { margin: 8px 0 0; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 32px; font-size: 0.88rem; font-weight: 700; white-space: nowrap; }
+.guest-result-line .guest-result-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.guest-result-line b { color: var(--accent); }
+.guest-result-line .guest-result-btn { margin: 0; flex: none; min-height: 32px; }
+.solo-result .guest-result-line { margin-top: var(--gap-block); padding-top: var(--gap-block); border-top: var(--bw) solid var(--border); }
+/* 가입 선물 창 — 손님 때 모은 것 · 띠 포인트 한 줄씩 */
+.signup-gift-more { margin: 2px 0 0; font-weight: 700; }

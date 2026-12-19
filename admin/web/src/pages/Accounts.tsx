@@ -21,12 +21,16 @@ interface Row {
   suspended: boolean;
   suspended_until: string | null;
   suspended_forever: boolean;
+  /** ★★★ R162 — 손님(가입 전) · 마지막 온 때 */
+  is_guest?: boolean;
+  last_seen_at?: string | null;
 }
 
-export function Tags({ r }: { r: Pick<Row, 'is_friend' | 'stat_exclude' | 'suspended' | 'suspended_until' | 'suspended_forever' | 'online'> }) {
+export function Tags({ r }: { r: Pick<Row, 'is_friend' | 'stat_exclude' | 'suspended' | 'suspended_until' | 'suspended_forever' | 'online'> & { is_guest?: boolean } }) {
   return (
     <span className="qa-tags">
       {r.online && <Badge k="online">접속 중</Badge>}
+      {r.is_guest && <Badge k="guest">손님</Badge>}
       {r.suspended && (
         <Badge k="suspended">
           정지
@@ -59,6 +63,7 @@ const FILTERS: [string, string][] = [
   ['suspended', '정지'],
   ['bot', 'bot'],
   ['none', '딱지 없음'],
+  ['guest', '손님'], // ★★★ R162 — 기본은 회원만 · 손님은 여기서만(마지막 온 때 · 판 수)
 ];
 
 export function Accounts() {

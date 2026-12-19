@@ -13,6 +13,7 @@
 // ★ 메시지는 칸 **안**에 둔다 — 가운데로 튀어나오면 문제 지문을 가린다.
 // =============================================================================
 
+import { GuestBadge } from './GuestBits.js';
 import { nicknameFits } from '@quiz/shared';
 import { BeltOf } from './gongbang/Belt.js';
 import Avatar from './Avatar.js';
@@ -120,11 +121,12 @@ export default function Seat({
         </span>
       )}
       <div className="seat-top">
-        <Avatar nickname={player.nickname} colorIndex={player.colorIndex} accountId={player.accountId} avatarV={player.avatarV} zoom />
+        <Avatar nickname={player.nickname} colorIndex={player.colorIndex} accountId={player.accountId} avatarV={player.avatarV} zoom guest={player.guest === true} />
         {/* ★★ R040 — "…" 없이: 자리보다 길면 글자를 줄인다 (R041 한도 10칸 — 1536×864 에서 한글 10자 실측) */}
         <FitText text={player.nickname} className="nick seat-nick" style={{ color: `var(--p${player.colorIndex})` }} minPx={14} />
         {/* ★ R118 — 띠(BELT 켠 서버만 · PC 20px 이상) */}
-        {player.belt !== undefined && <BeltOf step={player.belt} width={26} />}
+        {/* ★★★ R162 — 손님은 띠 자리에 "손님" 딱지 */}
+        {player.guest ? <GuestBadge /> : player.belt !== undefined && <BeltOf step={player.belt} width={26} />}
         <DeviceIcon device={player.device} />
         {team && <TeamTag team={team} />}
       </div>

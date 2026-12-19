@@ -13,7 +13,9 @@ import { sfx } from './sound.js';
 interface Grant {
   id: string;
   amount: number;
-  reason: 'feedback_adopted' | 'feedback_monthly_top' | 'admin' | 'signup' | 'rate' | 'team_win';
+  reason: 'feedback_adopted' | 'feedback_monthly_top' | 'admin' | 'signup' | 'rate' | 'team_win' | 'guest' | 'belt';
+  /** ★★★ R162 — 'guest' 줄의 글(손님 때 모은 포인트 nP) */
+  note?: string | null;
   question: string | null;
 }
 
@@ -47,6 +49,8 @@ export default function GrantToast({ accountId }: { accountId: string }) {
   const [text, setText] = useState<{ title: string; detail: string } | null>(null);
   // ★★ R066 (D-289 · 찬종 #39 "가입 보너스 50point는 … 회원가입 하는 순간 팝업으로") — 가입 선물은 토스트가 아니라 창 하나
   const [signup, setSignup] = useState<number | null>(null);
+  // ★★★ R162 — 손님이 가입했으면 같은 창에 "손님 때 모은 포인트 nP" · "띠 포인트 +nP" 한 줄씩
+  const [fromGuest, setFromGuest] = useState<{ carry: string | null; belt: number } | null>(null);
   useEffect(() => {
     let alive = true;
     void fetch('/api/me/grants/claim', { method: 'POST', credentials: 'same-origin' })
@@ -61,9 +65,12 @@ export default function GrantToast({ accountId }: { accountId: string }) {
         //   투어 ①은 이제 가입 선물 말을 하지 않는다(같은 안내 두 번 없음).
         if (alive && gift.length > 0) {
           setSignup(gift.reduce((s, g) => s + g.amount, 0));
+          const carry = all.find((g) => g.reason === 'guest')?.note ?? null;
+          const belt = all.filter((g) => g.reason === 'belt').reduce((s, g) => s + g.amount, 0);
+          if (carry || belt > 0) setFromGuest({ carry, belt });
           sfx('mg-final');
         }
-        const t = grantToastText(all.filter((g) => g.reason !== 'signup'));
+        const t = grantToastText(all.filter((g) => g.reason !== 'signup' && g.reason !== 'guest' && !(gift.length > 0 && g.reason === 'belt')));
         if (!alive || !t) return;
         setText(t);
         if (gift.length === 0) sfx('mg-final');
@@ -85,6 +92,16 @@ export default function GrantToast({ accountId }: { accountId: string }) {
           <p className="signup-gift-title">
             가입 선물 <strong className="mono">{signup}P</strong>
           </p>
+          {fromGuest?.carry && (
+            <p className="signup-gift-more" data-signup-carry>
+              {fromGuest.carry}
+            </p>
+          )}
+          {fromGuest && fromGuest.belt > 0 && (
+            <p className="signup-gift-more" data-signup-belt>
+              띠 포인트 <strong className="mono">+{fromGuest.belt}P</strong>
+            </p>
+          )}
           <p className="dim">포인트로 이모티콘을 뽑아 보세요</p>
           <div className="signup-gift-actions">
             <button

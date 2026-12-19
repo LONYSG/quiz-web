@@ -8,6 +8,8 @@
 // ★ 업적은 공개 정보로 본다(표시만 — 포인트 없음). 로그인한 사람만 읽는다(GET /api/profile/:id/achievements).
 // =============================================================================
 
+import { GuestBadge } from './GuestBits.js';
+import { isGuestNow, openGuestSignup } from './guest.js';
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import { ACHIEVEMENTS, achievementDef, teamLabel, type Team } from '@quiz/shared';
@@ -31,6 +33,8 @@ export interface PersonRef {
   nickname: string;
   colorIndex: number;
   avatarV?: number | null;
+  /** ★★★ R162 — 손님(띠 · 업적 자리는 비움 · 이름 옆 "손님" 딱지) */
+  guest?: boolean;
 }
 
 // ── 누구의 카드인가 (아바타 어디서든 연다) ─────────────────────────────────────────
@@ -153,6 +157,7 @@ function Card({ p, onClose }: { p: PersonRef; onClose: () => void }) {
           {p.nickname}
           {/* ★ R066 (D-292 · 찬종 #32 "친구 표시가 어정쩡 · 별도로 빼고 다른 기능들이랑 분리") — 친구 상태는 이름 옆 배지 */}
           {acts?.team && <TeamTag team={acts.team.current} />}
+          {p.guest && <GuestBadge />}
           {acts && (acts.friend === 'friend' || acts.friend === 'pending') && (
             <span className="badge person-friend" data-act="friend-state">
               <Icon icon={UserCheck} /> {acts.friend === 'friend' ? '친구' : '신청함'}
@@ -169,10 +174,21 @@ function Card({ p, onClose }: { p: PersonRef; onClose: () => void }) {
           <Avatar nickname={p.nickname} colorIndex={p.colorIndex} large />
         </div>
       )}
+      {/* ★★★ R162 — 손님: 띠 · 업적 자리는 비우고 한 줄(내 카드면 [가입하기]) */}
+      {p.guest && (
+        <p className="person-guest dim" data-person-guest>
+          가입하면 띠와 업적이 생겨요
+          {isGuestNow() && (
+            <button type="button" className="primary tiny" data-guest-signup onClick={() => { onClose(); openGuestSignup(); }}>
+              가입하기
+            </button>
+          )}
+        </p>
+      )}
       {/* ★ R118 (docs/24 5-4) — 띠 크게 · "블루벨트 II" · 최고 기록 · 받은 날(스위치 BELT) */}
-      {siteInfo().belt && <PersonBelt accountId={p.accountId} />}
+      {!p.guest && siteInfo().belt && <PersonBelt accountId={p.accountId} />}
       {/* ★★★ R142 D4 (찬종 12-06 "업적 정렬 이상함 · 공간 활용") — 띠 칸과 같은 폭 · 같은 옅은 칸 하나: 머리 줄(왼쪽 "업적 n/29" · 오른쪽 [전체 업적]) + 아래 딴 업적(없으면 한 줄) */}
-      <section className="person-ach" data-loaded={earned ? '1' : undefined} data-ach-block>
+      {!p.guest && <section className="person-ach" data-loaded={earned ? '1' : undefined} data-ach-block>
         <div className="person-ach-head" data-ach-head>
           <h3>
             <Icon icon={Award} /> 업적 <span className="mono dim">{earned ? `${earned.size}/${ACHIEVEMENTS.length}` : ''}</span>
@@ -193,7 +209,7 @@ function Card({ p, onClose }: { p: PersonRef; onClose: () => void }) {
             ))}
           </ul>
         )}
-      </section>
+      </section>}
       {/* ★ R063 — 이 사람에게 할 수 있는 것(버튼만 · 설명 문장 없음) */}
       {acts && ((acts.friend === 'none' && acts.onFriend) || acts.onHost || acts.onKick || acts.onBan || acts.team || acts.onReport || acts.block) && (
         <div className="person-acts" data-person-acts>

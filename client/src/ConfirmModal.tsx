@@ -45,13 +45,17 @@ interface Props {
    *   없으면 옛 그대로(화면 가운데 — 강퇴 · 방장 넘기기 같은 판 안의 결정).
    */
   sheet?: string;
+  /** ★★★ R162 — [취소] 자리 글(손님 가입 안내 = "나중에") · 없으면 "취소" */
+  cancelLabel?: string;
+  /** ★★★ R162 — 설명 아래 묶음(가입하면 받는 것 — 글 한 줄로 못 담는 것) */
+  extra?: ReactNode;
 }
 
 /**
  * ★★ R044 B (건우) — "취소 버튼이 따로 있는 게 못생겼다" → [취소] 를 없애고 오른쪽 위 ✕ (모든 팝업 같은 PopupClose).
  *   ✕ · 바깥 누르기 · Esc = 취소. 확인 팝업은 결정이라 뒤를 어둡게 한다 (정보 창은 어둡게 하지 않는다 — 설계 제안 · 건우 승인).
  */
-export default function ConfirmModal({ title, note, actions, onCancel, kind, sheet }: Props) {
+export default function ConfirmModal({ title, note, actions, onCancel, kind, sheet, cancelLabel, extra }: Props) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape' || e.isComposing) return;
@@ -72,9 +76,10 @@ export default function ConfirmModal({ title, note, actions, onCancel, kind, she
     <>
       <p className="confirm-title">{title}</p>
       {note && <p className="confirm-note">{note}</p>}
+      {extra}
       <div className="confirm-actions" data-arrow-nav>
         <button type="button" className="confirm-cancel" data-confirm-cancel onClick={onCancel}>
-          취소
+          {cancelLabel ?? '취소'}
         </button>
         {actions.map((a, i) => (
           <button key={a.label} type="button" className={`primary tone-${a.tone ?? (a.danger ? 'danger' : 'calm')}`} autoFocus={i === 0} disabled={a.disabled} onClick={a.onClick}>

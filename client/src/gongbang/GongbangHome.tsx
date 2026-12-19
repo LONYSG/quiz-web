@@ -14,7 +14,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import type { Socket } from 'socket.io-client';
-import { Bug, ChevronLeft, Gift, Hash, Info, LogOut, Menu, Pencil, Settings, User, Users } from 'lucide-react';
+import { Bug, ChevronLeft, Gift, Hash, Info, LogIn, LogOut, Menu, Pencil, Settings, User, Users } from 'lucide-react';
 import type { DifficultyLevel, RoomKind, RoomListItem } from '@quiz/shared';
 import type { Account } from '../api.js';
 import type { Social } from '../useSocial.js';
@@ -38,6 +38,8 @@ import LockedJoin, { type LockState } from './LockedJoin.js';
 import { BeltOf } from './Belt.js';
 import { beltLabel } from '@quiz/shared';
 import { siteInfo } from '../site.js';
+import { gateIfGuest, openGuestSignup, useIsGuest } from '../guest.js';
+import { GuestLine } from '../GuestBits.js';
 import SoloScreen from '../solo/SoloScreen.js';
 import { MINE, loadSoloMe, putSoloMe, warmSoloMe } from '../mine.js';
 import { useWarm } from '../warm.js';
@@ -132,6 +134,7 @@ function CodeJoin({ initial, onJoin, onClose }: { initial: string; onJoin: (code
 /** ☰ 메뉴(방 안 모바일 ☰ 와 같은 꼴 · menu-modal) */
 function HomeMenu({ shopDot, onCode, onLogout, onClose }: { shopDot: boolean; onCode: () => void; onLogout: () => void; onClose: () => void }) {
   const openReport = useOpenBugReport();
+  const guest = useIsGuest();
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
@@ -170,8 +173,9 @@ function HomeMenu({ shopDot, onCode, onLogout, onClose }: { shopDot: boolean; on
           <button type="button" className="menu-item" data-menu-report onClick={openReport}>
             <Icon icon={Bug} /> 제보
           </button>
-          <button type="button" className="menu-item danger-text" data-menu="logout" onClick={onLogout}>
-            <Icon icon={LogOut} /> 로그아웃
+          {/* ★★★ R162 — 손님은 로그아웃 대신 "로그인"(이미 있는 계정으로 — 손님 기록은 버린다 · Prefs 가 묻는다) */}
+          <button type="button" className={guest ? 'menu-item' : 'menu-item danger-text'} data-menu="logout" onClick={onLogout}>
+            <Icon icon={guest ? LogIn : LogOut} /> {guest ? '로그인' : '로그아웃'}
           </button>
         </div>
       </Sheet>
@@ -181,6 +185,7 @@ function HomeMenu({ shopDot, onCode, onLogout, onClose }: { shopDot: boolean; on
 
 export default function GongbangHome({ socket, account, social, onJoinOther, onNicknameChanged, onAvatarChanged, onLogout, onNotice, onCreate, creating, lastCode, serverNow }: Props) {
   const ui = useUiMode();
+  const guest = account.isGuest === true;
   const soloOn = siteInfo().solo;
   const beltOn = siteInfo().belt;
   // ★ R118 — 혼자 하기 화면(null = 로비) · 'resume' = 도는 판을 이어받는다(새로 고침 · 새 탭)
@@ -293,6 +298,7 @@ export default function GongbangHome({ socket, account, social, onJoinOther, onN
     socket.emit('room.join', { roomId: it.code });
   };
   const openCreate = (p: CreatePrefill) => {
+    if (gateIfGuest('room')) return; // ★★★ R162 — 손님은 방을 못 만든다(단추는 그대로 — 누르면 가입 안내)
     setPrefill(p);
     setCreateOpen(true);
   };
@@ -308,6 +314,7 @@ export default function GongbangHome({ socket, account, social, onJoinOther, onN
     );
   }
   const showLobby = pc || view === 'lobby';
+  const myColor = account.isGuest ? account.guestColor ?? 0 : 0;
   const showDir = pc || view === 'dir';
 
   return (
@@ -324,12 +331,18 @@ export default function GongbangHome({ socket, account, social, onJoinOther, onN
           )}
         </div>
         <div className="room-tools gb-tools">
+          {/* ★★★ R162 3-2 — 손님: 작지만 또렷한 [가입하기](윗줄을 무겁게 하지 않는다 — 글 단추 하나) */}
+          {guest && (
+            <button type="button" className="primary tiny gb-signup" data-guest-signup onClick={openGuestSignup}>
+              가입하기
+            </button>
+          )}
           <FriendsButton social={social} inRoom={new Set()} onJoin={onJoinOther} />
           {/* 창만 쓰는 부품(단추는 CSS 로 숨김 — ☰ 가 popup id 로 연다) */}
           <ProfilePanel
             accountId={account.accountId}
             nickname={account.nickname}
-            colorIndex={0}
+            colorIndex={myColor}
             avatarV={account.avatarV ?? null}
             onNicknameChanged={onNicknameChanged}
             onAvatarChanged={onAvatarChanged}
@@ -351,12 +364,14 @@ export default function GongbangHome({ socket, account, social, onJoinOther, onN
                 <BrandLogo />
                 <h1>퀴즈도장</h1>
               </div>
-              <button type="button" className="lob2-me" data-gb-me onClick={() => openPersonCard({ accountId: account.accountId, nickname: account.nickname, colorIndex: 0, avatarV: account.avatarV ?? null })}>
-                <Avatar nickname={account.nickname} colorIndex={0} accountId={account.accountId} avatarV={account.avatarV ?? null} large />
+              <button type="button" className="lob2-me" data-gb-me onClick={() => openPersonCard({ accountId: account.accountId, nickname: account.nickname, colorIndex: myColor, avatarV: account.avatarV ?? null, guest: account.isGuest === true })}>
+                <Avatar nickname={account.nickname} colorIndex={myColor} accountId={account.accountId} avatarV={account.avatarV ?? null} large />
                 <span className="nick">{account.nickname}</span>
               </button>
+              {/* ★★★ R162 3-2 — 손님: 띠 줄 자리에 "손님" 딱지 + 가입하면 받을 것(포인트 · 띠) */}
+              {guest && <GuestLine pc={pc} />}
               {/* ★ R118 — 띠 줄(BELT) · PC 는 20px 아래로 안 그린다(R116 메모) */}
-              {beltOn && soloMe && (
+              {!guest && beltOn && soloMe && (
                 <p className="lob2-belt" data-gb-belt={soloMe.belt ?? 'none'}>
                   <BeltOf step={soloMe.belt ?? null} width={pc ? 39 : 32} />
                   <span>{beltLabel(soloMe.belt ?? null)}</span>

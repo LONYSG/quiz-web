@@ -9,6 +9,7 @@
 //   여기서 게임 판정이나 상태 전환을 하지 않는다.
 // =============================================================================
 
+import { openGuestGate } from './guest.js';
 import type { DifficultyLevel, GameTopic, Team, TeamResult } from '@quiz/shared';
 import { useEffect, useRef, useState } from 'react';
 import type { Socket } from 'socket.io-client';
@@ -31,6 +32,8 @@ export interface PlayerView {
   team?: Team | null;
   /** ★★★ R118 — 띠 칸 0~24 · null = 띠 없음 · 없으면(스위치 BELT 꺼짐) 띠 자리를 안 그린다 */
   belt?: number | null;
+  /** ★★★ R162 — 손님(띠 자리에 "손님" 딱지) */
+  guest?: true;
 }
 
 export interface ChatView {
@@ -1029,6 +1032,11 @@ export function useRoom(socket: Socket | null): RoomHook {
     socket.on('room.notInRoom', onNotInRoom);
     const onError = (e: SocketErrorPayload) => {
       if (e?.code === 'NOT_IN_ROOM' && dropRoom()) return;
+      // ★★★ R162 — 손님은 못 하는 일: 알림 대신 가입 안내 창(GuestHost — 판 도중에는 띄우지 않는다)
+      if (e?.code === 'GUEST') {
+        openGuestGate(e.detail);
+        return;
+      }
       setError(e);
     };
     socket.on('lobby.settingsUpdated', onSettingsUpdated);

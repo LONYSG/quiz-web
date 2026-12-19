@@ -7,6 +7,11 @@
 //   ★ 단축키 — Alt+T 테마 바꾸기 / Alt+M 소리 전부 켜기·끄기 (방 안에서는 단축키 목록에도 보인다)
 // =============================================================================
 
+import { useIsGuest } from './guest.js';
+import { MINE, loadPoints, loadSoloMe } from './mine.js';
+import { useWarm } from './warm.js';
+import type { PointBalance } from './api.js';
+import type { SoloMeView } from '@quiz/shared';
 import BlockList from './gongbang/BlockList.js';
 import { useEffect, useState } from 'react';
 import { usePopup } from './popup.js';
@@ -58,7 +63,18 @@ const GEAR_TABS: { id: GearTab; label: string }[] = [
   { id: 'report', label: '제보' },
 ];
 
+/** 손님 · 기록 없음 — 창 없이 바로(렌더 뒤 한 번) */
+function GuestLoginGo({ onGo }: { onGo: () => void }) {
+  useEffect(() => onGo(), [onGo]);
+  return null;
+}
+
 export default function Prefs({ variant = 'footer', onLogout, tabs = false }: Props) {
+  // ★★★ R162 — 손님(로그아웃 자리 = "로그인")
+  const guest = useIsGuest();
+  const gPts = useWarm<PointBalance>(guest ? MINE.points : null, loadPoints, false)?.balance ?? 0;
+  const gSolo = useWarm<SoloMeView>(guest ? MINE.soloMe : null, loadSoloMe, false) ?? null;
+  const guestHasRecord = guest && (gPts > 0 || (gSolo?.runs ?? 0) > 0);
   const mobile = useUiMode() === 'mobile';
   const gearTab = useGearTab();
   const tabbed = tabs && variant === 'gear' && !mobile;
@@ -285,14 +301,35 @@ export default function Prefs({ variant = 'footer', onLogout, tabs = false }: Pr
           </button>
           {onLogout && (
             <button type="button" className="ghost tiny prefs-logout" onClick={() => setLogoutOpen(true)}>
-              로그아웃
+              {guest ? '로그인' : '로그아웃'}
             </button>
           )}
           </>
           )}
         </Sheet>
       )}
-      {logoutOpen && onLogout && (
+      {/* ★★★ R162 — 손님: 기록(포인트 · 혼자 하기)이 없으면 묻지 않고 로그인 화면으로 · 있으면 "사라져요" 를 묻는다(찬종: 중요한 결정 앞에는 확인) */}
+      {logoutOpen && onLogout && guest && !guestHasRecord && <GuestLoginGo onGo={() => { setLogoutOpen(false); onLogout(); }} />}
+      {logoutOpen && onLogout && guest && guestHasRecord && (
+        <ConfirmModal
+          sheet="logout"
+          kind="guest-login"
+          title="로그인하면 지금 손님 기록은 사라져요"
+          note="새로 가입하면 이어집니다."
+          actions={[
+            {
+              label: '로그인',
+              tone: 'danger',
+              onClick: () => {
+                setLogoutOpen(false);
+                onLogout();
+              },
+            },
+          ]}
+          onCancel={() => setLogoutOpen(false)}
+        />
+      )}
+      {logoutOpen && onLogout && !guest && (
         <ConfirmModal
           sheet="logout"
           kind="logout"

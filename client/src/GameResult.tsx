@@ -7,6 +7,7 @@
 // ★ 동점자는 공동 순위 (guide 39절) · 접속 종료자 표시 · 다시 하기(5초 뒤 바로 시작) / 로비로.
 // =============================================================================
 
+import { GuestBadge, GuestResultLine } from './GuestBits.js';
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import type { Socket } from 'socket.io-client';
 import Avatar from './Avatar.js';
@@ -157,6 +158,8 @@ export default function GameResult({ socket, players, result, isHost, myAccountI
             </span>
             <Avatar nickname={r.nickname} colorIndex={r.colorIndex} accountId={r.accountId} avatarV={players.find((p) => p.accountId === r.accountId)?.avatarV} zoom />
             <FitText text={r.nickname} className="nick" style={{ color: `var(--p${r.colorIndex})` }} minPx={11} />
+            {/* ★★★ R162 — 손님 딱지(지금 방에 있는 손님) */}
+            {players.find((p) => p.accountId === r.accountId)?.guest && <GuestBadge />}
             {teams && teamOf(r.accountId) && <TeamTag team={teamOf(r.accountId)!} small />}
             {!r.connected && <span className="badge off">접속 종료</span>}
             <span className="score mono">{r.score}점</span>
@@ -181,6 +184,8 @@ export default function GameResult({ socket, players, result, isHost, myAccountI
         </p>
       )}
       {notice && <p className="info">{notice}</p>}
+      {/* ★★★ R162 3-4 — 손님 본인에게만: 가입하면 받을 것 한 줄 + [가입하기](판이 끝난 결과 화면 — 판 도중에는 없음) */}
+      {players.find((p) => p.accountId === myAccountId)?.guest && <GuestResultLine where="game" />}
 
       {/* ★★★ R056 — 이번 판 문제 평가(접이식 · 기본 펼침) — 정답 공개 때 못 누른 사람 · 기타 의견 */}
       {/* ★ R082 — 라이어 판은 문제가 없다 */}

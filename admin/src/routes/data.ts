@@ -31,10 +31,10 @@ export const ACCOUNT_AGG = `
        la AS (SELECT account_id, max(at) AS last FROM auth_events WHERE kind = 'login' AND account_id IS NOT NULL GROUP BY 1),
        x AS (
          SELECT a.id, a.login_id, a.nickname, a.created_at, a.stat_exclude, a.is_friend, a.solo_best, a.belt_step,
-                a.suspended_until, a.suspended_forever,
+                a.suspended_until, a.suspended_forever, a.is_guest, a.guest_swept_at, a.last_seen_at,
                 (coalesce(ae.c,0) + coalesce(ae.v,0) + coalesce(mr.s,0) + coalesce(gr.s,0) - coalesce(sp.s,0))::int AS balance,
                 coalesce(gp.n,0)::int AS games, coalesce(sr.n,0)::int AS solos,
-                greatest(gp.last, sr.last, la.last) AS last_active
+                greatest(gp.last, sr.last, la.last, CASE WHEN a.is_guest THEN a.last_seen_at END) AS last_active
            FROM accounts a
            LEFT JOIN ae ON ae.account_id = a.id LEFT JOIN mr ON mr.account_id = a.id LEFT JOIN gr ON gr.account_id = a.id
            LEFT JOIN sp ON sp.account_id = a.id LEFT JOIN gp ON gp.account_id = a.id LEFT JOIN sr ON sr.account_id = a.id
@@ -61,10 +61,13 @@ export function dataRoutes(app: express.Express, d: Deps, act: Act): void {
     const live = await game.live();
     const period = async (from: string, to: string) =>
       (
-        await db.query<{ visits: number; signups: number; together: number; solo: number; kinds: Record<string, number> | null }>(
+        await db.query<{ visits: number; signups: number; together: number; solo: number; kinds: Record<string, number> | null; guests: number; converted: number; swept: number }>(
           `SELECT
-             (SELECT count(DISTINCT e.account_id) FROM auth_events e JOIN accounts a ON a.id = e.account_id WHERE e.kind = 'login' AND e.at >= ${from} AND e.at < ${to} AND a.stat_exclude IS NULL)::int AS visits,
-             (SELECT count(*) FROM accounts a WHERE a.created_at >= ${from} AND a.created_at < ${to} AND a.stat_exclude IS NULL)::int AS signups,
+             (SELECT count(DISTINCT e.account_id) FROM auth_events e JOIN accounts a ON a.id = e.account_id WHERE e.kind = 'login' AND e.at >= ${from} AND e.at < ${to} AND a.stat_exclude IS NULL AND NOT a.is_guest)::int AS visits,
+             (SELECT count(*) FROM accounts a WHERE a.signed_up_at >= ${from} AND a.signed_up_at < ${to} AND a.stat_exclude IS NULL AND NOT a.is_guest)::int AS signups,
+             (SELECT count(*) FROM auth_events e WHERE e.kind = 'guest' AND e.at >= ${from} AND e.at < ${to})::int AS guests,
+             (SELECT count(*) FROM auth_events e WHERE e.kind = 'guest_signup' AND e.at >= ${from} AND e.at < ${to})::int AS converted,
+             (SELECT coalesce(sum(swept), 0) FROM guest_sweeps w WHERE w.at >= ${from} AND w.at < ${to})::int AS swept,
              (SELECT count(*) FROM games g WHERE g.ended_at >= ${from} AND g.ended_at < ${to} AND EXISTS (SELECT 1 FROM game_players gp JOIN accounts a ON a.id = gp.account_id WHERE gp.game_id = g.id AND a.stat_exclude IS NULL))::int AS together,
              (SELECT count(*) FROM solo_runs s JOIN accounts a ON a.id = s.account_id WHERE s.ended_at >= ${from} AND s.ended_at < ${to} AND a.stat_exclude IS NULL)::int AS solo,
              (SELECT jsonb_object_agg(mode, n) FROM (SELECT g.mode, count(*)::int AS n FROM games g WHERE g.ended_at >= ${from} AND g.ended_at < ${to} AND EXISTS (SELECT 1 FROM game_players gp JOIN accounts a ON a.id = gp.account_id WHERE gp.game_id = g.id AND a.stat_exclude IS NULL) GROUP BY 1) k) AS kinds`,
@@ -100,6 +103,9 @@ export function dataRoutes(app: express.Express, d: Deps, act: Act): void {
       return `$${params.length}`;
     };
     if (!bots && tag !== 'bot') where.push(`stat_exclude IS DISTINCT FROM 'bot'`);
+    // ★★★ R162 — 손님은 기본에서 뺀다(거르기 "손님"에서만 · 지운 손님 빈 줄은 어디에도 안 보임)
+    if (tag === 'guest') where.push('is_guest AND guest_swept_at IS NULL');
+    else where.push('NOT is_guest');
     if (q) where.push(`(login_id ILIKE ${p(`%${q.replace(/[%_\\]/g, (c) => `\\${c}`)}%`)} OR nickname ILIKE $${params.length})`);
     if (tag === 'friend') where.push('is_friend');
     else if (tag === 'exception') where.push(`stat_exclude = 'exception'`);
@@ -112,7 +118,7 @@ export function dataRoutes(app: express.Express, d: Deps, act: Act): void {
     const t0 = Date.now();
     const rows = (
       await db.query(
-        `${ACCOUNT_AGG} SELECT id::text, login_id, nickname, created_at, stat_exclude, is_friend, solo_best, belt_step, suspended_until, suspended_forever, balance, games, solos, last_active, count(*) OVER ()::int AS total
+        `${ACCOUNT_AGG} SELECT id::text, login_id, nickname, created_at, stat_exclude, is_friend, solo_best, belt_step, suspended_until, suspended_forever, balance, games, solos, last_active, is_guest, last_seen_at, count(*) OVER ()::int AS total
            FROM x ${W} ORDER BY ${SORTS[sort]} LIMIT ${PAGE} OFFSET ${(page - 1) * PAGE}`,
         params,
       )
@@ -450,8 +456,8 @@ export function dataRoutes(app: express.Express, d: Deps, act: Act): void {
       db.query(
         `WITH d AS (SELECT generate_series(${day('$1::timestamptz')}, ${day('$2::timestamptz')}, interval '1 day')::date AS day)
          SELECT d.day,
-           (SELECT count(DISTINCT e.account_id) FROM auth_events e JOIN accounts a ON a.id = e.account_id WHERE e.kind = 'login' AND ${day('e.at')} = d.day AND ${inc('a')})::int AS visits,
-           (SELECT count(*) FROM accounts a WHERE ${day('a.created_at')} = d.day AND ${inc('a')})::int AS signups,
+           (SELECT count(DISTINCT e.account_id) FROM auth_events e JOIN accounts a ON a.id = e.account_id WHERE e.kind = 'login' AND ${day('e.at')} = d.day AND ${inc('a')} AND NOT a.is_guest)::int AS visits,
+           (SELECT count(*) FROM accounts a WHERE a.signed_up_at IS NOT NULL AND ${day('a.signed_up_at')} = d.day AND ${inc('a')} AND NOT a.is_guest)::int AS signups,
            (SELECT jsonb_object_agg(mode, k) FROM (SELECT g.mode, count(*)::int AS k FROM games g WHERE g.ended_at IS NOT NULL AND ${day('g.ended_at')} = d.day AND ${realGame} GROUP BY 1) m) AS games,
            (SELECT count(*) FROM solo_runs s JOIN accounts a ON a.id = s.account_id WHERE s.ended_at IS NOT NULL AND ${day('s.ended_at')} = d.day AND ${inc('a')})::int AS solo
          FROM d ORDER BY d.day`,
@@ -475,7 +481,7 @@ export function dataRoutes(app: express.Express, d: Deps, act: Act): void {
         P,
       ),
       db.query(`SELECT count(*)::int AS runs, coalesce(avg(s.correct), 0)::float AS avg, coalesce(max(s.correct), 0)::int AS best, jsonb_agg(s.correct) FILTER (WHERE s.correct IS NOT NULL) AS dist FROM solo_runs s JOIN accounts a ON a.id = s.account_id WHERE s.started_at >= $1 AND s.started_at < $2 AND ${inc('a')}`, P),
-      db.query(`SELECT belt_step, count(*)::int AS n FROM accounts a WHERE ${inc('a')} AND belt_step IS NOT NULL GROUP BY 1 ORDER BY 1`),
+      db.query(`SELECT belt_step, count(*)::int AS n FROM accounts a WHERE ${inc('a')} AND NOT a.is_guest AND belt_step IS NOT NULL GROUP BY 1 ORDER BY 1`),
       db.query(
         `SELECT (SELECT count(*) FROM answer_events e JOIN accounts a ON a.id = e.account_id WHERE e.accepted AND e.received_at >= $1 AND e.received_at < $2 AND ${inc('a')})::int AS correct,
                 (SELECT coalesce(sum(m.amount),0) FROM minigame_rewards m JOIN accounts a ON a.id = m.account_id WHERE m.created_at >= $1 AND m.created_at < $2 AND ${inc('a')})::int AS minigame,

@@ -10,6 +10,10 @@ interface Period {
   together: number;
   solo: number;
   kinds: Record<string, number> | null;
+  /** ★★★ R162 — 새 손님 · 그중 가입으로 바뀐 수 · 지운 손님(30일 안 옴) */
+  guests?: number;
+  converted?: number;
+  swept?: number;
 }
 interface Dash {
   live: {
@@ -127,6 +131,10 @@ export function Dashboard() {
               ))}
             </tbody>
           </table>
+          {/* ★★★ R162 — 손님 한 줄(가입 유도가 통하는지 — 찬종이 본다): 오늘 · 7일 새 손님 → 가입 · 바뀜 비율 · 지운 손님 */}
+          <Row k="손님" to="/accounts">
+            <span data-qa-guests>{x ? guestLine(x.today, x.week) : '-'}</span>
+          </Row>
           {!m && (
             <Row k="7일 종류" to="/stats">
               <span className="dim">{kinds(x?.week.kinds)}</span>
@@ -179,4 +187,10 @@ export function Dashboard() {
       {(d.error || s.error) && <p className="qa-result bad">{d.error ?? s.error}</p>}
     </Page>
   );
+}
+
+/** ★★★ R162 — "오늘 3 → 가입 1 · 7일 20 → 가입 5 (25%) · 지움 0" */
+export function guestLine(t: Period, w: Period): string {
+  const pct = (p: Period) => ((p.guests ?? 0) > 0 ? ` (${Math.round(((p.converted ?? 0) * 100) / (p.guests ?? 1))}%)` : '');
+  return `오늘 ${n(t.guests ?? 0)} → 가입 ${n(t.converted ?? 0)} · 7일 ${n(w.guests ?? 0)} → 가입 ${n(w.converted ?? 0)}${pct(w)} · 지움 ${n(w.swept ?? 0)}`;
 }

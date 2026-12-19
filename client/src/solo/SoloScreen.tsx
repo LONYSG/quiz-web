@@ -62,6 +62,8 @@ import { siteInfo } from '../site.js';
 import { useShortcuts } from '../shortcuts.js';
 import { isMobileUi } from '../uiMode.js';
 import { BeltOf } from '../gongbang/Belt.js';
+import { GuestResultLine } from '../GuestBits.js';
+import { gateIfGuest, useIsGuest } from '../guest.js';
 import { fetchSoloMe, useSolo } from './useSolo.js';
 import SkipButton from '../SkipButton.js';
 import GradeDots from '../GradeDots.js';
@@ -253,6 +255,7 @@ function BeltTable({ me, onClose }: { me: SoloMeView; onClose: () => void }) {
 export default function SoloScreen({ socket, serverNow, resume, onClose, initialMe = null, onMe }: Props) {
   const { s, start, answer, away, quit, item, giveup, next, reset, pause, resumePaused } = useSolo(socket, resume, serverNow);
   const belt = siteInfo().belt;
+  const guest = useIsGuest();
   const [me, setMe] = useState<SoloMeView | null>(initialMe);
   const [draft, setDraft] = useState('');
   const [quitOpen, setQuitOpen] = useState(false);
@@ -575,7 +578,14 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
           {belt && (
             <BeltLine
               step={me?.belt ?? null}
-              sub={me && me.runs > 0 ? `최고 ${me.best}문제, ${nextText(me.next)}` : nextText(me?.next)}
+              sub={
+                // ★★★ R162 — 손님: 띠는 가입하면(본인 화면에만 "가입하면 블루벨트 II")
+                guest && me && me.guestBelt !== null && me.guestBelt !== undefined
+                  ? `최고 ${me.best}문제, 가입하면 ${beltLabel(me.guestBelt)}`
+                  : me && me.runs > 0
+                    ? `최고 ${me.best}문제, ${nextText(me.next)}`
+                    : nextText(me?.next)
+              }
               onOpen={me ? () => setTableOpen(true) : undefined}
             />
           )}
@@ -610,7 +620,7 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
                     <Icon icon={Minus} />
                   </button>
                   <b className="mono" data-item-count={it.kind}>{pick[it.kind]}</b>
-                  <button type="button" className="ghost tiny" aria-label={`${it.label} 더하기`} data-item-plus={it.kind} disabled={!canUp} onClick={() => setN(it.kind, 1)}>
+                  <button type="button" className="ghost tiny" aria-label={`${it.label} 더하기`} data-item-plus={it.kind} disabled={!guest && !canUp} onClick={() => (gateIfGuest('item') ? undefined : setN(it.kind, 1))}>
                     <Icon icon={Plus} />
                   </button>
                 </span>
@@ -656,6 +666,12 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
               )}
             </div>
           )}
+          {guest ? (
+            // ★★★ R162 — 손님은 포인트를 못 쓴다(쌓인 것은 가입하면) — 같은 한 줄 자리
+            <p className="solo-item-sum" data-item-sum="guest">
+              <span className="dim">아이템은 가입하면 살 수 있어요</span>
+            </p>
+          ) : (
           <p className="solo-item-sum" data-item-sum={cost}>
             <span>
               쓸 포인트 <b className="mono">{cost}P</b>
@@ -667,6 +683,7 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
               남을 포인트 <b className="mono">{after ?? '?'}P</b>
             </span>
           </p>
+          )}
           {/* ★★ R127 A-3 (찬종 "아이템 판매 공간에 포인트 벌 수 있는 방법 안내") — 버는 법 두 가지 + 안내 창 포인트 탭
               · 작은 글 둘은 한 묶음(줄 사이 2px — 칸 사이 8px 를 두 번 쓰지 않는다 · 990×700 에서 큰 틀 스크롤 0) */}
           {/* ★★ R130 A-3 ② — 작은 글 둘 → 한 줄 + [더 보기](돌려받음 · 띠 보너스는 안내 창 혼자 하기 · 포인트 탭에 있다) */}
@@ -736,8 +753,11 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
               <b className="mono">+{gotPts}P</b>
             </button>
           </div>
-          {e.belt && (
-            <BeltStrip step={e.belt.step} sub={nextText(e.belt.next)} onOpen={me ? () => setTableOpen(true) : undefined} />
+          {/* ★★★ R162 3-4 — 손님: 띠 줄 자리에 "가입하면 ○○벨트 [가입하기]"(본인에게만) */}
+          {guest ? (
+            <GuestResultLine where="solo" belt={e.guestBelt ?? null} />
+          ) : (
+            e.belt && <BeltStrip step={e.belt.step} sub={nextText(e.belt.next)} onOpen={me ? () => setTableOpen(true) : undefined} />
           )}
         </section>
         {/* ★ R123 B7 → ★★ R124 3-2(찬종 "... 로 생략되어 있고 눌러 봐도 안 나와") — 질문 · 정답 · 해설 전부(말줄임 없음 · 접지 않음) */}

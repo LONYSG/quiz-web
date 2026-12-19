@@ -12,6 +12,7 @@
 // ★ 새로 만드는 버튼과 배지는 styles.css 의 라벨 규칙을 그대로 받는다 (D-022).
 // =============================================================================
 
+import { GuestBadge } from './GuestBits.js';
 import { markSkipVote } from './lateVote.js';
 import { openPersonCard, setPersonActions, warmPerson, type PersonActions } from './PersonCard.js';
 import { ReportButton } from './AppReport.js';
@@ -320,6 +321,8 @@ export default function Lobby({
   }, [mustRename, snapshot.room.state, openPopupId, setRenameOpen]);
 
   const me = snapshot.players.find((p) => p.accountId === snapshot.me.accountId);
+  // ★★★ R162 — 채팅 줄 이름 뒤 "손님" 딱지(지금 방에 있는 손님만 — 나간 사람의 옛 줄은 이름만)
+  const guestIds = new Set(snapshot.players.filter((p) => p.guest).map((p) => p.accountId));
   const state = snapshot.room.state;
   /**
    * ★★★ R040 — 모바일 키보드: **기본은 유지**, 이벤트 때만 내린다 (건우 확정).
@@ -1126,10 +1129,10 @@ export default function Lobby({
   const setTeam = (accountId: string, team: Team) => socket.emit('lobby.setTeam', { accountId, team });
   const seatDrag = useSeatDrag(teamEditable && snapshot.me.isHost, setTeam);
   const canPick = (accountId: string) => accountId !== snapshot.me.accountId || teamEditable;
-  const pickPlayer = (p: { accountId: string; nickname: string; colorIndex: number; avatarV?: number | null; connected: boolean }) => {
+  const pickPlayer = (p: { accountId: string; nickname: string; colorIndex: number; avatarV?: number | null; connected: boolean; guest?: true }) => {
     if (!canPick(p.accountId)) return;
     if (seatDrag.suppressed()) return;
-    openPersonCard({ accountId: p.accountId, nickname: p.nickname, colorIndex: p.colorIndex, avatarV: p.avatarV ?? null });
+    openPersonCard({ accountId: p.accountId, nickname: p.nickname, colorIndex: p.colorIndex, avatarV: p.avatarV ?? null, guest: p.guest === true });
   };
   // ★★★ R125 B1 — 자리에 앉은 사람의 업적 · 띠를 미리 읽어 둔다(눌렀을 때 다 그려진 사람 카드)
   const seatIds = snapshot.players.map((p) => p.accountId).join(',');
@@ -1313,6 +1316,7 @@ export default function Lobby({
                       <span className="nick" style={{ color: `var(--p${m.colorIndex})` }}>
                         {m.nickname}
                       </span>
+                      {guestIds.has(m.accountId) && <GuestBadge className="chat-guest" />}
                       {m.emojiId ? <Emoji id={m.emojiId} size={24} className="chat-emoji" /> : <ChatText text={m.text} mine={m.accountId === snapshot.me.accountId} masked={m.masked} />}
                     </p>
                   ),
@@ -1634,6 +1638,7 @@ export default function Lobby({
                       <span className="nick" style={{ color: `var(--p${m.colorIndex})` }}>
                         {m.nickname}
                       </span>
+                      {guestIds.has(m.accountId) && <GuestBadge className="chat-guest" />}
                       {m.emojiId ? (
                         // ★ R049 — 특별 이모티콘: 기본(float)은 로그에 32px 한 줄(큰 반응은 입력창 위에 떠 있다) · 대안(inline)은 로그 안에 96px
                         // ★ R057 — 채팅으로 보낸 이모티콘만 1~3개면 나란히

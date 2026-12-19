@@ -14,16 +14,24 @@ import { siteInfo } from './site.js';
 import BusyButton from './BusyButton.js';
 import { NICKNAME_LIMIT_HINT, nicknameFits, NICKNAME_TOO_LONG_MESSAGE, RULES } from '@quiz/shared';
 import BrandLogo from './BrandLogo.js';
+import Icon from './Icon.js';
+import { ChevronLeft } from 'lucide-react';
 import Notice from './Notice.js';
 
 interface Props {
   onAuthed: (account: Account) => void;
   /** 초대 링크로 들어온 경우, 로그인 후 이 방으로 들어간다 */
   pendingRoomId: string | null;
+  /** ★★★ R162 — 첫 화면에서 누른 쪽(로그인 · 회원가입) */
+  initialMode?: 'login' | 'signup';
+  /** ★★★ R162 — [← 뒤로] 첫 화면(손님이면 방 목록)으로 */
+  onBack?: () => void;
+  /** ★★★ R162 — 손님이 이미 있는 계정으로 로그인하러 왔다(한 줄 안내 · 회원가입 탭 = 지금 손님 줄을 회원으로) */
+  guest?: boolean;
 }
 
-export default function AuthScreen({ onAuthed, pendingRoomId }: Props) {
-  const [mode, setMode] = useState<'login' | 'signup'>('login');
+export default function AuthScreen({ onAuthed, pendingRoomId, initialMode = 'login', onBack, guest = false }: Props) {
+  const [mode, setMode] = useState<'login' | 'signup'>(initialMode);
   const [loginId, setLoginId] = useState('');
   const [password, setPassword] = useState('');
   const [nickname, setNickname] = useState('');
@@ -56,6 +64,13 @@ export default function AuthScreen({ onAuthed, pendingRoomId }: Props) {
 
   return (
     <>
+      {onBack && (
+        <div className="auth-back-row">
+          <button type="button" className="ghost tiny pop-back auth-back" data-auth-back aria-label="뒤로" onClick={onBack}>
+            <Icon icon={ChevronLeft} />
+          </button>
+        </div>
+      )}
       <div className="brand">
         <BrandLogo />
         <h1>퀴즈도장</h1>
@@ -74,9 +89,10 @@ export default function AuthScreen({ onAuthed, pendingRoomId }: Props) {
           )}
         </p>
       )}
-      {mode === 'login' && !betaGate && (
-        <p className="join-hint">
-          처음이면 <button type="button" className="link-btn" onClick={() => { setMode('signup'); setError(null); }}>회원가입</button> 먼저! 가입해야 들어갈 수 있어요.
+      {/* ★★★ R162 — "가입해야 들어갈 수 있어요" 는 지웠다(첫 화면의 [바로 시작] = 손님). 손님이 로그인하러 오면 한 줄 */}
+      {guest && mode === 'login' && (
+        <p className="join-hint" data-guest-login-hint>
+          로그인하면 지금 손님 기록은 사라져요. <button type="button" className="link-btn" onClick={() => { setMode('signup'); setError(null); }}>새로 가입</button>하면 이어집니다.
         </p>
       )}
 

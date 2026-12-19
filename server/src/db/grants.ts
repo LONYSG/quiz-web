@@ -11,19 +11,21 @@ import { query } from './pool.js';
 export interface GrantNotice {
   id: string;
   amount: number;
-  reason: 'feedback_adopted' | 'feedback_monthly_top' | 'admin' | 'signup' | 'rate' | 'team_win';
+  reason: 'feedback_adopted' | 'feedback_monthly_top' | 'admin' | 'signup' | 'rate' | 'team_win' | 'guest' | 'belt';
   /** 채택된 설문의 문제 질문 앞 30자 */
   question: string | null;
+  /** ★★★ R162 — 'guest'(손님 때 모은 포인트 nP) 줄만 글을 돌려준다(운영자 메모는 여전히 안 돌려줌) */
+  note?: string | null;
 }
 
 export async function claimUnseenGrants(accountId: string): Promise<GrantNotice[]> {
-  const r = await query<{ id: string; amount: number; reason: GrantNotice['reason']; question: string | null }>(
+  const r = await query<{ id: string; amount: number; reason: GrantNotice['reason']; question: string | null; note: string | null }>(
     `WITH g AS (
        UPDATE point_grants SET seen_at = now()
         WHERE account_id = $1 AND seen_at IS NULL
-        RETURNING id, amount, reason, ref_type, ref_id, created_at
+        RETURNING id, amount, reason, ref_type, ref_id, created_at, note
      )
-     SELECT g.id::text, g.amount, g.reason, left(q.question_text, 30) AS question
+     SELECT g.id::text, g.amount, g.reason, left(q.question_text, 30) AS question, CASE WHEN g.reason = 'guest' THEN g.note END AS note
        FROM g LEFT JOIN question_feedback f ON g.ref_type = 'question_feedback' AND f.id = g.ref_id
               LEFT JOIN questions q ON q.id = f.question_id
       ORDER BY g.created_at`,

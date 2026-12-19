@@ -22,9 +22,11 @@ interface Props {
   avatarV?: number | null;
   /** ★ R056 — 누르면 프로필 카드 */
   zoom?: boolean;
+  /** ★★★ R162 — 손님(카드에 띠 · 업적 자리를 비움) */
+  guest?: boolean;
 }
 
-export default function Avatar({ nickname, colorIndex, large, xs, accountId, avatarV, zoom }: Props) {
+export default function Avatar({ nickname, colorIndex, large, xs, accountId, avatarV, zoom, guest }: Props) {
   const [broken, setBroken] = useState(false);
   // ★ R074 (D-322 ①) — 사무실 모드: 사진 대신 첫 글자(`[닉]` 꼴 — 색 칸 없음)
   const office = useIsOffice();
@@ -48,7 +50,7 @@ export default function Avatar({ nickname, colorIndex, large, xs, accountId, ava
         onClick: (e: React.MouseEvent) => {
           e.stopPropagation();
           e.preventDefault();
-          openPersonCard({ accountId: accountId!, nickname, colorIndex, avatarV: broken ? null : avatarV });
+          openPersonCard({ accountId: accountId!, nickname, colorIndex, avatarV: broken ? null : avatarV, guest });
         },
       }
     : {};
