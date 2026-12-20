@@ -1582,6 +1582,15 @@ button.primary kbd {
     /* ★ R076 (D-326) — 사무실 블록과 같은 결함(1ms 전이 + 지문 맞춤 왕복) — 전이 없음으로 */
     transition: none !important;
   }
+  /* ★★★ R163 1 (찬종 12-20 "이모티콘 쳐도 개인 프로필 칸에 표시가 안되고 채팅창에만 · 한 번도 안 뜸") —
+     원인: 위 1ms 줄이 **사라짐 효과**(emoji-fade · special-fade — 3초 동안 보이다 끝에 투명 0 · forwards)까지 1ms 로 줄여
+     이모티콘이 생기자마자 끝 상태(투명 0)가 됐다. DOM · 크기(84px)는 그대로라 크기만 재던 검사(R138 · R074)는 못 잡았다.
+     윈도 "애니메이션 효과" 끔 · 원격 데스크톱 접속 · 아이폰 "동작 줄이기"에서 늘 난다.
+     고침: 자리 이모티콘 · 휴대폰 큰 반응은 움직임 없이 멈춘 채 보이고, 3초 뒤 사라지는 것은 코드(seatEmoji · floats 타이머)가 한다 — 사무실 테마(아래 R074 줄)와 같은 길 */
+  .seat-emoji-pop,
+  .special-float {
+    animation: none !important;
+  }
 }
 
 /* =============================================================================
@@ -8833,6 +8842,7 @@ button.preset.shake {
   caret-color: #cccccc;
 }
 [data-theme='office'] .seat-emoji-pop,
+[data-theme='office'] .special-float,
 [data-theme='office'] .ceremony,
 [data-theme='office'] .chat-line {
   animation: none !important;
@@ -11467,6 +11477,9 @@ button.pop-back {
   .yt-glow, .yt-confetti { display: none; }
   .yt-burst-pts { opacity: 1; animation: none; }
 }
+/* ★★★ R163 1 — 사무실 테마도 같은 길(모든 애니메이션 1ms 가 "+2P" 사라짐 효과를 바로 끝내 안 보이던 것 — 자리 이모티콘과 같은 원인) */
+[data-theme='office'] .yt-glow, [data-theme='office'] .yt-confetti { display: none !important; }
+[data-theme='office'] .yt-burst-pts { opacity: 1; animation: none !important; }
 /* (R128 D 의 해설 단추 줄 · 멈춤 상자 · 안내 한 줄은 R135 B 가 지우고 위 "R135 B" 한 곳으로 옮김) */
 
 /* ★★ R129 — 혼자 하기 "왕도는 있다"(아이템 칸 한 줄 · 켜고 끄기 = 있는 preset 꼴 · 잠김 = 옅은 꼴 · 새 색 없음) */
@@ -13973,3 +13986,16 @@ html[data-form='phone']:not(.kb-open) .solo-play.solo-fit-wide > .question-card.
 .draw-head.notag .draw-badge { display: none; }
 /* ★★★ R162 6-4 — 라이어 최종 투표 · 결과 알림: 변론이 없었으면 "변론 없음"(흐린 글 · 같은 말풍선 자리 · 높이 그대로) */
 .liar-bubble .liar-no-defense { font-weight: 600; font-size: 0.95rem; }
+/* ★★★ R163 2 — 넓은 모니터 배치 "안 가"(찬종 12-20 "왼쪽 오른쪽 채우는 게 나아 · ㅇㅇ 가로 하자" · R161 5-3 시험 css tmp/r161/plan-ga.css 를 진짜 코드로) — 폭 1921 이상만(1920×1080 이하는 1px 도 안 바뀜):
+   ① 참가자 왼쪽 · 오른쪽 열 상한 300 → 15vw(QHD 384 · 4K 576 — 두 열 그대로 · docs/27 §1)
+   ② 캐치 그림 카드 = 그림판에 딱 맞게(폭 = 그림판 한 변 + 카드 안쪽 여백 · 테두리 — DrawStage fit() 이 --draw-fit-w 로 같은 틀에서 적는다 · 그림판 크기가 바뀌는 순간(창 크기 · 도구 줄 · 힌트 띠) 그대로 따라감)
+   ③ 남는 폭은 채팅(상한 420 없앰 · 바닥 18rem) */
+@media (min-width: 1921px) {
+  :where(.ui-pc) .room .stage { grid-template-columns: 15vw minmax(0, 1fr) 15vw; }
+  /* gpt 사진 검수(4K): 열이 넓어지면 닉네임이 남는 폭을 다 먹어 띠 · 손님 딱지 · 기기 아이콘이 칸 오른쪽 끝으로 멀어졌다 → 닉네임은 글 폭만큼만(줄일 때는 그대로 줄어듦 · FitText) · 딱지는 닉네임 바로 뒤 */
+  :where(.ui-pc) .room .seat-top > .seat-nick { flex: 0 1 auto; }
+  /* 그림왕 투표(.draw-king — 같은 draw-card 꼴이지만 그림판이 없음)는 옛 배치 그대로 */
+  :where(.ui-pc) .room[data-state='DRAW'] .center:has(> .center-main > .draw-card:not(.draw-king)) > .center-main { flex: 0 1 auto; }
+  :where(.ui-pc) .room[data-state='DRAW'] .center-main > .draw-card:not(.draw-king) { width: var(--draw-fit-w, auto); max-width: 100%; }
+  :where(.ui-pc) .room[data-state='DRAW'] .center:has(> .center-main > .draw-card:not(.draw-king)) > .chat-card { max-width: none; min-width: 18rem; flex: 1 1 0; }
+}

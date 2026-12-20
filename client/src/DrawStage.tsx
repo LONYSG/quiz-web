@@ -309,6 +309,9 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
   };
   const card = useRef<HTMLElement>(null);
   const [side, setSide] = useState(0);
+  // ★★★ R163 2 — 넓은 모니터 카드 맞춤의 바닥: 머리 줄이 [제시어 변경] 글 단추 그대로 들어가는 폭(아래 머리 줄 fit 이 잰다 · 2048×1152 에서 카드가 그림판에 맞춰 46px 좁아지자 가장 긴 제시어 + "제시어 변경 3P" 가 아이콘으로 접혔다)
+  const headNeed = useRef(0);
+  const cardFit = useRef<(() => void) | null>(null);
   useEffect(() => {
     const el = card.current;
     if (!el) return undefined;
@@ -325,9 +328,16 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
       //   ★★★ R148 2부 ① — 키보드 없이 낮은 휴대폰(html.vh-low — 360×360 등)도 같은 바닥 48(웹킷 360×360 그리는 사람 도구 줄이 카드 밖 2px)
       const rootCl = document.documentElement.classList;
       const floor = rootCl.contains('kb-open') || rootCl.contains('vh-low') ? 48 : 120;
+      // ★★★ R163 2 — 넓은 모니터(PC · 폭 1921 이상) 안 가: 카드 폭 = 높이로 정해지는 그림판 한 변 + 안쪽 여백 · 테두리(styles "R163 2" 가 이 값으로 카드 폭을 둔다).
+      //   높이만 보고 정하므로 폭과 맞물려 돌지 않는다 · 값을 바로 적어 다음 그리기 전에 맞춘다(깜박임 없음) · 그 밖의 크기에서는 지운다(1920 이하 그대로)
+      if (document.documentElement.classList.contains('ui-pc') && window.matchMedia('(min-width: 1921px)').matches) {
+        const fitW = Math.ceil(Math.max(Math.max(floor, Math.floor(h)) + padX + parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth), headNeed.current));
+        if (el.style.getPropertyValue('--draw-fit-w') !== `${fitW}px`) el.style.setProperty('--draw-fit-w', `${fitW}px`);
+      } else if (el.style.getPropertyValue('--draw-fit-w')) el.style.removeProperty('--draw-fit-w');
       const s = Math.max(floor, Math.floor(Math.min(w, h)));
       setSide((old) => (old === s ? old : s));
     };
+    cardFit.current = fit;
     fit();
     const ro = new ResizeObserver(fit);
     ro.observe(el);
@@ -693,6 +703,17 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
       const fits = (w: number, side: number) => w > 0 && kw.scrollWidth + 2 * w + 2 * kgap + 1 <= inner - 2 * side - 2 * gap;
       // 잰 폭이 없으면 글 단추를 그려서 잰다(다음 틀에 다시) · 딱지 그대로 들어가면 0 · 딱지를 숨기면 들어가면 1 · 그래도 안 되면 아이콘 2
       const w = tierW.current[0];
+      // ★★★ R163 2 — 글 단추가 딱지를 숨기고라도 들어가는 머리 줄 폭(+ 카드 안쪽 여백 · 테두리) = 넓은 모니터 카드 맞춤의 바닥. 제시어 · 단추의 제 폭만 보므로 카드 폭과 맞물려 돌지 않는다
+      const c = card.current;
+      if (c && w > 0) {
+        const ccs = getComputedStyle(c);
+        const need = kw.scrollWidth + 2 * w + 2 * kgap + 1 + 2 * sideNoTag + 2 * gap + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight)
+          + parseFloat(ccs.paddingLeft) + parseFloat(ccs.paddingRight) + parseFloat(ccs.borderLeftWidth) + parseFloat(ccs.borderRightWidth);
+        if (Math.abs(need - headNeed.current) > 0.5) {
+          headNeed.current = need;
+          cardFit.current?.();
+        }
+      }
       const t: 0 | 1 | 2 = w === 0 ? 0 : fits(w, sideFull) ? 0 : fits(w, sideNoTag) ? 1 : 2;
       setRerollTier(t);
     };
@@ -704,6 +725,7 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
   }, [view.keyword, view.phase, view.amDrawer, view.round, rerollCost, rerollShort, rerollTier, compact, hintInHead]);
   useLayoutEffect(() => {
     tierW.current = [0, 0];
+    headNeed.current = 0;
     setRerollTier(0);
   }, [view.keyword, view.round, rerollCost, compact]);
 
