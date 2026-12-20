@@ -303,6 +303,9 @@ async function partSignup(ctx) {
           await P.evaluate("document.querySelector(\".guest-signup button[type='submit']\")?.click()");
           const gift = await P.waitFor('document.querySelector("[data-signup-gift]") !== null', 8000);
           const g = gift ? await P.evaluate("(() => { const m = document.querySelector('[data-signup-gift]'); return { carry: m.querySelector('[data-signup-carry]')?.innerText ?? '', belt: m.querySelector('[data-signup-belt]')?.innerText ?? '', title: m.querySelector('.signup-gift-title')?.innerText ?? '' }; })()") : null;
+          // ★ 가입 창이 내려가며 닫히는 동안(밀려 나가는 시트)을 찍지 않는다 — 끝난 뒤 두 단추가 맨 위에 온전히 보이는지 잰다(gpt 사진 10)
+          await sleep(700);
+          const giftTop = await P.evaluate("(() => [...document.querySelectorAll('[data-signup-gift] .signup-gift-actions button')].every((b) => { const r = b.getBoundingClientRect(); return r.bottom <= innerHeight && [0.2, 0.5, 0.8].every((f) => { const e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height * f); return e && b.contains(e); }); }))()");
           if (eng === 'chromium') await shot(P, lookDir(ROOT), `signup-gift-${env}`);
           await P.evaluate("document.querySelector('[data-signup-gift] .ghost')?.click()");
           await sleep(500);
@@ -311,9 +314,9 @@ async function partSignup(ctx) {
           await P.waitFor("document.querySelector('[data-gb-home]') !== null", 10000);
           const me = await P.evaluate("fetch('/api/auth/me').then((r) => r.json()).then((j) => j.account)");
           const db = await withPg(async (c) => (await c.query(`SELECT is_guest, login_id FROM accounts WHERE id = $1`, [id])).rows[0]);
-          const ok = gift && /50P/.test(g.title) && /12345P|12,345P/.test(g.carry.replace(/\s/g, '')) && /\+\d+P/.test(g.belt) && !after.btn && !after.badge && after.nick === nick && me.accountId === id && me.isGuest === false && db.is_guest === false && db.login_id === login;
+          const ok = gift && giftTop && /50P/.test(g.title) && /12345P|12,345P/.test(g.carry.replace(/\s/g, '')) && /\+\d+P/.test(g.belt) && !after.btn && !after.badge && after.nick === nick && me.accountId === id && me.isGuest === false && db.is_guest === false && db.login_id === login;
           if (!ok) bad += 1;
-          rows.push(`| ${eng} | ${env} | ${th} | 진짜 가입 | 선물 "${g?.title ?? '—'}" · "${g?.carry ?? ''}" · "${g?.belt ?? ''}" · 뒤: 단추 ${after.btn ? '남음✗' : '없음'} · 딱지 ${after.badge ? '남음✗' : '없음'} · 이름 ${after.nick} · 새로고침 회원 ${me.isGuest === false ? '○' : '✗'} · 같은 id ${me.accountId === id ? '○' : '✗'} | ${ok ? '✓' : '✗'} |`);
+          rows.push(`| ${eng} | ${env} | ${th} | 진짜 가입 | 선물 단추 ${giftTop ? '온전' : '가림✗'} · "${g?.title ?? '—'}" · "${g?.carry ?? ''}" · "${g?.belt ?? ''}" · 뒤: 단추 ${after.btn ? '남음✗' : '없음'} · 딱지 ${after.badge ? '남음✗' : '없음'} · 이름 ${after.nick} · 새로고침 회원 ${me.isGuest === false ? '○' : '✗'} · 같은 id ${me.accountId === id ? '○' : '✗'} | ${ok ? '✓' : '✗'} |`);
           created = created.filter((x) => x !== id);
         }
         await P.close();

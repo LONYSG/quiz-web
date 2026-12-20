@@ -184,8 +184,6 @@ export default function GameResult({ socket, players, result, isHost, myAccountI
         </p>
       )}
       {notice && <p className="info">{notice}</p>}
-      {/* ★★★ R162 3-4 — 손님 본인에게만: 가입하면 받을 것 한 줄 + [가입하기](판이 끝난 결과 화면 — 판 도중에는 없음) */}
-      {players.find((p) => p.accountId === myAccountId)?.guest && <GuestResultLine where="game" />}
 
       {/* ★★★ R056 — 이번 판 문제 평가(접이식 · 기본 펼침) — 정답 공개 때 못 누른 사람 · 기타 의견 */}
       {/* ★ R082 — 라이어 판은 문제가 없다 */}
@@ -205,6 +203,9 @@ export default function GameResult({ socket, players, result, isHost, myAccountI
         ) : (
           <p className="note">방장이 다음 게임을 준비 중입니다.</p>
         )}
+        {/* ★★★ R162 3-4 — 손님 본인에게만: 가입하면 받을 것 한 줄 + [가입하기](판이 끝난 결과 화면 — 판 도중에는 없음)
+            · 맨 아래 줄 오른쪽에 붙인다(PC 는 같은 줄 — 순위 칸을 줄이지 않는다 · 휴대폰은 다음 줄 가운데) */}
+        {players.find((p) => p.accountId === myAccountId)?.guest && <GuestResultLine where="game" />}
       </div>
     </section>
   );

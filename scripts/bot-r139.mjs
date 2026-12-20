@@ -6,7 +6,7 @@
 // =============================================================================
 
 export function makeR139({ makeBots, withDb, sleep, expect, expectTrue, log, topicsLoad }) {
-  const idOf = async (bot) => withDb(async (c) => (await c.query(`SELECT id::text AS id FROM accounts WHERE login_id = $1`, [bot.loginId])).rows[0]?.id ?? null);
+  const idOf = async (bot) => (bot.isGuest ? String(bot.accountId) : null) ?? withDb(async (c) => (await c.query(`SELECT id::text AS id FROM accounts WHERE login_id = $1`, [bot.loginId])).rows[0]?.id ?? null);
 
   async function r139a() {
     log('시나리오 r139a — ★★★ R139 1-A 혼자 하기 포기(시간 초과 길 · 목숨 −1 · 아이템 넘기기와 따로)');
@@ -165,7 +165,7 @@ export function makeR139({ makeBots, withDb, sleep, expect, expectTrue, log, top
       await b.waitFor(() => b.snapshot?.room.id === roomId, 6000, '입장');
     }
     const ids = await withDb(async (c) => new Map((await c.query(`SELECT id::text, login_id FROM accounts WHERE login_id = ANY($1)`, [bots.map((b) => b.loginId)])).rows.map((r) => [r.login_id, r.id])));
-    const idOf = (b) => ids.get(b.loginId);
+    const idOf = (b) => (b.isGuest ? String(b.accountId) : ids.get(b.loginId)); // ★ R162 — 손님 봇은 login_id 가 없다
     const byId = new Map(bots.map((b) => [idOf(b), b]));
     let m = host.mark();
     host.socket.emit('lobby.updateSettings', { questionCount: 5, mode: 'liar', minigameRounds: 3, liarMode: mode });
@@ -307,7 +307,7 @@ export function makeR139({ makeBots, withDb, sleep, expect, expectTrue, log, top
       await b.waitFor(() => b.snapshot?.room.id === roomId, 6000, '입장');
     }
     const ids = await withDb(async (c) => new Map((await c.query(`SELECT id::text, login_id FROM accounts WHERE login_id = ANY($1)`, [bots.map((b) => b.loginId)])).rows.map((r) => [r.login_id, r.id])));
-    const idOf = (b) => ids.get(b.loginId);
+    const idOf = (b) => (b.isGuest ? String(b.accountId) : ids.get(b.loginId)); // ★ R162 — 손님 봇은 login_id 가 없다
     const byId = new Map(bots.map((b) => [idOf(b), b]));
     const rounds = 2 * n;
     let m = host.mark();

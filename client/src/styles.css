@@ -2726,7 +2726,7 @@ body {
   :where(.ui-mobile) .next-row{
     flex-wrap: wrap;
   }
-  :where(.ui-mobile) .next-row button{
+  :where(.ui-mobile) .next-row > button{
     padding: 9px 18px;
     font-size: 1rem;
   }
@@ -12794,6 +12794,11 @@ button.skip-btn.confirm { background: var(--warn); border-color: var(--warn); co
    휴대폰 키보드가 떠 있으면(키보드 맞춤 kb-fit) 숨긴다 — 참가자 표 · 입력칸이 먼저(단계 딱지는 남음) */
 .liar-now { margin: 0; text-align: center; font-size: 0.85rem; font-weight: 800; line-height: 1.5; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: none; }
 :where(.ui-mobile) .room.kb-fit[data-state='LIAR'] .liar-now { display: none; }
+/* ★ R162 — 낮은 휴대폰(높이 620 아래 · 키보드 없음)에서 6명 한 줄 표(40 × 6)는 늘 보이는 줄까지 들어갈 자리가 없다(아이폰 SE 360×600: 판 덩어리 13 넘침 — R156 B 6명 · R161 은 4 · 7 · 10명만 쟀다)
+   → 키보드 맞춤 때와 같은 차례(참가자 표가 먼저)로 그 줄만 숨긴다 · 7명부터는 두 줄 표라 들어간다 · 단계 딱지는 남음 */
+@media (max-height: 620px) {
+  :where(.ui-mobile) .room[data-state='LIAR']:has(.liar-table.m:not(.many)[data-liar-table='6']) .liar-now { display: none; }
+}
 .liar-band-topic { flex: 0 0 auto; font-size: 0.78rem; font-weight: 700; color: var(--text-dim); white-space: nowrap; }
 .liar-band-topic b { color: var(--text); }
 .liar-band-word { flex: 1 1 auto; min-width: 0; text-align: center; font-size: 1.55rem; font-weight: 900; color: var(--accent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -13958,6 +13963,9 @@ html[data-form='phone']:not(.kb-open) .solo-play.solo-fit-wide > .question-card.
 .guest-result-line .guest-result-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .guest-result-line b { color: var(--accent); }
 .guest-result-line .guest-result-btn { margin: 0; flex: none; min-height: 32px; }
+.next-row { flex-wrap: wrap; row-gap: 6px; }
+.next-row .guest-result-line { margin: 0 0 0 auto; }
+:where(.ui-mobile) .next-row .guest-result-line { flex-basis: 100%; margin: 0; }
 .solo-result .guest-result-line { margin-top: var(--gap-block); padding-top: var(--gap-block); border-top: var(--bw) solid var(--border); }
 /* 가입 선물 창 — 손님 때 모은 것 · 띠 포인트 한 줄씩 */
 .signup-gift-more { margin: 2px 0 0; font-weight: 700; }
