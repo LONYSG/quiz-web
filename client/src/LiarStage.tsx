@@ -371,7 +371,7 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
         {table}
         <div className="liar-votebar" data-liar-votebar="discuss">
           {me && (
-            <button type="button" className="liar-vbtn" data-liar-discuss-end aria-pressed={view.myDiscussDone} onClick={discussToggle}>
+            <button type="button" className="liar-vbtn kbd-tail" data-liar-discuss-end aria-pressed={view.myDiscussDone} onClick={discussToggle}>
               <span className="liar-vbtn-label">
                 <Icon icon={Vote} /> 토론 끝
                 {!mobile && <kbd className="dim">Alt+S</kbd>}

@@ -43,7 +43,7 @@ import { closedPageHtml } from './closedPage.js';
 
 // ★ R111 — 닫힌 공개 자리에서도 내는 파일(로고 그림만)
 const CLOSED_OPEN_FILES = new Set(['/favicon.svg', '/favicon-32.png', '/apple-touch-icon.png']);
-import { activeCount, allRooms, findRoomByCodeOrId, getRoom, roomCount } from './rooms/registry.js';
+import { activeCount, findRoomByCodeOrId, getRoom, roomCount } from './rooms/registry.js';
 import { safe } from './http/safe.js';
 import { errMessage, logErr, logError, logLine } from './log.js';
 import { accountCacheSizes } from './accountCache.js';
@@ -304,20 +304,6 @@ async function main(): Promise<void> {
     // ★ R111 — open: 닫힌 공개 자리만 false(베타 · 열린 공개 · 자리 안 가름 = true)
     // ★★★ R116 — gongbang: 공방 스위치(화면이 메뉴를 그린다 · 꺼져 있으면 지금 화면 그대로)
     res.json({ ok: true, site, split: siteSplit(), open: !publicClosed(site), hidden: hiddenFor(site), publicUrl: site === 'friend' ? publicUrl() : null, ...(config.gongbang ? { gongbang: true } : {}), ...(config.solo ? { solo: true } : {}), ...(config.belt ? { belt: true } : {}), trim: config.trim });
-  });
-
-  // ★★★ R162 3-1 ⓒ — 첫 화면(로그인 전)의 살아 있는 숫자: 이 자리의 열린 방 수 · 접속한 사람 수(이름 · 방 코드 없음 · 메모리만 읽음)
-  app.get('/api/site/live', (_req, res) => {
-    const site = res.locals.site as Site;
-    let rooms = 0;
-    let people = 0;
-    for (const room of allRooms()) {
-      if (room.site !== site) continue;
-      rooms += 1;
-      people += activeCount(room);
-    }
-    res.setHeader('Cache-Control', 'no-store');
-    res.json({ ok: true, rooms, people });
   });
 
   app.use('/api/auth', authRouter);

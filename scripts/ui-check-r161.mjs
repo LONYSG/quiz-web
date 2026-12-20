@@ -481,12 +481,14 @@ const SOLONEXT_JS = `JSON.stringify((() => {
   const tl = Math.min(...rr.map((r) => r.left)), tr = Math.max(...rr.map((r) => r.right));
   const row = b.parentElement.getBoundingClientRect(), cs = getComputedStyle(q), qr = q.getBoundingClientRect();
   const cardC = qr.left + parseFloat(cs.paddingLeft) + (qr.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) / 2;
-  return { kind: b.dataset.soloNextBtn ?? 'resume', off: Math.round(((tl + tr) / 2 - cardC) * 10) / 10, offRow: Math.round(((tl + tr) / 2 - (row.left + row.width / 2)) * 10) / 10, dots: b.dataset.soloNext ?? '' };
+  // ★★★ R164 0 — 기대가 "카드 가운데"에서 "단추 가운데"로 바뀜(R161 4-2 의 기준이 틀렸다 — 찬종 12-20 사진) · off = 글 가운데 − 단추 가운데 · offCard 는 참고
+  const br = b.getBoundingClientRect();
+  return { kind: b.dataset.soloNextBtn ?? 'resume', off: Math.round(((tl + tr) / 2 - (br.left + br.width / 2)) * 10) / 10, offCard: Math.round(((tl + tr) / 2 - cardC) * 10) / 10, offRow: Math.round(((tl + tr) / 2 - (row.left + row.width / 2)) * 10) / 10, dots: b.dataset.soloNext ?? '' };
 })())`;
 async function soloFlow(ctx) {
   const { ROOT, BASE } = ctx;
   const rows = [['환경', '크기', '아이템', 'q-text 높이(스크롤/보임)', '칸 안 스크롤', '카드 높이', '[포기] y', '입력칸 y', '화면 스크롤']];
-  const nrows = [['환경', '크기', '단추', '글 가운데 차(카드)', '(줄)', '점']];
+  const nrows = [['환경', '크기', '단추', '글 가운데 차(단추 — R164)', '(줄)', '점']];
   const pick = (sql) => ctx.withPg(async (c) => (await c.query(sql)).rows[0]?.id);
   const base = `status = 'approved' AND is_active AND question_type = 'short_answer' AND general_hint IS NOT NULL`;
   const longQ = String(await pick(`SELECT id FROM questions WHERE ${base} ORDER BY length(question_text) + length(coalesce(general_hint, '')) DESC, id LIMIT 1`).catch(() => null));

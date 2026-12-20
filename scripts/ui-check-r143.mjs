@@ -625,6 +625,8 @@ export async function catalogFlow(ctx, { env = 'all', engine = 'both' }) {
             conLog.push({ id, eng, en, ...d0 });
             if (d.fails.length) { m.fails += 1; m.items.push({ name: `대비(${d.theme})`, n: d.n + d.borders, vis: d.n + d.borders, fails: d.fails.slice(0, 4).map((f) => `${f.k} ${f.el} '${f.text}' ${f.ratio}<${f.need} ${f.fg}/${f.bg}${f.o < 0.95 ? ' 투명도 ' + f.o : ''}`) }); }
           }
+          // ★★★ R164 0-1 — 단추 글 가운데 쓸기(ctx.onMeasure 가 있으면 — ui-check --r164=btn)
+          if (ctx.onMeasure) await ctx.onMeasure(P, id, en).catch((e) => console.log(`  [catalog] onMeasure ${id} ${String(e.message).slice(0, 80)}`));
           const file = await shot(P, sdir(ROOT), `cat-${eng}-${en}-${id}`);
           void file;
           res.push({ id, eng, en, st: m.fails ? '실패' : '측정', d: presentLine(m), sc: sceneLine(chk.scene) });

@@ -11127,12 +11127,17 @@ button.solo-item kbd { font-size: 0.7rem; }
 :where(.ui-pc) .solo-explain-actions { --solo-side-w: 11.5em; } /* PC = 단축키 글(Alt+P)까지 · 글자 크기를 따라 커진다(1920 에서 172px 넘침 — r135 M-7) */
 .solo-explain-actions > .solo-side-btn { min-width: 0; overflow: hidden; white-space: nowrap; }
 .solo-explain-actions kbd { margin-left: 2px; }
-/* ★★★ R161 4-2 — [다음 문제] · [결과 보기] · [이어 하기] 글을 카드 가운데 세로선에: 곁 단추(일시정지 · 다시하기)가 있으면 그 폭 + 사이만큼 오른쪽 안쪽 여백을 더 줘
-   글 상자의 가운데 = 줄(카드 안쪽)의 가운데 · 점 · 화살표 · Enter 는 단추 오른쪽 끝에 따로(절대 자리 — 글을 밀지 않는다 · 누른 뒤에도 그대로) */
-.solo-explain-actions > .solo-main-btn { position: relative; }
+/* ★★★ R164 0(R161 4-2 고침) — [다음 문제] · [결과 보기] · [이어 하기] 글(아이콘 + 글 묶음)의 가운데 = **그 단추 상자의 가운데**(1px)
+   R161 4-2 는 글을 카드 가운데에 두려고 오른쪽 안쪽 여백만 크게 줘(곁 단추 폭 + 8) 글이 단추 안에서 58~96px 왼쪽으로 치우쳤다(휴대폰은 ▶ 가 단추 밖으로)
+   · 점 · 화살표 · Enter 꼬리는 오른쪽 끝 제자리(절대 자리 — 글을 밀지 않는다) · 꼬리가 있는 단추는 양쪽 안쪽 여백을 꼬리 몫만큼 **같이** 잡는다(겹침 0 · 가운데 그대로) */
+/* 휴대폰 꼬리 = 화살표(1.15em) 또는 점 셋(8px × 3 + 5px × 2 · 켜진 점 1.2배 ≈ 36px) · 오른쪽 10 + 꼬리 36 + 틈 4 = 50(폴드 접은 344 폭 주 단추 162 에서 글 55 + 틈 ≥ 4 — R164 실측) */
+.solo-explain-actions > .solo-main-btn { position: relative; padding-left: 16px; padding-right: 16px; --solo-tail-pad: 50px; }
+.solo-explain-actions > .solo-main-btn > .solo-main-tail { right: 10px; }
+:where(.ui-pc) .solo-explain-actions > .solo-main-btn > .solo-main-tail { right: 14px; }
+:where(.ui-pc) .solo-explain-actions > .solo-main-btn { --solo-tail-pad: calc(14px + 5.4em + 6px); }
+.solo-explain-actions > .solo-main-btn:has(> .solo-main-tail) { padding-left: var(--solo-tail-pad); padding-right: var(--solo-tail-pad); }
 .solo-explain-actions > .solo-main-btn > .solo-main-label { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
-.solo-explain-actions > .solo-main-btn > .solo-main-tail { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); display: inline-flex; align-items: center; gap: 6px; pointer-events: none; }
-.solo-explain-actions > .solo-side-btn + .solo-main-btn { padding-left: 16px; padding-right: calc(16px + var(--solo-side-w, 108px) + 8px); }
+.solo-explain-actions > .solo-main-btn > .solo-main-tail { position: absolute; top: 50%; transform: translateY(-50%); display: inline-flex; align-items: center; gap: 6px; pointer-events: none; }
 /* ★★★ R138 G — "곧 넘어감" 점 부품 하나(NextDots.tsx) — 혼자 하기 · 같이 하기 · 미니게임 · 캐치 · 라이어 같은 꼴 */
 .next-dots { display: inline-flex; align-items: center; gap: 5px; vertical-align: middle; }
 .next-dots span { width: 8px; height: 8px; border-radius: 99px; background: var(--border); transition: background 120ms ease, transform 200ms var(--ease-pop); }
@@ -12754,13 +12759,19 @@ html.tab-land.kb-open .room.kb-fit[data-state='MINIGAME'] .quiz-stage.photoyear-
    · 글이 바뀌어도 폭 그대로: 바뀔 글을 한 칸(grid 1/1)에 겹치고 지금 글만 보인다
    · confirm = "한 번 더 누르면 포기"(경고 색 · 2초)
    ============================================================================= */
-button.skip-btn .skip-btn-label { display: inline-grid; justify-items: center; }
+button.skip-btn .skip-btn-label { display: inline-grid; justify-items: center; align-items: center; }
 button.skip-btn .skip-btn-label > span { grid-area: 1 / 1; white-space: nowrap; }
 button.skip-btn .skip-btn-label > .skip-btn-alt { visibility: hidden; }
+/* ★★★ R164 0-1 — 변형 하나 = 아이콘 + 글 + 단축키 묶음(사이 4px = 옛 단추 안 틈) · 겹친 칸 가운데 → 보이는 묶음이 단추 가운데 */
+button.skip-btn .skip-btn-var { display: inline-flex; align-items: center; gap: 4px; }
 button.skip-btn.confirm { background: var(--warn); border-color: var(--warn); color: #fff; }
 /* 혼자 하기 문제 카드 맨 아래 줄 = 같이 하기 넘기기 줄과 같은 자리 · 같은 꼴(action-bar q-foot) · 해설 단추 줄과 같은 높이 44 */
 .question-card.solo-q .action-bar.q-foot.solo-q-foot { margin-top: var(--gap-block); }
 .question-card.solo-q .action-bar.q-foot.solo-q-foot button.skip-btn { height: 44px; min-height: 44px; }
+/* ★★★ R164 1 — 혼자 하기는 그 줄에 [포기] 하나뿐 → 단추 상자의 가운데 = 카드(줄) 가운데 세로선(같이 하기 넘기기 줄은 그대로 · .solo-q-foot 에만)
+   단추 폭은 가장 긴 글("한 번 더 누르면 포기")로 고정이라 글이 바뀌어도 자리 그대로 */
+.question-card.solo-q .action-bar.q-foot.solo-q-foot { justify-content: center; }
+.question-card.solo-q .action-bar.q-foot.solo-q-foot > .skip-box { flex: 0 1 auto; justify-content: center; }
 /* ★★★ R139 1-F — 휴대폰 결과 순위표 8명 이상(10명 · 360×600 에서 127px 넘쳤다 · 퀴즈 · 노래 같은 부품) — 줄 높이(위아래 여백)만 줄인다 · 글자 그대로 */
 :where(.ui-mobile) .room .ranking.many {
   gap: 3px;
@@ -13925,15 +13936,6 @@ html[data-form='phone']:not(.kb-open) .solo-play.solo-fit-wide > .question-card.
 .first-screen .first-auth .link-btn { min-height: 40px; padding: 0 6px; }
 .first-screen .first-invite { margin: 0; }
 .first-screen [data-alert], .first-screen .notice { margin: 0; }
-/* ⓑ 게임 넷 — 공방 종류 칸 꼴 그대로(누르는 칸이 아님 · 커서 없음) */
-.first-games { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: min(100%, 22rem); }
-.first-games .first-game { cursor: default; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 2px; border-radius: var(--radius-sm); background: var(--surface); color: var(--kc); border: var(--bw) solid var(--border); }
-.first-games .first-game svg { width: 1.25em; height: 1.25em; }
-.first-games .first-game b { font-size: 0.8rem; white-space: nowrap; }
-.first-games .first-game.k-solo { --kc: var(--accent); }
-/* ⓒ 살아 있는 숫자 한 줄(높이 고정 — 숫자가 오기 전에도 자리만) */
-.first-live { margin: 0; min-height: 1.5em; font-size: 0.95rem; font-weight: 700; color: var(--text); }
-.first-live b { color: var(--accent); }
 @media (max-height: 599.98px) {
   .first-screen { padding: 0; gap: 8px; }
   .first-screen .brand-mark { width: 48px; height: 48px; }
@@ -13999,3 +14001,14 @@ html[data-form='phone']:not(.kb-open) .solo-play.solo-fit-wide > .question-card.
   :where(.ui-pc) .room[data-state='DRAW'] .center-main > .draw-card:not(.draw-king) { width: var(--draw-fit-w, auto); max-width: 100%; }
   :where(.ui-pc) .room[data-state='DRAW'] .center:has(> .center-main > .draw-card:not(.draw-king)) > .chat-card { max-width: none; min-width: 18rem; flex: 1 1 0; }
 }
+
+/* =============================================================================
+   ★★★ R164 0-1 — 단축키(kbd)가 붙은 단추: 아이콘 + 글 묶음은 단추 가운데(1px) · 단축키는 오른쪽 끝 꼬리(절대 자리 — 글을 밀지 않는다)
+   gpt 검수(R164): 단축키까지 한 묶음으로 가운데에 두면 아이콘 + 글이 25~35px 왼쪽으로 보였다([포기] · [일시정지] · 블랙잭 · [토론 끝])
+   · 양쪽 안쪽 여백을 꼬리 몫(단축키 다섯 글자 · 0.7rem 고정폭 ≈ 2.2rem + 안쪽 여백 · 테두리 14 + 틈 4)만큼 같이 잡는다 → 겹침 0 · 가운데 그대로
+   · 휴대폰은 단축키가 없어(kbd 안 그림) 옛 여백 그대로 — :has(kbd) 일 때만
+   ============================================================================= */
+button.kbd-tail:has(kbd) { position: relative; --kt-pad: 14px; --kt-w: calc(2.2rem + 18px); padding-left: calc(var(--kt-pad) + var(--kt-w)); padding-right: calc(var(--kt-pad) + var(--kt-w)); }
+button.kbd-tail kbd { position: absolute; right: var(--kt-pad, 14px); top: 50%; transform: translateY(-50%); margin: 0; }
+button.solo-side-btn.kbd-tail:has(kbd) { --kt-pad: 8px; }
+:where(.ui-pc) .solo-explain-actions { --solo-side-w: 13.5em; } /* R164 — [일시정지] 글 가운데 + 오른쪽 Alt+P 꼬리가 겹치지 않는 폭(옛 11.5em) */

@@ -173,10 +173,10 @@ export function BlackjackPlay({ socket, view, serverNow, mobile, nameOf, myAccou
       />
       {canPlay && (
         <div className="bj-actions">
-          <button type="button" className="primary bj-hit" data-bj-hit disabled={done || mine?.waiting} onPointerDown={(e) => { e.preventDefault(); send('hit'); }}>
+          <button type="button" className="primary bj-hit kbd-tail" data-bj-hit disabled={done || mine?.waiting} onPointerDown={(e) => { e.preventDefault(); send('hit'); }}>
             한 장 더{!mobile && <kbd>Space</kbd>}
           </button>
-          <button type="button" className="ghost bj-stand" data-bj-stand disabled={done} onClick={() => send('stand')}>
+          <button type="button" className="ghost bj-stand kbd-tail" data-bj-stand disabled={done} onClick={() => send('stand')}>
             멈춤{!mobile && <kbd>Enter</kbd>}
           </button>
         </div>

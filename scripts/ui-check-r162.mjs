@@ -17,7 +17,8 @@ import { toResult } from './ui-check-r154.mjs';
 
 export const TAG = () => process.env.R162_TAG ?? 'after';
 const tdir = (ROOT) => path.join(ROOT, 'tmp', 'r162');
-const firstDir = (ROOT) => path.join(ROOT, 'docs', 'design', 'r162', 'first');
+// ★★★ R164 2 — 첫 화면은 시안 a 하나(찬종 12-20) · 사진은 R162_FIRST_DIR 이 있으면 거기(R164 = docs/design/r164/first)
+const firstDir = (ROOT) => (process.env.R162_FIRST_DIR ? path.resolve(ROOT, process.env.R162_FIRST_DIR) : path.join(ROOT, 'docs', 'design', 'r162', 'first'));
 const lookDir = (ROOT) => path.join(ROOT, 'docs', 'design', 'r162', 'look');
 const listOr = (k, def) => (process.env[k] ? process.env[k].split(',') : def);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -43,7 +44,9 @@ async function measure(P, alignSpec, present = []) {
   const b = JSON.parse(await P.evaluate(BREAK_JS));
   const a = alignSpec ? JSON.parse(await P.evaluate(ALIGN_JS(alignSpec))) : { fails: [], n: 0 };
   const miss = [];
-  for (const [name, sel] of present) {
+  for (const [name, sel, want] of present) {
+    // ★ R164 — 셋째 값 0 = 없어야 한다(보이는 것이 하나도 없어야 통과)
+    if (want === 0) { const n = await P.evaluate(`[...document.querySelectorAll(${JSON.stringify(sel)})].filter((x) => x.getClientRects().length).length`); if (n) miss.push(`${name} ${n}개 있음`); continue; }
     const ok = await P.evaluate(`(() => { const e = [...document.querySelectorAll(${JSON.stringify(sel)})].find((x) => x.getClientRects().length); if (!e) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.bottom <= innerHeight + 0.5 && r.right <= innerWidth + 0.5 && r.top >= -0.5; })()`);
     if (!ok) miss.push(name);
   }
@@ -55,7 +58,7 @@ async function measure(P, alignSpec, present = []) {
   if (b.nWrap) fails.push(`줄바뀜 ${b.wrap.join(' / ')}`);
   if (b.textOver?.length) fails.push(`글 넘침 ${b.textOver.join(' / ')}`);
   for (const f of a.fails) fails.push(`${f.k} ${f.what} ${f.d}`);
-  for (const m of miss) fails.push(`없음 ${m}`);
+  for (const m of miss) fails.push(/있음$/.test(m) ? m : `없음 ${m}`);
   return { ok: fails.length === 0, fails, b, a };
 }
 const cell = (m) => (m.ok ? '✓' : `✗ ${m.fails.slice(0, 3).join('<br>')}`);
@@ -109,61 +112,35 @@ async function guestBot(ctx, nick = null) {
 // ─────────────────────────────────────────────────────────────────────────────
 async function partFirst(ctx) {
   const { BASE, ROOT } = ctx;
-  const rows = ['| 엔진 | 크기 | 테마 | 시안 | 살아 있는 숫자 | 잣대 |', '|---|---|---|---|---|---|'];
+  const rows = ['| 엔진 | 크기 | 테마 | 시안 | [바로 시작] 가운데 차(화면) | 잣대 |', '|---|---|---|---|---|---|'];
   let bad = 0;
-  const shotEnvs = new Set(['m360s', 'm390', 'ipadmini-p', 'pc', 'pc-fhd', 'pc-qhd']);
-  // 숫자가 있는 상태(시안 c) — 회원 봇 방 둘
-  const bots = [];
-  for (const live of [0, 1]) {
-    if (live === 1) {
-      for (let i = 0; i < 2; i += 1) {
-        const m = await sockBot(ctx, `r162fl${i}${Date.now().toString(36).slice(-3)}`, `첫화면방${i}${Date.now().toString(36).slice(-2)}`.slice(0, 10));
-        m.emit('room.create', { title: `R162 첫 화면 ${i}`, kind: 'quiz', maxPlayers: 8 });
-        bots.push(m);
-        await sleep(300);
-      }
-    }
-    for (const env of [...PHONES, ...PCS]) {
-      for (const eng of engOf(env)) {
-        for (const th of live ? ['pastel'] : themes()) {
-          for (const v of live ? ['c'] : ['a', 'b', 'c']) {
-            if (th !== 'pastel' && !['m360s', 'pc'].includes(env)) continue;
-            const P = await openPage(eng, env, `r162f-${eng}-${env}`, { base: BASE });
-            await P.ctx.addInitScript(`try { localStorage.setItem('qw.r162.first', '${v}'); localStorage.setItem('qw.theme.v1', '${th}'); } catch {}`);
-            await P.goto(BASE);
-            await P.waitFor("document.querySelector('[data-first-start]') !== null", 10000);
-            await sleep(v === 'c' ? 1200 : 500);
-            const m = await measure(
-              P,
-              { root: '.first-screen', checks: [{ k: 'A3', el: '.first-screen > .brand' }, { k: 'A3', el: '.first-start' }, { k: 'A3', el: '.first-auth' }, { k: 'A8', els: '.first-screen *' }] },
-              [['[바로 시작]', '[data-first-start]'], ['[로그인]', '[data-first-login]'], ['[회원가입]', '[data-first-signup]'], ...(v === 'b' ? [['게임 넷', '[data-first-games]']] : []), ...(v === 'c' ? [['숫자 줄', '[data-first-live]']] : [])],
-            );
-            const liveTxt = v === 'c' ? (await P.evaluate("document.querySelector('[data-first-live]')?.innerText ?? ''")).replace(/\s+/g, ' ') : '—';
-            if (!m.ok) bad += 1;
-            rows.push(`| ${eng} | ${env} | ${th} | ${v} | ${liveTxt} | ${cell(m)} |`);
-            if (eng === 'chromium' && shotEnvs.has(env) && (th === 'pastel' || env === 'm360s' || env === 'pc')) {
-              await P.evaluate(HIDE_TOAST);
-              await shot(P, firstDir(ROOT), `${v}-${env}-${th}${live ? '-live' : ''}`);
-            }
-            await P.close();
-          }
+  const shotEnvs = new Set(['m360s', 'm390', 'ipadmini-p', 'pc', 'pc-fhd', 'pc-qhd', 'pc-uhd']);
+  // ★★★ R164 2 — 시안 a 하나(로고 + 큰 [바로 시작] + 작은 [로그인] · [회원가입]) · 시안 b · c 와 qw.r162.first 는 지웠다
+  for (const env of [...PHONES, ...PCS]) {
+    for (const eng of engOf(env)) {
+      for (const th of themes()) {
+        if (th !== 'pastel' && !['m360s', 'm390', 'pc', 'pc-fhd', 'pc-qhd'].includes(env)) continue;
+        const P = await openPage(eng, env, `r162f-${eng}-${env}`, { base: BASE });
+        await P.ctx.addInitScript(`try { localStorage.setItem('qw.theme.v1', '${th}'); } catch {}`);
+        await P.goto(BASE);
+        await P.waitFor("document.querySelector('[data-first-start]') !== null", 10000);
+        await sleep(500);
+        const m = await measure(
+          P,
+          { root: '.first-screen', checks: [{ k: 'A3', el: '.first-screen > .brand' }, { k: 'A3', el: '.first-start' }, { k: 'A3', el: '.first-auth' }, { k: 'A8', els: '.first-screen *' }] },
+          [['[바로 시작]', '[data-first-start]'], ['[로그인]', '[data-first-login]'], ['[회원가입]', '[data-first-signup]'], ['게임 넷(없어야)', '[data-first-games]', 0], ['숫자 줄(없어야)', '[data-first-live]', 0]],
+        );
+        const d = await P.evaluate("(() => { const b = document.querySelector('[data-first-start]').getBoundingClientRect(); return Math.round((b.left + b.width / 2 - document.documentElement.clientWidth / 2) * 10) / 10; })()");
+        const ok = m.ok && Math.abs(d) <= 1;
+        if (!ok) bad += 1;
+        rows.push(`| ${eng} | ${env} | ${th} | a | ${d} | ${cell(m)}${Math.abs(d) > 1 ? ' · 가운데 아님' : ''} |`);
+        if (eng === 'chromium' && shotEnvs.has(env)) {
+          await P.evaluate(HIDE_TOAST);
+          await shot(P, firstDir(ROOT), `a-${env}-${th}`);
         }
+        await P.close();
       }
     }
-  }
-  for (const b of bots) b.close();
-  // 셋을 나란히(휴대폰 · PC) — 찍은 사진 셋을 한 장에
-  for (const env of ['m390', 'pc']) {
-    const P = await openPage('chromium', 'pc-fhd', 'r162f-cmp', { base: BASE });
-    const imgs = ['a', 'b', 'c'].map((v) => `file:///${path.join(firstDir(ROOT), `${v}-${env}-pastel.png`).replace(/\\/g, '/')}`);
-    const html = `<!doctype html><meta charset=utf-8><body style="margin:0;background:#ddd;display:flex;gap:24px;padding:24px;align-items:flex-start;font:700 28px sans-serif">${imgs.map((src, i) => `<figure style="margin:0;flex:1;text-align:center"><figcaption style="margin-bottom:10px">시안 ${'abc'[i]}${i === 1 ? ' (추천)' : ''}</figcaption><img src="${src}" style="width:100%;border:1px solid #999;background:#fff"></figure>`).join('')}</body>`;
-    const f = path.join(tdir(ROOT), `cmp-${env}.html`);
-    mkdirSync(tdir(ROOT), { recursive: true });
-    writeFileSync(f, html);
-    await P.pw.goto(`file:///${f.replace(/\\/g, '/')}`);
-    await sleep(800);
-    await P.pw.screenshot({ path: path.join(firstDir(ROOT), `compare-${env === 'pc' ? 'pc' : 'phone'}.png`), fullPage: true });
-    await P.close();
   }
   writeTable(tdir(ROOT), `${TAG()}-first.md`, rows);
   console.log(`[r162 first] ${rows.length - 2}칸 · 걸림 ${bad}`);

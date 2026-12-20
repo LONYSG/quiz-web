@@ -30,7 +30,7 @@ export default function SkipButton({ icon, label, alt = [], tone = 'normal', pre
   return (
     <button
       type="button"
-      className={['skip-btn', tone === 'voted' ? 'voted' : '', tone === 'confirm' ? 'confirm' : ''].filter(Boolean).join(' ')}
+      className={['skip-btn', kbd ? 'kbd-tail' : '', tone === 'voted' ? 'voted' : '', tone === 'confirm' ? 'confirm' : ''].filter(Boolean).join(' ')}
       disabled={disabled}
       aria-pressed={pressed}
       aria-label={ariaLabel}
@@ -38,15 +38,17 @@ export default function SkipButton({ icon, label, alt = [], tone = 'normal', pre
       onClick={onClick}
       {...data}
     >
-      <Icon icon={icon} />{' '}
+      {/* ★★★ R164 0-1 — 아이콘 + 글 + 단축키를 한 묶음(변형마다)으로 겹쳐 둔다: 보이는 묶음이 단추 가운데(1px) · 폭은 가장 긴 변형 그대로
+          (옛 꼴 = 아이콘 · 겹친 글 칸 · kbd 가 따로라 짧은 글("포기")일 때 보이는 묶음이 왼쪽으로 치우쳤다) */}
       <span className="skip-btn-label">
         {labels.map((l, i) => (
-          <span key={l} aria-hidden={i > 0 ? true : undefined} className={i > 0 ? 'skip-btn-alt' : undefined}>
-            {l}
+          <span key={l} aria-hidden={i > 0 ? true : undefined} className={i > 0 ? 'skip-btn-var skip-btn-alt' : 'skip-btn-var'}>
+            <Icon icon={icon} />
+            <span className="skip-btn-text">{l}</span>
+            {kbd && <kbd className="dim">{kbd}</kbd>}
           </span>
         ))}
       </span>
-      {kbd && <kbd className="dim">{kbd}</kbd>}
     </button>
   );
 }

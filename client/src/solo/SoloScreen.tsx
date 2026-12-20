@@ -935,7 +935,7 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
                     {last.nextAt !== null && (
                       <button
                         type="button"
-                        className="solo-side-btn solo-pause-btn"
+                        className="solo-side-btn solo-pause-btn kbd-tail"
                         data-solo-pause
                         disabled={!canPause || pauseSent === last.n}
                         onClick={() => doPause('button')}
@@ -1033,7 +1033,8 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
               <Icon icon={ITEM_ICON[it.kind]} />
               <span>{it.label}</span>
               <b className="mono">{left[it.kind]}</b>
-              {!mobile && <kbd className="dim">Alt+{it.key}</kbd>}
+              {/* R164 — 아이템 단추는 좁아(셋이 한 줄) 단축키까지 한 묶음으로 가운데(data-kbd-in — 단추 글 가운데 쓸기가 묶음에 넣는다) */}
+              {!mobile && <kbd className="dim" data-kbd-in="">Alt+{it.key}</kbd>}
             </button>
           ))}
         </div>
