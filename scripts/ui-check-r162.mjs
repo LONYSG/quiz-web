@@ -110,9 +110,53 @@ async function guestBot(ctx, nick = null) {
 // ─────────────────────────────────────────────────────────────────────────────
 // first — 첫 화면 시안 셋(사진 · 잼)
 // ─────────────────────────────────────────────────────────────────────────────
+// ★★★ R165 1 — 맨 아래 줄(.foot): [테마 · 소리] 알약 · 제보 · ▶ 퀴즈도장 — 세로 가운데 차 · 한 줄 · 아이콘 ↔ 글 틈 · 묶음 사이 · 양끝 여백 · 넘침
+const FOOT_JS = `JSON.stringify((() => {
+  const f = [...document.querySelectorAll('.foot')].find((e) => e.getClientRects().length);
+  if (!f) return { none: true };
+  const r1 = (x) => Math.round(x * 10) / 10;
+  const glyph = (e) => { const r = document.createRange(); r.selectNodeContents(e); const rs = [...r.getClientRects()].filter((x) => x.width > 0); if (!rs.length) return null; return { l: Math.min(...rs.map((x) => x.left)), r: Math.max(...rs.map((x) => x.right)), t: Math.min(...rs.map((x) => x.top)), b: Math.max(...rs.map((x) => x.bottom)) }; };
+  const pill = f.querySelector('.prefs > .prefs-toggle'), rep = f.querySelector('.report-link .link-btn'), yt = f.querySelector('.yt-link');
+  const items = [];
+  if (pill) { const b = pill.getBoundingClientRect(); items.push(['알약', b.left, b.right, b.top + b.height / 2]); }
+  // 제보: 글 칸(밑줄 글) · 퀴즈도장: 아이콘 ~ 글(보이는 것)
+  if (rep) { const g = glyph(rep); if (g) items.push(['제보', g.l, g.r, (g.t + g.b) / 2]); }
+  if (yt) { const ic = yt.querySelector('svg, .ico'), g = glyph(yt); const ib = ic ? ic.getBoundingClientRect() : null; if (g) { const l = ib ? Math.min(g.l, ib.left) : g.l, r = ib ? Math.max(g.r, ib.right) : g.r; const cy = ib ? ib.top + ib.height / 2 : (g.t + g.b) / 2; items.push(['퀴즈도장', l, r, cy]); } }
+  const cs = getComputedStyle(f), fl = f.getBoundingClientRect().left + parseFloat(cs.paddingLeft), fr = f.getBoundingClientRect().right - parseFloat(cs.paddingRight);
+  const cys = items.map((x) => x[3]);
+  const out = { n: items.length, dy: cys.length ? r1(Math.max(...cys) - Math.min(...cys)) : null, edgeL: items.length ? r1(items[0][1] - fl) : null, edgeR: items.length ? r1(fr - items[items.length - 1][2]) : null, over: r1(f.scrollWidth - f.clientWidth), fw: r1(fr - fl), w: items.map((x) => r1(x[2] - x[1])), gap: parseFloat(cs.columnGap) || 0 };
+  // 알약 안: 아이콘 ↔ 제 글 틈(묶음마다) · 묶음 사이(앞 글 끝 → 뒤 아이콘 시작)
+  const grps = pill ? [...pill.querySelectorAll('.pt-grp')] : [];
+  if (grps.length === 2) {
+    const ig = (g) => { const i = g.querySelector('svg, .ico').getBoundingClientRect(), t = glyph(g.querySelector('.pt-lbl')); return { gap: r1(t.l - i.right), il: i.left, tr: t.r }; };
+    const a = ig(grps[0]), b = ig(grps[1]);
+    out.icoGap = [a.gap, b.gap];
+    out.grpGap = r1(b.il - a.tr);
+    const pb = pill.getBoundingClientRect();
+    out.pillPad = [r1(a.il - pb.left), r1(pb.right - b.tr)];
+  } else out.icoGap = null;
+  return out;
+})())`;
+function footBad(ft) {
+  if (!ft || ft.none) return ' 아래 줄 없음';
+  let s = '';
+  if (ft.n !== 3) s += ` 줄 덩어리 ${ft.n}`;
+  if (ft.dy === null || ft.dy > 1) s += ` 세로 가운데 차 ${ft.dy}`;
+  if (Math.abs(ft.edgeL - ft.edgeR) > 1) s += ` 양끝 여백 ${ft.edgeL}/${ft.edgeR}`;
+  if (ft.over > 0) s += ` 넘침 ${ft.over}`;
+  if (!ft.icoGap) s += ' 알약 묶음 없음';
+  else {
+    if (Math.abs(ft.icoGap[0] - ft.icoGap[1]) > 1 || ft.icoGap[0] < 2) s += ` 아이콘 틈 ${ft.icoGap.join('/')}`;
+    if (ft.grpGap < Math.max(...ft.icoGap) + 4) s += ` 묶음 사이 ${ft.grpGap}`;
+    if (Math.abs(ft.pillPad[0] - ft.pillPad[1]) > 1) s += ` 알약 안 여백 ${ft.pillPad.join('/')}`;
+  }
+  return s;
+}
+const footCell = (ft) => (ft && !ft.none ? `가운데 차 ${ft.dy} · 양끝 ${ft.edgeL}/${ft.edgeR} · 아이콘 틈 ${ft.icoGap ? ft.icoGap.join('/') : '-'} · 묶음 사이 ${ft.grpGap ?? '-'} · 알약 안 ${ft.pillPad ? ft.pillPad.join('/') : '-'} · 넘침 ${ft.over} · 폭 ${ft.fw}=${ft.w.join('+')}` : '없음');
+
 async function partFirst(ctx) {
   const { BASE, ROOT } = ctx;
-  const rows = ['| 엔진 | 크기 | 테마 | 시안 | [바로 시작] 가운데 차(화면) | 잣대 |', '|---|---|---|---|---|---|'];
+  const rows = ['| 엔진 | 크기 | 테마 | 화면 | [바로 시작] 가운데 차(화면) | 잣대 | 아래 줄(R165) |', '|---|---|---|---|---|---|---|'];
   let bad = 0;
   const shotEnvs = new Set(['m360s', 'm390', 'ipadmini-p', 'pc', 'pc-fhd', 'pc-qhd', 'pc-uhd']);
   // ★★★ R164 2 — 시안 a 하나(로고 + 큰 [바로 시작] + 작은 [로그인] · [회원가입]) · 시안 b · c 와 qw.r162.first 는 지웠다
@@ -131,12 +175,28 @@ async function partFirst(ctx) {
           [['[바로 시작]', '[data-first-start]'], ['[로그인]', '[data-first-login]'], ['[회원가입]', '[data-first-signup]'], ['게임 넷(없어야)', '[data-first-games]', 0], ['숫자 줄(없어야)', '[data-first-live]', 0]],
         );
         const d = await P.evaluate("(() => { const b = document.querySelector('[data-first-start]').getBoundingClientRect(); return Math.round((b.left + b.width / 2 - document.documentElement.clientWidth / 2) * 10) / 10; })()");
-        const ok = m.ok && Math.abs(d) <= 1;
+        const ft = JSON.parse(await P.evaluate(FOOT_JS));
+        const fb = footBad(ft);
+        const ok = m.ok && Math.abs(d) <= 1 && !fb;
         if (!ok) bad += 1;
-        rows.push(`| ${eng} | ${env} | ${th} | a | ${d} | ${cell(m)}${Math.abs(d) > 1 ? ' · 가운데 아님' : ''} |`);
+        rows.push(`| ${eng} | ${env} | ${th} | 첫 화면 | ${d} | ${cell(m)}${Math.abs(d) > 1 ? ' · 가운데 아님' : ''} | ${footCell(ft)}${fb ? ` ★${fb}` : ''} |`);
         if (eng === 'chromium' && shotEnvs.has(env)) {
           await P.evaluate(HIDE_TOAST);
           await shot(P, firstDir(ROOT), `a-${env}-${th}`);
+        }
+        // ★★★ R165 1 — 같은 아래 줄이 있는 로그인 · 회원가입 화면
+        for (const [nm, sel] of [['로그인', '[data-first-login]'], ['회원가입', '[data-first-signup]']]) {
+          await P.goto(BASE);
+          await P.waitFor("document.querySelector('[data-first-start]') !== null", 10000);
+          await P.evaluate(`document.querySelector('${sel}')?.click()`);
+          const okA = await P.waitFor("document.querySelector('[data-first-start]') === null && document.querySelector('.foot') !== null", 8000);
+          await sleep(400);
+          const fa = JSON.parse(await P.evaluate(FOOT_JS));
+          const ma = await measure(P, null, []);
+          const fba = (okA ? '' : ' 화면 못 감') + footBad(fa);
+          if (fba || !ma.ok) bad += 1;
+          rows.push(`| ${eng} | ${env} | ${th} | ${nm} | - | ${cell(ma)} | ${footCell(fa)}${fba ? ` ★${fba}` : ''} |`);
+          if (eng === 'chromium' && shotEnvs.has(env) && (th === 'pastel' || env.startsWith('m'))) { await P.evaluate(HIDE_TOAST); await shot(P, firstDir(ROOT), `${nm === '로그인' ? 'login' : 'signup'}-${env}-${th}`); }
         }
         await P.close();
       }
@@ -472,6 +532,10 @@ async function partInvite(ctx) {
       await P.waitFor("document.querySelector('[data-first-start]') !== null", 8000);
       const line = await P.evaluate("document.querySelector('.first-invite')?.innerText ?? ''");
       const m0 = await measure(P, null, [['초대 한 줄', '.first-invite'], ['[바로 시작]', '[data-first-start]']]);
+      const fi = JSON.parse(await P.evaluate(FOOT_JS));
+      const fbi = footBad(fi);
+      if (fbi) bad += 1;
+      rows.push(`| ${eng} | ${env} | 초대 첫 화면 아래 줄(R165) | ${footCell(fi)} | ${fbi ? `★${fbi}` : '✓'} |`);
       if (eng === 'chromium') await shot(P, lookDir(ROOT), `invite-first-${env}`);
       await P.evaluate("document.querySelector('[data-first-start]')?.click()");
       const inRoom = await P.waitFor("document.querySelector('.stage') !== null", 12000);

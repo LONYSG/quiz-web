@@ -165,7 +165,15 @@ export default function Prefs({ variant = 'footer', onLogout, tabs = false }: Pr
           </>
         ) : (
           <>
-            <Icon icon={Palette} /> 테마 <Icon icon={muted ? VolumeX : Volume2} /> 소리
+            {/* ★★★ R165 1 — 아이콘 + 제 글을 한 묶음씩(틈 = --ico-gap · 묶음 사이는 더 넓게 + 가는 세로 금) — 옛 빈칸 글은 휴대폰 inline-flex 에서 사라져 "테마소리"가 붙어 보였다 */}
+            <span className="pt-grp" data-pt="theme">
+              <Icon icon={Palette} />
+              <span className="pt-lbl">테마</span>
+            </span>
+            <span className="pt-grp" data-pt="sound">
+              <Icon icon={muted ? VolumeX : Volume2} />
+              <span className="pt-lbl">소리</span>
+            </span>
           </>
         )}
       </button>

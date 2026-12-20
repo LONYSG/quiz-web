@@ -434,26 +434,42 @@ const WIDE_JS = `JSON.stringify((() => {
   }
   out.guest = document.querySelectorAll('.seat-card .guest-badge').length;
   out.belt = document.querySelectorAll('.seat-card .belt, .seat-card [class*=belt]').length;
+  // ★★★ R165 0 — 채팅 묶음: 기록 글 칸(상자 − 테두리 − 안쪽 여백) · 입력 줄 · 카드 안 가운데 · 대화 줄 양끝 · 입장 알림 가운데
+  const cc = q('.room .chat-card'), lg = cc && cc.querySelector('.chat-log'), ft = cc && cc.querySelector(':scope > .chat-foot'), row = ft && ft.querySelector('.chat-input-row');
+  if (vis(cc) && vis(lg) && vis(row)) {
+    const r1 = (x) => Math.round(x * 10) / 10;
+    const box = (e) => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return [r.left + parseFloat(s.borderLeftWidth) + parseFloat(s.paddingLeft), r.right - parseFloat(s.borderRightWidth) - parseFloat(s.paddingRight)]; };
+    const C = box(cc), L0 = box(lg), rr = row.getBoundingClientRect();
+    // 보이는 글 칸 = 기록 안쪽 − 대화 줄 안쪽 여백(줄 바탕은 마우스 올릴 때만 · 아바타 · 글은 그 안에서 시작 — gpt 검수 R165)
+    const ln0 = lg.querySelector('.chat-line'), lp = ln0 ? [parseFloat(getComputedStyle(ln0).paddingLeft), parseFloat(getComputedStyle(ln0).paddingRight)] : [0, 0];
+    const L = [L0[0] + lp[0], L0[1] - lp[1]];
+    const lines = [...lg.querySelectorAll('.chat-line')].filter(vis).map((e) => { const b = e.getBoundingClientRect(); return { left: b.left + lp[0], right: b.right - lp[1] }; });
+    const sys = [...lg.querySelectorAll('.chat-system')].filter(vis).map((e) => { const r = document.createRange(); r.selectNodeContents(e); const b = r.getBoundingClientRect(); return b.left + b.width / 2; });
+    out.cc = { cardMid: r1((C[0] + C[1]) / 2), logL: r1(L[0]), logR: r1(L[1]), rowL: r1(rr.left), rowR: r1(rr.right), colW: r1(L[1] - L[0]), lineL: lines.length ? r1(Math.min(...lines.map((b) => b.left))) : null, lineR: lines.length ? r1(Math.max(...lines.map((b) => b.right))) : null, nLines: lines.length, sysOff: sys.length ? r1(Math.max(...sys.map((x) => Math.abs(x - (L[0] + L[1]) / 2)))) : null, logOver: lg.scrollHeight > lg.clientHeight + 1, fp: r1(parseFloat(getComputedStyle(ft).paddingLeft)), max: getComputedStyle(cc).getPropertyValue('--chat-col-max').trim() || null };
+  }
   return out;
 })())`;
 async function wideFlow(ctx) {
   const { ROOT, BASE, ACCOUNT_PREFIX, withPg } = ctx;
   const tag = TAG();
-  const scenes = listOr('R163_WSCENES', ['draw-guess', 'draw-draw', 'liar', 'quiz', 'lobby', 'song']);
+  const scenes = listOr('R163_WSCENES', ['draw-guess', 'draw-draw', 'liar', 'liar-vote', 'quiz', 'lobby', 'song', 'result']);
   const ns = listOr('R163_N', ['2', '6', '10']).map(Number);
   const themes = listOr('R163_THEMES', ['pastel', 'night', 'office']);
   const zs = WSIZES.filter((z) => listOr('R163_WSIZES', WSIZES.map((x) => x[0])).includes(z[0]));
-  const rows = [['테마', '인원', '장면', '크기', '뿌리', '겹침', '잘림', '줄바뀜', '글 넘침', '화면 스크롤', '참가자 칸 폭', '참가자 칸 흠', '그림 카드 띠(좌/우)', '손님 · 띠 칸']];
+  const rows = [['테마', '인원', '장면', '크기', '뿌리', '겹침', '잘림', '줄바뀜', '글 넘침', '화면 스크롤', '참가자 칸 폭', '참가자 칸 흠', '그림 카드 띠(좌/우)', '손님 · 띠 칸', '채팅 묶음(글 칸 폭 · 가운데 차 · 양끝 차 · 줄 밖 · 알림 차 · 넘침)']];
+  const colSet = process.env.R165_COL ?? null; // ★ R165 — 최대 폭 견주기(48rem · 56rem · 64rem) — 페이지에 덮어쓰기
+  const sameDraw = []; // ★ R165 — 캐치마인드 넓은 크기: R165 규칙만 지웠다 넣고 같아야
+  const popRows = [['테마', '인원', '장면', '크기', '팝업 아래 − 단추 위', '팝업 왼쪽 − 단추 왼쪽', '팝업 화면 안']];
   const coords = {};
   const sameRows = [['테마', '인원', '장면', '크기', '지운 규칙 수', '규칙 있음 ↔ 없음']];
   let bad = 0;
   for (const th of themes) for (const n of ns) for (const scn of scenes) {
-    if (scn === 'liar' && n < 3) continue;
+    if (scn.startsWith('liar') && n < 3) continue;
     const st = Date.now().toString(36).slice(-4);
     const bots = [];
     let P = null;
     try {
-      const kind = scn.startsWith('draw') ? 'draw' : scn === 'liar' ? 'liar' : 'quiz';
+      const kind = scn.startsWith('draw') ? 'draw' : scn.startsWith('liar') ? 'liar' : 'quiz';
       const M = await sockBot(ctx, `w3m${st}`, longNick());
       bots.push(M);
       const room = await new Promise((r) => { M.once('room.state', (x) => r(x.room)); M.emit('room.create', { title: 'R163 넓은 화면', kind, maxPlayers: 10 }); });
@@ -483,21 +499,27 @@ async function wideFlow(ctx) {
       if (!(await P.waitFor("document.querySelector('.stage') !== null", 12000))) throw new Error('방에 못 들어감');
       await P.evaluate(THEME_JS(th));
       const hId = await P.evaluate("fetch('/api/auth/me').then((r) => r.json()).then((j) => j?.account?.accountId ?? null)");
-      for (let i = 0; i < 8; i += 1) { bots[i % bots.length].emit('chat.send', { text: `채팅 ${i + 1} 넓은 화면 확인 — 조금 긴 글로 줄이 어떻게 보이는지`, epoch: null }); await sleep(50); }
+      // ★ R165 — 10줄 넘게 · 아주 긴 글 하나(줄바꿈) · 짧은 글
+      const LONG = '아주 긴 글 줄바꿈 확인 '.repeat(14).trim();
+      for (let i = 0; i < 14; i += 1) { bots[i % bots.length].emit('chat.send', { text: i === 5 ? LONG : i % 3 === 2 ? 'ㅋㅋ' : `채팅 ${i + 1} 넓은 화면 확인 — 조금 긴 글로 줄이 어떻게 보이는지`, epoch: null }); await sleep(50); }
       let ok = true;
-      if (scn === 'quiz') { M.emit('lobby.updateSettings', { mode: 'quiz', minigameOnly: false, minigames: false, questionCount: 5 }); await sleep(400); M.emit('game.start', {}); ok = await P.waitFor("document.querySelector('.question-card .q-text') !== null", 25000); }
+      if (scn === 'quiz' || scn === 'result') { M.emit('lobby.updateSettings', { mode: 'quiz', minigameOnly: false, minigames: false, questionCount: 5 }); await sleep(400); M.emit('game.start', {}); ok = await P.waitFor("document.querySelector('.question-card .q-text') !== null", 25000); }
       else if (scn === 'song') { M.emit('lobby.updateSettings', { mode: 'song', questionCount: 5 }); await sleep(400); M.emit('game.start', {}); ok = await P.waitFor("document.querySelector('.question-card') !== null && document.querySelector('.room')?.dataset.state !== 'COUNTDOWN'", 25000); }
       else if (scn.startsWith('draw')) {
         M.emit('lobby.updateSettings', { questionCount: 5, mode: 'draw', minigameRounds: 10 }); await sleep(400); M.emit('game.start', {});
         ok = await P.waitFor("document.querySelector('.room')?.dataset.drawPhase === 'draw'", 25000);
         if (ok && scn === 'draw-draw') { M.emit('draw.testNextDrawer', { target: hId }); M.emit('draw.testStep', {}); await P.waitFor("document.querySelector('.room')?.dataset.drawPhase === 'reveal'", 8000); M.emit('draw.testStep', {}); ok = await P.waitFor("document.querySelector('[data-draw-canvas]')?.classList.contains('can') && document.querySelector('.room')?.dataset.drawPhase === 'draw'", 15000); }
         if (ok) M.emit('draw.testLongWord', {});
-      } else if (scn === 'liar') {
+      } else if (scn.startsWith('liar')) {
         M.emit('lobby.updateSettings', { questionCount: 5, mode: 'liar', minigameRounds: 2, liarMode: 'basic', liarLaps: 1 }); await sleep(400); M.emit('game.start', {});
         ok = await P.waitFor("document.querySelector('.liar-card') !== null", 15000);
         M.emit('liar.testFirstSpeaker', { target: hId });
-        for (let k = 0; k < 6 && M.lv?.phase !== 'describe'; k += 1) { M.emit('liar.testStep', {}); await sleep(400); }
+        const want = scn === 'liar-vote' ? 'vote' : 'describe';
+        for (let k = 0; k < 30 && M.lv?.phase !== want; k += 1) { M.emit('liar.testStep', {}); await sleep(400); }
+        if (M.lv?.phase !== want) ok = false;
       }
+      if (ok && scn === 'result') { M.emit('host.forceEnd', {}); ok = await P.waitFor("document.querySelector('.room')?.dataset.state === 'GAME_RESULT'", 10000); }
+      if (ok && colSet) await P.evaluate(`(() => { const s = document.createElement('style'); s.textContent = '.room .chat-card { --chat-col-max: ${colSet} !important; }'; document.head.appendChild(s); })()`);
       if (!ok) throw new Error('장면 못 감');
       await sleep(1200);
       for (const [zn, w, h] of zs) {
@@ -512,18 +534,64 @@ async function wideFlow(ctx) {
           await sleep(500);
           const g0 = JSON.parse(await P.evaluate(WIDE_JS));
           await P.evaluate(`(() => { for (const [sh, t, i] of (window.__r163off ?? []).reverse()) sh.insertRule(t, Math.min(i, sh.cssRules.length)); window.__r163off = []; })()`);
-          await sleep(300);
-          const keys = ['room', 'stage', 'center', 'card', 'chat', 'canvas', 'wrap', 'seatW', 'band'];
-          const dif = keys.filter((k) => JSON.stringify(g[k] ?? null) !== JSON.stringify(g0[k] ?? null));
-          sameRows.push([th, n, scn, zn, off, dif.length ? dif.map((k) => `${k} ${JSON.stringify(g0[k])}→${JSON.stringify(g[k])}`).join(' · ') : '같음']);
+          await sleep(500);
+          // ★ R165 — 규칙을 다시 넣고 자리 잡은 뒤 한 번 더 잰 값(g1)과 견준다: 처음 잰 g 는 크기를 바꾼 직후라 결과 화면 순위표 맞춤(R155 fitHalfRows)이 아직 움직이는 중일 수 있다(1280 결과에서 규칙과 상관없이 차이)
+          const g1 = JSON.parse(await P.evaluate(WIDE_JS));
+          const keys = ['room', 'stage', 'center', 'card', 'chat', 'canvas', 'wrap', 'seatW', 'band', 'cc'];
+          const dif = keys.filter((k) => JSON.stringify(g1[k] ?? null) !== JSON.stringify(g0[k] ?? null));
+          sameRows.push([th, n, scn, zn, off, dif.length ? dif.map((k) => `${k} ${JSON.stringify(g0[k])}→${JSON.stringify(g1[k])}`).join(' · ') : '같음']);
           if (dif.length || !off) bad += 1;
         }
         const big = w > 1920;
         const bandBad = big && g.band && (Math.abs(g.band[0]) > 1 || Math.abs(g.band[1]) > 1);
-        const isBad = m.over.length || m.clip.length || m.textOver.length || m.pageV || m.pageH || g.seatBad.length || bandBad;
+        // ★★★ R165 0 — 넓은 크기 · 캐치 아님: 기록 글 칸 가운데 − 카드 가운데 ≤ 1 · 기록 ↔ 입력 줄 양끝 차 ≤ 1 · 대화 줄이 글 칸 밖 0 · 알림 가운데 ≤ 1
+        let ccBad = '', ccCell = '-';
+        const c = g.cc;
+        if (c) {
+          const mid = Math.round(((c.logL + c.logR) / 2 - c.cardMid) * 10) / 10, dl = Math.round((c.logL - c.rowL) * 10) / 10, dr = Math.round((c.logR - c.rowR) * 10) / 10;
+          const lineOut = c.lineL === null ? 0 : Math.max(0, Math.round(Math.max(c.logL - c.lineL, c.lineR - c.logR) * 10) / 10);
+          ccCell = `${c.colW} · ${mid} · ${dl}/${dr} · ${lineOut} · ${c.sysOff ?? '-'} · ${c.logOver ? '넘침' : '-'}${c.max ? ` (${c.max})` : ''}`;
+          const bundled = big && !scn.startsWith('draw') && c.fp > 0; // 묶인 꼴(입력 줄 양옆 여백 > 0 = 채팅 폭이 최대 폭보다 넓음)
+          if (big && !scn.startsWith('draw')) {
+            if (Math.abs(mid) > 1) ccBad += ` 가운데 차 ${mid}`;
+            const want = parseFloat(colSet ?? '56rem') * g.root; // 글 칸 폭 ≤ 최대 폭(고치기 전 = 카드 가득이라 여기서 걸림)
+            if (c.colW > want + 1) ccBad += ` 글 칸 넓음 ${c.colW}>${want}`;
+            if (bundled && (Math.abs(dl) > 1 || Math.abs(dr) > 1)) ccBad += ` 양끝 차 ${dl}/${dr}`;
+            if (lineOut > 1) ccBad += ` 줄 밖 ${lineOut}`;
+            if (c.sysOff !== null && c.sysOff > 1) ccBad += ` 알림 차 ${c.sysOff}`;
+          }
+        }
+        // ★ R165 — 캐치마인드 넓은 크기: R165 규칙(--chat-col-max)만 지웠다 넣고 1px 도 안 바뀌어야
+        if (big && scn.startsWith('draw')) {
+          const off = await P.evaluate(`(() => { let n = 0; for (const sh of document.styleSheets) { let rs; try { rs = sh.cssRules; } catch { continue; } for (let i = rs.length - 1; i >= 0; i -= 1) { const r = rs[i]; if (r.media && /--chat-col-max/.test(r.cssText)) { (window.__r165off ??= []).push([sh, r.cssText, i]); sh.deleteRule(i); n += 1; } } } return n; })()`);
+          await sleep(300);
+          const g0 = JSON.parse(await P.evaluate(WIDE_JS));
+          await P.evaluate(`(() => { for (const [sh, t, i] of (window.__r165off ?? []).reverse()) sh.insertRule(t, Math.min(i, sh.cssRules.length)); window.__r165off = []; })()`);
+          await sleep(200);
+          const keys = ['center', 'card', 'chat', 'canvas', 'cc'];
+          const dif = keys.filter((k) => JSON.stringify(g[k] ?? null) !== JSON.stringify(g0[k] ?? null));
+          sameDraw.push([th, n, scn, zn, off, dif.length ? dif.map((k) => `${k} ${JSON.stringify(g0[k])}→${JSON.stringify(g[k])}`).join(' · ') : '같음']);
+          if (dif.length || !off) ccBad += ' 캐치 바뀜';
+        }
+        // ★ R165 — 이모티콘 창(😊 위 팝업)이 제 단추 바로 위 · 화면 안(넓은 크기 · 6명 · 퀴즈/대기실/결과)
+        if (big && n === 6 && ['quiz', 'lobby', 'result'].includes(scn)) {
+          await P.evaluate("document.querySelector('.room .chat-card .emoji-btn')?.click()");
+          await sleep(500);
+          const pp = JSON.parse(await P.evaluate("JSON.stringify((() => { const b = document.querySelector('.room .chat-card .emoji-btn'), p = document.querySelector('.emoji-pop'); if (!b || !p) return null; const x = b.getBoundingClientRect(), y = p.getBoundingClientRect(); return { gap: Math.round((x.top - y.bottom) * 10) / 10, dl: Math.round((y.left - x.left) * 10) / 10, inV: y.left >= 0 && y.top >= 0 && y.right <= innerWidth && y.bottom <= innerHeight }; })())"));
+          if (pp) popRows.push([th, n, scn, zn, pp.gap, pp.dl, pp.inV ? '안' : '★밖']);
+          else popRows.push([th, n, scn, zn, '★못 엶', '-', '-']);
+          if (!pp || !pp.inV || pp.gap < 0 || pp.gap > 16) ccBad += ' 팝업 자리';
+          if (th === 'pastel') await shot(P, path.join(ROOT, 'docs', 'design', 'r165', 'wide', tag), `${scn}-emoji-${th}-${zn}`);
+          await P.pw.keyboard.press('Escape');
+          await sleep(300);
+          await P.evaluate("document.querySelector('.emoji-pop') && document.querySelector('.room .chat-card .emoji-btn')?.click()");
+          await sleep(300);
+        }
+        if (ccBad) ccCell += ` ★${ccBad}`;
+        const isBad = m.over.length || m.clip.length || m.textOver.length || m.pageV || m.pageH || g.seatBad.length || bandBad || ccBad;
         if (isBad) bad += 1;
-        rows.push([th, n, scn, zn, g.root, m.over.join(' ') || '0', m.clip.join(' ') || '0', m.wrap.join(' ') || '0', m.textOver.join(' ') || '0', `${m.pageV}/${m.pageH}`, g.seatW, g.seatBad.join(' · ') || '0', g.band ? g.band.join('/') : '-', `${g.guest}/${g.belt}`]);
-        if (n === 6 && (th === 'pastel' || zn === '2560')) await shot(P, path.join(ROOT, 'docs', 'design', 'r163', 'wide', tag), `${scn}-${th}-${zn}`);
+        rows.push([th, n, scn, zn, g.root, m.over.join(' ') || '0', m.clip.join(' ') || '0', m.wrap.join(' ') || '0', m.textOver.join(' ') || '0', `${m.pageV}/${m.pageH}`, g.seatW, g.seatBad.join(' · ') || '0', g.band ? g.band.join('/') : '-', `${g.guest}/${g.belt}`, ccCell]);
+        if (n === 6 && (th === 'pastel' || zn === '2560')) await shot(P, path.join(ROOT, 'docs', 'design', process.env.R163_SHOTROOT ?? 'r163', 'wide', tag), `${scn}-${th}-${zn}`);
       }
     } catch (e) {
       rows.push([th, n, scn, '오류', String(e.message).slice(0, 100)]);
@@ -533,7 +601,7 @@ async function wideFlow(ctx) {
       await P?.close().catch(() => {});
     }
   }
-  writeTable(tdir(ROOT), `${tag}-wide.md`, [`걸림 ${bad}`, '', ...rows.map((x) => `| ${x.join(' | ')} |`), '', ...sameRows.map((x) => `| ${x.join(' | ')} |`)]);
+  writeTable(tdir(ROOT), `${tag}-wide.md`, [`걸림 ${bad}`, '', ...rows.map((x) => `| ${x.join(' | ')} |`), '', ...sameRows.map((x) => `| ${x.join(' | ')} |`), '', '캐치 넓은 크기 R165 규칙 지움 견줌', '', ...sameDraw.map((x) => `| ${x.join(' | ')} |`), '', '이모티콘 창 자리', '', ...popRows.map((x) => `| ${x.join(' | ')} |`)]);
   (await import('node:fs')).writeFileSync(path.join(tdir(ROOT), `${tag}-wide.json`), JSON.stringify(coords, null, 1));
   ctx.record(`★★★ R163 2 — 넓은 모니터 안 가: 겹침 · 잘림 · 글 넘침 · 화면 스크롤 · 참가자 칸 흠 0 · 넓은 크기 그림 카드 양옆 띠 0 (${tag})`, bad === 0, `걸림 ${bad}`);
   console.log(`[r163 wide] 걸림 ${bad}`);

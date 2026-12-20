@@ -27,6 +27,7 @@
      카드 · 창 안쪽 여백 하나 · 카드 안 덩어리 사이 세로 간격 하나 · 설정 줄 이름 칸 폭 하나(방 대기 · 방 설정 창 · 방 만들기 · 설정 창) */
   --pad-card: 15px;
   --gap-block: 12px;
+  --ico-gap: 0.35em; /* ★ R165 1 — 아이콘 ↔ 제 글 틈(위 막대 단추 · 작은 글 단추와 같은 값 · docs/31 4-1) */
   --label-w: 4em; /* "미니게임"(가장 긴 이름 · 네 글자)이 들어가는 폭 — 4.6em 은 노래 곡 수 알약을 360 에서 둘째 줄로 밀었다(r133) */
   /* ★★★ R135 F-7 ("통일성이 중요해") — 창 열림 · 닫힘 움직임 하나(휴대폰 = 아래에서 올라옴 · PC = 제자리에서 커짐) · 속도 하나 · 곡선 하나
      단추 옆 작은 칸(이모티콘 고르기 · 색 고르기 · 말풍선 · 토스트)은 창이 아니다 — pop-in 그대로 · 속도 하나(--pop-dur) */
@@ -11626,6 +11627,10 @@ button.solo-royal-btn { margin: 0; min-width: 3.4em; }
   .wrap.narrow:has(.tabs) .card:has(> .tabs) { padding-top: 12px; padding-bottom: 12px; margin-bottom: 8px; }
   .wrap.narrow:has(.tabs) form label { margin-bottom: 8px; }
   .wrap.narrow:has(.tabs) .foot { padding-top: 6px; }
+  /* ★★★ R165 1 — R162 이 더한 [← 뒤로] 줄(누르는 높이 40 − 아래 −8)이 R132 가 맞춰 둔 높이를 다시 밀어 아이폰 SE 회원가입이 32px 넘쳤다(아래 줄 [테마 · 소리]가 화면 밖)
+     → 낮은 화면에서만 자리를 먹지 않는 왼쪽 위 겹침(로고 · 제목은 가운데라 안 겹침 · 위치 = 바깥 여백 안쪽 그대로) */
+  .wrap.narrow:has(.tabs) { position: relative; }
+  .wrap.narrow:has(.tabs) .auth-back-row { position: absolute; top: 8px; left: 16px; margin: 0; z-index: 1; }
 }
 /* ★★ R132 B-3 — 휴대폰 판 화면 맞춤 0단계(fit-snug · Lobby.tsx 모바일 fit 이 넘칠 때만 — 글자를 줄이기 전에).
    원인(실측 360×600 팀전 정답 공개 + 해설): 팀 점수 줄 44 + 문제 머리 32 + 문제 43~129 + 공개 칸 266 + 방장 줄 49 + 채팅 최소 96 —
@@ -14002,6 +14007,27 @@ html[data-form='phone']:not(.kb-open) .solo-play.solo-fit-wide > .question-card.
   :where(.ui-pc) .room[data-state='DRAW'] .center:has(> .center-main > .draw-card:not(.draw-king)) > .chat-card { max-width: none; min-width: 18rem; flex: 1 1 0; }
 }
 
+/* ★★★ R165 0 — 넓은 모니터(폭 1921 이상 PC) 채팅: 카드(바탕 · 테두리) · 기록 칸 상자는 폭 그대로 두고, 그 안의 대화 기록 + 입력 줄(😊 · 입력칸 · [전송])을
+   같은 최대 폭 하나(--chat-col-max)로 묶어 카드 가운데에(찬종 12-21 "니 추천대로 해" = R163 안 ①).
+   · 기록: 칸 안쪽 여백만 키운다 → 바탕 전체가 그대로 스크롤 영역(휠) · 막대는 원래 숨김(R035) · 대화 글 왼쪽 맞춤 · 입장 알림은 묶음 가운데(= 카드 가운데)
+   · 입력 줄(.chat-foot — 도배 안내 · 보낼 모습 · 라이어 딱지 포함): 같은 폭 · 같은 가운데 → 기록 글 칸 양끝 = 입력 줄 양끝
+   · % 여백은 기록 = .chat-wrap 폭 · 입력 = 카드 안 폭(둘 다 카드 안 폭과 같다) · 기록 상자 테두리(--bw) · 줄 안쪽 여백(--chat-line-px)만큼 빼서 보이는 글 칸 = 정확히 --chat-col-max
+   · 채팅 폭이 최대 폭보다 좁으면(2048 · QHD 125% 등) max() 가 옛 여백(10px · 0)을 골라 그대로
+   · 캐치마인드(채팅 = 좁은 오른쪽 열)는 뺌 · 1920 이하는 이 블록 밖이라 1px 도 안 바뀜 */
+@media (min-width: 1921px) {
+  /* 56rem = 48 · 56 · 64 세 값 사진 견줌에서 고름(QHD 1344px · 4K 도 1rem = 24px · gpt 검수 같은 답 — tmp/r165/gpt-col.md) ·
+     --chat-line-px = 대화 줄 안쪽 여백(.room .chat-line 2px 8px — 마우스 올릴 때 바탕) → 기록 상자 여백에서 그만큼 빼야 보이는 글(아바타) 시작선 = 입력 줄(😊) 시작선(gpt 검수 R165 — 8px 안쪽이었다) */
+  :where(.ui-pc) .room:not([data-state='DRAW']) .chat-card { --chat-col-max: 56rem; --chat-line-px: 8px; }
+  :where(.ui-pc) .room:not([data-state='DRAW']) .chat-card .chat-log {
+    padding-left: max(10px, calc((100% - var(--chat-col-max)) / 2 - var(--bw) - var(--chat-line-px)));
+    padding-right: max(10px, calc((100% - var(--chat-col-max)) / 2 - var(--bw) - var(--chat-line-px)));
+  }
+  :where(.ui-pc) .room:not([data-state='DRAW']) .chat-card > .chat-foot {
+    padding-left: max(0px, calc((100% - var(--chat-col-max)) / 2));
+    padding-right: max(0px, calc((100% - var(--chat-col-max)) / 2));
+  }
+}
+
 /* =============================================================================
    ★★★ R164 0-1 — 단축키(kbd)가 붙은 단추: 아이콘 + 글 묶음은 단추 가운데(1px) · 단축키는 오른쪽 끝 꼬리(절대 자리 — 글을 밀지 않는다)
    gpt 검수(R164): 단축키까지 한 묶음으로 가운데에 두면 아이콘 + 글이 25~35px 왼쪽으로 보였다([포기] · [일시정지] · 블랙잭 · [토론 끝])
@@ -14012,3 +14038,19 @@ button.kbd-tail:has(kbd) { position: relative; --kt-pad: 14px; --kt-w: calc(2.2r
 button.kbd-tail kbd { position: absolute; right: var(--kt-pad, 14px); top: 50%; transform: translateY(-50%); margin: 0; }
 button.solo-side-btn.kbd-tail:has(kbd) { --kt-pad: 8px; }
 :where(.ui-pc) .solo-explain-actions { --solo-side-w: 13.5em; } /* R164 — [일시정지] 글 가운데 + 오른쪽 Alt+P 꼬리가 겹치지 않는 폭(옛 11.5em) */
+
+/* =============================================================================
+   ★★★ R165 1 — 첫 화면 · 로그인 · 회원가입 맨 아래 줄 [테마 · 소리] 알약 · 제보 · ▶ 퀴즈도장
+   원인(실측): ① 알약 글이 "아이콘 테마 아이콘 소리" 빈칸 글이라, 높이 621 넘는 휴대폰의 inline-flex(R132 누르는 높이 40)에서 빈칸이 사라져 붙었다
+   ② 제보 · 퀴즈도장 줄(p)에 위 여백 6px 이 있어 세로 가운데가 알약보다 3px 아래였다 ③ 사무실 테마(고정폭 글꼴) 360 폭에서 줄 폭이 모자라 ▶ 퀴즈도장이 다음 줄로
+   고침: 아이콘 + 글 = 한 묶음(틈 --ico-gap) · 묶음 사이 = 넓은 틈 + 가는 세로 금 · 줄 안 p 여백 0 · 유튜브 링크의 오른쪽 안쪽 여백(누를 때 바탕만 쓰던 8px) 0 → 보이는 끝 = 줄 끝 · 양끝 여백 같게
+   ============================================================================= */
+.prefs:not(.gear) > .prefs-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 0; }
+.prefs-toggle .pt-grp { display: inline-flex; align-items: center; gap: var(--ico-gap); }
+.prefs-toggle .pt-grp + .pt-grp { margin-left: 0.5em; padding-left: 0.5em; border-left: 1px solid var(--border); }
+.foot > :is(.report-link, .yt-row) { margin: 0; }
+.foot > .yt-row:last-child .yt-link { padding-left: 0; padding-right: 0; }
+/* 사무실 테마(고정폭 글꼴) 아이폰 SE 폭: 세 덩어리 317 + 사이 24 > 줄 328 → 휴대폰은 줄 사이 8(누르는 것 사이 8 — docs/26 5절) · 알약 옆 안쪽 여백 8(높이 그대로) */
+:where(.ui-mobile) .foot { gap: 8px; }
+:where(.ui-mobile) .foot > .prefs:not(.gear) > .prefs-toggle { padding-left: 8px; padding-right: 8px; }
+.foot > .yt-row:last-child .yt-link:is(:hover, :focus-visible) { background: transparent; } /* 오른쪽 여백이 없으니 바탕 알약 대신 글 색만(제보 링크와 같은 꼴) */
