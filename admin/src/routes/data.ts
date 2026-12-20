@@ -237,6 +237,8 @@ export function dataRoutes(app: express.Express, d: Deps, act: Act): void {
   app.post('/api/accounts/:id/reset-password', async (req, res) => {
     const id = String(req.params.id);
     const a = await findAccount(id);
+    // ★★★ R162 — 손님(아이디 없음)은 비밀번호가 없다 — 초기화하면 로그인도 못 하고 30일 지우기에서도 빠지는 줄이 된다
+    if ((await db.query<{ g: boolean }>(`SELECT is_guest AS g FROM accounts WHERE id = $1`, [id])).rows[0]?.g) throw new UserError('손님 계정은 비밀번호가 없어요');
     await ensureRecentBackup(d, req);
     const temp = makeTempPassword(6);
     await act(req, '비밀번호 초기화', tgt(id), async () => {

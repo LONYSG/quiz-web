@@ -25,6 +25,7 @@
 //   휴대폰 그리는 사람 = 두 손가락 확대(100~400% · 그림판만) · 판 끝 = 그림왕 투표(DrawKing)
 // =============================================================================
 
+import { isGuestNow } from './guest.js';
 import HintTagChips from './HintTagChips.js';
 import NextDots, { NEXT_DOTS, dotsLeft } from './NextDots.js';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
@@ -608,7 +609,10 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
       setShake(Date.now());
       return;
     }
-    if (ops.current.length > 0) setRerollAsk(true);
+    // ★★★ R162 6-2 — 값이 드는 변경(두 번째부터)은 빈 그림판에서도 묻는다(포인트가 나가는 결정) · 첫 번 무료 + 빈 그림판은 그대로 바로
+    //   손님은 값 드는 변경을 못 한다 — 묻지 않고 보내 서버의 한 줄 안내를 띄운다(판 도중이라 가입 권유 창 없음)
+    if (rerollCost > 0 && isGuestNow()) doReroll();
+    else if (ops.current.length > 0 || rerollCost > 0) setRerollAsk(true);
     else doReroll();
   };
   useEffect(() => {
@@ -663,25 +667,33 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
         head.style.removeProperty('--draw-side');
         return;
       }
-      const side = Math.ceil(Math.max(nat(head.querySelector<HTMLElement>('.draw-head-l')), nat(head.querySelector<HTMLElement>('.draw-head-r'))));
-      head.style.setProperty('--draw-side', `${side}px`);
+      // ★★★ R162 6-1 — 둘째 단 = "캐치마인드" 딱지를 숨겨(윗줄 방 제목 옆에 게임 이름이 이미 있다) "제시어 변경" 글 그대로 · 옛 둘째 단 "변경"(무엇을 바꾸는지 모호)은 없앰
+      //   딱지를 숨긴 왼쪽 칸 폭은 잠깐 notag 를 붙여 잰다(같은 틀 안 · 그려지지 않는다)
+      const lEl = head.querySelector<HTMLElement>('.draw-head-l');
+      const rW = nat(head.querySelector<HTMLElement>('.draw-head-r'));
+      const had = head.classList.contains('notag');
+      const sideOf = (hide: boolean) => {
+        head.classList.toggle('notag', hide);
+        const w = Math.ceil(Math.max(nat(lEl), rW));
+        head.classList.toggle('notag', had);
+        return w;
+      };
+      const sideFull = sideOf(false);
+      const sideNoTag = sideOf(true);
+      head.style.setProperty('--draw-side', `${rerollTier === 1 ? sideNoTag : sideFull}px`);
       if (compact) return;
       const btn = head.querySelector('.draw-reroll-slot.labelled:not(.ghost)');
-      if (btn && rerollTier < 2) tierW.current[rerollTier as 0 | 1] = btn.getBoundingClientRect().width;
+      if (btn && rerollTier < 2) tierW.current[0] = btn.getBoundingClientRect().width;
       const kw = kwRef.current;
       if (!kw) return;
       const cs = getComputedStyle(head);
       const inner = head.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       const gap = parseFloat(cs.columnGap) || 0;
       const kgap = parseFloat(getComputedStyle(kw.parentElement ?? kw).columnGap) || 0;
-      const avail = inner - 2 * side - 2 * gap;
-      const fits = (w: number) => w > 0 && kw.scrollWidth + 2 * w + 2 * kgap + 1 <= avail;
-      // 가장 앞의 들어가는 단(잰 폭이 없으면 그 단을 그려서 잰다 → 다음 틀에 다시)
-      let t: 0 | 1 | 2 = 2;
-      for (const i of [0, 1] as const) {
-        if (tierW.current[i] === 0) { t = i; break; }
-        if (fits(tierW.current[i])) { t = i; break; }
-      }
+      const fits = (w: number, side: number) => w > 0 && kw.scrollWidth + 2 * w + 2 * kgap + 1 <= inner - 2 * side - 2 * gap;
+      // 잰 폭이 없으면 글 단추를 그려서 잰다(다음 틀에 다시) · 딱지 그대로 들어가면 0 · 딱지를 숨기면 들어가면 1 · 그래도 안 되면 아이콘 2
+      const w = tierW.current[0];
+      const t: 0 | 1 | 2 = w === 0 ? 0 : fits(w, sideFull) ? 0 : fits(w, sideNoTag) ? 1 : 2;
       setRerollTier(t);
     };
     fit();
@@ -916,7 +928,7 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
   const rerollInner = (
     <>
       <Icon icon={RefreshCw} />
-      {rerollLabelled && <span className="draw-reroll-text">{rerollTier === 0 ? '제시어 변경' : '변경'}</span>}
+      {rerollLabelled && <span className="draw-reroll-text">제시어 변경</span>}
       {/* ★★★ R142 E5 (찬종 12-06 "무료는 문구 빼고 포인트부터") — 첫 번(무료)은 값 없음 · 3P 부터 보이는 색 딱지 */}
       {rerollCost > 0 && <span className="draw-reroll-cost" data-draw-reroll-cost>{`${rerollCost}P`}</span>}
     </>
@@ -1104,7 +1116,7 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
   const cardClass = ['card', 'draw-card', `draw-${view.phase}`, compact ? 'draw-compact' : '', drawerSide ? 'giver' : 'guesser'].filter(Boolean).join(' ');
   return (
     <section ref={card} className={cardClass} data-draw-phase={view.phase} data-draw-solved={view.solved.length} data-draw-compact={compact ? '1' : undefined} aria-live="polite">
-      <header ref={headRef} className={hintInHead ? 'draw-head with-hint' : 'draw-head'}>
+      <header ref={headRef} className={['draw-head', hintInHead ? 'with-hint' : '', !hintInHead && !compact && rerollTier === 1 && view.canReroll ? 'notag' : ''].filter(Boolean).join(' ')}>
         <span className="draw-head-l">
           {!compact && <span className="mg-badge draw-badge">캐치마인드</span>}
           <span className="mono draw-round">
@@ -1277,10 +1289,11 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
       {rerollAsk && view.phase === 'draw' && view.amDrawer && (
         <ConfirmModal
           kind="draw-reroll"
-          title="그림이 지워져요"
+          title={ops.current.length > 0 ? '그림이 지워져요' : `${rerollCost}P를 써서 제시어를 바꿀까요?`}
+          note={ops.current.length > 0 && rerollCost > 0 ? `${rerollCost}P를 써서 제시어를 바꿔요` : undefined}
           actions={[
             {
-              label: rerollCost > 0 ? `바꾸기 ${rerollCost}P` : '바꾸기',
+              label: rerollCost > 0 && ops.current.length > 0 ? `바꾸기 ${rerollCost}P` : '바꾸기',
               tone: 'calm',
               onClick: () => {
                 setRerollAsk(false);

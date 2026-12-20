@@ -297,8 +297,9 @@ export async function sweepGuests(busy: (accountId: string) => boolean = () => f
     await client.query('BEGIN');
     // 다시 한 번 손님만(두 번째 겹) — 그 사이 가입했으면 빠진다
     const lock = await client.query<{ id: string }>(
-      `SELECT id::text FROM accounts WHERE id = ANY($1::bigint[]) AND is_guest AND guest_swept_at IS NULL AND login_id IS NULL FOR UPDATE`,
-      [ids],
+      `SELECT id::text FROM accounts WHERE id = ANY($1::bigint[]) AND is_guest AND guest_swept_at IS NULL AND login_id IS NULL
+          AND last_seen_at < now() - make_interval(days => $2) FOR UPDATE`,
+      [ids, idleDays],
     );
     const sure = lock.rows.map((r) => r.id);
     if (sure.length === 0) {
@@ -340,11 +341,18 @@ let sweepTimer: NodeJS.Timeout | null = null;
 export function startGuestSweep(busy: (accountId: string) => boolean): void {
   if (sweepTimer || process.env.GUEST_SWEEP === '0') return;
   const run = (): void => {
-    sweepGuests(busy)
-      .then((r) => {
-        if (r.swept > 0) console.log(`[guest] sweep ${r.swept} (줄째 ${r.removed})`);
-      })
-      .catch((err) => logErr('[guest] ★ 지우기 실패:', err));
+    void (async () => {
+      // 한 번에 500 · 밀린 것이 있으면 이어서(최대 40 묶음 = 2만 · 남으면 다음 날)
+      let swept = 0;
+      let removed = 0;
+      for (let i = 0; i < 40; i += 1) {
+        const r = await sweepGuests(busy);
+        swept += r.swept;
+        removed += r.removed;
+        if (r.swept < 500) break;
+      }
+      if (swept > 0) console.log(`[guest] sweep ${swept} (줄째 ${removed})`);
+    })().catch((err) => logErr('[guest] ★ 지우기 실패:', err));
   };
   const first = setTimeout(() => {
     run();

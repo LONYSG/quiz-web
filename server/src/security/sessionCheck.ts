@@ -56,6 +56,8 @@ export async function sweepSessions(io: Server): Promise<number> {
   const alive = new Set(r.rows.map((x) => x.id));
   let n = 0;
   for (const [s, sid] of live) {
+    // ★★★ R162 — 묻는 사이 소켓이 새 세션으로 옮겨졌으면(손님 → 가입) 지금 id 로 본다 · 새 id 는 다음 훑기가 묻는다
+    if ((s.data as Data).session?.sessionId !== sid) continue;
     if (!alive.has(sid) && s.connected) {
       console.warn(`[sec] 세션이 없어진 소켓을 끊음 #${(s.data as Data).session?.accountId ?? '?'}`);
       revoke(s, 'revoked');

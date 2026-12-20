@@ -13900,14 +13900,15 @@ html[data-form='phone']:not(.kb-open) .solo-play.solo-fit-wide > .question-card.
 /* 첫 화면 — 한 화면 주인공 = [바로 시작] · 세로 가운데 · 낮은 화면은 여백부터 줄인다 */
 .first-screen { display: flex; flex-direction: column; align-items: center; gap: var(--gap-block); text-align: center; margin: auto 0; padding: 4vh 0 2vh; }
 .first-screen .brand { margin: 0; }
-.first-screen .first-start { margin: 0; width: min(100%, 20rem); min-height: 56px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.first-screen .first-start { margin: 0; width: min(100%, 22rem); min-height: 56px; }
+.first-screen .first-start .busy-label { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 .first-screen .first-note { margin: calc(var(--gap-block) * -0.5) 0 0; font-size: 0.85rem; }
 .first-screen .first-auth { margin: 0; display: inline-flex; align-items: center; gap: 10px; font-size: 0.9rem; }
 .first-screen .first-auth .link-btn { min-height: 40px; padding: 0 6px; }
 .first-screen .first-invite { margin: 0; }
 .first-screen [data-alert], .first-screen .notice { margin: 0; }
 /* ⓑ 게임 넷 — 공방 종류 칸 꼴 그대로(누르는 칸이 아님 · 커서 없음) */
-.first-games { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: min(100%, 26rem); }
+.first-games { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: min(100%, 22rem); }
 .first-games .first-game { cursor: default; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 2px; border-radius: var(--radius-sm); background: var(--surface); color: var(--kc); border: var(--bw) solid var(--border); }
 .first-games .first-game svg { width: 1.25em; height: 1.25em; }
 .first-games .first-game b { font-size: 0.8rem; white-space: nowrap; }
@@ -13960,3 +13961,7 @@ html[data-form='phone']:not(.kb-open) .solo-play.solo-fit-wide > .question-card.
 .solo-result .guest-result-line { margin-top: var(--gap-block); padding-top: var(--gap-block); border-top: var(--bw) solid var(--border); }
 /* 가입 선물 창 — 손님 때 모은 것 · 띠 포인트 한 줄씩 */
 .signup-gift-more { margin: 2px 0 0; font-weight: 700; }
+/* ★★★ R162 6-1 — 캐치 머리 줄: "제시어 변경" 글 단추가 안 들어가는 폭에서만 "캐치마인드" 딱지를 숨긴다(윗줄 방 제목 옆에 게임 이름이 이미 있다 · 옛 둘째 단 "변경" 글을 바꿈) */
+.draw-head.notag .draw-badge { display: none; }
+/* ★★★ R162 6-4 — 라이어 최종 투표 · 결과 알림: 변론이 없었으면 "변론 없음"(흐린 글 · 같은 말풍선 자리 · 높이 그대로) */
+.liar-bubble .liar-no-defense { font-weight: 600; font-size: 0.95rem; }

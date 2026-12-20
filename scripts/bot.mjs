@@ -90,6 +90,8 @@ function opt(name, fallback) {
   return i >= 0 && args[i + 1] !== undefined ? args[i + 1] : fallback;
 }
 const BASE = opt('--url', 'http://localhost:3200');
+// ★★★ R162 — 손님 섞인 방으로 옛 시나리오를 그대로 돌린다(mix = 회원 방장 + 손님 3 · host = 손님이 방장)
+const BOT_GUESTS = ['mix', 'host'].includes(process.env.BOT_GUESTS ?? '') ? process.env.BOT_GUESTS : '';
 const COUNT = Number(opt('--count', '3'));
 const PREFIX = opt('--prefix', 'bot');
 const MESSAGES = Number(opt('--messages', '5'));
@@ -408,6 +410,15 @@ class Bot {
   }
 
   async auth() {
+    // ★★★ R162 — BOT_GUESTS=mix(회원 방장 + 손님 3 — 봇 02 · 03 · 04) · host(손님이 방장이 된 방 — 01 도 손님 · 방은 회원 도우미가 만들고 넘긴 뒤 나감)
+    if (BOT_GUESTS && (['02', '03', '04'].includes(this.name) || (BOT_GUESTS === 'host' && this.name === '01'))) {
+      const g = await this.#post('/api/auth/guest', {});
+      if (g.status !== 200) throw new Error(`${this.name} 손님 시작 실패: ${g.status} ${JSON.stringify(g.json)}`);
+      this.isGuest = true;
+      this.nickname = g.json?.account?.nickname ?? this.nickname;
+      this.accountId = g.json?.account?.accountId ?? null;
+      return;
+    }
     const signup = await this.#post('/api/auth/signup', {
       loginId: this.loginId,
       password: this.password,
@@ -647,8 +658,31 @@ class Bot {
     });
   }
 
-  createRoom(title) {
-    this.socket.emit('room.create', { title });
+  createRoom(title, extra = {}) {
+    // ★★★ R162 — 손님은 방을 못 만든다(서버 GUEST) → 회원 도우미가 만들고 이 봇이 들어간 뒤 방장을 넘기고 나간다(손님이 방장이 된 방)
+    if (this.isGuest && BOT_GUESTS === 'host') return this.#guestHostRoom(title, extra);
+    this.socket.emit('room.create', { title, ...extra });
+    return undefined;
+  }
+
+  async #guestHostRoom(title, extra) {
+    const h = new Bot(`h${this.name}`);
+    await h.auth();
+    await h.connect();
+    h.socket.emit('room.create', { title, ...extra });
+    await h.waitFor(() => h.events.some((e) => e.type === 'room.created') && h.snapshot, 8000, '도우미 방 만들기');
+    const roomId = h.snapshot.room.id;
+    this.join(roomId);
+    await this.waitFor(() => this.snapshot && this.snapshot.room.id === roomId, 8000, '손님 방 들어가기');
+    const me = this.snapshot.me.accountId;
+    h.socket.emit('host.transfer', { accountId: me });
+    await this.waitFor(() => this.events.some((e) => e.type === 'room.hostChanged' && e.hostAccountId === me), 8000, '손님에게 방장 넘김');
+    h.socket.emit('room.leave', {});
+    await sleep(300);
+    h.socket.close();
+    this.snapshot.me.isHost = true;
+    this.snapshot.room.hostAccountId = me;
+    this.events.push({ type: 'room.created', roomId });
   }
 
   join(roomId) {

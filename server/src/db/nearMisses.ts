@@ -23,7 +23,7 @@ export async function insertNearMiss(input: {
   await query(
     `INSERT INTO near_misses (question_id, account_id, game_id, normalized, nearest, distance, kind)
      SELECT $1, a.id, $3, $4, $5, $6, $7 FROM accounts a
-      WHERE a.id = $2 AND (CASE WHEN $8::text IS NULL THEN a.stat_exclude IS NULL ELSE a.login_id !~* $8::text END)`,
+      WHERE a.id = $2 AND (CASE WHEN $8::text IS NULL THEN a.stat_exclude IS NULL ELSE coalesce(a.login_id, '') !~* $8::text END)`,
     [input.questionId, input.accountId, input.gameId, input.normalized, input.nearest, input.distance, input.kind, input.skipLogin],
   );
 }

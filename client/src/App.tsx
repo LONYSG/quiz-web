@@ -74,7 +74,7 @@ import { getGearTab } from './gearTab.js';
 import BrandLogo from './BrandLogo.js';
 // ★★★ R117 — 공방(스위치 GONGBANG · /api/site 의 gongbang) — 켜면 새 첫 화면 · 끄면 아래 옛 첫 화면 그대로
 import { siteInfo } from './site.js';
-import GongbangHome from './gongbang/GongbangHome.js';
+import GongbangHome, { stashLockAsk } from './gongbang/GongbangHome.js';
 import { clearBlocks, loadBlocks, useBlockedIds } from './gongbang/store.js';
 import { validateRoomSettings, type DifficultyLevel } from '@quiz/shared';
 import type { CreatePayload } from './gongbang/CreateRoom.js';
@@ -305,9 +305,12 @@ export default function App() {
 
     const onCreated = () => setPendingRoomId(null);
     socket.on('room.created', onCreated);
+    // ★★★ R162 — 잠긴 방 코드 주소로 왔다: 숫자판은 첫 화면(GongbangHome)이 연다 — 그 화면이 그려지기 전에 온 요청을 맡겨 둔다
+    socket.on('room.lockRequired', stashLockAsk);
     return () => {
       socket.off('connect', join);
       socket.off('room.created', onCreated);
+      socket.off('room.lockRequired', stashLockAsk);
     };
   }, [socket, pendingRoomId]);
 
@@ -560,7 +563,9 @@ export default function App() {
       };
     }
 
-    if (!account && authMode === null) {
+    // ★★★ R162 — 베타(지인) 주소는 손님이 없다(서버도 막음) → 옛 로그인 화면 그대로
+    const betaOnly = siteInfo().split && siteInfo().site === 'friend';
+    if (!account && authMode === null && !betaOnly) {
       return {
         narrow: true,
         body: <FirstScreen onGuest={goGuest} onAuth={(m) => setAuthMode(m)} pendingRoomId={pendingRoomId} />,

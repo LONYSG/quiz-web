@@ -405,7 +405,14 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
           <b style={{ color: colorOf(who) }}>{nameOf(who)}</b>
         </div>
         <div className="liar-bubble" data-liar-bubble={lines.length}>
-          {lines.length ? lines.slice(-3).map((t, i) => <p key={i}>{t}</p>) : <p className="liar-typing big" aria-label="변론 중"><i /><i /><i /></p>}
+          {/* ★★★ R162 6-4 — 최종 투표 · 결과 알림 때 변론이 없었으면 "변론 없음"(점 셋은 변론 단계에서만 — 누구 말을 기다리는 것처럼 보이지 않게) */}
+          {lines.length ? (
+            lines.slice(-3).map((t, i) => <p key={i}>{t}</p>)
+          ) : ph === 'defense' ? (
+            <p className="liar-typing big" aria-label="변론 중"><i /><i /><i /></p>
+          ) : (
+            <p className="liar-no-defense dim" data-liar-no-defense>변론 없음</p>
+          )}
         </div>
         <SayBoxes says={said} />
         {(ph === 'final' || ph === 'verdict') && (
@@ -747,7 +754,8 @@ function TiePop({ tie, nameOf, colorOf }: { tie: NonNullable<LiarView['tie']>; n
               </li>
             ))
           ) : (
-            <li className="dim">표가 없어요</li>
+            // ★★★ R162 6-3 — 아무도 안 찍음(같은 수 표인 동점과 헷갈리지 않게)
+            <li className="dim">아무도 투표하지 않았어요</li>
           )}
         </ol>
         <p className="liar-tie-note">한 번 더 투표합니다.</p>

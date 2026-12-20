@@ -27,7 +27,7 @@ export function useGuestPending(): { points: number; carry: number; belt: number
   return { points: carry + SIGNUP_GIFT_POINTS, carry, belt: solo?.guestBelt ?? null };
 }
 
-/** 첫 화면(방 목록) 프로필 아래 — 띠 줄 자리: [손님] 가입하면 66P · 블루벨트 I */
+/** 첫 화면(방 목록) 프로필 아래 — 띠 줄 자리: [손님] 가입하면 66P와 블루벨트 I(가운뎃점 안 씀 — docs/27 §2) */
 export function GuestLine({ pc }: { pc: boolean }) {
   const g = useGuestPending();
   return (
@@ -35,7 +35,7 @@ export function GuestLine({ pc }: { pc: boolean }) {
       <GuestBadge />
       <span>
         가입하면 <b className="mono">{g.points.toLocaleString('ko-KR')}P</b>
-        {g.belt !== null && <span> · {beltLabel(g.belt)}</span>}
+        {g.belt !== null && <span>와 {beltLabel(g.belt)}</span>}
       </span>
     </p>
   );

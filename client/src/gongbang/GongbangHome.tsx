@@ -74,6 +74,13 @@ const readKind = (): RoomKind => {
   }
 };
 
+type LockAsk = { code: string; title: string; error: LockState['error']; left: number | null; waitMs: number | null };
+let stashedLock: { p: LockAsk; at: number } | null = null;
+/** ★★★ R162 — 방에 들어가는 중(App 의 pendingRoomId)에 온 잠금 요청을 맡아 둔다 — 첫 화면이 그려지면 숫자판을 연다 */
+export function stashLockAsk(p: LockAsk): void {
+  stashedLock = { p, at: Date.now() };
+}
+
 /** ☰ → 방 코드로 입장(6자리를 다 치면 바로 들어간다 — 옛 첫 화면과 같다) */
 function CodeJoin({ initial, onJoin, onClose }: { initial: string; onJoin: (code: string) => void; onClose: () => void }) {
   const [v, setV] = useState(initial);
@@ -279,10 +286,14 @@ export default function GongbangHome({ socket, account, social, onJoinOther, onN
 
   // 잠긴 방 — 서버가 숫자판을 열라고 한다(틀림 · 막힘도 같은 이벤트)
   useEffect(() => {
-    const on = (p: { code: string; title: string; error: LockState['error']; left: number | null; waitMs: number | null }) => {
+    const on = (p: LockAsk) => {
+      stashedLock = null;
       setLock((prev) => ({ code: p.code, title: p.title, error: p.error, left: p.left, until: p.waitMs ? Date.now() + p.waitMs : null, tick: (prev?.tick ?? 0) + 1 }));
       setLockOpen(true);
     };
+    // ★★★ R162 — 방 코드 주소(/r/123456)로 처음 와서 [바로 시작] · 로그인 → 이 화면이 그려지기 전에 온 "비밀번호" 요청(App 이 맡아 둠)
+    if (stashedLock && Date.now() - stashedLock.at < 15_000) on(stashedLock.p);
+    stashedLock = null;
     socket.on('room.lockRequired', on);
     return () => {
       socket.off('room.lockRequired', on);

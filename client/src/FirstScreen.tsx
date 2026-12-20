@@ -107,9 +107,7 @@ export default function FirstScreen({ onGuest, onAuth, pendingRoomId }: Props) {
             <span className="dim">&nbsp;</span>
           ) : live.rooms > 0 ? (
             <>
-              지금 열린 방 <b className="mono">{live.rooms}</b>
-              <span className="dim"> · </span>
-              함께하는 사람 <b className="mono">{live.people}</b>
+              지금 열린 방 <b className="mono">{live.rooms}</b>개, 함께하는 사람 <b className="mono">{live.people}</b>명
             </>
           ) : (
             <span>{soloOn ? '혼자 하기는 언제든 바로 할 수 있어요' : '친구를 불러 같이 해 보세요'}</span>
