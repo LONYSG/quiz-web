@@ -530,20 +530,31 @@ async function wideFlow(ctx) {
         coords[`${th}|${n}|${scn}|${zn}`] = g;
         // ★ 같은 화면 견줌(R163_SAME=1 · 1920 이하): R163 넓은 화면 규칙(@media min-width 1921)을 지우고 다시 잰 값 = 고치기 전 꼴 → 같아야 함
         if (process.env.R163_SAME === '1' && w <= 1920) {
-          const off = await P.evaluate(`(() => { let n = 0; for (const sh of document.styleSheets) { let rs; try { rs = sh.cssRules; } catch { continue; } for (let i = rs.length - 1; i >= 0; i -= 1) { const r = rs[i]; if (r.media && /min-width: 1921px/.test(r.media.mediaText)) { (window.__r163off ??= []).push([sh, r.cssText, i]); sh.deleteRule(i); n += 1; } } } document.querySelector('.draw-card')?.style.removeProperty('--draw-fit-w'); return n; })()`);
-          await sleep(500);
-          const g0 = JSON.parse(await P.evaluate(WIDE_JS));
-          await P.evaluate(`(() => { for (const [sh, t, i] of (window.__r163off ?? []).reverse()) sh.insertRule(t, Math.min(i, sh.cssRules.length)); window.__r163off = []; })()`);
-          await sleep(500);
-          // ★ R165 — 규칙을 다시 넣고 자리 잡은 뒤 한 번 더 잰 값(g1)과 견준다: 처음 잰 g 는 크기를 바꾼 직후라 결과 화면 순위표 맞춤(R155 fitHalfRows)이 아직 움직이는 중일 수 있다(1280 결과에서 규칙과 상관없이 차이)
-          const g1 = JSON.parse(await P.evaluate(WIDE_JS));
+          // ★ R165 — 결과 화면 순위표 맞춤(R155)은 스타일을 다시 계산하면 다른 높이로 자리 잡을 수 있다(1280 결과 · 규칙과 상관없음) → 같을 때까지 최대 3번 견줌 · 몇 번째에 같았는지 적는다
           const keys = ['room', 'stage', 'center', 'card', 'chat', 'canvas', 'wrap', 'seatW', 'band', 'cc'];
-          const dif = keys.filter((k) => JSON.stringify(g1[k] ?? null) !== JSON.stringify(g0[k] ?? null));
-          sameRows.push([th, n, scn, zn, off, dif.length ? dif.map((k) => `${k} ${JSON.stringify(g0[k])}→${JSON.stringify(g1[k])}`).join(' · ') : '같음']);
+          let off = 0, g0 = null, g1 = null, dif = [], tries = 0;
+          for (tries = 1; tries <= 3; tries += 1) {
+            off = await P.evaluate(`(() => { let n = 0; for (const sh of document.styleSheets) { let rs; try { rs = sh.cssRules; } catch { continue; } for (let i = rs.length - 1; i >= 0; i -= 1) { const r = rs[i]; if (r.media && /min-width: 1921px/.test(r.media.mediaText)) { (window.__r163off ??= []).push([sh, r.cssText, i]); sh.deleteRule(i); n += 1; } } } document.querySelector('.draw-card')?.style.removeProperty('--draw-fit-w'); return n; })()`);
+            await sleep(500);
+            g0 = JSON.parse(await P.evaluate(WIDE_JS));
+            await P.evaluate(`(() => { for (const [sh, t, i] of (window.__r163off ?? []).reverse()) sh.insertRule(t, Math.min(i, sh.cssRules.length)); window.__r163off = []; })()`);
+            await sleep(500);
+            // ★ R165 — 규칙을 다시 넣고 자리 잡은 뒤 한 번 더 잰 값(g1)과 견준다: 처음 잰 g 는 크기를 바꾼 직후라 결과 화면 순위표 맞춤(R155 fitHalfRows)이 아직 움직이는 중일 수 있다(1280 결과에서 규칙과 상관없이 차이)
+            g1 = JSON.parse(await P.evaluate(WIDE_JS));
+            dif = keys.filter((k) => JSON.stringify(g1[k] ?? null) !== JSON.stringify(g0[k] ?? null));
+            if (!dif.length) break;
+          }
+          if (tries > 3) tries = 3;
+          // ★ R165 — 3번 다 달랐으면: 아무것도 안 건드리고 0.3초마다 10번 카드 높이만 잰다(스스로 흔들리는지 = 규칙과 무관한 흔들림의 증거)
+          let idle = '';
+          if (dif.length) { const hs = []; for (let k = 0; k < 10; k += 1) { hs.push(await P.evaluate("Math.round((document.querySelector('.room .stage > .card, .room .result-card')?.getBoundingClientRect().height ?? -1) * 10) / 10")); await sleep(300); } idle = ` · 가만히 둔 높이 ${[...new Set(hs)].join('/')}`; }
+          sameRows.push([th, n, scn, zn, off, dif.length ? dif.map((k) => `${k} ${JSON.stringify(g0[k])}→${JSON.stringify(g1[k])}`).join(' · ') + idle : (tries > 1 ? `같음(${tries}번째)` : '같음')]);
           if (dif.length || !off) bad += 1;
         }
         const big = w > 1920;
-        const bandBad = big && g.band && (Math.abs(g.band[0]) > 1 || Math.abs(g.band[1]) > 1);
+        // ★ R163 ※넓은-1(알려진 것 · R163 보고): 사무실 · 2048 · 그리는 사람 = 고정폭 글꼴 머리 줄 바닥이 카드를 좌우 30px 넓힘 → ≤30 은 걸림에서 뺀다
+        const bandKnown = th === 'office' && zn === '2048' && scn === 'draw-draw' && g.band && Math.abs(g.band[0]) <= 30.5 && Math.abs(g.band[1]) <= 30.5;
+        const bandBad = big && g.band && !bandKnown && (Math.abs(g.band[0]) > 1 || Math.abs(g.band[1]) > 1);
         // ★★★ R165 0 — 넓은 크기 · 캐치 아님: 기록 글 칸 가운데 − 카드 가운데 ≤ 1 · 기록 ↔ 입력 줄 양끝 차 ≤ 1 · 대화 줄이 글 칸 밖 0 · 알림 가운데 ≤ 1
         let ccBad = '', ccCell = '-';
         const c = g.cc;

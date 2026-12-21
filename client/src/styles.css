@@ -14054,3 +14054,10 @@ button.solo-side-btn.kbd-tail:has(kbd) { --kt-pad: 8px; }
 :where(.ui-mobile) .foot { gap: 8px; }
 :where(.ui-mobile) .foot > .prefs:not(.gear) > .prefs-toggle { padding-left: 8px; padding-right: 8px; }
 .foot > .yt-row:last-child .yt-link:is(:hover, :focus-visible) { background: transparent; } /* 오른쪽 여백이 없으니 바탕 알약 대신 글 색만(제보 링크와 같은 꼴) */
+/* ★★★ R165 1 — 폭 359 이하 휴대폰(폴드 접은 화면 344 · 줄 312): 사무실 테마(고정폭 글꼴)는 세 덩어리 311 + 사이 16 > 312 라 ▶ 퀴즈도장이 다음 줄 →
+   아래 줄 글을 한 단계 아래(0.75rem — 상태 알약 단계 · docs/31 3절) · 줄 사이 · 알약 안 여백 6px(세 테마 같게 · 360 이상은 그대로) */
+@media (max-width: 359px) {
+  :where(.ui-mobile) .foot { gap: 6px; }
+  :where(.ui-mobile) :is(.foot > .report-link, .foot > .yt-row, .foot > .prefs:not(.gear) > .prefs-toggle) { font-size: 0.75rem; }
+  :where(.ui-mobile) .foot > .prefs:not(.gear) > .prefs-toggle { padding-left: 6px; padding-right: 6px; }
+}

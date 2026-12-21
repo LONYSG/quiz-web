@@ -610,7 +610,8 @@ export default function App() {
         body: (
           <AuthScreen
             initialMode={authMode ?? 'login'}
-            onBack={() => setAuthMode(null)}
+            // ★★★ R165 1 — 베타 주소는 첫 화면이 없어 [← 뒤로]가 같은 로그인 화면으로 돌아왔다(누르나 마나 — R162) → 베타면 뒤로 단추 없음
+            onBack={betaOnly ? undefined : () => setAuthMode(null)}
             onAuthed={async (a) => {
               // ★★★ R125 B1 — 로비 첫 그림의 내 값(띠 · 포인트)을 받은 뒤 넘어간다(최대 1.5초)
               forgetMine();

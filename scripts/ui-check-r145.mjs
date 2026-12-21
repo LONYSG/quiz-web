@@ -27,7 +27,8 @@ const phoneLand = (en) => ENVS[en]?.form === 'phone' && ENVS[en].w > ENVS[en].h;
 const alignLine = (a) => (a.fails.length ? `✗ ${a.fails.slice(0, 3).map((f) => `${f.k} ${f.what} ${f.d}`).join(' · ')}` : `✓ ${a.n}`);
 // 가장 긴 닉네임(한글 10자 = 폭 10칸) — 실행 안에서 겹치지 않게 끝 글자만 바꾼다
 const HANGUL_TAIL = '가나다라마바사아자차카타파하거너더러머버서어저처커터퍼허고노도로모보소오조초코토포호구누두루무부수우주추쿠투푸후';
-let nickN = 0;
+// ★ R165 — 시작을 실행마다 무작위로(전: 늘 0 → 중간에 끊긴 실행이 못 지운 계정과 매번 같은 칸에서 닉네임 겹침 409 — R165 넓은 화면 · 이모티콘 검사)
+let nickN = Math.floor(Math.random() * HANGUL_TAIL.length * HANGUL_TAIL.length);
 export const longNick = () => `가장긴닉네임열글${HANGUL_TAIL[nickN++ % HANGUL_TAIL.length]}${HANGUL_TAIL[Math.floor(nickN / HANGUL_TAIL.length) % HANGUL_TAIL.length]}`;
 
 // ─────────────────────────────────────────────────────────────────────────────

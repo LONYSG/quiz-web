@@ -158,12 +158,12 @@ async function partFirst(ctx) {
   const { BASE, ROOT } = ctx;
   const rows = ['| 엔진 | 크기 | 테마 | 화면 | [바로 시작] 가운데 차(화면) | 잣대 | 아래 줄(R165) |', '|---|---|---|---|---|---|---|'];
   let bad = 0;
-  const shotEnvs = new Set(['m360s', 'm390', 'ipadmini-p', 'pc', 'pc-fhd', 'pc-qhd', 'pc-uhd']);
+  const shotEnvs = new Set(['m360s', 'fold-c', 'm390', 'ipadmini-p', 'pc', 'pc-fhd', 'pc-qhd', 'pc-uhd']);
   // ★★★ R164 2 — 시안 a 하나(로고 + 큰 [바로 시작] + 작은 [로그인] · [회원가입]) · 시안 b · c 와 qw.r162.first 는 지웠다
   for (const env of [...PHONES, ...PCS]) {
     for (const eng of engOf(env)) {
       for (const th of themes()) {
-        if (th !== 'pastel' && !['m360s', 'm390', 'pc', 'pc-fhd', 'pc-qhd'].includes(env)) continue;
+        // ★ R165 1 — 휴대폰 6 · PC 7 × 3테마 전부(전: 밤 · 사무실은 다섯 크기만)
         const P = await openPage(eng, env, `r162f-${eng}-${env}`, { base: BASE });
         await P.ctx.addInitScript(`try { localStorage.setItem('qw.theme.v1', '${th}'); } catch {}`);
         await P.goto(BASE);
@@ -199,6 +199,27 @@ async function partFirst(ctx) {
           if (eng === 'chromium' && shotEnvs.has(env) && (th === 'pastel' || env.startsWith('m'))) { await P.evaluate(HIDE_TOAST); await shot(P, firstDir(ROOT), `${nm === '로그인' ? 'login' : 'signup'}-${env}-${th}`); }
         }
         await P.close();
+        // ★★★ R165 1 — 베타 로그인(베타 주소 = split · friend → 첫 화면 없이 로그인 탭 하나 + "베타 주소는 초대받은 계정만" 한 줄) · /api/site 응답만 바꿔 띄운다
+        {
+          const Q = await openPage(eng, env, `r162b-${eng}-${env}`, { base: BASE });
+          await Q.ctx.addInitScript(`try { localStorage.setItem('qw.theme.v1', '${th}'); } catch {}`);
+          await Q.ctx.route('**/api/site', async (route) => {
+            const res = await route.fetch();
+            const j = await res.json();
+            await route.fulfill({ response: res, json: { ...j, site: 'friend', split: true, publicUrl: j.publicUrl ?? 'https://quizdojang.com' } });
+          });
+          await Q.goto(BASE);
+          const okB = await Q.waitFor("document.querySelector('[data-beta-hint]') !== null && document.querySelector('.foot') !== null", 10000);
+          await sleep(400);
+          const fb2 = JSON.parse(await Q.evaluate(FOOT_JS));
+          const mb = await measure(Q, null, []);
+          const backN = await Q.evaluate("document.querySelectorAll('[data-auth-back]').length"); // 베타는 첫 화면이 없어 [← 뒤로] 없음(R165 — 누르나 마나였다)
+          const fbb = (okB ? '' : ' 베타 화면 못 감') + (backN ? ' 뒤로 단추 있음' : '') + footBad(fb2);
+          if (fbb || !mb.ok) bad += 1;
+          rows.push(`| ${eng} | ${env} | ${th} | 베타 로그인 | - | ${cell(mb)} | ${footCell(fb2)}${fbb ? ` ★${fbb}` : ''} |`);
+          if (eng === 'chromium' && shotEnvs.has(env) && (th === 'pastel' || env.startsWith('m'))) { await Q.evaluate(HIDE_TOAST); await shot(Q, firstDir(ROOT), `beta-${env}-${th}`); }
+          await Q.close();
+        }
       }
     }
   }
