@@ -10010,6 +10010,22 @@ button.preset.shake {
 .draw-color-pop .draw-color[data-draw-recent] {
   width: 28px;
 }
+/* ★★★ R166 2-1 (찬종 12-22 QHD "색 고를 때 글자가 한 글자씩 세로로 배치되면서 버튼 모양이 깨져")
+   원인(잰 값 tmp/r166/before-color.md): 팝업 폭 216px 고정 · 아래 줄 = [다른 색] + 최근 4칸(28 × 4 + 틈) — 최근이 4칸 차면 줄(196)보다 넓어
+   flex 가 [다른 색] 단추를 66px 로 눌러 글이 2줄(1280) · 3줄(QHD — 글이 rem 이라 더 큼)로 꺾였다. 최근 0 · 1칸에서는 안 꺾임.
+   고침: 글 든 단추는 한 줄(nowrap) · 줄어들지 않음 · 최근 칸도 안 눌림 → 팝업 폭 = 내용에 맞게(최소 옛 216 — 팔레트 칸 크기 그대로) */
+.draw-color-pop[data-draw-color-pop] {
+  width: max-content;
+  min-width: 216px;
+  max-width: calc(100vw - 16px);
+}
+.draw-color-pop .draw-custom > * {
+  flex: none;
+}
+.draw-color-pop .draw-color-custom,
+.draw-color-pop .draw-color-custom > span {
+  white-space: nowrap;
+}
 
 :where(.ui-mobile) .room[data-state='DRAW'] .draw-color-pop .draw-palette {
   grid-template-columns: repeat(6, 1fr);
@@ -14060,4 +14076,41 @@ button.solo-side-btn.kbd-tail:has(kbd) { --kt-pad: 8px; }
   :where(.ui-mobile) .foot { gap: 6px; }
   :where(.ui-mobile) :is(.foot > .report-link, .foot > .yt-row, .foot > .prefs:not(.gear) > .prefs-toggle) { font-size: 0.75rem; }
   :where(.ui-mobile) .foot > .prefs:not(.gear) > .prefs-toggle { padding-left: 6px; padding-right: 6px; }
+}
+
+/* =============================================================================
+   ★★★ R166 3 (찬종 12-22 "방 정원이 8명이면 좌우 4명씩 꽉 차게 해줘 · 아래 공간이 남는데? 공간 넉넉하게 다 채워 써")
+   PC 좌우 참여자 열 = 정원의 절반(올림)만큼 줄 · 그 칸들이 열 높이를 나눠 씀(Lobby.tsx --seat-rows · 바닥 3).
+   옛 .seats repeat(5) 고정 → 정원 8 이면 4칸 + 빈 줄 하나. 휴대폰 · 아이패드(.ui-mobile)는 그대로(자기 규칙이 뒤에서 덮음).
+   ============================================================================= */
+:where(.ui-pc) .stage > .seats {
+  grid-template-rows: repeat(var(--seat-rows, 5), minmax(0, 1fr));
+}
+
+/* =============================================================================
+   ★★★ R166 1-2 (찬종 12-22 "공간 여유가 있어 보이는데 작게 표시되는 것 같아 · 마진 줄여서 키워도 될 듯")
+   옛(R074): 그림 = (자리 높이 − 그림자 6) ÷ 1.16 · 상한 84px → 정원 8 · FHD 칸(약 246px)에서 자리 약 190px 인데 그림 84(잰 값 tmp/r166/before-seats-pastel.md).
+   고침(PC · 사무실 테마 밖 — 사무실은 글자 이모티콘이라 그대로):
+   · 자리(.seat-emoji)를 크기 컨테이너로 → 그림 = min(상한, (자리 높이 − 4) ÷ 1.1, 자리 폭 − 8) — 높이 · 폭 둘 다 남는 자리 안.
+   · 상한 84 → --seat-emoji-max(160px · 정원 2 · 4 에서도 지나치지 않게).
+   · 튀어 오름 1.1배 · 3도 → 1.06배 · 2도(둘러싼 상자 ≈ 1.096 < 1.1 — 자리 밖으로 안 나감 · 위 기준) · 그림자 자리 6 → 4 · 칸 아래 안쪽 여백 8 중 6 을 자리로.
+   · 글자(닉네임 · 띠 · 점수 · 배지)는 R045 그대로 안 눌림 — 그림은 남는 높이만 씀(docs/27 §10).
+   ============================================================================= */
+:where(html.ui-pc:not([data-theme='office'])) .stage > .seats {
+  --seat-emoji-max: 160px;
+}
+:where(html.ui-pc:not([data-theme='office'])) .stage > .seats .seat-emoji {
+  container-type: size;
+  margin-bottom: -6px; /* 칸 아래 안쪽 여백(8) 중 6 을 자리로 — 점수는 오른쪽 아래 구석(absolute)이라 가운데 그림과 안 겹침(검사 "글자 겹침" 칸) */
+}
+:where(html.ui-pc:not([data-theme='office'])) .stage > .seats .seat-emoji-pop {
+  height: min(var(--seat-emoji-max), calc((100cqh - 4px) / 1.1), calc(100cqw - 8px));
+  max-height: none;
+  animation-name: seat-emoji-pop-r166, emoji-fade;
+}
+@keyframes seat-emoji-pop-r166 {
+  0% { transform: scale(0.2) rotate(-8deg); opacity: 0; }
+  55% { transform: scale(1.06) rotate(2deg); opacity: 1; }
+  75% { transform: scale(0.97) rotate(-1deg); }
+  100% { transform: none; }
 }

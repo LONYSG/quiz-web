@@ -18,10 +18,12 @@ import { openPersonCard, setPersonActions, warmPerson, type PersonActions } from
 import { ReportButton } from './AppReport.js';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Socket } from 'socket.io-client';
-import { countEmojiTokens, splitEmojiText, formatExperienceRate, formatLevel, INLINE_EMOJI_MAX, LIAR, nicknameFits, RULES, startBlockOf, type Team, teamActive } from '@quiz/shared';
+import { countEmojiTokens, formatExperienceRate, formatLevel, INLINE_EMOJI_MAX, LIAR, nicknameFits, RULES, startBlockOf, type Team, teamActive } from '@quiz/shared';
 import Avatar from './Avatar.js';
 import ConfirmModal from './ConfirmModal.js';
 import { returnFocusToChat } from './chatFocus.js';
+import { fitHalfRows } from './chatFade.js';
+import { floatEmojiIdOf, seatEmojiIdOf } from './seatEmoji.js';
 import KickFlow, { type KickTarget } from './KickFlow.js';
 import PeoplePanel from './PeoplePanel.js';
 import { openPopup, usePopup, useCurrentPopup } from './popup.js';
@@ -97,6 +99,8 @@ interface Props {
 
 /** ★ R040 C-4 — 모바일 맞춤 글자의 하한 (문제 19px → 약 14px · 해설 16.8px → 약 12.6px) */
 const MOBILE_FIT_MIN = 0.75;
+/** ★★★ R166 3 — PC 참여자 열 줄 수 바닥(정원 2 · 4 에서 칸이 지나치게 커지지 않게) */
+const SEAT_ROWS_MIN = 3;
 /** ★ R101 — PC 채팅 최소 줄 수(styles --chat-lines 기본값과 같게) */
 const FIT_CHAT_LINES = 6;
 
@@ -624,15 +628,10 @@ export default function Lobby({
     const out: Record<string, { id: number; ids: number[]; key: string; at: number }> = {};
     for (const m of chat) {
       if (!m.accountId || m.system) continue;
-      // 😊 창에서 바로 보낸 것(emoji.send) — 무엇이든 칸에
-      if (m.emojiId && !m.emojiIds?.length) {
-        out[m.accountId] = { id: m.emojiId, ids: [m.emojiId], key: m.id, at: Date.now() };
-        continue;
-      }
-      // ★★★ R138 B (찬종 12-03 "자기 프로필 칸에는 뜨도록 해") — 입력창으로 보낸 특별 이모티콘도 칸에(이모티콘만 · 글과 섞여도).
-      //   ★ D-275(R066) 의 원래 뜻 = 보통 이모지(유니코드)를 입력창에 여러 번 나눠 치면 칸에 마지막 묶음이 뜨던 것 — 보통 이모지는 지금처럼 칸에 안 띄운다.
-      const sp = specialIdsOf(m);
-      if (sp.length > 0) out[m.accountId] = { id: sp[0]!, ids: sp, key: m.id, at: Date.now() };
+      // ★★★ R166 1-1 (찬종 12-22 · docs/27 §10) — 한 채팅에 이모티콘이 **딱 하나**일 때만 칸에(😊 창 · 단축키 · 입력창 하나 · 글 + 특별 하나).
+      //   둘 이상(특별 · 보통 합쳐) 넣어 보낸 채팅은 칸에 안 뜬다 — 그 사람 칸에 앞서 뜬 것은 그대로 3초를 산다(덮어쓰지 않음).
+      const one = seatEmojiIdOf(m, isSpecialEmoji);
+      if (one !== null) out[m.accountId] = { id: one, ids: [one], key: m.id, at: Date.now() };
     }
     return out;
   }, [chat]);
@@ -670,7 +669,10 @@ export default function Lobby({
     for (const m of fresh) seen.add(m.id);
     if (!floatOn) return;
     const now = Date.now();
-    const add = fresh.flatMap((m) => specialIdsOf(m).map((id, i) => ({ key: `${m.id}:${i}`, id, nickname: m.nickname, colorIndex: m.colorIndex, at: now })));
+    const add = fresh.flatMap((m) => {
+      const id = floatEmojiIdOf(m, isSpecialEmoji); // ★ R166 1-1 — 자리와 같은 조건(이모티콘 하나 · 특별)
+      return id === null ? [] : [{ key: `${m.id}:0`, id, nickname: m.nickname, colorIndex: m.colorIndex, at: now }];
+    });
     if (add.length > 0) setFloats((prev) => [...prev, ...add].slice(-RULES.SPECIAL_FLOAT_MAX));
   }, [chat, floatOn]);
   useEffect(() => {
@@ -979,6 +981,14 @@ export default function Lobby({
       room.classList.remove('fit-tight', 'fit-scroll');
       room.style.removeProperty('--fit-cut');
       room.style.removeProperty('--chat-lines');
+      // ★★★ R166 5 (R165 다음 판에 1 — PC 1280×720 결과 6 · 10명: 가만히 둬도 결과 카드 280.6 → 336.6 → 300.6 → 350.1 을 3초 안에 돌았다)
+      //   원인(tmp/r166/before-flicker.md): 이 맞춤과 순위표 반 줄 맞춤(chatFade.fitHalfRows)이 서로의 결과를 입력으로 받는 고리 —
+      //   ① 여백 기본 · 순위표 풀림 181 → 카드 350.1 넘침 → fit-tight ② 줄 여백이 줄어 순위표 내용 높이 258 → 206(fitSig 바뀜) → 순위표가 102 로 다시 맞춤 → 카드 280.6
+      //   ③ 카드가 작아져 이 맞춤이 다시 재면 fit-tight 없이도 들어감(300.6) → 끔 ④ 내용 높이 206 → 258 → 순위표가 풀려 181 → ① …
+      //   고침: 단계(여백 · 그림 · 채팅 줄)를 바꿀 때마다 반 줄 맞춤도 **같이 다시**(force) 하고 잰다 — 두 맞춤이 한 번에 같은 답에 닿아
+      //   끝난 뒤 울리는 ResizeObserver 에서는 둘 다 바뀐 것이 없어 멈춘다(fitHalfRows 의 fitSig 가 맞춘 뒤 조건 그대로).
+      const halfFit = () => fitHalfRows(true);
+      halfFit();
       const side = getComputedStyle(center).flexDirection === 'row';
       // 판 내용의 제 높이 — 카드가 줄어든 채 안이 넘치면(overflow hidden) main.scrollHeight 로는 안 보인다 → 자식마다 scrollHeight
       const natural = () => {
@@ -1006,16 +1016,19 @@ export default function Lobby({
       //   여백을 줄여 카드에 50px 가 남았다(카드 300 / 예산 350 — 여백 먼저면 표지 ≈146)
       if (o > 0) {
         room.classList.add('fit-tight');
+        halfFit();
         o = over();
       }
       // ★ R140 — 그림 크기가 소수점으로 줄어 1px 이 남아(노래 표지 카드 351 / 350) ③ 채팅 줄이 깎이던 것 → 1px 여유 · 6번까지
       for (let i = 0; i < 6 && o > 0 && cut < 600; i += 1) {
         cut = Math.min(600, cut + o + 1);
         room.style.setProperty('--fit-cut', `${cut}px`);
+        halfFit();
         o = over();
       }
       if (o > 0) {
         room.classList.add('fit-tight');
+        halfFit();
         o = over();
       }
       let lines = FIT_CHAT_LINES;
@@ -1023,6 +1036,7 @@ export default function Lobby({
         const lineH = (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16) * 1.04 * 1.6 + 6;
         lines = Math.max(2, FIT_CHAT_LINES - Math.ceil(o / lineH));
         room.style.setProperty('--chat-lines', String(lines));
+        halfFit();
         o = over();
       }
       // ★★★ R146 A7 — ④ 채팅 2줄까지 줄여도 넘치면(가장 긴 문제 + 정답 공개 · 1024×576 = 1280×720 의 125%) 카드가 잘려 넘김 점이 안 보였다 →
@@ -1206,6 +1220,10 @@ export default function Lobby({
   };
   const slots = Array.from({ length: snapshot.room.maxPlayers }, (_, i) => i);
   const half = Math.ceil(slots.length / 2);
+  // ★★★ R166 3 (찬종 12-22 "방 정원이 8명이면 좌우 4명씩 꽉 차게 · 아래 공간이 남는데? 공간 넉넉하게 다 채워 써") — PC 좌우 열의 줄 수 = 정원의 절반(올림).
+  //   옛: 늘 5줄(styles .seats repeat(5)) → 정원 8 = 4칸 + 빈 줄 하나(열 아래 약 1/5 남음) · 정원 6 = 3칸 + 2줄 남음.
+  //   정원 2 · 4(한쪽 1 · 2칸)는 칸이 열 전체 · 절반이 되면 지나치게 커서 줄 수 바닥 SEAT_ROWS_MIN(3) — 남는 자리는 열 아래(위에서부터 채움).
+  const seatRows = Math.max(half, SEAT_ROWS_MIN);
   // ★★★ R079 (D-335) — 팀전: 왼쪽 = 블루 전원(이어서 빈 칸) · 오른쪽 = 레드. 칸 수 = 팀별 max(5, 인원)
   const teamSide = (team: Team) => {
     const members = snapshot.players.filter((p) => p.team === team);
@@ -1217,7 +1235,7 @@ export default function Lobby({
         className={['seats', team === 'blue' ? 'seats-left' : 'seats-right', 'team-side', `team-${team}`, seatDrag.drag && seatDrag.drag.from !== team ? 'drop-ok' : '', over ? 'drop-hover' : ''].filter(Boolean).join(' ')}
         aria-label={team === 'blue' ? '블루 팀' : '레드 팀'}
         data-team-side={team}
-        style={rows > half ? { gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))` } : undefined}
+        style={rows > seatRows ? { gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))` } : undefined}
       >
         {cells}
       </aside>
@@ -1467,7 +1485,7 @@ export default function Lobby({
 
       {/* ★ R041 — 옛 모바일 "내보내기" 줄(R038)은 👥 참여자 창의 강퇴로 합쳤다 */}
 
-      <div className="stage">
+      <div className="stage" style={{ '--seat-rows': seatRows } as React.CSSProperties} data-seat-rows={seatRows}>
         {teamOn ? (
           teamSide('blue')
         ) : (
@@ -1759,13 +1777,6 @@ export default function Lobby({
 }
 
 /** ★ R033 — 상태 코드를 사람 말로 (영문 상태값을 화면에 그대로 내보이지 않는다) */
-/** ★ R138 B — 한 채팅 줄에 든 특별 이모티콘(😊 창 · 입력창 이모티콘만 · 글 속 :sp:N: 토큰 — 보내는 길과 상관없이) · 최대 3 */
-function specialIdsOf(m: { system?: boolean; emojiId?: number | null; emojiIds?: number[] | null; text?: string }): number[] {
-  if (m.system) return [];
-  const ids = m.emojiId ? (m.emojiIds?.length ? m.emojiIds : [m.emojiId]) : splitEmojiText(m.text ?? '').flatMap((p) => (p.kind === 'sp' ? [p.id] : []));
-  return ids.filter((id) => isSpecialEmoji(id)).slice(0, RULES.SPECIAL_FLOAT_MAX);
-}
-
 function stateLabel(state: string): string {
   switch (state) {
     case 'LOBBY':

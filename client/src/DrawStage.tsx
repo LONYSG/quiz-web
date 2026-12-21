@@ -29,6 +29,7 @@ import { isGuestNow } from './guest.js';
 import HintTagChips from './HintTagChips.js';
 import NextDots, { NEXT_DOTS, dotsLeft } from './NextDots.js';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { normHex, pushRecent } from './drawRecent.js';
 import type { Socket } from 'socket.io-client';
 import { Check, ChevronRight, Ellipsis, Eraser, Flag, Lightbulb, Minimize2, PaintBucket, Pencil, Pipette, Redo2, RefreshCw, Trash2, TriangleAlert, Undo2, type LucideIcon } from 'lucide-react';
 import { DRAW, DRAW_ERASE_HEX, DRAW_HINT_KINDS, DRAW_HINT_LABEL, DRAW_PALETTE, DRAW_WIDTH_STEPS, floodFill, gridHash, hexToRgb } from '@quiz/shared';
@@ -360,6 +361,9 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
   const [tool, setTool] = useState<Tool>('pen');
   const [color, setColorRaw] = useState<string>(DRAW_PALETTE[0]);
   const [recent, setRecent] = useState<string[]>([]);
+  // ★ R166 2-2 — 세부 색 창: React onChange = 끄는 동안(input) · 창을 닫으며 정한 값 = 진짜 change 이벤트에서만 최근에 넣는다
+  const customRef = useRef<HTMLInputElement | null>(null);
+  const commitRef = useRef<(c: string) => void>(() => {});
   // ★ R095 — 팔레트 = 지금 색 점 하나 → 누르면 그 밑 팝업(12색 · 세부 색 · 최근 4) · 바깥 · Esc 로 닫힘
   const [palOpen, setPalOpenRaw] = useState(false);
   // ★★ R134 A — 낮은 휴대폰의 굵기 칸 · [⋯] 칸(한 번에 하나만 열린다)
@@ -380,12 +384,22 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
   const compact = useUiMode() === 'mobile';
   const [penW, setPenW] = useState(1);
   const [eraseW, setEraseW] = useState(3);
-  const setColor = (c: string) => {
-    const h = c.toLowerCase();
+  // ★★★ R166 2-2 — 최근 4칸 = 서로 다른 색만(drawRecent.ts) · commit = false 는 세부 색 창을 끄는 동안(지나간 색은 안 쌓임 — 창을 닫거나 그 색으로 그릴 때 하나)
+  const commitRecent = (c: string) => setRecent((r) => pushRecent(r, c, DRAW_PALETTE));
+  const setColor = (c: string, commit = true) => {
+    const h = normHex(c) ?? c.toLowerCase();
     setColorRaw(h);
-    if (!(DRAW_PALETTE as readonly string[]).includes(h)) setRecent((r) => [h, ...r.filter((x) => x !== h)].slice(0, 4));
+    if (commit) commitRecent(h);
     setTool((t) => (t === 'eraser' || t === 'pick' ? 'pen' : t));
   };
+  commitRef.current = commitRecent;
+  useEffect(() => {
+    const el = customRef.current;
+    if (!palOpen || !el) return undefined;
+    const onCommit = () => commitRef.current(el.value);
+    el.addEventListener('change', onCommit);
+    return () => el.removeEventListener('change', onCommit);
+  }, [palOpen]);
   const widthIdx = tool === 'eraser' ? eraseW : penW;
   const setWidthIdx = (i: number) => (tool === 'eraser' ? setEraseW : setPenW)(Math.max(0, Math.min(DRAW_WIDTH_STEPS.length - 1, i)));
   const mine = useRef(new Set<string>());
@@ -478,11 +492,13 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
       const id = newId();
       flush(true);
       socket.emit('draw.fill', { id, x: Math.min(G - 1, x), y: Math.min(G - 1, y), color });
+      commitRecent(color); // ★ R166 2-2 — 그 색으로 실제로 칠함
       return;
     }
     (e.target as Element).setPointerCapture?.(e.pointerId);
     const id = newId();
     const c = tool === 'eraser' ? 'erase' : color;
+    if (tool !== 'eraser') commitRecent(color); // ★ R166 2-2 — 그 색으로 실제로 그림
     const w = DRAW_WIDTH_STEPS[widthIdx]!;
     mine.current.add(id);
     cur.current = { id, pending: [x, y], last: performance.now(), lx: x, ly: y, color: c, width: w, sent: false, at: performance.now() };
@@ -866,7 +882,14 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
       </div>
       <div className="draw-custom">
         <label className="draw-color draw-color-custom" title="다른 색">
-          <input type="color" data-draw-custom value={color} onChange={(e) => setColor(e.target.value)} aria-label="다른 색" />
+          <input
+            type="color"
+            data-draw-custom
+            value={color}
+            ref={customRef}
+            onChange={(e) => setColor(e.target.value, false)}
+            aria-label="다른 색"
+          />
           <span>다른 색</span>
         </label>
         {recent.map((c) => (

@@ -14,8 +14,7 @@
 // =============================================================================
 
 import { useEffect, useRef } from 'react';
-import { RULES } from '@quiz/shared';
-import { dotsLeft } from './NextDots.js';
+import { NEXT_DOTS_WINDOW_MS, dotsLeft } from './NextDots.js';
 import { setDuck, sfx } from './sound.js';
 import type { RoomSnapshot } from './useRoom.js';
 
@@ -99,13 +98,13 @@ export function useGameSounds(snapshot: RoomSnapshot, serverNow: () => number): 
   const nextAt = state === 'QUESTION_RESOLVED' ? snapshot.resolution?.nextAt ?? null : null;
   useEffect(() => {
     if (nextAt === null) return undefined;
-    // ★★★ R142 D8 — 점 셋(마지막 5초를 셋으로)과 맞춘다: 점이 나타날 때 한 번 · 하나씩 꺼질 때마다 한 번(꺼진 뒤 남은 점이 1 이상일 때) = 똑-똑-똑
+    // ★★★ R142 D8 · R166 4 — 점 셋(마지막 3초 · 하나 1초)과 맞춘다: 점이 나타날 때 한 번 · 하나씩 꺼질 때마다 한 번(꺼진 뒤 남은 점이 1 이상일 때) = 똑-똑-똑
     let last = dotsLeft(nextAt - serverNow());
-    let shown = nextAt - serverNow() <= RULES.RESOLVED_NOTICE_AT_MS;
+    let shown = nextAt - serverNow() <= NEXT_DOTS_WINDOW_MS;
     const id = setInterval(() => {
       const ms = nextAt - serverNow();
       const dots = dotsLeft(ms);
-      if (!shown && ms <= RULES.RESOLVED_NOTICE_AT_MS && dots >= 1) {
+      if (!shown && ms <= NEXT_DOTS_WINDOW_MS && dots >= 1) {
         shown = true;
         sfx('nextCount');
       } else if (dots < last && dots >= 1) sfx('nextCount');

@@ -18,7 +18,7 @@
 // =============================================================================
 
 import HintTagChips from './HintTagChips.js';
-import NextDots, { NEXT_DOTS, dotsLeft } from './NextDots.js';
+import NextDots, { NEXT_DOTS, NEXT_DOTS_WINDOW_MS, dotsLeft } from './NextDots.js';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { Socket } from 'socket.io-client';
 import { formatGapNsString, RULES, type DifficultyLevel, type GameTopic } from '@quiz/shared';
@@ -237,7 +237,7 @@ export default function Question({
 
   // ★★ R035 — 정답 공개 8초 중 남은 시간 (다음 문제·결과까지). 앞 3초는 안내를 띄우지 않는다
   const nextRemainMs = resolution?.nextAt != null ? Math.max(0, resolution.nextAt - serverNow()) : null;
-  const showNext = nextRemainMs !== null && nextRemainMs <= RULES.RESOLVED_NOTICE_AT_MS;
+  const showNext = nextRemainMs !== null && nextRemainMs <= NEXT_DOTS_WINDOW_MS; // ★ R166 4 — 점은 마지막 3초에 나타나 1초에 하나씩(옛 RESOLVED_NOTICE_AT_MS 5초)
   const isLastQuestion = question.index >= question.total;
 
   // ★★ R035 — 가운데 **카드 하나**: 머리줄 · 지문 · 막대 · (힌트 + 행동 줄) 또는 (정답 공개)

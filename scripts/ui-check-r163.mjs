@@ -248,6 +248,8 @@ async function emojiFull(ctx) {
   const rows = [['테마', '움직임', '인원', '단계(실제)', '크기', '길', '본인: 그림 w×h 불투명', '본인 판정', '다른 사람: 그림 w×h 불투명', '다른 사람 판정', '3초 뒤 사라짐(본인/다른)']];
   let cells = 0, fails = 0;
   const sp = (await withPg((c) => c.query(`SELECT id FROM emojis WHERE category = 'special' ORDER BY id LIMIT 1`))).rows.map((r) => Number(r.id))[0];
+  // ★ R166 — 입력창에 칠 보통 이모지 글자 둘(목록에 있는 것 — 없는 글자는 그냥 글이 된다)
+  const chars = (await withPg((c) => c.query(`SELECT char FROM emojis WHERE active AND char IS NOT NULL AND theme_id IS NULL ORDER BY id LIMIT 2`))).rows.map((r) => r.char);
   for (const n of ns) {
     const st = Date.now().toString(36).slice(-4) + n;
     const bots = [];
@@ -385,6 +387,34 @@ async function emojiFull(ctx) {
             const gone = `${mg.pop ? '★남음' : '사라짐'}/${O ? (og.pop ? '★남음' : '사라짐') : '—'}`;
             rows[last][10] = gone;
             if (gone.includes('★')) fails += 1;
+          }
+          // ★★★ R166 1-3 — 입력창 한 채팅에 이모티콘 둘(보통 둘 · 특별 + 보통) → 자리 0 · 하나(보통 · 특별) → 자리 1 (docs/27 §10 12-22)
+          if (scn !== 'countdown') {
+            const typeSend = async (txt) => {
+              await P.pw.evaluate("document.querySelector('[data-chat-input]')?.focus()");
+              await P.pw.fill('[data-chat-input]', txt).catch(() => {});
+              await P.pw.keyboard.press('Enter');
+            };
+            for (const [way, txt, want] of [['입력 둘(보통 둘)', `${chars[0]}${chars[1]}`, 0], ['입력 둘(특별+보통)', `:sp:${sp}:${chars[0]}`, 0], ['입력 둘(글+특별 둘)', `와 :sp:${sp}: ㅋ :sp:${sp}:`, 0], ['입력 하나(보통)', chars[0], 1], ['입력 하나(특별)', `:sp:${sp}:`, 1]]) {
+              const sNow = await stateOf();
+              await typeSend(txt);
+              let mi = null, ot = null, seenM = false, seenO = false;
+              const t0 = Date.now();
+              while (Date.now() - t0 < 1600) {
+                mi = JSON.parse(await P.evaluate(SEAT_JS('mine')));
+                ot = O ? JSON.parse(await O.evaluate(SEAT_JS(p.nick))) : null;
+                if (mi.pop && (mi.op ?? 0) >= 0.5 && Math.min(mi.imgW, mi.visH) >= MINPX) seenM = true;
+                if (ot?.pop && (ot.op ?? 0) >= 0.5 && Math.min(ot.imgW, ot.visH) >= MINPX) seenO = true;
+                if (want === 1 && seenM && (!O || seenO)) break;
+                await sleep(100);
+              }
+              const okM = want === 1 ? seenM : !mi.pop;
+              const okO = !O ? null : want === 1 ? seenO : !ot.pop;
+              cells += 1;
+              if (!okM || okO === false) fails += 1;
+              rows.push([th, mo, n, `${scn}(${sNow})`, zn, `${way} → 자리 ${want}`, `${mi.pop ? '뜸' : '안 뜸'} ${mi.imgW}×${mi.visH}`, okM ? 'OK' : want ? '★안 뜸' : '★떴음', O ? `${ot.pop ? '뜸' : '안 뜸'}` : '—', okO === null ? '—(2명)' : okO ? 'OK' : want ? '★안 뜸' : '★떴음', '']);
+              await sleep(want === 1 ? 3400 : 250); // 다음 칸이 앞의 하나를 보지 않게
+            }
           }
         }
       }
