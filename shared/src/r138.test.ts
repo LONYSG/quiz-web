@@ -44,17 +44,18 @@ describe('R138 I — 노래 볼륨 · 뽑기 무게', () => {
     }
     return { d: Object.fromEntries(Object.entries(d).map(([k, v]) => [k, (v / n) * 100])), kr: (kr / n) * 100 };
   };
-  it('I-3 전체 분류 1만 번 — 연대 45 · 30 · 18 · 7(±3%p) · 한국 85(±3%p)', () => {
+  it('I-3 전체 분류 1만 번 — 한국 연대 45 · 30 · 18 · 7(±3%p) · 한국 85(±3%p)', () => {
     const p = pool(['kr', 'pop', 'jpop']);
     const picks = Array.from({ length: 10_000 }, () => pickSongWeighted(p, rnd)!);
     const s = share(picks);
-    for (const [k, w] of Object.entries(SONG_PICK_WEIGHTS.decade)) expect(Math.abs(s.d[k]! - w)).toBeLessThanOrEqual(3);
+    const kr = share(picks.filter((c) => c.category === 'kr'));
+    for (const [k, w] of Object.entries(SONG_PICK_WEIGHTS.decade)) expect(Math.abs(kr.d[k]! - w)).toBeLessThanOrEqual(3);
     expect(Math.abs(s.kr - 85)).toBeLessThanOrEqual(3);
   });
-  it('I-3 팝만 고르면 그 안에서 연대 무게만', () => {
-    const p = pool(['pop']);
+  it('I-3 외국만 고르면 그 안에서 외국 연대 무게만(R167 — 51 · 34 · 7 · 8)', () => {
+    const p = pool(['pop', 'jpop']);
     const s = share(Array.from({ length: 10_000 }, () => pickSongWeighted(p, rnd)!));
-    expect(Math.abs(s.d['2010']! - 45)).toBeLessThanOrEqual(3);
+    for (const [k, w] of Object.entries(SONG_PICK_WEIGHTS.decadeForeign)) expect(Math.abs(s.d[k]! - w)).toBeLessThanOrEqual(3);
     expect(s.kr).toBe(0);
   });
   it('I-3 모자란 칸은 다른 칸이 채운다(20세기 곡이 없으면 나머지 셋 무게로)', () => {

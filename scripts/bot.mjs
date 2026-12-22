@@ -4222,8 +4222,8 @@ async function scenarioDifficulty() {
 // -----------------------------------------------------------------------------
 // ★★★ R069 — 등급 비율 · 알가치 실측 (docs/19 §5) — `npm run bot -- levelmix`
 //   검사 DB 의 알가치 seed(db:test-init — id % 4 → 1 · 2 · 3 · NULL)를 쓴다. 새 봇 계정(경험 0) 둘 · 20문항 판을 방장 넘기기로 돌린다.
-//   [1] 중급 20 → 등급 2·6·8·4(폴백 없음) · [2] 고급 20 → 1·3·6·6·4 · 5등급 칸은 전부 알가치 3 · [3] 초급 20 → 6·10·4
-//   [4] 5등급 알가치 3 을 잠깐 2 로 → 5등급 칸 = 알가치 2 · NULL · [5] 5등급을 전부 본 것으로 → 5등급 0 · 4등급 10(6 + 폴백 4) · 그 4 는 알가치 3
+//   [1] 중급 20 → 등급 4·8·6·2(폴백 없음) · [2] 고급 20 → 2·5·7·4·2 · 5등급 칸은 전부 알가치 3 · [3] 초급 20 → 6·10·4
+//   [4] 5등급 알가치 3 을 잠깐 2 로 → 5등급 칸 = 알가치 2 · NULL · [5] 5등급을 전부 본 것으로 → 5등급 0 · 4등급 6(4 + 폴백 2) · 그 2 는 알가치 3
 //   [6] 같은 판 같은 정답 없음 · 흘림 규칙은 select 단위 테스트(선정 위에서 그대로)
 // -----------------------------------------------------------------------------
 async function scenarioLevelMix() {
@@ -4282,9 +4282,9 @@ async function scenarioLevelMix() {
 
   log('\n[1] ★★★ 중급 20');
   const m = await play('intermediate');
-  table.push(['중급', '2·6·8·4·0', m.counts.join('·')]);
-  expect('★★★ 중급 20 — 실제 등급 분포 = 계획 2·6·8·4', m.counts.join('·'), '2·6·8·4·0');
-  expectTrue('★★ 중급 — 4등급 칸(가장 어려운 칸) 4개는 모두 알가치 3', m.rows.filter((r) => r.g === 4).every((r) => r.w === 3), JSON.stringify(m.rows.filter((r) => r.g === 4).map((r) => r.w)));
+  table.push(['중급', '4·8·6·2·0', m.counts.join('·')]);
+  expect('★★★ 중급 20 — 실제 등급 분포 = 계획 4·8·6·2', m.counts.join('·'), '4·8·6·2·0');
+  expectTrue('★★ 중급 — 4등급 칸(가장 어려운 칸) 2개는 모두 알가치 3', m.rows.filter((r) => r.g === 4).every((r) => r.w === 3), JSON.stringify(m.rows.filter((r) => r.g === 4).map((r) => r.w)));
   expectTrue('★★ 같은 판 같은 정답 없음', noDup(m.rows));
   // ★★ R071 (0028 · D-308) — game_questions 에 계획 등급 · 그때 등급 · 알가치가 남는다(폴백 없으면 계획 = 실제)
   expectTrue('★★★ R071 — game_questions.target_grade · grade · worth 기록(20행 · grade = 문항 등급 · worth = 문항 알가치 · 폴백 없음 → target = grade)',
@@ -4295,8 +4295,8 @@ async function scenarioLevelMix() {
 
   log('\n[2] ★★★ 고급 20');
   const a = await play('advanced');
-  table.push(['고급', '1·3·6·6·4', a.counts.join('·')]);
-  expect('★★★ 고급 20 — 실제 등급 분포 = 계획 1·3·6·6·4', a.counts.join('·'), '1·3·6·6·4');
+  table.push(['고급', '2·5·7·4·2', a.counts.join('·')]);
+  expect('★★★ 고급 20 — 실제 등급 분포 = 계획 2·5·7·4·2', a.counts.join('·'), '2·5·7·4·2');
   expectTrue('★★★ 고급 — 5등급 칸은 모두 알가치 3', a.rows.filter((r) => r.g === 5).every((r) => r.w === 3), JSON.stringify(a.rows.filter((r) => r.g === 5).map((r) => r.w)));
 
   log('\n[3] ★★ 초급 20');
@@ -4309,8 +4309,8 @@ async function scenarioLevelMix() {
   const moved = await withDb(async (c) => (await c.query(`UPDATE questions SET worth = 2, inactive_reason = coalesce(inactive_reason, '') || '[r069-w3]' WHERE difficulty_score = 5 AND worth = 3 RETURNING id`)).rowCount);
   try {
     const a2 = await play('advanced');
-    table.push(['고급 · 5등급 알가치 3 없음', '1·3·6·6·4', a2.counts.join('·')]);
-    expect('★★ 분포는 그대로 1·3·6·6·4', a2.counts.join('·'), '1·3·6·6·4');
+    table.push(['고급 · 5등급 알가치 3 없음', '2·5·7·4·2', a2.counts.join('·')]);
+    expect('★★ 분포는 그대로 2·5·7·4·2', a2.counts.join('·'), '2·5·7·4·2');
     expectTrue('★★★ 5등급 칸 = 알가치 2 또는 NULL(1 은 안 나옴)', a2.rows.filter((r) => r.g === 5).every((r) => r.w === 2 || r.w === null), JSON.stringify(a2.rows.filter((r) => r.g === 5).map((r) => r.w)));
   } finally {
     await withDb((c) => c.query(`UPDATE questions SET worth = 3, inactive_reason = nullif(replace(inactive_reason, '[r069-w3]', ''), '') WHERE inactive_reason LIKE '%[r069-w3]%'`));
@@ -4321,13 +4321,13 @@ async function scenarioLevelMix() {
   const ex5 = await exhaustHardExcept(accIds, 0, [5]);
   log(`  ★ 5등급 경험 ${ex5}행`);
   const a3 = await play('advanced');
-  table.push(['고급 · 5등급 없음', '1·3·6·10·0', a3.counts.join('·')]);
-  expect('★★★ 5등급 0 · 4등급 10(6 + 폴백 4)', a3.counts.join('·'), '1·3·6·10·0');
+  table.push(['고급 · 5등급 없음', '2·5·7·6·0', a3.counts.join('·')]);
+  expect('★★★ 5등급 0 · 4등급 6(4 + 폴백 2)', a3.counts.join('·'), '2·5·7·6·0');
   const w3in4 = a3.rows.filter((r) => r.g === 4 && r.w === 3).length;
-  // ★★ R071 — 폴백 칸이 표에서 보인다(target 5 → grade 4 가 4행)
+  // ★★ R071 — 폴백 칸이 표에서 보인다(target 5 → grade 4 가 2행)
   const fb = a3.rows.filter((r) => r.tg !== r.gg);
-  expectTrue('★★★ R071 — 폴백을 표로 셀 수 있다(target_grade 5 · grade 4 = 4행)', fb.length === 4 && fb.every((r) => r.tg === 5 && r.gg === 4), JSON.stringify(fb.map((r) => [r.i, r.tg, r.gg])));
-  expectTrue('★★ 4등급 중 알가치 3 이 4개 이상(폴백 칸은 알가치 3 에서)', w3in4 >= 4, String(w3in4));
+  expectTrue('★★★ R071 — 폴백을 표로 셀 수 있다(target_grade 5 · grade 4 = 2행)', fb.length === 2 && fb.every((r) => r.tg === 5 && r.gg === 4), JSON.stringify(fb.map((r) => [r.i, r.tg, r.gg])));
+  expectTrue('★★ 4등급 중 알가치 3 이 2개 이상(폴백 칸은 알가치 3 에서)', w3in4 >= 2, String(w3in4));
 
   log('\n  ★ 표(계획 vs 실제)');
   for (const t of table) log(`    ${t[0].padEnd(18)} 계획 ${t[1]} · 실제 ${t[2]}`);

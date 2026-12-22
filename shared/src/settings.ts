@@ -26,7 +26,7 @@ export type StartMode = 'instant' | 'countdown';
 //
 // ★ 옛 R025 하·중·상 켜고 끄기(1~2 / 3 / 4~5 필터)를 버렸다. 이제 **한 판의 문항을 등급(difficulty_score 1~5) 비율로** 뽑는다.
 //   찬종: "상중하는 유지하고 1~5 는 따로 저장 · 하에서 5 가 나오면 당황스럽지만 상에서 1 은 괜찮다 — 1·5 가 대칭일 필요는 없다".
-// ★ 비율(%) — 1 · 2 · 3 · 4 · 5:  초급 30/50/20/0/0 · 중급 10/30/40/20/0 · 고급 5/15/30/30/20.
+// ★ 비율(%) — 1 · 2 · 3 · 4 · 5:  초급 30/50/20/0/0 · 중급 20/40/30/10/0 · 고급 10/25/35/20/10 (★ R167 · 찬종 12-22 "한 칸 쉽게" — 옛 중급 10/30/40/20/0 · 고급 5/15/30/30/20).
 // ★ 각 단계의 가장 어려운 칸(hardest)은 알가치(questions.worth) 3 에서만 — 선정은 server/src/game/select.ts.
 // ★ 옛 `difficulties` 배열(옛 클라이언트 · 봇 · 다시 하기 이어받기)은 받아서 옮긴다 — levelFromLegacy.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -50,8 +50,8 @@ export interface DifficultyLevelInfo {
 /** ★ 순서가 표기 순서다 (초급 → 고급) */
 export const DIFFICULTY_LEVELS: readonly DifficultyLevelInfo[] = [
   { level: 'beginner', label: '초급', desc: '누구나 아는 상식, 맞히는 재미', ratio: [30, 50, 20, 0, 0], scores: [1, 2, 3], hardest: 3 },
-  { level: 'intermediate', label: '중급', desc: '학교에서 배운 것과 일반 상식', ratio: [10, 30, 40, 20, 0], scores: [1, 2, 3, 4], hardest: 4 },
-  { level: 'advanced', label: '고급', desc: '몰라도 알아 둘 만한 문제, 다섯 중 하나는 어려워요', ratio: [5, 15, 30, 30, 20], scores: [1, 2, 3, 4, 5], hardest: 5 },
+  { level: 'intermediate', label: '중급', desc: '학교에서 배운 것과 일반 상식', ratio: [20, 40, 30, 10, 0], scores: [1, 2, 3, 4], hardest: 4 },
+  { level: 'advanced', label: '고급', desc: '몰라도 알아 둘 만한 문제, 열 중 하나는 어려워요', ratio: [10, 25, 35, 20, 10], scores: [1, 2, 3, 4, 5], hardest: 5 },
 ];
 
 /** ★ 기본값 = 중급 (찬종 2026-10-26) */
@@ -84,7 +84,7 @@ export function isDifficultyLevel(v: unknown): v is DifficultyLevel {
 
 /**
  * ★ 문항 수 × 비율 → 등급별 수 [n1 … n5] (큰 나머지 순 반올림 · 나머지가 같으면 낮은 등급 먼저 · 비율 0 인 등급은 0).
- *   20문항: 초급 6·10·4 · 중급 2·6·8·4 · 고급 1·3·6·6·4.
+ *   20문항: 초급 6·10·4 · 중급 4·8·6·2 · 고급 2·5·7·4·2.
  */
 export function planGradeCounts(count: number, level: DifficultyLevel): number[] {
   const ratio = levelInfo(level).ratio;

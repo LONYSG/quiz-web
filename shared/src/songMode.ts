@@ -207,9 +207,12 @@ export function songNotEnoughMessage(available: number, wanted: number): string 
 //   고른 분류 · 남은 곡에 없는 칸은 빼고 나머지 무게로 다시 나눈다(멈추지 않음 — 한 분류만 고르면 그 안에서 연대 무게만).
 // =============================================================================
 export type SongWeightDecade = SongDecade | 'old';
-export const SONG_PICK_WEIGHTS: { readonly nation: Readonly<Record<'kr' | 'foreign', number>>; readonly decade: Readonly<Record<SongWeightDecade, number>> } = {
+export const SONG_PICK_WEIGHTS: { readonly nation: Readonly<Record<'kr' | 'foreign', number>>; readonly decade: Readonly<Record<SongWeightDecade, number>>; readonly decadeForeign: Readonly<Record<SongWeightDecade, number>> } = {
   nation: { kr: 85, foreign: 15 },
+  /** 한국 */
   decade: { '2010': 45, '2020': 30, '2000': 18, old: 7 },
+  /** ★ R167 — 외국(팝 + J-pop). G162 로 외국 2000년대가 92 → 38곡이 되어, 한 곡이 나오는 잦기를 그대로 두려고 18 → 7(줄인 11 은 나머지 셋에 비율대로) */
+  decadeForeign: { '2010': 51, '2020': 34, '2000': 7, old: 8 },
 };
 export function songWeightDecade(year: number): SongWeightDecade {
   return songDecadeOf(year) ?? 'old';
@@ -235,7 +238,8 @@ export function pickSongWeighted<T extends { category: string; year: number }>(c
   const nation = weighted(nations, (n) => SONG_PICK_WEIGHTS.nation[n], rnd01());
   const inNation = cands.filter((c) => nationOf(c) === nation);
   const decades = (['2010', '2020', '2000', 'old'] as const).filter((d) => inNation.some((c) => songWeightDecade(c.year) === d));
-  const decade = weighted(decades, (d) => SONG_PICK_WEIGHTS.decade[d], rnd01());
+  const decadeW = nation === 'foreign' ? SONG_PICK_WEIGHTS.decadeForeign : SONG_PICK_WEIGHTS.decade;
+  const decade = weighted(decades, (d) => decadeW[d], rnd01());
   const cell = inNation.filter((c) => songWeightDecade(c.year) === decade);
   return cell[Math.min(cell.length - 1, Math.floor(rnd01() * cell.length))]!;
 }

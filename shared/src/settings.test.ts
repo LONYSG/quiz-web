@@ -185,10 +185,10 @@ describe('★★★ 난이도 단계 — 초급 · 중급 · 고급 (R069 · doc
     expect(lv(['insane'])).toBe(null);
     expect(lv('hard')).toBe(null);
   });
-  it('★★ 20문항 등급 수 — 초급 6·10·4 · 중급 2·6·8·4 · 고급 1·3·6·6·4', () => {
+  it('★★ 20문항 등급 수 — 초급 6·10·4 · 중급 4·8·6·2 · 고급 2·5·7·4·2 (R167)', () => {
     expect(planGradeCounts(20, 'beginner')).toEqual([6, 10, 4, 0, 0]);
-    expect(planGradeCounts(20, 'intermediate')).toEqual([2, 6, 8, 4, 0]);
-    expect(planGradeCounts(20, 'advanced')).toEqual([1, 3, 6, 6, 4]);
+    expect(planGradeCounts(20, 'intermediate')).toEqual([4, 8, 6, 2, 0]);
+    expect(planGradeCounts(20, 'advanced')).toEqual([2, 5, 7, 4, 2]);
   });
   it('★ 문항 수 1 · 3 · 50 · 200 — 합 = 문항 수 · 비율 0 인 등급은 0', () => {
     for (const n of [1, 3, 7, 50, 199, 200]) {
@@ -206,7 +206,7 @@ describe('★★★ 난이도 단계 — 초급 · 중급 · 고급 (R069 · doc
     let seed = 7;
     const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
     const p = planGrades(20, 'advanced', rnd);
-    expect([...p].sort((a, b) => a - b)).toEqual([1, 2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5]);
+    expect([...p].sort((a, b) => a - b)).toEqual([1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5]);
     expect(p).not.toEqual([...p].sort((a, b) => a - b));
   });
 });
