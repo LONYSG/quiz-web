@@ -1,0 +1,1306 @@
+{
+ "done": true,
+ "note": "고침-44 21장(44차 fix 18 + 고침-43 3) · 마지막 판(ok/reject/need) · 판정 sonnet 3 · 블라인드 haiku 3(질문 바뀐 5장 A · 질문/힌트 바뀐 14장 B) · 실 DB 12504 겹침 0 · ★ patch 가 있는 장은 싣기 전에 그대로 바꿔 넣는다(must:false 는 권장)",
+ "counts": {
+  "ready": 21,
+  "ok": 21,
+  "fix": 0,
+  "need": 0,
+  "reject": 0,
+  "again": 3,
+  "againOk": 3
+ },
+ "cards": [
+  {
+   "again": false,
+   "againCall": null,
+   "key": "n19163",
+   "chunk": "718",
+   "from": "44차",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "verdict": "ok",
+   "advice": "",
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": true,
+     "note": "여러 어린이 전염병에 두루 맞던 설명이 빠지고 홍역 고유의 면역 약화로 바뀜"
+    }
+   ],
+   "newFlaws": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "span": "다른 병에 대해 쌓아 둔 면역은 오히려 약해질 수 있습니다",
+     "why": "재료에 있는 사실이고 홍역 고유의 특징이지만 널리 알려지지 않아 답을 떠올리는 데 도움이 적고, 해설 내용과도 겹침",
+     "right": "작은 흠이라 그대로 둠"
+    }
+   ],
+   "note": "힌트는 약하나 틀린 말 · 답 새기 없음. 질문의 코플릭 반점 · 발진 순서로 답은 좁혀짐",
+   "patch": [],
+   "hintClass": "다",
+   "questionChanged": false,
+   "hintGate": [],
+   "grade": 2,
+   "gradeWhy": "2 — 얼굴부터 퍼지는 발진 전염병은 홍역이 먼저 떠오르나 수두와 잠깐 고민",
+   "worth": 3,
+   "worthKind": "상식",
+   "worthWhy": "흔한 전염병이고 면역 기억을 지운다는 해설이 '아 그렇구나'를 남김",
+   "carried": true,
+   "blindAnswer": "홍역",
+   "blindOthers": [],
+   "blindAnswerWithHint": "홍역",
+   "blindOthersWithHint": [
+    "풍진"
+   ],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "answer": {
+    "main": "홍역",
+    "also": [
+     "measles"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "again": false,
+   "againCall": null,
+   "key": "n19190",
+   "chunk": "719",
+   "from": "44차",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "verdict": "ok",
+   "advice": "",
+   "pointed": [
+    {
+     "field": "explanation",
+     "kind": "person",
+     "fixed": true,
+     "note": "사람 이름을 빼고 다시 세움"
+    }
+   ],
+   "newFlaws": [],
+   "note": "바뀐 해설은 상표명이 보통 이름이 됐다는 quote와 맞음",
+   "patch": [],
+   "hintClass": "가",
+   "questionChanged": false,
+   "hintGate": [],
+   "grade": 1,
+   "gradeWhy": "1 — 내쉰 숨으로 알코올을 재는 기기는 단속 장면이 익숙해 다섯 중 넷이 음주 측정기를 침",
+   "worth": 2,
+   "worthKind": "상식",
+   "worthWhy": "뜻풀이 질문이나 상표에서 온 영어 이름 해설이 남음",
+   "carried": true,
+   "blindAnswer": "음주측정기",
+   "blindOthers": [],
+   "blindAnswerWithHint": "음주측정기",
+   "blindOthersWithHint": [
+    "호흡 알코올 측정기"
+   ],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "answer": {
+    "main": "음주 측정기",
+    "also": [
+     "음주측정기",
+     "breathalyzer",
+     "브레서라이저",
+     "음주감지기"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "again": false,
+   "againCall": null,
+   "key": "n19204",
+   "chunk": "720",
+   "from": "44차",
+   "status": "ready",
+   "changed": [
+    "question"
+   ],
+   "verdict": "ok",
+   "advice": "",
+   "pointed": [
+    {
+     "field": "question",
+     "kind": "unique",
+     "fixed": true,
+     "note": "역무원이 근무하는 곳도 있다고 밝혀 무인역과 갈림"
+    }
+   ],
+   "newFlaws": [],
+   "note": "story3의 '역무원도 없는 곳'이 역무원 있는 곳도 있음을 받쳐 줌",
+   "patch": [],
+   "hintClass": "가",
+   "questionChanged": true,
+   "hintGate": [],
+   "grade": 2,
+   "gradeWhy": "이용객 적은 작은 시골 역 하면 대부분 간이역을 떠올림",
+   "worth": 2,
+   "worthKind": "상식",
+   "worthWhy": "생활 낱말 확인과 문화재 이야기",
+   "carried": false,
+   "blindAnswer": "간이역",
+   "blindOthers": [
+    "무인역"
+   ],
+   "blindAnswerWithHint": "간이역",
+   "blindOthersWithHint": [
+    "무인역"
+   ],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "answer": {
+    "main": "간이역",
+    "also": [],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "again": false,
+   "againCall": null,
+   "key": "n19226",
+   "chunk": "721",
+   "from": "44차",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "verdict": "ok",
+   "advice": "",
+   "pointed": [
+    {
+     "field": "explanation",
+     "kind": "form",
+     "fixed": true,
+     "note": "'이 장벽'을 '뇌로 훨씬 덜 넘어갑니다'로 바꿈"
+    }
+   ],
+   "newFlaws": [],
+   "note": "앞 문장과 이어지고 quote와 맞음",
+   "patch": [],
+   "hintClass": "가",
+   "questionChanged": false,
+   "hintGate": [],
+   "grade": 2,
+   "gradeWhy": "2 — 알레르기약 이름으로 널리 들었으나 긴 이름을 쳐야 함",
+   "worth": 3,
+   "worthKind": "쓸모",
+   "worthWhy": "졸음이 오는 까닭이 누구에게나 쓸모 있음",
+   "carried": true,
+   "blindAnswer": "항히스타민제",
+   "blindOthers": [
+    "항알레르기제"
+   ],
+   "blindAnswerWithHint": "항히스타민제",
+   "blindOthersWithHint": [],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "answer": {
+    "main": "항히스타민제",
+    "also": [
+     "antihistamine",
+     "히스타민 길항제"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "again": false,
+   "againCall": null,
+   "key": "n19241",
+   "chunk": "722",
+   "from": "44차",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "verdict": "ok",
+   "advice": "",
+   "pointed": [
+    {
+     "field": "explanation",
+     "kind": "person",
+     "fixed": true,
+     "note": "뒤러 이름을 빼고 서명 모양만 남김"
+    }
+   ],
+   "newFlaws": [
+    {
+     "field": "explanation",
+     "kind": "form",
+     "span": "겹친 서명가 유명합니다",
+     "why": "고치다 생긴 조사 오류. 뜻은 통해 작은 흠으로 둠",
+     "right": "겹친 서명이 유명합니다"
+    }
+   ],
+   "note": "★싣기 전에 '서명가' → '서명이' 한 글자를 바로잡아야 함",
+   "patch": [
+    {
+     "field": "explanation",
+     "from": "겹친 서명가 유명합니다",
+     "to": "겹친 서명이 유명합니다",
+     "why": "조사 오타",
+     "must": true
+    }
+   ],
+   "hintClass": "가",
+   "questionChanged": false,
+   "hintGate": [],
+   "grade": 3,
+   "gradeWhy": "3 — 루이비통 무늬 힌트를 봐야 모노그램을 떠올리고 이니셜·엠블럼과 헷갈림",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "패션·디자인에서 쓰는 말이며 뒤러 서명 일화가 있음",
+   "carried": true,
+   "blindAnswer": "모노그램",
+   "blindOthers": [],
+   "blindAnswerWithHint": "모노그램",
+   "blindOthersWithHint": [],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "answer": {
+    "main": "모노그램",
+    "also": [
+     "monogram"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "again": false,
+   "againCall": null,
+   "key": "n19245",
+   "chunk": "722",
+   "from": "44차",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "verdict": "ok",
+   "advice": "",
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "form",
+     "fixed": true,
+     "note": "빈칸을 ○○○ 세 글자로 맞춤"
+    }
+   ],
+   "newFlaws": [],
+   "note": "글자 수가 정답과 맞음",
+   "patch": [],
+   "hintClass": "가",
+   "questionChanged": false,
+   "hintGate": [],
+   "grade": 1,
+   "gradeWhy": "1 — 이름·로고로 구별해 주는 외래어는 브랜드로 누구나 바로 침",
+   "worth": 2,
+   "worthKind": "유래",
+   "worthWhy": "낙인에서 온 어원이 남으나 질문은 뜻풀이",
+   "carried": true,
+   "blindAnswer": "브랜드",
+   "blindOthers": [
+    "상표"
+   ],
+   "blindAnswerWithHint": "브랜드",
+   "blindOthersWithHint": [
+    "상표"
+   ],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "answer": {
+    "main": "브랜드",
+    "also": [
+     "brand"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "again": false,
+   "againCall": null,
+   "key": "n19248",
+   "chunk": "722",
+   "from": "44차",
+   "status": "ready",
+   "changed": [
+    "question"
+   ],
+   "verdict": "ok",
+   "advice": "",
+   "pointed": [
+    {
+     "field": "question",
+     "kind": "unique",
+     "fixed": true,
+     "note": "이누이트 가죽옷 갈래를 넣어 패딩과 갈림. 엉덩이 길이로 아노락과도 구분됨"
+    }
+   ],
+   "newFlaws": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "span": "모자 가장자리의 털이 얼굴을 빙 둘러싸도록",
+     "why": "바뀐 질문의 '모자에 털을 대고'를 장면으로 되풀이하는 셈",
+     "right": "작은 흠이라 그대로 둠"
+    },
+    {
+     "field": "question",
+     "kind": "form",
+     "span": "가죽으로 지어 입던 옷 가운데",
+     "why": "전통 가죽옷과 오늘날의 겨울 외투가 한 문장에 섞여 조금 어색하나 뜻은 통함",
+     "right": "작은 흠이라 그대로 둠"
+    }
+   ],
+   "note": "story1 quote가 이누이트 가죽옷을 받쳐 줌",
+   "patch": [],
+   "hintClass": "나",
+   "questionChanged": true,
+   "hintGate": [],
+   "grade": 3,
+   "gradeWhy": "파카는 익숙한 말이지만 아노락 · 패딩과 헷갈릴 수 있음",
+   "worth": 2,
+   "worthKind": "상식",
+   "worthWhy": "이누이트 옷에서 왔다는 점이 남음",
+   "carried": false,
+   "blindAnswer": "파카",
+   "blindOthers": [
+    "아노락"
+   ],
+   "blindAnswerWithHint": "파카",
+   "blindOthersWithHint": [
+    "아노락"
+   ],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "answer": {
+    "main": "파카",
+    "also": [
+     "parka"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "again": false,
+   "againCall": null,
+   "key": "n19263",
+   "chunk": "723",
+   "from": "44차",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "verdict": "ok",
+   "advice": "",
+   "pointed": [
+    {
+     "field": "explanation",
+     "kind": "person",
+     "fixed": true,
+     "note": "'남네덜란드의 화학자'를 붙임 · story1 quote와 맞음"
+    }
+   ],
+   "newFlaws": [],
+   "note": "해설의 사람 풀이 고쳐짐, 힌트(가스 밸브 확인)는 직접 단서이고 새지 않음",
+   "patch": [],
+   "hintClass": "가",
+   "questionChanged": false,
+   "hintGate": [],
+   "grade": 2,
+   "gradeWhy": "2 — 질문의 카오스 어원은 낯설어도 LPG·밸브 단서로 가스가 쉽게 나옴",
+   "worth": 2,
+   "worthKind": "유래",
+   "worthWhy": "카오스에서 온 어원이 의외로 남음",
+   "carried": true,
+   "blindAnswer": "가스",
+   "blindOthers": [
+    "가스 연료"
+   ],
+   "blindAnswerWithHint": "가스",
+   "blindOthersWithHint": [
+    "프로판"
+   ],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "answer": {
+    "main": "가스",
+    "also": [
+     "gas"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "again": false,
+   "againCall": null,
+   "key": "n19264",
+   "chunk": "723",
+   "from": "44차",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "verdict": "ok",
+   "advice": "",
+   "pointed": [
+    {
+     "field": "explanation",
+     "kind": "form",
+     "fixed": true,
+     "note": "'주물 공장을 뜻하는 이탈리아어 낱말'로 세워 뒤의 '그 낱말'이 가리키는 말이 생김"
+    }
+   ],
+   "newFlaws": [],
+   "note": "설은 '설이 있습니다'와 반론까지 붙어 있어 평문 단정 아님",
+   "patch": [],
+   "hintClass": "가",
+   "questionChanged": false,
+   "hintGate": [],
+   "grade": 3,
+   "gradeWhy": "3 — 들어 본 말이지만 베네치아 설명에서 게토를 바로 내지는 못함",
+   "worth": 2,
+   "worthKind": "유래",
+   "worthWhy": "지금도 쓰는 말의 출발점이 남음",
+   "carried": true,
+   "blindAnswer": "게토",
+   "blindOthers": [
+    "격리 구역"
+   ],
+   "blindAnswerWithHint": "게토",
+   "blindOthersWithHint": [
+    "슬럼"
+   ],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "answer": {
+    "main": "게토",
+    "also": [
+     "ghetto"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "again": false,
+   "againCall": null,
+   "key": "n19270",
+   "chunk": "723",
+   "from": "44차",
+   "status": "ready",
+   "changed": [
+    "question"
+   ],
+   "verdict": "ok",
+   "advice": "",
+   "pointed": [
+    {
+     "field": "question",
+     "kind": "answerleak",
+     "fixed": true,
+     "note": "'앙카라의 옛 지명' 삭제"
+    }
+   ],
+   "newFlaws": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "span": "가벼운 스웨터 표면에 가느다란 잔털이 구름처럼 일어난 모습",
+     "why": "고친 질문에 스웨터 · 보송보송이 들어가 힌트가 질문을 거의 되풀이함",
+     "right": "앙고라라는 이름을 떠올릴 다른 직접 단서(예: 같은 이름을 가진 염소의 털은 모헤어라 부름)"
+    }
+   ],
+   "note": "답 새는 곳은 없어짐, 힌트가 질문과 겹치는 것은 작은 흠으로 둠",
+   "patch": [],
+   "hintClass": "나",
+   "questionChanged": true,
+   "hintGate": [],
+   "grade": 3,
+   "gradeWhy": "토끼털 니트 소재를 아는 사람은 바로 맞히지만 지명 단서가 빠졌고 세대에 따라 이름이 낯섦",
+   "worth": 2,
+   "worthKind": "유래",
+   "worthWhy": "지명에서 온 이름과 모헤어 구분",
+   "carried": false,
+   "blindAnswer": "앙고라",
+   "blindOthers": [],
+   "blindAnswerWithHint": "앙고라",
+   "blindOthersWithHint": [
+    "모헤어"
+   ],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "answer": {
+    "main": "앙고라",
+    "also": [
+     "앙고라 털",
+     "angora"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "again": false,
+   "againCall": null,
+   "key": "n19281",
+   "chunk": "724",
+   "from": "44차",
+   "status": "ready",
+   "changed": [
+    "question"
+   ],
+   "verdict": "ok",
+   "advice": "",
+   "pointed": [
+    {
+     "field": "question",
+     "kind": "context",
+     "fixed": true,
+     "note": "여행사가 이름을 붙였다는 말이 빠지고 '내세웠을 때 그날을 가리킨 표현'이 됨"
+    }
+   ],
+   "newFlaws": [],
+   "note": "core와 맞고 답 하나로 좁혀짐",
+   "patch": [],
+   "hintClass": "가",
+   "questionChanged": true,
+   "hintGate": [],
+   "grade": 2,
+   "gradeWhy": "가장 우울한 월요일 이야기는 널리 알려져 대부분 힌트 전에 떠올림",
+   "worth": 2,
+   "worthKind": "상식",
+   "worthWhy": "알려진 말이며 유사 과학이라는 해설이 남음",
+   "carried": false,
+   "blindAnswer": "블루 먼데이",
+   "blindOthers": [],
+   "blindAnswerWithHint": "블루 먼데이",
+   "blindOthersWithHint": [
+    "블랙 먼데이"
+   ],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "answer": {
+    "main": "블루 먼데이",
+    "also": [
+     "블루먼데이",
+     "Blue Monday"
+    ],
+    "spelling": "wiki",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "again": false,
+   "againCall": null,
+   "key": "n19282",
+   "chunk": "724",
+   "from": "44차",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "verdict": "ok",
+   "advice": "",
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": true,
+     "note": "개나리꽃 빛깔로 색 단서가 들어감"
+    }
+   ],
+   "newFlaws": [
+    {
+     "field": "hint",
+     "kind": "answerleak",
+     "span": "개나리꽃 빛깔의 가느다란 띠를 고리 모양으로",
+     "why": "색과 리본 모양을 함께 풀어 답이 꽤 쉽게 읽힘. 정답 낱말 자체는 없어 작은 흠으로 둠",
+     "right": "색 단서만 남기고 모양 풀이는 줄임"
+    }
+   ],
+   "note": "앞 판정이 바란 색 단서대로이며 직접 단서가 다소 셈",
+   "patch": [],
+   "hintClass": "가",
+   "questionChanged": false,
+   "hintGate": [],
+   "grade": 2,
+   "gradeWhy": "2 — 노란 리본은 익숙하나 인질 배경에서 한 번 이어야 함",
+   "worth": 2,
+   "worthKind": "상식",
+   "worthWhy": "상징이 퍼진 사연이 남음",
+   "carried": true,
+   "blindAnswer": "노란 리본",
+   "blindOthers": [],
+   "blindAnswerWithHint": "노란 리본",
+   "blindOthersWithHint": [],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "answer": {
+    "main": "노란 리본",
+    "also": [
+     "옐로 리본",
+     "노란리본",
+     "yellow ribbon"
+    ],
+    "spelling": "wiki",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "again": false,
+   "againCall": null,
+   "key": "n19283",
+   "chunk": "724",
+   "from": "44차",
+   "status": "ready",
+   "changed": [
+    "hint",
+    "explanation"
+   ],
+   "verdict": "ok",
+   "advice": "",
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": true,
+     "note": "벚꽃 빛깔 · 실제 세금 아님으로 이름을 떠올릴 수 있음"
+    },
+    {
+     "field": "explanation",
+     "kind": "form",
+     "fixed": true,
+     "note": "'스쿠터의 값이'를 넣음"
+    }
+   ],
+   "newFlaws": [
+    {
+     "field": "explanation",
+     "kind": "context",
+     "span": "두 배 가까이 차이 난 사례도 있었죠.",
+     "why": "고치면서 '다만 … 연구도 있습니다' 반론 문장이 빠짐. care는 반론을 함께 적으라고 함. 남은 글에 틀린 사실은 없음",
+     "right": "전 글의 반론 문장을 뒤에 되살림"
+    },
+    {
+     "field": "hint",
+     "kind": "answerleak",
+     "span": "벚꽃 빛깔에서 따온 이름으로 나라에서 실제로 걷는 돈은",
+     "why": "분홍과 세금을 둘 다 풀어 답이 꽤 쉽게 읽힘. 정답 낱말 자체는 없어 작은 흠으로 둠",
+     "right": ""
+    }
+   ],
+   "note": "덧말: 싣기 전에 해설의 반론 문장을 되살리는 것을 권함",
+   "patch": [
+    {
+     "field": "explanation",
+     "from": "사례도 있었죠.",
+     "to": "사례도 있었죠. 다만 가격 차이의 주된 원인을 여성들이 생산 비용이 더 높은 제품을 선택하는 데서 찾은 연구도 있습니다.",
+     "why": "지시 없이 빠진 반론 문장(care: 함께 적기)을 앞 판 글자 그대로 되살림",
+     "must": true
+    }
+   ],
+   "hintClass": "가",
+   "questionChanged": false,
+   "hintGate": [],
+   "grade": 3,
+   "gradeWhy": "3 — 핑크 택스는 들어 본 사람은 알지만 모르면 힌트 뒤에 조합해야 함",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "생활 소비에 관한 개념이며 반론도 함께 남음",
+   "carried": true,
+   "blindAnswer": "핑크 택스",
+   "blindOthers": [
+    "핑크세"
+   ],
+   "blindAnswerWithHint": "핑크 택스",
+   "blindOthersWithHint": [
+    "핑크세"
+   ],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "answer": {
+    "main": "핑크 택스",
+    "also": [
+     "pink tax",
+     "핑크세",
+     "분홍세"
+    ],
+    "spelling": "wiki",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "again": false,
+   "againCall": null,
+   "key": "n19284",
+   "chunk": "724",
+   "from": "44차",
+   "status": "ready",
+   "changed": [
+    "hint",
+    "explanation"
+   ],
+   "verdict": "ok",
+   "advice": "",
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": true,
+     "note": "까마귀 깃털 빛깔로 색을 좁힘"
+    },
+    {
+     "field": "explanation",
+     "kind": "stronger",
+     "fixed": true,
+     "note": "'훨씬' 삭제 · '더 좁혀 쓰는 편'으로 바뀜"
+    }
+   ],
+   "newFlaws": [
+    {
+     "field": "hint",
+     "kind": "answerleak",
+     "span": "이 장르의 이름에 들어가는 색은 까마귀 깃털 빛깔",
+     "why": "질문의 '희극'과 합치면 답이 거의 읽힘. 정답 낱말 자체는 없고 1등급 카드라 작은 흠으로 둠",
+     "right": ""
+    }
+   ],
+   "note": "두 곳 다 고쳐짐, 힌트는 다소 셈",
+   "patch": [],
+   "hintClass": "가",
+   "questionChanged": false,
+   "hintGate": [],
+   "grade": 1,
+   "gradeWhy": "1 — 색 이름 희극은 블랙 코미디가 일상어라 다섯 중 넷이 바로 침",
+   "worth": 2,
+   "worthKind": "상식",
+   "worthWhy": "대중문화 기본 용어",
+   "carried": true,
+   "blindAnswer": "블랙 코미디",
+   "blindOthers": [],
+   "blindAnswerWithHint": "블랙 코미디",
+   "blindOthersWithHint": [
+    "다크 코미디"
+   ],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "answer": {
+    "main": "블랙 코미디",
+    "also": [
+     "블랙코미디",
+     "블랙 유머",
+     "블랙유머",
+     "black comedy"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [
+    "다크 코미디",
+    "다크코미디"
+   ],
+   "drop": [],
+   "add": "다크 코미디"
+  },
+  {
+   "again": false,
+   "againCall": null,
+   "key": "n19285",
+   "chunk": "724",
+   "from": "44차",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "verdict": "ok",
+   "advice": "",
+   "pointed": [
+    {
+     "field": "explanation",
+     "kind": "context",
+     "fixed": true,
+     "note": "'가슴에 새기는'이 '옷의 가슴께에 달고 사는'으로 바뀜"
+    },
+    {
+     "field": "explanation",
+     "kind": "form",
+     "fixed": true,
+     "note": "'그와 간통한 목사'로 죄책감의 까닭이 드러남"
+    }
+   ],
+   "newFlaws": [],
+   "note": "두 곳 모두 고쳐짐",
+   "patch": [],
+   "hintClass": "가",
+   "questionChanged": false,
+   "hintGate": [],
+   "grade": 2,
+   "gradeWhy": "2 — 낙인·호손 소설은 주홍 글씨로 대부분 알지만 한 번 떠올려야 함",
+   "worth": 3,
+   "worthKind": "상식",
+   "worthWhy": "일상에서 비유로 쓰는 말의 유래",
+   "carried": true,
+   "blindAnswer": "주홍글씨",
+   "blindOthers": [],
+   "blindAnswerWithHint": "주홍글씨",
+   "blindOthersWithHint": [],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "answer": {
+    "main": "주홍 글씨",
+    "also": [
+     "주홍글씨",
+     "주홍 글자"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "again": false,
+   "againCall": null,
+   "key": "n19289",
+   "chunk": "724",
+   "from": "44차",
+   "status": "ready",
+   "changed": [
+    "question"
+   ],
+   "verdict": "ok",
+   "advice": "",
+   "pointed": [
+    {
+     "field": "question",
+     "kind": "twist",
+     "fixed": true,
+     "note": "모회사 이름을 빼고 캐러멜 사업가 · 1894년 · 자기 성으로 물음"
+    }
+   ],
+   "newFlaws": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "span": "짙은 갈색 포장에 커다란 영문 로고",
+     "why": "작은 흠: 겉모습 단서라 다른 초콜릿에도 어느 정도 맞음(안 바뀐 글)",
+     "right": "그대로 둠"
+    }
+   ],
+   "note": "바뀐 질문은 재료와 맞고 답이 하나로 좁혀짐",
+   "patch": [],
+   "hintClass": "가",
+   "questionChanged": true,
+   "hintGate": [],
+   "grade": 2,
+   "gradeWhy": "미국 초콜릿 회사에 창업자 성이라는 단서면 대부분 허쉬를 떠올림",
+   "worth": 2,
+   "worthKind": "고유명사",
+   "worthWhy": "기업 이름 확인과 창업 일화",
+   "carried": false,
+   "blindAnswer": "허쉬",
+   "blindOthers": [
+    "펜실베이니아주 허쉬"
+   ],
+   "blindAnswerWithHint": "허쉬",
+   "blindOthersWithHint": [],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "answer": {
+    "main": "허쉬",
+    "also": [
+     "허시",
+     "Hershey",
+     "허쉬초콜릿"
+    ],
+    "spelling": "wiki",
+    "note": "dictAlso [\"허시\"]"
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "again": false,
+   "againCall": null,
+   "key": "n19308",
+   "chunk": "725",
+   "from": "44차",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "verdict": "ok",
+   "advice": "",
+   "pointed": [
+    {
+     "field": "explanation",
+     "kind": "stronger",
+     "fixed": true,
+     "note": "'즐겨 신었습니다'가 '신기도 했습니다'로 낮아짐"
+    },
+    {
+     "field": "explanation",
+     "kind": "form",
+     "fixed": true,
+     "note": "'우리나라에서'를 붙임"
+    }
+   ],
+   "newFlaws": [
+    {
+     "field": "explanation",
+     "kind": "form",
+     "span": "평소에도 신기도 했습니다",
+     "why": "작은 흠: '도 …기도'가 겹쳐 조금 어색하나 뜻은 통함",
+     "right": "평소에도 신고 다니기도 했습니다"
+    }
+   ],
+   "note": "두 곳 고쳐짐, 어색함만 남음",
+   "patch": [
+    {
+     "field": "explanation",
+     "from": "평소에도 신기도 했습니다",
+     "to": "평소에도 신곤 했습니다",
+     "why": "\"도 …기도\" 겹침",
+     "must": false
+    }
+   ],
+   "hintClass": "가",
+   "questionChanged": false,
+   "hintGate": [],
+   "grade": 1,
+   "gradeWhy": "1 — 나무로 깎은 진흙길 신발은 다섯 중 넷이 나막신을 바로 침",
+   "worth": 2,
+   "worthKind": "상식",
+   "worthWhy": "전통 생활 상식 확인",
+   "carried": true,
+   "blindAnswer": "나막신",
+   "blindOthers": [],
+   "blindAnswerWithHint": "나막신",
+   "blindOthersWithHint": [],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "answer": {
+    "main": "나막신",
+    "also": [
+     "목신",
+     "clog",
+     "사보"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "again": false,
+   "againCall": null,
+   "key": "n19309",
+   "chunk": "725",
+   "from": "44차",
+   "status": "ready",
+   "changed": [
+    "hint",
+    "explanation"
+   ],
+   "verdict": "ok",
+   "advice": "",
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": true,
+     "note": "결혼식 피로연에서 신랑이 벗기는 풍습 단서로 바뀜"
+    },
+    {
+     "field": "explanation",
+     "kind": "person",
+     "fixed": true,
+     "note": "'영국 왕 에드워드 3세'"
+    }
+   ],
+   "newFlaws": [],
+   "note": "힌트가 재료와 맞고 답 글자가 새지 않음",
+   "patch": [],
+   "hintClass": "가",
+   "questionChanged": false,
+   "hintGate": [],
+   "grade": 3,
+   "gradeWhy": "3 — 스타킹 띠와 기사단 단서에서 가터를 떠올리려면 힌트가 필요",
+   "worth": 2,
+   "worthKind": "일화",
+   "worthWhy": "가터 기사단 유래 이야기가 남음",
+   "carried": true,
+   "blindAnswer": "가터",
+   "blindOthers": [
+    "가터벨트"
+   ],
+   "blindAnswerWithHint": "가터",
+   "blindOthersWithHint": [
+    "가터벨트"
+   ],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "answer": {
+    "main": "가터",
+    "also": [
+     "가터벨트",
+     "가터 벨트",
+     "garter",
+     "양말대님"
+    ],
+    "spelling": "wiki",
+    "note": "dictAlso [\"가터벨트\",\"가터 벨트\",\"양말대님\"]"
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "again": true,
+   "againCall": null,
+   "key": "n19002",
+   "chunk": "710",
+   "from": "고침-43",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "verdict": "ok",
+   "advice": "",
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": true,
+     "note": "애덤 스미스가 《국부론》에서 비판한 사상으로 바뀜"
+    }
+   ],
+   "newFlaws": [],
+   "note": "질문 되풀이가 사라지고 직접 단서가 됨",
+   "patch": [],
+   "hintClass": "가",
+   "questionChanged": false,
+   "hintGate": [],
+   "grade": 3,
+   "gradeWhy": "금·은과 관세 단서가 있어도 역사·경제 상식이 있어야 용어가 나옴",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "교과 경제 사상 개념",
+   "carried": true,
+   "blindAnswer": "중상주의",
+   "blindOthers": [],
+   "blindAnswerWithHint": "중상주의",
+   "blindOthersWithHint": [
+    "중금주의"
+   ],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "answer": {
+    "main": "중상주의",
+    "also": [
+     "머컨틸리즘",
+     "mercantilism"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "again": true,
+   "againCall": {
+    "what": "고친 힌트가 질문의 수도원 본거지를 되풀이함",
+    "call": "ok",
+    "why": "마지막 판 기준에서 약한 힌트는 작은 흠이고, 질문만으로 답이 하나로 좁혀지며 사실 오류가 없음"
+   },
+   "key": "n19004",
+   "chunk": "710",
+   "from": "고침-43",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "verdict": "ok",
+   "advice": "",
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": false,
+     "note": "기원 일화는 빠졌지만 질문의 '파리의 한 수도원을 본거지로'를 되풀이함"
+    }
+   ],
+   "newFlaws": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "span": "파리의 수도원 이름을 그대로 딴 것",
+     "why": "질문 되풀이라 힌트로서 거의 보탬이 없음. 틀린 사실이나 정답 누설은 아님",
+     "right": "온건한 지롱드파를 몰아내고 권력을 잡은 급진파"
+    }
+   ],
+   "note": "힌트만 약함. 질문 · 해설은 문제없어 살림",
+   "patch": [],
+   "hintClass": "나",
+   "questionChanged": false,
+   "hintGate": [],
+   "grade": 3,
+   "gradeWhy": "로베스피에르·공포 정치로 떠올리는 사람이 많지만 힌트 전에 대부분은 아님",
+   "worth": 2,
+   "worthKind": "고유명사",
+   "worthWhy": "교과 역사의 정파 이름",
+   "carried": true,
+   "blindAnswer": "자코뱅 클럽",
+   "blindOthers": [],
+   "blindAnswerWithHint": "자코뱅",
+   "blindOthersWithHint": [],
+   "blindClass": "other",
+   "blindClassWithHint": "match",
+   "answer": {
+    "main": "자코뱅파",
+    "also": [
+     "자코뱅",
+     "자코뱅당",
+     "Jacobins"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "again": true,
+   "againCall": {
+    "what": "힌트의 '흔히'가 재료보다 조금 셈",
+    "call": "ok",
+    "why": "'또는 떼법'은 재료에 있고 답을 떠올리는 데 도움이 되며 뜻이 틀리지 않음"
+   },
+   "key": "n19123",
+   "chunk": "716",
+   "from": "고침-43",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "verdict": "ok",
+   "advice": "",
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": true,
+     "note": "질문에 없는 '떼법' 단서로 바뀜"
+    }
+   ],
+   "newFlaws": [
+    {
+     "field": "hint",
+     "kind": "stronger",
+     "span": "흔히 ‘떼법’이라고도 부르는",
+     "why": "작은 흠: 재료에 '또는 떼법'이 있으나 일상에서 '떼법'은 집단 떼쓰기가 법을 누른다는 뜻으로 더 많이 써서 '흔히'는 조금 셈",
+     "right": "‘떼법’이라고도 부르는"
+    }
+   ],
+   "note": "재료에 근거가 있어 통과",
+   "patch": [],
+   "hintClass": "가",
+   "questionChanged": false,
+   "hintGate": [],
+   "grade": 3,
+   "gradeWhy": "플라톤·타락한 민주주의로 퀴즈 좋아하는 사람은 떠올리지만 일반인은 망설임",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "정치 사상 개념",
+   "carried": true,
+   "blindAnswer": "중우정치",
+   "blindOthers": [],
+   "blindAnswerWithHint": "중우정치",
+   "blindOthersWithHint": [
+    "포퓰리즘"
+   ],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "answer": {
+    "main": "중우정치",
+    "also": [
+     "중우 정치",
+     "폭민정치",
+     "ochlocracy"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  }
+ ]
+}
