@@ -21,8 +21,8 @@ $sessDir = Join-Path $env:USERPROFILE ".claude\projects\$projKey"
 
 $models = @{
   Agent  = 'claude-fable-5-2'
-  Main   = 'claude-opus-5-5'
-  Gen    = 'claude-opus-5-5'
+  Main   = 'claude-opus-5-6'
+  Gen    = 'claude-opus-5-6'
   Verify = 'claude-sonnet-5-5'}
 
 function Find-Session([string]$name) {

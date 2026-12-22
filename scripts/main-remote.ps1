@@ -30,7 +30,7 @@ param([ValidateSet('Main', 'Gen', 'Verify', 'Design', 'Video', 'Gpt', 'Push')][s
 $repo = Split-Path -Parent $PSScriptRoot
 $dir = $(if ($StateDir) { $StateDir } else { Join-Path $repo 'tmp\main-remote' })
 $log = Join-Path $dir 'launcher.log'
-$models = @{ Main = 'claude-opus-5-5'; Gen = 'claude-opus-5-5'; Verify = 'claude-sonnet-5-5'; Design = 'claude-fable-5-2'; Video = 'claude-opus-5-5' }   # claude4.ps1 · video.bat 과 같게 — ★ Video 는 2026-12-18 찬종 말로 잠시 Opus(Fable 한도 · 긴 영상 본편은 틀이 굳어 자료만 끼우는 일) · 틀을 새로 잡는 일이면 claude-fable-5-2 로 되돌린다
+$models = @{ Main = 'claude-opus-5-6'; Gen = 'claude-opus-5-6'; Verify = 'claude-sonnet-5-5'; Design = 'claude-fable-5-2'; Video = 'claude-opus-5-6' }   # claude4.ps1 · video.bat 과 같게 — ★ Video 는 2026-12-18 찬종 말로 잠시 Opus(Fable 한도 · 긴 영상 본편은 틀이 굳어 자료만 끼우는 일) · 틀을 새로 잡는 일이면 claude-fable-5-2 로 되돌린다
 $all = @('Main', 'Gen', 'Verify', 'Design')   # Design = 설계 창(12-10 · 찬종 '설계 이식') — QuizDesign · 고정 할 말은 아래 · -Register 는 이 넷만
 $shown = $all + 'Video'                        # -Status 에 보이는 창(R151 D — 영상 창은 quiz-video 의 띄우개가 부른다)
 New-Item -ItemType Directory -Force $dir | Out-Null
