@@ -10,7 +10,8 @@ import { psql } from './_db.mjs';
 
 const N = +process.argv[2] || 25, FROM = +process.argv[3] || 151;
 const TARGET = { 1: 0.15, 2: 0.25, 3: 0.30, 4: 0.20, 5: 0.10 };
-const LANES = [4, 5]; // 12-07 찬종: 쉬움(1등급) 조각은 접는다
+const li = process.argv.indexOf('--lanes');
+const LANES = li > 0 ? process.argv[li + 1].split(',').map(Number) : [4, 5]; // --lanes 1,4 (12-22 찬종: 쉬운 문제도 다시 모은다) // 12-07 찬종: 쉬움(1등급) 조각은 접는다
 const PER = 10;
 
 const rows = psql(`select g.name_ko, m.name_ko, s.name_ko, coalesce(q.difficulty_score, 0), count(q.id)
