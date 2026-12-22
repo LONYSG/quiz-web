@@ -36,7 +36,9 @@ import {
   SOLO_ROYAL_LABEL,
   SOLO_ROYAL_MIN_COLOR,
   NO_SOLO_ITEMS,
+  BELT_BARE_TIP,
   beltColorOf,
+  beltIsBare,
   beltLabel,
   soloItemsCost,
   soloRoyalFor,
@@ -90,6 +92,11 @@ const ITEM_ICON: Record<SoloItemKind, LucideIcon> = { hint: Lightbulb, initial: 
 let lastPick: SoloItemCounts = { ...NO_SOLO_ITEMS };
 /** ★★ R129 — "왕도는 있다" 켬/끔도 판마다 남겨 둔다 */
 let lastRoyal = false;
+// ★★★ R169 — 다른 계정으로 바뀌면 고른 것을 잊는다(손님은 아이템을 못 산다 — 앞 계정이 고른 채면 시작이 막힌다)
+if (typeof window !== 'undefined') window.addEventListener('qw:account-changed', () => {
+  lastPick = { ...NO_SOLO_ITEMS };
+  lastRoyal = false;
+});
 
 function Lives({ n }: { n: number }) {
   return (
@@ -104,10 +111,10 @@ function Lives({ n }: { n: number }) {
 }
 
 /** 띠 한 줄(크게) — 시작 · 끝 화면 · ★ R123 onOpen 이면 누르는 단추(단계표) */
-function BeltLine({ step, sub, onOpen }: { step: number | null; sub: string; onOpen?: () => void }) {
+function BeltLine({ step, bare, sub, onOpen }: { step: number | null; bare: boolean; sub: string; onOpen?: () => void }) {
   const body = (
     <>
-      <BeltOf step={step} width={64} />
+      <BeltOf step={step} width={64} bare={bare} />
       <div>
         <b>{beltLabel(step)}</b>
         <small className="dim">{sub}</small>
@@ -126,10 +133,10 @@ function BeltLine({ step, sub, onOpen }: { step: number | null; sub: string; onO
 }
 
 /** ★★★ R135 C-1 — 끝 화면 띠 한 줄(띠 그림 · 이름 ……… 다음 단계까지) · 누르면 단계표 */
-function BeltStrip({ step, sub, onOpen }: { step: number | null; sub: string; onOpen?: () => void }) {
+function BeltStrip({ step, bare, sub, onOpen }: { step: number | null; bare: boolean; sub: string; onOpen?: () => void }) {
   const body = (
     <>
-      <BeltOf step={step} width={44} />
+      <BeltOf step={step} width={44} bare={bare} />
       <b className="solo-strip-name">{beltLabel(step)}</b>
       <small className="dim solo-strip-sub">{sub}</small>
     </>
@@ -231,7 +238,7 @@ function BeltTable({ me, onClose }: { me: SoloMeView; onClose: () => void }) {
                 const got = mine !== null && step <= mine;
                 return (
                   <span key={r} role="cell" className={`belt-cell${on ? ' mine' : ''}${got ? ' got' : ''}`} data-belt-cell={step} aria-label={`${BELT_NAMES[color]} ${r} 최고 ${BELT_STARTS[step]}문제`}>
-                    <BeltOf step={step} width={30} />
+                    <BeltOf step={step} width={30} bare={beltIsBare(step, me.bareStep)} />
                     <small className="mono">{BELT_STARTS[step]}</small>
                   </span>
                 );
@@ -245,7 +252,7 @@ function BeltTable({ me, onClose }: { me: SoloMeView; onClose: () => void }) {
           </span>
           <span className="dim">{nextText(me.next)}</span>
         </p>
-        <p className="dim belt-table-note">숫자는 그 칸에 필요한 최고 기록이에요</p>
+        <p className="dim belt-table-note">숫자는 그 칸에 필요한 최고 기록이에요<br />금실이 있으면 {BELT_BARE_TIP}예요</p>
       </div>
     </div>,
     document.body,
@@ -585,6 +592,7 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
           {belt && (
             <BeltLine
               step={me?.belt ?? null}
+              bare={beltIsBare(me?.belt, me?.bareStep)}
               sub={
                 // ★★★ R162 — 손님: 띠는 가입하면(본인 화면에만 "가입하면 블루벨트 II")
                 guest && me && me.guestBelt !== null && me.guestBelt !== undefined
@@ -764,7 +772,7 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
           {guest ? (
             <GuestResultLine where="solo" belt={e.guestBelt ?? null} />
           ) : (
-            e.belt && <BeltStrip step={e.belt.step} sub={nextText(e.belt.next)} onOpen={me ? () => setTableOpen(true) : undefined} />
+            e.belt && <BeltStrip step={e.belt.step} bare={e.belt.bare === true} sub={nextText(e.belt.next)} onOpen={me ? () => setTableOpen(true) : undefined} />
           )}
         </section>
         {/* ★ R123 B7 → ★★ R124 3-2(찬종 "... 로 생략되어 있고 눌러 봐도 안 나와") — 질문 · 정답 · 해설 전부(말줄임 없음 · 접지 않음) */}
@@ -816,7 +824,7 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
           <div className="solo-promo-back" onPointerDown={() => setPromo(null)} data-solo-promo>
             <div className="solo-promo" role="status">
               <div className="solo-burst" aria-hidden="true" />
-              <BeltOf step={promo.change.after} width={120} />
+              <BeltOf step={promo.change.after} width={120} bare={promo.bare} />
               <b>{beltLabel(promo.change.after)}</b>
               <small>
                 {promo.change.before === null
@@ -835,6 +843,8 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
 
   // ── 진행(안 A) · 해설 · 카운트
   const last = s.last;
+  // ★★★ R169 ⑤ — 키보드가 떠 보이는 높이가 280 아래(아이패드 미니 가로 214): 해설 · 멈춤 동안은 목숨 줄 · 카드 머리 줄을 접어 단추 줄이 입력칸 뒤로 밀리지 않게
+  const tiny = mobile && vfit.kbOpen && (last !== null || !!s.held) && (window.visualViewport?.height ?? window.innerHeight) < 280;
   // ★★★ R168 — 멈춘 판의 단추 둘(해설 때 멈춤 · 서버 점검으로 멈춤이 같이 쓴다)
   const pausedButtons = (n: number) => (
     <>
@@ -855,7 +865,7 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
   );
   const verdict = last ? (last.ok ? '정답!' : last.end === 'skip' ? '넘겼어요' : last.end === 'away' ? '화면을 벗어났어요' : last.giveup ? '포기' : '시간 끝') : '';
   return (
-    <div className={`solo-screen solo-play${mobile && (vfit.kbOpen || vfit.low) ? ' solo-fit' : ''}${mobile && vfit.low && !vfit.kbOpen && window.innerWidth >= 700 && window.innerHeight >= 440 ? ' solo-fit-wide' : ''}`} data-solo="play">
+    <div className={`solo-screen solo-play${mobile && (vfit.kbOpen || vfit.low) ? ' solo-fit' : ''}${mobile && vfit.low && !vfit.kbOpen && window.innerWidth >= 700 && window.innerHeight >= 440 ? ' solo-fit-wide' : ''}${tiny ? ' solo-fit-tiny' : ''}`} data-solo="play">
       <div className="solo-bar">
         <Lives n={s.lives} />
         <span className="solo-sp" />

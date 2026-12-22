@@ -38,6 +38,16 @@ export function setQuickJoin(o: QuickJoinOpts): void {
   window.dispatchEvent(new CustomEvent(QUICK_JOIN_EVENT));
 }
 
+/** ★★★ R169 — 다른 계정으로 바뀜: 기본값으로 */
+export function clearStoredQuickJoin(): void {
+  try {
+    localStorage.removeItem(QJ_KEY);
+  } catch {
+    /* 저장소 없음 */
+  }
+  window.dispatchEvent(new CustomEvent(QUICK_JOIN_EVENT));
+}
+
 export function useQuickJoin(): QuickJoinOpts {
   const [o, setO] = useState(getQuickJoin);
   useEffect(() => {

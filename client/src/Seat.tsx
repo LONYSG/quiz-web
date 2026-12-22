@@ -126,7 +126,7 @@ export default function Seat({
         <FitText text={player.nickname} className="nick seat-nick" style={{ color: `var(--p${player.colorIndex})` }} minPx={14} />
         {/* ★ R118 — 띠(BELT 켠 서버만 · PC 20px 이상) */}
         {/* ★★★ R162 — 손님은 띠 자리에 "손님" 딱지 */}
-        {player.guest ? <GuestBadge /> : player.belt !== undefined && <BeltOf step={player.belt} width={26} />}
+        {player.guest ? <GuestBadge /> : player.belt !== undefined && <BeltOf step={player.belt} width={26} bare={player.beltBare} />}
         <DeviceIcon device={player.device} />
         {team && <TeamTag team={team} />}
       </div>

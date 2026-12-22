@@ -30,7 +30,7 @@ export const ACCOUNT_AGG = `
        sr AS (SELECT account_id, count(*) AS n, max(started_at) AS last FROM solo_runs GROUP BY 1),
        la AS (SELECT account_id, max(at) AS last FROM auth_events WHERE kind = 'login' AND account_id IS NOT NULL GROUP BY 1),
        x AS (
-         SELECT a.id, a.login_id, a.nickname, a.created_at, a.stat_exclude, a.is_friend, a.solo_best, a.belt_step,
+         SELECT a.id, a.login_id, a.nickname, a.created_at, a.stat_exclude, a.is_friend, a.solo_best, a.belt_step, (a.belt_step IS NOT NULL AND a.belt_bare_step >= a.belt_step) IS TRUE AS belt_bare,
                 a.suspended_until, a.suspended_forever, a.is_guest, a.guest_swept_at, a.last_seen_at,
                 (coalesce(ae.c,0) + coalesce(ae.v,0) + coalesce(mr.s,0) + coalesce(gr.s,0) - coalesce(sp.s,0))::int AS balance,
                 coalesce(gp.n,0)::int AS games, coalesce(sr.n,0)::int AS solos,
@@ -118,7 +118,7 @@ export function dataRoutes(app: express.Express, d: Deps, act: Act): void {
     const t0 = Date.now();
     const rows = (
       await db.query(
-        `${ACCOUNT_AGG} SELECT id::text, login_id, nickname, created_at, stat_exclude, is_friend, solo_best, belt_step, suspended_until, suspended_forever, balance, games, solos, last_active, is_guest, last_seen_at, count(*) OVER ()::int AS total
+        `${ACCOUNT_AGG} SELECT id::text, login_id, nickname, created_at, stat_exclude, is_friend, solo_best, belt_step, belt_bare, suspended_until, suspended_forever, balance, games, solos, last_active, is_guest, last_seen_at, count(*) OVER ()::int AS total
            FROM x ${W} ORDER BY ${SORTS[sort]} LIMIT ${PAGE} OFFSET ${(page - 1) * PAGE}`,
         params,
       )

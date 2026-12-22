@@ -10729,7 +10729,7 @@ button.preset.shake {
 :root,
 [data-theme='pastel'] {
   --belt-white: #fbfaf6; --belt-blue: #2f6fd6; --belt-purple: #7b47c4; --belt-brown: #8b5a3a; --belt-black: #24242c;
-  --belt-bar: #18181d; --belt-bar-red: #e0393e; --belt-tape: #fff; --belt-edge: #2a2244; --belt-none: #cfcbd9;
+  --belt-gold: #ffc72e; --belt-gold-edge: #6b4300; --belt-bar: #18181d; --belt-bar-red: #e0393e; --belt-tape: #fff; --belt-edge: #2a2244; --belt-none: #cfcbd9;
   --kind-quiz: var(--accent); --kind-draw: #ff8a3d; --kind-liar: #12a594;
 }
 [data-theme='night'] {
@@ -13164,23 +13164,12 @@ button.send-btn.liar-send { background: var(--accent-2); border-color: var(--acc
 /* 그림왕 투표(F7) */
 .draw-king .king-title { font-size: 1.1rem; font-weight: 900; }
 .king-area { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; touch-action: pan-y; }
-.king-grid { display: grid; gap: 10px; justify-content: center; }
-:where(.ui-mobile) .king-grid { gap: 8px; }
 .king-tile { position: relative; margin: 0; padding: 2px; border-radius: 12px; background: #fff; border: 2px solid var(--border); box-shadow: none; display: inline-flex; align-items: center; justify-content: center; }
 .king-tile.on { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft, rgba(124, 92, 255, 0.25)); }
-.king-tile.own { opacity: 0.45; }
 .king-tile:disabled { cursor: default; }
 .king-thumb { display: block; border-radius: 9px; }
 .king-av { position: absolute; left: -4px; top: -4px; z-index: 2; }
 .king-av .avatar { width: 20px; height: 20px; font-size: 0.62rem; border: 2px solid var(--surface); }
-.king-own { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 1px 8px; border-radius: 99px; background: var(--surface); border: 1px solid var(--border); font-size: 0.7rem; font-weight: 800; color: var(--text-dim); white-space: nowrap; }
-.king-pager { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 28px; }
-.king-dot { margin: 0; padding: 0; min-height: 0; width: 10px; height: 10px; border-radius: 99px; background: var(--border); border: 0; box-shadow: none; display: inline-flex; align-items: center; justify-content: center; position: relative; }
-.king-dot::before { content: ''; position: absolute; inset: -12px -6px; }
-.king-dot.on { width: 26px; background: var(--accent); }
-.king-dot.picked:not(.on) { width: 18px; height: 18px; background: var(--surface); border: 2px solid var(--accent); color: var(--accent); }
-.king-dot svg { width: 11px; height: 11px; stroke-width: 3; }
-.king-arrow { margin: 0; }
 .king-foot { display: flex; justify-content: center; }
 .king-skip { position: relative; margin: 0; min-height: 44px; min-width: 9.5em; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 99px; }
 .king-skip.on { border-color: var(--accent); color: var(--accent); }
@@ -13197,7 +13186,6 @@ button.send-btn.liar-send { background: var(--accent-2); border-color: var(--acc
 :where(.ui-mobile) .draw-hintband { height: 48px; }
 :where(.ui-mobile) .draw-hint-btn, :where(.ui-mobile) .draw-hint-more { min-height: 40px; }
 :where(.ui-pc) .draw-toolrow .draw-width { width: 30px; height: 30px; min-height: 0; }
-:where(.ui-mobile) .king-grid { gap: 5px; }
 /* 휴대폰 캐치 채팅 = 입력 줄만 — 일반 휴대폰 채팅 바닥(min-height 240)을 풀어 판 카드가 남는 높이를 받는다 */
 :where(.ui-mobile) .room[data-state='DRAW'] .chat-card { min-height: 0; }
 :where(.ui-mobile) .draw-king .draw-head-l .vote-dots { flex-wrap: nowrap; }
@@ -14118,3 +14106,78 @@ button.solo-side-btn.kbd-tail:has(kbd) { --kt-pad: 8px; }
   75% { transform: scale(0.97) rotate(-1deg); }
   100% { transform: none; }
 }
+
+/* =============================================================================
+   ★★★ R169 ① (찬종 12-22 "그림왕의 그림이 너무 작게 나와") — 그림왕 투표: 격자 → 큰 그림 한 장(넓으면 두세 장) + 뽑기 단추 + 작은 그림 줄
+   크기는 DrawKing 이 잰다(tileFit) · 여기는 줄의 꼴만. 덩어리 사이 = 한 값(--king-gap)
+   ============================================================================= */
+.draw-king { --king-gap: 10px; gap: var(--king-gap); justify-content: flex-start; }
+:where(.ui-mobile) .draw-king { --king-gap: 6px; }
+.draw-king > * { margin: 0; }
+.draw-king .king-area { gap: 10px; align-items: center; justify-content: center; min-height: 0; overflow: hidden; touch-action: pan-y; }
+.draw-king .king-tile { flex: none; border-radius: 14px; user-select: none; -webkit-user-drag: none; }
+.draw-king .king-tile:disabled { opacity: 1; }
+.king-tile .king-thumb { border-radius: 11px; }
+/* 큰 그림의 체크는 그림 안 오른쪽 위(왼쪽 위 프사 딱지와 짝 · 칸 밖으로 걸치면 잘린다) */
+.draw-king .king-tile .corner-check { top: 8px; right: 8px; width: 32px; height: 32px; }
+.draw-king .king-tile .corner-check svg { width: 19px; height: 19px; }
+:where(.ui-mobile) .king-picks { gap: 6px; }
+:where(.ui-mobile) .king-picks .king-pick, :where(.ui-mobile) .king-picks .king-skip { min-width: 0; padding-left: 14px; padding-right: 14px; font-size: 0.92rem; }
+/* 카드 폭이 그림 크기를 따라가지 않게(PC 는 카드 · 채팅이 폭을 나눠 가져 큰 창에서 줄이면 카드가 넓은 채 남았다) — 그림 칸 · 작은 그림 줄은 카드의 바탕 폭 셈에서 뺀다 */
+.draw-king .king-area, .king-strip { contain: inline-size; }
+.king-count { font-weight: 800; color: var(--text-dim); font-size: 0.9rem; white-space: nowrap; }
+.king-picks { display: flex; align-items: center; justify-content: center; gap: 8px; flex: none; }
+.king-picks > button { margin: 0; min-height: 44px; }
+.king-pick { flex: 0 1 auto; min-width: 9.5em; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 99px; white-space: nowrap; font-weight: 800; }
+.king-pick.on { background: var(--surface); border: 2px solid var(--accent); color: var(--accent); }
+.king-pick svg { width: 18px; height: 18px; }
+.king-arrow { flex: none; width: 44px; height: 44px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 99px; }
+.king-arrow svg { width: 22px; height: 22px; }
+/* 작은 그림 줄 — 다 안 들어가면 줄 안에서 옆으로 민다(막대는 안 보임 · 보고 있는 그림은 늘 보이게 DrawKing 이 민다) · safe: 넘칠 때 왼쪽이 잘리지 않게 */
+.king-strip { position: relative; display: flex; justify-content: safe center; flex: none; padding: 2px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; }
+.king-strip::-webkit-scrollbar { display: none; }
+.king-mini { position: relative; flex: none; margin: 0; padding: 1px; min-height: 0; border-radius: 9px; background: #fff; border: 2px solid var(--border); box-shadow: none; display: inline-flex; align-items: center; justify-content: center; }
+.king-mini .king-thumb { border-radius: 6px; }
+.king-mini.cur { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.king-mini-check { position: absolute; right: 1px; bottom: 1px; width: 16px; height: 16px; border-radius: 99px; background: var(--accent); color: var(--on-accent, #fff); display: inline-flex; align-items: center; justify-content: center; }
+.king-mini-check svg { width: 11px; height: 11px; stroke-width: 3.5; }
+.draw-king .king-foot { flex: none; flex-direction: row; justify-content: center; gap: 14px; }
+.draw-king .king-foot .king-skip { min-width: 8.4em; }
+.draw-king .king-foot .vote-dots { flex-wrap: nowrap; gap: 3px; min-width: 0; }
+/* 카드의 가상 요소(장식)가 흐름에 끼어 덩어리 사이 간격을 하나 더 먹지 않게(그림 칸이 10px 넘쳤다) */
+.draw-king::before, .draw-king::after { display: none; }
+/* 채팅 기록이 두 줄도 못 들어가면 숨긴다(휴대폰 · 그림이 먼저) — 입력 줄은 그대로 */
+.room:has(.draw-king[data-king-log='off']) .chat-card .chat-wrap { display: none !important; }
+:where(.ui-mobile) .room[data-state='DRAW']:has(.draw-king[data-king-log='off']) .chat-card { flex: 0 0 auto; }
+
+/* ★★★ R169 ② (찬종 12-22 "표수가 너무 우측에 붙어있어서 … 맞닿아 있어") — 5명 이하 좁은 휴대폰 결과의 그림왕 줄:
+   딱지 "👑 그림왕" 4.6em + 프사 + 이름 바닥 7.25rem + 그림 + 낱말 + "N표"가 줄 폭보다 넓어 "N표"가 안쪽 여백을 넘었다(잰 값 360 = −1.6px · 폴드 344 = −17.6px · 390 = 12px)
+   → 결과 카드 안쪽이 330px 이하일 때만 6명 이상 줄(R153 A 덧)과 같은 꼴: 왕관만 · 낱말과 표를 두 줄로 쌓음. 오른쪽 여백 = 줄 안쪽 여백 그대로 */
+@container rescard (max-width: 330px) {
+  :where(.ui-mobile) .room .result-card .draw-king-line .draw-king-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  :where(.ui-mobile) .room .result-card:has(.ranking:not(.king-two)):has(.draw-king-line) .ranking li .rank,
+  :where(.ui-mobile) .room .result-card:has(.ranking:not(.king-two)) .draw-king-line .draw-king-label { flex-basis: 3rem; width: 3rem; min-width: 3rem; }
+  :where(.ui-mobile) .room .result-card .draw-king-line { gap: 5px; }
+  :where(.ui-mobile) .room .result-card .draw-king-line .draw-king-pic { display: grid; grid-template-columns: auto minmax(0, auto); column-gap: 4px; row-gap: 0; align-items: center; font-size: 0.75rem; line-height: 1.15; }
+  :where(.ui-mobile) .room .result-card .draw-king-line .draw-king-pic .king-thumb { grid-row: 1 / span 2; }
+  :where(.ui-mobile) .room .result-card .draw-king-line .draw-king-pic .draw-king-kw,
+  :where(.ui-mobile) .room .result-card .draw-king-line .draw-king-pic .draw-king-votes { grid-column: 2; justify-self: start; }
+  /* 한 줄 글은 칸보다 좁아지지 않아 줄 밖으로 나갔다 → 칸 폭까지만(넘치면 …) */
+  :where(.ui-mobile) .room .result-card .draw-king-line .draw-king-pic .draw-king-kw { max-width: min(100%, 4.5em); }
+}
+
+/* ★★★ R169 ⑤ (R168 못 한 것) — 혼자 하기 해설 · 멈춤 + 키보드, 보이는 높이 280 아래(아이패드 미니 가로 214 — 카드 몫 89px 에 줄지 않는 줄만 173px 이라 [이어 하기]가 입력칸 뒤로 밀렸다) */
+.solo-play.solo-fit-tiny > .solo-bar, .solo-play.solo-fit-tiny > .question-card > .q-head { display: none; }
+html.kb-open:where(.ui-mobile) .solo-play.solo-fit.solo-fit-tiny { padding: 4px 16px 8px; --pad-card: 6px; }
+html.kb-open:where(.ui-mobile) .solo-play.solo-fit.solo-fit-tiny > .question-card > .solo-reveal-big { min-height: 1.4em; gap: 0; }
+.solo-play.solo-fit-tiny .solo-reveal-big .solo-verdict { display: none; } /* 이 높이에서는 맞힘 · 틀림 글보다 정답이 먼저(맞힘/틀림은 카드 테두리 색) */
+
+/* 폴드 접은 화면(344 — 카드 안쪽 약 291px): 이름 한글 10자를 지키면 낱말 자리가 한 글자뿐이라 그림 + 표만(낱말은 그림이 말해 준다) */
+@container rescard (max-width: 300px) {
+  :where(.ui-mobile) .room .result-card .draw-king-line .draw-king-pic .draw-king-kw { display: none; }
+  :where(.ui-mobile) .room .result-card .draw-king-line .draw-king-pic .king-thumb { grid-row: 1; }
+}
+
+/* ★★★ R169 ④ — 길게 누르기 설명 한 줄(손가락 — 마우스는 title) */
+.belt[data-bare] { -webkit-touch-callout: none; user-select: none; }
+.hold-tip { position: fixed; z-index: 2000; transform: translate(-50%, -100%); padding: 6px 12px; border-radius: 99px; background: var(--text); color: var(--surface); font-size: 0.85rem; font-weight: 700; white-space: nowrap; pointer-events: none; box-shadow: var(--shadow); }

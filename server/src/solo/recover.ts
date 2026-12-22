@@ -8,7 +8,7 @@
 //     판 끝과 같은 길(finishSoloRun)로 — 최고 기록 · 띠 · 포인트가 다 들어간다. 두 번 불러도 한 번과 같다.
 // =============================================================================
 
-import { NO_SOLO_ITEMS, SOLO, isSoloItemKind, type SoloEndReason, type SoloItemCounts, type SoloQuestionEnd, type SoloWrongView } from '@quiz/shared';
+import { NO_SOLO_ITEMS, SOLO, isSoloItemKind, soloRunBare, type SoloEndReason, type SoloItemCounts, type SoloQuestionEnd, type SoloWrongView } from '@quiz/shared';
 import { query } from '../db/pool.js';
 import { logErr } from '../log.js';
 import { finishSoloRun, refundRestartedItems, savePausedRun } from './db.js';
@@ -32,7 +32,7 @@ export interface OpenAnswer {
   explanation: string | null;
 }
 
-export type Rebuilt = { kind: 'resume'; state: PauseState } | { kind: 'finish'; reason: SoloEndReason; correct: number; asked: number; skipped: number; videoCorrect: number };
+export type Rebuilt = { kind: 'resume'; state: PauseState } | { kind: 'finish'; reason: SoloEndReason; correct: number; asked: number; skipped: number; videoCorrect: number; bare: boolean };
 
 /** 답 줄로 판을 다시 센다(DB 를 읽지 않는다 — 시험은 recover.test.ts) */
 export function rebuildSoloRun(run: OpenRun, answers: readonly OpenAnswer[], canResume: boolean): Rebuilt {
@@ -45,11 +45,10 @@ export function rebuildSoloRun(run: OpenRun, answers: readonly OpenAnswer[], can
   const videoCorrect = ok.filter((a) => a.videoId !== null).length;
   const lives = SOLO.LIVES - miss.length;
   const reason: SoloEndReason | null = lives <= 0 ? 'lives' : stop ? (stop.end as 'quit' | 'disconnect') : canResume ? null : 'server_restart';
-  if (reason) return { kind: 'finish', reason, correct, asked: rows.length, skipped, videoCorrect };
-
   const bought: SoloItemCounts = { ...NO_SOLO_ITEMS, ...(run.items?.bought ?? {}) };
   const used: SoloItemCounts = { ...NO_SOLO_ITEMS };
   for (const a of rows) for (const k of a.items ?? []) if (isSoloItemKind(k)) used[k] += 1;
+  if (reason) return { kind: 'finish', reason, correct, asked: rows.length, skipped, videoCorrect, bare: soloRunBare(used, skipped) };
   const left: SoloItemCounts = { hint: Math.max(0, bought.hint - used.hint), initial: Math.max(0, bought.initial - used.initial), skip: Math.max(0, bought.skip - used.skip) };
   const wrongs: SoloWrongView[] = miss.map((a) => ({ n: a.n, text: a.text, answer: a.answer, explanation: a.explanation, end: a.end as SoloQuestionEnd, video: null }));
   return {
@@ -111,7 +110,7 @@ export async function recoverOpenSoloRuns(opt: { resume: boolean; belt: boolean 
         taken.add(r.account_id);
         out.resumed += 1;
       } else {
-        await finishSoloRun({ runId: r.id, accountId: r.account_id, correct: b.correct, asked: b.asked, reason: b.reason, flags: { recovered: 1 }, belt: opt.belt, videoCorrect: b.videoCorrect, skipped: b.skipped });
+        await finishSoloRun({ runId: r.id, accountId: r.account_id, correct: b.correct, asked: b.asked, reason: b.reason, flags: { recovered: 1 }, belt: opt.belt, videoCorrect: b.videoCorrect, skipped: b.skipped, bare: b.bare });
         out.finished += 1;
       }
     } catch (err) {

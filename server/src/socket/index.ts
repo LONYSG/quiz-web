@@ -148,8 +148,8 @@ function maskForBroadcast(room: Room, senderAccountId: string, rawNfc: string): 
   // ★ (3) 실제로 정답이 들어 있을 때만
   //   ★★ R057 — 이모티콘 토큰은 건너뛰고 찾는다(마스킹은 글자 부분만 — "이😂순신" 도 가린다) · 가리지 않은 토큰은 되돌린다
   const p = protectEmojiTokens(rawNfc);
-  //   ★ R057 — 변환 표준형(괄호를 뗀 정답 등)도 같이 찾는다
-  const result = maskAnswers(p.text, [...q.answersNorm, ...(q.answersFlex ?? [])], EMOJI_PLACEHOLDER_RE);
+  //   ★ R057 — 변환 표준형(괄호를 뗀 정답 등)도 같이 찾는다 · ★★★ R169 — 너그러운 표기(R168 "제4아웃" 등)도: 맞는 답으로 치는 글이면 가려야 베낄 수 없다
+  const result = maskAnswers(p.text, [...q.answersNorm, ...(q.answersFlex ?? []), ...(q.answersLoose ?? [])], EMOJI_PLACEHOLDER_RE);
   return result.masked ? p.restore(result.text) : null;
 }
 
@@ -216,7 +216,10 @@ export function registerSocketHandlers(io: Server): void {
           ip: clientIp(socket.request).ip,
         };
         // ★★★ R118 (docs/24 5-4) — 띠 칸을 세션과 같은 길로(닉네임 · 사진처럼 로그인 때 한 번 · 솔로가 끝나 오르면 엔진이 고친다)
-        if (config.belt) setBelt(session.accountId, (await readBeltSteps([session.accountId])).get(session.accountId) ?? null);
+        if (config.belt) {
+          const b = (await readBeltSteps([session.accountId])).get(session.accountId);
+          setBelt(session.accountId, b?.step ?? null, b?.bareStep ?? null);
+        }
       }
       next();
     } catch (err) {

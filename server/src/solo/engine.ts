@@ -30,7 +30,9 @@ import {
   BELT_NAMES,
   type SoloItemCounts,
   type SoloItemKind,
+  beltIsBare,
   beltNextNeed,
+  soloRunBare,
   flexAnswerSet,
   looseAnswerSet,
   flexMatch,
@@ -1005,10 +1007,10 @@ async function endSolo(run: SoloRun, reason: SoloEndReason): Promise<void> {
   const itemsRec =
     run.items.spent > 0 ? { bought: run.items.bought, used: run.items.used, price: PRICE, spendId: run.items.spendId, spent: run.items.spent, refunded, ...(royal ? { royal } : {}) } : null;
   let view: SoloEndView;
-  const fin = () => finishSoloRun({ runId: run.runId, accountId: run.accountId, correct: run.correct, asked, reason, flags, belt: config.belt, items: itemsRec, videoCorrect: run.videoCorrect, skipped: skippedOf(run) });
+  const fin = () => finishSoloRun({ runId: run.runId, accountId: run.accountId, correct: run.correct, asked, reason, flags, belt: config.belt, items: itemsRec, videoCorrect: run.videoCorrect, skipped: skippedOf(run), bare: soloRunBare(run.items.used, skippedOf(run)) });
   try {
     const f = await fin();
-    if (config.belt) setBelt(run.accountId, f.beltAfter);
+    if (config.belt) setBelt(run.accountId, f.beltAfter, f.bareStep);
     view = {
       correct: run.correct,
       asked,
@@ -1019,6 +1021,7 @@ async function endSolo(run: SoloRun, reason: SoloEndReason): Promise<void> {
         ? {
             belt: {
               step: f.beltAfter,
+              bare: beltIsBare(f.beltAfter, f.bareStep),
               next: beltNextNeed(f.beltAfter, f.best),
               change: f.beltAfter !== null && f.beltAfter !== f.beltBefore ? { before: f.beltBefore, after: f.beltAfter, points: f.points } : null,
             },
@@ -1039,7 +1042,7 @@ async function endSolo(run: SoloRun, reason: SoloEndReason): Promise<void> {
       fire(
         '판 끝 기록(다시)',
         withDbRetry(fin).then((f) => {
-          if (config.belt) setBelt(run.accountId, f.beltAfter);
+          if (config.belt) setBelt(run.accountId, f.beltAfter, f.bareStep);
           console.log(`[solo] 판 끝 기록을 뒤늦게 씀 run=${run.runId} 맞힘 ${run.correct}`);
         }),
       );

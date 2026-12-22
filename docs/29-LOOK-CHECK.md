@@ -64,6 +64,6 @@
 | reveal · explain · solo-reveal | 정답 공개 · 해설(같이 하기 · 혼자 하기) | 가장 긴 해설이 낮은 화면에서 칸을 넘을 때 |
 | dir-list · room-list | 공방 목록 · 방 목록 | 열린 방이 많을 때 |
 | liar-table · liar-rows | 라이어 참가자 표(R146 — 키보드 · 낮은 화면 동안 판 카드 대신 표만) | 10명 방 · 낮은 화면 |
-| king-area · ranking · result- · mg-result · bj-rows | 그림왕 · 순위 · 결과 · 미니게임 결과 · 블랙잭 결과 줄 | 10명 결과 |
+| king-area · king-strip(R169 작은 그림 줄 — 옆으로 · 막대 안 보임) · ranking · result- · mg-result · bj-rows | 그림왕 · 순위 · 결과 · 미니게임 결과 · 블랙잭 결과 줄 | 10명 결과 |
 | sheet · modal · people | 창 안 긴 목록 · 사람 창 | 창 틀은 그대로 · 목록만 |
 | draw-wrap | 캐치 그림판 확대(두 손가락) | 확대한 그림판 안에서 옮겨 봄 |

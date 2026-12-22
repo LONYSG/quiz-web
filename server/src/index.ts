@@ -43,7 +43,8 @@ import { closedPageHtml } from './closedPage.js';
 
 // ★ R111 — 닫힌 공개 자리에서도 내는 파일(로고 그림만)
 const CLOSED_OPEN_FILES = new Set(['/favicon.svg', '/favicon-32.png', '/apple-touch-icon.png']);
-import { activeCount, findRoomByCodeOrId, getRoom, roomCount } from './rooms/registry.js';
+import { activeCount, allRooms, findRoomByCodeOrId, getRoom, roomCount } from './rooms/registry.js';
+import { closeGamesForRestart } from './game/question.js';
 import { safe } from './http/safe.js';
 import { errMessage, logErr, logError, logLine } from './log.js';
 import { accountCacheSizes } from './accountCache.js';
@@ -424,6 +425,9 @@ async function main(): Promise<void> {
     shuttingDown = true;
     console.log(`\n[shutdown] ${signal} 수신. 정리합니다.`);
     stopTick();
+    // ★★★ R169 — 도는 방 판의 그때까지 순위(쓰기는 아래 drainSolo 가 같이 기다린다)
+    const closed = closeGamesForRestart(allRooms());
+    if (closed > 0) console.log(`[shutdown] 방 판 ${closed}개의 순위를 적고 닫음`);
     // ★★★ R168 — 도는 혼자 하기 판을 멈춘 판으로 저장하고 쓰는 중인 기록을 기다린 뒤에 소켓 · DB 를 닫는다(systemd 는 90초 기다린다)
     const d = await drainSolo(SHUTDOWN_DRAIN_MS).catch((err) => {
       logErr('[shutdown] ★ 혼자 하기 저장 실패:', err);

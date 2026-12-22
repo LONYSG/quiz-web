@@ -67,6 +67,8 @@ export interface NoticeView {
   text: string;
   endsAt: number;
 }
+/** ★★★ R169 — 끄기 직전 방 사람들에게 */
+export const RESTART_NOTICE = '서버가 곧 다시 켜져요. 이 방은 사라지니 1분 뒤에 새로 만들어 주세요.';
 let noticeCache: { at: number; v: NoticeView | null } = { at: 0, v: null };
 export async function currentNotice(force = false): Promise<NoticeView | null> {
   if (!force && Date.now() - noticeCache.at < 15_000) return noticeCache.v && noticeCache.v.endsAt > Date.now() ? noticeCache.v : null;
@@ -145,6 +147,20 @@ export function adminInternalRouter(): express.Router {
     const n = kickAccount(id);
     logLine('admin', '접속 끊음', { account: id, sockets: n });
     res.json({ ok: true, sockets: n });
+  });
+  // ★★★ R169 — 끄기 바로 전 "곧 다시 켜져요" 한 줄: 방에 있는 사람에게만(배포 장치 · 되돌리기가 부른다 — ops/server/07-deploy-install.sh)
+  //   점검 공지와 같은 토스트 부품 · DB(site_notice)에는 안 남긴다(다시 켜지면 뜻이 없다)
+  r.post('/restarting', (_req, res) => {
+    const v: NoticeView = { id: `restart-${Date.now()}`, text: RESTART_NOTICE, endsAt: Date.now() + 60_000 };
+    let people = 0;
+    for (const room of allRooms())
+      for (const p of room.players.values()) {
+        if (!p.socketId) continue;
+        emitToSocket(p.socketId, 'site.notice', v);
+        people += 1;
+      }
+    logLine('admin', '곧 다시 켬 알림', { people });
+    res.json({ ok: true, people });
   });
   r.post('/notice', async (_req, res) => {
     await pushNotice();

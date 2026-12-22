@@ -143,6 +143,22 @@ export async function ownedEmojiIds(accountId: string): Promise<Set<number>> {
 }
 
 /**
+ * ★★★ R169 — 저장된 10칸에서 갖지 않은 특별 이모티콘을 그 자리의 기본 이모티콘으로 바꿔 낸다(앞 계정 것이 손님 설정에 저장된 줄이 실 DB 에 있을 수 있다).
+ *   DB 는 고치지 않는다 · 가진 것을 못 읽었으면(오류) 그대로 낸다 — 멀쩡한 칸을 지우지 않게.
+ */
+export async function ownedSlotsOnly(accountId: string, slots: readonly number[]): Promise<number[]> {
+  if (catalog.size === 0) await ensureCatalog();
+  if (!slots.some(isSpecialEmoji)) return [...slots];
+  try {
+    const r = await query<{ emoji_id: number }>(`SELECT emoji_id FROM account_emojis WHERE account_id = $1`, [accountId]);
+    const own = new Set(r.rows.map((x) => x.emoji_id));
+    return slots.map((id, i) => (isSpecialEmoji(id) && !own.has(id) ? (defaults[i] ?? defaults[0] ?? id) : id));
+  } catch {
+    return [...slots];
+  }
+}
+
+/**
  * ★ R057 — 가진 특별 이모티콘의 메모리 사본(60초). 채팅 판정 경로가 기다리지 않게(채팅 속 `:sp:` 토큰).
  *   GET /api/emoji · emoji.send 가 채운다 · 뽑기 뒤 forgetOwned. 없으면 null(부르는 쪽이 한 번 읽는다)
  */

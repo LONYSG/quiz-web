@@ -151,6 +151,14 @@ async function postReport(body: Record<string, unknown>): Promise<{ id: string }
 }
 
 const DRAFT_KEY = 'quiz.reportDraft';
+// ★★★ R169 — 쓰다 만 제보 글은 그 계정 것(다른 계정으로 바뀌면 지운다)
+if (typeof window !== 'undefined') window.addEventListener('qw:account-changed', () => {
+  try {
+    localStorage.removeItem(DRAFT_KEY);
+  } catch {
+    /* 저장소 없음 */
+  }
+});
 const readDraft = (): { kind: string; text: string } | null => {
   try {
     const raw = localStorage.getItem(DRAFT_KEY);

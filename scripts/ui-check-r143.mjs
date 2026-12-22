@@ -798,7 +798,7 @@ export async function catalogFlow(ctx, { env = 'all', engine = 'both' }) {
       }
     }
   } finally {
-    await closeAll();
+    if (!ctx.keepOpen) await closeAll();
   }
   // 표
   const rows = ['| 줄 | 화면 | 엔진 | 환경 | 결과 | 걸린 것 | 장면 기록 |', '|---|---|---|---|---|---|---|'];

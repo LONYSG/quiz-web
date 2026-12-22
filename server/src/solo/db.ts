@@ -10,7 +10,7 @@
 // =============================================================================
 
 import { grantBeltNow } from '../auth/guest.js';
-import { BELT_VERSION, SOLO, SOLO_RAMP_VERSION, soloRunPoints, type SoloEndReason, type SoloQuestionEnd } from '@quiz/shared';
+import { BELT_VERSION, beltIsBare, beltStepForBest, SOLO, SOLO_RAMP_VERSION, soloRunPoints, type SoloEndReason, type SoloQuestionEnd } from '@quiz/shared';
 import { getPool, query } from '../db/pool.js';
 
 /**
@@ -77,6 +77,8 @@ export interface SoloFinish {
   bestBefore: number;
   beltBefore: number | null;
   beltAfter: number | null;
+  /** ★★★ R169 — 맨손 판으로 넘긴 가장 높은 칸 */
+  bareStep: number | null;
   points: number;
   /** ★★ R127 — 이 판의 맞힌 문제 포인트(이미 준 판이면 0) · ★★★ R128 유튜브 기출 덤까지 담은 한 줄 */
   soloPoints: number;
@@ -111,14 +113,19 @@ export async function finishSoloRun(a: {
   videoCorrect?: number;
   /** ★★ R129 — "왕도는 있다"로 건너뛴 문제 수(correct 안에 들어 있다 — 기록 · 띠에는 넣고 맞힘 포인트에서는 뺀다) */
   skipped?: number;
+  /** ★★★ R169 — 아이템을 하나도 안 쓴 판(shared soloRunBare) */
+  bare: boolean;
 }): Promise<SoloFinish> {
   const client = await getPool().connect();
   try {
     await client.query('BEGIN');
-    const acc = await client.query<{ solo_best: number; belt_step: number | null; is_guest: boolean }>(`SELECT solo_best, belt_step, is_guest FROM accounts WHERE id = $1 FOR UPDATE`, [a.accountId]);
+    const acc = await client.query<{ solo_best: number; belt_step: number | null; belt_bare_step: number | null; is_guest: boolean }>(`SELECT solo_best, belt_step, belt_bare_step, is_guest FROM accounts WHERE id = $1 FOR UPDATE`, [a.accountId]);
     const bestBefore = Number(acc.rows[0]?.solo_best ?? 0);
     const beltBefore = acc.rows[0]?.belt_step ?? null;
     const best = Math.max(bestBefore, a.correct);
+    // ★★★ R169 — 맨손으로 넘긴 가장 높은 칸(내려가지 않는다 · 손님 것도 남겨 가입하면 이어진다)
+    const bareBefore = acc.rows[0]?.belt_bare_step ?? null;
+    const bareStep = a.bare ? Math.max(bareBefore ?? 0, beltStepForBest(a.correct)) : bareBefore;
     let beltAfter: number | null = beltBefore;
     let points = 0;
     // ★★★ R162 — 손님은 띠를 **계산만** 하고 주지 않는다(기록 · 최고는 남김 → 가입 순간 auth/guest convertGuest 가 같은 식으로 한꺼번에)
@@ -137,8 +144,8 @@ export async function finishSoloRun(a: {
     const soloPoints = Number(sg.rows[0]?.amount ?? 0);
     const videoPoints = soloPoints > 0 ? vBonus : 0;
     await client.query(
-      `UPDATE accounts SET solo_best = $2, belt_step = $3, belt_at = CASE WHEN $3::smallint IS DISTINCT FROM belt_step THEN now() ELSE belt_at END WHERE id = $1`,
-      [a.accountId, best, beltAfter],
+      `UPDATE accounts SET solo_best = $2, belt_step = $3, belt_at = CASE WHEN $3::smallint IS DISTINCT FROM belt_step THEN now() ELSE belt_at END, belt_bare_step = $4 WHERE id = $1`,
+      [a.accountId, best, beltAfter, bareStep],
     );
     await client.query(
       `UPDATE solo_runs SET ended_at = now(), correct = $2, asked = $3, end_reason = $4, flags = flags || $5::jsonb, best_before = $6, belt_before = $7, belt_after = $8, items = coalesce($9::jsonb, items),
@@ -146,7 +153,7 @@ export async function finishSoloRun(a: {
       [a.runId, a.correct, a.asked, a.reason, JSON.stringify(a.flags), bestBefore, beltBefore, a.belt ? beltAfter : null, a.items ? JSON.stringify(a.items) : null],
     );
     await client.query('COMMIT');
-    return { best, bestBefore, beltBefore, beltAfter, points, soloPoints, videoPoints, isGuest: acc.rows[0]?.is_guest === true };
+    return { best, bestBefore, beltBefore, beltAfter, bareStep, points, soloPoints, videoPoints, isGuest: acc.rows[0]?.is_guest === true };
   } catch (err) {
     await client.query('ROLLBACK').catch(() => undefined);
     throw err;
@@ -159,26 +166,27 @@ export interface SoloMeRow {
   best: number;
   runs: number;
   belt: number | null;
+  bareStep: number | null;
   /** ★★★ R162 */
   isGuest: boolean;
 }
 
 export async function readSoloMe(accountId: string): Promise<SoloMeRow> {
-  const r = await query<{ solo_best: number; belt_step: number | null; runs: string; is_guest: boolean }>(
-    `SELECT a.solo_best, a.belt_step, a.is_guest, (SELECT count(*) FROM solo_runs WHERE account_id = a.id AND ended_at IS NOT NULL)::text AS runs FROM accounts a WHERE a.id = $1`,
+  const r = await query<{ solo_best: number; belt_step: number | null; belt_bare_step: number | null; runs: string; is_guest: boolean }>(
+    `SELECT a.solo_best, a.belt_step, a.belt_bare_step, a.is_guest, (SELECT count(*) FROM solo_runs WHERE account_id = a.id AND ended_at IS NOT NULL)::text AS runs FROM accounts a WHERE a.id = $1`,
     [accountId],
   );
   const row = r.rows[0];
-  return { best: Number(row?.solo_best ?? 0), runs: Number(row?.runs ?? 0), belt: row?.belt_step ?? null, isGuest: row?.is_guest === true };
+  return { best: Number(row?.solo_best ?? 0), runs: Number(row?.runs ?? 0), belt: row?.belt_step ?? null, bareStep: row?.belt_bare_step ?? null, isGuest: row?.is_guest === true };
 }
 
 /** 띠 칸(세션 · 사람 카드) — 열이 없으면(0041 전) null */
-export async function readBeltSteps(accountIds: readonly string[]): Promise<Map<string, number | null>> {
-  const out = new Map<string, number | null>();
+export async function readBeltSteps(accountIds: readonly string[]): Promise<Map<string, { step: number | null; bareStep: number | null }>> {
+  const out = new Map<string, { step: number | null; bareStep: number | null }>();
   if (accountIds.length === 0) return out;
   try {
-    const r = await query<{ id: string; belt_step: number | null }>(`SELECT id::text, belt_step FROM accounts WHERE id = ANY($1::bigint[])`, [accountIds]);
-    for (const x of r.rows) out.set(x.id, x.belt_step ?? null);
+    const r = await query<{ id: string; belt_step: number | null; belt_bare_step: number | null }>(`SELECT id::text, belt_step, belt_bare_step FROM accounts WHERE id = ANY($1::bigint[])`, [accountIds]);
+    for (const x of r.rows) out.set(x.id, { step: x.belt_step ?? null, bareStep: x.belt_bare_step ?? null });
   } catch {
     /* 0041 전 — 띠 없음 */
   }
@@ -186,12 +194,12 @@ export async function readBeltSteps(accountIds: readonly string[]): Promise<Map<
 }
 
 /** 사람 카드 — 띠 · 최고 기록 · 받은 때 */
-export async function readBeltCard(accountId: string): Promise<{ belt: number | null; best: number; at: string | null } | null> {
+export async function readBeltCard(accountId: string): Promise<{ belt: number | null; bare: boolean; best: number; at: string | null } | null> {
   try {
-    const r = await query<{ belt_step: number | null; solo_best: number; belt_at: Date | null }>(`SELECT belt_step, solo_best, belt_at FROM accounts WHERE id = $1`, [accountId]);
+    const r = await query<{ belt_step: number | null; belt_bare_step: number | null; solo_best: number; belt_at: Date | null }>(`SELECT belt_step, belt_bare_step, solo_best, belt_at FROM accounts WHERE id = $1`, [accountId]);
     const x = r.rows[0];
     if (!x) return null;
-    return { belt: x.belt_step ?? null, best: Number(x.solo_best ?? 0), at: x.belt_at ? x.belt_at.toISOString() : null };
+    return { belt: x.belt_step ?? null, bare: beltIsBare(x.belt_step, x.belt_bare_step), best: Number(x.solo_best ?? 0), at: x.belt_at ? x.belt_at.toISOString() : null };
   } catch {
     return null;
   }

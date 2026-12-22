@@ -36,7 +36,7 @@ import Directory, { useDirStore } from './Directory.js';
 import CreateRoom, { type CreatePayload, type CreatePrefill } from './CreateRoom.js';
 import LockedJoin, { type LockState } from './LockedJoin.js';
 import { BeltOf } from './Belt.js';
-import { beltLabel } from '@quiz/shared';
+import { beltIsBare, beltLabel } from '@quiz/shared';
 import { siteInfo } from '../site.js';
 import { gateIfGuest, openGuestSignup, useIsGuest } from '../guest.js';
 import { GuestLine } from '../GuestBits.js';
@@ -384,7 +384,7 @@ export default function GongbangHome({ socket, account, social, onJoinOther, onN
               {/* ★ R118 — 띠 줄(BELT) · PC 는 20px 아래로 안 그린다(R116 메모) */}
               {!guest && beltOn && soloMe && (
                 <p className="lob2-belt" data-gb-belt={soloMe.belt ?? 'none'}>
-                  <BeltOf step={soloMe.belt ?? null} width={pc ? 39 : 32} />
+                  <BeltOf step={soloMe.belt ?? null} width={pc ? 39 : 32} bare={beltIsBare(soloMe.belt, soloMe.bareStep)} />
                   <span>{beltLabel(soloMe.belt ?? null)}</span>
                   {soloMe.runs > 0 && <span className="dim mono">최고 {soloMe.best}</span>}
                 </p>

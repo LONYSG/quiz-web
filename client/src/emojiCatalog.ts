@@ -57,11 +57,15 @@ export interface EmojiCatalog {
 
 let cache: EmojiCatalog | null = null;
 let loading: Promise<void> | null = null;
+/** ★★★ R169 — 계정이 바뀔 때마다 하나 커진다: 앞 계정으로 물은 답이 늦게 와도 버린다 */
+let gen = 0;
 
 async function load(): Promise<void> {
+  const mine = gen;
   const res = await fetch('/api/emoji', { credentials: 'same-origin' });
   if (!res.ok) throw new Error(`emoji ${res.status}`);
   const json = (await res.json()) as { emojis: EmojiMeta[]; defaults: number[]; ownedSpecial?: number[]; themes?: EmojiThemeMeta[] };
+  if (mine !== gen) return;
   cache = {
     list: json.emojis,
     byId: new Map(json.emojis.map((e) => [e.id, e])),
@@ -76,6 +80,17 @@ async function load(): Promise<void> {
 export function reloadEmojiCatalog(): Promise<void> {
   if (!loading) loading = load().catch(() => undefined).finally(() => (loading = null));
   return loading;
+}
+
+/** ★★★ R169 — 계정이 바뀌었다: 앞 계정이 가진 특별 이모티콘을 곧바로 잊고(고르기 창 · 10칸에서 사라짐) 새 계정 것을 받는다 */
+export function switchEmojiAccount(): void {
+  gen += 1;
+  if (cache) cache = { ...cache, ownedSpecial: new Set() };
+  window.dispatchEvent(new CustomEvent('qw:emoji-catalog'));
+  const p: Promise<void> = load().catch(() => undefined).finally(() => {
+    if (loading === p) loading = null;
+  });
+  loading = p;
 }
 
 /** 지금 받아 둔 목록 (훅 밖에서) */
@@ -187,12 +202,23 @@ export function setStoredSlots(slots: number[]): void {
   window.dispatchEvent(new CustomEvent('qw:emoji-slots', { detail: slots }));
 }
 
-/** 실제로 쓸 10칸 — 저장된 것 중 목록에 없는 번호는 기본값으로 메운다 */
-export function resolveSlots(stored: number[] | null, defaults: number[], byId: Map<number, EmojiMeta>): number[] {
+/** ★★★ R169 — 다른 계정으로 바뀜: 이 기기에 남은 앞 계정의 10칸을 비운다(기본값으로) */
+export function clearStoredSlots(): void {
+  try {
+    localStorage.removeItem(KEY);
+  } catch {
+    /* 저장소 없음 */
+  }
+  window.dispatchEvent(new CustomEvent('qw:emoji-slots', { detail: null }));
+}
+
+/** 실제로 쓸 10칸 — 저장된 것 중 목록에 없는 번호 · ★★★ R169 갖지 않은 특별 이모티콘은 기본값으로 메운다 */
+export function resolveSlots(stored: number[] | null, defaults: number[], byId: Map<number, EmojiMeta>, owned?: ReadonlySet<number>): number[] {
   const out: number[] = [];
   for (let i = 0; i < 10; i += 1) {
     const s = stored?.[i];
-    out.push(s !== undefined && byId.has(s) ? s : defaults[i] ?? defaults[0] ?? 0);
+    const e = s !== undefined ? byId.get(s) : undefined;
+    out.push(s !== undefined && e && (e.category !== 'special' || !owned || owned.has(s)) ? s : defaults[i] ?? defaults[0] ?? 0);
   }
   return out;
 }
@@ -201,9 +227,9 @@ export function useEmojiSlots(): number[] {
   const cat = useEmojiCatalog();
   const [stored, setStored] = useState<number[] | null>(getStoredSlots());
   useEffect(() => {
-    const on = (e: Event) => setStored((e as CustomEvent<number[]>).detail);
+    const on = (e: Event) => setStored((e as CustomEvent<number[] | null>).detail);
     window.addEventListener('qw:emoji-slots', on);
     return () => window.removeEventListener('qw:emoji-slots', on);
   }, []);
-  return cat ? resolveSlots(stored, cat.defaults, cat.byId) : [];
+  return cat ? resolveSlots(stored, cat.defaults, cat.byId, cat.ownedSpecial) : [];
 }

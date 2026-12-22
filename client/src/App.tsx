@@ -212,7 +212,7 @@ export default function App() {
   // ── ★ R034 — 로그인하면 계정에 저장된 테마·소리를 불러온다 (닉네임만 바뀐 경우는 다시 부르지 않는다)
   const accountId = account?.accountId ?? null;
   useEffect(() => {
-    if (accountId) void onSignedIn();
+    if (accountId) void onSignedIn(accountId);
     else onSignedOut();
     // ★ R117 — 개인 차단 목록(공방 스위치를 켰을 때만 · 로그인 때 한 번)
     if (accountId && siteInfo().gongbang) void loadBlocks();

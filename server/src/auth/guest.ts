@@ -124,7 +124,7 @@ export async function insertGuest(name: GuestName): Promise<string> {
 // 가입 붙이기 — 지금 손님 줄을 회원으로(한 트랜잭션)
 // ─────────────────────────────────────────────────────────────────────────────
 export type ConvertResult =
-  | { ok: true; carry: number; gift: number; beltBefore: number | null; beltAfter: number | null; beltPoints: number; games: number; soloRuns: number }
+  | { ok: true; carry: number; gift: number; beltBefore: number | null; beltAfter: number | null; beltBareStep: number | null; beltPoints: number; games: number; soloRuns: number }
   | { ok: false; conflict: 'login_id' | 'nickname' | 'not_guest' };
 
 /**
@@ -135,8 +135,8 @@ export async function convertGuest(accountId: string, loginId: string, passwordH
   const client = await getPool().connect();
   try {
     await client.query('BEGIN');
-    const acc = await client.query<{ is_guest: boolean; solo_best: number; belt_step: number | null }>(
-      `SELECT is_guest, solo_best, belt_step FROM accounts WHERE id = $1 AND guest_swept_at IS NULL FOR UPDATE`,
+    const acc = await client.query<{ is_guest: boolean; solo_best: number; belt_step: number | null; belt_bare_step: number | null }>(
+      `SELECT is_guest, solo_best, belt_step, belt_bare_step FROM accounts WHERE id = $1 AND guest_swept_at IS NULL FOR UPDATE`,
       [accountId],
     );
     if (acc.rows[0]?.is_guest !== true) {
@@ -187,6 +187,7 @@ export async function convertGuest(accountId: string, loginId: string, passwordH
       gift,
       beltBefore: belt.before,
       beltAfter: belt.after,
+      beltBareStep: acc.rows[0].belt_bare_step ?? null,
       beltPoints: belt.points,
       games: Number(counts.rows[0]?.games ?? 0),
       soloRuns: Number(counts.rows[0]?.solos ?? 0),
@@ -320,7 +321,7 @@ export async function sweepGuests(busy: (accountId: string) => boolean = () => f
     const keep = sure.filter((id) => !removed.has(id));
     if (keep.length > 0) {
       await client.query(
-        `UPDATE accounts SET nickname = '지운손님', prefs = NULL, guest_color = NULL, guest_swept_at = now(), solo_best = 0, belt_step = NULL, belt_at = NULL
+        `UPDATE accounts SET nickname = '지운손님', prefs = NULL, guest_color = NULL, guest_swept_at = now(), solo_best = 0, belt_step = NULL, belt_bare_step = NULL, belt_at = NULL
           WHERE id = ANY($1::bigint[]) AND is_guest AND login_id IS NULL`,
         [keep],
       );

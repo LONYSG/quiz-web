@@ -34,7 +34,7 @@ export const MEASURE_JS = `JSON.stringify((() => {
   const coverChat = chr ? chr.height > 0 && cr.bottom > chr.top + 1 && cr.top < chr.bottom - 1 && Math.min(cr.right, chr.right) - Math.max(cr.left, chr.left) > 1 : false;
   const mobile = document.documentElement.classList.contains('ui-mobile') || !!document.querySelector('.ui-mobile');
   const minH = mobile ? 40 : 28;
-  const small = [...card.querySelectorAll('button')].filter((b) => b.getClientRects().length && !b.disabled && !b.closest('.draw-color-pop') && !b.classList.contains('draw-reroll') && !b.classList.contains('king-dot') && !b.classList.contains('king-tile')).map((b) => ({ t: (b.getAttribute('aria-label') || b.innerText || b.className).slice(0, 14), h: Math.round(R(b).height), w: Math.round(R(b).width) })).filter((x) => x.h < minH - 0.5);
+  const small = [...card.querySelectorAll('button')].filter((b) => b.getClientRects().length && !b.disabled && !b.closest('.draw-color-pop') && !b.classList.contains('draw-reroll') && !b.classList.contains('king-tile')).map((b) => ({ t: (b.getAttribute('aria-label') || b.innerText || b.className).slice(0, 14), h: Math.round(R(b).height), w: Math.round(R(b).width) })).filter((x) => x.h < minH - 0.5);
   const reroll = card.querySelector('.draw-reroll');
   const side = Number(card.querySelector('[data-draw-canvas]')?.dataset.side ?? 0);
   return { over, outside, gaps, kwDx, kwOver, coverChat, small, side, inputVisible: input ? R(input).bottom <= innerHeight + 1 : null, reroll: reroll ? Math.round(R(reroll).width) : null };
@@ -384,28 +384,27 @@ export async function drawFlow(ctx) {
     }
     await touchDevice(H, 1280, 720, false);
     extra.push(`- ${n}명 그림왕 그림 ${rounds}장 쪽: ${pageRows.map((p) => `${p.sz} ${p.pages}쪽 · 한 쪽 ${p.per} · 칸 ${p.tile} · 자리 ${p.areaW}×${p.areaH}`).join(' / ')}`);
-    const mobileTilesOk = pageRows.filter((p) => p.sz.startsWith('m')).every((p) => p.tile >= 75);
-    const pcOne = pageRows.filter((p) => !p.sz.startsWith('m')).every((p) => p.pages === 1);
-    record(`★★★ R139 2-D F7 그림왕 — 휴대폰 칸 ≥ 75 · PC 한 쪽(그림 ${rounds}장) ${n}명`, mobileTilesOk && pcOne, JSON.stringify(pageRows));
+    // ★★★ R169 — 격자(칸 ≥ 75 · PC 한 쪽)에서 "크게 한 장씩"으로 바뀜: 어느 크기나 그림 ≥ 230px(잰 값의 바닥 = 360×600 의 248 · 표는 --r169=king)
+    record(`★★★ R139 2-D F7 그림왕 — 그림이 크게(≥ 230px · 그림 ${rounds}장) ${n}명`, pageRows.every((p) => p.tile >= 230), JSON.stringify(pageRows));
     await gate('F7 그림왕 투표', { name: 'F7-1' });
     // 내 그림은 못 고름 · 남의 그림 고름 → 체크
     const pick = await H.evaluate("(() => { const b = document.querySelector('[data-king-tile]:not([data-king-own])'); b?.click(); return b?.dataset.kingTile ?? ''; })()");
     await sleep(500);
     const onTile = await H.evaluate("document.querySelector('.king-tile.on .corner-check.on') !== null");
     const ownDis = await H.evaluate("[...document.querySelectorAll('[data-king-own]')].every((b) => b.disabled)");
-    record(`★★★ R139 2-D F7 고른 그림 = 보라 테두리 + 모서리 체크 · 내 그림은 흐리고 못 누름 ${n}명`, !!pick && onTile && ownDis, JSON.stringify({ pick, onTile, ownDis }));
+    record(`★★★ R139 2-D F7 고른 그림 = 보라 테두리 + 모서리 체크 · 내 그림은 못 누름 ${n}명`, !!pick && onTile && ownDis, JSON.stringify({ pick, onTile, ownDis }));
     await gate('F7 그림왕 투표(고름)', { name: 'F7-2' });
-    // 쪽이 여럿이면 다음 쪽 · 고른 그림이 있는 쪽 점에 체크
+    // 넘기면 다음 그림 · 고른 그림은 작은 그림 줄에 체크가 남음
     if (pageRows.some((p) => p.pages > 1)) {
       await touchDevice(H, 360, 600, true);
       await sleep(400);
-      const pg = await H.evaluate("document.querySelectorAll('.king-dot').length");
+      const pg = await H.evaluate("document.querySelectorAll('.king-mini').length");
       if (pg > 1) {
-        await H.evaluate("document.querySelectorAll('.king-dot')[1].click()");
+        await H.evaluate("document.querySelector('[data-king-arrow="1"]').click()");
         await sleep(300);
-        const picked = await H.evaluate("document.querySelector('.king-dot.picked svg') !== null || document.querySelector('.king-dot.picked') !== null");
+        const picked = await H.evaluate("document.querySelectorAll('.king-mini.on .king-mini-check').length === 1");
         await snap(H, `catch-final-F7-page2-${n}p-m360s`);
-        record(`★★ R139 2-D F7 쪽 — 다음 쪽으로 · 고른 그림이 있는 쪽 점에 체크 ${n}명`, picked, '');
+        record(`★★ R139 2-D F7 넘김 — 다음 그림으로 · 고른 그림은 작은 그림 줄에 체크 ${n}명`, picked, '');
       }
       await touchDevice(H, 1280, 720, false);
     }

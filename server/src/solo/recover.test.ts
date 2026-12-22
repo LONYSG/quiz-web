@@ -25,8 +25,11 @@ describe('R168 rebuildSoloRun', () => {
   it('답 줄이 없으면(첫 문제 전) 첫 문제부터', () => expect(rebuildSoloRun(run(), [], true)).toMatchObject({ kind: 'resume', state: { lives: 3, correct: 0, n: 0 } }));
   it('목숨을 다 썼으면 끝 — 맞힌 수 그대로 · 이을 수 없으면 server_restart', () => {
     const rows = [A(1, 'correct'), A(2, 'timeout'), A(3, 'timeout'), A(4, 'away')];
-    expect(rebuildSoloRun(run(), rows, true)).toEqual({ kind: 'finish', reason: 'lives', correct: 1, asked: 4, skipped: 0, videoCorrect: 0 });
+    expect(rebuildSoloRun(run(), rows, true)).toEqual({ kind: 'finish', reason: 'lives', correct: 1, asked: 4, skipped: 0, videoCorrect: 0, bare: true });
     expect(rebuildSoloRun(run(), rows.slice(0, 2), false)).toMatchObject({ kind: 'finish', reason: 'server_restart', correct: 1 });
     expect(rebuildSoloRun(run(), [A(1, 'correct'), A(2, 'quit')], true)).toMatchObject({ kind: 'finish', reason: 'quit', correct: 1 });
+    // ★★★ R169 — 맨손: 아이템을 쓴 줄이 있거나 왕도로 시작했으면 아니다
+    expect(rebuildSoloRun(run(), [A(1, 'correct', { items: ['hint'] }), A(2, 'quit')], true)).toMatchObject({ kind: 'finish', bare: false });
+    expect(rebuildSoloRun(run({ flags: { pays: 1, skipped: 15 } }), [A(1, 'quit')], true)).toMatchObject({ kind: 'finish', bare: false });
   });
 });

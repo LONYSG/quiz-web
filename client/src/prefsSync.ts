@@ -11,12 +11,56 @@ import { fetchPrefs, savePrefs, type ServerPrefs } from './api.js';
 import { BGM_PICK_VER, getSoundPrefs, setSoundPrefs } from './sound.js';
 import { migrateBgmPick } from './soundRecipe.js';
 import { getTheme, setTheme, THEMES, type ThemeId } from './theme.js';
-import { getEmojiInsert, getStoredSlots, setEmojiInsert, setStoredSlots } from './emojiCatalog.js';
+import { ACCOUNT_FLAGS } from './accountFlags.js';
+import { clearStoredSlots, getEmojiInsert, getStoredSlots, switchEmojiAccount, setEmojiInsert, setStoredSlots } from './emojiCatalog.js';
 import { getFlag, setFlag } from './accountFlags.js';
-import { getStoredQuickJoin, setQuickJoin, QUICK_JOIN_EVENT } from './gongbang/store.js';
+import { clearRecentEmojis } from './emojiRecent.js';
+import { clearStoredQuickJoin, getStoredQuickJoin, setQuickJoin, QUICK_JOIN_EVENT } from './gongbang/store.js';
 import { setSongVolume, SONG_VOLUME_EVENT, storedSongVolume } from './minigame/songAudio.js';
 
+// ★★★ R169 (찬종 12-22 "계정에 귀속되어야하는데") — 이 기기에 남는 값은 두 갈래다:
+//   기기 것(계정이 바뀌어도 남음): 테마 · 소리 · 노래 볼륨 — 처음 온 계정은 이 값으로 시작한다
+//   계정 것(계정이 바뀌면 새 계정 값으로 · 없으면 기본값): 이모티콘 10칸 · 입력창에 넣기 · 최근 이모티콘 · 가진 특별 이모티콘 · 빠른 입장 · 한 번만 보이는 표시 · 쓰다 만 제보 글 · 혼자 하기에서 고른 아이템
+//   샌 까닭: 브라우저 값을 비우는 곳이 없었고, 저장한 적 없는 계정(새 손님)이면 앞 계정이 남긴 브라우저 값을 "이 계정 것"으로 서버에 올렸다
+/** 이 기기의 계정 것이 누구 것인가(R169 전에는 적지 않았다 — 없으면 모름) */
+const OWNER_KEY = 'qw.owner';
+export const ACCOUNT_CHANGED = 'qw:account-changed';
+function readOwner(): string | null {
+  try {
+    return localStorage.getItem(OWNER_KEY);
+  } catch {
+    return null;
+  }
+}
+/** 이 계정 것이 아닌 값을 비운다(같은 계정이면 그대로) */
+function takeOver(accountId: string): void {
+  const owner = readOwner();
+  if (owner === accountId) return;
+  applying = true;
+  try {
+    if (owner !== null) {
+      for (const f of ACCOUNT_FLAGS) setFlag(f, false);
+      clearRecentEmojis();
+    }
+    clearStoredSlots();
+    setEmojiInsert(false);
+    clearStoredQuickJoin();
+  } finally {
+    applying = false;
+  }
+  if (owner !== null) window.dispatchEvent(new CustomEvent(ACCOUNT_CHANGED));
+  try {
+    localStorage.setItem(OWNER_KEY, accountId);
+  } catch {
+    /* 이번 세션만 */
+  }
+}
+
 let signedIn = false;
+/** 접속할 때마다 하나 커진다 — 앞 계정으로 물은 답이 늦게 와도 버린다 */
+let turn = 0;
+/** 이 계정의 값을 서버에서 받았나 — 못 받은 채 저장하면 계정에 있던 값을 빈 값으로 덮는다 */
+let synced = false;
 /** 계정 값을 적용하는 동안에는 다시 저장하지 않는다 (되먹임 방지) */
 let applying = false;
 let timer: ReturnType<typeof setTimeout> | null = null;
@@ -76,7 +120,7 @@ function current(): ServerPrefs {
 }
 
 function scheduleSave(): void {
-  if (!signedIn || applying) return;
+  if (!signedIn || !synced || applying) return;
   if (timer) clearTimeout(timer);
   timer = setTimeout(() => {
     timer = null;
@@ -105,7 +149,9 @@ function apply(p: ServerPrefs): boolean {
     if (typeof p.sfxVolume === 'number') patch.sfxVol = p.sfxVolume;
     if (typeof p.chatOn === 'boolean') patch.chatOn = p.chatOn;
     if (typeof p.chatVolume === 'number') patch.chatVol = p.chatVolume;
+    // ★★★ R169 — 계정에 없으면 비운다(전에는 앞 사람 것이 남았다)
     if (Array.isArray(p.emojiSlots)) setStoredSlots(p.emojiSlots);
+    else if (getStoredSlots()) clearStoredSlots();
     if (typeof p.emojiInsert === 'boolean' && p.emojiInsert !== getEmojiInsert()) setEmojiInsert(p.emojiInsert);
     // ★ R066 — 계정에서 "봤다" 면 이 브라우저도(되돌리지는 않는다 — 한 번 본 것은 본 것)
     if (p.shopOpened === true) setFlag('shopOpened');
@@ -135,11 +181,16 @@ export function installPrefsSync(): void {
 }
 
 /** 로그인 확인 직후 부른다. 로그아웃하면 onSignedOut */
-export async function onSignedIn(): Promise<void> {
+export async function onSignedIn(accountId: string): Promise<void> {
   signedIn = true;
+  synced = false;
+  const mine = (turn += 1);
+  takeOver(accountId);
+  switchEmojiAccount();
   try {
     const saved = await fetchPrefs();
-    if (!signedIn) return;
+    if (!signedIn || mine !== turn) return;
+    synced = true;
     if (saved && Object.keys(saved).length > 0) {
       // ★ R138 I-2 — 옛 이 기기 값(localStorage)이 있고 계정 값이 없으면 한 번 옮긴다
       const moveSong = typeof saved.songVolume !== 'number' && storedSongVolume() !== null;
@@ -149,11 +200,12 @@ export async function onSignedIn(): Promise<void> {
   } catch {
     /* 불러오지 못해도 브라우저 값으로 계속한다 */
   }
-  if (signedIn) markLoaded();
+  if (signedIn && mine === turn) markLoaded();
 }
 
 export function onSignedOut(): void {
   signedIn = false;
+  synced = false;
   loaded = false;
   if (timer) clearTimeout(timer);
   timer = null;

@@ -748,6 +748,39 @@ export function checkQuestionTimeout(room: Room, now: number): void {
   resolveQuestionSync(room, 'timeout', null);
 }
 
+/** 지금 점수로 매긴 순위(판 끝 · ★★★ R169 서버가 꺼질 때가 같이 쓴다) */
+function standingsOf(room: Room) {
+  const rows = [...room.players.values()].map((p) => ({ accountId: p.accountId, nickname: p.nickname, colorIndex: p.colorIndex, score: p.score, connected: p.connected }));
+  // ★★★ R057 — 미니게임만: 점수(= 순위 점수 합)가 같으면 마지막 미니게임 순위로 가른다(미니게임 최종 순위와 같은 규칙 — rankFinal)
+  const series = room.game?.mgSeries;
+  const ranked = series
+    ? rankFinal(rows.map((r) => ({ accountId: r.accountId, total: r.score, lastRoundRank: series.lastRank.get(r.accountId) ?? 99 }))).map((f) => ({
+        ...rows.find((r) => r.accountId === f.accountId)!,
+        rank: f.rank,
+      }))
+    : computeRanking(rows);
+  return { rows, ranked };
+}
+
+/**
+ * ★★★ R169 — 서버가 꺼질 때 도는 판의 그때까지 점수 · 순위를 남기고 server_restart 로 닫는다(전에는 판 줄만 닫혀 점수가 비었다).
+ *   쓰기는 index.ts shutdown 이 기다린다(trackPersist → settlePersists). 갑자기 죽으면 점수가 메모리에만 있어 못 남긴다.
+ * @returns 적은 판 수
+ */
+export function closeGamesForRestart(rooms: Iterable<Room>): number {
+  let n = 0;
+  for (const room of rooms) {
+    const game = room.game;
+    if (!game?.gameId || room.result) continue;
+    const gameId = game.gameId;
+    const { ranked } = standingsOf(room);
+    fireAndForget('final_score(다시 켜기)', () => finalizeScores(gameId, ranked));
+    fireAndForget('games 종료(다시 켜기)', () => endGame(gameId, 'server_restart', game.endedQuestionCount));
+    n += 1;
+  }
+  return n;
+}
+
 /**
  * 게임을 끝낸다 (T10 / T11 / T16 …).
  *
@@ -764,21 +797,8 @@ export function finishGame(
   // ★ 두 번 끝내지 않는다. 강제 종료와 마지막 문제가 겹칠 수 있다
   if (room.result) return;
 
-  const rows = [...room.players.values()].map((p) => ({
-    accountId: p.accountId,
-    nickname: p.nickname,
-    colorIndex: p.colorIndex,
-    score: p.score,
-    connected: p.connected,
-  }));
-  // ★★★ R057 — 미니게임만: 점수(= 순위 점수 합)가 같으면 마지막 미니게임 순위로 가른다(미니게임 최종 순위와 같은 규칙 — rankFinal)
   const series = game.mgSeries;
-  const ranked = series
-    ? rankFinal(rows.map((r) => ({ accountId: r.accountId, total: r.score, lastRoundRank: series.lastRank.get(r.accountId) ?? 99 }))).map((f) => ({
-        ...rows.find((r) => r.accountId === f.accountId)!,
-        rank: f.rank,
-      }))
-    : computeRanking(rows);
+  const { rows, ranked } = standingsOf(room);
 
   const current = room.currentQuestion;
   // ★ 마지막 문제의 정답을 결과 화면에 담는다 (Q-17).

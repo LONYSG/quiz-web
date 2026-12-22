@@ -37,6 +37,17 @@ export function pushRecentEmoji(id: number): void {
   for (const f of subs) f();
 }
 
+/** ★★★ R169 — 다른 계정으로 바뀜 */
+export function clearRecentEmojis(): void {
+  cache = [];
+  try {
+    localStorage.removeItem(KEY);
+  } catch {
+    /* 저장소 없음 */
+  }
+  for (const f of subs) f();
+}
+
 export function useRecentEmojis(): number[] {
   return useSyncExternalStore(
     (f) => {

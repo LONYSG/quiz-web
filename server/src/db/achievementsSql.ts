@@ -61,7 +61,7 @@ gwins AS (
   SELECT gp.account_id, g.id AS game_id, coalesce(g.ended_at, g.started_at) AS at,
          row_number() OVER (PARTITION BY gp.account_id ORDER BY coalesce(g.ended_at, g.started_at), g.id) AS n
     FROM game_players gp JOIN acc USING (account_id) JOIN games g ON g.id = gp.game_id
-   WHERE gp.final_rank = 1 AND coalesce(gp.final_score, 0) > 0 AND g.mode <> 'minigame'
+   WHERE gp.final_rank = 1 AND coalesce(gp.final_score, 0) > 0 AND g.mode <> 'minigame' AND g.end_reason IS DISTINCT FROM 'server_restart'
      AND (SELECT count(*) FROM game_players x WHERE x.game_id = g.id) >= 3
 ),
 gwin_ach AS (
@@ -138,7 +138,7 @@ SELECT jsonb_build_object(
   'topic', coalesce((SELECT jsonb_object_agg(game_topic, c) FROM (SELECT t.game_topic, count(*) c FROM ok o JOIN questions q ON q.id = o.question_id JOIN category_game_topics t ON t.category_id = q.category_id WHERE t.game_topic IS NOT NULL GROUP BY t.game_topic) x), '{}'::jsonb),
   'total', (SELECT count(*) FROM ok),
   'video', (SELECT count(*) FROM ok WHERE video_id IS NOT NULL),
-  'gameWins', (SELECT count(*) FROM game_players gp JOIN games g ON g.id = gp.game_id WHERE gp.account_id = $1 AND gp.final_rank = 1 AND coalesce(gp.final_score, 0) > 0 AND g.mode <> 'minigame' AND (SELECT count(*) FROM game_players x WHERE x.game_id = g.id) >= 3),
+  'gameWins', (SELECT count(*) FROM game_players gp JOIN games g ON g.id = gp.game_id WHERE gp.account_id = $1 AND gp.final_rank = 1 AND coalesce(gp.final_score, 0) > 0 AND g.mode <> 'minigame' AND g.end_reason IS DISTINCT FROM 'server_restart' AND (SELECT count(*) FROM game_players x WHERE x.game_id = g.id) >= 3),
   'mgWins', (SELECT count(*) FROM minigame_players p JOIN minigame_runs r ON r.id = p.run_id WHERE p.account_id = $1 AND p.final_rank = 1 AND NOT r.practice AND (SELECT count(*) FROM minigame_players x WHERE x.run_id = r.id) >= 2),
   'reaction', (SELECT min(value) FROM mg WHERE minigame_key = 'reaction'),
   'cake', (SELECT min(value) FROM mg WHERE minigame_key = 'cake'),

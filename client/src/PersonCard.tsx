@@ -132,11 +132,11 @@ function Shell({ label, className, onClose, children }: { label: string; classNa
 
 /** ★ R118 — 사람 카드의 띠 한 줄(64px · 누르면 이름은 이미 글로 보인다 — 색약 대비) */
 function PersonBelt({ accountId }: { accountId: string }) {
-  const card = useWarm<{ belt: number | null; best: number; at: string | null }>(beltKey(accountId), loadBelt(accountId)) ?? null;
+  const card = useWarm<{ belt: number | null; bare?: boolean; best: number; at: string | null }>(beltKey(accountId), loadBelt(accountId)) ?? null;
   if (card === null) return <div className="person-belt person-belt-wait" aria-hidden="true" />;
   return (
     <div className="person-belt" data-person-belt={card.belt ?? 'none'}>
-      <BeltOf step={card.belt} width={64} />
+      <BeltOf step={card.belt} width={64} bare={card.bare} />
       <div>
         <b>{beltLabel(card.belt)}</b>
         <small className="dim">{card.belt === null ? '혼자 하기 한 판이면 화이트벨트' : `혼자 하기 최고 ${card.best}${card.at ? ` (${day(card.at)})` : ''}`}</small>

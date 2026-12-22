@@ -255,7 +255,7 @@ export interface CurrentQuestion {
   answersNorm: Set<string>;
   /** ★★★ R057 (D-251) — 안전한 변환(괄호 · 가운뎃점 등 · 영문 관사)을 적용한 정답 표준형(정규화 정답과 다른 것만). 없으면 빈 집합 */
   answersFlex?: Set<string>;
-  /** ★★★ R168 — 같은 이름의 다른 표기(shared answerLoose) — 판정에만 쓴다(마스킹 · 힌트는 보지 않는다 · 노래는 없음) */
+  /** ★★★ R168 — 같은 이름의 다른 표기(shared answerLoose) — 판정 · 마스킹(R169)에 쓴다(힌트는 보지 않는다 · 노래는 없음) */
   answersLoose?: Set<string>;
   /** 정답 공개 화면용 대표 표기. ★ 판정에 쓰지 않는다 */
   displayAnswer: string;

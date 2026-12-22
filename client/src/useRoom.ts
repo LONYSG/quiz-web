@@ -32,6 +32,8 @@ export interface PlayerView {
   team?: Team | null;
   /** ★★★ R118 — 띠 칸 0~24 · null = 띠 없음 · 없으면(스위치 BELT 꺼짐) 띠 자리를 안 그린다 */
   belt?: number | null;
+  /** ★★★ R169 — 아이템 없이 딴 띠 */
+  beltBare?: true;
   /** ★★★ R162 — 손님(띠 자리에 "손님" 딱지) */
   guest?: true;
 }

@@ -13,6 +13,8 @@ interface Row {
   is_friend: boolean;
   solo_best: number;
   belt_step: number | null;
+  /** ★★★ R169 — 아이템 없이 딴 띠 */
+  belt_bare?: boolean;
   balance: number;
   games: number;
   solos: number;
@@ -230,7 +232,11 @@ export function Accounts() {
           <span className="nowrap">{when(r.created_at, false)}</span>,
           <span className="nowrap">{ago(r.last_active)}</span>,
           <span className="mono num">{n(r.balance)}</span>,
-          r.belt_step ?? '-',
+          // ★★★ R169 — 맨손 띠 = 게임 화면의 띠와 같은 금실
+          <span className="nowrap">
+            {r.belt_step ?? '-'}
+            {r.belt_bare && <i className="qa-belt-gold" role="img" title="아이템 없이 딴 띠" aria-label="아이템 없이 딴 띠" />}
+          </span>,
           <span className="mono num">{r.solo_best}</span>,
           <span className="mono num">
             {n(r.games)} / {n(r.solos)}

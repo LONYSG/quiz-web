@@ -19,8 +19,9 @@ export const DRAW = {
   REROLL_PAID_START: 3,
   /** ★★★ R139 2-C — 그림왕 투표(판 끝 · 결과 직전): 20초 · 모두 고르거나 건너뛰면 바로 끝 · 점수 없음 */
   KING_MS: 20_000,
-  /** 그림왕 투표 화면에 보내는 작은 그림의 격자(0~KING_GRID) — 선 좌표를 이 격자로 줄이고 겹친 점 · 곧은 줄의 가운데 점을 뺀다(drawThumb) */
-  KING_GRID: 200,
+  /** 그림왕 투표 화면에 보내는 작은 그림의 격자(0~KING_GRID) — 선 좌표를 이 격자로 줄이고 겹친 점 · 곧은 줄의 가운데 점을 뺀다(drawThumb)
+   *   ★★★ R169 — 200 → 500: 투표 화면이 그림을 크게(300~1000px) 보여 줘 200 격자는 선이 계단처럼 보인다(잰 양은 보고 ①) */
+  KING_GRID: 500,
   /** 논리 좌표(0~SIZE · 정사각 · 기기 크기 무관) */
   SIZE: 1000,
   /** 선 하나 점 수 · 한 라운드 선 수 · 한 조각 점 수 상한(서버 보호) */
@@ -277,7 +278,7 @@ export type DrawThumbOp = { kind: 'fill'; color: string; x: number; y: number } 
 /**
  * ★★★ R139 2-C — 그림왕 투표용 작은 그림: 좌표 0~SIZE → 0~KING_GRID(정수) · 굵기도 같은 비율 ·
  *   잇단 같은 점 · 곧은 줄(격자 한 칸 안) 가운데 점을 빼고 · 점은 앞 점과의 차이를 글자 하나로(drawThumbEncode) · 순서 그대로.
- *   까닭(잰 값은 보고 2-C): 원본 그림 20장을 숫자 배열로 보내면 1MB 를 넘는다 — 투표 칸(휴대폰 3열 ≈ 100px · PC ≈ 180px)에는 이 격자로 충분하다.
+ *   까닭(잰 값은 보고 2-C): 원본 그림 20장을 숫자 배열로 보내면 1MB 를 넘는다 — 투표 화면의 큰 그림(R169)에는 500 격자면 한 칸이 1~2px 이다.
  */
 export function drawThumb<T extends { kind?: 'stroke' | 'fill'; color: string; width: number; pts: number[]; x?: number; y?: number }>(ops: readonly T[], grid: number = DRAW.KING_GRID): DrawThumbOp[] {
   const k = grid / DRAW.SIZE;

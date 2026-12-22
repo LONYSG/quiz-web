@@ -25,6 +25,13 @@ solo_db() { sudo -u postgres psql -p 5434 -d quizweb -Atc "select count(*) from 
 if busy; then
   say "지금 열린 방 ${ROOMS} · 진행 중인 혼자 하기 ${RUNS}"; [ "$FORCE" = --force ] || { say "멈춤 — 그래도 올리려면 --force"; exit 2; }
 fi
+# ★★★ R169 — 게임 서버 안쪽 길(/internal/admin/restarting · 루프백 + 비밀값)로 방 사람들에게 알림. 비밀값은 명령줄에 안 보이게 표준 입력으로 준다
+warn_rooms() {
+  local s r
+  curl -fsS -m 5 http://127.0.0.1:3000/healthz 2>/dev/null | grep -q '"rooms":[1-9]' || return 0
+  s=$(grep '^ADMIN_INTERNAL_SECRET=' $BASE/shared/.env | cut -d= -f2- || true); [ -n "$s" ] || return 0
+  if r=$(printf 'header = "x-admin-internal: %s"\n' "$s" | curl -fsS -m 5 -K - -X POST http://127.0.0.1:3000/internal/admin/restarting 2>/dev/null); then say "방 사람들에게 알림: $r"; sleep 8; fi
+}
 PREV=$(readlink $BASE/current || true)
 REF="$REF" bash /usr/local/lib/quizdojang-release.sh
 NEW=$(cat $BASE/.last-built)
@@ -44,6 +51,8 @@ if echo "$DRY" | grep -q "적용 대상"; then
 fi
 # ★ R131 D-1 — 씨앗 싣기(주제 세트 · 노래 · OX · 객관식 — 옛 play.mjs 메뉴 1 이 켤 때마다 하던 것 · 멱등). 실패해도 올리기는 계속(그 미니게임만 빠진다)
 ( cd $NEW && $Q node scripts/live-seed.mjs ) | sed 's/^/  /' || say "★ 씨앗 싣기 일부 실패 — 위 줄을 본다(서버는 올린다)"
+# ★★★ R169 — 끄기 바로 전: 방에 있는 사람에게 "곧 다시 켜져요" 한 줄(방이 있을 때만 = --force 로 올릴 때) · 읽을 시간 8초 · 옛 서버(길 없음)나 실패면 그냥 간다
+warn_rooms
 ln -sfn "$NEW" $BASE/current; systemctl restart quizdojang
 for i in $(seq 1 40); do curl -fsS -m 2 http://127.0.0.1:3000/healthz >/dev/null 2>&1 && OK=1 && break; sleep 1; done
 if [ "${OK:-0}" != 1 ]; then
@@ -68,6 +77,11 @@ set -euo pipefail
 BASE=/srv/quizdojang; CUR=$(readlink $BASE/current)
 PREV=$(ls -dt $BASE/releases/*/ | sed 's#/$##' | grep -v "^$CUR$" | head -1)
 [ -n "$PREV" ] || { echo "되돌릴 앞 릴리스가 없다"; exit 1; }
+# ★★★ R169 — 되돌리기도 방 사람들에게 먼저 한 줄(되돌릴 서버가 살아 있을 때만)
+S=$(grep '^ADMIN_INTERNAL_SECRET=' $BASE/shared/.env | cut -d= -f2- || true)
+if [ -n "$S" ] && curl -fsS -m 5 http://127.0.0.1:3000/healthz 2>/dev/null | grep -q '"rooms":[1-9]'; then
+  printf 'header = "x-admin-internal: %s"\n' "$S" | curl -fsS -m 5 -K - -X POST http://127.0.0.1:3000/internal/admin/restarting >/dev/null 2>&1 && sleep 8 || true
+fi
 ln -sfn "$PREV" $BASE/current; systemctl restart quizdojang; sleep 5
 echo "$(date '+%F %T') rollback → $(basename $PREV)" >> $BASE/deploy.log
 curl -fsS -m 5 http://127.0.0.1:3000/healthz >/dev/null && echo "되돌림: $(basename $PREV) · 서버 응답 OK"

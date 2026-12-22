@@ -187,6 +187,16 @@ export function beltLabel(step: number | null): string {
   if (step === null || !isBeltStep(step)) return '띠 없음';
   return `${BELT_NAMES[beltColorOf(step)]} ${BELT_ROMAN[beltDegreeOf(step)]}`;
 }
+/** ★★★ R169 — 맨손 판인가: 힌트 · 초성 · 넘기기를 한 번도 안 씀(산 것만으로는 아님) · "왕도는 있다"로 건너뛰지 않음 */
+export function soloRunBare(used: SoloItemCounts | null | undefined, skipped = 0): boolean {
+  return skipped <= 0 && (!used || SOLO_ITEMS.every((it) => (used[it.kind] ?? 0) <= 0));
+}
+/** ★★★ R169 — 지금 띠가 맨손으로 딴 것인가(맨손 판으로 넘긴 가장 높은 칸 ≥ 지금 칸) */
+export function beltIsBare(step: number | null | undefined, bareStep: number | null | undefined): boolean {
+  return typeof step === 'number' && typeof bareStep === 'number' && bareStep >= step;
+}
+/** 올려놓기 · 길게 누르기 설명 한 줄 */
+export const BELT_BARE_TIP = '아이템 없이 딴 띠';
 /** 다음 칸까지 더 맞혀야 할 개수(최고 기록 기준) · 끝 칸이면 null */
 export function beltNextNeed(step: number | null, best: number): { step: number; need: number } | null {
   const next = step === null ? 0 : step + 1;
@@ -396,7 +406,8 @@ export interface SoloEndView {
   /** ★ R123 — 아이템: 산 것 · 쓴 것 · 돌려받은 포인트 */
   items?: { bought: SoloItemCounts; used: SoloItemCounts; spent: number; refunded: number };
   /** 띠(BELT 스위치를 켰을 때만 · 아니면 undefined) */
-  belt?: { step: number | null; next: { step: number; need: number } | null; change: SoloBeltChange | null };
+  /** bare = ★★★ R169 — 아이템 없이 딴 띠 */
+  belt?: { step: number | null; bare?: boolean; next: { step: number; need: number } | null; change: SoloBeltChange | null };
   /** ★★ R127 — 이 판에서 받은 포인트: 맞힌 문제(solo) + 띠(belt) — 끝 화면 "얻은 포인트" 줄 */
   earned?: { solo: number; belt: number; video?: number };
   /** ★★ R129 — "왕도는 있다"를 산 판이면 건너뛴 문제 수 · 값(끝 화면 "n문제 건너뜀") */
@@ -412,6 +423,8 @@ export interface SoloMeView {
   runs: number;
   /** BELT 를 켰을 때만 — null = 띠 없음 */
   belt?: number | null;
+  /** ★★★ R169 — 아이템 없이 넘긴 가장 높은 칸(null = 없음) — belt 이상이면 맨손 띠 */
+  bareStep?: number | null;
   next?: { step: number; need: number } | null;
   /** 지금 도는 판이 있으면 true(다른 탭 · 새로 고침 — 화면이 이어받는다) */
   running: boolean;

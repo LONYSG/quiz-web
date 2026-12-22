@@ -48,11 +48,11 @@ export async function fetchSoloMe(): Promise<SoloMeView | null> {
   }
 }
 
-export async function fetchBeltCard(accountId: string): Promise<{ belt: number | null; best: number; at: string | null } | null> {
+export async function fetchBeltCard(accountId: string): Promise<{ belt: number | null; bare?: boolean; best: number; at: string | null } | null> {
   try {
     const r = await fetch(`/api/solo/belt/${encodeURIComponent(accountId)}`, { credentials: 'same-origin', cache: 'no-store' });
     if (!r.ok) return null;
-    return (await r.json()) as { belt: number | null; best: number; at: string | null };
+    return (await r.json()) as { belt: number | null; bare?: boolean; best: number; at: string | null };
   } catch {
     return null;
   }
