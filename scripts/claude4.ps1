@@ -23,7 +23,7 @@ $models = @{
   Agent  = 'claude-fable-5-2'
   Main   = 'claude-opus-5-6'
   Gen    = 'claude-opus-5-6'
-  Verify = 'claude-sonnet-5-5'}
+  Verify = 'claude-sonnet-5-6'}
 
 function Find-Session([string]$name) {
   if (-not (Test-Path $sessDir)) { return $null }
