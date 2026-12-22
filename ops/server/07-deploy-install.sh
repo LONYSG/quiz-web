@@ -11,7 +11,8 @@ REF=${1:?쓰는 법: quizdojang-deploy <커밋·태그> [--force]}; FORCE=${2:-}
 BASE=/srv/quizdojang; LOG=$BASE/deploy.log
 say() { echo "[deploy $(date +%H:%M:%S)] $*"; }
 ROOMS=$(curl -fsS -m 5 http://127.0.0.1:3000/healthz 2>/dev/null | grep -o '"rooms":[0-9]*' | cut -d: -f2 || echo 0)
-RUNS=$(sudo -u postgres psql -p 5434 -d quizweb -Atc "select count(*) from solo_runs where ended_at is null and paused_at is null and started_at > now() - interval '30 minutes'" 2>/dev/null || echo 0)
+# ★ 12-22 사고: 옛 조건은 "시작한 지 30분 안"만 세어, 36분째 190문제를 풀던 판(#114)을 못 보고 배포가 서버를 다시 켰다 → 이제 "마지막 문제가 15분 안"인 판은 시작 시각과 상관없이 센다
+RUNS=$(sudo -u postgres psql -p 5434 -d quizweb -Atc "select count(*) from solo_runs r where r.ended_at is null and r.paused_at is null and (r.started_at > now() - interval '15 minutes' or exists (select 1 from solo_answers a where a.run_id = r.id and greatest(a.created_at, a.shown_at) > now() - interval '15 minutes'))" 2>/dev/null || echo 0)
 if [ "${ROOMS:-0}" != 0 ] || [ "${RUNS:-0}" != 0 ]; then
   say "지금 열린 방 ${ROOMS} · 진행 중인 혼자 하기 ${RUNS}"; [ "$FORCE" = --force ] || { say "멈춤 — 그래도 올리려면 --force"; exit 2; }
 fi
