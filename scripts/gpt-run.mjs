@@ -31,7 +31,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 process.chdir(ROOT);
 
 // Codex 모델 이름(2026-11-27 ~/.codex/models_cache.json 에서 확인 · 짧은 시험 호출로 확인 — ai-out/R122.txt)
-const MODELS = { astra: 'gpt-6.2-astra', sol: 'gpt-6.2-sol' };
+const MODELS = { astra: 'gpt-6.3-astra', sol: 'gpt-6.2-sol' };
 const DIR = process.env.GPT_RUN_DIR || 'tmp/gpt-run';
 const QDIR = `${DIR}/queue`;
 const LOCK = process.env.GPT_RUN_DIR ? `${DIR}/gpt-run.lock` : 'tmp/gpt-run.lock';
