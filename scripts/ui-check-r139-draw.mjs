@@ -400,7 +400,7 @@ export async function drawFlow(ctx) {
       await sleep(400);
       const pg = await H.evaluate("document.querySelectorAll('.king-mini').length");
       if (pg > 1) {
-        await H.evaluate("document.querySelector('[data-king-arrow="1"]').click()");
+        await H.evaluate("document.querySelector('[data-king-arrow=\"1\"]').click()");
         await sleep(300);
         const picked = await H.evaluate("document.querySelectorAll('.king-mini.on .king-mini-check').length === 1");
         await snap(H, `catch-final-F7-page2-${n}p-m360s`);

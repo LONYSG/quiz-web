@@ -14157,7 +14157,10 @@ button.solo-side-btn.kbd-tail:has(kbd) { --kt-pad: 8px; }
   :where(.ui-mobile) .room .result-card .draw-king-line .draw-king-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   :where(.ui-mobile) .room .result-card:has(.ranking:not(.king-two)):has(.draw-king-line) .ranking li .rank,
   :where(.ui-mobile) .room .result-card:has(.ranking:not(.king-two)) .draw-king-line .draw-king-label { flex-basis: 3rem; width: 3rem; min-width: 3rem; }
-  :where(.ui-mobile) .room .result-card .draw-king-line { gap: 5px; }
+  /* 프사 · 이름 세로선은 순위 줄과 같게(사이 8 그대로) — 모자란 폭은 이름과 그림 사이에서만 줄인다 */
+  :where(.ui-mobile) .room .result-card .draw-king-line { gap: 8px; }
+  :where(.ui-mobile) .room .result-card:has(.ranking:not(.king-two)) .draw-king-line .draw-king-pic { margin-left: -4px; }
+  :where(.ui-mobile) .room .result-card:has(.ranking:not(.king-two)) .draw-king-line .fit-text { min-width: 7rem; }
   :where(.ui-mobile) .room .result-card .draw-king-line .draw-king-pic { display: grid; grid-template-columns: auto minmax(0, auto); column-gap: 4px; row-gap: 0; align-items: center; font-size: 0.75rem; line-height: 1.15; }
   :where(.ui-mobile) .room .result-card .draw-king-line .draw-king-pic .king-thumb { grid-row: 1 / span 2; }
   :where(.ui-mobile) .room .result-card .draw-king-line .draw-king-pic .draw-king-kw,
