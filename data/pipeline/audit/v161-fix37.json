@@ -1,0 +1,3316 @@
+{
+ "done": true,
+ "note": "고침-37 50장 — V160 fix(37차 30 · 고침-36 20) · 판정자 sonnet 4 · 질문 바뀐 6장 블라인드 haiku A · 질문/힌트 바뀐 43장 B · 안 짚은 칸 글자 대조(이상 0) · 힌트 게이트 block 0 · 실 DB 겹침 0 · againCall = 두 번째 고침이 또 걸린 장의 갈래 · firstAfterEmpty = 지난 입력에 고칠 곳이 빠졌던 10장",
+ "counts": {
+  "ready": 49,
+  "ok": 42,
+  "fix": 7,
+  "need": 1,
+  "again": 10,
+  "againOk": 9,
+  "firstAfterEmpty": 10,
+  "firstAfterEmptyOk": 9
+ },
+ "cards": [
+  {
+   "firstAfterEmpty": false,
+   "againCall": null,
+   "prevAdvice": "",
+   "key": "n18225",
+   "chunk": "671",
+   "status": "ready",
+   "changed": [
+    "hint",
+    "explanation"
+   ],
+   "gptNote": "",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": true,
+     "note": "정답 낱말 없이 일화를 바로 떠올리게 함"
+    },
+    {
+     "field": "explanation",
+     "kind": "form",
+     "fixed": true,
+     "note": "깨서 세웠다는 결말이 들어감"
+    },
+    {
+     "field": "explanation",
+     "kind": "form",
+     "fixed": true,
+     "note": "누구의 책보다 앞선 어떤 이야기인지 드러남"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "일화 첫 문장에 '전해집니다'를 두고 끝에 의문을 밝혀 설 처리됨",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": false,
+   "questionChanged": false,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 2,
+   "gradeWhy": "2 — 유명한 표현이지만 질문 뜻풀이에서 콜럼버스를 떠올려야 함",
+   "worth": 3,
+   "worthKind": "상식",
+   "worthWhy": "일상에서 쓰는 표현과 일화의 진위",
+   "carried": true,
+   "blindAnswer": "콜럼버스의 달걀",
+   "blindOthers": [
+    "계란 세우기"
+   ],
+   "blindAnswerWithHint": "콜럼버스의 달걀",
+   "blindOthersWithHint": [],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": false,
+    "B": true,
+    "confA": null,
+    "confB": "high"
+   },
+   "answer": {
+    "main": "콜럼버스의 달걀",
+    "also": [
+     "콜럼버스의 계란",
+     "콜럼버스 달걀"
+    ],
+    "spelling": "wiki",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "firstAfterEmpty": false,
+   "againCall": null,
+   "prevAdvice": "",
+   "key": "n18227",
+   "chunk": "671",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": true,
+     "note": "'○○전' 현판 단서로 이름의 꼴이 잡힘"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "'절에서 … 절을'이 조금 겹치지만 뜻은 통함. 끝 글자 '전'만 드러나 새기로 보지 않음",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": true,
+   "questionChanged": false,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 2,
+   "gradeWhy": "2 — 절에서 흔히 보는 이름이나 극락전 등과 가려 쳐야 해 10초가 빠듯함",
+   "worth": 3,
+   "worthKind": "상식",
+   "worthWhy": "일상에서 보는 절 상식과 이름 뜻",
+   "carried": true,
+   "blindAnswer": "대웅전",
+   "blindOthers": [
+    "대웅보전"
+   ],
+   "blindAnswerWithHint": "대웅전",
+   "blindOthersWithHint": [
+    "대웅보전"
+   ],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": false,
+    "B": true,
+    "confA": null,
+    "confB": "high"
+   },
+   "answer": {
+    "main": "대웅전",
+    "also": [
+     "대웅보전",
+     "큰법당"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "firstAfterEmpty": false,
+   "againCall": null,
+   "prevAdvice": "",
+   "key": "n18230",
+   "chunk": "671",
+   "status": "ready",
+   "changed": [
+    "question"
+   ],
+   "gptNote": "",
+   "verdict": "fix",
+   "advice": "'마음 심' 대목을 빼고 쓰임으로 가를 것. 예: 선종에서 나온 말로, 지금은 말하지 않고도 생각이 맞은 친구끼리 '○○○○이 통했다'고 흔히 쓰는 사자성어.",
+   "fixed": false,
+   "pointed": [
+    {
+     "field": "question",
+     "kind": "open",
+     "fixed": true,
+     "note": "염화미소·염화시중은 걸러짐"
+    }
+   ],
+   "newFlaws": [
+    {
+     "field": "question",
+     "kind": "answerleak",
+     "span": "‘마음 심’ 자를 두 번 써서",
+     "why": "정답의 한자 풀이를 그대로 주어 네 글자 중 둘(○심○심)이 읽힘",
+     "right": "글자 풀이 없이 염화미소와 가르기"
+    }
+   ],
+   "unsureLines": [],
+   "note": "가르기는 됐으나 한자 풀이가 답 글자를 새김",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": false,
+   "questionChanged": true,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 1,
+   "gradeWhy": "뜻풀이만으로도 대부분 아는 흔한 사자성어이고 지금 문장은 글자까지 알려 줌",
+   "worth": 3,
+   "worthKind": "상식",
+   "worthWhy": "일상에서 쓰는 사자성어와 염화미소 유래",
+   "carried": false,
+   "blindAnswer": "이심전심",
+   "blindOthers": [
+    "염화미소"
+   ],
+   "blindAnswerWithHint": "이심전심",
+   "blindOthersWithHint": [],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": true,
+    "B": true,
+    "confA": "high",
+    "confB": "high"
+   },
+   "answer": {
+    "main": "이심전심",
+    "also": [
+     "以心傳心",
+     "以心轉心"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "firstAfterEmpty": false,
+   "againCall": null,
+   "prevAdvice": "",
+   "key": "n18242",
+   "chunk": "672",
+   "status": "ready",
+   "changed": [
+    "hint",
+    "explanation"
+   ],
+   "gptNote": "",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": true,
+     "note": "'○○○○적' 일상 표현으로 이름이 떠오름"
+    },
+    {
+     "field": "explanation",
+     "kind": "translate",
+     "fixed": true,
+     "note": "칸트의 방법과 목적이 드러남"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "힌트 예는 이중 잣대에 가깝지만 질문과 함께 보면 '이율배반적'으로 좁혀짐",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": false,
+   "questionChanged": false,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 4,
+   "gradeWhy": "4 — 정의에서 이율배반을 떠올려야 하고 모순·딜레마와 헷갈림",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "철학 개념이나 말 자체는 가끔 쓰임",
+   "carried": true,
+   "blindAnswer": "이율배반",
+   "blindOthers": [],
+   "blindAnswerWithHint": "이율배반",
+   "blindOthersWithHint": [
+    "모순"
+   ],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": false,
+    "B": true,
+    "confA": null,
+    "confB": "high"
+   },
+   "answer": {
+    "main": "이율배반",
+    "also": [
+     "二律背反",
+     "antinomy",
+     "안티노미"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "firstAfterEmpty": false,
+   "againCall": null,
+   "prevAdvice": "",
+   "key": "n18244",
+   "chunk": "672",
+   "status": "ready",
+   "changed": [
+    "question",
+    "hint"
+   ],
+   "gptNote": "",
+   "verdict": "fix",
+   "advice": "'물리적'을 '눈에 보이고 손에 잡히는 것'처럼 풀거나 고대 그리스 원자론에서 비롯했다는 단서를 넣어 물리주의와 가를 것. '물질' 낱말은 계속 쓰지 말 것.",
+   "fixed": false,
+   "pointed": [
+    {
+     "field": "question",
+     "kind": "answerleak",
+     "fixed": true,
+     "note": "'물질'이 빠짐"
+    },
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": true,
+     "note": "관념론과의 대립이 직접 단서"
+    }
+   ],
+   "newFlaws": [
+    {
+     "field": "question",
+     "kind": "unique",
+     "span": "세상 만물의 바탕은 물리적인 것이며",
+     "why": "'모든 것은 물리적'은 재료와 해설이 말하는 물리주의의 뜻풀이라 물리주의도 맞는 답이 되는데 인정 답에 없음",
+     "right": "물리주의와 갈리는 단서를 넣기"
+    }
+   ],
+   "unsureLines": [],
+   "note": "'물질'을 피하다가 물리주의 뜻풀이가 됨",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": false,
+   "questionChanged": true,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 2,
+   "gradeWhy": "관념론의 맞짝으로 널리 배운 말",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "교과 철학 개념",
+   "carried": false,
+   "blindAnswer": "유물론",
+   "blindOthers": [
+    "기계론"
+   ],
+   "blindAnswerWithHint": "유물론",
+   "blindOthersWithHint": [
+    "물질주의"
+   ],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": true,
+    "B": true,
+    "confA": "high",
+    "confB": "high"
+   },
+   "answer": {
+    "main": "유물론",
+    "also": [
+     "materialism",
+     "물질주의"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "firstAfterEmpty": false,
+   "againCall": null,
+   "prevAdvice": "",
+   "key": "n18245",
+   "chunk": "672",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "explanation",
+     "kind": "person",
+     "fixed": true,
+     "note": "'프랑스 학자' 풀이가 붙음"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "고친 곳에 흠 없음",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": false,
+   "questionChanged": false,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 3,
+   "gradeWhy": "3 — 정의에서 결정론을 떠올려야 하나 '필연적'이 단서가 됨",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "철학 교과 개념",
+   "carried": true,
+   "blindAnswer": "결정론",
+   "blindOthers": [
+    "숙명론"
+   ],
+   "blindAnswerWithHint": "결정론",
+   "blindOthersWithHint": [
+    "숙명론"
+   ],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": false,
+    "B": false,
+    "confA": null,
+    "confB": null
+   },
+   "answer": {
+    "main": "결정론",
+    "also": [
+     "determinism",
+     "라플라스 주의"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "firstAfterEmpty": false,
+   "againCall": null,
+   "prevAdvice": "",
+   "key": "n18261",
+   "chunk": "673",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "explanation",
+     "kind": "person",
+     "fixed": true,
+     "note": "'의열단 단원 김익상'"
+    },
+    {
+     "field": "explanation",
+     "kind": "person",
+     "fixed": true,
+     "note": "'역사학자 신채호'"
+    },
+    {
+     "field": "explanation",
+     "kind": "form",
+     "fixed": true,
+     "note": "「조선혁명선언」까지 이야기가 끝남"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "재료와 맞음",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": false,
+   "questionChanged": false,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 2,
+   "gradeWhy": "2 — 김원봉·의열단은 영화로 익숙해 대부분 맞히나 광복군 등과 가려야 함",
+   "worth": 3,
+   "worthKind": "상식",
+   "worthWhy": "독립운동 기본 상식",
+   "carried": true,
+   "blindAnswer": "의열단",
+   "blindOthers": [],
+   "blindAnswerWithHint": "의열단",
+   "blindOthersWithHint": [],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": false,
+    "B": false,
+    "confA": null,
+    "confB": null
+   },
+   "answer": {
+    "main": "의열단",
+    "also": [
+     "義烈團"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "firstAfterEmpty": false,
+   "againCall": null,
+   "prevAdvice": "",
+   "key": "n18266",
+   "chunk": "673",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "",
+   "verdict": "fix",
+   "advice": "'○○ 퀴즈'를 빼고 말투 이름 쪽으로 이끌 것. 예: ‘급식체’처럼 이름이 ‘○○체’인 인터넷 글 방식으로, ‘ㅇㅋ’ ‘ㄱㅅ’ 같은 글이 여기에 듭니다.",
+   "fixed": false,
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": false,
+     "note": "'○○ 퀴즈'가 '초성체'가 아니라 '초성'으로 이끎"
+    }
+   ],
+   "newFlaws": [
+    {
+     "field": "hint",
+     "kind": "answerleak",
+     "span": "‘○○ 퀴즈’라고 합니다",
+     "why": "빈칸에 '초성'이 그대로 들어가 정답 앞 두 글자를 알려 주며, '초성'은 인정 답에서 뺄 말",
+     "right": "'초성체'로 가는 단서"
+    }
+   ],
+   "unsureLines": [],
+   "note": "인정 답 '초성'은 빼야 함",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": true,
+   "questionChanged": false,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 2,
+   "gradeWhy": "2 — 초성체는 익숙하지만 '초성'·'줄임말' 사이에서 낱말을 골라야 함",
+   "worth": 2,
+   "worthKind": "상식",
+   "worthWhy": "생활 말이지만 용어 확인에 가까움",
+   "carried": true,
+   "blindAnswer": "초성체",
+   "blindOthers": [],
+   "blindAnswerWithHint": "초성체",
+   "blindOthersWithHint": [
+    "초성",
+    "자음 줄임"
+   ],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": false,
+    "B": true,
+    "confA": null,
+    "confB": "mid"
+   },
+   "answer": {
+    "main": "초성체",
+    "also": [],
+    "spelling": "wiki",
+    "note": "dictAlso [\"초성\"]"
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": [
+    "초성"
+   ]
+  },
+  {
+   "firstAfterEmpty": false,
+   "againCall": null,
+   "prevAdvice": "",
+   "key": "n18267",
+   "chunk": "673",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": true,
+     "note": "'컵 ○○' 일상 장면으로 바로 떠오름"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "바람대로 고쳐짐",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": true,
+   "questionChanged": false,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 1,
+   "gradeWhy": "1 — 한글 아래 자음 '받침'은 일상어라 다섯 중 넷 이상이 바로 침",
+   "worth": 3,
+   "worthKind": "상식",
+   "worthWhy": "한글의 바탕 상식",
+   "carried": true,
+   "blindAnswer": "받침",
+   "blindOthers": [
+    "종성"
+   ],
+   "blindAnswerWithHint": "받침",
+   "blindOthersWithHint": [
+    "종성"
+   ],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": false,
+    "B": true,
+    "confA": null,
+    "confB": "high"
+   },
+   "answer": {
+    "main": "받침",
+    "also": [
+     "종성",
+     "끝소리"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": true,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "firstAfterEmpty": false,
+   "againCall": null,
+   "prevAdvice": "",
+   "key": "n18281",
+   "chunk": "674",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": true,
+     "note": "영화 제목과 읽기 논쟁으로 책 이름이 떠오름"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "첫 글자 '자/현'이 드러나지만 한 글자뿐이라 새기로 보지 않음",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": true,
+   "questionChanged": false,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 3,
+   "gradeWhy": "3 — 학교에서 배운 책 이름이고 영화로도 알려졌으나 목민심서 등과 가려야 함",
+   "worth": 2,
+   "worthKind": "상식",
+   "worthWhy": "교과 역사서 지식과 분류 일화",
+   "carried": true,
+   "blindAnswer": "자산어보",
+   "blindOthers": [],
+   "blindAnswerWithHint": "자산어보",
+   "blindOthersWithHint": [],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": false,
+    "B": true,
+    "confA": null,
+    "confB": "high"
+   },
+   "answer": {
+    "main": "자산어보",
+    "also": [
+     "현산어보",
+     "玆山魚譜"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "firstAfterEmpty": false,
+   "againCall": null,
+   "prevAdvice": "",
+   "key": "n18282",
+   "chunk": "674",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "person",
+     "fixed": true,
+     "note": "송시열이 빠짐"
+    },
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": true,
+     "note": "제갈량의 원정으로 이름이 바로 떠오름"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "'나선'은 '나서다'의 뜻이라 나선 정벌과 무관",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": true,
+   "questionChanged": false,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 2,
+   "gradeWhy": "2 — 효종의 북벌은 사극과 교과에서 익숙하나 떠올리기가 필요",
+   "worth": 3,
+   "worthKind": "상식",
+   "worthWhy": "한국사 기본 사실",
+   "carried": true,
+   "blindAnswer": "북벌",
+   "blindOthers": [
+    "북벌운동"
+   ],
+   "blindAnswerWithHint": "북벌",
+   "blindOthersWithHint": [
+    "북벌 운동"
+   ],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": false,
+    "B": true,
+    "confA": null,
+    "confB": "high"
+   },
+   "answer": {
+    "main": "북벌",
+    "also": [
+     "북벌론",
+     "북벌 정책",
+     "북벌 계획"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "firstAfterEmpty": false,
+   "againCall": null,
+   "prevAdvice": "",
+   "key": "n18283",
+   "chunk": "674",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "answerleak",
+     "fixed": true,
+     "note": "'실리'가 빠짐"
+    },
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": true,
+     "note": "'○○국' 새 단서"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "'중립'이 꽤 쉽게 나오지만 빈칸 단서라 둠",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": true,
+   "questionChanged": false,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 2,
+   "gradeWhy": "2 — 광해군하면 중립 외교가 대부분 바로 나오나 용어를 한 번 생각해야 함",
+   "worth": 3,
+   "worthKind": "상식",
+   "worthWhy": "한국사 기본이며 지금도 비유로 씀",
+   "carried": true,
+   "blindAnswer": "중립외교",
+   "blindOthers": [
+    "중립 외교"
+   ],
+   "blindAnswerWithHint": "중립외교",
+   "blindOthersWithHint": [
+    "기미외교"
+   ],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": false,
+    "B": true,
+    "confA": null,
+    "confB": "high"
+   },
+   "answer": {
+    "main": "중립 외교",
+    "also": [
+     "중립외교",
+     "중립 정책",
+     "실리 외교",
+     "광해군의 중립 외교"
+    ],
+    "spelling": "wiki",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "firstAfterEmpty": false,
+   "againCall": null,
+   "prevAdvice": "",
+   "key": "n18284",
+   "chunk": "674",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": true,
+     "note": "호에서 온 이름이라는 직접 단서"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "'추사' 글자 없이 고쳐짐",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": true,
+   "questionChanged": false,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 1,
+   "gradeWhy": "1 — 김정희 글씨는 추사체로 굳은 짝이라 다섯 중 넷이 바로 침",
+   "worth": 3,
+   "worthKind": "상식",
+   "worthWhy": "한국 문화 일반 상식",
+   "carried": true,
+   "blindAnswer": "추사체",
+   "blindOthers": [
+    "추사 글씨"
+   ],
+   "blindAnswerWithHint": "추사체",
+   "blindOthersWithHint": [],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": false,
+    "B": true,
+    "confA": null,
+    "confB": "high"
+   },
+   "answer": {
+    "main": "추사체",
+    "also": [
+     "秋史體"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "firstAfterEmpty": false,
+   "againCall": null,
+   "prevAdvice": "",
+   "key": "n18286",
+   "chunk": "674",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "",
+   "verdict": "fix",
+   "advice": "'정약용이 긴 유배 생활을 시작하게 된 사건입니다'처럼 이 사건 하나를 가리키는 장면으로 바꾼다. 답의 글자나 간지 풀이는 넣지 않는다.",
+   "fixed": false,
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": false,
+     "note": "간지 작명 규칙만 알려 줘 신해·기해·병인 같은 다른 박해와 갈리지 않음"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "간지 힌트는 천주교 박해 전부에 해당해 답을 못 좁힘",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": true,
+   "questionChanged": false,
+   "hintGate": [],
+   "hintClass": "라",
+   "grade": 3,
+   "gradeWhy": "3 — 신유·기해·병인박해 가운데 연도로 가려야 함",
+   "worth": 2,
+   "worthKind": "고유명사",
+   "worthWhy": "교과 사건 이름 확인",
+   "carried": true,
+   "blindAnswer": "신유박해",
+   "blindOthers": [
+    "신유사옥"
+   ],
+   "blindAnswerWithHint": "신유박해",
+   "blindOthersWithHint": [
+    "신유사옥"
+   ],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": false,
+    "B": true,
+    "confA": null,
+    "confB": "high"
+   },
+   "answer": {
+    "main": "신유박해",
+    "also": [
+     "신유사옥",
+     "辛酉迫害"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "firstAfterEmpty": false,
+   "againCall": null,
+   "prevAdvice": "",
+   "key": "n18287",
+   "chunk": "674",
+   "status": "ready",
+   "changed": [
+    "question",
+    "hint"
+   ],
+   "gptNote": "",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "question",
+     "kind": "answerleak",
+     "fixed": true,
+     "note": "'이를 닦는 일'이 빠짐"
+    },
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": true,
+     "note": "'○○컵'으로 낱말을 직접 떠올림"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "질문·힌트 모두 고쳐짐",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": false,
+   "questionChanged": true,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 1,
+   "gradeWhy": "칫솔과 치약으로 입안을 깨끗이 하는 일이라 힌트 없이 바로 나옴",
+   "worth": 3,
+   "worthKind": "유래",
+   "worthWhy": "일상어의 뜻밖의 유래",
+   "carried": false,
+   "blindAnswer": "양치질",
+   "blindOthers": [
+    "칫솔질"
+   ],
+   "blindAnswerWithHint": "양치질",
+   "blindOthersWithHint": [],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": true,
+    "B": true,
+    "confA": "high",
+    "confB": "high"
+   },
+   "answer": {
+    "main": "양치질",
+    "also": [
+     "양치",
+     "이 닦기"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "firstAfterEmpty": false,
+   "againCall": null,
+   "prevAdvice": "",
+   "key": "n18289",
+   "chunk": "674",
+   "status": "ready",
+   "changed": [
+    "question"
+   ],
+   "gptNote": "",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "question",
+     "kind": "answerleak",
+     "fixed": true,
+     "note": "'타바코' 삭제"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "힌트의 '금연'은 매우 직접적이지만 안 바뀐 글이고 쉬운 문항이라 둠",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": false,
+   "questionChanged": true,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 2,
+   "gradeWhy": "'타바코' 단서가 빠져 빵 등과 잠깐 헷갈릴 수 있으나 대부분 힌트 전에 맞힘",
+   "worth": 3,
+   "worthKind": "유래",
+   "worthWhy": "생활어 담배의 말 유래",
+   "carried": false,
+   "blindAnswer": "담배",
+   "blindOthers": [],
+   "blindAnswerWithHint": "담배",
+   "blindOthersWithHint": [],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": true,
+    "B": true,
+    "confA": "high",
+    "confB": "high"
+   },
+   "answer": {
+    "main": "담배",
+    "also": [
+     "tobacco"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "firstAfterEmpty": false,
+   "againCall": null,
+   "prevAdvice": "",
+   "key": "n18290",
+   "chunk": "674",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "explanation",
+     "kind": "form",
+     "fixed": true,
+     "note": "'한참'이 주인공이 되고 긴 시간 뜻으로 끝맺음"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "해설이 질문 내용과 많이 겹치지만 흐름은 맞음",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": false,
+   "questionChanged": false,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 3,
+   "gradeWhy": "3 — 역참 유래는 낯설고 '꽤 긴 시간'에서 한참을 골라야 하나 힌트가 도움",
+   "worth": 3,
+   "worthKind": "유래",
+   "worthWhy": "일상어의 유래가 남음",
+   "carried": true,
+   "blindAnswer": "한참",
+   "blindOthers": [],
+   "blindAnswerWithHint": "한참",
+   "blindOthersWithHint": [
+    "한나절"
+   ],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": false,
+    "B": false,
+    "confA": null,
+    "confB": null
+   },
+   "answer": {
+    "main": "한참",
+    "also": [],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "firstAfterEmpty": false,
+   "againCall": null,
+   "prevAdvice": "",
+   "key": "n18304",
+   "chunk": "675",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": true,
+     "note": "어떤 새의 몫인지로 이름을 떠올림"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "답 낱말 없이 까치를 돌려 말함. 직접적이지만 쉬운 문항이라 무방",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": true,
+   "questionChanged": false,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 1,
+   "gradeWhy": "1 — 새들 몫의 감 '까치밥'은 널리 알려져 다섯 중 넷이 '새가 먹게 남긴 감'에서 바로 떠올림",
+   "worth": 3,
+   "worthKind": "상식",
+   "worthWhy": "생활 풍습 상식",
+   "carried": true,
+   "blindAnswer": "까치밥",
+   "blindOthers": [],
+   "blindAnswerWithHint": "까치밥",
+   "blindOthersWithHint": [],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": false,
+    "B": true,
+    "confA": null,
+    "confB": "high"
+   },
+   "answer": {
+    "main": "까치밥",
+    "also": [],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "firstAfterEmpty": false,
+   "againCall": null,
+   "prevAdvice": "",
+   "key": "n18305",
+   "chunk": "675",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": true,
+     "note": "'○○물에 머리 감기'로 바로 떠올림"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "익숙한 표현 빈칸",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": true,
+   "questionChanged": false,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 1,
+   "gradeWhy": "1 — 단오 머리 감기는 창포로 굳은 짝이라 다섯 중 넷이 바로 침",
+   "worth": 3,
+   "worthKind": "상식",
+   "worthWhy": "명절 풍습 일반 상식",
+   "carried": true,
+   "blindAnswer": "창포",
+   "blindOthers": [],
+   "blindAnswerWithHint": "창포",
+   "blindOthersWithHint": [
+    "菖蒲"
+   ],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": false,
+    "B": true,
+    "confA": null,
+    "confB": "high"
+   },
+   "answer": {
+    "main": "창포",
+    "also": [],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "firstAfterEmpty": false,
+   "againCall": null,
+   "prevAdvice": "",
+   "key": "n18308",
+   "chunk": "675",
+   "status": "ready",
+   "changed": [
+    "hint",
+    "explanation"
+   ],
+   "gptNote": "",
+   "verdict": "fix",
+   "advice": "'비무기' 이름을 빼고 '자신과 같은 원한을 품고 망명해 온 이를'처럼 다시 세운다. 재료에 없는 인물 풀이는 지어내지 않는다.",
+   "fixed": false,
+   "pointed": [
+    {
+     "field": "explanation",
+     "kind": "person",
+     "fixed": true,
+     "note": "오자서 풀이 추가, 백비 이름은 뺌"
+    },
+    {
+     "field": "explanation",
+     "kind": "form",
+     "fixed": true,
+     "note": "'자신처럼 비무기 때문에'로 뜻이 맞음"
+    },
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": true,
+     "note": "'○○○○의 정' 관용 표현으로 떠올림"
+    }
+   ],
+   "newFlaws": [
+    {
+     "field": "explanation",
+     "kind": "person",
+     "span": "자신처럼 비무기 때문에",
+     "why": "'비무기'가 누구인지 풀이 없이 남아 사람 이름인지도 알기 어렵다",
+     "right": "자신과 같은 원한을 품고 망명해 온 이를 딱하게 여겨"
+    }
+   ],
+   "unsureLines": [],
+   "note": "해설에 풀이 없는 이름 '비무기'만 남음",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": false,
+   "questionChanged": false,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 2,
+   "gradeWhy": "2 — 뜻이 널리 알려졌으나 사자성어를 떠올려 정확히 쳐야 함",
+   "worth": 3,
+   "worthKind": "상식",
+   "worthWhy": "일상 사자성어와 유래의 반전",
+   "carried": true,
+   "blindAnswer": "동병상련",
+   "blindOthers": [],
+   "blindAnswerWithHint": "동병상련",
+   "blindOthersWithHint": [],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": false,
+    "B": true,
+    "confA": null,
+    "confB": "high"
+   },
+   "answer": {
+    "main": "동병상련",
+    "also": [
+     "同病相憐"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "firstAfterEmpty": false,
+   "againCall": null,
+   "prevAdvice": "",
+   "key": "n18324",
+   "chunk": "676",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": true,
+     "note": "'위니아 ○○'로 상표를 직접 떠올림"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "상표 단서가 직접적",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": true,
+   "questionChanged": false,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 1,
+   "gradeWhy": "1 — 김치냉장고 대명사 딤채는 유명해 다섯 중 넷이 바로 침",
+   "worth": 2,
+   "worthKind": "고유명사",
+   "worthWhy": "상표 이름 확인, 말 유래가 약간 남음",
+   "carried": true,
+   "blindAnswer": "딤채",
+   "blindOthers": [],
+   "blindAnswerWithHint": "딤채",
+   "blindOthersWithHint": [],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": false,
+    "B": true,
+    "confA": null,
+    "confB": "high"
+   },
+   "answer": {
+    "main": "딤채",
+    "also": [],
+    "spelling": "none",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "firstAfterEmpty": false,
+   "againCall": null,
+   "prevAdvice": "",
+   "key": "n18325",
+   "chunk": "676",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": true,
+     "note": "다방 주문 말투 빈칸으로 떠올림"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "빈칸에 흔히 넣는 '프림'도 인정 답이라 무방",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": true,
+   "questionChanged": false,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 2,
+   "gradeWhy": "2 — '프림'은 익숙하나 상표 프리마를 한 번 떠올려야 함",
+   "worth": 2,
+   "worthKind": "고유명사",
+   "worthWhy": "상표 이름 확인",
+   "carried": true,
+   "blindAnswer": "프리마",
+   "blindOthers": [],
+   "blindAnswerWithHint": "프리마",
+   "blindOthersWithHint": [
+    "프림"
+   ],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": false,
+    "B": true,
+    "confA": null,
+    "confB": "high"
+   },
+   "answer": {
+    "main": "프리마",
+    "also": [
+     "프림",
+     "Frima"
+    ],
+    "spelling": "wiki",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "firstAfterEmpty": false,
+   "againCall": null,
+   "prevAdvice": "",
+   "key": "n18328",
+   "chunk": "676",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "explanation",
+     "kind": "person",
+     "fixed": true,
+     "note": "'중국 송나라 문인' 풀이 추가"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "재료와 맞음",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": false,
+   "questionChanged": false,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 2,
+   "gradeWhy": "2 — 홍일점은 익숙하나 뜻에서 낱말을 한 번 떠올려야 함",
+   "worth": 3,
+   "worthKind": "유래",
+   "worthWhy": "일상어의 유래가 남음",
+   "carried": true,
+   "blindAnswer": "홍일점",
+   "blindOthers": [],
+   "blindAnswerWithHint": "홍일점",
+   "blindOthersWithHint": [],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": false,
+    "B": false,
+    "confA": null,
+    "confB": null
+   },
+   "answer": {
+    "main": "홍일점",
+    "also": [
+     "紅一點"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "firstAfterEmpty": false,
+   "againCall": null,
+   "prevAdvice": "",
+   "key": "n18341",
+   "chunk": "677",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "explanation",
+     "kind": "person",
+     "fixed": true,
+     "note": "'프랑스 요리사' 풀이 추가"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "재료와 맞음",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": false,
+   "questionChanged": false,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 2,
+   "gradeWhy": "2 — 병조림은 쉬운 말이나 통조림과 한 번 가려야 함",
+   "worth": 3,
+   "worthKind": "유래",
+   "worthWhy": "보존식의 탄생 까닭이 남음",
+   "carried": true,
+   "blindAnswer": "병조림",
+   "blindOthers": [
+    "레토르트"
+   ],
+   "blindAnswerWithHint": "병조림",
+   "blindOthersWithHint": [
+    "통조림"
+   ],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": false,
+    "B": false,
+    "confA": null,
+    "confB": null
+   },
+   "answer": {
+    "main": "병조림",
+    "also": [],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "firstAfterEmpty": false,
+   "againCall": null,
+   "prevAdvice": "",
+   "key": "n18343",
+   "chunk": "677",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": true,
+     "note": "냄비 바닥에 자석 대 보는 일상 장면"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "사실에 맞고 답을 직접 떠올림",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": true,
+   "questionChanged": false,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 1,
+   "gradeWhy": "1 — 불꽃 없는 전기레인지는 인덕션, 생활 가전이라 다섯 중 넷이 바로 침",
+   "worth": 3,
+   "worthKind": "쓸모",
+   "worthWhy": "냄비 재질까지 생활에 쓸모 있음",
+   "carried": true,
+   "blindAnswer": "인덕션",
+   "blindOthers": [],
+   "blindAnswerWithHint": "인덕션",
+   "blindOthersWithHint": [],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": false,
+    "B": true,
+    "confA": null,
+    "confB": "high"
+   },
+   "answer": {
+    "main": "인덕션",
+    "also": [
+     "인덕션 레인지",
+     "induction"
+    ],
+    "spelling": "wiki",
+    "note": "dictAlso [\"유도가열\"]"
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": [
+    "유도가열"
+   ]
+  },
+  {
+   "firstAfterEmpty": false,
+   "againCall": null,
+   "prevAdvice": "",
+   "key": "n18346",
+   "chunk": "677",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": true,
+     "note": "고조선 연도 빈칸으로 떠올림"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "기원전 2333년 표기는 통용 사실",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": true,
+   "questionChanged": false,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 1,
+   "gradeWhy": "1 — 예수 탄생 전 연도 앞의 '기원전'은 늘 쓰는 말이라 다섯 중 넷이 바로 침",
+   "worth": 3,
+   "worthKind": "상식",
+   "worthWhy": "연도 표기의 바탕 상식",
+   "carried": true,
+   "blindAnswer": "기원전",
+   "blindOthers": [
+    "서기전"
+   ],
+   "blindAnswerWithHint": "기원전",
+   "blindOthersWithHint": [
+    "서기전"
+   ],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": false,
+    "B": true,
+    "confA": null,
+    "confB": "high"
+   },
+   "answer": {
+    "main": "기원전",
+    "also": [
+     "BC",
+     "B.C.",
+     "기원 전"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "firstAfterEmpty": false,
+   "againCall": null,
+   "prevAdvice": "",
+   "key": "n18366",
+   "chunk": "678",
+   "status": "ready",
+   "changed": [
+    "question",
+    "hint",
+    "explanation"
+   ],
+   "gptNote": "",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": true,
+     "note": "'○○○ 확장'이라는 일상 표현으로 바뀜"
+    },
+    {
+     "field": "explanation",
+     "kind": "repeat",
+     "fixed": true,
+     "note": "둘째 문장이 호주 옛 건물 사실로 바뀜"
+    },
+    {
+     "field": "question",
+     "kind": "open",
+     "fixed": true,
+     "note": "1층 테라스와 가르는 말이 들어감"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "해설의 호주 대목은 story2 quote 범위 안",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": false,
+   "questionChanged": true,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 3,
+   "gradeWhy": "테라스·발코니와 헷갈려 힌트를 보고 맞히는 사람이 적지 않음",
+   "worth": 3,
+   "worthKind": "상식",
+   "worthWhy": "생활에서 자주 헷갈리는 공간 구분",
+   "carried": false,
+   "blindAnswer": "발코니",
+   "blindOthers": [
+    "베란다",
+    "테라스"
+   ],
+   "blindAnswerWithHint": "루프탑",
+   "blindOthersWithHint": [
+    "루프 테라스",
+    "베란다"
+   ],
+   "blindClass": "other",
+   "blindClassWithHint": "other",
+   "blindNew": {
+    "A": true,
+    "B": true,
+    "confA": "mid",
+    "confB": "low"
+   },
+   "answer": {
+    "main": "베란다",
+    "also": [
+     "veranda",
+     "verandah"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "firstAfterEmpty": false,
+   "againCall": null,
+   "prevAdvice": "",
+   "key": "n18367",
+   "chunk": "678",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": true,
+     "note": "쇼핑몰 행사 안내라는 일상 장면으로 바뀜"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "단서 힘이 아주 세지는 않지만 이름이 실제로 쓰이는 장면이라 통과",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": true,
+   "questionChanged": false,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 3,
+   "gradeWhy": "3 — 건축 용어라 아파트·건물 이름으로 들었어도 정의에서 떠올리기 어려움",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "건축 용어이나 로마 유래가 조금 남음",
+   "carried": true,
+   "blindAnswer": "아트리움",
+   "blindOthers": [],
+   "blindAnswerWithHint": "아트리움",
+   "blindOthersWithHint": [
+    "로비"
+   ],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": false,
+    "B": true,
+    "confA": null,
+    "confB": "high"
+   },
+   "answer": {
+    "main": "아트리움",
+    "also": [
+     "atrium"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "firstAfterEmpty": false,
+   "againCall": null,
+   "prevAdvice": "",
+   "key": "n18368",
+   "chunk": "678",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": true,
+     "note": "'미디어 ○○○'로 바뀜"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "아는 말에서 바로 떠오르는 단서",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": true,
+   "questionChanged": false,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 3,
+   "gradeWhy": "3 — 건축·디자인 말이라 들어 본 사람은 떠올리나 모두 쓰는 말은 아님",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "교양 건축 용어와 어원",
+   "carried": true,
+   "blindAnswer": "파사드",
+   "blindOthers": [],
+   "blindAnswerWithHint": "파사드",
+   "blindOthersWithHint": [
+    "정면"
+   ],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": false,
+    "B": true,
+    "confA": null,
+    "confB": "high"
+   },
+   "answer": {
+    "main": "파사드",
+    "also": [
+     "facade",
+     "façade"
+    ],
+    "spelling": "wiki",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "firstAfterEmpty": false,
+   "againCall": null,
+   "prevAdvice": "",
+   "key": "n18369",
+   "chunk": "678",
+   "status": "ready",
+   "changed": [
+    "question",
+    "also",
+    "hint"
+   ],
+   "gptNote": "",
+   "verdict": "fix",
+   "advice": "생김새를 다시 말하지 말고 이 낱말을 실제로 들어 본 장면을 주세요. 예: 2019년 파리 노트르담 대성당 화재 때 무너지는 장면이 전 세계에 전해진 부분입니다.",
+   "fixed": false,
+   "pointed": [
+    {
+     "field": "question",
+     "kind": "answerleak",
+     "fixed": true,
+     "note": "'종탑'·'뾰족'이 빠지고 인정 답에 뾰족탑이 들어감"
+    },
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": false,
+     "note": "교회를 성으로 바꿔 '지붕 위에 가늘게 솟은'을 되풀이함"
+    }
+   ],
+   "newFlaws": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "span": "지붕 위로 바늘처럼 솟아 보이는 부분",
+     "why": "질문의 '지붕 위에 가늘고 높이 솟은 구조물'과 같은 말이라 이름 쪽 단서가 없음",
+     "right": "2019년 파리 노트르담 대성당 화재 때 불길에 휩싸여 무너지는 장면이 전 세계에 전해진 부분입니다."
+    }
+   ],
+   "unsureLines": [],
+   "note": "질문 고침은 됐고 힌트만 남음",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": false,
+   "questionChanged": true,
+   "hintGate": [],
+   "hintClass": "나",
+   "grade": 1,
+   "gradeWhy": "질문만으로 첨탑이나 뾰족탑이 바로 떠오름",
+   "worth": 2,
+   "worthKind": "상식",
+   "worthWhy": "뻔한 낱말 확인에 가깝고 남는 것이 적음",
+   "carried": false,
+   "blindAnswer": "첨탑",
+   "blindOthers": [
+    "피너클"
+   ],
+   "blindAnswerWithHint": "첨탑",
+   "blindOthersWithHint": [
+    "뾰족탑"
+   ],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": true,
+    "B": true,
+    "confA": "high",
+    "confB": "high"
+   },
+   "answer": {
+    "main": "첨탑",
+    "also": [
+     "스파이어",
+     "spire",
+     "뾰족탑"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "again": true,
+   "firstAfterEmpty": false,
+   "againCall": null,
+   "prevAdvice": "'화산에서 흘러내린 뜨거운 흐름'처럼 겉과 속의 주인을 밝혀 다시 쓰되 '용암'과 그 풀이말은 넣지 않는다.",
+   "key": "n18043",
+   "chunk": "662",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "form",
+     "fixed": true,
+     "note": "'화산에서 흘러내린 물질의' 겉과 속으로 주인이 분명해짐"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "'용암' 낱말 없이 생기는 과정이 바로 읽힘",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": true,
+   "questionChanged": false,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 2,
+   "gradeWhy": "2 — 제주·만장굴이면 용암동굴이 떠오름",
+   "worth": 2,
+   "worthKind": "상식",
+   "worthWhy": "교과 지리 수준의 확인",
+   "carried": true,
+   "blindAnswer": "용암동굴",
+   "blindOthers": [],
+   "blindAnswerWithHint": "용암동굴",
+   "blindOthersWithHint": [],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": false,
+    "B": true,
+    "confA": null,
+    "confB": "high"
+   },
+   "answer": {
+    "main": "용암동굴",
+    "also": [
+     "용암 동굴",
+     "lava tube",
+     "lava cave"
+    ],
+    "spelling": "wiki",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "again": true,
+   "firstAfterEmpty": false,
+   "againCall": null,
+   "prevAdvice": "'독가스 사고'를 '독가스 피해'로 바꾸고, 백혈구 감소를 특정 사고에 묶지 않은 채 1942년 투약으로 잇는다.",
+   "key": "n18104",
+   "chunk": "665",
+   "status": "ready",
+   "changed": [
+    "explanation"
+   ],
+   "gptNote": "",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "explanation",
+     "kind": "outside",
+     "fixed": true,
+     "note": "'사고'가 빠지고 관찰 뒤 1942년 투약 순서로 읽힘"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "'실마리 중 하나'였다면 더 정확하나 뜻은 통함",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": false,
+   "questionChanged": false,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 1,
+   "gradeWhy": "악성 종양 치료약이라면 누구나 바로 항암제를 말함",
+   "worth": 2,
+   "worthKind": "상식",
+   "worthWhy": "너무 뻔한 확인이지만 부작용 까닭이 남음",
+   "carried": true,
+   "blindAnswer": "항암제",
+   "blindOthers": [],
+   "blindAnswerWithHint": "항암제",
+   "blindOthersWithHint": [
+    "항종양제"
+   ],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": false,
+    "B": false,
+    "confA": null,
+    "confB": null
+   },
+   "answer": {
+    "main": "항암제",
+    "also": [],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "again": true,
+   "firstAfterEmpty": false,
+   "againCall": null,
+   "prevAdvice": "힌트는 기계로 애써 데우기보다 있는 열을 가만히 지키는 성격에서 이름이 왔다는 쪽으로, '수동'이나 '패시브' 낱말 없이 쓴다. 보온병 비유를 남긴다면 해설의 같은 문장을 바꾼다.",
+   "key": "n18124",
+   "chunk": "666",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "repeat",
+     "fixed": true,
+     "note": "보온병 비유가 빠지고 '액티브' 짝말 단서로 바뀜"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "짝말에서 이름이 떠오르며 정답 글자는 새지 않음",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": true,
+   "questionChanged": false,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 3,
+   "gradeWhy": "3 — 단열 주택 유형 이름을 아는 사람이 갈림",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "환경 기술 개념으로 원리가 남음",
+   "carried": true,
+   "blindAnswer": "패시브 하우스",
+   "blindOthers": [
+    "제로에너지 하우스"
+   ],
+   "blindAnswerWithHint": "패시브하우스",
+   "blindOthersWithHint": [
+    "제로에너지주택"
+   ],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": false,
+    "B": true,
+    "confA": null,
+    "confB": "high"
+   },
+   "answer": {
+    "main": "패시브 하우스",
+    "also": [
+     "패시브하우스",
+     "passive house",
+     "Passivhaus"
+    ],
+    "spelling": "wiki",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "again": true,
+   "firstAfterEmpty": false,
+   "againCall": null,
+   "prevAdvice": "누구나 겪어 본 장면(끼니를 거르면 손이 떨리고 식은땀이 나 사탕을 찾음)으로 힌트를 바꾸세요. '당'이 들어간 말('당 떨어졌다' 등)은 쓰지 않습니다.",
+   "key": "n18148",
+   "chunk": "667",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": true,
+     "note": "끼니·손 떨림·식은땀·사탕 장면으로 바뀜"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "일상 장면이라 바로 떠오름",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": true,
+   "questionChanged": false,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 2,
+   "gradeWhy": "인슐린과 주스 단서로 대부분 힌트 전에 떠올림",
+   "worth": 3,
+   "worthKind": "상식",
+   "worthWhy": "응급 상황에 쓸모 있는 건강 상식",
+   "carried": true,
+   "blindAnswer": "저혈당 쇼크",
+   "blindOthers": [
+    "저혈당"
+   ],
+   "blindAnswerWithHint": "저혈당 쇼크",
+   "blindOthersWithHint": [
+    "저혈당증"
+   ],
+   "blindClass": "other",
+   "blindClassWithHint": "other",
+   "blindNew": {
+    "A": false,
+    "B": true,
+    "confA": null,
+    "confB": "mid"
+   },
+   "answer": {
+    "main": "저혈당",
+    "also": [
+     "저혈당증"
+    ],
+    "spelling": "wiki",
+    "note": "dictAlso [\"저혈당증\"]"
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "again": false,
+   "firstAfterEmpty": true,
+   "againCall": null,
+   "prevAdvice": "질문 내용을 다시 말하지 말고 이름 쪽 단서를 주세요. 예: '국회의원의 방패로 흔히 불체포 권리와 짝지어 함께 거론됩니다.' ('면책·특권' 낱말은 쓰지 않음)",
+   "key": "n18183",
+   "chunk": "669",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": true,
+     "note": "불체포 권리와 짝지어 떠올리게 함"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "정답 낱말 없이 짝 제도로 좁힘",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": true,
+   "questionChanged": false,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 2,
+   "gradeWhy": "2 — 뉴스에서 자주 듣는 국회의원 특권",
+   "worth": 3,
+   "worthKind": "상식",
+   "worthWhy": "헌법 상식의 바탕",
+   "carried": true,
+   "blindAnswer": "면책특권",
+   "blindOthers": [],
+   "blindAnswerWithHint": "면책특권",
+   "blindOthersWithHint": [],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": false,
+    "B": true,
+    "confA": null,
+    "confB": "high"
+   },
+   "answer": {
+    "main": "면책특권",
+    "also": [],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "again": false,
+   "firstAfterEmpty": true,
+   "againCall": null,
+   "prevAdvice": "질문의 '귀족 자제·여행'을 되풀이하지 말고 이름이 영어 두 낱말이라는 점과 요즘의 비슷한 장면(몇 나라를 차례로 도는 긴 유럽 일주의 원조)처럼 이름 쪽으로 당기는 단서를 주세요. '그랜드·투어'와 그 번역어는 쓰지 않습니다.",
+   "key": "n18190",
+   "chunk": "669",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": true,
+     "note": "유럽 일주의 원조 · 영어 두 낱말이라는 이름 쪽 단서가 들어감"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "앞부분은 질문과 겹치지만 '일주'와 '영어 두 낱말'로 이름 모양이 좁혀짐",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": true,
+   "questionChanged": false,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 4,
+   "gradeWhy": "4 — 그랜드 투어는 아는 사람만 알고 질문 꼴로 떠올리기 어려움",
+   "worth": 2,
+   "worthKind": "개념",
+   "worthWhy": "역사 교양, 현대어의 뿌리",
+   "carried": true,
+   "blindAnswer": "그랜드 투어",
+   "blindOthers": [],
+   "blindAnswerWithHint": "그랜드 투어",
+   "blindOthersWithHint": [
+    "그랜드투어"
+   ],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": false,
+    "B": true,
+    "confA": null,
+    "confB": "high"
+   },
+   "answer": {
+    "main": "그랜드 투어",
+    "also": [
+     "그랜드투어",
+     "Grand Tour"
+    ],
+    "spelling": "wiki",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "again": false,
+   "firstAfterEmpty": true,
+   "againCall": null,
+   "prevAdvice": "아는 말에서 이어지게 해 주세요. 예: '집을 갖고도 빚에 쪼들리는 사람을 이르는 하우스 ○○와 돌림자가 같은 영어 이름입니다.' ('워킹·푸어·빈곤' 낱말은 쓰지 않음)",
+   "key": "n18205",
+   "chunk": "670",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": true,
+     "note": "'하우스 ○○'에서 이어지게 바뀜"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "아는 말에서 바로 이어짐",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": true,
+   "questionChanged": false,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 3,
+   "gradeWhy": "3 — 워킹 푸어는 들어 봤지만 정의만 보고 떠올리기에 '근로 빈곤층'과 섞임",
+   "worth": 3,
+   "worthKind": "상식",
+   "worthWhy": "사회 뉴스에서 쓰는 말",
+   "carried": true,
+   "blindAnswer": "워킹 푸어",
+   "blindOthers": [],
+   "blindAnswerWithHint": "워킹 푸어",
+   "blindOthersWithHint": [
+    "워킹푸어"
+   ],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": false,
+    "B": true,
+    "confA": null,
+    "confB": "high"
+   },
+   "answer": {
+    "main": "워킹 푸어",
+    "also": [
+     "노동 빈곤층",
+     "근로 빈곤층",
+     "working poor"
+    ],
+    "spelling": "wiki",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "again": true,
+   "firstAfterEmpty": false,
+   "againCall": null,
+   "prevAdvice": "'크리스마스 공연에서 흰 장갑을 낀 연주자들이 한 줄로 서서 번갈아 울리는 모습으로 익숙합니다'처럼 질문에 없는 장면으로. '손'과 '종'을 영어로 풀어 주지는 말 것.",
+   "key": "n16910",
+   "chunk": "605",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": true,
+     "note": "질문에 없는 성탄절 음악회 장면으로 바뀜"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "흰 장갑·탁자·캐럴 장면이 핸드벨을 바로 가리킴",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": true,
+   "questionChanged": false,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 2,
+   "gradeWhy": "2 — 작은 종을 흔드는 악기 · 이름을 한 번 떠올려야 함",
+   "worth": 2,
+   "worthKind": "상식",
+   "worthWhy": "이름 확인이지만 연습 도구 유래가 있음",
+   "carried": true,
+   "blindAnswer": "핸드벨",
+   "blindOthers": [
+    "편종"
+   ],
+   "blindAnswerWithHint": "핸드벨",
+   "blindOthersWithHint": [
+    "핸드벨 합주"
+   ],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": false,
+    "B": true,
+    "confA": null,
+    "confB": "mid"
+   },
+   "answer": {
+    "main": "핸드벨",
+    "also": [
+     "handbell",
+     "핸드 벨"
+    ],
+    "spelling": "wiki",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "again": true,
+   "firstAfterEmpty": false,
+   "againCall": null,
+   "prevAdvice": "'이 채소의 씨앗은 겨자를 만드는 데 쓰여, 잎에서도 코끝이 찡한 맛이 납니다'처럼 채소 자체를 짚을 것. 모자 '갓' 같은 말장난은 쓰지 말 것.",
+   "key": "n17045",
+   "chunk": "612",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": true,
+     "note": "같은 이름의 쓰개로 채소를 짚어 줌"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "단서가 꽤 세지만 정답 글자를 적지 않고 한 번 생각해야 해 통과",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": true,
+   "questionChanged": false,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 1,
+   "gradeWhy": "1 — 여수 돌산 하면 갓김치",
+   "worth": 2,
+   "worthKind": "상식",
+   "worthWhy": "향토 음식 상식 · 해설은 보통",
+   "carried": true,
+   "blindAnswer": "돌산갓김치",
+   "blindOthers": [
+    "돌산갓김치"
+   ],
+   "blindAnswerWithHint": "돌산갓김치",
+   "blindOthersWithHint": [
+    "갓김치"
+   ],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": false,
+    "B": true,
+    "confA": null,
+    "confB": "high"
+   },
+   "answer": {
+    "main": "갓김치",
+    "also": [
+     "돌산갓김치",
+     "여수 돌산 갓김치"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "again": true,
+   "firstAfterEmpty": false,
+   "againCall": null,
+   "prevAdvice": "'1988년 서울 올림픽 개막식에서 한 소년이 잔디밭을 가로지르며 굴린 것입니다'처럼 대표 장면으로. '굴렁쇠 소년'이라는 말은 쓰지 말 것.",
+   "key": "n17088",
+   "chunk": "614",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": true,
+     "note": "대용 재료 곁다리를 서울 올림픽 개회식의 대표 장면으로 바꿈"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "누구나 아는 굴렁쇠 장면이라 답이 바로 떠오름",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": true,
+   "questionChanged": false,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 2,
+   "gradeWhy": "2 — 고리를 채로 미는 놀이 · 이름을 한 번 떠올림",
+   "worth": 2,
+   "worthKind": "상식",
+   "worthWhy": "전통 놀잇감 이름",
+   "carried": true,
+   "blindAnswer": "굴렁쇠",
+   "blindOthers": [],
+   "blindAnswerWithHint": "굴렁쇠",
+   "blindOthersWithHint": [],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": false,
+    "B": true,
+    "confA": null,
+    "confB": "high"
+   },
+   "answer": {
+    "main": "굴렁쇠",
+    "also": [
+     "굴렁쇠 굴리기"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "again": true,
+   "firstAfterEmpty": false,
+   "againCall": {
+    "what": "고친 힌트가 이름의 한자 풀이를 읽어 줌",
+    "call": "once",
+    "why": "흠이 분명하고 이름 풀이만 빼면 고칠 문장이 뚜렷함"
+   },
+   "prevAdvice": "'조선 후기 산속 포수들이 호랑이를 잡을 때에도 들었던 무기입니다'처럼 질문에 없는 쓰임으로. '새' 뜻풀이와 '총' 글자는 빼기.",
+   "key": "n17104",
+   "chunk": "615",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "",
+   "verdict": "fix",
+   "advice": "새와 이름의 유래는 힌트에서 빼 주세요(해설에 이미 있음). 예: '임진왜란 때 조선군의 활과 맞선 두 글자 이름의 총으로, 일본에서는 철포라고도 불렀습니다.'",
+   "fixed": false,
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": true,
+     "note": "질문을 되풀이하던 사극 장면은 없어짐"
+    }
+   ],
+   "newFlaws": [
+    {
+     "field": "hint",
+     "kind": "answerleak",
+     "span": "하늘을 날아가는 새도 맞혀 떨어뜨릴 수 있다는 데서 이름이 붙었습니다",
+     "why": "'조(鳥)=새'라는 한자 풀이를 그대로 알려 줘 정답 글자가 새고, 총인 것은 질문으로 이미 알 수 있어 답이 거의 말해짐",
+     "right": "새·이름 풀이 없이 널리 아는 쓰임새나 다른 호칭으로 좁히기"
+    }
+   ],
+   "unsureLines": [],
+   "note": "유래 힌트는 정답 첫 글자의 뜻풀이",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": true,
+   "questionChanged": false,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 1,
+   "gradeWhy": "임진왜란 일본군의 총은 누구나 바로 떠올림",
+   "worth": 3,
+   "worthKind": "상식",
+   "worthWhy": "기본 역사 · '새 조' 유래",
+   "carried": true,
+   "blindAnswer": "조총",
+   "blindOthers": [],
+   "blindAnswerWithHint": "조총",
+   "blindOthersWithHint": [
+    "화승총"
+   ],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": false,
+    "B": true,
+    "confA": null,
+    "confB": "mid"
+   },
+   "answer": {
+    "main": "조총",
+    "also": [
+     "鳥銃",
+     "화승총"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "again": true,
+   "firstAfterEmpty": false,
+   "againCall": null,
+   "prevAdvice": "'해마다 도자기 축제가 열리는 고장으로도 잘 알려져 있습니다'처럼 도자기로 바로 떠올리게 한다.",
+   "key": "n17144",
+   "chunk": "617",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": true,
+     "note": "햇사레 복숭아를 도자기 축제로 바꿈"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "쌀과 도자기가 겹치면 이천이 떠오름('경기도에서' 되풀이는 가벼움)",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": true,
+   "questionChanged": false,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 2,
+   "gradeWhy": "2 — 임금님표 쌀 · 여주와 한 번 가려야 함",
+   "worth": 2,
+   "worthKind": "상식",
+   "worthWhy": "지역 특산 · 성종 일화가 남음",
+   "carried": true,
+   "blindAnswer": "이천",
+   "blindOthers": [],
+   "blindAnswerWithHint": "이천",
+   "blindOthersWithHint": [],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": false,
+    "B": true,
+    "confA": null,
+    "confB": "high"
+   },
+   "answer": {
+    "main": "이천",
+    "also": [
+     "이천시"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "again": false,
+   "firstAfterEmpty": true,
+   "againCall": null,
+   "prevAdvice": "'더 높이 솟아 키가 커지면 천둥과 소나기를 몰고 오는 비구름으로 자라기도 합니다'처럼 질문에 없는 사실을 준다('쌘비구름'·'적란운' 말은 쓰지 않는다).",
+   "key": "n17150",
+   "chunk": "617",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": true,
+     "note": "질문에 없는 사실(높이 자라면 천둥·소나기)을 줌"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "소나기구름 쪽을 떠올릴 여지는 조금 있으나 '더 높이 자라면'이라 바탕 구름을 묻는 것으로 읽힘",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": true,
+   "questionChanged": false,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 2,
+   "gradeWhy": "솜뭉치 같은 흰 구름이면 대부분 떠올림",
+   "worth": 2,
+   "worthKind": "상식",
+   "worthWhy": "날씨 기본 낱말",
+   "carried": true,
+   "blindAnswer": "뭉게구름",
+   "blindOthers": [
+    "적운"
+   ],
+   "blindAnswerWithHint": "뭉게구름",
+   "blindOthersWithHint": [
+    "적운"
+   ],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": false,
+    "B": true,
+    "confA": null,
+    "confB": "high"
+   },
+   "answer": {
+    "main": "뭉게구름",
+    "also": [
+     "쌘구름",
+     "적운"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "again": false,
+   "firstAfterEmpty": true,
+   "againCall": null,
+   "prevAdvice": "'북극에 가까운 추운 땅에서 떼 지어 살며 실제로도 사람의 썰매를 끄는, 뿔이 큰 사슴입니다'처럼 사는 곳과 모습으로 바로 좁힌다.",
+   "key": "n17286",
+   "chunk": "624",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": true,
+     "note": "사는 곳·모습·실제 썰매로 바로 좁힘"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "'사슴'은 갈래 말이라 정답 새기로 보지 않음",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": true,
+   "questionChanged": false,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 1,
+   "gradeWhy": "1 — 산타 썰매는 순록(루돌프)",
+   "worth": 3,
+   "worthKind": "상식",
+   "worthWhy": "기본 상식 · 암컷 뿔 사실이 새로움",
+   "carried": true,
+   "blindAnswer": "순록",
+   "blindOthers": [],
+   "blindAnswerWithHint": "순록",
+   "blindOthersWithHint": [],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": false,
+    "B": true,
+    "confA": null,
+    "confB": "high"
+   },
+   "answer": {
+    "main": "순록",
+    "also": [
+     "reindeer",
+     "caribou",
+     "카리부"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "again": true,
+   "firstAfterEmpty": false,
+   "againCall": null,
+   "prevAdvice": "'미국 애리조나 사막의 관광 명소 ‘미티어 ○○○○’가 바로 이런 지형입니다'처럼 빈칸을 쓴 유명한 예를 준다.",
+   "key": "n17289",
+   "chunk": "624",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": true,
+     "note": "모양 되풀이를 '미티어 ○○○○' 빈칸 예로 바꾸고 어색한 말도 없어짐"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "미티어 크레이터는 아주 널리 알려진 예는 아니지만 빈칸이 낱말을 끌어냄",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": true,
+   "questionChanged": false,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 1,
+   "gradeWhy": "1 — 크레이터는 일상에서도 아는 말",
+   "worth": 2,
+   "worthKind": "상식",
+   "worthWhy": "교과 낱말 확인",
+   "carried": true,
+   "blindAnswer": "크레이터",
+   "blindOthers": [],
+   "blindAnswerWithHint": "크레이터",
+   "blindOthersWithHint": [
+    "충돌구"
+   ],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": false,
+    "B": true,
+    "confA": null,
+    "confB": "high"
+   },
+   "answer": {
+    "main": "크레이터",
+    "also": [
+     "충돌구",
+     "운석구덩이",
+     "운석공",
+     "crater"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "again": false,
+   "firstAfterEmpty": true,
+   "againCall": null,
+   "prevAdvice": "'이문세가 부르고 빅뱅이 다시 부른 노래 ‘붉은 ○○’의 빈칸에 들어가는 말입니다'처럼 빈칸 노래 제목을 쓴다.",
+   "key": "n17329",
+   "chunk": "626",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": true,
+     "note": "'붉은 ○○' 노래 빈칸으로 바꿈"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "이문세 원곡·빅뱅 리메이크 사실 맞음",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": true,
+   "questionChanged": false,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 1,
+   "gradeWhy": "1 — 해 질 녘 붉은 하늘은 노을",
+   "worth": 2,
+   "worthKind": "상식",
+   "worthWhy": "뜻풀이 질문이나 날씨 예측 정보가 있음",
+   "carried": true,
+   "blindAnswer": "노을",
+   "blindOthers": [],
+   "blindAnswerWithHint": "노을",
+   "blindOthersWithHint": [
+    "석양"
+   ],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": false,
+    "B": true,
+    "confA": null,
+    "confB": "high"
+   },
+   "answer": {
+    "main": "노을",
+    "also": [
+     "놀",
+     "저녁노을",
+     "석양빛"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "again": false,
+   "firstAfterEmpty": true,
+   "againCall": null,
+   "prevAdvice": "'양희은이 부른 노래 ‘아침 ○○’의 빈칸에 들어가는 말입니다'처럼 빈칸 노래 제목을 쓴다.",
+   "key": "n17330",
+   "chunk": "626",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": true,
+     "note": "'아침 ○○' 노래 빈칸으로 바꿈"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "양희은 '아침 이슬' 사실 맞음",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": true,
+   "questionChanged": false,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 1,
+   "gradeWhy": "1 — 아침 풀잎 물방울은 이슬",
+   "worth": 2,
+   "worthKind": "상식",
+   "worthWhy": "뜻풀이 확인이나 생기는 까닭 설명",
+   "carried": true,
+   "blindAnswer": "이슬",
+   "blindOthers": [],
+   "blindAnswerWithHint": "이슬",
+   "blindOthersWithHint": [],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": false,
+    "B": true,
+    "confA": null,
+    "confB": "high"
+   },
+   "answer": {
+    "main": "이슬",
+    "also": [
+     "dew"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "again": false,
+   "firstAfterEmpty": true,
+   "againCall": null,
+   "prevAdvice": "'애니메이션 ‘니모를 찾아서’에서 말린과 도리를 입에 담아 치과까지 데려다주는 새 ‘나이젤’이 이 새입니다'처럼 유명한 캐릭터를 준다.",
+   "key": "n17341",
+   "chunk": "627",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": true,
+     "note": "《니모를 찾아서》의 나이젤로 바꿈"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "유명 캐릭터라 답이 바로 떠오름",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": true,
+   "questionChanged": false,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 1,
+   "gradeWhy": "1 — 목주머니 새는 펠리컨",
+   "worth": 2,
+   "worthKind": "상식",
+   "worthWhy": "동물 이름 확인 · 속설 바로잡기",
+   "carried": true,
+   "blindAnswer": "펠리컨",
+   "blindOthers": [],
+   "blindAnswerWithHint": "펠리컨",
+   "blindOthersWithHint": [],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": false,
+    "B": true,
+    "confA": null,
+    "confB": "high"
+   },
+   "answer": {
+    "main": "펠리컨",
+    "also": [
+     "사다새",
+     "pelican"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "again": false,
+   "firstAfterEmpty": true,
+   "againCall": null,
+   "prevAdvice": "'해수욕장에서는 앞에 ‘비치’를 붙여 ‘비치 ○○○’이라고 흔히 부릅니다'처럼 빈칸 결합어를 쓴다.",
+   "key": "n17423",
+   "chunk": "631",
+   "status": "ready",
+   "changed": [
+    "hint"
+   ],
+   "gptNote": "",
+   "verdict": "ok",
+   "advice": "",
+   "fixed": true,
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": true,
+     "note": "'비치 ○○○' 결합어 빈칸으로 바꿈"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "'해수욕장에서 … 요금표에'는 조금 겹치지만 뜻은 통함",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": true,
+   "questionChanged": false,
+   "hintGate": [],
+   "hintClass": "가",
+   "grade": 1,
+   "gradeWhy": "1 — 즉답",
+   "worth": 2,
+   "worthKind": "유래",
+   "worthWhy": "외래어 어원",
+   "carried": true,
+   "blindAnswer": "파라솔",
+   "blindOthers": [],
+   "blindAnswerWithHint": "파라솔",
+   "blindOthersWithHint": [
+    "parasol"
+   ],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": false,
+    "B": true,
+    "confA": null,
+    "confB": "high"
+   },
+   "answer": {
+    "main": "파라솔",
+    "also": [
+     "parasol"
+    ],
+    "spelling": "dict",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  },
+  {
+   "again": false,
+   "firstAfterEmpty": true,
+   "againCall": null,
+   "prevAdvice": "질문에 없으면서 이름을 떠올리게 하는 널리 알려진 사실을 재료로 더 받은 뒤 고친다. 이탈리아어 뜻풀이만으로는 단서가 되지 않는다.",
+   "key": "n17428",
+   "chunk": "631",
+   "status": "need",
+   "changed": [
+    "status"
+   ],
+   "gptNote": "질문의 재료와 조리법, 이탈리아어 뜻풀이 외에 아포가토라는 이름을 떠올릴 만한 대표적인 사례가 필요합니다.",
+   "verdict": "need",
+   "advice": "gpt 가 need 로 냈다(힌트 그대로) — 아포가토를 떠올리게 하는 널리 알려진 사실을 재료에 더 받거나 접는다",
+   "fixed": false,
+   "pointed": [
+    {
+     "field": "hint",
+     "kind": "weakhint",
+     "fixed": false,
+     "note": "힌트가 바뀌지 않음"
+    }
+   ],
+   "newFlaws": [],
+   "unsureLines": [],
+   "note": "안 고쳐짐(재료를 더 받아야 한다는 메모만 있음)",
+   "unchangedCheck": "changed 밖 칸 입력과 글자 그대로(기계) · 힌트 게이트(checkHint) block 0",
+   "hintOnly": false,
+   "questionChanged": false,
+   "hintGate": [],
+   "hintClass": "나",
+   "grade": 2,
+   "gradeWhy": "2 — 카페 메뉴지만 이름을 한 번 떠올려야 함",
+   "worth": 2,
+   "worthKind": "상식",
+   "worthWhy": "생활 음식 이름 확인",
+   "carried": true,
+   "blindAnswer": "아포가토",
+   "blindOthers": [],
+   "blindAnswerWithHint": "아포가토",
+   "blindOthersWithHint": [],
+   "blindClass": "match",
+   "blindClassWithHint": "match",
+   "blindNew": {
+    "A": false,
+    "B": false,
+    "confA": null,
+    "confB": null
+   },
+   "answer": {
+    "main": "아포가토",
+    "also": [
+     "affogato",
+     "아포가토 알 카페"
+    ],
+    "spelling": "wiki",
+    "note": ""
+   },
+   "smallName": false,
+   "adds": [],
+   "drop": []
+  }
+ ]
+}
