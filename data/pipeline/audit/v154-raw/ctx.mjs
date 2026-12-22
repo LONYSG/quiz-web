@@ -1,0 +1,5 @@
+import {R,D,load} from './lib.mjs';
+const P=R(D+'pages.json');const {all}=load();const by=new Map(all.map(o=>[o.x.key,o]));
+const dec=s=>s.replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&#39;|&#x27;|&lsquo;|&rsquo;/g,"'").replace(/&quot;|&ldquo;|&rdquo;/g,'"').replace(/\s+/g,' ');
+function find(key,word,n=170,max=3){const {it}=by.get(key);const urls=[...new Set([it.core,...it.story,it.hintIdea].filter(Boolean).map(s=>s.url))];for(const u of urls){const t=dec(P[u]?.text||'');let i=-1,c=0;while((i=t.indexOf(word,i+1))>=0&&c<max){console.log(key,word,'|',t.slice(Math.max(0,i-n),i+n));c++}if(!P[u])console.log(key,'no page',u)}}
+find('n16385','닷새');find('n16385','1월 24일',120,2);find('n16385','29일',100,2);find('n16506','143',200,2);find('n16563','대이작도',120,2);find('n16564','속초',200,2);find('n16564','수중 방파제',120,2);find('n16770','Princeton',150,2);find('n16770','undergraduate',150,2);find('n16767','art book',150,2);find('n16767','design',100,3);find('n16643','יהוה',150,2);find('n16783','Toronto',200,2);find('n16783','1931',200,2);
