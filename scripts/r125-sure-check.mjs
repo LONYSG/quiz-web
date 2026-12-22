@@ -3,7 +3,7 @@
 //   + 지문 만들기에 든 시간(문제 하나 · 서버 부하) · 상자 크기
 import { randomBytes } from 'node:crypto';
 import pg from 'pg';
-import { answerTags, flexAnswerSet, flexMatch, makeSoloSure, normalizeAnswer, openSoloSure, sureHit } from '../shared/dist/index.js';
+import { answerTags, looseAnswerSet, looseForms, flexAnswerSet, flexMatch, makeSoloSure, normalizeAnswer, openSoloSure, sureHit } from '../shared/dist/index.js';
 const c = new pg.Client({ connectionString: process.argv[2] });
 await c.connect();
 const r = await c.query(`SELECT q.id, q.display_answer, q.explanation, array_agg(qa.answer_text) raw, array_agg(qa.answer_norm) norm
@@ -15,7 +15,8 @@ for (const row of r.rows) {
   const norms = new Set(row.norm.filter((s) => typeof s === 'string' && s.length > 0));
   if (norms.size === 0) continue;
   const raws = row.raw.filter((s) => typeof s === 'string' && s.length > 0);
-  const flex = flexAnswerSet(raws, norms);
+  const strict = flexAnswerSet(raws, norms);
+  const flex = new Set([...strict, ...looseAnswerSet(raws, norms, strict)]); // ★ R168 — solo/engine 과 같은 집합
   const t0 = process.hrtime.bigint();
   const sure = makeSoloSure(answerTags(norms, flex), { answer: row.display_answer, explanation: row.explanation }, (k) => randomBytes(k));
   makeNs += process.hrtime.bigint() - t0;
@@ -23,6 +24,7 @@ for (const row of r.rows) {
   const ok = (t) => { const n = normalizeAnswer(t); return Boolean(n) && (norms.has(n) || flexMatch(t, norms, flex)); };
   const subs = new Set();
   for (const a of [...raws, ...norms]) for (const t of variants(a)) subs.add(t);
+  for (const a of raws) for (const t of looseForms(a)) subs.add(t);
   for (let i = 0; i < 8; i++) subs.add(allAns[Math.floor(Math.random() * allAns.length)]);
   for (const t of subs) {
     const s = ok(t), h = sureHit(sure, t);

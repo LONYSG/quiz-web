@@ -13,7 +13,10 @@ import pg from 'pg';
 import { useTestDb } from './test-db.mjs';
 
 await useTestDb('r129-check');
-const { finishSoloRun, closeOpenSoloRuns } = await import('../server/dist/solo/db.js');
+const { finishSoloRun } = await import('../server/dist/solo/db.js');
+// ★★★ R168 — 부팅 정리는 solo/recover.ts 로 옮겼다(resume: false = 이을 수 없을 때의 길 — 기록 넣고 닫음)
+const { recoverOpenSoloRuns } = await import('../server/dist/solo/recover.js');
+const closeOpenSoloRuns = () => recoverOpenSoloRuns({ resume: false, belt: false });
 const { soloRunPoints } = await import('../shared/dist/index.js');
 
 let pass = 0;
@@ -72,7 +75,7 @@ try {
   const st = (await c.query(`SELECT end_reason, correct, asked FROM solo_runs WHERE id = $1`, [rR])).rows[0];
   const sp = (await c.query(`SELECT amount FROM point_spends WHERE id = $1`, [spend])).rows[0];
   ok('② 서버 다시 켬 — 판 correct 17(건너뛴 15 + 맞힘 2) · asked 3 · server_restart', st.end_reason === 'server_restart' && st.correct === 17 && st.asked === 3, JSON.stringify(st));
-  ok('② 서버 다시 켬 — 지급 2P(건너뛴 15 는 0P) · 내역 글 "혼자 하기 맞힘 2 (서버 다시 켬)"', g.some((x) => x.ref === rR && x.amount === 2 && x.note === '혼자 하기 맞힘 2 (서버 다시 켬)'), JSON.stringify(g));
+  ok('② 서버 다시 켬 — 지급 2P(건너뛴 15 는 0P) · 내역 글 "혼자 하기 맞힘 2"', g.some((x) => x.ref === rR && x.amount === 2 && x.note === '혼자 하기 맞힘 2'), JSON.stringify(g));
   ok('② 아이템 값 — 쓴 힌트 1 + 왕도 5 = 6P 만 남김(안 쓴 힌트 1P 돌려줌 · 왕도 값은 안 돌려줌)', sp?.amount === 6, JSON.stringify(sp));
   await closeOpenSoloRuns();
   const g2 = await grants();

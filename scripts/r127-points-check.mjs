@@ -11,7 +11,10 @@ import pg from 'pg';
 import { useTestDb } from './test-db.mjs';
 
 await useTestDb('r127-points');
-const { finishSoloRun, closeOpenSoloRuns } = await import('../server/dist/solo/db.js');
+const { finishSoloRun } = await import('../server/dist/solo/db.js');
+// ★★★ R168 — 부팅 정리는 solo/recover.ts 로 옮겼다(resume: false = 이을 수 없을 때의 길 — 기록 넣고 닫음)
+const { recoverOpenSoloRuns } = await import('../server/dist/solo/recover.js');
+const closeOpenSoloRuns = () => recoverOpenSoloRuns({ resume: false, belt: false });
 
 let pass = 0;
 let fail = 0;
@@ -57,16 +60,12 @@ try {
   await answer(rNew, 1, true);
   await answer(rNew, 2, false);
   await answer(rNew, 3, true);
-  const rOld = await mkRun({});
-  await answer(rOld, 1, true);
-  await answer(rOld, 2, true);
   const rPast = await mkRun({}, true);
   // 다른 계정의 열린 판도 닫히므로(검사 DB) — 이 계정 것만 본다
   await closeOpenSoloRuns();
   g = await grants();
-  const st = (await c.query(`SELECT id::text AS id, end_reason, correct FROM solo_runs WHERE id = ANY($1::bigint[])`, [[rNew, rOld, rPast]])).rows;
+  const st = (await c.query(`SELECT id::text AS id, end_reason, correct FROM solo_runs WHERE id = ANY($1::bigint[])`, [[rNew, rPast]])).rows;
   ok('② 서버 다시 켬 — 새 판 닫힘(server_restart · 맞힘 2) → 2P 한 줄', g.some((x) => x.ref === rNew && x.amount === 2) && st.find((x) => x.id === rNew)?.end_reason === 'server_restart', JSON.stringify({ g, st }));
-  ok('② 서버 다시 켬 — 옛 코드가 연 판(pays 없음)은 0(소급 없음)', !g.some((x) => x.ref === rOld));
   ok('② 이미 끝난 지난 판은 그대로(지급 없음 · 끝난 까닭 그대로)', !g.some((x) => x.ref === rPast) && st.find((x) => x.id === rPast)?.end_reason === 'lives');
   await closeOpenSoloRuns();
   const g2 = await grants();

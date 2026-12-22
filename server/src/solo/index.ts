@@ -134,9 +134,10 @@ export function registerSoloHandlers(socket: Socket): void {
     },
   );
 
-  on<Record<string, never>>(socket, 'solo.quit', { parse: () => ({}) }, ({ socket: s, session }) => {
+  on<Record<string, never>>(socket, 'solo.quit', { parse: () => ({}) }, async ({ socket: s, session }) => {
     if (!config.solo) return sayError(s, 'INVALID_STATE', OFF);
-    if (!soloQuit(session.accountId)) s.emit('solo.none', {});
+    // ★★★ R168 — 서버를 다시 켠 직후(아직 DB 에서 되살리는 중)에 누른 것도 그 판에 닿게
+    if (!soloQuit(session.accountId) && !((await attachSoloOrPaused(s, session.accountId)) && soloQuit(session.accountId))) s.emit('solo.none', {});
   });
 
   // ★★★ R128 D — 메모리에 없으면 DB 의 멈춘 판을 되살려 붙인다(서버를 다시 켠 뒤 · 다른 기기)
@@ -161,9 +162,10 @@ export function registerSoloHandlers(socket: Socket): void {
       soloPause(session.accountId, payload.n, payload.why, Date.now());
     },
   );
-  on<Record<string, never>>(socket, 'solo.resume', { parse: () => ({}) }, ({ socket: s, session }) => {
+  on<Record<string, never>>(socket, 'solo.resume', { parse: () => ({}) }, async ({ socket: s, session }) => {
     if (!config.solo) return sayError(s, 'INVALID_STATE', OFF);
     if (getRoomOfAccount(session.accountId)) return sayError(s, 'ALREADY_HAS_ROOM', '방에서 나온 뒤 이어 할 수 있어요.');
-    if (!soloResume(session.accountId, Date.now())) s.emit('solo.none', {});
+    // ★★★ R168 — 끊긴 동안 누른 [이어 하기]는 다시 붙는 순간 온다(되살리기보다 먼저) → 되살린 뒤 이어 한다
+    if (!soloResume(session.accountId) && !((await attachSoloOrPaused(s, session.accountId)) && soloResume(session.accountId))) s.emit('solo.none', {});
   });
 }

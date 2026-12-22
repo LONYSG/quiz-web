@@ -106,7 +106,9 @@ export function judgeAnswer(room: Room, player: Player, input: JudgeInput): Judg
   //     글자를 지우기만 한다 — 오타 허용 · 유사도 판정은 여전히 없다(01 10장)
   const matched =
     current.answersNorm.has(normalizeAnswer(input.rawText)) ||
-    flexMatch(input.rawText, current.answersNorm, current.answersFlex ?? EMPTY_FLEX);
+    flexMatch(input.rawText, current.answersNorm, current.answersFlex ?? EMPTY_FLEX) ||
+    // ★★★ R168 — 인정 답 쪽에서 만든 같은 이름의 다른 표기('의' · 서수 · 숫자 읽기)
+    (current.answersLoose !== undefined && current.answersLoose.size > 0 && flexMatch(input.rawText, EMPTY_FLEX, current.answersLoose));
   if (!matched) {
     // ★ 일치하지 않으면 그냥 일반 채팅이다. "오답입니다" 를 보내지 않는다 (guide 15절)
     return { ...NO_QUESTION, question: q };

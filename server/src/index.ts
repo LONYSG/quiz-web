@@ -49,7 +49,7 @@ import { errMessage, logErr, logError, logLine } from './log.js';
 import { accountCacheSizes } from './accountCache.js';
 import { aliasCount, resolveAlias } from './security/aliases.js';
 import { sessionCheckStats } from './security/sessionCheck.js';
-import { soloTestNextIds } from './solo/engine.js';
+import { drainSolo, soloActiveCount, soloTestNextIds } from './solo/engine.js';
 
 const BOOTED_AT = Date.now();
 
@@ -141,6 +141,7 @@ async function main(): Promise<void> {
       uptimeMs: Date.now() - BOOTED_AT,
       dbActiveMs: getDbActiveMs(),
       rooms: roomCount(),
+      solo: soloActiveCount(), // ★★★ R168 — 도는 혼자 하기 판(멈춘 판 뺌) — 배포 막는 장치가 본다
       // ★ R060 — 검사 스크립트가 "이미 떠 있는 서버" 를 쓰기 전에 본다(실 서버면 쓰지 않는다)
       testServer: isTestServer(),
       devServer: isDevServer(), // ★ R078 — ops 메뉴 4 가 3001 을 본다
@@ -200,6 +201,15 @@ async function main(): Promise<void> {
       }
       soloTestNextIds.set(body.accountId, ids);
       res.json({ ok: true, n: ids.length });
+    });
+    // ★★★ R168 — 검사 도구가 SIGTERM 과 같은 길로 끈다(윈도우의 kill 은 신호가 아니라 곧바로 죽임이라 이 길이 없으면 못 잰다 · 같은 조건)
+    app.post('/debug/shutdown', (req, res) => {
+      if (!clientIp(req).local || !(isTestServer() || isDevServer())) {
+        res.status(404).json({ ok: false });
+        return;
+      }
+      res.json({ ok: true });
+      setTimeout(() => process.emit('SIGTERM', 'SIGTERM'), 20);
     });
     app.get('/debug/room/:id', (req, res) => {
       // ★★ R107 (D-366) — 실 서버도 .env 가 NODE_ENV=development 라 이 경로가 터널 밖에 열려 있었다 → 이 PC 자신(루프백 · CF 헤더 없음)만
@@ -407,12 +417,19 @@ async function main(): Promise<void> {
     console.log('');
   });
 
+  const SHUTDOWN_DRAIN_MS = 15_000;
   let shuttingDown = false;
   const shutdown = async (signal: string): Promise<void> => {
     if (shuttingDown) return;
     shuttingDown = true;
     console.log(`\n[shutdown] ${signal} 수신. 정리합니다.`);
     stopTick();
+    // ★★★ R168 — 도는 혼자 하기 판을 멈춘 판으로 저장하고 쓰는 중인 기록을 기다린 뒤에 소켓 · DB 를 닫는다(systemd 는 90초 기다린다)
+    const d = await drainSolo(SHUTDOWN_DRAIN_MS).catch((err) => {
+      logErr('[shutdown] ★ 혼자 하기 저장 실패:', err);
+      return null;
+    });
+    if (d) console.log(`[shutdown] 혼자 하기 ${d.held}판 멈춰 저장${d.left > 0 ? ` · ★ 못 끝낸 쓰기 ${d.left}` : ''}`);
     io.close();
     httpServer.close();
     await closePool();

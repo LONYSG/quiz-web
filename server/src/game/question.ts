@@ -31,10 +31,11 @@
 // =============================================================================
 
 import { checkAchievements } from '../achievements.js';
-import { NEAR_MISS_PER_QUESTION, RULES, computeRanking, buildTeamResult, flexAnswerSet, generateHint, hintTags, levelScores, nearestAnswer, normalizeAnswer, rankFinal, roomKindOf, skipThreshold, teamLabel, teamActive } from '@quiz/shared';
+import { NEAR_MISS_PER_QUESTION, RULES, computeRanking, buildTeamResult, flexAnswerSet, looseAnswerSet, generateHint, hintTags, levelScores, nearestAnswer, normalizeAnswer, rankFinal, roomKindOf, skipThreshold, teamLabel, teamActive } from '@quiz/shared';
 import type { GameEndReason, QuestionResolution } from '@quiz/shared';
 import { endGame, grantTeamWin } from '../db/games.js';
 import { insertNearMiss } from '../db/nearMisses.js';
+import { trackPersist, withDbRetry } from '../db/retry.js';
 import { insertPlayEvents, type PlayEventRow } from '../db/playEvents.js';
 import { createHash } from 'node:crypto';
 import { config } from '../config.js';
@@ -69,8 +70,9 @@ export function questionGain(current: Pick<CurrentQuestion, 'video'>): number {
 const SONG_PLAY_MS = Number(process.env.SONG_MODE_PLAY_MS ?? SONG_MODE.PLAY_MS);
 
 /** DB 쓰기 실패를 조용히 삼키지 않는다 */
-function fireAndForget(label: string, p: Promise<unknown>): void {
-  void p.catch((err) => logErr(`[game] ★ ${label} 기록 실패:`, err));
+/** ★★★ R168 — 함수로 주면 DB 가 잠깐 끊겼을 때 다시 쓴다(두 번 써도 한 번과 같은 쓰기만 — 포인트 · 점수 · 판 끝) · 서버가 꺼질 때는 끝나기를 기다린다 */
+function fireAndForget(label: string, p: Promise<unknown> | (() => Promise<unknown>)): void {
+  void trackPersist((typeof p === 'function' ? withDbRetry(p) : p).catch((err) => logErr(`[game] ★ ${label} 기록 실패:`, err)));
 }
 
 /** 현재 참가자의 계정 id. ★ 접속 여부와 무관하다 (슬롯을 가진 사람 전원) */
@@ -158,6 +160,8 @@ ${normalizeAnswer(q.explanation ?? '')}`;
   if (picked.worthFallback) game.worthFallbackCount += 1;
 
   const now = Date.now();
+  const norms = new Set(q.answersNorm);
+  const flex = flexAnswerSet(q.answersRaw, norms);
   const current: CurrentQuestion = {
     epoch: game.epoch,
     index: game.questionIndex,
@@ -167,9 +171,11 @@ ${normalizeAnswer(q.explanation ?? '')}`;
     categoryName: q.categoryName,
     grade: Number.isInteger(q.grade) && q.grade >= 1 && q.grade <= 5 ? q.grade : null,
     // ── 2. 판정용 정답 집합
-    answersNorm: new Set(q.answersNorm),
+    answersNorm: norms,
     // ★★★ R057 — 복수정답 유연화(안전한 변환) 표준형
-    answersFlex: flexAnswerSet(q.answersRaw, new Set(q.answersNorm)),
+    answersFlex: flex,
+    // ★★★ R168 — 같은 이름의 다른 표기(판정에만)
+    answersLoose: looseAnswerSet(q.answersRaw, norms, flex),
     displayAnswer: q.displayAnswer,
     // ── 3. 마스킹용 원문 표기 (Phase 6)
     answersRaw: [...q.answersRaw],
@@ -854,10 +860,11 @@ export function finishGame(
 
   // ── DB 기록
   if (game.gameId) {
+    const gameId = game.gameId;
     fireAndForget(
       'final_score',
-      finalizeScores(
-        game.gameId,
+      () => finalizeScores(
+        gameId,
         result.ranking.map((r) => ({
           accountId: r.accountId,
           score: r.score,
@@ -866,15 +873,15 @@ export function finishGame(
         })),
       ),
     );
-    fireAndForget('games 종료', endGame(game.gameId, endReason, game.endedQuestionCount));
+    fireAndForget('games 종료', () => endGame(gameId, endReason, game.endedQuestionCount));
     // ★★★ R079 — 팀 승리 보너스(이긴 팀 전원 · 멱등 — 0030 부분 유일 인덱스)
     const teams = result.teams;
     if (teams && teams.winner && teams.bonus > 0) {
       const w = teams.winner;
       fireAndForget(
         'team_win',
-        grantTeamWin({
-          gameId: game.gameId,
+        () => grantTeamWin({
+          gameId,
           accountIds: teams[w].members,
           amount: teams.bonus,
           note: `팀전 승리 ${teamLabel(w)} ${teams[w].score}:${teams[w === 'blue' ? 'red' : 'blue'].score}`,
@@ -995,12 +1002,13 @@ export function recordAnswerEvent(
 ): void {
   const game = room.game;
   if (!game?.gameId || room.currentQuestion?.song) return; // ★ R096 — 노래는 answer_events(questions FK)를 쓰지 않는다
-  fireAndForget(
-    'answer_events',
+  const gameId = game.gameId;
+  const questionId = input.questionId;
+  fireAndForget('answer_events', () =>
     insertAnswerEvent({
-      gameId: game.gameId,
+      gameId,
       questionIndex: input.questionIndex,
-      questionId: input.questionId,
+      questionId,
       accountId: player.accountId,
       submittedSeq: input.seq,
       responseMs: Math.max(0, input.receivedAt - input.startedAt),

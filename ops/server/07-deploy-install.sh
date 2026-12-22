@@ -10,15 +10,29 @@ set -euo pipefail
 REF=${1:?쓰는 법: quizdojang-deploy <커밋·태그> [--force]}; FORCE=${2:-}
 BASE=/srv/quizdojang; LOG=$BASE/deploy.log
 say() { echo "[deploy $(date +%H:%M:%S)] $*"; }
-ROOMS=$(curl -fsS -m 5 http://127.0.0.1:3000/healthz 2>/dev/null | grep -o '"rooms":[0-9]*' | cut -d: -f2 || echo 0)
+# ★★★ R168 — 두 번 본다: 시작할 때 · 조립(2~5분)이 끝나 서버를 끄기 바로 전(#114 는 10:42 에 시작한 배포가 10:46 에 껐다 — 그 사이 시작한 판은 아무도 안 봤다)
+#   방 · 도는 혼자 하기 수는 서버가 직접 센다(healthz rooms · solo — 멈춘 판은 안 셈). 서버가 안 뜬 상태면 0(고치러 올리는 배포는 막지 않는다)
+#   solo 칸이 없는 옛 서버면 DB 로 센다 · DB 를 못 읽으면 "?" = 멈춤(옛 코드는 0 으로 쳐서 그냥 지나갔다)
+busy() {
+  local h; h=$(curl -fsS -m 5 http://127.0.0.1:3000/healthz 2>/dev/null || true)
+  ROOMS=$(grep -o '"rooms":[0-9]*' <<<"$h" | cut -d: -f2 || true); ROOMS=${ROOMS:-0}
+  RUNS=$(grep -o '"solo":[0-9]*' <<<"$h" | cut -d: -f2 || true)
+  if [ -z "$RUNS" ]; then if [ -z "$h" ]; then RUNS=0; else RUNS=$(solo_db); fi; fi
+  [ "$ROOMS" != 0 ] || [ "$RUNS" != 0 ]
+}
 # ★ 12-22 사고: 옛 조건은 "시작한 지 30분 안"만 세어, 36분째 190문제를 풀던 판(#114)을 못 보고 배포가 서버를 다시 켰다 → 이제 "마지막 문제가 15분 안"인 판은 시작 시각과 상관없이 센다
-RUNS=$(sudo -u postgres psql -p 5434 -d quizweb -Atc "select count(*) from solo_runs r where r.ended_at is null and r.paused_at is null and (r.started_at > now() - interval '15 minutes' or exists (select 1 from solo_answers a where a.run_id = r.id and greatest(a.created_at, a.shown_at) > now() - interval '15 minutes'))" 2>/dev/null || echo 0)
-if [ "${ROOMS:-0}" != 0 ] || [ "${RUNS:-0}" != 0 ]; then
+solo_db() { sudo -u postgres psql -p 5434 -d quizweb -Atc "select count(*) from solo_runs r where r.ended_at is null and r.paused_at is null and (r.started_at > now() - interval '15 minutes' or exists (select 1 from solo_answers a where a.run_id = r.id and greatest(a.created_at, a.shown_at) > now() - interval '15 minutes'))" 2>/dev/null || echo '?'; }
+if busy; then
   say "지금 열린 방 ${ROOMS} · 진행 중인 혼자 하기 ${RUNS}"; [ "$FORCE" = --force ] || { say "멈춤 — 그래도 올리려면 --force"; exit 2; }
 fi
 PREV=$(readlink $BASE/current || true)
 REF="$REF" bash /usr/local/lib/quizdojang-release.sh
 NEW=$(cat $BASE/.last-built)
+# ★★★ R168 — 끄기 바로 전에 한 번 더: 조립하는 사이 누가 시작했으면 아무것도 바꾸지 않고 멈춘다
+#   기다리며 다시 보는 고리는 두지 않는다(docs/27 — 틈을 찾아 들어가는 고리가 12-22 사고를 냈다). 다 끝난 것을 사람이 보고 다시 부른다
+if [ "$FORCE" != --force ] && busy; then
+  say "멈춤 — 조립하는 사이 시작했다(방 ${ROOMS} · 혼자 하기 ${RUNS}). 서버는 앞 코드 그대로 · 마이그레이션도 안 함. 다 끝난 것을 보고 다시 부른다"; exit 2
+fi
 Q="sudo -u quiz env HOME=$BASE"
 # ★ R131 D-1 — migrate.mjs 는 .env 를 읽지 않는다 → --env-file 로 넘긴다(전에는 기본 주소로 붙어, 비밀번호가 다르면 "확인 실패"를 "마이그레이션 없음"으로 봤다)
 DRY=$( cd $NEW && $Q node --env-file=.env scripts/migrate.mjs --dry 2>&1 ) || { say "★ 마이그레이션 확인 실패(DB 접속?) — 멈춤: $(echo "$DRY" | tail -1)"; exit 1; }

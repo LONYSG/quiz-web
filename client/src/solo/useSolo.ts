@@ -30,9 +30,13 @@ export interface SoloState {
   countEndsAt: number | null;
   /** ★★ R129 — "왕도는 있다"로 건너뛴 문제 수(이 판 · 시작 알림 "15개 맞힌 데서 시작") · 0 = 안 삼 */
   royalFrom: number;
+  /** ★★★ R168 — 서버가 꺼져 문제 앞에서 멈춘 판(해설 화면 없음) · n = 이어 하면 나올 문제 차례 */
+  held: { n: number; pausedAt: number } | null;
+  /** ★★★ R168 — 멈춘 까닭이 서버 점검인가(글이 다르다) */
+  byRestart: boolean;
 }
 
-const INIT: SoloState = { phase: 'start', q: null, last: null, lives: 3, correct: 0, end: null, error: null, wrongSeq: 0, countEndsAt: null, royalFrom: 0 };
+const INIT: SoloState = { phase: 'start', q: null, last: null, lives: 3, correct: 0, end: null, error: null, wrongSeq: 0, countEndsAt: null, royalFrom: 0, held: null, byRestart: false };
 
 export async function fetchSoloMe(): Promise<SoloMeView | null> {
   try {
@@ -92,32 +96,37 @@ export function useSolo(socket: Socket, resume: boolean, serverNow: () => number
         last: null,
         end: null,
         error: null,
+        held: null,
+        byRestart: false,
         countEndsAt: p.firstAt ?? x.countEndsAt,
       }));
     // ★★ R129 — 첫 문제가 나오면 시작 알림(royalFrom)은 끝(이어 하기 카운트다운에 다시 뜨지 않게)
-    const onQuestion = (q: SoloQuestionView) => setS((x) => ({ ...x, phase: 'play', q, last: null, lives: q.lives, correct: q.correct, error: null, countEndsAt: null, royalFrom: 0 }));
+    const onQuestion = (q: SoloQuestionView) => setS((x) => ({ ...x, phase: 'play', q, last: null, lives: q.lives, correct: q.correct, error: null, countEndsAt: null, royalFrom: 0, held: null, byRestart: false }));
     const onResult = (r: SoloResultView) => {
       if (localOk.current === r.n) localOk.current = 0;
       setS((x) => ({ ...x, last: r, lives: r.lives, correct: r.correct }));
     };
     const onEnd = (e: SoloEndView) => setS((x) => ({ ...x, phase: 'end', end: e, q: x.q }));
-    const onState = (p: { lives: number; correct: number; question: SoloQuestionView | null; last: SoloResultView | null; firstAt?: number | null; pausedAt?: number | null }) =>
+    const onState = (p: { lives: number; correct: number; question: SoloQuestionView | null; last: SoloResultView | null; firstAt?: number | null; pausedAt?: number | null; pausedWhy?: string | null; heldN?: number | null }) =>
       setS((x) => ({
         ...x,
         phase: 'play',
         lives: p.lives,
         correct: p.correct,
         // ★★★ R128 — 이어 하기 카운트다운 중(firstAt)이면 카드를 비운다
-        q: p.firstAt ? null : (p.question ?? x.q),
+        // ★★★ R168 — 문제 앞에서 멈춘 판이면 옛 카드도 비운다
+        q: p.firstAt || p.heldN ? null : (p.question ?? x.q),
+        held: p.pausedAt && p.heldN ? { n: p.heldN, pausedAt: p.pausedAt } : null,
+        byRestart: Boolean(p.pausedAt) && p.pausedWhy === 'restart',
         last: p.last ? { ...p.last, pausedAt: p.pausedAt ?? p.last.pausedAt ?? null } : null,
         error: null,
         countEndsAt: p.firstAt ?? null,
       }));
     // ★★★ R128 D — 해설 때 멈춤 · 이어 하기(3 · 2 · 1 뒤 새 문제)
     const onPaused = (p: { n: number; pausedAt: number }) =>
-      setS((x) => (x.last?.n === p.n ? { ...x, last: { ...x.last, countAt: null, pausedAt: p.pausedAt } } : x));
+      setS((x) => (x.last?.n === p.n ? { ...x, last: { ...x.last, countAt: null, pausedAt: p.pausedAt }, byRestart: false } : x));
     const onResumed = (p: { firstAt: number; lives: number; correct: number }) =>
-      setS((x) => ({ ...x, phase: 'play', q: null, last: null, lives: p.lives, correct: p.correct, countEndsAt: p.firstAt, error: null }));
+      setS((x) => ({ ...x, phase: 'play', q: null, last: null, lives: p.lives, correct: p.correct, countEndsAt: p.firstAt, error: null, held: null, byRestart: false }));
     const onNone = () => setS((x) => (x.phase === 'starting' || x.phase === 'play' ? { ...INIT } : x));
     const onWrong = (p: { n: number }) => {
       // 화면이 이미 흔든 답이면 한 번 삼킨다(같은 답에 두 번 흔들지 않게)

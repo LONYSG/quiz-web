@@ -11160,6 +11160,10 @@ button.solo-item kbd { font-size: 0.7rem; }
 .next-dots span { width: 8px; height: 8px; border-radius: 99px; background: var(--border); transition: background 120ms ease, transform 200ms var(--ease-pop); }
 .next-dots span.lit { background: var(--accent); transform: scale(1.2); }
 /* "일시정지됨" 한 줄 — 단추 줄 아래 · 옅게 · 가운데 · 멈추지 않았을 때도 자리를 잡아 둔다(단추 줄이 움직이지 않게) */
+/* R168 — 서버 점검으로 문제 앞에서 멈춘 판 */
+.solo-held { flex: 1; display: flex; align-items: center; justify-content: center; margin: 0; min-height: 8rem; font-weight: 700; text-align: center; }
+/* 키보드가 떴거나 낮은 화면 — 글 한 줄만큼만(단추 줄이 먼저) · 아주 낮으면(태블릿 가로 + 키보드) 글은 접힌다: 몇 번째인지는 머리 딱지에 있다 */
+.solo-play.solo-fit .solo-held { flex: 0 1 1.5em; min-height: 0; overflow: hidden; }
 .solo-paused-line { margin: 0; min-height: 1.4em; display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 0.82rem; font-weight: 700; color: var(--text-dim); line-height: 1.4; }
 .belt-table-pop { width: min(420px, calc(100vw - 24px)); box-sizing: border-box; }
 .belt-table { display: grid; gap: 6px; margin-top: 8px; }

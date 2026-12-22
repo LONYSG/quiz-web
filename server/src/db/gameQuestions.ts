@@ -119,7 +119,9 @@ export async function insertAnswerEvent(input: {
     `INSERT INTO answer_events
        (game_id, question_index, question_id, account_id,
         submitted_seq, response_ms, matched, was_eligible, accepted, reject_reason, video_id)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)`,
+     -- ★★★ R168 — 다시 써도 한 줄(맞힘 한 줄 = 1P 라 두 줄이면 포인트가 두 번 들어간다) · 순번은 서버가 켜져 있는 동안 하나씩
+     SELECT $1::bigint, $2::smallint, $3::bigint, $4::bigint, $5::bigint, $6::int, $7::boolean, $8::boolean, $9::boolean, $10::text, $11::int
+      WHERE NOT EXISTS (SELECT 1 FROM answer_events e WHERE e.game_id = $1 AND e.question_index = $2 AND e.account_id = $4 AND e.submitted_seq = $5)`,
     [
       input.gameId,
       input.questionIndex,

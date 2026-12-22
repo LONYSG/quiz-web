@@ -9,6 +9,7 @@
 // ★ 퀴즈 표(game_questions · answer_events · question_experiences · near_misses · question_feedback)는 questions(id) FK 라 쓰지 않는다.
 // =============================================================================
 
+import { trackPersist, withDbRetry } from '../db/retry.js';
 import { randomInt } from 'node:crypto';
 import {
   flexAnswerSet,
@@ -186,7 +187,7 @@ export function songRevealOf(e: SongEntry): SongRevealInfo {
 // 기록 — 전부 fire-and-forget(판은 기다리지 않는다)
 // ─────────────────────────────────────────────────────────────────────────────
 function fire(label: string, p: Promise<unknown>): void {
-  void p.catch((err) => logErr(`[song] ★ ${label} 기록 실패:`, err));
+  void trackPersist(p.catch((err) => logErr(`[song] ★ ${label} 기록 실패:`, err))); // ★ R168 — 꺼질 때 기다린다
 }
 
 /** 판 시작 — minigame_runs('song' · 연습 아님 · 방식 판) + 참가자 */
@@ -214,6 +215,7 @@ export function recordSongResolved(run: SongRun, index: number, e: SongEntry, wi
 /** 판 끝 — 최종 순위 */
 export function closeSongRun(run: SongRun, reason: 'completed' | 'force_ended' | 'abandoned', finals: readonly { accountId: string; rank: number; total: number }[]): void {
   if (!run.runId) return;
-  fire('판 끝', finishRun(run.runId, reason, finals.map((f) => ({ ...f, reward: 0 }))));
+  const runId = run.runId;
+  fire('판 끝', withDbRetry(() => finishRun(runId, reason, finals.map((f) => ({ ...f, reward: 0 })))));
 }
 

@@ -255,6 +255,9 @@ export default function App() {
     //   — 방에 다시 들어가는 것은 서버가 한다(재접속 = 이미 방 사람이면 자동으로 다시 붙임 · socket/index.ts).
     const revive = () => {
       if (loggingOut.current || s.connected || document.visibilityState === 'hidden') return;
+      // ★★★ R168 — 이미 스스로 다시 붙는 중이면(active) 부르지 않는다: 연결은 열렸고 인사(세션 확인)가 안 끝난 사이에 connect() 를 부르면
+      //   한 창이 접속을 두 번 해서 서버가 앞의 것을 끊고 "다른 곳에서 접속해 이 연결이 끊겼어요"가 떴다(서버를 다시 켠 직후 · 1.2초 재시도와 겹칠 때)
+      if (s.active) return;
       s.connect();
     };
     const onShow = () => revive();

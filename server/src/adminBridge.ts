@@ -14,7 +14,7 @@ import { hostOnly } from './site.js';
 import { allRooms, findRoomByCodeOrId, getRoomOfAccount } from './rooms/registry.js';
 import { emitToSocket, leaveIoRoom } from './rooms/emit.js';
 import { destroyRoom } from './rooms/lifecycle.js';
-import { soloRunCount } from './solo/engine.js';
+import { soloActiveCount } from './solo/engine.js';
 import { query } from './db/pool.js';
 import { logLine } from './log.js';
 
@@ -117,7 +117,7 @@ export function adminInternalRouter(): express.Router {
       locked: !!room.password,
       people: [...room.players.values()].map((p) => ({ accountId: p.accountId, nickname: p.nickname, connected: p.connected })),
     }));
-    res.json({ online: ids.size, onlineIds: [...ids], rooms, soloActive: soloRunCount() });
+    res.json({ online: ids.size, onlineIds: [...ids], rooms, soloActive: soloActiveCount() });
   });
   r.post('/close-room', (req, res) => {
     const room = findRoomByCodeOrId(String(req.body?.code ?? ''));

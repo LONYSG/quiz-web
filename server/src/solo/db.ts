@@ -10,19 +10,19 @@
 // =============================================================================
 
 import { grantBeltNow } from '../auth/guest.js';
-import { BELT_VERSION, SOLO, SOLO_POINTS_PER_CORRECT, VIDEO_POINTS, SOLO_RAMP_VERSION, soloRunPoints, type SoloEndReason, type SoloQuestionEnd } from '@quiz/shared';
+import { BELT_VERSION, SOLO, SOLO_RAMP_VERSION, soloRunPoints, type SoloEndReason, type SoloQuestionEnd } from '@quiz/shared';
 import { getPool, query } from '../db/pool.js';
 
 /**
  * ★★ R129 — skipped = "왕도는 있다"로 건너뛴 문제 수(flags.skipped · 판 줄을 만드는 그 문장에 — 부팅 정리 · 판 끝 포인트 식이 여기서 읽는다)
  */
-export async function insertSoloRun(a: { accountId: string; device: string | null; site: string | null; belt: boolean; skipped?: number }): Promise<string> {
+export async function insertSoloRun(a: { accountId: string; device: string | null; site: string | null; belt: boolean; skipped?: number; items?: Record<string, unknown> | null }): Promise<string> {
   const flags = a.skipped && a.skipped > 0 ? { pays: 1, skipped: a.skipped } : { pays: 1 };
   const r = await query<{ id: string }>(
-    `INSERT INTO solo_runs (account_id, device, site, ramp_version, belt_version, is_bot, flags)
-     SELECT a.id, $2, $3, $4, $5, a.stat_exclude IS NOT NULL, $6::jsonb FROM accounts a WHERE a.id = $1
+    `INSERT INTO solo_runs (account_id, device, site, ramp_version, belt_version, is_bot, flags, items)
+     SELECT a.id, $2, $3, $4, $5, a.stat_exclude IS NOT NULL, $6::jsonb, $7::jsonb FROM accounts a WHERE a.id = $1
      RETURNING id::text`,
-    [a.accountId, a.device, a.site, SOLO_RAMP_VERSION, a.belt ? BELT_VERSION : null, JSON.stringify(flags)],
+    [a.accountId, a.device, a.site, SOLO_RAMP_VERSION, a.belt ? BELT_VERSION : null, JSON.stringify(flags), a.items ? JSON.stringify(a.items) : null],
   );
   const id = r.rows[0]?.id;
   if (!id) throw new Error('solo_runs INSERT — 계정 없음');
@@ -197,18 +197,13 @@ export async function readBeltCard(accountId: string): Promise<{ belt: number | 
   }
 }
 
-/** ★ R123 — 판 시작 때 산 아이템 기록(서버가 다시 켜져도 안 쓴 것을 돌려줄 수 있게) */
-export async function setSoloRunItems(runId: string, items: Record<string, unknown>): Promise<void> {
-  await query(`UPDATE solo_runs SET items = $2::jsonb WHERE id = $1`, [runId, JSON.stringify(items)]);
-}
-
 /**
- * ★ R123 — 서버가 다시 켜져 닫힌 판(server_restart)의 아이템 값: 쓴 것(solo_answers.items)만 남기고 돌려준다.
+ * ★ R123 — 켤 때 끝낸 판(★★★ R168 solo/recover.ts)의 아이템 값: 쓴 것(solo_answers.items)만 남기고 돌려준다.
  *   items.open = true 인 판만(판이 정상으로 끝나면 엔진이 open 을 지운다).
  */
-async function refundRestartedItems(): Promise<void> {
+export async function refundRestartedItems(): Promise<void> {
   const r = await query<{ id: string; items: { spendId?: string; price?: Record<string, number>; open?: boolean; royal?: { from?: number; price?: number } | null } }>(
-    `SELECT id::text, items FROM solo_runs WHERE end_reason = 'server_restart' AND items ->> 'open' = 'true'`,
+    `SELECT id::text, items FROM solo_runs WHERE ended_at IS NOT NULL AND items ->> 'open' = 'true'`,
   );
   for (const run of r.rows) {
     const used = await query<{ item: string; n: string }>(`SELECT item, count(*)::text AS n FROM (SELECT unnest(items) AS item FROM solo_answers WHERE run_id = $1 AND items IS NOT NULL) s GROUP BY item`, [run.id]);
@@ -219,43 +214,6 @@ async function refundRestartedItems(): Promise<void> {
       else await query(`UPDATE point_spends SET amount = $2 WHERE id = $1`, [run.items.spendId, cost]);
     }
     await query(`UPDATE solo_runs SET items = items - 'open' || jsonb_build_object('refundedAtRestart', true) WHERE id = $1`, [run.id]);
-  }
-}
-
-/**
- * 부팅 정리 — 열린 솔로 판 닫기(그 판의 기록은 최고 기록 · 띠에 넣지 않는다 — server_restart) · 틀린 답 글 90일
- *   ★★ R127 — 맞힌 문제 포인트는 이 길에서도 준다(닫기와 같은 한 문장 · 새 코드가 연 판만(flags.pays) · 한 판에 한 줄).
- *   ★★★ R128 — 유튜브 기출 덤도 같은 줄에(solo_answers.video_id) · 해설 때 멈춘 판(paused_at)은 닫지 않는다(서버를 다시 켜도 이어 한다).
- *   ★★ R129 — "왕도는 있다"(flags.skipped): 판 기록 correct = 건너뛴 수 + 실제 맞힘 · 포인트는 실제 맞힘(solo_answers)만 —
- *     shared soloRunPoints 와 같은 셈(played = solo_answers 의 맞힘 · 기출 덤 = 그 가운데 기출).
- */
-export async function closeOpenSoloRuns(): Promise<number> {
-  try {
-    const r = await query(
-      `WITH closed AS (
-         UPDATE solo_runs s SET ended_at = now(), end_reason = 'server_restart',
-                correct = coalesce((s.flags ->> 'skipped')::int, 0) + coalesce((SELECT count(*) FROM solo_answers a WHERE a.run_id = s.id AND a.correct), 0),
-                asked = coalesce((SELECT count(*) FROM solo_answers a WHERE a.run_id = s.id), 0)
-          WHERE ended_at IS NULL AND paused_at IS NULL
-          RETURNING s.id, s.account_id, s.flags,
-                    coalesce((SELECT count(*) FROM solo_answers a WHERE a.run_id = s.id AND a.correct), 0) AS played,
-                    coalesce((SELECT count(*) FROM solo_answers a WHERE a.run_id = s.id AND a.correct AND a.video_id IS NOT NULL), 0) AS vc
-       ), granted AS (
-         INSERT INTO point_grants (account_id, amount, reason, ref_type, ref_id, note, seen_at)
-         SELECT account_id, played * $1 + vc * ($2 - $1), 'solo', 'solo_run', id,
-                '혼자 하기 맞힘 ' || played || CASE WHEN vc > 0 THEN ' (유튜브 기출 ' || vc || ' · +' || (vc * ($2 - $1)) || ')' ELSE '' END || ' (서버 다시 켬)', now()
-           FROM closed WHERE played > 0 AND flags ->> 'pays' = '1'
-         ON CONFLICT (ref_type, ref_id) WHERE reason = 'solo' DO NOTHING
-         RETURNING id
-       )
-       SELECT id FROM closed`,
-      [SOLO_POINTS_PER_CORRECT, VIDEO_POINTS],
-    );
-    await query(`UPDATE solo_answers SET wrong_texts = NULL WHERE wrong_texts IS NOT NULL AND created_at < now() - interval '90 days'`);
-    await refundRestartedItems();
-    return r.rowCount ?? 0;
-  } catch {
-    return 0;
   }
 }
 

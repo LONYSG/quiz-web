@@ -422,7 +422,8 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
   }, []);
 
   // ★★★ R128 D — 해설 단계(정답 + 해설 · 점 카운트 · 다음 문제 전)에서만 멈출 수 있다 · 멈춘 판 = last.pausedAt
-  const pausedAt = s.last?.pausedAt ?? null;
+  // ★★★ R168 — 또는 서버가 꺼져 문제 앞에서 멈춘 판(s.held · 해설 화면 없음)
+  const pausedAt = s.last?.pausedAt ?? s.held?.pausedAt ?? null;
   const canPause = s.phase === 'play' && s.last !== null && s.last.nextAt !== null && pausedAt === null;
   const lastN = s.last?.n ?? 0;
   const [pauseSent, setPauseSent] = useState(0);
@@ -463,7 +464,7 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
   };
   // ★★ R126 — [다음 문제] 버튼 · PC Enter: 남은 해설 + 점 카운트를 건너뛰고 곧바로 다음 문제(마지막 문제면 곧바로 끝 화면)
   //   해설이 뜬 때부터 다음 문제가 올 때까지 보이고 눌린다 · 한 번 보내면 답이 올 때까지 다시 안 보낸다(1.5초 뒤 풀림 — 서버가 아직 판정 전이었을 때)
-  const showNextBtn = s.last !== null && (s.last.nextAt !== null ? s.phase === 'play' : finalExplain);
+  const showNextBtn = s.held !== null || (s.last !== null && (s.last.nextAt !== null ? s.phase === 'play' : finalExplain));
   const [skipSent, setSkipSent] = useState(0);
   useEffect(() => {
     if (!skipSent) return undefined;
@@ -471,6 +472,12 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
     return () => window.clearTimeout(id);
   }, [skipSent]);
   const skipNow = () => {
+    if (s.held) {
+      if (skipSent === s.held.n) return;
+      setSkipSent(s.held.n);
+      resumePaused();
+      return;
+    }
     if (!s.last) return;
     if (s.phase === 'end') {
       setEndSeen(true);
@@ -828,6 +835,24 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
 
   // ── 진행(안 A) · 해설 · 카운트
   const last = s.last;
+  // ★★★ R168 — 멈춘 판의 단추 둘(해설 때 멈춤 · 서버 점검으로 멈춤이 같이 쓴다)
+  const pausedButtons = (n: number) => (
+    <>
+      <button type="button" className="solo-side-btn" data-solo-paused-quit onClick={() => setQuitOpen(true)}>
+        다시하기
+      </button>
+      <button type="button" className="primary solo-main-btn" data-solo-resume disabled={skipSent === n} onClick={skipNow}>
+        <span className="solo-main-label" data-align="center">
+          <Icon icon={Play} /> 이어 하기
+        </span>
+        {!mobile && (
+          <span className="solo-main-tail">
+            <kbd className="dim">Enter</kbd>
+          </span>
+        )}
+      </button>
+    </>
+  );
   const verdict = last ? (last.ok ? '정답!' : last.end === 'skip' ? '넘겼어요' : last.end === 'away' ? '화면을 벗어났어요' : last.giveup ? '포기' : '시간 끝') : '';
   return (
     <div className={`solo-screen solo-play${mobile && (vfit.kbOpen || vfit.low) ? ' solo-fit' : ''}${mobile && vfit.low && !vfit.kbOpen && window.innerWidth >= 700 && window.innerHeight >= 440 ? ' solo-fit-wide' : ''}`} data-solo="play">
@@ -915,21 +940,7 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
             {last && (showNextBtn || (pausedAt && last.nextAt !== null)) && (
               <div className="solo-explain-actions" data-solo-actions onPointerDown={(e) => e.stopPropagation()}>
                 {pausedAt && last.nextAt !== null ? (
-                  <>
-                    <button type="button" className="solo-side-btn" data-solo-paused-quit onClick={() => setQuitOpen(true)}>
-                      다시하기
-                    </button>
-                    <button type="button" className="primary solo-main-btn" data-solo-resume disabled={skipSent === last.n} onClick={skipNow}>
-                      <span className="solo-main-label" data-align="center">
-                        <Icon icon={Play} /> 이어 하기
-                      </span>
-                      {!mobile && (
-                        <span className="solo-main-tail">
-                          <kbd className="dim">Enter</kbd>
-                        </span>
-                      )}
-                    </button>
-                  </>
+                  pausedButtons(last.n)
                 ) : (
                   <>
                     {last.nextAt !== null && (
@@ -972,11 +983,27 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
               <p className="solo-paused-line" data-solo-paused={pausedAt ? last.n : undefined} aria-live="polite">
                 {pausedAt && (
                   <>
-                    <Icon icon={Pause} /> 일시정지됨
+                    <Icon icon={Pause} /> {s.byRestart ? '서버 점검으로 잠시 멈췄어요' : '일시정지됨'}
                   </>
                 )}
               </p>
             )}
+          </>
+        ) : s.held ? (
+          // ★★★ R168 — 서버가 다시 켜져 문제 앞에서 멈춘 판(멈춤 화면과 같은 단추 줄 · 같은 한 줄)
+          <>
+            <div className="q-head">
+              <span className="q-progress mono">{s.held.n}번째</span>
+            </div>
+            <p className="solo-held" data-solo-held={s.held.n}>
+              {s.held.n}번째 문제부터 이어 해요
+            </p>
+            <div className="solo-explain-actions" data-solo-actions>
+              {pausedButtons(s.held.n)}
+            </div>
+            <p className="solo-paused-line" data-solo-paused={s.held.n} aria-live="polite">
+              <Icon icon={Pause} /> 서버 점검으로 잠시 멈췄어요
+            </p>
           </>
         ) : countEndsAt !== null ? (
           <div className="solo-countdown" data-solo-countdown={startSec}>
@@ -1007,7 +1034,7 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
           onKeyDown={(e) => {
             if (e.key !== 'Enter' || e.nativeEvent.isComposing) return;
             e.preventDefault();
-            if (!active && s.last) {
+            if (!active && (s.last || s.held)) {
               if (!e.repeat) skipNow();
             } else send();
           }}

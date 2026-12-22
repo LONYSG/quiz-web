@@ -21,7 +21,10 @@ import { useTestDb } from './test-db.mjs';
 await useTestDb('r128-check');
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { ensureVideoMap, airedVideoOf, videoLinkOf, resetVideoMapForTest } = await import('../server/dist/db/videos.js');
-const { finishSoloRun, closeOpenSoloRuns } = await import('../server/dist/solo/db.js');
+const { finishSoloRun } = await import('../server/dist/solo/db.js');
+// ★★★ R168 — 부팅 정리는 solo/recover.ts 로 옮겼다(resume: false = 이을 수 없을 때의 길 — 기록 넣고 닫음)
+const { recoverOpenSoloRuns } = await import('../server/dist/solo/recover.js');
+const closeOpenSoloRuns = () => recoverOpenSoloRuns({ resume: false, belt: false });
 
 let pass = 0;
 let fail = 0;

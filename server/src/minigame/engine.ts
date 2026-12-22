@@ -15,6 +15,7 @@
 //   미니게임마다 순위 점수(참가자 수 − 최종 순위 + 1)를 게임 점수에 더한다(보너스는 포인트로만 — minigame_rewards) · N개가 끝나면 결과.
 // =============================================================================
 
+import { trackPersist, withDbRetry } from '../db/retry.js';
 import { randomInt } from 'node:crypto';
 import { config } from '../config.js';
 import {
@@ -130,7 +131,7 @@ export interface MinigameRun {
 }
 
 function fire(label: string, p: Promise<unknown>): void {
-  void p.catch((err) => logErr(`[minigame] ★ ${label} 기록 실패:`, err));
+  void trackPersist(p.catch((err) => logErr(`[minigame] ★ ${label} 기록 실패:`, err))); // ★ R168 — 꺼질 때 기다린다
 }
 
 /** ★ 판 진행(play) 밖의 단계 길이 — 검사용 배율(config.tuning.minigamePhaseScale)을 곱한다 */
@@ -660,7 +661,7 @@ function enterFinal(room: Room, run: MinigameRun, now: number): void {
       '보상',
       run.dbId.then(async (id) => {
         if (!id) return;
-        const inserted = await insertRewards(id, finals.map((f) => ({ accountId: f.accountId, amount: f.reward, rank: f.rank })));
+        const inserted = await withDbRetry(() => insertRewards(id, finals.map((f) => ({ accountId: f.accountId, amount: f.reward, rank: f.rank }))));
         console.log(`[minigame] ${room.id} 보상 ${inserted}건 (판 ${id})`);
       }),
     );
@@ -673,7 +674,7 @@ function enterFinal(room: Room, run: MinigameRun, now: number): void {
 function exitMinigame(room: Room, run: MinigameRun, reason: 'completed' | 'force_ended' | 'abandoned'): void {
   run.endReason = reason;
   const finals = run.final ?? [];
-  const done = run.dbId.then((id) => (id ? finishRun(id, reason, finals) : undefined));
+  const done = run.dbId.then((id) => (id ? withDbRetry(() => finishRun(id, reason, finals)) : undefined));
   fire('판 끝', done);
   // ★ R054 — 업적(미니게임 1위 · 기록) — 연습 아님 · 끝까지 간 판 · 최종 순위가 DB 에 들어간 뒤
   if (reason === 'completed') void done.then(() => checkAchievements(room, run.participants.map((p) => p.accountId), 300)).catch(() => undefined);

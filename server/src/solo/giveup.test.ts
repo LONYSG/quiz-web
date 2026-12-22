@@ -36,7 +36,7 @@ vi.mock('./db.js', () => ({
   }),
   readSoloMe: vi.fn(async () => null),
   recentSoloQuestionIds: vi.fn(async () => new Set<string>()),
-  setSoloRunItems: vi.fn(async () => undefined),
+
   savePausedRun: vi.fn(async () => undefined),
   clearPausedRun: vi.fn(async () => undefined),
   readPausedRun: vi.fn(async () => null),
@@ -74,6 +74,7 @@ describe('R139 1-A 혼자 하기 포기', () => {
     const r = last('solo.result');
     expect(r).toMatchObject({ n: 1, ok: false, end: 'timeout', giveup: true, lives: 2, answer: q ? expect.any(String) : '' });
     expect(r.nextAt).not.toBeNull();
+    await vi.advanceTimersByTimeAsync(0); // ★ R168 — 답 줄은 판마다 한 줄로 서서 쓴다
     expect(answers.at(-1)).toMatchObject({ n: 1, end: 'timeout', correct: false });
     // 같은 문제 두 번 · 다른 n 은 버린다
     expect(eng.soloGiveup('a1', 1)).toBe('bad');

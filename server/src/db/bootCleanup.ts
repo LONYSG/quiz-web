@@ -28,7 +28,9 @@
 import { query } from './pool.js';
 import { closeOpenRuns } from './minigames.js';
 import { deleteOldNearMisses } from './nearMisses.js';
-import { closeOpenSoloRuns } from '../solo/db.js';
+import { recoverOpenSoloRuns } from '../solo/recover.js';
+import { config } from '../config.js';
+import { logErr } from '../log.js';
 
 export interface BootCleanupResult {
   closedRooms: number;
@@ -51,8 +53,12 @@ export async function runBootCleanup(): Promise<BootCleanupResult> {
   await closeOpenRuns().catch(() => 0);
   // ★ R058 (D-252) — 근접 오답 보관 90일 (주기 작업 없이 부팅 때만)
   await deleteOldNearMisses().catch(() => 0);
-  // ★★★ R118 — 열린 솔로 판 닫기(server_restart · 그 판은 최고 기록 · 띠에 넣지 않는다) · 솔로 틀린 답 글 90일
-  await closeOpenSoloRuns().catch(() => 0);
+  // ★★★ R168 — 열린 솔로 판: 멈춘 판으로 되살리거나(이어 하기) · 못 이으면 최고 기록 · 띠 · 포인트까지 넣고 닫는다 · 솔로 틀린 답 글 90일
+  const solo = await recoverOpenSoloRuns({ resume: config.solo, belt: config.belt }).catch((err) => {
+    logErr('[boot] ★ 혼자 하기 열린 판 되살리기 실패:', err);
+    return null;
+  });
+  if (solo && solo.resumed + solo.finished + solo.failed > 0) console.log(`[boot] 혼자 하기 열린 판 — 이어 하게 멈춤 ${solo.resumed} · 기록 넣고 끝냄 ${solo.finished} · 실패 ${solo.failed}`);
 
   const rooms = await query(
     `UPDATE rooms

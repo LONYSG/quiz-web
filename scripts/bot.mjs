@@ -75,6 +75,7 @@ import { makeR123 } from './bot-r123.mjs';
 import { makeR127 } from './bot-r127.mjs';
 import { makeR128 } from './bot-r128.mjs';
 import { makeR129 } from './bot-r129.mjs';
+import { makeR168 } from './bot-r168.mjs';
 import { makeR137 } from './bot-r137.mjs';
 import { makeR138 } from './bot-r138.mjs';
 import { makeR139 } from './bot-r139.mjs';
@@ -187,6 +188,8 @@ const SCENARIO_ENV = {
   r129off: { SOLO: '1', SOLO_TEST_TIME_MS: '3000' },
   // ★★ R137 — 통계 제외 딱지(예외 · 봇) — 같이 하기 2문제 + 혼자 하기 + 보고 스크립트 · 가입(실 서버 모드)
   r137: { SOLO: '1', BELT: '1', SOLO_TEST_TIME_MS: '3000', RESOLVED_WAIT_MS: '200' },
+  // ★★★ R168 — 서버를 껐다 켜도 혼자 하기 판이 이어지는지(문제 20초 — 켜는 동안 안 끝나게)
+  r168: { SOLO: '1', BELT: '1', SOLO_TEST_TIME_MS: '20000' },
   r138e: { SONG_MODE_PLAY_MS: '4000', RESOLVED_WAIT_MS: '600', MINIGAME_PHASE_SCALE: '0.05' },
   // ★★★ R139 1-A — 혼자 하기 포기(문제 6초 · 다음 문제 0.15초)
   r139a: { SOLO: '1', BELT: '1', SOLO_TEST_TIME_MS: '6000', SOLO_TEST_NEXT_MS: '150' },
@@ -295,11 +298,16 @@ async function ensureServer() {
 }
 
 /** ★★★ R128 — 직접 띄운 서버를 끄고 다시 띄운다(멈춘 판이 서버 다시 켜기를 넘어 살아남는지) */
-async function restartServer() {
+async function restartServer({ graceful = false } = {}) {
   const p = bootedServer;
   if (!p) throw new Error('restartServer — 직접 띄운 서버가 아니다(이미 떠 있던 서버) · 서버를 끄고 봇을 다시 돌린다');
   const gone = new Promise((r) => p.once('exit', r));
-  stopBootedServer();
+  // ★★★ R168 — 윈도우의 kill 은 곧바로 죽임(kill -9 와 같다) → 신호로 끄는 길은 검사 서버의 /debug/shutdown 으로
+  if (graceful) {
+    const res = await fetch(`${BASE}/debug/shutdown`, { method: 'POST' });
+    if (!res.ok) throw new Error('/debug/shutdown ' + res.status);
+    bootedServer = null;
+  } else stopBootedServer();
   await gone;
   await ensureServer();
 }
@@ -11474,6 +11482,8 @@ const SCENARIOS = {
   r137: () => makeR137({ Bot, ROOT, DATABASE_URL, withDb, sleep, expect, expectTrue, checkSummary, answersForText, postJson, log }).r137(),
   trim: () => r123Scenarios().trim(),
   // ★★★ R138 — 찬종 12-03 피드백 (scripts/bot-r138.mjs)
+  // ★★★ R168 — 서버 다시 켜기(신호 · 갑자기 죽음) · 너그러운 판정 (scripts/bot-r168.mjs)
+  r168: () => makeR168({ makeBots, withDb, sleep, expect, expectTrue, checkSummary, answersForText, postJson, log, restartServer, startGame, BASE }).r168(),
   r138e: async () => {
     await makeR138({ makeBots, Bot, withDb, sleep, expect, expectTrue, checkSummary, answersForText, postJson, log }).r138e();
     return checkSummary();
