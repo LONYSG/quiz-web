@@ -1,0 +1,3994 @@
+{
+ "done": true,
+ "rev": "r4",
+ "cards": [
+  {
+   "id": 900055,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "none",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "some"
+   },
+   "rewrite": [],
+   "arbiter": [],
+   "also": [
+    {
+     "t": "굵은소금",
+     "by": [
+      "A"
+     ],
+     "why": [
+      "A: 힌트가 말하듯 흔히 부르는 이름. 다만 입자 크기로 부르는 말이라 범위 확인 필요"
+     ],
+     "rule": "A4",
+     "kind": "candidate"
+    },
+    {
+     "t": "천일제염",
+     "by": [
+      "A"
+     ],
+     "why": [
+      "A: 염전 소금을 한자말로 부르는 꼴. 제염 방법을 뜻하기도 해 확인 필요"
+     ],
+     "rule": "A2",
+     "kind": "candidate"
+    },
+    {
+     "t": "바닷소금",
+     "by": [
+      "B"
+     ],
+     "why": [
+      "B: 표준국어대사전이 천일염과 같은 말로 적은 이름"
+     ],
+     "rule": "A4",
+     "kind": "candidate"
+    }
+   ],
+   "fact": [],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": true,
+   "blind": [
+    "천일염",
+    "천일염"
+   ]
+  },
+  {
+   "id": 900022,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "none",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "some"
+   },
+   "rewrite": [],
+   "arbiter": [],
+   "also": [
+    {
+     "t": "해고예고",
+     "by": [
+      "A",
+      "B"
+     ],
+     "why": [
+      "A: 미리 알리는 절차이지 지급하는 돈이 아니다",
+      "B: 돈이 아니라 미리 알리는 절차를 가리킨다"
+     ],
+     "rule": "A8",
+     "kind": "doubt"
+    },
+    {
+     "t": "해고수당",
+     "by": [
+      "A",
+      "B"
+     ],
+     "why": [
+      "A: 일상에서 줄여 부르는 말로 낼 수 있다",
+      "B: 일상에서 예고 없이 잘릴 때 받는 돈을 줄여 부르는 말"
+     ],
+     "rule": "A4",
+     "kind": "candidate"
+    },
+    {
+     "t": "예고수당",
+     "by": [
+      "A"
+     ],
+     "why": [
+      "A: 질문이 해고 상황을 이미 말해 앞말을 떼어 부를 수 있다"
+     ],
+     "rule": "A1",
+     "kind": "candidate"
+    }
+   ],
+   "fact": [
+    {
+     "key": "q1",
+     "at": "q",
+     "text": "해고는 30일 전 예고",
+     "kind": "second",
+     "seen": "https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202306220914519981000",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "해고는 30일 전 예고",
+       "url": "https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202306220914519981000",
+       "quote": "근로자를 해고하려고 하는 경우 적어도 30일전에 해고 예고하거나"
+      }
+     ]
+    },
+    {
+     "key": "exp4",
+     "at": "exp",
+     "text": "계속 근로 3개월 미만은 제외",
+     "kind": "second",
+     "seen": "https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202306220914519981000",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "계속 근로 3개월 미만은 제외",
+       "url": "https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202306220914519981000",
+       "quote": "근로자가 계속 근로한 기간이 3개월 미만인 경우"
+      }
+     ]
+    },
+    {
+     "key": "q6",
+     "at": "q",
+     "text": "30일 전에 알려야 함",
+     "kind": "second",
+     "seen": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=286771&efYd=20261210",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "30일 전에 알려야 함",
+       "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=286771&efYd=20261210",
+       "quote": "적어도 30일 전에 예고를 하여야 하고"
+      }
+     ]
+    },
+    {
+     "key": "exp7",
+     "at": "exp",
+     "text": "3개월 미만 제외",
+     "kind": "second",
+     "seen": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=286771&efYd=20261210",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "3개월 미만 제외",
+       "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=286771&efYd=20261210",
+       "quote": "근로자가 계속 근로한 기간이 3개월 미만인 경우"
+      }
+     ]
+    }
+   ],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": true,
+   "blind": [
+    "해고예고수당",
+    "해고예고수당"
+   ]
+  },
+  {
+   "id": 900017,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "none",
+    "explain": "both",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "some"
+   },
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "both",
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "두 문장 모두 주현미의 음반 경력이라 메들리에 대해 새로 얻는 것이 거의 없다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "arbiter": [],
+   "also": [
+    {
+     "t": "혼성곡",
+     "by": [
+      "A"
+     ],
+     "why": [
+      "A: 문서 첫머리가 접속곡과 함께 적은 다른 이름"
+     ],
+     "rule": "A4",
+     "kind": "candidate"
+    }
+   ],
+   "fact": [
+    {
+     "key": "exp8",
+     "at": "exp",
+     "text": "첫 히트곡 전",
+     "kind": "second",
+     "seen": "https://www.imaeil.com/page/view/2026012921340044180",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "첫 히트곡 전",
+       "url": "https://www.imaeil.com/page/view/2026012921340044180",
+       "quote": "'비내리는 영동교'(1985)를 첫 히트곡으로 띄울 수 있었다."
+      }
+     ]
+    }
+   ],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": false,
+   "blind": [
+    "메들리",
+    "메들리"
+   ]
+  },
+  {
+   "id": 900008,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "none",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "some"
+   },
+   "rewrite": [],
+   "arbiter": [],
+   "also": [
+    {
+     "t": "행정심판청구",
+     "by": [
+      "A"
+     ],
+     "why": [
+      "A: 절차 이름에 청구를 붙여 답할 수 있다"
+     ],
+     "rule": "A2",
+     "kind": "candidate"
+    }
+   ],
+   "fact": [],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": true,
+   "blind": [
+    "행정심판",
+    "행정심판"
+   ]
+  },
+  {
+   "id": 900041,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "none",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "some"
+   },
+   "rewrite": [],
+   "arbiter": [],
+   "also": [
+    {
+     "t": "각괄호",
+     "by": [
+      "A",
+      "B"
+     ],
+     "why": [
+      "A: [ ]를 모양대로 부르는 이름으로 쓰이는 일이 있다",
+      "B: [ ]를 모양대로 부르는 이름"
+     ],
+     "rule": "A4",
+     "kind": "candidate"
+    },
+    {
+     "t": "꺾쇠괄호",
+     "by": [
+      "B"
+     ],
+     "why": [
+      "B: 위키 괄호 문서가 대괄호 그림 아래에 함께 적은 이름"
+     ],
+     "rule": "A4",
+     "kind": "candidate"
+    }
+   ],
+   "fact": [],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": true,
+   "blind": [
+    "대괄호",
+    "대괄호"
+   ]
+  },
+  {
+   "id": 900037,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "one",
+    "hint": "none",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "some"
+   },
+   "rewrite": [],
+   "arbiter": [
+    {
+     "k": "question",
+     "why": "한쪽만 흠",
+     "issues": [
+      {
+       "key": "Q8",
+       "text": "",
+       "why": "\"늦게 방을 비우는 일을 뜻하는 영어 표현\"은 순수한 번역 문제 꼴이다 / 모자란 단서: 쓰임의 장면 — 설명을 영어 두 낱말로 옮기면 답이 된다",
+       "by": "B"
+      }
+     ],
+     "n": "g1"
+    }
+   ],
+   "also": [
+    {
+     "t": "레이트 아웃",
+     "by": [
+      "B"
+     ],
+     "why": [
+      "B: 호텔 안내에서 줄여 부를 법한 꼴"
+     ],
+     "rule": "A4",
+     "kind": "candidate"
+    }
+   ],
+   "fact": [
+    {
+     "key": "exp5",
+     "at": "exp",
+     "text": "객실 사정에 따라 가능 여부가 달라지고 1박 요금에 맞먹기도 함",
+     "kind": "second",
+     "seen": "https://nol.yanolja.com/stay/domestic/10069792",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "객실 사정에 따라 가능 여부가 달라지고 1박 요금에 맞먹기도 함"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "객실 사정에 따라",
+       "url": "https://nol.yanolja.com/stay/domestic/10069792",
+       "quote": "객실 상황에 따라 요청이 불가할 수도"
+      }
+     ]
+    },
+    {
+     "key": "exp7",
+     "at": "exp",
+     "text": "1박 요금에 맞먹기도",
+     "kind": "second",
+     "seen": "https://www.skyscanner.co.kr/hotels/advice/hidden-hotel-fees",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1박 요금에 맞먹기도",
+       "url": "https://www.skyscanner.co.kr/hotels/advice/hidden-hotel-fees",
+       "quote": "레이트 체크아웃 요금을 부과하거나 추가 1박 요금을 청구할 수 있습니다."
+      }
+     ]
+    }
+   ],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": false,
+   "blind": [
+    "레이트 체크아웃",
+    "레이트 체크아웃"
+   ]
+  },
+  {
+   "id": 900021,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "none",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "one",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "some"
+   },
+   "rewrite": [],
+   "arbiter": [
+    {
+     "k": "unique",
+     "why": "한쪽만",
+     "A": {
+      "v": [
+       "multi"
+      ],
+      "kind": "음료 이름의 꼬리말",
+      "rival": "스쿼시",
+      "why": "국어사전의 스쿼시는 \"과일즙을 소다수로 묽게 하고 설탕을 넣은 음료수\"라 과즙 · 설탕 · 음료가 맞고 레몬스쿼시처럼 과일 이름 뒤에 붙는다. https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%8A%A4%EC%BF%BC%EC%8B%9C"
+     },
+     "B": {
+      "v": [
+       "ok"
+      ],
+      "kind": "음료 이름의 뒷말",
+      "rival": "주스",
+      "block": "설탕이나 꿀을 넣어"
+     },
+     "n": "g2"
+    }
+   ],
+   "also": [
+    {
+     "t": "과일 에이드",
+     "by": [
+      "B"
+     ],
+     "why": [
+      "B: 뒤에 붙이는 말을 물었는데 과일이라는 꾸밈을 덧붙인 꼴"
+     ],
+     "rule": "A8",
+     "kind": "doubt"
+    }
+   ],
+   "fact": [
+    {
+     "key": "exp6",
+     "at": "exp",
+     "text": "탄산수에 구연산 등을 넣은 음료도 레몬에이드",
+     "kind": "open",
+     "ev": [
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "탄산수에 구연산 등을 넣은 음료도 레몬에이드",
+       "url": "https://en.wikipedia.org/w/index.php?title=Lemonade&action=raw",
+       "gist": "상업 제품이 구연산에 기대는 경향이 있다는 영문 문장만 봄 · 탄산수+구연산을 그대로 말한 대목은 못 봄"
+      }
+     ]
+    }
+   ],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": false,
+   "blind": [
+    "에이드",
+    "에이드"
+   ]
+  },
+  {
+   "id": 900025,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "none",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "some"
+   },
+   "rewrite": [],
+   "arbiter": [],
+   "also": [
+    {
+     "t": "오륜투지",
+     "by": [
+      "A"
+     ],
+     "why": [
+      "A: 백과가 함께 적은 다른 이름"
+     ],
+     "rule": "A4",
+     "kind": "candidate"
+    }
+   ],
+   "fact": [],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": true,
+   "blind": [
+    "오체투지",
+    "오체투지"
+   ],
+   "counter": true
+  },
+  {
+   "id": 900009,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "none",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "none"
+   },
+   "rewrite": [],
+   "arbiter": [],
+   "also": [],
+   "fact": [],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": true,
+   "blind": [
+    "기관",
+    "기관"
+   ]
+  },
+  {
+   "id": 900004,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "none",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "some"
+   },
+   "rewrite": [],
+   "arbiter": [],
+   "also": [
+    {
+     "t": "예탁금",
+     "by": [
+      "A",
+      "B"
+     ],
+     "why": [
+      "A: 주식을 사려고 증권사에 맡긴 현금을 부르는 다른 말",
+      "B: 증시 뉴스가 투자자예탁금이라 부르는 같은 대기 자금"
+     ],
+     "rule": "A4",
+     "kind": "candidate"
+    },
+    {
+     "t": "고객예탁금",
+     "by": [
+      "A"
+     ],
+     "why": [
+      "A: 같은 돈을 증시 뉴스에서 부르는 이름"
+     ],
+     "rule": "A4",
+     "kind": "candidate"
+    }
+   ],
+   "fact": [
+    {
+     "key": "hint3",
+     "at": "hint",
+     "text": "D+1 · D+2가 함께 표시",
+     "kind": "second",
+     "seen": "https://kbthink.com/stock/deposit.html",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "D+1 · D+2가 함께 표시",
+       "url": "https://kbthink.com/stock/deposit.html",
+       "quote": "주식 앱을 보면 예수금과 함께"
+      }
+     ]
+    },
+    {
+     "key": "exp4",
+     "at": "exp",
+     "text": "당일 주문은 되지만 출금은 D+2",
+     "kind": "second",
+     "seen": "https://www.tossbank.com/articles/deposit",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "당일 주문은 되지만 출금은 D+2",
+       "url": "https://www.tossbank.com/articles/deposit",
+       "quote": "출금가능금액은 D+2인 수요일이 되어야"
+      }
+     ]
+    },
+    {
+     "key": "hint8",
+     "at": "hint",
+     "text": "D+1, D+2 표시",
+     "kind": "second",
+     "seen": "https://kbthink.com/stock/deposit.html",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "D+1, D+2 표시",
+       "url": "https://kbthink.com/stock/deposit.html",
+       "quote": "주식 앱을 보면 예수금과 함께 D+1, D+2가 보일 거예요."
+      }
+     ]
+    }
+   ],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": true,
+   "blind": [
+    "예수금",
+    "예수금"
+   ]
+  },
+  {
+   "id": 900033,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "both",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "some"
+   },
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "\"두 곳을 이렇게 지정\"은 질문의 되풀이이고, 일국양제는 한 나라 안에서 법과 자치를 따로 둔다는 질문의 말을 바꿔 부른 것이라 명칭으로 가는 새 장면이 없다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "arbiter": [],
+   "also": [
+    {
+     "t": "특구",
+     "by": [
+      "A"
+     ],
+     "why": [
+      "A: 문서가 줄여 부른다고 적었다. 다만 넓은 말이라 확인 필요"
+     ],
+     "rule": "A4",
+     "kind": "candidate"
+    }
+   ],
+   "fact": [],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": false,
+   "blind": [
+    "특별행정구",
+    "특별행정구"
+   ]
+  },
+  {
+   "id": 900019,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "none",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "some"
+   },
+   "rewrite": [],
+   "arbiter": [],
+   "also": [
+    {
+     "t": "단위가격표시",
+     "by": [
+      "A",
+      "B"
+     ],
+     "why": [
+      "A: 값이 아니라 표시하는 일을 가리킨다",
+      "B: 값이 아니라 값을 적는 일을 가리킨다"
+     ],
+     "rule": "A8",
+     "kind": "doubt"
+    },
+    {
+     "t": "단위가격표시제",
+     "by": [
+      "A",
+      "B"
+     ],
+     "why": [
+      "A: 값이 아니라 제도 이름이다",
+      "B: 값이 아니라 제도 이름이다"
+     ],
+     "rule": "A8",
+     "kind": "doubt"
+    },
+    {
+     "t": "단가",
+     "by": [
+      "A",
+      "B"
+     ],
+     "why": [
+      "A: 한 단위의 값을 뜻해 같은 것을 물은 사람이 낼 법하다",
+      "B: 물건 한 단위의 값을 흔히 부르는 말"
+     ],
+     "rule": "A4",
+     "kind": "candidate"
+    },
+    {
+     "t": "단위당 가격",
+     "by": [
+      "A"
+     ],
+     "why": [
+      "A: 같은 값을 풀어 부르는 꼴"
+     ],
+     "rule": "A4",
+     "kind": "candidate"
+    }
+   ],
+   "fact": [
+    {
+     "key": "hint3",
+     "at": "hint",
+     "text": "대형마트에서 100g당 · 100mL당 표시",
+     "kind": "second",
+     "seen": "https://www.korea.kr/news/policyNewsView.do?newsId=148934673",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "대형마트에서 100g당 · 100mL당 표시",
+       "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148934673",
+       "quote": "단위가격표시제는 현재 대형마트 등을 중심으로 의무 시행 중"
+      }
+     ]
+    },
+    {
+     "key": "exp4",
+     "at": "exp",
+     "text": "90g 1200원은 1333원 · 묶음은 2000원",
+     "kind": "second",
+     "seen": "https://www.korea.kr/news/policyNewsView.do?newsId=148961947",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "90g 1200원은 1333원 · 묶음은 2000원",
+       "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148961947",
+       "quote": "A과자 90g 1200원(100g당 1333원), 30g 4개 묶음상품 2400원(100g당 2000원)"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "90g 1200원과 30g 4개 묶음",
+       "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148961947",
+       "quote": "A과자 90g 1200원(100g당 1333원), 30g 4개 묶음상품 2400원(100g당 2000원)"
+      }
+     ]
+    }
+   ],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": true,
+   "blind": [
+    "단위가격",
+    "단위가격"
+   ]
+  },
+  {
+   "id": 900018,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "one",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "some"
+   },
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "\"다음 페이지를 누를 필요가 없다\"는 질문의 \"맨 밑에 새 내용이 자동으로 붙는다\"를 뒤집어 말한 것이다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "arbiter": [],
+   "also": [
+    {
+     "t": "infinite scroll",
+     "by": [
+      "A",
+      "B"
+     ],
+     "why": [
+      "A: -ing 없이 더 흔히 부르는 꼴",
+      "B: 영어에서 -ing 없이도 부르는 꼴"
+     ],
+     "rule": "A2",
+     "kind": "candidate"
+    },
+    {
+     "t": "인피니티 스크롤",
+     "by": [
+      "A"
+     ],
+     "why": [
+      "A: 소리 옮김을 달리 적은 꼴"
+     ],
+     "rule": "A5",
+     "kind": "candidate"
+    },
+    {
+     "t": "무한 스크롤링",
+     "by": [
+      "B"
+     ],
+     "why": [
+      "B: -링을 붙여 부르는 꼴"
+     ],
+     "rule": "A3",
+     "kind": "candidate"
+    },
+    {
+     "t": "엔드리스 스크롤",
+     "by": [
+      "B"
+     ],
+     "why": [
+      "B: 이미 든 영어 이름의 소리 옮김"
+     ],
+     "rule": "A2",
+     "kind": "candidate"
+    }
+   ],
+   "fact": [],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": false,
+   "blind": [
+    "무한 스크롤",
+    "무한 스크롤"
+   ]
+  },
+  {
+   "id": 900032,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "none",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "none"
+   },
+   "rewrite": [],
+   "arbiter": [],
+   "also": [],
+   "fact": [
+    {
+     "key": "exp4",
+     "at": "exp",
+     "text": "햇빛이 닿지 않는 서늘한 곳에 보관 · 설명서를 따름",
+     "kind": "open",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "햇빛이 닿지 않는 서늘한 곳에 보관 · 설명서를 따름"
+      }
+     ]
+    }
+   ],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": true,
+   "blind": [
+    "좌약",
+    "좌약"
+   ],
+   "counter": true
+  },
+  {
+   "id": 900047,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "one",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "some"
+   },
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "질문이 이미 \"저장하거나 활용하려고\"라고 말했다. 땅속 주입은 그 저장을 풀어 쓴 것이라 \"포집\"으로 가는 새 단서가 아니다",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "arbiter": [],
+   "also": [
+    {
+     "t": "CCUS",
+     "by": [
+      "A",
+      "B"
+     ],
+     "why": [
+      "A: 포집 · 활용 · 저장 전체를 가리켜 모으는 단계 하나가 아니다",
+      "B: 모으는 단계만 묻는데 활용·저장까지 묶은 말"
+     ],
+     "rule": "A8",
+     "kind": "doubt"
+    },
+    {
+     "t": "CCS",
+     "by": [
+      "A",
+      "B"
+     ],
+     "why": [
+      "A: 포집과 저장을 합친 말이다",
+      "B: 모으는 단계만 묻는데 저장까지 묶은 말"
+     ],
+     "rule": "A8",
+     "kind": "doubt"
+    },
+    {
+     "t": "탄소 포집·저장",
+     "by": [
+      "A",
+      "B"
+     ],
+     "why": [
+      "A: 두 단계를 합친 말이다",
+      "A: 두 단계를 합친 말이다",
+      "B: 저장 단계까지 포함한 더 넓은 말",
+      "B: 저장 단계까지 포함한 더 넓은 말"
+     ],
+     "rule": "A8",
+     "kind": "doubt"
+    },
+    {
+     "t": "포집",
+     "by": [
+      "A",
+      "B"
+     ],
+     "why": [
+      "A: 질문이 CO₂를 이미 말해 앞말 없이 같은 단계를 가리킨다",
+      "B: 질문이 CO₂를 이미 말해 탄소를 떼어도 같은 답 · 가림 답도 이 꼴"
+     ],
+     "rule": "A1",
+     "kind": "candidate"
+    },
+    {
+     "t": "이산화탄소 포집",
+     "by": [
+      "A",
+      "B"
+     ],
+     "why": [
+      "A: 법이 쓰는 이름",
+      "B: 법령이 쓰는 풀어 쓴 이름"
+     ],
+     "rule": "A4",
+     "kind": "candidate"
+    },
+    {
+     "t": "CO₂ 포집",
+     "by": [
+      "A"
+     ],
+     "why": [
+      "A: 질문의 표기를 그대로 쓴 꼴"
+     ],
+     "rule": "A4",
+     "kind": "candidate"
+    }
+   ],
+   "fact": [],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": false,
+   "blind": [
+    "포집",
+    "포집"
+   ]
+  },
+  {
+   "id": 900045,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "none",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "none"
+   },
+   "rewrite": [],
+   "arbiter": [],
+   "also": [],
+   "fact": [],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": true,
+   "blind": [
+    "사동사",
+    "사동사"
+   ],
+   "counter": true
+  },
+  {
+   "id": 900039,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "none",
+    "explain": "one",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "none"
+   },
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "두 문장 모두 정전식 화면의 원리이고 정답인 도체(전기가 잘 통하는 재료)와의 이어짐을 말하지 않는다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "arbiter": [],
+   "also": [],
+   "fact": [],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": false,
+   "blind": [
+    "도체",
+    "도체"
+   ]
+  },
+  {
+   "id": 900030,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "both",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "both",
+    "dup": "none",
+    "also": "some"
+   },
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "\"이 사람의 설명을 들으며 감상\"은 질문의 \"전시물을 설명해 주는 안내인\"을 되풀이한다. 큐레이터는 대비일 뿐 외래어 이름으로 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "arbiter": [
+    {
+     "k": "cat",
+     "why": "분류가 갈림",
+     "A": {
+      "v": "unsure",
+      "why": "안내인을 부르는 말이라 미술 사조는 아닌 듯하나 옮길 소분류를 정하지 못함"
+     },
+     "B": {
+      "v": "unsure",
+      "why": "도슨트는 미술 사조가 아닌데 더 맞는 칸을 확인하지 못함"
+     },
+     "n": "g3"
+    }
+   ],
+   "also": [
+    {
+     "t": "전시해설사",
+     "by": [
+      "A",
+      "B"
+     ],
+     "why": [
+      "A: 질문이 외래어를 물었는데 우리말 이름이다",
+      "B: 질문이 외래어를 물었는데 우리말 이름이다"
+     ],
+     "rule": "A8",
+     "kind": "doubt"
+    },
+    {
+     "t": "도센트",
+     "by": [
+      "A",
+      "B"
+     ],
+     "why": [
+      "A: 소리 옮김을 달리 적은 꼴",
+      "B: 같은 낱말의 다른 소리 옮김"
+     ],
+     "rule": "A5",
+     "kind": "candidate"
+    }
+   ],
+   "fact": [],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": false,
+   "blind": [
+    "도슨트",
+    "도슨트"
+   ]
+  },
+  {
+   "id": 900038,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "none",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "none"
+   },
+   "rewrite": [],
+   "arbiter": [],
+   "also": [],
+   "fact": [],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": true,
+   "blind": [
+    "방전",
+    "방전"
+   ]
+  },
+  {
+   "id": 900058,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "none",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "some"
+   },
+   "rewrite": [],
+   "arbiter": [],
+   "also": [
+    {
+     "t": "스리 앤드 투",
+     "by": [
+      "A"
+     ],
+     "why": [
+      "A: 사전이 비슷한말로 적었다"
+     ],
+     "rule": "A4",
+     "kind": "candidate"
+    },
+    {
+     "t": "쓰리투",
+     "by": [
+      "A"
+     ],
+     "why": [
+      "A: 중계에서 흔히 부르는 말"
+     ],
+     "rule": "A4",
+     "kind": "candidate"
+    }
+   ],
+   "fact": [],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": true,
+   "blind": [
+    "풀카운트",
+    "풀카운트"
+   ]
+  },
+  {
+   "id": 900028,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "none",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "one",
+    "dup": "none",
+    "also": "none"
+   },
+   "rewrite": [],
+   "arbiter": [
+    {
+     "k": "cat",
+     "why": "분류가 갈림",
+     "A": {
+      "v": "unsure",
+      "why": "시대 일반의 단위라 고대 문명에는 안 맞아 보이나 옮길 곳이 분명하지 않음"
+     },
+     "B": {
+      "v": "move",
+      "to": "생활·상식 > 절기·기념일·축제 > 달력·역법"
+     },
+     "n": "g4"
+    }
+   ],
+   "also": [],
+   "fact": [
+    {
+     "key": "hint3",
+     "at": "hint",
+     "text": "1901~2000년이 스무 번째",
+     "kind": "second",
+     "seen": "https://aa.usno.navy.mil/faq/millennium",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1901~2000년이 스무 번째",
+       "url": "https://aa.usno.navy.mil/faq/millennium",
+       "quote": "the 20th century comprises the years AD 1901-2000"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1901~2000년이 20세기",
+       "url": "https://aa.usno.navy.mil/faq/millennium",
+       "quote": "the 20th century comprises the years AD 1901-2000."
+      }
+     ]
+    },
+    {
+     "key": "exp4",
+     "at": "exp",
+     "text": "0년이 없음",
+     "kind": "second",
+     "seen": "https://aa.usno.navy.mil/faq/millennium",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "0년이 없음",
+       "url": "https://aa.usno.navy.mil/faq/millennium",
+       "quote": "That is, there is no year 0."
+      }
+     ]
+    },
+    {
+     "key": "exp5",
+     "at": "exp",
+     "text": "21세기는 2001~2100년",
+     "kind": "second",
+     "seen": "https://aa.usno.navy.mil/faq/millennium",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "21세기는 2001~2100년",
+       "url": "https://aa.usno.navy.mil/faq/millennium",
+       "quote": "began on 1 January 2001 and will continue through 31 December 2100"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "21세기는 2001~2100년",
+       "url": "https://aa.usno.navy.mil/faq/millennium",
+       "quote": "began on 1 January 2001 and will continue through 31 December 2100."
+      }
+     ]
+    },
+    {
+     "key": "q6",
+     "at": "q",
+     "text": "100년 단위의 기간",
+     "kind": "second",
+     "seen": "https://ko.wikipedia.org/wiki/세기",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "100년 단위의 기간",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%84%B8%EA%B8%B0&action=raw",
+       "quote": "또는 10[[연대 (연도)|연대]]의 기간을 의미한다"
+      }
+     ]
+    },
+    {
+     "key": "exp8",
+     "at": "exp",
+     "text": "0년 없음",
+     "kind": "second",
+     "seen": "https://aa.usno.navy.mil/faq/millennium",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "0년 없음",
+       "url": "https://aa.usno.navy.mil/faq/millennium",
+       "quote": "That is, there is no year 0."
+      }
+     ]
+    }
+   ],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": false,
+   "blind": [
+    "세기",
+    "세기"
+   ]
+  },
+  {
+   "id": 900048,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "none",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "none"
+   },
+   "rewrite": [],
+   "arbiter": [],
+   "also": [],
+   "fact": [
+    {
+     "key": "exp4",
+     "at": "exp",
+     "text": "다음 생리 예정일에서 약 2주 전",
+     "kind": "second",
+     "seen": "https://www.nhis.or.kr/magazin/145/html/sub6.html",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "다음 생리 예정일에서 약 2주 전",
+       "url": "https://www.nhis.or.kr/magazin/145/html/sub6.html",
+       "quote": "배란일은 대체로 다음 생리예정일로부터 14일 전을 말한다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "다음 생리 예정일 14일 전",
+       "url": "https://www.nhis.or.kr/magazin/145/html/sub6.html",
+       "quote": "배란일은 대체로 다음 생리예정일로부터 14일 전을 말한다."
+      }
+     ]
+    }
+   ],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": true,
+   "blind": [
+    "배란",
+    "배란"
+   ]
+  },
+  {
+   "id": 900016,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "none",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "none"
+   },
+   "rewrite": [],
+   "arbiter": [],
+   "also": [],
+   "fact": [],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": true,
+   "blind": [
+    "항상성",
+    "항상성"
+   ]
+  },
+  {
+   "id": 900012,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "none",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "some"
+   },
+   "rewrite": [],
+   "arbiter": [],
+   "also": [
+    {
+     "t": "종전 협정",
+     "by": [
+      "A",
+      "B"
+     ],
+     "why": [
+      "A: 전쟁을 끝내는 협정이라는 뜻으로 뉴스에서 흔히 써서 떠올림",
+      "B: 전쟁을 끝내는 약속이라 방에서 낼 법한 말"
+     ],
+     "rule": "A4",
+     "kind": "candidate"
+    },
+    {
+     "t": "종전 조약",
+     "by": [
+      "A"
+     ],
+     "why": [
+      "A: 종전 협정의 꼬리말 갈래"
+     ],
+     "rule": "A4",
+     "kind": "candidate"
+    },
+    {
+     "t": "강화 협정",
+     "by": [
+      "A"
+     ],
+     "why": [
+      "A: 강화 조약과 평화 협정을 섞은 꼴"
+     ],
+     "rule": "A2",
+     "kind": "candidate"
+    }
+   ],
+   "fact": [],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": true,
+   "blind": [
+    "평화 협정",
+    "평화 협정"
+   ]
+  },
+  {
+   "id": 900023,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "none",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "some"
+   },
+   "rewrite": [],
+   "arbiter": [],
+   "also": [
+    {
+     "t": "점장도법",
+     "by": [
+      "A",
+      "B"
+     ],
+     "why": [
+      "A: 문서 첫머리에 다른 이름으로 적혀 있음",
+      "B: 문서 첫머리가 \"또는 점장도법\"으로 적은 다른 이름"
+     ],
+     "rule": "A4",
+     "kind": "candidate"
+    }
+   ],
+   "fact": [
+    {
+     "key": "q1",
+     "at": "q",
+     "text": "방위가 일정한 길이 직선 · 1569년",
+     "kind": "second",
+     "seen": "https://ko.wikipedia.org/wiki/메르카토르_도법",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "방위가 일정한 길이 직선 · 1569년",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A9%94%EB%A5%B4%EC%B9%B4%ED%86%A0%EB%A5%B4_%EB%8F%84%EB%B2%95&action=raw",
+       "quote": "[[1569년]] [[네덜란드]]의 [[게르하르두스 메르카토르]]가 발표한 [[지도 투영법]]"
+      }
+     ]
+    },
+    {
+     "key": "exp5",
+     "at": "exp",
+     "text": "아프리카가 약 14배",
+     "kind": "second",
+     "seen": "https://www.worldatlas.com/geography/why-greenland-looks-so-big-on-maps.html",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "아프리카가 약 14배",
+       "url": "https://www.worldatlas.com/geography/why-greenland-looks-so-big-on-maps.html",
+       "quote": "Africa comes out 14 times larger"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "아프리카가 약 14배",
+       "url": "https://www.worldatlas.com/geography/why-greenland-looks-so-big-on-maps.html",
+       "quote": "Africa is about fourteen times larger"
+      }
+     ]
+    },
+    {
+     "key": "q7",
+     "at": "q",
+     "text": "1569년 발표",
+     "kind": "second",
+     "seen": "https://ko.wikipedia.org/wiki/메르카토르_도법",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1569년 발표",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A9%94%EB%A5%B4%EC%B9%B4%ED%86%A0%EB%A5%B4_%EB%8F%84%EB%B2%95&action=raw",
+       "quote": "[[1569년]] [[네덜란드]]의 [[게르하르두스 메르카토르]]가 발표한"
+      }
+     ]
+    }
+   ],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": true,
+   "blind": [
+    "메르카토르 도법",
+    "메르카토르 도법"
+   ]
+  },
+  {
+   "id": 900027,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "none",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "none"
+   },
+   "rewrite": [],
+   "arbiter": [],
+   "also": [],
+   "fact": [
+    {
+     "key": "q5",
+     "at": "q",
+     "text": "698~926년 신라 통일 이후 발해까지",
+     "kind": "second",
+     "seen": "https://ko.wikipedia.org/wiki/남북국_시대",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "698~926년 신라 통일 이후 발해까지",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%82%A8%EB%B6%81%EA%B5%AD_%EC%8B%9C%EB%8C%80&action=raw",
+       "quote": "'''남북국 시대'''(南北國時代, 698년 - 926년)"
+      }
+     ]
+    }
+   ],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": true,
+   "blind": [
+    "남북국시대",
+    "남북국시대"
+   ]
+  },
+  {
+   "id": 900059,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "none",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "both",
+    "dup": "none",
+    "also": "some"
+   },
+   "rewrite": [],
+   "arbiter": [
+    {
+     "k": "cat",
+     "why": "분류가 갈림",
+     "A": {
+      "v": "unsure",
+      "why": "말의 유래를 묻지 않는데 분류가 말 유래이며 딱 맞는 중분류가 보이지 않음"
+     },
+     "B": {
+      "v": "unsure",
+      "why": "말 유래를 묻는 카드가 아닌데 말 유래에 들어 있음. 더 맞는 소분류를 정하지 못함"
+     },
+     "n": "g5"
+    }
+   ],
+   "also": [
+    {
+     "t": "가짜 이름",
+     "by": [
+      "A"
+     ],
+     "why": [
+      "A: 같은 대상을 쉬운 우리말로 답할 수 있어 떠올림"
+     ],
+     "rule": "A4",
+     "kind": "candidate"
+    }
+   ],
+   "fact": [],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": false,
+   "blind": [
+    "가명",
+    "가명"
+   ]
+  },
+  {
+   "id": 900040,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "both",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "none"
+   },
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "전류가 흐르는 선이 끊어지면 불이 안 켜진다는 말은 질문의 기능을 다시 말한 것",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "arbiter": [],
+   "also": [],
+   "fact": [],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": false,
+   "blind": [
+    "필라멘트",
+    "필라멘트"
+   ]
+  },
+  {
+   "id": 900001,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "none",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "some"
+   },
+   "rewrite": [],
+   "arbiter": [],
+   "also": [
+    {
+     "t": "4K 리마스터링",
+     "by": [
+      "A",
+      "B"
+     ],
+     "why": [
+      "A: 4K 는 질문에 없는 더 좁은 한 가지",
+      "B: 4K 로 하는 한 가지 리마스터링이라 더 좁음"
+     ],
+     "rule": "A7",
+     "kind": "doubt"
+    }
+   ],
+   "fact": [],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": true,
+   "blind": [
+    "리마스터링",
+    "리마스터링"
+   ]
+  },
+  {
+   "id": 900057,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "one",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "none"
+   },
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "leak",
+       "text": "",
+       "why": "\"사사\"를 나란히 보여 주어 질문의 \"세 알 · 두 개\"와 같은 꼴로 \"삼삼\"을 조립하게 된다",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "arbiter": [],
+   "also": [],
+   "fact": [],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": false,
+   "blind": [
+    "쌍삼",
+    "쌍삼"
+   ]
+  },
+  {
+   "id": 900060,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "both",
+    "hint": "none",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "some"
+   },
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "both",
+     "issues": [
+      {
+       "key": "Q1",
+       "text": "",
+       "why": "대표 특징 대신 덜 알려진 \"새끼도 낼 수 있다\"만 말해 어떤 소리인지 떠올리기 어려움 / 모자란 단서: 기분 좋을 때 목에서 골골 · 가르랑 울리는 소리라는 대표 단서",
+       "by": "AB"
+      },
+      {
+       "key": "Q4",
+       "text": "",
+       "why": "대표 특징 대신 덜 알려진 \"새끼도 낼 수 있다\"만 말해 어떤 소리인지 떠올리기 어려움 / 모자란 단서: 기분 좋을 때 목에서 골골 · 가르랑 울리는 소리라는 대표 단서",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "arbiter": [],
+   "also": [
+    {
+     "t": "골골 소리",
+     "by": [
+      "A",
+      "B"
+     ],
+     "why": [
+      "A: 노래에 빗대어 부르는 말을 물었는데 노래에 빗댄 꼴이 아님",
+      "B: 노래에 빗댄 말이 아니라 소리를 그대로 이른 말이라 묻는 꼴과 어긋남"
+     ],
+     "rule": "A8",
+     "kind": "doubt"
+    },
+    {
+     "t": "골골거리기",
+     "by": [
+      "A",
+      "B"
+     ],
+     "why": [
+      "A: 노래에 빗댄 말이 아니라 동작을 말한 꼴",
+      "B: 노래에 빗댄 말이 아니라 동작을 이른 말"
+     ],
+     "rule": "A8",
+     "kind": "doubt"
+    },
+    {
+     "t": "purr",
+     "by": [
+      "A",
+      "B"
+     ],
+     "why": [
+      "A: 영어 동사이며 노래에 빗댄 말이 아님",
+      "B: 영어 낱말은 노래에 빗댄 말이 아님"
+     ],
+     "rule": "A8",
+     "kind": "doubt"
+    }
+   ],
+   "fact": [],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": false,
+   "blind": [
+    "모름",
+    "골골송"
+   ]
+  },
+  {
+   "id": 900056,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "both",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "some"
+   },
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "추첨 상품이라는 예외는 이름으로 이어지지 않음",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "arbiter": [],
+   "also": [
+    {
+     "t": "우대이자율",
+     "by": [
+      "A"
+     ],
+     "why": [
+      "A: 우대이율과 이자율을 섞은 꼴"
+     ],
+     "rule": "A2",
+     "kind": "candidate"
+    },
+    {
+     "t": "가산금리",
+     "by": [
+      "A"
+     ],
+     "why": [
+      "A: 기본 이율에 더한다는 뜻으로 은행에서 쓰는 말이라 낼 수 있어 떠올림"
+     ],
+     "rule": "A4",
+     "kind": "candidate"
+    }
+   ],
+   "fact": [
+    {
+     "key": "exp4",
+     "at": "exp",
+     "text": "최고금리 광고 때 기본금리 표시",
+     "kind": "second",
+     "seen": "https://fsc.go.kr/no010101/80751",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "최고금리 광고 때 기본금리 표시",
+       "url": "https://fsc.go.kr/no010101/80751",
+       "quote": "예금성 상품 광고시 최고금리를 강조하여 광고 하는 경우, 기본금리도 같이 표시 하여야 한다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "최고금리 광고엔 기본금리 병기",
+       "url": "https://fsc.go.kr/no010101/80751",
+       "quote": "최고금리와 함께 기본금리도 표시하여야 합니다."
+      }
+     ]
+    }
+   ],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": false,
+   "blind": [
+    "우대금리",
+    "우대금리"
+   ]
+  },
+  {
+   "id": 900007,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "one",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "some"
+   },
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "먼저 준다는 질문에 나중에 돌려받는다를 덧붙여 선지급의 뜻을 다시 푼 것",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "arbiter": [],
+   "also": [
+    {
+     "t": "양육비 대지급제",
+     "by": [
+      "A",
+      "B"
+     ],
+     "why": [
+      "A: 시행 전 논의에서 쓰던 이름이라 떠올림",
+      "B: 국가가 대신 주고 받아내는 제도를 이렇게도 부르는 것으로 떠올림"
+     ],
+     "rule": "A4",
+     "kind": "candidate"
+    }
+   ],
+   "fact": [],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": false,
+   "blind": [
+    "양육비 선지급제",
+    "양육비 선지급제"
+   ]
+  },
+  {
+   "id": 900046,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "none",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "none"
+   },
+   "rewrite": [],
+   "arbiter": [],
+   "also": [],
+   "fact": [],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": true,
+   "blind": [
+    "솜털",
+    "솜털"
+   ]
+  },
+  {
+   "id": 900050,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "none",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "one",
+    "cat": "none",
+    "dup": "none",
+    "also": "some"
+   },
+   "rewrite": [],
+   "arbiter": [],
+   "also": [
+    {
+     "t": "Portable Document Format",
+     "by": [
+      "A"
+     ],
+     "why": [
+      "A: 문서 첫머리의 풀어 쓴 원래 이름"
+     ],
+     "rule": "A4",
+     "kind": "candidate"
+    }
+   ],
+   "fact": [
+    {
+     "key": "q1",
+     "at": "q",
+     "text": "어도비가 1992년 개발한 문서 형식",
+     "kind": "second",
+     "seen": "https://ko.wikipedia.org/wiki/PDF",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "어도비가 1992년 개발한 문서 형식",
+       "url": "https://ko.wikipedia.org/w/index.php?title=PDF&action=raw",
+       "quote": "문서]]를 표현하기 위해 1992년에 개발한 [[파일 형식]]"
+      }
+     ]
+    },
+    {
+     "key": "exp5",
+     "at": "exp",
+     "text": "1993년 사양 무료 공개",
+     "kind": "second",
+     "seen": "https://ko.wikipedia.org/wiki/PDF",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1993년 사양 무료 공개",
+       "url": "https://ko.wikipedia.org/w/index.php?title=PDF&action=raw",
+       "quote": "1993년에 PDF 사양을 무료로 제공했다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1993년 사양 무료",
+       "url": "https://ko.wikipedia.org/w/index.php?title=PDF&action=raw",
+       "quote": "1993년에 PDF 사양을 무료로 제공했다."
+      }
+     ]
+    },
+    {
+     "key": "exp6",
+     "at": "exp",
+     "text": "ISO 32000 국제 표준",
+     "kind": "second",
+     "seen": "https://ko.wikipedia.org/wiki/PDF",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "ISO 32000 국제 표준",
+       "url": "https://ko.wikipedia.org/w/index.php?title=PDF&action=raw",
+       "quote": "[[국제 표준화 기구]]에서 ISO 32000-1:2008로 발행될 때까지"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "ISO 32000 표준",
+       "url": "https://ko.wikipedia.org/w/index.php?title=PDF&action=raw",
+       "quote": "PDF는 2008년 ISO 32000으로 표준화되었다."
+      }
+     ]
+    },
+    {
+     "key": "q7",
+     "at": "q",
+     "text": "1992년 어도비 개발",
+     "kind": "second",
+     "seen": "https://ko.wikipedia.org/wiki/PDF",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1992년 어도비 개발",
+       "url": "https://ko.wikipedia.org/w/index.php?title=PDF&action=raw",
+       "quote": "표현하기 위해 1992년에 개발한"
+      }
+     ]
+    }
+   ],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": true,
+   "blind": [
+    "PDF",
+    "PDF"
+   ]
+  },
+  {
+   "id": 900052,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "none",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "some"
+   },
+   "rewrite": [],
+   "arbiter": [],
+   "also": [
+    {
+     "t": "넛지 효과",
+     "by": [
+      "A",
+      "B"
+     ],
+     "why": [
+      "A: 꼬리말 \"효과\"를 붙여 흔히 부름",
+      "B: 꼬리말 \"효과\"를 붙여 부르는 일이 흔함"
+     ],
+     "rule": "A3",
+     "kind": "candidate"
+    },
+    {
+     "t": "넛징",
+     "by": [
+      "A"
+     ],
+     "why": [
+      "A: 영어 동명사 꼴로도 부름"
+     ],
+     "rule": "A2",
+     "kind": "candidate"
+    }
+   ],
+   "fact": [],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": true,
+   "blind": [
+    "넛지",
+    "넛지"
+   ]
+  },
+  {
+   "id": 900005,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "none",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "some"
+   },
+   "rewrite": [],
+   "arbiter": [],
+   "also": [
+    {
+     "t": "신뢰도",
+     "by": [
+      "A",
+      "B"
+     ],
+     "why": [
+      "A: 여론조사를 말할 때 95% 신뢰도라고도 해서 떠올림",
+      "B: \"95% 신뢰도\"라고 흔히 바꿔 말함"
+     ],
+     "rule": "A4",
+     "kind": "candidate"
+    }
+   ],
+   "fact": [],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": true,
+   "blind": [
+    "신뢰수준",
+    "신뢰수준"
+   ]
+  },
+  {
+   "id": 900014,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "none",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "none"
+   },
+   "rewrite": [],
+   "arbiter": [],
+   "also": [],
+   "fact": [],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": true,
+   "blind": [
+    "가래",
+    "가래"
+   ]
+  },
+  {
+   "id": 900011,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "one",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "none"
+   },
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "보증금 · 위약금 관행은 이름을 떠올리는 길이 되지 않음(가림 고리 없음)",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "arbiter": [],
+   "also": [],
+   "fact": [
+    {
+     "key": "exp5",
+     "at": "exp",
+     "text": "기준은 따로 약속이 없을 때 참고",
+     "kind": "open",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "기준은 따로 약속이 없을 때 참고"
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "분쟁해결기준은 따로 정한 약속이 없을 때 참고한다는 설명"
+      }
+     ]
+    }
+   ],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": false,
+   "blind": [
+    "노쇼",
+    "노쇼"
+   ]
+  },
+  {
+   "id": 900024,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "both",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "some"
+   },
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "단계마다 평가하고 결정을 안 맡긴다는 말은 사소한 것까지 통제한다는 질문을 다시 말한 것",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "arbiter": [],
+   "also": [
+    {
+     "t": "미시적 관리",
+     "by": [
+      "A",
+      "B"
+     ],
+     "why": [
+      "A: 영어 표현을 물었는데 우리말로 옮긴 말",
+      "B: 질문이 \"영어 표현\"을 묻는데 우리말 번역임"
+     ],
+     "rule": "A8",
+     "kind": "doubt"
+    },
+    {
+     "t": "micromanaging",
+     "by": [
+      "A",
+      "B"
+     ],
+     "why": [
+      "A: 영어 동명사 꼴",
+      "B: 영어 표현의 다른 꼴"
+     ],
+     "rule": "A3",
+     "kind": "candidate"
+    }
+   ],
+   "fact": [],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": false,
+   "blind": [
+    "마이크로매니지먼트",
+    "마이크로매니지먼트"
+   ]
+  },
+  {
+   "id": 900054,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "one",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "none"
+   },
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "질문의 \"일손을 일대일로 주고받는\"을 차례로 풀어 말한 것이라 새 장면이 더해지지 않는다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "arbiter": [],
+   "also": [],
+   "fact": [],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": false,
+   "blind": [
+    "품앗이",
+    "품앗이"
+   ]
+  },
+  {
+   "id": 900042,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "none",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "some"
+   },
+   "rewrite": [],
+   "arbiter": [],
+   "also": [
+    {
+     "t": "연맹전",
+     "by": [
+      "A",
+      "B"
+     ],
+     "why": [
+      "A: 표준국어대사전이 같은 말로 올림",
+      "B: 표준국어대사전이 리그전과 같은 말로 올림"
+     ],
+     "rule": "A4",
+     "kind": "candidate"
+    },
+    {
+     "t": "풀리그전",
+     "by": [
+      "A"
+     ],
+     "why": [
+      "A: 풀리그와 리그전을 섞어 부름"
+     ],
+     "rule": "A2",
+     "kind": "candidate"
+    }
+   ],
+   "fact": [],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": true,
+   "blind": [
+    "리그전",
+    "리그전"
+   ]
+  },
+  {
+   "id": 900043,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "both",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "none"
+   },
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "배드민턴에서도 같은 말을 쓴다는 사실은 이름을 모르는 사람을 답으로 데려가지 않는다. \"발\"과 \"서브\"는 이미 질문에 있다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "arbiter": [],
+   "also": [],
+   "fact": [],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": false,
+   "blind": [
+    "풋폴트",
+    "풋폴트"
+   ]
+  },
+  {
+   "id": 900044,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "none",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "some"
+   },
+   "rewrite": [],
+   "arbiter": [],
+   "also": [
+    {
+     "t": "헤파",
+     "by": [
+      "A",
+      "B"
+     ],
+     "why": [
+      "A: 질문이 장치라고 말해 주므로 \"필터\"를 떼고 답할 수 있음",
+      "B: 질문이 여과 장치라고 말해 주므로 필터를 떼고 부를 법함"
+     ],
+     "rule": "A1",
+     "kind": "candidate"
+    }
+   ],
+   "fact": [
+    {
+     "key": "q1",
+     "at": "q",
+     "text": "0.3마이크로미터 입자를 99.97% 이상 거름(미국 에너지부 기준)",
+     "kind": "second",
+     "seen": "https://en.wikipedia.org/wiki/HEPA",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "0.3마이크로미터 입자를 99.97% 이상 거름(미국 에너지부 기준)",
+       "url": "https://en.wikipedia.org/w/index.php?title=HEPA&action=raw",
+       "quote": "remove at least 99.97% of aerosols 0.3 micrometres"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "0.3마이크로미터 입자를 99.97% 이상 거름(미국 에너지부 기준)",
+       "url": "https://en.wikipedia.org/w/index.php?title=HEPA&action=raw",
+       "quote": "remove at least 99.97% of aerosols 0.3 micrometres (μm) in diameter"
+      }
+     ]
+    }
+   ],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": true,
+   "blind": [
+    "HEPA 필터",
+    "HEPA 필터"
+   ],
+   "counter": true
+  },
+  {
+   "id": 900010,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "one",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "some"
+   },
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "선택과목별 분석 일화는 점수 이름을 모르는 사람에게 이어지지 않는다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "arbiter": [],
+   "also": [
+    {
+     "t": "표점",
+     "by": [
+      "B"
+     ],
+     "why": [
+      "B: 수험생이 흔히 쓰는 줄임말"
+     ],
+     "rule": "A4",
+     "kind": "candidate"
+    }
+   ],
+   "fact": [],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": false,
+   "blind": [
+    "편차",
+    "편차"
+   ]
+  },
+  {
+   "id": 900053,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "none",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "none"
+   },
+   "rewrite": [],
+   "arbiter": [],
+   "also": [],
+   "fact": [
+    {
+     "key": "q1",
+     "at": "q",
+     "text": "0.03% 이상이면 술에 취한 상태",
+     "kind": "second",
+     "seen": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=286419&efYd=20261203&chrClsCd=010202",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "0.03% 이상이면 술에 취한 상태",
+       "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=286419&efYd=20261203&chrClsCd=010202",
+       "quote": "혈중알코올농도가 0.03퍼센트 이상인 경우로 한다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "0.03% 이상이면 술에 취한 상태로 봄",
+       "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=286419&efYd=20261203&chrClsCd=010202",
+       "quote": "운전이 금지되는 술에 취한 상태의 기준은 운전자의 혈중알코올농도가 0.03퍼센트 이상인 경우로 한다"
+      }
+     ]
+    },
+    {
+     "key": "exp4",
+     "at": "exp",
+     "text": "다음 날 아침 0.05% 사례",
+     "kind": "second",
+     "seen": "https://www.korea.kr/news/reporterView.do?newsId=148861964",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "다음 날 아침 0.05% 사례",
+       "url": "https://www.korea.kr/news/reporterView.do?newsId=148861964",
+       "quote": "출근길에 음주단속에서 측정기를 불자 혈중알코올농도 0.05%"
+      }
+     ]
+    },
+    {
+     "key": "exp7",
+     "at": "exp",
+     "text": "아침 출근길에 0.05%가 나온 사례",
+     "kind": "second",
+     "seen": "https://www.korea.kr/news/reporterView.do?newsId=148861964",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "아침 출근길에 0.05%가 나온 사례",
+       "url": "https://www.korea.kr/news/reporterView.do?newsId=148861964",
+       "quote": "출근길에 음주단속에서 측정기를 불자 혈중알코올농도 0.05% 가 나왔습니다"
+      }
+     ]
+    }
+   ],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": true,
+   "blind": [
+    "혈중알코올농도",
+    "혈중알코올농도"
+   ]
+  },
+  {
+   "id": 900034,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "both",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "none"
+   },
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "판사가 다르다는 것은 절차 규정이라 이름을 모르는 사람을 답으로 데려가지 않는다. 다시 판단한다는 장면은 질문에 이미 있다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "arbiter": [],
+   "also": [],
+   "fact": [],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": false,
+   "blind": [
+    "구속적부심사",
+    "구속적부심사"
+   ]
+  },
+  {
+   "id": 900029,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "none",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "some"
+   },
+   "rewrite": [],
+   "arbiter": [],
+   "also": [
+    {
+     "t": "손해배상 예정액",
+     "by": [
+      "A",
+      "B"
+     ],
+     "why": [
+      "A: 민법이 위약금 약정을 손해배상액의 예정으로 추정하고, 질문 조건(미리 정해 둔 돈)에 맞음",
+      "B: 민법이 위약금 약정을 손해배상액의 예정으로 추정함 — 아는 사람이 낼 법함"
+     ],
+     "rule": "A4",
+     "kind": "candidate"
+    }
+   ],
+   "fact": [],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": true,
+   "blind": [
+    "위약금",
+    "위약금"
+   ]
+  },
+  {
+   "id": 900036,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "none",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "some"
+   },
+   "rewrite": [],
+   "arbiter": [],
+   "also": [
+    {
+     "t": "셧아웃",
+     "by": [
+      "A",
+      "B"
+     ],
+     "why": [
+      "A: shutout을 소리대로 읽은 말",
+      "B: 영어 이름을 소리대로 말함"
+     ],
+     "rule": "A5",
+     "kind": "candidate"
+    },
+    {
+     "t": "완봉 승리",
+     "by": [
+      "B"
+     ],
+     "why": [
+      "B: 완봉승을 풀어 말할 법함"
+     ],
+     "rule": "A2",
+     "kind": "candidate"
+    }
+   ],
+   "fact": [],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": true,
+   "blind": [
+    "완봉승",
+    "완봉승"
+   ]
+  },
+  {
+   "id": 900035,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "none",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "none"
+   },
+   "rewrite": [],
+   "arbiter": [],
+   "also": [],
+   "fact": [],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": true,
+   "blind": [
+    "전설",
+    "전설"
+   ]
+  },
+  {
+   "id": 900002,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "none",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "one",
+    "dup": "none",
+    "also": "none"
+   },
+   "rewrite": [],
+   "arbiter": [
+    {
+     "k": "cat",
+     "why": "분류가 갈림",
+     "A": {
+      "v": "unsure",
+      "why": "일반 용어와 만화 힌트를 쓰는데 분류가 한국 문학 > 근대 소설임"
+     },
+     "B": {
+      "v": "ok"
+     },
+     "n": "g6"
+    }
+   ],
+   "also": [],
+   "fact": [
+    {
+     "key": "exp4",
+     "at": "exp",
+     "text": "만화 동인지는 시장 제약이 덜해 자유롭게 창작하고 주제·기법의 폭을 넓힘",
+     "kind": "open",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "만화 동인지는 시장 제약이 덜해 자유롭게 창작하고 주제·기법의 폭을 넓힘"
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "만화 동인지는 시장 제약이 덜해 자유롭게 창작"
+      }
+     ]
+    },
+    {
+     "key": "exp7",
+     "at": "exp",
+     "text": "자유가 주제와 표현 기법의 폭을 넓힘",
+     "kind": "open",
+     "ev": [
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "자유가 주제와 표현 기법의 폭을 넓힘"
+      }
+     ]
+    }
+   ],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": false,
+   "blind": [
+    "동인지",
+    "동인지"
+   ]
+  },
+  {
+   "id": 900020,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "none",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "some"
+   },
+   "rewrite": [],
+   "arbiter": [],
+   "also": [
+    {
+     "t": "온습도지수",
+     "by": [
+      "A",
+      "B"
+     ],
+     "why": [
+      "A: 문서 첫머리가 일반적으로 온습도지수라 한다고 적음",
+      "B: 문서가 일반적으로 이렇게도 부른다고 적음"
+     ],
+     "rule": "A4",
+     "kind": "candidate"
+    },
+    {
+     "t": "온습지수",
+     "by": [
+      "A",
+      "B"
+     ],
+     "why": [
+      "A: 표준국어대사전의 같은 말",
+      "B: 표준국어대사전의 같은 말"
+     ],
+     "rule": "A4",
+     "kind": "candidate"
+    }
+   ],
+   "fact": [
+    {
+     "key": "hint3",
+     "at": "hint",
+     "text": "80 이상이면 대부분이 거북함",
+     "kind": "open",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "80 이상이면 대부분이 거북함"
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "80 이상이면 대부분 거북함(표는 80에 50%, 83에 전원 — 문서끼리 다름)"
+      }
+     ]
+    }
+   ],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": true,
+   "blind": [
+    "불쾌지수",
+    "불쾌지수"
+   ]
+  },
+  {
+   "id": 900049,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "one",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "some"
+   },
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "이야기를 들려주는 사람이 해설을 덧붙인다는 말은 질문의 뜻을 다시 말한 것에 가깝다",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "arbiter": [],
+   "also": [
+    {
+     "t": "내레이터",
+     "by": [
+      "A",
+      "B"
+     ],
+     "why": [
+      "A: narrator의 외래어로 흔히 씀",
+      "B: 영어에서 온 같은 뜻의 말"
+     ],
+     "rule": "A4",
+     "kind": "candidate"
+    },
+    {
+     "t": "나레이터",
+     "by": [
+      "A",
+      "B"
+     ],
+     "why": [
+      "A: 흔한 표기",
+      "B: 흔히 적는 표기"
+     ],
+     "rule": "A3",
+     "kind": "candidate"
+    }
+   ],
+   "fact": [
+    {
+     "key": "exp4",
+     "at": "exp",
+     "text": "'나는 책을 읽었다'의 두 역할",
+     "kind": "open",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "'나는 책을 읽었다'의 두 역할"
+      }
+     ]
+    },
+    {
+     "key": "exp7",
+     "at": "exp",
+     "text": "예문의 나는 등장인물과 서술자 두 역할",
+     "kind": "open",
+     "ev": [
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "예문의 나는 등장인물과 서술자 두 역할"
+      }
+     ]
+    }
+   ],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": false,
+   "blind": [
+    "서술자",
+    "서술자"
+   ]
+  },
+  {
+   "id": 900051,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "none",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "some"
+   },
+   "rewrite": [],
+   "arbiter": [],
+   "also": [
+    {
+     "t": "백섭",
+     "by": [
+      "A",
+      "B"
+     ],
+     "why": [
+      "A: 질문은 영어 표현을 묻는데 한국식 게임 은어",
+      "B: 질문은 영어 표현을 묻는데 이 말은 우리 게이머의 속어"
+     ],
+     "rule": "A8",
+     "kind": "doubt"
+    }
+   ],
+   "fact": [],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": true,
+   "blind": [
+    "롤백",
+    "롤백"
+   ]
+  },
+  {
+   "id": 900003,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "none",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "none"
+   },
+   "rewrite": [],
+   "arbiter": [],
+   "also": [],
+   "fact": [],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": true,
+   "blind": [
+    "불완전 연소",
+    "불완전 연소"
+   ]
+  },
+  {
+   "id": 900031,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "none",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "some"
+   },
+   "rewrite": [],
+   "arbiter": [],
+   "also": [
+    {
+     "t": "재강",
+     "by": [
+      "A",
+      "B"
+     ],
+     "why": [
+      "A: 사전이 술을 거르고 남은 찌꺼기로 풀어 질문 조건에 맞음",
+      "B: 표준국어대사전이 술을 거르고 남은 찌꺼기라고 풀이함"
+     ],
+     "rule": "A4",
+     "kind": "candidate"
+    },
+    {
+     "t": "술찌끼",
+     "by": [
+      "A"
+     ],
+     "why": [
+      "A: 표준국어대사전이 재강과 같은 말로 올림"
+     ],
+     "rule": "A4",
+     "kind": "candidate"
+    }
+   ],
+   "fact": [],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": true,
+   "blind": [
+    "지게미",
+    "지게미"
+   ]
+  },
+  {
+   "id": 900015,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "none",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "some"
+   },
+   "rewrite": [],
+   "arbiter": [],
+   "also": [
+    {
+     "t": "해미",
+     "by": [
+      "A"
+     ],
+     "why": [
+      "A: 사전 풀이가 바다 위에 낀 아주 짙은 안개"
+     ],
+     "rule": "A4",
+     "kind": "candidate"
+    },
+    {
+     "t": "해상 안개",
+     "by": [
+      "A",
+      "B"
+     ],
+     "why": [
+      "A: 같은 현상을 이르는 표현",
+      "B: 바다 안개를 한자말로 바꿔 부를 법함"
+     ],
+     "rule": "A4",
+     "kind": "candidate"
+    }
+   ],
+   "fact": [
+    {
+     "key": "exp4",
+     "at": "exp",
+     "text": "서해 도서 연간 최대 100일",
+     "kind": "second",
+     "seen": "https://www.kma.go.kr/kma/flexer/html/press/2021/08/19/ATC202108191359531_ac3276ed-8200-4e6a-8c6b-00cc0923bda1.hwp.files/Sections1.html",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "서해 도서 연간 최대 100일",
+       "url": "https://www.kma.go.kr/kma/flexer/html/press/2021/08/19/ATC202108191359531_ac3276ed-8200-4e6a-8c6b-00cc0923bda1.hwp.files/Sections1.html",
+       "quote": "해무가 연간 최대 100일"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "서해 도서지역에서 연 최대 100일",
+       "url": "https://www.kma.go.kr/kma/flexer/html/press/2021/08/19/ATC202108191359531_ac3276ed-8200-4e6a-8c6b-00cc0923bda1.hwp.files/Sections1.html",
+       "quote": "도서지역에서는 해무가 연간 최대 100일"
+      }
+     ]
+    }
+   ],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": true,
+   "blind": [
+    "해무",
+    "해무"
+   ]
+  },
+  {
+   "id": 900026,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "none",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "some"
+   },
+   "rewrite": [],
+   "arbiter": [],
+   "also": [
+    {
+     "t": "역참제",
+     "by": [
+      "A",
+      "B"
+     ],
+     "why": [
+      "A: 질문은 시설을 묻는데 제도 이름",
+      "B: 질문은 시설을 묻는데 제도 이름"
+     ],
+     "rule": "A8",
+     "kind": "doubt"
+    },
+    {
+     "t": "역",
+     "by": [
+      "A",
+      "B"
+     ],
+     "why": [
+      "A: 문서가 같은 시설을 역이라 부름",
+      "B: 백과가 30리마다 둔 것을 역이라고 적음"
+     ],
+     "rule": "A4",
+     "kind": "candidate"
+    },
+    {
+     "t": "우역",
+     "by": [
+      "A",
+      "B"
+     ],
+     "why": [
+      "A: 역참을 이르는 한자말로 떠올림",
+      "B: 같은 시설을 가리키는 한자말"
+     ],
+     "rule": "A4",
+     "kind": "candidate"
+    }
+   ],
+   "fact": [
+    {
+     "key": "q1",
+     "at": "q",
+     "text": "약 30리마다 둔 말 이용 통신 시설",
+     "kind": "second",
+     "seen": "https://encykorea.aks.ac.kr/Article/E0036639",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "약 30리마다 둔 말 이용 통신 시설",
+       "url": "https://encykorea.aks.ac.kr/Article/E0036639",
+       "quote": "약 30리마다 1개의 역을 설치하였다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "약 30리마다 하나씩 두고 말로 전한 시설",
+       "url": "https://encykorea.aks.ac.kr/Article/E0036639",
+       "quote": "약 30리마다 1개의 역을 설치하였다"
+      }
+     ]
+    }
+   ],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": true,
+   "blind": [
+    "역참",
+    "역참"
+   ]
+  },
+  {
+   "id": 900006,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "one",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "some"
+   },
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "나라별 운영 방식은 조계를 이미 아는 사람에게만 이어진다",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "arbiter": [],
+   "also": [
+    {
+     "t": "전관 거류지",
+     "by": [
+      "A",
+      "B"
+     ],
+     "why": [
+      "A: 한 나라가 단독으로 둔 조계 한 종류라 갈래 전체보다 좁음",
+      "B: 한 나라가 단독으로 쓰는 구역만 가리켜 더 좁음"
+     ],
+     "rule": "A8",
+     "kind": "doubt"
+    },
+    {
+     "t": "거류지",
+     "by": [
+      "A",
+      "B"
+     ],
+     "why": [
+      "A: 문서가 일본어로는 거류지라 부른다고 적음",
+      "B: 문서가 일본어로는 거류지라 부른다고 적음 · 가림 답"
+     ],
+     "rule": "A4",
+     "kind": "candidate"
+    }
+   ],
+   "fact": [],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": false,
+   "blind": [
+    "조계",
+    "조계"
+   ]
+  },
+  {
+   "id": 900013,
+   "fields": {
+    "sangsik": "none",
+    "name": "none",
+    "rest": "none",
+    "question": "none",
+    "hint": "none",
+    "explain": "none",
+    "voice": "none",
+    "fact": "none",
+    "unique": "none",
+    "spelling": "none",
+    "grade": "none",
+    "cat": "none",
+    "dup": "none",
+    "also": "none"
+   },
+   "rewrite": [],
+   "arbiter": [],
+   "also": [],
+   "fact": [
+    {
+     "key": "exp4",
+     "at": "exp",
+     "text": "25도에서 20주부터 두 수치 급증",
+     "kind": "second",
+     "seen": "https://www.segye.com/newsView/20261209501067",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "25도에서 20주부터 두 수치 급증",
+       "url": "https://www.segye.com/newsView/20261209501067",
+       "quote": "25℃에 둔 들기름은 20주부터 산가와 과산화물가"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "25℃ 보관 시 20주부터 두 수치가 급증",
+       "url": "https://www.segye.com/newsView/20261209501067",
+       "quote": "25℃에 둔 들기름은 20주부터 산가와 과산화물가"
+      }
+     ]
+    }
+   ],
+   "wait": [],
+   "already": [],
+   "combos": [],
+   "comboOk": 0,
+   "same": true,
+   "blind": [
+    "들기름",
+    "들기름"
+   ]
+  }
+ ]
+}
