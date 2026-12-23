@@ -66,7 +66,7 @@ const GAME_RULES: readonly { mode: RoomMode; label: string; lines: readonly stri
     mode: 'draw',
     label: '캐치마인드',
     lines: [
-      '그리는 순서는 바퀴마다 무작위예요.',
+      '그리는 순서는 시작할 때 한 번만 섞어요.',
       `한 그림에 ${sec(DRAW.ROUND_MS)}초, 먼저 맞히면 끝나요.`,
       `맞힌 사람 +${DRAW.SCORE_SOLVER}점이에요.`,
       `제시어는 한 차례에 ${DRAW.REROLL_COSTS.length}번까지 바꿔요. ${DRAW.REROLL_COSTS.map(drawRerollPrice).join(', ')} 순서예요.`,

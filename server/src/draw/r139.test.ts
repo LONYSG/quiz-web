@@ -1,7 +1,7 @@
 // ★★★ R139 2-C — 캐치마인드 규칙(찬종 12-05): 점수 = 맞힌 사람만 +1 · 다른 제시어 언제나(값 · 횟수는 r170.test.ts) · 바꾸면 그림 · 힌트 지움 · 시간 그대로 ·
-//   차례 = 바퀴마다 무작위(잇따라 그리지 않음 · 중간에 온 사람은 다음 바퀴) · 정답 알림에 다음 차례 · 그림왕 투표(자기 그림 못 고름 · 건너뛰기 · 동률 풀이)
+//   (차례 순서는 r173.test.ts) · 정답 알림에 다음 차례 · 그림왕 투표(자기 그림 못 고름 · 건너뛰기 · 동률 풀이)
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { DRAW, drawKingPick, drawLapOrder, drawThumb, drawThumbDecode, drawThumbEncode } from '@quiz/shared';
+import { DRAW, drawKingPick, drawThumb, drawThumbDecode, drawThumbEncode } from '@quiz/shared';
 
 vi.mock('../rooms/systemChat.js', () => ({ broadcastSystem: () => undefined }));
 vi.mock('../rooms/emit.js', () => ({ emitRoomPerPlayer: () => undefined, emitRoom: () => undefined }));
@@ -76,23 +76,6 @@ describe('R139 2-C 캐치마인드 규칙', () => {
     expect(cur(r).phaseEndsAt).toBe(ends);
   });
 
-  it('차례 순서 — 바퀴 안에서는 모두 한 번씩 · 바퀴가 바뀔 때 잇따라 그리지 않음(1,000바퀴)', () => {
-    const people = ['a', 'b', 'c', 'd', 'e'];
-    let last: string | null = null;
-    const firsts = new Map<string, number>();
-    for (let lap = 0; lap < 1000; lap += 1) {
-      const o = drawLapOrder(people, last, (n) => Math.floor(Math.random() * n));
-      expect([...o].sort()).toEqual(people);
-      expect(o[0]).not.toBe(last);
-      firsts.set(o[0]!, (firsts.get(o[0]!) ?? 0) + 1);
-      last = o[o.length - 1]!;
-    }
-    // 무작위 — 다섯 사람 모두 첫 차례를 여러 번 받는다
-    expect(firsts.size).toBe(5);
-    for (const v of firsts.values()) expect(v).toBeGreaterThan(100);
-    expect(drawLapOrder(['solo'], 'solo', () => 0)).toEqual(['solo']);
-  });
-
   it('엔진 — 한 판 2바퀴(4명 · 8그림): 바퀴마다 모두 한 번 · 잇따라 그리지 않음 · 정답 알림의 다음 차례 = 실제 다음 차례', () => {
     const r = begin(4, 8);
     const drawers: string[] = [];
@@ -109,27 +92,6 @@ describe('R139 2-C 캐치마인드 규칙', () => {
     expect([...drawers.slice(0, 4)].sort()).toEqual(['p0', 'p1', 'p2', 'p3']);
     expect([...drawers.slice(4)].sort()).toEqual(['p0', 'p1', 'p2', 'p3']);
     for (let i = 1; i < 8; i += 1) expect(drawers[i]).not.toBe(drawers[i - 1]);
-  });
-
-  it('중간에 들어온 사람 — 이번 바퀴는 맞히기만 · 다음 바퀴부터 그린다', () => {
-    const r = begin(3, 8);
-    const lap1: string[] = [cur(r).drawer];
-    r.players.set('late', { accountId: 'late', nickname: 'late', connected: true, score: 0, joinOrder: 9 });
-    for (let i = 0; i < 2; i += 1) {
-      solve(r);
-      nextRound(r);
-      lap1.push(cur(r).drawer);
-    }
-    expect(lap1).not.toContain('late');
-    expect(cur(r).participants).toContain('late'); // 맞히기는 함
-    expect(eng.drawChatGate(r, 'late', cur(r).keyword)).toEqual({ ok: true, consumed: true });
-    const lap2: string[] = [];
-    for (let i = 0; i < 4; i += 1) {
-      nextRound(r);
-      lap2.push(cur(r).drawer);
-      solve(r);
-    }
-    expect([...lap2].sort()).toEqual(['late', 'p0', 'p1', 'p2']);
   });
 
   it('그림왕 풀이 — 표 많은 그림 · 동률이면 빨리 맞혀진 그림(못 맞힌 = 가장 느림) · 또 같으면 먼저 그린 그림 · 표 없으면 없음', () => {

@@ -193,55 +193,6 @@ export const DRAW_REROLL_STEPS = DRAW.REROLL_COSTS.map((c, i) => `${['첫', '두
 export const DRAW_REROLL_USED_TEXT = '이번 차례에는 더 바꿀 수 없어요';
 
 /**
- * ★★★ R139 2-C — 한 바퀴의 차례 순서: 그 바퀴를 시작할 때 접속한 사람을 섞고,
- *   앞 바퀴 마지막 사람(last)이 첫 차례면 다른 자리와 바꾼다(두 번 잇따라 그리지 않게 · 혼자면 그대로).
- *   중간에 들어온 사람은 이 목록에 없다 → 다음 바퀴부터 그린다(이번 바퀴는 맞히기만).
- *   rnd(n) = 0 ~ n-1 정수
- * ★★★ R161 2-3(찬종 12-20 "그린 지 오래된 사람이 새 턴에 앞쪽에 배치될 확률을 높게 · 강제는 아니어도") —
- *   prev = 앞 바퀴에 실제로 그린 순서. 있으면 고르게 섞지 않고 **무게대로 한 명씩 뽑아 앞자리부터** 채운다:
- *   무게 = 앞 바퀴 맨 처음 3 → 맨 끝 1 사이 고르게(n명이면 1 + 2 × (n−1−자리) / (n−1)) · 앞 바퀴에 안 그린 사람(중간에 옴 · 끊겨 건너뜀) 3.
- *   첫 바퀴(prev 없음)는 지금처럼 고르게. 10만 번 잰 값(r161.test.ts): 앞 바퀴 첫 사람이 새 바퀴 앞 절반 ≈ 67~71% · 끝 사람 ≈ 20~27%.
- */
-export const DRAW_LAP_WEIGHT_MAX = 3;
-export function drawLapWeight(person: string, prev: readonly string[] | null | undefined): number {
-  const n = prev?.length ?? 0;
-  if (!n) return 1;
-  const i = prev!.indexOf(person);
-  if (i < 0 || n <= 1) return DRAW_LAP_WEIGHT_MAX;
-  return 1 + ((DRAW_LAP_WEIGHT_MAX - 1) * (n - 1 - i)) / (n - 1);
-}
-export function drawLapOrder(people: readonly string[], last: string | null, rnd: (n: number) => number, prev: readonly string[] | null = null): string[] {
-  let out: string[];
-  if (prev && prev.length) {
-    const pool = [...people];
-    out = [];
-    const SCALE = 1_000_000;
-    while (pool.length) {
-      const ws = pool.map((p) => drawLapWeight(p, prev));
-      const total = ws.reduce((a, b) => a + b, 0);
-      let x = (rnd(SCALE) / SCALE) * total;
-      let k = 0;
-      for (; k < pool.length - 1; k += 1) {
-        x -= ws[k]!;
-        if (x < 0) break;
-      }
-      out.push(pool.splice(k, 1)[0]!);
-    }
-  } else {
-    out = [...people];
-    for (let i = out.length - 1; i > 0; i -= 1) {
-      const j = rnd(i + 1);
-      [out[i], out[j]] = [out[j]!, out[i]!];
-    }
-  }
-  if (out.length > 1 && last !== null && out[0] === last) {
-    const j = 1 + rnd(out.length - 1);
-    [out[0], out[j]] = [out[j]!, out[0]!];
-  }
-  return out;
-}
-
-/**
  * ★★★ R139 2-C — 그림왕: 표가 가장 많은 그림 · 동률이면 가장 빨리 맞혀진 그림(못 맞힌 그림 = 가장 느림) · 그래도 같으면 먼저 그린 그림.
  *   표가 하나도 없으면 null(그림왕 없음 · 건너뛰기만 있어도 없음).
  */

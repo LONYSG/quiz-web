@@ -292,7 +292,7 @@ export function makeR139({ makeBots, withDb, sleep, expect, expectTrue, log, top
 
 
   // ★★★ R139 2-C — 캐치마인드 새 규칙 한 판(n명 × 2바퀴 = 2n 그림) + 그림왕 투표
-  //   본 것: 바퀴마다 모두 한 번 · 잇따라 그리지 않음 · 정답 알림의 다음 차례 = 실제 다음 차례 · 맞힌 사람만 +1 · 그림이 있어도 바꾸기(무료) → 그림 지움 · 시간 그대로 ·
+  //   본 것: 바퀴마다 모두 한 번 · ★ R173 두 바퀴의 순서가 같음 · 정답 알림의 다음 차례 = 실제 다음 차례 · 맞힌 사람만 +1 · 그림이 있어도 바꾸기(무료) → 그림 지움 · 시간 그대로 ·
   //   그림왕(자기 그림 거부 · 동률 = 빨리 맞혀진 그림) · 결과 drawKing · draw_rounds king_votes · king · 투표 화면 보내는 양
   async function r139draw(n) {
     log(`시나리오 drawking — ★★★ R139 2-C 캐치마인드 ${n}명 · 2바퀴 + 그림왕`);
@@ -371,7 +371,7 @@ export function makeR139({ makeBots, withDb, sleep, expect, expectTrue, log, top
     const lap2 = drawers.slice(n);
     const all = bots.map(idOf).sort().join();
     expectTrue(`★★★ R139 2-C ${n}명 — 바퀴마다 모두 한 번(1바퀴 · 2바퀴)`, [...lap1].sort().join() === all && [...lap2].sort().join() === all, JSON.stringify({ lap1, lap2 }));
-    expectTrue(`★★★ R139 2-C ${n}명 — 잇따라 그리지 않음(바퀴가 바뀔 때도)`, drawers.every((d, i) => i === 0 || d !== drawers[i - 1]), JSON.stringify(drawers));
+    expectTrue(`★★★ R139 2-C ${n}명 — ★ R173 2바퀴 순서 = 1바퀴 순서`, lap1.join() === lap2.join(), JSON.stringify(drawers));
     expectTrue(`★★★ R139 2-C ${n}명 — 정답 알림의 다음 차례 = 실제 다음 차례 · 마지막은 없음`, nexts.slice(0, -1).every((x, i) => x === drawers[i + 1]) && nexts[nexts.length - 1] === null, JSON.stringify({ nexts, drawers }));
     expectTrue(`★★★ R139 2-C ${n}명 — 그림이 있어도 다른 제시어(무료) · 그림 지움 · 남은 시간 그대로 · 다음은 5P`, rerollOk && rerollOk.kw && rerollOk.cleared === 1 && rerollOk.strokes === 0 && rerollOk.sameEnd && rerollOk.next === 5, JSON.stringify(rerollOk));
     // ── 그림왕 투표
@@ -416,5 +416,97 @@ export function makeR139({ makeBots, withDb, sleep, expect, expectTrue, log, top
     return kb;
   }
 
-  return { r139a, r139b, r139c, r139liar, r139draw };
+  // ★★★ R173 — 그리는 순서: 시작할 때 한 번 섞고 끝까지 그대로 · 중간 입장 = 이번 바퀴 맨 끝 · 그리고 나갔다 다시 옴 = 다음 바퀴부터 맨 끝 · 재접속 = 제자리
+  //   plan(그림 번호, 봇 이름표) = 그 그림을 그리는 동안 할 일. 그림은 [포기]로 넘긴다.
+  async function orderGame(title, n, extra, rounds, plan) {
+    const bots = await makeBots(n + extra);
+    const [host] = bots;
+    for (const b of bots) await b.connect();
+    const ids = await withDb(async (c) => new Map((await c.query(`SELECT id::text, login_id FROM accounts WHERE login_id = ANY($1)`, [bots.map((b) => b.loginId)])).rows.map((r) => [r.login_id, r.id])));
+    const idOf = (b) => (b.isGuest ? String(b.accountId) : ids.get(b.loginId));
+    const byId = new Map(bots.map((b) => [idOf(b), b]));
+    host.createRoom(title);
+    await host.waitFor(() => host.snapshot !== null, 6000, '방');
+    const roomId = host.snapshot.room.id;
+    const seen = [];
+    const listen = (b) => b.socket.on('draw.state', (p) => p.draw && seen.push(p.draw));
+    const enter = async (b) => {
+      const m = b.mark();
+      b.join(roomId);
+      await b.waitFor(() => b.since(m, 'room.state').length > 0 && b.snapshot?.room.id === roomId, 6000, '입장');
+      listen(b);
+    };
+    listen(host);
+    for (const b of bots.slice(1, n)) await enter(b);
+    const m = host.mark();
+    host.socket.emit('lobby.updateSettings', { questionCount: 5, mode: 'draw', minigameRounds: rounds });
+    await host.waitFor(() => host.since(m, 'lobby.settingsUpdated').some((e) => e.settings?.mode === 'draw'), 4000, '설정');
+    host.socket.emit('game.start', {});
+    const drawers = [];
+    const nexts = [];
+    const until = async (r, phase) => {
+      const end = Date.now() + 15000;
+      for (;;) {
+        const v = seen.find((x) => x.round === r && x.phase === phase);
+        if (v) return v;
+        if (Date.now() > end) throw new Error(`대기 시간 초과: 그림 ${r} ${phase}`);
+        await sleep(30);
+      }
+    };
+    for (let r = 1; r <= rounds; r += 1) {
+      const D = byId.get((await until(r, 'draw')).drawer);
+      drawers.push(D);
+      await plan?.(r, { drawers, bots, enter, roomId });
+      D.socket.emit('draw.giveUp', {});
+      nexts.push((await until(r, 'reveal')).nextDrawer);
+    }
+    const name = (b) => b.loginId ?? String(b.accountId);
+    expectTrue(`${title} — 정답 알림의 다음 차례 = 실제 다음 차례`, nexts.every((x, i) => x === (drawers[i + 1] ? idOf(drawers[i + 1]) : null)), JSON.stringify(nexts));
+    for (const b of bots) {
+      b.leave();
+      await sleep(30);
+      b.disconnect();
+    }
+    await sleep(300);
+    return { drawers: drawers.map(name), bots: bots.map(name) };
+  }
+  async function r173order() {
+    log('시나리오 draworder — ★★★ R173 캐치마인드 그리는 순서');
+    const rows = (a, n) => Array.from({ length: Math.ceil(a.length / n) }, (_, i) => a.slice(i * n, i * n + n).join(' → '));
+    const firsts = new Set();
+    for (let k = 1; k <= 3; k += 1) {
+      const { drawers } = await orderGame(`R173 순서 ${k}`, 4, 0, 12);
+      const laps = rows(drawers, 4);
+      laps.forEach((x, i) => log(`  [draworder] 판 ${k} · ${i + 1}바퀴: ${x}`));
+      firsts.add(laps[0]);
+      expectTrue(`★★★ R173 4명 3바퀴(판 ${k}) — 세 바퀴가 같은 순서 · 바퀴마다 모두 한 번`, new Set(laps).size === 1 && new Set(drawers.slice(0, 4)).size === 4, JSON.stringify(laps));
+    }
+    log(`  [draworder] 판 셋의 첫 순서 ${firsts.size}가지`);
+    let o = null;
+    const g = await orderGame('R173 들고 남', 3, 1, 13, async (r, { drawers, bots, enter }) => {
+      const x = bots[3];
+      if (r === 1) await enter(x); // 1번 그림 중 새 사람
+      if (r === 2) { // 1번을 그린 사람이 나갔다 다시 들어옴
+        const a = drawers[0];
+        a.leave();
+        await sleep(300);
+        await enter(a);
+      }
+      if (r === 6) { // 다음다음 차례(늦게 온 x)가 끊겼다 차례 전에 돌아옴
+        x.disconnect();
+        await sleep(400);
+        await x.connect();
+        await enter(x);
+      }
+      if (r === 4) o = drawers.slice(0, 3).map((b) => b.loginId);
+      await sleep(100);
+    });
+    const [a, b, c] = o;
+    const x = g.bots[3];
+    const want = [a, b, c, x, b, c, x, a, b, c, x, a, b];
+    log(`  [draworder] 들고 남: ${g.drawers.join(' → ')}`);
+    expectTrue('★★★ R173 들고 남 — 중간 입장 = 이번 바퀴 맨 끝 · 그리고 나갔다 온 사람 = 다음 바퀴부터 맨 끝 · 재접속 = 제자리', g.drawers.join() === want.join(), JSON.stringify({ got: g.drawers, want }));
+  }
+
+  return { r139a, r139b, r139c, r139liar, r139draw, r173order };
 }

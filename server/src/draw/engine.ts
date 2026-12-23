@@ -1,14 +1,14 @@
 // =============================================================================
 // ★★★ 캐치마인드 진행 (R083 · D-330 ⑵ ⑷ · D-340) — 방 상태 DRAW · tick
 //
-// 라운드 = 그림 하나: 출제자(입장순 돌아가며 · 접속자) → 출제자에게만 키워드 · 모두에게 주제 → 90초 그리기
+// 라운드 = 그림 하나: 출제자(정해진 순서 · 접속자) → 출제자에게만 키워드 · 모두에게 주제 → 90초 그리기
 //   · 선 = 점 배열([x, y, …] 0~1000) · 조각(draw.stroke)으로 오면 서버가 쌓고 그대로 전원에게(draw.stroke) · 지우기(draw.clear)
 //   · 출제자는 처음 10초 안 "다른 제시어" 1회(draw.reroll — 선이 없을 때)
 //   · 나머지는 채팅에 그대로 친다 → drawChatGate: 맞으면 그 글은 안 보이고 시스템 줄 "○○ 정답!" · 틀리면 보통 채팅
 //     출제자 채팅: 키워드(변형 포함) · 글자 수 힌트 거부 · 맞힌 사람 채팅: 키워드 거부(스포)
 //   · ★ R101: **먼저 맞힌 한 명이 나오면 바로 끝**(선착순 · 서버가 먼저 받은 한 명) · 120초 · 출제자 [포기](draw.giveUp) → 공개 5초 → 다음 라운드 / 판 끝
 // 점수(★★★ R139 2-C): 맞힌 사람만 +1 · 그린 사람 점수 없음 → player.score(포인트 아님)
-// ★★★ R139 2-C: 차례 = 바퀴마다 무작위(drawLapOrder · 앞 바퀴 마지막 사람이 첫 차례 아님 · 중간에 온 사람은 다음 바퀴부터) ·
+// ★★★ R139 2-C: 차례 = ★★★ R173 시작할 때 한 번 섞고 끝까지 그 순서(drawTurn · 중간에 온 사람은 맨 끝 · 이번 바퀴부터) ·
 //   다른 제시어 = 그리는 동안 언제나(무료 1 → 3P · 4P …) · 바꾸면 그림 · 힌트 지움 · 시간 그대로 · 정답 알림에 다음 차례 ·
 //   판 끝 = 그림왕 투표(20초 · 자기 그림 못 고름 · 건너뛰기 · 점수 없음) → 결과
 // 기록: draw_rounds(0033) · 경험 minigame_item_experiences('draw', 항목 id) — fire-and-forget
@@ -22,7 +22,6 @@ import {
   DRAW,
   drawDiffPlan,
   drawKingPick,
-  drawLapOrder,
   drawRerollCost,
   drawRerollMax,
   drawThumb,
@@ -161,10 +160,14 @@ export interface DrawKingResult {
 
 export interface DrawRun {
   roundsTotal: number;
-  /** ★★★ R139 2-C — 이번 바퀴에 남은 차례(앞에서부터) */
-  lap: string[];
-  /** ★★★ R161 2-3 — 이번 바퀴에 실제로 그린 순서(새 바퀴를 짤 때 앞 바퀴 자리 → 무게 · drawLapOrder prev) */
-  lapDrawn?: string[];
+  /** ★★★ R173 — 그리는 순서(시작할 때 한 번 섞음 · 끝까지 그대로 · 나가면 빠지고 새로 오면 맨 끝) · join = 들어온 번호(다르면 나갔다 다시 온 것) */
+  order: { id: string; join: number }[];
+  /** 이번 바퀴에 이미 그린 계정 — 나갔다 다시 들어와도 남는다(한 바퀴에 두 번 그리지 않게) */
+  lapDone: Set<string>;
+  /** 이번 바퀴에 차례가 왔을 때 끊겨 있어 건너뛴 계정(다음 바퀴에 제자리) */
+  lapMissed: Set<string>;
+  /** 검사용(draw.testNextDrawer) — 다음 차례를 이 사람으로 한 번만 */
+  testNext?: string | null;
   gallery: DrawGalleryItem[];
   king: DrawKing | null;
   kingResult: DrawKingResult | null;
@@ -172,7 +175,6 @@ export interface DrawRun {
   diffPlan: number[];
   store: TopicStore;
   experienced: Map<string, Set<string>>;
-  lastDrawer: string | null;
   lastTopic: string | null;
   usedItems: Set<string>;
   cur: DrawRound | null;
@@ -186,9 +188,9 @@ const REVEAL_MS = Number(process.env.DRAW_REVEAL_MS ?? DRAW.REVEAL_MS);
 /** ★★★ R139 2-C — 그림왕 투표 시간(검사는 짧게 · 실 서버에 두지 않는다) */
 const KING_MS = Number(process.env.DRAW_KING_MS ?? DRAW.KING_MS);
 
-function shuffle<T>(arr: T[]): T[] {
+function shuffle<T>(arr: T[], rnd: (n: number) => number = randomInt): T[] {
   for (let i = arr.length - 1; i > 0; i -= 1) {
-    const j = randomInt(i + 1);
+    const j = rnd(i + 1);
     [arr[i], arr[j]] = [arr[j]!, arr[i]!];
   }
   return arr;
@@ -222,28 +224,48 @@ export function pickDrawWord(
   return { set, item: items[0]! };
 }
 
+/** 차례를 정할 때 보는 방 사람 — 끊겨서 돌아오기를 기다리는 사람도 든다(connected false) */
+export type DrawMember = Pick<Player, 'accountId' | 'joinOrder' | 'connected'>;
+export type DrawTurnState = Pick<DrawRun, 'order' | 'lapDone' | 'lapMissed' | 'testNext'>;
+
+/** ★★★ R173 — 판을 시작할 때 한 번: 방 사람을 고르게 섞는다(검사 서버의 DRAW_TURN_ORDER=join 이면 입장순) */
+export function drawFirstOrder(members: Iterable<DrawMember>, rnd: (n: number) => number = randomInt): DrawRun['order'] {
+  const order = [...members].sort((a, b) => a.joinOrder - b.joinOrder).map((p) => ({ id: p.accountId, join: p.joinOrder }));
+  return config.tuning.drawJoinOrder ? order : shuffle(order, rnd);
+}
+
 /**
- * ★★★ R139 2-C — 다음 차례: 이번 바퀴 목록의 앞에서(지금 접속한 사람만) · 목록이 비면 지금 접속한 사람으로 새 바퀴(drawLapOrder).
- *   take = false 면 꺼내지 않고 보기만(정답 알림의 "다음 차례") — 그때 새 바퀴를 만들어 두므로 실제 차례와 같다.
+ * ★★★ R173(찬종 12-23 "첫번째 턴 순서대로 유지해서 모두가 동일한 간격을 갖도록") — 다음 차례: 정해진 순서에서 이번 바퀴에 아직 안 그린 첫 사람 · 없으면 같은 순서로 새 바퀴.
+ *   나간 사람은 순서에서 빠진다 · 새로 온 사람(나갔다 다시 온 사람도)은 들어온 차례대로 맨 끝 → 이번 바퀴 끝에 그린다. 이번 바퀴에 이미 그린 계정은 다음 바퀴부터.
+ *   끊겨 있는 사람은 건너뛰되 자리는 남는다(돌아오면 다음 바퀴에 제자리).
+ *   take = false 면 보기만(정답 알림의 "다음 차례") — 바퀴가 바뀔 차례면 그때 바뀌므로, 알림이 뜬 사이에 온 사람은 새 바퀴의 맨 끝이고 알린 사람은 그대로다.
  */
-export function drawTurn(run: Pick<DrawRun, 'lap' | 'lastDrawer' | 'lapDrawn'>, participants: readonly string[], take: boolean, rnd: (n: number) => number = randomInt): string | null {
-  if (!participants.length) return null;
-  for (let pass = 0; pass < 2; pass += 1) {
-    while (run.lap.length && !participants.includes(run.lap[0]!)) run.lap.shift();
-    if (run.lap.length) {
-      if (!take) return run.lap[0]!;
-      const who = run.lap.shift()!;
-      (run.lapDrawn ??= []).push(who);
-      return who;
+export function drawTurn(run: DrawTurnState, members: Iterable<DrawMember>, take: boolean): string | null {
+  const here = new Map([...members].map((p) => [p.accountId, p]));
+  const stays = (o: DrawRun['order'][number]) => here.get(o.id)?.joinOrder === o.join;
+  for (const o of run.order) if (!stays(o)) run.lapMissed.delete(o.id);
+  run.order = run.order.filter(stays);
+  const known = new Set(run.order.map((o) => o.id));
+  for (const p of [...here.values()].filter((x) => !known.has(x.accountId)).sort((a, b) => a.joinOrder - b.joinOrder)) run.order.push({ id: p.accountId, join: p.joinOrder });
+
+  const pick = (who: string): string => {
+    if (take) {
+      run.lapDone.add(who);
+      run.testNext = null;
     }
-    // ★★★ R161 2-3 — 새 바퀴: 앞 바퀴에 그린 순서(lapDrawn)로 무게(일찍 그린 사람일수록 앞자리 확률 ↑) · 첫 바퀴는 고르게
-    const prev = run.lapDrawn?.length ? run.lapDrawn : null;
-    run.lapDrawn = [];
-    run.lap = config.tuning.drawJoinOrder ? drawLapOrder(participants, run.lastDrawer, () => 0).sort((a, b) => participants.indexOf(a) - participants.indexOf(b)) : drawLapOrder(participants, run.lastDrawer, rnd, prev);
-    // 검사용 입장순: 앞 바퀴 마지막 사람이 첫 차례면 맨 뒤로(잇따라 그리지 않게)
-    if (config.tuning.drawJoinOrder && run.lap.length > 1 && run.lap[0] === run.lastDrawer) run.lap.push(run.lap.shift()!);
+    return who;
+  };
+  if (run.testNext && here.get(run.testNext)?.connected) return pick(run.testNext);
+  if (!run.order.some((o) => here.get(o.id)!.connected)) return null;
+  for (;;) {
+    for (const o of run.order) {
+      if (run.lapDone.has(o.id) || run.lapMissed.has(o.id)) continue;
+      if (here.get(o.id)!.connected) return pick(o.id);
+      run.lapMissed.add(o.id);
+    }
+    run.lapDone.clear();
+    run.lapMissed.clear();
   }
-  return null;
 }
 
 // ★ R090 — 원꼴 · 지운 꼴(flexCanon — 기호 전부) 둘 다
@@ -364,7 +386,7 @@ function broadcast(room: Room): void {
 export function startDrawGame(room: Room, store: TopicStore, experienced: Map<string, Set<string>>): boolean {
   const game = room.game;
   if (!game) return false;
-  game.draw = { roundsTotal: room.settings.minigameRounds, lap: [], lapDrawn: [], gallery: [], king: null, kingResult: null, diffPlan: drawDiffPlan(room.settings.minigameRounds), store, experienced, lastDrawer: null, lastTopic: null, usedItems: new Set(), cur: null, done: 0 };
+  game.draw = { roundsTotal: room.settings.minigameRounds, order: drawFirstOrder(room.players.values()), lapDone: new Set(), lapMissed: new Set(), gallery: [], king: null, kingResult: null, diffPlan: drawDiffPlan(room.settings.minigameRounds), store, experienced, lastTopic: null, usedItems: new Set(), cur: null, done: 0 };
   room.state = 'DRAW';
   return startRound(room, Date.now());
 }
@@ -381,7 +403,7 @@ function setWord(r: DrawRound, word: { set: TopicSet; item: TopicSet['items'][nu
 function startRound(room: Room, now: number): boolean {
   const run = room.game?.draw;
   if (!run) return false;
-  const participants = [...room.players.values()].filter((p) => p.connected).sort((a, b) => a.joinOrder - b.joinOrder).map((p) => p.accountId);
+  const participants = connectedParticipants(room);
   if (participants.length < DRAW.MIN_PLAYERS) {
     finishGame(room, run.done > 0 ? 'completed' : 'no_questions', `접속한 사람이 ${DRAW.MIN_PLAYERS}명보다 적어 캐치마인드를 끝냈습니다.`);
     return false;
@@ -391,8 +413,7 @@ function startRound(room: Room, now: number): boolean {
     finishGame(room, run.done > 0 ? 'completed' : 'no_questions', '제시어가 모자라 캐치마인드를 끝냈습니다.');
     return false;
   }
-  const drawer = drawTurn(run, participants, true)!;
-  run.lastDrawer = drawer;
+  const drawer = drawTurn(run, room.players.values(), true)!;
   run.lastTopic = word.set.topic;
   run.usedItems.add(word.item.id);
   const r: DrawRound = {
@@ -683,7 +704,7 @@ function endRound(room: Room, r: DrawRound, now: number): void {
   r.phaseEndsAt = now + REVEAL_MS;
   run.done += 1;
   run.gallery.push({ no: r.no, drawer: r.drawer, keyword: r.keyword, solvedMs: r.solved[0]?.ms ?? null, ops: drawThumb(r.strokes) });
-  r.nextDrawer = run.done < run.roundsTotal ? drawTurn(run, connectedParticipants(room), false) : null;
+  r.nextDrawer = run.done < run.roundsTotal ? drawTurn(run, room.players.values(), false) : null;
   for (const a of r.participants) {
     let s = run.experienced.get(a);
     if (!s) run.experienced.set(a, (s = new Set()));
@@ -806,11 +827,11 @@ function endKing(room: Room, run: DrawRun): void {
 // ─────────────────────────────────────────────────────────────────────────────
 // ★★★ R139 2-D — 검사 길(MINIGAME_TEST_STEP=1 인 검사 서버 · 방장만 — socket 이 막는다)
 // ─────────────────────────────────────────────────────────────────────────────
-/** 다음 차례를 target 으로(이번 바퀴 목록 맨 앞) */
+/** 다음 차례를 target 으로(한 번만 — 순서는 그대로) */
 export function drawTestNextDrawer(room: Room, target: string): void {
   const run = room.game?.draw;
   if (!run) return;
-  run.lap = [target, ...run.lap.filter((a) => a !== target)];
+  run.testNext = target;
 }
 /** 지금 단계를 바로 끝낸다(그리는 중 = 시간 끝 · 정답 알림 · 그림왕 = 다음 tick 이 넘긴다) */
 export function drawTestStep(room: Room): void {

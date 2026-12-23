@@ -435,7 +435,9 @@ async function partHelp(ctx) {
   const tag = TAG();
   const rows = ['| 엔진 | 크기 | 줄 글 | 줄 높이(꺾임) | 규칙 창 안 밀림 | 스크롤 | 판정 |', '|---|---|---|---|---|---|---|'];
   let bad = 0, n = 0;
-  const want = { phone: '방장은 설명 · 토론 중에 ≡ 메뉴 [바로 투표]로 넘겨요.', other: '방장은 설명 · 토론 중에 [바로 투표]로 넘길 수 있어요.' };
+  // ★ R173 — R157_RULES=draw 면 캐치마인드 규칙의 순서 줄을 본다
+  const draw = process.env.R157_RULES === 'draw', game = draw ? 'draw' : 'liar', word = draw ? '그리는 순서' : '바로 투표';
+  const want = draw ? { phone: '그리는 순서는 시작할 때 한 번만 섞어요.', other: '그리는 순서는 시작할 때 한 번만 섞어요.' } : { phone: '방장은 설명 · 토론 중에 ≡ 메뉴 [바로 투표]로 넘겨요.', other: '방장은 설명 · 토론 중에 [바로 투표]로 넘길 수 있어요.' };
   for (const eng of engines()) for (const grp of ['phone', 'tablet', 'pc']) {
     const sz = (grp === 'phone' ? phoneSizes() : SIZES.filter((s) => s.grp === grp && (grp !== 'pc' || s.n === 'pc'))).filter((s) => !process.env.R157_SIZES || process.env.R157_SIZES.split(',').includes(s.n));
     if (!sz.length) continue;
@@ -451,15 +453,15 @@ async function partHelp(ctx) {
           await sleep(500);
           await R.P.evaluate("document.querySelector('[data-info-rules]')?.click()");
           await sleep(300);
-          await R.P.evaluate("document.querySelector('[data-rules-tab=\"liar\"]')?.click()");
+          await R.P.evaluate(`document.querySelector('[data-rules-tab="${game}"]')?.click()`);
           await sleep(300);
-          const L = JSON.parse(await R.P.evaluate(`JSON.stringify((() => { const li = [...document.querySelectorAll('[data-rules-list="liar"] li')].find((e) => e.textContent.includes('바로 투표')); const one = [...document.querySelectorAll('[data-rules-list="liar"] li')][0]; const sh = document.querySelector('[data-sheet="info"]'); const inner = sh ? [sh, ...sh.querySelectorAll('*')].filter((e) => /(auto|scroll)/.test(getComputedStyle(e).overflowY) && e.scrollHeight > e.clientHeight + 1).map((e) => e.scrollHeight + '/' + e.clientHeight).join(',') : ''; const se = document.scrollingElement; return { txt: li?.textContent ?? null, h: li ? Math.round(li.getBoundingClientRect().height) : null, h1: one ? Math.round(one.getBoundingClientRect().height) : null, inner, pageV: Math.max(0, se.scrollHeight - innerHeight), pageH: Math.max(0, se.scrollWidth - innerWidth) }; })())`));
+          const L = JSON.parse(await R.P.evaluate(`JSON.stringify((() => { const li = [...document.querySelectorAll('[data-rules-list="${game}"] li')].find((e) => e.textContent.includes('${word}')); const one = [...document.querySelectorAll('[data-rules-list="${game}"] li')].at(${draw ? -1 : 0}); const sh = document.querySelector('[data-sheet="info"]'); const inner = sh ? [sh, ...sh.querySelectorAll('*')].filter((e) => /(auto|scroll)/.test(getComputedStyle(e).overflowY) && e.scrollHeight > e.clientHeight + 1).map((e) => e.scrollHeight + '/' + e.clientHeight).join(',') : ''; const se = document.scrollingElement; return { txt: li?.textContent ?? null, h: li ? Math.round(li.getBoundingClientRect().height) : null, h1: one ? Math.round(one.getBoundingClientRect().height) : null, inner, pageV: Math.max(0, se.scrollHeight - innerHeight), pageH: Math.max(0, se.scrollWidth - innerWidth) }; })())`));
           const exp = grp === 'phone' ? want.phone : want.other;
           if (L.txt !== exp) fails.push(`글 ${L.txt}`);
           if (L.pageV > 0 || L.pageH > 0) fails.push('전체 스크롤');
           if (L.h1 && L.h > L.h1 + 2) fails.push('두 줄로 꺾임');
-          if (grp === 'phone' && s.n === 'm360s') await shot(R.P, sdir(ROOT, 'menu'), `${tag}-${eng}-${s.n}-help-liar`).catch(() => {});
-          if (grp === 'pc') await shot(R.P, sdir(ROOT, 'menu'), `${tag}-${eng}-pc-help-liar`).catch(() => {});
+          if (grp === 'phone' && s.n === 'm360s') await shot(R.P, sdir(ROOT, 'menu'), `${tag}-${eng}-${s.n}-help-${game}`).catch(() => {});
+          if (grp === 'pc') await shot(R.P, sdir(ROOT, 'menu'), `${tag}-${eng}-pc-help-${game}`).catch(() => {});
           await R.P.pw.keyboard.press('Escape'); await sleep(300); await closeMenu(R.P);
           n += 1;
           if (fails.length) bad += 1;

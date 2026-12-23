@@ -147,6 +147,7 @@ const SCENARIO_ENV = {
   // ★ R083 — 캐치마인드 그림 90초 → 8초(아무도 못 맞히는 판)
   draw: { DRAW_ROUND_MS: '8000' },
   drawking: { DRAW_REVEAL_MS: '600' },
+  draworder: { DRAW_REVEAL_MS: '600' },
   // ★ R096 — 곡 30초 → 17초(초성 15초 = 시작 2초 뒤) · 공개 2.5초(뒷북 · 평가)
   song: { SONG_MODE_PLAY_MS: '17000', RESOLVED_WAIT_MS: '2500' },
   mgcount: { MINIGAME_PHASE_SCALE: '0.05', DISCONNECT_REMOVE_MS: '1500' },
@@ -9007,7 +9008,7 @@ async function scenarioDraw() {
   host.socket.emit('game.start', {});
   await host.waitFor(() => host.since(g, 'game.started').length > 0, 12000, '시작');
   const started = host.since(g, 'game.started')[0];
-  // ── R1 — ★★★ R139 2-C 차례는 바퀴마다 무작위 — 출제자(D)를 보기에서 읽고 나머지 둘(G1 · G2)이 맞힌다
+  // ── R1 — 순서는 시작할 때 섞인다(R173) — 출제자(D)를 보기에서 읽고 나머지 둘(G1 · G2)이 맞힌다
   await host.waitFor(() => lastView(host)?.round === 1, 8000, 'R1');
   const D = bots.find((b) => idOf(b) === lastView(host).drawer);
   const [G1, G2] = bots.filter((b) => b !== D);
@@ -11442,6 +11443,12 @@ const SCENARIOS = {
   drawking: async () => {
     const m = makeR139({ makeBots, Bot, withDb, sleep, expect, expectTrue, checkSummary, answersForText, postJson, log, topicsLoad });
     for (const n of (process.env.DRAW_NS ?? '3,6,10').split(',').map(Number)) await m.r139draw(n);
+    return checkSummary();
+  },
+  // ★★★ R173 — 그리는 순서(4명 3바퀴 × 3판 · 들고 남 한 판)
+  draworder: async () => {
+    const m = makeR139({ makeBots, Bot, withDb, sleep, expect, expectTrue, checkSummary, answersForText, postJson, log, topicsLoad });
+    await m.r173order();
     return checkSummary();
   },
   // ★★★ R096 — 노래 맞히기 방식
