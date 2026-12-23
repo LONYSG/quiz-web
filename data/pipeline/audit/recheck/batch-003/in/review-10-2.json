@@ -1,0 +1,3230 @@
+{
+ "rev": "r4",
+ "batch": "review-10-2",
+ "cards": [
+  {
+   "id": 5990,
+   "newIs": {
+    "question": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5990,
+    "hash": "bcc2e29041a92e18",
+    "grade": 3,
+    "path": "자연과학 > 수학·수 상식 > 도형·기하",
+    "original": {
+     "question": "안과 밖의 구별도 경계도 없는 곡면입니다. 보통의 3차원 공간에서는 제 몸을 뚫고 지나가게 해야 모형을 만들 수 있는 이 곡면은 무엇일까요?",
+     "answer": "클라인 병",
+     "also": [
+      "클라인의 병",
+      "클라인 대롱",
+      "클라인 항아리"
+     ],
+     "hint": "뫼비우스의 띠 두 개를 가장자리끼리 이어 붙여 만들 수 있습니다.",
+     "explain": "1882년 펠릭스 클라인이 처음 설명했습니다. 4차원 공간에서는 스스로를 뚫지 않고도 만들 수 있습니다."
+    },
+    "answerScope": {
+     "kind": "수학의 곡면 이름",
+     "mustDistinguish": [
+      "뫼비우스의 띠 — 경계(가장자리)가 있다",
+      "사영평면 — 뫼비우스 띠 하나에 원판을 붙인 것. 띠 두 개를 이어 만드는 것이 아니다"
+     ],
+     "finalAnswers": [
+      "클라인 병",
+      "클라인의 병",
+      "클라인 대롱",
+      "클라인 항아리"
+     ]
+    },
+    "purpose": "이 답을 알면 안과 밖이 없는 닫힌 곡면이 어떻게 가능한지 설명할 때 4차원과 뫼비우스 띠의 관계를 이해할 수 있다",
+    "rewrite": [
+     "question",
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "question",
+     "hint"
+    ],
+    "locked": [
+     {
+      "field": "explain",
+      "keepsWhat": "1882년에 처음 설명됐다는 것과 4차원에서는 스스로를 뚫지 않는다는 것"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "범위",
+      "text": "",
+      "why": "뫼비우스 띠 두 개라는 조건이 없으면 사영평면도 맞을 수 있다",
+      "direction": "F2 의 띠 두 개의 가장자리를 이어 만든다는 조건을 질문에 넣고, F1 의 안팎 구별 없음과 함께 세운다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "뫼비우스의 띠 두 개를",
+      "why": "그 조건이 질문으로 옮겨 가므로 힌트는 다른 길이어야 한다",
+      "direction": "F3 처럼 원통 한끝을 제 옆면으로 통과시켜 다른 끝에 붙인다는 손동작, 또는 F4 의 유리 공예 전시 장면",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "이 곡면은 안과 밖의 뚜렷한 구별이 없는 곡면이다",
+      "scope": {
+       "who": "수학의 이 곡면",
+       "limit": "위상수학의 곡면으로서"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "core",
+      "text": "뫼비우스 띠 두 개의 가장자리를 이어 붙여 만들 수 있다",
+      "scope": {
+       "who": "이 곡면",
+       "limit": "스스로를 뚫지 않고 만들려면 4차원 공간이 필요"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "원통의 두 끝을 화살표 방향이 맞게 붙이려면 한쪽 끝을 원통의 옆면으로 통과시켜야 한다",
+      "scope": {
+       "who": "3차원에서 만드는 모형",
+       "limit": "만드는 순서의 한 설명"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "hint",
+      "text": "런던 과학박물관에는 입으로 불어 만든 이 곡면의 유리 모형들이 전시돼 있다",
+      "scope": {
+       "who": "런던 과학박물관의 소장 전시",
+       "limit": "위키 문서의 서술 시점"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Klein_bottle&action=raw",
+      "quote": "is an example of a [[Surface (topology)|surface]] with no distinct inside or outside"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Klein_bottle&action=raw",
+      "quote": "by joining the edges of two Möbius strips"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Klein_bottle&action=raw",
+      "quote": "one would pass one end through the side of the cylinder"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Klein_bottle&action=raw",
+      "quote": "has a collection of hand-blown glass Klein bottles on display"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "클라인",
+      "Klein",
+      "병",
+      "항아리",
+      "대롱"
+     ],
+     "paraphrase": [
+      "주둥이 달린 그릇"
+     ],
+     "claims": [
+      "물을 담을 수 없다",
+      "사영평면과 같다"
+     ]
+    },
+    "short": [
+     "입력의 locked 는 hint·explain 인데 rewrite 의 까닭은 \"힌트는 다른 단서로 바꾼다\"고 정함 — 힌트를 고칠 칸으로 넘김(부른 쪽 확인 필요)",
+     "힌트의 다른 길이 약함: 모양·전시 말고는 병(그릇)을 떠올리게 하는 직접 단서를 못 찾음"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5990,
+    "status": "written",
+    "question": "뫼비우스의 띠 두 개를 가장자리끼리 이어 붙여 만들 수 있는 곡면입니다. 안과 밖을 구별할 수 없는 이 곡면은 무엇일까요?",
+    "hint": "3차원 모형에서는 원통의 한쪽 끝이 제 옆구리를 뚫고 들어가 반대쪽 끝과 이어집니다.",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "뫼비우스의 띠 두 개를 가장자리끼리 이어 붙여 만들 수 있는 곡면입니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "안과 밖을 구별할 수 없는 이 곡면은 무엇일까요?",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "hint": [
+      {
+       "s": "3차원 모형에서는 원통의 한쪽 끝이 제 옆구리를 뚫고 들어가 반대쪽 끝과 이어집니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ]
+  },
+  {
+   "id": 1865,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1865,
+    "hash": "b5d5e187a855e6cc",
+    "grade": 3,
+    "path": "인문·사회 > 정치·법 상식 > 정치 체제·기구",
+    "original": {
+     "question": "의회의 신임을 바탕으로 정부가 성립하며, 다수 의석을 차지한 세력이 정부를 구성하는 형태는 무엇일까요?",
+     "answer": "의원내각제",
+     "also": [
+      "내각책임제",
+      "내각제",
+      "의회내각제"
+     ],
+     "hint": "의회에서 나온 총리가 정부를 이끌고, 군주나 대통령은 실권 없는 국가원수로 남습니다.",
+     "explain": "영국의 조지 1세는 영어를 유창하게 하지 못해 각의를 주재하지 않았고, 로버트 월폴이 1721~1742년 각의를 주재했습니다."
+    },
+    "answerScope": {
+     "kind": "정부 형태",
+     "mustDistinguish": [
+      "대통령제 — 정부 수반을 의회와 따로 뽑는다",
+      "이원집정부제 — 대통령과 총리가 실권을 나눈다"
+     ],
+     "finalAnswers": [
+      "의원내각제",
+      "내각책임제",
+      "내각제",
+      "의회내각제",
+      "책임내각제",
+      "의회 중심제"
+     ]
+    },
+    "purpose": "이 답을 알면 총리가 의회의 신임을 잃으면 물러나는 까닭과 그 관행이 자란 과정을 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "의회의 신임으로 정부가 성립하고 다수 세력이 정부를 구성한다"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "의회에서 나온 총리가 정부를 이끌고 군주나 대통령은 실권 없는 국가원수"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "조지 1세는 영어를 유창하게 하지 못해",
+      "why": "영어 일화는 다툼이 있는 설이고, 월폴 이야기가 제도와 이어지지 않는다",
+      "direction": "조지 1세 영어 이야기는 빼고, F1 의 월폴을 사실상의 첫 총리로 놓은 뒤 F2 의 1742년 표결 패배 사임을 F3 의 불신임 원리와 잇는다",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "context",
+      "text": "월폴이 1721년 제1재무경에 오른 때가 흔히 그가 사실상 총리를 맡기 시작한 때로 꼽힌다",
+      "scope": {
+       "who": "영국의 로버트 월폴",
+       "limit": "사실상(de facto)의 총리 — 본인은 총리라는 호칭을 부정했고 당시 정식 직함이 아니었다"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "1742년 월폴은 하원 표결에서 지자 정부에서 물러나기로 했다",
+      "scope": {
+       "who": "월폴",
+       "limit": "한 보궐선거 판정 표결을 신임 문제로 다루기로 합의한 경우"
+      },
+      "certainty": "fact",
+      "causal": "표결에서 졌기 때문에 사임에 동의했다",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "significance",
+      "text": "이 제도에서 의회는 내각불신임권으로 국정 책임을 물어 내각을 물러나게 할 수 있다",
+      "scope": {
+       "who": "의원내각제 일반",
+       "limit": "나라마다 절차가 다르다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Robert_Walpole&action=raw",
+      "quote": "Walpole's ''de facto'' tenure as \"prime minister\" is often dated to his appointment as First Lord of the Treasury in 1721"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Robert_Walpole&action=raw",
+      "quote": "In 1742 when the House of Commons was prepared to determine the validity of a by-election in [[Chippenham (UK Parliament constituency)|Chippenham]], Walpole and others agreed to treat the issue as a [[motion of no confidence]]. As Walpole was defeated on the vote, he agreed to resign from the Government."
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%98%EC%9B%90%EB%82%B4%EA%B0%81%EC%A0%9C&action=raw",
+      "quote": "의회는 내각불신임권을 행사함으로써 국정에 대한 책임을 물어 내각을 해산할 수 있다"
+     }
+    ],
+    "forbidden": {
+     "words": [],
+     "paraphrase": [],
+     "claims": [
+      "조지 1세가 영어를 못해서 각의에 나가지 않았다(단정)",
+      "월폴이 정식 직함으로 총리였다",
+      "1742년이 역사상 첫 불신임 의결이다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1865,
+    "status": "written",
+    "explain": "의원내각제에서는 의회가 불신임 표결로 내각을 물러나게 할 수 있습니다. 1742년 영국의 로버트 월폴은 한 보궐선거의 효력을 가리는 하원 표결에 신임을 걸었습니다. 표결에서 지자 그는 사임하기로 했습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "의원내각제에서는 의회가 불신임 표결로 내각을 물러나게 할 수 있습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "1742년 영국의 로버트 월폴은 한 보궐선거의 효력을 가리는 하원 표결에 신임을 걸었습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "표결에서 지자 그는 사임하기로 했습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 1118,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1118,
+    "hash": "c7786efdd4d7e3fd",
+    "grade": 3,
+    "path": "자연과학 > 수학·수 상식 > 유명한 수·정리",
+    "original": {
+     "question": "6이나 28처럼 자기 자신을 뺀 약수의 합이 자기 자신과 같은 수를 무엇이라고 할까요?",
+     "answer": "완전수",
+     "also": [],
+     "hint": "처음 네 수는 6, 28, 496, 8128입니다.",
+     "explain": "이 정의는 유클리드의 『원론』 제7권에도 나옵니다. 홀수인 완전수가 존재하는지는 알려져 있지 않습니다."
+    },
+    "answerScope": {
+     "kind": "수의 종류 이름",
+     "mustDistinguish": [
+      "과잉수 — 진약수의 합이 수보다 크다",
+      "부족수 — 진약수의 합이 수보다 작다"
+     ],
+     "finalAnswers": [
+      "완전수"
+     ]
+    },
+    "purpose": "이 답을 알면 약수의 합으로 수를 가르는 방식을 설명할 때 넘치는 수·모자라는 수와의 차이를 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "6과 28을 보기로 든 진약수의 합이 자기 자신인 수"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "원론 제7권의 정의와 홀수인 것이 있는지는 모른다는 것"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "처음 네 수는 6, 28, 496, 8128입니다",
+      "why": "질문의 보기를 늘릴 뿐이다",
+      "direction": "F1 의 넘치는 수·모자라는 수와 나란히 두고 남은 셋째 갈래를 묻는 견줌, 또는 F2 의 창조 6일 이야기",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "진약수의 합이 그 수보다 작으면 부족수, 크면 과잉수라고 부른다",
+      "scope": {
+       "who": "자연수",
+       "limit": "진약수의 합 기준"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "아우구스티누스는 『신국론』에서, 신이 세상을 6일 만에 만든 까닭은 6이 가장 작은 이런 수이기 때문이라는 주장을 되풀이했다",
+      "scope": {
+       "who": "아우구스티누스",
+       "limit": "5세기 초 저술 속 주장"
+      },
+      "certainty": "claim",
+      "causal": "6이 가장 작은 이런 수이기 때문(그의 주장)",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%99%84%EC%A0%84%EC%88%98&action=raw",
+      "quote": "합이 그 수 자체보다 작으면 [[부족수]]라고 하고, 합이 그 수 자체보다 크면 [[과잉수]]라고 한다."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Perfect_number&action=raw",
+      "quote": "repeating the claim that God created the world in 6 days because 6 is the smallest perfect number"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "완전"
+     ],
+     "paraphrase": [
+      "흠 없는 수",
+      "온전한 수"
+     ],
+     "claims": [
+      "홀수인 것이 없다",
+      "무한히 많다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1118,
+    "status": "written",
+    "hint": "같은 방식으로 더한 값이 원래 수보다 작으면 ‘부족수’, 크면 ‘과잉수’라고 합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "같은 방식으로 더한 값이 원래 수보다 작으면 ‘부족수’, 크면 ‘과잉수’라고 합니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 7375,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 7375,
+    "hash": "7f1ef59eba5ede33",
+    "grade": 2,
+    "path": "인문·사회 > 정치·법 상식 > 정치 체제·기구",
+    "original": {
+     "question": "영국 상원과 하원이 모이는 의회 건물로, 북쪽 시계탑의 큰 종 ‘빅 벤’으로 유명한 궁전은 무엇일까요?",
+     "answer": "웨스트민스터 궁전",
+     "also": [
+      "웨스트민스터 궁",
+      "영국 국회의사당",
+      "영국 의회 의사당"
+     ],
+     "hint": "1834년 회계 기록용 나무 막대 두 수레 분량을 태우다 난 불로 대부분 무너졌습니다.",
+     "explain": "1836년 새 궁전 설계 공모에서 찰스 배리가 뽑혔습니다. 풍경화가 터너는 화재를 지켜본 뒤 그림 두 점을 남겼습니다."
+    },
+    "answerScope": {
+     "kind": "건물(궁전) 이름",
+     "mustDistinguish": [
+      "버킹엄 궁전 — 왕의 거처",
+      "윈저성 — 런던 밖 왕실 성",
+      "웨스트민스터 사원 — 대관식이 열리는 교회"
+     ],
+     "finalAnswers": [
+      "웨스트민스터 궁전",
+      "웨스트민스터 궁",
+      "영국 국회의사당",
+      "영국 의회 의사당"
+     ]
+    },
+    "purpose": "이 답을 알면 영국 의회 뉴스를 볼 때 의사당이 옛 왕궁이라는 점을 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "상원과 하원이 모이는 의회 건물, 북쪽 시계탑의 빅 벤"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1836년 설계 공모의 찰스 배리와 터너의 화재 그림"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "1834년 회계 기록용 나무 막대",
+      "why": "화재 원인 일화는 이름으로 이어지지 않는다",
+      "direction": "F1 의 강가 위치와 F2 의 이웃한 대관식 교회(이름은 쓰지 않고 1066년부터 왕관을 쓰는 곳으로)를 잇는다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "런던 템스강 북쪽에 있다",
+      "scope": {
+       "who": "이 궁전",
+       "limit": "런던의 자치구 안"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "바로 곁의 사원에서는 1066년부터 영국(잉글랜드) 군주들의 대관식이 열려 왔다",
+      "scope": {
+       "who": "궁전과 이웃한 사원",
+       "limit": "1066년 이후 40명의 대관식 — 모든 군주는 아니다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "궁전은 이웃한 사원·교회와 함께 유네스코 세계유산으로 지정돼 있다",
+      "scope": {
+       "who": "궁전·사원·세인트 마거릿 교회",
+       "limit": "세계유산 한 건으로 묶임"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9B%A8%EC%8A%A4%ED%8A%B8%EB%AF%BC%EC%8A%A4%ED%84%B0%EA%B6%81&action=raw",
+      "quote": "[[템스강]] 북쪽에 있으며"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Westminster_Abbey&action=raw",
+      "quote": "Since 1066, it has been the location of the [[Coronation of the British monarch|coronations]] of 40 English and British monarchs"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Palace_of_Westminster&action=raw",
+      "quote": "along with neighbouring [[Westminster Abbey]] and [[St Margaret's, Westminster|St Margaret's]], as a [[World Heritage Site]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "웨스트민스터",
+      "국회의사당",
+      "의사당",
+      "Westminster"
+     ],
+     "paraphrase": [
+      "서쪽 수도원",
+      "서쪽의 사원"
+     ],
+     "claims": [
+      "버킹엄 궁전 옆이다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 7375,
+    "status": "written",
+    "hint": "런던 템스강 북쪽에 자리한 이 궁전 바로 옆에는 영국 군주들이 대관식을 치르는 사원이 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "런던 템스강 북쪽에 자리한 이 궁전 바로 옆에는 영국 군주들이 대관식을 치르는 사원이 있습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 1111,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1111,
+    "hash": "b9f131ca3b62a0bc",
+    "grade": 2,
+    "path": "자연과학 > 수학·수 상식 > 유명한 수·정리",
+    "original": {
+     "question": "큰 수와 작은 수의 비가 두 수의 합과 큰 수의 비와 같으며, 약 1.618인 비율은 무엇일까요?",
+     "answer": "황금비",
+     "also": [
+      "황금 비율",
+      "황금분할"
+     ],
+     "hint": "르 코르뷔지에는 이 비율을 인체 비례와 엮어 '모듈'이라는 기준척을 고안했습니다.",
+     "explain": "앵무조개 껍데기가 황금비를 이룬다는 말은 흔한 오해입니다. 파르테논 신전의 비례에 관한 주장도 대체로 신빙성을 잃었습니다."
+    },
+    "answerScope": {
+     "kind": "수학의 비율 이름",
+     "mustDistinguish": [
+      "원주율 — 원의 둘레와 지름의 비",
+      "백은비 — 1:루트2"
+     ],
+     "finalAnswers": [
+      "황금비",
+      "황금 비율",
+      "황금분할",
+      "외중비",
+      "중말비",
+      "중외비"
+     ]
+    },
+    "purpose": "이 답을 알면 피보나치 수열이나 정오각형을 볼 때 같은 비율이 숨어 있음을 알아볼 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "두 수의 비가 합과 큰 수의 비와 같고 약 1.618"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "앵무조개·파르테논에 관한 오해"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "르 코르뷔지에",
+      "why": "건축가의 기준척은 이름으로 이어지지 않는다",
+      "direction": "F1 의 1, 1, 2, 3, 5, 8 처럼 앞의 둘을 더해 가는 수열의 이웃 비, F2 의 별을 품은 오각형의 변과 대각선",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "피보나치 수열에서 이웃한 두 수의 비는 이 비율로 가까워진다",
+      "scope": {
+       "who": "피보나치 수열",
+       "limit": "극한값 — 앞쪽 항에서는 딱 맞지 않는다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "정오각형의 한 변과 대각선의 길이 비가 이 비율이다",
+      "scope": {
+       "who": "정오각형",
+       "limit": "평면의 정오각형"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%99%A9%EA%B8%88%EB%B9%84&action=raw",
+      "quote": "또한, 피보나치 수열의 두 수의 비의 극한값은 황금비이다."
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%99%A9%EA%B8%88%EB%B9%84&action=raw",
+      "quote": "[[정오각형]]의 한 변의 길이와 대각선의 길이의 비는 황금비이다."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "황금",
+      "외중비",
+      "중말비",
+      "중외비"
+     ],
+     "paraphrase": [
+      "금빛 비율",
+      "금의 비율",
+      "가장 아름다운 금"
+     ],
+     "claims": [
+      "앵무조개가 이 비율이다",
+      "신용카드가 정확히 이 비율이다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1111,
+    "status": "written",
+    "hint": "정오각형의 대각선 길이를 한 변의 길이로 나누면 이 값이 나옵니다. 피보나치 수열에서도 뒤로 갈수록 이웃한 두 수의 비가 이 값에 가까워집니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "정오각형의 대각선 길이를 한 변의 길이로 나누면 이 값이 나옵니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "피보나치 수열에서도 뒤로 갈수록 이웃한 두 수의 비가 이 값에 가까워집니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 600,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 600,
+    "hash": "e72637d561d050ac",
+    "grade": 3,
+    "path": "자연과학 > 수학·수 상식 > 수학 기호·용어",
+    "original": {
+     "question": "양의 정수 n부터 1까지 모두 곱한 값으로, 느낌표를 붙여 n!으로 나타내는 것은 무엇일까요?",
+     "answer": "계승",
+     "also": [
+      "팩토리얼",
+      "팩터리얼"
+     ],
+     "hint": "서로 다른 n개를 한 줄로 늘어놓는 방법의 수도 이 값입니다.",
+     "explain": "느낌표 기호는 1808년 프랑스 수학자 크리스티앙 크람프가 들여왔습니다. 0!은 빈 곱의 약속에 따라 1입니다."
+    },
+    "answerScope": {
+     "kind": "수학 연산 이름",
+     "mustDistinguish": [
+      "순열 — n개 중 일부를 늘어놓는 수",
+      "거듭제곱 — 같은 수를 되풀이 곱함"
+     ],
+     "finalAnswers": [
+      "계승",
+      "팩토리얼",
+      "팩터리얼"
+     ]
+    },
+    "purpose": "이 답을 알면 줄 세우기·경우의 수를 셀 때 왜 곱셈이 이어지는지 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "n부터 1까지 모두 곱한 값, n! 로 쓴다"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "서로 다른 n개를 한 줄로 늘어놓는 방법의 수"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "0!은 빈 곱의 약속에 따라 1입니다",
+      "why": "빈 곱이 풀이 없는 전문 말이다",
+      "direction": "F1 은 살리고, 0!이 1인 것은 F2 의 늘어놓을 것이 없어도 그대로 두는 방법 한 가지가 있다는 장면으로 푼다. F3 의 전문 말은 빼도 된다",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "context",
+      "text": "느낌표 기호는 1808년 프랑스 수학자 크리스티앙 크람프가 들여왔다",
+      "scope": {
+       "who": "크람프",
+       "limit": "이 표기법의 도입"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "아무것도 없는 것을 늘어놓는 방법은 정확히 한 가지(아무것도 하지 않기)다",
+      "scope": {
+       "who": "0개의 대상",
+       "limit": "0! = 1 을 정하는 까닭 가운데 하나"
+      },
+      "certainty": "fact",
+      "causal": "늘어놓을 것이 없으니 할 수 있는 배열은 아무것도 하지 않는 것뿐이다",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "0!의 값은 빈 곱의 약속에 따라 1이다",
+      "scope": {
+       "who": "0!",
+       "limit": "약속(정의)"
+      },
+      "certainty": "fact",
+      "causal": "빈 곱의 약속에 따른다",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Factorial&action=raw",
+      "quote": "was introduced by the French mathematician [[Christian Kramp]] in 1808"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Factorial&action=raw",
+      "quote": "There is exactly one permutation of zero objects: with nothing to permute, the only rearrangement is to do nothing."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Factorial&action=raw",
+      "quote": "The value of 0! is 1, according to the convention for an [[empty product]]."
+     }
+    ],
+    "forbidden": {
+     "words": [],
+     "paraphrase": [],
+     "claims": []
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 600,
+    "status": "written",
+    "explain": "늘어놓을 물건이 하나도 없다면 그대로 두는 방법이 딱 한 가지 있습니다. 그래서 0!은 1입니다. 계승을 느낌표로 쓰는 표기법은 1808년 프랑스 수학자 크리스티앙 크람프가 도입했습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "늘어놓을 물건이 하나도 없다면 그대로 두는 방법이 딱 한 가지 있습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "그래서 0!은 1입니다.",
+       "f": [
+        "F2",
+        "F3"
+       ]
+      },
+      {
+       "s": "계승을 느낌표로 쓰는 표기법은 1808년 프랑스 수학자 크리스티앙 크람프가 도입했습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 3821,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 3821,
+    "hash": "3da6f9790916bdf8",
+    "grade": 2,
+    "path": "자연과학 > 식물 > 식물 이름의 유래",
+    "original": {
+     "question": "이른 봄 잎보다 먼저 산을 분홍빛으로 물들이며, 꽃잎을 찹쌀 반죽에 얹어 화전을 부쳐 먹는 꽃은 무엇일까요?",
+     "answer": "진달래",
+     "also": [
+      "참꽃"
+     ],
+     "hint": "촉나라 망제의 넋인 두견새가 토한 피가 꽃잎을 물들였다는 전설이 전합니다.",
+     "explain": "김소월의 시 '진달래꽃'에 나오는 영변 약산도 이 꽃으로 이름난 곳입니다."
+    },
+    "answerScope": {
+     "kind": "꽃(나무) 이름",
+     "mustDistinguish": [
+      "철쭉 — 잎과 함께 피고 독이 있어 먹지 않는다",
+      "벚꽃 — 화전 재료로 말하는 이 꽃과 다르다"
+     ],
+     "finalAnswers": [
+      "진달래",
+      "참꽃",
+      "두견화",
+      "진달래나무"
+     ]
+    },
+    "purpose": "이 답을 알면 봄 산에서 먹을 수 있는 꽃과 비슷하지만 먹으면 위험한 꽃을 가려 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "이른 봄 잎보다 먼저 피는 분홍 꽃, 화전 재료"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "김소월 시의 영변 약산"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "voice",
+      "text": "꽃잎을 물들였다는 전설이 전합니다",
+      "why": "전승 말투를 고치고, 인정 답이 늘어 새 이름의 앞 글자가 드러난다",
+      "direction": "F1 의 전설을 새 이름 없이 밤새 울던 새가 토한 피로 말하고 \"~라고 전해집니다\" 꼴로 맺는다. F2 의 닮은 독꽃 견줌을 쓸 수도 있다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "꽃이 붉은 것은 두견새가 밤새 울며 피를 토한 것 때문이라는 전설이 있다",
+      "scope": {
+       "who": "이 꽃의 빛깔에 얽힌 전설",
+       "limit": "전설 — 사실이 아니다"
+      },
+      "certainty": "legend",
+      "causal": "전설이 말하는 까닭: 밤새 운 새가 피를 토해서",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "이 꽃은 먹을 수 있지만 닮은 철쭉은 독이 있어 먹으면 위험하다",
+      "scope": {
+       "who": "진달래와 철쭉",
+       "limit": "먹는 것에 관한 구별"
+      },
+      "certainty": "fact",
+      "causal": "철쭉은 독성이 있다",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A7%84%EB%8B%AC%EB%9E%98&action=raw",
+      "quote": "꽃 색깔이 붉은 것이 두견새가 밤새 울어 대 피를 토한 것이라는 전설 때문에"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B2%A0%EC%AD%89&action=raw",
+      "quote": "[[진달래]]는 식용이지만, 철쭉은 독성이 있어 먹으면 위험하고"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "진달래",
+      "참꽃",
+      "두견"
+     ],
+     "paraphrase": [
+      "참된 꽃",
+      "진짜 꽃"
+     ],
+     "claims": [
+      "촉나라 망제의 넋이라는 대목(이번에 문서로 확인 못 함)"
+     ]
+    },
+    "short": [
+     "원문의 \"촉나라 망제\" 대목은 연 문서에서 확인 못 함 — 빼고 쓰기",
+     "\"두견화\"가 인정 답에 새로 들어가 원문 힌트의 \"두견새\"가 답의 앞 두 글자를 드러냄(꼭 빼야 함)"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 3821,
+    "status": "written",
+    "hint": "이 꽃과 생김새가 비슷한 철쭉은 독이 있어 먹으면 위험합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "이 꽃과 생김새가 비슷한 철쭉은 독이 있어 먹으면 위험합니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 9917,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9917,
+    "hash": "eb853c4f4d52a143",
+    "grade": 3,
+    "path": "자연과학 > 식물 > 작물·과일",
+    "original": {
+     "question": "1940년대부터 미국의 농학자 노먼 볼로그가 참여한 작물 생산 기술의 발전으로 여러 개발도상국의 식량 사정이 나아진 변화를 무엇이라고 할까요?",
+     "answer": "녹색혁명",
+     "also": [
+      "제3의 농업혁명"
+     ],
+     "hint": "기존의 키 큰 밀은 화학비료로 수확량을 늘리면 이삭의 무게를 견디지 못하고 꺾였습니다.",
+     "explain": "녹색혁명기의 멕시코는 1943년에 필요한 밀의 절반을 수입했습니다. 1956년에는 밀을 자급했고 1964년에는 50만 톤을 수출하는 나라가 됐죠."
+    },
+    "answerScope": {
+     "kind": "농업의 변화 이름",
+     "mustDistinguish": [
+      "신석기 혁명(농업 혁명) — 농사의 시작",
+      "산업 혁명 — 공업의 변화",
+      "유기농 운동 — 농약·비료를 줄이는 방향"
+     ],
+     "finalAnswers": [
+      "녹색혁명",
+      "제3의 농업혁명"
+     ]
+    },
+    "purpose": "이 답을 알면 한국의 통일벼와 쌀 자급이 세계의 어떤 흐름이었는지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "1940년대부터 볼로그가 참여한 작물 생산 기술 발전으로 개발도상국 식량 사정이 나아진 변화"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "멕시코의 밀 수입·자급·수출"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "기존의 키 큰 밀은",
+      "why": "품종 뒷사정은 이름으로 이어지지 않는다",
+      "direction": "F3 의 1970년대 식량 자급을 가능케 한 통일벼를 앞세우고, 그 어버이인 IR8 이 F1 의 기적의 쌀로 불리며 F2 처럼 이 흐름에서 몫을 했다고 잇는다",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "벼 품종 IR8 은 보급한 쪽에서 \"기적의 쌀\"이라 불렀다",
+      "scope": {
+       "who": "벼 품종 IR8",
+       "limit": "아시아의 다수확 벼"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "IR8 은 이 변화에서 중요한 몫을 했다",
+      "scope": {
+       "who": "IR8",
+       "limit": "영문 위키의 서술"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "1970년대 한국의 식량 자급을 가능케 한 통일벼는 허문회 교수가 IR8 에 다른 벼들을 교배한 것을 농촌진흥청이 개발해 보급한 것이다",
+      "scope": {
+       "who": "한국의 통일벼",
+       "limit": "1970년대"
+      },
+      "certainty": "fact",
+      "causal": "통일벼가 식량 자급을 가능케 했다고 문서가 말함",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=IR8&action=raw",
+      "quote": "have called it 'miracle rice', and celebrate it for fighting famine."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=IR8&action=raw",
+      "quote": "It played a significant part in the [[Green Revolution]]."
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B5%AD%EC%A0%9C%EB%AF%B8%EC%9E%91%EC%97%B0%EA%B5%AC%EC%86%8C&action=raw",
+      "quote": "1970년대 대한민국의 식량자급을 가능케 한 [[통일벼]]는 서울대학교 [[허문회]] 교수가 IR8에"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "녹색",
+      "혁명",
+      "농업혁명"
+     ],
+     "paraphrase": [
+      "초록 혁신",
+      "푸른 혁명"
+     ],
+     "claims": [
+      "통일벼가 보릿고개를 끝냈다",
+      "통일벼 밥맛이 좋았다"
+     ]
+    },
+    "short": [
+     "원문 힌트도 사실은 흠 없음(한쪽 눈 흠) — 통일벼 재료가 한국 독자에게 낫다"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9917,
+    "status": "written",
+    "hint": "1970년대 한국의 식량 자급을 가능하게 한 통일벼는 IR8을 다른 벼와 교배해 만들었습니다. ‘기적의 쌀’로 불린 IR8은 이 변화에서 큰 역할을 했습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "1970년대 한국의 식량 자급을 가능하게 한 통일벼는 IR8을 다른 벼와 교배해 만들었습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "‘기적의 쌀’로 불린 IR8은 이 변화에서 큰 역할을 했습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 346,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 346,
+    "hash": "ab4ac55140d53e5b",
+    "grade": 2,
+    "path": "자연과학 > 천문·우주 > 태양계",
+    "original": {
+     "question": "태양 중심에서 수소가 합쳐지며 에너지를 내는 것처럼, 가벼운 원자핵들이 결합하는 반응은 무엇일까요?",
+     "answer": "핵융합",
+     "also": [
+      "핵융합 반응",
+      "열핵반응",
+      "원자핵 융합"
+     ],
+     "hint": "원자핵이 쪼개지는 핵분열과 반대되는 과정입니다.",
+     "explain": "태양 같은 별에서 주를 이루는 양성자-양성자 연쇄 반응은 1938년 한스 베테와 찰스 크리치필드가 밝혀 적었습니다."
+    },
+    "answerScope": {
+     "kind": "원자핵 반응 이름",
+     "mustDistinguish": [
+      "핵분열 — 무거운 핵이 쪼개진다",
+      "화학 연소 — 원자핵은 바뀌지 않는다"
+     ],
+     "finalAnswers": [
+      "핵융합",
+      "핵융합 반응",
+      "열핵반응",
+      "원자핵 융합",
+      "핵결합"
+     ]
+    },
+    "purpose": "이 답을 알면 태양이 빛나는 까닭과 인공 태양 연구가 무엇을 하려는지 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "태양 중심의 수소가 합쳐져 에너지를 내는 가벼운 핵의 결합"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "핵분열과 반대되는 과정"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "1938년 한스 베테와 찰스 크리치필드",
+      "why": "누가 언제 밝혔는지만 있고 원리·의의가 없다",
+      "direction": "F2 의 서로 밀어내는 핵을 초고온으로 붙인다는 원리를 먼저, F1 의 사라진 질량이 에너지가 된다는 것, F3 의 한국도 참여하는 실험로로 맺는다",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "반응 전후의 질량 차이가 에너지의 방출이나 흡수로 나타난다",
+      "scope": {
+       "who": "원자핵이 합쳐지는 반응",
+       "limit": "가벼운 핵끼리는 대체로 방출"
+      },
+      "certainty": "fact",
+      "causal": "질량 차이는 핵의 결합 에너지 차이에서 온다",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "원자핵은 양전하라 서로 밀어내므로, 초고온으로 가열해야 척력을 이기고 부딪친다",
+      "scope": {
+       "who": "원자핵",
+       "limit": "지구에서 일으키는 반응의 설명"
+      },
+      "certainty": "fact",
+      "causal": "초고온의 운동에너지가 전기적 척력을 이긴다",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "significance",
+      "text": "국제열핵융합실험로(ITER)에는 대한민국을 포함한 7개국이 참여하고 있다",
+      "scope": {
+       "who": "ITER 사업",
+       "limit": "문서 서술 시점"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Nuclear_fusion&action=raw",
+      "quote": "The difference in mass between the reactants and products is manifested as either the release or the [[Absorption (electromagnetic radiation)|absorption]] of [[energy]]."
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%B5%EC%9C%B5%ED%95%A9&action=raw",
+      "quote": "원자핵을 초고온으로 가열하면 원자핵의 운동에너지가 전기적 척력을 이겨내어"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%B5%EC%9C%B5%ED%95%A9&action=raw",
+      "quote": "대한민국을 포함한 7개국이 참여하고 있다"
+     }
+    ],
+    "forbidden": {
+     "words": [],
+     "paraphrase": [],
+     "claims": [
+      "태양 중심이 1억 도 이상이다",
+      "상용 발전이 이미 된다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 346,
+    "status": "written",
+    "explain": "원자핵은 양전하를 띠어 서로 밀어냅니다. 지구에서 핵융합을 일으킬 때는 온도를 아주 높여 원자핵들이 이 힘을 이기고 서로 부딪치게 합니다. 반응 뒤 질량이 줄면 그 차이만큼 에너지가 나옵니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "원자핵은 양전하를 띠어 서로 밀어냅니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "지구에서 핵융합을 일으킬 때는 온도를 아주 높여 원자핵들이 이 힘을 이기고 서로 부딪치게 합니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "반응 뒤 질량이 줄면 그 차이만큼 에너지가 나옵니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 2728,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2728,
+    "hash": "1487a3e411988f87",
+    "grade": 2,
+    "path": "자연과학 > 천문·우주 > 우주 현상·관측",
+    "original": {
+     "question": "빛 대신 무선 주파수 대역을 이용해, 커다란 접시 모양 안테나로 천체를 관측하는 장치는 무엇일까요?",
+     "answer": "전파 망원경",
+     "also": [],
+     "hint": "낮에도 밤에도 관측할 수 있습니다.",
+     "explain": "멀리 떨어진 안테나들을 VLBI 방식으로 연결하면 지구 지름만 한 가상 망원경처럼 작동합니다. EHT는 M87 은하 중심 블랙홀의 첫 사진을 공개했습니다."
+    },
+    "answerScope": {
+     "kind": "천체 관측 장치",
+     "mustDistinguish": [
+      "광학 망원경 — 가시광선을 모은다",
+      "우주 망원경 — 우주에 올린 망원경(관측 빛과 무관)",
+      "위성 안테나 — 방송 수신용"
+     ],
+     "finalAnswers": [
+      "전파 망원경"
+     ]
+    },
+    "purpose": "이 답을 알면 눈에 안 보이는 신호로 하늘을 보는 방법과 블랙홀 사진이 어떻게 나왔는지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "무선 주파수 대역, 커다란 접시 안테나로 천체 관측"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "VLBI 연결과 EHT 의 M87 블랙홀 사진"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "낮에도 밤에도 관측할 수 있습니다",
+      "why": "낮밤을 안 가리는 장치는 여럿이다",
+      "direction": "F1·F2 의 영화 속 거대한 접시(007의 결투, 외계 신호를 찾는 영화)를 직접 단서로 쓴다. F3 은 혼자 쓰지 않는다",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "푸에르토리코의 지름 305m 아레시보 망원경은 이 종류의 장치였다",
+      "scope": {
+       "who": "아레시보 망원경",
+       "limit": "1963년 완공, 2020년 붕괴"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "아레시보는 영화 007 「골든아이」(1995)와 「콘택트」(1997)의 촬영지였다",
+      "scope": {
+       "who": "아레시보",
+       "limit": "영화 촬영 장소"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "광학 망원경과 달리 밤뿐 아니라 낮에도 쓸 수 있다",
+      "scope": {
+       "who": "이 장치 일반",
+       "limit": "광학 망원경과의 견줌"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Arecibo_Telescope&action=raw",
+      "quote": "The '''Arecibo Telescope''' was a {{cvt|305|m|ft|sigfig=2}} [[spherical reflector]] [[radio telescope]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Arecibo_Telescope&action=raw",
+      "quote": "It was used as a filming location in the films ''[[GoldenEye]]'' (1995)"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Radio_telescope&action=raw",
+      "quote": "Unlike optical telescopes, radio telescopes can be used in the daytime as well as at night."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "전파",
+      "망원경"
+     ],
+     "paraphrase": [
+      "라디오 망원",
+      "멀리 보는 거울"
+     ],
+     "claims": [
+      "아레시보가 지금도 운영 중이다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2728,
+    "status": "written",
+    "hint": "낮에도 천체를 관측할 수 있습니다. 영화 《007 골든아이》와 《콘택트》의 촬영지였던 아레시보에는 지름이 305m나 되는 이 장치가 있었습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "낮에도 천체를 관측할 수 있습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "영화 《007 골든아이》와 《콘택트》의 촬영지였던 아레시보에는 지름이 305m나 되는 이 장치가 있었습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 5677,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5677,
+    "hash": "1649743e463bbb5f",
+    "grade": 2,
+    "path": "자연과학 > 천문·우주 > 태양계",
+    "original": {
+     "question": "거의 물 얼음 알갱이로 된 고리가 둘러싸고 있으며, 태양에서 여섯 번째 궤도를 도는 행성은 무엇일까요?",
+     "answer": "토성",
+     "also": [],
+     "hint": "태양을 도는 행성 중에서는 목성 다음으로 큽니다.",
+     "explain": "갈릴레이는 처음 보았을 때 양옆에 무엇이 붙어 있는지 알지 못했습니다. 1612년 고리가 시야에서 사라지자 행성이 제 자식을 삼켰느냐고 농담했습니다."
+    },
+    "answerScope": {
+     "kind": "행성 이름",
+     "mustDistinguish": [
+      "목성 — 가장 크고 다섯째 궤도",
+      "천왕성 — 일곱째 궤도, 고리가 희미하다"
+     ],
+     "finalAnswers": [
+      "토성",
+      "오황"
+     ]
+    },
+    "purpose": "이 답을 알면 고리가 때때로 안 보이는 까닭을 설명할 때 보는 방향의 문제를 이해할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "explain"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "거의 물 얼음 알갱이 고리를 두른 여섯째 행성"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "목성 다음으로 큰 행성"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "사실",
+      "text": "농담했습니다",
+      "why": "농담이 아니라 당혹해하며 던진 물음이다",
+      "direction": "F1 의 정체를 몰랐다는 장면, F2 의 고리가 안 보이게 된 까닭, F3 의 의아해하며 물었다는 말로 고친다. F4 로 맺어도 된다",
+      "uses": [
+       "F1",
+       "F2",
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "context",
+      "text": "갈릴레이는 1610년 고리를 처음 보았으나 정체를 알아낼 만큼 잘 보지 못했다",
+      "scope": {
+       "who": "갈릴레이의 망원경 관측",
+       "limit": "1610년"
+      },
+      "certainty": "fact",
+      "causal": "충분히 잘 보이지 않아서",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "1612년 지구가 고리의 면을 지나며 고리가 안 보이게 됐다",
+      "scope": {
+       "who": "지구에서 본 고리",
+       "limit": "1612년 — 주기적으로 일어나는 일이나 이 문장은 그 해만"
+      },
+      "certainty": "fact",
+      "causal": "지구가 고리 면을 지나서",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "당혹한 갈릴레이는 \"토성이 제 자식들을 삼켰는가\"라고 생각에 잠겨 물었다 — 신화의 사투르누스에 빗댄 말",
+      "scope": {
+       "who": "갈릴레이",
+       "limit": "농담이 아니라 당혹해하며 한 물음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "1655년 하위헌스가 처음으로 이를 둘러싼 원반이라고 설명했다",
+      "scope": {
+       "who": "크리스티안 하위헌스",
+       "limit": "영문 위키가 1655년으로 적음(발표 연도는 다를 수 있음)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Rings_of_Saturn&action=raw",
+      "quote": "though he could not see them well enough to discern their true nature"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Rings_of_Saturn&action=raw",
+      "quote": "In 1612 the Earth passed through the plane of the rings and they became invisible."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Rings_of_Saturn&action=raw",
+      "quote": "He mused, \"Has Saturn swallowed his children?\""
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Rings_of_Saturn&action=raw",
+      "quote": "the first person to describe them as a disk surrounding Saturn"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "토성",
+      "오황",
+      "Saturn"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "갈릴레이가 농담했다",
+      "갈릴레이가 그것이 고리인 줄 알았다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5677,
+    "status": "written",
+    "explain": "1610년 갈릴레이는 망원경으로 토성의 고리를 처음 봤지만 그 정체까지는 알아보지 못했습니다. 1612년에는 지구가 고리와 같은 평면을 지나면서 고리가 아예 보이지 않았습니다. 갈릴레이는 토성이 제 자식들을 삼킨 건지 의아해했습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "1610년 갈릴레이는 망원경으로 토성의 고리를 처음 봤지만 그 정체까지는 알아보지 못했습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "1612년에는 지구가 고리와 같은 평면을 지나면서 고리가 아예 보이지 않았습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "갈릴레이는 토성이 제 자식들을 삼킨 건지 의아해했습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ]
+  },
+  {
+   "id": 12248,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12248,
+    "hash": "8becf94cedb50e8a",
+    "grade": 3,
+    "path": "자연과학 > 식물 > 식물 이름의 유래",
+    "original": {
+     "question": "수레바퀴에 깔리고도 다시 일어난다고 하여 옛 별명이 붙은 길가의 풀은 무엇일까요?",
+     "answer": "질경이",
+     "also": [
+      "차전초",
+      "길짱구"
+     ],
+     "hint": "익은 열매가 갈라지면 씨가 여섯에서 여덟 개씩 밖으로 튀어나갑니다.",
+     "explain": "질경이의 씨를 말린 것은 차전자라고 부르며, 소변이 잘 나오게 하는 작용이 있습니다."
+    },
+    "answerScope": {
+     "kind": "길가의 풀 이름",
+     "mustDistinguish": [
+      "민들레 — 씨가 바람에 날린다",
+      "강아지풀 — 꼬리 모양 이삭"
+     ],
+     "finalAnswers": [
+      "질경이",
+      "차전초",
+      "길짱구",
+      "차과로초"
+     ]
+    },
+    "purpose": "이 답을 알면 밟히는 길가에서 풀이 살아남고 씨를 퍼뜨리는 방식을 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "수레바퀴에 깔려도 다시 일어나 옛 별명이 붙은 길가의 풀"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "말린 씨를 차전자라 하며 소변이 잘 나오게 한다"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "익은 열매가 갈라지면 씨가 여섯에서 여덟 개씩",
+      "why": "씨 튕김은 여럿이고 개수는 문서끼리 다르다",
+      "direction": "F1 의 비 맞으면 끈적해진 씨가 발길에 실려 간다는 장면, 덧붙여 F2 의 꽃줄기 걸어 당기기(일본 놀이라고 밝힘). 씨 개수는 쓰지 않는다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "씨는 비 따위에 젖으면 젤리 같은 점액을 내어 끈적해지고, 동물 등에 붙어 멀리 옮겨 간다",
+      "scope": {
+       "who": "Plantago asiatica(질경이)",
+       "limit": "일본어 위키의 서술"
+      },
+      "certainty": "fact",
+      "causal": "젖으면 점액을 내어 달라붙는다",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "아이들이 꽃줄기를 뿌리께에서 뽑아 반으로 접고 서로 걸어 당겨 누구 것이 안 끊어지나 겨루는 놀이가 있다",
+      "scope": {
+       "who": "Plantago asiatica",
+       "limit": "일본 아이들의 놀이로 확인 — 한국 놀이라고 하지 않는다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "길가에서 흔히 자라며 사람이나 차가 다니는 곳에서도 살아남는다",
+      "scope": {
+       "who": "질경이",
+       "limit": "잡초"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ja.wikipedia.org/w/index.php?title=%E3%82%AA%E3%82%AA%E3%83%90%E3%82%B3&action=raw",
+      "quote": "雨などに濡れるとゼリー状の粘液を出してべたつき、動物など他のものに付いて遠くに運ばれて分布を広げていく"
+     },
+     {
+      "id": "S2",
+      "url": "https://ja.wikipedia.org/w/index.php?title=%E3%82%AA%E3%82%AA%E3%83%90%E3%82%B3&action=raw",
+      "quote": "花柄を根本から取り、2つ折りにして、2人が互いに引っかけあって引っ張り合い"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A7%88%EA%B2%BD%EC%9D%B4&action=raw",
+      "quote": "양지바른 길가나 들에서 흔히 자라며"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "질경이",
+      "차전",
+      "길짱구",
+      "차과로"
+     ],
+     "paraphrase": [
+      "수레 앞 풀",
+      "질긴 풀"
+     ],
+     "claims": [
+      "씨가 6~8개다",
+      "한국 아이들의 전통 놀이다"
+     ]
+    },
+    "short": [
+     "밟고 다닌 신발에 붙는다는 말은 문서가 \"동물 등 다른 것\"이라고만 함 — 신발이라 하지 않기",
+     "한국어 문서에서 놀이·끈적임을 직접 확인 못 함(일본어 위키)"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12248,
+    "status": "written",
+    "hint": "일본 아이들은 이 풀의 꽃줄기를 반으로 접어 서로 걸고 당기며 어느 쪽이 먼저 끊어지는지 겨룹니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "일본 아이들은 이 풀의 꽃줄기를 반으로 접어 서로 걸고 당기며 어느 쪽이 먼저 끊어지는지 겨룹니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 8700,
+   "newIs": {
+    "hint": "Y",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 8700,
+    "hash": "597e2d3fce7d7d34",
+    "grade": 1,
+    "path": "자연과학 > 식물 > 작물·과일",
+    "original": {
+     "question": "으깨져 세포가 터지면 항균 작용을 하는 알리신이 생기는 식재료는 무엇일까요?",
+     "answer": "마늘",
+     "also": [
+      "갈릭"
+     ],
+     "hint": "중앙아시아 초원에서 야생으로 자라던 것을 재배하기 시작했다는 견해가 일반적입니다.",
+     "explain": "단군 신화에서 환웅이 건넨 마늘을 다르게 풀이하는 견해도 있습니다. 『삼국유사』에서 마늘로 풀이하는 글자 ‘산’이 사실 달래를 가리켰을 거라는 견해도 있습니다."
+    },
+    "answerScope": {
+     "kind": "식재료(채소) 이름",
+     "mustDistinguish": [
+      "양파 — 알리나아제의 분해 결과가 달라 맛이 다르다",
+      "생강 — 알리신과 무관"
+     ],
+     "finalAnswers": [
+      "마늘",
+      "갈릭",
+      "대산",
+      "호산"
+     ]
+    },
+    "purpose": "이 답을 알면 왜 으깨거나 다져야 알싸한 맛이 나고 통째로 익히면 순해지는지 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "으깨져 세포가 터지면 항균 작용을 하는 알리신이 생기는 식재료"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "중앙아시아 초원에서",
+      "why": "원산지 견해는 정답으로 데려가지 않는다",
+      "direction": "F1·F2 의 서양 흡혈귀를 쫓으려 창문에 걸던 풍습을 직접 단서로, 덧붙여 F3 의 쪽 수로 부르는 이름(이름 글자는 빼고)",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E2",
+      "text": "달래를 가리켰을 거라는 견해",
+      "why": "같은 견해 되풀이뿐, 정답에 관해 새로 얻는 것이 없다",
+      "direction": "F4 의 다치기 전에는 알리신이 없고 효소가 만든다는 원리를 풀고, F5 의 통째로 익히면 순해지는 부엌 경험으로 맺는다",
+      "uses": [
+       "F4",
+       "F5"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "중부 유럽 민간 신앙에서 악마·늑대인간·흡혈귀를 막는 힘이 있다고 여겼다",
+      "scope": {
+       "who": "중부 유럽의 민간 신앙",
+       "limit": "믿음이지 효과가 아니다"
+      },
+      "certainty": "legend",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "흡혈귀를 막으려 몸에 걸거나 창문에 매달거나 굴뚝과 열쇠 구멍에 문질렀다고 한다",
+      "scope": {
+       "who": "흡혈귀 민속",
+       "limit": "전해지는 풍습"
+      },
+      "certainty": "legend",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "비늘줄기 안에 4~10개의 쪽이 둘러 붙어 있고, 육쪽이니 팔쪽이니 하는 이름은 이 수를 말한다",
+      "scope": {
+       "who": "이 식물의 알뿌리",
+       "limit": "품종에 따라 다름(영문 위키는 10~20쪽)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "생것을 다지거나 으깨면 알리나아제라는 효소가 알리인을 알리신으로 바꾼다",
+      "scope": {
+       "who": "생것을 다지거나 으깬 경우",
+       "limit": "자르거나 으깨지 않은 상태에는 없다"
+      },
+      "certainty": "fact",
+      "causal": "다지거나 으깨면 효소가 알리인을 알리신으로 바꾼다",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "explain",
+      "text": "통째로 열을 가하면 효소가 파괴돼 알리신이 만들어지지 않고, 으깬 것에 열을 가하면 알리신이 날아가 특유의 맛과 향이 사라진다",
+      "scope": {
+       "who": "익힌 경우",
+       "limit": "조리 열"
+      },
+      "certainty": "fact",
+      "causal": "통째: 효소 파괴 / 으깬 것: 알리신 휘발",
+      "sourceId": "S5"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Garlic&action=raw",
+      "quote": "Central European folk beliefs considered garlic a powerful ward against [[demon]]s, [[werewolf|werewolves]], and [[vampire]]s."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Garlic&action=raw",
+      "quote": "To ward off vampires, garlic could be worn, hung in windows, or rubbed on chimneys and keyholes."
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A7%88%EB%8A%98&action=raw",
+      "quote": "육쪽마늘이니 팔쪽마늘이니 하는 말은 이 비늘줄기의 수를 가지고 부르는 것이다"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Allicin&action=raw",
+      "quote": "When fresh garlic is chopped or crushed, the enzyme [[alliinase]] converts [[alliin]] into allicin"
+     },
+     {
+      "id": "S5",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A7%88%EB%8A%98&action=raw",
+      "quote": "통마늘에 열을 가하면 알리나아제가 파괴되어 알리신이 만들어지지 않고"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "마늘",
+      "갈릭",
+      "대산",
+      "호산",
+      "Garlic"
+     ],
+     "paraphrase": [
+      "단군 신화에서 곰이 먹은 것",
+      "쑥과 함께 먹은 것"
+     ],
+     "claims": [
+      "흡혈귀를 실제로 쫓는다",
+      "단군 신화의 산(蒜)은 확실히 달래다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 8700,
+    "status": "written",
+    "hint": "중부 유럽에서는 흡혈귀를 막으려고 이 채소를 창문에 매달았다고 전해집니다.",
+    "explain": "통마늘에는 원래 알리신이 없습니다. 생마늘을 다지면 알리나아제라는 효소가 알리인을 알리신으로 바꿉니다. 통째로 익히면 이 효소가 파괴돼 알리신이 생기지 않습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "중부 유럽에서는 흡혈귀를 막으려고 이 채소를 창문에 매달았다고 전해집니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "통마늘에는 원래 알리신이 없습니다.",
+       "f": [
+        "F4"
+       ]
+      },
+      {
+       "s": "생마늘을 다지면 알리나아제라는 효소가 알리인을 알리신으로 바꿉니다.",
+       "f": [
+        "F4"
+       ]
+      },
+      {
+       "s": "통째로 익히면 이 효소가 파괴돼 알리신이 생기지 않습니다.",
+       "f": [
+        "F5"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 286,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 286,
+    "hash": "11f97f6a7c3e8ad3",
+    "grade": 1,
+    "path": "자연과학 > 천문·우주 > 우주 현상·관측",
+    "original": {
+     "question": "달이 태양을 완전히 가려 태양 바깥으로 퍼진 코로나를 볼 수 있는 천문 현상은 무엇일까요?",
+     "answer": "개기일식",
+     "also": [
+      "옹근일식"
+     ],
+     "hint": "길어도 약 7분 30초 동안 이어집니다.",
+     "explain": "1919년 5월 29일의 개기일식 관측은 아인슈타인의 이론을 확인하는 데 도움이 됐습니다."
+    },
+    "answerScope": {
+     "kind": "천문 현상 이름",
+     "mustDistinguish": [
+      "금환일식 — 달이 다 못 가려 고리가 남는다",
+      "부분일식 — 일부만 가린다",
+      "개기월식 — 지구 그림자가 달을 가린다"
+     ],
+     "finalAnswers": [
+      "개기일식",
+      "옹근일식"
+     ]
+    },
+    "purpose": "이 답을 알면 한낮이 잠깐 어두워지는 현상 앞뒤에 보이는 빛을 알아보고 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "달이 태양을 완전히 가려 코로나가 보이는 현상"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1919년 5월 29일 관측과 아인슈타인"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "길어도 약 7분 30초",
+      "why": "숫자는 정답으로 이어지지 않는다",
+      "direction": "F2 의 한낮에 별이 보이는 장면과 F1 의 직전·직후 다이아몬드 반지처럼 번쩍이는 빛",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "시작과 끝 무렵 달 표면의 골짜기로 햇빛이 새어 베일리의 구슬과 다이아몬드 반지 효과가 보인다",
+      "scope": {
+       "who": "이 현상의 2·3번째 접촉 무렵",
+       "limit": "완전히 가려지기 직전·직후"
+      },
+      "certainty": "fact",
+      "causal": "달 표면 골짜기로 빛이 새어서(베일리의 구슬)",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "완전히 가려진 동안에는 별이 보인다",
+      "scope": {
+       "who": "이 현상이 진행되는 짧은 시간",
+       "limit": "달 그림자가 지나는 좁은 길에서"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Solar_eclipse&action=raw",
+      "quote": "starting with [[Baily's Beads]] (caused by light shining through valleys on the Moon's surface) and the [[diamond ring effect]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Solar_eclipse&action=raw",
+      "quote": "The observation with the Sun between the stars was possible only during totality since the stars are then visible."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "개기",
+      "일식",
+      "옹근"
+     ],
+     "paraphrase": [
+      "해가 다 먹힘",
+      "태양 가림"
+     ],
+     "claims": [
+      "매달 일어난다",
+      "한국에서 곧 볼 수 있다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 286,
+    "status": "written",
+    "hint": "한낮에도 잠시 별이 보입니다. 그 직전과 직후에는 달 가장자리에서 다이아몬드 반지처럼 빛이 번쩍입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "한낮에도 잠시 별이 보입니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "그 직전과 직후에는 달 가장자리에서 다이아몬드 반지처럼 빛이 번쩍입니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 5217,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5217,
+    "hash": "54f691b6d0503a77",
+    "grade": 2,
+    "path": "자연과학 > 천문·우주 > 은하·우주론",
+    "original": {
+     "question": "맨눈으로도 보이는 우리은하의 이웃 큰 나선 은하로, 페르시아의 천문학자 알수피가 '작은 구름'이라고 기록한 천체는 무엇일까요?",
+     "answer": "안드로메다 은하",
+     "also": [
+      "안드로메다",
+      "M31",
+      "NGC 224",
+      "안드로메다 대성운",
+      "메시에 31",
+      "안드로메다 성운",
+      "안드로메다자리 대성운"
+     ],
+     "hint": "허블이 세페이드 변광성을 찾아 우리은하 밖에 있다는 논쟁을 매듭지었습니다.",
+     "explain": "예전에는 약 40억 년 뒤 우리은하와 정면충돌한다고 예측했습니다. 이후 가이아 관측 등을 반영한 계산에서는 합병 가능성이 훨씬 낮게 나왔습니다."
+    },
+    "answerScope": {
+     "kind": "은하 이름",
+     "mustDistinguish": [
+      "대마젤란·소마젤란은하 — 남반구의 왜소 은하",
+      "삼각형자리 은하 — 더 작은 나선 은하"
+     ],
+     "finalAnswers": [
+      "안드로메다 은하",
+      "안드로메다",
+      "M31",
+      "NGC 224",
+      "안드로메다 대성운",
+      "메시에 31",
+      "안드로메다 성운",
+      "안드로메다자리 대성운"
+     ]
+    },
+    "purpose": "이 답을 알면 가을 밤하늘의 신화 별자리 무리에서 우리은하 밖의 이웃을 찾을 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "맨눈으로 보이는 이웃 큰 나선 은하, 알수피의 작은 구름"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "40억 년 뒤 충돌 예측과 가능성 하향"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "허블이 세페이드 변광성",
+      "why": "연구사는 은하 이름으로 이어지지 않는다",
+      "direction": "F2 의 바위에 묶였다가 페르세우스가 구한 공주, F1 의 그 이름이 붙은 별자리 쪽에 있다고 잇는다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 은하가 보이는 별자리는 그리스 신화의 한 공주 이름을 딴 것이다",
+      "scope": {
+       "who": "별자리 이름의 유래",
+       "limit": "은하 이름은 별자리에서, 별자리 이름은 공주에서"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "그 공주는 바다 곁 바위에 묶였다가 영웅 페르세우스에게 구출됐다",
+      "scope": {
+       "who": "그리스 신화",
+       "limit": "신화"
+      },
+      "certainty": "legend",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%88%EB%93%9C%EB%A1%9C%EB%A9%94%EB%8B%A4_%EC%9D%80%ED%95%98&action=raw",
+      "quote": "여기서 안드로메다자리는 [[그리스 신화]]의 [[안드로메다 (신화)|안드로메다 공주]]의 이름을 따 붙여진 별자리이다."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Andromeda_(constellation)&action=raw",
+      "quote": "She was chained to a rock by the sea but was saved by the hero [[Perseus]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "안드로메다",
+      "M31",
+      "NGC",
+      "메시에"
+     ],
+     "paraphrase": [
+      "사슬에 묶인 여인자리"
+     ],
+     "claims": [
+      "우리은하와 반드시 충돌한다"
+     ]
+    },
+    "short": [
+     "신화 힌트는 그 공주 이름을 아는 사람에게만 통함"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5217,
+    "status": "written",
+    "hint": "그리스 신화에서 페르세우스는 바닷가 바위에 묶인 공주를 구했다고 전해집니다. 이 은하가 보이는 별자리에 그 공주의 이름이 붙었습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "그리스 신화에서 페르세우스는 바닷가 바위에 묶인 공주를 구했다고 전해집니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "이 은하가 보이는 별자리에 그 공주의 이름이 붙었습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 649,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 649,
+    "hash": "fec5db519a3a475b",
+    "grade": 1,
+    "path": "자연과학 > 식물 > 식물 이름의 유래",
+    "original": {
+     "question": "한국의 들과 길가에서 흔히 보이며, 짐승의 꼬리처럼 생긴 이삭 때문에 이름이 붙은 풀은 무엇일까요?",
+     "answer": "강아지풀",
+     "also": [
+      "구미초",
+      "개꼬리풀"
+     ],
+     "hint": "곡식 조의 원종으로 알려진 식물입니다.",
+     "explain": "강아지풀은 한국어에서는 강아지 꼬리를 떠올리지만, 영어 이름은 green foxtail, 곧 ‘초록 여우꼬리’입니다."
+    },
+    "answerScope": {
+     "kind": "풀 이름",
+     "mustDistinguish": [
+      "조 — 곡식",
+      "수크령 — 이삭이 더 크고 여러해살이",
+      "여우꼬리풀 — 다른 풀"
+     ],
+     "finalAnswers": [
+      "강아지풀",
+      "구미초",
+      "개꼬리풀",
+      "낭유",
+      "자주강아지풀"
+     ]
+    },
+    "purpose": "이 답을 알면 길가의 꼬리 모양 이삭이 곡식 조와 친척임을 알아볼 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "들·길가의 짐승 꼬리 모양 이삭 풀"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "영어 이름 green foxtail 곧 초록 여우꼬리"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "곡식 조의 원종",
+      "why": "계통 사실은 이름으로 이어지지 않는다",
+      "direction": "F1 의 이삭을 뽑아 흔들면 고양이가 달려들어 일본에서는 고양이 장난감 같은 별명이 붙었다는 장면",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "일본에서는 이삭을 흔들면 고양이가 달려들어 노는 데서 \"고양이를 놀리는 풀\"이라는 별명(네코자라시)으로 부른다",
+      "scope": {
+       "who": "Setaria viridis 의 일본 속칭",
+       "limit": "일본의 속칭"
+      },
+      "certainty": "fact",
+      "causal": "이삭을 고양이 눈앞에서 흔들면 고양이가 장난을 건다",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "곡식 조의 원종으로 알려져 있다",
+      "scope": {
+       "who": "이 풀",
+       "limit": "재배 조와의 관계"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ja.wikipedia.org/w/index.php?title=%E3%82%A8%E3%83%8E%E3%82%B3%E3%83%AD%E3%82%B0%E3%82%B5&action=raw",
+      "quote": "'''ネコジャラシ'''（猫じゃらし）の俗称は、花穂を[[ネコ|猫]]の視界で振ると、[[ネコの遊びと玩具|猫がじゃれつく]]ことから。"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B0%95%EC%95%84%EC%A7%80%ED%92%80&action=raw",
+      "quote": "[[조 (식물)|조]]의 원종이라는 것이 알려져 있다."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "강아지",
+      "개꼬리",
+      "구미초",
+      "낭유"
+     ],
+     "paraphrase": [
+      "개 꼬리",
+      "강아지 꼬리"
+     ],
+     "claims": [
+      "한국의 놀이(간지럼·애벌레 놀이)는 문서로 확인 못 함"
+     ]
+    },
+    "short": [
+     "직접 단서 하나뿐(고양이 장난)"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 649,
+    "status": "written",
+    "hint": "고양이 눈앞에서 이 풀의 이삭을 흔들면 고양이가 달려들어 장난을 칩니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "고양이 눈앞에서 이 풀의 이삭을 흔들면 고양이가 달려들어 장난을 칩니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 653,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 653,
+    "hash": "23eddefd0db6d747",
+    "grade": 2,
+    "path": "자연과학 > 식물 > 식물 이름의 유래",
+    "original": {
+     "question": "국화과 한해살이 화단 꽃으로, 여름 내내 백 일 가까이 꽃을 이어 피운다는 데서 이름이 붙은 것은 무엇일까요?",
+     "answer": "백일홍",
+     "also": [
+      "백일초"
+     ],
+     "hint": "북아메리카가 원산인 화단 꽃으로, 초여름부터 서리 내릴 때까지 여러 빛깔 꽃을 피웁니다.",
+     "explain": "배롱나무도 꽃이 오래 피어 '목백일홍'이라고도 부르지만, 국화과의 백일홍과는 다른 식물입니다."
+    },
+    "answerScope": {
+     "kind": "화단 꽃 이름",
+     "mustDistinguish": [
+      "배롱나무(목백일홍) — 나무이고 다른 식물",
+      "천일홍 — 비름과의 둥근 꽃",
+      "금잔화 — 다른 국화과 꽃"
+     ],
+     "finalAnswers": [
+      "백일홍",
+      "백일초",
+      "백일화"
+     ]
+    },
+    "purpose": "이 답을 알면 화단의 흔한 여름 꽃이 우주에서 키운 식물이기도 함을 알 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "국화과 한해살이 화단 꽃, 백 일 가까이 이어 피어 붙은 이름"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "배롱나무(목백일홍)와는 다른 식물"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "초여름부터 서리 내릴 때까지",
+      "why": "질문의 화단 꽃·오래 핌을 되풀이한다",
+      "direction": "F1 의 2016년 우주정거장에서 꽃을 피워 화제가 됐다는 장면. 덧붙여 F2 의 나비를 부르려 심는 꽃. 영어식 속 이름은 쓰지 않는다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "2016년 1월, 우주정거장의 식물 재배 장치에서 이 꽃이 핀 사진을 비행사 스콧 켈리가 공개했다",
+      "scope": {
+       "who": "국제우주정거장의 Veggie 장치에서 키운 Zinnia",
+       "limit": "2015년 11월 시작한 실험"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "이 꽃은 나비와 벌새가 좋아해 일부러 심기도 한다",
+      "scope": {
+       "who": "백일홍속 꽃",
+       "limit": "원예에서"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.nasa.gov/image-article/first-flower-grown-space-stations-veggie-facility/",
+      "quote": "On Jan. 16, 2016, Expedition 46 Commander Scott Kelly shared photographs of a blooming zinnia flower in the Veggie plant growth system aboard the International Space Station."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Zinnia&action=raw",
+      "quote": "many gardeners add zinnias specifically to attract them."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "백일",
+      "Zinnia",
+      "지니아"
+     ],
+     "paraphrase": [
+      "100일 붉은 꽃",
+      "백 날"
+     ],
+     "claims": [
+      "우주에서 처음 핀 꽃이다(문서는 그 장치의 첫 꽃이라는 제목)"
+     ]
+    },
+    "short": [
+     "\"지니아\"는 국내에서도 이 꽃을 부르는 말일 수 있는데 인정 답에 없음 — 힌트에 쓰지 말 것(인정 답 검토 거리)"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 653,
+    "status": "written",
+    "hint": "나비와 벌새를 불러들이려고 일부러 심기도 하는 꽃입니다. 국제우주정거장의 식물 재배 장치에서도 이 꽃이 피었습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "나비와 벌새를 불러들이려고 일부러 심기도 하는 꽃입니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "국제우주정거장의 식물 재배 장치에서도 이 꽃이 피었습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 1445,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1445,
+    "hash": "ed471b2a60a2bcfd",
+    "grade": 2,
+    "path": "자연과학 > 천문·우주 > 은하·우주론",
+    "original": {
+     "question": "공간 자체가 늘어나 멀리 있는 은하일수록 더 빨리 멀어져 보이는 현상을 무엇이라 할까요?",
+     "answer": "우주 팽창",
+     "also": [
+      "우주의 팽창",
+      "팽창 우주"
+     ],
+     "hint": "이를 거꾸로 추적해 과거에는 지금보다 훨씬 조밀한 상태였다고 생각할 수 있습니다.",
+     "explain": "건포도 빵이 부풀 때 건포도 사이의 거리가 늘어나는 모습에 자주 빗댑니다."
+    },
+    "answerScope": {
+     "kind": "우주론의 현상",
+     "mustDistinguish": [
+      "빅뱅 — 처음의 뜨겁고 조밀한 상태에서 시작됐다는 이론",
+      "도플러 효과 — 움직임에 따른 파장 변화"
+     ],
+     "finalAnswers": [
+      "우주 팽창",
+      "우주의 팽창",
+      "팽창 우주"
+     ]
+    },
+    "purpose": "이 답을 알면 먼 은하의 빛이 붉게 치우치는 까닭을 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "공간이 늘어나 먼 은하일수록 빨리 멀어져 보임"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "부푸는 건포도 빵 비유"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "과거에는 지금보다 훨씬 조밀한 상태",
+      "why": "빅뱅에도 똑같이 맞아 갈래만 알려 준다",
+      "direction": "F1 의 먼 은하에서 오는 빛일수록 파장이 길어져 붉은 쪽으로 밀린다는 눈에 보이는 증거. F2 를 곁들여도 된다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "아주 먼 천체에서는 공간이 늘어나는 것 때문에 빛의 파장이 길어지는 적색편이가 관측된다",
+      "scope": {
+       "who": "멀리 있는 천체의 빛",
+       "limit": "우주론적 적색편이 — 수백만~수십억 광년"
+      },
+      "certainty": "fact",
+      "causal": "공간 자체가 늘어나 파장이 길어진다",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "허블은 은하들의 적색편이와 거리가 비례한다는 법칙을 발견했다",
+      "scope": {
+       "who": "에드윈 허블",
+       "limit": "1929년 무렵"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%81%EC%83%89%ED%8E%B8%EC%9D%B4&action=raw",
+      "quote": "공간의 팽창]] 자체 때문에 빛의 파장이 길어지는 현상으로"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%81%EC%83%89%ED%8E%B8%EC%9D%B4&action=raw",
+      "quote": "[[에드윈 허블]]은 은하들의 적색편이(속도)와 은하들까지의 거리가 비례한다는 [[허블의 법칙]]을 발견하였다."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "팽창"
+     ],
+     "paraphrase": [
+      "우주가 커짐",
+      "우주가 부푸는"
+     ],
+     "claims": [
+      "은하가 공간 속을 폭발처럼 날아간다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1445,
+    "status": "written",
+    "hint": "아주 먼 은하에서 오는 빛은 파장이 길어져 붉은 쪽으로 치우칩니다. 허블은 이 ‘적색편이’가 은하까지의 거리에 비례한다는 사실을 발견했습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "아주 먼 은하에서 오는 빛은 파장이 길어져 붉은 쪽으로 치우칩니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "허블은 이 ‘적색편이’가 은하까지의 거리에 비례한다는 사실을 발견했습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 9763,
+   "newIs": {
+    "hint": "X",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9763,
+    "hash": "6a31f133631769a7",
+    "grade": 2,
+    "path": "자연과학 > 식물 > 식물 이름의 유래",
+    "original": {
+     "question": "검게 익는 열매가 작은 설치류의 배설물을 닮아 이름이 붙은 생울타리용 나무는 무엇일까요?",
+     "answer": "쥐똥나무",
+     "also": [
+      "검정알나무"
+     ],
+     "hint": "열매는 ‘수랍과’라 하여 한방 약재로 씁니다.",
+     "explain": "쥐똥나무라는 이름은 검게 익는 열매의 생김새에서 왔습니다. 꽃이 피면 또 다른 특징이 드러납니다. 새로 난 가지 끝에 흰 꽃이 모여 피는데 향기가 진합니다."
+    },
+    "answerScope": {
+     "kind": "생울타리 나무 이름",
+     "mustDistinguish": [
+      "광나무 — 늘푸른나무이고 여름에 꽃이 핀다",
+      "회양목 — 잎이 작은 늘푸른 울타리 나무",
+      "개나리 — 노란 꽃"
+     ],
+     "finalAnswers": [
+      "쥐똥나무",
+      "검정알나무",
+      "수랍목",
+      "백랍나무"
+     ]
+    },
+    "purpose": "이 답을 알면 아파트·길가 울타리의 작은 흰 꽃나무를 알아보고 왜 울타리로 쓰는지 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "검게 익는 열매가 작은 설치류 배설물을 닮은 생울타리 나무"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "열매는 ‘수랍과’라 하여",
+      "why": "낯선 약재 이름은 나무 이름으로 이어지지 않는다",
+      "direction": "F1 의 초여름 울타리에서 진한 향을 풍기는 자잘한 흰 꽃 장면",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E2",
+      "text": "검게 익는 열매의 생김새에서",
+      "why": "첫 문장이 질문의 유래를 되풀이한다",
+      "direction": "유래 문장을 빼고 F2 의 매연과 가지치기를 잘 견뎌 울타리로 삼는 까닭, F3 의 닮은 광나무 견줌",
+      "uses": [
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "5~6월에 새 가지 끝에 흰 꽃이 모여 피고 향기가 진하다",
+      "scope": {
+       "who": "이 나무",
+       "limit": "한국·일본 원산의 낙엽 떨기나무"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "공해에 강하고 새싹이 잘 돋아 우리나라에서도 생울타리로 써 왔다",
+      "scope": {
+       "who": "이 나무",
+       "limit": "도시·정원 울타리"
+      },
+      "certainty": "fact",
+      "causal": "공해에 강하고 맹아력이 높아서 울타리 나무로 불린다",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "닮은 광나무는 열매가 똑같이 생겼지만 여름에 꽃이 피고 늘푸른나무다",
+      "scope": {
+       "who": "광나무와의 견줌",
+       "limit": "광나무는 난대 지방"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A5%90%EB%98%A5%EB%82%98%EB%AC%B4&action=raw",
+      "quote": "새로 난 가지의 끝에서 [[총상꽃차례]]나 [[겹총상꽃차례]]로 흰색 꽃이 모여 핀다. 향기가 진하다."
+     },
+     {
+      "id": "S2",
+      "url": "https://encykorea.aks.ac.kr/Article/E0053987",
+      "quote": "공해에 강하고 맹아력이 높아서 외국에서는 울타리나무로 불리"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A5%90%EB%98%A5%EB%82%98%EB%AC%B4&action=raw",
+      "quote": "쥐똥나무와 달리 여름에 꽃이 피고 상록수이다."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "쥐똥",
+      "검정알",
+      "수랍",
+      "백랍"
+     ],
+     "paraphrase": [
+      "쥐의 똥",
+      "검은 알 나무",
+      "흰 밀랍"
+     ],
+     "claims": [
+      "가지치기를 견딘다는 말은 맹아력(새싹 돋는 힘)까지만 확인"
+     ]
+    },
+    "short": [
+     "힌트의 다른 길이 약함(꽃 향기 말고 이름으로 잇는 직접 단서 없음). 꽃을 힌트가 가져가면 해설은 F2·F3 로"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9763,
+    "status": "written",
+    "hint": "5~6월이면 새로 난 가지 끝에 흰 꽃이 모여 피어 진한 향기를 풍깁니다.",
+    "explain": "쥐똥나무는 공해에 강하고 새싹이 잘 돋아 우리나라에서 생울타리로 써 왔습니다. 열매가 똑같이 생긴 광나무는 쥐똥나무와 달리 늘푸른나무입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "5~6월이면 새로 난 가지 끝에 흰 꽃이 모여 피어 진한 향기를 풍깁니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "쥐똥나무는 공해에 강하고 새싹이 잘 돋아 우리나라에서 생울타리로 써 왔습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "열매가 똑같이 생긴 광나무는 쥐똥나무와 달리 늘푸른나무입니다.",
+       "f": [
+        "F1",
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 9823,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9823,
+    "hash": "d1f640f0dd444fcb",
+    "grade": 3,
+    "path": "자연과학 > 화학·원소 > 주기율표",
+    "original": {
+     "question": "원자 번호가 33번이고 한때 ‘왕들의 독’이라는 별명으로 불린 원소는 무엇일까요?",
+     "answer": "비소",
+     "also": [
+      "As"
+     ],
+     "hint": "1830년대에는 이 원소가 들어 있는지 가려내는 화학 검사가 등장했습니다.",
+     "explain": "비소는 독으로 악명이 높았지만 19세기에는 먹을거리의 색을 내는 데도 쓰였습니다. 셸레 그린이라 불린 초록 안료에 비소가 들어 있었고, 당시에 이 안료를 넣어 사탕에 색을 입혔습니다."
+    },
+    "answerScope": {
+     "kind": "원소 이름",
+     "mustDistinguish": [
+      "안티모니 — 같은 족의 다른 원소",
+      "납·수은 — 다른 독성 금속"
+     ],
+     "finalAnswers": [
+      "비소",
+      "As"
+     ]
+    },
+    "purpose": "이 답을 알면 우물물 중독 문제와 옛 독살·살충제 이야기의 같은 물질을 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "원자 번호 33, 왕들의 독"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "19세기 셸레 그린 색소와 사탕"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "1830년대에는",
+      "why": "검사 연도는 검사 역사를 아는 사람만 이어진다",
+      "direction": "F2 의 쥐약과 살충제, F1 의 방글라데시 우물 오염 장면",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 원소가 섞인 지하수 때문에 방글라데시에서 중독이 널리 퍼졌다",
+      "scope": {
+       "who": "방글라데시의 지하수",
+       "limit": "20세기 말 관정 보급 이후"
+      },
+      "certainty": "fact",
+      "causal": "지하수가 이 원소에 오염돼서",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "농약·제초제·살충제·쥐약 등으로 많이 썼지만 지금은 더 안전한 물질로 바꾼다",
+      "scope": {
+       "who": "이 원소의 화합물",
+       "limit": "과거의 쓰임"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Arsenic&action=raw",
+      "quote": "Extensive arsenic contamination of groundwater has led to widespread [[arsenic poisoning]] in [[Water supply and sanitation in Bangladesh|Bangladesh]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B9%84%EC%86%8C&action=raw",
+      "quote": "농약이나 제초제, 살충제, [[쥐약|살서제]] 등으로 많이 썼지만"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "비소",
+      "비상",
+      "As",
+      "砒"
+     ],
+     "paraphrase": [
+      "사약 재료"
+     ],
+     "claims": [
+      "나폴레옹이 이것으로 독살됐다",
+      "은수저가 이것 자체에 검게 변한다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9823,
+    "status": "written",
+    "hint": "예전에는 이 원소의 화합물을 쥐약과 살충제로 많이 썼습니다. 방글라데시에서는 이 원소에 오염된 지하수로 중독 피해가 널리 퍼졌습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "예전에는 이 원소의 화합물을 쥐약과 살충제로 많이 썼습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "방글라데시에서는 이 원소에 오염된 지하수로 중독 피해가 널리 퍼졌습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  }
+ ]
+}

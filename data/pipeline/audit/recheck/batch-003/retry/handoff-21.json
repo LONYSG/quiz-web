@@ -1,0 +1,3834 @@
+{
+ "done": true,
+ "rev": "r4",
+ "batch": "handoff-21",
+ "cards": [
+  {
+   "rev": "r4",
+   "id": 11865,
+   "hash": "0c482dfc72866534",
+   "grade": 3,
+   "path": "기술·의학 > 의학·건강 상식 > 응급처치",
+   "original": {
+    "question": "마라톤처럼 오래 달리는 동안 몸이 감당할 수 있는 양을 넘겨 마셔 전해질 균형이 깨지고 뇌 기능에 이상이 생기는 상태를 무엇이라고 할까요?",
+    "answer": "수분 중독",
+    "also": [
+     "물 중독"
+    ],
+    "hint": "2002년 보스턴 마라톤 완주자를 조사했을 때 13퍼센트는 혈중 나트륨 농도가 낮았습니다.",
+    "explain": "수분 중독이 생기면 세포가 부을 수 있습니다. 건강한 콩팥이 한 시간에 내보낼 수 있는 물의 양은 약 0.8~1리터입니다."
+   },
+   "answerScope": {
+    "kind": "몸 상태(증후군) 이름",
+    "mustDistinguish": [
+     "저나트륨혈증 — 혈액 검사에서 나트륨이 낮은 상태를 가리키는 병명 · 여기서는 지나치게 마신 것 자체를 탓해 부르는 이름",
+     "일사병·탈수 — 모자라서가 아니라 넘쳐서 생기는 것으로 가른다"
+    ],
+    "finalAnswers": [
+     "수분 중독",
+     "물 중독"
+    ]
+   },
+   "purpose": "운동이나 내기에서 물을 한꺼번에 많이 마시면 왜 위험한지 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "세포가 부을 수 있음, 콩팥이 한 시간에 내보낼 수 있는 물의 양 약 0.8~1리터"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-답샘",
+     "text": "물 많이 마시기 대회",
+     "why": "받는 답 「물 중독」의 「물」을 힌트가 직접 말해, 상태 이름을 묻는 질문에서 남는 것이 거의 없다. 「물」 없이도 대회 장면은 선다",
+     "direction": "지난 새 글: \"미국의 한 라디오 방송이 주최한 물 많이 마시기 대회에서 참가자 한 명이 숨졌습니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+     "uses": [
+      "F2"
+     ]
+    },
+    {
+     "field": "question",
+     "code": "되돌림-답샘",
+     "text": "물을 너무 많이 마시면 … 무엇을 지나치게 마셨는지가 이름에 드러나는 이 증후군",
+     "why": "앞 문장이 「물」을 말하고 뒤 문장이 그 말이 이름에 들어 있다고 알려 줘, 받는 답 「물 중독」의 「물」이 그대로 나온다",
+     "direction": "지난 새 글: \"마라톤을 뛰며 물을 너무 많이 마시면 전해질 균형이 깨지고 뇌 기능에 이상이 생길 수 있습니다. 무엇을 지나치게 마셨는지가 이름에 드러나는 이 증후군은 무엇일까요?\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "이 상태는 영어로 water poisoning 이라고도 부르며, 전해질 균형이 안전 범위를 벗어나 뇌 기능에 이상이 생기는 치명적일 수 있는 상태다",
+     "scope": {
+      "who": "지나치게 마셔 생기는 상태",
+      "limit": "영문 문서의 정의 · 치명적일 수 있음(반드시는 아님)"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "2007년 미국의 한 라디오 방송이 화장실에 가지 않고 누가 가장 많이 마시나 겨루는 대회를 열었고, 게임기를 타려던 참가자 한 사람이 숨졌다",
+     "scope": {
+      "who": "2007년 미국 라디오 대회 참가자 한 사람",
+      "limit": "한 사건"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "처음 나타나는 증상으로 두통, 성격 변화, 혼란, 졸림 등이 있다",
+     "scope": {
+      "who": "이 상태의 초기 증상",
+      "limit": "증상 예 · 모두에게 같지 않음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Water_intoxication&action=raw",
+     "quote": "'''Water intoxication''', also known as '''water poisoning'''"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Water_intoxication&action=raw",
+     "quote": "2007: Jennifer Strange died after drinking nearly"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Water_intoxication&action=raw",
+     "quote": "first observable symptoms of water intoxication: headache, personality changes"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "중독"
+    ],
+    "paraphrase": [
+     "저나트륨",
+     "나트륨"
+    ],
+    "claims": [
+     "대회의 다른 참가자 수·상금 등 문서에 없는 세부"
+    ]
+   },
+   "short": [
+    "질문: 가름은 「중독의 하나로 부르는 이름」을 권한다. 「중독」이라는 낱말을 질문에 넣을지는 쓰는 이가 정하되 「수분 중독·물 중독」 두 낱말이 붙어 나오면 안 된다"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 13944,
+   "hash": "e774db333cbd7bdd",
+   "grade": 2,
+   "path": "기술·의학 > 의학·건강 상식 > 의약품·백신",
+   "original": {
+    "question": "미국 길리어드가 개발하고 스위스 로슈가 판매한 독감 치료용 항바이러스제의 상품명은 무엇일까요?",
+    "answer": "타미플루",
+    "also": [],
+    "hint": "신종 독감이 세계적으로 유행했을 때 여러 나라가 앞다퉈 비축한 약입니다.",
+    "explain": "타미플루의 성분인 오셀타미비르를 합성할 때 출발점이 된 물질은 시킴산입니다. 처음에는 중국산 팔각에서만 추출하던 물질인데 나중에는 대장균을 이용해서도 만들게 됐습니다."
+   },
+   "answerScope": {
+    "kind": "약 상품명",
+    "mustDistinguish": [
+     "리렌자(자나미비르) — 들이마시는 약 · 캡슐로 먹는 것과 가른다",
+     "조플루자 — 다른 회사 · 다른 작용"
+    ],
+    "finalAnswers": [
+     "타미플루",
+     "Tamiflu"
+    ]
+   },
+   "purpose": "독감에 걸렸을 때 이 약이 무엇을 막고 언제 먹어야 하는지 이해할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "길리어드 개발, 로슈 판매 독감 치료용 항바이러스제의 상품명"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "신종 독감 대유행 때 여러 나라가 비축"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "되돌림-문장",
+     "text": "새로 생긴 바이러스가 감염된 세포에서 빠져나오도록 돕는 효소의 작용을 막습니다",
+     "why": "「새로 생긴 바이러스가 감염된 세포」로 먼저 읽히고 「새로 생긴 바이러스」가 신종 바이러스처럼 들려 무엇이 어디서 빠져나오는지 다시 읽어야 한다. 막는 주어(오셀타미비르)도 앞 문장에 기대 있다",
+     "direction": "지난 새 글: \"타미플루의 성분인 오셀타미비르는 A형과 B형 독감의 예방과 치료에 쓰입니다. 새로 생긴 바이러스가 감염된 세포에서 빠져나오도록 돕는 효소의 작용을 막습니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "성분 오셀타미비르는 바이러스의 뉴라미니다아제라는 효소를 막는 억제제이고, 이 효소는 새 바이러스가 감염된 세포에서 싹트듯 빠져나오는 일을 돕는다",
+     "scope": {
+      "who": "오셀타미비르와 인플루엔자 바이러스",
+      "limit": "작용 원리"
+     },
+     "certainty": "fact",
+     "causal": "문서: 이 효소가 바이러스 번식에 꼭 필요하고 세포에서 나오는 일을 돕는다",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "A형과 B형 독감의 예방과 치료에 쓴다",
+     "scope": {
+      "who": "오셀타미비르",
+      "limit": "A·B형"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "합병증 위험이 높은 사람 등에게는 첫 증상 뒤 48시간 안에 쓰도록 권한다",
+     "scope": {
+      "who": "합병증이 있거나 위험이 높은 사람",
+      "limit": "여러 의료 단체의 권고 · 건강한 사람에게의 효과는 논란이 있다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Neuraminidase_inhibitor&action=raw",
+     "quote": "[[Viral neuraminidase]]s are essential for influenza reproduction, facilitating viral [[budding]] from the host cell"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Oseltamivir&action=raw",
+     "quote": "used for the prevention and treatment of [[influenza]] caused by influenza A and B viruses"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Oseltamivir&action=raw",
+     "quote": "within 48 hours of first symptoms of infection"
+    }
+   ],
+   "forbidden": {
+    "words": [],
+    "paraphrase": [],
+    "claims": [
+     "누구에게나 입원을 줄인다",
+     "바이러스를 죽인다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6825,
+   "hash": "2457e084a3fea9fb",
+   "grade": 2,
+   "path": "기술·의학 > 항공·우주 기술 > 로켓·발사체",
+   "original": {
+    "question": "두 차례 실패 뒤 2013년 세 번째 발사에서 위성을 궤도에 올린 대한민국 최초의 우주발사체는 무엇일까요?",
+    "answer": "나로호",
+    "also": [
+     "KSLV-I",
+     "KSLV-1"
+    ],
+    "hint": "이름은 전남 고흥의 발사장이 있는 지역에서 따왔습니다.",
+    "explain": "고체 연료를 쓰는 2단은 한국항공우주연구원과 대한항공이 만들었습니다. 뒤를 이은 누리호는 외국 기술 지원 없이 국내 기술로 개발됐습니다."
+   },
+   "answerScope": {
+    "kind": "한국의 우주발사체 이름",
+    "mustDistinguish": [
+     "누리호 — 국내 기술 3단 발사체(2021 첫 발사)",
+     "KSR-III — 과학 로켓"
+    ],
+    "finalAnswers": [
+     "나로호",
+     "KSLV-I",
+     "KSLV-1"
+    ]
+   },
+   "purpose": "이 답을 알면 한국 첫 발사체가 어떤 역할 분담으로 만들어졌고 누리호와 어떻게 다른지 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "두 번 실패 뒤 2013년 세 번째에 위성을 올린 한국 첫 우주발사체"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "이름이 고흥 발사장 지역에서 왔다는 점"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "되돌림-문장",
+     "text": "뒤를 이은 누리호는 국내 기술만으로 개발했습니다.",
+     "why": "개발한 주체가 없어 바로 앞 문장의 항공우주연구원·흐루니체프가 누리호를 국내 기술만으로 개발한 것처럼 읽힌다. 누리호를 주어로 한 말(개발됐다)이어야 한다.",
+     "direction": "지난 새 글: \"나로호의 2단 고체연료 로켓은 한국항공우주연구원이 설계하고 한화가 만들었습니다. 발사체 조립과 발사는 한국항공우주연구원과 러시아의 흐루니체프가 함께 맡았습니다. 뒤를 이은 누리호는 국내 기술만으로 개발했습니다.\" — 검수 지적을 고쳐 다시(재료: F4)",
+     "uses": [
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "1단 액체 엔진과 2단 고체 킥모터로 된 2단형 발사체였다",
+     "scope": {
+      "who": "이 발사체",
+      "limit": "KSLV-I"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "발사체 조립과 발사는 한국항공우주연구원과 러시아 흐루니체프가 함께 했다",
+     "scope": {
+      "who": "이 발사체",
+      "limit": "조립·발사 분담"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "2단의 고체연료 로켓은 한화가 만들었다(설계는 항우연)",
+     "scope": {
+      "who": "2단 킥모터",
+      "limit": "제작 — 총괄은 항우연"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "significance",
+     "text": "뒤를 이은 누리호는 외국 기술 지원 없이 국내 기술로 자체 개발에 성공했다",
+     "scope": {
+      "who": "누리호",
+      "limit": "문서의 표현"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%82%98%EB%A1%9C%ED%98%B8&action=raw",
+     "quote": "1단 액체 엔진과 2단 고체 킥모터로 구성되는 2단형 발사체"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%82%98%EB%A1%9C%ED%98%B8&action=raw",
+     "quote": "발사체 조립 및 발사는 [[한국항공우주연구원]]과 [[러시아]] [[흐루니체프]]가 공동으로 수행하였다."
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%82%98%EB%A1%9C%ED%98%B8_%ED%82%A5%EB%AA%A8%ED%84%B0&action=raw",
+     "quote": "화약을 터뜨려 추진력을 얻는 고체연료 로켓은 한화가 만들었다."
+    },
+    {
+     "id": "S4",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%88%84%EB%A6%AC%ED%98%B8&action=raw",
+     "quote": "외국의 기술 지원을 받지 않고 순수 국내 기술로 자체 개발에 성공한"
+    }
+   ],
+   "forbidden": {
+    "words": [],
+    "paraphrase": [],
+    "claims": [
+     "대한항공이 2단을 만들었다는 말",
+     "나로호 1단이 국산이라는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 8995,
+   "hash": "5d3369b2eec0f165",
+   "grade": 1,
+   "path": "문화·예술 > 사진·디자인 > 산업 디자인",
+   "original": {
+    "question": "종이에 남은 연필 자국을 문질러 지우는 문구는 무엇일까요?",
+    "answer": "지우개",
+    "also": [],
+    "hint": "고무가 널리 쓰이기 전에는 밀랍 조각을 썼습니다.",
+    "explain": "예전에는 빵도 지우개로 썼습니다. 겉껍질을 떼어 낸 속살이 종이에 남은 자국을 없애는 데 쓰였습니다."
+   },
+   "answerScope": {
+    "kind": "문구 이름",
+    "mustDistinguish": [
+     "수정액·수정테이프 — 덮는지 문질러 떼어 내는지로 가름",
+     "사포 — 연필 자국 전용 문구인지로 가름"
+    ],
+    "finalAnswers": [
+     "지우개",
+     "고무지우개"
+    ]
+   },
+   "purpose": "이 답을 알면 연필로 쓴 것을 없앨 때 왜 흑연이 떨어지는지 설명할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "고무가 널리 쓰이기 전의 밀랍 조각"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "빵 속살을 썼던 옛일"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "되돌림-문장",
+     "text": "연필 자국을 문지르면 종이에 묻은 흑연을 감싸서 떼어 냅니다.",
+     "why": "'문지르면'의 주체는 사람이고 '감싸서 떼어 냅니다'의 주체는 문구인데, 첫 문장에 그 주어가 없어 무엇이 흑연을 떼어 내는지 다음 문장까지 알 수 없다",
+     "direction": "지난 새 글: \"연필 자국을 문지르면 종이에 묻은 흑연을 감싸서 떼어 냅니다. 연필 뒤끝에 달려 있기도 한 이 문구는 무엇일까요?\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "종이에 묻은 흑연을 감싸며 말아내는 방식으로 종이에서 떼어 냅니다.",
+     "scope": {
+      "who": "이 문구와 연필 자국(흑연)",
+      "limit": "연필 자국에 대한 원리"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "연필 가운데에는 뒤끝에 이것이 함께 달린 것이 있습니다.",
+     "scope": {
+      "who": "일부 연필",
+      "limit": "전부는 아님"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A7%80%EC%9A%B0%EA%B0%9C&action=raw",
+     "quote": "흑연을 감싸며 말아내는 방법으로 흑연을 종이에서 떼어내는 것이다"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A7%80%EC%9A%B0%EA%B0%9C&action=raw",
+     "quote": "연필 중에서는 뒤에 지우개가 함께 있는 경우가 있어"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "지우",
+     "고무"
+    ],
+    "paraphrase": [
+     "erase"
+    ],
+    "claims": [
+     "밀랍·빵 이야기(잠근 칸의 몫)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6135,
+   "hash": "71a2074fda40e55c",
+   "grade": 2,
+   "path": "기술·의학 > 항공·우주 기술 > 유인 우주 탐사",
+   "original": {
+    "question": "미국 우주왕복선 시험기 OV-101은 '스타트렉' 팬들의 편지 수십만 통을 받고 드라마 속 우주선의 이름을 얻었습니다. 이 시험기의 이름은 무엇일까요?",
+    "answer": "엔터프라이즈",
+    "also": [
+     "엔터프라이즈호",
+     "우주왕복선 엔터프라이즈"
+    ],
+    "hint": "1977년 개조한 보잉 747에서 띄워 접근·착륙 시험을 했습니다.",
+    "explain": "원래는 1976년 헌법의 날에 '컨스티튜션'이라는 이름으로 공개할 계획이었습니다. 엔진과 제대로 된 열 차폐 없이 만들어져 우주 비행은 할 수 없었습니다."
+   },
+   "answerScope": {
+    "kind": "우주왕복선 이름",
+    "mustDistinguish": [
+     "컨스티튜션 — 원래 붙이려던 이름, 팬 편지로 얻은 이름인지로 가름",
+     "디스커버리·컬럼비아 — 우주 비행을 한 기체인지로 가름"
+    ],
+    "finalAnswers": [
+     "엔터프라이즈",
+     "엔터프라이즈호",
+     "우주왕복선 엔터프라이즈"
+    ]
+   },
+   "purpose": "이 답을 알면 드라마 팬들이 실제 우주선 이름을 바꾼 이야기를 할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "OV-101 시험기, 스타트렉 팬 편지 수십만 통, 드라마 속 우주선 이름"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "원래 컨스티튜션 예정, 우주 비행 불가"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-재료밖",
+     "text": "제2차 세계대전 때 미 해군 항공모함에도 같은 이름이 붙었습니다.",
+     "why": "재료는 2차 대전 때의 항공모함(CV-6)이 이 이름이었다는 것뿐인데, 문장은 이름이 그 전쟁 때 붙었다고 새로 주장한다",
+     "direction": "지난 새 글: \"원작 드라마에서는 커크 선장이 이 이름을 단 우주선을 이끕니다. 제2차 세계대전 때 미 해군 항공모함에도 같은 이름이 붙었습니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+     "uses": [
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "원작 스타트렉에서 커크 선장이 이끄는 우주선이 주무대입니다.",
+     "scope": {
+      "who": "원작 스타트렉 드라마의 주 우주선",
+      "limit": "1960년대 원작 시리즈"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "포드 대통령은 자신의 해군 부대가 같은 이름의 항공모함을 지원했다며 이 이름이 마음에 든다고 말했습니다.",
+     "scope": {
+      "who": "포드 대통령의 발언",
+      "limit": "2차 대전 때 항공모함 CV-6"
+     },
+     "certainty": "fact",
+     "causal": "문서가 말한 까닭: 해군 부대가 그 항공모함을 지원했기 때문에 이 이름에 호감",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Starship_Enterprise&action=raw",
+     "quote": "led by Captain [[James T. Kirk]], is the main setting of the original ''Star Trek'' series"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Space_Shuttle_Enterprise&action=raw",
+     "quote": "his naval unit had serviced the aircraft carrier"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "엔터프라이즈",
+     "Enterprise"
+    ],
+    "paraphrase": [
+     "기업",
+     "사업",
+     "모험심"
+    ],
+    "claims": [
+     "포드가 팬 편지 때문에 이름을 정했다고 공개적으로 말했다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 8268,
+   "hash": "70dd43999fd0d798",
+   "grade": 2,
+   "path": "생활·상식 > 브랜드·기업 > 로고·상징",
+   "original": {
+    "question": "🦁💬💛 — 이모지가 나타내는 캐릭터는?",
+    "answer": "라이언",
+    "also": [
+     "카카오프렌즈 라이언",
+     "Ryan"
+    ],
+    "hint": "2012년 메신저 이모티콘 · 갈기 없는 노란 사자",
+    "explain": "이모지: 사자 · 대화 말풍선 · 노란색"
+   },
+   "answerScope": {
+    "kind": "캐릭터 이름",
+    "mustDistinguish": [
+     "어피치 · 무지 등 다른 카카오프렌즈 — 갈기 없는 수사자로 가른다"
+    ],
+    "finalAnswers": [
+     "라이언",
+     "카카오프렌즈 라이언",
+     "Ryan"
+    ]
+   },
+   "purpose": "이 답을 알면 메신저 이모티콘의 노란 캐릭터가 누구인지와 설정을 알 때 이해하거나 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "hint"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "사자 · 말풍선 · 노랑 이모지"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "이모지 풀이: 사자 · 대화 말풍선 · 노란색"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림",
+     "text": "",
+     "why": "원문으로 돌아갈 수 없는 칸인데 새 글이 더 낫지 않았음",
+     "direction": "지난 새 글: \"갈기가 없어 곰으로 오해받기도 합니다. 둥둥섬의 왕위 계승자로 태어났지만 섬을 탈출했습니다.\" — 다시",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "2016년에 새 캐릭터로 처음 공개됐다",
+     "scope": {
+      "who": "이 캐릭터",
+      "limit": "2016년 첫 등장"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "갈기가 없어 곰으로 오해받기도 하는 수컷이다",
+     "scope": {
+      "who": "이 캐릭터의 생김새",
+      "limit": "캐릭터 설정"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "설정상 둥둥섬의 왕위 계승자로 태어났다가 섬을 탈출했다",
+     "scope": {
+      "who": "이 캐릭터의 이야기 설정",
+      "limit": "카카오프렌즈의 캐릭터 설정(지어낸 이야기)"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%9D%BC%EC%9D%B4%EC%96%B8_(%EC%B9%B4%EC%B9%B4%EC%98%A4%ED%94%84%EB%A0%8C%EC%A6%88)&action=raw",
+     "quote": "2016년에 첫 등장을 하였으며 카카오프렌즈에서 신캐릭터 발표 당시 공개되었다"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%9D%BC%EC%9D%B4%EC%96%B8_(%EC%B9%B4%EC%B9%B4%EC%98%A4%ED%94%84%EB%A0%8C%EC%A6%88)&action=raw",
+     "quote": "머리에 갈기가 없고 곰처럼 둥글어보이는 얼굴 때문에 일부에서 곰으로 오해하기도 하지만"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%9D%BC%EC%9D%B4%EC%96%B8_(%EC%B9%B4%EC%B9%B4%EC%98%A4%ED%94%84%EB%A0%8C%EC%A6%88)&action=raw",
+     "quote": "둥둥섬의 왕위 계승자로 태어난 수사자"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "라이언",
+     "Ryan"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "2012년 출시"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12903,
+   "hash": "20c390eaf4844810",
+   "grade": 3,
+   "path": "생활·상식 > 세계 언어·어원 > 문자 체계",
+   "original": {
+    "question": "다른 나라에서 들여온 글자를 그 나라 발음대로 읽지 않고 같은 뜻을 가진 자기 나라 낱말로 읽는 방식은 무엇일까요?",
+    "answer": "훈독",
+    "also": [
+     "석독",
+     "한자의 새김",
+     "훈독법"
+    ],
+    "hint": "일본에서 한자 東을 ‘도’ 대신 동쪽을 뜻하는 일본 고유어 ‘히가시’로 읽는 경우가 한 예입니다.",
+    "explain": "훈독의 사례로 한자 鮎이 있습니다. 중국어에서 메기를 뜻하지만 일본어에서는 은어를 뜻하는 ‘아유’로 읽습니다."
+   },
+   "answerScope": {
+    "kind": "글자 읽기 방식 용어",
+    "mustDistinguish": [
+     "음독 — 들여온 발음대로 읽기",
+     "훈차·음차 — 글자를 빌려 자기 말을 적기"
+    ],
+    "finalAnswers": [
+     "훈독",
+     "석독",
+     "한자의 새김",
+     "훈독법"
+    ]
+   },
+   "purpose": "이 답을 알면 일본어에서 한자 하나가 왜 여러 가지로 읽히는지 이해할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "들여온 글자를 원래 발음이 아니라 같은 뜻의 자기 낱말로 읽는 방식"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "새 글(검수 통과)로 잠금: 일본에서 한자 東을 ‘도’ 대신 동쪽을 뜻하는 일본 고유어 ‘히가시’로 읽는 경우가 한 예입니다."
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "되돌림-말투",
+     "text": "한국어 위키백과는 이를 지금까지 알려진 가장 이른 훈독 사례로 꼽습니다.",
+     "why": "게임 해설에 출처 이름을 내세운 '~가 꼽습니다' 꼴이라 겉돈다. 알려진 범위에서 가장 이른 예라는 한정만 문장 안에 담으면 된다",
+     "direction": "지난 새 글: \"아카드인들은 수메르 쐐기 문자를 받아들여 아카드어 낱말로 읽었습니다. 한국어 위키백과는 이를 지금까지 알려진 가장 이른 훈독 사례로 꼽습니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+     "uses": [
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "일본에서는 東을 중국에서 온 소리 \"도\"로도 읽지만, 동쪽을 뜻하던 일본 고유어 \"히가시\"로도 읽는다",
+     "scope": {
+      "who": "일본어의 한자 東",
+      "limit": "히가시 말고 아즈마도 있음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "알려진 역사에서 이 방식을 처음 쓴 것은 아카드인으로, 수메르 쐐기 문자를 받아들여 아카드어 낱말로 읽었다",
+     "scope": {
+      "who": "아카드인",
+      "limit": "알려진 역사상 최초"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "일본의 한자 읽기는 처음에는 새김이 일정하지 않았고 무로마치 시대에 들어 고정됐다",
+     "scope": {
+      "who": "일본어 한자 읽기",
+      "limit": "무로마치 시대"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Kun'yomi&action=raw",
+     "quote": "Japanese]] already had two words for \"east\": ''higashi'' and ''azuma''"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%9B%88%EB%8F%85&action=raw",
+     "quote": "알려진 역사상 최초로 훈독이란 방식을 이용한 것은 [[아카드인]]들이다"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%9B%88%EB%8F%85&action=raw",
+     "quote": "[[무로마치 시대]]에 들어 한자에 대응하는 일본어의 훈독이 고정되었다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "訓讀"
+    ],
+    "paraphrase": [
+     "새김으로 읽기",
+     "뜻으로 읽기",
+     "풀어 읽기"
+    ],
+    "claims": [
+     "鮎을 \"같은 뜻\" 보기로 쓰기",
+     "한국이 처음이다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12825,
+   "hash": "bed3e5c794e486aa",
+   "grade": 2,
+   "path": "생활·상식 > 세계 언어·어원 > 외래어 어원",
+   "original": {
+    "question": "라틴어로 여섯 번째 시간을 뜻하는 말에서 온 스페인어 낮잠 이름은 무엇일까요?",
+    "answer": "시에스타",
+    "also": [],
+    "hint": "지중해에서 라틴아메리카와 필리핀에 이르기까지 더운 지역에 널리 남은 관습입니다.",
+    "explain": "로마에서는 새벽부터 시간을 셌습니다. 그래서 시에스타의 어원이 된 ‘여섯 번째 시’는 정오 무렵이었습니다."
+   },
+   "answerScope": {
+    "kind": "낮잠 관습의 이름",
+    "mustDistinguish": [
+     "파워냅 — 현대의 짧은 낮잠",
+     "피에스타 — 축제"
+    ],
+    "finalAnswers": [
+     "시에스타"
+    ]
+   },
+   "purpose": "이 답을 알면 스페인 여행에서 낮에 가게가 문을 닫는 관습을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "라틴어 여섯 번째 시간에서 온 스페인어 낮잠 이름"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "새 글(검수 통과)로 잠금: 로마에서는 새벽부터 시간을 셌습니다. 그래서 시에스타의 어원이 된 ‘여섯 번째 시’는 정오 무렵이었습니다."
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-문장",
+     "text": "이 시간에",
+     "why": "힌트 안에 '이'가 가리키는 앞말이 없다. 질문과 이어 읽으면 어원인 '여섯 번째 시간'을 가리키는 것처럼 읽혀, 한낮 낮잠 때라는 장면이 바로 잡히지 않는다. 때를 말로 밝혀야 한다",
+     "direction": "지난 새 글: \"스페인에서는 이 시간에 많은 상점은 물론 박물관까지 문을 닫곤 합니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "스페인에서는 이 시간에 많은 상점과 박물관까지 문을 닫는다고 소개된다",
+     "scope": {
+      "who": "스페인의 상점·박물관",
+      "limit": "많은 곳(전부 아님)"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "라틴어 \"여섯 번째 시\"는 새벽부터 세기 때문에 정오 무렵에 해당한다",
+     "scope": {
+      "who": "로마식 시간 세기",
+      "limit": "어원"
+     },
+     "certainty": "fact",
+     "causal": "새벽부터 세어 정오 무렵이 된다",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "카를 대제의 전기에는 여름에 점심을 먹고 옷을 벗고 두세 시간 쉬었다는 낮잠 이야기가 나온다",
+     "scope": {
+      "who": "카를 대제",
+      "limit": "아인하르트의 전기 · 여름철"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8A%A4%ED%8E%98%EC%9D%B8&action=raw",
+     "quote": "많은 상점과 박물관조차 이 시간에는 문을 닫으며"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Siesta&action=raw",
+     "quote": "('sixth [hour]', counting from dawn, hence \"midday rest\")"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Siesta&action=raw",
+     "quote": "In summer, after his midday meal, he would eat some fruit and take another drink"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "siesta"
+    ],
+    "paraphrase": [
+     "여섯 번째",
+     "낮에 자는 잠"
+    ],
+    "claims": [
+     "지금 스페인 전역이 반드시 문을 닫는다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6373,
+   "hash": "675491f2edef6827",
+   "grade": 1,
+   "path": "스포츠·게임 > 올림픽·국제대회 > 올림픽 상징·의례",
+   "original": {
+    "question": "흰 바탕에 파랑·노랑·검정·초록·빨강 고리 다섯 개가 얽혀 있는 올림픽의 깃발은 무엇일까요?",
+    "answer": "오륜기",
+    "also": [
+     "올림픽기",
+     "올림픽 깃발",
+     "올림픽 오륜기"
+    ],
+    "hint": "폐막식 때 개최 도시 시장이 IOC 위원장에게 건네고, 위원장은 다음 개최 도시 시장에게 넘깁니다.",
+    "explain": "미국 다이빙 선수 할 프리스트가 1920년 몰래 가져간 깃발을 오랫동안 여행 가방에 보관했습니다. 그는 103세가 된 2000년 시드니 올림픽 특별 행사에서 IOC에 돌려주었습니다."
+   },
+   "answerScope": {
+    "kind": "대회의 상징 깃발 이름",
+    "mustDistinguish": [
+     "오륜 마크(문양) 자체 — 깃발을 묻는다",
+     "패럴림픽기 — 고리가 아님"
+    ],
+    "finalAnswers": [
+     "오륜기",
+     "올림픽기",
+     "올림픽 깃발",
+     "올림픽 오륜기"
+    ]
+   },
+   "purpose": "이 답을 알면 개막식과 폐막식에서 오르내리고 넘겨지는 깃발을 알아보고 말할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "새 글(검수 통과)로 잠금: 폐막식 때 개최 도시 시장이 IOC 위원장에게 건네고, 위원장은 다음 개최 도시 시장에게 넘깁니다."
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "할 프리스트가 1920년 가져간 깃발을 2000년 시드니에서 IOC에 반환"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "되돌림-재료밖",
+     "text": "국제 스포츠 대회 개막식에서 게양하는 이 깃발",
+     "why": "올림픽기에 한정된 개막식 게양(F2)을 국제 스포츠 대회 전반의 일처럼 써서 범위가 넓고 흐리다. 원문의 답 샘(올림픽의 깃발)은 고치되 어떤 대회인지 좁혀야 한다(4년마다 열리는 종합 대회)",
+     "direction": "지난 새 글: \"흰 바탕에 서로 얽힌 고리 다섯 개가 다섯 대륙의 결합을 나타냅니다. 국제 스포츠 대회 개막식에서 게양하는 이 깃발의 이름은 무엇일까요?\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "올림픽 문양의 얽힌 고리 다섯은 다섯 대륙의 결합을 나타낸다",
+     "scope": {
+      "who": "올림픽 문양",
+      "limit": "색마다 특정 대륙을 가리키지는 않음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "대회 개막식에서 게양되고 폐막식에서 내려진다",
+     "scope": {
+      "who": "올림픽기",
+      "limit": "개·폐막식"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "쿠베르탱은 1913년, 바탕 흰색까지 여섯 색을 이렇게 합치면 예외 없이 모든 나라의 색을 담게 된다고 말했다",
+     "scope": {
+      "who": "쿠베르탱의 설명",
+      "limit": "1913년 발표 때의 말"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "hint",
+     "text": "폐막식에서 개최 도시 시장이 IOC 위원장에게 건네고 위원장이 다음 개최 도시 시장에게 넘긴다",
+     "scope": {
+      "who": "안트베르펜 의식",
+      "limit": "지금의 인계 절차"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Olympic_symbols&action=raw",
+     "quote": "the Olympic symbol represents the union of the [[five continents]] of the world"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%98%AC%EB%A6%BC%ED%94%BD_%EC%83%81%EC%A7%95&action=raw",
+     "quote": "올림픽 개막식에서 [[올림픽 찬가]] 연주와 함께 게양되며"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Olympic_symbols&action=raw",
+     "quote": "the six colours [including the flag's white background] combined in this way reproduce the colours of every country without exception."
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Olympic_Games_ceremony&action=raw",
+     "quote": "who then passes it on to the current mayor of the city hosting the next Olympic Games"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "오륜",
+     "올림픽기",
+     "올림픽 깃발"
+    ],
+    "paraphrase": [
+     "올림픽의 깃발",
+     "올림픽을 상징하는 깃발"
+    ],
+    "claims": [
+     "파랑은 유럽처럼 색마다 대륙이 정해져 있다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 7195,
+   "hash": "a3122b316fbfaaa7",
+   "grade": 2,
+   "path": "스포츠·게임 > 야구 > MLB",
+   "original": {
+    "question": "미국 프로야구에서 최상위 무대 아래에 있으며, 유망주들이 단계를 밟아 올라가는 하위 조직을 무엇이라고 할까요?",
+    "answer": "마이너리그",
+    "also": [
+     "마이너 리그 베이스볼"
+    ],
+    "hint": "싱글 A·하이 A·더블 A·트리플 A 등으로 나뉩니다.",
+    "explain": "1921년 합의로 상위 구단이 하위 구단을 소유할 수 있게 됐습니다. 브랜치 리키는 이를 이용해 세인트루이스 카디널스의 팜 시스템을 꾸렸습니다."
+   },
+   "answerScope": {
+    "kind": "미국 야구의 하위 리그 체계 이름",
+    "mustDistinguish": [
+     "팜 시스템 — 한 구단의 육성 체계",
+     "메이저리그 — 최상위"
+    ],
+    "finalAnswers": [
+     "마이너리그",
+     "마이너 리그 베이스볼",
+     "MiLB"
+    ]
+   },
+   "purpose": "이 답을 알면 미국 야구에서 선수가 승격·강등된다는 소식을 이해할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "싱글 A·하이 A·더블 A·트리플 A 라는 등급 이름"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1921년 합의와 브랜치 리키의 카디널스 팜 시스템"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "되돌림-뜻풀이",
+     "text": "이들 하위 리그를 통틀어 부르는 이름",
+     "why": "'메이저리그 … 하위 리그'는 정답(마이너 + 리그)의 뜻을 그대로 옮긴 말이라 낱말을 뒤집으면 답이 된다",
+     "direction": "지난 새 글: \"미국 메이저리그 구단과 제휴한 야구팀들은 여러 등급의 리그에서 경기를 치릅니다. 유망주들이 실력을 키우는 이들 하위 리그를 통틀어 부르는 이름은 무엇일까요?\" — 검수 지적을 고쳐 다시(재료: F1 F2 F3 F4)",
+     "uses": [
+      "F1",
+      "F2",
+      "F3",
+      "F4"
+     ]
+    },
+    {
+     "field": "question",
+     "code": "되돌림-문장",
+     "text": "이들 하위 리그",
+     "why": "앞 문장에는 '하위'라는 말이 없이 '여러 등급의 리그'만 있어 '이들 하위 리그'가 가리키는 것이 흐리다",
+     "direction": "지난 새 글: \"미국 메이저리그 구단과 제휴한 야구팀들은 여러 등급의 리그에서 경기를 치릅니다. 유망주들이 실력을 키우는 이들 하위 리그를 통틀어 부르는 이름은 무엇일까요?\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "미국 메이저리그 아래에 있으며 메이저 구단과 제휴한 프로 야구 팀들로 이루어진다",
+     "scope": {
+      "who": "미국 중심의 프로 야구(캐나다·도미니카 일부 포함)",
+      "limit": "현재 체계"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "core",
+     "text": "여러 단계의 경기 수준으로 나뉜다",
+     "scope": {
+      "who": "이 체계",
+      "limit": "현재"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "소속 리그는 시즌마다 그 리그의 우승팀을 가린다(예: 인터내셔널 리그)",
+     "scope": {
+      "who": "인터내셔널 리그 등 소속 리그",
+      "limit": "한 리그의 예"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "context",
+     "text": "젊은 유망주가 메이저리그에서 뛰기 전에 실력을 키우는 기회를 준다",
+     "scope": {
+      "who": "소속 선수",
+      "limit": "현재 제휴 체계"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Minor_League_Baseball&action=raw",
+     "quote": "is a group of professional [[baseball]] organizations below [[Major League Baseball]] (MLB), constituted of teams affiliated with MLB teams"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Minor_League_Baseball&action=raw",
+     "quote": "consists of several levels of play"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=International_League&action=raw",
+     "quote": "A league champion is determined at the end of each season."
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Minor_League_Baseball&action=raw",
+     "quote": "giving young prospects a chance to develop their skills before competing in the major leagues"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "마이너",
+     "MiLB"
+    ],
+    "paraphrase": [
+     "작은 리그",
+     "2부 리그"
+    ],
+    "claims": [
+     "모든 선수가 모든 단계를 거쳐야 한다는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6932,
+   "hash": "ed9353b92e5637a6",
+   "grade": 1,
+   "path": "스포츠·게임 > 축구 > 축구 역사·클럽",
+   "original": {
+    "question": "축구 심판이 선수에게 경고할 때 꺼내며, 한 경기에서 두 번 받으면 퇴장으로 이어지는 카드는 무엇일까요?",
+    "answer": "옐로카드",
+    "also": [
+     "노란 카드",
+     "노란색 카드",
+     "옐로우카드"
+    ],
+    "hint": "언어가 달라도 뜻을 알리도록, 신호등의 노랑과 빨강을 구분하는 원리를 이용했습니다.",
+    "explain": "켄 애스턴이 색 카드 도입을 생각한 계기는 1966년 월드컵의 불명확한 판정 전달이었습니다. 실제 카드는 1970년 멕시코 월드컵에서 처음 쓰였습니다."
+   },
+   "answerScope": {
+    "kind": "심판이 꺼내는 경고 카드",
+    "mustDistinguish": [
+     "레드카드 — 바로 퇴장",
+     "블루카드 등 다른 카드 — 두 번 받아 퇴장은 질문이 가른다"
+    ],
+    "finalAnswers": [
+     "옐로카드",
+     "노란 카드",
+     "노란색 카드",
+     "옐로우카드"
+    ]
+   },
+   "purpose": "이 답을 알면 축구 중계에서 선수가 왜 조심하게 되는지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "경고할 때 꺼내고 두 번 받으면 퇴장"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "애스턴의 착안과 1970년 첫 사용"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-재료밖",
+     "text": "유니폼 상의를 벗거나 그 옷으로 얼굴을 가리면",
+     "why": "원문 문장은 골 세리머니 대목의 규칙인데 '골을 넣고'라는 조건이 빠져 언제 벗어도 경고인 것처럼 넓어진다",
+     "direction": "지난 새 글: \"선수가 유니폼 상의를 벗거나 그 옷으로 얼굴을 가리면 심판이 이 카드를 꺼냅니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "윗옷을 벗거나 옷으로 얼굴을 가리면 경고를 받는다",
+     "scope": {
+      "who": "축구 선수",
+      "limit": "현행 경기 규칙"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "심판은 경고받은 선수의 정보를 작은 수첩에 적으며 그래서 경고를 영어로 booking 이라고도 한다",
+     "scope": {
+      "who": "축구 심판",
+      "limit": "축구"
+     },
+     "certainty": "fact",
+     "causal": "심판이 수첩에 적기 때문에 booking 이라고도 한다",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Fouls_and_misconduct_(association_football)&action=raw",
+     "quote": "Removing one's shirt or covering one's face with the shirt will result in a caution."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Penalty_card&action=raw",
+     "quote": "The player's details are then recorded by the referee in a small notebook; hence a caution is also known as a \"booking\"."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "옐로",
+     "노란",
+     "노랑"
+    ],
+    "paraphrase": [
+     "개나리색",
+     "병아리색",
+     "신호등"
+    ],
+    "claims": [
+     "두 번 받는 것 말고 누적 정지 경기 수(대회마다 다름)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 7599,
+   "hash": "e126c7af19b70636",
+   "grade": 3,
+   "path": "스포츠·게임 > e스포츠·비디오게임 > 콘솔 게임",
+   "original": {
+    "question": "🎳🎾⚾🕹️ — 이모지가 나타내는 게임은?",
+    "answer": "Wii 스포츠",
+    "also": [
+     "위 스포츠",
+     "Wii Sports",
+     "닌텐도 위 스포츠"
+    ],
+    "hint": "2006년 리모컨을 휘둘러 하는 체감형 운동 게임",
+    "explain": "이모지: 볼링 · 테니스 · 야구 · 게임 컨트롤러"
+   },
+   "answerScope": {
+    "kind": "비디오 게임 제목",
+    "mustDistinguish": [
+     "Wii Sports Resort(2009) — 후속작",
+     "Nintendo Switch Sports(2022) — 후속 계열"
+    ],
+    "finalAnswers": [
+     "Wii 스포츠",
+     "위 스포츠",
+     "Wii Sports",
+     "닌텐도 위 스포츠"
+    ]
+   },
+   "purpose": "이 답을 알면 몸을 움직여 하는 가정용 게임이 널리 퍼진 계기를 이해할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "2006년, 리모컨을 휘두르는 체감형 운동 게임"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "이모지 풀이(볼링·테니스·야구·컨트롤러)"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "되돌림-문장",
+     "text": "이모지 속 스포츠 게임은 2009년에 후속작이 나왔습니다. 이 시리즈의 첫 작품은",
+     "why": "이모지의 게임이 곧 첫 작품인데 '그 게임의 후속작 → 그 시리즈의 첫 작품'으로 돌아 물어 앞뒤가 엉키고, '시리즈'는 앞에 나온 적이 없다",
+     "direction": "지난 새 글: \"🎳🎾⚾🕹️ — 이모지 속 스포츠 게임은 2009년에 후속작이 나왔습니다. 이 시리즈의 첫 작품은 무엇일까요?\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "question",
+     "code": "되돌림-원래흠",
+     "text": "2009년에 후속작이 나왔습니다",
+     "why": "방향은 '2006년에 나온 첫 작품'을 붙여 후속작과 가르는 것인데 2006년이 빠지고 후속작 연도로 에둘렀다",
+     "direction": "지난 새 글: \"🎳🎾⚾🕹️ — 이모지 속 스포츠 게임은 2009년에 후속작이 나왔습니다. 이 시리즈의 첫 작품은 무엇일까요?\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "2006년에 나온 스포츠 게임이다",
+     "scope": {
+      "who": "첫 작품",
+      "limit": "2006년"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "2009년에는 후속작이 나왔다",
+     "scope": {
+      "who": "후속작",
+      "limit": "2009년 6월"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Wii_Sports&action=raw",
+     "quote": "is a 2006 [[sports game|sports]] simulation [[video game]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Wii_Sports&action=raw",
+     "quote": "On 25 June 2009, a sequel, ''[[Wii Sports Resort]]'', was released"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "Wii",
+     "위 스포츠"
+    ],
+    "paraphrase": [
+     "닌텐도 위"
+    ],
+    "claims": [
+     "이 게임이 나라별로 모두 동봉됐다는 말(일본·한국 제외)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 8955,
+   "hash": "3d6c97e649bef20a",
+   "grade": 1,
+   "path": "스포츠·게임 > 축구 > 규칙",
+   "original": {
+    "question": "축구 경기에서 선수들이 신는 전용 신발은 무엇일까요?",
+    "answer": "축구화",
+    "also": [],
+    "hint": "잔디용은 밑창에 돌기가 있어 지면을 잘 디딜 수 있습니다.",
+    "explain": "기록에 남은 가장 오래된 축구화 주문은 1526년에 들어왔습니다. 영국의 헨리 8세가 왕실 의상실에 전용 신발 한 켤레를 만들어 달라고 했습니다."
+   },
+   "answerScope": {
+    "kind": "특정 종목 전용 신발",
+    "mustDistinguish": [
+     "풋살화 — 풋살용",
+     "럭비화·야구화 — 다른 종목"
+    ],
+    "finalAnswers": [
+     "축구화"
+    ]
+   },
+   "purpose": "이 답을 알면 선수의 장비가 경기력과 어떻게 이어지는지 이야기할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "잔디용 밑창의 돌기와 접지력"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1526년 헨리 8세의 주문 기록"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "되돌림-문장",
+     "text": "이 경기에서 신도록 만든 운동화",
+     "why": "앞 문장에 주어도 '경기'라는 말도 없어 '11명씩 … 넣습니다'가 무엇의 설명인지, '이 경기'가 무엇을 가리키는지 분명하지 않다",
+     "direction": "지난 새 글: \"한 팀에 11명씩 뛰며 주로 발로 공을 다뤄 상대 골대에 넣습니다. 이 경기에서 신도록 만든 운동화의 이름은 무엇일까요?\" — 검수 지적을 고쳐 다시(재료: F1 F3)",
+     "uses": [
+      "F1",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "한 팀 11명이 주로 발로 공을 다뤄 골대에 넣는 경기다",
+     "scope": {
+      "who": "이 종목",
+      "limit": "일반 경기(11인제)"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "골키퍼 말고는 팔과 손으로 공을 다룰 수 없다",
+     "scope": {
+      "who": "필드 선수",
+      "limit": "경기 중(스로인 제외)"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "이 신발은 그 종목을 위해 만든 것이며 럭비에서도 자주 쓴다",
+     "scope": {
+      "who": "이 신발",
+      "limit": "주 용도"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B6%95%EA%B5%AC&action=raw",
+     "quote": "11명의 선수들이 각각 한 팀을 이루어 주로 발을 사용하여"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B6%95%EA%B5%AC&action=raw",
+     "quote": "나머지 선수들은 팔과 손을 제외한 신체 부위로만 공을 다룰 수 있다"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Football_boot&action=raw",
+     "quote": "specialised footwear designed primarily for use in [[association football|football]] and also frequently used in [[rugby football|rugby]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "축구"
+    ],
+    "paraphrase": [
+     "사커",
+     "풋볼"
+    ],
+    "claims": [
+     "이 신발을 이 종목에서만 쓴다는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 696,
+   "hash": "e5a80a9250a28402",
+   "grade": 2,
+   "path": "인문·사회 > 세계 지리·국가·수도 > 도시 별칭",
+   "original": {
+    "question": "미시간호 곁에 있으며 '바람의 도시'라는 별칭을 가진 일리노이주 최대 도시는 어디일까요?",
+    "answer": "시카고",
+    "also": [
+     "시카고시"
+    ],
+    "hint": "뉴욕과 로스앤젤레스 다음가는 미국의 셋째 대도시입니다.",
+    "explain": "별칭에는 호수의 바람 때문이라는 설과 19세기 정치인들의 허풍을 비꼬았다는 설이 함께 전합니다."
+   },
+   "answerScope": {
+    "kind": "도시",
+    "mustDistinguish": [
+     "밀워키 — 미시간호 도시지만 일리노이주가 아님"
+    ],
+    "finalAnswers": [
+     "시카고",
+     "시카고시"
+    ]
+   },
+   "purpose": "이 답을 알면 미국 도시 별칭을 말할 때 바람의 도시라는 말에 두 가지 풀이가 있음을 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "미시간호, 바람의 도시 별칭, 일리노이 최대 도시"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "미국 셋째 대도시"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "되돌림-문장",
+     "text": "별칭의 ‘바람’이 주민과 정치인들의 허풍을 빗댄 말이라는 이야기도 있습니다.",
+     "why": "‘이야기도’가 받을 앞의 풀이가 없다. 첫 문장은 휴양지 홍보만 말하고 호숫바람이 별칭의 풀이 가운데 하나라고 잇지 않아, 원문에 있던 두 설의 관계가 사라졌다",
+     "direction": "지난 새 글: \"19세기에 이 도시는 시원한 호숫바람을 내세워 여름 휴양지로 이름을 알렸습니다. 별칭의 ‘바람’이 주민과 정치인들의 허풍을 빗댄 말이라는 이야기도 있습니다.\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "이 도시는 시원한 호숫바람을 내세워 여름 휴양지로 스스로를 오래 알렸다",
+     "scope": {
+      "who": "이 도시의 홍보",
+      "limit": "19세기"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "별칭이 허풍 센 주민과 정치인을 가리켜 만들어졌다는 설도 널리 알려져 있다",
+     "scope": {
+      "who": "별칭의 유래",
+      "limit": "여러 설 가운데 하나"
+     },
+     "certainty": "legend",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Windy_City_(nickname)&action=raw",
+     "quote": "Chicago had long billed itself as an ideal summer resort because of its cool lake breeze."
+    },
+    {
+     "id": "S2",
+     "url": "https://www.history.com/articles/why-is-chicago-called-the-windy-city",
+     "quote": "another popular theory holds that it was coined in reference to Chicago’s bloviating residents and politicians, who were deemed to be “full of hot air.”"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "시카고",
+     "Chicago"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "어느 한 설을 정설로 말하기",
+     "뉴욕 선(Sun) 편집장 찰스 데이나가 처음 붙였다는 이야기(문서가 속설이라 함)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 2602,
+   "hash": "012e0cc7e82aa067",
+   "grade": 2,
+   "path": "인문·사회 > 세계 지리·국가·수도 > 대륙·바다",
+   "original": {
+    "question": "사방이 육지로 둘러싸여 있어 세계에서 가장 큰 호수로도 불리는 내륙 수역은 어디일까요?",
+    "answer": "카스피해",
+    "also": [],
+    "hint": "러시아·이란 등 다섯 나라와 맞닿아 있으며 캐비아와 석유로 유명합니다.",
+    "explain": "바다인지 호수인지에 따라 연안국의 권리가 달라져 논쟁이 이어졌습니다. 2018년에는 둘 사이의 특수 지위로 하는 협상이 타결됐습니다."
+   },
+   "answerScope": {
+    "kind": "내륙 수역(바다·호수)",
+    "mustDistinguish": [
+     "바이칼호 — 가장 깊은 담수호, 다섯 나라와 닿지 않음",
+     "아랄해 — 줄어든 소금 호수"
+    ],
+    "finalAnswers": [
+     "카스피해"
+    ]
+   },
+   "purpose": "이 답을 알면 바다냐 호수냐에 따라 나라들의 권리가 왜 갈리는지 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "사방이 육지, 세계에서 가장 큰 호수로도 불림"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "다섯 나라, 캐비아와 석유"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "되돌림-문장",
+     "text": "수면 대부분을 함께 쓰고 해저와 지하자원은 나눠 갖는다고 설명했습니다.",
+     "why": "누가 함께 쓰고 나눠 갖는지, 누구 사이의 분쟁인지가 해설 어디에도 없다. 원문의 ‘연안국’이 빠졌다",
+     "direction": "지난 새 글: \"바다로 보느냐 호수로 보느냐에 따라 적용되는 국제법이 달라 분쟁이 이어졌습니다. 2018년 협약은 이곳에 특별한 법적 지위를 부여했습니다. 크렘린은 수면 대부분을 함께 쓰고 해저와 지하자원은 나눠 갖는다고 설명했습니다.\" — 검수 지적을 고쳐 다시(재료: F1 F3)",
+     "uses": [
+      "F1",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "context",
+     "text": "바다로 보느냐 호수로 보느냐에 따라 적용되는 국제법이 달라 분쟁이 이어졌다",
+     "scope": {
+      "who": "연안 다섯 나라",
+      "limit": "소련 해체 이후"
+     },
+     "certainty": "fact",
+     "causal": "바다냐 호수냐에 따라 적용 국제법이 다르다",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "2018년 협약은 이 수역을 바다라고 부르면서도 특별한 법적 지위를 주었다",
+     "scope": {
+      "who": "2018년 8월 협약",
+      "limit": "러시아 외무차관의 설명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "크렘린 설명으로는 수면 대부분은 함께 쓰고 해저와 지하자원은 나눈다",
+     "scope": {
+      "who": "2018년 협약",
+      "limit": "크렘린의 설명"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://phys.org/news/2018-08-caspian-sea-states-landmark-convention.html",
+     "quote": "a long-lasting dispute on whether the Caspian is a sea or a lake—which means it falls under different international laws"
+    },
+    {
+     "id": "S2",
+     "url": "https://phys.org/news/2018-08-caspian-sea-states-landmark-convention.html",
+     "quote": "While the convention refers to the Caspian as a sea, provisions in the agreement give it \"a special legal status\""
+    },
+    {
+     "id": "S3",
+     "url": "https://phys.org/news/2018-08-caspian-sea-states-landmark-convention.html",
+     "quote": "the convention keeps most of the sea in shared use but divides up the seabed and underground resources"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "카스피",
+     "Caspian"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "이 협약으로 모든 다툼이 끝났다는 말(이란 대통령은 남은 이견이 있다고 함)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6794,
+   "hash": "212b139e5bbca15b",
+   "grade": 2,
+   "path": "인문·사회 > 세계 지리·국가·수도 > 도시 별칭",
+   "original": {
+    "question": "코르코바두산 꼭대기의 거대한 그리스도상과 2016년 하계 올림픽으로 알려진 브라질 도시는 어디일까요?",
+    "answer": "리우데자네이루",
+    "also": [
+     "리우",
+     "리오데자네이루"
+    ],
+    "hint": "브라질리아로 옮기기 전까지 브라질의 수도였습니다.",
+    "explain": "‘경이로운 도시’라는 별칭을 기리는 같은 제목의 행진곡이 1935년 카니발을 위해 만들어졌습니다. 가사에는 정작 도시 이름이 나오지 않습니다."
+   },
+   "answerScope": {
+    "kind": "도시",
+    "mustDistinguish": [
+     "상파울루 — 최대 도시지만 코르코바두산·2016 올림픽이 아님"
+    ],
+    "finalAnswers": [
+     "리우데자네이루",
+     "리우",
+     "리오데자네이루"
+    ]
+   },
+   "purpose": "이 답을 알면 브라질 도시의 별칭이 노래로 어떻게 이어졌는지 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "코르코바두산 그리스도상, 2016 올림픽, 브라질"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "브라질리아 이전 수도"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "되돌림-문장",
+     "text": "행진곡 〈경이로운 도시〉는 … 1960년 시의 공식 행진곡이 됐지만",
+     "why": "‘경이로운 도시’가 이 도시의 별칭이라는 말이 빠져 노래가 정답과 왜 이어지는지, ‘시’가 어느 시인지 드러나지 않는다. 원문에 있던 연결이 사라졌다",
+     "direction": "지난 새 글: \"1934년 청년 축제를 계기로 만든 행진곡 〈경이로운 도시〉는 이듬해 카니발 음악 경연에서 2위를 했습니다. 1960년 시의 공식 행진곡이 됐지만 가사에는 도시 이름이 한 번도 나오지 않습니다.\" — 검수 지적을 고쳐 다시(재료: F1 F3 F4)",
+     "uses": [
+      "F1",
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "작곡가 안드레 필류는 1934년 봄의 여왕을 뽑는 청년 축제 행사를 계기로 이 행진곡을 지었다",
+     "scope": {
+      "who": "'Cidade maravilhosa'(경이로운 도시)",
+      "limit": "1934년"
+     },
+     "certainty": "fact",
+     "causal": "청년 축제 행사가 작곡의 계기",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "이듬해인 1935년 2월 시청의 카니발 음악 경연에 출품돼 2위를 했다",
+     "scope": {
+      "who": "같은 곡",
+      "limit": "1935년 2월 10일 경연"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "가사 전문에는 리우데자네이루라는 도시 이름이 나오지 않는다",
+     "scope": {
+      "who": "이 곡의 가사",
+      "limit": "위키문헌에 실린 전문을 직접 읽고 확인"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "context",
+     "text": "1960년에는 시의 공식 행진곡으로 지정됐다",
+     "scope": {
+      "who": "같은 곡",
+      "limit": "1960년 5월 법 제5호"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ims.com.br/por-dentro-acervo/cidade-maravilhosa-i-andre-filho-e-a-saga-de-uma-marcha-hino/",
+     "quote": "motivado por uma promoção chamada Festa da Mocidade, em que se elegia a Rainha da Primavera, André Fiho compôs"
+    },
+    {
+     "id": "S2",
+     "url": "https://ims.com.br/por-dentro-acervo/cidade-maravilhosa-i-andre-filho-e-a-saga-de-uma-marcha-hino/",
+     "quote": "Aurora defendeu a marcha, que acabou ficando em segundo lugar"
+    },
+    {
+     "id": "S3",
+     "url": "https://pt.wikisource.org/w/index.php?title=Cidade_Maravilhosa&action=raw",
+     "quote": "Cidade maravilhosa,\nCoração do meu Brasil!\n\nBerço do samba e das lindas canções"
+    },
+    {
+     "id": "S4",
+     "url": "https://ims.com.br/por-dentro-acervo/cidade-maravilhosa-i-andre-filho-e-a-saga-de-uma-marcha-hino/",
+     "quote": "tornou-se a “marcha oficial da Cidade do Rio de Janeiro”, através da Lei nº 5, de 5 de maio de 1960"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "리우",
+     "리오",
+     "Rio"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "1935년 카니발을 위해 작곡됐다는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 3275,
+   "hash": "0cae56d209b2048f",
+   "grade": 3,
+   "path": "인문·사회 > 전쟁·군사사 > 냉전 이후",
+   "original": {
+    "question": "정규전과 비정규전·사이버전에 가짜 뉴스나 외교·선거 개입까지 섞어 벌이는 전쟁 방식을 무엇이라고 할까요?",
+    "answer": "하이브리드전",
+    "also": [
+     "하이브리드 전쟁"
+    ],
+    "hint": "2014년 크림반도에 나타난 표식 없는 녹색 군복의 러시아군이 이 방식의 사례로 거론됩니다.",
+    "explain": "러시아 정부는 당시 병사들이 자국군임을 부인했지만, 2014년 4월 17일 푸틴이 러시아군의 존재를 인정했습니다."
+   },
+   "answerScope": {
+    "kind": "전쟁 방식의 이름",
+    "mustDistinguish": [
+     "비정규전 — 여러 방식 가운데 한 요소일 뿐",
+     "냉전 — 직접 무력 충돌 없는 대립, 여러 수단을 섞는 작전 이름이 아님"
+    ],
+    "finalAnswers": [
+     "하이브리드전",
+     "하이브리드 전쟁"
+    ]
+   },
+   "purpose": "이 답을 알면 사이버 공격이나 가짜 뉴스 뉴스를 볼 때 그것이 전쟁의 일부가 될 수 있음을 이해할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "정규전·비정규전·사이버전에 가짜 뉴스·외교·선거 개입을 섞음"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "2014년 크림반도의 표식 없는 러시아군"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "되돌림-문장",
+     "text": "전쟁을 선포하지 않은 평시에도 경제 제재를 가하거나 선전과 기만을 동원해 정보전을 벌입니다.",
+     "why": "누가 벌이는지, 무엇에 관한 말인지 주어가 없다. 이 전쟁 방식에 대한 설명이라는 연결이 없다",
+     "direction": "지난 새 글: \"전쟁을 선포하지 않은 평시에도 경제 제재를 가하거나 선전과 기만을 동원해 정보전을 벌입니다. 사이버전의 경우 누가 공격했는지 밝히기 어렵고 책임 소재도 불분명합니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "전쟁이 선포되지 않은 평시에도 경제 제재, 사이버 공격, 선전과 기만, 가짜 뉴스를 이용한 정보전이 진행된다",
+     "scope": {
+      "who": "이 방식",
+      "limit": "문서의 설명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "사이버전은 특성상 공격의 주체를 밝히기 어렵고 책임 소재도 불분명하다",
+     "scope": {
+      "who": "사이버전(이 방식의 수단)",
+      "limit": "사이버 수단에 관한 말"
+     },
+     "certainty": "fact",
+     "causal": "사이버전 특성상 주체를 밝히기 어려워 민감한 사안의 대안으로 쓰인다",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%98%EC%9D%B4%EB%B8%8C%EB%A6%AC%EB%93%9C_%EC%A0%84%EC%9F%81&action=raw",
+     "quote": "평시에도 경제 제재, 사이버 공격, 선전과 기만, 가짜 뉴스를 동원한 정보전 등이 진행된다"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%98%EC%9D%B4%EB%B8%8C%EB%A6%AC%EB%93%9C_%EC%A0%84%EC%9F%81&action=raw",
+     "quote": "사이버전 특성상 공격의 주체를 명확하게 밝히기 어렵고 책임 소재도 불분명하기 때문에"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "하이브리드"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "모든 수단이 주체를 숨긴다는 일반화"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 5990,
+   "hash": "bcc2e29041a92e18",
+   "grade": 3,
+   "path": "자연과학 > 수학·수 상식 > 도형·기하",
+   "original": {
+    "question": "안과 밖의 구별도 경계도 없는 곡면입니다. 보통의 3차원 공간에서는 제 몸을 뚫고 지나가게 해야 모형을 만들 수 있는 이 곡면은 무엇일까요?",
+    "answer": "클라인 병",
+    "also": [
+     "클라인의 병",
+     "클라인 대롱",
+     "클라인 항아리"
+    ],
+    "hint": "뫼비우스의 띠 두 개를 가장자리끼리 이어 붙여 만들 수 있습니다.",
+    "explain": "1882년 펠릭스 클라인이 처음 설명했습니다. 4차원 공간에서는 스스로를 뚫지 않고도 만들 수 있습니다."
+   },
+   "answerScope": {
+    "kind": "수학의 곡면 이름",
+    "mustDistinguish": [
+     "뫼비우스의 띠 — 경계(가장자리)가 있다",
+     "사영평면 — 뫼비우스 띠 하나에 원판을 붙인 것. 띠 두 개를 이어 만드는 것이 아니다"
+    ],
+    "finalAnswers": [
+     "클라인 병",
+     "클라인의 병",
+     "클라인 대롱",
+     "클라인 항아리"
+    ]
+   },
+   "purpose": "이 답을 알면 안과 밖이 없는 닫힌 곡면이 어떻게 가능한지 설명할 때 4차원과 뫼비우스 띠의 관계를 이해할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "지금 글: 뫼비우스의 띠 두 개를 가장자리끼리 이어 붙여 만들 수 있습니다."
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1882년에 처음 설명됐다는 것과 4차원에서는 스스로를 뚫지 않는다는 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "되돌림-겹침",
+     "text": "뫼비우스의 띠 두 개를 가장자리끼리 이어 붙여 만들 수 있는 곡면입니다.",
+     "why": "이 검수 대상에는 새 힌트가 없다(newIs 에 question 만). 원래 힌트가 남으면 질문 첫 문장과 같은 말이 된다. 질문과 F3 로 쓴 새 힌트를 함께 적용해야 한다",
+     "direction": "지난 새 글: \"뫼비우스의 띠 두 개를 가장자리끼리 이어 붙여 만들 수 있는 곡면입니다. 안과 밖을 구별할 수 없는 이 곡면은 무엇일까요?\" — 검수 지적을 고쳐 다시(재료: F1 F2 F3)",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "이 곡면은 안과 밖의 뚜렷한 구별이 없는 곡면이다",
+     "scope": {
+      "who": "수학의 이 곡면",
+      "limit": "위상수학의 곡면으로서"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "core",
+     "text": "뫼비우스 띠 두 개의 가장자리를 이어 붙여 만들 수 있다",
+     "scope": {
+      "who": "이 곡면",
+      "limit": "스스로를 뚫지 않고 만들려면 4차원 공간이 필요"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "원통의 두 끝을 화살표 방향이 맞게 붙이려면 한쪽 끝을 원통의 옆면으로 통과시켜야 한다",
+     "scope": {
+      "who": "3차원에서 만드는 모형",
+      "limit": "만드는 순서의 한 설명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "hint",
+     "text": "런던 과학박물관에는 입으로 불어 만든 이 곡면의 유리 모형들이 전시돼 있다",
+     "scope": {
+      "who": "런던 과학박물관의 소장 전시",
+      "limit": "위키 문서의 서술 시점"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Klein_bottle&action=raw",
+     "quote": "is an example of a [[Surface (topology)|surface]] with no distinct inside or outside"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Klein_bottle&action=raw",
+     "quote": "by joining the edges of two Möbius strips"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Klein_bottle&action=raw",
+     "quote": "one would pass one end through the side of the cylinder"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Klein_bottle&action=raw",
+     "quote": "has a collection of hand-blown glass Klein bottles on display"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "클라인",
+     "Klein",
+     "병",
+     "항아리",
+     "대롱"
+    ],
+    "paraphrase": [
+     "주둥이 달린 그릇"
+    ],
+    "claims": [
+     "물을 담을 수 없다",
+     "사영평면과 같다"
+    ]
+   },
+   "short": [
+    "입력의 locked 는 hint·explain 인데 rewrite 의 까닭은 \"힌트는 다른 단서로 바꾼다\"고 정함 — 힌트를 고칠 칸으로 넘김(부른 쪽 확인 필요)",
+    "힌트의 다른 길이 약함: 모양·전시 말고는 병(그릇)을 떠올리게 하는 직접 단서를 못 찾음"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 1865,
+   "hash": "b5d5e187a855e6cc",
+   "grade": 3,
+   "path": "인문·사회 > 정치·법 상식 > 정치 체제·기구",
+   "original": {
+    "question": "의회의 신임을 바탕으로 정부가 성립하며, 다수 의석을 차지한 세력이 정부를 구성하는 형태는 무엇일까요?",
+    "answer": "의원내각제",
+    "also": [
+     "내각책임제",
+     "내각제",
+     "의회내각제"
+    ],
+    "hint": "의회에서 나온 총리가 정부를 이끌고, 군주나 대통령은 실권 없는 국가원수로 남습니다.",
+    "explain": "영국의 조지 1세는 영어를 유창하게 하지 못해 각의를 주재하지 않았고, 로버트 월폴이 1721~1742년 각의를 주재했습니다."
+   },
+   "answerScope": {
+    "kind": "정부 형태",
+    "mustDistinguish": [
+     "대통령제 — 정부 수반을 의회와 따로 뽑는다",
+     "이원집정부제 — 대통령과 총리가 실권을 나눈다"
+    ],
+    "finalAnswers": [
+     "의원내각제",
+     "내각책임제",
+     "내각제",
+     "의회내각제",
+     "책임내각제",
+     "의회 중심제"
+    ]
+   },
+   "purpose": "이 답을 알면 총리가 의회의 신임을 잃으면 물러나는 까닭과 그 관행이 자란 과정을 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "의회의 신임으로 정부가 성립하고 다수 세력이 정부를 구성한다"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "의회에서 나온 총리가 정부를 이끌고 군주나 대통령은 실권 없는 국가원수"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "되돌림-문장",
+     "text": "1742년 영국의 로버트 월폴은 … 그는 사임하기로 했습니다.",
+     "why": "월폴이 누구이고 어느 자리에서 물러나는지 없다. 처음 보는 사람은 이 일화를 내각이 물러나는 원리와 잇지 못한다",
+     "direction": "지난 새 글: \"의원내각제에서는 의회가 불신임 표결로 내각을 물러나게 할 수 있습니다. 1742년 영국의 로버트 월폴은 한 보궐선거의 효력을 가리는 하원 표결에 신임을 걸었습니다. 표결에서 지자 그는 사임하기로 했습니다.\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "context",
+     "text": "월폴이 1721년 제1재무경에 오른 때가 흔히 그가 사실상 총리를 맡기 시작한 때로 꼽힌다",
+     "scope": {
+      "who": "영국의 로버트 월폴",
+      "limit": "사실상(de facto)의 총리 — 본인은 총리라는 호칭을 부정했고 당시 정식 직함이 아니었다"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "1742년 월폴은 하원 표결에서 지자 정부에서 물러나기로 했다",
+     "scope": {
+      "who": "월폴",
+      "limit": "한 보궐선거 판정 표결을 신임 문제로 다루기로 합의한 경우"
+     },
+     "certainty": "fact",
+     "causal": "표결에서 졌기 때문에 사임에 동의했다",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "significance",
+     "text": "이 제도에서 의회는 내각불신임권으로 국정 책임을 물어 내각을 물러나게 할 수 있다",
+     "scope": {
+      "who": "의원내각제 일반",
+      "limit": "나라마다 절차가 다르다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Robert_Walpole&action=raw",
+     "quote": "Walpole's ''de facto'' tenure as \"prime minister\" is often dated to his appointment as First Lord of the Treasury in 1721"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Robert_Walpole&action=raw",
+     "quote": "In 1742 when the House of Commons was prepared to determine the validity of a by-election in [[Chippenham (UK Parliament constituency)|Chippenham]], Walpole and others agreed to treat the issue as a [[motion of no confidence]]. As Walpole was defeated on the vote, he agreed to resign from the Government."
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%98%EC%9B%90%EB%82%B4%EA%B0%81%EC%A0%9C&action=raw",
+     "quote": "의회는 내각불신임권을 행사함으로써 국정에 대한 책임을 물어 내각을 해산할 수 있다"
+    }
+   ],
+   "forbidden": {
+    "words": [],
+    "paraphrase": [],
+    "claims": [
+     "조지 1세가 영어를 못해서 각의에 나가지 않았다(단정)",
+     "월폴이 정식 직함으로 총리였다",
+     "1742년이 역사상 첫 불신임 의결이다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 5677,
+   "hash": "1649743e463bbb5f",
+   "grade": 2,
+   "path": "자연과학 > 천문·우주 > 태양계",
+   "original": {
+    "question": "거의 물 얼음 알갱이로 된 고리가 둘러싸고 있으며, 태양에서 여섯 번째 궤도를 도는 행성은 무엇일까요?",
+    "answer": "토성",
+    "also": [],
+    "hint": "태양을 도는 행성 중에서는 목성 다음으로 큽니다.",
+    "explain": "갈릴레이는 처음 보았을 때 양옆에 무엇이 붙어 있는지 알지 못했습니다. 1612년 고리가 시야에서 사라지자 행성이 제 자식을 삼켰느냐고 농담했습니다."
+   },
+   "answerScope": {
+    "kind": "행성 이름",
+    "mustDistinguish": [
+     "목성 — 가장 크고 다섯째 궤도",
+     "천왕성 — 일곱째 궤도, 고리가 희미하다"
+    ],
+    "finalAnswers": [
+     "토성",
+     "오황"
+    ]
+   },
+   "purpose": "이 답을 알면 고리가 때때로 안 보이는 까닭을 설명할 때 보는 방향의 문제를 이해할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "거의 물 얼음 알갱이 고리를 두른 여섯째 행성"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "목성 다음으로 큰 행성"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "되돌림-문장",
+     "text": "갈릴레이는 토성이 제 자식들을 삼킨 건지 의아해했습니다.",
+     "why": "‘제 자식들’이 가리키는 앞말이 없고 신화의 사투르누스에 빗댄 말이라는 풀이가 빠져 뜻이 통하지 않는다",
+     "direction": "지난 새 글: \"1610년 갈릴레이는 망원경으로 토성의 고리를 처음 봤지만 그 정체까지는 알아보지 못했습니다. 1612년에는 지구가 고리와 같은 평면을 지나면서 고리가 아예 보이지 않았습니다. 갈릴레이는 토성이 제 자식들을 삼킨 건지 의아해했습니다.\" — 검수 지적을 고쳐 다시(재료: F3 F2)",
+     "uses": [
+      "F3",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "context",
+     "text": "갈릴레이는 1610년 고리를 처음 보았으나 정체를 알아낼 만큼 잘 보지 못했다",
+     "scope": {
+      "who": "갈릴레이의 망원경 관측",
+      "limit": "1610년"
+     },
+     "certainty": "fact",
+     "causal": "충분히 잘 보이지 않아서",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "1612년 지구가 고리의 면을 지나며 고리가 안 보이게 됐다",
+     "scope": {
+      "who": "지구에서 본 고리",
+      "limit": "1612년 — 주기적으로 일어나는 일이나 이 문장은 그 해만"
+     },
+     "certainty": "fact",
+     "causal": "지구가 고리 면을 지나서",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "당혹한 갈릴레이는 \"토성이 제 자식들을 삼켰는가\"라고 생각에 잠겨 물었다 — 신화의 사투르누스에 빗댄 말",
+     "scope": {
+      "who": "갈릴레이",
+      "limit": "농담이 아니라 당혹해하며 한 물음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "1655년 하위헌스가 처음으로 이를 둘러싼 원반이라고 설명했다",
+     "scope": {
+      "who": "크리스티안 하위헌스",
+      "limit": "영문 위키가 1655년으로 적음(발표 연도는 다를 수 있음)"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Rings_of_Saturn&action=raw",
+     "quote": "though he could not see them well enough to discern their true nature"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Rings_of_Saturn&action=raw",
+     "quote": "In 1612 the Earth passed through the plane of the rings and they became invisible."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Rings_of_Saturn&action=raw",
+     "quote": "He mused, \"Has Saturn swallowed his children?\""
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Rings_of_Saturn&action=raw",
+     "quote": "the first person to describe them as a disk surrounding Saturn"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "토성",
+     "오황",
+     "Saturn"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "갈릴레이가 농담했다",
+     "갈릴레이가 그것이 고리인 줄 알았다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12248,
+   "hash": "8becf94cedb50e8a",
+   "grade": 3,
+   "path": "자연과학 > 식물 > 식물 이름의 유래",
+   "original": {
+    "question": "수레바퀴에 깔리고도 다시 일어난다고 하여 옛 별명이 붙은 길가의 풀은 무엇일까요?",
+    "answer": "질경이",
+    "also": [
+     "차전초",
+     "길짱구"
+    ],
+    "hint": "익은 열매가 갈라지면 씨가 여섯에서 여덟 개씩 밖으로 튀어나갑니다.",
+    "explain": "질경이의 씨를 말린 것은 차전자라고 부르며, 소변이 잘 나오게 하는 작용이 있습니다."
+   },
+   "answerScope": {
+    "kind": "길가의 풀 이름",
+    "mustDistinguish": [
+     "민들레 — 씨가 바람에 날린다",
+     "강아지풀 — 꼬리 모양 이삭"
+    ],
+    "finalAnswers": [
+     "질경이",
+     "차전초",
+     "길짱구",
+     "차과로초"
+    ]
+   },
+   "purpose": "이 답을 알면 밟히는 길가에서 풀이 살아남고 씨를 퍼뜨리는 방식을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "수레바퀴에 깔려도 다시 일어나 옛 별명이 붙은 길가의 풀"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "말린 씨를 차전자라 하며 소변이 잘 나오게 한다"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-재료밖",
+     "text": "일본 아이들은 … 겨룹니다.",
+     "why": "재료는 일본 아이들에게 이런 놀이가 있다는 것까지다. 일본 아이들 전체가 늘 그렇게 한다는 말이 됐다(‘놀이가 있다’ 꼴이어야 한다)",
+     "direction": "지난 새 글: \"일본 아이들은 이 풀의 꽃줄기를 반으로 접어 서로 걸고 당기며 어느 쪽이 먼저 끊어지는지 겨룹니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+     "uses": [
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "씨는 비 따위에 젖으면 젤리 같은 점액을 내어 끈적해지고, 동물 등에 붙어 멀리 옮겨 간다",
+     "scope": {
+      "who": "Plantago asiatica(질경이)",
+      "limit": "일본어 위키의 서술"
+     },
+     "certainty": "fact",
+     "causal": "젖으면 점액을 내어 달라붙는다",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "아이들이 꽃줄기를 뿌리께에서 뽑아 반으로 접고 서로 걸어 당겨 누구 것이 안 끊어지나 겨루는 놀이가 있다",
+     "scope": {
+      "who": "Plantago asiatica",
+      "limit": "일본 아이들의 놀이로 확인 — 한국 놀이라고 하지 않는다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "길가에서 흔히 자라며 사람이나 차가 다니는 곳에서도 살아남는다",
+     "scope": {
+      "who": "질경이",
+      "limit": "잡초"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ja.wikipedia.org/w/index.php?title=%E3%82%AA%E3%82%AA%E3%83%90%E3%82%B3&action=raw",
+     "quote": "雨などに濡れるとゼリー状の粘液を出してべたつき、動物など他のものに付いて遠くに運ばれて分布を広げていく"
+    },
+    {
+     "id": "S2",
+     "url": "https://ja.wikipedia.org/w/index.php?title=%E3%82%AA%E3%82%AA%E3%83%90%E3%82%B3&action=raw",
+     "quote": "花柄を根本から取り、2つ折りにして、2人が互いに引っかけあって引っ張り合い"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A7%88%EA%B2%BD%EC%9D%B4&action=raw",
+     "quote": "양지바른 길가나 들에서 흔히 자라며"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "질경이",
+     "차전",
+     "길짱구",
+     "차과로"
+    ],
+    "paraphrase": [
+     "수레 앞 풀",
+     "질긴 풀"
+    ],
+    "claims": [
+     "씨가 6~8개다",
+     "한국 아이들의 전통 놀이다"
+    ]
+   },
+   "short": [
+    "밟고 다닌 신발에 붙는다는 말은 문서가 \"동물 등 다른 것\"이라고만 함 — 신발이라 하지 않기",
+    "한국어 문서에서 놀이·끈적임을 직접 확인 못 함(일본어 위키)"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 7798,
+   "hash": "c2b59becba87b3a1",
+   "grade": 3,
+   "path": "한국 > 한국 대중음악 > 아이돌·K팝",
+   "original": {
+    "question": "😍😍😍💞 — 이모지가 나타내는 노래 제목은?",
+    "answer": "너무너무너무",
+    "also": [],
+    "hint": "아이오아이 2016년 프로젝트 그룹 곡",
+    "explain": "이모지: 반한 눈 · 반한 눈 · 반한 눈 · 두근대는 마음"
+   },
+   "answerScope": {
+    "kind": "노래 제목(아이오아이의 곡)",
+    "mustDistinguish": [
+     "드림 걸스·Crush·Whatta Man·잠깐만 등 아이오아이의 다른 곡 — 박진영이 만든 두 번째 미니음반 타이틀곡"
+    ],
+    "finalAnswers": [
+     "너무너무너무"
+    ]
+   },
+   "purpose": "이 답을 알면 오디션 프로그램에서 나온 걸그룹의 대표곡을 이해하고 이야기할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "지금 글: 아이오아이 2016년 프로젝트 그룹 곡"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "이모지 네 개의 풀이(반한 눈 셋과 두근대는 마음)"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "되돌림-겹침",
+     "text": "《프로듀스 101》에서 뽑힌 11명이 결성한 아이오아이의 노래입니다",
+     "why": "남게 되는 힌트 '아이오아이 2016년 프로젝트 그룹 곡'이 질문에 통째로 들어가 힌트가 비게 된다. 질문은 그룹 이름을 말하지 않고 오디션에서 뽑힌 11인 걸그룹으로만 좁혀야 한다",
+     "direction": "지난 새 글: \"😍😍😍💞 — 《프로듀스 101》에서 뽑힌 11명이 결성한 아이오아이의 노래입니다. 이모지가 가리키는 이 그룹의 두 번째 미니 음반 타이틀곡은 무엇일까요?\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "context",
+     "text": "아이오아이는 엠넷 PRODUCE 101 에서 상위 11명을 뽑아 결성한 프로젝트 걸 그룹이다",
+     "scope": {
+      "who": "아이오아이",
+      "limit": "2016년 결성"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "이 노래는 박진영이 작사·작곡·편곡을 맡았다",
+     "scope": {
+      "who": "이 곡",
+      "limit": "이 곡"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "두 번째 미니음반 miss me? 의 타이틀 곡이다",
+     "scope": {
+      "who": "이 곡",
+      "limit": "2016년 10월 발매 음반"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%84%EC%9D%B4%EC%98%A4%EC%95%84%EC%9D%B4&action=raw",
+     "quote": "[[PRODUCE 101]]에서 상위 11명을 뽑아 결성되었으며"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%84%88%EB%AC%B4%EB%84%88%EB%AC%B4%EB%84%88%EB%AC%B4&action=raw",
+     "quote": "[[박진영]]이 작사 · 작곡 · 편곡을 맡았다"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%84%88%EB%AC%B4%EB%84%88%EB%AC%B4%EB%84%88%EB%AC%B4&action=raw",
+     "quote": "두 번째 미니음반 《[[miss me?]]》의 타이틀 곡으로 수록되어 있다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "너무",
+     "Very Very Very"
+    ],
+    "paraphrase": [
+     "네 번 되풀이",
+     "세 번 반복"
+    ],
+    "claims": [
+     "후렴·안무 묘사(확인 안 함)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12592,
+   "hash": "461ff35a2d1592ee",
+   "grade": 3,
+   "path": "자연과학 > 화학·원소 > 실생활 화학",
+   "original": {
+    "question": "한 액체 안에 다른 액체가 미세한 방울로 흩어져 우유처럼 섞여 있는 혼합물은 무엇일까요?",
+    "answer": "유화액",
+    "also": [
+     "에멀션",
+     "에멀젼",
+     "유탁액",
+     "에멀전"
+    ],
+    "hint": "세제는 물과 기름이 맞닿는 곳에서 작용합니다.",
+    "explain": "유화액이라는 이름에는 ‘우유처럼 된다’는 뜻이 담겨 있습니다. 영어 이름 emulsion도 ‘젖을 짜다’라는 뜻의 라틴어에서 왔습니다."
+   },
+   "answerScope": {
+    "kind": "서로 섞이지 않는 액체가 방울로 흩어진 혼합물의 이름",
+    "mustDistinguish": [
+     "계면활성제·유화제 — 혼합물이 아니라 섞이게 돕는 물질",
+     "현탁액 — 고체 알갱이가 흩어진 것"
+    ],
+    "finalAnswers": [
+     "유화액",
+     "에멀션",
+     "에멀젼",
+     "유탁액",
+     "에멀전",
+     "유제"
+    ]
+   },
+   "purpose": "마요네즈나 로션 같은 것이 어떤 상태의 혼합물인지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "액체 속에 다른 액체가 미세한 방울로 흩어져 우유처럼 섞인 모습"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "이름에 담긴 \"우유처럼 된다\"와 라틴어 \"젖을 짜다\" 어원"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-겹침",
+     "text": "달걀노른자의 레시틴이 기름방울을 물속에 흩어진 상태로 유지해 줍니다",
+     "why": "질문의 '액체가 미세한 방울로 흩어져'를 다시 말한다. 재료의 '레시틴 등'에서 '등'도 빠졌다. 보기 문장은 살리고 뒤 문장은 다른 장면으로",
+     "direction": "지난 새 글: \"마요네즈와 홀랜다이즈 소스가 그 예입니다. 두 소스에서는 달걀노른자의 레시틴이 기름방울을 물속에 흩어진 상태로 유지해 줍니다.\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "마요네즈와 홀랜다이즈 소스는 달걀노른자의 레시틴 등으로 안정시킨 이런 혼합물이다",
+     "scope": {
+      "who": "마요네즈·홀랜다이즈 소스",
+      "limit": "물속에 기름 방울이 흩어진 형태"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "비네그레트 드레싱은 기름과 식초가 빨리 갈라지므로 거의 계속 흔들어야 유지된다",
+     "scope": {
+      "who": "비네그레트",
+      "limit": "불안정한 종류의 예"
+     },
+     "certainty": "fact",
+     "causal": "문서: 불안정해서 빨리 분리된다",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "약학에서는 여러 유화제를 써서 크림과 로션 같은 것을 만든다",
+     "scope": {
+      "who": "의약용 크림·로션",
+      "limit": "약 제형"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Emulsion&action=raw",
+     "quote": "these are oil-in-water emulsions stabilized with egg yolk"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Emulsion&action=raw",
+     "quote": "will quickly separate unless shaken almost continuously"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Emulsion&action=raw",
+     "quote": "to prepare emulsions such as"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "유화",
+     "에멀",
+     "emulsion",
+     "유탁",
+     "유제"
+    ],
+    "paraphrase": [
+     "우유처럼"
+    ],
+    "claims": [
+     "모든 로션이 이 혼합물이라는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 10086,
+   "hash": "1e50c14082879896",
+   "grade": 3,
+   "path": "한국 > 한국사 > 개항기·일제강점기",
+   "original": {
+    "question": "1923년 백정들이 신분에 따른 차별에서 벗어나려고 일으킨 사회 운동은 무엇일까요?",
+    "answer": "형평운동",
+    "also": [
+     "형평사",
+     "조선형평사",
+     "형평사 운동"
+    ],
+    "hint": "백정 신분은 갑오개혁 때 법으로 폐지됐지만 차별은 남아 있었습니다.",
+    "explain": "형평운동에는 백정의 자녀가 학교 입학을 거절당한 일이 계기가 됐습니다. 1923년 경남 진주에서 백정들이 신분 차별에서 벗어나기 위해 형평사를 세웠습니다."
+   },
+   "answerScope": {
+    "kind": "일제강점기 백정의 신분 해방 운동 이름",
+    "mustDistinguish": [
+     "소작쟁의·원산 총파업 — 농민·노동자 운동",
+     "수평사 운동 — 일본의 운동"
+    ],
+    "finalAnswers": [
+     "형평운동",
+     "형평사 운동"
+    ]
+   },
+   "purpose": "갑오개혁 뒤에도 남은 신분 차별에 맞선 운동을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "1923년 백정이 신분 차별에서 벗어나려 일으킨 사회 운동"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "자녀의 학교 입학 거절이 계기였고 진주에서 형평사를 세웠다는 점"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-답샘",
+     "text": "일본의 수평 운동",
+     "why": "'수평 운동'에 답 '형평운동'의 '평·운동'이 그대로 들어 있어 첫 글자만 바꾸면 답이 된다. 운동 이름을 부르지 말고 다른 단서로",
+     "direction": "지난 새 글: \"일본의 수평 운동에 영향을 받았습니다. 백정 출신과 양반 출신이 함께 힘을 모았습니다.\" — 검수 지적을 고쳐 다시(재료: F3 F1)",
+     "uses": [
+      "F3",
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이 운동 이름의 첫 한자 衡 은 저울대를 뜻한다",
+     "scope": {
+      "who": "운동 이름의 한자",
+      "limit": "한자 풀이"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "일본에서 전개된 수평 운동의 영향을 받았다",
+     "scope": {
+      "who": "이 운동",
+      "limit": "1923년 조직 결성 때"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "백정 출신과 양반 출신이 합심해 조직을 만들었다",
+     "scope": {
+      "who": "결성 주도 인물",
+      "limit": "1923년 진주"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://encykorea.aks.ac.kr/Article/E0063568",
+     "quote": "저울대 [형]"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%98%95%ED%8F%89%EC%82%AC_%EC%9A%B4%EB%8F%99&action=raw",
+     "quote": "[[일본 제국|일본]]에서 전개된 수평운동의 영향을 받아"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%98%95%ED%8F%89%EC%82%AC_%EC%9A%B4%EB%8F%99&action=raw",
+     "quote": "등 양반 출신이 합심하여 조직을 결성했다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "형평",
+     "衡平",
+     "평등",
+     "균형"
+    ],
+    "paraphrase": [
+     "저울처럼 평평",
+     "기울지 않"
+    ],
+    "claims": [
+     "백정이 저울로 고기를 달아서 붙인 이름이라는 설명(확인 안 함)"
+    ]
+   },
+   "short": [
+    "hint: 저울 뜻은 사전식 한자 풀이뿐 — 왜 그 이름을 골랐는지 적은 문서는 못 찾음"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 5853,
+   "hash": "2a02e4d2173d2823",
+   "grade": 3,
+   "path": "한국 > 한국 음식 > 향토 음식",
+   "original": {
+    "question": "간장 대신 소금과 참기름 등으로 양념하고, 갈빗대가 10~13cm로 큰 경기도의 갈비 요리는 무엇일까요?",
+    "answer": "수원갈비",
+    "also": [
+     "수원왕갈비"
+    ],
+    "hint": "정조가 쌓은 화성이 있는 고장의 음식입니다.",
+    "explain": "화춘옥은 1945년 12월 영동시장 싸전거리에서 문을 열었습니다. 처음에는 해장국에 갈비를 넣어 주다가 1956년부터 양념 갈비를 숯불에 구워 팔았습니다."
+   },
+   "answerScope": {
+    "kind": "수원의 갈비 요리",
+    "mustDistinguish": [
+     "이동갈비 — 포천",
+     "떡갈비 — 다진 고기"
+    ],
+    "finalAnswers": [
+     "수원갈비",
+     "수원왕갈비"
+    ]
+   },
+   "purpose": "수원갈비가 어느 가게에서 어떻게 이름을 얻었는지 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "소금·참기름 양념과 10~13cm 큰 갈빗대의 경기 갈비"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "정조가 쌓은 화성의 고장"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "되돌림-말투",
+     "text": "한국민족문화대백과사전에 따르면 … 팔았다고 합니다",
+     "why": "해설에 출처 이름을 앞세운 전달 틀이 끼어 이야기가 끊기고, 묶음 안에서 같은 틀이 되풀이된다. 출처 이름을 빼고 '~팔았다고 합니다'만으로",
+     "direction": "지난 새 글: \"수원갈비는 1945년 영동시장 싸전거리에 문을 연 화춘옥에서 시작됐습니다. 한국민족문화대백과사전에 따르면 처음엔 해장국에 갈비를 넣어 주던 이 집이 1956년부터 양념 갈비를 숯불에 구워 팔았다고 합니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+     "uses": [
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "수원갈비는 1945년 12월 영동시장 싸전거리에서 시작한 화춘옥에서 시작되었다",
+     "scope": {
+      "who": "화춘옥",
+      "limit": "창업주 이귀성"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "처음에는 해장국에 갈비를 넣어 주어 인기를 끌었고, 1956년부터 양념 갈비를 숯불에 구워 팔기 시작했다고 한다",
+     "scope": {
+      "who": "화춘옥",
+      "limit": "1956년 이후, 회고·전언"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "significance",
+     "text": "화춘옥은 1979년 폐업했지만 수원갈비를 배운 조리사들이 1980년대 동수원 갈빗집으로 가면서 대중화됐다",
+     "scope": {
+      "who": "화춘옥 출신 조리법을 배운 조리사",
+      "limit": "1980년대 동수원"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://encykorea.aks.ac.kr/Article/E0079967",
+     "quote": "1945년 12월 경기도 수원 영동시장 싸전거리에서 시작한 화춘옥에서 시작되었다"
+    },
+    {
+     "id": "S2",
+     "url": "https://encykorea.aks.ac.kr/Article/E0079967",
+     "quote": "1956년부터 갈비구이를 팔기 시작했다고 한다"
+    },
+    {
+     "id": "S3",
+     "url": "https://encykorea.aks.ac.kr/Article/E0079967",
+     "quote": "수원갈비 대중화가 이루어졌다"
+    }
+   ],
+   "forbidden": {
+    "words": [],
+    "paraphrase": [],
+    "claims": [
+     "1940년 미전옥 기원설을 사실처럼 말하기"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 10252,
+   "hash": "2a8dec1ad897e8d1",
+   "grade": 3,
+   "path": "한국 > 한국 음식 > 향토 음식",
+   "original": {
+    "question": "대구에서 사골과 양지로 낸 국물에 대파와 무, 선지를 넣어 끓입니다. 밥을 국에 말지 않고 다른 그릇에 담아 내는 이 음식은 무엇일까요?",
+    "answer": "따로국밥",
+    "also": [
+     "대구 따로국밥"
+    ],
+    "hint": "밥을 말아 먹는 걸 상스럽게 여긴 일부 피란민의 주문에서 비롯됐다는 이야기가 있습니다.",
+    "explain": "대구시는 따로국밥을 뭉티기와 납작만두 등과 함께 대구를 대표하는 열 가지 음식으로 꼽습니다."
+   },
+   "answerScope": {
+    "kind": "밥을 국에 말지 않고 내는 대구식 국밥",
+    "mustDistinguish": [
+     "선지국밥·해장국 — 말아 내기도 한다",
+     "대구 육개장 — 선지를 넣지 않은 것"
+    ],
+    "finalAnswers": [
+     "따로국밥",
+     "대구 따로국밥"
+    ]
+   },
+   "purpose": "대구 음식이 밥과 국을 따로 내게 된 사연을 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "새 글(검수 통과)로 잠금: 대구에서 사골과 양지로 낸 국물에 대파와 무, 선지를 넣어 끓입니다. 밥을 국에 말지 않고 다른 그릇에 담아 내는 이 음식은 무엇일까요?"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "새 글(검수 통과)로 잠금: 밥을 말아 먹는 걸 상스럽게 여긴 일부 피란민의 주문에서 비롯됐다는 이야기가 있습니다."
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "되돌림-말투",
+     "text": "매일신문에 따르면 … 등장했다고 합니다",
+     "why": "신문 이름을 앞세운 전달 틀이다(묶음 안에서 되풀이). 신문 이름은 빼고 전하는 말투만",
+     "direction": "지난 새 글: \"매일신문에 따르면 따로국밥은 6·25 전쟁 때 전국에서 피란민이 대구로 몰려들 무렵 등장했다고 합니다. 2006년에는 대구시가 선정한 ‘대구 10미’에 올랐습니다.\" — 검수 지적을 고쳐 다시(재료: F5)",
+     "uses": [
+      "F5"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "되돌림-겹침",
+     "text": "전국에서 피란민이 대구로 몰려들 무렵",
+     "why": "새 힌트의 '피란민' 이야기와 겹친다. 전쟁 때 생겼다는 말은 짧게 두고 피란민 설명은 되풀이하지 않는다",
+     "direction": "지난 새 글: \"매일신문에 따르면 따로국밥은 6·25 전쟁 때 전국에서 피란민이 대구로 몰려들 무렵 등장했다고 합니다. 2006년에는 대구시가 선정한 ‘대구 10미’에 올랐습니다.\" — 검수 지적을 고쳐 다시(재료: F5 F6)",
+     "uses": [
+      "F5",
+      "F6"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "밥을 국에 말지 않고 국과 밥을 서로 다른 그릇에 담아내는 국밥이다",
+     "scope": {
+      "who": "이 음식",
+      "limit": "정의"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "core",
+     "text": "대구 것은 사골·양지머리 육수에 대파와 무를 넣고 선지를 함께 넣어 끓인다",
+     "scope": {
+      "who": "대구의 이 음식",
+      "limit": "대구식"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "예전에는 국밥을 주문하면 당연히 국물에 밥을 말아서 내왔다",
+     "scope": {
+      "who": "옛 국밥",
+      "limit": "기사 설명"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "hint",
+     "text": "명문가 사람들이 밥을 말아 먹기를 상스럽게 여겨 밥과 국을 나눠 달라고 주문한 데서 유래했다는 이야기가 있다",
+     "scope": {
+      "who": "6·25 때 대구 피란민 가운데 일부",
+      "limit": "널리 도는 유래 이야기"
+     },
+     "certainty": "legend",
+     "causal": "문서: 말아 먹기를 상스럽게 느껴서라는 이야기",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "6·25 전쟁 때 대구에는 전국에서 피란민이 몰려들었고 그때 이 음식이 등장했다고 한다",
+     "scope": {
+      "who": "대구",
+      "limit": "1950년 무렵, 기사 설명"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S5"
+    },
+    {
+     "id": "F6",
+     "role": "significance",
+     "text": "이 음식은 대구 10미에 이름이 올랐다",
+     "scope": {
+      "who": "대구시 선정",
+      "limit": "2006년 선정"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S6"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%94%B0%EB%A1%9C%EA%B5%AD%EB%B0%A5&action=raw",
+     "quote": "[[국 (한국 음식)|국]]에 말지 않고 국과 밥을 서로 다른 그릇에 담아내는"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%94%B0%EB%A1%9C%EA%B5%AD%EB%B0%A5&action=raw",
+     "quote": "[[선지]]를 함께 넣고"
+    },
+    {
+     "id": "S3",
+     "url": "https://www.imaeil.com/page/view/2013112814312883937",
+     "quote": "예전에 국밥을 주문하면 당연히 국물에 밥을 말아서 내왔다"
+    },
+    {
+     "id": "S4",
+     "url": "https://www.imaeil.com/page/view/2013112814312883937",
+     "quote": "그래서 밥 따로, 국 따로 달라고 주문해서 먹은 것이 따로국밥의 유래가 됐다는 것"
+    },
+    {
+     "id": "S5",
+     "url": "https://www.imaeil.com/page/view/2013112814312883937",
+     "quote": "당시 대구에는 전국에서 피란민이 몰려들었다"
+    },
+    {
+     "id": "S6",
+     "url": "https://www.imaeil.com/page/view/2019071009432984586",
+     "quote": "애초 '따로국밥'이라는 이름으로 대구 10미에 선정됐지만"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "따로"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "양반 주문설을 확정 사실로 말하기",
+     "국일식당이 1946년 처음 만들었다(전쟁 기원설과 시기가 어긋남)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9657,
+   "hash": "faa6f327b4fd294f",
+   "grade": 2,
+   "path": "한국 > 한국사 > 개항기·일제강점기",
+   "original": {
+    "question": "흥선대원군이 경복궁 중건에 필요한 돈을 마련하던 때 상평통보의 100배로 값을 매겨 발행한 동전은 무엇일까요?",
+    "answer": "당백전",
+    "also": [],
+    "hint": "이 동전은 1년도 채 되기 전에 주조가 중단됐습니다.",
+    "explain": "당백전의 실제 가치는 상평통보의 5~6배에 그쳤습니다. 상인들이 당백전 쓰기를 꺼려 한때 물물교환까지 나타났고, 돈의 가치가 떨어지면서 물가가 치솟았습니다."
+   },
+   "answerScope": {
+    "kind": "흥선대원군 때 발행한 고액 동전",
+    "mustDistinguish": [
+     "당오전 — 1883년 발행, 5배",
+     "원납전 — 화폐가 아니라 기부금",
+     "상평통보 — 기본 엽전"
+    ],
+    "finalAnswers": [
+     "당백전",
+     "당백",
+     "호대당백전"
+    ]
+   },
+   "purpose": "화폐를 마구 찍으면 물가가 어떻게 되는지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "흥선대원군이 경복궁 중건 비용을 위해 상평통보의 100배 값으로 낸 동전"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "새 글(검수 통과)로 잠금: 당백전의 실제 가치는 상평통보의 5~6배에 그쳤습니다. 상인들이 당백전 쓰기를 꺼려 한때 물물교환까지 나타났고, 돈의 가치가 떨어지면서 물가가 치솟았습니다."
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-말투",
+     "text": "경향신문은 … 말이라고 소개합니다",
+     "why": "힌트가 신문 소개문이 됐다. 신문 이름을 빼고 '땡전이 이 동전에서 나온 말이라고 합니다' 꼴로",
+     "direction": "지난 새 글: \"경향신문은 ‘땡전 한 푼 없다’의 ‘땡전’이 이 동전에서 나온 말이라고 소개합니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "\"땡전 한 푼 없다\"의 땡전이 이 돈에서 유래된 말이라고 한다",
+     "scope": {
+      "who": "우리말 관용 표현",
+      "limit": "신문 설명, 어원 설명의 하나"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "법정 가치는 상평통보의 100배였지만 실제 가치는 5~6배에 그쳤다",
+     "scope": {
+      "who": "이 동전",
+      "limit": "발행 당시"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "상인들이 이 돈 쓰기를 꺼려 일시적으로 물물교환 형세가 나타났고 화폐 가치가 떨어져 물가가 폭등했다",
+     "scope": {
+      "who": "시중",
+      "limit": "1866~1867년"
+     },
+     "certainty": "fact",
+     "causal": "문서: 화폐가치의 하락에 따라 물가는 폭등",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://www.khan.co.kr/article/201011052155525",
+     "quote": "‘땡전’은 바로 당백전에서 유래된 말이다"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8B%B9%EB%B0%B1%EC%A0%84&action=raw",
+     "quote": "실제 가치는 5~6배에 불과하였다"
+    },
+    {
+     "id": "S3",
+     "url": "https://encykorea.aks.ac.kr/Article/E0013889",
+     "quote": "상인들이 당백전의 사용을 꺼려 일시적으로 물물교환의 형세가 나타났고"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "당백",
+     "당전",
+     "호대"
+    ],
+    "paraphrase": [
+     "백 배짜리"
+    ],
+    "claims": [
+     "쌀값이 2년 뒤 여섯 배"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 7636,
+   "hash": "a04d67d6076312ce",
+   "grade": 2,
+   "path": "한국 > 한국사 > 조선 전기",
+   "original": {
+    "question": "⏳💧🌧️⚙️ — 이모지가 나타내는 인물은?",
+    "answer": "장영실",
+    "also": [
+     "장영실 선생"
+    ],
+    "hint": "조선 세종 때 물시계를 만든 과학자",
+    "explain": "이모지: 시간 · 물 · 비(측우기) · 기계 장치"
+   },
+   "answerScope": {
+    "kind": "이모지가 가리키는 인물",
+    "mustDistinguish": [
+     "세종대왕·문종 — 임금",
+     "이천·김조 — 함께 일한 기술자"
+    ],
+    "finalAnswers": [
+     "장영실",
+     "장영실 선생"
+    ]
+   },
+   "purpose": "조선의 시간·비 재는 기구와 그 기술자를 알 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "⏳💧🌧️⚙️ 이모지"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "조선 세종 때 물시계를 만든 과학자"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "되돌림-문장",
+     "text": "흔히 장영실이 만들었다고 알려졌지만",
+     "why": "주어 '측우기는'이 빠져 무엇을 만들었다는지 흐리다",
+     "direction": "지난 새 글: \"장영실이 1434년에 만든 자격루는 스스로 시각을 알리는 물시계입니다. 비 그림은 측우기를 뜻합니다. 흔히 장영실이 만들었다고 알려졌지만, 실록에는 훗날 문종이 된 세자가 구리 원통을 만들어 빗물을 잰 기록이 있습니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+     "uses": [
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "되돌림-원래흠",
+     "text": "장영실이 1434년에 만든 자격루는",
+     "why": "모래시계·물·톱니 이모지가 이 물시계를 가리킨다는 이음이 없다. 비 그림만 풀고 나머지는 왜 나왔는지 알 수 없다",
+     "direction": "지난 새 글: \"장영실이 1434년에 만든 자격루는 스스로 시각을 알리는 물시계입니다. 비 그림은 측우기를 뜻합니다. 흔히 장영실이 만들었다고 알려졌지만, 실록에는 훗날 문종이 된 세자가 구리 원통을 만들어 빗물을 잰 기록이 있습니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "1434년에 저절로 시각을 알리는 물시계 자격루를 만들었다",
+     "scope": {
+      "who": "장영실",
+      "limit": "세종 때"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "측우기는 흔히 장영실이 만들었다고 알려졌지만 실록에는 세자(훗날 문종)가 구리 원통 기구를 만들어 빗물을 잰 기록이 있다",
+     "scope": {
+      "who": "측우기",
+      "limit": "1441년 기록"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9E%A5%EC%98%81%EC%8B%A4&action=raw",
+     "quote": "[[자격루]](일명 보루각루, [[1434년]])"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B8%A1%EC%9A%B0%EA%B8%B0&action=raw",
+     "quote": "측우기는 흔히 [[장영실]]이 만들었다고 알려졌는데"
+    }
+   ],
+   "forbidden": {
+    "words": [],
+    "paraphrase": [],
+    "claims": [
+     "장영실이 측우기를 발명했다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9206,
+   "hash": "5c9e23f711e36c09",
+   "grade": 1,
+   "path": "한국 > 한국어·한글 > 말 유래",
+   "original": {
+    "question": "폭력을 쓰며 행패를 부리는 무리나 그 일원을 속되게 이르는 말은 무엇일까요?",
+    "answer": "깡패",
+    "also": [],
+    "hint": "1950년대 중반 문헌에 불량배를 뜻하는 말로 이미 쓰였습니다.",
+    "explain": "말의 뿌리를 두고 두 가지 이야기가 전해집니다. 한국전쟁 무렵에 빈 통조림통을 들고 다니던 무리를 가리킨 말에서 나왔다는 이야기가 있습니다. 폭력배를 뜻하는 영어 ‘갱’에 패거리의 ‘패’가 붙었다는 이야기도 있습니다."
+   },
+   "answerScope": {
+    "kind": "폭력배를 속되게 이르는 말",
+    "mustDistinguish": [
+     "건달 — 빈둥거리며 노는 사람이 본뜻",
+     "왈패 — 말이나 행동이 거친 사람",
+     "조폭 — 조직을 갖춘 폭력 집단"
+    ],
+    "finalAnswers": [
+     "깡패"
+    ]
+   },
+   "purpose": "이 답을 알면 1950년대 정치 폭력 이야기와 속된 말의 뜻을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "폭력을 쓰며 행패를 부리는 무리나 그 일원을 속되게 이르는 말"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "통조림통을 든 무리에서, 또는 영어 갱에 패가 붙어 왔다는 두 이야기"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-말투",
+     "text": "쿠키뉴스에 따르면",
+     "why": "힌트 첫머리에 언론사 이름을 대는 보도문 말투다. 답을 떠올리는 데 주는 것이 없다. 한 곳의 설명이라는 한정은 '~고 합니다' 같은 전하는 말로 담을 수 있다",
+     "direction": "지난 새 글: \"쿠키뉴스에 따르면 1957년 서울 장충단공원의 야당 집회를 방해하려고 이들을 동원할 무렵 ‘정치 ~’라는 표현이 생겼습니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "되돌림-문장",
+     "text": "집회를 방해하려고 이들을 동원할 무렵",
+     "why": "누가 동원했는지 주어가 없어 장면이 바로 잡히지 않는다",
+     "direction": "지난 새 글: \"쿠키뉴스에 따르면 1957년 서울 장충단공원의 야당 집회를 방해하려고 이들을 동원할 무렵 ‘정치 ~’라는 표현이 생겼습니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "1957년 5월 서울 장충단공원의 야당 시국 집회를 무력화하려고 폭력배가 동원되었고 이 무렵부터 ‘정치’를 앞에 붙인 이 말이 생겼다",
+     "scope": {
+      "who": "이승만 정권과 동원된 폭력배",
+      "limit": "기사 한 곳의 설명 — 말 자체의 시작은 아님"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://www.kukinews.com/article/view/kuk202211280060",
+     "quote": "1957년 5월 서울 장충단공원 시국 집회 무력화를 위해 폭력배를 동원한 것인데 이 무렵부터 ‘정치 깡패’라는 말이 생겼다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "깡패",
+     "깡통",
+     "패거리",
+     "갱"
+    ],
+    "paraphrase": [
+     "폭력배",
+     "불량배",
+     "주먹패"
+    ],
+    "claims": [
+     "이 말이 장충단 사건에서 처음 생겼다는 말"
+    ]
+   },
+   "short": [
+    "직접 단서가 정치 집회 일화 하나뿐 — 둘째 길(일상 장면·모양)은 확인한 문서를 못 찾음"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 437,
+   "hash": "94e52f533ffa267a",
+   "grade": 3,
+   "path": "한국 > 한국어·한글 > 한글 자모·맞춤법",
+   "original": {
+    "question": "한글 맞춤법 제1항은 표준어를 무엇대로 적되, 어법에 맞도록 함을 원칙으로 한다고 할까요?",
+    "answer": "소리",
+    "also": [
+     "소리대로"
+    ],
+    "hint": "종이나 북을 칠 때 귀로 듣는 것을 뜻하는 두 글자 말입니다.",
+    "explain": "어법에 맞춘다는 원칙 때문에 '꽃'은 환경에 따라 다르게 발음돼도 본모양을 밝혀 한 가지로 적습니다."
+   },
+   "answerScope": {
+    "kind": "한글 맞춤법 제1항의 빈칸 낱말",
+    "mustDistinguish": [
+     "어법 — 질문에 이미 나옴",
+     "발음 — 가깝지만 조문 낱말이 아님"
+    ],
+    "finalAnswers": [
+     "소리",
+     "소리대로"
+    ]
+   },
+   "purpose": "이 답을 알면 맞춤법의 두 원칙(들리는 대로와 어법)을 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "제1항: 표준어를 무엇대로 적되 어법에 맞도록 함"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "꽃은 다르게 발음돼도 본모양을 한 가지로 적음"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-문장",
+     "text": "말로 이야기를 풀 때는 ‘아니리’, 몸짓을 할 때는 ‘발림’, 노래를 부를 때는 이 말을 씁니다.",
+     "why": "어느 분야의 이야기인지 없다. 판소리 용어라는 재료의 범위가 빠져 말·몸짓·노래 일반에 쓰는 말처럼 읽힌다. 금지어를 피해 '우리 전통 창극'처럼 분야를 밝혀야 한다",
+     "direction": "지난 새 글: \"말로 이야기를 풀 때는 ‘아니리’, 몸짓을 할 때는 ‘발림’, 노래를 부를 때는 이 말을 씁니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "판소리에서 노래를 부르는 것을 이 낱말로, 말하는 것을 아니리, 몸짓을 발림이라고 한다",
+     "scope": {
+      "who": "판소리 용어",
+      "limit": "국가기록원 설명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://theme.archives.go.kr/next/koreaOfRecord/Pansori.do",
+     "quote": "노래를 부르는 것은 ‘소리’, 말하는 것은 ‘아니리’, 몸짓을 하는 것은 ‘발림 한다’고 하는데"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "소리",
+     "판소리",
+     "음성"
+    ],
+    "paraphrase": [
+     "귀에 들리는 것",
+     "귀로 듣는 것",
+     "진동"
+    ],
+    "claims": []
+   },
+   "short": []
+  }
+ ]
+}

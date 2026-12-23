@@ -1,0 +1,3045 @@
+{
+ "rev": "r4",
+ "batch": "review-05-2",
+ "cards": [
+  {
+   "id": 895,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 895,
+    "hash": "251ee94beaeb1e73",
+    "grade": 2,
+    "path": "생활·상식 > 생활 규칙·안전 > 재난·안전 수칙",
+    "original": {
+     "question": "심장 리듬을 분석해 필요할 때 전기 충격을 주며 일반인도 음성 안내에 따라 쓸 수 있는 응급 장비는 무엇일까요?",
+     "answer": "자동심장충격기",
+     "also": [
+      "AED",
+      "자동제세동기",
+      "제세동기",
+      "심장충격기",
+      "에이이디",
+      "심장제세동기",
+      "자동심장제세동기"
+     ],
+     "hint": "가슴에 패드 두 장을 붙이고 번개 모양 등의 버튼을 눌러 사용합니다.",
+     "explain": "자동심장충격기는 대개 기계가 '충격 불필요'라고 판단하면 사용자가 그 판단을 무시하고 충격을 줄 수 없습니다."
+    },
+    "answerScope": {
+     "kind": "응급 의료 장비 이름",
+     "mustDistinguish": [
+      "병원용 수동 제세동기 — 일반인이 음성 안내로 쓰는 자동 장비",
+      "심장 박동기 — 몸에 심는 장치"
+     ],
+     "finalAnswers": [
+      "자동심장충격기",
+      "AED",
+      "자동제세동기",
+      "제세동기",
+      "심장충격기",
+      "에이이디",
+      "심장제세동기",
+      "자동심장제세동기"
+     ]
+    },
+    "purpose": "이 답을 알면 심정지 현장에서 이 장비가 왜 충격을 막기도 하는지 이해할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "심장 리듬 분석 · 필요할 때 전기 충격 · 일반인이 음성 안내로 사용"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "가슴에 패드 두 장 · 번개 모양 버튼"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "자동심장충격기는 대개 기계가",
+      "why": "주어가 겹쳐 문장이 어색함",
+      "direction": "한 문장에 주어 하나만: 기계가 충격이 필요 없다고 판단하면 쓰는 사람이 대개 억지로 충격을 줄 수 없다(F1). 원문 사실은 맞다. 원하면 어떤 리듬에 충격을 주는지(F2) 한 문장 덧붙이기",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "대부분의 경우 사용자는 AED가 낸 \"충격 불필요\" 판단을 무시하고 충격을 줄 수 없다",
+      "scope": {
+       "who": "자동심장충격기 사용자",
+       "limit": "대부분의 상황"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "AED는 목숨을 위협하는 부정맥인 심실세동과 맥박 없는 심실빈맥을 스스로 진단해 전기 충격으로 치료할 수 있다",
+      "scope": {
+       "who": "AED",
+       "limit": "이 두 부정맥"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Automated_external_defibrillator&action=raw",
+      "quote": "In most circumstances, the user cannot override a \"no shock\" advisory by an AED."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Automated_external_defibrillator&action=raw",
+      "quote": "automatically diagnoses the life-threatening [[cardiac]] [[Heart arrhythmia|arrhythmia]]s of [[ventricular fibrillation]] (VF) and [[pulseless ventricular tachycardia]]"
+     }
+    ],
+    "forbidden": {
+     "words": [],
+     "paraphrase": [],
+     "claims": [
+      "\"절대 줄 수 없다\" 같은 예외 없는 단정",
+      "충격 불필요면 환자가 괜찮다는 뜻"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 895,
+    "status": "written",
+    "explain": "자동심장충격기가 전기 충격이 필요 없다고 판단하면 대개 사용자가 버튼을 눌러도 충격이 가해지지 않습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "자동심장충격기가 전기 충격이 필요 없다고 판단하면 대개 사용자가 버튼을 눌러도 충격이 가해지지 않습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 12251,
+   "newIs": {
+    "question": "Y",
+    "hint": "X",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12251,
+    "hash": "2535238ecc9789bd",
+    "grade": 3,
+    "path": "생활·상식 > 세계 언어·어원 > 라틴어·그리스어 어근",
+    "original": {
+     "question": "고대 로마의 흰 토가와 관련해 ‘빛나는 흰색’을 뜻하는 라틴어에서 유래한 영어 단어는 무엇일까요?",
+     "answer": "캔디데이트",
+     "also": [],
+     "hint": "선거에서는 이미 맡고 있는 자리에 다시 출마하는 사람을 별도로 부르는 말이 있습니다.",
+     "explain": "캔디데이트의 유래에 얽힌 로마의 흰 토가는 연설이나 토론 때 더 희게 보이도록 표백하고 분필로 문질렀습니다."
+    },
+    "answerScope": {
+     "kind": "영어 낱말(외래어)",
+     "mustDistinguish": [
+      "incumbent(현직자) — 이미 자리를 맡은 사람",
+      "candid(솔직한) — 같은 뿌리지만 다른 뜻"
+     ],
+     "finalAnswers": [
+      "캔디데이트",
+      "candidate"
+     ]
+    },
+    "purpose": "이 답을 알면 선거 후보를 가리키는 영어 낱말이 왜 흰색과 이어지는지 설명할 수 있다",
+    "rewrite": [
+     "question",
+     "hint",
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "Q8",
+      "text": "",
+      "why": "어원에서 외국어 낱말을 맞히는 데서 끝남 / 모자란 단서: 그 낱말이 지금 무엇을 가리키는지(선거 후보 · 지원자)",
+      "direction": "지금의 쓰임(선거에 나서거나 자리에 지원한 사람)을 앞세우고, 로마의 흰옷과 빛나는 흰색 라틴어를 곁들여 영어 낱말을 묻기",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "답이 아닌 다른 낱말 이야기라 incumbent 쪽을 떠올리게 함",
+      "direction": "시험장에서 영어로 응시자를 부를 때도 같은 낱말을 쓴다는 다른 길",
+      "uses": [
+       "F4"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "로마의 흰 토가는 연설이나 토론 때 더 희게 보이도록 표백하고 분필로 문질렀습니다",
+      "why": "토가가 문지른 것처럼 읽혀 주어와 서술어가 어긋남",
+      "direction": "사람이 토가를 희게 손질해 입었다는 순서로: 후보로 나선 사람들이 표백하고 분필로 문지른 토가를 입고 연설장에 나섰다. 깨끗함의 상징이라는 설명을 덧붙일 수 있다",
+      "uses": [
+       "F1",
+       "F5"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "고대 로마에서 공직에 나선 사람들은 흔히 표백하고 분필로 문질러 밝게 만든 흰 토가(toga candida)를 입고 연설·토론 같은 공개 행사에 나섰다",
+      "scope": {
+       "who": "고대 로마의 공직 지망자",
+       "limit": "흔히(usually)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "core",
+      "text": "영어 candidate는 \"공직에 나선 사람\"을 뜻하는 라틴어 candidatus에서 왔고, 그 말은 눈부시게 흰색을 뜻하는 candidus에서 나왔다",
+      "scope": {
+       "who": "영어 candidate",
+       "limit": "어원"
+      },
+      "certainty": "fact",
+      "causal": "흰 토가를 입은 로마의 후보자들에서 나온 말",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "candidate는 선거나 임명으로 어떤 자리에 뽑히기를 구하는 사람, 곧 후보·지원자를 가리킨다",
+      "scope": {
+       "who": "지금의 영어 뜻",
+       "limit": "여러 뜻 가운데 대표"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "hint",
+      "text": "영어에서는 시험을 치르는 응시자에게도 이 낱말을 쓴다",
+      "scope": {
+       "who": "영어 candidate",
+       "limit": "시험 문맥"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "explain",
+      "text": "로마 후보자의 흰 토가는 깨끗함(순수)의 상징이었다",
+      "scope": {
+       "who": "로마 공직 후보자",
+       "limit": "사전의 설명"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S5"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Candidate&action=raw",
+      "quote": "would usually wear the ''toga candida''"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wiktionary.org/w/index.php?title=candidate&action=raw",
+      "quote": "t1=dazzling white, shining, clear"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Candidate&action=raw",
+      "quote": "or a person seeking or being considered for some kind of position"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wiktionary.org/w/index.php?title=candidate&action=raw",
+      "quote": "'''Candidates''' must remain silent for the entirety of the exam."
+     },
+     {
+      "id": "S5",
+      "url": "https://en.wiktionary.org/w/index.php?title=candidate&action=raw",
+      "quote": "Roman candidates wearing bleached white togas as a symbol of purity"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "candidate"
+     ],
+     "paraphrase": [
+      "후보자를 뜻하는 영어 발음"
+     ],
+     "claims": [
+      "모든 로마 후보가 반드시 입었다",
+      "incumbent 이야기"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12251,
+    "status": "written",
+    "question": "선거에 출마한 사람이나 어떤 자리에 지원한 사람을 가리키는 영어 낱말입니다. 고대 로마의 흰 토가와 관련이 있는 이 말은 무엇일까요?",
+    "hint": "시험을 치르는 응시자도 영어로 이렇게 부릅니다.",
+    "explain": "고대 로마의 공직 후보자들은 흔히 토가를 표백하고 분필로 문질러 더 희게 한 뒤, 그 옷을 입고 연설했습니다. 영어 candidate의 뿌리는 ‘공직 후보자’를 뜻하는 라틴어 candidatus입니다. 이 말은 ‘눈부시게 희다’는 뜻의 candidus에서 나왔습니다.",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "선거에 출마한 사람이나 어떤 자리에 지원한 사람을 가리키는 영어 낱말입니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "고대 로마의 흰 토가와 관련이 있는 이 말은 무엇일까요?",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ],
+     "hint": [
+      {
+       "s": "시험을 치르는 응시자도 영어로 이렇게 부릅니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "고대 로마의 공직 후보자들은 흔히 토가를 표백하고 분필로 문질러 더 희게 한 뒤, 그 옷을 입고 연설했습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "영어 candidate의 뿌리는 ‘공직 후보자’를 뜻하는 라틴어 candidatus입니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "이 말은 ‘눈부시게 희다’는 뜻의 candidus에서 나왔습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 2223,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2223,
+    "hash": "7dd11e81979476bc",
+    "grade": 2,
+    "path": "생활·상식 > 생활 규칙·안전 > 생활 법규",
+    "original": {
+     "question": "범죄를 저질러 재판에서 형벌이 확정된 이력으로, 벌금과 달리 과태료를 내면 남지 않는 것은 무엇일까요?",
+     "answer": "전과",
+     "also": [
+      "전과 기록"
+     ],
+     "hint": "'빨간 줄이 그어졌다'는 말로도 표현합니다.",
+     "explain": "과태료는 가벼운 법규 위반 등에 행정법에 따라 물리는 돈입니다."
+    },
+    "answerScope": {
+     "kind": "법률 용어(형벌 이력)",
+     "mustDistinguish": [
+      "과태료 — 행정 제재, 이력이 남지 않음",
+      "수사경력 — 재판에서 확정되지 않은 수사 이력"
+     ],
+     "finalAnswers": [
+      "전과",
+      "전과 기록"
+     ]
+    },
+    "purpose": "이 답을 알면 벌금형 뒤에 이력이 언제 효력을 잃는지 이해할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "재판에서 형벌이 확정된 이력 · 벌금은 남고 과태료는 안 남음"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "'빨간 줄이 그어졌다'는 표현"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "",
+      "why": "정답 전과가 아니라 곁의 과태료 뜻만 설명함",
+      "direction": "전과 자체를 설명하기: 벌금형은 집행을 마친 뒤 2년이 지나고 그사이 더 무거운 형이 없으면 형이 실효된다(F1·F2). 사회복귀를 위한 제도라는 뜻(F3)",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "법은 형의 실효 기준을 두어, 자격정지 이상의 형을 다시 받지 않고 형 집행을 마치거나 면제된 날부터 일정 기간이 지나면 그 형이 실효된다",
+      "scope": {
+       "who": "대한민국 「형의 실효 등에 관한 법률」의 수형인",
+       "limit": "제7조 · 자격정지 이상의 형을 다시 받지 않은 경우"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "실효되기까지의 기간은 3년 넘는 징역·금고가 10년, 3년 이하의 징역·금고가 5년, 벌금이 2년이다",
+      "scope": {
+       "who": "위 법의 형 종류별",
+       "limit": "구류·과료는 집행이 끝나면 곧바로 · 여러 형이면 다르게 계산"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "significance",
+      "text": "이 법의 목적은 전과기록 관리와 형의 실효 기준을 정해 전과자의 정상적인 사회복귀를 보장하는 것이다",
+      "scope": {
+       "who": "위 법",
+       "limit": "제1조"
+      },
+      "certainty": "fact",
+      "causal": "법이 말한 목적: 정상적인 사회복귀 보장",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikisource.org/w/index.php?title=%ED%98%95%EC%9D%98_%EC%8B%A4%ED%9A%A8_%EB%93%B1%EC%97%90_%EA%B4%80%ED%95%9C_%EB%B2%95%EB%A5%A0&action=raw",
+      "quote": "자격정지 이상의 형을 받지 아니하고 형의 집행을 종료하거나 그 집행이 면제된 날부터"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikisource.org/w/index.php?title=%ED%98%95%EC%9D%98_%EC%8B%A4%ED%9A%A8_%EB%93%B1%EC%97%90_%EA%B4%80%ED%95%9C_%EB%B2%95%EB%A5%A0&action=raw",
+      "quote": "3년 이하의 징역·금고: 5년"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikisource.org/w/index.php?title=%ED%98%95%EC%9D%98_%EC%8B%A4%ED%9A%A8_%EB%93%B1%EC%97%90_%EA%B4%80%ED%95%9C_%EB%B2%95%EB%A5%A0&action=raw",
+      "quote": "전과자의 정상적인 사회복귀를 보장함을 목적으로 한다"
+     }
+    ],
+    "forbidden": {
+     "words": [],
+     "paraphrase": [],
+     "claims": [
+      "실효되면 모든 기록이 완전히 삭제된다(범죄경력자료는 따로 있다)",
+      "모든 전과가 2년이면 사라진다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2223,
+    "status": "written",
+    "explain": "우리 법은 전과자의 사회 복귀를 위해 형이 언제 효력을 잃는지 정해 두었습니다. 벌금형만 받은 경우, 벌금을 다 낸 날부터 자격정지 이상의 형을 새로 받지 않고 2년이 지나면 벌금형의 효력이 사라집니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "우리 법은 전과자의 사회 복귀를 위해 형이 언제 효력을 잃는지 정해 두었습니다.",
+       "f": [
+        "F1",
+        "F3"
+       ]
+      },
+      {
+       "s": "벌금형만 받은 경우, 벌금을 다 낸 날부터 자격정지 이상의 형을 새로 받지 않고 2년이 지나면 벌금형의 효력이 사라집니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 6099,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6099,
+    "hash": "72c5fcb627364fa0",
+    "grade": 3,
+    "path": "생활·상식 > 세계 음식·요리 > 향신료·재료",
+    "original": {
+     "question": "중국 오향분과 베트남 쌀국수 퍼에 쓰이며, 타미플루 원료인 시킴산의 공급원이 된 향신료는 무엇일까요?",
+     "answer": "팔각",
+     "also": [
+      "스타 아니스",
+      "팔각회향",
+      "대회향"
+     ],
+     "hint": "리큐어 갈리아노를 만들 때도 쓰입니다.",
+     "explain": "닮은 나무인 일본 붓순나무는 독이 강해 먹을 수 없습니다. 일본에서는 향으로 태워 왔습니다."
+    },
+    "answerScope": {
+     "kind": "향신료 이름",
+     "mustDistinguish": [
+      "아니스 — 향은 닮았지만 다른 식물",
+      "붓순나무 열매 — 닮았지만 독이 있음",
+      "정향 — 못 모양"
+     ],
+     "finalAnswers": [
+      "팔각",
+      "스타 아니스",
+      "팔각회향",
+      "대회향"
+     ]
+    },
+    "purpose": "이 답을 알면 중국·베트남 음식의 향을 내는 별 모양 재료를 알아볼 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "오향분 · 쌀국수 퍼 · 타미플루 원료 시킴산"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "닮은 붓순나무의 독과 일본의 향"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "갈리아노를 모르면 떠올릴 것이 없다. 별 모양·족발 냄새 같은 겪는 단서가 없다",
+      "direction": "눈에 보이는 모양으로: 적갈색 별처럼 펼쳐진 꼬투리마다 씨가 한 알씩. 함께 쓰는 장면으로 돼지고기를 간장에 조릴 때 넣는다는 것. 꼬투리 개수는 \"6~8개\"라 숫자를 쓰지 않는 편이 안전",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "열매는 적갈색의 별 모양이고, 배 모양 꼬투리 6~8개가 둥글게 돌려 있다",
+      "scope": {
+       "who": "Illicium verum 열매",
+       "limit": "말린 향신료의 생김새"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "꼬투리 하나마다 씨가 하나씩 들어 있고 익으면 벌어진다",
+      "scope": {
+       "who": "같은 열매",
+       "limit": "꼬투리 단위"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "오향장육처럼 돼지고기를 향신료 넣은 간장에 조리는 요리에도 쓰인다",
+      "scope": {
+       "who": "오향장육",
+       "limit": "문서는 여러 향신료 가운데 하나(또는)로 적음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Illicium_verum&action=raw",
+      "quote": "star-shaped, reddish-brown, consisting of six to eight follicles arranged in a whorl"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Illicium_verum&action=raw",
+      "quote": "color reddish-brown, with 1 seed, opening along the ventral edge when ripe"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%98%A4%ED%96%A5%EC%9E%A5%EC%9C%A1&action=raw",
+      "quote": "[[팔각]]이 들어간 [[간장]]에 돼지고기를 얇게 썰어 넣고 조려낸 요리"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "스타아니스"
+     ],
+     "paraphrase": [
+      "여덟 각",
+      "여덟 개의 뿔",
+      "여덟 갈래"
+     ],
+     "claims": [
+      "족발에 반드시 들어간다(연 문서 없음)",
+      "꼬투리가 늘 8개"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6099,
+    "status": "written",
+    "hint": "적갈색 꼬투리들이 별 모양으로 펼쳐져 있고, 꼬투리마다 씨가 한 알씩 들어 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "적갈색 꼬투리들이 별 모양으로 펼쳐져 있고, 꼬투리마다 씨가 한 알씩 들어 있습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 7462,
+   "newIs": {
+    "hint": "Y",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 7462,
+    "hash": "91ce63cfa5f7291f",
+    "grade": 2,
+    "path": "생활·상식 > 세계 언어·어원 > 외국어 표현",
+    "original": {
+     "question": "불운을 부른다고 믿는 것을 가리키며, 일상에서 특정 행동을 피할 때도 자주 쓰는 외래어는 무엇일까요?",
+     "answer": "징크스",
+     "also": [],
+     "hint": "1911년 앨런 생그리의 야구 소설집 제목에도 쓰였습니다.",
+     "explain": "어원의 새는 개미잡이입니다. 이 새는 주문을 걸거나 점을 치는 데 쓰였습니다."
+    },
+    "answerScope": {
+     "kind": "외래어(불운 미신)",
+     "mustDistinguish": [
+      "터부(금기) — 하지 말라는 규칙",
+      "머피의 법칙 — 일이 꼬이는 경험칙"
+     ],
+     "finalAnswers": [
+      "징크스"
+     ]
+    },
+    "purpose": "이 답을 알면 일상의 불운 미신을 부르는 말이 새 이름에서 왔다는 설명을 할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "불운을 부른다고 믿는 것 · 특정 행동을 피할 때 쓰는 외래어"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "낯선 작가의 책 연혁이라 답을 모르는 사람에게 이어지지 않는다",
+      "direction": "운동선수 장면: 데뷔 첫해에 펄펄 날던 선수가 이듬해 부진하면 사람들이 들먹이는 것. 빈칸(○○○)이나 \"2년차 ~\" 채우기 꼴은 쓰지 않기",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "",
+      "why": "\"어원의 새\"가 무슨 새인지 앞에서 말하지 않아, 징크스라는 말이 그 새 이름에서 왔다는 이음이 빠진 채 곁가지(새의 쓰임)만 남는다",
+      "direction": "첫 문장에서 이 말이 새 이름에서 왔다는 설명을 먼저 잇고(F2), 그 새 개미잡이가 주문과 점에 쓰였다고 이어 가기(F3). 여유가 있으면 목을 비트는 새(F4)",
+      "uses": [
+       "F2",
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "첫해에 뛰어난 성적을 낸 선수가 2년차에 크게 부진할 때 \"2년차 ○○○\"라고 부르는 쓰임이 있다",
+      "scope": {
+       "who": "스포츠 선수 등",
+       "limit": "통계적으로 유의미한 결과는 아니라고 문서가 적음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "core",
+      "text": "영어 jinx는 jynx로도 적으며, 라틴어 iynx를 거쳐 개미잡이라는 새의 그리스어 이름 iunx에서 온 것으로 설명된다",
+      "scope": {
+       "who": "영어 jinx",
+       "limit": "온라인 어원 사전을 따른 설명"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "고대에 개미잡이는 주문을 걸거나 점을 치는 데 쓰였다",
+      "scope": {
+       "who": "개미잡이",
+       "limit": "고대 그리스·로마"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "개미잡이의 영어 이름 wryneck(비틀린 목)은 흥분하면 목을 비틀고 꿈틀거리는 버릇을 가리킨다",
+      "scope": {
+       "who": "개미잡이속",
+       "limit": "영어 이름"
+      },
+      "certainty": "fact",
+      "causal": "영어 이름이 목을 비트는 버릇을 가리킨다",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%86%8C%ED%8F%AC%EB%AA%A8%EC%96%B4_%EC%A7%95%ED%81%AC%EC%8A%A4&action=raw",
+      "quote": "1년차에 뛰어난 성적을 거둔 선수들 중 몇몇 선수들이 2년차에 크게 성적이 부진하며 부각된"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Jinx&action=raw",
+      "quote": "The Latin ''iynx'' came from the Greek name of the [[Eurasian wryneck|wryneck]], ''iunx'', associated with sorcery"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Jinx&action=raw",
+      "quote": "not only was the bird used in the casting of spells and in [[divination]]"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Wryneck&action=raw",
+      "quote": "refers to the habit of birds in this genus of twisting and writhing their necks when agitated"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "jinx",
+      "jynx"
+     ],
+     "paraphrase": [
+      "재수 없는 징조를 뜻하는 영어"
+     ],
+     "claims": [
+      "어원이 확정됐다(설명·추정으로)",
+      "2년차 부진이 실제 법칙이다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 7462,
+    "status": "written",
+    "hint": "첫해에 맹활약했던 선수의 성적이 2년 차에 뚝 떨어지면 이런 말이 나오곤 합니다.",
+    "explain": "온라인 어원 사전에 따르면 ‘징크스’는 개미잡이라는 새의 그리스어 이름에서 유래했습니다. 고대 그리스와 로마에서는 주문을 걸거나 점을 칠 때 이 새를 썼습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "첫해에 맹활약했던 선수의 성적이 2년 차에 뚝 떨어지면 이런 말이 나오곤 합니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "온라인 어원 사전에 따르면 ‘징크스’는 개미잡이라는 새의 그리스어 이름에서 유래했습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "고대 그리스와 로마에서는 주문을 걸거나 점을 칠 때 이 새를 썼습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 4702,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 4702,
+    "hash": "b6b4f1cf698c161f",
+    "grade": 3,
+    "path": "생활·상식 > 세계 언어·어원 > 문자 체계",
+    "original": {
+     "question": "게르만 사람들의 고유 알파벳으로, 블루투스 로고를 만들 때 하랄 왕의 머리글자 둘을 따온 알파벳은 무엇일까요?",
+     "answer": "룬 문자",
+     "also": [
+      "룬",
+      "룬 알파벳",
+      "룬 글자",
+      "푸타르크"
+     ],
+     "hint": "각진 모양이 특징이며, 옛 체계는 24자이고 이를 줄인 새 체계는 16자입니다.",
+     "explain": "블루투스라는 코드명을 제안한 카다크는 바이킹 역사책에서 하랄 블루투스의 비석 그림을 보았습니다."
+    },
+    "answerScope": {
+     "kind": "문자 체계 이름",
+     "mustDistinguish": [
+      "오검 문자 — 아일랜드의 선 문자",
+      "키릴 문자 — 슬라브계"
+     ],
+     "finalAnswers": [
+      "룬 문자",
+      "룬",
+      "룬 알파벳",
+      "룬 글자",
+      "푸타르크"
+     ]
+    },
+    "purpose": "이 답을 알면 북유럽 비석의 글자와 그 이름의 뜻을 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "게르만의 고유 알파벳 · 블루투스 로고와 하랄 왕 머리글자"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "각진 모양 · 옛 24자 · 줄인 16자"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "",
+      "why": "처음 나오는 \"카다크\"라는 사람의 작명 일화뿐이라 룬 문자 자체에 대해 새로 얻는 것이 없고 블루투스 곁가지가 중심이 된다",
+      "direction": "작명 일화 대신 문자 자체로: 룬이라는 이름은 비밀·신비를 뜻하던 옛말에서 온 것으로 보고(F1), 첫 여섯 글자를 이으면 푸타르크라는 이름이 된다(F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "이 문자의 이름은 \"비밀, 신비\"로 옮길 수 있는 게르만 조어 *rūnō에서 온 것으로 재구한다",
+      "scope": {
+       "who": "게르만계 rune이라는 낱말",
+       "limit": "재구한 조상 형태"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "첫 여섯 글자를 차례로 적으면 Futhark(또는 Futhorc)가 되어 문자 체계의 이름으로 쓰인다",
+      "scope": {
+       "who": "룬 문자 배열",
+       "limit": "현대 철자 기준"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Runes&action=raw",
+      "quote": "which may be translated as 'secret, mystery; secret conversation; rune'"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A3%AC_%EB%AC%B8%EC%9E%90&action=raw",
+      "quote": "이 순서대로 첫 여섯 글자를 적으면 (현대적인 철자로) Futhark나 Futhorc가 된다"
+     }
+    ],
+    "forbidden": {
+     "words": [],
+     "paraphrase": [],
+     "claims": [
+      "룬 문자가 마법 전용 비밀 문자였다",
+      "어원이 확정됐다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 4702,
+    "status": "written",
+    "explain": "룬 문자를 ‘푸타르크’라고도 부릅니다. 첫 여섯 글자를 현대 철자로 옮겨 차례로 늘어놓으면 Futhark가 됩니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "룬 문자를 ‘푸타르크’라고도 부릅니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "첫 여섯 글자를 현대 철자로 옮겨 차례로 늘어놓으면 Futhark가 됩니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 1368,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1368,
+    "hash": "8282c60e36a8303c",
+    "grade": 2,
+    "path": "생활·상식 > 세계 언어·어원 > 문자 체계",
+    "original": {
+     "question": "같은 글을 세 가지 문자로 새겨 놓아 고대 이집트 상형문자를 읽는 열쇠가 된 비석은 무엇일까요?",
+     "answer": "로제타석",
+     "also": [
+      "로제타 스톤",
+      "로제타 비석",
+      "로제타 돌"
+     ],
+     "hint": "이집트에서 발견됐지만 지금은 영국 대영박물관에 있습니다.",
+     "explain": "학자들은 로제타석의 그리스어 부분에서 프톨레마이오스 왕의 이름을 읽고, 상형문자 부분의 타원형 테두리 안에서 그 이름에 해당하는 기호를 찾았습니다. 클레오파트라의 이름과 비교해 보니 두 이름에 공통으로 들어간 소리가 같은 기호로 적혀 있어, 그림처럼 보이던 기호가 말소리를 나타낸다는 실마리를 얻었습니다."
+    },
+    "answerScope": {
+     "kind": "유물 이름",
+     "mustDistinguish": [
+      "필레 오벨리스크 — 그리스어·이집트어가 함께 있는 다른 유물",
+      "함무라비 법전비 — 바빌로니아 법"
+     ],
+     "finalAnswers": [
+      "로제타석",
+      "로제타 스톤",
+      "로제타 비석",
+      "로제타 돌"
+     ]
+    },
+    "purpose": "이 답을 알면 상형문자가 소리를 적기도 한다는 것을 어떻게 알아냈는지 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "같은 글을 세 문자로 새긴 비석 · 상형문자를 읽는 열쇠"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "이집트에서 발견 · 지금은 대영박물관"
+     }
+    ],
+    "protectedText": [
+     "같은 글을 세 가지 문자로 새겨 놓아 고대 이집트 상형문자를 읽는 열쇠가 된 비석은 무엇일까요?",
+     "이집트에서 발견됐지만 지금은 영국 대영박물관에 있습니다."
+    ],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "E6",
+      "text": "",
+      "why": "세 문장 170자가 넘어 네 줄을 넘친다",
+      "direction": "두 문장, 네 줄 안(170자 이하)으로 줄이기: 테두리 안의 프톨레마이오스·클레오파트라 이름을 맞대 보니(F1·F3), 그림 같은 기호가 소리도 적는다는 것이 드러났다(F2)",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "샹폴리옹은 프톨레마이오스와 클레오파트라 이름의 그리스어판과 상형문자판을 비교해 여러 기호의 소릿값을 가려냈다",
+      "scope": {
+       "who": "샹폴리옹",
+       "limit": "1820년대 해독"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "1820년대 초 샹폴리옹은 상형문자가 소리를 나타내는 요소와 뜻을 나타내는 요소가 섞인 문자임을 깨달았다",
+      "scope": {
+       "who": "상형문자",
+       "limit": "1820년대 초"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "왕의 이름은 상형문자에서 타원형 테두리(카르투슈) 안에 적혀 있었다",
+      "scope": {
+       "who": "이집트 왕 이름",
+       "limit": "상형문자 비문"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Jean-Fran%C3%A7ois_Champollion&action=raw",
+      "quote": "by comparing the Greek and Hieroglyphic versions of the names of Ptolemy and Cleopatra"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Decipherment_of_ancient_Egyptian_scripts&action=raw",
+      "quote": "realised the hieroglyphic script was a mixture of phonetic and ideographic elements"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Jean-Fran%C3%A7ois_Champollion&action=raw",
+      "quote": "it was known that the names of rulers appeared in cartouches"
+     }
+    ],
+    "forbidden": {
+     "words": [],
+     "paraphrase": [],
+     "claims": [
+      "클레오파트라 이름이 로제타석에 새겨져 있다(원문도 \"비교\"만 말해야 함 — 비교한 클레오파트라 이름은 필레 오벨리스크 쪽에서 확인)",
+      "상형문자가 소리 문자이기만 하다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1368,
+    "status": "written",
+    "explain": "샹폴리옹은 프톨레마이오스와 클레오파트라의 이름을 적은 그리스어와 상형문자를 대조해 여러 기호의 소릿값을 알아냈습니다. 이집트 상형문자에는 뜻을 나타내는 기호와 소리를 나타내는 기호가 섞여 있었습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "샹폴리옹은 프톨레마이오스와 클레오파트라의 이름을 적은 그리스어와 상형문자를 대조해 여러 기호의 소릿값을 알아냈습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "이집트 상형문자에는 뜻을 나타내는 기호와 소리를 나타내는 기호가 섞여 있었습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 12903,
+   "newIs": {
+    "hint": "Y",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12903,
+    "hash": "20c390eaf4844810",
+    "grade": 3,
+    "path": "생활·상식 > 세계 언어·어원 > 문자 체계",
+    "original": {
+     "question": "다른 나라에서 들여온 글자를 그 나라 발음대로 읽지 않고 같은 뜻을 가진 자기 나라 낱말로 읽는 방식은 무엇일까요?",
+     "answer": "훈독",
+     "also": [
+      "석독",
+      "한자의 새김",
+      "훈독법"
+     ],
+     "hint": "글자와 발음의 연결이 약한 표어 문자에서 볼 수 있습니다.",
+     "explain": "훈독의 사례로 한자 鮎이 있습니다. 중국어에서 메기를 뜻하지만 일본어에서는 은어를 뜻하는 ‘아유’로 읽습니다."
+    },
+    "answerScope": {
+     "kind": "글자 읽기 방식 용어",
+     "mustDistinguish": [
+      "음독 — 들여온 발음대로 읽기",
+      "훈차·음차 — 글자를 빌려 자기 말을 적기"
+     ],
+     "finalAnswers": [
+      "훈독",
+      "석독",
+      "한자의 새김",
+      "훈독법"
+     ]
+    },
+    "purpose": "이 답을 알면 일본어에서 한자 하나가 왜 여러 가지로 읽히는지 이해할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "들여온 글자를 원래 발음이 아니라 같은 뜻의 자기 낱말로 읽는 방식"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "",
+      "why": "어느 문자에서 일어나는지만 알려 주고 읽는 장면이 없다",
+      "direction": "읽는 장면: 일본 사람이 東 자를 보고 중국에서 온 \"도\" 대신 자기네가 쓰던 \"히가시\"라고 읽기도 한다",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E4",
+      "text": "",
+      "why": "질문은 \"같은 뜻\"의 자기 말로 읽는 방식이라 했는데 보기 鮎은 뜻이 메기에서 은어로 달라지는 사례(문서의 국훈)라 질문과 어긋나 보인다",
+      "direction": "鮎 보기는 빼고(뜻이 달라지는 다른 사례) 역사로: 아카드인이 수메르 쐐기 문자를 자기 말로 읽은 것이 알려진 가장 이른 예(F2). 덧붙이려면 일본에서 고정된 때(F3)",
+      "uses": [
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "일본에서는 東을 중국에서 온 소리 \"도\"로도 읽지만, 동쪽을 뜻하던 일본 고유어 \"히가시\"로도 읽는다",
+      "scope": {
+       "who": "일본어의 한자 東",
+       "limit": "히가시 말고 아즈마도 있음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "알려진 역사에서 이 방식을 처음 쓴 것은 아카드인으로, 수메르 쐐기 문자를 받아들여 아카드어 낱말로 읽었다",
+      "scope": {
+       "who": "아카드인",
+       "limit": "알려진 역사상 최초"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "일본의 한자 읽기는 처음에는 새김이 일정하지 않았고 무로마치 시대에 들어 고정됐다",
+      "scope": {
+       "who": "일본어 한자 읽기",
+       "limit": "무로마치 시대"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Kun'yomi&action=raw",
+      "quote": "Japanese]] already had two words for \"east\": ''higashi'' and ''azuma''"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%9B%88%EB%8F%85&action=raw",
+      "quote": "알려진 역사상 최초로 훈독이란 방식을 이용한 것은 [[아카드인]]들이다"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%9B%88%EB%8F%85&action=raw",
+      "quote": "[[무로마치 시대]]에 들어 한자에 대응하는 일본어의 훈독이 고정되었다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "訓讀"
+     ],
+     "paraphrase": [
+      "새김으로 읽기",
+      "뜻으로 읽기",
+      "풀어 읽기"
+     ],
+     "claims": [
+      "鮎을 \"같은 뜻\" 보기로 쓰기",
+      "한국이 처음이다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12903,
+    "status": "written",
+    "hint": "일본에서 한자 東을 ‘도’ 대신 동쪽을 뜻하는 일본 고유어 ‘히가시’로 읽는 경우가 한 예입니다.",
+    "explain": "아카드인들은 수메르 쐐기 문자를 받아들여 아카드어 낱말로 읽었습니다. 한국어 위키백과는 이를 지금까지 알려진 가장 이른 훈독 사례로 꼽습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "일본에서 한자 東을 ‘도’ 대신 동쪽을 뜻하는 일본 고유어 ‘히가시’로 읽는 경우가 한 예입니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "아카드인들은 수메르 쐐기 문자를 받아들여 아카드어 낱말로 읽었습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "한국어 위키백과는 이를 지금까지 알려진 가장 이른 훈독 사례로 꼽습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 4682,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 4682,
+    "hash": "553d2ae1ae641e51",
+    "grade": 3,
+    "path": "생활·상식 > 세계 음식·요리 > 향신료·재료",
+    "original": {
+     "question": "열매 속 씨앗을 갈아 고기 요리나 에그노그에 넣으며, 반다 제도에서 유래한 향신료는 무엇일까요?",
+     "answer": "육두구",
+     "also": [
+      "넛맥",
+      "너트메그",
+      "넛멕"
+     ],
+     "hint": "네덜란드 동인도회사가 이를 독점하려고 1621년 반다에서 무력 정복을 벌였습니다.",
+     "explain": "육두구 열매에서 씨를 감싼 붉은 부분은 '메이스'라는 별도 향신료가 됩니다."
+    },
+    "answerScope": {
+     "kind": "향신료 이름",
+     "mustDistinguish": [
+      "메이스 — 같은 열매의 씨 껍질",
+      "정향 — 꽃봉오리",
+      "계피 — 나무껍질"
+     ],
+     "finalAnswers": [
+      "육두구",
+      "넛맥",
+      "너트메그",
+      "넛멕"
+     ]
+    },
+    "purpose": "이 답을 알면 부엌에서 강판에 갈아 쓰는 씨앗 향신료를 알아볼 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "씨앗을 갈아 고기·에그노그에 · 반다 제도 유래"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "씨를 감싼 붉은 부분은 메이스"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "질문의 \"반다 제도\"를 역사 연도로 다시 말해 새로 떠오르는 모습이 없다",
+      "direction": "손에 쥐는 모습: 작은 달걀꼴 씨앗이고, 말리면 껍데기 속에서 알맹이가 달그락거린다",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "말린 씨앗은 달걀 모양이고 긴 쪽이 2~3센티미터쯤이다",
+      "scope": {
+       "who": "말린 씨앗",
+       "limit": "약 20.5~30mm"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "말리는 동안 알맹이가 단단한 씨껍질에서 오그라들어, 흔들면 안에서 달그락거린다",
+      "scope": {
+       "who": "말리는 씨앗",
+       "limit": "건조 과정"
+      },
+      "certainty": "fact",
+      "causal": "말리면서 알맹이가 줄어든다",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "통째 씨앗은 집에서 전용 강판에 갈아 쓸 수 있다",
+      "scope": {
+       "who": "통 씨앗",
+       "limit": "가루로도 팖"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Nutmeg&action=raw",
+      "quote": "are roughly egg-shaped, about {{Convert|20.5-30|mm|in|abbr=on}} long"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Nutmeg&action=raw",
+      "quote": "the nutmeg shrinks away from its hard seed coat until the kernels rattle in their shells when shaken"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Nutmeg&action=raw",
+      "quote": "Whole nutmeg can also be ground at home using a [[nutmeg grater]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "nutmeg",
+      "mace",
+      "메이스"
+     ],
+     "paraphrase": [
+      "고기 누린내 잡는 호두 모양 가루"
+     ],
+     "claims": [
+      "환각·독성 이야기를 힌트에 쓰기"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 4682,
+    "status": "written",
+    "hint": "달걀 모양에 길이가 2~3cm쯤 되는 씨앗입니다. 말리면 알맹이가 줄어들어 흔들 때 단단한 껍데기 안에서 달그락거립니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "달걀 모양에 길이가 2~3cm쯤 되는 씨앗입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "말리면 알맹이가 줄어들어 흔들 때 단단한 껍데기 안에서 달그락거립니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 9210,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9210,
+    "hash": "54fb5723f38a3584",
+    "grade": 3,
+    "path": "생활·상식 > 세계 언어·어원 > 외래어 어원",
+    "original": {
+     "question": "일본의 칭호에서 유래해 영어에서 경제계의 거물이나 실력자를 가리키는 낱말은 무엇일까요?",
+     "answer": "타이쿤",
+     "also": [],
+     "hint": "일본에서 ‘위대한 군주’라는 뜻으로 쇼군을 부르던 말입니다.",
+     "explain": "미국에서는 에이브러햄 링컨의 보좌관들이 대통령을 이 말로 부르기도 했습니다. 친근한 마음을 담아 붙인 별명이었습니다."
+    },
+    "answerScope": {
+     "kind": "영어 낱말(외래어)",
+     "mustDistinguish": [
+      "모굴 — 무굴 제국에서 온 거물",
+      "매그넛 — 라틴어에서 온 거물",
+      "쇼군 — 일본의 직위 자체"
+     ],
+     "finalAnswers": [
+      "타이쿤",
+      "tycoon"
+     ]
+    },
+    "purpose": "이 답을 알면 게임 제목과 경제 기사에서 만나는 거물이라는 말을 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "일본 칭호에서 유래 · 경제계 거물"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "링컨 보좌관들이 대통령을 부른 별명"
+     }
+    ],
+    "protectedText": [
+     "일본의 칭호에서 유래해 영어에서 경제계의 거물이나 실력자를 가리키는 낱말은 무엇일까요?",
+     "미국에서는 에이브러햄 링컨의 보좌관들이 대통령을 이 말로 부르기도 했습니다.",
+     "친근한 마음을 담아 붙인 별명이었습니다."
+    ],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "일본 옛 칭호를 이미 알아야 하고, 게임 이름 같은 겪는 단서가 없다",
+      "direction": "겪는 단서: 놀이공원을 짓거나 가게를 굴리는 경영 게임의 제목에서 자주 보는 말. 특정 게임 제목을 영어로 적거나 제목 빈칸 꼴로 쓰지 않기",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "놀이공원을 짓고 운영하는 게임 시리즈 RollerCoaster Tycoon의 제목에 이 낱말이 들어 있다",
+      "scope": {
+       "who": "RollerCoaster Tycoon 시리즈",
+       "limit": "1999년 첫 작품부터"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "경영자가 되어 가게나 업소를 운영하는 게임 갈래의 이름에도 이 말이 붙는다",
+      "scope": {
+       "who": "경영 게임",
+       "limit": "게임 갈래"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=RollerCoaster_Tycoon&action=raw",
+      "quote": "is a series of [[construction and management simulation game]]s about building and managing an [[amusement park]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%83%80%EC%9D%B4%EC%BF%A4&action=raw",
+      "quote": "경영자가 되어 가게나 업소를 운영하는 게임이다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "tycoon",
+      "롤러코스터"
+     ],
+     "paraphrase": [
+      "대군",
+      "위대한 군주"
+     ],
+     "claims": [
+      "모든 경영 게임 제목에 붙는다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9210,
+    "status": "written",
+    "hint": "가게를 운영하는 경영 게임의 한 갈래를 이렇게 부릅니다. 놀이공원을 짓고 운영하는 게임 시리즈 제목에도 이 말이 들어갑니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "가게를 운영하는 경영 게임의 한 갈래를 이렇게 부릅니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "놀이공원을 짓고 운영하는 게임 시리즈 제목에도 이 말이 들어갑니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 200,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 200,
+    "hash": "a663189359f17720",
+    "grade": 1,
+    "path": "생활·상식 > 세계 음식·요리 > 아메리카 음식",
+    "original": {
+     "question": "손바닥만 한 토르티야에 소를 얹고 접어 손으로 먹는 멕시코 전통 음식은 무엇일까요?",
+     "answer": "타코",
+     "also": [],
+     "hint": "미국에서는 바삭한 하드셸 형태도 생겼습니다.",
+     "explain": "이름은 멕시코 은광 광부들이 쓰던 폭약 심지의 마개에서 왔다는 설이 있습니다."
+    },
+    "answerScope": {
+     "kind": "멕시코 음식 이름",
+     "mustDistinguish": [
+      "부리토 — 큰 밀 토르티야로 말아 싼 것",
+      "케사디야 — 치즈를 넣어 구운 것"
+     ],
+     "finalAnswers": [
+      "타코"
+     ]
+    },
+    "purpose": "이 답을 알면 멕시코 음식 이름의 유래설을 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "explain"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "손바닥만 한 토르티야에 소를 얹어 접어 손으로 먹는 음식"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "미국의 바삭한 하드셸"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "사실",
+      "text": "광부들의 타코는 화약을 종이에 싼 장약 자체(마개 꼴)이지 \"폭약 심지의 마개\"가 아님",
+      "why": "맞는 사실: 멕시코 은광 광부들이 화약을 종이에 싸서 만든 기폭제를 타코라고 부른 데서 왔다는 설이 있다",
+      "direction": "마개·심지라는 말을 빼고: 은광 광부들이 화약을 종이에 싸 만든 기폭제를 타코라 했고, 음식을 싼 모습이 비슷해 그 이름이 붙었다는 설(F1). \"설이 있다\"를 지키기",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "18세기 멕시코 은광 광부들이 광석을 캐낼 때 쓰던, 화약을 종이에 싼 기폭제를 타코라 불렀고, 비슷하게 토르티야에 음식을 싼 것을 그렇게 부르게 됐다는 설이 있다",
+      "scope": {
+       "who": "음식 이름 타코",
+       "limit": "여러 설 가운데 하나 · 어원은 분명하지 않음"
+      },
+      "certainty": "legend",
+      "causal": "없음",
+      "sourceId": "S1"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%83%80%EC%BD%94&action=raw",
+      "quote": "([[화약]]을 종이에 싼) 기폭제를"
+     }
+    ],
+    "forbidden": {
+     "words": [],
+     "paraphrase": [],
+     "claims": [
+      "폭약 심지의 마개",
+      "어원이 확정됐다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 200,
+    "status": "written",
+    "explain": "18세기 멕시코 은광에서 광부들이 화약을 종이에 싸서 만든 기폭제를 ‘타코’라고 불렀다는 이야기가 있습니다. 토르티야로 음식을 싼 모습이 이와 닮아 같은 이름이 붙었다는 설입니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "18세기 멕시코 은광에서 광부들이 화약을 종이에 싸서 만든 기폭제를 ‘타코’라고 불렀다는 이야기가 있습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "토르티야로 음식을 싼 모습이 이와 닮아 같은 이름이 붙었다는 설입니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ]
+  },
+  {
+   "id": 12825,
+   "newIs": {
+    "hint": "Y",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12825,
+    "hash": "bed3e5c794e486aa",
+    "grade": 2,
+    "path": "생활·상식 > 세계 언어·어원 > 외래어 어원",
+    "original": {
+     "question": "라틴어로 여섯 번째 시간을 뜻하는 말에서 온 스페인어 낮잠 이름은 무엇일까요?",
+     "answer": "시에스타",
+     "also": [],
+     "hint": "지중해에서 라틴아메리카와 필리핀에 이르기까지 더운 지역에 널리 남은 관습입니다.",
+     "explain": "시에스타는 로마 시대 지중해 연안에 뿌리를 둔 낮잠입니다. 영어권 언론은 스페인과 포르투갈의 긴 점심 휴식 전체를 이 낮잠과 섞어 말하기도 합니다."
+    },
+    "answerScope": {
+     "kind": "낮잠 관습의 이름",
+     "mustDistinguish": [
+      "파워냅 — 현대의 짧은 낮잠",
+      "피에스타 — 축제"
+     ],
+     "finalAnswers": [
+      "시에스타"
+     ]
+    },
+    "purpose": "이 답을 알면 스페인 여행에서 낮에 가게가 문을 닫는 관습을 이해할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "라틴어 여섯 번째 시간에서 온 스페인어 낮잠 이름"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "",
+      "why": "퍼진 지역만 말해 새로 떠오르는 장면이 없다",
+      "direction": "거리의 장면: 스페인에서 한낮에 많은 가게와 박물관까지 문을 닫게 하던 관습",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "",
+      "why": "뒤 문장 \"영어권 언론은 … 섞어 말하기도\"는 언론의 말버릇 곁가지라 앞 내용을 돕지 않는다",
+      "direction": "언론 말버릇은 빼고: 로마에서는 새벽부터 시간을 세어 여섯 번째 시가 정오 무렵이었다(F2). 덧붙이려면 카를 대제의 여름 낮잠(F3)",
+      "uses": [
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "스페인에서는 이 시간에 많은 상점과 박물관까지 문을 닫는다고 소개된다",
+      "scope": {
+       "who": "스페인의 상점·박물관",
+       "limit": "많은 곳(전부 아님)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "라틴어 \"여섯 번째 시\"는 새벽부터 세기 때문에 정오 무렵에 해당한다",
+      "scope": {
+       "who": "로마식 시간 세기",
+       "limit": "어원"
+      },
+      "certainty": "fact",
+      "causal": "새벽부터 세어 정오 무렵이 된다",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "카를 대제의 전기에는 여름에 점심을 먹고 옷을 벗고 두세 시간 쉬었다는 낮잠 이야기가 나온다",
+      "scope": {
+       "who": "카를 대제",
+       "limit": "아인하르트의 전기 · 여름철"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8A%A4%ED%8E%98%EC%9D%B8&action=raw",
+      "quote": "많은 상점과 박물관조차 이 시간에는 문을 닫으며"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Siesta&action=raw",
+      "quote": "('sixth [hour]', counting from dawn, hence \"midday rest\")"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Siesta&action=raw",
+      "quote": "In summer, after his midday meal, he would eat some fruit and take another drink"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "siesta"
+     ],
+     "paraphrase": [
+      "여섯 번째",
+      "낮에 자는 잠"
+     ],
+     "claims": [
+      "지금 스페인 전역이 반드시 문을 닫는다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12825,
+    "status": "written",
+    "hint": "스페인에서는 이 시간에 많은 상점은 물론 박물관까지 문을 닫곤 합니다.",
+    "explain": "로마에서는 새벽부터 시간을 셌습니다. 그래서 시에스타의 어원이 된 ‘여섯 번째 시’는 정오 무렵이었습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "스페인에서는 이 시간에 많은 상점은 물론 박물관까지 문을 닫곤 합니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "로마에서는 새벽부터 시간을 셌습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "그래서 시에스타의 어원이 된 ‘여섯 번째 시’는 정오 무렵이었습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 2586,
+   "newIs": {
+    "question": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2586,
+    "hash": "7d0449311ac510c2",
+    "grade": 1,
+    "path": "생활·상식 > 세계 음식·요리 > 조리법·조리 도구",
+    "original": {
+     "question": "내부 압력을 높여 물의 끓는 온도를 올리고, 음식이 더 빨리 익게 하는 조리 도구는 무엇일까요?",
+     "answer": "압력솥",
+     "also": [
+      "압력밥솥"
+     ],
+     "hint": "뚜껑 위의 추가 칙칙거리며 돌고 김을 뿜는 냄비입니다.",
+     "explain": "1679년 프랑스 물리학자 드니 파팽이 조리 시간을 줄이려고 만든 증기 찜통이 시초입니다."
+    },
+    "answerScope": {
+     "kind": "조리 도구 이름",
+     "mustDistinguish": [
+      "찜통·찜기 — 밀폐하지 않고 김으로 찜",
+      "전기밥솥 — 밀폐 고온이 아닌 보온·취사 기구"
+     ],
+     "finalAnswers": [
+      "압력솥",
+      "압력밥솥"
+     ]
+    },
+    "purpose": "이 답을 알면 높은 곳이나 질긴 재료를 빨리 익힐 때 어떤 냄비를 왜 쓰는지 설명할 수 있다",
+    "rewrite": [
+     "question"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "hint",
+      "keepsWhat": "뚜껑 위의 추가 칙칙 돌고 김을 뿜는 냄비"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1679년 파팽의 증기 찜통이 시초"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "Q9",
+      "text": "",
+      "why": "질문의 \"내부 압력\"을 옮기고 도구 갈래말 \"솥\"만 붙이면 답이 된다 / 모자란 단서: \"압력\"이라는 말 없이 물을 100도보다 높게 끓게 하는 방식이나 뚜껑을 꽉 잠그는 모습 / 압력 → 압력솥",
+      "direction": "질문에서 도구를 그대로 말해 주는 낱말을 빼고, 뚜껑을 꽉 잠가 김을 가두어 물이 100도보다 높은 온도에서 끓게 하는 모습으로 묻기",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "뚜껑을 밀폐한 용기에 김을 가둬 물이 100~121도에서 끓게 하며 조리한다",
+      "scope": {
+       "who": "이 조리 도구",
+       "limit": "대기압보다 1기압 높을 때 최고 121도"
+      },
+      "certainty": "fact",
+      "causal": "김을 가두어 끓는 온도가 올라간다",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "일반 끓이기에 견주어 절반에서 4분의 1 시간에 익힐 수 있다",
+      "scope": {
+       "who": "같은 도구",
+       "limit": "일반 끓이기와 비교"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "요즘 제품은 안에 김이 찬 동안에는 뚜껑이 안 열리게 잠금장치가 있다",
+      "scope": {
+       "who": "현대 제품",
+       "limit": "모든 현대 제품이라고 문서가 적음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pressure_cooker&action=raw",
+      "quote": "gives higher cooking temperatures between {{convert|100|-|121|C|F}}"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pressure_cooker&action=raw",
+      "quote": "it permits cooking in between a half and a quarter the time of conventional boiling"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pressure_cooker&action=raw",
+      "quote": "a safety lock prevents opening while under pressure"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "압력"
+     ],
+     "paraphrase": [
+      "누르는 힘",
+      "기압"
+     ],
+     "claims": [
+      "추·파팽 이야기를 질문으로 가져오기",
+      "모든 음식이 4배 빨리 익는다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2586,
+    "status": "written",
+    "question": "뚜껑을 꽉 잠가 김을 가두면 물이 100℃보다 높은 온도에서 끓습니다. 이 방식으로 음식을 빨리 익히는 조리 도구는 무엇일까요?",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "뚜껑을 꽉 잠가 김을 가두면 물이 100℃보다 높은 온도에서 끓습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "이 방식으로 음식을 빨리 익히는 조리 도구는 무엇일까요?",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 9381,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9381,
+    "hash": "b57727c1b608e8d2",
+    "grade": 1,
+    "path": "생활·상식 > 세계 음식·요리 > 조리법·조리 도구",
+    "original": {
+     "question": "끝이 여러 갈래로 갈라져 음식을 찍어 먹는 식탁 도구는 무엇일까요?",
+     "answer": "포크",
+     "also": [
+      "식탁용 포크"
+     ],
+     "hint": "페르시아의 일부 상류층도 비슷한 식기를 썼다는 기록이 있습니다.",
+     "explain": "개인용 포크는 동로마 제국에서 일찍부터 쓰인 것으로 알려져 있습니다. 포크 사용을 허영으로 본 사람도 있었고, 영국에서 흔한 식기로 자리 잡기까지는 시간이 걸렸습니다."
+    },
+    "answerScope": {
+     "kind": "식탁 도구 이름",
+     "mustDistinguish": [
+      "젓가락 — 두 가닥 막대",
+      "숟가락 — 떠먹는 도구",
+      "꼬치 — 한 갈래"
+     ],
+     "finalAnswers": [
+      "포크",
+      "식탁용 포크"
+     ]
+    },
+    "purpose": "이 답을 알면 양식 상차림에서 나이프와 짝인 도구를 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "끝이 여러 갈래 · 음식을 찍어 먹는 식탁 도구"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "동로마의 개인용 사용 · 허영으로 본 시선 · 영국에 늦게 퍼짐"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "누가 썼는지의 연혁이라 도구 모습이 새로 떠오르지 않는다",
+      "direction": "함께 쓰는 것과 견줌: 고기를 썰 때 한 손의 나이프와 짝을 이뤄 다른 손에서 붙잡아 주는 것. 또는 이름이 농기구 쇠스랑을 뜻하던 라틴어에서 왔다는 길",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "음식을 찔러 붙잡아 두고 나이프로 썰거나, 입으로 들어 올리는 데 쓴다",
+      "scope": {
+       "who": "이 도구",
+       "limit": "쓰임"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "영어 이름은 쇠스랑(건초 갈퀴)을 뜻하는 라틴어 furca에서 왔다",
+      "scope": {
+       "who": "영어 낱말",
+       "limit": "어원"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Fork&action=raw",
+      "quote": "either to hold them to cut with a [[Table knife|knife]] or to lift them to the mouth"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Fork&action=raw",
+      "quote": "from {{langx|la|furca}} '[[pitchfork]]'"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "fork"
+     ],
+     "paraphrase": [
+      "삼지창"
+     ],
+     "claims": [
+      "페르시아 이야기 반복",
+      "\"4세기부터\" 같은 연도"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9381,
+    "status": "written",
+    "hint": "한 손으로 나이프를 쥐고 음식을 썰 때, 다른 손으로는 이 도구를 써서 음식을 고정합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "한 손으로 나이프를 쥐고 음식을 썰 때, 다른 손으로는 이 도구를 써서 음식을 고정합니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 13689,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 13689,
+    "hash": "c15488b0baf2c0f4",
+    "grade": 1,
+    "path": "생활·상식 > 세계 언어·어원 > 외래어 어원",
+    "original": {
+     "question": "햇볕을 가리려고 해변이나 야외 테이블에 펼쳐 두는 큰 우산을 외래어로 무엇이라고 할까요?",
+     "answer": "파라솔",
+     "also": [],
+     "hint": "해수욕장에서 대여 요금표에 ‘비치 ○○○’이라고 적힌 물건입니다.",
+     "explain": "파라솔은 ‘햇빛을 막아 주는 것’이라는 뜻의 이탈리아어 ‘parasole’에서 왔습니다."
+    },
+    "answerScope": {
+     "kind": "햇볕 가림 우산(외래어)",
+     "mustDistinguish": [
+      "차양·어닝 — 벽에 달아 내리는 천",
+      "텐트·타프 — 여러 기둥의 천막",
+      "우산 — 비를 막는 것"
+     ],
+     "finalAnswers": [
+      "파라솔",
+      "비치파라솔"
+     ]
+    },
+    "purpose": "이 답을 알면 바닷가에서 햇볕 가림 도구를 빌릴 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "햇볕 가리려 해변·야외 테이블에 펼치는 큰 우산(외래어)"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "이탈리아어 parasole(햇빛 막기) 어원"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "leak",
+      "text": "",
+      "why": "○ 세 개가 글자 수를 알려 주고 \"비치 ○○○\" 빈칸 채우기가 된다",
+      "direction": "빈칸(○)을 없애고 모양으로: 살을 펼친 천 지붕을 긴 기둥 하나가 받치고, 들고 다니기보다 한자리에 세워 두고 쓰는 일이 많다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "접히는 덮개를 나무·금속 살이 받치고, 그것을 나무·금속·플라스틱 기둥에 단 구조다",
+      "scope": {
+       "who": "우산류(파라솔 포함)",
+       "limit": "일반 구조"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "여러 사람의 햇볕을 가리는 큰 것은 고정하거나 반쯤 고정해 두고 쓰는 일이 많다",
+      "scope": {
+       "who": "큰 것",
+       "limit": "often"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "표준국어대사전은 주로 해수욕장 따위에서 햇볕을 가리려고 쳐 놓는 큰 양산으로 풀이한다",
+      "scope": {
+       "who": "국어 낱말",
+       "limit": "사전 뜻"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Umbrella&action=raw",
+      "quote": "supported by wooden or metal ribs that is mounted on a wooden, metal, or plastic pole"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Umbrella&action=raw",
+      "quote": "are often used as fixed or semi-fixed devices"
+     },
+     {
+      "id": "S3",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%ED%8C%8C%EB%9D%BC%EC%86%94",
+      "quote": "주로 해수욕장 따위에서 햇볕을 가리기 위하여 쳐 놓는 큰 양산."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "parasol",
+      "비치"
+     ],
+     "paraphrase": [
+      "큰 양산",
+      "햇빛 막아 주는 것"
+     ],
+     "claims": [
+      "모래에 꽂는 방식 단정(연 문서 없음)",
+      "글자 수 알려 주기"
+     ]
+    },
+    "short": [
+     "hint: 질문과 완전히 다른 길의 단서는 구조·놓는 방식뿐이라 약함"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 13689,
+    "status": "written",
+    "hint": "기둥 하나에 여러 개의 살이 달려 펼친 덮개를 받칩니다. 여럿이 함께 쓰는 큰 것은 한자리에 고정해 두는 경우가 많습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "기둥 하나에 여러 개의 살이 달려 펼친 덮개를 받칩니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "여럿이 함께 쓰는 큰 것은 한자리에 고정해 두는 경우가 많습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 501,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 501,
+    "hash": "28ed6578a9b96a11",
+    "grade": 1,
+    "path": "생활·상식 > 세계 언어·어원 > 외래어 어원",
+    "original": {
+     "question": "영어에 들어간 'tsunami'는 본래 '항구의 파도'라는 뜻입니다. 어느 언어에서 빌린 말일까요?",
+     "answer": "일본어",
+     "also": [
+      "일어",
+      "일본말"
+     ],
+     "hint": "한자와 가나를 섞어 쓰는 언어입니다.",
+     "explain": "이 말의 유래는 먼바다에서 파도를 느끼지 못한 어부들이 항구로 돌아와 피해를 보고 붙인 이름이라고 흔히 설명됩니다."
+    },
+    "answerScope": {
+     "kind": "언어 이름",
+     "mustDistinguish": [
+      "중국어 — 津波를 한자만 보고 고를 수 있음",
+      "하와이어 — 태평양 말로 오해"
+     ],
+     "finalAnswers": [
+      "일본어",
+      "일어",
+      "일본말"
+     ]
+    },
+    "purpose": "이 답을 알면 국제어가 된 쓰나미의 뜻을 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "영어 tsunami의 뜻 \"항구의 파도\" · 빌려 온 언어"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "한자와 가나를 섞어 쓰는 언어"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "이 말의 유래는 먼바다에서",
+      "why": "\"유래는 … 이름이라고 설명됩니다\"로 주어와 서술어가 어긋남",
+      "direction": "주어를 \"이 이름\"으로 바로잡기: 어부들이 항구의 피해를 보고 붙였다는 설명이 흔히 전해진다(F1)",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "먼바다에서 파도를 느끼지 못한 어부들이 항구에 돌아와 보니 항구가 해일에 휩쓸려 있었다는 데서 이 이름이 붙었다고 흔히 설명된다",
+      "scope": {
+       "who": "쓰나미라는 이름",
+       "limit": "흔한 설명"
+      },
+      "certainty": "legend",
+      "causal": "흔한 설명이 말하는 이름의 까닭: 어부가 본 항구의 피해",
+      "sourceId": "S1"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A7%80%EC%A7%84%ED%95%B4%EC%9D%BC&action=raw",
+      "quote": "먼바다에서는 파도를 느끼지 못했던 [[어부]]들이 항구에 돌아와 보니 항구가 해일에 휩쓸려 있었다는 데서 이런 이름이 붙었다고 흔히 설명된다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "일본"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "어부가 실제로 지었다고 단정"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 501,
+    "status": "written",
+    "explain": "먼바다에서는 파도를 느끼지 못한 어부들이 돌아와 보니 항구가 해일에 휩쓸려 있었다고 합니다. 이때 어부들이 본 광경에서 ‘쓰나미’라는 이름이 나왔다고 전해집니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "먼바다에서는 파도를 느끼지 못한 어부들이 돌아와 보니 항구가 해일에 휩쓸려 있었다고 합니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "이때 어부들이 본 광경에서 ‘쓰나미’라는 이름이 나왔다고 전해집니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 5190,
+   "newIs": {
+    "hint": "X",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5190,
+    "hash": "400491b676ea5d02",
+    "grade": 2,
+    "path": "생활·상식 > 세계 언어·어원 > 외국어 표현",
+    "original": {
+     "question": "나와 똑같이 생긴 또 하나의 나를 가리키는 말로, 마주치면 불길하다는 속설이 있는 존재를 무엇이라고 할까요?",
+     "answer": "도플갱어",
+     "also": [],
+     "hint": "괴테는 몸의 눈이 아니라 마음의 눈으로 자신의 모습이 다가오는 것을 보았다고 썼습니다.",
+     "explain": "장 파울은 1796년 소설 「지벤케스」에서 두 인물을 가리키는 말 Doppeltgänger를 썼습니다. 오늘날과 같은 철자의 Doppelgänger도 이 소설에 나오지만, 두 코스 요리가 함께 나오는 전혀 다른 뜻이었습니다."
+    },
+    "answerScope": {
+     "kind": "초자연적 분신을 가리키는 말",
+     "mustDistinguish": [
+      "쌍둥이 — 실제 형제",
+      "닮은꼴(닮은 사람) — 초자연 존재가 아님",
+      "유령 — 죽은 사람의 혼"
+     ],
+     "finalAnswers": [
+      "도플갱어",
+      "도펠겡거",
+      "도펠겡어",
+      "도플겡어"
+     ]
+    },
+    "purpose": "이 답을 알면 소설·영화의 \"또 다른 나\" 설정을 알아볼 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "나와 똑같이 생긴 또 하나의 나 · 마주치면 불길하다는 속설"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "한 사람의 일화이고 질문의 \"나를 마주치면\"을 다시 말한 것에 가깝다",
+      "direction": "이야기에서 겪는 모습: 소설·영화에서 주인공과 똑같은 얼굴로 나타나는 \"사악한 쌍둥이\"(F1). 한 사람 일화만으로 쓰지 말고, 시인 셸리의 말은 보탬(F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "",
+      "why": "뒤 문장의 \"두 코스 요리\" 이야기가 정답 이해를 돕지 않고 헷갈리게 한다",
+      "direction": "두 코스 요리를 빼고: 독일어로 겹을 뜻하는 말과 걷는 이를 합친 말(F3)이며 장 파울의 1796년 소설에서 처음 보인다(F4)",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "문학에서는 주인공의 \"사악한 쌍둥이\"가 이 존재의 한 예로 꼽힌다",
+      "scope": {
+       "who": "문학 속 예",
+       "limit": "한 예"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "영국 시인 퍼시 셸리는 자기 자신의 분신을 만났다고 말했다고, 부인 메리 셸리의 편지가 전한다",
+      "scope": {
+       "who": "퍼시 셸리",
+       "limit": "메리 셸리가 편지에 전한 말"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "이 말은 \"둘·겹\"을 뜻하는 Doppel과 \"걷는 이\"를 뜻하는 Gänger를 합친 독일어다",
+      "scope": {
+       "who": "독일어 낱말",
+       "limit": "어원"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "장 파울이 1796년 소설 「지벤케스」에서 처음 썼는데 그때 형태는 Doppeltgänger였다",
+      "scope": {
+       "who": "장 파울",
+       "limit": "알려진 첫 사용"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Doppelg%C3%A4nger&action=raw",
+      "quote": "A literary example of a doppelgänger is the [[evil twin]] of the protagonist."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Doppelg%C3%A4nger&action=raw",
+      "quote": "she relayed Percy's claims to her that he had met his own doppelgänger"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Doppelg%C3%A4nger&action=raw",
+      "quote": "a compound noun composed of {{lang|de|Doppel}} ('double') and {{lang|de|Gänger}} ('walker' and 'goer')"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Doppelg%C3%A4nger&action=raw",
+      "quote": "The first-known use, in the form {{lang|de|Doppeltgänger}}, occurs in the novel"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "doppelganger",
+      "doppelgänger"
+     ],
+     "paraphrase": [
+      "이중으로 걷는 사람",
+      "더블 워커",
+      "분신"
+     ],
+     "claims": [
+      "셸리가 실제로 보았다",
+      "보면 죽는다고 단정"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5190,
+    "status": "written",
+    "hint": "문학 작품에서 주인공의 ‘사악한 쌍둥이’로 등장하기도 합니다.",
+    "explain": "도플갱어는 ‘겹’을 뜻하는 독일어 Doppel과 ‘걷는 사람’을 뜻하는 Gänger를 합친 말입니다. 장 파울의 1796년 소설 《지벤케스》에 Doppeltgänger라는 형태로 처음 등장했습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "문학 작품에서 주인공의 ‘사악한 쌍둥이’로 등장하기도 합니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "도플갱어는 ‘겹’을 뜻하는 독일어 Doppel과 ‘걷는 사람’을 뜻하는 Gänger를 합친 말입니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "장 파울의 1796년 소설 《지벤케스》에 Doppeltgänger라는 형태로 처음 등장했습니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 4824,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 4824,
+    "hash": "027edb8f35c5aad8",
+    "grade": 3,
+    "path": "스포츠·게임 > 격투기·육상·수영 > 태권도·유도·씨름",
+    "original": {
+     "question": "일본 스모 선수 서열의 가장 높은 지위로, 강등되는 대신 기량을 지키지 못하면 은퇴를 요구받는 자리를 무엇이라고 할까요?",
+     "answer": "요코즈나",
+     "also": [
+      "요코주나"
+     ],
+     "hint": "1993년 하와이 출신 아케보노가 외국인으로서 이 자리에 올랐습니다.",
+     "explain": "이름은 허리에 두르는 흰 밧줄에서 왔습니다. 최대 20kg에 이르는 이 밧줄은 경기 중이 아니라 씨름판에 들어서는 의식 때 맵니다."
+    },
+    "answerScope": {
+     "kind": "스모 최고 지위 이름",
+     "mustDistinguish": [
+      "오제키 — 바로 아래 지위",
+      "세키와케 — 더 아래",
+      "그랜드슬램·챔피언 — 지위 이름이 아님"
+     ],
+     "finalAnswers": [
+      "요코즈나",
+      "요코주나"
+     ]
+    },
+    "purpose": "이 답을 알면 스모 중계에서 방석이 날아가는 까닭을 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "스모 서열 최고 지위 · 강등 대신 은퇴 요구"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "허리에 두르는 흰 밧줄 · 최대 20kg · 씨름판 입장 의식"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "한 선수의 승급 이력이라 모르는 사람을 지위 이름으로 이끌지 못한다",
+      "direction": "경기장 장면: 이 자리의 선수가 아래 선수에게 지면 관중석에서 방석이 날아든다(F1). 보태려면 오제키 위의 자리(F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 지위의 선수가 아래 서열 선수에게 지면 관중이 방석을 씨름판으로 던지곤 한다",
+      "scope": {
+       "who": "이 지위의 선수와 관중",
+       "limit": "흔한 일이지만 원칙적으로 금지된 행동"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "대개 바로 아래 지위인 오제키가 두 대회를 잇따라 우승하거나 그에 준하는 성적을 내야 승급 후보가 된다",
+      "scope": {
+       "who": "오제키",
+       "limit": "일반 기준"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sumo&action=raw",
+      "quote": "it is common and expected for audience members to throw their seat cushions into the ring"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sumo&action=raw",
+      "quote": "must win the championship for two consecutive tournaments or an \"equivalent performance\" to be considered for promotion"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "yokozuna",
+      "横綱",
+      "横"
+     ],
+     "paraphrase": [
+      "가로 밧줄",
+      "허리띠를 가로로"
+     ],
+     "claims": [
+      "밧줄·의식 이야기(해설의 몫)",
+      "방석 던지기가 허용된 관례"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 4824,
+    "status": "written",
+    "hint": "오제키보다 한 단계 높은 자리입니다. 이 자리에 오른 선수가 자신보다 서열이 낮은 선수에게 지면 관중석에서 씨름판으로 방석이 날아들곤 합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "오제키보다 한 단계 높은 자리입니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "이 자리에 오른 선수가 자신보다 서열이 낮은 선수에게 지면 관중석에서 씨름판으로 방석이 날아들곤 합니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 136,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 136,
+    "hash": "064e5fdb59784d38",
+    "grade": 2,
+    "path": "스포츠·게임 > 격투기·육상·수영 > 태권도·유도·씨름",
+    "original": {
+     "question": "유도에서 메치기·누르기·조르기·꺾기로 얻을 수 있고, 권투의 KO에 견주기도 하는 최고 점수는 무엇일까요?",
+     "answer": "한판",
+     "also": [
+      "이폰",
+      "잇폰",
+      "한판승"
+     ],
+     "hint": "같은 선수가 절반을 두 번 얻어도 이 점수로 인정됩니다.",
+     "explain": "누르기로 한판을 얻으려면 20초 동안 이어서 눌러야 합니다. 메치기는 속도·힘·등으로 떨어짐·끝까지의 제어를 따집니다."
+    },
+    "answerScope": {
+     "kind": "유도 점수 이름",
+     "mustDistinguish": [
+      "절반 — 둘이 모여 같은 효과",
+      "유효 — 더 낮은 점수",
+      "판정승 — 점수 이름이 아님"
+     ],
+     "finalAnswers": [
+      "한판",
+      "이폰",
+      "잇폰",
+      "한판승"
+     ]
+    },
+    "purpose": "이 답을 알면 유도 중계에서 경기가 갑자기 끝나는 까닭을 알 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "메치기·누르기·조르기·꺾기 · 권투 KO에 견주는 최고 점수"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "절반 두 번이면 인정"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "속도·힘·등으로 떨어짐·끝까지의 제어를 따집니다",
+      "why": "가운뎃점으로 이은 \"등으로\"가 \"~ 등으로\"처럼 읽히고, 번역한 목록을 붙인 말투다",
+      "direction": "가운뎃점 목록 대신 말로 풀기: 메치기는 얼마나 빠르고 힘차게, 상대 등이 바닥에 닿게, 끝까지 다스렸는지를 본다(F2). 누르기 20초(F1)는 그대로 살리기",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "누르기로 얻으려면 20초 동안 이어서 눌러야 한다",
+      "scope": {
+       "who": "누르기 기술",
+       "limit": "유도 규칙"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "메치기는 속도, 힘, 상대가 등을 대고 떨어지는지, 착지가 끝날 때까지 잘 다스리는지 네 가지를 본다",
+      "scope": {
+       "who": "메치기 기술",
+       "limit": "판정 기준"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "이 점수가 선언되면 경기는 곧바로 끝난다",
+      "scope": {
+       "who": "유도 경기",
+       "limit": "유도"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Ippon&action=raw",
+      "quote": "the pin must be held continuously for 20 seconds"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Ippon&action=raw",
+      "quote": "the four granting criteria are speed, force, landing on the back and skilful control"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9C%A0%EB%8F%84&action=raw",
+      "quote": "한판이 선언되면 즉시 종료된다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "ippon",
+      "잇폰",
+      "이폰"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "누르기 시간을 20초 아닌 값으로"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 136,
+    "status": "written",
+    "explain": "한판이 선언되면 경기는 바로 끝납니다. 누르기로 한판을 따려면 상대를 20초 동안 계속 눌러야 합니다. 메치기에서는 빠르고 힘차게 상대를 메쳤는지, 상대가 등을 대고 떨어졌는지, 착지가 끝날 때까지 동작을 잘 제어했는지 봅니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "한판이 선언되면 경기는 바로 끝납니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "누르기로 한판을 따려면 상대를 20초 동안 계속 눌러야 합니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "메치기에서는 빠르고 힘차게 상대를 메쳤는지, 상대가 등을 대고 떨어졌는지, 착지가 끝날 때까지 동작을 잘 제어했는지 봅니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  }
+ ]
+}

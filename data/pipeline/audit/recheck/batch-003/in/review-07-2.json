@@ -1,0 +1,3181 @@
+{
+ "rev": "r4",
+ "batch": "review-07-2",
+ "cards": [
+  {
+   "id": 6722,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6722,
+    "hash": "414c489e18b92558",
+    "grade": 3,
+    "path": "스포츠·게임 > 올림픽·국제대회 > 종목·규정",
+    "original": {
+     "question": "펜싱에서 머리·팔·다리는 유효면에서 빠지고, 몸통과 사타구니를 칼끝으로 찔러 득점하는 종목은 무엇일까요?",
+     "answer": "플뢰레",
+     "also": [
+      "포일"
+     ],
+     "hint": "먼저 제대로 공격을 시도한 쪽의 공격권으로 득점을 가릅니다.",
+     "explain": "이름은 프랑스어로 '작은 꽃'이라는 뜻이며, 칼끝의 매듭 모양에서 유래했다고 합니다."
+    },
+    "answerScope": {
+     "kind": "펜싱의 종목(무기) 이름",
+     "mustDistinguish": [
+      "에페 — 온몸이 유효면",
+      "사브르 — 베기도 득점, 상체가 유효면"
+     ],
+     "finalAnswers": [
+      "플뢰레",
+      "포일",
+      "플러레"
+     ]
+    },
+    "purpose": "이 답을 알면 펜싱 중계를 볼 때 몸통에만 점수가 나는 경기를 구분해 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "머리·팔·다리는 빠지고 몸통·사타구니를 칼끝으로 찌른다는 득점 범위와 방식"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "프랑스어 이름 뜻(작은 꽃)과 칼끝 매듭 유래"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "먼저 제대로 공격을 시도한 쪽의 공격권",
+      "why": "공격권은 다른 펜싱 종목에도 있어 새 단서가 되지 않는다",
+      "direction": "금속 조끼를 덧입는 장면(F1)과 색 다른 불 표시(F2)로. 가벼운 연습용 칼이었다는 F3 은 보조",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "전기 판정 경기에서는 금속성 조끼(라메)가 닿은 곳이 득점 범위인지 가려 준다",
+      "scope": {
+       "who": "전자 장비를 쓰는 이 종목 선수",
+       "limit": "전자식 경기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "판정기는 득점 범위를 벗어난 찌름에는 흰색이나 노란색, 범위 안의 찌름에는 빨간색이나 초록색 불을 켠다",
+      "scope": {
+       "who": "이 종목의 전자 판정기",
+       "limit": "전자식 경기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "18세기 중엽 프랑스에서 빠르고 우아한 찌르기를 익히는 연습용 칼로 쓰였다",
+      "scope": {
+       "who": "이 칼",
+       "limit": "18세기 중엽 프랑스"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Foil_(fencing)&action=raw",
+      "quote": "a metallic foil vest, or ''lamé'', verifies that the touch is on valid target"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Foil_(fencing)&action=raw",
+      "quote": "white or yellow indicates hits not on the valid target area, and either red or green indicate hits on the valid target area"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Foil_(fencing)&action=raw",
+      "quote": "was used in France as a training weapon in the middle of the 18th century in order to practice fast and elegant thrust fencing"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "플뢰레",
+      "플러레",
+      "포일",
+      "꽃"
+     ],
+     "paraphrase": [
+      "작은 꽃",
+      "꽃 모양"
+     ],
+     "claims": [
+      "공격권이 이 종목에만 있다는 말",
+      "모든 경기에서 라메를 입는다는 말(연습용 비전자식은 제외)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6722,
+    "status": "written",
+    "hint": "전자 판정을 쓰는 경기에서는 선수들이 금속 조끼를 입습니다. 득점 범위 밖을 찌르면 판정기에 흰색이나 노란색 불이 켜집니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "전자 판정을 쓰는 경기에서는 선수들이 금속 조끼를 입습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "득점 범위 밖을 찌르면 판정기에 흰색이나 노란색 불이 켜집니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 6168,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6168,
+    "hash": "885cfcda8f1abb4f",
+    "grade": 3,
+    "path": "스포츠·게임 > 야구 > KBO",
+    "original": {
+     "question": "'야구의 신'이라 불리며 SK 와이번스를 세 차례 한국시리즈 우승으로 이끈 감독은 누구일까요?",
+     "answer": "김성근",
+     "also": [],
+     "hint": "교토에서 태어나 재일 동포 학생 방문 경기로 처음 한국에 왔습니다.",
+     "explain": "선수 시절 왼손 투수였다가 어깨 부상으로 야수로 전향했습니다. 1963년에는 인천시청전에서 노히트 노런도 기록했습니다."
+    },
+    "answerScope": {
+     "kind": "야구 감독(인명)",
+     "mustDistinguish": [
+      "김응용·김인식 등 다른 KBO 우승·한화 감독 — SK 3회 우승은 질문이 가른다"
+     ],
+     "finalAnswers": [
+      "김성근"
+     ]
+    },
+    "purpose": "이 답을 알면 SK 왕조와 야구 예능 이야기를 할 때 누구의 팀인지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "'야구의 신' 별명과 SK 3회 우승"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "왼손 투수에서 야수 전향, 1963년 노히트 노런"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "교토에서 태어나 재일 동포 학생 방문 경기",
+      "why": "답을 모르는 사람에게 이어지지 않는 개인 이력",
+      "direction": "야구 예능에서 감독을 맡은 일(F1·F2)과 혹독한 연습(F3)으로. 국내 첫 독립구단(F4)은 보조",
+      "uses": [
+       "F1",
+       "F2",
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "JTBC 야구 예능 「최강야구」의 팀 최강 몬스터즈 감독을 맡았다(2023~2025년)",
+      "scope": {
+       "who": "이 감독",
+       "limit": "2023~2025년"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "「최강야구」는 JTBC의 야구 예능 프로그램이다",
+      "scope": {
+       "who": "이 프로그램",
+       "limit": "JTBC 방송"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "맡은 팀 선수들이 '지옥 훈련'이라 불릴 만큼 많은 훈련을 하는 것으로 알려져 있다",
+      "scope": {
+       "who": "그가 맡은 팀",
+       "limit": "시즌 중·비시즌, 알려진 평판"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "context",
+      "text": "국내 첫 독립 야구단 고양 원더스의 초대 감독이었다",
+      "scope": {
+       "who": "고양 원더스",
+       "limit": "2012~2014년"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B9%80%EC%84%B1%EA%B7%BC_(%EC%95%BC%EA%B5%AC%EC%9D%B8)&action=raw",
+      "quote": "[[최강 몬스터즈]] 감독 (2023년 ~ 2025년)"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B5%9C%EA%B0%95%EC%95%BC%EA%B5%AC&action=raw",
+      "quote": "《'''최강야구'''》는 [[JTBC]]의 야구 전문 [[버라이어티 쇼|예능 프로그램]]이다"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B9%80%EC%84%B1%EA%B7%BC_(%EC%95%BC%EA%B5%AC%EC%9D%B8)&action=raw",
+      "quote": "이른바 '지옥 훈련'이라 불릴 정도로, 막대한 훈련 량을 소화해야 하는 것으로 알려져 있다"
+     },
+     {
+      "id": "S4",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B9%80%EC%84%B1%EA%B7%BC_(%EC%95%BC%EA%B5%AC%EC%9D%B8)&action=raw",
+      "quote": "대한민국 최초의 독립 야구단 [[고양 원더스 (2011-2014)|고양 원더스]]의 초대 감독으로 선임됐고"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "김성근",
+      "성근",
+      "야신"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "지금도 최강 몬스터즈 감독이라는 말",
+      "훈련 때문에 우승했다는 인과"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6168,
+    "status": "written",
+    "hint": "JTBC 야구 예능 《최강야구》에서 최강 몬스터즈를 이끌었던 감독입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "JTBC 야구 예능 《최강야구》에서 최강 몬스터즈를 이끌었던 감독입니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 6376,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6376,
+    "hash": "3cf632c8a71e46a7",
+    "grade": 3,
+    "path": "스포츠·게임 > 올림픽·국제대회 > 올림픽 상징·의례",
+    "original": {
+     "question": "코리아나가 부르고 이탈리아의 음악 프로듀서 조르조 모로데르가 작곡한 1988년 서울 올림픽 공식 주제곡은 무엇일까요?",
+     "answer": "손에 손 잡고",
+     "also": [
+      "Hand in Hand",
+      "핸드 인 핸드"
+     ],
+     "hint": "노랫말은 미국의 톰 휘틀록과 한국의 김문환 교수가 함께 썼습니다.",
+     "explain": "모로데르는 서울 아시안 게임 영상을 보며 분위기를 참고했습니다. 처음 5분 15초였던 곡은 조직위 전문위원들의 조언으로 4분 10초까지 줄었습니다."
+    },
+    "answerScope": {
+     "kind": "노래 제목",
+     "mustDistinguish": [
+      "「아침의 나라에서」 — 서울 올림픽 때 함께 알려진 다른 노래"
+     ],
+     "finalAnswers": [
+      "손에 손 잡고",
+      "Hand in Hand",
+      "핸드 인 핸드"
+     ]
+    },
+    "purpose": "이 답을 알면 88 서울 올림픽 장면에 흐르는 노래를 이해하고 말할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "코리아나, 모로데르 작곡, 1988 서울 올림픽 공식 주제곡"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "아시안 게임 영상 참고와 곡 길이를 줄인 사정"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "톰 휘틀록과 김문환 교수",
+      "why": "작사가 이름은 답을 모르는 사람에게 이어지지 않는다",
+      "direction": "후렴의 '벽을 넘어서' 대목(F1)으로. 제목 말이 들어간 앞부분은 빼고, 개회식 무대(F2)는 보조",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "후렴에는 '벽을 넘어서 우리 사는 세상 더욱 살기 좋도록', '서로서로 사랑하는 한마음 되자'는 노랫말이 있다",
+      "scope": {
+       "who": "한국어 가사",
+       "limit": "후렴 일부"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "코리아나가 서울 올림픽 개회식에서 이 곡을 불렀다",
+      "scope": {
+       "who": "코리아나",
+       "limit": "1988년 개회식"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://mediahub.seoul.go.kr/archives/2012801",
+      "quote": "벽을 넘어서 우리 사는 세상 더욱 살기 좋도록"
+     },
+     {
+      "id": "S2",
+      "url": "https://mediahub.seoul.go.kr/archives/2012801",
+      "quote": "코리아나가 개회식 당시 착용한 무대의상과 악기"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "손에",
+      "손 잡고",
+      "손잡고",
+      "Hand",
+      "핸드"
+     ],
+     "paraphrase": [
+      "두 손을 맞잡",
+      "손을 마주 잡"
+     ],
+     "claims": [
+      "판매량 수치(문서마다 다름)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6376,
+    "status": "written",
+    "hint": "후렴에서 ‘벽을 넘어서 우리 사는 세상 더욱 살기 좋도록’이라고 노래합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "후렴에서 ‘벽을 넘어서 우리 사는 세상 더욱 살기 좋도록’이라고 노래합니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 8951,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 8951,
+    "hash": "c2ceafb7f453d2c6",
+    "grade": 1,
+    "path": "스포츠·게임 > 올림픽·국제대회 > 올림픽 상징·의례",
+    "original": {
+     "question": "올림픽을 위해 그리스 올림피아에서 불을 붙여 대회 장소까지 옮기는 불꽃은 무엇일까요?",
+     "answer": "성화",
+     "also": [
+      "올림픽 성화"
+     ],
+     "hint": "채화식 날 구름이 끼면 리허설 때 미리 붙여 둔 불을 씁니다.",
+     "explain": "올림피아의 헤라 신전에서는 햇빛을 포물면 거울에 모아 첫 횃불을 밝힙니다. 그리스에서 대회 장소로 불을 나르는 봉송 의식은 칼 디엠이 1936년 베를린 대회에서 처음 도입했습니다."
+    },
+    "answerScope": {
+     "kind": "올림픽 상징(불꽃)",
+     "mustDistinguish": [
+      "성화봉(횃불 도구) — 도구가 아니라 옮기는 불꽃",
+      "성화대 — 불을 담는 시설"
+     ],
+     "finalAnswers": [
+      "성화",
+      "올림픽 성화"
+     ]
+    },
+    "purpose": "이 답을 알면 올림픽 개회식과 폐회식에서 타오르고 꺼지는 불의 뜻을 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "올림피아에서 불을 붙여 대회 장소까지 옮긴다는 것"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "헤라 신전 거울 채화와 1936년 봉송 도입"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "채화식 날 구름이 끼면",
+      "why": "채화 절차의 뒷이야기",
+      "direction": "개회식에 큰 화로에 옮겨져 타다가 폐회식에 꺼지는 장면(F1·F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "봉송은 개회식에서 큰 화로 모양의 점화대에 불을 붙이며 끝난다",
+      "scope": {
+       "who": "올림픽",
+       "limit": "대회 개회식"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "불은 대회 동안 타다가 폐회식에서 꺼진다",
+      "scope": {
+       "who": "올림픽 점화대의 불",
+       "limit": "대회 기간(2024년에는 랜턴 방식)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Olympic_flame&action=raw",
+      "quote": "which formally ends with the lighting of the Olympic [[cauldron]] during the [[Olympic opening ceremonies|opening ceremony]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Olympic_flame&action=raw",
+      "quote": "for the duration of the Games until it is extinguished during the [[Olympic closing ceremonies|Olympic closing ceremony]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "성화"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "고대부터 봉송을 했다는 말(봉송은 1936년 도입)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 8951,
+    "status": "written",
+    "hint": "개회식 때 커다란 화로 모양의 점화대에 이 불을 붙입니다. 대회 내내 타오르다가 폐회식 때 꺼집니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "개회식 때 커다란 화로 모양의 점화대에 이 불을 붙입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "대회 내내 타오르다가 폐회식 때 꺼집니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 6723,
+   "newIs": {
+    "hint": "Y",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6723,
+    "hash": "81b1875b7f12f804",
+    "grade": 1,
+    "path": "스포츠·게임 > 올림픽·국제대회 > 종목·규정",
+    "original": {
+     "question": "활로 표적을 쏘아 점수를 겨루며, 1920년 대회 뒤 빠졌다가 1972년 올림픽에 돌아온 종목은 무엇일까요?",
+     "answer": "양궁",
+     "also": [],
+     "hint": "1920년 안트베르펜에서는 ‘움직이는 새’ 표적을 맞히는 경기도 있었습니다.",
+     "explain": "올림픽 양궁에 단체전이 더해진 건 1988년입니다. 한국 선수들은 1984년 대회 이후 한 집계에서 양궁 금메달 44개 가운데 32개를 따냈습니다."
+    },
+    "answerScope": {
+     "kind": "올림픽 스포츠 종목",
+     "mustDistinguish": [
+      "사격 — 총을 쓴다(질문의 활이 가른다)"
+     ],
+     "finalAnswers": [
+      "양궁"
+     ]
+    },
+    "purpose": "이 답을 알면 올림픽에서 한국이 강한 과녁 경기의 방식과 역사를 이해할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "explain"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "활로 표적을 쏘며 1920년 뒤 빠졌다 1972년 돌아온 종목"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "1920년 안트베르펜의 '움직이는 새'",
+      "why": "옛 일화라 이어지지 않는다",
+      "direction": "과녁까지 70미터(F1)와 가운데 노란 10점 원(F2)으로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "사실",
+      "text": "단체전이 더해진 건 1988년",
+      "why": "1920년에도 단체 경기가 있었다. 고쳐야 한다",
+      "direction": "'1972년 복귀 때는 남녀 개인전뿐, 남녀 단체전은 1988년에 들어왔다'(F3·F4)로 범위를 좁히고, 1920년에도 단체 경기가 있었다는 F5 와 어긋나지 않게. 한국 성적(F6)은 한 자료의 수",
+      "uses": [
+       "F3",
+       "F4",
+       "F5",
+       "F6"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "2024년 파리 올림픽 경기는 70미터 거리 규정으로 치렀다",
+      "scope": {
+       "who": "올림픽 리커브 경기",
+       "limit": "2024년 대회"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "국제 표준 과녁은 열 개의 동심원이며 가장 안쪽 9점·10점 원은 금색(노랑)이다",
+      "scope": {
+       "who": "국제 연맹 표준 과녁",
+       "limit": "실외 표준 과녁"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "1972년 뮌헨 대회의 이 종목은 남자 개인전과 여자 개인전 두 가지였다",
+      "scope": {
+       "who": "1972년 올림픽",
+       "limit": "1972년"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "1988년 대회부터 1972년 이후 현대 올림픽 방식에 단체전이 더해졌다",
+      "scope": {
+       "who": "현대 올림픽 경기",
+       "limit": "1972년 복귀 이후"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "context",
+      "text": "1920년 안트베르펜 대회에도 단체 경기가 있었다",
+      "scope": {
+       "who": "1920년 올림픽",
+       "limit": "1920년 대회"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S5"
+     },
+     {
+      "id": "F6",
+      "role": "explain",
+      "text": "한 자료에 따르면 1984년 이후 금메달 44개 가운데 32개를 한국 선수가 따냈다",
+      "scope": {
+       "who": "한국 선수",
+       "limit": "1984년 이후, 문서 기준 시점의 한 집계(분모 44는 다른 자료로 확인 못 함)"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S6"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Archery_at_the_2024_Summer_Olympics&action=raw",
+      "quote": "held under the [[World Archery Federation|World Archery]]-approved 70-meter distance and rules"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Target_archery&action=raw",
+      "quote": "9 ring, 10 ring & inner 10 ring – gold"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Archery_at_the_1972_Summer_Olympics&action=raw",
+      "quote": "consisted of two medal events, one for men and one for women"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Archery_at_the_Summer_Olympics&action=raw",
+      "quote": "the [[1988 Summer Olympics]], when team competition was added"
+     },
+     {
+      "id": "S5",
+      "url": "https://en.wikipedia.org/w/index.php?title=Archery_at_the_1920_Summer_Olympics&action=raw",
+      "quote": "Team moving bird, 50 metres"
+     },
+     {
+      "id": "S6",
+      "url": "https://en.wikipedia.org/w/index.php?title=Archery_at_the_Summer_Olympics&action=raw",
+      "quote": "South Korean archers, who have won 32 out of 44 gold medals in archery events since 1984"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "양궁"
+     ],
+     "paraphrase": [
+      "서양식 활",
+      "서양 활"
+     ],
+     "claims": [
+      "단체전이 1988년에 처음 생겼다는 말",
+      "32/44 를 확정 통계처럼 말하는 것",
+      "과녁 지름 수치"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6723,
+    "status": "written",
+    "hint": "실외 표준 과녁에서 한가운데 노란 원은 10점, 그 둘레의 노란 고리는 9점입니다. 2024년 파리 올림픽 리커브 경기에서는 과녁까지 거리가 70미터였습니다.",
+    "explain": "1920년 안트베르펜 올림픽에도 양궁 단체전이 있었습니다. 1972년 뮌헨 대회에서는 남녀 개인전만 치렀고, 1988년 대회부터 단체전이 다시 열렸습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "실외 표준 과녁에서 한가운데 노란 원은 10점, 그 둘레의 노란 고리는 9점입니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "2024년 파리 올림픽 리커브 경기에서는 과녁까지 거리가 70미터였습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "1920년 안트베르펜 올림픽에도 양궁 단체전이 있었습니다.",
+       "f": [
+        "F5"
+       ]
+      },
+      {
+       "s": "1972년 뮌헨 대회에서는 남녀 개인전만 치렀고, 1988년 대회부터 단체전이 다시 열렸습니다.",
+       "f": [
+        "F3",
+        "F4",
+        "F5"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ]
+  },
+  {
+   "id": 7195,
+   "newIs": {
+    "question": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 7195,
+    "hash": "a3122b316fbfaaa7",
+    "grade": 2,
+    "path": "스포츠·게임 > 야구 > MLB",
+    "original": {
+     "question": "미국 프로야구에서 최상위 무대 아래에 있으며, 유망주들이 단계를 밟아 올라가는 하위 조직을 무엇이라고 할까요?",
+     "answer": "마이너리그",
+     "also": [
+      "마이너 리그 베이스볼"
+     ],
+     "hint": "싱글 A·하이 A·더블 A·트리플 A 등으로 나뉩니다.",
+     "explain": "1921년 합의로 상위 구단이 하위 구단을 소유할 수 있게 됐습니다. 브랜치 리키는 이를 이용해 세인트루이스 카디널스의 팜 시스템을 꾸렸습니다."
+    },
+    "answerScope": {
+     "kind": "미국 야구의 하위 리그 체계 이름",
+     "mustDistinguish": [
+      "팜 시스템 — 한 구단의 육성 체계",
+      "메이저리그 — 최상위"
+     ],
+     "finalAnswers": [
+      "마이너리그",
+      "마이너 리그 베이스볼",
+      "MiLB"
+     ]
+    },
+    "purpose": "이 답을 알면 미국 야구에서 선수가 승격·강등된다는 소식을 이해할 수 있다",
+    "rewrite": [
+     "question"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "question"
+    ],
+    "locked": [
+     {
+      "field": "hint",
+      "keepsWhat": "싱글 A·하이 A·더블 A·트리플 A 라는 등급 이름"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1921년 합의와 브랜치 리키의 카디널스 팜 시스템"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "범위",
+      "text": "유망주들이 단계를 밟아 올라가는 하위 조직",
+      "why": "구단 육성 체계('팜')로도 읽힌다",
+      "direction": "'여러 팀이 등급별 리그로 나뉘어 따로 시즌을 치르고 우승팀도 가리는 무대'로(F1·F2·F3). 유망주 이야기는 F4. 등급 이름은 힌트 몫이라 쓰지 않는다",
+      "uses": [
+       "F1",
+       "F2",
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "미국 메이저리그 아래에 있으며 메이저 구단과 제휴한 프로 야구 팀들로 이루어진다",
+      "scope": {
+       "who": "미국 중심의 프로 야구(캐나다·도미니카 일부 포함)",
+       "limit": "현재 체계"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "core",
+      "text": "여러 단계의 경기 수준으로 나뉜다",
+      "scope": {
+       "who": "이 체계",
+       "limit": "현재"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "소속 리그는 시즌마다 그 리그의 우승팀을 가린다(예: 인터내셔널 리그)",
+      "scope": {
+       "who": "인터내셔널 리그 등 소속 리그",
+       "limit": "한 리그의 예"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "context",
+      "text": "젊은 유망주가 메이저리그에서 뛰기 전에 실력을 키우는 기회를 준다",
+      "scope": {
+       "who": "소속 선수",
+       "limit": "현재 제휴 체계"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Minor_League_Baseball&action=raw",
+      "quote": "is a group of professional [[baseball]] organizations below [[Major League Baseball]] (MLB), constituted of teams affiliated with MLB teams"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Minor_League_Baseball&action=raw",
+      "quote": "consists of several levels of play"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=International_League&action=raw",
+      "quote": "A league champion is determined at the end of each season."
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Minor_League_Baseball&action=raw",
+      "quote": "giving young prospects a chance to develop their skills before competing in the major leagues"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "마이너",
+      "MiLB"
+     ],
+     "paraphrase": [
+      "작은 리그",
+      "2부 리그"
+     ],
+     "claims": [
+      "모든 선수가 모든 단계를 거쳐야 한다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 7195,
+    "status": "written",
+    "question": "미국 메이저리그 구단과 제휴한 야구팀들은 여러 등급의 리그에서 경기를 치릅니다. 유망주들이 실력을 키우는 이들 하위 리그를 통틀어 부르는 이름은 무엇일까요?",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "미국 메이저리그 구단과 제휴한 야구팀들은 여러 등급의 리그에서 경기를 치릅니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      },
+      {
+       "s": "유망주들이 실력을 키우는 이들 하위 리그를 통틀어 부르는 이름은 무엇일까요?",
+       "f": [
+        "F1",
+        "F2",
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ]
+  },
+  {
+   "id": 5703,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5703,
+    "hash": "66275b651877398d",
+    "grade": 3,
+    "path": "스포츠·게임 > 야구 > MLB",
+    "original": {
+     "question": "이치로가 2001년 신인왕과 MVP를 함께 받은 미국 야구 구단으로, 한때 닌텐도가 소유했던 팀은 어디일까요?",
+     "answer": "시애틀 매리너스",
+     "also": [
+      "매리너스",
+      "시애틀 마리너스",
+      "마리너스"
+     ],
+     "hint": "같은 해 116승으로 아메리칸리그 한 시즌 최다승을 기록했습니다.",
+     "explain": "1992년 닌텐도의 야마우치 히로시가 회사를 도운 도시에 보답하려고 인수했습니다. 그는 야구 경기장에 가 본 적도 없었다고 합니다."
+    },
+    "answerScope": {
+     "kind": "미국 프로야구 구단",
+     "mustDistinguish": [
+      "다른 MLB 구단 — 닌텐도 소유·이치로가 가른다"
+     ],
+     "finalAnswers": [
+      "시애틀 매리너스",
+      "매리너스",
+      "시애틀 마리너스",
+      "마리너스"
+     ]
+    },
+    "purpose": "이 답을 알면 한국·일본 선수의 미국 진출 이야기를 팀과 함께 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "이치로 2001 신인왕·MVP와 닌텐도 소유"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1992년 야마우치 히로시의 인수"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "116승으로 최다승",
+      "why": "기록은 팀을 이미 아는 사람에게만 이어진다",
+      "direction": "롯데의 이대호가 2016년 한 시즌 뛴 팀(F1·F2)이라는 길. 116승보다 낫지 않다고 보면 원문 유지도 가능",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이대호가 2016년 메이저리그에서 이 팀 소속으로 뛰었다",
+      "scope": {
+       "who": "이대호",
+       "limit": "2016년 한 시즌"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "이대호는 롯데 자이언츠에서 뛰던 타자다",
+      "scope": {
+       "who": "이대호",
+       "limit": "KBO 경력"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%B4%EB%8C%80%ED%98%B8&action=raw",
+      "quote": "* [[시애틀 매리너스]](2016년)"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%B4%EB%8C%80%ED%98%B8&action=raw",
+      "quote": "선수 시절 [[KBO 리그]]의 [[롯데 자이언츠]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "시애틀",
+      "매리너스",
+      "마리너스",
+      "Mariners"
+     ],
+     "paraphrase": [
+      "뱃사람",
+      "선원",
+      "항해"
+     ],
+     "claims": [
+      "이대호의 팀 내 성적 수치"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5703,
+    "status": "written",
+    "hint": "롯데 자이언츠의 타자였던 이대호가 2016년 메이저리그에서 한 시즌을 보낸 팀입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "롯데 자이언츠의 타자였던 이대호가 2016년 메이저리그에서 한 시즌을 보낸 팀입니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 7194,
+   "newIs": {
+    "hint": "X",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 7194,
+    "hash": "b7b1da7bc2c97f7f",
+    "grade": 2,
+    "path": "스포츠·게임 > 야구 > KBO",
+    "original": {
+     "question": "KBO 리그에서 정규 시즌이 끝난 뒤 상위 다섯 팀이 우승을 놓고 겨루는 포스트시즌을 흔히 무엇이라고 할까요?",
+     "answer": "가을야구",
+     "also": [],
+     "hint": "와일드카드 결정전에서 출발해 준플레이오프·플레이오프·한국시리즈로 이어지는 계단식 승부입니다.",
+     "explain": "2020년에는 NC 다이노스가 두산 베어스를 4승 2패로 꺾고 창단 첫 우승을 차지했습니다."
+    },
+    "answerScope": {
+     "kind": "KBO 포스트시즌을 부르는 말",
+     "mustDistinguish": [
+      "한국시리즈 — 마지막 결승전만",
+      "포스트시즌 — 질문에 이미 나온 일반 용어(답은 흔히 부르는 별칭)"
+     ],
+     "finalAnswers": [
+      "가을야구"
+     ]
+    },
+    "purpose": "이 답을 알면 야구 팬이 말하는 그 해의 목표가 무엇인지 이해할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "정규 시즌 뒤 상위 다섯 팀의 우승 다툼, 흔히 부르는 이름"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "와일드카드·준플레이오프·플레이오프·한국시리즈",
+      "why": "질문의 포스트시즌을 단계 이름으로 풀 뿐이다",
+      "direction": "LG 팬들이 이 무대에 오를 때 꺼내 입는 번쩍이는 점퍼 장면(F1). 계절 말은 쓰지 않는다",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "2020년 NC 우승",
+      "why": "한 시즌 결과뿐이라 얻는 것이 없다",
+      "direction": "계단식 방식과 4위의 1승 이점(F2·F3)을 말하고, 포스트시즌이 달리 불리는 이름이라는 F4 로 마무리",
+      "uses": [
+       "F2",
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "LG 팬에게 '유광 점퍼'는 이 무대를 상징하는 옷이다",
+      "scope": {
+       "who": "LG 트윈스 팬",
+       "limit": "2016년 기사 기준"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "와일드카드 결정전은 정규시즌 4위와 5위가 2경기를 치르며 4위에게 1승을 먼저 준다",
+      "scope": {
+       "who": "KBO 4·5위 팀",
+       "limit": "현행 방식"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "3위는 와일드카드 승자와 준플레이오프(3선승제)를 치른다",
+      "scope": {
+       "who": "KBO 3위 팀",
+       "limit": "현행 방식"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "포스트시즌은 가을 야구로도 불린다",
+      "scope": {
+       "who": "KBO 포스트시즌",
+       "limit": "별칭"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://sports.khan.co.kr/article/201609211502003",
+      "quote": "LG 팬들에게 유광 점퍼는 가을야구와 동의어나 다름없다"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=KBO_%EB%A6%AC%EA%B7%B8&action=raw",
+      "quote": "정규시즌 4위와 5위의 2경기(4위에게 1승의 어드벤티지 적용)"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=KBO_%EB%A6%AC%EA%B7%B8&action=raw",
+      "quote": "정규시즌 3위와 와일드카드 결정전 승자의 3선승제"
+     },
+     {
+      "id": "S4",
+      "url": "https://ko.wikipedia.org/w/index.php?title=KBO_%EB%A6%AC%EA%B7%B8&action=raw",
+      "quote": "포스트시즌은 가을 야구로도 불린다."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "가을"
+     ],
+     "paraphrase": [
+      "단풍",
+      "10월",
+      "서늘",
+      "찬바람"
+     ],
+     "claims": [
+      "유광 점퍼를 모든 구단 팬이 입는다는 말",
+      "별칭이 생긴 까닭(문서에서 확인 안 함)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 7194,
+    "status": "written",
+    "hint": "LG 트윈스 팬들에게 ‘유광 점퍼’는 이 무대를 상징하는 옷입니다.",
+    "explain": "가을야구의 첫 관문인 와일드카드 결정전에서는 정규 시즌 4위가 1승을 안고 5위와 맞붙습니다. 결정전 승자와 정규 시즌 3위가 겨루는 준플레이오프는 3선승제입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "LG 트윈스 팬들에게 ‘유광 점퍼’는 이 무대를 상징하는 옷입니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "가을야구의 첫 관문인 와일드카드 결정전에서는 정규 시즌 4위가 1승을 안고 5위와 맞붙습니다.",
+       "f": [
+        "F2",
+        "F3",
+        "F4"
+       ]
+      },
+      {
+       "s": "결정전 승자와 정규 시즌 3위가 겨루는 준플레이오프는 3선승제입니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 6932,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6932,
+    "hash": "ed9353b92e5637a6",
+    "grade": 1,
+    "path": "스포츠·게임 > 축구 > 축구 역사·클럽",
+    "original": {
+     "question": "축구 심판이 선수에게 경고할 때 꺼내며, 한 경기에서 두 번 받으면 퇴장으로 이어지는 카드는 무엇일까요?",
+     "answer": "옐로카드",
+     "also": [
+      "노란 카드",
+      "노란색 카드",
+      "옐로우카드"
+     ],
+     "hint": "언어가 달라도 뜻을 알리도록, 신호등의 노랑과 빨강을 구분하는 원리를 이용했습니다.",
+     "explain": "켄 애스턴이 색 카드 도입을 생각한 계기는 1966년 월드컵의 불명확한 판정 전달이었습니다. 실제 카드는 1970년 멕시코 월드컵에서 처음 쓰였습니다."
+    },
+    "answerScope": {
+     "kind": "심판이 꺼내는 경고 카드",
+     "mustDistinguish": [
+      "레드카드 — 바로 퇴장",
+      "블루카드 등 다른 카드 — 두 번 받아 퇴장은 질문이 가른다"
+     ],
+     "finalAnswers": [
+      "옐로카드",
+      "노란 카드",
+      "노란색 카드",
+      "옐로우카드"
+     ]
+    },
+    "purpose": "이 답을 알면 축구 중계에서 선수가 왜 조심하게 되는지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "경고할 때 꺼내고 두 번 받으면 퇴장"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "애스턴의 착안과 1970년 첫 사용"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "leak",
+      "text": "신호등의 노랑과 빨강",
+      "why": "색 이름이 답의 핵심이다",
+      "direction": "골 넣고 윗옷을 벗는 세리머니를 하면 받게 되는 것(F1)으로. 심판이 수첩에 이름을 적는 장면(F2)은 보조. 색 이야기는 모두 뺀다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "윗옷을 벗거나 옷으로 얼굴을 가리면 경고를 받는다",
+      "scope": {
+       "who": "축구 선수",
+       "limit": "현행 경기 규칙"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "심판은 경고받은 선수의 정보를 작은 수첩에 적으며 그래서 경고를 영어로 booking 이라고도 한다",
+      "scope": {
+       "who": "축구 심판",
+       "limit": "축구"
+      },
+      "certainty": "fact",
+      "causal": "심판이 수첩에 적기 때문에 booking 이라고도 한다",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Fouls_and_misconduct_(association_football)&action=raw",
+      "quote": "Removing one's shirt or covering one's face with the shirt will result in a caution."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Penalty_card&action=raw",
+      "quote": "The player's details are then recorded by the referee in a small notebook; hence a caution is also known as a \"booking\"."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "옐로",
+      "노란",
+      "노랑"
+     ],
+     "paraphrase": [
+      "개나리색",
+      "병아리색",
+      "신호등"
+     ],
+     "claims": [
+      "두 번 받는 것 말고 누적 정지 경기 수(대회마다 다름)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6932,
+    "status": "written",
+    "hint": "선수가 유니폼 상의를 벗거나 그 옷으로 얼굴을 가리면 심판이 이 카드를 꺼냅니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "선수가 유니폼 상의를 벗거나 그 옷으로 얼굴을 가리면 심판이 이 카드를 꺼냅니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 7599,
+   "newIs": {
+    "question": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 7599,
+    "hash": "e126c7af19b70636",
+    "grade": 3,
+    "path": "스포츠·게임 > e스포츠·비디오게임 > 콘솔 게임",
+    "original": {
+     "question": "🎳🎾⚾🕹️ — 이모지가 나타내는 게임은?",
+     "answer": "Wii 스포츠",
+     "also": [
+      "위 스포츠",
+      "Wii Sports",
+      "닌텐도 위 스포츠"
+     ],
+     "hint": "2006년 리모컨을 휘둘러 하는 체감형 운동 게임",
+     "explain": "이모지: 볼링 · 테니스 · 야구 · 게임 컨트롤러"
+    },
+    "answerScope": {
+     "kind": "비디오 게임 제목",
+     "mustDistinguish": [
+      "Wii Sports Resort(2009) — 후속작",
+      "Nintendo Switch Sports(2022) — 후속 계열"
+     ],
+     "finalAnswers": [
+      "Wii 스포츠",
+      "위 스포츠",
+      "Wii Sports",
+      "닌텐도 위 스포츠"
+     ]
+    },
+    "purpose": "이 답을 알면 몸을 움직여 하는 가정용 게임이 널리 퍼진 계기를 이해할 수 있다",
+    "rewrite": [
+     "question"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "question"
+    ],
+    "locked": [
+     {
+      "field": "hint",
+      "keepsWhat": "2006년, 리모컨을 휘두르는 체감형 운동 게임"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "이모지 풀이(볼링·테니스·야구·컨트롤러)"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "범위",
+      "text": "이모지가 나타내는 게임은?",
+      "why": "후속작과 갈리도록 2006년에 나온 첫 작품임을 넣어야 한다",
+      "direction": "이모지는 그대로 두고 '2006년에 나온 첫 작품'이라는 말을 붙인다(F1). 리모컨 조작 설명은 힌트 몫",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "2006년에 나온 스포츠 게임이다",
+      "scope": {
+       "who": "첫 작품",
+       "limit": "2006년"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "2009년에는 후속작이 나왔다",
+      "scope": {
+       "who": "후속작",
+       "limit": "2009년 6월"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Wii_Sports&action=raw",
+      "quote": "is a 2006 [[sports game|sports]] simulation [[video game]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Wii_Sports&action=raw",
+      "quote": "On 25 June 2009, a sequel, ''[[Wii Sports Resort]]'', was released"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "Wii",
+      "위 스포츠"
+     ],
+     "paraphrase": [
+      "닌텐도 위"
+     ],
+     "claims": [
+      "이 게임이 나라별로 모두 동봉됐다는 말(일본·한국 제외)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 7599,
+    "status": "written",
+    "question": "🎳🎾⚾🕹️ — 이모지 속 스포츠 게임은 2009년에 후속작이 나왔습니다. 이 시리즈의 첫 작품은 무엇일까요?",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "🎳🎾⚾🕹️ — 이모지 속 스포츠 게임은 2009년에 후속작이 나왔습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      },
+      {
+       "s": "이 시리즈의 첫 작품은 무엇일까요?",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ]
+  },
+  {
+   "id": 5357,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5357,
+    "hash": "6ee45e1db22b62b6",
+    "grade": 2,
+    "path": "스포츠·게임 > 축구 > 월드컵",
+    "original": {
+     "question": "강팀이 다음 단계 진출권 수보다 많이 몰려, 강팀 중 누군가는 탈락하게 되는 조별 리그의 조를 무엇이라고 할까요?",
+     "answer": "죽음의 조",
+     "also": [],
+     "hint": "1970년 월드컵에서 잉글랜드·브라질·체코슬로바키아·루마니아가 묶인 조에 붙었다고 전합니다.",
+     "explain": "1986년 우루과이 감독 오마르 보라스도 자기 팀의 E조를 이 말로 불렀습니다. 1982년 아르헨티나·이탈리아·브라질이 속한 C조에도 붙은 표현입니다."
+    },
+    "answerScope": {
+     "kind": "조별 리그의 조를 부르는 말",
+     "mustDistinguish": [
+      "꿀조 — 반대로 약한 조"
+     ],
+     "finalAnswers": [
+      "죽음의 조"
+     ]
+    },
+    "purpose": "이 답을 알면 조 추첨 뒤 뉴스에서 어느 조가 왜 험난한지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "강팀이 진출권 수보다 많이 몰려 누군가 탈락하는 조"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1986년 우루과이 감독의 E조, 1982년 C조"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "1970년 월드컵 조 편성",
+      "why": "질문을 다시 그릴 뿐이다",
+      "direction": "2002년 한일 월드컵에서 우승 후보 아르헨티나가 떨어진 F조(F1·F2)로. 조 추첨 직후 논쟁거리라는 F3 은 보조",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "voice",
+      "text": "조에 붙었다고 전합니다",
+      "why": "주어가 없고 확인되는 일을 전승처럼 말한다",
+      "direction": "확인된 일은 단정형으로, 주어를 세워 쓴다(F1)",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "2002년 월드컵 F조에서는 우승 후보 아르헨티나와 나이지리아가 다음 단계에 오르지 못했다",
+      "scope": {
+       "who": "2002년 F조",
+       "limit": "2002년 대회"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "2002년 F조는 스웨덴·잉글랜드가 올라갔고 여러 평자가 이 표현으로 불렀다",
+      "scope": {
+       "who": "2002년 F조",
+       "limit": "일부 평자"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "조 추첨이 끝나면 어느 조가 그 조인지 논쟁이 자주 벌어진다",
+      "scope": {
+       "who": "대회 조 추첨",
+       "limit": "축구 등"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=2002_FIFA_World_Cup_Group_F&action=raw",
+      "quote": "World Cup favourites [[Argentina national football team|Argentina]] and [[Nigeria national football team|Nigeria]] failed to advance."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=2002_FIFA_World_Cup_Group_F&action=raw",
+      "quote": "Group F was considered by several commentators to be a 'group of death' due to the high rankings"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Group_of_death&action=raw",
+      "quote": "debates often arise about which of the preliminary groups is \"the\" group of death"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "죽음"
+     ],
+     "paraphrase": [
+      "사망",
+      "저승",
+      "목숨"
+     ],
+     "claims": [
+      "1970년 조가 첫 사용이라는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5357,
+    "status": "written",
+    "hint": "2002년 월드컵 때 여러 평론가가 F조에 붙인 별명입니다. 스웨덴과 잉글랜드가 올라가고 우승 후보 아르헨티나가 탈락한 조입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "2002년 월드컵 때 여러 평론가가 F조에 붙인 별명입니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "스웨덴과 잉글랜드가 올라가고 우승 후보 아르헨티나가 탈락한 조입니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 8309,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 8309,
+    "hash": "574223ebe9b36350",
+    "grade": 2,
+    "path": "스포츠·게임 > e스포츠·비디오게임 > PC·온라인 게임",
+    "original": {
+     "question": "🚇🏃🚔🛹 — 이모지가 나타내는 게임·놀이는?",
+     "answer": "지하철 서퍼",
+     "also": [
+      "서브웨이 서퍼스",
+      "Subway Surfers",
+      "서브웨이 서퍼"
+     ],
+     "hint": "2012년 열차 선로를 달리며 경찰을 피하는 러닝 게임",
+     "explain": "이모지: 지하철 · 달리는 주인공 · 쫓아오는 경찰 · 스케이트보드"
+    },
+    "answerScope": {
+     "kind": "모바일 게임 제목",
+     "mustDistinguish": [
+      "템플 런 — 유적에서 달리는 게임(🚇·🛹 가 가른다)"
+     ],
+     "finalAnswers": [
+      "서브웨이 서퍼",
+      "서브웨이 서퍼스",
+      "Subway Surfers",
+      "지하철 서퍼"
+     ]
+    },
+    "purpose": "이 답을 알면 열차길을 달리는 유명 모바일 게임을 알아보고 이야기할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "이모지(지하철·달리기·경찰·스케이트보드)"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "이모지 풀이"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "열차 선로를 달리며 경찰을 피하는",
+      "why": "이모지를 말로 옮긴 것뿐",
+      "direction": "주인공 제이크가 그라피티를 그리다 들키는 시작 장면(F1)과 몇 주마다 도시가 바뀌는 World Tour(F2). 2012년 출시(F3)는 보조",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "주인공 제이크 등이 낙서 그림(그라피티)을 그리다 들키면서 게임이 시작된다",
+      "scope": {
+       "who": "게임 속 주인공",
+       "limit": "게임 설정"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "2013년 1월부터 'World Tour' 주제로 몇 주마다 배경 도시가 바뀌는 업데이트를 해 왔다",
+      "scope": {
+       "who": "이 게임",
+       "limit": "2013년 1월 이후"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "2012년 덴마크 업체 두 곳이 함께 만든 끝없이 달리는 방식의 모바일 게임이다",
+      "scope": {
+       "who": "이 게임",
+       "limit": "2012년 출시"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Subway_Surfers&action=raw",
+      "quote": "sprays graffiti on a subway, and gets caught in the act by the inspector"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Subway_Surfers&action=raw",
+      "quote": "Since January 2013, updates have been based on a \"World Tour\" theme, which updates the setting of the game every three"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Subway_Surfers&action=raw",
+      "quote": "is a 2012 [[endless runner]] [[mobile game]] which is co-developed by [[Kiloo]] and [[SYBO Games]], private companies based in Denmark"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "서브웨이",
+      "서퍼",
+      "Subway",
+      "Surfers",
+      "지하철 서퍼"
+     ],
+     "paraphrase": [
+      "땅속 열차",
+      "파도타기"
+     ],
+     "claims": [
+      "다운로드 수"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 8309,
+    "status": "written",
+    "hint": "주인공 제이크가 그라피티를 그리다 들키면서 게임이 시작됩니다. ‘월드 투어’에서는 몇 주마다 배경 도시가 바뀝니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "주인공 제이크가 그라피티를 그리다 들키면서 게임이 시작됩니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "‘월드 투어’에서는 몇 주마다 배경 도시가 바뀝니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 3225,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 3225,
+    "hash": "ebc7443a2f6764ce",
+    "grade": 3,
+    "path": "인문·사회 > 사회 제도 > 사회학 개념",
+    "original": {
+     "question": "'문제아'라는 딱지를 받은 사람이 그 모습과 자신을 동일시해 일탈을 이어 간다고 보는 사회학 이론은 무엇일까요?",
+     "answer": "낙인 이론",
+     "also": [
+      "낙인 효과",
+      "낙인찍기 이론",
+      "라벨링 이론"
+     ],
+     "hint": "1960년대 하워드 베커가 내세웠으며, 일탈이 행위자의 내적 성질보다 주위의 시선으로 만들어진다고 봅니다.",
+     "explain": "베커는 함께 일하던 댄스 음악가들을 연구하며 사람이 일탈 역할을 받아들이는 과정을 그렸습니다. 이 연구는 1963년 책 '아웃사이더'의 바탕이 됐습니다."
+    },
+    "answerScope": {
+     "kind": "사회학의 일탈 이론 이름",
+     "mustDistinguish": [
+      "아노미 이론 — 규범 혼란에서 원인을 찾음",
+      "차별 접촉 이론 — 어울리며 배움"
+     ],
+     "finalAnswers": [
+      "낙인 이론",
+      "낙인 효과",
+      "낙인찍기 이론",
+      "라벨링 이론"
+     ]
+    },
+    "purpose": "이 답을 알면 한 번 찍힌 사람이 다시 일탈하는 악순환을 설명할 때 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "'문제아' 딱지와 자기 동일시로 일탈이 이어진다"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "베커의 댄스 음악가 연구와 『아웃사이더』"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "주위의 시선으로 만들어진다",
+      "why": "질문의 반복이며 베커 이름은 이어지지 않는다",
+      "direction": "전과자가 다시 범죄로 가는 악순환(F1)과 1차·2차 일탈 구분(F2)으로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "전과자 같은 이름이 붙은 사람이 그 이름 아래 다시 범죄를 저지르게 된다고 본다",
+      "scope": {
+       "who": "이 이론의 설명 대상",
+       "limit": "이론의 주장"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "처음의 일탈(일차적 일탈)은 원인이 여러 가지지만 되풀이되는 이차적 일탈은 남의 규정에서 온다고 본다",
+      "scope": {
+       "who": "이 이론",
+       "limit": "이론의 주장"
+      },
+      "certainty": "claim",
+      "causal": "이차적 일탈은 남이 찍은 규정에서 비롯한다(이론의 주장)",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%82%99%EC%9D%B8_%EC%9D%B4%EB%A1%A0&action=raw",
+      "quote": "전과자)라는 이름하에 또 다시 범죄행위를 저지르게 된다"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%82%99%EC%9D%B8_%EC%9D%B4%EB%A1%A0&action=raw",
+      "quote": "일탈의 일차적 행위는 다양한 원인들에서 기인하지만, 이차적 일탈은 낙인에서 기인한다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "낙인",
+      "라벨",
+      "레이블",
+      "라벨링"
+     ],
+     "paraphrase": [
+      "딱지",
+      "꼬리표",
+      "주홍글씨",
+      "도장 찍"
+     ],
+     "claims": [
+      "이론이 일탈의 모든 원인을 설명한다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 3225,
+    "status": "written",
+    "hint": "이 이론은 ‘전과자’라는 주위의 시선이 재범으로 이어지는 경우를 ‘이차적 일탈’의 예로 봅니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "이 이론은 ‘전과자’라는 주위의 시선이 재범으로 이어지는 경우를 ‘이차적 일탈’의 예로 봅니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 12498,
+   "newIs": {
+    "hint": "Y",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12498,
+    "hash": "c84d2864b4c27fbf",
+    "grade": 3,
+    "path": "인문·사회 > 사회 제도 > 교육 제도",
+    "original": {
+     "question": "일부 유럽 나라에서 중등교육을 맡고 독일에서는 졸업시험으로 대학 입학 자격을 가리는 학교는 무엇일까요?",
+     "answer": "김나지움",
+     "also": [
+      "독일 김나지움"
+     ],
+     "hint": "나라에 따라 한국의 중학교와 고등학교를 합친 과정에 해당하기도 합니다.",
+     "explain": "김나지움은 18세기 말 프로이센에서 대학 진학을 억제하기 위한 방책으로 등장했습니다. 1834년에 대학이 따로 치르던 입시가 폐지되면서 대학 입학 자격을 줄 권한을 독점하게 됐습니다."
+    },
+    "answerScope": {
+     "kind": "유럽의 중등학교 유형",
+     "mustDistinguish": [
+      "레알슐레·하우프트슐레 — 다른 독일 중등학교(대학 진학 과정이 아님)",
+      "리세 — 프랑스의 고등학교"
+     ],
+     "finalAnswers": [
+      "김나지움",
+      "독일 김나지움"
+     ]
+    },
+    "purpose": "이 답을 알면 독일의 대학 진학 경로와 유럽 교육 제도 이야기를 이해할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [
+     "explain"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "일부 유럽의 중등교육, 독일 졸업시험이 대학 입학 자격"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "중학교와 고등학교를 합친 과정",
+      "why": "다른 중등학교에도 맞는다",
+      "direction": "고대 그리스에서 체육장이자 지성을 기르던 곳의 이름에서 왔고, 영어권에서는 같은 말이 체육관을 뜻한다는 F1·F2. 라틴어·그리스어 고전 수업(F3)은 보조",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "사실",
+      "text": "18세기 말 프로이센에서 등장",
+      "why": "16세기부터 있었다",
+      "direction": "'16세기부터 있었고(F4·F5), 18세기 말 프로이센에서는 대학 진학 억제책으로 쓰였으며(F6), 1834년 입학 자격 권한을 독점(F7)'. '처음 등장'이라고 쓰지 않는다",
+      "uses": [
+       "F4",
+       "F5",
+       "F6",
+       "F7"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이름은 고대 그리스에서 체육장이자 청소년의 지성을 기르던 장소를 가리킨 말에서 왔다",
+      "scope": {
+       "who": "이 학교 이름",
+       "limit": "어원"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "같은 뿌리의 말이 영어권에서는 체육관을 뜻하게 되었다",
+      "scope": {
+       "who": "영어권의 낱말",
+       "limit": "현대 영어"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "이 학교에서는 라틴어와 고대 그리스어를 함께 배우는 경우가 많다",
+      "scope": {
+       "who": "독일 등의 이 학교 학생",
+       "limit": "자주(모든 학교는 아님)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "독일에서는 16세기에 고전 교양을 목적으로 하는 이 학교를 세웠다",
+      "scope": {
+       "who": "독일",
+       "limit": "16세기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "explain",
+      "text": "1538년 슈트라스부르크에서 요하네스 슈투름이 근대 독일식 학교의 본보기가 된 학교를 세웠다",
+      "scope": {
+       "who": "슈투름의 학교",
+       "limit": "1538년"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S5"
+     },
+     {
+      "id": "F6",
+      "role": "explain",
+      "text": "18세기 말 프로이센에서는 대학 진학을 억제하는 방책으로 이 학교가 쓰였다",
+      "scope": {
+       "who": "프로이센",
+       "limit": "18세기 말(처음 생긴 때가 아님)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S6"
+     },
+     {
+      "id": "F7",
+      "role": "explain",
+      "text": "1834년에 대학 입학 자격을 주는 권한을 사실상 독점하게 됐다",
+      "scope": {
+       "who": "프로이센의 이 학교",
+       "limit": "1834년"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S7"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B9%80%EB%82%98%EC%A7%80%EC%9B%80&action=raw",
+      "quote": "김나시온은 체육장이자 교육을 통해 청소년들에게 지성을 길러주는 장소였다"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B9%80%EB%82%98%EC%A7%80%EC%9B%80&action=raw",
+      "quote": "영어권 지역에서는 체육관을 의미하게 되었다"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Gymnasium_(school)&action=raw",
+      "quote": "often study [[Latin]] and [[Ancient Greek]]"
+     },
+     {
+      "id": "S4",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B9%80%EB%82%98%EC%A7%80%EC%9B%80&action=raw",
+      "quote": "독일의 경우에는 16세기에 고전적 교양을 목적으로 하는 학교로"
+     },
+     {
+      "id": "S5",
+      "url": "https://en.wikipedia.org/w/index.php?title=Gymnasium_(school)&action=raw",
+      "quote": "In 1538, at [[Strasbourg]], [[Johannes Sturm]] founded the"
+     },
+     {
+      "id": "S6",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B9%80%EB%82%98%EC%A7%80%EC%9B%80&action=raw",
+      "quote": "김나지움은 18세기 말 프로이센에서의 대학 진학 억제책으로서 등장했다"
+     },
+     {
+      "id": "S7",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B9%80%EB%82%98%EC%A7%80%EC%9B%80&action=raw",
+      "quote": "대학 입학 자격의 수여권을 명실상부하게 독점하게 되는 것은 1834년의 일이었다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "김나지움",
+      "김나시온",
+      "Gymnasium"
+     ],
+     "paraphrase": [
+      "짐나지움"
+     ],
+     "claims": [
+      "18세기 말 프로이센에서 처음 생겼다는 말",
+      "모든 유럽 국가에 있다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12498,
+    "status": "written",
+    "hint": "라틴어와 고대 그리스어를 함께 배우는 경우가 많습니다. 학교 이름은 고대 그리스 청소년들이 운동도 하고 공부도 하던 곳에서 왔습니다.",
+    "explain": "독일에는 16세기에도 고전 교양을 가르치는 김나지움이 있었습니다. 18세기 말 프로이센은 대학 진학을 제한하는 데 이 학교를 활용했고, 1834년에는 김나지움이 대학 입학 자격을 주는 권한을 사실상 독점했습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "라틴어와 고대 그리스어를 함께 배우는 경우가 많습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "학교 이름은 고대 그리스 청소년들이 운동도 하고 공부도 하던 곳에서 왔습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "독일에는 16세기에도 고전 교양을 가르치는 김나지움이 있었습니다.",
+       "f": [
+        "F4"
+       ]
+      },
+      {
+       "s": "18세기 말 프로이센은 대학 진학을 제한하는 데 이 학교를 활용했고, 1834년에는 김나지움이 대학 입학 자격을 주는 권한을 사실상 독점했습니다.",
+       "f": [
+        "F6",
+        "F7"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [
+    "explain"
+   ]
+  },
+  {
+   "id": 5353,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5353,
+    "hash": "c70f36a15292bd50",
+    "grade": 2,
+    "path": "스포츠·게임 > 축구 > 규칙",
+    "original": {
+     "question": "축구 경기 중 뛰던 사람을 빼고 벤치에서 기다리던 사람을 대신 들여보내는 일을 무엇이라고 할까요?",
+     "answer": "선수 교체",
+     "also": [
+      "교체"
+     ],
+     "hint": "국제축구평의회가 1958년 경기 규칙에 넣었습니다.",
+     "explain": "월드컵에서는 1970년 대회부터 허용됐습니다. 그보다 앞서 이르면 1850년대부터 빠진 사람 대신 다른 사람을 넣는 일이 있었습니다."
+    },
+    "answerScope": {
+     "kind": "경기 중 선수를 바꾸는 일",
+     "mustDistinguish": [
+      "선수 이적 — 팀을 옮김",
+      "퇴장 — 대신 들어올 수 없음"
+     ],
+     "finalAnswers": [
+      "선수 교체",
+      "교체",
+      "선수 교대",
+      "교체 투입"
+     ]
+    },
+    "purpose": "이 답을 알면 감독이 경기 흐름을 바꾸려 쓰는 수를 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "뛰던 사람을 빼고 벤치 선수를 들여보내는 일"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "월드컵 1970년부터, 1850년대부터의 대신 넣기"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "1958년 경기 규칙에 넣었습니다",
+      "why": "연혁은 이름을 떠올리게 하지 않는다",
+      "direction": "터치라인에서 심판이 번호판이나 전광판을 드는 장면(F1)과 한 경기 다섯 번까지가 흔하다는 것(F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "부심(대기심)은 번호가 적힌 판이나 전광판을 써서 이 일을 관리한다",
+      "scope": {
+       "who": "심판진",
+       "limit": "판이 제공되는 경기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "지금은 한 팀이 경기당 다섯 번까지 허용하는 경우가 흔하다",
+      "scope": {
+       "who": "축구 경기의 한 팀",
+       "limit": "흔히(대회마다 다를 수 있음)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Assistant_referee_(association_football)&action=raw",
+      "quote": "managing substitutions, including using a numbered board or electronic display where supplied"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Substitute_(association_football)&action=raw",
+      "quote": "It is now common for games to allow a maximum of five substitutions"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "교체",
+      "교대"
+     ],
+     "paraphrase": [
+      "바꾸",
+      "바꿔",
+      "맞바꾸"
+     ],
+     "claims": [
+      "모든 대회가 다섯 명이라는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5353,
+    "status": "written",
+    "hint": "대기심이 번호가 적힌 판이나 전광판을 들어 알립니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "대기심이 번호가 적힌 판이나 전광판을 들어 알립니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 8955,
+   "newIs": {
+    "question": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 8955,
+    "hash": "3d6c97e649bef20a",
+    "grade": 1,
+    "path": "스포츠·게임 > 축구 > 규칙",
+    "original": {
+     "question": "축구 경기에서 선수들이 신는 전용 신발은 무엇일까요?",
+     "answer": "축구화",
+     "also": [],
+     "hint": "잔디용은 밑창에 돌기가 있어 지면을 잘 디딜 수 있습니다.",
+     "explain": "기록에 남은 가장 오래된 축구화 주문은 1526년에 들어왔습니다. 영국의 헨리 8세가 왕실 의상실에 전용 신발 한 켤레를 만들어 달라고 했습니다."
+    },
+    "answerScope": {
+     "kind": "특정 종목 전용 신발",
+     "mustDistinguish": [
+      "풋살화 — 풋살용",
+      "럭비화·야구화 — 다른 종목"
+     ],
+     "finalAnswers": [
+      "축구화"
+     ]
+    },
+    "purpose": "이 답을 알면 선수의 장비가 경기력과 어떻게 이어지는지 이야기할 수 있다",
+    "rewrite": [
+     "question"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "hint",
+      "keepsWhat": "잔디용 밑창의 돌기와 접지력"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1526년 헨리 8세의 주문 기록"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "Q9",
+      "text": "축구 경기에서 선수들이 신는 전용 신발",
+      "why": "'축구'에 '화'만 붙이면 답",
+      "direction": "종목 이름 대신 '열한 명씩 나뉘어 손이 아닌 발로 공을 다뤄 골을 넣는 경기'(F1·F2)의 선수가 신는 신발로 묻는다. 밑창 모양은 말하지 않는다",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "한 팀 11명이 주로 발로 공을 다뤄 골대에 넣는 경기다",
+      "scope": {
+       "who": "이 종목",
+       "limit": "일반 경기(11인제)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "골키퍼 말고는 팔과 손으로 공을 다룰 수 없다",
+      "scope": {
+       "who": "필드 선수",
+       "limit": "경기 중(스로인 제외)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "이 신발은 그 종목을 위해 만든 것이며 럭비에서도 자주 쓴다",
+      "scope": {
+       "who": "이 신발",
+       "limit": "주 용도"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B6%95%EA%B5%AC&action=raw",
+      "quote": "11명의 선수들이 각각 한 팀을 이루어 주로 발을 사용하여"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B6%95%EA%B5%AC&action=raw",
+      "quote": "나머지 선수들은 팔과 손을 제외한 신체 부위로만 공을 다룰 수 있다"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Football_boot&action=raw",
+      "quote": "specialised footwear designed primarily for use in [[association football|football]] and also frequently used in [[rugby football|rugby]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "축구"
+     ],
+     "paraphrase": [
+      "사커",
+      "풋볼"
+     ],
+     "claims": [
+      "이 신발을 이 종목에서만 쓴다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 8955,
+    "status": "written",
+    "question": "한 팀에 11명씩 뛰며 주로 발로 공을 다뤄 상대 골대에 넣습니다. 이 경기에서 신도록 만든 운동화의 이름은 무엇일까요?",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "한 팀에 11명씩 뛰며 주로 발로 공을 다뤄 상대 골대에 넣습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "이 경기에서 신도록 만든 운동화의 이름은 무엇일까요?",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 1908,
+   "newIs": {
+    "question": "Y",
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1908,
+    "hash": "3c75c983c6d8dd86",
+    "grade": 1,
+    "path": "인문·사회 > 사회 제도 > 교육 제도",
+    "original": {
+     "question": "우리나라에서 초등학교와 중학교를 무상으로 다니게 하고, 보호자가 아이를 학교에 보낼 의무를 지는 교육은 무엇일까요?",
+     "answer": "의무교육",
+     "also": [],
+     "hint": "초등학교 6년과 중학교 3년을 합친 9년 과정입니다.",
+     "explain": "우리나라에서는 1949년 법으로 제도를 마련했습니다."
+    },
+    "answerScope": {
+     "kind": "교육 제도 이름",
+     "mustDistinguish": [
+      "무상교육 — 돈을 내지 않는 것만(고교 무상교육은 다른 것)",
+      "공교육 — 국가가 운영하는 교육 전반"
+     ],
+     "finalAnswers": [
+      "의무교육"
+     ]
+    },
+    "purpose": "이 답을 알면 왜 아이를 학교에 보내야 하고 학비를 내지 않는지 이해할 수 있다",
+    "rewrite": [
+     "question",
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "explain",
+      "keepsWhat": "1949년 법으로 제도를 마련했다는 것"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "Q9",
+      "text": "보호자가 아이를 학교에 보낼 의무를 지는 교육",
+      "why": "질문 낱말을 이으면 답이 된다",
+      "direction": "그 두 글자 없이 '헌법에 따라 보호자가 자녀에게 적어도 초등 과정은 반드시 받게 해야 하고 학비 없이 하는'으로 묻는다(F1·F2). 초·중 과정이라는 범위는 F3",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "초등학교 6년과 중학교 3년을 합친 9년",
+      "why": "질문의 말에 햇수만 더했다",
+      "direction": "아이가 학교 갈 나이가 되면 동 행정복지센터에서 취학통지서를 보내는 장면(F4). 9년이라는 햇수(F3)는 덜 쓴다",
+      "uses": [
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "헌법은 모든 국민이 보호하는 자녀에게 적어도 초등교육과 법률이 정하는 교육을 받게 하도록 정한다",
+      "scope": {
+       "who": "대한민국 국민(보호자)",
+       "limit": "대한민국 헌법 31조 2항"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "core",
+      "text": "헌법은 이 교육을 무상으로 한다고 정한다",
+      "scope": {
+       "who": "이 교육",
+       "limit": "헌법 31조 3항"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "현재 대상은 초등학교 6년과 중학교 3년이다",
+      "scope": {
+       "who": "대한민국",
+       "limit": "현행"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "hint",
+      "text": "취학 연령이 되면 읍·면·동 행정복지센터에서 취학통지서를 보낸다",
+      "scope": {
+       "who": "취학 연령 아동의 보호자",
+       "limit": "대한민국 공립 초등학교"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD_%ED%97%8C%EB%B2%95_%EC%A0%9C31%EC%A1%B0&action=raw",
+      "quote": "모든 국민은 그 보호하는 자녀에게 적어도 [[초등교육]]과 [[법률]]이 정하는 교육을 받게 할 의무를 진다"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD_%ED%97%8C%EB%B2%95_%EC%A0%9C31%EC%A1%B0&action=raw",
+      "quote": "[[의무교육]]은 무상으로 한다"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%98%EB%AC%B4_%EA%B5%90%EC%9C%A1&action=raw",
+      "quote": "[[초등학교]] 6년, [[중학교]] 3년, 총 9년 과정"
+     },
+     {
+      "id": "S4",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%EC%9D%98_%EC%B4%88%EB%93%B1%ED%95%99%EA%B5%90&action=raw",
+      "quote": "취학 연령대가 되면 관할 [[대한민국의 지방관청#읍·면·동 행정복지센터| 읍·면·동 행정복지센터]]에서 취학통지서를 보낸다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "의무"
+     ],
+     "paraphrase": [
+      "강제 교육",
+      "필수 교육"
+     ],
+     "claims": [
+      "고등학교까지 대상이라는 말",
+      "어기면 받는 과태료 액수"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1908,
+    "status": "written",
+    "question": "우리나라에서 보호자는 자녀가 초등학교와 중학교 교육을 받도록 해야 합니다. 헌법에 따라 무상으로 실시하는 이 교육 제도는 무엇일까요?",
+    "hint": "아이가 공립 초등학교에 들어갈 나이가 되면 읍·면·동 행정복지센터에서 취학통지서를 보냅니다.",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "우리나라에서 보호자는 자녀가 초등학교와 중학교 교육을 받도록 해야 합니다.",
+       "f": [
+        "F1",
+        "F3"
+       ]
+      },
+      {
+       "s": "헌법에 따라 무상으로 실시하는 이 교육 제도는 무엇일까요?",
+       "f": [
+        "F1",
+        "F2",
+        "F3"
+       ]
+      }
+     ],
+     "hint": [
+      {
+       "s": "아이가 공립 초등학교에 들어갈 나이가 되면 읍·면·동 행정복지센터에서 취학통지서를 보냅니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 4897,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 4897,
+    "hash": "006bac2020d1ba1d",
+    "grade": 2,
+    "path": "스포츠·게임 > 축구 > 규칙",
+    "original": {
+     "question": "축구에서 공격수가 공과 끝에서 두 번째 상대보다 골라인에 가까운 위치에 있는지 따지는 규칙은 무엇일까요?",
+     "answer": "오프사이드",
+     "also": [
+      "공격어김"
+     ],
+     "hint": "1925년 기준 인원이 세 명에서 두 명으로 바뀐 뒤 W-M 포메이션이 생기는 계기가 됐습니다.",
+     "explain": "잉글랜드 리그 득점은 같은 1,848경기에서 개정 전 시즌 4,700골, 다음 시즌 6,373골로 늘었습니다."
+    },
+    "answerScope": {
+     "kind": "축구 규칙 이름",
+     "mustDistinguish": [
+      "핸드볼 반칙 — 손 사용",
+      "파울 — 상대 방해"
+     ],
+     "finalAnswers": [
+      "오프사이드",
+      "공격어김"
+     ]
+    },
+    "purpose": "이 답을 알면 골이 들어갔는데 취소되는 장면을 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "공과 뒤에서 두 번째 상대보다 골라인에 가까운지 따지는 규칙"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1925년 개정 뒤 득점이 늘어난 수"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "1925년 개정과 W-M 포메이션",
+      "why": "답을 모르는 사람에게 이어지지 않는다",
+      "direction": "부심이 깃발을 드는 장면(F1)과 수비수들이 일부러 상대를 걸리게 하는 함정 전술(F2). 골킥·코너킥·스로인은 예외(F3)는 보조",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 반칙은 부심이 깃발을 들어 알린다",
+      "scope": {
+       "who": "부심",
+       "limit": "축구 경기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "수비 쪽이 일부러 공격수를 걸리게 만드는 함정 전술이 있다",
+      "scope": {
+       "who": "수비 팀",
+       "limit": "전술"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "골킥·코너킥·스로인을 직접 받을 때는 이 반칙이 없다",
+      "scope": {
+       "who": "공격수",
+       "limit": "직접 받는 경우"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Offside_(association_football)&action=raw",
+      "quote": "Assistant referees communicate that an offside offence has occurred by raising a signal flag."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Offside_(association_football)&action=raw",
+      "quote": "trap is a defensive tactic designed to force the attacking team into an offside position"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Offside_(association_football)&action=raw",
+      "quote": "There is no offside offence if a player receives the ball directly from a [[goal kick]], a [[corner kick]], or a [[throw-in]]."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "오프사이드",
+      "공격어김",
+      "오프 사이드"
+     ],
+     "paraphrase": [
+      "off side"
+     ],
+     "claims": [
+      "그 위치에 있기만 하면 반칙이라는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 4897,
+    "status": "written",
+    "hint": "부심이 깃발을 들어 알리는 반칙입니다. 수비수들이 일부러 공격수를 이 반칙에 걸리게 하는 함정 전술도 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "부심이 깃발을 들어 알리는 반칙입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "수비수들이 일부러 공격수를 이 반칙에 걸리게 하는 함정 전술도 있습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 6414,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6414,
+    "hash": "1a5d630ace30ec8f",
+    "grade": 2,
+    "path": "인문·사회 > 사회 제도 > 교육 제도",
+    "original": {
+     "question": "미국에서 가장 오래된 고등교육기관으로, 매사추세츠주 케임브리지에 있는 아이비리그 대학은 어디일까요?",
+     "answer": "하버드 대학교",
+     "also": [
+      "하버드 대학",
+      "하버드",
+      "하버드대"
+     ],
+     "hint": "1636년 식민지 의회의 결의로 세워졌습니다.",
+     "explain": "이름을 남긴 존 하버드는 1638년 숨지며 재산의 절반인 780파운드와 400권의 책을 학교에 남겼습니다. 교정의 동상은 그의 생김새를 알 수 없어 한 학생에게서 영감을 얻어 만들었습니다."
+    },
+    "answerScope": {
+     "kind": "미국의 대학",
+     "mustDistinguish": [
+      "MIT — 같은 케임브리지의 아이비리그가 아닌 대학",
+      "예일·프린스턴 — 다른 아이비리그(가장 오래됨과 도시가 가른다)"
+     ],
+     "finalAnswers": [
+      "하버드 대학교",
+      "하버드 대학",
+      "하버드",
+      "하버드대",
+      "Harvard"
+     ]
+    },
+    "purpose": "이 답을 알면 미국 명문대와 창업가 이야기를 할 때 어느 학교인지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "미국에서 가장 오래된 고등교육기관, 케임브리지의 아이비리그"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "존 하버드의 기부와 동상"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "1636년 식민지 의회의 결의",
+      "why": "연도는 이름으로 이어지지 않는다",
+      "direction": "저커버그가 재학 중 페이스북을 연 곳(F1)과 중퇴(F2). 상징색(F3)은 보조",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "마크 저커버그가 이 대학에 다니던 2004년 2월 페이스북을 열었다",
+      "scope": {
+       "who": "저커버그와 룸메이트들",
+       "limit": "2004년"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "저커버그는 2학년 때 그 일을 마치려 학교를 그만뒀다",
+      "scope": {
+       "who": "저커버그",
+       "limit": "2학년"
+      },
+      "certainty": "fact",
+      "causal": "프로젝트를 마치려고 그만뒀다",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "학교를 상징하는 색은 진홍색이다",
+      "scope": {
+       "who": "이 대학",
+       "limit": "학교 상징색"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Mark_Zuckerberg&action=raw",
+      "quote": "briefly attended [[Harvard College]], and [[History of Facebook|launched Facebook]] there in February 2004"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Mark_Zuckerberg&action=raw",
+      "quote": "Zuckerberg dropped out of Harvard in his second year in order to complete the project."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Harvard_University&action=raw",
+      "quote": "The school color is [[crimson]]."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "하버드",
+      "Harvard"
+     ],
+     "paraphrase": [
+      "존 H"
+     ],
+     "claims": [
+      "1636년에 지금 이름이었다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6414,
+    "status": "written",
+    "hint": "마크 저커버그가 재학 중 페이스북을 열고 2학년 때 그만둔 대학입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "마크 저커버그가 재학 중 페이스북을 열고 2학년 때 그만둔 대학입니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  }
+ ]
+}
