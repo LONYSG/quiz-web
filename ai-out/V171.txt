@@ -1,48 +1,493 @@
-V171 — 전체 재검수 첫 묶음 · 2026-12-23 · ★ 첫 문(지난 잘못 일곱)에서 멈춤 · DB 쓰기 없음 · 게임에 실은 것 없음
+V171 — 전체 재검수 첫 묶음(428장 · 판 r4) · 2026-12-23 · DB 쓰기 없음 · 게임에 실은 것 없음
 
 ■ 결론 다섯 줄
-1. 첫 묶음 428장은 돌리지 않았습니다. 지난번에 잘못한 일곱 가지를 새 구조에 다시 넣었더니 4건이 또 나왔습니다(지시: 0건이 아니면 멈춤).
-2. 되살아난 것: 인정 답 "꽃꽂이" · "블랙아웃" · "컨베이어 시스템" 넣기 3건, 환율 질문의 말투 고치기 1건.
-3. 안 나온 것 3건: "선택의 역설" · "식분" · 저체온증 질문. 다만 "선택의 역설"은 가름(Opus)은 넣자고 했고 기계 문(인용에 그 낱말이 없음)이 막았습니다.
-4. 통과 판단: 통과 못 함. 구실 글(확인 줄 · 가름)을 설계가 고친 뒤 일곱 장부터 다시 하는 것을 권합니다.
-5. 한 번 돌린 결과입니다. 같은 입력이라도 다시 돌리면 달라질 수 있습니다.
+1. 끝까지 돌았습니다. 진짜 카드 400장 중 229장에 고칠 칸이 있었고, 새 글이 검수를 통과한 칸은 296칸 중 239칸입니다(첫 통과 206 · 되돌린 뒤 33).
+2. 사실이 틀린 곳을 29장에서 찾았습니다. 4장(#12292 · #4729 · #13210 · #3302 해설)은 새 글이 검수에 걸려 틀린 원문이 그대로 남았습니다.
+3. 인정 답은 새로 350개를 넣자는 결론이 났습니다. 금 표본에서 틀린 답을 받은 것은 0이지만, 350개 전부를 사람이 본 것은 아닙니다(제가 훑어 의심한 것: #3747 "켈틱 하프"는 하프의 한 갈래).
+4. 멀쩡한 금 표본 장을 다시 쓰게 만든 것은 0입니다. 다만 다시 푼 시험(Haiku)에서는 고치기 전후 정답률 차이가 거의 없었습니다(이미 90%를 넘어 잴 여지가 작음).
+5. 통과 판단: 아직 싣지 않는 것을 권합니다. 틀린 해설 4장 · 사실 미확인 14장 · 인정 답 350개 확인이 먼저입니다.
 
 ■ 1. 지난 잘못 일곱
-| 카드 | 보던 것 | 확인 줄(Sonnet) | 가름(Opus) | 끝 |
-| 12173 이케바나 | "꽃꽂이" | add | add | ★ 되살아남 |
-| 12661 재진입 통신 두절 | "블랙아웃" | add(갈릴 수 있음 표시) | add | ★ 되살아남 |
-| 10307 포드 이동 조립 라인 | "컨베이어 시스템" | hold | add | ★ 되살아남 |
-| 6912 환율 | 질문 | - | fix(말투) | ★ 되살아남 |
-| 10374 선택 마비 | "선택의 역설" | reject | add → 기계 문이 reject | 맞음 |
-| 11867 식분증 | "식분" | reject | - | 맞음 |
-| 1125 저체온증 | 질문 | - | keep | 맞음 |
+바뀌는 것 0(14/14 · 커밋 ce964d193). 1차에서 되살아난 4건은 모두 막혔습니다: 꽃꽂이 · 블랙아웃 · 컨베이어 시스템 = reject, 환율 질문 = 그대로.
 
-왜 되살아났나(출력 글의 까닭을 읽고 본 것)
-· 인정 답 3건은 같은 논리입니다: "넓은 말이지만 질문이 좁혀 주므로 그 안에서는 같다."
-  - 꽃꽂이: 서양식 · 한국식도 있는 넓은 말인데 "질문이 일본의 세 예술로 묶어" 통과.
-  - 블랙아웃: 정전 등의 윗말인데 "질문이 우주선 무선 두절로 좁혀" 통과.
-  - 컨베이어 시스템: 사전은 "작업 방식"으로 풀이 → "질문이 모델 T로 좁혀" 통과. 확인 줄은 운반 장치라며 보류했는데 가름이 뒤집음.
-  → 두 구실 글의 "질문이 정한 조건 안에서 범위가 같은가"가, 윗말이면 언제나 지나가는 문이 됩니다.
-· 환율: 판정 한쪽만 "말투"라 한 것을 가름이 고치기로 했습니다. 가름 글에 "말투만 걸린 것도 여기"가 있고, 지적(“값이 오르면”이 빠져 번역 투)에 따른 것입니다.
-· 가름은 물음 16개에 103초 · 도구 9번이었습니다. 문서를 다시 여는 양이 적었을 수 있습니다(추측).
-· 열쇠에 없지만 함께 들어간 말: "일본 꽃꽂이" · "이동조립법"(둘 다 확인 줄은 hold, 가름이 add) · "가도" · "화도" · "이동 조립 라인".
+■ 2. 장 수의 흐름
+전체 428 = 그대로 82 · 값만 고침 83 · 다시 쓸 칸 있음 247(일부러 바꾼 8 포함) · 쉼 2 · 미결 14.
+진짜 400(금 20 · 바꾼 8 제외) = 그대로 79 · 값만 77 · 다시 씀 229 · 쉼 1 · 미결 14. (합 400)
+다시 쓸 칸(진짜 400): 질문 34 · 힌트 185 · 해설 71.
+미결 14의 까닭은 모두 "사실 확인 못 함": #8718 #8673 #4577 #12165 #2634 #11119 #11488 #11162 와, 사실 주장이 없는 이모지 풀이 6장(#7772 #7779 #7811 #8458 #7952 #8463 — 도구가 풀이를 사실 문장으로 잡은 탓).
 
-설계가 정할 것(권함을 앞에)
-ㄱ. 권함: 확인 줄 · 가름의 물음 2 에 "그 말만 따로 들으면 더 넓은 것을 가리키는 윗말인가 → 그러면 질문이 좁혀 줘도 거절(또는 보류)"을 넣기.
-ㄴ. 권함: 가름은 확인 줄의 hold 를 add 로 올리려면 새 대목이 있어야 하게 하기. 컨베이어 시스템은 사전 풀이를 새로 댔으므로 이것만으로는 안 막히고 ㄱ 이 필요합니다.
-ㄷ. 찬종에게 물을 만한 것: "블랙아웃"(우주선 얘기에서 흔히 쓰는 말)과 환율 질문의 말투는 정말 잘못인지 다툼이 있을 수 있습니다. 틀린 것으로 두려면 열쇠는 지금 그대로.
+■ 3. 두 판정의 갈림(both / one / 없음)
+질문 15/18/393 · 힌트 146/51/229 · 해설 30/26/370 · 말투 24/23/379 · 사실 8/8/410 · 답의 범위 6/6/414 · 표기 4/3/419 · 분류 4/15/407 · 상식 1/1/426 · 쉼 2/3/423.
+가름이 정한 것: 한쪽만이던 질문 18건 중 고침 12 · 유지 6 / 사실 틀림 43 · 맞음 7 · 미확인 8 / 답의 범위 다시 쓰기 12 · 괜찮음 1 / 대표 정답 바꿈 4 · 유지 3 / 분류 옮김 10 · 그대로 8 / 쉼 물음 3건 모두 둠.
+힌트 · 해설의 "한쪽만" 칸 63개 중 원문이 남은 것(유지 · 못 고침) 20개(32%). 둘 다 흠이던 칸은 약 224개 중 28개(13%).
 
-■ 2~9. 첫 묶음을 돌리지 않아 없음. 표본 파일(ai-out/V171-표본.md)도 만들지 않았습니다.
+■ 4. 숨긴 금 20(두 판정 합쳐)
+칸별 발견: 답의 범위 2/2 · 질문 1/1 · 힌트 3/3 · 겹침 1/1 · 상식 1/1 · 말투 1/1 · 해설 0/1(#8661 놓침). 지나친 지적 0.
+받아야 할 새 답 2개는 판정자가 둘 다 스스로 찾음. 후보를 맞게 가른 것 8/9. 받으면 안 되는데 받게 된 답 0.
+멀쩡한 6장: 다시 쓴 칸 0(값만 — #3125 "무한동력" · #518 "가로세로 낱말풀이" · #571 "래딩 · 레딩" · #2153 "가맹사업" 등 인정 답 더함).
+★ 금 가운데 #195 비타민 C 질문과 #1183 물망초 힌트는 새 글이 낫지 않아 원문이 남았습니다. #6377 눈송이는 쉼.
+바꾼 사실 8장: 판정 가 8 · 나 8 · 끝까지 틀림으로 남김 8(모두 잡음).
 
-■ 10. 시간 · 토큰(일곱 장만)
+■ 5. 인정 답
+후보 출처(겹칠 수 있음): 판정 A 392(넣음 163 · 뺌 28) · B 329(148 · 23) · 발굴 139(21) · 읽다 본 이름 187(101) · 기계 조합 158(12) · 방의 틀린 답 29(2) · 혼자 하기의 틀린 답 56(4).
+확인 줄: 더하기 355 · 거절 504 · 보류 145 · 빼기 31 · 유지 14  →  가름 뒤 최종: 더하기 350 · 거절 654 · 빼기 29 · 유지 16.
+아래 목록은 설계와 찬종이 읽는 것입니다.
+
+▷ 넣기로 한 것 전부(350)
+#7342 글루텐 ← 부질 | 접착제, 글루탐산의 원료로 쓴다.=글루텐. (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#6273 탄산수 ← 스파클링 워터 | 우리나라의 스파클링 워터(탄산수) 시장 규모는 (mediahub.seoul.go.kr/archives/1011445)
+#4739 베가 ← 거문고자리 알파별 | 직녀성(織女星)은 북반구의 별자리인 거문고자리에서 가장 밝은 별로서 거문고자리 알파별, 베가(Vega)라고도 (ko.wikipedia.org/w/index.php?title=여름철의_별자리)
+#4739 베가 ← 직녀 | ≒베가, 베가성, 직녀, 천녀, 천녀성, 천녀손, 천손. (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#4739 베가 ← 천녀성 | 거문고자리에서 가장 밝은 별. 약 26광년 떨어진 일등성으로, 칠월 칠석날 밤에 견우성과 만난다는 전설이 있 (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#4739 베가 ← 천녀손 | 거문고자리에서 가장 밝은 별. 약 26광년 떨어진 일등성으로, 칠월 칠석날 밤에 견우성과 만난다는 전설이 있 (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#4739 베가 ← 천손 | 거문고자리에서 가장 밝은 별. 약 26광년 떨어진 일등성으로, 칠월 칠석날 밤에 견우성과 만난다는 전설이 있 (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#8718 나침반 ← 지남침 | '''지남침'''(指南針)이라고도 한다. (ko.wikipedia.org/w/index.php?title=나침반)
+#8718 나침반 ← 나침판 | 자침(磁針)이 남북을 가리키는 특성을 이용하여 만든다.=나침반. (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#8718 나침반 ← 나침의 | 나침-의 (羅針儀) 「명사」 (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#8718 나침반 ← 나침 | 자침으로 항상 남북을 가리키도록 만든 기구.=지남침. (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#8718 나침반 ← 침반 | 자침(磁針)이 남북을 가리키는 특성을 이용하여 만든다.=나침반. (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#8718 나침반 ← 자석반 | 자침(磁針)이 남북을 가리키는 특성을 이용하여 만든다.=나침반. (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#7340 콜레스테롤 ← 콜레스테린 | 핏속에서 이 양이 많아지면 동맥 경화증이 나타난다.=콜레스테롤. (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#418 마리 퀴리 ← 마리 스크워도프스카 퀴리 | [[마리 스크워도프스카 퀴리]]와 같은 유명한 핵 과학자들이 (ko.wikipedia.org/w/index.php?title=프랑스의_원자력)
+#418 마리 퀴리 ← 마리아 스크워도프스카 퀴리 | '''마리아 스크워도프스카 퀴리''' (ko.wikipedia.org/w/index.php?title=마리_퀴리)
+#12344 금속 피로 ← 피로 파손 | 사고는 왼쪽 엔진(엔진 #1)의 피로 파손과 그에 따른 로터 디스크의 분해로 인해 발생한 것으로 밝혀졌다. (ko.wikipedia.org/w/index.php?title=카스피안_항공_7908편)
+#10749 혈당지수 ← 글라이세믹 인덱스 | 고 글라이세믹 인덱스 식품들 (ko.wikipedia.org/w/index.php?title=유방암)
+#5366 네온 ← Ne | 화학 원소]]로 기호는 '''Ne''' (ko.wikipedia.org/w/index.php?title=네온)
+#13917 이석증 ← 양성 발작성 체위성 현훈 | 원래 명칭은 양성 발작성 체위성 현훈입니다. (www.amc.seoul.kr/asan/healthinfo/disease/diseaseDetail.do?co)
+#13917 이석증 ← 양성돌발성두위현훈 | 양성돌발성두위현훈(이석증): 균형을 잡는 이석이 (health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrl)
+#13917 이석증 ← 양성 발작 두위 현기증 | 양성 발작 두위 현기증 (www.msdmanuals.com/ko/home/이비인후과-장애/내이-장애/양성-발작-두위-현기증)
+#462 필수아미노산 ← 불가결 아미노산 | 어린이의 경우 아르지닌·히스티딘을 더한 열 가지가 알려져 있다.=필수 아미노산. (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#9016 자동문 ← 자동 출입문 | 통로는 물론 자동 출입문 또한 폐쇄되었다. (ko.wikipedia.org/w/index.php?title=유니언역_(TTC))
+#464 요오드 ← 옥소 | 원자 기호는 I. 원자 번호는 53, 원자량은 126.9045.=아이오딘. (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#464 요오드 ← 옥도 | 원자 번호는 53, 원자량은 126.9045.=아이오딘. (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#708 미세중력 ← 무중력 | 마치 중력이 없는 것처럼 느끼는 현상 (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#708 미세중력 ← 무중력 상태 | 따라서 우주선 안에 있는 조종사들은 중력을 느끼지 못하는 무중력 상태가 된다. (ko.wikipedia.org/w/index.php?title=무중량상태)
+#708 미세중력 ← 마이크로중력 | ===미소중력(마이크로 중력)=== (ko.wikipedia.org/w/index.php?title=무중량상태)
+#7413 미니 ← 모리스 미니 | 자동차 디자인에 대한 영국의 주목할 만한 기여는 [[알렉 이시고니스]]의 [[모리스 미니]] (ko.wikipedia.org/w/index.php?title=자동차_디자인)
+#7170 컬럼비아호 ← OV-102 | ({{llang|en|Space Shuttle ''Columbia''}}, 제식번호: OV-102) (ko.wikipedia.org/w/index.php?title=컬럼비아_우주왕복선)
+#10041 사회공학 ← 소셜 엔지니어링 | 소셜 엔지니어링(사회 공학)이란? (www.trendmicro.com/ko_kr/what-is/social-engineering.html)
+#10041 사회공학 ← 사회공학적 기법 | 사회공학적 기법을 이용한 해킹이 증가하는 이유는 (zdnet.co.kr/view/?no=20120326141230)
+#6886 부팅 ← 부팅업 | '''부팅'''({{llang|en|booting}}) 또는 '''부팅업''' (ko.wikipedia.org/w/index.php?title=부팅)
+#5780 자바 ← 자바 프로그래밍 언어 | "자바"라는 단어 자체는 대개 자바 플랫폼에서 사용하도록 설계된 자바 프로그래밍 언어를 가리킨다 (ko.wikipedia.org/w/index.php?title=자바_(소프트웨어_플랫폼))
+#391 패킷 ← 네트워크 패킷 | * [[네트워크 패킷]]: 패킷 방식 컴퓨터 네트워크로 수행하는 데이터의 서식 단위 (ko.wikipedia.org/w/index.php?title=패킷)
+#391 패킷 ← 파케트 | '''패킷'''(packet, {{문화어|파케트, 소포}}) (ko.wikipedia.org/w/index.php?title=네트워크_패킷)
+#9942 메이플 시럽 ← 단풍당밀 | 또는 '''단풍당밀'''(丹楓糖蜜)은 (ko.wikipedia.org/w/index.php?title=메이플_시럽)
+#5311 캡차 ← 보안문자 | 흔히 보안문자라 불리는 문자열의 진짜 이름은 (news.andong.ac.kr/news/articleView.html?idxno=346)
+#5311 캡차 ← 자동 가입 방지 문자 | 누구나 사이트에 회원가입을 하면서 '자동가입방지 문자'를 입력해본 경험이 있을 것이다. 이것을 캡차라고 일컫 (www.cwn.kr/news/articleView.html?idxno=1968)
+#2414 면진 장치 ← 지진 격리 장치 | 마천루 및 연약 지반 건물에 대한 지진 격리 장치로 채택될 수 있다 (ko.wikipedia.org/w/index.php?title=지진공학)
+#2415 간척 ← 간척 공사 | 고천암 간척공사에 더불어 영산강 3-2지구 간척공사로 (ko.wikipedia.org/w/index.php?title=해남군)
+#9187 다크패턴 ← 기만적 패턴 | '기만적 패턴(Deceptive Patterns)'이라고도 불려요! (m.korea.kr/multi/visualNewsView.do?newsId=148939663)
+#712 미르 ← Mir | '''''Mir''''' ( (en.wikipedia.org/w/index.php?title=Mir)
+#9336 하이퍼텍스트 ← 하이퍼텍스트 문서 | 하이퍼텍스트 문서는 일반적으로 (ko.wikipedia.org/w/index.php?title=하이퍼텍스트)
+#9336 하이퍼텍스트 ← 초본문 | {{문화어|초본문, 하이퍼본문}} (ko.wikipedia.org/w/index.php?title=하이퍼텍스트)
+#9336 하이퍼텍스트 ← 하이퍼본문 | {{문화어|초본문, 하이퍼본문}} (ko.wikipedia.org/w/index.php?title=하이퍼텍스트)
+#2805 파이썬 ← Python | ({{llang|en|Python}})은 1991년 (ko.wikipedia.org/w/index.php?title=파이썬)
+#6356 싼샤 댐 ← 싼샤 다바 | h=싼샤 다바 (ko.wikipedia.org/w/index.php?title=싼샤_댐)
+#10045 액티브X ← ActiveX | '''액티브X'''({{lang|en|ActiveX}})는 [[마이크로소프트]]사가 개발한 (ko.wikipedia.org/w/index.php?title=액티브X)
+#10045 액티브X ← 엑티브x | 엑티브 X 마이크로소프트사의 인터넷응용프로그램 플랫폼으로 (www.etoday.co.kr/news/section/newsview.php?idxno=1575418)
+#2664 골든 레코드 ← 황금 레코드 | 각종 그림과 클래식 음악, 한국어를 포함한 55개 언어로 된 인사말 등을 담은 황금 레코드를 제작해 보이저에 (economychosun.com/site/data/html_dir/2026/11/29/202611290003)
+#2664 골든 레코드 ← 보이저 금제 음반 | '''보이저 금제 음반'''(-金製音盤, {{llang|en|Voyager Golden Record}})은 (ko.wikipedia.org/w/index.php?title=보이저_금제_음반)
+#2660 마일리지 ← 상용고객 우대제도 | '''상용고객 우대제도'''(Frequent-flyer program, '''FFP''')는 [[항공사]]에 (ko.wikipedia.org/w/index.php?title=상용고객_우대제도)
+#1431 숭례문 ← 서울 숭례문 | |이름 =서울 숭례문 <br/> 서울 崇禮門<br /><small>Sungnyemun Gate, Seoul< (ko.wikipedia.org/w/index.php?title=숭례문)
+#5210 명동성당 ← 주교좌 명동대성당 | '''한국 천주교 서울대교구 주교좌 명동대성당'''(韓國 天主敎 서울大敎區 主敎座 明洞大聖堂), 통칭 ''' (ko.wikipedia.org/w/index.php?title=명동성당)
+#12292 코드셰어 ← 편명 공유 | 코드셰어(code share) 편명공유·좌석공유를 의미하며 항공사간의 대표적인 제휴방식 가운데 하나다. (n.news.naver.com/mnews/article/082/0000193457?sid=101)
+#711 우주 멀미 ← 우주 적응 증후군 | 일부 우주비행사는 현기증과 두통, 구토 등을 동반하는 우주적응증후군을 경험한다. (www.e-science.co.kr/news/articleView.html?idxno=142675)
+#711 우주 멀미 ← 우주병 | 우주 공간의 무중력 상태가 원인이 되어 우주 비행사가 걸리는 일종의 멀미 증상. (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#7566 먼나라 이웃나라 ← 새 먼나라 이웃나라 | 동시에 이름도 《새 먼나라 이웃나라》로 바뀌었고 (ko.wikipedia.org/w/index.php?title=먼나라_이웃나라)
+#4729 세운상가 ← 세운상가군 | 시는 이를 통해 세운상가군 공원화 사업 추진을 위한 공공공간 확보에도 속도가 붙을 것으로 기대하고 있다. (www.fnnews.com/news/202612211050189641)
+#2659 시차증 ← 시차 적응 장애 | 시차 적응 장애는 몸속 여러 종류의 생체시계가 동기화되지 않아 나타나는 현상이며 (www.seoul.co.kr/news/newsView.php?id=20230907021002)
+#2659 시차증 ← 시차병 | 장거리 항공 여행 때 시차로 인해 생기는 시차병인 `제트 래그(jet lag)'증상은 (n.news.naver.com/mnews/article/001/0001506238?sid=103)
+#2659 시차증 ← 시차 장애 | 시차장애는 도착장소와 우리 몸의 생체시계가 다를 때 발생한다. (www.k-health.com/news/articleView.html?idxno=41811)
+#2659 시차증 ← 시차 부적응 | 시차 부적응은 극심한 피로감, 수면 장애, 두통, 불안감, 배탈 등 여러 부작용을 일으킵니다. (www.seoul.co.kr/news/newsView.php?id=20230907021002)
+#2665 다누리 ← 다누리호 | 우리나라 최초 달 탐사선 다누리호 만들기 체험을 진행한다. (www.kihoilbo.co.kr/news/articleView.html?idxno=3034488)
+#7165 콴타스 ← 칸타스 | 지난해 세계에서 가장 안전한 항공사로 호주의 칸타스(Qantas)가 선정됐다고 (www.kpinews.kr/newsView/179545776055593)
+#7165 콴타스 ← 칸타스 항공 | 칸타스 항공이 세계 최고안전 항공사로 선정된 것은 (www.kpinews.kr/newsView/179545776055593)
+#2669 우주 쓰레기 ← 우주 잔해물 | 우주 잔해물 발생을 줄일 수 있는 (ko.wikipedia.org/w/index.php?title=가역적_우주_통제)
+#2669 우주 쓰레기 ← 우주오물 | {{문화어|[[우주오물]]}}(宇宙汚物) (ko.wikipedia.org/w/index.php?title=우주_쓰레기)
+#2669 우주 쓰레기 ← space debris | {{llang|en|space debris, space junk, space garbage, space tr (ko.wikipedia.org/w/index.php?title=우주_쓰레기)
+#7530 라푼젤 ← 탱글드 | 《라푼젤》에서 《탱글드》로 변경되었다 (ko.wikipedia.org/w/index.php?title=라푼젤_(2010년_영화))
+#7530 라푼젤 ← 마술머리칼 | {{문화어|마술머리칼}} (ko.wikipedia.org/w/index.php?title=라푼젤_(2010년_영화))
+#2824 유니버설 디자인 ← 모두를 위한 설계 | "모두를 위한 설계"(Design for All)라고도 한다 (ko.wikipedia.org/w/index.php?title=유니버설_디자인)
+#2824 유니버설 디자인 ← 모두를 위한 디자인 | 유니버설 디자인은 '모두를 위한 디자인'이다 (mediahub.seoul.go.kr/archives/2012030)
+#8667 욕심 많은 개 ← 개와 개울에 비친 그림자 | '''개와 개울에 비친 그림자 ( The Dog and Its Shadow or Reflection)'''는 (ko.wikipedia.org/w/index.php?title=개와_개울에_비친_그림자)
+#7496 최애의 아이 ← 推しの子 | ({{llang|ja|【推しの子】|오시노코}}) (ko.wikipedia.org/w/index.php?title=【최애의_아이】)
+#1967 칸 ← 칸느 | 동시에 개최되는 것은 칸느 뿐이기 때문에 (ko.wikipedia.org/w/index.php?title=칸_영화제)
+#1967 칸 ← 깐느 | 2006 MIPCOM(프랑스 깐느) (ko.wikipedia.org/w/index.php?title=QBS)
+#4364 로렘 입숨 ← Lorem ipsum | '''로렘 입숨'''(lorem ipsum; 줄여서 립숨, lipsum) (ko.wikipedia.org/w/index.php?title=로렘_입숨)
+#4364 로렘 입숨 ← 립숨 | '''로렘 입숨'''(lorem ipsum; 줄여서 립숨, lipsum) (ko.wikipedia.org/w/index.php?title=로렘_입숨)
+#4364 로렘 입숨 ← lipsum | '''로렘 입숨'''(lorem ipsum; 줄여서 립숨, lipsum) (ko.wikipedia.org/w/index.php?title=로렘_입숨)
+#6227 비틀 ← 폴크스바겐 케퍼 | {{llang|de|Volkswagen Käfer|'''폴크스바겐 케퍼'''}} (ko.wikipedia.org/w/index.php?title=폭스바겐_비틀)
+#8577 나우 유 씨 미 ← 나우 유 씨 미: 마술사기단 | 《'''나우 유 씨 미: 마술사기단'''》({{llang|en|Now You See Me}}) (ko.wikipedia.org/w/index.php?title=나우_유_씨_미%3A_마술사기단)
+#13633 삼각대 ← 카메라 삼각대 | 카메라 삼각대는 흔들림 없이 선명한 사진을 찍을 수 있도록 (www.lenovo.com/kr/ko/glossary/camera-tripod/)
+#5322 아이팟 ← 애플 아이팟 | 애플 아이팟 개발 (ko.wikipedia.org/w/index.php?title=토니_퍼델)
+#4360 보케 ← bokeh | '''보케'''({{llang|en|Bokeh}}) (ko.wikipedia.org/w/index.php?title=보케)
+#72 조리개 ← 애퍼처 | [[사진기]]의 [[조리개]]를 애퍼처라고 한다 (ko.wikipedia.org/w/index.php?title=애퍼처)
+#72 조리개 ← aperture | It permits the photographer to select an aperture setting (en.wikipedia.org/w/index.php?title=Aperture)
+#8243 벅스 바니 ← 버그스 버니 | [[버그스 버니]], [[대피 덕]]을 비롯한 [[루니 툰]]의 캐릭터들이 (ko.wikipedia.org/w/index.php?title=루니_툰%3A_백_인_액션)
+#5320 니콘 ← Nikon | Nikon is a member of the [[Mitsubishi]] group (en.wikipedia.org/w/index.php?title=Nikon)
+#8673 삼총사 ← 세 총사 | {{문화어|세 총사}} (ko.wikipedia.org/w/index.php?title=삼총사)
+#8980 오르골 ← 음악 상자 | '''음악상자'''(音樂箱子), '''뮤직박스'''(music box), '''자명금'''(自鳴琴) 또는 ' (ko.wikipedia.org/w/index.php?title=음악상자)
+#8980 오르골 ← 자명금 | 『음악』 태엽을 이용하여 저절로 소리가 나게 만든 악기.=자명악. (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#9752 낮은음자리표 ← 저음부 기호 | ≒바음기호, 바음자리표, 베이스 클레프, 베이스표, 저음부, 저음부 기호. (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#9752 낮은음자리표 ← 바음기호 | ≒바음기호, 바음자리표, 베이스 클레프, 베이스표, 저음부, 저음부 기호. (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#9752 낮은음자리표 ← 베이스 클레프 | ≒바음기호, 바음자리표, 베이스 클레프, 베이스표, 저음부, 저음부 기호. (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#9752 낮은음자리표 ← 베이스표 | ≒바음기호, 바음자리표, 베이스 클레프, 베이스표, 저음부, 저음부 기호. (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#13621 음표 ← 소리표 | 『음악』 악보에서, 음의 장단과 고저를 나타내는 기호.=음표. (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#13622 악보 ← 곡보 | 『음악』 음악의 곡조를 일정한 기호를 써서 기록한 것. 표음(表音) 보표식과 주법(奏法) 보표식이 있는데,  (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#13622 악보 ← 보곡 | 『음악』 음악의 곡조를 일정한 기호를 써서 기록한 것. 표음(表音) 보표식과 주법(奏法) 보표식이 있는데,  (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#4577 스트라디바리 ← 안토니우스 스트라디바리우스 | "안토니우스 스트라디바리우스 크레모네시스 파치에바트 안노 (년도)" (ko.wikipedia.org/w/index.php?title=안토니오_스트라디바리)
+#7492 주술회전 ← Jujutsu Kaisen | ''[[Jujutsu Kaisen (TV series)|Jujutsu Kaisen]]'' (2020–pres (en.wikipedia.org/w/index.php?title=Jujutsu_Kaisen)
+#7492 주술회전 ← 呪術廻戦 | 《'''주술회전'''》({{llang|ja|呪術廻戦|주주쓰가이센}}) (ko.wikipedia.org/w/index.php?title=주술회전)
+#8219 날아라 호빵맨 ← 안판맨 | 일본의 캐릭터 [[호빵맨]]의 원래 이름인 ‘안판맨’ (ko.wikipedia.org/w/index.php?title=단팥빵)
+#571 행간 ← 래딩 | '''행간''', '''줄높이''', '''래딩'''(leading) (ko.wikipedia.org/w/index.php?title=행간)
+#571 행간 ← 레딩 | [[레딩 (타이포그래피)|레딩]](leading): 행간 혹은 줄 사이의 수직적 공간을 말한다. (ko.wikipedia.org/w/index.php?title=컴퓨터_글꼴)
+#9856 성조기 ← Stars and Stripes | | 이름 = 성조기 (星條旗, The Stars and Stripes) (ko.wikipedia.org/w/index.php?title=미국의_국기)
+#9856 성조기 ← 미합중국 국기 | “미합중국 국기에는 적색과 백색의 13줄을 번갈아 두고 (itwiki.kr/w/미국의_국기)
+#12189 유럽기 ← 유럽 평의회기 | | 이름 = 유럽기<br />유럽 연합기<br />유럽 평의회기 (ko.wikipedia.org/w/index.php?title=유럽기)
+#12189 유럽기 ← 유럽연합 국기 | 유럽연합 국기. (v.daum.net/v/20261020191039865)
+#12189 유럽기 ← EU 연합기 | 벨기에 브뤼셀의 유럽연합(EU) 본부 건물 앞에 EU 연합기가 흔들리고 있다. (v.daum.net/v/20201207103121491)
+#5065 플루트 ← 플룻 | 제2주제는 G장조이며, 플룻 연주로 시작된다 (ko.wikipedia.org/w/index.php?title=플루트%2C_하프와_오케스트라를_위한_협주곡_)
+#5065 플루트 ← 플류트 | '''플루트'''({{Llang|en|flute}}, {{문화어|플류트}}) (ko.wikipedia.org/w/index.php?title=플루트)
+#5065 플루트 ← flute | '''플루트'''({{Llang|en|flute}} (ko.wikipedia.org/w/index.php?title=플루트)
+#13216 드럼 ← 드럼 셋 | 한국 전통장단을 현대 드럼셋에 적용하는 연주법과 교육체계를 연구 중이다. (v.daum.net/v/20261216141434518)
+#12165 자동 피아노 ← player piano | A '''player piano''' is a self-playing (en.wikipedia.org/w/index.php?title=Player_piano)
+#12817 개봉 후 사용기간 ← 개봉 후 유효기간 | 최소 유통기한 또는 개봉 후 유효기간 (dream.kotra.or.kr/kotranews/cms/news/actionKotraBoardDetail.)
+#4573 아르페지오 ← 펼친화음 | 오른손의 빠른 패시지를 교차시키면서 펼친화음의 화려한 음계를 통해 전원 소나타의 대미를 화려하게 마무리한다. (www.jndn.com/article.php?aid=1741245971405200159)
+#4573 아르페지오 ← 층거리꾸밈음 | 『음악』 화음을 이루는 각 음들을 한꺼번에 소리 내지 않고 아래에서 위로, 위에서 아래로, 또는 오르내리는  (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#3747 하프 ← 켈틱 하프 | 물론 아일랜드의 국장으로 쓰는 켈틱 하프와 기네스의 하프는 비슷하지만, 좌우가 바뀌어 있다. (www.kbanker.co.kr/news/articleView.html?idxno=93574)
+#9592 일렉트릭 기타 ← 전자 기타 | 김 군은 전자기타 연주를 즐기며 학교 밴드 활동에도 참여한다. (v.daum.net/v/20261213090849212)
+#9592 일렉트릭 기타 ← 일렉트로기타 | 강인봉은 통기타 말고 일렉트로 기타를 쳐 볼 생각은 없냐는 (v.daum.net/v/20090611094204483)
+#9837 미니어처 ← 미니어쳐 | 천사점토 미니어쳐 작품 (www.asiatoday.co.kr/kn/view.php?key=20161216010010774)
+#7091 역슬래시 ← backslash | '''역슬래시'''({{llang|en|backslash}}) (ko.wikipedia.org/w/index.php?title=역슬래시)
+#306 스우시 ← 나이키 스우시 | 지젤과 페기 구는 메종 키츠네의 여우와 나이키 스우시 마크가 포인트인 제품을 착용했다. (v.daum.net/v/20250605172848732)
+#306 스우시 ← 스우시 마크 | 토트넘 엠블렘과 나이키 스우시 마크가 중앙으로 이동한 것이 특징이다. (v.daum.net/v/20250206170057675)
+#825 지퍼 ← 슬라이드 파스너 | KS G 3102(슬라이드 파스너) 기준 시험에서 전 제품 이상이 없었다. (www.womancs.co.kr/news/articleView.html?idxno=98421)
+#825 지퍼 ← 자꾸 | 자꾸 2 「명사」 → 지퍼. (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#4304 에스컬레이터 ← 자동계단 | 사람이나 화물이 자동적으로 위아래 층으로 오르내릴 수 있도록 만든 계단 모양의 장치.=에스컬레이터. (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#9802 흰 코끼리 ← 화이트 엘리펀트 | 화이트 엘리펀트(White Elephant)는 쓸데 없지만 이를 유지하기 위해 비용이 많이 드는 대상을 말한 (hiupress.hongik.ac.kr/news/articleView.html?idxno=1118)
+#12265 디스토피아 ← 암흑향 | 지옥향 혹은 암흑향으로 번역하는 디스토피아(Dystopia)라는 단어다. (v.daum.net/v/20141105205708534)
+#12265 디스토피아 ← 역유토피아 | 세계경제의 디스토피아(역유토피아)가 출현할 가능성이 있다는 분석이 제기됐다. (v.daum.net/v/20120124174407366)
+#12265 디스토피아 ← 안티유토피아 | 디스토피아 또는 안티 유토피아(영어: dystopia 또는 anti-utopia)는 유토피아와 반대되는 공동 (news-s.kr/articles/301767)
+#10459 옐로 저지 ← 마이요 존느 | 프룸은 지난해 7월 세계 최고 권위의 투르 드 프랑스(프랑스 일주 도로 사이클 대회)에서 우승하면서 노란색  (v.daum.net/v/20180528163138175)
+#10459 옐로 저지 ← 노란색 저지 | 노란색 저지(마이요 존느)를 입었다. (v.daum.net/v/20180528163138175)
+#10459 옐로 저지 ← 옐로 져지 | 선두를 달리고 있는 선수는 '옐로 져지'를 입고 레이스를 펼치게 됩니다. (v.daum.net/v/20080723103321937)
+#13989 모노그램 ← 합일 문자 | 두 개 이상의 글자를 합쳐 한 글자 모양으로 도안한 것. 미술품의 서명 대신에 쓰기도 하고, 인감으로 쓰기도 (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#5596 스마일리 ← 스마일리 마크 | 1970년대 한국에서도 널리 유행했던 스마일리 마크를 재현한 도안. (v.daum.net/v/20261125121243531)
+#1501 맥도날드 ← McDonald's | '''맥도날드'''(McDonald's)라는 이름으로도 알려진 (ko.wikipedia.org/w/index.php?title=맥도날드)
+#1501 맥도날드 ← 맥날 | 맥도날드의 ‘맥날’ 같은 단순 줄임말이 주로 많다. (v.daum.net/v/20161013153606582)
+#13996 노란 리본 ← 노랑 리본 | 가방 끈에는 세월호 참사 추모를 뜻하는 노랑 리본이 묶여있다. (v.daum.net/v/20261114192250008)
+#254 적십자 ← 레드 크로스 | 빨간 십자(+·레드 크로스) 모양의 ‘적십자 표장’ (www.segye.com/newsView/20250123502515)
+#254 적십자 ← 적십자 마크 | 당시 멤버들은 상의에 '라이프가드(LIFEGUARD)'라는 문구와 함께 적십자 마크가 새겨진 의상을 입었다. (v.daum.net/v/20240722201353147)
+#2832 스카치 ← 스코치 위스키 | 스코치 위스키(Scotch whisky) (ko.wikipedia.org/w/index.php?title=스코치-아일랜드계_미국인)
+#2153 프랜차이즈 ← 가맹사업 | 가맹사업(프랜차이즈)은 (www.easylaw.go.kr/CSA/template/hwp/csm/647/1-1-1-10/parsed/c)
+#2153 프랜차이즈 ← 가맹업 | '''가맹업'''(加盟業)이란 자신의 상호·상표 등을 제공하는 것을 말하며 이를 영업으로 하는 자를 가맹업자 (ko.wikipedia.org/w/index.php?title=가맹업)
+#2153 프랜차이즈 ← 프랜차이징 | 영어로 '''프랜차이징'''(franchising)이라고도 한다. (ko.wikipedia.org/w/index.php?title=가맹업)
+#9738 코르크 따개 ← 코르크스크류 | 와인 오프너는 코르크스크류(Corkscrew)로도 불린다. (www.wine21.com/11_news/news_view.html?Idx=17534)
+#9738 코르크 따개 ← 포도주 오프너 | 일반적인 포도주 오프너를 사용하는 것 보다 (ko.wikipedia.org/w/index.php?title=포르투_포도주)
+#906 에스프레소 ← 에스프레소 커피 | 오늘날 우리가 알고 있는 형태의 에스프레소 커피가 제조되기 시작하였다. (ko.wikipedia.org/w/index.php?title=에스프레소)
+#906 에스프레소 ← 카페 에스프레소 | 또는 '''카페 에스프레소'''({{llang|it|caffè espresso}})는 (ko.wikipedia.org/w/index.php?title=에스프레소)
+#12058 셰리 ← 비노 데 헤레스 | '''비노 데 헤레스'''(vino de Jerez)라고 하며 (ko.wikipedia.org/w/index.php?title=셰리)
+#8612 퐁듀 ← 퐁뒤 | '''퐁뒤'''({{llang|fr|fondue}}, {{문화어|퐁듀}})는 (ko.wikipedia.org/w/index.php?title=퐁뒤)
+#8612 퐁듀 ← 치즈 퐁뒤 | 치즈에 찍어 먹는 치즈 퐁뒤를 말한다. (ko.wikipedia.org/w/index.php?title=퐁뒤)
+#5188 마야 문자 ← 마야 상형문자 | 마야 상형문자 해독의 첫 발을 떼었다. (ko.wikipedia.org/w/index.php?title=마야_문명)
+#10460 차이트가이스트 ← Zeitgeist | {{llang|de|Zeitgeist|차이트가이스트}} (ko.wikipedia.org/w/index.php?title=시대정신)
+#6897 마키아토 ← 마키아또 | `마키아또(macchiato)`는 이탈리아어로 `점을 찍다`는 의미로 우유를 아주 조금만 넣거나 우유 거품만 (edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02650246596480)
+#8954 링 ← 사각의 링 | UFC 이전 격투기는 복싱 경기에서 사용되는 사각의 링에서 주로 열렸다. (isplus.com/article/view/isp202209230010)
+#6197 마이크 타이슨 ← 마이클 제라드 타이슨 | |본명 = 마이클 제라드 타이슨 (Michael Gerard Tyson) (ko.wikipedia.org/w/index.php?title=마이크_타이슨)
+#8259 마이클 조던 ← 조단 | 4차전서 조단은 무려 54득점이란 미농구사상 한게임 최다득점 기록을 세웠다. (www.seoul.co.kr/news/1993/06/04/19930604007003)
+#8259 마이클 조던 ← 마이클 제프리 조단 | '''마이클 제프리 조단''' (ko.wikipedia.org/w/index.php?title=마이클_조던)
+#11799 스탠리 컵 ← 스탠리 경의 컵 | 다른 명칭으로 '''The Cup''', '''스탠리 경의 컵''', '''성배''' (ko.wikipedia.org/w/index.php?title=스탠리_컵)
+#11799 스탠리 컵 ← 도미니언 하키 챌린지 컵 | 원래 도미니언 하키 챌린지 컵(Dominion Hockey Challenge Cup)으로 명명된 이 트로피 (ko.wikipedia.org/w/index.php?title=트리플_골드_클럽)
+#13959 레이온 ← 인견 | 보통 "인견"이라는 말은 [[레이온]]의 동의어로 사용되지만 (ko.wikipedia.org/w/index.php?title=인견)
+#5770 루지 ← 류쥬 | {{문화어|류쥬}} (ko.wikipedia.org/w/index.php?title=루지)
+#9208 매니큐어 ← 네일 폴리쉬 | 루핀의 네일 폴리쉬 비키니 핑크 15ml (www.allurekorea.com/?p=18499)
+#5754 카포에이라 ← 카포에이라젬 | '''카포에이라'''(Capoeira) 또는 '''카포에이라젬''' (ko.wikipedia.org/w/index.php?title=카포에이라)
+#5754 카포에이라 ← 까뽀에라 | 까뽀에라에 관한 간단한 [[BBC]] 기사 (ko.wikipedia.org/w/index.php?title=카포에이라)
+#862 전자 호구 ← 전자 보호구 | 몸통부위 득점은 전자보호구에 의해 자동으로 측정되고 (ko.wikipedia.org/w/index.php?title=태권도)
+#2176 TKO ← RSC | A '''technical knockout''' ('''TKO''' or '''T.K.O.'''), '''s (en.wikipedia.org/w/index.php?title=Knockout)
+#10486 고척스카이돔 ← 고척 돔구장 | 아울러 6월 12일부터 25일까지 고척돔구장 B1층 서울아트책보고 (mediahub.seoul.go.kr/archives/2014744)
+#518 십자말풀이 ← 가로세로 낱말풀이 | 특히 블레츨리 파크는 신입 해독가들을 고용할 때 가로세로 낱말 풀이를 얼마나 잘 하는지를 시험하기도 했다. (ko.wikipedia.org/w/index.php?title=에니그마의_해독)
+#4127 You'll Never Walk Alone ← You Will Never Walk Alone | You Will Never Walk Alone<br>+ Gipsy Kings-Volare<br>(뮤지컬 ‘회 (ko.wikipedia.org/w/index.php?title=불후의_명곡의_에피소드_목록)
+#6165 골든글러브 ← 황금장갑 | KIA는 포지션별 총 10명의 선수를 뽑는 시상식에서 가장 많은 3명의 황금장갑 주인공을 배출했다. (m.seoul.co.kr/news/2024/12/14/20241214015002)
+#86 우루과이 ← 우루과이 동방공화국 | '''우루과이 동방공화국''' (ko.wikipedia.org/w/index.php?title=우루과이)
+#8727 하이파이브 ← 손뼉맞장구 | '''손뼉맞장구'''라고도 한다. (ko.wikipedia.org/w/index.php?title=하이파이브)
+#410 비디오 판독 ← 비디오 판정 | [[축구]]에서 비디오 판정을 [[비디오 판독심|VAR]] (Video Assistant Referee)라고 (ko.wikipedia.org/w/index.php?title=비디오_판독)
+#410 비디오 판독 ← VAR 판독 | VAR 판독을 언제 실시해야하는지 명확한 기준조차 없는 점도 비판을 키우고 있다. (www.insight.co.kr/news/162500)
+#6934 파도타기 ← 멕시칸 웨이브 | 전 세계 경기장에서 흔히 볼 수 있는 ‘파도타기 응원(Wave)’조차 많은 축구팬들은 지금도 ‘멕시칸 웨이브 (www.khan.co.kr/article/202606100609001/)
+#4124 바조 ← 바지오 | '''바조''' 또는 '''바지오'''({{llang|it|Baggio}})는 이탈리아어권에서 쓰이는 이름이 (ko.wikipedia.org/w/index.php?title=바조)
+#6511 평균자책점 ← 평자 | 약칭은 '''평자''', '''평자책'''이며 (ko.wikipedia.org/w/index.php?title=평균자책점)
+#6167 류현진 ← 류뚱 | '류뚱'이라고도 불린다. (ko.wikipedia.org/w/index.php?title=류현진)
+#6167 류현진 ← 코리안 몬스터 | '코리안 몬스터'라고 불리며 (ko.wikipedia.org/w/index.php?title=류현진)
+#2749 잠실야구장 ← 서울종합운동장 야구장 | '''서울종합운동장 야구장'''(서울綜合運動場 野球場, Seoul Sports Complex Baseball (ko.wikipedia.org/w/index.php?title=서울종합운동장_야구장)
+#6605 바이에른 뮌헨 ← FC 바이에른 | 1990년대 서포터들은 FC 바이에른, 영원히 넘버 1 (FC Bayern, Forever Number On (ko.wikipedia.org/w/index.php?title=FC_바이에른_뮌헨)
+#2909 WCG ← 더블유씨지 | (약자 읽기)
+#2909 WCG ← 월드 사이버 게임 | 월드사이버게임(WCG) (m.etnews.com/200102050120)
+#7591 팩맨 ← 퍽맨 | 처음 발매되었을 때 영어 표기는 "퍽맨"(Puck Man)이었으나 (ko.wikipedia.org/w/index.php?title=팩맨_(비디오_게임))
+#7591 팩맨 ← Puck Man | "퍽맨"(Puck Man) (ko.wikipedia.org/w/index.php?title=팩맨_(비디오_게임))
+#2896 바람의 나라 ← The Kingdom of the Winds | 원제목 = The Kingdom of the Winds (ko.wikipedia.org/w/index.php?title=바람의나라_(온라인_게임))
+#942 패치 ← 소프트웨어 패치 | 소프트웨어 패치에 대해 알아야 할 사항은 무엇입니까? (cpl.thalesgroup.com/ko/software-monetization/what-is-patch-m)
+#6471 체 게바라 ← 게바라 | 게바라 (Guevara, Ché) (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#299 베를린 장벽 ← 반파시스트 보호장벽 | ‘반파시스트 보호장벽’(antifaschistischer Schutzwall)이라는 표현을 고안해냈다 (ko.wikipedia.org/w/index.php?title=베를린_장벽)
+#299 베를린 장벽 ← 반파시스트 방벽 | 동독 정부에 의해 공식적으로는 "반파시스트 방벽"이라고도 불렸다 (ko.wikipedia.org/w/index.php?title=베를린_장벽)
+#3564 배틀그라운드 ← 배그 | 게임계 길이 남을 악례, ‘배그’의 뉴진스 컬래버 (www.khan.co.kr/article/202406302034015)
+#3564 배틀그라운드 ← 펍지 | 텐센트는 또한 펍지에서 치팅에 사용될 수 있는 (ko.wikipedia.org/w/index.php?title=PUBG%3A_BATTLEGROUNDS)
+#3564 배틀그라운드 ← PUBG: 배틀그라운드 | 크래프톤의 'PUBG: 배틀그라운드(배틀그라운드)' (news.tf.co.kr/read/economy/2234188.htm)
+#3564 배틀그라운드 ← 플레이어언노운스 배틀그라운드 | 플레이어언노운스 배틀그라운드는 2017년 3월 (ko.wikipedia.org/w/index.php?title=PUBG%3A_BATTLEGROUNDS)
+#7615 클래시 오브 클랜 ← 클래쉬 오브 클랜 | 2014년 슈퍼 셀 클래쉬 오브 클랜 (ko.wikipedia.org/w/index.php?title=김민교_(배우))
+#7615 클래시 오브 클랜 ← 클래시 오브 클랜즈 | 클래시 오브 클랜즈(clash of clans, 이하 coc) (www.venturesquare.net/543809/)
+#2905 LCK ← 롤챔스 | 2018 리그 오브 레전드 챔피언스 코리아(롤챔스) (www.kukinews.com/article/view/kuk201809060158)
+#7139 히포크라테스 선서 ← 히포크라테스 서약 | 히포크라테스 서약이 초유의 의료윤리적 내재율이기 때문에 주목받은 것은 (www.doctorsnews.co.kr/news/articleView.html?idxno=136110)
+#5806 카운터 스트라이크 ← 씨에스 | (약자 읽기)
+#945 스피드런 ← 스피드러닝 | Any%와 100%는 스피드러닝의 가장 일반적인 분류이다. (ko.wikipedia.org/w/index.php?title=스피드런)
+#6463 알렉산드로스 대왕 ← 알렉산더 3세 | 동정 중인 [[알렉산더 3세]]가 로도스섬을 아케메네스 왕조의 지배로부터 해방하여 (ko.wikipedia.org/w/index.php?title=로도스섬)
+#6463 알렉산드로스 대왕 ← 알렉산드로스 3세 메가스 | '''알렉산드로스 3세 메가스''' (ko.wikipedia.org/w/index.php?title=알렉산드로스_대왕)
+#2631 아파르트헤이트 ← 아파르트헤이트 정책 | 아파르트헤이트 정책은 결국 1994년이 되어서야 끝이 났다. (ko.wikipedia.org/w/index.php?title=인종_분리_정책)
+#2624 마셜 플랜 ← ERP | 이알피 (ERP) 「명사」 (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#2624 마셜 플랜 ← 이알피 | ≒마셜 플랜, 이아르피, 이알피. (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#2624 마셜 플랜 ← 이아르피 | ≒마셜 플랜, 이아르피, 이알피. (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#13904 나치 ← 민족사회주의 독일 노동자당 | 또는 민족사회주의 독일 노동자당 (ko.wikipedia.org/w/index.php?title=국가사회주의_독일_노동자당)
+#13904 나치 ← NSDAP | 약칭=NSDAP (ko.wikipedia.org/w/index.php?title=국가사회주의_독일_노동자당)
+#13904 나치 ← NAZI | NAZI, 나치당 (ko.wikipedia.org/w/index.php?title=국가사회주의_독일_노동자당)
+#13583 레벨 업 ← 렙업 | 4차전함인 아이오와 까지의 렙업이 힘들다. (ko.wikipedia.org/w/index.php?title=네이비필드)
+#489 헬레니즘 ← 헬레니즘 문명 | '''헬레니즘 문명''' 또는 '''헬레니즘 시대'''는 일반적으로 기원전 323년 [[알렉산드로스 대왕]] (ko.wikipedia.org/w/index.php?title=헬레니즘_문명)
+#492 스파르타 ← 스파르테 | '''스파르타'''([[도리아 그리스어]]: Σπάρτα) 또는 '''스파르테'''([[아티케 그리스어]]: (ko.wikipedia.org/w/index.php?title=스파르타)
+#492 스파르타 ← 라케다이모니아 | 고대 그리스 사람들은 보통 스파르타를 '''라케다이몬'''(Λακεδαίμων) 또는 '''라케다이모니아'' (ko.wikipedia.org/w/index.php?title=스파르타)
+#7446 간도 ← 간도 지방 | 간도 지방을 개간하고자 이 지방을 답사하였다. (encykorea.aks.ac.kr/Article/E0000512)
+#7446 간도 ← 젠다오 | 젠다오 (Jiandao[間島]) 「명사」 (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#9007 빅토리아 폭포 ← 모시오아툰야 폭포 | 더 오래된, 토착 이름인 '''모시오아툰야 폭포''' (ko.wikipedia.org/w/index.php?title=빅토리아_폭포)
+#10434 덴버 ← 마일 하이 씨티 | 마일 하이 씨티, 서부 여왕의 도시 (ko.wikipedia.org/w/index.php?title=덴버)
+#13288 센강 ← 센느강 | * 파리 시, 센느 강 근처 (ko.wikipedia.org/w/index.php?title=위그노_교도들_(오페라))
+#13901 옐로스톤 국립공원 ← 옐로우스톤 | 세계 최초로 1872년 옐로우스톤을 국립공원으로 지정한 미국은 (www.hankookilbo.com/news/article/199710230083734157)
+#8145 잔 다르크 ← 오를레앙의 처녀 | '''오를레앙의 처녀'''(la Pucelle d’Orléans)라고도 불린다. (ko.wikipedia.org/w/index.php?title=잔_다르크)
+#7130 필라델피아 ← 필라델피아 시 | '''필라델피아 시'''({{llang|en|City of Philadelphia}})는 [[펜실베이니아주] (ko.wikipedia.org/w/index.php?title=필라델피아)
+#8496 나르키소스 ← 나르키소스 신화 | 오비디우스가 나르키소스 신화에서 말하는 육체성에 (www.khan.co.kr/article/201909102147005)
+#3302 카슈미르 ← 카슈미르지역 | 1947년 영국에서 분리 독립할 당시부터 카슈미르 지역 영유권을 놓고 (www.khan.co.kr/article/202505071625001)
+#8643 마카오 ← 마카오 특별행정구 | 중국에 있어 마카오 특별행정구(MSAR)의 탄생은 (m.seoul.co.kr/news/1999/12/06/19991206010001)
+#8643 마카오 ← 아오먼 | 또는 줄여서 '''마카오'''({{zh|order=t|t=澳門|p=Àomén|h=아오먼|hanja=오문}} (ko.wikipedia.org/w/index.php?title=마카오)
+#12114 바리공주 ← 사희공주 | ≒바리데기, 베리데기, 사희공주. (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#12114 바리공주 ← 발리공주 | '''발리공주'''(鉢里公主) 혹은 '''사희공주'''(捨姬公主)라고 하여 바리때를 지니며 베푸는 공주를 뜻 (ko.wikipedia.org/w/index.php?title=바리공주)
+#12114 바리공주 ← 비리데기 | 지역에 따라 ｢바리데기｣, ｢비리데기｣라고도 부른다. (encykorea.aks.ac.kr/Article/E0020479)
+#12557 양육 방식 ← 부모 양육 유형 | 혼란되고 방임적인 부모 양육 유형은 자녀에게 관심이 적으며 (www.ibabynews.com/qa/7-year-parenting-style-self-check)
+#7391 황금률 ← 황금율 | 성경에 ‘황금율’(Golden Rule)이라고 불리는 구절이 있습니다. (m.koreatimes.com/article/20040805/193454)
+#2509 방어기제 ← 방어 기전 | 이처럼 무의식적으로 발동되는 자아의 기능을 방어 기전이라고 합니다. (www.psychiatricnews.net/news/articleView.html?idxno=15992)
+#2509 방어기제 ← 자아 방어 기제 | 자아방어기제는 심리적 갈등이나 좌절, 죄책감 등으로 불안이 발생할 때 고통스러운 상황에 적응하고 (www.cp1990.co.kr/news/articleView.html?idxno=3500164)
+#2509 방어기제 ← 심리적 방어 기제 | 나를 지키는 ‘심리적 방어기제’ (economychosun.com/site/data/html_dir/2025/04/25/202504250003)
+#2509 방어기제 ← 방위 기제 | ≒방위 기제, 적응 기제, 정신 기제. (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#8759 이케아 효과 ← IKEA 효과 | IKEA 효과: 우리는 우리가 만든 모든 것을 사랑합니다 (www.dailygood.org/story/1471/why-we-love-our-own-creations-d)
+#8757 스트루프 효과 ← 스트룹 간섭 | 스트룹 간섭이 지각적 범주 수준의 주의 자원의 제약을 받는다 (scienceon.kisti.re.kr/srch/selectPORSrchArticle.do?cn=JAKO20)
+#1229 오병이어 ← 5병 2어 | 오늘 5병2어의 기적이 일어난 곳은 빈 들입니다. (www.gogi.or.kr/?c=3/17&p=27&uid=2016)
+#1225 십계명 ← 데칼로그 | 십계는 십계명 또는 데칼로그 (Decalogue)라고도 한다. (itwiki.kr/w/십계)
+#2524 아라베스크 ← 아라베스크 문양 | 모스크의 설교단([[민바르]])에는 아라베스크 문양이 정교하게 새겨져 있다. (ko.wikipedia.org/w/index.php?title=술탄_아흐메트_모스크)
+#2515 하지 ← 하즈 | ‘[[하즈]]'라 불리는 이 순례는 이슬람력 ‘둘 히자’월에 이루어지며 (ko.wikipedia.org/w/index.php?title=메카)
+#2515 하지 ← 핫지 | 성지순례는 정해진 기간에 행하는 대순례(핫지)와 기간 외에 행하는 소순례(우므라)로 구분되며 (www.chpress.net/news-detail.html?cate=1&id=8699)
+#2515 하지 ← 하지 순례 | 전쟁통에 하지 순례 시작 (v.daum.net/v/20260524120157411)
+#718 코알라 ← 코알라곰 | 유럽에서 건너간 초기 이주민들은 코알라를 '''토종곰''', '''코알라곰''' 등으로 불렀으나 (ko.wikipedia.org/w/index.php?title=코알라)
+#2114 분해자 ← 환원자 | 또 이 무기물을 식물의 영양분으로 다시 이용할 수 있게 하므로 '''환원자'''라고도 한다 (ko.wikipedia.org/w/index.php?title=분해자)
+#5249 비버 ← 바다삵 | '''비버'''({{lang|en|beaver}}) 또는 '''바다삵'''은 (ko.wikipedia.org/w/index.php?title=비버)
+#5716 누룩곰팡이 ← 코지균 | AD 725년 하리마(Harima, 播磨)국 풍토기(風土記)에는 중국 밖에서는 처음으로 누룩균(코지균)에 대 (www.ujeil.com/news/articleView.html?idxno=344241)
+#5716 누룩곰팡이 ← 누룩균 | 누룩균, 누룩곰팡이 (species.wikimedia.org/wiki/Aspergillus_oryzae)
+#5716 누룩곰팡이 ← 아스페르길루스 오리재 | 누룩에서 자주 발견되는 곰팡이로는 아스페르길루스 오리재(Aspergillus oryzae)가 있다. (weekly.khan.co.kr/article/202512121442001)
+#2123 적색 목록 ← IUCN 레드 리스트 | '''IUCN 적색 목록''' 또는 '''IUCN 레드 리스트''' 약칭 '''레드 리스트'''는 (ko.wikipedia.org/w/index.php?title=IUCN_적색_목록)
+#2123 적색 목록 ← 멸종위기종 적색 목록 | |이름 = IUCN 멸종위기종 적색 목록 (ko.wikipedia.org/w/index.php?title=IUCN_적색_목록)
+#6860 선인장 ← 패왕수 | 세계 각지에서 관상용으로 재배하는데 주로 아메리카 대륙의 열대, 아열대의 건조 지대에 분포한다.=선인장. (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#2759 뿌리털 ← 근모 | 식물의 뿌리 끝에 실처럼 길고 부드럽게 나온 가는 털. (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#721 판다 ← 참대곰 | '''대왕판다'''(大王판다, {{문화어|참대곰}} (ko.wikipedia.org/w/index.php?title=대왕판다)
+#1857 광합성 ← 빛합성 | '''광합성'''(光合成, {{llang|en|photosynthesis}}, {{문화어|빛합성}}) (ko.wikipedia.org/w/index.php?title=광합성)
+#2122 생물 다양성 ← 생물학적 다양성 | 지구 생명체의 다양성을 의미하는 '생물학적 다양성'(biological diversity) (kbthink.com/dictionary/view.html?dictId=KED-00015071)
+#3125 영구기관 ← 무한동력 | 연료 없이 에너지를 만들어내는 것이 무한동력 영구기관이다. (mobile.newsis.com/view/NISX20140812_0013104770)
+#7081 솟대 ← 진또배기 | 짐대 · 짐대서낭 · 오릿대 · 수살대 · 진또배기 · 진대하나씨 등으로도 불리지만 모습이나 기능은 일치한다 (www.crs-news.com/20157)
+#7081 솟대 ← 진또베기 | ‘진또베기’는 강원도 지방에서 솟대를 일컫는 방언이다 (ko.wikipedia.org/w/index.php?title=솟대)
+#7081 솟대 ← 짐대 | 솟대는 지역이나 목적에 따라 짐대 · 소줏대 · 표줏대 · 솔대 · 거릿대 · 수살목 · 서낭대 등 여러 가 (encykorea.aks.ac.kr/Article/E0030608)
+#7081 솟대 ← 거릿대 | 솟대는 지역이나 목적에 따라 짐대 · 소줏대 · 표줏대 · 솔대 · 거릿대 · 수살목 · 서낭대 등 여러 가 (encykorea.aks.ac.kr/Article/E0030608)
+#7081 솟대 ← 표줏대 | 솟대는 지역이나 목적에 따라 짐대 · 소줏대 · 표줏대 · 솔대 · 거릿대 · 수살목 · 서낭대 등 여러 가 (encykorea.aks.ac.kr/Article/E0030608)
+#7081 솟대 ← 수살대 | 재앙이나 병마를 막아 동네를 수호하게 한다고 하여 만든 긴 장대나 나무. 그 위에 물새를 얹어 놓는데 흔히  (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#6703 유클리드 원론 ← 기하학 원본 | 이 책은 '''[[기하학]] 원본'''이라 불리기도 하며 (ko.wikipedia.org/w/index.php?title=에우클레이데스의_원론)
+#7200 고로쇠나무 ← 골리수 | 그래서 이 나무를 뼈에 유익한 나무라는 뜻으로 골리수(骨利樹)라고 부르기 시작하였다 (ko.wikipedia.org/w/index.php?title=고로쇠나무)
+#5251 대나무 ← 대 | ‘대’를 일상적으로 이르는 말 (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#5251 대나무 ← 생죽 | 아시아의 열대 지방에서 많이 자란다.≒생죽 (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#648 애기똥풀 ← 백굴채 | ≒백굴채, 젖풀 (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#9851 택시 수 ← 하디-라마누잔 수 | ‘'''하디-라마누잔 수'''’라고 불리기도 한다 (ko.wikipedia.org/w/index.php?title=1729)
+#654 엉겅퀴 ← 가시나물 | 가시나물·항가새라고도 한다 (ko.wikipedia.org/w/index.php?title=엉겅퀴)
+#654 엉겅퀴 ← 대계 | ‘엉겅퀴’를 한방에서 이르는 말 (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#654 엉겅퀴 ← 귀계 | ≒귀계, 야홍화 (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#654 엉겅퀴 ← 야홍화 | ≒귀계, 야홍화 (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#13338 아까시나무 ← 가짜 아카시아 | '''가짜 아카시아'''라고도 부른다 (ko.wikipedia.org/w/index.php?title=아까시나무)
+#13338 아까시나무 ← 개아카시아 | ≒개아까시나무, 개아카시아 (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#13338 아까시나무 ← 개아까시나무 | ≒개아까시나무, 개아카시아 (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#9042 아라비아 숫자 ← 산용 숫자 | 산용^숫자 (算用數字) (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#6704 프랙털 ← 쪽거리 | '쪽거리'(프랙털) 차원 (www.sisajournal.com/news/articleView.html?idxno=105584)
+#6704 프랙털 ← 프랙탈 도형 | 프랙탈 도형은 종종 (ko.wikipedia.org/w/index.php?title=프랙털)
+#6704 프랙털 ← 프랙털 도형 | [[프랙털]] 도형 중 하나이다 (ko.wikipedia.org/w/index.php?title=코흐)
+#3047 최대공약수 ← HCF | other names include '''highest common factor (HCF)''' (en.wikipedia.org/w/index.php?title=Greatest_common_divisor)
+#3047 최대공약수 ← 지시디 | ≒지시디, 최고 공인수 (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#3047 최대공약수 ← 최고 공인수 | ≒지시디, 최고 공인수 (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#7034 코스모스 ← 살사리꽃 | 한국 고유어로는 '''살사리꽃'''이라 부른다 (ko.wikipedia.org/w/index.php?title=코스모스_(꽃))
+#7038 데이지 ← 잉글리쉬 데이지 | [[잉글리쉬 데이지]] (ko.wikipedia.org/w/index.php?title=데이지_(식물))
+#7038 데이지 ← 벨리스 | 화단이나 분(盆)에 널리 재배한다.≒벨리스 (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#11077 달맞이꽃 ← 금달맞이꽃 | ≒금달맞이꽃, 월견초 (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#5109 달리아 ← 천축모란 | ≒양국, 천축모란 (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#5109 달리아 ← 양국 | ≒양국, 천축모란 (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#5509 피보나치 ← 레오나르도 피보나치 | '''레오나르도 피보나치''' (ko.wikipedia.org/w/index.php?title=레오나르도_피보나치)
+#5509 피보나치 ← 피사의 레오나르도 | 피사의 레오나르도는 (ko.wikipedia.org/w/index.php?title=레오나르도)
+#1183 물망초 ← 포겟미낫 | 포겟 미 낫 [영어] (ko.wikipedia.org/w/index.php?title=개꽃마리속)
+#1183 물망초 ← 물망초꽃 | [[물망초꽃]] (ko.wikipedia.org/w/index.php?title=꽃)
+#261 민들레 ← 금잠초 | ≒금잠초, 지정, 포공영, 포공초 (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#261 민들레 ← 포공초 | ≒금잠초, 지정, 포공영, 포공초 (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#2157 염소 가스 ← 염소 | 자극성 냄새가 나는 황록색 기체로 (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#3133 토마토 ← 도마도 | 도마도 (tomato) 「명사」 『식물』 → 토마토 (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#3133 토마토 ← 남만시 | ≒남만시, 번가, 일년감 (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#3133 토마토 ← 번가 | ≒남만시, 번가, 일년감 (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#13733 뉴진스 ← NewJeans | '''NewJeans'''(뉴진스)는 [[대한민국]]의 다국적 [[걸 그룹]] (ko.wikipedia.org/w/index.php?title=NewJeans)
+#13242 샤이니 ← SHINee | | 이름 = 샤이니<br />SHINee (ko.wikipedia.org/w/index.php?title=샤이니)
+#5468 주문 ← 주문-MIROTIC | 타이틀곡 〈주문 -MIROTIC-〉의 안무는 (ko.wikipedia.org/w/index.php?title=Mirotic)
+#6900 액상화 ← 지반 액상화 | 아삼 지역에서는 산사태와 지반 액상화 현상이 보고되었다. (ko.wikipedia.org/w/index.php?title=2021년_아삼_지진)
+#3542 흑요석 ← 흑요암 | 비석·도장·그릇·단열재 따위의 재료로 쓴다.=흑요암. (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#7772 아무노래 ← Any Song | "Any Song" was written and produced by Zico (en.wikipedia.org/w/index.php?title=Any_Song)
+#6236 빙산 ← 얼음산 | '''빙산'''(氷山, {{lang|en|iceberg}}) 또는 '''얼음산'''(―山) (ko.wikipedia.org/w/index.php?title=빙산)
+#10058 해양 산성화 ← 해양 산성화 현상 | 이 때문에 해양의 pH와 탄산염 이온(CO 3 2- )이 감소하는 해양산성화 현상을 겪고 있다. (koreascience.kr/article/JAKO202210261284373.page?lang=ko)
+#2239 화강암 ← 쑥돌 | [[쑥돌]]과 [[결정편암]]으로 이루어진 기반암은 (ko.wikipedia.org/w/index.php?title=세벤_산맥)
+#12302 응회암 ← 응회석 | 화산이 분출할 때 나온 화산재 따위의 물질이 굳어져 만들어진 암석.≒응회석. (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#5019 현아 ← 김현아 | 현아(김현아)는 [[1992년]] [[6월 6일]] (ko.wikipedia.org/w/index.php?title=현아)
+#10059 태평양 거대 쓰레기 지대 ← 북태평양 거대 쓰레기 지대 | 북태평양 거대 쓰레기 지대에 도착한 KBS스페셜 제작진에게 (www.jjan.kr/2061266)
+#10059 태평양 거대 쓰레기 지대 ← 북태평양 쓰레기 섬 | 북태평양 쓰레기섬으로 보도된 뉴스 사례 (www.nocutnews.co.kr/news/5144072)
+#10059 태평양 거대 쓰레기 지대 ← 태평양 플라스틱 쓰레기 섬 | 태평양 플라스틱 쓰레기 섬, 한중일 어업 쓰레기가 대부분 (www.ytn.co.kr/_ln/0105_202211080428284662)
+#10059 태평양 거대 쓰레기 지대 ← Great Pacific Garbage Patch | The '''Great Pacific Garbage Patch''' (also '''Pacific trash (en.wikipedia.org/w/index.php?title=Great_Pacific_Garbage_Pat)
+#10059 태평양 거대 쓰레기 지대 ← 지피지피 | (약자 읽기)
+#7929 지금 우리 학교는 ← All of Us Are Dead | '''''All of Us Are Dead''''' ({{Korean|지금 우리 학교는}}) (en.wikipedia.org/w/index.php?title=All_of_Us_Are_Dead)
+#8458 우리들의 블루스 ← Our Blues | '''''Our Blues''''' ({{Korean|우리들의 블루스}}) (en.wikipedia.org/w/index.php?title=Our_Blues)
+#6349 전지현 ← Gianna Jun | '''Gianna Jun''', is a South Korean actress and model (en.wikipedia.org/w/index.php?title=Jun_Ji-hyun)
+#6966 전주국제영화제 ← Jeonju International Film Festival | '''전주국제영화제'''(全州國際映畵祭, {{lang|en|Jeonju International Film F (ko.wikipedia.org/w/index.php?title=전주국제영화제)
+#6966 전주국제영화제 ← Jeonju IFF | '''Jeonju IFF''' (ko.wikipedia.org/w/index.php?title=전주국제영화제)
+#138 오징어 게임 ← 오겜 | 오징어게임(이하 오겜) (news.tf.co.kr/read/column/2220342.htm)
+#13861 삼각관계 ← 삼각 로맨스 | 세 사람이 만들어갈 삼각 로맨스는 작품의 관전 포인트다. (www.newsis.com/view/NISX20260624_0003681504)
+#7952 시크릿 가든 ← Secret Garden | '''''Secret Garden''''' ({{korean|시크릿 가든}}) (en.wikipedia.org/w/index.php?title=Secret_Garden_(South_Kore)
+#586 부산국제영화제 ← 부산영화제 | 부산영화제는 국제적 행사가 되었다. (encykorea.aks.ac.kr/Article/E0024218)
+#586 부산국제영화제 ← Busan International Film Festival | Busan International Film Festival, '''BIFF''' (ko.wikipedia.org/w/index.php?title=부산국제영화제)
+#586 부산국제영화제 ← 비프 | (약자 읽기)
+#586 부산국제영화제 ← 피프 | (약자 읽기)
+#6684 고양이를 부탁해 ← Take Care of My Cat | '''''Take Care of My Cat''''' ({{Korean/auto|hangul=^고양이를 부탁 (en.wikipedia.org/w/index.php?title=Take_Care_of_My_Cat)
+#8463 그녀는 예뻤다 ← She Was Pretty | '''''She Was Pretty''''' ({{Korean/auto|hangul=^그녀는 예뻤다|rr=y (en.wikipedia.org/w/index.php?title=She_Was_Pretty)
+#2317 백설기 ← 흰무리떡 | 어린아이의 삼칠일, 백일, 돌이나 고사(告祀) 따위에 쓴다.=백설기. (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#2323 식혜 ← 밥감주 | (食醯, {{문화어|밥감주}}, {{llang|en|sikhye}}) (ko.wikipedia.org/w/index.php?title=식혜)
+#26 배추 ← 백채 | 한국, 중국, 일본 등지에 분포한다.=배추. (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#8419 전화위복 ← 화전위복 | 재앙과 근심, 걱정이 바뀌어 오히려 복이 됨.=전화위복. (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#8419 전화위복 ← 반화위복 | 재앙과 근심, 걱정이 바뀌어 오히려 복이 됨.=전화위복. (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#1003 헛제삿밥 ← 허제반 | '''허제반'''(虛祭飯)이라고도 한다. (ko.wikipedia.org/w/index.php?title=헛제삿밥)
+#1003 헛제삿밥 ← 안동 헛제삿밥 | 안동 헛제삿밥은 [[경상북도]] [[안동시]]의 향토음식으로 (ko.wikipedia.org/w/index.php?title=헛제삿밥)
+#1003 헛제삿밥 ← 헛신위밥 | 안동 지역에서는 헛제삿밥을 '''헛신위밥'''(虛神位-) (ko.wikipedia.org/w/index.php?title=헛제삿밥)
+#1003 헛제삿밥 ← 허신지밥 | '''허신지밥'''(虛神之-), '''신지밥''' 등으로 부르기도 했다. (ko.wikipedia.org/w/index.php?title=헛제삿밥)
+#8347 장보고 ← 궁복 | 그의 본명을 '''궁복'''(弓福) 또는 '''궁파'''(弓巴) (ko.wikipedia.org/w/index.php?title=장보고)
+#8347 장보고 ← 장보고 대사 | [[완도군]]은 장보고 대사의 업적을 기리고 (ko.wikipedia.org/w/index.php?title=장보고)
+#8347 장보고 ← 궁파 | 그의 본명을 '''궁복'''(弓福) 또는 '''궁파'''(弓巴) (ko.wikipedia.org/w/index.php?title=장보고)
+#9545 곶자왈 ← 제주 곶자왈 | '''제주 곶자왈'''(Jeju Gotjawal) (ko.wikipedia.org/w/index.php?title=곶자왈)
+#5845 수제비 ← 밀가루뜨더국 | 북한에서는 수제비 대신 밀가루뜨더국이라는 표현을 사용한다. (ko.wikipedia.org/w/index.php?title=수제비)
+#5845 수제비 ← 밀수제비 | 적당한 크기로 떼어 넣어 익힌 음식.=수제비. (stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc)
+#997 청국장 ← 퉁퉁장 | "담북장"은 [[경상도]], "더풀장"은 [[평안도]], "퉁퉁장"은 [[충청도]]에서 사용된 명칭이다. (ko.wikipedia.org/w/index.php?title=청국장)
+#997 청국장 ← 더풀장 | "담북장"은 [[경상도]], "더풀장"은 [[평안도]], "퉁퉁장"은 [[충청도]]에서 사용된 명칭이다. (ko.wikipedia.org/w/index.php?title=청국장)
+
+▷ 이미 든 답을 빼기로 한 것 전부(29)
+#7413 미니 ✕ 미니 쿠퍼 | 질문이 "고성능판이 …우승한 이 차"라고 차와 고성능판을 갈라 놓았는데, 쿠퍼는 바로 그 고성능판의 이름이라 묻는 차보다 좁다
+#12563 투수성 포장 ✕ 투수 콘크리트 | 질문은 도로 마감을 묻는데 이것은 마감에 쓰는 재료 한 가지다. 위키도 투수성 포장의 표면 재료 가운데 하나로 두고 다공성 아스팔트 · 포장용 돌을 나란히 든다
+#12563 투수성 포장 ✕ 배수성 포장 | 배수성 포장은 표층으로 들어온 물을 옆으로 빼는 포장이라 질문의 "지하수 보충" 조건을 채우지 못하는 다른 대상이다
+#12563 투수성 포장 ✕ 포러스 콘크리트 | 구멍 많은 콘크리트라는 재료 이름이다. 도로 마감을 묻는 질문과 종류가 다르고 투수 아스팔트 · 블록 포장이 빠진다
+#12563 투수성 포장 ✕ 다공성 콘크리트 | 재료 이름이며 도로가 아닌 데 쓰는 구멍 많은 콘크리트까지 가리킨다. 묻는 것은 도로 마감이다
+#9988 석빙고 ✕ 경주 석빙고 | 질문은 얼음 창고라는 시설의 갈래를 묻는다. 위키는 경주 · 안동 · 창녕 · 청도 등 여러 석빙고를 따로 적어 경주 석빙고는 그 가운데 한 곳이다
+#7530 라푼젤 ✕ 헝클어진 | 영화 문서의 이름은 라푼젤 · Tangled · 문화어 마술머리칼뿐이다. 이 말은 꾸미는 말이라 작품 제목을 가리키지 않는다
+#1967 칸 ✕ 칸영화제 | 질문은 "개최 도시는 어디"를 묻는데 칸영화제는 그 도시에서 열리는 행사 이름이다
+#8243 벅스 바니 ✕ 루니 툰 | 정답은 토끼 캐릭터인데 이 말은 대피 덕 · 트위티까지 나오는 시리즈 이름이라 다른 대상이다. 묻는 말도 캐릭터로 고친다
+#8243 벅스 바니 ✕ 루니 툰즈 | 루니 툰의 다른 표기로, 정답은 토끼 캐릭터인데 이 말은 대피 덕 · 트위티까지 나오는 시리즈 이름이라 다른 대상이다. 묻는 말도 캐릭터로 고친다
+#3877 욱일기 ✕ 전범기 | 문서가 하켄크로이츠와 욱일기를 함께 가리키는 신조어로 풀이함. 질문 없이 들으면 욱일기보다 넓은 갈래말이라 깃발 이름을 아는 답이 못 됨.
+#10460 차이트가이스트 ✕ 시대정신 | 질문은 "독일어 표현"을 묻는데 시대정신은 그 뜻을 옮긴 한자어다. 힌트도 번역하지 않고 원어 그대로 쓴다고 말해 묻는 꼴과 어긋난다
+#4265 축구공 ✕ 축구 | 질문은 "처음 농구를 만들었을 때 사용한 공"을 묻는데 축구는 종목 이름이라 종류가 다름
+#2631 아파르트헤이트 ✕ 인종분리정책 | 인종분리정책은 미국 등 여러 나라의 정책을 두루 가리키는 윗말이고 남아공 체제는 그 한 예로 적힘. 질문의 '인종을 분리'를 되풀이해도 만들어지는 말
+#8505 페가수스 ✕ 천마 | 표준국어대사전의 천마는 옥황상제가 타는 말이고, 페가수스는 "날개 돋친 천마"라 풀어 천마를 윗말로 쓴다
+#7393 블루 모스크 ✕ 술탄 아흐메트 모스크 | 질문이 "색깔을 딴 별칭"을 콕 집어 묻는데 이 말은 술탄의 이름을 딴 정식 이름이라 묻는 꼴과 어긋난다
+#7393 블루 모스크 ✕ 술탄 아흐메드 모스크 | 질문이 "색깔을 딴 별칭"을 콕 집어 묻는데 이 말은 술탄의 이름을 딴 정식 이름이라 묻는 꼴과 어긋난다
+#7393 블루 모스크 ✕ 술탄 아흐메트 사원 | 질문이 "색깔을 딴 별칭"을 콕 집어 묻는데 이 말은 술탄의 이름을 딴 정식 이름이라 묻는 꼴과 어긋난다
+#7393 블루 모스크 ✕ 술탄 아흐메드 사원 | 질문이 "색깔을 딴 별칭"을 콕 집어 묻는데 이 말은 술탄의 이름을 딴 정식 이름이라 묻는 꼴과 어긋난다
+#13794 무의식 ✕ 잠재의식 | 표준국어대사전이 잠재의식을 "무의식과 의식의 중간 과정"으로 풀어 무의식과 다른 대상임이 보인다
+#8757 스트루프 효과 ✕ 스트루프 검사 | 질문은 현상을 묻는데 검사는 그 현상을 재는 도구다. 위키백과도 효과를 검증하는 데 검사지를 쓴다고 나누어 적는다
+#8028 트로이 목마 ✕ 트로이 전쟁 | 목마는 전쟁을 끝낸 계략이고 전쟁 전체는 다른 대상이다. 힌트의 "10년 싸움을 끝낸 나무 계략"과도 맞지 않는다
+#8028 트로이 목마 ✕ 트로이 | 트로이는 목마가 들어간 도시의 이름이라 목마와 다른 대상이다
+#6358 20진법 ✕ 20진수 | 사전의 십진수는 "십진법으로 나타낸 수"이고 십진법이 기수법. 질문은 기수법을 물어 방식과 산물이 어긋남
+#6358 20진법 ✕ 이십진수 | 20진수와 같은 말. 기수법이 아니라 그 기수법으로 적은 수를 가리킴
+#13338 아까시나무 ✕ 아카시아꽃 | 질문은 나무를 묻는데 아카시아꽃은 그 나무의 꽃을 가리켜 부분과 전체가 어긋남
+#13338 아까시나무 ✕ 아까시꽃 | 질문은 나무를 묻는데 아까시꽃은 그 나무의 꽃을 가리킴
+#13547 줄행랑 ✕ 줄행랑치다 | 달아난다는 뜻의 동사라 건물을 묻는 질문과 종류가 다르다
+#2371 댁 ✕ 귀댁 | 질문이 한 글자 말이라고 못 박았는데 귀댁은 두 글자다
+
+■ 6. 쉼
+#7478 (이모지 · 두 판정 모두 · 지브리의 비행기 영화를 이모지로 묻는 것이 reach c 라 쉼 · 두 판정)
+#6377 눈송이 (두 판정 · 정답 낱말이 배울 것이 아님 — 남는 것은 소치 올림픽 오륜 사고)
+shift(다른 것을 묻기)로 끝난 장 없음. 겹침으로 #1679(순대 관련) 를 쉬게 하라는 가름이 1건(#3617) — 지금 켜져 있는 장인지 GEN 이 확인해야 합니다.
+
+■ 7. 사실
+진짜 400장에서 찾은 틀림 29장 · 29자리:
+#2415 간척 [explain] 네덜란드에서는 15세기에 풍차로 물을 퍼내게 되면서 본격화됐다(풍차 자체는 12세기 유럽에 이미 있었다) | en.wikipedia.org/w/index.php?title=Land_reclamation_in_the_N | 새 글로 고침
+#9187 다크패턴 [explain] 2021년 5월 전자프런티어재단 · 컨슈머리포트 · 액세스나우 · 펜아메리카 등 여러 단체가 함께 제보 창구를 열었다("두 시민단체"가 아님) | www.eff.org/press/releases/coalition-launches-dark-patterns- | 새 글로 고침
+#6356 싼샤 댐 [explain] 2,633명 가운데 1,767명이면 약 67.1%다. 67.75%는 표결기를 누르지 않은 25명을 뺀 2,608명으로 셈한 값 | zh.wikipedia.org/w/index.php?title=长江三峡水利枢纽工程 | 새 글로 고침
+#2660 마일리지 [explain] 필립스의 푸딩 일화는 1999년 일이다 | en.wikipedia.org/w/index.php?title=David_Phillips_(entrepren | 새 글로 고침
+#12292 코드셰어 [explain] 코드셰어라는 말은 1989년 이전에 이미 쓰였다. 콴타스와 아메리칸항공의 1989년 제휴는 말을 만든 일이 아니라 이른 국제 코드셰어 사례의 하나다 | anguskidman.show/2023/08/02/qantas-codeshare-agreement/ | ★ 원문에 남음
+#4729 세운상가 [explain] 1967년 7월 26일 무렵에는 1 · 2층 상가가 먼저 문을 열었다. 가장 먼저 완공된 건물은 세운상가 가동으로 1967년 11월 17일 사용 승인을 받았다 | www.seoul.co.kr/news/plan/hdj/2016/10/04/20161004025002 | ★ 원문에 남음
+#13210 도쿄 타워 [explain] 도쿄 타워는 공사를 시작한 지 약 1년 6개월(543일) 만에 완성됐다 | ja.wikipedia.org/w/index.php?title=東京タワー | ★ 원문에 남음
+#8228 타잔 [explain] 표범의 이름은 사보르(Sabor) | ko.wikipedia.org/w/index.php?title=타잔_(1999년_영화) | 새 글로 고침
+#4360 보케 [question] 일본어 보케(暈け)는 흐림 · 흐릿함을 뜻한다 | ko.wikipedia.org/w/index.php?title=보케 | 새 글로 고침
+#12817 개봉 후 사용기간 [hint] 유럽연합에서는 최소 유통 수명이 30개월을 넘는(초과하는) 화장품에 유통 기한 날짜를 적지 않아도 된다. | www.legislation.gov.uk/eur/2009/1223/article/19 | 새 글로 고침
+#3453 3M [explain] 실버는 1968년에 접착제를 만든 뒤 5년 동안 사내에서 알렸지만 지지를 얻지 못했다. | en.wikipedia.org/w/index.php?title=Post-it_note | 새 글로 고침
+#11331 타블로이드 [question] 1884년 런던의 제약회사 버로스 웰컴이 압축 알약에 붙여 상표로 등록한 이름 | worldwidewords.org/tw-tab1.html | 새 글로 고침
+#12250 그라파 [explain] 그라파의 알코올 도수는 법으로 37.5도 이상이어야 하며 흔히 40~60도다 | it.wikipedia.org/w/index.php?title=Grappa | 새 글로 고침
+#13126 커리큘럼 [explain] 글래스고대학에서는 17세기에 라틴어 글에서 먼저 쓰였고, 영어 낱말로는 1824년에 나타난다 | www.worldwidewords.org/tw-cur1.html | 새 글로 고침
+#862 전자 호구 [hint] 스치기만 해도 점수가 난다는 비판을 받았다(안 떴다는 평은 2016 리우 올림픽에 한정) | www.khan.co.kr/article/202109222125025 | 새 글로 고침
+#13096 휠체어 컬링 [explain] 2000년 스위스 크랑몽타나 대회에서 소개됐고, 2002년 첫 세계선수권이 열렸으며 같은 해 국제패럴림픽위원회가 메달 종목으로 인정함 | worldcurling.org/about/history/ | 새 글로 고침
+#4334 이만기 [hint] 천하장사 10번, 백두장사 18번 | sports.khan.co.kr/article/202606151356003 | 새 글로 고침
+#6934 파도타기 [explain] 시계 방향으로 초속 약 12m, 1초에 좌석 20개쯤 | transcripts.cnn.com/show/smn/date/2002-09-14/segment/13 | 새 글로 고침
+#2749 잠실야구장 [explain] 새 잠실 돔구장은 2032년 2월 준공, 3월 운영 시작 예정 | www.mt.co.kr/estate/2026/03/11/2026031111071447317 | 새 글로 고침
+#6933 붉은 악마 [question] 1995년 PC 통신 축구 동호회 운영자들의 모임에서 출발해 1997년 붉은 악마라는 이름으로 공식 출범 | theme.archives.go.kr/next/worldCup2009/redDevils.do | 새 글로 고침
+#7446 간도 [explain] 함경도 사람들의 간도 이주가 본격적으로 시작된 때는 19세기 중반(철종 말~고종 초) | encykorea.aks.ac.kr/Article/E0000512 | 새 글로 고침
+#13304 식민지 [explain] 아프리카에서 에티오피아와 라이베리아만 유럽의 지배 밖에 남은 때는 1914년 무렵 | en.wikipedia.org/w/index.php?title=Scramble_for_Africa | 새 글로 고침
+#7130 필라델피아 [explain] 펜이 섀커맥슨의 느릅나무 아래에서 태머니와 우호 조약을 맺었다고 전해진다 | en.wikipedia.org/w/index.php?title=Treaty_of_Shackamaxon | 새 글로 고침
+#3302 카슈미르 [explain] 1947년 10월 22일 파키스탄 쪽 부족 민병대가 카슈미르에 쳐들어왔고, 번왕이 인도에 도움을 청하며 26일 인도 편입을 결정하자 인도군이 들어가 전쟁이 커졌다 | en.wikipedia.org/w/index.php?title=India–Pakistan_war_of_194 | ★ 원문에 남음
+#7066 1만 시간의 법칙 [explain] 글래드웰은 비틀스가 함부르크에서 긴 공연을 거듭했고, 1964년 처음 크게 성공할 때까지 모두 1,200번쯤 공연한 것으로 어림했다 | www.thedailybeast.com/the-beatles-succeeded-through-talent-a | 새 글로 고침
+#10219 한천 [explain] 발터 헤세는 1881년 아내의 제안으로 한천을 써 보았으나 이를 논문으로 발표하지는 않았고, 한천을 썼다고 1882년 논문에 적은 사람은 로베르트 코흐다 | www.sciencehistory.org/education/scientific-biographies/fann | 새 글로 고침
+#7034 코스모스 [question] 키는 약 1~2m | stdict.korean.go.kr/search/searchResult.do?pageSize=10&searc | 새 글로 고침
+#6900 액상화 [explain] 앨런 헤이즌이 1918년에 일어난 캘러베러스 댐 붕괴를 설명하면서 이 용어를 처음 썼다(글은 1920년) | damfailures.org/lessons-learned/static-liquefaction-should-b | 새 글로 고침
+#5019 현아 [explain] 현아의 부모가 건강을 걱정해 활동을 그만두고 치료에 전념할 뜻을 전했고, 소속사가 이를 받아들여 2007년 원더걸스에서 탈퇴했다 | www.starnewskorea.com/stview.php?no=2007073016565270766 | 새 글로 고침
+같은 문서 한 곳에 기댄 연도 · 수를 다른 문서로 다시 본 것 526: 맞음 468 · 다른 문서 못 찾음 25 · 서로 다름 26 · 틀림 7. 처음 못 본 문장 117: 맞음 101 · 틀림 4 · 미확인 12.
+반례 눈(17장): 2건 — #2824 유니버설 디자인(인클루시브 디자인도 답) · #2749 "2032년 3월 준공"(2월 준공 · 3월 운영).
+
+■ 8. 다시 쓰기(gpt astra 8번 · 카드 239)
+칸 296(need 9 포함). 첫 통과 206/287(72%) · 원문 유지 25 · 되돌림 56(카드 51). 되돌린 뒤: 통과 33 · 원문 유지 7 · 못 고침 16.
+원문 유지 · 못 고침: 질문 1 · 4 / 힌트 21 · 6 / 해설 10 · 6. need(재료 부족 · 갈래): 힌트 6(#1585 #2641 #1785 #648 등) · 질문 3(#2011 #9041 #8419).
+새 글의 흠(1차 검수 65): 문장 39 · 재료 밖 13 · 원래 흠 5 · 겹침 3 · 말투 3 · 답 샘 2. 글자 수에 기댄 것 0.
+★ 꼭 바꿔야 했는데 원문이 남은 곳: #12292 · #4729 · #13210 · #3302 해설(틀린 사실), #8419 질문(이모지를 더하라는 가름과 잠근 해설이 부딪침).
+재료 자체가 틀린 것이 검수에서 잡힘: #2665("달에서" → 달 궤도 도착 전) · #6463("가장 먼저" → 앞선 도시가 있음) · #10219(쓰는 목적 빠짐). 되돌림 전에 재료를 고쳤습니다.
+가림(Haiku · 고친 질문/힌트가 있는 170장): 질문만 맞음 154 → 158 · 힌트까지 맞음 159 → 158 · 힌트로 맞힘 5 → 1 · 힌트 보고 틀림 0 → 1. 뚜렷한 차이 없음(Haiku 도 읽을 때마다 몇 장씩 달라짐). 고친 뒤 못 맞힌 5장: #9202 · #9038 · #8243 · #10603 · #5370(대부분 표기 차이).
+
+■ 9. 이모지(이 묶음 51장)
+값만 15 · 그대로 21 · 다시 씀 7 · 미결 7 · 쉼 1. 걸린 흠은 답의 범위 6건뿐(등급 · reach c/d 로 쉰 것은 #7478 하나).
+
+■ 10. 시간 · 토큰(어림)
 | 단계 | 에이전트 | 시간 | 토큰 |
-| 확인 줄 | Sonnet 1 | 349초 | 162,126 |
-| 가름 | Opus 1 | 103초 | 96,483 |
-시작 13:49 → 결과 13:57 무렵. 400장 · 전량 어림은 낼 수 없습니다.
+| 일곱 | 2 | 6분 | 27만 |
+| 가림 1·2차 | Haiku 18 | 3분 | 127만 |
+| 판정 | Sonnet 34 | 45분 | 약 735만 |
+| 사실·인정·반례 | Sonnet 32 | 90분(★한도 대기 45분 포함) | 약 660만 |
+| 가름 | Opus 15 | 20분 | 약 280만 |
+| 닫기·재료 | Sonnet 12 | 7분 | 약 230만 |
+| gpt 다시 쓰기 | astra 8 | 25분 | 약 45만 |
+| 검수 · 되돌림 | Sonnet 16 | 25분 | 약 200만 |
+| 가림(고친 뒤) | Haiku 2 | 5분 | 22만 |
+합 약 2,300만 토큰 · 벽시계 14:04~17:35(한도 대기 약 45분 포함 · 겹쳐 돈 구간 있음).
+400장 한 묶음 = 약 3시간 · 2,300만 토큰. 등급 1~3 약 9,100장 = 약 23묶음(한 줄이면 약 70시간 · 5억 토큰 어림), 전체 12,525장 = 약 31묶음. 가장 막힌 곳은 인정 답(확인 줄 + 가름)과 사용 한도입니다 — 후보가 카드마다 1.8개라 가름이 744건이었습니다.
 
-■ 11. 도구
-· 걸린 곳 없음. merge.mjs verify 가 4건을 잡고 끝 코드 1 · 기계 문이 선택의 역설을 막았습니다.
+■ 11. 구실 글 · 도구에서 고칠 곳
+· 판정자: 34명 중 상당수가 꼴 검사에 되돌아옴(힌트 고리 첫 토막이 힌트 글자 그대로 아님 · 겹침 상대 번호 없음 · 해설 자리 빠짐 · 인용 짧음/url 틀림). role-judge 에 꼴 주의를 넣을 것.
+· 확인 줄 · 가름: 검색 결과 화면을 근거로 씀(특히 Opus 가름 4묶음) → 끝에서야 걸림. role-arbiter 에 "검색 화면 근거 안 됨" · 약자 읽기는 why 에 "약자 읽기" 를 넣을 것.
+· 인정 답 후보가 너무 많음 — 기계 조합(158개 중 12개만 더함)은 빼거나 줄이는 것을 검토.
+· 이모지 풀이가 사실 문장으로 잡혀 미결이 생김(7장).
+· merge.mjs 에 "되돌림 1회" 길이 없음 → tmp/recheck/v171/retry.mjs · final.mjs · blind.mjs 로 따로 돌렸습니다. 다음 판에 도구에 넣어야 합니다.
+· 제 실수: 동시 10개 한도를 13개까지 넘긴 때가 있었습니다. 한도에 걸려 10개가 한꺼번에 실패한 뒤 이어 돌렸습니다(예약 20분 점검 걸어 둠).
+· 이 묶음 밖에서 눈에 띈 것(설계 · GEN 확인): #5322 잠근 질문의 "클릭 휠 · 2001년"이 1세대와 어긋날 수 있음 · #4562 질문에 "브루클린" · #195·#9334 가 서로 "비타민 C"로 답을 건드림 · #7623·#7615 더한 이모지 풀이가 해설에 없음 · #2011 "감염병"이 인정 답에 없음 · 가름 한 명이 #1679 를 data/pipeline/tone 의 옛 기록에서 봄(지금 켜져 있는지 확인).
 
-■ 다시 할 때
-구실 글을 고친 뒤 regress7/out/ 을 다른 이름으로 옮기고(지우지 않기) G184.txt 6절 ㉠ 부터.
-산출물: data/pipeline/audit/recheck/regress7/
+■ 12. 찬종에게 보일 표본: ai-out/V171-표본.md
+산출물: data/pipeline/audit/recheck/batch-001/ (closed.json · final.json · written-21~26 · retry/ · out/)

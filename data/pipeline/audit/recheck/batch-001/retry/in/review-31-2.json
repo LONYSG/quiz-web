@@ -1,0 +1,6325 @@
+{
+ "rev": "r4",
+ "batch": "review-31-2",
+ "cards": [
+  {
+   "id": 5780,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5780,
+    "hash": "2512cb832d12c84f",
+    "grade": 3,
+    "path": "기술·의학 > 컴퓨터·인터넷 > 프로그래밍 용어",
+    "original": {
+     "question": "'한 번 작성하면 어디서나 실행된다'를 내세우며 안드로이드 개발에도 쓰여 온 객체 지향 언어는 무엇일까요?",
+     "answer": "자바",
+     "also": [
+      "Java",
+      "자바 언어"
+     ],
+     "hint": "제임스 고슬링 등이 1991년 6월 개발 프로젝트를 시작했습니다.",
+     "explain": "처음에는 사무실 밖 참나무를 따 '오크'라 불렀고, 이후 '그린'을 거쳐 인도네시아 커피에서 딴 이름을 얻었습니다."
+    },
+    "answerScope": {
+     "kind": "프로그래밍 언어의 이름",
+     "mustDistinguish": [
+      "자바스크립트 — 이름만 비슷한 다른 언어(웹 페이지에서 쓰는 스크립트)",
+      "코틀린 — 안드로이드에 쓰지만 나중에 나온 언어"
+     ],
+     "finalAnswers": [
+      "자바",
+      "Java",
+      "자바 언어",
+      "자바 프로그래밍 언어"
+     ]
+    },
+    "purpose": "이 답을 알면 안드로이드 앱이나 서버 프로그램 이야기를 들을 때 그것이 무엇으로 짜였는지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "한 번 작성해 어디서나 실행 · 안드로이드 개발 · 객체 지향 언어"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "처음 이름 오크 · 그린을 거쳐 인도네시아 커피에서 이름을 얻은 내력"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-재료밖",
+      "text": "스프링 프레임워크가 이 언어를 위해 만들어졌습니다",
+      "why": "재료는 '이 언어의 플랫폼을 위한 틀'인데 '언어를 위해 만들어졌다'로 바꿔 말함",
+      "direction": "지난 새 글: \"코드에서 ‘System.out.println’으로 화면에 글자를 찍습니다. 스프링 프레임워크가 이 언어를 위해 만들어졌습니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+      "uses": [
+       "F2"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "코드에서 ‘System.out.println’으로 화면에 글자를 찍습니다",
+      "why": "'코드에서'가 어느 코드인지 가리키는 말이 없어 '이 언어에서는'이라는 주어가 빠짐",
+      "direction": "지난 새 글: \"코드에서 ‘System.out.println’으로 화면에 글자를 찍습니다. 스프링 프레임워크가 이 언어를 위해 만들어졌습니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 언어에서는 'System.out.println'이라는 명령으로 화면에 글자를 출력한다",
+      "scope": {
+       "who": "이 언어의 코드",
+       "limit": "대표적인 출력 예제 한 가지"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "스프링 프레임워크는 이 언어의 플랫폼을 위한 오픈 소스 틀이며, 한국 공공기관 웹 서비스에 권장되는 전자정부 표준프레임워크의 기반 기술이다",
+      "scope": {
+       "who": "스프링 프레임워크",
+       "limit": "한국 공공기관의 권장 사항"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%22Hello%2C_World!%22_%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8&action=raw",
+      "quote": "System.out.println(\"Hello, World!\");"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8A%A4%ED%94%84%EB%A7%81_%ED%94%84%EB%A0%88%EC%9E%84%EC%9B%8C%ED%81%AC&action=raw",
+      "quote": "전자정부 표준프레임워크]]의 기반 기술로 쓰이고 있다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "자바",
+      "Java",
+      "JVM",
+      "커피"
+     ],
+     "paraphrase": [
+      "인도네시아 섬 이름"
+     ],
+     "claims": [
+      "가장 많이 쓰는 언어라는 순위 주장"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5780,
+    "status": "written",
+    "hint": "이 언어로 화면에 글자를 출력할 때는 ‘System.out.println’이라는 명령을 씁니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "이 언어로 화면에 글자를 출력할 때는 ‘System.out.println’이라는 명령을 씁니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 5311,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5311,
+    "hash": "26d4c5adbe8eaf01",
+    "grade": 2,
+    "path": "기술·의학 > 컴퓨터·인터넷 > 정보 보안",
+    "original": {
+     "question": "웹사이트에서 일그러진 이미지 속 글자나 숫자를 읽게 해, 사람인지 프로그램인지 가리는 확인 시험을 무엇이라고 할까요?",
+     "answer": "캡차",
+     "also": [
+      "CAPTCHA",
+      "캡챠",
+      "자동 입력 방지 문자"
+     ],
+     "hint": "알타비스타가 일찍부터 가짜 계정 가입을 막는 데 사용했습니다.",
+     "explain": "컴퓨터가 문제를 낸다는 점에서 거꾸로 된 튜링 테스트라고도 합니다. 지금의 이름은 2003년 루이스 폰 안 등 네 사람이 지었습니다."
+    },
+    "answerScope": {
+     "kind": "웹의 사람 확인 시험 이름",
+     "mustDistinguish": [
+      "비밀번호 · 본인 인증 — 누구인지를 확인, 이것은 사람인지 프로그램인지를 가린다"
+     ],
+     "finalAnswers": [
+      "캡차",
+      "CAPTCHA",
+      "캡챠",
+      "자동 입력 방지 문자",
+      "보안문자",
+      "자동 가입 방지 문자"
+     ]
+    },
+    "purpose": "이 답을 알면 회원 가입 화면에서 왜 이상한 글자나 사진 고르기를 시키는지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "일그러진 글자 · 숫자를 읽게 해 사람과 프로그램을 가르는 시험"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "거꾸로 된 튜링 테스트라는 별명과 2003년 네 사람의 작명"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-재료밖",
+      "text": "구글에서는",
+      "why": "재료는 구글의 확인 서비스인데 '구글에서는'은 구글 사이트에서 겪는 일로 읽힘",
+      "direction": "지난 새 글: \"구글에서는 네모 칸 하나만 누르면 될 때도 있고, 여러 사진 중 횡단보도나 가로등이 보이는 사진을 골라야 할 때도 있습니다.\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "구글의 새 방식에서는 위험이 낮아 보이는 사용자는 체크 상자 하나만 눌러 사람임을 보이면 된다",
+      "scope": {
+       "who": "구글의 확인 서비스 v2",
+       "limit": "위험이 낮아 보이는 사용자 · 의심스러우면 문제를 더 낸다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "구글의 서비스는 횡단보도 · 가로등 같은 것이 든 사진을 고르게 하기도 한다",
+      "scope": {
+       "who": "구글의 확인 서비스",
+       "limit": "구글 서비스의 한 방식"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=ReCAPTCHA&action=raw",
+      "quote": "need to tick a single [[checkbox]] to show they are human"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=ReCAPTCHA&action=raw",
+      "quote": "It asks the user to identify images of crosswalks, street lights, and other objects."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "reCAPTCHA",
+      "리캡차",
+      "보안문자",
+      "자동 입력",
+      "자동 가입"
+     ],
+     "paraphrase": [
+      "사람인지 가리는",
+      "로봇 방지 문자"
+     ],
+     "claims": [
+      "모든 사이트가 체크 상자 방식이라는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5311,
+    "status": "written",
+    "hint": "구글의 확인 서비스에서는 횡단보도나 가로등이 보이는 사진을 골라야 할 때도 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "구글의 확인 서비스에서는 횡단보도나 가로등이 보이는 사진을 골라야 할 때도 있습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 2414,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2414,
+    "hash": "36420e07e1aa07fa",
+    "grade": 3,
+    "path": "기술·의학 > 재료·건설 기술 > 토목 구조물",
+    "original": {
+     "question": "건물 아래에 고무 베어링이나 스프링 등을 두어, 땅의 흔들림을 건물 윗부분과 분리하는 장치는 무엇일까요?",
+     "answer": "면진 장치",
+     "also": [
+      "면진",
+      "면진 받침",
+      "면진 베어링"
+     ],
+     "hint": "건물 자체를 튼튼하게 만들어 버티는 내진과는 다른 방식입니다.",
+     "explain": "빌 로빈슨은 1974년 고무와 강철을 겹치고 가운데 납을 넣은 기초 격리 베어링을 발명했습니다."
+    },
+    "answerScope": {
+     "kind": "지진 대비 장치(공법) 이름",
+     "mustDistinguish": [
+      "내진 — 건물 자체를 튼튼하게 해 버틴다",
+      "제진 — 건물 안에 장치를 달아 흔들림 에너지를 흡수한다"
+     ],
+     "finalAnswers": [
+      "면진 장치",
+      "면진",
+      "면진 받침",
+      "면진 베어링",
+      "지진 격리 장치"
+     ]
+    },
+    "purpose": "이 답을 알면 지진에 대비한 건물 광고나 뉴스에서 건물 밑에 무엇을 넣었는지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "건물 아래 고무 베어링 · 스프링으로 흔들림을 윗부분과 분리"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "빌 로빈슨의 1974년 납심 고무 베어링 발명"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "건물 내부에 장치를 달아 흔들림을 제어하는 방식은 제진이라고 합니다",
+      "why": "'반면 · 이와 달리' 같은 이음이 없고 이 장치의 자리(지반과 건물 사이)가 빠져, 왜 제진 이야기가 나오는지 알 수 없음",
+      "direction": "지난 새 글: \"이 장치는 건물이 땅과 같은 박자로 흔들리는 공진을 피하게 해 줍니다. 건물 내부에 장치를 달아 흔들림을 제어하는 방식은 제진이라고 합니다.\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 방식은 지반과 건물 사이 등에 부재를 설치해 건물이 지진의 흔들림과 공진하는 것을 피한다",
+      "scope": {
+       "who": "이 방식을 쓴 건축물",
+       "limit": "비교표의 정의 한 줄"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "제진은 건물 내부에 부재를 붙여 흔들림을 제어하는 방법이다",
+      "scope": {
+       "who": "제진",
+       "limit": "같은 비교표"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%82%B4%EC%A7%84%EC%84%A4%EA%B3%84&action=raw",
+      "quote": "(지반과 건물 사이 등에 면진 부재를 설치하여 건물이 지진동과 공진하는 것을 피하는 방법"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%82%B4%EC%A7%84%EC%84%A4%EA%B3%84&action=raw",
+      "quote": "(건물 내부에 제진 부재를 부착하여 지진의 흔들림을 제어하는 방법"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "면진",
+      "격리",
+      "isolation",
+      "免"
+     ],
+     "paraphrase": [
+      "지진을 면하게",
+      "땅과 떼어 놓"
+     ],
+     "claims": [
+      "어떤 지진에도 흔들리지 않는다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2414,
+    "status": "written",
+    "hint": "건물 안에 설치하는 제진 장치와 달리, 이 장치는 지반과 건물 사이에 설치해 건물과 땅이 같은 박자로 흔들리는 공진을 피합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "건물 안에 설치하는 제진 장치와 달리, 이 장치는 지반과 건물 사이에 설치해 건물과 땅이 같은 박자로 흔들리는 공진을 피합니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 9146,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9146,
+    "hash": "78b83e11fb57bf69",
+    "grade": 2,
+    "path": "기술·의학 > 컴퓨터·인터넷 > 네트워크·인터넷",
+    "original": {
+     "question": "전화를 건 사람이 상대가 받을 때까지 기본 신호음 대신 음악을 듣는 SK텔레콤의 서비스 이름은 무엇일까요?",
+     "answer": "컬러링",
+     "also": [
+      "컬러링 서비스"
+     ],
+     "hint": "다른 통신사에서도 비슷한 연결음 서비스를 내놓았습니다.",
+     "explain": "처음에는 한 통신사의 부가 서비스 이름이었습니다. 뒤에는 휴대전화 연결음 서비스 자체를 가리키는 말로도 쓰였습니다."
+    },
+    "answerScope": {
+     "kind": "휴대전화 통화연결음 서비스의 상표 이름",
+     "mustDistinguish": [
+      "벨소리 — 전화를 받는 쪽에서 울리는 소리",
+      "통화연결음 — 서비스 갈래 이름(질문은 SK텔레콤의 상품 이름을 묻는다)"
+     ],
+     "finalAnswers": [
+      "컬러링",
+      "컬러링 서비스"
+     ]
+    },
+    "purpose": "이 답을 알면 2000년대 휴대전화 음악 문화와 음원 차트 이야기를 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "거는 사람이 신호음 대신 음악을 듣는 SK텔레콤 서비스"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "한 통신사 부가 서비스 이름에서 연결음 서비스 전체를 부르는 말로 넓어짐"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "이 서비스의 다운로드 수",
+      "why": "내려받는 것은 서비스가 아니라 곡인데 재료의 '곡'이 빠져 말이 어긋남",
+      "direction": "지난 새 글: \"2005년 SK텔레콤은 벨소리 다운로드 수에 이 서비스의 다운로드 수를 더해 음원 순위를 매겼습니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "2000년대에는 이 서비스의 곡 내려받기 수를 벨소리와 함께 합쳐 가수의 음원 순위를 매겼다(SK텔레콤 집계)",
+      "scope": {
+       "who": "SK텔레콤 집계 차트",
+       "limit": "2005년 김종국 3집 기록에서 확인되는 집계"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "한국에서는 2002년 SK텔레콤이 이 연결음 서비스를 처음 시작했다",
+      "scope": {
+       "who": "SK텔레콤",
+       "limit": "한국 · 2002년"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B9%80%EC%A2%85%EA%B5%AD_(%EA%B0%80%EC%88%98)&action=raw",
+      "quote": "[[SK텔레콤]]이 집계한 벨소리&컬러링 누적 디지털 음원 다운로드건 수"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%86%B5%ED%99%94%EC%97%B0%EA%B2%B0%EC%9D%8C&action=raw",
+      "quote": "[[2002년]] [[SK 텔레콤]]이 처음 이 서비스를 실시하면서"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "컬러",
+      "color",
+      "ring",
+      "컬러링"
+     ],
+     "paraphrase": [
+      "색을 입힌 신호음",
+      "알록달록한 벨"
+     ],
+     "claims": [
+      "세계 최초라는 주장"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9146,
+    "status": "written",
+    "hint": "2005년 SK텔레콤은 가수별 음원 순위를 매길 때 벨소리와 이 서비스용 곡의 다운로드 건수를 합쳤습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "2005년 SK텔레콤은 가수별 음원 순위를 매길 때 벨소리와 이 서비스용 곡의 다운로드 건수를 합쳤습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 9336,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9336,
+    "hash": "07e8709211c3c8ee",
+    "grade": 3,
+    "path": "기술·의학 > 컴퓨터·인터넷 > 네트워크·인터넷",
+    "original": {
+     "question": "전자 화면의 글에서 연결을 눌러 관련된 다른 글로 바로 건너갈 수 있게 만든 문서를 무엇이라고 할까요?",
+     "answer": "하이퍼텍스트",
+     "also": [],
+     "hint": "테드 넬슨이 서로 연결된 내용을 만들고 이용하는 구상을 설명하며 만든 말입니다.",
+     "explain": "테드 넬슨이 이 말에 이름을 붙이기 전, 버니바 부시는 ‘메멕스’라는 미래의 장치를 글로 그렸습니다. 그 구상은 오늘날 이 방식의 선구적인 발상으로 꼽힙니다."
+    },
+    "answerScope": {
+     "kind": "연결로 건너뛰는 문서(글)의 이름",
+     "mustDistinguish": [
+      "하이퍼링크 — 건너가게 해 주는 연결 하나",
+      "전자책 — 화면의 글이지만 연결로 건너가는 것이 핵심은 아니다"
+     ],
+     "finalAnswers": [
+      "하이퍼텍스트",
+      "하이퍼텍스트 문서",
+      "초본문",
+      "하이퍼본문"
+     ]
+    },
+    "purpose": "이 답을 알면 웹에서 글과 글이 이어지는 방식을 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "화면 글에서 연결을 눌러 관련 글로 바로 건너갈 수 있는 문서"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "테드 넬슨의 작명 전 버니바 부시의 메멕스 구상"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-원래흠",
+      "text": "밑줄 친 링크의 색은 방문 전에는 파란색, 방문 후에는 보라색입니다",
+      "why": "링크 하나의 모양만 말해 정답(문서)이 아니라 구별해야 할 '하이퍼링크' 쪽으로 이끎",
+      "direction": "지난 새 글: \"대부분의 브라우저에서 밑줄 친 링크의 색은 방문 전에는 파란색, 방문 후에는 보라색입니다.\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "대부분의 웹 브라우저에서 아직 가지 않은 연결은 파란 밑줄 글자로, 이미 간 연결은 보라색 밑줄 글자로 보인다",
+      "scope": {
+       "who": "그래픽 웹 브라우저",
+       "limit": "기본 설정의 대부분"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "월드 와이드 웹을 이루는 핵심 개념 가운데 하나다",
+      "scope": {
+       "who": "월드 와이드 웹",
+       "limit": "여러 핵심 개념 중 하나"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hyperlink&action=raw",
+      "quote": "links are displayed in underlined blue text when they have not been visited, but underlined purple text when they have."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hypertext&action=raw",
+      "quote": "Hypertext is one of the key underlying concepts of the [[World Wide Web]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "하이퍼",
+      "hyper",
+      "HTML",
+      "HTTP",
+      "초본문",
+      "본문"
+     ],
+     "paraphrase": [
+      "글을 뛰어넘는 글",
+      "초월한 텍스트"
+     ],
+     "claims": [
+      "모든 연결이 파란색"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9336,
+    "status": "written",
+    "hint": "이런 문서는 월드 와이드 웹의 핵심 개념 중 하나입니다. 대부분의 브라우저에서 이 문서 속 링크는 기본 설정일 때 방문 전에는 파란색 밑줄 글자로, 방문 후에는 보라색 밑줄 글자로 보입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "이런 문서는 월드 와이드 웹의 핵심 개념 중 하나입니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "대부분의 브라우저에서 이 문서 속 링크는 기본 설정일 때 방문 전에는 파란색 밑줄 글자로, 방문 후에는 보라색 밑줄 글자로 보입니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 2801,
+   "newIs": {
+    "hint": "X",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2801,
+    "hash": "1953633f9e4dfdd3",
+    "grade": 3,
+    "path": "기술·의학 > 컴퓨터·인터넷 > 프로그래밍 용어",
+    "original": {
+     "question": "C 언어 같은 고급 언어의 소스 코드를 기계어 등 더 낮은 수준의 언어로 번역하는 프로그램은 무엇일까요?",
+     "answer": "컴파일러",
+     "also": [],
+     "hint": "이 이름은 1952년 그레이스 호퍼 팀이 A-0 언어용 프로그램을 만들며 붙였습니다.",
+     "explain": "호퍼 팀의 A-0 프로그램은 오늘날의 완전한 번역 프로그램보다는 로더나 링커에 가깝게 작동했습니다."
+    },
+    "answerScope": {
+     "kind": "소스 코드를 낮은 수준 언어로 옮기는 프로그램 이름",
+     "mustDistinguish": [
+      "인터프리터 — 기계어로 바꾸지 않고 코드를 실행한다",
+      "어셈블러 — 어셈블리어를 옮긴다(재료 밖이니 글에 쓰지 않는다)"
+     ],
+     "finalAnswers": [
+      "컴파일러"
+     ]
+    },
+    "purpose": "이 답을 알면 개발자가 말하는 빌드 오류나 실행 파일이 무엇인지 이해할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "고급 언어 소스 코드를 기계어 등 더 낮은 언어로 번역하는 프로그램"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "프로그램을 실행하기 전에 문법이나 자료형 오류를 찾아내면",
+      "why": "누가 찾아내는지 주어가 없고, 앞의 '프로그램'이 정답 프로그램인지 검사받는 프로그램인지 헷갈림",
+      "direction": "지난 새 글: \"프로그램을 실행하기 전에 문법이나 자료형 오류를 찾아내면 보통 오류가 발견된 코드 위치도 알려 줍니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "되돌림-재료밖",
+      "text": "실행하기 전에",
+      "why": "F1 에는 오류를 알려 주는 때에 대한 말이 없음",
+      "direction": "지난 새 글: \"프로그램을 실행하기 전에 문법이나 자료형 오류를 찾아내면 보통 오류가 발견된 코드 위치도 알려 줍니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "되돌림-재료밖",
+      "text": "컴파일러는 주로 실행 파일을 만들 때 쓰입니다",
+      "why": "재료는 '주로 저급 언어로 옮겨 실행 파일을 만드는 프로그램을 가리킨다'인데 쓰이는 때에 대한 주장으로 바뀌고 '옮긴다'가 빠짐",
+      "direction": "지난 새 글: \"컴파일러는 주로 실행 파일을 만들 때 쓰입니다. 반면 인터프리터는 코드를 기계어로 바꾸지 않고 실행합니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+      "uses": [
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "되돌림-문장",
+      "text": "반면 인터프리터는 코드를 기계어로 바꾸지 않고 실행합니다",
+      "why": "앞 문장이 바꾼다는 말을 하지 않아 '반면'의 대비가 서지 않음",
+      "direction": "지난 새 글: \"컴파일러는 주로 실행 파일을 만들 때 쓰입니다. 반면 인터프리터는 코드를 기계어로 바꾸지 않고 실행합니다.\" — 검수 지적을 고쳐 다시(재료: F2 F3)",
+      "uses": [
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "입력한 프로그램에 문법이나 자료형 오류가 있으면 오류나 경고를 내고, 보통 문제가 발견된 코드 위치를 알려 준다",
+      "scope": {
+       "who": "이 프로그램",
+       "limit": "보통 · 위치는 실제 원인보다 뒤일 수 있다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "주로 고급 언어의 소스 코드를 어셈블리어 · 목적 코드 · 기계어 같은 저급 언어로 옮겨 실행 파일을 만드는 프로그램을 가리킨다",
+      "scope": {
+       "who": "이 이름으로 부르는 프로그램",
+       "limit": "주된 용법"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "인터프리터는 코드를 기계어로 바꾸지 않고 실행한다",
+      "scope": {
+       "who": "인터프리터",
+       "limit": "일부는 바이트코드 같은 중간 형태를 실행"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Compiler&action=raw",
+      "quote": "it generates error and/or warning messages, usually identifying the location in the source code where the problem was detected"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Compiler&action=raw",
+      "quote": "to a [[low-level programming language]]"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Compiler&action=raw",
+      "quote": "An interpreter executes code without converting it to machine code."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "컴파일",
+      "compil"
+     ],
+     "paraphrase": [
+      "엮어 모으는 프로그램"
+     ],
+     "claims": [
+      "인터프리터는 느리다는 일반화",
+      "호퍼가 최초로 만들었다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2801,
+    "status": "written",
+    "hint": "이 프로그램은 문법이나 자료형 오류를 알릴 때 보통 소스 코드의 어디에서 오류를 발견했는지도 알려 줍니다.",
+    "explain": "컴파일러는 주로 소스 코드를 기계어 같은 저급 언어로 옮겨 실행 파일을 만드는 프로그램을 가리킵니다. 반면 인터프리터는 코드를 기계어로 바꾸지 않고 실행합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "이 프로그램은 문법이나 자료형 오류를 알릴 때 보통 소스 코드의 어디에서 오류를 발견했는지도 알려 줍니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "컴파일러는 주로 소스 코드를 기계어 같은 저급 언어로 옮겨 실행 파일을 만드는 프로그램을 가리킵니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "반면 인터프리터는 코드를 기계어로 바꾸지 않고 실행합니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 10045,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 10045,
+    "hash": "c43301d2aa6416e3",
+    "grade": 3,
+    "path": "기술·의학 > 컴퓨터·인터넷 > 네트워크·인터넷",
+    "original": {
+     "question": "국내 웹사이트에서 널리 쓰였지만 인터넷 익스플로러 밖에서는 제대로 작동하지 않던 웹 확장 기술은 무엇일까요?",
+     "answer": "액티브X",
+     "also": [
+      "액티브엑스"
+     ],
+     "hint": "모질라 재단이 2010년 한국 이용자들에게 이 기술을 걷어내는 운동을 권했습니다.",
+     "explain": "액티브X가 실행되지 않는 스마트폰에서는 인터넷 뱅킹을 이용하기 어려웠습니다. 공인인증서만 인정하던 금융거래 규제를 폐지하기로 하면서 스마트폰에서도 인터넷 뱅킹이 가능해졌습니다."
+    },
+    "answerScope": {
+     "kind": "웹 확장 기술의 이름",
+     "mustDistinguish": [
+      "플래시 — 동영상 · 애니메이션 플러그인(재료 밖)",
+      "자바 애플릿 — 거의 모든 플랫폼에서 돌아가는 다른 방식"
+     ],
+     "finalAnswers": [
+      "액티브X",
+      "액티브엑스",
+      "ActiveX",
+      "엑티브x"
+     ]
+    },
+    "purpose": "이 답을 알면 예전 국내 은행 · 관공서 누리집이 왜 특정 브라우저만 요구했는지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "국내에서 널리 쓰였지만 익스플로러 밖에서 제대로 안 되던 웹 확장 기술"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "스마트폰 인터넷 뱅킹의 어려움과 공인인증서 규제 폐지"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-재료밖",
+      "text": "웹 페이지를 열면 브라우저가 이 부품을 내려받아 설치하곤 했습니다",
+      "why": "재료는 '이 부품을 지정한 페이지를 만나면'인데 조건이 빠져 아무 페이지나 열면 설치한 것처럼 됨",
+      "direction": "지난 새 글: \"예전에는 웹 페이지를 열면 브라우저가 이 부품을 내려받아 설치하곤 했습니다. 2018년 연말정산 때는 이 부품을 설치하지 않아도 간소화 서비스를 쓸 수 있었습니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+      "uses": [
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "한국 정부는 2018년 연말정산에서는 이 기술을 설치하지 않고도 간소화 서비스를 쓸 수 있게 했다",
+      "scope": {
+       "who": "연말정산 간소화 서비스",
+       "limit": "2017년 12월 조치 · 실행 파일 설치는 남았다는 자료도 있음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "브라우저가 이 부품을 지정한 페이지를 만나면 내려받아 설치하는 방식이었다",
+      "scope": {
+       "who": "인터넷 익스플로러",
+       "limit": "초기 동작 · 뒤에는 디지털 서명 확인 등이 붙음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%A1%ED%8B%B0%EB%B8%8CX&action=raw",
+      "quote": "2018년 연말정산에서 액티브X 설치 없이도 이용이 가능하도록"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%A1%ED%8B%B0%EB%B8%8CX&action=raw",
+      "quote": "액티브X 컨트롤을 지정한 페이지를 발견하면 사용자의 간섭 없이 컨트롤을 자동으로 내려받아 설치하였다."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "액티브",
+      "엑티브",
+      "ActiveX",
+      "active"
+     ],
+     "paraphrase": [
+      "활동하는 X"
+     ],
+     "claims": [
+      "모질라 재단이 한국 이용자에게 퇴치 운동을 권했다",
+      "천송이 코트를 중국인이 못 산 까닭이 이 기술이었다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 10045,
+    "status": "written",
+    "hint": "초기 인터넷 익스플로러는 웹 페이지에 이 부품이 지정돼 있으면 해당 부품을 내려받아 설치했습니다. 2018년 연말정산 때는 이 부품을 설치하지 않아도 간소화 서비스를 이용할 수 있었습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "초기 인터넷 익스플로러는 웹 페이지에 이 부품이 지정돼 있으면 해당 부품을 내려받아 설치했습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "2018년 연말정산 때는 이 부품을 설치하지 않아도 간소화 서비스를 이용할 수 있었습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 12292,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12292,
+    "hash": "ebb39efaaf16fb8c",
+    "grade": 3,
+    "path": "기술·의학 > 항공·우주 기술 > 항공사·공항",
+    "original": {
+     "question": "실제 비행은 한 항공사가 맡지만 여러 항공사가 저마다의 편명으로 같은 비행편을 판매하는 방식을 무엇이라고 할까요?",
+     "answer": "코드셰어",
+     "also": [
+      "공동운항",
+      "코드쉐어"
+     ],
+     "hint": "공항 전광판에 출발 시각도 탑승구도 똑같은데 편명만 다른 항공편이 여럿 뜨기도 합니다.",
+     "explain": "코드셰어라는 말은 콴타스와 아메리칸항공이 1989년에 만들었습니다. 두 항공사는 이듬해 호주와 미국의 여러 도시를 잇는 노선에서 두 회사 간 첫 코드셰어 항공편을 제공했습니다."
+    },
+    "answerScope": {
+     "kind": "항공편 판매 방식의 이름",
+     "mustDistinguish": [
+      "항공 동맹 — 여러 항공사의 큰 제휴 묶음",
+      "전세기 · 항공기 임차 — 비행기나 승무원을 빌리는 것"
+     ],
+     "finalAnswers": [
+      "코드셰어",
+      "공동운항",
+      "코드쉐어",
+      "편명 공유"
+     ]
+    },
+    "purpose": "이 답을 알면 산 표의 항공사와 실제로 타는 비행기의 항공사가 다른 까닭을 이해할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "explain"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "운항은 한 곳, 여러 항공사가 저마다 편명으로 같은 비행편을 파는 방식"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "새 글(검수 통과)로 잠금: 공항 전광판에 출발 시각도 탑승구도 똑같은데 편명만 다른 항공편이 여럿 뜨기도 합니다."
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "되돌림-문장",
+      "text": "예를 들어 XX항공이 운항하는 XX224편을",
+      "why": "해설 첫머리가 '예를 들어'라 무엇의 예인지 앞말이 없음. 운항사와 파는 항공사가 나뉜다는 설명이 빠짐",
+      "direction": "지난 새 글: \"예를 들어 XX항공이 운항하는 XX224편을 제휴사인 YY항공에서는 YY568편으로 팔 수 있습니다. 1989년 콴타스와 아메리칸항공의 제휴는 국제 코드셰어의 초기 사례 중 하나입니다.\" — 검수 지적을 고쳐 다시(재료: F2 F3)",
+      "uses": [
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "공항 안내 전광판에는 이런 비행편이 같은 시각 · 게이트에 여러 편명으로 함께 표시되기도 한다",
+      "scope": {
+       "who": "공항 전광판",
+       "limit": "바르샤바 · 후쿠오카 공항 사진 설명"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "보통 한 항공사가 실제로 비행하고, 제휴한 항공사들이 저마다 자기 코드와 편명으로 좌석을 판다",
+      "scope": {
+       "who": "제휴 항공사",
+       "limit": "일반적인 경우"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "예를 들어 XX224편이 다른 항공사에서는 YY568, 또 ZZ9876으로도 팔릴 수 있다",
+      "scope": {
+       "who": "가상의 항공사 XX · YY · ZZ",
+       "limit": "설명용 예"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "context",
+      "text": "1989년 콴타스와 아메리칸항공의 제휴는 이른 국제 사례의 하나였고, 이 말은 그 전에도 쓰였다",
+      "scope": {
+       "who": "용어의 내력",
+       "limit": "한 조사자의 신문 기록 확인"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Codeshare%20agreement&action=raw",
+      "quote": "An information display showing code-shared flights (indicated by multiple flight numbers at identical times and gate numbers)"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Codeshare%20agreement&action=raw",
+      "quote": "while seats are sold for the flight by all cooperating airlines using their own designator and flight number."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Codeshare%20agreement&action=raw",
+      "quote": "Thus, XX224 (flight number 224 operated by the airline XX), might also be sold by airline YY as YY568"
+     },
+     {
+      "id": "S4",
+      "url": "https://anguskidman.show/2023/08/02/qantas-codeshare-agreement/",
+      "quote": "the term did exist before 1989"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "코드",
+      "code",
+      "셰어",
+      "쉐어",
+      "공동",
+      "공유"
+     ],
+     "paraphrase": [
+      "함께 띄우는 비행",
+      "나눠 파는 편"
+     ],
+     "claims": [
+      "콴타스와 아메리칸항공이 이 말을 만들었다",
+      "1990년 두 회사의 첫 편"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12292,
+    "status": "written",
+    "explain": "코드셰어에서는 실제로 비행기를 띄우는 항공사와 좌석을 판매한 항공사가 다를 수 있습니다. 가령 XX항공의 XX224편을 제휴사인 YY항공에서는 YY568편으로 판매하는 식입니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "코드셰어에서는 실제로 비행기를 띄우는 항공사와 좌석을 판매한 항공사가 다를 수 있습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "가령 XX항공의 XX224편을 제휴사인 YY항공에서는 YY568편으로 판매하는 식입니다.",
+       "f": [
+        "F2",
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ]
+  },
+  {
+   "id": 4729,
+   "newIs": {
+    "hint": "Y",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 4729,
+    "hash": "efb9dc2b9fae016a",
+    "grade": 3,
+    "path": "문화·예술 > 건축 > 한국 건축",
+    "original": {
+     "question": "김수근이 설계한 주상복합 단지로, 종로3가와 퇴계로3가 사이에 이어져 있으며 전자제품 상가로 유명한 곳은 어디일까요?",
+     "answer": "세운상가",
+     "also": [],
+     "hint": "여덟 동의 브루탈리즘 건물로 이뤄져 있습니다.",
+     "explain": "이 단지는 1966년 철거한 빈민가 위에 조성됐습니다. 단지 가운데 현대상가는 1967년 7월 26일 처음 준공됐습니다."
+    },
+    "answerScope": {
+     "kind": "서울의 주상복합 상가 단지 이름",
+     "mustDistinguish": [
+      "용산전자상가 — 1987년 이후 옮겨 가려던 곳",
+      "낙원상가 — 종로의 다른 주상복합(재료 밖)"
+     ],
+     "finalAnswers": [
+      "세운상가",
+      "세운상가군"
+     ]
+    },
+    "purpose": "이 답을 알면 종묘 앞 도심의 긴 상가 건물 줄과 재개발 논쟁을 이해할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "explain"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "김수근 설계 · 종로3가와 퇴계로3가 사이 주상복합 · 전자제품 상가"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-겹침",
+      "text": "종묘 앞에서 필동까지 띠처럼 길게 뻗은 터에 들어섰습니다",
+      "why": "질문의 '종로3가와 퇴계로3가 사이에 이어져'를 다른 지명으로 되풀이함. 새로 보탤 길이(1180m 터)는 빠짐",
+      "direction": "지난 새 글: \"종묘 앞에서 필동까지 띠처럼 길게 뻗은 터에 들어섰습니다. 1987년 정부는 이곳의 전자제품 가게들을 용산으로 옮길 계획을 세웠습니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "종묘 앞에서 필동까지, 너비 50m · 길이 1180m 로 비워 둔 띠 모양 땅에 길게 들어섰다",
+      "scope": {
+       "who": "단지가 선 터",
+       "limit": "공지의 크기(건물 전체 길이는 945m 라는 자료도 있음)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "1987년 정부는 용산에 새 전자 상가를 만들어 이곳의 전자 상점들을 옮긴다는 계획을 세웠다",
+      "scope": {
+       "who": "이곳의 전자상",
+       "limit": "계획"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "1966년 이 일대의 무허가 주택가를 철거했다",
+      "scope": {
+       "who": "이 터",
+       "limit": "1966년"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "1967년 7월 26일 무렵 가동이 1 · 2층 상가만 먼저 문을 열었고 위층 아파트는 아직 짓는 중이었다",
+      "scope": {
+       "who": "세운 가동",
+       "limit": "건축가 황두진의 신문 연재"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "explain",
+      "text": "가장 먼저 완공된 가동은 1967년 11월 17일 사용 승인을 받았다",
+      "scope": {
+       "who": "가동",
+       "limit": "사용 승인일"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S5"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%84%B8%EC%9A%B4%EC%83%81%EA%B0%80&action=raw",
+      "quote": "종묘 앞에서 필동까지의 너비 50 m, 길이 1180 m의"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%84%B8%EC%9A%B4%EC%83%81%EA%B0%80&action=raw",
+      "quote": "그 자리에 [[용산전자상가]]를 조성해 세운상가의 전자상을 이전한다는 계획을 세웠다."
+     },
+     {
+      "id": "S3",
+      "url": "https://www.seoul.co.kr/news/newsView.php?id=20200317022010",
+      "quote": "6월에 계획을 세우고 8월에 철거를 마쳐"
+     },
+     {
+      "id": "S4",
+      "url": "https://www.seoul.co.kr/news/plan/hdj/2016/10/04/20161004025002",
+      "quote": "1, 2층 상가만 먼저 개관하는 바람에"
+     },
+     {
+      "id": "S5",
+      "url": "https://www.seoul.co.kr/news/plan/hdj/2016/10/04/20161004025002",
+      "quote": "1967년 11월 17일 사용 승인을 받았으며"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "세운",
+      "世運",
+      "Sewoon",
+      "Seun"
+     ],
+     "paraphrase": [
+      "세상의 기운"
+     ],
+     "claims": [
+      "현대상가가 가장 먼저 준공",
+      "탱크를 만들 수 있다는 소문"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 4729,
+    "status": "written",
+    "hint": "이 단지가 들어선 터는 너비 50m, 길이 1,180m의 긴 띠 모양입니다. 1987년 정부는 이곳의 전자제품 가게들을 용산에 새로 만들 상가로 옮길 계획을 세웠습니다.",
+    "explain": "1967년 7월 말, 세운상가 가동의 1·2층 상가가 먼저 문을 열었을 때 위층 아파트는 아직 공사 중이었습니다. 가동이 사용 승인을 받은 날은 그해 11월 17일입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "이 단지가 들어선 터는 너비 50m, 길이 1,180m의 긴 띠 모양입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "1987년 정부는 이곳의 전자제품 가게들을 용산에 새로 만들 상가로 옮길 계획을 세웠습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "1967년 7월 말, 세운상가 가동의 1·2층 상가가 먼저 문을 열었을 때 위층 아파트는 아직 공사 중이었습니다.",
+       "f": [
+        "F4"
+       ]
+      },
+      {
+       "s": "가동이 사용 승인을 받은 날은 그해 11월 17일입니다.",
+       "f": [
+        "F5"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ]
+  },
+  {
+   "id": 9592,
+   "newIs": {
+    "question": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9592,
+    "hash": "b43b57096d59225f",
+    "grade": 1,
+    "path": "문화·예술 > 음악 이론·악기 > 관현악기",
+    "original": {
+     "question": "현의 진동을 전기 신호로 바꿔 앰프와 스피커로 소리를 내는 기타는 무엇일까요?",
+     "answer": "일렉트릭 기타",
+     "also": [
+      "전기 기타",
+      "일렉기타",
+      "일렉",
+      "일렉트로닉 기타"
+     ],
+     "hint": "케이블을 뽑고 줄을 튕겨도 소리는 나지만, 울림통이 있는 기타에 비하면 아주 작습니다.",
+     "explain": "일렉트릭 기타의 초기 개발에는 하와이 음악이 한몫했습니다. 기타가 주선율을 맡았지만 통기타 소리로는 많은 관객에게 들려주기에 부족했죠. 조지 보챔프는 공명 장치가 달린 스틸 기타에 자석을 쓰는 픽업을 달고 전기 신호를 증폭해 소리를 키웠습니다."
+    },
+    "answerScope": {
+     "kind": "기타의 종류 이름",
+     "mustDistinguish": [
+      "통기타(어쿠스틱 기타) — 울림통으로 소리를 낸다",
+      "베이스 기타 — 낮은 음을 맡는 다른 악기",
+      "전자 악기(신시사이저) — 현의 진동을 쓰지 않는다"
+     ],
+     "finalAnswers": [
+      "일렉트릭 기타",
+      "전기 기타",
+      "일렉기타",
+      "일렉",
+      "일렉트로닉 기타",
+      "전자 기타",
+      "일렉트로기타"
+     ]
+    },
+    "purpose": "밴드 공연에서 케이블로 앰프에 꽂아 치는 기타가 통기타와 어떻게 다른지 설명할 수 있다",
+    "rewrite": [
+     "question"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "hint",
+      "keepsWhat": "새 글(검수 통과)로 잠금: 케이블을 뽑고 줄을 튕겨도 소리는 나지만, 울림통이 있는 기타에 비하면 아주 작습니다."
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "하와이 음악, 주선율을 들려주기 위한 소리 키우기, 조지 보챔프의 자석 픽업"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "되돌림-문장",
+      "text": "록 밴드에서 화음과 리프를 연주하거나 리드 파트에서 솔로를 맡습니다",
+      "why": "첫 문장에 주어가 없어 무엇이 맡는다는 것인지 다음 문장까지 알 수 없음",
+      "direction": "지난 새 글: \"록 밴드에서 화음과 리프를 연주하거나 리드 파트에서 솔로를 맡습니다. 줄의 떨림을 픽업이 신호로 바꾸고 앰프로 소리를 내는 이 기타는 무엇일까요?\" — 검수 지적을 고쳐 다시(재료: F5 F1)",
+      "uses": [
+       "F5",
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "이 악기는 현의 진동을 픽업이 신호로 바꾸고 앰프가 소리를 낸다",
+      "scope": {
+       "who": "이 기타",
+       "limit": "소리 나는 방식"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "앰프를 꽂지 않아도 소리는 나지만 울림통 있는 기타보다 아주 작다",
+      "scope": {
+       "who": "이 기타",
+       "limit": "앰프 없이 칠 때"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "케이블로 앰프에 연결해 친다",
+      "scope": {
+       "who": "이 기타",
+       "limit": "일반적인 연결 방식"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "hint",
+      "text": "몸통이 속이 꽉 찬 통나무판으로 된 것도 있다",
+      "scope": {
+       "who": "솔리드 바디 방식",
+       "limit": "일부 — 속이 빈 것도 있다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "hint",
+      "text": "록에서는 화음·리프를 맡는 리듬 담당과 솔로를 맡는 리드 담당으로 쓰인다",
+      "scope": {
+       "who": "록 밴드",
+       "limit": "록 음악에서의 두 역할"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S5"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%BC%EB%A0%89_%EA%B8%B0%ED%83%80&action=raw",
+      "quote": "앰프를 통하여 소리가 나도록 하는 파트이다"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%BC%EB%A0%89_%EA%B8%B0%ED%83%80&action=raw",
+      "quote": "울림통이 있는 다른 기타에 비해 음량이 매우 작다"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%BC%EB%A0%89_%EA%B8%B0%ED%83%80&action=raw",
+      "quote": "케이블을 사용하여 앰프와 연결한다"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Electric_guitar&action=raw",
+      "quote": "The [[solid-body]] electric guitar is made of solid wood, without functionally resonating air spaces."
+     },
+     {
+      "id": "S5",
+      "url": "https://en.wikipedia.org/w/index.php?title=Electric_guitar&action=raw",
+      "quote": "In rock, the electric guitar is often used in two roles: as a [[rhythm guitar]], which plays the [[Chord (music)|chord]] sequences"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "일렉",
+      "전기",
+      "전자",
+      "electric"
+     ],
+     "paraphrase": [
+      "전원을 꽂는",
+      "전력으로 소리",
+      "배터리 기타"
+     ],
+     "claims": [
+      "록 음악에서만 쓴다",
+      "앰프가 없으면 소리가 전혀 안 난다",
+      "모두 속이 꽉 찬 몸통이다",
+      "이 기타를 처음 만든 사람 한 명을 단정"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9592,
+    "status": "written",
+    "question": "록 밴드에서 이 기타는 화음과 리프를 연주하는 리듬 파트에도, 솔로를 맡는 리드 파트에도 쓰입니다. 픽업이 줄의 떨림을 신호로 바꾸고 앰프가 소리를 내는 이 기타는 무엇일까요?",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "록 밴드에서 이 기타는 화음과 리프를 연주하는 리듬 파트에도, 솔로를 맡는 리드 파트에도 쓰입니다.",
+       "f": [
+        "F5"
+       ]
+      },
+      {
+       "s": "픽업이 줄의 떨림을 신호로 바꾸고 앰프가 소리를 내는 이 기타는 무엇일까요?",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 9354,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9354,
+    "hash": "1ca0dc055d155b03",
+    "grade": 3,
+    "path": "생활·상식 > 브랜드·기업 > 기업 창업·역사",
+    "original": {
+     "question": "대표 제품의 특징은 특허받은 ‘트림하는 뚜껑’입니다. 1946년 미국에서 첫 제품을 선보인 이 밀폐 용기 브랜드는 무엇일까요?",
+     "answer": "타파웨어",
+     "also": [
+      "터퍼웨어",
+      "Tupperware",
+      "타퍼웨어"
+     ],
+     "hint": "판매원이 용기에 넣은 당근과 다른 방식으로 보관한 당근을 비교해 보도록 권했습니다.",
+     "explain": "회사는 가정집에서 모임을 열어 용기를 직접 팔았습니다. 판매원 출신 브라우니 와이즈는 이런 모임을 늘렸고 1951년 회사에 영입됐습니다."
+    },
+    "answerScope": {
+     "kind": "밀폐 용기 브랜드 이름",
+     "mustDistinguish": [
+      "락앤락 — 한국 브랜드 · 네 면 잠금 날개",
+      "러버메이드 — 미국 가정용품이지만 공기를 빼는 \"트림\" 뚜껑의 원조가 아님"
+     ],
+     "finalAnswers": [
+      "타파웨어",
+      "터퍼웨어",
+      "Tupperware",
+      "타퍼웨어"
+     ]
+    },
+    "purpose": "이 답을 알면 플라스틱 밀폐 용기를 통틀어 부르는 말이 어디서 왔는지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "새 글(검수 통과)로 잠금: 대표 제품의 특징은 특허받은 ‘트림하는 뚜껑’입니다. 1946년 미국에서 첫 제품을 선보인 이 밀폐 용기 브랜드는 무엇일까요?"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "가정집 모임 판매와 브라우니 와이즈(1951년 영입)"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "페인트 통 뚜껑을 본떠 만들었습니다",
+      "why": "무엇을 만들었는지(목적어)가 없어 문장이 덜 끝난 것처럼 읽힌다. 뚜껑을 설계했다는 말임을 밝혀야 한다",
+      "direction": "지난 새 글: \"액체도 공기도 새지 않도록 페인트 통 뚜껑을 본떠 만들었습니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+      "uses": [
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "이 회사의 첫 제품은 1946년 미국 매사추세츠에서 만들어져 대중에게 선보였다",
+      "scope": {
+       "who": "이 브랜드의 첫 제품",
+       "limit": "1946년"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "창업자는 페인트 통의 밀폐 방식에서 착안해 액체와 공기가 새지 않는 뚜껑을 설계했다",
+      "scope": {
+       "who": "창업자의 용기 뚜껑",
+       "limit": "1940년대 설계"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "이 회사의 대표 그릇은 특허받은 \"트림하는\" 밀폐 뚜껑(burping seal)을 달았다",
+      "scope": {
+       "who": "대표 그릇(wonderbowl)",
+       "limit": "1940~50년대 특허 뚜껑"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "hint",
+      "text": "뚜껑은 페인트 통 뚜껑을 본뜬 것이라 한다",
+      "scope": {
+       "who": "이 뚜껑",
+       "limit": "설계 착안에 대한 설명"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tupperware&action=raw",
+      "quote": "introduced the products to the public in 1946"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Earl_Tupper&action=raw",
+      "quote": "He later designed liquid-proof, airtight lids, inspired by the secure seal of [[paint]] can lids."
+     },
+     {
+      "id": "S3",
+      "url": "https://www.pbs.org/wgbh/americanexperience/features/tupperware-tupper/",
+      "quote": "with its patented burping seal"
+     },
+     {
+      "id": "S4",
+      "url": "https://lemelson.mit.edu/resources/earl-tupper",
+      "quote": "an air and watertight seal, modeled on those of paint cans"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "터퍼",
+      "타파",
+      "Tupper"
+     ],
+     "paraphrase": [
+      "터퍼의 그릇",
+      "창업자 이름을 딴 용기"
+     ],
+     "claims": [
+      "세계 최초의 밀폐 용기",
+      "창업자가 모임 판매를 직접 만들었다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9354,
+    "status": "written",
+    "hint": "창업자는 페인트 통을 밀봉하는 방식에서 아이디어를 얻어 액체도 공기도 새지 않는 뚜껑을 설계했습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "창업자는 페인트 통을 밀봉하는 방식에서 아이디어를 얻어 액체도 공기도 새지 않는 뚜껑을 설계했습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 13126,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 13126,
+    "hash": "9f5205ea32193847",
+    "grade": 2,
+    "path": "생활·상식 > 세계 언어·어원 > 라틴어·그리스어 어근",
+    "original": {
+     "question": "라틴어로 경주나 경주 코스를 뜻하다 학교에서 무엇을 배울지 짜 놓은 체계를 가리키게 된 말은 무엇일까요?",
+     "answer": "커리큘럼",
+     "also": [
+      "교육과정"
+     ],
+     "hint": "이력서를 뜻하는 ‘CV’를 줄이지 않고 말할 때도 이 낱말을 씁니다.",
+     "explain": "커리큘럼이 학업과 관련해 쓰인 가장 이른 기록은 1576년에 출간된 파리대학 교수의 저서입니다. 영어로는 1633년 글래스고대학에서 쓴 예가 가장 이릅니다."
+    },
+    "answerScope": {
+     "kind": "교육 과정을 뜻하는 외래어",
+     "mustDistinguish": [
+      "실러버스 — 한 과목의 강의 계획",
+      "로드맵 — 계획 전반"
+     ],
+     "finalAnswers": [
+      "커리큘럼",
+      "교육과정"
+     ]
+    },
+    "purpose": "이 답을 알면 학교나 학원의 배움 계획을 부르는 말의 뿌리를 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "explain"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "라틴어 경주·경주 코스 → 학교에서 배울 것을 짜 놓은 체계"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "새 글(검수 통과)로 잠금: 이력서를 뜻하는 ‘CV’를 줄이지 않고 말할 때도 이 낱말을 씁니다."
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "되돌림-문장",
+      "text": "《월드 와이드 워즈》에 따르면 이 대학에서 커리큘럼이 영어 낱말로 등장한 건 1824년입니다",
+      "why": "재료는 영어 낱말로는 1824년에야 (다시 글래스고에서) 처음 나타난다는 뜻인데, ‘이 대학에서 등장한 건’이라 써서 그 대학 안의 첫 사용처럼 좁혀졌다",
+      "direction": "지난 새 글: \"17세기 글래스고대학에서는 라틴어로 글을 쓸 때 이미 커리큘럼을 ‘배움의 과정’이라는 뜻으로 썼습니다. 《월드 와이드 워즈》에 따르면 이 대학에서 커리큘럼이 영어 낱말로 등장한 건 1824년입니다.\" — 검수 지적을 고쳐 다시(재료: F4 F3)",
+      "uses": [
+       "F4",
+       "F3"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "되돌림-말투",
+      "text": "《월드 와이드 워즈》에 따르면",
+      "why": "알려지지 않은 누리집 이름을 책 제목처럼 앞세워 해설 흐름이 끊긴다",
+      "direction": "지난 새 글: \"17세기 글래스고대학에서는 라틴어로 글을 쓸 때 이미 커리큘럼을 ‘배움의 과정’이라는 뜻으로 썼습니다. 《월드 와이드 워즈》에 따르면 이 대학에서 커리큘럼이 영어 낱말로 등장한 건 1824년입니다.\" — 검수 지적을 고쳐 다시(재료: F4)",
+      "uses": [
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "CV는 curriculum vitae(삶의 경로)의 줄임말로, 이 낱말이 그 앞부분이다",
+      "scope": {
+       "who": "영어 CV",
+       "limit": "1902년부터 쓰인 말"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "라틴어 curriculum은 달리는 코스라는 뜻이며 currere(달리다)에서 왔다",
+      "scope": {
+       "who": "라틴어 낱말",
+       "limit": "원뜻"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "17세기에 옛 대학 가운데 하나(글래스고)의 라틴어 글에서 배움의 과정이라는 비유적 뜻으로 이미 반세기 쓰이고 있었다",
+      "scope": {
+       "who": "글래스고대학의 라틴어 글",
+       "limit": "17세기 · 라틴어 문헌"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "영어 낱말로는 1824년에야 글래스고대학에서 나타난다",
+      "scope": {
+       "who": "영어 낱말",
+       "limit": "1824년 · World Wide Words 기준"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.worldwidewords.org/tw-cur1.html",
+      "quote": "Even more recent — dating from 1902 — is curriculum vitae , literally “the course of one’s life”."
+     },
+     {
+      "id": "S2",
+      "url": "https://www.worldwidewords.org/tw-cur1.html",
+      "quote": "it came from currere , to run"
+     },
+     {
+      "id": "S3",
+      "url": "https://www.worldwidewords.org/tw-cur1.html",
+      "quote": "the Latin word curriculum had already been in use for half a century in Latin texts in at least one of our ancient universities in the figurative sense of a course of study"
+     },
+     {
+      "id": "S4",
+      "url": "https://www.worldwidewords.org/tw-cur1.html",
+      "quote": "it doesn’t appear as an English word until 1824, again at Glasgow University"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "curriculum",
+      "커리"
+     ],
+     "paraphrase": [
+      "교과 과정",
+      "교육 과정",
+      "배움의 코스"
+     ],
+     "claims": [
+      "1576년 파리대학 저서가 최초",
+      "1633년 영어 최초"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 13126,
+    "status": "written",
+    "explain": "커리큘럼은 ‘달리다’라는 뜻의 라틴어 ‘currere’에서 나온 말입니다. 17세기 글래스고대학의 라틴어 글에는 이미 ‘배움의 과정’이라는 뜻으로 쓰였습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "커리큘럼은 ‘달리다’라는 뜻의 라틴어 ‘currere’에서 나온 말입니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "17세기 글래스고대학의 라틴어 글에는 이미 ‘배움의 과정’이라는 뜻으로 쓰였습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ]
+  },
+  {
+   "id": 12058,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12058,
+    "hash": "95548abfd1fc675a",
+    "grade": 3,
+    "path": "생활·상식 > 술·음료 > 와인",
+    "original": {
+     "question": "스페인 안달루시아의 카디스주에서 주로 팔로미노 청포도로 만드는 주정 강화 와인은 무엇일까요?",
+     "answer": "셰리",
+     "also": [
+      "셰리주",
+      "셰리 와인",
+      "헤레스",
+      "쉐리"
+     ],
+     "hint": "통에서 익는 동안 ‘플로르’라는 막이 생겨 과도한 산화를 막아 줍니다.",
+     "explain": "셰리는 긴 항해를 준비하던 이들에게도 중요했습니다. 1519년 세계 일주를 준비하던 마젤란은 무기보다 이 술에 더 많은 돈을 썼습니다."
+    },
+    "answerScope": {
+     "kind": "주정강화 와인 이름",
+     "mustDistinguish": [
+      "말라가 — 안달루시아의 다른 주정강화 와인(말라가 주)",
+      "포트 — 포르투갈",
+      "마데이라 — 포르투갈령 섬"
+     ],
+     "finalAnswers": [
+      "셰리",
+      "셰리주",
+      "셰리 와인",
+      "헤레스",
+      "쉐리",
+      "비노 데 헤레스"
+     ]
+    },
+    "purpose": "이 답을 알면 식전주 메뉴나 소설 속 술 이름을 보고 어떤 와인인지 알 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "새 글(검수 통과)로 잠금: 스페인 안달루시아의 카디스주에서 주로 팔로미노 청포도로 만드는 주정 강화 와인은 무엇일까요?"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "마젤란이 1519년 항해 준비에 무기보다 이 술에 더 돈을 씀"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "단편 《아몬티야도의 술통》에서 ‘아몬티야도’가 이 술의 한 종류입니다",
+      "why": "‘에서’가 틀려 소설 안에서만 이 술의 한 종류라는 말처럼 읽힌다. ‘제목 속 아몬티야도는 …’ 꼴로 이어야 한다",
+      "direction": "지난 새 글: \"에드거 앨런 포의 단편 《아몬티야도의 술통》에서 ‘아몬티야도’가 이 술의 한 종류입니다.\" — 검수 지적을 고쳐 다시(재료: F3 F4)",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "주로 팔로미노 포도로 만든다",
+      "scope": {
+       "who": "이 와인",
+       "limit": "주로"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "core",
+      "text": "스페인 법상 이 이름의 와인은 카디스 주의 정해진 삼각 지대에서 나와야 한다",
+      "scope": {
+       "who": "이 이름의 와인",
+       "limit": "스페인 법 · 카디스 주"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "아몬티야도는 이 술의 한 종류다",
+      "scope": {
+       "who": "아몬티야도",
+       "limit": "플로르 아래서 먼저 숙성한 뒤 산화"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "hint",
+      "text": "「아몬티야도의 술통」은 1846년 에드거 앨런 포의 단편이다",
+      "scope": {
+       "who": "포의 단편",
+       "limit": "1846년"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "hint",
+      "text": "만사니야·피노부터 올로로소까지 여러 유형이 있다",
+      "scope": {
+       "who": "이 술의 유형",
+       "limit": "대표 유형"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S5"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sherry&action=raw",
+      "quote": "made primarily from the [[Palomino (grape)|Palomino]] grape"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sherry&action=raw",
+      "quote": "all wine labelled as \"sherry\" must legally come from the [[Sherry Triangle]], an area in the province of [[Cádiz (province)|Cádiz]]"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sherry&action=raw",
+      "quote": "'''[[Amontillado]]''' is a variety of sherry that is first aged under flor and then exposed to oxygen"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=The_Cask_of_Amontillado&action=raw",
+      "quote": "1846 short story by Edgar Allan Poe"
+     },
+     {
+      "id": "S5",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sherry&action=raw",
+      "quote": "such as [[Manzanilla (wine)|Manzanilla]] and [[fino]], to darker and heavier versions"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "셰리",
+      "쉐리",
+      "헤레스",
+      "Jerez",
+      "Sherry",
+      "Xérès"
+     ],
+     "paraphrase": [
+      "산지 도시 이름을 영어식으로 바꾼",
+      "도시 이름을 그대로 딴"
+     ],
+     "claims": [
+      "마젤란 관련 내용을 질문·힌트에 옮기기"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12058,
+    "status": "written",
+    "hint": "에드거 앨런 포의 단편 소설 《아몬티야도의 술통》의 제목 속 ‘아몬티야도’는 이 술의 한 종류입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "에드거 앨런 포의 단편 소설 《아몬티야도의 술통》의 제목 속 ‘아몬티야도’는 이 술의 한 종류입니다.",
+       "f": [
+        "F3",
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 9036,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9036,
+    "hash": "f0b3072afff5b7a7",
+    "grade": 2,
+    "path": "생활·상식 > 술·음료 > 커피·차",
+    "original": {
+     "question": "녹차나 우롱차보다 찻잎을 더 많이 산화시켜 만드는 차는 무엇일까요?",
+     "answer": "홍차",
+     "also": [
+      "블랙 티"
+     ],
+     "hint": "서양에서 ‘레드 티’라고 하면 보통 남아프리카의 루이보스를 가리킵니다.",
+     "explain": "이 차에는 붉은색과 검은색이 모두 있습니다. 동양에서는 우려낸 물이 붉어 홍차라고 부르고, 서양에서는 잎이 검어 ‘블랙 티’라고 부릅니다."
+    },
+    "answerScope": {
+     "kind": "산화 정도로 나눈 차의 종류",
+     "mustDistinguish": [
+      "보이차(흑차) — 미생물 발효",
+      "루이보스 — 차나무가 아닌 남아공 식물"
+     ],
+     "finalAnswers": [
+      "홍차",
+      "블랙 티"
+     ]
+    },
+    "purpose": "이 답을 알면 동양과 서양에서 같은 차를 다른 색으로 부르는 까닭을 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "녹차·우롱차보다 더 많이 산화시킨 차"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "지금 글: 이 차에는 붉은색과 검은색이 모두 있습니다. 동양에서는 우려낸 물이 붉어 홍차라고 부르고, 서양에서는 잎이 검어 ‘블랙 티’라고 부릅니다."
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "얼그레이는 보통 이 차에 베르가모트 기름으로 향을 냅니다",
+      "why": "얼그레이가 향을 내는 임자가 되어 주어와 서술어가 맞지 않는다. ‘이 차에 … 향을 낸 것이 얼그레이’ 꼴이어야 한다",
+      "direction": "지난 새 글: \"얼그레이는 보통 이 차에 베르가모트 기름으로 향을 냅니다. 인도의 아삼과 다즐링도 이 차에 속합니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+      "uses": [
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "아삼과 다즐링은 인도 산지의 이 차다",
+      "scope": {
+       "who": "아삼·다즐링",
+       "limit": "산지 이름의 차"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "얼그레이는 이 차에 베르가모트 기름으로 향을 낸 것이 보통이다",
+      "scope": {
+       "who": "얼그레이",
+       "limit": "전통 배합 · 녹차·우롱 변형도 있음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "동양에서는 찻물 빛이 붉어 홍차, 서양에서는 찻잎이 검어 black tea라고 부른다",
+      "scope": {
+       "who": "이 차의 이름",
+       "limit": "동양·서양의 부르는 법"
+      },
+      "certainty": "fact",
+      "causal": "동양은 찻물 빛, 서양은 찻잎 색 때문이라고 문서가 말한다",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Black_tea&action=raw",
+      "quote": "[[Assam|Assam State]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Earl_Grey_tea&action=raw",
+      "quote": "The rind's fragrant oil is added to [[black tea]] to give Earl Grey its unique taste."
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%99%8D%EC%B0%A8&action=raw",
+      "quote": "동양에서는 찻물의 빛이 붉기 때문에 홍차(紅茶)라고 부르지만, 서양에서는 찻잎의 검은 색깔 때문에 'black tea (검은색 차)'라고 부른다."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "홍차",
+      "블랙",
+      "black",
+      "레드 티"
+     ],
+     "paraphrase": [
+      "붉은 차",
+      "검은 차"
+     ],
+     "claims": [
+      "루이보스를 홍차라고 말하기"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9036,
+    "status": "written",
+    "hint": "보통 이 차에 베르가모트 기름으로 향을 낸 것이 얼그레이입니다. 인도의 아삼과 다즐링도 이 차에 속합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "보통 이 차에 베르가모트 기름으로 향을 낸 것이 얼그레이입니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "인도의 아삼과 다즐링도 이 차에 속합니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 5465,
+   "newIs": {
+    "hint": "Y",
+    "question": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5465,
+    "hash": "84784650efe3fc39",
+    "grade": 2,
+    "path": "스포츠·게임 > 축구 > 응원가·응원 문화",
+    "original": {
+     "question": "2002년 월드컵 거리 응원 열풍 속에 윤도현 밴드의 노래로 널리 퍼졌으며 붉은악마의 공식 응원가는 무엇일까요?",
+     "answer": "오 필승 코리아",
+     "also": [
+      "오! 필승 코리아"
+     ],
+     "hint": "레알 마드리드 등 유럽 축구 경기의 응원 선율을 바탕으로 했습니다.",
+     "explain": "부천 SK 서포터 '헤르메스'가 가사를 붙여 부르던 노래를 붉은악마가 1998년 월드컵 전에 지금의 가사로 고쳤습니다."
+    },
+    "answerScope": {
+     "kind": "월드컵 응원가 제목",
+     "mustDistinguish": [
+      "아리랑 응원가 · 애국가 — 다른 응원 노래",
+      "\"Into the Arena\" — 윤도현 밴드의 다른 2002 곡(쓰지 않는다)"
+     ],
+     "finalAnswers": [
+      "오 필승 코리아"
+     ]
+    },
+    "purpose": "이 답을 알면 2002 거리 응원을 대표한 노래를 알아볼 수 있다",
+    "rewrite": [
+     "hint",
+     "question"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "explain",
+      "keepsWhat": "부천 SK 서포터 헤르메스의 노래를 붉은악마가 1998년 월드컵 전에 개사"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-겹침",
+      "text": "광장에서 시민들이 밤새 응원하며 함께 부른 노래입니다",
+      "why": "새 질문의 ‘2002년 월드컵 거리 응원 때 불린 노래’를 다시 말할 뿐 새 단서가 없다. 광고 노래 내력(F1)은 질문과 힌트 가운데 힌트 쪽에 두는 편이 낫다",
+      "direction": "지난 새 글: \"‘대~한민국’ 구호가 울려 퍼지던 광장에서 시민들이 밤새 응원하며 함께 부른 노래입니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "question",
+      "code": "되돌림-재료밖",
+      "text": "처음엔 가수 윤도현이 한 기업의 광고용으로 부른 이 응원가",
+      "why": "재료의 광고 노래 내력은 윤도현 판에만 해당하는데, 응원가 자체가 광고 노래로 시작한 것처럼 읽히고 서포터가 부르던 노래라는 잠근 해설과도 어긋난다",
+      "direction": "지난 새 글: \"2002년 월드컵 거리 응원 때 불린 윤도현 밴드의 노래입니다. 처음엔 가수 윤도현이 한 기업의 광고용으로 부른 이 응원가는 무엇일까요?\" — 검수 지적을 고쳐 다시(재료: F1 F3)",
+      "uses": [
+       "F1",
+       "F3"
+      ]
+     },
+     {
+      "field": "question",
+      "code": "되돌림-원래흠",
+      "text": "2002년 월드컵 거리 응원 때 불린 윤도현 밴드의 노래입니다",
+      "why": "살려야 할 ‘붉은악마의 공식 응원가’라는 식별 사실이 빠졌다",
+      "direction": "지난 새 글: \"2002년 월드컵 거리 응원 때 불린 윤도현 밴드의 노래입니다. 처음엔 가수 윤도현이 한 기업의 광고용으로 부른 이 응원가는 무엇일까요?\" — 검수 지적을 고쳐 다시(재료: F3)",
+      "uses": [
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "처음에는 밴드 곡이 아니라 윤도현 개인이 참여한 한 기업의 광고 노래(CM송)였고, 뒤에 밴드의 곡으로 굳어졌다",
+      "scope": {
+       "who": "윤도현(YB)이 부른 판",
+       "limit": "윤도현 판의 내력"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "2002년 광장의 시민들이 \"대~한민국\" 구호와 밤새 이어진 거리 응원 속에서 함께 부른, 경기장 밖 사람들을 하나로 묶은 노래다",
+      "scope": {
+       "who": "2002 거리 응원 시민",
+       "limit": "2002 한일 월드컵"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "core",
+      "text": "윤도현 밴드 판이 월드컵 거리 응원 열풍과 맞물려 대표팀의 대표 응원가가 됐고 붉은악마 공식 응원가로 채택됐다",
+      "scope": {
+       "who": "윤도현 밴드 판",
+       "limit": "국문 위키의 설명 — \"공식\"은 한 문서뿐"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=YB_(%EB%B0%B4%EB%93%9C)&action=raw",
+      "quote": "밴드가 아닌 윤도현 개인이 참여한 한 기업의 CM송이었는데 이후 밴드의 곡으로 완전히 굳어졌다"
+     },
+     {
+      "id": "S2",
+      "url": "https://v.daum.net/v/Z2El3ryOEw",
+      "quote": "“대~한민국” 구호, 붉은악마의 함성, 밤새 이어진 거리 응원을 타고"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%98%A4_%ED%95%84%EC%8A%B9_%EC%BD%94%EB%A6%AC%EC%95%84&action=raw",
+      "quote": "[[붉은악마]] 공식응원가로 채택된 [[YB (밴드)|윤도현 밴드]] 버전"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "필승",
+      "코리아",
+      "Korea"
+     ],
+     "paraphrase": [
+      "반드시 이기",
+      "꼭 이기",
+      "승리하자"
+     ],
+     "claims": [
+      "윤도현 밴드가 작곡했다",
+      "후렴 가사를 그대로 인용"
+     ]
+    },
+    "short": [
+     "hint: 제목 낱말 없이 이 곡만 가리키는 강한 단서(가사 · 박자)는 연 문서에서 못 찾음 — F1 · F2 가 원문보다 조금 낫거나 비슷한 수준"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5465,
+    "status": "written",
+    "question": "한국어 위키백과에 따르면 윤도현 밴드가 부른 이 노래가 붉은악마의 공식 응원가로 채택됐습니다. 2002년 월드컵 때 광장에서 시민들이 ‘대~한민국’을 외치며 함께 부른 이 노래는 무엇일까요?",
+    "hint": "윤도현이 부른 버전은 처음엔 그가 개인으로 참여한 한 기업의 광고 노래였고, 나중에 밴드의 곡으로 자리 잡았습니다.",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "한국어 위키백과에 따르면 윤도현 밴드가 부른 이 노래가 붉은악마의 공식 응원가로 채택됐습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "2002년 월드컵 때 광장에서 시민들이 ‘대~한민국’을 외치며 함께 부른 이 노래는 무엇일까요?",
+       "f": [
+        "F2"
+       ]
+      }
+     ],
+     "hint": [
+      {
+       "s": "윤도현이 부른 버전은 처음엔 그가 개인으로 참여한 한 기업의 광고 노래였고, 나중에 밴드의 곡으로 자리 잡았습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 8840,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 8840,
+    "hash": "846886abb1fe46ee",
+    "grade": 3,
+    "path": "스포츠·게임 > e스포츠·비디오게임 > e스포츠 대회·리그",
+    "original": {
+     "question": "저스틴닷티비에서 게임 방송을 따로 떼어 만든 인터넷 생방송 서비스는 무엇일까요?",
+     "answer": "트위치",
+     "also": [
+      "Twitch",
+      "트위치TV",
+      "Twitch.tv"
+     ],
+     "hint": "아마존이 현금 9억 7천만 달러를 내고 인수했습니다.",
+     "explain": "2011년에 게임 방송을 별도 서비스로 꾸릴 때, 게임을 하는 방식에 쓰이던 한 용어에서 새 이름을 가져왔습니다. 서비스가 다루는 분야의 말이 그대로 간판의 영감이 됐습니다."
+    },
+    "answerScope": {
+     "kind": "인터넷 생방송 서비스 이름",
+     "mustDistinguish": [
+      "저스틴닷티비 — 갈라져 나오기 전의 서비스",
+      "유튜브 게이밍 — 다른 회사의 서비스"
+     ],
+     "finalAnswers": [
+      "트위치",
+      "Twitch",
+      "트위치TV",
+      "Twitch.tv"
+     ]
+    },
+    "purpose": "이 답을 알면 게임 방송 플랫폼의 이름이 어디서 왔는지 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "저스틴닷티비에서 게임 방송을 떼어 만든 생방송 서비스"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "아마존이 현금 9억 7천만 달러에 인수"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "되돌림-문장",
+      "text": "화면에서 벌어지는 일에 얼마나 빨리 반응하는지 시험하는 게임 방식을 뜻합니다",
+      "why": "둘째 문장에 주어가 없어 ‘트위치’가 게임 방식을 뜻한다고 읽힌다. ‘이 용어는’처럼 주어를 밝혀야 한다",
+      "direction": "지난 새 글: \"트위치는 게임 용어 ‘twitch gameplay’에서 이름을 따왔습니다. 화면에서 벌어지는 일에 얼마나 빨리 반응하는지 시험하는 게임 방식을 뜻합니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+      "uses": [
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "2011년 6월 게임 방송을 따로 떼면서 게임 용어 \"twitch gameplay\"에서 이름을 가져왔다",
+      "scope": {
+       "who": "이 서비스",
+       "limit": "2011년 분리"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "그 용어는 플레이어의 반응 속도를 시험하는 방식의 게임 플레이를 뜻하며, \"twitch\"는 화면의 일에 순간적으로 움찔 반응하는 동작을 가리킨다",
+      "scope": {
+       "who": "게임 용어",
+       "limit": "게임 플레이 방식 용어"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Twitch_(service)&action=raw",
+      "quote": "decided to spin off the gaming content as TwitchTV, inspired by the term ''[[twitch gameplay]]''"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Twitch_gameplay&action=raw",
+      "quote": "tests a player's [[response time (biology)|response time]]"
+     }
+    ],
+    "forbidden": {
+     "words": [],
+     "paraphrase": [],
+     "claims": [
+      "아마존이 이름을 바꿨다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 8840,
+    "status": "written",
+    "explain": "트위치는 게임 용어 ‘twitch gameplay’에서 이름을 따왔습니다. 이 용어는 화면에서 벌어지는 일에 플레이어가 얼마나 빨리 반응하는지 시험하는 게임 방식을 뜻합니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "트위치는 게임 용어 ‘twitch gameplay’에서 이름을 따왔습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "이 용어는 화면에서 벌어지는 일에 플레이어가 얼마나 빨리 반응하는지 시험하는 게임 방식을 뜻합니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 2665,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2665,
+    "hash": "f6dd8ea36f5f0e20",
+    "grade": 2,
+    "path": "기술·의학 > 항공·우주 기술 > 인공위성·탐사선",
+    "original": {
+     "question": "2022년 발사돼 달 궤도에 안착하며 한국을 세계 일곱 번째 달 탐사국으로 만든 탐사선은 무엇일까요?",
+     "answer": "다누리",
+     "also": [
+      "Danuri",
+      "KPLO",
+      "한국형 달 궤도선"
+     ],
+     "hint": "미국 스페이스X의 팰컨 9 로켓에 실려 떠났습니다.",
+     "explain": "다누리는 ‘달’과 ‘누리다’를 합친 이름입니다. 2022년 명칭 공모전을 거쳐 정했습니다."
+    },
+    "answerScope": {
+     "kind": "탐사선(달 궤도선)의 이름",
+     "mustDistinguish": [
+      "나로호 · 누리호 — 발사체이고 달 궤도선이 아니다",
+      "창어 · 찬드라얀 — 다른 나라 탐사선"
+     ],
+     "finalAnswers": [
+      "다누리",
+      "Danuri",
+      "KPLO",
+      "한국형 달 궤도선",
+      "다누리호"
+     ]
+    },
+    "purpose": "한국의 첫 달 탐사가 무엇을 했는지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "2022년 발사돼 달 궤도에 안착, 한국을 일곱 번째 달 탐사국으로 만든 탐사선"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "이름이 달과 누리다를 합친 말이고 2022년 명칭 공모전으로 정했다는 것"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-재료밖",
+      "text": "달에서 지구로 … 영상을 보냈습니다",
+      "why": "원문 S1 은 \"from outer space to Earth\"(2022-11-07)이고 달 궤도 도착은 12월이라 \"달에서\" 보낸 것이 아니다. F1 의 \"달에서\"부터 틀렸으니 \"우주에서\"로만 써야 한다",
+      "direction": "지난 새 글: \"우주 인터넷을 시험할 때 달에서 지구로 방탄소년단의 〈다이너마이트〉 영상을 보냈습니다.\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "우주에서 지구로 BTS의 노래 다이너마이트 영상 파일을 보내 우주 인터넷 장치를 시험했다",
+      "scope": {
+       "who": "이 탐사선",
+       "limit": "사진과 영상 파일 여러 개를 보낸 시험 가운데 하나 · 보낸 때는 달 궤도에 닿기 전 — \"달에서\"라고 쓰지 않는다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "햇빛이 들지 않는 달 극지방의 그늘을 찍어 얼음의 흔적을 찾는 NASA의 카메라를 싣고 갔다",
+      "scope": {
+       "who": "이 탐사선에 실린 NASA 카메라",
+       "limit": "얼음을 찾는 것이 목적 — 찾았다는 뜻은 아님"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "한국 최초의 달 탐사선이다",
+      "scope": {
+       "who": "대한민국",
+       "limit": "달 탐사선 가운데 첫째"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Danuri&action=raw",
+      "quote": "successfully forwarded a number of photos taken, as well as several video files, including, [[BTS]]’ [[Dynamite (BTS song)|“Dynamite”]] from outer space to Earth"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Danuri&action=raw",
+      "quote": "ShadowCam is a hypersensitive optical camera designed to collect images of permanently shadowed regions (PSRs) near the Moon's poles."
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8B%A4%EB%88%84%EB%A6%AC_(%EC%9A%B0%EC%A3%BC%EC%84%A0)&action=raw",
+      "quote": "8월 5일에 발사된 대한민국 최초의 달 탐사선이다."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "누리",
+      "KPLO",
+      "Danuri"
+     ],
+     "paraphrase": [
+      "달을 누",
+      "한국형 달"
+     ],
+     "claims": [
+      "달에서 얼음을 발견했다",
+      "달에 착륙했다",
+      "달에서 영상을 보냈다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2665,
+    "status": "written",
+    "hint": "이 탐사선은 우주 인터넷 장치를 시험할 때 우주에서 지구로 방탄소년단의 〈다이너마이트〉 영상 파일을 보냈습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "이 탐사선은 우주 인터넷 장치를 시험할 때 우주에서 지구로 방탄소년단의 〈다이너마이트〉 영상 파일을 보냈습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 13210,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 13210,
+    "hash": "4f4e77a1e779def7",
+    "grade": 2,
+    "path": "문화·예술 > 건축 > 유명 건축물",
+    "original": {
+     "question": "일본에서 에펠탑을 본떠 세운 높이 333m의 전파탑은 무엇일까요?",
+     "answer": "도쿄 타워",
+     "also": [
+      "동경타워"
+     ],
+     "hint": "빨간색과 하얀색을 번갈아 칠했습니다.",
+     "explain": "도쿄 타워는 공사를 시작한 지 1년 3개월 만에 완성됐습니다. 일본에서는 텔레비전 시대의 시작을 알린 상징이 됐죠."
+    },
+    "answerScope": {
+     "kind": "특정 전파탑(건축물)의 이름",
+     "mustDistinguish": [
+      "도쿄 스카이트리 — 634m로 2012년에 들어선 다른 탑",
+      "에펠탑 — 본뜬 원형"
+     ],
+     "finalAnswers": [
+      "도쿄 타워",
+      "동경타워"
+     ]
+    },
+    "purpose": "일본의 방송 시대와 도시 상징이 된 건축물을 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "explain"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "일본에서 에펠탑을 본떠 세운 높이 333m의 전파탑"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "빨간색과 하얀색을 번갈아 칠한 모습"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "되돌림-원래흠",
+      "text": "(둘째 문장 없음)",
+      "why": "고칠 방향이 살리라고 한 텔레비전 시대 상징 문장이 빠져 해설이 날짜만 남았다",
+      "direction": "지난 새 글: \"도쿄 타워는 1957년 6월 29일에 공사를 시작해 약 1년 6개월 만인 1958년 12월 23일에 문을 열었습니다.\" — 검수 지적을 고쳐 다시(재료: F1 F2 F3)",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "1957년 6월 29일에 공사를 시작했다",
+      "scope": {
+       "who": "이 탑의 건설",
+       "limit": "착공일"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "1958년 12월 23일에 완성해 문을 열었으며, 착공부터 543일, 약 1년 6개월이 걸렸다",
+      "scope": {
+       "who": "이 탑의 건설",
+       "limit": "착공에서 완공식까지(약 1년 6개월)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "significance",
+      "text": "일본에서 텔레비전 시대의 시작을 알린 상징으로 일컬어진다",
+      "scope": {
+       "who": "일본",
+       "limit": "한 문서의 평가"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "2012년 도쿄 스카이트리가 들어서기 전까지 일본에서 가장 높은 건축물이었다",
+      "scope": {
+       "who": "일본의 건축물",
+       "limit": "1958년부터 2012년 전까지"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ja.wikipedia.org/w/index.php?title=%E6%9D%B1%E4%BA%AC%E3%82%BF%E3%83%AF%E3%83%BC&action=raw",
+      "quote": "[[6月29日]] - [[地鎮祭]]が執り行われ着工。"
+     },
+     {
+      "id": "S2",
+      "url": "https://ja.wikipedia.org/w/index.php?title=%E6%9D%B1%E4%BA%AC%E3%82%BF%E3%83%AF%E3%83%BC&action=raw",
+      "quote": "1年半（197万4,015時間/543日間）"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8F%84%EC%BF%84_%ED%83%80%EC%9B%8C&action=raw",
+      "quote": "도쿄 타워는 \"''[[텔레비전]] 시대''\"의 시작을 알린 상징이었다"
+     },
+     {
+      "id": "S4",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8F%84%EC%BF%84_%ED%83%80%EC%9B%8C&action=raw",
+      "quote": "들어서기 전까지 [[일본]]에서 가장 높은 건축물이었다."
+     }
+    ],
+    "forbidden": {
+     "words": [],
+     "paraphrase": [],
+     "claims": [
+      "1년 3개월 만에 완성",
+      "1년 3개월 만에 안테나까지 끝났다는 식의 설명"
+     ]
+    },
+    "short": [
+     "일본어 위키 한 대목은 \"1년 3개월 후(543일)\"라고 적어 안에서 어긋난다 — 날짜(1957-06-29 착공 · 1958-12-23 완공)와 543일을 따른다"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 13210,
+    "status": "written",
+    "explain": "도쿄 타워는 공사를 시작한 지 543일 만인 1958년 12월 23일에 문을 열었습니다. 한국어 위키백과는 이 탑을 일본에서 텔레비전 시대의 시작을 알린 상징으로 소개합니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "도쿄 타워는 공사를 시작한 지 543일 만인 1958년 12월 23일에 문을 열었습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "한국어 위키백과는 이 탑을 일본에서 텔레비전 시대의 시작을 알린 상징으로 소개합니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ]
+  },
+  {
+   "id": 8228,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 8228,
+    "hash": "947ddf12df432fab",
+    "grade": 2,
+    "path": "문화·예술 > 애니메이션 > 디즈니·픽사 극장 애니메이션",
+    "original": {
+     "question": "🦍🌴🧗🐆 — 이모지가 나타내는 서양 애니메이션은?",
+     "answer": "타잔",
+     "also": [
+      "Tarzan",
+      "디즈니 타잔"
+     ],
+     "hint": "1999년 디즈니, 정글에서 고릴라가 키운 소년",
+     "explain": "이모지: 고릴라 양부모 · 정글 · 줄을 타는 소년 · 표범 사볼"
+    },
+    "answerScope": {
+     "kind": "만화영화 작품(주인공) 이름",
+     "mustDistinguish": [
+      "정글북 — 늑대가 키운 모글리",
+      "조지 오브 더 정글 — 다른 작품"
+     ],
+     "finalAnswers": [
+      "타잔",
+      "Tarzan",
+      "디즈니 타잔"
+     ]
+    },
+    "purpose": "이모지 단서가 작품의 어떤 장면인지 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "explain"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "고릴라 · 야자수 · 등반 · 표범 이모지가 나타내는 서양 애니메이션"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "1999년 디즈니 작품, 정글에서 고릴라가 키운 소년"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "되돌림-문장",
+      "text": "고릴라 칼라",
+      "why": "칼라가 누구인지 드러나지 않고(옷깃 · 색으로도 읽힘) 원문의 \"양부모\"라는 관계가 빠졌다. 고릴라 양어머니 칼라로 밝혀야 한다",
+      "direction": "지난 새 글: \"이모지: 고릴라 칼라 · 정글 · 나뭇가지를 미끄러지듯 타는 소년 · 표범 사보르\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "새끼를 표범에게 잃은 고릴라 칼라가 사람 아기를 발견해 데려다 기른다",
+      "scope": {
+       "who": "고릴라 칼라",
+       "limit": "작품 속"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "표범의 이름은 사보르(Sabor)이고, 소년의 친부모를 죽인다",
+      "scope": {
+       "who": "작품 속 표범",
+       "limit": "국문 위키 표기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "소년이 나뭇가지를 미끄러지듯 타는 움직임은 서퍼들의 동작을 참고해 그렸다",
+      "scope": {
+       "who": "제작진의 작화",
+       "limit": "작화 참고"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%83%80%EC%9E%94_(1999%EB%85%84_%EC%98%81%ED%99%94)&action=raw",
+      "quote": "사보르에게 아들을 잃은 현지 고릴라 [[칼라 (타잔)|칼라]]는 인간 아기를 발견하고 입양하여"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%83%80%EC%9E%94_(1999%EB%85%84_%EC%98%81%ED%99%94)&action=raw",
+      "quote": "부부는 트리하우스를 짓지만, [[사보르 (타잔)|사보르]]라는 이름의 표범에게 살해된다."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tarzan_(1999_film)&action=raw",
+      "quote": "referenced surfers' movements to animate the scenes where Tarzan slides across tree branches."
+     }
+    ],
+    "forbidden": {
+     "words": [],
+     "paraphrase": [],
+     "claims": [
+      "표범 이름은 사볼",
+      "줄(덩굴)만 타고 다닌다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 8228,
+    "status": "written",
+    "explain": "이모지: 고릴라 양어머니 칼라 · 정글 · 나뭇가지를 미끄러지듯 타는 소년 · 표범 사보르",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "이모지: 고릴라 양어머니 칼라 · 정글 · 나뭇가지를 미끄러지듯 타는 소년 · 표범 사보르",
+       "f": [
+        "F1",
+        "F3",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ]
+  },
+  {
+   "id": 9752,
+   "newIs": {
+    "question": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9752,
+    "hash": "c79f26912198e883",
+    "grade": 3,
+    "path": "문화·예술 > 음악 이론·악기 > 악보·기호",
+    "original": {
+     "question": "오선에서 넷째 줄을 바음으로 정해 주는 음자리표는 무엇일까요?",
+     "answer": "낮은음자리표",
+     "also": [
+      "바음자리표",
+      "F음자리표"
+     ],
+     "hint": "첼로, 콘트라베이스, 트롬본 같은 악기의 악보에 씁니다.",
+     "explain": "옛 악보에서는 기준이 되는 줄에 음 이름을 그대로 적었습니다. 바음을 기준으로 삼을 때는 그 줄에 F를 적었죠. 세월이 지나면서 글자 모양을 다듬어 오늘날의 낮은음자리표가 됐습니다."
+    },
+    "answerScope": {
+     "kind": "음자리표의 종류",
+     "mustDistinguish": [
+      "높은음자리표 — 둘째 줄이 솔",
+      "가온음자리표 — 가운데 도의 줄을 정함"
+     ],
+     "finalAnswers": [
+      "낮은음자리표",
+      "바음자리표",
+      "F음자리표",
+      "저음부 기호",
+      "바음기호",
+      "베이스 클레프",
+      "베이스표"
+     ]
+    },
+    "purpose": "피아노 · 합창 악보의 아랫단 기호를 읽을 수 있다",
+    "rewrite": [
+     "question"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "hint",
+      "keepsWhat": "첼로 · 콘트라베이스 · 트롬본 악보에 쓴다는 것"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "기준 줄에 음 이름 F를 적던 글자 모양이 다듬어져 지금 꼴이 됐다는 것"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "되돌림-문장",
+      "text": "오선의 넷째 줄을 사이에 두고 위아래로 점이 하나씩 찍혀 있습니다.",
+      "why": "첫 문장에 주어가 없어 무엇에 점이 찍혔는지(어느 기호인지) 알 수 없다",
+      "direction": "지난 새 글: \"오선의 넷째 줄을 사이에 두고 위아래로 점이 하나씩 찍혀 있습니다. 피아노 악보에서 보통 왼손으로 연주하는 아랫단에 쓰는 이 음자리표는 무엇일까요?\" — 검수 지적을 고쳐 다시(재료: F1)",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "기호의 두 점이 사이에 끼우는 오선의 넷째 줄이 기준 줄이다",
+      "scope": {
+       "who": "이 기호",
+       "limit": "오늘날의 쓰임(넷째 줄에 놓을 때)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "core",
+      "text": "오늘날에는 넷째 줄에 놓아 가운데 도보다 아래의 음 자리를 정한다",
+      "scope": {
+       "who": "현대 기보",
+       "limit": "지금 쓰는 유일한 형태"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "피아노처럼 두 줄 악보에서는 보통 아랫단에 이 기호를 쓰고 아랫단은 왼손이 연주한다",
+      "scope": {
+       "who": "건반 악기의 두 단 악보",
+       "limit": "보통 그렇다 — 항상은 아님"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "context",
+      "text": "피아노를 칠 때 아랫단은 보통 왼손으로 연주한다",
+      "scope": {
+       "who": "피아노 · 하프",
+       "limit": "보통"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Clef&action=raw",
+      "quote": "On the line that passes between the two dots of the clef"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Clef&action=raw",
+      "quote": "The only F-clef still in use is the bass clef, with the clef placed on the fourth line."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Staff_(music)&action=raw",
+      "quote": "Typically, the upper staff uses a [[treble clef]] and the lower staff has a [[bass clef]]."
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Staff_(music)&action=raw",
+      "quote": "the upper staff is normally played with the right hand and the lower staff with the left hand"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "바음",
+      "낮은",
+      "저음",
+      "F음",
+      "베이스",
+      "bass"
+     ],
+     "paraphrase": [
+      "파 음",
+      "파음",
+      "아래 음자리",
+      "낮은 소리"
+     ],
+     "claims": [
+      "피아노에서 왼손은 언제나 이 기호를 쓴다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9752,
+    "status": "written",
+    "question": "이 음자리표에는 오선의 넷째 줄을 사이에 두고 위아래로 점이 하나씩 찍혀 있습니다. 피아노 악보에서 보통 왼손으로 연주하는 아랫단에 쓰는 이 음자리표는 무엇일까요?",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "이 음자리표에는 오선의 넷째 줄을 사이에 두고 위아래로 점이 하나씩 찍혀 있습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "피아노 악보에서 보통 왼손으로 연주하는 아랫단에 쓰는 이 음자리표는 무엇일까요?",
+       "f": [
+        "F3",
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 2176,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2176,
+    "hash": "0f68b63ec0addde2",
+    "grade": 2,
+    "path": "스포츠·게임 > 격투기·육상·수영 > 격투기·복싱",
+    "original": {
+     "question": "권투에서 심판이 선수가 안전하게 경기를 계속할 수 없다고 판단해 경기를 끝내는 판정의 영문 약자는 무엇일까요?",
+     "answer": "TKO",
+     "also": [
+      "티케이오",
+      "테크니컬 녹아웃",
+      "T.K.O",
+      "테크니컬 KO",
+      "테크니컬노크아웃"
+     ],
+     "hint": "일부 단체에서는 링 옆 담당 의사가 경기를 멈춰도 이 판정이 나옵니다.",
+     "explain": "다운된 뒤 열을 셀 때까지 일어나지 못하는 KO와 구별됩니다."
+    },
+    "answerScope": {
+     "kind": "권투에서 심판 판단으로 경기를 끝내는 판정의 약자",
+     "mustDistinguish": [
+      "KO — 다운 뒤 열을 셀 때까지 못 일어남",
+      "판정승 — 라운드를 다 마치고 채점"
+     ],
+     "finalAnswers": [
+      "TKO",
+      "티케이오",
+      "테크니컬 녹아웃",
+      "테크니컬 KO",
+      "테크니컬노크아웃",
+      "RSC"
+     ]
+    },
+    "purpose": "이 답을 알면 권투 전적에서 KO 옆에 붙는 이 판정이 무엇인지 읽을 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "선수가 안전하게 계속할 수 없다고 심판이 끝내는 판정의 영문 약자"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "다운 뒤 열을 셀 때까지 못 일어나는 KO와 구별"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-답샘",
+      "text": "KO승에 포함합니다",
+      "why": "영문 약자를 묻는데 힌트가 KO 두 글자를 그대로 주어 T 만 붙이면 답이 된다",
+      "direction": "지난 새 글: \"선수의 코너에서 경기를 중단시켰을 때도 상대가 이 판정으로 이길 수 있습니다. 전적을 집계할 때는 KO승에 포함합니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "선수가 스스로 싸움을 그만두거나 코너(세컨드) 쪽에서 경기를 중단시켜도 상대에게 이 승리가 주어진다",
+      "scope": {
+       "who": "권투 경기",
+       "limit": "권투 · 단체 규정에 따라"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "한 라운드에 세 번 다운되면 이 판정이 되는 규정을 둔 곳이 많다",
+      "scope": {
+       "who": "권투의 3다운 규정",
+       "limit": "일부·다수 관할 단체"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "전적에서는 KO의 하나로 센다",
+      "scope": {
+       "who": "권투 선수의 전적",
+       "limit": "전적 표기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Boxing&action=raw",
+      "quote": "If a boxer simply quits fighting, or if his corner stops the fight, then the winning boxer is also awarded a technical knockout victory."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Boxing&action=raw",
+      "quote": "in which three knockdowns in a given round result in a TKO"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Boxing&action=raw",
+      "quote": "A TKO is considered a knockout in a fighter's record."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "TKO",
+      "티케이",
+      "테크니컬",
+      "녹아웃",
+      "녹다운",
+      "RSC"
+     ],
+     "paraphrase": [
+      "기술적",
+      "기술에 의한"
+     ],
+     "claims": [
+      "수건 던지기가 모든 단체에서 인정된다",
+      "3다운 규정이 모든 경기에 있다"
+     ]
+    },
+    "short": [
+     "F1 원문에는 \"수건\"이라는 말이 없다 — 수건을 쓰지 않고 \"코너에서 경기를 멈춰도\"로. 원문(링 닥터)을 두는 것도 가능"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2176,
+    "status": "written",
+    "hint": "일부 권투 단체의 규정에 따르면 한 라운드에 세 번 다운된 선수는 이 판정으로 집니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "일부 권투 단체의 규정에 따르면 한 라운드에 세 번 다운된 선수는 이 판정으로 집니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 5347,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5347,
+    "hash": "ed5ab156596d1b53",
+    "grade": 3,
+    "path": "생활·상식 > 의복·패션 > 액세서리·소재",
+    "original": {
+     "question": "털이 유난히 가늘고 부드러운 양 품종에서 얻으며, 스페인이 오랫동안 독점했던 양모를 무엇이라고 할까요?",
+     "answer": "메리노 울",
+     "also": [
+      "메리노",
+      "메리노 양모",
+      "메리노 양털"
+     ],
+     "hint": "루이 16세가 스페인에서 받은 양 366마리로 랑부예 목장을 열었습니다.",
+     "explain": "18세기 전까지 스페인은 이 양을 나라 밖으로 내보내면 사형으로 다스렸습니다."
+    },
+    "answerScope": {
+     "kind": "특정 양 품종에서 나는 고운 양모 이름",
+     "mustDistinguish": [
+      "캐시미어 · 앙고라 · 알파카 — 양이 아닌 동물의 털"
+     ],
+     "finalAnswers": [
+      "메리노 울",
+      "메리노",
+      "메리노 양모",
+      "메리노 양털"
+     ]
+    },
+    "purpose": "이 답을 알면 등산복·양말 라벨에서 고급 양모를 알아보고 고를 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "털이 가늘고 부드러운 양 품종 · 스페인이 오래 독점"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "18세기 전까지 반출하면 사형"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "이 털로 등산용 내의를 만드는 업체가 있습니다.",
+      "why": "\"만드는 업체가 있다\"는 조사 범위를 옮긴 말이라 단서로 어색하다. \"등산·야외용 내의에도 쓰인다\"처럼 쓰임으로 말해야 한다",
+      "direction": "지난 새 글: \"이 털로 등산용 내의를 만드는 업체가 있습니다. 따뜻하고 편안한 양말을 만드는 데도 인기 있는 소재입니다.\" — 검수 지적을 고쳐 다시(재료: F2 F1)",
+      "uses": [
+       "F2",
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "따뜻하고 편안해 양말 소재로 인기가 있고, 다른 섬유와 섞으면 모양이 더 잘 유지된다",
+      "scope": {
+       "who": "양말",
+       "limit": "인기 소재 중 하나"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "이 털로 속에 입는 내의 같은 등산·야외용 옷을 만드는 업체가 있다",
+      "scope": {
+       "who": "야외용 의류",
+       "limit": "한 업체의 예 · 일반화하지 않음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "섬유 지름이 12~24마이크론으로 아주 가늘다",
+      "scope": {
+       "who": "이 양모 섬유",
+       "limit": "섬유 지름"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sock&action=raw",
+      "quote": "[[Merino wool]] is a popular fabric choice that offers warmth and comfort to socks, and retains its shape better when blended with other materials."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Icebreaker_(clothing)&action=raw",
+      "quote": "g in the creation of merino base layers and now offers underwear, mid layers, outer wear, socks"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Wool&action=raw",
+      "quote": "between 12 and 24 microns"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "메리노",
+      "merino",
+      "아이스브레이커"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "가렵지 않다·냄새가 안 난다(이 양모에 대해 연 문서에 없음)",
+      "머리카락과의 견줌 수치"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5347,
+    "status": "written",
+    "hint": "이 양모는 등산용 내의에도 쓰입니다. 따뜻하고 편안해서 양말 소재로도 인기가 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "이 양모는 등산용 내의에도 쓰입니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "따뜻하고 편안해서 양말 소재로도 인기가 있습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 98,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 98,
+    "hash": "8cde293fe26d29fe",
+    "grade": 2,
+    "path": "스포츠·게임 > 야구 > 규칙",
+    "original": {
+     "question": "야구에서 양 팀이 초와 말로 나눠 공격과 수비를 번갈아 하는 기본 경기 단위는 무엇일까요?",
+     "answer": "이닝",
+     "also": [
+      "회"
+     ],
+     "hint": "각 반에서 아웃 셋이 되면 공수가 바뀌며, 보통 아홉 번을 치릅니다.",
+     "explain": "9이닝 경기에서 9회 초가 끝났을 때 홈 팀이 앞서 있으면 9회 말 공격은 생략합니다. 정규 이닝을 모두 마치고도 동점이면 대부분의 리그에서는 연장전에 들어갑니다."
+    },
+    "answerScope": {
+     "kind": "야구의 기본 경기 단위",
+     "mustDistinguish": [
+      "타석 — 타자 한 명의 차례",
+      "세트 — 다른 종목의 단위"
+     ],
+     "finalAnswers": [
+      "이닝",
+      "회"
+     ]
+    },
+    "purpose": "이 답을 알면 점수판과 중계에서 \"9회 말\" 같은 말이 무엇을 세는지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "초와 말로 나눠 공수를 번갈아 하는 기본 단위"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "새 글(검수 통과)로 잠금: 9이닝 경기에서 9회 초가 끝났을 때 홈 팀이 앞서 있으면 9회 말 공격은 생략합니다. 정규 이닝을 모두 마치고도 동점이면 대부분의 리그에서는 연장전에 들어갑니다."
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "이 단위를 기준으로 야구는 보통 아홉 번 … 치릅니다",
+      "why": "힌트 안에 \"이 단위\"가 가리킬 앞말이 없고(앞 문장은 공수 교대라 초·말 한쪽으로 읽힘) 번역 투다",
+      "direction": "지난 새 글: \"한 팀이 아웃 세 개를 당하면 공수가 바뀝니다. 이 단위를 기준으로 야구는 보통 아홉 번, 소프트볼은 일곱 번을 치릅니다.\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "한 번 전체는 아웃 여섯 개로, 팀마다 셋씩이다",
+      "scope": {
+       "who": "야구 한 단위",
+       "limit": "야구 · 온전히 치를 때"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "정규 경기는 보통 이 단위 아홉 번으로 짜이고, 소프트볼은 일곱 번이다",
+      "scope": {
+       "who": "야구·소프트볼",
+       "limit": "정규 경기 · 날씨나 동점으로 달라짐"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "마지막 차례 앞 절반이 끝났을 때 홈 팀이 앞서 있으면 뒤 절반은 치르지 않고 경기가 끝난다",
+      "scope": {
+       "who": "홈 팀",
+       "limit": "마지막 예정 단위"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "정해진 횟수를 마치고도 동점이면 대부분의 리그에서 연장전으로 간다",
+      "scope": {
+       "who": "동점 경기",
+       "limit": "대부분의 리그"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Inning&action=raw",
+      "quote": "A full inning consists of six outs, three for each team"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Inning&action=raw",
+      "quote": "A full baseball game is typically scheduled for nine innings, while softball games consist of seven innings"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Inning&action=raw",
+      "quote": "If the home team is leading after the top half of the final scheduled inning"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Inning&action=raw",
+      "quote": "In most leagues, if the score is tied after the final scheduled inning, the game goes into [[extra innings]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "이닝",
+      "inning",
+      "회차"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "모든 리그에서 연장이 끝날 때까지 이어진다(KBO는 무승부 있음)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 98,
+    "status": "written",
+    "hint": "두 팀이 아웃을 세 개씩 잡아야 한 차례가 온전히 끝납니다. 정규 경기에서 야구는 보통 이렇게 아홉 차례, 소프트볼은 일곱 차례를 치릅니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "두 팀이 아웃을 세 개씩 잡아야 한 차례가 온전히 끝납니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "정규 경기에서 야구는 보통 이렇게 아홉 차례, 소프트볼은 일곱 차례를 치릅니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 4776,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 4776,
+    "hash": "3c5a4832e5aba050",
+    "grade": 3,
+    "path": "스포츠·게임 > 야구 > 야구 용어·전술",
+    "original": {
+     "question": "회전을 줄여 예측하기 어렵게 흔들리며 날아가고, 포수가 특대 미트를 쓰기도 하는 야구 구종은 무엇일까요?",
+     "answer": "너클볼",
+     "also": [],
+     "hint": "2012년 R. A. 디키가 이 구종을 던지는 투수로는 처음 사이영상을 받았습니다.",
+     "explain": "이 공은 팔에 부담이 적어 더 많은 이닝을 더 자주 던질 수 있다는 특징이 있습니다."
+    },
+    "answerScope": {
+     "kind": "회전을 거의 주지 않는 야구 구종",
+     "mustDistinguish": [
+      "너클 커브 — 회전을 주어 더 빠르게 던지는 다른 공",
+      "포크볼 — 손가락 사이에 끼워 떨어뜨리는 공"
+     ],
+     "finalAnswers": [
+      "너클볼"
+     ]
+    },
+    "purpose": "이 답을 알면 느린데도 타자가 못 치고 포수가 놓치는 공을 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "회전을 줄여 흔들리며 날아감 · 포수가 특대 미트를 쓰기도 함"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "팔에 부담이 적어 더 많이 자주 던질 수 있다"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "손가락 끝으로 공을 잡을 때 … / 구속은 보통 …",
+      "why": "\"이 공을 던질 때\"가 없어 첫 문장이 아무 공이나 잡는 법으로 읽히고 구속도 무엇의 것인지 빠졌다",
+      "direction": "지난 새 글: \"손가락 끝으로 공을 잡을 때 손톱을 공에 박듯이 누르기도 합니다. 구속은 보통 시속 97~113km로 속구보다 훨씬 느립니다.\" — 검수 지적을 고쳐 다시(재료: F2 F1)",
+      "uses": [
+       "F2",
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "구속은 보통 시속 97~113km(60~70마일)로, 평균 속구보다 훨씬 느리다",
+      "scope": {
+       "who": "이 공",
+       "limit": "일반적인 범위"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "요즘 투수들은 손가락 끝으로 공을 잡는 방법을 더 많이 쓰며 손톱을 공에 박아 잡기도 한다",
+      "scope": {
+       "who": "이 공의 그립",
+       "limit": "요즘 투수 · 일부"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "공이 흔들리지 않으면 느린 탓에 세게 얻어맞을 수 있다",
+      "scope": {
+       "who": "이 공",
+       "limit": "움직임이 없을 때"
+      },
+      "certainty": "fact",
+      "causal": "느려서 움직임이 없으면 세게 맞을 수 있다",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Knuckleball&action=raw",
+      "quote": "far slower than the average major league fastball"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Knuckleball&action=raw",
+      "quote": "This grip can also include digging the [[fingernail]]s into the surface of the ball."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Knuckleball&action=raw",
+      "quote": "it can be hit very hard if there is no movement"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "너클",
+      "knuckle"
+     ],
+     "paraphrase": [
+      "손가락 관절",
+      "손마디",
+      "주먹 쥐"
+     ],
+     "claims": [
+      "손가락 마디로 잡는 것이 지금의 주된 방법이다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 4776,
+    "status": "written",
+    "hint": "요즘 투수들은 이 공을 던질 때 주로 손가락 끝으로 공을 잡고, 손톱을 공에 박기도 합니다. 이 공의 구속은 보통 시속 97~113km로 평균 속구보다 훨씬 느립니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "요즘 투수들은 이 공을 던질 때 주로 손가락 끝으로 공을 잡고, 손톱을 공에 박기도 합니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "이 공의 구속은 보통 시속 97~113km로 평균 속구보다 훨씬 느립니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 6510,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6510,
+    "hash": "da3d2a0d06ae7919",
+    "grade": 2,
+    "path": "스포츠·게임 > 야구 > 야구 용어·전술",
+    "original": {
+     "question": "속구보다 느리고 커브보다 빠르며, 옆으로 꺾이는 야구 변화구는 무엇일까요?",
+     "answer": "슬라이더",
+     "also": [],
+     "hint": "랜디 존슨이 '미스터 스내피'라고 부른 공입니다.",
+     "explain": "슬라이더를 던질 때는 보통 속구와 비슷하게 공을 잡습니다. 손목을 어떻게 쓰느냐에 따라 공의 움직임이 크게 달라집니다."
+    },
+    "answerScope": {
+     "kind": "옆으로 꺾이는 빠른 변화구",
+     "mustDistinguish": [
+      "커브 — 더 느리고 위아래로 크게 떨어짐",
+      "커터 — 속구에 가깝고 꺾임이 작음",
+      "스위퍼 — 이 공의 갈래로 더 옆으로 감"
+     ],
+     "finalAnswers": [
+      "슬라이더"
+     ]
+    },
+    "purpose": "이 답을 알면 중계에서 타자 바깥쪽으로 달아나는 공 이야기를 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "속구보다 느리고 커브보다 빠르며 옆으로 꺾이는 변화구"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "새 글(검수 통과)로 잠금: 슬라이더를 던질 때는 보통 속구와 비슷하게 공을 잡습니다. 손목을 어떻게 쓰느냐에 따라 공의 움직임이 크게 달라집니다."
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "대개 투수가 글러브를 낀 손 쪽으로 휩니다",
+      "why": "휘는 것이 공인데 \"투수가 … 휩니다\"로 읽힌다. 주어를 공으로 세워야 한다",
+      "direction": "지난 새 글: \"선동열이 빠른 속구와 함께 구사하던 변화구입니다. 대개 투수가 글러브를 낀 손 쪽으로 휩니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "투수의 글러브 낀 손 쪽으로 옆으로 휘어, 우투수라면 투수가 볼 때 오른쪽에서 왼쪽으로 간다",
+      "scope": {
+       "who": "이 공",
+       "limit": "일반적으로 · 투수에 따라 다름"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "속구와 비슷하게 잡고 손목 동작이 움직임에 크게 작용한다",
+      "scope": {
+       "who": "이 공의 그립",
+       "limit": "흔한 방식 · 투수마다 다름"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "선동열은 빠른 속구와 함께 수준급의 이 공을 던진 투수였다",
+      "scope": {
+       "who": "선동열",
+       "limit": "현역 시절 (1995년 무렵 서술)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "치프 벤더를 처음 던진 사람으로 꼽기도 하지만 원조는 논쟁 중이다",
+      "scope": {
+       "who": "이 공의 시초",
+       "limit": "논쟁"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "explain",
+      "text": "조지 블레이홀더와 조지 울도 만든 사람이라고 주장한 선수들이다",
+      "scope": {
+       "who": "블레이홀더 · 울",
+       "limit": "본인 주장"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S5"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Slider_(pitch)&action=raw",
+      "quote": "will typically move laterally towards the pitcher's glove-side"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Slider_(pitch)&action=raw",
+      "quote": "The grip for a slider is characterized as being similar to that of a fastball."
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%84%A0%EB%8F%99%EC%97%B4&action=raw",
+      "quote": "수준급 [[슬라이더]]를 던지던 투수였다"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Slider_(pitch)&action=raw",
+      "quote": "The innovator of the slider is debated, but some credit"
+     },
+     {
+      "id": "S5",
+      "url": "https://en.wikipedia.org/w/index.php?title=Slider_(pitch)&action=raw",
+      "quote": "Other players claimed to be the inventor include [[George Blaeholder]] and [[George Uhle]]."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "슬라이더",
+      "slider",
+      "스위퍼"
+     ],
+     "paraphrase": [
+      "미끄러지",
+      "미끄럼"
+     ],
+     "claims": [
+      "랜디 존슨의 별명을 근거로 쓰기",
+      "벤더가 최초라고 단정"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6510,
+    "status": "written",
+    "hint": "투수 선동열이 빠른 속구와 함께 구사하던 변화구입니다. 이 공은 대개 투수가 글러브를 낀 손 쪽으로 휩니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "투수 선동열이 빠른 속구와 함께 구사하던 변화구입니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "이 공은 대개 투수가 글러브를 낀 손 쪽으로 휩니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 6165,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6165,
+    "hash": "403cef6cd56ff042",
+    "grade": 2,
+    "path": "스포츠·게임 > 야구 > KBO",
+    "original": {
+     "question": "KBO 리그에서 해마다 12월 포지션별로 그해 가장 뛰어난 선수 한 명씩을 뽑아 주는 상은 무엇일까요?",
+     "answer": "골든글러브",
+     "also": [
+      "골든글러브상",
+      "KBO 골든글러브"
+     ],
+     "hint": "야구 기자·해설가·중계진의 투표로 수상자를 정합니다.",
+     "explain": "원년인 1982년에는 수비율로 시상했습니다. 1984년에는 '베스트 10'과 통합되고 지명타자 부문도 생겼습니다."
+    },
+    "answerScope": {
+     "kind": "KBO의 포지션별 연말 시상",
+     "mustDistinguish": [
+      "KBO 수비상 — 수비 능력만 보고 2023년 생긴 상",
+      "MVP — 포지션 구분 없이 한 명"
+     ],
+     "finalAnswers": [
+      "골든글러브",
+      "골든글러브상",
+      "KBO 골든글러브",
+      "황금장갑"
+     ]
+    },
+    "purpose": "이 답을 알면 12월 야구 시상식에서 포지션별 수상 소식이 어떤 상인지 알 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "해마다 12월 포지션별 가장 뛰어난 선수에게 주는 KBO 상"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1982년 수비율 시상 · 1984년 베스트 10과 통합, 지명타자 부문"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "메이저리그에서 이름이 비슷한 상은",
+      "why": "무엇과 이름이 비슷한지(이 상과) 가리키는 말이 빠졌다",
+      "direction": "지난 새 글: \"메이저리그에서 이름이 비슷한 상은 수비가 뛰어난 선수에게 줍니다. KBO에는 2023년부터 수비 실력만 따지는 ‘수비상’이 따로 있습니다.\" — 검수 지적을 고쳐 다시(재료: F3 F1)",
+      "uses": [
+       "F3",
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "KBO에는 2023년부터 수비 능력만 따지는 \"KBO 수비상\"이 따로 생겼다",
+      "scope": {
+       "who": "KBO",
+       "limit": "2023년 제정"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "KBO 수비상은 감독·코치·단장 투표 75%와 수비 기록 25%로 뽑는다",
+      "scope": {
+       "who": "KBO 수비상",
+       "limit": "선정 방식"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "메이저리그에서 이름이 비슷한 상은 포지션별 수비가 뛰어난 선수에게 준다",
+      "scope": {
+       "who": "메이저리그의 상",
+       "limit": "MLB · 수비 평가"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=KBO_%EC%88%98%EB%B9%84%EC%83%81&action=raw",
+      "quote": "[[2023년]]에 제정됐다."
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=KBO_%EC%88%98%EB%B9%84%EC%83%81&action=raw",
+      "quote": "투표 점수 75%와 수비 기록 점수 25%를 합산하여"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Gold_Glove_Award&action=raw",
+      "quote": "the award given annually to the [[Major League Baseball]] (MLB) players judged to have exhibited superior individual [[Fielding (baseball)|fielding]] performances"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "골든",
+      "글러브",
+      "장갑",
+      "glove"
+     ],
+     "paraphrase": [
+      "황금",
+      "야구 장갑"
+     ],
+     "claims": [
+      "이 상은 타격 성적만 본다",
+      "MLB 상과 KBO 상이 같은 이름이다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6165,
+    "status": "written",
+    "hint": "메이저리그에서는 이 상과 이름이 비슷한 상을 포지션별로 수비가 뛰어난 선수에게 줍니다. KBO에는 2023년부터 수비 실력만 평가하는 ‘KBO 수비상’이 따로 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "메이저리그에서는 이 상과 이름이 비슷한 상을 포지션별로 수비가 뛰어난 선수에게 줍니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "KBO에는 2023년부터 수비 실력만 평가하는 ‘KBO 수비상’이 따로 있습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 2905,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2905,
+    "hash": "17b6133102621d04",
+    "grade": 3,
+    "path": "스포츠·게임 > e스포츠·비디오게임 > e스포츠 대회·리그",
+    "original": {
+     "question": "한국의 리그 오브 레전드 프로팀들이 겨루며, 세계 대회에 출전할 팀도 가리는 리그의 영문 약어는 무엇일까요?",
+     "answer": "LCK",
+     "also": [
+      "리그 오브 레전드 챔피언스 코리아",
+      "엘씨케이"
+     ],
+     "hint": "라이엇 게임즈가 주관합니다.",
+     "explain": "'League of Legends Champions Korea'의 약자입니다."
+    },
+    "answerScope": {
+     "kind": "e스포츠 리그의 약어",
+     "mustDistinguish": [
+      "LPL(중국)·LEC(유럽) — 한국 팀 리그가 아님",
+      "T1 같은 팀 이름 — 리그가 아님"
+     ],
+     "finalAnswers": [
+      "LCK",
+      "리그 오브 레전드 챔피언스 코리아",
+      "엘씨케이",
+      "롤챔스"
+     ]
+    },
+    "purpose": "이 답을 알면 한국 롤 경기 소식과 세계 대회 대표 이야기를 따라갈 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "한국 롤 프로팀의 리그 · 세계 대회 출전팀을 가림 · 영문 약어를 물음"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "영문 전체 이름 풀이"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-재료밖",
+      "text": "경기는 주로 서울 종로의 롤파크에서 열립니다",
+      "why": "F1 은 롤파크 경기장에서 주로 이 리그 경기가 열린다는 말인데 이 리그 경기가 주로 롤파크에서 열린다로 방향을 뒤집었다",
+      "direction": "지난 새 글: \"T1의 페이커가 여러 차례 우승한 무대로, 경기는 주로 서울 종로의 롤파크에서 열립니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "서울 종로 그랑서울에 있는 롤파크의 중심 경기장에서는 주로 이 리그 경기가 열린다",
+      "scope": {
+       "who": "롤파크 경기장",
+       "limit": "주로(대부분) — 모든 경기는 아님"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "페이커는 데뷔 이래 T1(옛 SK 텔레콤 T1)에서 뛰어 왔다",
+      "scope": {
+       "who": "페이커",
+       "limit": "선수 경력 전체"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "페이커는 이 리그에서 10번 우승했다",
+      "scope": {
+       "who": "페이커",
+       "limit": "문서 기준 횟수(늘 수 있음) — 횟수는 안 써도 됨"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=LoL_Park&action=raw",
+      "quote": "with the main area being an esports arena that mostly hosts LCK games."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=LoL_Park&action=raw",
+      "quote": "The venue would be built inside of the Gran Seoul office in [[Jongno]], [[Seoul]]."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Faker_(gamer)&action=raw",
+      "quote": "for [[T1 (esports)|T1]] (formerly [[SK Telecom]] T1) for his entire career."
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Faker_(gamer)&action=raw",
+      "quote": "* 10× [[League of Legends Champions Korea|LCK]] champion"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "LCK",
+      "엘씨케이",
+      "롤챔스",
+      "챔피언스",
+      "챔스",
+      "코리아"
+     ],
+     "paraphrase": [
+      "한국의 롤 챔피언들의 리그"
+     ],
+     "claims": [
+      "모든 경기가 롤파크에서 열린다는 말",
+      "10팀 같은 확인 안 한 숫자"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2905,
+    "status": "written",
+    "hint": "T1의 페이커가 여러 차례 우승한 리그입니다. 서울 종로 롤파크의 중심 경기장에서는 주로 이 리그의 경기가 열립니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "T1의 페이커가 여러 차례 우승한 리그입니다.",
+       "f": [
+        "F2",
+        "F3"
+       ]
+      },
+      {
+       "s": "서울 종로 롤파크의 중심 경기장에서는 주로 이 리그의 경기가 열립니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 6463,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6463,
+    "hash": "92d077edd2ee92f5",
+    "grade": 2,
+    "path": "인문·사회 > 서양사 > 고대 그리스·로마",
+    "original": {
+     "question": "그리스에서 이집트와 인도 서북부까지 이르는 거대한 제국을 세운 마케도니아의 왕은 누구일까요?",
+     "answer": "알렉산드로스 대왕",
+     "also": [
+      "알렉산더 대왕",
+      "알렉산드로스",
+      "알렉산더",
+      "알렉산드로스 3세"
+     ],
+     "hint": "고르디우스의 매듭을 칼로 잘랐다는 이야기로도 유명합니다.",
+     "explain": "플루타르코스에 따르면 그는 열두세 살 무렵 아버지와 내기를 해 애마 부케팔로스를 얻었습니다. 말이 제 그림자를 보지 못하도록 머리를 해 쪽으로 돌려 길들였다고 합니다."
+    },
+    "answerScope": {
+     "kind": "역사 인물(왕)",
+     "mustDistinguish": [
+      "필리포스 2세 — 아버지, 대제국을 세우지 않음",
+      "다리우스 3세 — 페르시아 왕"
+     ],
+     "finalAnswers": [
+      "알렉산드로스 대왕",
+      "알렉산더 대왕",
+      "알렉산드로스",
+      "알렉산더",
+      "알렉산드로스 3세",
+      "알렉산더 3세",
+      "알렉산드로스 3세 메가스"
+     ]
+    },
+    "purpose": "이 답을 알면 헬레니즘 문화와 이집트 알렉산드리아의 이름이 어디서 왔는지 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "그리스~이집트~인도 서북부 대제국 · 마케도니아 왕"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "고르디우스의 매듭"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "되돌림-재료밖",
+      "text": "이집트의 알렉산드리아가 가장 먼저 세워졌고",
+      "why": "자기 이름을 딴 도시 가운데 가장 먼저라는 말은 틀렸다. S2 와 같은 영문 문서에 그보다 앞서 트라키아에 알렉산드로폴리스를 세웠다고 나온다. 가장 컸다는 말만 쓰면 된다",
+      "direction": "지난 새 글: \"알렉산드로스 대왕은 정복지 곳곳에 자기 이름을 딴 도시를 세웠습니다. 그중 이집트의 알렉산드리아가 가장 먼저 세워졌고 규모도 가장 컸습니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+      "uses": [
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "기원전 331년 가우가멜라 전투에서 다리우스 3세를 다시 물리쳤고, 이 전투가 둘의 마지막 결전이었다",
+      "scope": {
+       "who": "알렉산드로스",
+       "limit": "기원전 331년"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "significance",
+      "text": "정복 중에 자기 이름을 딴 도시를 여럿 세웠고, 그 가운데 가장 크게 자란 것이 이집트의 알렉산드리아다",
+      "scope": {
+       "who": "알렉산드로스가 세운 도시",
+       "limit": "여럿 — 개수는 말하지 않음 · \"가장 먼저\"라고 쓰지 않는다(그보다 앞선 알렉산드로폴리스가 있다)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "죽은 뒤 후계자들의 전쟁으로 제국이 갈라지며 헬레니즘 시대가 시작됐다",
+      "scope": {
+       "who": "제국과 후계자들",
+       "limit": "사후"
+      },
+      "certainty": "fact",
+      "causal": "문서: 후계자들의 내전이 분열과 헬레니즘 시대의 시작으로 이어짐",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Alexander_the_Great&action=raw",
+      "quote": "Leaving Egypt in 331&nbsp;BC, Alexander marched eastward into [[Achaemenid Assyria]] in [[Upper Mesopotamia]] (now northern [[Iraq]]) and defeated Darius III again at the [[Battle of Gaugamela]]."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Alexander_the_Great&action=raw",
+      "quote": "The first, and greatest, was Alexandria in Egypt, which would become one of the leading Mediterranean cities."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Alexander_the_Great&action=raw",
+      "quote": "[[Wars of the Diadochi|a series of civil wars]] broke out across the Macedonian Empire, eventually leading to its disintegration at the hands of the [[Diadochi]] and beginning the [[Hellenistic period]]."
+     }
+    ],
+    "forbidden": {
+     "words": [],
+     "paraphrase": [
+      "매듭 일화를 해설에서 되풀이"
+     ],
+     "claims": [
+      "70개 같은 확인 안 한 도시 수",
+      "한 번도 지지 않았다",
+      "알렉산드리아가 첫 번째로 세운 도시다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6463,
+    "status": "written",
+    "explain": "알렉산드로스 대왕은 정복지에 자신의 이름을 딴 도시를 여럿 세웠습니다. 그중 가장 큰 도시로 성장한 곳이 이집트의 알렉산드리아입니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "알렉산드로스 대왕은 정복지에 자신의 이름을 딴 도시를 여럿 세웠습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "그중 가장 큰 도시로 성장한 곳이 이집트의 알렉산드리아입니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 7140,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 7140,
+    "hash": "6090115a8ee75882",
+    "grade": 1,
+    "path": "인문·사회 > 서양사 > 고대 그리스·로마",
+    "original": {
+     "question": "고대 로마의 경기장에서 다른 전사나 맹수와 싸워 관중을 즐겁게 한 무장 전사입니다. 대부분 전쟁 포로나 노예 출신이었던 이들은 누구일까요?",
+     "answer": "검투사",
+     "also": [
+      "글래디에이터",
+      "글라디에이터"
+     ],
+     "hint": "벌로 투기장에 보내진 이가 자유를 얻으면 그 표시로 나무 훈련용 칼이나 지팡이를 받았습니다.",
+     "explain": "기원전 73년 카푸아에서 이들 가운데 한 사람이었던 스파르타쿠스가 가장 큰 노예 봉기를 일으켰습니다."
+    },
+    "answerScope": {
+     "kind": "고대 로마의 싸움꾼 신분·직업 이름",
+     "mustDistinguish": [
+      "투우사 — 근대 스페인",
+      "로마 군단병 — 군인"
+     ],
+     "finalAnswers": [
+      "검투사",
+      "글래디에이터",
+      "글라디에이터"
+     ]
+    },
+    "purpose": "이 답을 알면 콜로세움의 경기와 스파르타쿠스 이야기를 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "로마 경기장 · 전사·맹수와 싸움 · 관중 · 포로·노예 출신"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "기원전 73년 카푸아 · 스파르타쿠스 봉기"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "그물과 삼지창을 들고 투구를 쓴 상대와 겨루는",
+      "why": "그물과 삼지창을 든 쪽이 상대인 것처럼 읽힌다. 누가 그물을 들고 누가 투구를 썼는지 끊어야 한다",
+      "direction": "지난 새 글: \"어부처럼 그물과 삼지창을 들고 투구를 쓴 상대와 겨루는 이들도 있었습니다.\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "그물·삼지창·단검을 든 유형(레티아리우스)은 투구를 쓴 더 무거운 무장의 상대와 겨뤘다",
+      "scope": {
+       "who": "레티아리우스 유형",
+       "limit": "여러 유형 가운데 하나"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "레티아리우스는 어부처럼 그물과 삼지창(또는 작살)을 들었다",
+      "scope": {
+       "who": "레티아리우스",
+       "limit": "한 유형"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Gladiator&action=raw",
+      "quote": "pitted his net, trident and dagger against the more heavily armoured, helmeted Secutor."
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B2%80%ED%88%AC%EC%82%AC&action=raw",
+      "quote": "레티아리이는 어부처럼 레테(그물)과 파키나스(삼지창), 혹은 작살을 들었다."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "검투",
+      "글래디",
+      "글라디",
+      "투사",
+      "검",
+      "글라디우스",
+      "칼"
+     ],
+     "paraphrase": [
+      "칼싸움꾼",
+      "칼을 쓰는 사람",
+      "동명의 영화를 언급"
+     ],
+     "claims": [
+      "엄지를 아래로 내리면 죽인다는 뜻이었다",
+      "늘 죽을 때까지 싸웠다"
+     ]
+    },
+    "short": [
+     "'단검'은 '검'이 들어 있어 힌트에 쓰지 않는다 — 그물·삼지창·투구만"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 7140,
+    "status": "written",
+    "hint": "한쪽은 어부처럼 그물과 삼지창을 들고, 상대편은 투구를 쓰고 더 무겁게 무장해 맞붙기도 했습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "한쪽은 어부처럼 그물과 삼지창을 들고, 상대편은 투구를 쓰고 더 무겁게 무장해 맞붙기도 했습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 13648,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 13648,
+    "hash": "ce5132eebf2f3fed",
+    "grade": 2,
+    "path": "인문·사회 > 서양사 > 르네상스·대항해",
+    "original": {
+     "question": "처음엔 불가능해 보여도 남이 해 놓은 걸 보면 쉬워 보이는 일을 빗대는 서양의 유명한 표현은 무엇일까요?",
+     "answer": "콜럼버스의 달걀",
+     "also": [
+      "콜럼버스의 계란",
+      "콜럼버스 달걀"
+     ],
+     "hint": "한 항해사가 탁자에 톡 쳐서 껍데기 한쪽을 깨뜨린 뒤 똑바로 세웠다는 이야기입니다.",
+     "explain": "‘콜럼버스의 달걀’에는 이런 이야기가 전해집니다. 새 항로를 찾은 게 무슨 대수냐는 사람들에게 이탈리아 항해가 콜럼버스가 달걀을 세워 보라고 했습니다. 아무도 못 하자 직접 달걀 끝을 탁자에 톡 쳐서 깨뜨린 뒤 세웠죠. 그런데 이 일화를 전한 이탈리아 역사가의 책보다 15년 앞서 건축가를 주인공으로 한 거의 같은 이야기가 출판돼 실제로 있었던 일인지는 의문입니다."
+    },
+    "answerScope": {
+     "kind": "관용 표현",
+     "mustDistinguish": [
+      "코페르니쿠스적 전환 — 발상이 완전히 바뀜을 뜻함",
+      "고르디우스의 매듭 — 어려운 문제를 단번에 끊음"
+     ],
+     "finalAnswers": [
+      "콜럼버스의 달걀",
+      "콜럼버스의 계란",
+      "콜럼버스 달걀"
+     ]
+    },
+    "purpose": "이 답을 알면 남이 한 뒤에는 쉬워 보이는 일을 빗대는 말을 알아들을 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "남이 해 놓으면 쉬워 보이는 일을 빗대는 서양 표현"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "항해사가 탁자에 톡 쳐 껍데기를 깨고 세운 이야기"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "되돌림-문장",
+      "text": "거의 같은 이야기가 15년 먼저 출판돼",
+      "why": "무엇보다 15년 먼저인지 비교 대상이 빠졌다. 콜럼버스 이야기를 전한 책보다 앞섰다는 앞말이 필요하다",
+      "direction": "지난 새 글: \"신대륙은 누구라도 발견했을 거라는 말에 콜럼버스가 달걀로 응수했다고 전해집니다. 그런데 건축가 브루넬레스키가 주인공인 거의 같은 이야기가 15년 먼저 출판돼 실제로 콜럼버스가 한 일인지는 의문입니다.\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "context",
+      "text": "신대륙 발견은 누구라도 했을 것이라는 말에 콜럼버스가 달걀로 응수했다는 이야기다",
+      "scope": {
+       "who": "콜럼버스",
+       "limit": "전해지는 일화 · 이탈리아 역사가 벤초니에게서 비롯됐을 수 있음"
+      },
+      "certainty": "legend",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "15년 앞서 바사리가 거의 같은 이야기를 냈기 때문에 사실 여부가 의심된다",
+      "scope": {
+       "who": "이 일화",
+       "limit": "의문이 있다 — 거짓으로 단정하지 않음"
+      },
+      "certainty": "fact",
+      "causal": "문서: 15년 앞서 출판된 다른 이야기와 비슷해 사실성이 의심됨",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "바사리의 이야기 속 주인공은 피렌체 대성당의 큰 돔을 설계한 건축가 브루넬레스키다",
+      "scope": {
+       "who": "바사리의 이야기",
+       "limit": "바사리가 전한 바"
+      },
+      "certainty": "legend",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Egg_of_Columbus&action=raw",
+      "quote": "that after the deed is done, everybody knows how to do it;"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Egg_of_Columbus&action=raw",
+      "quote": "The factual accuracy of this story is called into question by its similarity to another tale published fifteen years earlier"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Egg_of_Columbus&action=raw",
+      "quote": "According to Vasari, the young Italian architect [[Filippo Brunelleschi]] had designed an unusually large and heavy dome"
+     }
+    ],
+    "forbidden": {
+     "words": [],
+     "paraphrase": [
+      "탁자에 톡 쳐 세운 동작 되풀이"
+     ],
+     "claims": [
+      "실제로 있었던 일이다",
+      "지어낸 이야기임이 밝혀졌다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 13648,
+    "status": "written",
+    "explain": "누구라도 신대륙을 발견했을 거라는 말에 콜럼버스가 달걀로 응수했다고 전해집니다. 그런데 이 일화를 담은 책보다 15년 앞서 건축가 브루넬레스키가 주인공인 비슷한 이야기가 출판돼, 실제로 콜럼버스가 한 일인지는 의문입니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "누구라도 신대륙을 발견했을 거라는 말에 콜럼버스가 달걀로 응수했다고 전해집니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "그런데 이 일화를 담은 책보다 15년 앞서 건축가 브루넬레스키가 주인공인 비슷한 이야기가 출판돼, 실제로 콜럼버스가 한 일인지는 의문입니다.",
+       "f": [
+        "F1",
+        "F2",
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 3302,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 3302,
+    "hash": "d0848481fcd9d0c9",
+    "grade": 2,
+    "path": "인문·사회 > 세계 지리·국가·수도 > 국경·영토",
+    "original": {
+     "question": "1947년 영국령 인도 분할 뒤 인도와 파키스탄의 영유권 분쟁 지역이 된 곳은 어디일까요?",
+     "answer": "카슈미르",
+     "also": [
+      "카시미르",
+      "캐시미르"
+     ],
+     "hint": "카라코람산맥의 K2와 스리나가르 근처 달호가 있는 지역입니다.",
+     "explain": "카슈미르에서는 1947년 번왕이 인도 편입을 결정하자 파키스탄이 반발해 전쟁이 벌어졌습니다. 악사이친은 중국이 실효 지배하고 있습니다."
+    },
+    "answerScope": {
+     "kind": "분쟁 지역 이름",
+     "mustDistinguish": [
+      "펀자브 — 분할됐지만 이 분쟁의 핵심 지역 이름이 아님",
+      "악사이친 — 이 지역의 일부"
+     ],
+     "finalAnswers": [
+      "카슈미르",
+      "카시미르",
+      "캐시미르",
+      "카슈미르지역"
+     ]
+    },
+    "purpose": "이 답을 알면 인도·파키스탄 분쟁 뉴스를 이해할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "explain"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "1947년 분할 뒤 인도·파키스탄 영유권 분쟁 지역"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "지금 글: 카라코람산맥의 K2와 스리나가르 근처 달호가 있는 지역입니다."
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "되돌림-문장",
+      "text": "파키스탄 쪽 부족 민병대가 국경을 넘어왔습니다. 번왕 하리 싱이 … 10월 26일 편입이 결정된 뒤",
+      "why": "어느 땅의 국경을 넘었는지, 번왕이 어디의 번왕인지, 어느 나라로의 편입인지가 없어 앞뒤가 이어지지 않는다",
+      "direction": "지난 새 글: \"1947년 10월 22일 파키스탄 쪽 부족 민병대가 국경을 넘어왔습니다. 번왕 하리 싱이 군사 지원을 요청하자 인도는 편입 문서에 서명하라는 조건을 내걸었습니다. 10월 26일 편입이 결정된 뒤 인도군이 항공기로 스리나가르에 투입됐습니다.\" — 검수 지적을 고쳐 다시(재료: F2 F3 F4)",
+      "uses": [
+       "F2",
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 지역은 세 나라의 영토 분쟁 속에 파키스탄·인도·중국이 나눠 통제한다",
+      "scope": {
+       "who": "이 지역",
+       "limit": "실효 통제 — 영유권 인정이 아님"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "1947년 10월 22일 파키스탄 쪽 국경 지대 부족 민병대가 국경을 넘어 들어왔다",
+      "scope": {
+       "who": "부족 민병대",
+       "limit": "1947년 10월"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "번왕 하리 싱이 인도에 군사 지원을 요청했고, 인도는 편입 문서 서명을 조건으로 걸었다",
+      "scope": {
+       "who": "번왕 하리 싱",
+       "limit": "1947년"
+      },
+      "certainty": "fact",
+      "causal": "문서: 침입과 반란 뒤에 요청",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "10월 26일 편입 뒤 인도군이 스리나가르로 공수됐다",
+      "scope": {
+       "who": "인도군",
+       "limit": "1947년 10월 26일 이후"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Kashmir&action=raw",
+      "quote": "The region is divided among three countries in a [[Kashmir conflict|territorial dispute]]: Pakistan controls the northwest portion (Northern Areas and Azad Jammu Kashmir), India controls the central and southern portion (Jammu and Kashmir) and Ladakh, and the People's Republic of [[China]] controls"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=India%E2%80%93Pakistan_war_of_1947%E2%80%931948&action=raw",
+      "quote": "On 22 October 1947, Pakistan's [[Federally Administered Tribal Areas|Frontier tribal militias]] crossed the border of the state."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=India%E2%80%93Pakistan_war_of_1947%E2%80%931948&action=raw",
+      "quote": "Maharaja Hari Singh made a plea to India for assistance, and help was offered, but it was subject to his signing of an [[Instrument of Accession]] to India."
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=India%E2%80%93Pakistan_war_of_1947%E2%80%931948&action=raw",
+      "quote": "on 26 October 1947, Indian troops were airlifted to [[Srinagar]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "카슈미르",
+      "카시미르",
+      "캐시미르",
+      "캐시미어",
+      "Kashmir",
+      "잠무"
+     ],
+     "paraphrase": [
+      "이 지명에서 이름이 온 고급 산양 털 옷감",
+      "그 옷감으로 만든 니트·숄"
+     ],
+     "claims": [
+      "편입 결정 때문에 파키스탄이 처음 쳐들어왔다",
+      "중국이 전체의 특정 비율을 차지"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 3302,
+    "status": "written",
+    "explain": "1947년 10월 22일 파키스탄 쪽 부족 민병대가 국경을 넘어 카슈미르로 들어왔습니다. 카슈미르의 번왕 하리 싱이 인도에 군사 지원을 요청하자, 인도는 카슈미르를 인도에 편입하는 문서에 서명하라는 조건을 내걸었습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "1947년 10월 22일 파키스탄 쪽 부족 민병대가 국경을 넘어 카슈미르로 들어왔습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "카슈미르의 번왕 하리 싱이 인도에 군사 지원을 요청하자, 인도는 카슈미르를 인도에 편입하는 문서에 서명하라는 조건을 내걸었습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ]
+  },
+  {
+   "id": 12557,
+   "newIs": {
+    "question": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12557,
+    "hash": "618b7637eb6fb151",
+    "grade": 3,
+    "path": "인문·사회 > 심리학 상식 > 발달·성격 이론",
+    "original": {
+     "question": "미국의 심리학자 바움린드가 1960년대에 권위 있는 유형, 권위주의적 유형, 허용적 유형의 세 갈래로 나눈 것은 무엇일까요?",
+     "answer": "양육 방식",
+     "also": [
+      "양육 태도",
+      "양육 유형",
+      "양육 스타일",
+      "부모 양육 방식"
+     ],
+     "hint": "아이와 관계를 맺을 때 평소에 어떻게 말하고 행동하는지 살핍니다.",
+     "explain": "양육 방식의 분류에서 바움린드가 제시한 세 유형은 널리 쓰이는 틀이 됐습니다. 이후에는 무관심하거나 방임하는 경우를 네 번째 유형으로 더해 쓰기도 했습니다."
+    },
+    "answerScope": {
+     "kind": "부모가 아이를 기르는 방식의 갈래",
+     "mustDistinguish": [
+      "애착 유형 — 아이가 양육자에게 보이는 관계 유형(에인스워스)",
+      "리더십 유형 — 권위·민주 갈래지만 지도자에 대한 것"
+     ],
+     "finalAnswers": [
+      "양육 방식",
+      "양육 태도",
+      "양육 유형",
+      "양육 스타일",
+      "부모 양육 방식",
+      "부모 양육 유형"
+     ]
+    },
+    "purpose": "아이를 어떻게 대하는 부모인지 말할 때 세 가지 틀로 설명할 수 있다",
+    "rewrite": [
+     "question"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "hint",
+      "keepsWhat": "아이와 관계를 맺을 때 평소 말하고 행동하는 모습을 살핀다는 것"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "세 유형이 널리 쓰이는 틀이 됐고 방임형이 네 번째로 더해졌다는 것"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "되돌림-답샘",
+      "text": "부모가 자녀를 키우는 모습 · 유형으로 구분",
+      "why": "키우는 모습은 정답(양육 방식)을 그대로 옮긴 말에 가깝고 금한 풀이(키우는 방식·유형)와 같은 꼴이다",
+      "direction": "지난 새 글: \"부모가 자녀를 키우는 모습을 보고 ‘권위 있는 유형’, ‘권위주의적 유형’, ‘허용적 유형’으로 구분하는 심리학 개념은 무엇일까요?\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "question",
+      "code": "되돌림-문장",
+      "text": "구분하는 심리학 개념은 무엇일까요",
+      "why": "정답은 나뉘는 대상인데 나누는 개념을 묻는 꼴이라 물음과 답이 어긋난다. 부모가 자녀를 대할 때의 행동·태도를 세 유형으로 나눈 것을 묻는 꼴이 맞다",
+      "direction": "지난 새 글: \"부모가 자녀를 키우는 모습을 보고 ‘권위 있는 유형’, ‘권위주의적 유형’, ‘허용적 유형’으로 구분하는 심리학 개념은 무엇일까요?\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "부모가 자녀와 지내며 키울 때 보이는 행동·태도·접근의 패턴을 가리키는 개념이다",
+      "scope": {
+       "who": "부모와 자녀",
+       "limit": "심리학 개념"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "core",
+      "text": "1960년대에 다이애나 바움린드가 권위 있는 · 권위주의적 · 허용적의 세 유형을 만들었다",
+      "scope": {
+       "who": "다이애나 바움린드",
+       "limit": "1960년대 · 처음의 세 유형"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Parenting_styles&action=raw",
+      "quote": "is a pattern of behaviors, attitudes, and approaches that a [[parent]] uses when interacting with and raising their child."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Parenting_styles&action=raw",
+      "quote": "created a typology of three parenting styles, which she labeled as authoritative, authoritarian and permissive"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "양육",
+      "훈육",
+      "육아",
+      "교육 방식"
+     ],
+     "paraphrase": [
+      "기르는 방식",
+      "키우는 방식",
+      "기르는 태도",
+      "키우는 유형"
+     ],
+     "claims": [
+      "네 번째 유형까지 바움린드가 만들었다는 주장"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12557,
+    "status": "written",
+    "question": "심리학에서 부모가 자녀를 대하는 태도에 따라 ‘권위 있는 유형’, ‘권위주의적 유형’, ‘허용적 유형’으로 나뉘는 것은 무엇일까요?",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "심리학에서 부모가 자녀를 대하는 태도에 따라 ‘권위 있는 유형’, ‘권위주의적 유형’, ‘허용적 유형’으로 나뉘는 것은 무엇일까요?",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 7391,
+   "newIs": {
+    "hint": "Y",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 7391,
+    "hash": "cb88f4b1fb8ef751",
+    "grade": 3,
+    "path": "인문·사회 > 종교·경전 상식 > 기독교·성경",
+    "original": {
+     "question": "여러 종교와 철학에서 나타나는 도덕 원칙으로, ‘남에게 대접받고자 하는 대로 남을 대접하라’는 말로 표현되는 것은 무엇일까요?",
+     "answer": "황금률",
+     "also": [
+      "골든 룰"
+     ],
+     "hint": "예수의 산상수훈에 나오며, 유교의 ‘기소불욕 물시어인’도 같은 취지로 꼽힙니다.",
+     "explain": "이 원칙을 부르는 말의 알려진 가장 이른 쓰임은 1604년 찰스 기번과 토머스 잭슨의 글입니다. 17세기 초 영국의 성공회 신학자와 설교자들이 널리 쓰기 시작했습니다."
+    },
+    "answerScope": {
+     "kind": "윤리 원칙의 이름",
+     "mustDistinguish": [
+      "정언 명령 — 칸트의 보편 법칙 형식",
+      "은률 — 하지 말라는 부정형 쪽 이름"
+     ],
+     "finalAnswers": [
+      "황금률",
+      "골든 룰",
+      "황금율"
+     ]
+    },
+    "purpose": "여러 종교·철학의 \"대접받고 싶은 대로 대접하라\"를 한 이름으로 부르며 비교할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "hint",
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "여러 종교와 철학에 나타나며 남에게 대접받고자 하는 대로 남을 대접하라는 말로 표현되는 도덕 원칙"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "‘내가 당하기 싫은 일은 남에게도 하지 말라’는 식으로 표현한 원칙은 ‘은의 규칙’이라고도 합니다",
+      "why": "질문의 원칙을 하지 말라는 꼴로 뒤집은 것이라는 이음이 없어, 다른 원칙 이야기인지 정답의 다른 이름인지 알 수 없다",
+      "direction": "지난 새 글: \"‘내가 당하기 싫은 일은 남에게도 하지 말라’는 식으로 표현한 원칙은 ‘은의 규칙’이라고도 합니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "되돌림-재료밖",
+      "text": "그리스와 로마의 종교에서도",
+      "why": "F3 은 대부분의 종교와 신조라고 했는데 그리스·로마 쪽까지 종교로 좁혀 말했고, 대부분이라는 범위도 빠졌다",
+      "direction": "지난 새 글: \"중국과 인도, 그리스와 로마의 종교에서도 이 원칙을 여러 형태로 찾아볼 수 있습니다. 영어판 위키백과에 따르면 ‘Golden Rule’이라는 말은 17세기 초 영국 성공회 신학자와 설교자들 사이에서 널리 쓰이기 시작했습니다.\" — 검수 지적을 고쳐 다시(재료: F3)",
+      "uses": [
+       "F3"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "되돌림-말투",
+      "text": "영어판 위키백과에 따르면",
+      "why": "해설에 출처 이름을 붙이는 말투는 읽는 이에게 주는 것이 없다",
+      "direction": "지난 새 글: \"중국과 인도, 그리스와 로마의 종교에서도 이 원칙을 여러 형태로 찾아볼 수 있습니다. 영어판 위키백과에 따르면 ‘Golden Rule’이라는 말은 17세기 초 영국 성공회 신학자와 설교자들 사이에서 널리 쓰이기 시작했습니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+      "uses": [
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "\"하지 말라\"는 부정형 표현은 영어로 Silver Rule(은의 규칙)이라 부르기도 한다",
+      "scope": {
+       "who": "부정형 원칙",
+       "limit": "때때로 그렇게 부름"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "영어 표현 \"Golden Rule\"은 17세기 초 영국의 성공회 신학자와 설교자들 사이에서 널리 쓰이기 시작했다",
+      "scope": {
+       "who": "영어 표현",
+       "limit": "영국 · 17세기 초"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "이 원칙의 여러 표현은 중국 · 인도 · 근동 · 그리스·로마 등 대부분의 종교와 신조에서 발견된다",
+      "scope": {
+       "who": "여러 문화의 종교·신조",
+       "limit": "대부분(전부는 아님)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Golden_Rule&action=raw",
+      "quote": "The negative form, sometimes called the '''Silver Rule''', asks one only to refrain from harming others, not to actively do good for them."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Golden_Rule&action=raw",
+      "quote": "began to be used widely in the early 17th century in Britain by [[Anglicanism|Anglican]] theologians and preachers"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Golden_Rule&action=raw",
+      "quote": "Various expressions of this rule can be found in the tenets of most religions and creeds through the ages"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "황금",
+      "골든",
+      "Golden"
+     ],
+     "paraphrase": [
+      "금처럼 귀한",
+      "가장 귀한 금속"
+     ],
+     "claims": [
+      "1604년 기번·잭슨이 최초라고 확정하는 주장(한 곳에서만 확인)"
+     ]
+    },
+    "short": [
+     "hint: 금속 견줌 말고는 이름으로 이어지는 길을 못 찾았다. 견줌이 답을 너무 쉽게 만들면 원문 유지"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 7391,
+    "status": "written",
+    "hint": "이 원칙을 ‘하지 말라’는 식으로 뒤집어 표현한 것을 영어로 ‘Silver Rule’, 곧 ‘은의 규칙’이라고도 합니다.",
+    "explain": "황금률은 중국과 인도, 근동, 그리스와 로마 등 여러 문화권에 걸쳐 대부분의 종교와 신조에서 다양한 형태로 나타납니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "이 원칙을 ‘하지 말라’는 식으로 뒤집어 표현한 것을 영어로 ‘Silver Rule’, 곧 ‘은의 규칙’이라고도 합니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "황금률은 중국과 인도, 근동, 그리스와 로마 등 여러 문화권에 걸쳐 대부분의 종교와 신조에서 다양한 형태로 나타납니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint",
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 2509,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2509,
+    "hash": "00f7b4d2230adb10",
+    "grade": 3,
+    "path": "인문·사회 > 심리학 상식 > 발달·성격 이론",
+    "original": {
+     "question": "불안을 일으키는 생각이나 감정에서 자신을 지키는 무의식적 심리 과정으로, 합리화·투사·승화 등이 속하는 것은 무엇일까요?",
+     "answer": "방어기제",
+     "also": [],
+     "hint": "위협적인 현실을 받아들이지 않는 ‘부정’과 어린 시절의 행동으로 돌아가는 ‘퇴행’도 여기에 속합니다.",
+     "explain": "합리화는 이솝 우화 '여우와 신 포도'에서 따와 '신 포도 반응'이라고도 합니다."
+    },
+    "answerScope": {
+     "kind": "심리 과정의 총칭",
+     "mustDistinguish": [
+      "대처(coping) — 의식적으로 스트레스에 맞서는 방법",
+      "억압 — 총칭이 아니라 그 안의 한 갈래"
+     ],
+     "finalAnswers": [
+      "방어기제",
+      "방어 기전",
+      "자아 방어 기제",
+      "심리적 방어 기제",
+      "방위 기제"
+     ]
+    },
+    "purpose": "사람이 불편한 마음을 저도 모르게 비틀어 넘기는 행동을 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "불안을 일으키는 생각·감정에서 자신을 지키는 무의식 과정이며 합리화·투사·승화가 속한다는 것"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "새 글(검수 통과)로 잠금: 위협적인 현실을 받아들이지 않는 ‘부정’과 어린 시절의 행동으로 돌아가는 ‘퇴행’도 여기에 속합니다."
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "되돌림-문장",
+      "text": "이런 반응은 저절로 일어납니다 · 이런 반응이 계속돼",
+      "why": "해설 안에 이런이 가리킬 앞말이 없다",
+      "direction": "지난 새 글: \"정신분석 이론에 따르면 내적 갈등이나 외부의 스트레스에 대한 이런 반응은 저절로 일어납니다. 이런 반응이 계속돼 일상에 적응하기 어렵고 몸이나 마음까지 상하면 병적인 상태로 이어질 수도 있습니다.\" — 검수 지적을 고쳐 다시(재료: F3 F4)",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "되돌림-원래흠",
+      "text": "이런 반응은 저절로 일어납니다",
+      "why": "이 과정이 무엇을 하는지(불안한 생각과 감정에서 자기를 보호)가 빠지고 질문의 무의식만 되풀이한다",
+      "direction": "지난 새 글: \"정신분석 이론에 따르면 내적 갈등이나 외부의 스트레스에 대한 이런 반응은 저절로 일어납니다. 이런 반응이 계속돼 일상에 적응하기 어렵고 몸이나 마음까지 상하면 병적인 상태로 이어질 수도 있습니다.\" — 검수 지적을 고쳐 다시(재료: F3)",
+      "uses": [
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "위협적인 현실을 받아들이기를 거부하는 것(부정)도 여기에 속한다",
+      "scope": {
+       "who": "불안을 겪는 사람",
+       "limit": "갈래 가운데 하나"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "불안이 예상될 때 이미 지나온 성장 단계의 행동으로 돌아가는 것(퇴행)도 여기에 속한다",
+      "scope": {
+       "who": "불안을 겪는 사람",
+       "limit": "갈래 가운데 하나"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "이 과정은 내적 갈등과 바깥 스트레스에서 오는 불안한 생각과 감정으로부터 자기를 보호하며 자동으로 일어난다",
+      "scope": {
+       "who": "사람의 마음",
+       "limit": "정신분석 이론"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "계속 써서 적응을 해치고 몸이나 마음의 건강에 나쁜 영향을 주면 병적인 것이 될 수 있다",
+      "scope": {
+       "who": "지속해서 쓰는 사람",
+       "limit": "\"될 수 있다\" — 늘 그런 것은 아님"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%A9%EC%96%B4_%EA%B8%B0%EC%A0%9C&action=raw",
+      "quote": "사람들은 불안을 일으키는 현실을 실제로 받아들이기를 거부한다."
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%A9%EC%96%B4_%EA%B8%B0%EC%A0%9C&action=raw",
+      "quote": "불안이 예상될 때는 무의식적으로 이미 지나온 과거의 단계로 다시 돌아감으로써 예상되는 불안에서 벗어나려는 방어수단이다."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Defence_mechanism&action=raw",
+      "quote": "protect the self from anxiety-producing thoughts and feelings related to internal conflicts and external stressors."
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Defence_mechanism&action=raw",
+      "quote": "A defence mechanism can become [[Pathology|pathological]] when its persistent use leads to maladaptive behaviour"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "방어",
+      "방위",
+      "기제",
+      "기전"
+     ],
+     "paraphrase": [
+      "마음의 방패",
+      "자기를 지키는 장치",
+      "마음을 지키는 수단"
+     ],
+     "claims": [
+      "건강한 사람은 쓰지 않는다는 주장"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2509,
+    "status": "written",
+    "explain": "정신분석 이론에 따르면 방어기제는 내적 갈등이나 외부 스트레스에서 오는 불안한 생각과 감정으로부터 자신을 보호하는 자동적인 반응입니다. 이 이론에서는 방어기제를 계속 써서 적응이 어렵고 몸이나 마음까지 상하면 병적일 수 있다고 봅니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "정신분석 이론에 따르면 방어기제는 내적 갈등이나 외부 스트레스에서 오는 불안한 생각과 감정으로부터 자신을 보호하는 자동적인 반응입니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "이 이론에서는 방어기제를 계속 써서 적응이 어렵고 몸이나 마음까지 상하면 병적일 수 있다고 봅니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 8759,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 8759,
+    "hash": "2539635ad4ac4dc6",
+    "grade": 3,
+    "path": "인문·사회 > 심리학 상식 > 심리 현상·효과",
+    "original": {
+     "question": "직접 조립한 물건을 완제품만큼 또는 그보다 더 값지게 여기는 현상은 무엇일까요?",
+     "answer": "이케아 효과",
+     "also": [],
+     "hint": "손님이 직접 조립하는 가구를 많이 파는 스웨덴 회사에서 이름을 따왔습니다.",
+     "explain": "연구자들은 가구를 손수 조립하는 수고에 주목했습니다. 조립하면서 결과물에 애정이 생겨 완성된 가구를 한층 값지게 보게 된다는 설명입니다."
+    },
+    "answerScope": {
+     "kind": "심리·행동경제 현상 이름",
+     "mustDistinguish": [
+      "보유 효과 — 가진 것만으로 값을 높게 매김(손수 만들지 않아도)",
+      "노력 정당화 — 힘들게 얻은 것을 좋게 여기는 일반 원리"
+     ],
+     "finalAnswers": [
+      "이케아 효과",
+      "IKEA 효과"
+     ]
+    },
+    "purpose": "직접 만든 물건에 왜 값을 더 매기게 되는지 연구 사례로 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "직접 조립한 물건을 완제품만큼 또는 그보다 값지게 여기는 현상"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "새 글(검수 통과)로 잠금: 손님이 직접 조립하는 가구를 많이 파는 스웨덴 회사에서 이름을 따왔습니다."
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "되돌림-문장",
+      "text": "직접 종이를 접은 참가자들은",
+      "why": "다른 실험이라는 이음말이 없어 앞 문장의 가구 실험 참가자가 종이도 접은 것처럼 읽힌다",
+      "direction": "지난 새 글: \"2011년 연구의 한 실험에서 가구를 직접 조립한 사람들은 완성된 가구를 받은 사람들보다 63% 더 내겠다고 했습니다. 직접 종이를 접은 참가자들은 남들도 자기 작품에 높은 값을 낼 거라고 예상했습니다.\" — 검수 지적을 고쳐 다시(재료: F3 F4)",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이름은 조립이 필요한 가구를 많이 파는 스웨덴의 제조·유통 회사에서 따왔다",
+      "scope": {
+       "who": "이 현상의 이름",
+       "limit": "이름의 유래"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "마이클 노턴 · 대니얼 모촌 · 댄 애리얼리가 2011년 연구 결과를 발표하며 이 현상에 이름을 붙였다",
+      "scope": {
+       "who": "세 연구자",
+       "limit": "2011년"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "실험에서 종이접기를 직접 한 사람들은 남도 자기 작품에 높은 값을 낼 것이라고 답했다",
+      "scope": {
+       "who": "실험 참가자",
+       "limit": "한 연구의 종이접기 실험"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "한 실험에서 가구를 직접 조립한 사람은 조립된 가구를 받은 사람보다 63% 더 내겠다고 했다",
+      "scope": {
+       "who": "실험 참가자",
+       "limit": "2011년 연구의 한 실험"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=IKEA_effect&action=raw",
+      "quote": "The name refers to [[Sweden|Swedish]] manufacturer and furniture retailer [[IKEA]], which sells many [[Ready-to-assemble furniture|items of furniture that require assembly]]."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=IKEA_effect&action=raw",
+      "quote": "The IKEA effect was identified and named by [[Michael I. Norton]] of [[Harvard Business School]], Daniel Mochon of [[Yale]], and [[Dan Ariely]] of [[Duke University|Duke]], who published the results of three studies in 2011."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=IKEA_effect&action=raw",
+      "quote": "When asked how much somebody else would pay for their origami, the builders also gave a high price to their work"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=IKEA_effect&action=raw",
+      "quote": "the subjects who built the furniture were willing to pay 63% more than the ones who were given pre-built furniture."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "이케아",
+      "IKEA"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "완성에 실패해도 값이 올라간다는 주장",
+      "모든 물건에서 63% 오른다는 주장"
+     ]
+    },
+    "short": [
+     "hint: 이름이 회사 이름에서 왔기에 다른 길은 회사 설명뿐 — 너무 쉬우면 추천을 약하게(북유럽 회사 정도)"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 8759,
+    "status": "written",
+    "explain": "2011년 연구의 한 실험에서 가구를 직접 조립한 사람들은 조립된 가구를 받은 사람들보다 63% 더 내겠다고 했습니다. 또 다른 실험에서 직접 종이를 접은 사람들은 남들도 자기 작품에 높은 값을 낼 거라고 답했습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "2011년 연구의 한 실험에서 가구를 직접 조립한 사람들은 조립된 가구를 받은 사람들보다 63% 더 내겠다고 했습니다.",
+       "f": [
+        "F4"
+       ]
+      },
+      {
+       "s": "또 다른 실험에서 직접 종이를 접은 사람들은 남들도 자기 작품에 높은 값을 낼 거라고 답했습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 7066,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 7066,
+    "hash": "cb45550dd17511f6",
+    "grade": 2,
+    "path": "인문·사회 > 심리학 상식 > 심리학자·유명 실험",
+    "original": {
+     "question": "전문가가 되려면 일정한 양의 연습이 쌓여야 한다며, 글래드웰이 『아웃라이어』에서 널리 알린 주장은 무엇일까요?",
+     "answer": "1만 시간의 법칙",
+     "also": [
+      "만 시간의 법칙",
+      "10000시간의 법칙",
+      "1만 시간 법칙"
+     ],
+     "hint": "빌 게이츠가 어린 시절부터 컴퓨터를 다룬 사례를 들었습니다.",
+     "explain": "글래드웰은 비틀스가 1960~1964년 함부르크에서 1,200번 넘게 공연한 사례도 들었습니다. 바탕이 된 원 연구의 저자들은 그의 연구 활용에 이의를 제기했습니다."
+    },
+    "answerScope": {
+     "kind": "숙련에 필요한 연습량에 관한 주장 이름",
+     "mustDistinguish": [
+      "10년 법칙 — 10년 수련을 말하는 별도의 표현",
+      "의도적 연습 — 에릭슨의 개념, 시간 수가 아니라 연습의 질"
+     ],
+     "finalAnswers": [
+      "1만 시간의 법칙",
+      "만 시간의 법칙",
+      "10000시간의 법칙",
+      "1만 시간 법칙"
+     ]
+    },
+    "purpose": "\"오래 연습하면 된다\"는 말의 출처와 한계를 말할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "explain"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "전문가가 되려면 일정한 양의 연습이 쌓여야 한다며 글래드웰이 『아웃라이어』에서 알린 주장"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "지금 글: 빌 게이츠가 어린 시절부터 컴퓨터를 다룬 사례를 들었습니다."
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "되돌림-문장",
+      "text": "글래드웰은 비틀스가 함부르크에서 긴 공연을 거듭했고 … 추산했습니다",
+      "why": "비틀스를 왜 말하는지(이 주장의 사례로 들었다)가 빠졌다. 그래서 뒤의 원래 연구도 무엇의 바탕인지 흐리다",
+      "direction": "지난 새 글: \"글래드웰은 비틀스가 함부르크에서 긴 공연을 거듭했고, 1964년 처음 크게 성공할 때까지 총 1,200회쯤 공연했다고 추산했습니다. 원래 연구를 한 심리학자 에릭슨은 이 법칙이 여러 면에서 틀렸다고 지적했습니다.\" — 검수 지적을 고쳐 다시(재료: F2 F3)",
+      "uses": [
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "글래드웰은 일주일에 20시간씩 10년 하면 그 기준에 닿는다고 설명했다",
+      "scope": {
+       "who": "글래드웰의 주장",
+       "limit": "그의 책 속 설명"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "글래드웰은 비틀스가 함부르크에서 긴 공연을 거듭했고 1964년 첫 큰 성공 때까지 모두 1,200번쯤 공연했다고 어림했다",
+      "scope": {
+       "who": "비틀스",
+       "limit": "1964년 첫 성공까지의 전체 공연 · 글래드웰의 어림"
+      },
+      "certainty": "estimate",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "원 연구를 한 심리학자 에릭슨은 이 \"법칙\"이 여러 면에서 틀렸다고 썼다",
+      "scope": {
+       "who": "안데르스 에릭슨",
+       "limit": "그의 반론"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Outliers_(book)&action=raw",
+      "quote": "a matter of practicing a specific task that can be accomplished with 20 hours of work a week for 10 years."
+     },
+     {
+      "id": "S2",
+      "url": "https://www.thedailybeast.com/the-beatles-succeeded-through-talent-ambition-and-a-lot-of-arrogance",
+      "quote": "By the time they had their first burst of success in 1964, in fact, they had performed live an estimated twelve hundred times."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=K._Anders_Ericsson&action=raw",
+      "quote": "Ericsson later wrote that 'this rule...is wrong in several ways'."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "1만",
+      "만 시간",
+      "10000",
+      "10,000"
+     ],
+     "paraphrase": [
+      "일만 시간"
+     ],
+     "claims": [
+      "함부르크에서만 1,200번 공연했다는 주장",
+      "연습 시간만 채우면 누구나 전문가가 된다는 주장"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 7066,
+    "status": "written",
+    "explain": "글래드웰은 1만 시간의 법칙을 설명하며 비틀스를 예로 들었습니다. 그는 비틀스가 1964년 처음 크게 성공할 때까지 총 1,200번쯤 공연했다고 추산했습니다. 이 법칙의 근거가 된 연구를 진행한 심리학자 에릭슨은 글래드웰의 주장이 여러 면에서 틀렸다고 썼습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "글래드웰은 1만 시간의 법칙을 설명하며 비틀스를 예로 들었습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "그는 비틀스가 1964년 처음 크게 성공할 때까지 총 1,200번쯤 공연했다고 추산했습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "이 법칙의 근거가 된 연구를 진행한 심리학자 에릭슨은 글래드웰의 주장이 여러 면에서 틀렸다고 썼습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ]
+  },
+  {
+   "id": 2114,
+   "newIs": {
+    "question": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2114,
+    "hash": "c54c070216833cb0",
+    "grade": 3,
+    "path": "자연과학 > 생물학 > 생태계",
+    "original": {
+     "question": "죽은 생물을 분해해 그 안의 양분을 주변 환경으로 돌려보내는 생물의 역할을 무엇이라고 할까요?",
+     "answer": "분해자",
+     "also": [],
+     "hint": "곰팡이와 세균뿐 아니라 지렁이·쥐며느리·해삼 같은 무척추동물도 포함합니다.",
+     "explain": "식물은 양분을 찾아 움직일 수 없으므로, 죽은 물질에서 양분을 풀어내는 이 생물들에게 의존합니다."
+    },
+    "answerScope": {
+     "kind": "생태계 속 역할 이름",
+     "mustDistinguish": [
+      "생산자 — 양분을 스스로 만드는 식물",
+      "소비자 — 다른 생물을 먹는 동물"
+     ],
+     "finalAnswers": [
+      "분해자",
+      "환원자"
+     ]
+    },
+    "purpose": "생태계에서 죽은 것이 다시 양분이 되는 순환을 설명할 수 있다",
+    "rewrite": [
+     "question"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "hint",
+      "keepsWhat": "곰팡이·세균뿐 아니라 지렁이·쥐며느리·해삼 같은 무척추동물도 포함"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "움직이지 못하는 식물이 이들이 풀어낸 양분에 의존"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "되돌림-문장",
+      "text": "양분을 주변 환경으로 돌려보내는 생물은 무엇일까요",
+      "why": "역할의 이름을 물어야 하는데 생물을 물어 곰팡이·세균도 답이 된다. 이런 역할을 하는 생물을 무엇이라고 부르는지 물어야 한다",
+      "direction": "지난 새 글: \"생태계에서 죽은 동식물을 잘게 부수어 그 안의 양분을 주변 환경으로 돌려보내는 생물은 무엇일까요?\" — 검수 지적을 고쳐 다시(재료: F1)",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "이 역할의 생물은 죽은 생물을 부수어 죽은 것 속 양분을 주변 환경으로 내보낸다",
+      "scope": {
+       "who": "생태계의 생물",
+       "limit": "살아 있는 생물만"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "스스로 유기물을 만드는 식물이나 그것을 먹는 동물도 결국 죽어 이 역할의 생물에게 처리된다",
+      "scope": {
+       "who": "식물과 동물",
+       "limit": "생태계 일반"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Decomposer&action=raw",
+      "quote": "break down dead organisms and release the nutrients from the dead matter into the environment around them"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B6%84%ED%95%B4%EC%9E%90&action=raw",
+      "quote": "[[유기물]]을 스스로 합성하는 [[녹색식물]]이나 이 식물을 먹어 영양분을 얻는 [[동물]]도 어느 정도의 시간이 흐르면 마침내는 죽게 된다."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "분해",
+      "환원"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "날씨·햇빛 같은 비생물 작용까지 이 역할이라는 주장"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2114,
+    "status": "written",
+    "question": "생태계에는 죽은 동식물을 잘게 부수어 그 안의 양분을 주변 환경으로 돌려보내는 생물이 있습니다. 이런 역할을 하는 생물을 통틀어 이르는 말은 무엇일까요?",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "생태계에는 죽은 동식물을 잘게 부수어 그 안의 양분을 주변 환경으로 돌려보내는 생물이 있습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      },
+      {
+       "s": "이런 역할을 하는 생물을 통틀어 이르는 말은 무엇일까요?",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 5995,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5995,
+    "hash": "9833e8f040fef80e",
+    "grade": 1,
+    "path": "기술·의학 > 의학·건강 상식 > 증상·진단",
+    "original": {
+     "question": "의사가 가슴에 대고 심장과 폐의 소리를 듣는, 귀에 꽂는 관이 달린 도구는 무엇일까요?",
+     "answer": "청진기",
+     "also": [],
+     "hint": "초기에는 양쪽 귀에 꽂는 관 대신 한쪽 귀를 대고 듣는 도구였습니다.",
+     "explain": "프랑스 의사 르네 라에네크는 한 환자의 가슴에 직접 귀를 대기가 곤란해 종이를 둘둘 말아 그 관을 통해 심장 소리를 들었습니다. 심장이 뛰는 소리가 오히려 더 또렷하게 들려, 종이 관을 본뜬 나무 관을 만들어 초기 청진기로 썼습니다."
+    },
+    "answerScope": {
+     "kind": "의료 도구 이름",
+     "mustDistinguish": [
+      "보청기 — 듣는 사람의 귀를 돕는 기기",
+      "혈압계 — 압력을 재는 기기로, 소리를 듣는 도구와 함께 쓴다"
+     ],
+     "finalAnswers": [
+      "청진기"
+     ]
+    },
+    "purpose": "진료실에서 의사가 무엇을 듣는지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "가슴에 대고 심장·폐 소리를 듣는 귀에 꽂는 관 달린 도구"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "라에네크가 종이를 말아 만든 첫 형태의 이야기"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "그림 속 의사가 흔히 목에 걸고 있는 도구입니다.",
+      "why": "게임에는 그림이 없어 ‘그림 속 의사’가 어느 그림의 누구인지 가리키는 앞말이 없다. 재료는 의료인이 흔히 이 도구를 목에 건 모습으로 그려진다는 것이므로 그렇게 풀어야 한다",
+      "direction": "지난 새 글: \"그림 속 의사가 흔히 목에 걸고 있는 도구입니다. 수동으로 혈압을 잴 때는 이걸 팔에 대고 압박대의 공기를 뺍니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "의료인은 이 도구를 목에 건 모습으로 자주 그려지며, 의료 직종의 상징이다",
+      "scope": {
+       "who": "의료인",
+       "limit": "흔한 묘사 · 모든 의료인이 그런 것은 아님"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "손으로 재는 혈압 측정에서는 이 도구로 팔의 동맥 소리를 들으며 압박대의 공기를 뺀다",
+      "scope": {
+       "who": "수동 혈압 측정",
+       "limit": "자동 혈압계에는 해당 없음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Stethoscope&action=raw",
+      "quote": "Stethoscopes are a symbol of healthcare professionals."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sphygmomanometer&action=raw",
+      "quote": "With a manual instrument, listening with a [[stethoscope]] to the [[brachial artery]], the examiner slowly releases the pressure in the cuff"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "청진"
+     ],
+     "paraphrase": [
+      "몸속 소리를 듣는 기구"
+     ],
+     "claims": []
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5995,
+    "status": "written",
+    "hint": "의료인은 흔히 이 도구를 목에 건 모습으로 그려집니다. 수동으로 혈압을 잴 때는 이 도구로 팔의 동맥 소리를 들으며 압박대의 공기를 뺍니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "의료인은 흔히 이 도구를 목에 건 모습으로 그려집니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "수동으로 혈압을 잴 때는 이 도구로 팔의 동맥 소리를 들으며 압박대의 공기를 뺍니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  }
+ ]
+}

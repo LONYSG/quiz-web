@@ -1,0 +1,1484 @@
+{
+ "done": true,
+ "rev": "r4",
+ "batch": "handoff-32",
+ "cards": [
+  {
+   "rev": "r4",
+   "id": 9016,
+   "hash": "1011a04499db220d",
+   "grade": 1,
+   "path": "기술·의학 > 재료·건설 기술 > 건설 공법",
+   "original": {
+    "question": "사람이 가까이 왔을 때 센서가 감지해 저절로 열리는 출입문은 무엇일까요?",
+    "answer": "자동문",
+    "also": [],
+    "hint": "기록으로 알려진 첫 사례는 1세기 알렉산드리아의 수학자 헤론이 만들었습니다.",
+    "explain": "헤론이 만든 신전 문 장치에서는 놋그릇 안의 압력이 높아지면 물이 옆 그릇으로 옮겨 갔습니다. 물이 든 그릇이 추가 되어 밧줄과 도르래를 당기면, 사람들이 기도하러 올 때쯤 문이 열렸습니다."
+   },
+   "answerScope": {
+    "kind": "문 종류 이름",
+    "mustDistinguish": [
+     "회전문 — 돌아가는 문",
+     "스크린도어 — 승강장 안전문"
+    ],
+    "finalAnswers": [
+     "자동문",
+     "자동 출입문"
+    ]
+   },
+   "purpose": "가게 입구에서 문이 어떻게 사람을 알아채는지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "가까이 오면 센서가 감지해 저절로 열리는 출입문"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "헤론의 신전 문 장치의 원리"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-재료밖",
+     "text": "가게 입구에 깔린 발판",
+     "why": "F1에서 가게·공공건물에 흔하다고 한 것은 움직임 감지기이고, F2의 압력 감지 발판에는 ‘가게 입구에 깔린’이 없다. 두 재료를 이어 붙인 새 주장이다. 문 위 움직임 감지기가 다가오는 사람을 알아채는 장면을 쓸 것",
+     "direction": "지난 새 글: \"가게 입구에 깔린 발판을 손님이 밟으면 그 압력으로 사람이 온 걸 알아채는 방식도 있습니다.\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "움직임 감지기는 가게 같은 사업장과 공공건물의 문 여는 장치에 흔히 쓰인다",
+     "scope": {
+      "who": "사업장 · 공공건물",
+      "limit": "흔한 쓰임"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "다가오는 사람은 마이크로파, 적외선 감지기, 압력 감지 발판 따위로 알아챈다",
+     "scope": {
+      "who": "감지 방식",
+      "limit": "방식은 제품마다 다름"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Motion_detector&action=raw",
+     "quote": "One common application is activating automatic door openers in businesses and public buildings."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Automatic_door&action=raw",
+     "quote": "A person can be detected by microwave pulses, [[infrared sensors]], or pressure-sensing pads."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "자동"
+    ],
+    "paraphrase": [
+     "손 안 대고 열리는 문"
+    ],
+    "claims": [
+     "모두 적외선으로 감지한다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 10041,
+   "hash": "1cfe3e7d466277f8",
+   "grade": 3,
+   "path": "기술·의학 > 컴퓨터·인터넷 > 정보 보안",
+   "original": {
+    "question": "정보 보안에서 사람 사이의 신뢰를 이용해 비밀 정보를 알아내는 속임수를 통틀어 무엇이라고 할까요?",
+    "answer": "사회공학",
+    "also": [
+     "사회공학 (보안)",
+     "사회공학 기법",
+     "사회공학적 공격",
+     "사회공학 공격"
+    ],
+    "hint": "그럴듯한 사연을 꾸며 내서 상대가 평소라면 밝히지 않을 정보까지 털어놓게 하는 수법도 여기에 속합니다.",
+    "explain": "사회공학이 보안에서 중요한 까닭은 비밀번호 같은 접근 정보를 사람이 직접 내주게 할 수 있기 때문입니다. 시스템과 네트워크를 지키는 일과 함께 정보를 다루는 사람의 보안도 중요해지는 이유입니다."
+   },
+   "answerScope": {
+    "kind": "보안 공격 방식 이름",
+    "mustDistinguish": [
+     "피싱 — 가짜 메일·사이트로 낚는 한 갈래",
+     "해킹(기술적 침입) — 시스템 취약점을 뚫음"
+    ],
+    "finalAnswers": [
+     "사회공학",
+     "사회공학 기법",
+     "사회공학적 공격",
+     "사회공학 공격",
+     "소셜 엔지니어링",
+     "사회공학적 기법"
+    ]
+   },
+   "purpose": "전화나 낯선 USB가 왜 보안 위협인지 이해할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "사람 사이의 신뢰를 이용해 비밀 정보를 알아내는 속임수를 통틀어 부르는 말"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "새 글(검수 통과)로 잠금: 그럴듯한 사연을 꾸며 내서 상대가 평소라면 밝히지 않을 정보까지 털어놓게 하는 수법도 여기에 속합니다."
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "되돌림-문장",
+     "text": "큰 짐을 든 침입자가 직원이 호의로 문을 잡아 준 틈에 출입 제한 구역에 들어가기도 합니다.",
+     "why": "‘침입자가 직원이’로 주어가 겹쳐 한 번에 읽히지 않는다. 앞 문장과 이어 주는 말도 없어 이것이 같은 속임수의 다른 예라는 점(예의를 이용해 문을 잡게 만든다)이 드러나지 않는다",
+     "direction": "지난 새 글: \"악성 프로그램이 든 USB를 사람들이 주울 만한 곳에 두고 누군가 호기심에 꽂기를 기다리는 것도 사회공학의 한 예입니다. 큰 짐을 든 침입자가 직원이 호의로 문을 잡아 준 틈에 출입 제한 구역에 들어가기도 합니다.\" — 검수 지적을 고쳐 다시(재료: F3)",
+     "uses": [
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "지어낸 상황(구실)으로 상대를 끌어들여 평소라면 하지 않을 정보 공개나 행동을 하게 만드는 수법이 있다",
+     "scope": {
+      "who": "대표 수법 하나(프리텍스팅)",
+      "limit": "한 갈래의 설명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "악성 프로그램을 심은 USB를 사람들이 주울 곳에 두고 호기심이나 욕심에 꽂기를 기다리는 수법이 있다",
+     "scope": {
+      "who": "미끼(baiting) 수법",
+      "limit": "한 갈래"
+     },
+     "certainty": "fact",
+     "causal": "문서: 피해자의 호기심이나 욕심에 기댄다",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "큰 짐을 들고 작업 조끼를 입은 침입자에게 직원이 예의상 문을 잡아 주게 만드는 식으로 출입 구역에 들어가기도 한다",
+     "scope": {
+      "who": "출입 통제 구역",
+      "limit": "예시"
+     },
+     "certainty": "fact",
+     "causal": "문서: 사회적 예절을 악용",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Social_engineering_(security)&action=raw",
+     "quote": "is the act of creating and using an invented scenario (the [[pretext]]) to engage a targeted victim"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Social_engineering_(security)&action=raw",
+     "quote": "relies on the curiosity or greed of the victim."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Piggybacking_(security)&action=raw",
+     "quote": "such as an employee politely holding the door open for an attacker who is holding a large package"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "사회공학",
+     "사회",
+     "공학",
+     "소셜",
+     "엔지니어"
+    ],
+    "paraphrase": [
+     "인간 해킹",
+     "사람을 해킹"
+    ],
+    "claims": [
+     "모든 해킹보다 쉽다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 10219,
+   "hash": "b32bec0aba8f6bd7",
+   "grade": 3,
+   "path": "자연과학 > 생물학 > 미생물·바이러스",
+   "original": {
+    "question": "양갱을 만들 때 팥과 설탕에 이 재료를 섞어 졸인 뒤 틀에 부어 굳힙니다. 젤라틴과 달리 굳은 뒤에는 85도 안팎까지 데워야 녹는 이 재료는 무엇일까요?",
+    "answer": "한천",
+    "also": [
+     "아가",
+     "우무",
+     "우무묵"
+    ],
+    "hint": "19세기 후반부터 미생물을 기르는 데 쓰는 고체 바탕 재료가 됐습니다.",
+    "explain": "한천은 패니 헤세가 부엌에서 젤라틴 대신 쓰다가 남편 발터에게 실험에 써 보라고 권했다는 이야기도 있습니다. 미생물학자였던 발터 헤세는 1882년에 미생물 연구에서 한천을 쓰는 방법을 소개했습니다."
+   },
+   "answerScope": {
+    "kind": "홍조류에서 얻어 굳히는 데 쓰는 물질",
+    "mustDistinguish": [
+     "카라기난 — 홍조류에서 얻지만 양갱 재료로 대표되지 않는다",
+     "젤라틴 — 동물성이고 낮은 온도에서 녹는다",
+     "알긴산 — 갈조류"
+    ],
+    "finalAnswers": [
+     "한천",
+     "아가",
+     "우무",
+     "우무묵"
+    ]
+   },
+   "purpose": "이 답을 알면 양갱이나 세균 배지가 왜 굳는지 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "새 글(검수 통과)로 잠금: 양갱을 만들 때 팥과 설탕에 이 재료를 섞어 졸인 뒤 틀에 부어 굳힙니다. 젤라틴과 달리 굳은 뒤에는 85도 안팎까지 데워야 녹는 이 재료는 무엇일까요?"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "19세기 후반부터 미생물을 기르는 고체 바탕 재료"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "되돌림-문장",
+     "text": "패니 헤세는 남편 발터에게 젤라틴 대신 한천을 써 보자고 제안했습니다.",
+     "why": "무엇에 쓰자는 것인지 빠졌다. 질문이 양갱 이야기라 요리 제안으로 읽히고, 뒤의 결핵균 논문과도 이어지지 않는다. 미생물을 기르는 데 쓰자는 제안임을 밝혀야 한다. 재료 F3 글에는 이 목적이 빠져 있지만 F3 출처 인용(obtain and study colonies of microbes)에는 있다",
+     "direction": "지난 새 글: \"1881년 패니 헤세는 남편 발터에게 젤라틴 대신 한천을 써 보자고 제안했습니다. 이듬해 로베르트 코흐는 결핵균 논문에 한천을 썼다고 적었지만, 패니 헤세의 공은 밝히지 않았습니다.\" — 검수 지적을 고쳐 다시(재료: F3 F4)",
+     "uses": [
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "팥과 설탕에 이것을 섞어 졸인 뒤 틀에 넣어 굳혀 양갱을 만든다",
+     "scope": {
+      "who": "양갱(연양갱)",
+      "limit": "일본식 연양갱 기준, 18세기 후반 이후"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "이것으로 만든 젤은 85도 위에서야 녹아, 체온 근처에서 녹는 젤라틴과 다르다",
+     "scope": {
+      "who": "이 물질의 젤",
+      "limit": "녹는점 85도 안팎"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "1881년 패니 헤세가 젤라틴 대신 이것을 써 보자고 제안했다 — 미생물을 기르는 데 쓰자는 제안이다",
+     "scope": {
+      "who": "패니 헤세 · 남편 발터(코흐 연구실)",
+      "limit": "1881년 · 요리에 쓰자는 말이 아니라 미생물 배양용"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "코흐는 1882년 결핵균 논문에서 이것을 썼다고 적었지만 헤세의 공은 밝히지 않았다",
+     "scope": {
+      "who": "로베르트 코흐의 1882년 논문",
+      "limit": "그 논문 기준"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "헤세 부부는 이것에 관해 직접 발표한 적이 없다",
+     "scope": {
+      "who": "패니 · 발터 헤세",
+      "limit": "발표 · 논문"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S5"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%96%91%EA%B0%B1&action=raw",
+     "quote": "[[설탕]]과 [[한천]]과 팥을 섞어 잘 개어가며 졸인 후 틀에 넣어 굳혀 만든다."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Agar&action=raw",
+     "quote": "melts above {{convert|85|C|K F}}, which is the [[melting point]]."
+    },
+    {
+     "id": "S3",
+     "url": "https://www.sciencehistory.org/education/scientific-biographies/fanny-angelina-hesse/",
+     "quote": "She suggested using agar, a jellying agent used in Southeast Asian cuisine, instead of gelatin to obtain and study colonies of microbes."
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Fanny_Hesse&action=raw",
+     "quote": "Although Koch mentioned in an 1882 paper on [[tuberculosis]] [[bacilli]] that he used agar, he did not credit Hesse."
+    },
+    {
+     "id": "S5",
+     "url": "https://www.sciencehistory.org/education/scientific-biographies/fanny-angelina-hesse/",
+     "quote": "Fanny Angelina and Walther Hesse never published on agar"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "한천",
+     "아가",
+     "우무",
+     "우뭇",
+     "agar",
+     "寒天"
+    ],
+    "paraphrase": [
+     "찬 하늘(寒天)",
+     "우뭇가사리를 고아 굳힌 묵"
+    ],
+    "claims": [
+     "발터 헤세가 1882년에 발표 · 소개했다",
+     "패니 헤세가 부엌에서 쓰다가 처음 발견했다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 13338,
+   "hash": "d5277febde7b7c83",
+   "grade": 2,
+   "path": "자연과학 > 식물 > 꽃·꽃말",
+   "original": {
+    "question": "북아메리카가 원산지로 향이 강한 흰 꽃이 피고 척박한 땅에서도 잘 자라는 나무를 흔히 뭐라고 부를까요?",
+    "answer": "아까시나무",
+    "also": [
+     "아카시아",
+     "아카시아꽃",
+     "아카시아나무",
+     "아까시",
+     "아까시꽃"
+    ],
+    "hint": "벌꿀 병에 적힌 꽃 이름으로 자주 만납니다.",
+    "explain": "아까시나무는 흔히 아카시아라고 부르지만 식물학에서 말하는 아카시아는 다른 나무입니다. 아까시나무의 학명에 들어간 ‘pseudoacacia’도 ‘아카시아와 비슷하다’는 뜻이죠."
+   },
+   "answerScope": {
+    "kind": "나무 이름",
+    "mustDistinguish": [
+     "아카시아속(열대 · 아열대의 다른 나무)",
+     "회화나무 · 등나무 — 콩과의 다른 나무"
+    ],
+    "finalAnswers": [
+     "아까시나무",
+     "아카시아",
+     "아카시아나무",
+     "아까시",
+     "가짜 아카시아",
+     "개아카시아",
+     "개아까시나무"
+    ]
+   },
+   "purpose": "이 답을 알면 흔히 부르는 꽃 이름과 식물 이름이 다를 수 있음을 설명할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "벌꿀 병의 꽃 이름"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "흔히 아카시아라 부르지만 다른 나무, 학명 pseudoacacia"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "되돌림-겹침",
+     "text": "흰 꽃이 주렁주렁 달립니다. 여러 송이가 모여 길이 8~20cm의 꽃차례를 이루는",
+     "why": "두 문장이 ‘꽃이 모여 달린다’를 되풀이하고, 둘째 문장은 수치와 ‘꽃차례’라는 말만 늘린다",
+     "direction": "지난 새 글: \"잎이 난 뒤 5월이나 6월에 흰 꽃이 주렁주렁 달립니다. 여러 송이가 모여 길이 8~20cm의 꽃차례를 이루는 이 콩과 나무는 무엇일까요?\" — 검수 지적을 고쳐 다시(재료: F2 F3)",
+     "uses": [
+      "F2",
+      "F3"
+     ]
+    },
+    {
+     "field": "question",
+     "code": "되돌림-문장",
+     "text": "잎이 난 뒤 5월이나 6월에",
+     "why": "무엇의 잎인지 첫 문장에 주어가 없다. 원래 질문의 북아메리카 원산·강한 향처럼 이 나무를 가르는 단서도 빠졌다",
+     "direction": "지난 새 글: \"잎이 난 뒤 5월이나 6월에 흰 꽃이 주렁주렁 달립니다. 여러 송이가 모여 길이 8~20cm의 꽃차례를 이루는 이 콩과 나무는 무엇일까요?\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "context",
+     "text": "콩과 나무다",
+     "scope": {
+      "who": "식물 분류",
+      "limit": "과"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "5월이나 6월에 잎이 난 뒤 흰빛 꽃이 7~10일쯤 핀다",
+     "scope": {
+      "who": "개화",
+      "limit": "북반구 일반 설명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "꽃은 여러 개가 모여 8~20cm 길이로 주렁주렁 달린다",
+     "scope": {
+      "who": "꽃차례",
+      "limit": "크기 범위"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Robinia_pseudoacacia&action=raw",
+     "quote": "The black locust is a plant from the subfamily of [[Faboideae]] in the family of [[legume]]s"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Robinia_pseudoacacia&action=raw",
+     "quote": "The large flowers open in May or June for 7–10 days, after the leaves have developed."
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%84%EA%B9%8C%EC%8B%9C%EB%82%98%EB%AC%B4&action=raw",
+     "quote": "꽃이 여러개가 모여 꽃대에 주렁주렁 자라는데, 이 길이가 8~20 cm이다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "아까시",
+     "아카시아",
+     "acacia"
+    ],
+    "paraphrase": [
+     "가짜 아카시아"
+    ],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 5109,
+   "hash": "4fb2bcef12dbd457",
+   "grade": 3,
+   "path": "자연과학 > 식물 > 꽃·꽃말",
+   "original": {
+    "question": "멕시코의 나라꽃으로, 덩이뿌리로 자라며 공 모양 '폼폰' 등 꽃 형태가 다양한 국화과 식물은 무엇일까요?",
+    "answer": "달리아",
+    "also": [
+     "다알리아",
+     "달리아꽃"
+    ],
+    "hint": "파란색을 제외하면 거의 모든 색의 꽃이 있습니다.",
+    "explain": "아즈텍 사람들은 이 식물로 뇌전증을 다스리려 했습니다. 키 큰 종의 속 빈 긴 줄기는 물을 나르는 관으로도 썼습니다."
+   },
+   "answerScope": {
+    "kind": "국화과 원예 식물 이름",
+    "mustDistinguish": [
+     "국화·백일홍 — 덩이뿌리와 멕시코 나라꽃으로 갈림"
+    ],
+    "finalAnswers": [
+     "달리아",
+     "다알리아",
+     "달리아꽃",
+     "천축모란",
+     "양국"
+    ]
+   },
+   "purpose": "이 답을 알면 큰 여름꽃 품종과 멕시코의 상징 꽃을 알아볼 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "멕시코 나라꽃, 덩이뿌리로 자람, 폼폰 같은 다양한 꽃 형태, 국화과"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "아즈텍에서 뇌전증에 쓰려 한 것, 속 빈 줄기를 물 관으로 쓴 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-재료밖",
+     "text": "큰 품종은 꽃 한 송이가 지름 30cm짜리 접시만 합니다.",
+     "why": "F1은 꽃송이가 약 5cm부터 30cm까지이고 30cm는 가장 큰 경우입니다. 이 문장은 큰 품종이면 모두 30cm인 것처럼 읽힙니다. \"큰 것은 지름이 30cm에 이른다\"처럼 상한임이 드러나야 합니다.",
+     "direction": "지난 새 글: \"큰 품종은 꽃 한 송이가 지름 30cm짜리 접시만 합니다. 옛날 멕시코 원주민들은 먹을거리로도 길렀습니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "되돌림-문장",
+     "text": "옛날 멕시코 원주민들은 먹을거리로도 길렀습니다.",
+     "why": "무엇을 길렀는지 목적어가 없어 앞 문장의 \"큰 품종\"을 식용으로 길렀다는 뜻으로 읽힙니다. \"이 식물을\"처럼 대상을 밝혀야 합니다.",
+     "direction": "지난 새 글: \"큰 품종은 꽃 한 송이가 지름 30cm짜리 접시만 합니다. 옛날 멕시코 원주민들은 먹을거리로도 길렀습니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+     "uses": [
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "꽃송이는 지름 약 5cm부터 30cm(만찬 접시 크기)까지 있다",
+     "scope": {
+      "who": "이 속의 원예 품종",
+      "limit": "가장 큰 것이 30cm — 모든 품종이 크지는 않음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "원주민은 야생의 것을 캐고 밭에 길러 먹을거리로 썼다",
+     "scope": {
+      "who": "멕시코·중앙아메리카 원주민",
+      "limit": "옛 원주민의 쓰임"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "추위(서리)에 약해 겨울이 추운 곳에서는 땅에서 캐어 얼지 않는 서늘한 곳에 둔다",
+     "scope": {
+      "who": "온대의 재배자",
+      "limit": "서리가 내리는 지역"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Dahlia&action=raw",
+     "quote": "Flower forms are variable, with one head per stem; these can be as small as {{convert|2|in|cm|abbr=on|0|order=flip}} in diameter or up to {{convert|1|ft|cm|abbr=on|order=flip}} (\"dinner plate\")"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Dahlia&action=raw",
+     "quote": "They were used as a source of food by the indigenous peoples"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Dahlia&action=raw",
+     "quote": "gardeners in temperate climates with frosts can grow dahlias successfully, provided the tubers are lifted from the ground and stored in cool yet frost-free conditions during the winter"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "달리아",
+     "다알리아",
+     "천축모란",
+     "양국",
+     "안데르스",
+     "달(Dahl)"
+    ],
+    "paraphrase": [
+     "인도의 모란",
+     "서양 국화"
+    ],
+    "claims": [
+     "파란색이 절대 없다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 5509,
+   "hash": "ddca8412429e5e3b",
+   "grade": 3,
+   "path": "자연과학 > 수학·수 상식 > 수와 연산",
+   "original": {
+    "question": "1202년 『리베르 아바치』로 인도·아라비아 숫자와 자신의 이름이 붙은 수열을 유럽에 소개한 이탈리아 수학자는 누구일까요?",
+    "answer": "피보나치",
+    "also": [
+     "레오나르도 피사노"
+    ],
+    "hint": "상인이자 세관 관리인 아버지가 무역소를 맡았던 알제리 베자이아에서 교육받았습니다.",
+    "explain": "오늘날 부르는 이름은 1838년 굴리엘모 리브리의 글에서 처음 보이며, '보나치의 아들'이라는 말의 준말입니다."
+   },
+   "answerScope": {
+    "kind": "수학자 인물 이름",
+    "mustDistinguish": [
+     "페르마·데카르트 등 다른 수학자 — 토끼 문제와 앞 두 수의 합 수열로 갈림"
+    ],
+    "finalAnswers": [
+     "피보나치",
+     "레오나르도 피사노",
+     "레오나르도 피보나치",
+     "피사의 레오나르도"
+    ]
+   },
+   "purpose": "이 답을 알면 토끼 번식 문제에서 나온 수열의 이름을 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "1202년 책으로 인도·아라비아 숫자와 자기 이름의 수열을 유럽에 소개한 이탈리아 수학자"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "지금 부르는 이름이 1838년 리브리의 글에서 처음 보이며 보나치의 아들 준말이라는 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-문장",
+     "text": "여기 나온 수열은 1, 1, 2, 3, 5, 8처럼 바로 앞의 두 수를 더해 다음 수를 구합니다.",
+     "why": "주어 \"수열은\"과 서술어 \"다음 수를 구합니다\"가 맞지 않습니다. 앞의 두 수를 더한 값이 다음 수가 된다는 꼴이어야 합니다.",
+     "direction": "지난 새 글: \"이 수학자는 토끼가 얼마나 불어나는지 묻는 문제를 냈습니다. 여기 나온 수열은 1, 1, 2, 3, 5, 8처럼 바로 앞의 두 수를 더해 다음 수를 구합니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+     "uses": [
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "《리베르 아바치》에서 토끼 무리가 불어나는 문제를 내며 이 수열을 다뤘다",
+     "scope": {
+      "who": "이 수학자의 1202년 책",
+      "limit": "유럽에 알린 것 — 수열 자체는 인도에서 먼저 기술됨"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "core",
+     "text": "수열은 처음 두 항이 1이고 그 뒤는 바로 앞 두 항의 합이다(1, 1, 2, 3, 5, 8…)",
+     "scope": {
+      "who": "이 수열",
+      "limit": "정의"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Fibonacci_sequence&action=raw",
+     "quote": "The Fibonacci sequence first appears in the book {{lang|la|[[Liber Abaci]]}} (''The Book of Calculation'', 1202) by [[Fibonacci]],{{sfnm|1a1=Sigler|1y=2002|1pp=404–405|2a1=University of Utah|2y=2009}} where it is used to calculate the growth of rabbit populations"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%94%BC%EB%B3%B4%EB%82%98%EC%B9%98_%EC%88%98&action=raw",
+     "quote": "첫째 및 둘째 항이 1이며 그 뒤의 모든 항은 바로 앞 두 항의 합인"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "피보나치",
+     "피사노",
+     "보나치",
+     "레오나르도"
+    ],
+    "paraphrase": [
+     "피사의 사람"
+    ],
+    "claims": [
+     "이 수열을 처음 발견했다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 1183,
+   "hash": "41cd23326ecf55dc",
+   "grade": 2,
+   "path": "자연과학 > 식물 > 꽃·꽃말",
+   "original": {
+    "question": "이름과 꽃말이 '나를 잊지 마오'라는 뜻이며, 5~6월에 하늘색 꽃이 피는 유럽 원산의 꽃은 무엇일까요?",
+    "answer": "물망초",
+    "also": [],
+    "hint": "물에 휩쓸린 기사가 연인에게 꽃을 던지며 마지막 말을 남겼다는 전설이 전합니다.",
+    "explain": "물망초는 미국 알래스카주의 공식 꽃이기도 합니다."
+   },
+   "answerScope": {
+    "kind": "꽃 이름",
+    "mustDistinguish": [
+     "꽃마리 — 같은 과의 닮은 꽃, \"나를 잊지 마오\" 꽃말로 갈림"
+    ],
+    "finalAnswers": [
+     "물망초",
+     "포겟미낫",
+     "물망초꽃"
+    ]
+   },
+   "purpose": "이 답을 알면 잊지 말아 달라는 뜻으로 건네는 작은 하늘색 꽃을 알아볼 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "이름과 꽃말이 \"나를 잊지 마오\", 5~6월 하늘색 꽃, 유럽 원산"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "알래스카주의 공식 꽃"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-재료밖",
+     "text": "꽃은 지름이 1cm를 넘지 않을 만큼 작고 납작합니다.",
+     "why": "F1의 근거(S1)는 \"보통 지름 1cm 이하\"입니다. \"보통\"이 빠져 1cm를 절대 넘지 않는다는 단정이 됐습니다.",
+     "direction": "지난 새 글: \"꽃은 지름이 1cm를 넘지 않을 만큼 작고 납작합니다. 가운데에는 조그만 노란 돌기들이 빙 둘러 나 있습니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "꽃은 납작하게 펼쳐지고 지름이 1cm 이하이며, 가운데를 노란 작은 돌기가 둘러싼다",
+     "scope": {
+      "who": "Myosotis 속의 꽃",
+      "limit": "보통 파랑 — 분홍·흰색·노랑도 있음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "속 이름 Myosotis 는 \"쥐의 귀\"를 뜻하는 고대 그리스어에서 왔고, 잎이 닮았다고 여겨진다",
+     "scope": {
+      "who": "Myosotis 속 이름",
+      "limit": "\"닮았다고 여겨진다\""
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Myosotis&action=raw",
+     "quote": "Flowers are borne on [[Inflorescence#Determinate|scorpioid cymes]]; they are flatly faced, with a typical diameter of {{convert|1|cm|in|frac=2|abbr=on}} or less; they are coloured typically blue, but sometimes pink, white or yellow. Its centre consists of five anthers each on filaments fused to the petals, they are surrounded by yellow bumps called \"fornices\""
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Myosotis&action=raw",
+     "quote": "The name comes from the [[Ancient Greek]] {{lang|grc|μυοσωτίς}} ({{Lang|grc-Latn|myosōtis}}) \"mouse's ear\", which the foliage is thought to resemble"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "물망초",
+     "포겟미낫",
+     "Forget"
+    ],
+    "paraphrase": [
+     "잊지 말",
+     "잊지 마",
+     "잊지말",
+     "기억해 달"
+    ],
+    "claims": [
+     "기사의 전설을 사실로",
+     "꽃 색이 언제나 파랑"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 5468,
+   "hash": "8d2dd1d39f8a82fe",
+   "grade": 3,
+   "path": "한국 > 한국 대중음악 > 아이돌·K팝",
+   "original": {
+    "question": "동방신기의 재중·유천·준수가 함께한 마지막 한국 정규 앨범의 타이틀곡으로, 2008년 발표된 노래는 무엇일까요?",
+    "answer": "주문",
+    "also": [
+     "MIROTIC",
+     "미로틱"
+    ],
+    "hint": "사라 코너의 'Under My Skin'과 비슷하다는 지적에, SM은 작곡 팀이 양쪽에 저작권을 팔았다고 설명했습니다.",
+    "explain": "일본어판은 2008년 10월 싱글로 나와 오리콘 주간 1위에 올랐고, 이듬해 일본 4집 'The Secret Code'에 실렸습니다."
+   },
+   "answerScope": {
+    "kind": "2008년 한국 가요 곡 제목",
+    "mustDistinguish": [
+     "동방신기의 다른 곡(Rising Sun, \"O\"-正.反.合.) — 2008년·4집 타이틀로 갈림"
+    ],
+    "finalAnswers": [
+     "주문",
+     "MIROTIC",
+     "미로틱",
+     "주문-MIROTIC"
+    ]
+   },
+   "purpose": "이 답을 알면 2008년 심의 논란이 된 동방신기 대표곡을 떠올릴 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "재중·유천·준수가 함께한 마지막 한국 정규 앨범의 2008년 타이틀곡"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "일본어판 싱글 오리콘 1위와 일본 4집 수록"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-문장",
+     "text": "한동안 ‘Under my skin’을 ‘Under my sky’로, ‘널 가졌어’를 ‘널 택했어’로 바꿔 불렀습니다.",
+     "why": "\"한동안\"이 가리키는 때가 없고 왜 바꿔 불렀는지도 없어 힌트만 읽으면 뜬금없습니다. 청소년 유해 판정을 받은 뒤라는 앞말이 필요합니다.",
+     "direction": "지난 새 글: \"한동안 ‘Under my skin’을 ‘Under my sky’로, ‘널 가졌어’를 ‘널 택했어’로 바꿔 불렀습니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "청소년 유해 판정 뒤 가사 \"Under my skin\"을 \"Under my sky\"로, \"널 가졌어\"를 \"널 택했어\"로 바꿔 불렀다",
+     "scope": {
+      "who": "이 곡의 2008년 활동",
+      "limit": "한동안 — 판정은 뒤에 SM이 행정소송에서 이김"
+     },
+     "certainty": "fact",
+     "causal": "선정적인 뜻이 있다는 판정 때문",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "SM은 이 판정에 행정소송을 냈고 승소했다",
+     "scope": {
+      "who": "이 곡",
+      "limit": "2008년 판정"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://www.topstarnews.net/news/articleView.html?idxno=125316",
+     "quote": "문제의 가사는 &ldquo;널 가졌어&rdquo;와 &ldquo;Under my skin&rdquo;이었다.\n 동방신기 유노윤호 / 톱스타뉴스 포토뱅크 \r\n이에 소속사 SM엔터테인먼트 측은 매트릭스와 경제용어에서 차용했다는 것을 밝혔지만 결국 해당 가사들은 &ldquo;널 택했어&rdquo;와 &ldquo;Under my sky&rdquo;로 바뀌었다"
+    },
+    {
+     "id": "S2",
+     "url": "https://www.osen.co.kr/article/G1107210227",
+     "quote": "동방신기의 '주문'은 승소했다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "주문",
+     "MIROTIC",
+     "미로틱"
+    ],
+    "paraphrase": [
+     "마법",
+     "주술",
+     "시키는 말",
+     "오더"
+    ],
+    "claims": [
+     "\"Under my skin\"이 노래의 첫 가사다",
+     "사라 코너 곡을 표절했다"
+    ]
+   },
+   "short": [
+    "후렴 원문 가사 전체는 확인 못 함 — F1의 두 구절만 사용"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 10603,
+   "hash": "bc916fdde13c7051",
+   "grade": 3,
+   "path": "한국 > 한국 대중음악 > 트로트·포크",
+   "original": {
+    "question": "한국 가수 진성은 첫눈 오는 날 만나기로 한 사람을 기다리는 애틋한 마음을 노래했습니다. 진성을 오랜 무명에서 벗어나게 해 준 이 트로트는 무엇일까요?",
+    "answer": "안동역에서",
+    "also": [],
+    "hint": "처음 음반이 나왔을 때는 거의 주목받지 못했습니다.",
+    "explain": "안동역에서의 인기는 애초 음반의 타이틀곡도 아니었던 노래가 거둔 뜻밖의 성과였습니다."
+   },
+   "answerScope": {
+    "kind": "트로트 곡 제목",
+    "mustDistinguish": [
+     "태클을 걸지 마·보릿고개 — 진성의 다른 노래",
+     "첫눈이 오는 날을 다룬 다른 노래"
+    ],
+    "finalAnswers": [
+     "안동역에서"
+    ]
+   },
+   "purpose": "이 답을 알면 진성을 알린 첫눈 약속의 트로트를 말할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "새 글(검수 통과)로 잠금: 한국 가수 진성은 첫눈 오는 날 만나기로 한 사람을 기다리는 애틋한 마음을 노래했습니다. 진성을 오랜 무명에서 벗어나게 해 준 이 트로트는 무엇일까요?"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-문장",
+     "text": "새벽부터 내린 눈이 무릎까지 쌓여도 그 사람이 안 오는 건지, 못 오는 건지 알 수 없습니다.",
+     "why": "노랫말 속 장면이라는 말이 없어 사실을 말하는 문장처럼 읽힙니다. \"눈이 무릎까지 쌓여도 … 알 수 없습니다\"는 앞뒤 이음도 어색합니다. 노랫말임을 밝히고, 눈이 무릎까지 덮도록 그 사람이 오지 않는 장면으로 써야 합니다.",
+     "direction": "지난 새 글: \"새벽부터 내린 눈이 무릎까지 쌓여도 그 사람이 안 오는 건지, 못 오는 건지 알 수 없습니다.\" — 검수 지적을 고쳐 다시(재료: F3)",
+     "uses": [
+      "F3"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "되돌림-문장",
+     "text": "작사가 김병걸이 고장을 주제로 한 모음 음반을 준비하며",
+     "why": "\"고장을 주제로 한\"은 기계가 고장 난 것을 주제로 한 음반으로도 읽힙니다. 지명은 쓰지 않더라도 \"한 지역을 주제로 한\"처럼 뜻이 분명해야 합니다.",
+     "direction": "지난 새 글: \"작사가 김병걸이 고장을 주제로 한 모음 음반을 준비하며 진성에게 노래를 부탁했습니다. 2008년에 나온 이 곡은 타이틀곡도 아니었지만 고속도로를 중심으로 입소문을 타고 2012년 전통가요 1위에 올랐습니다.\" — 검수 지적을 고쳐 다시(재료: F4)",
+     "uses": [
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "진성이 오랜 무명 생활을 벗게 해 준 노래다",
+     "scope": {
+      "who": "가수 진성",
+      "limit": "한 기사의 평"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "첫눈이 내리는 날 만나기로 약속한 사람을 기다리는 안타까운 마음을 노래한다",
+     "scope": {
+      "who": "이 노래 노랫말",
+      "limit": "1절 내용"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "노랫말에서 새벽부터 오는 눈이 무릎까지 덮는데 그 사람은 안 오는 건지 못 오는 건지 오지 않는다",
+     "scope": {
+      "who": "1절",
+      "limit": "노랫말 인용"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "작사가 김병걸이 고장을 주제로 한 모음 CD를 만들며 진성에게 노래를 부탁해 2008년에 제작·발매했다",
+     "scope": {
+      "who": "이 노래 탄생",
+      "limit": "CD 이름에는 지명이 들어 있음 — 글에서 지명 이름은 빼기"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "고속도로를 중심으로 입소문을 타며 서서히 인기를 끌어 2012년 전통가요 1위를 했다",
+     "scope": {
+      "who": "이 노래",
+      "limit": "차트 이름은 기사에 \"전통가요\"로만"
+     },
+     "certainty": "fact",
+     "causal": "입소문으로 인기",
+     "sourceId": "S5"
+    },
+    {
+     "id": "F6",
+     "role": "explain",
+     "text": "애초 음반의 타이틀곡이 아니었는데 크게 히트했다",
+     "scope": {
+      "who": "이 노래",
+      "limit": "더팩트 기사"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S6"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://news.tf.co.kr/read/ogmeta/1845983.htm",
+     "quote": "'안동역에서'는 그에게 오랜 무명생활을 벗게 해준 인생곡이다"
+    },
+    {
+     "id": "S2",
+     "url": "https://www.imaeil.com/page/view/2020110615312932731",
+     "quote": "첫눈이 내리는 날 만나기로 한 연인을 기다리는 안타까운 마음을 이렇게 절절히 노래해서인지"
+    },
+    {
+     "id": "S3",
+     "url": "https://news.tf.co.kr/read/ogmeta/1845983.htm",
+     "quote": "바람에 날려버린 허무한 맹세였나/ 첫눈이 내리는 날 안동역 앞에서 만나자고 약속한 사람/ 새벽부터 오는 눈이 무릎까지 덮는데/ 안오는 건지 못오는 건지 오지 않는 사람아"
+    },
+    {
+     "id": "S4",
+     "url": "https://www.imaeil.com/page/view/2020112014583525400",
+     "quote": "작사가 김병걸 선생이 '안동사랑 모음집'이라는 CD를 제작하면서 오래전부터 알고 지내던 가수 진성에게 '용돈을 줄 테니 노래 한 곡 불러달라'고 해서 불러 2008년 제작 발매한"
+    },
+    {
+     "id": "S5",
+     "url": "https://www.imaeil.com/page/view/2020110615312932731",
+     "quote": "그런데 고속도로를 중심으로 입소문을 타면서 서서히 대중의 인기를 끌었고, 마침내 2012년 '전통가요' 1위를 차지했다"
+    },
+    {
+     "id": "S6",
+     "url": "https://news.tf.co.kr/read/ogmeta/1845983.htm",
+     "quote": "'안동역에서'의 히트는 애초 타이틀 곡도 아니었기 때문에 의외로 비쳤다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "안동역에서",
+     "안동",
+     "안동역",
+     "역에서",
+     "기차역"
+    ],
+    "paraphrase": [
+     "기차",
+     "플랫폼",
+     "정거장",
+     "하회마을"
+    ],
+    "claims": [
+     "처음부터 대중성을 확신했다 / 스스로 싫어했다(기사끼리 엇갈림)",
+     "노래비의 현재 위치"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6677,
+   "hash": "0cb00e1b3503574e",
+   "grade": 2,
+   "path": "한국 > 한국 대중음악 > 트로트·포크",
+   "original": {
+    "question": "김연자가 부른 트로트와 EDM의 결합으로, 2017년 SNS를 타고 역주행한 노래는 무엇일까요?",
+    "answer": "아모르 파티",
+    "also": [
+     "Amor Fati"
+    ],
+    "hint": "‘연애는 필수 결혼은 선택’이라는 가사가 나옵니다.",
+    "explain": "김연자는 인생의 찬가를 부탁하며 발라드를 기대했는데, 빠른 템포의 곡을 받아 당황했다고 밝혔습니다."
+   },
+   "answerScope": {
+    "kind": "노래 제목",
+    "mustDistinguish": [
+     "김연자의 다른 노래(10분 내로 등) — 2017년 역주행·EDM 결합·가사로 가른다"
+    ],
+    "finalAnswers": [
+     "아모르 파티",
+     "Amor Fati"
+    ]
+   },
+   "purpose": "이 답을 알면 축제·방송에서 트로트와 EDM이 섞인 노래가 나올 때 어느 곡인지 말할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "새 글(검수 통과)로 잠금: ‘연애는 필수 결혼은 선택’이라는 가사가 나옵니다."
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "김연자가 인생 찬가를 부탁하며 발라드를 기대했다가 빠른 템포 곡에 당황했다는 뒷이야기"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "되돌림-문장",
+     "text": "한국 가수 김연자가 부른 노래로, 트로트와 전자 댄스 음악(EDM)을 결합한 곡입니다.",
+     "why": "\"노래로, …곡입니다\"가 같은 말을 겹친 번역 투이고, 둘째 문장의 \"이 노래\"까지 노래·곡·노래가 되풀이됩니다. 원래 흠(어색한 이음)이 다른 꼴로 남았습니다.",
+     "direction": "지난 새 글: \"한국 가수 김연자가 부른 노래로, 트로트와 전자 댄스 음악(EDM)을 결합한 곡입니다. 2013년에 나와 2017년 SNS를 타고 역주행했다고 보도된 이 노래는 무엇일까요?\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "트로트와 EDM(일렉트로닉 댄스 뮤직)을 결합한 김연자의 노래다",
+     "scope": {
+      "who": "이 노래",
+      "limit": "2013년 5월 발표 싱글"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "2013년에 나온 곡이 2017년 음악 방송을 본 10대들이 SNS에 퍼뜨리며 뒤늦게 떴다",
+     "scope": {
+      "who": "이 노래",
+      "limit": "기사의 설명"
+     },
+     "certainty": "claim",
+     "causal": "방청한 10대들이 SNS에 퍼뜨렸다고 기사가 말함",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "가사에 '연애는 필수 결혼은 선택'이라는 대목이 있다",
+     "scope": {
+      "who": "이 노래의 가사",
+      "limit": "한 대목 인용 — 전체 가사의 뜻을 요약한 것이 아니다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%84%EB%AA%A8%EB%A5%B4_%ED%8C%8C%ED%8B%B0_(%EB%85%B8%EB%9E%98)&action=raw",
+     "quote": "[[트로트]]와 [[일렉트로닉 댄스 뮤직]](EDM)을 결합하여"
+    },
+    {
+     "id": "S2",
+     "url": "https://bravo.etoday.co.kr/view/atc_view/8014",
+     "quote": "올해 TV의 한 음악 프로그램을 방청한 10대들이 김연자가 부르는 ‘아모르파티’를 듣고 SNS에 퍼트린 것."
+    },
+    {
+     "id": "S3",
+     "url": "https://www.viva100.com/article/201812284407841",
+     "quote": "‘아모르파티’ 가사 중 ‘연애는 필수 결혼은 선택’"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "아모르",
+     "Amor",
+     "Fati",
+     "파티"
+    ],
+    "paraphrase": [
+     "운명을 사랑",
+     "운명에 대한 사랑",
+     "운명애"
+    ],
+    "claims": [
+     "니체 사상 이야기(뜻풀이가 곧 답)",
+     "발표하자마자 인기였다는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9545,
+   "hash": "7dd1152151e3c25b",
+   "grade": 3,
+   "path": "한국 > 한국 지리 > 산·강·호수",
+   "original": {
+    "question": "제주에서 흙이 얕고 자갈이 많은 땅에 자리 잡은 숲을 제주말로 무엇이라고 할까요?",
+    "answer": "곶자왈",
+    "also": [
+     "곶자왈 숲"
+    ],
+    "hint": "흙이 척박해 농사를 짓거나 가축을 풀어놓기에 적합하지 않은 땅으로 여겨졌습니다.",
+    "explain": "제주 주민들은 한때 곶자왈을 쓸모없는 땅으로 여겼습니다. 1970년대에는 나무를 베고 땅을 개간하는 일이 많았지만, 이후 이 숲의 가치를 인정하면서 보전하려는 노력이 이어졌습니다."
+   },
+   "answerScope": {
+    "kind": "제주 지형의 숲을 이르는 제주말",
+    "mustDistinguish": [
+     "오름 — 솟은 작은 화산체",
+     "올레 — 골목길",
+     "자왈·곳 — 낱말의 한쪽만"
+    ],
+    "finalAnswers": [
+     "곶자왈",
+     "곶자왈 숲",
+     "제주 곶자왈"
+    ]
+   },
+   "purpose": "이 답을 알면 제주의 지하수와 숲 보전 이야기를 들을 때 그 땅이 무엇인지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "흙 얕고 자갈 많은 땅의 숲 · 제주말"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "쓸모없는 땅 취급 · 1970년대 벌채·개간 · 이후 보전"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-말투",
+     "text": "한국어 위키백과는 이 숲에 북쪽과 남쪽의 식물이 함께 자란다고 설명합니다.",
+     "why": "출처 이름을 끌어오는 \"~가 설명합니다\" 꼴은 게임 힌트로 어색합니다. 단서를 바로 말해야 합니다.",
+     "direction": "지난 새 글: \"‘제주의 허파’라는 별명이 있습니다. 한국어 위키백과는 이 숲에 북쪽과 남쪽의 식물이 함께 자란다고 설명합니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+     "uses": [
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "'제주의 허파'라는 비유로 불린다",
+     "scope": {
+      "who": "이 숲",
+      "limit": "긍정적인 별명 — 과학적 사실 아님"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "보온·보습 효과가 뛰어나 북방한계 식물과 남방한계 식물이 함께 자란다",
+     "scope": {
+      "who": "이 숲",
+      "limit": "국문 문서의 설명 — '세계 유일'은 쓰지 않기"
+     },
+     "certainty": "claim",
+     "causal": "보온·보습 효과 때문에 공존한다고 문서가 말함",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "비가 와도 빗물이 그대로 땅속으로 들어가 지하수를 채우는 데 중요한 역할을 한다",
+     "scope": {
+      "who": "이 지대",
+      "limit": "국문 문서의 설명"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Gotjawal&action=raw",
+     "quote": "They have been positively metaphorically described as the \"lungs of Jeju\""
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B3%B6%EC%9E%90%EC%99%88&action=raw",
+     "quote": "보온, 보습 효과가 뛰어나 북방한계 식물과 남방한계 식물이 공존하는"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B3%B6%EC%9E%90%EC%99%88&action=raw",
+     "quote": "아무리 비가 내려도 빗물이 그대로 지하로 유입되는 토질 등을 형성되어 지하수 함양에 중요한 역할을 하고 있다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "곶",
+     "자왈"
+    ],
+    "paraphrase": [
+     "숲과 덤불",
+     "덤불 숲"
+    ],
+    "claims": [
+     "세계에서 유일한 숲",
+     "허파라 불리는 것을 산소 생산량 같은 수치로 잇기"
+    ]
+   },
+   "short": []
+  }
+ ]
+}
