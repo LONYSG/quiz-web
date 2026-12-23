@@ -56,6 +56,7 @@ import { ManyFinalReport, ManyReveal, ManyTalk, UniquePick, UniqueReveal, rememb
 import { MINIGAME_ICONS } from './minigameIcons.js';
 import { OxAnswers, OxPick, OxReveal, oxValueText, rememberOx } from './OxGames.js';
 import { PlayClock } from '../PlayClock.js';
+import SpectateCue, { spectateFrom, spectateText, useSpectateCue } from '../SpectateCue.js';
 
 /** ★ 판 진행 화면 — 미니게임 키 → 컴포넌트 */
 const PLAY = {
@@ -117,6 +118,29 @@ export default function MinigameStage({ socket, view, players, myAccountId, isHo
   }, []);
   const ownEnd = view.phase === 'play' && OWN_LIMIT_CLOCK.has(view.key) && view.round?.playMs ? view.phaseStartedAt + view.round.playMs : null;
   const leftSec = Math.max(0, Math.ceil(((ownEnd ?? view.phaseEndsAt) - serverNow()) / 1000));
+
+  // ── ★★★ R174 — 도중에 들어와 이 미니게임을 기다리는 사람에게만: "구경 중! 다음 문제부터 함께해요"
+  const spectateWhen = view.spectating ? spectateFrom({ kind: 'minigame', series: view.series ?? null }) : null;
+  const spectate = useSpectateCue(view.spectating ? view.token : null, false);
+  const { show: spectateShow } = spectate;
+  useEffect(() => {
+    socket.on('minigame.spectating', spectateShow);
+    return () => {
+      socket.off('minigame.spectating', spectateShow);
+    };
+  }, [socket, spectateShow]);
+  // 판 진행 중 글자판으로 내려고 해도(스페이스 · 방향키 · 숫자 …) 같은 안내 — 채팅 · 제보 글칸에서 치는 것은 빼고
+  const spectatePlay = view.spectating && view.phase === 'play';
+  useEffect(() => {
+    if (!spectatePlay) return undefined;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.altKey || e.metaKey || e.repeat) return;
+      if ((e.target as HTMLElement | null)?.closest?.('input, textarea, select, button, a, [contenteditable], [role="dialog"]')) return;
+      if (e.key === ' ' || e.key === 'Enter' || e.key.startsWith('Arrow') || /^[0-9a-zA-Zㄱ-ㅣ가-힣]$/.test(e.key)) spectateShow();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [spectatePlay, spectateShow]);
 
   // ── 소리 · 음악 (단계가 바뀔 때 한 번)
   const phaseKey = `${view.token}:${view.phase}:${view.roundIndex}`;
@@ -186,7 +210,7 @@ export default function MinigameStage({ socket, view, players, myAccountId, isHo
 
   return (
     // ★ R074 (§A) — --mg-n = 참가자 수(정답 공개 표 줄 수) · PC 그림 높이 예산이 이 수만큼 줄을 뺀다(styles R074 절)
-    <section className={`card mg-card mg-${view.key} mg-phase-${view.phase}`} data-phase={view.phase} aria-live="polite" style={{ '--mg-n': String(Math.max(1, view.participants.length)) } as CSSProperties}>
+    <section className={`card mg-card mg-${view.key} mg-phase-${view.phase}${view.spectating ? ' spectating' : ''}`} data-phase={view.phase} aria-live="polite" onPointerDown={spectatePlay ? spectateShow : undefined} style={{ '--mg-n': String(Math.max(1, view.participants.length)) } as CSSProperties}>
       <header className="mg-head">
         {/* ★★★ R145 — 휴대폰은 딱지 글자를 빼고 아이콘만(위 막대에 이미 "미니게임" · 폭 344 에서 게임 이름이 … 로 잘렸다) */}
         <span className="mg-badge" aria-label="미니게임">
@@ -196,7 +220,8 @@ export default function MinigameStage({ socket, view, players, myAccountId, isHo
         {/* ★★★ R057 — 미니게임만: 몇 번째 미니게임인지 */}
         {view.series && (
           <span className="badge mg-series mono" data-series={`${view.series.index}/${view.series.total}`}>
-            미니게임 {view.series.index}/{view.series.total}
+            <span className="mg-series-word">미니게임 </span>
+            {view.series.index}/{view.series.total}
           </span>
         )}
         {view.roundIndex >= 0 && view.phase !== 'final' && view.phase !== 'outro' && (
@@ -204,7 +229,12 @@ export default function MinigameStage({ socket, view, players, myAccountId, isHo
             {`${roundNo} / ${view.roundCount}판`}
           </span>
         )}
-        {view.spectating && <span className="badge off">구경 중</span>}
+        {/* ★★★ R174 — 딱지는 그 미니게임 내내 · PC 는 언제부터인지까지 · 자리가 좁은 휴대폰은 누르면 같은 안내 */}
+        {spectateWhen && (
+          <button type="button" className="badge off mg-spect" data-spectate-badge aria-label={spectateText(spectateWhen)} onClick={spectateShow}>
+            구경 중{!mobile && <span className="mg-spect-when">{spectateWhen}부터</span>}
+          </button>
+        )}
         <span className="mg-spacer" />
         {/* ★★★ R147 C — 수집 기준 날짜(D-299)는 머리 줄에서 판 안으로 옮겼다(QuizParts AsOfLine — 상품 이름 · 문제 · 줄기 글 아래) */}
         {/* ★★★ R143 A — 판 진행(play) 중에도 남은 초는 머리 줄 숫자 하나(판 안 시간 막대는 뺐다) · ★★★ R144 B 각도 · 원 · 사진 맞히기도 */}
@@ -325,6 +355,7 @@ export default function MinigameStage({ socket, view, players, myAccountId, isHo
           </p>
         </div>
       )}
+      {spectate.shown && spectateWhen && <SpectateCue text={spectateText(spectateWhen)} onClose={spectate.close} />}
     </section>
   );
 }

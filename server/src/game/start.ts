@@ -445,7 +445,7 @@ async function beginGame(room: Room, availableAtStart: number): Promise<boolean>
   // ── ★★★ R096 — 노래 맞히기: 기록 판(minigame_runs 'song' — 기다리지 않는다 · 실패해도 판은 간다) → 첫 곡(퀴즈 [문제 시작 공통 절차])
   if (songMode && room.game.song) {
     const run = room.game.song;
-    void openSongRun(gameId, room.id, roster.map((r) => ({ accountId: r.accountId, device: deviceOf(r.accountId), colorIndex: r.colorIndex }))).then((id) => (run.runId = id));
+    run.opened = openSongRun(gameId, room.id, roster.map((r) => ({ accountId: r.accountId, device: deviceOf(r.accountId), colorIndex: r.colorIndex }))).then((id) => (run.runId = id));
     console.log(`[song] ${room.id} 노래 맞히기 시작 — ${settings.songCount}곡 · 범위 ${songPool.length}곡 · 참가자 ${roster.length}명`);
     if (beginQuestion(room)) return true;
     finishGame(room, 'no_questions', '고른 범위의 노래가 없어 끝냈습니다.');

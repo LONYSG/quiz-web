@@ -115,8 +115,6 @@ export interface LiarRun {
   mode: LiarMode;
   store: TopicStore;
   experienced: Map<string, Set<string>>;
-  liarCount: Map<string, number>;
-  lastLiar: string | null;
   lastTopic: string | null;
   usedItems: Set<string>;
   cur: LiarRound | null;
@@ -226,12 +224,9 @@ export function liarModeFor(store: TopicStore, want: LiarMode): LiarMode {
   return liarTopics(store).some((s) => s.items.some((x) => x.liar && (x.fool?.length ?? 0) > 0)) ? 'fool' : 'basic';
 }
 
-/** ★ 라이어 — 덜 한 사람 먼저 · 바로 앞 라운드 라이어는 피함(가능하면) */
-export function pickLiar(participants: readonly string[], count: ReadonlyMap<string, number>, last: string | null): string {
-  const pool = participants.length > 1 ? participants.filter((a) => a !== last) : [...participants];
-  const min = Math.min(...pool.map((a) => count.get(a) ?? 0));
-  const cands = pool.filter((a) => (count.get(a) ?? 0) === min);
-  return cands[randomInt(cands.length)]!;
+/** ★★★ R174 (찬종 12-23 "무조건 계속 랜덤이야") — 라이어 = 그 판 참가자 전원 중 같은 확률로 하나. 지난 판을 보지 않는다(보면 누가 라이어인지 짐작된다 · 연달아 되는 것도 정상) */
+export function pickLiar(participants: readonly string[]): string {
+  return participants[randomInt(participants.length)]!;
 }
 
 /** 키워드 열쇠(이름 · 화면 이름 · 변형의 정규화 꼴 — 2자 이상) */
@@ -387,8 +382,6 @@ export function startLiarGame(room: Room, store: TopicStore, experienced: Map<st
     mode,
     store,
     experienced,
-    liarCount: new Map(),
-    lastLiar: null,
     lastTopic: null,
     usedItems: new Set(),
     cur: null,
@@ -414,9 +407,7 @@ function startRound(room: Room, now: number): boolean {
   }
   const forced = run.testNextLiar && participants.includes(run.testNextLiar) ? run.testNextLiar : null;
   run.testNextLiar = null;
-  const liar = forced ?? pickLiar(participants, run.liarCount, run.lastLiar);
-  run.liarCount.set(liar, (run.liarCount.get(liar) ?? 0) + 1);
-  run.lastLiar = liar;
+  const liar = forced ?? pickLiar(participants);
   run.lastTopic = word.set.topic;
   run.usedItems.add(word.item.id);
   const fools = run.mode === 'fool' ? (word.item.fool ?? []) : [];
@@ -524,13 +515,14 @@ function nextTurn(room: Room, r: LiarRound, now: number): void {
   broadcast(room);
 }
 
-export type LiarInputResult = 'ok' | 'not_now' | 'bad';
+/** ★★★ R174 — spectator = 이번 판을 구경 중인 사람이 냈다(화면이 '언제부터 함께하나'를 다시 알린다) */
+export type LiarInputResult = 'ok' | 'not_now' | 'bad' | 'spectator';
 
 /** ★ R101 — [토론 끝](참가자만 · 다시 누르면 취소) · ★★★ R139 접속한 참가자 전원이면 바로 투표(나간 사람은 빠진다) */
 export function liarDiscussEnd(room: Room, accountId: string, on: boolean = true): LiarInputResult {
   const r = room.game?.liar?.cur;
   if (!r || room.state !== 'LIAR' || r.phase !== 'discuss') return 'not_now';
-  if (!r.participants.includes(accountId)) return 'bad';
+  if (!r.participants.includes(accountId)) return 'spectator';
   if (on) r.discussDone.add(accountId);
   else r.discussDone.delete(accountId);
   maybeEndDiscuss(room, r, Date.now());
@@ -571,7 +563,8 @@ function maybeEndDiscuss(room: Room, r: LiarRound, now: number): void {
 export function liarVote(room: Room, accountId: string, target: string): LiarInputResult {
   const r = room.game?.liar?.cur;
   if (!r || room.state !== 'LIAR' || (r.phase !== 'vote' && r.phase !== 'revote')) return 'not_now';
-  if (!r.participants.includes(accountId) || target === accountId) return 'bad';
+  if (!r.participants.includes(accountId)) return 'spectator';
+  if (target === accountId) return 'bad';
   // ★ R087 — 바퀴마다 전원 대상 · ★★★ R139 재투표도 전원 대상(동점자끼리가 아니다)
   if (!r.participants.includes(target)) return 'bad';
   r.votes.set(accountId, target);
@@ -584,7 +577,8 @@ export function liarVote(room: Room, accountId: string, target: string): LiarInp
 export function liarFinal(room: Room, accountId: string, yes: boolean): LiarInputResult {
   const r = room.game?.liar?.cur;
   if (!r || room.state !== 'LIAR' || r.phase !== 'final') return 'not_now';
-  if (!r.participants.includes(accountId) || accountId === r.accused) return 'bad';
+  if (!r.participants.includes(accountId)) return 'spectator';
+  if (accountId === r.accused) return 'bad';
   r.finalVotes.set(accountId, yes);
   if (live(room, r.participants).filter((a) => a !== r.accused).every((a) => r.finalVotes.has(a))) endFinal(room, r, Date.now());
   else broadcast(room);
@@ -629,7 +623,8 @@ export function liarAppeal(room: Room, accountId: string): LiarInputResult {
 export function liarAppealVote(room: Room, accountId: string, yes: boolean): LiarInputResult {
   const r = room.game?.liar?.cur;
   if (!r || room.state !== 'LIAR' || r.phase !== 'appealVote') return 'not_now';
-  if (!r.participants.includes(accountId) || accountId === r.liar) return 'bad';
+  if (!r.participants.includes(accountId)) return 'spectator';
+  if (accountId === r.liar) return 'bad';
   r.appealVotes.set(accountId, yes);
   if (appealVoters(room, r).every((a) => r.appealVotes.has(a))) endAppeal(room, r, Date.now());
   else broadcast(room);

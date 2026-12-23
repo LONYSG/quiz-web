@@ -14232,3 +14232,28 @@ html.kb-open:where(.ui-mobile) .solo-play.solo-fit.solo-fit-tiny > .question-car
 .question-card.solo-q > .q-head > .qreport-btn::before { content: ''; position: absolute; inset: -9px -6px; }
 .solo-wq .solo-wq-ans:has(> .qreport-btn) { display: flex; flex-wrap: wrap; align-items: center; column-gap: 6px; }
 .solo-wq .solo-wq-ans > .qreport-btn { margin-left: auto; height: 28px; padding: 0 10px; font-size: 0.8rem; font-weight: 800; }
+/* =============================================================================
+   ★★★ R174 (찬종 12-23) — 도중에 들어온 사람의 "구경 중" (알림 꼴은 .liar-cue 그대로 — SpectateCue.tsx)
+   ============================================================================= */
+/* 미니게임 머리 줄 딱지 — 누르면 같은 안내 · 높이는 옛 딱지 그대로 · 손가락 자리는 위아래로 더(머리 줄 높이는 안 바뀐다) */
+button.badge.mg-spect { position: relative; margin: 0; min-height: 0; height: auto; display: inline-flex; align-items: center; gap: 5px; line-height: 1.5; font-family: inherit; white-space: nowrap; box-shadow: none; cursor: pointer; }
+button.badge.mg-spect::before { content: ''; position: absolute; inset: -11px -4px; }
+/* 구경 중인 사람의 꺼진 단추 · 입력칸은 누름을 판으로 넘긴다(꺼진 단추 위의 누름은 브라우저가 삼킨다) */
+.mg-card.spectating.mg-phase-play :is(button, input):disabled,
+.liar-card.spectating :is(button.liar-cell):disabled { pointer-events: none; }
+/* 라이어 키워드 자리 — 제시어(한 낱말)보다 긴 글이라 한 단 작게 */
+.liar-band .liar-band-word.liar-spect.dim { font-size: 1.05rem; color: var(--text-dim); }
+/* 휴대폰 = 주제 위 · 글 아래 두 줄(주제 이름이 길어도 글이 잘리지 않게 · 띠 높이 48 그대로) */
+.ui-mobile .liar-band[data-liar-band='spect'] { flex-direction: column; justify-content: center; gap: 0; }
+.ui-mobile .liar-band[data-liar-band='spect'] .liar-band-topic { max-width: 100%; line-height: 1.25; }
+.ui-mobile .liar-band .liar-band-word.liar-spect.dim { flex: 0 0 auto; max-width: 100%; font-size: 0.95rem; line-height: 1.25; }
+/* 휴대폰 미니게임 머리 줄 — 구경 딱지 자리는 장식 아이콘(게임기)을 빼서 낸다(게임 이름 · 판 수 · 시계는 그대로) */
+.ui-mobile .mg-card.spectating > .mg-head :is(.mg-badge, .mg-series-word) { display: none; }
+.ui-mobile .mg-card.spectating > .mg-head:has(> .mg-series) > .mg-round { display: none; }
+.ui-mobile .mg-card.spectating > .mg-head { gap: 6px; }
+/* 사무실 테마는 글꼴이 넓다 — 가장 긴 이름(사진 이름 맞히기 · 이 사진 몇 년도?)이 폴드 접은 화면에서도 들어가게 */
+[data-theme='office'].ui-mobile .mg-card.spectating > .mg-head > .mg-name { font-size: 0.88rem; }
+@media (max-width: 350px) { [data-theme='office'].ui-mobile .mg-card.spectating > .mg-head > .mg-name { font-size: 0.76rem; } }
+.ui-mobile .mg-card.spectating > .mg-head > button.badge.mg-spect { padding: 1px 6px; }
+.liar-assign-word.liar-spect.dim { font-size: 1.3rem; color: var(--text-dim); }
+.liar-now-spect { margin-left: 0.9em; }

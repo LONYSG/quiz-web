@@ -52,6 +52,8 @@ export interface SongRun {
   used: Set<string>;
   /** minigame_runs.id(기록 — 만들지 못하면 null · 판은 그대로 간다) */
   runId: string | null;
+  /** ★★★ R174 — 판 기록을 만드는 중(도중 입장자 넣기 · 판 끝 기록이 이 뒤에 줄 선다) */
+  opened?: Promise<string | null>;
   /** 곡 순번(1부터) → 곡 id — 평가 저장(round_index) */
   rounds: Map<number, string>;
 }
@@ -202,6 +204,20 @@ export async function openSongRun(gameId: string | null, roomId: string, players
   }
 }
 
+/** ★★★ R174 — 도중에 들어온 사람도 이 판의 참가자로(최종 순위가 minigame_players 에 남게) · 판 번호를 아직 만드는 중이면 그 뒤에 */
+export function joinSongRun(run: SongRun, player: { accountId: string; device: string | null; colorIndex: number }): void {
+  const added = songRunId(run).then((id) => (id ? insertRunPlayers(id, [player]) : undefined));
+  // 판 끝 기록(closeSongRun)이 이 줄보다 먼저 가지 않게 잇는다
+  run.opened = added.catch(() => undefined).then(() => run.runId);
+  fire('도중 입장', added);
+}
+const songRunId = (run: SongRun): Promise<string | null> => run.opened ?? Promise.resolve(run.runId);
+
+/** ★★★ R174 — 정답 공개 중에 들어온 사람도 그 곡을 들었다(퀴즈 recordResolvedWitness 와 같은 규칙) */
+export function recordSongWitness(run: SongRun, accountId: string, songId: string): void {
+  if (run.runId) fire('경험', recordItemExperiences([accountId], 'song', songId, run.runId));
+}
+
 /** 곡 하나 끝(공개) — round · 맞힌 사람 결과 · 경험(공개 순간 접속자) */
 export function recordSongResolved(run: SongRun, index: number, e: SongEntry, winner: string | null, ms: number | null, witnesses: readonly string[], reason: string): void {
   const runId = run.runId;
@@ -214,8 +230,6 @@ export function recordSongResolved(run: SongRun, index: number, e: SongEntry, wi
 
 /** 판 끝 — 최종 순위 */
 export function closeSongRun(run: SongRun, reason: 'completed' | 'force_ended' | 'abandoned', finals: readonly { accountId: string; rank: number; total: number }[]): void {
-  if (!run.runId) return;
-  const runId = run.runId;
-  fire('판 끝', withDbRetry(() => finishRun(runId, reason, finals.map((f) => ({ ...f, reward: 0 })))));
+  fire('판 끝', songRunId(run).then((id) => (id ? withDbRetry(() => finishRun(id, reason, finals.map((f) => ({ ...f, reward: 0 })))) : undefined)));
 }
 

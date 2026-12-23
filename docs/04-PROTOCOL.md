@@ -1108,6 +1108,7 @@ R003 명세는 `room.playerJoined { player }` 처럼 변경분만 보내는 형�
 | ★★ R088 설정 `liarMode` | `'basic' \| 'fool'`(기본 basic · 보낸 것만 바꿈) · `LiarView.mode` · `foolWord`(공개 때) · 바보형 라이어는 맞히기 · 공개 전까지 `amLiar: false` · `keyword` = 받은 단어 / `DrawView.diff`(공개 때 1~3) / 미니게임 `params.scope`(있을 때) · `minigame.feedback.hint`(겹치는 이름 안내) · `draw.chatRejected.reason 'ambiguous'` |
 | ★★ R087 `LiarView` 더함 · 투표 | `bout` · `bouts`(LIAR.VOTE_BOUTS 3) · vote 후보 = 전원(자기 빼고 — 지목됐던 사람도) · revote = 동률자(바퀴 안 REVOTES 2번) · `lastFinal{yes(죽인다), no(살린다), …, passed: yes > no}` · `liar.final { yes }` 의 뜻 = 죽인다 · liar_rounds.votes 각 기록에 `bout` |
 | 거름 | 때가 아니거나 이상한 값 → 본인에게 `liar.rejected { reason }`(오류 창 없음) |
+| ★ R174 구경 중에 냄 | 라이어 `liar.rejected { reason: 'spectator' }` · 미니게임 `minigame.spectating { token }`(S→C · 본인에게만) → 화면이 "구경 중! 다음 ○○부터 함께해요"를 다시 띄운다 |
 | `host.forceEnd` | LIAR 에서도 됨 |
 
 ## ★ R081 — 바뀐 것 (D-338 · 순서대로 · 빙고 · 마이그레이션 없음)

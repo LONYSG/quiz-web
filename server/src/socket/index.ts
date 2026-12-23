@@ -78,6 +78,7 @@ import {
   activeCount,
   addPlayer,
   createRoomObject,
+  deviceOf,
   generateRoomId,
   findRoomByCodeOrId,
   getRoom,
@@ -109,9 +110,9 @@ import { broadcastSystem } from '../rooms/systemChat.js';
 import type { Room } from '../rooms/types.js';
 import { currentSeq, nextSeq } from '../seq.js';
 import { liarAppeal, liarAppealVote, liarChatGate, liarDiscussEnd, liarFinal, liarHostVote, liarTestFirstSpeaker, liarTestNextLiar, liarTestStep, liarVote } from '../liar/engine.js';
-import { noteSongFail } from '../song/mode.js';
+import { joinSongRun, noteSongFail, recordSongWitness } from '../song/mode.js';
 import { friendGate, hiddenFor, publicClosed, siteOf } from '../site.js';
-import { drawChatGate, drawClear, drawFill, drawGiveUp, drawHint, drawKingVote, drawTestLongWord, drawTestNextDrawer, drawTestStep, drawRedo, drawReroll, drawStroke, drawUndo, rerollCostNow, rerollTicket, rerollUsedUp } from '../draw/engine.js';
+import { drawChatGate, drawClear, drawFill, drawGiveUp, drawHint, drawJoin, drawKingVote, drawTestLongWord, drawTestNextDrawer, drawTestStep, drawRedo, drawReroll, drawStroke, drawUndo, rerollCostNow, rerollTicket, rerollUsedUp } from '../draw/engine.js';
 import { setSpendAmount, spendPoints } from '../db/points.js';
 import {
   on,
@@ -1155,6 +1156,8 @@ function registerRoomHandlers(socket: Socket): void {
     ({ socket: s, room, session, payload }) => {
       // ★ R052 — 입력한 사람에게만 바로 알릴 것(사진 — 맞음/틀림)
       const r = submitMinigame(room, session.accountId, payload, (f) => s.emit('minigame.feedback', { token: payload.token, roundIndex: payload.roundIndex, ...f }));
+      // ★★★ R174 — 구경 중인 사람이 냈다 → 본인에게만 신호(화면이 "언제부터 함께하나"를 다시 띄운다)
+      if (r === 'not_participant') s.emit('minigame.spectating', { token: payload.token });
       // ★★ R064 (D-265 · 찬종 #29) — 게임 중 입력 하나가 걸러져도 오류 창을 띄우지 않는다(조용히 무시 · 다시 치면 된다).
       //   원인을 잡을 수 있게 서버 로그에만 남긴다(입력 값 자체는 남기지 않는다 — 칸 이름 · 기기 시간 · 서버 시간만).
       if (r === 'bad_input') {
@@ -1598,7 +1601,10 @@ async function onMidgameJoin(
         team: teamActive(room.settings) ? (player.team ?? null) : null,
       });
     }
-    const loaded = await loadExperienced([player.accountId]);
+    // ★★★ R174 — 노래 판이면 노래 들은 기록('song|<id>' — 시작 때와 같은 키)을 불러온다: 다음 곡은 그때그때 고르므로(pickNextSong) 이 뒤에 고르는 곡부터 이 사람까지 합쳐 "안 들어 본 곡 먼저"가 된다.
+    //   이 판의 참가자 기록(minigame_players)에도 넣는다 — 시작 명단만 있어 도중 입장자의 최종 순위가 남지 않았다.
+    if (game.song) joinSongRun(game.song, { accountId: player.accountId, device: deviceOf(player.accountId), colorIndex: player.colorIndex });
+    const loaded = game.song ? await loadAllItemExperiences([player.accountId]) : await loadExperienced([player.accountId]);
     const set = loaded.get(player.accountId) ?? new Set<string>();
     // ★ R052 — 퀴즈류 미니게임 경험도 (다음 미니게임 문항 선정에 쓴다)
     const mq = game.minigameQuiz;
@@ -1609,6 +1615,8 @@ async function onMidgameJoin(
     // ★ await 뒤 재확인. 그 사이 게임이 끝났거나 사람이 나갔을 수 있다
     if (room.game !== game) return;
     if (!room.players.has(player.accountId)) return;
+    // ★★★ R174 — 덮지 않고 합친다: 불러오는 사이(또는 나갔다 오기 전에) 이 판에서 보고 들은 것이 메모리에만 있을 수 있다
+    for (const k of game.experienced.get(player.accountId) ?? []) set.add(k);
     game.experienced.set(player.accountId, set);
 
     // ★ 현재 문제의 경험자 집합을 갱신한다
@@ -1643,8 +1651,14 @@ function recordResolvedWitness(room: NonNullable<ReturnType<typeof getRoom>>, ac
     set = new Set();
     game.experienced.set(accountId, set);
   }
-  if (set.has(q.questionId)) return;
-  set.add(q.questionId);
+  // ★★★ R174 — 노래는 키 · 표가 다르다(옛 코드는 곡 번호를 퀴즈 경험 표에 넣으려다 실패했다)
+  const key = q.song ? `song|${q.questionId}` : q.questionId;
+  if (set.has(key)) return;
+  set.add(key);
+  if (q.song) {
+    if (game.song) recordSongWitness(game.song, accountId, q.questionId);
+    return;
+  }
   if (game.gameId) {
     void recordExperiences({ accountIds: [accountId], questionId: q.questionId, gameId: game.gameId }).catch((err) =>
       logErr('[room] ★ 공개 구간 입장자 경험 기록 실패:', err),
@@ -1709,6 +1723,9 @@ function attachToRoom(
   // ★ 방장이 돌아왔으면 유예를 해제한다. 단 이미 이전되었다면 돌려주지 않는다 (Q-15).
   if (room.hostAccountId === session.accountId) room.hostGraceUntil = null;
 
+  // ★★★ R174 — 캐치마인드는 들어온 순간부터 지금 그림을 맞힌다(스냅샷보다 먼저 — 화면이 처음부터 참가자)
+  drawJoin(room, session.accountId);
+
   socket.emit('room.state', buildSnapshot(room, session.accountId, reason, currentSeq()));
 
   if (added.rejoined) {
@@ -1730,7 +1747,8 @@ function attachToRoom(
       activeCount: activeCount(room),
     });
     // ★★ 중간 참가 (guide 32절 / 01-GAME-RULES 13장)
-    //   ★ 시작 점수는 0 이고 이후 문제부터 정상적으로 점수를 얻는다.
+    //   ★ 시작 점수는 0. ★★★ R174 — 퀴즈 · 노래 · 캐치마인드는 **지금 나와 있는 문제부터** 맞히고 점수를 얻는다 ·
+    //     미니게임은 지금 미니게임만 · 라이어는 지금 판만 구경하고 그다음부터(docs/01 §13 표).
     //   ★ 경험 기록을 불러 게임 상태에 합친다 — 그러지 않으면 이 사람이
     //     이미 경험한 문제가 "미경험" 으로 취급되어 선정에 잘못 반영된다.
     if (room.game) void onMidgameJoin(room, added.player);

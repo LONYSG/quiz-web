@@ -79,6 +79,7 @@ import { makeR168 } from './bot-r168.mjs';
 import { makeR137 } from './bot-r137.mjs';
 import { makeR138 } from './bot-r138.mjs';
 import { makeR139 } from './bot-r139.mjs';
+import { makeR174 } from './bot-r174.mjs';
 import { guardExit } from './proc-lib.mjs';
 
 // ★★★ R060 (D-253) — 검사는 quizweb_test 만(실 DB 로 서버를 띄우지 않는다 · 없으면 npm run db:test-init)
@@ -148,6 +149,7 @@ const SCENARIO_ENV = {
   draw: { DRAW_ROUND_MS: '8000' },
   drawking: { DRAW_REVEAL_MS: '600' },
   draworder: { DRAW_REVEAL_MS: '600' },
+  midjoin: { RESOLVED_WAIT_MS: '600', MINIGAME_PHASE_SCALE: '0.05', MINIGAME_TEST_STEP: '1', TRIM_OFF: '1' },
   // ★ R096 — 곡 30초 → 17초(초성 15초 = 시작 2초 뒤) · 공개 2.5초(뒷북 · 평가)
   song: { SONG_MODE_PLAY_MS: '17000', RESOLVED_WAIT_MS: '2500' },
   mgcount: { MINIGAME_PHASE_SCALE: '0.05', DISCONNECT_REMOVE_MS: '1500' },
@@ -11446,6 +11448,11 @@ const SCENARIOS = {
     return checkSummary();
   },
   // ★★★ R173 — 그리는 순서(4명 3바퀴 × 3판 · 들고 남 한 판)
+  // ★★★ R174 — 도중에 들어온 사람(게임 다섯)
+  midjoin: async () => {
+    await makeR174({ Bot, withDb, sleep, expectTrue, answersForText, realIdOf, log })();
+    return checkSummary();
+  },
   draworder: async () => {
     const m = makeR139({ makeBots, Bot, withDb, sleep, expect, expectTrue, checkSummary, answersForText, postJson, log, topicsLoad });
     await m.r173order();

@@ -213,7 +213,7 @@ describe('R157 방장 바로 투표', () => {
     expect(eng.liarHostVote(r, 'p0')).toBe('bad');
     expect(eng.liarHostVote(r, 's9')).toBe('ok');
     expect(cur(r).phase).toBe('vote');
-    expect(eng.liarVote(r, 's9', 'p1')).toBe('bad');
+    expect(eng.liarVote(r, 's9', 'p1')).toBe('spectator');
   });
   it('방장이 나가 넘어가면 새 방장만 된다(옛 방장 무시)', () => {
     const r = begin({ n: 5 });

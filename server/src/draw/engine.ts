@@ -449,6 +449,17 @@ function startRound(room: Room, now: number): boolean {
   return true;
 }
 
+/**
+ * ★★★ R174 (찬종 12-23 "도중 참가한 사람은 얼마든지 중도참여가 가능해야해") — 그리는 중에 들어온 사람(다시 붙은 사람도)은 지금 그림부터 맞힌다.
+ *   입장 스냅샷을 만들기 **전에** 부른다. 정답 알림 · 그림왕 투표 중이면 아무것도 안 한다(답을 이미 봤다 → 다음 그림부터 저절로).
+ */
+export function drawJoin(room: Room, accountId: string): boolean {
+  const r = room.game?.draw?.cur;
+  if (!r || room.state !== 'DRAW' || r.phase !== 'draw' || !room.players.has(accountId) || r.participants.includes(accountId)) return false;
+  r.participants.push(accountId);
+  return true;
+}
+
 // ─────────────────────────────────────────────────────────────────────────────
 // 입력
 // ─────────────────────────────────────────────────────────────────────────────

@@ -23,6 +23,7 @@ import { setHostVoteMenu } from './hostVoteMenu.js';
 import { PlayClock } from './PlayClock.js';
 import { markFade } from './chatFade.js';
 import ConfirmModal from './ConfirmModal.js';
+import SpectateCue, { spectateFrom, spectateText, useSpectateCue } from './SpectateCue.js';
 
 interface Props {
   socket: Socket;
@@ -89,11 +90,18 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
   // ★★★ R161 3-2 — 결과 알림(verdict): 정체가 드러나면 "결과" · 살림은 아직 "변론" 칸(다음이 다시 토론)
   const step = ph === 'verdict' && view.verdict?.kind === 'alive' ? 3 : stepOf(ph);
 
+  // ★★★ R174 — 도중에 들어와 이번 판을 기다리는 사람에게만: "구경 중! 다음 판부터 함께해요"
+  const spectateLine = view.spectating ? spectateText(spectateFrom({ kind: 'liar', round: view.round, rounds: view.rounds })) : null;
+  const spectateShow = useRef<() => void>(() => undefined);
+
   // ── 알림(키워드 거부 · 늦은 표) — 카드 아래 한 줄(본인에게만)
   const [notice, setNotice] = useState<{ text: string; at: number } | null>(null);
   useEffect(() => {
     // ★★★ R142 E3 — 키워드가 든 글의 거부 안내는 채팅 칸의 안내 줄로(useRoom · 캐치마인드와 같은 길) — 여기는 늦은 표만
-    const onRejected = (p: { reason?: string }) => p?.reason === 'not_now' && setNotice({ text: '표가 늦게 도착했어요', at: Date.now() });
+    const onRejected = (p: { reason?: string }) => {
+      if (p?.reason === 'not_now') setNotice({ text: '표가 늦게 도착했어요', at: Date.now() });
+      if (p?.reason === 'spectator') spectateShow.current(); // ★★★ R174
+    };
     socket.on('liar.rejected', onRejected);
     return () => {
       socket.off('liar.rejected', onRejected);
@@ -115,6 +123,8 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
     }
     setPop({ who, mode });
   };
+  const spectate = useSpectateCue(view.spectating ? `liar:${view.round}` : null, pop !== null || ph === 'tie');
+  spectateShow.current = spectate.show;
   // 투표 창은 투표 단계에서만(단계가 바뀌면 닫는다)
   useEffect(() => {
     setPop((p) => (p?.mode === 'vote' && ph !== 'vote' && ph !== 'revote' ? null : p));
@@ -224,7 +234,9 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
         <span className="liar-band-topic">
           주제 <b data-liar-topic>{view.nameKo}</b>
         </span>
-        <span className="liar-band-word dim">{view.keyword ?? '구경 중'}</span>
+        <span className="liar-band-word liar-spect dim" data-spectate-line>
+          {view.keyword ?? spectateLine}
+        </span>
       </div>
     ) : view.amLiar && ph !== 'guess' ? (
       <div className="liar-band liar-me" data-liar-band="liar" data-liar-me="liar">
@@ -355,7 +367,10 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
     body = (
       <div className="liar-assign" data-liar-assign>
         {view.spectating ? (
-          <p className="liar-assign-word dim">구경 중</p>
+          // 알림이 떠 있는 동안은 자리만(같은 글이 뒤에 겹쳐 비치지 않게)
+          <p className="liar-assign-word liar-spect dim" data-spectate-line style={spectate.shown ? { visibility: 'hidden' } : undefined}>
+            {spectateLine}
+          </p>
         ) : view.amLiar ? (
           <p className="liar-assign-word liar-red">당신은 라이어입니다.</p>
         ) : (
@@ -536,7 +551,14 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
   }
 
   return (
-    <section className={`card liar-card liar-${ph}${mobile ? ' m' : ''}`} data-liar-phase={ph} data-liar-bout={view.bout} data-liar-step={step}>
+    <section
+      className={`card liar-card liar-${ph}${mobile ? ' m' : ''}${view.spectating ? ' spectating' : ''}`}
+      data-liar-phase={ph}
+      data-liar-bout={view.bout}
+      data-liar-step={step}
+      // ★★★ R174 — 구경 중인 사람이 찍을 수 없는 칸을 누르면 같은 안내(꺼진 단추는 css 가 누름을 판으로 넘긴다)
+      onPointerDown={view.spectating && isVote ? spectate.show : undefined}
+    >
       <header className="liar-head">
         {!mobile && <span className="mg-badge">라이어 게임</span>}
         <span className="mono liar-round">
@@ -585,6 +607,8 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
       {nowLine && (
         <p className="liar-now" data-liar-now={ph} aria-live="polite">
           {nowLine}
+          {/* ★★★ R174 — 결과 · 이의제기에는 키워드 띠가 없다 → 언제부터 함께하나를 이 줄에 */}
+          {spectateLine && !keyband && ph !== 'assign' && <span className="liar-now-spect" data-spectate-line>{spectateLine}</span>}
         </p>
       )}
       {/* ★★★ R143 A — 남은 시간은 머리 줄 숫자 하나(줄어드는 막대 뺌 · 모든 게임 같게) */}
@@ -618,7 +642,8 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
         <ConfirmModal kind="liar-host-vote" title="바로 투표로 넘길까요?" actions={[{ label: '넘기기', tone: 'calm', onClick: hostVoteSend }]} onCancel={() => setHvAsk('')} />
       )}
       {ph === 'tie' && view.tie && <TiePop tie={view.tie} nameOf={nameOf} colorOf={colorOf} />}
-      {cueShown && !pop && ph !== 'tie' && (
+      {spectate.shown && spectateLine && <SpectateCue text={spectateLine} onClose={spectate.close} />}
+      {cueShown && !pop && !spectate.shown && ph !== 'tie' && (
         <div className="liar-cue-wrap" aria-hidden="false">
           <p
             className="liar-cue"
