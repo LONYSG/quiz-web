@@ -1,0 +1,1579 @@
+{
+ "rev": "r4",
+ "batch": "material-05",
+ "cards": [
+  {
+   "id": 3453,
+   "hash": "98602aa509456767",
+   "card": {
+    "question": "스카치테이프와 포스트잇으로 유명하며, N95 마스크도 개발한 미국 기업은 어디일까요?",
+    "answer": "3M",
+    "also": [
+     "쓰리엠",
+     "3엠",
+     "스리엠"
+    ],
+    "hint": "동료 아서 프라이는 찬송가 책의 책갈피를 고정하려고 약한 접착제를 써 보자는 생각을 했습니다.",
+    "explain": "포스트잇은 1980년 미국 전역에 출시됐습니다. 접착제를 만든 실버는 그 전 5년 동안 사내에서 알렸지만 지지를 얻지 못했습니다.",
+    "path": "생활·상식 > 브랜드·기업 > 기업 창업·역사",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "한 직원의 책갈피 일화는 회사 이름으로 이어지지 않는다",
+       "by": "AB"
+      },
+      {
+       "key": "voice",
+       "text": "동료 아서 프라이는",
+       "why": "누구의 동료인지 앞말이 없어 문장이 뜬다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "voice",
+       "text": "그 전 5년 동안 사내에서 알렸지만",
+       "why": "무엇을 알렸는지 목적어가 없다",
+       "by": "A"
+      },
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "실버가 “그 전 5년” 알림",
+       "why": "맞는 사실: 실버는 1968년에 접착제를 만든 뒤 5년 동안 사내에서 알렸지만 지지를 얻지 못했다."
+      },
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "'그 전 5년'(출시 앞 5년으로 읽힘) 동안 지지를 못 얻음 — 문서의 5년은 1968년 발명 뒤이고 1974년 프라이가 착안",
+       "why": "맞는 사실: 실버는 1968년에 접착제를 만든 뒤 5년 동안 사내에서 알렸지만 지지를 얻지 못했다."
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "3M",
+    "쓰리엠",
+    "3엠",
+    "스리엠"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "N95 개발",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "N95 개발",
+       "url": "https://en.wikipedia.org/w/index.php?title=3M&action=raw",
+       "quote": "was developed by 3M and approved in 1972."
+      }
+     ],
+     "line": {
+      "key": "q2",
+      "v": "ok",
+      "url": "https://www.neatorama.com/story/The-Origin-Story-Of-The-N95-Mask/",
+      "quote": "developed by 3M, according to the company, and approved on May 25, 1972"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1980년 전국 출시",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1980년 전국 출시",
+       "url": "https://en.wikipedia.org/w/index.php?title=Post-it_note&action=raw",
+       "quote": "Post-its were launched across the United States in 1980."
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1980년 전국 출시",
+       "url": "https://en.wikipedia.org/w/index.php?title=Post-it_note&action=raw",
+       "quote": "Post-its were launched across the United States in 1980."
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?action=raw&title=Arthur_Fry",
+      "quote": "Post-it Notes were released to the national market in 1980."
+     }
+    },
+    {
+     "at": "q",
+     "text": "N95 마스크 개발",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "N95 마스크 개발",
+       "url": "https://en.wikipedia.org/w/index.php?title=3M&action=raw",
+       "quote": "The [[N95 respirator]] mask was developed by 3M and approved in 1972."
+      }
+     ],
+     "line": {
+      "key": "q7",
+      "v": "ok",
+      "url": "https://www.neatorama.com/story/The-Origin-Story-Of-The-N95-Mask/",
+      "quote": "developed by 3M, according to the company, and approved on May 25, 1972"
+     }
+    },
+    {
+     "at": "exp",
+     "ev": [
+      {
+       "by": "A",
+       "v": "wrong",
+       "text": "실버가 “그 전 5년” 알림",
+       "url": "https://en.wikipedia.org/w/index.php?title=Post-it_note&action=raw",
+       "quote": "For five years, Silver promoted his \"solution without a problem\" within 3M"
+      }
+     ],
+     "arb": {
+      "n": "g27",
+      "v": "wrong",
+      "why": "\"그 전 5년\"은 앞 문장의 1980년 출시 바로 앞 5년으로 읽힘. 문서의 5년은 1968년 접착제 개발 뒤이고, 1974년에는 세미나를 들은 프라이가 쓰임을 떠올림.",
+      "right": "실버는 1968년에 접착제를 만든 뒤 5년 동안 사내에서 알렸지만 지지를 얻지 못했다.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Post-it_note&action=raw",
+      "quote": "For five years, Silver promoted his \"solution without a problem\" within 3M both informally and through seminars, but failed to gain adherents."
+     }
+    },
+    {
+     "at": "exp",
+     "ev": [
+      {
+       "by": "B",
+       "v": "wrong",
+       "text": "'그 전 5년'(출시 앞 5년으로 읽힘) 동안 지지를 못 얻음 — 문서의 5년은 1968년 발명 뒤이고 1974년 프라이가 착안",
+       "url": "https://en.wikipedia.org/w/index.php?title=Post-it_note&action=raw",
+       "quote": "For five years, Silver promoted his \"solution without a problem\" within 3M both informally and through seminars, but failed to gain adherents."
+      }
+     ],
+     "arb": {
+      "n": "g28",
+      "v": "wrong",
+      "why": "지지를 못 얻은 것은 맞지만 때가 어긋남. 1977년에 이미 시험 판매를 했으므로 1980년 출시 바로 앞 5년이 아니라 1968년 개발 뒤의 5년임.",
+      "right": "실버는 1968년에 접착제를 만든 뒤 5년 동안 사내에서 알렸지만 지지를 얻지 못했다.",
+      "url": "https://en.wikipedia.org/w/index.php?title=Post-it_note&action=raw",
+      "quote": "For five years, Silver promoted his \"solution without a problem\" within 3M both informally and through seminars, but failed to gain adherents."
+     }
+    }
+   ]
+  },
+  {
+   "id": 9354,
+   "hash": "1ca0dc055d155b03",
+   "card": {
+    "question": "얼 터퍼가 고안한 종 모양의 플라스틱 용기로 시작한 미국 가정용 밀폐 용기 브랜드는 무엇일까요?",
+    "answer": "타파웨어",
+    "also": [
+     "터퍼웨어",
+     "Tupperware",
+     "타퍼웨어"
+    ],
+    "hint": "판매원이 용기에 넣은 당근과 다른 방식으로 보관한 당근을 비교해 보도록 권했습니다.",
+    "explain": "회사는 가정집에서 모임을 열어 용기를 직접 팔았습니다. 판매원 출신 브라우니 와이즈는 이런 모임을 늘렸고 1951년 회사에 영입됐습니다.",
+    "path": "생활·상식 > 브랜드·기업 > 기업 창업·역사",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "both",
+     "issues": [
+      {
+       "key": "Q9",
+       "text": "",
+       "why": "인정 답 “터퍼웨어”가 질문의 “터퍼”에 갈래말 “웨어”만 붙이면 나온다 / 모자란 단서: 사람 이름 없이도 알아볼 특징(집에 모여 파는 방문 판매 모임) / 터퍼 → 터퍼웨어",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "판매 시연 일화는 밀폐 용기 가운데 어느 브랜드인지 떠올리게 하지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "explain"
+   ],
+   "finalAnswers": [
+    "타파웨어",
+    "터퍼웨어",
+    "Tupperware",
+    "타퍼웨어"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "와이즈의 모임, 1951년",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "와이즈의 모임, 1951년",
+       "url": "https://en.wikipedia.org/w/index.php?title=Tupperware&action=raw",
+       "quote": "started organizing more of these parties and was soon made vice president of marketing in 1951."
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?action=raw&title=Brownie_Wise",
+      "quote": "invited Wise to be vice president of Tupperware Home Parties in 1951"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "가정 모임 판매, 와이즈 1951년",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "가정 모임 판매, 와이즈 1951년",
+       "url": "https://en.wikipedia.org/w/index.php?title=Tupperware&action=raw",
+       "quote": "started organizing more of these parties and was soon made vice president of marketing in 1951."
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?action=raw&title=Brownie_Wise",
+      "quote": "invited Wise to be vice president of Tupperware Home Parties in 1951"
+     }
+    }
+   ]
+  },
+  {
+   "id": 11331,
+   "hash": "fd7bf2b8df836e3e",
+   "card": {
+    "question": "작은 신문 판형을 가리키는 말로 1880년대 말 런던의 제약회사가 압축 알약에 붙인 이름에서 온 것은 무엇일까요?",
+    "answer": "타블로이드",
+    "also": [
+     "타블로이드판"
+    ],
+    "hint": "판형에서 더 나아가 선정성을 앞세우는 황색 언론을 가리킬 때도 쓰입니다.",
+    "explain": "영국과 영연방에서 일부 타블로이드 신문은 ‘레드 톱’으로 불렸습니다. 지면 상단의 신문 제호를 빨간 잉크로 인쇄했기 때문입니다.",
+    "path": "생활·상식 > 브랜드·기업 > 상표가 된 상품명",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "1880년대 말 런던 제약회사 압축 알약 이름",
+       "why": "맞는 사실: 1884년 런던의 제약회사 버로스 웰컴이 압축 알약에 붙여 상표로 등록한 이름"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "hint",
+    "explain"
+   ],
+   "finalAnswers": [
+    "타블로이드",
+    "타블로이드판"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "1880년대 말 런던 제약회사 압축 알약 이름",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1880년대 말 런던 제약회사 압축 알약 이름",
+       "url": "https://en.wikipedia.org/w/index.php?title=Tabloid_(newspaper_format)&action=raw",
+       "quote": "they marketed as \"Tabloid\" pills in the late 1880s."
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1880년대 말 런던 제약회사의 압축 알약 이름",
+       "url": "https://en.wikipedia.org/w/index.php?title=Tabloid_(newspaper_format)&action=raw",
+       "quote": "to the compressed [[Tablet (pharmacy)|tablets]] they marketed as \"Tabloid\" pills in the late 1880s"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "wrong",
+      "url": "https://worldwidewords.org/tw-tab1.html",
+      "quote": "this was registered as a trademark in 1884",
+      "gist": "압축 알약에 Tabloid 라는 이름을 붙여 상표로 올린 것은 1884년(1880년대 중반)이라 \"1880년대 말\"이 아님. wordorigins.org(1884 · 1885년 Lancet 에 이미 tabloids)와 영문 Henry Wellcome 위키(1884 trademark)도 같음"
+     }
+    }
+   ]
+  },
+  {
+   "id": 2832,
+   "hash": "c018af07068af3fe",
+   "card": {
+    "question": "스코틀랜드에서 물과 맥아 보리로 만들고 참나무 통에서 최소 3년 숙성하는 위스키는 무엇일까요?",
+    "answer": "스카치",
+    "also": [
+     "스카치 위스키"
+    ],
+    "hint": "발렌타인·시바스 리갈·글렌리벳이 여기에 속합니다.",
+    "explain": "스카치 위스키 브랜드인 발베니·글렌피딕·그랜츠는 한 회사의 브랜드로 소개됩니다.",
+    "path": "생활·상식 > 술·음료 > 위스키·증류주",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "both",
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "정답이 무엇인지와 이어지는 말 없이 세 브랜드의 소속 회사라는 곁가지만 있음",
+       "by": "AB"
+      },
+      {
+       "key": "voice",
+       "text": "브랜드인 발베니·글렌피딕·그랜츠는 한 회사의 브랜드로 소개됩니다",
+       "why": "\"브랜드인 …은 …브랜드로\"가 겹치고 \"소개됩니다\"가 번역 투",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "스카치",
+    "스카치 위스키",
+    "스코치 위스키"
+   ],
+   "values": {
+    "addAlso": [
+     "스코치 위스키"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "스코틀랜드에서 물과 맥아 보리로 만들고 참나무 통에서 최소 3년 숙성",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "스코틀랜드에서 물과 맥아 보리로 만들고 참나무 통에서 최소 3년 숙성",
+       "url": "https://en.wikipedia.org/w/index.php?title=Scotch_whisky&action=raw",
+       "quote": "Is produced at a distillery in Scotland from water and malted barley"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "스코틀랜드에서 물과 맥아 보리로 만들고 3년 이상 숙성",
+       "url": "https://en.wikipedia.org/w/index.php?title=Scotch_whisky&action=raw",
+       "quote": "at a distillery in Scotland from water and malted barley"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://www.legislation.gov.uk/uksi/2009/2890/regulation/3/made",
+      "quote": "at a distillery in Scotland from water and malted barley … matured for a period of not less than three years"
+     }
+    }
+   ]
+  },
+  {
+   "id": 12906,
+   "hash": "108833bbbcbdd41f",
+   "card": {
+    "question": "일본에서 만든 표현 가운데 영어 낱말처럼 들려도 영어권에서는 통하지 않거나 다른 뜻으로 쓰이는 표현을 통틀어 무엇이라고 할까요?",
+    "answer": "일본어식 영어",
+    "also": [
+     "와세이에이고",
+     "화제영어",
+     "일본식 영어",
+     "와세이 영어",
+     "재플리시"
+    ],
+    "hint": "개인용 컴퓨터를 パソコン처럼 줄여 부르는 경우도 있습니다.",
+    "explain": "일본어식 영어의 예로 야구의 デッドボール이 있습니다. 일본에서는 타자의 몸에 맞은 공을 이렇게 부르는데 영어권에서는 같은 상황을 hit by pitch라고 합니다.",
+    "path": "생활·상식 > 세계 언어·어원 > 외국어 표현",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "both",
+     "issues": [
+      {
+       "key": "Q9",
+       "text": "",
+       "why": "질문의 조각을 붙이기만 하면 인정 답 \"일본식 영어\"가 되고 대표 정답도 그 모양 / 모자란 단서: \"일본\"과 \"영어\"를 그대로 쓰지 않는 대표 단서(예: 실제 보기를 앞세운 설명) / \"일본 + 영어 → 일본식 영어\"",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "voice",
+       "text": "パソコン처럼 줄여 부르는 경우도 있습니다",
+       "why": "읽는 법(파소콘) 없이 일본 글자만 있어 한국 사람이 읽지 못함",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "explain"
+   ],
+   "finalAnswers": [
+    "일본어식 영어",
+    "와세이에이고",
+    "화제영어",
+    "일본식 영어",
+    "와세이 영어",
+    "재플리시"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 4368,
+   "hash": "f929035da5557fa3",
+   "card": {
+    "question": "습지에 덜 썩은 식물이 쌓여 생긴 연료로, 위스키에 스모키한 향을 입히려고 보리를 말릴 때 태우는 연료는 무엇일까요?",
+    "answer": "피트",
+    "also": [
+     "이탄",
+     "토탄"
+    ],
+    "hint": "아일랜드와 스코틀랜드에서는 손으로 떠내 햇볕에 말린 뒤 요리와 집 난방에도 썼습니다.",
+    "explain": "위스키의 이 향은 페놀 함량을 ppm으로 나타냅니다. 옥토모어 같은 드문 종류는 100ppm을 넘기도 합니다.",
+    "path": "생활·상식 > 술·음료 > 위스키·증류주",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "both",
+     "issues": [
+      {
+       "key": "voice",
+       "text": "위스키의 이 향은 페놀 함량을 ppm으로 나타냅니다",
+       "why": "향이 함량을 나타낸다는 꼴로 주어와 서술어가 어긋남(향의 세기를 페놀 함량으로 나타낸다는 뜻)",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "피트",
+    "이탄",
+    "토탄"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "페놀 ppm, 옥토모어 100ppm 초과",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "페놀 ppm, 옥토모어 100ppm 초과",
+       "url": "https://en.wikipedia.org/w/index.php?title=Peat&action=raw",
+       "quote": "the whisky can have more than 100 ppm of phenol"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "ppm 표시·옥토모어 100ppm 초과",
+       "url": "https://en.wikipedia.org/w/index.php?title=Peat&action=raw",
+       "quote": "the whisky can have more than 100 ppm of phenol"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://whiskyadvocate.com/octomore-15-single-malt-bruichladdich",
+      "quote": "comes in at a sky-high 307.2 ppm"
+     }
+    }
+   ]
+  },
+  {
+   "id": 12250,
+   "hash": "1a90165b69a3b4e9",
+   "card": {
+    "question": "이탈리아에서 포도를 짜고 남은 찌꺼기로 만드는 브랜디는 무엇일까요?",
+    "answer": "그라파",
+    "also": [],
+    "hint": "유럽 연합에서 이름을 보호합니다.",
+    "explain": "그라파는 포도주를 만들고 남은 찌꺼기를 버리지 않고 쓰려고 만든 술입니다. 알코올 도수는 35도에서 60도에 이릅니다.",
+    "path": "생활·상식 > 술·음료 > 위스키·증류주",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "유럽 연합이 이름을 보호하는 술과 식품은 아주 많아 그라파로 좁혀지지 않음",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "남은 것을 쓰려고 만듦, 35~60도",
+       "why": "맞는 사실: 그라파의 알코올 도수는 법으로 37.5도 이상이어야 하며 흔히 40~60도다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "그라파"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "남은 것을 쓰려고 만듦, 35~60도",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "남은 것을 쓰려고 만듦, 35~60도",
+       "url": "https://en.wikipedia.org/w/index.php?title=Grappa&action=raw",
+       "quote": "made to prevent waste by using these leftovers"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "버리지 않으려 만듦·35~60도",
+       "url": "https://en.wikipedia.org/w/index.php?title=Grappa&action=raw",
+       "quote": "made to prevent waste by using these leftovers"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "wrong",
+      "url": "https://www.legislation.gov.uk/eur/2019/787/annex/I/adopted",
+      "quote": "grape marc spirit or grape marc shall be 37,5",
+      "gist": "그라파(포도 찌꺼기 증류주)의 법정 최저 도수는 37.5% — \"35도에서\"는 틀림(이탈리아어 위키도 37,5%, 위로는 정한 한도가 없음). 남은 찌꺼기를 쓰려고 만들었다는 부분은 difford·whiskyadvocate 와 맞음"
+     }
+    }
+   ]
+  },
+  {
+   "id": 1580,
+   "hash": "7d1c841993c76711",
+   "card": {
+    "question": "붉은 포도로 흰 와인을 만들 때 색소가 녹지 않도록 포도즙과 오래 접촉시키지 않는 부분은 무엇일까요?",
+    "answer": "껍질",
+    "also": [
+     "포도껍질",
+     "과피"
+    ],
+    "hint": "탄닌이라는 떫은맛 성분과도 관련된 포도의 바깥 부분입니다.",
+    "explain": "흰 와인은 포도의 색 없는 과육을 발효시켜 만듭니다. 껍질의 색이 어떻든 재료가 될 수 있습니다.",
+    "path": "생활·상식 > 술·음료 > 와인",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "both",
+     "issues": [
+      {
+       "key": "voice",
+       "text": "껍질의 색이 어떻든 재료가 될 수 있습니다",
+       "why": "무엇이 재료가 되는지(포도) 주어가 빠짐",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "껍질",
+    "포도껍질",
+    "과피"
+   ],
+   "values": {
+    "grade": 2
+   },
+   "known": []
+  },
+  {
+   "id": 9418,
+   "hash": "4de6e36175ea5273",
+   "card": {
+    "question": "15세기에 쓰인 것으로 추정되고 판독되지 않은 기호와 그림으로 유명한 책은 무엇일까요?",
+    "answer": "보이니치 필사본",
+    "also": [
+     "보이니치 문서",
+     "보이니치 사본",
+     "보이니치"
+    ],
+    "hint": "1969년부터 예일대학교의 희귀 서적 도서관에 보관돼 있습니다.",
+    "explain": "옛 소장자 바레시는 서고의 이 수수께끼를 풀고 싶었습니다. 그는 글자의 일부를 두 번이나 베껴 로마의 키르허에게 보내 단서를 부탁했습니다. 오늘날에도 글로 읽을 수 있는 내용인지, 의미 없는 기호를 정교하게 늘어놓은 것인지는 확실하지 않습니다.",
+    "path": "생활·상식 > 세계 언어·어원 > 문자 체계",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "보관 연도와 소장처라서 책 이름을 모르는 사람을 답으로 데려가지 않음",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "differ": true,
+     "issues": [
+      {
+       "key": "voice",
+       "text": "옛 소장자 바레시는 서고의 이 수수께끼를 풀고 싶었습니다",
+       "why": "\"서고의 이 수수께끼\"가 번역 투라 무엇을 가리키는지 바로 들어오지 않음",
+       "by": "A"
+      },
+      {
+       "key": "E3",
+       "text": "",
+       "why": "앞의 두 문장이 옛 소장자가 편지를 보낸 이야기라 책 자체가 무엇인지보다 곁가지가 길다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "보이니치 필사본",
+    "보이니치 문서",
+    "보이니치 사본",
+    "보이니치"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "1969년부터 예일대 희귀 서적 도서관",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1969년부터 예일대 희귀 서적 도서관",
+       "url": "https://en.wikipedia.org/w/index.php?title=Voynich_manuscript&action=raw",
+       "quote": "Since 1969, it has been held in [[Yale University]]'s"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1969년부터 예일 희귀 서적 도서관",
+       "url": "https://en.wikipedia.org/w/index.php?title=Voynich_manuscript&action=raw",
+       "quote": "Since 1969, it has been held in [[Yale University]]'s [[Beinecke Rare Book and Manuscript Library]]"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://pre1600ms.beinecke.library.yale.edu/docs/pre1600.ms408.HTM",
+      "quote": "Given to the Beinecke Library in 1969"
+     }
+    }
+   ]
+  },
+  {
+   "id": 9902,
+   "hash": "9360c54e65068377",
+   "card": {
+    "question": "왕좌에 앉은 신하 머리 위에 말총 한 가닥으로 매달아 둔 칼에서 유래한 표현은 무엇일까요?",
+    "answer": "다모클레스의 검",
+    "also": [
+     "다모클레스의 칼"
+    ],
+    "hint": "오늘날 뉴스에서는 언제 닥칠지 모르는 위험을 이 말에 빗댑니다.",
+    "explain": "전해지는 이야기에 따르면, 디오니시오스 왕은 왕의 삶을 부러워한 다모클레스에게 호사에 따르는 불안도 느껴 보게 하려 했습니다. 머리 위에 매달린 칼을 본 다모클레스는 음식 맛도 모른 채 그 자리에서 물러나게 해 달라고 빌었다고 합니다.",
+    "path": "생활·상식 > 세계 언어·어원 > 외국어 표현",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "위험의 비유라는 뜻풀이라서 떠오르는 장면이 질문의 매달린 칼로 되돌아옴",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "다모클레스의 검",
+    "다모클레스의 칼"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 9738,
+   "hash": "bac3e7640b485d27",
+   "card": {
+    "question": "포도주 병에 박힌 마개를 잡아 뽑는 데 쓰는 도구는 무엇일까요?",
+    "answer": "코르크 따개",
+    "also": [
+     "와인 오프너",
+     "코르크스크루",
+     "와인 따개",
+     "포도주 따개"
+    ],
+    "hint": "영어 문헌에는 이 도구가 1681년에 이미 등장합니다.",
+    "explain": "병마개를 뽑는 도구 가운데에는 아주 작은 병에 맞춘 것도 있었습니다. 바롤로의 코르크 따개 박물관은 17세기 중반 무렵 향수병이나 약병을 열 수 있는 작은 따개도 만들어진 것으로 봅니다.",
+    "path": "생활·상식 > 술·음료 > 와인",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "첫 등장 연도라서 도구를 떠올리는 데 이어지지 않음",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "both",
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "아주 작은 병용 따개라는 곁가지만 있고 흔히 아는 도구의 원리·쓰임은 없음",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "코르크 따개",
+    "와인 오프너",
+    "코르크스크루",
+    "와인 따개",
+    "포도주 따개",
+    "코르크스크류",
+    "포도주 오프너"
+   ],
+   "values": {
+    "addAlso": [
+     "코르크스크류",
+     "포도주 오프너"
+    ]
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "영어 문헌에 1681년 등장",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "영어 문헌에 1681년 등장"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://www.guinnessworldrecords.com/world-records/630186-oldest-corkscrew",
+      "quote": "the first written reference to a corkscrew in English dates to 1681"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "바롤로 박물관: 17세기 중반 향수병·약병용 작은 따개",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "바롤로 박물관: 17세기 중반 향수병·약병용 작은 따개"
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "바롤로 박물관의 17세기 중반 작은 따개"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://www.museodeicavatappi.it/storia-del-cavatappi/",
+      "quote": "a partire dalla metà del XVII secolo. Contemporanea sembra essere anche",
+      "gist": "바롤로 코르크 따개 박물관 누리집: 17세기 중반 무렵 향수병·약병을 여는 작은 따개도 함께 나온 것으로 보임"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "1681년 영어 문헌",
+     "ev": [
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "1681년 영어 문헌"
+      }
+     ],
+     "line": {
+      "key": "hint6",
+      "v": "ok",
+      "url": "https://www.guinnessworldrecords.com/world-records/630186-oldest-corkscrew",
+      "quote": "the first written reference to a corkscrew in English dates to 1681"
+     }
+    }
+   ]
+  },
+  {
+   "id": 1585,
+   "hash": "896cc237963dd323",
+   "card": {
+    "question": "와인이나 커피의 성질에 영향을 주는 토양과 기후 등 산지의 환경을 이르는 프랑스 말은 무엇일까요?",
+    "answer": "테루아",
+    "also": [
+     "테루아르",
+     "떼루아",
+     "떼루아르"
+    ],
+    "hint": "프랑스의 원산지 통제 제도인 AOC의 바탕이 되는 개념입니다.",
+    "explain": "부르고뉴 수도사들은 오랜 세월 땅 구획마다 와인이 어떻게 다른지 관찰했습니다.",
+    "path": "생활·상식 > 술·음료 > 와인",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "AOC를 아는 사람만 이어지고 모르는 사람에게는 프랑스 와인 용어 전반이 해당",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "테루아",
+    "테루아르",
+    "떼루아",
+    "떼루아르"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 2641,
+   "hash": "5ab91082c8563864",
+   "card": {
+    "question": "말투나 낱말 선택에 따라 달라지는 어감의 미묘한 차이나 느낌을 이르는 외래어는 무엇일까요?",
+    "answer": "뉘앙스",
+    "also": [],
+    "hint": "음악의 음색이나 색상 사이의 미묘한 차이도 가리킵니다.",
+    "explain": "영어 nuance는 프랑스어 nuance에서 빌려 온 말입니다. 프랑스어 단어에는 그늘과 빛깔이라는 뜻도 있습니다.",
+    "path": "생활·상식 > 세계 언어·어원 > 외국어 표현",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "\"미묘한 차이\"라는 질문의 뜻풀이를 대상만 음색·색상으로 바꿔 되풀이",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "뉘앙스"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 906,
+   "hash": "5c122cd2c849a0c2",
+   "card": {
+    "question": "곱게 간 원두에 높은 압력으로 뜨거운 물을 통과시켜, 보통 25~30초 동안 진하게 뽑는 커피는 무엇일까요?",
+    "answer": "에스프레소",
+    "also": [],
+    "hint": "한 잔의 양은 보통 25~30mL로 적습니다.",
+    "explain": "1901년 루이지 베체라가 한 잔씩 뽑는 기계의 특허를 출원했고, 파보니는 압력을 빼는 장치를 더해 1905년부터 기계를 팔았습니다.",
+    "path": "생활·상식 > 술·음료 > 커피·차",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "voice",
+       "text": "한 잔의 양은 보통 25~30mL로 적습니다",
+       "why": "\"적습니다\"가 번역 투(말할 것은 \"양은 25~30mL 정도입니다\")",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "에스프레소",
+    "에스프레소 커피",
+    "카페 에스프레소"
+   ],
+   "values": {
+    "addAlso": [
+     "에스프레소 커피",
+     "카페 에스프레소"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "곱게 간 원두, 높은 압력, 25~30초",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "곱게 간 원두, 높은 압력, 25~30초",
+       "url": "https://en.wikipedia.org/w/index.php?title=Espresso&action=raw",
+       "quote": "usually 25–30 seconds"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://coffeegeek.com/opinions/state-of-coffee/an-espresso-glossary/",
+      "quote": "was between 25 and 30 seconds"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "한 잔 25~30mL",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "한 잔 25~30mL",
+       "url": "https://en.wikipedia.org/w/index.php?title=Espresso&action=raw",
+       "quote": "typically 25–30 ml"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "한 잔 25~30mL",
+       "url": "https://en.wikipedia.org/w/index.php?title=Espresso&action=raw",
+       "quote": "typically 25–30 ml"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?action=raw&title=Lungo",
+      "quote": "A normal serving of espresso takes from 18 to 30 seconds to pull, and fills {{convert|25-30| ml|1}}"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1901 베체라 특허 출원, 파보니가 압력 빼는 장치·1905년 판매",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1901 베체라 특허 출원, 파보니가 압력 빼는 장치·1905년 판매",
+       "url": "https://en.wikipedia.org/w/index.php?title=Espresso&action=raw",
+       "quote": "He modified the design by adding a mechanism to release pressure and in 1905 began to sell machines"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1901년 특허·1905년 판매",
+       "url": "https://en.wikipedia.org/w/index.php?title=Espresso&action=raw",
+       "quote": "in 1905 began to sell machines"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?action=raw&title=Luigi_Bezzera",
+      "quote": "who founded the company [[La Pavoni]] in 1905",
+      "gist": "압력 빼는 밸브는 wholelattelove 글에도 있음. 다만 특허를 산 해(1903)를 생산 시작으로 읽는 글도 있음"
+     }
+    },
+    {
+     "at": "rel",
+     "text": "25~30초 추출",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "25~30초 추출",
+       "url": "https://en.wikipedia.org/w/index.php?title=Espresso&action=raw",
+       "quote": "usually 25–30 seconds"
+      }
+     ],
+     "line": {
+      "key": "rel6",
+      "v": "ok",
+      "url": "https://coffeegeek.com/opinions/state-of-coffee/an-espresso-glossary/",
+      "quote": "was between 25 and 30 seconds"
+     }
+    }
+   ]
+  },
+  {
+   "id": 1367,
+   "hash": "bd5b54fb3331845f",
+   "card": {
+    "question": "메소포타미아에서 수메르어를 적으려고 만들어졌으며, 끝이 뾰족하게 찍힌 획 모양에서 이름을 얻은 문자 체계는 무엇일까요?",
+    "answer": "쐐기문자",
+    "also": [
+     "설형문자",
+     "쐐기 글자"
+    ],
+    "hint": "기원전 31세기부터 서기 2세기까지 3천 년 넘게 쓰였습니다.",
+    "explain": "수메르어뿐 아니라 여러 언어에 맞춰 쓰였습니다. 아카드어를 적던 방식은 다시 히타이트어를 기록하는 데도 쓰였습니다.",
+    "path": "생활·상식 > 세계 언어·어원 > 문자 체계",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "쓰인 연대라서 문자를 모르는 사람에게 이어지지 않음",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "쐐기문자",
+    "설형문자",
+    "쐐기 글자"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "기원전 31세기~서기 2세기",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "기원전 31세기~서기 2세기",
+       "url": "https://en.wikipedia.org/w/index.php?title=Cuneiform&action=raw",
+       "quote": "from the 31st century BC down to the second century AD"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "기원전 31세기~서기 2세기",
+       "url": "https://en.wikipedia.org/w/index.php?title=Cuneiform&action=raw",
+       "quote": "from the 31st century BC down to the second century AD"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "differ",
+      "url": "https://ko.wikipedia.org/w/index.php?action=raw&title=%EC%90%90%EA%B8%B0_%EB%AC%B8%EC%9E%90",
+      "quote": "약 [[기원전 36세기]] ~ [[기원후 1세기]]",
+      "gist": "다른 문서는 쓰인 기간을 다르게 적음(시작·끝 모두). 영문 Akkadian 위키도 마지막 아카드어 쐐기 문서를 서기 1세기로 적음. \"3천 년 넘게\"는 어느 쪽이든 맞음"
+     }
+    }
+   ]
+  },
+  {
+   "id": 12207,
+   "hash": "6dd2338657dd11d8",
+   "card": {
+    "question": "숙성 전에 링컨 카운티 공정으로 단풍나무 숯을 통과시키는 미국의 스트레이트 위스키는 무엇일까요?",
+    "answer": "테네시 위스키",
+    "also": [],
+    "hint": "버번과 제조 요건이 거의 같습니다.",
+    "explain": "테네시 위스키를 만들 때 숯을 이용해 거르는 단계를 두는 것은 2013년 법에 요건으로 들어갔습니다.",
+    "path": "생활·상식 > 술·음료 > 위스키·증류주",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "버번과 비슷하다는 말은 다른 미국 위스키에도 떠올라 테네시로 좁혀 주지 않음",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "테네시 위스키"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "2013년 법 요건",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "2013년 법 요건",
+       "url": "https://en.wikipedia.org/w/index.php?title=Tennessee_whiskey&action=raw",
+       "quote": "signed House Bill 1084, requiring the Lincoln County process"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2013년 법에 요건으로",
+       "url": "https://en.wikipedia.org/w/index.php?title=Tennessee_whiskey&action=raw",
+       "quote": "signed House Bill 1084, requiring the Lincoln County process"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://www.pbs.org/newshour/world/tennessee-distilleries-battle-legal-title-whiskey-empire",
+      "quote": "Supporters of the 2013 law codifying Tennessee whiskey",
+      "gist": "같은 기사: 그 법에 따라 단풍나무 숯으로 걸러야 함"
+     }
+    }
+   ]
+  },
+  {
+   "id": 13126,
+   "hash": "9f5205ea32193847",
+   "card": {
+    "question": "라틴어로 경주나 경주 코스를 뜻하다 학교에서 무엇을 배울지 짜 놓은 체계를 가리키게 된 말은 무엇일까요?",
+    "answer": "커리큘럼",
+    "also": [
+     "교육과정"
+    ],
+    "hint": "어원을 더 거슬러 올라가면 ‘달리다’라는 동사가 나옵니다.",
+    "explain": "커리큘럼이 학업과 관련해 쓰인 가장 이른 기록은 1576년에 출간된 파리대학 교수의 저서입니다. 영어로는 1633년 글래스고대학에서 쓴 예가 가장 이릅니다.",
+    "path": "생활·상식 > 세계 언어·어원 > 라틴어·그리스어 어근",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "질문의 \"경주\"를 \"달리다\"로 바꿔 말한 것",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "처음 쓰인 기록의 연도와 대학만 늘어놓아 경주라는 뜻이 어떻게 교육 과정이 됐는지는 남지 않는다",
+       "by": "B"
+      },
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "1576 파리대학 교수 저서, 1633 글래스고",
+       "why": "맞는 사실: 글래스고대학에서는 17세기에 라틴어 글에서 먼저 쓰였고, 영어 낱말로는 1824년에 나타난다"
+      },
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "1576년 저서·1633년 글래스고",
+       "why": "맞는 사실: 글래스고대학에서는 17세기에 라틴어 글에서 먼저 쓰였고, 영어 낱말로는 1824년에 나타난다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "커리큘럼",
+    "교육과정"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "1576 파리대학 교수 저서, 1633 글래스고",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1576 파리대학 교수 저서, 1633 글래스고",
+       "url": "https://en.wikipedia.org/w/index.php?title=Curriculum&action=raw",
+       "quote": "producing the first known use of the term in English in 1633"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "differ",
+      "url": "https://www.worldwidewords.org/tw-cur1.html",
+      "quote": "it doesn’t appear as an English word until 1824, again at Glasgow University",
+      "gist": "World Wide Words는 영어 낱말로는 1824년에야 글래스고에서 나타난다고 적음(1633 영어 최초와 다름). dimensionscurriculum.co.uk는 1633 글래스고는 같지만 교육 용례의 시작을 1582 프랑스 교수로 적음(1576과 다름). ko위키 교육과정은 1633 글래스고 기록을 말함"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1576년 저서·1633년 글래스고",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1576년 저서·1633년 글래스고",
+       "url": "https://en.wikipedia.org/w/index.php?title=Curriculum&action=raw",
+       "quote": "producing the first known use of the term in English in 1633"
+      }
+     ],
+     "line": {
+      "key": "exp7",
+      "v": "differ",
+      "url": "https://www.worldwidewords.org/tw-cur1.html",
+      "quote": "it doesn’t appear as an English word until 1824, again at Glasgow University",
+      "gist": "World Wide Words는 영어 낱말로는 1824년에야 글래스고에서 나타난다고 적음(1633 영어 최초와 다름). dimensionscurriculum.co.uk는 1633 글래스고는 같지만 교육 용례의 시작을 1582 프랑스 교수로 적음(1576과 다름). ko위키 교육과정은 1633 글래스고 기록을 말함"
+     }
+    }
+   ]
+  },
+  {
+   "id": 12058,
+   "hash": "95548abfd1fc675a",
+   "card": {
+    "question": "스페인 안달루시아의 한 도시 주변에서 자란 청포도로 만드는 주정강화 와인은 무엇일까요?",
+    "answer": "셰리",
+    "also": [
+     "셰리주",
+     "셰리 와인",
+     "헤레스",
+     "쉐리"
+    ],
+    "hint": "통에서 익는 동안 ‘플로르’라는 막이 생겨 과도한 산화를 막아 줍니다.",
+    "explain": "셰리는 긴 항해를 준비하던 이들에게도 중요했습니다. 1519년 세계 일주를 준비하던 마젤란은 무기보다 이 술에 더 많은 돈을 썼습니다.",
+    "path": "생활·상식 > 술·음료 > 와인",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "플로르 막은 셰리를 이미 아는 사람만 아는 말이라 모르는 사람에게 이어지지 않음",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "question",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "범위",
+       "by": "arb",
+       "text": "",
+       "why": "말라가를 막을 조건이 없다 — 도시 이름 헤레스가 영어식으로 바뀌어 술 이름이 되었다는 것(또는 카디스 주 · 팔로미노 포도)을 질문에 넣는다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "explain"
+   ],
+   "finalAnswers": [
+    "셰리",
+    "셰리주",
+    "셰리 와인",
+    "헤레스",
+    "쉐리",
+    "비노 데 헤레스"
+   ],
+   "values": {
+    "addAlso": [
+     "비노 데 헤레스"
+    ]
+   },
+   "known": []
+  },
+  {
+   "id": 9036,
+   "hash": "f0b3072afff5b7a7",
+   "card": {
+    "question": "녹차나 우롱차보다 찻잎을 더 많이 산화시켜 만드는 차는 무엇일까요?",
+    "answer": "홍차",
+    "also": [
+     "블랙 티"
+    ],
+    "hint": "서양에서 ‘레드 티’라고 하면 보통 남아프리카의 루이보스를 가리킵니다.",
+    "explain": "이 차에는 붉은색과 검은색이 모두 있습니다. 동양에서는 우려낸 물이 붉어 홍차라고 부르고, 서양에서는 잎이 검어 ‘블랙 티’라고 부릅니다.",
+    "path": "생활·상식 > 술·음료 > 커피·차",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "differ": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "서양의 \"레드 티\"는 루이보스라는 곁이야기라 홍차로 이어지지 않고 다른 차를 떠올리게 함",
+       "by": "A"
+      },
+      {
+       "key": "leak",
+       "text": "",
+       "why": "'레드 티'를 우리말로 옮기면 붉은 차(홍차)가 되어 번역으로 답을 만들게 한다. 게다가 그 말이 루이보스라고 해 다른 답으로 끌 수도 있다",
+       "by": "B"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "both",
+     "issues": [
+      {
+       "key": "voice",
+       "text": "이 차에는 붉은색과 검은색이 모두 있습니다",
+       "why": "차에 색이 둘 있다는 말로 읽혀 이름 이야기라는 뜻이 드러나지 않음",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "홍차",
+    "블랙 티"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 5188,
+   "hash": "b7916727099260fa",
+   "card": {
+    "question": "뜻을 나타내는 기호와 음절 기호를 섞어 쓴 고대 중미 문명의 문자입니다. 소련의 언어학자 크노로조프가 해독의 길을 연 이 문자는 무엇일까요?",
+    "answer": "마야 문자",
+    "also": [],
+    "hint": "디에고 데 란다 주교가 이 글자로 적힌 책들을 모아 없애도록 명령했습니다.",
+    "explain": "크노로조프는 1952년 논문에서 '란다 알파벳'이 알파벳이 아니라 음절 기호라고 주장했습니다.",
+    "path": "생활·상식 > 세계 언어·어원 > 문자 체계",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "란다 주교를 모르는 사람에게는 어느 문명의 책인지 이어지지 않는 일화",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "마야 문자",
+    "마야 상형문자"
+   ],
+   "values": {
+    "addAlso": [
+     "마야 상형문자"
+    ]
+   },
+   "known": [
+    {
+     "at": "exp",
+     "text": "1952년 논문: 란다 알파벳은 음절 기호",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1952년 논문: 란다 알파벳은 음절 기호",
+       "url": "https://en.wikipedia.org/w/index.php?title=Maya_script&action=raw",
+       "quote": "In 1952 Knorozov published the paper \"Ancient Writing of Central America\""
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1952년 논문·음절 기호",
+       "url": "https://en.wikipedia.org/w/index.php?title=Maya_script&action=raw",
+       "quote": "In 1952 Knorozov published the paper"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://rferl.org/a/maya-code-deciphered-knorozov-centenary-ukraine-russia/32136439.html",
+      "quote": "published Ancient Writing Of Central America in 1952",
+      "gist": "같은 글이 란다의 기록을 바탕으로 마야 글자 상당수가 음절 기호라는 근거를 냈다고 설명"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2757 @@
+{
+ "done": true,
+ "rev": "r4",
+ "batch": "handoff-03",
+ "cards": [
+  {
+   "rev": "r4",
+   "id": 12716,
+   "hash": "8b99d4f19ecba3e4",
+   "grade": 3,
+   "path": "문화·예술 > 사진·디자인 > 그래픽 디자인",
+   "original": {
+    "question": "컴퓨터 화면에서 도형의 비스듬한 테두리가 계단처럼 보일 때 중간 밝기를 넣어 매끄럽게 보이도록 하는 처리는 무엇일까요?",
+    "answer": "안티에일리어싱",
+    "also": [
+     "안티 앨리어싱",
+     "위신호 제거",
+     "계단 현상 제거",
+     "안티 에일리어스",
+     "안티얼라이싱"
+    ],
+    "hint": "디지털 카메라에서는 상을 살짝 흐려 센서가 담을 수 있는 해상도에 맞추는 필터에도 같은 이름이 붙습니다.",
+    "explain": "안티에일리어싱은 화면을 보기 좋게 다듬는 대신 그래픽 장치에 부담을 주고 영상 메모리를 더 사용합니다."
+   },
+   "answerScope": {
+    "kind": "그래픽 처리 기법의 이름",
+    "mustDistinguish": [
+     "업스케일링 · 해상도 올리기 — 화소 수를 늘리는 것이 아니라 가장자리를 중간값으로 다듬는 것",
+     "모션 블러 — 움직임 흐림이 아니라 계단 가장자리를 없애는 것"
+    ],
+    "finalAnswers": [
+     "안티에일리어싱",
+     "안티 앨리어싱",
+     "위신호 제거",
+     "계단 현상 제거",
+     "안티 에일리어스",
+     "안티얼라이싱"
+    ]
+   },
+   "purpose": "게임 · 글꼴 설정에서 이 항목이 무엇을 바꾸는지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "컴퓨터 화면의 비스듬한 테두리가 계단처럼 보일 때 중간 밝기를 넣어 매끄럽게 하는 장면"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "화면을 다듬는 대신 그래픽 장치에 부담을 주고 영상 메모리를 더 쓴다는 대가"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "디지털 카메라에서는 상을 살짝 흐려 센서가 담을 수 있는 해상도에 맞추는 필터에도 같은 이름이 붙습니다.",
+     "why": "카메라 필터의 이름이 곧 답이라 모르는 사람에게는 이어지지 않는다",
+     "direction": "카메라 필터 대신 화면 글자를 인쇄물처럼 매끄럽게 보이게 할 때 쓰인다는 F1의 장면, 둘째 문장이 필요하면 F2의 게임 화면",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "컴퓨터 화면에 글자를 그릴 때 자주 적용해, 잉크로 종이에 찍은 글자에 가까운 매끄러운 윤곽을 흉내 낸다",
+     "scope": {
+      "who": "화면에 그리는 글자",
+      "limit": "자주 쓰는 적용처 — 모든 화면 글자는 아님"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "게임 화면에 쓰는 방식 가운데는 점수 · 체력 같은 화면 표시를 그리기 전에 적용해야 그 표시가 뭉개지지 않는 것이 있다",
+     "scope": {
+      "who": "화면 전체를 다듬는 한 방식을 게임에 쓸 때",
+      "limit": "특정 방식 하나의 이야기"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "픽셀 그림에서는 사람이 손으로 점을 찍어 선과 가장자리를 부드럽게 만들기도 한다",
+     "scope": {
+      "who": "픽셀 아트 작가",
+      "limit": "손으로 하는 방식"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Spatial_anti-aliasing&action=raw",
+     "quote": "Anti-aliasing is often applied in rendering text on a computer screen, to suggest smooth contours that better emulate the appearance of text produced by conventional ink-and-paper printing."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Fast_approximate_anti-aliasing&action=raw",
+     "quote": "must be applied ''before'' rendering the [[Heads-up display (video games)|HUD]] elements of a game lest it affect them too"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9C%84%EC%8B%A0%ED%98%B8_%EC%A0%9C%EA%B1%B0&action=raw",
+     "quote": "모양 간의 전환을 부드럽게 하고 선을 부드럽게 하거나 가장자리를 흐리게 하기 위해 [[픽셀 아트]] 그래픽에서 수행되는 예술적 기술"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "에일리어",
+     "앨리어",
+     "얼라이",
+     "alias",
+     "AA",
+     "위신호",
+     "계단 현상 제거"
+    ],
+    "paraphrase": [
+     "계단 없애기",
+     "계단 현상 방지",
+     "톱니 제거"
+    ],
+    "claims": [
+     "모든 화면 글자에 적용된다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 2665,
+   "hash": "f6dd8ea36f5f0e20",
+   "grade": 2,
+   "path": "기술·의학 > 항공·우주 기술 > 인공위성·탐사선",
+   "original": {
+    "question": "2022년 발사돼 달 궤도에 안착하며 한국을 세계 일곱 번째 달 탐사국으로 만든 탐사선은 무엇일까요?",
+    "answer": "다누리",
+    "also": [
+     "Danuri",
+     "KPLO",
+     "한국형 달 궤도선"
+    ],
+    "hint": "미국 스페이스X의 팰컨 9 로켓에 실려 떠났습니다.",
+    "explain": "다누리는 ‘달’과 ‘누리다’를 합친 이름입니다. 2022년 명칭 공모전을 거쳐 정했습니다."
+   },
+   "answerScope": {
+    "kind": "탐사선(달 궤도선)의 이름",
+    "mustDistinguish": [
+     "나로호 · 누리호 — 발사체이고 달 궤도선이 아니다",
+     "창어 · 찬드라얀 — 다른 나라 탐사선"
+    ],
+    "finalAnswers": [
+     "다누리",
+     "Danuri",
+     "KPLO",
+     "한국형 달 궤도선",
+     "다누리호"
+    ]
+   },
+   "purpose": "한국의 첫 달 탐사가 무엇을 했는지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "2022년 발사돼 달 궤도에 안착, 한국을 일곱 번째 달 탐사국으로 만든 탐사선"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "이름이 달과 누리다를 합친 말이고 2022년 명칭 공모전으로 정했다는 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "미국 스페이스X의 팰컨 9 로켓에 실려 떠났습니다.",
+     "why": "팰컨 9은 수많은 위성을 실어 보내므로 이름을 떠올리게 하지 않는다",
+     "direction": "F1의 BTS 노래 영상을 달 쪽에서 지구로 보낸 일을 앞세우고, F2의 그늘 속 얼음을 찾는 카메라를 덧붙인다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "달에서 지구로 BTS의 노래 다이너마이트 영상 파일을 보내 우주 인터넷 장치를 시험했다",
+     "scope": {
+      "who": "이 탐사선",
+      "limit": "사진과 영상 파일 여러 개를 보낸 시험 가운데 하나"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "햇빛이 들지 않는 달 극지방의 그늘을 찍어 얼음의 흔적을 찾는 NASA의 카메라를 싣고 갔다",
+     "scope": {
+      "who": "이 탐사선에 실린 NASA 카메라",
+      "limit": "얼음을 찾는 것이 목적 — 찾았다는 뜻은 아님"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "한국 최초의 달 탐사선이다",
+     "scope": {
+      "who": "대한민국",
+      "limit": "달 탐사선 가운데 첫째"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Danuri&action=raw",
+     "quote": "successfully forwarded a number of photos taken, as well as several video files, including, [[BTS]]’ [[Dynamite (BTS song)|“Dynamite”]] from outer space to Earth"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Danuri&action=raw",
+     "quote": "ShadowCam is a hypersensitive optical camera designed to collect images of permanently shadowed regions (PSRs) near the Moon's poles."
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8B%A4%EB%88%84%EB%A6%AC_(%EC%9A%B0%EC%A3%BC%EC%84%A0)&action=raw",
+     "quote": "8월 5일에 발사된 대한민국 최초의 달 탐사선이다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "누리",
+     "KPLO",
+     "Danuri"
+    ],
+    "paraphrase": [
+     "달을 누",
+     "한국형 달"
+    ],
+    "claims": [
+     "달에서 얼음을 발견했다",
+     "달에 착륙했다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9988,
+   "hash": "b4d5783f1a1d8e5b",
+   "grade": 2,
+   "path": "문화·예술 > 건축 > 한국 건축",
+   "original": {
+    "question": "겨울에 하천에서 뜬 얼음을 저장해 여름에 꺼내 쓰도록 만든 돌 창고는 무엇일까요?",
+    "answer": "석빙고",
+    "also": [
+     "경주 석빙고"
+    ],
+    "hint": "천장에는 위로 갈수록 좁아지는 환기구가 세 개 있습니다.",
+    "explain": "석빙고 지붕의 바깥층에는 열이 잘 통하지 않는 진흙을 쓰고 위에는 잔디를 심어 햇볕의 열이 안으로 들어오는 것을 막았습니다. 그렇게 보관한 얼음은 관리나 양반이 썼습니다."
+   },
+   "answerScope": {
+    "kind": "옛 얼음 저장 시설의 이름",
+    "mustDistinguish": [
+     "동빙고 · 서빙고 — 서울의 특정 나무 창고",
+     "장빙고 — 일반 명칭과 혼동 주의"
+    ],
+    "finalAnswers": [
+     "석빙고"
+    ]
+   },
+   "purpose": "옛사람이 냉장고 없이 여름에 얼음을 쓴 방법을 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "겨울에 하천에서 뜬 얼음을 저장해 여름에 꺼내 쓰던 돌 창고"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "지붕 바깥층의 진흙과 잔디가 햇볕의 열을 막았고 얼음은 관리 · 양반이 썼다는 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "천장에는 위로 갈수록 좁아지는 환기구가 세 개 있습니다.",
+     "why": "환기구 수와 모양은 모르는 사람에게 이름을 떠올리게 하지 않고 곳마다 수도 다르다",
+     "direction": "겉은 큰 무덤 같은 둔덕이라는 F1의 모습과, 안쪽으로 낮아지는 바닥으로 녹은 물을 빼는 F2를 잇는다(경주에 남은 것이라고 한정)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "경주에 남은 것은 겉에서 보면 큰 무덤 같은 둔덕이고 안은 돌로 된 긴 터널이다",
+     "scope": {
+      "who": "경주에 남은 것",
+      "limit": "경주의 한 곳"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "바닥이 안쪽으로 갈수록 낮아지고 가운데 배수로가 있어 녹은 물이 밖으로 빠진다",
+     "scope": {
+      "who": "경주에 남은 것의 바닥",
+      "limit": "경주의 한 곳 — 다른 곳까지 넓히지 않는다"
+     },
+     "certainty": "fact",
+     "causal": "녹은 물이 고이지 않고 물길을 따라 빠지게 한다",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "얼음덩이는 왕겨와 짚으로 싸서 빈틈없이 쌓았고, 짚 사이에 갇힌 공기가 열을 막았다",
+     "scope": {
+      "who": "얼음을 쌓는 방법",
+      "limit": "경주의 사례를 다룬 글"
+     },
+     "certainty": "fact",
+     "causal": "짚 사이에 갇힌 공기가 열을 막는다",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://www.haniseoul.com/ko/blogs/seokbinggo-how-joseon-kept-ice-through-summer",
+     "quote": "신라 왕궁 터에 엎드린 큰 무덤 같은 둔덕입니다."
+    },
+    {
+     "id": "S2",
+     "url": "https://www.haniseoul.com/ko/blogs/seokbinggo-how-joseon-kept-ice-through-summer",
+     "quote": "경주 석빙고 바닥은 안쪽으로 갈수록 낮아지고, 가운데에 5도쯤 기운 배수로가 있습니다."
+    },
+    {
+     "id": "S3",
+     "url": "https://www.haniseoul.com/ko/blogs/seokbinggo-how-joseon-kept-ice-through-summer",
+     "quote": "얼음덩이는 왕겨와 짚으로 싸서 빈틈없이 쌓았습니다. 짚 사이에 갇힌 공기가 열을 막고"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "석빙고",
+     "빙고",
+     "石氷庫"
+    ],
+    "paraphrase": [
+     "얼음 창고",
+     "얼음창고",
+     "얼음 저장고"
+    ],
+    "claims": [
+     "모든 곳의 환기구가 세 개",
+     "얼음을 직접 얼리는 곳"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 13210,
+   "hash": "4f4e77a1e779def7",
+   "grade": 2,
+   "path": "문화·예술 > 건축 > 유명 건축물",
+   "original": {
+    "question": "일본에서 에펠탑을 본떠 세운 높이 333m의 전파탑은 무엇일까요?",
+    "answer": "도쿄 타워",
+    "also": [
+     "동경타워"
+    ],
+    "hint": "빨간색과 하얀색을 번갈아 칠했습니다.",
+    "explain": "도쿄 타워는 공사를 시작한 지 1년 3개월 만에 완성됐습니다. 일본에서는 텔레비전 시대의 시작을 알린 상징이 됐죠."
+   },
+   "answerScope": {
+    "kind": "특정 전파탑(건축물)의 이름",
+    "mustDistinguish": [
+     "도쿄 스카이트리 — 634m로 2012년에 들어선 다른 탑",
+     "에펠탑 — 본뜬 원형"
+    ],
+    "finalAnswers": [
+     "도쿄 타워",
+     "동경타워"
+    ]
+   },
+   "purpose": "일본의 방송 시대와 도시 상징이 된 건축물을 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "일본에서 에펠탑을 본떠 세운 높이 333m의 전파탑"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "빨간색과 하얀색을 번갈아 칠한 모습"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "사실",
+     "text": "착공 1년 3개월 만에 완성",
+     "why": "착공 1년 3개월 만에 완성은 틀림 — 543일(약 1년 6개월)",
+     "direction": "F1 · F2의 날짜로 공사 기간을 약 1년 6개월로 바로잡고, 둘째 문장은 원문의 텔레비전 시대 상징(F3)을 살린다",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "1957년 6월 29일에 공사를 시작했다",
+     "scope": {
+      "who": "이 탑의 건설",
+      "limit": "착공일"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "1958년 12월 23일에 완성해 문을 열었으며, 착공부터 543일, 약 1년 6개월이 걸렸다",
+     "scope": {
+      "who": "이 탑의 건설",
+      "limit": "착공에서 완공식까지(약 1년 6개월)"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "significance",
+     "text": "일본에서 텔레비전 시대의 시작을 알린 상징으로 일컬어진다",
+     "scope": {
+      "who": "일본",
+      "limit": "한 문서의 평가"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "2012년 도쿄 스카이트리가 들어서기 전까지 일본에서 가장 높은 건축물이었다",
+     "scope": {
+      "who": "일본의 건축물",
+      "limit": "1958년부터 2012년 전까지"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ja.wikipedia.org/w/index.php?title=%E6%9D%B1%E4%BA%AC%E3%82%BF%E3%83%AF%E3%83%BC&action=raw",
+     "quote": "[[6月29日]] - [[地鎮祭]]が執り行われ着工。"
+    },
+    {
+     "id": "S2",
+     "url": "https://ja.wikipedia.org/w/index.php?title=%E6%9D%B1%E4%BA%AC%E3%82%BF%E3%83%AF%E3%83%BC&action=raw",
+     "quote": "1年半（197万4,015時間/543日間）"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8F%84%EC%BF%84_%ED%83%80%EC%9B%8C&action=raw",
+     "quote": "도쿄 타워는 \"''[[텔레비전]] 시대''\"의 시작을 알린 상징이었다"
+    },
+    {
+     "id": "S4",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8F%84%EC%BF%84_%ED%83%80%EC%9B%8C&action=raw",
+     "quote": "들어서기 전까지 [[일본]]에서 가장 높은 건축물이었다."
+    }
+   ],
+   "forbidden": {
+    "words": [],
+    "paraphrase": [],
+    "claims": [
+     "1년 3개월 만에 완성",
+     "1년 3개월 만에 안테나까지 끝났다는 식의 설명"
+    ]
+   },
+   "short": [
+    "일본어 위키 한 대목은 \"1년 3개월 후(543일)\"라고 적어 안에서 어긋난다 — 날짜(1957-06-29 착공 · 1958-12-23 완공)와 543일을 따른다"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 7164,
+   "hash": "d7bf8d411dc99379",
+   "grade": 2,
+   "path": "기술·의학 > 항공·우주 기술 > 항공사·공항",
+   "original": {
+    "question": "뉴욕 퀸스에 있으며, 1963년 암살된 미국 대통령을 기려 이름을 바꾼 국제공항은 어디일까요?",
+    "answer": "존 F. 케네디 국제공항",
+    "also": [
+     "JFK 공항",
+     "케네디 공항",
+     "JFK 국제공항",
+     "케네디 국제공항",
+     "존 F. 케네디 공항",
+     "John F. Kennedy International Airport"
+    ],
+    "hint": "옛 이름은 공항 때문에 밀려난 골프장에서 따온 ‘아이들와일드’였고, 공항 코드는 IDL이었습니다.",
+    "explain": "1948년에는 ‘뉴욕 국제공항’이라는 이름으로 문을 열었습니다. 지금은 라과디아·뉴어크와 함께 뉴욕을 맡는 세 공항 중 가장 붐빕니다."
+   },
+   "answerScope": {
+    "kind": "특정 국제공항의 이름",
+    "mustDistinguish": [
+     "라과디아 — 같은 퀸스의 다른 공항",
+     "뉴어크 리버티 — 뉴저지의 공항"
+    ],
+    "finalAnswers": [
+     "존 F. 케네디 국제공항",
+     "JFK 공항",
+     "케네디 공항",
+     "JFK 국제공항",
+     "케네디 국제공항",
+     "존 F. 케네디 공항",
+     "John F. Kennedy International Airport"
+    ]
+   },
+   "purpose": "뉴욕 여행 · 뉴스에서 이 공항 이름의 유래를 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "뉴욕 퀸스에 있고 1963년 암살된 대통령을 기려 이름을 바꾼 국제공항"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1948년 뉴욕 국제공항으로 개항했고 지금은 라과디아 · 뉴어크와 함께 뉴욕의 세 공항 중 가장 붐빈다는 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "옛 이름은 공항 때문에 밀려난 골프장에서 따온 ‘아이들와일드’였고, 공항 코드는 IDL이었습니다.",
+     "why": "옛 이름과 옛 코드는 지금 이름을 떠올리게 하지 않는다",
+     "direction": "공항이 기린 대통령을 F1과 F2로 떠올리게 한다 — 처음인 가톨릭 신자, 달에 사람을 보내겠다는 목표",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이름의 주인공은 미국 최초의 로마 가톨릭 신자 대통령이었다",
+     "scope": {
+      "who": "공항 이름의 주인공",
+      "limit": "대통령 가운데 처음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "이름의 주인공은 1970년 이전에 사람을 달에 보낸다는 목표를 걸고 아폴로 계획을 이어 갔다",
+     "scope": {
+      "who": "공항 이름의 주인공",
+      "limit": "계획을 처음 만든 것이 아니라 이어 간 것"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=John_F._Kennedy&action=raw",
+     "quote": "and the first [[Catholic Church|Roman Catholic]] president"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=John_F._Kennedy&action=raw",
+     "quote": "the continuation of the [[Apollo program]] with the goal of [[We choose to go to the Moon|landing a man on the Moon]] before 1970"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "케네디",
+     "JFK",
+     "Kennedy"
+    ],
+    "paraphrase": [
+     "존 F",
+     "존 에프"
+    ],
+    "claims": [
+     "그 대통령이 아폴로 계획을 처음 시작했다",
+     "그 대통령 때 달에 착륙했다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6228,
+   "hash": "dcbfdbe0512d0490",
+   "grade": 1,
+   "path": "문화·예술 > 사진·디자인 > 산업 디자인",
+   "original": {
+    "question": "강철 철사를 고리 모양으로 휘어 만들어 종이 여러 장을 한데 물려 두는 도구는 무엇일까요?",
+    "answer": "클립",
+    "also": [
+     "종이 클립",
+     "페이퍼 클립"
+    ],
+    "hint": "2차 세계대전 때 노르웨이 사람들이 옷깃에 달아 독일 점령에 저항하는 표시로 삼았습니다.",
+    "explain": "요한 발레르가 발명했다는 이야기가 알려졌지만, 그의 설계는 흔한 '젬' 형태와 다르며 생산되지도 않았습니다."
+   },
+   "answerScope": {
+    "kind": "사무용품의 이름",
+    "mustDistinguish": [
+     "집게(바인더 클립) — 스프링으로 무는 다른 도구",
+     "핀 — 구멍을 뚫어 고정",
+     "스테이플러 — 침으로 박음"
+    ],
+    "finalAnswers": [
+     "클립",
+     "종이 클립",
+     "페이퍼 클립"
+    ]
+   },
+   "purpose": "일상에서 펴서 다른 일에 쓰거나 종이를 상하지 않게 묶는 상황을 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "강철 철사를 고리 모양으로 휘어 종이 여러 장을 물려 두는 도구"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "요한 발레르 발명설은 흔한 젬 형태와 다르고 생산되지도 않았다는 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "2차 세계대전 때 노르웨이 사람들이 옷깃에 달아 독일 점령에 저항하는 표시로 삼았습니다.",
+     "why": "전쟁 때 저항 표시는 그 일화를 모르면 어떤 물건인지 이어지지 않는다",
+     "direction": "스마트폰 유심을 뺄 때 펴서 쓰는 F1의 장면으로, 덧붙이면 F2의 구멍 없이 묶는 모습",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "여러 스마트폰에서 유심(SIM) 카드를 빼낼 때 펴서 구멍에 찌르는 가는 물건으로 쓰인다",
+     "scope": {
+      "who": "일부 스마트폰",
+      "limit": "여러 기종 — 모든 기종 아님"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "종이를 찢거나 상하게 하지 않고 물고, 쓰지 않을 때 엉키지 않는 것이 장점으로 꼽힌다",
+     "scope": {
+      "who": "이 도구의 젬 형태",
+      "limit": "장점 평가"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "그 전에는 종이를 핀으로 꽂아 묶어 녹 자국과 구멍이 남았다",
+     "scope": {
+      "who": "유럽의 옛 종이 묶음",
+      "limit": "초기 해결법"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Paper_clip&action=raw",
+     "quote": "Various [[smartphones]] require the use of a long, thin object such as a paper clip to eject the [[Subscriber Identity Module|SIM card]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Paper_clip&action=raw",
+     "quote": "ease of use, gripping without tearing, and storing without tangling"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%81%B4%EB%A6%BD&action=raw",
+     "quote": "종이 핀은 종이에 녹 자국과 함께 보기 흉한 구멍을 남겼다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "클립",
+     "clip",
+     "클리피"
+    ],
+    "paraphrase": [
+     "끼우개"
+    ],
+    "claims": [
+     "요한 발레르가 발명했다",
+     "모든 스마트폰이 필요로 한다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 4364,
+   "hash": "d447f5806f806f04",
+   "grade": 3,
+   "path": "문화·예술 > 사진·디자인 > 그래픽 디자인",
+   "original": {
+    "question": "디자인 시안에서 실제 본문 대신 채워 넣는 라틴어 글로, 키케로의 글을 뒤섞어 만든 문구를 첫 두 낱말로 부르는 이름은 무엇일까요?",
+    "answer": "로렘 입숨",
+    "also": [
+     "로렘 입섬",
+     "로럼 입숨"
+    ],
+    "hint": "디자인 시안에 본문 대신 넣는 가장 흔한 가짜 글로, 문서 편집 프로그램에도 기본 문구로 들어가 있습니다.",
+    "explain": "1960년대 말 레트라셋 전사 시트가 식자 현장에 퍼뜨렸고, 라틴어 학자 리처드 매클린톡이 드문 낱말 'consectetur'를 추적해 키케로와 이었다."
+   },
+   "answerScope": {
+    "kind": "디자인용 가짜 본문(채움 글)의 이름",
+    "mustDistinguish": [
+     "더미 텍스트 일반 — 특정 라틴어 문구를 가리킨다"
+    ],
+    "finalAnswers": [
+     "로렘 입숨",
+     "로렘 입섬",
+     "로럼 입숨",
+     "Lorem ipsum",
+     "립숨",
+     "lipsum"
+    ]
+   },
+   "purpose": "디자인 시안에 보이는 뜻 모를 라틴어가 어디서 왔는지 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "디자인 시안에서 본문 대신 넣는, 키케로의 글을 뒤섞은 라틴어 문구를 첫 두 낱말로 부르는 이름"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "가장 흔한 가짜 글이고 문서 편집 프로그램의 기본 문구로도 들어 있다는 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "키케로와 이었다",
+     "why": "바탕 말투(~습니다)가 아니고 \"키케로와 이었다\"의 목적어가 흐리다",
+     "direction": "F1과 F2를 ~습니다 말투로 두 문장으로 쓰고, 무엇을 키케로의 글과 연결했는지 목적어를 밝힌다(여유가 있으면 F3)",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "1960년대 말 레트라셋의 전사 시트에 실리며 식자 현장에 널리 퍼졌다",
+     "scope": {
+      "who": "이 채움 글",
+      "limit": "1966년 처음 낸 시트 · 1960년대 말부터"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "라틴어 학자 리처드 매클린톡이 드문 낱말 consectetur가 고전에서 쓰인 곳을 찾아가 키케로의 글과 연결했다",
+     "scope": {
+      "who": "매클린톡",
+      "limit": "1982년 이전에 연결 · 1994년 발표"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "첫 낱말은 고통 자체를 뜻하는 라틴어 dolorem ipsum에서 앞의 do가 잘려 나간 모양이다",
+     "scope": {
+      "who": "첫 두 낱말",
+      "limit": "원문을 고친 결과"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "context",
+     "text": "원전은 키케로가 기원전 45년에 쓴 선과 악의 궁극에 관한 책이다",
+     "scope": {
+      "who": "원전",
+      "limit": "1.10.32~33 대목"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Lorem_ipsum&action=raw",
+     "quote": "Versions of the ''Lorem ipsum'' text have been used in [[typesetting]] since the late 1960s, when [[Letraset]] transfer sheets containing the placeholder text popularized it."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Lorem_ipsum&action=raw",
+     "quote": "McClintock had connected ''Lorem ipsum'' to Cicero's writing sometime before 1982"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Lorem_ipsum&action=raw",
+     "quote": "The first two words are the [[Clipping (morphology)|truncation]] of {{lang|la|dolorem ipsum}} (\"pain itself\")."
+    },
+    {
+     "id": "S4",
+     "url": "https://www.lipsum.com/",
+     "quote": "Lorem Ipsum comes from sections 1.10.32 and 1.10.33 of \"de Finibus Bonorum et Malorum\" (The Extremes of Good and Evil) by Cicero, written in 45 BC."
+    }
+   ],
+   "forbidden": {
+    "words": [],
+    "paraphrase": [],
+    "claims": [
+     "1500년대부터 쓰였다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6227,
+   "hash": "9f5f3c2b4308c91f",
+   "grade": 2,
+   "path": "문화·예술 > 사진·디자인 > 산업 디자인",
+   "original": {
+    "question": "페르디난트 포르셰와 설계 팀이 개발한 폭스바겐 타입 1로 둥그스름한 차체가 상징인 차는 무엇일까요?",
+    "answer": "비틀",
+    "also": [
+     "폭스바겐 비틀",
+     "딱정벌레차"
+    ],
+    "hint": "1972년 포드 모델 T를 넘어 역대 가장 많이 팔린 차가 됐습니다.",
+    "explain": "노동자들이 매주 돈을 모아 차를 받는 저축 계획이 있었습니다. 공장이 전쟁 물자를 만들게 되면서 33만 명 넘는 저축자가 차를 받지 못했습니다."
+   },
+   "answerScope": {
+    "kind": "특정 자동차 모델의 이름",
+    "mustDistinguish": [
+     "뉴 비틀 — 뒤에 나온 다른 모델",
+     "폭스바겐 골프 — 앞 엔진의 후속 모델",
+     "시트로엥 2CV — 다른 둥근 국민차"
+    ],
+    "finalAnswers": [
+     "비틀",
+     "폭스바겐 비틀",
+     "딱정벌레차",
+     "폴크스바겐 케퍼"
+    ]
+   },
+   "purpose": "영화 · 길에서 보는 둥근 옛 차를 알아보고 구조를 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "포르셰 박사와 팀이 개발한 폭스바겐 타입 1, 둥그스름한 차체가 상징인 차"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "노동자 저축 계획과 전쟁으로 33만 명 넘게 차를 못 받았다는 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "1972년 포드 모델 T를 넘어 역대 가장 많이 팔린 차가 됐습니다.",
+     "why": "판매 기록은 답을 모르는 사람에게 어떤 차인지 이어지지 않는다",
+     "direction": "디즈니 영화에서 스스로 달리는 허비의 F1을 앞에, 엔진은 뒤 · 짐은 앞 보닛 밑이라는 F2와 F3를 덧붙인다",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "디즈니 영화에서 53번을 달고 스스로 움직이는 경주차 허비가 이 차다",
+     "scope": {
+      "who": "디즈니 영화의 허비",
+      "limit": "1968년부터의 영화 시리즈"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "공랭식 엔진이 뒤에 있고 짐은 앞쪽 보닛 밑에 싣는다",
+     "scope": {
+      "who": "1세대(1938~2003)",
+      "limit": "원조 모델 — 뒤에 나온 새 모델은 제외"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "짐 칸은 앞 보닛 밑과 뒷좌석 뒤에 있다",
+     "scope": {
+      "who": "1세대",
+      "limit": "원조 모델"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Herbie&action=raw",
+     "quote": "is a fictional [[Sentience|sentient]] 1963 [[Volkswagen Beetle]] racing car that was featured in several [[Walt Disney Pictures|Walt Disney]] motion pictures"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Volkswagen_Beetle&action=raw",
+     "quote": "The Beetle features a rear-located, air-cooled four-cylinder [[boxer engine]] and rear-wheel drive"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Volkswagen_Beetle&action=raw",
+     "quote": "with luggage storage under the front bonnet and behind the rear seat"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "비틀",
+     "Beetle",
+     "딱정벌레",
+     "케퍼"
+    ],
+    "paraphrase": [
+     "풍뎅이",
+     "러브 버그",
+     "버그",
+     "국민차"
+    ],
+    "claims": [
+     "허비는 1968년 이전부터 나왔다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12569,
+   "hash": "431208e1b9b0d955",
+   "grade": 3,
+   "path": "문화·예술 > 사진·디자인 > 산업 디자인",
+   "original": {
+    "question": "흰개미 집이 바깥 기온 변화에도 내부 온도와 습도를 일정하게 유지하는 원리처럼 자연에서 찾은 해결책을 사람의 설계 문제에 적용하는 접근법은 무엇일까요?",
+    "answer": "생체 모방",
+    "also": [
+     "바이오미미크리",
+     "바이오미메틱스",
+     "생체모사",
+     "생물 모방",
+     "생체모방 기술",
+     "바이오미메틱"
+    ],
+    "hint": "과학자이자 작가인 재닌 베니어스가 1997년에 낸 책으로 널리 알려졌습니다.",
+    "explain": "생체 모방을 적용한 사례에는 일본 고속열차 신칸센 500계가 있습니다. 공기의 흐름을 고려해 유선형 차체를 설계할 때 물총새의 부리 모양을 참고했습니다."
+   },
+   "answerScope": {
+    "kind": "설계 접근법의 이름",
+    "mustDistinguish": [
+     "바이오닉스(생체공학) — 생체의 기능을 대신하는 기술까지 포함",
+     "친환경 건축 — 환경 부담을 줄이는 것과는 다른 개념"
+    ],
+    "finalAnswers": [
+     "생체 모방",
+     "바이오미미크리",
+     "바이오미메틱스",
+     "생체모사",
+     "생물 모방",
+     "생체모방 기술",
+     "바이오미메틱"
+    ]
+   },
+   "purpose": "새 소재 · 건축 뉴스에서 자연에서 따온 설계를 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "흰개미 집의 온도 · 습도 유지 원리처럼 자연의 해결책을 사람의 설계에 적용하는 접근법"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "신칸센 500계의 유선형 차체가 물총새 부리를 참고한 사례"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "과학자이자 작가인 재닌 베니어스가 1997년에 낸 책으로 널리 알려졌습니다.",
+     "why": "낯선 저자와 출간 연도는 그 책을 모르면 답으로 이어지지 않는다",
+     "direction": "달라붙는 열매 갈고리에서 나온 찍찍이의 F1과, 연잎처럼 물을 튕기는 표면의 F2를 보기로 든다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "옷에 달라붙는 식물 열매의 작은 갈고리에서 착안해 벨크로(찍찍이) 테이프가 나왔다",
+     "scope": {
+      "who": "벨크로",
+      "limit": "대표 사례"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "연잎처럼 물을 튕겨 내는 표면을 만드는 연구가 있다",
+     "scope": {
+      "who": "물을 밀어내는 표면",
+      "limit": "연구 · 개발"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "상어 비늘을 흉내 낸 표면은 물속에서 더 효율적으로 나아가게 하려는 것이다",
+     "scope": {
+      "who": "상어 비늘 표면",
+      "limit": "의도 — 성능 확정 아님"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Biomimetics&action=raw",
+     "quote": "The tiny hooks on [[bur]] fruits (left) inspired [[Velcro]] tape (right) with the hook and loop design."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Biomimetics&action=raw",
+     "quote": "inspired by natural models like the lotus leaf"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Biomimetics&action=raw",
+     "quote": "that recreate the properties of [[Dermal denticle#Shark skin|shark skin]] are intended to enable more efficient movement through water."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "모방",
+     "모사",
+     "바이오미미",
+     "biomim"
+    ],
+    "paraphrase": [
+     "자연을 흉내",
+     "자연 흉내",
+     "생물을 본",
+     "자연을 본떠",
+     "따라 하기"
+    ],
+    "claims": [
+     "500계 말고 다른 열차도 같은 설계"
+    ]
+   },
+   "short": [
+    "국문 위키 생체 모방 문서는 번역 상태가 나빠 근거로 쓰지 않았다"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 13633,
+   "hash": "64eedf140c46b305",
+   "grade": 1,
+   "path": "문화·예술 > 사진·디자인 > 사진 기술·용어",
+   "original": {
+    "question": "다리를 여러 방향으로 벌려 세우고 그 위에 카메라를 고정해 흔들림을 막는 장비는 무엇일까요?",
+    "answer": "삼각대",
+    "also": [
+     "트라이포드"
+    ],
+    "hint": "단체 촬영 때 타이머를 맞추고 찍는 사람까지 뛰어가서 함께 서려면 이게 편리합니다.",
+    "explain": "삼각대의 구조는 고대 제사에 쓰인 솥에서도 볼 수 있습니다. 중국과 그리스에서는 다리가 셋 달린 솥을 썼는데 동양에서는 이를 ‘정’, 서양에서는 ‘트라이포드’라고 부릅니다."
+   },
+   "answerScope": {
+    "kind": "촬영용 받침 장비의 이름",
+    "mustDistinguish": [
+     "일각대 — 다리 하나",
+     "짐벌 — 손에 들고 흔들림을 보정"
+    ],
+    "finalAnswers": [
+     "삼각대",
+     "트라이포드",
+     "카메라 삼각대"
+    ]
+   },
+   "purpose": "야경 · 단체 사진에서 왜 이 장비를 쓰는지 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "다리를 여러 방향으로 벌려 세우고 카메라를 고정해 흔들림을 막는 장비"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "타이머를 맞추고 뛰어가 함께 서는 단체 촬영 장면"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "삼각대의 구조는 고대 제사에 쓰인 솥에서도 볼 수 있습니다. 중국과 그리스에서는 다리가 셋 달린 솥을 썼는데 동양에서는 이를 ‘정’, 서양에서는 ‘트라이포드’라고 부릅니다.",
+     "why": "카메라 장비를 물었는데 해설은 고대 제사 솥 이야기만 한다",
+     "direction": "솥 이야기 대신 셔터를 오래 열 때 왜 필요한지(F1)를 먼저, 둘째로 다리 셋의 버티는 구조(F3)를 쓴다",
+     "uses": [
+      "F1",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "셔터를 오래 여는 촬영이나 초점거리가 아주 긴 렌즈에서는 셔터가 열린 동안 조금만 움직여도 사진이 흐려져 이 장비가 필요하다",
+     "scope": {
+      "who": "느린 셔터 · 긴 렌즈 촬영",
+      "limit": "그런 촬영에 한함"
+     },
+     "certainty": "fact",
+     "causal": "셔터가 열린 동안의 움직임이 흐린 사진을 만든다",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "같은 장면을 여러 장 찍을 때(밝기를 바꿔 여러 번 찍기 등) 구도를 똑같이 잡는 데도 도움이 된다",
+     "scope": {
+      "who": "구도를 맞추는 촬영",
+      "limit": "여러 장 찍기"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "다리 셋을 삼각형으로 벌린 구조는 아래로 누르는 무게와 옆에서 미는 힘에 모두 잘 버틴다",
+     "scope": {
+      "who": "삼각 받침 구조",
+      "limit": "일반 원리"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Tripod_(photography)&action=raw",
+     "quote": "any camera movement while the shutter is open will produce a blurred image"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Tripod_(photography)&action=raw",
+     "quote": "A tripod is also helpful in achieving precise [[Framing (visual arts)|framing]] of the image, or when more than one image is being made of the same scene"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Tripod&action=raw",
+     "quote": "The three-legged (triangular stance) design provides good stability against gravitational loads as well as horizontal [[shear force]]s"
+    }
+   ],
+   "forbidden": {
+    "words": [],
+    "paraphrase": [],
+    "claims": [
+     "어떤 바닥에서도 절대 흔들리지 않는다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 8228,
+   "hash": "947ddf12df432fab",
+   "grade": 2,
+   "path": "문화·예술 > 애니메이션 > 디즈니·픽사 극장 애니메이션",
+   "original": {
+    "question": "🦍🌴🧗🐆 — 이모지가 나타내는 서양 애니메이션은?",
+    "answer": "타잔",
+    "also": [
+     "Tarzan",
+     "디즈니 타잔"
+    ],
+    "hint": "1999년 디즈니, 정글에서 고릴라가 키운 소년",
+    "explain": "이모지: 고릴라 양부모 · 정글 · 줄을 타는 소년 · 표범 사볼"
+   },
+   "answerScope": {
+    "kind": "만화영화 작품(주인공) 이름",
+    "mustDistinguish": [
+     "정글북 — 늑대가 키운 모글리",
+     "조지 오브 더 정글 — 다른 작품"
+    ],
+    "finalAnswers": [
+     "타잔",
+     "Tarzan",
+     "디즈니 타잔"
+    ]
+   },
+   "purpose": "이모지 단서가 작품의 어떤 장면인지 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "고릴라 · 야자수 · 등반 · 표범 이모지가 나타내는 서양 애니메이션"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "1999년 디즈니 작품, 정글에서 고릴라가 키운 소년"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "사실",
+     "text": "표범 이름 '사볼' — 문서 표기는 '사보르(Sabor)'",
+     "why": "표범 이름 '사볼'은 틀린 표기 — 사보르(Sabor)",
+     "direction": "이모지 풀이 꼴을 두되 표범 이름을 F2의 사보르로 바로잡는다. 고릴라 양부모는 F1의 칼라",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "새끼를 표범에게 잃은 고릴라 칼라가 사람 아기를 발견해 데려다 기른다",
+     "scope": {
+      "who": "고릴라 칼라",
+      "limit": "작품 속"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "표범의 이름은 사보르(Sabor)이고, 소년의 친부모를 죽인다",
+     "scope": {
+      "who": "작품 속 표범",
+      "limit": "국문 위키 표기"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "소년이 나뭇가지를 미끄러지듯 타는 움직임은 서퍼들의 동작을 참고해 그렸다",
+     "scope": {
+      "who": "제작진의 작화",
+      "limit": "작화 참고"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%83%80%EC%9E%94_(1999%EB%85%84_%EC%98%81%ED%99%94)&action=raw",
+     "quote": "사보르에게 아들을 잃은 현지 고릴라 [[칼라 (타잔)|칼라]]는 인간 아기를 발견하고 입양하여"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%83%80%EC%9E%94_(1999%EB%85%84_%EC%98%81%ED%99%94)&action=raw",
+     "quote": "부부는 트리하우스를 짓지만, [[사보르 (타잔)|사보르]]라는 이름의 표범에게 살해된다."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Tarzan_(1999_film)&action=raw",
+     "quote": "referenced surfers' movements to animate the scenes where Tarzan slides across tree branches."
+    }
+   ],
+   "forbidden": {
+    "words": [],
+    "paraphrase": [],
+    "claims": [
+     "표범 이름은 사볼",
+     "줄(덩굴)만 타고 다닌다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 5322,
+   "hash": "803d6ca7bcc00fe6",
+   "grade": 2,
+   "path": "문화·예술 > 사진·디자인 > 산업 디자인",
+   "original": {
+    "question": "손가락으로 둥글게 돌려 곡을 고르는 ‘클릭 휠’로 이름난 휴대용 음악 재생기로, 2001년 공개된 제품은 무엇일까요?",
+    "answer": "아이팟",
+    "also": [
+     "iPod"
+    ],
+    "hint": "제품 이름은 영화 「2001 스페이스 오디세이」의 대사에서 따왔습니다.",
+    "explain": "초기 제품에는 도시바의 1.8인치 하드 디스크가 들어갔고, 1년이 채 안 되는 개발 끝에 10월 23일 공개됐습니다."
+   },
+   "answerScope": {
+    "kind": "특정 음악 재생기 제품의 이름",
+    "mustDistinguish": [
+     "아이리버 · 워크맨 — 다른 회사의 재생기",
+     "아이팟 터치와 아이폰 — 화면 터치 방식, 통화 기능"
+    ],
+    "finalAnswers": [
+     "아이팟",
+     "iPod",
+     "애플 아이팟"
+    ]
+   },
+   "purpose": "2000년대 음악 듣기 방식의 변화를 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "손가락으로 둥글게 돌려 곡을 고르는 클릭 휠로 이름난 2001년 공개 휴대용 음악 재생기"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "초기 제품의 도시바 1.8인치 하드 디스크, 1년이 안 되는 개발 끝 10월 23일 공개"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "제품 이름은 영화 「2001 스페이스 오디세이」의 대사에서 따왔습니다.",
+     "why": "영화 대사에서 딴 이름이라는 유래는 그 대사를 모르면 답으로 이어지지 않는다",
+     "direction": "검은 그림자 사람이 흰 이어폰을 꽂고 춤추던 광고(F2)와 주머니 속 노래 천 곡이라는 소개(F1)를 쓴다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "공개할 때 \"주머니 속에 노래 1000곡\"이라는 말로 소개했다",
+     "scope": {
+      "who": "첫 제품 발표",
+      "limit": "5GB 제품"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "광고에서는 선명한 색 배경 앞의 검은 사람 그림자가 흰 이어폰을 꽂고 춤췄고, 흰 이어폰이 이 제품을 뜻하는 상징이 됐다",
+     "scope": {
+      "who": "실루엣 광고(2003년 이후)",
+      "limit": "광고 캠페인"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=IPod&action=raw",
+     "quote": "that put \"1,000 songs in your pocket\"."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=IPod_advertising&action=raw",
+     "quote": "The white earbuds also became an icon signifying the iPod itself."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "아이팟",
+     "iPod",
+     "팟",
+     "pod",
+     "팟캐스트",
+     "아이튠즈"
+    ],
+    "paraphrase": [
+     "애플의 음악",
+     "아이 시리즈"
+    ],
+    "claims": [
+     "첫 모델부터 클릭 휠"
+    ]
+   },
+   "short": [
+    "질문(잠금)의 \"클릭 휠 · 2001년 공개\"는 어긋날 수 있다 — 2001년 1세대는 스크롤 휠, 클릭 휠은 뒤 세대(이미 확인 줄에 적힘). 사람이 볼 것"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 4360,
+   "hash": "c6aaa5c0e3c510da",
+   "grade": 3,
+   "path": "문화·예술 > 사진·디자인 > 사진 기술·용어",
+   "original": {
+    "question": "사진에서 초점이 맞지 않은 부분의 흐림이 지닌 미적인 품질을 가리키며, 흐림이나 아지랑이를 뜻하는 일본어에서 온 용어는 무엇일까요?",
+    "answer": "보케",
+    "also": [
+     "보케 효과",
+     "보케 현상"
+    ],
+    "hint": "조리개를 넓게 연 사진에서 잘 나타나고, 배경의 작은 불빛 주변에서 특히 눈에 띕니다.",
+    "explain": "렌즈 앞에 하트나 별 모양으로 오린 판을 대면 흐린 빛망울을 그 모양으로 만들 수 있습니다."
+   },
+   "answerScope": {
+    "kind": "사진 용어(흐림의 미적 품질)",
+    "mustDistinguish": [
+     "피사계 심도 — 초점이 맞는 범위",
+     "아웃포커스 — 초점을 벗어난 상태 자체"
+    ],
+    "finalAnswers": [
+     "보케",
+     "보케 효과",
+     "보케 현상",
+     "bokeh"
+    ]
+   },
+   "purpose": "렌즈 비교 · 인물 사진에서 배경 흐림의 느낌을 말할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "조리개를 넓게 연 사진, 배경의 작은 불빛 주변에서 두드러진다는 것"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "하트 · 별 모양 판을 렌즈 앞에 대면 빛망울이 그 모양이 된다는 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "사실",
+     "text": "일본어가 '흐림이나 아지랑이'를 뜻함",
+     "why": "일본어가 '흐림이나 아지랑이'를 뜻한다는 것은 틀림 — 흐림 · 흐릿함",
+     "direction": "어원을 F2의 흐림 · 흐릿함으로 고치고, 물음은 F1의 흐림의 품질을 가리키는 용어를 그대로 묻는다(아지랑이를 뺀다)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "사진에서 초점이 맞지 않는 부분에 생기는 흐림의 미적인 품질을 가리키는 말이다",
+     "scope": {
+      "who": "사진의 앞 · 뒤 흐림",
+      "limit": "흐림의 양이 아니라 품질"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "core",
+     "text": "일본어에서 왔고 흐림 · 흐릿함을 뜻하는 말이다",
+     "scope": {
+      "who": "말의 어원",
+      "limit": "일본어"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "렌즈에 따라 흐림이 눈에 부드럽기도 하고 거슬리기도 해, 사람들은 좋은 것과 나쁜 것을 나눠 말한다",
+     "scope": {
+      "who": "렌즈 설계별 차이",
+      "limit": "평가"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Bokeh&action=raw",
+     "quote": "'''bokeh'''"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B3%B4%EC%BC%80&action=raw",
+     "quote": "일본어 보케(暈け, ボケ)에서 온 것으로 이는 흐릿함을 뜻한다"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Bokeh&action=raw",
+     "quote": "Some lens designs blur the image in a way that is pleasing to the eye, while others produce distracting or unpleasant blurring"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "보케",
+     "bokeh"
+    ],
+    "paraphrase": [
+     "빛망울",
+     "아웃포커스 효과"
+    ],
+    "claims": [
+     "일본어로 아지랑이를 뜻한다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 8243,
+   "hash": "afe4aadc26346348",
+   "grade": 2,
+   "path": "문화·예술 > 애니메이션 > 서양 TV 애니메이션",
+   "original": {
+    "question": "🐰🥕🕳️🦆 — 이모지가 나타내는 서양 애니메이션은?",
+    "answer": "벅스 바니",
+    "also": [
+     "Bugs Bunny",
+     "루니 툰",
+     "루니 툰즈"
+    ],
+    "hint": "1940년 워너 브라더스 만화, 'What's up, Doc' 토끼",
+    "explain": "이모지: 토끼 · 당근 · 굴 · 앙숙 오리 대피"
+   },
+   "answerScope": {
+    "kind": "만화 캐릭터 이름",
+    "mustDistinguish": [
+     "대피 덕 — 오리 쪽 캐릭터",
+     "로저 래빗 — 다른 토끼 캐릭터",
+     "루니 툰 — 작품 묶음이지 캐릭터가 아니다"
+    ],
+    "finalAnswers": [
+     "벅스 버니",
+     "Bugs Bunny",
+     "버그스 버니",
+     "벅스 바니"
+    ]
+   },
+   "purpose": "이모지가 가리키는 캐릭터를 알아보고 어떤 만화의 누구인지 말할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "1940년 워너 브라더스 만화의 'What's up, Doc' 토끼"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "이모지 풀이: 토끼 · 당근 · 굴 · 앙숙 오리"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "범위",
+     "text": "🐰🥕🕳️🦆 — 이모지가 나타내는 서양 애니메이션은?",
+     "why": "\"서양 애니메이션은?\"은 작품을 묻는 말처럼 읽혀 캐릭터 이름을 묻는다고 밝혀야 한다",
+     "direction": "이모지 네 개는 두고 묻는 말을 서양 애니메이션 캐릭터를 묻는 꼴로 고친다(F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "워너 브라더스가 만든 만화 캐릭터인 토끼다",
+     "scope": {
+      "who": "캐릭터",
+      "limit": "작품 이름이 아니라 캐릭터"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "오리 캐릭터 대피 덕과 앙숙처럼 맞서는 사이다",
+     "scope": {
+      "who": "두 캐릭터",
+      "limit": "만화 속"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Bugs_Bunny&action=raw",
+     "quote": "is a cartoon character created in the late 1930s at [[Warner Bros."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Bugs_Bunny&action=raw",
+     "quote": "He develops a friendly rivalry with [[Daffy Duck]]."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "벅스",
+     "버니",
+     "버그스",
+     "Bunny",
+     "Bugs"
+    ],
+    "paraphrase": [
+     "루니 툰"
+    ],
+    "claims": [
+     "루니 툰이 이 캐릭터의 이름이다"
+    ]
+   },
+   "short": [
+    "원문 answer \"벅스 바니\"는 가름에서 \"벅스 버니\"로 확정 — answer 값은 values 로 따로 바뀐다"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 5320,
+   "hash": "e4a1381d0398315f",
+   "grade": 3,
+   "path": "문화·예술 > 사진·디자인 > 사진 기술·용어",
+   "original": {
+    "question": "미국 사진기자 덩컨이 한국 전쟁을 취재할 때 라이카 카메라에 끼워 쓴 렌즈로 널리 알려진 일본 광학 회사는 어디일까요?",
+    "answer": "니콘",
+    "also": [],
+    "hint": "도쿄에 본사를 둔 카메라·렌즈 회사입니다.",
+    "explain": "1946년 정한 이름은 원래 소형 카메라 상표로만 쓰려던 것이었습니다. 자이스의 '이콘'과 닮았다며 상표 침해 항의를 받기도 했습니다."
+   },
+   "answerScope": {
+    "kind": "회사 이름",
+    "mustDistinguish": [
+     "캐논 — 경쟁 카메라 · 렌즈 회사",
+     "올림푸스 · 펜탁스 · 후지필름 — 다른 일본 카메라 회사",
+     "라이카 — 독일 카메라 회사(덩컨의 몸체)"
+    ],
+    "finalAnswers": [
+     "니콘",
+     "Nikon"
+    ]
+   },
+   "purpose": "카메라 · 렌즈 상표를 보고 어떤 회사인지와 그 역사를 말할 수 있다",
+   "rewrite": [
+    "question",
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "1946년 정한 이름은 소형 카메라 상표용이었고 자이스의 이콘과 닮았다는 항의를 받았다는 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q1 · Q4",
+     "text": "미국 사진기자 덩컨이 한국 전쟁을 취재할 때 라이카 카메라에 끼워 쓴 렌즈로 널리 알려진 일본 광학 회사는 어디일까요?",
+     "why": "덜 알려진 사진기자 일화로만 가리켜 대표 특징이 없다",
+     "direction": "카메라와 렌즈로 유명한 일본 회사라는 F1의 대표 특징을 먼저 두고, 원문의 덩컨 일화(F2)는 뒤에 살린다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "도쿄에 본사를 둔 카메라·렌즈 회사입니다.",
+     "why": "도쿄의 카메라 · 렌즈 회사는 캐논 · 올림푸스에도 맞는다",
+     "direction": "1959년 첫 일안 반사식 카메라가 보도 사진가에게 널리 쓰였다는 F3로 좁힌다. 회사 · 제품 이름은 쓰지 않는다(F4는 덧붙일 때만)",
+     "uses": [
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "광학과 영상에 특화한 일본 회사로 카메라와 렌즈가 주요 제품이다",
+     "scope": {
+      "who": "이 회사",
+      "limit": "대표 제품"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "사진기자 데이비드 더글러스 덩컨이 한국 전쟁을 취재할 때 이 회사의 렌즈를 라이카 카메라에 끼워 썼고, 덕분에 이 렌즈가 널리 알려졌다",
+     "scope": {
+      "who": "덩컨",
+      "limit": "1950~1951년 취재"
+     },
+     "certainty": "fact",
+     "causal": "덩컨의 사용으로 렌즈가 널리 알려졌다",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "1959년에 내놓은 첫 일안 반사식(SLR) 35mm 카메라가 보도 사진가를 비롯한 전문가들에게 널리 쓰였다",
+     "scope": {
+      "who": "1959년 기종",
+      "limit": "1959~1973 생산, 널리 쓴 사람은 전문 사진가"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "hint",
+     "text": "그 1959년 카메라의 렌즈 마운트 규격이 2026년에도 쓰이고 있다",
+     "scope": {
+      "who": "렌즈 마운트",
+      "limit": "2026년 시점"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "context",
+     "text": "카메라와 렌즈에서 캐논과 경쟁하는 회사다",
+     "scope": {
+      "who": "경쟁 관계",
+      "limit": "주요 경쟁사 가운데 하나"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S5"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8B%88%EC%BD%98&action=raw",
+     "quote": "[[광학]]과 [[영상]]에 특화된"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Nikon&action=raw",
+     "quote": "Fitting Nikon optics"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Nikon_F&action=raw",
+     "quote": "was the first 35&nbsp;mm SLR system to be widely adopted by professional photographers, especially photojournalists"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Nikon_F&action=raw",
+     "quote": "The camera was the first to use the [[Nikon F mount|F-mount]] bayonet [[lens mount]] system, which is still used as of 2026."
+    },
+    {
+     "id": "S5",
+     "url": "https://en.wikipedia.org/w/index.php?title=Nikon&action=raw",
+     "quote": "Its main competitors in camera and lens manufacturing include [[Canon (company)|Canon]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "니콘",
+     "Nikon",
+     "니코르",
+     "Nikkor",
+     "이콘",
+     "일본광학공업",
+     "Kogaku"
+    ],
+    "paraphrase": [
+     "니혼 코가쿠",
+     "일본 광학 공업"
+    ],
+    "claims": [
+     "1959년 이전부터 일안 반사식을 만들었다",
+     "모든 보도 사진가가 썼다"
+    ]
+   },
+   "short": [
+    "질문의 \"라이카에 끼워 쓴\"은 덩컨 일화 그대로 — 근거는 en 위키"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 8980,
+   "hash": "221520fe73837e07",
+   "grade": 2,
+   "path": "문화·예술 > 음악 이론·악기 > 건반·타악기",
+   "original": {
+    "question": "돌아가는 원통의 작은 돌기가 강철 빗살을 튕겨 저절로 곡을 연주하는 상자는 무엇일까요?",
+    "answer": "오르골",
+    "also": [
+     "뮤직박스"
+    ],
+    "hint": "음악이 나오는 코담뱃갑에서 발전한 것으로 알려져 있습니다.",
+    "explain": "제네바의 시계공 앙투안 파브르살로몽이 악기를 작게 만들기 위해 여러 개의 종 대신 서로 다른 음을 내는 금속 빗살을 썼다고 알려져 있습니다. 작은 상자 안에 여러 음을 담는 방법이었습니다."
+   },
+   "answerScope": {
+    "kind": "자동 연주 기구의 이름",
+    "mustDistinguish": [
+     "자동 피아노 — 건반 악기",
+     "뻐꾸기시계 — 시간을 알리는 시계",
+     "손잡이를 돌리는 손풍금(배럴 오르간) — 관을 울린다"
+    ],
+    "finalAnswers": [
+     "오르골",
+     "뮤직박스",
+     "음악 상자",
+     "자명금"
+    ]
+   },
+   "purpose": "태엽 장난감 · 선물 상자에서 나는 소리의 원리를 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "원통의 작은 돌기가 강철 빗살을 튕겨 저절로 곡을 연주하는 상자"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "제네바 시계공이 종 대신 금속 빗살을 써서 작은 상자에 여러 음을 담았다는 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "음악이 나오는 코담뱃갑에서 발전한 것으로 알려져 있습니다.",
+     "why": "코담뱃갑에서 발전했다는 연혁은 모르는 사람을 이름으로 데려가지 않고 \"음악이 나오는\"은 질문을 되풀이한다",
+     "direction": "태엽을 감거나 손잡이를 돌려 소리를 내는 물건이라는 F1의 쓰는 장면으로 쓴다(덧붙이면 F3의 장식)",
+     "uses": [
+      "F1",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "태엽이나 전동기 같은 자동 장치가 없으면 손잡이를 직접 돌려 연주하기도 한다",
+     "scope": {
+      "who": "이 기구",
+      "limit": "수동형"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "아이스크림 트럭 모양 장난감처럼 손잡이를 돌려 소리 내는 장난감에도 들어간다",
+     "scope": {
+      "who": "장난감의 한 예",
+      "limit": "한 사진 설명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "1830년대에 표준형이 자리 잡았고 상아와 진주 등으로 아름답게 꾸민 것이 많았다",
+     "scope": {
+      "who": "옛 제품",
+      "limit": "19세기"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%8C%EC%95%85%EC%83%81%EC%9E%90&action=raw",
+     "quote": "(단 [[태엽]]이나 [[전동기]] 등의 자동 장치가 없을 경우엔 손으로 손잡이를 직접 돌러 수동으로 연주한다.)"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Music_box&action=raw",
+     "quote": "a Corgi Ice Cream Van music box toy car with the hand crank musical chime"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%8C%EC%95%85%EC%83%81%EC%9E%90&action=raw",
+     "quote": "이런 음악상자의 대부분은 [[상아]]와 [[진주]] 등으로 아름답게 장식되었다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "오르골",
+     "뮤직박스",
+     "음악상자",
+     "음악 상자",
+     "자명금",
+     "music box"
+    ],
+    "paraphrase": [
+     "오르간",
+     "orgel",
+     "음악이 담긴 상자",
+     "노래하는 상자"
+    ],
+    "claims": [
+     "뚜껑을 열면 발레리나 인형이 돈다(확인한 문서 없음)"
+    ]
+   },
+   "short": [
+    "뚜껑을 열면 인형이 도는 장면은 확인한 문서를 못 찾음"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 9752,
+   "hash": "c79f26912198e883",
+   "grade": 3,
+   "path": "문화·예술 > 음악 이론·악기 > 악보·기호",
+   "original": {
+    "question": "오선에서 넷째 줄을 바음으로 정해 주는 음자리표는 무엇일까요?",
+    "answer": "낮은음자리표",
+    "also": [
+     "바음자리표",
+     "F음자리표"
+    ],
+    "hint": "첼로, 콘트라베이스, 트롬본 같은 악기의 악보에 씁니다.",
+    "explain": "옛 악보에서는 기준이 되는 줄에 음 이름을 그대로 적었습니다. 바음을 기준으로 삼을 때는 그 줄에 F를 적었죠. 세월이 지나면서 글자 모양을 다듬어 오늘날의 낮은음자리표가 됐습니다."
+   },
+   "answerScope": {
+    "kind": "음자리표의 종류",
+    "mustDistinguish": [
+     "높은음자리표 — 둘째 줄이 솔",
+     "가온음자리표 — 가운데 도의 줄을 정함"
+    ],
+    "finalAnswers": [
+     "낮은음자리표",
+     "바음자리표",
+     "F음자리표",
+     "저음부 기호",
+     "바음기호",
+     "베이스 클레프",
+     "베이스표"
+    ]
+   },
+   "purpose": "피아노 · 합창 악보의 아랫단 기호를 읽을 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "첼로 · 콘트라베이스 · 트롬본 악보에 쓴다는 것"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "기준 줄에 음 이름 F를 적던 글자 모양이 다듬어져 지금 꼴이 됐다는 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q9",
+     "text": "오선에서 넷째 줄을 바음으로 정해 주는 음자리표는 무엇일까요?",
+     "why": "\"바음으로 정해 주는 음자리표\"를 이으면 인정 답 바음자리표가 된다",
+     "direction": "기준음 이름을 말하지 않고, 두 점이 넷째 줄을 사이에 끼운 모양(F1)과 피아노 두 단 악보의 아랫단(F3 · F4)으로 가리켜 묻는다",
+     "uses": [
+      "F1",
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "기호의 두 점이 사이에 끼우는 오선의 넷째 줄이 기준 줄이다",
+     "scope": {
+      "who": "이 기호",
+      "limit": "오늘날의 쓰임(넷째 줄에 놓을 때)"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "core",
+     "text": "오늘날에는 넷째 줄에 놓아 가운데 도보다 아래의 음 자리를 정한다",
+     "scope": {
+      "who": "현대 기보",
+      "limit": "지금 쓰는 유일한 형태"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "피아노처럼 두 줄 악보에서는 보통 아랫단에 이 기호를 쓰고 아랫단은 왼손이 연주한다",
+     "scope": {
+      "who": "건반 악기의 두 단 악보",
+      "limit": "보통 그렇다 — 항상은 아님"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "context",
+     "text": "피아노를 칠 때 아랫단은 보통 왼손으로 연주한다",
+     "scope": {
+      "who": "피아노 · 하프",
+      "limit": "보통"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Clef&action=raw",
+     "quote": "On the line that passes between the two dots of the clef"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Clef&action=raw",
+     "quote": "The only F-clef still in use is the bass clef, with the clef placed on the fourth line."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Staff_(music)&action=raw",
+     "quote": "Typically, the upper staff uses a [[treble clef]] and the lower staff has a [[bass clef]]."
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Staff_(music)&action=raw",
+     "quote": "the upper staff is normally played with the right hand and the lower staff with the left hand"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "바음",
+     "낮은",
+     "저음",
+     "F음",
+     "베이스",
+     "bass"
+    ],
+    "paraphrase": [
+     "파 음",
+     "파음",
+     "아래 음자리",
+     "낮은 소리"
+    ],
+    "claims": [
+     "피아노에서 왼손은 언제나 이 기호를 쓴다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9753,
+   "hash": "083abe7df8241f88",
+   "grade": 2,
+   "path": "문화·예술 > 음악 이론·악기 > 악보·기호",
+   "original": {
+    "question": "악보에서 한 마디의 박자 종류를 분수 꼴로 알려 주는 표는 무엇일까요?",
+    "answer": "박자표",
+    "also": [
+     "박자 기호"
+    ],
+    "hint": "악보 첫머리에서는 음자리표와 조표 다음에 적습니다.",
+    "explain": "4분의 4박자를 적는 자리에 C처럼 생긴 기호가 올 때가 있습니다. 이 기호의 뿌리는 중세 악보에 있습니다. 당시에는 셋으로 나누는 ‘완전’ 박자를 온전한 원으로 그리고 둘로 나누는 ‘불완전’ 박자는 한쪽이 열린 원으로 그렸습니다."
+   },
+   "answerScope": {
+    "kind": "악보 기호의 이름",
+    "mustDistinguish": [
+     "조표 — 올림 · 내림 기호의 묶음",
+     "음자리표 — 음 높이의 기준",
+     "빠르기말 — 속도"
+    ],
+    "finalAnswers": [
+     "박자표",
+     "박자 기호"
+    ]
+   },
+   "purpose": "악보 첫머리의 겹쳐 적은 두 숫자를 읽을 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "악보 첫머리에서 음자리표와 조표 다음에 적는다는 것"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "C 모양 기호는 4분의 4이고 중세의 완전 · 불완전 표기에서 왔다는 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q9",
+     "text": "악보에서 한 마디의 박자 종류를 분수 꼴로 알려 주는 표는 무엇일까요?",
+     "why": "\"박자 종류를 … 알려 주는 표\"에서 낱말을 붙이면 답이 된다",
+     "direction": "두 조각 낱말을 빼고, 위아래로 겹친 두 숫자(F1)가 한 마디에 어떤 음표가 몇 개 들어가는지 알려 준다는 F2로 묻는다(보기가 필요하면 F3)",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "악보에는 흔히 위아래로 겹친 두 숫자로 나타난다",
+     "scope": {
+      "who": "악보의 표기",
+      "limit": "숫자 대신 C 같은 기호로 적기도 함"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "core",
+     "text": "아래 숫자는 세는 음표의 종류를, 위 숫자는 한 마디에 그 음표가 몇 개 들어가는지를 알려 준다",
+     "scope": {
+      "who": "두 숫자의 뜻",
+      "limit": "기본 뜻"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "4분의 3은 왈츠에 쓰이는 대표적인 꼴이다",
+     "scope": {
+      "who": "3/4",
+      "limit": "왈츠 등"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Time_signature&action=raw",
+     "quote": "In a music score the time signature appears as two stacked numerals"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Time_signature&action=raw",
+     "quote": "The ''upper'' numeral indicates how many such note values constitute a [[bar (music)|bar]]."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Time_signature&action=raw",
+     "quote": "Used for [[waltz (music)|waltz]]es, [[minuet]]s"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "박자",
+     "time signature"
+    ],
+    "paraphrase": [
+     "장단",
+     "리듬 단위",
+     "표는"
+    ],
+    "claims": [
+     "위 숫자가 음표의 종류다"
+    ]
+   },
+   "short": [
+    "\"표\" 한 글자가 답의 끝이라 질문에는 표 · 기호 대신 \"것\"으로 묻는 편이 안전(추천)"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 9856,
+   "hash": "89a9288e1114f48b",
+   "grade": 2,
+   "path": "생활·상식 > 기호·상징·표지 > 국기·국장",
+   "original": {
+    "question": "주를 뜻하는 별 50개와 독립을 선언한 식민지를 뜻하는 줄무늬 13개가 그려진 깃발은 무엇일까요?",
+    "answer": "성조기",
+    "also": [
+     "미국 국기",
+     "미국의 국기",
+     "스타스 앤 스트라이프스"
+    ],
+    "hint": "초기에는 별을 원형으로 놓기도 하고 줄지어 놓기도 했습니다.",
+    "explain": "하와이가 1959년에 미국의 50번째 주가 되자 성조기에도 별 하나가 더해졌습니다. 별 50개가 들어간 도안은 이듬해 7월 4일부터 쓰였고, 미국의 27번째 공식 디자인이 됐습니다."
+   },
+   "answerScope": {
+    "kind": "특정 국기의 별칭 · 이름",
+    "mustDistinguish": [
+     "유니언 잭 — 영국 국기",
+     "라이베리아 국기 — 별 하나와 줄무늬"
+    ],
+    "finalAnswers": [
+     "성조기",
+     "미국 국기",
+     "미국의 국기",
+     "스타스 앤 스트라이프스",
+     "Stars and Stripes",
+     "미합중국 국기"
+    ]
+   },
+   "purpose": "역사 사진 · 뉴스에 나오는 깃발을 알아보고 말할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "별 50개(주)와 줄무늬 13개(독립 선언한 식민지)가 그려진 깃발"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "하와이가 50번째 주가 되어 별이 더해졌고 1960년 7월 4일부터 쓰인 27번째 도안"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "초기에는 별을 원형으로 놓기도 하고 줄지어 놓기도 했습니다.",
+     "why": "초기의 별 배치 이야기는 모르는 사람을 이름으로 데려가지 않는다",
+     "direction": "해병대원들이 산 위에 함께 세우는 유명한 전쟁 사진(F1)과 아폴로 우주인이 달에 꽂은 일(F2)로 떠올리게 한다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "1945년 이오섬 전투에서 해병대원 여섯 명이 산 위에 함께 세우는 사진으로 유명한 깃발이다",
+     "scope": {
+      "who": "이오섬 사진",
+      "limit": "1945년 2월 23일 AP 기자 로즌솔의 사진"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "아폴로 착륙에서 우주인들이 달 표면에 꽂은 깃발이다",
+     "scope": {
+      "who": "아폴로 착륙",
+      "limit": "착륙한 임무마다 꽂음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "올드 글로리라는 별명이 있다",
+     "scope": {
+      "who": "이 깃발",
+      "limit": "별명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Raising_the_Flag_on_Iwo_Jima&action=raw",
+     "quote": "is an iconic photograph of six [[United States Marine Corps|United States Marines]] raising the [[Flag of the United States|U.S. flag]] atop [[Mount Suribachi]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Lunar_Flag_Assembly&action=raw",
+     "quote": "Flags were planted on each Apollo mission that landed on the Moon."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Flag_of_the_United_States&action=raw",
+     "quote": "Well-known nicknames for the flag include \"the Stars and Stripes\", \"[[Old Glory]]\""
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "성조",
+     "미국 국기",
+     "미국의 국기",
+     "Stars",
+     "Stripes",
+     "Spangled",
+     "미합중국"
+    ],
+    "paraphrase": [
+     "별이 빛나",
+     "별과 줄",
+     "별과 띠"
+    ],
+    "claims": [
+     "달의 깃발이 지금도 모두 서 있다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 5065,
+   "hash": "fff521a0df224cb7",
+   "grade": 2,
+   "path": "문화·예술 > 음악 이론·악기 > 관현악기",
+   "original": {
+    "question": "옆으로 불어 연주하며, 드뷔시 『목신의 오후에의 전주곡』의 첫 독주를 맡는 목관악기는 무엇일까요?",
+    "answer": "플루트",
+    "also": [],
+    "hint": "프로이센 프리드리히 대왕이 이 악기를 연주하고 소나타 121곡을 작곡했습니다.",
+    "explain": "왕의 교사였던 크반츠는 음정을 돕는 두 번째 키를 더했습니다. 왕은 크반츠가 만든 악기를 열한 대 가지고 있었습니다."
+   },
+   "answerScope": {
+    "kind": "악기 이름",
+    "mustDistinguish": [
+     "피콜로 — 한 옥타브 높은 작은 악기",
+     "오보에 · 클라리넷 — 리드를 쓰는 목관",
+     "리코더 — 세로로 부는 피리"
+    ],
+    "finalAnswers": [
+     "플루트",
+     "플룻",
+     "플류트",
+     "flute"
+    ]
+   },
+   "purpose": "관현악 감상에서 어떤 소리가 어떤 악기인지 알아볼 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "hint",
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "옆으로 불고, 드뷔시 「목신의 오후에의 전주곡」의 첫 독주를 맡는 목관악기"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "프로이센 프리드리히 대왕이 이 악기를 연주하고 소나타 121곡을 작곡했습니다.",
+     "why": "한 왕의 연주 · 작곡 이력은 악기 이름을 떠올리게 하지 않는다",
+     "direction": "「피터와 늑대」의 새 소리를 맡는 F1과, 리드 없이 바람을 불어 소리 내는 은빛 금속 관이라는 F2 · F3을 쓴다",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3 · E4",
+     "text": "왕의 교사였던 크반츠는 음정을 돕는 두 번째 키를 더했습니다. 왕은 크반츠가 만든 악기를 열한 대 가지고 있었습니다.",
+     "why": "해설이 왕의 교사 이야기뿐이라 정답 · 드뷔시와 이어지지 않고 \"왕\"은 힌트를 봐야 안다",
+     "direction": "드뷔시 곡과 이어지는 불레즈의 평(F4)을 먼저, 뵘의 개량(F5)을 둘째로 — 누구의 평인지 밝힌다",
+     "uses": [
+      "F4",
+      "F5"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "프로코피예프의 「피터와 늑대」에서 새 역할을 맡는다",
+     "scope": {
+      "who": "「피터와 늑대」의 새",
+      "limit": "이 작품의 배역"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "리드를 쓰지 않고 구멍 가장자리를 가로질러 바람을 불어 소리를 낸다",
+     "scope": {
+      "who": "이 악기",
+      "limit": "일반적인 가로 연주 방식"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "오늘날 것은 대부분 은이나 니켈 같은 금속으로 만든다",
+     "scope": {
+      "who": "현대의 것",
+      "limit": "대부분 — 전부 아님"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "피에르 불레즈는 드뷔시의 이 곡을 현대 음악의 시작으로 보고 \"목신의 이 악기 소리가 음악 예술에 새 숨결을 불어넣었다\"고 말했다",
+     "scope": {
+      "who": "불레즈의 평가",
+      "limit": "한 작곡가의 평"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "지금의 음구멍과 키 장치는 1832년부터 1847년 사이 테오발트 뵘이 다듬어, 음량과 음정이 크게 나아졌다",
+     "scope": {
+      "who": "서양 콘서트용",
+      "limit": "1832~1847"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S5"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Peter_and_the_Wolf&action=raw",
+     "quote": "the bird by a flute, the duck by an oboe"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%94%8C%EB%A3%A8%ED%8A%B8&action=raw",
+     "quote": "다른 목관악기들과는 달리 [[리드 (악기)|리드]]를 사용하지 않고"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Flute&action=raw",
+     "quote": "Most modern flutes are made of metal, primarily [[silver]] and [[nickel]]."
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Pr%C3%A9lude_%C3%A0_l'apr%C3%A8s-midi_d'un_faune&action=raw",
+     "quote": "\"the flute of the faun brought new breath to the art of music.\""
+    },
+    {
+     "id": "S5",
+     "url": "https://en.wikipedia.org/w/index.php?title=Flute&action=raw",
+     "quote": "were evolved from 1832 to 1847 by [[Theobald Boehm]], who helped greatly improve the instrument's dynamic range and intonation"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "플루트",
+     "플룻",
+     "플류트",
+     "flute",
+     "플루"
+    ],
+    "paraphrase": [
+     "가로피리",
+     "가로 피리",
+     "횡적"
+    ],
+    "claims": [
+     "왕이 만든 이 악기 11대를 가졌다(한 문서뿐)",
+     "드뷔시 곡이 현대 음악의 시작이라는 말을 사실처럼"
+    ]
+   },
+   "short": []
+  }
+ ]
+}

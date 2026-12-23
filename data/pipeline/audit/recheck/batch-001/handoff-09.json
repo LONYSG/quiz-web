@@ -1,0 +1,2447 @@
+{
+ "done": true,
+ "rev": "r4",
+ "batch": "handoff-09",
+ "cards": [
+  {
+   "rev": "r4",
+   "id": 10063,
+   "hash": "09f7aa1f6713a2e5",
+   "grade": 3,
+   "path": "인문·사회 > 세계 지리·국가·수도 > 도시 별칭",
+   "original": {
+    "question": "1925년 라디오 방송국 WSM이 문을 연 미국 컨트리 음악의 중심 도시는 어디일까요?",
+    "answer": "내슈빌",
+    "also": [
+     "뮤직 시티",
+     "내쉬빌",
+     "내슈빌 테네시"
+    ],
+    "hint": "한 라디오 방송국에서 ‘그랜드 올 오프리’라는 프로그램을 시작했습니다.",
+    "explain": "내슈빌을 ‘뮤직 시티’라 불렀던 사람으로 라디오 진행자 데이비드 콥이 있습니다. 이와 별개로, 빅토리아 여왕이 내슈빌에서 온 합창단에 감탄해 이곳이 음악의 도시겠다고 말했다는 이야기도 있습니다."
+   },
+   "answerScope": {
+    "kind": "미국의 도시 이름",
+    "mustDistinguish": [
+     "멤피스 — 같은 테네시의 음악 도시지만 주도가 아니고 블루스 쪽",
+     "뉴올리언스 — 재즈의 도시"
+    ],
+    "finalAnswers": [
+     "내슈빌",
+     "뮤직 시티",
+     "내쉬빌",
+     "내슈빌 테네시"
+    ]
+   },
+   "purpose": "컨트리 음악 이야기가 나올 때 왜 그 본고장이 이 도시로 통하는지 설명할 수 있다",
+   "rewrite": [
+    "question",
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "hint",
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q6",
+     "text": "",
+     "why": "연혁이 앞에 쌓였다",
+     "direction": "연도와 방송국 이름을 덜고 F1 하나(컨트리 음악의 중심지)를 뼈대로. 별명은 적지 않는다",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "방송국을 다시 말하고 프로그램 이름은 답을 아는 사람만 잇는다",
+     "direction": "질문과 다른 길: F2 의 실물 크기 신전 복제 건물, 또는 F3 의 테네시 주도라는 자리",
+     "uses": [
+      "F2",
+      "F3"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "데이비드 콥 · 빅토리아 여왕 문장",
+     "why": "번역 투 · 어색한 말",
+     "direction": "F4 의 진행자 방송 말과 F5 의 여왕 일화를 각각 곧은 문장으로. F5 는 전해지는 이야기로만",
+     "uses": [
+      "F4",
+      "F5"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "이 도시는 음악 산업, 특히 컨트리 음악의 큰 중심지다",
+     "scope": {
+      "who": "내슈빌",
+      "limit": "현재 · 미국"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "도심 근처 공원에 아테네 파르테논 신전을 실물 크기로 복제한 건물이 있다",
+     "scope": {
+      "who": "내슈빌 센테니얼 공원",
+      "limit": "1897년 박람회 때 처음 세움"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "이 도시는 테네시주의 주도이자 가장 인구가 많은 도시다",
+     "scope": {
+      "who": "내슈빌",
+      "limit": "현재"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "1950년 라디오 진행자 데이비드 콥이 방송 중 WSM 라디오에서 듣는 소리가 \"Music City, U.S.A.\"에서 나온다고 즉석에서 말해 별명이 만들어졌다",
+     "scope": {
+      "who": "데이비드 콥",
+      "limit": "영문 위키의 서술 · 유래는 다른 설(F5)도 있음"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "1873년 유럽 순회에서 피스크 주빌리 합창단의 노래를 들은 빅토리아 여왕이 이렇게 아름다운 목소리라면 미국의 음악 도시에서 왔을 것이라고 말했다는 이야기가 현지에 전한다",
+     "scope": {
+      "who": "빅토리아 여왕과 내슈빌의 피스크 대학 합창단",
+      "limit": "현지 구전"
+     },
+     "certainty": "legend",
+     "causal": "없음",
+     "sourceId": "S5"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Nashville%2C_Tennessee&action=raw",
+     "quote": "It is a major center for the [[music industry]], especially [[country music]], and is commonly referred to as '''Music City'''."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Parthenon_(Nashville)&action=raw",
+     "quote": "is a full-scale replica of the original [[Parthenon]] in [[Athens]], Greece."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Nashville%2C_Tennessee&action=raw",
+     "quote": "is the capital and [[List of municipalities in Tennessee|most populous city]] in the U.S."
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Nashville%2C_Tennessee&action=raw",
+     "quote": "Then in 1950, the radio announcer David Cobb ad libbed on air \"the sounds listeners were hearing on WSM radio were coming from 'Music City, U.S.A.' \" coining the moniker \"Music City\"."
+    },
+    {
+     "id": "S5",
+     "url": "https://en.wikipedia.org/w/index.php?title=Music_of_Tennessee&action=raw",
+     "quote": "According to local oral tradition, Queen Victoria was so impressed by the Singers that she commented that with such beautiful voices, they had to be from the Music City of the United States."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "뮤직",
+     "Music City",
+     "Nashville"
+    ],
+    "paraphrase": [
+     "음악의 도시",
+     "음악 도시"
+    ],
+    "claims": [
+     "빅토리아 여왕의 말이 기록으로 확인됐다는 주장",
+     "별명의 유래가 하나로 확정됐다는 주장"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12114,
+   "hash": "e4bf934b523f653b",
+   "grade": 3,
+   "path": "인문·사회 > 종교·경전 상식 > 한국 신종교·민속 신앙",
+   "original": {
+    "question": "자신을 내친 부모를 구하려고 다른 여섯 딸이 거절한 저승길을 자청한 무속 설화의 주인공은 누구일까요?",
+    "answer": "바리공주",
+    "also": [
+     "바리데기"
+    ],
+    "hint": "한 이야기에서는 저승의 문지기가 약을 주는 조건으로 함께 일곱 해를 살자고 합니다.",
+    "explain": "설화에서 바리공주는 무당의 조상신이 되어 죽은 사람의 영혼을 인도합니다. 이 이야기는 굿에서 부르는 노래에 담겨 입에서 입으로 전해졌습니다."
+   },
+   "answerScope": {
+    "kind": "한국 무속 서사무가의 여주인공",
+    "mustDistinguish": [
+     "당금애기 — 삼신(제석본풀이)의 주인공, 저승길이 아니라 아이 점지",
+     "심청 — 아버지를 위해 몸을 판 고전소설 인물, 무속 조상신이 아니다"
+    ],
+    "finalAnswers": [
+     "바리공주",
+     "바리데기",
+     "사희공주",
+     "발리공주",
+     "비리데기"
+    ]
+   },
+   "purpose": "한국 굿과 무속 신화 이야기에서 부모를 살린 딸이 어떤 인물인지 알아들을 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "버림받은 일곱째 딸이 다른 여섯 딸과 달리 부모를 위해 저승길을 자청하는 장면"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "무당의 조상신이 되어 죽은 이의 영혼을 인도한다는 것, 굿 노래로 구전됐다는 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "수문장과 일곱 해는 줄거리 속 세부",
+     "direction": "이름이 실린 널리 알려진 길: F1 의 황석영 장편소설 연결(작품 제목은 말하지 않고 작가와 해를 견줌으로), 또는 F2 의 아버지 왕 이름과 F3 의 마지막 장면",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "작가 황석영이 2007년에 낸 장편소설의 제목이 이 주인공의 다른 이름이다",
+     "scope": {
+      "who": "황석영",
+      "limit": "2007년 작"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "설화 속 아버지는 어비대왕 또는 오구대왕이라고 불린다",
+     "scope": {
+      "who": "주인공의 아버지",
+      "limit": "지역 전승마다 이름이 다름"
+     },
+     "certainty": "legend",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "주인공은 저승에서 약을 가지고 돌아와 상여에 실려 나가던 부모를 되살린다",
+     "scope": {
+      "who": "주인공과 왕·왕비",
+      "limit": "설화 속 이야기 · 판본 차이 있음"
+     },
+     "certainty": "legend",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%99%A9%EC%84%9D%EC%98%81&action=raw",
+     "quote": "《[[바리데기 (소설)|바리데기]]》(2007년)"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%94%EB%A6%AC%EA%B3%B5%EC%A3%BC&action=raw",
+     "quote": "옛 [[한국]]의 어느 왕이 있었는데 (어비대왕 혹은 오구대왕이라고 한다.)"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%94%EB%A6%AC%EA%B3%B5%EC%A3%BC&action=raw",
+     "quote": "궁에서 나오는 왕과 왕비의 상여와 마주쳐, 가져온 영약으로 되살렸다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "바리",
+     "발리",
+     "비리",
+     "사희",
+     "데기",
+     "공주"
+    ],
+    "paraphrase": [
+     "버려진 공주",
+     "버려진 딸"
+    ],
+    "claims": [
+     "이름의 뜻이 하나로 확정됐다는 주장",
+     "모든 지역 무당이 이 인물을 조상신으로 섬긴다는 주장"
+    ]
+   },
+   "short": [
+    "hint: 이름으로 바로 이어지는 다른 길은 황석영 소설(F1)뿐이고 작품을 아는 사람에게만 통한다 — 제목 노출은 정답이라 쓸 수 없다"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 12557,
+   "hash": "618b7637eb6fb151",
+   "grade": 3,
+   "path": "인문·사회 > 심리학 상식 > 발달·성격 이론",
+   "original": {
+    "question": "미국의 심리학자 바움린드가 1960년대에 권위 있는 유형, 권위주의적 유형, 허용적 유형의 세 갈래로 나눈 것은 무엇일까요?",
+    "answer": "양육 방식",
+    "also": [
+     "양육 태도",
+     "양육 유형",
+     "양육 스타일",
+     "부모 양육 방식"
+    ],
+    "hint": "아이와 관계를 맺을 때 평소에 어떻게 말하고 행동하는지 살핍니다.",
+    "explain": "양육 방식의 분류에서 바움린드가 제시한 세 유형은 널리 쓰이는 틀이 됐습니다. 이후에는 무관심하거나 방임하는 경우를 네 번째 유형으로 더해 쓰기도 했습니다."
+   },
+   "answerScope": {
+    "kind": "부모가 아이를 기르는 방식의 갈래",
+    "mustDistinguish": [
+     "애착 유형 — 아이가 양육자에게 보이는 관계 유형(에인스워스)",
+     "리더십 유형 — 권위·민주 갈래지만 지도자에 대한 것"
+    ],
+    "finalAnswers": [
+     "양육 방식",
+     "양육 태도",
+     "양육 유형",
+     "양육 스타일",
+     "부모 양육 방식",
+     "부모 양육 유형"
+    ]
+   },
+   "purpose": "아이를 어떻게 대하는 부모인지 말할 때 세 가지 틀로 설명할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "아이와 관계를 맺을 때 평소 말하고 행동하는 모습을 살핀다는 것"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "세 유형이 널리 쓰이는 틀이 됐고 방임형이 네 번째로 더해졌다는 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q2",
+     "text": "세 갈래로 나눈 것",
+     "why": "부모가 아이를 기른다는 대표 단서가 없다",
+     "direction": "F1 대로 부모가 아이를 대하는 모습을 나눈 것이라는 단서를 앞에 두고 F2 의 세 유형 이름을 잇는다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "부모가 자녀와 지내며 키울 때 보이는 행동·태도·접근의 패턴을 가리키는 개념이다",
+     "scope": {
+      "who": "부모와 자녀",
+      "limit": "심리학 개념"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "core",
+     "text": "1960년대에 다이애나 바움린드가 권위 있는 · 권위주의적 · 허용적의 세 유형을 만들었다",
+     "scope": {
+      "who": "다이애나 바움린드",
+      "limit": "1960년대 · 처음의 세 유형"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Parenting_styles&action=raw",
+     "quote": "is a pattern of behaviors, attitudes, and approaches that a [[parent]] uses when interacting with and raising their child."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Parenting_styles&action=raw",
+     "quote": "created a typology of three parenting styles, which she labeled as authoritative, authoritarian and permissive"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "양육",
+     "훈육",
+     "육아",
+     "교육 방식"
+    ],
+    "paraphrase": [
+     "기르는 방식",
+     "키우는 방식",
+     "기르는 태도",
+     "키우는 유형"
+    ],
+    "claims": [
+     "네 번째 유형까지 바움린드가 만들었다는 주장"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 7391,
+   "hash": "cb88f4b1fb8ef751",
+   "grade": 3,
+   "path": "인문·사회 > 종교·경전 상식 > 기독교·성경",
+   "original": {
+    "question": "여러 종교와 철학에서 나타나는 도덕 원칙으로, ‘남에게 대접받고자 하는 대로 남을 대접하라’는 말로 표현되는 것은 무엇일까요?",
+    "answer": "황금률",
+    "also": [
+     "골든 룰"
+    ],
+    "hint": "예수의 산상수훈에 나오며, 유교의 ‘기소불욕 물시어인’도 같은 취지로 꼽힙니다.",
+    "explain": "이 원칙을 부르는 말의 알려진 가장 이른 쓰임은 1604년 찰스 기번과 토머스 잭슨의 글입니다. 17세기 초 영국의 성공회 신학자와 설교자들이 널리 쓰기 시작했습니다."
+   },
+   "answerScope": {
+    "kind": "윤리 원칙의 이름",
+    "mustDistinguish": [
+     "정언 명령 — 칸트의 보편 법칙 형식",
+     "은률 — 하지 말라는 부정형 쪽 이름"
+    ],
+    "finalAnswers": [
+     "황금률",
+     "골든 룰",
+     "황금율"
+    ]
+   },
+   "purpose": "여러 종교·철학의 \"대접받고 싶은 대로 대접하라\"를 한 이름으로 부르며 비교할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "hint",
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "여러 종교와 철학에 나타나며 남에게 대접받고자 하는 대로 남을 대접하라는 말로 표현되는 도덕 원칙"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "출처만으로는 이름이 떠오르지 않는다",
+     "direction": "F1 의 부정형에 붙는 다른 금속 이름(영어 Silver Rule)과 견주게 한다. 정답 쪽 금속 이름은 쓰지 않는다",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "부르는 말의 알려진 가장 이른 쓰임은",
+     "why": "번역 투 · 무엇을 부르는 말인지 흐림",
+     "direction": "F2 의 영어 표현이 17세기 초 영국에서 널리 쓰였다는 것을 영어 말을 밝혀서, F3 의 여러 문명 보기를 곁들인다",
+     "uses": [
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "\"하지 말라\"는 부정형 표현은 영어로 Silver Rule(은의 규칙)이라 부르기도 한다",
+     "scope": {
+      "who": "부정형 원칙",
+      "limit": "때때로 그렇게 부름"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "영어 표현 \"Golden Rule\"은 17세기 초 영국의 성공회 신학자와 설교자들 사이에서 널리 쓰이기 시작했다",
+     "scope": {
+      "who": "영어 표현",
+      "limit": "영국 · 17세기 초"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "이 원칙의 여러 표현은 중국 · 인도 · 근동 · 그리스·로마 등 대부분의 종교와 신조에서 발견된다",
+     "scope": {
+      "who": "여러 문화의 종교·신조",
+      "limit": "대부분(전부는 아님)"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Golden_Rule&action=raw",
+     "quote": "The negative form, sometimes called the '''Silver Rule''', asks one only to refrain from harming others, not to actively do good for them."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Golden_Rule&action=raw",
+     "quote": "began to be used widely in the early 17th century in Britain by [[Anglicanism|Anglican]] theologians and preachers"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Golden_Rule&action=raw",
+     "quote": "Various expressions of this rule can be found in the tenets of most religions and creeds through the ages"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "황금",
+     "골든",
+     "Golden"
+    ],
+    "paraphrase": [
+     "금처럼 귀한",
+     "가장 귀한 금속"
+    ],
+    "claims": [
+     "1604년 기번·잭슨이 최초라고 확정하는 주장(한 곳에서만 확인)"
+    ]
+   },
+   "short": [
+    "hint: 금속 견줌 말고는 이름으로 이어지는 길을 못 찾았다. 견줌이 답을 너무 쉽게 만들면 원문 유지"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 8505,
+   "hash": "7e1bbab78963fb13",
+   "grade": 2,
+   "path": "인문·사회 > 신화 > 그리스·로마 신화",
+   "original": {
+    "question": "🐴☁️⭐🦸 — 이모지가 나타내는 신화는?",
+    "answer": "페가수스",
+    "also": [
+     "천마",
+     "페가소스",
+     "페가서스"
+    ],
+    "hint": "영웅을 태우고 하늘을 나는 그리스 신화의 말",
+    "explain": "이모지: 말 · 구름 · 별자리 · 영웅"
+   },
+   "answerScope": {
+    "kind": "신화에 나오는 존재(말)",
+    "mustDistinguish": [
+     "유니콘 — 뿔 하나 · 날개 없음",
+     "켄타우로스 — 사람 몸에 말 몸"
+    ],
+    "finalAnswers": [
+     "페가수스",
+     "페가소스",
+     "페가서스"
+    ]
+   },
+   "purpose": "하늘을 나는 말 그림을 보고 그리스 신화의 어떤 존재인지 말할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "영웅을 태우고 하늘을 나는 그리스 신화의 말"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "말 · 구름 · 별자리 · 영웅의 이모지 풀이"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "범위",
+     "text": "세계 명작 동화·고전 → 동물",
+     "why": "묻는 말이 틀렸다",
+     "direction": "묻는 말을 신화 속 동물로 바꾼다(F1). 이모지 네 개는 그대로",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "이 존재는 그리스 신화에 나오는 날개 달린 말이다",
+     "scope": {
+      "who": "신화 속 말",
+      "limit": "그리스 신화"
+     },
+     "certainty": "legend",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8E%98%EA%B0%80%EC%86%8C%EC%8A%A4&action=raw",
+     "quote": "[[그리스 신화]]에 나오는 {{임시링크|날개 달린 말|en|winged horse}}이며"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "천마",
+     "Pegasus"
+    ],
+    "paraphrase": [
+     "하늘말"
+    ],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 2509,
+   "hash": "00f7b4d2230adb10",
+   "grade": 3,
+   "path": "인문·사회 > 심리학 상식 > 발달·성격 이론",
+   "original": {
+    "question": "불안을 일으키는 생각이나 감정에서 자신을 지키는 무의식적 심리 과정으로, 합리화·투사·승화 등이 속하는 것은 무엇일까요?",
+    "answer": "방어기제",
+    "also": [],
+    "hint": "정신분석에서 나온 개념으로, 프로이트의 딸 안나가 1936년 책에서 열 가지를 정리했습니다.",
+    "explain": "합리화는 이솝 우화 '여우와 신 포도'에서 따와 '신 포도 반응'이라고도 합니다."
+   },
+   "answerScope": {
+    "kind": "심리 과정의 총칭",
+    "mustDistinguish": [
+     "대처(coping) — 의식적으로 스트레스에 맞서는 방법",
+     "억압 — 총칭이 아니라 그 안의 한 갈래"
+    ],
+    "finalAnswers": [
+     "방어기제",
+     "방어 기전",
+     "자아 방어 기제",
+     "심리적 방어 기제",
+     "방위 기제"
+    ]
+   },
+   "purpose": "사람이 불편한 마음을 저도 모르게 비틀어 넘기는 행동을 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "불안을 일으키는 생각·감정에서 자신을 지키는 무의식 과정이며 합리화·투사·승화가 속한다는 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "책 이름과 해는 이름으로 이어지지 않는다",
+     "direction": "질문의 셋 말고 다른 갈래 F1·F2 를 일상 장면으로 보여 준다(불편한 사실을 안 받아들이기, 어린 시절 행동으로 돌아가기). 갈래 이름을 나열해도 된다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "",
+     "why": "한 갈래의 다른 이름 이야기뿐",
+     "direction": "이 과정이 무엇을 하는지(F3)와 지나치면 어떻게 되는지(F4)를 말한다",
+     "uses": [
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "위협적인 현실을 받아들이기를 거부하는 것(부정)도 여기에 속한다",
+     "scope": {
+      "who": "불안을 겪는 사람",
+      "limit": "갈래 가운데 하나"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "불안이 예상될 때 이미 지나온 성장 단계의 행동으로 돌아가는 것(퇴행)도 여기에 속한다",
+     "scope": {
+      "who": "불안을 겪는 사람",
+      "limit": "갈래 가운데 하나"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "이 과정은 내적 갈등과 바깥 스트레스에서 오는 불안한 생각과 감정으로부터 자기를 보호하며 자동으로 일어난다",
+     "scope": {
+      "who": "사람의 마음",
+      "limit": "정신분석 이론"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "계속 써서 적응을 해치고 몸이나 마음의 건강에 나쁜 영향을 주면 병적인 것이 될 수 있다",
+     "scope": {
+      "who": "지속해서 쓰는 사람",
+      "limit": "\"될 수 있다\" — 늘 그런 것은 아님"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%A9%EC%96%B4_%EA%B8%B0%EC%A0%9C&action=raw",
+     "quote": "사람들은 불안을 일으키는 현실을 실제로 받아들이기를 거부한다."
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%A9%EC%96%B4_%EA%B8%B0%EC%A0%9C&action=raw",
+     "quote": "불안이 예상될 때는 무의식적으로 이미 지나온 과거의 단계로 다시 돌아감으로써 예상되는 불안에서 벗어나려는 방어수단이다."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Defence_mechanism&action=raw",
+     "quote": "protect the self from anxiety-producing thoughts and feelings related to internal conflicts and external stressors."
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Defence_mechanism&action=raw",
+     "quote": "A defence mechanism can become [[Pathology|pathological]] when its persistent use leads to maladaptive behaviour"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "방어",
+     "방위",
+     "기제",
+     "기전"
+    ],
+    "paraphrase": [
+     "마음의 방패",
+     "자기를 지키는 장치",
+     "마음을 지키는 수단"
+    ],
+    "claims": [
+     "건강한 사람은 쓰지 않는다는 주장"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 8759,
+   "hash": "2539635ad4ac4dc6",
+   "grade": 3,
+   "path": "인문·사회 > 심리학 상식 > 심리 현상·효과",
+   "original": {
+    "question": "직접 조립한 물건을 완제품만큼 또는 그보다 더 값지게 여기는 현상은 무엇일까요?",
+    "answer": "이케아 효과",
+    "also": [],
+    "hint": "직접 손을 보태 무언가를 만들면 자기 능력에 대한 자긍심을 느낄 수 있습니다.",
+    "explain": "연구자들은 가구를 손수 조립하는 수고에 주목했습니다. 조립하면서 결과물에 애정이 생겨 완성된 가구를 한층 값지게 보게 된다는 설명입니다."
+   },
+   "answerScope": {
+    "kind": "심리·행동경제 현상 이름",
+    "mustDistinguish": [
+     "보유 효과 — 가진 것만으로 값을 높게 매김(손수 만들지 않아도)",
+     "노력 정당화 — 힘들게 얻은 것을 좋게 여기는 일반 원리"
+    ],
+    "finalAnswers": [
+     "이케아 효과",
+     "IKEA 효과"
+    ]
+   },
+   "purpose": "직접 만든 물건에 왜 값을 더 매기게 되는지 연구 사례로 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "직접 조립한 물건을 완제품만큼 또는 그보다 값지게 여기는 현상"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "",
+     "why": "질문을 풀어 말한 것이라 이름 단서가 없다",
+     "direction": "F1 의 이름 출처를 길로: 설명서대로 직접 짜 맞추는 가구를 많이 파는 스웨덴 회사에서 따온 이름이라는 것. 회사 이름은 쓰지 않는다",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E2",
+     "text": "",
+     "why": "질문의 되풀이 · 새 내용 없음",
+     "direction": "F2 의 연구자 · 해, F3 의 종이접기 실험, F4 의 값 차이 가운데 하나나 둘",
+     "uses": [
+      "F2",
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이름은 조립이 필요한 가구를 많이 파는 스웨덴의 제조·유통 회사에서 따왔다",
+     "scope": {
+      "who": "이 현상의 이름",
+      "limit": "이름의 유래"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "마이클 노턴 · 대니얼 모촌 · 댄 애리얼리가 2011년 연구 결과를 발표하며 이 현상에 이름을 붙였다",
+     "scope": {
+      "who": "세 연구자",
+      "limit": "2011년"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "실험에서 종이접기를 직접 한 사람들은 남도 자기 작품에 높은 값을 낼 것이라고 답했다",
+     "scope": {
+      "who": "실험 참가자",
+      "limit": "한 연구의 종이접기 실험"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "한 실험에서 가구를 직접 조립한 사람은 조립된 가구를 받은 사람보다 63% 더 내겠다고 했다",
+     "scope": {
+      "who": "실험 참가자",
+      "limit": "2011년 연구의 한 실험"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=IKEA_effect&action=raw",
+     "quote": "The name refers to [[Sweden|Swedish]] manufacturer and furniture retailer [[IKEA]], which sells many [[Ready-to-assemble furniture|items of furniture that require assembly]]."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=IKEA_effect&action=raw",
+     "quote": "The IKEA effect was identified and named by [[Michael I. Norton]] of [[Harvard Business School]], Daniel Mochon of [[Yale]], and [[Dan Ariely]] of [[Duke University|Duke]], who published the results of three studies in 2011."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=IKEA_effect&action=raw",
+     "quote": "When asked how much somebody else would pay for their origami, the builders also gave a high price to their work"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=IKEA_effect&action=raw",
+     "quote": "the subjects who built the furniture were willing to pay 63% more than the ones who were given pre-built furniture."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "이케아",
+     "IKEA"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "완성에 실패해도 값이 올라간다는 주장",
+     "모든 물건에서 63% 오른다는 주장"
+    ]
+   },
+   "short": [
+    "hint: 이름이 회사 이름에서 왔기에 다른 길은 회사 설명뿐 — 너무 쉬우면 추천을 약하게(북유럽 회사 정도)"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 3850,
+   "hash": "7eaea843b95491b6",
+   "grade": 3,
+   "path": "인문·사회 > 심리학 상식 > 심리학자·유명 실험",
+   "original": {
+    "question": "연구 대상이 되었다는 관심과 새로움 때문에 생산성이 일시적으로 높아질 수 있다는 현상은 무엇일까요?",
+    "answer": "호손 효과",
+    "also": [],
+    "hint": "1924~1932년 미국 공장에서 진행한 노동자 연구에서 나온 설명입니다.",
+    "explain": "이 효과를 발견했다는 연구의 서술이 지어낸 것이라고 보는 학자들도 있습니다."
+   },
+   "answerScope": {
+    "kind": "연구·관찰 관련 현상 이름",
+    "mustDistinguish": [
+     "플라시보 효과 — 가짜 처치에 대한 기대",
+     "피그말리온 효과 — 남의 기대가 성과를 바꿈"
+    ],
+    "finalAnswers": [
+     "호손 효과"
+    ]
+   },
+   "purpose": "누가 지켜보고 있다는 것만으로 행동이 달라지는 이야기를 비판적으로 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "연구 대상이 됐다는 관심과 새로움으로 생산성이 일시적으로 높아질 수 있다는 현상"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "1924~1932년 미국 공장의 노동자 연구에서 나온 설명"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "연구의 서술이 지어낸 것",
+     "why": "주어와 서술어가 어긋남",
+     "direction": "일부 학자는 그 효과에 관한 설명이 꾸며진 것이라 본다고 누가 무엇을 그렇게 보는지 세워 말한다(F1). F2 의 조명 실험 결론이 틀렸다는 점을 곁들일 수 있다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "일부 학자는 이 효과에 대한 설명(서술)이 꾸며진 것이라고 본다",
+     "scope": {
+      "who": "일부 학자",
+      "limit": "일부 · 학계 전체 아님"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "1924~1927년 조명 실험에서 조명 변화가 생산성을 올렸다는 결론은 거짓으로 드러났다",
+     "scope": {
+      "who": "호손 공장 조명 실험",
+      "limit": "조명 실험에 한함"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Hawthorne_effect&action=raw",
+     "quote": "however, some scholars think the descriptions are fictitious."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Hawthorne_effect&action=raw",
+     "quote": "This conclusion turned out to be false."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "호손",
+     "Hawthorne"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "효과가 완전히 거짓으로 판명됐다는 주장"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 7066,
+   "hash": "cb45550dd17511f6",
+   "grade": 2,
+   "path": "인문·사회 > 심리학 상식 > 심리학자·유명 실험",
+   "original": {
+    "question": "전문가가 되려면 일정한 양의 연습이 쌓여야 한다며, 글래드웰이 『아웃라이어』에서 널리 알린 주장은 무엇일까요?",
+    "answer": "1만 시간의 법칙",
+    "also": [
+     "만 시간의 법칙",
+     "10000시간의 법칙",
+     "1만 시간 법칙"
+    ],
+    "hint": "빌 게이츠가 어린 시절부터 컴퓨터를 다룬 사례를 들었습니다.",
+    "explain": "글래드웰은 비틀스가 1960~1964년 함부르크에서 1,200번 넘게 공연한 사례도 들었습니다. 바탕이 된 원 연구의 저자들은 그의 연구 활용에 이의를 제기했습니다."
+   },
+   "answerScope": {
+    "kind": "숙련에 필요한 연습량에 관한 주장 이름",
+    "mustDistinguish": [
+     "10년 법칙 — 10년 수련을 말하는 별도의 표현",
+     "의도적 연습 — 에릭슨의 개념, 시간 수가 아니라 연습의 질"
+    ],
+    "finalAnswers": [
+     "1만 시간의 법칙",
+     "만 시간의 법칙",
+     "10000시간의 법칙",
+     "1만 시간 법칙"
+    ]
+   },
+   "purpose": "\"오래 연습하면 된다\"는 말의 출처와 한계를 말할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [
+    "explain"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "전문가가 되려면 일정한 양의 연습이 쌓여야 한다며 글래드웰이 『아웃라이어』에서 알린 주장"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "빌 게이츠 사례만으로는 수가 떠오르지 않는다",
+     "direction": "F1 의 셈 길: 일주일에 몇 시간씩 몇 해라고 말해 총량을 직접 계산하게 한다. 총합 수는 말하지 않는다",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "사실",
+     "text": "비틀스 함부르크 1,200번 넘게",
+     "why": "1,200번은 함부르크가 아니라 1964년 성공 때까지의 전체 공연 어림",
+     "direction": "F2 로 고쳐 쓰고(함부르크 긴 공연 + 1964년 첫 성공까지 1,200번쯤), 원 연구자의 반박 F3 을 잇는다",
+     "uses": [
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "글래드웰은 일주일에 20시간씩 10년 하면 그 기준에 닿는다고 설명했다",
+     "scope": {
+      "who": "글래드웰의 주장",
+      "limit": "그의 책 속 설명"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "글래드웰은 비틀스가 함부르크에서 긴 공연을 거듭했고 1964년 첫 큰 성공 때까지 모두 1,200번쯤 공연했다고 어림했다",
+     "scope": {
+      "who": "비틀스",
+      "limit": "1964년 첫 성공까지의 전체 공연 · 글래드웰의 어림"
+     },
+     "certainty": "estimate",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "원 연구를 한 심리학자 에릭슨은 이 \"법칙\"이 여러 면에서 틀렸다고 썼다",
+     "scope": {
+      "who": "안데르스 에릭슨",
+      "limit": "그의 반론"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Outliers_(book)&action=raw",
+     "quote": "a matter of practicing a specific task that can be accomplished with 20 hours of work a week for 10 years."
+    },
+    {
+     "id": "S2",
+     "url": "https://www.thedailybeast.com/the-beatles-succeeded-through-talent-ambition-and-a-lot-of-arrogance",
+     "quote": "By the time they had their first burst of success in 1964, in fact, they had performed live an estimated twelve hundred times."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=K._Anders_Ericsson&action=raw",
+     "quote": "Ericsson later wrote that 'this rule...is wrong in several ways'."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "1만",
+     "만 시간",
+     "10000",
+     "10,000"
+    ],
+    "paraphrase": [
+     "일만 시간"
+    ],
+    "claims": [
+     "함부르크에서만 1,200번 공연했다는 주장",
+     "연습 시간만 채우면 누구나 전문가가 된다는 주장"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 8757,
+   "hash": "7c8b80509f361b3d",
+   "grade": 3,
+   "path": "인문·사회 > 심리학 상식 > 심리학자·유명 실험",
+   "original": {
+    "question": "노란색으로 인쇄한 ‘빨강’의 글자 색을 말할 때 더 오래 걸리고 실수가 늘어나는 현상은 무엇일까요?",
+    "answer": "스트루프 효과",
+    "also": [
+     "스트룹 효과",
+     "스트루프 검사"
+    ],
+    "hint": "뜻과 색이 같은 ‘빨강’을 빨간색으로 쓴 글자가 비교 대상입니다.",
+    "explain": "이 현상은 독일에서 보고된 뒤 영어권에도 소개됐습니다. 오늘날 널리 쓰이는 이름은 영어로 이 현상을 보고한 존 리들리 스트루프에게서 따왔습니다."
+   },
+   "answerScope": {
+    "kind": "인지심리 현상 이름",
+    "mustDistinguish": [
+     "칵테일파티 효과 — 소음 속에서 자기 이름을 골라 듣는 청각 주의",
+     "사이먼 효과 — 위치와 반응이 어긋날 때 느려짐"
+    ],
+    "finalAnswers": [
+     "스트루프 효과",
+     "스트룹 효과",
+     "스트룹 간섭"
+    ]
+   },
+   "purpose": "읽기가 저절로 되어 다른 판단을 방해하는 일을 검사 사례로 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "노란색으로 인쇄한 빨강 글자의 색을 말할 때 느려지고 실수가 느는 현상"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "독일에서 먼저 보고된 뒤 영어권에 소개됐고 이름은 영어로 보고한 스트루프에게서 땄다는 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "",
+     "why": "비교 조건을 말할 뿐 이름 단서가 없다",
+     "direction": "F1 의 쓰임(임상·연구에서 널리 쓰는 검사로 만들어졌다는 것)이나 F2 의 원리(읽기가 자동이라 일부러 눌러야 함)를 다른 길로",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이 현상은 임상과 연구에서 널리 쓰는 심리 검사를 만드는 데 쓰였다",
+     "scope": {
+      "who": "심리 검사",
+      "limit": "임상·연구"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "읽기는 저절로 일어나 글자의 뜻이 먼저 떠오르므로 그것을 일부러 눌러야 색을 말할 수 있다고 설명된다",
+     "scope": {
+      "who": "글 읽기에 익숙한 사람",
+      "limit": "제시된 설명"
+     },
+     "certainty": "claim",
+     "causal": "읽기가 자동화돼 있어 뜻이 먼저 잡히고 이를 점검해야 하기 때문이라는 설명",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Stroop_effect&action=raw",
+     "quote": "The effect has been used to create a psychological test (the '''Stroop test''') that is widely used in clinical practice and investigation."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Stroop_effect&action=raw",
+     "quote": "Such interference were explained by the automation of reading, where the mind automatically determines the [[semantic]] meaning of the word"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "스트루프",
+     "스트룹",
+     "Stroop",
+     "간섭"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "이 검사 하나로 병을 진단한다는 주장"
+    ]
+   },
+   "short": [
+    "hint: 이름은 사람 이름이라 검사·원리 말고는 직접 이름을 당기는 단서가 없다. 존 리들리 스트루프는 해설 몫(잠김)이라 못 쓴다"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 8028,
+   "hash": "4fd232287230bc28",
+   "grade": 2,
+   "path": "인문·사회 > 신화 > 그리스·로마 신화",
+   "original": {
+    "question": "🐴🏛️🔥🗡️ — 이모지가 나타내는 세계 명작 동화·고전은?",
+    "answer": "트로이 목마",
+    "also": [
+     "트로이의 목마",
+     "트로이 전쟁",
+     "트로이",
+     "트로이아 목마"
+    ],
+    "hint": "그리스 신화 속 10년 싸움을 끝낸 나무 계략",
+    "explain": "이모지: 거대한 말 · 도시 · 불길 · 전투"
+   },
+   "answerScope": {
+    "kind": "그리스 신화 속 물건",
+    "mustDistinguish": [
+     "트로이 전쟁 — 사건이지 물건이 아니다",
+     "판도라의 상자 — 다른 그리스 신화의 물건"
+    ],
+    "finalAnswers": [
+     "트로이 목마",
+     "트로이의 목마",
+     "트로이아 목마"
+    ]
+   },
+   "purpose": "속임수로 안에 숨어 들어간다는 비유가 어디서 왔는지 알 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "그리스 신화 속 10년 싸움을 끝낸 나무 계략"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "거대한 말 · 도시 · 불길 · 전투의 이모지 풀이"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "범위",
+     "text": "세계 명작 동화·고전",
+     "why": "묻는 말이 틀렸다",
+     "direction": "묻는 말을 그리스 신화 속 물건으로 바꾼다(F1). 이모지는 그대로",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "이것은 그리스 신화에 나오는 나무로 만든 말 모양 물건으로 안에 사람이 숨을 수 있다",
+     "scope": {
+      "who": "신화 속 물건",
+      "limit": "신화"
+     },
+     "certainty": "legend",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Trojan_Horse&action=raw",
+     "quote": "was a wooden [[horse]] said to have been used by the Greeks during the [[Trojan War]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "트로이",
+     "Troy",
+     "Trojan"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "실제 있었던 물건이라는 주장"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 1229,
+   "hash": "bd14bb70068a0e05",
+   "grade": 2,
+   "path": "인문·사회 > 종교·경전 상식 > 기독교·성경",
+   "original": {
+    "question": "예수가 빵 다섯 개와 물고기 두 마리로 5천 명을 먹였다는 복음서의 기적은 무엇일까요?",
+    "answer": "오병이어",
+    "also": [
+     "오병이어의 기적",
+     "오병이어 기적"
+    ],
+    "hint": "한 소년이 내놓은 먹을거리를 축복해 나누었다는 이야기입니다.",
+    "explain": "네 복음서에 모두 실린 드문 기적입니다."
+   },
+   "answerScope": {
+    "kind": "복음서의 기적 이름",
+    "mustDistinguish": [
+     "칠병이어 — 빵 일곱 개로 4천 명을 먹인 다른 기적",
+     "가나의 혼인 잔치 — 물을 포도주로"
+    ],
+    "finalAnswers": [
+     "오병이어",
+     "오병이어의 기적",
+     "오병이어 기적",
+     "5병 2어"
+    ]
+   },
+   "purpose": "교회·미술에서 빵 다섯과 물고기 둘이 나오는 장면을 알아볼 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "예수가 빵 다섯 개와 물고기 두 마리로 5천 명을 먹였다는 기적"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "네 복음서에 모두 실린 드문 기적이라는 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "",
+     "why": "먹을거리 나눔은 질문의 되풀이, 소년은 이름으로 안 이어진다",
+     "direction": "F1 의 뒷장면(남은 조각이 열두 바구니)을 눈에 보이는 단서로. F2 의 갈릴리 모자이크는 곁들임",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "모두 배불리 먹고 남은 조각이 열두 바구니에 가득 찼다",
+     "scope": {
+      "who": "군중과 제자들",
+      "limit": "5천 명 쪽 이야기 · 4천 명 쪽은 일곱 광주리"
+     },
+     "certainty": "legend",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "이스라엘 타브가의 교회에 빵과 물고기 모자이크가 있다",
+     "scope": {
+      "who": "타브가의 교회",
+      "limit": "현지 유적"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Feeding_the_multitude&action=raw",
+     "quote": "the disciples picked up twelve baskets full of broken pieces that were left over."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Feeding_the_multitude&action=raw",
+     "quote": "Mosaic of bread and fish in the [[Church of the Multiplication]] in [[Tabgha]], Israel"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "오병",
+     "이어",
+     "5병",
+     "2어",
+     "五餠",
+     "二魚"
+    ],
+    "paraphrase": [
+     "떡 다섯",
+     "빵 다섯",
+     "물고기 둘"
+    ],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 2524,
+   "hash": "834b784f7a852028",
+   "grade": 3,
+   "path": "인문·사회 > 종교·경전 상식 > 이슬람",
+   "original": {
+    "question": "덩굴과 잎을 리듬 있게 휘감은 선으로 나타내고 기하 무늬와 배합하는 이슬람의 장식 무늬는 무엇일까요?",
+    "answer": "아라베스크",
+    "also": [
+     "아라베스크 무늬"
+    ],
+    "hint": "아랍 문자를 도안화한 장식과 함께 벽이나 책을 꾸미는 데 쓰였습니다.",
+    "explain": "공간 밖까지 끝없이 이어질 수 있는 듯한 구성이 특징이며, 르네상스 이후 유럽에서도 유행했습니다."
+   },
+   "answerScope": {
+    "kind": "장식 무늬 이름",
+    "mustDistinguish": [
+     "아랍 서예(캘리그래피) — 글자를 도안화한 장식",
+     "무카르나스 — 천장의 벌집 모양 입체 장식"
+    ],
+    "finalAnswers": [
+     "아라베스크",
+     "아라베스크 무늬",
+     "아라베스크 문양"
+    ]
+   },
+   "purpose": "미술이나 발레에서 같은 이름이 나올 때 덩굴처럼 이어지는 선의 모양을 떠올릴 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "덩굴과 잎을 리듬 있게 휘감은 선에 기하 무늬를 배합하는 이슬람 장식 무늬"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "끝없이 이어질 듯한 구성, 르네상스 이후 유럽에서도 유행"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "",
+     "why": "벽·책 장식은 이슬람 장식 전반에 맞는다",
+     "direction": "F1 의 발레 자세(한 다리로 서서 다른 다리를 뒤로 곧게 뻗는 것)가 같은 이름이라는 다른 길",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "발레에서 한 다리로 서고 다른 다리를 몸 뒤로 곧게 뻗는 자세도 같은 이름으로 부른다",
+     "scope": {
+      "who": "발레",
+      "limit": "무용 용어"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Arabesque_(ballet_position)&action=raw",
+     "quote": "is a body position in which a dancer stands on one leg"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "아라",
+     "베스크",
+     "arabesque"
+    ],
+    "paraphrase": [
+     "아랍풍",
+     "아라비아식"
+    ],
+    "claims": [
+     "무늬와 발레 자세 이름의 관계를 더 설명하는 주장"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 2515,
+   "hash": "d478403949197d2d",
+   "grade": 3,
+   "path": "인문·사회 > 종교·경전 상식 > 이슬람",
+   "original": {
+    "question": "몸과 형편이 되는 무슬림이 평생 한 번 해야 하는 메카 성지 순례는 무엇일까요?",
+    "answer": "하지",
+    "also": [
+     "핫즈"
+    ],
+    "hint": "순례자들은 꿰매지 않은 흰 천을 두릅니다.",
+    "explain": "2015년 순례 중 압사 사고가 나 사우디 당국 발표로 769명이 숨졌습니다."
+   },
+   "answerScope": {
+    "kind": "이슬람 의식 이름",
+    "mustDistinguish": [
+     "움라 — 아무 때나 하는 소순례(의무 순례를 대신하지 못함)",
+     "라마단 단식 — 다섯 기둥의 다른 하나"
+    ],
+    "finalAnswers": [
+     "하지",
+     "핫즈",
+     "하즈",
+     "핫지",
+     "하지 순례"
+    ]
+   },
+   "purpose": "매년 메카에 모여드는 사람들 뉴스를 보고 무엇을 하는 것인지 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "hint",
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "몸과 형편이 되는 무슬림이 평생 한 번 해야 하는 메카 성지 순례"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "흰 천 모습은 순례를 그릴 뿐 이름을 당기지 않는다",
+     "direction": "F1 의 끝에 이어지는 큰 명절(희생제)이나 F2 의 때(이슬람력 열두 번째 달)를 다른 길로. 아랍어 이름은 쓰지 않는다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "",
+     "why": "사고 사망자 수만 있고 무엇을 하는지가 없다",
+     "direction": "F3 의 의례(카바를 일곱 바퀴 등)와 F4 의 다섯 기둥 가운데 하나라는 뜻",
+     "uses": [
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이 순례 끝에는 이슬람의 희생제(이드 알아드하)가 이어진다",
+     "scope": {
+      "who": "무슬림",
+      "limit": "이슬람력 12월"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "이 순례 행사는 해마다 이슬람력의 열두 번째이자 마지막 달인 두 알힛자에 열린다",
+     "scope": {
+      "who": "순례자",
+      "limit": "이슬람력 기준 · 양력 날짜는 해마다 다름"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "순례자는 흰 옷을 입고 카바 둘레를 시계 반대 방향으로 일곱 번 돈다",
+     "scope": {
+      "who": "순례자",
+      "limit": "대표 의례의 일부"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "이 순례는 이슬람의 다섯 기둥 가운데 하나다",
+     "scope": {
+      "who": "이슬람",
+      "limit": "교리"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Eid_al-Adha&action=raw",
+     "quote": "End of the annual [[Hajj]] in [[Mecca]] for pilgrims"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Hajj&action=raw",
+     "quote": "ending on 10 [[Dhu'l-Hijja]], the twelfth and last month of the Islamic calendar."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Hajj&action=raw",
+     "quote": "walks counter-clockwise seven t"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Hajj&action=raw",
+     "quote": "It is one of the [[Five Pillars of Islam]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "핫즈",
+     "하즈",
+     "핫지",
+     "Hajj"
+    ],
+    "paraphrase": [
+     "대순례",
+     "성지 순례"
+    ],
+    "claims": [
+     "움라가 이 의무를 대신한다는 주장"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 10969,
+   "hash": "6886cbec6ee05695",
+   "grade": 2,
+   "path": "자연과학 > 동물 > 포유류",
+   "original": {
+    "question": "왼쪽 위턱의 송곳니 하나가 길게 뻗어 뿔처럼 보이는 해양 포유류는 무엇일까요?",
+    "answer": "일각고래",
+    "also": [
+     "외뿔고래",
+     "일각돌고래"
+    ],
+    "hint": "북극 바다에 서식합니다.",
+    "explain": "중세에는 일각고래의 긴 송곳니를 전설 속 유니콘의 뿔로 믿었다는 이야기가 있습니다."
+   },
+   "answerScope": {
+    "kind": "고래 종류",
+    "mustDistinguish": [
+     "흰고래(벨루가) — 같은 북극 고래지만 긴 엄니가 없고 몸이 희다",
+     "바다코끼리 — 엄니가 둘이고 아래로 뻗는다"
+    ],
+    "finalAnswers": [
+     "일각고래",
+     "외뿔고래",
+     "일각돌고래"
+    ]
+   },
+   "purpose": "긴 나선 엄니 사진을 보고 어떤 고래인지 알아볼 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "왼쪽 위턱 송곳니 하나가 길게 뻗어 뿔처럼 보이는 해양 포유류"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "중세에 그 송곳니를 유니콘의 뿔로 믿었다는 이야기"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "",
+     "why": "북극 해양 포유류 여럿에 맞는다",
+     "direction": "눈에 보이는 고유한 모양: F1 의 흰 바탕에 검은 얼룩, F2 의 등지느러미 대신 낮은 등마루. 나선 모양(F3)은 질문의 송곳니를 겹쳐 말하니 보조로만",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "몸은 흰 바탕에 검갈색 얼룩무늬다",
+     "scope": {
+      "who": "일각고래",
+      "limit": "일반적인 몸 색"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "대부분의 고래와 달리 등지느러미 대신 낮은 등마루가 있다",
+     "scope": {
+      "who": "일각고래",
+      "limit": "대부분의 고래와 비교"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "수컷의 긴 엄니는 나선 모양으로 꼬여 있고 1.5~3m 이다",
+     "scope": {
+      "who": "수컷",
+      "limit": "수컷의 왼쪽 송곳니"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Narwhal&action=raw",
+     "quote": "consists of a [[Mottle|mottled pattern]], with blackish-brown markings over a white background."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Narwhal&action=raw",
+     "quote": "Unlike most whales, the narwhal has a shallow dorsal ridge, rather than a dorsal fin"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Narwhal&action=raw",
+     "quote": "Males of this species have a spiralled [[tusk]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "일각",
+     "외뿔",
+     "narwhal"
+    ],
+    "paraphrase": [
+     "뿔 하나",
+     "한 개의 뿔"
+    ],
+    "claims": [
+     "암컷은 엄니가 절대 없다는 주장"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 1785,
+   "hash": "2f6ef6a8f9c4ce68",
+   "grade": 1,
+   "path": "자연과학 > 수학·수 상식 > 도형·기하",
+   "original": {
+    "question": "위도 0도로, 북극점과 남극점에서 같은 거리에 있으며 지구를 남북반구로 가르는 선은 무엇일까요?",
+    "answer": "적도",
+    "also": [
+     "적도선"
+    ],
+    "hint": "일 년 내내 덥고 습한 열대 우림 기후와 연관되는 지역입니다.",
+    "explain": "적도의 둘레는 약 4만 75km입니다. 춘분과 추분에는 해가 머리 바로 위로 옵니다."
+   },
+   "answerScope": {
+    "kind": "지구의 기준선",
+    "mustDistinguish": [
+     "본초 자오선 — 동서를 가르는 경도 0도",
+     "북회귀선 — 북위 약 23.5도"
+    ],
+    "finalAnswers": [
+     "적도",
+     "적도선"
+    ]
+   },
+   "purpose": "지도와 기후 이야기에서 남북을 가르는 기준선을 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "위도 0도로 두 극에서 같은 거리, 남북반구를 가르는 선"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "둘레 약 4만 75km, 춘분·추분에 해가 머리 위"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "",
+     "why": "열대 우림 기후는 열대 전반 · \"지역\"이라 불러 어긋남",
+     "direction": "F1 의 나라 이름 길: 남아메리카의 한 나라 이름이 스페인어로 바로 이 선을 뜻한다",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "남아메리카 나라 에콰도르의 이름은 스페인어로 이 선을 그대로 뜻한다",
+     "scope": {
+      "who": "에콰도르",
+      "limit": "국명의 뜻"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Ecuador&action=raw",
+     "quote": "The country's name means literally \"[[Equator]]\" in the [[Spanish language]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "equator"
+    ],
+    "paraphrase": [],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 2114,
+   "hash": "c54c070216833cb0",
+   "grade": 3,
+   "path": "자연과학 > 생물학 > 생태계",
+   "original": {
+    "question": "죽은 생물을 분해해 그 안의 양분을 주변 환경으로 돌려보내는 생물의 역할을 무엇이라고 할까요?",
+    "answer": "분해자",
+    "also": [],
+    "hint": "곰팡이와 세균뿐 아니라 지렁이·쥐며느리·해삼 같은 무척추동물도 포함합니다.",
+    "explain": "식물은 양분을 찾아 움직일 수 없으므로, 죽은 물질에서 양분을 풀어내는 이 생물들에게 의존합니다."
+   },
+   "answerScope": {
+    "kind": "생태계 속 역할 이름",
+    "mustDistinguish": [
+     "생산자 — 양분을 스스로 만드는 식물",
+     "소비자 — 다른 생물을 먹는 동물"
+    ],
+    "finalAnswers": [
+     "분해자",
+     "환원자"
+    ]
+   },
+   "purpose": "생태계에서 죽은 것이 다시 양분이 되는 순환을 설명할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "곰팡이·세균뿐 아니라 지렁이·쥐며느리·해삼 같은 무척추동물도 포함"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "움직이지 못하는 식물이 이들이 풀어낸 양분에 의존"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q9",
+     "text": "",
+     "why": "질문의 낱말에 \"자\"만 붙이면 답",
+     "direction": "답 글자를 쓰지 않는 풀이로: 죽은 생물을 썩혀 그 양분을 주변으로 돌려보낸다(F1). F2 의 스스로 만드는 식물 · 먹는 동물과 견줘 물을 수 있다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "이 역할의 생물은 죽은 생물을 부수어 죽은 것 속 양분을 주변 환경으로 내보낸다",
+     "scope": {
+      "who": "생태계의 생물",
+      "limit": "살아 있는 생물만"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "스스로 유기물을 만드는 식물이나 그것을 먹는 동물도 결국 죽어 이 역할의 생물에게 처리된다",
+     "scope": {
+      "who": "식물과 동물",
+      "limit": "생태계 일반"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Decomposer&action=raw",
+     "quote": "break down dead organisms and release the nutrients from the dead matter into the environment around them"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B6%84%ED%95%B4%EC%9E%90&action=raw",
+     "quote": "[[유기물]]을 스스로 합성하는 [[녹색식물]]이나 이 식물을 먹어 영양분을 얻는 [[동물]]도 어느 정도의 시간이 흐르면 마침내는 죽게 된다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "분해",
+     "환원"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "날씨·햇빛 같은 비생물 작용까지 이 역할이라는 주장"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9575,
+   "hash": "383792b693698f69",
+   "grade": 1,
+   "path": "자연과학 > 동물 > 포유류",
+   "original": {
+    "question": "다른 동물의 피를 먹고 사는 박쥐를 무엇이라고 부를까요?",
+    "answer": "흡혈박쥐",
+    "also": [
+     "뱀파이어 박쥐"
+    ],
+    "hint": "위쪽 앞니는 겉을 덮는 법랑질이 없어 면도날처럼 날카롭습니다.",
+    "explain": "흡혈박쥐는 먹이 없이 이틀 정도밖에 버티지 못하는데, 매일 밤 먹이를 구한다는 보장은 없습니다. 그럴 때는 같은 무리에서 먼저 먹이를 구한 동료가 피를 조금 토해 나눠 주기도 합니다."
+   },
+   "answerScope": {
+    "kind": "박쥐 종류",
+    "mustDistinguish": [
+     "과일박쥐 — 과일·꿀을 먹음",
+     "식충 박쥐 — 벌레를 먹음"
+    ],
+    "finalAnswers": [
+     "흡혈박쥐",
+     "뱀파이어 박쥐"
+    ]
+   },
+   "purpose": "드라큘라를 닮은 박쥐의 실제 생태를 말할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "다른 동물의 피를 먹고 사는 박쥐"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "이틀쯤 못 먹으면 위험해 동료가 피를 토해 나눠 준다는 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "법랑질 이야기는 이름으로 안 이어진다",
+     "direction": "F1 의 침 성분 이름이 유명한 백작에게서 왔다는 길. F2 의 코 열감지는 보조",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이 박쥐 침 속의 피 굳음 막는 성분은 드라큘라 백작의 이름을 따 드라큘린이라 부른다",
+     "scope": {
+      "who": "보통 흡혈박쥐",
+      "limit": "침 속 항응고 성분"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "코의 열 감지 기관으로 살갗 가까운 혈관을 찾는다",
+     "scope": {
+      "who": "보통 흡혈박쥐",
+      "limit": "사냥할 때"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Common_vampire_bat&action=raw",
+     "quote": "The blood is kept from clotting by an [[anticoagulant]] in the saliva known as [[Draculin]] (named after [[Count Dracula]])."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Common_vampire_bat&action=raw",
+     "quote": "[[Infrared sensing in vampire bats|heat sensors]] in the nose help it to detect blood vessels near the surface of the skin."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "흡혈",
+     "뱀파이어",
+     "vampire"
+    ],
+    "paraphrase": [
+     "피 빠는",
+     "피를 빠"
+    ],
+    "claims": [
+     "사람 피를 주식으로 한다는 주장"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 5249,
+   "hash": "24af9ba90819d38f",
+   "grade": 2,
+   "path": "자연과학 > 생물학 > 생태계",
+   "original": {
+    "question": "물가의 나무를 갉아 쓰러뜨리고 댐을 쌓아 사는 설치류로, 꼬리가 노처럼 넓적한 동물은 무엇일까요?",
+    "answer": "비버",
+    "also": [],
+    "hint": "초기 프랑스계 캐나다 가톨릭 신자들은 사순절에도 먹을 수 있는 네 발 달린 물고기라고 불렀습니다.",
+    "explain": "1946년 아르헨티나 정부는 모피 산업을 위해 캐나다에서 20마리를 들여와 티에라델푸에고에 풀었습니다. 산업은 자리 잡지 못했고, 천적이 거의 없는 이 동물은 야생에서 늘어났습니다."
+   },
+   "answerScope": {
+    "kind": "설치류 동물",
+    "mustDistinguish": [
+     "수달 — 족제비과, 댐을 쌓지 않음",
+     "카피바라 — 큰 설치류지만 꼬리가 거의 없음"
+    ],
+    "finalAnswers": [
+     "비버",
+     "바다삵"
+    ]
+   },
+   "purpose": "댐을 만드는 동물과 캐나다의 상징을 연결해 말할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "물가 나무를 갉아 쓰러뜨리고 댐을 쌓는 설치류, 노처럼 넓적한 꼬리"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1946년 아르헨티나가 캐나다에서 20마리를 들여와 풀었고 천적 없이 늘었다는 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "사순절 별명은 모르는 사람을 데려가지 않는다",
+     "direction": "F1 의 캐나다 상징 동물이라는 길. F2 의 꼬리로 물을 쳐 위험을 알리는 소리를 함께. 해설의 캐나다 이야기와 겹치지 않게 상징이라는 점만",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "북아메리카의 이 동물은 캐나다의 국가 상징 가운데 하나다",
+     "scope": {
+      "who": "북아메리카비버",
+      "limit": "캐나다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "위험을 알릴 때 넓적한 꼬리로 수면을 친다",
+     "scope": {
+      "who": "비버",
+      "limit": "행동"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=North_American_beaver&action=raw",
+     "quote": "is one of the [[national symbols of Canada]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=North_American_beaver&action=raw",
+     "quote": "They use their flat, scaly tail both to signal danger by slapping the surface of the water and as a location for fat storage."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "비버",
+     "바다삵",
+     "beaver"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "캐나다 동전 도안 따위 확인 안 한 사실"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 5716,
+   "hash": "3345c5d35d662342",
+   "grade": 3,
+   "path": "자연과학 > 생물학 > 미생물·바이러스",
+   "original": {
+    "question": "곡물을 당화해 술을 빚고 콩을 발효해 간장과 된장을 만드는 데 쓰며, 일본에서 '국균'으로 인정받은 곰팡이는 무엇일까요?",
+    "answer": "누룩곰팡이",
+    "also": [
+     "황국균"
+    ],
+    "hint": "곡물과 콩 위에서 길러 쓰는 고체 배양 기술은 중국에서 시작된 것으로 여겨집니다.",
+    "explain": "가까운 친척은 아플라톡신이라는 독소를 만들지만, 이 곰팡이는 관련 유전자 묶음이 작동하지 않습니다. 일부 학자는 독소를 만들지 않게 된 친척을 사람이 길들인 결과라고 봅니다."
+   },
+   "answerScope": {
+    "kind": "발효에 쓰는 곰팡이",
+    "mustDistinguish": [
+     "푸른곰팡이 — 치즈·페니실린 쪽",
+     "효모 — 당을 알코올로 바꾸는 단세포 균"
+    ],
+    "finalAnswers": [
+     "누룩곰팡이",
+     "황국균",
+     "코지균",
+     "누룩균",
+     "아스페르길루스 오리재"
+    ]
+   },
+   "purpose": "청주·간장·된장이 어떤 미생물에서 시작하는지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "곡물 당화와 콩 발효에 쓰이고 일본에서 국균으로 인정된 곰팡이"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "가까운 친척은 아플라톡신을 만들지만 이 곰팡이는 만들지 않고, 사람이 길들였다는 견해"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "",
+     "why": "고체 배양의 중국 기원은 여러 발효 곰팡이에 맞는다",
+     "direction": "F1 의 일본 청주(사케)를 빚을 때 쌀에 피우는 장면을 앞에, 더 보탤 것이 없으면 원문 유지(답 글자 금지)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "일본 청주(사케)를 빚을 때 찐 쌀을 흩어 놓고 이 곰팡이를 길러 쓴다",
+     "scope": {
+      "who": "사케 양조",
+      "limit": "일본"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Aspergillus_oryzae&action=raw",
+     "quote": "oryzae'' was cultivated on steamed and loosened rice for brewing purposes."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "누룩",
+     "황국",
+     "코지",
+     "아스페르길루스",
+     "오리재",
+     "koji"
+    ],
+    "paraphrase": [
+     "술 빚는 덩어리"
+    ],
+    "claims": [
+     "우리 전통 누룩이 이 종 하나로만 이루어진다는 주장"
+    ]
+   },
+   "short": [
+    "hint: 이름이 \"누룩\"에서 온 꼴이라 직접 단서는 청주 빚는 장면뿐이다. 질문에 술·콩이 이미 있어 원문 유지도 좋다"
+   ]
+  }
+ ]
+}

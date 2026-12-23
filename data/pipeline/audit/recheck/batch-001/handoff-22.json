@@ -1,0 +1,5063 @@
+{
+ "done": true,
+ "rev": "r4",
+ "batch": "handoff-22",
+ "cards": [
+  {
+   "rev": "r4",
+   "id": 3453,
+   "hash": "98602aa509456767",
+   "grade": 2,
+   "path": "생활·상식 > 브랜드·기업 > 기업 창업·역사",
+   "original": {
+    "question": "스카치테이프와 포스트잇으로 유명하며, N95 마스크도 개발한 미국 기업은 어디일까요?",
+    "answer": "3M",
+    "also": [
+     "쓰리엠",
+     "3엠",
+     "스리엠"
+    ],
+    "hint": "동료 아서 프라이는 찬송가 책의 책갈피를 고정하려고 약한 접착제를 써 보자는 생각을 했습니다.",
+    "explain": "포스트잇은 1980년 미국 전역에 출시됐습니다. 접착제를 만든 실버는 그 전 5년 동안 사내에서 알렸지만 지지를 얻지 못했습니다."
+   },
+   "answerScope": {
+    "kind": "기업 이름",
+    "mustDistinguish": [
+     "존슨앤드존슨 — 반창고 회사이며 점착 메모지·마스크 원조가 아님",
+     "듀폰 — 미국 화학 기업이지만 스카치테이프·포스트잇이 아님"
+    ],
+    "finalAnswers": [
+     "3M",
+     "쓰리엠",
+     "3엠",
+     "스리엠"
+    ]
+   },
+   "purpose": "이 답을 알면 사무용품이나 방역 마스크 상표를 볼 때 한 회사가 왜 이렇게 여러 물건을 만드는지 이해할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "스카치테이프·포스트잇·N95 마스크를 만든 미국 기업"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "동료 아서 프라이는",
+     "why": "책갈피 일화는 회사로 이어지지 않고 누구의 동료인지도 없다",
+     "direction": "질문에 없는 생활용품 상표나 광산 사업으로 출발한 내력을 단서로 쓴다(F1 · F2). 회사의 옛 이름은 풀어 적지 않는다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "사실",
+     "text": "그 전 5년 동안 사내에서 알렸지만",
+     "why": "때가 틀렸고 알린 대상이 빠졌다",
+     "direction": "실버가 1968년에 접착제를 만들고 그 뒤 5년 동안 사내에서 알렸으나 지지를 못 얻었다는 차례로, 1974년 프라이의 착안과 1980년 전국 출시를 잇는다. 무엇을 알렸는지 적는다",
+     "uses": [
+      "F3",
+      "F4",
+      "F5",
+      "F6"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "수세미 상표 스카치브라이트는 이 회사의 제품군이다",
+     "scope": {
+      "who": "3M",
+      "limit": "연마 제품군 · 가정용 수세미 포함"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "이 회사는 1902년 광물(강옥)을 캐는 사업으로 시작했으나 실패했고 이후 사포를 만들었다",
+     "scope": {
+      "who": "3M의 창업 때",
+      "limit": "1902년 창업 초기"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "1968년 3M의 과학자 스펜서 실버는 아주 강한 접착제를 만들려 하고 있었다(결과물은 약하게 붙는 접착제)",
+     "scope": {
+      "who": "스펜서 실버",
+      "limit": "1968년"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "실버는 5년 동안 사내에서 이 접착제를 비공식 자리와 세미나로 알렸지만 지지자를 얻지 못했다",
+     "scope": {
+      "who": "스펜서 실버",
+      "limit": "1968년 발명 뒤 5년 · 3M 사내"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "1974년 실버의 세미나를 들은 동료 아서 프라이가 찬송가 책 책갈피에 이 접착제를 쓰는 생각을 했다",
+     "scope": {
+      "who": "아서 프라이",
+      "limit": "1974년"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S5"
+    },
+    {
+     "id": "F6",
+     "role": "explain",
+     "text": "포스트잇은 1980년 미국 전역에 출시됐다",
+     "scope": {
+      "who": "포스트잇",
+      "limit": "1980년 · 미국"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S6"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Scotch-Brite&action=raw",
+     "quote": "'''Scotch-Brite''' is a line of abrasive products produced by [[3M]]. The product line includes [[Scouring pad|scouring pads]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=3M&action=raw",
+     "quote": "The goal was to mine [[corundum]], a crystalline form of [[aluminium oxide]], which failed"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Post-it_note&action=raw",
+     "quote": "attempted to develop a super-strong adhesive"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Post-it_note&action=raw",
+     "quote": "For five years, Silver promoted his \"solution without a problem\" within 3M both informally and through seminars, but failed to gain adherents."
+    },
+    {
+     "id": "S5",
+     "url": "https://en.wikipedia.org/w/index.php?title=Post-it_note&action=raw",
+     "quote": "In 1974, a colleague who had attended one of his seminars, [[Arthur Fry]], came up with the idea"
+    },
+    {
+     "id": "S6",
+     "url": "https://en.wikipedia.org/w/index.php?title=Post-it_note&action=raw",
+     "quote": "Post-its were launched across the United States in 1980."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "쓰리 엠",
+     "Minnesota Mining",
+     "트리플 엠"
+    ],
+    "paraphrase": [
+     "미네소타 광업 제조 회사",
+     "엠이 세 개"
+    ],
+    "claims": [
+     "실버의 5년이 출시 직전 5년이라는 말",
+     "수세미 색에 대한 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9354,
+   "hash": "1ca0dc055d155b03",
+   "grade": 3,
+   "path": "생활·상식 > 브랜드·기업 > 기업 창업·역사",
+   "original": {
+    "question": "얼 터퍼가 고안한 종 모양의 플라스틱 용기로 시작한 미국 가정용 밀폐 용기 브랜드는 무엇일까요?",
+    "answer": "타파웨어",
+    "also": [
+     "터퍼웨어",
+     "Tupperware",
+     "타퍼웨어"
+    ],
+    "hint": "판매원이 용기에 넣은 당근과 다른 방식으로 보관한 당근을 비교해 보도록 권했습니다.",
+    "explain": "회사는 가정집에서 모임을 열어 용기를 직접 팔았습니다. 판매원 출신 브라우니 와이즈는 이런 모임을 늘렸고 1951년 회사에 영입됐습니다."
+   },
+   "answerScope": {
+    "kind": "밀폐 용기 브랜드 이름",
+    "mustDistinguish": [
+     "락앤락 — 한국 브랜드 · 네 면 잠금 날개",
+     "러버메이드 — 미국 가정용품이지만 공기를 빼는 \"트림\" 뚜껑의 원조가 아님"
+    ],
+    "finalAnswers": [
+     "타파웨어",
+     "터퍼웨어",
+     "Tupperware",
+     "타퍼웨어"
+    ]
+   },
+   "purpose": "이 답을 알면 플라스틱 밀폐 용기를 통틀어 부르는 말이 어디서 왔는지 설명할 수 있다",
+   "rewrite": [
+    "question",
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "가정집 모임 판매와 브라우니 와이즈(1951년 영입)"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q9",
+     "text": "얼 터퍼가 고안한",
+     "why": "사람 이름에서 답이 조립된다",
+     "direction": "창업자 이름을 빼고 1946년 미국에서 선보인 플라스틱 용기이며 뚜껑의 밀폐 방식이 특징이라는 것으로 가른다. 방문 모임 판매는 해설 몫이라 쓰지 않는다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "당근을 비교해 보도록 권했습니다",
+     "why": "판매 시연은 어느 브랜드인지 떠올리게 하지 않는다",
+     "direction": "뚜껑을 닫을 때 공기가 빠지며 트림 같은 소리가 난다는 점, 또는 페인트 통 뚜껑에서 착안한 밀폐 방식을 단서로 쓴다",
+     "uses": [
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "이 회사의 첫 제품은 1946년 미국 매사추세츠에서 만들어져 대중에게 선보였다",
+     "scope": {
+      "who": "이 브랜드의 첫 제품",
+      "limit": "1946년"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "창업자는 페인트 통의 밀폐 방식에서 착안해 액체와 공기가 새지 않는 뚜껑을 설계했다",
+     "scope": {
+      "who": "창업자의 용기 뚜껑",
+      "limit": "1940년대 설계"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "이 회사의 대표 그릇은 특허받은 \"트림하는\" 밀폐 뚜껑(burping seal)을 달았다",
+     "scope": {
+      "who": "대표 그릇(wonderbowl)",
+      "limit": "1940~50년대 특허 뚜껑"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "hint",
+     "text": "뚜껑은 페인트 통 뚜껑을 본뜬 것이라 한다",
+     "scope": {
+      "who": "이 뚜껑",
+      "limit": "설계 착안에 대한 설명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Tupperware&action=raw",
+     "quote": "introduced the products to the public in 1946"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Earl_Tupper&action=raw",
+     "quote": "He later designed liquid-proof, airtight lids, inspired by the secure seal of [[paint]] can lids."
+    },
+    {
+     "id": "S3",
+     "url": "https://www.pbs.org/wgbh/americanexperience/features/tupperware-tupper/",
+     "quote": "with its patented burping seal"
+    },
+    {
+     "id": "S4",
+     "url": "https://lemelson.mit.edu/resources/earl-tupper",
+     "quote": "an air and watertight seal, modeled on those of paint cans"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "터퍼",
+     "타파",
+     "Tupper"
+    ],
+    "paraphrase": [
+     "터퍼의 그릇",
+     "창업자 이름을 딴 용기"
+    ],
+    "claims": [
+     "세계 최초의 밀폐 용기",
+     "창업자가 모임 판매를 직접 만들었다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 11331,
+   "hash": "fd7bf2b8df836e3e",
+   "grade": 3,
+   "path": "생활·상식 > 브랜드·기업 > 상표가 된 상품명",
+   "original": {
+    "question": "작은 신문 판형을 가리키는 말로 1880년대 말 런던의 제약회사가 압축 알약에 붙인 이름에서 온 것은 무엇일까요?",
+    "answer": "타블로이드",
+    "also": [
+     "타블로이드판"
+    ],
+    "hint": "판형에서 더 나아가 선정성을 앞세우는 황색 언론을 가리킬 때도 쓰입니다.",
+    "explain": "영국과 영연방에서 일부 타블로이드 신문은 ‘레드 톱’으로 불렸습니다. 지면 상단의 신문 제호를 빨간 잉크로 인쇄했기 때문입니다."
+   },
+   "answerScope": {
+    "kind": "신문 판형을 뜻하는 말",
+    "mustDistinguish": [
+     "베를리너 — 중간 크기 판형이며 약 이름에서 오지 않음",
+     "브로드시트 — 큰 판형"
+    ],
+    "finalAnswers": [
+     "타블로이드",
+     "타블로이드판"
+    ]
+   },
+   "purpose": "이 답을 알면 작은 판형 신문이나 자극적인 매체를 부르는 말이 왜 약에서 왔는지 설명할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "선정성을 앞세우는 황색 언론을 가리키는 쓰임"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "영국의 레드 톱과 빨간 제호"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "사실",
+     "text": "1880년대 말",
+     "why": "상표로 올린 것은 1884년이라 \"말\"이 틀리다",
+     "direction": "1884년 런던의 제약회사 버로스 웰컴이 압축 알약에 붙여 상표로 올린 이름이라는 것으로 연대를 고친다. 작은 신문 판형을 가리키는 말이라는 틀은 살린다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "이 말은 1884년 상표로 등록됐다",
+     "scope": {
+      "who": "버로스 웰컴의 압축 알약 이름",
+      "limit": "1884년 · 영국 상표"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "이 이름은 런던의 제약회사(버로스와 웰컴의 동업)가 압축 알약에 붙였고 뒤에 작게 압축한 것 일반, 작은 판형 신문으로 뜻이 넓어졌다",
+     "scope": {
+      "who": "버로스 웰컴",
+      "limit": "19세기 말"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://worldwidewords.org/tw-tab1.html",
+     "quote": "this was registered as a trademark in 1884"
+    },
+    {
+     "id": "S2",
+     "url": "https://worldwidewords.org/tw-tab1.html",
+     "quote": "He went into partnership in 1878 with his fellow American Silas Burroughs to set up a pharmaceutical business in London."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "tabloid",
+     "tablet"
+    ],
+    "paraphrase": [
+     "알약을 닮은 것",
+     "태블릿에 접미사를 붙인"
+    ],
+    "claims": [
+     "1880년대 말",
+     "영국 최초의 압축 알약"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 2832,
+   "hash": "c018af07068af3fe",
+   "grade": 2,
+   "path": "생활·상식 > 술·음료 > 위스키·증류주",
+   "original": {
+    "question": "스코틀랜드에서 물과 맥아 보리로 만들고 참나무 통에서 최소 3년 숙성하는 위스키는 무엇일까요?",
+    "answer": "스카치",
+    "also": [
+     "스카치 위스키"
+    ],
+    "hint": "발렌타인·시바스 리갈·글렌리벳이 여기에 속합니다.",
+    "explain": "스카치 위스키 브랜드인 발베니·글렌피딕·그랜츠는 한 회사의 브랜드로 소개됩니다."
+   },
+   "answerScope": {
+    "kind": "위스키 종류(산지)",
+    "mustDistinguish": [
+     "아이리시 위스키 — 아일랜드",
+     "버번 — 미국 옥수수 위주"
+    ],
+    "finalAnswers": [
+     "스카치",
+     "스카치 위스키",
+     "스코치 위스키"
+    ]
+   },
+   "purpose": "이 답을 알면 술 이름표의 원산지 표시를 보고 어디서 어떻게 만든 위스키인지 이해할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "스코틀랜드 · 물과 맥아 보리 · 참나무 통 3년 이상"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "발렌타인·시바스 리갈·글렌리벳"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "발베니·글렌피딕·그랜츠는 한 회사의 브랜드",
+     "why": "곁가지이며 말이 겹친다",
+     "direction": "위스키라는 이름이 게일어로 생명의 물에서 왔다는 것, 또는 팔리는 병의 대부분이 여러 원액을 섞은 블렌디드라는 것 가운데 하나나 둘로 쓴다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "위스키(whisky)라는 말은 게일어로 \"생명의 물\"을 뜻하는 uisge beatha에서 왔고, 이는 라틴어 aqua vitae를 옮긴 것이다",
+     "scope": {
+      "who": "whisky라는 낱말",
+      "limit": "어원"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "해마다 팔리는 이 위스키 병의 거의 90%가 블렌디드 위스키다",
+     "scope": {
+      "who": "이 위스키",
+      "limit": "병 수 기준 · 판매량"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Scotch_whisky&action=raw",
+     "quote": "The word ''whisky'' comes from the [[Scottish Gaelic|Gaelic]] ''uisge beatha''"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Scotch_whisky&action=raw",
+     "quote": "Nearly 90% of the bottles of Scotch sold per year are blended whiskies."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "스코치",
+     "Scotch",
+     "스코틀랜드 위스키"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "위스키를 처음 만든 곳이 스코틀랜드라는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12906,
+   "hash": "108833bbbcbdd41f",
+   "grade": 3,
+   "path": "생활·상식 > 세계 언어·어원 > 외국어 표현",
+   "original": {
+    "question": "일본에서 만든 표현 가운데 영어 낱말처럼 들려도 영어권에서는 통하지 않거나 다른 뜻으로 쓰이는 표현을 통틀어 무엇이라고 할까요?",
+    "answer": "일본어식 영어",
+    "also": [
+     "와세이에이고",
+     "화제영어",
+     "일본식 영어",
+     "와세이 영어",
+     "재플리시"
+    ],
+    "hint": "개인용 컴퓨터를 パソコン처럼 줄여 부르는 경우도 있습니다.",
+    "explain": "일본어식 영어의 예로 야구의 デッドボール이 있습니다. 일본에서는 타자의 몸에 맞은 공을 이렇게 부르는데 영어권에서는 같은 상황을 hit by pitch라고 합니다."
+   },
+   "answerScope": {
+    "kind": "외래어의 한 갈래를 이르는 말",
+    "mustDistinguish": [
+     "콩글리시 — 한국식 영어",
+     "가타카나어(외래어) — 원뜻 그대로인 말까지 포함"
+    ],
+    "finalAnswers": [
+     "일본어식 영어",
+     "와세이에이고",
+     "화제영어",
+     "일본식 영어",
+     "와세이 영어",
+     "재플리시"
+    ]
+   },
+   "purpose": "이 답을 알면 콘센트처럼 영어 같지만 통하지 않는 말이 어디서 왔는지 설명할 수 있다",
+   "rewrite": [
+    "question",
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "야구의 데드볼과 hit by pitch"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q9",
+     "text": "일본에서 만든 표현 가운데 영어 낱말처럼",
+     "why": "질문의 조각을 붙이면 답이 된다",
+     "direction": "나라 이름과 언어 이름을 그대로 쓰지 말고 콘센트 · 스킨십 같은 실제 보기를 앞세우고, 이웃 섬나라에서 서양 말을 재료로 새로 만들어 본고장에서는 안 통하는 말들이라고 묻는다",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "voice",
+     "text": "パソコン처럼",
+     "why": "일본 글자만 있어 읽지 못한다",
+     "direction": "개인용 컴퓨터를 \"파소콘\"이라고 소리를 한글로 적어 보기를 보인다",
+     "uses": [
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "영어 낱말이나 그 일부를 재료로 만들었지만 표준 영어에 없거나 다른 뜻인 일본어 표현을 가리킨다",
+     "scope": {
+      "who": "일본어 표현",
+      "limit": "가짜 외래어(pseudo-loanword) 갈래"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "콘센트는 concentric plug를 줄여 만든 말로, 영어권에서는 outlet이나 socket이라고 한다",
+     "scope": {
+      "who": "콘센트(コンセント)",
+      "limit": "메이지 후기부터"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "스킨십은 가까운 사이의 신체 접촉을 이르며 영어권에서 알아듣지 못하는 말의 보기로 꼽힌다",
+     "scope": {
+      "who": "スキンシップ",
+      "limit": "영어권 화자 기준"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "hint",
+     "text": "일본에서는 개인용 컴퓨터(personal computer)를 줄여 パソコン(파소콘)이라고 부른다",
+     "scope": {
+      "who": "パソコン",
+      "limit": "일본어"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Wasei-eigo&action=raw",
+     "quote": "are [[Japanese-language]] expressions that are based on English words, or on parts of English phrases, but do not exist in standard English"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wiktionary.org/w/index.php?title=%E3%82%B3%E3%83%B3%E3%82%BB%E3%83%B3%E3%83%88&action=raw",
+     "quote": "{{clipping|ja}} of {{ja-r|コンセントリック プラグ|linkto=}}"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Wasei-eigo&action=raw",
+     "quote": "Some ''wasei-eigo'' terms are not recognizable as English words in [[English-speaking countries]]; one example is {{nihongo||スキンシップ|''sukinshippu''|\"skinship\"}}"
+    },
+    {
+     "id": "S4",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%BC%EB%B3%B8%EC%96%B4%EC%8B%9D_%EC%98%81%EC%96%B4&action=raw",
+     "quote": "Personal computer(개인용 컴퓨터)를 パソコン"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "일본어식",
+     "일본식",
+     "와세이",
+     "화제 영어",
+     "재플리시"
+    ],
+    "paraphrase": [
+     "일본에서 만든 영어",
+     "일본식으로 만든 영어"
+    ],
+    "claims": [
+     "콘센트 말고 다른 보기의 원어를 추측해 적기"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 4368,
+   "hash": "f929035da5557fa3",
+   "grade": 3,
+   "path": "생활·상식 > 술·음료 > 위스키·증류주",
+   "original": {
+    "question": "습지에 덜 썩은 식물이 쌓여 생긴 연료로, 위스키에 스모키한 향을 입히려고 보리를 말릴 때 태우는 연료는 무엇일까요?",
+    "answer": "피트",
+    "also": [
+     "이탄",
+     "토탄"
+    ],
+    "hint": "아일랜드와 스코틀랜드에서는 손으로 떠내 햇볕에 말린 뒤 요리와 집 난방에도 썼습니다.",
+    "explain": "위스키의 이 향은 페놀 함량을 ppm으로 나타냅니다. 옥토모어 같은 드문 종류는 100ppm을 넘기도 합니다."
+   },
+   "answerScope": {
+    "kind": "연료(덜 썩은 식물이 쌓인 것)",
+    "mustDistinguish": [
+     "갈탄 — 더 오래 탄화한 석탄",
+     "숯 — 나무를 태워 만듦"
+    ],
+    "finalAnswers": [
+     "피트",
+     "이탄",
+     "토탄"
+    ]
+   },
+   "purpose": "이 답을 알면 위스키 설명에서 훈연 향 세기를 읽을 때 뜻을 이해할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "습지에 덜 썩은 식물이 쌓인 연료 · 위스키 보리를 말릴 때 태움"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "아일랜드·스코틀랜드에서 떠내 말려 난방과 요리에 씀"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "향은 페놀 함량을 ppm으로 나타냅니다",
+     "why": "주어와 서술어가 어긋난다",
+     "direction": "향의 세기는 페놀 함량(ppm)으로 따진다고 주어를 바로잡고, 아일라 위스키가 보통 50ppm까지인데 옥토모어는 100ppm을 넘기도 한다고 견준다",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "위스키의 훈연 향 정도는 페놀 ppm으로 따진다",
+     "scope": {
+      "who": "위스키의 향",
+      "limit": "맥아의 페놀 수치 기준"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "보통의 하이랜드 위스키는 30ppm까지, 아일라 위스키는 대개 50ppm까지다",
+     "scope": {
+      "who": "하이랜드·아일라 위스키",
+      "limit": "일반적인 것"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "옥토모어 같은 드문 종류는 100ppm을 넘기도 한다",
+     "scope": {
+      "who": "옥토모어",
+      "limit": "드문 종류"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Peat&action=raw",
+     "quote": "is calculated in [[Parts-per notation#ppm|ppm]] of [[phenol]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Peat&action=raw",
+     "quote": "Normal Highland whiskies have a peat level of up to 30 ppm, and the whiskies on Islay usually have up to 50 ppm."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Peat&action=raw",
+     "quote": "the whisky can have more than 100 ppm of phenol"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "이탄",
+     "토탄",
+     "peat"
+    ],
+    "paraphrase": [
+     "진흙 석탄"
+    ],
+    "claims": [
+     "ppm이 높을수록 좋은 위스키"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12250,
+   "hash": "1a90165b69a3b4e9",
+   "grade": 3,
+   "path": "생활·상식 > 술·음료 > 위스키·증류주",
+   "original": {
+    "question": "이탈리아에서 포도를 짜고 남은 찌꺼기로 만드는 브랜디는 무엇일까요?",
+    "answer": "그라파",
+    "also": [],
+    "hint": "유럽 연합에서 이름을 보호합니다.",
+    "explain": "그라파는 포도주를 만들고 남은 찌꺼기를 버리지 않고 쓰려고 만든 술입니다. 알코올 도수는 35도에서 60도에 이릅니다."
+   },
+   "answerScope": {
+    "kind": "브랜디(증류주) 이름",
+    "mustDistinguish": [
+     "마르(marc) — 프랑스의 찌꺼기 브랜디",
+     "피스코 — 페루·칠레의 포도 증류주"
+    ],
+    "finalAnswers": [
+     "그라파"
+    ]
+   },
+   "purpose": "이 답을 알면 이탈리아식 식사나 커피 주문에서 나오는 술 이름을 알아들을 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "이탈리아에서 포도를 짜고 남은 찌꺼기로 만드는 브랜디"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "유럽 연합에서 이름을 보호합니다",
+     "why": "보호받는 술과 식품은 아주 많다",
+     "direction": "식사 뒤 입가심 술로 마시고, 에스프레소에 섞은 커피(카페 코레토)에도 넣는다는 쓰는 장면을 단서로 쓴다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "사실",
+     "text": "35도에서 60도",
+     "why": "법정 최저는 37.5도",
+     "direction": "원래 버려지는 것을 없애려 만들었다는 것과 유럽 연합 규정상 최소 37.5도라는 것으로 고친다. 위쪽 한도는 말하지 않는다",
+     "uses": [
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이탈리아에서는 주로 식후주(디제스티보)로 낸다",
+     "scope": {
+      "who": "이 술",
+      "limit": "이탈리아 · 주로"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "에스프레소에 이 술을 넣은 커피를 카페 코레토(caffè corretto)라고 한다",
+     "scope": {
+      "who": "에스프레소에 섞을 때",
+      "limit": "이탈리아식 마시는 법"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "원래는 와인을 만들고 남은 것을 버리지 않으려고 만들었다",
+     "scope": {
+      "who": "이 술의 처음 목적",
+      "limit": "유래"
+     },
+     "certainty": "fact",
+     "causal": "버려지는 것을 막으려고 만들었다고 문서가 말한다",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "유럽 연합 규정에서 포도 찌꺼기 증류주의 최저 알코올 도수는 37.5%다",
+     "scope": {
+      "who": "포도 찌꺼기 증류주(그라파 포함)",
+      "limit": "유럽 연합 2019/787 · 최저값"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Grappa&action=raw",
+     "quote": "In Italy, grappa is primarily served as a ''[[Italian meal structure#Formal meal structure|digestivo]]''"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Grappa&action=raw",
+     "quote": "Grappa may also be added to [[espresso]] coffee to create a ''[[caffè corretto]]''"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Grappa&action=raw",
+     "quote": "made to prevent waste by using these leftovers"
+    },
+    {
+     "id": "S4",
+     "url": "https://www.legislation.gov.uk/eur/2019/787/annex/I/adopted",
+     "quote": "grape marc spirit or grape marc shall be 37,5"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "grappa",
+     "그라빠"
+    ],
+    "paraphrase": [
+     "포도송이를 뜻하는 이름"
+    ],
+    "claims": [
+     "35도",
+     "흔히 40~60도",
+     "도수 상한"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 1580,
+   "hash": "7d1c841993c76711",
+   "grade": 3,
+   "path": "생활·상식 > 술·음료 > 와인",
+   "original": {
+    "question": "붉은 포도로 흰 와인을 만들 때 색소가 녹지 않도록 포도즙과 오래 접촉시키지 않는 부분은 무엇일까요?",
+    "answer": "껍질",
+    "also": [
+     "포도껍질",
+     "과피"
+    ],
+    "hint": "탄닌이라는 떫은맛 성분과도 관련된 포도의 바깥 부분입니다.",
+    "explain": "흰 와인은 포도의 색 없는 과육을 발효시켜 만듭니다. 껍질의 색이 어떻든 재료가 될 수 있습니다."
+   },
+   "answerScope": {
+    "kind": "포도의 부위",
+    "mustDistinguish": [
+     "씨 — 탄닌이 있지만 색소는 주로 없음",
+     "과육 — 색이 거의 없는 속살"
+    ],
+    "finalAnswers": [
+     "껍질",
+     "포도껍질",
+     "과피"
+    ]
+   },
+   "purpose": "이 답을 알면 붉은 포도로도 흰 와인을 만들 수 있는 까닭을 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "붉은 포도 흰 와인 · 색소가 녹지 않게 접촉을 줄이는 부분"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "탄닌 떫은맛과 관련된 바깥 부분"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "재료가 될 수 있습니다",
+     "why": "주어가 빠졌다",
+     "direction": "흰 와인은 색이 없는 과육의 즙을 발효시키므로 껍질 색이 어떻든 포도를 쓸 수 있다고, 주어(포도)를 밝혀 쓴다. 다만 즙이 물들지 않아야 한다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "흰 와인은 색이 없는 포도 과육의 알코올 발효로 만들며 그 포도는 어떤 색 껍질이어도 된다",
+     "scope": {
+      "who": "흰 와인의 포도",
+      "limit": "일반적인 양조"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "일부 흰 와인은 껍질에 색이 있는 포도로도 만들며, 이때 포도즙이 물들지 않아야 한다",
+     "scope": {
+      "who": "색 있는 포도로 만든 흰 와인",
+      "limit": "일부"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=White_wine&action=raw",
+     "quote": "It is produced by the [[alcoholic fermentation]] of the noncolored [[pulp (fruit)|pulp]] of [[grape]]s, which may have a skin of any color."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=White_wine&action=raw",
+     "quote": "Some white wine is also made from grapes with colored skin, provided that the obtained [[must]] is not stained."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "과피",
+     "껍데기"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "대부분의 흰 와인이 붉은 포도로 만들어진다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9418,
+   "hash": "4de6e36175ea5273",
+   "grade": 3,
+   "path": "생활·상식 > 세계 언어·어원 > 문자 체계",
+   "original": {
+    "question": "15세기에 쓰인 것으로 추정되고 판독되지 않은 기호와 그림으로 유명한 책은 무엇일까요?",
+    "answer": "보이니치 필사본",
+    "also": [
+     "보이니치 문서",
+     "보이니치 사본",
+     "보이니치"
+    ],
+    "hint": "1969년부터 예일대학교의 희귀 서적 도서관에 보관돼 있습니다.",
+    "explain": "옛 소장자 바레시는 서고의 이 수수께끼를 풀고 싶었습니다. 그는 글자의 일부를 두 번이나 베껴 로마의 키르허에게 보내 단서를 부탁했습니다. 오늘날에도 글로 읽을 수 있는 내용인지, 의미 없는 기호를 정교하게 늘어놓은 것인지는 확실하지 않습니다."
+   },
+   "answerScope": {
+    "kind": "필사본(책) 이름",
+    "mustDistinguish": [
+     "코덱스 기가스 — 읽을 수 있는 라틴어 거대 성경",
+     "로혼치 사본 — 헝가리의 다른 미해독 책"
+    ],
+    "finalAnswers": [
+     "보이니치 필사본",
+     "보이니치 문서",
+     "보이니치 사본",
+     "보이니치"
+    ]
+   },
+   "purpose": "이 답을 알면 미해독 암호나 수수께끼 문서 이야기가 나올 때 무엇을 말하는지 알 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "15세기로 추정 · 판독 안 된 기호와 그림으로 유명한 책"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "1969년부터 예일대학교의 희귀 서적 도서관",
+     "why": "소장처는 이름으로 이끌지 않는다",
+     "direction": "그림의 내용을 단서로 쓴다: 어느 종인지 확정할 수 없는 식물, 관으로 이어진 욕조에서 목욕하는 사람들",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "서고의 이 수수께끼",
+     "why": "번역 투이고 편지 이야기가 길다",
+     "direction": "옛 소장자의 편지 이야기를 짧게 하거나, 1·2차 대전의 암호 해독가들도 풀지 못했다는 것으로 책의 성격을 보여 주고 의미 없는 배열인지 확실치 않다는 끝은 살린다",
+     "uses": [
+      "F3",
+      "F4",
+      "F5"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "식물 그림 가운데 어느 것도 확실하게 종을 알아낼 수 없다",
+     "scope": {
+      "who": "책의 식물 그림",
+      "limit": "약초 부분"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "작은 벌거벗은 여인들이 관으로 이어진 못이나 통에서 목욕하는 그림이 있다",
+     "scope": {
+      "who": "책의 목욕 부분",
+      "limit": "20쪽 분량의 부분"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "제1·2차 세계대전의 미국·영국 암호 해독가들을 포함해 여러 암호 전문가가 연구했다",
+     "scope": {
+      "who": "이 책",
+      "limit": "아마추어와 전문가"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "지금까지 해독이 입증된 적이 없고 제안된 가설도 독립적으로 검증되지 않았다",
+     "scope": {
+      "who": "이 책",
+      "limit": "현재까지"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "옛 소장자 바레시는 글자를 베낀 표본을 두 번 로마의 키르허에게 보냈다",
+     "scope": {
+      "who": "바레시",
+      "limit": "17세기"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S5"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Voynich_manuscript&action=raw",
+     "quote": "None of the plants depicted are unambiguously identifiable."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Voynich_manuscript&action=raw",
+     "quote": "mostly showing small nude women, some wearing crowns, bathing in pools or tubs connected by an elaborate network of pipes"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Voynich_manuscript&action=raw",
+     "quote": "including American and British [[codebreakers]] from both [[World War I]] and [[World War II]]"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Voynich_manuscript&action=raw",
+     "quote": "The manuscript has never been demonstrably deciphered"
+    },
+    {
+     "id": "S5",
+     "url": "https://en.wikipedia.org/w/index.php?title=Voynich_manuscript&action=raw",
+     "quote": "Baresch twice sent a sample copy of the script"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "Voynich",
+     "빌프리드"
+    ],
+    "paraphrase": [
+     "서적상의 이름을 딴",
+     "책을 사들인 상인의 이름"
+    ],
+    "claims": [
+     "저자나 언어를 특정하는 말",
+     "외계인·연금술 설을 사실로 말하기"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9902,
+   "hash": "9360c54e65068377",
+   "grade": 3,
+   "path": "생활·상식 > 세계 언어·어원 > 외국어 표현",
+   "original": {
+    "question": "왕좌에 앉은 신하 머리 위에 말총 한 가닥으로 매달아 둔 칼에서 유래한 표현은 무엇일까요?",
+    "answer": "다모클레스의 검",
+    "also": [
+     "다모클레스의 칼"
+    ],
+    "hint": "오늘날 뉴스에서는 언제 닥칠지 모르는 위험을 이 말에 빗댑니다.",
+    "explain": "전해지는 이야기에 따르면, 디오니시오스 왕은 왕의 삶을 부러워한 다모클레스에게 호사에 따르는 불안도 느껴 보게 하려 했습니다. 머리 위에 매달린 칼을 본 다모클레스는 음식 맛도 모른 채 그 자리에서 물러나게 해 달라고 빌었다고 합니다."
+   },
+   "answerScope": {
+    "kind": "고대 일화에서 온 관용 표현",
+    "mustDistinguish": [
+     "풍전등화 — 동아시아 고사의 위태로움 표현",
+     "아킬레스건 — 치명적 약점"
+    ],
+    "finalAnswers": [
+     "다모클레스의 검",
+     "다모클레스의 칼"
+    ]
+   },
+   "purpose": "이 답을 알면 뉴스에서 권력이나 핵 위협을 이 말로 빗댈 때 뜻을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "왕좌의 신하 머리 위 말총 한 가닥에 매단 칼"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "디오니시오스 왕과 다모클레스의 일화"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "언제 닥칠지 모르는 위험",
+     "why": "뜻풀이라 질문의 장면으로 되돌아온다",
+     "direction": "케네디가 핵전쟁의 위협을 빗댈 때 이 표현을 썼다는 것, 또는 로마의 키케로 저술을 거쳐 유럽에 퍼진 고대 그리스 일화라는 것으로 다른 길을 낸다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "케네디 대통령은 핵 절멸의 위협을 이 표현에 빗댔다",
+     "scope": {
+      "who": "존 F. 케네디",
+      "limit": "재임 중(1961~1963)"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "로마의 연설가 키케로가 『투스쿨룸 대화』에서 이 이야기를 썼고 이를 통해 유럽 문화에 퍼졌다",
+     "scope": {
+      "who": "키케로",
+      "limit": "기원전 1세기"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Sword_of_Damocles&action=raw",
+     "quote": "compared the omnipresent threat of [[nuclear annihilation]] to a sword of Damocles hanging over the people of the world."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Sword_of_Damocles&action=raw",
+     "quote": "used it in his ''[[Tusculanae Disputationes]]''"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "다모클레스",
+     "Damocles"
+    ],
+    "paraphrase": [
+     "디오니시오스의 신하 이름"
+    ],
+    "claims": [
+     "유엔 연설의 문장을 따옴표로 지어 옮기기"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9738,
+   "hash": "bac3e7640b485d27",
+   "grade": 1,
+   "path": "생활·상식 > 술·음료 > 와인",
+   "original": {
+    "question": "포도주 병에 박힌 마개를 잡아 뽑는 데 쓰는 도구는 무엇일까요?",
+    "answer": "코르크 따개",
+    "also": [
+     "와인 오프너",
+     "코르크스크루",
+     "와인 따개",
+     "포도주 따개"
+    ],
+    "hint": "영어 문헌에는 이 도구가 1681년에 이미 등장합니다.",
+    "explain": "병마개를 뽑는 도구 가운데에는 아주 작은 병에 맞춘 것도 있었습니다. 바롤로의 코르크 따개 박물관은 17세기 중반 무렵 향수병이나 약병을 열 수 있는 작은 따개도 만들어진 것으로 봅니다."
+   },
+   "answerScope": {
+    "kind": "병마개를 뽑는 도구",
+    "mustDistinguish": [
+     "병따개 — 왕관 뚜껑을 젖혀 땀"
+    ],
+    "finalAnswers": [
+     "코르크 따개",
+     "와인 오프너",
+     "코르크스크루",
+     "와인 따개",
+     "포도주 따개",
+     "코르크스크류",
+     "포도주 오프너"
+    ]
+   },
+   "purpose": "이 답을 알면 와인을 열 때 쓰는 도구의 구조를 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "포도주 병에 박힌 마개를 잡아 뽑는 도구"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "1681년에 이미 등장",
+     "why": "연도는 도구로 이어지지 않는다",
+     "direction": "손잡이에 달린 뾰족한 나선 쇠(벌레라는 뜻의 worm)를 돌려 박아 당긴다는 생김새로 쓴다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "아주 작은 병에 맞춘 것",
+     "why": "원리와 쓰임이 없다",
+     "direction": "마개가 작고 매끈해 손으로 잡기 어려워 나선을 박아 뽑는다는 원리와, 지렛대를 더해 힘을 덜 들이게 한 것, 화승총의 남은 장전물을 빼던 도구에서 왔을 수 있다는 설 가운데 둘을 쓴다",
+     "uses": [
+      "F3",
+      "F4",
+      "F5"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "전통 모양은 손잡이에 뾰족한 금속 나선을 붙인 것이다",
+     "scope": {
+      "who": "전통형",
+      "limit": "기본 구조"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "이 나선 부분은 흔히 \"벌레(worm)\"라고 부른다",
+     "scope": {
+      "who": "영어권에서 나선 부분",
+      "limit": "영어 용어"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "마개는 작고 매끈해 손으로 잡아 빼기 어려워 도구가 필요하다",
+     "scope": {
+      "who": "병 마개",
+      "limit": "특히 병목 깊이 박혔을 때"
+     },
+     "certainty": "fact",
+     "causal": "마개가 작고 매끈해 잡아 빼기 어렵다고 문서가 말한다",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "뒤에 나온 방식은 여러 지렛대 장치로 마개에 주는 힘을 키운다",
+     "scope": {
+      "who": "지렛대형",
+      "limit": "더 최근의 방식"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "설계는 머스킷에서 안 쓴 장전물을 빼내던 총기용 나선 도구(gun worm)에서 왔을 수 있다",
+     "scope": {
+      "who": "이 도구의 기원",
+      "limit": "가능성으로만"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Corkscrew&action=raw",
+     "quote": "consists of a pointed metallic [[helix]] (often called the \"worm\") attached to a handle"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Corkscrew&action=raw",
+     "quote": "corks themselves, being small and smooth, are difficult to grip and remove"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Corkscrew&action=raw",
+     "quote": "incorporate various systems of [[lever]]s that further increase the amount of [[force]]"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Corkscrew&action=raw",
+     "quote": "The design of the corkscrew may have been derived from the [[gun worm]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "코르크",
+     "스크루",
+     "오프너",
+     "따개"
+    ],
+    "paraphrase": [
+     "마개 뽑이"
+    ],
+    "claims": [
+     "영국이 발명했다",
+     "총기 도구에서 왔다고 단정하기"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 1585,
+   "hash": "896cc237963dd323",
+   "grade": 3,
+   "path": "생활·상식 > 술·음료 > 와인",
+   "original": {
+    "question": "와인이나 커피의 성질에 영향을 주는 토양과 기후 등 산지의 환경을 이르는 프랑스 말은 무엇일까요?",
+    "answer": "테루아",
+    "also": [
+     "테루아르",
+     "떼루아",
+     "떼루아르"
+    ],
+    "hint": "프랑스의 원산지 통제 제도인 AOC의 바탕이 되는 개념입니다.",
+    "explain": "부르고뉴 수도사들은 오랜 세월 땅 구획마다 와인이 어떻게 다른지 관찰했습니다."
+   },
+   "answerScope": {
+    "kind": "산지 환경을 뜻하는 와인 용어",
+    "mustDistinguish": [
+     "아펠라시옹 — 원산지 명칭 제도",
+     "빈티지 — 수확 연도"
+    ],
+    "finalAnswers": [
+     "테루아",
+     "테루아르",
+     "떼루아",
+     "떼루아르"
+    ]
+   },
+   "purpose": "이 답을 알면 와인·커피 설명에서 산지의 개성을 말할 때 뜻을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "와인·커피 성질에 영향을 주는 토양·기후 등 산지 환경의 프랑스 말"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "부르고뉴 수도사의 구획 관찰"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "AOC의 바탕",
+     "why": "AOC를 모르면 좁혀지지 않는다",
+     "direction": "프랑스어로 땅을 뜻하는 낱말 terre에서 갈라진 말이라는 어원을 앞세운다",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이 말은 \"땅\"을 뜻하는 프랑스어 terre에서 왔다",
+     "scope": {
+      "who": "이 프랑스어 낱말",
+      "limit": "어원"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Terroir&action=raw",
+     "quote": "from ''terre'', {{literally|lands}}"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "terroir"
+    ],
+    "paraphrase": [
+     "산지의 환경",
+     "토양과 기후"
+    ],
+    "claims": [
+     "AOC가 맛을 보증한다는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 2641,
+   "hash": "5ab91082c8563864",
+   "grade": 2,
+   "path": "생활·상식 > 세계 언어·어원 > 외국어 표현",
+   "original": {
+    "question": "말투나 낱말 선택에 따라 달라지는 어감의 미묘한 차이나 느낌을 이르는 외래어는 무엇일까요?",
+    "answer": "뉘앙스",
+    "also": [],
+    "hint": "음악의 음색이나 색상 사이의 미묘한 차이도 가리킵니다.",
+    "explain": "영어 nuance는 프랑스어 nuance에서 빌려 온 말입니다. 프랑스어 단어에는 그늘과 빛깔이라는 뜻도 있습니다."
+   },
+   "answerScope": {
+    "kind": "어감의 미묘한 차이를 뜻하는 외래어",
+    "mustDistinguish": [
+     "톤 — 어조·음색 자체",
+     "뉘앙스가 아닌 \"느낌\"(고유어)은 외래어가 아님"
+    ],
+    "finalAnswers": [
+     "뉘앙스"
+    ]
+   },
+   "purpose": "이 답을 알면 같은 말도 다르게 들린다고 설명할 때 쓸 낱말을 알게 된다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "말투·낱말 선택에 따라 달라지는 어감의 미묘한 차이 · 외래어"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "프랑스어에서 빌려 옴 · 그늘과 빛깔이라는 뜻"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "미묘한 차이도 가리킵니다",
+     "why": "질문의 뜻풀이를 되풀이한다",
+     "direction": "거슬러 올라가면 \"구름\"을 뜻하는 옛말에 닿는다는 어원의 다른 길을 쓴다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이 프랑스어 낱말의 뿌리인 nuer는 \"구름\"을 뜻하는 nue에서 나왔다",
+     "scope": {
+      "who": "프랑스어 nuer",
+      "limit": "어원"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "영어 어원 설명은 이 낱말이 몇 단계를 거쳐 라틴어 nūbēs(구름)에 닿는다고 한다",
+     "scope": {
+      "who": "이 낱말",
+      "limit": "어원 · 중간 단계 생략"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wiktionary.org/w/index.php?title=nuer&action=raw",
+     "quote": "From {{af|fr|nue|-er<id:verbal>|t1=cloud|id1=cloud}}"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wiktionary.org/w/index.php?title=nuance&action=raw",
+     "quote": "Omitting several steps, from {{der|en|la|nūbēs}}"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "nuance",
+     "뉘앙"
+    ],
+    "paraphrase": [
+     "미묘한 차이",
+     "어감의 차이",
+     "음색이나 색상의 차이"
+    ],
+    "claims": [
+     "구름 모양이 변해서 뜻이 생겼다는 까닭"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 906,
+   "hash": "5c122cd2c849a0c2",
+   "grade": 1,
+   "path": "생활·상식 > 술·음료 > 커피·차",
+   "original": {
+    "question": "곱게 간 원두에 높은 압력으로 뜨거운 물을 통과시켜, 보통 25~30초 동안 진하게 뽑는 커피는 무엇일까요?",
+    "answer": "에스프레소",
+    "also": [],
+    "hint": "한 잔의 양은 보통 25~30mL로 적습니다.",
+    "explain": "1901년 루이지 베체라가 한 잔씩 뽑는 기계의 특허를 출원했고, 파보니는 압력을 빼는 장치를 더해 1905년부터 기계를 팔았습니다."
+   },
+   "answerScope": {
+    "kind": "커피 추출 음료 이름",
+    "mustDistinguish": [
+     "리스트레토 — 더 적은 양으로 더 짧게",
+     "드립 커피 — 압력 없이 내림"
+    ],
+    "finalAnswers": [
+     "에스프레소",
+     "에스프레소 커피",
+     "카페 에스프레소"
+    ]
+   },
+   "purpose": "이 답을 알면 카페 메뉴가 무엇을 바탕으로 만들어지는지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "곱게 간 원두 · 높은 압력 · 25~30초 진하게"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "베체라 특허와 파보니 기계"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "voice",
+     "text": "양은 보통 25~30mL로 적습니다",
+     "why": "번역 투",
+     "direction": "아메리카노·카페 라테·카푸치노의 바탕이 되는 커피이며 위에 크레마라는 거품층이 뜬다는 것으로 바꾼다. 분량을 쓰려면 \"25~30mL 정도\"로",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "카푸치노·카페 라테·아메리카노 같은 음료의 바탕이 된다",
+     "scope": {
+      "who": "이 커피",
+      "limit": "다른 커피 음료"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "위에 \"크레마\"라는 밝은 색 거품층이 덮인다",
+     "scope": {
+      "who": "이 커피",
+      "limit": "잘 뽑았을 때의 모습"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "양은 보통 25~30mL로 적다",
+     "scope": {
+      "who": "한 잔",
+      "limit": "보통"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Espresso&action=raw",
+     "quote": "Espresso serves as the base for other coffee drinks, including [[cappuccino]], [[Latte|caffè latte]], and [[Caffè americano|americano]]."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Espresso&action=raw",
+     "quote": "a dark body topped with a lighter-colored foam called \"crema\""
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Espresso&action=raw",
+     "quote": "typically 25–30 ml"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "espresso",
+     "에쏘"
+    ],
+    "paraphrase": [
+     "빠르게 뽑는 커피",
+     "압축해서 뽑는 커피"
+    ],
+    "claims": [
+     "카페인이 가장 많다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 1367,
+   "hash": "bd5b54fb3331845f",
+   "grade": 3,
+   "path": "생활·상식 > 세계 언어·어원 > 문자 체계",
+   "original": {
+    "question": "메소포타미아에서 수메르어를 적으려고 만들어졌으며, 끝이 뾰족하게 찍힌 획 모양에서 이름을 얻은 문자 체계는 무엇일까요?",
+    "answer": "쐐기문자",
+    "also": [
+     "설형문자",
+     "쐐기 글자"
+    ],
+    "hint": "기원전 31세기부터 서기 2세기까지 3천 년 넘게 쓰였습니다.",
+    "explain": "수메르어뿐 아니라 여러 언어에 맞춰 쓰였습니다. 아카드어를 적던 방식은 다시 히타이트어를 기록하는 데도 쓰였습니다."
+   },
+   "answerScope": {
+    "kind": "고대 문자 체계 이름",
+    "mustDistinguish": [
+     "이집트 상형 문자 — 그림 모양",
+     "갑골 문자 — 중국의 거북 등딱지"
+    ],
+    "finalAnswers": [
+     "쐐기문자",
+     "설형문자",
+     "쐐기 글자"
+    ]
+   },
+   "purpose": "이 답을 알면 메소포타미아의 법전·서사시가 무엇으로 기록됐는지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "수메르어를 적으려 만든 · 뾰족하게 찍힌 획 모양에서 이름"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "아카드어·히타이트어 등 여러 언어에 쓰임"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "기원전 31세기부터 서기 2세기까지",
+     "why": "연대는 문자를 모르면 이어지지 않는다",
+     "direction": "함무라비 법전 돌기둥에 새겨진 글자이며 갈대 펜으로 점토판에 찍어 썼다는 장면으로 쓴다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "함무라비 법전 돌기둥 아래쪽에는 약 4,130줄의 이 글자가 새겨져 있다",
+     "scope": {
+      "who": "루브르의 함무라비 법전 비석",
+      "limit": "바빌로니아 고어(아카드어)"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "끝이 모난 새 필기구를 점토에 눌러 모양을 만들었고, 점토판에 갈대 첨필로 썼다",
+     "scope": {
+      "who": "점토판 서기",
+      "limit": "기원전 3천년기 중반부터 끝이 모난 필기구"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Code_of_Hammurabi&action=raw",
+     "quote": "Below the relief are about 4,130 lines of [[cuneiform]] text"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Cuneiform&action=raw",
+     "quote": "a new wedge-tipped stylus was introduced which was pushed into the clay, producing wedge-shaped cuneiform."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "쐐기",
+     "설형",
+     "cuneiform"
+    ],
+    "paraphrase": [
+     "못 모양 글자",
+     "화살촉 모양 글자",
+     "쐐기 꼴"
+    ],
+    "claims": [
+     "함무라비 법전이 세계 최초의 법전"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12207,
+   "hash": "6dd2338657dd11d8",
+   "grade": 3,
+   "path": "생활·상식 > 술·음료 > 위스키·증류주",
+   "original": {
+    "question": "숙성 전에 링컨 카운티 공정으로 단풍나무 숯을 통과시키는 미국의 스트레이트 위스키는 무엇일까요?",
+    "answer": "테네시 위스키",
+    "also": [],
+    "hint": "버번과 제조 요건이 거의 같습니다.",
+    "explain": "테네시 위스키를 만들 때 숯을 이용해 거르는 단계를 두는 것은 2013년 법에 요건으로 들어갔습니다."
+   },
+   "answerScope": {
+    "kind": "미국 위스키 종류(주 이름)",
+    "mustDistinguish": [
+     "버번 — 링컨 카운티 공정이 필수가 아님",
+     "라이 위스키 — 호밀 위주"
+    ],
+    "finalAnswers": [
+     "테네시 위스키"
+    ]
+   },
+   "purpose": "이 답을 알면 미국 위스키 병의 표시를 보고 버번과 무엇이 다른지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "숙성 전 링컨 카운티 공정 · 단풍나무 숯 · 스트레이트 위스키"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "2013년 법에 숯 여과 요건"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "버번과 제조 요건이 거의 같습니다",
+     "why": "다른 미국 위스키에도 해당",
+     "direction": "대표 상표 잭 다니엘스(또는 조지 디켈)를 보기로 든다",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이 위스키의 양대 생산자는 린치버그의 잭 다니엘스와 툴라호마 근처의 조지 디켈이다",
+     "scope": {
+      "who": "주요 생산자",
+      "limit": "현재 양대"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Tennessee_whiskey&action=raw",
+     "quote": "There are two major producers of Tennessee whiskey, [[Jack Daniel's]] based in [[Lynchburg, Tennessee|Lynchburg]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "테네시",
+     "Tennessee"
+    ],
+    "paraphrase": [
+     "내슈빌이 주도인 주의 위스키"
+    ],
+    "claims": [
+     "잭 다니엘스가 버번이라는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 13126,
+   "hash": "9f5205ea32193847",
+   "grade": 2,
+   "path": "생활·상식 > 세계 언어·어원 > 라틴어·그리스어 어근",
+   "original": {
+    "question": "라틴어로 경주나 경주 코스를 뜻하다 학교에서 무엇을 배울지 짜 놓은 체계를 가리키게 된 말은 무엇일까요?",
+    "answer": "커리큘럼",
+    "also": [
+     "교육과정"
+    ],
+    "hint": "어원을 더 거슬러 올라가면 ‘달리다’라는 동사가 나옵니다.",
+    "explain": "커리큘럼이 학업과 관련해 쓰인 가장 이른 기록은 1576년에 출간된 파리대학 교수의 저서입니다. 영어로는 1633년 글래스고대학에서 쓴 예가 가장 이릅니다."
+   },
+   "answerScope": {
+    "kind": "교육 과정을 뜻하는 외래어",
+    "mustDistinguish": [
+     "실러버스 — 한 과목의 강의 계획",
+     "로드맵 — 계획 전반"
+    ],
+    "finalAnswers": [
+     "커리큘럼",
+     "교육과정"
+    ]
+   },
+   "purpose": "이 답을 알면 학교나 학원의 배움 계획을 부르는 말의 뿌리를 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "라틴어 경주·경주 코스 → 학교에서 배울 것을 짜 놓은 체계"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "‘달리다’라는 동사",
+     "why": "질문의 경주를 바꿔 말한 것",
+     "direction": "이력서를 뜻하는 영어 약자 CV의 앞 낱말이 바로 이 말이라는 다른 쓰임을 단서로 쓴다. 낱말 전체는 적지 않는다",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "사실",
+     "text": "1576년 파리대학 교수 저서 · 1633년",
+     "why": "연도 나열이고 영어 낱말 첫 등장 시점이 틀렸다",
+     "direction": "달리는 길을 뜻하던 말이 글래스고대학의 17세기 라틴어 글에서 먼저 배움의 과정이라는 비유로 쓰였고, 영어 낱말로는 1824년에 다시 글래스고에서 나타난다는 흐름으로 쓴다",
+     "uses": [
+      "F2",
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "CV는 curriculum vitae(삶의 경로)의 줄임말로, 이 낱말이 그 앞부분이다",
+     "scope": {
+      "who": "영어 CV",
+      "limit": "1902년부터 쓰인 말"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "라틴어 curriculum은 달리는 코스라는 뜻이며 currere(달리다)에서 왔다",
+     "scope": {
+      "who": "라틴어 낱말",
+      "limit": "원뜻"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "17세기에 옛 대학 가운데 하나(글래스고)의 라틴어 글에서 배움의 과정이라는 비유적 뜻으로 이미 반세기 쓰이고 있었다",
+     "scope": {
+      "who": "글래스고대학의 라틴어 글",
+      "limit": "17세기 · 라틴어 문헌"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "영어 낱말로는 1824년에야 글래스고대학에서 나타난다",
+     "scope": {
+      "who": "영어 낱말",
+      "limit": "1824년 · World Wide Words 기준"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://www.worldwidewords.org/tw-cur1.html",
+     "quote": "Even more recent — dating from 1902 — is curriculum vitae , literally “the course of one’s life”."
+    },
+    {
+     "id": "S2",
+     "url": "https://www.worldwidewords.org/tw-cur1.html",
+     "quote": "it came from currere , to run"
+    },
+    {
+     "id": "S3",
+     "url": "https://www.worldwidewords.org/tw-cur1.html",
+     "quote": "the Latin word curriculum had already been in use for half a century in Latin texts in at least one of our ancient universities in the figurative sense of a course of study"
+    },
+    {
+     "id": "S4",
+     "url": "https://www.worldwidewords.org/tw-cur1.html",
+     "quote": "it doesn’t appear as an English word until 1824, again at Glasgow University"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "curriculum",
+     "커리"
+    ],
+    "paraphrase": [
+     "교과 과정",
+     "교육 과정",
+     "배움의 코스"
+    ],
+    "claims": [
+     "1576년 파리대학 저서가 최초",
+     "1633년 영어 최초"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12058,
+   "hash": "95548abfd1fc675a",
+   "grade": 3,
+   "path": "생활·상식 > 술·음료 > 와인",
+   "original": {
+    "question": "스페인 안달루시아의 한 도시 주변에서 자란 청포도로 만드는 주정강화 와인은 무엇일까요?",
+    "answer": "셰리",
+    "also": [
+     "셰리주",
+     "셰리 와인",
+     "헤레스",
+     "쉐리"
+    ],
+    "hint": "통에서 익는 동안 ‘플로르’라는 막이 생겨 과도한 산화를 막아 줍니다.",
+    "explain": "셰리는 긴 항해를 준비하던 이들에게도 중요했습니다. 1519년 세계 일주를 준비하던 마젤란은 무기보다 이 술에 더 많은 돈을 썼습니다."
+   },
+   "answerScope": {
+    "kind": "주정강화 와인 이름",
+    "mustDistinguish": [
+     "말라가 — 안달루시아의 다른 주정강화 와인(말라가 주)",
+     "포트 — 포르투갈",
+     "마데이라 — 포르투갈령 섬"
+    ],
+    "finalAnswers": [
+     "셰리",
+     "셰리주",
+     "셰리 와인",
+     "헤레스",
+     "쉐리",
+     "비노 데 헤레스"
+    ]
+   },
+   "purpose": "이 답을 알면 식전주 메뉴나 소설 속 술 이름을 보고 어떤 와인인지 알 수 있다",
+   "rewrite": [
+    "hint",
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "마젤란이 1519년 항해 준비에 무기보다 이 술에 더 돈을 씀"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "범위",
+     "text": "안달루시아의 한 도시 주변",
+     "why": "말라가를 막을 조건이 없다",
+     "direction": "안달루시아 카디스 주에서 주로 팔로미노 청포도로 만든다는 것을 넣는다. 도시 이름은 적지 않는다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "플로르라는 막",
+     "why": "이미 아는 사람만 이어진다",
+     "direction": "에드거 앨런 포의 소설 「아몬티야도의 술통」의 아몬티야도가 이 술의 한 종류라는 것, 또는 피노·올로로소 같은 종류 이름을 단서로 쓴다",
+     "uses": [
+      "F3",
+      "F4",
+      "F5"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "주로 팔로미노 포도로 만든다",
+     "scope": {
+      "who": "이 와인",
+      "limit": "주로"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "core",
+     "text": "스페인 법상 이 이름의 와인은 카디스 주의 정해진 삼각 지대에서 나와야 한다",
+     "scope": {
+      "who": "이 이름의 와인",
+      "limit": "스페인 법 · 카디스 주"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "아몬티야도는 이 술의 한 종류다",
+     "scope": {
+      "who": "아몬티야도",
+      "limit": "플로르 아래서 먼저 숙성한 뒤 산화"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "hint",
+     "text": "「아몬티야도의 술통」은 1846년 에드거 앨런 포의 단편이다",
+     "scope": {
+      "who": "포의 단편",
+      "limit": "1846년"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "hint",
+     "text": "만사니야·피노부터 올로로소까지 여러 유형이 있다",
+     "scope": {
+      "who": "이 술의 유형",
+      "limit": "대표 유형"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S5"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Sherry&action=raw",
+     "quote": "made primarily from the [[Palomino (grape)|Palomino]] grape"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Sherry&action=raw",
+     "quote": "all wine labelled as \"sherry\" must legally come from the [[Sherry Triangle]], an area in the province of [[Cádiz (province)|Cádiz]]"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Sherry&action=raw",
+     "quote": "'''[[Amontillado]]''' is a variety of sherry that is first aged under flor and then exposed to oxygen"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=The_Cask_of_Amontillado&action=raw",
+     "quote": "1846 short story by Edgar Allan Poe"
+    },
+    {
+     "id": "S5",
+     "url": "https://en.wikipedia.org/w/index.php?title=Sherry&action=raw",
+     "quote": "such as [[Manzanilla (wine)|Manzanilla]] and [[fino]], to darker and heavier versions"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "셰리",
+     "쉐리",
+     "헤레스",
+     "Jerez",
+     "Sherry",
+     "Xérès"
+    ],
+    "paraphrase": [
+     "산지 도시 이름을 영어식으로 바꾼",
+     "도시 이름을 그대로 딴"
+    ],
+    "claims": [
+     "마젤란 관련 내용을 질문·힌트에 옮기기"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9036,
+   "hash": "f0b3072afff5b7a7",
+   "grade": 2,
+   "path": "생활·상식 > 술·음료 > 커피·차",
+   "original": {
+    "question": "녹차나 우롱차보다 찻잎을 더 많이 산화시켜 만드는 차는 무엇일까요?",
+    "answer": "홍차",
+    "also": [
+     "블랙 티"
+    ],
+    "hint": "서양에서 ‘레드 티’라고 하면 보통 남아프리카의 루이보스를 가리킵니다.",
+    "explain": "이 차에는 붉은색과 검은색이 모두 있습니다. 동양에서는 우려낸 물이 붉어 홍차라고 부르고, 서양에서는 잎이 검어 ‘블랙 티’라고 부릅니다."
+   },
+   "answerScope": {
+    "kind": "산화 정도로 나눈 차의 종류",
+    "mustDistinguish": [
+     "보이차(흑차) — 미생물 발효",
+     "루이보스 — 차나무가 아닌 남아공 식물"
+    ],
+    "finalAnswers": [
+     "홍차",
+     "블랙 티"
+    ]
+   },
+   "purpose": "이 답을 알면 동양과 서양에서 같은 차를 다른 색으로 부르는 까닭을 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "녹차·우롱차보다 더 많이 산화시킨 차"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "leak",
+     "text": "서양에서 ‘레드 티’",
+     "why": "번역하면 답이 되고 다른 차를 떠올리게 한다",
+     "direction": "대표 보기로 아삼·다즐링·얼그레이를 든다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "붉은색과 검은색이 모두 있습니다",
+     "why": "이름 이야기라는 것이 드러나지 않는다",
+     "direction": "같은 차를 동양은 우려낸 물빛으로, 서양은 찻잎 색으로 이름 붙였다고 \"이름\"을 주어로 쓴다",
+     "uses": [
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "아삼과 다즐링은 인도 산지의 이 차다",
+     "scope": {
+      "who": "아삼·다즐링",
+      "limit": "산지 이름의 차"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "얼그레이는 이 차에 베르가모트 기름으로 향을 낸 것이 보통이다",
+     "scope": {
+      "who": "얼그레이",
+      "limit": "전통 배합 · 녹차·우롱 변형도 있음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "동양에서는 찻물 빛이 붉어 홍차, 서양에서는 찻잎이 검어 black tea라고 부른다",
+     "scope": {
+      "who": "이 차의 이름",
+      "limit": "동양·서양의 부르는 법"
+     },
+     "certainty": "fact",
+     "causal": "동양은 찻물 빛, 서양은 찻잎 색 때문이라고 문서가 말한다",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Black_tea&action=raw",
+     "quote": "[[Assam|Assam State]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Earl_Grey_tea&action=raw",
+     "quote": "The rind's fragrant oil is added to [[black tea]] to give Earl Grey its unique taste."
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%99%8D%EC%B0%A8&action=raw",
+     "quote": "동양에서는 찻물의 빛이 붉기 때문에 홍차(紅茶)라고 부르지만, 서양에서는 찻잎의 검은 색깔 때문에 'black tea (검은색 차)'라고 부른다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "홍차",
+     "블랙",
+     "black",
+     "레드 티"
+    ],
+    "paraphrase": [
+     "붉은 차",
+     "검은 차"
+    ],
+    "claims": [
+     "루이보스를 홍차라고 말하기"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 5188,
+   "hash": "b7916727099260fa",
+   "grade": 3,
+   "path": "생활·상식 > 세계 언어·어원 > 문자 체계",
+   "original": {
+    "question": "뜻을 나타내는 기호와 음절 기호를 섞어 쓴 고대 중미 문명의 문자입니다. 소련의 언어학자 크노로조프가 해독의 길을 연 이 문자는 무엇일까요?",
+    "answer": "마야 문자",
+    "also": [],
+    "hint": "디에고 데 란다 주교가 이 글자로 적힌 책들을 모아 없애도록 명령했습니다.",
+    "explain": "크노로조프는 1952년 논문에서 '란다 알파벳'이 알파벳이 아니라 음절 기호라고 주장했습니다."
+   },
+   "answerScope": {
+    "kind": "고대 문자 이름",
+    "mustDistinguish": [
+     "아스테카 문자 — 음절 체계가 다르며 중앙 멕시코",
+     "올멕·사포텍 문자 — 덜 해독됨"
+    ],
+    "finalAnswers": [
+     "마야 문자",
+     "마야 상형문자"
+    ]
+   },
+   "purpose": "이 답을 알면 중미 유적의 비석과 그림책에 적힌 글이 읽힌다는 것을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "뜻 기호와 음절 기호를 섞음 · 고대 중미 문명 · 크노로조프 해독"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1952년 논문 · 란다 알파벳은 음절 기호"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "디에고 데 란다 주교",
+     "why": "주교를 모르면 이어지지 않는다",
+     "direction": "한글처럼 여러 기호를 네모난 덩어리로 모아 적었고, 돌비석·도자기·나무껍질 책에 남았다는 생김새로 쓴다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "한 덩어리 안의 기호를 위에서 아래, 왼쪽에서 오른쪽으로 배치해 한글의 음절 모아쓰기와 비슷하다",
+     "scope": {
+      "who": "이 문자의 덩어리",
+      "limit": "배치 방식"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "도자기·벽·나무껍질 책에 그리고 나무나 돌에 새기고 회반죽에 찍었다",
+     "scope": {
+      "who": "이 문자",
+      "limit": "남은 매체"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Maya_script&action=raw",
+     "quote": "Within a block, glyphs were arranged top-to-bottom and left-to-right (similar to Korean [[Hangul]] syllabic blocks)."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Maya_script&action=raw",
+     "quote": "which were laboriously painted on ceramics, walls and [[amate|bark-paper]] [[codex|codices]], carved in wood or stone, and molded in [[stucco]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "마야",
+     "Maya"
+    ],
+    "paraphrase": [
+     "유카탄 문명의 문자"
+    ],
+    "claims": [
+     "란다가 모든 책을 없앴다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 4285,
+   "hash": "43447eeaf9c578cf",
+   "grade": 3,
+   "path": "스포츠·게임 > 야구 > 야구 용어·전술",
+   "original": {
+    "question": "야구에서 선발 투수가 6이닝 이상 던지고 자책점을 3점 이하로 막은 경기를 가리키는 지표는 무엇일까요?",
+    "answer": "퀄리티 스타트",
+    "also": [
+     "QS"
+    ],
+    "hint": "7이닝 이상·3자책점 이하로 기준을 높인 기록에는 '플러스'를 붙여 부르기도 합니다.",
+    "explain": "1985년 필라델피아 인콰이어러의 기자 존 로가 만든 말입니다. 6이닝 3자책점은 평균자책점 4.50이어서 기준이 후하다는 비판도 있습니다."
+   },
+   "answerScope": {
+    "kind": "야구 투수 기록 지표의 이름",
+    "mustDistinguish": [
+     "QS+ — 7이닝 이상 3자책점 이하로 기준이 더 높다",
+     "하이 퀄리티 스타트 — 7이닝 이상 2자책점 이하"
+    ],
+    "finalAnswers": [
+     "퀄리티 스타트",
+     "QS"
+    ]
+   },
+   "purpose": "이 답을 알면 야구 중계에서 선발 투수의 하루 투구를 평가할 때 그 기준을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "선발 6이닝 이상 · 자책 3점 이하라는 정의"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1985년 기자 존 로가 만든 말 · 평균자책 4.50 이라 기준이 후하다는 비판"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "파생 기록 이름은 원래 이름을 아는 사람만 이어진다",
+     "direction": "F1 의 \"선발 투수가 제 몫을 했는지 보여 주는 잣대\"와 F2 의 \"채우고도 지면 불운한 패전이라 부름\"으로",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "만든 기자는 이 기록이 투수가 자기 몫을 해낸 횟수를 정확히 보여 준다고 썼다",
+     "scope": {
+      "who": "이 기록을 만든 기자의 설명",
+      "limit": "만든 이의 말"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "이 기준을 채우고도 패전한 경기는 따로 \"불운한 패배(tough loss)\"라고 부른다",
+     "scope": {
+      "who": "이 기준을 채운 선발 투수",
+      "limit": "ESPN 등이 쓰는 말"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Quality_start&action=raw",
+     "quote": "shows exactly how many times a baseball pitcher has done his job."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Quality_start&action=raw",
+     "quote": "terms a loss suffered by a pitcher in a quality start as a \"tough loss\""
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "퀄리티",
+     "스타트",
+     "Quality",
+     "QS"
+    ],
+    "paraphrase": [
+     "질 좋은 선발",
+     "양질의 선발",
+     "질 높은 출발"
+    ],
+    "claims": [
+     "1986년 리처드 저스티스가 처음 만들었다(문서끼리 다름)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 10876,
+   "hash": "a48dbd9cd79a8882",
+   "grade": 3,
+   "path": "스포츠·게임 > 축구 > 월드컵",
+   "original": {
+    "question": "2018년 월드컵에서 전체 성적과 맞대결 성적이 모두 같을 때 경고나 퇴장 기록을 반영해 순위를 가른 점수는 무엇일까요?",
+    "answer": "페어플레이 포인트",
+    "also": [
+     "페어플레이 점수",
+     "공정 경기 점수"
+    ],
+    "hint": "한 선수가 한 번의 시합에서 여러 감점 항목에 해당해도 한 항목만 적용됐습니다.",
+    "explain": "2018년 월드컵 H조에서는 페어플레이 포인트로 16강 진출국이 갈렸습니다. 조별리그 세 경기에서 옐로카드를 더 적게 받은 일본이 진출권을 얻었습니다."
+   },
+   "answerScope": {
+    "kind": "순위를 가를 때 쓰는 점수의 이름",
+    "mustDistinguish": [
+     "승점 — 승 · 무 결과로 주는 점수",
+     "골득실 — 득점에서 실점을 뺀 값"
+    ],
+    "finalAnswers": [
+     "페어플레이 포인트",
+     "페어플레이 점수",
+     "공정 경기 점수"
+    ]
+   },
+   "purpose": "이 답을 알면 월드컵 조별리그에서 성적이 같은 두 팀의 순위가 갈리는 까닭을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "2018 월드컵 · 성적과 맞대결이 모두 같을 때 경고 · 퇴장으로 순위를 가르는 점수"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "H조에서 이 점수로 갈렸고 옐로카드가 적은 일본이 진출"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "감점 적용 방식은 규칙의 세부라 이름을 떠올리게 하지 않는다",
+     "direction": "F2 의 \"월드컵에서 태도가 가장 좋은 팀에 주는 트로피 이름에도 같은 말\" 길 · 덧붙인다면 F1 의 \"거칠게 굴수록 깎인다\"는 모양",
+     "uses": [
+      "F2",
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "context",
+     "text": "첫 경고는 1점, 경고 누적 퇴장은 3점, 바로 퇴장은 4점, 경고 뒤 바로 퇴장은 5점이 깎인다",
+     "scope": {
+      "who": "2018 월드컵 H조에 쓴 계산",
+      "limit": "2018년 대회 방식"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "월드컵 본선에서 경기 태도가 가장 좋은 팀에게 1970년부터 주는 FIFA 트로피의 이름에도 이 점수와 같은 말이 들어간다(FIFA Fair Play Trophy)",
+     "scope": {
+      "who": "월드컵 본선 참가팀",
+      "limit": "1970년 대회부터"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=2018%EB%85%84_FIFA_%EC%9B%94%EB%93%9C%EC%BB%B5_H%EC%A1%B0&action=raw",
+     "quote": "첫번째 경고: 1점 감점"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=FIFA_World_Cup_awards&action=raw",
+     "quote": "The '''FIFA Fair Play Trophy''' is given to the team with the best record of [[Sportsmanship|fair play]] during the World Cup final tournament since 1970."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "페어",
+     "플레이",
+     "공정",
+     "fair"
+    ],
+    "paraphrase": [
+     "정정당당",
+     "깨끗한 경기",
+     "스포츠맨십",
+     "신사적인 경기"
+    ],
+    "claims": [
+     "FIFA 가 모든 대회에서 같은 감점표를 쓴다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 8727,
+   "hash": "9c58098c74e6f976",
+   "grade": 1,
+   "path": "스포츠·게임 > 야구 > 야구 용어·전술",
+   "original": {
+    "question": "두 사람이 손을 들어 서로 손바닥을 마주치는 동작을 무엇이라고 할까요?",
+    "answer": "하이파이브",
+    "also": [],
+    "hint": "1978~1979년 시즌의 미국 대학 농구팀에서도 시작됐다는 이야기가 있습니다.",
+    "explain": "하이파이브가 야구장에서 나왔다는 설이 있습니다. 1977년 메이저리그 정규 시즌 마지막 날, LA 다저스의 더스티 베이커와 글렌 버크가 다저 스타디움에서 나눈 동작을 그 시작으로 보는 이야기입니다."
+   },
+   "answerScope": {
+    "kind": "두 사람이 하는 손동작의 이름",
+    "mustDistinguish": [
+     "로우파이브 — 낮은 위치에서 손바닥을 마주친다",
+     "악수 — 손을 맞잡는다"
+    ],
+    "finalAnswers": [
+     "하이파이브",
+     "손뼉맞장구"
+    ]
+   },
+   "purpose": "이 답을 알면 축하할 때 손을 드는 몸짓이 무엇을 뜻하는지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "두 사람이 손을 들어 손바닥을 마주치는 동작"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1977년 다저 스타디움의 더스티 베이커 · 글렌 버크 설"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "어느 대학 농구팀 기원설은 동작을 떠올리게 하지 않는다",
+     "direction": "F1 의 \"상대가 안 받아 주면 혼자 손만 허공에 남는다\" 장면과 F2 의 축하 장면으로",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "voice",
+     "text": "미국 대학 농구팀에서도 시작됐다는 이야기가 있습니다",
+     "why": "앞선 기원이 없는데 \"에서도\"라고 해 말이 어긋난다",
+     "direction": "그 문장은 버리고 F1 의 장면으로",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "누군가 이 동작을 하려고 손을 내밀었는데 맞춰 주는 손이 없으면 \"공중에 뜬(left hanging)\" 상태가 됐다고 말한다",
+     "scope": {
+      "who": "손을 먼저 내민 사람",
+      "limit": "영어권 표현을 옮긴 문서"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "인사 · 축하 · 기쁨을 나타낼 때 쓰며, NASA 화성 탐사선 착륙에 성공한 팀원들도 이 동작으로 축하했다",
+     "scope": {
+      "who": "기쁨을 나누는 사람들",
+      "limit": "2012년 큐리오시티 착륙 사진 설명 포함"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%98%EC%9D%B4%ED%8C%8C%EC%9D%B4%EB%B8%8C&action=raw",
+     "quote": "그 제스처를 완성할 상응하는 손이 나타나지 않으면"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=High_five&action=raw",
+     "quote": "NASA's [[Curiosity (rover)|''Curiosity'' rover]] team celebrate with high fives after the landing on Mars, August 2012."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "하이파이브",
+     "손뼉",
+     "맞장구",
+     "파이브",
+     "high five"
+    ],
+    "paraphrase": [
+     "다섯 손가락",
+     "손바닥을 높이 치"
+    ],
+    "claims": [
+     "루이빌 대학 선수가 발명했다(여러 설 가운데 하나)",
+     "베이커 · 버크가 원조라고 단정"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 410,
+   "hash": "ec060656b0bf8d4e",
+   "grade": 1,
+   "path": "스포츠·게임 > 축구 > 월드컵",
+   "original": {
+    "question": "축구에서 골이나 페널티킥 등의 판정이 맞는지 경기 영상을 다시 확인하는 절차를 무엇이라고 할까요?",
+    "answer": "비디오 판독",
+    "also": [
+     "VAR",
+     "비디오 보조 심판",
+     "영상 보조 심판"
+    ],
+    "hint": "검지로 화면 모양의 사각형을 그리면 이 절차를 알리는 공식 신호입니다.",
+    "explain": "비디오 판독은 2018년 러시아 월드컵부터 도입됐습니다. 원래 판정을 뒤집는 기준은 '명확한 오류'가 있는지입니다."
+   },
+   "answerScope": {
+    "kind": "축구 판정 절차의 이름",
+    "mustDistinguish": [
+     "골라인 테크놀로지 — 공이 골선을 넘었는지만 기계로 가린다"
+    ],
+    "finalAnswers": [
+     "비디오 판독",
+     "VAR",
+     "비디오 보조 심판",
+     "영상 보조 심판",
+     "비디오 판정",
+     "VAR 판독"
+    ]
+   },
+   "purpose": "이 답을 알면 축구 중계에서 주심이 사각형을 그리는 까닭을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "골 · 페널티킥 판정을 영상으로 다시 확인하는 절차"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "2018 러시아 월드컵부터 도입 · 뒤집는 기준은 명확한 오류"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "voice",
+     "text": "검지로 화면 모양의 사각형을 그리면 이 절차를 알리는 공식 신호입니다",
+     "why": "\"그리면 … 신호입니다\"로 앞뒤가 맞지 않는다",
+     "direction": "F1 내용은 그대로 두고 \"주심이 검지로 화면 모양 사각형을 그리는 것이 … 신호\" 꼴로 문장만 바로잡기",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "공식 신호는 주심이 검지손가락으로 사각형의 윤곽을 그리는 것이며, 영상 화면을 나타낸다",
+     "scope": {
+      "who": "축구 주심",
+      "limit": "축구의 공식 신호"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B9%84%EB%94%94%EC%98%A4_%ED%8C%90%EB%8F%85%EC%8B%AC&action=raw",
+     "quote": "비디오 리뷰의 공식 신호는 심판이 검지 손가락으로 사각형의 윤곽을 만드는 것이다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "판독",
+     "비디오",
+     "영상",
+     "VAR",
+     "판정"
+    ],
+    "paraphrase": [
+     "화면을 다시 돌려 보"
+    ],
+    "claims": [
+     "축구 말고 모든 종목이 같은 신호를 쓴다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9869,
+   "hash": "660163a16f187262",
+   "grade": 3,
+   "path": "스포츠·게임 > 축구 > 응원가·응원 문화",
+   "original": {
+    "question": "아이슬란드 축구 응원에서 함성과 박수를 동시에 맞추고 점점 빠르게 반복하는 방식은 무엇일까요?",
+    "answer": "바이킹 클랩",
+    "also": [
+     "바이킹 박수",
+     "천둥 박수",
+     "아이슬란드 박수"
+    ],
+    "hint": "유로 2016에서 잉글랜드를 꺾고 8강에 오른 나라의 팬들이 선보인 응원입니다.",
+    "explain": "바이킹 클랩은 스코틀랜드 축구 응원에서 영향을 받았다고 전해집니다. FIFA가 소개한 이야기에서는 2014년 유로파리그에서 아이슬란드 구단과 맞붙은 스코틀랜드 모더웰의 팬들이 이 응원의 씨앗을 뿌렸습니다."
+   },
+   "answerScope": {
+    "kind": "축구 응원 방식의 이름",
+    "mustDistinguish": [
+     "파도타기 — 차례로 일어나 물결을 만든다",
+     "바이킹 로우 — 노 젓는 동작을 하는 노르웨이식 변형"
+    ],
+    "finalAnswers": [
+     "바이킹 클랩",
+     "바이킹 박수",
+     "천둥 박수",
+     "아이슬란드 박수"
+    ]
+   },
+   "purpose": "이 답을 알면 국제 대회에서 아이슬란드식 단체 응원을 보고 무엇인지 알아볼 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "아이슬란드 응원 · 함성과 박수를 동시에 맞추고 점점 빠르게 반복"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "스코틀랜드 모더웰 팬에게서 영향을 받았다는 FIFA 소개 이야기"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "유로 2016 성적은 이름을 떠올리게 하지 않는다",
+     "direction": "F1 의 북소리 · 머리 위 손 · \"후!\" 소리 장면으로",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "팬들은 북소리에 맞춰 머리 위에서 손뼉을 치며 \"후!\" 하고 외친다",
+     "scope": {
+      "who": "아이슬란드 대표팀 팬",
+      "limit": "2010년대 중반부터 알려진 방식"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Iceland_national_football_team&action=raw",
+     "quote": "which involves fans clapping their hands above their heads and yelling \"huh!\" to the beat of a drum"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "바이킹",
+     "클랩",
+     "천둥",
+     "Viking",
+     "Thunder"
+    ],
+    "paraphrase": [
+     "북유럽 해적",
+     "우레",
+     "벼락"
+    ],
+    "claims": [
+     "영화 300 에서 왔다(추측)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6934,
+   "hash": "31e0432fd845b04d",
+   "grade": 1,
+   "path": "스포츠·게임 > 축구 > 응원가·응원 문화",
+   "original": {
+    "question": "경기장 관중이 구역마다 차례로 일어나 팔을 들었다 앉으며, 물결이 관중석을 도는 듯 보이게 하는 응원은 무엇일까요?",
+    "answer": "파도타기",
+    "also": [
+     "파도타기 응원",
+     "웨이브"
+    ],
+    "hint": "1986년 멕시코 월드컵 중계로 세계에 퍼져, 북미 밖 영어권에서는 개최국 이름을 붙여 부릅니다.",
+    "explain": "2002년 헝가리 연구진의 분석에 따르면, 한 번 시작하면 보통 시계 방향으로 초속 약 12m, 1초에 좌석 22개쯤을 지나갑니다."
+   },
+   "answerScope": {
+    "kind": "관중 응원 방식의 이름",
+    "mustDistinguish": [
+     "바이킹 클랩 — 함성과 손뼉을 함께 친다"
+    ],
+    "finalAnswers": [
+     "파도타기",
+     "파도타기 응원",
+     "웨이브",
+     "멕시칸 웨이브"
+    ]
+   },
+   "purpose": "이 답을 알면 경기장에서 관중석의 물결이 어떻게 움직이는지 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "구역마다 차례로 일어나 팔을 들었다 앉아 물결이 도는 듯한 응원"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "1986 멕시코 월드컵 중계로 퍼져 개최국 이름을 붙여 부름"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "사실",
+     "text": "시계 방향 초속 약 12m, 초당 좌석 22개",
+     "why": "맞는 사실은 시계 방향 · 1초에 좌석 20개쯤",
+     "direction": "F1 · F2 로 고쳐 쓰고 12m 는 뺀다. 여유가 있으면 F3 의 폭",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "헝가리 연구진(터마시 비체크 등)은 멕시코 대형 축구장의 영상 14건을 분석했다",
+     "scope": {
+      "who": "2002년 연구",
+      "limit": "멕시코 대형 축구장 14건"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "이 물결은 보통 시계 방향으로 1초에 좌석 20개쯤의 속도로 돈다",
+     "scope": {
+      "who": "관중석의 물결",
+      "limit": "2002년 한 연구 · 보통"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "어느 순간이든 물결의 폭은 좌석 15개쯤이다",
+     "scope": {
+      "who": "관중석의 물결",
+      "limit": "같은 연구"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://transcripts.cnn.com/show/smn/date/2002-09-14/segment/13",
+     "quote": "Researchers combed through videos of 14"
+    },
+    {
+     "id": "S2",
+     "url": "https://transcripts.cnn.com/show/smn/date/2002-09-14/segment/13",
+     "quote": "the wave usually rolls in a clockwise direction at a rate of about 20 seats per second"
+    },
+    {
+     "id": "S3",
+     "url": "https://transcripts.cnn.com/show/smn/date/2002-09-14/segment/13",
+     "quote": "at any given time it"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "파도타기",
+     "웨이브",
+     "wave"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "초속 12m",
+     "초당 좌석 22개"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 4411,
+   "hash": "8d432dd7cb988c09",
+   "grade": 3,
+   "path": "스포츠·게임 > 축구 > 월드컵",
+   "original": {
+    "question": "2006년 월드컵 결승에서 이탈리아의 동점골을 넣었으며, 연장전에는 지단에게 가슴을 들이받힌 수비수는 누구일까요?",
+    "answer": "마테라치",
+    "also": [
+     "마르코 마테라치"
+    ],
+    "hint": "2001년에 인테르에 입단해 약 270경기를 뛰었습니다.",
+    "explain": "인테르에서 2006년부터 2010년까지 세리에A 5연패를 함께했습니다."
+   },
+   "answerScope": {
+    "kind": "축구 선수 이름",
+    "mustDistinguish": [
+     "그로소 · 피를로 — 같은 2006 대표팀의 다른 선수"
+    ],
+    "finalAnswers": [
+     "마테라치",
+     "마르코 마테라치"
+    ]
+   },
+   "purpose": "이 답을 알면 2006 월드컵 결승의 지단 박치기 장면을 이야기할 때 상대가 누구였는지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "2006 결승 동점골 · 연장에서 지단에게 가슴을 들이받힌 수비수"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "인테르 2006~2010 세리에A 5연패"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "한 사람의 소속과 출장 수라 답을 모르면 이어지지 않는다",
+     "direction": "F1 의 장신 · 별명 \"매트릭스\"와 F2 의 \"골 넣는 수비수\" 기록으로",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "키 193cm의 장신 중앙 수비수이며, 인테르 시절 \"매트릭스\"라는 별명을 얻었다",
+     "scope": {
+      "who": "이 선수",
+      "limit": "인테르 시절 별명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "페루자 시절인 2000-01 시즌에 12골을 넣어 세리에A 수비수 한 시즌 최다 골 기록을 깼다",
+     "scope": {
+      "who": "이 선수",
+      "limit": "2000-01 시즌 당시의 기록"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "2006 결승에서 페널티킥을 내줘 선제골을 허용했다",
+     "scope": {
+      "who": "이 선수",
+      "limit": "2006년 결승 한 경기"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Marco_Materazzi&action=raw",
+     "quote": "During his time with Inter Milan, he developed the nickname ''Matrix''."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Marco_Materazzi&action=raw",
+     "quote": "most goals by a defender in one season"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Marco_Materazzi&action=raw",
+     "quote": "he gave away an early penalty that led to France's first goal"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "마테라치",
+     "마르코",
+     "Materazzi",
+     "Marco"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "193cm 는 당시 가장 큰 선수였다",
+     "기록이 지금도 최다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 4124,
+   "hash": "85bdb1846554c754",
+   "grade": 3,
+   "path": "스포츠·게임 > 축구 > 축구 역사·클럽",
+   "original": {
+    "question": "1994년 월드컵 결승 브라질전 승부차기에서 마지막 키커로 나서 공을 크로스바 위로 날린 이탈리아 선수는 누구일까요?",
+    "answer": "바조",
+    "also": [
+     "로베르토 바조",
+     "바죠",
+     "로베르토 바죠"
+    ],
+    "hint": "1993년 발롱도르와 FIFA 올해의 선수상을 모두 받았습니다.",
+    "explain": "「신성한 꽁지머리」라는 별명에는 그의 머리 모양뿐 아니라 재능과 불교 신앙도 담겨 있습니다."
+   },
+   "answerScope": {
+    "kind": "축구 선수 이름",
+    "mustDistinguish": [
+     "프랑코 바레시 — 같은 승부차기에서 실축한 다른 선수"
+    ],
+    "finalAnswers": [
+     "바조",
+     "로베르토 바조",
+     "바죠",
+     "로베르토 바죠",
+     "바지오"
+    ]
+   },
+   "purpose": "이 답을 알면 1994 월드컵 결승 승부차기의 장면이 왜 유명한지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "1994 결승 승부차기 마지막 키커 · 크로스바 위 실축"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "별명 \"신성한 꽁지머리\"와 머리 모양 · 재능 · 불교 신앙"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "수상 경력은 답을 모르는 사람에게 이어지지 않는다",
+     "direction": "F1 의 \"결승에서 울었지만 16강에서는 두 골로 팀을 살렸다\"는 대비 장면으로(F2 는 곁들일 때만)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "1994년 대회 16강 나이지리아전에서 두 골을 넣어, 10명이 뛰던 이탈리아의 2-1 역전승을 도왔다",
+     "scope": {
+      "who": "이 선수",
+      "limit": "1994년 16강 한 경기"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "1993년 발롱도르를 받은 당대 최고의 공격수로 1994년 대회에 나섰다",
+     "scope": {
+      "who": "이 선수",
+      "limit": "1993년 수상"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Roberto_Baggio&action=raw",
+     "quote": "He scored two in the [[1994 FIFA World Cup#Round of 16|round of 16]], helping a ten-man Italy defeat [[Nigeria national football team|Nigeria]] 2–1"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Roberto_Baggio&action=raw",
+     "quote": "entering the competition as the reigning Ballon d"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "바조",
+     "바죠",
+     "바지오",
+     "Baggio",
+     "로베르토"
+    ],
+    "paraphrase": [
+     "꽁지머리",
+     "말총머리"
+    ],
+    "claims": [
+     "1994년 대회에서 몇 골을 넣었는지의 총수"
+    ]
+   },
+   "short": [
+    "사람 이름이라 답을 모르는 사람에게 이어지는 직접 단서는 적다 — 머리 모양은 잠근 해설의 몫"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 6511,
+   "hash": "913932f986723eeb",
+   "grade": 3,
+   "path": "스포츠·게임 > 야구 > 야구 용어·전술",
+   "original": {
+    "question": "수비 실책 등으로 생긴 점수를 빼고, 투수가 9이닝당 내준 점수를 계산하는 야구 기록은 무엇일까요?",
+    "answer": "평균자책점",
+    "also": [
+     "방어율",
+     "ERA",
+     "평자책",
+     "평균 자책"
+    ],
+    "hint": "1912년 내셔널리그가 공식 집계하기 시작한 투수 기록입니다.",
+    "explain": "헨리 채드윅이 고안자로 꼽히며, 아메리칸리그도 뒤따라 이 기록을 집계했습니다."
+   },
+   "answerScope": {
+    "kind": "야구 투수 기록의 이름",
+    "mustDistinguish": [
+     "승률 — 승패로 따진다",
+     "조정 평균자책점 — 구장 · 리그 환경을 보정한 값"
+    ],
+    "finalAnswers": [
+     "평균자책점",
+     "방어율",
+     "ERA",
+     "평자책",
+     "평균 자책",
+     "평자"
+    ]
+   },
+   "purpose": "이 답을 알면 야구 중계의 투수 성적 숫자가 좋은지 나쁜지 읽을 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "실책 점수를 빼고 9이닝당 내준 점수를 계산하는 기록"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "채드윅 고안 · 아메리칸리그도 뒤따라 집계"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "집계를 시작한 해는 이름을 떠올리게 하지 않는다",
+     "direction": "F1 의 \"낮을수록 좋다\"와 F2 의 \"선동열 1993년 0.78\" 숫자 장면으로",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "숫자가 낮을수록 좋은 투수 기록이다",
+     "scope": {
+      "who": "투수",
+      "limit": "이 기록 전반"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "선동열은 1993년 마무리로 뛰며 규정이닝을 채우고 0.78을 남겼다",
+     "scope": {
+      "who": "선동열",
+      "limit": "1993년 KBO 시즌"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Earned_run_average&action=raw",
+     "quote": "Thus, a lower ERA is better."
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%84%A0%EB%8F%99%EC%97%B4&action=raw",
+     "quote": "0.78의 평균자책점을 기록하는"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "평균",
+     "자책",
+     "방어",
+     "평자",
+     "ERA"
+    ],
+    "paraphrase": [
+     "투수가 내준 점수의 평균"
+    ],
+    "claims": [
+     "KBO 역대 최저 기록이라는 주장"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 2749,
+   "hash": "3538e2325ebd8c83",
+   "grade": 1,
+   "path": "스포츠·게임 > 야구 > KBO",
+   "original": {
+    "question": "2026년까지 LG 트윈스와 두산 베어스가 함께 홈으로 쓴 서울 송파구의 야구장은 어디일까요?",
+    "answer": "잠실야구장",
+    "also": [
+     "잠실",
+     "잠실구장"
+    ],
+    "hint": "서울종합운동장 안에 있으며, 1982년 7월 완공됐습니다.",
+    "explain": "잠실야구장을 홈으로 쓰던 두 팀은 2027년부터 2031년까지 서울올림픽주경기장에서 홈경기를 치릅니다. 새 잠실 돔구장은 2032년 3월 준공 예정입니다."
+   },
+   "answerScope": {
+    "kind": "서울의 야구장 이름",
+    "mustDistinguish": [
+     "고척 스카이돔 — 구로구의 돔구장",
+     "서울올림픽주경기장 — 2027년부터 쓰는 대체 구장"
+    ],
+    "finalAnswers": [
+     "잠실야구장",
+     "잠실",
+     "잠실구장",
+     "서울종합운동장 야구장"
+    ]
+   },
+   "purpose": "이 답을 알면 LG · 두산의 홈구장이 옮겨 가는 일정을 이해할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "2026년까지 LG · 두산의 홈 · 송파구"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "서울종합운동장 안 · 1982년 7월 완공"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "사실",
+     "text": "새 잠실 돔구장은 2032년 3월 준공 예정입니다.",
+     "why": "맞는 사실은 2032년 2월 준공 · 3월 운영 시작 예정",
+     "direction": "F1 은 살리고 F2 로 \"2032년 2월 준공, 3월 운영 시작 예정\"으로 바로잡기",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "두 팀은 2027년부터 2031년까지 다섯 시즌 동안 서울올림픽주경기장을 대체 야구장으로 쓴다",
+     "scope": {
+      "who": "LG · 두산",
+      "limit": "2027~2031 시즌 · 서울시 발표 계획"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "새 돔야구장이 들어서는 복합단지는 2032년 2월 준공, 같은 해 3월 운영 시작 예정이다",
+     "scope": {
+      "who": "새 잠실 돔구장",
+      "limit": "2026년 3월 서울시 발표의 예정"
+     },
+     "certainty": "estimate",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://osen.co.kr/article/G1112372655",
+     "quote": "2027년~2031년, 총 5시즌 동안을 대체 야구장에서 경기한다"
+    },
+    {
+     "id": "S2",
+     "url": "https://www.mt.co.kr/estate/2026/03/11/2026031111071447317",
+     "quote": "2032년 2월 준공 예정이다. 시설 운영은 같은 해 3월 시작된다"
+    }
+   ],
+   "forbidden": {
+    "words": [],
+    "paraphrase": [],
+    "claims": [
+     "2032년 3월 준공",
+     "준공이 확정됐다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6605,
+   "hash": "960b607c80b3c2d9",
+   "grade": 2,
+   "path": "스포츠·게임 > 축구 > 축구 역사·클럽",
+   "original": {
+    "question": "독일 리그 최다 우승 기록을 가진 축구 구단으로, 알리안츠 아레나를 홈으로 쓰는 팀은 어디일까요?",
+    "answer": "바이에른 뮌헨",
+    "also": [
+     "FC 바이에른 뮌헨",
+     "바이에른",
+     "바이언 뮌헨"
+    ],
+    "hint": "이 팀의 홈경기 때 경기장 외벽이 빨강으로 빛납니다.",
+    "explain": "나치 집권 뒤 유대인 회장 쿠르트 란다우어는 독일을 떠났습니다. 1947년 망명에서 돌아와 다시 회장을 맡았습니다."
+   },
+   "answerScope": {
+    "kind": "독일 축구 구단 이름",
+    "mustDistinguish": [
+     "TSV 1860 뮌헨 — 같은 도시의 다른 구단",
+     "보루시아 도르트문트 — 다른 도시의 강팀"
+    ],
+    "finalAnswers": [
+     "바이에른 뮌헨",
+     "FC 바이에른 뮌헨",
+     "바이에른",
+     "바이언 뮌헨",
+     "FC 바이에른"
+    ]
+   },
+   "purpose": "이 답을 알면 분데스리가 소식에서 최다 우승 구단과 그 별명을 알아들을 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "독일 리그 최다 우승 · 알리안츠 아레나가 홈"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "유대인 회장 란다우어의 망명과 1947년 복귀"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "",
+     "why": "빨강은 여러 구단의 색이고 경기장은 질문에 이미 나왔다",
+     "direction": "F1 의 \"남쪽의 별\"과 F2 의 \"FC 할리우드\" 두 별명으로",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "\"남쪽의 별\"이라는 별명이 있고, 같은 이름의 노래를 팬들이 홈경기에서 부른다",
+     "scope": {
+      "who": "이 구단",
+      "limit": "별명과 응원 노래"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "선수들이 스포츠면보다 가십면에 자주 나오던 시기에 \"FC 할리우드\"라는 별명이 붙었다",
+     "scope": {
+      "who": "이 구단",
+      "limit": "1990년대 무렵 한 시기"
+     },
+     "certainty": "fact",
+     "causal": "선수들이 스포츠면보다 가십면에 자주 나와 그 별명이 생겼다",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=FC_Bayern_Munich&action=raw",
+     "quote": "[[Stern des Südens]] is the song which fans sing at FCB home games."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=FC_Bayern_Munich&action=raw",
+     "quote": "resulting in the nickname \"FC Hollywood\""
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "바이에른",
+     "바이언",
+     "뮌헨",
+     "Bayern",
+     "München"
+    ],
+    "paraphrase": [
+     "바바리아"
+    ],
+    "claims": [
+     "할리우드 별명의 정확한 연도"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6933,
+   "hash": "ac5efe5925e1912f",
+   "grade": 1,
+   "path": "스포츠·게임 > 축구 > 응원가·응원 문화",
+   "original": {
+    "question": "대한민국 축구 국가대표팀의 공식 서포터즈로, 1997년 PC 통신 축구 동호회에서 조직적 응원을 준비하며 출발한 단체는 무엇일까요?",
+    "answer": "붉은 악마",
+    "also": [],
+    "hint": "2002년 월드컵을 계기로 세계에 알려진 응원단입니다.",
+    "explain": "치우천왕을 공식 상징으로 내세우지만, 도안은 신라의 귀면와를 바탕으로 했습니다. 한국 사학계는 이 도안과 치우의 관련성을 인정하지 않습니다."
+   },
+   "answerScope": {
+    "kind": "축구 국가대표팀 서포터즈 단체의 이름",
+    "mustDistinguish": [
+     "개별 프로구단 서포터즈 — 대표팀이 아니라 한 구단을 응원"
+    ],
+    "finalAnswers": [
+     "붉은 악마"
+    ]
+   },
+   "purpose": "이 답을 알면 월드컵 거리 응원을 이끈 단체가 어떻게 생겼는지 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "치우천왕 상징 · 도안은 신라 귀면와 · 사학계는 관련성 부인"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "",
+     "why": "2002년과 알려졌다는 일반 이력만 더한다",
+     "direction": "F3 의 \"1983년 세계청소년대회 4강 청소년팀에 외신이 붙인 별명에서 온 이름\" 길로",
+     "uses": [
+      "F3"
+     ]
+    },
+    {
+     "field": "question",
+     "code": "사실",
+     "text": "1997년 PC 통신 축구 동호회에서 조직적 응원을 준비하며 출발",
+     "why": "출발은 90년대 중반이고 1997년은 공식 출범",
+     "direction": "F1 · F2 로 \"90년대 중반 PC 통신 축구 모임에서 시작해 1997년 공식 출범한 대표팀 서포터즈\"로 바로잡기",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "1990년대 중반 PC 통신의 축구 모임에서 시작해 1997년에 공식 출범했다",
+     "scope": {
+      "who": "이 서포터즈",
+      "limit": "시작은 90년대 중반 · 공식 출범은 1997년"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "core",
+     "text": "대한민국 축구 국가대표팀의 공식 서포터즈 클럽이다",
+     "scope": {
+      "who": "이 단체",
+      "limit": "국가대표팀"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "이름은 1983년 멕시코 세계청소년대회에서 4강에 오른 한국 청소년 대표팀을 외신이 부른 표현을 국내 언론이 옮긴 데서 왔다",
+     "scope": {
+      "who": "단체 이름",
+      "limit": "1983년 대회 보도"
+     },
+     "certainty": "fact",
+     "causal": "그 외신 표현을 국내 언론이 번역해 알려진 것이 이름의 유래",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://www.ytn.co.kr/_ln/0103_202606250512516766",
+     "quote": "1990년대 중반 PC 통신의 축구 모임에서 시작해 1997년 공식 출범한"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B6%89%EC%9D%80%EC%95%85%EB%A7%88&action=raw",
+     "quote": "[[대한민국 축구 국가대표팀]]의 공식 서포터즈 클럽이다"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B6%89%EC%9D%80%EC%95%85%EB%A7%88&action=raw",
+     "quote": "4강에 진출하는 대이변을 일으켰는데 이를 보도한 외신 기사에 사용된 표현을"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "붉은",
+     "악마",
+     "레드",
+     "Red",
+     "Devils"
+    ],
+    "paraphrase": [
+     "빨간",
+     "데빌",
+     "적색",
+     "마귀"
+    ],
+    "claims": [
+     "1997년에 PC 통신 동호회가 처음 모였다",
+     "1995년이라는 정확한 해(연 문서에 없음)",
+     "1983년 외신 원문을 직접 확인했다(국문 위키의 유래 설명일 뿐)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 5465,
+   "hash": "84784650efe3fc39",
+   "grade": 2,
+   "path": "스포츠·게임 > 축구 > 응원가·응원 문화",
+   "original": {
+    "question": "2002년 월드컵 거리 응원 열풍 속에 윤도현 밴드의 노래로 널리 퍼졌으며 붉은악마의 공식 응원가는 무엇일까요?",
+    "answer": "오 필승 코리아",
+    "also": [
+     "오! 필승 코리아"
+    ],
+    "hint": "레알 마드리드 등 유럽 축구 경기의 응원 선율을 바탕으로 했습니다.",
+    "explain": "부천 SK 서포터 '헤르메스'가 가사를 붙여 부르던 노래를 붉은악마가 1998년 월드컵 전에 지금의 가사로 고쳤습니다."
+   },
+   "answerScope": {
+    "kind": "월드컵 응원가 제목",
+    "mustDistinguish": [
+     "아리랑 응원가 · 애국가 — 다른 응원 노래",
+     "\"Into the Arena\" — 윤도현 밴드의 다른 2002 곡(쓰지 않는다)"
+    ],
+    "finalAnswers": [
+     "오 필승 코리아"
+    ]
+   },
+   "purpose": "이 답을 알면 2002 거리 응원을 대표한 노래를 알아볼 수 있다",
+   "rewrite": [
+    "hint",
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "부천 SK 서포터 헤르메스의 노래를 붉은악마가 1998년 월드컵 전에 개사"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "선율의 출처는 답을 모르는 사람에게 이어지지 않는다",
+     "direction": "F2 의 \"대~한민국 구호 뒤에 광장에서 함께 부른 노래\" 장면에 F1 의 광고 노래 내력을 곁들이기",
+     "uses": [
+      "F2",
+      "F1"
+     ]
+    },
+    {
+     "field": "question",
+     "code": "voice",
+     "text": "윤도현 밴드의 노래로 널리 퍼졌으며 붉은악마의 공식 응원가는",
+     "why": "받는 임자 없이 앞 절과 뒤 절이 맞물리지 않는다",
+     "direction": "F3 사실은 그대로 두고 \"… 널리 퍼진, 붉은악마의 공식 응원가\"처럼 앞 절이 응원가를 꾸미게 잇기",
+     "uses": [
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "처음에는 밴드 곡이 아니라 윤도현 개인이 참여한 한 기업의 광고 노래(CM송)였고, 뒤에 밴드의 곡으로 굳어졌다",
+     "scope": {
+      "who": "윤도현(YB)이 부른 판",
+      "limit": "윤도현 판의 내력"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "2002년 광장의 시민들이 \"대~한민국\" 구호와 밤새 이어진 거리 응원 속에서 함께 부른, 경기장 밖 사람들을 하나로 묶은 노래다",
+     "scope": {
+      "who": "2002 거리 응원 시민",
+      "limit": "2002 한일 월드컵"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "core",
+     "text": "윤도현 밴드 판이 월드컵 거리 응원 열풍과 맞물려 대표팀의 대표 응원가가 됐고 붉은악마 공식 응원가로 채택됐다",
+     "scope": {
+      "who": "윤도현 밴드 판",
+      "limit": "국문 위키의 설명 — \"공식\"은 한 문서뿐"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=YB_(%EB%B0%B4%EB%93%9C)&action=raw",
+     "quote": "밴드가 아닌 윤도현 개인이 참여한 한 기업의 CM송이었는데 이후 밴드의 곡으로 완전히 굳어졌다"
+    },
+    {
+     "id": "S2",
+     "url": "https://v.daum.net/v/Z2El3ryOEw",
+     "quote": "“대~한민국” 구호, 붉은악마의 함성, 밤새 이어진 거리 응원을 타고"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%98%A4_%ED%95%84%EC%8A%B9_%EC%BD%94%EB%A6%AC%EC%95%84&action=raw",
+     "quote": "[[붉은악마]] 공식응원가로 채택된 [[YB (밴드)|윤도현 밴드]] 버전"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "필승",
+     "코리아",
+     "Korea"
+    ],
+    "paraphrase": [
+     "반드시 이기",
+     "꼭 이기",
+     "승리하자"
+    ],
+    "claims": [
+     "윤도현 밴드가 작곡했다",
+     "후렴 가사를 그대로 인용"
+    ]
+   },
+   "short": [
+    "hint: 제목 낱말 없이 이 곡만 가리키는 강한 단서(가사 · 박자)는 연 문서에서 못 찾음 — F1 · F2 가 원문보다 조금 낫거나 비슷한 수준"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 2909,
+   "hash": "91adc2101e24e2f6",
+   "grade": 3,
+   "path": "스포츠·게임 > e스포츠·비디오게임 > e스포츠 대회·리그",
+   "original": {
+    "question": "삼성전자가 후원했으며 여러 나라 대표 선수들이 겨뤄 '게임 올림픽'이라 불린 국제 게임 대회를 영문 약어로 무엇이라 할까요?",
+    "answer": "WCG",
+    "also": [
+     "월드 사이버 게임즈",
+     "World Cyber Games"
+    ],
+    "hint": "한국에서 시작한 대회입니다.",
+    "explain": "2001년 서울에서 대회가 열렸습니다."
+   },
+   "answerScope": {
+    "kind": "국제 게임 대회의 영문 약어",
+    "mustDistinguish": [
+     "ESWC · CPL — 다른 국제 게임 대회",
+     "올림픽 e스포츠 게임 — IOC 가 여는 별개의 대회"
+    ],
+    "finalAnswers": [
+     "WCG",
+     "월드 사이버 게임즈",
+     "World Cyber Games",
+     "더블유씨지",
+     "월드 사이버 게임"
+    ]
+   },
+   "purpose": "이 답을 알면 한국 e스포츠 초창기의 국가대항 대회를 이야기할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "삼성전자 후원 · 국가대표가 겨뤄 \"게임 올림픽\"이라 불린 국제 대회"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "2001년 서울 개최"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "",
+     "why": "삼성 후원을 말한 질문에 한국에서 시작했다는 것만 더해 국내 대회 전반에 맞는다",
+     "direction": "F2 의 대회 슬로건과 F1 의 개막식 · 선수촌 장면으로",
+     "uses": [
+      "F2",
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "올림픽 방식을 본떠 개막식을 열고 선수촌을 두며 종목별로 금 · 은 · 동메달을 겨뤘다",
+     "scope": {
+      "who": "이 대회",
+      "limit": "대회 운영 방식"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "대회의 구호는 \"게임 그 이상, 스포츠를 넘어\"였다",
+     "scope": {
+      "who": "이 대회",
+      "limit": "대회 슬로건"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9B%94%EB%93%9C_%EC%82%AC%EC%9D%B4%EB%B2%84_%EA%B2%8C%EC%9E%84%EC%A6%88&action=raw",
+     "quote": "개막식과 선수촌, 각 종목별로 금, 은, 동메달을 위해 경쟁을 펼치는 대회"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9B%94%EB%93%9C_%EC%82%AC%EC%9D%B4%EB%B2%84_%EA%B2%8C%EC%9E%84%EC%A6%88&action=raw",
+     "quote": "슬로건은 \"게임 그 이상, 스포츠를 넘어\"(Beyond the Game, More than Sport)이다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "WCG",
+     "월드",
+     "사이버",
+     "World",
+     "Cyber"
+    ],
+    "paraphrase": [
+     "세계 컴퓨터"
+    ],
+    "claims": [
+     "세계 최초의 게임 대회"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 2896,
+   "hash": "1dbe7dec8e11af6f",
+   "grade": 3,
+   "path": "스포츠·게임 > e스포츠·비디오게임 > PC·온라인 게임",
+   "original": {
+    "question": "1996년 넥슨이 출시했으며 세계 최장수 상용화 그래픽 MMORPG로 기네스북에 오른 게임은 무엇일까요?",
+    "answer": "바람의 나라",
+    "also": [],
+    "hint": "넥슨이 처음 만든 게임이며 1998년 미국에서도 상용화됐습니다.",
+    "explain": "'리니지'는 이 게임의 서버 소프트웨어에서 갈라져 나왔으며, 개발자 송재경은 원래 개발진 중 한 명입니다."
+   },
+   "answerScope": {
+    "kind": "온라인 게임 제목",
+    "mustDistinguish": [
+     "리니지 — 같은 개발자가 이어 만든 다른 게임",
+     "바람의나라: 연 — 뒤에 나온 모바일 후속작"
+    ],
+    "finalAnswers": [
+     "바람의 나라",
+     "The Kingdom of the Winds"
+    ]
+   },
+   "purpose": "이 답을 알면 한국 온라인 게임의 출발점을 이야기할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "1996년 넥슨 출시 · 최장수 상용화 그래픽 MMORPG 로 기네스 등재"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "리니지가 이 게임의 서버 소프트웨어에서 갈라짐 · 송재경이 원래 개발진"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "회사 연혁과 미국 상용화 연도는 답을 모르는 사람에게 이어지지 않는다",
+     "direction": "F1 의 \"김진 만화 원작 · 고구려 · 호동왕자\" 길로(원작 제목은 말하지 않는다)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "김진의 만화를 원작으로 삼았고, 고구려 대무신왕의 정벌과 호동왕자 · 낙랑공주의 사랑 이야기가 배경이다",
+     "scope": {
+      "who": "이 게임의 원작 만화",
+      "limit": "원작 만화의 내용"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%94%EB%9E%8C%EC%9D%98%EB%82%98%EB%9D%BC_(%EC%98%A8%EB%9D%BC%EC%9D%B8_%EA%B2%8C%EC%9E%84)&action=raw",
+     "quote": "아들 [[호동]] 왕자와 [[낙랑공주|낙랑 공주]]의 사랑 이야기가 중첩되는"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "바람의",
+     "나라",
+     "Winds",
+     "Kingdom"
+    ],
+    "paraphrase": [
+     "바람",
+     "풍국"
+    ],
+    "claims": [
+     "원작 만화의 제목을 그대로 말하기",
+     "넥슨의 첫 게임(연 문서에서 확인 약함)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6471,
+   "hash": "d878d555baa727f9",
+   "grade": 2,
+   "path": "인문·사회 > 서양사 > 20세기 서양",
+   "original": {
+    "question": "멕시코에서 카스트로를 만나 쿠바 혁명에 함께한 아르헨티나 출신 혁명가는 누구일까요?",
+    "answer": "체 게바라",
+    "also": [
+     "에르네스토 게바라",
+     "에르네스토 체 게바라"
+    ],
+    "hint": "알베르토 코르다가 찍은 '게릴레로 에로이코'라는 사진의 주인공입니다.",
+    "explain": "그의 별명 '푸세르'는 거친 럭비 플레이 때문에 얻은 '격노한 자'라는 별명과 어머니의 성을 합쳐 만든 말입니다."
+   },
+   "answerScope": {
+    "kind": "혁명가 이름",
+    "mustDistinguish": [
+     "피델 카스트로 — 쿠바의 지도자",
+     "라울 카스트로 — 피델의 동생"
+    ],
+    "finalAnswers": [
+     "체 게바라",
+     "에르네스토 게바라",
+     "에르네스토 체 게바라",
+     "게바라"
+    ]
+   },
+   "purpose": "이 답을 알면 저항의 상징으로 쓰이는 얼굴 사진의 주인공이 누구이며 무엇을 했는지 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "멕시코에서 카스트로를 만나 쿠바 혁명에 함께한 아르헨티나 출신"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "코르다의 사진 \"게릴레로 에로이코\"의 주인공"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "",
+     "why": "해설 전체가 별명 유래뿐이라 인물보다 곁가지가 크다",
+     "direction": "F1(의사를 꿈꾸던 청년이 본 가난) → F2 · F3(장관 자리를 두고 다시 떠나 최후)로 한 줄기. 30초 안에",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "의대생 시절 남아메리카를 여행하며 본 가난 · 굶주림 · 질병에 큰 충격을 받았다",
+     "scope": {
+      "who": "이 사람",
+      "limit": "의대생 시절 여행"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "혁명 뒤 쿠바 산업부 장관(1961~1965년)을 지냈다",
+     "scope": {
+      "who": "이 사람",
+      "limit": "1961년 2월~1965년"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "significance",
+     "text": "1965년 쿠바를 떠나 콩고와 볼리비아에서 혁명을 시도했고, 1967년 볼리비아에서 붙잡혀 처형됐다",
+     "scope": {
+      "who": "이 사람",
+      "limit": "1965~1967년"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Che_Guevara&action=raw",
+     "quote": "As a medical student, Guevara travelled throughout South America and was appalled by the poverty, hunger, and disease he witnessed."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Che_Guevara&action=raw",
+     "quote": "[[Council of Ministers (Cuba)|Minister of Industries of Cuba]]"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Che_Guevara&action=raw",
+     "quote": "where he was captured by CIA-assisted Bolivian forces and [[Summary execution|summarily executed]]"
+    }
+   ],
+   "forbidden": {
+    "words": [],
+    "paraphrase": [],
+    "claims": [
+     "쿠바에서의 처형 규모 숫자",
+     "장관직을 버리고 떠난 까닭 단정"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 299,
+   "hash": "c007f285a0c8f7ee",
+   "grade": 1,
+   "path": "인문·사회 > 서양사 > 20세기 서양",
+   "original": {
+    "question": "1961년 동독이 도시 한가운데 세웠으며, 1989년 11월 국경 개방으로 무너진 분단의 상징은 무엇일까요?",
+    "answer": "베를린 장벽",
+    "also": [],
+    "hint": "넘어가려는 사람들에게 국경수비대가 총을 쏘기도 했던 경계 시설입니다.",
+    "explain": "1989년 11월 9일 샤보프스키가 여행 규정이 즉시 발효된다고 발표하자 사람들이 장벽을 넘고 그 위에 올라섰습니다. 본격적인 철거는 1990년에 시작됐습니다."
+   },
+   "answerScope": {
+    "kind": "냉전 시기 분단 구조물의 이름",
+    "mustDistinguish": [
+     "철의 장막 — 유럽을 가른 경계를 가리키는 비유",
+     "휴전선 · DMZ — 한반도의 분단선"
+    ],
+    "finalAnswers": [
+     "베를린 장벽",
+     "반파시스트 보호장벽",
+     "반파시스트 방벽"
+    ]
+   },
+   "purpose": "이 답을 알면 독일 통일 직전의 장면과 냉전의 상징을 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "1961년 동독이 도시 한가운데 세우고 1989년 11월 국경 개방으로 무너진 분단의 상징"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "샤보프스키의 즉시 발효 발표 · 1990년 철거"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "",
+     "why": "동독이 세운 분단의 벽이라 이미 말한 것을 풀어 말했고 다른 분단선에도 맞는다",
+     "direction": "F1 의 \"청계천에도 진짜 조각이 있다\"와 F2 의 \"서쪽 면만 그림이 가득\" 눈에 보이는 모습으로",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "서울 청계천에도 이 구조물의 실제 조각 세 개가 전시돼 있다",
+     "scope": {
+      "who": "서울에 온 조각",
+      "limit": "청계천의 세 조각"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "서쪽을 향한 면은 낙서 그림으로 뒤덮였다",
+     "scope": {
+      "who": "서쪽 면",
+      "limit": "1986년 무렵 사진"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=List_of_Berlin_Wall_segments&action=raw",
+     "quote": "three sections of the wall are displayed along the recently restored [[Cheonggyecheon]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Berlin_Wall&action=raw",
+     "quote": "From the West Berlin side, [[Berlin Wall graffiti art]] in 1986."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "베를린",
+     "장벽",
+     "방벽",
+     "Berlin"
+    ],
+    "paraphrase": [
+     "담장",
+     "콘크리트 벽"
+    ],
+    "claims": [
+     "양쪽 면에 낙서가 가득했다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 10166,
+   "hash": "9eec50872b8f1d31",
+   "grade": 3,
+   "path": "인문·사회 > 사회 제도 > 사회학 개념",
+   "original": {
+    "question": "사회학에서 집과 일터를 빼고 사람들이 만나 어울리는 공간을 통틀어 무엇이라고 할까요?",
+    "answer": "제3의 장소",
+    "also": [
+     "제3 장소",
+     "서드 플레이스"
+    ],
+    "hint": "카페뿐 아니라 도서관이나 체육관도 예가 됩니다.",
+    "explain": "제3의 장소에서는 대화가 중심 활동입니다."
+   },
+   "answerScope": {
+    "kind": "사회학 개념 이름",
+    "mustDistinguish": [
+     "제1의 장소 — 집",
+     "제2의 장소 — 일터",
+     "공론장 — 여론이 만들어지는 영역"
+    ],
+    "finalAnswers": [
+     "제3의 장소",
+     "제3 장소",
+     "서드 플레이스"
+    ]
+   },
+   "purpose": "이 답을 알면 카페 · 동네 사랑방 같은 곳이 왜 중요한지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "집과 일터를 빼고 사람들이 만나 어울리는 공간"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "대화가 중심 활동"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "",
+     "why": "질문이 말한 어울리는 공간의 보기를 늘어놓을 뿐 이름으로 가는 고리가 없다",
+     "direction": "F3 의 \"올든버그가 만든 말\"에 F1 · F2 의 단골 · 약속 없는 만남 · 지위를 내려놓는 모습",
+     "uses": [
+      "F3",
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이런 곳에는 늘 찾아오는 단골이 있다",
+     "scope": {
+      "who": "이 개념이 가리키는 곳",
+      "limit": "올든버그가 든 특징"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "지위 · 계층 · 인종의 차이를 넘어 사람을 평평하게 만드는 곳이며, 만남이 미리 약속되지 않는다",
+     "scope": {
+      "who": "이 개념이 가리키는 곳",
+      "limit": "올든버그의 책이 말하는 특징"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "이 말을 만든 사람은 미국 사회학자 레이 올든버그다",
+     "scope": {
+      "who": "용어",
+      "limit": "1989년 책"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Third_place&action=raw",
+     "quote": "There are regulars."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=The_Great_Good_Place_(book)&action=raw",
+     "quote": "gatherings are unplanned, serve as equalizers, transcending distinctions of status, class, and race."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Ray_Oldenburg&action=raw",
+     "quote": "He coined the term \"[[third place]]\"."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "제3",
+     "제삼",
+     "서드",
+     "third"
+    ],
+    "paraphrase": [
+     "세 번째",
+     "셋째",
+     "집 다음"
+    ],
+    "claims": [
+     "스타벅스가 이 개념을 만들었다"
+    ]
+   },
+   "short": [
+    "이름이 순서 말이라 답을 주지 않고 이름 쪽으로 가는 직접 단서는 못 찾음"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 4398,
+   "hash": "b6ef453e9dae12d3",
+   "grade": 2,
+   "path": "스포츠·게임 > e스포츠·비디오게임 > 게임 용어",
+   "original": {
+    "question": "게임이나 영화에 제작자가 몰래 숨겨 둔 요소로, 발견하는 재미를 주는 장치를 무엇이라고 할까요?",
+    "answer": "이스터 에그",
+    "also": [],
+    "hint": "영화 『레디 플레이어 원』의 절정에도 등장하는 숨은 장치입니다.",
+    "explain": "아타리가 개발자 이름을 싣지 않자 워런 로비넷은 게임 《어드벤처》의 숨은 방에 자기 이름을 남겼습니다. 이 방을 찾은 열다섯 살 애덤 클레이턴이 회사에 편지를 보냈죠. 아타리는 게임의 코드를 바꾸는 데 약 1만 달러가 드는 점을 고려해 방을 그대로 두고, 이런 숨은 요소를 ‘이스터 에그’라고 불렀습니다."
+   },
+   "answerScope": {
+    "kind": "게임 · 영화 속 숨은 요소를 부르는 말",
+    "mustDistinguish": [
+     "치트키 — 입력하면 유리해지는 명령",
+     "버그 — 의도하지 않은 오류"
+    ],
+    "finalAnswers": [
+     "이스터 에그"
+    ]
+   },
+   "purpose": "이 답을 알면 게임 · 영화 속 숨은 장난을 부르는 말의 유래를 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "제작자가 몰래 숨겨 발견의 재미를 주는 장치"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "『레디 플레이어 원』의 절정에도 나오는 숨은 장치"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "E6",
+     "text": "",
+     "why": "세 문장 170자로 폰 화면에서 네 줄을 넘는다",
+     "direction": "F1 → F2 → F3 한 줄기로 줄이고 코드 변경 비용(1만 달러)은 뺀다",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "아타리 경영진이 개발자 이름을 공개하지 않자, 워런 로비넷은 게임 《어드벤처》에 자기 이름이 적힌 비밀 방을 만들었다",
+     "scope": {
+      "who": "워런 로비넷",
+      "limit": "1980년 아타리 2600 게임"
+     },
+     "certainty": "fact",
+     "causal": "회사가 개발자 이름을 밝히지 않아 비밀 방을 만들었다",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "게임이 나온 뒤 열다섯 살 애덤 클레이턴이 이 방을 찾아 회사에 편지를 보냈다",
+     "scope": {
+      "who": "애덤 클레이턴",
+      "limit": "출시 뒤"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "아타리는 코드를 고치지 않기로 하고 이런 숨은 요소를 \"이스터 에그\"라 불렀다",
+     "scope": {
+      "who": "아타리",
+      "limit": "로비넷의 방 이후"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Adventure_(1980_video_game)&action=raw",
+     "quote": "denied giving public credit for programmers, Robinett programmed a secret room within the game that contained his name"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Adventure_(1980_video_game)&action=raw",
+     "quote": "Adam Clayton, a fifteen-year-old from [[Salt Lake City]], discovered it and sent a letter"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Adventure_(1980_video_game)&action=raw",
+     "quote": "Atari eventually decided to leave the code unchanged and dubbed such hidden features \"Easter eggs\""
+    }
+   ],
+   "forbidden": {
+    "words": [],
+    "paraphrase": [],
+    "claims": [
+     "코드 변경에 약 1만 달러(다른 문서에 없음)",
+     "세계 최초의 숨은 요소"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 8840,
+   "hash": "846886abb1fe46ee",
+   "grade": 3,
+   "path": "스포츠·게임 > e스포츠·비디오게임 > e스포츠 대회·리그",
+   "original": {
+    "question": "저스틴닷티비에서 게임 방송을 따로 떼어 만든 인터넷 생방송 서비스는 무엇일까요?",
+    "answer": "트위치",
+    "also": [
+     "Twitch",
+     "트위치TV",
+     "Twitch.tv"
+    ],
+    "hint": "아마존이 현금 9억 7천만 달러를 내고 인수했습니다.",
+    "explain": "2011년에 게임 방송을 별도 서비스로 꾸릴 때, 게임을 하는 방식에 쓰이던 한 용어에서 새 이름을 가져왔습니다. 서비스가 다루는 분야의 말이 그대로 간판의 영감이 됐습니다."
+   },
+   "answerScope": {
+    "kind": "인터넷 생방송 서비스 이름",
+    "mustDistinguish": [
+     "저스틴닷티비 — 갈라져 나오기 전의 서비스",
+     "유튜브 게이밍 — 다른 회사의 서비스"
+    ],
+    "finalAnswers": [
+     "트위치",
+     "Twitch",
+     "트위치TV",
+     "Twitch.tv"
+    ]
+   },
+   "purpose": "이 답을 알면 게임 방송 플랫폼의 이름이 어디서 왔는지 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "저스틴닷티비에서 게임 방송을 떼어 만든 생방송 서비스"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "아마존이 현금 9억 7천만 달러에 인수"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "E2",
+     "text": "",
+     "why": "어느 용어인지 끝내 말하지 않아 질문의 되풀이만 남는다",
+     "direction": "F1 에서 용어를 밝히고 F2 로 뜻을 풀기",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "서비스가 다루는 분야의 말이 그대로 간판의 영감이 됐습니다.",
+     "why": "\"간판의 영감\"은 번역 투",
+     "direction": "그 문장은 버리고 F2 의 뜻풀이로 끝맺기",
+     "uses": [
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "2011년 6월 게임 방송을 따로 떼면서 게임 용어 \"twitch gameplay\"에서 이름을 가져왔다",
+     "scope": {
+      "who": "이 서비스",
+      "limit": "2011년 분리"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "그 용어는 플레이어의 반응 속도를 시험하는 방식의 게임 플레이를 뜻하며, \"twitch\"는 화면의 일에 순간적으로 움찔 반응하는 동작을 가리킨다",
+     "scope": {
+      "who": "게임 용어",
+      "limit": "게임 플레이 방식 용어"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Twitch_(service)&action=raw",
+     "quote": "decided to spin off the gaming content as TwitchTV, inspired by the term ''[[twitch gameplay]]''"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Twitch_gameplay&action=raw",
+     "quote": "tests a player's [[response time (biology)|response time]]"
+    }
+   ],
+   "forbidden": {
+    "words": [],
+    "paraphrase": [],
+    "claims": [
+     "아마존이 이름을 바꿨다"
+    ]
+   },
+   "short": []
+  }
+ ]
+}

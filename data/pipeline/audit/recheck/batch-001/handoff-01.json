@@ -1,0 +1,2577 @@
+{
+ "done": true,
+ "rev": "r4",
+ "batch": "handoff-01",
+ "cards": [
+  {
+   "rev": "r4",
+   "id": 4564,
+   "hash": "b94af22877abb038",
+   "grade": 3,
+   "path": "기술·의학 > 의학·건강 상식 > 질병",
+   "original": {
+    "question": "오염된 물이나 음식으로 옮고 39도 이상의 높은 열이 나는 감염병입니다. 살모넬라균의 한 종류가 일으키는 이 병은 무엇일까요?",
+    "answer": "장티푸스",
+    "also": [
+     "장질부사"
+    ],
+    "hint": "증상 없이 균을 지닌 요리사 메리 맬런이 뉴욕에서 수십 명에게 옮긴 병입니다.",
+    "explain": "장티푸스는 겉으로 건강해 보이는 사람을 통해서도 퍼질 수 있습니다. 메리 맬런은 증상이 없었지만 미국에서 가장 먼저 확인된 무증상 보균자였습니다. 1907년 격리됐다가 풀려난 뒤 다시 감염을 일으키자 1915년 노스브라더섬에 재격리됐고, 그곳에서 생을 마쳤습니다."
+   },
+   "answerScope": {
+    "kind": "감염병 이름",
+    "mustDistinguish": [
+     "파라티푸스 — 원인균(타이피균)과 따로 쓰는 백신의 유무로 가른다",
+     "발진티푸스 — 물·음식이 아니라 다른 길로 옮는다"
+    ],
+    "finalAnswers": [
+     "장티푸스",
+     "장질부사"
+    ]
+   },
+   "purpose": "여행 전 예방접종이나 음식·물 위생 안내를 볼 때 어떤 병을 막는 것인지 이해할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "무증상 상태의 요리사 메리 맬런이 뉴욕에서 여러 사람에게 옮긴 이야기"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "건강해 보이는 사람을 통한 전파, 메리 맬런의 격리와 재격리의 생애"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "범위",
+     "text": "살모넬라균의 한 종류가 일으키는",
+     "why": "파라티푸스도 살모넬라균의 한 종류가 일으켜 답이 둘이 된다",
+     "direction": "원인균을 살모넬라 타이피(Typhi)균으로 좁혀 적고, 물·음식으로 옮는 길과 39도 이상의 고열은 남긴다. 더 가를 말이 필요하면 이 병만 겨냥한 예방 백신이 있다는 점을 쓴다",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "오염된 물이나 음식으로 옮고 39도 이상의 높은 열이 대표 증상이다",
+     "scope": {
+      "who": "이 병의 환자",
+      "limit": "대표 증상 · 모든 환자의 체온은 아님"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "core",
+     "text": "살모넬라 엔테리카 가운데 타이피(Typhi) 혈청형 세균이 일으킨다",
+     "scope": {
+      "who": "이 병",
+      "limit": "원인균 · 사람 몸에서만 감염·번식하는 것으로 여겨짐"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "이 병을 막는 백신은 두 종류가 허가되어 있고, 증상이 비슷한 다른 장열에는 따로 쓰는 백신이 없다",
+     "scope": {
+      "who": "백신",
+      "limit": "영문 위키 기준 · 국내 접종 지침은 확인하지 않음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9E%A5%ED%8B%B0%ED%91%B8%EC%8A%A4&action=raw",
+     "quote": "장티푸스를 상징하는 주요 증상은 39도 이상의 고열이다"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Typhoid_fever&action=raw",
+     "quote": "[[serotype]] Typhi bacteria, also called '''''Salmonella'' Typhi'''."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Paratyphoid_fever&action=raw",
+     "quote": "While no [[vaccine]] is available specifically for paratyphoid, the [[typhoid vaccine]] may provide some benefit."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "티푸스",
+     "장질"
+    ],
+    "paraphrase": [
+     "창자 전염병"
+    ],
+    "claims": [
+     "파라티푸스보다 증상이 무겁다(영문 문서는 비슷한 중증도라고 함)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6273,
+   "hash": "83be464bd50f56ee",
+   "grade": 1,
+   "path": "기술·의학 > 발명·발견 > 물리·화학 분야 발견",
+   "original": {
+    "question": "물에 이산화탄소를 녹여 톡 쏘게 만든 음료로 프리스틀리가 양조장에서 만드는 법을 찾은 것은 무엇일까요?",
+    "answer": "탄산수",
+    "also": [
+     "소다수"
+    ],
+    "hint": "가스통을 끼운 기계로 집에서 만들기도 합니다.",
+    "explain": "프리스틀리는 괴혈병에 효과가 있을지도 모른다고 잘못 짐작했습니다. 쿡 선장의 항해 승무원들에게 만드는 법을 전하기도 했습니다."
+   },
+   "answerScope": {
+    "kind": "음료 이름",
+    "mustDistinguish": [
+     "토닉워터 — 쓴맛 나는 첨가물이 든 음료",
+     "사이다 — 단맛·향을 더한 음료"
+    ],
+    "finalAnswers": [
+     "탄산수",
+     "소다수",
+     "스파클링 워터"
+    ]
+   },
+   "purpose": "탄산음료가 어떻게 만들어지기 시작했는지 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "이산화탄소를 녹여 톡 쏘게 만든 음료, 프리스틀리가 양조장에서 만드는 법을 찾은 것"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "가스통 끼운 기계로 집에서 만드는 모습"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "프리스틀리는 괴혈병에 효과가 있을지도 모른다고 잘못 짐작했습니다.",
+     "why": "무엇이 효과 있다는 것인지 주어가 없고 뒤 문장의 만드는 법도 대상이 없다",
+     "direction": "프리스틀리가 이 음료가 괴혈병을 고칠지 모른다고 잘못 짐작해 쿡 선장의 항해 승무원들에게 만드는 법을 알려 줬다는 순서로, 첫 문장에 대상(이 음료)을 세운다",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "프리스틀리는 쿡 선장의 항해 승무원들에게 탄산수 만드는 법을 알려 주었고, 괴혈병 치료에 쓸 수 있을지 모른다고 잘못 짐작했다",
+     "scope": {
+      "who": "프리스틀리",
+      "limit": "그의 추측 · 실제 치료 효과는 없음"
+     },
+     "certainty": "fact",
+     "causal": "괴혈병 치료가 될지 모른다고 짐작해 방법을 전했다는 흐름",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "이산화탄소는 이웃 양조장에서 꾸준히 얻을 수 있었다",
+     "scope": {
+      "who": "프리스틀리의 리즈 시절 실험",
+      "limit": "리즈에서 지낼 때"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Joseph_Priestley&action=raw",
+     "quote": "he provided the crew with a method for making [[carbonated water]], which he erroneously speculated might be a cure for [[scurvy]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Joseph_Priestley&action=raw",
+     "quote": "aided by a steady supply of carbon dioxide from a neighbouring brewery"
+    }
+   ],
+   "forbidden": {
+    "words": [],
+    "paraphrase": [],
+    "claims": [
+     "괴혈병에 실제로 효과가 있었다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 5995,
+   "hash": "9833e8f040fef80e",
+   "grade": 1,
+   "path": "기술·의학 > 의학·건강 상식 > 증상·진단",
+   "original": {
+    "question": "의사가 가슴에 대고 심장과 폐의 소리를 듣는, 귀에 꽂는 관이 달린 도구는 무엇일까요?",
+    "answer": "청진기",
+    "also": [],
+    "hint": "초기에는 양쪽 귀에 꽂는 관 대신 한쪽 귀를 대고 듣는 도구였습니다.",
+    "explain": "프랑스 의사 르네 라에네크는 한 환자의 가슴에 직접 귀를 대기가 곤란해 종이를 둘둘 말아 그 관을 통해 심장 소리를 들었습니다. 심장이 뛰는 소리가 오히려 더 또렷하게 들려, 종이 관을 본뜬 나무 관을 만들어 초기 청진기로 썼습니다."
+   },
+   "answerScope": {
+    "kind": "의료 도구 이름",
+    "mustDistinguish": [
+     "보청기 — 듣는 사람의 귀를 돕는 기기",
+     "혈압계 — 압력을 재는 기기로, 소리를 듣는 도구와 함께 쓴다"
+    ],
+    "finalAnswers": [
+     "청진기"
+    ]
+   },
+   "purpose": "진료실에서 의사가 무엇을 듣는지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "가슴에 대고 심장·폐 소리를 듣는 귀에 꽂는 관 달린 도구"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "라에네크가 종이를 말아 만든 첫 형태의 이야기"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "초기에는 ... 한쪽 귀를 대고 듣는 도구였습니다.",
+     "why": "옛 모양의 역사라 새 장면이 없다",
+     "direction": "의사가 목에 걸고 다녀 의료인의 상징처럼 그려지는 모습과, 팔에 압박대를 감고 손으로 혈압을 잴 때 팔 안쪽에 대는 장면을 쓴다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "의료인은 이 도구를 목에 건 모습으로 자주 그려지며, 의료 직종의 상징이다",
+     "scope": {
+      "who": "의료인",
+      "limit": "흔한 묘사 · 모든 의료인이 그런 것은 아님"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "손으로 재는 혈압 측정에서는 이 도구로 팔의 동맥 소리를 들으며 압박대의 공기를 뺀다",
+     "scope": {
+      "who": "수동 혈압 측정",
+      "limit": "자동 혈압계에는 해당 없음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Stethoscope&action=raw",
+     "quote": "Stethoscopes are a symbol of healthcare professionals."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Sphygmomanometer&action=raw",
+     "quote": "With a manual instrument, listening with a [[stethoscope]] to the [[brachial artery]], the examiner slowly releases the pressure in the cuff"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "청진"
+    ],
+    "paraphrase": [
+     "몸속 소리를 듣는 기구"
+    ],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 3035,
+   "hash": "98c00b37330aaf57",
+   "grade": 3,
+   "path": "기술·의학 > 재료·건설 기술 > 건설 공법",
+   "original": {
+    "question": "건물을 공장에서 60~90% 완성한 뒤 현장으로 옮겨, 단위를 나란히 놓거나 쌓아 조립하는 방식은 무엇일까요?",
+    "answer": "모듈러 건축",
+    "also": [
+     "모듈러",
+     "모듈러 공법",
+     "모듈 건축"
+    ],
+    "hint": "학교나 건설 캠프, 민간·군용 주택 등 임시 시설과 영구 시설 모두에 쓰입니다.",
+    "explain": "각 단위를 만드는 데는 빠르면 열흘, 보통 한두 달에서 석 달이 걸립니다."
+   },
+   "answerScope": {
+    "kind": "건설 방식 이름",
+    "mustDistinguish": [
+     "프리패브(조립식) 공법 — 벽·바닥 같은 판이나 부재를 따로 만드는 것까지 넓게 말한다"
+    ],
+    "finalAnswers": [
+     "모듈러 건축",
+     "모듈러",
+     "모듈러 공법",
+     "모듈 건축"
+    ]
+   },
+   "purpose": "공장에서 만든 방을 쌓아 짓는 건물 소식을 들을 때 무슨 방식인지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "공장에서 60~90% 완성해 현장에서 단위를 나란히 놓거나 쌓아 조립"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "단위 하나를 만드는 데 걸리는 기간"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "학교나 건설 캠프, 민간·군용 주택 ...",
+     "why": "쓰임 목록은 조립식 전반에 맞는다",
+     "direction": "벽판이 아니라 방처럼 입체인 덩어리를 배관·전기·실내 마감까지 넣은 채 공장에서 내보내는 모습을, 장난감 블록 칸을 쌓는 장면에 견준다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "공장에서 만든 덩어리에는 배관·전기 설비와 붙박이 기구, 실내 마감까지 넣어 보낼 수 있다",
+     "scope": {
+      "who": "영구 건물용 방식(PMC)",
+      "limit": "넣을 수 있다는 것 · 모든 현장이 그런 것은 아님"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "판이 아닌 입체(3D) 단위를 공장에서 만들어 현장에 옮겨 조립한다",
+     "scope": {
+      "who": "이 방식 가운데 입체형",
+      "limit": "평면 판을 쓰는 형태도 같은 이름으로 불릴 수 있음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://www.modular.org/what-is-modular-construction/",
+     "quote": "can be delivered with MEP, fixtures and interior finishes"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Modular_construction&action=raw",
+     "quote": "prefabrication of 2D panels or 3D volumetric structures in off-site factories"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "모듈",
+     "module"
+    ],
+    "paraphrase": [
+     "규격 단위 조립 공법"
+    ],
+    "claims": [
+     "모든 조립식 건축이 이 방식이다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 7340,
+   "hash": "e5b3f1f68546812b",
+   "grade": 1,
+   "path": "기술·의학 > 의학·건강 상식 > 영양·비타민",
+   "original": {
+    "question": "혈관 벽에 쌓여 동맥경화를 부를 수 있는 물질입니다. 피검사에서 LDL은 ‘나쁜’, HDL은 ‘좋은’ 것으로 나눠 말하는 이것은 무엇일까요?",
+    "answer": "콜레스테롤",
+    "also": [],
+    "hint": "동물 세포막을 이루는 데 꼭 필요한 성분이기도 합니다.",
+    "explain": "1769년 담석에서 고체 상태로 처음 확인했습니다. 이름은 ‘쓸개즙’과 ‘단단한’을 뜻하는 고대 그리스어를 합친 데서 왔습니다."
+   },
+   "answerScope": {
+    "kind": "몸속 지방 성분 물질 이름",
+    "mustDistinguish": [
+     "중성지방 — 피검사에 함께 나오지만 LDL·HDL로 나누어 부르는 것은 아니다",
+     "인지질 — 세포막 성분이지만 ‘나쁜·좋은’으로 말하지 않는다"
+    ],
+    "finalAnswers": [
+     "콜레스테롤",
+     "콜레스테린"
+    ]
+   },
+   "purpose": "건강검진 결과에서 LDL·HDL 수치를 보고 무엇을 관리해야 하는지 이해할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "혈관 벽에 쌓여 동맥경화를 부를 수 있고 LDL은 나쁜, HDL은 좋은 것으로 나눠 말하는 물질"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "동물 세포막을 이루는 데 꼭 필요한 성분",
+     "why": "인지질·단백질에도 맞는다",
+     "direction": "달걀노른자·고기·치즈 같은 동물성 음식에 들어 있어 식단 이야기에 자주 오르고, 밀랍처럼 미끈한 지방 비슷한 물질이라는 감각을 쓴다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "1769년 담석에서 고체 상태로 처음 확인했습니다.",
+     "why": "누가 확인했는지 주어가 없다. 연도는 문서마다 다르다",
+     "direction": "18세기에 담석에서 고체로 처음 확인됐다고 연도 숫자를 빼고 쓰고, 이름이 쓸개즙과 단단하다는 뜻의 그리스어에서 왔다는 점을 잇는다",
+     "uses": [
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "밀랍 같고 지방과 비슷한 물질이며 몸의 모든 세포에 있다",
+     "scope": {
+      "who": "이 물질",
+      "limit": "일반 설명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "달걀노른자, 고기, 치즈 같은 동물성 음식에 들어 있다",
+     "scope": {
+      "who": "동물성 식품",
+      "limit": "식물성 식품이 아니라 동물성"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "프랑수아 풀르티에 드 라 살이 18세기에 담석에서 고체 형태로 처음 확인했다",
+     "scope": {
+      "who": "확인한 사람",
+      "limit": "연도는 1758·1769·1784 로 문서마다 다름 — 18세기까지만"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "이름은 고대 그리스어 ‘쓸개즙’(chole)과 ‘단단한’(stereos)에 알코올 접미사를 붙인 것이다",
+     "scope": {
+      "who": "이름",
+      "limit": "어원"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://medlineplus.gov/cholesterol.html",
+     "quote": "is a waxy, fat-like substance that's found in all the cells in your body."
+    },
+    {
+     "id": "S2",
+     "url": "https://medlineplus.gov/cholesterol.html",
+     "quote": "is also found in foods from animal sources, such as egg yolks, meat, and cheese."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Cholesterol&action=raw",
+     "quote": "[[François Poulletier de la Salle]] first identified cholesterol in solid form in [[gallstone]]s in 1769."
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Cholesterol&action=raw",
+     "quote": "from [[Ancient Greek]] χολή (kholḗ , '[[bile]]') and στερεός (''stereos,'' 'solid')"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "콜레스",
+     "cholesterol"
+    ],
+    "paraphrase": [
+     "담즙 고체"
+    ],
+    "claims": [
+     "1769년이 확정된 연도다",
+     "음식 속 양이 혈중 수치를 그대로 정한다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 1794,
+   "hash": "7919ba35806981b2",
+   "grade": 2,
+   "path": "기술·의학 > 의학·건강 상식 > 질병",
+   "original": {
+    "question": "혈전이 관상동맥을 막아 심장 근육의 일부가 괴사하는 병은 무엇일까요?",
+    "answer": "심근경색",
+    "also": [
+     "심근경색증"
+    ],
+    "hint": "막힌 혈관을 풍선으로 넓히고 철망 모양의 스텐트를 넣는 시술을 합니다.",
+    "explain": "심장 근육은 관상동맥이라는 세 가닥의 혈관으로 산소와 영양분을 공급받습니다."
+   },
+   "answerScope": {
+    "kind": "심장 질환 이름",
+    "mustDistinguish": [
+     "협심증 — 괴사가 없고 쉬거나 나이트로글리세린으로 가라앉는 일이 많다",
+     "심부전 — 심장의 펌프 기능이 떨어진 상태"
+    ],
+    "finalAnswers": [
+     "심근경색",
+     "심근경색증"
+    ]
+   },
+   "purpose": "가슴 통증이 오래갈 때 왜 곧바로 응급실에 가야 하는지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "혈전이 관상동맥을 막아 심장 근육 일부가 괴사"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "관상동맥 세 가닥이 산소·영양을 대 주는 구조"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "풍선으로 넓히고 스텐트를 넣는 시술",
+     "why": "협심증에도 똑같이 쓴다",
+     "direction": "쥐어짜는 듯한 가슴 통증이 20분 넘게 이어지고, 쉬거나 혈관을 넓히는 약(나이트로글리세린)을 써도 다 가라앉지 않는 상황을 쓴다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "가슴 통증은 조이거나 누르거나 쥐어짜는 느낌으로 자주 묘사된다",
+     "scope": {
+      "who": "이 병의 급성기",
+      "limit": "흔한 증상 · 통증이 없는 경우도 있음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "통증은 대개 20분보다 오래 가며, 안정이나 나이트로글리세린으로 완전히 풀리지 않을 수 있다",
+     "scope": {
+      "who": "이 병의 통증",
+      "limit": "대개 · ‘않을 수 있다’까지"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Myocardial_infarction&action=raw",
+     "quote": "is often described as a sensation of tightness, pressure, or squeezing."
+    },
+    {
+     "id": "S2",
+     "url": "https://medlineplus.gov/ency/article/000195.htm",
+     "quote": "The pain most often lasts longer than 20 minutes."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "심근",
+     "경색"
+    ],
+    "paraphrase": [
+     "심장마비",
+     "심장 근육이 죽는 병"
+    ],
+    "claims": [
+     "모든 환자에게 가슴 통증이 있다",
+     "심장마비(심정지)와 같은 말이다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9334,
+   "hash": "19ea4e4b190069fa",
+   "grade": 3,
+   "path": "기술·의학 > 의학·건강 상식 > 질병",
+   "original": {
+    "question": "비타민 C가 모자라 몸 곳곳에 출혈이 생길 수 있는 질병은 무엇일까요?",
+    "answer": "괴혈병",
+    "also": [],
+    "hint": "사람은 대부분의 다른 생물과 달리 이 영양소를 몸에서 만들어 내지 못합니다.",
+    "explain": "오래 항해하던 선원들은 원인을 모르는 이 병을 해적만큼 두려워했습니다. 1747년 해군 군의관 제임스 린드는 여러 치료 후보를 비교해 오렌지와 레몬 같은 감귤류를 먹이면 효과가 있음을 보였습니다."
+   },
+   "answerScope": {
+    "kind": "결핍 질환 이름",
+    "mustDistinguish": [
+     "각기병 — 비타민 B1 부족",
+     "구루병 — 비타민 D 부족"
+    ],
+    "finalAnswers": [
+     "괴혈병"
+    ]
+   },
+   "purpose": "과일·채소를 오래 못 먹으면 몸에 어떤 일이 생기는지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "비타민 C 부족으로 몸 곳곳에 출혈"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "오래 항해한 선원들의 두려움과 린드의 감귤류 비교 실험"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "이 영양소를 몸에서 만들어 내지 못합니다.",
+     "why": "영양소 이야기일 뿐 병으로 이어지지 않는다",
+     "direction": "잇몸이 붓고 헐며 이가 흔들리고, 쉽게 멍이 들며 상처가 잘 아물지 않는 겉모습을 쓴다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "잇몸 질환, 이 흔들림, 쉽게 드는 멍, 잘 낫지 않는 상처가 나타난다",
+     "scope": {
+      "who": "이 병의 환자",
+      "limit": "증상 목록 · 전부 한꺼번에 나타나는 것은 아님"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "병이 심해지면 이가 헐거워지고 한번 붙었던 뼈가 다시 벌어질 수 있다",
+     "scope": {
+      "who": "심해진 경우",
+      "limit": "‘수 있다’"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Scurvy&action=raw",
+     "quote": "easy bruising, and [[petechia]]e, [[gum disease]], loosening of teeth, poor wound healing"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Scurvy&action=raw",
+     "quote": "Teeth loosen, bones break more easily, and once-healed breaks may recur."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "괴혈",
+     "scurvy"
+    ],
+    "paraphrase": [
+     "피가 망가지는 병",
+     "선원병"
+    ],
+    "claims": []
+   },
+   "short": [
+    "195번(비타민 C)과 서로 답을 건드리는 짝 — 9334 질문이 ‘비타민 C’를 그대로 말함(잠근 칸)"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 12344,
+   "hash": "354fac23f42fa2a7",
+   "grade": 3,
+   "path": "기술·의학 > 재료·건설 기술 > 금속·합금",
+   "original": {
+    "question": "한번 가할 때는 금속의 모양이 영구히 바뀔 만큼 크지 않은 힘도 되풀이해서 가하면 재료가 끊어질 수 있는 현상은 무엇일까요?",
+    "answer": "금속 피로",
+    "also": [
+     "피로 파괴",
+     "피로",
+     "금속피로 현상"
+    ],
+    "hint": "이 현상을 연구하면서 힘이 가장 셀 때의 크기보다 힘이 오르내리는 폭이 중요하다는 결론이 나왔습니다.",
+    "explain": "금속 피로의 역사에는 상업용 제트 여객기 코메트의 1954년 사고가 있습니다. 기체가 공중에서 부서지는 사고가 잇따르자 제작사들은 고고도 항공기를 다시 설계했고 사각형 창을 타원형으로 바꿨습니다."
+   },
+   "answerScope": {
+    "kind": "재료가 손상되는 현상 이름",
+    "mustDistinguish": [
+     "크리프 — 일정한 힘을 오래 받아 서서히 늘어남",
+     "응력 부식 균열 — 부식 환경이 함께 필요",
+     "충격 파괴 — 한 번의 큰 힘"
+    ],
+    "finalAnswers": [
+     "금속 피로",
+     "피로 파괴",
+     "피로",
+     "금속피로 현상",
+     "피로 파손"
+    ]
+   },
+   "purpose": "멀쩡해 보이던 부품이 갑자기 부러진 사고를 이해할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "영구 변형이 안 될 힘도 되풀이하면 끊어지는 현상"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "힘이 오르내리는 폭이 중요하다는 결론",
+     "why": "연구 결론은 이름으로 이어지지 않고 되풀이는 질문에 있다",
+     "direction": "눈에 안 띄는 금이 구멍이나 날카로운 모서리에서 시작해 조금씩 자라다가, 오래 잘 쓰던 자전거 페달 막대나 열차 바퀴축이 갑자기 뚝 부러지는 장면을 쓴다",
+     "uses": [
+      "F1",
+      "F2",
+      "F5"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "금속 피로의 역사에는 ... 사고가 있습니다.",
+     "why": "번역 투이고, 창 모양만 탓하는 설명은 정확하지 않다",
+     "direction": "1954년 코메트 여객기가 비행 중 부서진 사고를 예로, 객실 기압을 올렸다 내리는 일이 되풀이되며 지붕의 안테나용 창 구멍 쪽에서 무너졌고 그 뒤 창 설계를 바꿨다고 쓴다",
+     "uses": [
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "금은 구멍 같은 힘이 몰리는 곳에서 생겨 반복 하중마다 조금씩 자라고, 임계 크기에 이르면 빠르게 파괴된다",
+     "scope": {
+      "who": "금속 부품",
+      "limit": "문턱보다 큰 하중일 때"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "1842년 프랑스 열차 사고는 기관차 바퀴축이 이 현상으로 부러져 일어났다",
+     "scope": {
+      "who": "철도 차축",
+      "limit": "사례"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "G-ALYP 사고는 객실에 압력을 넣고 빼는 일이 반복되며 지붕의 안테나(ADF)용 창 부분 압력 객실이 무너진 것으로 조사됐다",
+     "scope": {
+      "who": "1954년 코메트 1 한 대(G-ALYP)",
+      "limit": "그 조사 결과 · 다른 사고기 전부의 원인은 아님"
+     },
+     "certainty": "fact",
+     "causal": "문서: 객실의 반복된 가압·감압으로 생긴 현상이 원인",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "1954년 코메트 사고 뒤 제작사들은 고고도 항공기를 다시 설계하고 네모난 구멍(창)을 타원형으로 바꿨다",
+     "scope": {
+      "who": "드 하빌랜드와 다른 제작사",
+      "limit": "설계 변경 · 네모 창 자체가 원인이었다는 뜻은 아님"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "hint",
+     "text": "자전거 알루미늄 크랭크에서도 천천히 자란 금과 갑자기 끊긴 면이 함께 남는 파단면을 볼 수 있다",
+     "scope": {
+      "who": "자전거 부품",
+      "limit": "사진 설명 한 건"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S5"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Fatigue_(material)&action=raw",
+     "quote": "microscopic cracks will begin to initiate at [[stress concentrations]] such as holes"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Fatigue_(material)&action=raw",
+     "quote": "The [[Versailles rail accident]] was caused by fatigue failure of a locomotive axle."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=BOAC_Flight_781&action=raw",
+     "quote": "had been due to failure of the pressure cabin at the forward [[radio direction finder#Automatic direction finder .28ADF.29|ADF]] window in the roof"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Fatigue_(material)&action=raw",
+     "quote": "causing de Havilland and all other manufacturers to redesign high altitude aircraft and in particular replace square apertures like windows with oval ones"
+    },
+    {
+     "id": "S5",
+     "url": "https://en.wikipedia.org/w/index.php?title=Fatigue_(material)&action=raw",
+     "quote": "Fracture surface of an aluminium crank arm from a bicycle."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "피로",
+     "fatigue"
+    ],
+    "paraphrase": [
+     "지치",
+     "지쳐",
+     "피곤"
+    ],
+    "claims": [
+     "사각형 객실 창 때문에 부서졌다",
+     "클립을 구부려 끊는 예(출처를 못 열어 확인 안 함)"
+    ]
+   },
+   "short": [
+    "클립처럼 손으로 겪는 예의 출처를 못 찾음"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 10749,
+   "hash": "50860d597f5e8661",
+   "grade": 2,
+   "path": "기술·의학 > 의학·건강 상식 > 영양·비타민",
+   "original": {
+    "question": "음식을 먹은 뒤 혈당이 얼마나 오르는지를 순수 포도당 100을 기준으로 나타내는 지표는 무엇일까요?",
+    "answer": "혈당지수",
+    "also": [
+     "당지수",
+     "GI",
+     "글리세믹 인덱스",
+     "GI지수",
+     "글리세믹 지수"
+    ],
+    "hint": "1981년 데이비드 젱킨스가 이 용어를 도입했습니다.",
+    "explain": "혈당지수가 비슷한 음식이라도 먹는 양은 다를 수 있습니다. 혈당부하는 이 지수에 섭취량을 반영하는 별도의 지표입니다."
+   },
+   "answerScope": {
+    "kind": "식품 지표 이름",
+    "mustDistinguish": [
+     "혈당부하 — 지수에 먹는 양을 반영한 별도 지표(잠근 해설)",
+     "칼로리 — 에너지 양"
+    ],
+    "finalAnswers": [
+     "혈당지수",
+     "당지수",
+     "GI",
+     "글리세믹 인덱스",
+     "GI지수",
+     "글리세믹 지수",
+     "글라이세믹 인덱스"
+    ]
+   },
+   "purpose": "당 관리 식단에서 흰빵과 콩의 차이를 이해할 수 있다",
+   "rewrite": [
+    "hint",
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "비슷한 값이라도 먹는 양이 다르면 따로 보는 지표(혈당부하)"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q9",
+     "text": "혈당이 얼마나 오르는지",
+     "why": "답의 앞부분이 그대로 있다",
+     "direction": "음식을 먹은 뒤 핏속 포도당이 늘어나는 정도라고 풀어 쓰고, 순수 포도당을 100으로 놓는 기준과 탄수화물 음식이 분해되는 빠르기라는 점을 남긴다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "1981년 데이비드 젱킨스가 도입",
+     "why": "연도·학자는 떠올릴 길이 아니다",
+     "direction": "흰빵이나 흰쌀밥은 높고 콩류는 낮게 매겨져 당뇨 식단에서 음식을 고를 때 살펴본다는 장면을 쓴다",
+     "uses": [
+      "F3",
+      "F4",
+      "F5"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "순수 포도당을 100으로 놓고 음식을 먹은 뒤의 상승을 견준다",
+     "scope": {
+      "who": "음식",
+      "limit": "기준 식품을 흰빵으로 잡는 방식도 있음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "탄수화물이 몸에서 얼마나 빠르게 분해되는지를 견주는 데 쓴다",
+     "scope": {
+      "who": "탄수화물 음식",
+      "limit": "기름·고기는 값이 없음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "낮은 쪽(0~55) 목록에 대부분의 견과류와 콩류가 있다",
+     "scope": {
+      "who": "식품 목록",
+      "limit": "조리·품종·함께 먹는 음식에 따라 달라짐"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "hint",
+     "text": "높은 쪽(70 이상) 목록에 흰빵과 흰쌀이 있다",
+     "scope": {
+      "who": "식품 목록",
+      "limit": "같은 쌀도 품종에 따라 다름"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "hint",
+     "text": "당뇨가 있으면 값이 높은 음식은 당 관리를 더 어렵게 할 수 있다",
+     "scope": {
+      "who": "당뇨가 있는 사람",
+      "limit": "‘수 있다’"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S5"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://medlineplus.gov/ency/patientinstructions/000941.htm",
+     "quote": "Pure glucose has the highest GI and is given a value of 100."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Glycemic_index&action=raw",
+     "quote": "It is useful for quantifying the relative rapidity with which the body breaks down carbohydrates."
+    },
+    {
+     "id": "S3",
+     "url": "https://medlineplus.gov/ency/patientinstructions/000941.htm",
+     "quote": "Most nuts, legumes, and beans"
+    },
+    {
+     "id": "S4",
+     "url": "https://medlineplus.gov/ency/patientinstructions/000941.htm",
+     "quote": "White bread and bagels"
+    },
+    {
+     "id": "S5",
+     "url": "https://medlineplus.gov/ency/patientinstructions/000941.htm",
+     "quote": "high GI foods can make it harder to control your blood sugar."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "혈당",
+     "당지수",
+     "글리세믹",
+     "glyc"
+    ],
+    "paraphrase": [
+     "핏속 당 점수"
+    ],
+    "claims": [
+     "모든 흰쌀이 현미보다 높다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 5366,
+   "hash": "b2beec60a0832dac",
+   "grade": 2,
+   "path": "기술·의학 > 발명·발견 > 물리·화학 분야 발견",
+   "original": {
+    "question": "전기를 흘리면 밝은 붉은빛을 내 광고판에 쓰이며 원자 번호 10번의 기체 원소는 무엇일까요?",
+    "answer": "네온",
+    "also": [
+     "네온가스"
+    ],
+    "hint": "1898년 램지와 트래버스가 액체 공기를 데우며 기체들을 분리하다가 크립톤 다음으로 발견했습니다.",
+    "explain": "램지의 아들은 라틴어로 '새롭다'는 뜻인 '노붐'을 이름으로 제안했지만, 램지는 같은 뜻의 그리스어 'neos'에서 이름을 골랐습니다."
+   },
+   "answerScope": {
+    "kind": "원소 이름",
+    "mustDistinguish": [
+     "아르곤 — 원자번호 18",
+     "크립톤 — 원자번호 36",
+     "헬륨 — 원자번호 2"
+    ],
+    "finalAnswers": [
+     "네온",
+     "네온가스",
+     "Ne"
+    ]
+   },
+   "purpose": "붉은빛 방전관과 비활성 기체가 무엇인지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "전기를 흘리면 밝은 붉은빛을 내 광고판에 쓰이는 원자 번호 10번 기체"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "이름이 새롭다는 뜻의 그리스어에서 온 사연"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "1898년 램지와 트래버스가 ...",
+     "why": "발견 연도·사람은 이어지지 않는다",
+     "direction": "색도 냄새도 없고 주기율표에서 헬륨 바로 아래 칸에 있는 비활성 기체라는 위치와, 전압이 있는지 알아보는 작은 검사용 등에도 넣는다는 쓰임을 쓴다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "헬륨 다음으로 가벼운 비활성 기체이며 색과 냄새가 없다",
+     "scope": {
+      "who": "이 원소",
+      "limit": "일반 성질"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "이 기체를 넣은 작은 방전등은 값싼 전압 검사기로 쓸 수 있다",
+     "scope": {
+      "who": "작은 표시등",
+      "limit": "직렬 저항과 함께 · 모든 검전기가 그렇지는 않음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Neon&action=raw",
+     "quote": "the second-lightest noble gas, after [[helium]]."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Neon_lamp&action=raw",
+     "quote": "These attributes make neon lamps (with series resistors) a convenient low-cost [[Test light|voltage tester]]."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "네온",
+     "neon"
+    ],
+    "paraphrase": [
+     "새로운 것이라는 이름"
+    ],
+    "claims": [
+     "지금 쓰는 모든 검전기에 이 기체가 들어 있다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 195,
+   "hash": "bb47409207d7751f",
+   "grade": 1,
+   "path": "기술·의학 > 의학·건강 상식 > 영양·비타민",
+   "original": {
+    "question": "부족하면 괴혈병이 생기는 비타민은 무엇일까요?",
+    "answer": "비타민 C",
+    "also": [
+     "비타민씨",
+     "아스코르브산",
+     "아스코르빈산"
+    ],
+    "hint": "물에 녹는 성질을 지닌 영양소입니다.",
+    "explain": "비타민 C의 화학명은 아스코르브산입니다."
+   },
+   "answerScope": {
+    "kind": "비타민 이름",
+    "mustDistinguish": [
+     "비타민 D — 햇빛·뼈",
+     "비타민 B 무리 — 수용성이지만 콜라겐·철 흡수로 묻지 않는다",
+     "비타민 E — 지용성 항산화"
+    ],
+    "finalAnswers": [
+     "비타민 C",
+     "비타민씨",
+     "아스코르브산",
+     "아스코르빈산"
+    ]
+   },
+   "purpose": "철분을 먹을 때 왜 과일·채소를 곁들이는지 이해할 수 있다",
+   "rewrite": [
+    "hint",
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "화학명이 아스코르브산"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "겹침",
+     "text": "부족하면 괴혈병이 생기는",
+     "why": "9334번과 서로 답을 알려 준다",
+     "direction": "콜라겐이 만들어지는 데 관여하고 식물성 음식의 철분이 몸에 잘 흡수되게 돕는 항산화 영양소는 무엇인지로 묻는다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "물에 녹는 성질",
+     "why": "B 무리에도 맞는다",
+     "direction": "감귤류와 피망에 많고, 조리할 때 열을 받거나 물에 우러나 줄어들기 쉽다는 장면을 쓴다",
+     "uses": [
+      "F3",
+      "F4",
+      "F5"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "콜라겐 형성과 조직 회복에 관여하며 항산화제이기도 하다",
+     "scope": {
+      "who": "이 영양소",
+      "limit": "일반 기능"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "식물성 음식에 든 비헴철의 흡수를 돕는다",
+     "scope": {
+      "who": "비헴철",
+      "limit": "헴철이 아니라 비헴철"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "감귤류를 비롯한 과일과 채소에 들어 있다",
+     "scope": {
+      "who": "과일·채소",
+      "limit": "일반"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "hint",
+     "text": "조리 조건에 따라 분해되고 삶은 물로 빠져나가 줄어든다",
+     "scope": {
+      "who": "조리한 음식",
+      "limit": "‘줄어들 수 있다’"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "hint",
+     "text": "노랑·빨강·초록 피망에도 많이 든 편이다",
+     "scope": {
+      "who": "피망",
+      "limit": "영문 위키 함량표"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S5"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Vitamin_C&action=raw",
+     "quote": "the formation of [[collagen]], and the [[Enzyme|enzymatic]] production of certain [[neurotransmitter]]s."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Vitamin_C&action=raw",
+     "quote": "It specifically helps the absorption of non-heme iron,"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Vitamin_C&action=raw",
+     "quote": "found in [[citrus]] and other fruits and vegetables."
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Vitamin_C&action=raw",
+     "quote": "chemically decomposes]] under certain conditions, many of which may occur during the cooking of food."
+    },
+    {
+     "id": "S5",
+     "url": "https://en.wikipedia.org/w/index.php?title=Vitamin_C&action=raw",
+     "quote": "|Yellow [[Bell pepper|bell pepper/capsicum]] || 183"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "괴혈",
+     "아스코르",
+     "ascorb"
+    ],
+    "paraphrase": [
+     "선원병의 영양소",
+     "출혈병을 막는"
+    ],
+    "claims": [
+     "감기를 낫게 한다"
+    ]
+   },
+   "short": [
+    "9334번 질문(잠금)이 ‘비타민 C’를 말하는 겹침은 이 카드만 고쳐서는 안 없어짐"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 462,
+   "hash": "369809d368c2b476",
+   "grade": 2,
+   "path": "기술·의학 > 의학·건강 상식 > 영양·비타민",
+   "original": {
+    "question": "몸에서 필요한 양만큼 빠르게 합성하지 못해 음식으로 얻어야 하는 아미노산은 무엇일까요?",
+    "answer": "필수아미노산",
+    "also": [],
+    "hint": "고기와 달걀, 콩 같은 단백질 공급원으로 섭취합니다.",
+    "explain": "사람에게 필요한 필수아미노산은 아홉 가지이며, 라이신과 트립토판, 류신 등이 포함됩니다."
+   },
+   "answerScope": {
+    "kind": "아미노산의 갈래 이름",
+    "mustDistinguish": [
+     "비필수아미노산 — 몸에서 충분히 만든다",
+     "조건부 필수아미노산 — 특정 상황에서만 음식이 필요"
+    ],
+    "finalAnswers": [
+     "필수아미노산",
+     "불가결 아미노산"
+    ]
+   },
+   "purpose": "단백질 식품을 고를 때 왜 종류를 따지는지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "몸에서 충분히 빨리 합성 못 해 음식으로 얻어야 하는 아미노산"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "아홉 가지라는 수와 라이신·트립토판·류신 등 보기"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "고기와 달걀, 콩 ... 섭취합니다.",
+     "why": "질문의 음식으로 얻는다를 보기로 푼 것뿐",
+     "direction": "운동 보충제로 파는 BCAA 세 가지가 모두 이 갈래에 든다는 점을 쓴다. 성분 낱이름은 늘어놓지 않는다",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "곁가지 아미노산(BCAA) 세 가지는 모두 사람에게 이 갈래에 속한다",
+     "scope": {
+      "who": "단백질을 만드는 BCAA 세 가지",
+      "limit": "사람 기준"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "생명체에 공통인 아미노산 스무 가지 가운데 사람은 아홉 가지를 만들지 못한다",
+     "scope": {
+      "who": "사람",
+      "limit": "성인 일반 · 조건부인 것은 따로"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Branched-chain_amino_acid&action=raw",
+     "quote": "The three proteinogenic BCAAs are among the nine [[essential amino acid]]s for humans"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Essential_amino_acid&action=raw",
+     "quote": "Of the twenty amino acids common to all life forms (not counting [[selenocysteine]]), humans cannot synthesize nine"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "필수",
+     "불가결"
+    ],
+    "paraphrase": [
+     "꼭 먹어야 하는",
+     "없어서는 안 되는"
+    ],
+    "claims": [
+     "BCAA 보충제를 꼭 먹어야 한다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 5989,
+   "hash": "e253f7754947bd6d",
+   "grade": 3,
+   "path": "기술·의학 > 재료·건설 기술 > 건설 공법",
+   "original": {
+    "question": "구멍에 꽂은 뒤 끝을 두들겨 눌러 고정하며, 청바지 보강에도 쓰는 대가리 두툼한 못은 무엇일까요?",
+    "answer": "리벳",
+    "also": [],
+    "hint": "옛 작업에는 데우는 이·받는 이·붙잡는 이·두드리는 이, 보통 네 명이 필요했습니다.",
+    "explain": "약 900도까지 달군 것을 집게로 꺼내 던지면, 다른 사람이 바닥에 재를 깐 가죽이나 나무 양동이로 받았습니다."
+   },
+   "answerScope": {
+    "kind": "고정 부품 이름",
+    "mustDistinguish": [
+     "볼트 — 너트로 죄어 풀 수 있다",
+     "못 — 박아 넣고 끝을 눌러 머리를 만들지 않는다"
+    ],
+    "finalAnswers": [
+     "리벳"
+    ]
+   },
+   "purpose": "옛 철교의 둥근 머리 자국이 무엇인지 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "구멍에 꽂아 끝을 두들겨 고정하는 대가리 두툼한 못, 청바지 보강"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "데우는 이·받는 이·붙잡는 이·두드리는 이 네 명의 작업"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "약 900도까지 달군 것을 ...",
+     "why": "‘것’의 지시 대상이 해설에 없다",
+     "direction": "첫머리에 뜨겁게 달군 리벳이라고 대상을 세워 던지고 받는 장면을 살리고, 식으면서 줄어들어 두 판을 꽉 죈다는 원리를 잇는다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "약 900도까지 달군 리벳을 집게로 꺼내 던지면 다른 사람이 가죽이나 나무 통으로 받았다",
+     "scope": {
+      "who": "옛 강구조 리벳 작업",
+      "limit": "영문 위키 한 곳의 서술 · 통 종류는 현장마다 다름"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "달군 리벳은 식으면서 길이 방향으로 줄어 이음새를 죄는 힘을 낸다",
+     "scope": {
+      "who": "뜨겁게 박는 리벳",
+      "limit": "열간 리벳"
+     },
+     "certainty": "fact",
+     "causal": "문서: 식으며 축 방향으로 수축해 이음에 죄는 힘을 준다",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "강철 리벳은 다리, 크레인, 건물 뼈대 같은 구조물에서 볼 수 있다",
+     "scope": {
+      "who": "강철 리벳 구조물",
+      "limit": "주로 옛 구조물"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Rivet&action=raw",
+     "quote": "caught the rivet in a leather or wooden bucket with an ash-lined bottom"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Rivet&action=raw",
+     "quote": "On cooling, the rivet contracted axially, exerting the clamping force on the joint."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Rivet&action=raw",
+     "quote": "rivets can be found in static structures such as [[bridge]]s"
+    }
+   ],
+   "forbidden": {
+    "words": [],
+    "paraphrase": [],
+    "claims": [
+     "모든 리벳을 달궈 박는다"
+    ]
+   },
+   "short": [
+    "900도·받는 통은 다른 독립 출처를 못 찾음(known 의 line 이 single)"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 9016,
+   "hash": "1011a04499db220d",
+   "grade": 1,
+   "path": "기술·의학 > 재료·건설 기술 > 건설 공법",
+   "original": {
+    "question": "사람이 가까이 왔을 때 센서가 감지해 저절로 열리는 출입문은 무엇일까요?",
+    "answer": "자동문",
+    "also": [],
+    "hint": "기록으로 알려진 첫 사례는 1세기 알렉산드리아의 수학자 헤론이 만들었습니다.",
+    "explain": "헤론이 만든 신전 문 장치에서는 놋그릇 안의 압력이 높아지면 물이 옆 그릇으로 옮겨 갔습니다. 물이 든 그릇이 추가 되어 밧줄과 도르래를 당기면, 사람들이 기도하러 올 때쯤 문이 열렸습니다."
+   },
+   "answerScope": {
+    "kind": "문 종류 이름",
+    "mustDistinguish": [
+     "회전문 — 돌아가는 문",
+     "스크린도어 — 승강장 안전문"
+    ],
+    "finalAnswers": [
+     "자동문",
+     "자동 출입문"
+    ]
+   },
+   "purpose": "가게 입구에서 문이 어떻게 사람을 알아채는지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "가까이 오면 센서가 감지해 저절로 열리는 출입문"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "헤론의 신전 문 장치의 원리"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "헤론이 만들었습니다.",
+     "why": "옛 학자는 이어지지 않는다",
+     "direction": "가게나 공공건물 입구에서 손잡이를 잡지 않아도 문 위의 움직임 감지기가 다가오는 사람을 알아채는 장면을 쓴다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "움직임 감지기는 가게 같은 사업장과 공공건물의 문 여는 장치에 흔히 쓰인다",
+     "scope": {
+      "who": "사업장 · 공공건물",
+      "limit": "흔한 쓰임"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "다가오는 사람은 마이크로파, 적외선 감지기, 압력 감지 발판 따위로 알아챈다",
+     "scope": {
+      "who": "감지 방식",
+      "limit": "방식은 제품마다 다름"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Motion_detector&action=raw",
+     "quote": "One common application is activating automatic door openers in businesses and public buildings."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Automatic_door&action=raw",
+     "quote": "A person can be detected by microwave pulses, [[infrared sensors]], or pressure-sensing pads."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "자동"
+    ],
+    "paraphrase": [
+     "손 안 대고 열리는 문"
+    ],
+    "claims": [
+     "모두 적외선으로 감지한다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 8788,
+   "hash": "7d1eb8d7731f94ab",
+   "grade": 2,
+   "path": "기술·의학 > 의학·건강 상식 > 증상·진단",
+   "original": {
+    "question": "차가운 음식이 입천장에 닿을 때 머리가 아파지는 현상을 무엇이라고 할까요?",
+    "answer": "아이스크림 두통",
+    "also": [
+     "뇌 동결",
+     "브레인 프리즈",
+     "냉자극 두통",
+     "저온 자극 두통"
+    ],
+    "hint": "날씨가 더운 날과 추운 날 모두 생길 수 있습니다.",
+    "explain": "차가운 음식이 닿는 곳은 입천장인데 아픔은 머리에서 느껴집니다. 신경이 자극을 받아 혈관이 빠르게 수축하고 부풀면서 입천장의 자극을 머리 쪽 통증으로 느낀다는 설명입니다."
+   },
+   "answerScope": {
+    "kind": "두통 현상 이름",
+    "mustDistinguish": [
+     "편두통 — 차가운 자극과 상관없는 되풀이 두통",
+     "치통·시린 이 — 아픈 곳이 이다"
+    ],
+    "finalAnswers": [
+     "아이스크림 두통",
+     "뇌 동결",
+     "브레인 프리즈",
+     "냉자극 두통",
+     "저온 자극 두통"
+    ]
+   },
+   "purpose": "찬 것을 급히 먹고 머리가 띵할 때 왜 그런지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "차가운 음식이 입천장에 닿을 때 머리가 아파지는 현상"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "아픔이 머리에서 느껴지는 신경·혈관 설명"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "날씨가 더운 날과 추운 날 모두",
+     "why": "이름으로 데려가지 않는다",
+     "direction": "빙수나 슬러시를 급하게 먹다가 이마가 띵하게 울리고, 몇 초에서 몇 분이면 가라앉는 경험을 쓴다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "아이스바, 슬러시, 빙수류 같은 찬 음식을 특히 빨리 먹을 때 흔히 생긴다",
+     "scope": {
+      "who": "찬 음식·음료",
+      "limit": "빨리 먹을 때 잘 생김 · 항상은 아님"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "통증은 몇 초에서 몇 분 이어지며 이마에서 오는 것처럼 느껴질 수 있다",
+     "scope": {
+      "who": "이 현상",
+      "limit": "‘수 있다’"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Cold-stimulus_headache&action=raw",
+     "quote": "particularly quick consumption) of cold [[drink|beverage]]s or foods such as [[ice cream]], [[ice pop|popsicle]]s, [[Slushy|slushies]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Cold-stimulus_headache&action=raw",
+     "quote": "Brain-freeze pain may last from a few seconds to a few minutes."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "아이스크림",
+     "두통",
+     "브레인",
+     "프리즈",
+     "동결"
+    ],
+    "paraphrase": [
+     "뇌가 얼",
+     "머리가 어는"
+    ],
+    "claims": [
+     "천천히 먹으면 절대 안 생긴다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 3036,
+   "hash": "6adc013cb399fbac",
+   "grade": 1,
+   "path": "기술·의학 > 재료·건설 기술 > 건설 공법",
+   "original": {
+    "question": "고층 건물의 자재를 들어 올리며, 건물이 올라가면 몸체 마디를 끼워 넣어 함께 높아지는 장비는 무엇일까요?",
+    "answer": "타워크레인",
+    "also": [
+     "타워 기중기"
+    ],
+    "hint": "아파트 공사장 위에서 긴 팔을 돌리며 철근 다발을 옮기는 모습으로 익숙합니다.",
+    "explain": "아주 높은 건물에서는 공사를 마친 뒤 더 작은 장비를 옥상에 올려 해체합니다. 해체가 설치보다 어려울 수 있습니다."
+   },
+   "answerScope": {
+    "kind": "건설 장비 이름",
+    "mustDistinguish": [
+     "이동식 크레인 — 바퀴로 옮겨 다니며 몸체를 마디로 올리지 않는다",
+     "호이스트(건설용 승강기) — 사람·자재를 오르내림"
+    ],
+    "finalAnswers": [
+     "타워크레인",
+     "타워 기중기"
+    ]
+   },
+   "purpose": "고층 공사장의 높은 장비를 다 지은 뒤 어떻게 내리는지 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "자재를 들어 올리며 마디를 끼워 함께 높아지는 장비"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "아파트 공사장에서 긴 팔로 철근을 옮기는 모습"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "더 작은 장비를 옥상에 올려 해체합니다",
+     "why": "무엇을 해체하는지 없다",
+     "direction": "다 지은 뒤에는 옥상에 더 작은 크레인을 올려 타워크레인을 해체한다고 대상을 밝히고, 이 해체가 설치보다 어려울 수 있다고 잇는다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "아주 높은 건물을 지으며 올라간 타워크레인은, 완성된 건물 옥상에 더 작은 크레인이나 데릭을 올려 해체하는 일이 많다",
+     "scope": {
+      "who": "초고층 공사의 올라가는 타워크레인",
+      "limit": "초고층의 경우"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "해체가 설치보다 더 어려울 수 있다",
+     "scope": {
+      "who": "위 경우",
+      "limit": "‘수 있다’"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Crane_(machine)&action=raw",
+     "quote": "a smaller crane (or [[derrick]]) will often be lifted to the roof"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Crane_(machine)&action=raw",
+     "quote": "which may be more difficult than the installation"
+    }
+   ],
+   "forbidden": {
+    "words": [],
+    "paraphrase": [],
+    "claims": [
+     "모든 타워크레인을 옥상 장비로 해체한다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 708,
+   "hash": "600e1410fb23aedb",
+   "grade": 3,
+   "path": "기술·의학 > 항공·우주 기술 > 유인 우주 탐사",
+   "original": {
+    "question": "우주정거장에서 중력이 사라진 것은 아닌데도 자유낙하로 몸이 둥둥 뜨는 상태는 무엇일까요?",
+    "answer": "미세중력",
+    "also": [
+     "무중량",
+     "무중량상태",
+     "미소중력"
+    ],
+    "hint": "정거장 높이에도 지표 중력의 약 90%가 미칩니다.",
+    "explain": "NASA는 비행기를 포물선으로 날려 한 번에 20~30초씩 이런 상태를 만들기도 합니다."
+   },
+   "answerScope": {
+    "kind": "우주에서의 상태 이름",
+    "mustDistinguish": [
+     "저중력 — 달·화성처럼 약한 중력 위에 서 있는 상태",
+     "진공 — 공기가 없는 상태"
+    ],
+    "finalAnswers": [
+     "미세중력",
+     "무중량",
+     "무중량상태",
+     "미소중력",
+     "무중력",
+     "무중력 상태",
+     "마이크로중력"
+    ]
+   },
+   "purpose": "우주정거장 영상에서 물건이 떠다니는 까닭을 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "중력이 사라진 것은 아닌데 자유낙하로 몸이 뜨는 상태"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "포물선 비행으로 20~30초 만드는 방법"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "지표 중력의 약 90%",
+     "why": "질문 말의 숫자 반복",
+     "direction": "흘린 물이 둥근 덩어리로 떠다니고, 우주인이 잘 때 침낭을 벽에 묶는 장면을 쓴다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "우주인은 벽에 묶어 둔 침낭 안에서 잔다",
+     "scope": {
+      "who": "우주정거장의 우주인",
+      "limit": "일반적인 방식"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "우주선 안에서는 큰 물방울이 눈앞에 떠 있을 수 있다",
+     "scope": {
+      "who": "궤도 위의 우주선",
+      "limit": "사진 설명의 한 장면"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Sleep_in_space&action=raw",
+     "quote": "They lie in a [[sleeping bag]] which is strapped to the wall."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Weightlessness&action=raw",
+     "quote": "as a large drop of water floats in front of him on the Discovery."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "무중",
+     "미세",
+     "미소중력",
+     "마이크로중력"
+    ],
+    "paraphrase": [
+     "무게가 없는",
+     "중력이 0"
+    ],
+    "claims": [
+     "정거장에는 중력이 없다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 4562,
+   "hash": "aefda389ef815096",
+   "grade": 3,
+   "path": "기술·의학 > 재료·건설 기술 > 토목 구조물",
+   "original": {
+    "question": "1883년 개통해 뉴욕의 맨해튼과 브루클린을 이으며 개통 당시 세계에서 가장 길었던 현수교는 무엇일까요?",
+    "answer": "브루클린 다리",
+    "also": [
+     "브루클린 브리지",
+     "브루클린교",
+     "브루클린 대교"
+    ],
+    "hint": "아버지 존 로블링에 이어 아들 워싱턴과 며느리 에밀리가 건설에 관여했습니다.",
+    "explain": "1884년 코끼리 점보를 앞세운 코끼리 21마리가 브루클린 다리를 건넜습니다. 이 행렬은 다리가 튼튼한지 의심하던 사람들의 걱정을 덜고 바넘 서커스를 알리는 데도 도움이 됐습니다."
+   },
+   "answerScope": {
+    "kind": "다리 이름",
+    "mustDistinguish": [
+     "맨해튼교 — 1909년 개통의 다른 다리",
+     "윌리엄스버그교 — 1903년 개통"
+    ],
+    "finalAnswers": [
+     "브루클린 다리",
+     "브루클린 브리지",
+     "브루클린교",
+     "브루클린 대교"
+    ]
+   },
+   "purpose": "뉴욕 사진 속 두 돌탑 다리를 알아볼 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "1883년 개통, 맨해튼과 브루클린을 잇고 당시 세계 최장 현수교"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "점보와 코끼리 21마리 행진"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "로블링 가족이 건설에 관여",
+     "why": "이름을 떠올릴 길이 아니다",
+     "direction": "뾰족한 아치가 뚫린 돌탑 두 개, 차도 위로 높이 낸 보행자 길, 비스듬히 뻗은 케이블이 거미줄처럼 보이는 모습을 쓴다",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "돌탑은 뾰족한 아치가 있는 네오고딕 양식이다",
+     "scope": {
+      "who": "주탑",
+      "limit": "외형"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "차도보다 높은 곳에 보행자 전용 산책로가 있다",
+     "scope": {
+      "who": "이 다리",
+      "limit": "외형 · 거미줄은 비유"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "비스듬히 뻗은 버팀 케이블과 수직으로 매단 케이블이 함께 보인다",
+     "scope": {
+      "who": "이 다리",
+      "limit": "외형"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Brooklyn_Bridge&action=raw",
+     "quote": "Its stone towers are [[neo-gothic architecture|neo-Gothic]], with characteristic pointed arches."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Brooklyn_Bridge&action=raw",
+     "quote": "An elevated pedestrian-only promenade runs in between the two roadways"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Brooklyn_Bridge&action=raw",
+     "quote": "View of diagonal stays and vertical suspender cables"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "브루클린",
+     "Brooklyn"
+    ],
+    "paraphrase": [
+     "뉴욕 자치구 이름을 딴 다리"
+    ],
+    "claims": []
+   },
+   "short": [
+    "잠근 질문에 ‘브루클린’이 그대로 있어 답이 거의 드러남 — 이번 고칠 칸 밖"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 9041,
+   "hash": "1a2257b291156410",
+   "grade": 1,
+   "path": "기술·의학 > 재료·건설 기술 > 금속·합금",
+   "original": {
+    "question": "알루미늄을 종이처럼 얇게 펴서 음식 등을 싸는 데 쓰는 금속박은 무엇일까요?",
+    "answer": "알루미늄 포일",
+    "also": [
+     "알루미늄 호일",
+     "알루미늄박",
+     "은박지",
+     "호일",
+     "쿠킹 호일",
+     "쿠킹 포일"
+    ],
+    "hint": "이 재료가 나오기 전에는 주석을 얇게 펴서 만든 제품을 팔았습니다.",
+    "explain": "아주 얇은 금속박을 만들 때는 마지막에 두 장을 겹쳐 롤러에 함께 넣습니다. 맞닿은 안쪽 면은 광택이 없고 바깥쪽 면은 반짝입니다. 한 장을 펼치면 앞뒤의 광택이 다른 까닭입니다."
+   },
+   "answerScope": {
+    "kind": "주방용 금속 소모품 이름",
+    "mustDistinguish": [
+     "종이 포일(유산지) — 종이라 금속이 아니다",
+     "주방 랩 — 투명한 플라스틱 필름",
+     "주석박 — 주석으로 만든 것"
+    ],
+    "finalAnswers": [
+     "알루미늄 포일",
+     "알루미늄 호일",
+     "알루미늄박",
+     "은박지",
+     "호일",
+     "쿠킹 호일",
+     "쿠킹 포일"
+    ]
+   },
+   "purpose": "전자레인지에 넣으면 안 되는 포장재를 알고 조심할 수 있다",
+   "rewrite": [
+    "question",
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "두 장 겹쳐 압연해 앞뒤 광택이 다른 까닭"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q9",
+     "text": "알루미늄을 ... 금속박은",
+     "why": "재료 이름과 금속박을 붙이면 인정 답이 된다",
+     "direction": "쉽게 구부려 음식을 감싸는, 두루마리로 파는 아주 얇은 은빛 금속 주방용품을 무엇이라 하는지 묻고 재료 이름은 말하지 않는다. 남은 음식을 덮거나 바비큐할 때 싸는 쓰임을 넣는다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "주석을 얇게 펴서 만든 제품을 팔았습니다.",
+     "why": "연혁은 떠올리게 하지 않는다",
+     "direction": "전자레인지에 넣으면 불꽃이 튈 수 있다는 점과, 감자를 싸서 오븐에 구우면 수분이 남는 장면을 쓴다",
+     "uses": [
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "얇게 편 금속이라 잘 휘어 물건을 쉽게 감쌀 수 있다",
+     "scope": {
+      "who": "이 제품",
+      "limit": "일반 성질 · 아주 얇은 것은 약함"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "남은 음식을 싸 냉장 보관하거나 바비큐 때 여린 음식을 싸는 데 널리 팔린다",
+     "scope": {
+      "who": "가정용 제품",
+      "limit": "흔한 쓰임"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "전자레인지에 넣으면 날카로운 곳에 전압이 몰려 불꽃(아크)이 생길 수 있다",
+     "scope": {
+      "who": "전자레인지 속 얇은 금속",
+      "limit": "전압이 충분히 높을 때 · 전용 포장은 예외"
+     },
+     "certainty": "fact",
+     "causal": "문서: 마이크로파가 전류를 유도하고 뾰족한 곳에 높은 전위가 생긴다",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "hint",
+     "text": "감자를 싸서 일반 오븐에 구우면 수분이 유지된다",
+     "scope": {
+      "who": "오븐 구이 감자",
+      "limit": "싸지 않으면 껍질이 바삭"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Aluminium_foil&action=raw",
+     "quote": "is pliable and can be readily bent or wrapped around objects."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Aluminium_foil&action=raw",
+     "quote": "such as for wrapping leftovers to be stored in a refrigerator"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Aluminium_foil&action=raw",
+     "quote": "cause [[electric arc]]ing to areas with lower potential"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Baked_potato&action=raw",
+     "quote": "before cooking in a standard oven will retain moisture"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "알루미늄",
+     "금속박",
+     "은박",
+     "호일",
+     "포일"
+    ],
+    "paraphrase": [
+     "은빛 종이"
+    ],
+    "claims": [
+     "전자레인지에서 항상 불이 난다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 10041,
+   "hash": "1cfe3e7d466277f8",
+   "grade": 3,
+   "path": "기술·의학 > 컴퓨터·인터넷 > 정보 보안",
+   "original": {
+    "question": "정보 보안에서 사람 사이의 신뢰를 이용해 비밀 정보를 알아내는 속임수를 통틀어 무엇이라고 할까요?",
+    "answer": "사회공학",
+    "also": [
+     "사회공학 (보안)",
+     "사회공학 기법",
+     "사회공학적 공격",
+     "사회공학 공격"
+    ],
+    "hint": "노리는 정보로는 카드 번호도 있습니다.",
+    "explain": "사회공학이 보안에서 중요한 까닭은 비밀번호 같은 접근 정보를 사람이 직접 내주게 할 수 있기 때문입니다. 시스템과 네트워크를 지키는 일과 함께 정보를 다루는 사람의 보안도 중요해지는 이유입니다."
+   },
+   "answerScope": {
+    "kind": "보안 공격 방식 이름",
+    "mustDistinguish": [
+     "피싱 — 가짜 메일·사이트로 낚는 한 갈래",
+     "해킹(기술적 침입) — 시스템 취약점을 뚫음"
+    ],
+    "finalAnswers": [
+     "사회공학",
+     "사회공학 기법",
+     "사회공학적 공격",
+     "사회공학 공격",
+     "소셜 엔지니어링",
+     "사회공학적 기법"
+    ]
+   },
+   "purpose": "전화나 낯선 USB가 왜 보안 위협인지 이해할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "사람 사이의 신뢰를 이용해 비밀 정보를 알아내는 속임수를 통틀어 부르는 말"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "노리는 정보로는 카드 번호도",
+     "why": "피싱·해킹 전반에 맞는다",
+     "direction": "컴퓨터를 뚫는 대신 그럴듯한 사연을 지어내 누군가인 척하며 상대가 평소라면 안 할 말을 하게 만드는 장면을 쓴다. 주운 USB나 문 잡아 주기는 해설 몫이니 쓰지 않는다",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E2",
+     "text": "접근 정보를 사람이 직접 내주게 ...",
+     "why": "질문의 정의 되풀이",
+     "direction": "길에 떨어뜨린 USB를 호기심에 꽂게 하는 수법과, 큰 짐을 든 척해 직원이 문을 잡아 주게 만드는 수법을 사례로 든다",
+     "uses": [
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "지어낸 상황(구실)으로 상대를 끌어들여 평소라면 하지 않을 정보 공개나 행동을 하게 만드는 수법이 있다",
+     "scope": {
+      "who": "대표 수법 하나(프리텍스팅)",
+      "limit": "한 갈래의 설명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "악성 프로그램을 심은 USB를 사람들이 주울 곳에 두고 호기심이나 욕심에 꽂기를 기다리는 수법이 있다",
+     "scope": {
+      "who": "미끼(baiting) 수법",
+      "limit": "한 갈래"
+     },
+     "certainty": "fact",
+     "causal": "문서: 피해자의 호기심이나 욕심에 기댄다",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "큰 짐을 들고 작업 조끼를 입은 침입자에게 직원이 예의상 문을 잡아 주게 만드는 식으로 출입 구역에 들어가기도 한다",
+     "scope": {
+      "who": "출입 통제 구역",
+      "limit": "예시"
+     },
+     "certainty": "fact",
+     "causal": "문서: 사회적 예절을 악용",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Social_engineering_(security)&action=raw",
+     "quote": "is the act of creating and using an invented scenario (the [[pretext]]) to engage a targeted victim"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Social_engineering_(security)&action=raw",
+     "quote": "relies on the curiosity or greed of the victim."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Piggybacking_(security)&action=raw",
+     "quote": "such as an employee politely holding the door open for an attacker who is holding a large package"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "사회공학",
+     "사회",
+     "공학",
+     "소셜",
+     "엔지니어"
+    ],
+    "paraphrase": [
+     "인간 해킹",
+     "사람을 해킹"
+    ],
+    "claims": [
+     "모든 해킹보다 쉽다"
+    ]
+   },
+   "short": []
+  }
+ ]
+}

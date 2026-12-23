@@ -1,0 +1,1638 @@
+{
+ "rev": "r4",
+ "batch": "material-04",
+ "cards": [
+  {
+   "id": 9202,
+   "hash": "3f50934e9a1c5d2e",
+   "card": {
+    "question": "원 안에 세로선과 아래로 벌어진 두 갈래 선이 있는 평화와 반전의 상징은 무엇일까요?",
+    "answer": "평화 기호",
+    "also": [
+     "평화 마크",
+     "피스 마크",
+     "피스 심볼"
+    ],
+    "hint": "영국 예술가 제럴드 홀텀이 고안한 것으로 알려졌습니다.",
+    "explain": "원 안의 선은 깃발로 글자를 전하는 자세 두 가지를 겹친 것으로 알려져 있습니다. 가운데 세로선이 D, 아래로 벌어지는 두 선이 N을 나타내며, 둘을 합치면 핵 군축을 뜻하는 영어 표현의 머리글자가 됩니다.",
+    "path": "생활·상식 > 기호·상징·표지 > 기호·아이콘",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "both",
+     "issues": [
+      {
+       "key": "Q9",
+       "text": "",
+       "why": "\"평화와 반전의 상징\"에서 평화에 마크·기호를 붙이면 답(평화 마크도 같음) / 모자란 단서: \"평화\"가 질문에 그대로 있음 / 평화 → 평화 기호(갈래말 \"기호\"만 붙임)",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "고안자 이름은 답을 모르는 사람에게 이어지지 않음",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "explain"
+   ],
+   "finalAnswers": [
+    "평화 기호",
+    "평화 마크",
+    "피스 마크",
+    "피스 심볼"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 12817,
+   "hash": "09730a1a8701957a",
+   "card": {
+    "question": "뚜껑이 열린 화장품 통과 숫자를 조합한 그림 기호가 나타내는 정보는 무엇일까요?",
+    "answer": "개봉 후 사용기간",
+    "also": [
+     "개봉 후 사용기한",
+     "PAO",
+     "PAO 기호",
+     "개봉 후 사용기간 표시",
+     "개봉 후 사용 가능 기간"
+    ],
+    "hint": "유럽연합에서는 유통 수명이 30개월 이상인 화장품에 별도의 날짜를 적지 않아도 됩니다.",
+    "explain": "개봉 후 사용기간을 개월 수로 적을 때 숫자 옆에는 M이 붙습니다. 영어와 라틴어 등 여러 유럽 언어에서 달을 뜻하는 낱말의 첫 글자입니다.",
+    "path": "생활·상식 > 기호·상징·표지 > 기호·아이콘",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "EU의 날짜 표기 면제 기준은 제도 이야기라 그림의 뜻으로 이어지지 않음",
+       "by": "A"
+      },
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "EU 30개월",
+       "why": "맞는 사실: 유럽연합에서는 최소 유통 수명이 30개월을 넘는(초과하는) 화장품에 유통 기한 날짜를 적지 않아도 된다."
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "개봉 후 사용기간",
+    "개봉 후 사용기한",
+    "PAO",
+    "PAO 기호",
+    "개봉 후 사용기간 표시",
+    "개봉 후 사용 가능 기간",
+    "개봉 후 유효기간"
+   ],
+   "values": {
+    "addAlso": [
+     "개봉 후 유효기간"
+    ]
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "EU 30개월",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "EU 30개월",
+       "url": "https://en.wikipedia.org/w/index.php?title=Period-after-opening_symbol&action=raw",
+       "quote": "cosmetics products with a shelf life of at least 30 months are not required to carry"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "EU 30개월 이상은 날짜 생략",
+       "url": "https://en.wikipedia.org/w/index.php?title=Period-after-opening_symbol&action=raw",
+       "quote": "cosmetics products with a shelf life of at least 30 months are not required to carry"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "wrong",
+      "url": "https://www.legislation.gov.uk/eur/2009/1223/article/19",
+      "quote": "shall not be mandatory for cosmetic products with a minimum durability of more than 30 months",
+      "gist": "법 조문(EU 1223/2009 영국 보존본)은 30개월 '초과'일 때 날짜 의무가 없음. '30개월 이상'은 경계값만 어긋남(3eco · CosmeticOBS도 초과로 적음)"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "M은 달",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "M은 달",
+       "url": "https://en.wikipedia.org/w/index.php?title=Period-after-opening_symbol&action=raw",
+       "quote": "followed by the letter \"M\""
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "M은 달의 첫 글자",
+       "url": "https://en.wikipedia.org/w/index.php?title=Period-after-opening_symbol&action=raw",
+       "quote": "The letter \"M\" is the initial for the word [[wikt:month|month]] not only in"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://client.cosmeticobs.com/en/articles/cosmetics-glossary-5/period-after-opening-55",
+      "quote": "symbolised by a figure following by the letter M"
+     }
+    }
+   ]
+  },
+  {
+   "id": 3877,
+   "hash": "10df36cff531e594",
+   "card": {
+    "question": "일본 제국 해군이 썼고 해상자위대 함선에도 이어지는 붉은 해에서 햇살이 뻗는 군함기는 무엇일까요?",
+    "answer": "욱일기",
+    "also": [
+     "욱일승천기",
+     "전범기"
+    ],
+    "hint": "군함기에 그려진 햇살은 열여섯 줄입니다.",
+    "explain": "욱일기는 한국과 중국 등에서 논란이 됩니다. 일본은 2018년 10월 5일 관함식에 참가하지 않겠다고 발표했습니다.",
+    "path": "생활·상식 > 기호·상징·표지 > 국기·국장",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "differ": true,
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "햇살이 뻗는 군함기라는 질문을 줄 수만 더해 되풀이함",
+       "by": "A"
+      },
+      {
+       "key": "story",
+       "text": "",
+       "why": "햇살 수를 안다고 이름이 떠오르지 않는다 — 질문이 이미 햇살을 말했다",
+       "by": "B"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "both",
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "왜 논란인지는 빠지고, 관함식 불참은 까닭(깃발 제거 요청)이 없어 앞 문장과 이어지지 않는 곁가지",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "욱일기",
+    "욱일승천기"
+   ],
+   "values": {
+    "removeAlso": [
+     "전범기"
+    ]
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "16줄",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "16줄",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9A%B1%EC%9D%BC%EA%B8%B0&action=raw",
+       "quote": "16선이 그려진 깃발은 해상자위대의 깃발"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Rising_Sun_Flag&action=raw",
+      "quote": "The flag with the off-set sun and 16 rays is the ensign of the Maritime Self-Defense Force"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "2018년 10월 5일 불참 발표",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "2018년 10월 5일 불참 발표",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9A%B1%EC%9D%BC%EA%B8%B0&action=raw",
+       "quote": "일본은 2018년 10월 5일 한국의 욱일기 제거 요청을 받아들일 수 없어 관함식에 참석하지 않는다고 발표했다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2018년 10월 5일 불참 발표",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9A%B1%EC%9D%BC%EA%B8%B0&action=raw",
+       "quote": "일본은 2018년 10월 5일 한국의 욱일기 제거 요청을 받아들일 수 없어 관함식에 참석하지 않는다고 발표했다"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://mobile.newsis.com/view/NISX20181005_0000435568",
+      "quote": "일본 해상 자위대 함정이 참가하지 못하게 된 것에 대해 유감스럽게 생각하며",
+      "gist": "2018/10/05 등록 기사: 일본의 국제관함식 불참"
+     }
+    }
+   ]
+  },
+  {
+   "id": 4573,
+   "hash": "b3cf2130f280a790",
+   "card": {
+    "question": "화음의 음들을 보통 낮은 음부터 차례로 펼쳐 연주하며, 아주 빠르게 칠 때 악보에 세로 물결선으로 적는 연주법은 무엇일까요?",
+    "answer": "아르페지오",
+    "also": [
+     "분산화음",
+     "아르페지오 주법",
+     "펼침화음"
+    ],
+    "hint": "베토벤의 '월광 소나타' 첫머리와 반주에서 들을 수 있습니다.",
+    "explain": "이름은 '하프를 타다'라는 뜻의 이탈리아어 동사에서 왔습니다.",
+    "path": "문화·예술 > 음악 이론·악기 > 악보·기호",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "voice",
+       "text": "첫머리와 반주에서 들을 수 있습니다",
+       "why": "\"첫머리와 반주\"가 나란히 놓일 말이 아니라 번역 투(첫머리의 반주에서 · 첫머리부터 반주로)",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "아르페지오",
+    "분산화음",
+    "아르페지오 주법",
+    "펼침화음",
+    "펼친화음",
+    "층거리꾸밈음"
+   ],
+   "values": {
+    "addAlso": [
+     "펼친화음",
+     "층거리꾸밈음"
+    ]
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "월광 소나타",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "월광 소나타",
+       "url": "https://en.wikipedia.org/w/index.php?title=Arpeggio&action=raw",
+       "quote": "Arpeggios open Beethoven's \"[[Moonlight Sonata]]\" and continue as accompaniment"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "월광 소나타 첫머리와 반주",
+       "url": "https://en.wikipedia.org/w/index.php?title=Arpeggio&action=raw",
+       "quote": "and continue as accompaniment"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://musictheory.pugetsound.edu/mt21c/ArpeggiatedAccompaniments.html",
+      "quote": "arpeggios in one part and a bass line in octaves in a lower part",
+      "gist": "월광 소나타를 아르페지오 반주의 예로 듦"
+     }
+    }
+   ]
+  },
+  {
+   "id": 9592,
+   "hash": "b43b57096d59225f",
+   "card": {
+    "question": "현의 진동을 전기 신호로 바꿔 앰프와 스피커로 소리를 내는 기타는 무엇일까요?",
+    "answer": "일렉트릭 기타",
+    "also": [
+     "전기 기타",
+     "일렉기타",
+     "일렉",
+     "일렉트로닉 기타"
+    ],
+    "hint": "악기점에서 ‘통으로 울리는 걸로 살까, 앰프에 꽂는 걸로 살까?’ 하고 고를 때 뒤쪽에 해당합니다. 흔히 이름의 앞 두 글자만 따서 부릅니다.",
+    "explain": "일렉트릭 기타의 초기 개발에는 하와이 음악이 한몫했습니다. 기타가 주선율을 맡았지만 통기타 소리로는 많은 관객에게 들려주기에 부족했죠. 조지 보챔프는 공명 장치가 달린 스틸 기타에 자석을 쓰는 픽업을 달고 전기 신호를 증폭해 소리를 키웠습니다.",
+    "path": "문화·예술 > 음악 이론·악기 > 관현악기",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "both",
+     "issues": [
+      {
+       "key": "Q9",
+       "text": "",
+       "why": "질문 낱말만 이으면 인정 답이 된다 / 모자란 단서: 유효한 인정 답 \"전기 기타\"가 질문의 \"전기 신호\"와 \"기타\"로 조립됨 / 전기 + 기타 → 전기 기타",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "leak",
+       "text": "",
+       "why": "\"이름의 앞 두 글자만 따서 부릅니다\"는 인정 답 \"일렉\"의 글자 수를 알려 주는 글자 단서",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "explain"
+   ],
+   "finalAnswers": [
+    "일렉트릭 기타",
+    "전기 기타",
+    "일렉기타",
+    "일렉",
+    "일렉트로닉 기타",
+    "전자 기타",
+    "일렉트로기타"
+   ],
+   "values": {
+    "addAlso": [
+     "전자 기타",
+     "일렉트로기타"
+    ]
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "앞 두 글자만 따서 부름",
+     "ev": [
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "앞 두 글자만 따서 부름"
+      }
+     ],
+     "line": {
+      "key": "hint7",
+      "v": "unverified",
+      "gist": "'일렉'만 따로 줄여 부른다는 문서를 못 찾음: 표준국어대사전(표제어 없음), 우리말샘(일렉 기타만), 국문 위키 일렉 기타, DH 교육용 위키, 웹 검색(검색 화면의 글 제목에는 '일렉'이 보이나 연 문서로 확인 못 함)"
+     }
+    }
+   ]
+  },
+  {
+   "id": 9048,
+   "hash": "846dd8ab5278edf4",
+   "card": {
+    "question": "감자칩이 부서지거나 눅눅해진다는 불만에서 출발한 과자로 말안장 모양이 특징인 것은 무엇일까요?",
+    "answer": "프링글스",
+    "also": [
+     "Pringles",
+     "프링글즈"
+    ],
+    "hint": "이 과자의 곡면을 수학에서는 쌍곡포물면이라고 부릅니다.",
+    "explain": "처음 이 제품은 이름에 ‘감자칩’을 넣어 판매됐습니다. 다른 제조사들은 감자를 썰어 만든 제품에 그 이름을 써야 한다고 반발했습니다. 이 과자는 감자를 썰지 않고 감자를 넣은 반죽을 빚어 만들었기 때문입니다.",
+    "path": "생활·상식 > 브랜드·기업 > 기업 창업·역사",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "질문의 “말안장 모양”을 수학 용어로 바꿔 말한 것이라 새 길이 없다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "프링글스",
+    "Pringles",
+    "프링글즈"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "처음 이름에 '감자칩'을 넣었고 다른 제조사가 반죽 제품이라며 반발",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "처음 이름에 '감자칩'을 넣었고 다른 제조사가 반죽 제품이라며 반발",
+       "url": "https://en.wikipedia.org/w/index.php?title=Pringles&action=raw",
+       "quote": "other snack manufacturers objected, saying Pringles failed to meet the definition"
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "ok",
+      "url": "https://www.thedailymeal.com/1269978/are-pringles-actually-potato-chips-mystery",
+      "quote": "other snack companies took issue with their",
+      "gist": "처음 이름은 Pringles Newfangled Potato Chips, 다른 업체들이 문제 삼음"
+     }
+    }
+   ]
+  },
+  {
+   "id": 8711,
+   "hash": "4873e3f63983d19d",
+   "card": {
+    "question": "호멜에서 만든 돼지고기 통조림의 상표는 무엇일까요?",
+    "answer": "스팸",
+    "also": [
+     "Spam",
+     "스팸 햄"
+    ],
+    "hint": "제품 이름 공모에서 뽑힌 사람은 100달러를 받았습니다.",
+    "explain": "몬티 파이선의 코미디에서 이 통조림 이름이 쉴 새 없이 나옵니다. 그렇게 되풀이되던 이름이 원치 않는데도 날아드는 전자 메시지, 특히 이메일을 가리키는 말로 쓰이게 됐습니다.",
+    "path": "생활·상식 > 브랜드·기업 > 상표가 된 상품명",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "공모 상금은 답을 모르는 사람을 이름으로 데려가지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "스팸",
+    "Spam",
+    "스팸 햄"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "이름 공모 100달러",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "이름 공모 100달러",
+       "url": "https://en.wikipedia.org/w/index.php?title=Spam_(food)&action=raw",
+       "quote": "won a competition to name the new item and received {{US dollar|100|1937}}."
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://www.mnopedia.org/thing/spam",
+      "quote": "Jay Hormel awarded Kenneth Daigneau a $100 prize for suggesting the name SPAM"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "이름 공모 당선자가 100달러를 받음",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "이름 공모 당선자가 100달러를 받음",
+       "url": "https://en.wikipedia.org/w/index.php?title=Spam_(food)&action=raw",
+       "quote": "won a competition to name the new item and received"
+      }
+     ],
+     "line": {
+      "key": "hint6",
+      "v": "ok",
+      "url": "https://www.mnopedia.org/thing/spam",
+      "quote": "Jay Hormel awarded Kenneth Daigneau a $100 prize for suggesting the name SPAM"
+     }
+    }
+   ]
+  },
+  {
+   "id": 9837,
+   "hash": "ec1de1bc51a4d046",
+   "card": {
+    "question": "중세 필사본을 꾸미는 작은 삽화에서 출발해 소형 그림을 가리키게 된 말은 무엇일까요?",
+    "answer": "미니어처",
+    "also": [
+     "미니아추어",
+     "미니아튀르",
+     "세밀화"
+    ],
+    "hint": "이런 삽화가 실리던 책은 큰 판형에서 더 작은 판형으로 바뀌었습니다.",
+    "explain": "미니어처라는 이름의 뿌리는 필사본에 쓴 물감에 있습니다. 초기 필사본에서는 붉은 안료인 미니움으로 삽화를 칠하거나 테두리를 그렸습니다. 이 그림들이 대체로 작아서 나중에는 작은 그림 전반에 미니어처라는 말을 쓰게 됐습니다.",
+    "path": "생활·상식 > 세계 언어·어원 > 라틴어·그리스어 어근",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "책 판형이 바뀐 연혁은 말 이름으로 이어지지 않고, 작다는 점은 질문이 이미 말한다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "미니어처",
+    "미니아추어",
+    "미니아튀르",
+    "세밀화",
+    "미니어쳐"
+   ],
+   "values": {
+    "addAlso": [
+     "미니어쳐"
+    ]
+   },
+   "known": []
+  },
+  {
+   "id": 7091,
+   "hash": "4f318a64700fd800",
+   "card": {
+    "question": "키보드에서 왼쪽 위에서 오른쪽 아래로 비스듬히 그은 기호입니다. 한국어 윈도의 파일 경로에서는 원화 기호로 보이기도 하는 이 기호는 무엇일까요?",
+    "answer": "역슬래시",
+    "also": [
+     "백슬래시",
+     "역사선",
+     "백슬래쉬",
+     "역슬래쉬",
+     "역빗금"
+    ],
+    "hint": "프로그래밍에서 줄바꿈 같은 특수 문자를 나타낼 때 다른 문자 앞에 붙입니다.",
+    "explain": "1961년 밥 베머가 ASCII 위원회에 제안해 넣었고, 일본 규격은 같은 자리에 엔화 기호(¥)를 넣었습니다.",
+    "path": "생활·상식 > 기호·상징·표지 > 기호·아이콘",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "voice",
+       "text": "1961년 밥 베머가 ASCII 위원회에 제안해 넣었고",
+       "why": "무엇을 넣었는지(역슬래시를) 목적어가 빠져 문장이 서지 않는다",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "역슬래시",
+    "백슬래시",
+    "역사선",
+    "백슬래쉬",
+    "역슬래쉬",
+    "역빗금",
+    "backslash"
+   ],
+   "values": {
+    "addAlso": [
+     "backslash"
+    ]
+   },
+   "known": [
+    {
+     "at": "exp",
+     "text": "1961년 베머의 제안",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1961년 베머의 제안",
+       "url": "https://en.wikipedia.org/w/index.php?title=Backslash&action=raw",
+       "quote": "In September 1961, IBM's Bob Bemer proposed"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1961년 베머의 ASCII 제안",
+       "url": "https://en.wikipedia.org/w/index.php?title=Backslash&action=raw",
+       "quote": "In September 1961, IBM's Bob Bemer proposed to the"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "differ",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%97%AD%EC%8A%AC%EB%9E%98%EC%8B%9C&action=raw",
+      "quote": "[[1960년]]에 [[밥 베머]]가 [[ASCII]] 문자 집합을 만들면서 추가하였다",
+      "gist": "국문 위키는 1960년, 일본어 위키(영문의 번역)는 1961년 9월 제안. 위키와 따로 쓴 1961년 근거는 못 찾음(CHM · IEEE CS · Shady Characters에는 그 해가 없음)"
+     }
+    }
+   ]
+  },
+  {
+   "id": 9037,
+   "hash": "a8cdb7860f145c01",
+   "card": {
+    "question": "두 장의 초콜릿 쿠키 사이에 하얀 크림을 넣은 나비스코의 과자는 무엇일까요?",
+    "answer": "오레오",
+    "also": [
+     "Oreo"
+    ],
+    "hint": "옛 공장이 있던 뉴욕 9번가의 한 구간에는 2002년에 이 과자의 이름이 붙었습니다.",
+    "explain": "이 과자보다 먼저 1908년에 선샤인의 하이드록스가 나왔습니다. 나비스코가 1912년에 처음 선보인 오레오는 그 샌드 쿠키를 본떠 만든 제품이었습니다.",
+    "path": "생활·상식 > 브랜드·기업 > 기업 창업·역사",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "옛 공장 거리 이름은 답을 모르는 사람에게 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "오레오",
+    "Oreo"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "9번가 구간에 2002년 이름",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "9번가 구간에 2002년 이름",
+       "url": "https://en.wikipedia.org/w/index.php?title=Oreo&action=raw",
+       "quote": "was ceremonially named as \"Oreo Way\"."
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://barrypopik.com/new_york_city/entry/oreo",
+      "quote": "Did you know that, since 2002",
+      "gist": "2002년부터 'Oreo Way'(옛 나비스코 건물 구간)"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1908년 하이드록스를 본뜸",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1908년 하이드록스를 본뜸",
+       "url": "https://en.wikipedia.org/w/index.php?title=Oreo&action=raw",
+       "quote": "Oreo cookies are an imitation of the [[Hydrox]] chocolate cream-centered cookie introduced in 1908"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1908년 선샤인 하이드록스를 본뜬 1912년 제품",
+       "url": "https://en.wikipedia.org/w/index.php?title=Oreo&action=raw",
+       "quote": "It was launched as an imitation of the original [[Hydrox]] cookie manufactured by [[Sunshine Biscuits|Sunshine]] company, which was introduced in 1908."
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hydrox&action=raw",
+      "quote": "[[Oreo]] was created in 1912 as an imitation of Hydrox",
+      "gist": "Hydrox는 1908년 출시"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "2002년 9번가 한 구간에 과자 이름",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2002년 9번가 한 구간에 과자 이름",
+       "url": "https://en.wikipedia.org/w/index.php?title=Oreo&action=raw",
+       "quote": "In 2002, this same block of [[Ninth Avenue (Manhattan)|Ninth Avenue]] was ceremonially named as \"Oreo Way\"."
+      }
+     ],
+     "line": {
+      "key": "hint6",
+      "v": "ok",
+      "url": "https://barrypopik.com/new_york_city/entry/oreo",
+      "quote": "Did you know that, since 2002",
+      "gist": "2002년부터 'Oreo Way'(옛 나비스코 건물 구간)"
+     }
+    }
+   ]
+  },
+  {
+   "id": 306,
+   "hash": "2004c7522eb17d6a",
+   "card": {
+    "question": "나이키가 승리의 여신 니케의 날개에서 착안해 만든 곡선 로고의 이름은 무엇일까요?",
+    "answer": "스우시",
+    "also": [
+     "스우쉬",
+     "스우시 로고",
+     "Swoosh"
+    ],
+    "hint": "운동화 옆면에서 볼 수 있는, 체크 표시처럼 끝이 휘어 올라간 마크입니다.",
+    "explain": "1971년 포틀랜드 주립대의 그래픽디자인 학생 캐럴린 데이비슨이 만들었습니다. 이 로고의 대가로 받은 돈은 35달러였습니다.",
+    "path": "생활·상식 > 브랜드·기업 > 로고·상징",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "“곡선 로고”를 모양 말로 다시 풀었을 뿐 이름을 떠올릴 길이 없다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "스우시",
+    "스우쉬",
+    "스우시 로고",
+    "Swoosh",
+    "나이키 스우시",
+    "스우시 마크"
+   ],
+   "values": {
+    "addAlso": [
+     "나이키 스우시",
+     "스우시 마크"
+    ]
+   },
+   "known": [
+    {
+     "at": "exp",
+     "text": "1971년 데이비슨 · 35달러",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1971년 데이비슨 · 35달러",
+       "url": "https://en.wikipedia.org/w/index.php?title=Swoosh&action=raw",
+       "quote": "for which she was paid $35."
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://about.nike.com/en/magazine/nike-swoosh-logo-history",
+      "quote": "created by a Portland State University student for $35"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "포틀랜드 주립대 학생",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "포틀랜드 주립대 학생",
+       "url": "https://en.wikipedia.org/w/index.php?title=Swoosh&action=raw",
+       "quote": "while she was a [[graphic design]] student at Portland State University."
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1971년 포틀랜드 주립대 학생 데이비슨, 35달러",
+       "url": "https://en.wikipedia.org/w/index.php?title=Swoosh&action=raw",
+       "quote": "For her services, the company paid her $35"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://about.nike.com/en/magazine/nike-swoosh-logo-history",
+      "quote": "created by a Portland State University student for $35"
+     }
+    }
+   ]
+  },
+  {
+   "id": 4304,
+   "hash": "3c1710bc118bf6d8",
+   "card": {
+    "question": "층 사이로 사람을 나르는 움직이는 계단으로, 찰스 시버거가 1900년 파리 만국박람회에 맞춰 상표로 등록한 이름은 무엇일까요?",
+    "answer": "에스컬레이터",
+    "also": [],
+    "hint": "찰스 시버거는 계단을 뜻하는 라틴어를 바탕으로 이 이름을 지었습니다.",
+    "explain": "독점 상표이던 동안 다른 회사들은 모터스테어나 전기 계단 같은 이름으로 제품을 팔아야 했습니다. 1950년 일반 명사라는 판정을 받았습니다.",
+    "path": "생활·상식 > 브랜드·기업 > 상표가 된 상품명",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "라틴어 어원은 라틴어를 모르는 사람을 답으로 데려가지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "에스컬레이터",
+    "자동계단"
+   ],
+   "values": {
+    "addAlso": [
+     "자동계단"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "시버거가 1900년 박람회에 맞춰 상표 등록",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "시버거가 1900년 박람회에 맞춰 상표 등록",
+       "url": "https://en.wikipedia.org/w/index.php?title=Escalator&action=raw",
+       "quote": "to coincide with his device's debut at the ''Exposition universelle''."
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1900년 파리 박람회에 맞춰 시버거가 상표 등록",
+       "url": "https://en.wikipedia.org/w/index.php?title=Escalator&action=raw",
+       "quote": "Seeberger [[trademark]]ed the word \"escalator\" in 1900, to coincide with his device's debut"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://www.weirdsciencehistory.com/articles/the-department-store-that-served-brandy-at-the-top-of-its-moving-staircase",
+      "quote": "He trademarked “Escalator” in 1900"
+     }
+    }
+   ]
+  },
+  {
+   "id": 9802,
+   "hash": "c9943aceda268038",
+   "card": {
+    "question": "쓸모에 비해 유지비가 지나치게 많이 들고 처분하기도 어려운 소유물을 빗대어 이르는 동물 이름은 무엇일까요?",
+    "answer": "흰 코끼리",
+    "also": [
+     "하얀 코끼리",
+     "백색 코끼리"
+    ],
+    "hint": "미국 야구팀 오클랜드 애슬레틱스는 상대가 붙인 이 별명을 받아들여 팀의 상징으로 썼습니다.",
+    "explain": "흰 코끼리라는 말에는 옛 국왕의 선물 이야기가 전해집니다. 왕은 사이가 좋지 않은 신하에게 흰 코끼리를 선물했습니다. 받은 사람에게는 돌보는 데 큰돈이 들고 처분하기도 어려운 선물이었죠. 그래서 흰 코끼리는 갖고 있기에도 남에게 넘기기에도 곤란한 물건을 가리키게 됐습니다.",
+    "path": "생활·상식 > 기호·상징·표지 > 색의 상징",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "한 야구팀의 상징 이야기는 답을 모르는 사람에게 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "흰 코끼리",
+    "하얀 코끼리",
+    "백색 코끼리",
+    "화이트 엘리펀트"
+   ],
+   "values": {
+    "cat": "생활·상식 > 세계 언어·어원 > 외국어 표현",
+    "addAlso": [
+     "화이트 엘리펀트"
+    ]
+   },
+   "known": []
+  },
+  {
+   "id": 10459,
+   "hash": "8cca9cdc6657252e",
+   "card": {
+    "question": "투르 드 프랑스에서 1919년부터 종합 순위 선두에게 입혀 온 경기복은 무엇일까요?",
+    "answer": "옐로 저지",
+    "also": [
+     "노란 저지",
+     "마이요 존",
+     "옐로우 저지",
+     "마요 존"
+    ],
+    "hint": "공식 대회 기록에 따르면 처음 입은 선수는 프랑스의 외젠 크리스토프입니다.",
+    "explain": "옐로 저지의 색을 두고는 대회를 주최했던 신문 《로토》의 종이 색에서 따왔다는 이야기가 있습니다.",
+    "path": "생활·상식 > 기호·상징·표지 > 색의 상징",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "처음 입은 선수 이름은 답을 모르는 사람에게 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "옐로 저지",
+    "노란 저지",
+    "마이요 존",
+    "옐로우 저지",
+    "마요 존",
+    "마이요 존느",
+    "노란색 저지",
+    "옐로 져지"
+   ],
+   "values": {
+    "addAlso": [
+     "마이요 존느",
+     "노란색 저지",
+     "옐로 져지"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "1919년부터 종합 선두가 입음",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1919년부터 종합 선두가 입음",
+       "url": "https://en.wikipedia.org/w/index.php?title=General_classification_in_the_Tour_de_France&action=raw",
+       "quote": "the leader of the general classification has worn the '''yellow jersey'''"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1919년부터 종합 선두가 입는 옷",
+       "url": "https://en.wikipedia.org/w/index.php?title=General_classification_in_the_Tour_de_France&action=raw",
+       "quote": "Since [[1919 Tour de France|1919]], the leader of the general classification has worn the '''yellow jersey'''"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://www.eurosport.co.uk/cycling/tour-de-france/2019/re-cycle-when-eugene-christophe-wore-the-tour-de-france-s-first-yellow-jersey_sto7378555/story.shtml",
+      "quote": "first worn by the Frenchman Eugène Christophe on 19th July 1919"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "공식 기록의 첫 착용 크리스토프",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "공식 기록의 첫 착용 크리스토프",
+       "url": "https://en.wikipedia.org/w/index.php?title=General_classification_in_the_Tour_de_France&action=raw",
+       "quote": "the first yellow jersey was worn by the Frenchman [[Eugène Christophe]]"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "공식 기록의 첫 착용자는 크리스토프",
+       "url": "https://en.wikipedia.org/w/index.php?title=General_classification_in_the_Tour_de_France&action=raw",
+       "quote": "According to the official history, the first yellow jersey was worn by the Frenchman [[Eugène Christophe]]"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://www.eurosport.co.uk/cycling/tour-de-france/2019/re-cycle-when-eugene-christophe-wore-the-tour-de-france-s-first-yellow-jersey_sto7378555/story.shtml",
+      "quote": "first worn by the Frenchman Eugène Christophe on 19th July 1919"
+     }
+    }
+   ]
+  },
+  {
+   "id": 5596,
+   "hash": "63f9d0a7247fcdb8",
+   "card": {
+    "question": "노란 동그라미 안에 두 눈과 활짝 웃는 입을 넣은 얼굴 그림으로, 1963년 화가 하비 볼이 보험 회사의 의뢰로 그린 그림은 무엇일까요?",
+    "answer": "스마일리",
+    "also": [
+     "스마일 마크",
+     "스마일리 페이스",
+     "스마일 페이스"
+    ],
+    "hint": "그림을 그리는 데 걸린 시간은 10분, 받은 돈은 45달러였습니다.",
+    "explain": "이 그림은 합병 뒤 직원들의 사기를 높이려던 회사의 의뢰에서 나왔습니다. 볼이 1971년 상표 등록을 시도했을 때는 이미 공공 영역에 들어가 등록할 수 없었습니다.",
+    "path": "생활·상식 > 기호·상징·표지 > 기호·아이콘",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "작업 시간과 보수는 답으로 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "스마일리",
+    "스마일 마크",
+    "스마일리 페이스",
+    "스마일 페이스",
+    "스마일리 마크"
+   ],
+   "values": {
+    "addAlso": [
+     "스마일리 마크"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "1963년 하비 볼, 보험 회사 의뢰",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1963년 하비 볼, 보험 회사 의뢰",
+       "url": "https://en.wikipedia.org/w/index.php?title=Harvey_Ball&action=raw",
+       "quote": "Ball was approached by marketing director Joy Young of State Mutual Life Assurance Company in 1963"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1963년 하비 볼이 보험사 의뢰로 그린 웃는 얼굴",
+       "url": "https://en.wikipedia.org/w/index.php?title=Harvey_Ball&action=raw",
+       "quote": "Ball was approached by marketing director Joy Young of State Mutual Life Assurance Company in 1963"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://www.history.com/articles/smiley-face-history",
+      "quote": "hired graphic artist Harvey Ross Ball in 1963"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "10분, 45달러",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "10분, 45달러",
+       "url": "https://en.wikipedia.org/w/index.php?title=Smiley&action=raw",
+       "quote": "Ball completed the happy face in ten minutes and was paid $45"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://www.cnbc.com/2019/09/12/the-man-behind-the-smiley-face-symbol-was-paid-45-for-his-design.html",
+      "quote": "He was paid $45 for his 10 minutes of work"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1971년 상표 등록 실패",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1971년 상표 등록 실패",
+       "url": "https://en.wikipedia.org/w/index.php?title=Harvey_Ball&action=raw",
+       "quote": "Ball attempted to trademark the design in 1971"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "single",
+      "gist": "1971년이라는 해를 함께 적은 다른 문서를 못 찾음. faroutmagazine 은 특허 문의 때 이미 공공 영역이라는 답을 들었다고만 하고 해가 없음. history.com·cnbc·mymodernmet·neatorama·rushordertees·영문 Smiley 위키도 확인(smithsonian·benzinga 는 열리지 않음)"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "10분 · 45달러",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "10분 · 45달러",
+       "url": "https://en.wikipedia.org/w/index.php?title=Smiley&action=raw",
+       "quote": "Ball completed the happy face in ten minutes and was paid $45"
+      }
+     ],
+     "line": {
+      "key": "hint6",
+      "v": "ok",
+      "url": "https://www.cnbc.com/2019/09/12/the-man-behind-the-smiley-face-symbol-was-paid-45-for-his-design.html",
+      "quote": "He was paid $45 for his 10 minutes of work"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1971년 등록 시도 때 이미 공공 영역",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1971년 등록 시도 때 이미 공공 영역",
+       "url": "https://en.wikipedia.org/w/index.php?title=Harvey_Ball&action=raw",
+       "quote": "He was informed that the design by this stage was already in the [[public domain]]"
+      }
+     ],
+     "line": {
+      "key": "exp8",
+      "v": "single",
+      "gist": "1971년이라는 해를 함께 적은 다른 문서를 못 찾음. faroutmagazine 은 특허 문의 때 이미 공공 영역이라는 답을 들었다고만 하고 해가 없음. history.com·cnbc·mymodernmet·neatorama·rushordertees·영문 Smiley 위키도 확인(smithsonian·benzinga 는 열리지 않음)"
+     }
+    }
+   ]
+  },
+  {
+   "id": 9038,
+   "hash": "598aadbff5ec89a7",
+   "card": {
+    "question": "영국 로운트리에서 시작한 초콜릿 웨이퍼 과자로 원래 네 줄을 나란히 붙인 제품은 무엇일까요?",
+    "answer": "킷캣",
+    "also": [
+     "Kit Kat",
+     "킷캇"
+    ],
+    "hint": "미국에서는 허쉬가 판매권을 얻어 대신 판매합니다.",
+    "explain": "로운트리의 요크 공장에서 일하던 직원이 건의함에 쪽지를 넣었습니다. 일하러 갈 때 먹을거리와 함께 챙길 수 있는 초콜릿 바를 만들어 달라는 내용이었고, 그 제안에서 첫 제품이 나왔습니다.",
+    "path": "생활·상식 > 브랜드·기업 > 기업 창업·역사",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "미국 판매권 사정은 답을 모르는 사람을 이름으로 데려가지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "킷캣",
+    "Kit Kat",
+    "킷캇"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "요크 공장 직원의 건의에서 첫 제품",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "요크 공장 직원의 건의에서 첫 제품",
+       "url": "https://en.wikipedia.org/w/index.php?title=KitKat&action=raw",
+       "quote": "put a suggestion in the recommendation box for \"a chocolate bar that a man could take to work in his pack up\""
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "ok",
+      "url": "https://confectionerynews.com/Article/2019/05/03/How-Rowntree-s-KitKat-broke-the-snacking-mould-LISTEN",
+      "quote": "a factory worker left a note in the company suggestion box"
+     }
+    }
+   ]
+  },
+  {
+   "id": 1501,
+   "hash": "942dc31509bc7c17",
+   "card": {
+    "question": "빅맥을 파는 햄버거 회사로, 매장 양옆의 노란 아치가 M자 로고로 바뀐 회사는 어디일까요?",
+    "answer": "맥도날드",
+    "also": [
+     "맥도널드"
+    ],
+    "hint": "장난감이나 책을 끼워 주는 어린이 세트 '해피밀'로도 유명합니다.",
+    "explain": "눈에 띄는 가게를 만들려던 리처드의 반원 스케치가 출발점이었고, 건축가 스탠리 메스턴 등이 아치를 설계했습니다.",
+    "path": "생활·상식 > 브랜드·기업 > 로고·상징",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "voice",
+       "text": "리처드의 반원 스케치",
+       "why": "리처드가 누구인지(창업 형제) 풀이 없이 갑자기 나온다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "맥도날드",
+    "맥도널드",
+    "McDonald's",
+    "맥날"
+   ],
+   "values": {
+    "addAlso": [
+     "McDonald's",
+     "맥날"
+    ]
+   },
+   "known": []
+  },
+  {
+   "id": 13996,
+   "hash": "1f7aa00c4a7985b9",
+   "card": {
+    "question": "미국에서 인질이 된 가족의 무사 귀환을 바라며 나무에 묶었던 상징물을 색깔까지 넣어 무엇이라 할까요?",
+    "answer": "노란 리본",
+    "also": [
+     "옐로 리본"
+    ],
+    "hint": "개나리꽃 빛깔의 가느다란 띠를 고리 모양으로 접어 옷깃에 달기도 합니다.",
+    "explain": "노란 리본은 1979년 인질로 잡힌 미국 외교관의 아내가 집 앞 나무에 묶으면서 더 널리 알려졌습니다. 1981년 인질들이 돌아왔을 때는 귀환을 축하하는 자리에도 등장했죠.",
+    "path": "생활·상식 > 기호·상징·표지 > 색의 상징",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "leak",
+       "text": "",
+       "why": "“개나리꽃 빛깔의 가느다란 띠”가 노란 리본을 낱말 그대로 옮긴 말이라 번역만 하면 답이 된다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "노란 리본",
+    "옐로 리본",
+    "노랑 리본"
+   ],
+   "values": {
+    "addAlso": [
+     "노랑 리본"
+    ]
+   },
+   "known": [
+    {
+     "at": "exp",
+     "text": "1981년 귀환 축하",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1981년 귀환 축하",
+       "url": "https://en.wikipedia.org/w/index.php?title=Yellow_ribbon&action=raw",
+       "quote": "Yellow ribbons featured prominently in the celebrations of their return home in January 1981."
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1981년 귀환 축하에도 등장",
+       "url": "https://en.wikipedia.org/w/index.php?title=Yellow_ribbon&action=raw",
+       "quote": "Yellow ribbons featured prominently in the celebrations of their return home in January 1981."
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://diplomacy.state.gov/stories/yellow-ribbon-hostages/",
+      "quote": "homemade signs and yellow ribbons welcoming the released hostages"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1979년 외교관 아내가 집 앞 나무에",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1979년 외교관 아내가 집 앞 나무에",
+       "url": "https://en.wikipedia.org/w/index.php?title=Yellow_ribbon&action=raw",
+       "quote": "when Penelope Laingen, wife of [[Bruce Laingen]]"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?action=raw&title=Bruce_Laingen",
+      "quote": "around a tree on the lawn of her Maryland home",
+      "gist": "앞 문장에 December 1979"
+     }
+    }
+   ]
+  },
+  {
+   "id": 254,
+   "hash": "66138c8754bc1a38",
+   "card": {
+    "question": "제네바 협약에 따라 전쟁 지역의 의료·구호 요원을 보호하는 붉은 십자가 표장은 무엇일까요?",
+    "answer": "적십자",
+    "also": [
+     "적십자 표장"
+    ],
+    "hint": "오스만 제국에서는 붉은 초승달 모양의 표장을 쓰기 시작했습니다.",
+    "explain": "이 표장은 스위스 국기의 색을 뒤바꾼 것입니다.",
+    "path": "생활·상식 > 기호·상징·표지 > 색의 상징",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "다른 나라가 쓴 다른 표장 이야기는 질문의 “붉은 십자가”에 새로 보태는 길이 없다",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "적십자",
+    "적십자 표장",
+    "레드 크로스",
+    "적십자 마크"
+   ],
+   "values": {
+    "cat": "생활·상식 > 기호·상징·표지 > 기호·아이콘",
+    "addAlso": [
+     "레드 크로스",
+     "적십자 마크"
+    ]
+   },
+   "known": []
+  },
+  {
+   "id": 10298,
+   "hash": "d41a02c92cf225f9",
+   "card": {
+    "question": "영문 로고 끝 두 글자 사이의 빈 공간에 오른쪽 화살표가 숨어 있는 회사는 어디일까요?",
+    "answer": "페덱스",
+    "also": [
+     "FedEx",
+     "페덱스 익스프레스",
+     "Federal Express",
+     "페더럴 익스프레스"
+    ],
+    "hint": "샌프란시스코의 디자인 회사에서 일하던 린든 리더가 1994년에 로고를 디자인했습니다.",
+    "explain": "페덱스는 화살표가 드러나는 모양을 만들기 위해 유니버스와 푸투라라는 두 글꼴을 바탕으로 전용 글꼴을 만들었습니다.",
+    "path": "생활·상식 > 브랜드·기업 > 로고·상징",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "로고 디자이너의 이력은 답을 모르는 사람에게 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "페덱스",
+    "FedEx",
+    "페덱스 익스프레스",
+    "Federal Express",
+    "페더럴 익스프레스"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "1994년 린든 리더",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1994년 린든 리더",
+       "url": "https://en.wikipedia.org/w/index.php?title=FedEx&action=raw",
+       "quote": "designed in 1994 by Lindon Leader of Landor Associates, of San Francisco."
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://artcenter.edu/about/alumni/alumni-stories/lindon-leader.html",
+      "quote": "He designed it in 1994 while working in the San Francisco office of Landor Associates"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "샌프란시스코 회사의 린든 리더, 1994",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "샌프란시스코 회사의 린든 리더, 1994",
+       "url": "https://en.wikipedia.org/w/index.php?title=FedEx&action=raw",
+       "quote": "designed in 1994 by Lindon Leader of Landor Associates, of San Francisco"
+      }
+     ],
+     "line": {
+      "key": "hint6",
+      "v": "ok",
+      "url": "https://artcenter.edu/about/alumni/alumni-stories/lindon-leader.html",
+      "quote": "He designed it in 1994 while working in the San Francisco office of Landor Associates"
+     }
+    }
+   ]
+  }
+ ]
+}
