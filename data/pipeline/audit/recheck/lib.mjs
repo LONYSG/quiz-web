@@ -23,3 +23,5 @@ export function judge(answers) {
 }
 export function rng(seed) { let s = seed; return () => ((s = (s * 48271) % 2147483647) / 2147483647); }
 export function shuffle(a, rnd) { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+/** 재시험 뒤의 판(docs/33 6절) — REV(r3)는 시범 V169 의 파일이 쓴다 */
+export const REV31 = 'r3.1';
