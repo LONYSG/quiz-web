@@ -208,12 +208,12 @@ describe('R139 2-C 캐치마인드 규칙', () => {
       });
     const size = (v: unknown) => Buffer.byteLength(JSON.stringify(v));
     const normal = drawing(60, 120);
-    const heavy = drawing(DRAW.MAX_STROKES, DRAW.MAX_POINTS / 2);
+    const heavy = drawing(DRAW.MAX_STROKES, 1000);
     const raw20 = size(Array.from({ length: 20 }, () => normal));
     const thumb20 = size(Array.from({ length: 20 }, () => drawThumb(normal)));
     const rawHeavy = size(heavy);
     const thumbHeavy = size(drawThumb(heavy));
-    console.log(`[R139 2-C 그림 크기] 보통 한 장 ${size(normal)}B → ${size(drawThumb(normal))}B · 20장 ${raw20}B → ${thumb20}B · 가장 큰 한 장(선 ${DRAW.MAX_STROKES} × 점 ${DRAW.MAX_POINTS / 2}) ${rawHeavy}B → ${thumbHeavy}B`);
+    console.log(`[R139 2-C 그림 크기] 보통 한 장 ${size(normal)}B → ${size(drawThumb(normal))}B · 20장 ${raw20}B → ${thumb20}B · 가장 큰 한 장(선 ${DRAW.MAX_STROKES} × 점 ${1000}) ${rawHeavy}B → ${thumbHeavy}B`);
     expect(thumb20).toBeLessThan(raw20 / 2);
     // 모양은 격자 한 칸 안에서 같다: 줄인 점은 모두 원래 점을 줄인 것 가운데 하나
     const t0 = drawThumb(normal)[0]!;

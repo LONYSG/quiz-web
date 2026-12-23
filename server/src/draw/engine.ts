@@ -79,6 +79,8 @@ export interface DrawRound {
   keys: string[];
   participants: string[];
   strokes: DrawStroke[];
+  /** ★★★ R171 — 이번 차례에 받은 점 수(지운 것까지 — DRAW.MAX_POINTS_ROUND) */
+  pointsIn: number;
   solved: { accountId: string; ms: number }[];
   phase: 'draw' | 'reveal';
   phaseStartedAt: number;
@@ -404,6 +406,7 @@ function startRound(room: Room, now: number): boolean {
     keys: [],
     participants,
     strokes: [],
+    pointsIn: 0,
     solved: [],
     phase: 'draw',
     phaseStartedAt: now,
@@ -430,23 +433,38 @@ function startRound(room: Room, now: number): boolean {
 // ─────────────────────────────────────────────────────────────────────────────
 export type DrawResult = 'ok' | 'not_now' | 'bad';
 
-/** ★ 선 조각 — 같은 id 면 이어 붙이고 새 id 면 새 선 · 서버가 그대로 전원에게 */
-export function drawStroke(room: Room, accountId: string, p: { id: string; color: unknown; width: unknown; pts: unknown }): DrawResult {
-  const r = room.game?.draw?.cur;
-  if (!r || room.state !== 'DRAW' || r.phase !== 'draw') return 'not_now';
+/**
+ * ★ 선 조각 — 같은 id 면 이어 붙이고 새 id 면 새 선 · 서버가 그대로 전원에게
+ * ★★★ R171 — round = 그 선을 그은 차례 · t0 = 그 선을 긋기 시작한 때(서버 시각 · 없어도 됨 — 옛 화면 · 봇) · rr = 그때까지 제시어를 바꾼 횟수(다르면 옛 제시어의 선 — 새 그림에 섞지 않는다).
+ *   차례가 막 끝난 그림(정답 알림 · DRAW.TAIL_MS 안)에는 **끝나기 전에 긋기 시작한 선**의 조각만 받는다: 이미 있는 마지막 선에 잇거나, 첫 조각이 아직 안 왔던 선.
+ *   받으면 그림왕 투표에 쓸 작은 그림도 다시 만든다. 그 밖(다른 차례 · 늦음 · 끝난 뒤 시작 · 되돌린 선)은 거절.
+ */
+export function drawStroke(room: Room, accountId: string, p: { id: string; color: unknown; width: unknown; pts: unknown; round?: number | null; t0?: number | null; rr?: number | null }): DrawResult {
+  const run = room.game?.draw;
+  const r = run?.cur;
+  if (!run || !r || room.state !== 'DRAW') return 'not_now';
+  const tail = r.phase !== 'draw';
+  if (typeof p.round === 'number' && p.round !== r.no) return 'not_now';
+  if (tail && (run.king || typeof p.round !== 'number' || typeof p.t0 !== 'number' || p.t0 > r.phaseStartedAt + DRAW.TAIL_SLACK_MS || Date.now() - r.phaseStartedAt > DRAW.TAIL_MS)) return 'not_now';
   if (accountId !== r.drawer) return 'bad';
   if (!drawPointsOk(p.pts) || !isDrawColor(p.color) || typeof p.width !== 'number' || p.width < 1 || p.width > 60) return 'bad';
-  if (r.undone.has(p.id)) return 'bad';
+  if (r.undone.has(p.id) || (typeof p.rr === 'number' && p.rr !== r.rerolls)) return 'bad';
   let s = r.strokes.find((x) => x.id === p.id);
   if (s && s.kind === 'fill') return 'bad';
+  if (s && tail && s !== r.strokes[r.strokes.length - 1]) return 'bad';
+  if (r.pointsIn + p.pts.length / 2 > DRAW.MAX_POINTS_ROUND) return 'bad';
   if (!s) {
     if (r.strokes.length >= DRAW.MAX_STROKES) return 'bad';
     s = { id: p.id, color: p.color, width: Math.round(p.width), pts: [] };
     r.strokes.push(s);
-    pushHistory(room, r, { t: 'op', id: s.id });
+    if (!tail) pushHistory(room, r, { t: 'op', id: s.id });
   }
-  if (s.pts.length + p.pts.length > DRAW.MAX_POINTS * 2) return 'bad';
+  r.pointsIn += p.pts.length / 2;
   s.pts.push(...p.pts);
+  if (tail) {
+    const g = run.gallery.find((x) => x.no === r.no);
+    if (g) g.ops = drawThumb(r.strokes);
+  }
   emitRoom(room, 'draw.stroke', { round: r.no, id: s.id, color: s.color, width: s.width, pts: p.pts });
   return 'ok';
 }
@@ -574,7 +592,8 @@ export function drawReroll(room: Room, accountId: string): DrawResult {
   // ★★★ R139 2-C — 그림을 지운다(되돌리기로 살릴 수 없게 — 옛 선 id 는 undone 에 넣어 늦게 온 조각도 버림) · 남은 시간은 그대로(phaseEndsAt 안 건드림)
   for (const op of r.strokes) r.undone.add(op.id);
   r.strokes = [];
-  emitRoom(room, 'draw.clear', { round: r.no });
+  // ★★★ R171 — fresh = 새 그림: 그리는 사람 화면은 누르고 있던 선을 거기서 놓는다
+  emitRoom(room, 'draw.clear', { round: r.no, fresh: true });
   // ★ R090 — 다른 제시어면 옛 그림의 되돌리기 · 다시 실행도 버린다(지운 옛 그림이 새 제시어에 되살아나지 않게)
   r.hist = [];
   r.redo = [];

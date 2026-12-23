@@ -1235,7 +1235,7 @@ function registerRoomHandlers(socket: Socket): void {
   const drawReply = (s: typeof socket, r: string) => {
     if (r !== 'ok') s.emit('draw.rejected', { reason: r });
   };
-  onRoom<{ id: string; color: unknown; width: unknown; pts: unknown }>(
+  onRoom<{ id: string; color: unknown; width: unknown; pts: unknown; round: number | null; t0: number | null; rr: number | null }>(
     socket,
     'draw.stroke',
     {
@@ -1243,7 +1243,8 @@ function registerRoomHandlers(socket: Socket): void {
       parse: (raw) => {
         const obj = parseObject(raw);
         const id = parseString(obj?.id, 1, 32);
-        return obj && id !== null ? { id, color: obj.color, width: obj.width, pts: obj.pts } : null;
+        const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+        return obj && id !== null ? { id, color: obj.color, width: obj.width, pts: obj.pts, round: num(obj.round), t0: num(obj.t0), rr: num(obj.rr) } : null;
       },
     },
     ({ socket: s, room, session, payload }) => drawReply(s, drawStroke(room, session.accountId, payload)),

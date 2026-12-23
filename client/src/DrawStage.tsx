@@ -197,9 +197,25 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
   const roundKey = `${view.round}:${view.phase === 'reveal' ? 'r' : 'd'}`;
   // ★ R090 — 되돌리기 · 다시 실행 할 것 수(서버가 draw.hist 로 알림)
   const [hist, setHist] = useState(view.hist ?? { undo: 0, redo: 0 });
-  useEffect(() => {
-    ops.current = view.strokes.map((s) => ({ ...s, pts: [...s.pts] }));
+  // ★★★ R171 — 차례가 끝난 뒤 온 선 조각(끝나기 전에 긋던 선의 남은 점)이 있으면 정답 알림의 작은 그림을 다시 만든다
+  const [lateN, setLateN] = useState(0);
+  const phaseRef = useRef(view.phase);
+  phaseRef.current = view.phase;
+  // ★★★ R171 (찬종 12-23 "마지막 터치한 선들이 누락되어서 그림이 확정") — 누른 채 긋던 선은 여기서 마감해 남은 점을 보낸다(서버가 DRAW.TAIL_MS 동안 받는다).
+  //   서버 사본으로 바꾸고 mine 을 비우므로, 그 점은 다른 사람과 똑같이 서버가 돌려준 조각으로 다시 그려진다 → 모든 화면이 같은 그림
+  const adopt = (strokes: DrawStrokeView[]) => {
+    flush(true);
+    mine.current.clear();
+    ops.current = strokes.map((s) => ({ ...s, pts: [...s.pts] }));
     done.current = -1;
+  };
+  const adoptRef = useRef(adopt);
+  adoptRef.current = adopt;
+  // 끝 신호(draw.state)를 받은 그 순간 이미 서버 사본으로 바꾼 차례 — 아래 효과는 화면을 그린 뒤에 돌아서, 그 사이 온 마지막 조각을 덮어 지운다(사파리 엔진에서 잡힘)
+  const sealed = useRef<number | null>(null);
+  useEffect(() => {
+    if (view.phase !== 'reveal' || sealed.current !== view.round) adopt(view.strokes);
+    if (view.phase !== 'reveal') sealed.current = null; // 다음 판의 같은 번호 차례에 남지 않게
     setHist(view.hist ?? { undo: 0, redo: 0 });
     redraw();
     // ★ 라운드 · 단계가 바뀔 때만 서버 사본으로(그리는 중 보낸 조각이 사라지지 않게) — 늦게 들어오면 처음 그릴 때 전부
@@ -212,6 +228,7 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
       if (!s) ops.current.push((s = { id: p.id, kind: 'stroke', color: p.color, width: p.width, pts: [] }));
       if (!mine.current.has(p.id)) s.pts.push(...p.pts);
       schedule();
+      if (phaseRef.current === 'reveal' || sealed.current === p.round) setLateN((n) => n + 1);
     };
     const onFill = (p: { round: number; id: string; x: number; y: number; color: string }) => {
       if (p.round !== view.round || ops.current.some((x) => x.id === p.id)) return;
@@ -227,8 +244,13 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
       if (cur.current?.id === p.id) cur.current = null;
       schedule();
     };
-    const onClear = (p: { round: number }) => {
+    const onClear = (p: { round: number; fresh?: boolean }) => {
       if (p.round !== view.round) return;
+      // ★★★ R171 — 제시어를 바꿨다: 누르고 있던 선은 새 그림에 잇지 않는다(다시 눌러야 그어진다)
+      if (p.fresh) {
+        cur.current = null;
+        mine.current.clear();
+      }
       ops.current = [];
       done.current = -1;
       schedule();
@@ -249,6 +271,13 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
     const onHist = (p: { round: number; undo: number; redo: number }) => {
       if (p.round === view.round) setHist({ undo: p.undo, redo: p.redo });
     };
+    const onSeal = (p: { draw: DrawView | null }) => {
+      if (p.draw?.phase !== 'reveal' || p.draw.round !== view.round || sealed.current === view.round || phaseRef.current !== 'draw') return;
+      sealed.current = view.round;
+      adoptRef.current(p.draw.strokes);
+      schedule();
+    };
+    socket.on('draw.state', onSeal);
     socket.on('draw.stroke', onStroke);
     socket.on('draw.fill', onFill);
     socket.on('draw.undo', onUndo);
@@ -260,6 +289,7 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
       socket.off('draw.redo', onRedo);
       socket.off('draw.ops', onOps);
       socket.off('draw.hist', onHist);
+      socket.off('draw.state', onSeal);
       socket.off('draw.stroke', onStroke);
       socket.off('draw.fill', onFill);
       socket.off('draw.undo', onUndo);
@@ -403,7 +433,7 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
   const widthIdx = tool === 'eraser' ? eraseW : penW;
   const setWidthIdx = (i: number) => (tool === 'eraser' ? setEraseW : setPenW)(Math.max(0, Math.min(DRAW_WIDTH_STEPS.length - 1, i)));
   const mine = useRef(new Set<string>());
-  const cur = useRef<{ id: string; pending: number[]; last: number; lx: number; ly: number; color: string; width: number; sent: boolean; at: number } | null>(null);
+  const cur = useRef<{ id: string; pending: number[]; last: number; lx: number; ly: number; color: string; width: number; sent: boolean; at: number; round: number; t0: number; rr: number; by: string } | null>(null);
   const toLogical = (e: { clientX: number; clientY: number }) => {
     const r = canvas.current!.getBoundingClientRect();
     const clamp = (v: number) => Math.max(0, Math.min(G, Math.round(v)));
@@ -417,7 +447,8 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
     if (!final && !c.sent && zoomable && performance.now() - c.at < 90) return;
     if (c.pending.length > 0) {
       c.sent = true;
-      socket.emit('draw.stroke', { id: c.id, color: c.color, width: c.width, pts: c.pending });
+      // ★★★ R171 — round · t0(긋기 시작한 서버 시각) · rr(제시어를 바꾼 횟수): 차례가 막 끝난 그림의 마지막 선인지 서버가 가린다 · 한 번에 보내는 점은 상한(MAX_CHUNK)씩 나눈다(넘으면 조각째 거절된다)
+      for (let i = 0; i < c.pending.length; i += DRAW.MAX_CHUNK * 2) socket.emit('draw.stroke', { id: c.id, color: c.color, width: c.width, pts: c.pending.slice(i, i + DRAW.MAX_CHUNK * 2), round: c.round, t0: c.t0, rr: c.rr });
       c.pending = [];
       c.last = performance.now();
     }
@@ -501,7 +532,7 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
     if (tool !== 'eraser') commitRecent(color); // ★ R166 2-2 — 그 색으로 실제로 그림
     const w = DRAW_WIDTH_STEPS[widthIdx]!;
     mine.current.add(id);
-    cur.current = { id, pending: [x, y], last: performance.now(), lx: x, ly: y, color: c, width: w, sent: false, at: performance.now() };
+    cur.current = { id, pending: [x, y], last: performance.now(), lx: x, ly: y, color: c, width: w, sent: false, at: performance.now(), round: view.round, t0: Math.floor(serverNow()), rr: view.rerolls ?? 0, by: e.pointerType };
     ops.current.push({ id, kind: 'stroke', color: c, width: w, pts: [x, y] });
     schedule();
   };
@@ -797,16 +828,25 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
       return;
     }
     const t = setTimeout(() => {
-      sync();
+      // ★★★ R171 — 격자(grid)에는 마지막 선이 없다(sync 가 "그리는 중"으로 보고 뺀다) → 화면과 같이 그 위에 마지막 선을 얹는다(옛: 알림의 그림에서 마지막 선이 통째로 빠졌다)
+      const open = ops.current[sync()];
+      const c = document.createElement('canvas');
+      c.width = G;
+      c.height = G;
+      const x = c.getContext('2d');
       try {
-        setRevealImg(grid.current?.toDataURL('image/png') ?? null);
+        if (x && grid.current) {
+          x.drawImage(grid.current, 0, 0);
+          if (open && !isFill(open)) strokePath(x, open, 1);
+        }
+        setRevealImg(c.toDataURL('image/png'));
       } catch {
         setRevealImg(null);
       }
     }, 60);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [view.phase, view.round]);
+  }, [view.phase, view.round, lateN]);
 
   const TOOL_LABEL: Record<Tool, string> = { pen: '펜', eraser: '지우개', fill: '채우기', pick: '색 뽑기' };
   const KEY: Record<Tool, string> = { pen: 'P', eraser: 'E', fill: 'B', pick: 'I' };
@@ -1228,7 +1268,7 @@ function DrawBoard({ socket, view, players, myAccountId, serverNow, bubbles = []
           onPointerMove={move}
           onPointerUp={up}
           onPointerCancel={up}
-          onPointerLeave={(e) => e.buttons === 0 && e.pointerType !== 'touch' && up()}
+          onPointerLeave={(e) => e.buttons === 0 && e.pointerType !== 'touch' && (!cur.current || cur.current.by === e.pointerType) && up() /* ★ R171 — 펜으로 긋는 동안 가만히 있던 마우스의 나감이 선을 끊지 않게 */}
         />
         {zoomable && zoom.s > 1.001 && (
           <>
