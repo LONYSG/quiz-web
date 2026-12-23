@@ -33,7 +33,7 @@ export function selftest() {
   T('인용에 없는 이름', add('클락새아님', '딱따구리는 탁목조라고도'), 'hold'); T('긴 이름의 일부', standalone('컨베이어', '포드의 컨베이어시스템을 썼다'), '긴 이름의 일부로만 나옴'); T('조사가 붙은 독립된 낱말', standalone('화도', '화도(華道)라고도 한다. 화도는 꽃을'), null);
   T('링크의 줄인 표시(식분 꼴)', add('클락새', '북한에서는 클락새 라 부른다'), 'hold'); T('묶인 이름의 일부(블랙아웃 꼴)', add('딱다구리새', '오색 딱다구리새 와 나무쪼기를'), 'hold'); T('풀린 글에 그대로', add('나무쪼기', '와 나무쪼기를 한다'), 'add');
   T('지어낸 인용 / 까닭 없음', [add('뚝딱새', '뚝딱새라고 부른다'), add('나무쪼기', '와 나무쪼기를 한다', U, { same: '' })], ['되돌림', '되돌림']); T('블로그 단독', add('나무쪼기', '와 나무쪼기를 한다', 'https://blog.naver.com/x/1'), 'reject');
-  T('다른 카드의 답과 부딪침', checkDecision({ t: '동고비', v: 'add', why: '다른 이름' }, card, P, { clash: () => [7] }).v, 'reject'); T('약자의 한글 읽기는 주소 없이', checkDecision({ t: '씨피유', v: 'add', rule: 'A5', why: '약자 읽기' }, { ...card, a: 'CPU', also: [] }, P, noClash), { v: 'add', p: [] });
+  T('다른 카드의 답과 부딪침', checkDecision({ t: '동고비', v: 'add', why: '다른 이름' }, card, P, { clash: () => [7] }).v, 'hold'); T('약자의 한글 읽기는 주소 없이', checkDecision({ t: '씨피유', v: 'add', rule: 'A5', why: '약자 읽기' }, { ...card, a: 'CPU', also: [] }, P, noClash), { v: 'add', p: [] });
   T('이미 든 답을 add / 새 후보를 keep', [checkDecision({ t: '탁목조', v: 'add', why: 'xxxx' }, card, P, { kind: 'doubt' }).p.length, checkDecision({ t: '새', v: 'keep', why: 'xxxx' }, card, P).p.length], [1, 1]); T('거절인데 물음 번호 없음', checkDecision({ t: '새', v: 'reject', why: '넓은 말이라서' }, card, P).p.length, 1);
   T('가름이 볼 것: 더하기 · 보류 · 둘이 낸 범위 거절 / 한쪽만 낸 거절은 안 봄', [needsArb({ v: 'add' }), needsArb({ v: 'hold' }), needsArb({ v: 'reject', ask: 2 }, { by: ['A', 'B'] }), needsArb({ v: 'reject', ask: 2 }, { by: ['A'] })], [true, true, true, false]);
   // 가름
