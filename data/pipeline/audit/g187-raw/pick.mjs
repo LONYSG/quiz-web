@@ -1,0 +1,11 @@
+// ③ 재료 60 고르기 — node pick.mjs [--write]
+import fs from 'node:fs'; import { shuffle, rng, ROOT, canon } from '../recheck/lib.mjs';
+const P = (f) => `${ROOT}/${f}`, S = JSON.parse(fs.readFileSync(P('tmp/g187/stock.json'), 'utf8')), hes = new Set(JSON.parse(fs.readFileSync(P('tmp/g187/hes.json'), 'utf8'))), form = JSON.parse(fs.readFileSync(new URL('form/out/stock.json', import.meta.url), 'utf8')), bad = new Set(form.cards.filter((x) => x.v !== 'ok').map((x) => x.id));
+const dirty = (i) => i.coreUnverified || i.coreMismatch || (i.hintIdea && (i.hintIdea.unverified || i.hintIdea.mismatch)) || i.story.some((s) => s.unverified || s.mismatch) || i.storyDropped > 0;
+const live = new Set(JSON.parse(fs.readFileSync(P('tmp/g187/live.json'), 'utf8')).rows.flatMap((c) => [c.a, ...c.also]).map(canon));
+const ok = S.filter((i) => !bad.has(i.key) && !dirty(i) && [1, 2, 3].includes(i.gradeGuess) && !live.has(canon(i.answer))), rnd = rng(1873), areas = [...new Set(S.map((i) => i.area))].sort(), out = [];
+areas.forEach((a, k) => { const n = k < 4 ? 5 : 4, pool = shuffle(ok.filter((i) => i.area === a), rnd), subs = new Set(), nSet = new Set(); let h = 0; const wantH = Math.round(n / 2), take = (f) => { const x = pool.find((i) => !out.includes(i) && f(i)); if (x) { out.push(x); subs.add(x.areaSub); nSet.add(x.n); if (hes.has(x.key)) h++; return true; } };
+  for (let t = 0; t < n; t++) { const H = h < wantH && (n - t) <= (wantH - h) + 1 || (t % 2 === 0 && h < wantH); take((i) => hes.has(i.key) === H && !subs.has(i.areaSub) && !nSet.has(i.n)) || take((i) => hes.has(i.key) === H && !nSet.has(i.n)) || take((i) => !nSet.has(i.n)) || take(() => true); } });
+const c = (f) => out.reduce((a, i) => { const k = f(i); a[k] = (a[k] ?? 0) + 1; return a; }, {});
+console.log('후보', ok.length, '고름', out.length, '망설임', out.filter((i) => hes.has(i.key)).length, c((i) => i.gradeGuess), c((i) => i.area)); console.log(out.map((i) => `${i.key} ${i.answer}${hes.has(i.key) ? '*' : ''}`).join(' / '));
+if (process.argv.includes('--write')) { const l = shuffle(out, rnd); fs.writeFileSync(new URL('picked.json', import.meta.url), JSON.stringify(l.map((i, k) => ({ id: 900001 + k, hes: hes.has(i.key), ...i })), null, 1)); }
