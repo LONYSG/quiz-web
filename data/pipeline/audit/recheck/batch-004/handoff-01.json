@@ -1,0 +1,2736 @@
+{
+ "done": true,
+ "rev": "r4",
+ "batch": "handoff-01",
+ "cards": [
+  {
+   "rev": "r4",
+   "id": 9024,
+   "hash": "f5ea705fefc3f515",
+   "grade": 1,
+   "path": "기술·의학 > 에너지·환경 기술 > 발전 방식",
+   "original": {
+    "question": "밤에 도로와 거리를 밝히기 위해 길가에 설치하는 조명은 무엇일까요?",
+    "answer": "가로등",
+    "also": [],
+    "hint": "가스를 이용한 공개 시연은 1807년 런던의 폴몰에서 열렸습니다.",
+    "explain": "초기의 가스 가로등은 석탄에서 만든 가스로 불을 밝혔습니다. 가스가 관을 따라 등까지 공급되는 방식이었습니다."
+   },
+   "answerScope": {
+    "kind": "길가 조명 시설",
+    "mustDistinguish": [
+     "가스등 — 가스를 태우는 옛 방식 하나. 정답은 방식과 상관없이 길을 밝히는 조명 전체",
+     "보안등 · 신호등 — 신호등은 통행 신호를 준다"
+    ],
+    "finalAnswers": [
+     "가로등"
+    ]
+   },
+   "purpose": "이 답을 알면 밤거리를 밝히는 시설이 켜지고 꺼지는 방식이 어떻게 바뀌었는지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "밤에 도로와 거리를 밝히려고 길가에 설치한다는 쓰임과 자리"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "초기에는 석탄에서 만든 가스를 관으로 보내 불을 밝혔다는 연료와 공급 방식"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "가스를 이용한 공개 시연은 1807년 런던의 폴몰에서 열렸습니다.",
+     "why": "연혁 일화라 가스등 쪽으로 샌다",
+     "direction": "어두워지면 저절로 켜지는 지금 모습과 해 질 녘 사람이 막대로 켜고 다니던 옛 모습을 견주기. 가스 이야기는 해설 몫",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "요즘 것 가운데 많은 수는 빛을 느끼는 센서가 있어 해 질 무렵처럼 어두워지면 저절로 켜진다",
+     "scope": {
+      "who": "광센서나 천문 시계를 단 등",
+      "limit": "전부가 아니라 많은 수"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "옛날에는 점등원이 해 질 녘 긴 막대를 들고 돌며 하나씩 불을 켜고 새벽에 껐다",
+     "scope": {
+      "who": "거리 조명을 맡은 점등원",
+      "limit": "전기 자동화 이전 · 영어권 문서 기준"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Street_light&action=raw",
+     "quote": "Many lamps have light-sensitive [[photocell]]s or astro clocks that activate the lamp automatically when needed"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Lamplighter&action=raw",
+     "quote": "lamplighters toured public streets at dusk, lighting outdoor fixtures by means of a wick on a long pole"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "가로",
+     "길등"
+    ],
+    "paraphrase": [
+     "길거리 등",
+     "도로의 등불"
+    ],
+    "claims": [
+     "모든 등이 센서로 켜진다",
+     "한국의 첫 설치 연도(근거가 갈릴 수 있음)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 11379,
+   "hash": "979b43fd0e507e56",
+   "grade": 2,
+   "path": "기술·의학 > 에너지·환경 기술 > 재생 에너지",
+   "original": {
+    "question": "조수가 오르내리는 높이 차 대신 바다 표면의 파도가 옮기는 에너지를 받아 전기를 만드는 방식은 무엇일까요?",
+    "answer": "파력 발전",
+    "also": [
+     "파도 발전"
+    ],
+    "hint": "경사면을 넘은 물을 저장조에 모았다가 아래로 흘려 터빈을 돌리는 방식도 있습니다.",
+    "explain": "파력 발전을 이용하려는 시도는 적어도 1890년부터 있었습니다. 포르투갈의 아구사도라에서는 2008년에 첫 실험식 파력 발전소가 문을 열었습니다."
+   },
+   "answerScope": {
+    "kind": "재생 에너지 발전 방식",
+    "mustDistinguish": [
+     "조력 발전 — 밀물 썰물의 높이 차",
+     "해류(조류) 발전 — 흐르는 물살",
+     "해상 풍력 — 바람"
+    ],
+    "finalAnswers": [
+     "파력 발전",
+     "파도 발전",
+     "파랑 발전"
+    ]
+   },
+   "purpose": "이 답을 알면 바다를 이용하는 발전 가운데 무엇이 무엇에서 힘을 얻는지 가를 수 있다",
+   "rewrite": [
+    "question",
+    "hint",
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ],
+   "locked": [],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q9",
+     "text": "파도가 옮기는 에너지",
+     "why": "\"파도\"에 \"발전\"만 붙이면 인정 답",
+     "direction": "바람이 바다에 일으킨 출렁임의 힘이라고 풀어 쓰고, 조수 높이 차와 가르는 말은 남기기",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "경사면을 넘은 물을 저장조에 모았다가…",
+     "why": "수력·양수·조력에도 맞음",
+     "direction": "마디가 꺾이는 긴 원통 장치나 까딱이는 부표의 모습",
+     "uses": [
+      "F2",
+      "F3"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "사실",
+     "text": "첫 실험식 파력 발전소",
+     "why": "여러 대를 묶은 첫 실험 단지일 뿐",
+     "direction": "2008년 것은 여러 대를 묶은 첫 실험 단지라고 바로잡고, 2000년 상업용 장치가 먼저였음을 함께",
+     "uses": [
+      "F4",
+      "F5",
+      "F6"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "바람이 바다 위를 지나며 에너지를 넘겨 생긴 출렁임의 힘을 붙잡아 전기 생산 같은 일에 쓴다",
+     "scope": {
+      "who": "이 방식 전체",
+      "limit": "바람이 만든 바다 물결(wind wave)"
+     },
+     "certainty": "fact",
+     "causal": "바람에서 바다 표면으로 에너지가 옮겨 간다",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "긴 원통 여러 토막을 경첩으로 이은 장치가 바다에 반쯤 잠겨, 물이 지나가며 마디가 꺾이고 굽는 움직임으로 전기를 만든 사례가 있다",
+     "scope": {
+      "who": "스코틀랜드 회사의 펠라미스 장치",
+      "limit": "한 회사의 장치 · 지금은 개발 중단"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "바다에 띄운 부표가 위아래로 까딱이는 움직임을 이용하는 장치도 있다",
+     "scope": {
+      "who": "점 흡수식 부표 장치",
+      "limit": "여러 장치 방식 가운데 하나"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "2000년 스코틀랜드 아일레이섬 해안에 세계 첫 상업용 장치(LIMPET)가 설치돼 영국 전력망에 연결됐다",
+     "scope": {
+      "who": "아일레이 LIMPET",
+      "limit": "상업용으로는 처음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "2008년 포르투갈 아구사도라에서 발전기 여러 대를 묶은 첫 실험 단지가 문을 열었다",
+     "scope": {
+      "who": "아구사도라 단지",
+      "limit": "여러 대를 묶은 실험 단지로서 처음 · 발전 장치로서 처음은 아님"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S5"
+    },
+    {
+     "id": "F6",
+     "role": "explain",
+     "text": "이 에너지를 쓰려는 시도는 1890년이나 그 이전부터 있었다",
+     "scope": {
+      "who": "이 방식의 시도",
+      "limit": "1890년 또는 그보다 이른 때"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S6"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Wave_power&action=raw",
+     "quote": "Waves are generated primarily by wind passing over the sea's surface"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Pelamis_Wave_Energy_Converter&action=raw",
+     "quote": "The machine was made up of connected sections which flex and bend as waves pass; it is this motion which is used to generate electricity."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Wave_power&action=raw",
+     "quote": "Under normal operating conditions, the buoy bobs up and down"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Wave_power&action=raw",
+     "quote": "In 2000 the world's first commercial wave power device, the [[Islay LIMPET]] was installed on the coast of [[Islay]] in Scotland"
+    },
+    {
+     "id": "S5",
+     "url": "https://en.wikipedia.org/w/index.php?title=Wave_power&action=raw",
+     "quote": "In 2008, the first experimental multi-generator [[wave farm]] was opened in Portugal"
+    },
+    {
+     "id": "S6",
+     "url": "https://en.wikipedia.org/w/index.php?title=Wave_power&action=raw",
+     "quote": "Attempts to use this energy began in 1890 or earlier"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "파도",
+     "파랑",
+     "파력"
+    ],
+    "paraphrase": [
+     "물결의 힘으로 발전",
+     "물결 발전"
+    ],
+    "claims": [
+     "아구사도라가 세계 첫 발전소",
+     "지금도 아구사도라가 가동 중(2008년 11월에 내려감)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 1615,
+   "hash": "d9b391b4636bb633",
+   "grade": 1,
+   "path": "기술·의학 > 에너지·환경 기술 > 재생 에너지",
+   "original": {
+    "question": "햇빛·바람·파도·지열처럼 자연에서 보충되는 자원을 이용해 얻는 에너지는 무엇일까요?",
+    "answer": "재생에너지",
+    "also": [
+     "재생가능에너지"
+    ],
+    "hint": "태양광과 풍력이 대표적이며, 지난 40년 동안 효율이 높아지고 값이 싸졌습니다.",
+    "explain": "원자력을 재생에너지로 보는 이도 있습니다. 다만 재생 불가 자원인 우라늄을 캐야 하므로 논란이 있습니다."
+   },
+   "answerScope": {
+    "kind": "에너지 자원의 갈래",
+    "mustDistinguish": [
+     "신에너지 — 수소·연료전지 같은 것까지 묶는 다른 갈래",
+     "친환경 에너지 · 청정에너지 — 오염이 적다는 뜻이 중심",
+     "저탄소 전원 — 원자력까지 들어갈 수 있음"
+    ],
+    "finalAnswers": [
+     "재생에너지",
+     "재생가능에너지"
+    ]
+   },
+   "purpose": "이 답을 알면 화석연료를 대신하려는 에너지 전환 논의를 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "햇빛·바람·파도·지열처럼 자연에서 보충되는 자원이라는 뜻과 보기 넷"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "원자력을 여기에 넣는 이도 있으나 우라늄 채굴 때문에 논란이라는 경계"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "태양광과 풍력이 대표적",
+     "why": "질문의 햇빛·바람을 되풀이",
+     "direction": "석탄·석유를 대신해 기후변화에 대응하려는 쓰임과, 질문에 없는 수력·바이오매스 보기",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "화석연료 대신 이것을 쓰려는 주된 까닭은 기후변화를 일으키는 온실가스 배출을 줄이려는 것이다",
+     "scope": {
+      "who": "화석연료와 견줄 때",
+      "limit": "주된 동기"
+     },
+     "certainty": "fact",
+     "causal": "온실가스가 기후변화를 일으키므로 줄이려 한다",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "강물을 쓰는 수력과 나무·작물 같은 바이오매스도 여기에 든다",
+     "scope": {
+      "who": "주요 종류",
+      "limit": "대표 종류로 꼽히는 것"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Renewable_energy&action=raw",
+     "quote": "The main motivation to use renewable energy instead of fossil fuels is to reduce [[greenhouse gas emissions]], which cause [[climate change]]."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Renewable_energy&action=raw",
+     "quote": "[[Solar energy|Solar power]], [[wind power]], [[hydroelectricity]], [[Geothermal energy|geothermal]] energy, and [[Biomass (energy)|biomass]] are widely agreed to be the main types"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "재생",
+     "신재생"
+    ],
+    "paraphrase": [
+     "다시 생겨나",
+     "다시 채워지",
+     "바닥나지 않는",
+     "고갈되지 않는"
+    ],
+    "claims": [
+     "온실가스를 전혀 내지 않는다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 10024,
+   "hash": "73f6806a51711350",
+   "grade": 3,
+   "path": "기술·의학 > 에너지·환경 기술 > 자원·연료",
+   "original": {
+    "question": "모래와 점토, 물에 역청이 섞여 있는 천연 석유 퇴적물을 무엇이라고 할까요?",
+    "answer": "오일샌드",
+    "also": [
+     "유사",
+     "타르샌드",
+     "역청사",
+     "역청 모래",
+     "타르 모래"
+    ],
+    "hint": "액체 상태로 고여 있는 일반 원유보다 석유를 뽑아내기 어렵습니다.",
+    "explain": "오일샌드에서 원유 1배럴에 해당하는 양을 얻으려면 보통 오일샌드 2톤이 필요합니다. 앨버타에서는 1967년에 이 지역 최초의 오일샌드 상업 사업이 시작됐습니다."
+   },
+   "answerScope": {
+    "kind": "비전통 석유 자원",
+    "mustDistinguish": [
+     "오일셰일 — 암석 속 케로젠을 가열",
+     "셰일오일 — 셰일층의 원유",
+     "아스팔트 — 정제하거나 가공한 재료"
+    ],
+    "finalAnswers": [
+     "오일샌드",
+     "유사",
+     "타르샌드",
+     "역청사",
+     "역청 모래",
+     "타르 모래",
+     "석유 모래"
+    ]
+   },
+   "purpose": "이 답을 알면 캐나다가 원유 매장량이 큰 나라로 꼽히는 까닭과 비전통 석유 개발 뉴스를 이해할 수 있다",
+   "rewrite": [
+    "hint",
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "원유 1배럴에 약 2톤이 필요하다는 양과 1967년 앨버타 첫 상업 사업"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q9",
+     "text": "모래와 점토, 물에 역청이 섞여 있는",
+     "why": "질문 낱말을 이으면 인정 답",
+     "direction": "아주 끈적해 그냥은 흐르지 않는 무거운 원유 성분이 흙 알갱이와 물에 섞여 배어 있는 천연 퇴적층으로, 낱알 재료 이름은 빼고 끝도 퇴적층으로",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "일반 원유보다 뽑아내기 어렵습니다",
+     "why": "오일셰일에도 맞음",
+     "direction": "캐나다 앨버타의 대표 산지와 땅을 통째로 파내는 채굴 장면",
+     "uses": [
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "모래나 덜 굳은 사암에 점토·물과, 아주 끈적하고 무거운 석유(비투멘)가 자연히 섞여 배어 있는 비전통 석유 퇴적층이다",
+     "scope": {
+      "who": "이 자원",
+      "limit": "정의"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "그 속의 무거운 기름은 너무 끈적해 데우거나 가벼운 기름을 섞지 않으면 흐르지 않는다",
+     "scope": {
+      "who": "비투멘",
+      "limit": "상온"
+     },
+     "certainty": "fact",
+     "causal": "점성이 매우 커서 흐르지 않는다",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "캐나다 앨버타의 애서배스카 지역에 대규모로 묻혀 있다",
+     "scope": {
+      "who": "애서배스카 매장지",
+      "limit": "대표 산지 · 다른 나라에도 있음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "hint",
+     "text": "얕은 곳은 덮인 흙을 걷어 낸 뒤 땅을 통째로 파내어 부순 다음 처리한다",
+     "scope": {
+      "who": "지표 채굴 방식",
+      "limit": "캐나다 매장지의 일부 · 약 90%는 너무 깊어 다른 방식"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Oil_sands&action=raw",
+     "quote": "containing a naturally occurring mixture of sand, clay, and water, soaked with [[bitumen]] (a dense and extremely viscous form of [[petroleum]])"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Oil_sands&action=raw",
+     "quote": "is so viscous that it will not flow unless heated or diluted with lighter hydrocarbons"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Oil_sands&action=raw",
+     "quote": "The [[Athabasca oil sands]] in [[Alberta]], Canada, are a very large source of [[bitumen]]"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Oil_sands&action=raw",
+     "quote": "Surface mining of oil sands involves removing overburden, then transporting the oil sands into a crushing mechanism"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "모래",
+     "역청",
+     "타르",
+     "샌드",
+     "유사",
+     "석유"
+    ],
+    "paraphrase": [
+     "기름 모래",
+     "모래 기름"
+    ],
+    "claims": [
+     "전부 노천 채굴한다",
+     "캐나다에만 있다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6429,
+   "hash": "eb18ce207f486e6e",
+   "grade": 2,
+   "path": "기술·의학 > 자동차·교통 > 선박",
+   "original": {
+    "question": "공기 쿠션으로 떠서 물·땅·갯벌·얼음 위를 달릴 수 있는 수륙양용 탈것은 무엇일까요?",
+    "answer": "호버크래프트",
+    "also": [
+     "공기부양정",
+     "호버크라프트",
+     "공기 부양선"
+    ],
+    "hint": "주로 군의 상륙 작전이나 얕은 물의 수색·구조에 쓰입니다.",
+    "explain": "코커렐은 깡통 두 개와 헤어드라이어로 실험했습니다. 본체 아래 치마처럼 달린 스커트는 해군 장교 래티머-니덤이 따로 발명했습니다."
+   },
+   "answerScope": {
+    "kind": "탈것(공기부양식)",
+    "mustDistinguish": [
+     "수중익선 — 물속 날개로 선체를 띄움",
+     "위그선 — 수면 위를 낮게 나는 배",
+     "수륙양용차 — 바퀴로 달림"
+    ],
+    "finalAnswers": [
+     "호버크래프트",
+     "공기부양정",
+     "호버크라프트",
+     "공기 부양선"
+    ]
+   },
+   "purpose": "이 답을 알면 물과 땅을 한 번에 건너는 탈것이 어떻게 떠서 가는지 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "hint",
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "공기 쿠션으로 떠서 물·땅·갯벌·얼음 위를 달리는 수륙양용이라는 성질"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "상륙 작전과 수색·구조",
+     "why": "고무보트·상륙정에도 맞음",
+     "direction": "아래를 두른 검은 치마와 위의 큰 프로펠러라는 눈에 보이는 모양, 영국해협을 차까지 싣고 건넌 쓰임",
+     "uses": [
+      "F4",
+      "F3"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "실험과 부품 발명자 이야기",
+     "why": "곁가지뿐",
+     "direction": "아래로 공기를 불어 넣어 뜨는 원리와 치마가 하는 일",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "송풍기가 선체 아래로 많은 공기를 불어넣어, 바깥보다 높은 압력이 선체를 바닥 위로 띄운다",
+     "scope": {
+      "who": "이 탈것",
+      "limit": "작동 원리"
+     },
+     "certainty": "fact",
+     "causal": "아래 공기와 바깥 공기의 압력 차이가 띄우는 힘을 만든다",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "아래에 두른 유연한 치마 덕분에 치마 높이에 가까운 장애물도 넘을 수 있게 됐다",
+     "scope": {
+      "who": "치마(스커트)를 단 기체",
+      "limit": "개발 시험에서 확인된 성능"
+     },
+     "certainty": "fact",
+     "causal": "치마를 달아 성능이 크게 좋아졌다",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "영국과 프랑스 사이 영국해협에서 1968년부터 2000년까지 자동차와 승객 수백 명을 실어 나른 큰 기종이 있었다",
+     "scope": {
+      "who": "SR.N4 기종",
+      "limit": "1968~2000년 · 영국해협 정기편"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "hint",
+     "text": "위쪽의 큰 프로펠러, 안의 팬, 아래를 두른 부드러운 치마로 이뤄진다",
+     "scope": {
+      "who": "대표 구조도",
+      "limit": "모든 기체가 같은 배치는 아님"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Hovercraft&action=raw",
+     "quote": "Hovercraft use blowers to produce a large volume of air below the [[Hull (watercraft)|hull]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Hovercraft&action=raw",
+     "quote": "displaying hugely improved performance, with the ability to climb over obstacles almost as high as the skirt"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=SR.N4&action=raw",
+     "quote": "The SR.N4s operated regular services across the [[English Channel]] between 1968 and 2000."
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Hovercraft&action=raw",
+     "quote": "|1=Propellers |2=Air |3=Fan |4=Flexible skirt"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "호버",
+     "부양"
+    ],
+    "paraphrase": [
+     "떠다니는 배"
+    ],
+    "claims": [
+     "고무보트처럼 노를 젓는다",
+     "마찰이 전혀 없다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 1621,
+   "hash": "88c7539187d822cb",
+   "grade": 3,
+   "path": "기술·의학 > 에너지·환경 기술 > 재생 에너지",
+   "original": {
+    "question": "햇빛·바람으로 만든 전기가 남을 때 담아 두어 전력 수요와 공급의 균형을 맞추는 설비는 무엇일까요?",
+    "answer": "에너지 저장장치",
+    "also": [
+     "ESS",
+     "에너지 저장 시스템",
+     "전력저장장치",
+     "전력저장시스템"
+    ],
+    "hint": "리튬이온 전지는 여덟 시간 미만의 단기 보관에 알맞은 방식입니다.",
+    "explain": "계통의 에너지 저장 방식 가운데 2023년 기준 규모가 가장 큰 것은 양수 발전이었습니다."
+   },
+   "answerScope": {
+    "kind": "전력 저장 설비",
+    "mustDistinguish": [
+     "무정전 전원장치(UPS) — 정전 때 잠깐 대 주는 장치",
+     "양수 발전소 — 저장 방식 하나",
+     "배터리 — 전지 자체"
+    ],
+    "finalAnswers": [
+     "에너지 저장장치",
+     "ESS",
+     "에너지 저장 시스템",
+     "전력저장장치",
+     "전력저장시스템",
+     "이에스에스"
+    ]
+   },
+   "purpose": "이 답을 알면 햇빛·바람 전기가 늘 때 왜 저장이 필요한지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "남는 햇빛·바람 전기를 담아 두어 수요와 공급의 균형을 맞춘다는 역할"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "2023년 기준 계통 저장에서 규모가 가장 큰 것은 양수 발전"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "voice",
+     "text": "전지는 … 방식입니다",
+     "why": "주어와 서술어가 어긋남",
+     "direction": "전지를 주어로 문장을 바로 세우거나 값쌀 때 채워 비쌀 때 내주는 쓰임을 함께",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "리튬이온 전지는 8시간 미만의 단기 보관에 알맞다",
+     "scope": {
+      "who": "리튬이온 전지 방식",
+      "limit": "단기(8시간 미만)"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "전기가 쌀 때 채워 두었다가 비쌀 때 팔 수 있다",
+     "scope": {
+      "who": "도매 시장에 참여하는 저장 설비",
+      "limit": "가격 차를 이용하는 쓰임 하나"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Grid_energy_storage&action=raw",
+     "quote": "are well suited for short-duration storage (under 8 hours)"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Grid_energy_storage&action=raw",
+     "quote": "charging when electricity is cheap and selling when it is expensive"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "저장",
+     "ESS"
+    ],
+    "paraphrase": [
+     "전기를 담아 두는 장치"
+    ],
+    "claims": [
+     "리튬이온만 쓴다",
+     "8시간을 넘겨서는 저장할 수 없다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 7102,
+   "hash": "355d486814079a1c",
+   "grade": 3,
+   "path": "기술·의학 > 자동차·교통 > 선박",
+   "original": {
+    "question": "뱃머리를 향해 섰을 때 배의 왼쪽으로, 영어로 port라 부르는 뱃전을 한자어로 무엇이라고 할까요?",
+    "answer": "좌현",
+    "also": [],
+    "hint": "밤에는 빨간 항해등을 켜는 쪽입니다.",
+    "explain": "옛 배는 오른쪽에 조타 노를 달아 왼쪽을 부두에 댔습니다. 오른손잡이가 많았던 것이 조타 노를 오른쪽에 둔 이유입니다."
+   },
+   "answerScope": {
+    "kind": "배의 쪽을 이르는 한자어",
+    "mustDistinguish": [
+     "우현 — 오른쪽 뱃전",
+     "선수·선미 — 앞과 뒤"
+    ],
+    "finalAnswers": [
+     "좌현"
+    ]
+   },
+   "purpose": "이 답을 알면 항해·항공에서 방향을 헷갈리지 않게 부르는 말을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "뱃머리를 향해 섰을 때 왼쪽, 영어 port, 뱃전의 한자어"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "조타 노를 오른쪽에 달아 왼쪽을 부두에 댔다는 유래와 오른손잡이"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "빨간 항해등을 켜는 쪽",
+     "why": "이름을 떠올리게 하는 길이 약함",
+     "direction": "비행기에 탈 때 문이 대개 있는 쪽이라는 겪어 본 장면을 먼저, 빨간 등은 보조로",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "배나 비행기 옆으로 타고 내리는 곳은 보통 이쪽에만 있다",
+     "scope": {
+      "who": "옆에 출입구가 있는 배·항공기",
+      "limit": "보통 · 예외 있음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "밤에 이 쪽에는 빨간 항해등, 반대쪽에는 초록 등을 켠다",
+     "scope": {
+      "who": "항해등",
+      "limit": "선박 항해등 규정"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Port_and_starboard&action=raw",
+     "quote": "where access to a boat, ship, or aircraft is at the side; it is usually only on the port side (hence the name)"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Port_and_starboard&action=raw",
+     "quote": "a ship's [[navigation light]]s indicating its port (red) and starboard (green) sides"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "좌",
+     "우현"
+    ],
+    "paraphrase": [
+     "왼쪽 뱃전"
+    ],
+    "claims": [
+     "모든 비행기 문이 이쪽에만 있다"
+    ]
+   },
+   "short": [
+    "hint: 원문(빨간 등)은 한쪽 눈만 흠. 한자어 이름 쪽으로 가는 단서는 더 못 찾았고, 새 재료는 겪어 본 장면(F1)뿐 — 원문을 두는 것도 가능"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 6920,
+   "hash": "37c0ca79df0cd3b6",
+   "grade": 2,
+   "path": "기술·의학 > 에너지·환경 기술 > 발전 방식",
+   "original": {
+    "question": "거울로 햇빛을 모아 얻은 열로 증기 터빈이나 엔진을 돌려 전기를 만드는 발전 방식은 무엇일까요?",
+    "answer": "태양열 발전",
+    "also": [
+     "태양열",
+     "집광형 태양열 발전",
+     "CSP"
+    ],
+    "hint": "녹은 소금 등에 열을 저장하면 밤에도 전기를 공급할 수 있습니다.",
+    "explain": "스페인은 2010~2013년에 포물선 트로프 방식의 집광 설비를 40곳 넘게 지었습니다."
+   },
+   "answerScope": {
+    "kind": "재생 에너지 발전 방식",
+    "mustDistinguish": [
+     "태양광 발전 — 패널이 빛을 바로 전기로",
+     "태양열 온수기 — 전기를 만들지 않음"
+    ],
+    "finalAnswers": [
+     "태양열 발전",
+     "태양열",
+     "집광형 태양열 발전",
+     "CSP"
+    ]
+   },
+   "purpose": "이 답을 알면 패널 방식과 달리 열을 거쳐 전기를 만드는 방식을 가를 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "hint",
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "거울로 햇빛을 모아 그 열로 증기 터빈이나 엔진을 돌린다는 원리"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "녹은 소금에 열을 저장",
+     "why": "열 저장 설비 전반에 맞음",
+     "direction": "수많은 거울이 가운데 탑 꼭대기를 바라보는 장면",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "포물선 트로프 40곳",
+     "why": "원리·쓰임 없이 건설 수만",
+     "direction": "패널 방식과 달리 열을 거치기 때문에 열을 저장해 밤에도 보낼 수 있다는 점",
+     "uses": [
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "평평하고 각도를 바꿀 수 있는 거울 여럿이 가운데 탑 위 한 곳으로 빛을 모으는 형태가 있다",
+     "scope": {
+      "who": "탑 집광형",
+      "limit": "여러 형식 가운데 하나 · 대다수는 구유 모양 거울"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "녹은 소금 따위에 열을 저장해 두면 낮이든 밤이든 필요할 때 전기를 낼 수 있다",
+     "scope": {
+      "who": "열 저장 설비를 갖춘 발전소",
+      "limit": "저장 설비가 있을 때만"
+     },
+     "certainty": "fact",
+     "causal": "열을 저장할 수 있어 밤에도 공급한다",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "빛을 바로 전기로 바꾸는 패널 방식과는, 같은 햇빛을 쓰면서도 자주 견주어진다",
+     "scope": {
+      "who": "패널(광전지) 방식과의 비교",
+      "limit": "둘 다 태양 에너지를 씀"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "2010~2013년에 스페인은 포물선 구유 모양 거울 설비를 40곳 넘게 지었다",
+     "scope": {
+      "who": "스페인",
+      "limit": "2010~2013년"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Solar_power_tower&action=raw",
+     "quote": "It uses an array of flat, movable mirrors (called heliostats) to focus the sun's rays upon a collector tower (the target)."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Concentrated_solar_power&action=raw",
+     "quote": "which enables these plants to continue supplying electricity whenever it is needed, day or night"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Concentrated_solar_power&action=raw",
+     "quote": "CSP is often compared to [[Growth of photovoltaics|photovoltaic]] solar (PV) since they both use solar energy."
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Concentrated_solar_power&action=raw",
+     "quote": "Between 2010 and 2013, Spain built over 40 parabolic trough systems"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "태양",
+     "집광",
+     "CSP"
+    ],
+    "paraphrase": [
+     "햇볕의 열"
+    ],
+    "claims": [
+     "모든 발전소가 탑 모양이다",
+     "저장 설비 없이도 밤에 발전한다",
+     "패널 방식보다 싸다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 106,
+   "hash": "21ec2ce07575913b",
+   "grade": 2,
+   "path": "기술·의학 > 발명·발견 > 산업혁명기 발명",
+   "original": {
+    "question": "뉴커먼의 증기기관에 별도 응축기를 더해 에너지 낭비를 줄이고 산업혁명에 기여한 발명가는 누구일까요?",
+    "answer": "제임스 와트",
+    "also": [
+     "와트"
+    ],
+    "hint": "마력 개념을 다듬었으며, 이름이 전구의 소비 전력에 쓰는 국제단위가 됐습니다.",
+    "explain": "와트가 끓는 주전자를 보고 발명의 영감을 얻었다는 이야기는 전설일 수 있습니다. 실제 실험에서는 주전자를 보일러 삼아 증기를 만들었습니다."
+   },
+   "answerScope": {
+    "kind": "인물(발명가)",
+    "mustDistinguish": [
+     "토머스 뉴커먼 — 앞선 기관을 만든 사람",
+     "조지 스티븐슨 — 증기 기관차",
+     "매슈 볼턴 — 사업 동업자"
+    ],
+    "finalAnswers": [
+     "제임스 와트",
+     "와트"
+    ]
+   },
+   "purpose": "이 답을 알면 산업혁명의 동력이 어떻게 쓸 만해졌는지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "뉴커먼 기관에 별도 응축기를 더해 낭비를 줄이고 산업혁명에 기여"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "끓는 주전자 영감 이야기는 전설일 수 있고 주전자를 보일러 삼아 실험했다는 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "leak",
+     "text": "전구의 소비 전력에 쓰는 국제단위",
+     "why": "단위 이름이 곧 인정 답",
+     "direction": "대학의 기구 수리공에서 볼턴과 손잡은 사업가로 이어지는 이력. 단위 이야기는 빼기",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "글래스고 대학에서 과학 실험 기구를 손보고 만들던 기구 제작자였다",
+     "scope": {
+      "who": "이 인물의 젊은 시절",
+      "limit": "1750년대 후반~1760년대"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "사업가 매슈 볼턴과 1775년 동업해 기관을 팔며 크게 성공했다",
+     "scope": {
+      "who": "볼턴 동업",
+      "limit": "1775년부터"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=James_Watt&action=raw",
+     "quote": "At first, he worked on maintaining and repairing scientific instruments used in the university"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=James_Watt&action=raw",
+     "quote": "until he entered a partnership with [[Matthew Boulton]] in 1775"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "와트",
+     "제임스"
+    ],
+    "paraphrase": [
+     "전력의 단위",
+     "마력을 만든 사람의 단위"
+    ],
+    "claims": [
+     "증기기관을 처음 발명했다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 690,
+   "hash": "789bae359dd9c6e7",
+   "grade": 2,
+   "path": "기술·의학 > 자동차·교통 > 선박",
+   "original": {
+    "question": "두꺼운 얼음 위로 뱃머리를 올린 뒤 배의 무게로 눌러 깨며 극지의 바닷길을 여는 특수 선박은 무엇일까요?",
+    "answer": "쇄빙선",
+    "also": [
+     "아이스브레이커"
+    ],
+    "hint": "한국의 연구선 아라온호가 여기에 속합니다.",
+    "explain": "지금 운항하는 원자력 방식의 배들은 모두 러시아가 운용하며, 첫 배 레닌호는 1959년부터 운항했습니다."
+   },
+   "answerScope": {
+    "kind": "특수 선박",
+    "mustDistinguish": [
+     "내빙선 — 얼음에 견디게 보강한 배",
+     "극지 연구선 — 연구가 목적"
+    ],
+    "finalAnswers": [
+     "쇄빙선",
+     "아이스브레이커"
+    ]
+   },
+   "purpose": "이 답을 알면 얼어붙은 극지 항로가 어떻게 열리는지 이해할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "뱃머리를 얼음 위로 올려 배 무게로 눌러 깨며 뱃길을 연다는 방식"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "한국의 연구선 아라온호가 여기에 속한다는 보기"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "원자력 방식의 배들은 모두 러시아가 운용",
+     "why": "원자력 선박 전부로 읽힘",
+     "direction": "원자력으로 움직이는 이런 배라고 분명히 하고 레닌호가 처음이었다는 점을 잇기",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "지금 운항 중인 원자력 쇄빙선은 모두 러시아가 운용한다",
+     "scope": {
+      "who": "원자력 쇄빙선",
+      "limit": "현재 · 문서 기준(2025년)"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "1959년 운항을 시작한 소련의 레닌호가 세계 첫 원자력 쇄빙선이었다",
+     "scope": {
+      "who": "레닌호",
+      "limit": "원자력 쇄빙선으로서 처음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "레닌호는 1959년에 운항을 시작해 뱃길을 여는 일을 했다",
+     "scope": {
+      "who": "레닌호",
+      "limit": "1959년"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Icebreaker&action=raw",
+     "quote": "Russia currently operates all existing and functioning [[nuclear power|nuclear-powered]] icebreakers."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Icebreaker&action=raw",
+     "quote": "''[[Lenin (1957 icebreaker)|Lenin]]'', the world's first nuclear-powered icebreaker"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Lenin_(1957_icebreaker)&action=raw",
+     "quote": "entered operation in 1959 and worked clearing sea routes"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "쇄빙",
+     "아이스브레이커"
+    ],
+    "paraphrase": [
+     "얼음 깨는 배"
+    ],
+    "claims": [
+     "원자력 선박은 러시아만 있다",
+     "러시아만 원자력 쇄빙선을 만들 수 있다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9324,
+   "hash": "f9a9cac85fddd00d",
+   "grade": 3,
+   "path": "기술·의학 > 에너지·환경 기술 > 발전 방식",
+   "original": {
+    "question": "19세기 말 미국에서 에디슨 쪽의 직류와 테슬라·웨스팅하우스 쪽의 교류가 송전 방식을 두고 벌인 경쟁을 무엇이라고 할까요?",
+    "answer": "전류 전쟁",
+    "also": [],
+    "hint": "당시 전기의자에 웨스팅하우스의 교류 발전기가 쓰였습니다.",
+    "explain": "웨스팅하우스는 교류로 시카고 박람회의 여러 설비에 전력을 공급했습니다. 그 뒤 나이아가라 폭포에서도 발전 사업 계약을 따냈습니다."
+   },
+   "answerScope": {
+    "kind": "역사 사건 이름",
+    "mustDistinguish": [
+     "표준 전쟁(규격 경쟁) — 일반 명칭",
+     "특허 분쟁 — 법정 다툼",
+     "전기의자 논쟁 — 그 안의 한 장면"
+    ],
+    "finalAnswers": [
+     "전류 전쟁"
+    ]
+   },
+   "purpose": "이 답을 알면 오늘날 송전 방식이 정해지던 때의 경쟁을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "19세기 말 미국, 에디슨의 직류와 테슬라·웨스팅하우스의 교류가 송전 방식을 두고 벌인 경쟁"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "웨스팅하우스가 시카고 박람회에 교류 전력을 공급하고 나이아가라 계약을 땄다는 결말"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "전기의자에 교류 발전기",
+     "why": "이름으로 이어지지 않음",
+     "direction": "영화로도 만들어졌다는 점과 배우를 단서로, 상대를 위험하다고 몰던 여론 싸움을 덧붙이기. 영화 제목은 쓰지 않기",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "2017년 영화에서 베네딕트 컴버배치가 에디슨, 마이클 섀넌이 웨스팅하우스를 맡아 이 경쟁을 그렸다",
+     "scope": {
+      "who": "2017년 역사 영화",
+      "limit": "사건에서 영감을 받은 극영화 · 고증 그대로는 아님"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "1889년 감전 사망 사고로 전깃줄 공포가 번졌을 때, 웨스팅하우스는 위험한 줄 알면서 전봇대 교류 설비를 지키려는 악당처럼 그려졌다",
+     "scope": {
+      "who": "여론 다툼 속의 웨스팅하우스",
+      "limit": "1889년 무렵의 묘사 · 사실 판정 아님"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=The_Current_War&action=raw",
+     "quote": "the film stars [[Benedict Cumberbatch]] as Edison, [[Michael Shannon]] as Westinghouse"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=War_of_the_currents&action=raw",
+     "quote": "George Westinghouse was characterized as a villain trying to defend pole-mounted AC installations that he knew were unsafe"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "전류",
+     "전쟁",
+     "커런트"
+    ],
+    "paraphrase": [
+     "전기 전쟁",
+     "Current War"
+    ],
+    "claims": [
+     "영화 내용이 사실 그대로다",
+     "에디슨이 전기의자를 발명했다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6244,
+   "hash": "855458122b5eacc2",
+   "grade": 3,
+   "path": "기술·의학 > 에너지·환경 기술 > 자원·연료",
+   "original": {
+    "question": "엔진의 노킹을 막으려고 납 화합물을 섞었던 자동차 연료는 무엇일까요?",
+    "answer": "유연 휘발유",
+    "also": [
+     "유연 가솔린",
+     "납 휘발유",
+     "납 가솔린",
+     "납 함유 휘발유"
+    ],
+    "hint": "GM은 '납'이라는 말의 나쁜 인상을 피하려고 '에틸'이라는 이름을 썼습니다.",
+    "explain": "알제리가 2021년 7월까지 생산한 뒤 중단하면서 자동차용으로는 세계에서 사라졌습니다."
+   },
+   "answerScope": {
+    "kind": "자동차 연료",
+    "mustDistinguish": [
+     "무연 휘발유 — 납을 넣지 않은 것",
+     "경유 — 다른 연료",
+     "테트라에틸납 — 첨가제 자체"
+    ],
+    "finalAnswers": [
+     "유연 휘발유",
+     "유연 가솔린",
+     "납 휘발유",
+     "납 가솔린",
+     "납 함유 휘발유",
+     "에틸 가솔린"
+    ]
+   },
+   "purpose": "이 답을 알면 주유소 연료가 왜 바뀌었고 환경 규제가 무엇을 막았는지 이해할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "엔진 노킹을 막으려 납 화합물을 섞은 자동차 연료"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "GM은 '납'이라는 말의 인상을 피하려고",
+     "why": "작명 일화는 답으로 안 감",
+     "direction": "정화 촉매를 망가뜨려 요즘 차에 넣으면 안 되고 아이 뇌에 해롭다는 성질",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "생산한 뒤 중단",
+     "why": "무엇을 생산했는지 빠짐",
+     "direction": "왜 섞었는지(압축비를 높임)와 2021년 알제리를 끝으로 자동차용이 사라졌다는 것을, 무엇의 생산인지 밝혀",
+     "uses": [
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "섞인 납 첨가제는 사람의 뇌, 특히 아이의 뇌에 신경 독성이 큰 것으로 20세기 중반 과학자들이 뜻을 모았다",
+     "scope": {
+      "who": "테트라에틸납",
+      "limit": "납 중독 기여 · 신경 독성"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "납은 배기가스 정화용 촉매 장치를 망가뜨려, 그 장치를 단 차에는 넣을 수 없다",
+     "scope": {
+      "who": "촉매 변환기를 단 차",
+      "limit": "납이 가장 두드러진 촉매 독"
+     },
+     "certainty": "fact",
+     "causal": "납이 촉매를 오염시킨다",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "납 첨가제는 옥탄가를 높여 엔진 압축비를 올리고 성능과 연비를 높였다",
+     "scope": {
+      "who": "테트라에틸납을 섞은 연료",
+      "limit": "당시 내연기관"
+     },
+     "certainty": "fact",
+     "causal": "옥탄가가 올라 압축비를 높일 수 있었다",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "2021년 7월 알제리의 생산 종료를 끝으로 자동차용 판매가 전 세계에서 완전히 사라졌다",
+     "scope": {
+      "who": "자동차용",
+      "limit": "2021년 7월 · 항공용은 남아 있음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Tetraethyllead&action=raw",
+     "quote": "was highly [[Neurotoxicity|neurotoxic]] to the human brain, especially in children"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Catalytic_converter&action=raw",
+     "quote": "The most notable contaminant is [[lead]], so vehicles equipped with catalytic converters can run only on"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Tetraethyllead&action=raw",
+     "quote": "had an increased [[octane rating]] that allowed [[Compression ratio|engine compression]] to be raised"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Tetraethyllead&action=raw",
+     "quote": "completely phased out worldwide following the termination of production by [[Algeria]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "휘발유",
+     "가솔린",
+     "유연",
+     "무연",
+     "에틸"
+    ],
+    "paraphrase": [
+     "납이 든 기름"
+    ],
+    "claims": [
+     "모든 용도에서 사라졌다(항공 휘발유에는 남음)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9386,
+   "hash": "96956217709a8dfd",
+   "grade": 1,
+   "path": "기술·의학 > 발명·발견 > 산업혁명기 발명",
+   "original": {
+    "question": "똑바로 세운 큰 바퀴에 매달린 칸에 사람을 태우고 천천히 돌리는 놀이기구는 무엇일까요?",
+    "answer": "관람차",
+    "also": [
+     "대관람차",
+     "페리스 대회전차",
+     "페리스 휠",
+     "페리스 관람차"
+    ],
+    "hint": "1854년 뉴욕주 박람회에서 운하 노동자 두 명이 만든 초기 형태도 있었습니다.",
+    "explain": "1893년 시카고 박람회에는 높이 80미터가 넘는 바퀴가 세워졌습니다. 앞서 파리 박람회에서 가장 큰 볼거리였던 에펠탑에 맞서려고 만든 것으로, 시카고 박람회에서 가장 높은 시설이었습니다."
+   },
+   "answerScope": {
+    "kind": "놀이기구",
+    "mustDistinguish": [
+     "회전목마 — 눕힌 판이 돌아감",
+     "바이킹 — 흔들림",
+     "전망대 — 돌지 않음"
+    ],
+    "finalAnswers": [
+     "관람차",
+     "대관람차",
+     "페리스 대회전차",
+     "페리스 휠",
+     "페리스 관람차",
+     "우주관람차"
+    ]
+   },
+   "purpose": "이 답을 알면 도시의 명물 전망 시설이 어디서 온 놀이기구인지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "hint"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "똑바로 세운 큰 바퀴에 매달린 칸에 사람을 태워 천천히 돌림"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1893년 시카고 박람회에 80m 넘는 바퀴를 세워 에펠탑에 맞섰다는 일"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "1854년 박람회의 초기 형태",
+     "why": "연혁이고 연도도 틀림",
+     "direction": "런던 강변의 누구나 아는 명소와 유리 칸에서 시내를 내려다보는 장면. 연혁은 쓰지 않기",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "영국 런던 템스강 남쪽 강변의 명소 '런던 아이'가 이런 시설이다",
+     "scope": {
+      "who": "런던 아이",
+      "limit": "2000년 문 연 시설"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "런던의 그 명소에는 한 칸에 25명이 타는 타원형 유리 칸이 32개 있다",
+     "scope": {
+      "who": "런던 아이",
+      "limit": "런던 아이에 한함"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "1849년 뉴욕주 박람회에 높이 약 15미터의 회전하는 바퀴가 있었다(운하 노동자 둘이 만든 앞선 형태)",
+     "scope": {
+      "who": "1849년 뉴욕주 박람회의 바퀴",
+      "limit": "앞선 형태 · 연도는 1854년으로 적은 문서도 있음"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=London_Eye&action=raw",
+     "quote": "is a [[cantilever]]ed [[observation wheel]] on the [[South Bank]] of the [[River Thames]] in London."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=London_Eye&action=raw",
+     "quote": "Each of the 32 ovoidal capsules weighs 10&nbsp;tonnes and can carry 25 people."
+    },
+    {
+     "id": "S3",
+     "url": "https://www.history.com/articles/state-fairs-photos",
+     "quote": "The 1849 fair featured a 50-foot-tall revolving wheel that was a predecessor to the Ferris wheel"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "관람",
+     "페리스",
+     "대회전"
+    ],
+    "paraphrase": [
+     "구경하는 차"
+    ],
+    "claims": [
+     "1854년에 처음 나왔다",
+     "런던 아이가 세계에서 가장 크다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9406,
+   "hash": "fffef7d79f56221c",
+   "grade": 1,
+   "path": "기술·의학 > 발명·발견 > 산업혁명기 발명",
+   "original": {
+    "question": "펜촉에 잉크를 매번 찍지 않고 몸통의 저장통에서 잉크를 받아 쓰는 필기구는 무엇일까요?",
+    "answer": "만년필",
+    "also": [],
+    "hint": "새뮤얼 피프스가 잉크를 담아 두는 은제 펜을 일기에 언급한 것으로 알려져 있습니다.",
+    "explain": "깃 두 개를 포개 이런 펜을 만드는 방법도 기록에 나옵니다. 바깥쪽 깃 안에 끼운 작은 깃대가 잉크통 역할을 했습니다."
+   },
+   "answerScope": {
+    "kind": "필기구",
+    "mustDistinguish": [
+     "딥펜 — 잉크를 매번 찍음",
+     "볼펜 — 끝의 작은 공",
+     "캘리그래피 펜 — 용도 갈래"
+    ],
+    "finalAnswers": [
+     "만년필"
+    ]
+   },
+   "purpose": "이 답을 알면 잉크를 저장해 흘려 보내는 필기구의 구조를 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "펜촉에 잉크를 매번 찍지 않고 몸통 저장통에서 받아 씀"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "깃 두 개를 포개 안쪽 깃대를 잉크통으로 쓴 옛 방법"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "새뮤얼 피프스의 은제 펜",
+     "why": "17세기 일기 일화",
+     "direction": "가운데가 갈라진 금속 펜촉과 카트리지를 갈아 끼우는 겪어 본 모습, 서명 자리",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "금속 펜촉 가운데에 가늘게 갈라진 틈이 있어 모세관 현상으로 잉크가 끝까지 내려간다",
+     "scope": {
+      "who": "펜촉",
+      "limit": "보통의 펜촉"
+     },
+     "certainty": "fact",
+     "causal": "가느다란 틈의 모세관 현상으로 잉크가 옮겨진다",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "요즘은 잉크가 든 카트리지를 갈아 끼우거나 컨버터로 병 잉크를 빨아들여 채우는 방식이 많다",
+     "scope": {
+      "who": "현대 제품",
+      "limit": "1950년대 이후 주로"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "중요한 문서에 서명할 때 흔히 볼 수 있다",
+     "scope": {
+      "who": "공적인 자리",
+      "limit": "흔히"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Nib_(pen)&action=raw",
+     "quote": "The nib usually has a tapering slit cut down its centre, to convey the ink down the nib by [[capillary action]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A7%8C%EB%85%84%ED%95%84&action=raw",
+     "quote": "현대에 생산된 만년필에는 일회용 카트리지를 사용하거나 스크류나 피스톤 방식으로 잉크를 넣을 수 있는 잉크통인 [[컨버터 (만년필)|컨버터]] 방식이 많이 사용된다"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A7%8C%EB%85%84%ED%95%84&action=raw",
+     "quote": "공적인 상황이나 중요한 문서에 서명할 경우"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "만년",
+     "파운틴"
+    ],
+    "paraphrase": [
+     "오래 쓰는 붓",
+     "만 년 동안"
+    ],
+    "claims": [
+     "워터맨이 처음 발명했다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 11383,
+   "hash": "1d9be0156bbcb92a",
+   "grade": 2,
+   "path": "기술·의학 > 에너지·환경 기술 > 재생 에너지",
+   "original": {
+    "question": "식물이 빛을 받아 물질을 만드는 과정을 화학적으로 흉내 내는 기술은 무엇일까요?",
+    "answer": "인공 광합성",
+    "also": [],
+    "hint": "이상적인 연료 생산 방식이라면 물과 이산화탄소, 햇빛만 있으면 됩니다.",
+    "explain": "인공 광합성은 이탈리아 화학자 자코모 차미찬이 1912년에 내다본 기술입니다. 1960년대 말 후지시마 아키라는 이산화티타늄이 빛을 받아 물의 분해를 돕는 광촉매가 될 수 있음을 발견했습니다."
+   },
+   "answerScope": {
+    "kind": "연구 단계의 화학 기술",
+    "mustDistinguish": [
+     "태양광 발전 — 전기를 만듦",
+     "광촉매 — 그 안에 쓰는 물질",
+     "수전해 — 전기로 물 분해"
+    ],
+    "finalAnswers": [
+     "인공 광합성"
+    ]
+   },
+   "purpose": "이 답을 알면 햇빛을 연료 형태로 저장하려는 연구를 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "식물이 빛을 받아 물질을 만드는 과정을 화학적으로 흉내"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1912년 차미찬의 예견과 1960년대 말 후지시마의 이산화티타늄 광촉매"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "voice",
+     "text": "방식이라면 … 있으면 됩니다",
+     "why": "주어·서술 어긋난 번역 투",
+     "direction": "연료를 만드는 데 필요한 재료는 이상적으로 셋뿐이라고 바로 쓰고, '인공 나뭇잎'이라 불리는 장치를 덧붙일 수 있음",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이상적으로는 이 방식의 연료 생산에 들어가는 것은 물, 이산화탄소, 햇빛뿐이다",
+     "scope": {
+      "who": "태양 연료를 만드는 연구",
+      "limit": "이상적인 경우 · 실용화 아님"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "물에 담가 빛을 쬐면 수소와 산소를 내는 얇은 장치는 '인공 나뭇잎'이라고 불린다",
+     "scope": {
+      "who": "한 연구팀의 박막 장치",
+      "limit": "연구 장치"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Artificial_photosynthesis&action=raw",
+     "quote": "Ideally the only inputs to produce such [[solar fuels]] would be water, carbon dioxide, and sunlight."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Artificial_photosynthesis&action=raw",
+     "quote": "now referred to as an \"artificial leaf\" with a low cost, thin film"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "광합성"
+    ],
+    "paraphrase": [
+     "빛 합성"
+    ],
+    "claims": [
+     "이미 실용화됐다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9735,
+   "hash": "d2afda33e605706c",
+   "grade": 2,
+   "path": "기술·의학 > 자동차·교통 > 선박",
+   "original": {
+    "question": "액체 상태의 천연가스를 화물로 대량 수송하는 배는 무엇일까요?",
+    "answer": "LNG 운반선",
+    "also": [
+     "액화천연가스 운반선",
+     "LNG 수송선",
+     "액화천연가스 수송선",
+     "LNG선",
+     "LNG 선박"
+    ],
+    "hint": "일반 화물선을 개조해 만든 배도 있었습니다.",
+    "explain": "메테인 파이어니어호는 1945년에 화물선으로 건조됐습니다. 1958년 액화천연가스를 나르도록 개조하면서 탱크를 다섯 개 달았죠. 이 탱크를 단열하는 데 쓰인 재료는 발사나무와 유리섬유였습니다."
+   },
+   "answerScope": {
+    "kind": "선박 종류",
+    "mustDistinguish": [
+     "LPG 운반선 — 액화석유가스",
+     "유조선 — 원유",
+     "CNG 운반선 — 압축 가스"
+    ],
+    "finalAnswers": [
+     "LNG 운반선",
+     "액화천연가스 운반선",
+     "LNG 수송선",
+     "액화천연가스 수송선",
+     "LNG선",
+     "LNG 선박",
+     "LNG 탱커"
+    ]
+   },
+   "purpose": "이 답을 알면 가스관이 닿지 않는 나라가 천연가스를 들여오는 방법을 이해할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "액체 상태의 천연가스를 화물로 대량 수송하는 배"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "일반 화물선을 개조해 만든 배",
+     "why": "여러 배에 맞는 이력",
+     "direction": "영하 162도 화물을 공 모양 탱크에 싣고, 한국 조선소가 많이 짓는 배라는 길",
+     "uses": [
+      "F1",
+      "F4"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "메테인 파이어니어호의 단열재",
+     "why": "왜 나오는지 없음",
+     "direction": "부피가 600분의 1로 줄어 바다로 나를 수 있다는 원리와, 메테인 파이어니어호가 첫 대양 항해를 했다는 의의",
+     "uses": [
+      "F2",
+      "F3",
+      "F5"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "영하 162도쯤의 극저온 화물을, 두껍게 단열한 막 구조나 공 모양 탱크에 싣는다",
+     "scope": {
+      "who": "이 배",
+      "limit": "현대의 대표 형태"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "가스를 액체로 만들면 부피가 약 600분의 1로 줄어 가스관이 닿지 않는 곳까지 바다로 옮길 수 있다",
+     "scope": {
+      "who": "천연가스 해상 수송",
+      "limit": "표준 상태 기체와 비교"
+     },
+     "certainty": "fact",
+     "causal": "부피가 줄어 효율적인 해상 수송이 가능하다",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "화물선을 개조한 메테인 파이어니어호는 세계 첫 대양 항해용 액화천연가스 탱커였다",
+     "scope": {
+      "who": "메테인 파이어니어호",
+      "limit": "대양 항해용으로는 세계 처음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "hint",
+     "text": "세계 선단 가운데 역사적으로 약 3분의 2를 한국 조선소가 지었다",
+     "scope": {
+      "who": "이 배의 건조국",
+      "limit": "문서가 적은 누적 비중 · 시점 뒤 바뀔 수 있음"
+     },
+     "certainty": "estimate",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "context",
+     "text": "그 배는 1959년 1월에 출항해 27일 만에 대서양을 건너 영국 캔비섬에 닿았다",
+     "scope": {
+      "who": "메테인 파이어니어호의 첫 대양 화물",
+      "limit": "1959년"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S5"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=LNG_carrier&action=raw",
+     "quote": "at cryogenic temperatures of around -162°C (-260°F). These vessels use heavily insulated containment systems, with membrane or spherical tanks"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=LNG_carrier&action=raw",
+     "quote": "reducing its volume 600 times. This enables safe, efficient sea transport from liquefaction plants to import terminals, especially between locations not connected by pipelines"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Methane_Pioneer&action=raw",
+     "quote": "was the first oceangoing [[LNG tanker|liquified natural gas tanker]] in the world"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=LNG_carrier&action=raw",
+     "quote": "about two-thirds of the ships have been built by South Koreans"
+    },
+    {
+     "id": "S5",
+     "url": "https://en.wikipedia.org/w/index.php?title=Methane_Pioneer&action=raw",
+     "quote": "it left port on 25 January 1959 and reached its destination at [[Canvey Island]] in England on 20 February, taking 27 days"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "LNG",
+     "운반선",
+     "수송선",
+     "액화",
+     "탱커"
+    ],
+    "paraphrase": [
+     "가스 실어 나르는 배"
+    ],
+    "claims": [
+     "한국이 지금도 3분의 2를 짓는다",
+     "단열재·탱크 수를 다시 쓰기(곁가지)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 13194,
+   "hash": "59abec142ecfeb7f",
+   "grade": 2,
+   "path": "문화·예술 > 세계 영화 > 현대 할리우드",
+   "original": {
+    "question": "《스타워즈》에서 제다이가 휘두르는 빛나는 무기는 무엇일까요?",
+    "answer": "라이트세이버",
+    "also": [
+     "광선검"
+    ],
+    "hint": "제다이는 주로 파란색과 초록색을 쓰고 시스는 빨간색을 씁니다.",
+    "explain": "라이트세이버의 웅웅거리는 소리는 낡은 영사기 모터에서 나왔습니다. 미국의 음향 디자이너 벤 버트는 여기에 더할 지직거리는 소리를 찾다가 우연히 텔레비전이 마이크에 일으키는 잡음을 듣고 두 소리를 섞었습니다."
+   },
+   "answerScope": {
+    "kind": "작품 속 무기",
+    "mustDistinguish": [
+     "블래스터 — 총",
+     "일렉트로스태프 — 전기 봉",
+     "다크세이버 — 특정 한 자루"
+    ],
+    "finalAnswers": [
+     "라이트세이버",
+     "광선검",
+     "광검"
+    ]
+   },
+   "purpose": "이 답을 알면 스타워즈의 결투 장면과 패러디를 알아볼 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "《스타워즈》의 제다이가 휘두르는 빛나는 무기"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "웅웅 소리를 영사기 모터와 텔레비전 잡음을 섞어 만든 음향"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "제다이는 파란색·초록색, 시스는 빨간색",
+     "why": "색 구분은 이름으로 안 감",
+     "direction": "손바닥 길이 남짓한 금속 손잡이에서 긴 날이 뿜어져 나오고 총격을 튕겨 내는 모습",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "길이 약 27센티미터의 금속 손잡이에서 약 90센티미터의 날이 뿜어져 나온다",
+     "scope": {
+      "who": "작품 속 일반적인 형태",
+      "limit": "변형 형태는 다름"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "날아오는 블래스터 사격을 튕겨 내 쏜 쪽에 되돌릴 수 있다",
+     "scope": {
+      "who": "제다이의 반사 신경을 가진 사용자",
+      "limit": "작품 속 설정"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "손잡이는 쓰는 사람이 직접 만들어 저마다 생김새가 다르다",
+     "scope": {
+      "who": "작품 속 설정",
+      "limit": "작품 속"
+     },
+     "certainty": "fact",
+     "causal": "직접 만들기 때문에 모양이 저마다 다르다",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Lightsaber&action=raw",
+     "quote": "a luminous laser sword about {{convert|3|ft}} in length emitted from a metal [[hilt]] around {{convert|10.5|in|cm}} in length."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Lightsaber&action=raw",
+     "quote": "Lightsabers can deflect [[Blaster (Star Wars)|blaster bolts]], allowing a wielder with Jedi reflexes to turn an enemy's own gunfire against them."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Lightsaber&action=raw",
+     "quote": "A lightsaber's hilt is built by its wielder and is, therefore, unique in design."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "광선",
+     "세이버",
+     "라이트",
+     "광검"
+    ],
+    "paraphrase": [
+     "빛의 칼",
+     "빛으로 된 칼"
+    ],
+    "claims": [
+     "버튼을 눌러 켠다(연 문서에서 확인 안 함)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9997,
+   "hash": "21fe71baf79e008c",
+   "grade": 2,
+   "path": "기술·의학 > 컴퓨터·인터넷 > SNS·인터넷 문화",
+   "original": {
+    "question": "내용의 가치와 상관없이 독자가 링크를 누르도록 자극적으로 만든 제목이나 문구를 무엇이라고 할까요?",
+    "answer": "클릭베이트",
+    "also": [
+     "낚시성 제목",
+     "낚시 기사",
+     "낚시 제목",
+     "낚시성 기사"
+    ],
+    "hint": "궁금해질 만큼만 알려 주고 정작 알고 싶은 내용은 링크 너머에 남겨 둡니다.",
+    "explain": "클릭베이트의 사례를 비교한 유튜브 자료에서는 과장되거나 오해를 부르는 제목을 단 영상이 그런 제목을 달지 않은 영상보다 클릭률이 높았습니다."
+   },
+   "answerScope": {
+    "kind": "인터넷 용어",
+    "mustDistinguish": [
+     "가짜 뉴스 — 내용 자체가 거짓",
+     "스팸 — 원치 않는 대량 발송",
+     "어뷰징 — 검색 순위 조작"
+    ],
+    "finalAnswers": [
+     "클릭베이트",
+     "낚시성 제목",
+     "낚시 기사",
+     "낚시 제목",
+     "낚시성 기사"
+    ]
+   },
+   "purpose": "이 답을 알면 자극적인 제목에 걸려드는 구조를 알아차리고 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "내용 가치와 상관없이 링크를 누르게 자극적으로 만든 제목·문구"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "궁금할 만큼만 알려 주고 알맹이는 링크 너머에 남긴다는 수법"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "voice·E2",
+     "text": "사례를 비교한 유튜브 자료에서는",
+     "why": "번역 투이고 질문 되풀이",
+     "direction": "영어 이름 속 낚시 미끼 비유와, 조회 수·광고 수익을 노린다는 까닭. 유튜브 비교는 버리기",
+     "uses": [
+      "F1",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "영어 이름의 '-bait'는 낚시 미끼에 빗댄 것으로, 먹음직해 보이는 미끼로 바늘을 감추듯 한다는 뜻이다",
+     "scope": {
+      "who": "영어 낱말 clickbait",
+      "limit": "이름의 비유"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "이런 수법은 과장과 선정적 표제로 눈길을 끌던 황색 저널리즘의 후예로 볼 수 있다",
+     "scope": {
+      "who": "낚는 제목 수법",
+      "limit": "그렇게 볼 수 있다는 해석"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "주된 목적은 조회 수를 늘리거나 온라인 광고 수익을 올리는 것이다",
+     "scope": {
+      "who": "웹사이트 운영",
+      "limit": "주된 용도"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Clickbait&action=raw",
+     "quote": "The ''-bait'' suffix makes an analogy with fishing, where a hook is disguised by an enticement"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Clickbait&action=raw",
+     "quote": "can be considered derivative of [[yellow journalism]]"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Clickbait&action=raw",
+     "quote": "Clickbait is primarily used to drive page views on websites"
+    }
+   ],
+   "forbidden": {
+    "words": [],
+    "paraphrase": [],
+    "claims": [
+     "클릭베이트는 모두 거짓 기사다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 7099,
+   "hash": "fbc0f80c3039f395",
+   "grade": 2,
+   "path": "기술·의학 > 자동차·교통 > 철도",
+   "original": {
+    "question": "빔 하나로 된 궤도 위를 달리거나 그 아래에 매달리는 열차로, 대구 도시철도 3호선에 쓰인 방식은 무엇일까요?",
+    "answer": "모노레일",
+    "also": [],
+    "hint": "독일 부퍼탈의 공중 철도는 1901년 운행을 시작했습니다.",
+    "explain": "대구 3호선은 2015년 개통했습니다. 무인 자동으로 운전하지만 비상 상황에 대비한 운행관리원이 탑승합니다."
+   },
+   "answerScope": {
+    "kind": "철도 방식",
+    "mustDistinguish": [
+     "경전철 — 규모에 따른 갈래",
+     "자기부상열차 — 자석으로 뜸",
+     "케이블카 — 줄에 매달림"
+    ],
+    "finalAnswers": [
+     "모노레일"
+    ]
+   },
+   "purpose": "이 답을 알면 도시에 가느다란 고가 궤도 열차를 놓는 까닭을 이해할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "빔 하나 위를 달리거나 아래 매달리는 열차, 대구 도시철도 3호선에 쓰인 방식"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "부퍼탈 1901년",
+     "why": "연도로는 이름에 안 감",
+     "direction": "놀이공원이나 공항에서 타 본 가느다란 궤도 열차라는 경험",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "대구 3호선 개통과 운행관리원",
+     "why": "무엇인지·왜 그런 이름인지 없음",
+     "direction": "이름의 뜻(하나 + 레일)과 좁은 면적으로 도로·하천 위에 놓을 수 있다는 장점",
+     "uses": [
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "큰 도시뿐 아니라 공항 셔틀과 놀이공원에서도 쓰인다",
+     "scope": {
+      "who": "이 방식의 쓰임",
+      "limit": "흔히 쓰는 곳"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "대중교통용으로는 1964년부터 일본 도쿄의 노선이 15억 명 넘게 실어 날랐다",
+     "scope": {
+      "who": "도쿄의 노선",
+      "limit": "1964년 이후 누적"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "이름의 앞부분 '모노'는 하나, 뒷부분은 레일이라는 뜻으로, 궤도가 하나인 철도를 이른다",
+     "scope": {
+      "who": "영어 이름",
+      "limit": "낱말 뜻"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "다른 고가 구조물보다 차지하는 면적이 작아 하천이나 도로 위 같은 공간에 놓을 수 있다",
+     "scope": {
+      "who": "고가로 놓는 경우",
+      "limit": "다른 고가물과 비교"
+     },
+     "certainty": "fact",
+     "causal": "점유 면적이 작아 설치할 수 있다",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Monorail&action=raw",
+     "quote": "Monorail systems are most frequently implemented in large cities, airports, and theme parks."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Monorail&action=raw",
+     "quote": "where [[Tokyo Monorail]] has carried over 1.5 billion passengers since 1964"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Monorail&action=raw",
+     "quote": "Mono means one, and rail means rail"
+    },
+    {
+     "id": "S4",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%AA%A8%EB%85%B8%EB%A0%88%EC%9D%BC&action=raw",
+     "quote": "다른 고가물과 달리 점유면적이 작아, 하천과 도로 등의 공간에 설치가 가능하다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "모노",
+     "단궤"
+    ],
+    "paraphrase": [
+     "외줄 열차",
+     "외길 궤도"
+    ],
+    "claims": [
+     "건설비가 항상 싸다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9020,
+   "hash": "e9e3b7cfd38e0bc8",
+   "grade": 1,
+   "path": "기술·의학 > 자동차·교통 > 자동차 구조·용어",
+   "original": {
+    "question": "스코틀랜드의 수의사 존 보이드 던롭이 1888년에 공기를 넣는 방식으로 만든 바퀴 부품은 무엇일까요?",
+    "answer": "타이어",
+    "also": [
+     "공기 타이어"
+    ],
+    "hint": "자전거 선수 윌리 흄이 이 부품을 달고 아일랜드와 영국에서 열린 경주에서 우승했습니다.",
+    "explain": "던롭이 본 것은 울퉁불퉁한 길에서 딱딱한 고무 바퀴를 단 세발자전거를 힘겹게 타는 아들이었습니다. 그 바퀴에서 출발한 고민이 공기를 넣는 방식의 타이어로 이어졌습니다."
+   },
+   "answerScope": {
+    "kind": "바퀴 부품",
+    "mustDistinguish": [
+     "튜브 — 안에서 공기를 담는 속 부품",
+     "휠(림) — 바깥을 두르는 것이 끼워지는 금속 틀",
+     "바퀴 — 전체"
+    ],
+    "finalAnswers": [
+     "타이어",
+     "공기 타이어",
+     "공기압 타이어",
+     "공기입 타이어"
+    ]
+   },
+   "purpose": "이 답을 알면 탈것이 충격을 줄이고 노면을 붙잡는 방식을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "수의사 던롭이 1888년 공기를 넣는 방식으로 만든 바퀴 부품"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "딱딱한 고무 바퀴 세발자전거를 타는 아들을 보고 고민한 유래"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "윌리 흄의 경주 우승",
+     "why": "선수 이름을 모르면 안 가려짐",
+     "direction": "금속 테를 감싼 고리 모양, 겨울용은 홈이 넓다는 점과 바람이 빠지는 생활 장면",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "바퀴의 금속 테(림) 둘레를 감싸는 고리 모양 부품으로, 짐의 무게를 땅에 전하고 노면을 붙잡는다",
+     "scope": {
+      "who": "이 부품",
+      "limit": "정의"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "눈·얼음길에서 쓰도록 만든 겨울용은 겉면 홈의 간격이 보통 것보다 넓다",
+     "scope": {
+      "who": "겨울용",
+      "limit": "겨울용에 한함"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "관리를 안 하면 바람이 빠져 차가 못 움직이거나 달리다 터질 수 있다",
+     "scope": {
+      "who": "관리하지 않은 것",
+      "limit": "위험의 예"
+     },
+     "certainty": "fact",
+     "causal": "관리를 안 하면 위험이 생길 수 있다",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Tire&action=raw",
+     "quote": "is a ring-shaped component that surrounds a [[Rim (wheel)|wheel's rim]] to transfer a vehicle's load"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Snow_tire&action=raw",
+     "quote": "have a [[Tire tread|tread]] design with larger gaps than those on conventional tires"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Tire&action=raw",
+     "quote": "[[flat tire]]s making the vehicle inoperable to [[Blowout (tire)|blowouts]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "타이어"
+    ],
+    "paraphrase": [
+     "고무 바퀴 껍질"
+    ],
+    "claims": [
+     "던롭이 모든 고무 바퀴를 처음 만들었다"
+    ]
+   },
+   "short": []
+  }
+ ]
+}
