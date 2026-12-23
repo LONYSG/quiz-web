@@ -1,0 +1,2509 @@
+{
+ "done": true,
+ "rev": "r4",
+ "batch": "handoff-01",
+ "cards": [
+  {
+   "rev": "r4",
+   "id": 6993,
+   "hash": "d979b5b2ddf6f599",
+   "grade": 3,
+   "path": "기술·의학 > 의학·건강 상식 > 의약품·백신",
+   "original": {
+    "question": "고혈압 치료에 쓰이다가 털이 자라는 효과가 발견되어, 두피에 바르는 탈모약으로 쓰이게 된 성분은 무엇일까요?",
+    "answer": "미녹시딜",
+    "also": [],
+    "hint": "바른 뒤 머리카락에 효과가 보이려면 적어도 2~4개월이 걸립니다.",
+    "explain": "연구자들은 1971년 발모 효과를 뜻밖에 발견했고, 바르는 탈모약으로는 1988년 승인됐습니다. 고양이와 개에게는 적은 양도 극도로 독합니다."
+   },
+   "answerScope": {
+    "kind": "약 성분 이름",
+    "mustDistinguish": [
+     "피나스테리드 — 먹는 탈모약 · 혈압약에서 나온 것이 아님으로 가른다",
+     "상품명(로게인·마이녹실) — 성분이 아니라 제품 이름이라 받지 않는다"
+    ],
+    "finalAnswers": [
+     "미녹시딜"
+    ]
+   },
+   "purpose": "바르는 탈모약을 고르거나 쓸 때 어떤 성분이고 무엇을 조심할지 이해할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "혈압약에서 털이 자라는 효과를 발견, 두피에 바르는 탈모약이 된 성분"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "바른 뒤 머리카락에 효과가 보이려면 적어도 2~4개월이 걸립니다.",
+     "why": "효과가 나는 기간은 답을 모르는 사람을 성분 이름으로 이끌지 않는다",
+     "direction": "약의 모양(F1: 바르는 액체나 거품)과 쓰는 동안 겪는 일(F2: 일시적으로 머리가 더 빠지기도 함)을 단서로. 상품명은 쓰지 않는다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "적은 양도 극도로 독합니다",
+     "why": "영어 extremely toxic 를 옮긴 번역 투 — 「적은 양도 매우 위험합니다」 꼴이 자연스럽다",
+     "direction": "원문 두 문장 가운데 뒤 문장만 「적은 양도 매우 위험합니다」 꼴의 우리말로(F3). 앞 문장의 연도(F4)는 그대로",
+     "uses": [
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "바르는 제품으로는 액체(용액)와 거품 형태가 있고 처방 없이 살 수 있다",
+     "scope": {
+      "who": "이 성분의 바르는 제품",
+      "limit": "해외(영문 문서 기준) · 국내 판매 조건은 말하지 않는다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "바르면 일시적으로 머리카락이 빠지는 일이 있다",
+     "scope": {
+      "who": "바르는 제품 사용자",
+      "limit": "부작용의 하나 · 누구에게나 생기는 것은 아님 · 일시적"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "사람에게 쓰는 것과 달리 고양이와 개에게는 적은 양도 매우 독하다",
+     "scope": {
+      "who": "고양이와 개",
+      "limit": "동물 두 종에 대한 말"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "발모 효과는 1971년에 뜻밖에 발견됐고 바르는 탈모약으로는 1988년 승인됐다",
+     "scope": {
+      "who": "이 성분",
+      "limit": "원문 사실 · 미국 승인"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Minoxidil&action=raw",
+     "quote": "as a [[topical medication|topical]] liquid or foam"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Minoxidil&action=raw",
+     "quote": "[[dandruff]], and temporary hair shedding"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Minoxidil&action=raw",
+     "quote": "minoxidil is extremely [[toxicity|toxic]] to [[cat]]s and [[dog]]s even in small amounts"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Minoxidil&action=raw",
+     "quote": "approved in topical form for this use in 1988"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "녹시",
+     "로게인",
+     "마이녹실"
+    ],
+    "paraphrase": [
+     "혈압 낮추는 발모 성분"
+    ],
+    "claims": [
+     "효과가 누구에게나 난다",
+     "국내에서 처방 없이 산다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 11865,
+   "hash": "0c482dfc72866534",
+   "grade": 3,
+   "path": "기술·의학 > 의학·건강 상식 > 응급처치",
+   "original": {
+    "question": "마라톤처럼 오래 달리는 동안 몸이 감당할 수 있는 양을 넘겨 마셔 전해질 균형이 깨지고 뇌 기능에 이상이 생기는 상태를 무엇이라고 할까요?",
+    "answer": "수분 중독",
+    "also": [
+     "물 중독"
+    ],
+    "hint": "2002년 보스턴 마라톤 완주자를 조사했을 때 13퍼센트는 혈중 나트륨 농도가 낮았습니다.",
+    "explain": "수분 중독이 생기면 세포가 부을 수 있습니다. 건강한 콩팥이 한 시간에 내보낼 수 있는 물의 양은 약 0.8~1리터입니다."
+   },
+   "answerScope": {
+    "kind": "몸 상태(증후군) 이름",
+    "mustDistinguish": [
+     "저나트륨혈증 — 혈액 검사에서 나트륨이 낮은 상태를 가리키는 병명 · 여기서는 지나치게 마신 것 자체를 탓해 부르는 이름",
+     "일사병·탈수 — 모자라서가 아니라 넘쳐서 생기는 것으로 가른다"
+    ],
+    "finalAnswers": [
+     "수분 중독",
+     "물 중독"
+    ]
+   },
+   "purpose": "운동이나 내기에서 물을 한꺼번에 많이 마시면 왜 위험한지 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "세포가 부을 수 있음, 콩팥이 한 시간에 내보낼 수 있는 물의 양 약 0.8~1리터"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "범위",
+     "text": "마라톤처럼 오래 달리는 동안 몸이 감당할 수 있는 양을 넘겨 마셔 전해질 균형이 깨지고 뇌 기능에 이상이 생기는 상태를 무엇이라고 할까요?",
+     "why": "혈액 속 나트륨 수치를 가리키는 병명이 아니라, 지나치게 마신 것 자체를 원인으로 삼아 '중독'의 하나로 부르는 이름을 묻는다고 좁힌다. 힌트의 나트륨 이야기도 저나트륨혈증을 부르지 않게 바꾼다.",
+     "direction": "혈액 검사 수치를 가리키는 병명이 아니라, 지나치게 마신 것 자체를 탓해 부르는 이름을 묻는다고 좁힌다(F1). 마라톤 장면은 그대로 살린다",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "wrong",
+     "text": "2002년 보스턴 마라톤 완주자를 조사했을 때 13퍼센트는 혈중 나트륨 농도가 낮았습니다.",
+     "why": "힌트가 대표 정답이 아닌 저나트륨혈증으로 이끈다",
+     "direction": "혈액 검사 수치 이야기를 버리고, 라디오 방송의 많이 마시기 대회에서 참가자가 숨진 사건(F2)으로. 필요하면 두통·혼란(F3)을 덧붙인다",
+     "uses": [
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "이 상태는 영어로 water poisoning 이라고도 부르며, 전해질 균형이 안전 범위를 벗어나 뇌 기능에 이상이 생기는 치명적일 수 있는 상태다",
+     "scope": {
+      "who": "지나치게 마셔 생기는 상태",
+      "limit": "영문 문서의 정의 · 치명적일 수 있음(반드시는 아님)"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "2007년 미국의 한 라디오 방송이 화장실에 가지 않고 누가 가장 많이 마시나 겨루는 대회를 열었고, 게임기를 타려던 참가자 한 사람이 숨졌다",
+     "scope": {
+      "who": "2007년 미국 라디오 대회 참가자 한 사람",
+      "limit": "한 사건"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "처음 나타나는 증상으로 두통, 성격 변화, 혼란, 졸림 등이 있다",
+     "scope": {
+      "who": "이 상태의 초기 증상",
+      "limit": "증상 예 · 모두에게 같지 않음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Water_intoxication&action=raw",
+     "quote": "'''Water intoxication''', also known as '''water poisoning'''"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Water_intoxication&action=raw",
+     "quote": "2007: Jennifer Strange died after drinking nearly"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Water_intoxication&action=raw",
+     "quote": "first observable symptoms of water intoxication: headache, personality changes"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "중독"
+    ],
+    "paraphrase": [
+     "저나트륨",
+     "나트륨"
+    ],
+    "claims": [
+     "대회의 다른 참가자 수·상금 등 문서에 없는 세부"
+    ]
+   },
+   "short": [
+    "질문: 가름은 「중독의 하나로 부르는 이름」을 권한다. 「중독」이라는 낱말을 질문에 넣을지는 쓰는 이가 정하되 「수분 중독·물 중독」 두 낱말이 붙어 나오면 안 된다"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 7338,
+   "hash": "5a18c202aed1efa6",
+   "grade": 2,
+   "path": "기술·의학 > 의학·건강 상식 > 의약품·백신",
+   "original": {
+    "question": "1897년 민병호가 개발한 소화제로, 부채표 상표를 단 물약입니다. 1967년에는 탄산을 넣은 제품도 나온 이 약은 무엇일까요?",
+    "answer": "활명수",
+    "also": [],
+    "hint": "만든 회사인 동화약방은 1897년 9월 25일에 창립했습니다.",
+    "explain": "동화약방은 이 약의 판매액을 독립운동 자금으로 대기도 했습니다. 1910년 등록된 부채표는 우리나라 최초의 등록상표로 알려져 있습니다."
+   },
+   "answerScope": {
+    "kind": "약(제품) 이름",
+    "mustDistinguish": [
+     "까스활명수 — 탄산을 넣은 뒤의 제품 이름",
+     "다른 소화제(위청수 등) — 부채표와 1897년으로 가른다"
+    ],
+    "finalAnswers": [
+     "활명수"
+    ]
+   },
+   "purpose": "오래된 국산 소화 물약이 무엇으로 만들어졌고 어떤 역사를 가졌는지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "1897년 민병호가 만든 부채표 소화제 물약, 1967년 탄산 제품"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "판매액을 독립운동 자금으로, 1910년 등록된 부채표가 최초 등록상표"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "만든 회사인 동화약방은 1897년 9월 25일에 창립했습니다.",
+     "why": "창립 날짜는 답을 모르는 사람에게 이어지지 않는다",
+     "direction": "창립 날짜를 버리고 맛과 향이 떠오르는 재료(F1: 계피·정향·박하 등 생약)로. 이름의 뜻풀이는 쓰지 않는다",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "계피, 정향, 육두구, 진피, 멘톨(박하 향 성분) 등 11가지 생약 성분으로 만든다",
+     "scope": {
+      "who": "이 약의 처방",
+      "limit": "2006년 제약사 보도자료 기준 11가지 · 배합 비율은 바뀌어 왔다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "급체나 소화불량에 먹기 간편한 약으로 널리 알려졌다",
+     "scope": {
+      "who": "출시 무렵의 이 약",
+      "limit": "1897년 무렵의 쓰임"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://www.newswire.co.kr/newsRead.php?no=188631",
+     "quote": "아선약, 계피, 정향, 현호색, 육두구, 건강, 창출, 진피, 후박, 고추틴크, 엘멘톨의 11가지 순수생약성분으로 제조되는 것은"
+    },
+    {
+     "id": "S2",
+     "url": "https://www.newswire.co.kr/newsRead.php?no=188631",
+     "quote": "소화불량에 효과가 있으면서도 복용이 간편한 활명수는"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "활명"
+    ],
+    "paraphrase": [
+     "목숨을 살리는",
+     "생명을 살리는"
+    ],
+    "claims": [
+     "색깔·맛에 대한 문서에 없는 묘사"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 13944,
+   "hash": "e774db333cbd7bdd",
+   "grade": 2,
+   "path": "기술·의학 > 의학·건강 상식 > 의약품·백신",
+   "original": {
+    "question": "미국 길리어드가 개발하고 스위스 로슈가 판매한 독감 치료용 항바이러스제의 상품명은 무엇일까요?",
+    "answer": "타미플루",
+    "also": [],
+    "hint": "신종 독감이 세계적으로 유행했을 때 여러 나라가 앞다퉈 비축한 약입니다.",
+    "explain": "타미플루의 성분인 오셀타미비르를 합성할 때 출발점이 된 물질은 시킴산입니다. 처음에는 중국산 팔각에서만 추출하던 물질인데 나중에는 대장균을 이용해서도 만들게 됐습니다."
+   },
+   "answerScope": {
+    "kind": "약 상품명",
+    "mustDistinguish": [
+     "리렌자(자나미비르) — 들이마시는 약 · 캡슐로 먹는 것과 가른다",
+     "조플루자 — 다른 회사 · 다른 작용"
+    ],
+    "finalAnswers": [
+     "타미플루",
+     "Tamiflu"
+    ]
+   },
+   "purpose": "독감에 걸렸을 때 이 약이 무엇을 막고 언제 먹어야 하는지 이해할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "길리어드 개발, 로슈 판매 독감 치료용 항바이러스제의 상품명"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "신종 독감 대유행 때 여러 나라가 비축"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "타미플루의 성분인 오셀타미비르를 합성할 때 출발점이 된 물질은 시킴산입니다. 처음에는 중국산 팔각에서만 추출하던 물질인데 나중에는 대장균을 이용해서도 만들게 됐습니다.",
+     "why": "두 문장 모두 원료 시킴산 이야기라 정답이 무엇이고 어떻게 듣는지보다 곁가지가 길다",
+     "direction": "시킴산 원료 이야기는 버리거나 한 문장으로 줄이고, 바이러스가 세포에서 빠져나오는 일을 돕는 효소를 막는다(F1)와 A·B형에 쓰며 증상 초기에 먹도록 권한다(F2·F3)",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "성분 오셀타미비르는 바이러스의 뉴라미니다아제라는 효소를 막는 억제제이고, 이 효소는 새 바이러스가 감염된 세포에서 싹트듯 빠져나오는 일을 돕는다",
+     "scope": {
+      "who": "오셀타미비르와 인플루엔자 바이러스",
+      "limit": "작용 원리"
+     },
+     "certainty": "fact",
+     "causal": "문서: 이 효소가 바이러스 번식에 꼭 필요하고 세포에서 나오는 일을 돕는다",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "A형과 B형 독감의 예방과 치료에 쓴다",
+     "scope": {
+      "who": "오셀타미비르",
+      "limit": "A·B형"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "합병증 위험이 높은 사람 등에게는 첫 증상 뒤 48시간 안에 쓰도록 권한다",
+     "scope": {
+      "who": "합병증이 있거나 위험이 높은 사람",
+      "limit": "여러 의료 단체의 권고 · 건강한 사람에게의 효과는 논란이 있다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Neuraminidase_inhibitor&action=raw",
+     "quote": "[[Viral neuraminidase]]s are essential for influenza reproduction, facilitating viral [[budding]] from the host cell"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Oseltamivir&action=raw",
+     "quote": "used for the prevention and treatment of [[influenza]] caused by influenza A and B viruses"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Oseltamivir&action=raw",
+     "quote": "within 48 hours of first symptoms of infection"
+    }
+   ],
+   "forbidden": {
+    "words": [],
+    "paraphrase": [],
+    "claims": [
+     "누구에게나 입원을 줄인다",
+     "바이러스를 죽인다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12947,
+   "hash": "d2986719389ae2a4",
+   "grade": 3,
+   "path": "기술·의학 > 발명·발견 > 의학·생명 분야 발견",
+   "original": {
+    "question": "심장약 디곡신의 원래 원료가 된 독성 식물은 무엇일까요?",
+    "answer": "디기탈리스",
+    "also": [
+     "폭스글러브"
+    ],
+    "hint": "학명은 꽃이 장갑의 손가락처럼 생긴 데서 왔습니다.",
+    "explain": "1785년에 나온 디기탈리스 연구서에는 이 식물의 효과와 독성에 관한 임상 기록이 실렸습니다. 책을 쓴 위더링이 허튼 아주머니라는 약초 치료사에게 처음 배웠다는 이야기도 있습니다. 허튼 아주머니는 1928년 제약사 광고 삽화에서 만들어진 인물입니다."
+   },
+   "answerScope": {
+    "kind": "식물 이름",
+    "mustDistinguish": [
+     "투구꽃·협죽도 같은 다른 독초 — 디곡신의 원료인지로 가른다"
+    ],
+    "finalAnswers": [
+     "디기탈리스",
+     "폭스글러브"
+    ]
+   },
+   "purpose": "심장약이 독초에서 나왔고 용량이 중요하다는 것을 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "심장약 디곡신의 원래 원료인 독성 식물"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "wrong",
+     "text": "학명은 꽃이 장갑의 손가락처럼 생긴 데서 왔습니다.",
+     "why": "문서가 적은 이름의 바탕은 손가락(digitus)과 독일어 골무(Fingerhut)라 \"장갑의 손가락\"과 어긋난다",
+     "direction": "학명 이야기를 버리고 눈에 보이는 모양: 긴 꽃대에 늘어진 통 모양 자주색 꽃, 안쪽의 점무늬(F1·F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "1785년에 나온 디기탈리스 연구서에는 이 식물의 효과와 독성에 관한 임상 기록이 실렸습니다. 책을 쓴 위더링이 허튼 아주머니라는 약초 치료사에게 처음 배웠다는 이야기도 있습니다. 허튼 아주머니는 1928년 제약사 광고 삽화에서 만들어진 인물입니다.",
+     "why": "허튼 아주머니 일화 두 문장이 정답 식물의 이야기보다 길다",
+     "direction": "허튼 아주머니 이야기를 빼고, 위더링의 156건 기록(F3)과 디곡신 분리(F4)로. 일화를 남긴다면 한 문장 이하이고 창작이라는 것까지 같이",
+     "uses": [
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "긴 꽃대에 통 모양의 꽃이 아래로 늘어져 달리고 흔히 자주색이며, 꽃 안쪽에는 점무늬가 빽빽하다",
+     "scope": {
+      "who": "대표 종 Digitalis purpurea",
+      "limit": "재배종은 분홍·노랑·흰색도 있음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "꽃 통 안쪽에 점이 많다",
+     "scope": {
+      "who": "대표 종",
+      "limit": "꽃 안쪽"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "위더링은 1785년에 낸 책에 156건의 사례를 적고 가장 안전하게 쓰는 방법을 정했다",
+     "scope": {
+      "who": "위더링의 1785년 연구서",
+      "limit": "156건"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "디곡신은 1930년에 이 속의 다른 종(Digitalis lanata)에서 처음 분리됐다",
+     "scope": {
+      "who": "디곡신",
+      "limit": "분리한 해와 종"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Digitalis_purpurea&action=raw",
+     "quote": "each flower is tubular and pendent. The flowers are typically purple"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Digitalis_purpurea&action=raw",
+     "quote": "The inside surface of the flower tube is heavily spotted"
+    },
+    {
+     "id": "S3",
+     "url": "https://countrylife.co.uk/nature/incredible-tale-foxglove-179066",
+     "quote": "He documented 156 cases from which he had determined the best and safest ways"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Digoxin&action=raw",
+     "quote": "It was first isolated in 1930 from Grecian foxglove (''[[Digitalis lanata]]'')"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "디기",
+     "폭스",
+     "글러브"
+    ],
+    "paraphrase": [
+     "장갑",
+     "여우",
+     "골무"
+    ],
+    "claims": [
+     "위더링이 약초 치료사에게 배웠다(사실처럼)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 10018,
+   "hash": "a90b511502570ec7",
+   "grade": 3,
+   "path": "기술·의학 > 발명·발견 > 물리·화학 분야 발견",
+   "original": {
+    "question": "온도와 압력이 같을 때 같은 부피를 차지하는 기체에는 같은 수의 분자가 들어 있다는 법칙은 무엇일까요?",
+    "answer": "아보가드로 법칙",
+    "also": [
+     "아보가드로의 법칙"
+    ],
+    "hint": "1811년에 가설로 제시됐습니다.",
+    "explain": "오늘날 아보가드로 법칙으로 불리는 이 생각은 처음 발표된 뒤 반세기 동안 주목받지 못했습니다."
+   },
+   "answerScope": {
+    "kind": "과학 법칙 이름",
+    "mustDistinguish": [
+     "보일 법칙 — 압력과 부피 관계",
+     "샤를 법칙 — 온도와 부피 관계",
+     "게이뤼삭의 기체 반응 법칙 — 반응하는 부피의 비"
+    ],
+    "finalAnswers": [
+     "아보가드로 법칙",
+     "아보가드로의 법칙"
+    ]
+   },
+   "purpose": "기체의 부피로 분자 수를 견주는 까닭을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "온도·압력이 같으면 같은 부피의 기체에 같은 수의 분자"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "처음 발표 뒤 반세기 동안 주목받지 못함"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "1811년에 가설로 제시됐습니다.",
+     "why": "연도만 주어 같은 때의 다른 법칙에도 맞는다",
+     "direction": "연도 대신 학교에서 외우는 값(F1: 0도·1기압에서 기체 1몰은 약 22.4리터)을 낳은 바탕이라는 길. 덧붙이면 돌턴 원자설과 게이뤼삭의 실험 결과를 이어 준 생각(F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이 생각에 따르면 0도, 1기압에서 이상 기체 1몰의 부피는 약 22.4리터다",
+     "scope": {
+      "who": "이상 기체",
+      "limit": "0°C · 1기압(101.325kPa) · 다른 기준에서는 값이 다르다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "돌턴의 원자설과, 게이뤼삭의 결과에 맞지 않아 보이던 점을 화해시키려 나온 가설이다",
+     "scope": {
+      "who": "1811년 가설",
+      "limit": "돌턴 원자설과 게이뤼삭의 생각"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Avogadro's_law&action=raw",
+     "quote": "\\mathrm{22.414\\ L/mol}"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Avogadro's_law&action=raw",
+     "quote": "it reconciled [[Dalton atomic theory]] with the \"incompatible\" idea of [[Joseph Louis Gay-Lussac]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "아보가드로"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "게이뤼삭 법칙을 증명했다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 420,
+   "hash": "420fa1240ee8b4e7",
+   "grade": 3,
+   "path": "기술·의학 > 발명·발견 > 물리·화학 분야 발견",
+   "original": {
+    "question": "정규 교육을 거의 받지 못한 제본공 출신 영국 과학자로, 전자기 유도로 발전기의 원리를 마련한 사람은 누구일까요?",
+    "answer": "패러데이",
+    "also": [],
+    "hint": "전자기 회전 장치를 만들어 전기 모터 기술의 바탕을 마련했습니다.",
+    "explain": "전기 용량의 SI 단위인 패럿은 그의 이름에서 왔습니다."
+   },
+   "answerScope": {
+    "kind": "과학자 이름",
+    "mustDistinguish": [
+     "맥스웰 — 수식으로 정리한 사람",
+     "테슬라·에디슨 — 제본공 출신이 아님"
+    ],
+    "finalAnswers": [
+     "패러데이",
+     "마이클 패러데이"
+    ]
+   },
+   "purpose": "발전기·전기화학 용어가 누구의 실험에서 왔는지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "정규 교육을 거의 못 받은 제본공 출신 영국 과학자, 전자기 유도로 발전기 원리"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "전기 용량 단위 패럿"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "전자기 회전 장치를 만들어 전기 모터 기술의 바탕을 마련했습니다.",
+     "why": "한 사람의 이력이라 이름을 모르는 사람에게 이어지지 않는다",
+     "direction": "이력 대신 촛불 한 자루로 한 크리스마스 과학 강연(F1)과 전극·이온이라는 말을 퍼뜨린 것(F2). 지폐(F3)는 예비",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "1848년 왕립연구소에서 어린이·청소년 대상 크리스마스 강연으로 촛불의 화학과 물리를 여섯 번에 걸쳐 들려주었고 「촛불의 화학사」라는 제목으로 알려졌다",
+     "scope": {
+      "who": "이 사람의 1848년 강연",
+      "limit": "크리스마스 강연 여섯 번"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "「전극」 「양극」 「음극」 「이온」 같은 용어를 널리 퍼뜨렸다",
+     "scope": {
+      "who": "anode · cathode · electrode · ion",
+      "limit": "널리 퍼뜨린 것(직접 만들었다고 하지 않는다)"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "영국 20파운드 지폐(1991년 발행 판) 뒷면에 초상이 실렸다",
+     "scope": {
+      "who": "영국은행 Series E 20파운드",
+      "limit": "1991~2001년 무렵 유통된 옛 지폐"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=The_Chemical_History_of_a_Candle&action=raw",
+     "quote": "a series of six lectures on the [[chemistry]] and [[physics]] of [[flame]]s given by [[Michael Faraday]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Michael_Faraday&action=raw",
+     "quote": "popularised terminology such as \"[[anode]]\", \"[[cathode]]\", \"[[electrode]]\" and \"[[ion]]\""
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Bank_of_England_%C2%A320_note&action=raw",
+     "quote": "featured an image of scientist [[Michael Faraday]] on the back"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "패러데이",
+     "패럿",
+     "Faraday"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "전극·이온이라는 말을 혼자 만들었다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 981,
+   "hash": "d9611fbd82a197de",
+   "grade": 3,
+   "path": "기술·의학 > 발명·발견 > 의학·생명 분야 발견",
+   "original": {
+    "question": "1796년 에드워드 제너가 우두를 이용해 천연두를 예방하려고 시험한 접종법은 무엇일까요?",
+    "answer": "종두법",
+    "also": [
+     "우두법",
+     "우두접종",
+     "종두"
+    ],
+    "hint": "세계 최초의 백신과 관련된 방법이며, 백신이라는 말도 소의 천연두를 뜻하는 이름에서 나왔습니다.",
+    "explain": "제너는 1796년 5월 14일 정원사의 여덟 살 아들 제임스 핍스에게 접종해 가설을 시험했습니다."
+   },
+   "answerScope": {
+    "kind": "접종법 이름",
+    "mustDistinguish": [
+     "인두법 — 사람의 천연두 딱지를 쓰는 방법 · 우두인지로 가른다",
+     "예방 접종·백신 — 더 넓은 말"
+    ],
+    "finalAnswers": [
+     "종두법",
+     "우두법",
+     "우두접종",
+     "종두",
+     "우두 접종법"
+    ]
+   },
+   "purpose": "우리나라에서 천연두를 막은 접종이 어디서 왔는지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "1796년 제너가 우두로 천연두 예방을 시험한 접종법"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1796년 5월 14일 여덟 살 핍스에게 접종"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "세계 최초의 백신과 관련된 방법이며, 백신이라는 말도 소의 천연두를 뜻하는 이름에서 나왔습니다.",
+     "why": "어원과 최초 기록은 종두법이라는 이름을 떠올리게 하지 않는다 / 질문이 이미 말한 우두 · 천연두 예방을 백신 이름 유래로 되풀이하고 이웃 답인 백신 쪽을 가리킨다",
+     "direction": "어원·최초 기록 대신 우리나라에서 이것을 보급한 사람 지석영(F1). 필요하면 일본에서 재료를 얻어 온 장면(F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "조선에서는 지석영이 1879년 겨울 40여 명에게 이 방법을 시술했고 널리 보급하려 힘썼다",
+     "scope": {
+      "who": "지석영",
+      "limit": "1879년 겨울 충주 덕산 · 국내 최초라고 하지 않는다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "지석영은 1880년 일본에서 접종 재료 만드는 법을 배우고 재료 50병을 얻어 돌아왔다",
+     "scope": {
+      "who": "지석영",
+      "limit": "1880년 수신사 동행"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A7%80%EC%84%9D%EC%98%81&action=raw",
+     "quote": "최초로 40여 명에게 우두를 시술하였다"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A7%80%EC%84%9D%EC%98%81&action=raw",
+     "quote": "두묘 50병을 얻어서 돌아와"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "종두",
+     "우두",
+     "백신"
+    ],
+    "paraphrase": [
+     "소의 천연두"
+    ],
+    "claims": [
+     "지석영이 국내 최초 접종자다",
+     "지석영 혼자 보급했다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 7344,
+   "hash": "46d90ee155def12e",
+   "grade": 3,
+   "path": "기술·의학 > 의학·건강 상식 > 응급처치",
+   "original": {
+    "question": "상처보다 심장에 가까운 쪽의 팔다리를 띠로 꽉 조여 큰 출혈을 막는 도구는 무엇일까요?",
+    "answer": "지혈대",
+    "also": [
+     "토니켓",
+     "투니켓",
+     "투어니켓"
+    ],
+    "hint": "2005~2011년 이라크·아프가니스탄 전쟁에서 미국인 2,000명의 목숨을 살렸다고 평가받았습니다.",
+    "explain": "제2차 세계대전 뒤 미군은 사용을 줄였습니다. 치료까지 오래 걸려 혈류가 끊긴 손상이 출혈 손상보다 컸기 때문입니다."
+   },
+   "answerScope": {
+    "kind": "응급 처치 도구 이름",
+    "mustDistinguish": [
+     "압박 붕대 — 상처를 누르는 것 · 위쪽을 조이는지로 가른다",
+     "부목 — 뼈를 고정하는 것"
+    ],
+    "finalAnswers": [
+     "지혈대",
+     "토니켓",
+     "투니켓",
+     "투어니켓"
+    ]
+   },
+   "purpose": "큰 출혈 때 어디를 어떻게 조이는지 알 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "상처보다 심장 쪽 팔다리를 띠로 꽉 조여 큰 출혈을 막는 도구"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "2차 대전 뒤 미군이 사용을 줄임, 치료까지 오래 걸려 혈류 끊긴 손상이 컸다"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "2005~2011년 이라크·아프가니스탄 전쟁에서 미국인 2,000명의 목숨을 살렸다고 평가받았습니다.",
+     "why": "전과 수치는 도구를 모르는 사람에게 이름을 잇지 못한다",
+     "direction": "전과 수치 대신 눈에 보이는 쓰는 장면: 채혈할 때 팔에 묶는 고무 띠와 같은 영어 이름(F2), 또는 막대와 천으로도 만든다(F1). 영어 이름을 적지 않는다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "간단한 것은 막대기와 튼튼한 천으로도 만들 수 있다",
+     "scope": {
+      "who": "임시로 만든 것",
+      "limit": "효과가 떨어져 시판품이 우선 권장됨"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "병원에서 채혈(정맥 천자)할 때 팔에 묶는 고무 띠도 영어로 같은 이름이다",
+     "scope": {
+      "who": "탄력 띠 형",
+      "limit": "영어 tourniquet 기준"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Tourniquet&action=raw",
+     "quote": "can be made from a stick and strong cloth"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Tourniquet&action=raw",
+     "quote": "[[phlebotomy]] ([[venipuncture]]) using an elastic tourniquet"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "지혈",
+     "토니켓",
+     "투니켓",
+     "투어니켓",
+     "tourniquet"
+    ],
+    "paraphrase": [
+     "피를 멈추",
+     "피를 멎"
+    ],
+    "claims": [
+     "임시로 만든 것을 권한다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6614,
+   "hash": "98e9e09ad023d6f5",
+   "grade": 2,
+   "path": "기술·의학 > 발명·발견 > 20세기 이후 발명",
+   "original": {
+    "question": "실외기를 따로 두고 실내의 더운 공기를 식히는 가전으로, 미국의 공학자 윌리스 캐리어의 1902년 설비가 현대식 시초로 여겨지는 것은 무엇일까요?",
+    "answer": "에어컨",
+    "also": [
+     "에어컨디셔너",
+     "냉방기",
+     "에어콘",
+     "공기조화기"
+    ],
+    "hint": "처음 설계 목적은 인쇄소의 습기 때문에 종이와 색 인쇄가 어긋나는 문제를 잡는 것이었습니다.",
+    "explain": "영어 명칭 ‘air conditioning’은 1906년 스튜어트 크레이머가 만들었습니다. 그는 면방직 공장의 습도 조절·환기 장치 특허를 60개 넘게 얻었습니다."
+   },
+   "answerScope": {
+    "kind": "가전제품 이름",
+    "mustDistinguish": [
+     "선풍기 — 공기를 식히지 않는다",
+     "제습기 — 습기 제거가 목적 · 실외기가 없다",
+     "냉장고 — 실내 공기를 식히는 것이 아님"
+    ],
+    "finalAnswers": [
+     "에어컨",
+     "에어컨디셔너",
+     "냉방기",
+     "에어콘",
+     "공기조화기"
+    ]
+   },
+   "purpose": "이 가전이 방 안의 열을 어떻게 밖으로 옮기는지 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "실외기를 따로 둔 실내 냉방 가전, 캐리어의 1902년 설비가 시초"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "처음 설계 목적은 인쇄소의 습기 때문에 종이와 색 인쇄가 어긋나는 문제를 잡는 것이었습니다.",
+     "why": "발명 뒷이야기는 답을 모르는 사람에게 제습기 쪽으로도 열려 이어지지 않는다",
+     "direction": "인쇄소 뒷이야기 대신 몸으로 아는 것: 켜면 방의 습기도 함께 빠지고(F1) 자동차 안에도 달려 있다(F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "영어 명칭 ‘air conditioning’은 1906년 스튜어트 크레이머가 만들었습니다. 그는 면방직 공장의 습도 조절·환기 장치 특허를 60개 넘게 얻었습니다.",
+     "why": "두 문장 모두 이름을 지은 크레이머 이야기라 곁가지가 정답보다 길다",
+     "direction": "크레이머 이야기를 빼고 냉매가 열을 밖으로 옮기는 원리(F3). 원래 힌트의 인쇄소 이야기(F4)를 해설로 옮겨도 좋다",
+     "uses": [
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "열을 옮기는 과정에서 실내 공기의 습기도 함께 빠진다",
+     "scope": {
+      "who": "증기 압축식 제품",
+      "limit": "대부분의 제품"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "작은 것은 자동차나 방 한 칸에, 큰 것은 건물 전체에 쓴다",
+     "scope": {
+      "who": "이 장치 전반",
+      "limit": "크기의 범위"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "대부분은 냉매가 기체와 액체를 오가며 실내의 열을 밖으로 실어 낸다",
+     "scope": {
+      "who": "대부분의 제품",
+      "limit": "증기 압축식"
+     },
+     "certainty": "fact",
+     "causal": "문서: 냉매가 상태를 바꾸며 열을 옮긴다",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "캐리어의 1902년 설비는 온도와 습도를 함께 조절해 인쇄소의 종이 크기와 색 맞춤을 안정시켰다",
+     "scope": {
+      "who": "1902년 뉴욕 브루클린의 인쇄소 설비",
+      "limit": "한 설비"
+     },
+     "certainty": "fact",
+     "causal": "문서: 온습도 조절이 종이와 잉크 정렬 안정을 도왔다",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Air_conditioning&action=raw",
+     "quote": "In the process the air also loses moisture"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Air_conditioning&action=raw",
+     "quote": "Units range from small ones used in vehicles or single rooms"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Air_conditioning&action=raw",
+     "quote": "in which a refrigerant changes between gas and liquid to carry heat out of a space"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Air_conditioning&action=raw",
+     "quote": "helping stabilize paper dimensions and the alignment of inks during color printing"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "에어컨",
+     "에어콘",
+     "냉방",
+     "공기조화",
+     "air condition"
+    ],
+    "paraphrase": [
+     "공기 조절"
+    ],
+    "claims": [
+     "크레이머가 에어컨을 발명했다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12357,
+   "hash": "951bc1dd3d945f6d",
+   "grade": 3,
+   "path": "기술·의학 > 발명·발견 > 물리·화학 분야 발견",
+   "original": {
+    "question": "진공관에서 눈에 보이지 않지만 유리벽에 부딪히면 유리가 빛을 내게 하는 흐름은 무엇일까요?",
+    "answer": "음극선",
+    "also": [
+     "전자빔"
+    ],
+    "hint": "요한 히토르프가 1869년에 발견했고 1876년에 이름이 붙었습니다.",
+    "explain": "음극선이 무엇으로 이루어졌는지는 영국 물리학자 조지프 존 톰슨이 1897년에 밝혔습니다. 그때까지 알려지지 않았던 음전하를 띤 입자들의 흐름이었습니다."
+   },
+   "answerScope": {
+    "kind": "방전 현상(흐름) 이름",
+    "mustDistinguish": [
+     "X선 — 음극선이 부딪혀 나오는 다른 것",
+     "양극선 — 반대 전하",
+     "전류 — 더 넓은 말"
+    ],
+    "finalAnswers": [
+     "음극선",
+     "전자빔"
+    ]
+   },
+   "purpose": "옛 브라운관 화면이 어떻게 빛났는지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "진공관 속 보이지 않지만 유리벽을 빛나게 하는 흐름"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "톰슨이 1897년 음전하 입자의 흐름임을 밝힘"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "요한 히토르프가 1869년에 발견했고 1876년에 이름이 붙었습니다.",
+     "why": "발견자와 연도는 답을 모르는 사람에게 이어지지 않는다",
+     "direction": "발견자·연도 대신 뚱뚱한 옛 텔레비전 브라운관에서 화면을 그리던 것(F1), 자석을 대면 휜다(F2). 십자가 그림자(F3)는 예비",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이 흐름을 전기장이나 자기장으로 휘게 해 화면을 그리는 것이 옛 텔레비전과 컴퓨터 모니터의 브라운관이다",
+     "scope": {
+      "who": "브라운관(CRT)",
+      "limit": "옛 화면 장치"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "자석을 가까이 대면 흐름이 휘어진다",
+     "scope": {
+      "who": "진공관 속 흐름",
+      "limit": "시범 장치"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "관 안에 금속 십자가를 두면 빛나는 벽에 그림자가 생긴다",
+     "scope": {
+      "who": "크룩스관 시범",
+      "limit": "한 가지 실험 장치"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Cathode_ray&action=raw",
+     "quote": "found in televisions and computer monitors"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Cathode_ray&action=raw",
+     "quote": "A magnet creates a horizontal magnetic field through the neck of the tube, bending the rays up"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Cathode_ray&action=raw",
+     "quote": "The metal Maltese cross in the tube, with no external connection to the circuit, casts a shadow on the glowing wall"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "음극",
+     "전자빔",
+     "전자선"
+    ],
+    "paraphrase": [
+     "전자의 흐름",
+     "cathode"
+    ],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 5058,
+   "hash": "95cc9b7c9fe176a0",
+   "grade": 2,
+   "path": "기술·의학 > 의학·건강 상식 > 의약품·백신",
+   "original": {
+    "question": "세균이 만드는 물질로 근육을 마비시키지만, 아주 묽게 하면 주름을 펴는 미용 주사에 쓰이는 독소는 무엇일까요?",
+    "answer": "보툴리눔 독소",
+    "also": [
+     "보톡스",
+     "보툴리누스 독소",
+     "보툴리눔 톡신",
+     "보툴리늄 독소"
+    ],
+    "hint": "1977년 안과의사 앨런 스콧은 사시 환자의 눈 근육에 이 물질을 주사했습니다.",
+    "explain": "독일 의사 케르너는 중독 증상을 기록하면서 이 독을 치료에 쓸 가능성을 내다봤습니다. 훗날 ‘보톡스’라는 상표로 널리 알려졌습니다."
+   },
+   "answerScope": {
+    "kind": "독소 이름",
+    "mustDistinguish": [
+     "테트로도톡신 — 복어 · 세균이 만든 물질인지와 미용 주사로 가른다",
+     "필러 — 채우는 주사 · 독소가 아님"
+    ],
+    "finalAnswers": [
+     "보툴리눔 독소",
+     "보톡스",
+     "보툴리누스 독소",
+     "보툴리눔 톡신",
+     "보툴리늄 독소",
+     "보툴리눔 독"
+    ]
+   },
+   "purpose": "식중독 독소가 왜 미용 주사에도 쓰이는지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "세균이 만들고 근육을 마비, 아주 묽게 해 주름 펴는 주사"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "케르너가 중독 증상을 기록하며 치료 가능성을 내다봄, 보톡스 상표"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "1977년 안과의사 앨런 스콧은 사시 환자의 눈 근육에 이 물질을 주사했습니다.",
+     "why": "한 의사의 치료 기록은 답을 모르는 사람에게 이어지지 않는다",
+     "direction": "의사 이야기 대신 생활 속 경고 두 장면: 돌 전 아기에게 꿀을 먹이지 말라(F1), 잘못 만든 통조림 식중독(F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "돌이 안 된 아기에게 꿀을 먹이지 말라는 것은 이 독소를 만드는 세균과 관련된 예방 수칙이다",
+     "scope": {
+      "who": "1세 미만 아기",
+      "limit": "영아 보툴리누스증 예방 · 꿀에 균이 있을 수 있다"
+     },
+     "certainty": "fact",
+     "causal": "문서: 꿀에 균(포자)이 있을 수 있고 1세 미만의 장에서 자랄 수 있다",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "제대로 만들지 않은 통조림이나 저장 식품이 이 독소 식중독의 위험 요인이다",
+     "scope": {
+      "who": "식품 매개 중독",
+      "limit": "부적절하게 가공·보존·발효한 식품"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Botulism&action=raw",
+     "quote": "no honey for children younger than one"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Botulism&action=raw",
+     "quote": "Improperly canned, preserved or fermented foods"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "보툴",
+     "보톡스",
+     "botul"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "꿀을 먹으면 누구나 위험하다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 107,
+   "hash": "44b52475f0f55348",
+   "grade": 2,
+   "path": "기술·의학 > 발명·발견 > 의학·생명 분야 발견",
+   "original": {
+    "question": "1928년 푸른곰팡이에서 페니실린을 발견한 스코틀랜드의 세균학자는 누구일까요?",
+    "answer": "알렉산더 플레밍",
+    "also": [
+     "플레밍"
+    ],
+    "hint": "1945년 하워드 플로리, 에른스트 체인과 노벨 생리학·의학상을 함께 받았습니다.",
+    "explain": "플레밍이 휴가에서 돌아왔을 때 배양 접시 하나가 곰팡이에 오염돼 있었습니다. 곰팡이 둘레에서는 포도상구균이 죽어 있었습니다."
+   },
+   "answerScope": {
+    "kind": "사람 이름",
+    "mustDistinguish": [
+     "하워드 플로리·에른스트 체인 — 약으로 만든 쪽 · 1928년 발견자인지로 가른다",
+     "제너·파스퇴르 — 다른 발견"
+    ],
+    "finalAnswers": [
+     "알렉산더 플레밍",
+     "플레밍"
+    ]
+   },
+   "purpose": "항생제 발견과 내성 경고를 누구의 이야기인지 알 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "1928년 푸른곰팡이에서 페니실린 발견, 스코틀랜드 세균학자"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "휴가 뒤 오염된 배양 접시, 곰팡이 둘레 포도상구균이 죽음"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "1945년 하워드 플로리, 에른스트 체인과 노벨 생리학·의학상을 함께 받았습니다.",
+     "why": "함께 받은 사람은 더 낯선 이름이라 답으로 이어지지 않는다",
+     "direction": "공동 수상자 대신 이 사람의 다른 장면: 콧물에서 세균 녹이는 효소를 찾았다(F1), 노벨상 강연에서 약을 적게 쓰면 내성균이 생긴다고 경고했다(F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "1922년에는 자신의 콧물에서 세균을 녹이는 효소 라이소자임을 발견했다",
+     "scope": {
+      "who": "이 사람",
+      "limit": "1922년 · 콧물"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "1945년 노벨상 강연에서 페니실린을 너무 적게 쓰면 내성균이 생길 수 있다고 경고했다",
+     "scope": {
+      "who": "1945년 노벨 강연",
+      "limit": "강연에서의 경고"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Alexander_Fleming&action=raw",
+     "quote": "He also discovered the enzyme [[lysozyme]] from his [[nasal discharge]] in 1922"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Alexander_Fleming&action=raw",
+     "quote": "there is the danger that the ignorant man may easily underdose himself"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "플레밍",
+     "알렉산더",
+     "Fleming"
+    ],
+    "paraphrase": [
+     "007"
+    ],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 424,
+   "hash": "d7a4401fd4078da2",
+   "grade": 3,
+   "path": "기술·의학 > 발명·발견 > 물리·화학 분야 발견",
+   "original": {
+    "question": "1887년 불꽃 송신기와 수신기로 전파를 만들고 받아, 맥스웰이 예측한 전자기파를 실험으로 증명한 독일 물리학자는 누구일까요?",
+    "answer": "헤르츠",
+    "also": [
+     "하인리히 헤르츠"
+    ],
+    "hint": "자외선을 받은 물체가 전하를 더 쉽게 잃는 것을 관찰해 광전 효과 연구에도 이바지했습니다.",
+    "explain": "헤르츠는 자기 전파 실험의 실용적 중요성을 깨닫지 못했습니다. 아무 쓸모가 없고 맥스웰이 옳았음을 증명하는 실험일 뿐이라고 말했습니다."
+   },
+   "answerScope": {
+    "kind": "과학자 이름",
+    "mustDistinguish": [
+     "맥스웰 — 예측한 영국 사람",
+     "마르코니 — 무선 통신을 실용화한 사람"
+    ],
+    "finalAnswers": [
+     "헤르츠",
+     "하인리히 헤르츠",
+     "하인리히 루돌프 헤르츠"
+    ]
+   },
+   "purpose": "전파가 빛과 같은 종류의 파동임을 누가 실험으로 보였는지 알 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "1887년 불꽃 송신기·수신기로 전자기파를 실험 증명한 독일 물리학자"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "실용성을 깨닫지 못하고 쓸모없다고 말함"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "자외선을 받은 물체가 전하를 더 쉽게 잃는 것을 관찰해 광전 효과 연구에도 이바지했습니다.",
+     "why": "한 사람의 이력이라 이름을 모르는 사람에게 이어지지 않는다",
+     "direction": "광전 효과 대신 국제단위 하나에 이 사람 이름이 남아 있다(F1: 어느 단위인지는 말하지 않는다). 덧붙이면 역청 프리즘으로 전파를 꺾은 장면(F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "국제단위계의 단위 하나가 이 사람의 이름을 딴 것이다",
+     "scope": {
+      "who": "SI 단위",
+      "limit": "어느 단위인지는 힌트에서 말하지 않는다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "역청(피치)으로 만든 커다란 프리즘으로 전파가 빛처럼 꺾이는 것을 보였다",
+     "scope": {
+      "who": "전파 굴절 실험",
+      "limit": "한 실험"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Hertz&action=raw",
+     "quote": "The hertz is named after the German physicist [[Heinrich Hertz]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Heinrich_Hertz&action=raw",
+     "quote": "radio waves bend when passing through a [[Prism (optics)|prism]] made of [[pitch (resin)|pitch]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "헤르츠",
+     "Hertz"
+    ],
+    "paraphrase": [
+     "주파수",
+     "진동수"
+    ],
+    "claims": []
+   },
+   "short": [
+    "힌트: 가장 잘 떠오르는 길이 단위 이름인데 「주파수 단위」라고 말하면 답이 그대로라 막았다"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 6082,
+   "hash": "cd28ec2823562f15",
+   "grade": 3,
+   "path": "기술·의학 > 자동차·교통 > 자동차 브랜드·역사",
+   "original": {
+    "question": "에토레가 1909년 알자스 몰스하임에 세운 자동차 회사로, '루아얄'과 '베이론 16.4'를 만든 브랜드는 무엇일까요?",
+    "answer": "부가티",
+    "also": [
+     "Bugatti"
+    ],
+    "hint": "루아얄의 라디에이터 마개에는 설립자의 동생이 만든 코끼리 조각이 달렸습니다.",
+    "explain": "루아얄은 왕족에게 25대를 팔 계획이었지만 대공황으로 어그러졌습니다. 1929~1933년 여섯 대를 만들었고 왕족에게 팔린 차는 없었습니다."
+   },
+   "answerScope": {
+    "kind": "자동차 브랜드 이름",
+    "mustDistinguish": [
+     "롤스로이스·메르세데스 — 몰스하임·베이론이 아님"
+    ],
+    "finalAnswers": [
+     "부가티",
+     "Bugatti"
+    ]
+   },
+   "purpose": "초고가 스포츠카 브랜드의 모델을 보고 회사를 알아볼 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "에토레가 1909년 몰스하임에 세운 회사, 루아얄·베이론 16.4"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "루아얄 25대 계획, 대공황, 여섯 대, 왕족에게 팔린 차 없음"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "루아얄의 라디에이터 마개에는 설립자의 동생이 만든 코끼리 조각이 달렸습니다.",
+     "why": "설립자의 동생이 만든 마스코트라는 주변 일화라서 부가티를 모르는 사람에게는 이름으로 이어지지 않는다",
+     "direction": "코끼리 마개 대신 요즘 사람이 아는 모델 이름 「시론」(F1). 필요하면 16기통 터보 네 개(F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "베이론의 뒤를 잇는 「시론」을 2016년 제네바 모터쇼에서 처음 공개했다",
+     "scope": {
+      "who": "이 브랜드의 시론",
+      "limit": "2016~2024년 생산"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "시론은 16기통(W16) 8리터 엔진에 터보 네 개를 달았다",
+     "scope": {
+      "who": "시론 엔진",
+      "limit": "W16 · 쿼드 터보"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Bugatti_Chiron&action=raw",
+     "quote": "The successor to the [[Bugatti Veyron]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Bugatti_Chiron&action=raw",
+     "quote": "quad-[[turbocharged]] [[W16 engine]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "부가티",
+     "Bugatti"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "시론이 지금도 생산 중이다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 1259,
+   "hash": "156f8313eb0e8116",
+   "grade": 1,
+   "path": "기술·의학 > 자동차·교통 > 철도",
+   "original": {
+    "question": "프랑스 TGV 기술을 바탕으로 2004년 4월 1일 개통한 우리나라 고속철도는 무엇일까요?",
+    "answer": "KTX",
+    "also": [
+     "케이티엑스"
+    ],
+    "hint": "서울에서 부산까지 두 시간 남짓 걸리며, 명절이면 귀성표 예매 경쟁이 치열합니다.",
+    "explain": "국내 개발 시험차 HSR-350x를 바탕으로 나온 KTX-산천은 2010년 상업 운행을 시작했습니다."
+   },
+   "answerScope": {
+    "kind": "고속열차 브랜드 이름",
+    "mustDistinguish": [
+     "SRT — 에스알이 2016년부터 운영하던 고속열차 · 2026년 9월 1일 KTX 로 통합",
+     "경부고속철도 — 노선 이름 · 열차 브랜드인지로 가른다",
+     "KTX-산천 — 차량 종류"
+    ],
+    "finalAnswers": [
+     "KTX",
+     "케이티엑스"
+    ]
+   },
+   "purpose": "노선 이름과 고속열차 브랜드를 구별할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "서울~부산 두 시간 남짓, 명절 귀성표 예매 경쟁"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "HSR-350x 바탕의 산천이 2010년 상업 운행"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "범위",
+     "text": "프랑스 TGV 기술을 바탕으로 2004년 4월 1일 개통한 우리나라 고속철도는 무엇일까요?",
+     "why": "노선이 아니라 한국철도공사가 운영하는 고속열차의 브랜드(영문 세 글자 이름)를 묻는다고 밝힌다. 경부선뿐 아니라 호남선 등에서도 달린다는 점을 넣어도 막힌다.",
+     "direction": "「고속철도」를 노선이 아니라 한국철도공사가 운영하는 고속열차 브랜드의 영문 이름을 묻는 말로(F1). 여러 노선을 달린다(F2)를 넣어도 된다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "한국철도공사가 운영하는 고속철도 체계이자 최고 등급 열차로 2004년 4월 1일에 개통됐다",
+     "scope": {
+      "who": "이 고속열차",
+      "limit": "2004년 개통 때 사업자는 철도청 · 「지금 운영」으로 말한다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "경부선 축뿐 아니라 호남선·전라선·강릉 방면 등 여러 노선을 달린다",
+     "scope": {
+      "who": "운행 노선",
+      "limit": "지금의 운행 노선"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "2026년 9월 1일부터 SRT 운행이 모두 KTX 로 합쳐졌다",
+     "scope": {
+      "who": "SRT 와 KTX",
+      "limit": "2026년 9월 1일 기준"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%9C%EA%B5%AD%EA%B3%A0%EC%86%8D%EC%B2%A0%EB%8F%84&action=raw",
+     "quote": "[[고속철도]] 체계이자 최고 등급 열차로, 2004년 4월 1일에 개통되었다"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%9C%EA%B5%AD%EA%B3%A0%EC%86%8D%EC%B2%A0%EB%8F%84&action=raw",
+     "quote": "[[호남고속선]]{{·}}[[경전선]]{{·}}[[전라선]]"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=SRT_(train)&action=raw",
+     "quote": "On September 1, 2026, all SRT service was folded into KTX"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "KTX",
+     "케이티엑스"
+    ],
+    "paraphrase": [
+     "Korea Train Express",
+     "한국고속철도"
+    ],
+    "claims": [
+     "2004년부터 한국철도공사가 운영했다",
+     "SRT 가 지금도 따로 달린다"
+    ]
+   },
+   "short": [
+    "잠근 힌트의 「서울~부산 두 시간 남짓」은 확인 메모상 보통 2시간 30분 안팎 — 이번에 고칠 칸은 아니나 눈으로 볼 것"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 5314,
+   "hash": "4ec0a808a7130465",
+   "grade": 3,
+   "path": "기술·의학 > 자동차·교통 > 자동차 구조·용어",
+   "original": {
+    "question": "자동차 한 대 한 대를 식별하는 고유한 17자리 번호로, 차량 이력 서비스에서 결함·전손 차량을 찾는 데 쓰는 것은 무엇일까요?",
+    "answer": "차대번호",
+    "also": [
+     "차량식별번호",
+     "VIN"
+    ],
+    "hint": "영문 대문자와 숫자로 구성되며, I·O·Q는 쓰지 않습니다.",
+    "explain": "1954년 미국에서 처음 쓰였고 1981년 미국 도로교통안전국이 형식을 표준화했습니다. 북미 방식에서는 열 번째인 모델 연도 자리에 U·Z와 숫자 0을 쓰지 않습니다."
+   },
+   "answerScope": {
+    "kind": "자동차 고유 번호 이름",
+    "mustDistinguish": [
+     "자동차 등록번호(번호판) — 지역·용도로 바뀔 수 있는 번호 · 17자리 고유 코드인지로 가른다",
+     "엔진 번호(원동기 형식)"
+    ],
+    "finalAnswers": [
+     "차대번호",
+     "차량식별번호",
+     "VIN",
+     "VIN 번호",
+     "브이아이엔"
+    ]
+   },
+   "purpose": "중고차를 살 때 이 번호로 이력을 확인할 수 있음을 안다",
+   "rewrite": [
+    "hint",
+    "question"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "1954년 미국 첫 사용, 1981년 NHTSA 표준화, 북미 모델 연도 자리 U·Z·0 미사용"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q9",
+     "text": "자동차 한 대 한 대를 식별하는 고유한 17자리 번호로, 차량 이력 서비스에서",
+     "why": "질문의 차량·식별·번호를 그대로 이어 붙이면 지금 받는 답이 된다. 이름을 몰라도 맞힌다. / 보탤 것: 받는 답 '차량식별번호'가 질문 글자로 만들어지지 않게 '식별하는'과 '차량'을 다른 말로 바꾼다(예: 한 대 한 대를 구별하는 · 중고차 이력 서비스).",
+     "direction": "받는 답의 글자가 질문에서 만들어지지 않게 앞머리를 바꾼다: 자동차 한 대 한 대를 구별하는 고유한 17자리, 중고차 이력 서비스(F1)",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "영문 대문자와 숫자로 구성되며, I·O·Q는 쓰지 않습니다.",
+     "why": "글자 구성 규칙은 차대번호를 이미 아는 사람만 이어 붙일 수 있는 세부 사실이다 / 글자 구성 규칙은 여러 일련번호에 두루 맞아 차대번호로 좁혀 주지 않는다",
+     "direction": "글자 규칙 대신 눈으로 찾는 자리: 운전석 쪽 앞유리 아래 모서리(F2), 운전석 문 기둥 안쪽(F3)",
+     "uses": [
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "이력 조회 서비스에서 결함이 있거나 전손 처리된 차를 찾는 데 쓰는 고유 코드다",
+     "scope": {
+      "who": "이 코드",
+      "limit": "여러 나라의 이력 서비스"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "흔히 운전석 쪽 앞유리 아래 모서리에서 볼 수 있다",
+     "scope": {
+      "who": "대개의 자동차",
+      "limit": "여러 표시 위치 가운데 하나 · 차마다 다를 수 있음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "보닛 아래, 차 뼈대 앞쪽, 운전석 문 기둥 안쪽에도 새겨 두거나 붙여 둔다",
+     "scope": {
+      "who": "표시 위치",
+      "limit": "일반적인 위치"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Vehicle_identification_number&action=raw",
+     "quote": "use VINs to find vehicles that are defective or have been [[vehicle title branding|written off]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Vehicle_identification_number&action=raw",
+     "quote": "normally in the lower corner of the windscreen on the driver's side"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Vehicle_identification_number&action=raw",
+     "quote": "at the front end of the vehicle frame, and inside the door pillar on the driver's side"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "차대",
+     "식별",
+     "VIN",
+     "브이아이엔"
+    ],
+    "paraphrase": [
+     "주민등록번호"
+    ],
+    "claims": [
+     "모든 차에서 같은 자리에 있다",
+     "번호판 번호와 같다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 1269,
+   "hash": "fb9b5346598fd655",
+   "grade": 1,
+   "path": "기술·의학 > 자동차·교통 > 철도",
+   "original": {
+    "question": "철길과 도로가 같은 높이에서 교차하여 열차와 자동차의 통행이 만나는 곳은 무엇일까요?",
+    "answer": "건널목",
+    "also": [
+     "철도 건널목",
+     "철길 건널목"
+    ],
+    "hint": "열차가 다가오면 경고음이 울리고 차단기가 내려오는 곳입니다.",
+    "explain": "건널목은 사고 위험 때문에 새 철도와 도로에서는 원칙적으로 입체교차하도록 하고 기존 시설도 입체화해 정비합니다."
+   },
+   "answerScope": {
+    "kind": "교차 시설 이름",
+    "mustDistinguish": [
+     "횡단보도 — 도로와 보도의 교차",
+     "입체교차(고가·지하차도) — 높이가 다름"
+    ],
+    "finalAnswers": [
+     "건널목",
+     "철도 건널목",
+     "철길 건널목",
+     "평면 건널목"
+    ]
+   },
+   "purpose": "건널목을 왜 없애고 고가나 지하로 바꾸는지 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "철길과 도로가 같은 높이에서 교차하는 곳"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "경고음과 차단기"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "건널목은 사고 위험 때문에 새 철도와 도로에서는 원칙적으로 입체교차하도록 하고",
+     "why": "주어 \"건널목은\"에 맞는 서술어가 없어 문장이 어긋난다",
+     "direction": "주어를 바로잡는다: 사고가 잦은 곳이라 새로 짓는 철도와 도로는 원칙적으로 높이를 달리해 만들고(F1) 기존 것도 바꿔 나간다(F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "안전사고가 잦은 취약한 시설이라, 새로 짓는 철도와 도로는 어쩔 수 없는 경우를 빼고 원칙적으로 서로 높이를 달리해 엇갈리게(입체교차) 한다",
+     "scope": {
+      "who": "새로 짓는 철도와 도로",
+      "limit": "원칙 · 어쩔 수 없는 경우 예외"
+     },
+     "certainty": "fact",
+     "causal": "문서: 안전사고가 잦은 취약한 시설물인 까닭",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "이미 있는 건널목도 따로 법령을 정해 입체교차로 바꾸도록 정비하고 있다",
+     "scope": {
+      "who": "기존 건널목",
+      "limit": "정비 중 · 모두 바뀌었다는 뜻이 아님"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B1%B4%EB%84%90%EB%AA%A9&action=raw",
+     "quote": "안전사고가 잦은 취약한 시설물인 까닭에 최근에는 새로 짓는 철도와 도로는 어쩔 수 없는 경우를 제외하고 원칙적으로 서로 입체교차되도록 하고 있으며"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B1%B4%EB%84%90%EB%AA%A9&action=raw",
+     "quote": "기존 건널목도 따로 법령을 정하여 입체교차화하도록 정비하고 있다"
+    }
+   ],
+   "forbidden": {
+    "words": [],
+    "paraphrase": [],
+    "claims": [
+     "앞으로 건널목이 모두 없어진다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 2044,
+   "hash": "6ae307d0314bc4b5",
+   "grade": 3,
+   "path": "기술·의학 > 항공·우주 기술 > 로켓·발사체",
+   "original": {
+    "question": "천체의 중력을 벗어나기 위해 필요한 최소한의 빠르기로, 지표면에서는 약 초속 11.2km인 것은 무엇일까요?",
+    "answer": "탈출 속도",
+    "also": [
+     "탈출 속력",
+     "지구 탈출 속도"
+    ],
+    "hint": "천체의 질량이 크고 반지름이 작을수록 벗어나는 데 필요한 에너지가 커집니다.",
+    "explain": "대부분의 경우 이 빠르기를 한 번에 내기는 비현실적입니다. 대기가 있는 곳의 극초음속에서는 대부분의 물체가 마찰열로 타거나 공기 저항으로 찢어집니다."
+   },
+   "answerScope": {
+    "kind": "속도(물리량) 이름",
+    "mustDistinguish": [
+     "제1우주속도(궤도 속도) — 도는 속도 · 벗어나는지로 가른다",
+     "종단 속도 — 떨어질 때의 속도"
+    ],
+    "finalAnswers": [
+     "탈출 속도",
+     "탈출 속력",
+     "지구 탈출 속도",
+     "이탈 속도",
+     "도탈 속도"
+    ]
+   },
+   "purpose": "달과 지구, 블랙홀에서 물체가 빠져나가기 쉬운 정도를 견줄 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "천체 중력을 벗어나기 위한 최소 빠르기, 지표면 약 초속 11.2km"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "천체의 질량이 크고 반지름이 작을수록 벗어나는 데 필요한 에너지가 커집니다.",
+     "why": "벗어나는 데 필요한 에너지라는 말은 질문의 \"중력을 벗어나기 위해\"를 다시 말한 것이다",
+     "direction": "에너지 설명 대신 견줌: 달에서는 약 초속 2.4km(F1), 이 값이 빛보다 크면 빛도 못 나온다 — 블랙홀(F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "대기가 있는 곳의 극초음속에서는 대부분의 물체가",
+     "why": "영어 문장을 옮긴 번역 투라 뜻이 바로 안 읽힌다",
+     "direction": "번역 투를 버리고: 지상에서 단번에 그 빠르기를 내면 공기 때문에 타거나 부서진다(F3). 그래서 우주선은 올라가며 점점 빨라진다(F4)",
+     "uses": [
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "달 표면에서는 이 값이 초속 약 2.4km 로 지구보다 훨씬 작다",
+     "scope": {
+      "who": "달 표면",
+      "limit": "달의 중력만 셈한 값"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "1784년 미첼은 별에서 이 값이 빛의 속력을 넘으면 거기서 나온 빛이 빠져나오지 못한다고 계산했다(블랙홀과 통하는 생각)",
+     "scope": {
+      "who": "1784년 미첼의 계산",
+      "limit": "뉴턴 역학식 생각 · 현대 블랙홀 이론 전체가 아님"
+     },
+     "certainty": "fact",
+     "causal": "문서: 이 값이 빛보다 크면 빛이 나오지 못한다",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "대기가 두꺼운 곳에서 그런 빠르기로 날면 대부분의 물체는 공기 마찰 열에 타거나 공기 저항에 부서진다",
+     "scope": {
+      "who": "대기가 있는 천체(지구)",
+      "limit": "지표에서 한 번에 그 속도를 낼 때"
+     },
+     "certainty": "fact",
+     "causal": "문서: 공기 가열과 항력 때문",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "실제 우주선은 점점 속도를 높이며 대기를 벗어나고, 흔히 낮은 궤도에 먼저 머문 뒤 더 가속한다",
+     "scope": {
+      "who": "지구를 떠나는 우주선",
+      "limit": "많은 경우"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Escape_velocity&action=raw",
+     "quote": "|| The Moon's gravity || align=right| 2.38"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Black_hole&action=raw",
+     "quote": "the surface [[escape velocity]] would exceed the [[speed of light]]"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Escape_velocity&action=raw",
+     "quote": "due to [[aerodynamic heating]] or be torn apart by [[atmospheric drag]]"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Escape_velocity&action=raw",
+     "quote": "the spacecraft may be first placed in a [[parking orbit]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "탈출",
+     "이탈",
+     "도탈"
+    ],
+    "paraphrase": [
+     "벗어나는 속도",
+     "벗어나는 빠르기"
+    ],
+    "claims": [
+     "모든 우주선이 주차 궤도를 거친다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6084,
+   "hash": "9b78148612bea44f",
+   "grade": 2,
+   "path": "기술·의학 > 자동차·교통 > 철도",
+   "original": {
+    "question": "1964년 도쿄 올림픽 개막 직전 운행을 시작한 일본의 고속철도는 무엇일까요?",
+    "answer": "신칸센",
+    "also": [
+     "도카이도 신칸센",
+     "신간선"
+    ],
+    "hint": "시마 히데오가 기술을 이끌었고, 항공기 설계 경험이 있던 연구자들도 참여했습니다.",
+    "explain": "건설비 일부는 세계은행에서 낮은 이자로 빌린 8천만 달러로 마련했습니다."
+   },
+   "answerScope": {
+    "kind": "고속철도 이름",
+    "mustDistinguish": [
+     "TGV — 프랑스",
+     "KTX — 한국",
+     "일본의 재래선"
+    ],
+    "finalAnswers": [
+     "신칸센",
+     "도카이도 신칸센",
+     "신간선"
+    ]
+   },
+   "purpose": "일본 고속철도의 별명과 모양의 까닭을 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "1964년 도쿄 올림픽 직전 운행을 시작한 일본 고속철도"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "세계은행 8천만 달러 차관"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "시마 히데오가 기술을 이끌었고, 항공기 설계 경험이 있던 연구자들도 참여했습니다.",
+     "why": "기술 책임자와 참여 인력 이야기는 답을 모르는 사람에게 이름으로 이어지지 않는다",
+     "direction": "기술자 이력 대신 별명 총알 열차(F1), 길게 뻗은 앞코 모양(F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "영어로는 흔히 「bullet train(총알 열차)」이라고 부른다",
+     "scope": {
+      "who": "영어권의 별명",
+      "limit": "별명 · 정식 이름이 아님"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "최근 차량은 터널에 들어갈 때 나는 큰 소음을 줄이려 앞코를 길고 복잡한 모양으로 만든다",
+     "scope": {
+      "who": "비교적 최근 차량",
+      "limit": "터널 소음 완화 · 처음 차량 이야기가 아님"
+     },
+     "certainty": "fact",
+     "causal": "문서: 터널 진입 때의 압축파 소음을 줄이려고",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Shinkansen&action=raw",
+     "quote": "colloquially known in English as the '''bullet train'''"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Shinkansen&action=raw",
+     "quote": "are designed to mitigate the intense noise"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "신칸",
+     "신간선",
+     "Shinkansen"
+    ],
+    "paraphrase": [
+     "새로운 간선",
+     "새 간선"
+    ],
+    "claims": [
+     "1964년 차량부터 지금 같은 긴 코였다"
+    ]
+   },
+   "short": []
+  }
+ ]
+}

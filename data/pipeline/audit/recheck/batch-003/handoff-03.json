@@ -1,0 +1,2446 @@
+{
+ "done": true,
+ "rev": "r4",
+ "batch": "handoff-03",
+ "cards": [
+  {
+   "rev": "r4",
+   "id": 7579,
+   "hash": "e0fe98879d8b39cb",
+   "grade": 3,
+   "path": "문화·예술 > 만화·웹툰 > 한국 만화·웹툰",
+   "original": {
+    "question": "🎓📔🍻😵 — 이모지가 나타내는 웹툰·만화는?",
+    "answer": "대학일기",
+    "also": [],
+    "hint": "2011년 자까의 캠퍼스 개그 웹툰",
+    "explain": "이모지: 대학생 · 일기장 · 술자리 · 정신없는 생활"
+   },
+   "answerScope": {
+    "kind": "한국 웹툰 작품명",
+    "mustDistinguish": [
+     "독립일기 — 같은 작가의 후속작, 대학 시절을 다룬 쪽인지로 가름"
+    ],
+    "finalAnswers": [
+     "대학일기"
+    ]
+   },
+   "purpose": "이 답을 알면 대학생 일상을 그린 웹툰을 이야기할 때 작품과 연재 시기를 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "hint"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "졸업모자·공책·맥주·어지러운 얼굴 이모지와 웹툰·만화라는 갈래"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "이모지 네 개의 뜻풀이(대학생 · 일기장 · 술자리 · 정신없는 생활)"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "사실",
+     "text": "",
+     "why": "연재 시작은 2011년이 아니라 2016년 6월 1일",
+     "direction": "F1 로 연도를 2016년으로 바로잡고 네이버 연재·작가 이름을 살립니다. F2 의 주인공 설정(암기가 싫어 이과, 먹성과 게으름)을 덧붙일 수 있습니다.",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "자까 작가가 2016년 6월 1일부터 2019년 3월까지 네이버 만화에 월·목요일 연재한 웹툰입니다.",
+     "scope": {
+      "who": "이 작품",
+      "limit": "2016~2019년 네이버 연재"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "주인공은 작가 자신인 이자까로, 암기가 싫어 이과에 갔고 먹성과 게으름이 대단한 인물입니다.",
+     "scope": {
+      "who": "작품 속 주인공",
+      "limit": "작품 설정"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8C%80%ED%95%99%EC%9D%BC%EA%B8%B0&action=raw",
+     "quote": "|개시 = [[2016년]] [[6월 1일]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8C%80%ED%95%99%EC%9D%BC%EA%B8%B0&action=raw",
+     "quote": "암기가 싫어 이과에 갔으며 엄청난 먹성과 게으름을 자랑한다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "대학일기",
+     "일기"
+    ],
+    "paraphrase": [
+     "대학 생활 기록",
+     "캠퍼스 다이어리"
+    ],
+    "claims": [
+     "2011년 연재",
+     "후속작 제목(일기라는 글자가 들어감)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9611,
+   "hash": "6ff0e488b3e605fe",
+   "grade": 1,
+   "path": "기술·의학 > 항공·우주 기술 > 항공사·공항",
+   "original": {
+    "question": "항공사의 전파 송신 제한에 맞춰 휴대전화의 이동통신을 끄는 설정은 무엇일까요?",
+    "answer": "비행기 모드",
+    "also": [
+     "비행 모드",
+     "기내 모드",
+     "에어플레인 모드"
+    ],
+    "hint": "미국은 1991년 항공기에서 800MHz 대역 휴대전화 사용을 제한했습니다.",
+    "explain": "비행기 모드라는 이름은 항공사들이 비행 중 전파를 내보내는 장비를 제한해 온 데서 붙었습니다. 미국 연방통신위원회가 1991년 기내에서 일부 휴대전화 사용을 금지한 데는 뜻밖의 이유가 있었습니다. 당시 규정이 막으려던 것은 휴대전화 신호가 지상의 이동통신망을 방해하는 일이었습니다."
+   },
+   "answerScope": {
+    "kind": "휴대전화 설정 이름",
+    "mustDistinguish": [
+     "방해 금지 모드 — 알림만 막는지 전파 송신을 끄는지로 가름",
+     "절전 모드 — 송신을 끄는 것이 목적인지로 가름"
+    ],
+    "finalAnswers": [
+     "비행기 모드",
+     "비행 모드",
+     "기내 모드",
+     "에어플레인 모드"
+    ]
+   },
+   "purpose": "이 답을 알면 여행 중 전파를 꺼야 할 때 어떤 설정을 켜는지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "항공사의 전파 송신 제한에 맞춰 이동통신을 끄는 휴대전화 설정"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "이름의 유래(항공사의 전파 장비 제한)와 1991년 미국 금지의 지상망 까닭"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "1991년 대역 제한은 설정 이름으로 이어지지 않음",
+     "direction": "켜 두었을 때 겪는 일로 떠올리게 합니다. F1 의 통화·문자 전송 불가와 F2 의 보관 뒤 전송, 또는 F3 의 배터리 절약 가운데 둘을 씁니다. 설정 아이콘 그림은 말하지 않습니다.",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이 설정을 켜면 보통 전화 통화나 메시지 전송을 할 수 없습니다.",
+     "scope": {
+      "who": "이 설정을 켠 휴대 기기",
+      "limit": "일반적으로 — 일부 스마트폰은 긴급 전화 허용"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "켜 둔 동안 작성한 메시지는 저장됐다가 설정을 끈 뒤 전송됩니다.",
+     "scope": {
+      "who": "메시지",
+      "limit": "대부분의 장치"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "송신기가 꺼져 소비 전력이 줄고 배터리가 오래갑니다.",
+     "scope": {
+      "who": "이 설정을 켠 기기",
+      "limit": "송신기가 꺼진 동안"
+     },
+     "certainty": "fact",
+     "causal": "송신기가 꺼지기 때문에 소비 전력이 줄어든다",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B9%84%ED%96%89%EA%B8%B0_%EB%AA%A8%EB%93%9C&action=raw",
+     "quote": "일반적으로 비행기 모드에서는 전화 통화나 메시지 전송이 불가능하지만"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B9%84%ED%96%89%EA%B8%B0_%EB%AA%A8%EB%93%9C&action=raw",
+     "quote": "메시지는 메모리에 저장되었다가 비행기 모드가 해제된 후 전송된다"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B9%84%ED%96%89%EA%B8%B0_%EB%AA%A8%EB%93%9C&action=raw",
+     "quote": "[[소비 전력]]이 줄어들고 [[전지|배터리 수명]]이 늘어난다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "비행",
+     "항공",
+     "기내",
+     "에어플레인",
+     "airplane",
+     "flight"
+    ],
+    "paraphrase": [
+     "하늘을 날 때 켜는",
+     "이륙",
+     "탑승"
+    ],
+    "claims": [
+     "모든 기기에서 와이파이·블루투스가 반드시 꺼진다(따로 켤 수 있음)",
+     "위성 위치 신호 수신까지 반드시 차단된다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 1574,
+   "hash": "42f614b4f994e540",
+   "grade": 2,
+   "path": "자연과학 > 화학·원소 > 화학 반응",
+   "original": {
+    "question": "원자의 결합과 배열이 달라져 한 물질이 다른 물질로 바뀌는 과정으로, 연소나 발효가 그 예인 것은 무엇일까요?",
+    "answer": "화학 반응",
+    "also": [
+     "화학 변화",
+     "화학적 변화",
+     "화학적 반응"
+    ],
+    "hint": "필름에 생긴 보이지 않는 잠상을 현상해 사진으로 만드는 과정에도 이용됩니다.",
+    "explain": "라부아지에는 닫힌 계에서 연소를 실험해 질량 보존을 화학의 정량 원리로 세우는 데 이바지했습니다."
+   },
+   "answerScope": {
+    "kind": "화학의 개념(과정)",
+    "mustDistinguish": [
+     "물리 변화 — 다른 물질이 생기는지로 가름",
+     "핵반응 — 원자핵이 바뀌는지로 가름"
+    ],
+    "finalAnswers": [
+     "화학 반응",
+     "화학 변화",
+     "화학적 변화",
+     "화학적 반응"
+    ]
+   },
+   "purpose": "이 답을 알면 타거나 익거나 녹스는 일에서 새 물질이 생긴다는 것을 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "원자 결합·배열이 달라져 다른 물질이 되는 과정, 예시는 연소와 발효"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "라부아지에의 닫힌 계 연소 실험과 질량 보존"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "사진 현상 한 가지 쓰임은 답을 떠올리기 어렵고 분야만 알려 줌",
+     "direction": "겉으로 보이는 신호로 바꿉니다. F1 의 기포가 생기고 앙금이 가라앉고 색이 달라지는 것을 장면으로 보여 주고, 필요하면 F2 의 화살표 식 쓰기를 더합니다.",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이 과정이 일어나면 기체가 생기거나 앙금이 가라앉고, 색·냄새·온도가 변하기도 합니다.",
+     "scope": {
+      "who": "이 과정이 일어나는 물질",
+      "limit": "대표적 관찰 현상 — 모든 경우에 다 나타나는 것은 아님"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "왼쪽에 넣는 물질, 오른쪽에 생기는 물질을 쓰고 화살표로 잇는 식으로 나타냅니다.",
+     "scope": {
+      "who": "이 과정을 적는 식",
+      "limit": "화학 식 표기"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%99%94%ED%95%99_%EB%B0%98%EC%9D%91&action=raw",
+     "quote": "기체가 발생하거나 [[침전|침전]]이 생기고, 색·냄새·온도·압력·물질의 상태가 변하는 현상이 대표적이다"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%99%94%ED%95%99_%EB%B0%98%EC%9D%91&action=raw",
+     "quote": "화살표의 왼쪽에는 반응물을, 오른쪽에는 생성물을 쓴다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "반응",
+     "화학",
+     "변화"
+    ],
+    "paraphrase": [
+     "물질이 다른 물질로 바뀌는",
+     "결합이 끊어지고 새로 생기는"
+    ],
+    "claims": [
+     "색·온도 변화가 있으면 반드시 이 과정이다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6570,
+   "hash": "cacf286595f97ef2",
+   "grade": 3,
+   "path": "문화·예술 > 사진·디자인 > 타이포그래피·색채",
+   "original": {
+    "question": "색 이름 체계인 PMS로 잘 알려져 있으며, 2000년부터 ‘올해의 색’을 발표해 온 미국 회사는 어디일까요?",
+    "answer": "팬톤",
+    "also": [
+     "Pantone"
+    ],
+    "hint": "로런스 허버트가 1962년 뉴저지 인쇄 회사의 기술 자산을 사들이며 이끌게 된 회사입니다.",
+    "explain": "여러 나라 색 표준 단체 대표들은 유럽의 한 수도에서 비밀 모임을 엽니다. 이틀 동안 발표와 토론을 거쳐 다음 해의 색을 고릅니다."
+   },
+   "answerScope": {
+    "kind": "색채 기업 이름",
+    "mustDistinguish": [
+     "X-Rite — 모회사, PMS 와 올해의 색을 내는 쪽인지로 가름",
+     "RAL — 독일 색 표준, 올해의 색으로 가름"
+    ],
+    "finalAnswers": [
+     "팬톤",
+     "Pantone"
+    ]
+   },
+   "purpose": "이 답을 알면 디자인·인쇄에서 색을 번호로 맞추는 일과 올해의 색 뉴스를 이해할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "PMS 색 이름 체계, 2000년부터 올해의 색 발표, 미국 회사"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "창업자의 자산 인수 연혁은 답으로 이어지지 않음",
+     "direction": "눈에 보이는 물건으로 바꿉니다. F1 의 부채처럼 펼치는 색 견본 책과 F2 의 번호로 색을 맞추는 장면을 씁니다.",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "사실",
+     "text": "여러 나라 색 표준 단체 대표들은 … 비밀 모임을 엽니다",
+     "why": "모임은 대표들이 여는 것이 아니라 회사가 주최",
+     "direction": "F3 그대로 회사가 유럽의 한 수도에서 여러 나라 색 표준 단체 대표를 모아 여는 비밀 모임으로 바로잡고, F4 의 이틀 토론과 F5 의 발행물 가운데 골라 씁니다.",
+     "uses": [
+      "F3",
+      "F4",
+      "F5"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "얇은 색 견본 종이를 한데 묶어 부채처럼 펼쳐 보는 색상 안내서를 만듭니다.",
+     "scope": {
+      "who": "이 회사의 주력 제품",
+      "limit": "Guides 제품"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "색마다 번호를 붙여, 서로 다른 곳의 제조업체가 직접 연락하지 않고도 같은 색을 맞출 수 있게 합니다.",
+     "scope": {
+      "who": "디자이너·인쇄소·제조업체",
+      "limit": "이 회사의 색 체계"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "회사는 한 해에 두 번 유럽의 한 수도에서 여러 나라 색 표준 단체 대표들이 모이는 비밀 모임을 주최합니다.",
+     "scope": {
+      "who": "이 회사와 각국 색 표준 단체 대표",
+      "limit": "문서가 적은 운영 방식, 해마다 두 번"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "이틀 동안 발표와 토론을 한 뒤 다음 해의 색을 고릅니다.",
+     "scope": {
+      "who": "그 모임",
+      "limit": "모임의 절차"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "모임 결과는 발행물로 나오고, 패션 디자이너와 꽃 가게 같은 업체들이 사서 제품 계획에 참고합니다.",
+     "scope": {
+      "who": "결과를 사 보는 업체",
+      "limit": "문서가 든 예"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S5"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Pantone&action=raw",
+     "quote": "bound into a small \"fan deck\""
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Pantone&action=raw",
+     "quote": "different manufacturers in different locations can all refer to the Pantone system to make sure colors match without direct contact with one another"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Pantone&action=raw",
+     "quote": "Twice a year the company hosts, in a European capital, a secret meeting of representatives from various nations' color standards groups."
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Pantone&action=raw",
+     "quote": "After two days of presentations and debate, they choose a color for the following year"
+    },
+    {
+     "id": "S5",
+     "url": "https://en.wikipedia.org/w/index.php?title=Pantone&action=raw",
+     "quote": "which fashion designers, florists, and many other consumer-oriented companies purchase to help guide their designs"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "팬톤",
+     "Pantone"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "대표들이 모임을 주최한다",
+     "색 견본 색 수를 지금의 정확한 수로 단정"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 8995,
+   "hash": "5d3369b2eec0f165",
+   "grade": 1,
+   "path": "문화·예술 > 사진·디자인 > 산업 디자인",
+   "original": {
+    "question": "종이에 남은 연필 자국을 문질러 지우는 문구는 무엇일까요?",
+    "answer": "지우개",
+    "also": [],
+    "hint": "고무가 널리 쓰이기 전에는 밀랍 조각을 썼습니다.",
+    "explain": "예전에는 빵도 지우개로 썼습니다. 겉껍질을 떼어 낸 속살이 종이에 남은 자국을 없애는 데 쓰였습니다."
+   },
+   "answerScope": {
+    "kind": "문구 이름",
+    "mustDistinguish": [
+     "수정액·수정테이프 — 덮는지 문질러 떼어 내는지로 가름",
+     "사포 — 연필 자국 전용 문구인지로 가름"
+    ],
+    "finalAnswers": [
+     "지우개",
+     "고무지우개"
+    ]
+   },
+   "purpose": "이 답을 알면 연필로 쓴 것을 없앨 때 왜 흑연이 떨어지는지 설명할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "고무가 널리 쓰이기 전의 밀랍 조각"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "빵 속살을 썼던 옛일"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q9",
+     "text": "",
+     "why": "질문의 동사가 답 글자를 그대로 줌",
+     "direction": "묻는 말에서 답 글자가 든 동사를 쓰지 않습니다. F1 의 흑연을 감싸 말아 종이에서 떼어 내는 움직임이나 F2 의 연필 끝에 달리기도 한다는 모양으로 묻습니다. 답 종류는 문구로 밝힙니다.",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "종이에 묻은 흑연을 감싸며 말아내는 방식으로 종이에서 떼어 냅니다.",
+     "scope": {
+      "who": "이 문구와 연필 자국(흑연)",
+      "limit": "연필 자국에 대한 원리"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "연필 가운데에는 뒤끝에 이것이 함께 달린 것이 있습니다.",
+     "scope": {
+      "who": "일부 연필",
+      "limit": "전부는 아님"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A7%80%EC%9A%B0%EA%B0%9C&action=raw",
+     "quote": "흑연을 감싸며 말아내는 방법으로 흑연을 종이에서 떼어내는 것이다"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A7%80%EC%9A%B0%EA%B0%9C&action=raw",
+     "quote": "연필 중에서는 뒤에 지우개가 함께 있는 경우가 있어"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "지우",
+     "고무"
+    ],
+    "paraphrase": [
+     "erase"
+    ],
+    "claims": [
+     "밀랍·빵 이야기(잠근 칸의 몫)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 4073,
+   "hash": "d845ab2bf0dae952",
+   "grade": 3,
+   "path": "문화·예술 > 만화·웹툰 > 한국 만화·웹툰",
+   "original": {
+    "question": "왕따를 당하던 박형석이 잘생기고 키 큰 새 몸을 얻어 두 몸으로 살아가는 이야기를 그린 박태준의 네이버 웹툰은 무엇일까요?",
+    "answer": "외모지상주의",
+    "also": [
+     "Lookism",
+     "루키즘"
+    ],
+    "hint": "주인공이 전학 가는 학교는 재원고입니다.",
+    "explain": "주인공 박형석은 같은 이름을 가진 쇼핑몰 아보키의 모델을 바탕으로 만든 인물입니다."
+   },
+   "answerScope": {
+    "kind": "네이버 웹툰 작품명",
+    "mustDistinguish": [
+     "박태준 사단의 다른 웹툰(싸움독학 · 인생존망) — 두 몸 설정의 박형석 이야기인지로 가름"
+    ],
+    "finalAnswers": [
+     "외모지상주의",
+     "Lookism",
+     "루키즘"
+    ]
+   },
+   "purpose": "이 답을 알면 외모에 따라 달라지는 대우를 다룬 웹툰을 이야기할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "왕따 박형석이 잘생긴 새 몸을 얻어 두 몸으로 사는 이야기, 박태준, 네이버 웹툰"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "박형석의 모델이 된 아보키의 동명 모델"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "학교 이름은 읽은 사람만 아는 정보",
+     "direction": "두 몸이 바뀌는 규칙을 장면으로 씁니다. F1 의 한 몸이 잠들면 다른 몸으로 갈아타기와 F2 의 낮·밤 나눠 살기를 씁니다. 더하려면 F3 의 넷플릭스 애니메이션화.",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "한 몸을 쓰는 동안 다른 몸은 잠들고, 잠든 몸을 깨우면 몸이 바뀝니다.",
+     "scope": {
+      "who": "주인공의 두 몸",
+      "limit": "작품 설정"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "낮에는 잘생긴 몸으로, 밤에는 원래 몸으로 지냅니다.",
+     "scope": {
+      "who": "주인공",
+      "limit": "작품 초반 설정"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "2022년 12월 스튜디오 미르가 만든 애니메이션 판이 넷플릭스에 전 세계 공개됐습니다.",
+     "scope": {
+      "who": "애니메이션 판",
+      "limit": "2022년 12월"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Lookism_(manhwa)&action=raw",
+     "quote": "When one body is in use, the other falls asleep; he can switch bodies by waking up the sleeping one."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Lookism_(manhwa)&action=raw",
+     "quote": "the handsome one for the daytime, and the original for the night"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Lookism_(manhwa)&action=raw",
+     "quote": "series adaptation by [[Studio Mir]] was released globally in December 2022 on [[Netflix]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "외모",
+     "지상주의",
+     "루키즘",
+     "Lookism"
+    ],
+    "paraphrase": [
+     "생김새로 차별",
+     "겉모습 제일",
+     "얼굴이 최고"
+    ],
+    "claims": [
+     "재원고 이름만으로 된 단서"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 2823,
+   "hash": "11ed9932c31cbae6",
+   "grade": 2,
+   "path": "문화·예술 > 사진·디자인 > 산업 디자인",
+   "original": {
+    "question": "도구와 환경을 사람의 몸과 움직임에 맞춰 설계해 편하고 안전하게 쓰도록 연구하는 학문은 무엇일까요?",
+    "answer": "인체공학",
+    "also": [
+     "인간공학",
+     "에르고노믹스",
+     "어고노믹스",
+     "휴먼 팩터"
+    ],
+    "hint": "제2차 세계대전 때 조종사 실수를 줄이려고 조종석 계기판을 기능별로 구별한 연구가 발전의 계기였습니다.",
+    "explain": "인체공학이 주목받은 계기 중 하나는 훈련을 잘 받은 조종사가 멀쩡한 비행기를 몰고도 추락한 일이었습니다. 조종사 624명을 면접한 피츠는 공학적으로 뛰어나다고 평가받던 설계가 실제 조종사에게는 여러 문제를 일으킨다는 사실을 알아냈습니다. 기계를 평가할 때 실제로 쓰는 사람까지 살펴야 하는 이유입니다."
+   },
+   "answerScope": {
+    "kind": "학문 분야 이름",
+    "mustDistinguish": [
+     "산업 디자인 — 사람의 몸·움직임에 맞추는 연구인지로 가름",
+     "인지과학 — 도구·환경 설계가 목적인지로 가름"
+    ],
+    "finalAnswers": [
+     "인간공학",
+     "에르고노믹스",
+     "어고노믹스",
+     "휴먼 팩터",
+     "인체공학"
+    ]
+   },
+   "purpose": "이 답을 알면 조종석이나 의자처럼 사람에게 맞춘 설계의 까닭을 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "hint"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "도구·환경을 사람의 몸과 움직임에 맞춰 편하고 안전하게 설계하는 학문"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "조종사 추락 사고와 피츠의 624명 면접"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "사실",
+     "text": "조종석 계기판을 기능별로 구별한 연구",
+     "why": "구별한 것은 계기판이 아니라 조작 장치(손잡이)",
+     "direction": "계기판을 조작 장치로 바로잡습니다. F1 의 착륙장치 손잡이와 플랩 손잡이가 헷갈린 일, F2 의 바퀴·세모 모양 붙이기를 씁니다. 시대는 F3 처럼 2차 대전 때로 둡니다.",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "B-17 폭격기의 활주로 사고가 이어진 뒤, 차파니스는 플랩과 착륙장치의 조작 손잡이가 서로 헷갈린다는 것을 알아냈습니다.",
+     "scope": {
+      "who": "B-17 조종석의 두 손잡이",
+      "limit": "2차 대전 무렵"
+     },
+     "certainty": "fact",
+     "causal": "가깝고 모양이 비슷한 탓도 있어 헷갈렸다",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "착륙장치 손잡이 끝에는 바퀴를, 플랩 손잡이 끝에는 세모를 달자고 제안했습니다.",
+     "scope": {
+      "who": "차파니스의 제안",
+      "limit": "조종석 손잡이의 모양 구별"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "1943년 차파니스는 헷갈리는 설계를 구별되는 조작 장치로 바꾸면 이른바 조종사 실수를 크게 줄일 수 있음을 보였습니다.",
+     "scope": {
+      "who": "미 육군 중위 차파니스",
+      "limit": "1943년, 비행기 조종석"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Alphonse_Chapanis&action=raw",
+     "quote": "the controls for [[flap (aircraft)|flaps]] and [[landing gear]] were confused"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Alphonse_Chapanis&action=raw",
+     "quote": "attaching a wheel to the end of the landing gear control and a triangle to the end of the flaps control"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Ergonomics&action=raw",
+     "quote": "when more logical and differentiable controls replaced confusing designs in airplane cockpits"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "인체",
+     "인간",
+     "공학",
+     "에르고",
+     "휴먼",
+     "ergonomics"
+    ],
+    "paraphrase": [
+     "사람 몸에 맞추는 설계"
+    ],
+    "claims": [
+     "계기판을 기능별로 구별했다",
+     "624명이라는 수(한 문서만)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 3347,
+   "hash": "f4ce801191fe34a4",
+   "grade": 3,
+   "path": "기술·의학 > 항공·우주 기술 > 유인 우주 탐사",
+   "original": {
+    "question": "도넛 모양의 고무 패킹으로, 1986년 챌린저호 사고 때 추위로 밀봉 능력을 잃은 것은 무엇일까요?",
+    "answer": "O링",
+    "also": [
+     "오링",
+     "O-링"
+    ],
+    "hint": "펌프나 유압 실린더 같은 기계 이음매의 홈에 끼워 새는 것을 막습니다.",
+    "explain": "파인먼은 TV로 중계된 청문회에서 찬물과 고무 조각으로, 추우면 고무가 탄성을 잃는 모습을 보여 주었습니다."
+   },
+   "answerScope": {
+    "kind": "기계 부품 이름(밀봉 고리)",
+    "mustDistinguish": [
+     "개스킷(가스켓) — 도넛 모양에 단면이 둥근 고리인지로 가름",
+     "와셔 — 밀봉용 고무 고리인지로 가름"
+    ],
+    "finalAnswers": [
+     "O링",
+     "오링"
+    ]
+   },
+   "purpose": "이 답을 알면 챌린저호 사고 원인과 배관 속 작은 고무 고리의 구실을 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "도넛 모양 고무 패킹, 1986년 챌린저호에서 추위로 밀봉을 잃음"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "파인먼의 찬물 실험"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "",
+     "why": "이음매에 끼워 새는 것을 막는다는 말은 질문의 되풀이",
+     "direction": "질문에 없는 모양과 곳으로 바꿉니다. F1 의 둥근 단면이 홈에서 눌리는 모양과 F2 의 일부 수도꼭지 카트리지를 씁니다.",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "잘라 본 단면이 동그란 고무 고리이며, 조립할 때 부품 사이 홈에서 눌려 틈을 막습니다.",
+     "scope": {
+      "who": "이 부품",
+      "limit": "일반적인 형태"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "일부 수도꼭지의 속 카트리지도 이 고리를 씁니다.",
+     "scope": {
+      "who": "북미 한 제조사(Moen)의 카트리지",
+      "limit": "일부 제품 — 모든 수도꼭지는 아님"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=O-ring&action=raw",
+     "quote": "it is a loop of [[elastomer]] with a round [[cross section (geometry)|cross-section]], designed to be seated in a groove and compressed during assembly"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Tap_(valve)&action=raw",
+     "quote": "(Moen's being O-ring based"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "O링",
+     "오링",
+     "O-ring",
+     "패킹"
+    ],
+    "paraphrase": [
+     "알파벳 모양 고리"
+    ],
+    "claims": [
+     "모든 수도꼭지에 들어 있다",
+     "이름의 알파벳 모양을 말하는 단서(글자 단서)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6135,
+   "hash": "71a2074fda40e55c",
+   "grade": 2,
+   "path": "기술·의학 > 항공·우주 기술 > 유인 우주 탐사",
+   "original": {
+    "question": "미국 우주왕복선 시험기 OV-101은 '스타트렉' 팬들의 편지 수십만 통을 받고 드라마 속 우주선의 이름을 얻었습니다. 이 시험기의 이름은 무엇일까요?",
+    "answer": "엔터프라이즈",
+    "also": [
+     "엔터프라이즈호",
+     "우주왕복선 엔터프라이즈"
+    ],
+    "hint": "1977년 개조한 보잉 747에서 띄워 접근·착륙 시험을 했습니다.",
+    "explain": "원래는 1976년 헌법의 날에 '컨스티튜션'이라는 이름으로 공개할 계획이었습니다. 엔진과 제대로 된 열 차폐 없이 만들어져 우주 비행은 할 수 없었습니다."
+   },
+   "answerScope": {
+    "kind": "우주왕복선 이름",
+    "mustDistinguish": [
+     "컨스티튜션 — 원래 붙이려던 이름, 팬 편지로 얻은 이름인지로 가름",
+     "디스커버리·컬럼비아 — 우주 비행을 한 기체인지로 가름"
+    ],
+    "finalAnswers": [
+     "엔터프라이즈",
+     "엔터프라이즈호",
+     "우주왕복선 엔터프라이즈"
+    ]
+   },
+   "purpose": "이 답을 알면 드라마 팬들이 실제 우주선 이름을 바꾼 이야기를 할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "OV-101 시험기, 스타트렉 팬 편지 수십만 통, 드라마 속 우주선 이름"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "원래 컨스티튜션 예정, 우주 비행 불가"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "747 에서 띄운 시험은 이름으로 이어지지 않음",
+     "direction": "이름을 아는 다른 길을 씁니다. F1 의 커크 선장이 이끄는 배와 F2 의 미 해군 항공모함에도 같은 이름이 있었다는 점을 씁니다.",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "원작 스타트렉에서 커크 선장이 이끄는 우주선이 주무대입니다.",
+     "scope": {
+      "who": "원작 스타트렉 드라마의 주 우주선",
+      "limit": "1960년대 원작 시리즈"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "포드 대통령은 자신의 해군 부대가 같은 이름의 항공모함을 지원했다며 이 이름이 마음에 든다고 말했습니다.",
+     "scope": {
+      "who": "포드 대통령의 발언",
+      "limit": "2차 대전 때 항공모함 CV-6"
+     },
+     "certainty": "fact",
+     "causal": "문서가 말한 까닭: 해군 부대가 그 항공모함을 지원했기 때문에 이 이름에 호감",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Starship_Enterprise&action=raw",
+     "quote": "led by Captain [[James T. Kirk]], is the main setting of the original ''Star Trek'' series"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Space_Shuttle_Enterprise&action=raw",
+     "quote": "his naval unit had serviced the aircraft carrier"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "엔터프라이즈",
+     "Enterprise"
+    ],
+    "paraphrase": [
+     "기업",
+     "사업",
+     "모험심"
+    ],
+    "claims": [
+     "포드가 팬 편지 때문에 이름을 정했다고 공개적으로 말했다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 8678,
+   "hash": "1b30ccdeefe4cca0",
+   "grade": 2,
+   "path": "문화·예술 > 세계 문학 > 동아시아 문학",
+   "original": {
+    "question": "🧔🔴🐎📖 — 이모지가 나타내는 고전 이야기는?",
+    "answer": "관우",
+    "also": [
+     "관운장",
+     "관우 운장",
+     "운장",
+     "관공"
+    ],
+    "hint": "삼국지 촉나라의 붉은 얼굴, 긴 수염의 의리 장수",
+    "explain": "이모지: 긴 수염 · 붉은 얼굴 · 적토마 · 책 읽는 모습"
+   },
+   "answerScope": {
+    "kind": "삼국지 속 인물",
+    "mustDistinguish": [
+     "장비 — 긴 수염·붉은 얼굴·적토마·책으로 가름",
+     "관평 — 아들, 적토마와 붉은 얼굴로 가름"
+    ],
+    "finalAnswers": [
+     "관우",
+     "관운장",
+     "관우 운장",
+     "운장",
+     "관공",
+     "미염공"
+    ]
+   },
+   "purpose": "이 답을 알면 삼국지와 의리의 상징 이야기를 할 때 그 인물을 알아볼 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "촉나라의 붉은 얼굴·긴 수염 의리 장수"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "긴 수염 · 붉은 얼굴 · 적토마 · 책 읽는 모습"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "범위",
+     "text": "",
+     "why": "답은 이야기 제목이 아니라 인물",
+     "direction": "이모지 네 개는 그대로 두고 묻는 말만 F1 처럼 삼국지에 나오는 인물이 누구인지 묻습니다. 고전 이야기가 무엇이냐고 묻지 않습니다.",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "답은 중국 후한 말의 무장으로, 삼국지 이야기에서 유비를 섬긴 인물입니다.",
+     "scope": {
+      "who": "이 인물",
+      "limit": "후한 말"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B4%80%EC%9A%B0&action=raw",
+     "quote": "[[중국]] [[후한]] 말의 무장으로"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "관우",
+     "관운장",
+     "운장",
+     "관공",
+     "미염공"
+    ],
+    "paraphrase": [
+     "수염이 아름다운 공"
+    ],
+    "claims": [
+     "이모지 칸에 없는 새 설정"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6141,
+   "hash": "522ee87094b7203c",
+   "grade": 1,
+   "path": "문화·예술 > 애니메이션 > 디즈니·픽사 극장 애니메이션",
+   "original": {
+    "question": "신참 경찰 토끼 주디 홉스와 사기꾼 여우 닉 와일드가 동물 실종 음모를 파헤치는 애니메이션은 무엇일까요?",
+    "answer": "주토피아",
+    "also": [
+     "Zootopia"
+    ],
+    "hint": "처음에는 북극토끼 잭 새비지가 주인공인 제임스 본드풍 첩보물로 기획됐습니다.",
+    "explain": "닉을 주인공으로 삼은 경찰물 단계도 거쳤습니다. 2014년 11월 주디를 중심에 두기로 하면서 두 인물의 역할이 뒤집혔습니다."
+   },
+   "answerScope": {
+    "kind": "디즈니 장편 애니메이션 작품명",
+    "mustDistinguish": [
+     "씽(Sing) — 토끼 경찰과 여우가 주인공인지로 가름",
+     "주토피아 2 — 첫 편의 실종 사건인지로 가름"
+    ],
+    "finalAnswers": [
+     "주토피아",
+     "Zootopia",
+     "Zootropolis"
+    ]
+   },
+   "purpose": "이 답을 알면 편견과 포식자·피식자를 다룬 디즈니 영화를 이야기할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "신참 경찰 토끼 주디와 여우 닉이 동물 실종 음모를 파헤침"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "닉 중심 경찰물 단계, 2014년 11월 역할 뒤집기"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "개발 뒷이야기는 답으로 데려가지 않음",
+     "direction": "본 사람이 바로 떠올리는 장면으로 바꿉니다. F1 의 나무늘보가 일하는 차량국 장면을 씁니다. 모르는 사람에게는 F2 의 시골 출신 토끼 첫 경찰 설정을 덧붙입니다.",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "두 주인공은 나무늘보들이 일하는 차량국(DMV)을 찾아갑니다.",
+     "scope": {
+      "who": "영화 속 한 장면",
+      "limit": "첫 편"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "시골 마을 버니버로 출신 주디는 이 도시 경찰 최초의 토끼입니다.",
+     "scope": {
+      "who": "주디",
+      "limit": "첫 편 설정"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Zootopia&action=raw",
+     "quote": "then to the sloth-run [[Department of motor vehicles|DMV]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Zootopia&action=raw",
+     "quote": "Judy Hopps, a rabbit from rural Bunnyburrow, fulfills her childhood dream of becoming the first rabbit police officer"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "주토피아",
+     "Zootopia",
+     "Zootropolis",
+     "유토피아"
+    ],
+    "paraphrase": [
+     "동물원 이상향",
+     "동물들의 낙원"
+    ],
+    "claims": [
+     "나무늘보 이름을 대사로 지어내기"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 8253,
+   "hash": "764a71028b86031e",
+   "grade": 3,
+   "path": "문화·예술 > 애니메이션 > 서양 TV 애니메이션",
+   "original": {
+    "question": "🧒⌚👽💚 — 이모지가 나타내는 TV 만화는?",
+    "answer": "벤 10",
+    "also": [
+     "벤텐",
+     "Ben 10"
+    ],
+    "hint": "2005년 시작, 소년 벤이 시계로 변신하는 만화",
+    "explain": "이모지: 소년 · 손목 시계 · 외계인 변신 · 초록 빛"
+   },
+   "answerScope": {
+    "kind": "미국 TV 애니메이션 작품명",
+    "mustDistinguish": [
+     "벤 10: 에일리언 포스 등 후속작 — 10살 소년의 첫 시리즈인지로 가름"
+    ],
+    "finalAnswers": [
+     "벤 10",
+     "벤텐",
+     "Ben 10"
+    ]
+   },
+   "purpose": "이 답을 알면 외계 시계로 변신하는 만화를 이야기할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "아이·시계·외계인·초록 이모지와 TV 만화"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "이모지 뜻풀이(소년 · 손목 시계 · 외계인 변신 · 초록 빛)"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "leak",
+     "text": "",
+     "why": "힌트의 주인공 이름이 정답 글자",
+     "direction": "주인공 이름을 빼고 줄거리의 다른 길을 씁니다. F1 의 여름방학에 사촌 그웬·할아버지 맥스와 떠나는 캠핑카 여행과 F2 의 시작 연도를 씁니다.",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "주인공은 여름방학에 사촌 그웬, 할아버지 맥스와 캠핑카로 미국 곳곳을 여행합니다.",
+     "scope": {
+      "who": "첫 시리즈의 주인공 일행",
+      "limit": "2005년 첫 시리즈"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "한국어 위키 방송 정보의 방송 시작은 2005년 12월입니다.",
+     "scope": {
+      "who": "첫 시리즈",
+      "limit": "문서의 방송 기간"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Ben_10_(2005_TV_series)&action=raw",
+     "quote": "traveling across the United States during his summer vacation with his cousin [[Gwen Tennyson|Gwen]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B2%A4_10&action=raw",
+     "quote": "|방송 기간 = 2005년 12월 27일 ~ 2008년 4월 15일"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "벤",
+     "Ben",
+     "텐",
+     "테니슨",
+     "10"
+    ],
+    "paraphrase": [
+     "열 살",
+     "열 가지"
+    ],
+    "claims": [
+     "변신 외계인 수를 말하기(10이 샘)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 4234,
+   "hash": "d085e908ab1af6ff",
+   "grade": 2,
+   "path": "문화·예술 > 세계 영화 > 현대 할리우드",
+   "original": {
+    "question": "'죽은 시인의 사회'의 키팅 선생을 연기했고, 디즈니 '알라딘'에서는 지니의 목소리를 맡은 배우는 누구일까요?",
+    "answer": "로빈 윌리엄스",
+    "also": [
+     "Robin Williams",
+     "로빈 윌리암스"
+    ],
+    "hint": "'미세스 다웃파이어'에서 유모로 변장한 아빠도 연기했습니다.",
+    "explain": "로빈 윌리엄스는 지니를 녹음하며 많은 대사를 즉흥으로 쏟아냈습니다. 광고에 자기 이름을 쓰지 말라는 조건을 디즈니가 어겨 한동안 관계가 틀어지기도 했습니다."
+   },
+   "answerScope": {
+    "kind": "영화배우(사람)",
+    "mustDistinguish": [
+     "에디 머피 — 키팅 선생과 지니 목소리 둘 다로 가름"
+    ],
+    "finalAnswers": [
+     "로빈 윌리엄스",
+     "Robin Williams",
+     "로빈 윌리암스"
+    ]
+   },
+   "purpose": "이 답을 알면 알라딘 지니 목소리와 디즈니의 상품화 갈등을 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "《죽은 시인의 사회》의 키팅 선생, 《알라딘》 지니 목소리"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "《미세스 다웃파이어》의 유모 변장 아빠"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "사실",
+     "text": "광고에 자기 이름을 쓰지 말라는 조건",
+     "why": "어겼다고 따진 것은 이름이 아니라 목소리를 상품 파는 데 쓴 일",
+     "direction": "F1 의 즉흥 대사는 살리고, F2 처럼 목소리를 상품 판매에 쓰지 않기로 한 약속을 어겼다고 비판한 것으로 바로잡습니다. F3 의 뒷일(피카소 그림)을 더할 수 있습니다.",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "로빈 윌리엄스는 지니를 녹음하며 많은 대사를 즉흥으로 만들었습니다",
+     "scope": {
+      "who": "지니 녹음",
+      "limit": "영화 속 지니의 대사"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "윌리엄스는 자기 목소리를 영화 관련 상품을 파는 데 쓰지 않기로 한 약속을 디즈니가 어겼다고 공개 비판했습니다.",
+     "scope": {
+      "who": "윌리엄스의 주장",
+      "limit": "1993년 11월 보도"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "디즈니는 화해를 바라며 피카소 그림을 보냈지만 관계는 회복되지 않았습니다.",
+     "scope": {
+      "who": "디즈니와 윌리엄스",
+      "limit": "당시의 일 — 뒤에 새 사장이 공개 사과"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Aladdin_(1992_Disney_film)&action=raw",
+     "quote": "much of Williams's dialogue was [[Ad libitum|ad-libbed]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://www.latimes.com/archives/la-xpm-1993-11-25-ca-60882-story.html",
+     "quote": "breaching an agreement not to use his voice to merchandise products inspired by the hit animated film"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Aladdin_(1992_Disney_film)&action=raw",
+     "quote": "Disney attempted to assuage Williams by sending him a [[Pablo Picasso]] painting"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "로빈",
+     "윌리엄스",
+     "Robin",
+     "Williams"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "이름을 광고에 썼다",
+     "디즈니의 위반을 법으로 확정된 사실처럼 말하기"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 10450,
+   "hash": "e49143bb333d6ce2",
+   "grade": 2,
+   "path": "문화·예술 > 애니메이션 > 서양 TV 애니메이션",
+   "original": {
+    "question": "프랑스의 애니메이션 제작사 포르티슈가 라이엇 게임즈의 감독 아래 만든 스팀펑크 TV 애니메이션은 무엇일까요?",
+    "answer": "아케인",
+    "also": [
+     "아케인: 리그 오브 레전드",
+     "Arcane"
+    ],
+    "hint": "넷플릭스 시리즈로는 처음으로 에미상 애니메이션 프로그램 부문에서 상을 받았습니다.",
+    "explain": "《아케인》은 첫 시즌을 개발하는 데 6년이 걸렸다고 알려져 있습니다. 두 시즌을 합한 제작비는 2억 5천만 달러로 보도됐습니다."
+   },
+   "answerScope": {
+    "kind": "애니메이션 시리즈 작품명",
+    "mustDistinguish": [
+     "리그 오브 레전드 — 게임이 아니라 그것을 바탕으로 한 시리즈인지로 가름"
+    ],
+    "finalAnswers": [
+     "아케인",
+     "아케인: 리그 오브 레전드",
+     "Arcane"
+    ]
+   },
+   "purpose": "이 답을 알면 게임 원작 애니메이션의 성공 사례를 이야기할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "포르티슈가 라이엇 감독 아래 만든 스팀펑크 TV 애니메이션"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "첫 시즌 개발 6년, 두 시즌 제작비 2억 5천만 달러 보도"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "수상 기록은 작품을 떠올리게 하지 않음",
+     "direction": "이야기의 중심으로 바꿉니다. F1 의 자매 바이와 징크스, F2 의 부유한 필트오버와 억눌린 지하 도시 자운의 갈등을 씁니다.",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이야기의 중심은 자매 바이와 파우더(징크스)입니다.",
+     "scope": {
+      "who": "주인공 자매",
+      "limit": "시리즈 전반"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "부유한 도시 필트오버와 억눌린 지하 도시 자운의 갈등 속에서 자매가 휘말립니다.",
+     "scope": {
+      "who": "작품 배경",
+      "limit": "작품 설정"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Arcane_(TV_series)&action=raw",
+     "quote": "it primarily focuses on sisters [[Vi (League of Legends)|Violet / \"Vi\"]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Arcane_(TV_series)&action=raw",
+     "quote": "Amidst the escalating unrest between the rich, [[utopian]] city of Piltover and the seedy, oppressed underbelly of Zaun"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "아케인",
+     "Arcane"
+    ],
+    "paraphrase": [
+     "신비한",
+     "비밀스러운 힘"
+    ],
+    "claims": [
+     "넷플릭스 최초 에미상만으로 된 단서",
+     "제작비를 확정 수치로 말하기"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 5203,
+   "hash": "6dd0820d4314f652",
+   "grade": 1,
+   "path": "문화·예술 > 애니메이션 > 디즈니·픽사 극장 애니메이션",
+   "original": {
+    "question": "빨간 반바지와 흰 장갑 차림으로 익숙하며, 1928년 「증기선 윌리」로 정식 데뷔한 디즈니 캐릭터는 누구일까요?",
+    "answer": "미키 마우스",
+    "also": [
+     "미키",
+     "Mickey"
+    ],
+    "hint": "월트 디즈니는 처음에 ‘모티머’라고 부르려다 아내 릴리언의 설득으로 이름을 바꿨습니다.",
+    "explain": "어브 아이웍스는 움직임을 그리기 쉽도록 귀를 비롯한 몸을 원으로 디자인했습니다."
+   },
+   "answerScope": {
+    "kind": "디즈니 캐릭터 이름",
+    "mustDistinguish": [
+     "오즈월드 — 토끼인지, 증기선 윌리 데뷔인지로 가름",
+     "미니 마우스 — 빨간 반바지 차림으로 가름"
+    ],
+    "finalAnswers": [
+     "미키 마우스",
+     "미키",
+     "Mickey",
+     "Mickey Mouse"
+    ]
+   },
+   "purpose": "이 답을 알면 디즈니의 상징 캐릭터와 첫 유성 만화를 이야기할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "빨간 반바지와 흰 장갑, 1928년 《증기선 윌리》 데뷔, 디즈니"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "아이웍스가 원으로 그린 귀와 몸"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "옛 이름 일화는 모르는 사람에게 이어지지 않음",
+     "direction": "주변 관계로 떠올리게 합니다. F1 의 반려견 플루토와 친구 도널드 덕·구피, F2 의 월트 디즈니가 직접 낸 높은 목소리를 씁니다.",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "반려견은 플루토이고, 가장 친한 친구로 도널드 덕과 구피가 있습니다.",
+     "scope": {
+      "who": "이 캐릭터의 관계",
+      "limit": "일반적인 작품 설정"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "높은 가성의 목소리가 특징이며 처음에는 월트 디즈니가 직접 냈습니다.",
+     "scope": {
+      "who": "이 캐릭터의 목소리",
+      "limit": "초기"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Mickey_Mouse&action=raw",
+     "quote": "his pet dog [[Pluto (Disney)|Pluto]], his best friends [[Donald Duck]] and [[Goofy]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Mickey_Mouse&action=raw",
+     "quote": "[[falsetto]] voice, the latter of which was originally provided by Walt Disney"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "미키",
+     "마우스",
+     "Mickey",
+     "Mouse",
+     "모티머"
+    ],
+    "paraphrase": [
+     "생쥐 캐릭터"
+    ],
+    "claims": [
+     "모티머 이름 일화"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 2450,
+   "hash": "0123ff45420f9ffe",
+   "grade": 3,
+   "path": "문화·예술 > 음악 이론·악기 > 세계 전통 악기",
+   "original": {
+    "question": "중국에서 두 줄 사이에 활을 끼워 문질러 연주하며, '중국의 바이올린'이라고도 부르는 현악기는 무엇일까요?",
+    "answer": "얼후",
+    "also": [
+     "이호"
+    ],
+    "hint": "작은 울림통에 비단뱀 가죽을 씌웁니다.",
+    "explain": "중국의 후친이라는 악기 무리에 속하며, 사람 목소리에 가까운 음색으로 이야기됩니다."
+   },
+   "answerScope": {
+    "kind": "중국 찰현악기 이름",
+    "mustDistinguish": [
+     "해금 — 한국 악기, 중국의 바이올린으로 불리는지로 가름",
+     "마두금 — 몽골 악기, 뱀가죽 울림통으로 가름"
+    ],
+    "finalAnswers": [
+     "얼후",
+     "이호",
+     "남호",
+     "난후"
+    ]
+   },
+   "purpose": "이 답을 알면 중국 음악의 두 줄 현악기 소리를 알아볼 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "두 줄 사이에 활을 끼워 연주, 중국의 바이올린"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "작은 울림통의 비단뱀 가죽"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "음색으로 이야기됩니다",
+     "why": "\"음색으로 이야기됩니다\"가 번역 투",
+     "direction": "F1 의 후친 무리에 속한다는 말은 살리고, F2 처럼 사람 목소리에 가장 비슷한 소리를 낸다고들 말한다고 자연스럽게 씁니다. 평가이므로 단정하지 않습니다.",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "중국의 여러 민족이 쓰는 전통 찰현악기 무리인 후친에 속하며 그 가운데 가장 인기가 많습니다.",
+     "scope": {
+      "who": "후친 무리",
+      "limit": "중국"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "사람의 목소리와 가장 비슷한 소리를 내는 악기라고들 말합니다.",
+     "scope": {
+      "who": "사람들의 평",
+      "limit": "한 공연 단체 글이 전한 말"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Erhu&action=raw",
+     "quote": "It is the most popular of the {{transliteration|zh|[[huqin]]}}"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.shenyunperformingarts.org/news/view/article/e/TrMbGmYn-No",
+     "quote": "사람들은 얼후가 사람의 목소리와 가장 비슷한 소리를 내는 악기라고들 한다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "얼후",
+     "이호",
+     "남호",
+     "난후",
+     "erhu"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "과학적으로 가장 사람 목소리에 가깝다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12741,
+   "hash": "2cb27e37d84c8c5d",
+   "grade": 3,
+   "path": "문화·예술 > 음악 이론·악기 > 세계 전통 악기",
+   "original": {
+    "question": "긴 관을 기울이면 안쪽의 알갱이가 여러 돌기에 부딪히며 소리를 내는 악기는 무엇일까요?",
+    "answer": "레인스틱",
+    "also": [],
+    "hint": "동남아시아와 아프리카에서도 따로 생겨났습니다.",
+    "explain": "레인스틱은 선인장 가시를 안쪽으로 도로 박아 만들기도 합니다. 남아메리카의 마푸체족이 폭우를 부를 수 있다고 믿어 이 악기를 만들었다는 이야기도 있습니다."
+   },
+   "answerScope": {
+    "kind": "타악기 이름",
+    "mustDistinguish": [
+     "마라카스 — 긴 관을 기울여 내는지로 가름",
+     "오션 드럼 — 둥근 북인지 긴 관인지로 가름"
+    ],
+    "finalAnswers": [
+     "레인스틱"
+    ]
+   },
+   "purpose": "이 답을 알면 흔들거나 기울여 소리를 내는 전통 악기를 알아볼 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "긴 관을 기울이면 알갱이가 돌기에 부딪혀 소리"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "선인장 가시를 박아 만드는 법, 마푸체족의 폭우 이야기"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "생겨난 대륙은 답으로 데려가지 않음",
+     "direction": "만나는 장면으로 바꿉니다. F1 의 휴지심·이쑤시개 만들기 놀이와 F2 의 라틴아메리카 관광 기념품을 씁니다. 소리를 날씨에 견주는 말은 이름 뜻이 새므로 쓰지 않습니다.",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "휴지심 같은 일상 재료에 못이나 이쑤시개를 꽂아 만들 수도 있습니다.",
+     "scope": {
+      "who": "집에서 만드는 것",
+      "limit": "만들기 방법의 한 예"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "라틴아메리카 지역 등을 찾는 관광객에게 기념품으로 흔히 팔립니다.",
+     "scope": {
+      "who": "관광 기념품",
+      "limit": "라틴아메리카와 미국 남서부"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A0%88%EC%9D%B8%EC%8A%A4%ED%8B%B1&action=raw",
+     "quote": "종이 타월 심 같은 일상적인 재료로도 만들 수 있고, 가시 대신 못이나 이쑤시개를 사용하기도 한다"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A0%88%EC%9D%B8%EC%8A%A4%ED%8B%B1&action=raw",
+     "quote": "관광객들에게 기념품으로 흔히 판매된다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "레인",
+     "스틱",
+     "rainstick"
+    ],
+    "paraphrase": [
+     "빗소리",
+     "비 내리는",
+     "비 막대"
+    ],
+    "claims": [
+     "어느 한 곳에서만 생겨났다"
+    ]
+   },
+   "short": [
+    "hint — 가장 직접적인 소리 단서(빗소리)는 이름 뜻이 새어 못 쓰고, 남은 재료(만들기·기념품)는 연결이 약함. 원문보다 낫지 않으면 다시 판단 필요"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 3057,
+   "hash": "0883de611b6f925f",
+   "grade": 3,
+   "path": "문화·예술 > 음악 이론·악기 > 건반·타악기",
+   "original": {
+    "question": "여리게와 세게를 뜻하는 말에서 나왔으며 오늘날 피아노로 줄여 부르는 본래 명칭은 무엇일까요?",
+    "answer": "피아노포르테",
+    "also": [
+     "포르테피아노"
+    ],
+    "hint": "이탈리아의 바르톨로메오 크리스토포리가 발명한 건반악기입니다.",
+    "explain": "피아노포르테의 발명자는 쳄발로 제작 전문가였습니다. 건반 장치에 대한 지식이 첫 피아노를 개발하는 데 도움이 됐습니다."
+   },
+   "answerScope": {
+    "kind": "악기의 본래 이름",
+    "mustDistinguish": [
+     "하프시코드(쳄발로) — 건반을 치는 힘으로 셈여림이 바뀌는지로 가름"
+    ],
+    "finalAnswers": [
+     "피아노포르테",
+     "포르테피아노",
+     "그라베쳄발로 콜 피아노 에 포르테"
+    ]
+   },
+   "purpose": "이 답을 알면 피아노라는 이름이 셈여림에서 온 까닭을 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "hint",
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "여리게·세게를 뜻하는 말에서 나와 오늘날 피아노로 줄여 부르는 본래 명칭"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "",
+     "why": "질문이 이미 악기를 말했고 발명자 이름은 본래 명칭으로 안 이어짐",
+     "direction": "F1 의 건반을 치는 세기로 소리 크기가 달라지는 점을 앞 악기와 견줘 씁니다. 원문보다 낫지 않으면 원문을 두어도 됩니다.",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "",
+     "why": "발명자 경력만 있고 이름의 뜻·쓰임이 없음",
+     "direction": "F3 의 처음 붙인 긴 이름에서 줄어든 과정과 F4 의 오늘날 쓰임(초기 악기를 가려 부르기)을 씁니다.",
+     "uses": [
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "연주자가 건반을 세게 혹은 살살 누르는 데 따라 소리의 크기가 달라집니다.",
+     "scope": {
+      "who": "이 악기",
+      "limit": "오르간·하프시코드와 견준 말"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "하프시코드는 소리는 충분히 크지만 음 하나하나의 셈여림은 조절하지 못합니다.",
+     "scope": {
+      "who": "하프시코드",
+      "limit": "개별 음의 셈여림"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "크리스토포리는 이 악기를 \"여림과 셈이 있는 사이프러스 건반악기\"라는 긴 이탈리아어 이름으로 불렀고, 그것이 피아노포르테·포르테피아노로 줄었다가 피아노만 남았습니다.",
+     "scope": {
+      "who": "발명자가 붙인 이름",
+      "limit": "영문 위키 설명 — 다른 문서는 그라베쳄발로 콜 피아노 에 포르테로 적음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "오늘날 포르테피아노라는 말은 초기 악기와 그 복제품을 뒤의 피아노와 구별해 부를 때 씁니다.",
+     "scope": {
+      "who": "현대의 용어 쓰임",
+      "limit": "초기 악기 지칭"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Piano&action=raw",
+     "quote": "according to how forcefully or softly the player presses or strikes the keys, unlike the pipe organ and harpsichord"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Piano&action=raw",
+     "quote": "but it offers no dynamic or expressive control over individual notes"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Piano&action=raw",
+     "quote": "abbreviated over time as ''pianoforte'', ''fortepiano'', and later reduced to only"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Piano&action=raw",
+     "quote": "The term ''fortepiano'' now distinguishes these early instruments (and modern re-creations) from later pianos."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "포르테",
+     "피아노포르테",
+     "그라베쳄발로"
+    ],
+    "paraphrase": [
+     "강약"
+    ],
+    "claims": [
+     "처음 붙인 이름이 하나로 확정돼 있다"
+    ]
+   },
+   "short": [
+    "hint — 질문이 이미 셈여림을 말해, 겹치지 않는 직접 단서가 모자람"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 1801,
+   "hash": "d654dd9d1d0561c7",
+   "grade": 3,
+   "path": "문화·예술 > 음악 이론·악기 > 음계·화성",
+   "original": {
+    "question": "서양 음악의 기본 화음으로, 근음 위에 3도와 5도 음을 쌓아 만드는 화음은 무엇이라고 할까요?",
+    "answer": "삼화음",
+    "also": [
+     "3화음",
+     "트라이어드"
+    ],
+    "hint": "도·미·솔이나 레·파·라가 그 예입니다.",
+    "explain": "3도 음이 근음과 장3도 간격이면 장3화음, 단3도 간격이면 단3화음이라 하며 감3화음과 증3화음도 있습니다."
+   },
+   "answerScope": {
+    "kind": "화음 갈래 이름",
+    "mustDistinguish": [
+     "7화음 — 3도를 하나 더 쌓는지로 가름",
+     "3도화음 — 3도로 쌓는 화음 전체인지, 음 셋인지로 가름"
+    ],
+    "finalAnswers": [
+     "삼화음",
+     "3화음",
+     "트라이어드"
+    ]
+   },
+   "purpose": "이 답을 알면 장조·단조 코드가 어떻게 만들어지는지 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "근음 위에 3도·5도를 쌓은 기본 화음"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "도·미·솔, 레·파·라 예"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "사실",
+     "text": "3도 음이 근음과 장3도 간격이면 장3화음",
+     "why": "3도 음만으로는 장·단이 갈리지 않음",
+     "direction": "F1 처럼 5도 음이 완전5도일 때 장3도면 장3화음, 단3도면 단3화음이라고 조건을 넣습니다. 이어 F2 로 장3도 둘은 증3화음, 단3도 둘은 감3화음을 씁니다.",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "장3화음과 단3화음은 5도 음이 완전5도이고, 3도 음이 각각 장3도·단3도입니다.",
+     "scope": {
+      "who": "3화음의 두 갈래",
+      "limit": "근음 기준 음정"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "장3도를 둘 겹치면 증3화음, 단3도를 둘 겹치면 감3화음입니다.",
+     "scope": {
+      "who": "3화음의 다른 두 갈래",
+      "limit": "음을 아래에서부터 겹친 방식"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=3%ED%99%94%EC%9D%8C&action=raw",
+     "quote": "|'''[[장3화음]]'''"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%99%94%EC%9D%8C&action=raw",
+     "quote": "장3도－장3도를 겹친 '[[증3화음]]', 단3도－단3도를 겹친 '[[감3화음]]'이다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "삼화음",
+     "3화음",
+     "트라이어드"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "3도 음만 보고 장·단이 정해진다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 8985,
+   "hash": "85c5a674b7536899",
+   "grade": 1,
+   "path": "문화·예술 > 음악 이론·악기 > 음계·화성",
+   "original": {
+    "question": "오늘날 음계의 각 음에 붙여 부르는 음절을 낮은 쪽부터 한 옥타브로 이으면 무엇일까요?",
+    "answer": "도레미파솔라시도",
+    "also": [
+     "도레미"
+    ],
+    "hint": "귀도의 체계에는 처음에 여섯 음의 이름만 있었습니다.",
+    "explain": "11세기 이탈리아의 귀도는 라틴어 찬가에 주목했습니다. 한 줄씩 내려갈 때마다 시작하는 음이 한 단계씩 높아지는 노래였습니다. 귀도는 각 줄의 첫 음절을 그 높이의 음 이름으로 삼았습니다."
+   },
+   "answerScope": {
+    "kind": "음절 차례(한 옥타브 부르기)",
+    "mustDistinguish": [
+     "계이름 — 갈래 이름이 아니라 실제 부르는 음절 차례인지로 가름",
+     "음이름(다라마바사가나) — 상대적 부름인지로 가름"
+    ],
+    "finalAnswers": [
+     "도레미파솔라시도",
+     "도레미",
+     "도레미파"
+    ]
+   },
+   "purpose": "이 답을 알면 음계를 소리 내어 부를 수 있다",
+   "rewrite": [
+    "hint",
+    "question"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "귀도가 라틴어 찬가의 각 줄 첫 음절을 음 이름으로 삼은 일"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "귀도를 모르면 여섯 음 이야기로 못 떠올림",
+     "direction": "F1 의 영화 《사운드 오브 뮤직》에서 마리아가 아이들에게 노래를 가르치는 장면으로 바꿉니다. 노래 제목은 말하지 않습니다.",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "question",
+     "code": "Q5",
+     "text": "",
+     "why": "음절의 갈래 이름을 묻는 말처럼 읽힘",
+     "direction": "갈래 이름이 아니라 낮은 음부터 다음 옥타브의 첫 음까지 차례로 소리 내 부르면 어떻게 되는지를 묻는다고 분명히 합니다. F2 와 F3 를 바탕으로 하되 음절 글자는 질문에 하나도 늘어놓지 않습니다.",
+     "uses": [
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "영화 《사운드 오브 뮤직》의 마리아는 노래를 처음 배우는 아이들에게 음계의 음절을 노래로 가르칩니다.",
+     "scope": {
+      "who": "마리아와 폰 트랩 아이들",
+      "limit": "뮤지컬·영화 속 장면"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "core",
+     "text": "음계의 음에는 도·레·미·파·솔·라·시(영어권은 티)의 일곱 음절을 붙입니다.",
+     "scope": {
+      "who": "장음계의 일곱 음",
+      "limit": "계이름 음절"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "귀도의 여섯 음에 뒤에 시가 일곱째 음으로 더해졌습니다.",
+     "scope": {
+      "who": "음절의 역사",
+      "limit": "귀도 이후"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Do-Re-Mi&action=raw",
+     "quote": "the song is used by the governess Maria to teach the solfège of the [[Major scale|major scale]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B3%84%EC%9D%B4%EB%A6%84&action=raw",
+     "quote": "[[나 (음이름)|시]](ti)가 있다"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Solf%C3%A8ge&action=raw",
+     "quote": "\"si\" was added later as the seventh note of the diatonic scale"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "도레미",
+     "계이름",
+     "솔파"
+    ],
+    "paraphrase": [
+     "Do-Re-Mi",
+     "도레미 송"
+    ],
+    "claims": [
+     "귀도가 일곱 음절을 모두 만들었다"
+    ]
+   },
+   "short": []
+  }
+ ]
+}
