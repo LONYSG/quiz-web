@@ -1,0 +1,3246 @@
+{
+ "rev": "r4",
+ "batch": "review-02-2",
+ "cards": [
+  {
+   "id": 3253,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 3253,
+    "hash": "2ff0b2a07015d180",
+    "grade": 1,
+    "path": "기술·의학 > 자동차·교통 > 자동차 브랜드·역사",
+    "original": {
+     "question": "트랙터를 만들던 기업가가 1963년 세웠으며, 성난 황소를 엠블럼으로 쓰는 이탈리아 스포츠카 회사는 어디일까요?",
+     "answer": "람보르기니",
+     "also": [
+      "Lamborghini"
+     ],
+     "hint": "위로 열리는 시저 도어를 단 첫 양산차 ‘쿤타치’를 내놓았습니다.",
+     "explain": "람보르기니의 쿤타치라는 이름은 투우 소가 아닌 피에몬테 지방 감탄사에서 왔습니다. 누초 베르토네가 시제차를 보고 놀라 내뱉은 말이라는 이야기가 전합니다."
+    },
+    "answerScope": {
+     "kind": "자동차 회사",
+     "mustDistinguish": [
+      "페라리 — 말 엠블럼"
+     ],
+     "finalAnswers": [
+      "람보르기니",
+      "Lamborghini"
+     ]
+    },
+    "purpose": "이 답을 알면 황소 엠블럼 스포츠카와 차 이름의 유래를 이해할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "트랙터를 만들던 기업가가 1963년 세움 · 성난 황소 엠블럼 · 이탈리아 스포츠카"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "위로 열리는 시저 도어를 단 첫 양산차 쿤타치"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "누초 베르토네가 시제차를 보고 놀라 내뱉은 말이라는 이야기가 전합니다.",
+      "why": "널리 도는 설을 설로 읽히게 말투를 고친다",
+      "direction": "F1의 감탄사 유래를 먼저 말하고, F2는 \"이런 이야기도 있습니다\" 꼴의 설로 덧붙이기. 원문 사실은 그대로 살림",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "쿤타치라는 이름은 피에몬테 말로 놀람을 나타내는 감탄사에서 왔다",
+      "scope": {
+       "who": "람보르기니 쿤타치라는 차 이름",
+       "limit": "이 차 한 모델의 이름"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "누초 베르토네가 차를 처음 실물로 보고 이 말을 외쳤다고 말하는 사람들이 있다",
+      "scope": {
+       "who": "누초 베르토네(디자인 회사 대표)",
+       "limit": "그런 설이 있다는 것까지. 유래 설명이 갈림"
+      },
+      "certainty": "legend",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "디자이너 간디니는 함께 일하던 사람의 입버릇에서 온 말이라고 회고했다",
+      "scope": {
+       "who": "디자이너 마르첼로 간디니의 회고",
+       "limit": "한 사람의 말. 베르토네 설과 다름"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Lamborghini_Countach&action=raw",
+      "quote": "an exclamation of astonishment in the [[Piedmontese language]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://automedia.revsinstitute.org/?p=88263",
+      "quote": "Some suggest it was Nuccio Bertone himself who exclaimed Countach when he first saw the car in the metal"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Lamborghini_Countach&action=raw",
+      "quote": "One of his most frequent exclamations was 'countach'"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "람보르기니",
+      "Lamborghini"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "베르토네가 이름을 지었다는 단정",
+      "유래가 하나로 확정됐다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 3253,
+    "status": "written",
+    "explain": "람보르기니의 ‘쿤타치’는 피에몬테 지방에서 놀랐을 때 쓰는 감탄사에서 따온 이름입니다. 디자인 회사 대표 누초 베르토네가 이 차를 실물로 처음 봤을 때 그 말을 외쳤다는 이야기도 있습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "람보르기니의 ‘쿤타치’는 피에몬테 지방에서 놀랐을 때 쓰는 감탄사에서 따온 이름입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "디자인 회사 대표 누초 베르토네가 이 차를 실물로 처음 봤을 때 그 말을 외쳤다는 이야기도 있습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 5607,
+   "newIs": {
+    "hint": "Y",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5607,
+    "hash": "e92b2f0e9fab2322",
+    "grade": 2,
+    "path": "기술·의학 > 자동차·교통 > 자동차 구조·용어",
+    "original": {
+     "question": "운전 중 뒤를 보는 거울로, 1911년 인디애나폴리스 500에서 레이 하룬이 동승 정비공 대신 달아 논란 끝에 허용받은 거울은 무엇일까요?",
+     "answer": "백미러",
+     "also": [
+      "리어뷰 미러",
+      "후사경",
+      "룸미러",
+      "리어 미러",
+      "실내 후사경"
+     ],
+     "hint": "하룬이 이 장치를 달았던 마몬 와스프는 바퀴가 차체 밖으로 드러난 최초의 1인승 경주차였습니다.",
+     "explain": "이 거울을 단 하룬은 그해 경주에서 우승했습니다. 우승 당시 몰던 노란색 32번 경주차는 인디애나폴리스 모터 스피드웨이 박물관에 전시돼 있습니다."
+    },
+    "answerScope": {
+     "kind": "자동차 부품 이름",
+     "mustDistinguish": [
+      "사이드미러 — 차 바깥 양옆에 달림"
+     ],
+     "finalAnswers": [
+      "백미러",
+      "리어뷰 미러",
+      "후사경",
+      "룸미러",
+      "리어 미러",
+      "실내 후사경",
+      "뒷거울"
+     ]
+    },
+    "purpose": "이 답을 알면 운전할 때 뒤를 확인하는 장치와 밤 눈부심 줄이기를 이해할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "1911년 인디애나폴리스 500 · 레이 하룬이 동승 정비공 대신 달아 논란 끝에 허용 · 운전 중 뒤를 보는 거울"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "하룬이 이 장치를 달았던 마몬 와스프는 바퀴가 차체 밖으로 드러난 최초의 1인승 경주차였습니다.",
+      "why": "경주차의 바퀴 모양은 거울 이름으로 이어지지 않는다",
+      "direction": "F1의 달린 자리와 F2의 밤에 젖히는 장면으로 운전석에서 떠올리게 하기",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "이 거울을 단 하룬은 그해 경주에서 우승했습니다. 우승 당시 몰던 노란색 32번 경주차는 인디애나폴리스 모터 스피드웨이 박물관에 전시돼 있습니다.",
+      "why": "거울에 관한 내용이 없다",
+      "direction": "경주 뒷이야기 대신 거울 이야기로: F3의 낮·밤 거울이 퍼진 흐름 또는 F4의 옆거울과의 차이. 원문의 우승 한 문장은 남겨도 됨",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "승용차에서는 보통 앞유리 위쪽에, 각도를 돌려 맞출 수 있는 받침으로 달린다",
+      "scope": {
+       "who": "승용차의 이 거울",
+       "limit": "보통의 승용차"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "밤에는 거울을 기울여 뒤차 전조등의 눈부심을 줄일 수 있다",
+      "scope": {
+       "who": "프리즘식 낮·밤 겸용 거울",
+       "limit": "그 방식의 거울. 수동식은 작은 손잡이로 바꿈"
+      },
+      "certainty": "fact",
+      "causal": "기울이면 뒤쪽 불빛의 밝기와 눈부심이 줄어든다",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "손으로 젖히는 낮·밤 겸용 거울은 1930년대에 나오기 시작해 1970년대 초에는 대부분의 승용차와 트럭에 기본으로 달렸다",
+      "scope": {
+       "who": "수동 낮·밤 겸용 거울",
+       "limit": "1930년대 등장 ~ 1970년대 초 대부분 기본 장비"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "이 거울은 옆에 달린 거울과 함께 뒤를 살피는데, 트럭과 오토바이는 옆거울만으로 뒤를 본다",
+      "scope": {
+       "who": "자동차 · 트럭 · 오토바이",
+       "limit": "일반적인 구성"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Rearview_mirror&action=raw",
+      "quote": "usually affixed to the top of the [[windshield]] on a double-[[swivel]] mount"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Rearview_mirror&action=raw",
+      "quote": "can be [[wikt: tilted|tilted]] to reduce the brightness and [[glare (vision)|glare]] of lights"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Rearview_mirror&action=raw",
+      "quote": "\"Manual tilt\" day/night mirrors first began appearing in the 1930s and became standard equipment on most passenger cars and trucks by the early 1970s."
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Rearview_mirror&action=raw",
+      "quote": "which serve as the only rear-vision mirrors on [[trucks]], [[motorcycle]]s"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "백미러",
+      "룸미러",
+      "후사경",
+      "뒷거울",
+      "리어 미러",
+      "리어뷰"
+     ],
+     "paraphrase": [
+      "뒤거울",
+      "후면경",
+      "후방경"
+     ],
+     "claims": [
+      "하룬이 세계 최초로 자동차에 거울을 달았다는 단정",
+      "마몬 와스프가 최초의 1인승 경주차라는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5607,
+    "status": "written",
+    "hint": "승용차에서는 보통 앞유리 위쪽에 달려 있습니다. 밤에 뒤차 전조등이 눈부시면 작은 손잡이로 거울을 기울일 수 있는 모델도 있습니다.",
+    "explain": "손으로 기울여 낮과 밤에 맞춰 쓰는 백미러는 1930년대에 등장했습니다. 1970년대 초에는 대부분의 승용차와 트럭에 기본으로 달렸습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "승용차에서는 보통 앞유리 위쪽에 달려 있습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "밤에 뒤차 전조등이 눈부시면 작은 손잡이로 거울을 기울일 수 있는 모델도 있습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "손으로 기울여 낮과 밤에 맞춰 쓰는 백미러는 1930년대에 등장했습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "1970년대 초에는 대부분의 승용차와 트럭에 기본으로 달렸습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 2412,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2412,
+    "hash": "73ed58b14d70c467",
+    "grade": 3,
+    "path": "기술·의학 > 재료·건설 기술 > 토목 구조물",
+    "original": {
+     "question": "앞의 커다란 원판 톱니를 돌려 흙과 바위를 깎으며 수평으로 터널을 파는 기계는 무엇일까요?",
+     "answer": "터널 굴착기",
+     "also": [
+      "TBM",
+      "터널 보링 머신",
+      "터널 전단면 굴착기"
+     ],
+     "hint": "큰 것은 일반 건물 4층 정도의 높이에 이릅니다.",
+     "explain": "발파보다 진동과 소음이 적어 도심에서도 쓰지만, 장비와 유지보수 비용이 비싸고 지층 변화에 대응하기 어렵습니다."
+    },
+    "answerScope": {
+     "kind": "토목 기계",
+     "mustDistinguish": [
+      "굴삭기 — 팔과 버킷으로 땅을 퍼냄",
+      "로드헤더 — 팔 끝의 커터로 부분씩 깎음"
+     ],
+     "finalAnswers": [
+      "터널 굴착기",
+      "TBM",
+      "터널 보링 머신",
+      "터널 전단면 굴착기",
+      "터널 굴진기"
+     ]
+    },
+    "purpose": "이 답을 알면 지하철 · 해저 터널이 어떻게 뚫리는지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "앞의 커다란 원판 톱니를 돌려 흙과 바위를 깎으며 수평으로 판다"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "발파보다 진동 · 소음이 적어 도심에서 쓰지만 비싸고 지층 변화에 약함"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "큰 것은 일반 건물 4층 정도의 높이에 이릅니다.",
+      "why": "크기만으로는 다른 큰 건설 기계와 갈리지 않는다",
+      "direction": "F1의 두더지 별명을 살리고 F3의 영국·프랑스 바다 밑 공사 장면을 덧붙이기",
+      "uses": [
+       "F1",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "영어로는 '두더지(mole)'라는 별명으로도 불린다",
+      "scope": {
+       "who": "이 기계",
+       "limit": "영어권 별명"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "지나간 자리에는 여러 조각을 맞춰 고리 모양 벽을 만들어 세운다",
+      "scope": {
+       "who": "벽 조각(세그먼트)을 쓰는 방식의 기계",
+       "limit": "이 방식의 기계. 모든 기계는 아님"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "영국과 프랑스를 잇는 해저 터널(채널 터널)을 팔 때도 쓰였다",
+      "scope": {
+       "who": "채널 터널 공사",
+       "limit": "그 공사에 쓰인 여러 대"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tunnel_boring_machine&action=raw",
+      "quote": "also known as a \"'''mole'''\""
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tunnel_boring_machine&action=raw",
+      "quote": "Each ring is made of several separate segments."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tunnel_boring_machine&action=raw",
+      "quote": "One of the boring machines used for the [[Channel Tunnel]] between France and the United Kingdom"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "굴착",
+      "굴진",
+      "보링",
+      "TBM"
+     ],
+     "paraphrase": [
+      "땅굴 파는 기계",
+      "터널 뚫는 기계",
+      "터널 파는 기계"
+     ],
+     "claims": [
+      "두더지가 우리말 정식 별칭이라는 말",
+      "모든 기계가 벽 조각을 세운다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2412,
+    "status": "written",
+    "hint": "영국과 프랑스 사이의 바다 밑을 뚫을 때도 이 기계를 썼습니다. 영어권에서는 ‘두더지’라는 별명으로도 부릅니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "영국과 프랑스 사이의 바다 밑을 뚫을 때도 이 기계를 썼습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "영어권에서는 ‘두더지’라는 별명으로도 부릅니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 3028,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 3028,
+    "hash": "087a212cc32679ac",
+    "grade": 2,
+    "path": "기술·의학 > 재료·건설 기술 > 플라스틱·신소재",
+    "original": {
+     "question": "음료수 병에 널리 쓰이며 재활용 식별 코드가 1인 합성수지는 무엇일까요?",
+     "answer": "페트",
+     "also": [
+      "PET"
+     ],
+     "hint": "긴 화학 이름인 폴리에틸렌 테레프탈레이트의 약자로 부릅니다.",
+     "explain": "페트는 폴리에스터 계열의 흔한 열가소성 수지입니다. 재활용해 새 병이나 옷·카펫용 섬유를 만듭니다."
+    },
+    "answerScope": {
+     "kind": "합성수지 이름",
+     "mustDistinguish": [
+      "PVC · HDPE · PP — 재활용 코드가 1이 아님"
+     ],
+     "finalAnswers": [
+      "페트",
+      "PET",
+      "폴리에틸렌 테레프탈레이트",
+      "PETE",
+      "피이티",
+      "페트 수지"
+     ]
+    },
+    "purpose": "이 답을 알면 분리수거할 때 병의 소재를 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "hint"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "음료수 병에 널리 쓰임 · 재활용 식별 코드 1"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "폴리에스터 계열 열가소성 수지 · 재활용해 새 병이나 옷 · 카펫 섬유"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "leak",
+      "text": "긴 화학 이름인 폴리에틸렌 테레프탈레이트의 약자로 부릅니다.",
+      "why": "풀어 쓴 이름이 그대로 답이다",
+      "direction": "긴 화학 이름을 빼고 F1·F2의 은박 풍선·우주 담요 장면으로 바꾸기. 둘째 문장이 필요하면 F3의 유리병과의 견줌",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 소재를 얇은 필름으로 만들어 알루미늄을 입히면 은박 풍선이나 우주 담요 같은 곳에 쓰인다",
+      "scope": {
+       "who": "이 수지의 필름(BoPET)",
+       "limit": "필름 형태에 알루미늄을 입힌 것"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "은빛 마일라 풍선은 이 소재의 필름으로 만든다",
+      "scope": {
+       "who": "마일라(필름 상표) 풍선",
+       "limit": "헬륨을 넣는 은박 풍선"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "플라스틱 병은 유리병보다 가볍고 훨씬 덜 깨진다",
+      "scope": {
+       "who": "플라스틱 병 전반(이 수지의 병 포함)",
+       "limit": "플라스틱 병 일반의 성질"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Polyethylene_terephthalate&action=raw",
+      "quote": "flexible food [[packaging and labeling|packaging]] and [[thermal insulation]] (such as [[space blanket]]s)."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Polyethylene_terephthalate&action=raw",
+      "quote": "Aluminized Mylar balloons filled with [[helium]]"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%94%8C%EB%9D%BC%EC%8A%A4%ED%8B%B1_%EB%B3%91&action=raw",
+      "quote": "유통 과정 모두에서 유리병보다 파손에 훨씬 더 강하다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "페트",
+      "PET",
+      "폴리에틸렌",
+      "테레프탈",
+      "PETE",
+      "피이티"
+     ],
+     "paraphrase": [
+      "반려동물",
+      "애완동물"
+     ],
+     "claims": [
+      "마일라 풍선이 모두 이 소재라는 일반화를 넘는 말",
+      "가벼움 · 안 깨짐이 이 수지만의 성질이라는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 3028,
+    "status": "written",
+    "hint": "이 플라스틱으로 만든 병은 유리병보다 가볍고 잘 깨지지 않습니다. 이 소재로 얇은 필름을 만들어 알루미늄을 입히면 은박 풍선이나 우주 담요에도 쓰입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "이 플라스틱으로 만든 병은 유리병보다 가볍고 잘 깨지지 않습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "이 소재로 얇은 필름을 만들어 알루미늄을 입히면 은박 풍선이나 우주 담요에도 쓰입니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "hint"
+   ]
+  },
+  {
+   "id": 7162,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 7162,
+    "hash": "43444f06baf18382",
+    "grade": 3,
+    "path": "기술·의학 > 항공·우주 기술 > 항공기",
+    "original": {
+     "question": "에어버스가 보잉 747에 맞서 만든 세계 최대 여객기입니다. 객실이 동체 전체 길이에 걸쳐 2층으로 된 이 기종은 무엇일까요?",
+     "answer": "A380",
+     "also": [
+      "에어버스 A380",
+      "에어버스 380"
+     ],
+     "hint": "2005년 프랑스 툴루즈에서 첫 비행을 했고, 가장 큰 고객은 에미레이트 항공입니다.",
+     "explain": "이름의 숫자 8은 2층 동체의 단면을 닮았습니다. 판매 대상이던 동아시아 여러 나라에서 행운의 숫자로 여겼다는 점도 작명에 반영됐습니다."
+    },
+    "answerScope": {
+     "kind": "여객기 기종",
+     "mustDistinguish": [
+      "보잉 747 — 위층이 앞쪽 일부뿐"
+     ],
+     "finalAnswers": [
+      "A380",
+      "에어버스 A380",
+      "에어버스 380",
+      "에이380"
+     ]
+    },
+    "purpose": "이 답을 알면 초대형 2층 여객기와 공항의 관계를 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "에어버스가 보잉 747에 맞서 만든 세계 최대 여객기 · 객실이 전체 길이 2층"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "숫자 8이 2층 단면을 닮음 · 동아시아의 행운의 숫자"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "2005년 프랑스 툴루즈에서 첫 비행을 했고, 가장 큰 고객은 에미레이트 항공입니다.",
+      "why": "첫 비행 연도·도시·고객사는 관심 없는 사람을 데려가지 않는다",
+      "direction": "F1의 바퀴 수나 F2의 태울 수 있는 인원처럼 눈에 그려지는 크기로. 원문을 두는 것도 가능",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "바퀴가 뒤쪽 20개, 앞쪽 2개로 모두 22개다",
+      "scope": {
+       "who": "이 기종",
+       "limit": "기체 한 대의 바퀴 수"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "한 등급 좌석으로만 채우면 승객 853명까지 태울 수 있게 인증받았다",
+      "scope": {
+       "who": "이 기종",
+       "limit": "최대 인증 인원. 흔한 좌석 배치는 525명 안팎"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "공항의 크기 제한 때문에 날개 너비를 80m 안으로 맞췄다",
+      "scope": {
+       "who": "이 기종의 날개",
+       "limit": "80m 제한"
+      },
+      "certainty": "fact",
+      "causal": "공항 제한 때문에 날개 너비를 80m 로 묶었다",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%97%90%EC%96%B4%EB%B2%84%EC%8A%A4_A380&action=raw",
+      "quote": "뒤쪽의 20개와 앞쪽의 2개를 합해서 바퀴의 개수는 22개이다"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Airbus_A380&action=raw",
+      "quote": "with a maximum certified capacity for 853 passengers."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Airbus_A380&action=raw",
+      "quote": "airport restrictions of {{convert|80|m|abbr=on}} force the A380 to compensate with a longer"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "A380",
+      "380",
+      "에이380"
+     ],
+     "paraphrase": [
+      "삼백팔십"
+     ],
+     "claims": [
+      "지금도 생산 중이라는 말",
+      "흔한 좌석 배치가 853석이라는 말"
+     ]
+    },
+    "short": [
+     "hint: 한쪽 눈 흠 — 답이 기종 번호라 재료가 모두 크기 견줌이다. 원문을 두어도 좋다"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 7162,
+    "status": "written",
+    "hint": "바퀴가 앞쪽에 2개, 뒤쪽에 20개로 모두 22개나 달려 있습니다. 좌석을 한 등급으로만 채우면 최대 853명까지 태울 수 있도록 인증받았습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "바퀴가 앞쪽에 2개, 뒤쪽에 20개로 모두 22개나 달려 있습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "좌석을 한 등급으로만 채우면 최대 853명까지 태울 수 있도록 인증받았습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 8911,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 8911,
+    "hash": "a0e8eb7e514574b4",
+    "grade": 1,
+    "path": "기술·의학 > 항공·우주 기술 > 유인 우주 탐사",
+    "original": {
+     "question": "사람이 타는 우주비행 임무에서 지휘관이나 승무원으로 일하도록 훈련받은 사람은 누구일까요?",
+     "answer": "우주비행사",
+     "also": [
+      "우주인"
+     ],
+     "hint": "영어 이름의 어원에는 별과 뱃사람을 뜻하는 말이 들어 있습니다.",
+     "explain": "중국어로 우주를 뜻하는 ‘타이쿵’에서 나온 비공식 영어 표현도 있습니다. 이름을 달리 붙일 때도 있지만 영어의 ‘애스트로넛’은 기술적으로 국적에 관계없이 우주에 가는 사람을 가리킵니다."
+    },
+    "answerScope": {
+     "kind": "직업 · 역할 이름",
+     "mustDistinguish": [
+      "우주 관광객 — 돈을 내고 타는 민간인"
+     ],
+     "finalAnswers": [
+      "우주비행사",
+      "우주인",
+      "애스트로넛"
+     ]
+    },
+    "purpose": "이 답을 알면 나라마다 다른 우주인 호칭을 이해할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "사람이 타는 우주비행 임무에서 지휘관 · 승무원으로 일하도록 훈련받은 사람"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "영어 이름의 어원에 별과 뱃사람"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "중국어로 우주를 뜻하는 ‘타이쿵’에서 나온 비공식 영어 표현도 있습니다. 이름을 달리 붙일 때도 있지만 영어의 ‘애스트로넛’은 기술적으로 국적에 관계없이 우주에 가는 사람을 가리킵니다.",
+      "why": "타이쿵에서 나온 낱말이 빠졌고 주어가 없는 번역 투",
+      "direction": "F1과 F2를 나란히: 러시아식 이름과 중국식 이름을 실제 낱말까지 말하기. 누가 달리 부르는지 분명히",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "러시아(옛 소련)의 우주인은 흔히 '코스모넛(cosmonaut)'이라고 부른다",
+      "scope": {
+       "who": "러시아 · 옛 소련 소속",
+       "limit": "영어권에서 흔히 쓰는 구분"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "중국 우주인은 우주를 뜻하는 '타이쿵'에서 따온 '타이코넛(taikonaut)'이라고 비공식으로 부르기도 한다",
+      "scope": {
+       "who": "중국 우주인",
+       "limit": "비공식 영어 표현"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "significance",
+      "text": "인류 최초로 우주에 간 유리 가가린은 소련의 코스모넛이었다",
+      "scope": {
+       "who": "유리 가가린",
+       "limit": "1961년 첫 우주비행"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Astronaut&action=raw",
+      "quote": "astronauts fielded by [[Russia]] or the [[Soviet Union]] are typically known instead as '''cosmonauts'''"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Astronaut&action=raw",
+      "quote": "the informal term '''taikonaut''' (from the [[Standard Chinese|Mandarin]] \"tàikōng\""
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Astronaut&action=raw",
+      "quote": "The first cosmonaut was [[Soviet Air Force]] pilot [[Yuri Gagarin]], the first person in space."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "우주비행사",
+      "우주인",
+      "애스트로넛"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "타이코넛이 중국 정부의 공식 명칭이라는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 8911,
+    "status": "written",
+    "explain": "영어권에서는 러시아나 옛 소련의 우주비행사를 흔히 ‘코스모넛’이라고 부릅니다. 중국 우주비행사에게는 우주를 뜻하는 중국어 ‘타이쿵’에서 따온 ‘타이코넛’이라는 비공식 명칭도 씁니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "영어권에서는 러시아나 옛 소련의 우주비행사를 흔히 ‘코스모넛’이라고 부릅니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "중국 우주비행사에게는 우주를 뜻하는 중국어 ‘타이쿵’에서 따온 ‘타이코넛’이라는 비공식 명칭도 씁니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 1401,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1401,
+    "hash": "76f2672c433b6650",
+    "grade": 1,
+    "path": "기술·의학 > 항공·우주 기술 > 항공기",
+    "original": {
+     "question": "비행기가 기상이나 기체 결함·응급 환자 때문에 목적지로 가지 못하고 출발지로 돌아가는 것을 무엇이라고 할까요?",
+     "answer": "회항",
+     "also": [],
+     "hint": "대한항공 부사장이 마카다미아 제공을 문제 삼아 항공기를 되돌린 사건도 이 말로 불립니다.",
+     "explain": "'땅콩 회항' 사건에서는 항공기가 램프로 되돌아갔고, 이 일로 항공편이 46분 늦어졌습니다."
+    },
+    "answerScope": {
+     "kind": "항공 운항 용어",
+     "mustDistinguish": [
+      "결항 — 아예 안 뜸",
+      "램프 리턴 — 지상에서 탑승구 쪽으로 되돌아감"
+     ],
+     "finalAnswers": [
+      "회항"
+     ]
+    },
+    "purpose": "이 답을 알면 항공편이 되돌아온 뉴스를 이해할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "explain"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "기상 · 결함 · 환자 때문에 목적지로 못 가고 출발지로 돌아감"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "대한항공 부사장이 마카다미아 제공을 문제 삼아 항공기를 되돌린 사건"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "사실",
+      "text": "램프로 되돌아갔고, 이 일로 항공편이 46분 늦어졌습니다",
+      "why": "늦어진 시간이 틀렸다",
+      "direction": "46분을 빼고 F1의 24분가량으로. 둘째 거리는 F3의 법정 쟁점(항로변경 무죄 확정)",
+      "uses": [
+       "F1",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "이 일로 비행기 출발이 24분가량 늦어졌다고 1심 법원이 봤다",
+      "scope": {
+       "who": "2014년 대한항공 086편",
+       "limit": "1심 판결 보도 기준 약 24분"
+      },
+      "certainty": "fact",
+      "causal": "피고인의 행동으로 출발이 지연됐다(1심 판단)",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "이 사건은 '땅콩 리턴', '땅콩 유턴', '땅콩 회항' 같은 이름으로 불렸다",
+      "scope": {
+       "who": "2014년 대한항공 086편 사건",
+       "limit": "사건의 별칭. 용어 뜻풀이는 아님"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "significance",
+      "text": "재판의 큰 쟁점은 항로 변경이었고, 2017년 대법원에서 항로변경 혐의는 무죄가 확정됐다",
+      "scope": {
+       "who": "조현아 당시 부사장 재판",
+       "limit": "항로변경 혐의에 한함. 다른 혐의는 유죄(집행유예)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.khan.co.kr/article/201502121841231",
+      "quote": "피고인 때문에 24분가량 출발이 지연됐고"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8C%80%ED%95%9C%ED%95%AD%EA%B3%B5_086%ED%8E%B8_%ED%9A%8C%ED%95%AD_%EC%82%AC%EA%B1%B4&action=raw",
+      "quote": "'''땅콩 리턴''', '''땅콩 유턴''', '''땅콩 회항''', '''땅콩 갑질''' 사건 등으로 불린다."
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8C%80%ED%95%9C%ED%95%AD%EA%B3%B5_086%ED%8E%B8_%ED%9A%8C%ED%95%AD_%EC%82%AC%EA%B1%B4&action=raw",
+      "quote": "2017년 12월 21일, 조현아는 재판에서 '항로변경죄'에 대하여 무죄 확정판결을 받았다."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "회항"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "46분 지연",
+      "사건 전체가 무죄였다는 말",
+      "도착이 24분 늦었다는 말"
+     ]
+    },
+    "short": [
+     "explain: 램프 리턴이라는 용어의 뜻풀이 출처는 챙기지 않았다. 용어 정의는 새로 쓰지 말 것"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1401,
+    "status": "written",
+    "explain": "‘땅콩 회항’ 사건에서 1심 법원은 당시 부사장의 행동으로 비행기 출발이 24분가량 늦어졌다고 봤습니다. 재판의 쟁점이던 항로변경 혐의에 대해서는 2017년 대법원에서 무죄가 확정됐습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "‘땅콩 회항’ 사건에서 1심 법원은 당시 부사장의 행동으로 비행기 출발이 24분가량 늦어졌다고 봤습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      },
+      {
+       "s": "재판의 쟁점이던 항로변경 혐의에 대해서는 2017년 대법원에서 무죄가 확정됐습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ]
+  },
+  {
+   "id": 3861,
+   "newIs": {
+    "hint": "Y",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 3861,
+    "hash": "0f9cf11afeb9c85c",
+    "grade": 3,
+    "path": "문화·예술 > 공연·연극·뮤지컬 > 무용·발레",
+    "original": {
+     "question": "발레에서 한 다리로 서고 다른 다리를 몸 뒤로 뻗어 올리는 자세는 무엇일까요?",
+     "answer": "아라베스크",
+     "also": [
+      "아라베스크 자세",
+      "아라베스크 포즈"
+     ],
+     "hint": "이름은 프랑스어로 '아랍풍으로'라는 뜻입니다.",
+     "explain": "슈만은 1839년 이 자세와 같은 이름의 피아노곡을 썼습니다."
+    },
+    "answerScope": {
+     "kind": "발레 자세 이름",
+     "mustDistinguish": [
+      "아티튜드 — 뒤로 든 다리의 무릎을 굽힘",
+      "파세 — 든 발을 버티는 다리 무릎에 붙임"
+     ],
+     "finalAnswers": [
+      "아라베스크",
+      "아라베스크 자세",
+      "아라베스크 포즈",
+      "아라베스크 동작"
+     ]
+    },
+    "purpose": "이 답을 알면 발레 공연에서 대표 자세를 알아볼 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "한 다리로 서고 다른 다리를 몸 뒤로 뻗어 올리는 자세"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "leak",
+      "text": "이름은 프랑스어로 '아랍풍으로'라는 뜻입니다.",
+      "why": "뜻을 옮기면 곧 이름이 된다",
+      "direction": "이름의 뜻풀이를 버리고 F1의 '라 바야데르' 흰 군무 장면으로. 보조로 F2의 손끝까지 긴 선",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "슈만은 1839년 이 자세와 같은 이름의 피아노곡을 썼습니다.",
+      "why": "자세에 대해 새로 얻는 것이 없다",
+      "direction": "피아노곡 대신 자세 이야기: F3의 다리 높이와 팡셰, F4의 팔 위치에 따른 갈래",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "고전 발레 '라 바야데르'의 '망령의 왕국' 장면에서는 무용수들이 이 자세가 든 동작을 모두 무대에 들어설 때까지 되풀이한다",
+      "scope": {
+       "who": "발레 '라 바야데르' 2막 '망령의 왕국'",
+       "limit": "프티파 안무 장면의 도입부"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "손끝까지 선이 길게 뻗어 보이도록 추라고 가르친다",
+      "scope": {
+       "who": "안무가 발란신의 지도",
+       "limit": "한 안무가의 가르침"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "뒤로 든 다리는 45도나 90도로 올리며, 90도보다 훨씬 높이 올리고 몸통을 앞으로 기울인 것은 팡셰(penchée)라고 부른다",
+      "scope": {
+       "who": "고전 발레의 이 자세",
+       "limit": "흔한 각도 구분"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "팔을 어디에 두느냐 등에 따라 첫째, 둘째 같은 번호를 붙여 여러 갈래로 나눈다",
+      "scope": {
+       "who": "발레 교수법의 이 자세",
+       "limit": "번호 체계는 유파마다 다를 수 있음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=La_Bayad%C3%A8re&action=raw",
+      "quote": "repeated over and over until all the dancers have filed onto the stage."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Arabesque_(ballet_position)&action=raw",
+      "quote": "the dancer's line should be elongated, but the arms should not be stiff."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Arabesque_(ballet_position)&action=raw",
+      "quote": "When the angle is much greater than 90° and the body trunk leans forward to counterbalance the working leg"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Arabesque_(ballet_position)&action=raw",
+      "quote": "In the '''second''' arabesque the legs are like in the first ''arabesque'', but the right arm is extended ''en avant''"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "아라베스크",
+      "Arabesque",
+      "아랍",
+      "아라비아"
+     ],
+     "paraphrase": [
+      "아랍풍",
+      "아라비아풍",
+      "당초무늬",
+      "덩굴무늬"
+     ],
+     "claims": [
+      "4번까지가 모든 유파 공통이라는 말",
+      "군무가 경사로를 내려온다는 묘사(확인 안 함)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 3861,
+    "status": "written",
+    "hint": "《라 바야데르》의 ‘망령의 왕국’에서 무용수들은 모두 무대에 오를 때까지 이 자세를 되풀이합니다. 안무가 발란신은 손끝까지 선이 길게 뻗어 보이도록 가르쳤습니다.",
+    "explain": "고전 발레에서 아라베스크를 할 때는 흔히 다리를 45도나 90도로 들어 올립니다. 다리를 90도보다 훨씬 높이 들고 상체를 앞으로 기울이는 자세를 ‘팡셰’라고 합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "《라 바야데르》의 ‘망령의 왕국’에서 무용수들은 모두 무대에 오를 때까지 이 자세를 되풀이합니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "안무가 발란신은 손끝까지 선이 길게 뻗어 보이도록 가르쳤습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "고전 발레에서 아라베스크를 할 때는 흔히 다리를 45도나 90도로 들어 올립니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "다리를 90도보다 훨씬 높이 들고 상체를 앞으로 기울이는 자세를 ‘팡셰’라고 합니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 287,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 287,
+    "hash": "accc1b8d83506f67",
+    "grade": 2,
+    "path": "문화·예술 > 공연·연극·뮤지컬 > 무용·발레",
+    "original": {
+     "question": "발레에서 발가락 끝으로 설 수 있도록 앞부분 안에 단단한 박스를 넣은 신발은 무엇일까요?",
+     "answer": "토슈즈",
+     "also": [
+      "발레 토슈즈",
+      "포인트 슈즈",
+      "토우슈즈",
+      "토슈",
+      "푸앵트 슈즈",
+      "포앵트 슈즈"
+     ],
+     "hint": "겉은 대부분 새틴으로 싸고 두 리본을 서로 반대 방향으로 발목에 감습니다.",
+     "explain": "뉴욕시티발레단은 2013년 무용수 180명을 위해 토슈즈 8,500켤레를 주문했습니다."
+    },
+    "answerScope": {
+     "kind": "무용 신발",
+     "mustDistinguish": [
+      "발레 슈즈(연습화) — 앞에 단단한 박스가 없음"
+     ],
+     "finalAnswers": [
+      "토슈즈",
+      "발레 토슈즈",
+      "포인트 슈즈",
+      "토우슈즈",
+      "토슈",
+      "푸앵트 슈즈",
+      "포앵트 슈즈"
+     ]
+    },
+    "purpose": "이 답을 알면 발레리나가 발끝으로 서는 원리와 신발 관리를 이해할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "발끝으로 설 수 있게 앞부분에 단단한 박스를 넣은 신발"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "겉은 새틴 · 두 리본을 반대 방향으로 발목에 감음"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "뉴욕시티발레단은 2013년 무용수 180명을 위해 토슈즈 8,500켤레를 주문했습니다.",
+      "why": "주문 수량뿐이라 어떤 신발인지가 없다",
+      "direction": "F2의 재료(종이·풀·천)와 F1의 수명을 보태고, F3의 주문 수량은 뒤에 견줌으로 남겨도 됨",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "전문 무용수는 하룻밤 공연에 한 켤레를 다 써 버리기도 한다. 학생은 몇 달씩 신기도 한다",
+      "scope": {
+       "who": "전문 무용수와 학생",
+       "limit": "'그러기도 한다' 수준. 작품 난이도 · 사람마다 다름"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "앞부분의 단단한 상자는 흔히 종이와 풀, 천을 겹겹이 붙여 굳혀 만든다",
+      "scope": {
+       "who": "전통 방식 토슈즈",
+       "limit": "전통 방식. 새 제품에는 플라스틱 · 고무도 씀"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "뉴욕시티발레단은 2013년 무용수 180명을 위해 8,500켤레를 주문했다",
+      "scope": {
+       "who": "뉴욕시티발레단",
+       "limit": "2013년 한 해의 주문"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.arts.gov/stories/magazine/2016/4/making-art-happen/when-shoe-fits-dance-it",
+      "quote": "professional dancers can go through a pair in one night’s performance."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pointe_shoe&action=raw",
+      "quote": "the box is typically made from tightly packed layers of paper, paste and fabric that have been glued together"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pointe_shoe&action=raw",
+      "quote": "in 2013 [[New York City Ballet]] ordered 8,500 pairs (for 180 dancers)"
+     }
+    ],
+    "forbidden": {
+     "words": [],
+     "paraphrase": [],
+     "claims": [
+      "종이와 풀이라서 금방 닳는다는 까닭 연결",
+      "모든 공연마다 새 신발을 신는다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 287,
+    "status": "written",
+    "explain": "전통 방식으로 토슈즈를 만들 때는 종이와 천을 풀로 겹겹이 붙여 앞코를 굳힙니다. 학생은 한 켤레를 몇 달씩 신기도 하고, 전문 무용수는 하룻밤 공연에 한 켤레를 다 쓰기도 합니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "전통 방식으로 토슈즈를 만들 때는 종이와 천을 풀로 겹겹이 붙여 앞코를 굳힙니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "학생은 한 켤레를 몇 달씩 신기도 하고, 전문 무용수는 하룻밤 공연에 한 켤레를 다 쓰기도 합니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 11632,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 11632,
+    "hash": "fef9398531696bcd",
+    "grade": 3,
+    "path": "문화·예술 > 공연·연극·뮤지컬 > 뮤지컬 작품",
+    "original": {
+     "question": "영국의 작곡가 앤드루 로이드 웨버와 작사가 팀 라이스가 써서 음반으로 성공하고 1971년 브로드웨이 무대에 오른 록 오페라는 무엇일까요?",
+     "answer": "지저스 크라이스트 슈퍼스타",
+     "also": [
+      "예수 그리스도 슈퍼스타",
+      "지저스 크라이스트 수퍼스타",
+      "Jesus Christ Superstar"
+     ],
+     "hint": "처음부터 록 음반으로 만들 생각으로 쓴 작품입니다.",
+     "explain": "「지저스 크라이스트 슈퍼스타」에서는 인물의 대사를 처음부터 끝까지 노래가 대신합니다. 이 작품은 메가뮤지컬의 초기 형태를 선보였습니다."
+    },
+    "answerScope": {
+     "kind": "록 오페라 · 뮤지컬 작품",
+     "mustDistinguish": [
+      "가스펠(Godspell) — 같은 시기 성경 소재 뮤지컬",
+      "에비타 — 같은 콤비의 다른 작품"
+     ],
+     "finalAnswers": [
+      "지저스 크라이스트 슈퍼스타",
+      "예수 그리스도 슈퍼스타",
+      "지저스 크라이스트 수퍼스타",
+      "Jesus Christ Superstar"
+     ]
+    },
+    "purpose": "이 답을 알면 음반에서 시작한 록 뮤지컬의 흐름을 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "hint"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "웨버 · 라이스의 록 오페라 · 음반 성공 뒤 1971년 브로드웨이"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "대사를 처음부터 끝까지 노래가 대신함 · 메가뮤지컬의 초기 형태"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "사실",
+      "text": "처음부터 록 음반으로 만들 생각으로 쓴 작품입니다",
+      "why": "무대 후원을 못 얻어 음반을 먼저 냈다",
+      "direction": "\"처음부터 음반으로\" 주장을 버리기. F1의 유다 중심 수난 이야기를 직접 단서로, 보태려면 F2의 음반 먼저 낸 사연(까닭 그대로)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "성경 복음서의 수난 이야기를 느슨하게 바탕으로 하며, 줄거리의 많은 부분이 제자 유다를 중심으로 흐른다",
+      "scope": {
+       "who": "이 작품의 줄거리",
+       "limit": "느슨한 각색"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "무대에 올릴 후원을 처음에 얻지 못해 음반으로 먼저 냈다",
+      "scope": {
+       "who": "웨버와 라이스",
+       "limit": "제작 초기"
+      },
+      "certainty": "fact",
+      "causal": "무대 제작 후원을 얻지 못해 음반을 먼저 냈다",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "원작 음반의 주인공 역은 록 밴드 딥 퍼플의 보컬 이언 길런이 불렀다",
+      "scope": {
+       "who": "1970년 콘셉트 음반",
+       "limit": "음반 녹음 배역"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Jesus_Christ_Superstar&action=raw",
+      "quote": "with much of the plot centred on [[Judas Iscariot|Judas]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Jesus_Christ_Superstar&action=raw",
+      "quote": "Initially unable to get backing for a stage production, the composers released the score as"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Jesus_Christ_Superstar_(album)&action=raw",
+      "quote": "([[Ian Gillan]] had only recently become the singer of [[Deep Purple]])"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "지저스",
+      "크라이스트",
+      "슈퍼스타",
+      "수퍼스타",
+      "Superstar",
+      "Jesus",
+      "예수",
+      "그리스도"
+     ],
+     "paraphrase": [
+      "메시아",
+      "구세주",
+      "하나님의 아들"
+     ],
+     "claims": [
+      "처음부터 음반으로만 만들 생각이었다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 11632,
+    "status": "written",
+    "hint": "성경에 나오는 수난 이야기를 각색한 작품입니다. 줄거리의 상당 부분이 제자 유다를 중심으로 펼쳐집니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "성경에 나오는 수난 이야기를 각색한 작품입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "줄거리의 상당 부분이 제자 유다를 중심으로 펼쳐집니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "hint"
+   ]
+  },
+  {
+   "id": 1931,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1931,
+    "hash": "4b006b0444ed5cf2",
+    "grade": 2,
+    "path": "문화·예술 > 공연·연극·뮤지컬 > 뮤지컬 작품",
+    "original": {
+     "question": "아바의 기존 노래들을 엮어 만든 주크박스 뮤지컬로, 메릴 스트리프 주연 영화로도 나온 작품은 무엇일까요?",
+     "answer": "맘마미아",
+     "also": [
+      "Mamma Mia"
+     ],
+     "hint": "영국 극작가 캐서린 존슨이 대본을 썼습니다.",
+     "explain": "1999년 런던에서 초연된 뒤 아바의 음반 '아바 골드'가 영국 차트 1위에 다시 올랐습니다."
+    },
+    "answerScope": {
+     "kind": "주크박스 뮤지컬 작품",
+     "mustDistinguish": [
+      "위 윌 록 유 — 퀸의 노래 뮤지컬"
+     ],
+     "finalAnswers": [
+      "맘마미아",
+      "Mamma Mia"
+     ]
+    },
+    "purpose": "이 답을 알면 아바 노래로 만든 뮤지컬의 줄거리를 떠올릴 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "아바의 기존 노래를 엮은 주크박스 뮤지컬 · 메릴 스트리프 주연 영화"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1999년 런던 초연 뒤 아바 골드가 영국 차트 1위에 다시 오름"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "영국 극작가 캐서린 존슨이 대본을 썼습니다.",
+      "why": "대본 작가 이름은 이어지지 않는다",
+      "direction": "F1의 그리스 섬 결혼식과 F2의 아빠 후보 셋 장면으로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "그리스의 (지어낸) 섬에서 결혼을 앞둔 스무 살 소피의 이야기다",
+      "scope": {
+       "who": "작품의 주인공",
+       "limit": "가상의 섬 칼로카이리"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "소피는 엄마의 일기를 보고 아빠일지 모르는 세 남자에게 엄마 몰래 청첩장을 보낸다",
+      "scope": {
+       "who": "소피",
+       "limit": "작품 줄거리"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Mamma_Mia!_(musical)&action=raw",
+      "quote": "On the fictional Greek island of Kalokairi, 20-year-old Sophie is preparing to marry her fiancé, Sky."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Mamma_Mia!_(musical)&action=raw",
+      "quote": "She sends each an invitation to her wedding without telling Donna."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "맘마미아",
+      "맘마 미아",
+      "Mamma Mia",
+      "맘마"
+     ],
+     "paraphrase": [
+      "엄마야",
+      "어머나"
+     ],
+     "claims": [
+      "실제 그리스 섬 이름이 무대라는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1931,
+    "status": "written",
+    "hint": "그리스의 한 섬에서 결혼을 앞둔 스무 살 소피의 이야기입니다. 엄마의 일기를 읽은 소피는 자기 아빠일지도 모르는 세 남자에게 엄마 몰래 청첩장을 보냅니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "그리스의 한 섬에서 결혼을 앞둔 스무 살 소피의 이야기입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "엄마의 일기를 읽은 소피는 자기 아빠일지도 모르는 세 남자에게 엄마 몰래 청첩장을 보냅니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 1930,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1930,
+    "hash": "2749d403ab3cc3e4",
+    "grade": 2,
+    "path": "문화·예술 > 공연·연극·뮤지컬 > 뮤지컬 작품",
+    "original": {
+     "question": "엘리엇의 고양이 시를 바탕으로 만들었고, 노래 '메모리'로도 유명한 뮤지컬은 무엇일까요?",
+     "answer": "캣츠",
+     "also": [
+      "cats"
+     ],
+     "hint": "앤드루 로이드 웨버가 곡을 붙여 1981년 런던에서 초연했습니다.",
+     "explain": "전통적인 줄거리보다 음악과 춤이 중심을 이루는 독특한 구성이 특징입니다."
+    },
+    "answerScope": {
+     "kind": "뮤지컬 작품",
+     "mustDistinguish": [
+      "라이온 킹 — 사자가 주인공"
+     ],
+     "finalAnswers": [
+      "캣츠",
+      "cats"
+     ]
+    },
+    "purpose": "이 답을 알면 시에서 나온 뮤지컬의 무대와 구성을 떠올릴 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "엘리엇의 고양이 시 바탕 · 노래 메모리"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "줄거리보다 음악과 춤이 중심"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "앤드루 로이드 웨버가 곡을 붙여 1981년 런던에서 초연했습니다.",
+      "why": "작곡가와 연도는 다른 작품에도 맞는다",
+      "direction": "F1의 고물 더미 무대와 F2의 한밤 무도회로 장면 만들기",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "무대는 쓰레기가 쌓인 고물 더미이고, 끝에는 폐타이어가 떠올라 한 배역을 하늘 쪽으로 실어 올린다",
+      "scope": {
+       "who": "이 작품의 무대",
+       "limit": "원래 연출 기준. 올라가는 방식은 공연마다 다를 수 있음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "한 무리가 해마다 열리는 무도회의 밤에 모여, 새 삶을 얻을 하나를 고른다",
+      "scope": {
+       "who": "작품 속 젤리클 무리",
+       "limit": "작품 줄거리"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "배우들이 객석의 사람들을 알아차리고 말을 거는 식으로 관객과의 벽을 허문다",
+      "scope": {
+       "who": "이 작품의 연출",
+       "limit": "공연 내내"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Cats_(musical)&action=raw",
+      "quote": "A tyre rises from the piles of junk, carrying Grizabella"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Cats_(musical)&action=raw",
+      "quote": "come together at the annual Jellicle Ball to decide which one of them will ascend to the Heaviside Layer"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Cats_(musical)&action=raw",
+      "quote": "who break the [[fourth wall]] throughout the show"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "캣츠",
+      "cats"
+     ],
+     "paraphrase": [
+      "고양이들"
+     ],
+     "claims": [
+      "모든 공연에서 폐타이어를 쓴다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1930,
+    "status": "written",
+    "hint": "해마다 무도회가 열리는 밤이면 새 삶을 얻을 한 마리를 뽑습니다. 원래 연출에서는 막판에 폐타이어가 고물 더미에서 떠올라 한 마리를 하늘로 실어 올립니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "해마다 무도회가 열리는 밤이면 새 삶을 얻을 한 마리를 뽑습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "원래 연출에서는 막판에 폐타이어가 고물 더미에서 떠올라 한 마리를 하늘로 실어 올립니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 5658,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5658,
+    "hash": "3271dbe6f5bc962c",
+    "grade": 2,
+    "path": "기술·의학 > 항공·우주 기술 > 항공기",
+    "original": {
+     "question": "통로 두 줄의 넓은 몸통을 처음 도입한 '점보제트'로, 조종석 위층이 혹처럼 튀어나온 여객기는 무엇일까요?",
+     "answer": "보잉 747",
+     "also": [
+      "747",
+      "B747",
+      "Boeing 747"
+     ],
+     "hint": "조 서터가 설계 연구를 이끌었고, 1968년 에버렛 공장에서 첫 기체가 나왔습니다.",
+     "explain": "초음속 여객기가 뒤를 이을 것으로 보고 화물기로 바꿀 수 있게 설계했습니다. 앞코 화물 문을 낼 공간을 확보하려 조종석을 위로 올린 것이 혹 모양의 까닭입니다."
+    },
+    "answerScope": {
+     "kind": "여객기 기종",
+     "mustDistinguish": [
+      "A380 — 위층이 동체 전체"
+     ],
+     "finalAnswers": [
+      "보잉 747",
+      "747",
+      "B747",
+      "Boeing 747"
+     ]
+    },
+    "purpose": "이 답을 알면 점보제트의 쓰임을 뉴스에서 알아볼 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "통로 두 줄 넓은 몸통을 처음 도입한 점보제트 · 조종석 위층이 혹처럼 튀어나옴"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "화물기 전환을 염두 · 화물 문 때문에 조종석을 올려 혹 모양"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "조 서터가 설계 연구를 이끌었고, 1968년 에버렛 공장에서 첫 기체가 나왔습니다.",
+      "why": "설계 책임자와 공장 이름은 이어지지 않는다",
+      "direction": "F2의 미국 대통령 전용기와 F1의 우주왕복선을 업은 모습으로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "미국 항공우주국(NASA)은 이 기종을 고쳐 우주왕복선을 등에 업어 날랐다",
+      "scope": {
+       "who": "NASA 의 셔틀 수송기 2대",
+       "limit": "크게 개조한 2대"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "미국 대통령 전용기 '에어포스 원'으로 불리는 비행기가 이 기종을 고친 것이다",
+      "scope": {
+       "who": "미 공군 VC-25",
+       "limit": "VC-25 2대. 에어포스 원은 대통령이 탄 공군기의 호출 부호"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Shuttle_Carrier_Aircraft&action=raw",
+      "quote": "two extensively modified [[Boeing 747]] airliners that [[NASA]] used to transport [[Space Shuttle orbiter]]s."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Boeing_VC-25&action=raw",
+      "quote": "is a military version of the [[Boeing 747]] airliner, modified for presidential transport"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "747",
+      "보잉",
+      "Boeing"
+     ],
+     "paraphrase": [
+      "칠사칠"
+     ],
+     "claims": [
+      "에어포스 원이 비행기 기종 이름이라는 말",
+      "대통령 전용기가 앞으로도 같은 형이라는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5658,
+    "status": "written",
+    "hint": "‘에어포스 원’으로 알려진 미국 대통령 전용기는 이 기종을 개조한 비행기입니다. 미국 항공우주국에서는 이 기종을 고쳐 우주왕복선을 등에 실어 날랐습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "‘에어포스 원’으로 알려진 미국 대통령 전용기는 이 기종을 개조한 비행기입니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "미국 항공우주국에서는 이 기종을 고쳐 우주왕복선을 등에 실어 날랐습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 9509,
+   "newIs": {
+    "hint": "X",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9509,
+    "hash": "d161cd92a14bb7d3",
+    "grade": 3,
+    "path": "기술·의학 > 항공·우주 기술 > 항공기",
+    "original": {
+     "question": "비행기가 소리의 속도에 가까워지면 공기 저항이 갑자기 커져 비행이 어려워지는 현상을 무엇이라고 할까요?",
+     "answer": "음속 장벽",
+     "also": [
+      "소리의 벽",
+      "음속의 벽"
+     ],
+     "hint": "1947년에 이 한계를 넘어선 시험 비행기의 별명은 ‘글래머러스 글레니스’였습니다.",
+     "explain": "소리의 속도에 가까워지면 항공기에 불리한 효과가 여러 가지로 나타납니다. 척 예거는 이를 염두에 두고 설계한 비행기로 그 속도를 지나 안전하게 비행할 수 있다는 것을 보여 줬습니다."
+    },
+    "answerScope": {
+     "kind": "항공 · 공기역학 현상의 이름",
+     "mustDistinguish": [
+      "소닉 붐 — 넘어서 날 때 땅에 들리는 큰 소리",
+      "열 장벽 — 고속에서 마찰열이 문제"
+     ],
+     "finalAnswers": [
+      "음속 장벽",
+      "소리의 벽",
+      "음속의 벽",
+      "음벽"
+     ]
+    },
+    "purpose": "이 답을 알면 초음속 비행의 어려움을 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "소리의 속도에 가까워지면 공기 저항이 갑자기 커져 비행이 어려워짐"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "1947년에 이 한계를 넘어선 시험 비행기의 별명은 ‘글래머러스 글레니스’였습니다.",
+      "why": "시험기 별명은 이어지지 않는다",
+      "direction": "F1의 채찍 '딱' 소리를 직접 단서로, 보조로 F2의 천둥 같은 소리",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "척 예거는 이를 염두에 두고 설계한 비행기로",
+      "why": "번역 투이고 예거가 설계한 것처럼 읽힌다",
+      "direction": "예거는 비행한 사람, 비행기는 따로 설계된 것으로 주어를 가르기(F3). 거리가 더 필요하면 F4의 총알 모양이나 F5의 공중 투하",
+      "uses": [
+       "F3",
+       "F4",
+       "F5"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "채찍을 휘두를 때 나는 '딱' 소리는 채찍 끝이 소리보다 빨라지면서 생기는 작은 충격음이다",
+      "scope": {
+       "who": "채찍 끝",
+       "limit": "소 모는 긴 채찍 같은 것"
+      },
+      "certainty": "fact",
+      "causal": "끝이 소리보다 빨라져 딱 소리가 난다",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "비행기가 이것을 넘어 날면 천둥이나 폭발 같은 큰 소리가 땅에서 들린다",
+      "scope": {
+       "who": "초음속 비행기",
+       "limit": "충격파가 지나가는 곳"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "1947년 미국 시험 비행사 척 예거가, 이를 위해 만든 비행기로 그 속도에서도 안전하게 날 수 있음을 보여 줬다",
+      "scope": {
+       "who": "척 예거와 벨 X-1",
+       "limit": "1947년의 유인 수평 비행"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "그 X-1 의 동체는 초음속에서도 안정적이라고 알려진 기관총 총알 모양을 본떴다",
+      "scope": {
+       "who": "벨 X-1 동체",
+       "limit": ".50 구경 총알을 닮은 형태"
+      },
+      "certainty": "fact",
+      "causal": "그 총알 모양이 초음속에서 안정적이라고 알려져 있었다",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "explain",
+      "text": "X-1 은 B-29 폭격기의 폭탄칸에서 떨어져 나와 날았다",
+      "scope": {
+       "who": "벨 X-1",
+       "limit": "공중 발사 방식"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S5"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sound_barrier&action=raw",
+      "quote": "the tip of the whip exceeds this speed and causes a sharp crack"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sonic_boom&action=raw",
+      "quote": "sounding similar to an [[explosion]] or a [[thunder]]clap to the human ear."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sound_barrier&action=raw",
+      "quote": "demonstrated that safe flight at the speed of sound was achievable in purpose-designed aircraft"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Bell_X-1&action=raw",
+      "quote": "its shape closely resembling a [[.50 BMG|Browning .50-caliber]] (12.7&nbsp;mm) [[machine gun]] bullet, known to be stable in supersonic flight."
+     },
+     {
+      "id": "S5",
+      "url": "https://en.wikipedia.org/w/index.php?title=Bell_X-1&action=raw",
+      "quote": "from the bomb bay of a B-29"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "음속",
+      "음벽",
+      "장벽"
+     ],
+     "paraphrase": [
+      "소리의 벽",
+      "소리 벽",
+      "소리의 담",
+      "보이지 않는 벽"
+     ],
+     "claims": [
+      "예거가 X-1 을 설계했다는 말",
+      "비행기가 실제 벽에 부딪힌다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9509,
+    "status": "written",
+    "hint": "긴 채찍을 휘두르면 끝이 소리보다 빨라지면서 ‘딱’ 소리가 납니다. 비행기가 이 한계를 넘어 날면 땅에서는 천둥 같은 소리가 들리기도 합니다.",
+    "explain": "1947년 미국 시험 비행사 척 예거는 벨 X-1을 몰고 음속에서도 안전하게 날 수 있음을 보여 줬습니다. 이 비행기의 몸통은 초음속에서도 안정적이라고 알려진 기관총 총알 모양을 본떴습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "긴 채찍을 휘두르면 끝이 소리보다 빨라지면서 ‘딱’ 소리가 납니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "비행기가 이 한계를 넘어 날면 땅에서는 천둥 같은 소리가 들리기도 합니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "1947년 미국 시험 비행사 척 예거는 벨 X-1을 몰고 음속에서도 안전하게 날 수 있음을 보여 줬습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "이 비행기의 몸통은 초음속에서도 안정적이라고 알려진 기관총 총알 모양을 본떴습니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 7558,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 7558,
+    "hash": "0342e5c2c000fb73",
+    "grade": 3,
+    "path": "문화·예술 > 만화·웹툰 > 한국 만화·웹툰",
+    "original": {
+     "question": "🍞💈✂️🥐 — 이모지가 나타내는 한국 만화·애니메이션은?",
+     "answer": "브레드이발소",
+     "also": [
+      "빵 이발소"
+     ],
+     "hint": "2016년 빵 캐릭터들이 일하는 가게 애니",
+     "explain": "이모지: 빵 · 이발소 간판 · 가위 · 크루아상"
+    },
+    "answerScope": {
+     "kind": "한국 애니메이션 작품",
+     "mustDistinguish": [
+      "라바 · 뽀로로 — 다른 국산 애니"
+     ],
+     "finalAnswers": [
+      "브레드이발소",
+      "빵 이발소"
+     ]
+    },
+    "purpose": "이 답을 알면 디저트 캐릭터 국산 애니를 알아볼 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "hint"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "빵 · 이발소 간판 · 가위 · 크루아상 이모지"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "이모지 네 개의 뜻풀이"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "wrong",
+      "text": "2016년 빵 캐릭터들이 일하는 가게 애니",
+      "why": "2019년 1월 3일 첫 방영",
+      "direction": "F3의 조수 둘(우유 윌크·초코)과 F2의 디저트 손님 꾸미기로. 해를 말하면 F1의 2019년",
+      "uses": [
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "2019년 1월 3일 첫 방송을 시작했다",
+      "scope": {
+       "who": "이 애니 시즌 1",
+       "limit": "TV 방영 시작일"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "손님으로 오는 디저트들을 꾸며 주는 이야기다",
+      "scope": {
+       "who": "작품의 손님 캐릭터",
+       "limit": "작품 설정"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "주인공을 돕는 조수는 우유 캐릭터 윌크와 컵케이크 캐릭터 초코다",
+      "scope": {
+       "who": "조수 윌크 · 초코",
+       "limit": "작품 등장인물"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B8%8C%EB%A0%88%EB%93%9C_%EC%9D%B4%EB%B0%9C%EC%86%8C&action=raw",
+      "quote": "시즌 1: [[2019년]] [[1월 3일]] ~ [[4월 4일]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B8%8C%EB%A0%88%EB%93%9C_%EC%9D%B4%EB%B0%9C%EC%86%8C&action=raw",
+      "quote": "손님들인 [[디저트]]들을 꾸며주기도 한다"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B8%8C%EB%A0%88%EB%93%9C_%EC%9D%B4%EB%B0%9C%EC%86%8C&action=raw",
+      "quote": "[[초코]] 컵케이크"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "브레드",
+      "이발",
+      "빵 이발"
+     ],
+     "paraphrase": [
+      "머리 깎",
+      "머리를 깎",
+      "미용실",
+      "헤어숍"
+     ],
+     "claims": [
+      "2016년 방영",
+      "2016년에 시작한 애니"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 7558,
+    "status": "written",
+    "hint": "주인공은 손님으로 찾아온 디저트들을 꾸며 줍니다. 조수는 우유 윌크와 컵케이크 초코입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "주인공은 손님으로 찾아온 디저트들을 꾸며 줍니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "조수는 우유 윌크와 컵케이크 초코입니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "hint"
+   ]
+  },
+  {
+   "id": 3882,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 3882,
+    "hash": "79ca999eb9d8ff6e",
+    "grade": 1,
+    "path": "문화·예술 > 공연·연극·뮤지컬 > 뮤지컬 작품",
+    "original": {
+     "question": "삼촌에게 아버지를 잃은 왕자가 돌아와 왕좌를 되찾는 줄거리로, 《햄릿》에서도 영감을 얻은 디즈니 애니메이션은 무엇일까요?",
+     "answer": "라이온 킹",
+     "also": [
+      "Lion King",
+      "더 라이온 킹"
+     ],
+     "hint": "티몬과 품바가 하쿠나 마타타를 노래하며 걱정 없는 삶을 보여 줍니다.",
+     "explain": "《라이온 킹》은 줄리 테이머가 연출한 무대 뮤지컬로도 만들어졌습니다. 테이머는 이 작품으로 토니상 뮤지컬 연출상을 받은 첫 여성이 됐습니다."
+    },
+    "answerScope": {
+     "kind": "디즈니 장편 애니메이션",
+     "mustDistinguish": [
+      "정글북 — 아프리카가 아닌 인도 정글",
+      "2019년 실사풍 리메이크 — 같은 제목"
+     ],
+     "finalAnswers": [
+      "라이온 킹",
+      "Lion King",
+      "더 라이온 킹",
+      "라이언 킹"
+     ]
+    },
+    "purpose": "이 답을 알면 디즈니 대표작의 음악과 흥행을 이야기할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "삼촌에게 아버지를 잃은 왕자가 왕좌를 되찾음 · 햄릿에서 영감"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "티몬과 품바의 하쿠나 마타타"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "《라이온 킹》은 줄리 테이머가 연출한 무대 뮤지컬로도 만들어졌습니다. 테이머는 이 작품으로 토니상 뮤지컬 연출상을 받은 첫 여성이 됐습니다.",
+      "why": "무대판 연출가 이야기뿐이다",
+      "direction": "무대판 대신 애니메이션의 성과: F1·F2의 아카데미 두 상, 또는 F3의 흥행 기록. 원문 뮤지컬 한 문장은 남겨도 됨",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "아카데미 음악상(한스 치머의 연주곡)과 주제가상을 받았다",
+      "scope": {
+       "who": "1994년 애니메이션판",
+       "limit": "제67회 아카데미"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "주제가상을 받은 노래는 엘튼 존이 곡을, 팀 라이스가 가사를 쓴 'Can You Feel the Love Tonight'이다",
+      "scope": {
+       "who": "노래 'Can You Feel the Love Tonight'",
+       "limit": "1994년작의 삽입곡"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "significance",
+      "text": "손으로 그린 방식의 애니메이션 가운데 가장 많은 흥행 수익을 올린 작품이다",
+      "scope": {
+       "who": "전통 셀 애니메이션 부문",
+       "limit": "문서 작성 시점 기준"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%9D%BC%EC%9D%B4%EC%98%A8_%ED%82%B9&action=raw",
+      "quote": "《라이온 킹》은 [[아카데미상]]에서 음악상과 주제가상"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%9D%BC%EC%9D%B4%EC%98%A8_%ED%82%B9&action=raw",
+      "quote": "Can You Feel the Love Tonight로, 아카데미 주제가상"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=The_Lion_King&action=raw",
+      "quote": "The film remains the [[List of highest-grossing animated films#Traditional animation|highest-grossing traditionally animated film of all time]]."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "라이온",
+      "라이언",
+      "Lion King"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "애니메이션 전체 흥행 1위라는 말",
+      "2019년판의 성과를 섞는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 3882,
+    "status": "written",
+    "explain": "1994년 애니메이션 《라이온 킹》은 아카데미 음악상과 주제가상을 받았습니다. 주제가상을 받은 〈Can You Feel the Love Tonight〉은 엘튼 존이 곡을 쓰고 팀 라이스가 가사를 썼습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "1994년 애니메이션 《라이온 킹》은 아카데미 음악상과 주제가상을 받았습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "주제가상을 받은 〈Can You Feel the Love Tonight〉은 엘튼 존이 곡을 쓰고 팀 라이스가 가사를 썼습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 714,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 714,
+    "hash": "35411564dac0abb4",
+    "grade": 1,
+    "path": "기술·의학 > 항공·우주 기술 > 유인 우주 탐사",
+    "original": {
+     "question": "우주비행사가 우주선 밖으로 나와 수리 같은 작업을 하는 활동을 흔히 무엇이라고 할까요?",
+     "answer": "우주 유영",
+     "also": [
+      "선외활동",
+      "EVA"
+     ],
+     "hint": "1965년 3월 18일 알렉세이 레오노프가 처음 해냈습니다.",
+     "explain": "첫 우주 유영은 12분 9초 동안 이어졌습니다. 선외 활동은 우주선과 줄로 연결한 채 할 수도, 줄 없이 할 수도 있습니다."
+    },
+    "answerScope": {
+     "kind": "우주 활동 용어",
+     "mustDistinguish": [
+      "달 걷기 — 달 표면 활동만",
+      "우주 비행 — 임무 전체"
+     ],
+     "finalAnswers": [
+      "우주 유영",
+      "선외활동",
+      "EVA",
+      "우주 산책"
+     ]
+    },
+    "purpose": "이 답을 알면 우주정거장 수리 뉴스를 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "우주선 밖으로 나와 수리 같은 작업을 하는 활동"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "첫 기록 12분 9초 · 줄로 연결하거나 줄 없이"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "1965년 3월 18일 알렉세이 레오노프가 처음 해냈습니다.",
+      "why": "날짜와 이름은 이어지지 않는다",
+      "direction": "F1·F2의 부푼 우주복 사건 장면으로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "처음 해낸 레오노프는 진공에서 우주복이 부풀어 에어록으로 다시 들어가지 못할 뻔했다",
+      "scope": {
+       "who": "1965년 알렉세이 레오노프",
+       "limit": "첫 번째 활동"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "그는 밸브를 열어 우주복 안의 압력을 빼고서야 겨우 돌아왔다",
+      "scope": {
+       "who": "1965년 알렉세이 레오노프",
+       "limit": "첫 번째 활동"
+      },
+      "certainty": "fact",
+      "causal": "압력을 빼서 겨우 들어갈 수 있었다",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Alexei_Leonov&action=raw",
+      "quote": "Leonov's spacesuit had inflated in the vacuum of space to the point where he could not re-enter the airlock."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Alexei_Leonov&action=raw",
+      "quote": "He opened a valve to allow some of the suit's pressure to bleed off and was barely able to get back inside the capsule."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "유영",
+      "산책",
+      "선외",
+      "EVA"
+     ],
+     "paraphrase": [
+      "헤엄",
+      "바깥 나들이",
+      "바깥 활동"
+     ],
+     "claims": [
+      "레오노프가 수리 작업을 했다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 714,
+    "status": "written",
+    "hint": "처음 이 일을 해낸 레오노프는 진공에서 우주복이 부풀어 우주선 안으로 돌아오지 못할 뻔했습니다. 밸브를 열어 우주복 안의 압력을 낮추고서야 겨우 들어왔습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "처음 이 일을 해낸 레오노프는 진공에서 우주복이 부풀어 우주선 안으로 돌아오지 못할 뻔했습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "밸브를 열어 우주복 안의 압력을 낮추고서야 겨우 들어왔습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 704,
+   "newIs": {
+    "hint": "Y",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 704,
+    "hash": "d84c75f6d29f5135",
+    "grade": 2,
+    "path": "기술·의학 > 항공·우주 기술 > 유인 우주 탐사",
+    "original": {
+     "question": "1961년 보스토크 1호를 타고 지구를 한 바퀴 돌아, 인류 최초로 우주에 나간 사람은 누구일까요?",
+     "answer": "가가린",
+     "also": [
+      "유리 가가린",
+      "유리 알렉세예비치 가가린"
+     ],
+     "hint": "그가 비행한 4월 12일은 유엔이 정한 국제 유인 우주 비행의 날입니다.",
+     "explain": "가가린의 비행은 108분 동안 이어졌습니다. 출발할 때 코롤료프에게 ‘포예할리!’라는 격식 없는 말로 작별했습니다."
+    },
+    "answerScope": {
+     "kind": "사람 이름(우주비행사)",
+     "mustDistinguish": [
+      "암스트롱 — 달에 처음",
+      "티토프 — 두 번째 지구 궤도"
+     ],
+     "finalAnswers": [
+      "가가린",
+      "유리 가가린",
+      "유리 알렉세예비치 가가린"
+     ]
+    },
+    "purpose": "이 답을 알면 우주 시대의 시작을 이야기할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "1961년 보스토크 1호 · 지구 한 바퀴 · 인류 최초로 우주에"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "그가 비행한 4월 12일은 유엔이 정한 국제 유인 우주 비행의 날입니다.",
+      "why": "기념일 날짜는 이어지지 않는다",
+      "direction": "F1의 '지구가 푸르다'는 말을 전해지는 말투로. 보조로 F2의 낙하산 착륙",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "‘포예할리!’라는 격식 없는 말로 작별했습니다",
+      "why": "번역 투이고 뜻이 없다",
+      "direction": "F3의 '가자!'라는 뜻을 밝히고 자연스러운 말로. 거리가 더 필요하면 F4·F5의 키 이야기",
+      "uses": [
+       "F3",
+       "F4",
+       "F5"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "우주에서 본 지구를 두고 '하늘은 아주 어둡고 지구는 푸르스름하다'고 말한 것으로 전해진다",
+      "scope": {
+       "who": "첫 우주비행 중의 보고",
+       "limit": "옮긴 말. 흔한 '지구는 푸른빛이었다'는 다듬어진 꼴"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "돌아올 때는 캡슐에서 튀어나와 낙하산으로 따로 착륙했다",
+      "scope": {
+       "who": "보스토크 1호 귀환",
+       "limit": "약 7km 상공에서 탈출"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "출발하며 외친 '포예할리!'는 '가자!'라는 뜻의 러시아 말이고, 뒤에 우주 시대의 시작을 가리키는 유행어가 됐다",
+      "scope": {
+       "who": "발사 때의 인사말",
+       "limit": "동구권에서 널리 퍼짐"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "좁은 캡슐에 맞추려고 우주비행사 후보는 키가 170cm 를 넘으면 안 됐다",
+      "scope": {
+       "who": "보스토크 우주비행사 후보",
+       "limit": "보스토크 계획의 선발 기준"
+      },
+      "certainty": "fact",
+      "causal": "캡슐의 좁은 공간에 맞추려 키 제한을 뒀다",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "explain",
+      "text": "가가린의 키는 157cm였다",
+      "scope": {
+       "who": "유리 가가린",
+       "limit": "이 문서의 수치"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S5"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://apod.nasa.gov/apod/ap080412.html",
+      "quote": "Commenting on the first view from space he reported, “The sky is very dark; the Earth is bluish."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Yuri_Gagarin&action=raw",
+      "quote": "Gagarin ejected from the descending capsule as planned and landed using a parachute."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Yuri_Gagarin&action=raw",
+      "quote": "later became a popular expression in the [[Eastern Bloc]] to refer to the beginning of the [[Space Age]]."
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Yuri_Gagarin&action=raw",
+      "quote": "be no taller than {{convert|1.70|m|ftin}};"
+     },
+     {
+      "id": "S5",
+      "url": "https://en.wikipedia.org/w/index.php?title=Yuri_Gagarin&action=raw",
+      "quote": "Gagarin was {{Convert|1.57|m|ftin}} tall."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "가가린",
+      "유리"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "\"지구는 푸른빛이었다\"가 글자 그대로의 원문이라는 단정"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 704,
+    "status": "written",
+    "hint": "그는 우주에서 지구를 보고 하늘은 아주 어둡고 지구는 푸르스름하다고 말한 것으로 전해집니다. 돌아올 때는 캡슐에서 빠져나와 낙하산을 타고 착륙했습니다.",
+    "explain": "가가린이 출발할 때 외친 ‘포예할리!’는 러시아어로 ‘가자!’라는 뜻입니다. 이 말은 훗날 동구권에서 우주 시대의 시작을 가리키는 유행어가 됐습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "그는 우주에서 지구를 보고 하늘은 아주 어둡고 지구는 푸르스름하다고 말한 것으로 전해집니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "돌아올 때는 캡슐에서 빠져나와 낙하산을 타고 착륙했습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "가가린이 출발할 때 외친 ‘포예할리!’는 러시아어로 ‘가자!’라는 뜻입니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "이 말은 훗날 동구권에서 우주 시대의 시작을 가리키는 유행어가 됐습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 9796,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9796,
+    "hash": "7d50c82479c027ad",
+    "grade": 1,
+    "path": "문화·예술 > 사진·디자인 > 산업 디자인",
+    "original": {
+     "question": "공항이나 여행지에서 짐을 들고 다니는 대신 바퀴로 굴려서 끄는 가방을 무엇이라고 할까요?",
+     "answer": "캐리어",
+     "also": [
+      "여행가방",
+      "바퀴 달린 여행 가방",
+      "롤링 러기지"
+     ],
+     "hint": "버나드 새도는 1970년에 이 가방의 초기 상용형에 관한 특허를 신청했습니다.",
+     "explain": "여행 가방을 세우고 긴 손잡이를 잡아끄는 두 바퀴 모델을 만든 사람은 미국의 조종사 로버트 플래스였습니다. 플래스는 1987년에 이 가방을 만들고 처음에는 승무원들에게 팔았습니다."
+    },
+    "answerScope": {
+     "kind": "여행용품",
+     "mustDistinguish": [
+      "배낭 — 메는 가방",
+      "손수레 — 짐을 싣는 도구"
+     ],
+     "finalAnswers": [
+      "캐리어",
+      "바퀴 달린 여행 가방",
+      "롤링 러기지",
+      "여행용 캐리어",
+      "캐리어 가방"
+     ]
+    },
+    "purpose": "이 답을 알면 공항의 짐 규정 안내를 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "짐을 들지 않고 바퀴로 굴려 끄는 가방"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "두 바퀴 · 긴 손잡이 모델은 조종사 로버트 플래스 · 1987년 승무원에게 판매"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "버나드 새도는 1970년에 이 가방의 초기 상용형에 관한 특허를 신청했습니다.",
+      "why": "낯선 이름의 특허 연도는 이어지지 않는다",
+      "direction": "F1의 비행기 머리 위 짐칸에 올리는 장면과 F3의 네 바퀴 돌리기로",
+      "uses": [
+       "F1",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "비행기에서는 작은 것은 머리 위 짐칸에 올리고 탈 수 있다",
+      "scope": {
+       "who": "기내 반입 크기의 짐",
+       "limit": "항공사 크기 · 무게 규정 안에서"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "기내에 들고 타는 크기와 무게의 한도는 항공사마다 크게 다르다",
+      "scope": {
+       "who": "기내 반입 짐",
+       "limit": "항공사별 규정"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "2004년에는 네 바퀴로 어느 방향으로든 돌릴 수 있는 방식이 팔리기 시작했다",
+      "scope": {
+       "who": "네 바퀴(스피너) 방식",
+       "limit": "한 회사의 첫 판매 기준"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hand_luggage&action=raw",
+      "quote": "Hand luggage compartments of an [[Airbus A340]]-600 aircraft ([[economy class]]), also referred to as \"overhead bins\""
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hand_luggage&action=raw",
+      "quote": "the actual size and weight limits of cabin baggage imposed by airlines differ widely."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Suitcase&action=raw",
+      "quote": "which had four wheels and could be moved and spun in any direction."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "캐리어",
+      "여행가방",
+      "여행 가방",
+      "러기지"
+     ],
+     "paraphrase": [
+      "트렁크",
+      "슈트케이스",
+      "수트케이스",
+      "끌가방"
+     ],
+     "claims": [
+      "모든 크기를 기내에 들고 탈 수 있다는 말",
+      "상품명 언급"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9796,
+    "status": "written",
+    "hint": "바퀴가 네 개 달려 어느 방향으로든 빙글 돌릴 수 있는 모델도 있습니다. 항공사가 정한 크기와 무게에 맞으면 비행기 안으로 가져가 머리 위 짐칸에 넣을 수 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "바퀴가 네 개 달려 어느 방향으로든 빙글 돌릴 수 있는 모델도 있습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "항공사가 정한 크기와 무게에 맞으면 비행기 안으로 가져가 머리 위 짐칸에 넣을 수 있습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  }
+ ]
+}

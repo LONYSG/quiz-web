@@ -1,0 +1,2534 @@
+{
+ "done": true,
+ "rev": "r4",
+ "batch": "handoff-06",
+ "cards": [
+  {
+   "rev": "r4",
+   "id": 8261,
+   "hash": "83f5ced2f5fdfd22",
+   "grade": 2,
+   "path": "스포츠·게임 > 보드게임·카드게임 > 화투·카드",
+   "original": {
+    "question": "🎴🌸🦌💰 — 이모지가 나타내는 게임·놀이는?",
+    "answer": "고스톱",
+    "also": [
+     "맞고",
+     "신맞고",
+     "고스톱 맞고",
+     "GOSTOP"
+    ],
+    "hint": "명절에 둘러앉아 화투 패로 점수를 내는 놀이",
+    "explain": "이모지: 화투 패 · 벚꽃 · 사슴 · 돈 내기"
+   },
+   "answerScope": {
+    "kind": "이모지로 나타낸 놀이 이름",
+    "mustDistinguish": [
+     "섯다 — 점수를 쌓다가 계속할지 멈출지 외치는 규칙이 있는지",
+     "민화투 — 계속/멈춤 선언이 있는지"
+    ],
+    "finalAnswers": [
+     "고스톱",
+     "GOSTOP"
+    ]
+   },
+   "purpose": "이 답을 알면 명절 화투판에서 오가는 외침과 점수 규칙을 이해할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "명절에 둘러앉아 화투 패로 점수를 내는 놀이라는 장면"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "이모지 풀이: 화투 패 · 벚꽃 · 사슴 · 돈 내기"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "범위",
+     "text": "",
+     "why": "\"고\"와 \"스톱\"을 부르는 특징을 나타내는 이모지(가기·멈춤)를 넣어 섯다·화투를 막는다",
+     "direction": "기존 네 이모지를 살리고 계속(가기)과 멈춤을 나타내는 이모지 두 개를 넣어, 점수 뒤에 둘 중 하나를 외치는 놀이로 좁힌다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "일정한 점수에 이르면 계속하겠다는 고 또는 그만하겠다는 스톱을 외친다",
+     "scope": {
+      "who": "이 화투 놀이의 참여자",
+      "limit": "한국 규칙 · 일반판은 3점부터, 둘이 하는 판은 7점부터"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "3월 패는 벚꽃이고 10월 단풍의 열끗에는 사슴이 그려져 있다",
+     "scope": {
+      "who": "화투 패",
+      "limit": "한국 화투의 3월·10월"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B3%A0%EC%8A%A4%ED%86%B1&action=raw",
+     "quote": "규칙에 따라 일정한 점수에 이르면 '났다'고 하며(주로 3점), “고” 또는 “스톱”을 외침에 따라서 놀이의 승패가 결정되거나"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%99%94%ED%88%AC&action=raw",
+     "quote": "끗에는 사슴이 그려져 있다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "고스톱",
+     "GOSTOP",
+     "맞고"
+    ],
+    "paraphrase": [
+     "고와 스톱",
+     "가거나 멈추는 놀이"
+    ],
+    "claims": [
+     "이모지 네 개만으로 섯다와 구별된다는 주장"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 1491,
+   "hash": "b74c33b295e8a2fa",
+   "grade": 1,
+   "path": "스포츠·게임 > 보드게임·카드게임 > 보드게임",
+   "original": {
+    "question": "주사위를 굴려 세계 각국의 땅을 사고 건물을 짓고, 황금열쇠와 무인도 칸을 만나는 한국 보드게임은 무엇일까요?",
+    "answer": "부루마불",
+    "also": [
+     "부루마블",
+     "부르마블",
+     "브루마블",
+     "블루마블",
+     "브루마불"
+    ],
+    "hint": "1982년 씨앗사가 내놓았으며 두 명에서 네 명이 함께 합니다.",
+    "explain": "부루마불의 이름은 아폴로 17호가 찍은 지구 사진 《푸른 구슬》에서 따왔습니다. 영어로는 The Blue Marble입니다."
+   },
+   "answerScope": {
+    "kind": "한국 보드게임 상품 이름",
+    "mustDistinguish": [
+     "모노폴리 — 한국에서 만든 것인지",
+     "호텔왕게임 — 세계 여행 칸과 우주 칸"
+    ],
+    "finalAnswers": [
+     "부루마불",
+     "부루마블",
+     "부르마블",
+     "브루마블",
+     "블루마블",
+     "브루마불"
+    ]
+   },
+   "purpose": "이 답을 알면 한국식 땅 사기 놀이를 말할 때 어떤 판인지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "주사위 · 세계 땅 사기 · 건물 · 황금열쇠 · 무인도 칸"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "아폴로 17호의 지구 사진에서 이름을 따왔다는 유래"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "출시 연도·회사·인원은 답을 모르는 사람에게 이어지지 않는다",
+     "direction": "판을 돌 때 겪는 일 두 가지(월급, 우주여행 칸)를 장면으로 보여 준다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "판에는 우주여행 칸과 사회복지기금 접수처 칸이 있다",
+     "scope": {
+      "who": "이 게임의 판",
+      "limit": "씨앗사 원판 기준"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "출발점을 지날 때마다 월급 20만 원을 받는다",
+     "scope": {
+      "who": "이 게임의 참여자",
+      "limit": "씨앗사 원판 규칙"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B6%80%EB%A3%A8%EB%A7%88%EB%B6%88&action=raw",
+     "quote": "'''우주여행'''"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B6%80%EB%A3%A8%EB%A7%88%EB%B6%88&action=raw",
+     "quote": "시작점을 지날 때마다 20만 원인 월급을 받는다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "부루마불",
+     "부루마블",
+     "블루마블",
+     "Blue Marble"
+    ],
+    "paraphrase": [
+     "푸른 구슬",
+     "파란 구슬"
+    ],
+    "claims": [
+     "우주여행 칸의 이용료·효과(확인 안 함)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 5257,
+   "hash": "f1f765dfc88c9969",
+   "grade": 3,
+   "path": "스포츠·게임 > 보드게임·카드게임 > 보드게임",
+   "original": {
+    "question": "세계 지도 위에 군대 말을 놓고 주사위로 싸워 상대 땅을 빼앗는 보드게임입니다. 판이 여섯 대륙과 42개 지역으로 나뉘는 이 게임은 무엇일까요?",
+    "answer": "리스크",
+    "also": [
+     "Risk"
+    ],
+    "hint": "유럽판에서는 플레이어마다 비밀 임무를 받습니다.",
+    "explain": "리스크는 1957년 프랑스 영화감독 알베르 라모리스가 만든 게임으로, 처음 프랑스에서 나왔을 때 제목은 ‘세계 정복’이었습니다. 2년 뒤 파커 브라더스가 규칙을 조금 바꾸고 제목에 ‘리스크’를 붙여 다시 내놓았습니다."
+   },
+   "answerScope": {
+    "kind": "영토 전쟁 보드게임 이름",
+    "mustDistinguish": [
+     "디플로머시 — 주사위를 쓰지 않는다",
+     "카탄 — 세계 지도 전쟁이 아니다"
+    ],
+    "finalAnswers": [
+     "리스크",
+     "Risk"
+    ]
+   },
+   "purpose": "이 답을 알면 세계 정복형 전략 보드게임의 기본 방식을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "세계 지도 · 군대 말 · 주사위 전투 · 영토 뺏기 · 6대륙 42지역"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "라모리스가 만든 프랑스판 세계 정복과 파커 브라더스 재출시"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "유럽판의 비밀 임무는 해 본 사람만 아는 세부 규칙이라 모르는 사람을 답으로 데려가지 않는다",
+     "direction": "호주부터 잡고 버티는 유명한 작전 장면을 앞세우고 필요하면 카드 세 장 증원을 곁들인다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "초반에 호주 대륙부터 차지하려는 사람이 많은데, 한 곳만 두텁게 지키면 막을 수 있는 유일한 대륙이기 때문이다",
+     "scope": {
+      "who": "이 게임의 참여자",
+      "limit": "표준 판 지도 · 흔한 전략"
+     },
+     "certainty": "fact",
+     "causal": "한 나라만 요새화하면 지킬 수 있는 유일한 대륙이라서라고 문서가 말함",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "차례 끝에 땅을 빼앗았다면 카드를 받고, 무늬 세 장을 맞추면 증원 병력으로 바꾼다",
+     "scope": {
+      "who": "이 게임의 참여자",
+      "limit": "표준 규칙"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Risk_(game)&action=raw",
+     "quote": "Players often attempt to gain control of Australia early in the game, since Australia is the only continent"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Risk_(game)&action=raw",
+     "quote": "If a player collects either three cards with the same symbol"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "리스크",
+     "Risk"
+    ],
+    "paraphrase": [
+     "위험",
+     "모험을 건다"
+    ],
+    "claims": [
+     "호주 전략이 항상 이긴다는 주장"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 4415,
+   "hash": "da9651d7e65630a2",
+   "grade": 3,
+   "path": "스포츠·게임 > 축구 > 유럽 리그",
+   "original": {
+    "question": "축구에서 공을 잃은 순간 곧바로 상대를 압박해 높은 위치에서 공을 되찾으려는 전술은 무엇일까요?",
+    "answer": "게겐프레싱",
+    "also": [],
+    "hint": "클롭과 투헬 같은 독일 감독들의 팀이 대표적으로 구사합니다.",
+    "explain": "랄프 랑닉은 게겐프레싱을 발전시킨 인물로 소개됩니다. 독일어 이름을 영어로 옮기면 ‘카운터 프레싱’입니다."
+   },
+   "answerScope": {
+    "kind": "축구 전술 용어",
+    "mustDistinguish": [
+     "전방 압박 — 공을 잃은 직후의 즉시 압박인지",
+     "티키타카 — 점유 전술"
+    ],
+    "finalAnswers": [
+     "게겐프레싱",
+     "역압박"
+    ]
+   },
+   "purpose": "이 답을 알면 공을 뺏긴 직후 팀이 왜 달려드는지 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "공을 잃은 순간 높은 위치에서 곧바로 압박해 되찾는 전술"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "클롭과 투헬 같은 독일 감독들의 팀이 구사"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "발전시킨 인물로 소개됩니다",
+     "why": "확인된 사실을 \"소개됩니다\"로 돌려 말한 번역 투 — 평서문으로",
+     "direction": "랑닉이 발전시켰다는 사실을 평서문으로 쓰고, 원하면 클롭의 말로 쓰임을 보탠다(원문도 큰 틀은 맞음)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "랄프 랑닉이 이 전술을 발전시켰고, 영어로 옮기면 counter-pressing이다",
+     "scope": {
+      "who": "이 전술",
+      "limit": "영문 문서의 설명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "클롭은 잘 짜인 이 압박이 어떤 플레이메이커보다도 기회를 더 잘 만들 수 있다고 말했다",
+     "scope": {
+      "who": "위르겐 클롭의 견해",
+      "limit": "클롭 본인의 주장"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Association_football_tactics&action=raw",
+     "quote": "'''''Gegenpressing''''' ({{IPA|de|ˈɡeːɡn̩ˌpʁɛsɪŋ|lang}}, \"counter-pressing\"), developed by [[Ralf Rangnick]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=J%C3%BCrgen_Klopp&action=raw",
+     "quote": "Klopp has stated that a well-executed counter-pressing system can be more effective than any playmaker when it comes to creating chances."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "게겐프레싱",
+     "역압박"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "랑닉이 처음 발명했다는 단정"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 4410,
+   "hash": "6844a8d4c2cda104",
+   "grade": 3,
+   "path": "스포츠·게임 > 축구 > 월드컵",
+   "original": {
+    "question": "축구에서 공의 골라인 통과 여부를 판별해 심판에게 1초 안에 알려 주는 기술은 무엇일까요?",
+    "answer": "골라인 테크놀로지",
+    "also": [
+     "골라인 판독 기술",
+     "GLT",
+     "골라인 기술"
+    ],
+    "hint": "월드컵 본선에서는 2014년 대회에 처음 도입됐습니다.",
+    "explain": "2010년 독일전에서 램파드의 골이 인정되지 않자 블라터도 논의를 다시 열겠다고 했습니다. 월드컵에서 이 기술로 처음 인정된 골은 프랑스와 온두라스의 경기에서 나왔습니다."
+   },
+   "answerScope": {
+    "kind": "축구 판정 보조 장치의 이름",
+    "mustDistinguish": [
+     "VAR — 영상 판독 전반인지 골 여부만인지",
+     "오프사이드 판독"
+    ],
+    "finalAnswers": [
+     "골라인 테크놀로지",
+     "골라인 판독 기술",
+     "GLT",
+     "골라인 기술",
+     "골라인 판독기"
+    ]
+   },
+   "purpose": "이 답을 알면 골 여부 논란이 어떻게 바로 가려지는지 이해할 수 있다",
+   "rewrite": [
+    "question",
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q9",
+     "text": "",
+     "why": "인정 답 \"골라인 기술\"의 두 조각이 질문에 그대로 있다 / 모자란 단서: 갈래말을 빼고 떠올릴 거리 / 골라인 + 기술 → 골라인 기술",
+     "direction": "답의 낱말 없이 공이 골문 선을 넘었는지라는 표현도 피하고, 득점 여부를 가려 주심의 손목 시계로 1초 안에 알리는 장치를 묻는다",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "도입 연도는 이름을 떠올리는 데 이어지지 않는다",
+     "direction": "여러 대의 초고속 카메라가 공 위치를 계산하는 모습과 손목 진동을 다른 길로 쓴다(질문에 쓴 시계 장면은 겹치지 않게)",
+     "uses": [
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "블라터도 논의를 다시 열겠다고 했습니다",
+     "why": "블라터가 누구인지(FIFA 회장) 없고 \"도\"가 받는 앞말이 없어 문장이 뜬다",
+     "direction": "FIFA 회장 블라터라고 소개하고, 램파드 골 불인정 뒤 태도가 바뀌었다고 잇는다. 2014 첫 골 사실은 그대로",
+     "uses": [
+      "F3",
+      "F4",
+      "F5",
+      "F6"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "골로 판정되면 심판이 찬 시계에 진동과 화면 표시로 알린다",
+     "scope": {
+      "who": "주심",
+      "limit": "FIFA 규정에 맞는 장치"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "초고속 카메라 여러 대의 영상으로 공의 위치를 계산하는 방식이 있다",
+     "scope": {
+      "who": "호크아이 방식",
+      "limit": "일부 방식 · 공 속 감지기를 쓰는 방식도 따로 있다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "2010 월드컵에서 잉글랜드 램파드의 슛이 골라인을 분명히 넘었는데 독일전에서 골로 인정되지 않았다",
+     "scope": {
+      "who": "2010년 월드컵 잉글랜드 대 독일",
+      "limit": "그 경기"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "블라터는 이 장치에 반대해 왔는데 램파드의 골이 인정되지 않은 장면 이후 태도가 달라졌다",
+     "scope": {
+      "who": "블라터",
+      "limit": "2010년 당시"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "월드컵에서 이 장치로 처음 인정된 골은 2014년 프랑스와 온두라스 경기에서 나왔다",
+     "scope": {
+      "who": "월드컵 본선",
+      "limit": "2014년 6월 15일"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S5"
+    },
+    {
+     "id": "F6",
+     "role": "context",
+     "text": "제프 블라터는 당시 FIFA 회장이었다",
+     "scope": {
+      "who": "블라터",
+      "limit": "2010년 무렵"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S6"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Goal-line_technology&action=raw",
+     "quote": "The system must communicate its information solely to the match officials (via vibration and visual alert on the referee's watch)"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Goal-line_technology&action=raw",
+     "quote": "A [[Sony]]-owned system based on multiple high-speed cameras"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Goal-line_technology&action=raw",
+     "quote": "Following several refereeing errors at the [[2010 FIFA World Cup]] – including the disallowed goal in [[Germany national football team|Germany]]'s 4–1 victory over [[England national football team|England]], when [[Frank Lampard]] hit a shot"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Goal-line_technology&action=raw",
+     "quote": "Blatter had been opposed to goal-line technology until [[Frank Lampard]]'s disallowed goal"
+    },
+    {
+     "id": "S5",
+     "url": "https://en.wikipedia.org/w/index.php?title=Goal-line_technology&action=raw",
+     "quote": "The first goal given by the technology was on 15 June 2014"
+    },
+    {
+     "id": "S6",
+     "url": "https://en.wikipedia.org/w/index.php?title=Goal-line_technology&action=raw",
+     "quote": "According to then-FIFA president [[Sepp Blatter]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "골라인",
+     "테크놀로지",
+     "GLT",
+     "판독"
+    ],
+    "paraphrase": [
+     "골 선 기술",
+     "골문 선 판정 장치"
+    ],
+    "claims": [
+     "모든 리그가 도입했다",
+     "카메라 14대가 모든 방식의 표준"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 5820,
+   "hash": "37d0cb61ae01597a",
+   "grade": 2,
+   "path": "스포츠·게임 > 축구 > 유럽 리그",
+   "original": {
+    "question": "하늘색 셔츠로 알려진 맨체스터 구단으로, 2008년 아부다비 자본에 인수된 뒤 2023년 트레블을 이룬 팀은 어디일까요?",
+    "answer": "맨체스터 시티",
+    "also": [
+     "맨시티",
+     "맨체스터 시티 FC",
+     "맨시티 FC"
+    ],
+    "hint": "1904년 FA컵에서 우승해 맨체스터 구단 가운데 처음 주요 대회 정상에 올랐습니다.",
+    "explain": "1880년 세인트 마크 교회의 축구팀에서 출발했습니다. 지역 남성들이 갱단 폭력과 알코올 중독에서 벗어나도록 새 활동을 마련한 것이 시작이었습니다."
+   },
+   "answerScope": {
+    "kind": "잉글랜드 축구 구단",
+    "mustDistinguish": [
+     "맨체스터 유나이티드 — 하늘색·아부다비 인수·2023 트레블"
+    ],
+    "finalAnswers": [
+     "맨체스터 시티",
+     "맨시티",
+     "맨체스터 시티 FC",
+     "맨시티 FC"
+    ]
+   },
+   "purpose": "이 답을 알면 최근 프리미어리그의 판도를 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "하늘색 셔츠 · 2008년 아부다비 인수 · 2023 트레블"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1880년 교회 축구팀 출발과 갱단 폭력·알코올 중독에서 벗어나게 하려던 사연"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "1904년 첫 우승이라는 옛 기록은 답을 모르는 사람에게 이어지지 않는다",
+     "direction": "퍼거슨이 시끄러운 이웃이라 부른 일화와 에티하드 구장을 단서로 쓴다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "홈구장은 에티하드 스타디움이다",
+     "scope": {
+      "who": "이 구단",
+      "limit": "현재 구장 이름(후원 명칭)"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "알렉스 퍼거슨은 이 구단을 시끄러운 이웃이라고 불렀다",
+     "scope": {
+      "who": "퍼거슨(맨유 감독)의 말",
+      "limit": "그 시즌의 발언"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "엘링 홀란이 9번 공격수로 뛴다",
+     "scope": {
+      "who": "이 구단 선수단",
+      "limit": "2026년 문서 기준"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Manchester_City_F.C.&action=raw",
+     "quote": "stadium]] and shirt have been sponsored by [[Etihad Airways]] since 2009"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Manchester_derby&action=raw",
+     "quote": "called them \"noisy neighbours\""
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Manchester_City_F.C.&action=raw",
+     "quote": "{{Fs player|no=9|nat=NOR|pos=FW|name=[[Erling Haaland]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "맨체스터 시티",
+     "맨시티",
+     "Manchester City",
+     "시티"
+    ],
+    "paraphrase": [
+     "맨체스터의 도시"
+    ],
+    "claims": [
+     "홀란이 지금도 소속이라는 현재형 단정(변할 수 있음)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 10682,
+   "hash": "933b8f7c7c44572e",
+   "grade": 2,
+   "path": "스포츠·게임 > 보드게임·카드게임 > 화투·카드",
+   "original": {
+    "question": "고스톱에서 새 다섯 마리가 그려진 열끗 석 장을 모아 5점을 얻는 족보는 무엇일까요?",
+    "answer": "고도리",
+    "also": [
+     "오조"
+    ],
+    "hint": "일본 하나후다에서는 이 용어를 쓰지 않습니다.",
+    "explain": "고도리를 이루는 패는 2월 매화와 4월 등나무, 8월 공산입니다. 앞의 두 패에 새가 한 마리씩 있고 8월 패에는 세 마리가 있어 합치면 다섯 마리입니다."
+   },
+   "answerScope": {
+    "kind": "화투 놀이의 점수 족보 이름",
+    "mustDistinguish": [
+     "홍단·청단·초단 — 띠 석 장에 3점",
+     "광 — 광패 족보"
+    ],
+    "finalAnswers": [
+     "고도리",
+     "오조"
+    ]
+   },
+   "purpose": "이 답을 알면 화투판에서 5점짜리 족보를 알아들을 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "새 다섯 마리 열끗 석 장 · 5점"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "2월 매화·4월 등나무·8월 공산에 새가 1·1·3마리"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "일본에서 안 쓰는 말이라는 정보는 족보 이름을 떠올리게 하지 않는다",
+     "direction": "기러기·두견·휘파람새가 한 팀이 되는 모습을 그린다(질문의 마릿수·점수는 반복하지 않기)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이 석 장의 새는 휘파람새(2월), 두견(4월), 기러기(8월)로 영문 문서가 부른다",
+     "scope": {
+      "who": "이 족보의 세 패",
+      "limit": "영문 문서의 새 이름 표기"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "홍단·청단·초단은 띠 석 장으로 3점인데 이 족보는 새 그림 열끗 석 장으로 5점이다",
+     "scope": {
+      "who": "이 놀이의 족보",
+      "limit": "한국 일반 규칙"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Go-Stop&action=raw",
+     "quote": "a special set of three cards with birds is collected, made up of the Geese (in the August suit), the Cuckoo (April), and the Nightingale (February)"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B3%A0%EC%8A%A4%ED%86%B1&action=raw",
+     "quote": "“홍단”, “청단”, “초단”은 각각 같은 종류가 세 장씩 모여 3점이 된다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "고도리",
+     "오조",
+     "godori"
+    ],
+    "paraphrase": [
+     "다섯 새",
+     "새 다섯",
+     "오조",
+     "五鳥"
+    ],
+    "claims": [
+     "이름의 일본어 어원 단정(문서마다 표기 다름)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6863,
+   "hash": "6076f8493a32f68d",
+   "grade": 1,
+   "path": "스포츠·게임 > 보드게임·카드게임 > 보드게임",
+   "original": {
+    "question": "주사위로 말을 옮기며, 뱀을 만나면 내려가고 사다리를 만나면 올라가는 보드게임은 무엇일까요?",
+    "answer": "뱀과 사다리",
+    "also": [
+     "뱀 주사위 놀이",
+     "뱀 사다리 게임",
+     "뱀과 사다리 게임",
+     "뱀 사다리",
+     "뱀주사위"
+    ],
+    "hint": "어린아이들에게 인기가 있으며, 전략보다 순전히 운에 기대는 경주입니다.",
+    "explain": "고대 인도의 모크샤 파탐에서 비롯했습니다. 옛 판에서 사다리는 미덕을, 뱀은 악덕을 나타냈습니다."
+   },
+   "answerScope": {
+    "kind": "주사위 말판 놀이 이름",
+    "mustDistinguish": [
+     "윷놀이 — 주사위·칸 번호",
+     "인생게임 — 오르내리는 지름길 그림"
+    ],
+    "finalAnswers": [
+     "뱀과 사다리",
+     "뱀 주사위 놀이",
+     "뱀 사다리 게임",
+     "뱀과 사다리 게임",
+     "뱀 사다리",
+     "뱀주사위"
+    ]
+   },
+   "purpose": "이 답을 알면 칸에 그려진 지름길과 미끄럼으로 오르내리는 놀이를 말할 수 있다",
+   "rewrite": [
+    "question",
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "인도 모크샤 파탐 유래 · 사다리는 미덕, 뱀은 악덕"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q9",
+     "text": "",
+     "why": "질문의 두 낱말을 이으면 답이 된다 / 모자란 단서: 놀이 이름을 그대로 말하지 않는 특징 / 뱀 + 사다리 → 뱀과 사다리",
+     "direction": "답의 두 낱말 없이 번호 칸을 아래에서 위까지 주사위로 가되, 어떤 칸에서는 지름길로 훌쩍 올라가고 어떤 칸에서는 죽 미끄러져 내려오는 놀이를 묻는다",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "",
+     "why": "아이들이 하고 운에 기대는 놀이는 여럿이다",
+     "direction": "미국에서는 내려가는 길을 미끄럼틀로 바꾼 판도 나왔다는 다른 길을 쓴다(영어 상품명은 쓰지 않기)",
+     "uses": [
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "주사위 눈만큼 말을 옮겨 아래 시작 칸에서 맨 위 마지막 칸에 먼저 닿는 것이 목표다",
+     "scope": {
+      "who": "이 놀이의 참여자",
+      "limit": "일반 규칙 · 판 크기는 다양(8×8, 10×10, 12×12)"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "1943년부터 미국 밀턴 브래들리사는 미끄럼틀을 쓴 판(Chutes and Ladders)으로 팔았다",
+     "scope": {
+      "who": "미국판",
+      "limit": "1943년부터"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "1900년 무렵 판에서는 절약·참회 같은 착한 행동 칸에서는 위로 오르고, 잔인·게으름 같은 나쁜 행동 칸에서는 아래로 내려갔다",
+     "scope": {
+      "who": "옛 판",
+      "limit": "1900년 무렵 판의 예"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Snakes_and_ladders&action=raw",
+     "quote": "from the start (bottom square) to the finish (top square)"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Snakes_and_ladders&action=raw",
+     "quote": "published by the [[Milton Bradley Company]] starting in 1943"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Snakes_and_ladders&action=raw",
+     "quote": "appearing in squares of good deeds, such as Thrift, Penitence, and Industry, and snakes appearing in squares of bad deeds, such as Dishonesty, Cruelty, and Indolence"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "뱀과 사다리",
+     "사다리",
+     "뱀",
+     "Snakes",
+     "Ladders"
+    ],
+    "paraphrase": [
+     "긴 파충류",
+     "오르는 발판"
+    ],
+    "claims": [
+     "인도 원형이 언제 생겼는지",
+     "모든 판이 100칸"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 4906,
+   "hash": "759f05e7a8cfc18d",
+   "grade": 2,
+   "path": "스포츠·게임 > 축구 > 월드컵",
+   "original": {
+    "question": "1998년 월드컵 결승에서 헤딩 두 골로 프랑스 우승을 이끈 뒤, 2006년 결승에서는 박치기로 퇴장당한 선수는 누구일까요?",
+    "answer": "지단",
+    "also": [
+     "지네딘 지단"
+    ],
+    "hint": "퇴장에도 불구하고 2006년 대회 최우수 선수인 골든볼을 받았습니다.",
+    "explain": "칸에서 뛸 때 회장은 첫 골을 넣는 날 차를 주겠다고 약속했습니다. 실제로 첫 골을 넣자 그 약속대로 차를 받았습니다."
+   },
+   "answerScope": {
+    "kind": "축구 선수 인물",
+    "mustDistinguish": [
+     "1998 결승 헤딩 두 골 + 2006 박치기 — 질문으로 이미 특정"
+    ],
+    "finalAnswers": [
+     "지단",
+     "지네딘 지단"
+    ]
+   },
+   "purpose": "이 답을 알면 1998·2006 월드컵의 명장면을 이해할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "1998 결승 헤딩 두 골 우승 · 2006 결승 박치기 퇴장"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "골든볼을 받았다는 기록은 선수 이름을 떠올리는 새 장면이 아니다",
+     "direction": "월드컵 밖의 장면(2002 결승 왼발 발리, 감독으로 챔피언스리그 3연패)을 쓴다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "",
+     "why": "칸 시절 차 선물 일화뿐이라 질문의 두 장면이나 선수의 의의와 이어지지 않는다",
+     "direction": "1998 올해의 선수·발롱도르로 그해의 의미를 말하고 감독 3연패 가운데 힌트에 안 쓴 것만 쓴다. 차 선물 일화는 버린다",
+     "uses": [
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "2002년 챔피언스리그 결승에서 레알 마드리드 선수로 왼발 발리 결승골을 넣었다",
+     "scope": {
+      "who": "이 선수",
+      "limit": "2002년 결승"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "significance",
+     "text": "감독으로서 처음 세 시즌 동안 챔피언스리그를 세 번 연속 우승했고, 이를 해낸 첫 감독이 됐다",
+     "scope": {
+      "who": "이 인물의 감독 경력",
+      "limit": "레알 마드리드 첫 세 시즌"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "significance",
+     "text": "1998년에 FIFA 올해의 선수와 발롱도르를 받았다",
+     "scope": {
+      "who": "이 선수",
+      "limit": "1998년"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "context",
+     "text": "마르세유의 라 카스텔란 지역에서 태어났다",
+     "scope": {
+      "who": "이 선수",
+      "limit": "1972년생"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Zinedine_Zidane&action=raw",
+     "quote": "he scored a left-foot volleyed winner"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Zinedine_Zidane&action=raw",
+     "quote": "In his initial three seasons, Zidane became the first and only coach to win the Champions League three consecutive times."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Zinedine_Zidane&action=raw",
+     "quote": "In 1998, Zidane was named [[FIFA World Player of the Year]], and won the [[Ballon d'Or]]."
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Zinedine_Zidane&action=raw",
+     "quote": "born on 23 June 1972 in [[La Castellane]], a neighbourhood in the [[16th arrondissement of Marseille]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "지단",
+     "지네딘",
+     "Zidane",
+     "Zinedine"
+    ],
+    "paraphrase": [
+     "지주 아저씨"
+    ],
+    "claims": [
+     "칸 회장의 차 선물 일화(이번 재료에서 확인 안 함)",
+     "마르세유 룰렛을 처음 만들었다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 8306,
+   "hash": "5b86bd16e2d1f50e",
+   "grade": 3,
+   "path": "스포츠·게임 > e스포츠·비디오게임 > 고전 게임(1980~90년대)",
+   "original": {
+    "question": "💃🦶🎶🕹️ — 이모지가 나타내는 게임·놀이는?",
+    "answer": "펌프 잇 업",
+    "also": [
+     "펌프",
+     "Pump It Up"
+    ],
+    "hint": "1999년 한국 오락실, 발로 화살표 패널을 밟는 리듬 게임",
+    "explain": "이모지: 춤추는 사람 · 발로 밟기 · 음악 · 오락실 기계"
+   },
+   "answerScope": {
+    "kind": "이모지로 나타낸 리듬 게임 이름",
+    "mustDistinguish": [
+     "DDR(댄스 댄스 레볼루션) — 발판이 네 방향(↑↓←→)인지 대각선 넷+가운데 다섯인지, 한국 게임인지"
+    ],
+    "finalAnswers": [
+     "펌프 잇 업",
+     "펌프",
+     "Pump It Up",
+     "펌피럽",
+     "PIU"
+    ]
+   },
+   "purpose": "이 답을 알면 다섯 발판 춤 게임과 네 방향 게임을 구별할 수 있다",
+   "rewrite": [
+    "hint",
+    "question"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [
+    "question"
+   ],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "이모지 풀이: 춤추는 사람 · 발로 밟기 · 음악 · 오락실 기계"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "",
+     "why": "1999년 한국 오락실 · 발로 화살표 패널은 DDR 에도 똑같이 맞는다",
+     "direction": "네 방향이 아니라 네 귀퉁이와 가운데, 다섯 발판을 밟는다는 차이를 짚는다",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "question",
+     "code": "범위",
+     "text": "",
+     "why": "한국 게임이라는 표시와, 네 방향인 DDR 과 갈리는 다섯 발판(대각선 화살표 넷과 가운데)을 이모지로 넣는다",
+     "direction": "기존 이모지에 한국 국기와 대각선 화살표 넷+가운데 표시를 넣는다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "발판은 왼쪽 아래·왼쪽 위·가운데·오른쪽 위·오른쪽 아래 다섯 개다(DDR은 네 개)",
+     "scope": {
+      "who": "이 게임의 발판",
+      "limit": "아케이드 기본 판"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "첫 판은 1999년 9월 한국에서 나왔다",
+     "scope": {
+      "who": "첫 버전",
+      "limit": "1999년 9월 20일"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Pump_It_Up_(video_game_series)&action=raw",
+     "quote": "except that it has five arrow panels as opposed to four, and is typically or mostly played on a [[dance pad]] with five arrow panels: the bottom-left, top-left, a center, top-right, and a bottom-right"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Pump_It_Up_(video_game_series)&action=raw",
+     "quote": "originally released in South Korea on 20 September 1999"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "펌프",
+     "Pump",
+     "PIU",
+     "펌피럽"
+    ],
+    "paraphrase": [
+     "물을 퍼 올리는",
+     "심장 박동기"
+    ],
+    "claims": [
+     "한국 최초의 리듬 게임"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 8845,
+   "hash": "312e7e32678af536",
+   "grade": 3,
+   "path": "스포츠·게임 > e스포츠·비디오게임 > 콘솔 게임",
+   "original": {
+    "question": "아틀라스의 《진 여신전생》에서 외전으로 나온 롤플레잉 게임 시리즈는 무엇일까요?",
+    "answer": "페르소나",
+    "also": [
+     "페르소나 시리즈",
+     "Persona"
+    ],
+    "hint": "학교 괴담과 도시 전설에 우정이나 연애 같은 소재를 더한 시리즈입니다.",
+    "explain": "회복하거나 장비를 마련하는 장소도 현대의 생활 공간을 닮았습니다. 학교 양호실이나 동네 병원에서 회복하고 약국에서 회복 아이템을 사며, 옷을 파는 부티크가 방어구 가게로 등장합니다."
+   },
+   "answerScope": {
+    "kind": "일본 RPG 시리즈 이름",
+    "mustDistinguish": [
+     "데빌 서머너 — 고등학생이 또 다른 자아를 부르는지",
+     "진 여신전생 본편 — 학교생활이 있는지"
+    ],
+    "finalAnswers": [
+     "페르소나",
+     "페르소나 시리즈",
+     "Persona"
+    ]
+   },
+   "purpose": "이 답을 알면 학교생활과 전투를 함께 하는 시리즈를 알아볼 수 있다",
+   "rewrite": [
+    "explain",
+    "question"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [
+    "question"
+   ],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "학교 괴담·도시 전설에 우정과 연애를 더한 시리즈"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "회복하거나 장비를 마련하는 장소도",
+     "why": "앞 문장 없이 \"장소도\"로 시작해 무엇에 더하는 말인지 끊겨 있음",
+     "direction": "첫 문장에 이 시리즈는 현대 일본이 무대라는 주어를 세우고 회복·가게 장면을 잇는다",
+     "uses": [
+      "F3",
+      "F4"
+     ]
+    },
+    {
+     "field": "question",
+     "code": "Q1+Q3",
+     "text": "《진 여신전생》에서 외전으로 나온 롤플레잉 게임 시리즈",
+     "why": "아틀러스의 여신전생 외전 RPG 시리즈라는 갈래와 계보만 있고 페르소나만의 특징이 없다. 데빌 서머너도 같은 말로 소개된다 / 보탤 것: 학생들이 주인공이고 또 다른 자아인 페르소나를 불러 싸운다는 대표 특징(이름은 가리고)과 낮의 학교생활",
+     "direction": "아틀라스의 여신전생 외전 가운데 낮에는 고등학교 생활을 하고 마음속 또 다른 자아를 불러 싸우는 학생들의 시리즈를 묻는다(능력 이름은 가린다)",
+     "uses": [
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "context",
+     "text": "《진 여신전생 if...》의 고등학교 배경이 좋은 평을 받아 거기서 갈라져 나왔다",
+     "scope": {
+      "who": "이 시리즈의 출발",
+      "limit": "영문 문서"
+     },
+     "certainty": "fact",
+     "causal": "if의 고교 배경이 호평받아 갈라져 나왔다고 문서가 말함",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "core",
+     "text": "핵심 요소는 학생들이 주인공이고, 마음속에서 눈뜬 또 다른 힘(작품 안 이름은 시리즈 제목과 같음)을 불러 싸우는 것이다",
+     "scope": {
+      "who": "시리즈 전반",
+      "limit": "주 시리즈 핵심"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "core",
+     "text": "현대 일본의 거리나 고등학교를 무대로 그 능력에 눈뜬 주인공들이 협력해 사건을 푸는 RPG다",
+     "scope": {
+      "who": "시리즈 전반",
+      "limit": "국문 문서의 개요"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "회복 시설이 학교 양호실이나 동네 의원이고, 회복 아이템은 약국에서, 방어구는 부티크에서 산다",
+     "scope": {
+      "who": "시리즈의 가게·시설",
+      "limit": "무대가 현대풍이라서 · 작품마다 다를 수 있음"
+     },
+     "certainty": "fact",
+     "causal": "현대 일본 무대라서 현대풍이라고 문서가 말함",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Persona_(franchise)&action=raw",
+     "quote": "began as a spin-off based on the positively received high school setting"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Persona_(franchise)&action=raw",
+     "quote": "core features include a group of students as the main cast, a [[silent protagonist]] similar to the mainline ''Megami Tensei'' franchise, and combat using [[#Personas|Personas]]"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8E%98%EB%A5%B4%EC%86%8C%EB%82%98_(%EC%8B%9C%EB%A6%AC%EC%A6%88)&action=raw",
+     "quote": "본 시리즈는 이변에 의해서 [[악마]]나 섀도라는 이형의 존재가 출현하게 된 현대 일본의 거리나 고등학교를 무대로 <페르소나 능력>에 눈을 뜬 주인공들이 협력해 사태를 해결로 이끄는 RPG이다"
+    },
+    {
+     "id": "S4",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8E%98%EB%A5%B4%EC%86%8C%EB%82%98_(%EC%8B%9C%EB%A6%AC%EC%A6%88)&action=raw",
+     "quote": "이 때문에 회복 시설이 학교의 양호실이나 마을의 개업 의사이거나, 회복 아이템을 약국에서 구입하거나 방어구 가게가 부티크이거나 하는 배경 등 무대 장치가 현대풍으로 되어 있다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "페르소나",
+     "Persona"
+    ],
+    "paraphrase": [
+     "가면",
+     "인격",
+     "외면의 얼굴"
+    ],
+    "claims": [
+     "모든 작품의 주인공이 고등학생이라는 단정(예외가 있을 수 있어 \"주로\" 범위로)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 946,
+   "hash": "e906f5febd0e24b6",
+   "grade": 2,
+   "path": "스포츠·게임 > e스포츠·비디오게임 > 게임 용어",
+   "original": {
+    "question": "협동 게임에서 높은 체력이나 치유 지원을 바탕으로 적의 주의와 공격을 끌어 버티는 역할은 무엇일까요?",
+    "answer": "탱커",
+    "also": [],
+    "hint": "판타지 MUD에서는 혼자든 무리든 몬스터를 먼저 공격하는 캐릭터를 가리킵니다.",
+    "explain": "탱커는 흔히 팀의 비공식 리더 역할을 맡기도 합니다."
+   },
+   "answerScope": {
+    "kind": "게임의 역할(직업군) 이름",
+    "mustDistinguish": [
+     "딜러 — 피해를 주는 역할",
+     "힐러 — 회복시키는 역할"
+    ],
+    "finalAnswers": [
+     "탱커"
+    ]
+   },
+   "purpose": "이 답을 알면 협동 게임에서 파티 구성 이야기를 알아들을 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "높은 체력·치유 지원을 바탕으로 적의 주의를 끌어 버티는 역할"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "팀의 비공식 리더를 맡기도 한다"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "",
+     "why": "몬스터를 먼저 공격해 끌어들인다는 것은 질문의 '적의 주의와 공격을 끌어'와 같은 장면이고, MUD 는 낯선 말이다",
+     "direction": "파티 구성의 세 자리(딜러·힐러 옆)와 두꺼운 갑옷 모습을 쓴다. MUD 이야기는 버린다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "파티에 이 역할과 힐러가 함께 있으면 힐러가 이 역할이 받은 피해를 회복해 주는 것이 관례다",
+     "scope": {
+      "who": "협동 게임 파티",
+      "limit": "관례 · 게임마다 다름"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "버티는 힘은 흔히 많은 체력과 갑옷·방어 장치에서 나온다",
+     "scope": {
+      "who": "이 역할의 캐릭터",
+      "limit": "대부분의 게임(세 요소 중 일부)"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Healer_(video_games)&action=raw",
+     "quote": "In parties that include both a tank and a healer, it is customary for the latter to heal any damage taken by the former."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Tank_(video_games)&action=raw",
+     "quote": "a large amount of health for absorbing damage<ref name=\"ywwr\" /> \n* damage mitigation, often accomplished through an armor or defense mechanic"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "탱커",
+     "탱크",
+     "tank"
+    ],
+    "paraphrase": [
+     "전차",
+     "고기 방패"
+    ],
+    "claims": [
+     "모든 게임에 딜·탱·힐 3역이 있다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 11312,
+   "hash": "36144481af6c617c",
+   "grade": 2,
+   "path": "인문·사회 > 경제·금융 상식 > 기업·경영 용어",
+   "original": {
+    "question": "빚의 이자는 겨우 내지만 원금을 갚지 못해 구제에 의존하는 회사를 가리키는 언론 용어는 무엇일까요?",
+    "answer": "좀비기업",
+    "also": [
+     "한계기업",
+     "좀비 컴퍼니",
+     "좀비 회사"
+    ],
+    "hint": "일본에서 자산 거품이 무너진 뒤에 생겨난 표현입니다.",
+    "explain": "좀비기업은 일본 경제의 ‘잃어버린 10년’에 은행의 지원으로 버티던 회사들을 가리켰습니다. 은행들은 이미 약해졌거나 추락 중이던 회사에도 계속 지원을 제공했습니다."
+   },
+   "answerScope": {
+    "kind": "경제 언론 용어",
+    "mustDistinguish": [
+     "부실기업 — 이미 무너진 회사 전반",
+     "워크아웃 기업 — 채무 조정 절차"
+    ],
+    "finalAnswers": [
+     "좀비기업",
+     "한계기업",
+     "좀비 컴퍼니",
+     "좀비 회사"
+    ]
+   },
+   "purpose": "이 답을 알면 빚으로 연명하는 회사가 경제에 주는 부담을 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "이자는 겨우 내고 원금은 못 갚아 구제에 기대는 회사"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "생겨난 나라와 시기는 답을 모르는 사람을 이름으로 데려가지 않는다",
+     "direction": "죽은 듯 버티며 멀쩡한 회사의 일손과 투자까지 막는다는 피해 장면으로 잇는다(되살아난 시체라는 말은 피하기)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "약해졌거나 추락 중이던 회사에도",
+     "why": "failing 을 옮긴 번역 투 — 회사에 \"추락 중\"은 어색함",
+     "direction": "\"추락 중\"을 버리고 은행 지원이 이어졌다는 말로 다듬거나, 건강한 회사의 투자·고용이 줄었다는 연구를 보탠다",
+     "uses": [
+      "F3",
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "significance",
+     "text": "일본 연구에서 이런 회사 비중이 높은 업종일수록 건강한 회사의 투자와 고용 증가가 낮았다",
+     "scope": {
+      "who": "일본의 업종별 기업 자료",
+      "limit": "카바예로·호시·카시압 연구(1990년대 일본)"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "significance",
+     "text": "망했어야 할 회사가 계속 영업하면 낮은 임금에 건강한 회사로 갔을 일손을 붙들어 둔다",
+     "scope": {
+      "who": "파산했어야 하는 회사",
+      "limit": "연구를 소개한 글의 설명"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "일본 은행들은 약해지거나 무너져 가는 기업에도 지원을 이어 갔다",
+     "scope": {
+      "who": "일본 은행",
+      "limit": "거품 붕괴 뒤 잃어버린 10년"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://www.chicagobooth.edu/review/zombie-lending-japan",
+     "quote": "The authors find that investment and employment growth for healthy firms fell as the percentage of zombies in the industry rose."
+    },
+    {
+     "id": "S2",
+     "url": "https://www.chicagobooth.edu/review/zombie-lending-japan",
+     "quote": "When bankrupt firms continue to operate, they hang onto workers who would otherwise be willing to work for lower pay at a healthy firm."
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A2%80%EB%B9%84%EA%B8%B0%EC%97%85&action=raw",
+     "quote": "일본의 은행들은 약화되거나 추락하는 기업들에 대한 지원을 계속해나갔다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "좀비",
+     "zombie",
+     "한계기업"
+    ],
+    "paraphrase": [
+     "되살아난 시체",
+     "살아 있는 시체",
+     "걸어 다니는 시체",
+     "언데드"
+    ],
+    "claims": [
+     "생겨난 표현의 첫 사용 시기"
+    ]
+   },
+   "short": [
+    "힌트에 답의 뜻을 주지 않는 직관적 단서는 적음 — 피해 장면이 가장 안전"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 13390,
+   "hash": "33ede488b83641e8",
+   "grade": 2,
+   "path": "인문·사회 > 경제·금융 상식 > 경제 개념·지표",
+   "original": {
+    "question": "은행이 돈을 못 돌려줄까 봐 예금자들이 한꺼번에 돈을 찾으러 몰리는 현상은 무엇일까요?",
+    "answer": "뱅크런",
+    "also": [],
+    "hint": "영업을 시작하기도 전에 현금을 찾으려는 사람들이 지점 앞에 길게 줄을 선 모습을 떠올리면 됩니다.",
+    "explain": "뱅크런이 일어나면 은행이 실제로 돈을 돌려주기 어려워질 수 있습니다. 보통 자산의 일부만 현금으로 갖고 있기 때문이죠. 지급이 어려워질수록 더 많은 사람이 돈을 찾으려는 악순환이 생깁니다."
+   },
+   "answerScope": {
+    "kind": "은행 위기 현상의 이름",
+    "mustDistinguish": [
+     "지급불능 — 은행 상태",
+     "뱅크 런 아닌 디폴트 — 채무자 쪽"
+    ],
+    "finalAnswers": [
+     "뱅크런",
+     "예금 인출 사태"
+    ]
+   },
+   "purpose": "이 답을 알면 은행 위기 뉴스를 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "은행이 못 돌려줄까 봐 예금자들이 한꺼번에 찾으러 몰리는 현상"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "일부만 현금 보유 → 지급 어려움 → 더 몰리는 악순환"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "",
+     "why": "질문의 '한꺼번에 돈을 찾으러 몰리는'을 줄 선 모습으로 다시 말한다",
+     "direction": "메리 포핀스에서 아이의 2펜스 소동 장면을 쓴다(은행 앞 줄 서기는 버린다)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "영화 《메리 포핀스》에서 아이가 은행에 맡긴 동전 2펜스를 돌려 달라고 하자 다른 손님들도 돈을 달라고 나선다",
+     "scope": {
+      "who": "영화 속 장면",
+      "limit": "1910년 런던이 배경인 1964년 영화"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "은행 파산에도 예금을 일정 한도까지 보장하는 예금보험이 이 현상을 막는 장치로 쓰인다",
+     "scope": {
+      "who": "예금자",
+      "limit": "한도까지 · 완전한 방지책은 아님"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Mary_Poppins_(film)&action=raw",
+     "quote": "Michael demands them back; other customers overhear the conflict, and they all begin demanding their own money back"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Bank_run&action=raw",
+     "quote": "insure each depositor up to a certain amount, so that depositors' savings are protected even if the bank fails"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "뱅크런",
+     "뱅크 런",
+     "인출",
+     "bank run"
+    ],
+    "paraphrase": [
+     "은행 달리기",
+     "예금 빼기 소동"
+    ],
+    "claims": [
+     "SVB 인출액 등 최근 수치"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 7270,
+   "hash": "96269b1a58039347",
+   "grade": 3,
+   "path": "스포츠·게임 > e스포츠·비디오게임 > 콘솔 게임",
+   "original": {
+    "question": "물방울 모양의 괴물 슬라임을 공식 마스코트로 삼은 에닉스의 롤플레잉 게임 시리즈는 무엇일까요?",
+    "answer": "드래곤 퀘스트",
+    "also": [
+     "드래곤 워리어",
+     "드퀘",
+     "DQ"
+    ],
+    "hint": "1988년 나온 세 번째 편은 발매 첫날 100만 개 넘게 팔렸습니다.",
+    "explain": "1988년 3편 발매 때 게임을 사려고 학교를 빠진 학생들이 붙잡히는 소동이 있었습니다. 이후 에닉스는 스스로 새 편을 주말에 내기로 했으며, 법으로 평일 발매를 막은 것은 아닙니다."
+   },
+   "answerScope": {
+    "kind": "일본 RPG 시리즈 이름",
+    "mustDistinguish": [
+     "파이널 판타지 — 슬라임 마스코트가 아니다"
+    ],
+    "finalAnswers": [
+     "드래곤 퀘스트",
+     "드래곤 워리어",
+     "드퀘",
+     "DQ",
+     "드래곤 퀘스트 시리즈"
+    ]
+   },
+   "purpose": "이 답을 알면 일본 RPG의 대표 시리즈와 만든 사람들을 알 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "슬라임이 마스코트인 에닉스의 롤플레잉 시리즈"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "3편 발매 때 학교 빠진 학생 소동과 주말 발매 결정"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "발매 첫날 판매량은 다른 인기 시리즈에도 떠올릴 수 있는 이력이라 이름으로 이어지지 않는다",
+     "direction": "만화가 토리야마 아키라가 캐릭터를 그렸다는 연결(작품명은 쓰지 않는다)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "캐릭터는 토리야마 아키라, 음악은 스기야마 고이치, 시나리오·게임 설계는 호리이 유지가 주로 맡았다",
+     "scope": {
+      "who": "시리즈의 대부분 작품",
+      "limit": "2024년까지 · 캐릭터·음악 담당은 별세 전까지"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Dragon_Quest&action=raw",
+     "quote": "All games in the series as of 2024 involve scenario writer and game designer [[Yuji Horii]], and prior to their deaths, character designer [[Akira Toriyama]] and music composer [[Koichi Sugiyama]] have handled their respective roles on most games in the series"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "드래곤 퀘스트",
+     "드퀘",
+     "DQ",
+     "드래곤 워리어",
+     "드래곤",
+     "퀘스트"
+    ],
+    "paraphrase": [
+     "용",
+     "모험 임무"
+    ],
+    "claims": [
+     "일본의 국민 게임 1위 등 순위",
+     "토리야마의 대표 만화 제목(답의 글자와 겹침)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 1632,
+   "hash": "b631120d601482b1",
+   "grade": 2,
+   "path": "스포츠·게임 > e스포츠·비디오게임 > 고전 게임(1980~90년대)",
+   "original": {
+    "question": "오락실 같은 공공장소에서 동전을 넣고 즐기는 업소용 게임을 무엇이라고 할까요?",
+    "answer": "아케이드 게임",
+    "also": [
+     "아케이드",
+     "아케이드 게임기"
+    ],
+    "hint": "버튼과 조이스틱을 조작하며, 짧은 단계와 빠르게 높아지는 난이도가 특징입니다.",
+    "explain": "1972년 《퐁》이 상업적으로 성공하면서 많은 동전 게임기 제조사가 시장에 뛰어들었습니다."
+   },
+   "answerScope": {
+    "kind": "게임 종류(업소용) 이름",
+    "mustDistinguish": [
+     "콘솔 게임 — 집에서 하는 것인지",
+     "온라인 게임"
+    ],
+    "finalAnswers": [
+     "아케이드 게임",
+     "아케이드",
+     "아케이드 게임기",
+     "오락실 게임",
+     "코인 투입 게임"
+    ]
+   },
+   "purpose": "이 답을 알면 오락실 게임과 가정용 게임을 구별해 말할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "오락실 같은 공공장소에서 동전을 넣고 즐기는 업소용 게임"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1972년 퐁의 성공 뒤 동전 게임기 제조사가 뛰어듦"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "",
+     "why": "버튼 · 조이스틱 · 어려워지는 단계는 질문의 오락실 게임 장면으로 되돌아온다",
+     "direction": "기록판에 영어 머리글자를 남기려고 겨루던 장면과 《팩맨》 같은 대표 게임을 보인다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "높은 점수를 내면 기계에 이름 머리글자를 남길 수 있는 게임이 많다",
+     "scope": {
+      "who": "최고 점수를 낸 참여자",
+      "limit": "일부 기계는 안 됨"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "《팩맨》 기계는 업소용 게임 판매 상위 목록에 40만 대로 올라 있는 대표작이다",
+     "scope": {
+      "who": "황금기의 대표 게임",
+      "limit": "1978~80년대 초"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Score_(video_games)&action=raw",
+     "quote": "are able to enter their [[initials]] or name into the machine"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Golden_age_of_arcade_video_games&action=raw",
+     "quote": "* ''[[Pac-Man]]'' (400,000)"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "아케이드",
+     "오락실",
+     "코인",
+     "arcade"
+    ],
+    "paraphrase": [
+     "동전 넣는 게임",
+     "아치형 상점가"
+    ],
+    "claims": [
+     "모든 기계가 이름을 남긴다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12464,
+   "hash": "ad9415d24b502007",
+   "grade": 3,
+   "path": "인문·사회 > 경제·금융 상식 > 기업·경영 용어",
+   "original": {
+    "question": "한 회사가 내놓은 새 상품 때문에 그 회사의 기존 상품 판매가 줄어드는 현상은 무엇일까요?",
+    "answer": "카니발리제이션",
+    "also": [
+     "자기잠식",
+     "자기시장잠식",
+     "제살깎기",
+     "자기잠식 효과"
+    ],
+    "hint": "신상품의 수익성을 따질 때는 기존 상품에서 줄어들 이익을 빼야 합니다.",
+    "explain": "카니발리제이션은 상품을 새로 내놓지 않아도 일어납니다. 소매업체가 지점을 서로 너무 가까운 곳에 열면 두 지점이 같은 손님을 놓고 경쟁할 수 있습니다."
+   },
+   "answerScope": {
+    "kind": "경영 용어",
+    "mustDistinguish": [
+     "수요 대체 — 다른 회사 상품에 밀리는 것과 구별(같은 회사 안)",
+     "레드오션"
+    ],
+    "finalAnswers": [
+     "카니발리제이션",
+     "자기잠식",
+     "자기시장잠식",
+     "제살깎기",
+     "자기잠식 효과",
+     "카니발라이제이션"
+    ]
+   },
+   "purpose": "이 답을 알면 신상품이 자기 회사 매출을 깎는 문제를 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "새 상품 때문에 그 회사 기존 상품 판매가 주는 현상"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "신상품 없이도 지점을 너무 가까이 열면 같은 손님을 놓고 경쟁"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "",
+     "why": "기존 상품에서 줄어드는 이익은 질문의 '기존 상품 판매가 줄어드는'을 다시 말한 것이다",
+     "direction": "애플이 아이폰을 내놓으며 자기네 아이팟이 밀려날 것을 내다본 장면을 쓴다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "2009년 애플 재무책임자는 아이팟 터치와 아이폰으로 스스로 몫을 가져가면서 기존 MP3 플레이어 판매가 시간이 지나며 줄 것을 예상한다고 말했다",
+     "scope": {
+      "who": "애플 최고재무책임자의 발언",
+      "limit": "2009년 6월"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "2010년 중반에 아이폰 판매가 아이팟 판매를 넘어섰다",
+     "scope": {
+      "who": "애플 제품",
+      "limit": "2010년 중반"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=IPod&action=raw",
+     "quote": "We expect our traditional MP3 players to decline over time as we cannibalize ourselves with the iPod Touch and the iPhone."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=IPod&action=raw",
+     "quote": "During the middle of 2010, iPhone sales overtook those of the iPod."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "카니발",
+     "자기잠식",
+     "제살",
+     "잠식",
+     "cannibal"
+    ],
+    "paraphrase": [
+     "제 살 깎아먹기",
+     "식인",
+     "동족을 잡아먹",
+     "자기 밥그릇"
+    ],
+    "claims": [
+     "아이팟 감소의 유일한 원인이 아이폰"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 5340,
+   "hash": "0a58e3b0151194f4",
+   "grade": 2,
+   "path": "스포츠·게임 > e스포츠·비디오게임 > 게임 용어",
+   "original": {
+    "question": "영화 '제리 맥과이어'에서 로드 티드웰과 제리가 전화로 거듭 외친 대사로, 스타크래프트의 자원 증가 치트키가 된 말은 무엇일까요?",
+    "answer": "쇼 미 더 머니",
+    "also": [
+     "show me the money"
+    ],
+    "hint": "티드웰을 연기한 쿠바 구딩 주니어는 이 배역으로 아카데미 남우조연상을 받았습니다.",
+    "explain": "이 대사는 미국영화연구소 AFI의 '영화 명대사 100'에서 25위에 올랐습니다."
+   },
+   "answerScope": {
+    "kind": "영화 대사이자 게임 치트 문구",
+    "mustDistinguish": [
+     "You had me at hello — 전화로 외치는 말인지"
+    ],
+    "finalAnswers": [
+     "쇼 미 더 머니",
+     "show me the money"
+    ]
+   },
+   "purpose": "이 답을 알면 영화 명대사가 게임 치트키로 넘어간 맥락을 알 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "제리 맥과이어의 전화 장면에서 외치는 대사 · 스타크래프트 자원 치트키"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "AFI 명대사 100의 25위"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "배우의 수상 이력은 답을 모르는 사람을 대사로 데려가지 않는다",
+     "direction": "계약금을 제대로 받고 싶은 풋볼 선수가 에이전트에게 말을 따라 외치게 하는 장면을 쓴다(영어 뜻은 말하지 않기)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "context",
+     "text": "로드 티드웰은 애리조나 카디널스의 와이드 리시버이고 제리는 그의 에이전트다",
+     "scope": {
+      "who": "영화 속 인물",
+      "limit": "영화 설정"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "티드웰은 마침내 1,120만 달러 계약을 따낸 것을 방송 중에 알게 된다",
+     "scope": {
+      "who": "영화 속 인물",
+      "limit": "영화 결말"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Jerry_Maguire&action=raw",
+     "quote": "Jerry begins calling his clients to keep them for himself, and begins with [[Arizona Cardinals]] wide receiver Rod Tidwell."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Jerry_Maguire&action=raw",
+     "quote": "Rod learns Jerry secured him a $11.2 million contract"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "쇼 미 더",
+     "show me",
+     "money",
+     "머니"
+    ],
+    "paraphrase": [
+     "돈을 보여",
+     "돈 좀 보여",
+     "돈을 내놔"
+    ],
+    "claims": [
+     "치트를 쓰면 늘어나는 자원의 정확한 수치"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 5802,
+   "hash": "fce7f44972ee8a00",
+   "grade": 2,
+   "path": "스포츠·게임 > e스포츠·비디오게임 > 콘솔 게임",
+   "original": {
+    "question": "적을 빨아들여 그 능력을 베끼며 분홍색 동그란 몸의 닌텐도 캐릭터는 누구일까요?",
+    "answer": "커비",
+    "also": [],
+    "hint": "개발 중에는 '포포포'라고 불렸습니다.",
+    "explain": "사쿠라이는 처음부터 분홍색을 생각했지만 미야모토는 노란색을 떠올렸습니다. 첫 게임보이 작품에서는 흑백 화면 때문에 하얗게 보였습니다."
+   },
+   "answerScope": {
+    "kind": "게임 캐릭터",
+    "mustDistinguish": [
+     "요시 — 혀로 먹는다",
+     "푸린 — 포켓몬"
+    ],
+    "finalAnswers": [
+     "커비"
+    ]
+   },
+   "purpose": "이 답을 알면 적을 빨아들여 능력을 쓰는 캐릭터 게임을 이해할 수 있다",
+   "rewrite": [
+    "question",
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "분홍색 구상과 미야모토의 노란색 · 게임보이 흑백에서 하얗게 보임"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "voice",
+     "text": "능력을 베끼며 분홍색 동그란 몸의",
+     "why": "'베끼며' 뒤에 이어지는 서술어가 없어 문장이 어긋난다",
+     "direction": "\"능력을 베끼며\"를 끊지 말고 \"적을 빨아들여 그 능력을 베끼는, 분홍색 동그란 몸의\" 꼴로 문장을 잇는다",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "개발 중의 가칭은 답을 모르는 사람에게 이어지지 않는다",
+     "direction": "공기를 들이마셔 풍선처럼 떠오르는 모습과 음식을 훔친 왕을 쫓는 이야기를 쓴다",
+     "uses": [
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "적이나 물건을 빨아들여 내뱉을 수 있고, 빨아들인 적의 능력을 베낀다",
+     "scope": {
+      "who": "이 캐릭터",
+      "limit": "시리즈 대표 능력"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "공기를 들이마셔 몸을 부풀려 장애물 위를 떠다닌다",
+     "scope": {
+      "who": "이 캐릭터",
+      "limit": "대표 능력"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "첫 게임에서 음식을 몽땅 훔친 디디디 대왕을 쫓아 음식을 되찾는다",
+     "scope": {
+      "who": "첫 작품의 이야기",
+      "limit": "1992년 게임보이 작품"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Kirby_(character)&action=raw",
+     "quote": "His Copy Ability grants him the power to adopt the abilities of the creatures he inhales"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Kirby_(character)&action=raw",
+     "quote": "as well as the ability to suck in air to float over obstacles"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Kirby's_Dream_Land&action=raw",
+     "quote": "Dedede]] and his minions swoop down from his castle on Mt. Dedede and steal all the food in Dream Land"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "커비",
+     "Kirby"
+    ],
+    "paraphrase": [
+     "포포포"
+    ],
+    "claims": [
+     "이름이 청소기 회사에서 왔다는 설"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 10952,
+   "hash": "e115571b6449fcce",
+   "grade": 3,
+   "path": "스포츠·게임 > e스포츠·비디오게임 > 게임 용어",
+   "original": {
+    "question": "게임의 이야기를 한 차례 끝낸 뒤 열리는 별도의 재시작 모드를 무엇이라고 할까요?",
+    "answer": "뉴 게임 플러스",
+    "also": [
+     "NG+",
+     "2회차 모드"
+    ],
+    "hint": "이 모드의 명칭은 1995년 역할수행 게임 《크로노 트리거》에서 생겼습니다.",
+    "explain": "뉴 게임 플러스는 역할수행 게임에서 가장 흔히 볼 수 있습니다. 이 모드에서 난도를 올리는 게임도 많습니다."
+   },
+   "answerScope": {
+    "kind": "게임 모드 이름",
+    "mustDistinguish": [
+     "하드 모드 — 다시 처음부터인지와 이어받기",
+     "세이브 로드 — 새로 시작이 아니다"
+    ],
+    "finalAnswers": [
+     "뉴 게임 플러스",
+     "NG+",
+     "2회차 모드",
+     "New Game Plus",
+     "New Game+"
+    ]
+   },
+   "purpose": "이 답을 알면 게임을 두 번째 돌리는 방식을 알아들을 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "이야기를 끝낸 뒤 열리는 별도 재시작 모드"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "역할수행 게임에서 가장 흔함 · 난도를 올리는 게임이 많음"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "이름이 처음 쓰인 작품은 답을 모르는 사람에게 이어지지 않는다",
+     "direction": "다 키운 주인공과 장비를 들고 첫 장면으로 돌아가는 모습을 그린다",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "지난 판이 끝났을 때의 능력치와 장비를 그대로 가지고 새 게임을 시작한다",
+     "scope": {
+      "who": "이 모드를 쓰는 참여자",
+      "limit": "게임마다 이어받는 범위가 다름"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "여러 결말이 있는 게임은 이 모드로 다른 결말을 볼 수 있게 하기도 한다",
+     "scope": {
+      "who": "일부 게임",
+      "limit": "크로노 트리거 등"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=New_Game_Plus&action=raw",
+     "quote": "start the new game with the statistics and equipment with which they ended the last game"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=New_Game_Plus&action=raw",
+     "quote": "Games with multiple endings, such as ''Chrono Trigger''"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "뉴 게임",
+     "플러스",
+     "NG+",
+     "2회차",
+     "회차",
+     "Plus"
+    ],
+    "paraphrase": [
+     "새 게임 더하기",
+     "두 번째 도전"
+    ],
+    "claims": [
+     "모든 게임이 난도를 올린다"
+    ]
+   },
+   "short": []
+  }
+ ]
+}
