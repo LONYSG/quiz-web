@@ -274,7 +274,13 @@ interface Srv {
   healthy: boolean;
   live: { online: number; rooms: number; soloActive: number } | null;
   restartPlan: { at: string; minutes: number } | null;
+  deployPlan?: {
+    plan: { due: string; sha: string; state: string; noticeMissing: boolean } | null;
+    last: { due: string; sha: string; result: string; reason: string | null; cutSec: number | null; rolledBack: boolean } | null;
+  };
 }
+const PLAN_KO: Record<string, string> = { set: '예약됨', announced: '공지 중', preparing: '조립하는 중', ready: '조립 끝', running: '올리는 중' };
+const PLAN_END_KO: Record<string, string> = { done: '성공', cancelled: '취소', failed: '실패' };
 function Server() {
   const d = usePoll(() => get<Srv>('/api/server'), 30_000);
   const [ask, setAsk] = useState(false);
@@ -327,6 +333,26 @@ function Server() {
         예약 취소
       </button>
     </Row>
+  );
+  // ★★★ R175 — 새벽 자동 업데이트: 걸린 예약 · 지난 결과(둘 다 없으면 줄 없음 · 휴대폰은 [다시 켜기] 아래 상자로 — 첫 화면에서 밀지 않게)
+  const dp = d.data?.deployPlan;
+  const deployRows = dp && (
+    <>
+      {dp.plan && (
+        <Row k="업데이트 예약" wrap>
+          <b>{when(dp.plan.due)}</b> <span className="mono">{dp.plan.sha}</span> <span className="qa-nobr">{PLAN_KO[dp.plan.state] ?? dp.plan.state}</span>
+          {dp.plan.noticeMissing && <b className="bad qa-nobr"> 공지가 안 떴어요</b>}
+        </Row>
+      )}
+      {dp.last && (
+        <Row k="지난 업데이트" wrap>
+          <b className={dp.last.result === 'failed' ? 'bad' : undefined}>{PLAN_END_KO[dp.last.result] ?? dp.last.result}</b> <span className="qa-nobr">{when(dp.last.due)}</span>
+          {dp.last.cutSec !== null && <span className="qa-nobr"> · 끊김 {dp.last.cutSec}초</span>}
+          {dp.last.rolledBack && <span className="qa-nobr"> · 되돌림</span>}
+          {dp.last.reason && <span className="dim"> {dp.last.reason}</span>}
+        </Row>
+      )}
+    </>
   );
   const restartBox = (
     <>
@@ -393,6 +419,7 @@ function Server() {
             )}
           </Row>
         )}
+        {!mobile && deployRows}
         {!mobile && planRow}
       </Sec>
       {/* 따로 상자(거르기 줄과 같은 꼴) — 게임 서버 칸 안에 넣으면 › 때문에 값 세로선이 어긋난다(정렬 A2 14.7px · tmp/r151/a.md) */}
@@ -415,6 +442,7 @@ function Server() {
           </Row>
         </div>
       )}
+      {mobile && (dp?.plan || dp?.last) && <div className="qa-box">{deployRows}</div>}
       {!mobile && (
         <section className="qa-sec">
           <div className="qa-sec-head">

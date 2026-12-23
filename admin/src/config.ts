@@ -22,6 +22,8 @@ export interface AdminConfig {
   cookieSecure: boolean;
   /** 자료 폴더(데스크탑 상태 · 할 일) */
   dataDir: string;
+  /** ★ R175 — 새벽 예약 배포의 상태 파일(읽기만 · ops/server/deploy-plan.mjs 가 쓴다) */
+  planDir: string;
   /** 명령 층 — real(sudo 고정 명령) · fake(시험 — 부른 인자만 적어 둔다) */
   cmdMode: 'real' | 'fake';
   /** 데스크탑 깨우기 물리적 주소 */
@@ -57,6 +59,7 @@ export function loadConfig(): AdminConfig {
     sessionSecret: env('ADMIN_SESSION_SECRET'),
     cookieSecure: env('ADMIN_COOKIE_SECURE', '1') !== '0',
     dataDir: env('ADMIN_DATA_DIR', '/var/lib/quizdojang-admin'),
+    planDir: env('ADMIN_PLAN_DIR', '/var/lib/quizdojang-plan'),
     cmdMode: cmd === 'fake' ? 'fake' : 'real',
     desktopMac: env('ADMIN_DESKTOP_MAC'),
     webDir: env('ADMIN_WEB_DIR', path.join(HERE, 'web')),

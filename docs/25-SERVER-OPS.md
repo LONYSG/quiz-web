@@ -79,6 +79,12 @@
 6. 릴리스 폴더는 최근 3개만 남김. 무엇을 언제 올렸는지 `/srv/quizdojang/deploy.log`.
 7. ★★★ R168 — 사람이 하고 있는지 **두 번** 본다: 시작할 때 · 조립이 끝나 끄기 바로 전(그 사이 시작했으면 아무것도 안 바꾸고 멈춤 — 기다리며 다시 보는 고리는 없다). 수는 `/healthz` 의 `rooms` · `solo`(도는 판 · 멈춘 판은 뺌). 스크립트를 고치면 실 서버에 `07-deploy-install.sh` 를 다시 돌려야 반영된다.
 8. ★★★ R169 — 방이 있는데 올릴 때(`--force`)와 되돌리기 때: 끄기 바로 전에 게임 서버 안쪽 길 `POST /internal/admin/restarting`(루프백 + ADMIN_INTERNAL_SECRET)을 불러 방 사람들에게 "서버가 곧 다시 켜져요 …" 토스트를 띄우고 8초 뒤 끈다. 옛 서버이거나 실패하면 그냥 지나간다. 장치를 다시 깔아야 듣는다(07-deploy-install.sh).
+9. ★★★ R175 — **새벽 예약**(방이 있어 바로 못 올릴 때): `sudo quizdojang-plan set <커밋>` · `show` · `cancel`. 예약은 늘 하나.
+   - 04:00 커밋 고정 + 공지 켬 → 04:50 미리 조립 → 05:00 한 번(방이 있어도). 04:00 을 넘겨 걸면 다음 날. 04:00 뒤에는 커밋을 못 바꾼다(취소는 된다).
+   - 그날 취소(서버 그대로 · "미뤄졌어요" · 자동 재시도 없음): 새벽 백업 없음 · 조립 실패 · 마이그레이션 확인 실패 · 05:00 에 서버가 꺼져 있었음 · 공지를 못 띄웠는데 하는 사람이 있음.
+   - 시각 = `/etc/quizdojang/plan.env` `DEPLOY_TIME`(04:45~05:30) · 상태 `/var/lib/quizdojang-plan/`(plan.json · last.json · plan.log 결과 한 줄 · deploy-out.log 출력). 타이머 `quizdojang-plan.timer` 는 예약이 있을 때만 1분마다.
+   - 05:00 에 걸린 보안 업데이트 재부팅은 배포와 겹치면 하루 미룬다. 예약이 있으면 바로 올리기는 멈춘다(`--force` 면 감).
+   - 장치 깔기: `scp ops/server/04-release.sh ops/server/deploy-plan.mjs quizdojang:/tmp/` 뒤 `ssh quizdojang 'sudo bash -s' < ops/server/07-deploy-install.sh`. 시험: `scripts/deploy-plan.test.mjs`(vitest) · `scripts/deploy-sh-check.sh`(리눅스).
 
 - 지금의 `scripts/play.mjs` · `ops.bat` 은 윈도우 · Docker 전제다(새 창 띄우기 · Docker Desktop). 리눅스에서는 쓰지 않는다. 문항 풀 적재 등 play.mjs 가 켤 때 하던 일(주제 세트 · 노래 · OX 적재)이 무엇인지 MAIN 이 추려 `quizdojang-deploy` 에 같은 순서로 넣는다 → **MAIN 라운드 하나**(R130 뒤): "리눅스 서버용 올리기 · 백업 · 상태 스크립트를 저장소에(`ops/server/`) · docs/11-DEPLOY · docs/16 실 반영 절 갱신".
 - 그 전까지는 설계 창이 SSH 로 손으로 같은 순서를 밟는다.

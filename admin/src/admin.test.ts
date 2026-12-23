@@ -14,7 +14,7 @@ import { cleanSettings, DEFAULT_SETTINGS, detect, isQuiet } from './alerts.js';
 import { b64u, encrypt, makeVapidKeys, subProblem, unb64u, vapidHeader } from './push.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-import { DESKTOP_JOBS, readJobs, writeJobs } from './routes/ops.js';
+import { DESKTOP_JOBS, readDeployPlan, readJobs, writeJobs } from './routes/ops.js';
 import { cookieHeader } from './app.js';
 import { internalAllowed } from '../../server/src/security/internalGate.js';
 import { grantProblem, isSuspended, makeTempPassword, parseLoginList, requiredNoteProblem, suspendedMessage, TEMP_PASSWORD_ALPHABET } from '../../shared/src/adminRules.js';
@@ -351,5 +351,21 @@ describe('R150 한도 지킴이 — 기록 줄 · 다음 재시도 · gpt 한도
     const t9 = new Date(now.getTime() + 9 * 60_000);
     const old = detect(a0.next, { now: t9, desk: desk(false, [L('limit-watch: restarting after usage limit - session aaaa0001')], t9), healthy: true });
     expect(old.alerts.map((a) => a.kind)).toEqual(['gone']); // 5분이 지난 지킴이 줄은 덮지 않는다(다시 띄우기가 안 된 것)
+  });
+});
+
+describe('R175 새벽 예약 배포 — 관리 화면이 읽는 것', () => {
+  it('파일이 없거나 깨지면 null · 있으면 상태와 지난 결과(비밀 가림)', () => {
+    const d = mkdtempSync(path.join(os.tmpdir(), 'qd-plan-'));
+    expect(readDeployPlan(d)).toEqual({ plan: null, last: null });
+    writeFileSync(path.join(d, 'plan.json'), '{깨짐');
+    expect(readDeployPlan(d).plan).toBe(null);
+    const due = Date.parse('2026-12-24T05:00:00+09:00');
+    writeFileSync(path.join(d, 'plan.json'), JSON.stringify({ id: 'x', due, sha: 'aaaaaaa1', state: 'announced', pinnedAt: 1, noticeAt: null }));
+    writeFileSync(path.join(d, 'last.json'), JSON.stringify({ due, sha: 'bbbbbbb2', result: 'failed', reason: '멈춤 password=hunter2', cutSec: 44, rolledBack: true }));
+    const r = readDeployPlan(d);
+    expect(r.plan).toEqual({ due: '2026-12-23T20:00:00.000Z', sha: 'aaaaaaa1', state: 'announced', noticeMissing: true });
+    expect(r.last).toMatchObject({ result: 'failed', cutSec: 44, rolledBack: true });
+    expect(r.last?.reason).not.toContain('hunter2');
   });
 });

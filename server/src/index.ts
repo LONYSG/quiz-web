@@ -7,7 +7,7 @@
 // 현재 구현 상태는 docs/05-STATUS.md 를 본다.
 // =============================================================================
 
-import { adminHostBlock, adminInternalRouter } from './adminBridge.js';
+import { adminHostBlock, adminInternalRouter, testUpdateFor } from './adminBridge.js';
 import { createServer } from 'node:http';
 import path from 'node:path';
 import express from 'express';
@@ -202,6 +202,15 @@ async function main(): Promise<void> {
       }
       soloTestNextIds.set(body.accountId, ids);
       res.json({ ok: true, n: ids.length });
+    });
+    // ★★★ R175 — 한 계정에게만 업데이트 공지를 켜고 끈다(여러 화면을 한 서버에서 나란히 잴 때 · 같은 조건)
+    app.post('/debug/site-update', (req, res) => {
+      const body = (req.body ?? {}) as { accountId?: unknown; at?: unknown };
+      if (!clientIp(req).local || typeof body.accountId !== 'string') {
+        res.status(404).json({ ok: false });
+        return;
+      }
+      res.json({ ok: true, n: testUpdateFor(body.accountId, typeof body.at === 'number' ? body.at : null) });
     });
     // ★★★ R168 — 검사 도구가 SIGTERM 과 같은 길로 끈다(윈도우의 kill 은 신호가 아니라 곧바로 죽임이라 이 길이 없으면 못 잰다 · 같은 조건)
     app.post('/debug/shutdown', (req, res) => {

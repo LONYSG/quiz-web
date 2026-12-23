@@ -1778,7 +1778,7 @@ button.primary kbd {
   grid-template-columns: clamp(190px, 15vw, 300px) minmax(0, 1fr) clamp(190px, 15vw, 300px);
   gap: 10px;
   /* ★ 위 10 + 상단 바 40 + 8 + 아래 12 = 70 */
-  height: calc(100vh - 70px);
+  height: calc(100vh - var(--ub, 0px) - 70px);
   min-height: 0;
 }
 .seats {
@@ -2665,8 +2665,8 @@ body {
 /* ── ★★ 방 밖 화면 (로그인 · 회원가입 · 방 목록) — 스크롤 없이 화면 가운데
    ★ 옛 결함: .wrap 아래 여백이 180px(토스트 완충)이라 내용이 짧아도 화면을 넘었다 (R039 1장) */
 .wrap.narrow {
-  min-height: 100vh;
-  min-height: 100dvh;
+  min-height: calc(100vh - var(--ub, 0px));
+  min-height: calc(100dvh - var(--ub, 0px));
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -2862,7 +2862,7 @@ body {
   :where(.ui-mobile) .room{
     display: flex;
     flex-direction: column;
-    min-height: calc(100dvh - 18px);
+    min-height: calc(100dvh - var(--ub, 0px) - 18px);
   }
   :where(.ui-mobile) .room .stage{
     flex: 1 1 auto;
@@ -8491,7 +8491,7 @@ button.preset.shake {
 :where(.ui-pc) .mg-card {
   /* ★ R101 — 채팅 최소 = .room --chat-min-h(6줄) · PC 맞춤(--fit-cut)만큼 더 줄인다 */
   --mg-chat-min: var(--chat-min-h, 170px);
-  --mg-fit: calc(100vh - 78px - var(--mg-chat-min) - var(--fit-cut, 0px));
+  --mg-fit: calc(100vh - var(--ub, 0px) - 78px - var(--mg-chat-min) - var(--fit-cut, 0px));
 }
 :where(.ui-pc) .mg-card .photo-frame {
   /* ★★★ R144 B — 막대(6 + 칸 사이 10) 몫을 사진으로: 242 → 226 */
@@ -10941,7 +10941,7 @@ button.manage-row .manage-val { display: inline-flex; align-items: center; gap: 
 
 /* ── PC — 휴대폰 판을 두 칸으로(왼쪽 로비 · 오른쪽 목록 · 위 오른쪽 [친구] · [☰]) */
 :where(.ui-pc) .wrap.narrow.home-wide.gb-main { max-width: 920px; }
-:where(.ui-pc) .gb-pc .gb-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; min-height: min(640px, calc(100dvh - 90px - var(--contact-h, 0px))); }
+:where(.ui-pc) .gb-pc .gb-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; min-height: min(640px, calc(100dvh - var(--ub, 0px) - 90px - var(--contact-h, 0px))); }
 /* ★★★ R139 1-H — 맨 아래 연락처 줄 몫(줄 높이 + 위 여백)을 두 열 높이에서 뺀다(1280×720 에서 15px 넘쳤다) */
 :where(.ui-pc) .gb-pc:has(> .contact-home) { --contact-h: calc(0.78rem * 1.4 + 8px); }
 :where(.ui-pc) .gb-pc .gb-dir { min-height: 0; }
@@ -11182,7 +11182,7 @@ button.solo-item kbd { font-size: 0.7rem; }
    · 틀린 문제 카드 = 카드 안쪽 여백 하나(0-2 --pad-card) · 문제 – 정답 – 해설 사이 간격 하나 · 문제 사이 = 옅은 선 + 덩어리 간격(--gap-block)
    · 끝 화면은 화면 높이에 묶는다(긴 틀린 문제는 그 카드 안에서만 내려 본다 — 문서 스크롤 없음 · [로비] [다시] 늘 보임)
    ============================================================================= */
-.wrap.narrow.gb-main:has(.solo-end) { height: 100vh; height: 100dvh; }
+.wrap.narrow.gb-main:has(.solo-end) { height: calc(100vh - var(--ub, 0px)); height: calc(100dvh - var(--ub, 0px)); }
 .solo-screen.solo-end { gap: var(--gap-block); }
 .solo-result { display: flex; flex-direction: column; gap: var(--gap-block); }
 .solo-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
@@ -11631,7 +11631,7 @@ button.solo-royal-btn { margin: 0; min-width: 3.4em; }
   :where(.ui-mobile) .room-lobby .room-head { margin-bottom: 4px; }
   :where(.ui-mobile) .room-lobby .center { gap: 6px; }
   :where(.ui-mobile) .wrap:has(.room-lobby) { padding-bottom: 8px; }
-  :where(.ui-mobile) .room-lobby { min-height: calc(100dvh - 16px); }
+  :where(.ui-mobile) .room-lobby { min-height: calc(100dvh - var(--ub, 0px) - 16px); }
 }
 /* ★★ R132 B-3 — 로그인 · 가입 화면(로그인 전)이 낮은 화면에서 넘쳤다: 360×600 18 · 48px · PC 1280×600 32 · 60px · 1366×620 12 · 40px(로고 칸 + 카드 + 바닥 줄 — [로그인] 단추는 화면 안).
    높이 700 이하에서만 여백을 좁힌다(PC · 휴대폰 같이): 바깥 위아래 16 → 8 · 로고 칸 아래 14 → 8 · 로고 글자 위 12 → 8(휴대폰은 이미 8) · 안내 줄 아래 12 → 8 · 탭 아래 16 → 10
@@ -12077,7 +12077,7 @@ button.pop-back {
    채팅은 남는 자리를 받는다(입력 줄 + 두 줄 아래로는 안 줄어듦) · 도구 = 한 줄 6칸(DrawStage compact) · 낮은 휴대폰(높이 ≤ 760)은 머리 줄도 한 줄.
    ============================================================================= */
 :where(.ui-mobile) .room[data-state='DRAW'] {
-  height: calc(100dvh - 18px);
+  height: calc(100dvh - var(--ub, 0px) - 18px);
   min-height: 0;
 }
 :where(.ui-mobile) .room[data-state='DRAW'] .stage,
@@ -12101,7 +12101,7 @@ button.pop-back {
    판 안 그림 · 칸은 남는 높이에 맞춰 줄고(비율 유지 · 아래 판마다) · 높은 휴대폰에서는 단추 · 글자 · 그림이 남는 높이만큼 커진다(아래 판마다 — 빈 칸만 늘리지 않는다).
    ============================================================================= */
 :where(.ui-mobile) .room[data-state='MINIGAME'] {
-  height: calc(100dvh - 18px);
+  height: calc(100dvh - var(--ub, 0px) - 18px);
   min-height: 0;
   --mg-chat-lines: 3;
 }
@@ -12693,7 +12693,7 @@ html.tab-land.kb-open .room.kb-fit[data-state='MINIGAME'] .quiz-stage.photoyear-
    설명 · 변론은 채팅 안 시스템 줄) · 맨 아래 = 할 일 칸(채팅 입력 자리 — 단계마다 바뀜 · LiarStage LiarDock).
    ============================================================================= */
 :where(.ui-mobile) .room[data-state='LIAR'] {
-  height: calc(100dvh - 18px);
+  height: calc(100dvh - var(--ub, 0px) - 18px);
   min-height: 0;
 }
 :where(.ui-mobile) .room[data-state='LIAR'] .stage,
@@ -13554,7 +13554,7 @@ html.phone-land .rotate-ask {
    ============================================================================= */
 html.tab-land { --tab-chat-w: clamp(300px, 34vw, 420px); }
 html.tab-land .room:not(.kb-fit) {
-  height: calc(100dvh - 18px);
+  height: calc(100dvh - var(--ub, 0px) - 18px);
   min-height: 0;
 }
 html.tab-land .room .stage {
@@ -13666,8 +13666,8 @@ html.tab-land #draw-chat-btn { display: none; }
    고침: 첫 화면 틀 = 화면 높이(넘으면 목록 칸 안에서 스크롤 — docs/27 §1) · PC 두 열 줄은 남는 높이까지.
    ============================================================================= */
 .wrap.narrow.gb-main:has(> .gb-home) {
-  height: 100vh;
-  height: 100dvh;
+  height: calc(100vh - var(--ub, 0px));
+  height: calc(100dvh - var(--ub, 0px));
   min-height: 0;
 }
 :where(.ui-pc) .gb-pc .gb-cols { grid-template-rows: minmax(0, 1fr); }
@@ -13854,7 +13854,7 @@ html[data-form='phone']:not(.kb-open) .solo-screen.solo-play.solo-fit-wide { jus
    → 높이를 고정하지 않고 바닥(min-height)만: 글자와 같은 단위(15rem ~ 18.75rem = 뿌리 16px 에서 240 ~ 300 그대로)로 화면 높이를 따라 · 내용이 바닥보다 크면(가장 긴 문제 + 힌트 + 초성)
    그때만 카드가 자란다(정답 공개와 같은 방식 · 위 끝 = 화면 − 목숨 줄 · 입력 줄) · 아이템을 안 쓴 문제끼리는 [포기] · 입력칸 자리가 같다(R147 D 목적 그대로) */
 :where(.ui-pc) .solo-play > .question-card.solo-q,
-html[data-form='phone']:not(.kb-open) .solo-play.solo-fit-wide > .question-card.solo-q { flex: 0 0 auto; height: auto; min-height: clamp(15rem, calc(100dvh - 250px), 18.75rem); max-height: max(15rem, calc(100dvh - 170px)); box-sizing: border-box; overflow: hidden; }
+html[data-form='phone']:not(.kb-open) .solo-play.solo-fit-wide > .question-card.solo-q { flex: 0 0 auto; height: auto; min-height: clamp(15rem, calc(100dvh - var(--ub, 0px) - 250px), 18.75rem); max-height: max(15rem, calc(100dvh - var(--ub, 0px) - 170px)); box-sizing: border-box; overflow: hidden; }
 :where(.ui-pc) .solo-play > .question-card.solo-q > :is(.q-text, .solo-reveal-big),
 html[data-form='phone']:not(.kb-open) .solo-play.solo-fit-wide > .question-card.solo-q > :is(.q-text, .solo-reveal-big) { flex: 0 1 auto; min-height: 1.3em; overflow-y: auto; overscroll-behavior: contain; }
 :where(.ui-pc) .solo-play > .question-card.solo-q > :not(.q-text, .solo-reveal-big),
@@ -13864,7 +13864,7 @@ html[data-form='phone']:not(.kb-open) .solo-play.solo-fit-wide > .question-card.
 /* 정답 공개(.revealed)는 해설 길이만큼 자란다(위 고정 높이가 아래 끝) — 고정 높이면 가장 긴 해설이 41~104px 칸 안에서 잘렸다(gpt R147 사진 검수 1순위 · tmp/r147/*-soloreveal.md).
    문제 → 문제 사이 자리는 그대로(공개 동안만 자람 · 다음 문제에서 같은 높이) · 위 끝 = 화면 높이 − 목숨 줄 · 입력 줄 · 사이(넘으면 해설 칸 안 스크롤) */
 :where(.ui-pc) .solo-play > .question-card.solo-q.revealed,
-html[data-form='phone']:not(.kb-open) .solo-play.solo-fit-wide > .question-card.solo-q.revealed { height: auto; min-height: clamp(15rem, calc(100dvh - 250px), 18.75rem); max-height: max(15rem, calc(100dvh - 170px)); }
+html[data-form='phone']:not(.kb-open) .solo-play.solo-fit-wide > .question-card.solo-q.revealed { height: auto; min-height: clamp(15rem, calc(100dvh - var(--ub, 0px) - 250px), 18.75rem); max-height: max(15rem, calc(100dvh - var(--ub, 0px) - 170px)); }
 /* =============================================================================
    ★★★ R154 A — 결과 순위 줄 "n위" 글의 세로선(R153 gpt 사진 검수 2): 메달(🥇🥈🥉)이 글 앞에 붙어 1~3위 줄의 글만 25.8px 오른쪽(tmp/r154/before-a-*)
    → 메달이 붙는 판은 모든 줄에 같은 폭의 메달 자리(GameResult anyMedal — 메달 없는 줄은 빈 자리) · 순위 칸 폭(3.4em · 그림왕 판 4.6em) · 프사 · 이름 · 점수 열 그대로.
@@ -14257,3 +14257,38 @@ button.badge.mg-spect::before { content: ''; position: absolute; inset: -11px -4
 .ui-mobile .mg-card.spectating > .mg-head > button.badge.mg-spect { padding: 1px 6px; }
 .liar-assign-word.liar-spect.dim { font-size: 1.3rem; color: var(--text-dim); }
 .liar-now-spect { margin-left: 0.9em; }
+/* =============================================================================
+   ★★★ R175 (찬종 12-23) — 새벽 업데이트 공지 띠(SiteUpdate.tsx) — 끊김 띠와 같은 토큰 · 덮지 않고 자리를 차지한다:
+   --ub = 띠 높이(없으면 0 → 모든 화면이 옛 값 그대로). 화면 높이로 묶는 틀(방 · 첫 화면 · 혼자 하기)이 이만큼 줄고 문서는 이만큼 내려온다 → 스크롤 0
+   ============================================================================= */
+html.has-ub { --ub: 26px; }
+html.has-ub:where(.ui-pc) { --ub: 1.8rem; }
+html.has-ub body { padding-top: var(--ub); }
+.update-band {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40; /* 창 · 토스트 · 끊김 띠보다 아래 */
+  height: var(--ub);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  color: var(--text);
+  background: var(--toast-bg);
+  border-bottom: var(--bw) solid var(--toast-border);
+  pointer-events: none;
+}
+.update-band > .ub-solo,
+body:has(.solo-play) .update-band > .ub-home { display: none; }
+body:has(.solo-play) .update-band > .ub-solo { display: inline; }
+@media (max-width: 350px) { .update-band { font-size: 0.72rem; padding: 0 4px; } } /* 폴드 접은 화면 · 글꼴이 넓은 사무실 테마 */
+/* 방 안 휴대폰 토스트는 위에서 뜬다 — 띠 아래로 */
+:where(.ui-mobile.has-ub) body:has(.room) .toast-layer { top: calc(8px + var(--ub)); }
+:where(.ui-mobile.has-ub) body:has(.room) .toast-layer.invite-layer { top: calc(52px + var(--ub)); }

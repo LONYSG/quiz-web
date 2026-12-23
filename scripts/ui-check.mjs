@@ -788,12 +788,12 @@ async function ensureServer() {
     // ★★ R123 — 검사 서버는 기본으로 콘텐츠 줄이기를 끈다(미니게임만 버튼 · 주제 고르기 같은 옛 화면을 시험하는 묶음) · --r123 만 실제 규칙(TRIM)
     env: {
       ...process.env,
-      ...(R123_ONLY || R124_ONLY || R125_ONLY || R125_PART || R127_PART || R128_PART || R129_ONLY || R130_PART || R132_PART || R133_PART || R134_PART || R135_PART || R138_PART || R139_PART || R140_PART || R141_PART || R142_PART || R143_PART || R144_PART || R145_PART || R146_PART || R147_PART || R148_PART || R149_PART || R151_PART || R152_PART || R153_PART || R154_PART || R155_PART || R156_PART || R157_PART || R158_PART || R159_PART || R161_PART || R162_PART || R163_PART || R169_PART || R170_PART || R171_PART || R172_PART || R174_PART || R164_PART || R166_PART || CATALOG ? {} : { TRIM_OFF: '1' }),
+      ...(R123_ONLY || R124_ONLY || R125_ONLY || R125_PART || R127_PART || R128_PART || R129_ONLY || R130_PART || R132_PART || R133_PART || R134_PART || R135_PART || R138_PART || R139_PART || R140_PART || R141_PART || R142_PART || R143_PART || R144_PART || R145_PART || R146_PART || R147_PART || R148_PART || R149_PART || R151_PART || R152_PART || R153_PART || R154_PART || R155_PART || R156_PART || R157_PART || R158_PART || R159_PART || R161_PART || R162_PART || R163_PART || R169_PART || R170_PART || R171_PART || R172_PART || R174_PART || R175_PART || R164_PART || R166_PART || CATALOG ? {} : { TRIM_OFF: '1' }),
       ...(R138_PART ? { GONGBANG: '1', SOLO: '1', BELT: '1', ...(process.env.R138_ENV ? JSON.parse(process.env.R138_ENV) : {}) } : {}),
       ...(R139_PART ? { GONGBANG: '1', SOLO: '1', BELT: '1', SOLO_TEST_TIME_MS: '30000', ...(process.env.R139_ENV ? JSON.parse(process.env.R139_ENV) : {}) } : {}),
       // ★★★ R140 D-3 — R125 sweep B6 캐치 키 검사는 방장이 그리는 차례에 기댄다 → 차례가 무작위가 된 R139 2-C(8d4f5bbf)부터 방장 차례가 안 와 실패 · 옛 캐치 묶음(R083~R095)과 같이 검사 서버만 입장순
       ...(R125_ONLY || R125_PART ? { DRAW_TURN_ORDER: 'join' } : {}),
-      ...(R143_PART || R144_PART || R145_PART || R146_PART || R147_PART || R148_PART || R149_PART || R151_PART || R152_PART || R153_PART || R154_PART || R155_PART || R156_PART || R157_PART || R158_PART || R159_PART || R161_PART || R162_PART || R163_PART || R169_PART || R170_PART || R171_PART || R172_PART || R174_PART || R164_PART || R166_PART || CATALOG ? { GONGBANG: '1', SOLO: '1', BELT: '1', DRAW_TURN_ORDER: 'join', MINIGAME_TEST_STEP: '1', MINIGAME_PHASE_SCALE: '20', MINIGAME_PLAY_SCALE: '20', LIAR_SCALE: '20', DRAW_ROUND_MS: '600000', DRAW_REVEAL_MS: '600000', DRAW_KING_MS: '120000', CHAT_RATE_MAX: '1000', ...(R174_PART ? { TRIM_OFF: '1', MINIGAME_MAX_ROUNDS: '1', RESOLVED_WAIT_MS: '200' } : {}), ...(process.env.R143_ENV ? JSON.parse(process.env.R143_ENV) : {}) } : {}),
+      ...(R143_PART || R144_PART || R145_PART || R146_PART || R147_PART || R148_PART || R149_PART || R151_PART || R152_PART || R153_PART || R154_PART || R155_PART || R156_PART || R157_PART || R158_PART || R159_PART || R161_PART || R162_PART || R163_PART || R169_PART || R170_PART || R171_PART || R172_PART || R174_PART || R175_PART || R164_PART || R166_PART || CATALOG ? { GONGBANG: '1', SOLO: '1', BELT: '1', DRAW_TURN_ORDER: 'join', MINIGAME_TEST_STEP: '1', MINIGAME_PHASE_SCALE: '20', MINIGAME_PLAY_SCALE: '20', LIAR_SCALE: '20', DRAW_ROUND_MS: '600000', DRAW_REVEAL_MS: '600000', DRAW_KING_MS: '120000', CHAT_RATE_MAX: '1000', ...(R175_PART ? { TRIM_OFF: '1', MINIGAME_MAX_ROUNDS: '1', ADMIN_INTERNAL_SECRET: 'r175-test-secret-r175-test-secret-0' } : {}), ...(R174_PART ? { TRIM_OFF: '1', MINIGAME_MAX_ROUNDS: '1', RESOLVED_WAIT_MS: '200' } : {}), ...(process.env.R143_ENV ? JSON.parse(process.env.R143_ENV) : {}) } : {}),
       ...(R142_PART ? { GONGBANG: '1', SOLO: '1', BELT: '1', DRAW_TURN_ORDER: 'join', MINIGAME_TEST_STEP: '1', MINIGAME_PHASE_SCALE: '20', MINIGAME_PLAY_SCALE: '20', LIAR_SCALE: '20', DRAW_REVEAL_MS: '60000', DRAW_KING_MS: '120000', ...(process.env.R142_ENV ? JSON.parse(process.env.R142_ENV) : {}) } : {}),
       ...(R141_PART ? { GONGBANG: '1', SOLO: '1', BELT: '1', DRAW_TURN_ORDER: 'join', MINIGAME_TEST_STEP: '1', MINIGAME_PHASE_SCALE: '20', MINIGAME_PLAY_SCALE: '20', MINIGAME_MAX_ROUNDS: '1', ...(process.env.R141_ENV ? JSON.parse(process.env.R141_ENV) : {}) } : {}),
       ...(R140_PART ? { GONGBANG: '1', SOLO: '1', BELT: '1', MINIGAME_TEST_STEP: '1', MINIGAME_PHASE_SCALE: '20', MINIGAME_PLAY_SCALE: '20', MINIGAME_MAX_ROUNDS: '1', ...(process.env.R140_ENV ? JSON.parse(process.env.R140_ENV) : {}) } : {}),
@@ -1209,6 +1209,8 @@ const R171_PART = (args.find((a) => a.startsWith('--r171=')) ?? '').slice(7);
 const R172_PART = (args.find((a) => a.startsWith('--r172=')) ?? '').slice(7);
 // ★★★ R174 — 도중에 들어온 사람의 "구경 중"(scripts/ui-check-r174.mjs · `--r174=mg,quiz,liar`)
 const R174_PART = (args.find((a) => a.startsWith('--r174=')) ?? '').slice(7);
+// ★★★ R175 — 새벽 업데이트 공지 띠 · 알림(scripts/ui-check-r175.mjs · `--r175=band,mg,notice`)
+const R175_PART = (args.find((a) => a.startsWith('--r175=')) ?? '').slice(7);
 const R169_PART = (args.find((a) => a.startsWith('--r169=')) ?? '').slice(7);
 const R166_PART = (args.find((a) => a.startsWith('--r166=')) ?? '').slice(7);
 const R164_PART = (args.find((a) => a.startsWith('--r164=')) ?? '').slice(7);
@@ -12108,7 +12110,7 @@ try {
 
   await ensureServer();
   // ★★★ R143 — Playwright 두 엔진 길은 옛 크롬(CDP)을 띄우지 않는다
-  if (R143_PART || R144_PART || R145_PART || R146_PART || R147_PART || R148_PART || R149_PART || R151_PART || R152_PART || R153_PART || R154_PART || R155_PART || R156_PART || R157_PART || R158_PART || R159_PART || R161_PART || R162_PART || R163_PART || R169_PART || R170_PART || R171_PART || R172_PART || R174_PART || R164_PART || R166_PART || CATALOG) {
+  if (R143_PART || R144_PART || R145_PART || R146_PART || R147_PART || R148_PART || R149_PART || R151_PART || R152_PART || R153_PART || R154_PART || R155_PART || R156_PART || R157_PART || R158_PART || R159_PART || R161_PART || R162_PART || R163_PART || R169_PART || R170_PART || R171_PART || R172_PART || R174_PART || R175_PART || R164_PART || R166_PART || CATALOG) {
     const uiHints0 = await setUiHints();
     console.log(`[ui-check] 테스트용 일반 힌트 ${uiHints0 ?? 0}건을 넣었다 (끝나면 되돌린다)`);
     const m = await import('./ui-check-r143.mjs');
@@ -12136,6 +12138,7 @@ try {
     if (R170_PART) await (await import('./ui-check-r170.mjs')).r170Flow(ctx, R170_PART);
     if (R171_PART) await (await import('./ui-check-r171.mjs')).r171Flow(ctx, R171_PART);
     if (R172_PART) await (await import('./ui-check-r172.mjs')).r172Flow(ctx, R172_PART);
+    if (R175_PART) await (await import('./ui-check-r175.mjs')).r175Flow(ctx, R175_PART);
     if (R174_PART) await (await import('./ui-check-r174.mjs')).r174Flow(ctx, R174_PART);
     if (R166_PART) await (await import('./ui-check-r166.mjs')).r166Flow(ctx, R166_PART);
     if (R164_PART) await (await import('./ui-check-r164.mjs')).r164Flow(ctx, R164_PART);

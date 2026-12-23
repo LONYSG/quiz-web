@@ -7,6 +7,7 @@
 // =============================================================================
 import type { NextFunction, Request, Response } from 'express';
 import express from 'express';
+import { siteUpdateAt, type SiteUpdate } from '@quiz/shared';
 import type { Server, Socket } from 'socket.io';
 import { config } from './config.js';
 import { internalAllowed } from './security/internalGate.js';
@@ -91,6 +92,21 @@ export function sendNoticeTo(socket: Socket): void {
   });
 }
 
+// ── ★★★ R175 — 새벽 예약 배포 공지: 예약 장치(ops/server/deploy-plan.mjs)가 1분마다 같은 시각을 알려 준다(메모리에만 — 다시 켜져도 1분 안에 다시 온다)
+let updateAt: number | null = null;
+const currentUpdate = (): number | null => siteUpdateAt(updateAt, Date.now());
+/** 들어올 때마다(없으면 null — 배포가 끝나 다시 붙은 화면의 띠를 내린다) */
+export function sendUpdateTo(socket: Socket): void {
+  socket.emit('site.update', { at: currentUpdate() } satisfies SiteUpdate);
+}
+
+/** 검사 전용(/debug/site-update) — 한 계정의 화면에만 */
+export function testUpdateFor(accountId: string, at: number | null): number {
+  const mine = sockets().filter((s) => accountOf(s) === accountId);
+  for (const s of mine) s.emit('site.update', { at } satisfies SiteUpdate);
+  return mine.length;
+}
+
 export function adminInternalRouter(): express.Router {
   const r = express.Router();
   r.use((req, res, next) => {
@@ -161,6 +177,20 @@ export function adminInternalRouter(): express.Router {
       }
     logLine('admin', '곧 다시 켬 알림', { people });
     res.json({ ok: true, people });
+  });
+  r.post('/update-plan', (req, res) => {
+    const at = req.body?.at ?? null;
+    const next = siteUpdateAt(at, Date.now());
+    if (at !== null && next === null) {
+      res.status(400).json({ ok: false });
+      return;
+    }
+    if (next !== currentUpdate()) {
+      updateAt = next;
+      io?.emit('site.update', { at: next, postponed: next === null && req.body?.postponed === true } satisfies SiteUpdate);
+      logLine('admin', next ? '업데이트 공지 켬' : '업데이트 공지 내림', { at: next ? new Date(next).toISOString() : null });
+    }
+    res.json({ ok: true });
   });
   r.post('/notice', async (_req, res) => {
     await pushNotice();

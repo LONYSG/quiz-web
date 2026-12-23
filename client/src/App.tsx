@@ -43,6 +43,7 @@ import Lobby from './Lobby.js';
 import Prefs from './Prefs.js';
 import RotateAsk from './RotateAsk.js';
 import { isLateSkipVote } from './lateVote.js';
+import SiteUpdate from './SiteUpdate.js';
 import Toast, { type ToastContent } from './Toast.js';
 import { errorMessage, fetchMe, logout, startGuest, type Account, type FromGuest } from './api.js';
 import FirstScreen from './FirstScreen.js';
@@ -458,6 +459,7 @@ export default function App() {
   //   렌더마다 새 함수를 넘겼더니, 시계 맞추기(30초마다 몇 번 상태가 바뀐다 → App 이 다시 그려진다)가 알림이 떠 있는 동안 오면
   //   알림이 12초 넘게 남았다 (R044 verify 첫 실행에서 ui-check [4-2] 가 잡았다 — 실행마다 결과가 달랐다. 옛 결함)
   const dismissToast = useCallback(() => setNotice(null), []);
+  const notifyUpdate = useCallback((message: string) => setNotice({ message }), []);
 
   const doLogout = useCallback(async () => {
     // ★★★ R162 — 손님의 "로그인"(☰ · ⚙ 의 같은 자리 · Prefs 가 미리 물음) = 이미 있는 계정으로 로그인하는 화면(로그인하면 서버가 손님 접속을 끊는다)
@@ -864,6 +866,10 @@ export default function App() {
         <div className="reconnect-bar" role="status" aria-live="polite" data-reconnect>
           다시 연결하는 중…
         </div>
+      )}
+      {/* ★★★ R175 — 새벽 업데이트 공지(위 얇은 띠 + 알림) */}
+      {socket && account && !mustChange && (
+        <SiteUpdate socket={socket} roomId={currentRoomId} inGame={inGameRef.current} serverNow={clock.serverNow} notify={notifyUpdate} />
       )}
       {/* ★★ R044 A-5 — 친구 초대 토스트 (게임 중에는 띄우지 않는다 — 숫자 · 점만) */}
       {socket && account && !mustChange && !(pendingRoomId && !room.snapshot) && (

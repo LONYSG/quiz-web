@@ -14,7 +14,7 @@
 //   그러면 seq 부여와 세션·방·권한·상태·스키마 검사를 빼먹을 수 없다.
 // =============================================================================
 
-import { bindAdminBridge, sendNoticeTo } from '../adminBridge.js';
+import { bindAdminBridge, sendNoticeTo, sendUpdateTo } from '../adminBridge.js';
 import { randomUUID } from 'node:crypto';
 import type { Server, Socket } from 'socket.io';
 import {
@@ -232,6 +232,8 @@ export function registerSocketHandlers(io: Server): void {
     const data = socket.data as SocketData;
     // ★★★ R147 2부 — 켜진 점검 공지가 있으면 들어올 때 한 번(토스트)
     sendNoticeTo(socket);
+    // ★★★ R175 — 새벽 업데이트가 예약돼 있으면 그 시각(없으면 null)
+    sendUpdateTo(socket);
 
     socket.emit('server.hello', {
       serverTime: Date.now(),

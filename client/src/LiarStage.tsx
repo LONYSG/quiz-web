@@ -234,7 +234,7 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
         <span className="liar-band-topic">
           주제 <b data-liar-topic>{view.nameKo}</b>
         </span>
-        <span className="liar-band-word liar-spect dim" data-spectate-line>
+        <span className="liar-band-word liar-spect dim" data-spectate-line style={spectate.shown && !view.keyword ? { visibility: 'hidden' } : undefined}>
           {view.keyword ?? spectateLine}
         </span>
       </div>
@@ -608,7 +608,7 @@ export default function LiarStage({ socket, view, players, myAccountId, serverNo
         <p className="liar-now" data-liar-now={ph} aria-live="polite">
           {nowLine}
           {/* ★★★ R174 — 결과 · 이의제기에는 키워드 띠가 없다 → 언제부터 함께하나를 이 줄에 */}
-          {spectateLine && !keyband && ph !== 'assign' && <span className="liar-now-spect" data-spectate-line>{spectateLine}</span>}
+          {spectateLine && !keyband && ph !== 'assign' && <span className="liar-now-spect" data-spectate-line style={spectate.shown ? { visibility: 'hidden' } : undefined}>{spectateLine}</span>}
         </p>
       )}
       {/* ★★★ R143 A — 남은 시간은 머리 줄 숫자 하나(줄어드는 막대 뺌 · 모든 게임 같게) */}

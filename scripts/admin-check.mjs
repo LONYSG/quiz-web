@@ -160,6 +160,7 @@ async function startAdmin() {
     sessionSecret: 's'.repeat(48),
     cookieSecure: false,
     dataDir,
+    planDir: dataDir, // ★ R175 — 새벽 예약 배포 상태(시험이 넣는 plan.json · last.json)
     cmdMode: 'fake',
     desktopMac: '74:56:3c:ca:6c:7e',
     webDir: process.env.ADMIN_WEB_DIR ? path.resolve(process.env.ADMIN_WEB_DIR) : path.join(ROOT, 'admin', 'dist', 'web'), // R149: 고치기 전 화면 빌드로 돌릴 때

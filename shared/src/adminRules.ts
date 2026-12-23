@@ -76,3 +76,41 @@ export function makeTempPassword(len = 6): string {
   globalThis.crypto.getRandomValues(b);
   return [...b].map((x) => TEMP_PASSWORD_ALPHABET[x % TEMP_PASSWORD_ALPHABET.length]).join('');
 }
+
+// ── ★★★ R175 (찬종 12-23) — 새벽 자동 배포 공지: 서버 → 화면 'site.update' (접속할 때마다 · 바뀌는 순간)
+export interface SiteUpdate {
+  /** 업데이트 시각(ms) · 없으면 null */
+  at: number | null;
+  /** 공지하던 것을 취소했다 — "업데이트가 미뤄졌어요" 한 번 */
+  postponed?: boolean;
+}
+/** 공지를 받는 폭 — 예약(ops/server/deploy-plan.mjs)은 1시간 전부터 알린다 */
+const SITE_UPDATE_MAX_AHEAD = 3 * 3600_000;
+/** 시각이 지나고도 서버가 그대로면(배포 장치가 멈춤) 띠를 거짓으로 남기지 않는다 */
+export const SITE_UPDATE_STALE_MS = 5 * 60_000;
+export const siteUpdateAt = (at: unknown, now: number): number | null =>
+  typeof at === 'number' && Number.isFinite(at) && at > now - SITE_UPDATE_STALE_MS && at <= now + SITE_UPDATE_MAX_AHEAD ? at : null;
+
+/** "오전 5시" · "오전 5시 20분" — 한국 시각 */
+export function updateClock(at: number): string {
+  const d = new Date(at + 9 * 3600_000);
+  const h = d.getUTCHours();
+  const m = d.getUTCMinutes();
+  return `${h < 12 ? '오전' : '오후'} ${h % 12 || 12}시${m ? ` ${m}분` : ''}`;
+}
+export type UpdatePlace = 'room' | 'solo' | 'home';
+/** 화면 위 띠 한 줄 — 휴대폰(360) 한 줄에 들어가는 길이 */
+export function updateBand(at: number, where: UpdatePlace): string {
+  const t = updateClock(at);
+  if (where === 'room') return `${t}에 방이 닫히고 진행 중인 게임도 끝나요.`;
+  if (where === 'solo') return `${t}에 잠깐 끊겨요. 다시 접속하면 이어져요.`;
+  return `${t}에 업데이트해요. 1분 정도 끊길 수 있어요.`;
+}
+/** 알림(토스트) — left = 남은 분(10분 · 1분 전) · 없으면 게임을 시작하거나 진행 중인 방에 들어온 때 */
+export function updateToast(at: number, where: UpdatePlace, left: number | null): string {
+  const t = left === null ? `${updateClock(at)}에` : `${left}분 뒤`;
+  if (where === 'room') return `${t} 업데이트해요. 방이 닫히고 진행 중인 게임도 끝나요.`;
+  if (where === 'solo') return `${t} 업데이트해요. 다시 접속하면 하던 판을 이어갈 수 있어요.`;
+  return `${t} 업데이트해요. 접속이 1분 정도 끊길 수 있어요.`;
+}
+export const UPDATE_POSTPONED = '업데이트가 미뤄졌어요.';

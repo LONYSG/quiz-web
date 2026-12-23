@@ -1172,3 +1172,8 @@ R003 명세는 `room.playerJoined { player }` 처럼 변경분만 보내는 형�
 
 - `solo.next { n, skip? }`(화면 → 서버 · 혼자 하기): `skip` 없음 = 해설 중 모바일 탭 → 점 카운트로(R123 그대로 · `solo.count`) · **`skip: true` = 버튼 · PC Enter → 남은 해설 + 점 카운트를 건너뛰고 곧바로 다음 문제**(`solo.question`). 조건은 같다 — 그 문제가 끝났고 · 번호가 맞고 · 다음 문제가 아직 안 나갔을 때만(두 번 보내도 한 문제만). 판이 끝난 문제는 서버가 이미 `solo.end` 를 보냈으니 화면이 곧바로 끝 화면으로 간다.
 - ★★ R127 — `solo.end` 에 `earned: { solo, belt }`(이 판에서 받은 포인트: 맞힌 문제 1P씩 + 띠 차액) · `/api/me/points` 에 `solo`(혼자 하기 맞힘 갈래 — `grants` 는 그것을 뺀 지급) · 잔액 식은 같다(D-381).
+
+## ★ R175 — 새벽 업데이트 공지
+
+- `site.update { at: number | null, postponed?: true }`(서버 → 화면): 붙을 때마다 한 번(없으면 `at: null`) + 바뀌는 순간 모두에게. `postponed` = 공지하던 것을 취소("업데이트가 미뤄졌어요" 한 번). 띠 · 10분/1분 전 알림은 화면이 `at` 으로 만든다(`shared updateBand · updateToast`).
+- `POST /internal/admin/update-plan { at, postponed? }`(루프백 + 비밀값 · 아니면 404): 예약 장치가 1분마다 같은 값을 보낸다. 메모리에만 둔다.

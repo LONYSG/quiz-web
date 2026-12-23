@@ -177,6 +177,8 @@ async function liarFlow(ctx, env, rec) {
       await rejoin(ctx, r, '.liar-card');
       const c0 = (await waitCue(P, true)) ? await J(P, CUE_JS) : { none: true };
       e(`라이어 ${round}판 들어오자 알림`, cueOk(c0, want), c0);
+      // ★ R175 ⑤ — 알림이 떠 있는 동안 남는 글(같은 말)은 숨는다
+      if (!c0.none) e(`라이어 ${round}판 알림 동안 같은 글 하나`, await P.evaluate("[...document.querySelectorAll('[data-spectate-line]')].every((x) => getComputedStyle(x).visibility === 'hidden')"));
       await pic(ctx, P, `liar-cue-${round}-${env}`);
       e(`라이어 ${round}판 저절로 사라짐`, await waitCue(P, false, 4500));
       if (V().phase === 'assign') { await line('배정'); await step(); e('단계가 바뀌어도 다시 안 뜸', !(await waitCue(P, true, 700))); }

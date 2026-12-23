@@ -109,6 +109,35 @@ export function readDesktopStatus(dir: string): { at: string; data: Record<strin
   return existsSync(statusFile(dir)) ? parseJson(readFileSync(statusFile(dir), 'utf8')) : null;
 }
 
+/** ★★★ R175 — 새벽 예약 배포: 걸린 예약 · 지난 결과(파일이 없거나 깨졌으면 null) */
+export interface DeployPlan {
+  plan: { due: string; sha: string; state: string; noticeMissing: boolean } | null;
+  last: { due: string; sha: string; result: string; reason: string | null; cutSec: number | null; rolledBack: boolean } | null;
+}
+export function readDeployPlan(dir: string): DeployPlan {
+  const read = (f: string): Record<string, unknown> | null => {
+    try {
+      const v = parseJson<Record<string, unknown>>(readFileSync(path.join(dir, f), 'utf8'));
+      return v && typeof v.due === 'number' ? v : null;
+    } catch {
+      return null;
+    }
+  };
+  const p = read('plan.json');
+  const l = read('last.json');
+  return {
+    plan: p && { due: new Date(Number(p.due)).toISOString(), sha: String(p.sha), state: String(p.state), noticeMissing: !!p.pinnedAt && !p.noticeAt },
+    last: l && {
+      due: new Date(Number(l.due)).toISOString(),
+      sha: String(l.sha),
+      result: String(l.result),
+      reason: l.reason ? redact(String(l.reason)).slice(0, 200) : null,
+      cutSec: typeof l.cutSec === 'number' ? l.cutSec : null,
+      rolledBack: l.rolledBack === true,
+    },
+  };
+}
+
 /** 다시 켜기 예약(공지 후 N분 뒤) — 메모리 + 자료 폴더(관리 프로그램이 다시 켜져도 이어짐) */
 let restartTimer: NodeJS.Timeout | null = null;
 const planFile = (dir: string) => path.join(dir, 'restart-plan.json');
@@ -199,6 +228,7 @@ export function opsRoutes(app: express.Express, d: Deps, act: Act): void {
         : null,
       lastBackup: bk.sort((a, b) => b.at.localeCompare(a.at))[0] ?? null,
       restartPlan: plan,
+      deployPlan: readDeployPlan(cfg.planDir),
     });
   });
   const doRestart = async (req: Request | null) => {
