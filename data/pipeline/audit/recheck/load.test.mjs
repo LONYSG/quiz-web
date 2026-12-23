@@ -1,0 +1,28 @@
+// load.mjs 의 스스로 시험(node load.test.mjs) — DB 없이 지어낸 한 장으로
+import { planCard, gate, trim, whereIs, seenAnswers } from './load.mjs';
+import { canon } from './lib.mjs';
+const b = { id: 1, q: '나무줄기를 쪼아 속의 곤충을 찾고, 긴 혀로 잡아 끌어내는 새는 무엇일까요?', a: '딱따구리', also: ['탁목조', '쪼는새'], hint: '숲에서 빠른 망치 소리를 냅니다.', exp: '해설입니다.', grade: 2, path: '가 > 나 > 다', protected: [{ field: 'exp', text: '해설입니다.', level: 'sure' }] };
+const k = (values = {}, state = 'values', more = {}) => ({ id: 1, state, values, pending: [], ...more }), f = (parts) => ({ id: 1, grade: 2, parts }), ans = new Map([[1, ['딱따구리', '탁목조', '쪼는새']], [2, ['동고비', '나무발발이']]]), owner = new Map(); for (const [id, l] of ans) for (const t of l) owner.set(canon(t), new Set([id]));
+const ctx = { id: 1, owner, answersOf: (i) => ans.get(i) ?? [], catOf: (p) => (p === '가 > 나 > 라' ? 9 : undefined) }, G = (p) => gate(b, p, ctx).map((x) => x.replace(/["“].*/, '').trim());
+let bad = 0, n = 0; const T = (name, got, want) => { n++; const ok = JSON.stringify(got) === JSON.stringify(want); if (!ok) bad++; console.log(`${ok ? '맞음' : '★★ 틀림'} | ${name} | ${JSON.stringify(got)}${ok ? '' : ' ← 바람 ' + JSON.stringify(want)}`); };
+const P = (...a) => planCard(b, ...a), row = (S, more = {}) => ({ q: S.q, h: S.h, e: S.e, a: S.a, g: S.g, path: S.path, act: true, ir: null, ans: [S.a, ...S.also].map((t) => ({ t, p: t === S.a })), ...more }), B0 = { q: b.q, h: b.hint, e: b.exp, a: b.a, also: b.also, g: 2, path: b.path };
+T('고칠 것 없음 · 미결 · 쉼', [P(k({}, 'complete')).act, P(k({}, 'pending')).act, P(k({}, 'rest')).act], ['same', 'hold', 'rest']);
+T('원문 유지 · 못 고침은 안 실음', P(k({}, 'ready'), f({ hint: { result: 'keep', text: b.hint }, explain: { result: 'unfixed', text: b.exp, mustChange: true } })).act, 'same');
+const add = P(k({ addAlso: ['클락새'], removeAlso: ['쪼는새'] })); T('답 더하기 · 빼기', [add.act, add.set.also, add.added, add.removed, G(add)], ['load', ['탁목조', '클락새'], ['클락새'], ['쪼는새'], []]);
+T('closure 가 더하기를 뒤집음 / 모르는 열쇠', [P(k({ addAlso: ['클락새'] }), undefined, { id: 1, dropAlso: ['클락새'] }).act, G(P(k({ addAlso: ['클락새'] }), undefined, { id: 1, foo: 1 })).length], ['same', 1]);
+T('closure 가 미결을 풂 / state 로', [P(k({ addAlso: ['클락새'] }, 'pending'), undefined, { id: 1, state: 'values' }).act, P(k({}, 'pending'), undefined, { id: 1, parts: { explain: { result: 'closed', text: '새 해설' } } }).ch], ['load', ['해설']]);
+T('다른 켜진 카드의 답 / 이미 받는 말', [G(P(k({ addAlso: ['동고비'] }))), G(P(k({ addAlso: ['탁 목조'] })))], [[''], []]);
+T('질문이 바뀌면 검수의 등급 · 대표 정답 바꾸면 옛 답은 줄에 남음', [P(k({}, 'ready'), f({ question: { result: 'pass', text: '새 질문일까요?' } }), undefined, 1).set.g, P(k({ answer: '탁목조', addAlso: ['딱따구리'] })).set], [1, { ...B0, a: '탁목조', also: ['쪼는새', '딱따구리'] }]);
+T('새 힌트에 답(조사가 붙어도) / 새로 더한 답이 옛 힌트에 보임', [G(P(k({}, 'ready'), f({ hint: { result: 'pass', text: '탁목조가 두드립니다.' } }))).length > 0, G(P(k({ addAlso: ['망치 소리'] }))).length > 0], [true, true]);
+T('찬종이 직접 쓴 문장이 사라짐', G(P(k({}, 'ready'), f({ explain: { result: 'pass', text: '딴 해설' } }))), ['찬종이 직접 쓴 문장이 사라짐']);
+T('없는 분류 / 있는 분류', [G(P(k({ cat: '없음' }))), G(P(k({ cat: '가 > 나 > 라' })))], [['없는 분류 없음'], []]);
+T('글에서 답 찾기: 딴 낱말 속 글자는 아님', [seenAnswers('딱따구리를 봅니다', ['딱따구리']), seenAnswers('사과나무 아래', ['사과'])], [['딱따구리'], []]);
+T('어느 쪽인가: 고치기 전 / 실린 뒤 / 그 사이 바뀜 / 꺼짐', [whereIs(row(B0), b, add), whereIs(row(add.set), b, add), whereIs(row({ ...B0, h: '남이 고침' }), b, add), whereIs(row(B0, { act: false }), b, add)], ['before', 'after', 'drift', 'drift']);
+const Tr = (kk, ff, z, rg) => { const x = trim(b, (s) => planCard(b, kk, ff, z, rg, s), ctx); return [x.cut.map((c) => c.what), x.left.length, x.p.ch ?? null, x.p.set.also, x.p.set.g]; };
+T('걸린 답만 빼고 나머지 답 · 힌트는 실음', Tr(k({ addAlso: ['동고비', '클락새'] }, 'ready'), f({ hint: { result: 'pass', text: '숲에서 나무를 두드립니다.' } })), [['답 "동고비"'], 0, ['힌트', '답 더함'], ['탁목조', '쪼는새', '클락새'], 2]);
+T('새 힌트가 원래 답을 드러내면 힌트만 뺌', Tr(k({ addAlso: ['클락새'] }, 'ready'), f({ hint: { result: 'pass', text: '탁목조가 두드립니다.' } })), [['힌트'], 0, ['답 더함'], ['탁목조', '쪼는새', '클락새'], 2]);
+T('새 답이 새 힌트에 보이면 답을 뺌(힌트는 실음)', Tr(k({ addAlso: ['클락새'] }, 'ready'), f({ hint: { result: 'pass', text: '클락새라고도 합니다.' } })), [['답 "클락새"'], 0, ['힌트'], ['탁목조', '쪼는새'], 2]);
+T('새 질문이 걸리면 새 질문의 등급도 함께 빠짐', Tr(k({ addAlso: ['클락새'] }, 'ready'), f({ question: { result: 'pass', text: '탁목조라고도 하는 새는 무엇일까요?' } }), undefined, 1), [['질문'], 0, ['답 더함'], ['탁목조', '쪼는새', '클락새'], 2]);
+T('없는 분류만 빠짐 / 모르는 열쇠는 통째로 걸림', [Tr(k({ cat: '없음', addAlso: ['클락새'] }))[0], Tr(k({ addAlso: ['클락새'] }), undefined, { id: 1, foo: 1 }).slice(0, 2)], [['분류'], [[], 1]]);
+T('걸린 것이 전부면 실을 것이 안 남음', Tr(k({ addAlso: ['동고비'] })).slice(0, 3), [['답 "동고비"'], 0, []]);
+console.log(`스스로 시험 ${n - bad}/${n}`); process.exit(bad ? 1 : 0);

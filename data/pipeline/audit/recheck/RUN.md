@@ -1,0 +1,32 @@
+# 묶음 하나를 돌리는 차례(판 r4 · G185 · docs/33 §7 · §8)
+
+모두 `data/pipeline/audit/recheck/` 에서. `M="node merge.mjs --set batch-002"`. 하위 에이전트에게는 `r4/role-*.md` 와 받은 입력 하나만 준다(`-key.json` · `seeded-*` · `gold-*` 는 주지 않는다).
+
+| 차례 | 돌리는 것 | 나오는 것 → 누가 |
+|---|---|---|
+| 0 묶음 만들기 | `node pilot.mjs --set batch-002`(번호 차례로) | `r4/batch-002.json` · `batch-002/b-0N-1 · -2.json` |
+| 1 가림 | Haiku `role-blind` | `out/b-0N-1 · -2.json` |
+| 2 판정 입력 | `node pilot.mjs --set batch-002 --judge j-002-01 <1차 답 9개(쉼표)> <2차 답 9개>`(17번) | `in/j-002-NN.json` |
+| 3 판정 둘 | Sonnet `role-judge` × 2 | `out/j-002-NN-A · -B.json` |
+| 4 합치기 | `$M pair` | `in/fact · also · counter-NN` → Sonnet |
+| 5 | `$M arb` | `in/arb-NN` → Opus `role-arbiter` |
+| 6 닫기 | `$M close` | `closed.json` · `in/material-NN` → Sonnet `role-material` → `handoff-NN` |
+| 7 다시 쓰기 | `node handoff-lint.mjs …` 앞뒤로 | gpt → `written-NN` |
+| 8 검수 | `$M review` → 1차 → `$M review2` → 2차 | `in/review-NN-1 · -2` → Sonnet `role-review` |
+| 9 되돌림 한 번 | (재료가 틀렸으면 `retry/fixes.json` 먼저) `$M retry` → gpt(`retry/rw-NN.md`) → `$M retry-review` → `$M retry-review2` | `retry/…` |
+| 10 끝 | `$M final` · `$M report --gold` | `final.json` · 보고 숫자 |
+| 11 싣기 | `load.mjs`(머리글) | GEN · 설계 |
+
+고친 뒤 가림(`after1 · after2 · after-score`)은 docs/33 §8 에서 뺐다 — 도구만 남아 있다.
+
+**동시 10개**(묶음 둘이 겹쳐 돌아도 합쳐서): 띄우기 전에 `node slots.mjs take batch-002 j-002-01-A …` → "띄움" 에 나온 것만 띄운다. 하나 끝날 때마다 `node slots.mjs next` 가 다음에 띄울 것을 준다(앞 묶음 먼저). 실패한 것은 `free`. 출력이 `out/<이름>.json` 이 아니면 길로 적는다(`retry/out/review-11-1`).
+
+**받자마자 꼴 검사**: `node lint.mjs batch-002 j-002-01-A` — 걸린 자리만 같은 에이전트에게 돌려준다. 구실 글이 에이전트에게도 스스로 돌리라고 말한다.
+
+묶음마다 폴더(`batch-NNN/`)와 이름(`j-NNN-…`)이 갈린다. 같이 쓰는 것은 `tmp/recheck/pages`(문서 저장 · 자물쇠 있음)와 `tmp/recheck/slots.json`(자물쇠 있음)뿐이다. 재료 · gpt 작업 파일을 `tmp/` 에 둘 때는 이름에 묶음 번호를 넣는다.
+
+스스로 시험: `check.mjs --selftest` · `merge.test.mjs` · `handoff-lint.mjs --selftest` · `load.test.mjs`.
+
+**구실 글(role-also · role-arbiter)을 고쳤으면**(G186): `RECHECK_ROOT` 를 새 자리로 두고 ① `merge.mjs --set regress7 pair` → Sonnet role-also → `arb` → Opus role-arbiter → `close` → `verify`(바뀌는 것 0 이어야 한다) ② `also-test.mjs make` → Sonnet → `merge.mjs --set also-test arb` → Opus → `close` → `also-test.mjs score`(금 낱말 + V172 가 뒤집은 것). 기대값은 에이전트에게 주지 않는다.
+
+**싣기에서 걸린 장**(G186): 걸린 것만 빼고 나머지를 싣는다. 무엇이 빠졌는지는 "빠진 칸" 줄, ★ 는 꼭 고쳐야 하던 칸의 옛 글이 남은 것. 하나씩 빼도 안 풀리거나 남는 것이 없으면 "걸림".

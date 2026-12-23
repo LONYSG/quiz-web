@@ -27,4 +27,4 @@
 
 내놓는 것(프롬프트가 적은 파일 · 다 쓴 뒤 한 번에):
 `{"done":true,"cards":[{"id":0,"items":[{"key":"exp4","v":"ok","url":"https://…","quote":"…"},{"key":"hint3","v":"unverified","gist":"국문 · 영문 위키와 사전에 이 장면이 없음"}]}]}`
-`key` 는 받은 그대로. 받은 것마다 답이 하나씩 있어야 한다.
+`key` 는 받은 그대로. 받은 것마다 답이 하나씩 있어야 한다. 저장한 뒤 `node data/pipeline/audit/recheck/lint.mjs <묶음> <출력 이름>` 을 돌려 걸린 자리를 고친다(꼴만 말해 준다 · 근거를 지어내 메우지 않는다).

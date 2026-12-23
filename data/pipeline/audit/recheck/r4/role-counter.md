@@ -14,4 +14,4 @@
 내놓는 것(다 쓴 뒤 한 번에):
 `{"done":true,"cards":[{"id":0,"looked":"무엇을 떠올려 견줬고 어느 사실을 어디서 봤나 한두 줄","found":[]},`
 `{"id":1,"looked":"…","found":[{"k":"unique","rival":"다른 답","why":"조건마다 무엇이 맞나","url":"https://…","quote":"…"},{"k":"fact","at":"exp","text":"카드의 그 문장","why":"문서는 무엇이라고 하나","url":"https://…","quote":"…"}]}]}`
-`at` 은 q(질문) · rel(질문과 정답의 이어짐) · hint · exp(해설).
+`at` 은 q(질문) · rel(질문과 정답의 이어짐) · hint · exp(해설). 저장한 뒤 `node data/pipeline/audit/recheck/lint.mjs <묶음> <출력 이름>` 을 돌려 걸린 자리를 고친다(꼴만 말해 준다 · 근거를 지어내 메우지 않는다).

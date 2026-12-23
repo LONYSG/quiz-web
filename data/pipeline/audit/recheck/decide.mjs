@@ -4,6 +4,11 @@ import { J, canon, norm, judge } from './lib.mjs';
 import { SEARCH, letters, plain } from './pages.mjs';
 import { evidence, abbr, s, list } from './check.mjs';
 export const BLOG = /blog\.naver|\.tistory\.|tistory\.com|brunch\.co|velog\.io|medium\.com|blogspot|wordpress\.com|egloos|blog\.daum|post\.naver|cafe\.naver|\/\/blog\.|\/blog\//i;
+const CJK = /[\u3400-\u9fff\u3040-\u30ff]/;
+/** 스스로 "더 넓게 쓰인다 · 책 제목이기도 하다"고 적은 더하기 — 그 말이 곧 넣지 않을 까닭이다(G185: 되살아난 지난 잘못) */
+export const OWNS = /넓게 (?:쓰|쓴|부르|가리)|더 넓은 (?:뜻|말|범위)(?:이다|이고|으로|도|까지)|(?:책|저서|작품|이론)(?:의)? (?:제목|이름)이기도/;
+/** 확인 줄이 "쓰임 미확인"으로 거절한 말을 되살릴 수 있는 문서 — 사전 · 백과 · 기관 · 학교 · 신문(가게 · 업체의 안내 글은 아님) */
+export const SOLID = /wikipedia\.org|korean\.go\.kr|britannica|encykorea|doopedia|terms\.naver|\.(?:go|ac|or|re)\.kr|\.gov|\.edu|v\.daum\.net|news|article|ilbo|times|herald|press|sisa|\/story\//i;
 const PART = '(?:은|는|이|가|을|를|의|에|에서|에게|와|과|도|로|으로|만|까지|부터|처럼|보다|이라는|라는|이라고|라고|이라|라|이란|란|이며|며|이나|나|인|이었던|였던|이다|입니다|이고|고|이라고도|라고도|이라고는|라고는|에는|에도|에서는|으로는|로는|이라면|이었다|였다)?';
 const esc = (c) => c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /** 인용 안에 후보가 독립된 낱말로 있는가 → null(있다) · 글(왜 아닌가) */
@@ -34,6 +39,8 @@ export function checkDecision(x, card, P, { kind = 'candidate', clash = clashOf 
   if (x.v === 'remove' && !(s(x.counter, 8) && /^A[1-8]$/.test(x.rule ?? ''))) p.push(`"${x.t}" 빼기인데 규칙 번호 · 반례(counter) 없음`);
   if (x.v !== 'add') return { v: x.v, p };
   if (accepts(x.t, card)) return { v: 'reject', demoted: '게임이 이미 받음', p };
+  if (CJK.test(x.t) && [card.a, ...card.also].some((t) => /[가-힣]/.test(t)) && ![card.a, ...card.also].some((t) => CJK.test(t))) return { v: 'reject', demoted: '한자 · 가나 표기', p }; // 한국 사람이 그렇게 치지 않는다(V172 · G185)
+  if (OWNS.test(x.counter ?? '')) return { v: 'hold', demoted: '반례 칸에 스스로 더 넓게 쓰인다고 적음', p };
   const c = clash(x.t, card); if (c.length) return { v: 'hold', demoted: `다른 카드의 답과 부딪침(가름이 본다 — 설계 12-23: 거절 대신 보류) ${c.slice(0, 4).map((i) => '#' + i).join(' ')}`, p };
   if (isReading(x, card)) return { v: 'add', p };
   if (!s(x.same, 8)) p.push(`"${x.t}" 같은 대상인 까닭(same) 없음`); if (!s(x.counter, 8)) p.push(`"${x.t}" 반례를 본 결과(counter) 없음`);

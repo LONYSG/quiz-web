@@ -5,6 +5,7 @@
 //     close    out/arb → closed.json(장마다 상태 · 고칠 칸 · 확정된 인정 답) + in/material-NN
 //     review   handoff-NN.json + written-NN.json → in/review-NN-1(순서를 섞은 원문/새 글)
 //     review2  out/review-NN-1 이 있으면 → in/review-NN-2(어느 쪽이 새 글인지 · 재료)
+//     retry · retry-review · retry-review2 · final · after1 · after2 · after-score   되돌림 1회 → final.json → 고친 뒤 가림(retry.mjs)
 //     report   묶음 보고 숫자(docs/33 7-7) · --gold 금 표본까지(설계 · 채점만)
 //   node merge.mjs --set regress7 pair|arb|close|verify   지난 잘못 일곱(r4/regress7.json · 정답은 r4/regress7-key.json)
 //   스스로 시험: node merge.test.mjs
@@ -12,8 +13,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { DIR, REV4, J, W, canon, rng, shuffle } from './lib.mjs';
 import { normUrl } from './pages.mjs';
-import { problems, flawed, sameFlaw, samePhrase, evidence, cardsForCheck, withSeeds, goldCards, scoreGold, pagesOf, EMOJI, s, list, tight } from './check.mjs';
-import { checkDecision, accepts, clashOf } from './decide.mjs';
+import { problems, flawed, sameFlaw, samePhrase, evidence, cardsForCheck, withSeeds, goldCards, scoreGold, pagesOf, EMOJI, decoding, s, list, tight } from './check.mjs';
+import { checkDecision, accepts, clashOf, SOLID, isReading } from './decide.mjs';
+import { retrySteps } from './retry.mjs';
 const PARTS = ['question', 'hint', 'explain'], AT = { question: 'q', hint: 'hint', explain: 'exp' }, PART_OF = { q: 'question', rel: 'question', hint: 'hint', exp: 'explain' };
 export const RISK = /\d|최초|처음|가장|유일|첫|제일|최고|최대|최다/;
 const nn = (n) => String(n).padStart(2, '0'), chunk = (l, n) => { const o = []; for (let i = 0; i < l.length; i += n) o.push(l.slice(i, i + n)); return o; };
@@ -52,7 +54,7 @@ export function mergeCard(id, a, b, card, cand = {}, only = null) {
   m.fields.voice = lv('voice');
   // 사실 · 답의 범위 · 대표 정답 · 겹침 → 둘이 같아도 가름이 문서로 확정
   m.fields.fact = lv('fact');
-  if (on('fact')) { const it = (r, by) => r.fact.items.map((i) => ({ ...i, by })), all = [...it(a, 'A'), ...it(b, 'B')], used = new Set(); let k = 0;
+  if (on('fact')) { const it = (r, by) => r.fact.items.map((i) => ({ ...i, by })), all = [...it(a, 'A'), ...it(b, 'B')], used = new Set(); let k = 0; for (let i = all.length - 1; i >= 0; i--) if (all[i].v === 'na' || (all[i].v === 'unverified' && decoding(card, all[i].at))) all.splice(i, 1);
     all.forEach((x, i) => { if (used.has(i)) return; const g = [i, ...all.map((y, j) => (j > i && !used.has(j) && y.by !== x.by && y.at === x.at && samePhrase(x.text, y.text) ? j : -1)).filter((j) => j >= 0).slice(0, 1)]; g.forEach((j) => used.add(j)); const z = g.map((j) => all[j]), key = `${x.at}${++k}`, urls = [...new Set(z.filter((y) => y.url).map((y) => normUrl(y.url)))], ev = z.map((y) => ({ by: y.by, v: y.v, text: y.text, ...(y.url ? { url: y.url, quote: y.quote, loc: y.loc, gist: y.gist } : {}) }));
       if (z.some((y) => y.v === 'wrong')) ask('fact', z.length > 1 && z.every((y) => y.v === 'wrong') ? '둘 다 틀림' : '한쪽이 틀림', { at: x.at, key, ev });
       else if (z.every((y) => y.v === 'unverified')) m.fact.push({ key, at: x.at, text: x.text, kind: 'open', ev });
@@ -67,8 +69,10 @@ export function mergeCard(id, a, b, card, cand = {}, only = null) {
   // 인정 답 — 합집합
   if (on('also')) { const u = new Map(), put = (t, by, more) => { const key = canon(t); if (!key) return; const o = u.get(key) ?? { t, by: [], why: [] }; if (!o.by.includes(by)) o.by.push(by); if (more.rule && !o.rule) o.rule = more.rule; if (more.why) o.why.push(`${by}: ${more.why}`); if (more.kind) o.kind = more.kind; if (more.n) o.n = (o.n ?? 0) + more.n; u.set(key, o); };
     for (const [r, by] of [[a, 'A'], [b, 'B']]) for (const x of r.also.items) if (x.v !== 'keep') put(x.t, by, { rule: x.rule, why: x.why, kind: x.v === 'doubt' ? 'doubt' : 'candidate' });
-    for (const x of list(cand.machine)) put(x.t, 'machine', { rule: x.rule, kind: 'candidate' }); for (const x of list(cand.real)) put(x.t, x.from, { n: x.n, kind: 'candidate' });
+    for (const x of list(cand.real)) put(x.t, x.from, { n: x.n, kind: 'candidate' });
     m.already = []; for (const x of u.values()) if (x.kind === 'candidate' && accepts(x.t, card)) m.already.push(x.t); else m.also.push(x); }
+    // 기계 조합은 후보가 아니다(첫 묶음: 158개 가운데 12개만 살았다) — 게임이 안 받는 것만 참고로 넘기고, 문서에서 그 이름을 본 눈이 스스로 올린다
+    if (on('also')) { const have = new Set([...m.also.map((x) => canon(x.t)), ...m.already.map(canon)]), c0 = list(cand.machine).filter((x) => !have.has(canon(x.t))); m.combos = c0.filter((x) => !accepts(x.t, card)).map((x) => x.t); m.comboOk = c0.length - m.combos.length; }
   m.fields.also = m.also.length ? 'some' : 'none';
   m.same = !m.rewrite.length && !m.arbiter.length && m.grade === undefined && m.cat === undefined; // 둘 다 "그대로"(인정 답 후보는 빼고) — 반례 눈이 10%를 읽는다
   return m;
@@ -78,6 +82,10 @@ export function factProblems(it, x, P) {
   if (!x) return ['답 없음']; const p = [], ok = it.kind === 'second' ? ['ok', 'wrong', 'differ', 'single'] : ['ok', 'wrong', 'unverified'];
   if (!ok.includes(x.v)) return [`허용 밖 값 ${x.v}`]; if (['ok', 'wrong', 'differ'].includes(x.v)) { const e = evidence(x, P); if (e) p.push(e); if (it.kind === 'second' && normUrl(x.url ?? '') === it.seen) p.push('같은 문서로 다시 봄 — 다른 문서여야 한다'); } else if (!s(x.gist, 6)) p.push('무엇을 찾아봤는지(gist) 없음'); return p;
 }
+/** 반례 눈의 답 하나 */
+export function counterProblems(x, P) {
+  if (!x || !Array.isArray(x.found)) return ['답 없음']; const p = []; for (const y of x.found) { if (!['fact', 'unique'].includes(y.k) || !s(y.why, 8) || (y.k === 'fact' && !['q', 'rel', 'hint', 'exp'].includes(y.at))) p.push('꼴 틀림'); else { const e = evidence(y, P); if (e) p.push(e); } } return p;
+}
 const ARB = { question: ['fix', 'keep'], raise: ['fix', 'keep'], fact: ['wrong', 'ok', 'unverified'], unique: ['ok', 'rewrite', 'rename', 'rest'], spelling: ['keep', 'change'], rest: ['keep', 'rest'], review: ['keep', 'rest'], grade: [1, 2, 3, 4, 5], cat: ['ok', 'move'], dup: ['ok', 'restThis', 'restOther', 'rewrite'], also: ['add', 'reject', 'keep', 'remove'] };
 /** 가름의 답 하나를 본다 → { v, p, demoted? } */
 export function arbProblems(q, x, card, P) {
@@ -86,7 +94,9 @@ export function arbProblems(q, x, card, P) {
   if (q.k === 'fact' && x.v !== 'unverified') { const e = evidence(x, P); if (e) p.push(e); if (x.v === 'wrong' && !s(x.right)) p.push('맞는 사실(right) 없음'); }
   if (q.k === 'unique' && x.v === 'rename' && !s(x.to)) p.push('새 대표 정답(to) 없음'); if (q.k === 'unique' && x.v === 'rewrite' && !s(x.lacking)) p.push('범위를 좁힐 말(lacking) 없음');
   if (q.k === 'spelling' && x.v === 'change') { if (!s(x.to)) p.push('to 없음'); const e = evidence(x, P); if (e) p.push(e); } if (q.k === 'cat' && x.v === 'move' && !s(x.to)) p.push('to 없음'); if (q.k === 'dup' && x.v !== 'ok' && !list(x.ids).length) p.push('상대 번호 없음');
-  if (q.k === 'also') { const doubt = q.kind === 'doubt'; if (doubt !== ['keep', 'remove'].includes(x.v)) return { p: [`${doubt ? '이미 든 답' : '새 후보'}인데 ${x.v}`] }; const d = checkDecision({ ...q.line, ...x, t: q.t }, card, P, { kind: doubt ? 'doubt' : 'candidate' }); if (d.demoted) return { v: 'reject', demoted: d.demoted, p }; return { v: x.v, p: [...p, ...d.p] }; }
+  if (q.k === 'also') { const doubt = q.kind === 'doubt'; if (doubt !== ['keep', 'remove'].includes(x.v)) return { p: [`${doubt ? '이미 든 답' : '새 후보'}인데 ${x.v}`] }; if (x.v === 'add' && q.line?.v === 'reject') { // 확인 줄의 거절을 뒤집을 때의 문
+      if (!/^쓰임 미확인|clash|이미 받음/.test(q.line.why ?? '')) return { v: 'reject', demoted: '확인 줄이 범위 · 구실로 거절한 말', p }; if (!isReading({ ...q.line, ...x, t: q.t }, card) && !SOLID.test(x.url ?? '')) return { v: 'reject', demoted: '거절을 뒤집을 문서(사전 · 백과 · 신문 · 기관)가 아님', p }; }
+    const d = checkDecision({ ...q.line, ...x, t: q.t }, card, P, { kind: doubt ? 'doubt' : 'candidate' }); if (d.demoted) return { v: 'reject', demoted: d.demoted, p }; return { v: x.v, p: [...p, ...d.p] }; }
   return { v: x.v, p };
 }
 /** 확인 줄의 결과 가운데 가름이 볼 것: 더하기 · 빼기 · 보류 전부 + 범위가 갈린 거절(물음 2 · 3 에 걸렸는데 두 판정자가 다 낸 것, 또는 확인 줄이 "갈림"이라 적은 것) */
@@ -123,11 +133,11 @@ export function closeCard(m, card, ctx) {
 }
 // ───────────────────────── 묶음
 function open(set) {
-  const reg = set === 'regress7', B = J(reg ? 'r4/regress7.json' : `r4/${set}.json`), dir = path.join(DIR, set), sf = path.join(DIR, `r4/seeded-${set.replace('batch-', '')}.json`), sd = new Map(!reg && fs.existsSync(sf) ? JSON.parse(fs.readFileSync(sf, 'utf8')).cards.map((c) => [c.id, c]) : []), get = withSeeds(cardsForCheck(), sd);
+  const reg = set === 'regress7' || set === 'also-test', B = set === 'also-test' ? { cards: [], judge: {} } : J(reg ? 'r4/regress7.json' : `r4/${set}.json`), dir = path.join(process.env.RECHECK_ROOT ?? DIR, set), sf = path.join(DIR, `r4/seeded-${set.replace('batch-', '')}.json`), sd = new Map(!reg && fs.existsSync(sf) ? JSON.parse(fs.readFileSync(sf, 'utf8')).cards.map((c) => [c.id, c]) : []), get = withSeeds(cardsForCheck(), sd);
   const f = (n) => path.join(dir, n), read = (n) => JSON.parse(fs.readFileSync(f(n), 'utf8')), outs = (pre) => { const l = fs.existsSync(f('in')) ? fs.readdirSync(f('in')).filter((x) => new RegExp(`^${pre}-\\d+\\.json$`).test(x)) : []; return l.flatMap((n) => { if (!fs.existsSync(f('out/' + n))) throw new Error(`아직 없음: ${set}/out/${n}`); const j = read('out/' + n); if (j.done !== true) throw new Error('done 없음 ' + n); return j.cards; }); };
   const clear = (pre) => { if (fs.existsSync(f('in'))) for (const x of fs.readdirSync(f('in'))) if (new RegExp(`^${pre}-\\d+(-\\d)?\\.json$`).test(x)) fs.rmSync(f('in/' + x)); };
   const give = (pre, rows, n) => { clear(pre); chunk(rows, n).forEach((c, i) => W(f(`in/${pre}-${nn(i + 1)}.json`), { rev: REV4, batch: `${pre}-${nn(i + 1)}`, cards: c })); return Math.ceil(rows.length / n); };
-  return { reg, B, dir, get, sd, f, read, outs, give, cand: new Map(list(B.cards).map((c) => [c.id, c])), P: pagesOf() };
+  return { name: set, reg, B, dir, get, sd, f, read, outs, give, cand: new Map(list(B.cards).map((c) => [c.id, c])), P: pagesOf() };
 }
 const view = (c) => ({ question: c.q, answer: c.a, also: c.also, hint: c.hint, explain: c.exp, path: c.path, grade: c.grade });
 const stop = (l, what) => { if (!l.length) return; console.log(`되돌릴 것 ${l.length}(${what}) — 그 자리만 다시 받는다`); for (const x of l.slice(0, 60)) console.log(' ', x); process.exit(1); };
@@ -141,7 +151,7 @@ const steps = {
     // 반례 눈: 둘 다 그대로인 장의 10%
     const same = rows.filter((m) => m.same).map((m) => m.id), pick = new Set(S.reg ? [] : shuffle(same, rng(184)).slice(0, Math.ceil(same.length / 10))); for (const m of rows) if (pick.has(m.id)) m.counter = true;
     let n = 0; for (const m of rows) for (const q of m.arbiter) q.n = `g${++n}`;
-    const live = rows.filter((m) => !m.rest), f = S.give('fact', live.filter((m) => m.fact.length).map((m) => ({ id: m.id, card: view(S.get(m.id)), items: m.fact })), 25), al = S.give('also', live.filter((m) => !S.reg || m.also.length).map((m) => ({ id: m.id, card: view(S.get(m.id)), items: m.also.map((x) => ({ t: x.t, kind: x.kind, rule: x.rule, ...(x.n ? { from: '방 · 혼자 하기에서 사람이 실제로 낸 답', n: x.n } : {}), why: x.why.map((w) => w.replace(/^[AB]: /, '')), ...(clashOf(x.t, S.get(m.id)).length && x.kind === 'candidate' ? { clash: clashOf(x.t, S.get(m.id)).slice(0, 4) } : {}) })) })), 25), co = S.give('counter', live.filter((m) => m.counter).map((m) => ({ id: m.id, card: view(S.get(m.id)) })), 25);
+    const live = rows.filter((m) => !m.rest), f = S.give('fact', live.filter((m) => m.fact.length).map((m) => ({ id: m.id, card: view(S.get(m.id)), items: m.fact })), 25), al = S.give('also', live.filter((m) => !S.reg || m.also.length).map((m) => ({ id: m.id, card: view(S.get(m.id)), items: m.also.map((x) => ({ t: x.t, kind: x.kind, rule: x.rule, ...(x.n ? { from: '방 · 혼자 하기에서 사람이 실제로 낸 답', n: x.n } : {}), why: x.why.map((w) => w.replace(/^[AB]: /, '')), ...(clashOf(x.t, S.get(m.id)).length && x.kind === 'candidate' ? { clash: clashOf(x.t, S.get(m.id)).slice(0, 4) } : {}) })), ...(m.combos?.length ? { combos: m.combos } : {}) })), 25), co = S.give('counter', live.filter((m) => m.counter).map((m) => ({ id: m.id, card: view(S.get(m.id)) })), 25);
     W(S.f('merged.json'), { done: true, rev: REV4, cards: rows }); const lv = {}; for (const m of rows) for (const [k, v] of Object.entries(m.fields)) ((lv[k] ??= {})[v] = (lv[k][v] ?? 0) + 1);
     console.table(lv); console.log(`장 ${rows.length} · 둘 다 쉼 ${rows.length - live.length} · 둘 다 그대로 ${same.length}(반례 눈 ${pick.size}) · 가름 물음 ${n} · 사실 전담 ${live.reduce((a, m) => a + m.fact.length, 0)}(미확인 ${live.reduce((a, m) => a + m.fact.filter((x) => x.kind === 'open').length, 0)}) · 인정 답 후보 ${live.reduce((a, m) => a + m.also.length, 0)}\n일거리: in/fact ${f} · in/also ${al} · in/counter ${co}`);
   },
@@ -149,7 +159,7 @@ const steps = {
     const M = S.read('merged.json').cards, bad = [], F = new Map(S.outs('fact').map((c) => [c.id, c])), A = new Map(S.outs('also').map((c) => [c.id, c])), C = new Map(S.outs('counter').map((c) => [c.id, c])); let n = 0; const rows = [], line = [];
     for (const m of M) { if (m.rest) continue; const card = S.get(m.id), extra = [], q = (k, why, more) => extra.push({ n: `x${++n}`, k, why, ...more });
       const fx = new Map(list(F.get(m.id)?.items).map((x) => [x.key, x])); for (const it of m.fact) { const x = fx.get(it.key), p = factProblems(it, x, S.P); if (p.length) bad.push(`fact #${m.id} ${it.key} ${p.join(' · ')}`); else if (['wrong', 'differ'].includes(x.v)) q('fact', x.v === 'differ' ? '다른 문서는 다르게 적음' : '사실 전담이 틀림으로 봄', { at: it.at, key: it.key, ev: [...it.ev, { by: 'fact', text: it.text, ...x }] }); }
-      if (m.counter) { const x = C.get(m.id); if (!x || !Array.isArray(x.found)) bad.push(`counter #${m.id} 답 없음`); else for (const y of x.found) { if (!['fact', 'unique'].includes(y.k) || !s(y.why, 8) || (y.k === 'fact' && !['q', 'rel', 'hint', 'exp'].includes(y.at))) bad.push(`counter #${m.id} 꼴 틀림`); else { const e = evidence(y, S.P); if (e) bad.push(`counter #${m.id} ${e}`); else if (y.k === 'fact') q('fact', '반례 눈', { at: y.at, key: 'c', ev: [{ by: 'counter', ...y, v: 'wrong', text: y.text ?? '' }] }); else q('unique', '반례 눈', { counter: y }); } } }
+      if (m.counter) { const x = C.get(m.id); const cp = counterProblems(x, S.P); for (const p of cp) bad.push(`counter #${m.id} ${p}`); if (!cp.length) for (const y of x.found) { if (y.k === 'fact') q('fact', '반례 눈', { at: y.at, key: 'c', ev: [{ by: 'counter', ...y, v: 'wrong', text: y.text ?? '' }] }); else q('unique', '반례 눈', { counter: y }); } }
       const ax = A.get(m.id), dec = []; if (!S.reg || m.also.length) { if (!ax) bad.push(`also #${m.id} 답 없음`); else { const by = new Map(list(ax.items).map((x) => [canon(x.t), x])); for (const c of m.also) if (!by.has(canon(c.t))) bad.push(`also #${m.id} "${c.t}" 답 없음`); if (!S.reg && !['tail', 'trans', 'form'].every((k) => Array.isArray(ax.dig?.[k]) || s(ax.dig?.[k]))) bad.push(`also #${m.id} 후보 발굴 세 길(dig) 없음`);
         for (const x of list(ax.items)) { const src = m.also.find((c) => canon(c.t) === canon(x.t)); if (!src && !['found', 'dig'].includes(x.src)) { bad.push(`also #${m.id} "${x.t}" 어디서 온 후보인지(src) 없음`); continue; } const r = checkDecision(x, card, S.P, { kind: src?.kind ?? 'candidate' }); if (r.p.length) bad.push(`also #${m.id} ${r.p.join(' · ')}`); const d = { ...x, v: r.v, ...(r.demoted ? { demoted: r.demoted } : {}), by: src?.by ?? [x.src] }; if (needsArb(d, src)) { d.n = `x${++n}`; extra.push({ n: d.n, k: 'also', kind: src?.kind ?? 'candidate', t: x.t, why: d.v === 'reject' ? '범위가 갈린 거절' : { add: '더하기', remove: '빼기', hold: '보류' }[d.v], from: d.by, judges: src?.why ?? [], line: d }); } dec.push(d); } } }
       line.push({ id: m.id, also: dec, extra }); const asks = [...m.arbiter, ...extra]; if (asks.length) rows.push({ id: m.id, card: view(card), blind: m.blind, asks }); }
@@ -174,7 +184,7 @@ const steps = {
     const M = S.read('merged.json').cards, C = S.read('closed.json').cards, cm = new Map(C.map((c) => [c.id, c])), mm = new Map(M.map((m) => [m.id, m])), pc = (a, b) => (b ? `${a}/${b}(${Math.round((a / b) * 100)}%)` : '0/0'), G = new Set(goldCards().map((g) => g.id)), real = C.filter((c) => !S.sd.has(c.id));
     const st = {}; for (const c of real) st[c.state] = (st[c.state] ?? 0) + 1; console.log('장(바꾼 카드 빼고)', real.length, st); const w = {}; for (const c of C) for (const p of c.pending) w[p] = (w[p] ?? 0) + 1; console.log('미결의 까닭', w);
     // 다시 쓰기
-    const R = fs.existsSync(S.f('review-key.json')) ? reviewOutcome(S) : null; if (R) { stop(R.bad, '검수 2차'); const n = R.rows.length, by = (v) => R.rows.filter((x) => x.v === v).length, one = R.rows.filter((x) => x.oneSided); console.log(`고친 칸 ${n}: 통과 ${pc(by('pass'), n)} · 원문 유지 ${pc(by('keepOriginal'), n)}(한쪽만 흠이던 칸 ${pc(one.filter((x) => x.v === 'keepOriginal').length, one.length)}) · 돌려보냄 ${pc(by('back'), n)}\n실제로 나아진 칸(순서를 섞고 봐도 새 글이 나음) ${pc(R.rows.filter((x) => x.better === 'new').length, n)} · 새로 생긴 흠 ${R.rows.reduce((a, x) => a + x.problems.length, 0)}`); const k = {}; for (const x of R.rows) for (const p of x.problems) k[p.type] = (k[p.type] ?? 0) + 1; console.log('흠 갈래', k); }
+    const R = fs.existsSync(S.f('review-key.json')) ? reviewOutcome(S) : null; if (R) { stop(R.bad, '검수 2차'); const n = R.rows.length, by = (v) => R.rows.filter((x) => x.v === v).length, one = R.rows.filter((x) => x.oneSided); console.log(`고친 칸 ${n}: 통과 ${pc(by('pass'), n)} · 원문 유지 ${pc(by('keepOriginal'), n)}(한쪽만 흠이던 칸 ${pc(one.filter((x) => x.v === 'keepOriginal').length, one.length)}) · 돌려보냄 ${pc(by('back'), n)}\n실제로 나아진 칸(순서를 섞고 봐도 새 글이 나음) ${pc(R.rows.filter((x) => x.better === 'new').length, n)} · 새로 생긴 흠 ${R.rows.reduce((a, x) => a + x.problems.length, 0)}`); const k = {}; for (const x of R.rows) for (const p of x.problems) k[p.type] = (k[p.type] ?? 0) + 1; console.log('흠 갈래', k); const tb = {}; for (const x of R.rows) { const y = (tb[x.part] ??= { '새 글 우세': 0, '같음': 0, '원문 우세': 0, '새 흠': 0 }); y[{ new: '새 글 우세', same: '같음', old: '원문 우세' }[x.better]]++; if (x.problems.length) y['새 흠']++; } console.log('순서를 섞은 검수 — 칸마다(새 흠은 따로 셈)'); console.table(tb); }
     // 인정 답
     const D = C.flatMap((c) => list(c.also).map((d) => ({ id: c.id, ...d }))), src = {}; for (const d of D) for (const b of d.by) { const x = (src[b] ??= { 후보: 0, 넣음: 0, 뺌: 0 }); x.후보++; if (d.v === 'add') x.넣음++; if (d.v === 'remove') x.뺌++; } console.log('인정 답 후보의 출처(한 후보가 여럿에 들 수 있음 · A · B = 판정자 · dig · found = 확인 줄)'); console.table(src);
     if (S.sd.size) { let a = 0, b = 0, e = 0; for (const [id, z] of S.sd) { const at = z.where === 'q' ? ['q', 'rel'] : [z.where], m = mm.get(id), q = m.arbiter.filter((x) => x.k === 'fact' && at.includes(x.at)), hit = (by) => q.some((x) => x.ev.some((y) => y.by === by && y.v === 'wrong')); if (hit('A')) a++; if (hit('B')) b++; if (cm.get(id).rewrite.some((r) => r.issues.some((i) => i.key === '사실'))) e++; } console.log(`일부러 바꾼 사실 ${S.sd.size}: 판정 가 ${a} · 나 ${b} · 끝까지 틀림으로 남은 것 ${e}`); }
@@ -189,7 +199,8 @@ const steps = {
 /** 검수 두 차례를 합친다: 원문 유지의 규칙은 기계가 */
 export function verdictOf({ better, problems, keep, mustChange }) {
   if (problems.length) return 'back'; if (better === 'new' && !keep) return 'pass'; if (mustChange) return better === 'old' || keep ? 'back' : 'pass'; return 'keepOriginal'; }
-function reviewOutcome(S) { const K = S.read('review-key.json').key, rows = [], bad = []; for (const fn of fs.readdirSync(S.f('in')).filter((x) => /^review-\d+-2\.json$/.test(x))) { const two = S.read('in/' + fn), a = new Map(S.read('out/' + fn.replace('-2.', '-1.')).cards.map((c) => [c.id, c])), b = new Map(S.read('out/' + fn).cards.map((c) => [c.id, c])); for (const c of two.cards) for (const p of Object.keys(K[c.id])) { const x = a.get(c.id).parts[p], y = b.get(c.id)?.parts?.[p]; if (!y || !['pass', 'back', 'keepOriginal'].includes(y.v) || !Array.isArray(y.problems) || (y.v === 'back' && !y.problems.length) || y.problems.some((z) => !s(z.type) || !s(z.why))) { bad.push(`${fn} #${c.id} ${p} v · problems 꼴`); continue; } const better = x.better === 'same' ? 'same' : x.better === K[c.id][p] ? 'new' : 'old', one = c.oneSided.includes(p); rows.push({ id: c.id, part: p, better, oneSided: one, problems: y.problems, v: verdictOf({ better, problems: y.problems, keep: y.v === 'keepOriginal', mustChange: c.mustChange.includes(p) }) }); } } return { rows, bad }; }
+function reviewOutcome(S, sub = '') { const K = S.read(sub + 'review-key.json').key, rows = [], bad = []; for (const fn of fs.readdirSync(S.f(sub + 'in')).filter((x) => /^review-\d+-2\.json$/.test(x))) { const two = S.read(sub + 'in/' + fn), a = new Map(S.read(sub + 'out/' + fn.replace('-2.', '-1.')).cards.map((c) => [c.id, c])), b = new Map(S.read(sub + 'out/' + fn).cards.map((c) => [c.id, c])); for (const c of two.cards) for (const p of Object.keys(K[c.id])) { const x = a.get(c.id).parts[p], y = b.get(c.id)?.parts?.[p]; if (!y || !['pass', 'back', 'keepOriginal'].includes(y.v) || !Array.isArray(y.problems) || (y.v === 'back' && !y.problems.length) || y.problems.some((z) => !s(z.type) || !s(z.why))) { bad.push(`${fn} #${c.id} ${p} v · problems 꼴`); continue; } const better = x.better === 'same' ? 'same' : x.better === K[c.id][p] ? 'new' : 'old', one = c.oneSided.includes(p); rows.push({ id: c.id, part: p, better, oneSided: one, mustChange: c.mustChange.includes(p), grade: b.get(c.id).grade, problems: y.problems, v: verdictOf({ better, problems: y.problems, keep: y.v === 'keepOriginal', mustChange: c.mustChange.includes(p) }) }); } } return { rows, bad }; }
+Object.assign(steps, retrySteps({ outcome: (...a) => reviewOutcome(...a), stop }));
 if (process.argv[1]?.endsWith('merge.mjs')) {
   const a = process.argv.slice(2); 
   const i = a.indexOf('--set'), set = i < 0 ? null : a.splice(i, 2)[1], step = a[0]; if (!set || !steps[step]) throw new Error('--set <묶음> ' + Object.keys(steps).join('|'));
