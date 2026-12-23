@@ -1,0 +1,15 @@
+with e as (select p.question_id, p.game_id, p.question_index, p.correct_ms, p.late, p.resolution, p.hints_shown from play_events p join accounts a on a.id=p.account_id where p.kind='quiz' and p.connected and not p.is_bot and a.stat_exclude is null and p.room_size>=4 and p.resolution in ('correct','timeout')),
+g as (select question_id, game_id, question_index, bool_or(resolution='correct') solved, max(hints_shown) hints, count(*) ppl, count(*) filter (where correct_ms is not null and not late) ok from e group by 1,2,3 having count(*)>=4),
+s as (select question_id, count(*) times, count(*) filter (where solved) solved, count(*) filter (where solved and hints=0) solved0, sum(ppl) ppl, sum(ok) ok from g group by 1),
+o as (select x.question_id, count(*) asked, count(*) filter (where x.correct and not coalesce('skip'=any(x.items),false)) correct, count(*) filter (where 'hint'=any(x.items)) hint, count(*) filter (where 'initial'=any(x.items)) initial, count(*) filter (where 'skip'=any(x.items)) skip, count(*) filter (where 'hint'=any(x.items) and 'initial'=any(x.items)) both_, count(*) filter (where x."end" in ('timeout')) timeout
+  from solo_answers x join solo_runs r on r.id=x.run_id join accounts a on a.id=r.account_id where not r.is_bot and a.stat_exclude is null group by 1),
+v as (select vq.question_id, json_agg(json_build_object('video',v.id,'series',v.series,'no',v.series_no,'pos',vq.position) order by v.id) vids from video_questions vq join videos v on v.id=vq.video_id group by 1)
+select json_build_object('active',(select count(*) from questions where is_active),'maxId',(select max(id) from questions),'at',now(),'rows',(select json_agg(json_build_object(
+ 'id',q.id,'path',concat_ws(' > ',c3.name_ko,c2.name_ko,c1.name_ko),'grade',q.difficulty_score,'worth',q.worth,'type',q.question_type,'lang',q.answer_lang,'q',q.question_text,'a',q.display_answer,
+ 'also',(select coalesce(json_agg(answer_text order by id) filter (where not is_primary),'[]') from question_answers where question_id=q.id),
+ 'primaryRow',(select answer_text from question_answers where question_id=q.id and is_primary limit 1),
+ 'hint',q.general_hint,'hintVer',q.general_hint_version,'exp',q.explanation,'src',q.source_ref,'srcId',q.source_id,'updated',q.updated_at,
+ 'video',v.vids,
+ 'room',case when s.times is null then null else json_build_object('times',s.times,'solved',s.solved,'solvedRate',round(s.solved*100.0/s.times),'solvedNoHint',s.solved0,'people',s.ppl,'personRate',round(s.ok*100.0/s.ppl)) end,
+ 'solo',case when o.asked is null then null else json_build_object('asked',o.asked,'correct',o.correct,'hint',o.hint,'initial',o.initial,'hintAndInitial',o.both_,'skip',o.skip,'timeout',o.timeout) end) order by q.id)
+ from questions q left join categories c1 on c1.id=q.category_id left join categories c2 on c2.id=c1.parent_id left join categories c3 on c3.id=c2.parent_id left join s on s.question_id=q.id left join o on o.question_id=q.id left join v on v.question_id=q.id where q.is_active))
