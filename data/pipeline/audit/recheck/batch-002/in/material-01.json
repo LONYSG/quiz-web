@@ -1,0 +1,1864 @@
+{
+ "rev": "r4",
+ "batch": "material-01",
+ "cards": [
+  {
+   "id": 12471,
+   "hash": "3fd31cb8170510a3",
+   "card": {
+    "question": "바닥에 기둥을 세우기 어려울 만큼 수심이 깊은 바다에서 물 위 구조물에 발전용 날개를 얹는 설계는 무엇일까요?",
+    "answer": "부유식 풍력 터빈",
+    "also": [
+     "부유식 해상풍력",
+     "부유식 풍력",
+     "부유식 해상 풍력 발전",
+     "부유식 풍력 발전",
+     "부유식 해상 풍력 터빈",
+     "부유식 풍력 발전기"
+    ],
+    "hint": "육지에서 멀어지면 더 강하고 꾸준한 바람을 이용할 수 있습니다.",
+    "explain": "부유식 풍력 터빈을 실제 발전단지에 쓴 사례로 하이윈드 탐펜이 있습니다. 이 발전단지는 2023년 8월에 가동을 시작했습니다.",
+    "path": "기술·의학 > 에너지·환경 기술 > 재생 에너지",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "먼바다의 바람이 세다는 말은 고정식을 포함한 해상풍력 전반에 맞고, 물 위에 띄운다는 쪽으로 새로 데려가지 않는다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "2023년 8월 가동 시작",
+       "why": "맞는 사실: 2022년 11월에 전력 생산을 시작했고 2023년 8월에 공식 개장했다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "부유식 풍력 터빈",
+    "부유식 해상풍력",
+    "부유식 풍력",
+    "부유식 해상 풍력 발전",
+    "부유식 풍력 발전",
+    "부유식 해상 풍력 터빈",
+    "부유식 풍력 발전기",
+    "플로팅 해상풍력"
+   ],
+   "values": {
+    "addAlso": [
+     "플로팅 해상풍력"
+    ]
+   },
+   "known": [
+    {
+     "at": "exp",
+     "text": "하이윈드 탐펜이 실제 발전단지 사례",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "하이윈드 탐펜이 실제 발전단지 사례",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B6%80%EC%9C%A0%EC%8B%9D_%ED%92%8D%EB%A0%A5_%ED%84%B0%EB%B9%88&action=raw",
+       "quote": "세계 최대 규모로 인정받는 하이윈드 탐펜(Hywind Tampen) 부유식"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "하이윈드 탐펜 2023년 8월 가동",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B6%80%EC%9C%A0%EC%8B%9D_%ED%92%8D%EB%A0%A5_%ED%84%B0%EB%B9%88&action=raw",
+       "quote": "부유식 [[해상풍력발전]]단지는 2023년 8월 가동을 시작했다"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://www.equinor.com/energy/hywind-tampen",
+      "quote": "Since Hywind Tampen started production in November 2022, Equinor has been operating"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "2023년 8월 가동 시작",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "2023년 8월 가동 시작",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B6%80%EC%9C%A0%EC%8B%9D_%ED%92%8D%EB%A0%A5_%ED%84%B0%EB%B9%88&action=raw",
+       "quote": "2023년 8월 가동을 시작했다"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "wrong",
+      "url": "https://www.equinor.com/energy/hywind-tampen",
+      "quote": "Since Hywind Tampen started production in November 2022",
+      "gist": "운영사 Equinor 는 2022년 11월에 생산을 시작했다고 적음(영문 위키 Hywind_Tampen 도 첫 발전 2022년 11월, 2023년 8월은 공식 개장식). 2023년 8월은 \"가동 시작\"이 아니라 공식 개장 시점"
+     }
+    }
+   ]
+  },
+  {
+   "id": 143,
+   "hash": "4714ccc44cae032d",
+   "card": {
+    "question": "우라늄235의 핵분열에서 얻은 열로 물을 끓여 터빈을 돌리는 발전 방식은 무엇일까요?",
+    "answer": "원자력 발전",
+    "also": [
+     "원자력",
+     "원전",
+     "핵발전"
+    ],
+    "hint": "한국에서는 1978년 고리에서 상업 운전을 시작했습니다.",
+    "explain": "2013년 영광 시설은 한빛, 울진 시설은 한울로 이름을 바꿨습니다.",
+    "path": "기술·의학 > 에너지·환경 기술 > 발전 방식",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "both",
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "해설 한 문장이 발전소 이름 바꾼 이야기뿐이라 원자력 발전이 무엇인지·왜 중요한지 새로 얻는 것이 없다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "원자력 발전",
+    "원자력",
+    "원전",
+    "핵발전"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "우라늄235 핵분열 에너지로 발전",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "우라늄235 핵분열 에너지로 발전",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9B%90%EC%9E%90%EB%A0%A5_%EB%B0%9C%EC%A0%84%EC%86%8C&action=raw",
+       "quote": "우라늄235 [[원자핵]]이 [[방사성 붕괴|핵분열]]을 일으킬 때 방출되는 [[에너지]]를 이용"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "우라늄235 핵분열 열로 터빈을 돌림",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9B%90%EC%9E%90%EB%A0%A5_%EB%B0%9C%EC%A0%84%EC%86%8C&action=raw",
+       "quote": "우라늄235 [[원자핵]]이 [[방사성 붕괴|핵분열]]을 일으킬 때 방출되는"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Nuclear_power&action=raw",
+      "quote": "a [[steam turbine]], which converts the heat into [[mechanical energy]]; … When a [[neutron]] hits the nucleus of a [[uranium-235]]"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "1978년 고리 상업 운전 시작",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1978년 고리 상업 운전 시작",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9B%90%EC%9E%90%EB%A0%A5_%EB%B0%9C%EC%A0%84%EC%86%8C&action=raw",
+       "quote": "[[1978년]] [[4월]] 최초의 상업 원자력 발전소인 [[고리원자력발전소]] 1호기가 상업용 발전을 시작"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1978년 고리 상업 운전",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9B%90%EC%9E%90%EB%A0%A5_%EB%B0%9C%EC%A0%84%EC%86%8C&action=raw",
+       "quote": "최초의 상업 원자력 발전소인 [[고리원자력발전소]] 1호기가 상업용 발전을 시작하였으며"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Kori_Nuclear_Power_Plant&action=raw",
+      "quote": "The first reactor began commercial operation in 1978"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "2013년 영광 → 한빛",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "2013년 영광 → 한빛",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%9C%EB%B9%9B%EC%9B%90%EC%9E%90%EB%A0%A5%EB%B0%9C%EC%A0%84%EC%86%8C&action=raw",
+       "quote": "2013년 5월에 '''영광원자력발전소'''에서 현재의 이름으로 이름을 변경했다"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hanbit_Nuclear_Power_Plant&action=raw",
+      "quote": "The plant's name was changed from '''Yeonggwang NPP''' to Hanbit in 2013"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "2013년 울진 → 한울",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "2013년 울진 → 한울",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%9C%EC%9A%B8%EC%9B%90%EC%9E%90%EB%A0%A5%EB%B0%9C%EC%A0%84%EC%86%8C&action=raw",
+       "quote": "2013년 5월에 “울진원자력발전소”에서 현재의 이름으로 이름을 변경했다"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hanul_Nuclear_Power_Plant&action=raw",
+      "quote": "The plant's name was changed from Uljin to Hanul in 2013."
+     }
+    },
+    {
+     "at": "exp",
+     "text": "영광 → 한빛(2013)",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "영광 → 한빛(2013)",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%9C%EB%B9%9B%EC%9B%90%EC%9E%90%EB%A0%A5%EB%B0%9C%EC%A0%84%EC%86%8C&action=raw",
+       "quote": "'''영광원자력발전소'''에서 현재의 이름으로 이름을 변경했다"
+      }
+     ],
+     "line": {
+      "key": "exp7",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hanbit_Nuclear_Power_Plant&action=raw",
+      "quote": "The plant's name was changed from '''Yeonggwang NPP''' to Hanbit in 2013"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "울진 → 한울(2013)",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "울진 → 한울(2013)",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%9C%EC%9A%B8%EC%9B%90%EC%9E%90%EB%A0%A5%EB%B0%9C%EC%A0%84%EC%86%8C&action=raw",
+       "quote": "2013년 5월에 “울진원자력발전소”에서 현재의 이름으로 이름을 변경했다"
+      }
+     ],
+     "line": {
+      "key": "exp8",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hanul_Nuclear_Power_Plant&action=raw",
+      "quote": "The plant's name was changed from Uljin to Hanul in 2013."
+     }
+    }
+   ]
+  },
+  {
+   "id": 1619,
+   "hash": "14f6cc7b614ea69e",
+   "card": {
+    "question": "땅속의 열로 물 등을 데우고, 그 유체로 회전 장치를 돌려 전기를 만드는 발전 방식은 무엇일까요?",
+    "answer": "지열 발전",
+    "also": [],
+    "hint": "방사성 물질의 붕괴와 화산 활동 등에서도 열을 얻습니다.",
+    "explain": "1904년 이탈리아 라르데렐로에서는 땅에서 솟는 증기로 전구 다섯 개를 켜 지열 발전을 처음 시험했습니다. 1911년에는 끓는 물이 솟아 ‘악마의 골짜기’라 불리던 곳에 세계 첫 지열 발전소가 세워졌습니다.",
+    "path": "기술·의학 > 에너지·환경 기술 > 재생 에너지",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "differ": true,
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "열이 어디서 오는지만 말해 질문의 땅속 열에서 더 나아가지 않고, 방사성 물질 붕괴는 원자력 쪽도 떠올리게 한다",
+       "by": "A"
+      },
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "가운데가 질문의 '땅속의 열'로 돌아온다. 열의 출처를 풀어 말했을 뿐이다",
+       "by": "B"
+      },
+      {
+       "key": "voice",
+       "text": "화산 활동 등에서도 열을 얻습니다",
+       "why": "무엇이 열을 얻는지 주어가 없고 '에서도'가 앞말 없이 붙었다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "지열 발전"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "1904년 라르데렐로에서 전구 다섯 개 (문서끼리 다름: 같은 문서 안에 네 개라는 대목도 있음)",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "1904년 라르데렐로에서 전구 다섯 개 (문서끼리 다름: 같은 문서 안에 네 개라는 대목도 있음)"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1904 라르데렐로에서 전구 다섯 개",
+       "url": "https://en.wikipedia.org/w/index.php?title=Larderello&action=raw",
+       "quote": "in 1904, when five light bulbs were lit by electricity produced through steam emerging from vents in the ground"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://www.thinkgeoenergy.com/larderello-italy-celebrates-120-years-of-geothermal-electricity-generation/",
+      "quote": "in 1904 when Piero Ginori Conti turned on the first five geothermal-powered light bulbs",
+      "gist": "영문 위키 Geothermal_power 는 네 개라고 적지만 Piero_Ginori_Conti 문서와 ThinkGeoEnergy 는 다섯 개"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1911년 악마의 골짜기에 세계 첫 지열 발전소",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1911년 악마의 골짜기에 세계 첫 지열 발전소",
+       "url": "https://en.wikipedia.org/w/index.php?title=Larderello&action=raw",
+       "quote": "In 1911, the world's first geothermal power plant was built in the Valle del Diavolo"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1911 악마의 골짜기에 세계 첫 발전소",
+       "url": "https://en.wikipedia.org/w/index.php?title=Larderello&action=raw",
+       "quote": "In 1911, the world's first geothermal power plant was built in the Valle del Diavolo (\"Devil's Valley\"), named for the boiling water that rises there"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Geothermal_power&action=raw",
+      "quote": "Later, in 1911, the world's first commercial geothermal power station was built there."
+     }
+    }
+   ]
+  },
+  {
+   "id": 578,
+   "hash": "e4d31bcb1005827b",
+   "card": {
+    "question": "화석연료를 태울 때 나온 황산화물과 질소산화물 등이 대기에서 반응해 생기며 산성을 띤 비는 무엇일까요?",
+    "answer": "산성비",
+    "also": [
+     "산성우"
+    ],
+    "hint": "호수와 하천을 산성화해 물고기를 줄이고, 석회암이나 대리석을 부식시키기도 합니다.",
+    "explain": "산성비는 흔히 pH 5.6 미만으로 구분하지만 이는 관행적인 기준입니다. 지역과 측정 조건에 따라 기준이 달라질 수 있습니다.",
+    "path": "기술·의학 > 에너지·환경 기술 > 환경 협약·오염",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "both",
+     "issues": [
+      {
+       "key": "Q9",
+       "text": "",
+       "why": "\"산성을 띤 비\"를 이어 붙이면 그대로 정답이다 / 모자란 단서: 답의 글자 없이 묻는 말 / 산성 + 비 → 산성비",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "leak",
+       "text": "",
+       "why": "'산성화'에 답의 글자가 들어 있다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "explain"
+   ],
+   "finalAnswers": [
+    "산성비",
+    "산성우"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "pH 5.6은 관행적 기준이며 조건에 따라 다름",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "pH 5.6은 관행적 기준이며 조건에 따라 다름",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%82%B0%EC%84%B1%EB%B9%84&action=raw",
+       "quote": "pH 5.6 미만이라는 기준은 관행적인 구분일 뿐 지역과 측정 조건에 따라 달라질 수 있다"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://chem.libretexts.org/Courses/Fresno_City_College/Environmental_Chemistry/10%3A_Additional_Topics/10.08%3A_Acid_Rain",
+      "quote": "has traditionally been given a value of 5.6. However scientists now believe that the pH of rain may vary from 5.6 to a low of 4.5",
+      "gist": "5.6 은 전통적으로 써 온 값이고 실제 빗물 pH 는 달라질 수 있다고 적음"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "pH 5.6 미만은 관행적 구분",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "pH 5.6 미만은 관행적 구분",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%82%B0%EC%84%B1%EB%B9%84&action=raw",
+       "quote": "pH 5.6 미만이라는 기준은 관행적인 구분일 뿐 지역과 측정 조건에 따라 달라질 수 있다"
+      }
+     ],
+     "line": {
+      "key": "exp7",
+      "v": "ok",
+      "url": "https://chem.libretexts.org/Courses/Fresno_City_College/Environmental_Chemistry/10%3A_Additional_Topics/10.08%3A_Acid_Rain",
+      "quote": "has traditionally been given a value of 5.6. However scientists now believe that the pH of rain may vary from 5.6 to a low of 4.5",
+      "gist": "5.6 은 전통적으로 써 온 값이고 실제 빗물 pH 는 달라질 수 있다고 적음"
+     }
+    }
+   ]
+  },
+  {
+   "id": 2260,
+   "hash": "1669271699917d3c",
+   "card": {
+    "question": "전기를 먼 곳으로 보낼 때 전선의 저항 때문에 일부 에너지가 열로 바뀌는 현상을 무엇이라고 할까요?",
+    "answer": "송전 손실",
+    "also": [
+     "전력 손실",
+     "손실",
+     "선로 손실"
+    ],
+    "hint": "이를 줄이려고 전압을 높이고 전선에 흐르는 전류를 줄입니다.",
+    "explain": "전류의 제곱에 비례하므로, 다른 조건이 같다면 전류를 줄이는 것이 중요합니다.",
+    "path": "기술·의학 > 에너지·환경 기술 > 발전 방식",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "both",
+     "issues": [
+      {
+       "key": "E2",
+       "text": "",
+       "why": "전류를 줄인다는 힌트를 되풀이할 뿐 무엇이 전류 제곱에 비례하는지도 말하지 않는다",
+       "by": "AB"
+      },
+      {
+       "key": "voice",
+       "text": "전류의 제곱에 비례하므로",
+       "why": "주어가 없어 무엇이 비례하는지 알 수 없다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "question",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "Q3+Q5",
+       "by": "arb",
+       "text": "전선의 저항 때문에 일부 에너지가 열로 바뀌는 현상",
+       "why": "먼 곳으로 보낸다는 대표 상황은 있으나 묻는 말이 \"저항 때문에 열로 바뀌는 현상\"이라 줄 발열의 뜻풀이와 같다. 답을 모르고 푼 두 번 모두 줄열이었다 / 보탤 것: 열이 나는 일이 아니라, 보낸 전기 가운데 일부가 도중에 사라져 다 도착하지 못하는 것을 묻는다는 말"
+      },
+      {
+       "key": "범위",
+       "by": "arb",
+       "text": "",
+       "why": "묻는 말을 \"현상\"에서 \"보낸 전기 가운데 도중에 잃는 몫\"으로 바꿔 줄 발열(열이 나는 과정)을 막는다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "hint"
+   ],
+   "finalAnswers": [
+    "송전 손실",
+    "전력 손실",
+    "선로 손실"
+   ],
+   "values": {
+    "removeAlso": [
+     "손실"
+    ]
+   },
+   "known": []
+  },
+  {
+   "id": 6618,
+   "hash": "6f50e228dde6da7d",
+   "card": {
+    "question": "CD4 T세포 등 면역세포를 감염시켜 그 수를 줄이고, 에이즈로 이어질 수 있는 바이러스는 무엇일까요?",
+    "answer": "HIV",
+    "also": [
+     "에이즈 바이러스",
+     "인간 면역 결핍 바이러스",
+     "에이치아이브이",
+     "HIV 바이러스"
+    ],
+    "hint": "1형은 카메룬 남부 야생 침팬지의 바이러스에서 유래한 것으로 보입니다.",
+    "explain": "프랑스 연구진은 ‘LAV’, 미국 연구진은 ‘HTLV-III’라고 불렀습니다. 같은 바이러스로 밝혀진 뒤 1986년 지금의 이름을 얻었습니다.",
+    "path": "기술·의학 > 발명·발견 > 의학·생명 분야 발견",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "both",
+     "issues": [
+      {
+       "key": "Q9",
+       "text": "",
+       "why": "유효한 인정 답 \"에이즈 바이러스\"가 질문의 글자만 이어 붙여 나온다 / 모자란 단서: 인정 답의 글자 없이 병을 가리키는 말 / 에이즈 + 바이러스 → 에이즈 바이러스",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "hint",
+    "explain"
+   ],
+   "finalAnswers": [
+    "HIV",
+    "에이즈 바이러스",
+    "인간 면역 결핍 바이러스",
+    "에이치아이브이",
+    "HIV 바이러스",
+    "인체 면역 결핍 바이러스",
+    "사람 면역 결핍 바이러스"
+   ],
+   "values": {
+    "addAlso": [
+     "인체 면역 결핍 바이러스",
+     "사람 면역 결핍 바이러스"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "CD4 T세포 등을 감염시켜 수를 줄임",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "CD4 T세포 등을 감염시켜 수를 줄임",
+       "url": "https://en.wikipedia.org/w/index.php?title=HIV&action=raw",
+       "quote": "HIV infection leads to low levels of CD4<SUP>+</SUP> T cells"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "CD4 T세포를 감염시키고 에이즈로 이어지는 바이러스",
+       "url": "https://en.wikipedia.org/w/index.php?title=HIV&action=raw",
+       "quote": "HIV infection leads to low levels of CD4<SUP>+</SUP> T cells through a number of mechanisms"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%B8%EA%B0%84%EB%A9%B4%EC%97%AD%EA%B2%B0%ED%95%8D_%EB%B0%94%EC%9D%B4%EB%9F%AC%EC%8A%A4&action=raw",
+      "quote": "CD4<sup>+</sup>를 가진 T 세포의 개체 수가 현격히 감소하고"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1986년 HIV로 개명",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1986년 HIV로 개명",
+       "url": "https://en.wikipedia.org/w/index.php?title=HIV&action=raw",
+       "quote": "in 1986 LAV and HTLV-III were renamed HIV"
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "ok",
+      "url": "https://meshb.nlm.nih.gov/record/ui?ui=D006678",
+      "quote": "Prior to 1986, this was called human T-lymphotropic virus type III/lymphadenopathy-associated virus"
+     }
+    }
+   ]
+  },
+  {
+   "id": 684,
+   "hash": "0965be6218c6491e",
+   "card": {
+    "question": "한 시간에 1해리를 가는 속력으로, 배와 항공기의 빠르기를 나타낼 때 쓰는 단위는 무엇일까요?",
+    "answer": "노트",
+    "also": [],
+    "hint": "옛 뱃사람들이 배 뒤로 나무판을 띄우고 줄을 풀어, 일정 시간에 지나간 매듭 수를 세던 데서 왔습니다.",
+    "explain": "1노트는 정확히 시속 1.852킬로미터입니다. 국제 해리는 1929년 모나코에서 열린 회의에서 1,852미터로 정해졌습니다.",
+    "path": "기술·의학 > 자동차·교통 > 선박",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "leak",
+       "text": "",
+       "why": "\"매듭 수를 세던 데서 왔습니다\"는 knot(매듭)을 옮기면 곧 답이다. 그 번역을 빼면 속력을 잰다는 질문의 말만 남는다",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "노트",
+    "kt",
+    "kn"
+   ],
+   "values": {
+    "addAlso": [
+     "kt",
+     "kn"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "시간당 1해리의 속력 단위",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "시간당 1해리의 속력 단위",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%85%B8%ED%8A%B8_(%EB%8B%A8%EC%9C%84)&action=raw",
+       "quote": "1 [[해리 (단위)|해리]](1.85km)의 거리를"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://oceanservice.noaa.gov/facts/nautical-mile-knot.html",
+      "quote": "One knot equals one nautical mile per hour"
+     }
+    },
+    {
+     "at": "q",
+     "text": "한 시간에 1해리를 가는 속력 단위",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "한 시간에 1해리를 가는 속력 단위",
+       "url": "https://en.wikipedia.org/w/index.php?title=Knot_%28unit%29&action=raw",
+       "quote": "is a unit of [[speed]] equal to one [[nautical mile]] per hour, exactly"
+      }
+     ],
+     "line": {
+      "key": "q6",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%85%B8%ED%8A%B8_(%EB%8B%A8%EC%9C%84)&action=raw",
+      "quote": "'''노트'''(Knot)는 한 [[시간 (단위)|시간]]에 1 [[해리 (단위)|해리]](1.85km)의 거리를"
+     }
+    }
+   ]
+  },
+  {
+   "id": 5839,
+   "hash": "a1c8cd76f521d37a",
+   "card": {
+    "question": "1928년 알렉산더 플레밍이 푸른곰팡이에서 찾아낸 항생제는 무엇일까요?",
+    "answer": "페니실린",
+    "also": [],
+    "hint": "대량생산 연구에서는 옥수수 침지액을 넣어 생산량을 열 배로 늘렸습니다.",
+    "explain": "1943년 피오리아 과일 시장의 곰팡이 핀 멜론에서 좋은 생산 균주가 나왔습니다. 이 균주에 엑스선을 쬐어 생산량이 두 배인 돌연변이 균주도 얻었습니다.",
+    "path": "기술·의학 > 발명·발견 > 의학·생명 분야 발견",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "옥수수 침지액은 생산 공정 이야기라 답을 모르는 사람에게 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "페니실린"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "1928년 플레밍이 발견",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1928년 플레밍이 발견",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8E%98%EB%8B%88%EC%8B%A4%EB%A6%B0&action=raw",
+       "quote": "[[알렉산더 플레밍]]이 1928년에 발견하여"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Penicillin&action=raw",
+      "quote": "Penicillin was discovered in 1928 by the Scottish physician [[Alexander Fleming]]"
+     }
+    }
+   ]
+  },
+  {
+   "id": 6616,
+   "hash": "032ef528eebc6df1",
+   "card": {
+    "question": "몸 밖에서 난자와 정자를 수정한 뒤 자궁에 옮겨 태어난 아이를 흔히 무엇이라고 할까요?",
+    "answer": "시험관 아기",
+    "also": [],
+    "hint": "1978년 영국에서 태어난 루이즈 브라운이 이 방법으로 태어난 첫 사람으로 알려져 있습니다.",
+    "explain": "이름에서 떠올리는 유리 용기와 달리, 실제 수정은 페트리 접시에서 이루어졌습니다.",
+    "path": "기술·의학 > 발명·발견 > 의학·생명 분야 발견",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "루이즈 브라운이라는 이름을 모르면 답으로 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "voice",
+       "text": "유리 용기와 달리",
+       "why": "원어 \"유리 안\"과 시험관을 섞어 옮긴 말이다. 페트리 접시도 유리 용기일 수 있어 \"시험관이 아니라\"로 말해야 뜻이 선다",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "시험관 아기",
+    "시험관아이"
+   ],
+   "values": {
+    "addAlso": [
+     "시험관아이"
+    ]
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "1978년 루이즈 브라운이 첫 사람",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1978년 루이즈 브라운이 첫 사람",
+       "url": "https://en.wikipedia.org/w/index.php?title=In_vitro_fertilisation&action=raw",
+       "quote": "In July 1978, [[Louise Brown]] was the first child successfully born after her mother received IVF treatment"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "루이즈 브라운 1978",
+       "url": "https://en.wikipedia.org/w/index.php?title=In_vitro_fertilisation&action=raw",
+       "quote": "The first successful birth of a child after IVF treatment, [[Louise Brown]], occurred in 1978"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Louise_Brown&action=raw",
+      "quote": "'''Louise Joy Brown''' (born 25 July 1978) is an English woman noted as the first human born following conception by [[in vitro fertilisation]]"
+     }
+    }
+   ]
+  },
+  {
+   "id": 1937,
+   "hash": "edc2960442ec7a8c",
+   "card": {
+    "question": "피스톤이 흡입·압축·폭발·배기를 거쳐 한 주기를 이루는 내연기관은 무엇일까요?",
+    "answer": "4행정 기관",
+    "also": [
+     "사행정기관",
+     "네 행정 기관",
+     "4행정 엔진",
+     "사행정 엔진",
+     "4사이클 기관",
+     "4사이클 엔진",
+     "4스트로크 엔진"
+    ],
+    "hint": "크랭크축이 두 바퀴 돌 때 한 주기를 마칩니다.",
+    "explain": "니콜라우스 오토는 내연기관 개발 전 식료품 회사의 외판원으로 일했습니다.",
+    "path": "기술·의학 > 자동차·교통 > 자동차 구조·용어",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "both",
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "질문에 없는 오토의 외판원 경력뿐이라 정답에 대해 새로 얻는 것이 없다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "question",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "Q3",
+       "by": "arb",
+       "text": "흡입·압축·폭발·배기를 거쳐 한 주기를 이루는",
+       "why": "네 동작을 거쳐 한 주기를 이룬다는 대표 특징은 있으나 2행정 기관도 같은 네 동작을 거친다. 둘을 가르는 조건이 질문에 없다 / 보탤 것: 피스톤이 두 번 오르내리는(크랭크축이 두 바퀴 도는) 동안 한 주기를 마친다는 조건. \"네 행정\"이라고 쓰면 답이 새니 피한다"
+      },
+      {
+       "key": "범위",
+       "by": "arb",
+       "text": "",
+       "why": "피스톤이 두 번 오르내리는(크랭크축이 두 바퀴 도는) 동안 한 주기를 마친다는 조건"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "hint"
+   ],
+   "finalAnswers": [
+    "4행정 기관",
+    "사행정기관",
+    "네 행정 기관",
+    "4행정 엔진",
+    "사행정 엔진",
+    "4사이클 기관",
+    "4사이클 엔진",
+    "4스트로크 엔진"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "rel",
+     "text": "그 내연기관이 4행정 기관",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "그 내연기관이 4행정 기관",
+       "url": "https://ko.wikipedia.org/w/index.php?title=4%ED%96%89%EC%A0%95_%EA%B8%B0%EA%B4%80&action=raw",
+       "quote": "'''4행정 기관'''(four-stroke engine) 또는 '''4사이클 엔진'''"
+      }
+     ],
+     "line": {
+      "key": "rel2",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Four-stroke_engine&action=raw",
+      "quote": "A '''four-stroke''' (also '''four-cycle''') '''engine''' is an [[internal combustion engine]]"
+     }
+    }
+   ]
+  },
+  {
+   "id": 6921,
+   "hash": "af34443964cacdd5",
+   "card": {
+    "question": "전기를 만들면서 버려질 열도 회수해 난방 등에 쓰는 발전 방식은 무엇일까요?",
+    "answer": "열병합 발전",
+    "also": [
+     "열병합",
+     "CHP",
+     "코제너레이션"
+    ],
+    "hint": "복합화력을 바탕으로 한 발전소는 열효율이 80%를 넘을 수 있습니다.",
+    "explain": "100~180℃의 부산물 열은 흡수식 냉동기를 통해 냉방에도 활용할 수 있습니다.",
+    "path": "기술·의학 > 에너지·환경 기술 > 발전 방식",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "효율 수치는 답을 모르는 사람에게 이어지지 않고, 복합화력이라는 말은 복합 화력 발전으로 데려갈 수 있다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "열병합 발전",
+    "열병합",
+    "CHP",
+    "코제너레이션",
+    "코젠",
+    "코제네레이션"
+   ],
+   "values": {
+    "addAlso": [
+     "코젠",
+     "코제네레이션"
+    ]
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "복합화력 기반이면 효율 80% 초과 가능",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "복합화력 기반이면 효율 80% 초과 가능",
+       "url": "https://en.wikipedia.org/w/index.php?title=Cogeneration&action=raw",
+       "quote": "Cogeneration plants based on a combined cycle power unit can have thermal efficiencies above 80%"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "복합화력 바탕은 효율 80% 초과",
+       "url": "https://en.wikipedia.org/w/index.php?title=Cogeneration&action=raw",
+       "quote": "Cogeneration plants based on a combined cycle power unit can have thermal efficiencies above 80%"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://www.powermag.com/balancing-power-and-steam-demand-in-combined-cycle-cogeneration-plants",
+      "quote": "a cogeneration plant can be considered 80% to 90% efficient by this measure",
+      "gist": "가스터빈 복합화력 열병합 발전소에 대한 글"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "100~180℃ 부산물 열을 흡수식 냉동기로 냉방",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "100~180℃ 부산물 열을 흡수식 냉동기로 냉방",
+       "url": "https://en.wikipedia.org/w/index.php?title=Cogeneration&action=raw",
+       "quote": "By-product heat at moderate temperatures ({{convert|100|–|180|C|F}} can also be used in [[absorption refrigerator]]s for cooling"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "흡수식 냉동기로 냉방 활용",
+       "url": "https://en.wikipedia.org/w/index.php?title=Cogeneration&action=raw",
+       "quote": "to deliver cooling by means of an [[absorption chiller]]"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://www.cibsejournal.com/?p=2891",
+      "quote": "Superheated water (101-180°C)",
+      "gist": "흡수식 냉동기의 열원으로 101~180℃ 과열수를 듦"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "부산물 열 100~180℃",
+     "ev": [
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "부산물 열 100~180℃"
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Cogeneration&action=raw",
+      "quote": "By-product heat at moderate temperatures ({{convert|100|–|180|C|F}} can also be used in [[absorption refrigerator]]s for cooling"
+     }
+    }
+   ]
+  },
+  {
+   "id": 986,
+   "hash": "34bff92e8669bd90",
+   "card": {
+    "question": "사람의 피를 섞을 때 생기는 응집반응을 기준으로 나누며, 수혈에서 중요하게 확인하는 구분은 무엇일까요?",
+    "answer": "혈액형",
+    "also": [],
+    "hint": "ABO식과 Rh식이 특히 중요하게 다뤄집니다.",
+    "explain": "란트슈타이너는 1930년 노벨 생리의학상을 받았고, '수혈 의학의 아버지'로 불립니다.",
+    "path": "기술·의학 > 발명·발견 > 의학·생명 분야 발견",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "both",
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "정답이 아닌 란트슈타이너의 상과 별칭뿐이고 그 사람이 혈액형과 어떻게 이어지는지도 말하지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "혈액형"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "1930년 노벨 생리의학상",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1930년 노벨 생리의학상",
+       "url": "https://en.wikipedia.org/w/index.php?title=Karl_Landsteiner&action=raw",
+       "quote": "In 1930, he received the [[Nobel Prize in Physiology or Medicine]]"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1930년 노벨상",
+       "url": "https://en.wikipedia.org/w/index.php?title=Karl_Landsteiner&action=raw",
+       "quote": "In 1930, he received the [[Nobel Prize in Physiology or Medicine]]"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://www.nobelprize.org/prizes/medicine/1930/summary/",
+      "quote": "The Nobel Prize in Physiology or Medicine 1930 was awarded to Karl Landsteiner"
+     }
+    }
+   ]
+  },
+  {
+   "id": 9022,
+   "hash": "ec08fe4464dd32e3",
+   "card": {
+    "question": "에디슨이 탄소 필라멘트를 이용해 실용화하려고 연구한 조명 기구는 무엇일까요?",
+    "answer": "전구",
+    "also": [
+     "백열전구"
+    ],
+    "hint": "1893년 하인리히 괴벨은 탄화한 대나무 섬유를 써 이 조명을 먼저 만들었다고 주장했습니다.",
+    "explain": "미국 캘리포니아주 리버모어의 소방서에는 기네스가 인정한 ‘100년 전구’가 있습니다. 1901년부터 거의 계속 빛을 내 왔지만, 그 밝기는 4와트짜리 전구가 내는 빛 정도입니다.",
+    "path": "기술·의학 > 에너지·환경 기술 > 발전 방식",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "괴벨의 주장은 곁이야기이고 대나무 필라멘트는 답을 모르는 사람을 새로 데려가지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "전구",
+    "백열전구",
+    "백열등"
+   ],
+   "values": {
+    "cat": "기술·의학 > 발명·발견",
+    "addAlso": [
+     "백열등"
+    ]
+   },
+   "known": [
+    {
+     "at": "exp",
+     "text": "1901년부터 거의 계속 켜짐",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1901년부터 거의 계속 켜짐",
+       "url": "https://en.wikipedia.org/w/index.php?title=Centennial_Light&action=raw",
+       "quote": "It was first illuminated in 1901, and has only been turned off a few brief times since"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://www.centennialbulb.org/facts.htm",
+      "quote": "First installed at the fire department hose cart house on L Street in 1901 … Left burning continuously in firehouse"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "4와트 전구 정도 밝기",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "4와트 전구 정도 밝기",
+       "url": "https://en.wikipedia.org/w/index.php?title=Centennial_Light&action=raw",
+       "quote": "emits a dim light equivalent to a 4-watt bulb"
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "ok",
+      "url": "https://www.centennialbulb.org/facts.htm",
+      "quote": "Began at 60 watts, currently shines at 4 watts"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1901년 기증된 리버모어 전구",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1901년 기증된 리버모어 전구",
+       "url": "https://en.wikipedia.org/w/index.php?title=Centennial_Light&action=raw",
+       "quote": "donated to the [[Livermore-Pleasanton Fire Department]] in 1901"
+      }
+     ],
+     "line": {
+      "key": "exp9",
+      "v": "ok",
+      "url": "https://www.centennialbulb.org/facts.htm",
+      "quote": "Was donated to the Fire Department in 1901"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "4와트 밝기",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "4와트 밝기",
+       "url": "https://en.wikipedia.org/w/index.php?title=Centennial_Light&action=raw",
+       "quote": "now emits a dim light equivalent to a 4-watt bulb"
+      }
+     ],
+     "line": {
+      "key": "exp10",
+      "v": "ok",
+      "url": "https://www.centennialbulb.org/facts.htm",
+      "quote": "Began at 60 watts, currently shines at 4 watts"
+     }
+    }
+   ]
+  },
+  {
+   "id": 12864,
+   "hash": "c12da9def08ba166",
+   "card": {
+    "question": "환경에 해로운 물질을 내보낸 주체에게 그로 인해 생긴 피해를 복구하는 데 드는 돈을 내게 하는 정책 기준은 무엇일까요?",
+    "answer": "오염자 부담 원칙",
+    "also": [
+     "오염자 지불 원칙",
+     "오염자 비용 부담 원칙",
+     "오염자 책임 원칙"
+    ],
+    "hint": "1972년 OECD는 방지 보조금을 주는 나라의 기업만 시장에서 유리해지는 일을 막으려 했습니다.",
+    "explain": "오염자 부담 원칙에서는 환경 피해로 생긴 비용이 제품값에 반영될 수 있습니다. 그러면 만드는 쪽뿐 아니라 사는 쪽도 비용 일부를 내게 되고, 가격이 오르면 양쪽 모두 환경에 덜 해로운 대체품을 찾게 됩니다.",
+    "path": "기술·의학 > 에너지·환경 기술 > 환경 협약·오염",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "OECD의 보조금 경위는 답을 모르는 사람에게 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "오염자 부담 원칙",
+    "오염자 지불 원칙",
+    "오염자 비용 부담 원칙",
+    "오염자 책임 원칙"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "1972년 OECD가 보조금으로 인한 시장 유리를 막으려 함",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1972년 OECD가 보조금으로 인한 시장 유리를 막으려 함",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%98%A4%EC%97%BC%EC%9E%90_%EB%B6%80%EB%8B%B4_%EC%9B%90%EC%B9%99&action=raw",
+       "quote": "시장에서 상대적으로 유리한 입장이 되는 기업이 나타나는"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://www.env.go.jp/en/earth/iec/hetp/annex4.html",
+      "quote": "Such measures should not be accompanied by subsidies that would create significant",
+      "gist": "1972년 OECD 지도원칙 원문(일본 환경성 게재) — 보조금으로 무역·투자가 왜곡되지 않게 한다"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "1972 OECD의 보조금 불균형 방지",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1972 OECD의 보조금 불균형 방지",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%98%A4%EC%97%BC%EC%9E%90_%EB%B6%80%EB%8B%B4_%EC%9B%90%EC%B9%99&action=raw",
+       "quote": "시장에서 상대적으로 유리한 입장이 되는 기업이 나타나는"
+      }
+     ],
+     "line": {
+      "key": "hint8",
+      "v": "ok",
+      "url": "https://www.env.go.jp/en/earth/iec/hetp/annex4.html",
+      "quote": "Such measures should not be accompanied by subsidies that would create significant",
+      "gist": "1972년 OECD 지도원칙 원문(일본 환경성 게재) — 보조금으로 무역·투자가 왜곡되지 않게 한다"
+     }
+    }
+   ]
+  },
+  {
+   "id": 12391,
+   "hash": "1c2590c3e811cd74",
+   "card": {
+    "question": "유조선의 바깥 철판이 뚫려도 안쪽 벽이 남아 기름이 바로 새는 위험을 줄이는 구조를 무엇이라고 할까요?",
+    "answer": "이중 선체",
+    "also": [
+     "이중 선각",
+     "이중 선체 구조"
+    ],
+    "hint": "침수된 배를 구조할 때 공기 압력을 이용해 들어찬 물을 빼낼 수 있습니다.",
+    "explain": "이중 선체는 1989년 알래스카에서 엑손 발데즈호 기름 유출 사고가 난 뒤 미국 항구 사이를 오갈 새 유조선에 의무화됐습니다.",
+    "path": "기술·의학 > 자동차·교통 > 선박",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "침수선에서 공기로 물을 빼는 이야기는 선체를 두 겹으로 한다는 것과 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "이중 선체",
+    "이중 선각",
+    "이중 선체 구조",
+    "더블 헐"
+   ],
+   "values": {
+    "addAlso": [
+     "더블 헐"
+    ]
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "공기 압력으로 침수선의 물을 뺌",
+     "ev": [
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "공기 압력으로 침수선의 물을 뺌"
+      }
+     ],
+     "line": {
+      "key": "hint6",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Marine_salvage&action=raw",
+      "quote": "by sealing the compartment and blowing out the water using compressed air"
+     }
+    }
+   ]
+  },
+  {
+   "id": 1100,
+   "hash": "04c2e9aaa7b21488",
+   "card": {
+    "question": "알루미늄에 구리 등을 섞어 만든 합금으로, 항공기 재료로 쓰이는 것은 무엇일까요?",
+    "answer": "두랄루민",
+    "also": [
+     "듀랄루민"
+    ],
+    "hint": "독일의 금속공학자 알프레드 빌름이 20세기 초에 발명했습니다.",
+    "explain": "높은 온도에서 급히 식힌 뒤 그대로 두어도 시간이 지나면서 점점 단단해지는 시효경화 성질이 있습니다.",
+    "path": "기술·의학 > 재료·건설 기술 > 금속·합금",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "빌름이라는 사람을 모르면 발명자와 시기만으로 합금 이름이 떠오르지 않음",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "question",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "범위",
+       "by": "arb",
+       "text": "",
+       "why": "독일의 알프레드 빌름이 발명했다는 것(지금 힌트에 있음)을 질문으로 올려 초두랄루민 · Y합금을 막는다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "explain"
+   ],
+   "finalAnswers": [
+    "두랄루민",
+    "듀랄루민"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "빌름이 20세기 초 발명",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "빌름이 20세기 초 발명",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%91%90%EB%9E%84%EB%A3%A8%EB%AF%BC&action=raw",
+       "quote": "20세기 초에 발명한 것으로"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "빌름이 20세기 초 발명",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%91%90%EB%9E%84%EB%A3%A8%EB%AF%BC&action=raw",
+       "quote": "[[알프레드 빌름]](Alfred Wilm, 1869∼1937)이 20세기 초에 발명한 것으로"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Duralumin&action=raw",
+      "quote": "Duralumin was developed by the German metallurgist [[Alfred Wilm]]",
+      "gist": "같은 문서: 1903년 시효경화 발견, 1909년 두랄루민 도입"
+     }
+    }
+   ]
+  },
+  {
+   "id": 6134,
+   "hash": "cacdaa7d1ebec6ac",
+   "card": {
+    "question": "일론 머스크가 2002년 세운 미국 우주 기업으로, 로켓 1단을 착륙시켜 회수하는 데 성공한 회사는 어디일까요?",
+    "answer": "스페이스X",
+    "also": [
+     "스페이스엑스",
+     "SpaceX"
+    ],
+    "hint": "초기 로켓 팰컨 1의 모든 발사는 마셜 제도의 오멜렉섬에서 이뤄졌습니다.",
+    "explain": "드래건 우주선의 이름은 1963년 노래 '퍼프, 더 매직 드래건'에서 따왔습니다. 계획이 불가능하다는 비판에 답하려는 뜻이었다고 전합니다.",
+    "path": "기술·의학 > 항공·우주 기술 > 로켓·발사체",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "both",
+     "issues": [
+      {
+       "key": "voice",
+       "text": "계획이 불가능하다는 비판에 답하려는 뜻이었다고 전합니다.",
+       "why": "전해 오는 말이므로 \"전해집니다\" 꼴이 맞음",
+       "by": "AB"
+      },
+      {
+       "key": "E3",
+       "text": "",
+       "why": "해설 전체가 드래건 우주선 이름의 유래라 질문(로켓 1단 회수)과 회사 이해에 이어지지 않는 곁가지다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "스페이스X",
+    "스페이스엑스",
+    "SpaceX"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "2002년 머스크 설립, 1단 착륙 회수",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "2002년 머스크 설립, 1단 착륙 회수",
+       "url": "https://en.wikipedia.org/w/index.php?title=SpaceX&action=raw",
+       "quote": "SpaceX was founded in 2002 by Elon Musk"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1단 착륙 회수 성공",
+       "url": "https://en.wikipedia.org/w/index.php?title=SpaceX&action=raw",
+       "quote": "SpaceX first achieved a successful landing and recovery of a first stage in December 2015"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8A%A4%ED%8E%98%EC%9D%B4%EC%8A%A4X&action=raw",
+      "quote": "|창립=[[2002년]] [[5월 6일]] … |창립자=[[일론 머스크]] … 2015년 12월, 팰컨 9의 1단 추진 로켓이 발사대 근처 착륙장에 성공적으로 수직 착륙했다."
+     }
+    },
+    {
+     "at": "rel",
+     "text": "첫 궤도급 1단 착륙이 스페이스X",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "첫 궤도급 1단 착륙이 스페이스X",
+       "url": "https://en.wikipedia.org/w/index.php?title=SpaceX&action=raw",
+       "quote": "the first successful landing of an orbital-class rocket's first stage"
+      }
+     ],
+     "line": {
+      "key": "rel2",
+      "v": "ok",
+      "url": "https://www.space.com/31420-spacex-rocket-landing-success.html",
+      "quote": "pulling off history's first-ever rocket landing during an orbital launch."
+     }
+    },
+    {
+     "at": "exp",
+     "text": "드래건 이름은 1963년 노래, 비판에 답",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "드래건 이름은 1963년 노래, 비판에 답",
+       "url": "https://en.wikipedia.org/w/index.php?title=SpaceX_Dragon&action=raw",
+       "quote": "reportedly as a response to critics who considered his spaceflight projects impossible"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "드래건 이름은 1963년 노래, 비판에 답하려는 뜻",
+       "url": "https://en.wikipedia.org/w/index.php?title=SpaceX_Dragon&action=raw",
+       "quote": "reportedly as a response to critics who considered his spaceflight projects impossible"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://www.space.com/18853-spacex.html",
+      "quote": "He said he chose the name because critics believed his spaceflight aims were impossible.",
+      "gist": "Space.com: 'Puff, the Magic Dragon'(1960년대 노래)에서 따왔다고 전함(reportedly). 노래 연도는 영문 위키 Puff 문서: 1962년 녹음, 1963년 1월 발매"
+     }
+    },
+    {
+     "at": "q",
+     "text": "머스크가 2002년 세움",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "머스크가 2002년 세움",
+       "url": "https://en.wikipedia.org/w/index.php?title=SpaceX&action=raw",
+       "quote": "SpaceX was founded in 2002 by Elon Musk"
+      }
+     ],
+     "line": {
+      "key": "q5",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8A%A4%ED%8E%98%EC%9D%B4%EC%8A%A4X&action=raw",
+      "quote": "|창립=[[2002년]] [[5월 6일]] … |창립자=[[일론 머스크]]"
+     }
+    }
+   ]
+  },
+  {
+   "id": 3256,
+   "hash": "121efb02f82f4298",
+   "card": {
+    "question": "자동 방직기 회사에서 자동차 사업으로 뻗어 나왔으며, 코롤라와 렉서스로 알려진 일본 자동차 회사는 어디일까요?",
+    "answer": "토요타",
+    "also": [
+     "도요타",
+     "토요타 자동차",
+     "도요타 자동차",
+     "Toyota"
+    ],
+    "hint": "본사는 아이치현의 회사 이름과 같은 도시에 있습니다.",
+    "explain": "토요타의 자동차 개발 밑천은 방직기 특허에서 나왔습니다. 1929년 자동 방직기 특허를 영국의 플랫 브라더스에 팔아 자금을 마련했습니다.",
+    "path": "기술·의학 > 자동차·교통 > 자동차 브랜드·역사",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "회사를 모르면 본사 도시 이름이 회사 이름과 같다는 말만으로 떠올릴 수 없음",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "토요타",
+    "도요타",
+    "토요타 자동차",
+    "도요타 자동차",
+    "Toyota"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "특허 판 돈이 자동차 개발 밑천이 됨",
+     "ev": [
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "특허 판 돈이 자동차 개발 밑천이 됨"
+      }
+     ],
+     "line": {
+      "key": "exp7",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Platt_Brothers&action=raw",
+      "quote": "Money from the sale of rights provided the start-up capital for the Toyota automobile endeavour."
+     }
+    }
+   ]
+  },
+  {
+   "id": 1110,
+   "hash": "3e6c8fecdda62507",
+   "card": {
+    "question": "전기 저항이 크고 높은 온도에서도 잘 견뎌, 전기난로와 토스터의 열선으로 쓰이는 합금은 무엇일까요?",
+    "answer": "니크롬",
+    "also": [
+     "니크롬선"
+    ],
+    "hint": "1906년 앨버트 마시가 개발한 합금으로, 공작용 열선 커터에도 씁니다.",
+    "explain": "니켈과 크롬을 섞은 데서 온 이름입니다.",
+    "path": "기술·의학 > 재료·건설 기술 > 금속·합금",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "범위",
+       "by": "arb",
+       "text": "",
+       "why": "1906년 앨버트 마시가 특허를 낸 합금이라는 것(지금 힌트에 있음)을 질문으로 올려 칸탈을 막는다. 니켈과 크롬이라는 성분은 답이 새므로 넣지 않는다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "hint",
+    "explain"
+   ],
+   "finalAnswers": [
+    "니크롬",
+    "니크롬선",
+    "니켈크롬 합금"
+   ],
+   "values": {
+    "addAlso": [
+     "니켈크롬 합금"
+    ]
+   },
+   "known": []
+  },
+  {
+   "id": 7324,
+   "hash": "8e71014e63682943",
+   "card": {
+    "question": "방파제 앞에 겹겹이 쌓는 네 발 달린 콘크리트 블록입니다. 파도 힘을 흩뜨려 해안을 보호하는 이 구조물은 무엇일까요?",
+    "answer": "테트라포드",
+    "also": [
+     "테트라포트",
+     "테트라"
+    ],
+    "hint": "1950년 프랑스 그르노블의 수리연구소에서 개발해 특허를 받았습니다.",
+    "explain": "처음에는 모로코 카사블랑카 발전소의 바닷물 취수구를 지키려고 썼습니다. 물이 정면으로 부딪치기보다 둘레로 돌아 흐르게 하는 형태입니다.",
+    "path": "기술·의학 > 재료·건설 기술 > 토목 구조물",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "그르노블의 연구소와 연도는 답을 모르는 사람에게 이어지지 않음",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "테트라포드",
+    "테트라포트",
+    "테트라",
+    "삼발이",
+    "TTP"
+   ],
+   "values": {
+    "addAlso": [
+     "삼발이",
+     "TTP"
+    ]
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "1950년 그르노블 수리연구소 개발·특허",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1950년 그르노블 수리연구소 개발·특허",
+       "url": "https://en.wikipedia.org/w/index.php?title=Tetrapod_(structure)&action=raw",
+       "quote": "Tetrapods were originally developed in 1950 by Pierre Danel"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1950년 그르노블 연구소 개발·특허",
+       "url": "https://en.wikipedia.org/w/index.php?title=Tetrapod_(structure)&action=raw",
+       "quote": "originally developed in 1950 by Pierre Danel"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://patents.google.com/patent/US2766592A/en",
+      "quote": "Pierre Francois Danel and Paul Angles DAuriac, Grenoble, France, assignors to Etablissements Neyrpic, Grenoble",
+      "gist": "특허 원문: 프랑스 우선권 1950-03-10, 그르노블의 Neyrpic(수리연구소를 둔 회사)"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "카사블랑카 발전소 취수구에 처음 사용",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "카사블랑카 발전소 취수구에 처음 사용",
+       "url": "https://en.wikipedia.org/w/index.php?title=Tetrapod_(structure)&action=raw",
+       "quote": "Tetrapods were first used at the [[thermal power station]]"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "카사블랑카 발전소 취수구에 첫 사용",
+       "url": "https://en.wikipedia.org/w/index.php?title=Tetrapod_(structure)&action=raw",
+       "quote": "to protect the [[sea water]] intake"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://icce-ojs-tamu.tdl.org/icce/article/view/1812",
+      "quote": "The sea water intake of the Roches Noires thermic power station at Casablanca, North Africa, the first structure for which tetrapods were used"
+     }
+    }
+   ]
+  }
+ ]
+}

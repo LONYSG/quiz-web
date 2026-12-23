@@ -1,0 +1,1718 @@
+{
+ "rev": "r4",
+ "batch": "material-10",
+ "cards": [
+  {
+   "id": 10060,
+   "hash": "b07de9580d4c92df",
+   "card": {
+    "question": "주변에서 관측한 파도의 기준 높이인 유의파고보다 두 배 이상 높은 파도를 무엇이라고 할까요?",
+    "answer": "괴물 파도",
+    "also": [
+     "이상 파랑",
+     "기형파",
+     "로그 웨이브",
+     "괴파도"
+    ],
+    "hint": "1995년에는 높이가 25.6미터에 이르는 사례가 기록됐습니다.",
+    "explain": "괴물 파도를 봤다는 뱃사람들의 보고는 수백 년 동안 이어졌지만 오랫동안 뱃이야기쯤으로 여겨졌습니다. 마침내 높이를 직접 잰 기록이 나오면서 실제로 존재한다는 사실이 확인됐습니다.",
+    "path": "자연과학 > 지구과학·기상 > 해양",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "1995년 25.6미터라는 기록 수치는 질문의 \"두 배 이상 높은\"에 크기만 보탤 뿐 이름을 떠올리게 하지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "괴물 파도",
+    "이상 파랑",
+    "기형파",
+    "로그 웨이브",
+    "괴파도"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "1995년 25.6m 관측",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1995년 25.6m 관측",
+       "url": "https://en.wikipedia.org/w/index.php?title=Rogue_wave&action=raw",
+       "quote": "the device recorded a rogue wave with a maximum [[wave height]] of {{cvt|25.6|m|ft}}"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1995년 25.6m 기록",
+       "url": "https://en.wikipedia.org/w/index.php?title=Rogue_wave&action=raw",
+       "quote": "At 15:24 UTC on 1 January 1995, the device recorded a rogue wave with a maximum"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://www.ecmwf.int/node/16792",
+      "quote": "The wave was 25.6 m high, with an 18.5 m crest height",
+      "gist": "1995년 1월 1일 드라우프너 측정"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "뱃사람 보고가 수백 년 이어짐 · 측정으로 실존 확인 — \"수백 년\"이라는 기간은 못 봄",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "뱃사람 보고가 수백 년 이어짐 · 측정으로 실존 확인 — \"수백 년\"이라는 기간은 못 봄"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://oceanservice.noaa.gov/facts/roguewaves.html",
+      "quote": "have been part of marine folklore for centuries, but have only been accepted as real by scientists over the past few decades"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "수백 년 이어진 뱃사람 보고(신화로 여겨지다 실측 확인된 것은 문서에 있으나 \"수백 년\"은 못 봄)",
+     "ev": [
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "수백 년 이어진 뱃사람 보고(신화로 여겨지다 실측 확인된 것은 문서에 있으나 \"수백 년\"은 못 봄)"
+      }
+     ],
+     "line": {
+      "key": "exp7",
+      "v": "ok",
+      "url": "https://oceanservice.noaa.gov/facts/roguewaves.html",
+      "quote": "have been part of marine folklore for centuries, but have only been accepted as real by scientists over the past few decades"
+     }
+    }
+   ]
+  },
+  {
+   "id": 12875,
+   "hash": "27aa3ee1d228610d",
+   "card": {
+    "question": "바닷가나 큰 호수 주변에서 낮과 밤에 방향을 바꿔 부는 국지적인 공기 흐름을 무엇이라고 할까요?",
+    "answer": "해륙풍",
+    "also": [
+     "해풍과 육풍",
+     "육풍과 해풍",
+     "해풍 육풍"
+    ],
+    "hint": "돛단배나 항공기를 운항할 때도 이 흐름을 고려합니다.",
+    "explain": "해륙풍은 땅이 물보다 빨리 데워지고 빨리 식는 데서 비롯됩니다. 밤에는 먼저 식은 땅 위의 공기가 내려앉고, 물 위에서는 공기가 올라가서 땅에서 물 쪽으로 공기가 이동합니다.",
+    "path": "자연과학 > 지구과학·기상 > 대기·기상",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "배와 비행기 운항은 어느 바람에나 맞는 이야기다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "해륙풍",
+    "해풍과 육풍",
+    "육풍과 해풍",
+    "해풍 육풍"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 9045,
+   "hash": "aa006dfa603bcf06",
+   "card": {
+    "question": "북서태평양의 열대저기압 가운데 강한 바람을 일으키는 폭풍을 가리키는 말은 무엇일까요?",
+    "answer": "태풍",
+    "also": [],
+    "hint": "영어권에서는 최대 지속 풍속이 시속 119킬로미터 이상인 폭풍에 이 이름을 씁니다.",
+    "explain": "‘타이푼’이라는 영어 이름을 두고 여러 어원설이 있습니다. 그리스 신화의 거대한 괴물 티폰에서 왔다는 설이 있고, 중국어나 페르시아어와 힌두스탄어 쪽에서 유래했을 가능성도 거론됩니다.",
+    "path": "자연과학 > 지구과학·기상 > 대기·기상",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "시속 119킬로미터 기준은 허리케인에도 똑같이 맞아 새로 떠오르는 것이 없다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "태풍"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "시속 119km 이상",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "시속 119km 이상",
+       "url": "https://en.wikipedia.org/w/index.php?title=Typhoon&action=raw",
+       "quote": "sustained hurricane-force winds of at least {{convert|119|km/h|mph|abbr=on}}"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "시속 119km 이상",
+       "url": "https://en.wikipedia.org/w/index.php?title=Typhoon&action=raw",
+       "quote": "sustained hurricane-force winds of at least {{convert|119|km/h|mph|abbr=on}}"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://oceanservice.noaa.gov/facts/cyclone.html",
+      "quote": "Once a tropical cyclone reaches maximum sustained winds of 74 miles per hour or higher",
+      "gist": "74 mph = 시속 119km. 북서태평양에서는 태풍이라 부른다고 같은 쪽에 적힘"
+     }
+    }
+   ]
+  },
+  {
+   "id": 2865,
+   "hash": "0af9d85aa3b031bf",
+   "card": {
+    "question": "정부가 정한 온실가스 배출 한도에 따라 부여하는 배출 권한은 무엇일까요?",
+    "answer": "탄소 배출권",
+    "also": [
+     "배출권",
+     "온실가스 배출권"
+    ],
+    "hint": "감축 의무가 있는 사업장이나 국가 사이에 남거나 모자란 몫을 사고팔 수 있습니다.",
+    "explain": "한국의 배출권거래제는 2015년 1월 1일 출범을 목표로 추진됐습니다.",
+    "path": "자연과학 > 지구과학·기상 > 기후 변화",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "both",
+     "issues": [
+      {
+       "key": "Q9",
+       "text": "",
+       "why": "인정 답 \"배출권\"이 질문의 \"배출 권한\"을 줄이면 그대로 나오고 \"온실가스\"까지 붙이면 \"온실가스 배출권\"이 된다 / 모자란 단서: 답의 글자를 쓰지 않고 거래되는 허용량임을 말하는 설명 / 배출 권한 → 배출권",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "both",
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "정답이 무엇인지나 왜 생겼는지 없이 한국 제도의 출범 목표일만 말하는 곁가지다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "hint"
+   ],
+   "finalAnswers": [
+    "탄소 배출권",
+    "배출권",
+    "온실가스 배출권"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "2015년 1월 1일 출범 목표 — 2015년 1월 시장 개설은 보이나 1일 목표는 못 봄",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "2015년 1월 1일 출범 목표 — 2015년 1월 시장 개설은 보이나 1일 목표는 못 봄"
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "한국 거래제 2015년 1월 1일 출범 목표 — 연 문서에서 날짜를 못 봄"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://m.etnews.com/201303200174",
+      "quote": "배출권거래제도를 2015년 1월 1일부터 시행할 예정이다"
+     }
+    }
+   ]
+  },
+  {
+   "id": 13777,
+   "hash": "5f552691b0692aa8",
+   "card": {
+    "question": "가수 김수희가 비 내리는 호남선을 배경으로 이별의 그리움을 노래한 트로트 곡은 무엇일까요?",
+    "answer": "남행열차",
+    "also": [],
+    "hint": "대학 응원가로도 쓰이고 야유회에서 다 함께 부르기도 합니다.",
+    "explain": "〈남행열차〉는 주로 서정적인 노래를 부르던 김수희가 빠른 템포에 도전한 곡입니다. 1987년에 발표했는데 큰 인기를 얻은 건 1990년대에 들어서였죠.",
+    "path": "한국 > 한국 대중음악 > 1980년대 이전 가요",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "응원가나 야유회 합창곡은 여럿이라 이웃 노래에도 똑같이 맞는다",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "남행열차"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "서정적 노래를 부르다 빠른 템포에 도전 · 1990년대 인기",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "서정적 노래를 부르다 빠른 템포에 도전 · 1990년대 인기"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "서정적 노래를 부르던 김수희의 빠른 템포 · 1987년 발표 · 1990년대 인기",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B9%80%EC%88%98%ED%9D%AC&action=raw",
+       "quote": "이 노래는 김수희 본인에게도 제2의 전성기였던 1990년대부터 역주행해 엄청난 히트를 기록했고"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "single",
+      "gist": "매일신문(2013) · 세계일보(2007) · 웹 검색 확인: 1987년 발표 뒤 7~8년 지나 해태 응원가로 크게 유행(1990년대)은 있으나 \"서정적인 노래를 부르던 김수희가 빠른 템포에 도전\"은 다른 문서에서 못 봄"
+     }
+    }
+   ]
+  },
+  {
+   "id": 12999,
+   "hash": "b9e21e7a59fffde7",
+   "card": {
+    "question": "지구의 양쪽 끝 상공에서 찬 공기가 저기압을 중심으로 크게 도는 대기 순환을 무엇이라고 할까요?",
+    "answer": "극소용돌이",
+    "also": [
+     "북극 소용돌이",
+     "폴라 보텍스",
+     "폴라 볼텍스"
+    ],
+    "hint": "금성이나 화성은 물론 토성의 위성 타이탄에서도 비슷한 순환이 관측됩니다.",
+    "explain": "극소용돌이는 남극 상공에서 더 안정적이고 원형에 가까운 경향이 있습니다. 주변에 바다가 넓어 대륙이나 산맥의 방해를 덜 받기 때문입니다.",
+    "path": "자연과학 > 지구과학·기상 > 대기·기상",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "다른 행성에서도 관측된다는 사실은 답을 모르는 사람을 이름으로 데려가지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "극소용돌이",
+    "폴라 보텍스",
+    "폴라 볼텍스"
+   ],
+   "values": {
+    "removeAlso": [
+     "북극 소용돌이"
+    ]
+   },
+   "known": []
+  },
+  {
+   "id": 7789,
+   "hash": "3c9dd6b0272c901a",
+   "card": {
+    "question": "🥺👀💌🌙 — 이모지가 나타내는 노래 제목은?",
+    "answer": "보고싶다",
+    "also": [],
+    "hint": "김범수 2002년 · 그리움 절절한 발라드",
+    "explain": "이모지: 그리운 얼굴 · 눈 · 편지 · 밤",
+    "path": "한국 > 한국 대중음악 > 2000년대 이후 가요",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "범위",
+       "by": "arb",
+       "text": "",
+       "why": "💌🌙를 빼고 \"보고\"와 \"싶다\"를 바로 가리키는 이모지(눈·그리운 얼굴)만 남기며, 가수나 해를 질문에 넣어 다른 노래를 막는다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "hint",
+    "explain"
+   ],
+   "finalAnswers": [
+    "보고싶다"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "김범수 2002년 발라드",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "김범수 2002년 발라드",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B9%80%EB%B2%94%EC%88%98_(%EA%B0%80%EC%88%98)&action=raw",
+       "quote": "김범수의 3집 앨범의 타이틀 곡인 〈보고싶다〉"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "김범수 2002년 〈보고싶다〉",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B9%80%EB%B2%94%EC%88%98_(%EA%B0%80%EC%88%98)&action=raw",
+       "quote": "2002년, 김범수의 3집 앨범의 타이틀 곡인 〈보고싶다〉가"
+      }
+     ],
+     "line": {
+      "key": "hint1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Kim_Bum-soo_discography&action=raw",
+      "quote": "Released: December 17, 2002",
+      "gist": "같은 표에 I Miss You(보고 싶다) 앨범 발매일. 타이틀곡 활동 · 인기는 2003년"
+     }
+    }
+   ]
+  },
+  {
+   "id": 12423,
+   "hash": "243e3e92dc44722a",
+   "card": {
+    "question": "한번 넘어서면 지구의 대기나 바다 등에 큰 변화가 일어나고 그 변화가 빨라져 되돌리기 어려워지기도 하는 문턱을 무엇이라고 할까요?",
+    "answer": "기후 티핑 포인트",
+    "also": [
+     "티핑 포인트"
+    ],
+    "hint": "이 문턱을 넘을 때 변화가 갑자기 나타나는 경우가 많지만 서서히 진행되기도 합니다.",
+    "explain": "기후 티핑 포인트를 이해하는 한 가지 예는 빙상과 빙하의 해빙입니다. 얼음이 줄면 지표에서 되돌려 보내는 햇빛도 줄어 지구가 더 빨리 따뜻해질 수 있습니다.",
+    "path": "자연과학 > 지구과학·기상 > 기후 변화",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "문턱을 넘을 때의 변화를 다시 말할 뿐 새 장면이 없다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "기후 티핑 포인트",
+    "티핑 포인트",
+    "기후 임계점",
+    "기후전환점"
+   ],
+   "values": {
+    "addAlso": [
+     "기후 임계점",
+     "기후전환점"
+    ]
+   },
+   "known": []
+  },
+  {
+   "id": 6962,
+   "hash": "b8cbf9f909670d8f",
+   "card": {
+    "question": "TV조선 '내일은 미스터트롯'에서 진에 오르고, '사랑은 늘 도망가'로 노래방 차트에서도 사랑받은 가수는 누구일까요?",
+    "answer": "임영웅",
+    "also": [],
+    "hint": "2016년 '전국노래자랑'에서 최우수상을 받았습니다.",
+    "explain": "무명 시절에는 택배 상하차와 군고구마 판매로 생계를 이었습니다. 훗날 멜론 누적 재생 100억 회를 국내 솔로 가수 가운데 처음으로 넘었습니다.",
+    "path": "한국 > 한국 대중음악 > 트로트·포크",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "전국노래자랑 수상은 한 사람의 이력이라 모르는 사람에게 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "임영웅"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "2016년 전국노래자랑 최우수상",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "2016년 전국노래자랑 최우수상",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9E%84%EC%98%81%EC%9B%85&action=raw",
+       "quote": "2016년 《전국노래자랑》에서 최우수상을 받았다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2016년 전국노래자랑 최우수상",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9E%84%EC%98%81%EC%9B%85&action=raw",
+       "quote": "2016년 《전국노래자랑》에서 최우수상을 받았다."
+      }
+     ],
+     "line": {
+      "key": "hint4",
+      "v": "ok",
+      "url": "https://fanmaum.com/community/031/138262492",
+      "quote": "2016년 2월 전국노래자랑에서 최우수상 입상 이후에",
+      "gist": "팬 커뮤니티 글. 대학 소개 기사(v.daum.net/v/j3kVdTQDpa)도 전국노래자랑 최우수상(연도 없음). 영문 위키는 2016년 Excellence Prize 로 옮김"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "멜론 100억 회 솔로 최초",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "멜론 100억 회 솔로 최초",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9E%84%EC%98%81%EC%9B%85&action=raw",
+       "quote": "누적 스트리밍 100억 회를 돌파하여 ‘다이아 클럽’에 등재되었으며, 이는 국내 솔로 가수 최초"
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "멜론 100억 국내 솔로 최초는 문서에 있으나 택배 상하차·군고구마는 문서 본문에서 못 봄"
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "ok",
+      "url": "https://www.koreadaily.com/article/20260928222751133",
+      "quote": "앞서 솔로 가수 최초·최단기간 100억 스트리밍 돌파로 다이아 클럽에 입성했던 그는",
+      "gist": "멜론 누적 스트리밍 기사"
+     }
+    }
+   ]
+  },
+  {
+   "id": 8884,
+   "hash": "56fa80019dc479ea",
+   "card": {
+    "question": "공중에서 전기가 방전될 때 번쩍이는 빛을 무엇이라고 할까요?",
+    "answer": "번개",
+    "also": [
+     "벼락"
+    ],
+    "hint": "양전하가 지면으로 방전될 때의 최대 전류는 보통 음전하가 방전될 때의 약 두 배입니다.",
+    "explain": "빛이 번쩍이는 곳 주변의 공기는 약 3만 도까지 급격히 뜨거워집니다. 그 때문에 공기의 압력이 갑자기 올라 충격파가 생기고, 그 충격파를 소리로 듣는 것이 천둥입니다.",
+    "path": "자연과학 > 지구과학·기상 > 대기·기상",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "양전하와 음전하의 전류 비교는 답을 모르는 사람에게 이어지지 않는 세부 수치다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "번개",
+    "번갯불",
+    "뇌편",
+    "열결",
+    "전광",
+    "천섬"
+   ],
+   "values": {
+    "addAlso": [
+     "번갯불",
+     "뇌편",
+     "열결",
+     "전광",
+     "천섬"
+    ],
+    "removeAlso": [
+     "벼락"
+    ]
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "양전하 방전의 최대 전류가 약 두 배",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "양전하 방전의 최대 전류가 약 두 배",
+       "url": "https://en.wikipedia.org/w/index.php?title=Lightning&action=raw",
+       "quote": "The average positive ground flash has roughly double the peak current of a typical negative flash"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "single",
+      "gist": "NSSL · NRCan(본문 열리지 않음) · NAP 책 · USP · DTIC(열기 실패) · 웹 검색 확인: 열어 본 다른 문서에서 \"평균 최대 전류 약 두 배\"를 못 봄. 검색 화면의 NRCan 표는 음 30kA · 양 35kA 로 다르게 보였으나 문서를 열지 못함"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "3만 도 · 충격파가 천둥",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "3만 도 · 충격파가 천둥",
+       "url": "https://en.wikipedia.org/w/index.php?title=Lightning&action=raw",
+       "quote": "a sound from the [[shock wave]] which develops as heated gases in the vicinity of the discharge experience a sudden increase in pressure"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/wiki/Thunder",
+      "quote": "this expansion of air creates a sonic shock wave",
+      "gist": "온도는 weather.gov: 최대 화씨 5만 도(섭씨 약 2만 8천 도)"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "주변 공기 약 3만 도",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "주변 공기 약 3만 도",
+       "url": "https://en.wikipedia.org/w/index.php?title=Lightning&action=raw",
+       "quote": "rapidly heats to temperatures of about {{cvt|30,000|C|F}}"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://www.weather.gov/safety/lightning-science-thunder",
+      "quote": "may reach as high as 50,000 degrees Fahrenheit",
+      "gist": "섭씨 약 2만 7,700도 — \"약 3만 도\"의 어림 범위"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "양전하 방전 최대 전류는 음전하의 약 두 배",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "양전하 방전 최대 전류는 음전하의 약 두 배",
+       "url": "https://en.wikipedia.org/w/index.php?title=Lightning&action=raw",
+       "quote": "The average positive ground flash has roughly double the peak current of a typical negative flash"
+      }
+     ],
+     "line": {
+      "key": "hint6",
+      "v": "single",
+      "gist": "NSSL · NRCan(본문 열리지 않음) · NAP 책 · USP · DTIC(열기 실패) · 웹 검색 확인: 열어 본 다른 문서에서 \"평균 최대 전류 약 두 배\"를 못 봄. 검색 화면의 NRCan 표는 음 30kA · 양 35kA 로 다르게 보였으나 문서를 열지 못함"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "충격파·천둥은 확인되나 약 3만 도는 문서끼리 수치가 달라 보류",
+     "ev": [
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "충격파·천둥은 확인되나 약 3만 도는 문서끼리 수치가 달라 보류"
+      }
+     ],
+     "line": {
+      "key": "exp7",
+      "v": "ok",
+      "url": "https://www.weather.gov/safety/lightning-science-thunder",
+      "quote": "may reach as high as 50,000 degrees Fahrenheit",
+      "gist": "약 3만 도는 어림수로 맞음(NWS 약 2만 7,700도, 영문 Thunder 문서 약 3만 K). 충격파=천둥은 영문 Thunder 문서"
+     }
+    }
+   ]
+  },
+  {
+   "id": 2851,
+   "hash": "d9c57a240e6d6d86",
+   "card": {
+    "question": "타이완 동쪽에서 일본을 거쳐 북쪽으로 흐르며, 일부가 동해로 들어와 대마난류가 되는 난류는 무엇일까요?",
+    "answer": "쿠로시오 해류",
+    "also": [
+     "쿠로시오",
+     "구로시오 해류",
+     "구로시오"
+    ],
+    "hint": "이름은 일본어로 '검은 흐름'이라는 뜻입니다.",
+    "explain": "영양염과 플랑크톤, 부유물이 적어 물이 맑고 청남색 빛을 많이 통과시켜 검게 보입니다.",
+    "path": "자연과학 > 지구과학·기상 > 해양",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "leak",
+       "text": "",
+       "why": "이름의 뜻을 말해 일본어로 옮기면 답이 되고, 그 번역을 빼면 남는 단서가 없다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "구로시오 해류",
+    "쿠로시오",
+    "구로시오",
+    "흑조",
+    "쿠로시오 난류",
+    "쿠로시오 해류"
+   ],
+   "values": {
+    "answer": "구로시오 해류",
+    "addAlso": [
+     "흑조",
+     "쿠로시오 난류",
+     "쿠로시오 해류"
+    ]
+   },
+   "known": []
+  },
+  {
+   "id": 6674,
+   "hash": "ce5fd43a118ce74a",
+   "card": {
+    "question": "'이별'·'서울의 찬가'·'초우'를 불렀으며, 대중가수로는 처음 세종문화회관 대극장에서 공연한 가수는 누구일까요?",
+    "answer": "패티김",
+    "also": [],
+    "hint": "창작 뮤지컬 '살짜기 옵서예'에서 애랑 역을 맡았습니다.",
+    "explain": "2013년 10월 26일 마지막 무대를 끝으로 55년의 가수 생활을 마쳤습니다.",
+    "path": "한국 > 한국 대중음악 > 1980년대 이전 가요",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "뮤지컬 배역은 한 사람의 일화라 모르는 사람에게 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "패티김"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "초우·이별·서울의 찬가",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "초우·이별·서울의 찬가",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8C%A8%ED%8B%B0_%EA%B9%80&action=raw",
+       "quote": "〈초우〉, 〈이별〉, 〈가을을 남기고 간 사랑〉, 〈사랑은 생명의 꽃〉, 〈서울의 찬가〉"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "이별·서울의 찬가·초우 · 대중가수 최초 세종문화회관 대극장",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8C%A8%ED%8B%B0_%EA%B9%80&action=raw",
+       "quote": "대중가수 최초의 [[세종문화회관]] 대극장 공연"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://twig24.com/news/entertainments/2020/05/22/20200522500035",
+      "quote": "패티김의 대표곡으로는 ＜서울의 찬가＞, ＜이별＞, ＜초우＞"
+     }
+    },
+    {
+     "at": "rel",
+     "text": "대중가수 첫 세종문화회관 대극장",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "대중가수 첫 세종문화회관 대극장",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8C%A8%ED%8B%B0_%EA%B9%80&action=raw",
+       "quote": "대중가수 최초의 [[세종문화회관]] 대극장 공연"
+      }
+     ],
+     "line": {
+      "key": "rel2",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Patti_Kim_(singer)&action=raw",
+      "quote": "In 1978 Patti Kim became the first Korean pop singer to perform on the [[Sejong Center]] stage"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "2013년 10월 26일 마지막 무대 · 55년",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "2013년 10월 26일 마지막 무대 · 55년",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8C%A8%ED%8B%B0_%EA%B9%80&action=raw",
+       "quote": "2013년 10월 26일 55년 가수인생의 마침표를 찍는 마지막 무대"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2013년 10월 26일 마지막 무대 · 55년",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8C%A8%ED%8B%B0_%EA%B9%80&action=raw",
+       "quote": "2013년 10월 26일 55년 가수인생의 마침표를 찍는 마지막 무대를 가졌다"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://news.seoul.go.kr/culture/?p=31752",
+      "quote": "1958년 데뷔하여 만 55년 노래인생을 마감하는 패티김의 마지막 무대",
+      "gist": "2013-10-28 서울시 소식 · 26일(토) 올림픽공원 체조경기장 은퇴공연"
+     }
+    }
+   ]
+  },
+  {
+   "id": 7300,
+   "hash": "428f7252ee2d96c6",
+   "card": {
+    "question": "현진건이 1921년 발표한 단편소설로, 일본 유학에서 돌아온 남편이 날마다 술을 찾습니다. 식민지 지식인의 절망을 그린 이 소설의 제목은 무엇일까요?",
+    "answer": "술 권하는 사회",
+    "also": [],
+    "hint": "1921년 11월 잡지 『개벽』에 발표한 작품입니다.",
+    "explain": "이 소설은 같은 해 앞서 발표한 「빈처」에 이어지는 작품입니다. 「빈처」에는 가난하지만 행복한 무명작가 부부가 등장합니다.",
+    "path": "한국 > 한국 문학 > 근대 소설",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "differ": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "발표 연월과 잡지 이름은 답을 모르는 사람을 제목으로 데려가지 않는다",
+       "by": "A"
+      },
+      {
+       "key": "broad",
+       "text": "",
+       "why": "발표 연·월과 잡지는 같은 해 개벽에 실린 다른 작품에도 맞고 제목으로 이어지지 않음",
+       "by": "B"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "두 문장이 모두 「빈처」와의 관계와 「빈처」의 내용이라 이 소설에 대해 새로 얻는 것이 거의 없다",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "술 권하는 사회"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "1921년 발표, 일본 유학에서 돌아온 남편이 술을 마시는 단편",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1921년 발표, 일본 유학에서 돌아온 남편이 술을 마시는 단편",
+       "url": "https://encykorea.aks.ac.kr/Article/E0032025",
+       "quote": "일본 유학에서 돌아온 남편은 날마다 한숨만 쉬고"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "일본 유학에서 돌아온 남편이 날마다 술을 찾음",
+       "url": "https://encykorea.aks.ac.kr/Article/E0032025",
+       "quote": "일본 유학에서 돌아온 남편은 날마다 한숨만 쉬고"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://kbmaeil.com/article/201808240230229",
+      "quote": "아내는 동경 유학생 남편이 돌아오기를 학수고대했으나, 돌아온 그는 날마다",
+      "gist": "같은 문단에 1921년 11월 개벽"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "1921년 11월 개벽 발표",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1921년 11월 개벽 발표",
+       "url": "https://encykorea.aks.ac.kr/Article/E0032025",
+       "quote": "1921년 11월 『개벽(開闢)』"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1921년 11월 개벽 발표",
+       "url": "https://encykorea.aks.ac.kr/Article/E0032025",
+       "quote": "1921년 11월 『개벽(開闢)』"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://kbmaeil.com/article/201808240230229",
+      "quote": "1921년 11월 ‘개벽’ 월간지에 현진건의 단편소설 ‘술 권하는 사회’가 실린다"
+     }
+    }
+   ]
+  },
+  {
+   "id": 8485,
+   "hash": "473d51e770b506ae",
+   "card": {
+    "question": "🎤👥🕵️🎧 — 이모지가 나타내는 예능·TV 프로그램은?",
+    "answer": "히든싱어",
+    "also": [],
+    "hint": "2012년 JTBC 전현무 · 원조 가수와 모창 대결",
+    "explain": "이모지: 마이크 · 여러 사람 · 정체 찾기 · 소리만 듣기",
+    "path": "한국 > 한국 방송·예능 > 예능 프로그램",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "범위",
+       "by": "arb",
+       "text": "",
+       "why": "원조 가수와 모창 가수들이 통 안에 숨어 부른다는 것(문 · 칸막이, 똑같은 사람 여럿 같은 이모지)을 넣어 가면을 쓰는 복면가왕을 막는다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "hint",
+    "explain"
+   ],
+   "finalAnswers": [
+    "히든싱어"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "2012년 JTBC 방송",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "2012년 JTBC 방송",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%9E%88%EB%93%A0%EC%8B%B1%EC%96%B4&action=raw",
+       "quote": "[[2012년]] [[12월 21일]] ~ [[2012년]] [[12월 28일]]"
+      }
+     ],
+     "line": {
+      "key": "hint1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hidden_Singer_(South_Korean_TV_series)&action=raw",
+      "quote": "first_aired        = {{start date|2012|12|21}}",
+      "gist": "방송사는 JTBC"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "2012년 첫 방송",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2012년 첫 방송",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%9E%88%EB%93%A0%EC%8B%B1%EC%96%B4&action=raw",
+       "quote": "[[2012년]] [[12월 21일]] ~ [[2012년]] [[12월 28일]]"
+      }
+     ],
+     "line": {
+      "key": "hint5",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hidden_Singer_(South_Korean_TV_series)&action=raw",
+      "quote": "first_aired        = {{start date|2012|12|21}}"
+     }
+    }
+   ]
+  },
+  {
+   "id": 5005,
+   "hash": "e58bd0f01e5c5281",
+   "card": {
+    "question": "1921년 『개벽』에 연재된 염상섭의 첫 소설로, 한국 최초의 자연주의 소설로 꼽히는 작품은 무엇일까요?",
+    "answer": "표본실의 청개구리",
+    "also": [],
+    "hint": "지식인인 나가 화자로 등장하고, 김창억이라는 광인이 나옵니다.",
+    "explain": "러시아 문학의 영향을 받아 침통하고 우울한 분위기를 띠는 작품입니다.",
+    "path": "한국 > 한국 문학 > 근대 소설",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "화자와 등장인물 이름은 작품을 이미 아는 사람에게만 제목으로 이어진다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "표본실의 청개구리"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "1921년 개벽 연재 염상섭 첫 소설",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1921년 개벽 연재 염상섭 첫 소설",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%91%9C%EB%B3%B8%EC%8B%A4%EC%9D%98_%EC%B2%AD%EA%B0%9C%EA%B5%AC%EB%A6%AC&action=raw",
+       "quote": "1921년 8월부터 1921년 10월까지 《[[개벽 (잡지)|개벽]]》"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "염상섭의 첫 소설로 1921년 개벽 연재",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%91%9C%EB%B3%B8%EC%8B%A4%EC%9D%98_%EC%B2%AD%EA%B0%9C%EA%B5%AC%EB%A6%AC&action=raw",
+       "quote": "《[[개벽 (잡지)|개벽]]》 14호∼16호에 연재한 [[염상섭]]의 [[단편 소설]]이며, 염상섭의 처녀작이다"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0060243",
+      "quote": "작자의 첫 단편소설로, 1921년 8월부터 10월까지 3회에 걸쳐"
+     }
+    },
+    {
+     "at": "rel",
+     "text": "최초의 자연주의 작품",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "최초의 자연주의 작품",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%91%9C%EB%B3%B8%EC%8B%A4%EC%9D%98_%EC%B2%AD%EA%B0%9C%EA%B5%AC%EB%A6%AC&action=raw",
+       "quote": "[[한국]] 최초의 [[자연주의 (문학)|자연주의]] 작품이며"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "한국 최초의 자연주의 작품",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%91%9C%EB%B3%B8%EC%8B%A4%EC%9D%98_%EC%B2%AD%EA%B0%9C%EA%B5%AC%EB%A6%AC&action=raw",
+       "quote": "최초의 [[자연주의 (문학)|자연주의]] 작품이며"
+      }
+     ],
+     "line": {
+      "key": "rel2",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0060243",
+      "quote": "한국 최초의 자연주의 수법에 의하여 쓰여진 작품으로 알려져 있다",
+      "gist": "같은 백과는 자연주의로만 보기 어렵다는 평가도 함께 적음"
+     }
+    }
+   ]
+  },
+  {
+   "id": 11257,
+   "hash": "e64445a773bea82f",
+   "card": {
+    "question": "1979년 경기도 가평의 청평유원지에서 시작해 남이섬과 춘천 등지에서 열린 MBC의 여름 노래 경연은 무엇일까요?",
+    "answer": "강변가요제",
+    "also": [
+     "MBC 강변가요제"
+    ],
+    "hint": "한때 대학생을 중심으로 열렸지만 1999년에 학력 제한을 없애 만 17세 이상이면 참가할 수 있게 됐습니다.",
+    "explain": "이선희는 1984년 강변가요제에 나가면서 부모님이 알아볼까 봐 파마를 했습니다. 입고 나갈 치마가 없어 구경 온 여중생에게 치마를 빌렸죠.",
+    "path": "한국 > 한국 대중음악 > 트로트·포크",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "참가 자격이 바뀐 연혁은 대회 이름을 떠올리게 하지 않고 대학가요제에도 맞아 보인다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "both",
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "이선희의 파마와 치마 일화가 해설 전부라 대회가 어떤 곳인지보다 곁가지가 길다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "강변가요제",
+    "MBC 강변가요제",
+    "MBC FM 강변축제"
+   ],
+   "values": {
+    "addAlso": [
+     "MBC FM 강변축제"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "1979년 가평 청평유원지에서 시작",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1979년 가평 청평유원지에서 시작",
+       "url": "https://ko.wikipedia.org/w/index.php?title=MBC_%EA%B0%95%EB%B3%80%EA%B0%80%EC%9A%94%EC%A0%9C&action=raw",
+       "quote": "[[1979년]] [[경기도]] [[가평군]] 청평유원지에서 처음 개최되었고"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1979년 청평유원지에서 시작",
+       "url": "https://ko.wikipedia.org/w/index.php?title=MBC_%EA%B0%95%EB%B3%80%EA%B0%80%EC%9A%94%EC%A0%9C&action=raw",
+       "quote": "청평유원지에서 처음 개최되었고"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0072242",
+      "quote": "1979년 7월 26∼28일 사이 청평유원지에서 처음으로 열렸다"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "1999년 학력 제한 폐지, 만 17세 이상",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1999년 학력 제한 폐지, 만 17세 이상",
+       "url": "https://ko.wikipedia.org/w/index.php?title=MBC_%EA%B0%95%EB%B3%80%EA%B0%80%EC%9A%94%EC%A0%9C&action=raw",
+       "quote": "[[1999년]]에 학력 제한을 폐지하고 만 17세 이상이면 누구든지 참가할 수 있게 되었다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1999년 학력 제한 폐지, 만 17세 이상",
+       "url": "https://ko.wikipedia.org/w/index.php?title=MBC_%EA%B0%95%EB%B3%80%EA%B0%80%EC%9A%94%EC%A0%9C&action=raw",
+       "quote": "학력 제한을 폐지하고 만 17세 이상이면"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0072242",
+      "quote": "1999년의 20회 대회에서는 학력 제한을 없애고 만 17세 이상의 모든 성인들에게 문호를 개방"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "이선희 파마와 빌린 치마",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "이선희 파마와 빌린 치마",
+       "url": "https://ko.wikipedia.org/w/index.php?title=MBC_%EA%B0%95%EB%B3%80%EA%B0%80%EC%9A%94%EC%A0%9C&action=raw",
+       "quote": "부모님이 알아볼까봐 퍼머를 하고 치마가 없어 구경 온 여중생의 치마를 빌려 입고 출전했다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "이선희 1984년 파마와 빌린 치마",
+       "url": "https://ko.wikipedia.org/w/index.php?title=MBC_%EA%B0%95%EB%B3%80%EA%B0%80%EC%9A%94%EC%A0%9C&action=raw",
+       "quote": "치마가 없어 구경 온 여중생의 치마를 빌려 입고 출전했다"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "differ",
+      "url": "https://www.vogue.co.kr/?p=31209",
+      "quote": "PD의 요청으로 현장에서 급하게 치마를 빌려 입고 머리를 파마했던 이선희의 일화",
+      "gist": "치마를 빌려 입고 파마한 것은 같으나 까닭이 PD의 요청으로 적힘. 처음 문서는 부모님이 알아볼까 봐 파마·구경 온 여중생의 치마. 어느 쪽이 맞는지 못 정함"
+     }
+    }
+   ]
+  },
+  {
+   "id": 7996,
+   "hash": "93dbab20e8102747",
+   "card": {
+    "question": "🍳🏝️🍽️👵 — 이모지가 나타내는 예능·TV 프로그램은?",
+    "answer": "윤식당",
+    "also": [],
+    "hint": "2017년 tvN 발리 한식당 운영 예능",
+    "explain": "이모지: 요리 · 섬 · 식당 · 할머니 배우",
+    "path": "한국 > 한국 방송·예능 > 예능 프로그램",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "wrong",
+       "text": "",
+       "why": "촬영지는 발리가 아니라 발리 인근 롬복에 딸린 길리 트라왕안이다",
+       "by": "AB"
+      },
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "발리 한식당이라 했으나 실제 촬영지는 롬복에 딸린 길리 트라왕안",
+       "why": "맞는 사실: 2017년 첫 시즌은 인도네시아 발리 인근, 롬복섬에 딸린 작은 섬 길리 트라왕안에서 한식당을 운영했다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "윤식당"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "2017년 tvN 예능",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "2017년 tvN 예능",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9C%A4%EC%8B%9D%EB%8B%B9&action=raw",
+       "quote": "시즌 1 : [[2017년]] [[3월 24일]] ~ [[2017년]] [[5월 19일]]"
+      }
+     ],
+     "line": {
+      "key": "hint1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Youn's_Kitchen&action=raw",
+      "quote": "aired on [[tvN]] on Fridays nights from March 24, 2017"
+     }
+    },
+    {
+     "at": "hint",
+     "ev": [
+      {
+       "by": "A",
+       "v": "wrong",
+       "text": "발리 한식당이라 했으나 실제 촬영지는 롬복에 딸린 길리 트라왕안",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9C%A4%EC%8B%9D%EB%8B%B9&action=raw",
+       "quote": "[[발리섬|발리]] 인근의 [[롬복섬|롬복]]에 딸린 작은 섬인 [[길리 트라왕안]]에서 촬영했다"
+      },
+      {
+       "by": "B",
+       "v": "wrong",
+       "text": "발리에서 한식당 운영(실제 촬영지는 롬복에 딸린 길리 트라왕안)",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9C%A4%EC%8B%9D%EB%8B%B9&action=raw",
+       "quote": "[[롬복섬|롬복]]에 딸린 작은 섬인 [[길리 트라왕안]]에서 촬영했다"
+      }
+     ],
+     "arb": {
+      "n": "g70",
+      "v": "wrong",
+      "why": "촬영지는 발리가 아니라 발리 인근 롬복에 딸린 섬이다",
+      "right": "2017년 첫 시즌은 인도네시아 발리 인근, 롬복섬에 딸린 작은 섬 길리 트라왕안에서 한식당을 운영했다",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9C%A4%EC%8B%9D%EB%8B%B9&action=raw",
+      "quote": "[[롬복섬|롬복]]에 딸린 작은 섬인 [[길리 트라왕안]]에서 촬영했다"
+     }
+    }
+   ]
+  },
+  {
+   "id": 5472,
+   "hash": "c909a6d5ed813482",
+   "card": {
+    "question": "한국의 가수 하덕규가 작사·작곡한 시인과 촌장의 노래로, 2000년 조성모가 다시 불러 인기를 끈 곡은 무엇일까요?",
+    "answer": "가시나무",
+    "also": [],
+    "hint": "1988년 3집 '숲'의 타이틀곡이며, 종교적인 참회의 서정을 담았습니다.",
+    "explain": "노래 처음과 마지막에 나오는 음절은 웨일스 자장가 'Suo Gân'에서 가져왔습니다.",
+    "path": "한국 > 한국 대중음악 > 트로트·포크",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "음반 번호와 참회의 정서는 곡을 모르는 사람을 제목으로 데려가지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "가시나무"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "rel",
+     "text": "2000년 조성모 리메이크",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "2000년 조성모 리메이크",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B0%80%EC%8B%9C%EB%82%98%EB%AC%B4_(%EB%85%B8%EB%9E%98)&action=raw",
+       "quote": "[[조성모]], Classic, 2000년"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2000년 조성모가 다시 불러 인기",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B0%80%EC%8B%9C%EB%82%98%EB%AC%B4_(%EB%85%B8%EB%9E%98)&action=raw",
+       "quote": "그 중 [[조성모]]의 곡이 인기를 끌었다"
+      }
+     ],
+     "line": {
+      "key": "rel2",
+      "v": "ok",
+      "url": "https://news.tf.co.kr/read/ogmeta/2032864.htm",
+      "quote": "조성모가 2000년에 2.5집 리메이크 앨범으로 발매한 Classic의 타이틀곡"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "1988년 3집 숲 타이틀, 참회의 서정",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1988년 3집 숲 타이틀, 참회의 서정",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B0%80%EC%8B%9C%EB%82%98%EB%AC%B4_(%EB%85%B8%EB%9E%98)&action=raw",
+       "quote": "3집 [[숲 (음반)|숲]]의 타이틀 곡이다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1988년 3집 숲의 타이틀곡, 참회의 서정",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B0%80%EC%8B%9C%EB%82%98%EB%AC%B4_(%EB%85%B8%EB%9E%98)&action=raw",
+       "quote": "[[숲 (음반)|숲]]의 타이틀 곡이다"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "single",
+      "gist": "genie 매거진·더팩트·서울신문(2000)·vyomakesa 는 1988년 3집 숲 수록까지만. 타이틀곡·참회의 서정을 말하는 다른 문서를 못 찾음"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "처음과 끝 음절은 Suo Gân",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "처음과 끝 음절은 Suo Gân",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B0%80%EC%8B%9C%EB%82%98%EB%AC%B4_(%EB%85%B8%EB%9E%98)&action=raw",
+       "quote": "노래 처음과 마지막에 나오는 음절은 웨일즈의 자장가인 Suo Gân 을 쓰고있다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "웨일스 자장가 Suo Gân",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B0%80%EC%8B%9C%EB%82%98%EB%AC%B4_(%EB%85%B8%EB%9E%98)&action=raw",
+       "quote": "웨일즈의 자장가인 Suo Gân 을 쓰고있다"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "single",
+      "gist": "영문 위키 Suo Gân, 하덕규·시인과 촌장 위키, genie, 웹 검색에서 가시나무와 Suo Gân 을 잇는 다른 문서를 못 찾음(위키 베낀 글 제외)"
+     }
+    }
+   ]
+  },
+  {
+   "id": 6676,
+   "hash": "42d6f6272220ff86",
+   "card": {
+    "question": "간드러지는 콧소리로 젊은 층까지 트로트 열풍에 빠뜨린 장윤정의 트로트 데뷔곡은 무엇일까요?",
+    "answer": "어머나",
+    "also": [],
+    "hint": "트로트 곡으로는 이례적으로 휴대폰 컬러링 순위 1위를 기록했습니다.",
+    "explain": "장윤정은 트로트 제의를 처음에는 거절했으며, 가녹음을 듣고도 부르고 싶지 않았다고 말했습니다.",
+    "path": "한국 > 한국 대중음악 > 트로트·포크",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "컬러링 순위 기록은 곡 제목을 떠올리게 하는 장면이 없다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "어머나"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "컬러링 1위",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "컬러링 1위",
+       "url": "https://lady.khan.co.kr/entertainment/article/5671",
+       "quote": "트롯 가수로는 이례적으로 휴대폰 컬러링 순위 1위를 기록했다"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "single",
+      "gist": "국문 위키 장윤정·어머나, 영문 위키, 더팩트, 데일리안, 웹 검색에서 컬러링 1위를 말하는 다른 문서를 못 찾음"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "처음에 거절",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "처음에 거절",
+       "url": "https://lady.khan.co.kr/entertainment/article/5671",
+       "quote": "처음에는 무조건 안 한다고 했어요"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9E%A5%EC%9C%A4%EC%A0%95&action=raw",
+      "quote": "부르기 싫어서 사흘이나 울었다고 한다",
+      "gist": "처음에 꺼렸다는 내용. 데일리안 461509 도 트로트 제안에 기분이 좋지 않았다고 함"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "휴대폰 컬러링 순위 1위 — 뒷받침하는 문서를 찾지 못함",
+     "ev": [
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "휴대폰 컬러링 순위 1위 — 뒷받침하는 문서를 찾지 못함"
+      }
+     ],
+     "line": {
+      "key": "hint8",
+      "v": "ok",
+      "url": "https://lady.khan.co.kr/entertainment/article/5671",
+      "quote": "트롯 가수로는 이례적으로 휴대폰 컬러링 순위 1위를 기록했다"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "처음 거절은 SBS 인터뷰에 보이나 가녹음을 듣고도 싫었다는 대목은 찾지 못함",
+     "ev": [
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "처음 거절은 SBS 인터뷰에 보이나 가녹음을 듣고도 싫었다는 대목은 찾지 못함"
+      }
+     ],
+     "line": {
+      "key": "exp9",
+      "v": "ok",
+      "url": "https://lady.khan.co.kr/entertainment/article/5671",
+      "quote": "9월쯤 가녹음본을 받아 듣는데 말도 마세요. ‘어머나! 나 진짜 안 해’ 했는걸요",
+      "gist": "바로 앞에 처음에는 무조건 안 한다고 했다는 말"
+     }
+    }
+   ]
+  },
+  {
+   "id": 3681,
+   "hash": "fa2c9574cc7761bc",
+   "card": {
+    "question": "허 생원·조 선달·동이가 봉평 장을 떠나 달밤 산길을 함께 걷는 이효석의 단편 소설은 무엇일까요?",
+    "answer": "메밀꽃 필 무렵",
+    "also": [
+     "모밀꽃 필 무렵"
+    ],
+    "hint": "허 생원은 동이도 자신처럼 왼손잡이라는 사실을 알아차립니다.",
+    "explain": "1936년 『조광』에 발표됐으며, 원래 제목의 첫머리는 「메밀」이 아니라 「모밀」이었습니다.",
+    "path": "한국 > 한국 문학 > 근대 소설",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "왼손잡이 장면은 작품을 이미 아는 사람에게만 제목으로 이어짐",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "메밀꽃 필 무렵",
+    "모밀꽃 필 무렵"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "1936년 조광 발표, 원제 모밀",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1936년 조광 발표, 원제 모밀",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A9%94%EB%B0%80%EA%BD%83_%ED%95%84_%EB%AC%B4%EB%A0%B5&action=raw",
+       "quote": "원제는 《모밀꽃 필 무렵》이나"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0018494",
+      "quote": "1936년 『조광(朝光)』 10월호에 발표되었고",
+      "gist": "원제는 모밀: 위키문헌 메밀꽃 필 무렵 \"원제는 《모밀꽃 필 무렵》\""
+     }
+    }
+   ]
+  }
+ ]
+}
