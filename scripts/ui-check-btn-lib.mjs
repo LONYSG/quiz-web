@@ -23,7 +23,7 @@ export const BTN_JS = `JSON.stringify((() => {
     }
     return false;
   };
-  const srOnly = (e) => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return (r.width <= 1.5 && r.height <= 1.5) || cs.clip === 'rect(0px, 0px, 0px, 0px)' || (cs.clipPath && cs.clipPath.includes('inset(50%')); };
+  const srOnly = (e) => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); if (cs.display === 'contents') return false; /* R170 — 상자가 없는 묶음(0×0)은 숨긴 글이 아니다 */ return (r.width <= 1.5 && r.height <= 1.5) || cs.clip === 'rect(0px, 0px, 0px, 0px)' || (cs.clipPath && cs.clipPath.includes('inset(50%')); };
   const desc = (b) => {
     const t = (b.innerText || b.getAttribute('aria-label') || b.title || '').replace(/\\s+/g, ' ').trim().slice(0, 24);
     const cls = String(b.className || '').split(' ').filter(Boolean).slice(0, 3).join('.');

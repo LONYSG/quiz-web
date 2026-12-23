@@ -38,7 +38,7 @@ import {
   type Team,
   isDrawHintKind,
   type DrawHintKind,
-  TEAM_SOLO_END, teamActive, GUEST_REROLL_TEXT } from '@quiz/shared';
+  TEAM_SOLO_END, teamActive, GUEST_REROLL_TEXT, DRAW_REROLL_USED_TEXT } from '@quiz/shared';
 import { closeRoom, findRoom, insertRoom, openRoomsHostedBy, updateRoomHost } from '../db/rooms.js';
 import { insertMidgamePlayer, recordExperiences } from '../db/gameQuestions.js';
 import { loadExperienced } from '../db/questionPool.js';
@@ -111,7 +111,7 @@ import { currentSeq, nextSeq } from '../seq.js';
 import { liarAppeal, liarAppealVote, liarChatGate, liarDiscussEnd, liarFinal, liarHostVote, liarTestFirstSpeaker, liarTestNextLiar, liarTestStep, liarVote } from '../liar/engine.js';
 import { noteSongFail } from '../song/mode.js';
 import { friendGate, hiddenFor, publicClosed, siteOf } from '../site.js';
-import { drawChatGate, drawClear, drawFill, drawGiveUp, drawHint, drawKingVote, drawTestLongWord, drawTestNextDrawer, drawTestStep, drawRedo, drawReroll, drawStroke, drawUndo, rerollCostNow, rerollTicket } from '../draw/engine.js';
+import { drawChatGate, drawClear, drawFill, drawGiveUp, drawHint, drawKingVote, drawTestLongWord, drawTestNextDrawer, drawTestStep, drawRedo, drawReroll, drawStroke, drawUndo, rerollCostNow, rerollTicket, rerollUsedUp } from '../draw/engine.js';
 import { setSpendAmount, spendPoints } from '../db/points.js';
 import {
   on,
@@ -1249,10 +1249,13 @@ function registerRoomHandlers(socket: Socket): void {
     ({ socket: s, room, session, payload }) => drawReply(s, drawStroke(room, session.accountId, payload)),
   );
   onRoom<Record<string, never>>(socket, 'draw.clear', { allowedStates: ['DRAW'], parse: () => ({}) }, ({ socket: s, room, session }) => drawReply(s, drawClear(room, session.accountId)));
-  // ★★★ R139 2-C — 그리는 동안 언제나 · 첫 번 무료 → 3P · 4P …(그린 사람 포인트 · 횟수 제한 없음) · 값은 뽑기처럼 한 트랜잭션(db/points spendPoints) · 모자라면 거부
-  onRoom<Record<string, never>>(socket, 'draw.reroll', { allowedStates: ['DRAW'], parse: () => ({}) }, async ({ socket: s, room, session }) => {
+  // ★★★ R170 — 그리는 동안 언제나 · 한 차례에 최대 3번(무료 → 5P → 10P · 손님은 무료 한 번) · 값은 뽑기처럼 한 트랜잭션(db/points spendPoints) · 모자라면 거부
+  //   payload.cost = 누른 사람이 화면에서 본 값(없어도 됨) — 지금 값과 다르면 바꾸지 않는다(무료를 빠르게 두 번 눌러 묻지도 않은 5P 가 나가지 않게)
+  onRoom<{ cost: number | null }>(socket, 'draw.reroll', { allowedStates: ['DRAW'], parse: (raw) => { const c = parseObject(raw)?.cost; return { cost: typeof c === 'number' ? c : null }; } }, async ({ socket: s, room, session, payload }) => {
     const cost = rerollCostNow(room, session.accountId);
+    if (cost === null && rerollUsedUp(room, session.accountId)) return sayError(s, 'BAD_REQUEST', session.isGuest ? GUEST_REROLL_TEXT : DRAW_REROLL_USED_TEXT);
     if (cost === null) return drawReply(s, drawReroll(room, session.accountId));
+    if (payload.cost !== null && payload.cost !== cost) return drawReply(s, 'bad');
     if (cost === 0) return drawReply(s, drawReroll(room, session.accountId));
     // ★★★ R162 — 손님은 첫 번(무료)만 · 판 도중이라 가입 권유 창 없이 한 줄만(spendPoints 도 다시 막는다)
     if (session.isGuest) return sayError(s, 'BAD_REQUEST', GUEST_REROLL_TEXT);

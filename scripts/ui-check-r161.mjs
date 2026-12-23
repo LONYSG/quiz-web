@@ -293,7 +293,7 @@ async function drawFlow(ctx) {
       r = await rig(ctx, { kind: 'draw', n: 10, engine: 'chromium', env: 'pc', tag: `d2${th.slice(0, 1)}`, chat: 6, nicks: Array.from({ length: 10 }, () => longNick()), pNick: longNick() });
       await r.P.evaluate(THEME_JS(th));
       if (!(await goScene(ctx, r, 'drawer'))) throw new Error('그리는 사람 못 됨');
-      const st = [['보통 제시어', async () => {}, true], ['무료', async () => {}], ['3P-모자람', async () => { await r.P.evaluate("document.querySelector('[data-draw-reroll]')?.click()"); await sleep(700); }], ['3P-넉넉', async () => { await grantPoints(ctx, r.P, 60); await r.P.evaluate("window.dispatchEvent(new Event('focus'))"); await sleep(400); }]];
+      const st = [['보통 제시어', async () => {}, true], ['무료', async () => {}], ['5P-모자람', async () => { await r.P.evaluate("document.querySelector('[data-draw-reroll]')?.click()"); await sleep(700); }], ['5P-넉넉', async () => { await grantPoints(ctx, r.P, 60); await r.P.evaluate("window.dispatchEvent(new Event('focus'))"); await sleep(400); }]];
       for (const [stName, prep, plain] of st) {
         await prep();
         if (!plain) r.M.emit('draw.testLongWord', {});

@@ -1,7 +1,7 @@
-// ★★★ R139 2-C — 캐치마인드 규칙(찬종 12-05): 점수 = 맞힌 사람만 +1 · 다른 제시어 언제나(무료 → 3P · 4P …) · 바꾸면 그림 · 힌트 지움 · 시간 그대로 ·
+// ★★★ R139 2-C — 캐치마인드 규칙(찬종 12-05): 점수 = 맞힌 사람만 +1 · 다른 제시어 언제나(값 · 횟수는 r170.test.ts) · 바꾸면 그림 · 힌트 지움 · 시간 그대로 ·
 //   차례 = 바퀴마다 무작위(잇따라 그리지 않음 · 중간에 온 사람은 다음 바퀴) · 정답 알림에 다음 차례 · 그림왕 투표(자기 그림 못 고름 · 건너뛰기 · 동률 풀이)
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { DRAW, drawKingPick, drawLapOrder, drawRerollCost, drawThumb, drawThumbDecode, drawThumbEncode } from '@quiz/shared';
+import { DRAW, drawKingPick, drawLapOrder, drawThumb, drawThumbDecode, drawThumbEncode } from '@quiz/shared';
 
 vi.mock('../rooms/systemChat.js', () => ({ broadcastSystem: () => undefined }));
 vi.mock('../rooms/emit.js', () => ({ emitRoomPerPlayer: () => undefined, emitRoom: () => undefined }));
@@ -56,23 +56,6 @@ describe('R139 2-C 캐치마인드 규칙', () => {
     nextRound(r);
     expect(eng.drawGiveUp(r, cur(r).drawer)).toBe('ok');
     expect(cur(r).scores).toEqual({});
-  });
-
-  it('다른 제시어 값 계단 — 무료 · 3 · 4 · 5 · 6 … (횟수 제한 없음 · 차례가 바뀌면 다시 무료)', () => {
-    expect([0, 1, 2, 3, 4, 10].map(drawRerollCost)).toEqual([0, 3, 4, 5, 6, 12]);
-    const r = begin(3);
-    const d = cur(r).drawer;
-    const costs: number[] = [];
-    for (let i = 0; i < 6; i += 1) {
-      costs.push(eng.rerollCostNow(r, d)!);
-      expect(eng.drawReroll(r, d)).toBe('ok');
-    }
-    expect(costs).toEqual([0, 3, 4, 5, 6, 7]);
-    expect(eng.rerollCostNow(r, [...r.players.keys()].find((a) => a !== d)!)).toBeNull(); // 그리는 사람만
-    solve(r);
-    expect(eng.rerollCostNow(r, d)).toBeNull(); // 정답 알림 중에는 못 바꿈
-    nextRound(r);
-    expect(eng.rerollCostNow(r, cur(r).drawer)).toBe(0);
   });
 
   it('바꾸면 그림 · 힌트를 지우고(되돌리기로 못 살림 · 늦게 온 옛 선 조각 거부) 남은 시간은 그대로 · 그림이 있어도 바꿈', () => {

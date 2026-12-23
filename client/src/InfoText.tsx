@@ -18,7 +18,7 @@
 
 import { useState } from 'react';
 import { useFormFactor } from './uiMode.js';
-import { BELT_NAMES, DRAW, FEEDBACK_ADOPT_POINTS, LIAR, RULES, SOLO_ROYAL_MIN_COLOR, VIDEO_POINTS, SONG_MODE, creditLinesFor, type RoomMode } from '@quiz/shared';
+import { BELT_NAMES, DRAW, drawRerollPrice, FEEDBACK_ADOPT_POINTS, LIAR, RULES, SOLO_ROYAL_MIN_COLOR, VIDEO_POINTS, SONG_MODE, creditLinesFor, type RoomMode } from '@quiz/shared';
 import { siteInfo } from './site.js';
 import { EMOJI_HELP_EXTRA, EMOJI_HELP_LINES, openEmojiHelp } from './EmojiHelp.js';
 
@@ -69,7 +69,7 @@ const GAME_RULES: readonly { mode: RoomMode; label: string; lines: readonly stri
       '그리는 순서는 바퀴마다 무작위예요.',
       `한 그림에 ${sec(DRAW.ROUND_MS)}초, 먼저 맞히면 끝나요.`,
       `맞힌 사람 +${DRAW.SCORE_SOLVER}점이에요.`,
-      `제시어는 그리는 동안 언제든 바꿔요. 한 번은 무료, 그 뒤엔 ${DRAW.REROLL_PAID_START}P부터 1P씩 올라요.`,
+      `제시어는 한 차례에 ${DRAW.REROLL_COSTS.length}번까지 바꿔요. ${DRAW.REROLL_COSTS.map(drawRerollPrice).join(', ')} 순서예요.`,
       '판이 끝나면 그림왕을 뽑아요.',
       `${DRAW.MIN_PLAYERS}명부터 할 수 있어요.`,
     ],

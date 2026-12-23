@@ -24,6 +24,7 @@ import {
   drawKingPick,
   drawLapOrder,
   drawRerollCost,
+  drawRerollMax,
   drawThumb,
   type DrawThumbOp,
   drawLengthHint,
@@ -83,7 +84,7 @@ export interface DrawRound {
   phaseStartedAt: number;
   phaseEndsAt: number;
   rerolled: boolean;
-  /** ★ R123 — 이번 차례에 바꾼 횟수(0 = 아직 · 1 = 무료 씀 · 그 뒤 유료 — 값 drawRerollCost) */
+  /** ★ R123 — 이번 차례에 바꾼 횟수(0 = 아직 · 1 = 무료 씀 · 2 = 5P 씀 · 3 = 다 씀 — 값 drawRerollCost) */
   rerolls: number;
   /** ★★★ R139 2-C — 정답 알림(reveal)에 작게 보일 다음 차례(판의 마지막 그림이면 null) */
   nextDrawer: string | null;
@@ -282,6 +283,9 @@ export interface DrawView {
   canReroll: boolean;
   /** ★ R123 — 지금 바꾸면 드는 포인트(0 = 무료) */
   rerollCost: number;
+  /** ★★★ R170 — 이번 차례에 남은 횟수 · 최대 횟수(회원 3 · 손님 1) — 그리는 사람이 아니면 0 · 0 */
+  rerollLeft: number;
+  rerollMax: number;
   strokes: DrawStroke[];
   hist: { undo: number; redo: number };
   scores: Record<string, number> | null;
@@ -294,6 +298,8 @@ export interface DrawView {
   /** ★★★ R139 2-C — 그림왕 투표(phase king 일 때만) — 작은 그림 · 내 표 · 낸 사람 수 */
   king: { startedAt: number; endsAt: number; drawings: { no: number; drawer: string; keyword: string; ops: DrawThumbOp[] }[]; voters: string[]; voted: number; myVote: number | null | undefined; canVote: boolean } | null;
 }
+
+const isGuestIn = (room: Room, accountId: string): boolean => room.players.get(accountId)?.isGuest === true;
 
 export function drawView(room: Room, viewer: string): DrawView | null {
   const run = room.game?.draw;
@@ -323,6 +329,8 @@ export function drawView(room: Room, viewer: string): DrawView | null {
     mySolved: r.solved.some((s) => s.accountId === viewer),
     canReroll: amDrawer && rerollCostNow(room, viewer, now) !== null,
     rerollCost: rerollCostNow(room, viewer, now) ?? 0,
+    rerollLeft: amDrawer ? Math.max(0, drawRerollMax(isGuestIn(room, viewer)) - r.rerolls) : 0,
+    rerollMax: amDrawer ? drawRerollMax(isGuestIn(room, viewer)) : 0,
     // ★ R090 — 되돌리기 · 다시 실행 할 것 수(출제자 버튼 흐리게)
     hist: { undo: r.hist.length, redo: r.redo.length },
     strokes: r.strokes,
@@ -529,13 +537,19 @@ export function drawClear(room: Room, accountId: string): DrawResult {
 
 /**
  * ★★★ R139 2-C — 지금 "다른 제시어"를 누르면 드는 포인트(0 = 무료 · null = 못 바꿈).
- *   출제자 · 그리는 중이면 언제나(그림이 있어도 · 횟수 제한 없음) · 값 = drawRerollCost(이번 차례에 바꾼 횟수).
+ *   출제자 · 그리는 중이면 언제나(그림이 있어도) · ★★★ R170 한 차례에 최대 3번(무료 · 5P · 10P) · 손님은 무료 한 번 · 값 = drawRerollCost(이번 차례에 바꾼 횟수).
  *   포인트가 모자라면 socket 이 spendPoints 에서 거부한다.
  */
 export function rerollCostNow(room: Room, accountId: string, _now = Date.now()): number | null {
   const r = room.game?.draw?.cur;
   if (!r || room.state !== 'DRAW' || room.game?.draw?.king || r.phase !== 'draw' || accountId !== r.drawer) return null;
-  return drawRerollCost(r.rerolls);
+  return drawRerollCost(r.rerolls, isGuestIn(room, accountId));
+}
+
+/** ★★★ R170 — 지금 그리는 사람인데 횟수를 다 썼나(누르면 알리는 글을 고를 때) */
+export function rerollUsedUp(room: Room, accountId: string): boolean {
+  const r = room.game?.draw?.cur;
+  return !!r && room.state === 'DRAW' && !room.game?.draw?.king && r.phase === 'draw' && accountId === r.drawer && drawRerollCost(r.rerolls, isGuestIn(room, accountId)) === null;
 }
 
 /** 바꿀 차례 표시(값을 낸 뒤 같은 차례 · 같은 횟수인지 확인할 때) */

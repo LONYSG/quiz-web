@@ -13071,17 +13071,13 @@ button.send-btn.liar-send { background: var(--accent-2); border-color: var(--acc
 .draw-keyword.kw-xl { font-size: 0.9rem; max-width: 12em; }
 .draw-who { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; white-space: nowrap; }
 .draw-who svg { width: 16px; height: 16px; color: var(--text-dim); }
-/* 다른 제시어 — 보이는 28 · 누르는 44 · 값 딱지는 모서리(값이 바뀌어도 단추 크기 · 옆 글 자리 그대로) */
+/* 제시어 변경 — 빈 자리(정답 알림 등)는 28 · 단추 꼴은 아래 R170(휴대폰 .rr-pill) · R161(PC .labelled) */
 .draw-reroll-slot { position: relative; display: inline-flex; width: 28px; height: 28px; flex: none; }
 .draw-reroll { position: relative; margin: 0; padding: 0; width: 28px; height: 28px; min-height: 0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--surface-2); color: var(--text-dim); border: var(--bw) solid var(--border); box-shadow: none; }
 .draw-reroll::before { content: ''; position: absolute; inset: -8px; }
 .draw-reroll svg { width: 15px; height: 15px; }
-.draw-reroll-cost { position: absolute; right: -10px; bottom: -8px; padding: 0 4px; border-radius: 99px; background: var(--accent); color: #fff; font-size: 0.6rem; font-weight: 900; line-height: 1.5; white-space: nowrap; pointer-events: none; }
-.draw-reroll[data-cost='0'] .draw-reroll-cost { background: var(--good); }
 .draw-reroll.short { opacity: 0.45; filter: grayscale(1); }
-.draw-reroll.short .draw-reroll-cost { background: var(--text-dim); }
 .draw-reroll.shake { opacity: 1; filter: none; color: var(--bad); border-color: var(--bad); animation: draw-shake 0.4s ease; }
-.draw-reroll.shake .draw-reroll-cost { background: var(--bad); }
 @keyframes draw-shake { 0%, 100% { transform: none; } 20%, 60% { transform: translateX(-3px); } 40%, 80% { transform: translateX(3px); } }
 .draw-short-note { position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); z-index: 30; display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: 99px; background: var(--surface); color: var(--bad); border: var(--bw) solid var(--bad); font-size: 0.75rem; font-weight: 800; white-space: nowrap; box-shadow: var(--shadow-pop); }
 .draw-short-note svg { width: 13px; height: 13px; }
@@ -13221,8 +13217,7 @@ button.send-btn.liar-send { background: var(--accent-2); border-color: var(--acc
 .draw-reroll.labelled { width: auto; height: auto; min-height: 40px; padding: 3px 12px; gap: 4px; border-radius: 999px; background: transparent; color: var(--text); font-weight: 700; white-space: nowrap; }
 .draw-reroll.labelled::before { inset: 0; }
 .draw-reroll.labelled svg { width: 1em; height: 1em; flex: none; }
-.draw-reroll.labelled .draw-reroll-cost { position: static; margin-left: 2px; font-size: 0.72rem; line-height: 1.6; }
-.draw-reroll-slot.ghost .draw-reroll.labelled { visibility: hidden; pointer-events: none; display: inline-flex; align-items: center; justify-content: center; border: var(--bw) solid transparent; }
+.draw-reroll-slot.ghost .draw-reroll.labelled:not(.tight) { visibility: hidden; pointer-events: none; display: inline-flex; align-items: center; justify-content: center; border: var(--bw) solid transparent; }
 .draw-head .draw-giveup { min-height: 40px; } /* PC 에만 있는 단추(휴대폰은 ≡ 메뉴 · 도구 더 보기) */
 /* ★★★ R139 2-E — 휴대폰도 ↓(최신 메시지로) — 누르는 최소 40 */
 :where(.ui-mobile) .chat-down { width: 40px; height: 40px; }
@@ -14184,3 +14179,37 @@ html.kb-open:where(.ui-mobile) .solo-play.solo-fit.solo-fit-tiny > .question-car
 /* ★★★ R169 ④ — 길게 누르기 설명 한 줄(손가락 — 마우스는 title) */
 .belt[data-bare] { -webkit-touch-callout: none; user-select: none; }
 .hold-tip { position: fixed; z-index: 2000; transform: translate(-50%, -100%); padding: 6px 12px; border-radius: 99px; background: var(--text); color: var(--surface); font-size: 0.85rem; font-weight: 700; white-space: nowrap; pointer-events: none; box-shadow: var(--shadow); }
+/* =============================================================================
+   ★★★ R170 (찬종 12-23 "제시어 변경은 최대 3번 … 3/3 -> 2/3 … 몇 포인트가 든다는걸 표기") — 단추 안에 남은 횟수 · 이번 값
+   PC · 아이패드(.labelled): "제시어 변경" 아래 작은 줄 "2/3 · 5P" · 휴대폰(.rr-pill): 윗줄 아이콘 + 횟수 · 아랫줄 값(폭 약 42 — 견준 꼴 넷 가운데 제시어 칸을 가장 덜 먹는다 · 보고 R170 ②)
+   ============================================================================= */
+/* 왼쪽 빈 자리(span)와 단추(button)의 글자 사이가 달라 넓은 화면에서 1.4px 어긋났다 → 같은 값으로 */
+.draw-reroll { letter-spacing: normal; }
+/* 두 줄이 들어가 큰 PC(뿌리 24px)에서 단추가 커진다 → [포기]도 같은 높이로 */
+.draw-reroll.labelled, .draw-head .draw-giveup { min-height: max(40px, 1.85rem); }
+.draw-reroll.labelled { padding-top: 0; padding-bottom: 0; }
+/* 좁은 글 단추(1280×720) — 아이콘이 아랫줄 횟수 앞으로 · 폭 99 → 약 78 */
+.draw-reroll.labelled.tight { display: inline-grid; grid-template-columns: auto auto; align-content: center; align-items: center; justify-content: center; justify-items: center; column-gap: 3px; padding-left: 6px; padding-right: 6px; border-radius: 12px; line-height: 1.15; }
+.draw-reroll.labelled.tight .draw-reroll-lines { display: contents; }
+.draw-reroll.labelled.tight .draw-reroll-text { grid-column: 1 / -1; }
+.draw-reroll.labelled.tight svg { grid-row: 2; width: 0.85em; height: 0.85em; }
+.draw-reroll-lines { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.15; }
+.draw-reroll-meta { display: inline-flex; align-items: center; justify-content: center; gap: 3px; font-size: 0.7rem; font-weight: 800; color: var(--text); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.draw-reroll:not([data-cost='0']) .draw-reroll-cost { color: var(--accent); font-weight: 900; }
+.draw-reroll.shake .draw-reroll-meta, .draw-reroll.shake .draw-reroll-cost { color: var(--bad); }
+.draw-reroll-slot.rr-pill { width: auto; height: auto; }
+.draw-reroll.rr-pill { width: auto; height: auto; min-height: 36px; padding: 1px 4px; border-radius: 12px; display: inline-grid; grid-template-columns: auto auto; align-content: center; align-items: center; justify-content: center; justify-items: center; column-gap: 2px; row-gap: 0; line-height: 1.15; }
+.draw-reroll.rr-pill::before { inset: -4px -2px; }
+.draw-reroll.rr-pill svg { width: 12px; height: 12px; }
+.draw-reroll.rr-pill :is(.draw-reroll-lines, .draw-reroll-meta) { display: contents; }
+.draw-reroll.rr-pill :is(.draw-reroll-left, .draw-reroll-cost) { font-size: 0.7rem; font-weight: 800; line-height: 1.2; color: var(--text); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.draw-reroll.rr-pill:not([data-cost='0']) .draw-reroll-cost { color: var(--accent); font-weight: 900; }
+.draw-reroll.rr-pill .draw-reroll-cost { grid-column: 1 / -1; }
+.draw-reroll.rr-pill .draw-reroll-dot { display: none; }
+.draw-reroll.rr-pill.shake :is(.draw-reroll-left, .draw-reroll-cost) { color: var(--bad); }
+.draw-reroll-slot:is(.rr-pill, .labelled).ghost { visibility: hidden; pointer-events: none; }
+.draw-reroll-slot.ghost .draw-reroll.tight { border: var(--bw) solid transparent; }
+/* 다 썼을 때 알림 글은 길다 → 단추가 아니라 머리 줄 가운데 아래에(좁은 휴대폰에서 화면 밖으로 안 나가게) */
+.draw-head { position: relative; }
+.draw-reroll-slot.note-wide { position: static; }
+.confirm-note .draw-reroll-steps { margin-top: 4px; font-size: 0.78rem; }

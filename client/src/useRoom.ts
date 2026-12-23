@@ -152,6 +152,9 @@ export interface DrawView {
   canReroll: boolean;
   /** ★ R123 — 지금 바꾸면 드는 포인트(0 = 무료 · 옛 서버면 없음) */
   rerollCost?: number;
+  /** ★★★ R170 — 이번 차례에 남은 횟수 · 최대 횟수(그리는 사람만) */
+  rerollLeft?: number;
+  rerollMax?: number;
   strokes: DrawStrokeView[];
   /** ★ R090 — 되돌리기 · 다시 실행 할 것 수 */
   hist?: { undo: number; redo: number };

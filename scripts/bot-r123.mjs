@@ -130,38 +130,48 @@ export function makeR123({ makeBots, Bot, withDb, sleep, expect, expectTrue, che
     }
     expect('★ R123 A9 — 처음 다른 제시어는 무료(rerollCost 0)', last().rerollCost, 0);
     let kw = last().keyword;
-    host.socket.emit('draw.reroll', {});
+    expect('★★ R170 — 처음 남은 횟수 3/3', [last().rerollLeft, last().rerollMax], [3, 3]);
+    // 무료를 빠르게 두 번(화면이 본 값 0 을 같이 보냄) → 한 번만 바뀌고 묻지도 않은 5P 는 안 나간다
+    host.socket.emit('draw.reroll', { cost: 0 });
+    host.socket.emit('draw.reroll', { cost: 0 });
     await host.waitFor(() => last().keyword !== kw, 3000, '무료 바꿈');
-    expect('★★ R139 2-C — 무료 뒤 3P', [last().canReroll, last().rerollCost], [true, 3]);
+    await sleep(400);
+    expect('★★★ R170 — 무료를 두 번 눌러도 한 번만 · 2/3 · 다음 5P · 잔액 그대로', [last().canReroll, last().rerollLeft, last().rerollCost, await balance(hostId)], [true, 2, 5, 5]);
     kw = last().keyword;
-    m = host.mark();
-    host.socket.emit('draw.reroll', {});
+    host.socket.emit('draw.reroll', { cost: 5 });
     await host.waitFor(() => last().keyword !== kw, 3000, '유료 1');
-    expect('★★ R139 2-C — 3P 내고 바뀜 · 잔액 5 → 2 · 다음은 4P', [await balance(hostId), last().rerollCost], [2, 4]);
-    const sp = await withDb(async (c) => (await c.query(`SELECT amount, ref FROM point_spends WHERE account_id = $1 AND reason = 'draw-reroll'`, [hostId])).rows);
-    expectTrue('★ R123 A9 — point_spends draw-reroll 3P 한 줄', sp.length === 1 && sp[0].amount === 3, JSON.stringify(sp));
+    expect('★★ R170 — 5P 내고 바뀜 · 잔액 5 → 0 · 1/3 · 다음 10P', [await balance(hostId), last().rerollLeft, last().rerollCost], [0, 1, 10]);
+    const spends = async () => withDb(async (c) => (await c.query(`SELECT amount FROM point_spends WHERE account_id = $1 AND reason = 'draw-reroll' ORDER BY id`, [hostId])).rows.map((x) => x.amount));
+    expect('★ R170 — point_spends draw-reroll 5P 한 줄', await spends(), [5]);
     kw = last().keyword;
     m = host.mark();
     host.socket.emit('draw.reroll', {});
     await sleep(600);
     const e = host.since(m, 'error')[0];
-    expectTrue('★★ R123 A9 — 잔액 모자람 → "포인트가 모자라요" · 제시어 그대로', /포인트가 모자라요/.test(e?.message ?? '') && last().keyword === kw, JSON.stringify(e));
+    expectTrue('★★ R123 A9 — 잔액 모자람 → "포인트가 모자라요" · 제시어 · 횟수 그대로', /포인트가 모자라요/.test(e?.message ?? '') && last().keyword === kw && last().rerollLeft === 1, JSON.stringify(e));
     await setPoints(hostId, 100);
-    // ★★★ R139 2-C — 그림이 있어도 · 횟수 제한 없음 · 값 4 · 5 · 6 · 7 · 바꾸면 그림 지움(draw.clear) · 남은 시간 그대로
+    // ★★★ R170 — 그림이 있어도 바꿈 · 값 드는 변경을 한꺼번에 두 번 보내도 한 번만 빠짐 · 그림 지움(draw.clear) · 남은 시간 그대로
     let cleared = 0;
     b2.socket.on('draw.clear', () => (cleared += 1));
     const ends0 = last().phaseEndsAt;
-    const costs = [];
-    for (let i = 0; i < 4; i += 1) {
-      host.socket.emit('draw.stroke', { id: `r${i}`, color: '#111111', width: 6, pts: [10, 10, 300, 300] });
-      await sleep(150);
-      kw = last().keyword;
-      costs.push(last().rerollCost);
-      host.socket.emit('draw.reroll', {});
-      await host.waitFor(() => last().keyword !== kw, 3000, `유료 ${i + 2}`);
-    }
-    await sleep(200);
-    expectTrue('★★★ R139 2-C 그림이 있어도 바꿈 · 값 4 · 5 · 6 · 7 · 횟수 제한 없음(아직 canReroll) · 바꿀 때마다 그림 지움 · 남은 시간 그대로 · 잔액 100 − 22 = 78', costs.join() === '4,5,6,7' && last().canReroll === true && last().rerollCost === 8 && cleared === 4 && last().strokes.length === 0 && last().phaseEndsAt === ends0 && (await balance(hostId)) === 78, JSON.stringify({ costs, c: last().canReroll, cost: last().rerollCost, cleared, ends: [ends0, last().phaseEndsAt], bal: await balance(hostId) }));
+    host.socket.emit('draw.stroke', { id: 'r0', color: '#111111', width: 6, pts: [10, 10, 300, 300] });
+    await sleep(150);
+    host.socket.emit('draw.reroll', {});
+    host.socket.emit('draw.reroll', {});
+    await host.waitFor(() => last().keyword !== kw, 3000, '유료 2');
+    await sleep(600);
+    expect('★★★ R170 — 10P 를 두 번 보내도 한 번만(100 → 90) · 0/3 · 못 바꿈 · 그림 지움 한 번 · 남은 시간 그대로', [await balance(hostId), last().rerollLeft, last().canReroll, cleared, last().strokes.length, last().phaseEndsAt === ends0], [90, 0, false, 1, 0, true]);
+    kw = last().keyword;
+    m = host.mark();
+    host.socket.emit('draw.reroll', {});
+    await sleep(600);
+    expect('★★★ R170 — 네 번째는 거절 · 알림 글 · 제시어 · 잔액 그대로', [host.since(m, 'error')[0]?.message, last().keyword === kw, await balance(hostId)], ['이번 차례에는 더 바꿀 수 없어요', true, 90]);
+    // 다음 차례 → 그다음 내 차례는 다시 3/3
+    const round0 = last().round;
+    host.socket.emit('draw.giveUp', {});
+    await host.waitFor(() => last().round === round0 + 1 && last().phase === 'draw', 15000, '다음 차례');
+    if (!last().amDrawer) { b2.socket.emit('draw.giveUp', {}); await host.waitFor(() => last().round === round0 + 2 && last().phase === 'draw', 15000, '다다음 차례'); }
+    if (last().amDrawer) expect('★★ R170 — 차례가 바뀌면 다시 3/3 · 무료', [last().rerollLeft, last().rerollCost], [3, 0]);
     host.socket.emit('host.forceEnd', {});
     await sleep(500);
     for (const b of [host, b2]) {

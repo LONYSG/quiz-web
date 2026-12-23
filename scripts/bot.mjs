@@ -9016,8 +9016,8 @@ async function scenarioDraw() {
   D.socket.emit('draw.reroll', {});
   await host.waitFor(() => lastView(D)?.keyword && lastView(D).keyword !== kw0, 3000, '다른 제시어').catch(() => {});
   const kw1 = lastView(D).keyword;
-  // ★★★ R139 2-C — 무료 1회 뒤에는 3P부터(버튼은 남고 값이 붙는다 · 값 · 잔액은 시나리오 r123 이 본다)
-  expectTrue('★★ 다른 제시어 1회 — 키워드 바뀜 · ★ R139 다음은 3P(canReroll · rerollCost 3)', kw1 && kw1 !== kw0 && lastView(D).canReroll === true && lastView(D).rerollCost === 3, JSON.stringify({ kw0, kw1, c: lastView(D).rerollCost }));
+  // ★★★ R139 2-C — 무료 1회 뒤에는 5P(R170)(버튼은 남고 값이 붙는다 · 값 · 잔액은 시나리오 r123 이 본다)
+  expectTrue('★★ 다른 제시어 1회 — 키워드 바뀜 · ★ R170 다음은 5P(canReroll · rerollCost 5)', kw1 && kw1 !== kw0 && lastView(D).canReroll === true && lastView(D).rerollCost === 5, JSON.stringify({ kw0, kw1, c: lastView(D).rerollCost }));
   expectTrue('★★ 출제자만 키워드 · 나머지는 null', lastView(D).amDrawer && lastView(G1).keyword === null && lastView(G1).amDrawer === false, JSON.stringify({ b2: lastView(G1)?.keyword }));
   D.socket.emit('draw.stroke', { id: 's1', color: '#111111', width: 6, pts: [100, 100, 200, 200, 300, 250] });
   D.socket.emit('draw.stroke', { id: 's1', color: '#111111', width: 6, pts: [400, 300] });

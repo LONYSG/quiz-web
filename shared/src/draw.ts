@@ -14,9 +14,11 @@ export const DRAW = {
   /** 그리기 시간 · 정답 알림(다음 차례를 작게 같이 — ★★★ R139 2-C 차례 끝 요약 단계 없음) — ★ R101 (찬종 "그리기 시간 더 길어도 될듯" · 폼 120초) 90 → 120 */
   ROUND_MS: 120_000,
   REVEAL_MS: 5_000,
-  /** ★★★ R139 2-C (찬종 12-05) — "다른 제시어"는 그리는 동안 언제나 · 횟수 제한 없음: 차례마다 첫 번 무료 · 그다음 3P · 4P · 5P …(1P 씩) · 바꾸면 그림 · 힌트를 지우고 남은 시간은 그대로
-   *   (옛 R123: 선 긋기 전 10초 안 · 무료 1 + 5P × 3번까지 — REROLL_MS · REROLL_PAID_COST · REROLL_PAID_MAX 지움) */
-  REROLL_PAID_START: 3,
+  /** ★★★ R170 (찬종 12-23 "최대 3번만 · 1번째는 무료, 2번째는 5포인트, 3번째는 10포인트") — 그리는 차례마다 · 길이가 곧 최대 횟수 · 그리는 동안 언제나 · 바꾸면 그림 · 힌트를 지우고 남은 시간은 그대로
+   *   (옛 R139: 횟수 제한 없음 · 무료 → 3P 에서 1P 씩) */
+  REROLL_COSTS: [0, 5, 10] as readonly number[],
+  /** 손님은 무료 한 번만(R162) */
+  REROLL_GUEST_MAX: 1,
   /** ★★★ R139 2-C — 그림왕 투표(판 끝 · 결과 직전): 20초 · 모두 고르거나 건너뛰면 바로 끝 · 점수 없음 */
   KING_MS: 20_000,
   /** 그림왕 투표 화면에 보내는 작은 그림의 격자(0~KING_GRID) — 선 좌표를 이 격자로 줄이고 겹친 점 · 곧은 줄의 가운데 점을 뺀다(drawThumb)
@@ -165,10 +167,24 @@ export function drawSolverScore(order: number): number {
   return order === 0 ? DRAW.SCORE_SOLVER : 0;
 }
 
-/** ★★★ R139 2-C — 이번 차례에 이미 바꾼 횟수 → 이번에 바꾸는 값(0 = 무료 · 3 · 4 · 5 …) */
-export function drawRerollCost(used: number): number {
-  return used <= 0 ? 0 : DRAW.REROLL_PAID_START + used - 1;
+/** ★★★ R170 — 한 차례에 바꿀 수 있는 최대 횟수(회원 3 · 손님 1) */
+export function drawRerollMax(guest = false): number {
+  return guest ? DRAW.REROLL_GUEST_MAX : DRAW.REROLL_COSTS.length;
 }
+
+/** ★★★ R170 — 이번 차례에 이미 바꾼 횟수 → 이번에 바꾸는 값(0 = 무료 · 5 · 10 · null = 다 써서 못 바꿈) */
+export function drawRerollCost(used: number, guest = false): number | null {
+  return used >= drawRerollMax(guest) ? null : (DRAW.REROLL_COSTS[Math.max(0, used)] ?? null);
+}
+
+/** 값 적기 — 0 = "무료" · 5 = "5P" */
+export const drawRerollPrice = (cost: number): string => (cost > 0 ? `${cost}P` : '무료');
+
+/** 값이 오르는 것을 알리는 한 줄 — "첫 번째 무료 · 두 번째 5P · 세 번째 10P" */
+export const DRAW_REROLL_STEPS = DRAW.REROLL_COSTS.map((c, i) => `${['첫', '두', '세', '네', '다섯'][i] ?? i + 1} 번째 ${drawRerollPrice(c)}`).join(' · ');
+
+/** 다 쓴 뒤 누를 때(화면 알림 · 서버 거절 같은 글) — 손님은 GUEST_REROLL_TEXT */
+export const DRAW_REROLL_USED_TEXT = '이번 차례에는 더 바꿀 수 없어요';
 
 /**
  * ★★★ R139 2-C — 한 바퀴의 차례 순서: 그 바퀴를 시작할 때 접속한 사람을 섞고,

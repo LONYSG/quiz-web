@@ -373,7 +373,7 @@ export function makeR139({ makeBots, withDb, sleep, expect, expectTrue, log, top
     expectTrue(`★★★ R139 2-C ${n}명 — 바퀴마다 모두 한 번(1바퀴 · 2바퀴)`, [...lap1].sort().join() === all && [...lap2].sort().join() === all, JSON.stringify({ lap1, lap2 }));
     expectTrue(`★★★ R139 2-C ${n}명 — 잇따라 그리지 않음(바퀴가 바뀔 때도)`, drawers.every((d, i) => i === 0 || d !== drawers[i - 1]), JSON.stringify(drawers));
     expectTrue(`★★★ R139 2-C ${n}명 — 정답 알림의 다음 차례 = 실제 다음 차례 · 마지막은 없음`, nexts.slice(0, -1).every((x, i) => x === drawers[i + 1]) && nexts[nexts.length - 1] === null, JSON.stringify({ nexts, drawers }));
-    expectTrue(`★★★ R139 2-C ${n}명 — 그림이 있어도 다른 제시어(무료) · 그림 지움 · 남은 시간 그대로 · 다음은 3P`, rerollOk && rerollOk.kw && rerollOk.cleared === 1 && rerollOk.strokes === 0 && rerollOk.sameEnd && rerollOk.next === 3, JSON.stringify(rerollOk));
+    expectTrue(`★★★ R139 2-C ${n}명 — 그림이 있어도 다른 제시어(무료) · 그림 지움 · 남은 시간 그대로 · 다음은 5P`, rerollOk && rerollOk.kw && rerollOk.cleared === 1 && rerollOk.strokes === 0 && rerollOk.sameEnd && rerollOk.next === 5, JSON.stringify(rerollOk));
     // ── 그림왕 투표
     await host.waitFor(() => last(host)?.phase === 'king', 10000, '그림왕');
     const kv = last(host).king;

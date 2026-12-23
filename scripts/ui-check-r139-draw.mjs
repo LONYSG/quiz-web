@@ -232,9 +232,9 @@ export async function drawFlow(ctx) {
     const kwB = await H.evaluate("document.querySelector('[data-draw-keyword]')?.innerText ?? ''");
     const strokesB = await H.evaluate("Number(document.querySelector('[data-draw-canvas]')?.dataset.strokes ?? -1)");
     const cost1 = await H.evaluate("document.querySelector('[data-draw-reroll]')?.dataset.cost ?? ''");
-    record(`★★★ R139 2-D F6 다른 제시어 — 처음 무료 · 그림이 있으면 "그림이 지워져요" 묻고 바꿈 · 그림 지움 · 다음 3P ${n}명`, cost0 === '0' && ask && kwB !== kwA && strokesB === 0 && cost1 === '3', JSON.stringify({ cost0, ask, kwA, kwB, strokesB, cost1 }));
+    record(`★★★ R139 2-D F6 다른 제시어 — 처음 무료 · 그림이 있으면 묻고 바꿈 · 그림 지움 · 다음 5P ${n}명`, cost0 === '0' && ask && kwB !== kwA && strokesB === 0 && cost1 === '5', JSON.stringify({ cost0, ask, kwA, kwB, strokesB, cost1 }));
     // 포인트 모자람 → 회색 · 누르면 빨강 흔들림 + "포인트 부족"(남은 포인트는 안 보임)
-    // 새 계정 = 0P → 3P 는 모자람
+    // 새 계정 = 0P → 5P 는 모자람
     await mouseStroke();
     await H.evaluate("document.querySelector('[data-draw-reroll]').click()");
     await sleep(500);
@@ -249,7 +249,7 @@ export async function drawFlow(ctx) {
     const shook = await H.evaluate("document.querySelector('.draw-reroll.shake') !== null");
     if (n === 6) await quickShot('F6-2', { w: 360, h: 640, pc: false, n: 'm360g' });
     extra.push(`- ${n}명 다른 제시어 단추: ${JSON.stringify(st)} · 알림 "${shortNote}" · 흔들림 ${shook}`);
-    record(`★★ R139 2-D F6 포인트 모자람 — 회색(data-short) · 누르면 흔들림 + "포인트 부족" · 단추 폭 그대로(28) ${n}명`, st.short === '1' && /포인트 부족/.test(shortNote) && shook && st.w === 28, JSON.stringify({ st, shortNote, shook }));
+    record(`★★ R139 2-D F6 포인트 모자람 — 회색(data-short) · 누르면 흔들림 + "포인트 부족" (R170 — 횟수 · 값이 단추 안) ${n}명`, st.short === '1' && /포인트 부족/.test(shortNote) && shook, JSON.stringify({ st, shortNote, shook }));
     // 힌트 주기(같은 폭 셋) → 하나 줌
     const hintW = JSON.parse(await H.evaluate("JSON.stringify([...document.querySelectorAll('[data-draw-hint-btn]')].map((b) => Math.round(b.getBoundingClientRect().width)))"));
     record(`★★ R139 2-D F1 힌트 주기 — 같은 폭 단추 셋 ${n}명`, hintW.length === 3 && Math.max(...hintW) - Math.min(...hintW) <= 1, JSON.stringify(hintW));
