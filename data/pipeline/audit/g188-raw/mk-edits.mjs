@@ -1,0 +1,25 @@
+// G188 — plan.mjs + gpt 글(out-A · B · 있으면 fix) + 다른 눈의 값(review.json) + 인정 답 빼기(also.json 두 눈) → edits.json. 걸림은 gate 로 찍는다
+//   node data/pipeline/audit/g188-raw/mk-edits.mjs [--review] : --review 는 눈에게 줄 review-1 · review-2 입력을 만든다
+import fs from 'node:fs'; import { J, ctxOf, check } from './gate.mjs'; import { REST, EDIT, base } from './plan.mjs'; import { norm } from '../recheck/lib.mjs';
+const D = 'data/pipeline/audit/g188-raw/', rd = (f) => (fs.existsSync(D + f) ? J(D + f) : null), all = new Map(J('tmp/g188/all.json').rows.map((r) => [r.id, r])), liveRows = J('tmp/g188/live.json').rows, live = new Set(liveRows.map((r) => r.id));
+const W = new Map(); for (const f of ['gpt/out-A.json', 'gpt/out-B.json', 'gpt/out-fix.json', 'gpt/out-fix2.json']) for (const c of rd(f)?.cards ?? []) W.set(c.id, { ...(W.get(c.id) ?? {}), ...Object.fromEntries(Object.entries(c).filter(([, v]) => v != null)) });
+const RV = new Map((rd('review.json')?.cards ?? []).map((c) => [c.id, c])), OK = rd('okay.json') ?? {};
+const G1 = new Map(J('data/pipeline/audit/g187-also-form.json').cards.map((c) => [c.id + '|' + c.t, c])), A2 = rd('out/also.json')?.cards ?? [];
+export const alsoOut = A2.filter((c) => c.v === 'remove' && c.id !== 9384 && /* 제3 큰어금니와 표준형이 같아 빼도 받아짐 */ G1.has(c.id + '|' + c.look)), alsoKeep = A2.filter((c) => c.v !== 'remove');
+const P = { q: 'question', h: 'hint', e: 'explain' }, was = (r) => ({ q: r.q, h: r.hint, e: r.exp, a: r.a, also: r.also, g: r.grade, act: live.has(r.id), ref: r.src, sid: r.srcId });
+const ctx = ctxOf(liveRows, new Set(Object.keys(REST).map(Number))), cards = [], fresh = [], bad = [], skip = [];
+for (const [i, why] of Object.entries(REST)) cards.push({ id: +i, act: 'rest', was: was(all.get(+i)), why });
+for (const [i, p] of Object.entries(EDIT)) { const r = all.get(+i), b = base(r, p), w = W.get(+i) ?? {}, v = RV.get(+i), S = { ...b }, parts = [];
+  for (const k of p.g ?? []) { const t = w[P[k]]; if (!t || w.need && !t) continue; const d = v?.parts?.[P[k]]?.v; if (RV.size && d === 'keepOriginal') continue; if (t !== b[k]) { S[k] = t; parts.push(k); } }
+  if (v?.grade) S.g = v.grade; const drop = alsoOut.filter((c) => c.id === +i).map((c) => c.look); S.also = S.also.filter((t) => !drop.includes(t));
+  fresh.push({ id: +i, p, b, S, parts, need: w.need, r }); const g = check(r, S, ctx).filter((m) => !(OK[i] ?? []).some((o) => m.includes(o))); if (g.length) bad.push([+i, g]);
+  const x = was(r); if (x.act && S.q === x.q && S.h === x.h && S.e === x.e && S.a === x.a && S.g === x.g && norm(S.also.join()) === norm(x.also.join())) { skip.push(+i); continue; }
+  cards.push({ id: +i, act: p.act ?? 'edit', was: x, set: S, okay: OK[i], why: p.a && p.a !== r.a ? '굳은 이름으로 대표를 바꿈' : '걸린 칸 고침' }); }
+for (const id of new Set(alsoOut.map((c) => c.id))) { if (cards.some((c) => c.id === id)) continue; const r = all.get(id), out = alsoOut.filter((c) => c.id === id).map((c) => c.look), S = { q: r.q, h: r.hint, e: r.exp, a: r.a, also: r.also.filter((t) => !out.includes(t)), g: r.grade }; const g = check(r, S, ctx).filter((m) => !(OK[id] ?? []).some((o) => m.includes(o))); if (g.length) bad.push([id, g]); cards.push({ id, act: 'edit', was: was(r), set: S, okay: OK[id], why: '인정 답에서 문장 · 풀이를 뺌' }); }
+for (const [i, g] of bad) console.log('걸림 #' + i, g.join(' / ')); for (const f of fresh) if (f.need) console.log('need #' + f.id, f.need);
+console.log('장', cards.length, '걸림', bad.length, '바뀐 것 없음', skip.join(' ') || 0, '인정 답 뺄 것', alsoOut.length, '남김', alsoKeep.length);
+if (process.argv.includes('--review')) { const only = process.argv.includes('--fix') ? new Set([...(rd('gpt/out-fix.json')?.cards ?? []), ...(rd('gpt/out-fix2.json')?.cards ?? [])].map((c) => c.id)) : null, T = fresh.filter((f) => f.parts.length && (!only || only.has(f.id))), sfx = only ? '-fix' : '', key = {}, mk = (f) => { const locked = {}; for (const k of ['q', 'h', 'e']) if (!f.parts.includes(k)) locked[P[k]] = f.S[k]; return { id: f.id, answer: f.S.a, locked }; };
+  const inps = new Map(['A', 'B'].flatMap((s) => J(D + `gpt/in-${s}.json`).cards.map((c) => [c.id, c])));
+  fs.writeFileSync(D + `in/review-1${sfx}.json`, JSON.stringify({ cards: T.map((f, n) => ({ ...mk(f), parts: Object.fromEntries(f.parts.map((k, j) => { const flip = (n * 7 + j * 3 + f.id) % 2; key[f.id + k] = flip ? 'X' : 'Y'; return [P[k], flip ? { X: f.S[k], Y: f.b[k] } : { X: f.b[k], Y: f.S[k] }]; })) })) }, null, 1));
+  fs.writeFileSync(D + `in/review-2${sfx}.json`, JSON.stringify({ cards: T.map((f) => ({ ...mk(f), finalAnswers: [f.S.a, ...f.S.also], gradeNow: f.r.grade, mustChange: f.p.s === 'A' || f.p.act === 'on', newIs: Object.fromEntries(f.parts.map((k) => [P[k], key[f.id + k]])), new: Object.fromEntries(f.parts.map((k) => [P[k], f.S[k]])), before: Object.fromEntries(f.parts.map((k) => [P[k], f.b[k]])), issues: inps.get(f.id)?.flaw ?? inps.get(f.id)?.ask, ask: inps.get(f.id)?.ask, handoff: inps.get(f.id)?.facts })) }, null, 1)); console.log('검수 장', T.length); }
+else fs.writeFileSync(D + 'edits.json', JSON.stringify({ done: true, cards }, null, 1));
