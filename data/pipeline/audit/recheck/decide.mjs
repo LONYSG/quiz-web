@@ -34,7 +34,7 @@ export function checkDecision(x, card, P, { kind = 'candidate', clash = clashOf 
   if (x.v === 'remove' && !(s(x.counter, 8) && /^A[1-8]$/.test(x.rule ?? ''))) p.push(`"${x.t}" 빼기인데 규칙 번호 · 반례(counter) 없음`);
   if (x.v !== 'add') return { v: x.v, p };
   if (accepts(x.t, card)) return { v: 'reject', demoted: '게임이 이미 받음', p };
-  const c = clash(x.t, card); if (c.length) return { v: 'reject', demoted: `다른 카드의 답과 부딪침 ${c.slice(0, 4).map((i) => '#' + i).join(' ')}`, p };
+  const c = clash(x.t, card); if (c.length) return { v: 'hold', demoted: `다른 카드의 답과 부딪침(가름이 본다 — 설계 12-23: 거절 대신 보류) ${c.slice(0, 4).map((i) => '#' + i).join(' ')}`, p };
   if (isReading(x, card)) return { v: 'add', p };
   if (!s(x.same, 8)) p.push(`"${x.t}" 같은 대상인 까닭(same) 없음`); if (!s(x.counter, 8)) p.push(`"${x.t}" 반례를 본 결과(counter) 없음`);
   if (BLOG.test(x.url ?? '')) return { v: 'reject', demoted: '개인 블로그뿐', p };
