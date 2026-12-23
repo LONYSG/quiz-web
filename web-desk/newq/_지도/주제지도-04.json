@@ -1,0 +1,3310 @@
+{
+  "done": true,
+  "made": "2026-12-23",
+  "areas": [
+    {
+      "area": "⑫ 스포츠",
+      "subs": [
+        {
+          "sub": "기본 규칙",
+          "scenes": [
+            {
+              "scene": "축구공이 골대 옆으로 나갔을 때",
+              "explain": "마지막에 닿은 팀에 따라 어디서 다시 차는지",
+              "candidates": [
+                {
+                  "answer": "골킥",
+                  "have": "골킥",
+                  "sure": true
+                },
+                {
+                  "answer": "코너킥",
+                  "have": "코너킥",
+                  "sure": true
+                }
+              ],
+              "state": "있음"
+            },
+            {
+              "scene": "축구에서 동료가 발로 내준 공을 골키퍼가 손으로 잡자 골대 앞에 수비벽을 세울 때",
+              "explain": "반칙 뒤 바로 골을 넣을 수 있는 킥과 다른 선수가 건드려야 하는 킥의 차이",
+              "candidates": [
+                {
+                  "answer": "직접 프리킥",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "간접 프리킥",
+                  "have": "간접 프리킥",
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "조기 축구에서 공격수가 수비수보다 앞에 있었는데 깃발이 안 올라갈 때",
+              "explain": "패스가 나간 순간의 위치와 실제 플레이에 관여했는지를 왜 따로 보는지",
+              "candidates": [
+                {
+                  "answer": "오프사이드",
+                  "have": "오프사이드",
+                  "sure": true
+                },
+                {
+                  "answer": "온사이드",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "야구에서 뜬공이 잡힌 뒤 3루 주자가 뛸 때",
+              "explain": "베이스를 다시 밟는 이유와 득점 때의 타격 기록",
+              "candidates": [
+                {
+                  "answer": "태그업",
+                  "have": "태그 업",
+                  "sure": true
+                },
+                {
+                  "answer": "희생플라이",
+                  "have": "희생 플라이",
+                  "sure": true
+                }
+              ],
+              "state": "있음"
+            },
+            {
+              "scene": "포수가 공을 놓치자 삼진을 당한 타자가 뛸 때",
+              "explain": "세 번째 스트라이크 뒤에도 1루에서 겨루는 경우",
+              "candidates": [
+                {
+                  "answer": "삼진",
+                  "have": "삼진",
+                  "sure": true
+                },
+                {
+                  "answer": "낫아웃",
+                  "have": "낫아웃",
+                  "sure": true
+                }
+              ],
+              "state": "있음"
+            },
+            {
+              "scene": "야구에서 수비수가 베이스를 밟고도 주자를 쫓아갈 때",
+              "explain": "베이스만 먼저 밟아도 될 때와 공을 쥔 손이나 글러브로 주자를 찍어야 할 때",
+              "candidates": [
+                {
+                  "answer": "포스아웃",
+                  "have": "포스 아웃",
+                  "sure": true
+                },
+                {
+                  "answer": "태그아웃",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "농구에서 공을 잡은 채 몸을 돌릴 때",
+              "explain": "한 발을 축으로 도는 동작과 걸음 수 반칙의 경계",
+              "candidates": [
+                {
+                  "answer": "피벗",
+                  "have": "피벗",
+                  "sure": true
+                },
+                {
+                  "answer": "트래블링",
+                  "have": "트래블링",
+                  "sure": true
+                }
+              ],
+              "state": "있음"
+            },
+            {
+              "scene": "농구 중계에서 슛을 쏘지 않은 선수에게도 자유투를 줄 때",
+              "explain": "한 선수에게 쌓이는 반칙과 한 팀에 쌓이는 반칙이 각각 언제 영향을 주는지",
+              "candidates": [
+                {
+                  "answer": "개인 파울",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "팀 파울",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "자유투",
+                  "have": "자유투",
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "배구를 보다가 공을 네 번 건드렸는데도 경기가 계속될 때",
+              "explain": "네트 위에서 막은 손에 맞은 공을 팀의 접촉 횟수에 넣는지",
+              "candidates": [
+                {
+                  "answer": "블로킹",
+                  "have": "블로킹",
+                  "sure": true
+                },
+                {
+                  "answer": "포 히트",
+                  "have": null,
+                  "sure": false
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "체육관에서 배드민턴을 치다가 같은 선에 떨어진 공을 두고 판정이 바뀔 때",
+              "explain": "한 명씩 칠 때와 두 명씩 칠 때 옆줄을 어디까지 쓰는지",
+              "candidates": [
+                {
+                  "answer": "단식",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "복식",
+                  "have": "복식",
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "탁구에서 10 대 10이 됐을 때",
+              "explain": "동점 뒤 서브 순서와 이기기 위해 벌려야 하는 점수 차",
+              "candidates": [
+                {
+                  "answer": "듀스",
+                  "have": "듀스",
+                  "sure": true
+                },
+                {
+                  "answer": "서브",
+                  "have": "서브",
+                  "sure": true
+                }
+              ],
+              "state": "있음"
+            },
+            {
+              "scene": "볼링장에서 핀을 다 쓰러뜨렸는데 전광판 점수 칸이 비어 있을 때",
+              "explain": "첫 공에 다 넘겼을 때와 두 번째 공에 마무리했을 때 몇 번의 투구를 더 보는지",
+              "candidates": [
+                {
+                  "answer": "스트라이크",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "스페어",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "스크린 골프에서 똑같이 네 번 쳤는데 한 홀은 잘했고 한 홀은 아쉽다고 할 때",
+              "explain": "홀마다 기준이 되는 타수와 한 타 덜 치거나 더 쳤을 때의 이름",
+              "candidates": [
+                {
+                  "answer": "파",
+                  "have": "파",
+                  "sure": true
+                },
+                {
+                  "answer": "버디",
+                  "have": "버디",
+                  "sure": true
+                },
+                {
+                  "answer": "보기",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "풋살장에서 공이 옆줄 밖으로 나가자 축구처럼 집어 던지려다 제지당할 때",
+              "explain": "공을 발로 차서 들이는 종목과 손으로 던져 넣는 종목의 차이",
+              "candidates": [
+                {
+                  "answer": "킥인",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "풋살",
+                  "have": "풋살",
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "동네 테니스장에서 첫 서브가 네트에 살짝 닿아 넘어갔을 때",
+              "explain": "첫 서브를 다시 넣는 경우와 두 번째 기회로 넘어가는 경우",
+              "candidates": [
+                {
+                  "answer": "렛",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "폴트",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            }
+          ]
+        },
+        {
+          "sub": "경기 용어",
+          "scenes": [
+            {
+              "scene": "야구장에 늦게 도착해 전광판에 B·S·O로 표시된 불빛부터 볼 때",
+              "explain": "타자 한 명의 승부가 끝나면 꺼지는 불과 공수가 바뀔 때까지 남는 불의 차이",
+              "candidates": [
+                {
+                  "answer": "볼",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "스트라이크",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "아웃",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "야구에서 안타를 친 선수가 갑자기 벤치로 들어갈 때",
+              "explain": "대신 뛰러 나온 선수와 다음 타석에 대신 치러 나온 선수의 역할",
+              "candidates": [
+                {
+                  "answer": "대주자",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "대타",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "야구 중계에서 투수가 타자 대신 자꾸 1루로 공을 던질 때",
+              "explain": "주자가 다음 베이스를 노릴 때 투수가 스타트를 늦추려는 이유",
+              "candidates": [
+                {
+                  "answer": "견제구",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "도루",
+                  "have": "도루",
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "축구에서 상대 골문 앞까지 올라갔다 공을 뺏기자 수비가 텅 빌 때",
+              "explain": "상대를 바짝 따라붙어 공을 다루기 어렵게 하는 움직임과 그 틈에 빠르게 치고 나가는 공격",
+              "candidates": [
+                {
+                  "answer": "압박",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "역습",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "축구를 처음 보는 친구가 왜 때로는 공을 손으로 던져 넣느냐고 할 때",
+              "explain": "공이 경기장 옆으로 나간 경우와 골대 옆으로 나간 경우의 재개 방법",
+              "candidates": [
+                {
+                  "answer": "터치라인",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "골라인",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "스로인",
+                  "have": "스로인",
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "농구에서 슛이 빗나갔는데 공격하던 팀이 곧장 다시 슛을 쏠 때",
+              "explain": "튕긴 공을 어느 팀이 잡았는지에 따라 다시 공격할 기회가 어떻게 달라지는지",
+              "candidates": [
+                {
+                  "answer": "공격 리바운드",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "수비 리바운드",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "배구에서 강한 서브를 받아 낸 뒤 다른 선수가 공을 높이 띄울 때",
+              "explain": "첫 공을 살리는 동작과 공격수가 때리기 좋게 올리는 동작의 차이",
+              "candidates": [
+                {
+                  "answer": "리시브",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "토스",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "세터",
+                  "have": "세터",
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "테니스에서 상대 서브 게임을 따내고 환호할 때",
+              "explain": "자기 서브를 지킨 게임과 상대 서브를 따낸 게임",
+              "candidates": [
+                {
+                  "answer": "홀드",
+                  "have": "홀드",
+                  "sure": true
+                },
+                {
+                  "answer": "브레이크",
+                  "have": "브레이크",
+                  "sure": true
+                }
+              ],
+              "state": "있음"
+            },
+            {
+              "scene": "러닝 모임에서 5분대로 뛰자는데 시계에는 시속으로 뜰 때",
+              "explain": "1km를 가는 데 드는 시간과 한 시간에 가는 거리를 구별하는 법",
+              "candidates": [
+                {
+                  "answer": "페이스",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "시속",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "수영 강습에서 자유형을 배울 때",
+              "explain": "종목 이름과 흔히 쓰는 영법의 차이",
+              "candidates": [
+                {
+                  "answer": "자유형",
+                  "have": "자유형",
+                  "sure": true
+                },
+                {
+                  "answer": "크롤",
+                  "have": "크롤",
+                  "sure": true
+                }
+              ],
+              "state": "있음"
+            },
+            {
+              "scene": "쇼트트랙에서 결승선을 먼저 지났는데 순위표에서 이름이 빠질 때",
+              "explain": "추월 과정의 진로 방해로 순위를 잃는 경우와 피해 선수가 다음 경기에 올라가는 경우",
+              "candidates": [
+                {
+                  "answer": "실격",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "어드밴스",
+                  "have": null,
+                  "sure": false
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "양궁 결승에서 연장 한 발까지 둘 다 10점인데 한쪽이 환호할 때",
+              "explain": "동점을 깨려고 한 발씩 더 쏜 뒤 과녁 중심까지의 거리를 재는 이유",
+              "candidates": [
+                {
+                  "answer": "슛오프",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "과녁",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "배드민턴에서 상대가 뒤로 물러설 때",
+              "explain": "세게 내려치는 공과 네트 너머 짧게 떨구는 공",
+              "candidates": [
+                {
+                  "answer": "스매시",
+                  "have": "스매시",
+                  "sure": true
+                },
+                {
+                  "answer": "드롭샷",
+                  "have": "드롭 샷",
+                  "sure": true
+                }
+              ],
+              "state": "있음"
+            }
+          ]
+        },
+        {
+          "sub": "대회",
+          "scenes": [
+            {
+              "scene": "축구 대표팀이 오늘 지면 월드컵에 못 나가는지 친구가 물을 때",
+              "explain": "출전 자격이 걸린 경기와 실력을 점검하는 경기의 차이",
+              "candidates": [
+                {
+                  "answer": "예선",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "평가전",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "월드컵 조별 순위표에서 이긴 횟수가 같은 두 팀의 순위가 다를 때",
+              "explain": "무승부가 순위에 미치는 영향과 넣은 골에서 내준 골을 빼는 이유",
+              "candidates": [
+                {
+                  "answer": "승점",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "골득실",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "축구 결승에서 후반 90분이 지났는데 화면에 또 시간이 뜰 때",
+              "explain": "교체나 부상으로 지체된 시간을 보충하는 경우와 동점이라 승부를 더 가리는 경우",
+              "candidates": [
+                {
+                  "answer": "추가시간",
+                  "have": "추가 시간",
+                  "sure": true
+                },
+                {
+                  "answer": "연장전",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "승부차기",
+                  "have": "승부차기",
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "축구 원정에서 졌는데 두 경기 결과를 합쳐 다음 라운드에 진출할 때",
+              "explain": "두 팀이 서로의 안방에서 한 번씩 치른 결과를 어떻게 따지는지",
+              "candidates": [
+                {
+                  "answer": "홈앤드어웨이",
+                  "have": "홈 앤드 어웨이",
+                  "sure": true
+                },
+                {
+                  "answer": "합산 스코어",
+                  "have": null,
+                  "sure": false
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "동호회 대회에서 한 번 져도 더 뛸 수 있게 대진을 짤 때",
+              "explain": "다른 팀과 한 번씩 만나는 방식과 지면 바로 떨어지는 방식",
+              "candidates": [
+                {
+                  "answer": "리그전",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "토너먼트",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "사내 대회 대진표에서 몇 명만 곧장 8강에 올라가 있을 때",
+              "explain": "강한 선수를 미리 나누어 놓는 것과 상대가 없어 다음 판으로 가는 것의 차이",
+              "candidates": [
+                {
+                  "answer": "시드",
+                  "have": "시드",
+                  "sure": true
+                },
+                {
+                  "answer": "부전승",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "유도에서 한 번 진 선수가 동메달 결정전에 나올 때",
+              "explain": "탈락한 선수에게 다시 기회가 생기는 과정과 마지막으로 메달을 놓고 겨루는 경기",
+              "candidates": [
+                {
+                  "answer": "패자부활전",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "동메달 결정전",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "가을 야구 예매 때 1위 팀 경기가 늦게 잡힐 때",
+              "explain": "정규 시즌 순위에 따른 첫 경기 단계",
+              "candidates": [
+                {
+                  "answer": "포스트시즌",
+                  "have": "가을야구",
+                  "sure": true
+                },
+                {
+                  "answer": "와일드카드",
+                  "have": "와일드카드",
+                  "sure": true
+                },
+                {
+                  "answer": "한국시리즈",
+                  "have": "한국시리즈",
+                  "sure": true
+                }
+              ],
+              "state": "있음"
+            },
+            {
+              "scene": "농구 결승 7차전 표를 샀는데 경기가 열리지 않을 수도 있다고 할 때",
+              "explain": "예정된 최대 경기 수와 우승을 확정하는 데 필요한 승수의 차이",
+              "candidates": [
+                {
+                  "answer": "다전제",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "4선승제",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "프로축구 시즌 마지막 날 우승과 먼 팀의 팬들이 골 하나에 환호할 때",
+              "explain": "다음 시즌에 어느 리그에서 뛰는지가 달라지는 이유",
+              "candidates": [
+                {
+                  "answer": "승격",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "강등",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "승강제",
+                  "have": "승강제",
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "월드컵 대진 추첨에서 예선을 치르지 않은 개최국 이름을 볼 때",
+              "explain": "예선을 거쳐 올라가는 길과 따로 배정된 출전권으로 곧장 가는 길",
+              "candidates": [
+                {
+                  "answer": "본선",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "자동 진출",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "올림픽 펜싱 개인전에서 만난 선수들이 며칠 뒤 같은 편으로 나올 때",
+              "explain": "한 명씩 나서서 겨뤄도 누구에게 승패가 돌아가느냐에 따라 종목이 어떻게 나뉘는지",
+              "candidates": [
+                {
+                  "answer": "개인전",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "단체전",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            }
+          ]
+        },
+        {
+          "sub": "주요 인물 · 기록",
+          "scenes": [
+            {
+              "scene": "마라톤에 같이 나간 친구와 완주 문자에 찍힌 시간이 다를 때",
+              "explain": "출발 신호부터 잰 시간과 내가 출발선을 넘은 뒤부터 잰 시간의 차이",
+              "candidates": [
+                {
+                  "answer": "건타임",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "넷타임",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "육상 중계에서 기록 옆에 PB와 WR이 따로 뜰 때",
+              "explain": "이 선수가 가장 잘한 기록과 지금까지 세계에서 가장 빨랐던 기록의 차이",
+              "candidates": [
+                {
+                  "answer": "개인 최고 기록",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "세계 기록",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "축구 선수가 한 경기에서 세 골을 넣은 날 시즌 합계도 나란히 뜰 때",
+              "explain": "한 경기 득점에 붙는 이름과 시즌 전체에서 골을 가장 많이 넣은 선수가 받는 타이틀",
+              "candidates": [
+                {
+                  "answer": "해트트릭",
+                  "have": "해트트릭",
+                  "sure": true
+                },
+                {
+                  "answer": "득점왕",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "야구 중계에서 타율이 낮은 선수를 왜 1번 타자로 기용했는지 얘기할 때",
+              "explain": "안타 없이 걸어 나간 결과가 어느 기록에 반영되는지",
+              "candidates": [
+                {
+                  "answer": "타율",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "출루율",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "볼넷",
+                  "have": "볼넷",
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "야구에서 투수가 끝까지 던졌는데 한 점을 내줘 아쉽다고 할 때",
+              "explain": "한 사람이 경기를 마친 것과 상대에게 한 점도 주지 않고 이긴 것의 차이",
+              "candidates": [
+                {
+                  "answer": "완투",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "완봉승",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "야구에서 8회와 9회 투수의 기록이 다를 때",
+              "explain": "앞선 채 교체된 투수와 지켜서 끝낸 투수의 기록",
+              "candidates": [
+                {
+                  "answer": "홀드",
+                  "have": "홀드",
+                  "sure": true
+                },
+                {
+                  "answer": "세이브",
+                  "have": "세이브",
+                  "sure": true
+                }
+              ],
+              "state": "있음"
+            },
+            {
+              "scene": "농구 선수가 20점을 넘겼는데 중계진은 도움 한 개를 더 기다릴 때",
+              "explain": "여러 기록에서 두 자릿수를 채운다는 말이 어떤 항목을 몇 개 센다는 뜻인지",
+              "candidates": [
+                {
+                  "answer": "더블더블",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "트리플더블",
+                  "have": "트리플 더블",
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "축구 대표팀 기사가 소속팀 경기 수를 빼고 100경기 출전을 기념할 때",
+              "explain": "국가대표 출전 횟수를 셀 때 어떤 경기를 포함하는지",
+              "candidates": [
+                {
+                  "answer": "A매치",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "센추리 클럽",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "배구 시상식에서 신인이 시즌 최고의 선수로도 거론될 때",
+              "explain": "데뷔 초 선수끼리 겨루는 상과 전체 선수 중 가장 빛난 활약에 주는 상",
+              "candidates": [
+                {
+                  "answer": "신인상",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "MVP",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "은퇴한 선수의 등번호가 경기장에 크게 걸리고 새 선수는 그 번호를 못 달 때",
+              "explain": "선수 생활을 끝낸다는 말과 구단이 그 번호를 더 쓰지 않는다는 말의 차이",
+              "candidates": [
+                {
+                  "answer": "은퇴",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "영구결번",
+                  "have": "영구 결번",
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        {
+          "scene": "월드컵 조별 순위표에서 이긴 횟수가 같은 두 팀의 순위가 다를 때",
+          "why": "월드컵에서 같은 조의 다른 경기 결과에 따라 우리 팀이 올라갈 수 있는지 따질 때 쓰는 승점과 골득실이 모두 없다."
+        },
+        {
+          "scene": "야구장에 늦게 도착해 전광판에 B·S·O로 표시된 불빛부터 볼 때",
+          "why": "삼진과 볼넷은 있어도 관중이 한 타석 내내 지켜보는 볼·스트라이크·아웃은 셋 다 빠져 있다."
+        },
+        {
+          "scene": "볼링장에서 핀을 다 쓰러뜨렸는데 전광판 점수 칸이 비어 있을 때",
+          "why": "직접 볼링을 칠 때 점수가 한 박자 늦게 뜨는 이유를 설명할 두 가지 기본 득점 방식이 모두 없다."
+        },
+        {
+          "scene": "동호회 대회에서 한 번 져도 더 뛸 수 있게 대진을 짤 때",
+          "why": "동호회 경기 수와 탈락 시점을 결정하는 두 방식이 빠져 있어 대진표를 읽는 데 바로 쓸 수 있다."
+        },
+        {
+          "scene": "야구 중계에서 타율이 낮은 선수를 왜 1번 타자로 기용했는지 얘기할 때",
+          "why": "볼넷은 있지만 타율과 출루율은 없다. 안타 수만으로 선발 타순을 설명하기 어려운 이유를 보여 준다."
+        }
+      ]
+    },
+    {
+      "area": "⑬ 대중문화",
+      "subs": [
+        {
+          "sub": "영화 · 드라마",
+          "scenes": [
+            {
+              "scene": "영화가 끝나도 관객들이 자리에 남아 있을 때",
+              "explain": "제작진 명단과 그 전후에 숨긴 짧은 장면",
+              "candidates": [
+                {
+                  "answer": "엔딩 크레딧",
+                  "have": "엔드 크레디트",
+                  "sure": true
+                },
+                {
+                  "answer": "쿠키 영상",
+                  "have": "쿠키 영상",
+                  "sure": true
+                }
+              ],
+              "state": "있음"
+            },
+            {
+              "scene": "영화관 앱에 신작 홍보 영상이 둘일 때",
+              "explain": "호기심을 끄는 짧은 영상과 본격적인 예고",
+              "candidates": [
+                {
+                  "answer": "티저",
+                  "have": "티저 광고",
+                  "sure": true
+                },
+                {
+                  "answer": "예고편",
+                  "have": "예고편",
+                  "sure": true
+                }
+              ],
+              "state": "있음"
+            },
+            {
+              "scene": "같은 영화가 다시 걸렸는데 전에 본 것보다 상영 시간이 길 때",
+              "explain": "극장에 다시 거는 것과 빠졌던 장면을 더해 새로 내는 것의 차이",
+              "candidates": [
+                {
+                  "answer": "재개봉",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "확장판",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "시리즈를 어느 편부터 볼지 고를 때",
+              "explain": "과거 이야기와 조연을 따로 다룬 이야기의 차이",
+              "candidates": [
+                {
+                  "answer": "프리퀄",
+                  "have": "프리퀄",
+                  "sure": true
+                },
+                {
+                  "answer": "스핀오프",
+                  "have": "스핀오프",
+                  "sure": true
+                }
+              ],
+              "state": "있음"
+            },
+            {
+              "scene": "원작 소설을 읽은 친구와 드라마 결말이 왜 바뀌었는지 얘기할 때",
+              "explain": "이야기의 바탕이 된 작품과 그것을 다른 형식에 맞게 고쳐 쓰는 작업",
+              "candidates": [
+                {
+                  "answer": "원작",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "각색",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "드라마에 유명 배우가 한 장면만 나와서 다음 회에도 나오는지 찾아볼 때",
+              "explain": "잠깐 등장해 인상을 남기는 배역과 매회 줄거리를 이끄는 배역",
+              "candidates": [
+                {
+                  "answer": "카메오",
+                  "have": "카메오",
+                  "sure": true
+                },
+                {
+                  "answer": "주연",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "추격 장면 촬영 영상을 보니 주인공과 같은 옷을 입은 사람이 여럿일 때",
+              "explain": "위험한 동작을 대신하는 사람과 액션 장면 전체의 동선을 짜는 사람",
+              "candidates": [
+                {
+                  "answer": "스턴트맨",
+                  "have": "스턴트맨",
+                  "sure": true
+                },
+                {
+                  "answer": "무술감독",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "드라마에서 차 안 풍경이 진짜인지 합성인지 친구와 맞혀 볼 때",
+              "explain": "초록 배경을 다른 화면으로 바꾸는 기법과 컴퓨터로 만든 영상의 차이",
+              "candidates": [
+                {
+                  "answer": "크로마키",
+                  "have": "크로마키",
+                  "sure": true
+                },
+                {
+                  "answer": "CG",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "추리 드라마 첫 회를 다시 보다가 범인의 정체를 암시한 장면을 발견할 때",
+              "explain": "뒤에 벌어질 일을 미리 귀띔하는 장치와 예상한 전개를 뒤집는 장치",
+              "candidates": [
+                {
+                  "answer": "복선",
+                  "have": "복선",
+                  "sure": true
+                },
+                {
+                  "answer": "반전",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "결말을 모르는 친구와 영화 후기를 공유할 때",
+              "explain": "중요한 내용을 먼저 알려 주는 것과 다 보고도 해석이 갈리도록 끝내는 방식",
+              "candidates": [
+                {
+                  "answer": "스포일러",
+                  "have": "스포일러",
+                  "sure": true
+                },
+                {
+                  "answer": "열린 결말",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "영화 관객 수가 백만을 넘겼는데도 흥행에 실패했다는 기사를 볼 때",
+              "explain": "관객 수 순위와 제작·홍보 등에 들어간 돈을 회수하는 기준이 다른 이유",
+              "candidates": [
+                {
+                  "answer": "박스오피스",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "손익분기점",
+                  "have": "손익분기점",
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "가족과 영화를 보려고 재생 메뉴에서 듣기와 읽기 옵션을 고를 때",
+              "explain": "대사와 효과음을 글로 알려 주는 기능과 화면 속 행동을 말로 들려주는 기능",
+              "candidates": [
+                {
+                  "answer": "자막",
+                  "have": "자막",
+                  "sure": true
+                },
+                {
+                  "answer": "화면해설",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            }
+          ]
+        },
+        {
+          "sub": "음악",
+          "scenes": [
+            {
+              "scene": "음악 앱에서 좋아하던 노래를 찾았는데 다른 가수 목소리로 뜰 때",
+              "explain": "남의 노래를 불러 올린 영상과 기존 곡을 새로 만들어 발매한 음반을 부르는 말",
+              "candidates": [
+                {
+                  "answer": "커버",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "리메이크",
+                  "have": "리메이크",
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "신곡 도입부에서 부모님이 아는 옛 노래 소리가 들릴 때",
+              "explain": "예전 녹음의 일부를 가져다 쓰는 것과 두 곡 이상을 엮어 한 곡처럼 만드는 것",
+              "candidates": [
+                {
+                  "answer": "샘플링",
+                  "have": "샘플링",
+                  "sure": true
+                },
+                {
+                  "answer": "매시업",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "노래방에서 친구가 랩 부분만 유독 잘해서 원래 누구 파트인지 찾아볼 때",
+              "explain": "다른 가수의 곡에 참여한 가수와 둘이 함께 부르는 형식을 구별하는 법",
+              "candidates": [
+                {
+                  "answer": "피처링",
+                  "have": "피처링",
+                  "sure": true
+                },
+                {
+                  "answer": "듀엣",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "신곡 소개에서 노랫말을 쓴 사람과 반주를 만든 사람을 따로 볼 때",
+              "explain": "가사와 멜로디를 만들고 악기 구성을 다듬는 일을 어떻게 나누는지",
+              "candidates": [
+                {
+                  "answer": "작사",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "작곡",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "편곡",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "노래방에서 원곡은 너무 높아 반주기 리모컨을 건네받을 때",
+              "explain": "노래 전체를 낮추는 버튼과 반주를 더 느리게 만드는 버튼의 차이",
+              "candidates": [
+                {
+                  "answer": "키",
+                  "have": "키",
+                  "sure": true
+                },
+                {
+                  "answer": "템포",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "한 번 들은 광고 음악의 짧은 한마디가 하루 종일 맴돌 때",
+              "explain": "특히 귀에 꽂히는 짧은 구절과 노래에서 반복되는 대목의 관계",
+              "candidates": [
+                {
+                  "answer": "훅",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "후렴구",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "음악 방송 무대에서 여러 목소리가 겹쳐 들릴 때",
+              "explain": "받쳐 주는 노래와 녹음에 입을 맞추는 방식의 차이",
+              "candidates": [
+                {
+                  "answer": "코러스",
+                  "have": "코러스",
+                  "sure": true
+                },
+                {
+                  "answer": "립싱크",
+                  "have": "립싱크",
+                  "sure": true
+                }
+              ],
+              "state": "있음"
+            },
+            {
+              "scene": "공연장에 들어가기 전 단톡방에서 오늘 부를 곡을 미리 볼지 투표할 때",
+              "explain": "곡의 순서를 정리한 목록과 관객의 호응에 답해 끝에 더 하는 공연",
+              "candidates": [
+                {
+                  "answer": "세트리스트",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "앙코르",
+                  "have": "앙코르",
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "야외 음악 축제 시간표에서 두 무대의 공연 시간이 겹칠 때",
+              "explain": "무대에 설 전체 출연진과 그중 간판으로 내세운 출연자를 가리키는 말",
+              "candidates": [
+                {
+                  "answer": "라인업",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "헤드라이너",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "좋아하는 그룹이 새 음반을 냈는데 방송에서는 한 곡만 계속 부를 때",
+              "explain": "음반을 대표해 홍보하는 곡과 그 밖에 함께 실린 곡을 팬들이 구분하는 말",
+              "candidates": [
+                {
+                  "answer": "타이틀곡",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "수록곡",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "짧은 영상 때문에 옛 노래 순위가 오를 때",
+              "explain": "수시로 갱신되는 순위표와 뒤늦은 인기 상승",
+              "candidates": [
+                {
+                  "answer": "실시간 차트",
+                  "have": "실시간 차트",
+                  "sure": true
+                },
+                {
+                  "answer": "역주행",
+                  "have": "역주행",
+                  "sure": true
+                }
+              ],
+              "state": "있음"
+            },
+            {
+              "scene": "콘서트에서 노래 사이 빈 박자마다 객석에서 같은 이름을 외칠 때",
+              "explain": "팬들이 미리 정해 함께 외치는 구호와 관객이 노래를 함께 부르는 것의 차이",
+              "candidates": [
+                {
+                  "answer": "응원법",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "떼창",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "노래방 신곡 목록에서 드라마 제목으로 노래를 찾을 때",
+              "explain": "드라마 전체에 쓰인 음악을 모은 음반과 작품을 대표하는 노래 한 곡의 차이",
+              "candidates": [
+                {
+                  "answer": "OST",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "주제가",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            }
+          ]
+        },
+        {
+          "sub": "예능",
+          "scenes": [
+            {
+              "scene": "연휴에 한 번 본 예능이 다음 주 편성표에 없어 폐지됐나 싶을 때",
+              "explain": "반응을 보려고 먼저 내보낸 방송과 계속 방영하기로 한 프로그램의 차이",
+              "candidates": [
+                {
+                  "answer": "파일럿",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "정규 편성",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "예능에 지금 문자로 사연을 보내면 오늘 읽어 줄지 얘기할 때",
+              "explain": "촬영과 송출이 동시에 이뤄지는지, 미리 찍어 뒀다 내보내는지",
+              "candidates": [
+                {
+                  "answer": "생방송",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "녹화방송",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "연애 예능에서 두 사람이 눈을 마주치자 스튜디오 화면으로 넘어갈 때",
+              "explain": "영상을 보며 의견을 나누는 출연자와 그들의 표정이나 반응을 따로 보여 주는 이유",
+              "candidates": [
+                {
+                  "answer": "패널",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "리액션",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "여행 예능에서 지난주에 온 배우가 이번 주에도 나와 합류한 건지 얘기할 때",
+              "explain": "매회 함께하는 사람과 특정 회차에 초대받은 사람을 부르는 말",
+              "candidates": [
+                {
+                  "answer": "고정 출연자",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "게스트",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "요리 예능에서 출연자가 음료 라벨을 카메라 쪽으로 돌려 놓을 때",
+              "explain": "방송에 제품을 노출하는 광고와 제작에 물품이나 비용을 지원하는 일의 차이",
+              "candidates": [
+                {
+                  "answer": "간접광고",
+                  "have": "PPL",
+                  "sure": true
+                },
+                {
+                  "answer": "협찬",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "오디션에서 심사위원 점수가 가장 높은 참가자가 시청자 투표 뒤에 밀려날 때",
+              "explain": "방송 전에 모은 표와 본방송 도중 받은 표가 언제 반영되는지",
+              "candidates": [
+                {
+                  "answer": "사전투표",
+                  "have": "사전투표",
+                  "sure": true
+                },
+                {
+                  "answer": "실시간 투표",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "서바이벌 예능에서 1등을 한 팀이 다음 대결 상대를 직접 고를 때",
+              "explain": "승리하면 얻는 유리한 조건과 탈락 대상에서 빠지는 권리의 차이",
+              "candidates": [
+                {
+                  "answer": "베네핏",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "면제권",
+                  "have": null,
+                  "sure": false
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "예능 출연자가 방송 뒤에 자기 말이 다르게 나왔다고 해명할 때",
+              "explain": "말 앞뒤를 잘라 뜻을 다르게 보이게 하는 편집과 나오기로 한 분량이 전부 잘리는 경우",
+              "candidates": [
+                {
+                  "answer": "악마의 편집",
+                  "have": "악마의 편집",
+                  "sure": true
+                },
+                {
+                  "answer": "통편집",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "코미디 예능에서 본 장면이 온라인에서 다른 상황에 쓰일 때",
+              "explain": "반복해 따라 하는 대사와 사진이나 영상까지 바꿔 가며 퍼지는 유행의 차이",
+              "candidates": [
+                {
+                  "answer": "유행어",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "밈",
+                  "have": "밈",
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "해외에서 한국 예능과 똑같은 규칙으로 현지 연예인들이 게임하는 걸 볼 때",
+              "explain": "완성된 방송을 내보내는 경우와 진행 방식을 사서 현지에서 다시 만드는 경우",
+              "candidates": [
+                {
+                  "answer": "포맷",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "판권",
+                  "have": null,
+                  "sure": false
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "예능 시청률은 낮은데 짧게 잘라 올린 영상은 인기 순위에 들 때",
+              "explain": "TV에서 본 비율과 온라인에서 영상이 재생된 횟수의 차이",
+              "candidates": [
+                {
+                  "answer": "시청률",
+                  "have": "시청률",
+                  "sure": true
+                },
+                {
+                  "answer": "조회수",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "본방송을 놓쳐 다음 주 편성표와 방송사 앱을 번갈아 볼 때",
+              "explain": "정해진 시간에 다시 틀어 주는 방송과 원하는 때 골라 재생하는 서비스",
+              "candidates": [
+                {
+                  "answer": "재방송",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "VOD",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            }
+          ]
+        },
+        {
+          "sub": "만화 · 애니메이션",
+          "scenes": [
+            {
+              "scene": "웹툰 마지막 회 뒤에 두 편이 더 올라온 걸 볼 때",
+              "explain": "본 이야기가 끝난 뒤 다른 인물의 사연을 더 그린 편과 작가가 독자에게 남긴 글",
+              "candidates": [
+                {
+                  "answer": "외전",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "후기",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "매주 보던 웹툰이 한 달째 안 올라와 공지를 열어 볼 때",
+              "explain": "잠시 쉬는 경우와 이야기가 모두 끝난 경우를 구분하는 표시",
+              "candidates": [
+                {
+                  "answer": "휴재",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "완결",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "친구가 웹툰 결말을 벌써 안다길래 같은 앱을 열어 볼 때",
+              "explain": "다음 회를 돈 내고 먼저 보는 방식과 시간이 지나면 무료로 열리는 방식",
+              "candidates": [
+                {
+                  "answer": "미리보기",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "기다리면 무료",
+                  "have": "기다리면 무료",
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "웹툰을 종이책으로 사려는데 한 권에 여러 회가 실려 있을 때",
+              "explain": "매주 한 편씩 공개하는 방식과 여러 편을 묶어 책으로 내는 방식",
+              "candidates": [
+                {
+                  "answer": "연재",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "단행본",
+                  "have": "단행본",
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "만화에서 인물의 말 옆에 ‘쾅’과 ‘후들후들’이 크게 적혀 있을 때",
+              "explain": "소리를 흉내 낸 글자와 동작을 흉내 낸 글자를 그림에 넣는 이유",
+              "candidates": [
+                {
+                  "answer": "의성어",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "의태어",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "애니메이션 한국어판 목소리가 익숙할 때",
+              "explain": "목소리를 연기하는 사람과 대사를 새로 입히는 작업",
+              "candidates": [
+                {
+                  "answer": "성우",
+                  "have": "성우",
+                  "sure": true
+                },
+                {
+                  "answer": "더빙",
+                  "have": "더빙",
+                  "sure": true
+                }
+              ],
+              "state": "있음"
+            },
+            {
+              "scene": "애니메이션 영화 제작 영상에서 인형을 아주 조금씩 움직이고 사진을 찍을 때",
+              "explain": "실물을 한 장씩 찍어서 움직이게 하는 기법과 그 영상의 한 장을 세는 단위",
+              "candidates": [
+                {
+                  "answer": "스톱모션",
+                  "have": "스톱모션",
+                  "sure": true
+                },
+                {
+                  "answer": "프레임",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "영화로 나온 만화를 보러 가며 배우가 출연하는 버전인지 확인할 때",
+              "explain": "배우가 직접 연기한 작품과 영화관 상영용으로 만든 작품을 부르는 말이 왜 겹칠 수 있는지",
+              "candidates": [
+                {
+                  "answer": "실사화",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "극장판",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "웹툰 소개에서 주인공이 죽고 다시 눈을 떴다는 대목을 볼 때",
+              "explain": "자기 과거로 돌아가는 설정과 새로운 생을 시작하거나 남의 몸에 들어가는 설정",
+              "candidates": [
+                {
+                  "answer": "회귀",
+                  "have": "회귀",
+                  "sure": true
+                },
+                {
+                  "answer": "환생",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "빙의",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "애니메이션을 몰아보다가 매회 앞뒤 노래 중 어느 쪽을 건너뛸지 얘기할 때",
+              "explain": "시작할 때 나오는 주제가와 끝날 때 흐르는 노래를 구별하는 말",
+              "candidates": [
+                {
+                  "answer": "오프닝",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "엔딩",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "만화 행사에 갔더니 관람객들이 직접 만든 의상과 그림을 보여 줄 때",
+              "explain": "좋아하는 인물처럼 꾸미는 활동과 팬이 직접 그린 그림",
+              "candidates": [
+                {
+                  "answer": "코스프레",
+                  "have": "코스프레",
+                  "sure": true
+                },
+                {
+                  "answer": "팬아트",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "애니메이션 제작 영상을 보니 배우가 온몸에 점을 붙인 채 뛰어다닐 때",
+              "explain": "몸의 움직임을 기록하는 작업과 목소리를 녹음하는 작업의 차이",
+              "candidates": [
+                {
+                  "answer": "모션 캡처",
+                  "have": "모션 캡처",
+                  "sure": true
+                },
+                {
+                  "answer": "녹음",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            }
+          ]
+        },
+        {
+          "sub": "게임",
+          "scenes": [
+            {
+              "scene": "친구와 게임을 사기 전에 같은 편으로 할 수 있는지부터 확인할 때",
+              "explain": "함께 목표를 달성하는 방식과 서로 승부를 겨루는 방식",
+              "candidates": [
+                {
+                  "answer": "협동 플레이",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "대전 모드",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "PC로 하는 나와 콘솔로 하는 친구가 같은 방에 들어가려 할 때",
+              "explain": "다른 기기끼리 만나는 기능과 기기를 바꿔도 내 기록이 이어지는 기능",
+              "candidates": [
+                {
+                  "answer": "크로스플레이",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "크로스 세이브",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "온라인 게임을 시작하자 실력 차이 때문에 친구와 한 팀으로 참가할 수 없을 때",
+              "explain": "실력 등급이 걸린 경기와 비슷한 상대를 찾아 주는 과정",
+              "candidates": [
+                {
+                  "answer": "랭크전",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "매칭",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "다섯 명이 모였는데 모두 공격만 하겠다고 해서 역할을 나눌 때",
+              "explain": "앞에서 공격을 받아 내는 사람과 피해를 주거나 아군을 회복시키는 사람의 역할",
+              "candidates": [
+                {
+                  "answer": "탱커",
+                  "have": "탱커",
+                  "sure": true
+                },
+                {
+                  "answer": "딜러",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "힐러",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "게임에서 보스에게 큰 기술을 썼는데 아이콘이 한동안 회색일 때",
+              "explain": "다시 쓰려면 시간을 기다려야 하는 경우와 소모한 자원을 채워야 하는 경우",
+              "candidates": [
+                {
+                  "answer": "쿨타임",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "마나",
+                  "have": "마나",
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "게임 화면이 자꾸 끊겨 성능 표시를 켤 때",
+              "explain": "신호 왕복 시간과 초당 화면 수의 차이",
+              "candidates": [
+                {
+                  "answer": "핑",
+                  "have": "핑",
+                  "sure": true
+                },
+                {
+                  "answer": "프레임 레이트",
+                  "have": "프레임 레이트",
+                  "sure": true
+                }
+              ],
+              "state": "있음"
+            },
+            {
+              "scene": "업데이트 뒤에 늘 쓰던 캐릭터가 약해져 공지를 읽을 때",
+              "explain": "성능을 높이는 조정과 낮추는 조정을 부르는 말",
+              "candidates": [
+                {
+                  "answer": "버프",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "너프",
+                  "have": "너프",
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "무료 게임에서 캐릭터의 새 옷을 사려다 뽑기 화면이 뜰 때",
+              "explain": "외형을 바꾸는 상품과 무엇을 얻을지 확률로 정하는 판매 방식의 차이",
+              "candidates": [
+                {
+                  "answer": "스킨",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "확률형 아이템",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "오랜만에 게임에 접속했더니 친구가 오늘 안에 보상을 받으라고 할 때",
+              "explain": "하루마다 다시 할 수 있는 과제와 한 시즌 동안 단계를 올리며 보상을 받는 방식",
+              "candidates": [
+                {
+                  "answer": "일일 퀘스트",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "시즌 패스",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "혼자 하던 게임에서 보스에게 지고 어디부터 다시 해야 할지 볼 때",
+              "explain": "자동으로 진행 내용을 저장하는 기능과 실패하면 다시 시작하는 지점",
+              "candidates": [
+                {
+                  "answer": "자동저장",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "체크포인트",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "게임에서 쓰러진 친구가 다시 살아나려면 내 도움이 필요하다고 할 때",
+              "explain": "동료가 일으켜 주는 것과 일정 시간이 지나 다시 나타나는 것의 차이",
+              "candidates": [
+                {
+                  "answer": "소생",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "리스폰",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "e스포츠 중계를 켰는데 경기 시작 전에 캐릭터 얼굴이 하나씩 지워질 때",
+              "explain": "양 팀이 쓰지 못하게 막는 절차와 우리 팀이 쓸 캐릭터를 고르는 절차",
+              "candidates": [
+                {
+                  "answer": "밴",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "픽",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        {
+          "scene": "연휴에 한 번 본 예능이 다음 주 편성표에 없어 폐지됐나 싶을 때",
+          "why": "명절 특집으로 처음 본 예능이 매주 방송될지 알려 주는 파일럿과 정규 편성이 둘 다 없다."
+        },
+        {
+          "scene": "신곡 소개에서 노랫말을 쓴 사람과 반주를 만든 사람을 따로 볼 때",
+          "why": "같은 곡에 여러 이름이 붙는 이유를 설명해 주는 작사·작곡·편곡이 나란히 빠져 있다."
+        },
+        {
+          "scene": "매주 보던 웹툰이 한 달째 안 올라와 공지를 열어 볼 때",
+          "why": "다음 회를 기다려야 할지 알려 주는 웹툰 공지의 두 기본 표현이 모두 없다."
+        },
+        {
+          "scene": "혼자 하던 게임에서 보스에게 지고 어디부터 다시 해야 할지 볼 때",
+          "why": "게임을 꺼도 될지, 실패하면 어디로 돌아갈지 판단하는 데 쓰는 두 말이 모두 없다."
+        },
+        {
+          "scene": "원작 소설을 읽은 친구와 드라마 결말이 왜 바뀌었는지 얘기할 때",
+          "why": "원작과 각색이 둘 다 빠져 있다. 웹툰이나 소설을 영상으로 옮기며 달라진 장면을 이야기할 때도 쓸 수 있다."
+        }
+      ]
+    },
+    {
+      "area": "⑪ 예술 · 고전",
+      "subs": [
+        {
+          "sub": "문학",
+          "scenes": [
+            {
+              "scene": "독서 모임에서 소설 속 ‘나’가 작가의 실제 경험을 쓴 거냐고 할 때",
+              "explain": "이야기를 지어 쓴 사람과 작품 안에서 사건을 들려주는 목소리를 구별하는 법",
+              "candidates": [
+                {
+                  "answer": "작가",
+                  "have": "작가",
+                  "sure": true
+                },
+                {
+                  "answer": "서술자",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "추리 소설을 읽는데 주인공은 모르는 범인의 속마음을 독자만 알 때",
+              "explain": "주인공이 자기 이야기를 직접 들려주는 방식과 여러 인물의 내면을 오가는 방식",
+              "candidates": [
+                {
+                  "answer": "1인칭 주인공 시점",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "전지적 작가 시점",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "같은 시를 낭독하는데 친구가 멈춰 읽는 곳이 나와 다를 때",
+              "explain": "한 줄이 끝난 곳과 여러 줄을 한 덩어리로 묶어 띄운 곳의 차이",
+              "candidates": [
+                {
+                  "answer": "행",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "연",
+                  "have": "연",
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "축사에 넣을 시구를 고르다 ‘꽃처럼’과 ‘너는 꽃’ 중 어느 쪽이 좋은지 얘기할 때",
+              "explain": "닮았다고 드러내는 표현과 두 대상을 하나처럼 쓰는 표현의 차이",
+              "candidates": [
+                {
+                  "answer": "직유법",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "은유법",
+                  "have": "은유",
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "동화에서 여우와 까마귀가 사람처럼 흥정하는 장면을 읽어 줄 때",
+              "explain": "사람처럼 말하게 하는 표현과 동물 이야기로 사람 사는 이치를 전하는 갈래",
+              "candidates": [
+                {
+                  "answer": "의인법",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "우화",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "소설을 원작으로 한 연극의 대본집을 펼쳤더니 괄호가 많을 때",
+              "explain": "배우가 입 밖에 내는 말과 표정이나 동작을 일러 주는 글의 차이",
+              "candidates": [
+                {
+                  "answer": "대사",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "지문",
+                  "have": "지문",
+                  "sure": true
+                },
+                {
+                  "answer": "희곡",
+                  "have": "희곡",
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "독서 모임에서 주인공이 잘못했는데 작가는 왜 자꾸 칭찬하느냐고 할 때",
+              "explain": "속뜻과 반대로 말하는 방식과 웃음을 빌려 세태를 꼬집는 방식",
+              "candidates": [
+                {
+                  "answer": "반어법",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "풍자",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "서점에서 짧은 소설 여러 편을 읽고 같은 인물이 계속 나오는 걸 발견할 때",
+              "explain": "따로 읽어도 되지만 서로 이어지는 작품을 부르는 말과 짧은 소설을 모은 책을 부르는 말",
+              "candidates": [
+                {
+                  "answer": "연작소설",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "단편집",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "해외 고전 두 판본을 비교하는데 한쪽은 두께가 절반밖에 안 될 때",
+              "explain": "원문을 빠짐없이 옮긴 책과 내용을 줄여 옮긴 책을 구별하는 표시",
+              "candidates": [
+                {
+                  "answer": "완역본",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "축약본",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "소설의 앞뒤에 붙은 짧은 글도 독서 모임 전에 읽어야 할지 정할 때",
+              "explain": "글쓴이가 책을 펴낸 사정을 적는 글과 이야기 뒤의 일을 덧붙인 부분의 차이",
+              "candidates": [
+                {
+                  "answer": "머리말",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "에필로그",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "책 추천을 부탁했는데 이번 주 판매 1위와 십 년째 꾸준히 팔리는 책을 각각 권할 때",
+              "explain": "일정 기간 판매량이 많은 책과 오랫동안 꾸준히 팔리는 책에 붙는 말",
+              "candidates": [
+                {
+                  "answer": "베스트셀러",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "스테디셀러",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            }
+          ]
+        },
+        {
+          "sub": "미술 · 건축",
+          "scenes": [
+            {
+              "scene": "미술관 홈페이지에서 같은 날에 볼 수 있는 전시를 고를 때",
+              "explain": "소장품을 평소에 보여 주는 전시와 주제와 기간을 따로 정해 여는 전시의 차이",
+              "candidates": [
+                {
+                  "answer": "상설전",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "기획전",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "전시장 입구의 해설 시간을 보고 작품을 고른 사람도 직접 만날 수 있는지 물을 때",
+              "explain": "관람객에게 작품을 설명하는 일과 전시 전체를 기획하는 일",
+              "candidates": [
+                {
+                  "answer": "도슨트",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "큐레이터",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "미술 장터에서 그림 아래 3/50을 볼 때",
+              "explain": "판으로 찍은 작품에 붙은 번호의 뜻",
+              "candidates": [
+                {
+                  "answer": "판화",
+                  "have": "판화",
+                  "sure": true
+                },
+                {
+                  "answer": "에디션",
+                  "have": "에디션",
+                  "sure": true
+                }
+              ],
+              "state": "있음"
+            },
+            {
+              "scene": "여행지 골목을 그렸는데 길이 멀리 뻗는 느낌이 나지 않을 때",
+              "explain": "멀수록 좁아 보이게 그리는 방법과 선을 연장하면 만나는 점",
+              "candidates": [
+                {
+                  "answer": "선원근법",
+                  "have": "선원근법",
+                  "sure": true
+                },
+                {
+                  "answer": "소실점",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "그림 수업에서 같은 사과를 그렸는데 친구 그림만 둥글게 튀어나와 보일 때",
+              "explain": "밝고 어두운 차이로 납작한 종이에 부피가 느껴지게 하는 법",
+              "candidates": [
+                {
+                  "answer": "명암",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "입체감",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "원데이 클래스에서 물감이 빨리 마르는 쪽을 골라 당일에 작품을 가져가려 할 때",
+              "explain": "기름에 개는 물감과 물에 희석해 쓰다가 마르면 물에 잘 안 풀리는 물감의 차이",
+              "candidates": [
+                {
+                  "answer": "유화",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "아크릴화",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "포스터를 만들다가 글자와 배경이 너무 비슷해서 잘 안 읽힐 때",
+              "explain": "색의 밝고 어두운 정도와 선명하고 탁한 정도를 구분하는 법",
+              "candidates": [
+                {
+                  "answer": "명도",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "채도",
+                  "have": "채도",
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "인물 그림의 모델이 화가 본인일 때",
+              "explain": "자신을 그린 그림을 따로 부르는 말",
+              "candidates": [
+                {
+                  "answer": "초상화",
+                  "have": "초상화",
+                  "sure": true
+                },
+                {
+                  "answer": "자화상",
+                  "have": "자화상",
+                  "sure": true
+                }
+              ],
+              "state": "있음"
+            },
+            {
+              "scene": "조각 전시에서 어떤 인물상은 뒤쪽까지 볼 수 있고 어떤 것은 벽에 붙어 있을 때",
+              "explain": "평평한 바탕 위로 도드라지게 새기는 방식과 사방에서 보도록 깎는 방식",
+              "candidates": [
+                {
+                  "answer": "부조",
+                  "have": "부조",
+                  "sure": true
+                },
+                {
+                  "answer": "환조",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "친구가 그린 이사 갈 집 그림에 창문 높이가 안 나와 다른 도면을 찾을 때",
+              "explain": "위에서 내려다본 방 배치와 건물을 수직으로 잘라 본 층별 높이는 어느 그림에 나오는지",
+              "candidates": [
+                {
+                  "answer": "평면도",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "단면도",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "비 오는 날 한옥 카페 마루에 앉을 때",
+              "explain": "비를 가리는 지붕 끝과 방 사이 넓은 마루의 이름",
+              "candidates": [
+                {
+                  "answer": "처마",
+                  "have": "처마",
+                  "sure": true
+                },
+                {
+                  "answer": "대청마루",
+                  "have": "대청",
+                  "sure": true
+                }
+              ],
+              "state": "있음"
+            },
+            {
+              "scene": "성당의 유리창과 돌벽에서 그림을 볼 때",
+              "explain": "색유리로 빛을 들이는 기법과 조각을 붙이는 기법",
+              "candidates": [
+                {
+                  "answer": "스테인드글라스",
+                  "have": "스테인드글라스",
+                  "sure": true
+                },
+                {
+                  "answer": "모자이크",
+                  "have": "모자이크",
+                  "sure": true
+                }
+              ],
+              "state": "있음"
+            }
+          ]
+        },
+        {
+          "sub": "음악",
+          "scenes": [
+            {
+              "scene": "교향악단 공연에서 지휘자가 나오기도 전에 연주자들이 한꺼번에 소리를 낼 때",
+              "explain": "여러 악기의 음높이를 맞추는 과정과 그때 기준음을 들려주는 악기",
+              "candidates": [
+                {
+                  "answer": "조율",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "오보에",
+                  "have": "오보에",
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "클래식 공연장에서 한 곡이 끝난 것 같아 박수치려는데 모두 조용할 때",
+              "explain": "곡 안의 큰 단락 사이에 쉬는 것과 공연 중간에 객석을 나가도 되는 휴식의 차이",
+              "candidates": [
+                {
+                  "answer": "악장",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "인터미션",
+                  "have": "인터미션",
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "공연 순서표에서 독주자 이름을 볼 때",
+              "explain": "독주자와 관현악단이 주고받는 곡과 관현악단 중심의 곡",
+              "candidates": [
+                {
+                  "answer": "협주곡",
+                  "have": "협주곡",
+                  "sure": true
+                },
+                {
+                  "answer": "교향곡",
+                  "have": "교향곡",
+                  "sure": true
+                }
+              ],
+              "state": "있음"
+            },
+            {
+              "scene": "결혼식 현악 4중주에서 바이올린 두 대를 볼 때",
+              "explain": "네 자리를 세 종류의 악기가 나누는 법",
+              "candidates": [
+                {
+                  "answer": "바이올린",
+                  "have": "바이올린",
+                  "sure": true
+                },
+                {
+                  "answer": "비올라",
+                  "have": "비올라",
+                  "sure": true
+                },
+                {
+                  "answer": "첼로",
+                  "have": "첼로",
+                  "sure": true
+                }
+              ],
+              "state": "있음"
+            },
+            {
+              "scene": "합창 동호회 첫날 높은 음은 잘 안 올라간다고 파트 배정을 상담할 때",
+              "explain": "합창에서 높은 목소리와 낮은 목소리를 남녀 각 두 파트로 나누는 이름",
+              "candidates": [
+                {
+                  "answer": "소프라노",
+                  "have": "소프라노",
+                  "sure": true
+                },
+                {
+                  "answer": "알토",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "테너",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "베이스",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "친구와 축가를 연습하는데 똑같은 음을 부르니 생각한 화음이 안 날 때",
+              "explain": "같은 가락을 함께 부르는 것과 높이가 다른 음이 동시에 어울리는 것의 차이",
+              "candidates": [
+                {
+                  "answer": "제창",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "화음",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "피아노 악보에서 음표 옆 기호를 볼 때",
+              "explain": "음을 반음 올리거나 내리거나 원래대로 되돌리는 표시",
+              "candidates": [
+                {
+                  "answer": "샤프",
+                  "have": "샤프",
+                  "sure": true
+                },
+                {
+                  "answer": "플랫",
+                  "have": "내림표",
+                  "sure": true
+                },
+                {
+                  "answer": "제자리표",
+                  "have": "제자리표",
+                  "sure": true
+                }
+              ],
+              "state": "있음"
+            },
+            {
+              "scene": "악보에 반복 표시가 나올 때",
+              "explain": "구간 반복과 맨 처음으로 돌아가는 지시",
+              "candidates": [
+                {
+                  "answer": "도돌이표",
+                  "have": "도돌이표",
+                  "sure": true
+                },
+                {
+                  "answer": "다카포",
+                  "have": "다 카포",
+                  "sure": true
+                }
+              ],
+              "state": "있음"
+            },
+            {
+              "scene": "합주 연습 때 악보에 길게 벌어졌다 좁아지는 표시가 나올 때",
+              "explain": "음량을 서서히 키우는 지시와 줄이는 지시를 악보에서 읽는 법",
+              "candidates": [
+                {
+                  "answer": "크레셴도",
+                  "have": "크레셴도",
+                  "sure": true
+                },
+                {
+                  "answer": "데크레셴도",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "연습실에서 휴대폰 앱으로 똑딱 소리를 틀고 기타 줄을 하나씩 튕길 때",
+              "explain": "일정한 박자를 들려주는 도구와 음높이가 맞는지 알려 주는 도구",
+              "candidates": [
+                {
+                  "answer": "메트로놈",
+                  "have": "메트로놈",
+                  "sure": true
+                },
+                {
+                  "answer": "튜너",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "오페라에서 대화가 독창으로 바뀔 때",
+              "explain": "대사처럼 부르는 부분과 감정을 노래하는 부분",
+              "candidates": [
+                {
+                  "answer": "레치타티보",
+                  "have": "레치타티보",
+                  "sure": true
+                },
+                {
+                  "answer": "아리아",
+                  "have": "아리아",
+                  "sure": true
+                }
+              ],
+              "state": "있음"
+            },
+            {
+              "scene": "밝은 동요를 피아노로 조금 바꿔 쳤더니 갑자기 슬프게 들릴 때",
+              "explain": "같은 가락이라도 음 사이의 간격을 바꿔 분위기를 달리할 수 있는 까닭",
+              "candidates": [
+                {
+                  "answer": "장조",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "단조",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "친구에게 박자를 놓쳤다고 했더니 음을 틀린 줄 알 때",
+              "explain": "소리가 높은지 낮은지와 강약이 일정하게 되풀이되는 흐름을 구별하는 법",
+              "candidates": [
+                {
+                  "answer": "음높이",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "박자",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            }
+          ]
+        },
+        {
+          "sub": "철학 · 종교",
+          "scenes": [
+            {
+              "scene": "독서 모임에서 ‘행복하려고 돈을 버는지 돈을 벌려고 사는지’로 얘기가 번질 때",
+              "explain": "끝내 얻고 싶은 것과 그것을 이루기 위해 쓰는 것을 구분하는 말",
+              "candidates": [
+                {
+                  "answer": "목적",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "수단",
+                  "have": "수단",
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "친구를 지키려고 거짓말한 영화 주인공을 두고 관객들 의견이 갈릴 때",
+              "explain": "행동의 결과를 따지는 입장과 지켜야 할 원칙을 앞세우는 입장의 차이",
+              "candidates": [
+                {
+                  "answer": "결과주의",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "의무론",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "토론 중에 ‘다들 그렇게 한다’는 말로 ‘그래도 된다’는 결론을 내릴 때",
+              "explain": "실제로 어떤지 설명한 말과 무엇이 바람직한지 판단한 말의 차이",
+              "candidates": [
+                {
+                  "answer": "사실 판단",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "가치 판단",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "맛집 세 곳을 보고 동네 식당이 다 좋다고 할 때",
+              "explain": "사례에서 원칙을 끌어내는 추론과 그 반대 방향의 추론",
+              "candidates": [
+                {
+                  "answer": "귀납법",
+                  "have": "귀납법",
+                  "sure": true
+                },
+                {
+                  "answer": "연역법",
+                  "have": "연역법",
+                  "sure": true
+                }
+              ],
+              "state": "있음"
+            },
+            {
+              "scene": "모임 식당을 표결로 정할 때",
+              "explain": "찬성표 수와 모두의 행복을 합친 크기의 차이",
+              "candidates": [
+                {
+                  "answer": "다수결",
+                  "have": "다수결",
+                  "sure": true
+                },
+                {
+                  "answer": "공리주의",
+                  "have": "공리주의",
+                  "sure": true
+                }
+              ],
+              "state": "있음"
+            },
+            {
+              "scene": "운동도 지나치면 해롭다는 말을 들을 때",
+              "explain": "치우치지 않는 태도와 과함을 경계하는 말",
+              "candidates": [
+                {
+                  "answer": "중용",
+                  "have": "중용",
+                  "sure": true
+                },
+                {
+                  "answer": "과유불급",
+                  "have": "과유불급",
+                  "sure": true
+                }
+              ],
+              "state": "있음"
+            },
+            {
+              "scene": "성당 결혼식과 교회 결혼식에 차례로 초대받아 진행 순서를 확인할 때",
+              "explain": "한국에서 가톨릭 신자와 개신교 신자가 각자의 정기적인 종교 의식을 부르는 말",
+              "candidates": [
+                {
+                  "answer": "미사",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "예배",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "성당에서 아기가 세례를 받은 뒤 가족이 본명과 다른 이름으로 불러 줄 때",
+              "explain": "신앙 공동체에 들어가는 예식과 그때 받은 이름의 관계",
+              "candidates": [
+                {
+                  "answer": "세례",
+                  "have": "세례",
+                  "sure": true
+                },
+                {
+                  "answer": "세례명",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "사찰 체험에서 절을 하기 전에 손부터 어떻게 모아야 하는지 배울 때",
+              "explain": "두 손바닥을 마주 대는 인사와 몸을 낮춰 공경을 표하는 동작",
+              "candidates": [
+                {
+                  "answer": "합장",
+                  "have": "합장",
+                  "sure": true
+                },
+                {
+                  "answer": "절",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "장례 뒤 절에 모일 날짜를 잡을 때",
+              "explain": "사후 49일째 지내는 의식과 매년 기일에 지내는 제사",
+              "candidates": [
+                {
+                  "answer": "사십구재",
+                  "have": "사십구재",
+                  "sure": true
+                },
+                {
+                  "answer": "기제사",
+                  "have": "기제사",
+                  "sure": true
+                }
+              ],
+              "state": "있음"
+            },
+            {
+              "scene": "이슬람교를 믿는 친구와 저녁 약속을 잡다가 해가 지는 시각을 확인할 때",
+              "explain": "한 달 동안 낮에 먹고 마시는 일을 삼가는 시기와 그 실천을 가리키는 말",
+              "candidates": [
+                {
+                  "answer": "라마단",
+                  "have": "라마단",
+                  "sure": true
+                },
+                {
+                  "answer": "금식",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "크리스마스에 예수 탄생 이야기를 직접 읽으려고 성경 목차를 펼칠 때",
+              "explain": "그리스도교 성경의 두 부분 중 어느 쪽에서 예수의 생애를 찾을 수 있는지",
+              "candidates": [
+                {
+                  "answer": "구약성경",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "신약성경",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "절에서 다 함께 말없이 식사를 하고 각자 그릇을 헹굴 때",
+              "explain": "말을 삼가는 수행과 정해진 그릇을 쓰며 음식을 남기지 않는 식사법의 차이",
+              "candidates": [
+                {
+                  "answer": "묵언",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "발우공양",
+                  "have": "발우공양",
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "영화 속 인물이 미래를 알고도 다른 선택을 할 수 있는지 얘기할 때",
+              "explain": "미래가 정해져 있어 바꿀 수 없다는 생각과 스스로 선택할 수 있다는 생각의 차이",
+              "candidates": [
+                {
+                  "answer": "운명론",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "자유의지",
+                  "have": "자유 의지",
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            }
+          ]
+        },
+        {
+          "sub": "신화 · 전통",
+          "scenes": [
+            {
+              "scene": "회의에서 계획의 약점과 숨은 위험을 비유할 때",
+              "explain": "치명적인 약점과 선물로 위장한 위험의 유래",
+              "candidates": [
+                {
+                  "answer": "아킬레스건",
+                  "have": "아킬레스건",
+                  "sure": true
+                },
+                {
+                  "answer": "트로이 목마",
+                  "have": "트로이 목마",
+                  "sure": true
+                }
+              ],
+              "state": "있음"
+            },
+            {
+              "scene": "드라마에서 금지된 상자를 열어 화를 부를 때",
+              "explain": "신화 속 상자에 마지막으로 남은 것",
+              "candidates": [
+                {
+                  "answer": "판도라의 상자",
+                  "have": "판도라의 상자",
+                  "sure": true
+                },
+                {
+                  "answer": "희망",
+                  "have": "희망",
+                  "sure": true
+                }
+              ],
+              "state": "있음"
+            },
+            {
+              "scene": "전시에서 신화 속 말 그림을 볼 때",
+              "explain": "날개 달린 말과 상체가 사람인 존재의 차이",
+              "candidates": [
+                {
+                  "answer": "페가수스",
+                  "have": "페가수스",
+                  "sure": true
+                },
+                {
+                  "answer": "켄타우로스",
+                  "have": "켄타우로스",
+                  "sure": true
+                }
+              ],
+              "state": "있음"
+            },
+            {
+              "scene": "궁궐에서 상상 속 동물 문양을 볼 때",
+              "explain": "비늘 달린 짐승과 긴 꼬리의 새를 구별하는 법",
+              "candidates": [
+                {
+                  "answer": "용",
+                  "have": "용",
+                  "sure": true
+                },
+                {
+                  "answer": "봉황",
+                  "have": "봉황",
+                  "sure": true
+                }
+              ],
+              "state": "있음"
+            },
+            {
+              "scene": "설날 아침 어른께 인사할 때",
+              "explain": "새해에 올리는 절과 그에 답하는 좋은 말",
+              "candidates": [
+                {
+                  "answer": "세배",
+                  "have": "세배",
+                  "sure": true
+                },
+                {
+                  "answer": "덕담",
+                  "have": "덕담",
+                  "sure": true
+                }
+              ],
+              "state": "있음"
+            },
+            {
+              "scene": "명절에 아침상을 차린 뒤 산소에 갈 때",
+              "explain": "집에서 올리는 의례와 무덤을 찾는 일",
+              "candidates": [
+                {
+                  "answer": "차례",
+                  "have": "차례",
+                  "sure": true
+                },
+                {
+                  "answer": "성묘",
+                  "have": "성묘",
+                  "sure": true
+                }
+              ],
+              "state": "있음"
+            },
+            {
+              "scene": "대보름에 견과류와 잡곡밥을 받을 때",
+              "explain": "건강을 빌며 깨무는 견과와 여러 곡식으로 지은 밥",
+              "candidates": [
+                {
+                  "answer": "부럼 깨기",
+                  "have": "부럼",
+                  "sure": true
+                },
+                {
+                  "answer": "오곡밥",
+                  "have": "오곡밥",
+                  "sure": true
+                }
+              ],
+              "state": "있음"
+            },
+            {
+              "scene": "부모님 생신 현수막을 고를 때",
+              "explain": "태어난 해의 간지가 돌아오는 생일과 일흔을 기리는 생일",
+              "candidates": [
+                {
+                  "answer": "환갑",
+                  "have": "회갑",
+                  "sure": true
+                },
+                {
+                  "answer": "칠순",
+                  "have": "고희",
+                  "sure": true
+                }
+              ],
+              "state": "있음"
+            },
+            {
+              "scene": "결혼식이 끝나고 한복으로 갈아입은 신랑 신부가 천을 펼칠 때",
+              "explain": "어른께 인사하는 의식에서 대추와 밤을 던져 받는 까닭",
+              "candidates": [
+                {
+                  "answer": "폐백",
+                  "have": "폐백",
+                  "sure": true
+                },
+                {
+                  "answer": "대추",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "밤",
+                  "have": "밤",
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "돌잔치에서 아기가 실과 연필 중 어느 쪽을 집을지 내기를 할 때",
+              "explain": "첫 생일에 물건으로 앞날을 점치는 놀이와 실에 담긴 바람",
+              "candidates": [
+                {
+                  "answer": "돌잡이",
+                  "have": "돌잡이",
+                  "sure": true
+                },
+                {
+                  "answer": "장수",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "판소리에서 북 치는 이가 ‘얼씨구’를 외칠 때",
+              "explain": "장단을 맞추는 사람과 흥을 돋우는 외침",
+              "candidates": [
+                {
+                  "answer": "고수",
+                  "have": "고수",
+                  "sure": true
+                },
+                {
+                  "answer": "추임새",
+                  "have": "추임새",
+                  "sure": true
+                }
+              ],
+              "state": "있음"
+            },
+            {
+              "scene": "길놀이 악기들을 실내 무대에서 볼 때",
+              "explain": "행렬과 춤이 있는 놀이와 네 타악기 중심의 공연",
+              "candidates": [
+                {
+                  "answer": "풍물놀이",
+                  "have": "농악",
+                  "sure": true
+                },
+                {
+                  "answer": "사물놀이",
+                  "have": "사물놀이",
+                  "sure": true
+                }
+              ],
+              "state": "있음"
+            },
+            {
+              "scene": "새해 달력에 ‘푸른 용의 해’라고 적혀 있어 같은 용띠인데 색은 왜 다른지 물을 때",
+              "explain": "해의 이름을 짓는 두 글자 중 색과 띠 동물은 각각 어느 쪽에서 오는지",
+              "candidates": [
+                {
+                  "answer": "천간",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "지지",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "육십갑자",
+                  "have": "육십갑자",
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "박물관에서 고분 벽화 모형을 보고 어느 쪽이 북쪽인지 맞혀 볼 때",
+              "explain": "푸른 용과 흰 호랑이, 붉은 새와 거북에 얽힌 뱀이 각각 맡은 방향",
+              "candidates": [
+                {
+                  "answer": "청룡",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "백호",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "주작",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "현무",
+                  "have": "현무",
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "겨울에 할머니가 동지팥죽에 동그란 떡을 나이만큼 넣어 주실 때",
+              "explain": "팥의 붉은색에 담긴 뜻과 둥글게 빚어 넣는 떡의 이름",
+              "candidates": [
+                {
+                  "answer": "액막이",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "새알심",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "없음"
+            },
+            {
+              "scene": "한복 대여점에서 머리를 땋을지 올릴지 고르고 장신구를 빌릴 때",
+              "explain": "땋은 머리 끝에 묶는 천과 올린 머리가 풀리지 않게 꽂는 물건",
+              "candidates": [
+                {
+                  "answer": "댕기",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "비녀",
+                  "have": "비녀",
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "마을 입구의 두 나무 기둥에 서로 다른 이름이 새겨져 있을 때",
+              "explain": "마을을 지키는 두 기둥의 이름에 하늘과 땅이 짝을 이루는 까닭",
+              "candidates": [
+                {
+                  "answer": "천하대장군",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "지하여장군",
+                  "have": null,
+                  "sure": true
+                },
+                {
+                  "answer": "장승",
+                  "have": "장승",
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            },
+            {
+              "scene": "고향 산에 얽힌 바위 이야기를 듣고 옛날이야기는 다 신화인지 궁금할 때",
+              "explain": "신성한 존재의 기원을 다룬 이야기와 특정 장소에 증거가 남았다고 전하는 이야기의 차이",
+              "candidates": [
+                {
+                  "answer": "신화",
+                  "have": "신화",
+                  "sure": true
+                },
+                {
+                  "answer": "전설",
+                  "have": null,
+                  "sure": true
+                }
+              ],
+              "state": "일부"
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        {
+          "scene": "전시장 입구의 해설 시간을 보고 작품을 고른 사람도 직접 만날 수 있는지 물을 때",
+          "why": "전시를 보러 가서 자주 듣는 두 직업 이름이 모두 없다. 작품을 골라 전시하는 일과 관람을 돕는 일을 구분할 수 있다."
+        },
+        {
+          "scene": "해외 고전 두 판본을 비교하는데 한쪽은 두께가 절반밖에 안 될 때",
+          "why": "같은 고전의 분량이 다른 이유를 책을 사기 전에 확인할 수 있는 두 표시가 모두 없다."
+        },
+        {
+          "scene": "밝은 동요를 피아노로 조금 바꿔 쳤더니 갑자기 슬프게 들릴 때",
+          "why": "곡 이름에서 자주 보는 장조와 단조가 둘 다 없다. 같은 노래를 다르게 연주했을 때의 느낌과 연결하기 좋다."
+        },
+        {
+          "scene": "토론 중에 ‘다들 그렇게 한다’는 말로 ‘그래도 된다’는 결론을 내릴 때",
+          "why": "의견을 두고 다툴 때 확인할 수 있는 내용과 옳고 그름에 대한 평가를 가르는 두 말이 비어 있다."
+        },
+        {
+          "scene": "겨울에 할머니가 동지팥죽에 동그란 떡을 나이만큼 넣어 주실 때",
+          "why": "동지와 팥죽은 있지만 붉은색에 담긴 바람과 나이만큼 넣어 먹던 떡의 이름은 모두 없다."
+        }
+      ]
+    }
+  ]
+}
