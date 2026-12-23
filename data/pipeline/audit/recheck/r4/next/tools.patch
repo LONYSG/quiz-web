@@ -1,7 +1,7 @@
-diff --git a/check.mjs b/../recheck-g187/check.mjs
+diff --git a/data/pipeline/audit/recheck/check.mjs b/data/pipeline/audit/recheck/check.mjs
 index 6c8b6343d..f79a327db 100644
---- a/check.mjs
-+++ b/../recheck-g187/check.mjs
+--- a/data/pipeline/audit/recheck/check.mjs
++++ b/data/pipeline/audit/recheck/check.mjs
 @@ -10,7 +10,7 @@ import path from 'node:path';
  import { REV4 as REV, DIR, J, W, canon, judge } from './lib.mjs';
  import { loadPages, SEARCH } from './pages.mjs';
@@ -29,10 +29,10 @@ index 6c8b6343d..f79a327db 100644
    if (r.name.v === 'explain') for (const m of r.name.missing) todo.add({ question: 'rewriteQuestion', hint: 'rewriteHint', explain: 'rewriteExplain' }[m]);
    if (r.question.v === 'fix') todo.add('rewriteQuestion'); if (r.hint.v !== 'narrow') todo.add('rewriteHint'); if (r.explain.v === 'fix') todo.add('rewriteExplain'); if (r.voice.v === 'fix') todo.add('fixVoice');
    if (['typo', 'standard', 'rename'].includes(r.spelling.v)) todo.add('fixSpelling'); if (r.spelling.v === 'unsure') wait.push('표기 unsure');
-diff --git a/merge.mjs b/../recheck-g187/merge.mjs
+diff --git a/data/pipeline/audit/recheck/merge.mjs b/data/pipeline/audit/recheck/merge.mjs
 index 1daf6dcf9..332f2986d 100644
---- a/merge.mjs
-+++ b/../recheck-g187/merge.mjs
+--- a/data/pipeline/audit/recheck/merge.mjs
++++ b/data/pipeline/audit/recheck/merge.mjs
 @@ -19,7 +19,7 @@ import { retrySteps } from './retry.mjs';
  const PARTS = ['question', 'hint', 'explain'], AT = { question: 'q', hint: 'hint', explain: 'exp' }, PART_OF = { q: 'question', rel: 'question', hint: 'hint', exp: 'explain' };
  export const RISK = /\d|최초|처음|가장|유일|첫|제일|최고|최대|최다/;

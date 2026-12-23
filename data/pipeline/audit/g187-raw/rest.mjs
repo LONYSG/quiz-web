@@ -4,7 +4,7 @@
 //   아무 말도 안 붙이면 셈만. 목록 = g187-answer-form.json 의 v "A" · todo "rest". 되돌리기 = g187-raw/undo-<db>.json(쉬게 하기 전 값)
 import fs from 'node:fs'; import { createRequire } from 'node:module';
 const pg = createRequire(new URL('../../../../server/package.json', import.meta.url))('pg'), H = (f) => new URL(f, import.meta.url), arg = (x) => process.argv.includes(x), REASON = 'g187 정답이 문장 · 구절형(찬종 12-23)';
-const u = new URL(process.env.DATABASE_URL), db = u.pathname.slice(1), L = JSON.parse(fs.readFileSync(H('../g187-answer-form.json'), 'utf8')).cards.filter((c) => c.v === 'A' && c.do === 'rest'), ids = L.map((c) => c.id), UF = H(`undo-${db}.json`), write = arg('--apply') || arg('--undo');
+const u = new URL(process.env.DATABASE_URL), db = u.pathname.slice(1), L = JSON.parse(fs.readFileSync(H('../g187-answer-form.json'), 'utf8')).cards.filter((c) => c.v === 'A' && c.do === 'rest').map((c) => (db !== 'quizweb' && c.id === 13082 ? { ...c, id: 13076 } : c)) /* 개발 DB 에서는 같은 카드가 13076 */, ids = L.map((c) => c.id), UF = H(`undo-${db}.json`), write = arg('--apply') || arg('--undo');
 if (write && db === 'quizweb' && !arg('--real')) throw new Error('실 DB 에 쓰려면 --real'); if (!ids.length) throw new Error('목록이 빔');
 const c = new pg.Client({ connectionString: process.env.DATABASE_URL }); await c.connect();
 try {
