@@ -21,7 +21,7 @@
 # =============================================================================
 param(
   [switch]$Register, [switch]$DryRun,
-  [string[]]$Windows = @('Main', 'Gen', 'Verify', 'Design', 'Video'),   # R151 D: Video = the video window (quiz-video folder, video-wt.bat -> main-remote.ps1 -Window Video)
+  [string[]]$Windows = @('Main', 'Gen', 'Verify', 'Verify2', 'Design', 'Video'),   # R151 D: Video = the video window (quiz-video folder, video-wt.bat -> main-remote.ps1 -Window Video)
   [string]$StateDir = '',
   [string]$SessionDir = '',
   [string]$TaskPrefix = 'Quiz',

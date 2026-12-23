@@ -24,17 +24,18 @@
 #     (제 터미널 사본 C:\Tools\WT-Video · state-Video.json · events.log "시작" 줄 · 할 말 = prompt-Video.txt 가 있으면 `--continue` + 그 말, 없으면 `--continue` 만 — video.bat 과 같은 모델 · 같은 갈래)
 #     한도 지킴이(limit-watch.ps1)가 다른 창과 같은 길로 닫고 이어 하기 말로 다시 띄운다. QuizVideo 등록은 그대로(-Register 는 Video 를 건드리지 않는다).
 #   시험(R151): -StateDir <폴더>(상태 · 할 말 · 기록을 그 폴더에) · -Fake(claude 대신 기다리기만 하는 시험 창 · 터미널 사본 WT-Probe<창>) · -VideoDir · -SessionDir
-param([ValidateSet('Main', 'Gen', 'Verify', 'Design', 'Video', 'Gpt', 'Push')][string]$Window = 'Main', [switch]$Register, [switch]$RegisterAgent, [switch]$Status, [switch]$Stop, [switch]$Probe,
+param([ValidateSet('Main', 'Gen', 'Verify', 'Verify2', 'Design', 'Video', 'Gpt', 'Push')][string]$Window = 'Main', [switch]$Register, [switch]$RegisterAgent, [switch]$Status, [switch]$Stop, [switch]$Probe,
   [string]$StateDir = '', [switch]$Fake, [string]$VideoDir = 'C:\work\quiz-video', [string]$SessionDir = '')
 
 $repo = Split-Path -Parent $PSScriptRoot
 $dir = $(if ($StateDir) { $StateDir } else { Join-Path $repo 'tmp\main-remote' })
 $log = Join-Path $dir 'launcher.log'
-$models = @{ Main = 'claude-opus-5-6'; Gen = 'claude-opus-5-6'; Verify = 'claude-sonnet-5-6'; Design = 'claude-fable-5-2'; Video = 'claude-opus-5-6' }   # claude4.ps1 · video.bat 과 같게 — ★ Video 는 2026-12-18 찬종 말로 잠시 Opus(Fable 한도 · 긴 영상 본편은 틀이 굳어 자료만 끼우는 일) · 틀을 새로 잡는 일이면 claude-fable-5-2 로 되돌린다
+$models = @{ Main = 'claude-opus-5-6'; Gen = 'claude-opus-5-6'; Verify = 'claude-sonnet-5-6'; Verify2 = 'claude-sonnet-5-6'; Design = 'claude-fable-5-2'; Video = 'claude-opus-5-6' }   # claude4.ps1 · video.bat 과 같게 — ★ Video 는 2026-12-18 찬종 말로 잠시 Opus(Fable 한도 · 긴 영상 본편은 틀이 굳어 자료만 끼우는 일) · 틀을 새로 잡는 일이면 claude-fable-5-2 로 되돌린다
 # 12-23 — 창을 빌려 다른 일을 돌릴 때만: tmp\main-remote\model-<창>.txt 에 모델 이름이 있으면 그 모델로 띄운다(파일을 지우면 원래대로)
 $mo = Join-Path $dir "model-$Window.txt"; if (Test-Path $mo) { $mv = (Get-Content $mo -Raw).Trim(); if ($mv -match '^claude-[a-z0-9-]+$') { $models[$Window] = $mv } }
 $all = @('Main', 'Gen', 'Verify', 'Design')   # Design = 설계 창(12-10 · 찬종 '설계 이식') — QuizDesign · 고정 할 말은 아래 · -Register 는 이 넷만
-$shown = $all + 'Video'                        # -Status 에 보이는 창(R151 D — 영상 창은 quiz-video 의 띄우개가 부른다)
+$shown = $all + 'Video' + 'Verify2'   # 12-23 Verify2 = 재검수 둘째 줄(찬종: Main 창을 빌리지 말고 창을 하나 더) · 예약 작업 QuizVerify2 는 따로 등록 · 지시 ai-out/briefs/verify2.md
+#                        # -Status 에 보이는 창(R151 D — 영상 창은 quiz-video 의 띄우개가 부른다)
 New-Item -ItemType Directory -Force $dir | Out-Null
 
 function Get-State([string]$w) {
