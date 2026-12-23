@@ -1,0 +1,1810 @@
+{
+ "rev": "r4",
+ "batch": "material-10",
+ "cards": [
+  {
+   "id": 5990,
+   "hash": "bcc2e29041a92e18",
+   "card": {
+    "question": "안과 밖의 구별도 경계도 없는 곡면입니다. 보통의 3차원 공간에서는 제 몸을 뚫고 지나가게 해야 모형을 만들 수 있는 이 곡면은 무엇일까요?",
+    "answer": "클라인 병",
+    "also": [
+     "클라인의 병",
+     "클라인 대롱",
+     "클라인 항아리"
+    ],
+    "hint": "뫼비우스의 띠 두 개를 가장자리끼리 이어 붙여 만들 수 있습니다.",
+    "explain": "1882년 펠릭스 클라인이 처음 설명했습니다. 4차원 공간에서는 스스로를 뚫지 않고도 만들 수 있습니다.",
+    "path": "자연과학 > 수학·수 상식 > 도형·기하",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "범위",
+       "by": "arb",
+       "text": "",
+       "why": "힌트에 있는 \"뫼비우스의 띠 두 개를 가장자리끼리 이어 붙여 만든다\"는 조건을 질문에 넣는다(사영평면은 띠 하나와 원판을 붙인 것이라 막힌다). 힌트는 다른 단서로 바꾼다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "hint",
+    "explain"
+   ],
+   "finalAnswers": [
+    "클라인 병",
+    "클라인의 병",
+    "클라인 대롱",
+    "클라인 항아리"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "안팎·경계 없고 3차원에서는 뚫고 지나감",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "안팎·경계 없고 3차원에서는 뚫고 지나감",
+       "url": "https://en.wikipedia.org/w/index.php?title=Klein_bottle&action=raw",
+       "quote": "is an example of a [[Surface (topology)|surface]] with no distinct inside or outside"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "안팎도 경계도 없는 곡면, 3차원에서는 자기를 뚫음",
+       "url": "https://en.wikipedia.org/w/index.php?title=Klein_bottle&action=raw",
+       "quote": "the Klein bottle lacks boundaries"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://mathworld.wolfram.com/KleinBottle.html",
+      "quote": "that has no inside or outside, originally described by Felix Klein",
+      "gist": "같은 글: 3차원 넣기(immersion)는 반드시 자기 교차. 경계 없음은 encyclopediaofmath 의 'closed one-sided surface'"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1882년 클라인",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1882년 클라인",
+       "url": "https://en.wikipedia.org/w/index.php?title=Klein_bottle&action=raw",
+       "quote": "who first described it in 1882"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1882년 클라인이 처음 설명",
+       "url": "https://en.wikipedia.org/w/index.php?title=Klein_bottle&action=raw",
+       "quote": "who first described it in 1882"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://plus.maths.org/content/introducing-klein-bottle",
+      "quote": "The mathematician Felix Klein , who discovered the bottle in 1882"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "4차원에서는 뚫지 않음",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "4차원에서는 뚫지 않음",
+       "url": "https://en.wikipedia.org/w/index.php?title=Klein_bottle&action=raw",
+       "quote": "By adding a fourth dimension to the three-dimensional space, the self-intersection can be eliminated."
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "4차원에서는 자기 교차가 없음",
+       "url": "https://en.wikipedia.org/w/index.php?title=Klein_bottle&action=raw",
+       "quote": "the self-intersection can be eliminated"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://encyclopediaofmath.org/wiki/Klein_surface",
+      "quote": "The Klein surface can be topologically imbedded in the 4 -dimensional Euclidean space, but not in 3 -dimensional space."
+     }
+    },
+    {
+     "at": "hint",
+     "text": "뫼비우스 띠 두 개의 가장자리를 이어 만듦",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "뫼비우스 띠 두 개의 가장자리를 이어 만듦",
+       "url": "https://en.wikipedia.org/w/index.php?title=Klein_bottle&action=raw",
+       "quote": "by joining the edges of two Möbius strips"
+      }
+     ],
+     "line": {
+      "key": "hint6",
+      "v": "ok",
+      "url": "https://encyclopediaofmath.org/wiki/Klein_surface",
+      "quote": "A Klein bottle can be obtained by glueing together two crosscaps (Möbius bands, cf. Möbius strip ) along their boundaries."
+     }
+    }
+   ]
+  },
+  {
+   "id": 1865,
+   "hash": "b5d5e187a855e6cc",
+   "card": {
+    "question": "의회의 신임을 바탕으로 정부가 성립하며, 다수 의석을 차지한 세력이 정부를 구성하는 형태는 무엇일까요?",
+    "answer": "의원내각제",
+    "also": [
+     "내각책임제",
+     "내각제",
+     "의회내각제"
+    ],
+    "hint": "의회에서 나온 총리가 정부를 이끌고, 군주나 대통령은 실권 없는 국가원수로 남습니다.",
+    "explain": "영국의 조지 1세는 영어를 유창하게 하지 못해 각의를 주재하지 않았고, 로버트 월폴이 1721~1742년 각의를 주재했습니다.",
+    "path": "인문·사회 > 정치·법 상식 > 정치 체제·기구",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "both",
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "조지 1세와 월폴의 일화만 있고, 그것이 의원내각제의 총리와 어떻게 이어지는지 말하지 않는다",
+       "by": "AB"
+      },
+      {
+       "key": "E5",
+       "text": "",
+       "why": "조지 1세의 영어 이야기는 다툼이 있는 설인데 사실로 썼고, 월폴 일화가 제도와 어떻게 이어지는지(총리 자리의 시작) 말하지 않는다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "의원내각제",
+    "내각책임제",
+    "내각제",
+    "의회내각제",
+    "책임내각제",
+    "의회 중심제"
+   ],
+   "values": {
+    "addAlso": [
+     "책임내각제",
+     "의회 중심제"
+    ]
+   },
+   "known": [
+    {
+     "at": "exp",
+     "text": "조지 1세가 영어를 못해 각의를 주재하지 않았다는 것: 문서끼리 다름(영문판은 영어 무지가 과장됐다고 적음)",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "조지 1세가 영어를 못해 각의를 주재하지 않았다는 것: 문서끼리 다름(영문판은 영어 무지가 과장됐다고 적음)"
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "조지 1세가 영어를 못해 각의를 주재하지 않음"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%98%EC%9B%90%EB%82%B4%EA%B0%81%EC%A0%9C&action=raw",
+      "quote": "영어를 유창하게 하지 못함에 따라 각의를 주재하지 않게 됐고",
+      "gist": "royal.uk/george-i 도 영어가 유창하지 않아 대신에게 의존했다고 적음. 다만 영문 위키는 '영어를 못했다'는 통념이 과장(후기 문서상 말하고 씀), 불참 까닭을 영어 하나로 단정하는 데는 이견 있음"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "월폴이 1721~1742 각의 주재",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "월폴이 1721~1742 각의 주재",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%98%EC%9B%90%EB%82%B4%EA%B0%81%EC%A0%9C&action=raw",
+       "quote": "1721년부터 1742년까지 [[로버트 월폴]]"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "월폴이 1721~1742년 각의 주재",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%98%EC%9B%90%EB%82%B4%EA%B0%81%EC%A0%9C&action=raw",
+       "quote": "1721년부터 1742년까지"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "single",
+      "gist": "gov.uk 블로그·royal.uk·mainlesson·encyclopedia.com 에서 월폴이 1721~1742년 정부를 이끌었고 왕 없이 대신들이 회의했다는 것은 확인. '월폴이 각의를 주재'라고 직접 말하는 다른 문서는 못 찾음(britannica·historyofparliament 는 열리지 않음)"
+     }
+    }
+   ]
+  },
+  {
+   "id": 1118,
+   "hash": "c7786efdd4d7e3fd",
+   "card": {
+    "question": "6이나 28처럼 자기 자신을 뺀 약수의 합이 자기 자신과 같은 수를 무엇이라고 할까요?",
+    "answer": "완전수",
+    "also": [],
+    "hint": "처음 네 수는 6, 28, 496, 8128입니다.",
+    "explain": "이 정의는 유클리드의 『원론』 제7권에도 나옵니다. 홀수인 완전수가 존재하는지는 알려져 있지 않습니다.",
+    "path": "자연과학 > 수학·수 상식 > 유명한 수·정리",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "질문이 이미 6과 28을 보기로 들었고, 수를 더 늘어놓을 뿐 새 장면이 없다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "완전수"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "원론 제7권 정의",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "원론 제7권 정의",
+       "url": "https://en.wikipedia.org/w/index.php?title=Perfect_number&action=raw",
+       "quote": "(Book VII, Definition 22)"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://mathcs.clarku.edu/~djoyce/elements/bookVII/bookVII.html",
+      "quote": "Definition 22 A perfect number is that which is equal to the sum its own parts."
+     }
+    },
+    {
+     "at": "exp",
+     "text": "원론 제7권의 정의",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "원론 제7권의 정의",
+       "url": "https://en.wikipedia.org/w/index.php?title=Perfect_number&action=raw",
+       "quote": "(Book VII, Definition 22)"
+      }
+     ],
+     "line": {
+      "key": "exp7",
+      "v": "ok",
+      "url": "https://mathcs.clarku.edu/~djoyce/elements/bookVII/bookVII.html",
+      "quote": "Definition 22 A perfect number is that which is equal to the sum its own parts."
+     }
+    }
+   ]
+  },
+  {
+   "id": 7375,
+   "hash": "7f1ef59eba5ede33",
+   "card": {
+    "question": "영국 상원과 하원이 모이는 의회 건물로, 북쪽 시계탑의 큰 종 ‘빅 벤’으로 유명한 궁전은 무엇일까요?",
+    "answer": "웨스트민스터 궁전",
+    "also": [
+     "웨스트민스터 궁",
+     "영국 국회의사당",
+     "영국 의회 의사당"
+    ],
+    "hint": "1834년 회계 기록용 나무 막대 두 수레 분량을 태우다 난 불로 대부분 무너졌습니다.",
+    "explain": "1836년 새 궁전 설계 공모에서 찰스 배리가 뽑혔습니다. 풍경화가 터너는 화재를 지켜본 뒤 그림 두 점을 남겼습니다.",
+    "path": "인문·사회 > 정치·법 상식 > 정치 체제·기구",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "화재의 원인 일화는 답을 모르는 사람에게 궁전 이름을 떠올리게 하지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "웨스트민스터 궁전",
+    "웨스트민스터 궁",
+    "영국 국회의사당",
+    "영국 의회 의사당"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "1834년 화재",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1834년 화재",
+       "url": "https://en.wikipedia.org/w/index.php?title=Palace_of_Westminster&action=raw",
+       "quote": "after an overheated stove used to destroy the [[Exchequer]]'s stockpile of [[tally stick]]s"
+      }
+     ],
+     "line": {
+      "key": "hint4",
+      "v": "ok",
+      "url": "https://www.historyhit.com/why-is-the-palace-of-westminsters-design-so-iconic/",
+      "quote": "In 1834, the Exchequer was faced with a problem. Two cart-loads of wooden tally sticks"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "설계 공모 결과 발표 연도 1836년",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "설계 공모 결과 발표 연도 1836년"
+      }
+     ],
+     "line": {
+      "key": "exp8",
+      "v": "ok",
+      "url": "https://www.ebsco.com/research-starters/history/british-houses-parliament-are-rebuilt",
+      "quote": "on January 31, 1836, Charles Barry",
+      "gist": "결과 공표를 1836-02-29 로 적는 곳도 있으나 해는 1836 으로 같음"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "1834년 나무 막대를 태우다 불",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1834년 나무 막대를 태우다 불",
+       "url": "https://en.wikipedia.org/w/index.php?title=Burning_of_Parliament&action=raw",
+       "quote": "The blaze was caused by the burning of small wooden"
+      }
+     ],
+     "line": {
+      "key": "hint11",
+      "v": "ok",
+      "url": "https://www.historyhit.com/why-is-the-palace-of-westminsters-design-so-iconic/",
+      "quote": "Two cart-loads of wooden tally sticks, a type of recording device for an out of date accounting system, were taking up unnecessary space. The obvious solution seemed to be to burn them"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1836년 배리가 공모 당선",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1836년 배리가 공모 당선",
+       "url": "https://en.wikipedia.org/w/index.php?title=Burning_of_Parliament&action=raw",
+       "quote": "In 1836 a competition for designs for a new palace was won by"
+      }
+     ],
+     "line": {
+      "key": "exp13",
+      "v": "ok",
+      "url": "https://www.ebsco.com/research-starters/history/british-houses-parliament-are-rebuilt",
+      "quote": "on January 31, 1836, Charles Barry"
+     }
+    }
+   ]
+  },
+  {
+   "id": 1111,
+   "hash": "b9f131ca3b62a0bc",
+   "card": {
+    "question": "큰 수와 작은 수의 비가 두 수의 합과 큰 수의 비와 같으며, 약 1.618인 비율은 무엇일까요?",
+    "answer": "황금비",
+    "also": [
+     "황금 비율",
+     "황금분할"
+    ],
+    "hint": "르 코르뷔지에는 이 비율을 인체 비례와 엮어 '모듈'이라는 기준척을 고안했습니다.",
+    "explain": "앵무조개 껍데기가 황금비를 이룬다는 말은 흔한 오해입니다. 파르테논 신전의 비례에 관한 주장도 대체로 신빙성을 잃었습니다.",
+    "path": "자연과학 > 수학·수 상식 > 유명한 수·정리",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "건축가의 기준척 고안은 답을 모르는 사람에게 비율 이름으로 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "황금비",
+    "황금 비율",
+    "황금분할",
+    "외중비",
+    "중말비",
+    "중외비"
+   ],
+   "values": {
+    "addAlso": [
+     "외중비",
+     "중말비",
+     "중외비"
+    ]
+   },
+   "known": [
+    {
+     "at": "rel",
+     "text": "황금비 약 1.618",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "황금비 약 1.618",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%99%A9%EA%B8%88%EB%B9%84&action=raw",
+       "quote": "약 1.618을 근삿값으로 한다"
+      }
+     ],
+     "line": {
+      "key": "rel2",
+      "v": "ok",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%ED%99%A9%EA%B8%88%EB%B6%84%ED%95%A0",
+      "quote": "그 비는 약 1.618:1로서"
+     }
+    },
+    {
+     "at": "q",
+     "text": "두 수의 합과 큰 수의 비가 큰 수와 작은 수의 비와 같음, 약 1.618",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "두 수의 합과 큰 수의 비가 큰 수와 작은 수의 비와 같음, 약 1.618",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%99%A9%EA%B8%88%EB%B9%84&action=raw",
+       "quote": "그 합과 두 수중 큰 수의 비율과 같도록 하는 비율"
+      }
+     ],
+     "line": {
+      "key": "q6",
+      "v": "ok",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%ED%99%A9%EA%B8%88%EB%B6%84%ED%95%A0",
+      "quote": "전체에 대한 큰 부분의 비와 큰 부분에 대한 작은 부분의 비가 같도록 나눈 것. 그 비는 약 1.618:1"
+     }
+    }
+   ]
+  },
+  {
+   "id": 600,
+   "hash": "e72637d561d050ac",
+   "card": {
+    "question": "양의 정수 n부터 1까지 모두 곱한 값으로, 느낌표를 붙여 n!으로 나타내는 것은 무엇일까요?",
+    "answer": "계승",
+    "also": [
+     "팩토리얼",
+     "팩터리얼"
+    ],
+    "hint": "서로 다른 n개를 한 줄로 늘어놓는 방법의 수도 이 값입니다.",
+    "explain": "느낌표 기호는 1808년 프랑스 수학자 크리스티앙 크람프가 들여왔습니다. 0!은 빈 곱의 약속에 따라 1입니다.",
+    "path": "자연과학 > 수학·수 상식 > 수학 기호·용어",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "voice",
+       "text": "0!은 빈 곱의 약속에 따라 1입니다",
+       "why": "\"빈 곱의 약속\"은 풀이 없는 번역 투 전문 말이다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "계승",
+    "팩토리얼",
+    "팩터리얼"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "n까지의 곱, 기호 !",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "n까지의 곱, 기호 !",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B3%84%EC%8A%B9_(%EC%88%98%ED%95%99)&action=raw",
+       "quote": "그 수보다 작거나 같은 모든 양의 정수의 곱이다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1부터 n까지의 곱, 느낌표로 씀",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B3%84%EC%8A%B9_(%EC%88%98%ED%95%99)&action=raw",
+       "quote": "그 수보다 작거나 같은 모든 양의 정수의 곱이다"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://mathworld.wolfram.com/Factorial.html",
+      "quote": "The factorial is defined for a positive integer",
+      "gist": "같은 글: 표기 n! 은 Kramp 가 도입"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1808 크람프",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1808 크람프",
+       "url": "https://en.wikipedia.org/w/index.php?title=Factorial&action=raw",
+       "quote": "was introduced by the French mathematician [[Christian Kramp]] in 1808"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Kramp/",
+      "quote": "He introduced the factorial notation. … Elements of universal arithmetic ) (1808) he wrote"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "0!=1 빈 곱",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "0!=1 빈 곱",
+       "url": "https://en.wikipedia.org/w/index.php?title=Factorial&action=raw",
+       "quote": "The value of 0! is 1, according to the convention for an [[empty product]]."
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://proofwiki.org/wiki/Factorial_of_Zero",
+      "quote": "Hence the result, by definition of vacuous product .",
+      "gist": "0! = 1 을 빈 곱의 정의로 증명"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1808년 크람프가 표기 도입",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1808년 크람프가 표기 도입",
+       "url": "https://en.wikipedia.org/w/index.php?title=Factorial&action=raw",
+       "quote": "was introduced by the French mathematician [[Christian Kramp]] in 1808"
+      }
+     ],
+     "line": {
+      "key": "exp7",
+      "v": "ok",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Kramp/",
+      "quote": "He introduced the factorial notation. … Elements of universal arithmetic ) (1808) he wrote"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "0!은 빈 곱의 약속으로 1",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "0!은 빈 곱의 약속으로 1",
+       "url": "https://en.wikipedia.org/w/index.php?title=Factorial&action=raw",
+       "quote": "The value of 0! is 1, according to the convention for an [[empty product]]."
+      }
+     ],
+     "line": {
+      "key": "exp8",
+      "v": "ok",
+      "url": "https://proofwiki.org/wiki/Factorial_of_Zero",
+      "quote": "Hence the result, by definition of vacuous product .",
+      "gist": "0! = 1 을 빈 곱의 정의로 증명"
+     }
+    }
+   ]
+  },
+  {
+   "id": 3821,
+   "hash": "3da6f9790916bdf8",
+   "card": {
+    "question": "이른 봄 잎보다 먼저 산을 분홍빛으로 물들이며, 꽃잎을 찹쌀 반죽에 얹어 화전을 부쳐 먹는 꽃은 무엇일까요?",
+    "answer": "진달래",
+    "also": [
+     "참꽃"
+    ],
+    "hint": "촉나라 망제의 넋인 두견새가 토한 피가 꽃잎을 물들였다는 전설이 전합니다.",
+    "explain": "김소월의 시 '진달래꽃'에 나오는 영변 약산도 이 꽃으로 이름난 곳입니다.",
+    "path": "자연과학 > 식물 > 식물 이름의 유래",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "voice",
+       "text": "꽃잎을 물들였다는 전설이 전합니다",
+       "why": "전승이므로 \"~라고 전해집니다\" 꼴이 맞음",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "진달래",
+    "참꽃",
+    "두견화",
+    "진달래나무"
+   ],
+   "values": {
+    "addAlso": [
+     "두견화",
+     "진달래나무"
+    ]
+   },
+   "known": []
+  },
+  {
+   "id": 9917,
+   "hash": "eb853c4f4d52a143",
+   "card": {
+    "question": "1940년대부터 미국의 농학자 노먼 볼로그가 참여한 작물 생산 기술의 발전으로 여러 개발도상국의 식량 사정이 나아진 변화를 무엇이라고 할까요?",
+    "answer": "녹색혁명",
+    "also": [
+     "제3의 농업혁명"
+    ],
+    "hint": "기존의 키 큰 밀은 화학비료로 수확량을 늘리면 이삭의 무게를 견디지 못하고 꺾였습니다.",
+    "explain": "녹색혁명기의 멕시코는 1943년에 필요한 밀의 절반을 수입했습니다. 1956년에는 밀을 자급했고 1964년에는 50만 톤을 수출하는 나라가 됐죠.",
+    "path": "자연과학 > 식물 > 작물·과일",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "키 큰 밀이 꺾였다는 품종 개량의 뒷사정은 답을 모르는 사람에게 '녹색혁명'이라는 이름으로 이어지지 않는다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "녹색혁명",
+    "제3의 농업혁명"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "1943년 절반 수입, 1956년 자급, 1964년 50만 톤 수출",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1943년 절반 수입, 1956년 자급, 1964년 50만 톤 수출",
+       "url": "https://en.wikipedia.org/w/index.php?title=Green_Revolution&action=raw",
+       "quote": "In 1943, Mexico imported half of its wheat requirements, however by 1956 it had become self-sufficient and it was exporting half a million tons of wheat by 1964"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1943년 절반 수입·1956 자급·1964 50만 톤 수출",
+       "url": "https://en.wikipedia.org/w/index.php?title=Green_Revolution&action=raw",
+       "quote": "In 1943, Mexico imported half of its wheat requirements, however by 1956 it had become self-sufficient and it was exporting half a million tons of wheat by 1964."
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://www.mexconnect.com/?p=3401",
+      "quote": "Whereas Mexico had imported half its wheat in 1943, by 1964 it was exporting 500,000 tons a year.",
+      "gist": "1956년 자급은 https://www.nobelprize.org/prizes/peace/1970/borlaug/facts/ (By 1956 the country had become self-sufficient in wheat.)"
+     }
+    }
+   ]
+  },
+  {
+   "id": 346,
+   "hash": "ab4ac55140d53e5b",
+   "card": {
+    "question": "태양 중심에서 수소가 합쳐지며 에너지를 내는 것처럼, 가벼운 원자핵들이 결합하는 반응은 무엇일까요?",
+    "answer": "핵융합",
+    "also": [
+     "핵융합 반응",
+     "열핵반응",
+     "원자핵 융합"
+    ],
+    "hint": "원자핵이 쪼개지는 핵분열과 반대되는 과정입니다.",
+    "explain": "태양 같은 별에서 주를 이루는 양성자-양성자 연쇄 반응은 1938년 한스 베테와 찰스 크리치필드가 밝혀 적었습니다.",
+    "path": "자연과학 > 천문·우주 > 태양계",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "both",
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "연쇄 반응을 누가 언제 밝혔는지만 말해 정답이 무엇인지·왜 중요한지는 새로 얻지 못한다",
+       "by": "AB"
+      },
+      {
+       "key": "voice",
+       "text": "밝혀 적었습니다",
+       "why": "어색한 옮김 말. '밝혔습니다'가 자연스럽다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "핵융합",
+    "핵융합 반응",
+    "열핵반응",
+    "원자핵 융합",
+    "핵결합"
+   ],
+   "values": {
+    "addAlso": [
+     "핵결합"
+    ]
+   },
+   "known": [
+    {
+     "at": "exp",
+     "text": "1938년 베테와 크리치필드가 양성자-양성자 반응을 밝힘",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1938년 베테와 크리치필드가 양성자-양성자 반응을 밝힘",
+       "url": "https://en.wikipedia.org/w/index.php?title=Proton%E2%80%93proton_chain&action=raw",
+       "quote": "In 1938, [[Hans Bethe]] and [[Charles Critchfield"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1938년 베테·크리치필드",
+       "url": "https://en.wikipedia.org/w/index.php?title=Proton%E2%80%93proton_chain&action=raw",
+       "quote": "In 1938, [[Hans Bethe]] and [[Charles Critchfield|C.L."
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://journals.aps.org/pr/abstract/10.1103/PhysRev.54.248",
+      "quote": "The Formation of Deuterons by Proton Combination H. A. Bethe C. L. Critchfield",
+      "gist": "Phys. Rev. 54, 248, 1938-08-15 게재. 연쇄의 첫 반응 H+H=D+e+ 를 계산"
+     }
+    }
+   ]
+  },
+  {
+   "id": 2728,
+   "hash": "1487a3e411988f87",
+   "card": {
+    "question": "빛 대신 무선 주파수 대역을 이용해, 커다란 접시 모양 안테나로 천체를 관측하는 장치는 무엇일까요?",
+    "answer": "전파 망원경",
+    "also": [],
+    "hint": "낮에도 밤에도 관측할 수 있습니다.",
+    "explain": "멀리 떨어진 안테나들을 VLBI 방식으로 연결하면 지구 지름만 한 가상 망원경처럼 작동합니다. EHT는 M87 은하 중심 블랙홀의 첫 사진을 공개했습니다.",
+    "path": "자연과학 > 천문·우주 > 우주 현상·관측",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "낮밤 가리지 않는 관측 장치는 여럿이라 질문에 더할 떠올림 단서가 약하다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "전파 망원경"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "EHT가 M87 블랙홀 첫 사진 공개",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "EHT가 M87 블랙홀 첫 사진 공개",
+       "url": "https://en.wikipedia.org/w/index.php?title=Event_Horizon_Telescope&action=raw",
+       "quote": "The announcement featured the first direct image of a black hole"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "EHT가 M87 블랙홀 첫 사진 공개",
+       "url": "https://en.wikipedia.org/w/index.php?title=Event_Horizon_Telescope&action=raw",
+       "quote": "The first image of a black hole, at the center of galaxy Messier 87, was published by the EHT Collaboration"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://www.eso.org/public/news/eso1907/",
+      "quote": "We have taken the first picture of a black hole",
+      "gist": "M87 중심 블랙홀"
+     }
+    }
+   ]
+  },
+  {
+   "id": 5677,
+   "hash": "1649743e463bbb5f",
+   "card": {
+    "question": "거의 물 얼음 알갱이로 된 고리가 둘러싸고 있으며, 태양에서 여섯 번째 궤도를 도는 행성은 무엇일까요?",
+    "answer": "토성",
+    "also": [],
+    "hint": "태양을 도는 행성 중에서는 목성 다음으로 큽니다.",
+    "explain": "갈릴레이는 처음 보았을 때 양옆에 무엇이 붙어 있는지 알지 못했습니다. 1612년 고리가 시야에서 사라지자 행성이 제 자식을 삼켰느냐고 농담했습니다.",
+    "path": "자연과학 > 천문·우주 > 태양계",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "농담했습니다",
+       "why": "맞는 사실: 농담한 것이 아니라 고리가 사라져 혼란스러워하며 토성이 제 자식을 삼킨 것인지 궁금해했다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "토성",
+    "오황"
+   ],
+   "values": {
+    "addAlso": [
+     "오황"
+    ]
+   },
+   "known": [
+    {
+     "at": "exp",
+     "text": "1612년 고리가 안 보이자 자식을 삼켰느냐고 말함",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1612년 고리가 안 보이자 자식을 삼켰느냐고 말함",
+       "url": "https://en.wikipedia.org/w/index.php?title=Rings_of_Saturn&action=raw",
+       "quote": "\"Has Saturn swallowed his children?\""
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "'자식을 삼켰느냐'를 농담이라 함 — 문서는 He mused(의아해함)라고 적음"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://oikofuge.com/galileo-disappearing-rings-seasons-of-saturn/",
+      "quote": "Has Saturn devoured his own sons?",
+      "gist": "1612-12-01 태양 흑점 셋째 편지의 물음"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "농담했습니다",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "농담했습니다"
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "wrong",
+      "url": "https://en.wikipedia.org/w/index.php?title=Rings_of_Saturn&action=raw",
+      "quote": "Mystified, Galileo remarked \"I do not know what to say in a case so surprising, so unlooked for and so novel.\"",
+      "gist": "농담이 아니라 당혹해하며 던진 진지한 물음. '…삼켰느냐며 의아해했습니다' 꼴이 맞음"
+     }
+    }
+   ]
+  },
+  {
+   "id": 12248,
+   "hash": "8becf94cedb50e8a",
+   "card": {
+    "question": "수레바퀴에 깔리고도 다시 일어난다고 하여 옛 별명이 붙은 길가의 풀은 무엇일까요?",
+    "answer": "질경이",
+    "also": [
+     "차전초",
+     "길짱구"
+    ],
+    "hint": "익은 열매가 갈라지면 씨가 여섯에서 여덟 개씩 밖으로 튀어나갑니다.",
+    "explain": "질경이의 씨를 말린 것은 차전자라고 부르며, 소변이 잘 나오게 하는 작용이 있습니다.",
+    "path": "자연과학 > 식물 > 식물 이름의 유래",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "differ": true,
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "씨를 튕겨 퍼뜨리는 풀·꽃은 여럿이라 이름으로 이어지지 않는다",
+       "by": "A"
+      },
+      {
+       "key": "story",
+       "text": "",
+       "why": "씨가 몇 개씩 튀어나가는지는 답을 모르는 사람에게 이름으로 이어지지 않는 세부 사실이다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "질경이",
+    "차전초",
+    "길짱구",
+    "차과로초"
+   ],
+   "values": {
+    "addAlso": [
+     "차과로초"
+    ]
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "익은 열매가 갈라져 씨 6~8개가 튀어나감",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "익은 열매가 갈라져 씨 6~8개가 튀어나감",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A7%88%EA%B2%BD%EC%9D%B4&action=raw",
+       "quote": "익으면 가운데 부분이 옆으로 갈라지며 6∼8개의 씨들이 밖으로 튕겨 나가"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "씨 6~8개가 튕겨 나감",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A7%88%EA%B2%BD%EC%9D%B4&action=raw",
+       "quote": "익으면 가운데 부분이 옆으로 갈라지며 6∼8개의 씨들이 밖으로 튕겨 나가 퍼진다"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "differ",
+      "url": "https://encykorea.aks.ac.kr/Article/E0055017",
+      "quote": "과실은 삭과(蒴果)로 방추형이고 5, 6개의 종자가 들어 있다.",
+      "gist": "한국민족문화대백과는 씨 5~6개, 영문 위키 Plantago asiatica 는 검은 씨 4개. 6~8개는 다음 카페 글에도 있으나 위키와 문구가 비슷해 독립 근거로 보기 어렵다"
+     }
+    }
+   ]
+  },
+  {
+   "id": 8700,
+   "hash": "597e2d3fce7d7d34",
+   "card": {
+    "question": "으깨져 세포가 터지면 항균 작용을 하는 알리신이 생기는 식재료는 무엇일까요?",
+    "answer": "마늘",
+    "also": [
+     "갈릭"
+    ],
+    "hint": "중앙아시아 초원에서 야생으로 자라던 것을 재배하기 시작했다는 견해가 일반적입니다.",
+    "explain": "단군 신화에서 환웅이 건넨 마늘을 다르게 풀이하는 견해도 있습니다. 『삼국유사』에서 마늘로 풀이하는 글자 ‘산’이 사실 달래를 가리켰을 거라는 견해도 있습니다.",
+    "path": "자연과학 > 식물 > 작물·과일",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "원산지 견해는 답을 모르는 사람을 마늘로 데려가지 않는다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "both",
+     "issues": [
+      {
+       "key": "E2",
+       "text": "",
+       "why": "두 문장이 같은 \"달래 견해\"를 되풀이하고 정답인 마늘 자체는 새로 알려 주는 것이 없다",
+       "by": "AB"
+      },
+      {
+       "key": "E3",
+       "text": "",
+       "why": "두 문장이 같은 \"달래 견해\"를 되풀이하고 정답인 마늘 자체는 새로 알려 주는 것이 없다",
+       "by": "A"
+      },
+      {
+       "key": "voice",
+       "text": "가리켰을 거라는 견해도 있습니다",
+       "why": "두 문장이 모두 '견해도 있습니다'로 끝나고 첫 문장은 둘째 문장을 되풀이한다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "마늘",
+    "갈릭",
+    "대산",
+    "호산"
+   ],
+   "values": {
+    "addAlso": [
+     "대산",
+     "호산"
+    ]
+   },
+   "known": []
+  },
+  {
+   "id": 286,
+   "hash": "11f97f6a7c3e8ad3",
+   "card": {
+    "question": "달이 태양을 완전히 가려 태양 바깥으로 퍼진 코로나를 볼 수 있는 천문 현상은 무엇일까요?",
+    "answer": "개기일식",
+    "also": [
+     "옹근일식"
+    ],
+    "hint": "길어도 약 7분 30초 동안 이어집니다.",
+    "explain": "1919년 5월 29일의 개기일식 관측은 아인슈타인의 이론을 확인하는 데 도움이 됐습니다.",
+    "path": "자연과학 > 천문·우주 > 우주 현상·관측",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "지속 시간 숫자는 답을 모르는 사람에게 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "개기일식",
+    "옹근일식"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "길어도 약 7분 30초",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "길어도 약 7분 30초",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%BC%EC%8B%9D&action=raw",
+       "quote": "개기일식이 이어지는 시간은 길어도 7분 30초 정도이다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "길어도 약 7분 30초",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%BC%EC%8B%9D&action=raw",
+       "quote": "개기일식이 이어지는 시간은 길어도 7분 30초 정도이다."
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Solar_eclipse&action=raw",
+      "quote": "totality will last 7 min 29 s"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1919년 5월 29일 일식 관측이 아인슈타인 이론 확인",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1919년 5월 29일 일식 관측이 아인슈타인 이론 확인",
+       "url": "https://en.wikipedia.org/w/index.php?title=Solar_eclipse_of_May_29%2C_1919&action=raw",
+       "quote": "The photographs taken during the eclipse of May 29, 1919, proved Einstein correct"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tests_of_general_relativity&action=raw",
+      "quote": "during the total [[solar eclipse of May 29, 1919]] … if general relativity had not been confirmed by Eddington and Dyson in 1919"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1919년 관측으로 상대성 이론 확인",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1919년 관측으로 상대성 이론 확인",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%BC%EC%8B%9D&action=raw",
+       "quote": "아인슈타인]]의 일반 상대성 이론에 따른 중력장에서의 빛의 [[굴절]]을 일식을 통하여 관측하였다"
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tests_of_general_relativity&action=raw",
+      "quote": "if general relativity had not been confirmed by Eddington and Dyson in 1919"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1919년의 날짜 5월 29일",
+     "ev": [
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "1919년의 날짜 5월 29일"
+      }
+     ],
+     "line": {
+      "key": "exp7",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tests_of_general_relativity&action=raw",
+      "quote": "during the total [[solar eclipse of May 29, 1919]]"
+     }
+    }
+   ]
+  },
+  {
+   "id": 5217,
+   "hash": "54f691b6d0503a77",
+   "card": {
+    "question": "맨눈으로도 보이는 우리은하의 이웃 큰 나선 은하로, 페르시아의 천문학자 알수피가 '작은 구름'이라고 기록한 천체는 무엇일까요?",
+    "answer": "안드로메다 은하",
+    "also": [
+     "안드로메다",
+     "M31",
+     "NGC 224",
+     "안드로메다 대성운",
+     "메시에 31",
+     "안드로메다 성운",
+     "안드로메다자리 대성운"
+    ],
+    "hint": "허블이 세페이드 변광성을 찾아 우리은하 밖에 있다는 논쟁을 매듭지었습니다.",
+    "explain": "예전에는 약 40억 년 뒤 우리은하와 정면충돌한다고 예측했습니다. 이후 가이아 관측 등을 반영한 계산에서는 합병 가능성이 훨씬 낮게 나왔습니다.",
+    "path": "자연과학 > 천문·우주 > 은하·우주론",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "허블과 세페이드 변광성의 역사는 답을 모르는 사람에게 은하 이름으로 이어지지 않는다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "안드로메다 은하",
+    "안드로메다",
+    "M31",
+    "NGC 224",
+    "안드로메다 대성운",
+    "메시에 31",
+    "안드로메다 성운",
+    "안드로메다자리 대성운"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "약 40억 년 뒤 충돌 예측",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "약 40억 년 뒤 충돌 예측",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%88%EB%93%9C%EB%A1%9C%EB%A9%94%EB%8B%A4_%EC%9D%80%ED%95%98&action=raw",
+       "quote": "37억 5천만 년 후에 충돌할 것으로 예측되는데"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Andromeda_Galaxy&action=raw",
+      "quote": "Andromeda was predicted to collide directly with the Milky Way in about 4 billion years"
+     }
+    },
+    {
+     "at": "rel",
+     "text": "가장 가까운 큰 은하",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "가장 가까운 큰 은하",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%88%EB%93%9C%EB%A1%9C%EB%A9%94%EB%8B%A4_%EC%9D%80%ED%95%98&action=raw",
+       "quote": "[[우리은하|우리 은하]]로부터 가장 가까운 큰 은하"
+      }
+     ],
+     "line": {
+      "key": "rel8",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Andromeda_Galaxy&action=raw",
+      "quote": "is the nearest major galaxy to the [[Milky Way]]"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "약 40억 년 충돌 예측",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "약 40억 년 충돌 예측",
+       "url": "https://en.wikipedia.org/w/index.php?title=Andromeda%E2%80%93Milky_Way_collision&action=raw",
+       "quote": "may occur in about 4.5 billion years between the two largest [[galaxies]] in the [[Local Group]]"
+      }
+     ],
+     "line": {
+      "key": "exp10",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Andromeda_Galaxy&action=raw",
+      "quote": "Andromeda was predicted to collide directly with the Milky Way in about 4 billion years"
+     }
+    }
+   ]
+  },
+  {
+   "id": 649,
+   "hash": "fec5db519a3a475b",
+   "card": {
+    "question": "한국의 들과 길가에서 흔히 보이며, 짐승의 꼬리처럼 생긴 이삭 때문에 이름이 붙은 풀은 무엇일까요?",
+    "answer": "강아지풀",
+    "also": [
+     "구미초",
+     "개꼬리풀"
+    ],
+    "hint": "곡식 조의 원종으로 알려진 식물입니다.",
+    "explain": "강아지풀은 한국어에서는 강아지 꼬리를 떠올리지만, 영어 이름은 green foxtail, 곧 ‘초록 여우꼬리’입니다.",
+    "path": "자연과학 > 식물 > 식물 이름의 유래",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "조의 원종이라는 계통 사실은 이름으로 이어지지 않는다",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "강아지풀",
+    "구미초",
+    "개꼬리풀",
+    "낭유",
+    "자주강아지풀"
+   ],
+   "values": {
+    "addAlso": [
+     "낭유",
+     "자주강아지풀"
+    ]
+   },
+   "known": []
+  },
+  {
+   "id": 653,
+   "hash": "23eddefd0db6d747",
+   "card": {
+    "question": "국화과 한해살이 화단 꽃으로, 여름 내내 백 일 가까이 꽃을 이어 피운다는 데서 이름이 붙은 것은 무엇일까요?",
+    "answer": "백일홍",
+    "also": [
+     "백일초"
+    ],
+    "hint": "북아메리카가 원산인 화단 꽃으로, 초여름부터 서리 내릴 때까지 여러 빛깔 꽃을 피웁니다.",
+    "explain": "배롱나무도 꽃이 오래 피어 '목백일홍'이라고도 부르지만, 국화과의 백일홍과는 다른 식물입니다.",
+    "path": "자연과학 > 식물 > 식물 이름의 유래",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "\"초여름부터 서리까지 피는 화단 꽃\"은 질문의 화단 꽃·백 일 개화를 다시 말한 것",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "백일홍",
+    "백일초",
+    "백일화"
+   ],
+   "values": {
+    "addAlso": [
+     "백일화"
+    ]
+   },
+   "known": []
+  },
+  {
+   "id": 1445,
+   "hash": "ed471b2a60a2bcfd",
+   "card": {
+    "question": "공간 자체가 늘어나 멀리 있는 은하일수록 더 빨리 멀어져 보이는 현상을 무엇이라 할까요?",
+    "answer": "우주 팽창",
+    "also": [
+     "우주의 팽창",
+     "팽창 우주"
+    ],
+    "hint": "이를 거꾸로 추적해 과거에는 지금보다 훨씬 조밀한 상태였다고 생각할 수 있습니다.",
+    "explain": "건포도 빵이 부풀 때 건포도 사이의 거리가 늘어나는 모습에 자주 빗댑니다.",
+    "path": "자연과학 > 천문·우주 > 은하·우주론",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "과거에 조밀했다는 말은 빅뱅에도 똑같이 맞아 갈래만 알려 준다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "우주 팽창",
+    "우주의 팽창",
+    "팽창 우주"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "건포도 빵에 자주 빗댐",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "건포도 빵에 자주 빗댐"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://astro101.wwu.edu/a101_hubble_pudding.html",
+      "quote": "the raisin pudding analogy which helps us to mentally picture how Hubble's Law relates to an expanding universe"
+     }
+    }
+   ]
+  },
+  {
+   "id": 9763,
+   "hash": "6a31f133631769a7",
+   "card": {
+    "question": "검게 익는 열매가 작은 설치류의 배설물을 닮아 이름이 붙은 생울타리용 나무는 무엇일까요?",
+    "answer": "쥐똥나무",
+    "also": [
+     "검정알나무"
+    ],
+    "hint": "열매는 ‘수랍과’라 하여 한방 약재로 씁니다.",
+    "explain": "쥐똥나무라는 이름은 검게 익는 열매의 생김새에서 왔습니다. 꽃이 피면 또 다른 특징이 드러납니다. 새로 난 가지 끝에 흰 꽃이 모여 피는데 향기가 진합니다.",
+    "path": "자연과학 > 식물 > 식물 이름의 유래",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "'수랍과'라는 낯선 약재 이름은 나무 이름으로 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "E2",
+       "text": "",
+       "why": "첫 문장이 질문의 이름 유래를 되풀이한다",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "쥐똥나무",
+    "검정알나무",
+    "수랍목",
+    "백랍나무"
+   ],
+   "values": {
+    "addAlso": [
+     "수랍목",
+     "백랍나무"
+    ]
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "열매는 수랍과, 한방 약재",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "열매는 수랍과, 한방 약재"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0053987",
+      "quote": "열매는 수랍과(水蠟果)라 하며 한방에서 약재로 사용한다."
+     }
+    },
+    {
+     "at": "hint",
+     "text": "열매를 '수랍과'라 하는 약재 — 사전의 수랍목(=쥐똥나무)만 확인",
+     "ev": [
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "열매를 '수랍과'라 하는 약재 — 사전의 수랍목(=쥐똥나무)만 확인"
+      }
+     ],
+     "line": {
+      "key": "hint8",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0053987",
+      "quote": "열매는 수랍과(水蠟果)라 하며 한방에서 약재로 사용한다."
+     }
+    }
+   ]
+  },
+  {
+   "id": 9823,
+   "hash": "d1f640f0dd444fcb",
+   "card": {
+    "question": "원자 번호가 33번이고 한때 ‘왕들의 독’이라는 별명으로 불린 원소는 무엇일까요?",
+    "answer": "비소",
+    "also": [
+     "As"
+    ],
+    "hint": "1830년대에는 이 원소가 들어 있는지 가려내는 화학 검사가 등장했습니다.",
+    "explain": "비소는 독으로 악명이 높았지만 19세기에는 먹을거리의 색을 내는 데도 쓰였습니다. 셸레 그린이라 불린 초록 안료에 비소가 들어 있었고, 당시에 이 안료를 넣어 사탕에 색을 입혔습니다.",
+    "path": "자연과학 > 화학·원소 > 주기율표",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "검사가 등장한 연도는 검사 역사를 아는 사람만 답으로 이어진다. 독살 · 살충제 같은 장면이 없다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "비소",
+    "As"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "원자 번호 33 · 왕들의 독",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "원자 번호 33 · 왕들의 독",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B9%84%EC%86%8C&action=raw",
+       "quote": "[[원자 번호]]는 33이다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "원자 번호 33번",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B9%84%EC%86%8C&action=raw",
+       "quote": "원자 번호]]는 33이다"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Arsenic&action=raw",
+      "quote": "[[atomic number]] 33 … has been called the \"poison of kings\" and the \"king of poisons\""
+     }
+    },
+    {
+     "at": "hint",
+     "text": "1830년대 검출 검사 등장",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1830년대 검출 검사 등장",
+       "url": "https://en.wikipedia.org/w/index.php?title=Arsenic&action=raw",
+       "quote": "until the advent in the 1830s of the [[Marsh test]], a sensitive chemical test for its presence"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1830년대 검출 화학 검사",
+       "url": "https://en.wikipedia.org/w/index.php?title=Arsenic&action=raw",
+       "quote": "until the advent in the 1830s of the [[Marsh test]], a sensitive chemical test for its presence"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Marsh_test&action=raw",
+      "quote": "first published in 1836"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "19세기 사탕 색소 셸레 그린",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "19세기 사탕 색소 셸레 그린",
+       "url": "https://en.wikipedia.org/w/index.php?title=Arsenic&action=raw",
+       "quote": "was used in the 19th century as a [[food dye|coloring agent]] in [[sweets]]"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Scheele's_green&action=raw",
+      "quote": "Scheele's green was also used as a [[food dye]] for [[sweets]] such as green [[blancmange]], a favorite of traders in 19th-century [[Greenock]]"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "19세기 셸레 그린을 사탕 색소로 씀",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "19세기 셸레 그린을 사탕 색소로 씀",
+       "url": "https://en.wikipedia.org/w/index.php?title=Arsenic&action=raw",
+       "quote": "was used in the 19th century as a [[food dye|coloring agent]] in [[sweets]]"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Scheele's_green&action=raw",
+      "quote": "Scheele's green was also used as a [[food dye]] for [[sweets]] such as green [[blancmange]], a favorite of traders in 19th-century [[Greenock]]"
+     }
+    }
+   ]
+  }
+ ]
+}
