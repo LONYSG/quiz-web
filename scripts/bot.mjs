@@ -1431,7 +1431,8 @@ async function scenarioLobby() {
 
   // ── 1. 경험률 (Q-12)
   log('\n[1] 경험률');
-  await host.waitFor(() => host.snapshot.experienceRates !== null, 6000, '경험률 수신');
+  // ★ R176 — 첫 신호는 방장 혼자일 때의 값(1명)일 수 있다(서버가 바쁠 때 실제로 걸림) → 두 사람 값이 올 때까지
+  await host.waitFor(() => host.snapshot.experienceRates?.length === 2, 6000, '경험률 수신').catch(() => {});
   const rates = host.snapshot.experienceRates;
   expect('경험률이 참가자 수만큼 온다', rates.length, 2);
   // ★ 분모가 0이면 백분율 계산에서 0으로 나누기가 발생한다. 반드시 확인한다.

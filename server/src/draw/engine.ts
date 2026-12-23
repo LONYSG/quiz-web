@@ -46,7 +46,7 @@ import type { Player, Room } from '../rooms/types.js';
 import { broadcastPlayers, finishGame } from '../game/question.js';
 import { ambiguousHint, drawTopics, type TopicSet, type TopicStore } from '../db/topics.js';
 import { insertDrawRound, recordDrawExperience, recordDrawKing } from '../db/draw.js';
-import { weightedPick } from '../liar/engine.js';
+import { freshSets, weightedPick } from '../liar/engine.js';
 import { broadcastSystem } from '../rooms/systemChat.js';
 import { logErr } from '../log.js';
 import { config } from '../config.js';
@@ -216,10 +216,9 @@ export function pickDrawWord(
     sets = drawTopics(store).filter((s) => s.items.some(ok));
   }
   if (!sets.length) return null;
-  const pool = sets.filter((s) => s.topic !== lastTopic);
-  const usable = pool.length ? pool : sets;
-  const set = weightedPick(usable, (s) => s.items.filter(ok).length);
   const seen = (id: string) => participants.filter((a) => experienced.get(a)?.has(`draw|${id}`)).length;
+  // ★★★ R176 — 모두 안 본 제시어가 남은 세트만(freshSets) · 난이도 섞기가 먼저
+  const set = weightedPick(freshSets(sets, ok, seen, lastTopic), (s) => s.items.filter(ok).length);
   const items = shuffle(set.items.filter(ok)).sort((a, b) => seen(a.id) - seen(b.id));
   return { set, item: items[0]! };
 }
@@ -695,6 +694,23 @@ export function drawChatGate(room: Room, accountId: string, text: string): DrawC
 // ─────────────────────────────────────────────────────────────────────────────
 // 끝
 // ─────────────────────────────────────────────────────────────────────────────
+/** 본 제시어 표시(메모리 — 이 판의 다음 고르기) · 새로 본 것이면 true */
+function markSeen(run: DrawRun, accountId: string, itemId: string): boolean {
+  let s = run.experienced.get(accountId);
+  if (!s) run.experienced.set(accountId, (s = new Set()));
+  if (s.has(`draw|${itemId}`)) return false;
+  s.add(`draw|${itemId}`);
+  return true;
+}
+
+/** ★★★ R176 — 정답 알림 중에 들어온(돌아온) 사람도 제시어를 봤다(퀴즈 recordResolvedWitness 와 같은 규칙) */
+export function drawWitness(room: Room, accountId: string): void {
+  const run = room.game?.draw;
+  const r = run?.cur;
+  if (!run || !r || room.state !== 'DRAW' || r.phase !== 'reveal' || run.king || !markSeen(run, accountId, r.itemId)) return;
+  void recordDrawExperience([accountId], r.itemId).catch((err) => logErr('[draw] ★ 경험 기록 실패:', err));
+}
+
 function endRound(room: Room, r: DrawRound, now: number): void {
   const run = room.game?.draw;
   if (!run || r.phase === 'reveal') return;
@@ -716,11 +732,7 @@ function endRound(room: Room, r: DrawRound, now: number): void {
   run.done += 1;
   run.gallery.push({ no: r.no, drawer: r.drawer, keyword: r.keyword, solvedMs: r.solved[0]?.ms ?? null, ops: drawThumb(r.strokes) });
   r.nextDrawer = run.done < run.roundsTotal ? drawTurn(run, room.players.values(), false) : null;
-  for (const a of r.participants) {
-    let s = run.experienced.get(a);
-    if (!s) run.experienced.set(a, (s = new Set()));
-    s.add(`draw|${r.itemId}`);
-  }
+  for (const a of r.participants) markSeen(run, a, r.itemId);
   // ★ R101 — 선착순이라 맞힌 사람은 0 · 1명(포기는 'none' — 기록 칸을 늘리지 않음 · 서버 로그에 포기 표시)
   const guessers = r.participants.filter((a) => a !== r.drawer).length;
   const outcome = r.solved.length === 0 ? 'none' : r.solved.length >= guessers ? 'all' : 'some';

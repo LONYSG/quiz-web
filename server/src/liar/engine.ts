@@ -196,13 +196,25 @@ export function pickLiarWord(
   if (sets.length === 0) return null;
   // ★ R088 — 바보형은 fool 이 있는 항목만
   const ok = (x: TopicSet['items'][number]) => x.liar && !usedItems.has(x.id) && (mode !== 'fool' || (x.fool?.length ?? 0) > 0);
-  const pool = sets.filter((s) => s.topic !== lastTopic && s.items.some(ok));
-  const usable = pool.length ? pool : sets.filter((s) => s.items.some(ok));
+  const seen = (id: string) => participants.filter((a) => experienced.get(a)?.has(`liar|${id}`)).length;
+  const usable = freshSets(sets, ok, seen, lastTopic);
   if (!usable.length) return null;
   const set = weightedPick(usable, (s) => s.items.filter(ok).length);
-  const seen = (id: string) => participants.filter((a) => experienced.get(a)?.has(`liar|${id}`)).length;
   const items = shuffle(set.items.filter(ok)).sort((a, b) => seen(a.id) - seen(b.id));
   return { set, item: items[0]! };
+}
+
+/**
+ * ★★★ R176 (찬종 12-23 "중간 참여자까지 합해서 모두 안들어본 노래를 우선적으로" — 제시어도 같은 뜻) — 고를 수 있는 세트: **본 사람이 가장 적은 제시어가 남은 세트만** · 그 안에서 바로 앞 세트 피함.
+ *   옛 코드는 세트를 먼저 뽑고 그 안에서만 안 본 것을 찾아, 다 본 주제가 뽑히면 다른 주제에 안 본 것이 남아 있어도 본 것이 나왔다. 모든 세트에 안 본 것이 있으면 전과 같다.
+ */
+export function freshSets(sets: readonly TopicSet[], ok: (x: TopicSet['items'][number]) => boolean, seen: (id: string) => number, lastTopic: string | null): TopicSet[] {
+  const least = sets.map((s) => s.items.reduce((m, x) => (ok(x) ? Math.min(m, seen(x.id)) : m), Infinity));
+  const min = Math.min(...least);
+  if (min === Infinity) return [];
+  const fresh = sets.filter((_, i) => least[i] === min);
+  const other = fresh.filter((s) => s.topic !== lastTopic);
+  return other.length ? other : fresh;
 }
 
 /** ★ R088 (D-345 · 18 §12 "제시어 추첨 = 항목 수 가중") — 남은 항목 수에 비례해 세트를 고른다 */
@@ -769,6 +781,23 @@ function endFinal(room: Room, r: LiarRound, now: number): void {
   toVerdict(room, r, now, { kind: 'alive', who: accused, next: r.bout >= T.VOTE_BOUTS ? 'guess' : 'discuss', from: 'final' });
 }
 
+/** 본 제시어 표시(메모리 — 이 판의 다음 고르기) · 새로 본 것이면 true */
+function markSeen(run: LiarRun, accountId: string, itemId: string): boolean {
+  let s = run.experienced.get(accountId);
+  if (!s) run.experienced.set(accountId, (s = new Set()));
+  if (s.has(`liar|${itemId}`)) return false;
+  s.add(`liar|${itemId}`);
+  return true;
+}
+
+/** ★★★ R176 — 공개 중에 들어온(돌아온) 사람도 키워드를 봤다(퀴즈 recordResolvedWitness 와 같은 규칙) */
+export function liarWitness(room: Room, accountId: string): void {
+  const run = room.game?.liar;
+  const r = run?.cur;
+  if (!run || !r || room.state !== 'LIAR' || r.phase !== 'reveal' || !markSeen(run, accountId, r.itemId)) return;
+  void recordLiarExperience([accountId], r.itemId).catch((err) => logErr('[liar] ★ 경험 기록 실패:', err));
+}
+
 function endRound(room: Room, r: LiarRound, now: number): void {
   const run = room.game?.liar;
   if (!run || r.phase === 'reveal') return;
@@ -791,11 +820,9 @@ function endRound(room: Room, r: LiarRound, now: number): void {
   setPhase(r, 'reveal', now, T.REVEAL_MS);
   run.done += 1;
   // 기록 — 라운드 한 행 · 경험(참가자 전원 — 키워드를 본 것이다 · 라이어도 공개 때 봤다)
-  for (const a of r.participants) {
-    let s = run.experienced.get(a);
-    if (!s) run.experienced.set(a, (s = new Set()));
-    s.add(`liar|${r.itemId}`);
-  }
+  //   ★★★ R176 — 구경하던 도중 입장자도 공개 때 키워드를 본다 → 본 것으로 남긴다(liar_rounds 참가자는 그대로)
+  const witnesses = [...new Set([...r.participants, ...[...room.players.values()].filter((p) => p.connected).map((p) => p.accountId)])];
+  for (const a of witnesses) markSeen(run, a, r.itemId);
   const gameId = room.game?.gameId ?? null;
   void insertLiarRound({
     gameId,
@@ -817,7 +844,7 @@ function endRound(room: Room, r: LiarRound, now: number): void {
     foolWord: r.foolWord,
     appeal: r.appeal,
   }).catch((err) => logErr('[liar] ★ 라운드 기록 실패:', err));
-  void recordLiarExperience(r.participants, r.itemId).catch((err) => logErr('[liar] ★ 경험 기록 실패:', err));
+  void recordLiarExperience(witnesses, r.itemId).catch((err) => logErr('[liar] ★ 경험 기록 실패:', err));
   console.log(`[liar] ${room.id} 라운드 ${r.no} 끝 — ${outcome}${r.guessOk ? ' · 키워드 맞힘' : ''}${r.appeal ? ` · 이의제기 ${r.appeal.passed ? '인정' : '기각'}(${r.appeal.yes} : ${r.appeal.no})` : ''}`);
   broadcast(room);
 }

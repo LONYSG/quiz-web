@@ -27,6 +27,36 @@ export function makeR174({ Bot, withDb, sleep, expectTrue, answersForText, realI
   }
   const got = (x, ms = 5000) => x.host.waitFor(() => x.scoreOf(x.late) > 0, ms, '점수').then(() => true, () => false);
 
+  // ★★★ R176 — 도중 입장자는 제시어를 거의 다 봤다(캐치 난이도마다 · 라이어 전체에서 몇 개만 안 봄) → 들어온 뒤 고른 제시어가 모두 안 본 것인가
+  const seenRig = (kind, keep) => {
+    const rig = { fresh: [], gid: null };
+    rig.ready = ({ late, idOf, bots }) => withDb(async (c) => {
+      bots[0].socket.on('game.started', (p) => (rig.gid = p.gameId));
+      await c.query('DELETE FROM minigame_item_experiences WHERE minigame_key = $1 AND account_id = ANY($2::bigint[])', [kind, bots.map(idOf)]);
+      const rows = (await c.query(`SELECT t.id, COALESCE(t.diff, 2) d FROM topic_items t JOIN topic_sets s USING (topic) WHERE t.active AND s.active AND t.${kind} AND s.${kind} ORDER BY random()`)).rows;
+      const n = {};
+      rig.fresh = rows.filter((r) => { const k = kind === 'draw' ? r.d : 0; n[k] = (n[k] ?? 0) + 1; return n[k] <= keep; }).map((r) => r.id);
+      await c.query('INSERT INTO minigame_item_experiences (account_id, minigame_key, item_key) SELECT $1::bigint, $2, x FROM unnest($3::text[]) x ON CONFLICT DO NOTHING', [idOf(late), kind, rows.map((r) => r.id).filter((id) => !rig.fresh.includes(id))]);
+    });
+    /** 판이 끝난 뒤 — 들어온 다음 판부터의 제시어 · 최종 순위 · 뒷정리 */
+    rig.check = async (x, name, rounds) => {
+      await sleep(1200);
+      await withDb(async (c) => {
+        const items = (await c.query(`SELECT round, item_id FROM ${kind}_rounds WHERE game_id = $1 ORDER BY round`, [rig.gid])).rows;
+        const later = items.filter((r) => r.round > 1).map((r) => r.item_id);
+        expectTrue(`★★★ ${name} — 들어온 뒤 고른 제시어가 모두 도중 입장자까지 안 본 것(R176)`, later.length === rounds - 1 && later.every((id) => rig.fresh.includes(id)), JSON.stringify({ items, fresh: rig.fresh.length }));
+        const rows = (await c.query('SELECT account_id::text a, final_rank r, final_score s, is_midgame_join m FROM game_players WHERE game_id = $1', [rig.gid])).rows;
+        const mine = rows.find((r) => r.a === x.idOf(x.late));
+        const want = x.host.since(x.g, 'game.result')[0]?.payload.ranking.find((r) => r.accountId === x.idOf(x.late));
+        expectTrue(`★★★ ${name} — 도중 입장자의 최종 순위 · 점수가 기록에 남음(R176)`, rows.length === x.bots.length && mine?.m === true && !!want && mine.r === want.rank && mine.s === want.score, JSON.stringify({ rows, want }));
+        const saw = (await c.query('SELECT 1 FROM minigame_item_experiences WHERE minigame_key = $1 AND account_id = $2 AND item_key = $3', [kind, x.idOf(x.late), items[0]?.item_id])).rows.length;
+        expectTrue(`★★ ${name} — 들어온 그 판의 제시어도 본 기록에 남음(R176)`, saw === 1, items[0]?.item_id);
+        await c.query('DELETE FROM minigame_item_experiences WHERE minigame_key = $1 AND account_id = ANY($2::bigint[])', [kind, x.bots.map(x.idOf)]);
+      });
+    };
+    return rig;
+  };
+
   async function quiz() {
     const x = await open('R174 퀴즈', 2, { questionCount: 5, mode: 'quiz', minigames: false });
     await x.host.waitFor(() => x.host.since(x.g, 'question.started').length > 0, 15000, '문제');
@@ -38,8 +68,11 @@ export function makeR174({ Bot, withDb, sleep, expectTrue, answersForText, realI
   }
 
   async function draw() {
-    const x = await open('R174 캐치', 3, { questionCount: 5, mode: 'draw', minigameRounds: 3 });
+    const rig = seenRig('draw', 4);
+    const x = await open('R174 캐치', 3, { questionCount: 5, mode: 'draw', minigameRounds: 3 }, rig.ready);
     const views = [];
+    let now = null;
+    x.host.socket.on('draw.state', (p) => (now = p.draw));
     for (const b of x.bots) b.socket.on('draw.state', (p) => p.draw?.keyword && views.push(p.draw));
     await x.host.waitFor(() => views.length > 0, 15000, '그림');
     const v = views[0];
@@ -56,11 +89,21 @@ export function makeR174({ Bot, withDb, sleep, expectTrue, answersForText, realI
     const ok = await got(x);
     expectTrue('★★★ 캐치 — 들어온 그 그림을 맞혀 점수 +1', ok && x.scoreOf(x.late) === 1, `점수 ${x.scoreOf(x.late)}`);
     expectTrue('캐치 — "정답이 들어간 말은 보낼 수 없어요" 거절이 없다', !x.late.since(m, 'chat.rejected').length, '');
+    // 남은 두 그림은 포기로 넘기고 그림왕 투표는 모두 건너뛴다
+    const over = () => x.host.since(x.g, 'game.result').length > 0;
+    const end = Date.now() + 45000;
+    while (!over() && Date.now() < end) {
+      if (now?.phase === 'king') for (const b of x.bots) b.socket.emit('draw.kingVote', { no: null });
+      else if (now?.phase === 'draw' && now.round > 1) x.bots.find((b) => x.idOf(b) === now.drawer)?.socket.emit('draw.giveUp', {});
+      await sleep(300);
+    }
+    await rig.check(x, '캐치', 3);
     await x.close();
   }
 
   async function liar() {
-    const x = await open('R174 라이어', 3, { questionCount: 5, mode: 'liar', minigameRounds: 2, liarMode: 'basic', liarLaps: 1 });
+    const rig = seenRig('liar', 4);
+    const x = await open('R174 라이어', 3, { questionCount: 5, mode: 'liar', minigameRounds: 2, liarMode: 'basic', liarLaps: 1 }, rig.ready);
     let v = null; const rej = [];
     x.late.socket.on('liar.state', (p) => p.liar && (v = p.liar));
     x.late.socket.on('liar.rejected', (p) => rej.push(p.reason));
@@ -77,6 +120,9 @@ export function makeR174({ Bot, withDb, sleep, expectTrue, answersForText, realI
     const end = Date.now() + 45000;
     while (v?.round !== 2 && Date.now() < end) { x.host.socket.emit('liar.testStep', {}); await sleep(150); }
     expectTrue('★★★ 라이어 — 다음 판부터 참가', v?.round === 2 && v.spectating === false && v.participants.includes(x.idOf(x.late)), JSON.stringify({ r: v?.round, sp: v?.spectating }));
+    const end2 = Date.now() + 45000;
+    while (!x.host.since(x.g, 'game.result').length && Date.now() < end2) { x.host.socket.emit('liar.testStep', {}); await sleep(150); }
+    await rig.check(x, '라이어', 2);
     await x.close();
   }
 

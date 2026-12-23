@@ -109,10 +109,10 @@ import { emojiAllowedOn, emojiIdOfChar, isEmojiId, isSpecialEmoji, ownedEmojiIds
 import { broadcastSystem } from '../rooms/systemChat.js';
 import type { Room } from '../rooms/types.js';
 import { currentSeq, nextSeq } from '../seq.js';
-import { liarAppeal, liarAppealVote, liarChatGate, liarDiscussEnd, liarFinal, liarHostVote, liarTestFirstSpeaker, liarTestNextLiar, liarTestStep, liarVote } from '../liar/engine.js';
+import { liarWitness, liarAppeal, liarAppealVote, liarChatGate, liarDiscussEnd, liarFinal, liarHostVote, liarTestFirstSpeaker, liarTestNextLiar, liarTestStep, liarVote } from '../liar/engine.js';
 import { joinSongRun, noteSongFail, recordSongWitness } from '../song/mode.js';
 import { friendGate, hiddenFor, publicClosed, siteOf } from '../site.js';
-import { drawChatGate, drawClear, drawFill, drawGiveUp, drawHint, drawJoin, drawKingVote, drawTestLongWord, drawTestNextDrawer, drawTestStep, drawRedo, drawReroll, drawStroke, drawUndo, rerollCostNow, rerollTicket, rerollUsedUp } from '../draw/engine.js';
+import { drawChatGate, drawClear, drawFill, drawGiveUp, drawHint, drawJoin, drawKingVote, drawTestLongWord, drawTestNextDrawer, drawTestStep, drawRedo, drawReroll, drawStroke, drawUndo, drawWitness, rerollCostNow, rerollTicket, rerollUsedUp } from '../draw/engine.js';
 import { setSpendAmount, spendPoints } from '../db/points.js';
 import {
   on,
@@ -1606,7 +1606,10 @@ async function onMidgameJoin(
     // ★★★ R174 — 노래 판이면 노래 들은 기록('song|<id>' — 시작 때와 같은 키)을 불러온다: 다음 곡은 그때그때 고르므로(pickNextSong) 이 뒤에 고르는 곡부터 이 사람까지 합쳐 "안 들어 본 곡 먼저"가 된다.
     //   이 판의 참가자 기록(minigame_players)에도 넣는다 — 시작 명단만 있어 도중 입장자의 최종 순위가 남지 않았다.
     if (game.song) joinSongRun(game.song, { accountId: player.accountId, device: deviceOf(player.accountId), colorIndex: player.colorIndex });
-    const loaded = game.song ? await loadAllItemExperiences([player.accountId]) : await loadExperienced([player.accountId]);
+    // ★★★ R176 — 캐치마인드 · 라이어도 같은 길: 본 제시어('draw|<id>' · 'liar|<id>')는 그 판의 목록(run.experienced)에 있다. 옛 코드는 퀴즈 기록만 불러 제시어 고르기가 시작 명단만 봤다.
+    //   제시어는 판(그림)마다 그때 고르고 미리 골라 둔 것이 없어, 합치기만 하면 다음 고르기([다른 제시어] 포함)부터 바로 된다.
+    const topicRun = game.draw ?? game.liar;
+    const loaded = game.song || topicRun ? await loadAllItemExperiences([player.accountId]) : await loadExperienced([player.accountId]);
     const set = loaded.get(player.accountId) ?? new Set<string>();
     // ★ R052 — 퀴즈류 미니게임 경험도 (다음 미니게임 문항 선정에 쓴다)
     const mq = game.minigameQuiz;
@@ -1618,8 +1621,9 @@ async function onMidgameJoin(
     if (room.game !== game) return;
     if (!room.players.has(player.accountId)) return;
     // ★★★ R174 — 덮지 않고 합친다: 불러오는 사이(또는 나갔다 오기 전에) 이 판에서 보고 들은 것이 메모리에만 있을 수 있다
-    for (const k of game.experienced.get(player.accountId) ?? []) set.add(k);
-    game.experienced.set(player.accountId, set);
+    const seenMap = topicRun ? topicRun.experienced : game.experienced;
+    for (const k of seenMap.get(player.accountId) ?? []) set.add(k);
+    seenMap.set(player.accountId, set);
 
     // ★ 현재 문제의 경험자 집합을 갱신한다
     const q = room.currentQuestion;
@@ -1644,6 +1648,9 @@ async function onMidgameJoin(
  */
 function recordResolvedWitness(room: NonNullable<ReturnType<typeof getRoom>>, accountId: string): void {
   const game = room.game;
+  // ★★★ R176 — 캐치마인드 정답 알림 · 라이어 공개 중이면 그 제시어(각 엔진이 단계를 본다)
+  if (game?.draw) return drawWitness(room, accountId);
+  if (game?.liar) return liarWitness(room, accountId);
   const q = room.currentQuestion;
   if (!game || !q || room.state !== 'QUESTION_RESOLVED' || !q.resolved) return;
   // ★ 중단(정답 미공개)된 문제는 기록하지 않는다 (Q-47)
