@@ -1,0 +1,4487 @@
+{
+ "done": true,
+ "note": "gpt 가 다시 쓴 98장 검수(V170 2부) · need 2장(10703 · 5067)은 검수 안 함 · blind 는 Haiku(before = 원래 글 · after = 새 글)",
+ "count": {
+  "pass": 83,
+  "back": 15
+ },
+ "cards": [
+  {
+   "id": 10815,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "question",
+     "sentence": "화가 에두아르 마네의 그림 속 바에는 여성 바텐더가 거울 앞에 서 있습니다.",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    },
+    {
+     "field": "question",
+     "sentence": "이 바가 있던 파리의 뮤직홀은 어디일까요?",
+     "from": [
+      "F1",
+      "F2"
+     ],
+     "ok": true
+    },
+    {
+     "field": "hint",
+     "sentence": "조세핀 베이커가 모조 바나나를 줄줄이 단 치마를 입고 춤을 춰 화제를 모은 무대입니다.",
+     "from": [
+      "F3"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "바나나 치마를 입고 춤춘 조세핀 베이커 → 그 파리 무대 → 폴리 베르제르",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "grade": 4,
+   "batch": "01",
+   "reviewer": "v1",
+   "blind": {
+    "before": {
+     "a1": "폴리 베르제르",
+     "a2": "폴리 베르제르",
+     "link": "힌트의 「파리 9구 리셰 거리 · 처음에는 오페라 극장으로 지음」 → 마네가 그린 폴리 베르제르 극장을 떠올렸다"
+    },
+    "after": {
+     "a1": "폴리 베르제르 극장",
+     "a2": "폴리 베르제르 극장",
+     "link": "조세핀 베이커가 모조 바나나 치마로 춤춘 무대 → 파리 폴리 베르제르 극장"
+    }
+   }
+  },
+  {
+   "id": 9102,
+   "verdict": "back",
+   "problems": [
+    {
+     "field": "hint",
+     "type": "translate",
+     "text": "마치 수줍어서 서로를 피하는 듯합니다",
+     "why": "‘피하다’가 답의 ‘기피’를 그대로 풀어 준다(금지 글자 ‘기피·회피’의 말뜻 풀이). 장면도 질문의 ‘서로 닿지 않고’를 되풀이한다. 고침: ‘피하는’을 빼고 영어 이름 ‘수줍음’과 ‘같은 종끼리 가장 흔함’으로",
+     "use": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "다 자란 나무들이 마치 수줍어서 서로를 피하는 듯합니다.",
+     "from": [
+      "F1",
+      "F2"
+     ],
+     "ok": true
+    },
+    {
+     "field": "hint",
+     "sentence": "같은 종의 나무들 사이에서 가장 흔히 볼 수 있습니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "수줍어서 서로 피하는 나무 → ‘피함’이라는 말뜻 → 수관 ‘기피’",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "01",
+   "reviewer": "v1",
+   "blind": {
+    "before": {
+     "a1": "수관 기피",
+     "a2": "수관 기피",
+     "link": "없음 — 관련된 이야기지만 답으로 이어지지 않음"
+    },
+    "after": {
+     "a1": "수관 기피",
+     "a2": "수관 기피",
+     "link": "힌트의 다 자란 나무들이 서로를 피하는 듯 · 같은 종에서 흔함 → 나뭇가지 사이 틈 = 수관 기피"
+    }
+   }
+  },
+  {
+   "id": 6233,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "원두를 갈아 내릴 필요가 없고 오래 두고 마실 수 있습니다.",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    },
+    {
+     "field": "hint",
+     "sentence": "제2차 세계대전 때 미군 전투식량에도 들어갔습니다.",
+     "from": [
+      "F3"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "인스턴트 커피는 한 번 내린 커피에서 물기를 없애 가루나 알갱이로 만듭니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "커피 추출액을 얼려 말리면 동결 건조, 뜨거운 바람 속에 뿜어 말리면 분무 건조입니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "미군 전투식량에 든 커피, 내릴 필요 없는 커피 → 인스턴트 커피",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "01",
+   "reviewer": "v1",
+   "blind": {
+    "before": {
+     "a1": "인스턴트 커피",
+     "a2": "인스턴트 커피",
+     "link": "힌트의 「1963년 동결 건조 제품 첫 출시」 → 가루를 녹여 마시는 인스턴트 커피를 떠올렸다"
+    },
+    "after": {
+     "a1": "인스턴트 커피",
+     "a2": "인스턴트 커피",
+     "link": "제2차 세계대전 때 미군 전투식량에 든 커피 → 인스턴트 커피"
+    }
+   }
+  },
+  {
+   "id": 13547,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "question",
+     "sentence": "옛 기와집에서 솟을대문 양옆으로 길게 늘어선 종들의 방을 통틀어 이르는 말은 무엇일까요?",
+     "from": [
+      "F1",
+      "F2"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "급히 달아난다는 관용 표현 → ‘줄행랑을 치다’ → 줄행랑",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "답 없이 읽은 사람은 ‘행랑’이라 답함. ‘길게 늘어선’과 잠긴 힌트로만 갈리며 ‘통틀어’는 행랑채 쪽으로 읽힐 여지가 있음",
+   "grade": 3,
+   "batch": "01",
+   "reviewer": "v1",
+   "blind": {
+    "before": {
+     "a1": "행랑채",
+     "a2": "행랑채",
+     "link": "관용 표현 '행랑 불 난 듯'의 '행랑' → 대문 옆 종들이 살던 행랑채를 떠올리게 했다"
+    },
+    "after": {
+     "a1": "행랑",
+     "a2": "행랑",
+     "link": "힌트의 ‘행랑(을) 놓다’(급히 달아나다) 관용 표현 → 솟을대문 옆 종들의 방 = 행랑(行廊)"
+    }
+   }
+  },
+  {
+   "id": 9521,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "2월 29일에 태어난 사람은 이런 해에만 달력에서 자기 생일을 찾을 수 있습니다.",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "2월 29일생의 생일 → 2월 29일이 있는 해 → 윤년",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "01",
+   "reviewer": "v1",
+   "blind": {
+    "before": {
+     "a1": "윤년",
+     "a2": "윤년",
+     "link": "없음 — 질문을 다시 말함"
+    },
+    "after": {
+     "a1": "윤년",
+     "a2": "윤년",
+     "link": "힌트의 2월 29일 생일 → 2월 29일이 있는 해 = 윤년"
+    }
+   }
+  },
+  {
+   "id": 868,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "explain",
+     "sentence": "가노 지고로는 유도 실력을 흰 띠와 검은 띠, 단(段)으로 구분하는 방식을 도입한 인물로 꼽힙니다.",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "유도와 검도를 일본 공립학교 수업에 넣는 데도 큰 역할을 했습니다.",
+     "from": [
+      "F3"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "01",
+   "reviewer": "v1",
+   "blind": {
+    "before": {
+     "a1": "가노 지고로",
+     "a2": "가노 지고로",
+     "link": "힌트의 「아시아 사람으로 처음 IOC 위원」 → 유도를 세운 가노 지고로를 떠올렸다"
+    },
+    "after": {
+     "a1": "가노 지고로",
+     "a2": "가노 지고로",
+     "link": "힌트의 아시아 최초 IOC 위원 → 유도를 세운 일본 교육자 = 가노 지고로"
+    }
+   }
+  },
+  {
+   "id": 1866,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "question",
+     "sentence": "의회가 총리와 장관들에게 더는 국정을 맡기지 않겠다는 뜻을 표결로 밝힙니다.",
+     "from": [
+      "F1",
+      "F2"
+     ],
+     "ok": true
+    },
+    {
+     "field": "question",
+     "sentence": "법을 어긴 일이 없어도 이들을 물러나게 할 수 있는 이 제도는 무엇일까요?",
+     "from": [
+      "F3",
+      "F2"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "통과되면 내각이 해산·총사직(잠긴 힌트) → 내각 불신임",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "답 없이 읽은 사람의 ‘불신임투표’가 인정 답에 없음(인정 답 검토)",
+   "grade": 3,
+   "batch": "01",
+   "reviewer": "v1",
+   "blind": {
+    "before": {
+     "a1": "불신임 투표",
+     "a2": "불신임 투표",
+     "link": "없음 — 질문을 다시 말함"
+    },
+    "after": {
+     "a1": "불신임투표",
+     "a2": "불신임투표",
+     "link": "힌트의 가결 시 내각이 의회를 해산하거나 총사직 → 의회가 정부를 믿지 않는다고 표결하는 제도 = 불신임투표"
+    }
+   }
+  },
+  {
+   "id": 1788,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "question",
+     "sentence": "감염병이 여러 대륙으로 번져 환자 수가 급격히 늘어나는 상황을 가리키는 말은 무엇일까요?",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "WHO가 2020년 3월 코로나19를 규정한 말 → 팬데믹",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "grade": 1,
+   "batch": "01",
+   "reviewer": "v1",
+   "blind": {
+    "before": {
+     "a1": "팬데믹",
+     "a2": "팬데믹",
+     "link": "힌트의 「WHO가 2020년 3월 코로나19 확산을 이 말로 규정」 → 팬데믹을 떠올렸다"
+    },
+    "after": {
+     "a1": "팬데믹",
+     "a2": "팬데믹",
+     "link": "힌트의 WHO가 2020년 3월 코로나19 확산을 규정한 말 → 여러 대륙으로 번진 감염병 = 팬데믹"
+    }
+   }
+  },
+  {
+   "id": 12406,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "선인장과 용설란은 물론 파인애플도 이런 방식으로 광합성을 합니다.",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "선인장·용설란·파인애플의 광합성 → CAM 식물",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "01",
+   "reviewer": "v1",
+   "blind": {
+    "before": {
+     "a1": "CAM 식물",
+     "a2": "CAM 식물",
+     "link": "힌트의 「가장 덥고 건조할 때 기공을 닫아 물을 아낌」 → 밤에 CO₂를 저장하는 CAM 식물을 떠올렸다"
+    },
+    "after": {
+     "a1": "CAM 식물",
+     "a2": "CAM 식물",
+     "link": "힌트의 선인장 · 용설란 · 파인애플 → 밤에 이산화탄소를 말산으로 저장하는 식물 = CAM 식물"
+    }
+   }
+  },
+  {
+   "id": 3397,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "explain",
+     "sentence": "르 코르뷔지에는 기둥으로 1층을 띄우는 필로티, 가로로 긴 창, 옥상 정원 등을 ‘새로운 건축의 다섯 가지 요소’로 꼽았습니다.",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "2016년에는 7개국에 있는 그의 작품 17곳이 유네스코 세계유산에 올랐습니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "01",
+   "reviewer": "v1",
+   "blind": {
+    "before": {
+     "a1": "르코르뷔지에",
+     "a2": "르코르뷔지에",
+     "link": "빌라 사보아 · 롱샹 성당 → 르코르뷔지에를 떠올리게 했다"
+    },
+    "after": {
+     "a1": "르코르뷔지에",
+     "a2": "르코르뷔지에",
+     "link": "빌라 사보아 · 롱샹 성당을 지은 건축가 → 르코르뷔지에"
+    }
+   }
+  },
+  {
+   "id": 4862,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "향쑥을 넣어 만드는 이 술을 프랑스에서는 ‘초록 요정’이라고 불렀습니다.",
+     "from": [
+      "F2",
+      "F1"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "향쑥 술, ‘초록 요정’ → 압생트",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "01",
+   "reviewer": "v1",
+   "blind": {
+    "before": {
+     "a1": "압생트",
+     "a2": "압생트",
+     "link": "힌트의 「1915년까지 금지됐던 술」 → 초록빛 아니스 계열 술 압생트를 떠올렸다"
+    },
+    "after": {
+     "a1": "압생트",
+     "a2": "압생트",
+     "link": "향쑥을 넣어 만든 술, 프랑스에서 '초록 요정'이라 부름 → 압생트"
+    }
+   }
+  },
+  {
+   "id": 12704,
+   "verdict": "back",
+   "problems": [
+    {
+     "field": "question",
+     "type": "cliche",
+     "text": "국어사전에서 감자 싹눈에 든 독으로 풀이하는 이 물질은",
+     "why": "출처 이름을 앞세운 말투이고 ‘이 물질’이 두 문장에 겹쳐 게임 질문으로 어색하다. ‘감자 싹눈에 든 독, 흔히 감자 독’으로 바로 묻기",
+     "use": [
+      "F1"
+     ]
+    },
+    {
+     "field": "question",
+     "type": "outside",
+     "text": "햇빛을 받아 파래진 감자에 더 많습니다",
+     "why": "잠긴 해설 첫 문장(빛을 받으면 더 많이 만들어진다)을 질문이 미리 말해 해설이 겹친다. 이 구절 없이 싹눈·‘감자 독’만으로도 답이 좁혀진다",
+     "use": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "field": "question",
+     "sentence": "흔히 ‘감자 독’이라고 부르는 이 물질은 햇빛을 받아 파래진 감자에 더 많습니다.",
+     "from": [
+      "F1",
+      "F2"
+     ],
+     "ok": true
+    },
+    {
+     "field": "question",
+     "sentence": "국어사전에서 감자 싹눈에 든 독으로 풀이하는 이 물질은 무엇일까요?",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    },
+    {
+     "field": "hint",
+     "sentence": "감자를 삶거나 튀겨도 거의 줄지 않습니다.",
+     "from": [
+      "F4"
+     ],
+     "ok": true
+    },
+    {
+     "field": "hint",
+     "sentence": "많이 먹으면 배가 아프거나 어지럽고 토할 수도 있습니다.",
+     "from": [
+      "F3"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "삶아도 안 줄고 배탈·어지럼을 일으키는 감자 독 → 솔라닌",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "grade": 2,
+   "batch": "01",
+   "reviewer": "v1",
+   "blind": {
+    "before": {
+     "a1": "솔라닌",
+     "a2": "솔라닌",
+     "link": "힌트의 「1820년 까마중 열매에서 처음 분리」 → 가지속 독성 성분 솔라닌을 떠올렸다"
+    },
+    "after": {
+     "a1": "솔라닌",
+     "a2": "솔라닌",
+     "link": "삶거나 튀겨도 거의 줄지 않는 감자 독 → 솔라닌"
+    }
+   }
+  },
+  {
+   "id": 9492,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "4월 13일 무렵부터 사흘쯤 이어집니다.",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    },
+    {
+     "field": "hint",
+     "sentence": "이때 어른의 손에 물을 부어 드리며 복을 빌고 불상도 물로 씻습니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "4월 13일 무렵 사흘, 어른 손에 물 붓기 → 태국 새해 물 축제 → 송끄란",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "01",
+   "reviewer": "v1",
+   "blind": {
+    "before": {
+     "a1": "송크란",
+     "a2": "송크란",
+     "link": "산스크리트어 '변화·이동'의 뜻 → 태국 새해 물 축제 '송크란'을 떠올리게 했다"
+    },
+    "after": {
+     "a1": "송크란",
+     "a2": "송크란",
+     "link": "힌트의 4월 13일 무렵 사흘 · 어른 손에 물을 부어 복을 빎 → 태국 새해 물 축제 = 송크란"
+    }
+   }
+  },
+  {
+   "id": 1176,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "question",
+     "sentence": "물체를 실에 매달아 수직선을 긋고, 매다는 곳을 바꿔 한 번 더 긋습니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    },
+    {
+     "field": "question",
+     "sentence": "두 선이 만나는 곳을 받치면 물체가 균형을 잡는데, 이 점은 무엇일까요?",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "속 빈 도넛·말굽은 바깥에 놓이는 점(잠긴 힌트) → 무게중심",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "grade": 2,
+   "batch": "01",
+   "reviewer": "v1",
+   "blind": {
+    "before": {
+     "a1": "무게중심",
+     "a2": "무게중심",
+     "link": "없음 — 질문을 다시 말함"
+    },
+    "after": {
+     "a1": "무게중심",
+     "a2": "무게중심",
+     "link": "속이 빈 도넛이나 말굽은 물체 바깥에 무게중심이 놓임 → 무게중심"
+    }
+   }
+  },
+  {
+   "id": 9959,
+   "verdict": "back",
+   "problems": [
+    {
+     "field": "hint",
+     "type": "outside",
+     "text": "떼로 사냥감에 덤빈다는 평판이 있지만, 연구자들은 오히려",
+     "why": "잠긴 해설이 ‘사나운 사냥꾼이라는 평판이 있지만 …’ 같은 뼈대의 평판 뒤집기라 힌트와 겹친다. 반전 절을 빼고 평판 장면이나 일화(꾸민 상황임을 밝혀)로",
+     "use": [
+      "F2",
+      "F1"
+     ]
+    },
+    {
+     "field": "hint",
+     "type": "invented",
+     "text": "연구자들은 오히려 천적에게서 몸을 지키려고 무리를 짓는다고 봤습니다",
+     "why": "재료는 ‘그런 연구가 있다’(주장)인데 연구자 전반이 그렇게 본 것처럼 세졌다. 이 절은 빼기",
+     "use": [
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "떼로 사냥감에 덤빈다는 평판이 있지만, 연구자들은 오히려 천적에게서 몸을 지키려고 무리를 짓는다고 봤습니다.",
+     "from": [
+      "F2",
+      "F3"
+     ],
+     "ok": false
+    }
+   ],
+   "hintLink": "떼로 덤빈다는 평판 → 피라냐",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "01",
+   "reviewer": "v1",
+   "blind": {
+    "before": {
+     "a1": "피라냐",
+     "a2": "피라냐",
+     "link": "없음 — 질문을 다시 말함"
+    },
+    "after": {
+     "a1": "피라냐",
+     "a2": "피라냐",
+     "link": "떼로 사냥감에 덤빈다는 평판 → 떼 지어 다니는 피라냐"
+    }
+   }
+  },
+  {
+   "id": 12386,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "달롤의 노란빛과 초록빛 산성 연못도, 에르타 알레 화산의 용암 호수도 이곳에 있습니다.",
+     "from": [
+      "F1",
+      "F2"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "달롤의 산성 연못·에르타 알레 용암 호수 → 그 저지대 → 다나킬",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "01",
+   "reviewer": "v1",
+   "blind": {
+    "before": {
+     "a1": "다나킬 분지",
+     "a2": "다나킬 분지",
+     "link": "해수면보다 약 125m 낮다 → 에티오피아 저지대 '다나킬 분지'를 떠올리게 했다"
+    },
+    "after": {
+     "a1": "다나킬 분지",
+     "a2": "다나킬 분지",
+     "link": "힌트의 달롤 · 에르타 알레 화산 → 같은 에티오피아 저지대 지명 = 다나킬 분지"
+    }
+   }
+  },
+  {
+   "id": 10230,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "머리에는 붉은 모자를 쓰고 손에는 긴 창을 든 모습이 이들의 상징입니다.",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "상퀼로트는 직접 민주주의와 평등을 내세우고 빵값 같은 물가를 묶으라고 압박했습니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "공포정치를 강하게 요구한 이들은 1794년 대표 세력이던 에베르파가 처형된 뒤 힘을 잃어 갔습니다.",
+     "from": [
+      "F3"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "붉은 모자와 긴 창 → 혁명기 민중 → 상퀼로트",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "01",
+   "reviewer": "v1",
+   "blind": {
+    "before": {
+     "a1": "상퀼로트",
+     "a2": "상퀼로트",
+     "link": "파리에서 노동으로 생계를 꾸리던 사람들 → 급진 혁명파 '상퀼로트'를 떠올리게 했다"
+    },
+    "after": {
+     "a1": "상퀼로트",
+     "a2": "상퀼로트",
+     "link": "붉은 모자 · 긴 창이 상징인 혁명 지지 세력 → 상퀼로트"
+    }
+   }
+  },
+  {
+   "id": 13686,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "해가 지평선 가까이 있으면 햇빛이 대기를 길게 지나옵니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    },
+    {
+     "field": "hint",
+     "sentence": "그사이 파란빛은 흩어지고 붉은빛이 남습니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "지평선 가까운 해, 남는 붉은빛 → 노을",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "01",
+   "reviewer": "v1",
+   "blind": {
+    "before": {
+     "a1": "노을",
+     "a2": "노을",
+     "link": "힌트의 '붉은 ○○' 노래 제목 → '붉은 노을'이 답 '노을'을 떠올리게 했다"
+    },
+    "after": {
+     "a1": "노을",
+     "a2": "노을",
+     "link": "힌트의 해가 지평선 가까이에서 대기를 길게 지나 파란빛은 흩어지고 붉은빛만 남음 → 붉게 물든 하늘 = 노을"
+    }
+   }
+  },
+  {
+   "id": 2496,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "question",
+     "sentence": "유권자가 정당한 이유 없이 선거에 참여하지 않으면 과태료 같은 벌을 받을 수 있는 제도는 무엇일까요?",
+     "from": [
+      "F1",
+      "F2"
+     ],
+     "ok": true
+    },
+    {
+     "field": "hint",
+     "sentence": "오스트레일리아에서는 선거를 건너뛰면 왜 빠졌는지 설명해 달라는 편지가 날아옵니다.",
+     "from": [
+      "F3"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "호주에서 선거를 건너뛰면 해명 편지 → 의무투표제",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "grade": 2,
+   "batch": "01",
+   "reviewer": "v1",
+   "blind": {
+    "before": {
+     "a1": "의무투표제",
+     "a2": "의무투표제",
+     "link": "오스트레일리아 1924년 도입 → 의무투표제를 떠올리게 했다"
+    },
+    "after": {
+     "a1": "의무투표제",
+     "a2": "의무투표제",
+     "link": "힌트의 오스트레일리아 · 선거를 건너뛰면 이유를 설명하라는 편지 → 투표를 의무로 하는 제도 = 의무투표제"
+    }
+   }
+  },
+  {
+   "id": 11004,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "내가 친구들보다 발이 넓으리라는 흔한 생각을 뒤집는 결과입니다.",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    },
+    {
+     "field": "hint",
+     "sentence": "한 연구팀은 무작위로 뽑은 사람 대신 그 사람의 친구들을 살펴 독감 유행을 거의 2주 먼저 알아챘습니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "아무나 대신 그 사람의 ‘친구’를 살핌, 직감을 뒤집음 → 우정(친구) 역설",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "01",
+   "reviewer": "v1",
+   "blind": {
+    "before": {
+     "a1": "친구 패러독스",
+     "a2": "친구 패러독스",
+     "link": "없음 — 관련된 이야기지만 답으로 이어지지 않음"
+    },
+    "after": {
+     "a1": "친구 역설",
+     "a2": "친구 역설",
+     "link": "내가 친구보다 발이 넓으리라는 생각을 뒤집음 → 친구 역설(친구 패러독스)"
+    }
+   }
+  },
+  {
+   "id": 9635,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "농구 게임 《NBA Jam》에서는 한 선수가 세 골을 연달아 넣으면 ‘불붙은’ 상태가 돼 슛이 더 정확해집니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "1985년 연구는 핫 핸드를 착각으로 봤습니다.",
+     "from": [
+      "F4"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "이후 다른 연구자들은 당시 계산 방식대로라면 연속 득점 뒤의 슛 성공률이 평소보다 낮게 나와야 해서, 평소와 같다는 결과가 오히려 핫 핸드의 신호일 수 있다고 지적했습니다.",
+     "from": [
+      "F5"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "세 골 연속이면 ‘불붙은’ 상태 → 뜨거운 손 → 핫 핸드",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "해설 둘째 문장이 길고, 1985년 결과가 ‘평소와 같았다’는 것이 뒤에서야 드러남",
+   "batch": "45",
+   "reviewer": "v1",
+   "blind": {
+    "before": {
+     "a1": "핫 핸드",
+     "a2": "핫 핸드",
+     "link": "1980~81시즌 필라델피아 연구 → 농구의 '핫 핸드' 연구를 떠올리게 했다"
+    },
+    "after": {
+     "a1": "핫 핸드",
+     "a2": "핫 핸드",
+     "link": "NBA Jam에서 세 골을 연달아 넣으면 '불붙은' 상태가 됨 → 연속 성공 믿음 '핫 핸드'"
+    }
+   }
+  },
+  {
+   "id": 10638,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "아시가르 파르하디가 각본을 쓰고 연출한 이 작품은 이란 영화 최초로 아카데미 외국어영화상을 받았습니다.",
+     "from": [
+      "F2",
+      "F3"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "《씨민과 나데르의 별거》는 이란 영화로 처음 황금곰상을 받았고, 같은 영화제에서 남녀 연기상도 받았습니다.",
+     "from": [
+      "F4"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "아카데미 각본상 후보에도 올랐습니다.",
+     "from": [
+      "F5"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "파르하디의 이란 첫 아카데미 외국어영화상 → 씨민과 나데르의 별거",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "45",
+   "reviewer": "v1",
+   "blind": {
+    "before": {
+     "a1": "이별 (A Separation)",
+     "a2": "이별 (A Separation)",
+     "link": "없음 — 관련된 이야기지만 답으로 이어지지 않음"
+    },
+    "after": {
+     "a1": "《별거》(A Separation)",
+     "a2": "《별거》(A Separation)",
+     "link": "파르하디 각본·연출 · 이란 영화 최초 아카데미 외국어영화상 → 〈별거〉"
+    }
+   }
+  },
+  {
+   "id": 8678,
+   "verdict": "back",
+   "problems": [
+    {
+     "field": "question",
+     "type": "outside",
+     "text": "《삼국지》 속 장수는",
+     "why": "질문에 ‘삼국지·장수’를 넣어 잠긴 힌트(‘삼국지 촉나라의 … 장수’)가 되풀이가 됐다. ‘이모지가 나타내는 인물은 누구일까요?’로 묻기",
+     "use": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "field": "question",
+     "sentence": "🧔🔴🐎📖 — 이모지가 가리키는 《삼국지》 속 장수는 누구일까요?",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "붉은 얼굴·긴 수염·의리 장수(잠긴 힌트) → 관우",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "grade": 2,
+   "batch": "45",
+   "reviewer": "v1",
+   "blind": {
+    "before": {
+     "a1": "모름",
+     "a2": "삼국지",
+     "link": "힌트의 '삼국지'가 이야기 이름을 그대로 가리킴"
+    },
+    "after": {
+     "a1": "관우",
+     "a2": "관우",
+     "link": "붉은 얼굴 · 긴 수염 · 의리의 장수 → 관우"
+    }
+   }
+  },
+  {
+   "id": 10680,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "MIT 학생들이 한 팀을 이뤄 이 방법으로 카지노를 공략한 이야기가 영화 《21》의 바탕이 됐습니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "MIT 팀의 카지노 공략, 영화 《21》 → 카드 카운팅",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "45",
+   "reviewer": "v1",
+   "blind": {
+    "before": {
+     "a1": "카드 카운팅",
+     "a2": "카드 카운팅",
+     "link": "없음 — 질문을 다시 말함"
+    },
+    "after": {
+     "a1": "카드 카운팅",
+     "a2": "카드 카운팅",
+     "link": "힌트의 MIT 학생 팀 실화 · 영화 《21》 → 이 기법으로 카지노를 공략한 사례 (질문에 기법 설명이 이미 있어 고리는 약함)"
+    }
+   }
+  },
+  {
+   "id": 11370,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "심장 네 곳에 얇은 조각이 두세 장씩 맞물려 있습니다.",
+     "from": [
+      "F1",
+      "F3"
+     ],
+     "ok": true
+    },
+    {
+     "field": "hint",
+     "sentence": "그중 하나는 가톨릭 주교가 쓰는 모자를 닮았습니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "심장 네 곳, 주교 모자(승모) 닮은 조각 → 판막",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "45",
+   "reviewer": "v1",
+   "blind": {
+    "before": {
+     "a1": "판막",
+     "a2": "판막",
+     "link": "힌트의 「양쪽 혈압 차이에 따라 열리거나 닫힘」 → 심장 판막을 떠올렸다"
+    },
+    "after": {
+     "a1": "판막",
+     "a2": "판막",
+     "link": "힌트의 심장 네 곳의 얇은 조각 · 주교 모자를 닮은 것 → 심장 안 한 방향 통로 구조 = 판막"
+    }
+   }
+  },
+  {
+   "id": 2371,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "예전에는 시집온 여성을 부를 때 친정이 있는 고장 이름 뒤에 이 말을 붙이곤 했습니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "시집온 여성을 ‘부산○’처럼 부르던 택호 → 댁",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "45",
+   "reviewer": "v1",
+   "blind": {
+    "before": {
+     "a1": "댁 (宅)",
+     "a2": "댁 (宅)",
+     "link": "힌트의 「남편 쪽 집안을 높여 부르는 말의 끝에 붙음」 → 시댁처럼 끝에 붙는 한 글자 댁을 떠올렸다"
+    },
+    "after": {
+     "a1": "댁",
+     "a2": "댁",
+     "link": "힌트의 시집온 여성을 고장 이름 뒤에 붙여 부르던 말 → 남의 집을 높이는 한 글자 말 = 댁"
+    }
+   }
+  },
+  {
+   "id": 3776,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "올림픽 역도의 두 종목 가운데 하나는 인상, 다른 하나가 바로 이 종목입니다.",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "용상에서 바벨을 어깨까지 올리는 동작은 ‘클린’, 팔과 다리를 곧게 펴며 머리 위로 올리는 동작은 ‘저크’입니다.",
+     "from": [
+      "F3"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "2008년 베이징에서 장미란은 인상 140kg, 용상 186kg을 들었습니다.",
+     "from": [
+      "F4"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "역도 두 종목 중 인상의 짝 → 용상",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "답 없이 읽은 사람의 ‘클린 앤드 저크’가 인정 답에 없음(인정 답 검토)",
+   "batch": "45",
+   "reviewer": "v1",
+   "blind": {
+    "before": {
+     "a1": "클린 앤 저크",
+     "a2": "클린 앤 저크",
+     "link": "186kg을 든 종목 → 역도 두 단계 종목 '클린 앤 저크'(용상)를 떠올리게 했다"
+    },
+    "after": {
+     "a1": "클린 앤드 저크",
+     "a2": "용상(클린 앤드 저크)",
+     "link": "없음 — 갈래만 알려 줌"
+    }
+   }
+  },
+  {
+   "id": 9600,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "question",
+     "sentence": "미국에서는 더운 계절에 한 학년을 마치고 두세 달을 쉽니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    },
+    {
+     "field": "question",
+     "sentence": "새 학년이 시작될 때까지 학교가 쉬는 이 기간은 무엇일까요?",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    },
+    {
+     "field": "hint",
+     "sentence": "보통 5월 말이나 6월 초에 시작해 8월 중순에서 9월 초 사이에 끝납니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "미국의 여름방학은 농사일을 돕던 데서 생겼다고들 하지만, 농촌에서는 일손이 덜 필요한 여름에 학교에 다닌 아이가 많았습니다.",
+     "from": [
+      "F4"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "도시에서는 더위를 피해 떠나는 사람이 많아 출석률이 떨어지자 수업을 쉬었습니다.",
+     "from": [
+      "F5"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "5월 말~9월 초 달력 → 여름에 쉼 → 여름방학",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "질문에 ‘쉽니다 … 쉬는’이 겹침",
+   "grade": 1,
+   "batch": "45",
+   "reviewer": "v1",
+   "blind": {
+    "before": {
+     "a1": "여름방학",
+     "a2": "여름방학",
+     "link": "없음 — 관련된 이야기지만 답으로 이어지지 않음"
+    },
+    "after": {
+     "a1": "여름방학",
+     "a2": "여름방학",
+     "link": "5월 말~6월 초에 시작해 8월 중순~9월 초에 끝나는 기간 → 여름방학(서머 브레이크)"
+    }
+   }
+  },
+  {
+   "id": 6396,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "explain",
+     "sentence": "〈위 아 더 월드〉로 아프리카와 미국의 구호 활동에 쓸 돈을 8천만 달러 넘게 모았습니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "이 곡은 1986년 그래미 시상식에서 올해의 레코드와 올해의 노래를 포함해 네 개의 상을 받았습니다.",
+     "from": [
+      "F4"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "45",
+   "reviewer": "v1",
+   "blind": {
+    "before": {
+     "a1": "We Are the World",
+     "a2": "We Are the World",
+     "link": "마이클 잭슨 · 라이오넬 리치가 쓴 곡 → 'We Are the World'를 떠올리게 했다"
+    },
+    "after": {
+     "a1": "We Are the World",
+     "a2": "We Are the World",
+     "link": "힌트의 마이클 잭슨과 라이오넬 리치가 함께 쓴 곡 → USA for Africa의 자선곡 = We Are the World"
+    }
+   }
+  },
+  {
+   "id": 10307,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "question",
+     "sentence": "차체가 작업자 앞을 차례로 지나가고 작업자는 제자리에서 같은 일을 반복합니다.",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    },
+    {
+     "field": "question",
+     "sentence": "포드가 모델 T를 만들 때 도입한 이 생산 방식은 무엇일까요?",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    },
+    {
+     "field": "hint",
+     "sentence": "찰리 채플린의 영화 《모던 타임스》에는 이 방식으로 일하느라 진땀을 빼는 노동자가 나옵니다.",
+     "from": [
+      "F3"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "《모던 타임스》에서 진땀 빼는 노동자 → 컨베이어 앞 작업 → 이동식 조립 라인",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "‘조립 라인’·‘포드 시스템’·‘컨베이어 시스템’ 같은 답도 나올 수 있음(인정 답 검토)",
+   "grade": 3,
+   "batch": "45",
+   "reviewer": "v1",
+   "blind": {
+    "before": {
+     "a1": "컨베이어 시스템",
+     "a2": "이동식 조립 라인",
+     "link": "1913년 하일랜드파크 공장 가동 → 포드의 이동식 조립 라인을 떠올리게 했다"
+    },
+    "after": {
+     "a1": "조립 라인",
+     "a2": "조립 라인",
+     "link": "《모던 타임스》의 공정 노동 장면 → 조립 라인(컨베이어 방식 생산)"
+    }
+   }
+  },
+  {
+   "id": 9755,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "맨 앞에는 높은음자리표나 낮은음자리표를 놓고, 음이 너무 높거나 낮으면 위아래에 짧은 덧줄을 긋습니다.",
+     "from": [
+      "F2",
+      "F3"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "음자리표와 덧줄 → 다섯 줄 악보 → 오선보",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "45",
+   "reviewer": "v1",
+   "blind": {
+    "before": {
+     "a1": "오선보",
+     "a2": "오선보",
+     "link": "시간에 따른 음 높이 그래프 → 음의 높낮이를 칸에 적는 악보의 틀을 떠올리게 했다"
+    },
+    "after": {
+     "a1": "오선보",
+     "a2": "오선보",
+     "link": "힌트의 맨 앞 음자리표 · 음이 높거나 낮으면 덧줄 긋기 → 다섯 줄과 칸에 음을 적는 악보 = 오선보"
+    }
+   }
+  },
+  {
+   "id": 12751,
+   "verdict": "back",
+   "problems": [
+    {
+     "field": "explain",
+     "type": "other",
+     "text": "창덕궁 인정전 마당은 일제강점기에 박석을 걷어 내고 잔디를 심었다가 다시 화강암 박석을 깔았습니다",
+     "why": "‘마당은 … 걷어 내고’로 주어와 서술어가 어긋나고, 다시 깐 것까지 일제강점기 일로 읽힌다. ‘마당의 박석은 일제강점기에 걷혀 잔디밭이 됐지만, 훗날 화강암을 가공해 다시 깔았습니다’ 꼴로",
+     "use": [
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "field": "explain",
+     "sentence": "경복궁 정전 앞마당에는 얇고 넓적한 박석이 깔려 있고, 가운데 어도 양옆으로 품계석이 늘어서 있습니다.",
+     "from": [
+      "F1",
+      "F2"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "창덕궁 인정전 마당은 일제강점기에 박석을 걷어 내고 잔디를 심었다가 다시 화강암 박석을 깔았습니다.",
+     "from": [
+      "F3"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "45",
+   "reviewer": "v1",
+   "blind": {
+    "before": {
+     "a1": "박석",
+     "a2": "박석",
+     "link": "힌트의 「거칠게 마감해 가죽신 관리가 미끄러지지 않음」 → 궁궐 바닥의 돌 박석을 떠올렸다"
+    },
+    "after": {
+     "a1": "박석",
+     "a2": "박석",
+     "link": "거칠게 마감해 미끄러지지 않았다 → 거친 면으로 깐 마당 돌판 '박석'"
+    }
+   }
+  },
+  {
+   "id": 10159,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "question",
+     "sentence": "모헨조다로가 속한 고대 문명에서는 작은 인장에 외뿔 짐승이나 황소 그림과 함께 기호를 새겼습니다.",
+     "from": [
+      "F4",
+      "F2"
+     ],
+     "ok": true
+    },
+    {
+     "field": "question",
+     "sentence": "아직 해독하지 못한 이 기호 체계는 무엇일까요?",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    },
+    {
+     "field": "hint",
+     "sentence": "지금의 파키스탄을 지나는 큰 강에서 고대 문명과 기호 체계의 이름을 모두 따왔습니다.",
+     "from": [
+      "F3"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "파키스탄의 큰 강 → 인더스강 → 인더스 문자",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "grade": 2,
+   "batch": "45",
+   "reviewer": "v1",
+   "blind": {
+    "before": {
+     "a1": "인더스 문자",
+     "a2": "인더스 문자",
+     "link": "없음 — 관련된 이야기지만 답으로 이어지지 않음"
+    },
+    "after": {
+     "a1": "인더스 문자",
+     "a2": "인더스 문자",
+     "link": "힌트의 인더스 강 → 고대 문명과 그 기호 체계의 이름 = 인더스 문자"
+    }
+   }
+  },
+  {
+   "id": 10131,
+   "verdict": "back",
+   "problems": [
+    {
+     "field": "explain",
+     "type": "other",
+     "text": "담배를 채울 수 있겠느냐고 물었습니다. 오히려 그 밑에",
+     "why": "물음의 답(아니다, 재현일 뿐)이 빠져 '오히려'가 받을 말이 없고 두 문장이 이어지지 않음",
+     "use": [
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "눈으로 보면 영락없는 파이프인데, 그림 아래 프랑스어 글귀는 그게 아니라고 합니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "마그리트는 《이미지의 배반》에 그린 파이프에 담배를 채울 수 있겠느냐고 물었습니다.",
+     "from": [
+      "F3"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "오히려 그 밑에 파이프라고 썼다면 거짓말을 한 셈이라고 했습니다.",
+     "from": [
+      "F3"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "그림 아래 '아니다'라는 글귀 → 이것은 파이프가 아니다 → 이미지의 배반",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "02",
+   "reviewer": "v2",
+   "blind": {
+    "before": {
+     "a1": "이것은 파이프가 아니다",
+     "a2": "이것은 파이프가 아니다",
+     "link": "힌트의 「1929년 작품」 → 마그리트의 1929년 파이프 그림을 떠올렸다"
+    },
+    "after": {
+     "a1": "이미지의 배반",
+     "a2": "이미지의 배반",
+     "link": "그림 아래 프랑스어 글귀가 '파이프가 아니다'라고 말함 → 〈이미지의 배반〉"
+    }
+   }
+  },
+  {
+   "id": 8698,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "속담에선 이 동물도 제 새끼는 털이 함함하다고 합니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    },
+    {
+     "field": "hint",
+     "sentence": "부모 눈엔 제 자식이 다 예뻐 보인다는 뜻입니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "제 새끼 털이 함함하다 → 고슴도치도 제 새끼는 함함하다 → 고슴도치",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "02",
+   "reviewer": "v2",
+   "blind": {
+    "before": {
+     "a1": "고슴도치",
+     "a2": "고슴도치",
+     "link": "힌트의 「겨울잠을 자고 가시를 갈아 낀다」 → 질문의 가시 말고 새 단서로 고슴도치를 떠올렸다"
+    },
+    "after": {
+     "a1": "고슴도치",
+     "a2": "고슴도치",
+     "link": "힌트의 속담 ‘고슴도치도 제 새끼는 함함하다’ → 가시 난 몸을 공처럼 마는 동물 = 고슴도치"
+    }
+   }
+  },
+  {
+   "id": 10774,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "이애리수가 부른 이 노래의 1절에 ‘아 외로운 저 나그네 홀로 잠 못 이뤄’라는 구절이 나옵니다.",
+     "from": [
+      "F2",
+      "F3"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "이애리수 · 1절 노랫말 → 황성옛터",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "02",
+   "reviewer": "v2",
+   "blind": {
+    "before": {
+     "a1": "황성옛터",
+     "a2": "황성옛터",
+     "link": "없음 — 관련된 이야기지만 답으로 이어지지 않음"
+    },
+    "after": {
+     "a1": "황성의 적",
+     "a2": "황성의 적",
+     "link": "1절의 '아 외로운 저 나그네 홀로 잠 못 이뤄' → 〈황성의 적〉"
+    }
+   }
+  },
+  {
+   "id": 8133,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "question",
+     "sentence": "서쪽의 대서양에서 동쪽의 홍해까지 뻗은 이 사막",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "아프리카 북부 · 가장 큰 뜨거운 모래 땅 → 사하라",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "grade": 1,
+   "batch": "02",
+   "reviewer": "v2",
+   "blind": {
+    "before": {
+     "a1": "사하라 사막",
+     "a2": "사하라 사막",
+     "link": "힌트의 「아프리카 북부 · 세계에서 가장 큰 뜨거운 모래 땅」 → 사하라 사막을 떠올렸다"
+    },
+    "after": {
+     "a1": "사하라 사막",
+     "a2": "사하라 사막",
+     "link": "아프리카 북부 · 세계에서 가장 큰 뜨거운 모래 땅 → 사하라 사막"
+    }
+   }
+  },
+  {
+   "id": 9021,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "question",
+     "sentence": "자판기에서 음료를 받아 바로 마실 때 쓰는 일회용 그릇입니다.",
+     "from": [
+      "F2",
+      "F3"
+     ],
+     "ok": true
+    },
+    {
+     "field": "question",
+     "sentence": "물이 스며들지 않게 종이를 코팅해 만든 이 그릇",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "실로 이은 장난감 전화기 → 종이컵 전화 → 종이컵",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "grade": 1,
+   "batch": "02",
+   "reviewer": "v2",
+   "blind": {
+    "before": {
+     "a1": "종이컵",
+     "a2": "종이컵",
+     "link": "없음 — 질문을 다시 말함"
+    },
+    "after": {
+     "a1": "종이컵",
+     "a2": "종이컵",
+     "link": "힌트의 두 컵을 실로 이은 장난감 전화기 → 같은 종이 그릇이 일회용 음료 컵 = 종이컵"
+    }
+   }
+  },
+  {
+   "id": 8957,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "question",
+     "sentence": "폼폼이라 부르는 수술을 흔들며 춤과 점프로 팀을 응원하는 사람",
+     "from": [
+      "F1",
+      "F2"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "1898년 미네소타대 학생 조니 캠벨이 관중의 응원 구호를 이끈 일을 치어리더의 시초로 꼽습니다.",
+     "from": [
+      "F3"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "곧 남학생 여섯 명이 구호를 맡았고, 1923년부터는 여학생도 참여할 수 있었습니다.",
+     "from": [
+      "F3",
+      "F4"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "미식축구 · 농구 경기장 → 치어리더",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "grade": 1,
+   "batch": "02",
+   "reviewer": "v2",
+   "blind": {
+    "before": {
+     "a1": "치어리더",
+     "a2": "치어리더",
+     "link": "없음 — 관련된 이야기지만 답으로 이어지지 않음"
+    },
+    "after": {
+     "a1": "치어리더",
+     "a2": "치어리더",
+     "link": "미식축구와 농구 경기장에서 자주 보임 → 치어리더"
+    }
+   }
+  },
+  {
+   "id": 7630,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "question",
+     "sentence": "자갈치시장이 있는 이 도시",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "남동쪽 항구 도시 → 부산",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "grade": 1,
+   "batch": "02",
+   "reviewer": "v2",
+   "blind": {
+    "before": {
+     "a1": "샌프란시스코",
+     "a2": "부산",
+     "link": "힌트의 「대한민국 남동쪽 · 항구 도시」 → 한국 남동쪽 항구 도시 부산을 떠올렸다 (1차의 샌프란시스코는 힌트와 맞지 않아 바꿈)"
+    },
+    "after": {
+     "a1": "부산",
+     "a2": "부산",
+     "link": "힌트의 대한민국 남동쪽 항구 도시 → 자갈치시장이 있는 도시 = 부산"
+    }
+   }
+  },
+  {
+   "id": 4772,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "재키 로빈슨은 브루클린 다저스에서 데뷔하기 전에 이 리그의 캔자스시티 모나크스에서 뛰었습니다.",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "재키 로빈슨의 다저스 이전 팀 → 흑인 선수 리그 → 니그로 리그",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "02",
+   "reviewer": "v2",
+   "blind": {
+    "before": {
+     "a1": "니그로 리그",
+     "a2": "니그로 리그",
+     "link": "조시 깁슨이 뛰었던 리그 이야기 → 흑인 선수들의 리그 '니그로 리그'를 떠올리게 했다"
+    },
+    "after": {
+     "a1": "니그로 리그",
+     "a2": "니그로 리그",
+     "link": "재키 로빈슨이 뛴 캔자스시티 모나크스 → 흑인 선수들의 리그 '니그로 리그'"
+    }
+   }
+  },
+  {
+   "id": 20,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "question",
+     "sentence": "자유의 여신상과 유엔 본부가 있는 미국 도시",
+     "from": [
+      "F1",
+      "F2"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "네덜란드인이 세운 정착지 뉴암스테르담은 1664년 영국이 점령한 뒤 뉴욕으로 이름이 바뀌었습니다.",
+     "from": [
+      "F3",
+      "F4"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "새 이름은 영국 왕 찰스 2세에게서 이 땅을 받은 동생 요크 공의 이름을 따서 지었습니다.",
+     "from": [
+      "F4"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "타임스 스퀘어 · 월가 → 뉴욕",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "grade": 1,
+   "batch": "02",
+   "reviewer": "v2",
+   "blind": {
+    "before": {
+     "a1": "뉴욕",
+     "a2": "뉴욕",
+     "link": "힌트의 타임스 스퀘어 · 월가 → 뉴욕 도시를 떠올리게 했다"
+    },
+    "after": {
+     "a1": "뉴욕",
+     "a2": "뉴욕",
+     "link": "타임스 스퀘어 · 월가 · 최대 인구 도시 → 뉴욕"
+    }
+   }
+  },
+  {
+   "id": 10675,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "검지와 가운뎃손가락을 벌려 승리를 표시할 때 두 손가락이 그리는 모양과 같습니다.",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "승리의 손가락 모양 → V → V자 비행법",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "02",
+   "reviewer": "v2",
+   "blind": {
+    "before": {
+     "a1": "V 스타일",
+     "a2": "V 스타일",
+     "link": "힌트의 '두 스키를 나란히'와 대비되는 벌린 모양 → V자 자세를 떠올리게 했다"
+    },
+    "after": {
+     "a1": "V자 스타일",
+     "a2": "V자 스타일",
+     "link": "힌트의 검지와 가운뎃손가락으로 그린 V 모양 → 스키 앞쪽을 벌린 모양 = V자 스타일"
+    }
+   }
+  },
+  {
+   "id": 4844,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "디지털카메라에 꽂는 SD 카드에도 들어가며",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    },
+    {
+     "field": "hint",
+     "sentence": "크게 낸드형과 노어형으로 나뉩니다.",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "SD 카드 · 낸드형 → 낸드 플래시 → 플래시 메모리",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "02",
+   "reviewer": "v2",
+   "blind": {
+    "before": {
+     "a1": "플래시 메모리",
+     "a2": "플래시 메모리",
+     "link": "힌트의 「도시바 · 마스오카 후지오 · 1980년 발명」 → 플래시 메모리 개발 이야기를 떠올렸다"
+    },
+    "after": {
+     "a1": "플래시 메모리",
+     "a2": "플래시 메모리",
+     "link": "힌트의 SD 카드에 들어가고 낸드형 · 노어형으로 나뉨 → 전원이 꺼져도 남는 저장 매체 = 플래시 메모리"
+    }
+   }
+  },
+  {
+   "id": 7557,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "question",
+     "sentence": "이모지가 나타내는 동요",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "2016년 전 세계 율동 동요 → 아기상어",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "grade": 1,
+   "batch": "02",
+   "reviewer": "v2",
+   "blind": {
+    "before": {
+     "a1": "상어 가족",
+     "a2": "아기상어 (상어 가족)",
+     "link": "힌트의 「2016년 전 세계 어린이가 따라 춘 율동 동요」 → 아기상어 노래를 떠올렸다 (질문의 만화·애니메이션과는 맞지 않음)"
+    },
+    "after": {
+     "a1": "상어 가족",
+     "a2": "상어 가족",
+     "link": "2016년 전 세계 율동 동요 → 〈Baby Shark〉 '상어 가족'"
+    }
+   }
+  },
+  {
+   "id": 5074,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "우승하면 번개를 쏘는 듯한 자세를 취하곤 했습니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    },
+    {
+     "field": "hint",
+     "sentence": "이 선수의 동상도 그 자세를 하고 있습니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "번개 세리머니 → 우사인 볼트",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "02",
+   "reviewer": "v2",
+   "blind": {
+    "before": {
+     "a1": "우사인 볼트",
+     "a2": "우사인 볼트",
+     "link": "처음엔 크리켓 → 코치가 육상을 권함 → 우사인 볼트를 떠올리게 했다"
+    },
+    "after": {
+     "a1": "우사인 볼트",
+     "a2": "우사인 볼트",
+     "link": "우승 때 번개 자세를 취함 · 동상도 그 자세 → 우사인 볼트"
+    }
+   }
+  },
+  {
+   "id": 7292,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "explain",
+     "sentence": "풍기 인삼시장은 국내 주요 인삼 거래지 가운데 하나입니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "이 고장의 인삼 재배 전통은 조선 시대 풍기군수였던 주세붕과 관련이 있다고 전해집니다.",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "인삼 · 인견 특산지 → 풍기",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "주세붕이 인삼 재배와 어떻게 관련됐는지는 재료에 없어 해설이 옅음",
+   "batch": "02",
+   "reviewer": "v2",
+   "blind": {
+    "before": {
+     "a1": "풍기읍",
+     "a2": "풍기읍",
+     "link": "힌트의 '인견 직물' → 영주 안에서 인견으로 알려진 읍 풍기를 떠올리게 했다"
+    },
+    "after": {
+     "a1": "풍기읍",
+     "a2": "풍기읍",
+     "link": "인견 직물도 특산물로 알려진 인삼 고장 → 풍기읍(영주)"
+    }
+   }
+  },
+  {
+   "id": 2145,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "‘바보’, ‘연인’, ‘죽음’, ‘매달린 사람’ 같은 이름이 붙은 그림 카드가 들어 있습니다.",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "바보 · 매달린 사람 그림 카드 → 타로",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "02",
+   "reviewer": "v2",
+   "blind": {
+    "before": {
+     "a1": "타로 카드",
+     "a2": "타로 카드",
+     "link": "힌트의 「북부 이탈리아 페라라 · 밀라노에서 처음 나타남」 → 15세기 이탈리아의 게임 카드, 타로 카드를 떠올렸다"
+    },
+    "after": {
+     "a1": "타로 카드",
+     "a2": "타로 카드",
+     "link": "'바보' · '연인' · '죽음' 같은 이름의 그림 카드 → 타로 카드"
+    }
+   }
+  },
+  {
+   "id": 8828,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "몸은 노랗고 양 볼은 빨갛습니다.",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    },
+    {
+     "field": "hint",
+     "sentence": "긴 귀 끝은 까맣고 꼬리는 번개 모양입니다.",
+     "from": [
+      "F1",
+      "F2"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "노란 몸 · 번개 꼬리 → 피카츄",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "02",
+   "reviewer": "v2",
+   "blind": {
+    "before": {
+     "a1": "피카츄",
+     "a2": "피카츄",
+     "link": "없음 — 관련된 이야기지만 답으로 이어지지 않음"
+    },
+    "after": {
+     "a1": "피카츄",
+     "a2": "피카츄",
+     "link": "노란 몸 · 빨간 볼 · 번개 모양 꼬리 → 피카츄"
+    }
+   }
+  },
+  {
+   "id": 9382,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "탑승자 머리 위에서 버너가 불꽃을 뿜습니다.",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    },
+    {
+     "field": "hint",
+     "sentence": "프로펠러 없이 바람을 타고 날아갑니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "머리 위 버너 불꽃 → 열기구",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "02",
+   "reviewer": "v2",
+   "blind": {
+    "before": {
+     "a1": "열기구",
+     "a2": "열기구",
+     "link": "1783년 사람 없는 공개 비행 → 몽골피에 형제의 열기구를 떠올리게 했다"
+    },
+    "after": {
+     "a1": "열기구",
+     "a2": "열기구",
+     "link": "탑승자 머리 위의 버너 불꽃 · 프로펠러 없이 바람을 탐 → 열기구"
+    }
+   }
+  },
+  {
+   "id": 1195,
+   "verdict": "back",
+   "problems": [
+    {
+     "field": "explain",
+     "type": "invented",
+     "text": "무엇이 처벌 대상인지 국민이 미리 알 수 있어야 국가가 형벌권을 마음대로 휘두르지 못하기 때문입니다",
+     "why": "F2 는 죄형법정주의 전체의 취지인데 '더 무겁게 처벌하는 것까지 막는' 까닭으로 붙임. 당시에도 죄였던 일은 처벌 대상인 줄 이미 알 수 있었으므로 인과가 맞지 않음. 중형 금지(F1)와 원칙의 취지(F2)를 '때문'으로 묶지 말고 따로 쓰기",
+     "use": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "field": "explain",
+     "sentence": "형벌불소급의 원칙은 당시에도 죄였던 일을 나중에 만든 법으로 더 무겁게 처벌하는 것까지 막습니다.",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "무엇이 처벌 대상인지 국민이 미리 알 수 있어야 국가가 형벌권을 마음대로 휘두르지 못하기 때문입니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": false
+    }
+   ],
+   "hintLink": "헌법 제13조 소급입법 제한 → 소급입법 금지",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "02",
+   "reviewer": "v2",
+   "blind": {
+    "before": {
+     "a1": "죄형법정주의",
+     "a2": "죄형법정주의",
+     "link": "없음 — 질문을 다시 말함"
+    },
+    "after": {
+     "a1": "죄형법정주의(소급처벌 금지)",
+     "a2": "죄형법정주의(소급처벌 금지)",
+     "link": "힌트의 헌법 제13조가 소급입법으로 참정권 · 재산권을 빼앗는 것을 막음 → 행위 뒤 법으로 처벌하지 않는다는 원칙 = 소급처벌 금지(죄형법정주의)"
+    }
+   }
+  },
+  {
+   "id": 5625,
+   "verdict": "back",
+   "problems": [
+    {
+     "field": "explain",
+     "type": "invented",
+     "text": "당시엔 양파도 버섯도 없었는데",
+     "why": "재료는 '그 조리법에 양파·버섯이 없었다'인데 '당시엔 없었다'는 그 시절에 양파와 버섯 자체가 없었다는 말로 읽힘. '그 조리법에는'으로",
+     "use": [
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "시베리아에서 쇠고기가 꽁꽁 얼어 가늘고 길게 썰 수밖에 없었다는 이야기도 있습니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "지금은 고기를 길게 썰기도 하지만, 1871년 요리책에 실린 조리법에선 깍둑썰어 버터에 볶았습니다.",
+     "from": [
+      "F3",
+      "F4"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "당시엔 양파도 버섯도 없었는데",
+     "from": [
+      "F3"
+     ],
+     "ok": false
+    },
+    {
+     "field": "explain",
+     "sentence": "1909년 조리법에는 양파와 토마토소스, 바삭한 감자채가 등장합니다.",
+     "from": [
+      "F4"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "시베리아에서 길게 썬 쇠고기 → 비프 스트로가노프",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "02",
+   "reviewer": "v2",
+   "blind": {
+    "before": {
+     "a1": "비프 스트로가노프",
+     "a2": "비프 스트로가노프",
+     "link": "없음 — 관련된 이야기지만 답으로 이어지지 않음"
+    },
+    "after": {
+     "a1": "비프 스트로가노프",
+     "a2": "비프 스트로가노프",
+     "link": "시베리아에서 얼린 쇠고기를 가늘고 길게 썰었다는 이야기 → 쇠고기 요리 '비프 스트로가노프'"
+    }
+   }
+  },
+  {
+   "id": 6778,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "question",
+     "sentence": "요크 가문의 상징은 흰 꽃, 랭커스터 가문의 상징은 붉은 꽃이었습니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    },
+    {
+     "field": "question",
+     "sentence": "두 가문이 잉글랜드 왕위를 놓고 벌인 내전",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "결혼으로 합쳐지고 튜더 왕조 → 장미 전쟁",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "grade": 2,
+   "batch": "02",
+   "reviewer": "v2",
+   "blind": {
+    "before": {
+     "a1": "장미 전쟁",
+     "a2": "장미 전쟁",
+     "link": "힌트의 「두 가문이 결혼으로 합쳐지고 튜더 왕조가 다스림」 → 흰 장미·붉은 장미 내전의 이름인 장미 전쟁을 떠올렸다"
+    },
+    "after": {
+     "a1": "장미 전쟁",
+     "a2": "장미 전쟁",
+     "link": "두 가문의 결혼으로 합쳐져 튜더 왕조가 다스림 → 두 가문의 내전 '장미 전쟁'"
+    }
+   }
+  },
+  {
+   "id": 9408,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "나무판에 상어 이빨이나 흑요석 조각으로 이 기호들을 새겼다고 전해집니다.",
+     "from": [
+      "F3"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "나무판에 새긴 기호 → 이스터섬 나무판 문자 → 롱고롱고",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "힌트가 이름까지 이어 주지는 못하고 나무판 모습을 알려 주는 데 그침",
+   "batch": "45",
+   "reviewer": "v2",
+   "blind": {
+    "before": {
+     "a1": "롱고롱고",
+     "a2": "롱고롱고",
+     "link": "힌트의 「한 줄씩 읽는 방향을 바꾸는 방식」 → 이스터섬 문자 롱고롱고를 떠올렸다"
+    },
+    "after": {
+     "a1": "론고롱고",
+     "a2": "론고롱고",
+     "link": "힌트의 나무판에 상어 이빨이나 흑요석으로 새긴 기호 → 이스터섬의 글자 같은 기호 = 론고롱고"
+    }
+   }
+  },
+  {
+   "id": 1805,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "악보에 3/4로 표시된 왈츠에 맞춰 춤을 출 때는 ‘하나 둘 셋, 하나 둘 셋’ 하고 셉니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "위 숫자는 아래 숫자가 가리키는 음표가 한 마디에 몇 개 들어가는지 알려 줍니다.",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "6/8박자에서는 한 마디에 8분음표 여섯 개가 들어가지만, 세 개씩 묶어 보통 두 박으로 느낍니다.",
+     "from": [
+      "F1",
+      "F4"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "왈츠 3/4 '하나 둘 셋' → 위 숫자 3만큼 센다 → 한 마디의 박 수",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "45",
+   "reviewer": "v2",
+   "blind": {
+    "before": {
+     "a1": "한 마디에 들어가는 박의 수",
+     "a2": "한 마디에 들어가는 박의 수",
+     "link": "없음 — 관련된 이야기지만 답으로 이어지지 않음"
+    },
+    "after": {
+     "a1": "한 마디의 박자 수",
+     "a2": "한 마디의 박자 수",
+     "link": "3/4 왈츠의 '하나 둘 셋' 세기 → 한 마디에 든 박의 개수"
+    }
+   }
+  },
+  {
+   "id": 12578,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "question",
+     "sentence": "공연 도중 무대에서 내려온 출연자들이 다음 차례를 기다리며 쉬는 방이 있습니다.",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    },
+    {
+     "field": "question",
+     "sentence": "영어권 공연계에서 이 방을 부르는 말",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    },
+    {
+     "field": "hint",
+     "sentence": "방 이름에 색깔이 들어가지만 요즘은 꼭 그 색으로 꾸미지는 않습니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "색 이름이 든 방 → 그린룸",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "grade": 3,
+   "batch": "45",
+   "reviewer": "v2",
+   "blind": {
+    "before": {
+     "a1": "대기실",
+     "a2": "그린룸",
+     "link": "없음 — 관련된 이야기지만 답으로 이어지지 않음"
+    },
+    "after": {
+     "a1": "그린룸",
+     "a2": "그린룸",
+     "link": "힌트의 방 이름에 색이 들어가지만 꼭 그 색은 아님 → 공연 대기실 = 그린룸"
+    }
+   }
+  },
+  {
+   "id": 6806,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "콜럼버스의 배에 물자를 대던 피렌체 출신 탐험가입니다.",
+     "from": [
+      "F1",
+      "F2"
+     ],
+     "ok": true
+    },
+    {
+     "field": "hint",
+     "sentence": "정작 콜럼버스는 자신이 닿은 땅을 계속 아시아로 여겼습니다.",
+     "from": [
+      "F3"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "1503년 무렵 알려진 편지 《신세계》에서 아메리고 베스푸치는 그 땅이 새 대륙이라고 밝혔습니다.",
+     "from": [
+      "F4"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "1507년 독일의 지도 제작자 발트제뮐러는 그의 이름에서 따온 ‘America’를 지도에 적었습니다.",
+     "from": [
+      "F5"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "콜럼버스를 도운 피렌체 탐험가 → 아메리고 베스푸치",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "45",
+   "reviewer": "v2",
+   "blind": {
+    "before": {
+     "a1": "아메리고 베스푸치",
+     "a2": "아메리고 베스푸치",
+     "link": "피렌체 출신 · 1508년 세비야 수석 항해사 → 아메리고 베스푸치를 떠올리게 했다"
+    },
+    "after": {
+     "a1": "아메리고 베스푸치",
+     "a2": "아메리고 베스푸치",
+     "link": "피렌체 출신으로 콜럼버스의 배에 물자를 댄 탐험가 → 아메리고 베스푸치"
+    }
+   }
+  },
+  {
+   "id": 6543,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "링크 한쪽 벤치에서 점수를 확인한 뒤 기뻐서 입을 맞추기도 하고 아쉬워서 눈물을 흘리기도 합니다.",
+     "from": [
+      "F2",
+      "F3"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "벤치에서 입맞춤과 눈물 → 키스 앤 크라이",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "45",
+   "reviewer": "v2",
+   "blind": {
+    "before": {
+     "a1": "키스 앤 크라이",
+     "a2": "키스 앤 크라이",
+     "link": "없음 — 질문을 다시 말함"
+    },
+    "after": {
+     "a1": "키스 앤 크라이",
+     "a2": "키스 앤 크라이",
+     "link": "힌트의 링크 벤치에서 점수를 기다리며 기뻐하거나 눈물 흘리는 모습 → 키스 앤 크라이"
+    }
+   }
+  },
+  {
+   "id": 9141,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "미국 소설 《개즈비》는 5만 단어가 넘는데도 알파벳 E가 단 한 번도 나오지 않습니다.",
+     "from": [
+      "F3"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "E 없는 소설 《개즈비》 → 글자를 빼고 쓰기 → 리포그램",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "보기 작품은 이름까지 이어 주지 못하고, 해설의 페렉 'E 없는 소설'과 결이 비슷함",
+   "batch": "45",
+   "reviewer": "v2",
+   "blind": {
+    "before": {
+     "a1": "리포그램",
+     "a2": "리포그램",
+     "link": "라소스가 쓴 가장 오랜 작품 → 특정 글자를 쓰지 않는 글 '리포그램'을 떠올리게 했다"
+    },
+    "after": {
+     "a1": "리포그램",
+     "a2": "리포그램",
+     "link": "힌트의 《위대한 개츠비》에서 알파벳 E를 한 번도 쓰지 않음 → 특정 글자를 빼고 쓰는 글쓰기 = 리포그램"
+    }
+   }
+  },
+  {
+   "id": 1962,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "《미치광이 피에로》와 SF 영화 《알파빌》을 만든 감독입니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    },
+    {
+     "field": "hint",
+     "sentence": "그의 영화에 나오는 ‘영화는 1초에 24번의 진실’이라는 대사도 유명합니다.",
+     "from": [
+      "F3"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "《알파빌》 · 24번의 진실 → 고다르",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "45",
+   "reviewer": "v2",
+   "blind": {
+    "before": {
+     "a1": "장뤼크 고다르",
+     "a2": "장뤼크 고다르",
+     "link": "없음 — 질문을 다시 말함"
+    },
+    "after": {
+     "a1": "장뤼크 고다르",
+     "a2": "장뤼크 고다르",
+     "link": "힌트의 《미치광이 피에로》 · SF 영화 《알파빌》 감독 → 누벨 바그의 대표 감독 = 장뤼크 고다르"
+    }
+   }
+  },
+  {
+   "id": 10545,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "question",
+     "sentence": "에어버스가 날개나 동체 일부를 조립 공장까지 나르려고 만든 수송기입니다.",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    },
+    {
+     "field": "question",
+     "sentence": "1995년 9월에 취항해 슈퍼 구피를 대신한 이 기종",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    },
+    {
+     "field": "hint",
+     "sentence": "화물칸 바닥보다 아래쪽에 조종석이 있습니다.",
+     "from": [
+      "F3"
+     ],
+     "ok": true
+    },
+    {
+     "field": "hint",
+     "sentence": "조종석 위로 문을 젖혀 열고 기체 앞쪽에서 바로 짐을 싣습니다.",
+     "from": [
+      "F3",
+      "F4"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "조종석 위로 열리는 앞문 → 머리가 불룩한 수송기 → 벨루가",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "grade": 4,
+   "batch": "45",
+   "reviewer": "v2",
+   "blind": {
+    "before": {
+     "a1": "에어버스 벨루가",
+     "a2": "에어버스 벨루가",
+     "link": "없음 — 관련된 이야기지만 답으로 이어지지 않음"
+    },
+    "after": {
+     "a1": "에어버스 A300-600ST 벨루가",
+     "a2": "벨루가(에어버스 A300-600ST)",
+     "link": "힌트의 조종석이 화물칸 위에 있고 기체 앞쪽을 열어 바로 싣는 구조 → 날개 · 동체를 나르는 수송기 = 벨루가"
+    }
+   }
+  },
+  {
+   "id": 2873,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "explain",
+     "sentence": "복리로 돈을 빌리면 쌓인 이자가 원금에 더해져 빚이 불어납니다.",
+     "from": [
+      "F1",
+      "F2"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "이자를 다달이 더하느냐 해마다 더하느냐에 따라 액수도 달라집니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "수학자 야코프 베르누이는 복리 문제를 연구하다가 상수 e를 발견했습니다.",
+     "from": [
+      "F4"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "72의 법칙 → 돈이 두 배 되는 기간 → 복리",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "45",
+   "reviewer": "v2",
+   "blind": {
+    "before": {
+     "a1": "복리",
+     "a2": "복리",
+     "link": "72 법칙 → 복리 계산으로 돈이 두 배가 되는 기간을 떠올리게 했다"
+    },
+    "after": {
+     "a1": "복리",
+     "a2": "복리",
+     "link": "힌트의 72 법칙(두 배가 되는 기간 어림) → 이자에 다시 이자가 붙는 계산 = 복리"
+    }
+   }
+  },
+  {
+   "id": 12636,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "핵분열이 잘 일어나지 않는 우라늄-238이나 토륨을 원료로 삼아 새 연료를 길러 냅니다.",
+     "from": [
+      "F1",
+      "F2"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "증식로에서 우라늄-238은 핵분열 때 나오는 여분의 중성자를 흡수해 플루토늄으로 바뀝니다.",
+     "from": [
+      "F3"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "이렇게 새로 생긴 핵분열 물질이 연료로 쓴 양보다 많아집니다.",
+     "from": [
+      "F3"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "새 연료를 길러 냄 → 증식로",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "45",
+   "reviewer": "v2",
+   "blind": {
+    "before": {
+     "a1": "고속증식로",
+     "a2": "고속증식로",
+     "link": "없음 — 관련된 이야기지만 답으로 이어지지 않음"
+    },
+    "after": {
+     "a1": "증식로",
+     "a2": "증식로",
+     "link": "우라늄-238·토륨을 원료로 새 연료를 길러 냄 → 증식로(브리더)"
+    }
+   }
+  },
+  {
+   "id": 10244,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "부잣집 딸 세라가 가난해져 하녀처럼 지내는 이야기를 그린 버넷의 소설과 우리말 제목이 같습니다.",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "《소공녀》에서 가사도우미로 일하는 미소는 집을 나와 옛 밴드 동료들의 집을 전전합니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "영화의 영어 제목은 ‘아주 작은 서식지’라는 뜻의 《Microhabitat》입니다.",
+     "from": [
+      "F3"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "세라가 나오는 버넷 소설 → 소공녀",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "45",
+   "reviewer": "v2",
+   "blind": {
+    "before": {
+     "a1": "모름",
+     "a2": "모름",
+     "link": "없음 — 관련된 이야기지만 답으로 이어지지 않음"
+    },
+    "after": {
+     "a1": "모름",
+     "a2": "소공녀",
+     "link": "힌트의 버넷 소설 속 부잣집 딸 세라가 가난해져 하녀처럼 지냄 → 우리말 제목이 같은 전고운 감독 영화 = 소공녀"
+    }
+   }
+  },
+  {
+   "id": 2262,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "한 기업의 전기 사용량에 이 값을 곱하면 그만큼의 전기를 만들 때 나온 온실가스의 양을 추정할 수 있습니다.",
+     "from": [
+      "F2",
+      "F3"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "재생에너지나 원자력으로 만든 전기의 비중이 커지면 이 값은 대체로 낮아집니다.",
+     "from": [
+      "F4"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "그만큼 같은 양의 전기를 써도 온실가스를 덜 낸 것으로 계산합니다.",
+     "from": [
+      "F3",
+      "F4"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "사용량에 곱해 온실가스 추정 → 탄소 배출 계수",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "45",
+   "reviewer": "v2",
+   "blind": {
+    "before": {
+     "a1": "배출계수 (탄소 배출계수)",
+     "a2": "배출계수 (탄소 배출계수)",
+     "link": "힌트의 「석탄 발전이 가장 높고 태양광·풍력·원자력은 낮음」 → 발전원별로 나오는 값, 배출계수를 떠올렸다"
+    },
+    "after": {
+     "a1": "모름",
+     "a2": "전력 배출계수",
+     "link": "전기 사용량에 곱해 온실가스 양을 추정하는 값 → 전력 배출계수"
+    }
+   }
+  },
+  {
+   "id": 3775,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "explain",
+     "sentence": "피겨스케이팅의 ‘피겨’는 얼음 위에 원 같은 도형을 정확히 그려 보이던 연기에서 왔습니다.",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "1896년부터 1967년까지 대부분의 대회에서 총점의 60%를 차지했던 이 연기는 1990년 국제대회에서 사라졌습니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "음악에 맞춘 점프 · 스핀 → 피겨스케이팅",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "45",
+   "reviewer": "v2",
+   "blind": {
+    "before": {
+     "a1": "피겨스케이팅",
+     "a2": "피겨스케이팅",
+     "link": "힌트의 「음악에 맞춰 점프·스핀·스텝을 펼쳐 기술과 표현을 겨룸」 → 피겨스케이팅을 떠올렸다"
+    },
+    "after": {
+     "a1": "피겨스케이팅",
+     "a2": "피겨스케이팅",
+     "link": "힌트의 음악에 맞춘 점프 · 스핀 · 스텝의 기술과 표현 겨룸 → 1908년 런던 올림픽 빙상 종목 = 피겨스케이팅"
+    }
+   }
+  },
+  {
+   "id": 8752,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "연구자들은 바닷속 철이 붉게 녹슬어 줄무늬 층을 이룬 까닭을 남세균이 광합성으로 내놓은 기체에서 찾습니다.",
+     "from": [
+      "F2",
+      "F3"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "산소 없이 살던 많은 생물에게 산소는 독이었습니다.",
+     "from": [
+      "F4"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "연구자들은 이 때문에 대산화 사건 때 많은 초기 생물이 사라졌을 수 있다고 봅니다.",
+     "from": [
+      "F4"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "바닷속 철이 녹슨 줄무늬 층 → 남세균의 산소가 쌓임 → 대산화 사건",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "03",
+   "reviewer": "v3",
+   "blind": {
+    "before": {
+     "a1": "대산화 사건 (대산소화 사건)",
+     "a2": "대산화 사건 (대산소화 사건)",
+     "link": "없음 — 질문을 다시 말함"
+    },
+    "after": {
+     "a1": "대산화 사건",
+     "a2": "대산화 사건",
+     "link": "힌트의 남세균이 광합성으로 내놓은 기체 · 바다 철이 녹슨 줄무늬 층 → 산소가 바다에 쌓여 철을 녹였다는 증거 → 산소가 크게 늘어난 이 시기의 이름 (질문에 산소 증가가 있어 고리는 일부)"
+    }
+   }
+  },
+  {
+   "id": 1843,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "explain",
+     "sentence": "전류가 흐르면 저항 때문에 열이 납니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "토스터는 이 열을 이용하지만 송전선에서는 그만큼 전력을 잃습니다.",
+     "from": [
+      "F4",
+      "F3"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "그래서 전기를 보낼 때는 전압을 높이고 전류를 낮춰 열로 새는 에너지를 줄입니다.",
+     "from": [
+      "F3"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "단위 옴(Ω) → 저항의 단위 → 저항",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "03",
+   "reviewer": "v3",
+   "blind": {
+    "before": {
+     "a1": "전기 저항",
+     "a2": "전기 저항",
+     "link": "힌트의 「단위는 옴, 기호는 Ω」 → 저항을 떠올렸다"
+    },
+    "after": {
+     "a1": "저항",
+     "a2": "저항",
+     "link": "힌트의 단위 옴(Ω) → 전류를 방해하는 정도의 단위 = 전기 저항"
+    }
+   }
+  },
+  {
+   "id": 1726,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "흰쌀을 가리키는 말과 소리가 같습니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "마씨 다섯 형제는 모두 자(字)에 ‘상(常)’이 들어갔습니다.",
+     "from": [
+      "F4"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "그래서 고향에선 ‘마씨 오상 가운데 흰 눈썹이 가장 낫다’는 말이 돌았다고 전해집니다.",
+     "from": [
+      "F4"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "흰쌀을 가리키는 말과 같은 소리 → 백미(白米) → 백미",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "03",
+   "reviewer": "v3",
+   "blind": {
+    "before": {
+     "a1": "백미 (白眉)",
+     "a2": "백미 (白眉)",
+     "link": "없음 — 질문을 다시 말함"
+    },
+    "after": {
+     "a1": "백미",
+     "a2": "백미",
+     "link": "흰쌀을 가리키는 말과 소리가 같음 → 백미(白眉)"
+    }
+   }
+  },
+  {
+   "id": 5302,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "explain",
+     "sentence": "타잔은 1912년 미국 작가 에드거 라이스 버로스의 소설에 처음 등장했습니다.",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "작품 속 유인원들의 말로 ‘타잔’은 ‘하얀 피부’라는 뜻입니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "수영 금메달리스트 와이즈뮬러의 배역 → 정글 영화 → 타잔",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "03",
+   "reviewer": "v3",
+   "blind": {
+    "before": {
+     "a1": "타잔",
+     "a2": "타잔",
+     "link": "조니 와이즈뮬러가 연기한 영화 → 타잔을 떠올리게 했다"
+    },
+    "after": {
+     "a1": "타잔",
+     "a2": "타잔",
+     "link": "힌트의 영화 속 배우(조니 와이즈뮬러) → 그가 연기한 정글 영화의 주인공 = 타잔"
+    }
+   }
+  },
+  {
+   "id": 10961,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "자동차가 다니던 자리에 자전거길을 내거나 보도를 더 넓게 만듭니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "미국 연방도로청은 로드 다이어트를 적절히 시행하면 교통사고가 19~47% 줄어들 것으로 봅니다.",
+     "from": [
+      "F3"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "다만 하루에 차가 2만 대 넘게 다니는 길에서는 오히려 혼잡이 심해질 수 있습니다.",
+     "from": [
+      "F4"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "차 자리를 자전거길·보도로 → 도로의 살을 뺌 → 로드 다이어트",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "03",
+   "reviewer": "v3",
+   "blind": {
+    "before": {
+     "a1": "로드 다이어트",
+     "a2": "로드 다이어트",
+     "link": "힌트의 「샌프란시스코가 1970년대 말부터 40건 넘게 시행」 → 차로 수를 줄이는 도로 개편 로드 다이어트를 떠올렸다"
+    },
+    "after": {
+     "a1": "로드 다이어트",
+     "a2": "로드 다이어트",
+     "link": "자동차 자리를 자전거길과 넓은 보도로 바꿈 → 로드 다이어트"
+    }
+   }
+  },
+  {
+   "id": 2020,
+   "verdict": "back",
+   "problems": [
+    {
+     "field": "question",
+     "type": "unfixed",
+     "text": "이 공통 접미사를 우리말로 읽으면 무엇일까요",
+     "why": "여전히 읽기 문제이고 \"우리말로 읽으면\"이 뜻(살·殺)인지 소리(사이드)인지 갈림. 답 없이 읽은 기록이 두 번 다 \"살(殺)\". 두 낱말 끝에 붙는 공통 꼬리를 소리 나는 대로 한글로 적으라는 것이 분명해야 함",
+     "use": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "field": "question",
+     "sentence": "살충제(insecticide)와 집단 학살(genocide)을 뜻하는 두 영어 단어에는 ‘죽임’을 나타내는 접미사가 붙습니다. 이 공통 접미사를 우리말로 읽으면 무엇일까요?",
+     "from": [
+      "F2",
+      "F3",
+      "F1"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "-cide는 ‘자르다, 죽이다’를 뜻하는 라틴어 동사 caedō에서 왔습니다.",
+     "from": [
+      "F4"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "이 접미사 앞에 오는 말이 죽이는 대상을 알려 줍니다.",
+     "from": [
+      "F5"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "insecticide의 insect는 곤충을 뜻합니다.",
+     "from": [
+      "F3",
+      "F5"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "제초제(herbicide)에도 같은 접미사 → -cide → 사이드",
+   "oldFixed": false,
+   "materialShort": false,
+   "weak": "",
+   "grade": 4,
+   "batch": "03",
+   "reviewer": "v3",
+   "blind": {
+    "before": {
+     "a1": "사이드",
+     "a2": "사이드",
+     "link": "제초제(herbicide)에도 붙는 같은 접미사 → '-cide(죽임)'를 떠올리게 했다"
+    },
+    "after": {
+     "a1": "살(殺)",
+     "a2": "살(殺)",
+     "link": "힌트의 제초제(herbicide)에도 같은 접미사 → 죽인다는 뜻의 접미사 cide를 우리말 한자 殺(살)로 읽음"
+    }
+   }
+  },
+  {
+   "id": 8355,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "고려 말 원나라에 사신으로 갔다가 목화씨를 들여와 장인 정천익과 함께 재배에 성공한 인물입니다.",
+     "from": [
+      "F1",
+      "F2"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "원나라 사신·목화씨·정천익 → 문익점",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "03",
+   "reviewer": "v3",
+   "blind": {
+    "before": {
+     "a1": "모름",
+     "a2": "문익점",
+     "link": "힌트의 '고려 말 문신' → 목화씨를 들여온 문익점을 떠올리게 했다"
+    },
+    "after": {
+     "a1": "모름",
+     "a2": "문익점",
+     "link": "힌트의 원나라 사신 · 목화씨를 들여와 장인 정천익과 재배 → 이모지의 목화 이야기 인물 = 문익점"
+    }
+   }
+  },
+  {
+   "id": 12667,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "뇌를 감싼 막 바깥에 피가 고여도 환자의 정신이 한동안 또렷해 보일 수 있습니다.",
+     "from": [
+      "F4",
+      "F2"
+     ],
+     "ok": true
+    },
+    {
+     "field": "hint",
+     "sentence": "의학계에서는 이를 경막외 혈종의 특징으로 꼽습니다.",
+     "from": [
+      "F4"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "경막외 혈종에서 잠깐 또렷해 보임 → 명료기",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "힌트 첫 문장이 잠긴 해설 첫 문장(피가 고여도 나타남)과 일부 겹침. 다른 길의 재료가 말뜻 풀이뿐이라 통과",
+   "batch": "03",
+   "reviewer": "v3",
+   "blind": {
+    "before": {
+     "a1": "명료기",
+     "a2": "명료기",
+     "link": "없음 — 질문을 다시 말함"
+    },
+    "after": {
+     "a1": "명료기",
+     "a2": "명료기",
+     "link": "힌트의 경막외 혈종에서 잠깐 정신이 또렷해 보이는 특징 → 그 짧은 깨어 있는 기간 = 명료기"
+    }
+   }
+  },
+  {
+   "id": 4567,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "마취 중인 환자의 심장이 뛸 때마다 화면에 곡선이 그려져 박동을 계속 지켜볼 수 있습니다.",
+     "from": [
+      "F3",
+      "F2"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "심전도는 심장의 전기 신호를 기록합니다.",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "이 기록으로 부정맥을 찾아내고 심근경색으로 손상된 부위도 알 수 있지만, 심장이 얼마나 힘차게 수축하는지는 알 수 없습니다.",
+     "from": [
+      "F4",
+      "F5"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "수술실 화면에 박동마다 곡선 → 심장 감시 → 심전도",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "03",
+   "reviewer": "v3",
+   "blind": {
+    "before": {
+     "a1": "심전도 검사 (ECG)",
+     "a2": "심전도 검사 (ECG)",
+     "link": "힌트의 「에인트호번 · 1924년 노벨 생리의학상」 → 심전도 기계의 발명자를 떠올려 심전도 검사를 떠올렸다"
+    },
+    "after": {
+     "a1": "심전도 검사",
+     "a2": "심전도 검사",
+     "link": "힌트의 전극을 붙이고 박동마다 화면에 곡선이 그려짐 → 심장 파형을 재는 검사 = 심전도 검사"
+    }
+   }
+  },
+  {
+   "id": 7406,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "나라에서 몇 번이나 흰옷을 입지 말라고 명을 내렸지만 사람들은 이 옷차림을 지켰습니다.",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "흰옷 금지령에도 지킨 옷차림 → 백의민족",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "03",
+   "reviewer": "v3",
+   "blind": {
+    "before": {
+     "a1": "백의민족",
+     "a2": "백의민족",
+     "link": "없음 — 질문을 다시 말함"
+    },
+    "after": {
+     "a1": "백의민족",
+     "a2": "백의민족",
+     "link": "힌트의 흰옷 입지 말라는 명을 지킨 사람들 → 흰옷을 즐겨 입는 민족의 별칭 = 백의민족"
+    }
+   }
+  },
+  {
+   "id": 9633,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "question",
+     "sentence": "비탈에서 공을 굴리면 직선 길을 따라간 공보다 사이클로이드 모양의 길을 따라간 공이 먼저 도착합니다. 마찰 없이 중력만으로 가장 빨리 내려가는 이 경로를 가리키는 수학 용어는 무엇일까요?",
+     "from": [
+      "F4",
+      "F1"
+     ],
+     "ok": true
+    },
+    {
+     "field": "hint",
+     "sentence": "이 곡선을 구하는 데는 빛이 두 지점 사이를 가장 짧은 시간에 지나는 길을 택한다는 원리가 쓰였습니다.",
+     "from": [
+      "F5"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "1696년 요한 베르누이가 수학자들에게 낸 문제가 최속강하곡선을 구하는 일이었습니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "원을 직선 위에서 굴릴 때 원 둘레의 한 점이 그리는 곡선이 바로 이 문제의 답입니다.",
+     "from": [
+      "F6",
+      "F2"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "빛의 최소 시간 원리로 구한 곡선 → 최속강하곡선",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "질문의 \"가장 빨리 내려가는\"이 이름 뜻과 가깝지만 곡선의 정의라 그대로 둠",
+   "grade": 4,
+   "batch": "03",
+   "reviewer": "v3",
+   "blind": {
+    "before": {
+     "a1": "브라키스토크론",
+     "a2": "브라키스토크론",
+     "link": "그리스어 '가장 짧은'과 '시간'을 합친 말 → 브라키스토크론을 떠올리게 했다"
+    },
+    "after": {
+     "a1": "최속강하곡선",
+     "a2": "최속강하곡선",
+     "link": "빛이 가장 짧은 시간에 지나는 길(최소 시간 원리)을 써서 구한 곡선 → 최속강하곡선(브라키스토크론)"
+    }
+   }
+  },
+  {
+   "id": 5164,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "마티는 젊은 시절의 부모님이 서로 좋아하도록 애를 씁니다.",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    },
+    {
+     "field": "hint",
+     "sentence": "두 사람이 사랑에 빠지지 않으면 마티 자신이 사라지기 때문입니다.",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "《백 투 더 퓨처》에서 타임머신 자동차는 시속 88마일에 이르면 시간을 건너뜁니다.",
+     "from": [
+      "F3"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "미국 의회도서관은 2007년 이 영화의 문화적·역사적 가치를 인정해 보존 작품으로 선정했습니다.",
+     "from": [
+      "F4"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "부모를 이어 주지 않으면 내가 사라짐 → 백 투 더 퓨처",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "03",
+   "reviewer": "v3",
+   "blind": {
+    "before": {
+     "a1": "백 투 더 퓨처",
+     "a2": "백 투 더 퓨처",
+     "link": "힌트의 「에릭 스톨츠가 촬영 몇 주 만에 교체」 → 주연이 바뀐 1985년 타임머신 영화 「백 투 더 퓨처」를 떠올렸다"
+    },
+    "after": {
+     "a1": "백 투 더 퓨처",
+     "a2": "백 투 더 퓨처",
+     "link": "젊은 부모님이 사랑에 빠지지 않으면 자신이 사라짐 → 〈백 투 더 퓨처〉"
+    }
+   }
+  },
+  {
+   "id": 11018,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "학교 규칙을 정할 때 어린 학생도 교직원과 똑같이 한 표를 행사합니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    },
+    {
+     "field": "hint",
+     "sentence": "설립자가 내세운 원칙은 ‘방종이 아닌 자유’입니다.",
+     "from": [
+      "F3"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "영국의 서머힐 학교는 학교를 아이에게 맞춘다는 생각에서 출발한 민주교육의 대표 사례입니다.",
+     "from": [
+      "F4",
+      "F1"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "수업 선택권을 두고 교육 당국과 다투다 2000년 재판에서 학교의 철학을 고려해 감사를 진행하기로 합의했습니다.",
+     "from": [
+      "F5"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "학생 한 표·방종 아닌 자유 → 닐의 자유학교 → 서머힐",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "03",
+   "reviewer": "v3",
+   "blind": {
+    "before": {
+     "a1": "서머힐 스쿨",
+     "a2": "서머힐 스쿨",
+     "link": "힌트의 「학교 회의는 일주일에 두 번」 → 닐이 세운 서머힐 학교의 운영 방식을 떠올렸다"
+    },
+    "after": {
+     "a1": "서머힐 스쿨",
+     "a2": "서머힐 스쿨",
+     "link": "'방종이 아닌 자유' 원칙과 학생도 교직원과 똑같이 한 표 → 서머힐 스쿨(닐이 세운 학교)"
+    }
+   }
+  },
+  {
+   "id": 10953,
+   "verdict": "back",
+   "problems": [
+    {
+     "field": "hint",
+     "type": "unfixed",
+     "text": "영상 판독 심판의 권고를 받은 주심이 검토 구역으로 향합니다",
+     "why": "앞 문장은 질문의 \"주심이 모니터로 가서 본다\"를 되풀이하고 VAR만 떠올리게 함. 뒤의 선수 경고는 절차 이름으로 이어지지 않아 원래 흠이 남음. \"온필드·리뷰\" 글자 없이, 심판이 뛰던 곳에서 직접 다시 본다는 이름의 구성을 살릴 것",
+     "use": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "영상 판독 심판의 권고를 받은 주심이 검토 구역으로 향합니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    },
+    {
+     "field": "hint",
+     "sentence": "선수가 그 안에 들어가면 경고를 받을 수 있습니다.",
+     "from": [
+      "F3"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "",
+   "oldFixed": false,
+   "materialShort": false,
+   "weak": "",
+   "batch": "03",
+   "reviewer": "v3",
+   "blind": {
+    "before": {
+     "a1": "VAR (비디오 판독)",
+     "a2": "VAR (비디오 판독)",
+     "link": "힌트의 「주심이 손으로 모니터 모양 사각형을 그림」 → TV 화면 신호에서 비디오 판독(VAR)을 떠올렸다"
+    },
+    "after": {
+     "a1": "VAR(비디오 판독)",
+     "a2": "온필드 리뷰",
+     "link": "VAR의 권고를 받은 주심이 검토 구역으로 감 → 주심이 직접 보는 절차 '온필드 리뷰'"
+    }
+   }
+  },
+  {
+   "id": 10570,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "question",
+     "sentence": "구의 표면을 빼곡히 덮은 가닥들을 빗어 눕히면 어딘가에는 꼭 삐죽 서는 자리가 남습니다. 이를 설명하는 수학 정리는 무엇일까요?",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    },
+    {
+     "field": "hint",
+     "sentence": "머리의 가마를 떠올리면 됩니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    },
+    {
+     "field": "hint",
+     "sentence": "도넛 모양이라면 이런 자리 없이 모든 가닥을 눕힐 수 있습니다.",
+     "from": [
+      "F3"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "머리 가마 → 눕지 않는 가닥 → 털공 정리",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "grade": 4,
+   "batch": "03",
+   "reviewer": "v3",
+   "blind": {
+    "before": {
+     "a1": "털공 정리 (헤어리 볼 정리)",
+     "a2": "털공 정리 (헤어리 볼 정리)",
+     "link": "힌트의 「위상수학에서 다룸」 → 털이 난 공 정리(hairy ball theorem)를 떠올렸다"
+    },
+    "after": {
+     "a1": "털공 정리",
+     "a2": "털공 정리",
+     "link": "머리 가마를 떠올리면 됨 · 도넛 모양은 눕힐 수 있음 → 털공 정리(hairy ball 정리)"
+    }
+   }
+  },
+  {
+   "id": 12878,
+   "verdict": "back",
+   "problems": [
+    {
+     "field": "question",
+     "type": "leak",
+     "text": "액틴과 미오신 필라멘트가 서로 미끄러져 겹쳐 들어간다고 설명하는 이론",
+     "why": "인정 답 \"미끄러짐 필라멘트 이론\"이 질문 낱말만 모으면 나오고 \"활주\"의 뜻풀이이기도 함. \"미끄러져\"를 빼고 길이는 거의 그대로인 채 겹치는 부분이 늘어난다는 말로",
+     "use": [
+      "F4",
+      "F1"
+     ]
+    },
+    {
+     "field": "hint",
+     "type": "repeat",
+     "text": "굵은 가닥과 가는 가닥은 길이가 거의 변하지 않습니다",
+     "why": "질문의 \"겹쳐 들어간다\"를 뒤집어 말한 것이라 새 길이 없음(답 없이 읽은 기록도 \"질문을 다시 말함\"). 붙었다 당기기를 되풀이하는 장면으로 바꾸고 해설은 겹침 쪽으로 정리",
+     "use": [
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "field": "question",
+     "sentence": "근육이 수축할 때 액틴과 미오신 필라멘트가 서로 미끄러져 겹쳐 들어간다고 설명하는 이론은 무엇일까요?",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    },
+    {
+     "field": "hint",
+     "sentence": "근육이 짧아질 때도 그 안의 굵은 가닥과 가는 가닥은 길이가 거의 변하지 않습니다.",
+     "from": [
+      "F1",
+      "F4"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "활주설에 따르면 굵은 가닥이 ATP의 에너지를 써서 가는 가닥에 붙어 당기는 동작을 반복합니다.",
+     "from": [
+      "F3"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "그만큼 두 가닥이 겹치는 부분이 늘어나 근육이 짧아집니다.",
+     "from": [
+      "F4"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "grade": 4,
+   "batch": "03",
+   "reviewer": "v3",
+   "blind": {
+    "before": {
+     "a1": "활주설",
+     "a2": "활주설",
+     "link": "없음 — 관련된 이야기지만 답으로 이어지지 않음"
+    },
+    "after": {
+     "a1": "활주설",
+     "a2": "활주설",
+     "link": "없음 — 질문을 다시 말함"
+    }
+   }
+  },
+  {
+   "id": 10820,
+   "verdict": "back",
+   "problems": [
+    {
+     "field": "explain",
+     "type": "invented",
+     "text": "재활용할 때마다 재료의 등급이 낮아져 결국 버리게 되는 일",
+     "why": "재료에는 \"등급을 낮춰 재활용하다 결국 버리는 것을 피한다\"만 있음. \"재활용할 때마다 낮아진다\"는 모든 재활용이 그렇다는 더 센 말",
+     "use": [
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "field": "question",
+     "sentence": "제품을 다 쓰고 난 뒤에도 그 재료가 새 제품의 원료나 자연의 영양분으로 돌아가도록 처음부터 설계하는 방식은 무엇일까요?",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    },
+    {
+     "field": "hint",
+     "sentence": "‘요람에서 무덤까지’라는 말을 비틀어, 한 제품의 끝이 또 다른 시작이 된다는 뜻을 담았습니다.",
+     "from": [
+      "F2",
+      "F1"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "크래들 투 크래들에서는 금속처럼 계속 돌려 쓸 재료와 분해돼 흙으로 돌아갈 재료를 구분합니다.",
+     "from": [
+      "F3"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "재활용할 때마다 재료의 등급이 낮아져 결국 버리게 되는 일을 피하려는 겁니다.",
+     "from": [
+      "F4"
+     ],
+     "ok": false
+    }
+   ],
+   "hintLink": "요람에서 무덤까지를 비튼 말 → 요람에서 요람으로 → 크래들 투 크래들",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "grade": 4,
+   "batch": "03",
+   "reviewer": "v3",
+   "blind": {
+    "before": {
+     "a1": "생체모방 (바이오미메틱스)",
+     "a2": "요람에서 요람으로 (Cradle to Cradle)",
+     "link": "힌트의 「1970년대 슈타헬이 만든 표현」 → 생체모방(1990년대 용어)과 시기가 안 맞아 1차 답을 바꿈. 슈타헬이 제시한 순환형 설계 개념을 떠올렸다 (기억 기반)"
+    },
+    "after": {
+     "a1": "요람에서 요람까지(C2C)",
+     "a2": "요람에서 요람까지(C2C)",
+     "link": "힌트의 ‘요람에서 무덤까지’를 비튼 말 → 끝이 다시 시작이 되는 설계 = 요람에서 요람까지"
+    }
+   }
+  },
+  {
+   "id": 9827,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "로켓 윗단에서 불꽃을 내는 장치 없이도 엔진을 여러 번 껐다 켤 수 있게 해 줍니다.",
+     "from": [
+      "F1",
+      "F2"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "점화 장치 없이 여러 번 재점화 → 하이퍼골릭 → 접촉점화성 추진제",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "03",
+   "reviewer": "v3",
+   "blind": {
+    "before": {
+     "a1": "하이퍼골릭 추진제",
+     "a2": "하이퍼골릭 추진제",
+     "link": "상온 보관 · 독성 · 부식성 → 하이퍼골릭(hypergolic) 추진제를 떠올리게 했다"
+    },
+    "after": {
+     "a1": "하이퍼골릭 추진제",
+     "a2": "하이퍼골릭 추진제",
+     "link": "점화 장치 없이 엔진을 여러 번 껐다 켬 → 닿는 순간 저절로 타는 '하이퍼골릭' 추진제"
+    }
+   }
+  },
+  {
+   "id": 8984,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "question",
+     "sentence": "세로로 들고 부는 목관악기입니다. 앞면에 구멍이 일곱 개 있고 뒷면에 엄지로 막는 구멍이 하나 더 있는 이 악기는 무엇일까요?",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    },
+    {
+     "field": "hint",
+     "sentence": "초등학교 음악 시간에 흔히 부는 악기입니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    },
+    {
+     "field": "hint",
+     "sentence": "학생용은 주로 플라스틱으로 만들고, 그중 소프라노를 가장 많이 씁니다.",
+     "from": [
+      "F3",
+      "F2"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "리코더의 황금기는 바로크 시대였습니다.",
+     "from": [
+      "F4"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "비발디와 바흐도 리코더를 위한 곡을 썼습니다.",
+     "from": [
+      "F4"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "이후 셈여림이 뚜렷한 음악이 유행하면서 리코더는 플루트 등에 자리를 내줬습니다.",
+     "from": [
+      "F5"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "초등 음악 시간·플라스틱·소프라노 → 리코더",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "grade": 2,
+   "batch": "03",
+   "reviewer": "v3",
+   "blind": {
+    "before": {
+     "a1": "리코더",
+     "a2": "리코더",
+     "link": "힌트의 「영어 이름 뿌리가 외우다·되새기다의 옛말」 → 영어 recorder의 뿌리 record(기억하다)를 떠올려 리코더를 떠올렸다"
+    },
+    "after": {
+     "a1": "리코더",
+     "a2": "리코더",
+     "link": "힌트의 초등학교 음악 시간 · 플라스틱 학생용 · 소프라노 → 세로로 부는 목관악기 = 리코더"
+    }
+   }
+  },
+  {
+   "id": 11453,
+   "verdict": "back",
+   "problems": [
+    {
+     "field": "explain",
+     "type": "other",
+     "text": "샤이니 키가 종이 팻말을 들거나 면봉으로 눈 밑을 다듬는 모습을 선보이면서 후배 아이돌 사이에서도 일종의 놀이가 됐습니다",
+     "why": "무엇이 놀이가 됐는지 주어가 없고, 재료의 \"비틀면서\"가 빠져 앞 문장의 전형과 팻말·면봉이 어떻게 이어지는지 알 수 없음. 전형을 비틀었다는 말과 놀이가 된 대상을 넣을 것",
+     "use": [
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "field": "explain",
+     "sentence": "거친 숨과 아련한 눈빛이 엔딩 요정의 전형적인 모습입니다.",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "샤이니 키가 종이 팻말을 들거나 면봉으로 눈 밑을 다듬는 모습을 선보이면서 후배 아이돌 사이에서도 일종의 놀이가 됐습니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "잠긴 힌트는 답으로 이어지는 고리가 약함(답 없이 읽은 기록이 \"모름\")",
+   "batch": "03",
+   "reviewer": "v3",
+   "blind": {
+    "before": {
+     "a1": "모름",
+     "a2": "모름",
+     "link": "없음 — 관련된 이야기지만 답으로 이어지지 않음"
+    },
+    "after": {
+     "a1": "직캠",
+     "a2": "모름",
+     "link": "없음 — 관련된 이야기지만 답으로 이어지지 않음"
+    }
+   }
+  },
+  {
+   "id": 2774,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "이날의 주제는 2022년에는 ‘지하수, 보이지 않는 것을 보이게’, 2025년에는 ‘빙하 보존’이었습니다.",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "지하수·빙하 주제 → 물 → 세계 물의 날",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "45",
+   "reviewer": "v3",
+   "blind": {
+    "before": {
+     "a1": "세계 물의 날",
+     "a2": "세계 물의 날",
+     "link": "없음 — 관련된 이야기지만 답으로 이어지지 않음"
+    },
+    "after": {
+     "a1": "세계 물의 날",
+     "a2": "세계 물의 날",
+     "link": "힌트의 해마다 바뀌는 물 주제(지하수 · 빙하 보존) → 유엔이 3월 22일로 정한 기념일 = 세계 물의 날"
+    }
+   }
+  },
+  {
+   "id": 4594,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "길고양이 수를 조절하면서 주민과의 갈등을 줄이고 보호소에서 고양이를 안락사시키는 일도 막자는 취지입니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "TNR은 포획(Trap), 중성화(Neuter), 방생(Return 또는 Release)을 뜻합니다.",
+     "from": [
+      "F3"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "사람을 잘 따르는 고양이나 새끼 고양이는 입양을 보내기도 합니다.",
+     "from": [
+      "F3"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "힌트가 목적 설명이라 약자로 가는 새 고리는 없음. 글자 풀이가 금지라 더 나은 재료가 없음",
+   "batch": "45",
+   "reviewer": "v3",
+   "blind": {
+    "before": {
+     "a1": "TNR",
+     "a2": "TNR",
+     "link": "없음 — 관련된 이야기지만 답으로 이어지지 않음"
+    },
+    "after": {
+     "a1": "TNR",
+     "a2": "TNR",
+     "link": "없음 — 질문을 다시 말함"
+    }
+   }
+  },
+  {
+   "id": 2157,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "question",
+     "sentence": "욕실 청소에 쓰는 락스 같은 표백제가 산성 세제와 섞이면 나올 수 있는 유독 기체는 무엇일까요?",
+     "from": [
+      "F1",
+      "F2"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "황록색 기체 → 염소 가스",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "grade": 2,
+   "batch": "45",
+   "reviewer": "v3",
+   "blind": {
+    "before": {
+     "a1": "염소 가스",
+     "a2": "염소 가스",
+     "link": "힌트의 「상온에서 황록색을 띠는 기체」 → 염소 가스를 떠올렸다"
+    },
+    "after": {
+     "a1": "염소 가스",
+     "a2": "염소 가스",
+     "link": "상온에서 황록색을 띠는 기체 → 염소 가스"
+    }
+   }
+  },
+  {
+   "id": 2637,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "예전에 방영한 드라마를 다시 보여 줄 때도 편성표에 ‘특선 ~ 드라마’처럼 이 말을 넣습니다.",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "앙코르는 프랑스어에서 왔지만 정작 프랑스 관객은 ‘두 번째’라는 뜻의 ‘bis’나 ‘하나 더’라는 뜻의 ‘une autre’를 외칩니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "이탈리아에서도 ‘bis’를 씁니다.",
+     "from": [
+      "F3"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "드라마 재방영 편성의 \"특선 ~\" → 앙코르 드라마 → 앙코르",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "45",
+   "reviewer": "v3",
+   "blind": {
+    "before": {
+     "a1": "앙코르",
+     "a2": "앙코르",
+     "link": "없음 — 질문을 다시 말함"
+    },
+    "after": {
+     "a1": "앙코르",
+     "a2": "앙코르",
+     "link": "힌트의 편성표에서 재방송을 ‘특선’과 함께 표시하는 말 → 다시 연주해 달라는 외침 = 앙코르"
+    }
+   }
+  },
+  {
+   "id": 10243,
+   "verdict": "back",
+   "problems": [
+    {
+     "field": "hint",
+     "type": "translate",
+     "text": "밤이면 경기 규칙을 밥 먹듯 어기는 선수로 변신합니다",
+     "why": "\"규칙을 밥 먹듯 어기는 선수\"는 제목 \"반칙왕\"을 풀어 쓴 말이고, 금지 목록이 \"규칙을 어기는\"을 다른 말로 바꾸라고 함. 이 대목을 빼고 은행원의 밤 생활이나 동경하던 타이거 마스크 쪽으로(반칙 낱말 없이)",
+     "use": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "송강호가 연기한 임대호는 상사의 헤드록에서 벗어나려고 레슬링을 배웁니다.",
+     "from": [
+      "F1",
+      "F2"
+     ],
+     "ok": true
+    },
+    {
+     "field": "hint",
+     "sentence": "밤이면 경기 규칙을 밥 먹듯 어기는 선수로 변신합니다.",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "임대호·헤드록·레슬링 → 반칙왕",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "45",
+   "reviewer": "v3",
+   "blind": {
+    "before": {
+     "a1": "반칙왕",
+     "a2": "반칙왕",
+     "link": "힌트의 「2000년 작품」 → 2000년 한국 레슬링 코미디를 떠올렸다 (연도가 후보를 좁히는 데만 쓰임)"
+    },
+    "after": {
+     "a1": "모름",
+     "a2": "반칙왕",
+     "link": "송강호가 연기한 임대호가 레슬링을 배우고 밤에 반칙 선수로 변신 → 〈반칙왕〉"
+    }
+   }
+  },
+  {
+   "id": 3306,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "러시아 해군 발트 함대의 본부가 있는 항구로, 보석의 일종인 호박을 가공하는 산업도 발달했습니다.",
+     "from": [
+      "F1",
+      "F2"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "발트 함대 본부·호박 → 발트해의 러시아 도시 → 칼리닌그라드",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "45",
+   "reviewer": "v3",
+   "blind": {
+    "before": {
+     "a1": "칼리닌그라드",
+     "a2": "칼리닌그라드",
+     "link": "힌트의 「칸트가 태어났고 대성당 옆에 무덤」 → 옛 이름 쾨니히스베르크, 지금의 칼리닌그라드를 떠올렸다"
+    },
+    "after": {
+     "a1": "칼리닌그라드",
+     "a2": "칼리닌그라드",
+     "link": "힌트의 러시아 발트 함대 본부 · 호박 가공 산업 → 옛 쾨니히스베르크인 러시아 월경지 도시 = 칼리닌그라드"
+    }
+   }
+  },
+  {
+   "id": 2686,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "독이 없는 주홍왕뱀도 독사인 산호뱀과 비슷한 무늬를 띠어 ‘가까이 오지 마’라는 신호를 보냅니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "독 없는 뱀이 독사 무늬로 물러나라는 신호 → 경계색",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "흉내 내기 보기라 \"의태\"를 떠올릴 수 있으나 질문이 \"몸 색\"을 물어 통과",
+   "batch": "45",
+   "reviewer": "v3",
+   "blind": {
+    "before": {
+     "a1": "경고색 (경계색)",
+     "a2": "경고색 (경계색)",
+     "link": "힌트의 「무당벌레의 빨간 몸도 눈에 띄는 사례」 → 같은 원리(경고색)의 다른 사례로 답을 확인했다"
+    },
+    "after": {
+     "a1": "경고색",
+     "a2": "경고색",
+     "link": "힌트의 독 없는 주홍왕뱀이 산호뱀 무늬로 ‘가까이 오지 마’ 신호를 보냄 → 위험 · 맛없음을 눈에 띄게 알리는 몸 색 = 경고색"
+    }
+   }
+  },
+  {
+   "id": 4877,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "question",
+     "sentence": "1987년 10월 19일, 미국 다우지수가 하루에 22.6%나 떨어지고 세계 증시가 함께 폭락했습니다. 이날을 부르는 별칭은 무엇일까요?",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    },
+    {
+     "field": "hint",
+     "sentence": "1929년 대공황 때 주가가 폭락한 날들처럼 색깔과 요일을 짝지어 부릅니다.",
+     "from": [
+      "F2"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "1929년처럼 색깔+요일 → 블랙 먼데이",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "grade": 2,
+   "batch": "45",
+   "reviewer": "v3",
+   "blind": {
+    "before": {
+     "a1": "검은 월요일",
+     "a2": "검은 월요일",
+     "link": "없음 — 관련된 이야기지만 답으로 이어지지 않음"
+    },
+    "after": {
+     "a1": "블랙 먼데이",
+     "a2": "블랙 먼데이",
+     "link": "색깔과 요일을 짝지어 부르는 명명 방식(대공황 때처럼) → 검은 월요일 '블랙 먼데이'"
+    }
+   }
+  },
+  {
+   "id": 6896,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "세금을 감당하기 어려운 사람들은 남의 눈을 피해 술을 빚었고, 광복 뒤에도 세무 직원들이 이 술을 찾아다녔습니다.",
+     "from": [
+      "F1",
+      "F2"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "눈을 피해 빚고 세무 직원이 찾던 술 → 밀주",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "45",
+   "reviewer": "v3",
+   "blind": {
+    "before": {
+     "a1": "밀주",
+     "a2": "밀주",
+     "link": "힌트의 「집에서 빚던 가양주도 단속」 → 집에서 몰래 빚는 술이라는 틀만 확인, 특정 술 이름으로는 이어지지 않음"
+    },
+    "after": {
+     "a1": "모름",
+     "a2": "밀주",
+     "link": "남의 눈을 피해 몰래 빚은 술 → 밀주"
+    }
+   }
+  },
+  {
+   "id": 10643,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "중세부터 독일에서 살아온 한 민족의 역사를 보여 줍니다.",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    },
+    {
+     "field": "hint",
+     "sentence": "크로이츠베르크 지구에 있는 이 건물의 지하에는 홀로코스트를 상징하는 길이 있습니다.",
+     "from": [
+      "F3",
+      "F2"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "독일의 한 민족사·크로이츠베르크·홀로코스트 → 베를린 유대인 박물관",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "45",
+   "reviewer": "v3",
+   "blind": {
+    "before": {
+     "a1": "베를린 유대인 박물관",
+     "a2": "베를린 유대인 박물관",
+     "link": "힌트의 「정식 개관 전에 35만 명 넘게 찾음」 → 리베스킨트가 설계한 베를린 유대인 박물관을 떠올렸다"
+    },
+    "after": {
+     "a1": "유대인 박물관(베를린)",
+     "a2": "베를린 유대인 박물관",
+     "link": "독일 유대인 역사 · 크로이츠베르크 지구 · 지하의 홀로코스트 길 → 베를린 유대인 박물관"
+    }
+   }
+  },
+  {
+   "id": 5467,
+   "verdict": "pass",
+   "problems": [],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "개나 곰이 상대에게 다가오지 말라고 목에서 낮게 내는 소리를 흉내 낸 제목입니다.",
+     "from": [
+      "F1"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "〈으르렁〉은 음악 방송에서 3주 연속 1위를 차지했습니다.",
+     "from": [
+      "F3"
+     ],
+     "ok": true
+    },
+    {
+     "field": "explain",
+     "sentence": "국내에서만 다운로드 200만 건을 넘기며 EXO가 도약하는 계기가 됐습니다.",
+     "from": [
+      "F4"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "개·곰의 낮은 경고 소리 → 으르렁",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "45",
+   "reviewer": "v3",
+   "blind": {
+    "before": {
+     "a1": "Growl (으르렁)",
+     "a2": "Growl (으르렁)",
+     "link": "힌트의 「신혁 작곡 · 서지음 가사 · 중국어판」 → 2013년 XOXO 리패키지 타이틀곡 Growl을 떠올렸다 (기억 기반, 확인하지 않음)"
+    },
+    "after": {
+     "a1": "으르렁(Growl)",
+     "a2": "으르렁(Growl)",
+     "link": "힌트의 개나 곰이 목에서 낮게 내는 경고 소리 → 제목을 그 소리로 지은 노래 = 으르렁(Growl)"
+    }
+   }
+  },
+  {
+   "id": 8764,
+   "verdict": "back",
+   "problems": [
+    {
+     "field": "hint",
+     "type": "translate",
+     "text": "짚으로 만든 사람 모형을 세워 놓고 쓰러뜨리는 모습",
+     "why": "\"짚으로 만든 사람 모형\"은 허수아비의 뜻풀이 그대로라 \"쓰러뜨리는\"과 합치면 답 이름이 됨. 짚·사람 모형을 빼고 \"쓰러뜨리기 쉬운 가짜 상대를 세워 놓고\"의 장면으로",
+     "use": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "field": "hint",
+     "sentence": "진짜 상대 대신 짚으로 만든 사람 모형을 세워 놓고 쓰러뜨리는 모습을 떠올리면 됩니다.",
+     "from": [
+      "F1",
+      "F2"
+     ],
+     "ok": true
+    }
+   ],
+   "hintLink": "",
+   "oldFixed": true,
+   "materialShort": false,
+   "weak": "",
+   "batch": "45",
+   "reviewer": "v3",
+   "blind": {
+    "before": {
+     "a1": "허수아비 공격",
+     "a2": "허수아비 공격",
+     "link": "없음 — 관련된 이야기지만 답으로 이어지지 않음"
+    },
+    "after": {
+     "a1": "허수아비 공격",
+     "a2": "허수아비 공격",
+     "link": "짚으로 만든 사람 모형을 세워 쓰러뜨림 → 허수아비 공격(스트로맨 오류)"
+    }
+   }
+  }
+ ]
+}
