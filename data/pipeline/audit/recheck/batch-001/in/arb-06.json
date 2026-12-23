@@ -1,0 +1,1794 @@
+{
+ "rev": "r4",
+ "batch": "arb-06",
+ "cards": [
+  {
+   "id": 11331,
+   "card": {
+    "question": "작은 신문 판형을 가리키는 말로 1880년대 말 런던의 제약회사가 압축 알약에 붙인 이름에서 온 것은 무엇일까요?",
+    "answer": "타블로이드",
+    "also": [
+     "타블로이드판"
+    ],
+    "hint": "판형에서 더 나아가 선정성을 앞세우는 황색 언론을 가리킬 때도 쓰입니다.",
+    "explain": "영국과 영연방에서 일부 타블로이드 신문은 ‘레드 톱’으로 불렸습니다. 지면 상단의 신문 제호를 빨간 잉크로 인쇄했기 때문입니다.",
+    "path": "생활·상식 > 브랜드·기업 > 상표가 된 상품명",
+    "grade": 3
+   },
+   "blind": [
+    "타블로이드",
+    "타블로이드"
+   ],
+   "asks": [
+    {
+     "n": "x299",
+     "k": "fact",
+     "why": "사실 전담이 틀림으로 봄",
+     "at": "q",
+     "key": "q1",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1880년대 말 런던 제약회사 압축 알약 이름",
+       "url": "https://en.wikipedia.org/w/index.php?title=Tabloid_(newspaper_format)&action=raw",
+       "quote": "they marketed as \"Tabloid\" pills in the late 1880s."
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1880년대 말 런던 제약회사의 압축 알약 이름",
+       "url": "https://en.wikipedia.org/w/index.php?title=Tabloid_(newspaper_format)&action=raw",
+       "quote": "to the compressed [[Tablet (pharmacy)|tablets]] they marketed as \"Tabloid\" pills in the late 1880s"
+      },
+      {
+       "by": "fact",
+       "text": "1880년대 말 런던 제약회사 압축 알약 이름",
+       "key": "q1",
+       "v": "wrong",
+       "url": "https://worldwidewords.org/tw-tab1.html",
+       "quote": "this was registered as a trademark in 1884",
+       "gist": "압축 알약에 Tabloid 라는 이름을 붙여 상표로 올린 것은 1884년(1880년대 중반)이라 \"1880년대 말\"이 아님. wordorigins.org(1884 · 1885년 Lancet 에 이미 tabloids)와 영문 Henry Wellcome 위키(1884 trademark)도 같음"
+      }
+     ]
+    },
+    {
+     "n": "x300",
+     "k": "also",
+     "kind": "candidate",
+     "t": "타블로이드지",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "dig"
+     ],
+     "judges": [],
+     "line": {
+      "t": "타블로이드지",
+      "src": "dig",
+      "split": true,
+      "v": "reject",
+      "ask": 3,
+      "why": "질문은 판형을 묻는데 \"타블로이드지\"는 그 판형으로 낸 신문(산물)으로 들린다",
+      "by": [
+       "dig"
+      ],
+      "n": "x300"
+     }
+    }
+   ]
+  },
+  {
+   "id": 2832,
+   "card": {
+    "question": "스코틀랜드에서 물과 맥아 보리로 만들고 참나무 통에서 최소 3년 숙성하는 위스키는 무엇일까요?",
+    "answer": "스카치",
+    "also": [
+     "스카치 위스키"
+    ],
+    "hint": "발렌타인·시바스 리갈·글렌리벳이 여기에 속합니다.",
+    "explain": "스카치 위스키 브랜드인 발베니·글렌피딕·그랜츠는 한 회사의 브랜드로 소개됩니다.",
+    "path": "생활·상식 > 술·음료 > 위스키·증류주",
+    "grade": 2
+   },
+   "blind": [
+    "스카치 위스키",
+    "스카치 위스키"
+   ],
+   "asks": [
+    {
+     "n": "x301",
+     "k": "also",
+     "kind": "candidate",
+     "t": "스코틀랜드 위스키",
+     "why": "더하기",
+     "from": [
+      "A"
+     ],
+     "judges": [
+      "A: 같은 술을 우리말로 푼 이름. 다만 질문의 \"스코틀랜드\"와 겹쳐 확인 줄에서 볼 것"
+     ],
+     "line": {
+      "t": "스코틀랜드 위스키",
+      "split": true,
+      "v": "add",
+      "rule": "A4",
+      "why": "스카치 위스키를 우리말로 푼 이름",
+      "url": "https://www.mt.co.kr/living/2023/03/11/2023031014220325584",
+      "quote": "영국과 스코틀랜드 위스키를 누르고 1위를 차지했다",
+      "same": "스카치 위스키는 스코틀랜드에서 만든 위스키를 뜻하므로 가리키는 범위가 같다",
+      "counter": "아이리시·버번은 들지 않고, 스코틀랜드에서 만들되 3년이 안 된 증류주는 위스키라 부를 수 없어 어긋나는 보기가 없었다. 질문의 \"스코틀랜드\"를 되풀이하는 꼴이지만 \"위스키\"만으로는 맞지 않는다",
+      "by": [
+       "A"
+      ],
+      "n": "x301"
+     }
+    },
+    {
+     "n": "x302",
+     "k": "also",
+     "kind": "candidate",
+     "t": "스코치 위스키",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "dig"
+     ],
+     "judges": [],
+     "line": {
+      "t": "스코치 위스키",
+      "src": "dig",
+      "split": true,
+      "v": "reject",
+      "ask": 1,
+      "why": "위키 \"스카치\" 동음이의 문서는 \"스코치\"를 \"스카치\"의 다른 표기로만 적고 위스키 이름으로 쓴 대목을 보지 못했다",
+      "by": [
+       "dig"
+      ],
+      "n": "x302"
+     }
+    }
+   ]
+  },
+  {
+   "id": 12906,
+   "card": {
+    "question": "일본에서 만든 표현 가운데 영어 낱말처럼 들려도 영어권에서는 통하지 않거나 다른 뜻으로 쓰이는 표현을 통틀어 무엇이라고 할까요?",
+    "answer": "일본어식 영어",
+    "also": [
+     "와세이에이고",
+     "화제영어",
+     "일본식 영어",
+     "와세이 영어",
+     "재플리시"
+    ],
+    "hint": "개인용 컴퓨터를 パソコン처럼 줄여 부르는 경우도 있습니다.",
+    "explain": "일본어식 영어의 예로 야구의 デッドボール이 있습니다. 일본에서는 타자의 몸에 맞은 공을 이렇게 부르는데 영어권에서는 같은 상황을 hit by pitch라고 합니다.",
+    "path": "생활·상식 > 세계 언어·어원 > 외국어 표현",
+    "grade": 3
+   },
+   "blind": [
+    "와세이에이고",
+    "와세이에이고"
+   ],
+   "asks": [
+    {
+     "n": "x303",
+     "k": "also",
+     "kind": "doubt",
+     "t": "재플리시",
+     "why": "빼기",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: Japlish는 일본인의 서툰 영어(Engrish)를 가리키는 말로 쓰여 와세이에이고와 다른 대상일 수 있음",
+      "B: 재플리시(Japanglish)는 일본인의 어색한 영어(Engrish)를 가리키는 말로, 일본에서 만든 영어식 낱말과는 대상이 다르다"
+     ],
+     "line": {
+      "t": "재플리시",
+      "v": "remove",
+      "rule": "A8",
+      "why": "Japlish 는 일본인의 어색한 영어(Engrish)를 가리키는 말이고, 일본어 안에서 쓰는 와세이에이고는 따로 견주는 관련어로 적혀 있다 — 다른 대상",
+      "url": "https://en.wikipedia.org/w/index.php?title=Engrish&action=raw",
+      "quote": "Terms such as ''Japanglish'', ''Japlish'', ''Jinglish'', or ''Janglish'' are more specific to Japanese Engrish.",
+      "counter": "일본어식 영어를 \"재플리시\"라고 부르는 한국어 자료를 검색했으나 보지 못했다(한국어 위키 \"일본어식 영어\"에도 없음). 영어 사전 검색 요약에는 \"영어 낱말이 많이 섞인 일본어\"라는 뜻도 보이나 그것 역시 일본제 조어만을 가리키지 않는다",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x303"
+     }
+    },
+    {
+     "n": "x304",
+     "k": "also",
+     "kind": "candidate",
+     "t": "일본제 영어",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "A"
+     ],
+     "judges": [
+      "A: 和製를 그대로 옮긴 \"일본제\"로 부르는 사람이 있을 법함"
+     ],
+     "line": {
+      "t": "일본제 영어",
+      "split": true,
+      "v": "reject",
+      "why": "쓰임 미확인 — 한국어 위키 검색과 웹 검색에서 이 이름으로 부른 대목을 보지 못했다. 뜻은 곧바로 통한다",
+      "by": [
+       "A"
+      ],
+      "n": "x304"
+     }
+    }
+   ]
+  },
+  {
+   "id": 4368,
+   "card": {
+    "question": "습지에 덜 썩은 식물이 쌓여 생긴 연료로, 위스키에 스모키한 향을 입히려고 보리를 말릴 때 태우는 연료는 무엇일까요?",
+    "answer": "피트",
+    "also": [
+     "이탄",
+     "토탄"
+    ],
+    "hint": "아일랜드와 스코틀랜드에서는 손으로 떠내 햇볕에 말린 뒤 요리와 집 난방에도 썼습니다.",
+    "explain": "위스키의 이 향은 페놀 함량을 ppm으로 나타냅니다. 옥토모어 같은 드문 종류는 100ppm을 넘기도 합니다.",
+    "path": "생활·상식 > 술·음료 > 위스키·증류주",
+    "grade": 3
+   },
+   "blind": [
+    "토탄",
+    "토탄"
+   ],
+   "asks": [
+    {
+     "k": "question",
+     "why": "한쪽만 흠",
+     "issues": [
+      {
+       "key": "voice",
+       "text": "생긴 연료로",
+       "why": "뒤에 \"태우는 연료는\"이 또 나와 \"연료\"가 겹친다",
+       "by": "B"
+      }
+     ],
+     "n": "g29"
+    }
+   ]
+  },
+  {
+   "id": 12250,
+   "card": {
+    "question": "이탈리아에서 포도를 짜고 남은 찌꺼기로 만드는 브랜디는 무엇일까요?",
+    "answer": "그라파",
+    "also": [],
+    "hint": "유럽 연합에서 이름을 보호합니다.",
+    "explain": "그라파는 포도주를 만들고 남은 찌꺼기를 버리지 않고 쓰려고 만든 술입니다. 알코올 도수는 35도에서 60도에 이릅니다.",
+    "path": "생활·상식 > 술·음료 > 위스키·증류주",
+    "grade": 3
+   },
+   "blind": [
+    "그라파",
+    "그라파"
+   ],
+   "asks": [
+    {
+     "n": "x305",
+     "k": "fact",
+     "why": "사실 전담이 틀림으로 봄",
+     "at": "exp",
+     "key": "exp4",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "남은 것을 쓰려고 만듦, 35~60도",
+       "url": "https://en.wikipedia.org/w/index.php?title=Grappa&action=raw",
+       "quote": "made to prevent waste by using these leftovers"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "버리지 않으려 만듦·35~60도",
+       "url": "https://en.wikipedia.org/w/index.php?title=Grappa&action=raw",
+       "quote": "made to prevent waste by using these leftovers"
+      },
+      {
+       "by": "fact",
+       "text": "남은 것을 쓰려고 만듦, 35~60도",
+       "key": "exp4",
+       "v": "wrong",
+       "url": "https://www.legislation.gov.uk/eur/2019/787/annex/I/adopted",
+       "quote": "grape marc spirit or grape marc shall be 37,5",
+       "gist": "그라파(포도 찌꺼기 증류주)의 법정 최저 도수는 37.5% — \"35도에서\"는 틀림(이탈리아어 위키도 37,5%, 위로는 정한 한도가 없음). 남은 찌꺼기를 쓰려고 만들었다는 부분은 difford·whiskyadvocate 와 맞음"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 2634,
+   "card": {
+    "question": "주인이 사람들을 초대해 여는 모임으로, 이탈리아 저택의 큰 응접실을 뜻하는 말에서 온 이름은 무엇일까요?",
+    "answer": "살롱",
+    "also": [],
+    "hint": "지금은 미용실 이름에서도 볼 수 있는 말입니다.",
+    "explain": "프랑스에서 이름난 초기 모임은 파리의 랑부예 저택에서 열렸습니다. 랑부예 후작 부인이 1607년부터 죽을 때까지 모임을 이어 갔습니다.",
+    "path": "생활·상식 > 세계 언어·어원 > 외국어 표현",
+    "grade": 2
+   },
+   "blind": [
+    "살롱",
+    "살롱"
+   ],
+   "asks": [
+    {
+     "n": "x306",
+     "k": "fact",
+     "why": "다른 문서는 다르게 적음",
+     "at": "exp",
+     "key": "exp4",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "랑부예 후작 부인이 1607년부터 죽을 때까지",
+       "url": "https://en.wikipedia.org/w/index.php?title=Salon_(gathering)&action=raw",
+       "quote": "ran from 1607 until her death"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "랑부예 저택·1607년부터 죽을 때까지",
+       "url": "https://en.wikipedia.org/w/index.php?title=Salon_(gathering)&action=raw",
+       "quote": "ran from 1607 until her death"
+      },
+      {
+       "by": "fact",
+       "text": "랑부예 후작 부인이 1607년부터 죽을 때까지",
+       "key": "exp4",
+       "v": "differ",
+       "url": "https://en.wikipedia.org/w/index.php?action=raw&title=H%C3%B4tel_de_Rambouillet",
+       "quote": "there from 1620 until 1648",
+       "gist": "시작 해를 1607년으로 적은 다른 문서를 못 찾음: 영문 인물 위키 1620년, bonjourparis 1620년 무렵, 노르웨이 백과 snl 1610년 무렵~1660년 무렵. 끝도 \"죽을 때까지\"(ebsco)와 1648·1660년이 갈림"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 9418,
+   "card": {
+    "question": "15세기에 쓰인 것으로 추정되고 판독되지 않은 기호와 그림으로 유명한 책은 무엇일까요?",
+    "answer": "보이니치 필사본",
+    "also": [
+     "보이니치 문서",
+     "보이니치 사본",
+     "보이니치"
+    ],
+    "hint": "1969년부터 예일대학교의 희귀 서적 도서관에 보관돼 있습니다.",
+    "explain": "옛 소장자 바레시는 서고의 이 수수께끼를 풀고 싶었습니다. 그는 글자의 일부를 두 번이나 베껴 로마의 키르허에게 보내 단서를 부탁했습니다. 오늘날에도 글로 읽을 수 있는 내용인지, 의미 없는 기호를 정교하게 늘어놓은 것인지는 확실하지 않습니다.",
+    "path": "생활·상식 > 세계 언어·어원 > 문자 체계",
+    "grade": 3
+   },
+   "blind": [
+    "보이니치 필사본",
+    "보이니치 필사본"
+   ],
+   "asks": [
+    {
+     "n": "x307",
+     "k": "also",
+     "kind": "candidate",
+     "t": "보이니치 원고",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: manuscript를 \"원고\"로 옮겨 부를 수 있음",
+      "B: manuscript 를 \"원고\"로 옮겨 부를 수 있다"
+     ],
+     "line": {
+      "t": "보이니치 원고",
+      "split": true,
+      "v": "reject",
+      "why": "쓰임 미확인 — 한국어 위키 정확히 일치 검색에 없고, 검색에서 본 것은 블로그·위키 복제물뿐이었다. manuscript 를 옮긴 말이라 뜻은 통한다",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x307"
+     }
+    }
+   ]
+  },
+  {
+   "id": 2153,
+   "card": {
+    "question": "본부의 상표와 영업 노하우를 빌려 쓰고 가맹점이 수수료를 내는 사업 방식을 무엇이라고 할까요?",
+    "answer": "프랜차이즈",
+    "also": [
+     "프랜차이즈 사업"
+    ],
+    "hint": "편의점·치킨집·커피 전문점에서 흔히 볼 수 있습니다.",
+    "explain": "싱어는 1850년대 재봉틀을 팔기 위해 이 방식을 썼습니다.",
+    "path": "생활·상식 > 브랜드·기업 > 기업 창업·역사",
+    "grade": 2
+   },
+   "blind": [
+    "프랜차이즈",
+    "프랜차이즈"
+   ],
+   "asks": [
+    {
+     "k": "cat",
+     "why": "분류가 갈림",
+     "A": {
+      "v": "unsure",
+      "to": "생활·상식 > 경제·금융 쪽(정확한 소분류는 분류표 확인)",
+      "why": "특정 기업의 창업·역사가 아니라 사업 방식 용어"
+     },
+     "B": {
+      "v": "ok"
+     },
+     "n": "g30"
+    },
+    {
+     "n": "x308",
+     "k": "also",
+     "kind": "candidate",
+     "t": "가맹사업",
+     "why": "더하기",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: 법과 뉴스에서 프랜차이즈를 이르는 우리말",
+      "B: 우리말 법·뉴스 용어로 같은 방식을 부른다"
+     ],
+     "line": {
+      "t": "가맹사업",
+      "v": "add",
+      "rule": "A4",
+      "why": "법령·공공 안내의 우리말 이름",
+      "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/647/1-1-1-10/parsed/content.view.html",
+      "quote": "가맹사업(프랜차이즈)은",
+      "same": "법제처 안내가 괄호로 같은 말이라 적고, 정의(영업표지 사용 · 지원 · 가맹금)가 질문과 같다",
+      "counter": "법의 가맹사업 요건에 안 드는 프랜차이즈(작은 가맹금 등 적용 제외)는 있으나 이름의 범위는 같다. 대리점·직영점 방식은 이 말로 부르지 않는다",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x308"
+     }
+    },
+    {
+     "n": "x309",
+     "k": "also",
+     "kind": "candidate",
+     "t": "가맹업",
+     "why": "더하기",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: 위키 첫머리가 비즈니스 뜻을 \"가맹업\"으로 적음",
+      "B: 백과 문서가 프랜차이징의 우리말로 적는다"
+     ],
+     "line": {
+      "t": "가맹업",
+      "v": "add",
+      "rule": "A4",
+      "why": "상법 쪽 우리말 이름",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B0%80%EB%A7%B9%EC%97%85&action=raw",
+      "quote": "'''가맹업'''(加盟業)이란 자신의 상호·상표 등을 제공하는 것을 말하며 이를 영업으로 하는 자를 가맹업자라고 한다.",
+      "same": "위키 \"프랜차이즈\" 동음이의 문서가 비즈니스 뜻으로 이 문서를 건다",
+      "counter": "본부 쪽 영업을 앞세운 정의지만 같은 거래 방식이다. 다른 업종 이름으로 쓰는 예는 떠올리지 못했다",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x309"
+     }
+    },
+    {
+     "n": "x310",
+     "k": "also",
+     "kind": "candidate",
+     "t": "프랜차이징",
+     "why": "더하기",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: 같은 방식을 -ing 꼴로 부른다"
+     ],
+     "line": {
+      "t": "프랜차이징",
+      "v": "add",
+      "rule": "A3",
+      "why": "같은 방식의 -ing 꼴",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B0%80%EB%A7%B9%EC%97%85&action=raw",
+      "quote": "영어로 '''프랜차이징'''(franchising)이라고도 한다.",
+      "same": "가맹업 문서가 같은 말로 적는다",
+      "counter": "franchise 가 가맹상(사람)이나 스포츠 연고권을 뜻하기도 하지만 franchising 은 사업 방식만 가리켜 어긋남이 없다",
+      "by": [
+       "B"
+      ],
+      "n": "x310"
+     }
+    }
+   ]
+  },
+  {
+   "id": 9738,
+   "card": {
+    "question": "포도주 병에 박힌 마개를 잡아 뽑는 데 쓰는 도구는 무엇일까요?",
+    "answer": "코르크 따개",
+    "also": [
+     "와인 오프너",
+     "코르크스크루",
+     "와인 따개",
+     "포도주 따개"
+    ],
+    "hint": "영어 문헌에는 이 도구가 1681년에 이미 등장합니다.",
+    "explain": "병마개를 뽑는 도구 가운데에는 아주 작은 병에 맞춘 것도 있었습니다. 바롤로의 코르크 따개 박물관은 17세기 중반 무렵 향수병이나 약병을 열 수 있는 작은 따개도 만들어진 것으로 봅니다.",
+    "path": "생활·상식 > 술·음료 > 와인",
+    "grade": 1
+   },
+   "blind": [
+    "코르크스크루",
+    "코르크스크루"
+   ],
+   "asks": [
+    {
+     "n": "x311",
+     "k": "also",
+     "kind": "candidate",
+     "t": "코르크 뽑이",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "A"
+     ],
+     "judges": [
+      "A: \"따개\" 대신 \"뽑이\"로 부를 수 있음. 질문이 \"뽑는\"이라고 함"
+     ],
+     "line": {
+      "t": "코르크 뽑이",
+      "split": true,
+      "v": "reject",
+      "why": "쓰임 미확인 — 위키 검색·웹 검색에서 이 이름을 쓴 대목을 보지 못했다",
+      "by": [
+       "A"
+      ],
+      "n": "x311"
+     }
+    },
+    {
+     "n": "x312",
+     "k": "also",
+     "kind": "candidate",
+     "t": "코르크스크류",
+     "why": "더하기",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: 흔히 \"스크류\"로 적어 부른다"
+     ],
+     "line": {
+      "t": "코르크스크류",
+      "v": "add",
+      "rule": "A3",
+      "why": "corkscrew 소리 옮김의 흔한 표기",
+      "url": "https://www.wine21.com/11_news/news_view.html?Idx=17534",
+      "quote": "와인 오프너는 코르크스크류(Corkscrew)로도 불린다.",
+      "same": "이미 받는 코르크스크루·와인 오프너와 같은 도구",
+      "counter": "주사·칵테일 이름 \"코르크스크루\"와 견줬으나 도구 뜻이 중심이고 질문 조건과 맞는다. 병따개(왕관마개)는 이 말로 부르지 않는다",
+      "by": [
+       "B"
+      ],
+      "n": "x312"
+     }
+    },
+    {
+     "n": "x313",
+     "k": "also",
+     "kind": "candidate",
+     "t": "코르크 오프너",
+     "why": "보류",
+     "from": [
+      "B",
+      "machine"
+     ],
+     "judges": [
+      "B: 코르크 따개와 와인 오프너를 섞어 부를 법하다"
+     ],
+     "line": {
+      "t": "코르크 오프너",
+      "v": "hold",
+      "why": "와인21 에서 \"코르크 와인 오프너\"는 보았으나 \"코르크 오프너\" 그대로의 대목은 열어 확인하지 못했다. 뜻은 같은 도구다",
+      "by": [
+       "B",
+       "machine"
+      ],
+      "n": "x313"
+     }
+    },
+    {
+     "n": "x314",
+     "k": "also",
+     "kind": "candidate",
+     "t": "포도주 오프너",
+     "why": "더하기",
+     "from": [
+      "machine"
+     ],
+     "judges": [],
+     "line": {
+      "t": "포도주 오프너",
+      "v": "add",
+      "rule": "A2",
+      "why": "와인 오프너의 우리말 섞은 꼴",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8F%AC%EB%A5%B4%ED%88%AC_%ED%8F%AC%EB%8F%84%EC%A3%BC&action=raw",
+      "quote": "일반적인 포도주 오프너를 사용하는 것 보다",
+      "same": "이미 받는 와인 오프너·포도주 따개와 같은 도구를 가리키며 병 여는 일반 도구로 쓴 대목이다",
+      "counter": "포트 통(tongs)처럼 병목을 자르는 도구는 이 말로 부르지 않는 쪽으로 대비해 썼다. 포도주용 따개는 곧 코르크 따개다",
+      "by": [
+       "machine"
+      ],
+      "n": "x314"
+     }
+    }
+   ]
+  },
+  {
+   "id": 1581,
+   "card": {
+    "question": "포도 껍질과 씨 등에 들어 있어 레드 와인에 떫은맛을 주는 폴리페놀 성분은 무엇일까요?",
+    "answer": "탄닌",
+    "also": [
+     "타닌"
+    ],
+    "hint": "진하게 우린 차와 덜 익은 감에서도 떫은맛을 냅니다.",
+    "explain": "그을린 오크통에서 숙성한 와인은 대부분 나무에서 우러난 이 성분도 지닙니다.",
+    "path": "생활·상식 > 술·음료 > 와인",
+    "grade": 3
+   },
+   "blind": [
+    "타닌",
+    "타닌"
+   ],
+   "asks": [
+    {
+     "k": "spelling",
+     "why": "둘 다 같은 표기를 권함",
+     "A": {
+      "v": "standard",
+      "to": "타닌",
+      "why": "표준국어대사전 표제어는 \"타닌\"이고 \"탄닌\"은 같은 말로 올라 있음",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%ED%83%80%EB%8B%8C"
+     },
+     "B": {
+      "v": "standard",
+      "to": "타닌",
+      "why": "표준국어대사전의 뜻풀이 표제어가 \"타닌\"이고 \"탄닌\"은 그 같은 말로 올라 있다",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%ED%83%80%EB%8B%8C"
+     },
+     "n": "g31"
+    },
+    {
+     "n": "x315",
+     "k": "also",
+     "kind": "candidate",
+     "t": "타닌산",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "A"
+     ],
+     "judges": [
+      "A: 사전이 타닌과 같은 말로 적음"
+     ],
+     "line": {
+      "t": "타닌산",
+      "split": true,
+      "v": "reject",
+      "ask": 2,
+      "why": "표준국어대사전은 \"타닌-산\"을 =타닌 으로 적지만 위키 \"탄닌\"은 \"탄닌산, 탄닌의 일종\"으로 가른다. 와인 껍질·씨의 탄닌(프로안토시아니딘)은 탄닌산이 아니다",
+      "by": [
+       "A"
+      ],
+      "n": "x315"
+     }
+    }
+   ]
+  },
+  {
+   "id": 906,
+   "card": {
+    "question": "곱게 간 원두에 높은 압력으로 뜨거운 물을 통과시켜, 보통 25~30초 동안 진하게 뽑는 커피는 무엇일까요?",
+    "answer": "에스프레소",
+    "also": [],
+    "hint": "한 잔의 양은 보통 25~30mL로 적습니다.",
+    "explain": "1901년 루이지 베체라가 한 잔씩 뽑는 기계의 특허를 출원했고, 파보니는 압력을 빼는 장치를 더해 1905년부터 기계를 팔았습니다.",
+    "path": "생활·상식 > 술·음료 > 커피·차",
+    "grade": 1
+   },
+   "blind": [
+    "에스프레소",
+    "에스프레소"
+   ],
+   "asks": [
+    {
+     "n": "x316",
+     "k": "also",
+     "kind": "candidate",
+     "t": "에스프레소 커피",
+     "why": "더하기",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: \"커피는?\"이라는 물음에 갈래말을 붙여 답할 수 있음",
+      "B: 뒤에 \"커피\"를 붙여 부르는 일이 흔하다"
+     ],
+     "line": {
+      "t": "에스프레소 커피",
+      "v": "add",
+      "rule": "A1",
+      "why": "갈래말을 붙인 이름",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%97%90%EC%8A%A4%ED%94%84%EB%A0%88%EC%86%8C&action=raw",
+      "quote": "오늘날 우리가 알고 있는 형태의 에스프레소 커피가 제조되기 시작하였다.",
+      "same": "에스프레소 문서가 같은 음료를 이 이름으로 부른다",
+      "counter": "에스프레소로 만든 음료(아메리카노 등)를 \"에스프레소 커피\"라 묶어 부르는 일이 있을 수 있으나 그 말 자체는 에스프레소를 가리킨다. 갈래말 \"커피\"만으로는 맞지 않는다",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x316"
+     }
+    },
+    {
+     "n": "x317",
+     "k": "also",
+     "kind": "candidate",
+     "t": "카페 에스프레소",
+     "why": "더하기",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: 백과 문서가 첫머리에 나란히 적는 이름"
+     ],
+     "line": {
+      "t": "카페 에스프레소",
+      "v": "add",
+      "rule": "A4",
+      "why": "백과 첫머리의 다른 이름",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%97%90%EC%8A%A4%ED%94%84%EB%A0%88%EC%86%8C&action=raw",
+      "quote": "또는 '''카페 에스프레소'''({{llang|it|caffè espresso}})는",
+      "same": "첫머리에서 \"또는\"으로 나란히 적었다",
+      "counter": "카페라테·카페 아메리카노와 달리 덧댄 것이 없는 원액을 가리켜 범위가 같다",
+      "by": [
+       "B"
+      ],
+      "n": "x317"
+     }
+    },
+    {
+     "n": "x318",
+     "k": "also",
+     "kind": "candidate",
+     "t": "에쏘",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "dig"
+     ],
+     "judges": [],
+     "line": {
+      "t": "에쏘",
+      "src": "dig",
+      "split": true,
+      "v": "reject",
+      "why": "쓰임 미확인 — 줄임 속어로, 사전·백과에서 쓴 대목을 보지 못했다",
+      "by": [
+       "dig"
+      ],
+      "n": "x318"
+     }
+    }
+   ]
+  },
+  {
+   "id": 1367,
+   "card": {
+    "question": "메소포타미아에서 수메르어를 적으려고 만들어졌으며, 끝이 뾰족하게 찍힌 획 모양에서 이름을 얻은 문자 체계는 무엇일까요?",
+    "answer": "쐐기문자",
+    "also": [
+     "설형문자",
+     "쐐기 글자"
+    ],
+    "hint": "기원전 31세기부터 서기 2세기까지 3천 년 넘게 쓰였습니다.",
+    "explain": "수메르어뿐 아니라 여러 언어에 맞춰 쓰였습니다. 아카드어를 적던 방식은 다시 히타이트어를 기록하는 데도 쓰였습니다.",
+    "path": "생활·상식 > 세계 언어·어원 > 문자 체계",
+    "grade": 3
+   },
+   "blind": [
+    "설형문자",
+    "설형문자"
+   ],
+   "asks": [
+    {
+     "n": "x319",
+     "k": "fact",
+     "why": "다른 문서는 다르게 적음",
+     "at": "hint",
+     "key": "hint3",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "기원전 31세기~서기 2세기",
+       "url": "https://en.wikipedia.org/w/index.php?title=Cuneiform&action=raw",
+       "quote": "from the 31st century BC down to the second century AD"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "기원전 31세기~서기 2세기",
+       "url": "https://en.wikipedia.org/w/index.php?title=Cuneiform&action=raw",
+       "quote": "from the 31st century BC down to the second century AD"
+      },
+      {
+       "by": "fact",
+       "text": "기원전 31세기~서기 2세기",
+       "key": "hint3",
+       "v": "differ",
+       "url": "https://ko.wikipedia.org/w/index.php?action=raw&title=%EC%90%90%EA%B8%B0_%EB%AC%B8%EC%9E%90",
+       "quote": "약 [[기원전 36세기]] ~ [[기원후 1세기]]",
+       "gist": "다른 문서는 쓰인 기간을 다르게 적음(시작·끝 모두). 영문 Akkadian 위키도 마지막 아카드어 쐐기 문서를 서기 1세기로 적음. \"3천 년 넘게\"는 어느 쪽이든 맞음"
+      }
+     ]
+    },
+    {
+     "n": "x320",
+     "k": "also",
+     "kind": "candidate",
+     "t": "쐐기형 문자",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: \"쐐기 모양 문자\"라는 꼴로 \"형\"을 넣어 부를 법하다"
+     ],
+     "line": {
+      "t": "쐐기형 문자",
+      "split": true,
+      "v": "reject",
+      "why": "쓰임 미확인 — 사전에 없고 위키·경향·한경 기사에서도 이 꼴을 보지 못했다",
+      "by": [
+       "B"
+      ],
+      "n": "x320"
+     }
+    },
+    {
+     "n": "x321",
+     "k": "also",
+     "kind": "candidate",
+     "t": "큐네이폼",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "dig"
+     ],
+     "judges": [],
+     "line": {
+      "t": "큐네이폼",
+      "src": "dig",
+      "split": true,
+      "v": "reject",
+      "why": "쓰임 미확인 — 영문 cuneiform 의 소리 옮김으로 적은 우리말 대목을 보지 못했다(위키는 로마자만 적음)",
+      "by": [
+       "dig"
+      ],
+      "n": "x321"
+     }
+    }
+   ]
+  },
+  {
+   "id": 12207,
+   "card": {
+    "question": "숙성 전에 링컨 카운티 공정으로 단풍나무 숯을 통과시키는 미국의 스트레이트 위스키는 무엇일까요?",
+    "answer": "테네시 위스키",
+    "also": [],
+    "hint": "버번과 제조 요건이 거의 같습니다.",
+    "explain": "테네시 위스키를 만들 때 숯을 이용해 거르는 단계를 두는 것은 2013년 법에 요건으로 들어갔습니다.",
+    "path": "생활·상식 > 술·음료 > 위스키·증류주",
+    "grade": 3
+   },
+   "blind": [
+    "잭 다니엘스",
+    "잭 다니엘스"
+   ],
+   "asks": [
+    {
+     "n": "x322",
+     "k": "also",
+     "kind": "candidate",
+     "t": "테네시",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "A",
+      "B",
+      "machine"
+     ],
+     "judges": [
+      "A: 질문이 \"위스키\"라고 말해 지역 이름만 답할 수 있음",
+      "B: 질문이 \"위스키\"를 이미 말해 뗀 이름으로 답할 수 있다"
+     ],
+     "line": {
+      "t": "테네시",
+      "split": true,
+      "v": "reject",
+      "why": "쓰임 미확인 — 위스키를 \"테네시\"만으로 부른 대목을 보지 못했다. 따로 들으면 미국의 주 이름이다",
+      "by": [
+       "A",
+       "B",
+       "machine"
+      ],
+      "n": "x322"
+     }
+    }
+   ]
+  },
+  {
+   "id": 3661,
+   "card": {
+    "question": "대한제국이 일본에 진 빚 1,300만 원을 국민이 돈을 모아 갚자며 1907년 평양에서 시작한 운동은 무엇일까요?",
+    "answer": "국채보상운동",
+    "also": [],
+    "hint": "양기탁과 베델이 운영한 대한매일신보가 이 운동을 다뤘습니다.",
+    "explain": "이 운동에 나선 남성들은 석 달 동안 담배를 끊어 돈을 모으자고 했고, 여성들은 비녀와 가락지 같은 패물을 내놓았습니다. 고종도 이 소식을 듣고 담배를 끊었다고 전해집니다.",
+    "path": "한국 > 한국사 > 개항기·일제강점기",
+    "grade": 2
+   },
+   "blind": [
+    "국채보상운동",
+    "국채보상운동"
+   ],
+   "asks": [
+    {
+     "k": "fact",
+     "why": "둘 다 틀림",
+     "at": "q",
+     "key": "q1",
+     "ev": [
+      {
+       "by": "A",
+       "v": "wrong",
+       "text": "1907년 평양에서 시작(문서는 대구)",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B5%AD%EC%B1%84_%EB%B3%B4%EC%83%81_%EC%9A%B4%EB%8F%99&action=raw",
+       "quote": "제일 먼저 국채보상운동을 제창하고 나선 것은 경상도 대구지방의 애국지사들이었다."
+      },
+      {
+       "by": "B",
+       "v": "wrong",
+       "text": "1907년 평양에서 시작 — 대구에서 시작했다",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B5%AD%EC%B1%84%EB%B3%B4%EC%83%81%EC%9A%B4%EB%8F%99&action=raw",
+       "quote": "[[대구광역시|대구]]에 있는 … 김광제, 서상돈, 윤필오 등에 의해 처음 시작되어"
+      }
+     ],
+     "n": "g32"
+    }
+   ]
+  },
+  {
+   "id": 13126,
+   "card": {
+    "question": "라틴어로 경주나 경주 코스를 뜻하다 학교에서 무엇을 배울지 짜 놓은 체계를 가리키게 된 말은 무엇일까요?",
+    "answer": "커리큘럼",
+    "also": [
+     "교육과정"
+    ],
+    "hint": "어원을 더 거슬러 올라가면 ‘달리다’라는 동사가 나옵니다.",
+    "explain": "커리큘럼이 학업과 관련해 쓰인 가장 이른 기록은 1576년에 출간된 파리대학 교수의 저서입니다. 영어로는 1633년 글래스고대학에서 쓴 예가 가장 이릅니다.",
+    "path": "생활·상식 > 세계 언어·어원 > 라틴어·그리스어 어근",
+    "grade": 2
+   },
+   "blind": [
+    "커리큘럼",
+    "커리큘럼"
+   ],
+   "asks": [
+    {
+     "n": "x323",
+     "k": "fact",
+     "why": "다른 문서는 다르게 적음",
+     "at": "exp",
+     "key": "exp4",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1576 파리대학 교수 저서, 1633 글래스고",
+       "url": "https://en.wikipedia.org/w/index.php?title=Curriculum&action=raw",
+       "quote": "producing the first known use of the term in English in 1633"
+      },
+      {
+       "by": "fact",
+       "text": "1576 파리대학 교수 저서, 1633 글래스고",
+       "key": "exp4",
+       "v": "differ",
+       "url": "https://www.worldwidewords.org/tw-cur1.html",
+       "quote": "it doesn’t appear as an English word until 1824, again at Glasgow University",
+       "gist": "World Wide Words는 영어 낱말로는 1824년에야 글래스고에서 나타난다고 적음(1633 영어 최초와 다름). dimensionscurriculum.co.uk는 1633 글래스고는 같지만 교육 용례의 시작을 1582 프랑스 교수로 적음(1576과 다름). ko위키 교육과정은 1633 글래스고 기록을 말함"
+      }
+     ]
+    },
+    {
+     "n": "x324",
+     "k": "fact",
+     "why": "다른 문서는 다르게 적음",
+     "at": "exp",
+     "key": "exp7",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1576년 저서·1633년 글래스고",
+       "url": "https://en.wikipedia.org/w/index.php?title=Curriculum&action=raw",
+       "quote": "producing the first known use of the term in English in 1633"
+      },
+      {
+       "by": "fact",
+       "text": "1576년 저서·1633년 글래스고",
+       "key": "exp7",
+       "v": "differ",
+       "url": "https://www.worldwidewords.org/tw-cur1.html",
+       "quote": "it doesn’t appear as an English word until 1824, again at Glasgow University",
+       "gist": "World Wide Words는 영어 낱말로는 1824년에야 글래스고에서 나타난다고 적음(1633 영어 최초와 다름). dimensionscurriculum.co.uk는 1633 글래스고는 같지만 교육 용례의 시작을 1582 프랑스 교수로 적음(1576과 다름). ko위키 교육과정은 1633 글래스고 기록을 말함"
+      }
+     ]
+    },
+    {
+     "n": "x325",
+     "k": "also",
+     "kind": "candidate",
+     "t": "교과과정",
+     "why": "더하기",
+     "from": [
+      "dig"
+     ],
+     "judges": [],
+     "line": {
+      "t": "교과과정",
+      "src": "dig",
+      "v": "add",
+      "rule": "A4",
+      "why": "사전의 같은 말",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EA%B5%90%EA%B3%BC%EA%B3%BC%EC%A0%95",
+      "quote": "교육 내용과 관련하여, 교과의 배열과 조직을 체계화한 전체적인 계획.",
+      "same": "표준국어대사전의 \"교과 과정\" 뜻풀이가 \"커리큘럼\"과 글자까지 같고 둘 다 =교육 과정 이다",
+      "counter": "교육과정(넓은 뜻, 비교과 포함)과의 차이를 따지는 교육학 구분이 있으나 사전은 같은 말로 본다. \"교육과정\"을 이미 받고 있다",
+      "by": [
+       "dig"
+      ],
+      "n": "x325"
+     }
+    }
+   ]
+  },
+  {
+   "id": 12058,
+   "card": {
+    "question": "스페인 안달루시아의 한 도시 주변에서 자란 청포도로 만드는 주정강화 와인은 무엇일까요?",
+    "answer": "셰리",
+    "also": [
+     "셰리주",
+     "셰리 와인",
+     "헤레스",
+     "쉐리"
+    ],
+    "hint": "통에서 익는 동안 ‘플로르’라는 막이 생겨 과도한 산화를 막아 줍니다.",
+    "explain": "셰리는 긴 항해를 준비하던 이들에게도 중요했습니다. 1519년 세계 일주를 준비하던 마젤란은 무기보다 이 술에 더 많은 돈을 썼습니다.",
+    "path": "생활·상식 > 술·음료 > 와인",
+    "grade": 3
+   },
+   "blind": [
+    "셰리(헤레스) 와인",
+    "셰리(헤레스) 와인"
+   ],
+   "asks": [
+    {
+     "k": "unique",
+     "why": "한쪽만",
+     "A": {
+      "v": [
+       "ok"
+      ],
+      "kind": "와인",
+      "rival": "마데이라",
+      "block": "스페인 안달루시아"
+     },
+     "B": {
+      "v": [
+       "multi"
+      ],
+      "kind": "와인",
+      "rival": "말라가 와인",
+      "why": "말라가도 안달루시아의 도시이고, 말라가 원산지 와인은 그 지역의 페드로 히메네스·모스카텔 청포도로 만들며 주정강화 와인(vino de licor)이 있다 — https://en.wikipedia.org/w/index.php?title=M%C3%A1laga_and_Sierras_de_M%C3%A1laga&action=raw · https://es.wikipedia.org/w/index.php?title=M%C3%A1laga_(vino)&action=raw"
+     },
+     "n": "g33"
+    },
+    {
+     "n": "x326",
+     "k": "also",
+     "kind": "candidate",
+     "t": "비노 데 헤레스",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "비노 데 헤레스",
+      "src": "found",
+      "v": "add",
+      "rule": "A4",
+      "why": "원산지 말 이름",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%85%B0%EB%A6%AC&action=raw",
+      "quote": "'''비노 데 헤레스'''(vino de Jerez)라고 하며",
+      "same": "위키가 셰리의 스페인어 이름으로 적는다",
+      "counter": "DO 이름 \"Jerez-Xérès-Sherry\"와 같은 술이며, 헤레스의 비강화 일반 와인까지 이 말로 부르는 보기는 떠올리지 못했다",
+      "by": [
+       "found"
+      ],
+      "n": "x326"
+     }
+    },
+    {
+     "n": "x327",
+     "k": "also",
+     "kind": "candidate",
+     "t": "제레스",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "dig"
+     ],
+     "judges": [],
+     "line": {
+      "t": "제레스",
+      "src": "dig",
+      "split": true,
+      "v": "reject",
+      "why": "쓰임 미확인 — 지명·DOP 표기에 붙은 것만 보았고 술 이름으로 홀로 쓴 대목을 보지 못했다",
+      "by": [
+       "dig"
+      ],
+      "n": "x327"
+     }
+    }
+   ]
+  },
+  {
+   "id": 8612,
+   "card": {
+    "question": "🧀🫕🍞🔥 — 이모지가 나타내는 음식은?",
+    "answer": "퐁듀",
+    "also": [
+     "치즈 퐁듀"
+    ],
+    "hint": "스위스 · 겨울 치즈 요리",
+    "explain": "이모지: 치즈 · 작은 냄비 · 찍어 먹는 빵 · 불",
+    "path": "생활·상식 > 세계 음식·요리 > 유럽 음식",
+    "grade": 2
+   },
+   "blind": [
+    "퐁듀",
+    "퐁듀"
+   ],
+   "asks": [
+    {
+     "k": "spelling",
+     "why": "둘 다 같은 표기를 권함",
+     "A": {
+      "v": "standard",
+      "to": "퐁뒤",
+      "why": "외래어 표기는 \"퐁뒤\"이고 \"퐁듀\"는 북한말(문화어)로 적혀 있음. 글 문항 5623도 \"퐁뒤\"",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%90%81%EB%92%A4&action=raw"
+     },
+     "B": {
+      "v": "standard",
+      "to": "퐁뒤",
+      "why": "프랑스어 fondue 의 외래어 표기는 \"퐁뒤\"이고 짝 카드도 \"퐁뒤\"를 대표로 쓴다",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%90%81%EB%92%A4&action=raw"
+     },
+     "n": "g34"
+    },
+    {
+     "n": "x328",
+     "k": "also",
+     "kind": "candidate",
+     "t": "퐁뒤",
+     "why": "더하기",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: 표준 표기",
+      "B: 외래어 표기대로 적는 사람이 많다"
+     ],
+     "line": {
+      "t": "퐁뒤",
+      "v": "add",
+      "rule": "A4",
+      "why": "표준 외래어 표기",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%90%81%EB%92%A4&action=raw",
+      "quote": "'''퐁뒤'''({{llang|fr|fondue}}, {{문화어|퐁듀}})는",
+      "same": "같은 fondue 의 표기 차이",
+      "counter": "고기·초콜릿 퐁뒤까지 드는 총칭이지만 대표 정답 \"퐁듀\"와 범위가 같다",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x328"
+     }
+    },
+    {
+     "n": "x329",
+     "k": "also",
+     "kind": "candidate",
+     "t": "치즈 퐁뒤",
+     "why": "보류",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: 표준 표기와 인정 답의 섞은 꼴",
+      "B: \"치즈 퐁듀\"의 표기 갈래"
+     ],
+     "line": {
+      "t": "치즈 퐁뒤",
+      "v": "hold",
+      "rule": "A2",
+      "why": "표기 갈래와 갈래말의 섞은 꼴",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%90%81%EB%92%A4&action=raw",
+      "quote": "흔히 말하는 퐁뒤는 [[치즈]] 퐁뒤로서",
+      "same": "이미 받는 \"치즈 퐁듀\"의 표기 차이",
+      "counter": "이모지 🧀 가 치즈를 가리켜 고기·초콜릿 퐁뒤와 갈리며, 라클레트는 이 말로 부르지 않는다",
+      "demoted": "긴 이름의 일부로만 나옴",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x329"
+     }
+    }
+   ]
+  },
+  {
+   "id": 2837,
+   "card": {
+    "question": "사탕수수 즙이나 당밀을 발효·증류해 만들며 카리브해에서 비롯된 술은 무엇일까요?",
+    "answer": "럼",
+    "also": [
+     "럼주"
+    ],
+    "hint": "모히토나 다이키리 같은 칵테일의 재료로 쓰입니다.",
+    "explain": "영국 해군은 1970년 7월 31일까지 수병에게 럼을 날마다 배급했습니다. 버넌 제독이 취기를 줄이려고 물을 타게 한 혼합물은 ‘그로그’라고 불렸습니다.",
+    "path": "생활·상식 > 술·음료 > 위스키·증류주",
+    "grade": 2
+   },
+   "blind": [
+    "럼",
+    "럼"
+   ],
+   "asks": [
+    {
+     "n": "x330",
+     "k": "also",
+     "kind": "candidate",
+     "t": "람",
+     "why": "보류",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "람",
+      "src": "found",
+      "v": "hold",
+      "why": "위키가 문화어(북한말)로 적는 같은 술 이름이다. 남한 게임에서 한 글자 \"람\"을 받을지는 위에서 정할 일",
+      "by": [
+       "found"
+      ],
+      "n": "x330"
+     }
+    },
+    {
+     "n": "x331",
+     "k": "also",
+     "kind": "candidate",
+     "t": "론",
+     "why": "보류",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "론",
+      "src": "found",
+      "v": "hold",
+      "why": "위키는 스페인어권 생산 럼에 ron 이라는 단어를 쓴다고 적는다. 일부 산지의 럼을 이르는 외국어라 범위를 혼자 못 정하겠다",
+      "by": [
+       "found"
+      ],
+      "n": "x331"
+     }
+    }
+   ]
+  },
+  {
+   "id": 5188,
+   "card": {
+    "question": "뜻을 나타내는 기호와 음절 기호를 섞어 쓴 고대 중미 문명의 문자입니다. 소련의 언어학자 크노로조프가 해독의 길을 연 이 문자는 무엇일까요?",
+    "answer": "마야 문자",
+    "also": [],
+    "hint": "디에고 데 란다 주교가 이 글자로 적힌 책들을 모아 없애도록 명령했습니다.",
+    "explain": "크노로조프는 1952년 논문에서 '란다 알파벳'이 알파벳이 아니라 음절 기호라고 주장했습니다.",
+    "path": "생활·상식 > 세계 언어·어원 > 문자 체계",
+    "grade": 3
+   },
+   "blind": [
+    "마야 문자",
+    "마야 문자"
+   ],
+   "asks": [
+    {
+     "n": "x332",
+     "k": "also",
+     "kind": "candidate",
+     "t": "마야 상형문자",
+     "why": "더하기",
+     "from": [
+      "A"
+     ],
+     "judges": [
+      "A: 마야 문자를 흔히 \"상형문자\"라고 부름"
+     ],
+     "line": {
+      "t": "마야 상형문자",
+      "v": "add",
+      "rule": "A4",
+      "why": "마야 문자를 '마야 상형문자'로 부른다",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A7%88%EC%95%BC_%EB%AC%B8%EB%AA%85&action=raw",
+      "quote": "마야 상형문자 해독의 첫 발을 떼었다.",
+      "same": "해독 대상이 된 마야의 문자 체계 그 자체",
+      "counter": "이집트 상형문자(성각 문자)나 마야의 그림·부조 장식과 견줌: '마야'가 붙어 다른 문자로 갈 여지 없음. 그림 문자만이 아닌 혼합문자지만 마야 문자 문서도 '상형문자의 일종'이라 적음",
+      "by": [
+       "A"
+      ],
+      "n": "x332"
+     }
+    }
+   ]
+  },
+  {
+   "id": 10460,
+   "card": {
+    "question": "역사의 한 시기에 널리 퍼져 있던 생각과 문화, 윤리와 정치의 분위기를 아울러 가리키는 독일어 표현은 무엇일까요?",
+    "answer": "차이트가이스트",
+    "also": [
+     "시대정신",
+     "자이트가이스트"
+    ],
+    "hint": "여러 언어에서 뜻을 번역하지 않고 독일어 원어 그대로 쓰기도 합니다.",
+    "explain": "차이트가이스트는 철학자 헤겔 이전에도 쓰였던 말입니다. 이 표현을 널리 알린 사람은 독일의 사상가 헤르더와 작가 괴테였습니다.",
+    "path": "생활·상식 > 세계 언어·어원 > 외국어 표현",
+    "grade": 3
+   },
+   "blind": [
+    "차이트가이스트",
+    "차이트가이스트"
+   ],
+   "asks": [
+    {
+     "n": "x333",
+     "k": "also",
+     "kind": "doubt",
+     "t": "시대정신",
+     "why": "빼기",
+     "from": [
+      "A"
+     ],
+     "judges": [
+      "A: 질문은 \"독일어 표현\"을 묻는데 시대정신은 우리 한자어 번역"
+     ],
+     "line": {
+      "t": "시대정신",
+      "v": "remove",
+      "rule": "A8",
+      "why": "질문은 '독일어 표현'을 묻는데 시대정신은 그 뜻을 옮긴 우리 한자어다. 질문의 설명을 우리말로 요약해도 맞게 된다",
+      "counter": "위키 시대정신 문서는 시대정신과 Zeitgeist를 같은 개념으로 적고 힌트를 빼면 대상은 같다. 다만 힌트도 '번역하지 않고 원어 그대로'라 하여 독일어 낱말을 알아야 하는 문항이고, 묻는 꼴과 어긋난다",
+      "split": true,
+      "by": [
+       "A"
+      ],
+      "n": "x333"
+     }
+    },
+    {
+     "n": "x334",
+     "k": "also",
+     "kind": "candidate",
+     "t": "Zeitgeist",
+     "why": "더하기",
+     "from": [
+      "dig"
+     ],
+     "judges": [],
+     "line": {
+      "t": "Zeitgeist",
+      "v": "add",
+      "rule": "A8",
+      "why": "묻는 독일어 표현의 원어 철자",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8B%9C%EB%8C%80%EC%A0%95%EC%8B%A0&action=raw",
+      "quote": "{{llang|de|Zeitgeist|차이트가이스트}}",
+      "same": "차이트가이스트의 독일어 표기 그 자체",
+      "counter": "영어에 빌려 쓴 zeitgeist도 같은 뜻의 같은 낱말. Weltgeist(세계정신)·Volksgeist(민족정신)는 다른 낱말이라 섞이지 않음",
+      "src": "dig",
+      "by": [
+       "dig"
+      ],
+      "n": "x334"
+     }
+    }
+   ]
+  },
+  {
+   "id": 6897,
+   "card": {
+    "question": "에스프레소에 우유를 조금 더한 커피로, 이탈리아어로 '얼룩진' 또는 '점찍힌'이라는 뜻인 음료는 무엇일까요?",
+    "answer": "마키아토",
+    "also": [
+     "마끼아또",
+     "카페 마키아토",
+     "에스프레소 마키아토",
+     "마키야또",
+     "마끼야또"
+    ],
+    "hint": "라테 방식의 이 음료에 캐러멜을 더한 메뉴도 있습니다.",
+    "explain": "포르투갈에서는 '한 방울 떨군 커피'라는 뜻의 카페 핑가두라고 부릅니다.",
+    "path": "생활·상식 > 술·음료 > 커피·차",
+    "grade": 2
+   },
+   "blind": [
+    "마키아토",
+    "마키아토"
+   ],
+   "asks": [
+    {
+     "n": "x335",
+     "k": "also",
+     "kind": "candidate",
+     "t": "마키아또",
+     "why": "더하기",
+     "from": [
+      "A"
+     ],
+     "judges": [
+      "A: 흔히 쓰는 표기 갈래"
+     ],
+     "line": {
+      "t": "마키아또",
+      "v": "add",
+      "rule": "A3",
+      "why": "같은 이름의 다른 표기",
+      "url": "https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02650246596480816",
+      "quote": "`마키아또(macchiato)`는 이탈리아어로 `점을 찍다`는 의미로 우유를 아주 조금만 넣거나 우유 거품만을 얹은 에스프레소 커피를 뜻한다.",
+      "same": "질문이 설명하는 에스프레소+소량 우유 음료를 그대로 뜻풀이함",
+      "counter": "라테 마키아토(우유가 주인 음료)와 견줌: 이미 '마키아토'를 받고 있어 표기만 다른 이 말이 범위를 넓히지 않음",
+      "by": [
+       "A"
+      ],
+      "n": "x335"
+     }
+    },
+    {
+     "n": "x336",
+     "k": "also",
+     "kind": "candidate",
+     "t": "에스프레소 마키아또",
+     "why": "보류",
+     "from": [
+      "dig"
+     ],
+     "judges": [],
+     "line": {
+      "t": "에스프레소 마키아또",
+      "v": "hold",
+      "why": "같은 음료의 표기 갈래로 보이나 연 대목은 캔커피 제품 이름('스타벅스 더블샷 에스프레소 마키아또') 속이라 흐림",
+      "src": "dig",
+      "by": [
+       "dig"
+      ],
+      "n": "x336"
+     }
+    }
+   ]
+  },
+  {
+   "id": 8954,
+   "card": {
+    "question": "네 모서리에 기둥이 서 있는 정사각형 복싱 경기장은 무엇일까요?",
+    "answer": "링",
+    "also": [
+     "복싱 링",
+     "권투 링"
+    ],
+    "hint": "전통적으로 홈 선수나 순위가 높은 선수가 붉은 코너를 씁니다.",
+    "explain": "복싱 선수들은 한때 땅에 대충 그어 놓은 원 안에서 겨뤘습니다. 1838년에 네모난 경기장이 등장하고도 원을 뜻하는 ‘링’이라는 이름이 남아, 지금도 ‘네모난 원’이라고 불립니다.",
+    "path": "스포츠·게임 > 격투기·육상·수영 > 격투기·복싱",
+    "grade": 1
+   },
+   "blind": [
+    "링(복싱 링)",
+    "링(복싱 링)"
+   ],
+   "asks": [
+    {
+     "n": "x337",
+     "k": "also",
+     "kind": "candidate",
+     "t": "사각의 링",
+     "why": "더하기",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: 복싱 경기장을 흔히 부르는 말",
+      "B: 링을 부르는 흔한 관용 표현"
+     ],
+     "line": {
+      "t": "사각의 링",
+      "v": "add",
+      "rule": "A4",
+      "why": "링을 꾸며 부르는 말",
+      "url": "https://isplus.com/article/view/isp202209230010",
+      "quote": "UFC 이전 격투기는 복싱 경기에서 사용되는 사각의 링에서 주로 열렸다.",
+      "same": "복싱 경기장인 정사각형 링을 그대로 가리킴",
+      "counter": "레슬링의 사각 링도 같은 말로 부르지만 이는 '링'도 마찬가지라 범위가 같음. 같은 이름의 만화 《사각의 링》은 작품 제목이라 근거로 쓰지 않음",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x337"
+     }
+    }
+   ]
+  },
+  {
+   "id": 6197,
+   "card": {
+    "question": "스무 살에 헤비급 세계 챔피언이 된 최연소 기록을 지녔으며 '핵주먹'이라는 별명의 권투 선수는 누구일까요?",
+    "answer": "마이크 타이슨",
+    "also": [
+     "타이슨",
+     "마이클 타이슨"
+    ],
+    "hint": "1997년 홀리필드와 재대결하다 상대의 귀를 물어 실격당했습니다.",
+    "explain": "처음 주먹다짐을 한 상대는 자신이 기르던 비둘기의 머리를 뽑은 큰 아이였다고 인터뷰에서 말했습니다.",
+    "path": "스포츠·게임 > 격투기·육상·수영 > 격투기·복싱",
+    "grade": 2
+   },
+   "blind": [
+    "마이크 타이슨",
+    "마이크 타이슨"
+   ],
+   "asks": [
+    {
+     "n": "x338",
+     "k": "also",
+     "kind": "candidate",
+     "t": "마이클 제라드 타이슨",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "마이클 제라드 타이슨",
+      "v": "add",
+      "rule": "A4",
+      "why": "본명 전체",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A7%88%EC%9D%B4%ED%81%AC_%ED%83%80%EC%9D%B4%EC%8A%A8&action=raw",
+      "quote": "|본명      = 마이클 제라드 타이슨 (Michael Gerard Tyson)",
+      "same": "같은 사람의 본명",
+      "counter": "같은 이름의 다른 권투 선수나 타이슨 퓨리와 견줌: 가운데 이름까지 같아 섞일 수 없음",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x338"
+     }
+    },
+    {
+     "n": "x339",
+     "k": "also",
+     "kind": "candidate",
+     "t": "아이언 마이크",
+     "why": "보류",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "아이언 마이크",
+      "v": "hold",
+      "why": "문서에 영어 별명 'Iron Mike'만 있고 한글 대목은 못 봄. 별명을 이름으로 받을지도 위에서 정할 일",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x339"
+     }
+    }
+   ]
+  },
+  {
+   "id": 8259,
+   "card": {
+    "question": "🏀🐂👟🛫 — 이모지가 나타내는 세계 인물은?",
+    "answer": "마이클 조던",
+    "also": [
+     "조던",
+     "마이클 조단"
+    ],
+    "hint": "1990년대 · 미국 · 농구 황제",
+    "explain": "이모지: 농구공 · 황소(시카고 불스) · 농구화 · 날아오르는 점프",
+    "path": "스포츠·게임 > 농구·배구·기타 구기 > 농구",
+    "grade": 1
+   },
+   "blind": [
+    "마이클 조던",
+    "마이클 조던"
+   ],
+   "asks": [
+    {
+     "n": "x340",
+     "k": "also",
+     "kind": "candidate",
+     "t": "조단",
+     "why": "더하기",
+     "from": [
+      "machine"
+     ],
+     "judges": [],
+     "line": {
+      "t": "조단",
+      "v": "add",
+      "rule": "A2",
+      "why": "성만 부른 옛 표기",
+      "url": "https://www.seoul.co.kr/news/1993/06/04/19930604007003",
+      "quote": "4차전서 조단은 무려 54득점이란 미농구사상 한게임 최다득점 기록을 세웠다.",
+      "same": "시카고 불스의 마이클 조던을 '조단'만으로 가리킴",
+      "counter": "마이클 B. 조던(배우)·에어 조던(신발)과 견줌: 이미 '조던'·'마이클 조단'을 받고 있어 범위가 넓어지지 않음",
+      "by": [
+       "machine"
+      ],
+      "n": "x340"
+     }
+    },
+    {
+     "n": "x341",
+     "k": "also",
+     "kind": "candidate",
+     "t": "마이클 제프리 조단",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "마이클 제프리 조단",
+      "v": "add",
+      "rule": "A4",
+      "why": "본명 전체(옛 표기)",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A7%88%EC%9D%B4%ED%81%B4_%EC%A1%B0%EB%8D%98&action=raw",
+      "quote": "'''마이클 제프리 조단'''",
+      "same": "같은 사람의 본명",
+      "counter": "아들 제프리 조던과 견줌: '마이클'이 앞에 있어 섞이지 않음",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x341"
+     }
+    }
+   ]
+  },
+  {
+   "id": 11799,
+   "card": {
+    "question": "북미 프로 아이스하키 리그 NHL의 플레이오프 우승팀이 받는 트로피는 무엇일까요?",
+    "answer": "스탠리 컵",
+    "also": [],
+    "hint": "우승 선수와 관계자 일부의 이름을 해마다 몸체에 두른 띠에 새깁니다.",
+    "explain": "스탠리 컵에 새긴 글자에는 오타가 여럿 있습니다. 그중 상당수는 고치지 않은 채 남아 있습니다.",
+    "path": "스포츠·게임 > 격투기·육상·수영 > 동계 종목",
+    "grade": 3
+   },
+   "blind": [
+    "스탠리컵",
+    "스탠리컵"
+   ],
+   "asks": [
+    {
+     "n": "x342",
+     "k": "also",
+     "kind": "candidate",
+     "t": "스탠리 경의 컵",
+     "why": "더하기",
+     "from": [
+      "A"
+     ],
+     "judges": [
+      "A: 문서가 다른 명칭으로 적음"
+     ],
+     "line": {
+      "t": "스탠리 경의 컵",
+      "v": "add",
+      "rule": "A4",
+      "why": "문서가 적은 다른 명칭",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8A%A4%ED%83%A0%EB%A6%AC_%EC%BB%B5&action=raw",
+      "quote": "다른 명칭으로 '''The Cup''', '''스탠리 경의 컵''', '''성배'''",
+      "same": "NHL 플레이오프 우승 트로피 그 자체",
+      "counter": "스탠리 경이 남긴 다른 컵이 있는지 견줌: 문서상 이 트로피만을 가리킴",
+      "by": [
+       "A"
+      ],
+      "n": "x342"
+     }
+    },
+    {
+     "n": "x343",
+     "k": "also",
+     "kind": "candidate",
+     "t": "도미니언 하키 챌린지 컵",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "도미니언 하키 챌린지 컵",
+      "src": "found",
+      "v": "add",
+      "rule": "A4",
+      "why": "스탠리 컵의 원래 이름",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8A%B8%EB%A6%AC%ED%94%8C_%EA%B3%A8%EB%93%9C_%ED%81%B4%EB%9F%BD&action=raw",
+      "quote": "원래 도미니언 하키 챌린지 컵(Dominion Hockey Challenge Cup)으로 명명된 이 트로피",
+      "same": "같은 트로피의 옛 이름",
+      "counter": "스탠리 컵 문서도 이전 명칭을 Dominion Hockey Challenge Cup으로 적어 일치. 다른 챌린지 컵들과 견줌: '도미니언 하키'까지 붙은 이름은 이 트로피뿐",
+      "by": [
+       "found"
+      ],
+      "n": "x343"
+     }
+    }
+   ]
+  }
+ ]
+}
