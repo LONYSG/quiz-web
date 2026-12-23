@@ -37,6 +37,9 @@ export interface PlayEventBatch {
   grade?: number | null;
   roomKind?: 'quiz' | 'draw' | 'liar' | null;
   roomSize?: number | null;
+  /** ★★★ R172 (0053) — 그때 힌트 판 · 힌트 글 지문 */
+  hintVersion?: string | null;
+  hintHash?: string | null;
 }
 
 /**
@@ -57,10 +60,10 @@ export async function insertPlayEvents(b: PlayEventBatch): Promise<number> {
       `INSERT INTO play_events
          (kind, game_id, question_index, question_id, account_id, is_bot, level, text_hash,
           experienced, connected, joined_mid, won, correct_ms, late, hint_stage, wrong_count, first_ms,
-          hints_shown, has_general_hint, resolution${ext ? ', grade, room_kind, room_size, device' : ''})
+          hints_shown, has_general_hint, resolution${ext ? ', grade, room_kind, room_size, device, hint_version, hint_hash' : ''})
        SELECT 'quiz', $1, $2, $3, a.id, (a.stat_exclude IS NOT NULL OR $5::boolean), $4, $6,
               x.experienced, x.connected, x.joined_mid, x.won, x.correct_ms, x.late, x.hint_stage, x.wrong_count, x.first_ms,
-              $7, $8, $9${ext ? ', $21::smallint, $22::text, $23::smallint, x.device' : ''}
+              $7, $8, $9${ext ? ', $21::smallint, $22::text, $23::smallint, x.device, $24::text, $25::text' : ''}
          FROM unnest($10::bigint[], $11::boolean[], $12::boolean[], $13::boolean[], $14::boolean[],
                      $15::int[], $16::boolean[], $17::smallint[], $18::smallint[], $19::int[], $20::text[])
               AS x(account_id, experienced, connected, joined_mid, won, correct_ms, late, hint_stage, wrong_count, first_ms, device)
@@ -86,7 +89,7 @@ export async function insertPlayEvents(b: PlayEventBatch): Promise<number> {
         col((r) => Math.min(r.wrongCount, 32767)),
         col((r) => r.firstMs),
         col((r) => r.device ?? null),
-        ...(ext ? [b.grade ?? null, b.roomKind ?? null, b.roomSize ?? null] : []),
+        ...(ext ? [b.grade ?? null, b.roomKind ?? null, b.roomSize ?? null, b.hintVersion ?? null, b.hintHash ?? null] : []),
       ],
     );
     return r.rowCount ?? 0;
@@ -100,7 +103,7 @@ export async function insertPlayEvents(b: PlayEventBatch): Promise<number> {
     if (code === '42703' && ext) {
       // 0040 의 새 열이 아직 없다 — 옛 열만으로 이번 줄을 다시 쓴다
       extMissingUntil = Date.now() + RETRY_MS;
-      console.warn('[game] ★ play_events 새 열(0040)이 없다 — 옛 열만 쓴다(5분 뒤 다시)');
+      console.warn('[game] ★ play_events 새 열(0040 · 0053)이 없다 — 옛 열만 쓴다(5분 뒤 다시)');
       return insertPlayEvents(b);
     }
     throw err;

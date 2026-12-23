@@ -17,6 +17,7 @@
 // =============================================================================
 
 import { levelScores } from '@quiz/shared';
+import { hintHashSql } from '@quiz/shared';
 import { query } from './pool.js';
 import { experienceWindowSql, filterParams, filterWhere, POOL_WHERE, type PoolFilter } from './questions.js';
 import { ensureVideoMap } from './videos.js';
@@ -37,6 +38,9 @@ export interface PoolQuestion {
   hintAnswer: string | null;
   /** ★ 일반 힌트 (R028 / 0008). null 이면 없다 */
   generalHint: string | null;
+  /** ★★★ R172 — 그 힌트의 판 이름 · 글 지문(기록에만 쓴다 — 힌트를 고치면 새로 센다) */
+  hintVersion?: string | null;
+  hintHash?: string | null;
   explanation: string | null;
   /** ★ 판정에 쓰는 정규화 정답 집합 */
   answersNorm: string[];
@@ -196,7 +200,8 @@ async function readPool(filter: PoolFilter | null): Promise<{ questions: PoolQue
     `SELECT 1 AS n FROM information_schema.columns
       WHERE table_name = 'questions' AND column_name = 'general_hint'`,
   );
-  const generalHintExpr = (hintColCheck.rowCount ?? 0) > 0 ? 'q.general_hint' : 'NULL::text';
+  const hasHint = (hintColCheck.rowCount ?? 0) > 0;
+  const generalHintExpr = hasHint ? 'q.general_hint' : 'NULL::text';
   // ★ R069 — 알가치 열(0026)도 없으면 NULL(= 2) 로 읽는다(마이그레이션 전이라고 시작이 실패하면 안 된다)
   const worthColCheck = await query<{ n: number }>(
     `SELECT 1 AS n FROM information_schema.columns WHERE table_name = 'questions' AND column_name = 'worth'`,
@@ -222,6 +227,8 @@ async function readPool(filter: PoolFilter | null): Promise<{ questions: PoolQue
     display_answer: string;
     hint_answer: string | null;
     general_hint: string | null;
+    hint_version: string | null;
+    hint_hash: string | null;
     explanation: string | null;
     answers_norm: string[];
     answers_raw: string[];
@@ -236,6 +243,8 @@ async function readPool(filter: PoolFilter | null): Promise<{ questions: PoolQue
             q.display_answer,
             q.hint_answer,
             ${generalHintExpr}                AS general_hint,
+            ${hasHint ? 'q.general_hint_version' : 'NULL::text'} AS hint_version,
+            ${hasHint ? hintHashSql('q') : 'NULL::text'} AS hint_hash,
             q.explanation,
             q.difficulty_score                AS grade,
             ${worthExpr}                      AS worth,
@@ -280,6 +289,8 @@ async function readPool(filter: PoolFilter | null): Promise<{ questions: PoolQue
       hintAnswer: r.hint_answer,
       // ★ 공백뿐인 값은 힌트 없음으로 본다 (0008 CHECK 가 막지만 방어한다)
       generalHint: r.general_hint && r.general_hint.trim().length > 0 ? r.general_hint.trim() : null,
+      hintVersion: r.hint_hash ? (r.hint_version ?? null) : null,
+      hintHash: r.hint_hash ?? null,
       explanation: r.explanation,
       answersNorm: norms,
       answersRaw: (r.answers_raw ?? []).filter((s) => typeof s === 'string' && s.length > 0),

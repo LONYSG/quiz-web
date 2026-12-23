@@ -65,6 +65,7 @@ import { setBelt } from './belts.js';
 import { setSpendAmount, setSpendRef, spendPoints } from '../db/points.js';
 import { savePausedRun, clearPausedRun, readPausedRun } from './db.js';
 import { airedVideoOf, videoRevealView, type VideoRef } from '../db/videos.js';
+import { noteMyAnswer } from '../game/myAnswers.js';
 import { logErr } from '../log.js';
 import { isDbOutage, settlePersists, trackPersist, withDbRetry } from '../db/retry.js';
 
@@ -511,6 +512,7 @@ export function soloAnswer(accountId: string, n: number, text: string, now = Dat
   // ★★★ R125 1-3 — 화면은 지문으로 맞다고 했는데 서버는 틀렸다(있으면 안 된다 · 화면은 서버를 따라 되돌린다) — 한 줄 남긴다
   if (sureHit(c.sure, text)) console.warn(`[solo] ★ 지문 어긋남 q=${c.q.id} n=${c.n} — 화면은 맞음 · 서버는 틀림`);
   if (norm && c.wrongTexts.length < SOLO.WRONG_KEEP) c.wrongTexts.push([...norm].slice(0, SOLO.WRONG_TEXT_MAX).join(''));
+  noteMyAnswer(accountId, 'solo', c.q.id, text, now); // ★★★ R172 — 제보 창의 "내가 낸 답"
   // ★ R123 — 그 답이 틀렸다고 바로 돌려준다(화면이 입력칸을 흔든다 · 시간 안이면 다시 친다)
   emit(run, 'solo.wrong', { n: c.n });
 }
@@ -631,6 +633,8 @@ function answerRow(run: SoloRun, c: SoloQ, end: SoloAnswerRow['end'], ms: number
     away: end === 'away',
     items: [...c.usedHere],
     videoId: end === 'correct' && c.video ? c.video.no : null,
+    hintVersion: c.q.hintVersion ?? null,
+    hintHash: c.q.hintHash ?? null,
   };
 }
 
@@ -648,7 +652,7 @@ function resolve(run: SoloRun, end: SoloQuestionEnd, now = Date.now(), giveup = 
     if (ms !== null && ms < SOLO.FAST_MS) run.flags.fast += 1;
   } else if (end !== 'skip') {
     run.lives -= 1;
-    run.wrongs.push({ n: c.n, text: c.q.text, answer: c.q.displayAnswer, explanation: c.q.explanation, end, video: c.video ? videoRevealView(c.video) : null });
+    run.wrongs.push({ n: c.n, questionId: c.q.id, text: c.q.text, answer: c.q.displayAnswer, explanation: c.q.explanation, end, video: c.video ? videoRevealView(c.video) : null });
   }
   const row = answerRow(run, c, end, ms);
   persist(run, 'solo_answers', () => insertSoloAnswer(row));
@@ -660,6 +664,7 @@ function resolve(run: SoloRun, end: SoloQuestionEnd, now = Date.now(), giveup = 
   run.nextAt = over ? null : explainUntil + countMs();
   const view: SoloResultView = {
     n: c.n,
+    questionId: c.q.id,
     ok,
     end,
     answer: c.q.displayAnswer,

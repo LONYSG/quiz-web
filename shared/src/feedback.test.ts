@@ -4,8 +4,8 @@ import { FEEDBACK_REASONS, SONG_FEEDBACK_REASONS, feedbackReasonLabel } from './
 
 // ★★★ R099 — 평가 입력은 뺐다(찬종 "평가는 나만 · 제보로"). 남은 것: 제보 📝 사유 코드 · 노래 사유 라벨(옛 기록 읽기)
 describe('사유 코드 (제보 📝 · 옛 평가 기록 읽기)', () => {
-  it('사유 일곱 · 라벨', () => {
-    expect(FEEDBACK_REASONS.map((r) => r.code)).toEqual(['never_heard', 'too_easy', 'unclear', 'answer', 'hint', 'boring', 'other']);
+  it('사유 여덟 · 라벨', () => {
+    expect(FEEDBACK_REASONS.map((r) => r.code)).toEqual(['my_answer', 'never_heard', 'too_easy', 'unclear', 'answer', 'hint', 'boring', 'other']);
     expect(feedbackReasonLabel('unclear')).toBe('질문이 무슨 말인지 모르겠음');
     expect(feedbackReasonLabel('zzz')).toBe('zzz');
   });

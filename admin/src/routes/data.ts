@@ -11,6 +11,9 @@ import {
   GRANT_REASON_LABEL,
   type GrantReason,
   grantProblem,
+  hintCardsSql,
+  hintVersionsSql,
+  isHintStatSource,
   isBotRow,
   isSuspended,
   makeTempPassword,
@@ -340,13 +343,13 @@ export function dataRoutes(app: express.Express, d: Deps, act: Act): void {
     else if (kind === 'general') where.push(`r.kind <> 'question' AND r.target_account_id IS NULL`);
     if (q) {
       params.push(`%${q}%`);
-      where.push(`r.text ILIKE $${params.length}`);
+      where.push(`(r.text ILIKE $${params.length} OR EXISTS (SELECT 1 FROM jsonb_array_elements(r.submitted_answers) x WHERE x ->> 't' ILIKE $${params.length}))`);
     }
     const rows = (
       await db.query(
         `SELECT r.id::text, r.created_at, r.kind, r.text, r.reasons, r.screen, r.handled_at, r.note, r.game_id::text, r.room_id,
                 r.account_id::text, a.login_id, a.nickname, a.stat_exclude,
-                r.target_account_id::text, t.login_id AS target_login, t.nickname AS target_nickname, r.chat_excerpt,
+                r.target_account_id::text, t.login_id AS target_login, t.nickname AS target_nickname, r.chat_excerpt, r.submitted_answers,
                 r.question_id::text, q.question_text, q.display_answer, q.difficulty_score AS grade, c.name_ko AS category
            FROM app_reports r
            LEFT JOIN accounts a ON a.id = r.account_id LEFT JOIN accounts t ON t.id = r.target_account_id
@@ -522,6 +525,18 @@ export function dataRoutes(app: express.Express, d: Deps, act: Act): void {
       belts: belts.rows,
       points: points.rows[0],
     });
+  });
+
+  // ── ★★★ R172 — 약한 힌트(힌트를 본 뒤 초성까지 간 비율 · 식은 shared hintStats 하나 — npm run hint:weak 과 같다)
+  app.get('/api/stats/hints', async (req, res) => {
+    const src = isHintStatSource(req.query.src) ? req.query.src : 'solo';
+    const min = num(req.query.min, 1, 1, 1000);
+    const days = req.query.days === 'custom' ? null : num(req.query.days, 30, 1, 366);
+    const from = days === null ? new Date(String(req.query.from ?? '')) : new Date(Date.now() - days * 86400_000);
+    const to = days === null ? new Date(String(req.query.to ?? '')) : new Date();
+    if (Number.isNaN(from.getTime()) || Number.isNaN(to.getTime()) || to <= from) throw new UserError('기간을 다시 골라 주세요');
+    const [cards, versions] = await Promise.all([db.query(hintCardsSql(src), [from, to, min, 50, false]), db.query(hintVersionsSql(src), [from, to])]);
+    res.json({ src, min, cards: cards.rows, versions: versions.rows });
   });
 
   // ── 운영 기록

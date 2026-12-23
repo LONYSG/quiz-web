@@ -356,6 +356,8 @@ export interface SoloQuestionView {
 
 export interface SoloResultView {
   n: number;
+  /** ★★★ R172 — 끝난 문제의 문항 번호(제보용 · 화면이 먼저 띄운 "정답!"에는 없다가 서버 결과가 오면 붙는다) */
+  questionId?: string;
   ok: boolean;
   end: SoloQuestionEnd;
   /** 정답(대표 표기) · 해설 — 맞혀도 · 틀려도 보여 준다 */
@@ -382,6 +384,8 @@ export interface SoloResultView {
 
 export interface SoloWrongView {
   n: number;
+  /** ★★★ R172 — 제보용(옛 멈춘 판에는 없다) */
+  questionId?: string;
   text: string;
   answer: string;
   explanation: string | null;

@@ -21,7 +21,7 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from '
 import { createPortal } from 'react-dom';
 import type { Socket } from 'socket.io-client';
 import { Bug, ListChecks, MessageSquareWarning, NotebookPen } from 'lucide-react';
-import { FEEDBACK_REASONS, REPORT_KINDS, REPORT_TEXT_MAX, minigameName } from '@quiz/shared';
+import { FEEDBACK_REASONS, MY_ANSWER_REASON, REPORT_ANSWER_MAX, REPORT_KINDS, REPORT_TEXT_MAX, minigameName } from '@quiz/shared';
 import Icon from './Icon.js';
 import PopupClose from './PopupClose.js';
 import { getEmojiInsert } from './emojiCatalog.js';
@@ -60,6 +60,8 @@ interface QTarget {
   /** ★ R080 — 미리 채울 글 · 사유(많이 말하기 "이건 왜 정답 아냐?") */
   initialText?: string;
   initialReasons?: string[];
+  /** ★★★ R172 — 혼자 하기에서 본 문제(낸 답을 혼자 하기 기록에서 찾는다 · 같이 하기 판에 붙이지 않는다) */
+  solo?: boolean;
   /** 연 때 맥락 */
   frozen: Frozen;
 }
@@ -71,7 +73,12 @@ interface Frozen {
   recent: { e: string; t: number }[];
   device: ReturnType<typeof device>;
 }
-const freeze = (mobile: boolean): Frozen => ({ at: Date.now(), ctx: screenNow, recent: recentEvents.slice(), device: device(mobile) });
+/** ★★★ R172 — 혼자 하기는 App 이 모르는 화면(로비 안) — 그려진 것으로 안다 */
+const screenOf = (): ReportScreen => {
+  const solo = document.querySelector<HTMLElement>('.solo-screen[data-solo]')?.dataset.solo;
+  return solo ? { ...screenNow, screen: `solo:${solo}` } : screenNow;
+};
+const freeze = (mobile: boolean): Frozen => ({ at: Date.now(), ctx: screenOf(), recent: recentEvents.slice(), device: device(mobile) });
 let screenNow: ReportScreen = { screen: 'unknown', questionIndex: null, minigameKey: null, label: '' };
 let qTarget: QTarget | null = null;
 let flashMsg: { text: string; until: number } | null = null;
@@ -263,7 +270,15 @@ function closeQReport() {
 }
 
 /** ★ 결과 목록 · 로비 목록의 📝 (R065 — 문제 카드 · 미니게임 머리에서는 뺐다) */
-export function QReportButton({ questionId = null, minigameItem = null, questionIndex = null }: { questionId?: string | null; minigameItem?: string | null; questionIndex?: number | null }) {
+export function QReportButton({ questionId = null, minigameItem = null, questionIndex = null, solo = false, disabled = false, onOpen }: {
+  questionId?: string | null;
+  minigameItem?: string | null;
+  questionIndex?: number | null;
+  solo?: boolean;
+  disabled?: boolean;
+  /** 창을 열 때 같이 할 일(혼자 하기 해설 — 일시정지) */
+  onOpen?: () => void;
+}) {
   const mobile = useUiMode() === 'mobile';
   const current = useCurrentPopup();
   return (
@@ -272,9 +287,14 @@ export function QReportButton({ questionId = null, minigameItem = null, question
       className="qreport-btn"
       title="이 문제 피드백"
       aria-label="이 문제 피드백"
+      disabled={disabled}
       data-qreport={questionId ?? minigameItem ?? ''}
       onMouseDown={keepFocus}
-      onClick={() => openQReport({ questionId, minigameItem, questionIndex, frozen: freeze(mobile) }, current)}
+      onPointerDown={(e) => e.stopPropagation()}
+      onClick={() => {
+        openQReport({ questionId, minigameItem, questionIndex, solo, frozen: freeze(mobile) }, current);
+        onOpen?.();
+      }}
     >
       <Icon icon={NotebookPen} />
       {!mobile && <span className="qreport-lbl">피드백</span>}
@@ -318,6 +338,44 @@ export function TopicReportButton({ topic, wrong, minigameKey = 'many' }: { topi
   );
 }
 
+// ★★★ R172 (찬종 12-23) — "내 답도 정답 같아요": 이 문제에 내가 낸 답을 서버에서 받아 고른다(여럿 · 직접 적기도)
+async function fetchMyAnswers(questionId: string, solo: boolean): Promise<string[]> {
+  try {
+    const r = await fetch(`/api/reports/my-answers?q=${encodeURIComponent(questionId)}${solo ? '&solo=1' : ''}`, { credentials: 'same-origin', cache: 'no-store' });
+    const j = (await r.json()) as { answers?: unknown };
+    return Array.isArray(j.answers) ? j.answers.filter((x): x is string => typeof x === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
+function MyAnswerPick({ list, picked, onToggle, typed, onTyped }: { list: string[] | null; picked: string[]; onToggle: (t: string) => void; typed: string; onTyped: (t: string) => void }) {
+  return (
+    <div className="my-answers" data-my-answers={list ? list.length : 'wait'}>
+      <p className="my-answers-t">{!list ? '낸 답을 찾는 중이에요' : list.length ? '어느 답인가요?' : '이 문제에 낸 답이 없어요. 직접 적어 주세요.'}</p>
+      {list && list.length > 0 && (
+        <div className="my-answers-list" role="group" aria-label="내가 낸 답">
+          {list.map((t) => (
+            <button
+              key={t}
+              type="button"
+              className={picked.includes(t) ? 'fb-chip on' : 'fb-chip'}
+              aria-pressed={picked.includes(t)}
+              title={t}
+              data-my-answer={t}
+              onMouseDown={keepFocus}
+              onClick={() => onToggle(t)}
+            >
+              <span>{t}</span>
+            </button>
+          ))}
+        </div>
+      )}
+      <input className="my-answers-input" type="text" value={typed} maxLength={REPORT_ANSWER_MAX} placeholder="직접 적기" aria-label="낸 답 직접 적기" autoComplete="off" data-my-answer-typed onChange={(e) => onTyped(e.target.value)} />
+    </div>
+  );
+}
+
 function QReportWindow({ target, onClose }: { target: QTarget; onClose: () => void }) {
   const [reasons, setReasons] = useState<string[]>(target.initialReasons ?? []);
   const [text, setText] = useState(target.initialText ?? '');
@@ -326,14 +384,33 @@ function QReportWindow({ target, onClose }: { target: QTarget; onClose: () => vo
   // ★★★ R135 A-2 — 문제 번호(#1234)는 보이지 않는다(보내는 데이터에는 그대로) · 미니게임 문항 이름은 그대로
   const label = target.questionId ? '' : (target.minigameItem ?? '');
   const { ctx, recent, device: dev } = target.frozen;
+  // ★★★ R172 — 낸 답은 창을 열 때 미리 받아 둔다(칩을 누르면 바로 보이게) · 문제 제보에만
+  const [mine, setMine] = useState<string[] | null>(null);
+  const [picked, setPicked] = useState<string[]>([]);
+  const [typed, setTyped] = useState('');
+  const { questionId: tq, solo: tsolo = false } = target;
+  useEffect(() => {
+    if (!tq) return undefined;
+    let live = true;
+    void fetchMyAnswers(tq, tsolo).then((x) => live && setMine(x));
+    return () => {
+      live = false;
+    };
+  }, [tq, tsolo]);
+  const myOn = reasons.includes(MY_ANSWER_REASON);
+  const answers = myOn ? [...picked, ...(typed.trim() && !picked.includes(typed.trim()) ? [typed.trim()] : [])] : [];
+  // "내 답도 정답 같아요"만 고르고 어느 답인지 없으면 보내지 않는다
+  const ready = Boolean(text.trim()) || answers.length > 0 || reasons.some((r) => r !== MY_ANSWER_REASON);
   const send = () => {
-    if (busy || (!text.trim() && reasons.length === 0)) return;
+    if (busy || !ready) return;
     setBusy(true);
     setErr(null);
     postReport({
       kind: 'question',
       text: text.trim(),
       reasons,
+      answers,
+      solo: tsolo,
       screen: ctx.screen,
       questionIndex: target.questionIndex ?? (target.at ? null : ctx.questionIndex),
       minigameKey: target.minigameKey ?? (target.at ? null : ctx.minigameKey),
@@ -372,7 +449,7 @@ function QReportWindow({ target, onClose }: { target: QTarget; onClose: () => vo
         <PopupClose onClose={onClose} />
       </div>
       <div className="report-chips" role="group" aria-label="무엇이 문제인가요">
-        {FEEDBACK_REASONS.map((r) => (
+        {FEEDBACK_REASONS.filter((r) => tq || r.code !== MY_ANSWER_REASON).map((r) => (
           <button
             key={r.code}
             type="button"
@@ -386,6 +463,7 @@ function QReportWindow({ target, onClose }: { target: QTarget; onClose: () => vo
           </button>
         ))}
       </div>
+      {myOn && <MyAnswerPick list={mine} picked={picked} onToggle={(t) => setPicked((x) => (x.includes(t) ? x.filter((y) => y !== t) : [...x, t]))} typed={typed} onTyped={setTyped} />}
       <textarea
         className="report-text"
         rows={2}
@@ -406,7 +484,7 @@ function QReportWindow({ target, onClose }: { target: QTarget; onClose: () => vo
         <button type="button" className="ghost" onClick={onClose}>
           닫기
         </button>
-        <button type="button" className="primary" disabled={busy || (!text.trim() && reasons.length === 0)} onClick={send}>
+        <button type="button" className="primary" disabled={busy || !ready} onClick={send}>
           보내기
         </button>
       </div>
@@ -511,7 +589,7 @@ function RecentRow({ t, onPick }: { t: RecentTarget; onPick: () => void }) {
     <button type="button" className="report-recent-row" data-recent={t.questionId ?? t.minigameItem ?? t.minigameKey ?? ''} onClick={onPick}>
       {t.questionId ? (
         <>
-          <span className="rr-head">문제 {t.questionIndex}</span>
+          <span className="rr-head">{t.solo ? '혼자' : '문제'} {t.questionIndex}</span>
           {/* ★★★ R135 A-2 — 문제 번호(#id)는 보이지 않는다 */}
           <span className="rr-text dim" title={t.text ?? ''}>
             {/* ★★★ R144 A — 질문 앞 글자 속 그림 이모지도 Twemoji */}
@@ -583,6 +661,7 @@ function ReportFlow({ onClose }: { onClose: () => void }) {
                       questionIndex: t.questionIndex,
                       minigameKey: t.minigameKey,
                       at: t.at,
+                      solo: t.solo,
                       name: t.questionId ? undefined : mgName(t.minigameKey),
                       frozen: fz,
                     },

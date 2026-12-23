@@ -61,14 +61,17 @@ export interface SoloAnswerRow {
   away: boolean;
   /** ★★★ R128 — 맞힌 그때 기출이었던 영상(맞힌 문제만 · 아니면 null) — 판 끝 포인트 덤이 이 값으로 정해진다 */
   videoId: number | null;
+  /** ★★★ R172 — 그 문제가 나간 때의 힌트 판 · 힌트 글 지문(힌트 없는 문제면 null) */
+  hintVersion: string | null;
+  hintHash: string | null;
 }
 
 export async function insertSoloAnswer(a: SoloAnswerRow): Promise<void> {
   await query(
-    `INSERT INTO solo_answers (run_id, n, question_id, grade, text_hash, shown_at, limit_ms, correct, "end", ms, first_ms, wrong_count, wrong_texts, away, items, video_id)
-     VALUES ($1, $2, $3, $4, $5, to_timestamp($6 / 1000.0), $7, $8, $9, $10, $11, $12, $13, $14, $15, $16)
+    `INSERT INTO solo_answers (run_id, n, question_id, grade, text_hash, shown_at, limit_ms, correct, "end", ms, first_ms, wrong_count, wrong_texts, away, items, video_id, hint_version, hint_hash)
+     VALUES ($1, $2, $3, $4, $5, to_timestamp($6 / 1000.0), $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18)
      ON CONFLICT (run_id, n) DO NOTHING`,
-    [a.runId, a.n, a.questionId, a.grade, a.textHash, a.shownAt, a.limitMs, a.correct, a.end, a.ms, a.firstMs, Math.min(a.wrongCount, 32767), a.wrongTexts.length ? a.wrongTexts : null, a.away, a.items.length ? a.items : null, a.correct ? a.videoId : null],
+    [a.runId, a.n, a.questionId, a.grade, a.textHash, a.shownAt, a.limitMs, a.correct, a.end, a.ms, a.firstMs, Math.min(a.wrongCount, 32767), a.wrongTexts.length ? a.wrongTexts : null, a.away, a.items.length ? a.items : null, a.correct ? a.videoId : null, a.hintVersion, a.hintHash],
   );
 }
 

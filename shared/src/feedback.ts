@@ -15,6 +15,8 @@
 // =============================================================================
 
 export const FEEDBACK_REASONS = [
+  // ★★★ R172 (찬종 12-23) — 고르면 이 문제에 내가 낸 답을 골라 붙인다(app_reports.submitted_answers)
+  { code: 'my_answer', label: '내 답도 정답 같아요' },
   { code: 'never_heard', label: '들어본 적도 없는 답' },
   { code: 'too_easy', label: '너무 쉬움' },
   { code: 'unclear', label: '질문이 무슨 말인지 모르겠음' },

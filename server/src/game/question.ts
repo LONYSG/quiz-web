@@ -36,6 +36,7 @@ import type { GameEndReason, QuestionResolution } from '@quiz/shared';
 import { endGame, grantTeamWin } from '../db/games.js';
 import { insertNearMiss } from '../db/nearMisses.js';
 import { trackPersist, withDbRetry } from '../db/retry.js';
+import { noteMyAnswer } from './myAnswers.js';
 import { insertPlayEvents, type PlayEventRow } from '../db/playEvents.js';
 import { createHash } from 'node:crypto';
 import { config } from '../config.js';
@@ -570,7 +571,7 @@ function hintStageOf(cur: CurrentQuestion): number {
  * ★★ R103 (D-360) — 채팅 한 줄을 이 문항의 플레이 기록(메모리)에 더한다. **판정이 끝난 뒤** 부른다(동기 · DB 없음).
  *   ★ 문항이 열려 있고(공개 전 · 같은 epoch) 일반 퀴즈일 때만. 공개 뒤 뒷북은 lateAnswers 에서 읽는다.
  */
-export function trackPlay(room: Room, player: Player, input: { matched: boolean; accepted: boolean; receivedAt: number; epoch: number | null }): void {
+export function trackPlay(room: Room, player: Player, input: { matched: boolean; accepted: boolean; receivedAt: number; epoch: number | null; text?: string }): void {
   const cur = room.currentQuestion;
   if (!room.game?.gameId || !cur || cur.song || input.epoch !== cur.epoch) return;
   if (room.state !== 'QUESTION_ACTIVE' || cur.resolved) return;
@@ -583,6 +584,8 @@ export function trackPlay(room: Room, player: Player, input: { matched: boolean;
   }
   if (!input.matched) {
     t.wrong += 1;
+    // ★★★ R172 — 제보 창이 보여 줄 "내가 낸 답"(메모리)
+    if (input.text) noteMyAnswer(player.accountId, 'room', cur.questionId, input.text, input.receivedAt);
     return;
   }
   if (t.correctMs !== null) return;
@@ -628,6 +631,7 @@ function schedulePlayEvents(room: Room, cur: CurrentQuestion, reason: QuestionRe
       .update([cur.text, cur.displayAnswer, cur.generalHint ?? '', cur.explanation ?? ''].join('|'))
       .digest('hex')
       .slice(0, 12);
+    const pooled = game.pool.find((pq) => pq.id === cur.questionId);
     fireAndForget(
       'play_events',
       insertPlayEvents({
@@ -641,7 +645,9 @@ function schedulePlayEvents(room: Room, cur: CurrentQuestion, reason: QuestionRe
         resolution: reason,
         rows,
         // ★ R116 (24 12-2) — 그때 등급 · 방 종류 · 그 문항 때 방 인원
-        grade: game.pool.find((pq) => pq.id === cur.questionId)?.grade ?? null,
+        grade: pooled?.grade ?? null,
+        hintVersion: pooled?.hintVersion ?? null,
+        hintHash: pooled?.hintHash ?? null,
         roomKind: roomKindOf(room.settings.mode),
         roomSize: people.size,
       }),

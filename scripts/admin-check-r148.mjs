@@ -282,6 +282,7 @@ export const SCREENS = [
   ['questions', '/questions', 'auth'],
   ['question', '/questions/{q}', 'auth'],
   ['stats', '/stats', 'auth'],
+  ['stats-hint', '/stats', 'auth', 'hint'], // R172 — 약한 힌트 카드 표를 편 꼴
   ['notice', '/ops/notice', 'auth'],
   ['rooms', '/ops/rooms', 'auth'],
   ['server', '/ops/server', 'auth'],
@@ -307,7 +308,11 @@ export const SCREENS = [
   ['more', '/more', 'auth', 'mobile'],
 ];
 async function act148(c, P, act) {
-  if (act === 'win') await P.click('[data-qa-win="Main"]');
+  if (act === 'hint') {
+    await P.click('[data-qa-hint-open]');
+    await P.waitForTimeout(300);
+    await P.evaluate("document.querySelector('[data-qa-hints]').scrollIntoView({ block: 'start' })");
+  } else if (act === 'win') await P.click('[data-qa-win="Main"]');
   else if (act === 'report') await P.click('[data-qa-report="R147"]');
   else if (act === 'todo') await P.click('[data-qa-todo-more]');
   else if (act === 'restartclose' || act === 'restartesc') {

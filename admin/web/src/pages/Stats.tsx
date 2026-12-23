@@ -1,5 +1,6 @@
 // ★★★ R147 2부 2-3 — 플레이 통계(기간 7 · 30 · 90 · 직접 · 예외 / bot 딱지 계정은 늘 뺌) — 숫자가 주인공 · 그림은 작게 · 숫자마다 뜻 한 줄
 import { useState } from 'react';
+import { pct, type HintCardRow, type HintStatSource, type HintVersionRow } from '@quiz/shared';
 import { get, n, when } from '../api.js';
 import { Bar, Page, Table, go, usePoll } from '../ui.js';
 import { KIND } from './Dashboard.js';
@@ -59,6 +60,99 @@ const END: Record<string, string> = {
 };
 const DOW = ['', '월', '화', '수', '목', '금', '토', '일'];
 
+// ★★★ R172 (찬종 12-22 "혼자하기에서 힌트는 거의 가치가 없는 수준이야") — 약한 힌트: 요약 한 줄 + 판별 한 줄 · 누르면 카드 표
+interface HintSt {
+  cards: HintCardRow[];
+  versions: HintVersionRow[];
+}
+const HINT_SRC: [HintStatSource, string, string][] = [
+  ['solo', '혼자 하기', '힌트 아이템을 쓴 문제만 셉니다. 초성을 먼저 연 문제와 풀다 나간 문제는 뺍니다'],
+  ['room', '같이 하기', '힌트가 뜰 때까지 아무도 못 맞힌 문제만 셉니다. 초성도 시간이 되면 저절로 뜹니다'],
+];
+function WeakHints({ period }: { period: string }) {
+  const [src, setSrc] = useState<HintStatSource>('solo');
+  const [min, setMin] = useState('1');
+  const [open, setOpen] = useState(false);
+  const d = usePoll(() => get<HintSt>(`/api/stats/hints?${period}&src=${src}&min=${min}`), 0, [period, src, min]);
+  const vs = d.data?.versions ?? [];
+  const all = vs.reduce((a, v) => ({ seen: a.seen + v.seen, direct: a.direct + v.direct, initial: a.initial + v.initial, miss: a.miss + v.miss }), { seen: 0, direct: 0, initial: 0, miss: 0 });
+  const cards = d.data?.cards ?? [];
+  return (
+    <section className="qa-sec qa-wide" data-qa-hints={d.data ? all.seen : undefined}>
+      <div className="qa-sec-head">
+        <h2>약한 힌트</h2>
+        <div className="qa-sec-tools">
+          <div className="seg">
+            {HINT_SRC.map(([v, l]) => (
+              <button key={v} type="button" className={src === v ? 'seg-btn active' : 'seg-btn'} onClick={() => setSrc(v)} data-qa-hint-src={v}>
+                {l}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div className="qa-box pad">
+        <p className="qa-sub dim">{HINT_SRC.find((x) => x[0] === src)![2]}</p>
+        {d.error && <p className="qa-result bad">{d.error}</p>}
+        <p className="qa-line" data-qa-hint-sum>
+          <span className="qa-kv">
+            힌트를 본 문제 <b className="mono">{n(all.seen)}</b>
+          </span>
+          <span className="qa-kv">
+            초성 없이 맞힘 <b className="mono">{pct(all.direct, all.seen)}</b>
+          </span>
+          <span className="qa-kv">
+            초성까지 감 <b className="mono">{pct(all.initial, all.seen)}</b>
+          </span>
+          <span className="qa-kv">
+            못 맞힘 <b className="mono">{pct(all.miss, all.seen)}</b>
+          </span>
+        </p>
+        <p className="qa-line" data-qa-hint-versions={vs.length}>
+          <span className="qa-kv dim">힌트 판별 초성까지 감</span>
+          {vs.map((v) => (
+            <span key={v.version ?? '-'} className="qa-kv">
+              {v.version ?? '모름'} <b className="mono">{pct(v.initial, v.seen)}</b> <span className="dim">({n(v.seen)})</span>
+            </span>
+          ))}
+        </p>
+        <div className="qa-hint-row">
+          <button type="button" className="ghost tiny" aria-expanded={open} onClick={() => setOpen(!open)} data-qa-hint-open>
+            {open ? '카드 접기' : `카드 ${cards.length}${cards.length >= 50 ? '장 넘게' : '장'} 보기`}
+          </button>
+          <span className="dim">본 횟수</span>
+          <select value={min} onChange={(e) => setMin(e.target.value)} aria-label="최소 본 횟수">
+            {['1', '2', '3', '5', '10'].map((v) => (
+              <option key={v} value={v}>
+                {v}번 이상
+              </option>
+            ))}
+          </select>
+        </div>
+        {open && (
+          <Table
+            head={['번호', '등급', '본 횟수', '초성까지', '초성 없이 맞힘', '못 맞힘', '정답', '힌트']}
+            empty="이 횟수만큼 본 힌트가 아직 없어요"
+            rows={cards.map((c) => [
+              <span className="mono">{c.id}</span>,
+              c.grade ?? '-',
+              c.seen,
+              pct(c.initial, c.seen),
+              c.direct,
+              c.miss,
+              <span className="qa-ell">{c.answer}</span>,
+              <span className="qa-ell" title={c.hint ?? ''}>
+                {c.hint}
+              </span>,
+            ])}
+            onRow={(i) => go(`/questions/${cards[i]!.id}`)}
+          />
+        )}
+      </div>
+    </section>
+  );
+}
+
 export function Stats() {
   const [days, setDays] = useState('30');
   const [from, setFrom] = useState('');
@@ -67,6 +161,7 @@ export function Stats() {
   const qs = days === 'custom' ? `days=custom&from=${from}&to=${to}&n=${minN}` : `days=${days}&n=${minN}`;
   const d = usePoll(() => get<St>(`/api/stats?${qs}`), 0, [qs]);
   const x = d.data;
+  const period = days === 'custom' ? `days=custom&from=${from}&to=${to}` : `days=${days}`;
   const total = (g: Record<string, number> | null) => Object.values(g ?? {}).reduce((a, b) => a + b, 0);
   const maxDay = Math.max(1, ...(x?.daily.map((r) => total(r.games) + r.solo) ?? [1]));
   const maxHeat = Math.max(1, ...(x?.heat.map((h) => h.n) ?? [1]));
@@ -232,6 +327,7 @@ export function Stats() {
             </div>
           </div>
         </section>
+        <WeakHints period={period} />
         <section className="qa-sec">
           <div className="qa-sec-head">
             <h2>혼자 하기 · 띠 · 포인트</h2>

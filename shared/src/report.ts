@@ -21,6 +21,12 @@ export type ReportKind = (typeof REPORT_KINDS)[number]['code'];
 /** 제보 글 최대 글자 수 (DB CHECK 와 같다) */
 export const REPORT_TEXT_MAX = 500;
 
+/** ★★★ R172 — "내 답도 정답 같아요"(사유 코드) · 낸 답 한 개의 글자 수 · 창에 보이는 낸 답 수 · 제보 하나에 담는 답 수(보이는 것 + 직접 적은 것 하나) */
+export const MY_ANSWER_REASON = 'my_answer';
+export const REPORT_ANSWER_MAX = 40;
+export const REPORT_ANSWERS_SHOWN = 6;
+export const REPORT_ANSWERS_MAX = REPORT_ANSWERS_SHOWN + 1;
+
 /** 속도 제한 — 한 계정 10초에 5번 */
 export const REPORT_RATE = { windowMs: 10_000, max: 5 } as const;
 
@@ -41,6 +47,10 @@ export interface ReportInput {
   loginHint: string | null;
   /** ★ R065 (D-270) — 제보 메뉴의 최근 목록에서 고른 대상의 시각(ISO) — 있으면 서버가 "제보자가 참가한 그 판" 을 찾는다 */
   at: string | null;
+  /** ★★★ R172 — 제보한 사람이 고르거나 적은 "내가 낸 답"(문제 제보만) */
+  answers: string[];
+  /** ★★★ R172 — 혼자 하기에서 본 문제(판 번호를 붙이지 않는다 · 낸 답을 혼자 하기 기록에서 찾는다) */
+  solo: boolean;
 }
 
 const KINDS = new Set<string>(REPORT_KINDS.map((k) => k.code));
@@ -54,6 +64,15 @@ export function parseReportInput(body: unknown): { ok: true; value: ReportInput 
   const rawReasons = b.reasons ?? [];
   if (!Array.isArray(rawReasons) || rawReasons.some((r) => typeof r !== 'string' || !REASONS.has(r))) return { ok: false, error: '없는 사유예요.' };
   const reasons = kind === 'question' ? FEEDBACK_REASONS.map((r) => r.code as string).filter((c) => rawReasons.includes(c)) : [];
+  // ★★★ R172 — 낸 답(문제 제보만 · 겹치면 하나) · 답이 있으면 그 사유도 붙는다
+  const answers: string[] = [];
+  if (kind === 'question' && Array.isArray(b.answers)) {
+    for (const x of b.answers) {
+      const t = typeof x === 'string' ? [...x.normalize('NFC').replace(/\s+/g, ' ').trim()].slice(0, REPORT_ANSWER_MAX).join('').trim() : '';
+      if (t && !answers.includes(t) && answers.length < REPORT_ANSWERS_MAX) answers.push(t);
+    }
+    if (answers.length && !reasons.includes(MY_ANSWER_REASON)) reasons.unshift(MY_ANSWER_REASON);
+  }
   const text = typeof b.text === 'string' ? [...b.text.trim()].slice(0, REPORT_TEXT_MAX).join('') : '';
   // ★ 전반적 제보는 글이 있어야 한다 · 문항 제보는 사유나 글 하나는 있어야 한다
   if (!text && (kind !== 'question' || reasons.length === 0)) return { ok: false, error: '내용을 적어 주세요.' };
@@ -75,7 +94,7 @@ export function parseReportInput(body: unknown): { ok: true; value: ReportInput 
   // ★ R065 — 최근 목록 대상의 시각: 지난 이틀 ~ 지금(+1시간 시계 어긋남)만
   const atMs = typeof b.at === 'string' && b.at.length <= 40 ? Date.parse(b.at) : NaN;
   const at = Number.isFinite(atMs) && atMs > Date.now() - 2 * 86_400_000 && atMs < Date.now() + 3_600_000 ? new Date(atMs).toISOString() : null;
-  return { ok: true, value: { kind, text, reasons, screen, questionIndex, minigameKey, questionId, minigameItem, device, recent, loginHint, at } };
+  return { ok: true, value: { kind, text, reasons, screen, questionIndex, minigameKey, questionId, minigameItem, device, recent, loginHint, at, answers, solo: kind === 'question' && b.solo === true } };
 }
 
 /** 기기 정보는 아는 칸만 · 짧게 */

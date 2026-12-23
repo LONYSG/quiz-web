@@ -18,6 +18,8 @@ export interface RecentTarget {
   answer?: string | null;
   minigameKey: string | null;
   minigameItem: string | null;
+  /** ★★★ R172 — 혼자 하기에서 본 문제 */
+  solo?: boolean;
   /** 기기 시각(ms) — 서버가 그 판을 찾을 때 쓴다 */
   at: number;
 }
@@ -57,6 +59,11 @@ function push(t: RecentTarget) {
 
 export function noteRecentQuestion(gameId: string | null, questionId: string, index: number, text: string, answer: string | null = null) {
   push({ key: `q:${gameId ?? ''}:${questionId}`, questionId, questionIndex: index, text: [...text].slice(0, 24).join(''), answer, minigameKey: null, minigameItem: null, at: Date.now() });
+}
+
+/** ★★★ R172 — 혼자 하기 문제도 같은 목록에(끝난 뒤 · 정답이 공개된 다음) */
+export function noteRecentSolo(questionId: string, n: number, text: string, answer: string) {
+  push({ key: `s:${questionId}:${n}`, questionId, questionIndex: n, text: [...text].slice(0, 24).join(''), answer, minigameKey: null, minigameItem: null, solo: true, at: Date.now() });
 }
 
 export function noteRecentMinigame(token: string, roundIndex: number, key: string, itemId: string | null) {

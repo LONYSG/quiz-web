@@ -21,6 +21,7 @@ import { logError } from '../log.js';
 import { REPORT_RATE, parseReportInput, reportRefs, type ReportInput } from '@quiz/shared';
 import { readSessionToken, resolveSession } from '../auth/session.js';
 import { query } from '../db/pool.js';
+import { markSent, myAnswers } from '../game/myAnswers.js';
 import { getRoomOfAccount } from '../rooms/registry.js';
 import type { Room } from '../rooms/types.js';
 
@@ -91,9 +92,11 @@ export interface PastFinders {
 export async function pastTarget(
   ctx: ReportContext,
   accountId: string,
-  input: Pick<ReportInput, 'questionId' | 'minigameKey' | 'minigameItem' | 'at'>,
+  input: Pick<ReportInput, 'questionId' | 'minigameKey' | 'minigameItem' | 'at'> & { solo?: boolean },
   find: PastFinders,
 ): Promise<ReportContext> {
+  // ★★★ R172 — 혼자 하기에서 본 문제: 같이 하기 판에 붙이지 않는다(같은 문제를 전에 같이 풀었으면 그 판이 붙을 뻔했다)
+  if (input.solo) return { ...ctx, roomId: null, gameId: null, minigameKey: null, minigameRunId: null, minigameItem: null };
   if (!input.at) return ctx;
   if (input.questionId) return { ...ctx, gameId: await find.gameOfQuestion(accountId, input.questionId, input.at), minigameKey: null, minigameRunId: null, minigameItem: null };
   if (input.minigameKey) {
@@ -142,6 +145,16 @@ async function existsInDb(kind: 'q' | 'm', id: string): Promise<boolean> {
   return (r.rowCount ?? 0) > 0;
 }
 
+// ★★★ R172 — 이 문제에 내가 낸 틀린 답(제보 창 · 로그인한 본인 것만)
+reportRouter.get('/my-answers', async (req, res) => {
+  const session = await resolveSession(readSessionToken(req.headers.cookie));
+  if (!session) return void res.status(401).json({ ok: false });
+  const q = typeof req.query.q === 'string' && /^\d{1,9}$/.test(req.query.q) ? req.query.q : null;
+  if (!q) return void res.status(400).json({ ok: false });
+  res.setHeader('cache-control', 'no-store');
+  res.json({ ok: true, answers: await myAnswers(session.accountId, req.query.solo === '1' ? 'solo' : 'room', q) });
+});
+
 reportRouter.post('/', async (req, res) => {
   const session = await resolveSession(readSessionToken(req.headers.cookie));
   const screen = typeof (req.body as { screen?: unknown })?.screen === 'string' ? (req.body as { screen: string }).screen : '';
@@ -168,15 +181,17 @@ reportRouter.post('/', async (req, res) => {
   if (ctx.minigameItem && v.minigameItem === ctx.minigameItem && !(await existsInDb('m', ctx.minigameItem))) ctx = { ...ctx, minigameItem: null };
   if (session) ctx = await pastTarget(ctx, session.accountId, v, pastFinders);
   if (session) ctx = await fillFromText(ctx, v.text, existsInDb);
+  // ★★★ R172 — 낸 답: 서버가 본 것인지 · 직접 적은 것인지 갈라 둔다
+  const submitted = session && ctx.questionId && v.answers.length ? markSent(v.answers, await myAnswers(session.accountId, v.solo ? 'solo' : 'room', ctx.questionId)) : null;
   const r = await query<{ id: string }>(
     `INSERT INTO app_reports (account_id, kind, text, reasons, screen, room_id, game_id, question_id, question_index,
-                              minigame_key, minigame_run_id, minigame_item, device, recent, login_hint, ip_hash)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16)
+                              minigame_key, minigame_run_id, minigame_item, device, recent, login_hint, ip_hash, submitted_answers)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17)
      RETURNING id::text`,
     [
       session?.accountId ?? null, v.kind, v.text, v.reasons, v.screen, ctx.roomId, ctx.gameId, ctx.questionId, ctx.questionIndex,
       ctx.minigameKey, ctx.minigameRunId, ctx.minigameItem, JSON.stringify(v.device), v.recent ? JSON.stringify(v.recent) : null,
-      session ? null : v.loginHint, anonHash,
+      session ? null : v.loginHint, anonHash, submitted ? JSON.stringify(submitted) : null,
     ],
   );
   res.json({ ok: true, id: r.rows[0]!.id, questionId: ctx.questionId });

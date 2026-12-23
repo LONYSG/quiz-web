@@ -55,12 +55,14 @@ const roundAt = (t) =>
       ORDER BY (x.created_at >= r.created_at) DESC, CASE WHEN x.created_at >= r.created_at THEN x.created_at END ASC, x.created_at DESC LIMIT 1) ${t[0]}r ON true`;
 const LIAR = await has('liar_rounds');
 const DRAW = await has('draw_rounds');
+// ★★★ R172 — 낸 답(0053)
+const ANSWERS = (await db.query(`SELECT 1 FROM information_schema.columns WHERE table_name = 'app_reports' AND column_name = 'submitted_answers'`)).rowCount > 0;
 const TEAM = (await db.query(`SELECT 1 FROM information_schema.columns WHERE table_name = 'games' AND column_name = 'team_mode'`)).rowCount > 0;
 const rows = (
   await db.query(
     `SELECT r.id::text, r.created_at, r.kind, r.text, r.reasons, r.screen, r.game_id::text, r.question_id::text, r.question_index,
             r.minigame_key, r.minigame_run_id::text, r.minigame_item, r.device, r.handled_at, r.note,
-            r.login_hint, r.ip_hash, coalesce(a.nickname, '(로그인 전)') AS nickname, coalesce(${isBotSql('a')}, false) AS bot, coalesce(a.stat_exclude = 'exception', false) AS exc,
+            ${ANSWERS ? 'r.submitted_answers' : 'NULL::jsonb AS submitted_answers'}, r.login_hint, r.ip_hash, coalesce(a.nickname, '(로그인 전)') AS nickname, coalesce(${isBotSql('a')}, false) AS bot, coalesce(a.stat_exclude = 'exception', false) AS exc,
             left(q.question_text, 41) AS qtext, q.display_answer AS qanswer,
             g.mode AS game_mode, ${TEAM ? 'g.team_mode' : 'false'} AS team_mode, mr.item_key AS mg_round_key, mr.round_index AS mg_round,
             ${LIAR ? 'lr.round AS liar_round, lr.topic AS liar_topic, lr.keyword AS liar_keyword' : 'null AS liar_round, null AS liar_topic, null AS liar_keyword'},
@@ -102,7 +104,8 @@ const ctxOf = (r) =>
   ]
     .filter(Boolean)
     .join(' · ');
-const bodyOf = (r) => [r.reasons.length ? `[${r.reasons.map(reasonOf).join(' · ')}]` : '', r.text].filter(Boolean).join(' ');
+const answersOf = (r) => (r.submitted_answers ?? []).map((a) => `${a.t}${a.sent ? '' : '(직접 적음)'}`).join(', ');
+const bodyOf = (r) => [r.reasons.length ? `[${r.reasons.map(reasonOf).join(' · ')}]` : '', answersOf(r) && `낸 답: ${answersOf(r)}`, r.text].filter(Boolean).join(' ');
 const head = `앱 제보 ${rows.length}${ALL ? '(전부)' : '(처리 안 된 것)'}${SINCE ? ` · ${SINCE} 부터` : ''}${NO_BOTS ? ' · 봇 뺌' : ''}`;
 console.log(head);
 for (const r of rows) {
@@ -124,6 +127,22 @@ for (const [id, g] of byQ) {
   for (const r of g.list) console.log(`    - #${r.id} ${r.nickname} · ${bodyOf(r).replace(/\n/g, ' ')}`);
 }
 
+// ★★★ R172 — "카드 · 대표 정답 · 낸 답" 표(인정 답을 볼 때 이 표만 읽으면 된다 · 여러 사람이 낸 같은 답은 한 번 · 몇 명)
+const answerRows = [];
+for (const [id, g] of byQ) {
+  const by = new Map();
+  for (const r of g.list) for (const a of r.submitted_answers ?? []) {
+    const x = by.get(a.t) ?? { t: a.t, sent: false, who: new Set(), ids: [] };
+    x.sent ||= a.sent;
+    x.who.add(r.nickname);
+    x.ids.push(r.id);
+    by.set(a.t, x);
+  }
+  for (const x of by.values()) answerRows.push({ id, answer: g.answer, ...x });
+}
+console.log(`\n낸 답 ${answerRows.length} (카드 · 대표 정답 · 낸 답 · 제보)`);
+for (const x of answerRows) console.log(`  #${x.id} · ${x.answer} · ${x.t}${x.sent ? '' : ' (직접 적음)'} · ${x.ids.map((i) => `#${i}`).join(' ')}`);
+
 const cell = (x) => String(x ?? '').replace(/\|/g, '\\|').replace(/\n/g, '<br>');
 const md = [
   `# ${head}`,
@@ -140,6 +159,11 @@ const md = [
   `## 문항별 ${byQ.size}`,
   '',
   ...[...byQ].flatMap(([id, g]) => [`- **#${id}** ${cell(short(g.text, 40))} → ${cell(g.answer)}`, ...g.list.map((r) => `  - #${r.id} ${cell(r.nickname)} · ${cell(bodyOf(r))}`)]),
+  `## 낸 답 ${answerRows.length}`,
+  '',
+  '| 카드 | 대표 정답 | 낸 답 | 서버가 본 답 | 사람 | 제보 |',
+  '|---|---|---|---|---|---|',
+  ...answerRows.map((x) => `| #${x.id} | ${cell(x.answer)} | ${cell(x.t)} | ${x.sent ? '예' : '직접 적음'} | ${x.who.size} | ${x.ids.map((i) => `#${i}`).join(' ')} |`),
   '',
 ].join('\n');
 mkdirSync(path.join(ROOT, 'tmp'), { recursive: true });

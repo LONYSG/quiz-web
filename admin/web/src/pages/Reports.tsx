@@ -1,5 +1,6 @@
 // ★★★ R147 2부 2-2 — 제보: 처리 안 됨(기본) · 전부 · 종류 거르기 · 글 찾기 · [처리 표시](메모 필수 · 여러 줄) · [처리 풀기]
 import { useState } from 'react';
+import { feedbackReasonLabel } from '@quiz/shared';
 import { ApiError, get, post, when } from '../api.js';
 import { A, Ask, Badge, Page, Result, usePoll } from '../ui.js';
 
@@ -21,6 +22,7 @@ interface Rep {
   target_login: string | null;
   target_nickname: string | null;
   chat_excerpt: { nickname?: string; text?: string }[] | null;
+  submitted_answers: { t: string; sent: boolean }[] | null;
   question_id: string | null;
   question_text: string | null;
   display_answer: string | null;
@@ -28,6 +30,8 @@ interface Rep {
   category: string | null;
 }
 const kindOf = (r: Rep) => (r.target_account_id ? ['person', '사람'] : r.kind === 'question' ? ['question', '문제'] : ['general', '전반']);
+/** ★★★ R172 — 사유 칩 이름(글 없이 사유만 고른 제보가 빈 줄로 보이던 것) */
+const reasonsOf = (r: Rep) => (r.reasons ?? []).map(feedbackReasonLabel).join(' · ');
 const KLABEL: Record<string, string> = {
   bug: '버그',
   awkward: '어색함',
@@ -126,7 +130,8 @@ export function Reports() {
                     </span>
                   ) : null}
                 </p>
-                <p className="qa-rep-text">{r.text}</p>
+                {r.reasons?.length ? <p className="qa-rep-meta dim">{reasonsOf(r)}</p> : null}
+                {r.text && <p className="qa-rep-text">{r.text}</p>}
                 <p className="qa-rep-meta dim">
                   낸 사람{' '}
                   {r.account_id ? (
@@ -147,6 +152,18 @@ export function Reports() {
                     </span>
                   </p>
                 )}
+                {r.submitted_answers?.length ? (
+                  <p className="qa-rep-q" data-qa-rep-answers={r.submitted_answers.length}>
+                    낸 답{' '}
+                    {r.submitted_answers.map((a, i) => (
+                      <span key={i}>
+                        {i > 0 ? ', ' : ''}
+                        <b>{a.t}</b>
+                        {a.sent ? '' : <span className="dim"> (직접 적음)</span>}
+                      </span>
+                    ))}
+                  </p>
+                ) : null}
                 {r.target_account_id && (
                   <p className="qa-rep-q">
                     대상{' '}

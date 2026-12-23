@@ -89,6 +89,18 @@ async function seed() {
     const q = await c.query(`SELECT id FROM questions WHERE status = 'approved' AND is_active ORDER BY id LIMIT 1`);
     const someone = await c.query(`SELECT id FROM accounts WHERE login_id = 'qa002'`);
     if (q.rows[0]) await c.query(`INSERT INTO app_reports (account_id, kind, text, screen, device, question_id) VALUES ($1, 'question', '정답이 두 개인 것 같아요', 'room', '{}', $2)`, [someone.rows[0].id, q.rows[0].id]);
+    // ★★★ R172 — 낸 답이 붙은 제보(가장 긴 꼴 = 일곱 · 40자) · 힌트를 쓴 혼자 하기 문제(힌트가 가장 긴 카드 12장 · 빼는 계정 하나)
+    if (q.rows[0]) await c.query(`INSERT INTO app_reports (account_id, kind, text, reasons, screen, device, question_id, submitted_answers) VALUES ($1, 'question', '', '{my_answer}', 'solo:play', '{}', $2, $3)`,
+      [someone.rows[0].id, q.rows[0].id, JSON.stringify(['짧은 답', '정답인 줄 알고 끝까지 길게 적어 본 답이라 마흔 글자에 가까운 긴 글', '둘', '셋', '넷', '다섯', '직접 적은 답'].map((t, i) => ({ t, sent: i < 6 })))]);
+    const hq = (await c.query(`SELECT id, general_hint_version v, left(md5(btrim(general_hint)), 12) h FROM questions WHERE is_active AND general_hint IS NOT NULL ORDER BY char_length(general_hint) DESC, id LIMIT 12`)).rows;
+    for (const login of ['qa002', 'qa000']) {
+      const run = (await c.query(`INSERT INTO solo_runs (account_id, ramp_version, is_bot, flags) SELECT id, 1, false, '{}' FROM accounts WHERE login_id = $1 RETURNING id`, [login])).rows[0].id;
+      let k = 0;
+      for (const [i, x] of hq.entries()) for (let j = 0; j <= i % 4; j += 1) {
+        const [items, end] = [[['hint'], 'correct'], [['hint', 'initial'], 'timeout'], [['hint', 'initial'], 'correct'], [['hint', 'skip'], 'skip']][(i + j) % 4];
+        await c.query(`INSERT INTO solo_answers (run_id, n, question_id, grade, text_hash, shown_at, limit_ms, correct, "end", items, hint_version, hint_hash) VALUES ($1, $2, $3, 1, 'x', now() - interval '1 hour', 20000, $4, $5, $6, $7, $8)`, [run, (k += 1), x.id, end === 'correct', end, items, x.v, x.h]);
+      }
+    }
   } finally {
     await c.end();
   }
@@ -396,6 +408,17 @@ async function partNum() {
     return !a || a.visits !== day.get(d).visits || a.signups !== day.get(d).signups;
   });
   rows.push(['날짜별 접속 · 가입(예외 · bot 뺌 · 첫날 뺌)', `activity-report ${days.length}일`, bad.length ? `다른 날 ${bad.join(',')}` : `${days.length}일 같음`, bad.length === 0]);
+  // ★★★ R172 — 약한 힌트: npm run hint:weak ↔ 통계 화면 API(같은 카드 · 같은 네 수) · bot 딱지(qa000)의 줄은 빠진다
+  run('hint-weak-report.mjs', ['--limit', '50']);
+  const hw = JSON.parse(readFileSync(path.join(ROOT, 'tmp', 'hint-weak-solo.json'), 'utf8'));
+  const hs = JSON.parse((await AS({ path: '/api/stats/hints?src=solo&min=1&days=365' })).body);
+  const hk = (l) => l.map((x) => [x.id, x.seen, x.direct, x.initial, x.miss].join()).join(' ');
+  const hn = (await pgq(DBN, `SELECT count(*)::int n FROM solo_answers sa JOIN solo_runs sr ON sr.id = sa.run_id JOIN accounts a ON a.id = sr.account_id WHERE a.login_id = 'qa002'`)).rows[0].n;
+  rows.push(['약한 힌트(카드 · 네 수)', `hint-weak ${hw.cards.length}장 · 본 ${hw.cards.reduce((a, x) => a + x.seen, 0)}`, `${hs.cards.length}장 · 넣은 줄 ${hn}`, hk(hw.cards) === hk(hs.cards) && hs.cards.length >= 12 && hs.versions.reduce((a, x) => a + x.seen, 0) >= hn]);
+  const hr = JSON.parse((await AS({ path: '/api/stats/hints?src=room&min=1&days=365' })).body);
+  rows.push(['약한 힌트(같이 하기 응답)', '-', `카드 ${hr.cards?.length} · 판 ${hr.versions?.length}`, Array.isArray(hr.cards) && Array.isArray(hr.versions)]);
+  const ra = apiRep.rows.find((x) => x.submitted_answers?.length === 7);
+  rows.push(['제보에 낸 답', rep.includes('짧은 답') ? '표에 있음' : '없음', ra ? `${ra.submitted_answers.length}개` : '없음', !!ra && rep.includes('직접 적은 답 (직접 적음)')]);
   const out = [`R147 2부 숫자 맞춤 — 같은 시험 DB(${DBN}) · 옛 ops 스크립트 ↔ 관리 화면 API`, '', '| 무엇 | 스크립트 | 화면 | 판정 |', '|---|---|---|---|', ...rows.map((r) => `| ${r[0]} | ${r[1]} | ${r[2]} | ${r[3] ? '같음' : '✗'} |`)];
   writeFileSync(path.join(OUT, 'admin-num.md'), out.join('\n') + '\n');
   console.log(out[0], rows.map((r) => (r[3] ? '○' : '✗')).join(''));

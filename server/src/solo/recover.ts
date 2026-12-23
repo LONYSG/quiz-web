@@ -50,7 +50,7 @@ export function rebuildSoloRun(run: OpenRun, answers: readonly OpenAnswer[], can
   for (const a of rows) for (const k of a.items ?? []) if (isSoloItemKind(k)) used[k] += 1;
   if (reason) return { kind: 'finish', reason, correct, asked: rows.length, skipped, videoCorrect, bare: soloRunBare(used, skipped) };
   const left: SoloItemCounts = { hint: Math.max(0, bought.hint - used.hint), initial: Math.max(0, bought.initial - used.initial), skip: Math.max(0, bought.skip - used.skip) };
-  const wrongs: SoloWrongView[] = miss.map((a) => ({ n: a.n, text: a.text, answer: a.answer, explanation: a.explanation, end: a.end as SoloQuestionEnd, video: null }));
+  const wrongs: SoloWrongView[] = miss.map((a) => ({ n: a.n, questionId: a.questionId, text: a.text, answer: a.answer, explanation: a.explanation, end: a.end as SoloQuestionEnd, video: null }));
   return {
     kind: 'resume',
     state: {

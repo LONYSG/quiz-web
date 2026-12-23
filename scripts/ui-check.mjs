@@ -55,7 +55,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PARALLEL = process.argv.includes('--parallel') || process.env.UICHECK_PARALLEL === '1';
 let PAR = null;
 if (PARALLEL) {
-  const pwOnly = process.argv.some((a) => a === '--catalog' || /^--r1(4[3-9]|5[0-9]|6[0-9]|7[01])=/.test(a));
+  const pwOnly = process.argv.some((a) => a === '--catalog' || /^--r1(4[3-9]|5[0-9]|6[0-9]|7[0-9])=/.test(a));
   if (!pwOnly) {
     console.error('[ui-check] --parallel 은 Playwright 길(--catalog · --r143= · --r144= · --r145=)에서만 쓴다 — 옛 크롬 길은 남의 크롬을 끌 수 있다');
     process.exit(1);
@@ -788,12 +788,12 @@ async function ensureServer() {
     // ★★ R123 — 검사 서버는 기본으로 콘텐츠 줄이기를 끈다(미니게임만 버튼 · 주제 고르기 같은 옛 화면을 시험하는 묶음) · --r123 만 실제 규칙(TRIM)
     env: {
       ...process.env,
-      ...(R123_ONLY || R124_ONLY || R125_ONLY || R125_PART || R127_PART || R128_PART || R129_ONLY || R130_PART || R132_PART || R133_PART || R134_PART || R135_PART || R138_PART || R139_PART || R140_PART || R141_PART || R142_PART || R143_PART || R144_PART || R145_PART || R146_PART || R147_PART || R148_PART || R149_PART || R151_PART || R152_PART || R153_PART || R154_PART || R155_PART || R156_PART || R157_PART || R158_PART || R159_PART || R161_PART || R162_PART || R163_PART || R169_PART || R170_PART || R171_PART || R164_PART || R166_PART || CATALOG ? {} : { TRIM_OFF: '1' }),
+      ...(R123_ONLY || R124_ONLY || R125_ONLY || R125_PART || R127_PART || R128_PART || R129_ONLY || R130_PART || R132_PART || R133_PART || R134_PART || R135_PART || R138_PART || R139_PART || R140_PART || R141_PART || R142_PART || R143_PART || R144_PART || R145_PART || R146_PART || R147_PART || R148_PART || R149_PART || R151_PART || R152_PART || R153_PART || R154_PART || R155_PART || R156_PART || R157_PART || R158_PART || R159_PART || R161_PART || R162_PART || R163_PART || R169_PART || R170_PART || R171_PART || R172_PART || R164_PART || R166_PART || CATALOG ? {} : { TRIM_OFF: '1' }),
       ...(R138_PART ? { GONGBANG: '1', SOLO: '1', BELT: '1', ...(process.env.R138_ENV ? JSON.parse(process.env.R138_ENV) : {}) } : {}),
       ...(R139_PART ? { GONGBANG: '1', SOLO: '1', BELT: '1', SOLO_TEST_TIME_MS: '30000', ...(process.env.R139_ENV ? JSON.parse(process.env.R139_ENV) : {}) } : {}),
       // ★★★ R140 D-3 — R125 sweep B6 캐치 키 검사는 방장이 그리는 차례에 기댄다 → 차례가 무작위가 된 R139 2-C(8d4f5bbf)부터 방장 차례가 안 와 실패 · 옛 캐치 묶음(R083~R095)과 같이 검사 서버만 입장순
       ...(R125_ONLY || R125_PART ? { DRAW_TURN_ORDER: 'join' } : {}),
-      ...(R143_PART || R144_PART || R145_PART || R146_PART || R147_PART || R148_PART || R149_PART || R151_PART || R152_PART || R153_PART || R154_PART || R155_PART || R156_PART || R157_PART || R158_PART || R159_PART || R161_PART || R162_PART || R163_PART || R169_PART || R170_PART || R171_PART || R164_PART || R166_PART || CATALOG ? { GONGBANG: '1', SOLO: '1', BELT: '1', DRAW_TURN_ORDER: 'join', MINIGAME_TEST_STEP: '1', MINIGAME_PHASE_SCALE: '20', MINIGAME_PLAY_SCALE: '20', LIAR_SCALE: '20', DRAW_ROUND_MS: '600000', DRAW_REVEAL_MS: '600000', DRAW_KING_MS: '120000', CHAT_RATE_MAX: '1000', ...(process.env.R143_ENV ? JSON.parse(process.env.R143_ENV) : {}) } : {}),
+      ...(R143_PART || R144_PART || R145_PART || R146_PART || R147_PART || R148_PART || R149_PART || R151_PART || R152_PART || R153_PART || R154_PART || R155_PART || R156_PART || R157_PART || R158_PART || R159_PART || R161_PART || R162_PART || R163_PART || R169_PART || R170_PART || R171_PART || R172_PART || R164_PART || R166_PART || CATALOG ? { GONGBANG: '1', SOLO: '1', BELT: '1', DRAW_TURN_ORDER: 'join', MINIGAME_TEST_STEP: '1', MINIGAME_PHASE_SCALE: '20', MINIGAME_PLAY_SCALE: '20', LIAR_SCALE: '20', DRAW_ROUND_MS: '600000', DRAW_REVEAL_MS: '600000', DRAW_KING_MS: '120000', CHAT_RATE_MAX: '1000', ...(process.env.R143_ENV ? JSON.parse(process.env.R143_ENV) : {}) } : {}),
       ...(R142_PART ? { GONGBANG: '1', SOLO: '1', BELT: '1', DRAW_TURN_ORDER: 'join', MINIGAME_TEST_STEP: '1', MINIGAME_PHASE_SCALE: '20', MINIGAME_PLAY_SCALE: '20', LIAR_SCALE: '20', DRAW_REVEAL_MS: '60000', DRAW_KING_MS: '120000', ...(process.env.R142_ENV ? JSON.parse(process.env.R142_ENV) : {}) } : {}),
       ...(R141_PART ? { GONGBANG: '1', SOLO: '1', BELT: '1', DRAW_TURN_ORDER: 'join', MINIGAME_TEST_STEP: '1', MINIGAME_PHASE_SCALE: '20', MINIGAME_PLAY_SCALE: '20', MINIGAME_MAX_ROUNDS: '1', ...(process.env.R141_ENV ? JSON.parse(process.env.R141_ENV) : {}) } : {}),
       ...(R140_PART ? { GONGBANG: '1', SOLO: '1', BELT: '1', MINIGAME_TEST_STEP: '1', MINIGAME_PHASE_SCALE: '20', MINIGAME_PLAY_SCALE: '20', MINIGAME_MAX_ROUNDS: '1', ...(process.env.R140_ENV ? JSON.parse(process.env.R140_ENV) : {}) } : {}),
@@ -1205,6 +1205,8 @@ const R163_PART = (args.find((a) => a.startsWith('--r163=')) ?? '').slice(7);
 const R170_PART = (args.find((a) => a.startsWith('--r170=')) ?? '').slice(7);
 // ★★★ R171 — 캐치: 누른 채 긋던 선이 최종 그림에 들어가나(scripts/ui-check-r171.mjs · `--r171=end`)
 const R171_PART = (args.find((a) => a.startsWith('--r171=')) ?? '').slice(7);
+// ★★★ R172 — 제보 "내 답도 정답 같아요"(scripts/ui-check-r172.mjs · `--r172=solo,room`)
+const R172_PART = (args.find((a) => a.startsWith('--r172=')) ?? '').slice(7);
 const R169_PART = (args.find((a) => a.startsWith('--r169=')) ?? '').slice(7);
 const R166_PART = (args.find((a) => a.startsWith('--r166=')) ?? '').slice(7);
 const R164_PART = (args.find((a) => a.startsWith('--r164=')) ?? '').slice(7);
@@ -10375,7 +10377,7 @@ async function r061Flow(browser) {
   const gToast = await G.evaluate("document.querySelector('[data-report-toast]')?.innerText ?? ''");
   await sleep(300);
   const qRow = await withPg(async (c) => (await c.query(`SELECT r.kind, r.reasons, r.question_id::text, r.game_id::text, r.screen FROM app_reports r JOIN accounts a ON a.id = r.account_id WHERE a.login_id = $1 ORDER BY r.id DESC LIMIT 1`, [`${ACCOUNT_PREFIX}_rg`])).rows[0]);
-  record('★★★ R061 📝 (R065 최근 목록에서 고름 · m390) — 머리 #id · 칩 7 · 보내면 토스트 · 행(question · 문항 · 참가한 판)', gq.head.includes(`#${qid}`) && gq.chips === 7 && gq.over <= 1 && /피드백 접수/.test(gToast) && qRow?.kind === 'question' && qRow.question_id === qid && !!qRow.game_id && qRow.reasons.join() === 'answer', JSON.stringify({ gq, gToast, qRow }));
+  record('★★★ R061 📝 (R065 최근 목록에서 고름 · m390) — 머리 #id · 칩 8 · 보내면 토스트 · 행(question · 문항 · 참가한 판)', gq.head.includes(`#${qid}`) && gq.chips === 8 && gq.over <= 1 && /피드백 접수/.test(gToast) && qRow?.kind === 'question' && qRow.question_id === qid && !!qRow.game_id && qRow.reasons.join() === 'answer', JSON.stringify({ gq, gToast, qRow }));
   // ③ 🐞 PC — Alt+B · 맥락 줄 · Ctrl+Enter 보내기 · 토스트 · 행(화면 · 판 · 문항) · 포커스 돌려줌
   await H.evaluate("document.querySelector('.chat-card input')?.focus()");
   await H.key('b', { alt: true });
@@ -12104,7 +12106,7 @@ try {
 
   await ensureServer();
   // ★★★ R143 — Playwright 두 엔진 길은 옛 크롬(CDP)을 띄우지 않는다
-  if (R143_PART || R144_PART || R145_PART || R146_PART || R147_PART || R148_PART || R149_PART || R151_PART || R152_PART || R153_PART || R154_PART || R155_PART || R156_PART || R157_PART || R158_PART || R159_PART || R161_PART || R162_PART || R163_PART || R169_PART || R170_PART || R171_PART || R164_PART || R166_PART || CATALOG) {
+  if (R143_PART || R144_PART || R145_PART || R146_PART || R147_PART || R148_PART || R149_PART || R151_PART || R152_PART || R153_PART || R154_PART || R155_PART || R156_PART || R157_PART || R158_PART || R159_PART || R161_PART || R162_PART || R163_PART || R169_PART || R170_PART || R171_PART || R172_PART || R164_PART || R166_PART || CATALOG) {
     const uiHints0 = await setUiHints();
     console.log(`[ui-check] 테스트용 일반 힌트 ${uiHints0 ?? 0}건을 넣었다 (끝나면 되돌린다)`);
     const m = await import('./ui-check-r143.mjs');
@@ -12131,6 +12133,7 @@ try {
     if (R169_PART) await (await import('./ui-check-r169.mjs')).r169Flow(ctx, R169_PART);
     if (R170_PART) await (await import('./ui-check-r170.mjs')).r170Flow(ctx, R170_PART);
     if (R171_PART) await (await import('./ui-check-r171.mjs')).r171Flow(ctx, R171_PART);
+    if (R172_PART) await (await import('./ui-check-r172.mjs')).r172Flow(ctx, R172_PART);
     if (R166_PART) await (await import('./ui-check-r166.mjs')).r166Flow(ctx, R166_PART);
     if (R164_PART) await (await import('./ui-check-r164.mjs')).r164Flow(ctx, R164_PART);
     if (CATALOG) await m.catalogFlow(ctx, { env: opt('--env', 'all'), engine: opt('--engine', 'both') });

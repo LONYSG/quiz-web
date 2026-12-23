@@ -71,6 +71,8 @@ import SkipButton from '../SkipButton.js';
 import GradeDots from '../GradeDots.js';
 import { VideoBadge, VideoBurst, VideoLine } from '../VideoBits.js';
 import { PlayClock } from '../PlayClock.js';
+import { QReportButton } from '../AppReport.js';
+import { isReportOpen } from '../reportGuard.js';
 
 /** ★★★ R161 4-3 — PC 는 초점을 잃은 채 이만큼 넘게 이어져야 벗어남(검색하고 돌아오기는 2초 안에 못 한다) */
 const SOLO_BLUR_GRACE_MS = 2000;
@@ -504,7 +506,8 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
   useEffect(() => {
     if (!showNextBtn) return undefined;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== 'Enter' || e.isComposing || e.repeat || (e.target as HTMLElement | null)?.matches?.('[data-solo-input]')) return;
+      // ★★★ R172 — 제보 창에서 친 Enter 는 판을 넘기지 않는다
+      if (e.key !== 'Enter' || isReportOpen() || e.isComposing || e.repeat || (e.target as HTMLElement | null)?.matches?.('[data-solo-input]')) return;
       e.preventDefault();
       skipRef.current();
     };
@@ -784,6 +787,7 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
                 <p className="solo-wq-ans">
                   <small className="dim">정답</small> <b>{w.answer}</b>
                   <VideoLine video={w.video} compact />
+                  {w.questionId && <QReportButton questionId={w.questionId} questionIndex={w.n} solo />}
                 </p>
                 {w.explanation && <p className="solo-wq-expl dim"><PictureText text={w.explanation} /></p>}
               </div>
@@ -892,6 +896,8 @@ export default function SoloScreen({ socket, serverNow, resume, onClose, initial
               {/* ★★★ R128 — 유튜브 기출 딱지(맨 끝 · ×2 = 맞히면 2P) */}
               {q.video && <VideoBadge />}
               {active && <PlayClock sec={sec} urgent={urgent} game="solo" />}
+              {/* ★★★ R172 — 해설 때 이 문제 제보(낸 답을 골라 붙인다) · 시계 자리 · 누르면 판은 일시정지 */}
+              {last && <QReportButton questionId={last.questionId ?? null} questionIndex={q.n} solo disabled={!last.questionId} onOpen={() => doPause('button')} />}
             </div>
             {last ? (
               <div className={`solo-reveal-big${last.ok ? ' ok' : last.end === 'skip' ? ' skip' : ' bad'}${last.ok && q.video ? ' yt' : ''}`} data-solo-reveal={last.ok ? 'ok' : last.end}>

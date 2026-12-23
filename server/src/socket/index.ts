@@ -724,7 +724,7 @@ function registerRoomHandlers(socket: Socket): void {
         recordNearMiss(room, player, stripEmojiTokens(rawNfc), payload.epoch);
       }
       // ★★ R103 (D-360) — 문항 × 사람 플레이 기록(메모리 · 동기) — 정답 공개 때 play_events 로 한 번에
-      trackPlay(room, player, { matched: outcome.matched, accepted: outcome.accepted, receivedAt: now, epoch: payload.epoch });
+      trackPlay(room, player, { matched: outcome.matched, accepted: outcome.accepted, receivedAt: now, epoch: payload.epoch, text: stripEmojiTokens(rawNfc) });
       if (outcome.accepted) {
         // ★★ 여기까지 오는 사이에 await 가 없었다. 그래서 두 번째 정답이 끼어들 수 없다.
         //   ★ 그리고 resolveQuestionSync 의 첫 두 줄(장치 A)이 한 번 더 막는다.

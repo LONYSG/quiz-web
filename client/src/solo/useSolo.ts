@@ -12,6 +12,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Socket } from 'socket.io-client';
+import { noteRecentSolo } from '../reportRecent.js';
 import { SOLO, SOLO_POINTS_PER_CORRECT, VIDEO_POINTS, openSoloSure, soloExplainMs, type SoloEndView, type SoloItemCounts, type SoloItemKind, type SoloMeView, type SoloQuestionView, type SoloResultView, type HintTags } from '@quiz/shared';
 
 export type SoloPhase = 'start' | 'starting' | 'play' | 'end';
@@ -82,6 +83,8 @@ export function useSolo(socket: Socket, resume: boolean, serverNow: () => number
   const early = useRef<{ n: number; k: number }>({ n: 0, k: 0 });
   /** ★★★ R125 — 화면이 먼저 "정답!"을 띄운 문제 번호(서버 solo.result 가 오면 0) */
   const localOk = useRef(0);
+  /** ★★★ R172 — 지금 화면의 문제(제보의 최근 목록에 넣을 글) */
+  const shown = useRef<SoloQuestionView | null>(null);
 
   useEffect(() => {
     // ★★ R129 — 왕도는 있다면 맞힌 개수가 그 출발점에서(서버 값)
@@ -101,13 +104,19 @@ export function useSolo(socket: Socket, resume: boolean, serverNow: () => number
         countEndsAt: p.firstAt ?? x.countEndsAt,
       }));
     // ★★ R129 — 첫 문제가 나오면 시작 알림(royalFrom)은 끝(이어 하기 카운트다운에 다시 뜨지 않게)
-    const onQuestion = (q: SoloQuestionView) => setS((x) => ({ ...x, phase: 'play', q, last: null, lives: q.lives, correct: q.correct, error: null, countEndsAt: null, royalFrom: 0, held: null, byRestart: false }));
+    const onQuestion = (q: SoloQuestionView) => {
+      shown.current = q;
+      setS((x) => ({ ...x, phase: 'play', q, last: null, lives: q.lives, correct: q.correct, error: null, countEndsAt: null, royalFrom: 0, held: null, byRestart: false }));
+    };
     const onResult = (r: SoloResultView) => {
       if (localOk.current === r.n) localOk.current = 0;
+      // ★★★ R172 — 제보의 최근 목록(같은 문제는 한 번만)
+      if (r.questionId && shown.current?.n === r.n) noteRecentSolo(r.questionId, r.n, shown.current.text, r.answer);
       setS((x) => ({ ...x, last: r, lives: r.lives, correct: r.correct }));
     };
     const onEnd = (e: SoloEndView) => setS((x) => ({ ...x, phase: 'end', end: e, q: x.q }));
-    const onState = (p: { lives: number; correct: number; question: SoloQuestionView | null; last: SoloResultView | null; firstAt?: number | null; pausedAt?: number | null; pausedWhy?: string | null; heldN?: number | null }) =>
+    const onState = (p: { lives: number; correct: number; question: SoloQuestionView | null; last: SoloResultView | null; firstAt?: number | null; pausedAt?: number | null; pausedWhy?: string | null; heldN?: number | null }) => {
+      if (p.question) shown.current = p.question;
       setS((x) => ({
         ...x,
         phase: 'play',
@@ -122,6 +131,7 @@ export function useSolo(socket: Socket, resume: boolean, serverNow: () => number
         error: null,
         countEndsAt: p.firstAt ?? null,
       }));
+    };
     // ★★★ R128 D — 해설 때 멈춤 · 이어 하기(3 · 2 · 1 뒤 새 문제)
     const onPaused = (p: { n: number; pausedAt: number }) =>
       setS((x) => (x.last?.n === p.n ? { ...x, last: { ...x.last, countAt: null, pausedAt: p.pausedAt }, byRestart: false } : x));
