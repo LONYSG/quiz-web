@@ -1,0 +1,2359 @@
+{
+ "done": true,
+ "rev": "r4",
+ "batch": "handoff-09",
+ "cards": [
+  {
+   "rev": "r4",
+   "id": 7069,
+   "hash": "eacfdc98c62aa466",
+   "grade": 2,
+   "path": "인문·사회 > 종교·경전 상식 > 불교",
+   "original": {
+    "question": "여럿이 싸우거나 큰 혼란에 빠져 어지러운 곳이나 상태를 이르며 불교 용어에서 온 말은 무엇일까요?",
+    "answer": "아수라장",
+    "also": [
+     "수라장"
+    ],
+    "hint": "사고나 난동 현장 기사에서 '그야말로 ~이 따로 없다'고 쓰는 표현입니다.",
+    "explain": "이름에 들어간 존재는 인도 신화에서 인드라 같은 신에게 맞서는 무리입니다. 불교의 '잡아함경'에도 인드라와 이들의 싸움이 나옵니다."
+   },
+   "answerScope": {
+    "kind": "어지러운 곳 · 상태를 이르는 낱말",
+    "mustDistinguish": [
+     "난장판 — 불교에서 온 말이 아니다",
+     "아비규환 — 참혹하게 울부짖는 상태. 싸움터를 뜻하는 말에서 온 정답과 유래가 다르다"
+    ],
+    "finalAnswers": [
+     "아수라장",
+     "수라장"
+    ]
+   },
+   "purpose": "이 답을 알면 뉴스와 일상에서 쓰는 이 말이 싸움을 좋아하는 불교 속 존재에서 왔다는 것을 이해할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "싸움이나 큰 혼란으로 어지러운 곳 · 상태라는 뜻과 불교 용어에서 왔다는 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "",
+     "why": "사고 · 난동 현장은 질문의 뜻을 되풀이하고 빈칸 틀은 난장판에도 맞는다",
+     "direction": "말의 앞부분이 온 존재의 눈에 보이는 모습(얼굴 셋으로 그린 조각상)으로 떠올리게. 이름은 말하지 않는다. 해설과 같은 싸움 이야기는 피한다",
+     "uses": [
+      "F3"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "이름에 들어간 존재는",
+     "why": "존재를 돌려 말해 어색하다",
+     "direction": "해설에서는 그 존재의 이름을 바로 말해도 된다. 싸움을 좋아해 제석천과 늘 싸운다는 사전 뜻을 먼저, 뒤에 그 싸움이 나오는 경전",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "아수라는 불교의 팔부중 가운데 하나로, 싸우기를 좋아해 항상 제석천과 싸움을 벌이는 귀신이다",
+     "scope": {
+      "who": "불교 용어로서의 아수라",
+      "limit": "사전 뜻풀이"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "불교 경전 『잡아함경』은 인드라(제석천)와 아수라의 싸움을 생생하게 전한다",
+     "scope": {
+      "who": "잡아함경",
+      "limit": "그 경전 속 이야기"
+     },
+     "certainty": "legend",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "일본 나라의 고후쿠지에는 이 존재를 얼굴 셋으로 나타낸 8세기 조각상이 있다(국보)",
+     "scope": {
+      "who": "고후쿠지의 조각상",
+      "limit": "그 조각상의 모습 — 모든 그림이 그렇다는 말은 아니다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%95%84%EC%88%98%EB%9D%BC",
+     "quote": "싸우기를 좋아하는 귀신으로, 항상 제석천과 싸움을 벌인다"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%84%EC%88%98%EB%9D%BC&action=raw",
+     "quote": "불교에서 인드라와 아수라의 싸움을 생생하게 전하는 [[불경]]은 [[잡아함경]]이다"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Youthful_Ashura&action=raw",
+     "quote": "[[Buddhist sculpture|Buddhist]] [[lacquer]] sculpture from the [[Nara period]] depicting the three-faced"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "아수라",
+     "수라"
+    ],
+    "paraphrase": [
+     "싸움터",
+     "난장판"
+    ],
+    "claims": [
+     "이 말이 특정한 전투 한 번에서 생겼다",
+     "제석천과의 싸움터를 실제로 가리킨 첫 용례"
+    ]
+   },
+   "short": [
+    "hint: 한쪽 눈만 흠. 조각상 단서는 앞부분 존재를 아는 사람에게만 이어진다 — 원문을 두는 것도 가능"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 12556,
+   "hash": "07aafe6f6c9f4533",
+   "grade": 3,
+   "path": "인문·사회 > 심리학 상식 > 발달·성격 이론",
+   "original": {
+    "question": "발표처럼 구체적인 목표를 앞두고 그 목표에 필요한 행동을 해낼 수 있다고 믿는 마음을 무엇이라고 할까요?",
+    "answer": "자기효능감",
+    "also": [
+     "자기효능",
+     "자기 효능성",
+     "자아효능감"
+    ],
+    "hint": "심리학자 앨버트 밴듀라가 1977년에 처음 제시한 개념입니다.",
+    "explain": "자기효능감은 어려운 일을 직접 해낸 경험으로 키울 수 있습니다. 앨버트 밴듀라는 과제를 해내 본 경험이 이 믿음을 쌓는 데 가장 효과적이라고 보았습니다."
+   },
+   "answerScope": {
+    "kind": "심리학 개념(믿음)",
+    "mustDistinguish": [
+     "자존감 — 자기 가치 전반에 대한 평가. 정답은 특정 과제를 해낼 수 있다는 믿음"
+    ],
+    "finalAnswers": [
+     "자기효능감",
+     "자기효능",
+     "자기 효능성",
+     "자아효능감"
+    ]
+   },
+   "purpose": "이 답을 알면 금연 · 운동처럼 어떤 일을 시작하고 버티는 힘이 왜 사람마다 다른지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "발표 같은 구체적 목표 앞에서 필요한 행동을 해낼 수 있다고 믿는 마음"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "직접 해낸 경험이 이 믿음을 가장 잘 키운다는 밴듀라의 견해"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "학자와 연도는 답을 모르는 사람에게 이어지지 않는다",
+     "direction": "금연 · 운동 · 다이어트를 시작할지, 얼마나 버틸지를 좌우하는 것으로 자주 다루는 장면. 같은 과목 시험을 망쳤을 때 탓하는 곳이 갈리는 보기도 된다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "흡연 · 운동 · 다이어트처럼 건강을 둘러싼 선택이 이 믿음에 달려 있다고 본다",
+     "scope": {
+      "who": "건강 행동",
+      "limit": "심리학 문서의 설명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "이 믿음이 높은 학생은 시험을 망치면 공부를 덜 해서라고 여기기 쉽다",
+     "scope": {
+      "who": "시험을 망친 학생",
+      "limit": "설명용 보기 — 경향"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Self-efficacy&action=raw",
+     "quote": "Choices affecting health (such as [[smoking]], [[physical exercise]], [[dieting]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Self-efficacy&action=raw",
+     "quote": "a student with high self-efficacy who does poorly on an exam will likely attribute the failure to the fact that they did not study enough"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "효능",
+     "효능감"
+    ],
+    "paraphrase": [
+     "할 수 있다는 믿음",
+     "나도 할 수 있다",
+     "해낼 수 있다는 자신감"
+    ],
+    "claims": [
+     "이 믿음만 있으면 성공한다",
+     "자존감과 같은 말이다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 1900,
+   "hash": "a34b386ed34b70c3",
+   "grade": 3,
+   "path": "인문·사회 > 종교·경전 상식 > 불교",
+   "original": {
+    "question": "불교에서 몸·말·생각으로 의도해서 지은 행위로, 뒷날의 결과로 이어진다고 보는 개념은 무엇일까요?",
+    "answer": "업",
+    "also": [
+     "카르마"
+    ],
+    "hint": "좋은 의도와 행동은 더 행복한 다시 태어남으로, 나쁜 행동은 더 나쁜 다시 태어남으로 이어진다고 봅니다.",
+    "explain": "그 결과는 신이 내리는 심판이 아니라 자연스러운 과정에서 생긴다고 설명합니다."
+   },
+   "answerScope": {
+    "kind": "불교 교리 개념",
+    "mustDistinguish": [
+     "인과응보 — 원인과 결과의 이치 전체. 정답은 결과를 부르는 행위 그 자체",
+     "윤회 — 다시 태어남의 되풀이"
+    ],
+    "finalAnswers": [
+     "업",
+     "카르마",
+     "갈마",
+     "행업"
+    ]
+   },
+   "purpose": "이 답을 알면 불교에서 의도를 담은 행동이 뒷날로 이어진다고 보는 생각을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "몸 · 말 · 생각으로 의도해 지은 행위이며 뒷날의 결과로 이어진다는 뜻"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "결과는 신의 심판이 아니라 자연스러운 과정에서 생긴다는 설명"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "",
+     "why": "좋은 · 나쁜 행동이 다음 생으로 이어진다는 말은 질문의 되풀이다",
+     "direction": "불교 설명에서 이것을 흔히 씨앗에 견주는 그림: 뿌리고, 한참 뒤에 싹이 터 거둔다",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이것은 흔히 씨앗에 견준다. 씨를 뿌리면 보이지 않는 과정을 거쳐 시간이 지난 뒤 열매로 익는다는 비유다",
+     "scope": {
+      "who": "불교 교리의 비유",
+      "limit": "설명에 쓰는 비유"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Karma_in_Buddhism&action=raw",
+     "quote": "Karma is often likened to a seed"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "업보",
+     "카르마",
+     "갈마",
+     "행업",
+     "자업자득",
+     "업장"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "모든 불행이 전생 탓이라고 가르친다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 2518,
+   "hash": "cb11e560b99922b0",
+   "grade": 1,
+   "path": "인문·사회 > 종교·경전 상식 > 이슬람",
+   "original": {
+    "question": "번역하면 원문의 고유한 성격을 잃는다고 무슬림이 여기는 경전 쿠란은 어느 언어로 쓰였을까요?",
+    "answer": "아랍어",
+    "also": [],
+    "hint": "유엔 공용어 여섯 개 가운데 하나입니다.",
+    "explain": "쿠라이시족이 쓰던 말은 무함마드가 쿠란을 기록하는 데 쓰이면서 아랍 세계의 표준어가 됐습니다. 쿠란을 다른 언어로 옮길 때는 뜻도 미묘하게 달라질 수 있어, 옮긴 글을 흔히 ‘해석’ 또는 ‘뜻의 번역’이라고 부릅니다."
+   },
+   "answerScope": {
+    "kind": "언어 이름",
+    "mustDistinguish": [
+     "페르시아어 · 튀르키예어 — 이슬람권 언어지만 쿠란의 언어가 아니다",
+     "히브리어 — 오른쪽에서 왼쪽으로 쓰지만 유대교 경전의 언어"
+    ],
+    "finalAnswers": [
+     "아랍어",
+     "아라비아어",
+     "고전 아랍어"
+    ]
+   },
+   "purpose": "이 답을 알면 쿠란의 언어가 무엇이고 그 말이 다른 언어에 어떤 낱말을 남겼는지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "무슬림이 번역하면 고유한 성격을 잃는다고 여기는 쿠란의 원문 언어라는 것"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "쿠라이시족의 말이 쿠란 기록을 거쳐 표준어가 됐다는 것과, 번역본은 해석 · 뜻의 번역이라 부른다는 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "",
+     "why": "유엔 공용어 여섯은 여럿에 똑같이 맞는다",
+     "direction": "영어에 건너간 낱말(알코올 · 대수학을 뜻하는 algebra)과 글을 오른쪽에서 왼쪽으로 쓰는 모습을 함께",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "영어의 alcohol(알코올), algebra(대수학) 같은 낱말이 이 언어에서 건너갔다",
+     "scope": {
+      "who": "영어 차용어",
+      "limit": "직접 또는 다른 지중해 언어를 거쳐"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "이 언어의 글자는 오른쪽에서 왼쪽으로 이어 쓴다",
+     "scope": {
+      "who": "이 언어의 문자 표기",
+      "limit": "글자 쓰기 방향(숫자는 왼쪽에서 오른쪽)"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Arabic&action=raw",
+     "quote": "Examples of such words include ''admiral, adobe, alchemy, alcohol, algebra"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%84%EB%9E%8D%EC%96%B4&action=raw",
+     "quote": "아랍 문자 표기는 오른쪽에서 왼쪽으로 읽으며"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "아랍",
+     "아라비아"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "커피라는 낱말이 곧바로 이 언어에서 영어로 왔다",
+     "오른쪽에서 왼쪽으로 쓰는 언어는 이것뿐"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 3202,
+   "hash": "2d853435f4a23468",
+   "grade": 3,
+   "path": "인문·사회 > 종교·경전 상식 > 종교 의식·상징",
+   "original": {
+    "question": "예수가 최후의 만찬에서 한 일을 기념해 빵과 포도주를 나누는 기독교 의식은 무엇일까요?",
+    "answer": "성찬",
+    "also": [
+     "성찬식",
+     "성체성사",
+     "성만찬",
+     "성찬례",
+     "주님의 만찬",
+     "성체성혈성사"
+    ],
+    "hint": "세례받은 신자가 참여하며, 그 자리에 예수 그리스도가 함께한다고 믿는 기독교의 대표 성례입니다.",
+    "explain": "가톨릭에서는 성체성사라 부릅니다."
+   },
+   "answerScope": {
+    "kind": "기독교 의식",
+    "mustDistinguish": [
+     "세례 — 물로 하는 의식",
+     "유월절 — 유대교 절기"
+    ],
+    "finalAnswers": [
+     "성찬",
+     "성찬식",
+     "성체성사",
+     "성만찬",
+     "성찬례",
+     "주님의 만찬",
+     "성체성혈성사",
+     "주의 만찬"
+    ]
+   },
+   "purpose": "이 답을 알면 교회와 성당에서 빵과 포도주를 나누는 장면이 무엇을 기리는지 이해할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "예수의 최후의 만찬을 기념해 빵과 포도주를 나누는 기독교 의식"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad · repeat",
+     "text": "",
+     "why": "세례받은 신자 · 성례는 갈래와 참여 자격만 말한다",
+     "direction": "성당 · 교회에서 눈에 보이는 차례: 빵과 잔을 제단에 올리고 기도로 거룩하게 한 뒤 신자들이 받는 모습. 가톨릭 미사에서 둥근 흰 제병을 높이 들어 보이는 장면도 된다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E1",
+     "text": "",
+     "why": "다른 이름 하나만 말한다",
+     "direction": "예수가 나를 기억하며 이것을 행하라고 했다는 신약의 말과, 가톨릭은 빵과 포도주의 본질이 몸과 피로 바뀐다고 보고 루터교회는 빵과 함께 실제로 있다고 보는 차이",
+     "uses": [
+      "F3",
+      "F4",
+      "F5"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "전례에서는 빵과 포도주를 제단에 봉헌하고 사제가 기도로 축성한 뒤 신자들이 받는다",
+     "scope": {
+      "who": "전례를 따르는 교회",
+      "limit": "교파마다 차례가 다르다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "가톨릭 장엄 미사에서는 신자가 받기에 앞서 둥근 흰 제병을 신자들에게 들어 보인다",
+     "scope": {
+      "who": "가톨릭(트리엔트 전례 사진 설명)",
+      "limit": "가톨릭 미사의 한 장면"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "신약에는 예수가 빵을 내 몸, 잔을 내 언약의 피라 하며 나를 기억해 이것을 행하라고 명했다는 구절이 있다",
+     "scope": {
+      "who": "신약 성서의 기록",
+      "limit": "성서 본문의 전언"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "가톨릭은 빵과 포도주의 겉모습은 남고 본질이 예수의 살과 피로 변한다고 가르친다",
+     "scope": {
+      "who": "가톨릭 교리",
+      "limit": "가톨릭의 가르침"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "루터교회는 그리스도가 빵과 함께, 빵 안에 실제로 있다고 본다",
+     "scope": {
+      "who": "루터교회",
+      "limit": "루터교회의 해석"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S5"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Eucharist&action=raw",
+     "quote": "includes the \"[[Offertory|Offering]]\" of the bread and wine at the altar, their consecration by the priest through prayer, and their reception by the congregation"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Eucharist&action=raw",
+     "quote": "At a Solemn [[Tridentine Mass]], the Host is displayed to the people before Communion."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Eucharist&action=raw",
+     "quote": "he commanded them to \"do this in memory of me\""
+    },
+    {
+     "id": "S4",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%84%B1%EC%B0%AC&action=raw",
+     "quote": "본질은 예수의 살과 피로 변한다는 교리"
+    },
+    {
+     "id": "S5",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%84%B1%EC%B0%AC&action=raw",
+     "quote": "공재설을 받아들이는 루터교회에서는 그리스도가 빵과 함께"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "성찬",
+     "성체",
+     "성만찬",
+     "만찬"
+    ],
+    "paraphrase": [
+     "거룩한 식사",
+     "주님의 식탁"
+    ],
+    "claims": [
+     "모든 교파가 본질이 바뀐다고 믿는다",
+     "모든 교회에서 제병을 쓴다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 178,
+   "hash": "6e6cf6a4a6fecc68",
+   "grade": 2,
+   "path": "인문·사회 > 종교·경전 상식 > 이슬람",
+   "original": {
+    "question": "이슬람력의 아홉 번째 달로, 무슬림들이 새벽부터 해 질 때까지 금식하는 기간은 무엇일까요?",
+    "answer": "라마단",
+    "also": [
+     "라마단월",
+     "라마단 기간"
+    ],
+    "hint": "해 질 녘에는 '이프타르'로 그날의 금식을 깨고, 이 기간이 끝나면 '이드 알피트르'를 맞습니다.",
+    "explain": "라마단이라는 이름은 아랍어로 '타는 듯한 더위와 건조함'을 뜻하는 말에서 왔습니다."
+   },
+   "answerScope": {
+    "kind": "이슬람력의 달(금식 기간)",
+    "mustDistinguish": [
+     "하지 — 메카 순례",
+     "이드 알피트르 — 이 달이 끝난 뒤의 명절"
+    ],
+    "finalAnswers": [
+     "라마단",
+     "라마단월",
+     "라마단 기간"
+    ]
+   },
+   "purpose": "이 답을 알면 무슬림의 한 달 금식이 언제 시작하고 하루가 어떻게 흘러가는지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "이슬람력 아홉째 달, 새벽부터 해 질 때까지 금식"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "이름이 타는 듯한 더위와 건조함을 뜻하는 아랍어에서 왔다는 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "이프타르 · 이드 알피트르는 답을 아는 사람에게만 이어진다",
+     "direction": "초승달이 보이면 시작한다는 것과, 중동에서 새벽 식사를 하라고 북을 치며 동네를 도는 사람",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이 달은 가느다란 초승달을 본 때부터 다음 초승달을 볼 때까지 29일이나 30일 이어진다",
+     "scope": {
+      "who": "이슬람력의 이 달",
+      "limit": "실제 관측에 따라 지역마다 다를 수 있다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "중동에는 새벽 식사를 하라고 북을 치며 동네를 돌아 사람들을 깨우는 이가 있다",
+     "scope": {
+      "who": "중동의 풍습",
+      "limit": "중동 일부 지역"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Ramadan&action=raw",
+     "quote": "lasts 29 to 30 days, from one sighting of the [[Hilal (crescent moon)|crescent moon]] to the next"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Ramadan&action=raw",
+     "quote": "a ''mesaharati'' beats a drum across a neighbourhood to wake people up to eat the suhoor meal"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "라마단",
+     "Ramadan"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "모든 무슬림이 예외 없이 금식한다",
+     "날짜가 양력으로 고정돼 있다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 1885,
+   "hash": "064d76d537e705ef",
+   "grade": 3,
+   "path": "인문·사회 > 심리학 상식 > 심리학자·유명 실험",
+   "original": {
+    "question": "권위자의 지시에 얼마나 복종하는지 알아보려고 참가자에게 타인에게 전기 충격을 주게 한 예일대 심리학 실험은 무엇일까요?",
+    "answer": "밀그램 실험",
+    "also": [
+     "밀그램의 복종 실험",
+     "복종 실험",
+     "밀그램 복종 실험"
+    ],
+    "hint": "참가자 모두가 300볼트까지, 65%가 최대치인 450볼트까지 충격을 올렸다는 결과가 나왔습니다.",
+    "explain": "실제로 충격은 가짜였고 상대는 배우였습니다. 역할을 뽑는 쪽지도 모두 '선생'이어서 참가자는 늘 충격을 주는 역이 되었습니다."
+   },
+   "answerScope": {
+    "kind": "심리학 실험 이름",
+    "mustDistinguish": [
+     "스탠퍼드 감옥 실험 — 교도관 · 죄수 역할 실험",
+     "애시의 동조 실험 — 선분 길이를 두고 다수를 따르는지 봄"
+    ],
+    "finalAnswers": [
+     "밀그램 실험",
+     "밀그램의 복종 실험",
+     "복종 실험",
+     "밀그램 복종 실험"
+    ]
+   },
+   "purpose": "이 답을 알면 평범한 사람이 지시를 받으면 어디까지 따르는지를 다룬 논의를 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "권위자의 지시 복종을 알아보려 참가자에게 전기 충격을 주게 한 예일대 실험"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "충격은 가짜, 상대는 배우, 제비뽑기가 늘 선생이었다는 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "볼트와 비율은 이름을 떠올리게 하지 않는다",
+     "direction": "흰 실험복을 입은 진행자가 그만두려는 사람에게 계속하라고 재촉하는 장면. 재판에 선 나치 관리의 시키는 대로 했다는 항변이 정말일 수 있는지 물었다는 동기를 곁들여도 된다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "참가자가 멈추려 하면 실험복 차림의 진행자가 계속해 달라고 정해진 말로 재촉했다",
+     "scope": {
+      "who": "이 실험의 진행자",
+      "limit": "이 실험의 절차"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "이 연구는 나치 전범 아이히만 재판이 시작된 지 석 달 뒤에 시작됐고, 명령을 따랐을 뿐이라는 주장이 가능한지를 물었다",
+     "scope": {
+      "who": "연구의 동기",
+      "limit": "1961년 예일대"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "진행자는 권위 있어 보이도록 실험복을 입었다",
+     "scope": {
+      "who": "진행자",
+      "limit": "이 실험"
+     },
+     "certainty": "fact",
+     "causal": "권위가 있어 보이게 하려고 실험복을 입었다",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Milgram_experiment&action=raw",
+     "quote": "any time the teacher indicated a desire to halt the experiment, the experimenter was instructed to give specific verbal prods."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Milgram_experiment&action=raw",
+     "quote": "the start of [[Eichmann trial|the trial of German Nazi war criminal Adolf Eichmann in Jerusalem]]"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Milgram_experiment&action=raw",
+     "quote": "The experimenter, dressed in a lab coat in order to appear to have more authority"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "밀그램",
+     "복종"
+    ],
+    "paraphrase": [
+     "명령에 따르는 실험"
+    ],
+    "claims": [
+     "참가자 모두가 끝(450볼트)까지 갔다",
+     "실제 전기 충격을 주었다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 1907,
+   "hash": "58f587e298d8e420",
+   "grade": 3,
+   "path": "인문·사회 > 종교·경전 상식 > 불교",
+   "original": {
+    "question": "사찰에 들어서는 첫 문으로, 한 줄로 선 두 기둥에 지붕을 얹어 속세와 사찰의 경계를 나타내는 문은 무엇일까요?",
+    "answer": "일주문",
+    "also": [],
+    "hint": "보통 사찰 이름을 적은 현판이 걸려 있습니다.",
+    "explain": "세속의 번뇌를 잊고 한마음으로 진리의 세계를 향하라는 뜻이 담겨 있습니다."
+   },
+   "answerScope": {
+    "kind": "사찰의 문",
+    "mustDistinguish": [
+     "천왕문 — 사천왕을 모신 문",
+     "불이문(해탈문) — 세 문 가운데 마지막",
+     "홍살문 — 유교 관련 건물 앞의 붉은 문"
+    ],
+    "finalAnswers": [
+     "일주문"
+    ]
+   },
+   "purpose": "이 답을 알면 절에 들어설 때 지나는 문들의 차례와 뜻을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "사찰의 첫 문, 한 줄 두 기둥에 지붕, 속세와 사찰의 경계"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "번뇌를 잊고 한마음으로 진리의 세계를 향하라는 뜻"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "",
+     "why": "사찰 이름 현판은 다른 절 문에도 맞는다",
+     "direction": "절의 문 차례: 이곳을 지나 더 들어가면 사천왕을 모신 문과 둘이 아님을 뜻하는 문이 이어진다",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "절의 세 문 가운데 이 문을 먼저 지나고, 이어 천왕문과 불이문을 통과한다",
+     "scope": {
+      "who": "한국 사찰의 삼문",
+      "limit": "삼문을 갖춘 절 — 일부 절은 누각이 대신한다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B6%88%EC%9D%B4%EB%AC%B8&action=raw",
+     "quote": "[[일주문]], [[사천왕문]], 불이문을 통과하는 것은 [[사바세계]]를 떠나 [[정토]]로 향하는 것을 뜻한다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "일주",
+     "일심",
+     "한 기둥"
+    ],
+    "paraphrase": [
+     "기둥이 하나",
+     "외기둥"
+    ],
+    "claims": [
+     "모든 절에 세 문이 다 있다",
+     "이 문의 기둥은 늘 두 개다(네 개인 예도 있다)"
+    ]
+   },
+   "short": [
+    "hint: 문 차례 말고는 새 길이 적다"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 12760,
+   "hash": "8f1ad270981d05d6",
+   "grade": 3,
+   "path": "인문·사회 > 심리학 상식 > 정신 건강 용어",
+   "original": {
+    "question": "물건을 간직해야 한다는 느낌과 버릴 때의 심한 괴로움 때문에 물건을 쌓아 두는 정신 건강 개념은 무엇일까요?",
+    "answer": "저장 강박증",
+    "also": [
+     "저장강박",
+     "저장장애",
+     "강박적 저장",
+     "호딩"
+    ],
+    "hint": "취미 수집가는 대개 특정한 종류의 물건을 골라 찾아다닙니다.",
+    "explain": "저장 강박증에서 쌓인 물건은 생활 공간을 쓰기 어렵게 하거나 안전을 위협하기도 합니다."
+   },
+   "answerScope": {
+    "kind": "정신 건강 용어",
+    "mustDistinguish": [
+     "수집 취미 — 골라 모으고 정리한다",
+     "강박장애 — 확인 · 씻기 같은 강박 행동을 아우르는 넓은 이름"
+    ],
+    "finalAnswers": [
+     "저장 강박증",
+     "저장강박",
+     "저장장애",
+     "강박적 저장",
+     "호딩",
+     "저장 강박 장애"
+    ]
+   },
+   "purpose": "이 답을 알면 물건이 집을 가득 채우는 일이 게으름이 아니라 도움이 필요한 어려움일 수 있음을 이해할 수 있다",
+   "rewrite": [
+    "question",
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "쌓인 물건이 생활 공간을 쓰기 어렵게 하거나 안전을 위협한다는 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "voice",
+     "text": "쌓아 두는 정신 건강 개념은",
+     "why": "사람의 상태를 개념이라 불러 번역 투다",
+     "direction": "버리지 못해 물건을 쌓아 두는 어려움 · 증상을 묻는 말로. 간직해야 한다는 느낌과 버릴 때의 괴로움은 그대로",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "수집가 이야기는 이름으로 데려가지 않는다",
+     "direction": "신문 뭉치를 비롯한 140톤 넘는 물건에 묻혀 살다 1947년 집에서 숨진 뉴욕의 콜리어 형제 일화",
+     "uses": [
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "물건을 간직해야 한다고 느끼고, 버린다는 생각에 괴로워해 물건을 버리기 어렵다",
+     "scope": {
+      "who": "이 어려움을 겪는 사람",
+      "limit": "진단 기준의 설명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "뉴욕의 콜리어 형제는 1947년 집에서 숨진 채 발견됐는데, 수십 년 모은 140톤이 넘는 물건에 둘러싸여 있었다",
+     "scope": {
+      "who": "콜리어 형제",
+      "limit": "유명한 한 사례 — 진단을 받았다는 말은 아니다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Hoarding_disorder&action=raw",
+     "quote": "perceived need to save items and distress associated with discarding them"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Collyer_brothers&action=raw",
+     "quote": "surrounded by more than 140 tons"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "저장",
+     "호딩",
+     "호더"
+    ],
+    "paraphrase": [
+     "모아 두는 병"
+    ],
+    "claims": [
+     "게으름 · 지저분한 성격 때문이다",
+     "콜리어 형제가 이 진단을 받았다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 7389,
+   "hash": "5ab2b8fff7c17e91",
+   "grade": 2,
+   "path": "인문·사회 > 심리학 상식 > 발달·성격 이론",
+   "original": {
+    "question": "느긋한 B형과 대비해, 늘 경쟁적이고 참을성이 없는 사람을 가리키는 성격 유형은 무엇일까요?",
+    "answer": "A형 성격",
+    "also": [
+     "A형 행동 유형",
+     "A유형",
+     "A형",
+     "타입 A"
+    ],
+    "hint": "대기실 의자의 팔걸이와 좌석 앞 끝만 닳았다는 수선공의 지적이 연구의 착안점이었다고 합니다.",
+    "explain": "1950년대 심장 전문의 마이어 프리드먼과 레이 로즈먼이 심장병 위험 요인일 수 있다고 기술했습니다. 뒤에 담배 업계가 이 유형을 둘러싼 과학 논쟁을 만드는 데 크게 거들었다는 연구도 나왔습니다."
+   },
+   "answerScope": {
+    "kind": "성격 · 행동 유형",
+    "mustDistinguish": [
+     "B형 — 느긋한 쪽",
+     "혈액형 A형 성격 — 혈액형 이야기와 다르다",
+     "일 중독 — 일에 매달리는 상태 하나"
+    ],
+    "finalAnswers": [
+     "A형 성격",
+     "A형 행동 유형",
+     "A유형",
+     "A형",
+     "타입 A",
+     "A타입",
+     "A형 성격 유형"
+    ]
+   },
+   "purpose": "이 답을 알면 조급하고 경쟁적인 행동 방식을 심장병과 이어 보았던 연구와 지금의 평가를 이해할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "느긋한 B형과 대비되는, 늘 경쟁적이고 참을성이 없는 성격 유형"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "의자 일화는 참을성 없음으로 돌아갈 뿐이다",
+     "direction": "스스로 마감을 정해 몰아붙이고 미루는 것을 싫어하며 일 중독이라는 말을 듣기도 하는 모습",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "",
+     "why": "담배 업계 이야기는 곁가지다",
+     "direction": "첫 문장의 1950년대 두 심장 전문의를 살리고, 둘째는 지금 평가: 적대감이 더 중요한 요인으로 여겨지며 이 구분은 주로 역사 · 교육에서 다룬다",
+     "uses": [
+      "F2",
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이 유형은 흔히 일 중독 성향으로 성취가 높고, 마감을 정해 스스로를 몰아붙이며 지연을 싫어한다고 묘사된다",
+     "scope": {
+      "who": "가설 속 이 유형",
+      "limit": "이론의 묘사 — 모두가 그렇다는 말이 아니다"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "1950년대 심장 전문의 마이어 프리드먼과 레이 로즈먼이 심장병의 위험 요인일 수 있다고 기술했다",
+     "scope": {
+      "who": "두 심장 전문의",
+      "limit": "1950년대 · 가능성 제시"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "지금은 이 유형보다 적대감이 더 중요한 요인으로 여겨진다",
+     "scope": {
+      "who": "현재의 평가",
+      "limit": "문서 작성 시점의 평가"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "오늘날 A형 · B형 구분은 성격 연구의 주된 도구라기보다 역사 · 교육 맥락에서 다룬다",
+     "scope": {
+      "who": "현재의 평가",
+      "limit": "문서 작성 시점의 평가"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Type_A_and_Type_B_personality_theory&action=raw",
+     "quote": "They push themselves with deadlines, and hate both delays and ambivalence."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Type_A_and_Type_B_personality_theory&action=raw",
+     "quote": "in the 1950s"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Type_A_and_Type_B_personality_theory&action=raw",
+     "quote": "hostility is now considered the more important factor in understanding these outcomes."
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Type_A_and_Type_B_personality_theory&action=raw",
+     "quote": "Today, the Type A and Type B framework is mainly discussed in historical and educational contexts"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "A형",
+     "A타입",
+     "A유형",
+     "타입 A"
+    ],
+    "paraphrase": [
+     "첫 번째 알파벳"
+    ],
+    "claims": [
+     "혈액형과 관련 있다",
+     "이 유형이면 심장병에 걸린다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 10050,
+   "hash": "3b697ce69157c370",
+   "grade": 3,
+   "path": "인문·사회 > 심리학 상식 > 심리학자·유명 실험",
+   "original": {
+    "question": "새끼 원숭이가 철사로 만든 어미보다 헝겊으로 만든 어미에게 더 오래 머문 심리학 연구는 무엇일까요?",
+    "answer": "할로의 원숭이 실험",
+    "also": [
+     "철사 엄마 실험",
+     "헝겊 엄마 실험",
+     "대리모 실험",
+     "해리 할로 실험",
+     "할로우 실험"
+    ],
+    "hint": "한쪽 모형에는 얼굴을 그린 나무 머리가 달려 있었습니다.",
+    "explain": "할로의 원숭이 실험에서는 철사 모형에만 먹이를 달아 놓기도 했습니다. 새끼들은 그곳에서 먹고 나면 곧바로 헝겊 모형으로 돌아가 매달렸습니다. 할로는 부드러운 재질이 어미와 닿을 때의 편안함을 줄 수 있다고 보았습니다."
+   },
+   "answerScope": {
+    "kind": "심리학 연구(실험) 이름",
+    "mustDistinguish": [
+     "각인 연구(로렌츠) — 새끼 거위",
+     "파블로프의 개 — 조건 반사"
+    ],
+    "finalAnswers": [
+     "할로의 원숭이 실험",
+     "철사 엄마 실험",
+     "헝겊 엄마 실험",
+     "대리모 실험",
+     "해리 할로 실험",
+     "할로우 실험",
+     "원숭이 애착 실험",
+     "할로의 애착 실험"
+    ]
+   },
+   "purpose": "이 답을 알면 아기와 돌보는 이의 관계에서 먹이만이 아니라 닿는 편안함이 중요하다는 생각이 어디서 왔는지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "새끼 원숭이가 철사 어미보다 헝겊 어미에게 더 오래 머문 연구"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "먹이를 철사 쪽에만 달아도 먹고 나면 헝겊 쪽으로 돌아갔다는 것과 닿는 편안함"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "모형의 생김새는 이름으로 이어지지 않는다",
+     "direction": "시끄러운 곰 인형 같은 무서운 것을 들이밀었을 때 새끼가 천 어미가 있으면 덜 겁먹었다는 장면. 이 결과를 처음 알린 연설 제목이 사랑의 본질이었다는 것도 된다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "소리 나는 곰 인형 같은 무서운 자극을 주면 새끼는 대리 어미가 없을 때 웅크려 피했고, 있을 때는 크게 겁내지 않았다",
+     "scope": {
+      "who": "이 연구의 새끼 붉은털원숭이",
+      "limit": "공포 시험이라 부른 절차"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "연구 결과는 1958년 미국심리학회 연설 '사랑의 본질(The Nature of Love)'에서 처음 발표됐다",
+     "scope": {
+      "who": "이 실험 결과",
+      "limit": "1958년 8월 31일 워싱턴"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Harry_Harlow&action=raw",
+     "quote": "infants were presented with a fearful stimulus, often a noise-making teddy bear"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Harry_Harlow&action=raw",
+     "quote": "first reported the results of these experiments in \"The Nature of Love\""
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "할로",
+     "애착",
+     "대리모"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "사람에게도 똑같이 실험으로 확인됐다",
+     "윤리 논란이 없었다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 7358,
+   "hash": "be3a9bcf620e40b7",
+   "grade": 2,
+   "path": "자연과학 > 물리 > 전기·자기",
+   "original": {
+    "question": "경찰이 전선에 연결된 침 모양 전극을 쏘아 전기 충격으로 상대를 제압하는 장비입니다. 잭 커버가 1974년 무렵 완성한 이것은 무엇일까요?",
+    "answer": "테이저건",
+    "also": [
+     "테이저"
+    ],
+    "hint": "카트리지 하나에 한 쌍의 전극이 들어 있습니다.",
+    "explain": "이름은 커버의 어린 시절 영웅이 나오는 소설 「톰 스위프트와 그의 전기 소총」에서 느슨하게 딴 머리글자입니다."
+   },
+   "answerScope": {
+    "kind": "제압 장비",
+    "mustDistinguish": [
+     "전기충격기(스턴건) — 몸에 직접 대는 방식",
+     "권총 — 탄환을 쏜다",
+     "전기충격봉 — 막대로 댄다"
+    ],
+    "finalAnswers": [
+     "테이저건",
+     "테이저",
+     "전기충격총"
+    ]
+   },
+   "purpose": "이 답을 알면 경찰이 총 대신 떨어진 상대를 제압하는 장비가 어떻게 작동하는지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "경찰이 전선 달린 침 모양 전극을 쏘아 전기 충격으로 제압, 잭 커버가 1974년 무렵 완성"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "이름이 커버의 어린 시절 영웅이 나오는 소설에서 딴 머리글자라는 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "",
+     "why": "카트리지 개수는 질문의 되풀이다",
+     "direction": "맞으면 근육이 제 뜻대로 움직이지 않게 굳는다는 장면. 총기보다 덜 위험한 수단으로 쓰이는 점을 곁들여도 된다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "맞은 사람은 그 부위가 아프거나 근육이 제멋대로 세게 오래 수축할 수 있다",
+     "scope": {
+      "who": "맞은 사람",
+      "limit": "사용 방식 · 맞은 위치에 따라 다르다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "미국에서는 치명적이지 않다가 아니라 덜 치명적인 장비로 내세우며, 총기 같은 더 위험한 수단 대신 쓴다",
+     "scope": {
+      "who": "법 집행 기관",
+      "limit": "미국의 표현"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Taser&action=raw",
+     "quote": "strong involuntary long muscle contractions"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Taser&action=raw",
+     "quote": "who might otherwise need to be subdued with more lethal means such as [[firearm]]s"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "테이저",
+     "전기충격총",
+     "Taser"
+    ],
+    "paraphrase": [
+     "전기 총",
+     "전기를 쏘는 총"
+    ],
+    "claims": [
+     "절대 죽지 않는다",
+     "모든 옷을 뚫는다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 2488,
+   "hash": "1f6c1ea6717de3ac",
+   "grade": 2,
+   "path": "자연과학 > 물리 > 현대 물리",
+   "original": {
+    "question": "상자를 열기 전에는 산 고양이와 죽은 고양이가 공존한다는 문제를 드러내는 사고 실험은 무엇일까요?",
+    "answer": "슈뢰딩거의 고양이",
+    "also": [
+     "슈뢰딩거 고양이"
+    ],
+    "hint": "방사성 물질이 붕괴하면 검출기가 이를 감지해 망치로 청산가리 병을 깨는 장치를 상상합니다.",
+    "explain": "1935년 에르빈 슈뢰딩거가 고안했습니다. 양자역학의 코펜하겐 해석이 가진 비상식적인 면을 비판하려는 사고 실험이었습니다."
+   },
+   "answerScope": {
+    "kind": "사고 실험 이름",
+    "mustDistinguish": [
+     "맥스웰의 악마 — 열역학 사고 실험",
+     "위그너의 친구 — 관찰자를 더한 다른 사고 실험"
+    ],
+    "finalAnswers": [
+     "슈뢰딩거의 고양이",
+     "슈뢰딩거 고양이",
+     "슈뢰딩거의 고양이 실험"
+    ]
+   },
+   "purpose": "이 답을 알면 양자 중첩을 일상 크기에 옮기면 왜 이상해 보이는지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "hint"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "상자를 열기 전 산 고양이와 죽은 고양이가 공존한다는 문제"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1935년 슈뢰딩거가 코펜하겐 해석을 비판하려 만든 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "사실",
+     "text": "망치로 청산가리 병을 깨는 장치를 상상합니다.",
+     "why": "깨지는 것은 청산(사이안화 수소)이 든 작은 병이다",
+     "direction": "틀린 낱말만 바꾼다: 검출기(가이거 계수관)가 붕괴를 잡으면 망치가 청산이 든 작은 병을 깨는 장치. 나머지 흐름은 원문을 살린다",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "방사성 원자 하나가 붕괴하면 계수관이 감지해 계전기를 거쳐 망치가 청산(사이안화 수소)이 든 작은 병을 깨뜨린다",
+     "scope": {
+      "who": "슈뢰딩거가 적은 원래 장치",
+      "limit": "머릿속 실험"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Schr%C3%B6dinger's_cat&action=raw",
+     "quote": "release a hammer that will shatter a small flask of [[hydrocyanic acid]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "슈뢰딩거",
+     "고양이"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "청산가리(사이안화 칼륨) 병이다",
+     "실제로 실험했다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 5105,
+   "hash": "9bd91f66057e750b",
+   "grade": 3,
+   "path": "자연과학 > 물리 > 현대 물리",
+   "original": {
+    "question": "고전 물리학으로는 넘을 수 없는 에너지 장벽을 입자가 통과하는 양자 현상입니다. 소련 출신의 물리학자 가모프가 알파 붕괴를 설명하는 데 이용한 이 현상은 무엇일까요?",
+    "answer": "터널 효과",
+    "also": [
+     "터널링",
+     "양자 터널링",
+     "양자 터널 효과",
+     "터널링 효과",
+     "터널링 현상"
+    ],
+    "hint": "에사키 레오나가 1957년 이 현상을 이용한 다이오드를 만들었습니다.",
+    "explain": "플래시 메모리는 이 현상으로 플로팅 게이트에 데이터를 기록합니다."
+   },
+   "answerScope": {
+    "kind": "양자 현상",
+    "mustDistinguish": [
+     "회절 — 파동이 장애물 뒤로 휘어 퍼짐",
+     "광전 효과 — 빛을 쬐면 전자가 튀어나옴"
+    ],
+    "finalAnswers": [
+     "터널 효과",
+     "터널링",
+     "양자 터널링",
+     "양자 터널 효과",
+     "터널링 효과",
+     "터널링 현상",
+     "터널 현상"
+    ]
+   },
+   "purpose": "이 답을 알면 태양이 고전 물리로 계산한 것보다 낮은 온도에서 빛나는 까닭과 플래시 메모리의 원리를 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "고전적으로 못 넘는 에너지 장벽을 입자가 통과, 가모프가 알파 붕괴 설명에 이용"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "플래시 메모리가 플로팅 게이트에 기록하는 데 쓴다는 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "발명자와 연도는 이어지지 않는다",
+     "direction": "태양 속 양성자들이 서로 밀어내는 힘을 이기기엔 온도가 모자란데도 핵융합이 일어나는 장면",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "태양의 온도는 고전 물리로는 양성자끼리의 반발을 넘기에 모자라지만, 이 현상 덕에 핵융합이 일어난다",
+     "scope": {
+      "who": "태양 속 양성자-양성자 융합",
+      "limit": "태양 같은 별의 중심"
+     },
+     "certainty": "fact",
+     "causal": "양자 현상이 반발 장벽을 지나게 해 고전 예측보다 낮은 온도에서도 융합이 된다",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Proton%E2%80%93proton_chain&action=raw",
+     "quote": "allows for fusion at a lower temperature than the [[classical physics|classical]] prediction"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "터널",
+     "터널링",
+     "tunnel"
+    ],
+    "paraphrase": [
+     "벽을 뚫고",
+     "굴을 지나"
+    ],
+    "claims": [
+     "입자가 에너지를 빌려 장벽을 뛰어넘는다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12676,
+   "hash": "2e2f951c6b397942",
+   "grade": 3,
+   "path": "자연과학 > 물리 > 현대 물리",
+   "original": {
+    "question": "크기가 워낙 작아 크기만 다르게 만들어도 내는 빛의 색을 정밀하게 바꿀 수 있는 나노 입자는 무엇일까요?",
+    "answer": "양자점",
+    "also": [
+     "퀀텀닷",
+     "QD"
+    ],
+    "hint": "이 분야는 색유리가 왜 서로 다른 색을 띠는지 따져 본 연구에 뿌리를 둡니다.",
+    "explain": "양자점은 QLED 화면이라는 이름에도 들어 있습니다. 첫 글자 Q가 바로 이 입자를 가리킵니다."
+   },
+   "answerScope": {
+    "kind": "나노 물질",
+    "mustDistinguish": [
+     "양자 우물 · 나노선 — 한두 방향만 작다",
+     "풀러렌 · 탄소 나노튜브 — 크기로 색을 고르는 반도체 알갱이가 아니다",
+     "형광 염료 — 색을 분자 종류로 바꾼다"
+    ],
+    "finalAnswers": [
+     "양자점",
+     "퀀텀닷",
+     "QD"
+    ]
+   },
+   "purpose": "이 답을 알면 같은 재료가 크기에 따라 다른 색을 내는 화면 기술을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "아주 작아 크기만 바꿔도 내는 빛의 색을 정밀하게 바꾸는 나노 입자"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "QLED 이름의 Q가 이 입자를 가리킨다는 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "색유리 연구사는 답을 떠올리게 하지 않는다",
+     "direction": "원자처럼 띄엄띄엄한 에너지를 가져 인공 원자라고도 불리는 반도체 알갱이. 자외선을 비추면 크기마다 다른 색으로 빛나는 병들의 모습을 곁들인다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "에너지 준위가 원자처럼 띄엄띄엄해 '인공 원자'라고 불리기도 한다",
+     "scope": {
+      "who": "이 입자(반도체 나노결정)",
+      "limit": "별명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "자외선을 비추면 크기가 다른 알갱이들이 서로 다른 색의 빛을 낸다",
+     "scope": {
+      "who": "콜로이드 상태의 이 입자",
+      "limit": "자외선을 비춘 때"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Quantum_dot&action=raw",
+     "quote": "sometimes referred to as '''artificial atoms'''"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Quantum_dot&action=raw",
+     "quote": "Differently sized quantum dots emit different colors of light"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "양자",
+     "퀀텀",
+     "quantum",
+     "QD",
+     "닷"
+    ],
+    "paraphrase": [
+     "점 모양"
+    ],
+    "claims": [
+     "QLED 화면은 이 입자가 스스로 전기로 빛난다(대부분은 백라이트 빛을 바꾼다)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6170,
+   "hash": "21a2774f39ee3d9c",
+   "grade": 2,
+   "path": "자연과학 > 생물학 > 분류·진화",
+   "original": {
+    "question": "현생 인류보다 체격이 다부졌고 유럽과 서아시아에 살다가 멸종한 옛 인류는 무엇일까요?",
+    "answer": "네안데르탈인",
+    "also": [
+     "네안데르탈",
+     "호모 네안데르탈렌시스"
+    ],
+    "hint": "2010년 고대 DNA 분석으로 현생 인류와 섞였음이 드러났습니다.",
+    "explain": "독일의 골짜기에서 이름을 따왔습니다. 독일어 맞춤법은 바뀌었지만 학명에는 옛 철자인 'th'가 남아 있습니다."
+   },
+   "answerScope": {
+    "kind": "옛 인류(종)",
+    "mustDistinguish": [
+     "데니소바인 — 화석이 적고 아시아에서 확인",
+     "크로마뇽인 — 현생 인류",
+     "호모 에렉투스 — 더 이른 인류"
+    ],
+    "finalAnswers": [
+     "네안데르탈인",
+     "네안데르탈",
+     "호모 네안데르탈렌시스"
+    ]
+   },
+   "purpose": "이 답을 알면 멸종한 가까운 친척이 어떤 모습이었고 우리와 어떤 사이였는지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "현생 인류보다 다부지고 유럽 · 서아시아에 살다 멸종"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "독일 골짜기에서 온 이름과 학명의 th 철자"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "",
+     "why": "2010년 DNA로 교배가 드러난 옛 인류는 데니소바인도 있다",
+     "direction": "머리뼈의 겉모습: 눈 위에 두툼하게 솟은 눈두덩 뼈와 넓은 코, 현생 인류 평균보다 큰 뇌",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "머리뼈는 길고 낮으며 눈 위 뼈가 두툼하고 둥글게 솟았고 코가 넓다",
+     "scope": {
+      "who": "이 인류의 머리뼈",
+      "limit": "전형적인 특징"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "몸에 견준 것까지 포함해 뇌 부피 평균이 지금 살아 있는 어느 사람 집단보다 컸다",
+     "scope": {
+      "who": "이 인류",
+      "limit": "평균값 · 뇌의 짜임은 달랐다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Neanderthal&action=raw",
+     "quote": "rounded supraorbital torus (the bulge that forms the brow ridges)"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Neanderthal&action=raw",
+     "quote": "brain volume and ratio to body size averaged higher than any living human population"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "네안데르",
+     "Neander"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "지능이 현생 인류보다 높았다",
+     "눈두덩이 이 종에게만 있다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 2476,
+   "hash": "f4dbf55ec4fd44d4",
+   "grade": 2,
+   "path": "자연과학 > 물리 > 빛·소리·파동",
+   "original": {
+    "question": "전자기파 가운데 사람의 눈으로 볼 수 있는 대역으로, 무지개의 여러 빛깔이 속한 것은 무엇일까요?",
+    "answer": "가시광선",
+    "also": [
+     "가시광"
+    ],
+    "hint": "일반적인 사람 눈이 반응하는 파장은 약 380~750나노미터지만, 경계는 사람마다 다를 수 있습니다.",
+    "explain": "뉴턴은 프리즘으로 흰빛을 나누고 다시 합칠 수 있음을 발견해 저서 『광학』에 적었습니다."
+   },
+   "answerScope": {
+    "kind": "전자기파의 대역",
+    "mustDistinguish": [
+     "적외선 — 눈에 안 보이고 빨강 바깥",
+     "자외선 — 눈에 안 보이고 보라 바깥"
+    ],
+    "finalAnswers": [
+     "가시광선",
+     "가시광",
+     "가시선",
+     "가시 스펙트럼"
+    ]
+   },
+   "purpose": "이 답을 알면 전자기파 가운데 우리 눈이 보는 자리가 어디인지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "사람 눈으로 볼 수 있는 대역, 무지개 여러 빛깔이 속함"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "뉴턴이 프리즘으로 흰빛을 나누고 다시 합친 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "",
+     "why": "눈이 반응하는 파장은 질문의 되풀이다",
+     "direction": "전자기파 줄에서의 자리: 한쪽 옆은 적외선, 다른 쪽 옆은 자외선",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이 대역 바깥의 한쪽에는 허셜이 찾은 적외선이, 다른 쪽에는 리터가 찾은 자외선이 있다",
+     "scope": {
+      "who": "전자기 스펙트럼",
+      "limit": "바로 이웃한 두 대역"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B0%80%EC%8B%9C%EA%B4%91%EC%84%A0&action=raw",
+     "quote": "[[윌리엄 허셜]]([[적외선]])과 [[요한 빌헬름 리터]]([[자외선]])"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "가시"
+    ],
+    "paraphrase": [
+     "보이는 빛",
+     "눈에 보이는 광선"
+    ],
+    "claims": [
+     "동물도 같은 범위를 본다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 2474,
+   "hash": "21212b9df56f4504",
+   "grade": 2,
+   "path": "자연과학 > 물리 > 빛·소리·파동",
+   "original": {
+    "question": "메아리처럼 소리가 물체에 부딪혀 되돌아오는 현상을 무엇이라고 할까요?",
+    "answer": "반사",
+    "also": [
+     "소리의 반사"
+    ],
+    "hint": "메아리를 이용하는 소나 기술의 바탕이 되는 현상입니다.",
+    "explain": "돌고래·고래·박쥐는 되돌아오는 소리를 이용해 위치를 알아내고 길을 찾습니다."
+   },
+   "answerScope": {
+    "kind": "파동의 현상",
+    "mustDistinguish": [
+     "굴절 — 매질이 바뀌며 꺾임",
+     "회절 — 장애물 뒤로 돌아 퍼짐",
+     "잔향 — 여러 번 되울려 남는 소리"
+    ],
+    "finalAnswers": [
+     "반사",
+     "소리의 반사",
+     "반향",
+     "음파의 반사"
+    ]
+   },
+   "purpose": "이 답을 알면 메아리와 거울이 같은 종류의 파동 현상임을 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "메아리처럼 소리가 물체에 부딪혀 되돌아오는 현상"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "돌고래 · 고래 · 박쥐가 되돌아오는 소리로 위치를 알아낸다는 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "",
+     "why": "소나는 질문의 되풀이다",
+     "direction": "소리 말고 빛에서 보는 대표 보기: 거울에 얼굴이 비치는 것. 들어온 각과 나가는 각이 같다는 법칙도 된다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "거울은 빛이 이 현상을 일으키는 가장 흔한 보기다",
+     "scope": {
+      "who": "빛",
+      "limit": "매끈한 면(정반사)"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "매끈한 거울에서는 빛이 들어온 각과 나가는 각이 같다",
+     "scope": {
+      "who": "거울 같은 매끈한 면",
+      "limit": "정반사의 법칙"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Reflection_(physics)&action=raw",
+     "quote": "A mirror provides the most common model for specular light reflection"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Reflection_(physics)&action=raw",
+     "quote": "The ''law of reflection'' states that"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "반사",
+     "반향"
+    ],
+    "paraphrase": [
+     "되튀",
+     "튕겨 나옴"
+    ],
+    "claims": [
+     "소리가 벽에서 모두 되돌아온다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 7030,
+   "hash": "50b2fb7e6dd58a28",
+   "grade": 2,
+   "path": "자연과학 > 물리 > 현대 물리",
+   "original": {
+    "question": "일정한 원자의 진동수를 이용해 시간을 재며, GPS 위성에서 정확한 시각 신호를 보내는 데 쓰는 시계는 무엇일까요?",
+    "answer": "원자시계",
+    "also": [],
+    "hint": "세슘-133의 복사 주기를 기준으로 1초를 정합니다.",
+    "explain": "위성 항법에서 시각 오차 1나노초는 빛의 속도를 곱하면 위치 오차 약 30cm에 해당합니다. 한국이 자체 기술로 만든 장치로 KRISS-1이 있습니다."
+   },
+   "answerScope": {
+    "kind": "시계의 종류",
+    "mustDistinguish": [
+     "수정(쿼츠) 시계 — 수정 조각의 떨림",
+     "전파시계 — 시각 신호를 받아 맞추는 시계"
+    ],
+    "finalAnswers": [
+     "원자시계"
+    ]
+   },
+   "purpose": "이 답을 알면 위성 항법이 아주 정확한 시각에 기대는 까닭을 이해할 수 있다",
+   "rewrite": [
+    "question",
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "위성 항법의 1나노초 오차가 약 30cm 라는 것과 한국 자체 장치 KRISS-1"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q9",
+     "text": "",
+     "why": "원자와 시계를 이어 붙이면 답이 된다",
+     "direction": "정답의 앞 낱말을 쓰지 않고: 세슘 같은 물질이 에너지 상태를 옮길 때의 일정한 진동수를 기준으로 시간을 재며 GPS 위성에 쓰는 장치(시계)를 묻기",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "",
+     "why": "세슘 주기는 질문의 되풀이다",
+     "direction": "얼마나 정확한지의 견줌: 미국의 한 표준기는 1억 년 넘게 지나도 1초도 어긋나지 않을 것으로 본다",
+     "uses": [
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "초(SI)는 세슘-133 의 정해진 에너지 상태 사이를 오갈 때의 진동 수로 정의하며, 이 장치가 그 진동수를 재어 시간을 잰다",
+     "scope": {
+      "who": "세슘-133 기준 장치",
+      "limit": "국제단위계의 정의"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "GPS 같은 위성 항법에서 이 장치의 정확한 시간 재기가 길 찾기에 쓰인다",
+     "scope": {
+      "who": "위성 항법",
+      "limit": "GPS · 갈릴레오 등"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "미국의 NIST-F1 은 1억 년이 넘도록 1초도 빨라지거나 늦어지지 않을 것으로 예상됐다",
+     "scope": {
+      "who": "미국 표준기 NIST-F1 하나",
+      "limit": "2013년 기준의 예상"
+     },
+     "certainty": "estimate",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Atomic_clock&action=raw",
+     "quote": "The SI second is defined as a certain number of unperturbed ground-state [[Hyperfine structure|hyperfine transitions]] of the caesium-133 atom"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Atomic_clock&action=raw",
+     "quote": "are also used for navigation by [[Satellite navigation|satellite networks]]"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=NIST-F1&action=raw",
+     "quote": "expected to neither gain nor lose a second in more than 100 million years"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "원자",
+     "atomic"
+    ],
+    "paraphrase": [
+     "가장 작은 알갱이"
+    ],
+    "claims": [
+     "모든 이런 장치가 1억 년에 1초만 틀린다",
+     "방사능으로 시간을 잰다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 219,
+   "hash": "388246fcf3c978e7",
+   "grade": 3,
+   "path": "자연과학 > 생물학 > 미생물·바이러스",
+   "original": {
+    "question": "세균을 감염시켜 그 안에서 증식하며, 항생제 내성균을 다루는 연구에도 쓰이는 바이러스를 무엇이라고 할까요?",
+    "answer": "박테리오파지",
+    "also": [
+     "파지"
+    ],
+    "hint": "이름을 풀면 ‘세균을 먹는 자’입니다. 그림에서는 머리 아래로 꼬리가 달린 모습으로도 볼 수 있습니다.",
+    "explain": "데렐이 그리스어로 '삼키다'라는 말에서 이름을 지었습니다. 이름에는 '세균을 먹는 자'라는 뜻이 담겼습니다."
+   },
+   "answerScope": {
+    "kind": "바이러스의 종류",
+    "mustDistinguish": [
+     "세균 — 스스로 증식하는 생물",
+     "식물 · 동물 바이러스 — 감염 대상이 다르다"
+    ],
+    "finalAnswers": [
+     "박테리오파지",
+     "파지",
+     "세균 바이러스"
+    ]
+   },
+   "purpose": "이 답을 알면 항생제가 안 듣는 세균에 맞서는 다른 길과 유전 물질을 밝힌 실험을 이해할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "세균을 감염시켜 증식하며 항생제 내성균 연구에 쓰이는 바이러스"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "이름 뜻 세균을 먹는 자, 머리 아래 꼬리가 달린 모습"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "E2",
+     "text": "",
+     "why": "두 문장 모두 이름 뜻이고 힌트를 되풀이한다",
+     "direction": "1952년 허시-체이스 실험이 이 바이러스를 써서 유전 물질이 단백질이 아니라 DNA 라는 설득력 있는 증거를 내놓았고 허시는 1969년 노벨상을 함께 받았다는 이야기. 이름 지은 데렐은 빼거나 짧게",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "1952년 허시-체이스 실험은 유전 물질이 단백질이 아니라 DNA 라는 설득력 있는 증거를 내놓았다(이 바이러스를 쓴 연구)",
+     "scope": {
+      "who": "허시와 체이스의 실험",
+      "limit": "1952년"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "1969년 델브뤼크 · 허시 · 루리아는 바이러스의 복제와 유전 구조를 밝힌 공로로 노벨 생리의학상을 받았다",
+     "scope": {
+      "who": "세 연구자",
+      "limit": "1969년"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Bacteriophage&action=raw",
+     "quote": "in 1952, provided convincing evidence that DNA, not protein, was the genetic material of life"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Bacteriophage&action=raw",
+     "quote": "were awarded the [[Nobel Prize in Physiology or Medicine]] for their discoveries of the replication of viruses and their genetic structure"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "파지",
+     "박테리오"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "내성균 치료가 이미 널리 승인됐다",
+     "허시가 허시-체이스 실험 하나로 상을 받았다"
+    ]
+   },
+   "short": []
+  }
+ ]
+}
