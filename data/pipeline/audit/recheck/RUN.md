@@ -32,3 +32,6 @@
 **싣기에서 걸린 장**(G186): 걸린 것만 빼고 나머지를 싣는다. 무엇이 빠졌는지는 "빠진 칸" 줄, ★ 는 꼭 고쳐야 하던 칸의 옛 글이 남은 것. 하나씩 빼도 안 풀리거나 남는 것이 없으면 "걸림".
 
 **12-24 새 판(G189)**: 정답 꼴 칸(`name` 의 `phrase` · `coined`)이 들었다. 되돌리려면 `r4/prev-1223/` 의 일곱 파일을 제자리로. 정답 꼴 시험은 examples.json 의 `formTests` · 금은 `r4/gold-form.json`.
+
+**base 가 둘이다(G189)**: 묶음 001~006 과 시험(also-test · regress7)은 `base.json`(12-23), 묶음 007 부터는 `base-1224.json` · `flags-1224.json`. 도구가 부른 줄의 묶음 이름(`batch-007` · 길 속의 `j-007-…`)을 보고 스스로 고른다. 묶음 이름이 안 든 길로 부를 때만 `RECHECK_BASE=1224` 를 앞에 붙인다(보기: `handoff-lint.mjs tmp/…/x.json`). 다시 뜨기: `base.sql` → `tmp/recheck/base-raw-<이름>.json` → `RECHECK_BASE=<이름> node base.mjs` → `RECHECK_BASE=<이름> node flags.mjs`.
+007~014 의 금 다섯 가운데 하나는 정답 꼴 금(`r4/gold-form.json`)이고, 이미 쉬거나 고친 카드의 옛 글이다(`r4/sheet-1224.json`) — 싣기는 금을 건너뛴다.

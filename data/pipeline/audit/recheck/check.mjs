@@ -165,7 +165,7 @@ export function readResult(f) { const j = JSON.parse(fs.readFileSync(f, 'utf8'))
 export function cardsForCheck() { const base = new Map(J('base.json').cards.map((c) => [c.id, c])), fl = new Map(J('flags.json').cards.map((c) => [c.id, c])); return (id) => { const c = base.get(id); return c ? { ...c, cand: (fl.get(id)?.also ?? []).filter((x) => !x.inQuestion || x.rule === 'A1') } : null; }; }
 /** 시험지에서만 글을 바꾼 카드를 입힌 card getter */
 export const withSeeds = (get0, sd) => (id) => { const c = get0(id), z = sd.get(id)?.changed; return c && z ? { ...c, q: z.question ?? c.q, hint: z.hint ?? c.hint, exp: z.explain ?? c.exp } : c; };
-export const goldCards = () => [...J('gold-r3.1.json').cards, ...(fs.existsSync(path.join(DIR, 'r4/gold-001.json')) ? J('r4/gold-001.json').cards : [])];
+export const goldCards = () => [...J('gold-r3.1.json').cards, ...['r4/gold-001.json', 'r4/gold-form.json'].flatMap((f) => (fs.existsSync(path.join(DIR, f)) ? J(f).cards : []))];
 
 function selftest() {
   const U = 'https://example.org/a', Q = '그 사실을 그대로 말하는 대목', FAKE = { opened: (u) => /^https:\/\/example\.org\//.test(u), has: (u, q) => q === Q };

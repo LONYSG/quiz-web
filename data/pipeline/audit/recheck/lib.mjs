@@ -7,7 +7,11 @@ import { normalizeAnswer, flexCanon, flexMatch, flexAnswerSet, looseAnswerSet } 
 export const REV = 'r3';
 export const DIR = path.dirname(fileURLToPath(import.meta.url));
 export const ROOT = path.resolve(DIR, '../../../..');
-export const J = (p) => JSON.parse(fs.readFileSync(path.isAbsolute(p) ? p : path.join(DIR, p), 'utf8'));
+/** 어느 base 로 읽나(G189) — 묶음 001~006 · 시험은 base.json(12-23) · 묶음 007 부터는 base-1224.json. 부른 줄의 묶음 이름(batch-NNN · j-NNN-…)으로 정하고, RECHECK_BASE 가 있으면 그것이 먼저 */
+export const BASE_TAG = process.env.RECHECK_BASE ?? (process.argv.slice(2).some((x) => { const m = /(?:batch-|(?:^|[\\/])j-)(\d{3})/.exec(x); return m && Number(m[1]) >= 7; }) ? '1224' : '');
+const pickBase = (p) => (BASE_TAG && /^(base|flags)\.json$/.test(p) ? p.replace('.json', `-${BASE_TAG}.json`) : p);
+export const J = (p) => JSON.parse(fs.readFileSync(path.isAbsolute(p) ? p : path.join(DIR, pickBase(p)), 'utf8'));
+export const tagged = (f) => (BASE_TAG ? f.replace('.json', `-${BASE_TAG}.json`) : f);
 export const W = (p, v, sp = 1) => { const f = path.isAbsolute(p) ? p : path.join(DIR, p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(v, null, sp) + '\n'); };
 /** 줄마다 한 장(고친 장만 diff 에 뜨게) */
 export const WL = (p, head, key, rows) => { const h = JSON.stringify(head).slice(0, -1); fs.writeFileSync(path.join(DIR, p), `${h}${h.length > 1 ? ',' : ''}"${key}":[\n${rows.map((r) => JSON.stringify(r)).join(',\n')}\n]}\n`); };

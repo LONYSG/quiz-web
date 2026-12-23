@@ -1,6 +1,7 @@
 // ② 기계 표시 · 겹침 후보 · 인정 답 조합 후보 — 판정자는 가림 뒤에만 본다. 모두 "후보"다(값이 아니다).
 import path from 'node:path';
 import { ROOT, REV, J, W, WL, norm, canon, judge } from './lib.mjs';
+import { tagged } from './lib.mjs';
 import { checkHint } from '../../../../scripts/hint-check.mjs';
 import { formHit } from '../../../../scripts/form-scan.mjs';
 const { cards, at } = J('base.json');
@@ -89,7 +90,7 @@ for (const c of cards) {
   if (cb.length) { bump('comboCards'); for (const x of cb) { bump('combo'); bump('combo.' + x.rule); if (x.clash) bump('combo.clash'); if (x.wasRemoved) bump('combo.wasRemoved'); } }
   rows.push({ id: c.id, flags: f, ...(d.length ? { dup: d } : {}), ...(cb.length ? { also: cb } : {}) });
 }
-WL('flags.json', { done: true, rev: REV, at, note: '모두 기계가 찾은 후보 — 판정 값이 아니다 · 가림 판정자에게 주지 않는다 · longExp 는 160자 넘음으로 어림(네 줄)', totals: tot }, 'cards', rows);
+WL(tagged('flags.json'), { done: true, rev: REV, at, note: '모두 기계가 찾은 후보 — 판정 값이 아니다 · 가림 판정자에게 주지 않는다 · longExp 는 160자 넘음으로 어림(네 줄)', totals: tot }, 'cards', rows);
 // 가림 묶음 가르기용: 질문 · 힌트가 다른 카드의 정답을 말하는 짝(한쪽만이라도)
-W(path.join(ROOT, 'tmp/recheck/mentions.json'), Object.fromEntries([...ment].map(([k, v]) => [k, [...new Set([...v.q, ...v.hint])]])), 0);
+W(path.join(ROOT, 'tmp/recheck', tagged('mentions.json')), Object.fromEntries([...ment].map(([k, v]) => [k, [...new Set([...v.q, ...v.hint])]])), 0);
 console.log(tot);

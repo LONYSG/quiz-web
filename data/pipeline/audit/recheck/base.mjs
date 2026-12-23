@@ -4,7 +4,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, REV, J, WL, hashOf, canon } from './lib.mjs';
-const raw = J(path.join(ROOT, 'tmp/recheck/base-raw.json'));
+import { DIR, tagged } from './lib.mjs'; // RECHECK_BASE=1224 → tmp/recheck/base-raw-1224.json → base-1224.json(뒤에 시험지 장 r4/sheet-1224.json 을 붙임)
+const raw = J(path.join(ROOT, 'tmp/recheck', tagged('base-raw.json')));
 const text = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const sents = (s) => String(s ?? '').split(/(?<=[.?!])\s+|\n+/).map((x) => x.replace(/^[\s>*\-`#]+|[`*]+$/g, '').replace(/^(질문|힌트|해설)[^:]{0,12}:\s*/, '')).map((x) => ({ t: x, k: canon(x) })).filter((x) => x.k.length >= 14);
 // 확실 = 찬종이 직접 쓰거나 다듬었다고 문서가 밝힌 글 · 후보 = 찬종이 읽고 OK 한 확정본(직접 고친 문장이 섞여 있으나 어느 문장인지 기록이 없음)
@@ -31,7 +32,8 @@ const sum = (m) => Object.values(m).reduce((a, b) => a + b, 0);
 const byGrade = count((r) => r.grade), byCat = count((r) => r.path.split(' > ')[0]);
 const check = { rows: rows.length, uniqueIds: new Set(rows.map((r) => r.id)).size, dbCount: raw.active, gradeSum: sum(byGrade), catSum: sum(byCat) };
 check.same = new Set(Object.values(check)).size === 1;
-WL('base.json', { done: true, rev: REV, db: 'quizweb', at: raw.at, maxId: raw.maxId, check, byGrade, byCat }, 'cards', rows);
+const sheetF = path.join(DIR, 'r4', tagged('sheet.json')), sheet = process.env.RECHECK_BASE && fs.existsSync(sheetF) ? J(sheetF).cards : [], sid = new Set(sheet.map((c) => c.id)), all = [...rows.filter((r) => !sid.has(r.id)), ...sheet].sort((a, b) => a.id - b.id); // 시험지 장 = 옛 글 그대로(정답 꼴 금) · 싣지 않는다
+WL(tagged('base.json'), { ...(sheet.length ? { sheet: [...sid] } : {}), done: true, rev: REV, db: 'quizweb', at: raw.at, maxId: raw.maxId, check, byGrade, byCat }, 'cards', all);
 const pr = rows.filter((r) => r.protected), lv = (l) => pr.filter((r) => r.protected.some((p) => p.level === l)).length;
 console.log(check, byGrade, byCat, '보호 확실', lv('sure'), '후보만', pr.length - lv('sure'), '영상', rows.filter((r) => r.video).length, '방', rows.filter((r) => r.room).length, '혼자', rows.filter((r) => r.solo).length);
 for (const r of pr.filter((r) => r.protected.some((p) => p.level === 'sure'))) console.log(r.id, r.a, r.protected.map((p) => p.field + ':' + p.text.slice(0, 40)).join(' | '));
