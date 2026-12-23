@@ -1,6 +1,6 @@
 # =============================================================================
 # limit-watch.ps1 - usage-limit watchdog for the work windows (owner rule 2026-12-11, docs/27 section 17, docs/28)
-#   Scheduled task QuizWatch runs this every 15 minutes in the logged-in session.
+#   Scheduled task QuizWatch runs this every 5 minutes (12-23: was 15) in the logged-in session.
 #   For each window (Main, Gen, Verify, Design) that is alive and whose Claude session stopped on the harness's
 #   usage-limit notice ("model":"<synthetic>" + "You've hit your 5-hour limit - resets 12:50am (Asia/Seoul)"):
 #     * Claude Code itself arms "set to continue automatically at <reset>" after that notice and resumes the same
@@ -53,11 +53,11 @@ $TAIL_BYTES = 4MB # transcript bytes read from the end (R150: 1-4 lines, sometim
 if ($Register) {
   $act = New-ScheduledTaskAction -Execute 'conhost.exe' -Argument "--headless powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$PSCommandPath`"" -WorkingDirectory $repo
   $who = New-ScheduledTaskPrincipal -UserId "$env:USERDOMAIN\$env:USERNAME" -LogonType Interactive -RunLevel Limited
-  $trg = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(2) -RepetitionInterval (New-TimeSpan -Minutes 15)
+  $trg = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(2) -RepetitionInterval (New-TimeSpan -Minutes 5)
   $logon = New-ScheduledTaskTrigger -AtLogOn -User "$env:USERDOMAIN\$env:USERNAME"
   $set = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable -ExecutionTimeLimit (New-TimeSpan -Minutes 5) -MultipleInstances IgnoreNew
   Register-ScheduledTask -TaskName 'QuizWatch' -Action $act -Principal $who -Settings $set -Trigger @($trg, $logon) -Force | Out-Null
-  'QuizWatch registered (every 15 minutes)'
+  'QuizWatch registered (every 5 minutes)'
   return
 }
 
