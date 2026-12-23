@@ -30,3 +30,5 @@
 **구실 글(role-also · role-arbiter)을 고쳤으면**(G186): `RECHECK_ROOT` 를 새 자리로 두고 ① `merge.mjs --set regress7 pair` → Sonnet role-also → `arb` → Opus role-arbiter → `close` → `verify`(바뀌는 것 0 이어야 한다) ② `also-test.mjs make` → Sonnet → `merge.mjs --set also-test arb` → Opus → `close` → `also-test.mjs score`(금 낱말 + V172 가 뒤집은 것). 기대값은 에이전트에게 주지 않는다.
 
 **싣기에서 걸린 장**(G186): 걸린 것만 빼고 나머지를 싣는다. 무엇이 빠졌는지는 "빠진 칸" 줄, ★ 는 꼭 고쳐야 하던 칸의 옛 글이 남은 것. 하나씩 빼도 안 풀리거나 남는 것이 없으면 "걸림".
+
+**12-24 새 판(G189)**: 정답 꼴 칸(`name` 의 `phrase` · `coined`)이 들었다. 되돌리려면 `r4/prev-1223/` 의 일곱 파일을 제자리로. 정답 꼴 시험은 examples.json 의 `formTests` · 금은 `r4/gold-form.json`.

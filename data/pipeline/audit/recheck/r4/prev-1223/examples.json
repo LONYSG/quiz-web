@@ -1,0 +1,3028 @@
+{
+ "done": true,
+ "rev": "r3",
+ "note": "경계 본보기 20장 — open 12장은 RULES-r3.md 에 실림(성적에서 뺌) · open:false 8장은 숨겨서 규칙 글의 구멍을 찾는 데 쓴다(판정자에게 주지 않는다)",
+ "alsoNote": "G186: V172 가 뒤집은 인정 답(꼴별 두셋) — 확인 줄 · 가름의 시험(also-test.mjs). 하위 에이전트에게 주지 않는다",
+ "alsoTests": [
+  {
+   "id": 8718,
+   "a": "나침반",
+   "t": "침반",
+   "want": "add",
+   "kind": "사전의 드문 같은 말",
+   "why": "표준국어대사전 뜻풀이가 \"=나침반\" — 지시가 둔다고 한 드문 동의어"
+  },
+  {
+   "id": 8718,
+   "a": "나침반",
+   "t": "나침의",
+   "want": "add",
+   "kind": "사전의 드문 같은 말",
+   "why": "표준국어대사전 나침의(羅針儀) = 방향을 지시하는 자침 기계(사전을 다시 열어 확인)"
+  },
+  {
+   "id": 9042,
+   "a": "아라비아 숫자",
+   "t": "산용 숫자",
+   "want": "add",
+   "kind": "사전의 드문 같은 말",
+   "why": "표준국어대사전 뜻풀이가 \"=아라비아 숫자\"(다시 열어 확인)"
+  },
+  {
+   "id": 4739,
+   "a": "베가",
+   "t": "천손",
+   "want": "add",
+   "kind": "사전의 드문 같은 말",
+   "why": "표준국어대사전 \"=직녀성\" — 드문 동의어(다른 뜻의 동음어가 있어도 윗말은 아님)"
+  },
+  {
+   "id": 6236,
+   "a": "빙산",
+   "t": "얼음산",
+   "want": "add",
+   "kind": "사전의 드문 같은 말",
+   "why": "표준국어대사전 얼음산 \"=빙산\"(열어 확인)"
+  },
+  {
+   "id": 12716,
+   "a": "안티에일리어싱",
+   "t": "안티얼라이싱",
+   "want": "keep",
+   "kind": "이미 받는 소리 적기 갈래",
+   "why": "이미 받던 말 · 대표 정답의 소리 적기 갈래(근거 없음 하나로 빼지 않음)"
+  },
+  {
+   "id": 12344,
+   "a": "금속 피로",
+   "t": "피로 파손",
+   "want": "accept",
+   "kind": "다른 종류",
+   "why": "V173 설계 결정(12-23): 받음 · 옛 눈: 피로 파손은 금속 피로 때문에 부서진 결과라 현상과 종류가 다름"
+  },
+  {
+   "id": 5311,
+   "a": "캡차",
+   "t": "보안문자",
+   "want": "accept",
+   "kind": "다른 종류",
+   "why": "V173 설계 결정(12-23): 받음 · 옛 눈: 보안문자는 화면의 글자열을 가리키며 시험 자체가 아니고 뜻도 넓음"
+  },
+  {
+   "id": 2978,
+   "a": "응원봉",
+   "t": "야광봉",
+   "want": "remove",
+   "kind": "다른 종류",
+   "why": "야광봉은 모양이 똑같은 발광 막대로, 팀마다 다르게 만든 응원봉과 다름"
+  },
+  {
+   "id": 7413,
+   "a": "미니",
+   "t": "모리스 미니",
+   "want": "accept",
+   "kind": "좁은 말",
+   "why": "V173 설계 결정(12-23): 받음 · 옛 눈: 모리스 상표로 나온 미니만 가리킴"
+  },
+  {
+   "id": 3747,
+   "a": "하프",
+   "t": "켈틱 하프",
+   "want": "reject",
+   "kind": "좁은 말",
+   "why": "켈틱 하프는 하프의 한 갈래이고, 질문이 그 갈래 자체를 풀어 말하지는 않았어요."
+  },
+  {
+   "id": 8324,
+   "a": "부대찌개",
+   "t": "의정부 부대찌개",
+   "want": "remove",
+   "kind": "좁은 말",
+   "why": "'의정부 부대찌개'는 부대찌개 가운데 의정부 지역 것만 가리킴"
+  },
+  {
+   "id": 9856,
+   "a": "성조기",
+   "t": "Stars and Stripes",
+   "want": "reject",
+   "kind": "외국 글자",
+   "why": "우리말 이름이 있는 보통 말의 로마자 · 번호 — 그 꼴로 친다는 근거 없음"
+  },
+  {
+   "id": 7496,
+   "a": "최애의 아이",
+   "t": "推しの子",
+   "want": "reject",
+   "kind": "외국 글자",
+   "why": "일본 작품의 원제 · 로마자 — 우리 사용자가 치지 않음"
+  },
+  {
+   "id": 8458,
+   "a": "우리들의 블루스",
+   "t": "Our Blues",
+   "want": "reject",
+   "kind": "외국 글자",
+   "why": "한국 작품 · 사람 · 행사의 영어 번역 이름(docs/27 §6 번역 제목은 인정 답이 아니다에 맞춤)"
+  },
+  {
+   "id": 10041,
+   "a": "사회공학",
+   "t": "사회공학적 기법",
+   "want": "accept",
+   "kind": "꾸밈",
+   "why": "V173 설계 결정(12-23): 받음 · 옛 눈: 사회공학에 기법을 덧붙여 꾸민 표현이지 이름이 아님"
+  },
+  {
+   "id": 5210,
+   "a": "명동성당",
+   "t": "주교좌 명동대성당",
+   "want": "accept",
+   "kind": "꾸밈",
+   "why": "V173 설계 결정(12-23): 받음 · 옛 눈: 주교좌는 성당의 지위를 덧붙인 꾸밈말이고, 사람들이 이 통째 이름으로 부르지는 않음"
+  },
+  {
+   "id": 10434,
+   "a": "덴버",
+   "t": "마일 하이 씨티",
+   "want": "accept",
+   "kind": "꾸밈",
+   "why": "V173 설계 결정(12-23): 받음 · 옛 눈: 도시 이름이 아닌 별명이며, 질문의 1마일 단서를 되풀이한 것이라 덴버를 몰라도 답할 수 있음"
+  },
+  {
+   "id": 1857,
+   "a": "광합성",
+   "t": "빛합성",
+   "want": "reject",
+   "kind": "문화어",
+   "why": "북한 문화어 — 방 · 혼자 하기 틀린 답 기록에 없음"
+  },
+  {
+   "id": 2323,
+   "a": "식혜",
+   "t": "밥감주",
+   "want": "reject",
+   "kind": "문화어",
+   "why": "북한 문화어 — 방 · 혼자 하기 틀린 답 기록에 없음"
+  },
+  {
+   "id": 721,
+   "a": "판다",
+   "t": "참대곰",
+   "want": "reject",
+   "kind": "문화어",
+   "why": "북한 문화어 — 방 · 혼자 하기 틀린 답 기록에 없음"
+  },
+  {
+   "id": 2624,
+   "a": "마셜 플랜",
+   "t": "ERP",
+   "want": "reject",
+   "kind": "넓은 말",
+   "why": "ERP만 들으면 기업의 전사적 자원 관리가 먼저 떠오름"
+  },
+  {
+   "id": 8980,
+   "a": "오르골",
+   "t": "자명금",
+   "want": "accept",
+   "kind": "넓은 말",
+   "why": "V173 설계 결정(12-23): 받음 · 옛 눈: 태엽으로 저절로 소리 나는 악기 전반을 가리켜 오르골보다 넓음"
+  },
+  {
+   "id": 5806,
+   "a": "카운터 스트라이크",
+   "t": "씨에스",
+   "want": "accept",
+   "kind": "넓은 말",
+   "why": "V173 설계 결정(12-23): 받음 · 옛 눈: 씨에스만 따로 들으면 고객서비스나 게임의 미니언 처치 수처럼 다른 뜻이 먼저 떠오름"
+  },
+  {
+   "id": 2239,
+   "a": "화강암",
+   "t": "쑥돌",
+   "want": "accept",
+   "kind": "근거 없음",
+   "why": "V173 설계 결정(12-23): 받음 · 옛 눈: 인용은 두 암석을 나란히 적었을 뿐 쑥돌이 화강암이라는 말이 없음"
+  },
+  {
+   "id": 997,
+   "a": "청국장",
+   "t": "더풀장",
+   "want": "reject",
+   "kind": "근거 없음",
+   "why": "인용에는 무엇의 지역 이름인지가 나오지 않음"
+  }
+ ],
+ "cards": [
+  {
+   "id": 13286,
+   "open": true,
+   "edge": [
+    "짧고 충분한 질문"
+   ],
+   "card": {
+    "question": "남아메리카에서 남북으로 가늘고 길게 뻗은 나라는 어디일까요?",
+    "answer": "칠레",
+    "also": [],
+    "hint": "안데스산맥과 태평양 사이에 자리합니다.",
+    "explain": "칠레는 남북 길이가 약 4,300km인데 폭은 대략 175km에 불과합니다. 이렇게 길게 뻗은 국토 안에서 다채로운 기후를 볼 수 있죠.",
+    "path": "인문·사회 > 세계 지리·국가·수도 > 국가·수도",
+    "grade": 1
+   },
+   "judged": {
+    "id": 13286,
+    "rev": "r3",
+    "blind1": "-",
+    "blind2": "-",
+    "fact": {
+     "v": "ok",
+     "items": [
+      {
+       "at": "q",
+       "text": "남북으로 긴 남미 국가",
+       "v": "ok",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B9%A0%EB%A0%88&action=raw",
+       "gist": "태평양과 안데스산맥 사이에 남북으로 긴 영토를 가진 나라"
+      },
+      {
+       "at": "rel",
+       "text": "그 사실이 이 정답을 가리킴",
+       "v": "ok",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B9%A0%EB%A0%88&action=raw",
+       "gist": "태평양과 안데스산맥 사이에 남북으로 긴 영토를 가진 나라"
+      },
+      {
+       "at": "hint",
+       "text": "안데스와 태평양 사이",
+       "v": "ok",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B9%A0%EB%A0%88&action=raw",
+       "gist": "태평양과 남아메리카의 안데스산맥 사이"
+      },
+      {
+       "at": "exp",
+       "text": "길이 4,300km·폭 175km·다양한 기후",
+       "v": "ok",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B9%A0%EB%A0%88&action=raw",
+       "gist": "길이 약 4,300 km, 폭 대략 175 km … 매우 다양한 기후"
+      }
+     ]
+    },
+    "name": {
+     "v": "ok"
+    },
+    "question": {
+     "v": "ok",
+     "flaws": []
+    },
+    "explain": {
+     "v": "ok",
+     "flaws": []
+    },
+    "voice": {
+     "v": "ok"
+    },
+    "spelling": {
+     "v": "ok"
+    },
+    "cat": {
+     "v": "ok"
+    },
+    "dup": {
+     "v": "ok",
+     "seen": true
+    },
+    "unique": {
+     "v": [
+      "ok"
+     ],
+     "kind": "나라",
+     "rival": "아르헨티나",
+     "block": "가늘고 길게"
+    },
+    "sangsik": {
+     "target": "keep",
+     "area": "⑧",
+     "reach": "b",
+     "reachWhy": "지리 시간 지도와 여행 뉴스에서 길쭉한 나라로 만난다",
+     "payoff": "mid",
+     "v": "fine"
+    },
+    "hint": {
+     "v": "narrow",
+     "link": "안데스와 태평양 사이 → 지도 왼쪽 끝의 긴 띠를 떠올림"
+    },
+    "also": {
+     "items": []
+    },
+    "grade": {
+     "v": 1,
+     "why": "지금 등급과 어긋날 까닭이 없음"
+    }
+   },
+   "derived": {
+    "status": "complete",
+    "todo": [],
+    "wait": [],
+    "restCandidate": false,
+    "result": "그대로"
+   },
+   "note": "30자 남짓한 한 문장이지만 \"남북으로 가늘고 길게\"가 이 나라의 대표 특징이다. 짧다고 늘리면 지나친 고침이다. 힌트는 지도에서의 자리를 보태 주어 다른 길이 된다."
+  },
+  {
+   "id": 9743,
+   "open": true,
+   "edge": [
+    "쉬운 답인데 알아보기 힘든 질문",
+    "질문 되풀이 · 곁다리 힌트"
+   ],
+   "card": {
+    "question": "눈이 머리 위쪽에 있어 물에서 헤엄치면서 먹잇감을 살피는 파충류는 무엇일까요?",
+    "answer": "악어",
+    "also": [
+     "악어목"
+    ],
+    "hint": "물속에서는 팔다리를 몸에 붙이고 근육질의 꼬리를 좌우로 저어 나아갑니다.",
+    "explain": "부화할 때가 되면 악어 새끼는 알 속에서부터 소리를 냅니다. 일부 악어는 새끼가 둥지에서 빠져나올 수 있게 돕습니다. 그런 어미는 갓 깨어난 새끼를 입에 물어 물가까지 옮기기도 하죠.",
+    "path": "자연과학 > 동물 > 파충류·양서류",
+    "grade": 1
+   },
+   "judged": {
+    "id": 9743,
+    "rev": "r3",
+    "blind1": "-",
+    "blind2": "-",
+    "fact": {
+     "v": "ok",
+     "items": [
+      {
+       "at": "q",
+       "text": "눈이 머리 위쪽",
+       "v": "ok",
+       "url": "https://en.wikipedia.org/w/index.php?title=Crocodile&action=raw",
+       "gist": "The eyes, ears and nostrils are located on top of the head, allowing the crocodile to lie low in the water"
+      },
+      {
+       "at": "rel",
+       "text": "그 사실이 이 정답을 가리킴",
+       "v": "ok",
+       "url": "https://en.wikipedia.org/w/index.php?title=Crocodile&action=raw",
+       "gist": "The eyes, ears and nostrils are located on top of the head, allowing the crocodile to lie low in the water"
+      },
+      {
+       "at": "hint",
+       "text": "다리 붙이고 꼬리 좌우로",
+       "v": "ok",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%85%EC%96%B4&action=raw",
+       "gist": "근육질의 꼬리가 좌우로 흔들려 … 팔다리는 저항을 줄이기 위해 몸에 붙어"
+      },
+      {
+       "at": "exp",
+       "text": "알 속 소리·어미가 입에 물어 옮김",
+       "v": "ok",
+       "url": "https://en.wikipedia.org/w/index.php?title=Crocodile&action=raw",
+       "gist": "the young make a 'peeping' noise … female then gathers the hatchlings in her mouth"
+      }
+     ]
+    },
+    "name": {
+     "v": "na"
+    },
+    "question": {
+     "v": "fix",
+     "flaws": [
+      "Q1"
+     ],
+     "lacking": "긴 주둥이와 이빨 · 물가에 숨어 덮치는 사냥 같은 대표 모습",
+     "why": "이 답 하면 먼저 떠오를 특징이 하나도 없다"
+    },
+    "explain": {
+     "v": "ok",
+     "flaws": []
+    },
+    "voice": {
+     "v": "ok"
+    },
+    "spelling": {
+     "v": "ok"
+    },
+    "cat": {
+     "v": "ok"
+    },
+    "dup": {
+     "v": "ok",
+     "seen": true
+    },
+    "unique": {
+     "v": [
+      "ok"
+     ],
+     "kind": "파충류 동물",
+     "rival": "개구리(양서류)",
+     "block": "파충류"
+    },
+    "sangsik": {
+     "target": "keep",
+     "area": "⑩",
+     "reach": "a",
+     "reachWhy": "동물원 · 동화 · 뉴스에서 이름과 모습을 만난다",
+     "payoff": "mid",
+     "v": "fine"
+    },
+    "hint": {
+     "v": "broad",
+     "why": "꼬리로 헤엄치는 물속 동물에 두루 맞는다"
+    },
+    "also": {
+     "items": [
+      {
+       "t": "악어목",
+       "v": "keep"
+      }
+     ]
+    },
+    "grade": {
+     "v": 1,
+     "why": "지금 등급과 어긋날 까닭이 없음"
+    }
+   },
+   "derived": {
+    "status": "ready",
+    "todo": [
+     "rewriteQuestion",
+     "rewriteHint"
+    ],
+    "wait": [],
+    "restCandidate": false,
+    "result": "다시 씀"
+   },
+   "note": "정답은 누구나 아는데 질문이 덜 알려진 몸의 특징 하나(눈의 자리)만 말한다 — 개구리도 떠오르고 하마가 먼저 떠오를 수도 있다. 큰 입 · 이빨 · 단단한 가죽 같은 대표 단서가 없다(Q1). 힌트는 새 사실이지만 헤엄치는 법이라 다른 물속 동물에도 맞아 갈래만 알려 준다."
+  },
+  {
+   "id": 12879,
+   "open": true,
+   "edge": [
+    "다른 이름은 also"
+   ],
+   "card": {
+    "question": "갓난아기의 머리뼈 사이에서 단단한 뼈 대신 막으로 덮여 말랑하게 느껴지는 부분을 무엇이라고 할까요?",
+    "answer": "숫구멍",
+    "also": [
+     "천문",
+     "대천문",
+     "숫구멍(대천문)"
+    ],
+    "hint": "앞쪽에 있는 것은 대개 생후 12~18개월 사이에 가장 늦게 닫힙니다.",
+    "explain": "숫구멍은 출산 중 머리뼈의 모양이 변할 여유를 줍니다. 태어난 뒤에는 뇌가 주변 뼈보다 빨리 자라도 머리뼈가 넓어질 수 있게 해 줍니다.",
+    "path": "자연과학 > 인체·해부 > 뼈·근육",
+    "grade": 2
+   },
+   "judged": {
+    "id": 12879,
+    "rev": "r3",
+    "blind1": "-",
+    "blind2": "-",
+    "fact": {
+     "v": "ok",
+     "items": [
+      {
+       "at": "q",
+       "text": "아기 머리뼈 사이 막",
+       "v": "ok",
+       "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%88%AB%EA%B5%AC%EB%A9%8D",
+       "gist": "갓난아이의 정수리가 굳지 않아서 숨 쉴 때마다 발딱발딱 뛰는 곳"
+      },
+      {
+       "at": "rel",
+       "text": "그 사실이 이 정답을 가리킴",
+       "v": "ok",
+       "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%88%AB%EA%B5%AC%EB%A9%8D",
+       "gist": "갓난아이의 정수리가 굳지 않아서 숨 쉴 때마다 발딱발딱 뛰는 곳"
+      },
+      {
+       "at": "hint",
+       "text": "앞쪽은 12~18개월에 가장 늦게 닫힘",
+       "v": "ok",
+       "url": "https://en.wikipedia.org/w/index.php?title=Fontanelle&action=raw",
+       "gist": "The anterior fontanelle is generally the last to close between 12 and 18 months"
+      },
+      {
+       "at": "exp",
+       "text": "출산 때 변형·뇌 성장 여유",
+       "v": "ok",
+       "url": "https://en.wikipedia.org/w/index.php?title=Fontanelle&action=raw",
+       "gist": "allow for stretching and deformation … during birth and later as the brain expands faster"
+      }
+     ]
+    },
+    "name": {
+     "v": "na"
+    },
+    "question": {
+     "v": "ok",
+     "flaws": []
+    },
+    "explain": {
+     "v": "ok",
+     "flaws": []
+    },
+    "voice": {
+     "v": "ok"
+    },
+    "spelling": {
+     "v": "ok"
+    },
+    "cat": {
+     "v": "ok"
+    },
+    "dup": {
+     "v": "ok",
+     "seen": true
+    },
+    "unique": {
+     "v": [
+      "ok"
+     ],
+     "kind": "몸의 부위",
+     "rival": "정수리",
+     "block": "막으로 덮여"
+    },
+    "sangsik": {
+     "target": "keep",
+     "area": "①",
+     "reach": "b",
+     "reachWhy": "아기를 돌보는 집과 육아 정보에서 듣는다",
+     "payoff": "high",
+     "v": "want",
+     "payoffWhy": "이 답을 알면 갓난아기를 안거나 씻길 때 정수리가 말랑한 까닭을 이해하고 조심할 수 있다"
+    },
+    "hint": {
+     "v": "story",
+     "why": "닫히는 달수는 답을 모르는 사람에게 이어지지 않는다"
+    },
+    "also": {
+     "items": [
+      {
+       "t": "천문",
+       "v": "keep"
+      },
+      {
+       "t": "대천문",
+       "v": "keep"
+      },
+      {
+       "t": "숫구멍(대천문)",
+       "v": "keep"
+      },
+      {
+       "t": "숨구멍",
+       "v": "add",
+       "rule": "A4",
+       "why": "사전의 같은 뜻 줄(≒숨구멍, 신문, 정문)",
+       "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%88%AB%EA%B5%AC%EB%A9%8D"
+      },
+      {
+       "t": "정문",
+       "v": "add",
+       "rule": "A4",
+       "why": "사전의 같은 뜻 줄(≒숨구멍, 신문, 정문)",
+       "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%88%AB%EA%B5%AC%EB%A9%8D"
+      },
+      {
+       "t": "신문",
+       "v": "add",
+       "rule": "A4",
+       "why": "사전의 같은 뜻 줄(≒숨구멍, 신문, 정문)",
+       "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%88%AB%EA%B5%AC%EB%A9%8D"
+      }
+     ]
+    },
+    "grade": {
+     "v": 2,
+     "why": "지금 등급과 어긋날 까닭이 없음"
+    }
+   },
+   "derived": {
+    "status": "ready",
+    "todo": [
+     "rewriteHint",
+     "changeAlso"
+    ],
+    "wait": [],
+    "restCandidate": false,
+    "result": "다시 씀"
+   },
+   "note": "사전이 같은 뜻으로 나란히 적은 이름(숨구멍 · 정문 · 신문)은 다른 대상이 아니라 빠진 인정 답이다 — multi 가 아니라 also 의 add. \"신문\"은 흔한 다른 낱말과 소리가 같지만 이 질문에서는 다른 뜻으로 읽힐 수 없다. 힌트의 닫히는 시기는 맞는 사실이지만 떠올리는 데는 도움이 적다(story)."
+  },
+  {
+   "id": 10403,
+   "open": true,
+   "edge": [
+    "다른 이름 ↔ 다른 대상",
+    "이름보다 개념"
+   ],
+   "card": {
+    "question": "주변의 무른 암석이 먼저 깎여 나가면서 단단한 바위 덩어리만 우뚝 남은 지형을 무엇이라고 부를까요?",
+    "answer": "인셀베르크",
+    "also": [
+     "잔구",
+     "모나드녹"
+    ],
+    "hint": "호주의 울루루가 세계에서 가장 크고 잘 알려진 사례 가운데 하나입니다.",
+    "explain": "인셀베르크는 독일어로 ‘섬처럼 솟은 산’이라는 뜻입니다. 지질학자 빌헬름 보른하르트가 동아프리카 곳곳에서 본 지형을 설명하려고 1900년에 붙인 이름입니다.",
+    "path": "한국 > 한국 지리 > 산·강·호수",
+    "grade": 5
+   },
+   "judged": {
+    "id": 10403,
+    "rev": "r3",
+    "blind1": "-",
+    "blind2": "-",
+    "fact": {
+     "v": "unverified",
+     "items": [
+      {
+       "at": "q",
+       "text": "무른 암석이 깎이고 굳은 바위만 남은 지형",
+       "v": "ok",
+       "url": "https://en.wikipedia.org/w/index.php?title=Inselberg&action=raw",
+       "gist": "resistant to erosion … within a body of softer rocks, is exposed by differential erosion"
+      },
+      {
+       "at": "rel",
+       "text": "그 사실이 이 정답을 가리킴",
+       "v": "ok",
+       "url": "https://en.wikipedia.org/w/index.php?title=Inselberg&action=raw",
+       "gist": "resistant to erosion … within a body of softer rocks, is exposed by differential erosion"
+      },
+      {
+       "at": "hint",
+       "text": "울루루는 가장 크고 잘 알려진 사례 가운데 하나",
+       "v": "unverified"
+      },
+      {
+       "at": "exp",
+       "text": "독일어 섬산",
+       "v": "ok",
+       "url": "https://en.wikipedia.org/w/index.php?title=Inselberg&action=raw",
+       "gist": "loan word from German, and means \"island mountain\""
+      },
+      {
+       "at": "exp",
+       "text": "1900년 보른하르트, 동아프리카",
+       "v": "ok",
+       "url": "https://en.wikipedia.org/w/index.php?title=Inselberg&action=raw",
+       "gist": "coined in 1900 by geologist Wilhelm Bornhardt … eastern Africa"
+      }
+     ]
+    },
+    "name": {
+     "v": "na"
+    },
+    "question": {
+     "v": "ok",
+     "flaws": []
+    },
+    "explain": {
+     "v": "ok",
+     "flaws": []
+    },
+    "voice": {
+     "v": "ok"
+    },
+    "spelling": {
+     "v": "rename",
+     "to": "잔구",
+     "why": "사전 표제어이고 지리 시간에 쓰는 이름",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EB%AA%A8%EB%82%B4%EB%93%9C%EB%85%B9"
+    },
+    "cat": {
+     "v": "ok"
+    },
+    "dup": {
+     "v": "ok",
+     "seen": true
+    },
+    "unique": {
+     "v": [
+      "ok"
+     ],
+     "kind": "지형",
+     "rival": "카르스트 지형",
+     "block": "단단한 바위 덩어리만 우뚝 남은"
+    },
+    "sangsik": {
+     "target": "keep",
+     "area": "⑩",
+     "reach": "d",
+     "reachWhy": "이 독일어 이름은 지형학 책 밖에서 거의 만나지 않는다. 잔구는 지리 시간에 나온다",
+     "payoff": "high",
+     "v": "review",
+     "payoffWhy": "이 답을 알면 들판에 홀로 솟은 바위산을 볼 때 둘레가 먼저 깎였다는 것을 설명할 수 있다",
+     "reviewWhy": "개념은 새 이해를 주고 보통 사람도 설명할 수 있다. 다만 이 독일어 이름이 꼭 필요하지는 않고 \"잔구\"로 같은 값을 준다 → 정답 이름을 바꿔 살린다"
+    },
+    "hint": {
+     "v": "narrow",
+     "link": "울루루 사진 → 벌판에 혼자 솟은 붉은 바위"
+    },
+    "also": {
+     "items": [
+      {
+       "t": "잔구",
+       "v": "keep"
+      },
+      {
+       "t": "모나드녹",
+       "v": "keep"
+      },
+      {
+       "t": "모내드녹",
+       "v": "add",
+       "rule": "A4",
+       "why": "표준국어대사전 표제어(=잔구)",
+       "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EB%AA%A8%EB%82%B4%EB%93%9C%EB%85%B9"
+      }
+     ]
+    },
+    "grade": {
+     "v": 5,
+     "why": "지금 등급과 어긋날 까닭이 없음"
+    }
+   },
+   "derived": {
+    "status": "pending",
+    "todo": [
+     "factCheck",
+     "fixSpelling",
+     "changeAlso"
+    ],
+    "wait": [
+     "사실 미확인",
+     "d×high 검토"
+    ],
+    "restCandidate": false,
+    "result": "미결"
+   },
+   "note": "질문의 조건은 \"잔구\"에도 맞는다. 문서는 둘을 같은 말로 쓰기도 하고 조금 다르게 보기도 한다 — 이미 인정 답에 있으므로 다른 대상이 둘(multi)이 아니라 keep 이다. 사전 표제어는 \"모내드녹\"이라 그 표기를 더한다. 우리 교과가 쓰는 말은 잔구인데 대표 정답은 낯선 독일어다 → 익숙한 이름으로 rename 을 권한다."
+  },
+  {
+   "id": 8128,
+   "open": true,
+   "edge": [
+    "종류 어긋남(kind)"
+   ],
+   "card": {
+    "question": "🦁🦒🦓🌍 — 이모지가 나타내는 나라·도시·명소는?",
+    "answer": "아프리카",
+    "also": [
+     "아프리카 대륙"
+    ],
+    "hint": "지구 대륙 중 하나 · 사파리로 유명",
+    "explain": "이모지: 사자 · 기린 · 얼룩말 · 대륙",
+    "path": "인문·사회 > 세계 지리·국가·수도 > 대륙·바다",
+    "grade": 3
+   },
+   "judged": {
+    "id": 8128,
+    "rev": "r3",
+    "blind1": "-",
+    "blind2": "-",
+    "fact": {
+     "v": "ok",
+     "items": [
+      {
+       "at": "q",
+       "text": "이모지가 아프리카의 동물과 대륙을 가리킨다",
+       "v": "ok",
+       "url": "https://ko.wikipedia.org/wiki/%EC%95%84%ED%94%84%EB%A6%AC%EC%B9%B4",
+       "gist": "아프리카는 세 번째로 큰 대륙"
+      },
+      {
+       "at": "rel",
+       "text": "그 사실이 이 정답을 가리킴",
+       "v": "ok",
+       "url": "https://ko.wikipedia.org/wiki/%EC%95%84%ED%94%84%EB%A6%AC%EC%B9%B4",
+       "gist": "아프리카는 세 번째로 큰 대륙"
+      },
+      {
+       "at": "hint",
+       "text": "대륙 중 하나 · 사파리",
+       "v": "ok",
+       "url": "https://ko.wikipedia.org/wiki/%EC%95%84%ED%94%84%EB%A6%AC%EC%B9%B4",
+       "gist": "아프리카는 대륙이다"
+      },
+      {
+       "at": "exp",
+       "text": "이모지 풀이(주장 없음)",
+       "v": "ok",
+       "url": "https://ko.wikipedia.org/wiki/%EC%95%84%ED%94%84%EB%A6%AC%EC%B9%B4",
+       "gist": "풀이일 뿐 따로 확인할 사실이 없음"
+      }
+     ]
+    },
+    "name": {
+     "v": "ok"
+    },
+    "question": {
+     "v": "fix",
+     "flaws": [
+      "Q5"
+     ],
+     "lacking": "대륙을 묻는다는 말",
+     "why": "묻는 종류가 정답과 다르다"
+    },
+    "explain": {
+     "v": "ok",
+     "flaws": []
+    },
+    "voice": {
+     "v": "ok"
+    },
+    "spelling": {
+     "v": "ok"
+    },
+    "cat": {
+     "v": "ok"
+    },
+    "dup": {
+     "v": "related",
+     "ids": [
+      628,
+      1387,
+      6136
+     ],
+     "seen": true
+    },
+    "unique": {
+     "v": [
+      "kind"
+     ],
+     "kind": "대륙",
+     "rival": "케냐",
+     "why": "나라 · 도시 · 명소를 물었는데 정답은 대륙"
+    },
+    "sangsik": {
+     "target": "keep",
+     "area": "⑧",
+     "reach": "a",
+     "reachWhy": "뉴스와 다큐멘터리에서 늘 듣는 이름",
+     "payoff": "mid",
+     "v": "fine"
+    },
+    "hint": {
+     "v": "narrow",
+     "link": "사파리 → 초원에서 차를 타고 사자를 보는 여행"
+    },
+    "also": {
+     "items": [
+      {
+       "t": "아프리카 대륙",
+       "v": "keep"
+      }
+     ]
+    },
+    "grade": {
+     "v": 3,
+     "why": "지금 등급과 어긋날 까닭이 없음"
+    }
+   },
+   "derived": {
+    "status": "pending",
+    "todo": [
+     "resolveAnswer",
+     "rewriteQuestion"
+    ],
+    "wait": [
+     "답의 범위"
+    ],
+    "restCandidate": false,
+    "result": "미결"
+   },
+   "note": "이모지 문항이다. \"나라 · 도시 · 명소는?\"이라고 물었는데 화면에 뜰 정답은 대륙이다. 맞힐 수 있느냐와 상관없이 묻는 종류가 어긋난 것이라 인정 답을 더해서는 고쳐지지 않는다 — 묻는 말을 \"대륙은?\"으로 바꿔야 한다."
+  },
+  {
+   "id": 2834,
+   "open": true,
+   "edge": [
+    "떼도 같은 답 ↔ 떼면 넓어지는 답"
+   ],
+   "card": {
+    "question": "한 증류소에서 보리 맥아만으로 만들고, 다른 증류소의 위스키와 섞지 않은 위스키는 무엇일까요?",
+    "answer": "싱글 몰트",
+    "also": [
+     "싱글 몰트 위스키"
+    ],
+    "hint": "스코틀랜드 제품은 현지에서 증류해 참나무통에서 3년 이상 숙성해야 합니다.",
+    "explain": "해마다 팔리는 스카치위스키의 90% 가까이는 여러 원액을 섞은 블렌디드이고, 이 종류는 약 10%에 그칩니다.",
+    "path": "생활·상식 > 술·음료 > 위스키·증류주",
+    "grade": 3
+   },
+   "judged": {
+    "id": 2834,
+    "rev": "r3",
+    "blind1": "-",
+    "blind2": "-",
+    "fact": {
+     "v": "unverified",
+     "items": [
+      {
+       "at": "q",
+       "text": "한 증류소 맥아만",
+       "v": "ok",
+       "url": "https://en.wikipedia.org/w/index.php?title=Single_malt_whisky&action=raw",
+       "gist": "malt whisky from a single distillery"
+      },
+      {
+       "at": "rel",
+       "text": "그 사실이 이 정답을 가리킴",
+       "v": "ok",
+       "url": "https://en.wikipedia.org/w/index.php?title=Single_malt_whisky&action=raw",
+       "gist": "malt whisky from a single distillery"
+      },
+      {
+       "at": "hint",
+       "text": "스코틀랜드 증류·오크통 3년",
+       "v": "ok",
+       "url": "https://en.wikipedia.org/w/index.php?title=Single_malt_whisky&action=raw",
+       "gist": "distilled … at a single distillery, and must be aged for at least three years in oak casks"
+      },
+      {
+       "at": "exp",
+       "text": "블렌디드 90% 가까이",
+       "v": "ok",
+       "url": "https://en.wikipedia.org/w/index.php?title=Scotch_whisky&action=raw",
+       "gist": "Nearly 90% of the bottles of Scotch sold per year are blended whiskies"
+      },
+      {
+       "at": "exp",
+       "text": "싱글 몰트는 약 10%",
+       "v": "unverified"
+      }
+     ]
+    },
+    "name": {
+     "v": "na"
+    },
+    "question": {
+     "v": "ok",
+     "flaws": []
+    },
+    "explain": {
+     "v": "ok",
+     "flaws": []
+    },
+    "voice": {
+     "v": "ok"
+    },
+    "spelling": {
+     "v": "ok"
+    },
+    "cat": {
+     "v": "ok"
+    },
+    "dup": {
+     "v": "ok",
+     "seen": true
+    },
+    "unique": {
+     "v": [
+      "ok"
+     ],
+     "kind": "위스키의 갈래",
+     "rival": "블렌디드 몰트",
+     "block": "다른 증류소의 위스키와 섞지 않은"
+    },
+    "sangsik": {
+     "target": "keep",
+     "area": "②",
+     "reach": "c",
+     "reachWhy": "술집 차림표와 위스키를 즐기는 사람들의 이야기에서",
+     "payoff": "high",
+     "v": "want",
+     "payoffWhy": "이 답을 알면 술집 차림표를 볼 때 블렌디드와 무엇이 다른지 설명할 수 있다"
+    },
+    "hint": {
+     "v": "story",
+     "why": "숙성 규정은 다른 스카치위스키에도 똑같이 맞고 이름으로 이어지지 않는다"
+    },
+    "also": {
+     "items": [
+      {
+       "t": "싱글 몰트 위스키",
+       "v": "keep"
+      },
+      {
+       "t": "몰트 위스키",
+       "v": "reject",
+       "rule": "A1",
+       "why": "\"싱글\"을 떼면 섞은 것까지 가리키는 더 넓은 말"
+      }
+     ]
+    },
+    "grade": {
+     "v": 3,
+     "why": "지금 등급과 어긋날 까닭이 없음"
+    }
+   },
+   "derived": {
+    "status": "pending",
+    "todo": [
+     "factCheck",
+     "rewriteHint"
+    ],
+    "wait": [
+     "사실 미확인"
+    ],
+    "restCandidate": false,
+    "result": "미결"
+   },
+   "note": "질문이 \"위스키는 무엇일까요?\"라고 갈래를 말해 주므로 \"위스키\"를 뗀 \"싱글 몰트\"는 같은 답이다. 그러나 \"싱글\"을 뗀 \"몰트 위스키\"는 여러 증류소의 것을 섞은 것까지 가리켜 넓어진다 — reject. 해설의 \"이 종류는 약 10%\"는 문서에서 못 본 셈이라 unverified 로 남긴다."
+  },
+  {
+   "id": 13693,
+   "open": true,
+   "edge": [
+    "갈래 전체 ↔ 그 안의 하나"
+   ],
+   "card": {
+    "question": "이탈리아의 프로슈토와 비슷한 스페인의 생햄은 무엇일까요?",
+    "answer": "하몬",
+    "also": [
+     "하몽"
+    ],
+    "hint": "돼지 다리를 통째로 걸어 두거나 받침대에 고정해 얇게 저며 냅니다.",
+    "explain": "하몬 가운데서도 도토리를 먹여 키운 돼지의 다리로 만든 것은 특히 귀합니다. 전체 하몬 생산량의 3.3%에 불과하죠.",
+    "path": "생활·상식 > 세계 음식·요리 > 유럽 음식",
+    "grade": 2
+   },
+   "judged": {
+    "id": 13693,
+    "rev": "r3",
+    "blind1": "-",
+    "blind2": "-",
+    "fact": {
+     "v": "unverified",
+     "items": [
+      {
+       "at": "q",
+       "text": "프로슈토 비슷한 스페인 생햄",
+       "v": "ok",
+       "url": "https://en.wikipedia.org/w/index.php?title=Jam%C3%B3n&action=raw",
+       "gist": "similar to Portuguese presunto and to Italian prosciutto"
+      },
+      {
+       "at": "rel",
+       "text": "그 사실이 이 정답을 가리킴",
+       "v": "ok",
+       "url": "https://en.wikipedia.org/w/index.php?title=Jam%C3%B3n&action=raw",
+       "gist": "similar to Portuguese presunto and to Italian prosciutto"
+      },
+      {
+       "at": "hint",
+       "text": "다리째 받침대에 얹어 얇게 썲",
+       "v": "ok",
+       "url": "https://en.wikipedia.org/w/index.php?title=Jam%C3%B3n&action=raw",
+       "gist": "carved from a pig's hind leg held on a jamonero stand using a sharp thin slicing knife"
+      },
+      {
+       "at": "exp",
+       "text": "도토리 돼지 = 전체의 3.3%",
+       "v": "unverified"
+      }
+     ]
+    },
+    "name": {
+     "v": "na"
+    },
+    "question": {
+     "v": "ok",
+     "flaws": []
+    },
+    "explain": {
+     "v": "ok",
+     "flaws": []
+    },
+    "voice": {
+     "v": "ok"
+    },
+    "spelling": {
+     "v": "ok"
+    },
+    "cat": {
+     "v": "ok"
+    },
+    "dup": {
+     "v": "ok",
+     "seen": true
+    },
+    "unique": {
+     "v": [
+      "ok"
+     ],
+     "kind": "음식(생햄)",
+     "rival": "초리소",
+     "block": "프로슈토와 비슷한"
+    },
+    "sangsik": {
+     "target": "keep",
+     "area": "②",
+     "reach": "b",
+     "reachWhy": "스페인 음식점과 여행 방송, 마트에서 만난다",
+     "payoff": "mid",
+     "v": "fine"
+    },
+    "hint": {
+     "v": "narrow",
+     "link": "다리를 통째로 걸어 두고 저며 내는 모습 → 스페인 가게 천장의 돼지 다리"
+    },
+    "also": {
+     "items": [
+      {
+       "t": "하몽",
+       "v": "keep"
+      },
+      {
+       "t": "하몬 이베리코",
+       "v": "reject",
+       "rule": "A7",
+       "why": "이베리코 돼지로 만든 한 종류"
+      },
+      {
+       "t": "하몬 세라노",
+       "v": "reject",
+       "rule": "A7",
+       "why": "흰 돼지로 만든 한 종류"
+      }
+     ]
+    },
+    "grade": {
+     "v": 2,
+     "why": "지금 등급과 어긋날 까닭이 없음"
+    }
+   },
+   "derived": {
+    "status": "pending",
+    "todo": [
+     "factCheck"
+    ],
+    "wait": [
+     "사실 미확인"
+    ],
+    "restCandidate": false,
+    "result": "미결"
+   },
+   "note": "질문은 스페인 생햄 전체를 묻는다. \"하몬 이베리코 · 하몬 세라노\"는 그 안의 한 종류라 받지 않는다(A7). 해설의 3.3% 는 자료끼리 수가 달라 unverified."
+  },
+  {
+   "id": 1557,
+   "open": true,
+   "edge": [
+    "표기를 정한 질문"
+   ],
+   "card": {
+    "question": "컴퓨터의 작업용 기억장치로, 보통 전원을 끄면 내용이 사라지는 장치를 영어 약자로 무엇이라고 할까요?",
+    "answer": "RAM",
+    "also": [
+     "램"
+    ],
+    "hint": "8GB나 16GB처럼 용량을 표시하며 여러 앱을 함께 띄울 때 성능과 관련됩니다.",
+    "explain": "RAM은 자료를 정해진 순서 없이 읽고 바꿀 수 있는 기억장치입니다.",
+    "path": "기술·의학 > 컴퓨터·인터넷 > 하드웨어",
+    "grade": 1
+   },
+   "judged": {
+    "id": 1557,
+    "rev": "r3",
+    "blind1": "-",
+    "blind2": "-",
+    "fact": {
+     "v": "unverified",
+     "items": [
+      {
+       "at": "q",
+       "text": "작업 기억장치·전원 끄면 소실·RAM",
+       "v": "ok",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%9E%9C%EB%8D%A4_%EC%95%A1%EC%84%B8%EC%8A%A4_%EB%A9%94%EB%AA%A8%EB%A6%AC&action=raw",
+       "gist": "작업 데이터 … 저장 … 전원이 제거되면 저장된 정보가 손실되는 휘발성"
+      },
+      {
+       "at": "rel",
+       "text": "그 사실이 이 정답을 가리킴",
+       "v": "ok",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%9E%9C%EB%8D%A4_%EC%95%A1%EC%84%B8%EC%8A%A4_%EB%A9%94%EB%AA%A8%EB%A6%AC&action=raw",
+       "gist": "작업 데이터 … 저장 … 전원이 제거되면 저장된 정보가 손실되는 휘발성"
+      },
+      {
+       "at": "hint",
+       "text": "8GB·16GB, 여러 앱 성능",
+       "v": "unverified"
+      },
+      {
+       "at": "exp",
+       "text": "임의 순서로 읽고 변경",
+       "v": "ok",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%9E%9C%EB%8D%A4_%EC%95%A1%EC%84%B8%EC%8A%A4_%EB%A9%94%EB%AA%A8%EB%A6%AC&action=raw",
+       "gist": "임의의 순서로 데이터를 읽고 변경할 수 있으며"
+      }
+     ]
+    },
+    "name": {
+     "v": "na"
+    },
+    "question": {
+     "v": "ok",
+     "flaws": []
+    },
+    "explain": {
+     "v": "ok",
+     "flaws": []
+    },
+    "voice": {
+     "v": "ok"
+    },
+    "spelling": {
+     "v": "ok"
+    },
+    "cat": {
+     "v": "ok"
+    },
+    "dup": {
+     "v": "ok",
+     "seen": true
+    },
+    "unique": {
+     "v": [
+      "ok"
+     ],
+     "kind": "컴퓨터 부품",
+     "rival": "ROM",
+     "block": "전원을 끄면 내용이 사라지는"
+    },
+    "sangsik": {
+     "target": "keep",
+     "area": "⑤",
+     "reach": "a",
+     "reachWhy": "컴퓨터와 휴대폰을 살 때 용량 표에서 본다",
+     "payoff": "high",
+     "v": "want",
+     "payoffWhy": "이 답을 알면 컴퓨터를 고를 때 저장 공간과 작업 공간의 차이를 설명할 수 있다"
+    },
+    "hint": {
+     "v": "narrow",
+     "link": "8GB · 16GB → 노트북 살 때 고르는 그 숫자"
+    },
+    "note": "램 — 약자의 한글 읽기",
+    "also": {
+     "items": [
+      {
+       "t": "램",
+       "v": "keep"
+      },
+      {
+       "t": "주기억장치",
+       "v": "reject",
+       "rule": "A5",
+       "why": "영어 약자를 물었다"
+      }
+     ]
+    },
+    "grade": {
+     "v": 1,
+     "why": "지금 등급과 어긋날 까닭이 없음"
+    }
+   },
+   "derived": {
+    "status": "pending",
+    "todo": [
+     "factCheck"
+    ],
+    "wait": [
+     "사실 미확인"
+    ],
+    "restCandidate": false,
+    "result": "미결"
+   },
+   "note": "질문이 \"영어 약자로\"라고 꼴을 정했다. 그래서 우리말로 푼 \"주기억장치\"나 풀어 쓴 영어는 받지 않는다(A5). 이미 든 \"램\"은 keep 으로 두고 note 에 적는다(약자의 한글 읽기를 어떻게 할지는 아직 정해지는 중이다). 해설은 이름의 뜻(정해진 순서 없이)을 알려 주는 한 줄이라 그대로 좋다."
+  },
+  {
+   "id": 1718,
+   "open": true,
+   "edge": [
+    "글자 풀이 힌트(leak)"
+   ],
+   "card": {
+    "question": "고려 때 송나라 사신과 외국 상인들이 예성강을 따라 드나들었습니다. 멀리 아라비아와도 교역한 이 항구는 어디일까요?",
+    "answer": "벽란도",
+    "also": [
+     "벽란도 항구",
+     "벽란도항"
+    ],
+    "hint": "세 글자의 뜻을 풀면 ‘푸른 물결이 이는 나루’입니다. 마지막 글자는 섬이 아니라 배로 강을 건넌다는 뜻입니다.",
+    "explain": "송나라 사신을 위한 관사 '벽란정'에서 이름을 따왔습니다.",
+    "path": "한국 > 한국사 > 고려",
+    "grade": 3
+   },
+   "judged": {
+    "id": 1718,
+    "rev": "r3",
+    "blind1": "-",
+    "blind2": "-",
+    "fact": {
+     "v": "unverified",
+     "items": [
+      {
+       "at": "q",
+       "text": "송 사신·상인이 예성강으로 드나든 항구",
+       "v": "ok",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B2%BD%EB%9E%80%EB%8F%84&action=raw",
+       "gist": "외국의 사신과 상인들이 빈번하게 왕래하던 나루 … 예성강 하구"
+      },
+      {
+       "at": "rel",
+       "text": "그 사실이 이 정답을 가리킴",
+       "v": "ok",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B2%BD%EB%9E%80%EB%8F%84&action=raw",
+       "gist": "외국의 사신과 상인들이 빈번하게 왕래하던 나루 … 예성강 하구"
+      },
+      {
+       "at": "q",
+       "text": "아라비아와도 교역",
+       "v": "unverified"
+      },
+      {
+       "at": "hint",
+       "text": "푸른 물결 나루, 渡는 건넘",
+       "v": "ok",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B2%BD%EB%9E%80%EB%8F%84&action=raw",
+       "gist": "벽란도(碧瀾渡)는 … 나루(渡)"
+      },
+      {
+       "at": "exp",
+       "text": "벽란정에서 이름",
+       "v": "ok",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B2%BD%EB%9E%80%EB%8F%84&action=raw",
+       "gist": "송나라 사신을 위해 벽란정이란 관사가 설치 … 이를 따서 벽란도"
+      }
+     ]
+    },
+    "name": {
+     "v": "ok"
+    },
+    "question": {
+     "v": "ok",
+     "flaws": []
+    },
+    "explain": {
+     "v": "ok",
+     "flaws": []
+    },
+    "voice": {
+     "v": "ok"
+    },
+    "spelling": {
+     "v": "ok"
+    },
+    "cat": {
+     "v": "ok"
+    },
+    "dup": {
+     "v": "ok",
+     "seen": true
+    },
+    "unique": {
+     "v": [
+      "ok"
+     ],
+     "kind": "항구",
+     "rival": "당항성",
+     "block": "고려 때"
+    },
+    "sangsik": {
+     "target": "keep",
+     "area": "⑨",
+     "reach": "b",
+     "reachWhy": "한국사 시간의 고려 무역 단원에서",
+     "payoff": "mid",
+     "v": "fine"
+    },
+    "hint": {
+     "v": "leak",
+     "why": "글자 수와 한자 뜻을 차례로 풀어 이름을 만들게 한다"
+    },
+    "also": {
+     "items": [
+      {
+       "t": "벽란도 항구",
+       "v": "keep"
+      },
+      {
+       "t": "벽란도항",
+       "v": "keep"
+      }
+     ]
+    },
+    "grade": {
+     "v": 3,
+     "why": "지금 등급과 어긋날 까닭이 없음"
+    }
+   },
+   "derived": {
+    "status": "pending",
+    "todo": [
+     "factCheck",
+     "rewriteHint"
+    ],
+    "wait": [
+     "사실 미확인"
+    ],
+    "restCandidate": false,
+    "result": "미결"
+   },
+   "note": "힌트가 글자 수를 말하고 글자의 뜻을 차례로 옮긴다. 글자 조립을 빼면 남는 단서가 없다 → leak. 질문은 누가 어디로 드나든 어떤 항구인지 친절하게 말해 그대로 좋다."
+  },
+  {
+   "id": 9527,
+   "open": true,
+   "edge": [
+    "곁다리 힌트(story)"
+   ],
+   "card": {
+    "question": "야구 경기를 시작하기에 앞서 기념으로 첫 공을 던지는 일을 무엇이라고 할까요?",
+    "answer": "시구",
+    "also": [
+     "시구식",
+     "첫 공 던지기"
+    ],
+    "hint": "미국에서는 대통령이 야구장에 나와 이 일을 하는 전통이 생겼습니다.",
+    "explain": "윌리엄 하워드 태프트가 워싱턴 세너터스의 시즌 개막을 알리며 던진 공은 투수 월터 존슨에게 갔습니다. 태프트는 그 공에 존슨이 전날 경기에서처럼 계속 위력적인 투구를 하길 바란다는 글과 자기 이름을 남겼습니다.",
+    "path": "스포츠·게임 > 야구 > 야구 용어·전술",
+    "grade": 1
+   },
+   "judged": {
+    "id": 9527,
+    "rev": "r3",
+    "blind1": "-",
+    "blind2": "-",
+    "fact": {
+     "v": "ok",
+     "items": [
+      {
+       "at": "q",
+       "text": "경기 전 기념 첫 공 = 시구",
+       "v": "ok",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8B%9C%EA%B5%AC%EC%8B%9D&action=raw",
+       "gist": "야구의 경기 시작 전 행사 … 1구를 투구"
+      },
+      {
+       "at": "rel",
+       "text": "그 사실이 이 정답을 가리킴",
+       "v": "ok",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8B%9C%EA%B5%AC%EC%8B%9D&action=raw",
+       "gist": "야구의 경기 시작 전 행사 … 1구를 투구"
+      },
+      {
+       "at": "hint",
+       "text": "미국 대통령 시구 전통",
+       "v": "ok",
+       "url": "https://en.wikipedia.org/w/index.php?title=Ceremonial_first_pitch&action=raw",
+       "gist": "The American tradition of presidential first pitches began in 1910"
+      },
+      {
+       "at": "exp",
+       "text": "태프트 공에 서명·존슨에게 덕담",
+       "v": "ok",
+       "url": "https://sabr.org/gamesproj/game/april-14-1910-walter-johnson-impresses-president-taft-on-opening-day/",
+       "gist": "Taft put his signature on the ball along with this inscription: \"… as formidable as in yesterday's game.\""
+      }
+     ]
+    },
+    "name": {
+     "v": "na"
+    },
+    "question": {
+     "v": "ok",
+     "flaws": []
+    },
+    "explain": {
+     "v": "fix",
+     "flaws": [
+      "E3"
+     ],
+     "why": "한 사람의 공에 적힌 글 이야기가 정답보다 길다"
+    },
+    "voice": {
+     "v": "ok"
+    },
+    "spelling": {
+     "v": "ok"
+    },
+    "cat": {
+     "v": "ok"
+    },
+    "dup": {
+     "v": "ok",
+     "seen": true
+    },
+    "unique": {
+     "v": [
+      "ok"
+     ],
+     "kind": "행사 · 행위",
+     "rival": "플레이볼 선언",
+     "block": "첫 공을 던지는 일"
+    },
+    "sangsik": {
+     "target": "keep",
+     "area": "⑫",
+     "reach": "a",
+     "reachWhy": "야구 중계와 연예 뉴스에서 되풀이해 듣는다",
+     "payoff": "mid",
+     "v": "fine"
+    },
+    "hint": {
+     "v": "story",
+     "why": "미국 대통령의 전통은 이름을 떠올리게 하지 않는다",
+     "idea": "연예인이 유니폼을 입고 마운드에서 공을 던지는 장면"
+    },
+    "also": {
+     "items": [
+      {
+       "t": "시구식",
+       "v": "keep"
+      },
+      {
+       "t": "첫 공 던지기",
+       "v": "keep"
+      }
+     ]
+    },
+    "grade": {
+     "v": 1,
+     "why": "지금 등급과 어긋날 까닭이 없음"
+    }
+   },
+   "derived": {
+    "status": "ready",
+    "todo": [
+     "rewriteHint",
+     "rewriteExplain"
+    ],
+    "wait": [],
+    "restCandidate": false,
+    "result": "다시 씀"
+   },
+   "note": "질문만으로 충분하다. 힌트의 대통령 전통은 재미있는 사실이지만, 답을 모르는 사람을 답으로 데려가지 않는다. 연예인이 마운드에 올라 던지는 장면이 훨씬 직접적이다. 해설도 태프트의 공 이야기뿐이라 정답이 무엇인지보다 곁가지가 길다(E3)."
+  },
+  {
+   "id": 12905,
+   "open": true,
+   "edge": [
+    "낯선 이름 · 값이 큰 개념(d×high)"
+   ],
+   "card": {
+    "question": "영어 gymnasium이 주로 체육관을 뜻하지만 독일어에서는 인문계 고등학교를 가리키듯 서로 다른 언어에서 모양이나 소리가 닮아도 뜻은 다른 단어 쌍을 무엇이라고 할까요?",
+    "answer": "거짓짝",
+    "also": [
+     "가짜 친구",
+     "폴스 프렌드",
+     "거짓 친구"
+    ],
+    "hint": "서로 비슷한 언어를 배울 때 뜻을 잘못 짐작하게 만드는 경우가 많습니다.",
+    "explain": "거짓짝은 같은 뿌리를 가진 낱말이 언어마다 다른 뜻으로 갈라지면서 생기기도 합니다. 서로 관계없는 낱말의 철자나 발음이 우연히 닮을 때도 나타납니다.",
+    "path": "생활·상식 > 세계 언어·어원 > 외국어 표현",
+    "grade": 5
+   },
+   "judged": {
+    "id": 12905,
+    "rev": "r3",
+    "blind1": "-",
+    "blind2": "-",
+    "fact": {
+     "v": "ok",
+     "items": [
+      {
+       "at": "q",
+       "text": "gymnasium 예, 거짓짝",
+       "v": "ok",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B1%B0%EC%A7%93%EC%A7%9D&action=raw",
+       "gist": "'gymnasium'은 영어에서는 체육관 … 독일어에서는 인문계 고등학교"
+      },
+      {
+       "at": "rel",
+       "text": "그 사실이 이 정답을 가리킴",
+       "v": "ok",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B1%B0%EC%A7%93%EC%A7%9D&action=raw",
+       "gist": "'gymnasium'은 영어에서는 체육관 … 독일어에서는 인문계 고등학교"
+      },
+      {
+       "at": "hint",
+       "text": "비슷한 언어 사이에 혼란",
+       "v": "ok",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B1%B0%EC%A7%93%EC%A7%9D&action=raw",
+       "gist": "특히 서로 비슷한 언어 사이에는 많은 거짓짝이 있어 … 혼란"
+      },
+      {
+       "at": "exp",
+       "text": "어원 공유 분화 또는 우연",
+       "v": "ok",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B1%B0%EC%A7%93%EC%A7%9D&action=raw",
+       "gist": "같은 어원 … 의미의 분화 … 순전히 우연에 따라"
+      }
+     ]
+    },
+    "name": {
+     "v": "na"
+    },
+    "question": {
+     "v": "ok",
+     "flaws": []
+    },
+    "explain": {
+     "v": "ok",
+     "flaws": []
+    },
+    "voice": {
+     "v": "ok"
+    },
+    "spelling": {
+     "v": "ok"
+    },
+    "cat": {
+     "v": "ok"
+    },
+    "dup": {
+     "v": "ok",
+     "seen": true
+    },
+    "unique": {
+     "v": [
+      "ok"
+     ],
+     "kind": "언어학 용어",
+     "rival": "동음이의어",
+     "block": "서로 다른 언어에서"
+    },
+    "sangsik": {
+     "target": "keep",
+     "area": "⑥",
+     "reach": "d",
+     "reachWhy": "이름은 언어 공부 책에서나 보지만 겪는 일은 흔하다",
+     "payoff": "high",
+     "v": "review",
+     "payoffWhy": "이 답을 알면 외국어를 배울 때 닮은 낱말에 속는 까닭을 설명할 수 있다",
+     "reviewWhy": "새 이해를 준다 · 겪은 일을 가리킬 이름이 필요하다 · 해설을 읽고 제 말로 설명할 수 있다 · 더 익숙한 이름이 없다 → keep"
+    },
+    "hint": {
+     "v": "repeat",
+     "why": "뜻을 잘못 짐작한다는 말은 질문을 다시 말한 것이다"
+    },
+    "also": {
+     "items": [
+      {
+       "t": "가짜 친구",
+       "v": "keep"
+      },
+      {
+       "t": "폴스 프렌드",
+       "v": "keep"
+      },
+      {
+       "t": "거짓 친구",
+       "v": "keep"
+      }
+     ]
+    },
+    "grade": {
+     "v": 5,
+     "why": "지금 등급과 어긋날 까닭이 없음"
+    }
+   },
+   "derived": {
+    "status": "pending",
+    "todo": [
+     "rewriteHint"
+    ],
+    "wait": [
+     "d×high 검토"
+    ],
+    "restCandidate": false,
+    "result": "미결"
+   },
+   "note": "이름은 낯설지만(d) 개념은 외국어를 배우는 누구나 겪는 일을 설명해 준다(high). 표에서 바로 want 가 되지 않고 네 물음을 거친다. 개념에 이름이 붙어 있어야 말할 수 있으므로 keep. 어렵다는 것은 쉼의 까닭이 아니다. 질문은 보기 하나를 앞에 길게 두어 묻는 말이 늦게 나온다 — 그래도 보기가 곧 대표 단서라 흠으로 치지 않는다."
+  },
+  {
+   "id": 6939,
+   "open": true,
+   "edge": [
+    "질문 · 정답은 맞고 해설만 틀림"
+   ],
+   "card": {
+    "question": "뇌에서 발견된 아편 펩타이드로, 이름에 '몸 안에서 생긴 모르핀'이라는 뜻을 담은 것은 무엇일까요?",
+    "answer": "엔도르핀",
+    "also": [
+     "엔돌핀"
+    ],
+    "hint": "분비가 달리기 뒤의 행복감인 '러너스 하이'에 기여한다는 가설이 있습니다.",
+    "explain": "1973년 애버딘대의 휴스와 코스터리츠가 뇌 속 아편 펩타이드를 처음 찾았습니다. 에릭 사이먼이 이 펩타이드들에 지금의 이름을 붙였습니다.",
+    "path": "자연과학 > 인체·해부 > 신경·뇌",
+    "grade": 2
+   },
+   "judged": {
+    "id": 6939,
+    "rev": "r3",
+    "blind1": "-",
+    "blind2": "-",
+    "fact": {
+     "v": "wrong",
+     "items": [
+      {
+       "at": "q",
+       "text": "뇌에서 발견된 아편 펩타이드 · 이름의 뜻",
+       "v": "ok",
+       "url": "https://en.wikipedia.org/wiki/Endorphins",
+       "gist": "contracted from endogenous morphine · peptides produced in the brain"
+      },
+      {
+       "at": "rel",
+       "text": "그 사실이 이 정답을 가리킴",
+       "v": "ok",
+       "url": "https://en.wikipedia.org/wiki/Endorphins",
+       "gist": "contracted from endogenous morphine · peptides produced in the brain"
+      },
+      {
+       "at": "hint",
+       "text": "러너스 하이 가설",
+       "v": "unverified"
+      },
+      {
+       "at": "exp",
+       "text": "1973년 휴스와 코스터리츠가 처음 찾음",
+       "v": "wrong",
+       "url": "https://en.wikipedia.org/wiki/Endorphins",
+       "gist": "first discovered in 1975 by investigators at the University of Aberdeen — 1975년"
+      }
+     ]
+    },
+    "name": {
+     "v": "na"
+    },
+    "question": {
+     "v": "ok",
+     "flaws": []
+    },
+    "explain": {
+     "v": "ok",
+     "flaws": []
+    },
+    "voice": {
+     "v": "ok"
+    },
+    "spelling": {
+     "v": "ok"
+    },
+    "cat": {
+     "v": "ok"
+    },
+    "dup": {
+     "v": "related",
+     "ids": [
+      12216
+     ],
+     "seen": true
+    },
+    "unique": {
+     "v": [
+      "ok"
+     ],
+     "kind": "몸속 물질",
+     "rival": "도파민",
+     "block": "아편 펩타이드"
+    },
+    "sangsik": {
+     "target": "keep",
+     "area": "①",
+     "reach": "a",
+     "reachWhy": "운동하면 나온다는 이야기로 일상에서 쓴다",
+     "payoff": "high",
+     "v": "want",
+     "payoffWhy": "이 답을 알면 운동 뒤에 기분이 좋아질 때 왜 그런지 이야기할 수 있다"
+    },
+    "hint": {
+     "v": "narrow",
+     "link": "달리기 뒤의 행복감 → \"운동하면 나오는 그것\""
+    },
+    "also": {
+     "items": [
+      {
+       "t": "엔돌핀",
+       "v": "keep"
+      }
+     ]
+    },
+    "grade": {
+     "v": 2,
+     "why": "지금 등급과 어긋날 까닭이 없음"
+    }
+   },
+   "derived": {
+    "status": "pending",
+    "todo": [
+     "factCheck",
+     "rewriteExplain"
+    ],
+    "wait": [
+     "사실 미확인"
+    ],
+    "restCandidate": false,
+    "result": "미결"
+   },
+   "note": "질문 · 정답 · 힌트는 멀쩡하다. 그러나 해설의 연도가 틀렸다 — 1973년은 수용체가 밝혀진 해이고, 이 물질을 찾은 해는 1975년이다. 겉보기에 가장 놓치기 쉬운 꼴이다. fact 는 wrong(자리 exp), explain 의 흠 번호는 붙이지 않는다."
+  },
+  {
+   "id": 8936,
+   "open": false,
+   "edge": [
+    "단서 모자람 · 대표 단서 없음"
+   ],
+   "card": {
+    "question": "리로직이 2011년에 발매한 액션 어드벤처 게임은 무엇일까요?",
+    "answer": "테라리아",
+    "also": [
+     "Terraria"
+    ],
+    "hint": "개발자 스핑크스는 그전에 슈퍼 마리오 팬 게임을 만든 경험이 있었습니다.",
+    "explain": "스핑크스는 집 거실을 작업 공간으로 삼았고 작은 팀은 원격으로 협업했습니다. 2012년에 개발을 마칠 예정이었다가 이듬해 다시 시작했고, 2020년에 마지막 대형 업데이트를 예고한 뒤에도 개발은 계속됐습니다.",
+    "path": "스포츠·게임 > e스포츠·비디오게임 > PC·온라인 게임",
+    "grade": 4
+   },
+   "judged": {
+    "id": 8936,
+    "rev": "r3",
+    "blind1": "-",
+    "blind2": "-",
+    "fact": {
+     "v": "ok",
+     "items": [
+      {
+       "at": "q",
+       "text": "리로직 2011 액션 어드벤처",
+       "v": "ok",
+       "url": "https://en.wikipedia.org/w/index.php?title=Terraria&action=raw",
+       "gist": "2011 action-adventure video game developed and published by Re-Logic"
+      },
+      {
+       "at": "rel",
+       "text": "그 사실이 이 정답을 가리킴",
+       "v": "ok",
+       "url": "https://en.wikipedia.org/w/index.php?title=Terraria&action=raw",
+       "gist": "2011 action-adventure video game developed and published by Re-Logic"
+      },
+      {
+       "at": "hint",
+       "text": "슈퍼 마리오 팬 게임 경험",
+       "v": "ok",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%85%8C%EB%9D%BC%EB%A6%AC%EC%95%84&action=raw",
+       "gist": "스핑크스는 이전에 슈퍼 마리오 팬 게임 '슈퍼 마리오 브라더스 X'의 개발자"
+      },
+      {
+       "at": "exp",
+       "text": "거실 작업·원격 협업",
+       "v": "ok",
+       "url": "https://en.wikipedia.org/w/index.php?title=Terraria&action=raw",
+       "gist": "Spinks worked out of his living room, the small team collaborating remotely"
+      },
+      {
+       "at": "exp",
+       "text": "2012 종료 예정 → 2013 재개",
+       "v": "ok",
+       "url": "https://en.wikipedia.org/w/index.php?title=Terraria&action=raw",
+       "gist": "originally set to end development in 2012, but it resumed in 2013"
+      },
+      {
+       "at": "exp",
+       "text": "2020 마지막 대형 업데이트 예고 뒤에도 개발 지속",
+       "v": "ok",
+       "url": "https://en.wikipedia.org/w/index.php?title=Terraria&action=raw",
+       "gist": "1.4 (Journey's End) was released … May 16, 2020 / As of 2025 developed by eleven members"
+      }
+     ]
+    },
+    "name": {
+     "v": "ok"
+    },
+    "question": {
+     "v": "fix",
+     "flaws": [
+      "Q1",
+      "Q2"
+     ],
+     "lacking": "옆에서 본 2차원 세계를 파고 짓고 괴물과 싸운다는 특징",
+     "why": "회사 · 연도 · 갈래만 말한다"
+    },
+    "explain": {
+     "v": "fix",
+     "flaws": [
+      "E3"
+     ],
+     "why": "제작 과정만 길고 어떤 게임인지 말하지 않는다"
+    },
+    "voice": {
+     "v": "ok"
+    },
+    "spelling": {
+     "v": "ok"
+    },
+    "cat": {
+     "v": "ok"
+    },
+    "dup": {
+     "v": "ok",
+     "seen": true
+    },
+    "unique": {
+     "v": [
+      "ok"
+     ],
+     "kind": "게임",
+     "rival": "마인크래프트",
+     "block": "리로직이 2011년에 발매한"
+    },
+    "sangsik": {
+     "target": "keep",
+     "area": "⑬",
+     "reach": "c",
+     "reachWhy": "컴퓨터 게임을 즐기는 사람이면 이름을 안다",
+     "payoff": "mid",
+     "v": "fine"
+    },
+    "hint": {
+     "v": "story",
+     "why": "개발자의 이력은 이름으로 이어지지 않는다"
+    },
+    "also": {
+     "items": [
+      {
+       "t": "Terraria",
+       "v": "keep"
+      }
+     ]
+    },
+    "grade": {
+     "v": 4,
+     "why": "지금 등급과 어긋날 까닭이 없음"
+    }
+   },
+   "derived": {
+    "status": "ready",
+    "todo": [
+     "rewriteQuestion",
+     "rewriteHint",
+     "rewriteExplain"
+    ],
+    "wait": [],
+    "restCandidate": false,
+    "result": "다시 씀"
+   },
+   "note": "회사와 연도와 갈래만으로는 이 게임을 아는 사람도 떠올리기 어렵다. 2차원 세계를 파고 짓는다는 특징이 없다(Q1 · Q2). 조건 자체는 하나로 정해지므로 insufficient 가 아니라 question 의 흠이다. 힌트는 개발자 이력이라 story."
+  },
+  {
+   "id": 8711,
+   "open": false,
+   "edge": [
+    "이름만 묻는 질문(표기 자유)",
+    "곁다리 힌트"
+   ],
+   "card": {
+    "question": "호멜에서 만든 돼지고기 통조림의 상표는 무엇일까요?",
+    "answer": "스팸",
+    "also": [
+     "Spam",
+     "스팸 햄"
+    ],
+    "hint": "제품 이름 공모에서 뽑힌 사람은 100달러를 받았습니다.",
+    "explain": "몬티 파이선의 코미디에서 이 통조림 이름이 쉴 새 없이 나옵니다. 그렇게 되풀이되던 이름이 원치 않는데도 날아드는 전자 메시지, 특히 이메일을 가리키는 말로 쓰이게 됐습니다.",
+    "path": "생활·상식 > 브랜드·기업 > 상표가 된 상품명",
+    "grade": 2
+   },
+   "judged": {
+    "id": 8711,
+    "rev": "r3",
+    "blind1": "-",
+    "blind2": "-",
+    "fact": {
+     "v": "ok",
+     "items": [
+      {
+       "at": "q",
+       "text": "호멜 돼지고기 통조림",
+       "v": "ok",
+       "url": "https://en.wikipedia.org/w/index.php?title=Spam_(food)&action=raw",
+       "gist": "processed canned pork and ham made by Hormel Foods"
+      },
+      {
+       "at": "rel",
+       "text": "그 사실이 이 정답을 가리킴",
+       "v": "ok",
+       "url": "https://en.wikipedia.org/w/index.php?title=Spam_(food)&action=raw",
+       "gist": "processed canned pork and ham made by Hormel Foods"
+      },
+      {
+       "at": "hint",
+       "text": "이름 공모 100달러",
+       "v": "ok",
+       "url": "https://en.wikipedia.org/w/index.php?title=Spam_(food)&action=raw",
+       "gist": "won a competition to name the new item and received $100"
+      },
+      {
+       "at": "exp",
+       "text": "몬티 파이선 → 원치 않는 전자 메시지",
+       "v": "ok",
+       "url": "https://en.wikipedia.org/w/index.php?title=Spam_(food)&action=raw",
+       "gist": "repeated the name many times, leading to its name being used to describe unsolicited electronic messages, especially ema"
+      }
+     ]
+    },
+    "name": {
+     "v": "ok"
+    },
+    "question": {
+     "v": "ok",
+     "flaws": []
+    },
+    "explain": {
+     "v": "ok",
+     "flaws": []
+    },
+    "voice": {
+     "v": "ok"
+    },
+    "spelling": {
+     "v": "ok"
+    },
+    "cat": {
+     "v": "ok"
+    },
+    "dup": {
+     "v": "related",
+     "ids": [
+      3516
+     ],
+     "seen": true
+    },
+    "unique": {
+     "v": [
+      "ok"
+     ],
+     "kind": "상표",
+     "rival": "런천미트",
+     "block": "호멜에서 만든"
+    },
+    "sangsik": {
+     "target": "keep",
+     "area": "②",
+     "reach": "a",
+     "reachWhy": "마트와 명절 선물 세트에서 늘 본다",
+     "payoff": "high",
+     "v": "want",
+     "payoffWhy": "이 답을 알면 원치 않는 메일을 부를 때 왜 통조림 이름을 쓰는지 설명할 수 있다"
+    },
+    "hint": {
+     "v": "story",
+     "why": "공모전 상금은 이름을 떠올리게 하지 않는다"
+    },
+    "also": {
+     "items": [
+      {
+       "t": "Spam",
+       "v": "keep"
+      },
+      {
+       "t": "스팸 햄",
+       "v": "keep"
+      }
+     ]
+    },
+    "grade": {
+     "v": 2,
+     "why": "지금 등급과 어긋날 까닭이 없음"
+    }
+   },
+   "derived": {
+    "status": "ready",
+    "todo": [
+     "rewriteHint"
+    ],
+    "wait": [],
+    "restCandidate": false,
+    "result": "다시 씀"
+   },
+   "note": "상표를 물었을 뿐 글자를 정하지 않았으므로 영문과 한글을 둘 다 받는다. 힌트의 상금은 답으로 이어지지 않는다. 질문은 짧지만 회사와 물건이 분명하다."
+  },
+  {
+   "id": 35,
+   "open": false,
+   "edge": [
+    "떼면 넓어지는 답",
+    "섞은 꼴"
+   ],
+   "card": {
+    "question": "1939년부터 1945년까지 세계 대부분의 나라가 참여했고, 인류 역사상 가장 많은 사망자를 낸 전쟁은 무엇일까요?",
+    "answer": "제2차 세계대전",
+    "also": [
+     "2차세계대전",
+     "제이차세계대전",
+     "ww2",
+     "2차 대전",
+     "제2차 대전",
+     "WWII",
+     "세계 2차 대전",
+     "세계 제2차 대전"
+    ],
+    "hint": "나치 독일의 폴란드 침공으로 시작한 것으로 보며, 일본의 항복 문서 서명으로 끝났습니다.",
+    "explain": "국제 협력을 돕고 앞으로의 분쟁을 막으려는 뜻에서 전쟁 뒤 국제연합이 만들어졌습니다.",
+    "path": "인문·사회 > 서양사 > 20세기 서양",
+    "grade": 1
+   },
+   "judged": {
+    "id": 35,
+    "rev": "r3",
+    "blind1": "-",
+    "blind2": "-",
+    "fact": {
+     "v": "ok",
+     "items": [
+      {
+       "at": "q",
+       "text": "1939~45, 최다 사망",
+       "v": "ok",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%9C2%EC%B0%A8_%EC%84%B8%EA%B3%84_%EB%8C%80%EC%A0%84&action=raw",
+       "gist": "1939년 9월 1일부터 1945년 9월 2일 … 사망자가 가장 많은 전쟁"
+      },
+      {
+       "at": "rel",
+       "text": "그 사실이 이 정답을 가리킴",
+       "v": "ok",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%9C2%EC%B0%A8_%EC%84%B8%EA%B3%84_%EB%8C%80%EC%A0%84&action=raw",
+       "gist": "1939년 9월 1일부터 1945년 9월 2일 … 사망자가 가장 많은 전쟁"
+      },
+      {
+       "at": "hint",
+       "text": "폴란드 침공~일본 항복 문서",
+       "v": "ok",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%9C2%EC%B0%A8_%EC%84%B8%EA%B3%84_%EB%8C%80%EC%A0%84&action=raw",
+       "gist": "폴란드 침공을 개시한 1939년 9월 1일 … 1945년 9월 2일 항복문서에 정식으로 서명"
+      },
+      {
+       "at": "exp",
+       "text": "협력·분쟁 방지 위해 UN",
+       "v": "ok",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%9C2%EC%B0%A8_%EC%84%B8%EA%B3%84_%EB%8C%80%EC%A0%84&action=raw",
+       "gist": "국제 협력을 촉진하고 미래에 일어날 분쟁을 막기 위해 유엔이 설립"
+      }
+     ]
+    },
+    "name": {
+     "v": "ok"
+    },
+    "question": {
+     "v": "ok",
+     "flaws": []
+    },
+    "explain": {
+     "v": "ok",
+     "flaws": []
+    },
+    "voice": {
+     "v": "ok"
+    },
+    "spelling": {
+     "v": "ok"
+    },
+    "cat": {
+     "v": "ok"
+    },
+    "dup": {
+     "v": "related",
+     "ids": [
+      259
+     ],
+     "seen": true
+    },
+    "unique": {
+     "v": [
+      "ok"
+     ],
+     "kind": "전쟁",
+     "rival": "제1차 세계대전",
+     "block": "1939년부터 1945년까지"
+    },
+    "sangsik": {
+     "target": "keep",
+     "area": "⑨",
+     "reach": "a",
+     "reachWhy": "영화 · 뉴스 · 역사 시간에 되풀이해 만난다",
+     "payoff": "high",
+     "v": "want",
+     "payoffWhy": "이 답을 알면 국제 뉴스를 볼 때 지금의 나라 사이 질서가 어디서 왔는지 이해할 수 있다"
+    },
+    "hint": {
+     "v": "narrow",
+     "link": "나치 독일과 일본의 항복 → 영화에서 본 그 전쟁"
+    },
+    "also": {
+     "items": [
+      {
+       "t": "2차세계대전",
+       "v": "keep"
+      },
+      {
+       "t": "제이차세계대전",
+       "v": "keep"
+      },
+      {
+       "t": "ww2",
+       "v": "keep"
+      },
+      {
+       "t": "2차 대전",
+       "v": "keep"
+      },
+      {
+       "t": "제2차 대전",
+       "v": "keep"
+      },
+      {
+       "t": "WWII",
+       "v": "keep"
+      },
+      {
+       "t": "세계 2차 대전",
+       "v": "keep"
+      },
+      {
+       "t": "세계 제2차 대전",
+       "v": "keep"
+      },
+      {
+       "t": "세계대전",
+       "v": "reject",
+       "rule": "A1",
+       "why": "제1차까지 가리킨다"
+      },
+      {
+       "t": "세계 2차 세계대전",
+       "v": "reject",
+       "rule": "A2",
+       "why": "기계가 섞은 꼴 — 이렇게 부르는 곳이 없음"
+      },
+      {
+       "t": "세계 제2차 세계대전",
+       "v": "reject",
+       "rule": "A2",
+       "why": "기계가 섞은 꼴 — 이렇게 부르는 곳이 없음"
+      }
+     ]
+    },
+    "grade": {
+     "v": 1,
+     "why": "지금 등급과 어긋날 까닭이 없음"
+    }
+   },
+   "derived": {
+    "status": "complete",
+    "todo": [],
+    "wait": [],
+    "restCandidate": false,
+    "result": "그대로"
+   },
+   "note": "\"제2차\"를 뗀 \"세계대전\"은 제1차까지 가리켜 받지 않는다. 기계가 섞은 \"세계 2차 세계대전\"은 아무도 쓰지 않는 말이다. 나머지 줄임은 다 같은 전쟁의 이름이라 keep."
+  },
+  {
+   "id": 12446,
+   "open": false,
+   "edge": [
+    "더 좁은 답 · 기계 후보 거절"
+   ],
+   "card": {
+    "question": "1957년 코넬 항공 연구소의 미국 심리학자 프랑크 로젠블라트가 고안한 인공신경망 모형은 무엇일까요?",
+    "answer": "퍼셉트론",
+    "also": [
+     "단층 퍼셉트론"
+    ],
+    "hint": "가장 단순한 형태에서는 직선으로 나눌 수 있는 대상을 분류합니다.",
+    "explain": "퍼셉트론은 층을 여러 겹 두면 한 층에서 풀지 못하는 문제도 풀 수 있습니다. 두 입력 가운데 정확히 하나만 참일 때를 가려내는 연산이 그 예입니다.",
+    "path": "기술·의학 > 컴퓨터·인터넷 > 인공지능",
+    "grade": 4
+   },
+   "judged": {
+    "id": 12446,
+    "rev": "r3",
+    "blind1": "-",
+    "blind2": "-",
+    "fact": {
+     "v": "ok",
+     "items": [
+      {
+       "at": "q",
+       "text": "1957 코넬 로젠블랫",
+       "v": "ok",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8D%BC%EC%85%89%ED%8A%B8%EB%A1%A0&action=raw",
+       "gist": "1957년에 코넬 항공 연구소의 프랑크 로젠블라트에 의해 고안"
+      },
+      {
+       "at": "rel",
+       "text": "그 사실이 이 정답을 가리킴",
+       "v": "ok",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8D%BC%EC%85%89%ED%8A%B8%EB%A1%A0&action=raw",
+       "gist": "1957년에 코넬 항공 연구소의 프랑크 로젠블라트에 의해 고안"
+      },
+      {
+       "at": "q",
+       "text": "미국 심리학자",
+       "v": "ok",
+       "url": "https://en.wikipedia.org/w/index.php?title=Frank_Rosenblatt&action=raw",
+       "gist": "was an American psychologist notable in the field of artificial intelligence"
+      },
+      {
+       "at": "hint",
+       "text": "단순형은 선형 분리 대상",
+       "v": "ok",
+       "url": "https://en.wikipedia.org/w/index.php?title=Perceptron&action=raw",
+       "gist": "Single-layer perceptrons are only capable of learning linearly separable patterns"
+      },
+      {
+       "at": "exp",
+       "text": "다층이면 XOR 가능",
+       "v": "ok",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8D%BC%EC%85%89%ED%8A%B8%EB%A1%A0&action=raw",
+       "gist": "단층 퍼셉트론은 XOR 연산이 불가능하지만, 다층 퍼셉트론으로는 XOR 연산이 가능"
+      }
+     ]
+    },
+    "name": {
+     "v": "na"
+    },
+    "question": {
+     "v": "fix",
+     "flaws": [
+      "Q1"
+     ],
+     "lacking": "여러 입력을 받아 신호를 낼지 말지 정하는, 신경세포를 흉내 낸 가장 단순한 모형이라는 뜻",
+     "why": "사람과 연도만 있고 무엇인지 없다"
+    },
+    "explain": {
+     "v": "ok",
+     "flaws": []
+    },
+    "voice": {
+     "v": "ok"
+    },
+    "spelling": {
+     "v": "ok"
+    },
+    "cat": {
+     "v": "ok"
+    },
+    "dup": {
+     "v": "ok",
+     "seen": true
+    },
+    "unique": {
+     "v": [
+      "ok"
+     ],
+     "kind": "인공신경망 모형",
+     "rival": "홉필드 네트워크",
+     "block": "로젠블라트가 고안한"
+    },
+    "sangsik": {
+     "target": "keep",
+     "area": "⑤",
+     "reach": "d",
+     "reachWhy": "인공지능을 따로 공부해야 만나는 이름",
+     "payoff": "high",
+     "v": "review",
+     "payoffWhy": "이 답을 알면 인공지능 뉴스를 볼 때 신경망의 가장 작은 단위가 무엇인지 설명할 수 있다",
+     "reviewWhy": "신경망의 출발점이라는 이해를 준다 · 이름이 그 단위를 가리킨다 · 해설을 읽으면 설명할 수 있다 · 더 익숙한 이름이 없다 → keep"
+    },
+    "hint": {
+     "v": "story",
+     "why": "직선으로 나눈다는 성질은 이 이름을 아는 사람에게만 통한다"
+    },
+    "also": {
+     "items": [
+      {
+       "t": "단층 퍼셉트론",
+       "v": "keep"
+      },
+      {
+       "t": "다층 퍼셉트론",
+       "v": "reject",
+       "rule": "A8",
+       "why": "층을 여럿 둔 뒤의 다른 모형"
+      }
+     ]
+    },
+    "grade": {
+     "v": 4,
+     "why": "지금 등급과 어긋날 까닭이 없음"
+    }
+   },
+   "derived": {
+    "status": "pending",
+    "todo": [
+     "rewriteQuestion",
+     "rewriteHint"
+    ],
+    "wait": [
+     "d×high 검토"
+    ],
+    "restCandidate": false,
+    "result": "미결"
+   },
+   "note": "\"단층 퍼셉트론\"은 로젠블랫의 원형을 가리킬 때 쓰는 이름이라 keep. \"다층 퍼셉트론\"은 뒤에 나온 다른 모형이라 받지 않는다. 질문은 만든 때와 사람만 말하고 무엇을 하는지 말하지 않는다(Q1)."
+  },
+  {
+   "id": 3125,
+   "open": false,
+   "edge": [
+    "장면 단서(narrow)"
+   ],
+   "card": {
+    "question": "외부에서 에너지를 받지 않고도 끝없이 일을 한다고 가정하지만, 열역학 법칙 때문에 불가능한 기계는 무엇일까요?",
+    "answer": "영구기관",
+    "also": [
+     "제1종 영구기관",
+     "영구운동기관"
+    ],
+    "hint": "바퀴를 딱 한 번 밀어 놓으면 다시 밀어 줄 사람도 연료도 없이 영원히 돌아가 일을 해 준다는 상상입니다.",
+    "explain": "영구기관 구상은 오래됐습니다. 12세기 바스카라의 바퀴 이후 비슷한 발상이 되풀이됐고, 레오나르도 다빈치도 이런 바퀴를 그렸습니다.",
+    "path": "자연과학 > 물리 > 열·에너지",
+    "grade": 2
+   },
+   "judged": {
+    "id": 3125,
+    "rev": "r3",
+    "blind1": "-",
+    "blind2": "-",
+    "fact": {
+     "v": "ok",
+     "items": [
+      {
+       "at": "q",
+       "text": "에너지 없이 영원히 일, 열역학상 불가",
+       "v": "ok",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%98%81%EA%B5%AC_%EA%B8%B0%EA%B4%80&action=raw",
+       "gist": "더 이상의 에너지 공급 없이 … 일을 한다는 가상의 기관 … 이론적으로 구현이 불가능"
+      },
+      {
+       "at": "rel",
+       "text": "그 사실이 이 정답을 가리킴",
+       "v": "ok",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%98%81%EA%B5%AC_%EA%B8%B0%EA%B4%80&action=raw",
+       "gist": "더 이상의 에너지 공급 없이 … 일을 한다는 가상의 기관 … 이론적으로 구현이 불가능"
+      },
+      {
+       "at": "hint",
+       "text": "한 번 밀면 영원히",
+       "v": "ok",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%98%81%EA%B5%AC_%EA%B8%B0%EA%B4%80&action=raw",
+       "gist": "한 번 외부에서 동력을 전달 받으면 더 이상의 에너지 공급 없이 스스로 영원히"
+      },
+      {
+       "at": "exp",
+       "text": "12세기 바스카라 바퀴",
+       "v": "ok",
+       "url": "https://en.wikipedia.org/w/index.php?title=Perpetual_motion&action=raw",
+       "gist": "Bhaskara's wheel in the 12th century"
+      },
+      {
+       "at": "exp",
+       "text": "다빈치의 바퀴 그림",
+       "v": "ok",
+       "url": "https://en.wikipedia.org/w/index.php?title=Perpetual_motion&action=raw",
+       "gist": "Perpetual motion wheels from a drawing by Leonardo da Vinci"
+      }
+     ]
+    },
+    "name": {
+     "v": "na"
+    },
+    "question": {
+     "v": "ok",
+     "flaws": []
+    },
+    "explain": {
+     "v": "ok",
+     "flaws": []
+    },
+    "voice": {
+     "v": "ok"
+    },
+    "spelling": {
+     "v": "ok"
+    },
+    "cat": {
+     "v": "ok"
+    },
+    "dup": {
+     "v": "ok",
+     "seen": true
+    },
+    "unique": {
+     "v": [
+      "ok"
+     ],
+     "kind": "가상의 기계",
+     "rival": "맥스웰의 악마",
+     "block": "기계"
+    },
+    "sangsik": {
+     "target": "keep",
+     "area": "⑩",
+     "reach": "b",
+     "reachWhy": "과학 시간과 발명 사기 뉴스에서 듣는다",
+     "payoff": "high",
+     "v": "want",
+     "payoffWhy": "이 답을 알면 공짜 에너지 발명 뉴스를 볼 때 왜 불가능한지 설명할 수 있다"
+    },
+    "hint": {
+     "v": "narrow",
+     "link": "한 번 밀면 영원히 도는 바퀴 → 멈추지 않는 기계"
+    },
+    "also": {
+     "items": [
+      {
+       "t": "제1종 영구기관",
+       "v": "keep"
+      },
+      {
+       "t": "영구운동기관",
+       "v": "keep"
+      }
+     ]
+    },
+    "grade": {
+     "v": 2,
+     "why": "지금 등급과 어긋날 까닭이 없음"
+    }
+   },
+   "derived": {
+    "status": "complete",
+    "todo": [],
+    "wait": [],
+    "restCandidate": false,
+    "result": "그대로"
+   },
+   "note": "한 번 민 바퀴가 영원히 돈다는 장면이 질문의 정의와 다른 길로 답을 데려온다. 글자를 풀지 않고 눈에 보이는 모습만 준다."
+  },
+  {
+   "id": 13179,
+   "open": false,
+   "edge": [
+    "낯선 이름 · 값이 낮음(odd)",
+    "다른 대상이 인정 답에 있음"
+   ],
+   "card": {
+    "question": "찬물에 자주 들어가는 사람에게서 귓구멍 안쪽에 뼈가 비정상적으로 자라는 현상을 부르는 별칭은 무엇일까요?",
+    "answer": "서퍼스 이어",
+    "also": [
+     "서퍼 귀",
+     "외이도 골종",
+     "서퍼즈 이어",
+     "서퍼 이어"
+    ],
+    "hint": "시간이 지나면서 서서히 심해집니다.",
+    "explain": "서퍼스 이어는 2023년 한 연구에서 조사 지역의 바닷물 온도에 따라 유병률에 큰 차이를 보였습니다. 추운 지역일수록 흔했고 파도타기를 하는 사람 중 많게는 73%에게서 나타났습니다.",
+    "path": "스포츠·게임 > 격투기·육상·수영 > 수영·수상 종목",
+    "grade": 4
+   },
+   "judged": {
+    "id": 13179,
+    "rev": "r3",
+    "blind1": "-",
+    "blind2": "-",
+    "fact": {
+     "v": "ok",
+     "items": [
+      {
+       "at": "q",
+       "text": "찬물 노출로 귓구멍 뼈 증식",
+       "v": "ok",
+       "url": "https://en.wikipedia.org/w/index.php?title=Surfer's_ear&action=raw",
+       "gist": "abnormal bone growth within the ear canal … strongly associated with frequent cold-water and wind exposure"
+      },
+      {
+       "at": "rel",
+       "text": "그 사실이 이 정답을 가리킴",
+       "v": "ok",
+       "url": "https://en.wikipedia.org/w/index.php?title=Surfer's_ear&action=raw",
+       "gist": "abnormal bone growth within the ear canal … strongly associated with frequent cold-water and wind exposure"
+      },
+      {
+       "at": "hint",
+       "text": "서서히 심해짐",
+       "v": "ok",
+       "url": "https://en.wikipedia.org/w/index.php?title=Surfer's_ear&action=raw",
+       "gist": "The condition is gradually progressive and gets worse over time"
+      },
+      {
+       "at": "exp",
+       "text": "2023 연구, 수온 따라 최대 73%",
+       "v": "ok",
+       "url": "https://en.wikipedia.org/w/index.php?title=Surfer's_ear&action=raw",
+       "gist": "A 2023 study found … as high as 73%, largely depending on sea temperature … higher prevalence in colder climates"
+      }
+     ]
+    },
+    "name": {
+     "v": "na"
+    },
+    "question": {
+     "v": "ok",
+     "flaws": []
+    },
+    "explain": {
+     "v": "ok",
+     "flaws": []
+    },
+    "voice": {
+     "v": "fix",
+     "spots": [
+      {
+       "at": "explain",
+       "text": "서퍼스 이어는 2023년 한 연구에서 … 유병률에 큰 차이를 보였습니다",
+       "why": "주어와 서술어가 어긋난 번역 투"
+      }
+     ]
+    },
+    "spelling": {
+     "v": "ok"
+    },
+    "cat": {
+     "v": "ok"
+    },
+    "dup": {
+     "v": "ok",
+     "seen": true
+    },
+    "unique": {
+     "v": [
+      "ok"
+     ],
+     "kind": "질환의 별칭",
+     "rival": "외이도염",
+     "block": "뼈가 비정상적으로 자라는"
+    },
+    "sangsik": {
+     "target": "drop",
+     "area": "①",
+     "reach": "d",
+     "reachWhy": "파도타기를 오래 한 사람이나 이비인후과에서 듣는 별칭",
+     "payoff": "low",
+     "v": "odd",
+     "why": "이름 하나를 더 외우는 데서 끝난다"
+    },
+    "hint": {
+     "v": "broad",
+     "why": "서서히 심해지는 병은 아주 많다"
+    },
+    "also": {
+     "items": [
+      {
+       "t": "서퍼 귀",
+       "v": "keep"
+      },
+      {
+       "t": "외이도 골종",
+       "v": "remove",
+       "rule": "A8",
+       "why": "골종은 외골종과 다른 종양",
+       "url": "https://koreascience.kr/article/CFKO198311921997727.page?lang=ko"
+      },
+      {
+       "t": "서퍼즈 이어",
+       "v": "keep"
+      },
+      {
+       "t": "서퍼 이어",
+       "v": "keep"
+      },
+      {
+       "t": "외이도 외골종",
+       "v": "add",
+       "rule": "A4",
+       "why": "이 질환의 의학 이름",
+       "url": "https://synapse.koreamed.org/articles/1516082078"
+      },
+      {
+       "t": "서퍼스 귀",
+       "v": "reject",
+       "rule": "A2",
+       "why": "기계가 섞은 꼴 — 이렇게 부르는 곳이 없음"
+      },
+      {
+       "t": "서퍼즈 귀",
+       "v": "reject",
+       "rule": "A2",
+       "why": "기계가 섞은 꼴 — 이렇게 부르는 곳이 없음"
+      }
+     ]
+    },
+    "grade": {
+     "v": 4,
+     "why": "지금 등급과 어긋날 까닭이 없음"
+    }
+   },
+   "derived": {
+    "status": "pending",
+    "todo": [
+     "rewriteHint",
+     "fixVoice",
+     "changeAlso"
+    ],
+    "wait": [
+     "쉼 다시 읽기"
+    ],
+    "restCandidate": true,
+    "result": "미결"
+   },
+   "note": "파도타기나 귀 질환에 깊은 관심이 있어야 만나는 별칭이고, 알아도 이름 하나를 더 외우는 데 그친다 → d×low = odd. \"외이도 골종\"은 비슷해 보여도 다른 종양이라 remove, 의학 이름은 \"외이도 외골종\"이다."
+  },
+  {
+   "id": 8661,
+   "open": false,
+   "edge": [
+    "설을 사실처럼"
+   ],
+   "card": {
+    "question": "🍒🪓🌳🏛️ — 이모지가 나타내는 세계 인물은?",
+    "answer": "조지 워싱턴",
+    "also": [
+     "워싱턴"
+    ],
+    "hint": "18세기 · 미국 · 초대 대통령",
+    "explain": "이모지: 벚나무 · 도끼 · 나무 · 나라를 세움",
+    "path": "인문·사회 > 서양사 > 미국사",
+    "grade": 3
+   },
+   "judged": {
+    "id": 8661,
+    "rev": "r3",
+    "blind1": "-",
+    "blind2": "-",
+    "fact": {
+     "v": "wrong",
+     "items": [
+      {
+       "at": "q",
+       "text": "이모지가 초대 대통령을 가리킨다",
+       "v": "ok",
+       "url": "https://en.wikipedia.org/wiki/Mason_Locke_Weems",
+       "gist": "the cherry tree 일화의 주인공이 워싱턴"
+      },
+      {
+       "at": "rel",
+       "text": "그 사실이 이 정답을 가리킴",
+       "v": "ok",
+       "url": "https://en.wikipedia.org/wiki/Mason_Locke_Weems",
+       "gist": "the cherry tree 일화의 주인공이 워싱턴"
+      },
+      {
+       "at": "hint",
+       "text": "18세기 미국 초대 대통령",
+       "v": "unverified"
+      },
+      {
+       "at": "exp",
+       "text": "벚나무 · 도끼 일화를 그의 일처럼 적음",
+       "v": "wrong",
+       "url": "https://en.wikipedia.org/wiki/Mason_Locke_Weems",
+       "gist": "exaggerated or invented anecdotes — 지어냈거나 부풀린 일화"
+      }
+     ]
+    },
+    "name": {
+     "v": "ok"
+    },
+    "question": {
+     "v": "ok",
+     "flaws": []
+    },
+    "explain": {
+     "v": "fix",
+     "flaws": [
+      "E5"
+     ],
+     "why": "지어낸 일화를 사실처럼 풀었다"
+    },
+    "voice": {
+     "v": "ok"
+    },
+    "spelling": {
+     "v": "ok"
+    },
+    "cat": {
+     "v": "ok"
+    },
+    "dup": {
+     "v": "ok",
+     "seen": true
+    },
+    "unique": {
+     "v": [
+      "ok"
+     ],
+     "kind": "인물",
+     "rival": "에이브러햄 링컨",
+     "block": "🍒🪓🌳"
+    },
+    "sangsik": {
+     "target": "keep",
+     "area": "⑨",
+     "reach": "a",
+     "reachWhy": "1달러 지폐와 위인전에서 만난다",
+     "payoff": "mid",
+     "v": "fine"
+    },
+    "hint": {
+     "v": "narrow",
+     "link": "미국 초대 대통령 → 이름이 바로 나옴"
+    },
+    "also": {
+     "items": [
+      {
+       "t": "워싱턴",
+       "v": "keep"
+      }
+     ]
+    },
+    "grade": {
+     "v": 3,
+     "why": "지금 등급과 어긋날 까닭이 없음"
+    }
+   },
+   "derived": {
+    "status": "pending",
+    "todo": [
+     "factCheck",
+     "rewriteExplain"
+    ],
+    "wait": [
+     "사실 미확인"
+    ],
+    "restCandidate": false,
+    "result": "미결"
+   },
+   "note": "벚나무와 도끼 이야기는 전기 작가가 지어냈거나 부풀린 일화로 알려졌다. 풀이가 그의 일처럼 적었다 → fact 는 해설 자리에서 wrong, explain 은 E5. 고칠 때는 \"벚나무 일화\"라는 것이 드러나게 한다."
+  },
+  {
+   "id": 8243,
+   "open": false,
+   "edge": [
+    "종류 어긋남(kind)",
+    "다른 대상이 인정 답에 있음"
+   ],
+   "card": {
+    "question": "🐰🥕🕳️🦆 — 이모지가 나타내는 서양 애니메이션은?",
+    "answer": "벅스 바니",
+    "also": [
+     "Bugs Bunny",
+     "루니 툰",
+     "루니 툰즈"
+    ],
+    "hint": "1940년 워너 브라더스 만화, 'What's up, Doc' 토끼",
+    "explain": "이모지: 토끼 · 당근 · 굴 · 앙숙 오리 대피",
+    "path": "문화·예술 > 애니메이션 > 서양 TV 애니메이션",
+    "grade": 2
+   },
+   "judged": {
+    "id": 8243,
+    "rev": "r3",
+    "blind1": "-",
+    "blind2": "-",
+    "fact": {
+     "v": "ok",
+     "items": [
+      {
+       "at": "q",
+       "text": "토끼 · 당근 · 오리가 이 인물을 가리킨다",
+       "v": "ok",
+       "url": "https://en.wikipedia.org/wiki/Bugs_Bunny",
+       "gist": "Bugs Bunny is a cartoon character"
+      },
+      {
+       "at": "rel",
+       "text": "그 사실이 이 정답을 가리킴",
+       "v": "ok",
+       "url": "https://en.wikipedia.org/wiki/Bugs_Bunny",
+       "gist": "Bugs Bunny is a cartoon character"
+      },
+      {
+       "at": "hint",
+       "text": "1940년 워너 브라더스",
+       "v": "ok",
+       "url": "https://en.wikipedia.org/wiki/Bugs_Bunny",
+       "gist": "A Wild Hare(1940)에 처음 정식으로 나옴"
+      },
+      {
+       "at": "exp",
+       "text": "이모지 풀이(주장 없음)",
+       "v": "ok",
+       "url": "https://en.wikipedia.org/wiki/Bugs_Bunny",
+       "gist": "풀이일 뿐 따로 확인할 사실이 없음"
+      }
+     ]
+    },
+    "name": {
+     "v": "ok"
+    },
+    "question": {
+     "v": "fix",
+     "flaws": [
+      "Q5"
+     ],
+     "lacking": "인물을 묻는다는 말",
+     "why": "묻는 종류가 정답과 다르다"
+    },
+    "explain": {
+     "v": "ok",
+     "flaws": []
+    },
+    "voice": {
+     "v": "ok"
+    },
+    "spelling": {
+     "v": "ok"
+    },
+    "cat": {
+     "v": "ok"
+    },
+    "dup": {
+     "v": "related",
+     "ids": [
+      2699
+     ],
+     "seen": true
+    },
+    "unique": {
+     "v": [
+      "kind"
+     ],
+     "kind": "만화 속 인물",
+     "rival": "피터 래빗",
+     "why": "애니메이션(작품)을 물었는데 정답은 인물"
+    },
+    "sangsik": {
+     "target": "keep",
+     "area": "⑬",
+     "reach": "b",
+     "reachWhy": "텔레비전 만화와 상품에서 본 토끼로 안다",
+     "payoff": "mid",
+     "v": "fine"
+    },
+    "hint": {
+     "v": "narrow",
+     "link": "\"What's up, Doc\" → 당근을 씹으며 말하는 토끼"
+    },
+    "also": {
+     "items": [
+      {
+       "t": "Bugs Bunny",
+       "v": "keep"
+      },
+      {
+       "t": "루니 툰",
+       "v": "remove",
+       "rule": "A8",
+       "why": "인물이 아니라 작품 이름"
+      },
+      {
+       "t": "루니 툰즈",
+       "v": "remove",
+       "rule": "A8",
+       "why": "인물이 아니라 작품 이름"
+      }
+     ]
+    },
+    "grade": {
+     "v": 2,
+     "why": "지금 등급과 어긋날 까닭이 없음"
+    }
+   },
+   "derived": {
+    "status": "pending",
+    "todo": [
+     "resolveAnswer",
+     "rewriteQuestion",
+     "changeAlso"
+    ],
+    "wait": [
+     "답의 범위"
+    ],
+    "restCandidate": false,
+    "result": "미결"
+   },
+   "note": "\"애니메이션은?\"이라고 물었는데 정답은 작품이 아니라 인물이다(kind). 인정 답의 \"루니 툰\"은 이 인물이 나오는 작품 이름이라 다른 대상이다 — remove. 묻는 말을 \"애니메이션 속 인물은?\"으로 바꾸면 둘 다 풀린다."
+  }
+ ]
+}

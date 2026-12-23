@@ -19,7 +19,7 @@ import { retrySteps } from './retry.mjs';
 const PARTS = ['question', 'hint', 'explain'], AT = { question: 'q', hint: 'hint', explain: 'exp' }, PART_OF = { q: 'question', rel: 'question', hint: 'hint', exp: 'explain' };
 export const RISK = /\d|최초|처음|가장|유일|첫|제일|최고|최대|최다/;
 const nn = (n) => String(n).padStart(2, '0'), chunk = (l, n) => { const o = []; for (let i = 0; i < l.length; i += n) o.push(l.slice(i, i + n)); return o; };
-const restOf1 = (r, c) => r.sangsik.v === 'odd' || ['shift', 'drop'].includes(r.sangsik.target) || r.name.v === 'minor' || (EMOJI.test(c.q) && ['c', 'd'].includes(r.sangsik.reach));
+const restOf1 = (r, c) => r.sangsik.v === 'odd' || ['shift', 'drop'].includes(r.sangsik.target) || ['minor', 'phrase', 'coined'].includes(r.name.v) || (EMOJI.test(c.q) && ['c', 'd'].includes(r.sangsik.reach));
 
 /** 한 칸(질문 · 힌트 · 해설)에 걸린 흠을 [열쇠, 구절, 까닭] 으로 */
 export function partFlaws(r, part) {

@@ -10,7 +10,7 @@ import path from 'node:path';
 import { REV4 as REV, DIR, J, W, canon, judge } from './lib.mjs';
 import { loadPages, SEARCH } from './pages.mjs';
 export const VALS = {
-  fact: ['ok', 'wrong', 'unverified'], unique: ['ok', 'multi', 'kind', 'descriptive', 'insufficient'], sangsik: ['want', 'fine', 'raise', 'review', 'odd'], name: ['na', 'ok', 'explain', 'minor', 'unsure'],
+  fact: ['ok', 'wrong', 'unverified'], unique: ['ok', 'multi', 'kind', 'descriptive', 'insufficient'], sangsik: ['want', 'fine', 'raise', 'review', 'odd'], name: ['na', 'ok', 'explain', 'minor', 'phrase', 'coined', 'unsure'],
   question: ['ok', 'fix'], hint: ['narrow', 'repeat', 'broad', 'story', 'leak', 'wrong'], explain: ['ok', 'fix'], voice: ['ok', 'fix'], spelling: ['ok', 'typo', 'standard', 'rename', 'unsure'],
   also: ['keep', 'doubt', 'candidate'], grade: [1, 2, 3, 4, 5], cat: ['ok', 'move', 'unsure'], dup: ['ok', 'sameAnswer', 'sameTarget', 'sameFact', 'related'] };
 export const FIELDS = Object.keys(VALS);
@@ -64,7 +64,7 @@ export function problems(r, card, P = pagesOf()) {
   if (!s(g.reachWhy, 8) || LAZY.test(g.reachWhy)) bad('sangsik', 'reachWhy 없음'); if (g.payoff === 'high' && !(s(g.payoffWhy, 14) && /때|면/.test(g.payoffWhy) && !LAZY.test(g.payoffWhy))) bad('sangsik', 'payoff high 인데 "__할 때 __을" 문장 없음');
   if (g.v === 'review' && !s(g.reviewWhy, 8)) bad('sangsik', 'review 네 물음 답 없음'); if (['shift', 'drop'].includes(g.target) && !s(g.why)) bad('sangsik', `${g.target} 까닭 없음`); if (g.v === 'odd' && !s(g.why)) bad('sangsik', 'odd 까닭 없음');
   // 나머지
-  if (['explain', 'minor', 'unsure'].includes(r.name.v) && !s(r.name.why)) bad('name', '까닭 없음'); if (r.name.v === 'explain' && !(list(r.name.missing).length && list(r.name.missing).every((x) => PARTS.includes(x)))) bad('name', 'explain 인데 빠진 자리(missing) 없음');
+  if (['explain', 'minor', 'phrase', 'coined', 'unsure'].includes(r.name.v) && !s(r.name.why)) bad('name', '까닭 없음'); if (r.name.v === 'coined' && !(http(r.name.url) && P.opened(r.name.url))) bad('name', 'coined 인데 찾아본 (받은) 주소 없음'); if (r.name.v === 'explain' && !(list(r.name.missing).length && list(r.name.missing).every((x) => PARTS.includes(x)))) bad('name', 'explain 인데 빠진 자리(missing) 없음');
   for (const [f, re] of [['question', /^Q[1-9]$/], ['explain', /^E[1-6]$/]]) if (r[f].v === 'fix') { if (!list(r[f].flaws).length || !list(r[f].flaws).every((x) => re.test(x))) bad(f, 'fix 인데 흠 번호 없음'); if (!s(r[f].why)) bad(f, 'fix 까닭 없음'); } else if (list(r[f].flaws).length) bad(f, 'ok 인데 흠 번호가 있음');
   if (r.question.v === 'fix' && !s(r.question.lacking)) bad('question', '모자란 단서(lacking) 없음');
   if (r.question.v === 'fix' && list(r.question.flaws).includes('Q9')) { const l = String(r.question.leak ?? '').split('→').map((x) => x.trim()); if (l.length !== 2 || l.some((x) => !x)) bad('question', 'Q9 인데 "복사할 조각 → 완성되는 답"(leak) 없음'); else if (card) { const miss = l[0].split(/\s*\+\s*/).filter((x) => !canon(card.q).includes(canon(x.replace(/["'“”‘’]/g, '')))); if (miss.length) bad('question', `leak 의 조각 "${miss.join(' · ')}" 이 질문에 없음`); } }
@@ -86,7 +86,7 @@ export function derive(r, card, disputed = false) {
   for (const i of r.fact.items) if (i.v === 'na' || (i.v === 'unverified' && decoding(card, i.at))) continue; else if (i.v === 'wrong') todo.add({ q: 'rewriteQuestion', rel: 'resolveAnswer', hint: 'rewriteHint', exp: 'rewriteExplain', also: 'checkAlso' }[i.at]); else if (i.v === 'unverified') { todo.add('factCheck'); wait.push('사실 미확인'); }
   if (!u.includes('ok')) { todo.add('resolveAnswer'); wait.push('답의 범위'); if (u.includes('multi') || u.includes('insufficient')) todo.add('rewriteQuestion'); }
   if (g.v === 'raise') { todo.add('rewriteQuestion'); todo.add('rewriteExplain'); }
-  const rest = g.v === 'odd' || ['shift', 'drop'].includes(g.target) || r.name.v === 'minor' || (!!card && EMOJI.test(card.q) && ['c', 'd'].includes(g.reach)); if (rest) wait.push('쉼 다시 읽기'); if (g.v === 'review' && !rest) wait.push('d 검토(네 물음)'); if (g.target === 'unsure' || r.name.v === 'unsure') wait.push('상식 · 이름 unsure');
+  const rest = g.v === 'odd' || ['shift', 'drop'].includes(g.target) || ['minor', 'phrase', 'coined'].includes(r.name.v) || (!!card && EMOJI.test(card.q) && ['c', 'd'].includes(g.reach)); if (rest) wait.push('쉼 다시 읽기'); if (g.v === 'review' && !rest) wait.push('d 검토(네 물음)'); if (g.target === 'unsure' || r.name.v === 'unsure') wait.push('상식 · 이름 unsure');
   if (r.name.v === 'explain') for (const m of r.name.missing) todo.add({ question: 'rewriteQuestion', hint: 'rewriteHint', explain: 'rewriteExplain' }[m]);
   if (r.question.v === 'fix') todo.add('rewriteQuestion'); if (r.hint.v !== 'narrow') todo.add('rewriteHint'); if (r.explain.v === 'fix') todo.add('rewriteExplain'); if (r.voice.v === 'fix') todo.add('fixVoice');
   if (['typo', 'standard', 'rename'].includes(r.spelling.v)) todo.add('fixSpelling'); if (r.spelling.v === 'unsure') wait.push('표기 unsure');
