@@ -1,0 +1,2005 @@
+{
+ "done": true,
+ "rev": "r3",
+ "batch": "H3",
+ "cards": [
+  {
+   "rev": "r3",
+   "id": 8752,
+   "hash": "1bd002c67832ddbe",
+   "grade": 5,
+   "path": "자연과학 > 지구과학·기상 > 지질·암석",
+   "original": {
+    "question": "고원생대 지구의 대기와 얕은 바다에 자유 산소가 증가한 시기를 무엇이라고 할까요?",
+    "answer": "대산화 사건",
+    "also": [
+     "대산화 이벤트",
+     "산소 대폭발",
+     "산소 혁명",
+     "대산소화 사건",
+     "GOE"
+    ],
+    "hint": "거의 산소가 없던 대기에 자유 산소가 계속 남게 된 변화입니다.",
+    "explain": "지질과 화학의 흔적은 미생물이 광합성으로 만든 산소가 대기에 쌓이기 시작했음을 보여 줍니다. 거의 산소가 없던 대기는 이 변화를 거치며 자유 산소가 계속 남아 있는 상태가 됐습니다."
+   },
+   "answerScope": {
+    "kind": "지질 시대의 사건",
+    "mustDistinguish": [
+     "신원생대 산소화 사건 — 고원생대(약 24억 년 전부터)의 첫 산소 증가냐, 그 뒤의 두 번째 증가냐"
+    ],
+    "finalAnswers": [
+     "대산화 사건",
+     "산소 대폭발",
+     "산소 혁명",
+     "GOE"
+    ]
+   },
+   "purpose": "이 답을 알면 지구 대기에 산소가 언제, 어떻게 생겼는지 설명할 때 도움이 된다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "locked": [
+    "question"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "자유 산소가 계속 남게 된 변화",
+     "why": "질문의 \"자유 산소가 증가\"를 되풀이",
+     "direction": "F2(남세균)·F3(녹슨 줄무늬 철광층) 길로"
+    },
+    {
+     "field": "explain",
+     "code": "E2",
+     "text": "둘째 문장",
+     "why": "힌트를 거의 그대로 되풀이",
+     "direction": "F4·F5로 \"그래서 무슨 일이 생겼나\"를"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "고원생대에 대기와 얕은 바다의 자유 산소가 크게 늘어난 사건이다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "바다의 남세균이 광합성으로 산소를 내놓은 것이 원인으로 추정된다.",
+     "certainty": "claim",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "산소가 바닷물에 녹은 철과 결합해 붉게 녹슨 층이 쌓였고, 줄무늬 철광층(호상철광층)으로 남았다.",
+     "certainty": "claim",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "산소 없이 살던 많은 생물에게는 산소가 독이어서, 많은 초기 생물이 사라졌을 수 있다.",
+     "certainty": "claim",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "산소가 온실 기체인 메테인과 반응해 농도를 크게 줄였고, 그 결과 큰 빙하기(휴로니안 빙하기)가 온 것으로 추정된다.",
+     "certainty": "claim",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F6",
+     "role": "context",
+     "text": "호상철광층은 전 세계 철광 매장량의 60% 이상을 차지한다.",
+     "certainty": "fact",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Great_Oxidation_Event&action=raw",
+     "evidence": "남세균 광합성이 원인으로 추정, 산소가 철·황·메탄을 산화시킴, 당시 혐기성 생물에 독성, 휴로니안 빙하기"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%82%B0%EC%86%8C_%EB%8C%80%ED%8F%AD%EB%B0%9C_%EC%82%AC%EA%B1%B4&action=raw",
+     "evidence": "남세균이 광합성으로 산소 생성, 용해 철이 산화돼 호상철광층, 산소가 메테인과 반응해 빙하기를 만든 것으로 추정"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%98%B8%EC%83%81%EC%B2%A0%EA%B4%91%EC%B8%B5&action=raw",
+     "evidence": "산소가 바닷속 철과 결합해 띠 모양 침전, 전 세계 철광 매장량의 60% 이상"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Banded_iron_formation&action=raw",
+     "evidence": "남세균이 만든 산소가 녹은 철과 반응해 붉은 산화철(녹) 층을 만듦"
+    }
+   ],
+   "forbidden": [
+    "\"산소 폭발\"처럼 순식간에 일어난 일로 말하기(수억 년에 걸침)",
+    "힌트에 산화·산소 글자(답 글자)",
+    "빙하기·멸종을 확정 사실로 단정"
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 1843,
+   "hash": "4f0dd84df076b341",
+   "grade": 3,
+   "path": "자연과학 > 물리 > 전기·자기",
+   "original": {
+    "question": "전류의 흐름을 방해하는 정도를 나타내며, 같은 재료의 도선에서는 길이에 비례하고 단면적에 반비례하는 값은 무엇일까요?",
+    "answer": "저항",
+    "also": [
+     "전기저항"
+    ],
+    "hint": "단위는 옴이며 기호는 Ω입니다.",
+    "explain": "백열전구는 필라멘트에서 생기는 줄 가열로, 필라멘트를 하얗게 빛날 만큼 뜨겁게 해 빛을 냅니다."
+   },
+   "answerScope": {
+    "kind": "물리량",
+    "mustDistinguish": [
+     "비저항 — 비저항은 물질 고유의 값, 저항은 길이·단면적에 따라 달라지는 값"
+    ],
+    "finalAnswers": [
+     "저항",
+     "전기저항"
+    ]
+   },
+   "purpose": "이 답을 알면 전선이 왜 뜨거워지고 전기를 왜 높은 전압으로 보내는지 설명할 때 도움이 된다",
+   "rewrite": [
+    "explain"
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "백열전구는 필라멘트에서 생기는 줄 가열로",
+     "why": "저항 때문이라는 고리가 없음",
+     "direction": "F2→F3 (저항 → 열 → 높은 전압 송전) 또는 F4"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "전류의 흐름을 방해하는 정도이며, 같은 재료면 길이에 비례하고 단면적에 반비례한다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "전류가 도체를 지날 때 열이 나며, 그 발열은 저항에 전류의 제곱을 곱한 만큼이다.",
+     "certainty": "fact",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "송전선에도 저항이 있어 전기가 열로 새므로, 전압을 높이고 전류를 낮춰 보내 손실을 줄인다.",
+     "certainty": "fact",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F4",
+     "role": "context",
+     "text": "토스터 같은 전열기구는 이 열을 일부러 쓴다.",
+     "certainty": "fact",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%84%EA%B8%B0%EC%A0%80%ED%95%AD&action=raw",
+     "evidence": "전류의 흐름을 방해하는 정도, 길이에 비례·단면적에 반비례, 단위 옴"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Joule_heating&action=raw",
+     "evidence": "전류가 도체를 지나면 열, 발열량은 저항×전류의 제곱, 송전선 손실, 고전압 송전은 전류를 낮춰 손실 감소, 초전도체는 저항 0"
+    }
+   ],
+   "forbidden": [
+    "비저항과 섞어 말하기"
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 1726,
+   "hash": "05a86ae3f31c78a1",
+   "grade": 2,
+   "path": "한국 > 한국어·한글 > 속담·관용어",
+   "original": {
+    "question": "흰 눈썹을 지닌 마량이 다섯 형제 중 가장 뛰어났다는 데서, 여럿 가운데 으뜸을 가리키게 된 말은 무엇일까요?",
+    "answer": "백미",
+    "also": [],
+    "hint": "사람뿐 아니라 작품이나 물건 가운데 가장 훌륭한 것을 꼽을 때도 씁니다.",
+    "explain": "고사의 주인공 마량은 222년 이릉 대전에서 패하며 36세에 전사했습니다."
+   },
+   "answerScope": {
+    "kind": "낱말(비유)",
+    "mustDistinguish": [
+     "압권 — 으뜸을 뜻하지만 시험 답안지 유래이고 마량과 무관"
+    ],
+    "finalAnswers": [
+     "백미"
+    ]
+   },
+   "purpose": "이 답을 알면 \"이 영화의 백미\"처럼 가장 뛰어난 것을 가리키는 말을 알아듣고 쓸 때 도움이 된다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "locked": [
+    "question"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "가장 훌륭한 것을 꼽을 때",
+     "why": "질문의 \"으뜸\"을 되풀이",
+     "direction": "F2(같은 소리의 다른 낱말) 또는 F3(비슷한 말)"
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "222년 이릉 대전에서 … 전사",
+     "why": "말의 뜻·유래와 무관한 곁가지",
+     "direction": "F4·F5"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "눈썹에 흰 털이 난 마량이 마씨 다섯 형제 중 가장 뛰어났다는 데서, 여럿 중 으뜸을 가리키게 됐다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "흰쌀을 뜻하는 낱말과 소리가 같다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "비슷하게 \"가장 잘된 것\"을 뜻하는 말로 압권이 있다.",
+     "certainty": "fact",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "마량 형제는 자(字)에 모두 \"상(常)\" 자가 들어가, 고향에서는 \"마씨 오상 가운데 흰 눈썹이 가장 낫다\"는 말이 돌았다.",
+     "certainty": "fact",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "압권은 뛰어난 시험 답안지를 다른 답안지 위에 얹어 놓던 데서 온 말로, 유래가 서로 다르다.",
+     "certainty": "fact",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EB%B0%B1%EB%AF%B8",
+     "evidence": "백미(白眉): 여럿 가운데 가장 뛰어난 사람·물건, 마씨 다섯 형제 중 눈썹에 흰 털이 난 마량이 가장 뛰어남. 동음이의어 백미(白米)=흰쌀"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Ma_Liang_(Three_Kingdoms)&action=raw",
+     "evidence": "형제 모두 자(字)에 常 자가 들어가 \"마씨 오상 가운데 백미가 가장 좋다\"는 고향 말"
+    },
+    {
+     "id": "S3",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%95%95%EA%B6%8C",
+     "evidence": "압권: 여러 책·작품 가운데 제일 잘된 것, 가장 뛰어난 답안지를 맨 위에 얹은 데서 유래"
+    }
+   ],
+   "forbidden": [
+    "힌트에 \"흰\" + \"눈썹\"만 다시 말하기",
+    "힌트에 백(白)·미(眉) 글자 뜻풀이",
+    "압권이 정답이 되게 쓰기"
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 5302,
+   "hash": "0490938830c15cfc",
+   "grade": 1,
+   "path": "스포츠·게임 > 격투기·육상·수영 > 수영·수상 종목",
+   "original": {
+    "question": "유인원의 손에 자란 영국 귀족의 아들로, 밀림에서 활약하며 제인과 사랑에 빠지는 모험 이야기의 주인공은 누구일까요?",
+    "answer": "타잔",
+    "also": [],
+    "hint": "영화에서 올림픽 수영 금메달리스트 조니 와이즈뮬러가 연기했습니다.",
+    "explain": "스크린 속 타잔은 1932년부터 1948년까지 장편 영화 열두 편에서 조니 와이즈뮬러의 모습으로 등장했습니다. 와이즈뮬러가 처음 타잔 역을 맡았을 때는 이미 속옷 브랜드 BVD의 모델 계약을 맺은 상태였습니다."
+   },
+   "answerScope": {
+    "kind": "가공 인물",
+    "mustDistinguish": [
+     "모글리 — 늑대에게 자란 소년. 타잔은 유인원·영국 귀족·제인"
+    ],
+    "finalAnswers": [
+     "타잔",
+     "Tarzan"
+    ]
+   },
+   "purpose": "이 답을 알면 밀림 영웅의 대명사로 쓰이는 이 인물이 어디서 왔는지 말할 때 도움이 된다",
+   "rewrite": [
+    "explain"
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "속옷 브랜드 BVD의 모델 계약",
+     "why": "타잔을 아는 데 보태는 것이 없음",
+     "direction": "F1에 F2나 F3 하나를"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "타잔은 1912년 미국 작가 에드거 라이스 버로스의 소설에 처음 나왔고, 속편이 23편 이어졌다.",
+     "certainty": "fact",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "작품 속 유인원의 말로 \"타잔\"은 \"하얀 피부\"라는 뜻이다.",
+     "certainty": "fact",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "영화의 유명한 타잔 외침은 음향 기사가 와이즈뮬러의 목소리를 녹음해 가공해 만들었다.",
+     "certainty": "claim",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%83%80%EC%9E%94&action=raw",
+     "evidence": "버로스가 만든 캐릭터, 1912년 잡지 첫 등장, 1932~1948년 와이즈뮬러 주연 12편"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Tarzan&action=raw",
+     "evidence": "1912 첫 등장, 속편 23편, 유인원 말로 타잔은 \"하얀 피부\", 본명 존 클레이턴(그레이스토크)"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Johnny_Weissmuller&action=raw",
+     "evidence": "유명한 타잔 외침은 음향 기사 더글러스 시어러가 와이즈뮬러의 목소리를 가공해 만든 것"
+    }
+   ],
+   "forbidden": [
+    "BVD 계약 이야기",
+    "외침을 배우 혼자 냈다/기계로만 만들었다는 단정(기록이 엇갈릴 수 있음)"
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 10961,
+   "hash": "b662e317f5bd08b3",
+   "grade": 4,
+   "path": "기술·의학 > 자동차·교통 > 도로·교통 체계",
+   "original": {
+    "question": "차로의 폭만 좁히는 대신 왕복 4차로를 왕복 2차로로 바꾸듯 주행 차로 수 자체를 줄이는 도로 개편은 무엇일까요?",
+    "answer": "로드 다이어트",
+    "also": [
+     "차로 감축",
+     "도로 다이어트",
+     "차선 감축"
+    ],
+    "hint": "미국 도시 중 샌프란시스코는 1970년대 말부터 이 개편을 40건 넘게 시행했습니다.",
+    "explain": "로드 다이어트는 시공을 잘못하면 도로 상황이 개선되지 않을 수도 있습니다."
+   },
+   "answerScope": {
+    "kind": "도로 개편 방식",
+    "mustDistinguish": [
+     "교통 정온화 — 과속방지턱 등으로 속도를 낮추는 것. 이 문제는 주행 차로 \"수\"를 줄이는 것",
+     "차로 폭 좁히기(lane diet) — 폭만 줄임"
+    ],
+    "finalAnswers": [
+     "로드 다이어트",
+     "도로 다이어트"
+    ]
+   },
+   "purpose": "이 답을 알면 동네 도로의 차로가 줄 때 그 까닭을 이해할 때 도움이 된다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "locked": [
+    "question"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "샌프란시스코는 … 40건 넘게",
+     "why": "시행 건수는 이름으로 이어지지 않음",
+     "direction": "F2(덜어 낸 자리에 무엇이 생기나). \"다이어트\" 낱말은 쓰지 않기"
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "시공을 잘못하면",
+     "why": "왜 차로를 줄이는지가 없음",
+     "direction": "F3(사고 감소)와 F2(보행·자전거 공간)"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "주행 차로 수를 줄이는 도로 개편이며, 흔한 방식은 4차로를 2개 차로와 가운데 좌회전 차로로 바꾸는 것이다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "차로를 덜어 낸 자리에 자전거길이나 넓은 보도, 가운데 좌회전 차로를 만든다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "미국 연방도로청은 제대로 시행하면 전체 교통사고가 19~47% 줄 것으로 본다.",
+     "certainty": "claim",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "다만 하루 교통량이 2만 대를 넘는 길에서는 혼잡이 늘고 차가 다른 길로 돌아갈 수 있다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Road_diet&action=raw",
+     "evidence": "차로 수·폭을 줄여 사고를 낮춤, 남는 공간을 보도·자전거길·좌회전 차로로, FHWA 사고 19~47% 감소 예상, 하루 2만 대 넘으면 혼잡 증가, 캘리포니아 데이비스 전후 사진"
+    }
+   ],
+   "forbidden": [
+    "힌트에 \"다이어트\"·\"로드\"·\"도로 다이어트\"",
+    "19~47%를 모든 도로의 결과로 단정"
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 2020,
+   "hash": "b15a30ccae7aa9dd",
+   "grade": 4,
+   "path": "생활·상식 > 세계 언어·어원 > 라틴어·그리스어 어근",
+   "original": {
+    "question": "영어로 자살을 뜻하는 suicide에서 '죽임'을 나타내는 접미사를 우리말로 어떻게 읽을까요?",
+    "answer": "사이드",
+    "also": [
+     "싸이드"
+    ],
+    "hint": "제초제를 뜻하는 영어 단어에도 같은 접미사가 붙습니다.",
+    "explain": "라틴어 동사 caedō, 곧 '자르다·죽이다'에서 왔습니다. 어근이 아니라 접미사로 분류합니다."
+   },
+   "answerScope": {
+    "kind": "접미사의 우리말 읽기",
+    "mustDistinguish": [
+     "싸이드 — 같은 것의 다른 적기(인정)"
+    ],
+    "finalAnswers": [
+     "사이드",
+     "싸이드"
+    ]
+   },
+   "purpose": "이 답을 알면 herbicide처럼 -cide가 붙은 낯선 영어 낱말이 \"죽이는 것\"임을 알아챌 때 도움이 된다",
+   "rewrite": [
+    "question",
+    "explain"
+   ],
+   "locked": [
+    "hint"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q8",
+     "text": "우리말로 어떻게 읽을까요",
+     "why": "순수한 읽기 문제",
+     "direction": "insecticide·genocide 같은 낱말(F2·F3)과 \"죽임\"의 뜻을 앞세워, 공통 꼬리를 묻기. 힌트가 잠겨 있고 제초제를 쓰므로 질문에는 제초제를 넣지 않기"
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "어근이 아니라 접미사로 분류합니다",
+     "why": "편집 메모 같은 곁말",
+     "direction": "F4·F5"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "영어 접미사 -cide는 \"죽임\"을 뜻하며 /사이드/로 읽는다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "genocide(집단학살)는 민족·인종을 뜻하는 geno에 죽임의 cide를 합친 말이다.",
+     "certainty": "fact",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "insecticide(살충제)는 벌레를 죽이는 약이다.",
+     "certainty": "fact",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "라틴어 동사 caedō(자르다·죽이다)에서 왔다.",
+     "certainty": "fact",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "그래서 -cide가 붙은 낱말은 \"무엇을 죽이는가\"를 앞부분에서 읽으면 뜻이 풀린다(insect=곤충).",
+     "certainty": "fact",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wiktionary.org/wiki/-cide?action=raw",
+     "evidence": "-cide: killing, 라틴어 -cidium, 발음 /saɪd/"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A7%91%EB%8B%A8%ED%95%99%EC%82%B4&action=raw",
+     "evidence": "genocide: Geno(민족·인종)+Cide(살인)"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%82%B4%EC%B6%A9%EC%A0%9C&action=raw",
+     "evidence": "insecticide, 벌레를 죽이는 약"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wiktionary.org/wiki/-cide",
+     "evidence": "-cide는 라틴어 caedo(자르다·죽이다)에서 옴, 파생어에 herbicide"
+    }
+   ],
+   "forbidden": [
+    "질문에 제초제/herbicide(힌트와 겹침)",
+    "질문에 \"사이드/싸이드\" 소리 적기",
+    "\"어근이 아니라 접미사\" 문장"
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 8355,
+   "hash": "1bba756c8d6b76fc",
+   "grade": 2,
+   "path": "한국 > 한국사 > 고려",
+   "original": {
+    "question": "🖌️🌱☁️👕 — 이모지가 나타내는 한국사 인물은?",
+    "answer": "문익점",
+    "also": [],
+    "hint": "고려 말 문신, 붓 뚜껑에 씨앗을 숨겨 들여옴",
+    "explain": "이모지: 붓 · 씨앗 · 목화솜(구름) · 옷감"
+   },
+   "answerScope": {
+    "kind": "사람(한국사 인물)",
+    "mustDistinguish": [
+     "정천익 — 문익점의 장인으로 함께 재배한 사람. 씨를 들여온 사람은 문익점"
+    ],
+    "finalAnswers": [
+     "문익점"
+    ]
+   },
+   "purpose": "이 답을 알면 목화와 무명옷이 퍼진 일을 말할 때 도움이 된다",
+   "rewrite": [
+    "hint"
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "wrong",
+     "text": "붓 뚜껑에 씨앗을 숨겨 들여옴",
+     "why": "전설을 사실처럼 단정",
+     "direction": "\"숨겨 왔다는 이야기가 전하는\" 꼴로(F3), 또는 F2 길로"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "고려 말 원나라에 사신으로 갔다가 목화씨를 들여왔다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "들여온 씨를 장인 정천익과 함께 심어 재배에 성공했다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "붓두껍에 씨를 숨겨 왔다는 이야기가 전하지만 근거는 의심되며, 태조실록에는 주머니에 넣어 왔다고 적혀 있다.",
+     "certainty": "legend",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%AC%B8%EC%9D%B5%EC%A0%90&action=raw",
+     "evidence": "원에 사신으로 갔다가 목화씨를 들여옴, 장인 정천익과 재배, 3년 만에 성공, 씨아·물레는 호승에게 배움, 붓두껍은 전설(태조실록은 주머니)"
+    }
+   ],
+   "forbidden": [
+    "붓두껍을 확정 사실로 말하기",
+    "최초의 목화(삼국 시대 면직물 주장이 있음)",
+    "힌트에 \"문\" 글자"
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 12667,
+   "hash": "5d82fe37bff6fafb",
+   "grade": 5,
+   "path": "기술·의학 > 의학·건강 상식 > 응급처치",
+   "original": {
+    "question": "머리를 크게 다쳐 의식을 잃었다가 다시 의식이 흐려지기 전에 잠깐 깨어 있는 기간을 부르는 말은 무엇일까요?",
+    "answer": "명료기",
+    "also": [
+     "명료 간격",
+     "의식 명료기",
+     "명료 기간",
+     "의식 명료 간격"
+    ],
+    "hint": "몇 분에서 몇 시간까지 이어질 수 있습니다.",
+    "explain": "명료기는 머리 안에 피가 고이는 상황에서도 나타날 수 있습니다. 피가 더 고여 몸이 보상할 수 있는 범위를 넘으면 의식을 다시 잃게 됩니다."
+   },
+   "answerScope": {
+    "kind": "의학 용어(기간)",
+    "mustDistinguish": [
+     "잠복기 — 증상이 나타나기 전 기간. 명료기는 다친 뒤 잠깐 나아진 것처럼 보이는 때"
+    ],
+    "finalAnswers": [
+     "명료기"
+    ]
+   },
+   "purpose": "이 답을 알면 머리를 다친 뒤 괜찮아 보여도 병원에 가야 하는 까닭을 설명할 때 도움이 된다",
+   "rewrite": [
+    "hint"
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "몇 분에서 몇 시간까지",
+     "why": "지속 시간은 이름으로 이어지지 않음",
+     "direction": "F2(또렷하다/맑다는 낱말의 길)"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "머리를 다쳐 정신을 잃은 뒤 잠깐 나아졌다가 다시 나빠지기 전의 기간이다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "이때의 환자는 흐릿하지 않고 정신이 뚜렷해 보인다. 이름도 \"뚜렷하고 분명하다\"는 뜻에서 왔다.",
+     "certainty": "fact",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "영어 이름의 lucid는 \"정신이 온전한, 분명한\"이라는 뜻이다.",
+     "certainty": "fact",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F4",
+     "role": "context",
+     "text": "뇌를 싼 막 바깥에 피가 고이는 경막외 혈종의 특징적인 모습으로, 환자의 20~50%에서 나타난다고 추정된다.",
+     "certainty": "claim",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Lucid_interval&action=raw",
+     "evidence": "외상 뇌손상 뒤 일시적으로 나아졌다가 악화, 경막외 혈종에서 특히 나타남(20~50%)"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wiktionary.org/wiki/lucid?action=raw",
+     "evidence": "lucid: 분명한, 정신이 온전한; 라틴어 lux(빛나다) 계열 lucidus"
+    },
+    {
+     "id": "S3",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EB%AA%85%EB%A3%8C%ED%95%98%EB%8B%A4",
+     "evidence": "명료하다: 뚜렷하고 분명하다"
+    }
+   ],
+   "forbidden": [
+    "힌트에 \"명료\"·\"의식 명료\"",
+    "자각몽(루시드 드림)을 같은 개념처럼 말하기",
+    "괜찮아 보이면 안심해도 된다는 뜻의 문장"
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 4567,
+   "hash": "d0136c3264d973fa",
+   "grade": 2,
+   "path": "기술·의학 > 의학·건강 상식 > 증상·진단",
+   "original": {
+    "question": "건강검진 때 가슴·손목·발목에 전극을 붙이고 누워 받으며, 파형을 P·Q·R·S·T로 표시하는 검사는 무엇일까요?",
+    "answer": "심전도",
+    "also": [
+     "심전도 검사",
+     "ECG",
+     "EKG"
+    ],
+    "hint": "에인트호번이 실용적인 기계를 만들었고, 이 업적으로 1924년 노벨 생리의학상을 받았습니다.",
+    "explain": "발명자는 1901년부터 현 검류계의 시제품을 잇달아 만들었습니다."
+   },
+   "answerScope": {
+    "kind": "검사",
+    "mustDistinguish": [
+     "심장 초음파 — 초음파 영상. 심전도는 전극으로 전기 신호의 파형"
+    ],
+    "finalAnswers": [
+     "심전도",
+     "심전도 검사",
+     "ECG",
+     "EKG",
+     "심장 전기도"
+    ]
+   },
+   "purpose": "이 답을 알면 건강검진표의 심전도 항목이 무엇을 보는지 이해할 때 도움이 된다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "locked": [
+    "question"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "에인트호번 … 노벨상",
+     "why": "어떤 검사인지로 이어지지 않음",
+     "direction": "F2·F3"
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "발명자는 1901년부터",
+     "why": "무엇을 재고 왜 보는지 없음; \"발명자\"가 누구인지도 모름",
+     "direction": "F4·F5"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "전극으로 심장의 전기 활동을 받아 파형으로 기록하는 검사다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "심장 박동이 화면이나 종이에 곡선 모양으로 나타난다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "중환자나 마취 중인 환자는 이것을 계속 켜 두고 지켜본다.",
+     "certainty": "fact",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "비정상적인 심장 리듬(부정맥)을 알아내는 데 좋고, 심근경색으로 손상된 부위도 알 수 있다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "다만 심장이 얼마나 힘차게 짜내는지(수축 능력)는 알 수 없다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8B%AC%EC%A0%84%EB%8F%84&action=raw",
+     "evidence": "전극으로 심장의 전기 활동을 파형 기록, 리듬 이상 진단에 좋고 심근경색 손상 부위 파악, 수축 능력은 알 수 없음, 파형이 화면·종이에 곡선으로"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Electrocardiography&action=raw",
+     "evidence": "심장 전기 활동의 선그래프, 부정맥·심근경색, 중환자·마취 중 지속 감시, 스마트워치도 기록"
+    }
+   ],
+   "forbidden": [
+    "힌트에 \"심전\"·\"전기도\"",
+    "설명 없는 \"발명자\""
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 7406,
+   "hash": "2db7c1c0398b1450",
+   "grade": 1,
+   "path": "생활·상식 > 기호·상징·표지 > 색의 상징",
+   "original": {
+    "question": "흰옷을 즐겨 입는 전통에서 나온 한민족의 별칭은 무엇일까요?",
+    "answer": "백의민족",
+    "also": [],
+    "hint": "3세기 중국 사서 《삼국지》에도 부여 사람들이 흰옷을 숭상했다는 기록이 있습니다.",
+    "explain": "전통적인 백색에는 가공하지 않은 자연 그대로의 소색도 포함됐습니다. 아주 밝은 미색부터 담갈색까지 아우르는 말이었습니다."
+   },
+   "answerScope": {
+    "kind": "별칭",
+    "mustDistinguish": [
+     "배달민족 — 다른 별칭. 흰옷 전통에서 온 것은 백의민족"
+    ],
+    "finalAnswers": [
+     "백의민족"
+    ]
+   },
+   "purpose": "이 답을 알면 한민족이 흰옷을 즐겨 입던 전통을 말할 때 도움이 된다",
+   "rewrite": [
+    "hint"
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "부여 사람들이 흰옷을 숭상",
+     "why": "질문의 흰옷 전통을 다시 말함",
+     "direction": "F1(금지령에도 계속 입음)이 새로운 길"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "나라에서 흰옷을 금하는 명령을 여러 번 내렸지만, 사람들은 이 옷차림을 버리지 않았다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "조선에 온 서양인 오페르트는 남자나 여자나 옷감 빛깔이 다 희다고 적었다.",
+     "certainty": "fact",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://encykorea.aks.ac.kr/Article/E0022280",
+     "evidence": "흰옷 금지령이 여러 차례 반포됐는데도 풍습이 이어짐, 태양 숭배 제천 사상의 영향"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%B1%EC%9D%98%EB%AF%BC%EC%A1%B1&action=raw",
+     "evidence": "오페르트 《조선기행》: 옷감 빛깔은 남녀 모두 다 희다"
+    }
+   ],
+   "forbidden": [
+    "힌트에 \"백의\"·\"민족\"",
+    "흰옷을 상복 때문이라고만 단정"
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 9633,
+   "hash": "4d933e0fdf93760e",
+   "grade": 5,
+   "path": "자연과학 > 수학·수 상식 > 도형·기하",
+   "original": {
+    "question": "구슬을 가만히 놓아 중력만으로 마찰 없이 아래쪽 목표 지점까지 보낼 때, 걸리는 시간이 가장 짧은 경로는 사이클로이드 모양입니다. 가장 빨리 내려간다는 성질을 따서 이 경로에 붙인 이름은 무엇일까요?",
+    "answer": "최속강하곡선",
+    "also": [
+     "최단강하곡선",
+     "브라키스토크론",
+     "브라키스토크론 곡선"
+    ],
+    "hint": "서양에서는 ‘가장 짧은’과 ‘시간’을 뜻하는 그리스어 두 낱말을 합쳐 부릅니다.",
+    "explain": "최속강하곡선을 구하는 문제에는 뉴턴도 답을 냈습니다. 영국 왕립학회는 풀이를 쓴 사람의 이름을 밝히지 않고 뉴턴의 해답을 실었습니다."
+   },
+   "answerScope": {
+    "kind": "곡선 이름",
+    "mustDistinguish": [
+     "사이클로이드 — 곡선의 모양 이름(질문이 이미 말해도 됨). 물은 것은 \"가장 빨리 내려가는\" 문제의 곡선 이름"
+    ],
+    "finalAnswers": [
+     "최속강하곡선",
+     "최단강하곡선",
+     "브라키스토크론",
+     "브라키스토크론 곡선",
+     "최속강하선",
+     "brachistochrone"
+    ]
+   },
+   "purpose": "이 답을 알면 가장 짧은 길과 가장 빠른 길이 다를 수 있음을 설명할 때 도움이 된다",
+   "rewrite": [
+    "question",
+    "hint",
+    "explain"
+   ],
+   "locked": [],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q8",
+     "text": "가장 빨리 내려간다는 성질을 따서",
+     "why": "말을 한자어로 옮기는 뜻풀이",
+     "direction": "F4(직선을 이김)·F2(베르누이의 도전)로 장면을 만들기"
+    },
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "‘가장 짧은’과 ‘시간’",
+     "why": "질문의 \"걸리는 시간이 가장 짧은\"을 되풀이",
+     "direction": "F2 또는 F3. 질문에 F2를 쓰면 힌트는 F3"
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "뉴턴도 답을 냈습니다 … 이름을 밝히지 않고",
+     "why": "왜 곡선이 직선보다 빠른지 등 정답의 내용이 없음",
+     "direction": "F4·F5·F6"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "높은 점에서 (바로 아래가 아닌) 낮은 점까지 마찰 없이 중력만으로 가장 빨리 내려가는 곡선이며, 직선이 아니라 사이클로이드다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "1696년 요한 베르누이가 수학자들에게 낸 도전 문제의 답이 된 곡선이다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "이 문제를 뉴턴은 하룻밤 만에 풀었다고 전해진다.",
+     "certainty": "claim",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F4",
+     "role": "context",
+     "text": "곡선 위를 구르는 공은 같은 점을 향한 직선 위의 공보다 늘 먼저 도착한다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "베르누이는 빛이 가장 시간이 적게 드는 길로 간다는 원리를 빌려 이 곡선을 구했다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F6",
+     "role": "explain",
+     "text": "사이클로이드는 원을 직선 위에서 굴릴 때 원 위의 한 점이 그리는 곡선이다.",
+     "certainty": "fact",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Brachistochrone_curve&action=raw",
+     "evidence": "직선·꺾은선이 아니라 사이클로이드가 가장 빠름, 1696년 요한 베르누이가 문제를 냄, 뉴턴이 하룻밤에 풂, 곡선 위의 공이 직선 위의 공을 늘 이김, 베르누이는 빛의 굴절 원리로 풂, 갈릴레이는 원호라 추측"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%82%AC%EC%9D%B4%ED%81%B4%EB%A1%9C%EC%9D%B4%EB%93%9C&action=raw",
+     "evidence": "사이클로이드=원을 직선 위로 굴릴 때 원 위의 점이 그리는 곡선, 중력장에서 가장 빨리 움직이는 것, 최속 강하선"
+    }
+   ],
+   "forbidden": [
+    "질문·힌트에 \"최속\"·\"강하\"·\"가장 빨리 내려간다는 성질을 따서\"",
+    "브라키스토크론을 힌트에 노출",
+    "갈릴레이가 답을 맞혔다는 말"
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 5164,
+   "hash": "fedf91c691c92323",
+   "grade": 2,
+   "path": "문화·예술 > 세계 영화 > 현대 할리우드",
+   "original": {
+    "question": "고교생 마티가 브라운 박사의 드로리안 타임머신을 타고 1955년으로 가는 영화는 무엇일까요?",
+    "answer": "백 투 더 퓨처",
+    "also": [
+     "Back to the Future",
+     "백 투 더 퓨처 1"
+    ],
+    "hint": "촬영을 시작한 지 몇 주 만에 주연 에릭 스톨츠가 교체되었습니다.",
+    "explain": "새 주연 마이클 J. 폭스는 낮에는 「패밀리 타이즈」를 찍고, 그 뒤 이 영화 촬영장으로 갔습니다."
+   },
+   "answerScope": {
+    "kind": "영화",
+    "mustDistinguish": [
+     "백 투 더 퓨처 2 — 1955년 장면이 있지만 대표작은 1편"
+    ],
+    "finalAnswers": [
+     "백 투 더 퓨처",
+     "Back to the Future",
+     "백 투 더 퓨처 1"
+    ]
+   },
+   "purpose": "이 답을 알면 시간 여행 영화의 대표작을 알아듣고 말할 때 도움이 된다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "locked": [
+    "question"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "에릭 스톨츠가 교체",
+     "why": "모르면 제목으로 이어지지 않음",
+     "direction": "F1·F2(영화 속 장면)"
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "낮에는 「패밀리 타이즈」",
+     "why": "영화 자체와 이어지지 않음",
+     "direction": "F3·F4"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "마티는 젊은 시절의 부모를 서로 좋아하게 만들지 않으면 자신이 사라질 처지가 된다.",
+     "certainty": "fact",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "1985년으로 돌아가려고 마을 법원 건물에 떨어질 번개의 전기를 쓴다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "타임머신 자동차는 시속 88마일에 이르면 시간을 건너뛴다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "1985년에 개봉했고, 2007년 미국 의회도서관이 문화·역사적으로 중요한 영화로 골라 보존하고 있다.",
+     "certainty": "fact",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Back_to_the_Future&action=raw",
+     "evidence": "88마일에서 시간 이동, 1955년 번개를 동력으로, 부모의 만남을 방해해 자기 존재 위기"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%B1_%ED%88%AC_%EB%8D%94_%ED%93%A8%EC%B2%98&action=raw",
+     "evidence": "1985년 개봉, 부모를 서로 좋아하게 만들어야 함, 1.21기가와트를 번개에서, 2007년 미국 의회도서관 보존 선정"
+    }
+   ],
+   "forbidden": [
+    "힌트에 \"미래\"·\"future\"·\"back\"·\"돌아가다+미래\" (제목 번역)"
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 11018,
+   "hash": "084e146c246c1844",
+   "grade": 5,
+   "path": "인문·사회 > 사회 제도 > 교육 제도",
+   "original": {
+    "question": "교육자 알렉산더 서덜랜드 닐이 1921년에 세운 곳으로, 모든 수업을 선택할 수 있고 각자 시간을 쓰는 방식도 학생이 정하는 학교는 어디일까요?",
+    "answer": "서머힐 학교",
+    "also": [
+     "서머힐",
+     "섬머힐",
+     "섬머힐 스쿨",
+     "서머힐 스쿨"
+    ],
+    "hint": "학교 회의는 일주일에 두 번 열립니다.",
+    "explain": "서머힐 학교의 이름은 라임 레지스에 있던 집의 이름을 그대로 가져온 것입니다."
+   },
+   "answerScope": {
+    "kind": "학교",
+    "mustDistinguish": [
+     "서드베리 밸리 학교 — 미국의 다른 자유학교. 닐이 1921년에 세운 것은 서머힐"
+    ],
+    "finalAnswers": [
+     "서머힐 학교",
+     "서머힐",
+     "섬머힐",
+     "섬머힐 스쿨",
+     "서머힐 스쿨"
+    ]
+   },
+   "purpose": "이 답을 알면 대안학교·자유학교 이야기에서 대표 보기로 나오는 학교를 알아들을 때 도움이 된다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "locked": [
+    "question"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "학교 회의는 일주일에 두 번",
+     "why": "이름으로 이어지지 않고 문서끼리 횟수가 다름",
+     "direction": "F2·F3"
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "라임 레지스에 있던 집의 이름",
+     "why": "왜 알려졌는지 없음",
+     "direction": "F4(왜 중요한가)와 F5"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "닐이 1921년에 세운 영국의 학교로, 수업을 들을지 학생이 정한다.",
+     "certainty": "fact",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "학교 규칙을 정하는 회의에서는 어린 학생도 교직원과 똑같이 한 표를 가진다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "설립자가 내세운 원칙은 \"방종이 아닌 자유\"다.",
+     "certainty": "fact",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F4",
+     "role": "significance",
+     "text": "아이를 학교에 맞추는 대신 학교를 아이에게 맞춘다는 생각으로 세워진, 민주교육·대안교육의 대표 보기다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "1999년 영국 교육당국이 수업 선택 방침을 문제 삼았고, 2000년 재판에서 학교 철학을 고려해 감사하기로 합의했다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Summerhill_School&action=raw",
+     "evidence": "아이를 학교에 맞추지 말고 학교를 아이에게, 회의에서 모두 한 표, 입법·사법 역할, 1999년 Ofsted 지적, 2000년 교육재판에서 합의"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%84%9C%EB%A8%B8%ED%9E%90_%EC%8A%A4%EC%BF%A8&action=raw",
+     "evidence": "\"방종이 아닌 자유\", 민주교육·대안교육의 예, 기숙형, 레이스턴"
+    }
+   ],
+   "forbidden": [
+    "회의 횟수(주 2회 / 2주 1회로 갈림)",
+    "힌트에 \"여름\"·\"언덕\"·\"힐\""
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 10953,
+   "hash": "8f121079df39333b",
+   "grade": 4,
+   "path": "스포츠·게임 > 축구 > 규칙",
+   "original": {
+    "question": "축구에서 주심이 경기장 옆 모니터로 가서 판정 장면을 직접 다시 보는 절차를 무엇이라고 할까요?",
+    "answer": "온필드 리뷰",
+    "also": [
+     "OFR",
+     "주심 직접 영상 확인"
+    ],
+    "hint": "주심은 손으로 모니터 모양의 직사각형을 그려 알립니다.",
+    "explain": "온필드 리뷰를 쓰는 영상 판독 체계는 2018년에 월드컵 무대에 처음 등장했습니다. 영상을 확인한 뒤에도 명백한 오류가 드러날 때에만 주심의 원래 판정이 바뀝니다."
+   },
+   "answerScope": {
+    "kind": "축구 판정 절차",
+    "mustDistinguish": [
+     "VAR(비디오 판독) — 영상 판독 체계 전체. 물은 것은 주심이 직접 모니터로 가서 보는 절차"
+    ],
+    "finalAnswers": [
+     "온필드 리뷰",
+     "OFR"
+    ]
+   },
+   "purpose": "이 답을 알면 축구 중계에서 주심이 화면 앞으로 가는 장면을 이해할 때 도움이 된다",
+   "rewrite": [
+    "hint"
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "직사각형을 그려 알립니다",
+     "why": "VAR를 떠올릴 뿐 절차 이름으로 안 이어짐",
+     "direction": "F1(영어 이름 뜻의 길) — \"온필드\"·\"리뷰\" 낱말은 쓰지 않기"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "영어 이름을 풀면 \"경기장에서 (심판이 직접) 다시 보기\"라는 뜻이다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "주심 마음대로가 아니라 영상 판독 심판의 권고가 있어야 시작하며, 주심이 경기장 옆 검토 구역에서 직접 화면을 본다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "이때 검토 구역에 들어간 선수는 경고를 받을 수 있다.",
+     "certainty": "fact",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Video_assistant_referee&action=raw",
+     "evidence": "OFR은 VAR의 권고가 있어야 함, 경기장 옆 공개된 심판 검토 구역에서"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B9%84%EB%94%94%EC%98%A4_%ED%8C%90%EB%8F%85%EC%8B%AC&action=raw",
+     "evidence": "심판 검토 구역에 가서 영상 검토, 선수가 들어가면 경고"
+    }
+   ],
+   "forbidden": [
+    "힌트에 \"온필드\"·\"리뷰\"·\"OFR\""
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 10570,
+   "hash": "3a2ea73dd9bfeaf1",
+   "grade": 5,
+   "path": "자연과학 > 수학·수 상식 > 도형·기하",
+   "original": {
+    "question": "공을 덮은 털을 표면에 눕혀 빗으면 어딘가에는 꼭 삐죽하게 서는 자리가 남는다는 수학 명제는 무엇일까요?",
+    "answer": "털공 정리",
+    "also": [
+     "털 난 공 정리",
+     "헤어리 볼 정리"
+    ],
+    "hint": "이 명제는 위상수학에서 다룹니다.",
+    "explain": "털공 정리를 지구 표면을 따라 부는 바람의 이상화된 모형에 적용하면, 언제나 지구 어딘가에 회오리가 있어야 한다는 결론이 나옵니다."
+   },
+   "answerScope": {
+    "kind": "수학 정리",
+    "mustDistinguish": [
+     "브라우어 부동점 정리 — 섞은 뒤에도 제자리인 점이 있다는 정리. 여기는 접하는 방향(털)이 0이 되는 점"
+    ],
+    "finalAnswers": [
+     "털공 정리",
+     "헤어리 볼 정리"
+    ]
+   },
+   "purpose": "이 답을 알면 둥근 지구 위의 바람에 왜 늘 멈춘 곳이 있는지 설명할 때 도움이 된다",
+   "rewrite": [
+    "question",
+    "hint"
+   ],
+   "locked": [
+    "explain"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q9",
+     "text": "공을 덮은 털",
+     "why": "정답 \"털공\" 두 글자가 질문에 그대로 있음",
+     "direction": "\"둥근 물체 표면에 난 가닥들\" 식으로 \"털\"·\"공\" 글자 없이 (F1)"
+    },
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "위상수학에서 다룹니다",
+     "why": "갈래만 알려 줌",
+     "direction": "F2(가마·야자열매) 또는 F3"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "둥근 면의 가닥을 모두 매끈하게 눕히려 해도 어딘가에는 눕지 않는 자리가 생긴다는 정리다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "머리의 가마처럼 가닥이 눕지 못하는 자리를 떠올리면 된다. 야자열매를 빗는 비유로도 말한다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "도넛 모양에서는 모두 눕힐 수 있지만, 둥근 것에서는 안 된다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F4",
+     "role": "context",
+     "text": "푸앵카레가 1885년 구면에 대해 먼저 증명했다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Hairy_ball_theorem&action=raw",
+     "evidence": "코코넛의 털을 눕혀 빗을 수 없음, 가마(cowlick)가 생김, 도넛 모양은 빗을 수 있음, 1885년 푸앵카레가 구면에서 증명, 1912년 브라우어가 짝수 차원으로 확장"
+    }
+   ],
+   "forbidden": [
+    "질문·힌트에 \"털\"·\"공\" 글자(공(球)·공통 같은 낱말 속 글자도)",
+    "hairy ball 영어 직접 노출"
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 12878,
+   "hash": "b656a9617b3877bc",
+   "grade": 4,
+   "path": "자연과학 > 인체·해부 > 뼈·근육",
+   "original": {
+    "question": "근육이 수축할 때 액틴과 미오신이 서로 위치를 바꾸면서 전체 길이가 줄어든다고 설명하는 이론은 무엇일까요?",
+    "answer": "활주설",
+    "also": [
+     "필라멘트 활주설",
+     "필라멘트 활주이론",
+     "근수축 활주설",
+     "미끄러짐 필라멘트 이론",
+     "활주 이론"
+    ],
+    "hint": "현미경으로 근육의 구조를 살필 수 있게 된 뒤에도 어떻게 힘이 생기는지는 한동안 설명되지 않았습니다.",
+    "explain": "활주설에 따르면 근육 속의 굵은 실 모양 구조가 에너지를 써서 가는 구조를 안쪽으로 당깁니다. 두 구조가 결합해 당기는 일이 반복되면서 근육이 수축합니다."
+   },
+   "answerScope": {
+    "kind": "이론",
+    "mustDistinguish": [
+     "실무율 — 자극 세기와 반응의 법칙. 활주설은 필라멘트가 미끄러져 겹치는 수축 원리"
+    ],
+    "finalAnswers": [
+     "활주설",
+     "필라멘트 활주설",
+     "필라멘트 활주이론",
+     "근수축 활주설",
+     "미끄러짐 필라멘트 이론",
+     "활주 이론",
+     "근활주설"
+    ]
+   },
+   "purpose": "이 답을 알면 근육이 어떻게 짧아지는지 설명할 때 도움이 된다",
+   "rewrite": [
+    "question",
+    "hint",
+    "explain"
+   ],
+   "locked": [],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q5",
+     "text": "위치를 바꾸면서",
+     "why": "자리를 맞바꾸는 것처럼 읽혀 틀림",
+     "direction": "\"서로 미끄러져 겹쳐 들어가\" (F1)"
+    },
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "현미경으로 … 설명되지 않았습니다",
+     "why": "이름으로 이어지지 않고 확인도 안 됨",
+     "direction": "F2(헉슬리 두 사람의 길)"
+    },
+    {
+     "field": "explain",
+     "code": "E1",
+     "text": "(길이·이름의 까닭 없음)",
+     "why": "왜 활주인지가 빠짐",
+     "direction": "F3·F4"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "근육이 수축할 때 액틴과 미오신 필라멘트는 길이가 거의 그대로인 채 서로 미끄러져 겹쳐 들어간다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "1954년, 성이 같은 헉슬리인 두 과학자가 각자의 연구팀에서 따로 내놓았다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "굵은 가닥이 ATP의 에너지로 가는 가닥에 붙었다 당겼다를 되풀이한다.",
+     "certainty": "fact",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "필라멘트 자체가 줄어드는 것이 아니라 겹치는 부분이 늘어 근육 전체가 짧아진다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Sliding_filament_theory&action=raw",
+     "evidence": "굵은 필라멘트가 가는 필라멘트를 지나 미끄러짐, 두 필라멘트 길이는 거의 일정, 1954년 앤드루 헉슬리 팀과 휴 헉슬리 팀이 따로 내놓음(Nature)"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B7%BC%EC%88%98%EC%B6%95&action=raw",
+     "evidence": "미오신·액틴 자체가 수축하는 것이 아니라 분자 사이 미끄러짐, ATP로 교차결합 주기 반복"
+    }
+   ],
+   "forbidden": [
+    "\"필라멘트 길이가 줄어든다\"",
+    "힌트에 \"활주\"·\"활주로\"",
+    "위치를 맞바꾼다"
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 10820,
+   "hash": "2d43ec320c4f7df0",
+   "grade": 5,
+   "path": "문화·예술 > 사진·디자인 > 산업 디자인",
+   "original": {
+    "question": "제품과 생산 체계를 설계할 때 자연의 과정이 굴러가는 방식을 본떠 지속 가능성을 높이려는 접근법은 무엇일까요?",
+    "answer": "크래들 투 크래들",
+    "also": [
+     "C2C",
+     "요람에서 요람으로"
+    ],
+    "hint": "이 표현은 1970년대에 발터 R. 슈타헬이 만들었습니다.",
+    "explain": "크래들 투 크래들은 제품이 이 설계 방향에 맞는지 살피는 인증 프로그램으로도 쓰였습니다. 이 프로그램은 독자적인 인증 체계로 시작했습니다."
+   },
+   "answerScope": {
+    "kind": "설계 접근법",
+    "mustDistinguish": [
+     "생체모방 — 자연의 구조·기능을 본뜨는 것. 여기는 버린 물질이 다시 원료(영양분)로 도는 설계"
+    ],
+    "finalAnswers": [
+     "크래들 투 크래들",
+     "C2C",
+     "요람에서 요람으로"
+    ]
+   },
+   "purpose": "이 답을 알면 친환경 제품 인증과 순환 경제 이야기를 이해할 때 도움이 된다",
+   "rewrite": [
+    "question",
+    "hint",
+    "explain"
+   ],
+   "locked": [],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q1·Q3",
+     "text": "자연의 과정이 굴러가는 방식을 본떠",
+     "why": "생체모방과 구별 안 됨",
+     "direction": "F1(버린 것이 다시 원료)로 순환을 분명히. \"요람에서 무덤까지\"(F2)는 힌트 몫이니 질문에는 쓰지 않기"
+    },
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "발터 R. 슈타헬이 만들었습니다",
+     "why": "이어지지 않음",
+     "direction": "F2(\"요람에서 무덤까지\"를 비튼 말)"
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "인증 프로그램",
+     "why": "무엇인지 알려 주지 않음",
+     "direction": "F3·F4"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "제품에 쓴 재료가 쓰레기가 되지 않고 다시 원료나 자연의 영양분으로 돌아가게 설계하는 방식이다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "\"요람에서 무덤까지\"라는 말을 비틀어, 끝이 무덤이 아니라는 뜻을 담았다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "재료를 금속·합성물처럼 계속 돌려 쓰는 것과, 쓰고 나면 분해돼 흙으로 가는 것으로 나눠 설계한다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "등급을 낮춰 재활용하다 결국 버리는 것(다운사이클링)을 피하려 한다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F5",
+     "role": "context",
+     "text": "2002년 브라운가르트와 맥도너가 같은 이름의 책을 냈다.",
+     "certainty": "claim",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Cradle-to-cradle_design&action=raw",
+     "evidence": "\"요람에서 무덤까지\"를 비튼 말, 재료를 순환하는 영양분으로 봄, 기술 영양분(반복 재사용)·생물 영양분(분해돼 흙으로), 2002년 브라운가르트·맥도너의 책"
+    }
+   ],
+   "forbidden": [
+    "질문·힌트에 \"요람에서 요람\" (정답 인정 답)",
+    "힌트에 \"크래들\""
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 9827,
+   "hash": "1a077257e13aabe1",
+   "grade": 5,
+   "path": "기술·의학 > 항공·우주 기술 > 로켓·발사체",
+   "original": {
+    "question": "두 성분이 맞닿는 순간 스스로 불이 붙는 로켓 추진제를 무엇이라고 할까요?",
+    "answer": "접촉점화성 추진제",
+    "also": [
+     "하이퍼골릭 추진제",
+     "하이퍼골릭",
+     "접촉점화 추진제"
+    ],
+    "hint": "상온에서 보관할 수 있는 장점이 있지만 독성과 부식성이 높습니다.",
+    "explain": "아폴로 달 착륙선에는 달 표면으로 내려갈 때 쓸 엔진과 달에서 다시 떠오를 때 쓸 엔진이 있었습니다. 두 엔진 모두 접촉점화성 추진제를 썼습니다. 성분이 서로 닿을 때 불이 붙는 한 가지 원리를 하강과 상승 양쪽에 쓴 겁니다."
+   },
+   "answerScope": {
+    "kind": "로켓 추진제 갈래",
+    "mustDistinguish": [
+     "자연발화성 물질 — 공기와 닿으면 타는 것. 여기는 두 추진제 성분끼리 닿으면 타는 것"
+    ],
+    "finalAnswers": [
+     "접촉점화성 추진제",
+     "하이퍼골릭 추진제",
+     "하이퍼골릭"
+    ]
+   },
+   "purpose": "이 답을 알면 로켓 엔진이 점화 장치 없이도 켜지는 원리를 설명할 때 도움이 된다",
+   "rewrite": [
+    "hint"
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "상온 보관 … 독성과 부식성",
+     "why": "여러 연료에 걸치는 성질",
+     "direction": "F1(불꽃 장치 없이 켜짐) — \"점화\" 낱말은 피하기"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이것을 쓰는 엔진은 불꽃을 내는 장치 없이도 두 성분이 만나면 켜져서, 여러 번 다시 켤 수 있다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "여러 번 엔진을 켜야 하는 로켓의 윗단에 쓰였다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "저장성 액체 추진제라고도 부른다.",
+     "certainty": "fact",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Hypergolic_propellant&action=raw",
+     "evidence": "별도 점화 장치 없이 믿을 만하게 여러 번 켤 수 있음, 상온 보관, 초기 ICBM과 여러 번 켜야 하는 상단에 사용"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%91%EC%B4%89%EC%A0%90%ED%99%94%EC%84%B1_%EC%B6%94%EC%A7%84%EC%A0%9C&action=raw",
+     "evidence": "연료와 산화제가 접촉하면 자연발화, 저장성 액체 추진제라고도 함"
+    }
+   ],
+   "forbidden": [
+    "힌트에 \"접촉\"·\"점화\"·\"하이퍼\""
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 8984,
+   "hash": "adc95f67985c12d3",
+   "grade": 2,
+   "path": "문화·예술 > 음악 이론·악기 > 관현악기",
+   "original": {
+    "question": "입으로 불면 통로가 바람을 이끌어 소리를 내는 목관악기로 틴 휘슬과 같은 계열에 속하는 것은 무엇일까요?",
+    "answer": "리코더",
+    "also": [],
+    "hint": "영어 이름의 뿌리는 ‘외우다’나 ‘되새기다’를 뜻하던 옛말입니다.",
+    "explain": "헨리 8세는 리코더를 연주했다고 알려져 있습니다. 사후에 작성된 소장품 목록에는 크기와 재료가 서로 다른 리코더가 실렸다고 합니다."
+   },
+   "answerScope": {
+    "kind": "악기",
+    "mustDistinguish": [
+     "플래절렛 — 같은 덕트 플루트. 리코더는 뒷면 엄지 구멍+앞면 일곱 구멍",
+     "틴 휘슬 — 구멍 6개"
+    ],
+    "finalAnswers": [
+     "리코더"
+    ]
+   },
+   "purpose": "이 답을 알면 학교에서 분 악기가 오래된 목관악기임을 말할 때 도움이 된다",
+   "rewrite": [
+    "question",
+    "hint",
+    "explain"
+   ],
+   "locked": [],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q1·Q3",
+     "text": "통로가 바람을 이끌어",
+     "why": "대표 특징이 없고 플래절렛을 밀어내지 못함",
+     "direction": "F1(앞 7 + 뒤 1 구멍, 세로)과 필요하면 F2"
+    },
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "‘외우다’나 ‘되새기다’",
+     "why": "악기 이름으로 안 이어짐",
+     "direction": "F3(플라스틱 학생용) 또는 F2(질문에 안 쓴 것)"
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "헨리 8세 … 소장품",
+     "why": "어떤 악기인지 얻는 것이 없음",
+     "direction": "F4·F5"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "세로로 부는 목관악기로, 앞면에 일곱 개, 뒷면에 엄지로 막는 한 개의 구멍이 있다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "초등학교 음악 시간에 흔히 부는 악기로, 소프라노용이 교육용으로 가장 많이 쓰인다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "학생용은 주로 플라스틱으로 찍어 만든다.",
+     "certainty": "fact",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "바로크 시대가 황금기여서 비발디, 바흐, 텔레만이 이 악기를 위해 곡을 썼다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "그 뒤 셈여림이 뚜렷한 음악이 유행하면서 플루트 등에 자리를 내줬다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A6%AC%EC%BD%94%EB%8D%94&action=raw",
+     "evidence": "세로로 부는 목관악기, 앞면 7개+뒷면 엄지 1개 구멍, 소프라노 리코더는 학교 교육용, 바로크 시대 전성기(비발디·바흐·텔레만), 고전주의 이후 플루트에 자리를 내줌"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Recorder_(musical_instrument)&action=raw",
+     "evidence": "엄지 구멍과 손가락 일곱 구멍으로 다른 덕트 플루트와 구별, 학생용은 주로 플라스틱"
+    }
+   ],
+   "forbidden": [
+    "힌트에 \"녹음\"·\"record\" (이름 노출)",
+    "\"헨리 8세 76개\" 곁가지"
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 11453,
+   "hash": "382e8603f3ac8442",
+   "grade": 2,
+   "path": "한국 > 한국 대중음악 > 아이돌·K팝",
+   "original": {
+    "question": "아이돌 음악 방송에서 공연을 마치자마자 카메라가 얼굴을 3초 안팎 동안 가까이 비추는 멤버를 무엇이라고 부를까요?",
+    "answer": "엔딩 요정",
+    "also": [],
+    "hint": "샤이니의 키는 카메라가 자신을 잡자 한 박자 늦게 거친 숨을 내쉬었습니다.",
+    "explain": "아이돌의 엔딩 요정은 창극 무대에도 등장했습니다. 소리꾼 김준수는 국립창극단의 《절창》에서 소리를 마친 뒤 숨을 거칠게 몰아쉬는 모습으로 그 장면을 재현했습니다."
+   },
+   "answerScope": {
+    "kind": "아이돌 방송 속 역할 이름",
+    "mustDistinguish": [
+     "센터 — 무대 가운데 서는 멤버. 여기는 곡이 끝난 직후 카메라에 잡히는 멤버"
+    ],
+    "finalAnswers": [
+     "엔딩 요정"
+    ]
+   },
+   "purpose": "이 답을 알면 음악 방송 끝의 클로즈업 장면을 부르는 말을 알아들을 때 도움이 된다",
+   "rewrite": [
+    "explain"
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "창극 무대에도 등장",
+     "why": "곁가지이고 왜 주목받는지 없음",
+     "direction": "F2 또는 F3"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "음악 방송 무대 마지막에 3초 안팎으로 클로즈업되는 멤버를 가리키며, 거친 숨과 아련한 눈빛이 전형적인 모습이다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "샤이니 키가 종이 팻말을 들거나 면봉으로 눈 밑을 다듬는 식으로 비틀면서, 후배 아이돌 사이에서 일종의 놀이가 됐다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "음악 방송 카메라 감독은 활동 기간 동안 멤버가 고르게 마지막 화면의 주인공이 되도록 맞춘다고 말한다.",
+     "certainty": "claim",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://www.newsis.com/view/NISX20210421_0001414865",
+     "evidence": "K팝에서 파생된 말, 음악 방송 마지막 3초 안팎 클로즈업되는 멤버, 숨 몰아쉬는 모습·눈빛, 샤이니 키 이후 종이 팻말·면봉 등 놀이가 됨"
+    },
+    {
+     "id": "S2",
+     "url": "https://www.elle.co.kr/article/1893227",
+     "evidence": "카메라 감독: 살아 있는 표정을 담으려 하고, 회차별로 모든 멤버가 고르게 엔딩의 주인공이 되도록 균형"
+    }
+   ],
+   "forbidden": [
+    "\"요정\"이라 부르는 까닭을 지어 쓰기(근거 문서 없음)",
+    "창극·김준수 이야기",
+    "시초를 특정 가수로 단정"
+   ],
+   "status": "ready"
+  }
+ ]
+}

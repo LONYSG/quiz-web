@@ -1,0 +1,1781 @@
+{
+ "done": true,
+ "rev": "r3",
+ "batch": "H2",
+ "cards": [
+  {
+   "rev": "r3",
+   "id": 10131,
+   "hash": "748779a283413d42",
+   "grade": 4,
+   "path": "문화·예술 > 미술·화가 > 서양 회화",
+   "original": {
+    "question": "벨기에 초현실주의 화가 르네 마그리트가 담배 파이프를 그려 그림과 실제 사물의 차이를 드러낸 작품은 무엇일까요?",
+    "answer": "이미지의 배반",
+    "also": [
+     "이것은 파이프가 아니다"
+    ],
+    "hint": "1929년에 그린 작품입니다.",
+    "explain": "《이미지의 배반》 속 파이프로는 담배를 피울 수 없습니다. 아무리 파이프처럼 보여도 그림은 실제 파이프가 할 수 있는 일을 할 수 없죠."
+   },
+   "answerScope": {
+    "kind": "그림 작품",
+    "mustDistinguish": [
+     "두 가지 신비 — 파이프 하나를 그린 이 작품이 아니라 그 뒤에 이 그림을 다시 끌어온 연작"
+    ],
+    "finalAnswers": [
+     "이미지의 배반",
+     "이것은 파이프가 아니다"
+    ]
+   },
+   "purpose": "이 답을 알면 그림 속 사물과 실제 사물을 헷갈리게 하는 현대미술·광고의 장난을 설명할 때 무엇을 말하는지 이해할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "locked": [
+    "question"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "1929년에 그린 작품입니다.",
+     "why": "연도로는 마그리트의 다른 작품과 갈리지 않음",
+     "direction": "F2로: 그림 아래 글이 그려진 물건을 부정한다(글귀 그대로 옮기지 않는다)"
+    },
+    {
+     "field": "explain",
+     "code": "E2",
+     "text": "그림은 실제 파이프가 할 수 있는 일을 할 수 없죠",
+     "why": "질문을 다시 풀어 말할 뿐",
+     "direction": "F3 또는 F4·F5로 새로 얻는 것을"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "벨기에 초현실주의 화가 르네 마그리트의 1929년 유화로, 담배 파이프 그림이다",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "파이프 그림 아래에 프랑스어 글씨가 적혀 있는데, 그 글은 위의 그림이 그 물건이 아니라고 말한다",
+     "certainty": "fact",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "마그리트는 \"내 파이프에 담배를 채울 수 있습니까? 아니죠, 그것은 재현일 뿐입니다. 파이프라고 써넣었다면 거짓말을 한 셈이었을 것\"이라고 말했다",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "미술가가 대상을 아무리 사실적으로 그려도 그것은 대상의 재현일 뿐 대상 자체가 될 수 없다는 뜻을 담았다",
+     "certainty": "claim",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F5",
+     "role": "context",
+     "text": "이 그림은 미국 로스앤젤레스 카운티 미술관에 걸려 있다",
+     "certainty": "fact",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=The_Treachery_of_Images&action=raw",
+     "evidence": "1929 painting of a tobacco pipe / could you stuff my pipe? … if I had written \"This is a pipe\", I'd have been lying / on display at LACMA"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%B4%EB%AF%B8%EC%A7%80%EC%9D%98_%EB%B0%B0%EB%B0%98&action=raw",
+     "evidence": "아래에 Ceci n'est pas une pipe 라고 쓰여 있음 / 재현일 뿐 대상 자체일 수는 없다고 역설"
+    }
+   ],
+   "forbidden": [
+    "힌트에 \"이것은 파이프가 아니다\" 글귀나 프랑스어 원문(인정 답)",
+    "힌트에 \"배반\" \"배신\" \"이미지\""
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 8698,
+   "hash": "f0da4822bb289bb5",
+   "grade": 1,
+   "path": "자연과학 > 동물 > 포유류",
+   "original": {
+    "question": "천적과 마주치면 가시가 난 등을 바깥으로 향하게 몸을 공처럼 마는 동물은 무엇일까요?",
+    "answer": "고슴도치",
+    "also": [],
+    "hint": "겨울잠도 자고 몸에 난 가시도 갈아 낍니다.",
+    "explain": "고슴도치의 등에는 털이 변해서 생긴 가시가 돋아 있습니다."
+   },
+   "answerScope": {
+    "kind": "동물",
+    "mustDistinguish": [
+     "가시두더지·호저 — 몸을 공처럼 마는 것과 속담으로 가른다"
+    ],
+    "finalAnswers": [
+     "고슴도치"
+    ]
+   },
+   "purpose": "이 답을 알면 \"제 새끼는 함함하다\"는 속담이 어떤 동물을 두고 하는 말인지 알고 쓸 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "겨울잠도 자고 몸에 난 가시도 갈아 낍니다.",
+     "why": "가시 있는 다른 동물에도 맞음",
+     "direction": "F2 속담(동물 이름은 빼고) 또는 F3 생김새"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "천적과 맞닥뜨리면 몸을 공처럼 말고 등의 가시로 자신을 지키는 야행성 포유동물이다",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "이 동물도 제 새끼는 털이 함함하다고 한다는 속담이 있다. 부모 눈에는 제 자식이 다 예뻐 보인다는 뜻이다",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "주둥이가 돼지처럼 뾰족하고 귀·다리·꼬리가 짧으며 몸집이 뭉툭하다",
+     "certainty": "fact",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B3%A0%EC%8A%B4%EB%8F%84%EC%B9%98&action=raw",
+     "evidence": "야행성, 몸을 둥글게 하여 가시털로 방어 / '고슴도치도 제 새끼 함함하다고 한다' 속담과 뜻 / 주둥이가 돼지처럼 뾰족, 귀·다리·꼬리가 짧다"
+    }
+   ],
+   "forbidden": [
+    "\"고슴도치\"(속담을 옮길 때도)",
+    "\"고슴\"",
+    "\"도치\""
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 10774,
+   "hash": "d2b9b734344981ec",
+   "grade": 4,
+   "path": "한국 > 한국 대중음악 > 1980년대 이전 가요",
+   "original": {
+    "question": "고려의 옛 궁터 만월대에서 달밤에 느낀 역사의 무상함을 가락으로 옮겨 1932년 음반으로 낸 가요는 무엇일까요?",
+    "answer": "황성옛터",
+    "also": [
+     "황성의 적"
+    ],
+    "hint": "느린 3박자 리듬의 곡입니다.",
+    "explain": "황성옛터는 공연의 막간 무대를 통해 퍼졌습니다. 일본 RCA 빅타레코드가 낸 첫 음반에는 제목이 ‘황성의 적’으로 찍혀 있었습니다."
+   },
+   "answerScope": {
+    "kind": "가요(노래 제목)",
+    "mustDistinguish": [
+     "황성의 달 — 일본 가곡, 만월대·이애리수로 가른다"
+    ],
+    "finalAnswers": [
+     "황성옛터",
+     "황성의 적"
+    ]
+   },
+   "purpose": "이 답을 알면 일제강점기 대중가요와 나라 잃은 설움을 이야기할 때 어떤 노래를 말하는지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "느린 3박자 리듬의 곡입니다.",
+     "why": "3박자 곡은 많아 좁혀지지 않음",
+     "direction": "F2 노랫말 또는 F3 부른 가수·금지 이야기"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "개성의 옛 궁터 만월대를 소재로 나라 잃은 슬픔을 그린 노래로, 왕평이 노랫말을 짓고 전수린이 곡을 붙였다",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "1절에는 \"폐허의 설운 회포를 말하여 주노나 / 아 외로운 저 나그네 홀로 잠 못 이뤄\"라는 노랫말이 나온다",
+     "certainty": "fact",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "이애리수가 불러 크게 유행시킨 노래다",
+     "certainty": "fact",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "context",
+     "text": "조선총독부가 이 노래를 금지했지만 오히려 더 불렸다고 한다",
+     "certainty": "claim",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%99%A9%EC%84%B1%EC%98%9B%ED%84%B0&action=raw",
+     "evidence": "왕평 작사, 전수린 작곡, 만월대 터를 보고 만듦 / 총독부가 금지·처벌했으나 더 부름"
+    },
+    {
+     "id": "S2",
+     "url": "https://encykorea.aks.ac.kr/Article/E0065215",
+     "evidence": "1절 가사 인용"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%B4%EC%95%A0%EB%A6%AC%EC%88%98&action=raw",
+     "evidence": "황성의 적이 공전의 히트, 막간에 부르며 유행"
+    }
+   ],
+   "forbidden": [
+    "\"황성\"",
+    "\"옛터\"(노랫말 첫 줄 \"황성 옛터에…\" 인용 금지)",
+    "\"荒城\""
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 8133,
+   "hash": "505bfa4e152dbff8",
+   "grade": 3,
+   "path": "인문·사회 > 세계 지리·국가·수도 > 랜드마크·지형",
+   "original": {
+    "question": "🐪🏜️☀️🏕️ — 이모지가 나타내는 나라·도시·명소는?",
+    "answer": "사하라 사막",
+    "also": [
+     "사하라"
+    ],
+    "hint": "아프리카 북부 · 세계에서 가장 큰 뜨거운 모래 땅",
+    "explain": "이모지: 낙타 · 모래 · 뜨거운 해 · 사막 텐트"
+   },
+   "answerScope": {
+    "kind": "사막(이모지 문항)",
+    "mustDistinguish": [
+     "아라비아 사막 — 아프리카 북부·대서양에서 홍해까지로 가른다"
+    ],
+    "finalAnswers": [
+     "사하라 사막",
+     "사하라"
+    ]
+   },
+   "purpose": "이 답을 알면 지도에서 아프리카 북부를 가로지르는 건조 지대가 어디인지 설명할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "locked": [
+    "hint",
+    "explain"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q3",
+     "text": "🐪🏜️☀️🏕️",
+     "why": "어느 더운 사막에나 맞음",
+     "direction": "이모지는 두고 F1의 가를 단서(대서양~홍해 / 아프리카)를 한 마디 더한다. 힌트의 \"가장 큰 뜨거운\"과 겹치지 않게"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "context",
+     "text": "서쪽은 대서양, 동쪽은 홍해까지 뻗어 북아프리카 대부분을 덮는다",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "core",
+     "text": "넓이 약 920만 km²로 세계에서 가장 큰 뜨거운 사막이며, 남극·북극 다음으로 세 번째로 넓은 사막이다",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "남쪽으로는 반건조 초원 지대인 사헬과 맞닿는다",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F4",
+     "role": "context",
+     "text": "유목민은 지구력과 속도가 좋은 단봉낙타를 가장 즐겨 쓴다",
+     "certainty": "fact",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Sahara&action=raw",
+     "evidence": "from Red Sea to Atlantic, covers much of North Africa / largest hot desert, third-largest desert / bounded by the Sahel / dromedary is the favourite animal of nomads"
+    }
+   ],
+   "forbidden": [
+    "\"사하라\"",
+    "\"Sahara\""
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 9021,
+   "hash": "08643d03ab45cc65",
+   "grade": 1,
+   "path": "생활·상식 > 생활 규칙·안전 > 재난·안전 수칙",
+   "original": {
+    "question": "종이로 만들어 한 번 쓰고 버리도록 한 음료 용기는 무엇일까요?",
+    "answer": "종이컵",
+    "also": [],
+    "hint": "두 개의 밑바닥에 구멍을 내고 실로 이으면, 한쪽에서 속삭이는 말을 다른 쪽에서 듣는 장난감 전화기가 됩니다.",
+    "explain": "20세기 초에는 학교 수도꼭지나 기차의 물통 곁에 여러 사람이 함께 쓰는 잔이 있었습니다. 보스턴의 발명가 로런스 루엘런은 공유한 잔으로 세균이 퍼질까 걱정했습니다. 그가 1907년에 만든 일회용 컵 제품은 처음에 ‘헬스 컵’으로 불렸습니다."
+   },
+   "answerScope": {
+    "kind": "일회용 음료 용기",
+    "mustDistinguish": [
+     "종이팩 — 위가 트여 바로 따라 받아 마시는 그릇(자판기·정수기 곁)인지로 가른다"
+    ],
+    "finalAnswers": [
+     "종이컵"
+    ]
+   },
+   "purpose": "이 답을 알면 일회용품 이야기를 할 때 자판기·카페에서 쓰는 그 그릇을 가리켜 말할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "locked": [
+    "hint",
+    "explain"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q3",
+     "text": "종이로 만들어 한 번 쓰고 버리도록 한 음료 용기",
+     "why": "종이팩도 조건을 채움",
+     "direction": "F2·F3로: 자판기에서 커피를 받아 그대로 마시는 모양이라는 것"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "종이로 만든 일회용 그릇으로, 액체가 스며들지 않게 플라스틱이나 왁스로 코팅한다",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "흔히 쓰는 자판기 크기는 6.5온스, 180ml다",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "미국에서는 얼음으로 식힌 물 자판기에서 일회용으로 물을 받아 마시는 데 쓰며 널리 퍼졌다",
+     "certainty": "fact",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A2%85%EC%9D%B4%EC%BB%B5&action=raw",
+     "evidence": "종이로 만든 일회용 컵, 플라스틱·왁스 코팅 / 자판기 사이즈 6.5온스 180ml"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Paper_cup&action=raw",
+     "evidence": "ice-cooled water vending machine with disposable cups"
+    }
+   ],
+   "forbidden": [
+    "\"종이컵\"",
+    "\"종이잔\"",
+    "\"컵\" 글자",
+    "\"실 전화기\"(힌트와 겹침)"
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 8957,
+   "hash": "e9a338b71f1fc1f9",
+   "grade": 1,
+   "path": "스포츠·게임 > 농구·배구·기타 구기 > 농구",
+   "original": {
+    "question": "경기장에서 목소리와 동작으로 관중의 응원을 이끌며 팀을 북돋우는 사람은 누구일까요?",
+    "answer": "치어리더",
+    "also": [
+     "응원단원"
+    ],
+    "hint": "미식축구와 농구 경기에서 특히 자주 볼 수 있습니다.",
+    "explain": "프린스턴대를 졸업한 토머스 피블스는 미네소타로 옮겨 갔습니다. 그곳에서 미네소타대에 관중이 함께 응원하는 방식을 소개했습니다."
+   },
+   "answerScope": {
+    "kind": "응원 역할",
+    "mustDistinguish": [
+     "응원단장 — 춤·점프·응원 수술이 있는지로 가른다"
+    ],
+    "finalAnswers": [
+     "치어리더"
+    ]
+   },
+   "purpose": "이 답을 알면 미국식 응원이 구호에서 춤·곡예로 어떻게 넓어졌는지 이해할 수 있다",
+   "rewrite": [
+    "question",
+    "explain"
+   ],
+   "locked": [
+    "hint"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q3",
+     "text": "목소리와 동작으로 관중의 응원을 이끌며",
+     "why": "응원단장과 가를 단서 없음",
+     "direction": "F1·F2로: 수술을 흔들며 춤추고 점프하는 모습"
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "토머스 피블스는 미네소타로 옮겨 갔습니다",
+     "why": "인물 이주담이 길고 뜻과 안 이어짐",
+     "direction": "F3·F4로: 구호를 외치던 남학생 응원에서 춤·곡예로"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "팀을 응원하며 구호 외치기부터 춤·점프·텀블링·스턴트까지 하는 사람이다",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "응원할 때 폼폼(응원 수술)을 흔든다",
+     "certainty": "fact",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "1898년 미네소타대 학생 조니 캠벨이 관중의 구호를 이끈 것이 시초로 꼽히며, 곧 남학생 6명의 구호 담당 조가 만들어졌다",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "여학생은 1923년 미네소타대에서 참여가 허용됐고, 1940년대 남학생이 전쟁에 징집되면서 크게 늘었다",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F5",
+     "role": "significance",
+     "text": "2016년 국제올림픽위원회가 국제치어연맹을 인정해 치어리딩을 스포츠로 보게 됐다",
+     "certainty": "fact",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Cheerleading&action=raw",
+     "evidence": "from chanting slogans to intense physical activity; tumbling, dance, jumps, stunting / Johnny Campbell 1898 … yell leader squad of six male students / 1923 women permitted; 1940s opportunity for women / IOC recognized ICU in 2016"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Pom-pom&action=raw",
+     "evidence": "pom-poms are shaken by cheerleaders"
+    }
+   ],
+   "forbidden": [
+    "\"치어\" \"cheer\"",
+    "\"응원단장\"을 답처럼 쓰기"
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 7630,
+   "hash": "201a1071aea9a9ec",
+   "grade": 2,
+   "path": "한국 > 한국 지리 > 행정구역·도시",
+   "original": {
+    "question": "🌊🌉🐟🚢 — 이모지가 나타내는 나라·도시·명소는?",
+    "answer": "부산",
+    "also": [
+     "부산광역시",
+     "부산시"
+    ],
+    "hint": "대한민국 남동쪽 · 항구 도시",
+    "explain": "이모지: 바다 · 광안대교 · 생선 · 배"
+   },
+   "answerScope": {
+    "kind": "도시(이모지 문항)",
+    "mustDistinguish": [
+     "여수·샌프란시스코 — 부산에만 있는 이름(자갈치시장·해운대·국제영화제)으로 가른다"
+    ],
+    "finalAnswers": [
+     "부산",
+     "부산광역시",
+     "부산시"
+    ]
+   },
+   "purpose": "이 답을 알면 국내 제2의 도시이자 큰 항구가 어디인지 설명할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "locked": [
+    "hint",
+    "explain"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q3",
+     "text": "🌊🌉🐟🚢",
+     "why": "다리 있는 항구 도시 어디에나 맞음",
+     "direction": "이모지는 두고 F1~F3 중 하나를 한 마디 더한다. 힌트의 \"남동쪽 항구\"와 겹치지 않게"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "context",
+     "text": "자갈치시장은 이 도시를 대표하는 어시장이다",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "해운대해수욕장은 이 도시에 있는 국내 최대 규모의 해수욕장이다",
+     "certainty": "fact",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "1996년부터 열린 국제영화제가 있고, 유네스코 영화 창의도시다",
+     "certainty": "fact",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "core",
+     "text": "서울에 이어 인구가 두 번째로 많고, 한국전쟁 때 임시 수도였다",
+     "certainty": "fact",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9E%90%EA%B0%88%EC%B9%98%EC%8B%9C%EC%9E%A5&action=raw",
+     "evidence": "부산을 대표하는 어시장"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%B4%EC%9A%B4%EB%8C%80%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5&action=raw",
+     "evidence": "대한민국 최대규모의 해수욕장"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C&action=raw",
+     "evidence": "1996 국제영화제, 2014 영화 창의도시 / 두 번째 인구, 임시 수도"
+    }
+   ],
+   "forbidden": [
+    "\"부산\"",
+    "\"Busan\""
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 4772,
+   "hash": "11ea4e9ffe400306",
+   "grade": 3,
+   "path": "스포츠·게임 > 야구 > MLB",
+   "original": {
+    "question": "인종 장벽 때문에 메이저·마이너리그에서 배제된 흑인 야구 선수들이 뛰던 미국 리그들의 통칭은 무엇일까요?",
+    "answer": "니그로 리그",
+    "also": [
+     "니그로 리그 베이스볼"
+    ],
+    "hint": "기록이 통합된 뒤 조시 깁슨이 통산 최고 타율 .372로 올라섰습니다.",
+    "explain": "메이저리그는 2020년 12월 일곱 리그를 메이저리그로 분류한다고 발표했습니다. 1920~1948년에 뛴 약 3,400명이 대상입니다."
+   },
+   "answerScope": {
+    "kind": "야구 리그 통칭",
+    "mustDistinguish": [
+     "마이너리그 — 인종 장벽으로 따로 운영된 흑인 리그"
+    ],
+    "finalAnswers": [
+     "니그로 리그",
+     "니그로 리그 베이스볼"
+    ]
+   },
+   "purpose": "이 답을 알면 재키 로빈슨이 깬 인종 장벽이 어떤 것이었는지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "조시 깁슨이 통산 최고 타율 .372로",
+     "why": "깁슨을 모르면 안 이어짐",
+     "direction": "F1로: 재키 로빈슨이 메이저리그에 가기 전에 뛴 곳"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "재키 로빈슨은 1947년 브루클린 다저스에서 데뷔하기 전, 이 리그의 캔자스시티 모나크스에서 뛰었다",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "19세기 말부터 메이저리그와 산하 리그에서 흑인을 배제하는 \"컬러 라인\"이 생겨 따로 팀과 리그를 꾸렸다",
+     "certainty": "fact",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "1940년대 후반 메이저리그의 인종 통합이 시작되자 차츰 쇠퇴했다",
+     "certainty": "fact",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Jackie_Robinson&action=raw",
+     "evidence": "signed with Kansas City Monarchs of the Negro leagues (1945), debut 1947"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Negro_league_baseball&action=raw",
+     "evidence": "baseball color line excluding African Americans / after integration began, quality slowly deteriorated"
+    }
+   ],
+   "forbidden": [
+    "\"니그로\"",
+    "\"Negro\"",
+    "\"흑인 리그\"를 답으로 암시하는 조합"
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 20,
+   "hash": "d0957f4a79cf53e7",
+   "grade": 2,
+   "path": "인문·사회 > 세계 지리·국가·수도 > 랜드마크·지형",
+   "original": {
+    "question": "자유의 여신상이 리버티섬에 서 있는 미국 도시의 영어 이름은 무엇일까요?",
+    "answer": "New York",
+    "also": [
+     "뉴욕",
+     "new york city"
+    ],
+    "hint": "타임스 스퀘어와 맨해튼 금융가 월가로 알려진 미국 최대 인구 도시입니다.",
+    "explain": "여신상 받침대를 지을 돈은 퓰리처의 모금 운동을 통해 미국 국민의 기부로 마련했습니다."
+   },
+   "answerScope": {
+    "kind": "도시",
+    "mustDistinguish": [
+     "저지시티 — 리버티섬에 가깝지만 다른 도시. 유엔 본부·타임스 스퀘어가 있는 곳"
+    ],
+    "finalAnswers": [
+     "뉴욕",
+     "New York",
+     "new york city"
+    ]
+   },
+   "purpose": "이 답을 알면 미국 최대 도시의 이름이 어디서 왔는지 설명할 수 있다",
+   "rewrite": [
+    "question",
+    "explain"
+   ],
+   "locked": [
+    "hint"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q8",
+     "text": "미국 도시의 영어 이름은 무엇일까요?",
+     "why": "번역 문제가 됨",
+     "direction": "\"미국 도시는 어디일까요?\"로. 가를 말은 F1·F2(힌트의 타임스 스퀘어·월가는 빼고)"
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "받침대를 지을 돈은 퓰리처의 모금 운동",
+     "why": "도시에 대해 새로 얻는 것 없음",
+     "direction": "F3·F4로 이름의 내력"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "미국에서 인구가 가장 많은 도시로, 자유의 여신상이 있다",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "유엔 본부가 있는 도시다",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "네덜란드인이 세운 정착지로 처음 이름은 뉴암스테르담이었다",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "1664년 영국이 점령한 뒤, 영국 왕 찰스 2세에게서 이 땅을 받은 동생 요크 공(뒤의 제임스 2세)의 이름을 따 새 이름이 붙었다",
+     "certainty": "fact",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%89%B4%EC%9A%95&action=raw",
+     "evidence": "미국에서 가장 인구가 많은 도시 / 유엔 본부가 있다 / 1626년 뉴암스테르담이라는 지명"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=New_York_City&action=raw",
+     "evidence": "1664 named in honor of the Duke of York"
+    }
+   ],
+   "forbidden": [
+    "질문에 \"뉴욕\" \"New York\" \"뉴요크\"",
+    "질문에 \"타임스 스퀘어\" \"월가\"(힌트와 겹침)"
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 10675,
+   "hash": "94157c402d7ebc9b",
+   "grade": 4,
+   "path": "스포츠·게임 > 올림픽·국제대회 > 동계 올림픽",
+   "original": {
+    "question": "스키점프에서 공중에 뜬 뒤 스키 앞쪽을 좌우로 벌려 공기 저항에 유리한 모양을 만드는 기술은 무엇일까요?",
+    "answer": "V자 비행법",
+    "also": [
+     "V자 점프",
+     "V 스타일",
+     "V자 스타일",
+     "브이자 비행법"
+    ],
+    "hint": "이 기술이 보급되기 전에는 두 스키를 나란히 두는 자세가 기준이었습니다.",
+    "explain": "V자 비행법은 초기에 이를 쓴 선수가 심판에게 낮은 점수를 받기도 했습니다. 1990년대 중반에는 선수들이 두루 쓰는 주류 기술이 됐습니다."
+   },
+   "answerScope": {
+    "kind": "스키점프 자세 기술",
+    "mustDistinguish": [
+     "텔레마크 — 착지 자세. 공중에서 스키를 벌리는 자세로 가른다"
+    ],
+    "finalAnswers": [
+     "V자 비행법",
+     "V자 점프",
+     "V 스타일",
+     "V자 스타일",
+     "브이자 비행법",
+     "V 테크닉"
+    ]
+   },
+   "purpose": "이 답을 알면 겨울올림픽 스키점프 중계에서 선수가 왜 스키를 벌리는지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "두 스키를 나란히 두는 자세가 기준",
+     "why": "질문의 뒷면일 뿐",
+     "direction": "F1로: 승리를 뜻하는 손가락 모양을 떠올리게"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "검지와 가운뎃손가락을 벌려 펴는 손짓은 \"승리(Victory)\"를 뜻하는 표시로 쓰인다. 공중에서 벌린 두 스키가 그 손가락 모양이 된다",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "스키 끝을 바깥으로 벌려 공기역학적으로 매우 유리한 모양을 만든다",
+     "certainty": "fact",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "스웨덴의 얀 보클뢰브 등이 낮은 자세 점수를 받으면서도 고집해 1990년대 초에야 심판에게 인정받았다",
+     "certainty": "fact",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=V_sign&action=raw",
+     "evidence": "index and middle fingers raised and parted to make a V shape; victory sign (스키 연결은 sj의 V shape)"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Ski_jumping_techniques&action=raw",
+     "evidence": "ski tips spread outwards; up to ten percent more / recognised as valid by judges in the early 1990s"
+    }
+   ],
+   "forbidden": [
+    "\"V\" \"브이\"",
+    "\"Victory\"의 첫 글자를 강조하는 표현"
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 4844,
+   "hash": "535c196c027eb31d",
+   "grade": 2,
+   "path": "기술·의학 > 컴퓨터·인터넷 > 하드웨어",
+   "original": {
+    "question": "전원을 꺼도 내용이 남고 전기로 지우고 다시 쓸 수 있어, USB 드라이브와 SSD에 쓰이는 저장 매체는 무엇일까요?",
+    "answer": "플래시 메모리",
+    "also": [],
+    "hint": "도시바의 마스오카 후지오가 1980년에 발명했습니다.",
+    "explain": "이름은 내용을 지우는 과정이 카메라의 섬광을 떠올리게 한다며 동료 아리이즈미 쇼지가 붙였다고 합니다."
+   },
+   "answerScope": {
+    "kind": "저장 매체",
+    "mustDistinguish": [
+     "EEPROM — 플래시는 블록 단위로 지운다. USB·SSD에 쓰임"
+    ],
+    "finalAnswers": [
+     "플래시 메모리"
+    ]
+   },
+   "purpose": "이 답을 알면 USB·SSD·메모리 카드가 전원 없이 자료를 간직하는 까닭을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "마스오카 후지오가 1980년에 발명",
+     "why": "모르는 사람에게 안 이어짐",
+     "direction": "F1(낸드·노어) 또는 F2(카메라·스마트폰 메모리 카드)"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "크게 낸드(NAND)형과 노어(NOR)형 두 가지가 있다",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "디지털카메라나 휴대전화에 꽂는 SD 메모리 카드와 스마트폰 저장 공간에도 쓰인다",
+     "certainty": "fact",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "데이터를 블록(묶음) 단위로 지운다",
+     "certainty": "fact",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%94%8C%EB%9E%98%EC%8B%9C_%EB%A9%94%EB%AA%A8%EB%A6%AC&action=raw",
+     "evidence": "두 가지 주요 유형 NOR, NAND"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Flash_memory&action=raw",
+     "evidence": "used in memory cards, smartphones, digital cameras / erased in sectors or blocks"
+    }
+   ],
+   "forbidden": [
+    "\"플래시\" \"flash\" \"섬광\"",
+    "\"낸드 플래시\"처럼 답 글자를 붙인 말"
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 7557,
+   "hash": "60273cd3558b84e9",
+   "grade": 1,
+   "path": "문화·예술 > 만화·웹툰 > 한국 만화·웹툰",
+   "original": {
+    "question": "🦈👶🎵👪 — 이모지가 나타내는 한국 만화·애니메이션은?",
+    "answer": "아기상어",
+    "also": [
+     "핑크퐁 아기상어",
+     "상어가족",
+     "핑크퐁"
+    ],
+    "hint": "2016년 전 세계 어린이가 따라 춘 율동 동요",
+    "explain": "이모지: 상어 · 아기 · 노래 · 가족"
+   },
+   "answerScope": {
+    "kind": "동요(이모지 문항)",
+    "mustDistinguish": [
+     "핑크퐁 — 노래를 만든 브랜드·캐릭터. 묻는 것은 노래"
+    ],
+    "finalAnswers": [
+     "아기상어",
+     "핑크퐁 아기상어",
+     "상어가족"
+    ]
+   },
+   "purpose": "이 답을 알면 한국에서 만든 동요가 세계적으로 퍼진 사례를 말할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "locked": [
+    "hint",
+    "explain"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q5",
+     "text": "한국 만화·애니메이션은?",
+     "why": "정답은 동요",
+     "direction": "F1로: 묻는 종류를 \"동요(노래)는?\"으로. 이모지는 그대로"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "더핑크퐁컴퍼니가 만든 어린이 노래 콘텐츠다",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "상어 가족이 차례로 나오는 노래로 율동과 함께 널리 퍼졌고, 핑크퐁 판은 2016년에 공개됐다",
+     "certainty": "fact",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%83%81%EC%96%B4_%EA%B0%80%EC%A1%B1&action=raw",
+     "evidence": "더핑크퐁컴퍼니의 노래 콘텐츠"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Baby_Shark&action=raw",
+     "evidence": "family of sharks, Pinkfong version June 2016"
+    }
+   ],
+   "forbidden": [
+    "\"상어\" \"아기\" \"Shark\"",
+    "\"핑크퐁\"(인정 답에서 뺀 말이지만 답을 드러냄)"
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 5074,
+   "hash": "742ac24df8786ad3",
+   "grade": 1,
+   "path": "스포츠·게임 > 올림픽·국제대회 > 하계 올림픽",
+   "original": {
+    "question": "2009년 남자 100m에서 9초 58의 세계 기록을 세운 자메이카 단거리 육상 선수는 누구일까요?",
+    "answer": "우사인 볼트",
+    "also": [
+     "볼트",
+     "유세인 볼트"
+    ],
+    "hint": "처음에는 크리켓에 관심이 많았지만, 고등학교 코치가 빠른 발을 보고 육상을 권했습니다.",
+    "explain": "2018년 노르웨이 축구 클럽에서 훈련한 뒤 친선 경기에 공격수로 뛰었습니다. 자신의 육상 기록을 빗댄 '9.58'이라는 등번호를 달았습니다."
+   },
+   "answerScope": {
+    "kind": "육상 선수",
+    "mustDistinguish": [
+     "요한 블레이크 — 9초58 세계 기록 보유자가 아님"
+    ],
+    "finalAnswers": [
+     "우사인 볼트",
+     "볼트",
+     "유세인 볼트"
+    ]
+   },
+   "purpose": "이 답을 알면 단거리 세계 기록 이야기에서 기준이 되는 선수를 말할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "크리켓에 관심이 많았지만",
+     "why": "모르는 사람에게 안 이어짐",
+     "direction": "F1·F2로: 번개 별명과 번개 자세"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "번개처럼 빠르다는 뜻의 \"번개\"가 들어간 별명으로 불린다",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "우승 뒤 번개를 쏘는 듯한 자세가 상징 세리머니이고, 동상도 그 자세로 세워졌다",
+     "certainty": "fact",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9A%B0%EC%82%AC%EC%9D%B8_%EB%B3%BC%ED%8A%B8&action=raw",
+     "evidence": "'라이트닝 볼트' 별명, 번개 같이 빠르다는 뜻"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Usain_Bolt&action=raw",
+     "evidence": "signature \"lightning bolt\" pose; statue"
+    }
+   ],
+   "forbidden": [
+    "\"볼트\" \"Bolt\"",
+    "\"라이트닝 볼트\"",
+    "\"우사인\" \"유세인\""
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 7292,
+   "hash": "abce18967b4ff329",
+   "grade": 3,
+   "path": "한국 > 한국 지리 > 지역 특산·별칭",
+   "original": {
+    "question": "인삼 특산지로 이름난 경북 영주시의 읍입니다. 소백산 자락에 자리한 이 고장은 어디일까요?",
+    "answer": "풍기",
+    "also": [
+     "풍기읍",
+     "영주 풍기"
+    ],
+    "hint": "인삼 외에 인견 직물도 특산물로 알려져 있습니다.",
+    "explain": "이곳 군수였던 주세붕은 1543년 백운동서원을 세웠습니다. 한국 최초의 서원인 이곳은 오늘날 소수서원으로 불립니다."
+   },
+   "answerScope": {
+    "kind": "읍(땅 이름)",
+    "mustDistinguish": [
+     "순흥 — 소수서원이 있는 곳은 순흥면. 풍기는 인삼·인견의 읍"
+    ],
+    "finalAnswers": [
+     "풍기",
+     "풍기읍",
+     "영주 풍기"
+    ]
+   },
+   "purpose": "이 답을 알면 \"풍기인삼\"의 풍기가 어디이고 왜 인삼으로 이름났는지 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "이곳 군수였던 주세붕은 … 백운동서원",
+     "why": "순흥면의 서원 이야기가 전부",
+     "direction": "F1~F3로: 읍 자체의 인삼·피란지 이야기. 서원은 빼기"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "이 지역의 인삼 재배 전통은 조선시대 풍기군수 주세붕과 관련되어 전해진다",
+     "certainty": "legend",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "이곳은 한국 인삼 재배지로 전국에 알려졌고, 인삼 시장은 국내 주요 인삼 거래지 가운데 하나다",
+     "certainty": "fact",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "예언서 《정감록》이 전쟁과 굶주림을 피할 곳으로 꼽은 열 곳(십승지)에 이곳 금계촌이 들어 있다",
+     "certainty": "claim",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "context",
+     "text": "옛날에는 풍기군이었고 1914년 영주군에 합쳐졌다",
+     "certainty": "fact",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%98%81%EC%A3%BC%ED%92%8D%EA%B8%B0%EC%9D%B8%EC%82%BC%EC%B6%95%EC%A0%9C&action=raw",
+     "evidence": "재배 전통이 주세붕과 관련되어 전해짐"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Punggi&action=raw",
+     "evidence": "known for ginseng; one of major trading centres"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8B%AD%EC%8A%B9%EC%A7%80&action=raw",
+     "evidence": "십승지는 풍기의 금계촌 … 피난처로 생각"
+    },
+    {
+     "id": "S4",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%92%8D%EA%B8%B0%EA%B5%B0&action=raw",
+     "evidence": "1914년 영주군에 합병"
+    }
+   ],
+   "forbidden": [
+    "해설에서 \"이곳 군수\"처럼 읍에 군수가 있는 것처럼 쓰기(옛 풍기군)",
+    "인견이 시작된 내력(확인 못 함)"
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 2145,
+   "hash": "8877bfeb389e3937",
+   "grade": 2,
+   "path": "스포츠·게임 > 보드게임·카드게임 > 화투·카드",
+   "original": {
+    "question": "오늘날 점술에도 쓰이지만 원래 목적은 게임이었으며, 15세기 중반부터 유럽에서 쓰인 카드 묶음은 무엇일까요?",
+    "answer": "타로",
+    "also": [
+     "타로 카드",
+     "타롯",
+     "타롯 카드"
+    ],
+    "hint": "북부 이탈리아의 페라라와 밀라노에서 처음 나타났습니다.",
+    "explain": "현존하는 가장 오래된 타로 카드는 15세기 중반 밀라노 공국의 통치자들을 위해 그린 비스콘티스포르차 타로입니다."
+   },
+   "answerScope": {
+    "kind": "카드 묶음",
+    "mustDistinguish": [
+     "트럼프(플레잉 카드) — 점술에도 쓰이고 바보·죽음 같은 그림 카드가 따로 있는 것으로 가른다"
+    ],
+    "finalAnswers": [
+     "타로",
+     "타로 카드"
+    ]
+   },
+   "purpose": "이 답을 알면 점집에서 쓰는 카드가 원래는 놀이 카드였다는 것을 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "페라라와 밀라노에서 처음",
+     "why": "도시 이름은 안 이어짐",
+     "direction": "F1로: 바보·연인·죽음 그림 카드"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "\"바보\", \"연인\", \"죽음\", \"매달린 사람\" 같은 그림 카드가 들어 있다",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "점술에서 \"대 아르카나\"라고 부르는 22장의 카드가 있다",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "18세기 후반 이전에 점을 치는 데 썼다는 역사적 증거는 없다",
+     "certainty": "fact",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%83%80%EB%A1%9C&action=raw",
+     "evidence": "대 아르카나 22장 목록 / 22장은 대 아르카나 / 점술 사용 증거 전무"
+    }
+   ],
+   "forbidden": [
+    "\"타로\" \"타롯\" \"tarot\"",
+    "\"타로키\""
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 8828,
+   "hash": "5b2c5b79e7cc429b",
+   "grade": 1,
+   "path": "스포츠·게임 > e스포츠·비디오게임 > 콘솔 게임",
+   "original": {
+    "question": "포켓몬 시리즈와 닌텐도를 대표하는 캐릭터로 천둥의 돌을 만나면 라이츄로 진화하는 포켓몬은 무엇일까요?",
+    "answer": "피카츄",
+    "also": [
+     "피카추",
+     "Pikachu"
+    ],
+    "hint": "시리즈 초창기에는 삐삐도 이 캐릭터와 함께 홍보 마스코트로 선정됐습니다.",
+    "explain": "이름에는 전기 불꽃과 쥐의 울음소리를 흉내 낸 일본어가 들어 있습니다. 그런데 초대 캐릭터의 볼을 디자인할 때 본보기로 삼은 동물은 쥐가 아니라 다람쥐였습니다."
+   },
+   "answerScope": {
+    "kind": "포켓몬",
+    "mustDistinguish": [
+     "라이츄 — 진화 뒤의 모습. 노란 몸·번개 꼬리·빨간 볼은 진화 전"
+    ],
+    "finalAnswers": [
+     "피카츄",
+     "피카추",
+     "Pikachu"
+    ]
+   },
+   "purpose": "이 답을 알면 닌텐도·포켓몬의 대표 마스코트를 말할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "삐삐도 … 마스코트로 선정",
+     "why": "모르는 사람에게 안 이어짐",
+     "direction": "F1로 생김새"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "노란 몸에 번개 모양 꼬리, 빨간 볼주머니가 있는 전기 타입 쥐 모양 캐릭터다",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "긴 귀의 끝이 검다",
+     "certainty": "fact",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Pikachu&action=raw",
+     "evidence": "large yellow mouse, lightning bolt-shaped tail, red cheek sacs / long pointed ears that end in black tips"
+    }
+   ],
+   "forbidden": [
+    "\"피카\" \"Pika\"",
+    "\"라이츄\"(질문에 있음)"
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 9382,
+   "hash": "88b612e4edd9628d",
+   "grade": 1,
+   "path": "기술·의학 > 항공·우주 기술 > 항공기",
+   "original": {
+    "question": "큰 천 주머니 속 공기를 데워 바구니에 탄 사람을 하늘로 띄우는 탈것은 무엇일까요?",
+    "answer": "열기구",
+    "also": [],
+    "hint": "1783년 9월에는 사람을 태우지 않고 공개 비행을 했습니다.",
+    "explain": "공개 비행을 한 지 두 달쯤 지난 1783년 11월, 이번에는 사람이 탄 채 자유롭게 날았습니다. 그 첫 유인 자유 비행에 드 로지에와 다를랑드 후작이 올랐습니다."
+   },
+   "answerScope": {
+    "kind": "탈것",
+    "mustDistinguish": [
+     "비행선 — 추진 장치 없이 바람에 맡겨 난다"
+    ],
+    "finalAnswers": [
+     "열기구"
+    ]
+   },
+   "purpose": "이 답을 알면 더운 공기가 가벼워 뜨는 원리를 생활 속 예로 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "1783년 9월에는 … 공개 비행",
+     "why": "연도·무인 비행은 안 이어짐",
+     "direction": "F1·F2로 버너와 바람"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "타는 자리 위의 버너에서 프로판 가스 불꽃을 뿜어 주머니 속 공기를 데운다",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "프로펠러 같은 추진 장치 없이 보통 바람에 몸을 맡겨 이동한다",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "프랑스의 몽골피에 형제가 설계한 것으로 첫 유인 자유 비행을 했다",
+     "certainty": "fact",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%97%B4%EA%B8%B0%EA%B5%AC&action=raw",
+     "evidence": "버너가 장착, 프로판 가스로 불 / 바람에 기체를 맡겨 추진력을 얻음 / 몽골피에 형제가 설계·제작"
+    }
+   ],
+   "forbidden": [
+    "\"열기구\" \"기구\"",
+    "\"열\"+\"구\" 글자를 붙인 말"
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 1195,
+   "hash": "f270812e8cb16799",
+   "grade": 4,
+   "path": "인문·사회 > 정치·법 상식 > 헌법·법 개념",
+   "original": {
+    "question": "행위 당시 죄가 아니었던 일을 나중에 만든 법으로 거슬러 처벌할 수 없다는 원칙은 무엇일까요?",
+    "answer": "소급입법 금지",
+    "also": [
+     "소급입법 금지의 원칙",
+     "소급효 금지",
+     "형벌불소급",
+     "불소급의 원칙",
+     "법률불소급",
+     "소급효 금지 원칙",
+     "법률 불소급의 원칙"
+    ],
+    "hint": "헌법 제13조는 이런 방식으로 참정권을 제한하거나 재산권을 빼앗는 것도 막고 있습니다.",
+    "explain": "이 원칙을 담은 헌법 제13조에는 같은 범죄로 거듭 처벌받지 않으며, 친족의 행위로 불이익을 받지 않는다는 내용도 있습니다."
+   },
+   "answerScope": {
+    "kind": "법 원칙",
+    "mustDistinguish": [
+     "죄형법정주의 — 더 큰 원칙. 답은 그 가운데 \"나중 법으로 거슬러 처벌 못 함\""
+    ],
+    "finalAnswers": [
+     "형벌불소급의 원칙",
+     "소급입법 금지",
+     "소급입법 금지의 원칙",
+     "소급효 금지",
+     "형벌불소급",
+     "불소급의 원칙",
+     "법률불소급",
+     "소급효 금지 원칙",
+     "법률 불소급의 원칙",
+     "사후법 금지"
+    ]
+   },
+   "purpose": "이 답을 알면 처벌을 소급하자는 뉴스가 왜 위헌 논란이 되는지 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "거듭 처벌받지 않으며, 친족의 행위로 불이익",
+     "why": "같은 조문의 다른 원칙 나열",
+     "direction": "F1~F3로: 왜 필요한가(예측·법적 안정성, 국가의 자의 막기), 형을 무겁게 하는 것도 금지"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "행위 때 적법했던 일을 뒤에 만든 법으로 처벌하는 것뿐 아니라, 그런 방법으로 형을 더 무겁게 하는 것도 금지한다",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "무엇이 처벌되는지 국민이 미리 알 수 있어야 법적 안정성이 지켜지고, 국가가 형벌권을 마음대로 휘두르지 못한다",
+     "certainty": "fact",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "\"법률이 없으면 범죄도 형벌도 없다\"는 죄형법정주의에서 갈라져 나온 원칙이다",
+     "certainty": "fact",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B2%95%EB%A5%A0_%EB%B6%88%EC%86%8C%EA%B8%89%EC%9D%98_%EC%9B%90%EC%B9%99&action=raw",
+     "evidence": "형을 가중하는 것도 금지"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A3%84%ED%98%95%EB%B2%95%EC%A0%95%EC%A3%BC%EC%9D%98&action=raw",
+     "evidence": "헌재: 예측가능한 형식, 법적 안정성, 자의적 행사로부터 보장 (죄형법정주의 설명) / 파생 원칙: 소급효금지의 원칙"
+    }
+   ],
+   "forbidden": [
+    "해설에서 판례 변경·보안처분처럼 예외가 갈리는 영역을 단정하기",
+    "\"모든 소급입법이 금지된다\"는 단정"
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 5625,
+   "hash": "8518bf9a48512617",
+   "grade": 3,
+   "path": "생활·상식 > 세계 음식·요리 > 유럽 음식",
+   "original": {
+    "question": "볶은 쇠고기를 머스터드와 진한 사워크림 소스에 버무리며, 파벨이나 알렉산드르라는 인물의 성에서 이름을 땄다는 러시아 요리는 무엇일까요?",
+    "answer": "비프 스트로가노프",
+    "also": [
+     "뵈프 스트로가노프",
+     "스트로가노프"
+    ],
+    "hint": "러시아에서는 바삭한 감자 채를, 일본에서는 흔히 흰밥을 곁들입니다.",
+    "explain": "비프 스트로가노프의 조리법이 실린 것으로 알려진 가장 이른 책은 엘레나 몰로호베츠의 요리책 1871년판입니다. 러시아 왕정이 무너진 뒤에는 제2차 세계대전이 일어나기 전까지 중국의 호텔과 식당에서도 이 요리를 냈습니다."
+   },
+   "answerScope": {
+    "kind": "요리",
+    "mustDistinguish": [
+     "굴라시 — 헝가리 국물 요리. 사워크림 소스에 버무린 쇠고기"
+    ],
+    "finalAnswers": [
+     "비프 스트로가노프",
+     "뵈프 스트로가노프",
+     "스트로가노프"
+    ]
+   },
+   "purpose": "이 답을 알면 양식당의 이 메뉴가 어느 나라의 어떤 요리인지, 지금 모습이 처음과 어떻게 다른지 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "locked": [
+    "question"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "감자 채를 … 흰밥을 곁들입니다",
+     "why": "요리 이름이 안 떠오름",
+     "direction": "F1(이름 주인 가문) 또는 F2(길게 썬 고기 전설)"
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "중국의 호텔과 식당",
+     "why": "요리 이해에 안 닿음",
+     "direction": "F3~F4로: 처음 조리법은 깍둑썰기·버섯 없음 → 지금 모습"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이름의 주인은 소금 사업 등으로 러시아에서 손꼽히게 부유했고 시베리아 정복에 돈을 댄 상인 겸 귀족 가문이다",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "시베리아에서 고기가 꽁꽁 얼어 가늘고 길게 썰 수밖에 없었다는 전설이 있다",
+     "certainty": "legend",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "알려진 첫 조리법(1871년 요리책)은 고기를 깍둑썰어 버터에 볶고 겨자·육수 소스에 사워크림을 조금 넣었으며, 양파도 버섯도 없었다",
+     "certainty": "fact",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "1909년 조리법에는 양파와 토마토 소스, 바삭한 감자 채가 더해졌고, 오늘날은 고기를 길게 썰기도 한다",
+     "certainty": "fact",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Stroganov_family&action=raw",
+     "evidence": "richest families; salt industrialist; financed conquest of Siberia"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Beef_Stroganoff&action=raw",
+     "evidence": "legend: beef frozen so solid could only be cut into small strips / beef cubes … no onions, no mushrooms / 1909 adds onions, tomato sauce, potato straws; strips"
+    }
+   ],
+   "forbidden": [
+    "힌트·해설에 \"스트로가노프\" \"Stroganoff\" \"비프\" \"뵈프\"",
+    "전설을 사실처럼 쓰기"
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 6778,
+   "hash": "cbe3e5fc3f609278",
+   "grade": 2,
+   "path": "인문·사회 > 전쟁·군사사 > 고대·중세 전쟁",
+   "original": {
+    "question": "잉글랜드 왕위를 놓고 흰 장미의 요크 가문과 붉은 장미의 랭커스터 가문 지지자들이 싸운 내전은 무엇일까요?",
+    "answer": "장미 전쟁",
+    "also": [],
+    "hint": "그 뒤 두 가문이 결혼으로 합쳐지며 대체로 끝났고, 튜더 왕조가 다스렸습니다.",
+    "explain": "이 이름은 월터 스콧의 1829년 소설이 나온 뒤 널리 쓰였습니다. 스콧은 셰익스피어 극에서 귀족들이 꽃을 골라 편을 드러내는 장면을 바탕으로 삼았습니다."
+   },
+   "answerScope": {
+    "kind": "전쟁(내전)",
+    "mustDistinguish": [
+     "백년 전쟁 — 프랑스와의 전쟁. 이것은 잉글랜드 안의 왕위 내전"
+    ],
+    "finalAnswers": [
+     "장미 전쟁"
+    ]
+   },
+   "purpose": "이 답을 알면 튜더 왕조가 어떻게 시작됐는지 설명할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "locked": [
+    "hint",
+    "explain"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q9",
+     "text": "흰 장미 … 붉은 장미",
+     "why": "답 글자가 질문에 그대로",
+     "direction": "\"장미\"를 빼고 F1·F2로: 플랜태저넷 왕가의 두 갈래, 흰 꽃·붉은 꽃 문장"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "1455년부터 1487년까지 잉글랜드 왕위를 두고 플랜태저넷 왕가의 두 갈래인 랭커스터가와 요크가가 벌인 내전이다",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "요크가의 문장은 흰 꽃, 랭커스터가의 문장은 붉은 꽃이었다(원문은 흰 장미·붉은 장미)",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "1485년 보스워스 전투에서 헨리 튜더가 리처드 3세를 꺾고 헨리 7세로 즉위했다",
+     "certainty": "fact",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Wars_of_the_Roses&action=raw",
+     "evidence": "1455–1487, two cadet branches of Plantagenet / white rose of York, red rose of Lancaster / defeated and killed Richard at Bosworth 1485"
+    }
+   ],
+   "forbidden": [
+    "\"장미\" \"Rose\" \"로즈\""
+   ],
+   "status": "ready"
+  }
+ ]
+}

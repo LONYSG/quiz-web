@@ -139,7 +139,23 @@
     "인정 답 verify"
    ],
    "rest": null,
-   "restCandidate": false
+   "restCandidate": false,
+   "second": {
+    "sangsik": {
+     "target": "keep",
+     "area": "⑩",
+     "reach": "c",
+     "reachWhy": "고교 생명과학 심화나 얼룩 고양이 털색 설명 글에서 X염색체 불활성화와 함께 만난다",
+     "payoff": "high",
+     "v": "want",
+     "payoffWhy": "이 답을 알면 삼색 고양이가 대부분 암컷인 까닭을 볼 때 X염색체 하나가 꺼지는 원리를 설명할 수 있다"
+    },
+    "name": {
+     "v": "na",
+     "why": "",
+     "missing": []
+    }
+   }
   },
   {
    "id": 10096,
@@ -263,10 +279,27 @@
    ],
    "wait": [
     "d×high 검토",
-    "인정 답 verify"
+    "인정 답 verify",
+    "쉼 갈림"
    ],
-   "rest": null,
-   "restCandidate": false
+   "rest": "split",
+   "restCandidate": false,
+   "second": {
+    "sangsik": {
+     "target": "drop",
+     "area": "⑩",
+     "reach": "d",
+     "reachWhy": "물리를 전공하거나 파동 · 광통신 교양 글을 찾아 읽어야 만난다",
+     "payoff": "mid",
+     "v": "odd",
+     "why": "보통 사람이 이 이름을 꺼낼 자리가 물리 안에 머문다"
+    },
+    "name": {
+     "v": "na",
+     "why": "",
+     "missing": []
+    }
+   }
   },
   {
    "id": 10176,
@@ -1504,7 +1537,24 @@
     "d×high 검토"
    ],
    "rest": null,
-   "restCandidate": false
+   "restCandidate": false,
+   "second": {
+    "sangsik": {
+     "target": "keep",
+     "area": "⑩",
+     "reach": "c",
+     "reachWhy": "토양 미생물 · 항생제 이야기나 농업 자료에서 \"방선균\"으로 만난다",
+     "payoff": "high",
+     "v": "want",
+     "area2": "①",
+     "payoffWhy": "이 답을 알면 스트렙토마이신 같은 항생제가 흙 속 세균에서 나온 까닭을 이해할 수 있다"
+    },
+    "name": {
+     "v": "na",
+     "why": "",
+     "missing": []
+    }
+   }
   },
   {
    "id": 6543,
@@ -1850,9 +1900,9 @@
      },
      {
       "t": "파란 장미",
-      "v": "add",
+      "v": "verify",
       "rule": "A4",
-      "why": "같은 꽃을 이렇게 부름(가림 답도 이 꼴)",
+      "why": "같은 꽃을 이렇게 부름(가림 답도 이 꼴) (근거 주소가 열린 문서가 아니라 add → verify)",
       "url": "https://ko.wikipedia.org/w/index.php?search=%22%ED%8C%8C%EB%9E%80%20%EC%9E%A5%EB%AF%B8%22&ns0=1"
      }
     ]
@@ -1876,12 +1926,14 @@
     "a2": "파란 장미",
     "link": "다른 식물의 파란 색소를 넣었더니 연보라로 핌 → 유전자 조작 파란 장미 이야기를 떠올리게 했다"
    },
-   "status": "ready",
-   "result": "값만 고침",
+   "status": "pending",
+   "result": "미결",
    "todo": [
     "changeAlso"
    ],
-   "wait": [],
+   "wait": [
+    "인정 답 verify"
+   ],
    "rest": null,
    "restCandidate": false
   },
@@ -2184,7 +2236,23 @@
     "인정 답 verify"
    ],
    "rest": null,
-   "restCandidate": false
+   "restCandidate": false,
+   "second": {
+    "sangsik": {
+     "target": "keep",
+     "area": "⑩",
+     "reach": "c",
+     "reachWhy": "화학 · 물리를 공부했거나 냉동 원리 교양 글을 본 사람이 만난다",
+     "payoff": "high",
+     "v": "want",
+     "payoffWhy": "이 답을 알면 냉동기나 기체 액화 장치에서 기체가 좁은 곳을 지나며 차가워지는 원리를 설명할 수 있다"
+    },
+    "name": {
+     "v": "na",
+     "why": "",
+     "missing": []
+    }
+   }
   },
   {
    "id": 4658,
@@ -2557,9 +2625,9 @@
      },
      {
       "t": "동해보복",
-      "v": "add",
+      "v": "verify",
       "rule": "A1",
-      "why": "\"동해보복 원칙\"을 떼어도 같은 원칙을 가리키며 그렇게 씀",
+      "why": "\"동해보복 원칙\"을 떼어도 같은 원칙을 가리키며 그렇게 씀 (근거 주소가 열린 문서가 아니라 add → verify)",
       "url": "https://ko.wikipedia.org/w/index.php?search=%EB%8F%99%ED%95%B4%EB%B3%B4%EB%B3%B5&ns0=1"
      },
      {
@@ -3631,16 +3699,16 @@
      },
      {
       "t": "관문 조절 이론",
-      "v": "add",
+      "v": "verify",
       "rule": "A3",
-      "why": "같은 이론을 그렇게 부르는 글이 여럿(가림 답도 이 꼴)",
+      "why": "같은 이론을 그렇게 부르는 글이 여럿(가림 답도 이 꼴) (근거 주소가 열린 문서가 아니라 add → verify)",
       "url": "https://search.naver.com/search.naver?query=%22%EA%B4%80%EB%AC%B8%20%EC%A1%B0%EC%A0%88%20%EC%9D%B4%EB%A1%A0%22%20%ED%86%B5%EC%A6%9D"
      },
      {
       "t": "통증 관문 조절 이론",
-      "v": "add",
+      "v": "verify",
       "rule": "A2",
-      "why": "용어 풀이가 그 이론을 이 이름으로 부름",
+      "why": "용어 풀이가 그 이론을 이 이름으로 부름 (근거 주소가 열린 문서가 아니라 add → verify)",
       "url": "https://search.naver.com/search.naver?query=%22%EA%B4%80%EB%AC%B8%20%EC%A1%B0%EC%A0%88%20%EC%9D%B4%EB%A1%A0%22%20%ED%86%B5%EC%A6%9D"
      },
      {
@@ -3957,7 +4025,8 @@
    ],
    "wait": [],
    "rest": null,
-   "restCandidate": false
+   "restCandidate": false,
+   "seeded": true
   },
   {
    "id": 80,
@@ -4444,9 +4513,9 @@
     "items": [
      {
       "t": "떡볶이 코트",
-      "v": "add",
+      "v": "verify",
       "rule": "A4",
-      "why": "더플코트를 흔히 그렇게 부름",
+      "why": "더플코트를 흔히 그렇게 부름 (근거 주소가 열린 문서가 아니라 add → verify)",
       "url": "https://search.naver.com/search.naver?query=%EB%8D%94%ED%94%8C%EC%BD%94%ED%8A%B8%20%EB%96%A1%EB%B3%B6%EC%9D%B4%20%EB%8B%A8%EC%B6%94%20%EB%95%8C%EB%AC%B8%EC%97%90%20%EB%96%A1%EB%B3%B6%EC%9D%B4%EC%BD%94%ED%8A%B8%EB%9D%BC%EA%B3%A0%20%EB%B6%88%EB%A6%AC%EB%8A%94%20%EC%9D%B4%EC%9C%A0"
      }
     ]
@@ -4470,12 +4539,14 @@
     "a2": "더플코트",
     "link": "패딩턴 베어의 파란 옷 → 곰 캐릭터가 입은 더플코트 그림을 떠올리게 했다"
    },
-   "status": "ready",
-   "result": "값만 고침",
+   "status": "pending",
+   "result": "미결",
    "todo": [
     "changeAlso"
    ],
-   "wait": [],
+   "wait": [
+    "인정 답 verify"
+   ],
    "rest": null,
    "restCandidate": false
   },
@@ -5500,9 +5571,9 @@
      },
      {
       "t": "르 그라의 창문에서 본 조망",
-      "v": "add",
+      "v": "verify",
       "rule": "A4",
-      "why": "같은 사진의 다른 번역 제목(가림 답)",
+      "why": "같은 사진의 다른 번역 제목(가림 답) (근거 주소가 열린 문서가 아니라 add → verify)",
       "url": "https://search.naver.com/search.naver?query=%EB%A5%B4%20%EA%B7%B8%EB%9D%BC%EC%9D%98%20%EC%B0%BD%EB%AC%B8%20%EB%8B%88%EC%97%A1%EC%8A%A4"
      },
      {
@@ -5514,16 +5585,16 @@
      },
      {
       "t": "르 그라의 창문에서 바라본 풍경",
-      "v": "add",
+      "v": "verify",
       "rule": "A4",
-      "why": "같은 사진을 그 제목으로 부름",
+      "why": "같은 사진을 그 제목으로 부름 (근거 주소가 열린 문서가 아니라 add → verify)",
       "url": "https://search.naver.com/search.naver?query=%EB%A5%B4%20%EA%B7%B8%EB%9D%BC%EC%9D%98%20%EC%B0%BD%EB%AC%B8%20%EB%8B%88%EC%97%A1%EC%8A%A4"
      },
      {
       "t": "르 그라의 창문에서 본 전망",
-      "v": "add",
+      "v": "verify",
       "rule": "A4",
-      "why": "같은 사진을 그 제목으로 부름",
+      "why": "같은 사진을 그 제목으로 부름 (근거 주소가 열린 문서가 아니라 add → verify)",
       "url": "https://search.naver.com/search.naver?query=%EB%A5%B4%20%EA%B7%B8%EB%9D%BC%EC%9D%98%20%EC%B0%BD%EB%AC%B8%20%EB%8B%88%EC%97%A1%EC%8A%A4"
      },
      {
@@ -5572,11 +5643,27 @@
     "changeAlso"
    ],
    "wait": [
-    "쉼 다시 읽기",
-    "인정 답 verify"
+    "인정 답 verify",
+    "쉼 갈림"
    ],
-   "rest": null,
-   "restCandidate": true
+   "rest": "split",
+   "restCandidate": true,
+   "second": {
+    "sangsik": {
+     "target": "keep",
+     "area": "⑪",
+     "reach": "c",
+     "reachWhy": "사진사 입문 글이나 전시에서 \"가장 오래된 사진\"으로 작품 그림과 함께 만난다",
+     "payoff": "mid",
+     "v": "fine",
+     "area2": "⑨"
+    },
+    "name": {
+     "v": "ok",
+     "why": "남아 있는 가장 오래된 사진이라는 뜻을 질문이 말해 준다",
+     "missing": []
+    }
+   }
   },
   {
    "id": 10961,
@@ -6065,17 +6152,31 @@
     "a2": "거성",
     "link": "없음 — 관련된 이야기지만 답으로 이어지지 않음"
    },
-   "status": "pending",
-   "result": "미결",
+   "status": "rest",
+   "result": "쉼",
    "todo": [
     "rewriteHint",
     "regrade"
    ],
-   "wait": [
-    "쉼 다시 읽기"
-   ],
-   "rest": null,
-   "restCandidate": true
+   "wait": [],
+   "rest": "rest",
+   "restCandidate": true,
+   "second": {
+    "sangsik": {
+     "target": "drop",
+     "area": "⑬",
+     "reach": "c",
+     "reachWhy": "무한도전을 본 사람이 예능 자막과 짤에서 \"거성 박명수\"로 만난다",
+     "payoff": "low",
+     "v": "odd",
+     "why": "한 예능인의 별명 하나를 외우는 데서 끝나고 살릴 재료가 없다"
+    },
+    "name": {
+     "v": "na",
+     "why": "",
+     "missing": []
+    }
+   }
   },
   {
    "id": 7423,
@@ -6559,10 +6660,26 @@
     "rewriteHint"
    ],
    "wait": [
-    "쉼 다시 읽기"
+    "쉼 갈림"
    ],
-   "rest": null,
-   "restCandidate": true
+   "rest": "split",
+   "restCandidate": true,
+   "second": {
+    "sangsik": {
+     "target": "keep",
+     "area": "①",
+     "reach": "c",
+     "reachWhy": "운동하다 발을 다친 사람이 병원이나 운동 글에서 \"종자골\"로 듣는다",
+     "payoff": "mid",
+     "v": "fine",
+     "area2": "⑩"
+    },
+    "name": {
+     "v": "na",
+     "why": "",
+     "missing": []
+    }
+   }
   },
   {
    "id": 7230,

@@ -1,0 +1,1837 @@
+{
+ "done": true,
+ "rev": "r3",
+ "batch": "H5",
+ "cards": [
+  {
+   "rev": "r3",
+   "id": 10545,
+   "hash": "79fda4d65819c666",
+   "grade": 4,
+   "path": "기술·의학 > 항공·우주 기술 > 항공기",
+   "original": {
+    "question": "비행기 날개나 동체 일부처럼 커다란 항공기 부품을 나르려고 만든 에어버스의 광동체 수송기는 무엇일까요?",
+    "answer": "에어버스 벨루가",
+    "also": [
+     "에어버스 A300-600ST",
+     "A300-600ST",
+     "슈퍼 트랜스포터"
+    ],
+    "hint": "앞세대 수송기보다 크고 빠르며 효율도 높았습니다.",
+    "explain": "에어버스 벨루가는 흰돌고래와 닮은 생김새 때문에 그 동물의 이름으로 불리기 시작했습니다. 별명이 널리 퍼지자 제작사도 공식 명칭으로 채택했습니다."
+   },
+   "answerScope": {
+    "kind": "에어버스가 부품 수송용으로 만든 대형 화물기(1세대)",
+    "mustDistinguish": [
+     "벨루가 XL — 후속 기종. A330 바탕이고 2020년 1월 취항. 1세대는 A300-600 바탕, 1995년 9월 취항, 슈퍼 구피를 대신함"
+    ],
+    "finalAnswers": [
+     "에어버스 벨루가",
+     "에어버스 A300-600ST",
+     "A300-600ST",
+     "슈퍼 트랜스포터",
+     "벨루가",
+     "Airbus Beluga"
+    ]
+   },
+   "purpose": "이 답을 알면 항공기 부품을 여러 나라에서 만들어 한곳에서 조립할 때 그 큰 부품을 어떻게 나르는지 설명할 수 있다",
+   "rewrite": [
+    "question",
+    "hint"
+   ],
+   "locked": [
+    "explain"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q3",
+     "text": "광동체 수송기는 무엇일까요",
+     "why": "후속 벨루가 XL과 갈리지 않음",
+     "direction": "F2로 1세대를 못 박는다(A300 바탕, 1995년 취항, 슈퍼 구피 후임)"
+    },
+    {
+     "field": "hint",
+     "code": "wrong",
+     "text": "앞세대 수송기보다 크고 빠르며 효율도 높았습니다.",
+     "why": "XL 쪽으로 이끈다",
+     "direction": "F3·F4의 생김새와 짐 싣는 방식으로"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "에어버스는 생산 시설이 흩어져 있어 날개·동체 구획 같은 큰 부품을 최종 조립 라인까지 날라야 했다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "A300-600을 바탕으로 만든 이 수송기는 1995년 9월 취항해 낡은 슈퍼 구피를 대신했다. 후속 XL(A330 바탕)은 2020년 1월 취항했다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "화물칸 앞쪽으로 짐을 바로 넣을 수 있게 조종석을 화물칸 바닥 아래로 내렸다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F4",
+     "role": "hint",
+     "text": "짐 싣는 문은 위로 젖혀 여는 문이다. 조종 계통을 떼지 않아도 돼 싣는 시간이 슈퍼 구피의 절반으로 줄었다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Airbus_Beluga&action=raw",
+     "evidence": "부품 수송 목적, A300-600 바탕, 1995년 9월 취항, 슈퍼 구피 대체, 조종석을 바닥 아래로 옮김, 위로 여는 문, XL 2020년 취항"
+    }
+   ],
+   "forbidden": [
+    "힌트에 \"벨루가\", \"흰돌고래\", \"흰고래\"를 쓰지 않는다(해설이 이름 유래를 맡는다)",
+    "\"앞세대보다 크다\"처럼 XL에도 맞는 말만으로 쓰지 않는다",
+    "지금도 운항 중인지 퇴역했는지는 단정하지 않는다(ko·en 문서가 서로 다름)"
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 2873,
+   "hash": "444ae5c8725852dd",
+   "grade": 1,
+   "path": "인문·사회 > 경제·금융 상식 > 금융 상품·시장",
+   "original": {
+    "question": "원금에 붙은 이자에도 다시 이자가 붙는 계산 방식은 무엇일까요?",
+    "answer": "복리",
+    "also": [
+     "복리 계산",
+     "복리법"
+    ],
+    "hint": "72를 연 이자율로 나누면 돈이 두 배가 되는 기간을 어림할 수 있습니다.",
+    "explain": "복리 계산에 쓰는 ‘72의 법칙’은 1494년 루카 파치올리의 《산술대전》에도 나옵니다. 파치올리가 설명 없이 제시해 그보다 앞서 있던 규칙으로 여겨집니다."
+   },
+   "answerScope": {
+    "kind": "이자 계산 방식",
+    "mustDistinguish": [
+     "단리 — 앞서 쌓인 이자를 원금에 더하지 않는다"
+    ],
+    "finalAnswers": [
+     "복리",
+     "복리 계산",
+     "복리법"
+    ]
+   },
+   "purpose": "이 답을 알면 예금이나 빚이 불어날 때 시간이 갈수록 빨라지는 까닭을 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "E2/E3",
+     "text": "72의 법칙 역사",
+     "why": "힌트의 72 규칙을 되풀이하고 복리가 무엇을 만드는지가 없다",
+     "direction": "F1·F2를 중심으로, F3·F4 가운데 하나만 곁들인다. 72의 법칙은 빼기"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "복리는 받을 이자를 다시 넣어 두는 것뿐 아니라 빚을 진 사람의 빚이 쌓이는 데에도 똑같이 적용된다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "단리와 달리 앞서 쌓인 이자가 원금에 더해지며, 얼마나 자주 더하느냐(해마다·달마다·날마다)에 따라 결과가 달라진다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "돈을 빌려주며 복리를 받는 것은 한때 가장 나쁜 고리대로 여겨져 로마법에서 엄하게 금지됐다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F4",
+     "role": "context",
+     "text": "수학자 야코프 베르누이는 1683년 복리 문제를 연구하다가 상수 e를 발견했다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Compound_interest&action=raw",
+     "evidence": "원금+누적 이자에 이자, 빚의 누적 포함, 단리와 대비·계산 주기, 로마법의 비난, 베르누이의 e 발견"
+    }
+   ],
+   "forbidden": [
+    "이율·기간에 따른 새 숫자 예시를 만들지 않는다",
+    "아인슈타인이 복리를 칭송했다는 말 같은 확인 안 한 일화"
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 12636,
+   "hash": "b1cb61e032f70662",
+   "grade": 4,
+   "path": "기술·의학 > 에너지·환경 기술 > 발전 방식",
+   "original": {
+    "question": "운전하면서 소비하는 양보다 핵분열에 쓸 물질을 더 많이 만들어 내는 원자로는 무엇일까요?",
+    "answer": "증식로",
+    "also": [
+     "증식 원자로",
+     "고속증식로",
+     "증식형 원자로"
+    ],
+    "hint": "최초 모델은 200와트 전구 네 개를 켤 만큼의 전기를 만들었습니다.",
+    "explain": "증식로의 최초 모델 EBR-I이 전기를 만든 것은 1951년입니다. 원자로 자체에서 전기를 만드는 일은 그보다 3년 앞선 오크리지 실험에서 먼저 이뤄졌습니다."
+   },
+   "answerScope": {
+    "kind": "원자로의 갈래",
+    "mustDistinguish": [
+     "고속증식로 — 증식로 가운데 고속 중성자를 쓰는 한 종류(열증식로도 있다)"
+    ],
+    "finalAnswers": [
+     "증식로",
+     "증식 원자로",
+     "증식형 원자로"
+    ]
+   },
+   "purpose": "이 답을 알면 원자력 연료가 모자라지 않게 하려는 기사에서 어떤 방식을 말하는지 이해할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "locked": [
+    "question"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "200와트 전구 네 개",
+     "why": "발전량 일화는 이름으로 이어지지 않는다",
+     "direction": "F1·F2로 — 잘 안 타는 원료를 연료로 바꿔 \"불린다\"는 쪽"
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "오크리지 실험",
+     "why": "증식로가 아닌 원자로 이야기이고 원리가 없다",
+     "direction": "F3·F4로 원리와 의의"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "영어로는 breeder reactor라 하며, 핵분열이 잘 안 되는 물질을 길러 내듯 연료로 바꾼다고 표현한다(bred into fuel).",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "흔한 우라늄-238이나 토륨을 원료로 삼아 새 핵분열 물질을 만든다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "연료를 태우며 나오는 여분의 중성자를 우라늄-238 같은 물질이 흡수해 플루토늄 같은 핵분열 물질로 바뀐다. 그래서 쓴 것보다 많아진다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F4",
+     "role": "significance",
+     "text": "연료 효율이 높아 연료 공급 걱정과 채굴 에너지를 크게 줄일 수 있다고 평가된다.",
+     "certainty": "claim",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Breeder_reactor&action=raw",
+     "evidence": "소비보다 많은 핵분열 물질 생성, U-238·Th-232 원료, 여분 중성자 흡수·변환, 높은 연료 효율"
+    }
+   ],
+   "forbidden": [
+    "힌트에 \"증식\", \"늘린다\"류의 한자 뜻풀이를 쓰지 않는다",
+    "상용 가동 중인 기수 같은 숫자",
+    "EBR-I 일화를 힌트로 되살리지 않는다"
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 10244,
+   "hash": "e972fe98d0a1b3c1",
+   "grade": 4,
+   "path": "한국 > 한국 영화·드라마 > 2000년대 이후 한국 영화",
+   "original": {
+    "question": "월세와 위스키와 담배에 드는 돈을 따져 본 주인공이 월세부터 포기하는 전고운 감독의 영화는 무엇일까요?",
+    "answer": "소공녀",
+    "also": [
+     "소공녀(영화)"
+    ],
+    "hint": "감독이 2013년에 세운 독립 영화 제작사 광화문시네마가 만들었습니다.",
+    "explain": "「소공녀」는 개봉하고 2주 동안 관객 4만 6천 명을 모았습니다."
+   },
+   "answerScope": {
+    "kind": "한국 영화",
+    "mustDistinguish": [
+     "족구왕 — 같은 광화문시네마 작품. 월세를 포기하는 이야기가 아님"
+    ],
+    "finalAnswers": [
+     "소공녀",
+     "소공녀(영화)"
+    ]
+   },
+   "purpose": "이 답을 알면 집값 때문에 무엇을 포기하느냐를 묻는 청년 주거 이야기를 할 때 이 영화를 예로 들 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "locked": [
+    "question"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "광화문시네마",
+     "why": "제작사 이름은 제목으로 이어지지 않는다. \"감독이 세운\"도 공동 설립이라 어긋남",
+     "direction": "F1(버넷 소설과 같은 제목), 보조로 F2"
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "2주 4만 6천 명",
+     "why": "작품에 대해 새로 얻는 것이 없고 확인도 안 됨",
+     "direction": "F3·F4"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "제목은 프랜시스 호지슨 버넷의 소설 《A Little Princess》의 우리말 제목과 같다. 부잣집 소녀 세라가 가난해져 하녀처럼 지내는 이야기다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "주인공 미소는 가사도우미로 일하며, 집을 나와 옛 밴드 동료들의 집을 돌아가며 지낸다.",
+     "certainty": "fact",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "영어 제목은 Microhabitat(아주 작은 서식지)이다.",
+     "certainty": "fact",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "제22회 부산국제영화제에서 CGV아트하우스상을 받았다.",
+     "certainty": "fact",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "전고운 감독은 청룡영화상 신인감독상 수상자 분류에 올라 있다.",
+     "certainty": "fact",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=A_Little_Princess&action=raw",
+     "evidence": "버넷 작, 세라 크루가 가난해져 하인 처지가 됨"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%86%8C%EA%B3%B5%EB%85%80_(2018%EB%85%84_%EC%98%81%ED%99%94)&action=raw",
+     "evidence": "미소의 일과 옛 밴드 동료 집 순회"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Microhabitat_(film)&action=raw",
+     "evidence": "한글 제목 소공녀(A Little Princess), 영어 제목 Microhabitat, BIFF CGV Arthouse Award 수상"
+    },
+    {
+     "id": "S4",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%84%EA%B3%A0%EC%9A%B4&action=raw",
+     "evidence": "청룡영화상 신인감독상 수상자 분류"
+    }
+   ],
+   "forbidden": [
+    "힌트에 \"공주\", \"소녀\"를 쓰지 않는다",
+    "관객 수 숫자(확인 못 함)",
+    "감독이 제작사를 혼자 세웠다는 말",
+    "수상 목록을 늘려 쓰지 않는다"
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 2262,
+   "hash": "395b666e652c4d39",
+   "grade": 4,
+   "path": "기술·의학 > 에너지·환경 기술 > 발전 방식",
+   "original": {
+    "question": "전기 1kWh를 만들 때 나오는 온실가스를 CO₂ 환산량으로 나타내는 값은 무엇일까요?",
+    "answer": "탄소 배출 계수",
+    "also": [
+     "배출 계수",
+     "탄소 집약도",
+     "배출 원단위",
+     "전력 배출계수",
+     "온실가스 배출계수",
+     "전력 탄소 집약도",
+     "이산화탄소 배출계수",
+     "CO2 배출계수"
+    ],
+    "hint": "석탄 발전에서 가장 높고, 태양광·풍력·원자력에서는 낮게 나타납니다.",
+    "explain": "전기의 탄소 집약도와 같은 뜻으로 쓰이기도 하며, EU에서는 2009년부터 2013년까지 이 값이 낮아졌습니다."
+   },
+   "answerScope": {
+    "kind": "전력의 온실가스 지표(계수) 이름",
+    "mustDistinguish": [
+     "발전원별 전 과정 배출량(탄소 발자국) — 발전 방식 하나하나의 값이지 쓰는 전기 1kWh에 매기는 계수가 아님"
+    ],
+    "finalAnswers": [
+     "탄소 배출 계수",
+     "배출 계수",
+     "탄소 집약도",
+     "전력 배출계수",
+     "온실가스 배출계수",
+     "전력 탄소 집약도",
+     "이산화탄소 배출계수",
+     "CO2 배출계수"
+    ]
+   },
+   "purpose": "이 답을 알면 전기 사용량을 탄소 배출량으로 바꿔 말하는 기사에서 무엇을 곱해 나온 수인지 이해할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "locked": [
+    "question"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "석탄 발전에서 가장 높고",
+     "why": "배출과 관련된 어떤 지표에도 맞음",
+     "direction": "F1·F2로 — 나눗셈으로 구하고, 사용량에 매기는 수"
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "EU 2009~2013",
+     "why": "어디에 쓰는지 없음",
+     "direction": "F3·F4"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "발전소에서 전기를 만들며 나온 이산화탄소 양을 전력 생산량으로 나눠 구한다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "전력을 사용하는 기업이나 개인 쪽에서 1kWh를 쓸 때 배출량이 얼마인지 셈하는 값이다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "연료 사용량·이동 거리 같은 활동 자료에 이런 값을 적용해 온실가스 배출량을 추정한다. 전기라면 사용한 kWh가 그 활동 자료다.",
+     "certainty": "fact",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "재생에너지·원자력처럼 무탄소 발전 비중이 커질수록 낮아지는 경향이 있고, 한국 정부는 갱신 주기를 3년에서 1년으로 줄였다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://www.kukinews.com/article/view/kuk202512180131",
+     "evidence": "1kWh 사용 시 배출량, 배출 CO₂를 발전량으로 나눈 값, 무탄소 비중↑이면 하락, 갱신 주기 단축"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Emission_intensity&action=raw",
+     "evidence": "배출 집약도는 활동 자료를 바탕으로 배출량을 추정하는 데 씀"
+    }
+   ],
+   "forbidden": [
+    "힌트·해설에 \"배출\", \"계수\", \"집약도\", \"원단위\"로 답을 조립해 주는 표현(힌트)",
+    "특정 연도의 계수 값을 지어내지 않는다"
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 3775,
+   "hash": "eac1d39117f4f739",
+   "grade": 3,
+   "path": "스포츠·게임 > 올림픽·국제대회 > 동계 올림픽",
+   "original": {
+    "question": "1908년 런던 하계 올림픽에서 열려, 동계 스포츠로는 처음 올림픽에 들어간 빙상 종목은 무엇일까요?",
+    "answer": "피겨스케이팅",
+    "also": [
+     "피겨",
+     "피겨 스케이트"
+    ],
+    "hint": "음악에 맞춰 점프·스핀·스텝을 펼치며 기술과 표현을 겨룹니다.",
+    "explain": "1920년 안트베르펜 하계 올림픽에서는 44세 마르틴 스틱스루드가 동메달을 땄습니다. 동계 개인 종목 남자 메달리스트 가운데 최고령 기록입니다."
+   },
+   "answerScope": {
+    "kind": "올림픽 빙상 종목",
+    "mustDistinguish": [
+     "아이스하키 — 1920년 첫 채택"
+    ],
+    "finalAnswers": [
+     "피겨스케이팅",
+     "피겨",
+     "피겨 스케이트"
+    ]
+   },
+   "purpose": "이 답을 알면 종목 이름의 \"피겨\"가 어디서 왔는지 이해하며 겨울 올림픽 중계를 볼 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "wrong",
+     "text": "최고령 기록",
+     "why": "원문은 \"두 번째 고령\"이라 틀림",
+     "direction": "스틱스루드 이야기를 빼고 F1·F2(이름의 유래), 여력이 있으면 F3"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "종목 이름은 얼음 위에 원 같은 도형(figure)을 정확히 그려 기량을 보이던 \"컴펄서리 피겨\"에서 왔다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "이 도형 연기는 1896년부터 1967년까지 대부분 대회에서 총점의 60%를 차지했고, 1990년부터 국제대회에서 폐지됐다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F3",
+     "role": "significance",
+     "text": "1908년부터 여자 종목이 있었고, 1936년까지는 겨울 올림픽의 유일한 여자 종목이었다.",
+     "certainty": "fact",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Compulsory_figures&action=raw",
+     "evidence": "도형 그리기가 종목 이름이 됨, 60% 배점, 1990년 폐지"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Figure_skating_at_the_Olympic_Games&action=raw",
+     "evidence": "1908년 첫 개최, 여자 종목, 1936년까지 유일한 여자 겨울 올림픽 종목"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%94%BC%EA%B2%A8%EC%8A%A4%EC%BC%80%EC%9D%B4%ED%8C%85&action=raw",
+     "evidence": "1908년 첫 동계 경기로 포함"
+    }
+   ],
+   "forbidden": [
+    "최고령 기록",
+    "폐지 연도를 1990년 외로 쓰지 않는다"
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 2774,
+   "hash": "ab4b0eb8a7fc3110",
+   "grade": 2,
+   "path": "생활·상식 > 절기·기념일·축제 > 국제 기념일",
+   "original": {
+    "question": "물 부족과 수질 오염의 심각성을 알리려고 유엔이 정한 3월 22일의 국제 기념일은 무엇일까요?",
+    "answer": "세계 물의 날",
+    "also": [
+     "물의 날"
+    ],
+    "hint": "1992년 리우 환경회의의 제안으로 이듬해부터 기념하게 된 날입니다.",
+    "explain": "이 날에는 해마다 주제를 정해 물 문제를 알립니다. 기후 변화처럼 물과 맞물린 문제도 함께 다뤄 왔습니다."
+   },
+   "answerScope": {
+    "kind": "유엔 국제 기념일",
+    "mustDistinguish": [
+     "세계 환경의 날 — 6월 5일"
+    ],
+    "finalAnswers": [
+     "세계 물의 날",
+     "물의 날"
+    ]
+   },
+   "purpose": "이 답을 알면 3월에 나오는 가뭄·수질 캠페인 뉴스가 어느 날에 맞춘 것인지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "리우 회의 제안",
+     "why": "연혁은 날 이름을 떠올리게 하지 않는다",
+     "direction": "F1·F2의 해마다 주제로"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "최근 주제로 \"지하수, 보이지 않는 것을 보이게\"(2022)와 \"빙하 보존\"(2025)을 내걸었다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "깨끗한 마실 것과 위생을 다루며 담수를 지속 가능하게 관리하자고 호소하는 날이다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=World_Water_Day&action=raw",
+     "evidence": "담수 중요성, 위생 주제, 2022 지하수·2025 빙하 보존"
+    }
+   ],
+   "forbidden": [
+    "힌트에 \"물의\", \"Water\" 같은 이름 조각을 더 쓰지 않는다",
+    "\"담수\"처럼 뜻풀이가 곧 답인 말은 피하는 편이 낫다"
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 4594,
+   "hash": "63517d05dcee0fef",
+   "grade": 3,
+   "path": "생활·상식 > 반려동물·원예 > 반려동물 관리",
+   "original": {
+    "question": "길고양이를 잡아 중성화하고 귀 끝을 잘라 표시한 뒤 돌려보내는 방식을 영어 약자로 무엇이라고 할까요?",
+    "answer": "TNR",
+    "also": [
+     "T.N.R"
+    ],
+    "hint": "우리나라에서는 시·군·구가 맡고 농림부가 국비를 일부 지원합니다.",
+    "explain": "덴마크에서는 1970년대 중반에도 이 방식을 썼습니다. 당시 고양이보호협회는 중성화 표시로 문신과 귀 끝 자르기를 함께 사용했습니다."
+   },
+   "answerScope": {
+    "kind": "길고양이 개체 수 관리 방식의 영어 약자",
+    "mustDistinguish": [
+     "TNVR — 백신 접종(V)을 넣은 약자"
+    ],
+    "finalAnswers": [
+     "TNR",
+     "T.N.R"
+    ]
+   },
+   "purpose": "이 답을 알면 귀 끝이 잘린 길고양이를 볼 때 무슨 처치를 받았는지 이해할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "locked": [
+    "question"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "시·군·구와 농림부",
+     "why": "약자를 떠올리게 하지 않고 확인도 안 됨",
+     "direction": "F1·F2"
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "덴마크 옛 사례",
+     "why": "T·N·R이 무엇인지 같은 새 이해가 없음",
+     "direction": "F3, 여력이 있으면 F4"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "늘어나는 길고양이를 다룰 때 잡아서 안락사시키는 방법과 견주어 거론되는 방식이다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "개체 수 조절뿐 아니라 주민과의 갈등을 풀고 보호소 안락사를 막으려는 목적으로도 한다.",
+     "certainty": "fact",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "세 글자는 포획(Trap), 중성화(Neuter), 방생(Return 또는 Release)을 뜻한다. 사람을 잘 따르는 고양이나 새끼는 입양 보내기도 한다.",
+     "certainty": "fact",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "context",
+     "text": "개체 수를 줄이는 효과는 논쟁이 있다. 새로 태어나는 속도를 중성화가 따라가지 못하면 줄지 않는다는 연구가 있다.",
+     "certainty": "claim",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%BC%EC%83%9D%ED%99%94%EB%90%9C_%EA%B3%A0%EC%96%91%EC%9D%B4&action=raw",
+     "evidence": "안락사 또는 TNR로 통제"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A4%91%EC%84%B1%ED%99%94_%ED%9B%84_%EB%B0%A9%EC%83%9D&action=raw",
+     "evidence": "목적(갈등 해결·안락사 방지), 효과 논쟁"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Trap%E2%80%93neuter%E2%80%93return&action=raw",
+     "evidence": "trap-neuter-return/release, 입양·안락사 병행"
+    }
+   ],
+   "forbidden": [
+    "힌트에서 T·N·R 낱말이나 첫 글자를 풀지 않는다",
+    "국비 지원 비율·담당 기관(확인 못 함)",
+    "효과가 입증됐다고 단정하지 않는다"
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 2157,
+   "hash": "a82f3045269c787e",
+   "grade": 3,
+   "path": "자연과학 > 화학·원소 > 실생활 화학",
+   "original": {
+    "question": "차아염소산염 표백제를 산성 세제와 섞었을 때 발생할 수 있는 유독 기체는 무엇일까요?",
+    "answer": "염소 가스",
+    "also": [
+     "염소 기체",
+     "Cl2"
+    ],
+    "hint": "상온에서 황록색을 띠는 기체입니다.",
+    "explain": "1785년 프랑스 화학자 클로드 베르톨레가 이 기체를 직물 표백에 처음 사용했습니다."
+   },
+   "answerScope": {
+    "kind": "기체(물질)",
+    "mustDistinguish": [
+     "클로라민 — 락스를 암모니아와 섞을 때 나는 다른 기체"
+    ],
+    "finalAnswers": [
+     "염소 가스",
+     "염소 기체",
+     "Cl2",
+     "염소"
+    ]
+   },
+   "purpose": "이 답을 알면 욕실 청소할 때 락스와 산성 세제를 섞으면 안 되는 까닭을 설명할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "locked": [
+    "hint",
+    "explain"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q9",
+     "text": "차아염소산염",
+     "why": "정답 글자 \"염소\"가 그대로 있다",
+     "direction": "\"락스 같은 표백제\"(F2)로 바꾼다"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "액체 표백제를 석회 때를 없애는 세제 같은 산성 물질과 섞으면 유독한 기체가 나온다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "가정용 표백액은 차아염소산나트륨이 주성분으로, 욕실 같은 딱딱한 표면의 소독과 흰 빨래에 쓴다(우리가 흔히 락스라 부르는 것). 질문에는 성분 이름 대신 \"락스 같은 표백제\"를 쓴다.",
+     "certainty": "fact",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Sodium_hypochlorite&action=raw",
+     "evidence": "산성 석회 제거제 등과 섞으면 유독 기체 발생"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Bleach&action=raw",
+     "evidence": "가정용 표백제는 흔히 차아염소산나트륨 묽은 용액, 표면 소독·세탁"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%98%EC%9D%B4%ED%8F%AC%EC%95%84%EC%97%BC%EC%86%8C%EC%82%B0_%EB%82%98%ED%8A%B8%EB%A5%A8&action=raw",
+     "evidence": "가정용 표백액의 주성분"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Chlorine&action=raw",
+     "evidence": "황록색 기체(힌트 근거)"
+    }
+   ],
+   "forbidden": [
+    "질문에 \"염소\", \"차아염소산\", \"Cl\"을 쓰지 않는다",
+    "암모니아와 섞을 때 나는 것처럼 쓰지 않는다"
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 2637,
+   "hash": "a50626fab474d97b",
+   "grade": 1,
+   "path": "생활·상식 > 세계 언어·어원 > 외국어 표현",
+   "original": {
+    "question": "‘다시’라는 프랑스어에서 온 말로, 공연이 끝난 뒤 연주자가 다시 나와 연주해 달라고 외치는 말은 무엇일까요?",
+    "answer": "앙코르",
+    "also": [
+     "앵콜",
+     "앙콜",
+     "앵코르"
+    ],
+    "hint": "콘서트 마지막 곡 뒤 가수가 한두 곡을 더 부르며 관객의 요청에 응답하기도 합니다.",
+    "explain": "토스카니니는 1887년 아리아를 다시 연주해 달라는 요청을 끝내 거절했다가 결투 신청을 받았습니다."
+   },
+   "answerScope": {
+    "kind": "공연에서 외치는 말",
+    "mustDistinguish": [
+     "브라보 — 잘했다고 칭찬하는 말이지 더 해 달라는 말이 아님"
+    ],
+    "finalAnswers": [
+     "앙코르",
+     "앵콜",
+     "앙콜",
+     "앵코르",
+     "encore"
+    ]
+   },
+   "purpose": "이 답을 알면 공연장에서 이 말을 외칠 때 정작 프랑스 사람들은 어떻게 하는지 말할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "locked": [
+    "question"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "마지막 곡 뒤 더 부른다",
+     "why": "질문을 되풀이",
+     "direction": "F1(방송 재방영에도 붙는 말)"
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "토스카니니 결투",
+     "why": "말에 대해 얻는 것이 적다",
+     "direction": "F2·F3"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "지난 방송을 다시 틀어 줄 때도 이 말을 붙여 \"특선 ○○○ 드라마\"처럼 편성한다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "프랑스어 encore는 \"다시, 더\"라는 뜻이지만 정작 프랑스에서는 이렇게 외치지 않는다. \"bis(두 번째)\"나 \"une autre(하나 더)\"를 쓴다.",
+     "certainty": "fact",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "이탈리아에서도 bis를 쓴다.",
+     "certainty": "fact",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%84%EA%B5%AD%EB%85%B8%EB%9E%98%EC%9E%90%EB%9E%91&action=raw",
+     "evidence": "\"KBS 특선 앙코르 드라마 방송\" 편성 표기"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Encore&action=raw",
+     "evidence": "어원 encore, 프랑스·이탈리아에서는 bis 등"
+    },
+    {
+     "id": "S3",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%95%99%EC%BD%94%EB%A5%B4",
+     "evidence": "재연을 청하는 일(≒재청)"
+    }
+   ],
+   "forbidden": [
+    "힌트에 \"앙코르\", \"앵콜\", \"encore\", \"재청\"을 쓰지 않는다"
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 10703,
+   "hash": "8a10fa0c207c4dc8",
+   "grade": 4,
+   "path": "자연과학 > 동물 > 곤충·절지동물",
+   "original": {
+    "question": "가슴에 달린 구조로 특이한 딸깍 소리를 내는 딱정벌레 무리는 무엇일까요?",
+    "answer": "방아벌레",
+    "also": [],
+    "hint": "가슴 앞쪽의 돌기가 가운데 가슴 쪽 홈에 튕겨 들어가며 소리를 냅니다.",
+    "explain": "방아벌레에는 딸깍거리는 소리 외에 빛으로 눈에 띄는 종류도 있습니다. 피로포루스속처럼 애벌레와 성충 때 모두 빛을 내는 종이 있습니다."
+   },
+   "answerScope": {
+    "kind": "딱정벌레 무리(과)",
+    "mustDistinguish": [
+     "거짓방아벌레 — 딸깍 소리를 내는 이웃 무리"
+    ],
+    "finalAnswers": [
+     "방아벌레"
+    ]
+   },
+   "purpose": "이 답을 알면 뒤집힌 곤충이 딱 소리를 내며 튀어 오르는 것을 볼 때 무슨 곤충인지 말할 수 있다",
+   "rewrite": [
+    "question",
+    "hint",
+    "explain"
+   ],
+   "locked": [],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q1/voice",
+     "text": "가슴에 달린 구조로",
+     "why": "뒤집히면 튀어 올라 몸을 바로 세우는 모습이 없고 번역 투",
+     "direction": "F1"
+    },
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "가슴 돌기가 홈에",
+     "why": "질문의 가슴 구조를 다시 말함",
+     "direction": "이름 쪽으로 이어지는 새 단서가 필요(need)"
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "발광 종",
+     "why": "딸깍 동작의 원리·쓰임이 없음",
+     "direction": "F2·F3"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "뒤집혀 누운 상태에서 앞가슴을 바닥 쪽으로 젖혀 버틴 뒤 탁 튕겨 공중으로 솟는다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "앞가슴의 돌기가 가운데가슴의 홈에 걸렸다가 튕겨 들어가며 소리와 함께 몸이 튀어 오른다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "이 딸깍의 쓰임은 아직 논쟁거리다. 포식자를 놀라게 한다, 의사소통이다, 번데기가 있던 흙에서 빠져나온다는 가설이 있다.",
+     "certainty": "claim",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Click_beetle&action=raw",
+     "evidence": "누운 자세에서 튀어 오르는 3단계, 돌기·홈 구조, 쓰임 가설"
+    },
+    {
+     "id": "S2",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EB%B0%A9%EC%95%84%EB%B2%8C%EB%A0%88",
+     "evidence": "표제어 방아-벌레: 방아벌렛과 곤충"
+    }
+   ],
+   "forbidden": [
+    "\"방아 찧는 모습에서 이름이 왔다\"고 쓰지 않는다(근거 대목 못 찾음)"
+   ],
+   "status": "need",
+   "need": [
+    {
+     "kind": "needHint",
+     "why": "연 문서에 질문의 동작·소리와 다른 길로 우리말 이름에 닿는 단서가 없다. 영어 별명이나 애벌레 이름은 답으로 이어지지 않고, 이름의 \"방아\"를 푸는 것은 글자 조립이 된다.",
+     "want": "우리말 이름 \"방아벌레\"가 왜 붙었는지 설명한 국어사전·백과 대목(몸을 꺾는 모습을 방아 찧기에 빗댔는지)"
+    }
+   ]
+  },
+  {
+   "rev": "r3",
+   "id": 5067,
+   "hash": "8545ea8c44d4ab44",
+   "grade": 1,
+   "path": "문화·예술 > 음악 이론·악기 > 건반·타악기",
+   "original": {
+    "question": "나무 막대를 채로 두드려 소리를 내며, 생상스 『죽음의 무도』에서 뼈 부딪치는 소리를 흉내 낸 타악기는 무엇일까요?",
+    "answer": "실로폰",
+    "also": [
+     "목금"
+    ],
+    "hint": "『동물의 사육제』 중 '화석'에서도 춤추는 해골을 표현합니다.",
+    "explain": "이 악기가 쓰인 『죽음의 무도』는 1875년 초연됐습니다. 당시에는 반응이 좋지 않았고 불안감을 불러일으켰습니다."
+   },
+   "answerScope": {
+    "kind": "타악기",
+    "mustDistinguish": [
+     "마림바 — 같은 나무 막대 타악기. 『죽음의 무도』 뼈 소리를 낸 것은 실로폰"
+    ],
+    "finalAnswers": [
+     "실로폰",
+     "목금"
+    ]
+   },
+   "purpose": "이 답을 알면 이름에 담긴 뜻으로 어떤 재료의 악기인지 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "locked": [
+    "question"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "화석에서도 춤추는 해골",
+     "why": "질문의 뼈 소리를 다시 말함",
+     "direction": "F1"
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "초연 반응",
+     "why": "실로폰에 대해 새로 얻는 것이 없음",
+     "direction": "F2·F3"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이름은 \"나무\"와 \"소리\"를 뜻하는 그리스어 두 낱말을 이은 것이다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "연주회용은 막대 아래에 관 모양 울림통을 달아 소리를 키우고 오래 울리게 한다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "요즘 서양식 악기의 막대는 장미목 같은 단단한 나무나 유리섬유 같은 합성 재료로 만든다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Xylophone&action=raw",
+     "evidence": "그리스어 xylon(나무)+phone(소리), 울림관, 막대 재료"
+    }
+   ],
+   "forbidden": [
+    "힌트에 \"실로\", \"폰\", \"xylo\"를 쓰지 않는다",
+    "어릴 때의 쇠 건반 장난감은 글로켄슈필류라는 말 등 확인 안 한 비교"
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 10243,
+   "hash": "76f1a70de65c6eee",
+   "grade": 3,
+   "path": "한국 > 한국 영화·드라마 > 2000년대 이후 한국 영화",
+   "original": {
+    "question": "일에 서툰 은행원이 프로레슬링에 뛰어드는 이야기를 그린 한국 스포츠 코미디 영화는 무엇일까요?",
+    "answer": "반칙왕",
+    "also": [],
+    "hint": "2000년에 나온 작품입니다.",
+    "explain": "「반칙왕」은 감독이 「조용한 가족」을 만든 뒤 두 번째로 내놓은 장편입니다."
+   },
+   "answerScope": {
+    "kind": "한국 영화",
+    "mustDistinguish": [],
+    "finalAnswers": [
+     "반칙왕"
+    ]
+   },
+   "purpose": "이 답을 알면 직장 스트레스를 다른 얼굴로 푸는 이야기를 말할 때 이 영화를 예로 들 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "2000년에 나온 작품",
+     "why": "연도만 알려 줌",
+     "direction": "F1·F2"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "주인공은 상사의 헤드록에서 벗어날 방법을 찾다가 레슬링을 배우고, 밤에는 규칙을 어기는 선수로 변신한다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "송강호가 연기한 주인공 임대호는 어릴 때 반칙을 일삼는 레슬러 \"울트라 타이거 마스크\"를 동경했다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%98%EC%B9%99%EC%99%95&action=raw",
+     "evidence": "줄거리, 배역 송강호"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=The_Foul_King&action=raw",
+     "evidence": "김지운의 두 번째 장편, 송강호, 반칙 레슬러로 변신"
+    }
+   ],
+   "forbidden": [
+    "힌트에 \"반칙\", \"왕\", \"Foul\"을 쓰지 않는다(F1·F2의 \"규칙을 어기는·반칙\"은 다른 말로 바꾼다)",
+    "관객 수"
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 3306,
+   "hash": "3a86dd151daf791a",
+   "grade": 4,
+   "path": "인문·사회 > 세계 지리·국가·수도 > 국경·영토",
+   "original": {
+    "question": "옛 이름은 쾨니히스베르크이며, 폴란드와 리투아니아 사이 러시아 월경지의 중심인 도시는 어디일까요?",
+    "answer": "칼리닌그라드",
+    "also": [
+     "칼리닌그라드주"
+    ],
+    "hint": "철학자 칸트가 태어났고 대성당 옆에 그의 무덤이 있습니다.",
+    "explain": "제2차 세계대전 뒤 소련이 병합했습니다. 1946년 볼셰비키 지도자 미하일 칼리닌을 기려 지금의 이름으로 바꿨습니다."
+   },
+   "answerScope": {
+    "kind": "도시",
+    "mustDistinguish": [
+     "발티스크 — 주 안의 부동항 도시",
+     "칼리닌그라드주 — 도시보다 넓은 행정 구역"
+    ],
+    "finalAnswers": [
+     "칼리닌그라드",
+     "Kaliningrad"
+    ]
+   },
+   "purpose": "이 답을 알면 러시아 본토와 떨어진 이 땅이 안보 뉴스에 왜 자주 나오는지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "칸트의 고향",
+     "why": "질문의 옛 이름을 되짚을 뿐",
+     "direction": "F1·F2"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "러시아 해군 발트 함대의 본부가 있는 발트해 항구 도시다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "이 도시를 둘러싼 주에는 세계 호박(보석) 매장량의 약 90%가 있고, 도시의 주요 산업에도 호박 제품이 꼽힌다.",
+     "certainty": "fact",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "2018년 FIFA 월드컵 개최 도시 가운데 하나다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Kaliningrad&action=raw",
+     "evidence": "발트 함대 본부, 2018 월드컵 개최, 호박 제품 산업"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Kaliningrad_Oblast&action=raw",
+     "evidence": "세계 호박 매장량 약 90%"
+    }
+   ],
+   "forbidden": [
+    "힌트에 \"칼리닌\", \"그라드\"를 풀어 쓰지 않는다(해설이 이름 유래를 맡는다)",
+    "\"러시아의 유일한 부동항\"처럼 도시와 발티스크를 섞는 말"
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 2686,
+   "hash": "2b1d3f628f92ef29",
+   "grade": 3,
+   "path": "자연과학 > 동물 > 동물의 습성·생태",
+   "original": {
+    "question": "독화살개구리처럼 눈에 잘 띄는 색으로 포식자에게 위험하거나 맛없다는 사실을 알리는 몸 색은 무엇일까요?",
+    "answer": "경계색",
+    "also": [
+     "경고색"
+    ],
+    "hint": "무당벌레의 빨간 몸도 새들에게 눈에 띄는 사례입니다.",
+    "explain": "한 번 맛없는 먹이를 겪은 포식자가 같은 경험을 되풀이하지 않으려 피하는, 기억에 기대는 방어입니다."
+   },
+   "answerScope": {
+    "kind": "몸 색(생태 용어)",
+    "mustDistinguish": [
+     "보호색 — 흔히 주변에 섞여 숨는 색의 뜻으로 쓴다(ko 문서는 경계색을 보호색의 하나로 적음)",
+     "의태 — 다른 생물의 모양을 흉내 내는 일"
+    ],
+    "finalAnswers": [
+     "경계색",
+     "경고색"
+    ]
+   },
+   "purpose": "이 답을 알면 화려한 동물이 왜 숨지 않고 눈에 띄는지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "무당벌레의 빨간 몸",
+     "why": "눈에 띄는 동물 보기를 하나 더 든 것",
+     "direction": "F1 또는 F2"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이 현상의 영어 학술어는 \"떨어져\"와 \"신호\"를 뜻하는 그리스어를 합친 것으로, 다가오지 말라는 신호라는 뜻이다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "독이 없는 주홍왕뱀은 독사인 산호뱀과 비슷한 무늬를 띠어 이 효과를 빌려 쓴다.",
+     "certainty": "fact",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Aposematism&action=raw",
+     "evidence": "apo(away)+sema(sign), 다른 동물에게 물러나라는 신호"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B2%BD%EA%B3%84%EC%83%89&action=raw",
+     "evidence": "주홍왕뱀이 산호뱀 무늬와 비슷, 경계색을 흉내 낸 의태"
+    }
+   ],
+   "forbidden": [
+    "힌트에 \"경계\", \"경고\", \"warning\"을 쓰지 않는다",
+    "\"보호색의 반대\"라고 단정하지 않는다"
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 4877,
+   "hash": "8d2a9e7f942c79e5",
+   "grade": 3,
+   "path": "인문·사회 > 경제·금융 상식 > 경제사",
+   "original": {
+    "question": "1987년 10월 19일 월요일, 다우지수가 하루에 22.6% 떨어지는 등 세계 증시가 폭락한 사건의 별칭은 무엇일까요?",
+    "answer": "블랙 먼데이",
+    "also": [
+     "검은 월요일"
+    ],
+    "hint": "홍콩 거래소는 영업일 나흘 동안 문을 닫았습니다.",
+    "explain": "이후 ‘서킷 브레이커’ 같은 거래 제한 장치가 마련됐습니다."
+   },
+   "answerScope": {
+    "kind": "주가 폭락 사건의 별칭",
+    "mustDistinguish": [
+     "검은 목요일 — 1929년 10월 24일 대폭락"
+    ],
+    "finalAnswers": [
+     "블랙 먼데이",
+     "검은 월요일"
+    ]
+   },
+   "purpose": "이 답을 알면 주가 폭락 뉴스에서 서킷 브레이커 같은 장치가 왜 생겼는지 설명할 수 있다",
+   "rewrite": [
+    "question",
+    "hint"
+   ],
+   "locked": [
+    "explain"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q9",
+     "text": "10월 19일 월요일",
+     "why": "인정 답의 \"월요일\"이 질문에 있음",
+     "direction": "\"1987년 10월 19일\"만 쓴다(F1)"
+    },
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "홍콩 거래소 휴장",
+     "why": "별칭으로 이어지지 않는다",
+     "direction": "F2"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "1987년 10월 19일 다우지수가 하루에 22.6% 떨어졌고 세계 증시가 함께 폭락했다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "1929년 대공황 때의 대폭락 날들도 같은 식으로, 색깔과 요일을 붙여 불렀다.",
+     "certainty": "fact",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Black_Monday_(1987)&action=raw",
+     "evidence": "1987-10-19 22.6% 하락, 세계 폭락"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Wall_Street_crash_of_1929&action=raw",
+     "evidence": "1929-10-24 Black Thursday, 10-29 Black Tuesday"
+    }
+   ],
+   "forbidden": [
+    "질문·힌트에 \"월요일\", \"검은\", \"블랙\"을 쓰지 않는다",
+    "1929년의 Black Monday를 예로 들지 않는다"
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 6896,
+   "hash": "2c91f2091e5f72bd",
+   "grade": 2,
+   "path": "생활·상식 > 술·음료 > 전통주",
+   "original": {
+    "question": "일제강점기 총독부가 자가용 양조 면허 없이 만들었다며 단속했던 술은 무엇일까요?",
+    "answer": "밀주",
+    "also": [
+     "밀조주"
+    ],
+    "hint": "당시 집에서 빚던 가양주도 이 단속의 대상이 됐습니다.",
+    "explain": "1916년 주세령은 양조업자에게 면허와 높은 세율을 적용했습니다. 무거운 세금 아래 가양주 제조 면허자는 1918년 37만여 곳에서 1932년 한 곳으로 줄었습니다."
+   },
+   "answerScope": {
+    "kind": "술의 갈래(허가 여부)",
+    "mustDistinguish": [
+     "가양주 — 집에서 빚는 술 전체. 허가 없이 몰래 빚은 것을 가리키는 말이 아님"
+    ],
+    "finalAnswers": [
+     "밀주",
+     "밀조주"
+    ]
+   },
+   "purpose": "이 답을 알면 집에서 술 빚는 일이 왜 한때 단속 대상이었는지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "가양주도 단속 대상",
+     "why": "질문의 \"자가용 양조 면허 없이\"를 다시 말함",
+     "direction": "F1(몰래) 또는 F2(광복 뒤 단속)"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "세금을 낼 수 없어 면허를 받지 못한 사람들은 남의 눈을 피해 술을 빚을 수밖에 없었다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "광복 뒤에도 세무 직원들이 이런 술을 찾아다녔고, 1970년대 통일벼로 곡식이 넉넉해지면서 단속이 줄었다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://encykorea.aks.ac.kr/Article/E0079977",
+     "evidence": "면허 없는 자가용 술을 단속, 몰래 빚음, 광복 뒤 세무 직원 단속, 1970년대 후반 완화"
+    },
+    {
+     "id": "S2",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EB%B0%80%EC%A3%BC",
+     "evidence": "허가 없이 몰래 술을 담금. 또는 그 술"
+    }
+   ],
+   "forbidden": [
+    "힌트에 \"몰래 담근 술\"(사전 뜻 그대로), \"密\", \"밀(密)\"을 쓰지 않는다",
+    "막걸리 쌀 사용 금지 등 연 문서에 없는 정책"
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 10643,
+   "hash": "c6e951d89ee3c057",
+   "grade": 5,
+   "path": "문화·예술 > 건축 > 유명 건축물",
+   "original": {
+    "question": "폴란드 출신의 건축가 리베스킨트가 지그재그 모양으로 설계하고 건물 전체를 가르는 약 20m 높이의 빈 공간을 둔 박물관은 어디일까요?",
+    "answer": "베를린 유대인 박물관",
+    "also": [
+     "유대인 박물관 베를린",
+     "베를린 유태인 박물관",
+     "베를린 유대 박물관"
+    ],
+    "hint": "전시물을 채워 정식 개관하기도 전에 35만 명 넘게 찾았습니다.",
+    "explain": "베를린 유대인 박물관의 세 번째 축을 따라가면 홀로코스트 타워에 닿습니다. 타워 내부는 24m 높이의 텅 빈 공간입니다."
+   },
+   "answerScope": {
+    "kind": "박물관",
+    "mustDistinguish": [
+     "샌프란시스코 컨템퍼러리 유대인 박물관 — 역시 리베스킨트 설계"
+    ],
+    "finalAnswers": [
+     "베를린 유대인 박물관",
+     "유대인 박물관 베를린",
+     "베를린 유태인 박물관",
+     "베를린 유대 박물관"
+    ]
+   },
+   "purpose": "이 답을 알면 건물의 빈 공간이 무엇을 말하려는 것인지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "개관 전 35만 명",
+     "why": "도시도 박물관 이름도 떠올리게 하지 않음",
+     "direction": "F1·F2"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "중세부터 오늘까지 독일 땅에서 살아온 한 민족의 역사를 전시한다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "지하의 세 갈래 축은 독일에서의 연속성, 독일을 떠난 이주, 홀로코스트를 상징한다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "크로이츠베르크 지구에 있으며 2001년에 문을 열었다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Jewish_Museum_Berlin&action=raw",
+     "evidence": "중세~현재 독일 유대인사 전시, 세 축의 뜻, 크로이츠베르크, 2001년 개관"
+    }
+   ],
+   "forbidden": [
+    "힌트에 \"베를린\", \"유대\", \"유태\"를 쓰지 않는다",
+    "\"지그재그\"를 새로 덧붙이지 않는다(확인 못 함, 질문은 잠김)"
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 5467,
+   "hash": "3cb45643189da696",
+   "grade": 2,
+   "path": "한국 > 한국 대중음악 > 아이돌·K팝",
+   "original": {
+    "question": "EXO의 출세작으로 알려진 2013년 'XOXO' 리패키지 앨범의 타이틀곡은 무엇일까요?",
+    "answer": "으르렁",
+    "also": [
+     "Growl"
+    ],
+    "hint": "신혁 등이 작곡하고 서지음이 한국어 가사를 썼으며, 중국어판도 나왔습니다.",
+    "explain": "이 곡이 실린 앨범은 2013 MAMA에서 올해의 앨범상을 받았습니다. 같은 해 12월까지 리패키지 등을 합한 판매량이 107만 장을 넘겼습니다."
+   },
+   "answerScope": {
+    "kind": "노래 제목",
+    "mustDistinguish": [
+     "늑대와 미녀 — 정규 1집의 앞선 타이틀곡"
+    ],
+    "finalAnswers": [
+     "으르렁",
+     "Growl"
+    ]
+   },
+   "purpose": "이 답을 알면 2013년 EXO가 크게 뜬 계기가 된 곡을 말할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "locked": [
+    "question"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "작곡·작사가, 중국어판",
+     "why": "곡 제목으로 이어지지 않음",
+     "direction": "F1(낱말의 뜻), 보조로 F2"
+    },
+    {
+     "field": "explain",
+     "code": "E3/wrong",
+     "text": "앨범 상·판매량 107만",
+     "why": "곡 이야기가 없고 수치가 틀림",
+     "direction": "F3·F4·F5 가운데 1~2개"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "제목은 개·곰 같은 동물이 상대를 경고하며 목에서 낮게 내는 소리를 나타내는 말이다.",
+     "certainty": "fact",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "안무는 안무가 토니 테스타가 짰고, 멤버는 익히는 데 3~4개월이 걸렸다고 밝혔다.",
+     "certainty": "claim",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "음악방송에서 3주 연속 1위를 해 14개가 넘는 트로피를 받았다.",
+     "certainty": "fact",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "한국에서 내려받기 200만 건을 넘긴, EXO의 도약작으로 꼽힌다.",
+     "certainty": "fact",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "2017년 탈북민들은 북한에서 젊은이들이 이 곡을 노랫말 때문에 좋아하는 사람에게 고백하는 노래로 쓴다고 전했다.",
+     "certainty": "claim",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9C%BC%EB%A5%B4%EB%A0%81%EA%B1%B0%EB%A6%BC&action=raw",
+     "evidence": "으르렁거림: 동물이 공격적 경고로 내는 낮은 소리"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=XOXO_(Exo_album)&action=raw",
+     "evidence": "안무 토니 테스타, 3~4개월 연습(크리스 말)"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=EXO&action=raw",
+     "evidence": "3주 연속 1위, 14개 이상 트로피"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Growl_(song)&action=raw",
+     "evidence": "도약작, 200만 내려받기, 탈북민 증언"
+    }
+   ],
+   "forbidden": [
+    "힌트에 \"으르렁\", \"Growl\"을 쓰지 않는다",
+    "107만 장 판매",
+    "원테이크 뮤직비디오(근거 대목 못 찾음)"
+   ],
+   "status": "ready"
+  },
+  {
+   "rev": "r3",
+   "id": 8764,
+   "hash": "aae09602cb7eb8d3",
+   "grade": 4,
+   "path": "인문·사회 > 철학·사상 > 철학 용어·명제",
+   "original": {
+    "question": "상대의 주장을 왜곡해 놓고 바꿔 놓은 주장을 공격하는 논리 오류는 무엇일까요?",
+    "answer": "허수아비 때리기 오류",
+    "also": [
+     "허수아비 논증",
+     "허수아비 공격",
+     "허수아비 때리기",
+     "허수아비 오류"
+    ],
+    "hint": "마르틴 루터의 《교회의 바벨론 유수》에도 소개된 방식입니다.",
+    "explain": "상대의 말을 바꿔 놓고 그 말을 반박하면 논쟁에서 이긴 것처럼 보일 수 있습니다. 하지만 공격을 받은 것은 바꿔 놓은 주장입니다. 상대가 처음 내놓은 주장은 그대로 남습니다."
+   },
+   "answerScope": {
+    "kind": "논리 오류",
+    "mustDistinguish": [
+     "인신공격의 오류 — 주장이 아니라 사람을 공격"
+    ],
+    "finalAnswers": [
+     "허수아비 때리기 오류",
+     "허수아비 논증",
+     "허수아비 공격",
+     "허수아비 때리기",
+     "허수아비 오류"
+    ]
+   },
+   "purpose": "이 답을 알면 말다툼에서 내 말이 다르게 바뀌어 공격받을 때 그 점을 짚을 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "루터의 책",
+     "why": "오류 이름으로 이어지지 않는다",
+     "direction": "F1·F2의 비유"
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "진짜 상대 대신 쓰러뜨리기 쉬운 가짜를 세워 놓고 쓰러뜨리는 모습에 빗댄 이름이다.",
+     "certainty": "claim",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "이름의 유래는 논쟁이 있지만, 허수아비·군사 훈련용 인형처럼 짚으로 만든 사람 모형이 떠오르는 말이다.",
+     "certainty": "claim",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Straw_man&action=raw",
+     "evidence": "\"straw man을 세우고 쓰러뜨린다\", 짚 인형·허수아비·훈련 인형 연상, 유래 논쟁"
+    }
+   ],
+   "forbidden": [
+    "힌트에 \"허수아비\"를 쓰지 않는다",
+    "유래를 확정해 말하지 않는다",
+    "법원 앞 거짓 증인 설(가짜 어원)"
+   ],
+   "status": "ready"
+  }
+ ]
+}

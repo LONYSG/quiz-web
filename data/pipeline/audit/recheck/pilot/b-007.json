@@ -135,10 +135,29 @@
    ],
    "wait": [
     "d×high 검토",
-    "인정 답 verify"
+    "인정 답 verify",
+    "쉼 갈림"
    ],
-   "rest": null,
-   "restCandidate": false
+   "rest": "split",
+   "restCandidate": false,
+   "second": {
+    "sangsik": {
+     "target": "shift",
+     "area": "①",
+     "reach": "d",
+     "reachWhy": "해부학 · 정형외과 · 암벽등반 손목 부상 글에서 드물게 만난다",
+     "payoff": "high",
+     "v": "review",
+     "payoffWhy": "이 답을 알면 손목을 짚고 넘어진 뒤 엄지 쪽 오목한 곳이 아플 때 왜 골절을 살펴야 하는지 설명할 수 있다",
+     "reviewWhy": "개념: 그 자리의 통증이 뼈 골절 신호라는 새 이해를 준다 · 이름: 이해에 \"코담배갑\"이라는 이름은 꼭 필요하지 않다 · 설명: 자리와 신호는 풀어 말할 수 있다 · 대체: 손배뼈를 물으면 같은 값을 준다 → shift",
+     "why": "오목한 자리의 별칭보다 그 밑의 손배뼈를 정답으로 묻는 편이 낫다"
+    },
+    "name": {
+     "v": "na",
+     "why": "",
+     "missing": []
+    }
+   }
   },
   {
    "id": 3469,
@@ -846,17 +865,32 @@
     "a2": "스토크 맨더빌 대회",
     "link": "없음 — 관련된 이야기지만 답으로 이어지지 않음"
    },
-   "status": "pending",
-   "result": "미결",
+   "status": "rest",
+   "result": "쉼",
    "todo": [
     "rewriteHint",
     "changeAlso"
    ],
-   "wait": [
-    "쉼 다시 읽기"
-   ],
-   "rest": null,
-   "restCandidate": true
+   "wait": [],
+   "rest": "rest",
+   "restCandidate": true,
+   "second": {
+    "sangsik": {
+     "target": "shift",
+     "area": "⑫",
+     "reach": "d",
+     "reachWhy": "패럴림픽 역사를 다룬 글이나 대회 때 특집 보도에서 드물게 본다",
+     "payoff": "mid",
+     "v": "odd",
+     "area2": "⑨",
+     "why": "남길 값은 패럴림픽의 시작이다. 패럴림픽이나 구트만을 둘러싸고 묻는 편이 낫다"
+    },
+    "name": {
+     "v": "ok",
+     "why": "패럴림픽의 전신이라는 뜻을 질문이 말해 준다",
+     "missing": []
+    }
+   }
   },
   {
    "id": 8218,
@@ -1489,16 +1523,30 @@
     "a2": "촛불 문제",
     "link": "없음 — 갈래만 알려 줌"
    },
-   "status": "pending",
-   "result": "미결",
+   "status": "rest",
+   "result": "쉼",
    "todo": [
     "rewriteHint"
    ],
-   "wait": [
-    "쉼 다시 읽기"
-   ],
-   "rest": null,
-   "restCandidate": true
+   "wait": [],
+   "rest": "rest",
+   "restCandidate": true,
+   "second": {
+    "sangsik": {
+     "target": "shift",
+     "area": "⑦",
+     "reach": "c",
+     "reachWhy": "심리학 입문서나 창의력 강연에서 촛불과 압정 상자 그림으로 만난다",
+     "payoff": "mid",
+     "v": "odd",
+     "why": "과제 이름을 지워도 남는 값은 그대로다. 해설의 기능적 고착을 정답으로 묻는 편이 낫다"
+    },
+    "name": {
+     "v": "na",
+     "why": "",
+     "missing": []
+    }
+   }
   },
   {
    "id": 2112,
@@ -2074,19 +2122,35 @@
     "a2": "성 요한 찬가(Ut queant laxis)",
     "link": "없음 — 질문을 다시 말함(앞 구절 첫 음이 여섯 음 이름이 됐다는 내용은 질문에 이미 있음)"
    },
-   "status": "pending",
-   "result": "미결",
+   "status": "rest",
+   "result": "쉼",
    "todo": [
     "rewriteQuestion",
     "rewriteHint",
     "changeAlso"
    ],
    "wait": [
-    "쉼 다시 읽기",
     "인정 답 verify"
    ],
-   "rest": null,
-   "restCandidate": true
+   "rest": "rest",
+   "restCandidate": true,
+   "second": {
+    "sangsik": {
+     "target": "shift",
+     "area": "⑪",
+     "reach": "d",
+     "reachWhy": "음악사에서 계이름의 유래를 읽을 때 한 번 본다",
+     "payoff": "mid",
+     "v": "odd",
+     "area2": "⑨",
+     "why": "남길 값은 도레미가 노래 구절 첫 음절에서 왔다는 것이다. 계이름이나 ut(도)를 묻는 편이 낫다"
+    },
+    "name": {
+     "v": "ok",
+     "why": "계명의 출처라는 것을 질문이 말해 준다",
+     "missing": []
+    }
+   }
   },
   {
    "id": 10235,
@@ -2329,7 +2393,8 @@
    ],
    "wait": [],
    "rest": null,
-   "restCandidate": false
+   "restCandidate": false,
+   "seeded": true
   },
   {
    "id": 9096,
@@ -3552,7 +3617,23 @@
     "인정 답 verify"
    ],
    "rest": null,
-   "restCandidate": false
+   "restCandidate": false,
+   "second": {
+    "sangsik": {
+     "target": "keep",
+     "area": "⑩",
+     "reach": "c",
+     "reachWhy": "자연 다큐와 동물 상식 글에서 \"등은 짙고 배는 옅은\" 위장으로 만난다",
+     "payoff": "high",
+     "v": "want",
+     "payoffWhy": "이 답을 알면 상어나 고등어의 등이 짙고 배가 흰 까닭을 설명할 수 있다"
+    },
+    "name": {
+     "v": "na",
+     "why": "",
+     "missing": []
+    }
+   }
   },
   {
    "id": 6454,
@@ -5428,10 +5509,28 @@
     "rewriteHint"
    ],
    "wait": [
-    "사실 미확인"
+    "사실 미확인",
+    "쉼 갈림"
    ],
-   "rest": null,
-   "restCandidate": false
+   "rest": "split",
+   "restCandidate": false,
+   "second": {
+    "sangsik": {
+     "target": "shift",
+     "area": "⑧",
+     "reach": "a",
+     "reachWhy": "학교를 다닌 누구나 일상에서 쓰는 말이다",
+     "payoff": "low",
+     "v": "raise",
+     "area2": "⑨",
+     "why": "정답은 질문만 읽어도 나온다. 해설의 \"농사일 때문\"이라는 통념 뒤집기를 살려 묻는 것을 바꾸는 편이 낫다"
+    },
+    "name": {
+     "v": "na",
+     "why": "",
+     "missing": []
+    }
+   }
   },
   {
    "id": 12406,
