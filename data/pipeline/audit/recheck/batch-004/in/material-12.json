@@ -1,0 +1,779 @@
+{
+ "rev": "r4",
+ "batch": "material-12",
+ "cards": [
+  {
+   "id": 5870,
+   "hash": "bbc3c4b96b179b13",
+   "card": {
+    "question": "대한민국 최서남단에 있으며, 일제강점기 '소흑산도'라는 이름이 붙기도 한 신안군의 섬은 어디일까요?",
+    "answer": "가거도",
+    "also": [
+     "가거도 섬"
+    ],
+    "hint": "목포에서 흑산도 등을 거치는 페리로 약 4시간 걸립니다.",
+    "explain": "섬의 멸치잡이 노래는 전라남도 무형문화재입니다. 주변 바다는 해양보호구역으로 지정돼 있습니다.",
+    "path": "한국 > 한국 지리 > 섬·해안",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "먼 섬이라는 것만 더해지고, 최서남단 · 소흑산도라고 이미 말한 것 밖의 새 단서가 없다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "\"전라남도 무형문화재입니다\"라는 현재 명칭",
+       "why": "맞는 사실: 가거도 멸치잡이노래는 1988년 전라남도 무형유산으로 지정됐고 지금은 전남광주통합특별시 무형유산이다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "가거도",
+    "가거도 섬",
+    "가가도"
+   ],
+   "values": {
+    "addAlso": [
+     "가가도"
+    ]
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "목포에서 흑산도 등을 거쳐 약 4시간",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "목포에서 흑산도 등을 거쳐 약 4시간",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B0%80%EA%B1%B0%EB%8F%84&action=raw",
+       "quote": "약 4시간 만에 가거도에 닿는다"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://www.wikitree.co.kr/articles/1135486",
+      "quote": "목포항에서 쾌속선으로 약 3시간 30분에서 4시간 30분가량을 이동해야 닿을 수 있는 곳"
+     }
+    },
+    {
+     "at": "q",
+     "text": "유인도 중 국토의 가장 서남쪽, 일제 때 소흑산도",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "유인도 중 국토의 가장 서남쪽, 일제 때 소흑산도",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B0%80%EA%B1%B0%EB%8F%84&action=raw",
+       "quote": "유인도 중에선 대한민국 국토의 가장 서남쪽 끝에 있으며, [[일제강점기]]에 붙은 '''소흑산도'''"
+      }
+     ],
+     "line": {
+      "key": "q6",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0030378",
+      "quote": "국토 최서남단 섬이다. … 일제강점기 때 소흑산도로 지명이 바뀌었다가"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "목포에서 약 4시간",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "목포에서 약 4시간",
+       "url": "https://www.wikitree.co.kr/articles/1135486",
+       "quote": "목포항에서 쾌속선으로 약 3시간 30분에서 4시간 30분가량"
+      }
+     ],
+     "line": {
+      "key": "hint8",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B0%80%EA%B1%B0%EB%8F%84&action=raw",
+      "quote": "거쳐 약 4시간 만에 가거도에 닿는다"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "\"전라남도 무형문화재입니다\"라는 현재 명칭",
+     "ev": [
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "\"전라남도 무형문화재입니다\"라는 현재 명칭"
+      }
+     ],
+     "line": {
+      "key": "exp9",
+      "v": "wrong",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B0%80%EA%B1%B0%EB%8F%84&action=raw",
+      "quote": "2026년 7월 전남광주통합특별시 출범에 따라 전라남도 지정 문화유산은 전남광주통합특별시 지정 문화유산으로 이어졌다",
+      "gist": "2026년 7월 전남·광주 통합 뒤 가거도 멸치잡이노래는 \"전남광주통합특별시 무형문화재\"(옛 전라남도 무형문화재 제22호). 현재형 \"전라남도 무형문화재입니다\"는 옛 명칭"
+     }
+    }
+   ]
+  },
+  {
+   "id": 10552,
+   "hash": "663c80f1b8d28684",
+   "card": {
+    "question": "지역 인구를 집계할 때 주민으로 등록한 사람뿐 아니라 일정 시간 머문 사람까지 더한 수를 무엇이라고 부를까요?",
+    "answer": "생활인구",
+    "also": [],
+    "hint": "등록 인원에는 주민등록을 한 사람과 등록 외국인이 모두 들어갑니다.",
+    "explain": "생활인구를 집계하면 그곳에 사는 주민 수만으로는 보이지 않던 차이가 드러납니다. 인구감소지역을 대상으로 한 5월 집계에서 체류인구가 등록인구의 약 5.8배였습니다.",
+    "path": "한국 > 한국 지리 > 행정구역·도시",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "differ": true,
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "질문의 \"주민으로 등록한 사람\"을 풀어 말한 것이라 새 길이 없다",
+       "by": "A"
+      },
+      {
+       "key": "story",
+       "text": "",
+       "why": "등록 인원의 구성은 답을 모르는 사람을 이름으로 이끌지 않는 세부 규정이다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "생활인구"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 5871,
+   "hash": "eb7123cc99245892",
+   "card": {
+    "question": "여수의 대표 관광지로, 동백꽃과 대나무가 우거지고 방파제로 육지와 연결된 섬은 어디일까요?",
+    "answer": "오동도",
+    "also": [],
+    "hint": "1996년부터 섬을 오가는 셔틀버스 '동백열차'가 다닙니다.",
+    "explain": "멀리서 본 모양이 오동잎 같고 옛날 오동나무가 빽빽했다고 해서 이름이 붙었습니다.",
+    "path": "한국 > 한국 지리 > 섬·해안",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "운행 시작 해와 열차 이름은 섬에 다녀오지 않은 사람에게 이름을 떠올리게 하지 않고, 동백은 질문에 이미 있다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "오동도"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "1996년부터 동백열차",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1996년부터 동백열차",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%98%A4%EB%8F%99%EB%8F%84&action=raw",
+       "quote": "오동도를 오가는 셔틀버스 '동백열차'가 운행되고 있다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1996년부터 동백열차",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%98%A4%EB%8F%99%EB%8F%84&action=raw",
+       "quote": "[[1996년]]부터는 오동도를 오가는 셔틀버스 '동백열차'가 운행되고 있다"
+      }
+     ],
+     "line": {
+      "key": "hint4",
+      "v": "ok",
+      "url": "https://www.yeosu.go.kr/tour/travel/culture_scenic_spot?mode=view&idx=623",
+      "quote": "1996년부터 관광객에게 편의를 제공하기 위해 동백열차를 운행하기 시작했다"
+     }
+    }
+   ]
+  },
+  {
+   "id": 13450,
+   "hash": "d652683034312438",
+   "card": {
+    "question": "바람과 돌과 여자가 많다고 해서 제주도에 붙은 별명은 무엇일까요?",
+    "answer": "삼다도",
+    "also": [],
+    "hint": "제주에 많은 것이 모두 세 가지라는 뜻을 한자로 옮긴 별명입니다.",
+    "explain": "삼다도에서 여성을 꼽게 된 까닭에는 이런 이야기가 전해집니다. 고기잡이를 나간 남성들이 태풍 등을 만나 집으로 돌아오지 못하는 일이 잦았다는 겁니다.",
+    "path": "한국 > 한국 지리 > 지역 특산·별칭",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "leak",
+       "text": "",
+       "why": "뜻을 한자로 옮기면 이름이 조립되게 만든다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "삼다도"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "고기잡이 나간 남성이 돌아오지 못하는 일이 잦았다는 이야기",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "고기잡이 나간 남성이 돌아오지 못하는 일이 잦았다는 이야기"
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "고기잡이 남성이 돌아오지 못해 여성이 많다는 이야기"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://ijto.or.kr/english/index.php?cid=24",
+      "quote": "the men used to go into the sea to catch fish and they often get caught in typhoons etc. and hence were not able to get back home",
+      "gist": "제주에 여성이 많은 까닭으로 고기잡이 나간 남성이 태풍을 만나 돌아오지 못하곤 했다고 설명(카드도 '이야기가 전해집니다'로 적음)"
+     }
+    }
+   ]
+  },
+  {
+   "id": 6641,
+   "hash": "370065fa79f96d45",
+   "card": {
+    "question": "최치원의 자(字)에서 지명이 비롯됐으며, 동백섬과 달맞이고개가 있는 부산의 바닷가 지역은 어디일까요?",
+    "answer": "해운대",
+    "also": [],
+    "hint": "같은 이름의 해수욕장이 있는 부산의 부도심입니다.",
+    "explain": "최치원이 경치에 감탄해 글을 새겼다고 전하는 석각은 지금도 동백섬 산책로에서 볼 수 있습니다.",
+    "path": "한국 > 한국 지리 > 섬·해안",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "voice",
+       "text": "새겼다고 전하는 석각",
+       "why": "전승은 \"새겼다고 전해지는\"으로 써야 자연스럽다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "해운대"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "최치원의 자(字) 해운에서 지명",
+     "ev": [
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "최치원의 자(字) 해운에서 지명"
+      }
+     ],
+     "line": {
+      "key": "q6",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC&action=raw",
+      "quote": "[[최치원]]의 자 해운(海雲)에서 따온 것이다"
+     }
+    }
+   ]
+  },
+  {
+   "id": 11612,
+   "hash": "0ed2acdd60c7953d",
+   "card": {
+    "question": "바닷바람이 모래사장의 모래를 육지 쪽으로 옮겨 쌓은 언덕을 바닷가에 생긴 지형으로 구분해 무엇이라고 부를까요?",
+    "answer": "해안 사구",
+    "also": [],
+    "hint": "주민들이 날아오는 모래에 농경지가 묻히지 않도록 나무를 심기도 합니다.",
+    "explain": "해안 사구가 자라는 데에는 모래땅에 뿌리를 내린 사초도 한몫합니다. 파도가 닿지 않는 곳에서 자란 이 풀이 바람에 날려 온 모래를 붙잡습니다.",
+    "path": "한국 > 한국 지리 > 섬·해안",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "both",
+     "issues": [
+      {
+       "key": "voice",
+       "text": "바닷가에 생긴 지형으로 구분해",
+       "why": "번역 투처럼 어색하게 덧붙어 무엇을 구분하라는지 한 번 더 읽게 된다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "모래 피해 대책 이야기라 지형의 이름으로 새 길을 열지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "explain"
+   ],
+   "finalAnswers": [
+    "해안 사구"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "주민이 모래를 막으려 나무를 심음",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "주민이 모래를 막으려 나무를 심음"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%82%AC%EA%B5%AC&action=raw",
+      "quote": "해안의 주민들은 [[방풍림]]이나 [[방사림]]을 조성하여 모래의 이동을 막는다"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "파도가 닿지 않는 곳에서 자람",
+     "ev": [
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "파도가 닿지 않는 곳에서 자람"
+      }
+     ],
+     "line": {
+      "key": "exp9",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%82%AC%EA%B5%AC&action=raw",
+      "quote": "파랑의 영향이 미치지 않는 곳에는 여러 가지 사초(沙草)가 정착하게 되는데 이들 사초는 사빈에서 불어오는 모래를 고정시키면서 사구가 성장하는 것을 돕는다"
+     }
+    }
+   ]
+  },
+  {
+   "id": 9686,
+   "hash": "5cde2aa73ad912e7",
+   "card": {
+    "question": "막대가 두 개 달려 있어 반으로 쪼개 나눠 먹는 아이스크림은 무엇일까요?",
+    "answer": "쌍쌍바",
+    "also": [],
+    "hint": "1979년에 처음 선보인 제품입니다.",
+    "explain": "쌍쌍바를 둘이 나눠 먹다 보면 반쪽으로는 양이 아쉽다는 소비자도 있었습니다. 그래서 두 쪽을 하나로 합친 제품이 나왔죠. 쌍쌍바에 막대가 하나만 달려 나온 건 그때가 처음입니다.",
+    "path": "한국 > 한국 음식 > 아이스크림",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "differ": true,
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "연도는 같은 시절의 여러 아이스크림에 두루 맞는다",
+       "by": "A"
+      },
+      {
+       "key": "story",
+       "text": "",
+       "why": "출시 연도는 제품 이름으로 이어지지 않는다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "쌍쌍바"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "1979년 출시",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1979년 출시",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8C%8D%EC%8C%8D%EB%B0%94&action=raw",
+       "quote": "1979년에 출시됐다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1979년 출시",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8C%8D%EC%8C%8D%EB%B0%94&action=raw",
+       "quote": "1979년에 출시됐다"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://www.insight.co.kr/news/210148",
+      "quote": "해태제과는 지난 1979년 '한 아이스크림을 쪼개서 둘이 나눠 먹는다'는 콘셉트로 초코맛 쌍쌍바를 출시해"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "막대 하나는 처음",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "막대 하나는 처음",
+       "url": "https://www.insight.co.kr/news/156395",
+       "quote": "쌍쌍바가 막대 하나로 나온 것은 이번이 처음이다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "막대 하나는 처음",
+       "url": "https://www.insight.co.kr/news/156395",
+       "quote": "막대 하나로 나온 것은 이번이 처음이다"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "single",
+      "gist": "아시아투데이·서울경제·한국일보·폴리뉴스(2018-07 보도)와 인사이트 210148, 국문 위키 '쌍쌍바'를 봄. 막대 하나짜리 '혼자먹는 쌍쌍바' 출시는 나오지만 '막대 하나는 이번이 처음'이라는 말은 인사이트 156395 말고는 찾지 못함"
+     }
+    }
+   ]
+  },
+  {
+   "id": 1023,
+   "hash": "e275d83fc7f7507e",
+   "card": {
+    "question": "1970년 평화시장에서 '근로기준법을 준수하라'고 외치며 분신한 재단사는 누구일까요?",
+    "answer": "전태일",
+    "also": [],
+    "hint": "그해 11월 13일 스물두 살의 나이로 숨진 노동자입니다.",
+    "explain": "전태일은 1968년에 근로기준법이 있다는 사실을 알았고 1969년 7월부터 노동청을 찾아갔습니다. 뒤에 법을 고쳐 주겠다는 약속이 지켜지지 않자 법전을 불태우자고 제안했습니다.",
+    "path": "한국 > 한국사 > 대한민국 현대",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "날짜와 나이는 이미 아는 사람이 아니면 이름으로 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "1968년 근로기준법을 알고 1969년 7월 노동청 방문",
+       "why": "맞는 사실: 1967년 아버지를 통해 근로기준법을 알게 됐고, 1969년 바보회를 만들어 설문조사를 한 뒤 시청과 노동청에 진정했다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "전태일",
+    "전태일 열사"
+   ],
+   "values": {
+    "addAlso": [
+     "전태일 열사"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "1970년 평화시장 분신",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1970년 평화시장 분신",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%84%ED%83%9C%EC%9D%BC&action=raw",
+       "quote": "[[평화시장]] 입구에서 온 몸에 [[휘발유]]를 끼얹고"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0068917",
+      "quote": "1970년 11월 13일 평화시장에서 유명무실한 ‘근로기준법 화형식’을 거행하고 분신 항거하였고"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "11월 13일 · 22세",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "11월 13일 · 22세",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%84%ED%83%9C%EC%9D%BC&action=raw",
+       "quote": "~ [[1970년]] [[11월 13일]]"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "11월 13일 22세 사망",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%84%ED%83%9C%EC%9D%BC&action=raw",
+       "quote": "[[1948년]] [[9월 28일]] ~ [[1970년]] [[11월 13일]]"
+      }
+     ],
+     "line": {
+      "key": "hint5",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Jeon_Tae-il&action=raw",
+      "quote": "28 September 1948 – 13 November 1970) was a South Korean sewing worker … at the age of 22"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1968년 근로기준법을 알고 1969년 7월 노동청 방문",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1968년 근로기준법을 알고 1969년 7월 노동청 방문",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%84%ED%83%9C%EC%9D%BC&action=raw",
+       "quote": "1969년 7월부터 [[대한민국 노동청|노동청]]을 방문"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1968년 법을 알고 1969년 7월 노동청 방문",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%84%ED%83%9C%EC%9D%BC&action=raw",
+       "quote": "1968년 [[근로기준법]]의 존재를 알게 되어 1969년 7월부터"
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "differ",
+      "url": "https://contents.history.go.kr/mobile/eh/view.do?levelId=eh_n0930_0010",
+      "quote": "그는 1969년 8~9월쯤 노동자들의 근로 상황을 파악하기 위해 설문지를 돌리고, 그것을 모아 서울시청 근로 감독관을 찾아갔어요.",
+      "gist": "1968년 근로기준법을 안 것은 영문 위키도 같음. 노동청 방문 시점은 우리역사넷이 1969년 8~9월쯤 설문 뒤 서울시청 근로감독관을 찾아간 것으로 적고, 민족문화대백과는 1969년 노동청 진정만 적고 달이 없음. '7월부터'는 국문 위키에서만 확인"
+     }
+    }
+   ]
+  },
+  {
+   "id": 6300,
+   "hash": "6433bb8b561275c1",
+   "card": {
+    "question": "제주에서 기르는 크고 단 귤로, 꼭지가 산봉우리처럼 툭 튀어나온 모양에서 이름을 얻은 것은 무엇일까요?",
+    "answer": "한라봉",
+    "also": [
+     "시라누이",
+     "데코폰"
+    ],
+    "hint": "청견과 병감, 즉 폰칸을 교배한 품종입니다.",
+    "explain": "1972년 일본에서 육성했지만, 처음에는 모양이 특이하고 껍질이 거칠다는 이유로 주목받지 못했습니다. 한국에는 1990년대 제주도에 도입되었습니다.",
+    "path": "한국 > 한국 지리 > 지역 특산·별칭",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "differ": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "교배한 부모 품종 이름은 답을 모르는 사람에게 이어지지 않는다",
+       "by": "A"
+      },
+      {
+       "key": "broad",
+       "text": "",
+       "why": "청견과 폰칸 교배는 천혜향·레드향 같은 다른 만감류 설명과 구별이 안 되는 육종 정보다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "한라봉"
+   ],
+   "values": {
+    "removeAlso": [
+     "시라누이",
+     "데코폰"
+    ]
+   },
+   "known": [
+    {
+     "at": "exp",
+     "text": "1972년 일본 육성 · 처음에는 주목 못 받음",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1972년 일본 육성 · 처음에는 주목 못 받음",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%9C%EB%9D%BC%EB%B4%89&action=raw",
+       "quote": "과실의 형태가 좋지 않고 특이하며, 과면이 거칠고 과피색이 희미하다 하여 주목받지 못했다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1972년 일본 육성·처음 주목 못 받음",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%9C%EB%9D%BC%EB%B4%89&action=raw",
+       "quote": "당시에는 과실의 형태가 좋지 않고 특이하며, 과면이 거칠고"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://ja.wikipedia.org/w/index.php?title=%E3%83%87%E3%82%B3%E3%83%9D%E3%83%B3&action=raw",
+      "quote": "へたの周囲が出っ張った歪な見た目の悪さと育てにくさから農水省は量産に不向きと判断して品種登録をしなかった",
+      "gist": "1972년 일본에서 교배해 만들었고 튀어나온 모양 등 때문에 처음에는 품종 등록을 하지 않음. 거친 껍질을 까닭으로 든 말은 이 대목에 없음"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1990년대 제주 도입",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1990년대 제주 도입",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%9C%EB%9D%BC%EB%B4%89&action=raw",
+       "quote": "[[1990년대]]에 제주도에서 도입해 재배하기 시작"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1990년대 제주 도입",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%9C%EB%9D%BC%EB%B4%89&action=raw",
+       "quote": "대한민국에서는 [[1990년대]]에 제주도에서 도입해"
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "ok",
+      "url": "https://www.wikitree.co.kr/articles/1022978",
+      "quote": "1990년대 제주도로 건너가 ‘한라봉’이라는 이름으로 브랜딩되며 대중화됐다"
+     }
+    }
+   ]
+  }
+ ]
+}

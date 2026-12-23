@@ -1,0 +1,1570 @@
+{
+ "rev": "r4",
+ "batch": "material-11",
+ "cards": [
+  {
+   "id": 8026,
+   "hash": "c262ef1674d0cc14",
+   "card": {
+    "question": "🎖️🥾🏕️🥵 — 이모지가 나타내는 예능·TV 프로그램은?",
+    "answer": "진짜 사나이",
+    "also": [],
+    "hint": "2013년 MBC 연예인 군대 체험 예능",
+    "explain": "이모지: 군인 · 군화 · 야영 · 힘든 훈련",
+    "path": "한국 > 한국 방송·예능 > 예능 프로그램",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "범위",
+       "by": "arb",
+       "text": "",
+       "why": "연예인이 체험한다는 뜻의 이모지(🎤 · 🌟 등)를 넣어 특수부대 출신이 겨루는 강철부대를 막는다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "hint",
+    "explain"
+   ],
+   "finalAnswers": [
+    "진짜 사나이"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "2013년 MBC 예능",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "2013년 MBC 예능",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A7%84%EC%A7%9C_%EC%82%AC%EB%82%98%EC%9D%B4_(%ED%85%94%EB%A0%88%EB%B9%84%EC%A0%84_%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8)&action=raw",
+       "quote": "[[2013년]] [[4월 14일]]부터 [[2016년]] [[11월 27일]]까지 방송된 [[예능 프로그램]]"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2013년 MBC 예능",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A7%84%EC%A7%9C_%EC%82%AC%EB%82%98%EC%9D%B4_(%ED%85%94%EB%A0%88%EB%B9%84%EC%A0%84_%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8)&action=raw",
+       "quote": "[[2013년]] [[4월 14일]]부터 [[2016년]] [[11월 27일]]까지 방송된 [[예능 프로그램]]이다"
+      }
+     ],
+     "line": {
+      "key": "hint1",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%BC%EB%B0%A4&action=raw",
+      "quote": "[[2013년]] 다양한 형식의 코너로 《[[진짜 사나이]]》는 출연진이 군대 체험을 하는 형식"
+     }
+    }
+   ]
+  },
+  {
+   "id": 7896,
+   "hash": "7d0bfcc2304122a9",
+   "card": {
+    "question": "🌱🚜🏚️🇺🇸 — 이모지가 나타내는 한국 영화는?",
+    "answer": "미나리",
+    "also": [],
+    "hint": "2020년 윤여정이 오스카 상을 받은 가족 영화",
+    "explain": "이모지: 미나리 싹 · 트랙터 · 이민자의 집 · 미국",
+    "path": "한국 > 한국 영화·드라마 > 2000년대 이후 한국 영화",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "wrong",
+       "text": "",
+       "why": "윤여정의 오스카 수상은 2020년이 아니라 2021년 4월 시상식이다. \"2020년 윤여정이 오스카 상을 받은\"은 수상 연도로 읽힌다",
+       "by": "A"
+      },
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "2020년 윤여정이 오스카 상을 받은",
+       "why": "맞는 사실: 윤여정은 2021년 아카데미 여우조연상을 받았다(영화는 2020년 작)"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "미나리"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "ev": [
+      {
+       "by": "A",
+       "v": "wrong",
+       "text": "2020년 윤여정이 오스카 상을 받은",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%9C93%ED%9A%8C_%EC%95%84%EC%B9%B4%EB%8D%B0%EB%AF%B8%EC%83%81&action=raw",
+       "quote": "2021년 4월 25일, [[미국]] [[캘리포니아주]] [[로스앤젤레스]]"
+      },
+      {
+       "by": "B",
+       "v": "wrong",
+       "text": "2020년 윤여정이 오스카 상을 받은 가족 영화",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9C%A4%EC%97%AC%EC%A0%95&action=raw",
+       "quote": "2021년 4월 26일"
+      }
+     ],
+     "arb": {
+      "n": "g65",
+      "v": "wrong",
+      "why": "2020년은 영화의 해이고, 윤여정이 여우조연상을 받은 제93회 시상식은 2021년 4월 25일에 열렸다",
+      "right": "윤여정은 2021년 아카데미 여우조연상을 받았다(영화는 2020년 작)",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%9C93%ED%9A%8C_%EC%95%84%EC%B9%B4%EB%8D%B0%EB%AF%B8%EC%83%81&action=raw",
+      "quote": "주관하여 2021년 4월 25일, [[미국]] [[캘리포니아주]] [[로스앤젤레스]]"
+     }
+    }
+   ]
+  },
+  {
+   "id": 8723,
+   "hash": "80a539b73e5f7b4e",
+   "card": {
+    "question": "밀가루 반죽을 칼로 썰어 만든 면을 육수에 끓여 먹는 요리는 무엇일까요?",
+    "answer": "칼국수",
+    "also": [],
+    "hint": "조개부터 닭이나 사골까지 육수를 내는 재료가 다양합니다.",
+    "explain": "조선시대에는 국수가 양반들이 먹던 고급 음식이었습니다. 한국전쟁 때에는 국수를 만드는 재료인 밀가루가 미국에서 구호식량으로 대량으로 들어왔습니다.",
+    "path": "한국 > 한국 음식 > 밥·국·찌개",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "육수 재료가 여럿이라는 말은 다른 국수·국물 요리에도 똑같이 맞는다",
+       "by": "A"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "해설 두 문장이 국수와 밀가루 이야기뿐이고 정답 칼국수와 잇는 말이 없다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "칼국수"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 10241,
+   "hash": "6eedcd8d5f39a7c9",
+   "card": {
+    "question": "장준환이 각본과 연출을 맡은 2003년 한국 SF 블랙코미디 영화는 무엇일까요?",
+    "answer": "지구를 지켜라!",
+    "also": [],
+    "hint": "개봉 10주년을 맞아 사진작가 오형근의 새 포스터가 나왔습니다.",
+    "explain": "「지구를 지켜라!」는 포스터가 가벼운 코미디를 연상시켜 영화가 저평가됐다는 평을 들었습니다. 그래서 홍보가 작품의 가치를 제대로 전달하지 못한 사례로 거론됩니다.",
+    "path": "한국 > 한국 영화·드라마 > 2000년대 이후 한국 영화",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "10주년 새 포스터 이야기는 답을 모르는 사람에게 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "question",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "Q1",
+       "by": "arb",
+       "text": "장준환이 각본과 연출을 맡은 2003년 한국 SF 블랙코미디 영화",
+       "why": "감독 이름과 연도를 가리면 \"한국 SF 블랙코미디 영화\"라는 갈래만 남는다. 이 영화를 본 사람이 떠올릴 줄거리가 하나도 없다 / 보탤 것: 외계인이 지구를 멸망시키려 한다고 믿는 청년이 화학 회사 사장을 외계인으로 여겨 납치한다는 줄거리를 보탠다"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "explain"
+   ],
+   "finalAnswers": [
+    "지구를 지켜라!"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "개봉 10주년 새 포스터가 사진작가 오형근의 것인지(문서는 원래 포스터가 오형근 작품이고 10주년 새 포스터도 있다고만 적음)",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "개봉 10주년 새 포스터가 사진작가 오형근의 것인지(문서는 원래 포스터가 오형근 작품이고 10주년 새 포스터도 있다고만 적음)"
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "10주년 새 포스터를 오형근이 만듦"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "unverified",
+      "gist": "국문 위키는 원래 포스터가 오형근 작품이고 10주년 새 포스터\"도 있다\"고만 함. 익스트림무비 글(3331610)은 10주년 포스터를 디자인사 프로파간다 페이스북에서 퍼 왔다고 할 뿐 오형근 언급 없음. 씨네21 · 검색에서도 못 찾음"
+     }
+    }
+   ]
+  },
+  {
+   "id": 6623,
+   "hash": "feedf20e54e7c533",
+   "card": {
+    "question": "평양에서 메밀국수를 찬 동치미 국물이나 고기 육수에 말아 먹는 방식으로 알려진 한국의 국수 요리는 무엇일까요?",
+    "answer": "냉면",
+    "also": [
+     "랭면"
+    ],
+    "hint": "고종은 대한문 밖 국숫집에서 배달시켜 편육·배·잣을 얹어 먹었다고 전합니다.",
+    "explain": "『동국세시기』에는 여름이 아닌 동짓달의 계절 음식으로 소개되어 있습니다.",
+    "path": "한국 > 한국 음식 > 밥·국·찌개",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "voice",
+       "text": "얹어 먹었다고 전합니다",
+       "why": "전해지는 이야기이므로 \"~라고 전해집니다\"가 맞다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "question",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "범위",
+       "by": "arb",
+       "text": "",
+       "why": "\"평양에서 … 방식으로 알려진\"을 덜고 냉면 전체를 묻는다 — 차게 먹는 국수로 평양의 물냉면과 함흥의 비빔냉면이 유명하다는 것"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "explain"
+   ],
+   "finalAnswers": [
+    "냉면",
+    "랭면"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 5840,
+   "hash": "8b527bbf6d5a16bb",
+   "card": {
+    "question": "과음한 다음 날 숙취를 풀려고 먹으며, 선지·콩나물·황태 등을 넣은 여러 종류가 있는 국은 무엇일까요?",
+    "answer": "해장국",
+    "also": [
+     "술국",
+     "해정국"
+    ],
+    "hint": "고려 말 중국어 회화 교본 『노걸대』의 '성주탕'을 이 음식의 원형으로 보기도 합니다.",
+    "explain": "신윤복의 「주막도」에는 이 국이 끓는 솥 앞에서 국자로 국을 뜨는 주모가 그려져 있습니다.",
+    "path": "한국 > 한국 음식 > 밥·국·찌개",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "노걸대·성주탕은 답을 모르는 사람에게 떠오르는 장면이 없다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "해장국",
+    "술국",
+    "해정국",
+    "해장탕"
+   ],
+   "values": {
+    "addAlso": [
+     "해장탕"
+    ]
+   },
+   "known": []
+  },
+  {
+   "id": 6283,
+   "hash": "943e685fcfd1fb9b",
+   "card": {
+    "question": "용기째 팔며 뜨거운 물만 부어 3~5분 기다리면 먹을 수 있는 인스턴트 면은 무엇일까요?",
+    "answer": "컵라면",
+    "also": [
+     "용기면",
+     "사발면"
+    ],
+    "hint": "한국에서는 1972년 3월 삼양식품이 처음 출시했습니다.",
+    "explain": "세계 첫 제품은 1971년 닛신식품의 안도 모모후쿠가 개발했습니다. 초기에는 해외 시장도 겨냥해 포크를 함께 넣었습니다.",
+    "path": "한국 > 한국 음식 > 분식·길거리 음식",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "출시 연도와 회사는 라면 일반에도 맞아 답으로 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "컵라면",
+    "용기면",
+    "사발면"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "뜨거운 물을 붓고 3~5분",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "뜨거운 물을 붓고 3~5분",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%BB%B5%EB%9D%BC%EB%A9%B4&action=raw",
+       "quote": "물을 부으면 조리에는 3~5분 정도 소요된다"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://www.wikitree.co.kr/articles/376295",
+      "quote": "컵라면도 뜨거운 물을 붓고 3~4분이 지나야 익기 때문에"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "1972년 3월 삼양식품이 국내 첫 출시",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1972년 3월 삼양식품이 국내 첫 출시",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%BB%B5%EB%9D%BC%EB%A9%B4&action=raw",
+       "quote": "[[삼양식품]]에서 국내 첫 컵라면을 출시하였으며"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1972년 3월 삼양식품 첫 출시",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%BB%B5%EB%9D%BC%EB%A9%B4&action=raw",
+       "quote": "삼양식품]]에서 국내 첫 컵라면을 출시하였으며"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Cup_noodle&action=raw",
+      "quote": "Samyang Foods produced the first container noodle in Korea, Cup Ramen, in March 1972"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1971년 닛신의 안도 모모후쿠 개발",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1971년 닛신의 안도 모모후쿠 개발",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%BB%B5%EB%9D%BC%EB%A9%B4&action=raw",
+       "quote": "[[안도 모모후쿠]](安藤百福) 회장이 개발하였다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1971년 안도 모모후쿠 개발 · 해외 겨냥 포크 동봉",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%BB%B5%EB%9D%BC%EB%A9%B4&action=raw",
+       "quote": "용기 안쪽에 포크를 함께 포장해서 팔던 것이 특징"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Cup_Noodles&action=raw",
+      "quote": "that was developed in 1971 and manufactured by Japanese food company [[Nissin Foods]] … [[Instant noodles]] were invented in 1958 by [[Momofuku Ando]]"
+     }
+    }
+   ]
+  },
+  {
+   "id": 10120,
+   "hash": "ccfeba83ae2f9441",
+   "card": {
+    "question": "뼈 없는 닭고기를 한입 크기로 튀겨 달콤하고 매콤한 소스를 입히는 요리로 전통 과자에서 이름의 일부를 따온 음식은 무엇일까요?",
+    "answer": "닭강정",
+    "also": [],
+    "hint": "소스에 고추장과 마늘, 물엿 등이 들어갑니다.",
+    "explain": "닭강정의 ‘강정’은 쌀 반죽을 바삭하게 튀겨 꿀을 묻히는 전통 과자의 이름입니다.",
+    "path": "한국 > 한국 음식 > 분식·길거리 음식",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "고추장·마늘·물엿 양념은 양념치킨에도 그대로 맞는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "닭강정"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "뼈 없는 닭고기",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "뼈 없는 닭고기"
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "뼈 없는 닭고기를 한입 크기로"
+      }
+     ],
+     "line": {
+      "key": "q2",
+      "v": "ok",
+      "url": "https://www.koreaherald.com/article/10020491",
+      "quote": "enjoy its boneless, bite-sized pieces and sweet, flavorful coating"
+     }
+    },
+    {
+     "at": "rel",
+     "text": "전통 과자에서 이름의 일부를 따옴",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "전통 과자에서 이름의 일부를 따옴"
+      }
+     ],
+     "line": {
+      "key": "rel3",
+      "v": "ok",
+      "url": "https://www.koreaherald.com/article/10020491",
+      "quote": "The name dakgangjeong combines “dak,” meaning chicken, and “gangjeong,” a traditional Korean sweet"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "닭강정의 강정이 전통 과자 이름에서 옴",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "닭강정의 강정이 전통 과자 이름에서 옴"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://www.kocis.go.kr/eng/webzine/202010/sub06.html",
+      "quote": "Part of the dish’s name is from fried glutinous rice crackers"
+     }
+    }
+   ]
+  },
+  {
+   "id": 582,
+   "hash": "564a81a3c5b05645",
+   "card": {
+    "question": "76년을 함께한 강원도 횡성의 노부부를 기록해 480만 관객을 모은 진모영 감독의 2014년 다큐멘터리는 무엇일까요?",
+    "answer": "님아 그 강을 건너지 마오",
+    "also": [
+     "님아, 그 강을 건너지 마오"
+    ],
+    "hint": "98세 조병만 할아버지와 89세 강계열 할머니의 일상을 담았습니다.",
+    "explain": "부부는 2011년 '인간극장'의 '백발의 연인들'로 처음 알려졌습니다. 방송을 본 진모영 감독이 찾아가 약 15개월간 일상을 기록했습니다.",
+    "path": "한국 > 한국 영화·드라마 > 한국 독립·예술영화",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "differ": true,
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "노부부의 일상이라는 질문 내용을 나이와 이름만 붙여 되풀이한다",
+       "by": "A"
+      },
+      {
+       "key": "story",
+       "text": "",
+       "why": "두 사람의 이름과 나이는 영화 제목으로 이어지지 않는다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "님아 그 강을 건너지 마오"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "76년 함께한 횡성 노부부",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "76년 함께한 횡성 노부부",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8B%98%EC%95%84%2C_%EA%B7%B8_%EA%B0%95%EC%9D%84_%EA%B1%B4%EB%84%88%EC%A7%80_%EB%A7%88%EC%98%A4&action=raw",
+       "quote": "우리는 76년째 연인입니다. 강원도 횡성의 작은 마을"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "76년 함께한 횡성 노부부 · 480만 · 진모영 2014",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8B%98%EC%95%84%2C_%EA%B7%B8_%EA%B0%95%EC%9D%84_%EA%B1%B4%EB%84%88%EC%A7%80_%EB%A7%88%EC%98%A4&action=raw",
+       "quote": "480만명 관객수를 기록하였고"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=My_Love%2C_Don't_Cross_That_River&action=raw",
+      "quote": "until the last moments of their 76-year marriage"
+     }
+    },
+    {
+     "at": "q",
+     "text": "480만 관객",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "480만 관객",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8B%98%EC%95%84%2C_%EA%B7%B8_%EA%B0%95%EC%9D%84_%EA%B1%B4%EB%84%88%EC%A7%80_%EB%A7%88%EC%98%A4&action=raw",
+       "quote": "480만명 관객수를 기록하였고"
+      }
+     ],
+     "line": {
+      "key": "q2",
+      "v": "ok",
+      "url": "https://cjnews.cj.net/cgv-%ed%95%9c%ea%b5%ad-%eb%8b%a4%ed%81%90-%eb%aa%85%ec%9e%91-%ea%b8%b0%ed%9a%8d%ec%a0%84-%ea%b0%9c%ec%b5%9c-%eb%8b%a4%ed%81%90-%ec%98%81%ed%99%94-%ed%9d%a5%ed%96%89-1-2%ec%9c%84%ec%9e%91-%ea%b0%90/",
+      "quote": "480만 관객을 동원한 국내 다큐멘터리 최고 흥행작"
+     }
+    },
+    {
+     "at": "rel",
+     "text": "진모영 감독 2014년 다큐가 이 작품",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "진모영 감독 2014년 다큐가 이 작품",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8B%98%EC%95%84%2C_%EA%B7%B8_%EA%B0%95%EC%9D%84_%EA%B1%B4%EB%84%88%EC%A7%80_%EB%A7%88%EC%98%A4&action=raw",
+       "quote": "[[진모영]]이 감독을 맡았으며"
+      }
+     ],
+     "line": {
+      "key": "rel3",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=My_Love%2C_Don't_Cross_That_River&action=raw",
+      "quote": "After documentary filmmaker Jin Mo-young saw Jo and Kang on TV"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "89세 강계열·98세 조병만",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "89세 강계열·98세 조병만",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8B%98%EC%95%84%2C_%EA%B7%B8_%EA%B0%95%EC%9D%84_%EA%B1%B4%EB%84%88%EC%A7%80_%EB%A7%88%EC%98%A4&action=raw",
+       "quote": "89세의 소녀 같은 감성을 지닌 강계열 할머니와 98세의 로맨티스트 조병만 할아버지"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "98세 조병만 · 89세 강계열",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8B%98%EC%95%84%2C_%EA%B7%B8_%EA%B0%95%EC%9D%84_%EA%B1%B4%EB%84%88%EC%A7%80_%EB%A7%88%EC%98%A4&action=raw",
+       "quote": "98세의 로맨티스트 조병만 할아버지"
+      }
+     ],
+     "line": {
+      "key": "hint4",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=My_Love%2C_Don't_Cross_That_River&action=raw",
+      "quote": "98-year-old Jo Byeong-man and 89-year-old Kang Kye-yeol"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "2011년 인간극장 백발의 연인들",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "2011년 인간극장 백발의 연인들",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8B%98%EC%95%84%2C_%EA%B7%B8_%EA%B0%95%EC%9D%84_%EA%B1%B4%EB%84%88%EC%A7%80_%EB%A7%88%EC%98%A4&action=raw",
+       "quote": "‘백발의 연인들’ 5부작 코너를 통해 처음 소개되었다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2011년 인간극장 백발의 연인들 · 약 15개월 기록",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8B%98%EC%95%84%2C_%EA%B7%B8_%EA%B0%95%EC%9D%84_%EA%B1%B4%EB%84%88%EC%A7%80_%EB%A7%88%EC%98%A4&action=raw",
+       "quote": "약 15개월간 부부의 일상을 기록하였다"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=My_Love%2C_Don't_Cross_That_River&action=raw",
+      "quote": "a five-episode segment titled ''Gray-haired Lovers'' on a [[Korean Broadcasting System|KBS]] [[television documentary]] program that aired in 2011"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "약 15개월 기록",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "약 15개월 기록",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8B%98%EC%95%84%2C_%EA%B7%B8_%EA%B0%95%EC%9D%84_%EA%B1%B4%EB%84%88%EC%A7%80_%EB%A7%88%EC%98%A4&action=raw",
+       "quote": "약 15개월간 부부의 일상을 기록하였다"
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=My_Love%2C_Don't_Cross_That_River&action=raw",
+      "quote": "Jin followed the couple for 15 months"
+     }
+    }
+   ]
+  },
+  {
+   "id": 6967,
+   "hash": "f4a4739668ed8692",
+   "card": {
+    "question": "영화 상영 뒤 감독·배우가 관객을 만나 작품에 관한 질문을 받는 행사를 부르는 두 글자 약칭은 무엇일까요?",
+    "answer": "GV",
+    "also": [
+     "지브이"
+    ],
+    "hint": "부산·전주 국제영화제 같은 영화제의 부대 행사로 자리 잡았습니다.",
+    "explain": "독립영화 '파수꾼'은 감독과 배우가 총출동해 이런 만남을 약 50번 진행했습니다.",
+    "path": "한국 > 한국 영화·드라마 > 한국 독립·예술영화",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "영화제 부대 행사라는 말은 무대인사·마스터클래스에도 맞는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "GV",
+    "지브이"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "부산·전주 영화제의 부대 행사",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "부산·전주 영화제의 부대 행사"
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "부산 · 전주 영화제의 부대 행사"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://www.vogue.co.kr/?p=21021",
+      "quote": "지금까지 GV는 사실 영화제 고유의 부대 행사였다. 부산이나 전주의 국제영화제"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "파수꾼이 감독·배우 총출동 GV를 약 50번 진행",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "파수꾼이 감독·배우 총출동 GV를 약 50번 진행"
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "파수꾼이 약 50번 진행"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://www.vogue.co.kr/?p=21021",
+      "quote": "감독, 배우들이 총출동해 50번 정도 GV를 했고요"
+     }
+    }
+   ]
+  },
+  {
+   "id": 8330,
+   "hash": "65653e65f459f8b8",
+   "card": {
+    "question": "🥞🍬❄️🥜 — 이모지가 나타내는 음식은?",
+    "answer": "호떡",
+    "also": [
+     "씨앗호떡"
+    ],
+    "hint": "겨울 길거리의 달콤한 간식",
+    "explain": "이모지: 납작한 반죽 · 설탕 소 · 겨울 · 땅콩",
+    "path": "한국 > 한국 음식 > 분식·길거리 음식",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "differ": true,
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "겨울 길거리의 달콤한 간식은 붕어빵·계란빵에도 맞는다",
+       "by": "A"
+      },
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "겨울 · 단맛 · 간식은 이모지(❄️🍬🥞)가 이미 말한 것",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "호떡"
+   ],
+   "values": {
+    "removeAlso": [
+     "씨앗호떡"
+    ]
+   },
+   "known": []
+  },
+  {
+   "id": 3725,
+   "hash": "ee154cb7e0e9fe4b",
+   "card": {
+    "question": "김보라 감독의 장편 데뷔작으로, 대치동 중학생 은희가 성수대교 붕괴를 겪는 한 해를 그린 영화는 무엇일까요?",
+    "answer": "벌새",
+    "also": [],
+    "hint": "2019년 베를린 국제영화제 제너레이션 14플러스 부문에서 대상을 받았습니다.",
+    "explain": "2018년 부산국제영화제에서 처음 공개된 뒤 2020년 6월까지 51개의 상을 받았습니다.",
+    "path": "한국 > 한국 영화·드라마 > 한국 독립·예술영화",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "영화제 부문 수상 기록은 답을 모르는 사람에게 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "벌새"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "대치동 중2 은희",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "대치동 중2 은희",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B2%8C%EC%83%88_(%EC%98%81%ED%99%94)&action=raw",
+       "quote": "중학교 2학년 은희는"
+      }
+     ],
+     "line": {
+      "key": "q2",
+      "v": "ok",
+      "url": "https://www.khan.co.kr/article/201908201857001",
+      "quote": "1994년 서울 강남구 대치동에 살았던 중학교 2학년 은희"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "부산에서 첫 공개 뒤 2020년 6월까지 51개 상",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "부산에서 첫 공개 뒤 2020년 6월까지 51개 상",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B2%8C%EC%83%88_(%EC%98%81%ED%99%94)&action=raw",
+       "quote": "2018년 부산국제영화제에서 첫 공개된 이후 2020년 6월까지 51개 상을 수상했다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2018 부산 첫 공개 · 2020년 6월까지 51개 상",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B2%8C%EC%83%88_(%EC%98%81%ED%99%94)&action=raw",
+       "quote": "2020년 6월까지 51개 상을 수상했다"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "single",
+      "gist": "2020년 6월까지 51개라는 수를 다른 문서에서 못 찾음(영문 위키는 합계 59개, 한경 2020-10 기사 · 오센 · CJ뉴스 · 보그는 시점이 다른 수). 부산 첫 공개(2018-10)는 영문 위키에서 확인됨"
+     }
+    }
+   ]
+  },
+  {
+   "id": 10712,
+   "hash": "ea20e4c88fc13823",
+   "card": {
+    "question": "실제 인물이나 사건을 사실에 바탕을 두고 기록하는 논픽션 영상은 무엇일까요?",
+    "answer": "다큐멘터리",
+    "also": [
+     "다큐멘터리 영화",
+     "기록 영화",
+     "다큐",
+     "다큐 영화",
+     "다큐멘터리 필름"
+    ],
+    "hint": "여러 사실 자료를 모아 하나의 문제를 관객에게 제기하기도 합니다.",
+    "explain": "다큐멘터리에도 제작자의 선택이 개입합니다. 실제 일을 다뤄도 무엇을 보여 줄지에 따라 화면에 담기지 않는 정보가 생깁니다.",
+    "path": "한국 > 한국 영화·드라마 > 한국 독립·예술영화",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "사실을 바탕으로 기록한다는 질문을 다른 말로 옮긴 것",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "다큐멘터리",
+    "다큐멘터리 영화",
+    "기록 영화",
+    "다큐",
+    "다큐 영화",
+    "다큐멘터리 필름"
+   ],
+   "values": {
+    "cat": "문화·예술 > 세계 영화 > 영화 용어·기법"
+   },
+   "known": []
+  },
+  {
+   "id": 162,
+   "hash": "58f547e07fb3205b",
+   "card": {
+    "question": "쌀밥에 나물이나 고기, 여러 양념을 넣어 한데 비벼 먹는 한국 음식은 무엇일까요?",
+    "answer": "비빔밥",
+    "also": [
+     "골동반",
+     "부빔밥"
+    ],
+    "hint": "전주와 진주의 것이 유명하고, 뜨거운 돌솥에 담아 내기도 합니다.",
+    "explain": "진주에서는 놋그릇에 흰밥과 다섯 가지 나물, 고추장을 담은 모습이 아름다워 '화반'이라고도 부릅니다.",
+    "path": "한국 > 한국 음식 > 밥·국·찌개",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "both",
+     "issues": [
+      {
+       "key": "Q9",
+       "text": "",
+       "why": "\"쌀밥\"과 \"비벼\"를 이어 붙이면 바로 답이 된다 / 모자란 단서: 답의 글자를 드러내지 않는 말 / 비벼 + 쌀밥 → 비빔밥",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "hint",
+    "explain"
+   ],
+   "finalAnswers": [
+    "비빔밥",
+    "골동반",
+    "부빔밥",
+    "부븸밥"
+   ],
+   "values": {
+    "addAlso": [
+     "부븸밥"
+    ]
+   },
+   "known": [
+    {
+     "at": "exp",
+     "text": "놋그릇에 흰밥과 다섯 가지 나물",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "놋그릇에 흰밥과 다섯 가지 나물"
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "놋그릇에 다섯 가지 나물"
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "ok",
+      "url": "https://knnews.co.kr/news/articleView.php?idxno=1398919",
+      "quote": "동황색의 둥근 놋그릇과 흰밥, 그리고 고사리, 무나물, 돌김, 숙주나물, 청포묵 등 다섯 가지 나물"
+     }
+    }
+   ]
+  },
+  {
+   "id": 7866,
+   "hash": "31cb1313c56db373",
+   "card": {
+    "question": "🏚️🍑🍜🌧️ — 이모지가 나타내는 한국 영화는?",
+    "answer": "기생충",
+    "also": [],
+    "hint": "2019년 아카데미 작품상 · 송강호 · 봉준호",
+    "explain": "이모지: 반지하 집 · 복숭아 · 짜파구리 · 폭우",
+    "path": "한국 > 한국 영화·드라마 > 2000년대 이후 한국 영화",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "wrong",
+       "text": "",
+       "why": "아카데미 작품상은 2020년 2월 시상식에서 받았다. \"2019년 아카데미 작품상\"은 틀린 연도로 읽힌다(2019년은 영화 개봉 연도)",
+       "by": "A"
+      },
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "2019년 아카데미 작품상",
+       "why": "맞는 사실: 기생충은 2020년 아카데미 작품상을 받았다(영화는 2019년 작)"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "기생충"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "ev": [
+      {
+       "by": "A",
+       "v": "wrong",
+       "text": "2019년 아카데미 작품상",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%9C92%ED%9A%8C_%EC%95%84%EC%B9%B4%EB%8D%B0%EB%AF%B8%EC%83%81&action=raw",
+       "quote": "[[2020년]] [[2월 9일]]: 제92회 아카데미상 시상식"
+      },
+      {
+       "by": "B",
+       "v": "wrong",
+       "text": "2019년 아카데미 작품상",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%9C92%ED%9A%8C_%EC%95%84%EC%B9%B4%EB%8D%B0%EB%AF%B8%EC%83%81&action=raw",
+       "quote": "2020년]] [[2월 9일]]: 제92회 아카데미상 시상식"
+      }
+     ],
+     "arb": {
+      "n": "g71",
+      "v": "wrong",
+      "why": "2019년은 영화의 해이고, 작품상을 받은 제92회 시상식은 2020년 2월 9일에 열렸다",
+      "right": "기생충은 2020년 아카데미 작품상을 받았다(영화는 2019년 작)",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%9C92%ED%9A%8C_%EC%95%84%EC%B9%B4%EB%8D%B0%EB%AF%B8%EC%83%81&action=raw",
+      "quote": "주관하여 2020년 2월 9일 [[미국]] [[캘리포니아주]] [[로스앤젤레스]]"
+     }
+    }
+   ]
+  },
+  {
+   "id": 9678,
+   "hash": "e797d56dd4372e1d",
+   "card": {
+    "question": "딸기 시럽이 들어 있고 겉에 초코 크런치를 입힌 막대 아이스크림은 무엇일까요?",
+    "answer": "돼지바",
+    "also": [],
+    "hint": "처음 나왔을 때는 시럽 없이 갈색 쿠키 크런치만 입혔습니다.",
+    "explain": "1983년 돼지해를 기념해 아이스크림 이름을 돼지바로 짓자는 안이 나왔습니다. 회사 안에서는 아이스크림에 ‘돼지’를 붙이기가 어색하다는 의견이 많았죠. 그래도 대표이사가 그 이름을 밀어붙였고 제품은 큰 성공을 거뒀습니다.",
+    "path": "한국 > 한국 음식 > 아이스크림",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "출시 초기의 모습은 답을 모르는 사람이 지금의 제품을 떠올리게 이어 주지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "돼지바"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "처음에는 시럽 없이 갈색 쿠키 크런치",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "처음에는 시럽 없이 갈색 쿠키 크런치",
+       "url": "https://www.etoday.co.kr/news/view/2421778",
+       "quote": "출시 초기엔 딸기시럽 없이 갈색의 쿠키 크런치로만 덮여있었다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "출시 초기엔 시럽 없이 갈색 쿠키 크런치",
+       "url": "https://www.etoday.co.kr/news/view/2421778",
+       "quote": "출시 초기엔 딸기시럽 없이 갈색의 쿠키 크런치로만 덮여있었다"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://www.fnnews.com/news/202202060300518937",
+      "quote": "처음 출시된 돼지바에는 딸기시럽이 없었다"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1983년 돼지해에 맞춘 이름",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1983년 돼지해에 맞춘 이름",
+       "url": "https://www.etoday.co.kr/news/view/2421778",
+       "quote": "1983년 돼지해(계해년 癸亥年), 검은 돼지해)에 처음 출시됐다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1983년 돼지해에 출시",
+       "url": "https://www.etoday.co.kr/news/view/2421778",
+       "quote": "돼지바는 1983년 돼지해"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://www.fnnews.com/news/202202060300518937",
+      "quote": "1983년 돼지해(계해년·癸亥年)에 출시됐기 때문이다"
+     }
+    }
+   ]
+  },
+  {
+   "id": 5394,
+   "hash": "c16b6b90560a78a2",
+   "card": {
+    "question": "설악산과 백담사가 있으며, 해마다 빙어축제와 황태축제가 열리는 강원의 군은 어디일까요?",
+    "answer": "인제",
+    "also": [
+     "인제군"
+    ],
+    "hint": "과거 원통 일대가 주된 유배지였습니다.",
+    "explain": "백담사는 만해 한용운 등이 수행한 절이며, 전두환·이순자 부부가 은둔한 곳으로도 이름났습니다.",
+    "path": "한국 > 한국 지리 > 지역 특산·별칭",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "빙어축제",
+       "why": "맞는 사실: 인제빙어축제는 2023년을 끝으로 2026년까지 3년 연속 무산됐다. \"해마다 열린다\"를 빼고 빙어축제로 이름난 곳이라고 적는다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "hint",
+    "explain"
+   ],
+   "finalAnswers": [
+    "인제",
+    "인제군"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "빙어축제",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%B8%EC%A0%9C%EA%B5%B0&action=raw",
+       "quote": "인제빙어축제(매년 1월 말)"
+      },
+      {
+       "by": "B",
+       "v": "wrong",
+       "text": "해마다 빙어축제가 열린다 — 2023년을 끝으로 3년 연속 무산",
+       "url": "https://www.heraldk.com/article/2026011201500004716",
+       "quote": "2023년을 끝으로 3년 연속 무산"
+      }
+     ],
+     "arb": {
+      "n": "g72",
+      "v": "wrong",
+      "why": "질문은 \"해마다\" 열린다고 하지만 2024~2026년 빙어축제가 3년 연속 열리지 못했다",
+      "right": "인제빙어축제는 2023년을 끝으로 2026년까지 3년 연속 무산됐다. \"해마다 열린다\"를 빼고 빙어축제로 이름난 곳이라고 적는다",
+      "url": "https://www.heraldk.com/article/2026011201500004716",
+      "quote": "인제빙어축제는 2023년을 끝으로 3년 연속 무산이라는 아픈 결과를 받아들이게 됐다."
+     }
+    }
+   ]
+  },
+  {
+   "id": 2957,
+   "hash": "07b4035c12995889",
+   "card": {
+    "question": "간수 대신 바닷물로 콩물을 굳히며, 강릉의 마을 이름이 붙은 향토 두부는 무엇일까요?",
+    "answer": "초당두부",
+    "also": [
+     "초당순두부"
+    ],
+    "hint": "하얗고 몽글몽글한 모양이 특징입니다.",
+    "explain": "조선 중기 문인 허엽이 발명했다는 설이 전하지만, 이를 뒷받침하는 문헌 증거는 없습니다.",
+    "path": "한국 > 한국 지리 > 지역 특산·별칭",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "어느 순두부에나 맞는 모양이라 이 이름으로 좁혀 주지 않는다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "voice",
+       "text": "발명했다는 설이 전하지만",
+       "why": "널리 도는 설은 \"설이 있지만\"처럼 써야 하고 \"전하지만\"은 번역투",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "초당두부",
+    "초당순두부"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "하얗고 몽글몽글한 모양",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "하얗고 몽글몽글한 모양"
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "하얗고 몽글몽글한 모양"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://www.kyeongin.com/article/1625661",
+      "quote": "눈이 내린 듯 몽글몽글한 순두부(초두부)"
+     }
+    }
+   ]
+  },
+  {
+   "id": 4941,
+   "hash": "e7898ec7e47928b2",
+   "card": {
+    "question": "추사 김정희와 윤봉길의 고향이자 수덕사가 있으며, 사과 산지로도 알려진 충남의 군은 어디일까요?",
+    "answer": "예산",
+    "also": [
+     "예산군"
+    ],
+    "hint": "무한천과 삽교천 유역의 예당평야가 펼쳐져 있습니다.",
+    "explain": "1868년 독일 상인 오페르트가 이곳 남연군의 묘를 도굴하려다 실패했습니다. 묘는 앞서 흥선대원군이 경기도 연천에서 옮겨 온 것이었습니다.",
+    "path": "한국 > 한국 지리 > 행정구역·도시",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "leak",
+       "text": "",
+       "why": "예당평야라는 이름에 정답의 첫 글자가 들어 있고, 가림 답도 이 글자를 고리로 삼았다. 무한천 · 삽교천은 그 자체로는 잘 이어지지 않는다",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "예산",
+    "예산군"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 4938,
+   "hash": "39f135d68d5a1235",
+   "card": {
+    "question": "통영읍이 1955년 시로 승격하면서 얻은 이름으로, 1995년 통영군과 합쳐지기 전까지 쓴 시 이름은 무엇일까요?",
+    "answer": "충무",
+    "also": [
+     "충무시"
+    ],
+    "hint": "속을 넣지 않은 김밥에 깍두기와 꼴뚜기무침을 곁들이는 향토음식의 이름에 남아 있습니다.",
+    "explain": "통영이라는 지명은 1604년 두룡포로 삼도수군통제영을 옮긴 데서 유래합니다.",
+    "path": "한국 > 한국 지리 > 행정구역·도시",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "해설 전체가 정답 충무가 아니라 통영이라는 지명의 유래다. 충무라는 이름(충무공)은 말하지 않는다",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "충무",
+    "충무시"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "1955년 충무시 승격",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1955년 충무시 승격",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%86%B5%EC%98%81%EC%8B%9C&action=raw",
+       "quote": "통영읍을 '''충무시'''(忠武市)로 이름을 바꾸어 승격"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%86%B5%EC%98%81%EC%8B%9C%EC%9D%98_%EC%97%AD%EC%82%AC&action=raw",
+      "quote": "[[1955년]] [[9월 1일]] 통영읍을 '''충무시'''(忠武市)로 승격하였다"
+     }
+    },
+    {
+     "at": "q",
+     "text": "1995년 통합",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1995년 통합",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%86%B5%EC%98%81%EC%8B%9C&action=raw",
+       "quote": "충무시와 통영군이 재통합되어"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1995년 통영군과 재통합",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%86%B5%EC%98%81%EC%8B%9C&action=raw",
+       "quote": "[[1995년]] [[1월 1일]] 충무시와 통영군이 재통합되어"
+      }
+     ],
+     "line": {
+      "key": "q2",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%86%B5%EC%98%81%EC%8B%9C%EC%9D%98_%EC%97%AD%EC%82%AC&action=raw",
+      "quote": "[[1995년]] [[1월 1일]] 충무시 일원과 통영군 일원을 관할로 도농복합형태의 '''통영시'''가 설치되었다"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1604년 통제영 이전에서 유래",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1604년 통제영 이전에서 유래",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%86%B5%EC%98%81%EC%8B%9C&action=raw",
+       "quote": "두룡포로 [[삼도수군통제영]]을 옮긴 것에서 유래한다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1604년 두룡포로 통제영 이전에서 지명 유래",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%86%B5%EC%98%81%EC%8B%9C&action=raw",
+       "quote": "통영이라는 지명은 선조 37년(1604년) 두룡포로"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%82%BC%EB%8F%84%EC%88%98%EA%B5%B0%ED%86%B5%EC%A0%9C%EC%98%81&action=raw",
+      "quote": "선조 37년([[1604년]]) 봄에 다시 오아포에서 두룡포로 통제영이 옮겨졌다"
+     }
+    },
+    {
+     "at": "q",
+     "text": "1955년 통영읍이 충무시로 승격",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1955년 통영읍이 충무시로 승격",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%86%B5%EC%98%81%EC%8B%9C&action=raw",
+       "quote": "[[1955년]] [[9월 1일]] 통영읍을 '''충무시'''(忠武市)로 이름을 바꾸어 승격하였다"
+      }
+     ],
+     "line": {
+      "key": "q6",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%86%B5%EC%98%81%EC%8B%9C%EC%9D%98_%EC%97%AD%EC%82%AC&action=raw",
+      "quote": "[[1955년]] [[9월 1일]] 통영읍을 '''충무시'''(忠武市)로 승격하였다"
+     }
+    }
+   ]
+  }
+ ]
+}
