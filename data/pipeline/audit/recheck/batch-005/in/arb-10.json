@@ -1,0 +1,1932 @@
+{
+ "rev": "r4",
+ "batch": "arb-10",
+ "cards": [
+  {
+   "id": 11366,
+   "card": {
+    "question": "유생은 올챙이를 닮아 머리와 꼬리가 구분되지만 성체가 되면 유생 때의 뇌를 소화시키는 바다 동물은 무엇일까요?",
+    "answer": "멍게",
+    "also": [
+     "우렁쉥이"
+    ],
+    "hint": "바닷물을 들이고 내보내는 구멍으로 유기물과 플랑크톤을 걸러 먹습니다.",
+    "explain": "멍게 유생은 뇌를 써서 먹이를 찾아다닙니다. 어른 멍게는 한곳에 붙어 흘러오는 먹이를 받아먹기 때문에 먹이를 찾아 움직이는 데 쓰던 뇌가 필요 없게 됩니다.",
+    "path": "자연과학 > 동물 > 어류·해양 생물",
+    "grade": 2
+   },
+   "blind": [
+    "멍게",
+    "멍게"
+   ],
+   "asks": [
+    {
+     "k": "unique",
+     "why": "한쪽만",
+     "A": {
+      "v": [
+       "ok"
+      ],
+      "kind": "바다 동물",
+      "rival": "미더덕(같은 해초류)",
+      "block": "유생 때의 뇌를 소화시키는"
+     },
+     "B": {
+      "v": [
+       "multi"
+      ],
+      "kind": "바다 동물",
+      "rival": "미더덕",
+      "why": "미더덕(Styela clava)도 멍게처럼 해초류(sea squirt)이고 유생이 올챙이를 닮는다: \"They resemble a [[tadpole]].\" https://en.wikipedia.org/w/index.php?title=Styela_clava&action=raw · 해초류는 변태하며 뇌에 해당하는 신경절이 줄어 \"뇌를 먹는다\"고 한다: \"From this comes the common saying that the sea squirt \\\"eats its own brain\\\".\" https://en.wikipedia.org/w/index.php?title=Tunicate&action=raw — 질문 조건에 멍게만 남기는 말이 없다"
+     },
+     "n": "g48"
+    },
+    {
+     "n": "x418",
+     "k": "fact",
+     "why": "사실 전담이 틀림으로 봄",
+     "at": "q",
+     "key": "q2",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "성체가 되면 유생의 뇌를 소화",
+       "url": "https://en.wikipedia.org/w/index.php?title=Ascidiacea&action=raw",
+       "gist": "문서끼리 다름: 한국어 문서는 뇌를 소화시킨다고 하나, 영어 문서는 유생의 신경관이 자라 성체의 뇌 신경절이 된다고 적음"
+      },
+      {
+       "by": "fact",
+       "text": "성체가 되면 유생의 뇌를 소화",
+       "key": "q2",
+       "v": "wrong",
+       "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1038/nature09631%22&resultType=core&format=json",
+       "quote": "most parts of the ascidian larval CNS, except for the tail nerve cord, are maintained during metamorphosis and recruited to form the adult CNS",
+       "gist": "2011년 Nature 연구: 유생의 중추신경(뇌 포함)은 꼬리 신경삭을 빼고 대부분 남아 성체 신경계가 됨. 뇌를 소화시킨다는 말은 널리 퍼진 속설(영문 Tunicate 문서도 흔한 말이라 하며 성체에도 뇌 신경절이 있다고 적음)"
+      }
+     ]
+    },
+    {
+     "n": "x419",
+     "k": "also",
+     "kind": "candidate",
+     "t": "멍게류",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: 갈래 전체를 물은 것으로 읽고 낼 수 있다"
+     ],
+     "line": {
+      "t": "멍게류",
+      "v": "reject",
+      "why": "멍게를 포함한 한 갈래를 묶어 부르는 말이라 멍게 한 가지보다 넓다. 해초강 문서도 미더덕과 나란히 갈래로 든다",
+      "ask": 2,
+      "split": true,
+      "by": [
+       "B"
+      ],
+      "n": "x419"
+     }
+    }
+   ]
+  },
+  {
+   "id": 12296,
+   "card": {
+    "question": "스페인어에서 영어로 이름이 전해진 부호로 오늘날 일상에서 시간이나 수량이 대략 얼마인지를 나타낼 때 붙이는 것은 무엇일까요?",
+    "answer": "틸데",
+    "also": [
+     "물결표"
+    ],
+    "hint": "컴퓨터의 아스키 문자 표에서는 126번에 해당합니다.",
+    "explain": "틸데는 필사할 때 글자를 줄여 썼다는 표시로 사용됐습니다. 옛 갈리시아포르투갈어에서는 라틴어의 n이 빠진 자리에 작은 n을 다른 글자 위에 적던 관습에서 이 표시가 나왔습니다.",
+    "path": "자연과학 > 수학·수 상식 > 수학 기호·용어",
+    "grade": 3
+   },
+   "blind": [
+    "물결표",
+    "물결표"
+   ],
+   "asks": [
+    {
+     "k": "spelling",
+     "why": "한쪽만",
+     "A": {
+      "v": "ok"
+     },
+     "B": {
+      "v": "rename",
+      "to": "물결표",
+      "why": "표준국어대사전에서 \"틸데\"는 찾기 결과가 없고 \"~\"의 이름 표제어는 \"물결표\"다. 우리에게 익숙한 이름이다",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EB%AC%BC%EA%B2%B0%ED%91%9C"
+     },
+     "n": "g49"
+    },
+    {
+     "n": "x420",
+     "k": "also",
+     "kind": "candidate",
+     "t": "틸드",
+     "why": "더하기",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: 영어 tilde를 소리대로 읽은 흔한 표기",
+      "B: tilde 를 소리대로 적는 흔한 다른 표기"
+     ],
+     "line": {
+      "t": "틸드",
+      "v": "add",
+      "rule": "A5",
+      "why": "영어 tilde 를 소리대로 적은 다른 표기",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%AC%BC%EA%B2%B0%ED%91%9C&action=raw",
+      "quote": "틸드를 타자하는 방법은",
+      "same": "한국어 위키 물결표 문서가 같은 부호를 틸드로 부름",
+      "counter": "사람 이름 마틸드 · 디스틸드 같은 낱말 속 글자는 다른 것. 이 두 글자만 따로 쓰면 이 부호",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x420"
+     }
+    },
+    {
+     "n": "x421",
+     "k": "also",
+     "kind": "candidate",
+     "t": "물결 기호",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "A"
+     ],
+     "judges": [
+      "A: 물결표를 풀어 부르는 말"
+     ],
+     "line": {
+      "t": "물결 기호",
+      "v": "reject",
+      "why": "쓰임 미확인 — 물결표를 풀어 말한 꼴로, 이 이름을 표제어나 부호 이름으로 쓰는 사전·백과 문서를 찾지 못함",
+      "split": true,
+      "by": [
+       "A"
+      ],
+      "n": "x421"
+     }
+    }
+   ]
+  },
+  {
+   "id": 8693,
+   "card": {
+    "question": "골격이 대부분 연골로 되어 있고 이빨이 평생 새로 나는 물고기는 무엇일까요?",
+    "answer": "상어",
+    "also": [],
+    "hint": "골격의 일부는 칼슘이 쌓이면서 단단해집니다.",
+    "explain": "상어의 이빨을 닮은 구조는 입 안에만 있는 게 아닙니다. 몸을 덮은 비늘도 이빨과 비슷하게 생겼는데, 이런 비늘을 방패비늘이라고 합니다.",
+    "path": "자연과학 > 동물 > 어류·해양 생물",
+    "grade": 2
+   },
+   "blind": [
+    "상어",
+    "상어"
+   ],
+   "asks": [
+    {
+     "k": "question",
+     "why": "한쪽만 흠",
+     "issues": [
+      {
+       "key": "Q3",
+       "text": "",
+       "why": "연골과 새 이빨은 가오리에도 맞음 / 모자란 단서: 가오리와 가르는 단서(유선형 몸, 등지느러미, 피 냄새 등)",
+       "by": "A"
+      }
+     ],
+     "n": "g50"
+    },
+    {
+     "k": "unique",
+     "why": "둘 다 답의 범위가 어긋난다고 봄",
+     "A": {
+      "v": [
+       "multi"
+      ],
+      "kind": "물고기",
+      "rival": "가오리",
+      "why": "가오리도 연골 골격이고 이빨이 계속 빠지고 새로 남. https://en.wikipedia.org/w/index.php?title=Shark&action=raw \"Sharks and other [[chondrichthyes|cartilaginous fish]]\" · https://en.wikipedia.org/w/index.php?title=Stingray&action=raw \"that are regularly shed and replaced\""
+     },
+     "B": {
+      "v": [
+       "multi"
+      ],
+      "kind": "물고기",
+      "rival": "가오리",
+      "why": "가오리도 연골어류이고 이빨이 계속 빠지고 새로 난다. 연골: \"Like sharks, Batomorphs are cartilaginous fish\" https://en.wikipedia.org/w/index.php?title=Batomorphi&action=raw · 이빨(노랑가오리류): \"The teeth are modified [[placoid scale]]s that are regularly shed and replaced.\" https://en.wikipedia.org/w/index.php?title=Stingray&action=raw"
+     },
+     "n": "g51"
+    },
+    {
+     "n": "x422",
+     "k": "also",
+     "kind": "candidate",
+     "t": "피라냐",
+     "why": "보류",
+     "from": [
+      "solo"
+     ],
+     "judges": [],
+     "line": {
+      "t": "피라냐",
+      "v": "hold",
+      "why": "다른 카드(9959)의 답과 글자가 같아 가름에서 두 카드를 나란히 보고 정할 것. 뼈로 된 골격의 다른 물고기라 이 카드 답으로는 맞지 않아 보임",
+      "by": [
+       "solo"
+      ],
+      "n": "x422"
+     }
+    },
+    {
+     "n": "x423",
+     "k": "also",
+     "kind": "candidate",
+     "t": "교어",
+     "why": "더하기",
+     "from": [
+      "dig"
+     ],
+     "judges": [],
+     "line": {
+      "t": "교어",
+      "v": "add",
+      "rule": "A4",
+      "why": "표준국어대사전의 같은 말(鮫魚)",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EA%B5%90%EC%96%B4",
+      "quote": "수염상어, 악상어 따위가 있다.=상어",
+      "same": "사전이 =상어 로 풀이",
+      "counter": "巧語 · 交語 같은 동음어가 있으나 그것들은 말에 관한 것이라 물고기를 묻는 이 질문에서는 상어뿐",
+      "src": "dig",
+      "by": [
+       "dig"
+      ],
+      "n": "x423"
+     }
+    }
+   ]
+  },
+  {
+   "id": 2672,
+   "card": {
+    "question": "뱀이나 도마뱀처럼 바깥 온도에 따라 체온이 변해 햇볕으로 몸을 데우는 동물을 무엇이라고 할까요?",
+    "answer": "변온동물",
+    "also": [
+     "냉혈동물"
+    ],
+    "hint": "새와 포유류를 뺀 거의 모든 동물이 이 부류에 속합니다.",
+    "explain": "이 부류인 꿀벌은 겨울잠 대신 무리를 짓고 근육운동으로 열을 내며 겨울을 납니다.",
+    "path": "자연과학 > 동물 > 파충류·양서류",
+    "grade": 2
+   },
+   "blind": [
+    "변온동물",
+    "변온동물"
+   ],
+   "asks": [
+    {
+     "n": "x424",
+     "k": "also",
+     "kind": "candidate",
+     "t": "외온동물",
+     "why": "더하기",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: 햇볕으로 몸을 데운다는 조건의 학술 이름",
+      "B: 바깥 열로 몸을 데우는 동물을 가리키는 생물 용어"
+     ],
+     "line": {
+      "t": "외온동물",
+      "v": "add",
+      "rule": "A4",
+      "why": "바깥 열로 몸을 데우는 동물을 가리키는 학술 이름",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%99%B8%EC%98%A8%EB%8F%99%EB%AC%BC&action=raw",
+      "quote": "'''외온동물'''(外溫動物,Ectotherm)은 자신의 체온을 조절하거나 유지할 수 없어서",
+      "same": "질문의 '바깥 온도·햇볕으로 몸을 데움'이 곧 이 말의 풀이",
+      "counter": "외온성이지만 체온이 일정한 심해어 같은 예외가 있어 엄밀히는 축이 다르나, 질문의 '햇볕으로 몸을 데운다'와 뱀·도마뱀 예에는 그대로 맞는다",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x424"
+     }
+    },
+    {
+     "n": "x425",
+     "k": "also",
+     "kind": "candidate",
+     "t": "찬피동물",
+     "why": "더하기",
+     "from": [
+      "A"
+     ],
+     "judges": [
+      "A: 표준국어대사전의 같은 말"
+     ],
+     "line": {
+      "t": "찬피동물",
+      "v": "add",
+      "rule": "A4",
+      "why": "표준국어대사전의 같은 말",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%B0%AC%ED%94%BC%EB%8F%99%EB%AC%BC",
+      "quote": "파충류 따위가 이에 해당한다.=변온 동물",
+      "same": "사전이 =변온 동물 로 풀이",
+      "counter": "온혈동물과 반대말이며 다른 대상을 가리키는 쓰임은 떠올리지 못함",
+      "by": [
+       "A"
+      ],
+      "n": "x425"
+     }
+    }
+   ]
+  },
+  {
+   "id": 7333,
+   "card": {
+    "question": "미국과 영국 도로 표지판에서 볼 수 있으며, 약 1.6km에 해당하는 거리 단위는 무엇일까요?",
+    "answer": "마일",
+    "also": [],
+    "hint": "고대 로마에서는 두 걸음마다 세어 천 걸음인 거리에 해당했습니다.",
+    "explain": "1959년 미국·영국·캐나다·호주·뉴질랜드·남아공의 협정으로 정확히 1.609344km가 됐습니다.",
+    "path": "자연과학 > 수학·수 상식 > 단위·측정",
+    "grade": 2
+   },
+   "blind": [
+    "마일",
+    "마일"
+   ],
+   "asks": [
+    {
+     "n": "x426",
+     "k": "also",
+     "kind": "candidate",
+     "t": "법정 마일",
+     "why": "더하기",
+     "from": [
+      "dig"
+     ],
+     "judges": [],
+     "line": {
+      "t": "법정 마일",
+      "v": "add",
+      "rule": "A4",
+      "why": "흔히 말하는 약 1.6km 마일의 구별 이름",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A7%88%EC%9D%BC&action=raw",
+      "quote": "때로는 '''국제 마일''' 또는 '''법정 마일'''이라고 불리며",
+      "same": "질문이 말한 도로 표지판의 약 1.6km 단위와 범위가 같음",
+      "counter": "해리(1.852km)·로마 마일과 가르는 말이라 그것들은 들어오지 않음. 미국 측량 마일과는 극히 작은 차이뿐",
+      "src": "dig",
+      "by": [
+       "dig"
+      ],
+      "n": "x426"
+     }
+    },
+    {
+     "n": "x427",
+     "k": "also",
+     "kind": "candidate",
+     "t": "국제 마일",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "국제 마일",
+      "v": "add",
+      "rule": "A4",
+      "why": "1959년 협정의 마일을 가리키는 이름",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A7%88%EC%9D%BC&action=raw",
+      "quote": "때로는 '''국제 마일''' 또는 '''법정 마일'''이라고 불리며",
+      "same": "해설의 1.609344km 가 곧 이 마일",
+      "counter": "해리와 다르며 다른 대상은 없음",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x427"
+     }
+    },
+    {
+     "n": "x428",
+     "k": "also",
+     "kind": "candidate",
+     "t": "육상 마일",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "육상 마일",
+      "v": "add",
+      "rule": "A4",
+      "why": "바다의 해리와 가르는 이름",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A7%88%EC%9D%BC&action=raw",
+      "quote": "국제 마일은 육상 마일 또는 법정 마일로 지칭할 수 있다",
+      "same": "같은 1.6km 단위",
+      "counter": "해상 마일(해리)은 다른 단위지만 '육상'이 그것을 밀어냄",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x428"
+     }
+    },
+    {
+     "n": "x429",
+     "k": "also",
+     "kind": "candidate",
+     "t": "영리",
+     "why": "보류",
+     "from": [
+      "dig"
+     ],
+     "judges": [],
+     "line": {
+      "t": "영리",
+      "v": "hold",
+      "why": "표준국어대사전의 영리(英里)는 같은 단위이나 글자가 같은 영리(營利·怜悧)가 훨씬 먼저 떠올라 위에서 정할 것",
+      "src": "dig",
+      "by": [
+       "dig"
+      ],
+      "n": "x429"
+     }
+    }
+   ]
+  },
+  {
+   "id": 2678,
+   "card": {
+    "question": "개구리가 축축한 몸 표면을 통해 숨을 쉬어 허파의 기능을 돕는 호흡 방식은 무엇일까요?",
+    "answer": "피부 호흡",
+    "also": [],
+    "hint": "추운 때에는 양서류의 주된 호흡 방식이 되기도 합니다.",
+    "explain": "피부 호흡만으로 살아가는 양서류도 있습니다. 개구리에게는 허파 호흡을 돕는 방식이지만, 미주도롱뇽과에 속하는 도롱뇽에게는 허파가 없어 피부가 숨을 쉬는 유일한 통로입니다.",
+    "path": "자연과학 > 동물 > 파충류·양서류",
+    "grade": 2
+   },
+   "blind": [
+    "피부 호흡",
+    "피부 호흡"
+   ],
+   "asks": [
+    {
+     "k": "fact",
+     "why": "한쪽이 틀림",
+     "at": "exp",
+     "key": "exp4",
+     "ev": [
+      {
+       "by": "A",
+       "v": "wrong",
+       "text": "미주도롱뇽과는 피부가 숨 쉬는 유일한 통로",
+       "url": "https://en.wikipedia.org/w/index.php?title=Plethodontidae&action=raw",
+       "quote": "conducting [[Cutaneous respiration|respiration through their skin]], and the tissues lining their mouths"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "허파 없는 미주도롱뇽과",
+       "url": "https://en.wikipedia.org/w/index.php?title=Cutaneous_respiration&action=raw",
+       "quote": "the sole respiratory mode of [[lungless salamander]]s (family Plethodontidae) which lack lungs entirely"
+      }
+     ],
+     "n": "g52"
+    }
+   ]
+  },
+  {
+   "id": 7181,
+   "card": {
+    "question": "특별한 발가락 패드로 매끄러운 벽과 천장을 오르며, 집 주변의 곤충을 잡아먹는 작은 파충류는 무엇일까요?",
+    "answer": "도마뱀붙이",
+    "also": [
+     "게코",
+     "게코도마뱀",
+     "도마뱀부치",
+     "합개"
+    ],
+    "hint": "한국에서는 남부 지방과 제주도에 살며, 끊어진 꼬리가 다시 자랍니다.",
+    "explain": "영어 이름은 몇몇 종의 울음소리를 흉내 낸 말레이어에서 왔습니다. 표범게코류를 제외한 게코는 눈꺼풀이 없어 눈을 덮은 막을 혀로 닦습니다.",
+    "path": "자연과학 > 동물 > 파충류·양서류",
+    "grade": 3
+   },
+   "blind": [
+    "게코도마뱀",
+    "도마뱀붙이"
+   ],
+   "asks": [
+    {
+     "n": "x430",
+     "k": "also",
+     "kind": "candidate",
+     "t": "벽호",
+     "why": "더하기",
+     "from": [
+      "dig"
+     ],
+     "judges": [],
+     "line": {
+      "t": "벽호",
+      "v": "add",
+      "rule": "A4",
+      "why": "표준국어대사전의 같은 말(壁虎)",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EB%B2%BD%ED%98%B8",
+      "quote": "한국, 일본, 대만 등지에 분포한다.=도마뱀붙이",
+      "same": "사전이 =도마뱀붙이 로 풀이하고 집 가까이 사는 작은 파충류라 함",
+      "counter": "癖好(몹시 좋아함) 동음어가 있으나 파충류를 묻는 자리에서는 이것뿐. 사전 풀이는 한국에 사는 한 종이지만 카드 힌트가 말하는 것도 그 종",
+      "src": "dig",
+      "by": [
+       "dig"
+      ],
+      "n": "x430"
+     }
+    },
+    {
+     "n": "x431",
+     "k": "also",
+     "kind": "candidate",
+     "t": "수궁",
+     "why": "더하기",
+     "from": [
+      "dig"
+     ],
+     "judges": [],
+     "line": {
+      "t": "수궁",
+      "v": "add",
+      "rule": "A4",
+      "why": "표준국어대사전의 같은 말(守宮)",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%88%98%EA%B6%81",
+      "quote": "한국, 일본, 대만 등지에 분포한다.=도마뱀붙이",
+      "same": "사전이 =도마뱀붙이 로 풀이",
+      "counter": "水宮(용궁)·守宮(궁을 지킴)이 동음어지만 사전은 동물 뜻을 도마뱀붙이와 같다고 함",
+      "src": "dig",
+      "by": [
+       "dig"
+      ],
+      "n": "x431"
+     }
+    }
+   ]
+  },
+  {
+   "id": 7369,
+   "card": {
+    "question": "알프스의 높은 바위 지대에 자라며, 흰 솜털로 덮인 별 모양 꽃은 무엇일까요?",
+    "answer": "에델바이스",
+    "also": [
+     "서양솜다리"
+    ],
+    "hint": "뮤지컬 《마이 페어 레이디》에 나오는 노래와 이름이 같습니다.",
+    "explain": "이름은 독일어로 ‘고귀한 흰색’이라는 뜻입니다. 빽빽한 털은 추위·건조·자외선으로부터 식물을 보호하는 것으로 보입니다.",
+    "path": "자연과학 > 식물 > 꽃·꽃말",
+    "grade": 2
+   },
+   "blind": [
+    "에델바이스",
+    "에델바이스"
+   ],
+   "asks": [
+    {
+     "k": "fact",
+     "why": "한쪽이 틀림",
+     "at": "hint",
+     "key": "hint3",
+     "ev": [
+      {
+       "by": "A",
+       "v": "wrong",
+       "text": "《마이 페어 레이디》에 나오는 노래와 같은 이름",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%97%90%EB%8D%B8%EB%B0%94%EC%9D%B4%EC%8A%A4_(%EB%85%B8%EB%9E%98)&action=raw",
+       "quote": "1959년에 발표한 [[사운드 오브 뮤직]]의 노래다"
+      }
+     ],
+     "n": "g53"
+    },
+    {
+     "k": "fact",
+     "why": "한쪽이 틀림",
+     "at": "hint",
+     "key": "hint8",
+     "ev": [
+      {
+       "by": "B",
+       "v": "wrong",
+       "text": "노래 「에델바이스」는 《사운드 오브 뮤직》의 곡",
+       "url": "https://en.wikipedia.org/w/index.php?title=Edelweiss_(song)&action=raw",
+       "quote": "[[musical theatre|musical]] ''[[The Sound of Music]]''"
+      }
+     ],
+     "n": "g54"
+    },
+    {
+     "n": "x432",
+     "k": "also",
+     "kind": "candidate",
+     "t": "솜다리",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "A"
+     ],
+     "judges": [
+      "A: 서양을 떼고 부르는 이름"
+     ],
+     "line": {
+      "t": "솜다리",
+      "v": "reject",
+      "why": "솜다리는 한라산·강원도 이북에 나는 한국 특산의 다른 종(표준국어대사전)이자 속 이름이라 알프스의 에델바이스 하나를 가리키지 않음",
+      "ask": 2,
+      "split": true,
+      "by": [
+       "A"
+      ],
+      "n": "x432"
+     }
+    }
+   ]
+  },
+  {
+   "id": 11667,
+   "card": {
+    "question": "초점거리를 미터로 썼을 때 그 역수로 렌즈의 굴절력을 나타내는 단위는 무엇일까요?",
+    "answer": "디옵터",
+    "also": [
+     "다이옵터"
+    ],
+    "hint": "시중에서 파는 독서용 안경은 이 단위로 보통 +1.00에서 +4.00 사이 값을 표시합니다.",
+    "explain": "디옵터라는 이름은 1872년 프랑스 안과 의사 페르디낭 모노와예가 케플러의 용어를 바탕으로 제안했습니다. 렌즈뿐 아니라 사람 눈에도 이 단위를 쓸 수 있는데, 초점을 맞추는 힘을 풀었을 때 눈 전체의 굴절력은 약 60디옵터입니다.",
+    "path": "자연과학 > 수학·수 상식 > 단위·측정",
+    "grade": 3
+   },
+   "blind": [
+    "디옵터",
+    "디옵터"
+   ],
+   "asks": [
+    {
+     "n": "x433",
+     "k": "also",
+     "kind": "candidate",
+     "t": "디옵트리",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "A"
+     ],
+     "judges": [
+      "A: 독일어식 이름이 안경 업계에 쓰임"
+     ],
+     "line": {
+      "t": "디옵트리",
+      "v": "reject",
+      "why": "쓰임 미확인 — 독일어식 꼴을 디옵터의 이름으로 쓰는 우리말 사전·백과·기사를 찾지 못함(위키의 '디옵트리체'는 케플러의 책 이름 쪽 말)",
+      "split": true,
+      "by": [
+       "A"
+      ],
+      "n": "x433"
+     }
+    }
+   ]
+  },
+  {
+   "id": 7397,
+   "card": {
+    "question": "불교 신자가 구슬을 하나씩 넘기며 염불이나 절의 횟수를 세는 구슬 꿰미는 무엇일까요?",
+    "answer": "염주",
+    "also": [],
+    "hint": "율무와 같은 종에 속한 식물의 단단하고 진줏빛인 열매 껍질로도 만듭니다.",
+    "explain": "구슬에 쓰는 야생 변종과 달리 곡식으로 재배하는 율무는 껍질이 무릅니다. 이 식물의 영어 이름은 ‘욥의 눈물’입니다.",
+    "path": "인문·사회 > 종교·경전 상식 > 종교 의식·상징",
+    "grade": 2
+   },
+   "blind": [
+    "염주",
+    "염주"
+   ],
+   "asks": [
+    {
+     "n": "x434",
+     "k": "also",
+     "kind": "candidate",
+     "t": "수주",
+     "why": "더하기",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: 염주의 한자 다른 이름(數珠)",
+      "B: 표준국어대사전이 염주의 비슷한 말로 적은 이름"
+     ],
+     "line": {
+      "t": "수주",
+      "v": "add",
+      "rule": "A4",
+      "why": "표준국어대사전의 같은 말(數珠)",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%88%98%EC%A3%BC",
+      "quote": "손목 또는 목에 거는 법구(法具).=염주",
+      "same": "사전이 =염주 로 풀이",
+      "counter": "주문받는 受注, 손 풀기용 手珠 가 동음어지만 數珠 뜻은 염주와 같음. 가톨릭 묵주와는 다른 말",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x434"
+     }
+    }
+   ]
+  },
+  {
+   "id": 5361,
+   "card": {
+    "question": "척추 맨 아래 끝에 붙은 작고 뾰족한 뼈로, 엉덩방아를 세게 찧으면 금이 가기도 하는 뼈는 무엇일까요?",
+    "answer": "꼬리뼈",
+    "also": [
+     "미골",
+     "미저골",
+     "미추",
+     "꼬리척추뼈"
+    ],
+    "hint": "영어 이름이 '뻐꾸기'를 뜻하는 고대 그리스어에서 왔으며, 끝부분이 새 부리를 닮았다는 풀이가 있습니다.",
+    "explain": "이 뼈의 뒤쪽에는 엉덩관절에서 넓적다리를 뒤로 펴는 큰볼기근이 붙어 있습니다.",
+    "path": "자연과학 > 인체·해부 > 뼈·근육",
+    "grade": 3
+   },
+   "blind": [
+    "꼬리뼈",
+    "꼬리뼈"
+   ],
+   "asks": [
+    {
+     "k": "grade",
+     "why": "두 칸 이상 갈림",
+     "now": 3,
+     "A": {
+      "v": 1,
+      "why": "누구나 아는 몸 부위이고 질문이 위치를 바로 말해 3은 지나치게 높다"
+     },
+     "B": {
+      "v": 3,
+      "why": "누구나 아는 뼈이나 현재 등급을 흔들 기록이 없음"
+     },
+     "n": "g55"
+    },
+    {
+     "n": "x435",
+     "k": "also",
+     "kind": "candidate",
+     "t": "꽁무니뼈",
+     "why": "더하기",
+     "from": [
+      "dig"
+     ],
+     "judges": [],
+     "line": {
+      "t": "꽁무니뼈",
+      "v": "add",
+      "rule": "A4",
+      "why": "표준국어대사전의 같은 말",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EA%BC%AC%EB%A6%AC%EB%BC%88",
+      "quote": "≒꼬리등뼈, 꽁무니뼈, 미골, 미려골, 미저골, 미추, 미추골",
+      "same": "사전이 꼬리뼈의 비슷한 말로 나열",
+      "counter": "엉치뼈(천골)와 견줬으나 다른 뼈이며 이 말은 그것을 가리키지 않음",
+      "src": "dig",
+      "by": [
+       "dig"
+      ],
+      "n": "x435"
+     }
+    },
+    {
+     "n": "x436",
+     "k": "also",
+     "kind": "candidate",
+     "t": "꼬리등뼈",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "꼬리등뼈",
+      "v": "add",
+      "rule": "A4",
+      "why": "표준국어대사전의 같은 말",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EA%BC%AC%EB%A6%AC%EB%BC%88",
+      "quote": "≒꼬리등뼈, 꽁무니뼈, 미골, 미려골, 미저골, 미추, 미추골",
+      "same": "사전이 꼬리뼈의 비슷한 말로 나열",
+      "counter": "동물의 꼬리 척추를 뜻하기도 하나 사람의 이 뼈와 같은 자리",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x436"
+     }
+    },
+    {
+     "n": "x437",
+     "k": "also",
+     "kind": "candidate",
+     "t": "미려골",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "미려골",
+      "v": "add",
+      "rule": "A4",
+      "why": "표준국어대사전의 같은 말(尾閭骨)",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EB%AF%B8%EB%A0%A4%EA%B3%A8",
+      "quote": "4개의 꼬리뼈 분절이 붙어서 이루어져 있다.=꼬리뼈",
+      "same": "사전이 =꼬리뼈 로 풀이",
+      "counter": "다른 대상을 가리키는 쓰임 없음",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x437"
+     }
+    },
+    {
+     "n": "x438",
+     "k": "also",
+     "kind": "candidate",
+     "t": "미추골",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "미추골",
+      "v": "add",
+      "rule": "A4",
+      "why": "표준국어대사전의 같은 말(尾椎骨)",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EA%BC%AC%EB%A6%AC%EB%BC%88",
+      "quote": "≒꼬리등뼈, 꽁무니뼈, 미골, 미려골, 미저골, 미추, 미추골",
+      "same": "사전이 꼬리뼈의 비슷한 말로 나열",
+      "counter": "미추(이미 받음)에 뼈 골을 붙인 꼴로 다른 뼈가 아님",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x438"
+     }
+    }
+   ]
+  },
+  {
+   "id": 6269,
+   "card": {
+    "question": "세균이나 죽은 세포의 찌꺼기를 통째로 삼켜 없애는 면역 세포는 무엇일까요?",
+    "answer": "대식세포",
+    "also": [
+     "큰포식세포",
+     "탐식세포",
+     "마크로파지",
+     "매크로파지"
+    ],
+    "hint": "간에서는 쿠퍼 세포, 중추신경계에서는 미세아교세포라는 이름으로도 불립니다.",
+    "explain": "문신 색소를 삼킨 세포가 죽으면 뒤이은 세포가 다시 색소를 삼킵니다. 문신이 같은 자리에 남는 까닭입니다.",
+    "path": "자연과학 > 인체·해부 > 혈액·면역",
+    "grade": 3
+   },
+   "blind": [
+    "대식세포",
+    "대식세포"
+   ],
+   "asks": [
+    {
+     "k": "question",
+     "why": "한쪽만 흠",
+     "issues": [
+      {
+       "key": "Q3",
+       "text": "",
+       "why": "삼켜 없앤다는 말만으로는 식세포 전체에 맞는다 / 모자란 단서: 호중구 등 다른 포식세포와 가를 특징(크고 오래 산다 · 단핵구가 조직에서 변한 세포 · 큰 포식세포라는 성격)",
+       "by": "B"
+      }
+     ],
+     "n": "g56"
+    },
+    {
+     "k": "unique",
+     "why": "한쪽만",
+     "A": {
+      "v": [
+       "ok"
+      ],
+      "kind": "세포",
+      "rival": "호중구",
+      "block": "죽은 세포의 찌꺼기를 통째로 삼켜 없애는"
+     },
+     "B": {
+      "v": [
+       "multi"
+      ],
+      "kind": "면역 세포",
+      "rival": "호중구(또는 갈래 이름 식세포)",
+      "why": "질문의 조건(세균 · 죽은 세포를 삼켜 없애는 면역 세포)은 식세포의 정의 그대로이고 호중구도 포식세포다. https://en.wikipedia.org/w/index.php?title=Phagocyte&action=raw 는 \"bacteria, and dead or [[Apoptosis|dying]] cells\" 를 삼키는 세포에 neutrophils 를 함께 든다. 대식세포만 남기는 구절(크다 · 단핵구에서 분화 등)이 질문에 없다"
+     },
+     "n": "g57"
+    }
+   ]
+  },
+  {
+   "id": 6909,
+   "card": {
+    "question": "제품을 만들고 소비하고 버리는 전 과정의 온실가스 배출량을 나타내어 기후 영향을 비교하는 지표는 무엇일까요?",
+    "answer": "탄소발자국",
+    "also": [
+     "카본 풋프린트"
+    ],
+    "hint": "제품에 붙인 라벨로 소비자의 구매 선택을 돕기도 합니다.",
+    "explain": "보통 여러 온실가스를 이산화탄소 등가량으로 환산합니다. 다만 일부 정의는 이산화탄소만 포함해 계산 범위가 다릅니다.",
+    "path": "자연과학 > 지구과학·기상 > 기후 변화",
+    "grade": 2
+   },
+   "blind": [
+    "탄소발자국",
+    "탄소발자국"
+   ],
+   "asks": [
+    {
+     "n": "x439",
+     "k": "also",
+     "kind": "candidate",
+     "t": "온실가스 발자국",
+     "why": "더하기",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: 영어 문서가 greenhouse gas footprint 를 같은 이름으로 나란히 적는다",
+      "B: 문서가 같은 지표를 이 이름으로도 부른다"
+     ],
+     "line": {
+      "t": "온실가스 발자국",
+      "v": "add",
+      "rule": "A4",
+      "why": "같은 지표를 온실가스 전체라는 점을 드러내 부르는 이름",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%98%A8%EC%8B%A4_%EA%B8%B0%EC%B2%B4_%EB%B0%B0%EC%B6%9C&action=raw",
+      "quote": "탄소발자국(또는 온실가스발자국)은 공급망을 따라",
+      "same": "한국어 위키가 '또는'으로 같은 것으로 적음",
+      "counter": "물발자국 · 탄소손자국과는 다른 지표. 온실가스 발자국이 탄소발자국이 아닌 것을 가리키는 쓰임은 못 봄",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x439"
+     }
+    },
+    {
+     "n": "x440",
+     "k": "also",
+     "kind": "candidate",
+     "t": "기후 발자국",
+     "why": "더하기",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: 문서가 함께 쓰는 이름으로 든다"
+     ],
+     "line": {
+      "t": "기후 발자국",
+      "v": "add",
+      "rule": "A4",
+      "why": "모든 온실가스를 센다는 뜻으로 쓰는 다른 이름",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%83%84%EC%86%8C_%EB%B0%9C%EC%9E%90%EA%B5%AD&action=raw",
+      "quote": "다양한 온실가스를 비교할 수 있다. 온실가스 발자국 또는 기후 발자국",
+      "same": "탄소발자국 문서가 같은 지표의 다른 용어로 듦",
+      "counter": "생태발자국(땅 면적 지표)과 견줬으나 다른 말이고 기후 발자국은 그것을 가리키지 않음",
+      "by": [
+       "B"
+      ],
+      "n": "x440"
+     }
+    }
+   ]
+  },
+  {
+   "id": 4862,
+   "card": {
+    "question": "19세기 말 파리 예술가와 작가들에게 인기였으며, 전통적으로 초록빛을 띠는 아니스 계열 약초 술은 무엇일까요?",
+    "answer": "압생트",
+    "also": [],
+    "hint": "1915년까지 미국과 유럽 대부분에서 금지됐던 술입니다.",
+    "explain": "물을 타면 성분이 빠져나와 우윳빛으로 흐려지는 현상을 ‘루슈’라고 합니다.",
+    "path": "생활·상식 > 술·음료 > 위스키·증류주",
+    "grade": 3
+   },
+   "blind": [
+    "압생트",
+    "압생트"
+   ],
+   "asks": [
+    {
+     "k": "fact",
+     "why": "한쪽이 틀림",
+     "at": "hint",
+     "key": "hint4",
+     "ev": [
+      {
+       "by": "A",
+       "v": "wrong",
+       "text": "1915년까지 금지됐던 술 — 문서는 1915년 무렵에는 이미 금지돼 있었다고 함(금지가 풀린 해가 아님)",
+       "url": "https://en.wikipedia.org/w/index.php?title=Absinthe&action=raw",
+       "quote": "By 1915, absinthe had been banned in the United States and much of [[Europe]]"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1915년까지 미국 · 유럽 대부분에서 금지",
+       "url": "https://en.wikipedia.org/w/index.php?title=Absinthe&action=raw",
+       "quote": "By 1915, absinthe had been banned in the United States and much of [[Europe]]"
+      }
+     ],
+     "n": "g58"
+    }
+   ]
+  },
+  {
+   "id": 8743,
+   "card": {
+    "question": "먼 옛날 적도 부근까지 지구 표면이 거의 온통 얼음으로 뒤덮였던 적이 있다는 가설은 무엇일까요?",
+    "answer": "눈덩이 지구",
+    "also": [
+     "스노볼 어스",
+     "지구 동결",
+     "스노우볼 어스",
+     "스노볼 지구",
+     "스노우볼 지구",
+     "눈덩이 지구 가설"
+    ],
+    "hint": "당시 열대였던 곳에서도 빙하가 남긴 것으로 보이는 퇴적층이 발견됩니다.",
+    "explain": "이 가설은 두 차례 큰 빙하기가 있었던 크라이오제니아기와 주로 연결됩니다. 다만 적도 바다까지 얼음으로 빈틈없이 덮였는지는 논쟁 중입니다. 적도를 따라 좁은 띠 모양으로 얼지 않은 바다가 남았을 가능성도 있습니다.",
+    "path": "자연과학 > 지구과학·기상 > 기후 변화",
+    "grade": 3
+   },
+   "blind": [
+    "눈덩이 지구(Snowball Earth)",
+    "눈덩이 지구(Snowball Earth)"
+   ],
+   "asks": [
+    {
+     "n": "x441",
+     "k": "also",
+     "kind": "candidate",
+     "t": "눈덩이 지구 이론",
+     "why": "더하기",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: 문서가 이 꼴로 부른다"
+     ],
+     "line": {
+      "t": "눈덩이 지구 이론",
+      "v": "add",
+      "rule": "A3",
+      "why": "가설 대신 이론을 붙인 꼴",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%88%88%EB%8D%A9%EC%9D%B4_%EC%A7%80%EA%B5%AC&action=raw",
+      "quote": "이것을 눈덩이 지구 이론이라고 하는데",
+      "same": "같은 가설을 가리킴",
+      "counter": "눈덩이 지구를 다루는 다른 이론 · 작품(만화 스노우볼 어스)은 이 꼴로 부르지 않음",
+      "by": [
+       "B"
+      ],
+      "n": "x441"
+     }
+    },
+    {
+     "n": "x442",
+     "k": "also",
+     "kind": "candidate",
+     "t": "눈덩이 지구 현상",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "눈덩이 지구 현상",
+      "v": "add",
+      "rule": "A3",
+      "why": "문서 첫머리의 다른 이름",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%88%88%EB%8D%A9%EC%9D%B4_%EC%A7%80%EA%B5%AC&action=raw",
+      "quote": "스노볼 지구, 눈덩이 지구 현상",
+      "same": "지구 전체가 얼었다는 같은 대상",
+      "counter": "현상은 가설이 말하는 일 자체라 질문의 '있었다는 가설'과 종류가 조금 다르나 사람들이 같은 이름으로 부름",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x442"
+     }
+    }
+   ]
+  },
+  {
+   "id": 7282,
+   "card": {
+    "question": "혈액 응고 인자가 부족해 피가 잘 멈추지 않는 병입니다. 빅토리아 여왕의 후손을 따라 유럽 왕가로 퍼져 ‘왕실병’이라 불린 이 병은 무엇일까요?",
+    "answer": "혈우병",
+    "also": [],
+    "hint": "남성에게 많이 발병하며, 러시아의 마지막 황태자 알렉세이도 앓았습니다.",
+    "explain": "로마노프 가족 유해를 유전 분석해 왕가에 전해진 것이 B형임을 2009년 밝혔습니다. B형의 다른 이름 ‘크리스마스 병’은 처음 기술된 환자의 성에서 왔습니다.",
+    "path": "자연과학 > 인체·해부 > 혈액·면역",
+    "grade": 2
+   },
+   "blind": [
+    "혈우병",
+    "혈우병"
+   ],
+   "asks": [
+    {
+     "n": "x443",
+     "k": "also",
+     "kind": "candidate",
+     "t": "헤모필리아",
+     "why": "보류",
+     "from": [
+      "A"
+     ],
+     "judges": [
+      "A: 영어 이름 haemophilia 를 소리대로 적은 말"
+     ],
+     "line": {
+      "t": "헤모필리아",
+      "v": "hold",
+      "why": "영어 이름을 소리대로 적은 말로 혈우병 전문매체 이름(헤모필리아라이프)에는 쓰이나, 병 이름으로 직접 부르는 사전·백과 대목을 찾지 못함",
+      "by": [
+       "A"
+      ],
+      "n": "x443"
+     }
+    }
+   ]
+  },
+  {
+   "id": 11690,
+   "card": {
+    "question": "물건을 보고 구별하는 데 문제가 없는데도 오랫동안 알고 지낸 사람이나 거울 속의 자신을 눈으로 보고 알아보기 어려운 상태는 무엇일까요?",
+    "answer": "안면인식장애",
+    "also": [
+     "안면실인증",
+     "얼굴인식불능증",
+     "안면실인",
+     "안면 인식 불능증"
+    ],
+    "hint": "뇌 아래쪽의 방추형 이랑이라는 부위가 이 증상과 관련돼 있습니다.",
+    "explain": "안면인식장애에는 선천적으로 있거나 발달 과정에서 나타나는 유형도 있습니다. 이 유형의 유병률은 약 2~2.5퍼센트로 제시됩니다.",
+    "path": "자연과학 > 인체·해부 > 신경·뇌",
+    "grade": 3
+   },
+   "blind": [
+    "안면실인증",
+    "안면실인증"
+   ],
+   "asks": [
+    {
+     "n": "x444",
+     "k": "also",
+     "kind": "candidate",
+     "t": "안면맹",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: 영어 face blindness 를 옮긴 이름",
+      "B: face blindness 를 옮겨 부르는 말"
+     ],
+     "line": {
+      "t": "안면맹",
+      "v": "reject",
+      "why": "쓰임 미확인 — face blindness 를 옮긴 꼴이나 사전·백과·기사에서 이 이름을 찾지 못함",
+      "split": true,
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x444"
+     }
+    },
+    {
+     "n": "x445",
+     "k": "also",
+     "kind": "candidate",
+     "t": "얼굴맹",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: face blindness 를 옮겨 부르는 말"
+     ],
+     "line": {
+      "t": "얼굴맹",
+      "v": "reject",
+      "why": "쓰임 미확인 — 기사·백과에서 이 이름을 찾지 못함",
+      "split": true,
+      "by": [
+       "B"
+      ],
+      "n": "x445"
+     }
+    },
+    {
+     "n": "x446",
+     "k": "also",
+     "kind": "candidate",
+     "t": "얼굴 인식 장애",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: 안면을 우리말로 바꾼 같은 이름"
+     ],
+     "line": {
+      "t": "얼굴 인식 장애",
+      "v": "reject",
+      "why": "쓰임 미확인 — 안면을 얼굴로 바꾼 꼴을 이름으로 쓰는 대목을 열어 본 문서에서 찾지 못함",
+      "split": true,
+      "by": [
+       "B"
+      ],
+      "n": "x446"
+     }
+    },
+    {
+     "n": "x447",
+     "k": "also",
+     "kind": "candidate",
+     "t": "프로소파그노시아",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: 원어를 소리대로 적은 이름"
+     ],
+     "line": {
+      "t": "프로소파그노시아",
+      "v": "reject",
+      "why": "쓰임 미확인 — 문서들은 원어 prosopagnosia 만 병기하고 한글 소리 옮김을 이름으로 쓰지 않음",
+      "split": true,
+      "by": [
+       "B"
+      ],
+      "n": "x447"
+     }
+    },
+    {
+     "n": "x448",
+     "k": "also",
+     "kind": "candidate",
+     "t": "얼굴실인증",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "얼굴실인증",
+      "v": "add",
+      "rule": "A4",
+      "why": "안면실인증을 우리말 '얼굴'로 부른 이름",
+      "url": "https://thescienceplus.com/news/newsview.php?ncode=1065577166330692",
+      "quote": "얼굴실인증을 앓은 사람들은 다른 사람을 알아보기 위해",
+      "same": "같은 증상(얼굴을 알아보지 못함)",
+      "counter": "실인증만 말하면 넓지만 '얼굴'이 붙어 이 증상만 가리킴",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x448"
+     }
+    }
+   ]
+  },
+  {
+   "id": 969,
+   "card": {
+    "question": "좁은 공간에 넓은 표면적을 담도록 복잡하게 접혀 있으며, 대뇌 반구의 겉면을 덮는 층은 무엇일까요?",
+    "answer": "대뇌 피질",
+    "also": [
+     "대뇌 겉질"
+    ],
+    "hint": "기억과 사고를 맡는 전두엽, 언어 형성에 관여하는 측두엽 등이 여기에 속합니다.",
+    "explain": "사람의 대뇌 반구 하나에서 이 층을 펼치면 넓이가 약 0.12제곱미터입니다.",
+    "path": "자연과학 > 인체·해부 > 신경·뇌",
+    "grade": 3
+   },
+   "blind": [
+    "대뇌피질",
+    "대뇌피질"
+   ],
+   "asks": [
+    {
+     "n": "x449",
+     "k": "fact",
+     "why": "다른 문서는 다르게 적음",
+     "at": "exp",
+     "key": "exp6",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "반구 하나 약 0.12제곱미터",
+       "url": "https://en.wikipedia.org/w/index.php?title=Cerebral_cortex&action=raw",
+       "quote": "cortex has a total surface area of about {{convert|0.12|sqm}}"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "반구 하나 약 0.12제곱미터",
+       "url": "https://en.wikipedia.org/w/index.php?title=Cerebral_cortex&action=raw",
+       "quote": "cortex has a total surface area of about {{convert|0.12|sqm}}"
+      },
+      {
+       "by": "fact",
+       "text": "반구 하나 약 0.12제곱미터",
+       "key": "exp6",
+       "v": "differ",
+       "url": "https://neupsykey.com/cerebral-cortex-2/",
+       "quote": "about 1800 cm 2 (2 ft 2 ) in area",
+       "gist": "다른 문서끼리 다름. neupsykey 는 양쪽 합쳐 약 1800cm²(반구 하나 약 0.09m²), frontiersin fnana.2013.00028 은 한 반구 94,050mm²(약 0.094m²), faculty.washington.edu/chudler/facts.html 은 합계 2,500cm²(반구 약 0.125m²)"
+      }
+     ]
+    },
+    {
+     "n": "x450",
+     "k": "also",
+     "kind": "candidate",
+     "t": "피질",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "A",
+      "B",
+      "room"
+     ],
+     "judges": [
+      "A: 질문이 대뇌 반구를 이미 말해 \"대뇌\"를 떼고 답할 수 있다",
+      "B: 질문이 대뇌 반구를 이미 말했으니 뗀 꼴로 답할 수 있다"
+     ],
+     "line": {
+      "t": "피질",
+      "v": "reject",
+      "why": "부신피질 · 신장 피질처럼 다른 기관에도 쓰는 흔한 말만 남아 넓음",
+      "ask": 2,
+      "split": true,
+      "by": [
+       "A",
+       "B",
+       "room"
+      ],
+      "n": "x450"
+     }
+    },
+    {
+     "n": "x451",
+     "k": "also",
+     "kind": "candidate",
+     "t": "대뇌껍질",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: 겉질을 다르게 부르는 말"
+     ],
+     "line": {
+      "t": "대뇌껍질",
+      "v": "reject",
+      "why": "쓰임 미확인 — 사전·백과는 '대뇌 겉질'로 적고 '껍질' 꼴을 이 층의 이름으로 쓰는 대목을 찾지 못함",
+      "split": true,
+      "by": [
+       "B"
+      ],
+      "n": "x451"
+     }
+    }
+   ]
+  },
+  {
+   "id": 13334,
+   "card": {
+    "question": "우리 몸에서 뼈와 뼈가 맞닿아 연결되는 곳을 통틀어 무엇이라고 할까요?",
+    "answer": "관절",
+    "also": [
+     "뼈마디"
+    ],
+    "hint": "팔꿈치와 무릎에서 구부렸다 펴는 부분이 대표적입니다.",
+    "explain": "관절은 모양에 따라 움직일 수 있는 방향도 다릅니다. 경첩관절은 하나의 축을 중심으로 움직이지만 구관절은 여러 방향으로 움직일 수 있습니다.",
+    "path": "자연과학 > 인체·해부 > 뼈·근육",
+    "grade": 1
+   },
+   "blind": [
+    "관절",
+    "관절"
+   ],
+   "asks": [
+    {
+     "n": "x452",
+     "k": "also",
+     "kind": "candidate",
+     "t": "골관절",
+     "why": "더하기",
+     "from": [
+      "dig"
+     ],
+     "judges": [],
+     "line": {
+      "t": "골관절",
+      "v": "add",
+      "rule": "A4",
+      "why": "표준국어대사전의 같은 말",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EA%B3%A8%EA%B4%80%EC%A0%88",
+      "quote": "움직일 수 없는 관절과 움직일 수 있는 관절이 있다.=관절",
+      "same": "사전이 =관절 로 풀이",
+      "counter": "골관절염이라는 병 이름의 일부로도 보이나 그 말 자체는 뼈의 맞닿는 곳",
+      "src": "dig",
+      "by": [
+       "dig"
+      ],
+      "n": "x452"
+     }
+    },
+    {
+     "n": "x453",
+     "k": "also",
+     "kind": "candidate",
+     "t": "뼈관절",
+     "why": "더하기",
+     "from": [
+      "dig"
+     ],
+     "judges": [],
+     "line": {
+      "t": "뼈관절",
+      "v": "add",
+      "rule": "A4",
+      "why": "표준국어대사전의 같은 말",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EB%BC%88%EA%B4%80%EC%A0%88",
+      "quote": "움직일 수 없는 관절과 움직일 수 있는 관절이 있다.=관절",
+      "same": "사전이 =관절 로 풀이",
+      "counter": "연골 · 인대와 견줬으나 그것을 가리키지 않음",
+      "src": "dig",
+      "by": [
+       "dig"
+      ],
+      "n": "x453"
+     }
+    },
+    {
+     "n": "x454",
+     "k": "also",
+     "kind": "candidate",
+     "t": "골절",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "골절",
+      "v": "reject",
+      "why": "사전에 비슷한 말로 올라 있으나 글자가 같은 골절(뼈가 부러짐)이 거의 모두의 뜻이라 다른 대상",
+      "ask": 2,
+      "split": true,
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x454"
+     }
+    }
+   ]
+  },
+  {
+   "id": 6579,
+   "card": {
+    "question": "1861년 영국 '타임스'에 날마다 실리기 시작했습니다. 비가 올지 맑을지 미리 알려 주는 일을 무엇이라고 할까요?",
+    "answer": "일기 예보",
+    "also": [
+     "날씨 예보",
+     "기상 예보"
+    ],
+    "hint": "텔레비전 뉴스 끝에 캐스터가 전하는 정보입니다.",
+    "explain": "1859년 로열 차터호가 폭풍에 침몰한 일을 계기로 피츠로이가 예측 도표를 만들었고, 영어로 'weather forecast'라는 말도 지었습니다.",
+    "path": "자연과학 > 지구과학·기상 > 대기·기상",
+    "grade": 2
+   },
+   "blind": [
+    "일기예보",
+    "일기예보"
+   ],
+   "asks": [
+    {
+     "k": "question",
+     "why": "한쪽만 흠",
+     "issues": [
+      {
+       "key": "voice",
+       "text": "1861년 영국 '타임스'에 날마다 실리기 시작했습니다.",
+       "why": "첫 문장에 주어가 없어 무엇이 실렸는지 알 수 없다",
+       "by": "B"
+      }
+     ],
+     "n": "g59"
+    }
+   ]
+  },
+  {
+   "id": 2270,
+   "card": {
+    "question": "심장과 폐를 둘러싸 보호하며, 사람에게 보통 좌우 열두 쌍이 있는 뼈는 무엇일까요?",
+    "answer": "갈비뼈",
+    "also": [
+     "늑골",
+     "갈빗대"
+    ],
+    "hint": "마른 사람의 옆구리에 활 모양으로 줄지어 드러납니다.",
+    "explain": "위쪽 일곱 쌍은 각각 연골로 복장뼈에 바로 붙습니다. 맨 아래 두 쌍은 복장뼈와 연결되지 않아 '뜬'이라는 이름이 붙습니다.",
+    "path": "자연과학 > 인체·해부 > 뼈·근육",
+    "grade": 1
+   },
+   "blind": [
+    "갈비뼈",
+    "갈비뼈"
+   ],
+   "asks": [
+    {
+     "n": "x455",
+     "k": "also",
+     "kind": "candidate",
+     "t": "갈비",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: 질문이 뼈를 이미 말해 \"뼈\"를 떼고 답할 수 있다",
+      "B: 일상에서 뼈를 갈비라고 줄여 말하기도 한다"
+     ],
+     "line": {
+      "t": "갈비",
+      "v": "reject",
+      "ask": 2,
+      "why": "사전의 갈비는 소·돼지·닭의 뼈와 살을 식용으로 이르는 말이 첫 뜻이고 마른 사람을 놀리는 말이기도 해, 따로 들으면 사람의 가슴뼈가 아니라 음식이 떠오른다",
+      "split": true,
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x455"
+     }
+    }
+   ]
+  },
+  {
+   "id": 5991,
+   "card": {
+    "question": "'나는 생각한다, 고로 존재한다'로 유명하며, 『기하학』으로 해석기하학을 세운 프랑스 철학자이자 수학자는 누구일까요?",
+    "answer": "데카르트",
+    "also": [
+     "르네 데카르트"
+    ],
+    "hint": "당시 학술서에 흔히 쓰던 라틴어 대신 프랑스어로 이 수학책을 썼습니다.",
+    "explain": "『기하학』은 1637년 철학서 『방법서설』의 부록으로 나왔습니다.",
+    "path": "자연과학 > 수학·수 상식 > 수학 기호·용어",
+    "grade": 2
+   },
+   "blind": [
+    "데카르트",
+    "데카르트"
+   ],
+   "asks": [
+    {
+     "k": "cat",
+     "why": "분류가 갈림",
+     "A": {
+      "v": "unsure",
+      "why": "정답이 사람(철학자 · 수학자)인데 분류가 수학 기호·용어라 맞지 않아 보이나 옮길 경로를 확인하지 못함"
+     },
+     "B": {
+      "v": "ok"
+     },
+     "n": "g60"
+    }
+   ]
+  },
+  {
+   "id": 7331,
+   "card": {
+    "question": "집합의 관계를 겹친 원으로 그려 교집합과 합집합 등을 보여 주는 그림은 무엇일까요?",
+    "answer": "벤 다이어그램",
+    "also": [
+     "밴 다이어그램"
+    ],
+    "hint": "이를 고안한 사람은 자기 이름을 쓰지 않고 ‘오일러 원’이라고 불렀습니다.",
+    "explain": "이 그림을 다룬 논문은 1880년 나왔습니다. 오늘날의 명칭은 1918년 클래런스 어빙 루이스가 썼습니다.",
+    "path": "자연과학 > 수학·수 상식 > 수학 기호·용어",
+    "grade": 2
+   },
+   "blind": [
+    "벤 다이어그램",
+    "벤 다이어그램"
+   ],
+   "asks": [
+    {
+     "n": "x456",
+     "k": "also",
+     "kind": "candidate",
+     "t": "벤 도표",
+     "why": "더하기",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: 다이어그램을 우리말로 옮긴 꼴"
+     ],
+     "line": {
+      "t": "벤 도표",
+      "v": "add",
+      "rule": "A4",
+      "why": "다이어그램을 도표로 옮긴 우리말샘 표제어",
+      "url": "https://opendict.korean.go.kr/search/searchResult?query=%EB%B2%A4%20%EB%8F%84%ED%91%9C",
+      "quote": "벤 도표 (Venn圖表) … 부분 집합, 합집합, 교집합 따위의 집합 사이의 연산을 쉽게 설명하기 위하여 나타낸 도식",
+      "same": "우리말샘 「벤^도표」의 풀이가 표준국어대사전 「벤 다이어그램」의 풀이와 같은 그림을 가리킨다",
+      "counter": "원그래프·선도표 같은 다른 도표를 떠올려 견줬다 — 「벤」이 붙어 이 그림만 가리킨다",
+      "by": [
+       "B"
+      ],
+      "n": "x456"
+     }
+    },
+    {
+     "n": "x457",
+     "k": "also",
+     "kind": "candidate",
+     "t": "벤 그림",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: 다이어그램을 그림으로 옮긴 꼴"
+     ],
+     "line": {
+      "t": "벤 그림",
+      "v": "reject",
+      "ask": 1,
+      "why": "쓰임 미확인 — 표준국어대사전·우리말샘에 없고 위키 집합 문서에서도 그렇게 부르는 대목을 찾지 못함",
+      "split": true,
+      "by": [
+       "B"
+      ],
+      "n": "x457"
+     }
+    },
+    {
+     "n": "x458",
+     "k": "also",
+     "kind": "candidate",
+     "t": "벤 도식",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "벤 도식",
+      "v": "add",
+      "rule": "A4",
+      "why": "표준국어대사전이 벤 다이어그램과 같은 말(≒)로 든 이름",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EB%B2%A4%20%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8",
+      "quote": "≒벤 도식, 오일러의 도식",
+      "same": "사전이 비슷한말로 직접 이었고 「벤 도식」 표제어도 집합의 합집합·교집합 관계를 나타내는 도식이라 풀이한다",
+      "counter": "삼단 논법을 확인하는 도식이라는 뜻풀이도 있으나 같은 그림의 다른 쓰임이다",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x458"
+     }
+    },
+    {
+     "n": "x459",
+     "k": "also",
+     "kind": "candidate",
+     "t": "오일러의 도식",
+     "why": "보류",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "오일러의 도식",
+      "v": "hold",
+      "why": "사전은 ≒로 들었지만 오늘날 오일러 다이어그램은 겹칠 수 있는 모든 영역을 그리지 않는 다른 그림으로도 구별되고, 힌트의 「오일러 원」은 고안자가 쓴 이름이라 범위를 혼자 못 정하겠다",
+      "src": "found",
+      "split": true,
+      "by": [
+       "found"
+      ],
+      "n": "x459"
+     }
+    }
+   ]
+  },
+  {
+   "id": 6908,
+   "card": {
+    "question": "기업이 실제로는 환경에 악영향을 끼치면서 친환경인 것처럼 꾸미는 행위를 무엇이라 할까요?",
+    "answer": "그린워싱",
+    "also": [
+     "녹색분칠"
+    ],
+    "hint": "호텔이 환경을 내세워 수건 재사용을 권하면서 정작 에너지 절약은 거의 하지 않는 사례가 있습니다.",
+    "explain": "1986년 환경운동가 제이 웨스터벨드가 만든 말입니다. '그린'과 '화이트워싱'을 합쳤습니다.",
+    "path": "자연과학 > 지구과학·기상 > 기후 변화",
+    "grade": 2
+   },
+   "blind": [
+    "그린워싱",
+    "그린워싱"
+   ],
+   "asks": [
+    {
+     "n": "x460",
+     "k": "also",
+     "kind": "candidate",
+     "t": "위장환경주의",
+     "why": "더하기",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: 그린워싱을 우리말로 옮겨 부르는 이름",
+      "B: 국내에서 같은 행위를 이 말로 옮겨 부른다"
+     ],
+     "line": {
+      "t": "위장환경주의",
+      "v": "add",
+      "rule": "A4",
+      "why": "그린워싱을 옮긴 우리말샘 표제어",
+      "url": "https://opendict.korean.go.kr/search/searchResult?query=%EC%9C%84%EC%9E%A5%ED%99%98%EA%B2%BD%EC%A3%BC%EC%9D%98",
+      "quote": "위장환경주의 (僞裝環境主義) … 환경 유해 물질을 배출하는 기업이 광고 따위를 통하여 스스로를 친환경적인 이미지로 포장하는 행위",
+      "same": "풀이가 환경에 나쁜 기업이 친환경인 척 꾸미는 바로 그 행위다",
+      "counter": "주간경향 기사도 그린워싱을 위장환경주의로 번역된다고 적었다. 환경주의 일반이나 그린 마케팅과 견줬고 「위장」이 붙어 갈린다",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x460"
+     }
+    },
+    {
+     "n": "x461",
+     "k": "also",
+     "kind": "candidate",
+     "t": "녹색 세탁",
+     "why": "더하기",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: whitewashing 을 세탁으로 옮긴 꼴"
+     ],
+     "line": {
+      "t": "녹색 세탁",
+      "v": "add",
+      "rule": "A4",
+      "why": "화이트워싱을 세탁으로 옮긴 우리말샘 표제어",
+      "url": "https://opendict.korean.go.kr/search/searchResult?query=%EB%85%B9%EC%83%89%20%EC%84%B8%ED%83%81",
+      "quote": "녹색 세탁 (綠色洗濯) … 오염이 발생하는 것을 환경친화적인 것처럼 탈바꿈하는 일",
+      "same": "풀이가 환경에 나쁜 것을 친환경처럼 꾸미는 일이라 같은 행위다",
+      "counter": "자금 세탁 같은 다른 세탁과 견줬다 — 「녹색」이 붙어 이 뜻뿐이다. 실제 세탁 방법(친환경 세탁)으로 들릴 수는 있으나 사전 표제어는 이 뜻이다",
+      "split": true,
+      "by": [
+       "B"
+      ],
+      "n": "x461"
+     }
+    },
+    {
+     "n": "x462",
+     "k": "also",
+     "kind": "candidate",
+     "t": "위장 친환경",
+     "why": "보류",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "위장 친환경",
+      "v": "hold",
+      "why": "기사가 번역 중 하나로 들었지만 사전 표제어가 없고 꾸밈말처럼 쓰여 이름으로 볼지 흐림",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x462"
+     }
+    }
+   ]
+  },
+  {
+   "id": 4426,
+   "card": {
+    "question": "추리와 계획, 감정 조절에 관여하며 피니어스 게이지의 쇠막대 사고로 기능이 주목받은 뇌 부위는 어디일까요?",
+    "answer": "전두엽",
+    "also": [
+     "이마엽"
+    ],
+    "hint": "1848년 철도 공사 감독의 머리 앞부분을 쇠막대가 관통한 사례입니다.",
+    "explain": "게이지는 왼쪽 이 부위의 상당 부분을 잃고도 사고 뒤 12년을 더 살았습니다. 1852년에는 칠레에서 장거리 역마차를 몰았습니다.",
+    "path": "자연과학 > 인체·해부 > 신경·뇌",
+    "grade": 3
+   },
+   "blind": [
+    "전전두엽",
+    "전전두엽"
+   ],
+   "asks": [
+    {
+     "k": "unique",
+     "why": "둘 다 답의 범위가 어긋난다고 봄",
+     "A": {
+      "v": [
+       "multi"
+      ],
+      "kind": "뇌 부위",
+      "rival": "전전두엽",
+      "why": "추리 · 계획 · 감정 조절(한국어 위키 전두엽 문서가 전전두피질의 고등행동 조절로, 영어 전전두피질 문서가 계획 · 감정 조절로 적음)과 게이지 사고(영어 전전두피질 문서가 대표 사례로 듦)를 전전두엽도 모두 채운다. https://en.wikipedia.org/w/index.php?title=Prefrontal_cortex&action=raw · https://ko.wikipedia.org/w/index.php?title=%EC%A0%84%EB%91%90%EC%97%BD&action=raw"
+     },
+     "B": {
+      "v": [
+       "multi"
+      ],
+      "kind": "뇌 부위",
+      "rival": "전전두엽(전전두피질)",
+      "why": "추리 · 계획 · 감정 조절과 게이지 사례가 전전두피질에도 모두 맞는다. https://en.wikipedia.org/w/index.php?title=Prefrontal_cortex&action=raw 는 \"Perhaps the seminal case in prefrontal cortex function is that of [[Phineas Gage]]\" 라 적고 planning · emotion 을 그 기능으로 든다. 두 가림 답도 전전두엽이었다"
+     },
+     "n": "g61"
+    },
+    {
+     "n": "x463",
+     "k": "also",
+     "kind": "candidate",
+     "t": "전전두엽",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: 두 가림 답이 이렇게 냈고 질문의 기능 · 사례가 이 좁은 부위에도 맞는다"
+     ],
+     "line": {
+      "t": "전전두엽",
+      "v": "reject",
+      "ask": 2,
+      "why": "전두엽 앞부분만 가리키는 좁은 말 — 전두엽에는 운동 겉질 같은 다른 부분도 있다",
+      "split": true,
+      "by": [
+       "B"
+      ],
+      "n": "x463"
+     }
+    }
+   ]
+  }
+ ]
+}
