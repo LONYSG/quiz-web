@@ -1,0 +1,1503 @@
+{
+ "rev": "r4",
+ "batch": "review-12-2",
+ "cards": [
+  {
+   "id": 5870,
+   "newIs": {
+    "hint": "Y",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5870,
+    "hash": "bbc3c4b96b179b13",
+    "grade": 3,
+    "path": "한국 > 한국 지리 > 섬·해안",
+    "original": {
+     "question": "대한민국 최서남단에 있으며, 일제강점기 '소흑산도'라는 이름이 붙기도 한 신안군의 섬은 어디일까요?",
+     "answer": "가거도",
+     "also": [
+      "가거도 섬"
+     ],
+     "hint": "목포에서 흑산도 등을 거치는 페리로 약 4시간 걸립니다.",
+     "explain": "섬의 멸치잡이 노래는 전라남도 무형문화재입니다. 주변 바다는 해양보호구역으로 지정돼 있습니다."
+    },
+    "answerScope": {
+     "kind": "섬 이름",
+     "mustDistinguish": [
+      "흑산도 — 목포에서 가는 길에 거치는 큰 섬. 정답은 그보다 남서쪽의 작은 섬",
+      "마라도 — 제주 남쪽 끝. 정답은 서남쪽 끝"
+     ],
+     "finalAnswers": [
+      "가거도",
+      "가거도 섬",
+      "가가도"
+     ]
+    },
+    "purpose": "이 답을 알면 나라의 서남쪽 끝 섬이 어디이며 그곳 사람들이 어떻게 살아왔는지 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "explain"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "최서남단이라는 자리, 일제강점기의 소흑산도라는 이름, 신안군 소속"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "목포에서 흑산도 등을 거치는 페리로 약 4시간 걸립니다.",
+      "why": "멀다는 정보뿐이라 새 단서가 없다",
+      "direction": "중국과 얼마나 가깝게 느끼는지를 보여 주는 전해지는 새벽 소리 이야기를 앞세우고, 해가 지는 시각의 특징을 덧붙일 수 있음",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "사실",
+      "text": "전라남도 무형문화재입니다",
+      "why": "2026년 7월 통합 뒤의 현재 명칭과 어긋난다",
+      "direction": "멸치잡이 때 횃불을 들고 노를 젓던 장면을 살리고, 지정은 현재형 도 이름 대신 1988년 당시의 지정으로 쓰기",
+      "uses": [
+       "F3",
+       "F4",
+       "F5"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "바람이 잔잔한 날이면 중국 땅의 새벽닭 울음소리가 들려온다는 이야기가 예부터 전해진다",
+      "scope": {
+       "who": "이 섬에 전하는 말",
+       "limit": "실제로 들린다는 뜻이 아닌 전해지는 이야기"
+      },
+      "certainty": "legend",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "이 섬 2구 앞바다의 성건여는 국내에서 해가 가장 늦게 지는 곳으로 알려져 있다",
+      "scope": {
+       "who": "2구 앞바다의 바위섬 성건여",
+       "limit": "섬 전체가 아니라 앞바다 한 곳 · 알려져 있다는 말"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "이 섬의 멸치잡이 노래는 멸치를 잡는 차례에 맞춰 부르던 어업 노동요다",
+      "scope": {
+       "who": "이 섬의 멸치잡이 노래",
+       "limit": "옛 멸치잡이 작업"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "어부들은 초저녁에 횃불을 들고 노를 저어 섬 주위를 돌다가 멸치 떼를 찾았다",
+      "scope": {
+       "who": "이 섬의 옛 멸치잡이 어부",
+       "limit": "음력 6월 중순~9월 중순의 옛 방식"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "explain",
+      "text": "이 노래는 1988년 전라남도 무형문화재로 지정됐다",
+      "scope": {
+       "who": "이 섬의 멸치잡이 노래",
+       "limit": "지정 당시(1988년) 이름. 지금은 전남광주통합특별시 무형문화재"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S5"
+     },
+     {
+      "id": "F6",
+      "role": "explain",
+      "text": "주변 해역은 2012년 해양보호구역으로 지정됐다",
+      "scope": {
+       "who": "섬 주변 바다",
+       "limit": "2012년 지정"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S6"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.wikitree.co.kr/articles/1135486",
+      "quote": "바람이 잔잔한 날이면 중국 땅의 새벽닭 울음소리가 들려온다"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B0%80%EA%B1%B0%EB%8F%84&action=raw",
+      "quote": "2구 앞바다의 성건여는 국내에서 해가 가장 늦게 지는 곳으로 알려져 있다"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B0%80%EA%B1%B0%EB%8F%84&action=raw",
+      "quote": "멸치잡이 과정에 맞추어 부르던 어업 노동요"
+     },
+     {
+      "id": "S4",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B0%80%EA%B1%B0%EB%8F%84&action=raw",
+      "quote": "어부들은 초저녁에 횃불을 들고 노를 저어 섬 주위를 돌다가 멸치 떼를 발견하면"
+     },
+     {
+      "id": "S5",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B0%80%EA%B1%B0%EB%8F%84&action=raw",
+      "quote": "1988년 12월 21일 전라남도 무형문화재로 지정되었다"
+     },
+     {
+      "id": "S6",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B0%80%EA%B1%B0%EB%8F%84&action=raw",
+      "quote": "주변 해역은 2012년 [[해양보호구역]]으로"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "가거",
+      "가가도",
+      "소흑산"
+     ],
+     "paraphrase": [
+      "살 만한 섬",
+      "사람이 살 수 있는 섬",
+      "아름다운 섬"
+     ],
+     "claims": [
+      "중국 소리가 실제로 들린다",
+      "지금도 전라남도 무형문화재다",
+      "최서남단 · 소흑산도를 힌트에서 되풀이",
+      "목포까지의 거리 · 시간을 새 단서로 앞세움"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5870,
+    "status": "written",
+    "hint": "바람이 잔잔한 날이면 이 섬까지 중국 땅의 새벽닭 울음소리가 들려온다는 이야기가 전해집니다.",
+    "explain": "옛날 가거도 어부들은 초저녁에 횃불을 들고 노를 저어 섬을 돌며 멸치 떼를 찾았습니다. 이들이 작업 순서에 맞춰 부르던 멸치잡이 노래는 1988년 전라남도 무형문화재로 지정됐습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "바람이 잔잔한 날이면 이 섬까지 중국 땅의 새벽닭 울음소리가 들려온다는 이야기가 전해집니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "옛날 가거도 어부들은 초저녁에 횃불을 들고 노를 저어 섬을 돌며 멸치 떼를 찾았습니다.",
+       "f": [
+        "F4"
+       ]
+      },
+      {
+       "s": "이들이 작업 순서에 맞춰 부르던 멸치잡이 노래는 1988년 전라남도 무형문화재로 지정됐습니다.",
+       "f": [
+        "F3",
+        "F5"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ]
+  },
+  {
+   "id": 10552,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 10552,
+    "hash": "663c80f1b8d28684",
+    "grade": 3,
+    "path": "한국 > 한국 지리 > 행정구역·도시",
+    "original": {
+     "question": "지역 인구를 집계할 때 주민으로 등록한 사람뿐 아니라 일정 시간 머문 사람까지 더한 수를 무엇이라고 부를까요?",
+     "answer": "생활인구",
+     "also": [],
+     "hint": "등록 인원에는 주민등록을 한 사람과 등록 외국인이 모두 들어갑니다.",
+     "explain": "생활인구를 집계하면 그곳에 사는 주민 수만으로는 보이지 않던 차이가 드러납니다. 인구감소지역을 대상으로 한 5월 집계에서 체류인구가 등록인구의 약 5.8배였습니다."
+    },
+    "answerScope": {
+     "kind": "인구 통계 개념",
+     "mustDistinguish": [
+      "주민등록인구 — 주소를 둔 사람만",
+      "체류인구 — 머문 사람만. 정답은 등록인구와 합친 수",
+      "유동인구 — 오가는 사람 수"
+     ],
+     "finalAnswers": [
+      "생활인구"
+     ]
+    },
+    "purpose": "이 답을 알면 주소를 둔 사람보다 실제 오가는 사람이 훨씬 많은 지역의 통계를 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "등록한 주민에 일정 시간 머문 사람까지 더해 지역 인구를 센다는 뜻"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "주민 수만으로 안 보이는 차이, 인구감소지역 5월 집계에서 체류인구가 등록인구의 약 5.8배"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "등록 인원에는 주민등록을 한 사람과 등록 외국인이 모두 들어갑니다.",
+      "why": "질문을 풀어 말할 뿐이고 이름으로 이끌지 않는다",
+      "direction": "숫자를 어떻게 세는지의 장면, 곧 이동통신 자료로 오간 사람을 잡아낸다는 쪽을 쓰고 머무는 까닭의 보기를 덧붙일 수 있음",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 수를 산정할 때 주민등록 정보와 함께 이동통신데이터 등을 활용한다",
+      "scope": {
+       "who": "행정안전부의 산정",
+       "limit": "도입 당시 밝힌 계획 · 데이터 종류 전부는 아님"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "통근·통학·관광 등의 목적으로 주민등록지 밖의 지역을 찾아 하루 3시간 이상 머무는 일이 월 1회 이상인 사람이 셈에 들어간다",
+      "scope": {
+       "who": "법령이 정한 산정 대상",
+       "limit": "인구감소지역 관련 제도"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148916393",
+      "quote": "주민등록 정보, 외국인등록&middot;국내거소신고 정보, 이동통신데이터 등의 데이터를 활용할 예정이다"
+     },
+     {
+      "id": "S2",
+      "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148916393",
+      "quote": "통근&middot;통학&middot;관광 등의 목적으로 주민등록지 이외의 지역을 방문해 하루 3시간 이상 머무는 횟수가 월 1회 이상인 사람"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "생활인구",
+      "생활 인구",
+      "생활"
+     ],
+     "paraphrase": [
+      "살아 움직이는 인구",
+      "삶을 누리는 인구"
+     ],
+     "claims": [
+      "5.8배 수치를 힌트에 쓰기",
+      "관계인구와 같은 말이다",
+      "카드 사용액으로 인원을 센다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 10552,
+    "status": "written",
+    "hint": "한 달에 한 번 주소지 밖의 인구감소지역으로 나들이를 가서 하루 3시간 이상 머물면 그 지역 인구에 포함됩니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "한 달에 한 번 주소지 밖의 인구감소지역으로 나들이를 가서 하루 3시간 이상 머물면 그 지역 인구에 포함됩니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 5871,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5871,
+    "hash": "eb7123cc99245892",
+    "grade": 3,
+    "path": "한국 > 한국 지리 > 섬·해안",
+    "original": {
+     "question": "여수의 대표 관광지로, 동백꽃과 대나무가 우거지고 방파제로 육지와 연결된 섬은 어디일까요?",
+     "answer": "오동도",
+     "also": [],
+     "hint": "1996년부터 섬을 오가는 셔틀버스 '동백열차'가 다닙니다.",
+     "explain": "멀리서 본 모양이 오동잎 같고 옛날 오동나무가 빽빽했다고 해서 이름이 붙었습니다."
+    },
+    "answerScope": {
+     "kind": "섬 이름",
+     "mustDistinguish": [
+      "동백섬(부산) — 부산 해운대 옆. 정답은 여수",
+      "돌산도 — 다리로 이어진 큰 섬"
+     ],
+     "finalAnswers": [
+      "오동도"
+     ]
+    },
+    "purpose": "이 답을 알면 여수 여행에서 방파제로 걸어 들어가는 동백 숲 섬을 떠올릴 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "여수의 대표 관광지, 동백꽃과 대나무 숲, 방파제로 육지와 이어짐"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "멀리서 본 모양이 오동잎 같고 옛날 오동나무가 빽빽했다는 이름 유래"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "1996년부터 섬을 오가는 셔틀버스 '동백열차'가 다닙니다.",
+      "why": "운행 연도와 열차 이름은 이름을 떠올리게 하지 않는다",
+      "direction": "임진왜란 때 장수가 이곳 조릿대로 화살을 만들었다는 전해지는 이야기와 꼭대기의 흰 등대 가운데 눈에 그려지는 쪽을 쓰기. 등대 색은 확인 안 됨",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 섬에 곳곳에 있는 신우대는 이순신 장군이 잘라 화살로 썼다는 이야기가 있다",
+      "scope": {
+       "who": "이 섬의 신우대",
+       "limit": "기사에 실린 이야기 · 확정된 사료는 확인 안 함"
+      },
+      "certainty": "legend",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "섬 정상에는 등대가 있고 그 안에 남해를 바라보는 전망대가 있다",
+      "scope": {
+       "who": "이 섬의 등대",
+       "limit": "2019년 기사 기준"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.seoul.co.kr/news/2015/04/23/20150423026002",
+      "quote": "신우대는 이순신 장군이 잘라 화살로 사용했다"
+     },
+     {
+      "id": "S2",
+      "url": "https://www.ajunews.com/view/20190314092122620",
+      "quote": "등대는 오동도 정상에 설치된 등대다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "오동"
+     ],
+     "paraphrase": [
+      "벽오동 섬"
+     ],
+     "claims": [
+      "이순신이 화살을 만든 것이 사실이다",
+      "등대의 높이 · 색",
+      "동백열차 운행 거리를 새 단서로"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5871,
+    "status": "written",
+    "hint": "섬 꼭대기 등대 안에 있는 전망대에서 남해를 바라볼 수 있습니다. 이순신 장군이 이 섬의 신우대를 잘라 화살로 썼다는 이야기도 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "섬 꼭대기 등대 안에 있는 전망대에서 남해를 바라볼 수 있습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "이순신 장군이 이 섬의 신우대를 잘라 화살로 썼다는 이야기도 있습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 13450,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 13450,
+    "hash": "d652683034312438",
+    "grade": 1,
+    "path": "한국 > 한국 지리 > 지역 특산·별칭",
+    "original": {
+     "question": "바람과 돌과 여자가 많다고 해서 제주도에 붙은 별명은 무엇일까요?",
+     "answer": "삼다도",
+     "also": [],
+     "hint": "제주에 많은 것이 모두 세 가지라는 뜻을 한자로 옮긴 별명입니다.",
+     "explain": "삼다도에서 여성을 꼽게 된 까닭에는 이런 이야기가 전해집니다. 고기잡이를 나간 남성들이 태풍 등을 만나 집으로 돌아오지 못하는 일이 잦았다는 겁니다."
+    },
+    "answerScope": {
+     "kind": "지역 별명",
+     "mustDistinguish": [
+      "삼무도 — 도둑 · 거지 · 대문이 없다는 다른 별명",
+      "탐라 — 옛 나라 이름"
+     ],
+     "finalAnswers": [
+      "삼다도"
+     ]
+    },
+    "purpose": "이 답을 알면 제주를 가리키는 옛 별명이 무엇을 가리키는지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "바람 · 돌 · 여자가 많아 제주에 붙은 별명"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "여성을 꼽게 된 까닭으로 고기잡이 나간 남성이 돌아오지 못했다는 전해지는 이야기"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "leak",
+      "text": "제주에 많은 것이 모두 세 가지라는 뜻을 한자로 옮긴 별명입니다.",
+      "why": "이름이 조립된다",
+      "direction": "없는 것 셋을 꼽은 또 하나의 별명과 짝을 이룬다는 쪽: 도둑, 거지, 대문이 없는 섬이라는 말. 그 별명의 이름과 개수는 적지 않기",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "제주는 도둑, 거지, 대문이 없는 섬이라는 별명으로도 불린다",
+      "scope": {
+       "who": "제주",
+       "limit": "또 하나의 별명 · 지금의 실태를 말하는 것이 아님"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S1"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%9C%EC%A3%BC%EB%8F%84&action=raw",
+      "quote": "도둑, 거지, 대문이 없는 섬이라 삼무도라 불린다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "삼다",
+      "삼무",
+      "세 가지",
+      "셋",
+      "三"
+     ],
+     "paraphrase": [
+      "세 가지가 많은 섬",
+      "많은 것이 셋"
+     ],
+     "claims": [
+      "지금도 도둑이 없다",
+      "까닭(정낭 · 공동체 등)을 확인 없이 붙이기"
+     ]
+    },
+    "short": [
+     "힌트의 직접 단서가 하나뿐(짝 별명). 둘째 길은 찾지 못함"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 13450,
+    "status": "written",
+    "hint": "제주를 ‘도둑도 거지도 대문도 없는 섬’이라 부르는 또 다른 별명과 짝을 이룹니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "제주를 ‘도둑도 거지도 대문도 없는 섬’이라 부르는 또 다른 별명과 짝을 이룹니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 6641,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6641,
+    "hash": "370065fa79f96d45",
+    "grade": 2,
+    "path": "한국 > 한국 지리 > 섬·해안",
+    "original": {
+     "question": "최치원의 자(字)에서 지명이 비롯됐으며, 동백섬과 달맞이고개가 있는 부산의 바닷가 지역은 어디일까요?",
+     "answer": "해운대",
+     "also": [],
+     "hint": "같은 이름의 해수욕장이 있는 부산의 부도심입니다.",
+     "explain": "최치원이 경치에 감탄해 글을 새겼다고 전하는 석각은 지금도 동백섬 산책로에서 볼 수 있습니다."
+    },
+    "answerScope": {
+     "kind": "부산의 지역 이름",
+     "mustDistinguish": [
+      "광안리 — 옆 해수욕장. 동백섬 · 달맞이고개는 정답 지역의 것",
+      "기장 — 부산의 다른 바닷가"
+     ],
+     "finalAnswers": [
+      "해운대"
+     ]
+    },
+    "purpose": "이 답을 알면 부산의 바닷가 지명이 어디서 왔는지와 동백섬의 옛 글씨를 함께 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "최치원의 자에서 온 지명, 동백섬과 달맞이고개가 있는 부산 바닷가"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "같은 이름의 해수욕장이 있는 부산의 부도심"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "새겼다고 전하는 석각",
+      "why": "전승은 전해지는으로 써야 자연스럽다",
+      "direction": "원문 뼈대를 살려 새겼다고 전해지는으로 바로잡고, 바위의 글자가 닳아 있다는 모습을 덧붙일 수 있음",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "동백섬의 작은 바위 윗면에 새긴 글씨는 최치원의 글씨로 전해진다",
+      "scope": {
+       "who": "동백섬 석각",
+       "limit": "최치원 글씨인지는 정확히 확인된 바 없음"
+      },
+      "certainty": "legend",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "최치원이 주변 경치가 아름다워 바위에 글씨를 새겼다는 이야기가 있다",
+      "scope": {
+       "who": "석각에 얽힌 이야기",
+       "limit": "전해지는 이야기"
+      },
+      "certainty": "legend",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "오랜 비바람과 파도에 씻겨 글자 하나가 심하게 닳아 있다",
+      "scope": {
+       "who": "동백섬 석각의 구름 운 자",
+       "limit": "지금 상태 · 한 글자"
+      },
+      "certainty": "fact",
+      "causal": "오랜 세월 비바람과 파도에 씻겨 나가",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%B4%EC%9A%B4%EB%8C%80_%EC%84%9D%EA%B0%81&action=raw",
+      "quote": "[[최치원]] 선생의 글씨로 전한다"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%B4%EC%9A%B4%EB%8C%80_%EC%84%9D%EA%B0%81&action=raw",
+      "quote": "이 주변의 자연경관이 너무도 아름다워 돌을 쌓아 대를 만든 후"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%B4%EC%9A%B4%EB%8C%80_%EC%84%9D%EA%B0%81&action=raw",
+      "quote": "오랜 세월 동안 비바람과 파도에 씻겨 나가"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "해운"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "최치원이 새긴 것이 확실하다",
+      "산책로에서 글자가 또렷이 보인다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6641,
+    "status": "written",
+    "explain": "동백섬의 작은 바위 윗면에는 최치원이 경치에 반해 새겼다고 전해지는 글씨가 있습니다. 그중 ‘구름 운’ 자는 오랜 세월 비바람과 파도에 씻겨 심하게 닳았습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "동백섬의 작은 바위 윗면에는 최치원이 경치에 반해 새겼다고 전해지는 글씨가 있습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      },
+      {
+       "s": "그중 ‘구름 운’ 자는 오랜 세월 비바람과 파도에 씻겨 심하게 닳았습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 11612,
+   "newIs": {
+    "question": "Y",
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 11612,
+    "hash": "0ed2acdd60c7953d",
+    "grade": 3,
+    "path": "한국 > 한국 지리 > 섬·해안",
+    "original": {
+     "question": "바닷바람이 모래사장의 모래를 육지 쪽으로 옮겨 쌓은 언덕을 바닷가에 생긴 지형으로 구분해 무엇이라고 부를까요?",
+     "answer": "해안 사구",
+     "also": [],
+     "hint": "주민들이 날아오는 모래에 농경지가 묻히지 않도록 나무를 심기도 합니다.",
+     "explain": "해안 사구가 자라는 데에는 모래땅에 뿌리를 내린 사초도 한몫합니다. 파도가 닿지 않는 곳에서 자란 이 풀이 바람에 날려 온 모래를 붙잡습니다."
+    },
+    "answerScope": {
+     "kind": "지형 이름",
+     "mustDistinguish": [
+      "사빈 — 파도가 쌓은 모래사장",
+      "갯벌 — 펄이 쌓인 곳",
+      "사막 사구 — 내륙의 것"
+     ],
+     "finalAnswers": [
+      "해안 사구"
+     ]
+    },
+    "purpose": "이 답을 알면 바닷가 모래사장 뒤쪽 둔덕이 어떻게 생기고 왜 보호하는지 이해할 수 있다",
+    "rewrite": [
+     "question",
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "explain",
+      "keepsWhat": "파도가 닿지 않는 곳의 사초가 날려 온 모래를 붙잡아 자라는 것을 돕는다"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "voice",
+      "text": "바닷가에 생긴 지형으로 구분해",
+      "why": "덧붙인 말이 어색하다",
+      "direction": "모래사장의 모래가 바닷바람에 실려 뭍 쪽으로 옮겨 쌓인 언덕을 묻기. 파도가 만든 모래사장과 달리 바람이 만든다는 대비를 쓸 수 있음. 덧붙인 구분 말은 빼기",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "주민들이 날아오는 모래에 농경지가 묻히지 않도록 나무를 심기도 합니다.",
+      "why": "대책 이야기라 이름으로 새 길을 열지 않는다",
+      "direction": "대표 보기인 태안 신두리를 앞세우고(지명 뒤에 답 낱말을 붙이지 않기), 폭풍 · 해일에서 뭍을 막아 주는 구실을 덧붙일 수 있음",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "사빈의 모래가 해풍에 불려 내륙 쪽으로 옮겨 가 모래 언덕을 쌓은 지형이다",
+      "scope": {
+       "who": "바닷가의 이 지형",
+       "limit": "바닷가에 생기는 것"
+      },
+      "certainty": "fact",
+      "causal": "해풍에 불려 쌓인다",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "사빈은 파도가 쌓아 만들고 이 언덕은 바람이 쌓아 만든다",
+      "scope": {
+       "who": "사빈과의 대비",
+       "limit": "퇴적 작용의 주체"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "태안 신두리에는 천연기념물 제431호로 지정된 대표적인 곳이 있다",
+      "scope": {
+       "who": "충남 태안군 신두리",
+       "limit": "2001년 지정 · 문서는 국내 최대라고 적음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "hint",
+      "text": "신두리의 이 지형은 폭풍이나 해일로부터 해안선을 보호한다",
+      "scope": {
+       "who": "신두리 문서의 설명",
+       "limit": "신두리 문서 기준"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%82%AC%EA%B5%AC&action=raw",
+      "quote": "바닷가에서 사빈의 모래가 해풍에 불려 내륙 쪽으로 이동하여 모래 언덕을 쌓은 것"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%82%AC%EA%B5%AC&action=raw",
+      "quote": "사구는 바람의 퇴적작용으로 형성된 것이다"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%83%9C%EC%95%88_%EC%8B%A0%EB%91%90%EB%A6%AC_%ED%95%B4%EC%95%88%EC%82%AC%EA%B5%AC&action=raw",
+      "quote": "[[대한민국의 천연기념물]] 제431호로 지정되어 있다"
+     },
+     {
+      "id": "S4",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%83%9C%EC%95%88_%EC%8B%A0%EB%91%90%EB%A6%AC_%ED%95%B4%EC%95%88%EC%82%AC%EA%B5%AC&action=raw",
+      "quote": "폭풍이나 해일로부터 해안선을 보호하면서"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "사구",
+      "해안 사구"
+     ],
+     "paraphrase": [
+      "바닷가 모래언덕",
+      "해변 모래언덕"
+     ],
+     "claims": [
+      "모든 모래사장 뒤에 생긴다",
+      "사초 이야기를 질문 · 힌트에 쓰기"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 11612,
+    "status": "written",
+    "question": "바닷바람이 모래사장의 모래를 육지 쪽으로 실어 나릅니다. 이 모래가 쌓여 언덕을 이룬 지형은 무엇일까요?",
+    "hint": "충남 태안 신두리에서는 이 지형이 폭풍이나 해일로부터 해안선을 지켜 줍니다.",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "바닷바람이 모래사장의 모래를 육지 쪽으로 실어 나릅니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "이 모래가 쌓여 언덕을 이룬 지형은 무엇일까요?",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "hint": [
+      {
+       "s": "충남 태안 신두리에서는 이 지형이 폭풍이나 해일로부터 해안선을 지켜 줍니다.",
+       "f": [
+        "F3",
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 9686,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9686,
+    "hash": "5cde2aa73ad912e7",
+    "grade": 1,
+    "path": "한국 > 한국 음식 > 아이스크림",
+    "original": {
+     "question": "막대가 두 개 달려 있어 반으로 쪼개 나눠 먹는 아이스크림은 무엇일까요?",
+     "answer": "쌍쌍바",
+     "also": [],
+     "hint": "1979년에 처음 선보인 제품입니다.",
+     "explain": "쌍쌍바를 둘이 나눠 먹다 보면 반쪽으로는 양이 아쉽다는 소비자도 있었습니다. 그래서 두 쪽을 하나로 합친 제품이 나왔죠. 쌍쌍바에 막대가 하나만 달려 나온 건 그때가 처음입니다."
+    },
+    "answerScope": {
+     "kind": "아이스크림 제품 이름",
+     "mustDistinguish": [
+      "더위사냥 — 가운데를 꺾어 나눠 먹는 커피맛 빙과",
+      "빠삐코 — 튜브 빙과"
+     ],
+     "finalAnswers": [
+      "쌍쌍바"
+     ]
+    },
+    "purpose": "이 답을 알면 나눠 먹는 아이스크림의 대표 보기를 떠올릴 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "막대 두 개, 반으로 쪼개 나눠 먹는 아이스크림"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "반쪽 양이 아쉽다는 소비자, 두 쪽을 합친 막대 하나짜리 제품"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "1979년에 처음 선보인 제품입니다.",
+      "why": "연도는 여러 제품에 맞는다",
+      "direction": "맛과 만든 곳을 함께 쓰기: 처음 나온 것은 초콜릿 맛이고 해태 제품이라는 점. 원문 연도는 곁들이는 정도. 원문을 두는 것도 가능",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "해태제과는 1979년 초코맛으로 이 제품을 출시했다",
+      "scope": {
+       "who": "해태제과의 이 제품",
+       "limit": "출시 때의 맛"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "초콜릿 맛이 원조이고 포도 맛도 나온 적이 있다",
+      "scope": {
+       "who": "이 제품의 맛 종류",
+       "limit": "과거와 현재를 합친 목록"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.insight.co.kr/news/210148",
+      "quote": "1979년 '한 아이스크림을 쪼개서 둘이 나눠 먹는다'는 콘셉트로 초코맛 쌍쌍바를 출시해"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8C%8D%EC%8C%8D%EB%B0%94&action=raw",
+      "quote": "초콜릿 맛 (오리지널)"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "쌍",
+      "더블"
+     ],
+     "paraphrase": [
+      "둘이 짝을 이룬",
+      "한 쌍"
+     ],
+     "claims": [
+      "지금 빙그레/해태 가운데 누가 만드는지 단정",
+      "쪼갤 때 한쪽이 더 크게 잘린다(출처 못 찾음)"
+     ]
+    },
+    "short": [
+     "쪼개는 순간의 장면을 말하는 출처를 못 찾음. 힌트 재료가 맛 · 만든 곳뿐이라 원문보다 크게 낫지 않을 수 있음"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9686,
+    "status": "written",
+    "hint": "해태제과가 처음 내놓은 건 초콜릿 맛이었고, 포도 맛도 나온 적이 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "해태제과가 처음 내놓은 건 초콜릿 맛이었고, 포도 맛도 나온 적이 있습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 1023,
+   "newIs": {
+    "hint": "Y",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1023,
+    "hash": "e275d83fc7f7507e",
+    "grade": 2,
+    "path": "한국 > 한국사 > 대한민국 현대",
+    "original": {
+     "question": "1970년 평화시장에서 '근로기준법을 준수하라'고 외치며 분신한 재단사는 누구일까요?",
+     "answer": "전태일",
+     "also": [],
+     "hint": "그해 11월 13일 스물두 살의 나이로 숨진 노동자입니다.",
+     "explain": "전태일은 1968년에 근로기준법이 있다는 사실을 알았고 1969년 7월부터 노동청을 찾아갔습니다. 뒤에 법을 고쳐 주겠다는 약속이 지켜지지 않자 법전을 불태우자고 제안했습니다."
+    },
+    "answerScope": {
+     "kind": "사람 이름",
+     "mustDistinguish": [
+      "조영래 — 평전을 쓴 변호사",
+      "이소선 — 어머니. 뜻을 이어 활동"
+     ],
+     "finalAnswers": [
+      "전태일",
+      "전태일 열사"
+     ]
+    },
+    "purpose": "이 답을 알면 한국 노동 운동의 출발점이 된 사건과 근로기준법이 왜 문제였는지 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "explain"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "1970년 평화시장, 근로기준법 준수를 외치며 분신한 재단사"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "그해 11월 13일 스물두 살의 나이로 숨진 노동자입니다.",
+      "why": "날짜와 나이는 이름으로 이어지지 않는다",
+      "direction": "점심을 거르는 어린 시다에게 풀빵을 사 주고 자신은 걸어서 퇴근했다는 일화. 거리 숫자는 빼기",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "사실",
+      "text": "1968년에 근로기준법이 있다는 사실을 알았고 1969년 7월부터 노동청을 찾아갔습니다.",
+      "why": "시점이 자료와 어긋난다",
+      "direction": "법을 안 해는 빼고 1969년 바보회를 만들어 설문 뒤 노동청에 진정했으나 받아들여지지 않은 흐름, 1970년 삼동친목회와 화형식, 뒤이은 청계피복노동조합 결성에서 고르기",
+      "uses": [
+       "F2",
+       "F3",
+       "F4",
+       "F5"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "점심을 못 먹는 어린 시다에게 풀빵을 사 주고 자신은 걸어서 퇴근했다",
+      "scope": {
+       "who": "평화시장에서 일하던 때의 그",
+       "limit": "추모 행사 관계자가 전한 일화 · 거리는 자료마다 다름"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "1969년 평화시장 재단사 모임 바보회를 조직하고 설문조사를 해 노동청에 진정했지만 받아들여지지 않았다",
+      "scope": {
+       "who": "그와 동료 재단사",
+       "limit": "1969년"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "1970년 9월 삼동친목회를 조직해 노동조건을 설문 조사하고 정부 · 언론에 개선을 요구했다",
+      "scope": {
+       "who": "삼동친목회",
+       "limit": "1970년"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "1970년 11월 13일 평화시장에서 근로기준법 화형식을 열고 분신 항거했다",
+      "scope": {
+       "who": "그와 동료들",
+       "limit": "질문이 이미 분신을 말하므로 화형식 쪽만 새 정보"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "significance",
+      "text": "그의 죽음을 계기로 11월 27일 청계피복노동조합이 결성됐고 노동 운동이 다시 퍼졌다",
+      "scope": {
+       "who": "청계천 봉제 노동자와 노동 운동",
+       "limit": "1970년 이후"
+      },
+      "certainty": "fact",
+      "causal": "그의 죽음을 계기로",
+      "sourceId": "S5"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://weekly.khan.co.kr/article/202005081534541",
+      "quote": "점심을 못 먹는 어린 &lsquo;시다&rsquo;에게 풀빵을 사주고 자신은 12㎞를 걸어서 퇴근했다"
+     },
+     {
+      "id": "S2",
+      "url": "https://encykorea.aks.ac.kr/Article/E0068917",
+      "quote": "노동청에 진정을 하였지만"
+     },
+     {
+      "id": "S3",
+      "url": "https://encykorea.aks.ac.kr/Article/E0068917",
+      "quote": "노동조건 실태 설문 조사를 하고"
+     },
+     {
+      "id": "S4",
+      "url": "https://encykorea.aks.ac.kr/Article/E0068917",
+      "quote": "유명무실한 ‘근로기준법 화형식’을 거행하고 분신 항거하였고"
+     },
+     {
+      "id": "S5",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%84%ED%83%9C%EC%9D%BC&action=raw",
+      "quote": "그의 죽음을 계기로 11월 27일 청계피복노동조합이 결성되었고, 노동 운동이 재확산되었다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "전태일",
+      "태일"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "법을 안 해를 1967 또는 1968로 단정",
+      "노동청 방문을 7월로 단정",
+      "약속을 어겨 법전을 태우자고 했다(확인 안 함)",
+      "버스비 · 걸은 거리 숫자"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1023,
+    "status": "written",
+    "hint": "추모 행사 관계자에 따르면, 점심을 못 먹는 어린 보조 노동자에게 풀빵을 사 주고 자신은 걸어서 퇴근했다고 합니다.",
+    "explain": "전태일은 1970년 9월 삼동친목회를 만들었습니다. 삼동친목회는 설문으로 노동조건을 조사해 정부와 언론에 개선을 요구했습니다. 그해 11월, 전태일의 죽음을 계기로 청계피복노동조합이 결성됐습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "추모 행사 관계자에 따르면, 점심을 못 먹는 어린 보조 노동자에게 풀빵을 사 주고 자신은 걸어서 퇴근했다고 합니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "전태일은 1970년 9월 삼동친목회를 만들었습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "삼동친목회는 설문으로 노동조건을 조사해 정부와 언론에 개선을 요구했습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "그해 11월, 전태일의 죽음을 계기로 청계피복노동조합이 결성됐습니다.",
+       "f": [
+        "F3",
+        "F5"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ]
+  },
+  {
+   "id": 6300,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6300,
+    "hash": "6433bb8b561275c1",
+    "grade": 2,
+    "path": "한국 > 한국 지리 > 지역 특산·별칭",
+    "original": {
+     "question": "제주에서 기르는 크고 단 귤로, 꼭지가 산봉우리처럼 툭 튀어나온 모양에서 이름을 얻은 것은 무엇일까요?",
+     "answer": "한라봉",
+     "also": [
+      "시라누이",
+      "데코폰"
+     ],
+     "hint": "청견과 병감, 즉 폰칸을 교배한 품종입니다.",
+     "explain": "1972년 일본에서 육성했지만, 처음에는 모양이 특이하고 껍질이 거칠다는 이유로 주목받지 못했습니다. 한국에는 1990년대 제주도에 도입되었습니다."
+    },
+    "answerScope": {
+     "kind": "감귤 품종(상품) 이름",
+     "mustDistinguish": [
+      "천혜향 · 레드향 — 다른 만감류. 꼭지가 툭 솟은 모양이 아니다",
+      "온주밀감 — 흔히 먹는 작은 귤"
+     ],
+     "finalAnswers": [
+      "한라봉"
+     ]
+    },
+    "purpose": "이 답을 알면 겨울 과일 가게에서 꼭지가 솟은 큰 감귤을 알아보고 고를 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "제주에서 기르는 크고 단 귤, 산봉우리처럼 튀어나온 꼭지에서 이름"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1972년 일본 육성, 처음에는 주목받지 못함, 1990년대 제주 도입"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "청견과 병감, 즉 폰칸을 교배한 품종입니다.",
+      "why": "부모 품종 이름은 이어지지 않는다",
+      "direction": "먹는 장면을 쓰기: 겨울 끝 2월이 제철이고, 껍질이 벗기기 쉬우며, 사 온 뒤 며칠 두면 신맛이 줄어든다는 것 가운데 둘",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "제철은 2월이다",
+      "scope": {
+       "who": "농촌진흥청 웹진의 설명",
+       "limit": "수확 · 유통 시기는 겨울부터 봄까지 자료마다 조금 다름"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "달콤하고 껍질을 벗기기 쉽다",
+      "scope": {
+       "who": "이 감귤",
+       "limit": "다른 감귤 교배종과 견준 말"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "후숙 과일이라 사자마자 먹으면 신맛이 강한 경우가 많다",
+      "scope": {
+       "who": "수확한 지 얼마 안 된 것",
+       "limit": "경우가 많다는 정도"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.rda.go.kr/webzine/2023/02/sub4-2.html",
+      "quote": "제철인 2월에 듬뿍 즐겨보자"
+     },
+     {
+      "id": "S2",
+      "url": "https://www.rda.go.kr/webzine/2023/02/sub4-2.html",
+      "quote": "껍질을 벗기기도 쉬워 많은 사랑을 받는 품종이다"
+     },
+     {
+      "id": "S3",
+      "url": "https://www.rda.go.kr/webzine/2023/02/sub4-2.html",
+      "quote": "구입한 후 즉시 먹으면 신맛이 강한 경우가 많다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "한라",
+      "시라누이",
+      "데코폰",
+      "부지화"
+     ],
+     "paraphrase": [
+      "한라산",
+      "제주의 높은 산"
+     ],
+     "claims": [
+      "껍질이 얇다",
+      "처음부터 한국에서 개발했다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6300,
+    "status": "written",
+    "hint": "2월이 제철이고 껍질이 잘 벗겨집니다. 갓 수확한 것을 사서 바로 먹으면 신맛이 강한 경우가 많습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "2월이 제철이고 껍질이 잘 벗겨집니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      },
+      {
+       "s": "갓 수확한 것을 사서 바로 먹으면 신맛이 강한 경우가 많습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  }
+ ]
+}

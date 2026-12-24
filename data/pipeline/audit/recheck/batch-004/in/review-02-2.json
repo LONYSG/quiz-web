@@ -1,0 +1,3297 @@
+{
+ "rev": "r4",
+ "batch": "review-02-2",
+ "cards": [
+  {
+   "id": 12632,
+   "newIs": {
+    "hint": "Y",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12632,
+    "hash": "32aecb3376c8294c",
+    "grade": 3,
+    "path": "기술·의학 > 자동차·교통 > 철도",
+    "original": {
+     "question": "곡선을 달릴 때 차체를 안쪽으로 눕혀 바깥으로 쏠리는 느낌을 줄이는 철도 차량은 무엇일까요?",
+     "answer": "틸팅 열차",
+     "also": [
+      "진자식 열차",
+      "틸팅 트레인",
+      "진자 열차"
+     ],
+     "hint": "한국에서도 한빛 200이라는 6량 시험 차량을 개발했습니다.",
+     "explain": "틸팅 열차는 차체를 기울여 쏠림을 줄이지만 이 움직임이 멀미를 일으킬 수 있습니다. 초기 수동식 차량에서 특히 문제가 됐죠."
+    },
+    "answerScope": {
+     "kind": "철도 차량의 한 종류",
+     "mustDistinguish": [
+      "캔트(선로를 기울임) — 기우는 것이 선로냐 차체냐",
+      "고속열차 일반 — 차체를 기울이는 장치가 있느냐"
+     ],
+     "finalAnswers": [
+      "틸팅 열차",
+      "진자식 열차",
+      "틸팅 트레인",
+      "진자 열차"
+     ]
+    },
+    "purpose": "이 답을 알면 굽은 선로가 많은 곳에서 선로를 새로 놓지 않고 열차를 빠르게 하는 방법을 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "곡선을 달릴 때 차체를 안쪽으로 눕혀 바깥 쏠림 느낌을 줄이는 철도 차량이라는 정의와 장면"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "한빛 200 시험 차량",
+      "why": "아는 사람이 드문 이름",
+      "direction": "산악 지역의 옛 선로를 새로 깔지 않고 특급의 속도를 올리는 데 쓰였다는 쓰임으로, 선로를 새로 놓은 고속철과 견주기",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "초기 수동식 차량에서",
+      "why": "손 조작으로 읽힘",
+      "direction": "수동식이라 하지 말고 저절로 기우는 초기 방식이라고 풀고, 시점을 조절해 멀미를 줄일 수 있게 됐다는 흐름",
+      "uses": [
+       "F3",
+       "F4",
+       "F5"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이탈리아와 일본 국철은 산악 지형을 지나는 기존 선로에서 특급열차를 빠르게 하려고 이 기술을 썼다",
+      "scope": {
+       "who": "트렌이탈리아 · 일본 국철의 특급열차",
+       "limit": "산악 지형의 기존 선로 · 모든 나라는 아님"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "일본의 초기 신칸센과 프랑스 TGV는 선로를 아예 새로 놓는 길을 택했다",
+      "scope": {
+       "who": "1960년대 일본 신칸센 · 프랑스 TGV",
+       "limit": "이 두 고속철의 선택 — 비교 대상"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "저절로 기우는 방식(passive)은 관성력으로 차체가 기울고, 동력식(active)은 컴퓨터가 제어하는 장치로 기울인다",
+      "scope": {
+       "who": "틸팅 방식의 두 갈래",
+       "limit": "사람이 손으로 조작한다는 뜻이 아님"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "바깥 힘을 정확히 맞상쇄하던 초기의 저절로 기우는 차량에서는 멀미가 널리 나타났다",
+      "scope": {
+       "who": "초기 passive 방식 차량",
+       "limit": "초기 차량 — 지금 차량 전부는 아님"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "explain",
+      "text": "차체가 기우는 시점을 조절하면 멀미는 거의 없앨 수 있다",
+      "scope": {
+       "who": "틸팅 열차의 멀미 문제",
+       "limit": "들어갈 때와 나올 때의 시점 조절"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S5"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tilting_train&action=raw",
+      "quote": "Italy's [[Trenitalia]] and the [[Japan National Railways]] have used tilting technology to speed express trains on conventional tracks through mountainous terrain."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tilting_train&action=raw",
+      "quote": "laying all-new lines as part of a re-gauging effort, and France's [[TGV]] followed the same pattern."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tilting_train&action=raw",
+      "quote": "the tilting (''passive tilt''), or it may have an automatic computer-controlled powered mechanism (''active tilt'')."
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tilting_train&action=raw",
+      "quote": "nausea]], a problem that was widely seen on early \"passive\" tilting trains that exactly balanced the outward force."
+     },
+     {
+      "id": "S5",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tilting_train&action=raw",
+      "quote": "motion sickness on tilting trains can be essentially eliminated by adjusting the timing of when the cars tilt"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "틸팅",
+      "진자",
+      "Tilting",
+      "펜돌리노"
+     ],
+     "paraphrase": [
+      "기울어지는 열차",
+      "시계추"
+     ],
+     "claims": [
+      "한국에서 틸팅 열차가 영업 운행한다",
+      "멀미가 완전히 사라졌다",
+      "모든 틸팅 열차가 멀미를 일으킨다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12632,
+    "status": "written",
+    "hint": "일본은 초기 신칸센용으로 선로를 새로 놓았지만, 산악 지대의 기존 선로에서는 특급열차의 속도를 높이려고 이 기술을 썼습니다.",
+    "explain": "초기 틸팅 열차 중에는 관성으로 차체가 저절로 기울어 바깥으로 쏠리는 힘을 완전히 상쇄하는 차량이 있었습니다. 이런 차량에서는 멀미가 흔했지만, 곡선에 들어서고 빠져나올 때 차체가 기우는 시점을 조절하면 멀미를 거의 없앨 수 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "일본은 초기 신칸센용으로 선로를 새로 놓았지만, 산악 지대의 기존 선로에서는 특급열차의 속도를 높이려고 이 기술을 썼습니다.",
+       "f": [
+        "F2",
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "초기 틸팅 열차 중에는 관성으로 차체가 저절로 기울어 바깥으로 쏠리는 힘을 완전히 상쇄하는 차량이 있었습니다.",
+       "f": [
+        "F3",
+        "F4"
+       ]
+      },
+      {
+       "s": "이런 차량에서는 멀미가 흔했지만, 곡선에 들어서고 빠져나올 때 차체가 기우는 시점을 조절하면 멀미를 거의 없앨 수 있습니다.",
+       "f": [
+        "F4",
+        "F5"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 9540,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9540,
+    "hash": "b35947b99e8b94dd",
+    "grade": 2,
+    "path": "기술·의학 > 자동차·교통 > 철도",
+    "original": {
+     "question": "런던에서 터널의 실제 모양 대신 직선으로 지하철역 사이의 연결을 보여 주는 그림은 무엇일까요?",
+     "answer": "지하철 노선도",
+     "also": [
+      "노선도",
+      "튜브 맵",
+      "런던 지하철 노선도",
+      "런던 튜브 맵"
+     ],
+     "hint": "지금 나오는 판에도 해리 벡이 1931년에 구상한 디자인을 발전시켰다는 문구가 실립니다.",
+     "explain": "해리 벡이 여가 시간에 그린 런던 지하철 노선도는 가로·세로·45도 선이 이어진 모양이 전기 회로도와 닮았습니다. 런던 지하철은 너무 급진적이라며 처음엔 거절했지만 1932년에 시험판을 내고 시민들의 의견을 물었습니다. 벡이 널리 인정받은 것은 1974년 세상을 떠난 뒤였습니다."
+    },
+    "answerScope": {
+     "kind": "교통 안내 그림",
+     "mustDistinguish": [
+      "지리 지도 — 실제 위치 대신 연결 순서를 보이느냐"
+     ],
+     "finalAnswers": [
+      "지하철 노선도",
+      "노선도",
+      "튜브 맵",
+      "런던 지하철 노선도",
+      "런던 튜브 맵"
+     ]
+    },
+    "purpose": "이 답을 알면 지하철에서 갈아탈 곳을 찾을 때 왜 실제 지형과 다른 그림을 보는지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "런던 · 터널 실제 모양 대신 직선으로 역 사이 연결을 보여 주는 그림"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "해리 벡 · 45도 선과 전기 회로도 · 처음엔 거절 · 1932년 시험판 · 1974년 사후 인정"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "1931년 해리 벡 디자인 문구",
+      "why": "이름과 연도를 모르면 안 떠오름",
+      "direction": "손에 들고 갈아탈 곳을 찾는 장면 — 색으로 나눈 선과 갈아타는 역의 동그라미 표시",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "해리 벡의 그림은 보통 역은 짧은 눈금으로, 갈아타는 역은 마름모 표시로 구별했다",
+      "scope": {
+       "who": "해리 벡의 초기 런던 그림",
+       "limit": "초기판 — 지금 표시는 다름"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "벡은 갈아타는 역 표시를 마름모에서 동그라미로 바꾸고, 선의 색도 바꿔 가며 계속 고쳤다",
+      "scope": {
+       "who": "벡이 고친 런던 그림",
+       "limit": "1960년까지의 벡 판본"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "런던 그림에서 센트럴선의 색은 주황에서 빨강으로, 베이컬루선은 빨강에서 갈색으로 바뀌었다",
+      "scope": {
+       "who": "런던의 두 선",
+       "limit": "벡 시절의 변경"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tube_map&action=raw",
+      "quote": "Beck differentiated between ordinary stations, marked with short ticks, and [[interchange station]]s, marked with diamonds."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tube_map&action=raw",
+      "quote": "such as changing the interchange symbol from a diamond to a circle and altering the line colours of the [[Central line (London Underground)|Central line]] from orange to red"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tube_map&action=raw",
+      "quote": "of the Bakerloo line from red to brown."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "노선",
+      "지도",
+      "Tube map",
+      "튜브 맵"
+     ],
+     "paraphrase": [
+      "역 연결 그림",
+      "역과 선을 그린 그림",
+      "지하철 안내도"
+     ],
+     "claims": [
+      "벡이 선마다 색을 처음 쓴 사람이다",
+      "벡이 전기 회로도를 보고 만들었다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9540,
+    "status": "written",
+    "hint": "색색의 선을 따라가다 보면 갈아탈 역에 동그라미가 보입니다. 초기에는 그 자리에 마름모를 그렸습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "색색의 선을 따라가다 보면 갈아탈 역에 동그라미가 보입니다.",
+       "f": [
+        "F2",
+        "F3"
+       ]
+      },
+      {
+       "s": "초기에는 그 자리에 마름모를 그렸습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 9015,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9015,
+    "hash": "80ff3bc997e919d1",
+    "grade": 2,
+    "path": "기술·의학 > 자동차·교통 > 자동차 구조·용어",
+    "original": {
+     "question": "1908년에 자동차와 자전거에 달기 시작한 전기 기계식 경적은 무엇일까요?",
+     "answer": "클랙슨",
+     "also": [],
+     "hint": "처음에는 상표 이름이었습니다.",
+     "explain": "초기 제품은 손으로 톱니바퀴를 돌리거나 전동기로 돌려 소리를 냈습니다. 나중에는 손으로 작동하는 제품이 공장 사이렌과 군 대피 경보에도 쓰였습니다."
+    },
+    "answerScope": {
+     "kind": "전기 기계식 경적의 한 종류(상표에서 온 이름)",
+     "mustDistinguish": [
+      "경적 · 혼 일반 — 특정 상표에서 온 이름이냐"
+     ],
+     "finalAnswers": [
+      "클랙슨",
+      "클락션",
+      "클랙션",
+      "크락션"
+     ]
+    },
+    "purpose": "이 답을 알면 일상에서 자동차 경적을 부르는 말이 어디서 왔는지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "1908년 자동차 · 자전거에 달기 시작한 전기 기계식 경적"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "손 또는 전동기로 톱니바퀴를 돌려 소리 냄 · 공장 사이렌과 군 대피 경보에도 씀"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "처음에는 상표 이름이었습니다.",
+      "why": "상표에서 온 말은 많아 좁혀지지 않음",
+      "direction": "귀에 들리는 소리 흉내 \"아우가\"와, 날카롭게 외친다는 그리스어에서 온 작명",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 장치의 특징적인 소리는 영어로 흔히 \"아우가(awooga)\"라고 흉내 내어 적는다",
+      "scope": {
+       "who": "이 방식 장치의 소리",
+       "limit": "영어의 소리 흉내 표기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "이름은 만든 회사 창업자가 \"날카롭게 소리치다\"라는 뜻의 고대 그리스어 동사에서 지었다",
+      "scope": {
+       "who": "이 이름의 어원",
+       "limit": "영문 위키가 적은 작명 — 그리스어 낱말 자체는 적지 않는다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Vehicle_horn&action=raw",
+      "quote": "often transcribed [[onomatopoeia|onomatopoeically]] in English as \"awooga\""
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Vehicle_horn&action=raw",
+      "quote": "coined the name ''klaxon'' from the [[Ancient Greek language|Ancient Greek]] verb ''klazō'', \"I shriek\"."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "클랙",
+      "클락",
+      "크락",
+      "Klaxon",
+      "경적"
+     ],
+     "paraphrase": [
+      "자동차 빵빵",
+      "경음기"
+     ],
+     "claims": [
+      "프랑스 회사가 처음 만들었다",
+      "현대 자동차 경적이 모두 이 방식이다",
+      "자전거에 1908년부터 달았다(다른 문서 확인 못 함)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9015,
+    "status": "written",
+    "hint": "영어로는 이 소리를 흔히 ‘아우가(awooga)’라고 흉내 냅니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "영어로는 이 소리를 흔히 ‘아우가(awooga)’라고 흉내 냅니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 9242,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9242,
+    "hash": "3cfa1cb1cf94ea25",
+    "grade": 3,
+    "path": "기술·의학 > 컴퓨터·인터넷 > 네트워크·인터넷",
+    "original": {
+     "question": "다른 웹 문서에서 연결을 얼마나 받는지 등을 바탕으로 중요도를 매기는 구글의 검색 알고리즘은 무엇일까요?",
+     "answer": "페이지랭크",
+     "also": [
+      "PageRank"
+     ],
+     "hint": "이 기술의 특허는 개발자들이 다니던 스탠퍼드 대학교에 귀속됐습니다.",
+     "explain": "래리 페이지와 세르게이 브린이 대학에서 검색 엔진을 연구할 때 이 기술을 개발했습니다. 이름은 웹 문서 한 장을 뜻하는 영어 단어에도, 공동 개발자 래리 페이지의 성에도 걸쳐 있습니다."
+    },
+    "answerScope": {
+     "kind": "검색 순위 알고리즘",
+     "mustDistinguish": [
+      "구글 검색 전체 — 링크로 중요도를 매기는 한 알고리즘"
+     ],
+     "finalAnswers": [
+      "페이지랭크",
+      "PageRank"
+     ]
+    },
+    "purpose": "이 답을 알면 검색 결과의 순서가 링크 관계로 정해지던 원리를 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "다른 웹 문서에서 연결을 얼마나 받는지로 중요도를 매기는 구글 알고리즘"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "래리 페이지 · 브린이 대학 연구로 개발 · 이름이 영어 단어와 페이지의 성에 걸침"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "특허가 스탠퍼드에 귀속",
+      "why": "어디에 특허가 있는지는 이름과 무관",
+      "direction": "링크를 아무거나 눌러 떠도는 가상의 사람이 자주 닿는 곳일수록 높게 친다는 모형, 논문 인용과의 견줌",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "아무 링크나 눌러 다니는 가상의 방문자를 두고, 그가 어떤 문서에 도착할 확률을 값으로 삼는다",
+      "scope": {
+       "who": "이 알고리즘의 계산 모형",
+       "limit": "설명용 모형 — 실제 사람 추적이 아님"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "논문이 서로 인용하는 관계를 따지는 인용 분석의 영향을 받았다",
+      "scope": {
+       "who": "이 알고리즘의 배경",
+       "limit": "영향 — 같은 방식은 아님"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=PageRank&action=raw",
+      "quote": "reflects the chance that the random surfer will land on that page by clicking on a link."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=PageRank&action=raw",
+      "quote": "PageRank was influenced by [[citation analysis]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "페이지",
+      "랭크",
+      "PageRank",
+      "Page",
+      "Rank"
+     ],
+     "paraphrase": [
+      "웹문서 순위",
+      "순위 매기기"
+     ],
+     "claims": [
+      "지금도 구글이 이것 하나로 순위를 정한다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9242,
+    "status": "written",
+    "hint": "아무 링크나 눌러 웹을 돌아다니는 가상의 방문자가 각 문서에 도착할 확률을 계산합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "아무 링크나 눌러 웹을 돌아다니는 가상의 방문자가 각 문서에 도착할 확률을 계산합니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 8909,
+   "newIs": {
+    "hint": "Y",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 8909,
+    "hash": "872dec329a72e23f",
+    "grade": 1,
+    "path": "기술·의학 > 컴퓨터·인터넷 > SNS·인터넷 문화",
+    "original": {
+     "question": "보고 있던 웹페이지와 다른 창이 갑자기 열리며 표시되는 광고는 무엇일까요?",
+     "answer": "팝업 광고",
+     "also": [
+      "팝업",
+      "팝업창",
+      "팝업 광고창"
+     ],
+     "hint": "1990년대 후반 트라이포드닷컴 웹 호스팅 서비스에서 시작됐습니다.",
+     "explain": "에선 저커먼은 광고주를 안심시키기 위해 광고를 사용자가 보던 페이지와 별도의 창에 띄웠다고 설명했습니다. 훗날 팝업 광고가 뜻밖의 불편을 끼치게 되자 그는 사과했습니다."
+    },
+    "answerScope": {
+     "kind": "온라인 광고의 한 형식",
+     "mustDistinguish": [
+      "팝언더 광고 — 앞에 뜨느냐 창 뒤에 숨어 열리느냐",
+      "배너 광고 — 별도 창이냐 페이지 안이냐"
+     ],
+     "finalAnswers": [
+      "팝업 광고",
+      "팝업",
+      "팝업창",
+      "팝업 광고창",
+      "팝업창 광고"
+     ]
+    },
+    "purpose": "이 답을 알면 갑자기 뜨는 광고 창이 왜 생겼고 왜 차단 기능이 생겼는지 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "보고 있던 웹페이지와 다른 창이 갑자기 열리며 표시되는 광고"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "트라이포드닷컴에서 시작",
+      "why": "서비스 이름은 이어지지 않음",
+      "direction": "닫기를 눌러 치우는 장면, 브라우저가 따로 막는 기능을 넣은 흐름, 가짜 닫기 버튼",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "저커먼 해명만 있음",
+      "why": "누구인지 · 왜 안심인지 빠짐",
+      "direction": "저커먼이 어디서 일한 누구인지와, 성적인 내용 옆에 광고가 붙는다는 불만 때문에 창을 나눴다는 본인 설명 뒤 사과",
+      "uses": [
+       "F3",
+       "F4",
+       "F5"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 광고를 치우려고 흔히 창의 \"닫기\"를 누르는데, 일부는 그 버릇을 노려 가짜 닫기 버튼을 그려 넣는다",
+      "scope": {
+       "who": "일부 이런 광고 제작자",
+       "limit": "전부가 아님"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "2000년대 초에는 인터넷 익스플로러를 뺀 주요 브라우저가 이것을 거의 완전히 막을 수 있었고, 익스플로러는 2004년 윈도우 XP 서비스 팩 2에서 차단 기능을 넣었다",
+      "scope": {
+       "who": "웹 브라우저의 차단 기능",
+       "limit": "2000년대 초~2004년"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "호스팅 서비스 트라이포드에서 일하던 이선 저커먼은, 광고가 성적인 내용의 페이지에 붙는다는 광고주의 불만에 대응해 광고를 별도 창으로 띄웠다고 말했다",
+      "scope": {
+       "who": "트라이포드 개발자 저커먼 본인의 설명",
+       "limit": "본인 주장(claims) — 2014년 회고 · 업계 전체의 첫 발명 확정 아님"
+      },
+      "certainty": "claim",
+      "causal": "광고주가 성적인 내용의 페이지에 광고가 붙는다고 불만을 냈고 이에 대응해 별도 창을 썼다(본인 설명)",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "별도 창의 목적은 광고를 광고주가 꺼리는 내용 옆이 아니라 따로 놓게 하는 것이었다",
+      "scope": {
+       "who": "저커먼의 2014년 설명",
+       "limit": "본인 설명"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "explain",
+      "text": "저커먼은 뒤에 이 광고가 뜻밖의 골칫거리로 변한 것을 사과했다",
+      "scope": {
+       "who": "저커먼",
+       "limit": "훗날의 사과"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S5"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pop-up_ad&action=raw",
+      "quote": "some authors of pop-up advertising depend on this and create on-screen buttons or controls that look similar to a \"close\" or \"cancel\" option."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pop-up_ad&action=raw",
+      "quote": "In 2004, Microsoft released [[Windows XP]] SP2, which added pop-up blocking to Internet Explorer."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pop-up_ad&action=raw",
+      "quote": "[[Ethan Zuckerman]] claims he used that capability to launch advertisements in separate windows as a response to complaints from advertisers about their ads appearing on pages with sexual content."
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pop-up_ad&action=raw",
+      "quote": "the aim was to let advertisers place their messages in a separate window rather than alongside content they objected to."
+     },
+     {
+      "id": "S5",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pop-up_ad&action=raw",
+      "quote": "Zuckerman later apologized for the unforeseen nuisance pop-up ads had evolved into."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "팝업",
+      "pop-up",
+      "popup"
+     ],
+     "paraphrase": [
+      "불쑥 튀어나오는",
+      "튀어나오기",
+      "갑자기 뜨는 창"
+     ],
+     "claims": [
+      "저커먼이 세계 최초 발명자라고 단정",
+      "지금 브라우저가 모두 완벽히 막는다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 8909,
+    "status": "written",
+    "hint": "창을 닫으려고 무심코 누르는 ‘닫기’ 버튼이 가짜일 때도 있습니다.",
+    "explain": "트라이포드 개발자 이선 저커먼은 성적인 내용 옆에 광고가 붙는다는 광고주의 항의를 받고 광고를 별도 창에 띄웠다고 밝혔습니다. 그는 훗날 팝업 광고가 뜻밖의 골칫거리가 된 데 대해 사과했습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "창을 닫으려고 무심코 누르는 ‘닫기’ 버튼이 가짜일 때도 있습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "트라이포드 개발자 이선 저커먼은 성적인 내용 옆에 광고가 붙는다는 광고주의 항의를 받고 광고를 별도 창에 띄웠다고 밝혔습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "그는 훗날 팝업 광고가 뜻밖의 골칫거리가 된 데 대해 사과했습니다.",
+       "f": [
+        "F5"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 706,
+   "newIs": {
+    "hint": "Y",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 706,
+    "hash": "f173513a08d6c82c",
+    "grade": 1,
+    "path": "기술·의학 > 항공·우주 기술 > 유인 우주 탐사",
+    "original": {
+     "question": "미국과 러시아 등 여러 나라가 참여해 1998년부터 궤도에서 조립한 다국적 우주 체류 시설은 무엇일까요?",
+     "answer": "국제우주정거장",
+     "also": [
+      "ISS",
+      "국제 우주 스테이션"
+     ],
+     "hint": "지상 약 400킬로미터에 있으며, 약 93분마다 지구를 한 바퀴 돕니다.",
+     "explain": "국제우주정거장의 모듈과 부품은 우주왕복선으로 운반해 로봇 팔이나 우주 유영으로 설치했습니다."
+    },
+    "answerScope": {
+     "kind": "지구 궤도의 우주정거장 하나",
+     "mustDistinguish": [
+      "톈궁 — 여러 나라가 함께 만든 것이냐",
+      "미르 — 1998년부터 조립한 것이냐"
+     ],
+     "finalAnswers": [
+      "국제우주정거장",
+      "ISS",
+      "국제 우주 스테이션"
+     ]
+    },
+    "purpose": "이 답을 알면 여러 나라가 우주에서 사람이 계속 머무는 시설을 어떻게 나눠 만들었는지 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [
+     "explain"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "미국 · 러시아 등 여러 나라 · 1998년부터 궤도에서 조립 · 다국적 우주 체류 시설"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "400km · 93분",
+      "why": "다른 정거장에도 맞음",
+      "direction": "2000년부터 사람이 한 번도 끊기지 않았다는 점과 저녁 하늘에서 맨눈에 보이는 점, 축구장만 한 크기",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "사실",
+      "text": "모듈과 부품은 왕복선으로",
+      "why": "러시아 모듈은 러시아 로켓으로 올림",
+      "direction": "왕복선만이 아니라 러시아 로켓도 함께 날랐다고 바로잡고, 팔과 유영 설치는 왕복선 쪽 구성품에 붙이기",
+      "uses": [
+       "F4",
+       "F5"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "2000년 11월 2일 첫 장기 승무원이 도착한 뒤로 사람이 끊이지 않고 머물러 왔다",
+      "scope": {
+       "who": "이 시설",
+       "limit": "2000-11-02 부터 지금까지"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "해 진 뒤나 해 뜨기 전 어스름에는 움직이는 밝은 흰 점으로 맨눈에 보인다",
+      "scope": {
+       "who": "이 시설",
+       "limit": "햇빛을 받고 하늘은 어두운 때 · 지나갈 때만"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "전체 크기는 미식축구장 길이에 1야드 모자란다",
+      "scope": {
+       "who": "이 시설의 끝에서 끝",
+       "limit": "약 109m"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "첫 모듈 자랴는 1998년 러시아 프로톤 로켓으로 올라갔고, 주요 구성품은 프로톤 두 번 더와 우주왕복선 36회, 소유스 3회 발사로 옮겼다",
+      "scope": {
+       "who": "주요 모듈 · 구성품의 운반",
+       "limit": "주요 구성품 — 보급 화물 전부가 아님"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "explain",
+      "text": "왕복선 등으로 나른 미국 쪽 구성품은 로봇 팔이나 우주 유영으로 달았다",
+      "scope": {
+       "who": "미국 쪽(USOS) 구성품",
+       "limit": "러시아 모듈은 한 곳 빼고 자동으로 도킹"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S5"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=International_Space_Station&action=raw",
+      "quote": "Long-term occupancy began with the arrival of the [[Expedition 1]] crew on 2 November 2000, and the ISS has since remained continuously inhabited"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=International_Space_Station&action=raw",
+      "quote": "to the [[naked eye]] as a visibly moving, bright white dot"
+     },
+     {
+      "id": "S3",
+      "url": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/",
+      "quote": "one yard shy of the full length of an American football field including the end zones"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=International_Space_Station&action=raw",
+      "quote": "with major components delivered by two additional Proton launches as well as 36 [[Space Shuttle]] flights and three [[Soyuz (rocket)|Soyuz]] launches."
+     },
+     {
+      "id": "S5",
+      "url": "https://en.wikipedia.org/w/index.php?title=International_Space_Station&action=raw",
+      "quote": "to be installed by astronauts either remotely using robotic arms or during [[extravehicular activities]] (EVAs)."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "국제우주정거장",
+      "ISS",
+      "정거장",
+      "스테이션"
+     ],
+     "paraphrase": [
+      "우주 기지",
+      "우주에 떠 있는 연구소"
+     ],
+     "claims": [
+      "인류가 만든 가장 큰 물체",
+      "모든 모듈을 왕복선으로 옮겼다",
+      "모든 모듈을 로봇 팔로 달았다",
+      "언제 어디서나 맨눈에 보인다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 706,
+    "status": "written",
+    "hint": "2000년 11월부터 이곳에 사람이 끊이지 않았습니다. 해가 진 뒤 어스름에 하늘을 가로지르는 밝은 흰 점으로 맨눈에 보이기도 합니다.",
+    "explain": "국제우주정거장의 첫 모듈인 자랴는 러시아 프로톤 로켓으로 쏘아 올렸습니다. 우주왕복선 등으로 나른 미국 쪽 부품은 우주비행사들이 로봇 팔을 조종하거나 직접 우주 유영을 하며 설치했습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "2000년 11월부터 이곳에 사람이 끊이지 않았습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "해가 진 뒤 어스름에 하늘을 가로지르는 밝은 흰 점으로 맨눈에 보이기도 합니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "국제우주정거장의 첫 모듈인 자랴는 러시아 프로톤 로켓으로 쏘아 올렸습니다.",
+       "f": [
+        "F4"
+       ]
+      },
+      {
+       "s": "우주왕복선 등으로 나른 미국 쪽 부품은 우주비행사들이 로봇 팔을 조종하거나 직접 우주 유영을 하며 설치했습니다.",
+       "f": [
+        "F4",
+        "F5"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [
+    "explain"
+   ]
+  },
+  {
+   "id": 10040,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 10040,
+    "hash": "4f5876c936c43613",
+    "grade": 2,
+    "path": "기술·의학 > 컴퓨터·인터넷 > 네트워크·인터넷",
+    "original": {
+     "question": "통신에서 보낼 신호를 전송에 맞게 바꾸고 받은 신호를 원래대로 되돌리는 장치는 무엇일까요?",
+     "answer": "모뎀",
+     "also": [
+      "MODEM",
+      "변복조기"
+     ],
+     "hint": "개인용 인터넷망이 널리 쓰이기 전에는 컴퓨터를 전화망에 연결할 때 사용했습니다.",
+     "explain": "전화망용으로 쓰이던 모뎀의 이름은 케이블망에도 이어졌습니다. 전화망과 케이블망 모두 아날로그 신호를 쓰므로 컴퓨터가 보내는 디지털 신호를 바꿔 줄 장치가 필요했기 때문입니다."
+    },
+    "answerScope": {
+     "kind": "통신 장치",
+     "mustDistinguish": [
+      "라우터 — 신호를 바꾸느냐 길을 정하느냐",
+      "코덱 — 통신선용 신호 변환이냐 압축이냐"
+     ],
+     "finalAnswers": [
+      "모뎀",
+      "MODEM",
+      "변복조기",
+      "변복조 장치"
+     ]
+    },
+    "purpose": "이 답을 알면 전화선으로 컴퓨터를 잇던 시절 왜 변환 장치가 필요했는지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "신호를 전송에 맞게 바꾸고 받은 신호를 되돌리는 장치"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "전화망용 이름이 케이블망에도 이어짐 · 아날로그 신호라 디지털을 바꿔 줄 장치가 필요"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "voice",
+      "text": "개인용 인터넷망이 널리 쓰이기 전에는",
+      "why": "전화선 접속도 인터넷이라 어긋남",
+      "direction": "1990년대 하이텔 같은 PC통신에 들어갈 때 전화선에서 삐익거리던 접속 소리",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "1990년대 일반 음성 전화 회선에서는 PC통신용으로 널리 쓰였다",
+      "scope": {
+       "who": "국내 일반 전화 회선의 사용",
+       "limit": "1990년대 · PC통신"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "개인 컴퓨터가 전화망으로 서버에 접속했고 하이텔 같은 망이 대표적이었다",
+      "scope": {
+       "who": "국내 PC통신 접속",
+       "limit": "인터넷망이 활성화되기 이전"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "전화 접속을 할 때는 상대와 연결을 맺는 동안 특유의 소리가 났다",
+      "scope": {
+       "who": "전화 접속용 장치",
+       "limit": "북미 · 영국 접속음 녹음의 설명 — 접속을 맺는 동안"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%AA%A8%EB%8E%80&action=raw",
+      "quote": "일반 음성 회선으로는 [[1990년대]]에 [[PC통신]]용으로 널리 쓰였다"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%AA%A8%EB%8E%80&action=raw",
+      "quote": "[[하이텔]] 같은 망이 대표적이다"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Dial-up_Internet_access&action=raw",
+      "quote": "Typical noises of dial-up modem (North America and United Kingdom) while a modem is establishing a connection"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "모뎀",
+      "MODEM",
+      "변복조"
+     ],
+     "paraphrase": [
+      "변조",
+      "복조",
+      "신호 변환기"
+     ],
+     "claims": [
+      "접속음이 어떤 음높이 · 몇 초라고 단정",
+      "하이텔이 인터넷 서비스였다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 10040,
+    "status": "written",
+    "hint": "1990년대 하이텔 같은 PC통신에 쓰던 장치로, 전화선을 통해 접속하는 동안 특유의 소리가 났습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "1990년대 하이텔 같은 PC통신에 쓰던 장치로, 전화선을 통해 접속하는 동안 특유의 소리가 났습니다.",
+       "f": [
+        "F1",
+        "F2",
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 715,
+   "newIs": {
+    "hint": "X",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 715,
+    "hash": "0559362b4e948516",
+    "grade": 3,
+    "path": "기술·의학 > 항공·우주 기술 > 유인 우주 탐사",
+    "original": {
+     "question": "뼈 조직에 든 무기질의 양을 나타내며, 골다공증과 골절 위험을 판단하는 간접 지표는 무엇일까요?",
+     "answer": "골밀도",
+     "also": [
+      "골 무기질 밀도",
+      "BMD"
+     ],
+     "hint": "65세 이상 여성이 이 검사를 고려할 주요 대상에 해당합니다.",
+     "explain": "골밀도와 관련해 우주 체류 중의 뼈 손실도 연구합니다. 우주인은 우주에서 한 달에 평균 1% 넘게 뼈 질량을 잃습니다."
+    },
+    "answerScope": {
+     "kind": "뼈 상태를 재는 측정값",
+     "mustDistinguish": [
+      "골질량 · 골다공증 — 병 이름이냐 수치냐",
+      "체질량지수 — 뼈의 무기질이냐 몸무게 비율이냐"
+     ],
+     "finalAnswers": [
+      "골밀도",
+      "골 무기질 밀도",
+      "BMD",
+      "뼈밀도"
+     ]
+    },
+    "purpose": "이 답을 알면 검진 결과의 T점수를 보고 뼈 상태를 이해할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "뼈 조직의 무기질 양 · 골다공증과 골절 위험의 간접 지표"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "65세 이상 여성 대상",
+      "why": "다른 검사에도 맞음",
+      "direction": "두 가지 X선으로 허리와 엉덩이를 아프지 않게 재는 검사에서 나오는 값이라는 장면",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "우주 뼈 손실 두 문장",
+      "why": "곁가지가 길다",
+      "direction": "검진표의 T점수가 젊은 성인과 견준 값이며 어디부터 골다공증인지(우주 이야기는 빼기)",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "가장 많이 쓰는 검사는 에너지가 다른 두 가지 X선을 뼈에 쏘는 DXA(덱사) 방식이다",
+      "scope": {
+       "who": "이 값을 재는 대표 검사",
+       "limit": "가장 널리 쓰는 방식 — 유일하지 않음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "검사는 통증이 없고 방사선 노출이 낮으며, 흔히 허리뼈와 엉덩관절 위쪽에서 잰다",
+      "scope": {
+       "who": "이 값의 일반적 측정",
+       "limit": "허리 · 엉덩이가 안 되면 팔뚝"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "결과의 T점수는 같은 성별의 젊은 성인 평균과 견줘 얼마나 벗어났는지를 표준편차로 나타낸다",
+      "scope": {
+       "who": "T점수",
+       "limit": "어린이에게는 쓰지 않는다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "T점수 -1.0 이상은 정상, -1.0과 -2.5 사이는 골감소증, -2.5 이하는 골다공증으로 본다",
+      "scope": {
+       "who": "성인의 T점수 판정 기준",
+       "limit": "WHO 기준은 폐경 뒤 여성용에서 출발 · 어린이 제외"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Dual-energy_X-ray_absorptiometry&action=raw",
+      "quote": "Two [[X-ray]] beams, with different [[energy level]]s, are aimed at the patient's [[bone]]s."
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B3%A8%EB%B0%80%EB%8F%84&action=raw",
+      "quote": "측정은 가장 일반적으로 [[허리뼈]]와 [[엉덩관절]] 상부에서 이루어진다"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Dual-energy_X-ray_absorptiometry&action=raw",
+      "quote": "The T-score is the difference in a subject's BMD compared to the average of a young adult population of the same sex, expressed in standard deviations"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Bone_density&action=raw",
+      "quote": "[[Osteoporosis]] is defined as −2.5 or lower"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "골밀도",
+      "BMD",
+      "뼈밀도",
+      "골 무기질"
+     ],
+     "paraphrase": [
+      "뼈의 빽빽",
+      "뼈의 단단",
+      "뼈 속 무기질"
+     ],
+     "claims": [
+      "수치가 낮으면 반드시 골절된다",
+      "누구나 검사를 받아야 한다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 715,
+    "status": "written",
+    "hint": "흔히 허리뼈와 엉덩관절 위쪽에 에너지가 서로 다른 두 가지 X선을 쏘아 잽니다.",
+    "explain": "검사 결과의 T점수는 내 골밀도가 성별이 같은 젊은 성인의 평균에서 얼마나 벗어나 있는지 보여 줍니다. 성인의 T점수가 -1.0 이상이면 정상, -2.5 이하면 골다공증으로 봅니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "흔히 허리뼈와 엉덩관절 위쪽에 에너지가 서로 다른 두 가지 X선을 쏘아 잽니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "검사 결과의 T점수는 내 골밀도가 성별이 같은 젊은 성인의 평균에서 얼마나 벗어나 있는지 보여 줍니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "성인의 T점수가 -1.0 이상이면 정상, -2.5 이하면 골다공증으로 봅니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 9999,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9999,
+    "hash": "a71d99da926aab07",
+    "grade": 1,
+    "path": "기술·의학 > 컴퓨터·인터넷 > 영상 매체",
+    "original": {
+     "question": "비디오 카메라와 녹화기를 한 몸체에 넣은 장치를 무엇이라고 할까요?",
+     "answer": "캠코더",
+     "also": [],
+     "hint": "소비자용으로 처음 판매된 제품은 1983년에 나온 소니의 베타무비였습니다.",
+     "explain": "캠코더가 등장하면서 카메라와 녹화기를 잇던 선이 필요 없어졌습니다. 그 덕분에 촬영자는 더 자유롭게 움직일 수 있었습니다."
+    },
+    "answerScope": {
+     "kind": "영상 촬영 장치",
+     "mustDistinguish": [
+      "비디오카메라(녹화기 별도) — 녹화기가 몸체에 있느냐",
+      "디지털카메라 — 동영상 전용이냐"
+     ],
+     "finalAnswers": [
+      "캠코더"
+     ]
+    },
+    "purpose": "이 답을 알면 촬영과 녹화가 한 기기가 되며 가정 영상 촬영이 어떻게 바뀌었는지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "비디오 카메라와 녹화기를 한 몸체에 넣은 장치"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "카메라와 녹화기를 잇던 선이 필요 없어져 촬영자가 자유로워짐"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "1983년 소니 베타무비",
+      "why": "첫 제품 이름은 이어지지 않음",
+      "direction": "테이프를 넣어 어깨에 메고 찍던 큰 기종, 지금은 스마트폰에 자리를 많이 내줬다는 흐름",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "초기 기종은 비디오테이프에 녹화했고, 큰 VHS 카세트를 통째로 넣는 기종은 어깨에 걸쳐 찍었다",
+      "scope": {
+       "who": "VHS 카세트를 쓰는 옛 기종",
+       "limit": "어깨 거치형 일부 — 작은 테이프 기종은 손에 듦"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "4K를 찍는 스마트폰 · 액션캠 등을 더 찾게 되면서 전통적인 이 기기의 수요는 크게 줄었다",
+      "scope": {
+       "who": "전통적인 일반 소비자용 기기",
+       "limit": "2017년 1월 시점의 서술"
+      },
+      "certainty": "fact",
+      "causal": "소비자들이 4K 스마트폰 · DSLR · 액션캠으로 찍는 것을 더 선호해 수요가 줄었다",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Camcorder&action=raw",
+      "quote": "Its bulk—partly due to the use of full-size VHS cassettes—makes it more suited to shoulder-mounted use"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Camcorder&action=raw",
+      "quote": "far less demand in the market for traditional"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "캠코더",
+      "camcorder",
+      "캠",
+      "코더",
+      "녹화기"
+     ],
+     "paraphrase": [
+      "카메라와 녹화",
+      "일체형 카메라"
+     ],
+     "claims": [
+      "모든 캠코더가 어깨에 메는 크기였다",
+      "지금은 생산되지 않는다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9999,
+    "status": "written",
+    "hint": "큰 VHS 비디오테이프를 통째로 넣는 옛 기종은 어깨에 올려놓고 촬영했습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "큰 VHS 비디오테이프를 통째로 넣는 옛 기종은 어깨에 올려놓고 촬영했습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 13941,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 13941,
+    "hash": "5e477efee2f20f1a",
+    "grade": 1,
+    "path": "기술·의학 > 컴퓨터·인터넷 > SNS·인터넷 문화",
+    "original": {
+     "question": "온라인 게시판이나 채팅방에서 상대를 배려하기 위해 지켜야 하는 기본적인 예의를 무엇이라 할까요?",
+     "answer": "네티켓",
+     "also": [
+      "인터넷 예절"
+     ],
+     "hint": "댓글을 달기 전에 화면 너머에도 나와 같은 사람이 있다는 걸 기억하자는 원칙이 대표적입니다.",
+     "explain": "네티켓 가운데는 영어로 글을 쓸 때 전부 대문자로 쓰지 말라는 것도 있습니다. 읽는 사람에게는 큰 소리로 고함을 지르는 것처럼 느껴질 수 있거든요."
+    },
+    "answerScope": {
+     "kind": "온라인 공간의 예절",
+     "mustDistinguish": [
+      "에티켓(일반) — 온라인에 한정되느냐",
+      "사이버 윤리 — 법 · 윤리 전반이냐 예절이냐"
+     ],
+     "finalAnswers": [
+      "네티켓",
+      "인터넷 예절",
+      "인터넷 에티켓",
+      "사이버 예절",
+      "온라인 예절",
+      "온라인 에티켓"
+     ]
+    },
+    "purpose": "이 답을 알면 온라인 모임에 처음 들어갈 때 지켜야 할 예의를 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "온라인 게시판 · 채팅방에서 상대를 배려해 지키는 기본 예의"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "영어 전부 대문자는 고함처럼 느껴짐"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "화면 너머 사람을 기억",
+      "why": "질문의 배려를 되풀이",
+      "direction": "새 모임에서는 먼저 눈팅으로 분위기를 익히고, 행운의 편지는 돌리지 말라는 옛 지침의 구체적 보기",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "1995년 인터넷 지침 문서(RFC 1855)는 새 모임에 글을 올리기 전에 한두 달 읽기만 해 보라고 권한다",
+      "scope": {
+       "who": "메일링 리스트 · 뉴스그룹 이용자",
+       "limit": "1995년 지침 · 권고"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "같은 지침은 행운의 편지 같은 연쇄 메일을 절대 보내지 말라고 한다",
+      "scope": {
+       "who": "전자우편 이용자",
+       "limit": "1995년 지침"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.rfc-editor.org/rfc/rfc1855.txt",
+      "quote": "Read both mailing lists and newsgroups for one to two months before"
+     },
+     {
+      "id": "S2",
+      "url": "https://www.rfc-editor.org/rfc/rfc1855.txt",
+      "quote": "Never send chain letters via electronic mail."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "네티켓",
+      "netiquette",
+      "에티켓",
+      "예절",
+      "매너"
+     ],
+     "paraphrase": [
+      "인터넷 예의",
+      "온라인 예의",
+      "통신 예의"
+     ],
+     "claims": [
+      "법으로 정해진 규칙",
+      "한두 달이 지금도 공식 규정"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 13941,
+    "status": "written",
+    "hint": "1995년 인터넷 이용 지침에는 처음 들어간 뉴스그룹에선 한두 달 글을 읽기만 하라는 권고가 있습니다. 이메일로 ‘행운의 편지’를 돌리는 것도 금물입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "1995년 인터넷 이용 지침에는 처음 들어간 뉴스그룹에선 한두 달 글을 읽기만 하라는 권고가 있습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "이메일로 ‘행운의 편지’를 돌리는 것도 금물입니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 9451,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9451,
+    "hash": "83220da28e0c32ec",
+    "grade": 3,
+    "path": "기술·의학 > 컴퓨터·인터넷 > 영상 매체",
+    "original": {
+     "question": "소니가 가정용으로 개발해 VHS와 경쟁한 아날로그 비디오테이프 녹화 형식은 무엇일까요?",
+     "answer": "베타맥스",
+     "also": [
+      "Betamax",
+      "베타 방식"
+     ],
+     "hint": "초기 테이프는 60분만 녹화할 수 있어 긴 영화나 스포츠 경기에는 불편했습니다.",
+     "explain": "소니는 1988년에 VHS 기기도 내놓겠다고 밝혔지만 자체 형식을 곧바로 접지는 않았습니다. 2002년까지 녹화기를 만들었고 빈 테이프는 2016년까지 팔았습니다."
+    },
+    "answerScope": {
+     "kind": "가정용 비디오테이프 형식",
+     "mustDistinguish": [
+      "VHS — 소니가 만든 쪽",
+      "베타캠 — 방송용이냐 가정용이냐"
+     ],
+     "finalAnswers": [
+      "베타맥스",
+      "Betamax",
+      "베타 방식"
+     ]
+    },
+    "purpose": "이 답을 알면 화질이 좋다고 해서 표준 경쟁에서 이기는 것은 아니라는 사례를 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "소니가 가정용으로 만들어 VHS와 경쟁한 아날로그 테이프 형식"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1988년 VHS 기기도 내겠다 발표 · 녹화기 2002년 · 빈 테이프 2016년까지"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "초기 테이프 60분",
+      "why": "녹화 시간은 이어지지 않음",
+      "direction": "화질은 낫다는 말을 듣고도 졌고, 집에서 TV를 녹화해도 되는지를 가린 미국 대법원 소송의 주인공이라는 점",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "화질은 VHS보다 낫다는 평을 널리 들었다(소니의 마케팅 영향도 있었다)",
+      "scope": {
+       "who": "이 형식의 화질 평가",
+       "limit": "평가 · 일부는 마케팅 영향"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "집에서 TV를 녹화하는 일이 합법이라는 미국 대법원 판결이 이 기기를 둘러싼 소송에서 나왔다",
+      "scope": {
+       "who": "이 녹화기를 두고 벌어진 유니버설 대 소니 소송",
+       "limit": "미국 · 가정 녹화(1984 판결)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "소비자는 화질보다 녹화 시간 · 낮은 값 · 다른 기기와의 호환을 더 중시한 것으로 드러났다",
+      "scope": {
+       "who": "비디오 표준 경쟁의 소비자",
+       "limit": "경쟁 분석 서술"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Betamax&action=raw",
+      "quote": "was widely regarded, in part due to Sony's marketing, as offering superior picture quality compared to VHS."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Betamax&action=raw",
+      "quote": "determining home videotaping to be legal in the United States"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Videotape_format_war&action=raw",
+      "quote": "consumer desire was focused more intently on recording time, lower retail price, compatibility with other machines"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "베타",
+      "Beta",
+      "베타맥스"
+     ],
+     "paraphrase": [
+      "그리스 문자",
+      "β"
+     ],
+     "claims": [
+      "화질이 객관적으로 확실히 더 좋았다",
+      "판결문 · 연도 세부를 더 덧붙이기"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9451,
+    "status": "written",
+    "hint": "화질은 VHS보다 낫다는 평이 많았습니다. 집에서 TV 방송을 녹화해도 된다는 미국 대법원 판결은 이 방식의 녹화기를 둘러싼 소송에서 나왔습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "화질은 VHS보다 낫다는 평이 많았습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "집에서 TV 방송을 녹화해도 된다는 미국 대법원 판결은 이 방식의 녹화기를 둘러싼 소송에서 나왔습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 7234,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 7234,
+    "hash": "bc8949c2ec4e0639",
+    "grade": 3,
+    "path": "기술·의학 > 컴퓨터·인터넷 > SNS·인터넷 문화",
+    "original": {
+     "question": "맞춤형 알고리즘 때문에 반대 관점을 덜 접하고 자기에게 맞는 정보에 갇히는 현상을 무엇이라고 할까요?",
+     "answer": "필터 버블",
+     "also": [
+      "필터 거품",
+      "필터 버블 현상"
+     ],
+     "hint": "구글의 개인화 검색 결과나 페이스북 맞춤 뉴스피드가 그 예입니다.",
+     "explain": "엘리 패리저는 두 사람이 구글에서 ‘BP’를 검색한 예를 들었습니다. 한 사람에게는 투자 뉴스가, 다른 사람에게는 원유 유출 소식이 나왔습니다."
+    },
+    "answerScope": {
+     "kind": "정보 소비 현상",
+     "mustDistinguish": [
+      "반향실(에코 챔버) — 스스로 고른 모임 때문이냐 알고리즘이 걸러서냐",
+      "확증 편향 — 사람의 심리냐 거르는 환경이냐"
+     ],
+     "finalAnswers": [
+      "필터 버블",
+      "필터 거품",
+      "필터 버블 현상"
+     ]
+    },
+    "purpose": "이 답을 알면 내 화면에 보이는 정보가 남과 다를 수 있는 까닭을 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "맞춤형 알고리즘 때문에 반대 관점을 덜 접하고 맞는 정보에 갇히는 현상"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "패리저의 BP 검색 예"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "개인화 검색 · 뉴스피드",
+      "why": "질문의 알고리즘을 바꿔 말함",
+      "direction": "걸러지고 있다는 것 자체를 모른 채 보게 된다는 점 — 눈에 안 보이는 편집",
+      "uses": [
+       "F1",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "한 글은 페이스북 이용자의 60% 넘게가 피드가 골라져 나온다는 것을 전혀 몰랐다고 전했다",
+      "scope": {
+       "who": "페이스북 이용자 조사",
+       "limit": "가디언이 언급한 조사 · 그 시점"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "에코 챔버와 달리 이것은 알고리즘이 거르는 쪽이라, 에코 챔버 속 사람은 벗어날 선택권이 있다고 견준다",
+      "scope": {
+       "who": "두 개념의 차이",
+       "limit": "학자들의 견줌 — 둘은 겹치기도 함"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "이 말을 만든 사람은 \"눈에 보이지 않는 알고리즘의 편집\"이 시야를 좁힐 수 있다고 경고했다",
+      "scope": {
+       "who": "엘리 패리저의 TED 강연",
+       "limit": "2011년 강연의 경고"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Filter_bubble&action=raw",
+      "quote": "more than 60% of Facebook users are entirely unaware of any curation on Facebook at all"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Filter_bubble&action=raw",
+      "quote": "they also possess the agency to break outside of the echo chambers."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Filter_bubble&action=raw",
+      "quote": "\"invisible algorithmic editing of the web\" may limit our exposure to new information and narrow our outlook."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "필터",
+      "버블",
+      "거품",
+      "filter",
+      "bubble"
+     ],
+     "paraphrase": [
+      "투명한 막",
+      "방울",
+      "걸러진 세상"
+     ],
+     "claims": [
+      "실제로 사람들의 시야가 좁아진다는 것이 증명됐다",
+      "지금 이용자의 60%가 모른다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 7234,
+    "status": "written",
+    "hint": "가디언이 소개한 조사에서 페이스북 피드에 글이 선별돼 나온다는 걸 전혀 몰랐던 이용자가 60%를 넘었습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "가디언이 소개한 조사에서 페이스북 피드에 글이 선별돼 나온다는 걸 전혀 몰랐던 이용자가 60%를 넘었습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 1265,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1265,
+    "hash": "c60db20309c6d3a5",
+    "grade": 3,
+    "path": "기술·의학 > 자동차·교통 > 철도",
+    "original": {
+     "question": "경사가 너무 가파른 철도에서 열차가 전진과 후진을 번갈아 하며 지그재그로 고개를 넘는 주행 방식은 무엇일까요?",
+     "answer": "스위치백",
+     "also": [
+      "스위치백 철도"
+     ],
+     "hint": "영동선 흥전~나한정 구간에서 쓰다가 2012년 솔안터널이 뚫리며 사라졌습니다.",
+     "explain": "이 방식을 쓰던 옛 영동선 구간에는 하이원추추파크가 들어서 증기기관차 모양의 관광열차가 다닙니다."
+    },
+    "answerScope": {
+     "kind": "철도 운행 방식",
+     "mustDistinguish": [
+      "루프선 — 돌아 올라가느냐 앞뒤를 바꿔 올라가느냐",
+      "인클라인 · 톱니궤도 — 진행 방향이 바뀌느냐"
+     ],
+     "finalAnswers": [
+      "스위치백",
+      "스위치백 철도",
+      "스위치백 방식"
+     ]
+    },
+    "purpose": "이 답을 알면 가파른 산을 기차가 어떻게 넘는지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "가파른 경사에서 전진 · 후진을 번갈아 지그재그로 넘는 주행 방식"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "옛 영동선 구간의 하이원추추파크와 증기기관차 모양 관광열차"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "영동선 흥전~나한정",
+      "why": "폐선 구간 이름은 이어지지 않음",
+      "direction": "인도의 세계유산 산악철도와 일본 하코네 등산철도가 산을 오를 때 쓰는 방법이라는 대표 보기",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "세계유산인 인도 다르질링 히말라야 철도에는 이 구간이 여섯 곳 있다",
+      "scope": {
+       "who": "다르질링 히말라야 철도",
+       "limit": "완전한 형태 6곳 · 나선 3곳은 별도"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "일본 하코네 등산철도에도 이 방식을 쓰는 곳이 세 곳 있다",
+      "scope": {
+       "who": "하코네 등산선",
+       "limit": "현재 노선의 3곳"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Zig_zag_(railway)&action=raw",
+      "quote": "in India, which has six full zig zags and three [[Spiral (railway)|spirals]]."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Zig_zag_(railway)&action=raw",
+      "quote": "[[Hakone Tozan Line]] has three zig zags"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "스위치",
+      "백",
+      "switchback",
+      "지그재그"
+     ],
+     "paraphrase": [
+      "방향을 바꿔 오르기",
+      "Z자"
+     ],
+     "claims": [
+      "다르질링이나 하코네에서 처음 생겼다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1265,
+    "status": "written",
+    "hint": "일본 하코네 등산철도 세 곳과 인도 다르질링 히말라야 철도 여섯 곳에서 이 방식으로 산을 오릅니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "일본 하코네 등산철도 세 곳과 인도 다르질링 히말라야 철도 여섯 곳에서 이 방식으로 산을 오릅니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 9998,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9998,
+    "hash": "46ba741a195c0a1c",
+    "grade": 2,
+    "path": "기술·의학 > 컴퓨터·인터넷 > 영상 매체",
+    "original": {
+     "question": "DVD를 대체하려고 개발한 고화질 영상용 광디스크 규격 중 HD DVD와의 경쟁에서 이긴 것은 무엇일까요?",
+     "answer": "블루레이",
+     "also": [
+      "BD",
+      "블루레이 디스크",
+      "Blu-ray",
+      "Blu-ray Disc"
+     ],
+     "hint": "경쟁 규격인 HD DVD를 재생하는 기기와 영상 타이틀은 2006년에 미국에서 출시됐습니다.",
+     "explain": "소니가 밀던 블루레이 디스크와 도시바가 밀던 HD DVD는 고화질 영상 규격 자리를 놓고 경쟁했습니다. 2008년 도시바가 HD DVD 플레이어 개발을 중단하겠다고 발표하며 사실상 승부가 났습니다."
+    },
+    "answerScope": {
+     "kind": "광디스크 규격",
+     "mustDistinguish": [
+      "HD DVD — 이긴 쪽이냐 진 쪽이냐",
+      "DVD — 후속 고화질 규격이냐"
+     ],
+     "finalAnswers": [
+      "블루레이",
+      "BD",
+      "블루레이 디스크",
+      "Blu-ray",
+      "Blu-ray Disc"
+     ]
+    },
+    "purpose": "이 답을 알면 DVD 다음 영상 디스크 규격 경쟁의 결과를 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "DVD를 대체하려 만든 광디스크 중 HD DVD를 이긴 것"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "소니 대 도시바 · 2008년 도시바 중단 발표"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "HD DVD 2006년 출시",
+      "why": "상대 출시 연도는 이어지지 않음",
+      "direction": "플레이스테이션 3 게임이 담긴 디스크, 4K 영화 디스크로도 이어졌다는 쓰임",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "소니의 플레이스테이션 3이 이 디스크 재생 장치를 주 저장 장치로 넣어 규격을 밀어 주었다",
+      "scope": {
+       "who": "플레이스테이션 3",
+       "limit": "PS3 · 경쟁 당시"
+      },
+      "certainty": "fact",
+      "causal": "PS3가 이 재생 장치를 주 저장 장치로 담아 규격을 뒷받침했다",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "4K 초고화질 영화를 담는 디스크도 이 규격을 확장한 것이다",
+      "scope": {
+       "who": "Ultra HD 판",
+       "limit": "2016년부터 나온 4K 판"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Blu-ray&action=raw",
+      "quote": "The Sony [[PlayStation 3]], which contained a Blu-ray Disc player for primary storage, helped support Blu-ray."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Blu-ray&action=raw",
+      "quote": "was released, which is an enhanced variant of Blu-ray compatible with the 4K resolution."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "블루",
+      "블루레이",
+      "Blu",
+      "BD"
+     ],
+     "paraphrase": [
+      "파란",
+      "푸른",
+      "청색",
+      "보라색 레이저",
+      "광선"
+     ],
+     "claims": [
+      "PS3 덕분만으로 이겼다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9998,
+    "status": "written",
+    "hint": "플레이스테이션 3에 이 디스크를 읽는 장치가 들어갔습니다. 4K 영화를 담는 디스크도 이 규격을 확장한 것입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "플레이스테이션 3에 이 디스크를 읽는 장치가 들어갔습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "4K 영화를 담는 디스크도 이 규격을 확장한 것입니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 12659,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12659,
+    "hash": "58fc9aa02ab18823",
+    "grade": 3,
+    "path": "기술·의학 > 항공·우주 기술 > 유인 우주 탐사",
+    "original": {
+     "question": "비행기를 자유낙하 물체와 같은 경로로 날려 탑승자가 잠시 떠 있는 느낌을 받게 하는 방식은 무엇일까요?",
+     "answer": "포물선 비행",
+     "also": [
+      "무중력 비행",
+      "감소중력 비행",
+      "포물선 궤도 비행"
+     ],
+     "hint": "영화 아폴로 13에서 배우들이 기내에 떠 있는 장면을 이 방식으로 찍었습니다.",
+     "explain": "포물선 비행은 무중력 상태를 길게 유지하지는 못합니다. 한 곡선에서 65초 동안 나는 사이에 약 25초 동안 무중력 상태를 경험합니다."
+    },
+    "answerScope": {
+     "kind": "비행 방식",
+     "mustDistinguish": [
+      "우주 비행 — 비행기로 잠깐 만드는 것이냐 궤도에 오르는 것이냐",
+      "곡예비행 — 떠 있는 느낌을 목적으로 한 비행이냐"
+     ],
+     "finalAnswers": [
+      "포물선 비행",
+      "무중력 비행",
+      "감소중력 비행",
+      "포물선 궤도 비행",
+      "파라볼릭 비행",
+      "패러볼릭 비행"
+     ]
+    },
+    "purpose": "이 답을 알면 지구에서 우주 같은 상태를 잠깐 만드는 방법을 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "비행기를 자유낙하 물체와 같은 경로로 날려 잠시 떠 있게 하는 방식"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "65초 곡선에서 약 25초"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "아폴로 13 촬영",
+      "why": "일화는 이어지지 않음",
+      "direction": "우주비행사 훈련에 쓰이고, 메스꺼움 때문에 \"구토 혜성\"이라 불리는 비행기의 장면",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "탑승자의 약 3분의 2가 메스꺼움을 겪어 이 비행기에는 \"구토 혜성\"이라는 별명이 붙었다",
+      "scope": {
+       "who": "이 비행에 타는 승객과 비행기",
+       "limit": "비공식 별명 · 비율은 대략"
+      },
+      "certainty": "fact",
+      "causal": "승객 약 3분의 2가 멀미로 메스꺼워해 별명이 붙었다",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "우주비행사가 떠 있는 상태에서 움직이는 연습을 하는 데 쓰인다",
+      "scope": {
+       "who": "우주비행사 훈련",
+       "limit": "훈련 · 연구 · 영화 촬영 가운데 하나"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Reduced-gravity_aircraft&action=raw",
+      "quote": "In about two thirds of the passengers, these flights produce [[nausea]] due to [[airsickness]], giving the plane its nickname \"vomit comet\"."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Reduced-gravity_aircraft&action=raw",
+      "quote": "This aircraft is used to train astronauts in zero-g maneuvers"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "포물선",
+      "파라볼",
+      "패러볼",
+      "무중력",
+      "감소중력",
+      "parabol"
+     ],
+     "paraphrase": [
+      "곡선 비행",
+      "둥글게 솟았다 떨어지는",
+      "저중력"
+     ],
+     "claims": [
+      "모든 승객이 토한다",
+      "우주에 다녀오는 비행이다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12659,
+    "status": "written",
+    "hint": "우주비행사 훈련에 쓰이는 이 비행기는 탑승자 셋 중 두 명꼴로 멀미를 해 ‘구토 혜성’이라고도 불립니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "우주비행사 훈련에 쓰이는 이 비행기는 탑승자 셋 중 두 명꼴로 멀미를 해 ‘구토 혜성’이라고도 불립니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 1946,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1946,
+    "hash": "bf533b8e0e359905",
+    "grade": 3,
+    "path": "기술·의학 > 자동차·교통 > 자동차 구조·용어",
+    "original": {
+     "question": "빗길을 빠르게 달릴 때 타이어와 노면 사이에 물막이 생겨 접지력을 잃고 미끄러지는 현상을 무엇이라고 할까요?",
+     "answer": "하이드로플레이닝",
+     "also": [
+      "수막현상"
+     ],
+     "hint": "타이어 홈이 닳거나 고인 물이 깊을수록 위험이 커집니다.",
+     "explain": "이 현상의 공학적 연구는 1960년대 초 항공기 분야에서 시작됐으며, NASA 랭글리 연구 센터가 젖은 활주로 사고 원인을 분석했습니다."
+    },
+    "answerScope": {
+     "kind": "타이어 미끄러짐 현상",
+     "mustDistinguish": [
+      "빙판 미끄러짐 — 물막 때문이냐",
+      "일반적인 젖은 노면 미끄럼 — 타이어가 노면에서 뜨느냐"
+     ],
+     "finalAnswers": [
+      "수막현상",
+      "아쿠아플래닝",
+      "하이드로플레이닝"
+     ]
+    },
+    "purpose": "이 답을 알면 빗길에서 갑자기 조향이 안 먹는 까닭을 알고 대처할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "빗길 고속 주행 때 타이어와 노면 사이 물막으로 접지력을 잃는 현상"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1960년대 초 항공기 분야 연구 · NASA 랭글리의 젖은 활주로 분석"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "타이어 홈과 고인 물",
+      "why": "질문의 장면을 되풀이",
+      "direction": "핸들에 전해지던 감각이 갑자기 헐거워지는 순간, 그리고 활주로에 가는 홈을 새기는 대비책",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "직진 중에 이 현상이 시작되면 차가 살짝 헐거워진 듯한 느낌이 들 수 있고, 평소의 노면 감각이 갑자기 줄 수 있다",
+      "scope": {
+       "who": "직진 중인 차량의 운전자",
+       "limit": "느낄 수 있다 — 항상은 아님"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "활주로에 가는 홈을 파 두면 이것을 막을 수 있다",
+      "scope": {
+       "who": "비행기 활주로",
+       "limit": "활주로의 홈 파기"
+      },
+      "certainty": "fact",
+      "causal": "홈이 물을 흩어지게 해 이 현상 가능성을 줄인다",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Aquaplaning&action=raw",
+      "quote": "If the vehicle is traveling straight, it may begin to feel slightly loose."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Aquaplaning&action=raw",
+      "quote": "Thin grooves are cut in the concrete which allows for water to be dissipated"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "수막",
+      "아쿠아",
+      "하이드로",
+      "플레이닝",
+      "aquaplan",
+      "hydroplan"
+     ],
+     "paraphrase": [
+      "물 위",
+      "물에 뜨",
+      "물막"
+     ],
+     "claims": [
+      "이 느낌이 반드시 먼저 온다",
+      "홈 파기만으로 완전히 막는다",
+      "타이어 홈 이야기 반복"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1946,
+    "status": "written",
+    "hint": "직진 중에 노면의 감각이 갑자기 희미해질 수 있습니다. 활주로에 가는 홈을 파서 물을 흩어지게 하는 것도 이 현상을 줄이는 방법입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "직진 중에 노면의 감각이 갑자기 희미해질 수 있습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "활주로에 가는 홈을 파서 물을 흩어지게 하는 것도 이 현상을 줄이는 방법입니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 6770,
+   "newIs": {
+    "hint": "X",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6770,
+    "hash": "18d16e398dde1934",
+    "grade": 2,
+    "path": "문화·예술 > 공연·연극·뮤지컬 > 무용·발레",
+    "original": {
+     "question": "1880년대 아르헨티나와 우루과이의 라플라타강 항구 동네에서 생겨난 짝 춤은 무엇일까요?",
+     "answer": "탱고",
+     "also": [
+      "탱고 춤",
+      "땅고"
+     ],
+     "hint": "두 나라가 공동 신청해 2009년 유네스코 인류무형문화유산에 올랐습니다.",
+     "explain": "무용수 아인이 교황 비오 11세 앞에서 춤을 췄다는 이야기가 전합니다. 다만 확인된 사실이 아니라 전설로 소개하는 출처도 있습니다."
+    },
+    "answerScope": {
+     "kind": "짝 춤의 한 갈래",
+     "mustDistinguish": [
+      "밀롱가 — 섞인 뿌리 중 하나",
+      "왈츠 · 플라멩코 — 라플라타강 유역의 짝 춤이냐"
+     ],
+     "finalAnswers": [
+      "탱고",
+      "탱고 춤",
+      "땅고"
+     ]
+    },
+    "purpose": "이 답을 알면 아르헨티나 · 우루과이에서 나온 춤의 음악과 자세를 알아보고 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "1880년대 아르헨티나 · 우루과이 라플라타강 항구 동네의 짝 춤"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "2009 유네스코 등재",
+      "why": "연도와 공동 신청은 춤을 데려오지 않음",
+      "direction": "주름상자 악기 반도네온의 음색과 가슴을 맞대고 추는 자세",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "아인과 교황 일화",
+      "why": "일화뿐 · \"전합니다\" 말투",
+      "direction": "일화를 빼고 밀롱가 · 콘트라단사 · 칸돔베가 어우러진 뿌리와 항구 술집에서 추던 배경",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "독일에서 생긴 주름상자 악기 반도네온이 이 춤의 음악에 들어와 핵심 편성을 이뤘다",
+      "scope": {
+       "who": "이 춤의 음악(반도네온 연주)",
+       "limit": "음악 · 모든 곡에 쓰인다는 뜻은 아님"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "아르헨티나식은 두 사람의 가슴을 맞대는 가까운 포옹 자세로 춘다",
+      "scope": {
+       "who": "아르헨티나식 자세",
+       "limit": "열린 포옹 방식도 있음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "아르헨티나의 밀롱가, 스페인-쿠바의 콘트라단사, 우루과이의 칸돔베가 어우러져 가난한 항구 지역에서 태어났다",
+      "scope": {
+       "who": "이 춤의 뿌리",
+       "limit": "형성 과정의 설명"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "악단을 고용한 항구의 술집 같은 곳에서 손님을 즐겁게 하려고 자주 추었다",
+      "scope": {
+       "who": "초기 유행 장소",
+       "limit": "초기 · \"술집이나 매춘굴\"이라 적음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Bandoneon&action=raw",
+      "quote": "The bandoneon was introduced to tango music with prominent composers and bandoneonists"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tango&action=raw",
+      "quote": "connect either chest-to-chest (Argentine tango)"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%83%B1%EA%B3%A0&action=raw",
+      "quote": "우루과이의 [[칸돔베]] 축제가 어우러져 이들 국가의 빈곤한 항구 지역에서 탄생했다"
+     },
+     {
+      "id": "S4",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%83%B1%EA%B3%A0&action=raw",
+      "quote": "손님들을 즐겁게 하기 위해 악단을 고용한 항구의 술집"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "탱고",
+      "땅고",
+      "tango"
+     ],
+     "paraphrase": [
+      "아르헨티나의 대표 춤"
+     ],
+     "claims": [
+      "교황 일화를 사실로 쓰기",
+      "칸돔베가 아프리카계라는 내용(이 문서 대목에 없음)",
+      "모든 연주에 반도네온이 있다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6770,
+    "status": "written",
+    "hint": "주름상자 악기 반도네온이 반주에서 큰 몫을 하고, 아르헨티나식으로 출 때는 두 사람이 가슴을 맞대기도 합니다.",
+    "explain": "탱고에는 아르헨티나의 밀롱가, 스페인과 쿠바의 콘트라단사, 우루과이의 칸돔베가 어우러져 있습니다. 초기에는 악단을 고용한 항구의 술집에서 손님들을 즐겁게 하려고 이 춤을 자주 췄습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "주름상자 악기 반도네온이 반주에서 큰 몫을 하고, 아르헨티나식으로 출 때는 두 사람이 가슴을 맞대기도 합니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "탱고에는 아르헨티나의 밀롱가, 스페인과 쿠바의 콘트라단사, 우루과이의 칸돔베가 어우러져 있습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "초기에는 악단을 고용한 항구의 술집에서 손님들을 즐겁게 하려고 이 춤을 자주 췄습니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 3248,
+   "newIs": {
+    "hint": "Y",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 3248,
+    "hash": "c43ea01c8989d240",
+    "grade": 3,
+    "path": "문화·예술 > 공연·연극·뮤지컬 > 연극 사조·연출",
+    "original": {
+     "question": "입센의 근대극과 이어지며, 무대 위에 실제 삶을 재현하되 관객 쪽 벽만 없는 듯 꾸미는 연극 사조는 무엇일까요?",
+     "answer": "사실주의",
+     "also": [
+      "리얼리즘",
+      "사실주의 연극",
+      "리얼리즘 연극",
+      "사실주의극"
+     ],
+     "hint": "연극에서는 1870년대쯤 시작된 흐름입니다.",
+     "explain": "이 사조와 이어지는 '제4의 벽' 생각은 흔히 디드로에게 돌립니다. 그는 1758년 배우가 무대 앞에 큰 벽이 있다고 여기고 연기해야 한다고 썼습니다."
+    },
+    "answerScope": {
+     "kind": "연극 사조",
+     "mustDistinguish": [
+      "자연주의 — 있는 그대로 그리기에 더해 유전 · 환경 같은 원인을 과학처럼 밝히려 하느냐"
+     ],
+     "finalAnswers": [
+      "사실주의",
+      "리얼리즘",
+      "사실주의 연극",
+      "리얼리즘 연극",
+      "사실주의극"
+     ]
+    },
+    "purpose": "이 답을 알면 연극에서 일상 말투와 진짜 방 같은 무대가 어디서 왔는지 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "입센 근대극 · 무대에 실제 삶 재현 · 관객 쪽 벽만 없는 듯한 사조"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "1870년대 시작",
+      "why": "자연주의에도 맞음",
+      "direction": "웅변 대신 일상 말투의 연기, 체호프의 잡담 속 감정 — 유전 · 환경 이야기는 쓰지 않기",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "흔히 디드로에게 돌립니다",
+      "why": "번역 투",
+      "direction": "디드로가 처음 말한 것으로 흔히 여겨진다고 우리말답게 풀고 1758년의 주문을 이어 붙이기",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "예전의 웅변하듯 읊는 연기 대신, 일상의 가정 속 말과 몸짓을 담을 새 연기법이 필요해졌다",
+      "scope": {
+       "who": "이 사조의 연기",
+       "limit": "19세기 말 연기의 변화"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "체호프의 《갈매기》는 일상의 잡담으로 감정을 은근히 드러냈고, 모스크바 예술극장의 새 연출로 알려졌다",
+      "scope": {
+       "who": "체호프 《갈매기》와 모스크바 예술극장",
+       "limit": "이 작품 · 이 공연"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "디드로는 1758년 배우와 작가가 무대 앞에 거대한 벽이 있다고 상상하고 막이 오르지 않은 듯 행동해야 한다고 썼다",
+      "scope": {
+       "who": "디드로의 1758년 글",
+       "limit": "\"제4의 벽\"이라는 이름은 그 뒤에 붙음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "이 생각은 흔히 디드로가 처음 말한 것으로 여겨진다",
+      "scope": {
+       "who": "제4의 벽 개념의 유래",
+       "limit": "흔히 그렇게 본다"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Realism_(theatre)&action=raw",
+      "quote": "A new type of acting was required to replace the declamatory conventions of the [[well-made play]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Realism_(theatre)&action=raw",
+      "quote": "Whereas the subtle expression of emotion in [[Anton Chekhov]]'s ''[[The Seagull]]'' through everyday small-talk had initially gone unappreciated"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Fourth_wall&action=raw",
+      "quote": "imagine a huge wall across the front of the stage, separating you from the audience, and behave exactly as if the curtain had never risen"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Fourth_wall&action=raw",
+      "quote": "The concept is often attributed to philosopher, critic and dramatist"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "사실주의",
+      "리얼리즘",
+      "realism",
+      "사실",
+      "리얼"
+     ],
+     "paraphrase": [
+      "있는 그대로",
+      "현실을 그대로",
+      "현실적"
+     ],
+     "claims": [
+      "체호프가 이 사조를 처음 만들었다",
+      "디드로가 \"제4의 벽\"이라는 말을 지었다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 3248,
+    "status": "written",
+    "hint": "웅변하듯 대사를 읊던 배우들에게 집에서 쓰는 평소 말투와 몸짓이 필요해졌습니다. 체호프의 《갈매기》에서는 잡담 속에 감정이 은근히 드러납니다.",
+    "explain": "디드로는 1758년 배우와 작가에게 무대 앞에 거대한 벽이 있다고 상상하고 막이 아직 오르지 않은 듯 행동하라고 썼습니다. 흔히 이 생각을 처음 제시한 사람으로 디드로를 꼽지만, ‘제4의 벽’이라는 이름은 나중에 붙었습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "웅변하듯 대사를 읊던 배우들에게 집에서 쓰는 평소 말투와 몸짓이 필요해졌습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "체호프의 《갈매기》에서는 잡담 속에 감정이 은근히 드러납니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "디드로는 1758년 배우와 작가에게 무대 앞에 거대한 벽이 있다고 상상하고 막이 아직 오르지 않은 듯 행동하라고 썼습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "흔히 이 생각을 처음 제시한 사람으로 디드로를 꼽지만, ‘제4의 벽’이라는 이름은 나중에 붙었습니다.",
+       "f": [
+        "F3",
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 8815,
+   "newIs": {
+    "hint": "Y",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 8815,
+    "hash": "b686113ea1effb0d",
+    "grade": 2,
+    "path": "문화·예술 > 공연·연극·뮤지컬 > 공연 용어·유명 극장",
+    "original": {
+     "question": "무대에 나가기 직전 행운을 빈다는 뜻으로 배우나 연주자에게 건네는 영어 관용구는 무엇일까요?",
+     "answer": "브레이크 어 레그",
+     "also": [
+      "다리 부러져라",
+      "브레이크 어 래그"
+     ],
+     "hint": "오디션을 앞둔 사람에게도 건네는 말입니다.",
+     "explain": "이 표현은 글자 그대로 상대에게 바라는 일을 말한 것이 아닙니다. 공연을 잘 마치길 바란다는 뜻을 반대로 들리는 말에 담지만, 그런 말을 하게 된 정확한 유래는 알려져 있지 않습니다."
+    },
+    "answerScope": {
+     "kind": "행운을 비는 영어 관용구",
+     "mustDistinguish": [
+      "토이 토이 토이 · 메르드 — 영어 관용구냐",
+      "Good luck — 직접 비는 말이냐"
+     ],
+     "finalAnswers": [
+      "브레이크 어 레그",
+      "브레이크 어 래그",
+      "Break a leg"
+     ]
+    },
+    "purpose": "이 답을 알면 공연 앞에서 \"행운\"을 바로 말하지 않는 극장 관습을 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "무대 직전 배우 · 연주자에게 행운을 비는 영어 관용구"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "오디션 앞에서도",
+      "why": "질문 장면을 되풀이",
+      "direction": "같은 자리에서 오페라 가수와 무용수가 쓰는 다른 주문과 견주기",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "글자 그대로 … 말한 것이 아닙니다",
+      "why": "번역 투",
+      "direction": "행운을 바로 말하면 재수 없다는 극장 미신으로 쉽게 풀고, 왜 그 신체 부위인지는 모른다는 말이나 독일어 설 하나",
+      "uses": [
+       "F3",
+       "F4",
+       "F5"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "같은 뜻으로 오페라 가수들은 \"토이 토이 토이\"라고 말하며 나무를 두드리곤 한다",
+      "scope": {
+       "who": "오페라 가수의 관습",
+       "limit": "성악 쪽 · 두드리는 동작은 흔히"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "직업 무용수들은 이 말 대신 프랑스어 욕설 \"메르드\"를 외친다",
+      "scope": {
+       "who": "직업 무용수",
+       "limit": "영문 문서의 서술 · 연극인도 함께 쓰기도 함"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "공연자에게 대놓고 행운을 빌면 오히려 불운을 부른다는 미신이 있어 반대로 들리는 말로 돌려 말한다고들 설명한다",
+      "scope": {
+       "who": "극장 미신",
+       "limit": "1950년대 이후 자료들의 설명 — 확정 아님"
+      },
+      "certainty": "claim",
+      "causal": "대놓고 행운을 빌면 불운하다는 미신 때문에 반대 말이 생겼다고 자료들이 설명한다",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "왜 하필 다리와 골절인지는 분명하지 않다",
+      "scope": {
+       "who": "이 표현의 유래",
+       "limit": "불확실"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "explain",
+      "text": "독일에는 비행사들이 \"목과 다리가 부러져라\" 하고 행운을 빌던 비슷한 말이 있었고, 여기서 왔다는 설이 있다",
+      "scope": {
+       "who": "독일어 Hals- und Beinbruch 설",
+       "limit": "설 — 영어 표현과의 관계는 확정 아님"
+      },
+      "certainty": "legend",
+      "causal": "없음",
+      "sourceId": "S5"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Break_a_leg&action=raw",
+      "quote": "Opera singers use ''[[Toi toi toi]]''"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Break_a_leg&action=raw",
+      "quote": "Professional dancers do not wish each other good luck by saying \"break a leg\"; instead they exclaim ''[[merde]]''"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Break_a_leg&action=raw",
+      "quote": "Sources from then onwards contend that the expression reflects a [[superstition]] that directly wishing a performer \"good luck\" would be considered bad luck"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Break_a_leg&action=raw",
+      "quote": "The exact reason why the expression focuses on a bone fracture or a leg, however, remains uncertain."
+     },
+     {
+      "id": "S5",
+      "url": "https://en.wikipedia.org/w/index.php?title=Break_a_leg&action=raw",
+      "quote": "A phrase with a similar meaning appears in the German language by World War I"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "브레이크",
+      "레그",
+      "break",
+      "leg",
+      "다리",
+      "부러"
+     ],
+     "paraphrase": [
+      "뼈가 부러지",
+      "골절",
+      "넘어지"
+     ],
+     "claims": [
+      "유래를 하나로 확정",
+      "엘리자베스 시대 의자 다리설 등 민간설을 사실로"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 8815,
+    "status": "written",
+    "hint": "오페라 가수가 나무를 두드리며 ‘토이 토이 토이’라고 하거나 무용수가 ‘메르드’라고 외칠 때와 같은 뜻입니다.",
+    "explain": "극장에는 공연자에게 대놓고 행운을 빌면 오히려 불운을 부른다는 미신이 있습니다. 그래서 일부러 반대로 들리는 말을 쓴다고들 하지만, 왜 하필 다리를 다치라는 말인지는 확실하지 않습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "오페라 가수가 나무를 두드리며 ‘토이 토이 토이’라고 하거나 무용수가 ‘메르드’라고 외칠 때와 같은 뜻입니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "극장에는 공연자에게 대놓고 행운을 빌면 오히려 불운을 부른다는 미신이 있습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "그래서 일부러 반대로 들리는 말을 쓴다고들 하지만, 왜 하필 다리를 다치라는 말인지는 확실하지 않습니다.",
+       "f": [
+        "F3",
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  }
+ ]
+}

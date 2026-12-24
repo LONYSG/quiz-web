@@ -1,0 +1,2921 @@
+{
+ "rev": "r4",
+ "batch": "review-11-2",
+ "cards": [
+  {
+   "id": 8026,
+   "newIs": {
+    "question": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 8026,
+    "hash": "c262ef1674d0cc14",
+    "grade": 3,
+    "path": "한국 > 한국 방송·예능 > 예능 프로그램",
+    "original": {
+     "question": "🎖️🥾🏕️🥵 — 이모지가 나타내는 예능·TV 프로그램은?",
+     "answer": "진짜 사나이",
+     "also": [],
+     "hint": "2013년 MBC 연예인 군대 체험 예능",
+     "explain": "이모지: 군인 · 군화 · 야영 · 힘든 훈련"
+    },
+    "answerScope": {
+     "kind": "연예인이 군대를 체험한 TV 예능 제목",
+     "mustDistinguish": [
+      "강철부대 — 특수부대 출신이 겨루는 서바이벌이냐, 연예인의 병영 체험이냐"
+     ],
+     "finalAnswers": [
+      "진짜 사나이"
+     ]
+    },
+    "purpose": "2010년대 군대 예능과 그 뒤의 특수부대 서바이벌을 가려 말할 때 흐름을 설명할 수 있다",
+    "rewrite": [
+     "question"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "question"
+    ],
+    "locked": [
+     {
+      "field": "hint",
+      "keepsWhat": "2013년 MBC의 연예인 군대 체험 예능이라는 연도 · 방송사"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "이모지 넷의 풀이(군인 · 군화 · 야영 · 힘든 훈련)"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "범위",
+      "text": "",
+      "why": "군대 이모지만으로는 특수부대 서바이벌도 걸린다",
+      "direction": "이모지에 🎤 · 🌟처럼 연예인을 뜻하는 그림을 하나 섞고 형식(이모지 나열 — 프로그램은?)은 유지. F1 · F2의 연예인 입대 체험이 F3의 특수부대 대결과 갈리게",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "출연자들이 국군 부대에 머물며 병영 훈련을 체험하는 프로그램이다",
+      "scope": {
+       "who": "이 프로그램",
+       "limit": "2013~2016년 방송분"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "연예인들이 갑자기 훈련소에 입대해 군사훈련을 받는 내용이었다",
+      "scope": {
+       "who": "이 프로그램",
+       "limit": "방송 설정을 설명한 기사"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "강철부대는 특수부대 출신 대원들이 중심이 되는 예능이다",
+      "scope": {
+       "who": "채널A 강철부대",
+       "limit": "시즌1 당시 기사"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A7%84%EC%A7%9C_%EC%82%AC%EB%82%98%EC%9D%B4_(%ED%85%94%EB%A0%88%EB%B9%84%EC%A0%84_%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8)&action=raw",
+      "quote": "출연자들이 [[대한민국 국군]] 예하의 부대를 05박 06일 간 머물며, 병영 훈련을 체험하는 프로그램이다"
+     },
+     {
+      "id": "S2",
+      "url": "https://www.dailian.co.kr/news/view/1094673/",
+      "quote": "연예인들이 갑자기 훈련소에 입대해 군사훈련을 받는 내용이었는데"
+     },
+     {
+      "id": "S3",
+      "url": "https://www.dailian.co.kr/news/view/979402/",
+      "quote": "특수부대 출신 대원들이 중심이 돼"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "사나이"
+     ],
+     "paraphrase": [
+      "진짜 남자",
+      "참된 남자"
+     ],
+     "claims": [
+      "시청률 수치"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 8026,
+    "status": "written",
+    "question": "🌟➡️🎖️🥾🏕️🥵 — 스타들이 훈련소에 입소해 군사훈련을 받는 이 TV 예능은 무엇일까요?",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "🌟➡️🎖️🥾🏕️🥵 — 스타들이 훈련소에 입소해 군사훈련을 받는 이 TV 예능은 무엇일까요?",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ]
+  },
+  {
+   "id": 7896,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 7896,
+    "hash": "7d0bfcc2304122a9",
+    "grade": 2,
+    "path": "한국 > 한국 영화·드라마 > 2000년대 이후 한국 영화",
+    "original": {
+     "question": "🌱🚜🏚️🇺🇸 — 이모지가 나타내는 한국 영화는?",
+     "answer": "미나리",
+     "also": [],
+     "hint": "2020년 윤여정이 오스카 상을 받은 가족 영화",
+     "explain": "이모지: 미나리 싹 · 트랙터 · 이민자의 집 · 미국"
+    },
+    "answerScope": {
+     "kind": "한국계 이민 가족을 그린 영화 제목",
+     "mustDistinguish": [
+      "윤여정의 다른 영화 — 오스카 여우조연상을 안긴 작품"
+     ],
+     "finalAnswers": [
+      "미나리"
+     ]
+    },
+    "purpose": "윤여정의 아카데미 수상을 이야기할 때 어느 영화였는지 말할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "hint"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "새싹 · 트랙터 · 낡은 집 · 미국 이모지와 한국 영화라는 갈래"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "이모지 풀이(싹 · 트랙터 · 이민자의 집 · 미국)"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "사실",
+      "text": "2020년 윤여정이 오스카 상을 받은",
+      "why": "2020년은 영화의 해이고 수상은 2021년이다",
+      "direction": "윤여정이 2021년 아카데미 여우조연상을 받은 가족 영화라는 뼈대로 연도만 바로잡기(F1). 필요하면 F2의 아칸소 이주 가정을 덧붙이기",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "윤여정이 여우조연상을 받은 제93회 아카데미 시상식은 2021년 4월 25일에 열렸다",
+      "scope": {
+       "who": "제93회 아카데미",
+       "limit": "시상식 날짜(미국 시간)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "영화는 1983년 미국 아칸소주로 옮겨 간 한인 가정의 이야기다",
+      "scope": {
+       "who": "이 영화",
+       "limit": "영화 속 배경"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%9C93%ED%9A%8C_%EC%95%84%EC%B9%B4%EB%8D%B0%EB%AF%B8%EC%83%81&action=raw",
+      "quote": "2021년 4월 25일, [[미국]] [[캘리포니아주]] [[로스앤젤레스]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%AF%B8%EB%82%98%EB%A6%AC_(%EC%98%81%ED%99%94)&action=raw",
+      "quote": "[[1983년]]에 미국 아칸소 주로 이주한 한인 가정의 이야기를 주제로 하고 있다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "미나리"
+     ],
+     "paraphrase": [
+      "물가에서 자라는 채소",
+      "향긋한 나물"
+     ],
+     "claims": [
+      "2020년에 오스카를 받았다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 7896,
+    "status": "written",
+    "hint": "1983년 아칸소주로 이주한 한인 가족의 이야기입니다. 윤여정은 이 영화로 2021년 아카데미 여우조연상을 받았습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "1983년 아칸소주로 이주한 한인 가족의 이야기입니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "윤여정은 이 영화로 2021년 아카데미 여우조연상을 받았습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "hint"
+   ]
+  },
+  {
+   "id": 8723,
+   "newIs": {
+    "hint": "Y",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 8723,
+    "hash": "80a539b73e5f7b4e",
+    "grade": 1,
+    "path": "한국 > 한국 음식 > 밥·국·찌개",
+    "original": {
+     "question": "밀가루 반죽을 칼로 썰어 만든 면을 육수에 끓여 먹는 요리는 무엇일까요?",
+     "answer": "칼국수",
+     "also": [],
+     "hint": "조개부터 닭이나 사골까지 육수를 내는 재료가 다양합니다.",
+     "explain": "조선시대에는 국수가 양반들이 먹던 고급 음식이었습니다. 한국전쟁 때에는 국수를 만드는 재료인 밀가루가 미국에서 구호식량으로 대량으로 들어왔습니다."
+    },
+    "answerScope": {
+     "kind": "국수 요리 이름",
+     "mustDistinguish": [
+      "수제비 — 반죽을 뜯느냐 썰어 면을 뽑느냐",
+      "잔치국수 — 면을 삶아 헹궈 장국에 마느냐"
+     ],
+     "finalAnswers": [
+      "칼국수"
+     ]
+    },
+    "purpose": "수제비 · 잔치국수와 견줘 한국의 밀가루 음식이 퍼진 배경을 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "hint",
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "밀가루 반죽을 칼로 썬 면을 육수에 끓여 먹는다는 것"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "",
+      "why": "육수 재료가 여럿이라는 말은 다른 국물 요리에도 맞는다",
+      "direction": "F1의 수제비와 견주는 길, 거기에 F3의 걸쭉해지는 국물이나 F2의 곁들임을 얹기",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "",
+      "why": "해설이 국수 · 밀가루 이야기뿐이고 정답과 잇는 말이 없다",
+      "direction": "원문 두 문장은 살리고 F4로 구호 밀가루와 이 음식의 확산을 잇기",
+      "uses": [
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "수제비와는 조리 방법만 다른 음식이다",
+      "scope": {
+       "who": "이 음식",
+       "limit": "반죽 · 국물 방식의 견줌"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "매콤한 겉절이를 곁들여 내는 집이 있다",
+      "scope": {
+       "who": "고기 육수를 쓰는 유명 맛집 사례",
+       "limit": "일부 식당"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "면을 육수와 함께 끓여 국물에 전분기가 묻어난다",
+      "scope": {
+       "who": "이 음식",
+       "limit": "끓이는 방식 일반"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "한국전쟁 때 미국에서 구호식량으로 들어온 밀가루를 이용해 이 음식이 전국에 널리 퍼졌다",
+      "scope": {
+       "who": "한국",
+       "limit": "한국전쟁 이후"
+      },
+      "certainty": "claim",
+      "causal": "구호 밀가루를 이용해 부엌에서 간단히 해 먹을 수 있어 널리 퍼졌다",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B9%BC%EA%B5%AD%EC%88%98&action=raw",
+      "quote": "[[수제비]]하고 조리 방법만 다르다"
+     },
+     {
+      "id": "S2",
+      "url": "https://www.wikitree.co.kr/articles/1032504",
+      "quote": "매콤한 겉절이와 함께 먹는 고기 육수 칼국수"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B9%BC%EA%B5%AD%EC%88%98&action=raw",
+      "quote": "면을 육수와 함께 끓여내 국물에 전분기가 묻어나는 것이 특징이다"
+     },
+     {
+      "id": "S4",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B9%BC%EA%B5%AD%EC%88%98&action=raw",
+      "quote": "칼로 밀가루 반죽을 잘라서 국수를 해먹을 수 있는 칼국수가 전국적으로 널리 퍼지게 되었다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "칼국",
+      "칼제비"
+     ],
+     "paraphrase": [
+      "칼로 썬 국수",
+      "칼로 자른 면"
+     ],
+     "claims": [
+      "칼국수가 전쟁 뒤에 처음 생겼다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 8723,
+    "status": "written",
+    "hint": "수제비와는 조리법만 다릅니다. 면에서 전분이 우러나 국물이 걸쭉해집니다.",
+    "explain": "한국어 위키백과는 칼국수가 전국에 퍼진 배경으로 한국전쟁 때 미국에서 구호식량으로 들어온 밀가루를 꼽습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "수제비와는 조리법만 다릅니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "면에서 전분이 우러나 국물이 걸쭉해집니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "한국어 위키백과는 칼국수가 전국에 퍼진 배경으로 한국전쟁 때 미국에서 구호식량으로 들어온 밀가루를 꼽습니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint",
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 10241,
+   "newIs": {
+    "hint": "Y",
+    "question": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 10241,
+    "hash": "6eedcd8d5f39a7c9",
+    "grade": 3,
+    "path": "한국 > 한국 영화·드라마 > 2000년대 이후 한국 영화",
+    "original": {
+     "question": "장준환이 각본과 연출을 맡은 2003년 한국 SF 블랙코미디 영화는 무엇일까요?",
+     "answer": "지구를 지켜라!",
+     "also": [],
+     "hint": "개봉 10주년을 맞아 사진작가 오형근의 새 포스터가 나왔습니다.",
+     "explain": "「지구를 지켜라!」는 포스터가 가벼운 코미디를 연상시켜 영화가 저평가됐다는 평을 들었습니다. 그래서 홍보가 작품의 가치를 제대로 전달하지 못한 사례로 거론됩니다."
+    },
+    "answerScope": {
+     "kind": "한국 영화 제목",
+     "mustDistinguish": [
+      "장준환의 다른 영화 · 외계인 소재 영화 — 납치극과 화학회사 사장"
+     ],
+     "finalAnswers": [
+      "지구를 지켜라!"
+     ]
+    },
+    "purpose": "흥행에는 실패했지만 다시 평가받은 2000년대 한국 영화를 말할 때 어떤 이야기였는지 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "question"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "explain",
+      "keepsWhat": "포스터가 가벼운 코미디를 떠올리게 해 저평가됐고 홍보 실패 사례로 거론된다는 이야기"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "Q1",
+      "text": "",
+      "why": "감독 · 연도를 빼면 갈래만 남아 떠올릴 줄거리가 없다",
+      "direction": "F1의 납치극(외계인 침공을 믿는 청년 · 화학회사 사장)을 질문에 넣기. 주의: 줄거리를 옮길 때 제목에 든 낱말은 쓰지 말고 외계인의 침공 · 세상의 멸망으로 바꿔 말하기",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "10주년 새 포스터 이야기는 답으로 이어지지 않는다",
+      "direction": "F2의 때밀이 · 물파스 고문 장면으로(영화를 본 사람의 강한 기억). F3의 두 주연은 보조",
+      "uses": [
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "청년 병구는 외계인이 지구를 멸망시키려 한다고 믿고 유제화학 사장 강만식을 그 책임자로 여겨 납치한다",
+      "scope": {
+       "who": "영화 속 병구",
+       "limit": "영화의 설정"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "병구는 사장을 의자에 묶고 머리를 밀고 때밀이로 발등을 벗긴 뒤 물파스를 바른다",
+      "scope": {
+       "who": "영화 속 장면",
+       "limit": "개봉 당시 기사의 묘사"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "신하균과 백윤식이 주연이다",
+      "scope": {
+       "who": "이 영화",
+       "limit": "주연"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A7%80%EA%B5%AC%EB%A5%BC_%EC%A7%80%EC%BC%9C%EB%9D%BC!&action=raw",
+      "quote": "유제화학 사장 강만식이 그 최고 책임자임을 확신하고 그를 납치한다"
+     },
+     {
+      "id": "S2",
+      "url": "https://www.seoul.co.kr/news/2003/03/28/20030328027001",
+      "quote": "때밀이로 발등의 피부를 벗겨 그 위에 물파스를 바른다"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A7%80%EA%B5%AC%EB%A5%BC_%EC%A7%80%EC%BC%9C%EB%9D%BC!&action=raw",
+      "quote": "| 주연     = [[신하균]], [[백윤식]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "지구",
+      "지켜",
+      "지키"
+     ],
+     "paraphrase": [
+      "행성을 지",
+      "별을 구하"
+     ],
+     "claims": [
+      "10주년 새 포스터가 오형근 작품이라는 말",
+      "관객 수"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 10241,
+    "status": "written",
+    "question": "외계인이 세상을 멸망시키려 한다고 믿는 청년이 화학회사 사장을 납치합니다. 이 납치극을 그린 한국 SF 블랙코미디 영화는 무엇일까요?",
+    "hint": "신하균과 백윤식이 주연을 맡았습니다. 청년이 사장의 발등을 때밀이로 문지른 뒤 물파스를 바르는 장면이 나옵니다.",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "외계인이 세상을 멸망시키려 한다고 믿는 청년이 화학회사 사장을 납치합니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "이 납치극을 그린 한국 SF 블랙코미디 영화는 무엇일까요?",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "hint": [
+      {
+       "s": "신하균과 백윤식이 주연을 맡았습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "청년이 사장의 발등을 때밀이로 문지른 뒤 물파스를 바르는 장면이 나옵니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 6623,
+   "newIs": {
+    "hint": "Y",
+    "question": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6623,
+    "hash": "feedf20e54e7c533",
+    "grade": 1,
+    "path": "한국 > 한국 음식 > 밥·국·찌개",
+    "original": {
+     "question": "평양에서 메밀국수를 찬 동치미 국물이나 고기 육수에 말아 먹는 방식으로 알려진 한국의 국수 요리는 무엇일까요?",
+     "answer": "냉면",
+     "also": [
+      "랭면"
+     ],
+     "hint": "고종은 대한문 밖 국숫집에서 배달시켜 편육·배·잣을 얹어 먹었다고 전합니다.",
+     "explain": "『동국세시기』에는 여름이 아닌 동짓달의 계절 음식으로 소개되어 있습니다."
+    },
+    "answerScope": {
+     "kind": "국수 요리 이름",
+     "mustDistinguish": [
+      "막국수 · 밀면 — 평양식 · 함흥식 갈래가 있느냐"
+     ],
+     "finalAnswers": [
+      "냉면",
+      "랭면"
+     ]
+    },
+    "purpose": "평양식과 함흥식의 차이를 말할 때 두 가지가 같은 음식의 갈래임을 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "question"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "question"
+    ],
+    "locked": [
+     {
+      "field": "explain",
+      "keepsWhat": "『동국세시기』가 동짓달의 계절 음식으로 소개한다는 것"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "범위",
+      "text": "",
+      "why": "평양 방식으로 좁혀 묻고 있다",
+      "direction": "F1의 차게 먹는 평양식 물 쪽과 F2의 함흥식 비빔 쪽이 함께 이름난 국수라는 넓은 질문으로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "voice",
+      "text": "얹어 먹었다고 전합니다",
+      "why": "전해지는 이야기인데 말끝이 어색하다",
+      "direction": "F3의 내용은 그대로 두고 말끝을 ~고 전해집니다 꼴로",
+      "uses": [
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "평안도 평양의 이 국수는 동치미 국물이나 고기 육수에 말아 먹는 겨울 계절 음식이었고 지금은 계절에 상관없이 먹는다",
+      "scope": {
+       "who": "평양식",
+       "limit": "남북한 현대"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "core",
+      "text": "함흥식은 감자녹말로 만든 가늘고 질긴 면이 특징이고 생선회를 곁들여 맵게 비벼 먹는 것이 남한에 전해졌다",
+      "scope": {
+       "who": "함흥식",
+       "limit": "남한에 전해진 형태"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "고종이 대한문 밖 국숫집에서 배달해 편육 · 배 · 잣을 얹어 먹었다고 전해진다",
+      "scope": {
+       "who": "대한제국 시기 고종",
+       "limit": "전해지는 이야기"
+      },
+      "certainty": "legend",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8F%89%EC%96%91%EB%83%89%EB%A9%B4&action=raw",
+      "quote": "겨울철에 [[동치미]] 국물이나 고기 육수에 말아 먹는 계절 음식이었으나, 현대에는 남북한 모두에서 계절에 상관없이 즐겨 먹는"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%A8%ED%9D%A5%EB%83%89%EB%A9%B4&action=raw",
+      "quote": "[[생선회]]를 곁들여 맵게 비벼먹는 [[비빔냉면]]인"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%83%89%EB%A9%B4&action=raw",
+      "quote": "[[대한문]] 밖의 국숫집에서 배달해 편육과 [[배나무|배]], [[잣]]을 얹어 먹었다고 한다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "랭면",
+      "냉국수"
+     ],
+     "paraphrase": [
+      "차가운 면이라는 뜻",
+      "찬 국수라는 이름"
+     ],
+     "claims": [
+      "고종의 일화를 확정 사실로 말하기",
+      "평양에서 처음 생겼다는 단정"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6623,
+    "status": "written",
+    "question": "평양식은 동치미 국물이나 고기 육수에 말아 먹고, 남한에 전해진 함흥식은 생선회를 곁들여 맵게 비벼 먹습니다. 이 두 가지로 유명한 국수 요리는 무엇일까요?",
+    "hint": "고종은 대한문 밖 국숫집에서 이 음식을 배달시켜 편육과 배, 잣을 얹어 먹었다고 전해집니다.",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "평양식은 동치미 국물이나 고기 육수에 말아 먹고, 남한에 전해진 함흥식은 생선회를 곁들여 맵게 비벼 먹습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      },
+      {
+       "s": "이 두 가지로 유명한 국수 요리는 무엇일까요?",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ],
+     "hint": [
+      {
+       "s": "고종은 대한문 밖 국숫집에서 이 음식을 배달시켜 편육과 배, 잣을 얹어 먹었다고 전해집니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ]
+  },
+  {
+   "id": 5840,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5840,
+    "hash": "8b527bbf6d5a16bb",
+    "grade": 1,
+    "path": "한국 > 한국 음식 > 밥·국·찌개",
+    "original": {
+     "question": "과음한 다음 날 숙취를 풀려고 먹으며, 선지·콩나물·황태 등을 넣은 여러 종류가 있는 국은 무엇일까요?",
+     "answer": "해장국",
+     "also": [
+      "술국",
+      "해정국"
+     ],
+     "hint": "고려 말 중국어 회화 교본 『노걸대』의 '성주탕'을 이 음식의 원형으로 보기도 합니다.",
+     "explain": "신윤복의 「주막도」에는 이 국이 끓는 솥 앞에서 국자로 국을 뜨는 주모가 그려져 있습니다."
+    },
+    "answerScope": {
+     "kind": "국 요리 이름",
+     "mustDistinguish": [
+      "감자탕 — 술 마신 뒤의 국이냐",
+      "선짓국 — 재료가 아니라 먹는 때로 묶는 이름"
+     ],
+     "finalAnswers": [
+      "해장국",
+      "술국",
+      "해정국",
+      "해장탕"
+     ]
+    },
+    "purpose": "술 마신 다음 날의 국물 문화와 옛 새벽 배달 국 이야기를 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "과음한 다음 날 숙취를 풀려고 먹으며 선지 · 콩나물 · 황태 등 여러 종류가 있다는 것"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "신윤복 「주막도」에서 주모가 솥 앞에서 국자로 뜨는 장면"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "노걸대 · 성주탕은 떠오르는 장면이 없다",
+      "direction": "F1의 밤에 솜으로 싸 보낸 국 항아리와 새벽종 장면으로. F2의 토렴은 보조",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "옛 문헌에는 광주 성안에서 밤에 국 항아리를 솜에 싸 서울로 보내면 새벽종이 울릴 때 재상집에 닿았다는 풍속(효종갱)이 적혀 있다",
+      "scope": {
+       "who": "《해동죽지》의 효종갱",
+       "limit": "문헌에 적힌 풍속"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "서울 청진동의 오래된 집에서는 토렴, 곧 찬밥에 가마솥 국물을 몇 번씩 헹궈 넣어 데우는 방식을 쓴다",
+      "scope": {
+       "who": "청진옥",
+       "limit": "한 식당"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://encykorea.aks.ac.kr/Article/E0062730",
+      "quote": "밤에 이 국 항아리를 솜에 싸서 서울로 보내면 새벽종이 울릴 때는 재상집에 이른다"
+     },
+     {
+      "id": "S2",
+      "url": "https://www.bizhankook.com/bk/article/10899",
+      "quote": "토렴은 찬밥에 가마솥의 국물을 몇 번씩 헹궈 넣으면서 밥을 데우는 방식이다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "해장",
+      "해정",
+      "술국"
+     ],
+     "paraphrase": [
+      "술을 깨",
+      "속을 풀",
+      "술로 시달린"
+     ],
+     "claims": [
+      "통금 해제와 해장국집을 잇는 말",
+      "노걸대 성주탕을 확정 원형으로 말하기"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5840,
+    "status": "written",
+    "hint": "《해동죽지》에는 밤에 광주에서 국 항아리를 솜에 싸서 보내면 새벽종이 울릴 무렵 서울의 재상 집에 닿았다고 적혀 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "《해동죽지》에는 밤에 광주에서 국 항아리를 솜에 싸서 보내면 새벽종이 울릴 무렵 서울의 재상 집에 닿았다고 적혀 있습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 6283,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6283,
+    "hash": "943e685fcfd1fb9b",
+    "grade": 1,
+    "path": "한국 > 한국 음식 > 분식·길거리 음식",
+    "original": {
+     "question": "용기째 팔며 뜨거운 물만 부어 3~5분 기다리면 먹을 수 있는 인스턴트 면은 무엇일까요?",
+     "answer": "컵라면",
+     "also": [
+      "용기면",
+      "사발면"
+     ],
+     "hint": "한국에서는 1972년 3월 삼양식품이 처음 출시했습니다.",
+     "explain": "세계 첫 제품은 1971년 닛신식품의 안도 모모후쿠가 개발했습니다. 초기에는 해외 시장도 겨냥해 포크를 함께 넣었습니다."
+    },
+    "answerScope": {
+     "kind": "인스턴트 면 제품 갈래 이름",
+     "mustDistinguish": [
+      "봉지라면 — 용기째 파느냐"
+     ],
+     "finalAnswers": [
+      "컵라면",
+      "용기면",
+      "사발면"
+     ]
+    },
+    "purpose": "봉지라면과 견줘 용기면이 편의점 음식이 된 흐름을 말할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "용기째 팔며 뜨거운 물을 붓고 3~5분 뒤 먹는 인스턴트 면"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1971년 안도 모모후쿠 개발과 포크 동봉"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "출시 연도 · 회사는 라면 일반에도 맞는다",
+      "direction": "F1의 뚜껑 접기 장면과 F2의 삼각김밥 짝으로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "뚜껑을 반만 열어 접고 양쪽 끝을 두 번씩 접으면 뜨거운 면발을 덜어 먹는 간이 그릇이 된다",
+      "scope": {
+       "who": "먹는 사람의 요령",
+       "limit": "온라인에서 소개된 방법"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "삼각김밥과 함께 먹는 편의점 조합으로 꼽힌다",
+      "scope": {
+       "who": "편의점 간편식",
+       "limit": "국내 편의점"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "1996년부터 편의점이나 구멍가게에서 먹을 수 있게 되면서 소비가 크게 늘었다",
+      "scope": {
+       "who": "한국",
+       "limit": "1996년 이후"
+      },
+      "certainty": "claim",
+      "causal": "가게에서 바로 먹을 수 있게 되면서 소비량이 늘었다",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.wikitree.co.kr/articles/1102969",
+      "quote": "뚜껑을 반만 열어 접은 뒤, 양쪽 끝을 두 번씩 접어 삼각형 받침대를 만들면"
+     },
+     {
+      "id": "S2",
+      "url": "https://www.wikitree.co.kr/articles/1102969",
+      "quote": "편의점 간편식의 대표주자인 삼각김밥과 컵라면"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%BB%B5%EB%9D%BC%EB%A9%B4&action=raw",
+      "quote": "1996년부터는 편의점이나 구멍가게에서 컵라면을 먹을 수 있게 되면서 컵라면 소비량이 크게 늘었다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "용기",
+      "사발",
+      "라면"
+     ],
+     "paraphrase": [
+      "그릇째",
+      "통에 담긴 면"
+     ],
+     "claims": [
+      "삼양이 세계 최초라는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6283,
+    "status": "written",
+    "hint": "편의점에서 삼각김밥과 함께 먹을 때, 뚜껑을 접어 뜨거운 면발을 조금씩 덜어 먹을 수 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "편의점에서 삼각김밥과 함께 먹을 때, 뚜껑을 접어 뜨거운 면발을 조금씩 덜어 먹을 수 있습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 10120,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 10120,
+    "hash": "ccfeba83ae2f9441",
+    "grade": 2,
+    "path": "한국 > 한국 음식 > 분식·길거리 음식",
+    "original": {
+     "question": "뼈 없는 닭고기를 한입 크기로 튀겨 달콤하고 매콤한 소스를 입히는 요리로 전통 과자에서 이름의 일부를 따온 음식은 무엇일까요?",
+     "answer": "닭강정",
+     "also": [],
+     "hint": "소스에 고추장과 마늘, 물엿 등이 들어갑니다.",
+     "explain": "닭강정의 ‘강정’은 쌀 반죽을 바삭하게 튀겨 꿀을 묻히는 전통 과자의 이름입니다."
+    },
+    "answerScope": {
+     "kind": "닭 요리 이름",
+     "mustDistinguish": [
+      "양념치킨 — 뼈 없이 작고 물엿이 많고 식어도 먹느냐"
+     ],
+     "finalAnswers": [
+      "닭강정"
+     ]
+    },
+    "purpose": "양념치킨과 견줘 시장 포장 간식으로 사랑받는 까닭을 말할 때 이름을 댈 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "뼈 없는 닭을 한입 크기로 튀겨 달콤매콤한 소스, 이름 일부가 전통 과자"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "강정이 쌀 반죽을 튀겨 꿀을 묻히는 과자라는 것"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "",
+      "why": "고추장 · 마늘 · 물엿은 양념치킨에도 맞는다",
+      "direction": "F1의 속초 시장에서 식어도 바삭해 상자째 들고 가는 장면으로",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "속초 시장에서는 식은 뒤에도 바삭한 이 음식을 분홍색 · 노란색 포장 상자에 담아 든 관광객들이 골목을 메운다",
+      "scope": {
+       "who": "속초관광수산시장",
+       "limit": "그 시장의 풍경"
+      },
+      "certainty": "claim",
+      "causal": "조리 비법 덕분에 식어도 바삭하다고 소개",
+      "sourceId": "S1"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.knnews.co.kr/news/articleView.php?idxno=1557804",
+      "quote": "식은 뒤에도 바삭한 식감이 유지되는 조리 비법 덕분에, 계절을 가리지 않고 양손 가득 분홍색·노란색 포장 상자를 든 관광객들이 골목을 메운다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "강정",
+      "치킨"
+     ],
+     "paraphrase": [
+      "전통 과자",
+      "물엿에 버무린 닭"
+     ],
+     "claims": [
+      "속초가 원조라는 말",
+      "기원을 단정하는 말"
+     ]
+    },
+    "short": [
+     "hint: 다른 길이 속초 시장 포장 풍경 하나뿐"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 10120,
+    "status": "written",
+    "hint": "속초관광수산시장을 소개한 기사에 따르면 관광객들이 분홍색이나 노란색 상자에 담아 가는 이 음식은 식어도 바삭합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "속초관광수산시장을 소개한 기사에 따르면 관광객들이 분홍색이나 노란색 상자에 담아 가는 이 음식은 식어도 바삭합니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 582,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 582,
+    "hash": "564a81a3c5b05645",
+    "grade": 3,
+    "path": "한국 > 한국 영화·드라마 > 한국 독립·예술영화",
+    "original": {
+     "question": "76년을 함께한 강원도 횡성의 노부부를 기록해 480만 관객을 모은 진모영 감독의 2014년 다큐멘터리는 무엇일까요?",
+     "answer": "님아 그 강을 건너지 마오",
+     "also": [
+      "님아, 그 강을 건너지 마오"
+     ],
+     "hint": "98세 조병만 할아버지와 89세 강계열 할머니의 일상을 담았습니다.",
+     "explain": "부부는 2011년 '인간극장'의 '백발의 연인들'로 처음 알려졌습니다. 방송을 본 진모영 감독이 찾아가 약 15개월간 일상을 기록했습니다."
+    },
+    "answerScope": {
+     "kind": "다큐멘터리 영화 제목",
+     "mustDistinguish": [
+      "워낭소리 — 노부부와 소냐, 노부부의 사랑과 이별이냐"
+     ],
+     "finalAnswers": [
+      "님아 그 강을 건너지 마오"
+     ]
+    },
+    "purpose": "흥행한 한국 독립 다큐를 말할 때 제목이 고대가요에서 왔음을 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "76년을 함께한 횡성 노부부 · 480만 · 진모영 2014년"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "2011년 인간극장 백발의 연인들로 알려졌고 약 15개월 기록"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "",
+      "why": "노부부의 일상이라는 질문을 나이 · 이름만 붙여 되풀이",
+      "direction": "F1의 〈공무도하가〉에서 제목을 따온 길과 F2의 한복 · 눈싸움 장면으로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "영화 제목은 고대가요 〈공무도하가〉에서 따왔다",
+      "scope": {
+       "who": "이 영화 제목",
+       "limit": "제목의 출처"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "두 사람은 고운 한복을 맞춰 입고 가을에는 낙엽을 던지며 장난치고 겨울에는 눈싸움을 한다",
+      "scope": {
+       "who": "영화 속 부부",
+       "limit": "영화에 담긴 모습"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.insight.co.kr/news/10678",
+      "quote": "영화 제목은 고대가요 <공무도하가>에서 따왔다"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8B%98%EC%95%84%2C_%EA%B7%B8_%EA%B0%95%EC%9D%84_%EA%B1%B4%EB%84%88%EC%A7%80_%EB%A7%88%EC%98%A4&action=raw",
+      "quote": "가을에는 낙엽을 던지며 장난을 치고, 겨울에는 눈싸움을 하며"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "님아",
+      "건너지"
+     ],
+     "paraphrase": [
+      "강을 건너",
+      "물을 건너"
+     ],
+     "claims": [
+      "고대가요의 지은이 · 시대를 단정"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 582,
+    "status": "written",
+    "hint": "고운 한복을 맞춰 입은 두 사람은 가을엔 낙엽을 던지며 장난치고 겨울엔 눈싸움을 합니다. 영화 제목은 고대가요 〈공무도하가〉에서 따왔습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "고운 한복을 맞춰 입은 두 사람은 가을엔 낙엽을 던지며 장난치고 겨울엔 눈싸움을 합니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "영화 제목은 고대가요 〈공무도하가〉에서 따왔습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 6967,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6967,
+    "hash": "f4a4739668ed8692",
+    "grade": 3,
+    "path": "한국 > 한국 영화·드라마 > 한국 독립·예술영화",
+    "original": {
+     "question": "영화 상영 뒤 감독·배우가 관객을 만나 작품에 관한 질문을 받는 행사를 부르는 두 글자 약칭은 무엇일까요?",
+     "answer": "GV",
+     "also": [
+      "지브이"
+     ],
+     "hint": "부산·전주 국제영화제 같은 영화제의 부대 행사로 자리 잡았습니다.",
+     "explain": "독립영화 '파수꾼'은 감독과 배우가 총출동해 이런 만남을 약 50번 진행했습니다."
+    },
+    "answerScope": {
+     "kind": "영화 행사를 부르는 영어 두 글자 약칭",
+     "mustDistinguish": [
+      "무대인사 — 인사만 하느냐 질문을 받느냐",
+      "마스터클래스 — 강연이냐"
+     ],
+     "finalAnswers": [
+      "GV",
+      "지브이"
+     ]
+    },
+    "purpose": "극장 예매 공지의 행사 표기를 보고 무엇을 하는 자리인지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "상영 뒤 감독 · 배우가 관객을 만나 질문을 받는 행사"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "파수꾼이 감독 · 배우 총출동으로 약 50번 진행"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "",
+      "why": "영화제 부대 행사라는 말은 다른 행사에도 맞는다",
+      "direction": "F1의 모더레이터(진행자)와 객석 질문이 뜸한 장면, 또는 F2의 평론가 생중계 방식으로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 행사는 인기 모더레이터나 배우가 나올 때 호응이 좋고, 대부분은 질문 없이 사회자의 말로 채워진다는 후기가 있다",
+      "scope": {
+       "who": "국내 극장 행사",
+       "limit": "2010년대 기사 속 후기"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "평론가를 세워 생중계하는 라이브톡 같은 방식도 있다",
+      "scope": {
+       "who": "CGV",
+       "limit": "2010년대 기사"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.vogue.co.kr/?p=21021",
+      "quote": "인기 모더레이터, 또는 배우가 참석하는 자리뿐이며, 대부분의 경우 별 질문 없이 사회자의 멘트로 채워진다는 후기"
+     },
+     {
+      "id": "S2",
+      "url": "https://www.vogue.co.kr/?p=21021",
+      "quote": "매달 1회 이동진 평론가를 기용해 GV를 생중계하는 방식의 ‘라이브톡’도 진행한다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "gv",
+      "지브이"
+     ],
+     "paraphrase": [
+      "Guest Visit",
+      "게스트 방문",
+      "관객과의 대화"
+     ],
+     "claims": [
+      "두 글자가 무엇의 약자인지 풀어 쓰기"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6967,
+    "status": "written",
+    "hint": "‘라이브톡’에서는 평론가가 참여하는 이 행사를 극장에서 생중계했습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "‘라이브톡’에서는 평론가가 참여하는 이 행사를 극장에서 생중계했습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 8330,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 8330,
+    "hash": "65653e65f459f8b8",
+    "grade": 2,
+    "path": "한국 > 한국 음식 > 분식·길거리 음식",
+    "original": {
+     "question": "🥞🍬❄️🥜 — 이모지가 나타내는 음식은?",
+     "answer": "호떡",
+     "also": [
+      "씨앗호떡"
+     ],
+     "hint": "겨울 길거리의 달콤한 간식",
+     "explain": "이모지: 납작한 반죽 · 설탕 소 · 겨울 · 땅콩"
+    },
+    "answerScope": {
+     "kind": "길거리 간식 이름",
+     "mustDistinguish": [
+      "붕어빵 · 계란빵 — 틀에 굽느냐 눌러 굽느냐"
+     ],
+     "finalAnswers": [
+      "호떡"
+     ]
+    },
+    "purpose": "겨울 길거리 간식을 만드는 모습으로 구별해 말할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "팬케이크 · 사탕 · 눈 · 땅콩 이모지"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "이모지 풀이(납작한 반죽 · 설탕 소 · 겨울 · 땅콩)"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "",
+      "why": "겨울 달콤한 간식은 붕어빵에도 맞고 이모지를 되풀이",
+      "direction": "F1의 철판에서 눌러 굽는 동작과 F2의 종이컵에 접어 담는 모습으로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "노점에서는 속을 채운 반죽을 뜨거운 철판에 눌러 납작하게 굽는다",
+      "scope": {
+       "who": "한국 노점",
+       "limit": "만드는 방식"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "노점에서는 반으로 접어 작은 종이컵에 담아 내는 일이 많다",
+      "scope": {
+       "who": "한국 노점",
+       "limit": "흔한 방식(전부는 아님)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.beyondkimchee.com/hotteok",
+      "quote": "Vendors stuff the dough with sugar, cinnamon, and nuts, then press it flat on a hot griddle."
+     },
+     {
+      "id": "S2",
+      "url": "https://www.beyondkimchee.com/hotteok",
+      "quote": "Korean vendors often serve hotteok folded into a small paper cup."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "호떡"
+     ],
+     "paraphrase": [
+      "오랑캐 떡",
+      "중국식 떡"
+     ],
+     "claims": [
+      "임오군란 유래를 단정"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 8330,
+    "status": "written",
+    "hint": "노점에서 뜨거운 철판에 꾹 눌러 굽고, 반으로 접어 작은 종이컵에 담아 주곤 합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "노점에서 뜨거운 철판에 꾹 눌러 굽고, 반으로 접어 작은 종이컵에 담아 주곤 합니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 3725,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 3725,
+    "hash": "ee154cb7e0e9fe4b",
+    "grade": 3,
+    "path": "한국 > 한국 영화·드라마 > 한국 독립·예술영화",
+    "original": {
+     "question": "김보라 감독의 장편 데뷔작으로, 대치동 중학생 은희가 성수대교 붕괴를 겪는 한 해를 그린 영화는 무엇일까요?",
+     "answer": "벌새",
+     "also": [],
+     "hint": "2019년 베를린 국제영화제 제너레이션 14플러스 부문에서 대상을 받았습니다.",
+     "explain": "2018년 부산국제영화제에서 처음 공개된 뒤 2020년 6월까지 51개의 상을 받았습니다."
+    },
+    "answerScope": {
+     "kind": "한국 독립영화 제목",
+     "mustDistinguish": [
+      "우리들 · 남매의 여름밤 — 성수대교 · 은희가 나오느냐"
+     ],
+     "finalAnswers": [
+      "벌새"
+     ]
+    },
+    "purpose": "1990년대를 배경으로 한 독립영화의 성장 이야기를 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "김보라 장편 데뷔작 · 대치동 중학생 은희 · 성수대교 붕괴의 해"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "2018년 부산 첫 공개와 2020년 6월까지의 상 개수"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "영화제 부문 수상은 답으로 이어지지 않는다",
+      "direction": "F1의 한문학원 선생님과의 만남, F2의 떡집 막내라는 장면으로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "은희가 다니는 한문학원의 영지 선생님은 다른 어른들과 달리 은희의 마음을 이해해 준다",
+      "scope": {
+       "who": "영화 속 은희",
+       "limit": "영화 줄거리"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "은희는 떡집을 하는 부모와 언니 · 오빠와 산다",
+      "scope": {
+       "who": "영화 속 은희의 집",
+       "limit": "영화 설정"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "김새벽이 영지 선생님을 연기했다",
+      "scope": {
+       "who": "이 영화",
+       "limit": "출연"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B2%8C%EC%83%88_(%EC%98%81%ED%99%94)&action=raw",
+      "quote": "영지 선생님은 다른 어른들과는 달리 은희의 마음을 이해하며 관심을 끈다"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B2%8C%EC%83%88_(%EC%98%81%ED%99%94)&action=raw",
+      "quote": "중학교 2학년 은희는 떡집을 하는 부모님과 언니, 오빠와 함께 살고 있다"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B2%8C%EC%83%88_(%EC%98%81%ED%99%94)&action=raw",
+      "quote": "* [[김새벽]] : 김영지 역"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "벌새",
+      "허밍"
+     ],
+     "paraphrase": [
+      "작은 새",
+      "날갯짓"
+     ],
+     "claims": [
+      "제목의 뜻풀이",
+      "받은 상의 총 개수 새로 쓰기"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 3725,
+    "status": "written",
+    "hint": "떡집 딸 은희의 마음을 알아주는 어른은 한문학원의 영지 선생님입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "떡집 딸 은희의 마음을 알아주는 어른은 한문학원의 영지 선생님입니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 10712,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 10712,
+    "hash": "ea20e4c88fc13823",
+    "grade": 1,
+    "path": "한국 > 한국 영화·드라마 > 한국 독립·예술영화",
+    "original": {
+     "question": "실제 인물이나 사건을 사실에 바탕을 두고 기록하는 논픽션 영상은 무엇일까요?",
+     "answer": "다큐멘터리",
+     "also": [
+      "다큐멘터리 영화",
+      "기록 영화",
+      "다큐",
+      "다큐 영화",
+      "다큐멘터리 필름"
+     ],
+     "hint": "여러 사실 자료를 모아 하나의 문제를 관객에게 제기하기도 합니다.",
+     "explain": "다큐멘터리에도 제작자의 선택이 개입합니다. 실제 일을 다뤄도 무엇을 보여 줄지에 따라 화면에 담기지 않는 정보가 생깁니다."
+    },
+    "answerScope": {
+     "kind": "영상 갈래 이름",
+     "mustDistinguish": [
+      "드라마 · 픽션 — 사실에 바탕하느냐",
+      "뉴스 — 작품이냐 속보냐"
+     ],
+     "finalAnswers": [
+      "다큐멘터리",
+      "다큐멘터리 영화",
+      "기록 영화",
+      "다큐",
+      "다큐 영화",
+      "다큐멘터리 필름"
+     ]
+    },
+    "purpose": "영화 · 방송 편성에서 갈래를 가려 말하고 연출 논란을 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "실제 인물 · 사건을 사실에 바탕해 기록하는 논픽션 영상"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "제작자의 선택이 개입해 빠지는 정보가 생긴다는 것"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "",
+      "why": "질문을 다른 말로 옮긴 것",
+      "direction": "F1 · F2의 대표 작품(소 영화 · 아마존 방송)을 보기로 들기",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "노인 부부와 늙은 일소의 마지막 몇 년을 담은 워낭소리가 이 갈래의 영화다",
+      "scope": {
+       "who": "워낭소리",
+       "limit": "2009년 개봉작"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "MBC의 아마존의 눈물이 이 갈래의 방송 프로그램이다",
+      "scope": {
+       "who": "아마존의 눈물",
+       "limit": "2009~2010년 방송"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9B%8C%EB%82%AD%EC%86%8C%EB%A6%AC&action=raw",
+      "quote": "《'''워낭소리'''》는 [[이충렬]] [[영화 감독|감독]]이 제작한 다큐멘터리 [[독립 영화]]이다"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%84%EB%A7%88%EC%A1%B4%EC%9D%98_%EB%88%88%EB%AC%BC&action=raw",
+      "quote": "창사 48주년 특별기획 [[다큐멘터리 텔레비전 프로그램|다큐멘터리 프로그램]]으로"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "다큐",
+      "기록"
+     ],
+     "paraphrase": [
+      "사실을 담",
+      "실화를 찍"
+     ],
+     "claims": [
+      "워낭소리의 관객 수"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 10712,
+    "status": "written",
+    "hint": "영화 《워낭소리》와 MBC 방송 프로그램 《아마존의 눈물》이 대표적인 예입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "영화 《워낭소리》와 MBC 방송 프로그램 《아마존의 눈물》이 대표적인 예입니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 162,
+   "newIs": {
+    "question": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 162,
+    "hash": "58f547e07fb3205b",
+    "grade": 1,
+    "path": "한국 > 한국 음식 > 밥·국·찌개",
+    "original": {
+     "question": "쌀밥에 나물이나 고기, 여러 양념을 넣어 한데 비벼 먹는 한국 음식은 무엇일까요?",
+     "answer": "비빔밥",
+     "also": [
+      "골동반",
+      "부빔밥"
+     ],
+     "hint": "전주와 진주의 것이 유명하고, 뜨거운 돌솥에 담아 내기도 합니다.",
+     "explain": "진주에서는 놋그릇에 흰밥과 다섯 가지 나물, 고추장을 담은 모습이 아름다워 '화반'이라고도 부릅니다."
+    },
+    "answerScope": {
+     "kind": "밥 요리 이름",
+     "mustDistinguish": [
+      "덮밥 — 섞어 먹는 것이 전제냐",
+      "볶음밥 — 불에 볶느냐"
+     ],
+     "finalAnswers": [
+      "비빔밥",
+      "골동반",
+      "부빔밥",
+      "부븸밥"
+     ]
+    },
+    "purpose": "제사 음복 · 들밥 같은 식문화에서 여러 반찬을 한 그릇에 섞는 음식을 설명할 수 있다",
+    "rewrite": [
+     "question"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "hint",
+      "keepsWhat": "전주 · 진주가 유명하고 돌솥에 담기도 함"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "진주의 놋그릇 · 다섯 나물 · 화반이라는 별명"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "Q9",
+      "text": "",
+      "why": "쌀밥과 그 동작 말을 이으면 바로 답이 된다",
+      "direction": "F1의 흰 밥 위에 나물 · 고기를 색색으로 올린 모양으로 묻고 먹기 전 고루 섞는다는 정도만. 답 글자가 든 동사는 쓰지 않기. F2는 보조(설로만)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "흰밥 위에 여러 나물과 구운 고기, 육회 등을 올리고 고추장을 곁들인 조리법이 1929년 잡지에 실렸다",
+      "scope": {
+       "who": "진주식",
+       "limit": "1929년 『별건곤』"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "제사를 지낸 뒤 제물을 빠짐없이 음복하려고 밥에 여러 제찬을 섞던 데서 발달했다는 설도 있다",
+      "scope": {
+       "who": "기원설 중 하나",
+       "limit": "확정 아님"
+      },
+      "certainty": "legend",
+      "causal": "음복하려고 섞어 먹던 데서 발달했다는 설",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B9%84%EB%B9%94%EB%B0%A5&action=raw",
+      "quote": "흰밥 위에 여러 가지 나물과 잘게 썰어 구운 고기, 청포, 쇠고기 육회 등을 올리고 고추장을 곁들인"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B9%84%EB%B9%94%EB%B0%A5&action=raw",
+      "quote": "밥에 여러 가지 제찬을 섞어 비벼 먹던 것에서 발달했다는 설도 있다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "비빔",
+      "비벼",
+      "골동",
+      "부빔",
+      "부븸"
+     ],
+     "paraphrase": [
+      "섞는 밥",
+      "뒤섞은 밥",
+      "꽃밥"
+     ],
+     "claims": [
+      "기원을 하나로 단정"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 162,
+    "status": "written",
+    "question": "흰밥 위에 나물과 고기 등을 올려 내고, 먹기 전에 재료를 한데 고루 섞는 한국 음식은 무엇일까요?",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "흰밥 위에 나물과 고기 등을 올려 내고, 먹기 전에 재료를 한데 고루 섞는 한국 음식은 무엇일까요?",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 7866,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 7866,
+    "hash": "31cb1313c56db373",
+    "grade": 2,
+    "path": "한국 > 한국 영화·드라마 > 2000년대 이후 한국 영화",
+    "original": {
+     "question": "🏚️🍑🍜🌧️ — 이모지가 나타내는 한국 영화는?",
+     "answer": "기생충",
+     "also": [],
+     "hint": "2019년 아카데미 작품상 · 송강호 · 봉준호",
+     "explain": "이모지: 반지하 집 · 복숭아 · 짜파구리 · 폭우"
+    },
+    "answerScope": {
+     "kind": "한국 영화 제목",
+     "mustDistinguish": [
+      "봉준호의 다른 영화 — 반지하 · 짜파구리"
+     ],
+     "finalAnswers": [
+      "기생충"
+     ]
+    },
+    "purpose": "한국 영화의 아카데미 작품상 수상을 말할 때 작품과 해를 바르게 말할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "hint"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "낡은 집 · 복숭아 · 면 · 비 이모지와 한국 영화라는 갈래"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "이모지 풀이(반지하 · 복숭아 · 짜파구리 · 폭우)"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "사실",
+      "text": "2019년 아카데미 작품상",
+      "why": "작품상은 2020년에 받았다",
+      "direction": "원문 뼈대(아카데미 작품상 · 송강호 · 봉준호)는 두고 연도만 2020년으로(F1). 영화 개봉 해(F2)와 섞지 않기",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "이 영화가 작품상을 받은 제92회 아카데미 시상식은 2020년 2월 9일에 열렸다",
+      "scope": {
+       "who": "제92회 아카데미",
+       "limit": "시상식 날짜(미국 시간)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "영화는 2019년에 개봉했다",
+      "scope": {
+       "who": "이 영화",
+       "limit": "개봉 해"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%9C92%ED%9A%8C_%EC%95%84%EC%B9%B4%EB%8D%B0%EB%AF%B8%EC%83%81&action=raw",
+      "quote": "[[2020년]] [[2월 9일]]: 제92회 아카데미상 시상식"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B8%B0%EC%83%9D%EC%B6%A9_(%EC%98%81%ED%99%94)&action=raw",
+      "quote": "2019년 개봉한 [[대한민국 영화|대한민국]]의 [[블랙 코미디]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "기생충"
+     ],
+     "paraphrase": [
+      "빌붙어 사는",
+      "몸속 벌레"
+     ],
+     "claims": [
+      "2019년에 작품상을 받았다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 7866,
+    "status": "written",
+    "hint": "송강호와 봉준호가 함께한 이 영화는 2020년 아카데미 작품상을 받았습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "송강호와 봉준호가 함께한 이 영화는 2020년 아카데미 작품상을 받았습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "hint"
+   ]
+  },
+  {
+   "id": 9678,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9678,
+    "hash": "e797d56dd4372e1d",
+    "grade": 1,
+    "path": "한국 > 한국 음식 > 아이스크림",
+    "original": {
+     "question": "딸기 시럽이 들어 있고 겉에 초코 크런치를 입힌 막대 아이스크림은 무엇일까요?",
+     "answer": "돼지바",
+     "also": [],
+     "hint": "처음 나왔을 때는 시럽 없이 갈색 쿠키 크런치만 입혔습니다.",
+     "explain": "1983년 돼지해를 기념해 아이스크림 이름을 돼지바로 짓자는 안이 나왔습니다. 회사 안에서는 아이스크림에 ‘돼지’를 붙이기가 어색하다는 의견이 많았죠. 그래도 대표이사가 그 이름을 밀어붙였고 제품은 큰 성공을 거뒀습니다."
+    },
+    "answerScope": {
+     "kind": "아이스크림 상품 이름",
+     "mustDistinguish": [
+      "죠스바 · 쌍쌍바 — 초코 크런치 겉면과 딸기 시럽"
+     ],
+     "finalAnswers": [
+      "돼지바"
+     ]
+    },
+    "purpose": "2002년 월드컵 패러디 광고를 떠올릴 때 어느 아이스크림이었는지 말할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "딸기 시럽이 들고 겉에 초코 크런치를 입힌 막대 아이스크림"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1983년 돼지해 작명 이야기와 대표이사"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "출시 초기 모습은 지금 제품으로 이어지지 않는다",
+      "direction": "F1의 임채무가 심판을 흉내 낸 광고 장면으로",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "배우 임채무가 2002 월드컵 이탈리아전의 모레노 심판을 패러디한 광고로 화제를 모았다",
+      "scope": {
+       "who": "이 제품의 광고",
+       "limit": "방영 해는 적지 않음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.newdaily.co.kr/site/data/html/2014/06/03/2014060300023.amp.html",
+      "quote": "2002 한일월드컵 이탈리아전 당시 모레노 심판을 패러디한 임채무의 광고 영상으로 화제를 모은 바 있다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "돼지"
+     ],
+     "paraphrase": [
+      "꿀꿀",
+      "1983년 띠"
+     ],
+     "claims": [
+      "광고가 2002년에 방영됐다는 말"
+     ]
+    },
+    "short": [
+     "hint: 다른 길이 광고 하나뿐"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9678,
+    "status": "written",
+    "hint": "이 아이스크림 광고에서 배우 임채무가 2002년 월드컵 이탈리아전의 모레노 심판을 흉내 냈습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "이 아이스크림 광고에서 배우 임채무가 2002년 월드컵 이탈리아전의 모레노 심판을 흉내 냈습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 5394,
+   "newIs": {
+    "question": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5394,
+    "hash": "c16b6b90560a78a2",
+    "grade": 3,
+    "path": "한국 > 한국 지리 > 지역 특산·별칭",
+    "original": {
+     "question": "설악산과 백담사가 있으며, 해마다 빙어축제와 황태축제가 열리는 강원의 군은 어디일까요?",
+     "answer": "인제",
+     "also": [
+      "인제군"
+     ],
+     "hint": "과거 원통 일대가 주된 유배지였습니다.",
+     "explain": "백담사는 만해 한용운 등이 수행한 절이며, 전두환·이순자 부부가 은둔한 곳으로도 이름났습니다."
+    },
+    "answerScope": {
+     "kind": "강원의 군 이름",
+     "mustDistinguish": [
+      "양양 · 속초 — 설악산은 겹치지만 백담사 · 빙어축제 · 원통"
+     ],
+     "finalAnswers": [
+      "인제",
+      "인제군"
+     ]
+    },
+    "purpose": "설악산 · 백담사 · 황태 덕장 여행지를 말할 때 어느 군인지 알 수 있다",
+    "rewrite": [
+     "question"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "question"
+    ],
+    "locked": [
+     {
+      "field": "hint",
+      "keepsWhat": "원통 일대가 주된 유배지였다는 것"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "백담사의 한용운 · 전두환 부부 이야기"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "사실",
+      "text": "빙어축제",
+      "why": "해마다 열린다가 지금 사실과 다르다",
+      "direction": "해마다를 빼고 빙어축제로 이름난 곳(F1)으로. 설악산 · 백담사 · 황태축제(F2)는 그대로 두기",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "빙어축제는 2023년을 끝으로 3년 연속 무산됐다",
+      "scope": {
+       "who": "이 군의 빙어축제",
+       "limit": "2024~2026년"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "황태축제도 이 군의 축제로 꼽힌다",
+      "scope": {
+       "who": "이 군",
+       "limit": "문서의 축제 목록"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.heraldk.com/article/2026011201500004716",
+      "quote": "인제빙어축제는 2023년을 끝으로 3년 연속 무산이라는 아픈 결과를 받아들이게 됐다."
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%B8%EC%A0%9C%EA%B5%B0&action=raw",
+      "quote": "* 인제황태축제(매년 5월)"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "인제",
+      "麟蹄"
+     ],
+     "paraphrase": [
+      "기린 발굽"
+     ],
+     "claims": [
+      "빙어축제가 해마다 열린다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5394,
+    "status": "written",
+    "question": "설악산 백담사가 있고 빙어축제와 황태축제로도 이름난 강원도의 군은 어디일까요?",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "설악산 백담사가 있고 빙어축제와 황태축제로도 이름난 강원도의 군은 어디일까요?",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ]
+  },
+  {
+   "id": 2957,
+   "newIs": {
+    "hint": "Y",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2957,
+    "hash": "07b4035c12995889",
+    "grade": 3,
+    "path": "한국 > 한국 지리 > 지역 특산·별칭",
+    "original": {
+     "question": "간수 대신 바닷물로 콩물을 굳히며, 강릉의 마을 이름이 붙은 향토 두부는 무엇일까요?",
+     "answer": "초당두부",
+     "also": [
+      "초당순두부"
+     ],
+     "hint": "하얗고 몽글몽글한 모양이 특징입니다.",
+     "explain": "조선 중기 문인 허엽이 발명했다는 설이 전하지만, 이를 뒷받침하는 문헌 증거는 없습니다."
+    },
+    "answerScope": {
+     "kind": "지역 이름이 붙은 두부",
+     "mustDistinguish": [
+      "일반 순두부 — 바닷물 간수와 강릉"
+     ],
+     "finalAnswers": [
+      "초당두부",
+      "초당순두부"
+     ]
+    },
+    "purpose": "강릉 여행에서 왜 그 마을 두부가 유명한지 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "간수 대신 바닷물로 굳히며 강릉 마을 이름이 붙은 향토 두부"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "",
+      "why": "어느 순두부에나 맞는 모양",
+      "direction": "F1의 얼큰한 짬뽕 국물 메뉴로 강릉 두부마을 장면으로",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "발명했다는 설이 전하지만",
+      "why": "발명 설의 말투가 번역투",
+      "direction": "설이 있지만 꼴로 고치고(F3) 여유가 있으면 F2의 시장에 내다 판 이야기를 덧붙이기. 원문 해설보다 낫지 않으면 말투만",
+      "uses": [
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "강릉의 유명한 순두부집에서는 해산물이 든 얼큰한 짬뽕 순두부를 낸다",
+      "scope": {
+       "who": "동화가든",
+       "limit": "한 유명 식당"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "한국전쟁 중 마을에서 두부를 쑤어 시장에 내다 파는 집이 생겼고, 여성들이 대야에 이고 강릉 시내에서 팔며 이름을 얻었다",
+      "scope": {
+       "who": "이 마을",
+       "limit": "전쟁 무렵부터"
+      },
+      "certainty": "claim",
+      "causal": "시내에 나가 판 것이 차츰 이름을 얻었다고 기사가 설명",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "조선 중기 문인 허엽이 발명했다는 설이 있지만 문헌 증거는 없다",
+      "scope": {
+       "who": "발명설",
+       "limit": "확인 안 된 설"
+      },
+      "certainty": "legend",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://v.daum.net/v/KJRTiLTsUn",
+      "quote": "부드러운 순두부에 푸짐하게 들어간 오징어, 홍합 등의 해산물과 얼큰한 국물의 조화가 좋은 짬뽕 순두부"
+     },
+     {
+      "id": "S2",
+      "url": "https://www.kyeongin.com/article/1625661",
+      "quote": "여성들은 대야를 이고 강릉 시내에 나가 팔았던 것이 차츰 이름을 얻어 지금의 유명세를 갖게 됐다"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B4%88%EB%8B%B9%EB%91%90%EB%B6%80&action=raw",
+      "quote": "[[조선]] 중기 문인 초당 허엽이 발명했다는 설이 있으나, 문헌적 증거는 없다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "초당"
+     ],
+     "paraphrase": [
+      "허엽의 호",
+      "풀로 지은 집"
+     ],
+     "claims": [
+      "허엽이 발명했다고 확정"
+     ]
+    },
+    "short": [
+     "hint: 근거가 한 식당의 메뉴라 이 두부 전체의 특징은 아님"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2957,
+    "status": "written",
+    "hint": "강릉의 한 유명 식당에서는 이 두부와 해산물을 얼큰한 짬뽕 국물에 넣어 냅니다.",
+    "explain": "조선 중기 문인 허엽이 초당두부를 처음 만들었다는 이야기가 있지만, 이를 뒷받침할 문헌은 없습니다. 경인일보에 따르면 마을 여성들이 두부를 대야에 이고 강릉 시내로 나가 팔면서 초당두부가 차츰 이름을 얻었습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "강릉의 한 유명 식당에서는 이 두부와 해산물을 얼큰한 짬뽕 국물에 넣어 냅니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "조선 중기 문인 허엽이 초당두부를 처음 만들었다는 이야기가 있지만, 이를 뒷받침할 문헌은 없습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "경인일보에 따르면 마을 여성들이 두부를 대야에 이고 강릉 시내로 나가 팔면서 초당두부가 차츰 이름을 얻었습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 4941,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 4941,
+    "hash": "e7898ec7e47928b2",
+    "grade": 3,
+    "path": "한국 > 한국 지리 > 행정구역·도시",
+    "original": {
+     "question": "추사 김정희와 윤봉길의 고향이자 수덕사가 있으며, 사과 산지로도 알려진 충남의 군은 어디일까요?",
+     "answer": "예산",
+     "also": [
+      "예산군"
+     ],
+     "hint": "무한천과 삽교천 유역의 예당평야가 펼쳐져 있습니다.",
+     "explain": "1868년 독일 상인 오페르트가 이곳 남연군의 묘를 도굴하려다 실패했습니다. 묘는 앞서 흥선대원군이 경기도 연천에서 옮겨 온 것이었습니다."
+    },
+    "answerScope": {
+     "kind": "충남의 군 이름",
+     "mustDistinguish": [
+      "홍성 · 서산 — 수덕사 · 추사 고택 · 사과"
+     ],
+     "finalAnswers": [
+      "예산",
+      "예산군"
+     ]
+    },
+    "purpose": "시장 살리기 사례로 화제가 된 고장을 말할 때 어느 군인지 알 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "추사 · 윤봉길의 고향 · 수덕사 · 사과"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1868년 오페르트의 남연군 묘 도굴 시도"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "leak",
+      "text": "",
+      "why": "평야 이름에 정답 첫 글자가 들어 있다",
+      "direction": "F1 · F2의 백종원 고향 · 시장 되살리기 화제로. 시장 · 평야 · 호수의 고유 이름은 답 글자가 드니 쓰지 않기",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 군의 전통시장은 백종원과 손잡은 프로젝트 뒤 한 달 만에 방문객 10만 명을 넘겼다",
+      "scope": {
+       "who": "이 군의 시장",
+       "limit": "2023년 초"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "백종원이 태어난 곳이 이 군이다",
+      "scope": {
+       "who": "백종원",
+       "limit": "출생지"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://m.go.seoul.co.kr/news/2023/02/13/20230213010002",
+      "quote": "한 달 만에 예산시장 방문객이 10만명을 돌파했다."
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%B1%EC%A2%85%EC%9B%90&action=raw",
+      "quote": "[[충청남도]] [[예산군]] [[오가면]] 역탑리에서"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "예산",
+      "예당"
+     ],
+     "paraphrase": [
+      "나라 살림 돈"
+     ],
+     "claims": [
+      "방문객 총수",
+      "시장 논란"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 4941,
+    "status": "written",
+    "hint": "백종원이 자신의 고향인 이곳에서 전통시장 살리기에 나섰습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "백종원이 자신의 고향인 이곳에서 전통시장 살리기에 나섰습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 4938,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 4938,
+    "hash": "39f135d68d5a1235",
+    "grade": 3,
+    "path": "한국 > 한국 지리 > 행정구역·도시",
+    "original": {
+     "question": "통영읍이 1955년 시로 승격하면서 얻은 이름으로, 1995년 통영군과 합쳐지기 전까지 쓴 시 이름은 무엇일까요?",
+     "answer": "충무",
+     "also": [
+      "충무시"
+     ],
+     "hint": "속을 넣지 않은 김밥에 깍두기와 꼴뚜기무침을 곁들이는 향토음식의 이름에 남아 있습니다.",
+     "explain": "통영이라는 지명은 1604년 두룡포로 삼도수군통제영을 옮긴 데서 유래합니다."
+    },
+    "answerScope": {
+     "kind": "없어진 시의 이름",
+     "mustDistinguish": [
+      "진해 · 마산 — 통영읍에서 승격한 시"
+     ],
+     "finalAnswers": [
+      "충무",
+      "충무시"
+     ]
+    },
+    "purpose": "충무김밥 · 충무로 같은 이름에 남은 말의 출처를 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "통영읍이 1955년 시가 되며 얻고 1995년까지 쓴 이름"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "속 없는 김밥 향토음식 이름에 남았다는 것"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "통영이라는 지명은",
+      "why": "해설이 정답이 아닌 통영 지명 이야기뿐이다",
+      "direction": "F1의 이순신 시호에서 온 이름이라는 것을 중심으로. F2는 한 마디로만",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "1955년 통영읍이 시로 승격하면서 이순신의 시호를 따 이름을 바꿨다",
+      "scope": {
+       "who": "이 시",
+       "limit": "1955년"
+      },
+      "certainty": "fact",
+      "causal": "이순신의 시호를 따서 지었다",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "통영이라는 지명은 1604년 두룡포로 삼도수군통제영을 옮긴 데서 왔다",
+      "scope": {
+       "who": "통영이라는 지명",
+       "limit": "1604년"
+      },
+      "certainty": "fact",
+      "causal": "통제영을 옮긴 데서 유래",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://encykorea.aks.ac.kr/Article/E0058135",
+      "quote": "1955년 통영읍이 시로 승격하면서 이순신의 시호를 따서 충무시로 개칭하였다."
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%86%B5%EC%98%81%EC%8B%9C&action=raw",
+      "quote": "두룡포로 [[삼도수군통제영]]을 옮긴 것에서 유래한다"
+     }
+    ],
+    "forbidden": {
+     "words": [],
+     "paraphrase": [],
+     "claims": [
+      "이순신이 통영에서 시호를 받았다는 식의 연결"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 4938,
+    "status": "written",
+    "explain": "충무시는 이순신 장군의 시호를 따서 지은 이름입니다. 통영이라는 지명은 1604년 삼도수군통제영을 두룡포로 옮긴 데서 유래했습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "충무시는 이순신 장군의 시호를 따서 지은 이름입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "통영이라는 지명은 1604년 삼도수군통제영을 두룡포로 옮긴 데서 유래했습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  }
+ ]
+}

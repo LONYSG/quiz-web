@@ -1,0 +1,3151 @@
+{
+ "rev": "r4",
+ "batch": "review-03-2",
+ "cards": [
+  {
+   "id": 12718,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12718,
+    "hash": "7b36f6a27f3a52f8",
+    "grade": 3,
+    "path": "문화·예술 > 공연·연극·뮤지컬 > 공연 용어·유명 극장",
+    "original": {
+     "question": "뉴욕의 전문 공연장 가운데 객석 규모가 100석에서 499석인 극장과 그 공연을 부르는 말은 무엇일까요?",
+     "answer": "오프 브로드웨이",
+     "also": [],
+     "hint": "뮤지컬 판타스틱스가 1960년부터 2002년까지 이 갈래에 속한 극장에서 공연됐습니다.",
+     "explain": "오프 브로드웨이의 객석 상한은 1974년 1월 하루 동안의 파업 뒤에 채택됐습니다. 이 기준에 맞는 극장은 배우의 최저 급여가 낮아 운영상 이점이 있었습니다."
+    },
+    "answerScope": {
+     "kind": "뉴욕 극장 · 공연의 갈래 이름",
+     "mustDistinguish": [
+      "브로드웨이(500석 이상) — 객석 수로 가름",
+      "오프 오프 브로드웨이(100석 미만) — 객석 수로 가름"
+     ],
+     "finalAnswers": [
+      "오프 브로드웨이"
+     ]
+    },
+    "purpose": "이 답을 알면 뉴욕 공연 소식에서 작품이 어느 급의 극장에서 시작했는지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "뉴욕의 전문 공연장, 객석 100~499석이라는 규모 기준"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "객석 상한이 1974년 1월 하루 파업 뒤 채택됐다는 것과 배우 최저 급여가 낮아 운영에 유리했다는 것"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "뮤지컬 판타스틱스가 1960년부터 2002년까지 이 갈래에 속한 극장에서 공연됐습니다.",
+      "why": "한 작품의 공연 기간은 그 작품을 모르면 이름으로 이어지지 않는다",
+      "direction": "더 널리 알려진 작품 「해밀턴」이 큰 극장가로 옮겨 가기 전에 이 갈래에서 먼저 막을 올렸다는 장면(F1, F2). 옮겨 간 곳의 이름은 쓰지 않는다.",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "뮤지컬 「해밀턴」은 2015년 뉴욕의 퍼블릭 시어터에서 이 갈래의 공연으로 세계 초연을 했다.",
+      "scope": {
+       "who": "뮤지컬 「해밀턴」",
+       "limit": "2015년 초연"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "「해밀턴」의 첫 공연은 매진됐고, 그 뒤 더 큰 극장가로 옮겨 다시 개막했다.",
+      "scope": {
+       "who": "뮤지컬 「해밀턴」",
+       "limit": "2015년"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "뮤지컬 「판타스틱스」의 첫 장기 공연은 1960년부터 2002년까지 42년 동안 이 갈래에서 이어졌다.",
+      "scope": {
+       "who": "뮤지컬 「판타스틱스」",
+       "limit": "처음 연속 공연"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hamilton_(musical)&action=raw",
+      "quote": "received its world premiere [[Off-Broadway]] at [[The Public Theater]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hamilton_(musical)&action=raw",
+      "quote": "engagement at [[The Public Theater]] was sold out, and when the musical opened on Broadway"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Off-Broadway&action=raw",
+      "quote": "spent its original 42-year run off-Broadway from 1960 to 2002"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "브로드웨이",
+      "Broadway",
+      "오프"
+     ],
+     "paraphrase": [
+      "브로드웨이 밖",
+      "중심가 바깥",
+      "변두리 극장"
+     ],
+     "claims": [
+      "「해밀턴」이 처음부터 큰 극장에서 시작했다",
+      "오늘날 객석 기준 말고 지리적 위치로 갈래가 정해진다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12718,
+    "status": "written",
+    "hint": "뮤지컬 《해밀턴》은 더 큰 극장가로 옮겨 가기 전, 이 갈래에 속하는 퍼블릭 시어터에서 첫선을 보였습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "뮤지컬 《해밀턴》은 더 큰 극장가로 옮겨 가기 전, 이 갈래에 속하는 퍼블릭 시어터에서 첫선을 보였습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 2668,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2668,
+    "hash": "b361caf67322ab0c",
+    "grade": 3,
+    "path": "기술·의학 > 항공·우주 기술 > 인공위성·탐사선",
+    "original": {
+     "question": "2015년 명왕성과 위성들을 처음 근접 탐사하며 하트 모양 지형의 고해상도 사진을 찍은 탐사선은 무엇일까요?",
+     "answer": "뉴호라이즌스",
+     "also": [
+      "뉴 호라이즌스호",
+      "뉴 허라이즌스",
+      "New Horizons",
+      "뉴 호라이즌"
+     ],
+     "hint": "NASA가 2006년 발사했으며, 2019년에는 아로코스 곁을 지나갔습니다.",
+     "explain": "발사 당시 명왕성은 행성이었지만, 이후 국제천문연맹이 왜소행성으로 다시 분류했습니다."
+    },
+    "answerScope": {
+     "kind": "행성 탐사선 이름",
+     "mustDistinguish": [
+      "보이저 1·2호 — 명왕성에는 가지 않음",
+      "주노 — 목성 탐사선"
+     ],
+     "finalAnswers": [
+      "뉴호라이즌스",
+      "뉴 호라이즌스호",
+      "뉴 허라이즌스",
+      "New Horizons",
+      "뉴 호라이즌",
+      "뉴허라이즌스호"
+     ]
+    },
+    "purpose": "이 답을 알면 명왕성의 선명한 사진이 어디서 왔는지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "2015년 명왕성과 위성 첫 근접 탐사, 하트 모양 지형 사진"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "발사 때는 명왕성이 행성이었지만 뒤에 왜소행성으로 다시 분류됨"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "NASA가 2006년 발사했으며, 2019년에는 아로코스 곁을 지나갔습니다.",
+      "why": "발사 연도와 아로코스 통과는 탐사선 이름으로 데려가지 않는다",
+      "direction": "명왕성을 발견한 천문학자의 유골 일부를 싣고 갔다는 장면(F1, F2).",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 탐사선에는 클라이드 톰보의 유골 일부가 실렸다.",
+      "scope": {
+       "who": "클라이드 톰보의 유골",
+       "limit": "아주 적은 일부"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "클라이드 톰보는 명왕성을 발견한 미국 천문학자다.",
+      "scope": {
+       "who": "클라이드 톰보",
+       "limit": "명왕성 발견"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Clyde_Tombaugh&action=raw",
+      "quote": "A small portion of his ashes was placed aboard"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Clyde_Tombaugh&action=raw",
+      "quote": "best known for discovering [[Pluto]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "호라이즌",
+      "허라이즌",
+      "Horizons"
+     ],
+     "paraphrase": [
+      "새로운 지평",
+      "새 지평",
+      "지평선"
+     ],
+     "claims": [
+      "톰보의 유골 전부가 실렸다",
+      "톰보가 살아서 발사를 봤다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2668,
+    "status": "written",
+    "hint": "명왕성을 발견한 미국 천문학자 클라이드 톰보의 유골 일부를 싣고 갔습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "명왕성을 발견한 미국 천문학자 클라이드 톰보의 유골 일부를 싣고 갔습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 7094,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 7094,
+    "hash": "55373f4af879224c",
+    "grade": 3,
+    "path": "문화·예술 > 공연·연극·뮤지컬 > 연극 사조·연출",
+    "original": {
+     "question": "연극에서 다른 등장인물은 듣지 못한다는 약속 아래, 인물이 관객에게만 들려주는 대사는 무엇일까요?",
+     "answer": "방백",
+     "also": [],
+     "hint": "드라마 「하우스 오브 카드」에서 주인공이 카메라를 보고 시청자에게 하는 말이 그 예입니다.",
+     "explain": "대개 독백보다 짧은 한마디로, 인물의 계획과 감정을 알리거나 웃음을 주는 데 쓰입니다."
+    },
+    "answerScope": {
+     "kind": "연극 대사의 종류(연극 용어)",
+     "mustDistinguish": [
+      "독백 — 혼자 길게 하는 말",
+      "해설(내레이션) — 극 밖에서 설명"
+     ],
+     "finalAnswers": [
+      "방백"
+     ]
+    },
+    "purpose": "이 답을 알면 연극 · 드라마에서 인물이 관객에게만 속마음을 흘리는 장면을 가리켜 말할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "다른 인물은 못 듣는다는 약속 아래 관객에게만 들려주는 대사"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "대개 독백보다 짧고, 계획 · 감정을 알리거나 웃음을 줌"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "드라마 「하우스 오브 카드」에서 주인공이 카메라를 보고 시청자에게 하는 말이 그 예입니다.",
+      "why": "카메라를 보고 시청자에게 말한다는 것은 질문을 드라마로 옮긴 말",
+      "direction": "셰익스피어 비극의 주인공이 왕의 말끝에 툭 던지는 한마디를 대표 보기로(F1). 영어 대본의 지문 낱말은 쓰지 않는다.",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "『햄릿』 1막 2장에서 햄릿이 왕의 말끝에 던지는 'A little more than kin, and less than kind'가 이런 대사의 예다.",
+      "scope": {
+       "who": "셰익스피어 『햄릿』의 햄릿",
+       "limit": "1막 2장 한 대사(MIT 공개 대본의 지문 표시 기준)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "드라마 「하우스 오브 카드」의 주인공도 이 장치를 써서 복잡한 정치 상황을 설명하거나 계획과 감정을 드러낸다.",
+      "scope": {
+       "who": "「하우스 오브 카드」",
+       "limit": "영국 · 미국판 드라마"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "http://shakespeare.mit.edu/hamlet/hamlet.1.2.html",
+      "quote": "[Aside] A little more than kin, and less than kind."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Aside&action=raw",
+      "quote": "It can be used to explain the often complex politics on the show"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "傍白",
+      "aside",
+      "어사이드"
+     ],
+     "paraphrase": [
+      "곁에서 하는 말",
+      "옆에다 하는 말"
+     ],
+     "claims": [
+      "햄릿의 그 대사를 번역문으로 단정해 옮기기(번역본마다 다름)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 7094,
+    "status": "written",
+    "hint": "《햄릿》에서 왕의 말이 끝나자 햄릿이 툭 내뱉는 대사가 그 예입니다. 드라마 〈하우스 오브 카드〉의 주인공은 이런 대사로 복잡한 정치 상황을 풀어 줍니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "《햄릿》에서 왕의 말이 끝나자 햄릿이 툭 내뱉는 대사가 그 예입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "드라마 〈하우스 오브 카드〉의 주인공은 이런 대사로 복잡한 정치 상황을 풀어 줍니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 5150,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5150,
+    "hash": "f0721abefacba80b",
+    "grade": 2,
+    "path": "문화·예술 > 공연·연극·뮤지컬 > 연극 사조·연출",
+    "original": {
+     "question": "남자 배우가 여자 역까지 맡고, 얼굴의 선을 과장한 '구마도리' 화장으로 이름난 일본 전통 연극은 무엇일까요?",
+     "answer": "가부키",
+     "also": [
+      "카부키"
+     ],
+     "hint": "여자 역을 맡는 남자 배우를 '온나가타'라고 부릅니다.",
+     "explain": "1603년 이즈모노 오쿠니와 여성 무용수들이 교토 가모강의 마른 강바닥에 임시 무대를 세워 공연했습니다. 1629년 여성의 출연이 금지된 뒤 남성만 공연하는 형태로 발전했습니다."
+    },
+    "answerScope": {
+     "kind": "일본 전통 연극의 종류",
+     "mustDistinguish": [
+      "노(能) — 가면극",
+      "분라쿠 — 인형극"
+     ],
+     "finalAnswers": [
+      "가부키",
+      "카부키",
+      "가부키 연극"
+     ]
+    },
+    "purpose": "이 답을 알면 일본 전통 무대 이야기와 우리말 「십팔번」의 뿌리를 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "남자가 여자 역까지 맡고 구마도리 화장으로 이름난 일본 전통 연극"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1603년 이즈모노 오쿠니의 가모강 임시 무대, 1629년 여성 출연 금지 뒤 남성만 공연"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "여자 역을 맡는 남자 배우를 '온나가타'라고 부릅니다.",
+      "why": "남자가 여자 역을 맡는다는 질문을 낯선 용어로 다시 말함",
+      "direction": "즐겨 부르는 노래를 뜻하는 '십팔번'이 이 연극의 한 집안 연목에서 온 말이라는 것(F1). 곁들이면 객석을 뚫고 뻗은 통로 무대(F2).",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "가장 즐겨 부르는 노래를 뜻하는 '십팔번'은 일본의 유명한 집안에 전해 오던 18가지 인기 연주 목록에서 온 말이며, 그 집안이 이 연극의 집안이다.",
+      "scope": {
+       "who": "우리말 '십팔번'",
+       "limit": "표준국어대사전의 풀이"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "무대에서 객석 안쪽으로 뻗은 '하나미치(꽃길)'라는 통로가 있어 배우가 그리로 극적으로 드나든다.",
+      "scope": {
+       "who": "이 연극의 무대",
+       "limit": "무대 장치"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%8B%AD%ED%8C%94%EB%B2%88",
+      "quote": "일본의 유명한 가부키 집안에 전하여 오던 18번의 인기 연주 목록에서 온 말이다"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Kabuki&action=raw",
+      "quote": "a walkway which extends into the audience and via which dramatic entrances and exits are made"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "歌舞伎",
+      "kabuki",
+      "가부쿠"
+     ],
+     "paraphrase": [
+      "노래와 춤과 연기",
+      "기이한 연극"
+     ],
+     "claims": [
+      "'십팔번'의 18곡이 지금도 모두 공연된다",
+      "하나미치가 처음부터 있었다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5150,
+    "status": "written",
+    "hint": "배우들은 무대에서 객석 사이로 뻗은 ‘하나미치’라는 통로를 따라 드나듭니다. ‘십팔번’이라는 말도 이 연극을 해 온 한 집안의 인기 공연 목록에서 나왔습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "배우들은 무대에서 객석 사이로 뻗은 ‘하나미치’라는 통로를 따라 드나듭니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "‘십팔번’이라는 말도 이 연극을 해 온 한 집안의 인기 공연 목록에서 나왔습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 8813,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 8813,
+    "hash": "dd330f2cf70228fc",
+    "grade": 3,
+    "path": "문화·예술 > 공연·연극·뮤지컬 > 공연 용어·유명 극장",
+    "original": {
+     "question": "연극 무대에서 배우가 대사를 잊거나 움직일 때를 놓치면 신호를 주는 사람은 누구일까요?",
+     "answer": "프롬프터",
+     "also": [
+      "프람프터"
+     ],
+     "hint": "중세 연극까지 거슬러 올라가는 일입니다.",
+     "explain": "영국이나 미국, 프랑스 등에서는 무대에서 이 일을 맡는 사람이 사라졌습니다. 독일과 중부 유럽에서는 오늘날에도 레퍼토리 공연을 꾸리는 데 이 직무가 중요한 역할을 합니다."
+    },
+    "answerScope": {
+     "kind": "연극의 무대 뒤 직무(사람)",
+     "mustDistinguish": [
+      "무대감독 — 공연 전체 진행",
+      "텔레프롬프터 — 방송 원고 장치(사람이 아님)",
+      "연출가 — 작품을 만드는 사람"
+     ],
+     "finalAnswers": [
+      "프롬프터",
+      "프람프터"
+     ]
+    },
+    "purpose": "이 답을 알면 공연 중 배우를 몰래 돕는 사람의 역할을 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "배우가 대사를 잊거나 움직일 때를 놓치면 신호를 주는 사람"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "영국 · 미국 · 프랑스 등에서는 사라졌고 독일 · 중부 유럽 레퍼토리 공연에서는 여전히 중요"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "중세 연극까지 거슬러 올라가는 일입니다.",
+      "why": "오래됐다는 것만으로는 다른 무대 역할에도 맞음",
+      "direction": "눈에 보이는 장면으로: 오페라 극장에서는 무대 앞 가장자리 가운데의 작은 나무 상자에 들어가 객석에는 안 보인다(F1). 반드시 '오페라에서는'이라고 범위를 밝힌다. 보조로 엘리자베스 시대의 대본 담당(F2).",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "오페라 극장에서 같은 일을 하는 사람은 무대 앞 가장자리 가운데, 오케스트라석 위의 작은 나무 상자에 자리 잡아 공연자에게만 보인다.",
+      "scope": {
+       "who": "오페라 극장의 같은 직무",
+       "limit": "오페라 · 전통적인 배치"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "엘리자베스 시대 연극에서는 '북 홀더(책 든 사람)'가 이 일을 했고 소품과 등장 신호도 맡았다.",
+      "scope": {
+       "who": "엘리자베스 시대 영국 연극",
+       "limit": "그 시대"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Prompter_(opera)&action=raw",
+      "quote": "traditionally housed in a small wooden box at the center-front edge of the stage, above the [[orchestra pit]]. They are visible to the performers and no one else."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Prompter_(theatre)&action=raw",
+      "quote": "In Elizabethan theatre the function of prompting was filled by the Book-Holder"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "프롬프트",
+      "prompt",
+      "프람프트",
+      "수플뢰르",
+      "souffleur"
+     ],
+     "paraphrase": [
+      "대사를 불러 주는",
+      "대사를 일러 주는"
+     ],
+     "claims": [
+      "연극에서도 모두 상자 안에 숨는다",
+      "한국 극장에 지금도 늘 있다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 8813,
+    "status": "written",
+    "hint": "오페라에서는 전통적으로 무대 맨 앞 가운데에 있는 작은 나무 상자 안에 자리 잡습니다. 객석에서는 보이지 않고 출연자에게만 보입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "오페라에서는 전통적으로 무대 맨 앞 가운데에 있는 작은 나무 상자 안에 자리 잡습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "객석에서는 보이지 않고 출연자에게만 보입니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 2671,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2671,
+    "hash": "54888ea6e9e89396",
+    "grade": 3,
+    "path": "기술·의학 > 항공·우주 기술 > 인공위성·탐사선",
+    "original": {
+     "question": "우리나라 최초의 정지궤도 복합위성으로, 2010년 발사돼 한반도의 날씨와 바다를 관측한 것은 무엇일까요?",
+     "answer": "천리안",
+     "also": [
+      "천리안 위성",
+      "천리안 1호"
+     ],
+     "hint": "적도 상공에서 기상·해양·통신 임무를 함께 수행했고, 우리나라가 세계 최초로 정지궤도 해양관측위성을 보유하게 했습니다.",
+     "explain": "천리안은 지구 자전에 맞춰 돌아 한반도 같은 지역을 계속 내려다볼 수 있습니다."
+    },
+    "answerScope": {
+     "kind": "한국의 위성 이름",
+     "mustDistinguish": [
+      "천리안 2A · 2B호 — 2018 · 2020년 발사",
+      "아리랑 위성 — 저궤도 지구관측",
+      "무궁화 위성 — 통신방송"
+     ],
+     "finalAnswers": [
+      "천리안",
+      "천리안 위성",
+      "천리안 1호",
+      "통신해양기상위성",
+      "COMS",
+      "천리안 위성 1호"
+     ]
+    },
+    "purpose": "이 답을 알면 우리 날씨 · 바다 위성 사진이 어디서 오는지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "우리나라 첫 정지궤도 복합위성, 2010년 발사, 한반도 날씨와 바다 관측"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "지구 자전에 맞춰 돌아 같은 지역을 계속 내려다봄"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "적도 상공에서 기상·해양·통신 임무를 함께 수행했고, 우리나라가 세계 최초로 정지궤도 해양관측위성을 보유하게 했습니다.",
+      "why": "정지궤도 · 날씨 · 바다를 임무 이름으로 다시 말함",
+      "direction": "잘 아는 것과의 견줌: 데이콤이 운영하던 옛 PC통신 서비스와 이름이 같다(F1, F2). 이름의 한자 뜻은 풀지 않는다.",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "데이콤은 1986년 9월부터 이 위성과 같은 이름의 정보통신 서비스를 본격적으로 시작했다.",
+      "scope": {
+       "who": "데이콤의 통신 서비스",
+       "limit": "1985년 시범, 1986년 본격 개시"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "그 서비스는 대한민국의 PC통신 서비스였다.",
+      "scope": {
+       "who": "같은 이름의 서비스",
+       "limit": "지금은 포털로 바뀜"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B2%9C%EB%A6%AC%EC%95%88_(%ED%8F%AC%ED%84%B8_%EC%82%AC%EC%9D%B4%ED%8A%B8)&action=raw",
+      "quote": "1986년 9월에 본격적으로 천리안 서비스를 개시한다"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B2%9C%EB%A6%AC%EC%95%88_(%ED%8F%AC%ED%84%B8_%EC%82%AC%EC%9D%B4%ED%8A%B8)&action=raw",
+      "quote": "[[대한민국]]의 [[PC통신]] 서비스였다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "千里眼",
+      "Chollian"
+     ],
+     "paraphrase": [
+      "천 리 밖",
+      "멀리 내다보는 눈",
+      "먼 곳을 보는 눈"
+     ],
+     "claims": [
+      "위성 이름을 PC통신 서비스에서 따왔다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2671,
+    "status": "written",
+    "hint": "데이콤이 운영하던 옛 PC통신 서비스와 이름이 같습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "데이콤이 운영하던 옛 PC통신 서비스와 이름이 같습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 3249,
+   "newIs": {
+    "hint": "Y",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 3249,
+    "hash": "f6ef70ceb075a3f4",
+    "grade": 2,
+    "path": "문화·예술 > 공연·연극·뮤지컬 > 연극 사조·연출",
+    "original": {
+     "question": "미리 짠 대본 대신 배우들이 현장에서 내용을 만들어 가며, 관객의 제안을 받아 장면을 펼치기도 하는 연극은 무엇일까요?",
+     "answer": "즉흥극",
+     "also": [
+      "즉흥 연극"
+     ],
+     "hint": "상대의 제안을 받아들이고 거기에 덧붙이는 ‘Yes, and…’가 중요한 방식입니다.",
+     "explain": "1959년 세컨드 시티가 문을 열자 비올라 스폴린은 신인 즉흥 배우를 가르치는 수업과 연습을 시작했습니다. 이는 현대 즉흥극 훈련의 초석이 됐습니다."
+    },
+    "answerScope": {
+     "kind": "연극의 종류",
+     "mustDistinguish": [
+      "마임 — 말없이 몸으로",
+      "즉흥 연주 · 프리스타일 랩 — 연극이 아님",
+      "상황극 — 대본이 있을 수도 있음"
+     ],
+     "finalAnswers": [
+      "즉흥극",
+      "즉흥 연극"
+     ]
+    },
+    "purpose": "이 답을 알면 대본 없이 진행하는 코미디 쇼나 연기 수업의 방식을 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "hint",
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "대본 대신 현장에서 만들고 관객 제안을 받아 펼치기도 하는 연극"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "상대의 제안을 받아들이고 거기에 덧붙이는 ‘Yes, and…’가 중요한 방식입니다.",
+      "why": "제안을 받아 만든다는 질문을 영어 원칙 이름으로 다시 말함",
+      "direction": "영국에서 시작한 장수 코미디 쇼 「Whose Line Is It Anyway?」를 대표 보기로(F1).",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "1959년 세컨드 시티가 문을 열자 비올라 스폴린은 신인 즉흥 배우를 가르치는 수업과 연습을 시작했습니다. 이는 현대 즉흥극 훈련의 초석이 됐습니다.",
+      "why": "한 극단의 수업 연혁뿐",
+      "direction": "두 팀이 겨루는 경기 형식(F2)이나 16~18세기 이탈리아 가면극의 뼈대 줄거리 공연(F3)으로 갈래의 넓이를 보여 준다.",
+      "uses": [
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "「Whose Line Is It Anyway?」는 출연자 네 명이 인물 · 장면 · 노래를 그 자리에서 만들어 내는 코미디 쇼다.",
+      "scope": {
+       "who": "코미디 쇼 「Whose Line Is It Anyway?」",
+       "limit": "1988년 라디오에서 시작해 영국 · 미국 TV판"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "연출가 키스 존스톤이 1977년 캐나다 캘거리에서 만든 '시어터스포츠'는 팀끼리 관객의 제안으로 장면을 겨루고 관객이나 심사위원이 점수를 매긴다.",
+      "scope": {
+       "who": "'시어터스포츠' 형식",
+       "limit": "1977년 캘거리"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "16~18세기에 유행한 이탈리아의 코메디아 델라르테는 줄거리 뼈대만 두고 상당 부분을 배우가 그때그때 만들어 연기했다.",
+      "scope": {
+       "who": "코메디아 델라르테",
+       "limit": "16~18세기 · 일부는 대본과 정해 둔 농담도 있었음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Whose_Line_Is_It_Anyway%3F&action=raw",
+      "quote": "Each version of the show consists of a panel of four performers who create characters, scenes, and songs on the spot"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Theatresports&action=raw",
+      "quote": "Developed by director [[Keith Johnstone]] in [[Calgary]], [[Alberta]], in 1977"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Commedia_dell'arte&action=raw",
+      "quote": "the performances often were based on scenarios that gave some semblance of a plot to the largely improvised format"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "즉흥",
+      "improv",
+      "impro"
+     ],
+     "paraphrase": [
+      "애드리브",
+      "즉석에서"
+     ],
+     "claims": [
+      "코메디아 델라르테에는 정해진 대목이 전혀 없었다",
+      "시어터스포츠 심사는 늘 관객이 한다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 3249,
+    "status": "written",
+    "hint": "코미디 쇼 〈Whose Line Is It Anyway?〉에서는 출연자 네 명이 이런 방식으로 인물과 장면은 물론 노래까지 만들어 냅니다.",
+    "explain": "즉흥극은 경기 형식으로도 펼쳐집니다. ‘시어터스포츠’에서는 팀별로 장면을 연기하고 관객이나 심사위원이 점수를 매깁니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "코미디 쇼 〈Whose Line Is It Anyway?〉에서는 출연자 네 명이 이런 방식으로 인물과 장면은 물론 노래까지 만들어 냅니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "즉흥극은 경기 형식으로도 펼쳐집니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "‘시어터스포츠’에서는 팀별로 장면을 연기하고 관객이나 심사위원이 점수를 매깁니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint",
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 9892,
+   "newIs": {
+    "hint": "Y",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9892,
+    "hash": "a73aeb95660769d6",
+    "grade": 3,
+    "path": "기술·의학 > 항공·우주 기술 > 인공위성·탐사선",
+    "original": {
+     "question": "지구 밖 행성에서 동력으로 조종 비행에 처음 성공한 NASA의 소형 헬리콥터는 무엇일까요?",
+     "answer": "인저뉴어티",
+     "also": [
+      "인제뉴어티",
+      "Ingenuity",
+      "인지뉴어티"
+     ],
+     "hint": "지표 기압이 지구의 약 1퍼센트에 불과한 곳에서 날아야 했습니다.",
+     "explain": "인저뉴어티는 2021년 4월 19일 화성 표면에서 처음 이륙했습니다. 약 4파운드 무게의 이 태양광 헬리콥터는 공중에서 제자리 비행을 한 뒤 지면으로 내려왔습니다."
+    },
+    "answerScope": {
+     "kind": "화성 헬리콥터 이름",
+     "mustDistinguish": [
+      "퍼서비어런스 — 헬기를 싣고 간 로버",
+      "드래건플라이 — 토성 위성 타이탄에 보낼 예정인 비행체"
+     ],
+     "finalAnswers": [
+      "인저뉴어티",
+      "인제뉴어티",
+      "Ingenuity",
+      "인지뉴어티",
+      "인제뉴이티"
+     ]
+    },
+    "purpose": "이 답을 알면 화성에서 처음 뜬 헬리콥터 이야기를 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "지구 밖 행성에서 첫 동력 조종 비행에 성공한 NASA 소형 헬리콥터"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "지표 기압이 지구의 약 1퍼센트에 불과한 곳에서 날아야 했습니다.",
+      "why": "공기가 옅다는 것은 어디서 날았는지만 말함",
+      "direction": "로버 퍼서비어런스의 배 밑에 붙어 갔고(F1) 라이트 형제 첫 비행기의 날개 천 조각을 달고 갔다(F2).",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "약 4파운드 무게의",
+      "why": "영문 단위를 옮긴 번역 투",
+      "direction": "첫 비행 날짜와 제자리 비행(F6)은 살리고 태양광 헬리콥터(F7), 무게는 약 1.8킬로그램으로(F5). 더하려면 계획 5번이 72번으로 늘었다가 날개가 부러져 멈춘 이야기(F3, F4).",
+      "uses": [
+       "F6",
+       "F7",
+       "F5",
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 헬리콥터는 탐사 로버 퍼서비어런스의 배 밑에 붙어 2021년 2월 화성에 도착했다.",
+      "scope": {
+       "who": "이 헬리콥터",
+       "limit": "2021년 2월 18일 도착"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "태양 전지판 아래에는 라이트 형제의 1903년 비행기 날개 천 작은 조각이 달렸다.",
+      "scope": {
+       "who": "라이트 플라이어의 날개 천 조각",
+       "limit": "아주 작은 조각"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "원래 다섯 번만 날 계획이었지만 약 3년 동안 72번 비행했다.",
+      "scope": {
+       "who": "이 헬리콥터",
+       "limit": "2021~2024년"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "2024년 1월 18일 72번째 비행에서 착륙 중 회전 날개가 부러져 더는 날지 못하게 됐다.",
+      "scope": {
+       "who": "이 헬리콥터",
+       "limit": "72번째 비행"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "explain",
+      "text": "무게는 약 1.8킬로그램이다.",
+      "scope": {
+       "who": "이 헬리콥터",
+       "limit": "지구에서 잰 무게(질량)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S5"
+     },
+     {
+      "id": "F6",
+      "role": "explain",
+      "text": "2021년 4월 19일 화성에서 처음 이륙해 약 3미터 높이까지 올라 30초 동안 제자리에 떠 있다가 내려앉았다.",
+      "scope": {
+       "who": "이 헬리콥터의 첫 비행",
+       "limit": "첫 비행 한 번"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S6"
+     },
+     {
+      "id": "F7",
+      "role": "explain",
+      "text": "태양광으로 움직이는 헬리콥터다.",
+      "scope": {
+       "who": "이 헬리콥터",
+       "limit": "동력원"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S7"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Ingenuity_(helicopter)&action=raw",
+      "quote": "was delivered to Mars on 18 February 2021, attached to the underside of the [[Perseverance (rover)|''Perseverance'' rover]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Ingenuity_(helicopter)&action=raw",
+      "quote": "A small piece of the wing cloth from the [[Wright brothers]]' 1903"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Ingenuity_(helicopter)&action=raw",
+      "quote": "Originally intended to make only five flights, ''Ingenuity'' completed [[List of Ingenuity flights|72 flights]]"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Ingenuity_(helicopter)&action=raw",
+      "quote": "the rotor blades were broken during landing on flight 72, permanently grounding the helicopter"
+     },
+     {
+      "id": "S5",
+      "url": "https://www.nasa.gov/news-release/nasas-ingenuity-mars-helicopter-succeeds-in-historic-first-flight/",
+      "quote": "the 4-pound (1.8-kg) rotorcraft"
+     },
+     {
+      "id": "S6",
+      "url": "https://www.nasa.gov/news-release/nasas-ingenuity-mars-helicopter-succeeds-in-historic-first-flight/",
+      "quote": "climbed to its prescribed maximum altitude of 10 feet (3 meters) and maintained a stable hover for 30 seconds"
+     },
+     {
+      "id": "S7",
+      "url": "https://www.nasa.gov/news-release/nasas-ingenuity-mars-helicopter-succeeds-in-historic-first-flight/",
+      "quote": "The solar-powered helicopter first became airborne"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "Ingenuity",
+      "뉴어티"
+     ],
+     "paraphrase": [
+      "창의력",
+      "독창성",
+      "기발함"
+     ],
+     "claims": [
+      "라이트 플라이어 본체 부품을 실었다",
+      "지금도 비행 중이다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9892,
+    "status": "written",
+    "hint": "탐사 로버 퍼서비어런스의 배 밑에 붙어 화성까지 갔습니다. 헬기의 태양 전지판 아래에는 라이트 형제의 비행기 날개에 쓰인 작은 천 조각이 달려 있었습니다.",
+    "explain": "인저뉴어티는 2021년 4월 19일 처음 이륙해 약 3미터 높이에서 30초 동안 제자리에 떠 있다가 내려앉았습니다. 애초에 다섯 번만 날 계획이었지만 약 3년 동안 72번이나 날았습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "탐사 로버 퍼서비어런스의 배 밑에 붙어 화성까지 갔습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "헬기의 태양 전지판 아래에는 라이트 형제의 비행기 날개에 쓰인 작은 천 조각이 달려 있었습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "인저뉴어티는 2021년 4월 19일 처음 이륙해 약 3미터 높이에서 30초 동안 제자리에 떠 있다가 내려앉았습니다.",
+       "f": [
+        "F6"
+       ]
+      },
+      {
+       "s": "애초에 다섯 번만 날 계획이었지만 약 3년 동안 72번이나 날았습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 2539,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2539,
+    "hash": "1b5d0ad5ca1a6cae",
+    "grade": 3,
+    "path": "문화·예술 > 공연·연극·뮤지컬 > 무용·발레",
+    "original": {
+     "question": "쭉 편 발끝에 온몸의 무게를 싣고 서는 기법으로, 낭만 발레 시기에 쓰이기 시작한 기법은 무엇일까요?",
+     "answer": "포인트",
+     "also": [
+      "푸앵트",
+      "포앙트",
+      "앙 푸앵트",
+      "온 포인트",
+      "푸앙트"
+     ],
+     "hint": "앞코와 밑창이 단단한 전용 신발을 신습니다.",
+     "explain": "공연에서 이 신발을 처음 쓴 사람은 마리 탈리오니로 여겨집니다."
+    },
+    "answerScope": {
+     "kind": "발레 기법 이름",
+     "mustDistinguish": [
+      "드미 푸앵트 — 발 앞볼로 서기",
+      "턴아웃 — 다리를 바깥으로 돌리기",
+      "푸에테 — 회전 동작"
+     ],
+     "finalAnswers": [
+      "포인트",
+      "푸앵트",
+      "포앙트",
+      "앙 푸앵트",
+      "온 포인트",
+      "푸앙트"
+     ]
+    },
+    "purpose": "이 답을 알면 발레에서 발끝으로 서는 춤과 전용 신발을 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "쭉 편 발끝에 온몸의 무게를 싣고 서며 낭만 발레 시기에 쓰이기 시작한 기법"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "앞코와 밑창이 단단한 전용 신발을 신는다는 것"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "E4",
+      "text": "공연에서 이 신발을 처음 쓴 사람은 마리 탈리오니로 여겨집니다.",
+      "why": "'이 신발'이 가리킬 말이 질문 · 해설에 없음",
+      "direction": "신발을 무엇인지 먼저 밝히고(F1) 탈리오니가 「라 실피드」를 출 때 신은 것이 손본 새틴 슬리퍼였다는 장면(F2). '처음'은 그렇게 여겨진다고만(F1).",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "발끝으로 서서 추는 데 쓰는 전용 신발을 공연에서 처음 쓴 사람은 마리 탈리오니로 여겨진다.",
+      "scope": {
+       "who": "마리 탈리오니",
+       "limit": "그렇게 돌려지는 공로 — 앞서 발끝 동작을 보인 무용수도 있었음"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "탈리오니가 「라 실피드」를 발끝으로 처음 출 때 신은 것은 손본 새틴 슬리퍼로, 가죽 밑창을 대고 옆과 앞코를 꿰매 모양을 잡은 것이었다.",
+      "scope": {
+       "who": "탈리오니의 신발",
+       "limit": "「라 실피드」 시절"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "이 신발은 무용수가 무게가 없는 요정처럼 보이게 하려는 바람에 맞춰 고안됐다.",
+      "scope": {
+       "who": "발끝 춤 전용 신발",
+       "limit": "신발이 생긴 배경"
+      },
+      "certainty": "fact",
+      "causal": "무용수가 무게 없이 요정처럼 보이기를 바라는 요구에 맞춰 고안됐다",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Romantic_ballet&action=raw",
+      "quote": "The first use of pointe shoes in performance is attributed to Marie Taglioni"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pointe_shoe&action=raw",
+      "quote": "her shoes were nothing more than modified satin slippers; the soles were made of leather and the sides and toes were [[Darning|darned]] to help the shoes hold their shapes"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pointe_shoe&action=raw",
+      "quote": "conceived in response to the desire for dancers to appear weightless"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "푸앵트",
+      "pointe",
+      "포앙트"
+     ],
+     "paraphrase": [
+      "발끝 서기"
+     ],
+     "claims": [
+      "탈리오니가 발끝 동작을 세계에서 처음 했다고 단정",
+      "탈리오니의 신발에 지금 같은 단단한 상자가 있었다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2539,
+    "status": "written",
+    "explain": "포인트 동작에 쓰는 신발은 무용수가 요정처럼 가볍게 보이도록 고안됐습니다. 마리 탈리오니는 《라 실피드》를 출 때 새틴 슬리퍼를 손봐 신었습니다. 가죽 밑창을 대고 옆면과 앞코를 꿰매 모양을 잡았습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "포인트 동작에 쓰는 신발은 무용수가 요정처럼 가볍게 보이도록 고안됐습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "마리 탈리오니는 《라 실피드》를 출 때 새틴 슬리퍼를 손봐 신었습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "가죽 밑창을 대고 옆면과 앞코를 꿰매 모양을 잡았습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 3880,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 3880,
+    "hash": "41e3708cccb340e4",
+    "grade": 3,
+    "path": "문화·예술 > 공연·연극·뮤지컬 > 연극 사조·연출",
+    "original": {
+     "question": "고대 그리스 극에서 기계로 신을 등장시켜 갈등을 풀던 데서 나왔으며 뜻밖의 사건으로 문제를 해결하는 장치는 무엇일까요?",
+     "answer": "데우스 엑스 마키나",
+     "also": [
+      "데우스 엑스 머시나",
+      "데우스 엑스 마키너"
+     ],
+     "hint": "원뜻은 '기계에서 나온 신'을 옮긴 라틴어입니다.",
+     "explain": "아리스토텔레스는 '시학'에서 줄거리의 해결은 앞선 극의 흐름 안에서 나와야 한다며 이 장치를 비판했습니다."
+    },
+    "answerScope": {
+     "kind": "극작 장치(용어)",
+     "mustDistinguish": [
+      "반전 — 앞의 복선에서 나오는 뒤집기",
+      "맥거핀 — 사건을 끌고 가는 미끼",
+      "카타르시스 — 관객의 감정 정화"
+     ],
+     "finalAnswers": [
+      "데우스 엑스 마키나",
+      "데우스 엑스 머시나",
+      "데우스 엑스 마키너"
+     ]
+    },
+    "purpose": "이 답을 알면 이야기가 뜬금없이 풀리는 결말을 가리켜 비판하거나 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "고대 그리스 극에서 기계로 신을 등장시켜 갈등을 풀던 데서 나온, 뜻밖의 사건으로 문제를 해결하는 장치"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "아리스토텔레스 『시학』의 비판: 해결은 앞선 극의 흐름에서 나와야 한다"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "원뜻은 '기계에서 나온 신'을 옮긴 라틴어입니다.",
+      "why": "기계로 신을 등장시켰다는 질문을 이름 뜻으로 다시 말함",
+      "direction": "몰리에르 『타르튀프』 끝에서 궁지에 몰린 인물들이 갑자기 온 국왕의 사람에게 구출되는 장면(F1).",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "voice",
+      "text": "'기계에서 나온 신'을 옮긴 라틴어입니다",
+      "why": "주어 · 서술어가 어긋남",
+      "direction": "이름 뜻 풀이는 버리고 작품 장면으로 새로 쓴다(F1).",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "몰리에르의 『타르튀프』 마지막 장면에서는 국왕 루이 14세가 보낸 관리 덕에 주인공들이 끔찍한 운명에서 벗어난다.",
+      "scope": {
+       "who": "희곡 『타르튀프』",
+       "limit": "마지막 장면"
+      },
+      "certainty": "fact",
+      "causal": "국왕의 관리가 주인공들을 구한다",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "에우리피데스의 남아 있는 비극 가운데 절반 넘게 결말에 이 장치를 썼다.",
+      "scope": {
+       "who": "에우리피데스의 현존 비극",
+       "limit": "남아 있는 작품에 한함"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Deus_ex_machina&action=raw",
+      "quote": "the heroes are saved from a terrible fate by an agent of the compassionate, all-seeing King [[Louis XIV]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Deus_ex_machina&action=raw",
+      "quote": "More than half of Euripides's extant tragedies employ"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "마키나",
+      "machina",
+      "머시나"
+     ],
+     "paraphrase": [
+      "기계에서 나온 신",
+      "기계 장치의 신",
+      "기계를 타고 온 신"
+     ],
+     "claims": [
+      "에우리피데스가 처음 발명했다고 단정",
+      "타르튀프의 관리가 신으로 나온다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 3880,
+    "status": "written",
+    "hint": "몰리에르의 희곡 《타르튀프》에서는 마지막 장면에 루이 14세가 보낸 관리가 나타나 주인공들을 위기에서 구합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "몰리에르의 희곡 《타르튀프》에서는 마지막 장면에 루이 14세가 보낸 관리가 나타나 주인공들을 위기에서 구합니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 6133,
+   "newIs": {
+    "hint": "X",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6133,
+    "hash": "56265c30598b726b",
+    "grade": 2,
+    "path": "기술·의학 > 항공·우주 기술 > 항공사·공항",
+    "original": {
+     "question": "런던에 있는 국제공항으로, 브리티시 항공의 주 거점이며 1946년 '런던 공항'이라는 이름으로 문을 연 곳은 어디일까요?",
+     "answer": "히스로 공항",
+     "also": [
+      "히드로 공항",
+      "히스로",
+      "히드로",
+      "런던 히스로 공항",
+      "런던 히스로",
+      "Heathrow",
+      "Heathrow Airport",
+      "LHR",
+      "히스로 국제공항",
+      "히드로 국제공항"
+     ],
+     "hint": "처음 승객 터미널은 육군 천막과 깔판으로 마련했습니다.",
+     "explain": "이 공항 부지에는 페어리의 항공기 조립·시험 비행장이 있었습니다. 옛 격납고는 20년 동안 법적으로 묶여 있다가 그 뒤 공항 소방서로 쓰였습니다."
+    },
+    "answerScope": {
+     "kind": "런던의 공항 이름",
+     "mustDistinguish": [
+      "개트윅 — 런던 남쪽의 둘째 공항",
+      "스탠스테드 · 루턴 — 저비용 항공 중심",
+      "런던 시티 — 도심 가까운 작은 공항"
+     ],
+     "finalAnswers": [
+      "히스로 공항",
+      "히드로 공항",
+      "히스로",
+      "히드로",
+      "런던 히스로 공항",
+      "런던 히스로",
+      "Heathrow",
+      "Heathrow Airport",
+      "LHR",
+      "히스로 국제공항",
+      "히드로 국제공항"
+     ]
+    },
+    "purpose": "이 답을 알면 런던행 항공편과 여행 이야기에서 어느 공항인지 이해할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "런던의 국제공항, 브리티시 항공의 주 거점, 1946년 '런던 공항'으로 개항"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "처음 승객 터미널은 육군 천막과 깔판으로 마련했습니다.",
+      "why": "개항 때 천막 터미널은 이름으로 데려가지 않음",
+      "direction": "영화 「러브 액츄얼리」에서 영국 총리가 사랑은 흔하다며 떠올리는 입국장이 있는 곳(F1).",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "이 공항 부지에는 페어리의 항공기 조립·시험 비행장이 있었습니다. 옛 격납고는 20년 동안 법적으로 묶여 있다가 그 뒤 공항 소방서로 쓰였습니다.",
+      "why": "옛 비행장 · 격납고 이야기뿐",
+      "direction": "지금의 규모(F2)와 활주로가 여섯에서 둘로 바뀐 것(F3, F5). 이름의 내력을 넣으려면 F4.",
+      "uses": [
+       "F2",
+       "F3",
+       "F4",
+       "F5"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "20년 동안 법적으로 묶여 있다가",
+      "why": "뜻이 흐린 번역 투",
+      "direction": "격납고 이야기는 버리고 규모와 활주로로 새로 쓴다(F2, F3). 격납고의 앞뒤 순서는 확인되지 않았다.",
+      "uses": [
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "영화 「러브 액츄얼리」에는 영국 총리가 이 공항 입국장의 애정 어린 장면들을 떠올리며, 사랑은 일상에서 흔히 볼 수 있다고 되새기는 대목이 있다.",
+      "scope": {
+       "who": "영화 「러브 액츄얼리」",
+       "limit": "2003년 영화"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "2025년 기준 유럽에서 가장 붐비는 공항이고, 여객 수로 세계 5위였다.",
+      "scope": {
+       "who": "이 공항",
+       "limit": "2025년 여객 수 기준"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "1950년대에는 활주로가 여섯 개였다.",
+      "scope": {
+       "who": "이 공항의 활주로",
+       "limit": "1950년대"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "공항 이름은 옛 마을길 이름에서 이어지며, 그 길은 1410년 무렵 기록에 처음 보인다.",
+      "scope": {
+       "who": "'Heathrow'라는 길 이름",
+       "limit": "첫 기록 약 1410년"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "explain",
+      "text": "필요한 활주로 길이가 길어지면서 지금은 동서로 나란한 활주로 두 개만 남았다.",
+      "scope": {
+       "who": "이 공항의 활주로",
+       "limit": "현재"
+      },
+      "certainty": "fact",
+      "causal": "필요한 활주로 길이가 길어져 지금은 나란한 두 개만 남았다",
+      "sourceId": "S5"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Love_Actually&action=raw",
+      "quote": "recalling scenes of affection at the arrivals gate of London [[Heathrow Airport]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Heathrow_Airport&action=raw",
+      "quote": "In 2025, Heathrow was the [[List of the busiest airports in Europe|busiest airport in Europe]]"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Heathrow_Airport&action=raw",
+      "quote": "In the 1950s, Heathrow had six runways"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=History_of_Heathrow_Airport&action=raw",
+      "quote": "The first known mention of a semi-rural lane called Heathrow"
+     },
+     {
+      "id": "S5",
+      "url": "https://en.wikipedia.org/w/index.php?title=Heathrow_Airport&action=raw",
+      "quote": "As the required length for runways has grown, Heathrow now has only two parallel runways"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "히스로",
+      "히드로",
+      "Heathrow",
+      "LHR"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "옛 격납고가 묶인 뒤 소방서가 됐다(순서 미확인)",
+      "세계에서 가장 붐비는 공항"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6133,
+    "status": "written",
+    "hint": "영화 〈러브 액츄얼리〉에서 영국 총리가 일상 속 사랑을 이야기하며 떠올리는 곳이 이 공항의 입국장입니다.",
+    "explain": "히스로 공항은 2025년 이용객 수로 유럽 1위, 세계 5위였습니다. 1950년대에는 활주로가 여섯 개였지만 더 긴 활주로가 필요해지면서 지금은 동서로 나란히 뻗은 두 개만 남았습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "영화 〈러브 액츄얼리〉에서 영국 총리가 일상 속 사랑을 이야기하며 떠올리는 곳이 이 공항의 입국장입니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "히스로 공항은 2025년 이용객 수로 유럽 1위, 세계 5위였습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "1950년대에는 활주로가 여섯 개였지만 더 긴 활주로가 필요해지면서 지금은 동서로 나란히 뻗은 두 개만 남았습니다.",
+       "f": [
+        "F3",
+        "F5"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 7584,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 7584,
+    "hash": "bb495418dc64d1d9",
+    "grade": 3,
+    "path": "문화·예술 > 만화·웹툰 > 한국 만화·웹툰",
+    "original": {
+     "question": "🦠🧠👩💜 — 이모지가 나타내는 웹툰·만화는?",
+     "answer": "유미의 세포들",
+     "also": [],
+     "hint": "2015년 이동건의 연애 일상 웹툰",
+     "explain": "이모지: 세포 · 뇌 · 주인공 여자 · 보라색"
+    },
+    "answerScope": {
+     "kind": "한국 웹툰 제목",
+     "mustDistinguish": [
+      "「치즈인더트랩」 — 대학 로맨스",
+      "「마음의소리」 — 일상 개그"
+     ],
+     "finalAnswers": [
+      "유미의 세포들"
+     ]
+    },
+    "purpose": "이 답을 알면 웹툰 원작 드라마 이야기를 할 때 그 작품을 가리킬 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "이모지 🦠🧠👩💜 로 웹툰 · 만화를 묻는 것"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "이모지 풀이: 세포 · 뇌 · 주인공 여자 · 보라색"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "2015년 이동건의 연애 일상 웹툰",
+      "why": "연도와 작가 이름은 작가를 아는 사람만 이음",
+      "direction": "2021년 김고은이 주인공을 맡고 실사와 3D 애니메이션을 섞어 만든 드라마의 원작 웹툰(F1, F2).",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 웹툰을 원작으로 한 드라마가 2021년 tvN · TVING에서 방송됐고 김고은이 주인공을 맡았다.",
+      "scope": {
+       "who": "이 웹툰 원작 드라마",
+       "limit": "2021년 첫 시즌"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "그 드라마는 드라마 프로그램 최초로 실사와 3D 애니메이션을 결합한 형식이라고 소개된다.",
+      "scope": {
+       "who": "그 드라마",
+       "limit": "한국어 위키의 소개('드라마 프로그램 최초')"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9C%A0%EB%AF%B8%EC%9D%98_%EC%84%B8%ED%8F%AC%EB%93%A4_(%EB%93%9C%EB%9D%BC%EB%A7%88)&action=raw",
+      "quote": "2021년 9월 17일부터 2021년 10월 30일까지 방송했던"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9C%A0%EB%AF%B8%EC%9D%98_%EC%84%B8%ED%8F%AC%EB%93%A4_(%EB%93%9C%EB%9D%BC%EB%A7%88)&action=raw",
+      "quote": "드라마 프로그램 최초로 실사, 3D 애니메이션을 결합한 포맷"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "유미",
+      "세포"
+     ],
+     "paraphrase": [
+      "머릿속 작은 친구들",
+      "몸속 작은 존재"
+     ],
+     "claims": [
+      "세계 최초 형식이다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 7584,
+    "status": "written",
+    "hint": "2021년 tvN과 티빙에서 선보인 김고은 주연 드라마의 원작 웹툰입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "2021년 tvN과 티빙에서 선보인 김고은 주연 드라마의 원작 웹툰입니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 7564,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 7564,
+    "hash": "56873b7ac1110b2b",
+    "grade": 3,
+    "path": "문화·예술 > 만화·웹툰 > 한국 만화·웹툰",
+    "original": {
+     "question": "🍑😝🏫🎒 — 이모지가 나타내는 한국 만화·애니메이션은?",
+     "answer": "안녕! 자두야",
+     "also": [
+      "안녕 자두야",
+      "자두야"
+     ],
+     "hint": "2000년대 말괄량이 소녀 학교 일상 만화영화",
+     "explain": "이모지: 과일(자두) · 말괄량이 · 학교 · 책가방"
+    },
+    "answerScope": {
+     "kind": "한국 만화 · 애니메이션 제목",
+     "mustDistinguish": [
+      "「검정 고무신」 — 1960년대 배경",
+      "「아기공룡 둘리」 — 공룡이 주인공"
+     ],
+     "finalAnswers": [
+      "안녕! 자두야",
+      "자두야"
+     ]
+    },
+    "purpose": "이 답을 알면 그 시절 가족 일상을 담은 만화를 가리켜 말할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "hint"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "이모지 🍑😝🏫🎒 로 한국 만화 · 애니메이션을 묻는 것"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "이모지 풀이: 과일 · 말괄량이 · 학교 · 책가방"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "wrong",
+      "text": "2000년대 말괄량이 소녀 학교 일상 만화영화",
+      "why": "TV 애니메이션 첫 방영은 2011년",
+      "direction": "만화가 이빈이 자기 어린 시절 추억을 바탕으로 1997년부터 연재한 만화가 원작(F1, F2). 애니메이션 시기를 쓰려면 2011년(F3).",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "사실",
+      "text": "2000년대 만화영화",
+      "why": "2011년 첫 방영",
+      "direction": "연도는 F3 대로 2011년, 또는 연도를 빼고 원작 이야기로(F1, F2).",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "만화가 이빈이 1997년 9월부터 월간지 《파티》에 연재한 만화가 원작이다.",
+      "scope": {
+       "who": "원작 만화",
+       "limit": "1997년 연재 시작"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "작가의 실제 추억을 각색한 작품으로, 원작 만화의 배경은 주로 1979년 무렵 서울 흑석동이다.",
+      "scope": {
+       "who": "원작 만화",
+       "limit": "원작 기준 — 애니메이션은 시기가 다름"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "core",
+      "text": "TV 애니메이션은 2011년에 처음 방영했다.",
+      "scope": {
+       "who": "TV 애니메이션 시즌 1",
+       "limit": "한국 첫 방영"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "context",
+      "text": "짠순이 엄마와 똑순이 여동생 미미 등 다섯 가족의 이야기다.",
+      "scope": {
+       "who": "주인공의 가족",
+       "limit": "작품 속 설정"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%88%EB%85%95_%EC%9E%90%EB%91%90%EC%95%BC&action=raw",
+      "quote": "[[1997년 9월]]부터 《[[파티 (잡지)|월간 파티]]》에 연재한"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%88%EB%85%95_%EC%9E%90%EB%91%90%EC%95%BC&action=raw",
+      "quote": "실제 추억을 바탕으로 약간 각색하여 만든 작품"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%88%EB%85%95_%EC%9E%90%EB%91%90%EC%95%BC&action=raw",
+      "quote": "[[2011년]] [[7월 18일]] ~ [[2011년]] [[10월 4일]]"
+     },
+     {
+      "id": "S4",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%88%EB%85%95_%EC%9E%90%EB%91%90%EC%95%BC&action=raw",
+      "quote": "짠순이 엄마인 [[김난향]], 그리고 똑순이 여동생인 [[최미미]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "자두",
+      "Jadoo"
+     ],
+     "paraphrase": [
+      "과일 이름의 소녀",
+      "새콤한 과일"
+     ],
+     "claims": [
+      "2000년대에 방영을 시작했다",
+      "애니메이션 모든 시즌의 배경이 1979년이다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 7564,
+    "status": "written",
+    "hint": "짠순이 엄마와 똑순이 여동생 미미가 나오는 다섯 식구 이야기입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "짠순이 엄마와 똑순이 여동생 미미가 나오는 다섯 식구 이야기입니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "hint"
+   ]
+  },
+  {
+   "id": 7555,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 7555,
+    "hash": "921f259ca561acab",
+    "grade": 2,
+    "path": "문화·예술 > 만화·웹툰 > 한국 만화·웹툰",
+    "original": {
+     "question": "🚌👶🔵🏙️ — 이모지가 나타내는 한국 만화·애니메이션은?",
+     "answer": "꼬마버스 타요",
+     "also": [
+      "타요"
+     ],
+     "hint": "2010년 파란 차량 아기 친구들의 도시 이야기",
+     "explain": "이모지: 버스 · 꼬마 · 파란색 · 도시"
+    },
+    "answerScope": {
+     "kind": "한국 유아 애니메이션 제목",
+     "mustDistinguish": [
+      "「로보카 폴리」 — 구조대 자동차",
+      "「뽀롱뽀롱 뽀로로」 — 펭귄"
+     ],
+     "finalAnswers": [
+      "꼬마버스 타요",
+      "타요"
+     ]
+    },
+    "purpose": "이 답을 알면 아이들이 좋아하는 버스 캐릭터 이야기를 나눌 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "이모지 🚌👶🔵🏙️ 로 한국 만화 · 애니메이션을 묻는 것"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "이모지 풀이: 버스 · 꼬마 · 파란색 · 도시"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "2010년 파란 차량 아기 친구들의 도시 이야기",
+      "why": "이모지를 말로 옮겼고 새것은 연도뿐",
+      "direction": "2014년 서울 시내에 이 만화 캐릭터처럼 꾸민 진짜 차가 달려 화제가 됐다(F1). 친구 이름 로기 · 라니 · 가니(F2).",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "2014년 서울시는 이 작품의 캐릭터처럼 꾸민 진짜 버스를 광화문 일대에 운행했고, 인기를 끌어 네 대에서 100대로 늘렸다.",
+      "scope": {
+       "who": "서울시의 캐릭터 버스",
+       "limit": "2014년 3월부터 5월 5일까지 연장 운행"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "주인공의 친구 버스로 로기 · 라니 · 가니가 나온다.",
+      "scope": {
+       "who": "작품 속 버스 캐릭터",
+       "limit": "주요 네 버스 가운데 셋"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tayo_the_Little_Bus&action=raw",
+      "quote": "In 2014, the [[Seoul Metropolitan Government]] commissioned buses designed as the characters"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tayo_the_Little_Bus&action=raw",
+      "quote": "Tayo, Gani, Rogi, and Lani"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "타요",
+      "Tayo"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "서울의 모든 버스를 꾸몄다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 7555,
+    "status": "written",
+    "hint": "주인공의 친구로 로기, 라니, 가니가 등장합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "주인공의 친구로 로기, 라니, 가니가 등장합니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 2719,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2719,
+    "hash": "616c7fddcb2e7d39",
+    "grade": 3,
+    "path": "문화·예술 > 미술·화가 > 판화·공예",
+    "original": {
+     "question": "우윳빛 유약과 둥근 모양에서 이름이 붙은 조선 시대 백자로, 반구 두 쪽을 이어 만드는 항아리는 무엇일까요?",
+     "answer": "달항아리",
+     "also": [
+      "백자 달항아리"
+     ],
+     "hint": "김환기와 버나드 리치 같은 예술가에게 영감을 주었습니다.",
+     "explain": "17세기 말에 등장한 그릇이지만, 지금의 이름은 1950년대에야 붙었습니다."
+    },
+    "answerScope": {
+     "kind": "조선 백자 항아리의 이름",
+     "mustDistinguish": [
+      "청화백자 항아리 — 푸른 그림",
+      "매병 — 어깨가 벌어진 청자 · 백자 병"
+     ],
+     "finalAnswers": [
+      "달항아리",
+      "백자 달항아리"
+     ]
+    },
+    "purpose": "이 답을 알면 박물관이나 국가 행사에서 본 둥근 흰 항아리를 알아보고 말할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "우윳빛 유약과 둥근 모양에서 이름이 붙은 조선 백자, 반구 두 쪽을 이어 만듦"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "17세기 말 등장, 지금 이름은 1950년대에 붙음"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "김환기와 버나드 리치 같은 예술가에게 영감을 주었습니다.",
+      "why": "예술가에게 영감을 줬다는 말은 이름으로 데려가지 않음",
+      "direction": "2018년 평창 겨울올림픽 성화대가 이 항아리 모양이었다는 눈에 보이는 장면(F1).",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "2018년 평창 동계 올림픽 개막식에서 김연아가 불을 붙인 성화대는 이 항아리를 본뜬 것이었다.",
+      "scope": {
+       "who": "평창 올림픽 성화대",
+       "limit": "2018년 개막식"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "높이 40cm가 넘는 것은 스무 점 안팎만 남아 있고 그 가운데 3점이 국보다.",
+      "scope": {
+       "who": "40cm가 넘는 이 항아리",
+       "limit": "현존 수 · 대략"
+      },
+      "certainty": "estimate",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=2018%EB%85%84_%EB%8F%99%EA%B3%84_%EC%98%AC%EB%A6%BC%ED%94%BD_%EA%B0%9C%EB%A7%89%EC%8B%9D&action=raw",
+      "quote": "최종 주자로서 얼음에 불을 붙이자 그곳에서 철기둥이 솟아올라 달항아리 성화대에 불을 밝힌다"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Moon_jar&action=raw",
+      "quote": "There are approximately 20 surviving moon jars more than 40&nbsp;cm"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "달",
+      "moon"
+     ],
+     "paraphrase": [
+      "보름달",
+      "밤하늘의 둥근 것"
+     ],
+     "claims": [
+      "평창 성화대가 특정 국보 한 점을 복제했다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2719,
+    "status": "written",
+    "hint": "2018년 평창 동계 올림픽 개막식에서 김연아가 불을 붙인 성화대는 이 그릇을 본떴습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "2018년 평창 동계 올림픽 개막식에서 김연아가 불을 붙인 성화대는 이 그릇을 본떴습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 8806,
+   "newIs": {
+    "question": "X",
+    "hint": "X",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 8806,
+    "hash": "eefef7ade86e493f",
+    "grade": 3,
+    "path": "문화·예술 > 미술·화가 > 판화·공예",
+    "original": {
+     "question": "인쇄한 그림을 도자기 등에 옮기는 장식 기법으로 초현실주의 화가 오스카르 도밍게스도 작업에 쓴 것은 무엇일까요?",
+     "answer": "데칼코마니",
+     "also": [
+      "데칼",
+      "데깔꼬마니"
+     ],
+     "hint": "본을 떠서 옮긴다는 뜻의 프랑스어에서 이름이 나왔습니다.",
+     "explain": "이 기법은 18세기 중반 영국에서 상업적으로 쓰였고 이후 미국에도 들어갔습니다. 초현실주의 미술에서 이를 활용한 도밍게스는 자신의 작업을 미리 그릴 대상을 정해 두지 않는 전사라고 설명했습니다."
+    },
+    "answerScope": {
+     "kind": "미술 기법(장식 · 회화) 이름",
+     "mustDistinguish": [
+      "마블링 — 물 위에 뜬 물감을 떠냄",
+      "프로타주 — 종이를 대고 문질러 냄",
+      "판화 — 판을 새겨 여러 장 찍음"
+     ],
+     "finalAnswers": [
+      "데칼코마니",
+      "데칼",
+      "데깔꼬마니"
+     ]
+    },
+    "purpose": "이 답을 알면 물감을 눌러 찍어 생긴 무늬와 도자기에 그림을 옮기는 장식을 설명할 수 있다",
+    "rewrite": [
+     "question",
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "Q1",
+      "text": "인쇄한 그림을 도자기 등에 옮기는 장식 기법으로 초현실주의 화가 오스카르 도밍게스도 작업에 쓴 것은 무엇일까요?",
+      "why": "사람들이 아는 접어 찍기가 빠지고 낯선 화가 이름으로 에둘러 물음",
+      "direction": "종이에 물감을 두껍게 칠해 반으로 접었다 펴면 좌우가 같은 무늬가 생기는 장면을 대표로(F1). 화가 이름은 해설로 보낸다.",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "question",
+      "code": "Q4",
+      "text": "인쇄한 그림을 도자기 등에 옮기는 장식 기법으로 초현실주의 화가 오스카르 도밍게스도 작업에 쓴 것은 무엇일까요?",
+      "why": "대표 단서가 빠짐",
+      "direction": "접어 찍기 장면(F1)으로 묻는다.",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "본을 떠서 옮긴다는 뜻의 프랑스어에서 이름이 나왔습니다.",
+      "why": "'본을 떠서 옮긴다'는 질문의 반복",
+      "direction": "붓으로 모양을 그리지 않아도 우연한 얼룩이 생겨, 초현실주의 화가들이 즐겨 썼다는 다른 길(F1, F2, F3).",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "미리 그릴 대상을 정해 두지 않는 전사라고 설명했습니다",
+      "why": "번역 투이고 '전사'를 알기 어려움",
+      "direction": "원래 1750년 무렵 영국에서 판화 · 인쇄 그림을 도자기 등에 옮기던 기법(F4)이, 1936년 도밍게스를 거쳐 그림 기법으로 쓰였다(F2). 막 생긴 무늬를 살린다는 말은 쉬운 말로.",
+      "uses": [
+       "F4",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "종이 위에 그림물감을 두껍게 칠하고 반으로 접거나 다른 종이를 덮어 찍어, 우연히 생기는 얼룩과 대칭 무늬를 얻는 회화 기법이다.",
+      "scope": {
+       "who": "회화 기법",
+       "limit": "표준국어대사전의 뜻"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "1936년 스페인의 초현실주의 화가 오스카르 도밍게스가 구아슈 물감을 바르고 접거나 다른 종이로 눌렀다 떼는 방식으로 작품에 썼다.",
+      "scope": {
+       "who": "화가 오스카르 도밍게스",
+       "limit": "1936년"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "프랑스의 초현실주의 화가 이브 탕기도 1936년 작품에 이 기법을 썼다.",
+      "scope": {
+       "who": "화가 이브 탕기",
+       "limit": "1936년 작품 두 점"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "장식 기법으로서는 1750년 무렵 영국에서 처음 상업적으로 쓰였고, 판화나 인쇄 그림을 도자기 같은 물건에 옮겼다.",
+      "scope": {
+       "who": "장식 기법",
+       "limit": "영국 1750년 무렵 상업 사용"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EB%8D%B0%EC%B9%BC%EC%BD%94%EB%A7%88%EB%8B%88",
+      "quote": "화면을 밀착시킴으로써 물감의 흐름으로 생기는 우연한 얼룩이나 어긋남의 효과를 이용한 기법. 즉, 종이 위에 그림물감을 두껍게 칠하고 반으로 접거나 다른 종이를 덮어 찍어서 대칭적인 무늬를 만드는 회화 기법이다"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8D%B0%EC%B9%BC%EC%BD%94%EB%A7%88%EB%8B%88&action=raw",
+      "quote": "[[1936년]] [[스페인]]의 [[초현실주의]] 화가"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Decalcomania&action=raw",
+      "quote": "French surrealist [[Yves Tanguy]] used the technique in his 1936 works"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Decalcomania&action=raw",
+      "quote": "Decalcomania was first used commercially in England about 1750"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "데칼",
+      "데깔",
+      "decal",
+      "꼬마니"
+     ],
+     "paraphrase": [
+      "판박이",
+      "전사지"
+     ],
+     "claims": [
+      "도밍게스가 이 기법을 처음 발명했다",
+      "도밍게스가 도자기 장식을 했다",
+      "로르샤흐 검사가 이 기법에서 나왔다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 8806,
+    "status": "written",
+    "question": "종이에 물감을 두껍게 칠한 뒤 반으로 접었다 펴서 좌우가 대칭인 무늬를 만드는 미술 기법은 무엇일까요?",
+    "hint": "물감 위에 다른 종이를 꾹 눌렀다 떼어 내기도 합니다. 이때 우연히 생기는 얼룩을 그림에 살립니다.",
+    "explain": "1750년 무렵 영국에서는 이 기법으로 인쇄한 그림을 도자기에 옮겼습니다. 1936년에는 초현실주의 화가 오스카르 도밍게스와 이브 탕기가 이 기법을 회화에 활용했습니다.",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "종이에 물감을 두껍게 칠한 뒤 반으로 접었다 펴서 좌우가 대칭인 무늬를 만드는 미술 기법은 무엇일까요?",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "hint": [
+      {
+       "s": "물감 위에 다른 종이를 꾹 눌렀다 떼어 내기도 합니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      },
+      {
+       "s": "이때 우연히 생기는 얼룩을 그림에 살립니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "1750년 무렵 영국에서는 이 기법으로 인쇄한 그림을 도자기에 옮겼습니다.",
+       "f": [
+        "F4"
+       ]
+      },
+      {
+       "s": "1936년에는 초현실주의 화가 오스카르 도밍게스와 이브 탕기가 이 기법을 회화에 활용했습니다.",
+       "f": [
+        "F2",
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 9510,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9510,
+    "hash": "a616fc975469c801",
+    "grade": 2,
+    "path": "문화·예술 > 미술·화가 > 판화·공예",
+    "original": {
+     "question": "큰 나무 인형을 열면 안에서 더 작은 인형이 차례로 나오는 러시아 전통 인형은 무엇일까요?",
+     "answer": "마트료시카",
+     "also": [
+      "러시아 인형",
+      "마트료슈카",
+      "마트료쉬카",
+      "마뜨료쉬까",
+      "마트로시카"
+     ],
+     "hint": "이름은 현지에서 여자 이름을 다정하게 부르는 말에서 왔습니다.",
+     "explain": "러시아의 목공예가가 1890년대에 처음 만들었습니다. 그가 일하던 공방에 일본의 겹 인형이 들어온 건 사실이지만, 러시아 인형이 정말 그 물건을 본떴는지는 분명하지 않습니다."
+    },
+    "answerScope": {
+     "kind": "러시아 전통 겹 인형 이름",
+     "mustDistinguish": [
+      "오뚝이 — 넘어져도 일어남",
+      "고케시 — 일본의 겹치지 않는 나무 인형",
+      "바부슈카 — 머릿수건 · 할머니를 뜻하는 말"
+     ],
+     "finalAnswers": [
+      "마트료시카",
+      "마트료슈카",
+      "마트료쉬카",
+      "마뜨료쉬까",
+      "마트로시카",
+      "마트료시카 인형"
+     ]
+    },
+    "purpose": "이 답을 알면 러시아 기념품의 겹 인형을 이름으로 말할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "큰 나무 인형을 열면 더 작은 인형이 차례로 나오는 러시아 전통 인형"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1890년대 러시아 목공예가가 처음 만듦, 일본 겹 인형을 본떴는지는 불분명"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "이름은 현지에서 여자 이름을 다정하게 부르는 말에서 왔습니다.",
+      "why": "여자 이름 애칭 유래는 그 애칭을 아는 사람만 이음",
+      "direction": "바깥 인형은 머릿수건을 쓰고 앞치마 차림을 한 시골 여인 모습으로 그려진다는 눈에 보이는 단서(F1). 보조로 1900년 파리 만국박람회 동메달(F2).",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "겉면에는 흔히 사라판이라는 시골 옷에 머릿수건이나 숄을 두르고 앞치마와 꽃을 곁들인 여자가 그려진다.",
+      "scope": {
+       "who": "전통적인 이 인형",
+       "limit": "흔한 모습 — 다른 도안도 있음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "1900년 파리 만국박람회에 출품돼 동메달을 받았다.",
+      "scope": {
+       "who": "이 인형 한 벌",
+       "limit": "1900년 박람회"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Matryoshka_doll&action=raw",
+      "quote": "They depict female figures wearing a peasant dress ([[sarafan]]) and scarf or shawl usually with an apron and flowers"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Matryoshka_doll&action=raw",
+      "quote": "in Paris in 1900, and the toy earned a bronze medal"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "마트료",
+      "마뜨료",
+      "matryoshka",
+      "마트로"
+     ],
+     "paraphrase": [
+      "겹겹이 인형",
+      "작은 어머니"
+     ],
+     "claims": [
+      "모든 인형이 여자 모습이다",
+      "일본 인형을 본떴다고 단정"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9510,
+    "status": "written",
+    "hint": "인형 겉면에는 흔히 머릿수건을 두르고 앞치마를 입은 여인과 꽃이 그려져 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "인형 겉면에는 흔히 머릿수건을 두르고 앞치마를 입은 여인과 꽃이 그려져 있습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 1443,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1443,
+    "hash": "509fc5453ba7adfd",
+    "grade": 3,
+    "path": "문화·예술 > 미술·화가 > 한국·동양 미술",
+    "original": {
+     "question": "한 다리를 다른 다리 위에 올리고 손으로 얼굴을 괸 채 생각에 잠긴 모습으로, 삼국시대 금동 불상이 유명한 보살상은 무엇일까요?",
+     "answer": "반가사유상",
+     "also": [
+      "미륵보살 반가사유상",
+      "금동 반가사유상",
+      "반가상"
+     ],
+     "hint": "국립중앙박물관이 유명한 국보 두 점을 한 전시실에 함께 선보이고 있습니다.",
+     "explain": "일본 고류지의 불상과 매우 닮아, 한반도에서 만들어 건너갔을 것이라는 추정이 있습니다."
+    },
+    "answerScope": {
+     "kind": "보살상의 자세에 따른 이름",
+     "mustDistinguish": [
+      "좌불 · 결가부좌상 — 두 다리를 포갬",
+      "관음보살상 — 자세가 아닌 존격 이름"
+     ],
+     "finalAnswers": [
+      "반가사유상",
+      "미륵보살 반가사유상",
+      "금동 반가사유상",
+      "반가사유보살상"
+     ]
+    },
+    "purpose": "이 답을 알면 박물관에서 생각에 잠긴 금동상을 알아보고 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "한 다리를 올리고 손으로 얼굴을 괸 채 생각에 잠긴, 삼국시대 금동 불상이 유명한 보살상"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "국립중앙박물관이 국보 두 점을 한 전시실에 함께 선보임"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "일본 고류지의 불상과 매우 닮아",
+      "why": "무엇이 닮았는지 주어가 없음",
+      "direction": "주어를 세운다: 두 점 가운데 국보 83호로 불리던 금동상이 일본 고류지의 나무 상과 닮았다(F1, F2). '건너갔다'는 것은 추정으로만(F3).",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "국립중앙박물관의 옛 국보 83호 금동상은 일본 교토 고류지에 있는 목조상과 양식이 매우 비슷하다.",
+      "scope": {
+       "who": "옛 국보 제83호 금동상과 고류지 목조상",
+       "limit": "양식상 유사 — 얼굴 표정 · 옷 주름은 조금 다름"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "금동상과 달리 고류지의 상은 나무로 만들었다.",
+      "scope": {
+       "who": "고류지 상",
+       "limit": "재질"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "고류지의 상은 한반도에서 만들어 건너갔을 것이라는 추정이 있다.",
+      "scope": {
+       "who": "고류지 상의 제작지",
+       "limit": "추정 — 확정 아님"
+      },
+      "certainty": "estimate",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B8%88%EB%8F%99%EB%AF%B8%EB%A5%B5%EB%B3%B4%EC%82%B4%EB%B0%98%EA%B0%80%EC%82%AC%EC%9C%A0%EC%83%81_(%EA%B5%AD%EB%B3%B4_%EC%A0%9C83%ED%98%B8)&action=raw",
+      "quote": "일본 교토 고류지에 있는 목조반가사유상과도 양식상 매우 유사한 점"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B8%88%EB%8F%99%EB%AF%B8%EB%A5%B5%EB%B3%B4%EC%82%B4%EB%B0%98%EA%B0%80%EC%82%AC%EC%9C%A0%EC%83%81_(%EA%B5%AD%EB%B3%B4_%EC%A0%9C83%ED%98%B8)&action=raw",
+      "quote": "목조상으로 서로 재질은 다르나"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%98%EA%B0%80%EC%82%AC%EC%9C%A0%EC%83%81&action=raw",
+      "quote": "한반도에서 제작된 것이 직접 넘어갔을 것이라는 추정이 있다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "반가",
+      "사유상"
+     ],
+     "paraphrase": [
+      "생각하는 불상"
+     ],
+     "claims": [
+      "고류지 상이 신라에서 만들었다고 단정",
+      "한국 상이 원본이고 일본 상이 복제라고 단정"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1443,
+    "status": "written",
+    "explain": "과거 국보 제83호로 불리던 금동상과 일본 교토 고류지의 목조 보살상은 양식이 매우 비슷합니다. 고류지의 보살상은 한반도에서 만들어져 일본으로 건너갔을 것이라는 추정이 있습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "과거 국보 제83호로 불리던 금동상과 일본 교토 고류지의 목조 보살상은 양식이 매우 비슷합니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      },
+      {
+       "s": "고류지의 보살상은 한반도에서 만들어져 일본으로 건너갔을 것이라는 추정이 있습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 5215,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5215,
+    "hash": "f9a16a1148cba6e5",
+    "grade": 3,
+    "path": "문화·예술 > 미술·화가 > 판화·공예",
+    "original": {
+     "question": "끝없는 계단과 물이 저절로 도는 폭포 같은 불가능한 건물, 빈틈없이 맞물린 반복 무늬로 유명한 네덜란드 판화가는 누구일까요?",
+     "answer": "에셔",
+     "also": [
+      "에스허르",
+      "마우리츠 코르넬리스 에셔",
+      "M.C. 에셔",
+      "에스헤르"
+     ],
+     "hint": "기하학자 콕서터가 정밀함을 높이 평가한 목판 연작 '원형 극한'을 만들었습니다.",
+     "explain": "1922년과 1936년 알람브라 궁전을 방문해 타일 무늬에서 큰 영향을 받았습니다."
+    },
+    "answerScope": {
+     "kind": "네덜란드 판화가 이름",
+     "mustDistinguish": [
+      "살바도르 달리 — 스페인 화가",
+      "르네 마그리트 — 벨기에 화가",
+      "로저 펜로즈 — 불가능한 삼각형을 그린 수학자"
+     ],
+     "finalAnswers": [
+      "에셔",
+      "에스허르",
+      "마우리츠 코르넬리스 에셔",
+      "M.C. 에셔",
+      "에스헤르",
+      "모리츠 에셔"
+     ]
+    },
+    "purpose": "이 답을 알면 불가능한 계단 · 무늬 그림을 보고 누구의 작품인지 말할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "끝없는 계단과 물이 도는 폭포, 맞물린 반복 무늬로 유명한 네덜란드 판화가"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1922년 · 1936년 알람브라 궁전 방문, 타일 무늬의 영향"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "기하학자 콕서터가 정밀함을 높이 평가한 목판 연작 '원형 극한'을 만들었습니다.",
+      "why": "콕서터와 원형 극한은 더 낯선 이름",
+      "direction": "종이에서 나온 두 손이 서로를 그리는 그림의 작가(F1). 보조로 게임 「모뉴먼트 밸리」의 출발이 된 화풍(F2) — 이름은 쓰지 않는다.",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "1948년 석판화에서, 평평한 종이에서 솟은 두 손이 서로를 그리는 그림을 남겼다.",
+      "scope": {
+       "who": "이 판화가의 석판화 「Drawing Hands」",
+       "limit": "1948년 작"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "게임 「모뉴먼트 밸리」는 이 작가풍으로 그린 콘셉트 아트 한 장에서 시작했다.",
+      "scope": {
+       "who": "게임 「모뉴먼트 밸리」",
+       "limit": "2014년 출시"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Drawing_Hands&action=raw",
+      "quote": "two lifelike hands appear to emerge from a flat sheet of paper and draw each other"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Monument_Valley_(video_game)&action=raw",
+      "quote": "It began with a piece of concept art drawn in the style of [[M. C. Escher]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "에셔",
+      "에스허",
+      "에스헤",
+      "Escher"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "불가능한 삼각형을 처음 고안했다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5215,
+    "status": "written",
+    "hint": "이 작가의 석판화에서는 종이 위로 솟아오른 두 손이 서로를 그립니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "이 작가의 석판화에서는 종이 위로 솟아오른 두 손이 서로를 그립니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  }
+ ]
+}
