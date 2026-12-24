@@ -1,0 +1,3348 @@
+{
+ "rev": "r4",
+ "batch": "review-06-2",
+ "cards": [
+  {
+   "id": 5793,
+   "newIs": {
+    "question": "X",
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5793,
+    "hash": "fdab4d2b6c402416",
+    "grade": 3,
+    "path": "생활·상식 > 술·음료 > 위스키·증류주",
+    "original": {
+     "question": "미국 법에 따라 원료의 51% 이상을 호밀로 채워야 하는 술로, 매콤하거나 과일 같은 맛이 특징인 위스키는 무엇일까요?",
+     "answer": "라이 위스키",
+     "also": [
+      "호밀 위스키"
+     ],
+     "hint": "맨해튼과 올드 패션드는 본래 이 술로 만들었습니다.",
+     "explain": "금주법 뒤 거의 사라졌고, 생산비가 비싸 그 뒤에도 다시 살아나기 어려웠습니다."
+    },
+    "answerScope": {
+     "kind": "미국식 위스키의 한 갈래(원료 곡물로 갈리는 이름)",
+     "mustDistinguish": [
+      "버번 — 옥수수를 주원료로 함",
+      "캐나다 위스키 — 같은 곡물이 안 들어가도 관습상 그 이름으로 부름"
+     ],
+     "finalAnswers": [
+      "라이 위스키",
+      "호밀 위스키"
+     ]
+    },
+    "purpose": "이 답을 알면 바에서 칵테일의 바탕 술을 고를 때 버번과 무엇이 다른지 설명할 수 있다",
+    "rewrite": [
+     "question",
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "explain",
+      "keepsWhat": "금주법 뒤 거의 사라진 일과 생산비가 비싸 되살아나기 어려웠던 사정"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "Q9",
+      "text": "원료의 51% 이상을 호밀로",
+      "why": "원료 이름에 갈래말을 붙이면 답이 된다",
+      "direction": "곡물 이름을 빼고, 옥수수가 주원료인 버번과 달리 다른 곡물이 절반 넘게 들어가야 하며 더 매콤하다는 쪽으로. 워싱턴의 증류소 이야기를 붙여 갈 수 있음",
+      "uses": [
+       "F1",
+       "F3"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "맨해튼과 올드 패션드",
+      "why": "버번으로도 알려져 갈래까지만 간다",
+      "direction": "조지 워싱턴의 옛 증류소에서 많이 만든 술이라는 장면이나 북동부 산지로 새 길을 낸다",
+      "uses": [
+       "F3",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "미국에서는 법에 따라, 이 술의 원료 반죽에 해당 곡물이 51퍼센트 이상 들어가야 하고, 나머지는 보통 옥수수와 싹 틔운 보리다",
+      "scope": {
+       "who": "미국에서 만드는 이 위스키",
+       "limit": "미국 법 기준"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "역사적으로 미국 북동부, 특히 펜실베이니아 · 뉴욕 · 메릴랜드에서 흔했다. 그곳의 산성 토양과 추운 기후 때문이다",
+      "scope": {
+       "who": "이 위스키의 옛 산지",
+       "limit": "역사적으로 · 미국 북동부"
+      },
+      "certainty": "fact",
+      "causal": "문서가 말한 까닭: 북동부의 산성 토양과 추운 기후",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "조지 워싱턴의 마운트버넌 증류소를 되살린 곳에서 워싱턴이 만들던 것과 비슷한 이 술을 판다. 원래 증류소는 전성기에 이 술을 가장 많이 만드는 곳 가운데 하나였다",
+      "scope": {
+       "who": "워싱턴의 증류소",
+       "limit": "전성기 기준 · 가장 큰 곳 가운데 하나"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "context",
+      "text": "버번이 남부 밖에서도 인기를 얻자 바텐더들은 원래 이 술로 만들던 맨해튼 · 올드 패션드 같은 칵테일에 버번을 대신 쓰는 일이 늘었다",
+      "scope": {
+       "who": "칵테일 바의 관행",
+       "limit": "점점 늘어난 일 · 전부는 아님"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "hint",
+      "text": "펜실베이니아 방식은 머농거힐라라는 지역 이름으로도 불리며 해당 곡물 비율이 매우 높고 대체로 더 매콤하다",
+      "scope": {
+       "who": "펜실베이니아 방식",
+       "limit": "전통 방식 · 대체로"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S5"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Rye_whiskey&action=raw",
+      "quote": "by law, made from a [[Mashing|mash]] of at least 51 percent"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Rye_whiskey&action=raw",
+      "quote": "was historically prevalent in the northeastern states, especially [[Pennsylvania]]"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Rye_whiskey&action=raw",
+      "quote": "A reconstructed distillery at [[Mount Vernon]] (the estate of [[George Washington]]) sells a rye that is similar to the whiskey Washington made."
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Rye_whiskey&action=raw",
+      "quote": "bartenders increasingly substituted it for rye in cocktails"
+     },
+     {
+      "id": "S5",
+      "url": "https://en.wikipedia.org/w/index.php?title=Rye_whiskey&action=raw",
+      "quote": "also called Monongahela rye"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "호밀",
+      "라이",
+      "rye"
+     ],
+     "paraphrase": [
+      "검은 빵을 만드는 곡물",
+      "흑빵 곡물"
+     ],
+     "claims": [
+      "워싱턴이 이 술을 처음 만들었다",
+      "모든 맨해튼은 이 술로만 만든다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5793,
+    "status": "written",
+    "question": "미국 법에 따르면 이 위스키는 특정 곡물을 원료의 51% 이상 써야 합니다. 맨해튼과 올드 패션드의 바탕 술로 버번보다 먼저 쓰인 이 위스키는 무엇일까요?",
+    "hint": "주재료인 곡물에 보통 옥수수와 싹 틔운 보리를 섞습니다. 펜실베이니아 전통 방식은 주재료의 비율이 특히 높고 맛도 대체로 더 매콤합니다.",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "미국 법에 따르면 이 위스키는 특정 곡물을 원료의 51% 이상 써야 합니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "맨해튼과 올드 패션드의 바탕 술로 버번보다 먼저 쓰인 이 위스키는 무엇일까요?",
+       "f": [
+        "F4"
+       ]
+      }
+     ],
+     "hint": [
+      {
+       "s": "주재료인 곡물에 보통 옥수수와 싹 틔운 보리를 섞습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "펜실베이니아 전통 방식은 주재료의 비율이 특히 높고 맛도 대체로 더 매콤합니다.",
+       "f": [
+        "F5"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 11599,
+   "newIs": {
+    "question": "Y",
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 11599,
+    "hash": "16b196705da8f6ba",
+    "grade": 3,
+    "path": "스포츠·게임 > 격투기·육상·수영 > 수영·수상 종목",
+    "original": {
+     "question": "수영 선수 네 명이 서로 다른 영법을 하나씩 맡아 이어서 달리는 경기는 무엇일까요?",
+     "answer": "혼계영",
+     "also": [
+      "메들리 릴레이",
+      "단체 혼영",
+      "혼계영 릴레이"
+     ],
+     "hint": "배영으로 시작해 평영과 접영을 거쳐 자유형으로 마칩니다.",
+     "explain": "혼계영은 개인혼영과 영법을 바꾸는 순서가 다릅니다. 두 종목을 아우르는 혼영 경주에서는 접영이 평영과 별개의 영법으로 인정되기 전까지 세 영법만 쓰였습니다."
+    },
+    "answerScope": {
+     "kind": "수영 계영 종목의 이름(네 선수 · 네 영법)",
+     "mustDistinguish": [
+      "개인혼영 — 한 사람이 네 영법",
+      "자유형 계영 — 네 사람이 모두 자유형"
+     ],
+     "finalAnswers": [
+      "혼계영",
+      "메들리 릴레이",
+      "단체 혼영",
+      "혼계영 릴레이",
+      "혼영 릴레이",
+      "혼합 경영"
+     ]
+    },
+    "purpose": "이 답을 알면 수영 중계를 볼 때 첫 주자가 왜 물속에서 출발하는지 이해할 수 있다",
+    "rewrite": [
+     "question",
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "explain",
+      "keepsWhat": "개인혼영과 영법 순서가 다르다는 것, 접영이 따로 인정되기 전 세 영법만 쓰던 역사"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "voice",
+      "text": "이어서 달리는 경기는",
+      "why": "헤엄치는 경기에 달리는이라고 함",
+      "direction": "달리는을 헤엄치는(이어 헤엄치는)으로. 네 사람 · 서로 다른 영법은 그대로",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "배영으로 시작해",
+      "why": "질문의 영법을 늘어놓음",
+      "direction": "영법 이름을 나열하지 말고, 첫 주자만 물속에서 벽을 잡고 출발하는 장면과 마지막에 가장 빠른 영법이 마무리한다는 흐름으로",
+      "uses": [
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "네 선수가 한 영법씩 나눠 맡아 한 경주를 이루는 릴레이다",
+      "scope": {
+       "who": "이 종목",
+       "limit": "계영 방식"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "첫 주자는 물속에서 출발해야 하는 영법을 맡는다. 그렇지 않으면 첫 주자와 들어오는 앞 주자가 서로 가로막을 수 있다",
+      "scope": {
+       "who": "이 종목의 첫 주자",
+       "limit": "경기 순서 규칙"
+      },
+      "certainty": "fact",
+      "causal": "문서가 말한 까닭: 물속에서 출발하는 영법이라 먼저 · 뒤에 두면 주자끼리 가로막을 수 있음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "나머지 순서는 빠르기에 따라 정해져 가장 느린 영법이 두 번째, 가장 빠른 영법이 마지막이다",
+      "scope": {
+       "who": "둘째부터 넷째 주자",
+       "limit": "영법의 일반적 빠르기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Medley_swimming&action=raw",
+      "quote": "consists of four different swimmers in one [[relay race]], each swimming one of the four strokes"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Medley_swimming&action=raw",
+      "quote": "Backstroke is swum first because it is started from the water."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Medley_swimming&action=raw",
+      "quote": "The remaining strokes are ordered by speed, with breaststroke the slowest, butterfly in the middle, and freestyle the fastest."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "혼영",
+      "혼계영",
+      "혼합",
+      "메들리"
+     ],
+     "paraphrase": [
+      "섞어 헤엄",
+      "여러 영법을 섞은 이어 헤엄"
+     ],
+     "claims": [
+      "1960년 로마부터 올림픽 종목(여기서 확인 안 함)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 11599,
+    "status": "written",
+    "question": "수영에서 한 팀의 네 선수가 서로 다른 영법을 하나씩 맡아 이어서 헤엄치는 종목은 무엇일까요?",
+    "hint": "첫 주자는 물속에서 출발합니다. 가장 느린 영법은 두 번째 주자가, 가장 빠른 영법은 마지막 주자가 맡습니다.",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "수영에서 한 팀의 네 선수가 서로 다른 영법을 하나씩 맡아 이어서 헤엄치는 종목은 무엇일까요?",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "hint": [
+      {
+       "s": "첫 주자는 물속에서 출발합니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "가장 느린 영법은 두 번째 주자가, 가장 빠른 영법은 마지막 주자가 맡습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 9397,
+   "newIs": {
+    "hint": "X",
+    "question": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9397,
+    "hash": "2ccbc6d6d06e713b",
+    "grade": 1,
+    "path": "스포츠·게임 > 격투기·육상·수영 > 동계 종목",
+    "original": {
+     "question": "바퀴가 달려 얼음이 아닌 바닥에서도 미끄러지듯 달릴 수 있는 신발은 무엇일까요?",
+     "answer": "롤러스케이트",
+     "also": [],
+     "hint": "초기 발명가 존 조지프 메를랭은 이걸 타면서 바이올린을 연주해 보였습니다.",
+     "explain": "메를랭이 특허를 낸 초기 제품은 방향을 잡기 어렵고 제동 장치도 없어 널리 쓰이지 못했습니다. 1863년에 제임스 플림프턴은 바퀴 네 개로 안정성을 높이고 무게를 실어 방향을 바꿀 수 있게 했습니다."
+    },
+    "answerScope": {
+     "kind": "바퀴 달린 신발(두 줄 바퀴 네 개)",
+     "mustDistinguish": [
+      "인라인스케이트 — 바퀴가 한 줄",
+      "아이스 스케이트 — 날"
+     ],
+     "finalAnswers": [
+      "롤러스케이트"
+     ]
+    },
+    "purpose": "이 답을 알면 옛 롤러장 문화와 인라인스케이트와의 차이를 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "question"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "question"
+    ],
+    "locked": [
+     {
+      "field": "explain",
+      "keepsWhat": "메를랭 초기 제품의 조향 · 제동 문제와 1863년 플림프턴의 네 바퀴 개량"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "범위",
+      "text": "바퀴가 달려",
+      "why": "한 줄 바퀴 신발과 안 갈린다",
+      "direction": "바퀴 네 개가 앞뒤 두 개씩 두 줄로 달렸다는 조건을 넣는다",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "존 조지프 메를랭",
+      "why": "낯선 사람 일화",
+      "direction": "번쩍이는 조명과 음악 아래 춤추며 타던 1970년대 말 실내 놀이터 장면, 앞코의 고무 마개로 멈추는 동작으로",
+      "uses": [
+       "F3",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "요즘 이 말은 보통 바퀴 두 쌍이 축을 나눠 쓰는, 앞뒤 두 줄 바퀴 스케이트를 가리킨다",
+      "scope": {
+       "who": "요즘의 이 신발",
+       "limit": "현대 용법"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "제동하거나 밀고 나갈 때 쓰는 고무 토 스토퍼(앞코 마개)를 달기도 한다",
+      "scope": {
+       "who": "일부 제품",
+       "limit": "달 수도 있음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "춤추는 음악과 조명이 있는 디스코장과 링크를 합친 곳이 있고, 1979년 무렵 미국에는 링크가 약 5천 곳, 젊은 이용자가 2,800만 명이 넘는다고 빌보드가 전했다",
+      "scope": {
+       "who": "미국의 롤러 링크",
+       "limit": "1979년 빌보드 추산"
+      },
+      "certainty": "estimate",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "context",
+      "text": "이 신발을 신고 하는 팀 구기 종목으로 링크 하키가 있고, 골키퍼까지 모두 두 줄 바퀴를 신는다",
+      "scope": {
+       "who": "링크 하키",
+       "limit": "두 줄 바퀴 종목(인라인 하키와 다름)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Roller_skates&action=raw",
+      "quote": "In modern usage, the term typically refers to skates with two pairs of wheels on shared axles"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Roller_skates&action=raw",
+      "quote": "Skates may also have rubber toe stops for braking or pushing off with."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Roller_disco&action=raw",
+      "quote": "there were an estimated \"5,000 roller rinks in the U.S.,\" attracting \"more than 28 million young American skaters\"."
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Roller_hockey_(quad)&action=raw",
+      "quote": "use [[quad skates]], whereas [[inline skates]] are used in [[inline hockey]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "롤러",
+      "roller"
+     ],
+     "paraphrase": [
+      "바퀴 얼음지치기",
+      "롤러장"
+     ],
+     "claims": [
+      "한국 롤러장의 연대와 규모(확인 안 함)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9397,
+    "status": "written",
+    "question": "앞뒤에 바퀴가 두 개씩 나란히 달린 스케이트의 일반적인 이름은 무엇일까요?",
+    "hint": "앞코에 고무 마개가 달린 것도 있습니다. 이 마개로 바닥을 짚어 멈추거나 밀고 나갑니다.",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "앞뒤에 바퀴가 두 개씩 나란히 달린 스케이트의 일반적인 이름은 무엇일까요?",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "hint": [
+      {
+       "s": "앞코에 고무 마개가 달린 것도 있습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "이 마개로 바닥을 짚어 멈추거나 밀고 나갑니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ]
+  },
+  {
+   "id": 2192,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2192,
+    "hash": "5a7b840d0194e95d",
+    "grade": 2,
+    "path": "스포츠·게임 > 격투기·육상·수영 > 동계 종목",
+    "original": {
+     "question": "스키장에서 물과 압축 공기를 기계로 뿜어 만들어 슬로프에 까는 눈을 무엇이라고 할까요?",
+     "answer": "인공 눈",
+     "also": [
+      "인공설"
+     ],
+     "hint": "기후 변화로 기온과 강설이 달라지면 스키장들이 여기에 더 의존할 것으로 예상됩니다.",
+     "explain": "이 눈을 만들 때는 습도가 높을수록 더 낮은 기온이 필요합니다. 작은 물방울이 눈 결정으로 얼어야 하기 때문입니다."
+    },
+    "answerScope": {
+     "kind": "기계로 만든 눈",
+     "mustDistinguish": [
+      "자연설 — 하늘에서 내림",
+      "합성 눈(모형 눈) — 고분자 재료로 만든 것"
+     ],
+     "finalAnswers": [
+      "인공눈",
+      "인공설"
+     ]
+    },
+    "purpose": "이 답을 알면 겨울 올림픽과 스키장 운영에서 눈을 어떻게 채우는지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "스키장에서 물과 압축 공기를 뿜어 슬로프에 까는 눈"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "습도가 높을수록 더 낮은 기온이 필요하고 물방울이 눈 결정으로 얼어야 한다는 원리"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "기후 변화로",
+      "why": "전망 이야기라 새 길이 없다",
+      "direction": "평창 겨울 올림픽처럼 큰 대회 경기장에도 대거 깔았다는 장면, 첫눈이 오기 전 늦가을부터 영업할 수 있게 해 준다는 쓰임으로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "2014 소치 · 2018 평창 · 2022 베이징 겨울 올림픽에서 내린 눈을 보충하려고 대거 썼다",
+      "scope": {
+       "who": "세 겨울 올림픽",
+       "limit": "자연 강설을 보충한 용도"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "스키장은 이것으로 눈 상태를 안정시키고 늦가을부터 초봄까지 영업 기간을 늘릴 수 있다",
+      "scope": {
+       "who": "스키장",
+       "limit": "가능해진다는 설명"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Snowmaking&action=raw",
+      "quote": "was used extensively at the [[2014 Winter Olympics]] in Sochi, the [[2018 Winter Olympics]] in Pyeongchang and the [[2022 Winter Olympics]] in Beijing"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Snowmaking&action=raw",
+      "quote": "extend their ski seasons from late autumn to early spring"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "인공",
+      "인설"
+     ],
+     "paraphrase": [
+      "사람이 만든 눈",
+      "가짜 눈"
+     ],
+     "claims": [
+      "자연설보다 단단하다(이번에 확인 안 함)",
+      "베이징 경기장 눈은 전부 이것"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2192,
+    "status": "written",
+    "hint": "평창 겨울 올림픽 때도 하늘에서 내린 눈을 보충하려고 이 눈을 많이 썼습니다. 스키장은 이 눈으로 영업 기간을 늦가을부터 초봄까지 늘릴 수 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "평창 겨울 올림픽 때도 하늘에서 내린 눈을 보충하려고 이 눈을 많이 썼습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "스키장은 이 눈으로 영업 기간을 늦가을부터 초봄까지 늘릴 수 있습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 12924,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12924,
+    "hash": "8c149ff27bb7d1f4",
+    "grade": 3,
+    "path": "스포츠·게임 > 보드게임·카드게임 > 바둑·장기",
+    "original": {
+     "question": "바둑에서 실력이 낮은 쪽에 표시된 자리에 돌 몇 알을 미리 놓게 한 뒤 시작하는 대국은 무엇일까요?",
+     "answer": "접바둑",
+     "also": [
+      "핸디캡 바둑"
+     ],
+     "hint": "전통적인 위치에 놓을 경우 미리 둘 수 있는 돌은 보통 아홉 알까지입니다.",
+     "explain": "접바둑에서는 검은 돌을 잡은 쪽이 먼저 돌을 배치하고 나면 흰 돌을 잡은 쪽이 첫 수를 둡니다."
+    },
+    "answerScope": {
+     "kind": "바둑의 대국 방식(치석을 놓고 두는 판)",
+     "mustDistinguish": [
+      "호선(맞바둑) — 돌을 미리 놓지 않음",
+      "정선 — 덤 없이 흑이 먼저 둘 뿐 치석은 없음"
+     ],
+     "finalAnswers": [
+      "접바둑",
+      "핸디캡 바둑"
+     ]
+    },
+    "purpose": "이 답을 알면 실력이 다른 사람끼리 대등하게 겨루는 바둑의 방식을 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "하수가 표시된 자리에 돌 몇 알을 미리 놓고 시작하는 대국"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "흑이 배치를 마치면 백이 첫 수를 둔다"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "아홉 알까지",
+      "why": "한도는 이름으로 이어지지 않는다",
+      "direction": "2019년 이세돌이 인공지능 한돌과 둔 첫 판이 돌 두 개를 먼저 깔고 시작한 이 방식이었다는 장면으로",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "2019년 12월 이세돌의 인공지능 한돌 대국 1국에서 이세돌은 흑으로 돌 2점을 먼저 놓고 두는 방식으로 불계승했다",
+      "scope": {
+       "who": "이세돌 대 한돌 1국",
+       "limit": "2019년 12월 18일 한 판"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "보통 급수 차이만큼 돌을 놓고 놓는 돌 수에 따라 두 점, 석 점처럼 부른다",
+      "scope": {
+       "who": "이 방식의 관행",
+       "limit": "보통"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%9C%EB%8F%8C_%EB%8C%80_%EC%9D%B4%EC%84%B8%EB%8F%8C&action=raw",
+      "quote": "흑으로 2점을 먼저 놓는 접바둑으로 불계승"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%91%EB%B0%94%EB%91%91&action=raw",
+      "quote": "보통 급수의 차이만큼 바둑돌을 놓고"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "접바둑",
+      "접어",
+      "핸디캡"
+     ],
+     "paraphrase": [
+      "한 수 접어",
+      "접고 두는"
+     ],
+     "claims": [
+      "은퇴 대국 세 판이 모두 이 방식(2국은 호선)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12924,
+    "status": "written",
+    "hint": "보통 두 사람의 급수 차이에 따라 ‘두 점’, ‘석 점’ 등으로 부릅니다. 이세돌은 인공지능 한돌과의 첫판에서 두 점을 깔고 불계승을 거뒀습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "보통 두 사람의 급수 차이에 따라 ‘두 점’, ‘석 점’ 등으로 부릅니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "이세돌은 인공지능 한돌과의 첫판에서 두 점을 깔고 불계승을 거뒀습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 872,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 872,
+    "hash": "d00e48e4f382cbaa",
+    "grade": 3,
+    "path": "스포츠·게임 > 격투기·육상·수영 > 태권도·유도·씨름",
+    "original": {
+     "question": "복싱에서 선수가 정해진 체급의 몸무게 한도를 넘지 않았는지 경기 전에 공식으로 재는 절차는 무엇일까요?",
+     "answer": "계체",
+     "also": [
+      "계체량",
+      "계체량 측정"
+     ],
+     "hint": "공식 절차는 보통 경기 전날 진행됩니다.",
+     "explain": "IBF 타이틀전에서는 전날 공식 측정에 더해 경기 당일 아침에도 몸무게를 잽니다."
+    },
+    "answerScope": {
+     "kind": "격투기 경기 전 공식 체중 측정 절차",
+     "mustDistinguish": [
+      "신체검사 — 건강 확인",
+      "감량 — 재기 전에 몸무게를 줄이는 일"
+     ],
+     "finalAnswers": [
+      "계체량",
+      "계체량 측정",
+      "계체"
+     ]
+    },
+    "purpose": "이 답을 알면 복싱 · 격투기 뉴스에서 경기 전날의 화제를 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "체급 몸무게 한도를 경기 전에 공식으로 재는 절차"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "IBF 타이틀전은 당일 아침에도 다시 잰다"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "보통 경기 전날",
+      "why": "때만 말한다",
+      "direction": "저울에 올라 조금 넘으면 옷까지 벗거나 땀을 빼고 다시 오르는 장면으로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "한도를 아주 조금 넘은 선수는 옷을 모두 벗고 맞추기도 한다",
+      "scope": {
+       "who": "복싱 선수",
+       "limit": "넘은 양이 아주 적을 때"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "프로 경기에서는 넘으면 사우나 같은 곳에서 땀을 빼 수분을 줄인 뒤 나중에 다시 시도할 수 있다",
+      "scope": {
+       "who": "프로 복싱 선수",
+       "limit": "프로 경기 한정"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Weight_class_(boxing)&action=raw",
+      "quote": "may strip naked to make the weight if the excess is minimal"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Weight_class_(boxing)&action=raw",
+      "quote": "typically after losing weight in the interim through [[dehydration]] by vigorous exercise in a [[steam room]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "계체",
+      "체중"
+     ],
+     "paraphrase": [
+      "몸무게를 재는 일"
+     ],
+     "claims": [
+      "모든 선수가 속옷 차림으로 잰다",
+      "눈싸움(페이스오프)이 절차의 일부다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 872,
+    "status": "written",
+    "hint": "한도를 아주 조금 넘으면 입고 있던 옷을 다 벗기도 합니다. 프로 복싱에서는 사우나에서 땀을 빼고 다시 도전할 수도 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "한도를 아주 조금 넘으면 입고 있던 옷을 다 벗기도 합니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "프로 복싱에서는 사우나에서 땀을 빼고 다시 도전할 수도 있습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 4828,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 4828,
+    "hash": "be33628d666efb6f",
+    "grade": 2,
+    "path": "스포츠·게임 > 격투기·육상·수영 > 수영·수상 종목",
+    "original": {
+     "question": "접영에서 두 다리를 함께 위아래로 움직여 몸에 물결을 일으키며 나아가는 발차기를 무엇이라고 할까요?",
+     "answer": "돌핀킥",
+     "also": [
+      "돌고래킥",
+      "돌고래 발차기"
+     ],
+     "hint": "1988년 서울 올림픽에서는 배영 선수들도 출발 뒤 물속에서 이 동작을 길게 써 주목받았습니다.",
+     "explain": "데이비드 버코프는 팔을 쭉 뻗고 이 발차기로 물속을 나아갔습니다. 그의 배영 출발법은 '버코프 블래스트오프'라는 별칭을 얻었습니다."
+    },
+    "answerScope": {
+     "kind": "수영의 발차기 이름",
+     "mustDistinguish": [
+      "플러터킥 — 두 다리를 번갈아",
+      "평영 발차기 — 다리를 벌렸다 모음"
+     ],
+     "finalAnswers": [
+      "돌핀킥",
+      "돌고래킥",
+      "돌고래 발차기"
+     ]
+    },
+    "purpose": "이 답을 알면 접영과 잠영 장면에서 몸이 물결치는 까닭을 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "접영에서 두 다리를 함께 위아래로 움직여 물결을 일으키는 발차기"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "데이비드 버코프의 물속 배영 출발과 별칭"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "1988년 서울 올림픽",
+      "why": "배영 선수 이야기는 이름과 이어지지 않는다",
+      "direction": "인어 꼬리 옷을 입고 두 다리를 하나처럼 모아 헤엄치는 모습의 동작이라는 장면으로. 동물 이름은 말하지 않음",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "인어 복장으로 헤엄치는 활동에서는 발목부터 허리까지 다리를 감싼 꼬리 속에 큰 지느러미 하나를 발에 끼운다",
+      "scope": {
+       "who": "인어 공연 · 취미",
+       "limit": "흔한 구조"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "두 발을 한데 붙이는 외날 지느러미로 헤엄칠 때 쓰는 발차기가 바로 이 동작이다",
+      "scope": {
+       "who": "모노핀 사용자",
+       "limit": "모노핀 영법"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "물속에서 쓰는 것을 국제 수영 연맹이 15미터로 제한했다",
+      "scope": {
+       "who": "경영 선수",
+       "limit": "국제 규정"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Mermaiding&action=raw",
+      "quote": "a sleeve or tube that encompasses the legs from ankle to waist, enclosing fins or a [[monofin]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Monofin&action=raw",
+      "quote": "This technique is called the '''[[dolphin kick]]'''."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Dolphin_kick&action=raw",
+      "quote": "limited the use of the dolphin kick to 15 meters"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "돌고래",
+      "돌핀",
+      "dolphin"
+     ],
+     "paraphrase": [
+      "바다 포유류의 꼬리",
+      "고래 꼬리"
+     ],
+     "claims": [
+      "인어 수영이 이 발차기를 처음 만들었다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 4828,
+    "status": "written",
+    "hint": "인어 복장을 하고 헤엄칠 때 꼬리 속 큰 지느러미 하나에 두 발을 끼우고 이렇게 물을 찹니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "인어 복장을 하고 헤엄칠 때 꼬리 속 큰 지느러미 하나에 두 발을 끼우고 이렇게 물을 찹니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 11359,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 11359,
+    "hash": "3832d68cce3f9529",
+    "grade": 3,
+    "path": "생활·상식 > 세계 음식·요리 > 향신료·재료",
+    "original": {
+     "question": "덜 핀 꽃봉오리를 소금에 절이거나 식초에 담가 양념과 고명으로 쓰는 식재료는 무엇일까요?",
+     "answer": "케이퍼",
+     "also": [
+      "케이퍼 베리"
+     ],
+     "hint": "가장 어리고 작은 봉오리가 비싸게 팔려 보통 날마다 따 모읍니다.",
+     "explain": "케이퍼에서는 후추나 겨자를 떠올리게 하는 강한 맛이 납니다. 봉오리에서 황을 함유한 글루코카파린이라는 물질이 나오면서 생기는 맛입니다."
+    },
+    "answerScope": {
+     "kind": "꽃봉오리를 절여 쓰는 식재료",
+     "mustDistinguish": [
+      "케이퍼 베리 — 같은 식물의 열매",
+      "올리브 — 열매"
+     ],
+     "finalAnswers": [
+      "케이퍼"
+     ]
+    },
+    "purpose": "이 답을 알면 연어 요리에 곁들인 작은 초록 알갱이가 무엇인지 알 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "덜 핀 꽃봉오리를 소금 · 식초에 절여 양념 · 고명으로 씀"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "후추 · 겨자를 떠올리는 강한 맛과 글루코카파린"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "날마다 따 모읍니다",
+      "why": "겪어 본 장면이 없다",
+      "direction": "훈제 연어 베이글 접시에 적양파와 함께 올라오는 지름 1센티미터 안팎의 짙은 초록 알갱이로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "훈제 연어는 흔히 크림치즈 베이글에 얹어 얇게 썬 적양파 · 삶은 달걀과 이것을 곁들여 낸다",
+      "scope": {
+       "who": "뉴욕 등 북미의 차림",
+       "limit": "북미의 흔한 차림"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "딸 때의 봉오리는 짙은 올리브색이고 지름이 7밀리미터 아래부터 14밀리미터 위까지다",
+      "scope": {
+       "who": "이 식재료",
+       "limit": "수확 때 크기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Smoked_salmon&action=raw",
+      "quote": "or with sliced red onion, hard-boiled egg, and [[caper]]s"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Caper&action=raw",
+      "quote": "The buds, when ready to pick, are a dark [[Olive (color)|olive green]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "케이퍼",
+      "caper"
+     ],
+     "paraphrase": [
+      "카프리"
+     ],
+     "claims": [
+      "알갱이가 열매다",
+      "모든 연어 요리에 나온다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 11359,
+    "status": "written",
+    "hint": "북미에서는 훈제 연어를 얹은 크림치즈 베이글에 얇게 썬 적양파와 이 작은 알갱이를 흔히 곁들입니다. 수확할 때는 짙은 올리브색입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "북미에서는 훈제 연어를 얹은 크림치즈 베이글에 얇게 썬 적양파와 이 작은 알갱이를 흔히 곁들입니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      },
+      {
+       "s": "수확할 때는 짙은 올리브색입니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 8708,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 8708,
+    "hash": "e6e8506def31fbf4",
+    "grade": 1,
+    "path": "생활·상식 > 세계 음식·요리 > 향신료·재료",
+    "original": {
+     "question": "젖을 굳혀 만든 식품 가운데 동물의 내장에 담아 둔 젖이 응고되면서 처음 만들어졌다는 추정이 있는 것은 무엇일까요?",
+     "answer": "치즈",
+     "also": [],
+     "hint": "양의 네 번째 위에서 꺼낸 성분으로 우유를 굳히는 방법이 기록돼 있습니다.",
+     "explain": "한 아랍 상인이 치즈를 우연히 발견했다는 전설이 있습니다. 동물의 내장에 담아 둔 젖이 변한 건 내장에 레닛이라는 성분이 있었기 때문으로 풀이합니다. 이 성분이 젖을 응고시키고, 그렇게 굳은 것이 치즈로 발전했다는 추정입니다."
+    },
+    "answerScope": {
+     "kind": "젖을 굳혀 만든 식품",
+     "mustDistinguish": [
+      "버터 — 지방을 모음",
+      "요구르트 — 발효해 걸쭉함"
+     ],
+     "finalAnswers": [
+      "치즈"
+     ]
+    },
+    "purpose": "이 답을 알면 우유를 굳혀 오래 두고 먹는 식품의 기원을 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "동물 내장에 담긴 젖이 응고하며 처음 생겼다는 추정"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "아랍 상인 전설과 레닛의 응고 원리"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "우유를 굳히는 방법",
+      "why": "질문의 내장 · 굳힘 반복",
+      "direction": "피자 위에서 쭉 늘어나는 모습, 구멍 숭숭 난 노란 덩어리(에멘탈)로. 종류 이름에 답이 붙지 않게",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "스위스의 에멘탈은 자연스럽게 구멍이 난 노란 것으로 유명하다",
+      "scope": {
+       "who": "에멘탈 종류",
+       "limit": "이 한 종류"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "모차렐라 같은 종류는 굳힌 덩어리를 뜨거운 물에서 늘이고 치대 실처럼 늘어나는 결을 만든다",
+      "scope": {
+       "who": "모차렐라 · 프로볼로네",
+       "limit": "늘여 만드는 종류"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Emmental_cheese&action=raw",
+      "quote": "is a yellow, [[medium-hard cheese]] with natural holes that originated in the"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Cheese&action=raw",
+      "quote": "the curd is stretched and kneaded in hot water, developing a stringy, fibrous body"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "치즈",
+      "cheese",
+      "건락"
+     ],
+     "paraphrase": [
+      "젖 덩어리",
+      "굳힌 우유"
+     ],
+     "claims": [
+      "구멍은 쥐가 판 것"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 8708,
+    "status": "written",
+    "hint": "구멍이 숭숭 난 노란 에멘탈과 실처럼 쭉 늘어나는 모차렐라가 여기에 속합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "구멍이 숭숭 난 노란 에멘탈과 실처럼 쭉 늘어나는 모차렐라가 여기에 속합니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 6545,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6545,
+    "hash": "6f439b18882cf230",
+    "grade": 3,
+    "path": "스포츠·게임 > 격투기·육상·수영 > 동계 종목",
+    "original": {
+     "question": "스케이트 날에 팬 빙판을 얇게 깎고 그 위에 물을 고르게 펴는 차량은 무엇일까요?",
+     "answer": "정빙기",
+     "also": [
+      "잠보니",
+      "잠보니 정빙기",
+      "빙포차"
+     ],
+     "hint": "피겨나 쇼트트랙 중계에서 선수들이 쉬는 사이 이 차가 링크를 돕니다. 그 쉬는 때를 ‘~ 시간’이라고 하는데, 빈자리가 이 차 이름의 앞 두 글자입니다.",
+     "explain": "발명자 프랭크 잠보니의 이름이 이 기계를 가리키는 보통 이름처럼 쓰이게 되었습니다."
+    },
+    "answerScope": {
+     "kind": "빙판을 다시 고르는 차량",
+     "mustDistinguish": [
+      "제설차 — 눈을 밀어냄",
+      "빙판에 물만 뿌리는 손수레"
+     ],
+     "finalAnswers": [
+      "정빙기",
+      "잠보니",
+      "잠보니 정빙기",
+      "빙포차",
+      "정빙차",
+      "빙판포장차"
+     ]
+    },
+    "purpose": "이 답을 알면 빙상 경기 쉬는 시간에 빙판을 손보는 장면을 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "스케이트 날에 팬 빙판을 얇게 깎고 물을 고르게 펴는 차량"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "발명자 잠보니의 이름이 보통 이름처럼 쓰임"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "leak",
+      "text": "앞 두 글자",
+      "why": "답을 조립하게 함",
+      "direction": "빙판 위를 천천히 돌며 뜨거운 물을 뿌려 빙판을 매끈하게 만드는 모습, 속에는 종이 재단기 같은 큰 칼날이 있다는 뜻밖의 모습으로. 글자 · 이름은 말하지 않음",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "종이를 자르는 산업용 재단기와 비슷한 크고 날카로운 칼날로 얼음 윗면을 깎는다",
+      "scope": {
+       "who": "이 차량",
+       "limit": "작동 원리"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "전통적으로 뜨거운 물을 써 왔는데, 아래 얼음을 살짝 녹여 더 잘 붙는다고 여기는 운전자들이 있다",
+      "scope": {
+       "who": "이 차량의 물",
+       "limit": "전통 · 일부 운전자의 믿음"
+      },
+      "certainty": "claim",
+      "causal": "문서가 말한 까닭: 아래 얼음을 살짝 녹인다",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Ice_resurfacer&action=raw",
+      "quote": "a large, sharp blade (similar to those used in industrial paper cutters) to shave off the top layer of ice"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Ice_resurfacer&action=raw",
+      "quote": "Traditionally, hot water has been used because it slightly melts the layer of ice below it"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "잠보니",
+      "정빙",
+      "빙포",
+      "포장차"
+     ],
+     "paraphrase": [
+      "얼음 고르는 차",
+      "얼음판 정리 차"
+     ],
+     "claims": [
+      "중계에서 정빙 시간이라고 부른다(확인 못 함)",
+      "뜨거운 물이 반드시 더 좋은 얼음을 만든다",
+      "아이스하키 피리어드 사이에 돈다(이번에 문서로 확인 안 함)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6545,
+    "status": "written",
+    "hint": "이 차에 달린 커다란 칼날은 산업용 종이 재단기의 칼날과 비슷합니다. 일부 운전자는 뜨거운 물을 쓰면 아래쪽 얼음이 살짝 녹아 새 얼음이 더 잘 붙는다고 봅니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "이 차에 달린 커다란 칼날은 산업용 종이 재단기의 칼날과 비슷합니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "일부 운전자는 뜨거운 물을 쓰면 아래쪽 얼음이 살짝 녹아 새 얼음이 더 잘 붙는다고 봅니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 6203,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6203,
+    "hash": "9de4474d99b62302",
+    "grade": 1,
+    "path": "스포츠·게임 > 격투기·육상·수영 > 수영·수상 종목",
+    "original": {
+     "question": "스쿠버 다이빙이나 스노클링 때 발에 신는 넓적한 추진 장비는 무엇일까요?",
+     "answer": "오리발",
+     "also": [
+      "물갈퀴",
+      "수영 오리발"
+     ],
+     "hint": "영어로는 '스윔핀'이라고 흔히 부릅니다.",
+     "explain": "프랑스 해군 장교 루이 드 코를리외가 1933년 특허를 냈습니다. 1939년에는 프랑스에서 대량 생산을 시작했습니다."
+    },
+    "answerScope": {
+     "kind": "발에 끼워 물을 차는 장비",
+     "mustDistinguish": [
+      "물갈퀴 장갑 — 손에 끼움",
+      "모노핀 — 두 발을 한 판에"
+     ],
+     "finalAnswers": [
+      "오리발",
+      "물갈퀴",
+      "수영 오리발"
+     ]
+    },
+    "purpose": "이 답을 알면 다이버가 왜 발에 넓은 판을 끼는지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "스쿠버 · 스노클링 때 발에 신는 넓적한 추진 장비"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "코를리외의 1933년 특허와 1939년 프랑스 대량 생산"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "leak",
+      "text": "'스윔핀'",
+      "why": "영어 이름이 답을 번역하게 함",
+      "direction": "신고 해변을 걸으면 어색하지만 물속에서는 맨발보다 훨씬 힘 있게 물을 밀어낸다는 장면으로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "사람 발은 작고 모양이 맞지 않아 큰 추진력을 내기 어려운데, 특히 장비를 지고 있으면 그렇다",
+      "scope": {
+       "who": "사람의 맨발",
+       "limit": "물속 추진 · 장비를 지면 더"
+      },
+      "certainty": "fact",
+      "causal": "문서가 말한 까닭: 발이 작고 모양이 안 맞음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "파도를 타는 수영객과 인명 구조원은 해변에서 걸을 때 덜 어색하도록 짧은 것을 고른다",
+      "scope": {
+       "who": "바다 수영객 · 구조원",
+       "limit": "그들의 선호"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Swimfin&action=raw",
+      "quote": "are too small and inappropriately shaped to provide much [[thrust]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Swimfin&action=raw",
+      "quote": "that make walking on the beach less awkward"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "오리",
+      "물갈퀴",
+      "fin",
+      "핀"
+     ],
+     "paraphrase": [
+      "개구리 발",
+      "물새의 발"
+     ],
+     "claims": [
+      "신으면 반드시 뒤로 걸어야 한다(확인 못 함)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6203,
+    "status": "written",
+    "hint": "맨발로는 물을 밀어 앞으로 나아갈 힘을 내기가 어렵습니다. 인명 구조원들은 해변을 걸을 때 덜 불편하도록 길이가 짧은 것을 고릅니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "맨발로는 물을 밀어 앞으로 나아갈 힘을 내기가 어렵습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "인명 구조원들은 해변을 걸을 때 덜 불편하도록 길이가 짧은 것을 고릅니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 5351,
+   "newIs": {
+    "hint": "Y",
+    "explain": "Y",
+    "question": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5351,
+    "hash": "53e9b5376805f698",
+    "grade": 3,
+    "path": "스포츠·게임 > 축구 > 규칙",
+    "original": {
+     "question": "1874년 크리켓 장비를 잘라 스타킹 바깥에 묶은 잉글랜드의 운동선수 위도슨이 축구에 들여온 것으로 알려진 다리 장비는 무엇일까요?",
+     "answer": "정강이 보호대",
+     "also": [
+      "신가드",
+      "정강이받이"
+     ],
+     "hint": "처음에는 선수들이 비웃었지만, 쓸모를 보고 차츰 퍼졌습니다.",
+     "explain": "이 장비를 축구에 들여온 인물로 꼽히는 위도슨은 노팅엄 포리스트 축구 선수였고 노팅엄셔 크리켓 팀에서도 뛰었습니다."
+    },
+    "answerScope": {
+     "kind": "축구에서 다리 앞쪽을 지키는 장비",
+     "mustDistinguish": [
+      "무릎 보호대",
+      "긴 양말 — 장비를 덮는 옷"
+     ],
+     "finalAnswers": [
+      "정강이 보호대",
+      "신가드",
+      "정강이받이",
+      "정강이 패드",
+      "정강이 보호구"
+     ]
+    },
+    "purpose": "이 답을 알면 축구 선수의 긴 양말 속에 무엇이 왜 들어 있는지 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain",
+     "question"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "Q1+Q4",
+      "text": "축구에 들여온 것으로 알려진 다리 장비",
+      "why": "연도 · 인물을 가리면 갈래만 남음",
+      "direction": "상대 발에 차이는 충격을 막으려고 긴 양말 속에 차며 모두 꼭 차야 한다는 대표 쓰임을 앞세운다. 연도 · 인물 유래는 줄이거나 해설로. 뼈 이름은 쓰지 않는다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "처음에는 선수들이 비웃었지만",
+      "why": "뒷이야기는 이어지지 않는다",
+      "direction": "경기 전 심판이 착용을 확인하고 벗겨지면 곧 다시 갖춰야 하는 장면으로. 질문과 겹치지 않는 쪽을 고른다",
+      "uses": [
+       "F3",
+       "F1"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "위도슨 개인 소속",
+      "why": "장비에 대해 얻는 것이 없다",
+      "direction": "고대 전사의 청동 다리 보호구와 지금의 가벼운 합성 재료를 견준다. 옛 갑옷에서 바로 이어졌다고 쓰지 않는다",
+      "uses": [
+       "F4",
+       "F5"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "축구에서는 모든 선수가 반드시 착용해야 하고 양말로 덮어야 한다",
+      "scope": {
+       "who": "축구 선수 전원",
+       "limit": "IFAB 경기 규칙"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "core",
+      "text": "알맞은 재료와 크기로 적절히 보호할 수 있어야 한다",
+      "scope": {
+       "who": "착용 장비",
+       "limit": "규칙의 요구"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "경기 중 이 장비를 잃으면 공이 다음에 경기장 밖으로 나가기 전까지는 다시 갖춰야 한다",
+      "scope": {
+       "who": "장비를 잃은 선수",
+       "limit": "경기 중 규정"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "옛날에는 전사들이 싸움터에서 몸을 지키려고 청동 같은 단단한 재료로 만든 다리 보호구를 썼다",
+      "scope": {
+       "who": "고대 전사",
+       "limit": "옛 갑옷 — 지금 축구 장비의 직접 조상이라는 말은 아님"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "explain",
+      "text": "요즘 것은 유리섬유 · 발포 고무 · 폴리우레탄 같은 여러 합성 재료로 만든다",
+      "scope": {
+       "who": "현대 제품",
+       "limit": "합성 재료 예"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S5"
+     },
+     {
+      "id": "F6",
+      "role": "context",
+      "text": "위도슨은 크리켓 다리 보호대를 잘라 스타킹 바깥에 가죽끈으로 묶었고, 크리켓 경험에서 착안했다",
+      "scope": {
+       "who": "위도슨",
+       "limit": "1874년 일화 · 알려진 이야기"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S6"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.theifab.com/laws/latest/the-players-equipment/",
+      "quote": "Shinguards are compulsory for all players, so the match official must check that shinguards are being worn and that they are covered by socks."
+     },
+     {
+      "id": "S2",
+      "url": "https://www.theifab.com/laws/latest/the-players-equipment/",
+      "quote": "these must be made of a suitable material and be of an appropriate size to provide reasonable protection"
+     },
+     {
+      "id": "S3",
+      "url": "https://www.theifab.com/laws/latest/the-players-equipment/",
+      "quote": "must replace it as soon as possible and no later than when the ball next goes out of play"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Shin_guard&action=raw",
+      "quote": "were viewed as purely protective measures for [[warrior]]s in [[battle]] and were made of bronze or other hard, sturdy materials"
+     },
+     {
+      "id": "S5",
+      "url": "https://en.wikipedia.org/w/index.php?title=Shin_guard&action=raw",
+      "quote": "Modern day shin guards are made of many differing [[synthetic fiber|synthetic materials]]"
+     },
+     {
+      "id": "S6",
+      "url": "https://en.wikipedia.org/w/index.php?title=Shin_guard&action=raw",
+      "quote": "Widdowson cut down a pair of cricket shin pads and strapped them to the outside of his [[stocking]]s using straps of leather."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "정강이",
+      "신가드",
+      "shin"
+     ],
+     "paraphrase": [
+      "종아리 앞쪽 뼈 보호대",
+      "다리 앞뼈 보호"
+     ],
+     "claims": [
+      "위도슨이 최초 발명자다(확정 아님)",
+      "고대 갑옷이 축구 장비로 직접 이어졌다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5351,
+    "status": "written",
+    "question": "축구에서 모든 선수가 다리를 보호하기 위해 양말 속에 꼭 차야 하는 장비는 무엇일까요?",
+    "hint": "경기 중에 빠지면 공이 다음번에 경기장 밖으로 나갈 때까지는 다시 차야 합니다.",
+    "explain": "고대 전사들은 청동 같은 단단한 재료로 다리를 보호했습니다. 요즘 축구 선수들이 차는 정강이 보호대에는 유리섬유나 발포 고무 같은 합성 재료를 씁니다.",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "축구에서 모든 선수가 다리를 보호하기 위해 양말 속에 꼭 차야 하는 장비는 무엇일까요?",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ],
+     "hint": [
+      {
+       "s": "경기 중에 빠지면 공이 다음번에 경기장 밖으로 나갈 때까지는 다시 차야 합니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "고대 전사들은 청동 같은 단단한 재료로 다리를 보호했습니다.",
+       "f": [
+        "F4"
+       ]
+      },
+      {
+       "s": "요즘 축구 선수들이 차는 정강이 보호대에는 유리섬유나 발포 고무 같은 합성 재료를 씁니다.",
+       "f": [
+        "F5"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 5728,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5728,
+    "hash": "17a9c7f12e59eae0",
+    "grade": 1,
+    "path": "스포츠·게임 > 보드게임·카드게임 > 화투·카드",
+    "original": {
+     "question": "카드 족보로 칩을 걸고 겨루며, 나쁜 패로도 허세를 부려 상대를 물러서게 할 수 있는 게임은 무엇일까요?",
+     "answer": "포커",
+     "also": [],
+     "hint": "와일드 빌 히콕이 데드우드의 술집에서 하다가 총에 맞아 숨진 카드 게임입니다.",
+     "explain": "히콕이 쥐었다는 검은 에이스 둘과 검은 8 둘은 '데드 맨스 핸드'로 알려졌습니다. 그 패의 구성은 기록마다 달랐다가 1926년 윌스택의 책 이후 지금의 모습으로 굳었습니다."
+    },
+    "answerScope": {
+     "kind": "베팅하는 카드 게임",
+     "mustDistinguish": [
+      "블랙잭 — 딜러와 21에 겨룸",
+      "바카라"
+     ],
+     "finalAnswers": [
+      "포커"
+     ]
+    },
+    "purpose": "이 답을 알면 상대의 패를 모른 채 심리로 겨루는 게임의 특징을 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "족보로 칩을 걸고 나쁜 패로도 허세를 부려 상대를 물러서게 할 수 있음"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "와일드 빌 히콕이 데드우드 술집에서 하다 총에 맞아 숨진 게임"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "히콕이 쥐었다는 패",
+      "why": "정답이 아니라 일화뿐",
+      "direction": "20장짜리에서 52장으로 커진 것이나 컴퓨터가 2인 한정 홀덤을 거의 풀었다는 이야기 가운데 하나를 쉬운 말로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "가장 초기 형태는 카드 20장만으로 했고 지금은 보통 52장 한 벌을 쓴다",
+      "scope": {
+       "who": "이 게임",
+       "limit": "알려진 가장 초기 형태"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "2015년 사이언스에 실린 논문에서 연구진은 두 사람이 겨루는 리밋 텍사스 홀덤을 사실상 약하게 풀었다고 발표했다",
+      "scope": {
+       "who": "앨버타 대학 중심 연구진",
+       "limit": "2인 리밋 홀덤에 한정 · 연구진의 발표"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "카드는 게임 방식에 따라 앞면이 보이게 또는 안 보이게 나눠 주며, 상대가 내 패를 다 알 수 없는 것이 허세를 가능하게 한다",
+      "scope": {
+       "who": "이 게임의 방식",
+       "limit": "방식에 따라 다름"
+      },
+      "certainty": "fact",
+      "causal": "문서가 말한 까닭: 안 보이는 패가 있어서 허세가 가능",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Poker&action=raw",
+      "quote": "While the earliest known form of the game was played with just 20 cards, today it is usually played with a [[standard 52-card deck]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Poker&action=raw",
+      "quote": "they \"essentially weakly solved\" [[Heads up poker|heads-up]] limit ''Texas hold 'em''"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Poker&action=raw",
+      "quote": "This is what makes [[bluff (poker)|bluffing]] possible."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "포커",
+      "poker"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "컴퓨터가 이 게임 전체를 풀었다",
+      "20장 게임의 기원 연대"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5728,
+    "status": "written",
+    "explain": "지금까지 알려진 가장 초기의 포커는 카드 20장만으로 했습니다. 오늘날에는 보통 52장 한 벌을 씁니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "지금까지 알려진 가장 초기의 포커는 카드 20장만으로 했습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "오늘날에는 보통 52장 한 벌을 씁니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 10686,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 10686,
+    "hash": "32ab4af55b933ed5",
+    "grade": 3,
+    "path": "스포츠·게임 > 축구 > 규칙",
+    "original": {
+     "question": "축구에서 페널티킥 지점을 중심으로 반지름 9.1m를 표시하려고 페널티 구역 바깥에 그려 놓은 곡선은 무엇일까요?",
+     "answer": "페널티 아크",
+     "also": [
+      "페널티 D"
+     ],
+     "hint": "경기 중 평소에는 이 선을 기준으로 판정하지 않습니다.",
+     "explain": "페널티 아크는 킥을 찰 때 다른 선수들이 물러나 있어야 할 경계를 보여 줍니다. 공을 차는 선수와 골키퍼를 뺀 선수들은 이 선과 페널티 구역 밖에 머물러야 합니다."
+    },
+    "answerScope": {
+     "kind": "축구장 선 표시",
+     "mustDistinguish": [
+      "센터 서클 — 한가운데의 온전한 원",
+      "코너 아크 — 모서리의 작은 곡선"
+     ],
+     "finalAnswers": [
+      "페널티 아크",
+      "페널티 D",
+      "아크 서클"
+     ]
+    },
+    "purpose": "이 답을 알면 페널티킥 때 선수들이 어디까지 물러나는지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "페널티 지점 중심 반지름 9.15m를 표시하는 구역 바깥 곡선"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "키커 · 골키퍼 외 선수가 이 선과 구역 밖에 머물러야 함"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "평소에는 이 선을 기준으로 판정하지 않습니다",
+      "why": "떠오르는 것이 없다",
+      "direction": "중계 화면에서 큰 네모 위쪽에 볼록 솟은 반달 모양, 한가운데 원과 같은 거리로 그린 둥근 선의 일부라는 모양으로. 알파벳 모양 비유는 쓰지 않음",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 선은 큰 네모 구역의 위쪽에 맞붙어 있는 둥근 선이다",
+      "scope": {
+       "who": "축구장 선",
+       "limit": "표준 표시"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "경기장 한가운데 둥근 원도 같은 10야드 거리로 그려 킥오프 때 상대가 지켜야 할 거리를 알려 준다",
+      "scope": {
+       "who": "센터의 원",
+       "limit": "킥오프 상황"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Football_pitch&action=raw",
+      "quote": "is the curved line adjoining the \"top\" of the penalty area"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Football_pitch&action=raw",
+      "quote": "is marked at {{convert|10|yards|metres|2|abbr=off}} from the ''centre mark''"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "아크",
+      "서클",
+      "arc",
+      "D"
+     ],
+     "paraphrase": [
+      "알파벳 디",
+      "활 모양 선"
+     ],
+     "claims": [
+      "1937년에 도입(이번에 확인 안 함)",
+      "정확히 반원이다(반원보다 작다)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 10686,
+    "status": "written",
+    "hint": "골문 앞 큰 네모 위에 반달처럼 볼록하게 붙어 있습니다. 이 선을 따라 원을 완성하면 축구장 한가운데 있는 원과 크기가 같습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "골문 앞 큰 네모 위에 반달처럼 볼록하게 붙어 있습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "이 선을 따라 원을 완성하면 축구장 한가운데 있는 원과 크기가 같습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 6176,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6176,
+    "hash": "257f0c9f07c455e6",
+    "grade": 2,
+    "path": "스포츠·게임 > 보드게임·카드게임 > 퍼즐",
+    "original": {
+     "question": "서로 다른 세 숫자를 추리하며, 자리까지 맞으면 스트라이크, 숫자만 맞으면 볼이라고 하는 놀이는 무엇일까요?",
+     "answer": "숫자야구",
+     "also": [],
+     "hint": "색깔 암호를 맞히는 보드게임 '마스터마인드'의 바탕이 된 놀이입니다.",
+     "explain": "1960년대 케임브리지 대학의 타이탄 컴퓨터에서는 프랭크 킹이 만든 컴퓨터판 'MOO'가 돌아갔습니다."
+    },
+    "answerScope": {
+     "kind": "숫자를 맞히는 추리 놀이",
+     "mustDistinguish": [
+      "마스터마인드 — 색깔 암호 보드게임",
+      "스도쿠 — 혼자 푸는 칸 채우기"
+     ],
+     "finalAnswers": [
+      "숫자야구"
+     ]
+    },
+    "purpose": "이 답을 알면 시도와 결과로 상대의 비밀을 좁혀 가는 추리 놀이의 원리를 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "서로 다른 세 숫자를 추리하며 스트라이크 · 볼로 답하는 놀이"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "마스터마인드의 바탕이 된 놀이"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "타이탄 컴퓨터",
+      "why": "옛 컴퓨터 이름뿐이고 이어지지 않는다",
+      "direction": "같은 규칙을 영어권에서는 황소와 암소라 부르고, 낱말로 바꾼 방식은 워들보다 먼저였다는 이야기로. 이 놀이와의 관계를 첫 문장에서 밝힌다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "영어권의 같은 규칙 놀이는 보통 네 자리 숫자로 종이와 연필로 두 사람이 서로 상대의 비밀 숫자를 번갈아 맞힌다",
+      "scope": {
+       "who": "영어권의 황소와 암소",
+       "limit": "보통 네 자리 — 세 자리도 가능"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "이 놀이의 낱말판은 게임 쇼 링고와 웹 게임 워들보다 먼저 있었다",
+      "scope": {
+       "who": "같은 계열의 낱말 맞히기 방식",
+       "limit": "낱말 변형 한정"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "컴퓨터판은 초기 대형 컴퓨터와 유닉스 등에 널리 퍼졌다",
+      "scope": {
+       "who": "MOO 라는 컴퓨터판",
+       "limit": "초기 컴퓨터"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Bulls_and_cows&action=raw",
+      "quote": "The game is usually played with four digits, but can be played with any number of digits."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Bulls_and_cows&action=raw",
+      "quote": "its word-based variant predates the gameshow ''[[Lingo (American game show)|Lingo]]'' and web game ''[[Wordle]]''"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Bulls_and_cows&action=raw",
+      "quote": "A version known as ''MOO'' was widely available for early [[mainframe]] computers"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "숫자야구",
+      "야구"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "워들이 이 놀이에서 직접 나왔다",
+      "한국에서 언제부터 했는지"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6176,
+    "status": "written",
+    "explain": "영어권에서는 숫자야구와 같은 규칙의 놀이를 ‘황소와 암소’라고 부릅니다. 보통 두 사람이 종이와 연필을 들고 상대가 정한 네 자리 수를 번갈아 맞힙니다. 숫자 대신 낱말을 맞히는 방식은 웹 게임 워들이 나오기 전부터 있었습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "영어권에서는 숫자야구와 같은 규칙의 놀이를 ‘황소와 암소’라고 부릅니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "보통 두 사람이 종이와 연필을 들고 상대가 정한 네 자리 수를 번갈아 맞힙니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "숫자 대신 낱말을 맞히는 방식은 웹 게임 워들이 나오기 전부터 있었습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 789,
+   "newIs": {
+    "question": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 789,
+    "hash": "b267cca9415d4adc",
+    "grade": 2,
+    "path": "스포츠·게임 > 야구 > 야구 용어·전술",
+    "original": {
+     "question": "야구에서 선발이나 앞선 투수가 내려간 뒤 이어서 던지는 투수들을 통틀어 무엇이라고 할까요?",
+     "answer": "구원투수",
+     "also": [
+      "구원투수진",
+      "불펜 투수"
+     ],
+     "hint": "경기 끝을 맡는 마무리나 그 앞에서 던지는 셋업맨 등이 여기에 속합니다.",
+     "explain": "메이저리그에서 구원투수가 올리는 세이브 수가 완투 수를 처음 넘어선 것은 1980년대였습니다."
+    },
+    "answerScope": {
+     "kind": "야구 투수의 역할 이름(한 사람)",
+     "mustDistinguish": [
+      "선발 투수 — 경기를 시작",
+      "마무리 투수 — 구원 가운데 끝을 맡는 하위 역할",
+      "불펜 — 구원 투수들이 대기하는 곳이자 그 집단"
+     ],
+     "finalAnswers": [
+      "구원투수",
+      "구원투수진",
+      "불펜 투수",
+      "릴리퍼",
+      "릴리프 피처"
+     ]
+    },
+    "purpose": "이 답을 알면 경기 중 투수가 바뀌는 상황을 말할 수 있다",
+    "rewrite": [
+     "question"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "hint",
+      "keepsWhat": "마무리 · 셋업맨이 여기에 속함"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1980년대에 세이브 수가 완투를 처음 넘음"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "겹침",
+      "text": "투수들을 통틀어",
+      "why": "통틀어 묻자 답이 집단 이름으로 쏠림",
+      "direction": "선발이나 앞 투수가 내려간 뒤 마운드를 이어받아 던지는 투수 한 사람을 부르는 말로 묻는다. 대기 장소 이름은 쓰지 않는 편이 안전",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "선발이나 앞서 던지던 투수가 지쳤거나 다쳤거나 잘 못 던지는 등의 이유로 내려간 뒤 경기에 들어와 던지는 투수다",
+      "scope": {
+       "who": "야구 · 소프트볼 투수 한 명",
+       "limit": "교체 사유는 여러 가지"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "이들은 경기 중 대기하며 몸을 푸는 곳(불펜)에서 준비하다 나온다",
+      "scope": {
+       "who": "이 투수들",
+       "limit": "대기 장소 — 답과 가를 단서"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Relief_pitcher&action=raw",
+      "quote": "is a [[pitcher]] who pitches in the game after the [[starting pitcher]] or another relief pitcher has been removed from the game because of"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Relief_pitcher&action=raw",
+      "quote": "refers to the area where the relievers sit during games, and where they warm up prior to entering the game"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "구원",
+      "릴리",
+      "불펜"
+     ],
+     "paraphrase": [
+      "구해 주는 투수"
+     ],
+     "claims": [
+      "마무리만 가리킨다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 789,
+    "status": "written",
+    "question": "야구에서 선발 투수가 지치거나 다쳐 내려갔을 때 그 뒤를 이어 등판하는 투수를 가리키는 말은 무엇일까요?",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "야구에서 선발 투수가 지치거나 다쳐 내려갔을 때 그 뒤를 이어 등판하는 투수를 가리키는 말은 무엇일까요?",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 11345,
+   "newIs": {
+    "question": "X",
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 11345,
+    "hash": "34b48ac4b15fa934",
+    "grade": 2,
+    "path": "스포츠·게임 > 야구 > KBO",
+    "original": {
+     "question": "2008년 현대 유니콘스의 선수단과 프런트를 넘겨받아 창단했고 2019년부터 키움증권의 이름을 단 프로야구 구단은 어디일까요?",
+     "answer": "키움 히어로즈",
+     "also": [
+      "우리 히어로즈",
+      "넥센 히어로즈",
+      "서울 히어로즈",
+      "히어로즈"
+     ],
+     "hint": "창단 당시에는 담배 회사가 구단 이름에 붙는 후원 계약을 맺었습니다.",
+     "explain": "키움 히어로즈는 창단 때 우리담배의 이름을 따 ‘우리 히어로즈’였습니다. 첫해에 한국야구위원회 가입금 미납 문제로 후원 계약이 해지되자 구단 이름에서 ‘우리’를 뺐습니다."
+    },
+    "answerScope": {
+     "kind": "KBO 프로야구 구단",
+     "mustDistinguish": [
+      "현대 유니콘스 — 이전 해체 구단",
+      "넥센 · 우리 — 같은 구단의 옛 이름(인정 답)"
+     ],
+     "finalAnswers": [
+      "키움 히어로즈",
+      "우리 히어로즈",
+      "넥센 히어로즈",
+      "서울 히어로즈",
+      "히어로즈"
+     ]
+    },
+    "purpose": "이 답을 알면 KBO 중계에서 구단 이름이 자주 바뀐 팀을 알아볼 수 있다",
+    "rewrite": [
+     "question",
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "explain",
+      "keepsWhat": "우리담배에서 온 첫 이름과 가입금 문제로 후원이 끊겨 이름에서 뺀 일"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "Q9",
+      "text": "키움증권",
+      "why": "부르는 이름이 그대로 있다",
+      "direction": "증권사 이름을 빼고, 현대 유니콘스를 이어받아 창단했고 서울의 국내 첫 돔 야구장을 홈으로 쓰는 구단으로 묻는다. 이름 후원사가 몇 번 바뀐 구단이라는 말은 가능",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "담배 회사",
+      "why": "당시 팬만 안다",
+      "direction": "이정후 · 김하성 같은 메이저리거를 길러 낸 팀이라는 선수 이름으로. 질문에 돔을 쓰면 힌트는 선수 쪽",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "현대 유니콘스의 선수단과 프런트를 이어받아 2008년 창단했다",
+      "scope": {
+       "who": "이 구단",
+       "limit": "2008년"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "서울 구로구 고척동의 고척스카이돔을 홈 구장으로 쓰며, 이곳은 한국 최초의 돔 야구장이다",
+      "scope": {
+       "who": "이 구단",
+       "limit": "2016년부터"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "이 팀 출신 이정후는 2024년 샌프란시스코 자이언츠로, 김하성은 2021년 샌디에이고 파드리스로 건너갔다",
+      "scope": {
+       "who": "이정후 · 김하성",
+       "limit": "KBO 데뷔 팀이 이 구단인 선수 두 명"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "context",
+      "text": "박병호는 이 팀에서 2012년 · 2013년 연속 리그 최우수 선수가 되었다",
+      "scope": {
+       "who": "박병호",
+       "limit": "2012 · 2013년"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%82%A4%EC%9B%80_%ED%9E%88%EC%96%B4%EB%A1%9C%EC%A6%88&action=raw",
+      "quote": "의 선수단과 프런트를 승계해 창단 결정"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B3%A0%EC%B2%99%EC%8A%A4%EC%B9%B4%EC%9D%B4%EB%8F%94&action=raw",
+      "quote": "[[대한민국]] 최초의 [[돔구장]]"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%B4%EC%A0%95%ED%9B%84&action=raw",
+      "quote": "2024년 [[메이저 리그 베이스볼]]의 [[샌프란시스코 자이언츠]]로 이적했다"
+     },
+     {
+      "id": "S4",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%82%A4%EC%9B%80_%ED%9E%88%EC%96%B4%EB%A1%9C%EC%A6%88&action=raw",
+      "quote": "2012년과 2013년 연속으로 리그 최우수 선수에 선정되었다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "키움",
+      "넥센",
+      "우리",
+      "히어로즈"
+     ],
+     "paraphrase": [
+      "영웅",
+      "증권사 이름이 붙은"
+     ],
+     "claims": [
+      "고척돔이 국내 유일 돔(시점 따라 바뀜)",
+      "김하성의 현재 소속팀"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 11345,
+    "status": "written",
+    "question": "서울 고척스카이돔을 홈구장으로 쓰는 프로야구단입니다. 2008년 현대 유니콘스의 선수단과 프런트를 이어받아 창단한 이 구단은 어디일까요?",
+    "hint": "메이저리그에 진출한 김하성과 이정후가 모두 이 팀에서 한국 프로야구에 데뷔했습니다.",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "서울 고척스카이돔을 홈구장으로 쓰는 프로야구단입니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "2008년 현대 유니콘스의 선수단과 프런트를 이어받아 창단한 이 구단은 어디일까요?",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "hint": [
+      {
+       "s": "메이저리그에 진출한 김하성과 이정후가 모두 이 팀에서 한국 프로야구에 데뷔했습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 5707,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5707,
+    "hash": "aa1300693c91b82c",
+    "grade": 2,
+    "path": "스포츠·게임 > 야구 > 야구 용어·전술",
+    "original": {
+     "question": "야구에서 공에 앞쪽 회전을 걸어 홈플레이트에 다가갈수록 아래로 가라앉게 하는 변화구는 무엇일까요?",
+     "answer": "커브",
+     "also": [
+      "커브볼"
+     ],
+     "hint": "1860~70년대 투수 캔디 커밍스가 만든 사람으로 널리 꼽힙니다.",
+     "explain": "실제로 공이 휘는지 착시인지 논쟁이 있었지만, 1949년 항공 기술자 랄프 라이트풋이 풍동 실험으로 휜다는 것을 보였습니다. 다만 회전이 만드는 착시도 타격을 어렵게 할 수 있습니다."
+    },
+    "answerScope": {
+     "kind": "야구 변화구",
+     "mustDistinguish": [
+      "슬라이더 — 옆으로 휘며 더 빠름",
+      "포크볼 — 회전을 줄여 뚝 떨어짐"
+     ],
+     "finalAnswers": [
+      "커브",
+      "커브볼"
+     ]
+    },
+    "purpose": "이 답을 알면 중계에서 느리게 크게 떨어지는 공을 알아볼 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "앞쪽 회전으로 홈플레이트 가까이에서 가라앉는 변화구"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "실제로 휘는지 논쟁과 1949년 풍동 실험, 착시"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "캔디 커밍스",
+      "why": "모르면 이어지지 않는다",
+      "direction": "손목을 아래로 확 꺾어 던지고, 빠른 공보다 느리게 오다가 시계 12시에서 6시 방향처럼 뚝 떨어지는 장면으로",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "곧게 위에서 아래로 떨어지는 형태는 시계 바늘이 12시에서 6시를 가리키는 모양에 빗대 부른다",
+      "scope": {
+       "who": "12–6 형태",
+       "limit": "한 가지 하위 유형"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "빠른 공보다 훨씬 느리게 던진다",
+      "scope": {
+       "who": "이 공",
+       "limit": "대체로"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "투수는 던지는 호의 맨 위에서 팔과 손목을 아래로 꺾는다",
+      "scope": {
+       "who": "투구 동작",
+       "limit": "일반 설명"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Curveball&action=raw",
+      "quote": "as the break of the pitch is on a straight path downwards like the hands of a clock at 12 and 6"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Curveball&action=raw",
+      "quote": "Curveballs are thrown with considerably less speed than fastballs"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Curveball&action=raw",
+      "quote": "will snap the arm and wrist in a downward motion"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "커브",
+      "curve"
+     ],
+     "paraphrase": [
+      "곡선",
+      "휘는 곡선 공"
+     ],
+     "claims": [
+      "커밍스가 최초 발명자(확정 아님)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5707,
+    "status": "written",
+    "hint": "투수가 팔과 손목을 아래로 꺾어 던지는 공으로, 보통 직구보다 훨씬 느립니다. 시계판의 12시에서 6시 방향으로 뚝 떨어지는 종류도 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "투수가 팔과 손목을 아래로 꺾어 던지는 공으로, 보통 직구보다 훨씬 느립니다.",
+       "f": [
+        "F3",
+        "F2"
+       ]
+      },
+      {
+       "s": "시계판의 12시에서 6시 방향으로 뚝 떨어지는 종류도 있습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 4899,
+   "newIs": {
+    "hint": "X",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 4899,
+    "hash": "921ac6f891cfcbbb",
+    "grade": 1,
+    "path": "스포츠·게임 > 축구 > 규칙",
+    "original": {
+     "question": "축구에서 골라인 앞 11m 지점에서 차며, 골키퍼만 이를 막는 킥은 무엇일까요?",
+     "answer": "페널티킥",
+     "also": [
+      "PK",
+      "패널티킥"
+     ],
+     "hint": "밀퍼드 클럽의 골키퍼였던 윌리엄 매크럼이 1890년 고안했습니다.",
+     "explain": "1891년 6월 2일 글래스고 알렉산드라 호텔에서 당시 경기 규칙 13번으로 승인됐습니다."
+    },
+    "answerScope": {
+     "kind": "축구의 킥(반칙에 대한 벌)",
+     "mustDistinguish": [
+      "승부차기 — 무승부를 가르는 방식",
+      "프리킥 — 수비벽이 설 수 있음"
+     ],
+     "finalAnswers": [
+      "페널티킥",
+      "PK",
+      "패널티킥",
+      "피널티킥",
+      "벌칙차기"
+     ]
+    },
+    "purpose": "이 답을 알면 수비 구역 안 반칙이 왜 큰 위기인지 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "골라인 앞 11m에서 차고 골키퍼만 막는 킥"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "윌리엄 매크럼",
+      "why": "모르면 이어지지 않는다",
+      "direction": "수비수가 자기 골문 앞 큰 구역에서 손을 쓰거나 발을 걸면 심판이 점 하나를 가리키는 장면으로",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "승인 날짜 · 장소",
+      "why": "정답에 대해 얻는 것이 없다",
+      "direction": "가운데로 살짝 띄우는 파넨카의 유래나, 골키퍼가 발 하나는 선에 두어야 하는 규칙 가운데 한 줄기로",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "수비 팀 선수가 자기 구역 안에서 직접 프리킥에 해당하는 반칙을 하면 주어진다",
+      "scope": {
+       "who": "수비 팀의 반칙",
+       "limit": "직접 프리킥 해당 반칙 · 공이 경기 중일 때"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "승부가 안 나면 두 팀이 다섯 번씩 번갈아 같은 지점에서 차서 가리는 방식도 있다",
+      "scope": {
+       "who": "무승부를 가를 때",
+       "limit": "토너먼트처럼 승자가 필요한 경기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "1976년 유럽선수권 결승에서 체코슬로바키아의 안토닌 파넨카가 골키퍼가 몸을 날린 뒤 가운데로 살짝 띄워 넣어 우승을 이끌었다",
+      "scope": {
+       "who": "파넨카",
+       "limit": "1976년 결승 승부차기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "차는 순간 골키퍼는 한 발의 일부라도 골라인에 닿아 있거나 그 선 위에 있어야 한다",
+      "scope": {
+       "who": "골키퍼",
+       "limit": "현행 규칙"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Penalty_kick_(association_football)&action=raw",
+      "quote": "committed by a player within that player's own penalty area while the ball is in play"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Penalty_shoot-out_(association_football)&action=raw",
+      "quote": "Each team has five shots which must be taken by different players"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Panenka_(penalty_kick)&action=raw",
+      "quote": "The technique was pioneered by Czech player [[Antonín Panenka]]"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Penalty_kick_(association_football)&action=raw",
+      "quote": "the goalkeeper must have at least part of one foot touching, or in line with, the goal line"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "페널티",
+      "패널티",
+      "피널티",
+      "PK",
+      "벌칙"
+     ],
+     "paraphrase": [
+      "벌을 주는 킥",
+      "벌로 차는"
+     ],
+     "claims": [
+      "매크럼 혼자 만들었다",
+      "성공률 수치(이번에 고정하지 않음)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 4899,
+    "status": "written",
+    "hint": "경기 중 수비수가 자기 골문 앞 큰 네모 안에서 직접 프리킥에 해당하는 반칙을 하면 상대 팀이 이 기회를 얻습니다.",
+    "explain": "승부차기에서도 페널티킥과 같은 지점에서 공을 찹니다. 1976년 유럽선수권 결승 승부차기에서 체코슬로바키아의 파넨카는 골키퍼가 몸을 날린 뒤 골문 한가운데로 공을 살짝 띄워 넣어 우승을 이끌었습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "경기 중 수비수가 자기 골문 앞 큰 네모 안에서 직접 프리킥에 해당하는 반칙을 하면 상대 팀이 이 기회를 얻습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "승부차기에서도 페널티킥과 같은 지점에서 공을 찹니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "1976년 유럽선수권 결승 승부차기에서 체코슬로바키아의 파넨카는 골키퍼가 몸을 날린 뒤 골문 한가운데로 공을 살짝 띄워 넣어 우승을 이끌었습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 4774,
+   "newIs": {
+    "hint": "Y",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 4774,
+    "hash": "c6af5898455b0116",
+    "grade": 2,
+    "path": "스포츠·게임 > 야구 > MLB",
+    "original": {
+     "question": "2004년 262안타로 메이저리그 한 시즌 최다 안타 기록을 세운 일본 선수는 누구일까요?",
+     "answer": "이치로",
+     "also": [
+      "스즈키 이치로",
+      "이치로 스즈키"
+     ],
+     "hint": "독특한 타법을 인정받지 못해 일본 프로 데뷔 첫 두 시즌 대부분을 2군에서 보냈습니다.",
+     "explain": "1994년 오기 아키라 감독은 구단의 이미지를 바꾸려는 홍보의 하나로 유니폼 등에 성 대신 이름을 쓰게 했습니다."
+    },
+    "answerScope": {
+     "kind": "일본 출신 야구 선수",
+     "mustDistinguish": [
+      "마쓰이 히데키 — 거포 외야수",
+      "오타니 쇼헤이 — 투타 겸업"
+     ],
+     "finalAnswers": [
+      "이치로",
+      "스즈키 이치로",
+      "이치로 스즈키"
+     ]
+    },
+    "purpose": "이 답을 알면 아시아 타자의 메이저리그 기록 이야기를 알아들을 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "hint",
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "2004년 262안타로 한 시즌 최다 기록"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "2군에서 보냈습니다",
+      "why": "한 사람의 이력이라 이어지지 않는다",
+      "direction": "2009년 WBC 결승 연장에서 한국을 무너뜨린 적시타의 주인공이라는 장면으로. 타석에서 다리를 흔드는 시계추 자세도 가능",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "성 대신 이름을 쓰게",
+      "why": "누구에게인지 빠짐",
+      "direction": "명예의 전당 첫 투표에서 한 표 빼고 모두 받은 아시아 최초 입성 이야기로 바꾸는 쪽",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "2009년 월드 베이스볼 클래식 한국과의 결승 10회 초 2아웃에서 2타점 적시타로 3-3 균형을 깼다",
+      "scope": {
+       "who": "이 선수",
+       "limit": "2009년 WBC 결승"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "2군 타격 코치와 함께 이른바 시계추 타법으로 타격 자세를 바꿨다",
+      "scope": {
+       "who": "이 선수",
+       "limit": "2군 시절"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "2025년 명예의 전당 첫 투표에서 394표 가운데 393표를 받아 입성했다. 아시아인 최초다",
+      "scope": {
+       "who": "이 선수",
+       "limit": "2025년 MLB 명예의 전당"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "아시아인으로는 처음 MLB 명예의 전당에 들어갔다",
+      "scope": {
+       "who": "이 선수",
+       "limit": "MLB"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Ichiro_Suzuki&action=raw",
+      "quote": "With two outs in the top of the 10th inning, he broke a 3–3 tie with a two-run single off a ball in the dirt."
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8A%A4%EC%A6%88%ED%82%A4_%EC%9D%B4%EC%B9%98%EB%A1%9C&action=raw",
+      "quote": "이른바 ‘시계추 타법’으로 타격폼 개조에 들어갔다"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Ichiro_Suzuki&action=raw",
+      "quote": "receiving 393 of a possible 394 votes"
+     },
+     {
+      "id": "S4",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8A%A4%EC%A6%88%ED%82%A4_%EC%9D%B4%EC%B9%98%EB%A1%9C&action=raw",
+      "quote": "2025년 아시아인 최초로 MLB 명예의 전당에 입성했다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "이치로",
+      "ichiro",
+      "스즈키"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "만장일치",
+      "감독이 구단 이미지를 바꾸려고 이름 등록을 시켰다(일본 문서와 다름)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 4774,
+    "status": "written",
+    "hint": "2009년 월드 베이스볼 클래식 결승, 연장 10회 초 2아웃에서 2타점 적시타로 한국과의 3대 3 균형을 깼습니다.",
+    "explain": "이치로는 2025년 아시아인 최초로 메이저리그 명예의 전당에 올랐습니다. 첫 투표에서 394표 중 단 한 표를 뺀 393표를 받았습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "2009년 월드 베이스볼 클래식 결승, 연장 10회 초 2아웃에서 2타점 적시타로 한국과의 3대 3 균형을 깼습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "이치로는 2025년 아시아인 최초로 메이저리그 명예의 전당에 올랐습니다.",
+       "f": [
+        "F3",
+        "F4"
+       ]
+      },
+      {
+       "s": "첫 투표에서 394표 중 단 한 표를 뺀 393표를 받았습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint",
+    "explain"
+   ],
+   "mustChange": []
+  }
+ ]
+}
