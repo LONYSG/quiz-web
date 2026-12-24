@@ -1,0 +1,2643 @@
+{
+ "rev": "r4",
+ "batch": "review-04-2",
+ "cards": [
+  {
+   "id": 10851,
+   "newIs": {
+    "hint": "X",
+    "question": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 10851,
+    "hash": "e6d23b26b8a63e33",
+    "grade": 3,
+    "path": "생활·상식 > 술·음료 > 커피·차",
+    "original": {
+     "question": "남아프리카의 핀보스 지역에 자라는 콩과 식물로 만드는 차는 무엇일까요?",
+     "answer": "루이보스",
+     "also": [
+      "루이보스 티",
+      "루이보스차"
+     ],
+     "hint": "우려낸 차에는 카페인이 들어 있지 않습니다.",
+     "explain": "루이보스라는 이름은 아프리칸스어로 ‘붉은 덤불’을 뜻합니다. 가공 중에 거치는 산화 과정에서 루이보스 특유의 적갈색이 나고 맛도 깊어집니다."
+    },
+    "answerScope": {
+     "kind": "남아프리카 식물로 만드는 차의 이름",
+     "mustDistinguish": [
+      "허니부시 — 같은 핀보스의 다른 속(Cyclopia) 식물. 바늘처럼 가는 잎은 루이보스 쪽 단서"
+     ],
+     "finalAnswers": [
+      "루이보스",
+      "루이보스 티",
+      "루이보스차"
+     ]
+    },
+    "purpose": "이 답을 알면 카페인 없는 차를 고를 때 루이보스가 어떤 식물의 차인지 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "question"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [
+     "question"
+    ],
+    "locked": [
+     {
+      "field": "explain",
+      "keepsWhat": "이름이 아프리칸스어로 ‘붉은 덤불’이라는 뜻, 가공의 산화에서 적갈색과 깊은 맛이 난다는 것"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "Q3",
+      "text": "남아프리카의 핀보스 지역에 자라는 콩과 식물로 만드는 차",
+      "why": "허니부시도 모두 맞는다",
+      "direction": "이름 뜻과 찻빛은 잠근 해설의 몫이라 쓰지 않고, 바늘 같은 가는 잎으로 가른다(세더버그 재배를 곁들여도 된다)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "우려낸 차에는 카페인이 들어 있지 않습니다.",
+      "why": "허니부시 · 다른 허브차에도 맞는다",
+      "direction": "현지에서 마시는 장면(우유·설탕, 라테처럼)",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "루이보스는 가늘고 곧게 자라며 잎이 바늘처럼 생긴 식물이다",
+      "scope": {
+       "who": "루이보스(Aspalathus linearis)",
+       "limit": "식물의 생김새"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "루이보스는 남아프리카 공화국의 세더버그 산악 지대에서 주로 재배한다",
+      "scope": {
+       "who": "루이보스",
+       "limit": "주 재배지"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "남아프리카 공화국에서는 루이보스에 우유와 설탕을 넣어 밀크티로 마시는 것이 일반적이다",
+      "scope": {
+       "who": "남아프리카 공화국 사람들",
+       "limit": "그 나라 안. 다른 나라는 그냥 마시는 경우가 많다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "hint",
+      "text": "남아프리카 공화국 카페에서는 루이보스를 에스프레소나 카페 라테처럼 만든 것도 인기가 있다고 한다",
+      "scope": {
+       "who": "남아프리카 공화국 카페",
+       "limit": "“~고 한다” 수준"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Rooibos&action=raw",
+      "quote": "for the plant's linear growing structure and needle-like leaves"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Rooibos&action=raw",
+      "quote": "Rooibos is usually grown in the [[Cederberg]]"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A3%A8%EC%9D%B4%EB%B3%B4%EC%8A%A4&action=raw",
+      "quote": "루이보스에 [[우유]]와 [[설탕]]을 넣어 밀크티로 해서 마시는 것이 일반적"
+     },
+     {
+      "id": "S4",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A3%A8%EC%9D%B4%EB%B3%B4%EC%8A%A4&action=raw",
+      "quote": "루이보스를 [[에스프레소]]나 [[카페 라테]] 혹은 [[카푸치노]]로 만든 것도 인기가 있다고 한다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "루이보스",
+      "Rooibos"
+     ],
+     "paraphrase": [
+      "붉은 덤불(영어 red bush를 옮긴 말 — 곧 이름 풀이)",
+      "빨간 관목"
+     ],
+     "claims": [
+      "허니부시에는 바늘잎이 없다고 단정하지 않는다"
+     ]
+    },
+    "short": [
+     "힌트의 우유·라테 장면은 허브차 전반에도 있을 수 있어 질문의 바늘잎·남아프리카와 합쳐야 가려진다"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 10851,
+    "status": "written",
+    "question": "남아프리카 공화국의 세더버그 산악 지대에서 주로 재배하는 식물입니다. 잎이 바늘처럼 가느다란 이 식물로 만드는 차는 무엇일까요?",
+    "hint": "현지에서는 이 차에 우유와 설탕을 넣어 밀크티로 즐겨 마십니다.",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "남아프리카 공화국의 세더버그 산악 지대에서 주로 재배하는 식물입니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "잎이 바늘처럼 가느다란 이 식물로 만드는 차는 무엇일까요?",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "hint": [
+      {
+       "s": "현지에서는 이 차에 우유와 설탕을 넣어 밀크티로 즐겨 마십니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [
+    "question"
+   ]
+  },
+  {
+   "id": 4867,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 4867,
+    "hash": "bba0f14f3d1401e2",
+    "grade": 2,
+    "path": "생활·상식 > 술·음료 > 커피·차",
+    "original": {
+     "question": "중국 윈난성의 발효차로, 포도주처럼 묵혀 숙성시키는 차는 무엇일까요?",
+     "answer": "보이차",
+     "also": [
+      "푸얼차"
+     ],
+     "hint": "1973년 쿤밍 차창이 워두이 발효법을 개발했습니다.",
+     "explain": "말 행렬로 옛 찻길을 따라 나르기 쉽게 벽돌 모양으로 만들었습니다."
+    },
+    "answerScope": {
+     "kind": "중국의 발효차 이름",
+     "mustDistinguish": [
+      "다른 흑차 — 윈난 생산 · 포도주처럼 묵힘으로 질문이 이미 가른다"
+     ],
+     "finalAnswers": [
+      "보이차",
+      "푸얼차"
+     ]
+    },
+    "purpose": "이 답을 알면 찻집에서 둥글게 눌러 놓은 묵은 차를 볼 때 무엇인지 알아볼 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "중국 윈난성의 발효차 · 포도주처럼 묵혀 숙성"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "옛 찻길로 말 행렬이 나르기 쉽게 벽돌 모양으로 만듦"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "1973년 쿤밍 차창이 워두이 발효법을 개발했습니다.",
+      "why": "공장 연혁은 이름으로 이어지지 않는다",
+      "direction": "눈·코에 잡히는 특징 — 둥근 떡 꼴, 짙은 찻물, 흙 내음 가운데 둘",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "흔한 모양은 둥글고 납작한 빈대떡 꼴로 눌러 놓은 것이다",
+      "scope": {
+       "who": "보이차 가운데 눌러 만든 것",
+       "limit": "모든 보이차가 아니라 가장 흔한 모양(잎차 형태도 있다)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "흙 내음 같은 향과 복합적인 맛이 특징으로 꼽힌다",
+      "scope": {
+       "who": "보이차",
+       "limit": "문서 요약칸의 특징. 숙성 · 종류에 따라 다르다"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "익히거나 묵힌 것은 찻잎과 찻물이 짙은 붉은빛을 띤다",
+      "scope": {
+       "who": "숙차 또는 묵힌 생차",
+       "limit": "갓 만든 생차는 아니다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B3%B4%EC%9D%B4%EC%B0%A8&action=raw",
+      "quote": "가장 흔한 것이 둥글고 납작한 빈대떡 형태의 차인데"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pu'er_tea&action=raw",
+      "quote": "Tea_quick       = Earthy, smelly, complex"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pu'er_tea&action=raw",
+      "quote": "due to the dark red color of its leaves and liquor"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "보이",
+      "푸얼",
+      "普洱"
+     ],
+     "paraphrase": [
+      "윈난의 푸얼시(도시 이름)에서 딴 이름"
+     ],
+     "claims": [
+      "다이어트 · 건강 효능",
+      "홍콩 딤섬과 늘 함께 마신다(확인 못 함)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 4867,
+    "status": "written",
+    "hint": "찻잎을 빈대떡처럼 둥글고 납작하게 눌러 놓은 모습이 흔합니다. 오래 묵힌 것을 우리면 찻물이 짙은 붉은빛을 띱니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "찻잎을 빈대떡처럼 둥글고 납작하게 눌러 놓은 모습이 흔합니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "오래 묵힌 것을 우리면 찻물이 짙은 붉은빛을 띱니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 362,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 362,
+    "hash": "4e21e6f887d30a7c",
+    "grade": 1,
+    "path": "생활·상식 > 절기·기념일·축제 > 계절·절기",
+    "original": {
+     "question": "초복·중복·말복을 통틀어 이르는 말로, 여름철 중에서도 가장 더운 때를 가리키는 것은 무엇일까요?",
+     "answer": "삼복",
+     "also": [
+      "삼복더위"
+     ],
+     "hint": "24절기에는 들어가지 않으며, 초복은 대략 7월 11일부터 20일 사이에 듭니다.",
+     "explain": "삼복 가운데 초복은 하지 뒤 세 번째 경일, 중복은 네 번째 경일, 말복은 입추 뒤 첫 번째 경일로 정합니다."
+    },
+    "answerScope": {
+     "kind": "여름의 세 날을 묶어 부르는 말",
+     "mustDistinguish": [
+      "초복·중복·말복 하나하나(질문이 ‘통틀어’로 가른다)",
+      "대서 — 절기 하나"
+     ],
+     "finalAnswers": [
+      "삼복",
+      "삼복더위"
+     ]
+    },
+    "purpose": "이 답을 알면 한여름에 왜 삼계탕집이 붐비는 날이 세 번 있는지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "초복·중복·말복을 통틀어, 여름 중 가장 더운 때"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "하지·입추와 경일로 날짜를 정하는 법"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "24절기에는 들어가지 않으며, 초복은 대략 7월 11일부터 20일 사이에 듭니다.",
+      "why": "날짜만 덧붙여 이름으로 이어지지 않는다",
+      "direction": "삼계탕을 챙겨 먹고 식당에 줄이 서는 장면(‘복날’ 낱말 없이)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "한국에서는 이 기간에 삼계탕 · 추어탕 · 장어 같은 여름 보양식 소비가 많다",
+      "scope": {
+       "who": "한국",
+       "limit": "오늘날의 풍습"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "말복에 삼계탕 전문 식당 앞에 사람들이 줄을 선 사진이 실려 있다",
+      "scope": {
+       "who": "2016년 말복 서울 종로의 한 식당",
+       "limit": "사진 한 장의 장면. 모든 식당이라고 말하지 않는다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B3%B5%EB%82%A0&action=raw",
+      "quote": "[[대한민국]]에서는 [[삼계탕]], [[추어탕]], [[장어]] 등의 여름 보양식 소비량이 많은 기간이기도 하다"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B3%B5%EB%82%A0&action=raw",
+      "quote": "[[삼계탕]] 전문 식당에서 줄을 서고 있는 사람들의 모습"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "삼복",
+      "복날",
+      "복더위",
+      "복땜",
+      "복달임"
+     ],
+     "paraphrase": [
+      "세 번의 엎드릴 날",
+      "개처럼 엎드린다는 한자 풀이(글자 복이 곧 드러남)"
+     ],
+     "claims": [
+      "보양식을 먹으면 더위를 이긴다(효능)"
+     ]
+    },
+    "short": [
+     "질문의 ‘초복·중복·말복’이 이미 ‘복’을 드러낸다(이번 고칠 칸 아님)"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 362,
+    "status": "written",
+    "hint": "우리나라에서는 이때 삼계탕이나 추어탕, 장어 같은 보양식을 많이 먹습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "우리나라에서는 이때 삼계탕이나 추어탕, 장어 같은 보양식을 많이 먹습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 6183,
+   "newIs": {
+    "question": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6183,
+    "hash": "b6cee4b69adfeaab",
+    "grade": 1,
+    "path": "생활·상식 > 절기·기념일·축제 > 국제 기념일",
+    "original": {
+     "question": "해마다 4월 1일 악의 없는 거짓말과 장난으로 서로 속이며 즐기는 날은 언제일까요?",
+     "answer": "만우절",
+     "also": [],
+     "hint": "프랑스와 이탈리아에서는 남의 등에 종이 물고기를 몰래 붙이기도 합니다.",
+     "explain": "1698년 런던에서는 사람들이 '사자 목욕 구경'에 속아 런던탑으로 몰려갔다는 기록이 있습니다."
+    },
+    "answerScope": {
+     "kind": "날의 이름",
+     "mustDistinguish": [
+      "만우절 말고 4월 1일의 다른 기념일 없음 — 장난·거짓말로 가른다"
+     ],
+     "finalAnswers": [
+      "만우절"
+     ]
+    },
+    "purpose": "이 답을 알면 4월 1일에 장난을 쳐도 되는 까닭을 설명할 수 있다",
+    "rewrite": [
+     "question"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "hint",
+      "keepsWhat": "프랑스·이탈리아의 종이 물고기 장난"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1698년 런던 사자 목욕 구경 속임"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "Q5",
+      "text": "날은 언제일까요?",
+      "why": "날짜를 말해 놓고 때를 묻는다",
+      "direction": "끝만 ‘무슨 날일까요’ 꼴로 바꾸고 나머지는 그대로",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "4월 1일은 악의 없는 가벼운 거짓말로 서로 속이면서 즐기는 날이다",
+      "scope": {
+       "who": "4월 1일",
+       "limit": "풍습"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A7%8C%EC%9A%B0%EC%A0%88&action=raw",
+      "quote": "매년 [[4월 1일]]에 악의 없는 가벼운 거짓말로 서로 속이면서 즐기는 날"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "만우",
+      "April Fool",
+      "에이프릴 풀"
+     ],
+     "paraphrase": [
+      "만 가지 어리석음의 날",
+      "바보의 날"
+     ],
+     "claims": []
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6183,
+    "status": "written",
+    "question": "해마다 4월 1일에 악의 없는 거짓말과 장난으로 서로 속이며 즐기는 날의 이름은 무엇일까요?",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "해마다 4월 1일에 악의 없는 거짓말과 장난으로 서로 속이며 즐기는 날의 이름은 무엇일까요?",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 2227,
+   "newIs": {
+    "question": "Y",
+    "hint": "Y",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2227,
+    "hash": "411b70714b54beb6",
+    "grade": 3,
+    "path": "생활·상식 > 술·음료 > 맥주",
+    "original": {
+     "question": "영국 출신 페일 에일의 한 갈래로, 인도까지 긴 항해를 견디도록 홉을 많이 넣었다고 전하는 갈래는 무엇일까요?",
+     "answer": "IPA",
+     "also": [
+      "아이피에이",
+      "인디아 페일 에일"
+     ],
+     "hint": "1970년대부터 홈브루잉과 수제 맥주의 인기에 힘입어 다시 주목받았습니다.",
+     "explain": "이 종류만 인도로 수출된 것은 아니며, 포터도 인도와 캘리포니아로 실려 갔습니다."
+    },
+    "answerScope": {
+     "kind": "맥주의 한 갈래(페일 에일 계열)",
+     "mustDistinguish": [
+      "아메리칸 페일 에일 · 포터 — 인도행 긴 항해와 많은 홉으로 가른다"
+     ],
+     "finalAnswers": [
+      "IPA",
+      "아이피에이",
+      "인디아 페일 에일",
+      "인도 페일 에일"
+     ]
+    },
+    "purpose": "이 답을 알면 수제 맥주 메뉴에서 쓴맛과 홉 향이 센 맥주를 골라 설명할 수 있다",
+    "rewrite": [
+     "question",
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "voice",
+      "text": "홉을 많이 넣었다고 전하는 갈래",
+      "why": "‘전하는’·‘갈래’ 두 번",
+      "direction": "‘전해지는’으로, ‘갈래’는 한 번. 갈래 이름 두 낱말과 나라 이름이 한 문장에 있으면 인정 답이 조립되므로 ‘영국에서 나온 맥주’처럼 연한 색 에일의 영어 이름은 빼는 쪽",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "1970년대부터 홈브루잉과 수제 맥주의 인기에 힘입어 다시 주목받았습니다.",
+      "why": "다른 맥주에도 맞는 이력",
+      "direction": "잔에서 느껴지는 것 — 강한 쓴맛과 감귤·송진 향",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "이 종류만 인도로 수출된 것은 아니며",
+      "why": "이 갈래가 무엇인지가 없다",
+      "direction": "홉이 보존료 구실을 했다는 설명(질문과 겹치면 버턴 물 이야기를 주로)",
+      "uses": [
+       "F2",
+       "F5"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "영국에서 생겨 인도로 수출하던, 홉을 많이 쓴 페일 에일 계열의 맥주다",
+      "scope": {
+       "who": "IPA",
+       "limit": "기원"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "홉을 많이 넣은 것이 천연 보존료 구실을 해 긴 항해 동안 상하는 것을 막았다",
+      "scope": {
+       "who": "초기의 수출용 IPA",
+       "limit": "영국→인도 항해. 질문이 ‘전한다’고 한 만큼 해설도 알려진 설명으로"
+      },
+      "certainty": "claim",
+      "causal": "홉 함량이 높아 보존료 구실을 했고 상하지 않았다",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "미국식 IPA는 흔히 송진·감귤·열대과일 같은 향과 맛이 난다",
+      "scope": {
+       "who": "미국식 IPA(미국 ‘C’ 홉 사용)",
+       "limit": "모든 IPA가 아니다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "hint",
+      "text": "홉을 많이 넣은 미국 서부식 IPA는 대체로 쓴맛이 아주 강하다",
+      "scope": {
+       "who": "웨스트코스트·아메리칸 IPA",
+       "limit": "다른 갈래는 덜 쓸 수 있다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "explain",
+      "text": "버턴온트렌트의 물은 황산염이 많아 맥주의 쓴맛을 도드라지게 한다",
+      "scope": {
+       "who": "버턴의 양조장(올솝·바스 등이 이 갈래를 빚음)",
+       "limit": "그 지역 물"
+      },
+      "certainty": "fact",
+      "causal": "황산염이 쓴맛을 도드라지게 한다",
+      "sourceId": "S5"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=India_pale_ale&action=raw",
+      "quote": "It originated in the United Kingdom, to be exported to India"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=India_pale_ale&action=raw",
+      "quote": "The higher hop content acted as a natural [[preservative]], preventing the beer from spoiling during the long shipping voyage."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=India_pale_ale&action=raw",
+      "quote": "they commonly taste of resin as well as citrus and tropical fruit"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=India_pale_ale&action=raw",
+      "quote": "Being highly hopped, West Coast / American IPAs are typically very bitter"
+     },
+     {
+      "id": "S5",
+      "url": "https://en.wikipedia.org/w/index.php?title=India_pale_ale&action=raw",
+      "quote": "The water of Burton on Trent contains a very high concentration of sulphate which accentuates the bitterness of beer."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "IPA",
+      "아이피에이",
+      "페일 에일",
+      "India Pale"
+     ],
+     "paraphrase": [
+      "인도행 연한 색 에일",
+      "머리글자 세 자"
+     ],
+     "claims": [
+      "홉 때문에 도수까지 높였다는 단정",
+      "인도에 간 맥주는 이것뿐이었다"
+     ]
+    },
+    "short": [
+     "질문의 ‘페일 에일 + 인도’ 조합이 인정 답 ‘인도 페일 에일 · 인디아 페일 에일’을 거의 그대로 만든다 — 다시 쓸 때 반드시 살필 것"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2227,
+    "status": "written",
+    "question": "영국에서 처음 만들어 배에 싣고 멀리 인도까지 수출했습니다. 홉을 듬뿍 넣어 빚은 이 맥주는 무엇일까요?",
+    "hint": "미국식은 흔히 감귤이나 송진 같은 향이 납니다. 그중 미국 서부식은 대체로 쓴맛이 아주 강합니다.",
+    "explain": "IPA는 페일 에일의 한 종류입니다. 이 맥주를 빚던 버턴온트렌트의 물에는 황산염이 많아 맥주의 쓴맛이 더 두드러집니다.",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "영국에서 처음 만들어 배에 싣고 멀리 인도까지 수출했습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      },
+      {
+       "s": "홉을 듬뿍 넣어 빚은 이 맥주는 무엇일까요?",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "hint": [
+      {
+       "s": "미국식은 흔히 감귤이나 송진 같은 향이 납니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "그중 미국 서부식은 대체로 쓴맛이 아주 강합니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "IPA는 페일 에일의 한 종류입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "이 맥주를 빚던 버턴온트렌트의 물에는 황산염이 많아 맥주의 쓴맛이 더 두드러집니다.",
+       "f": [
+        "F5"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 5170,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5170,
+    "hash": "7a74fd8a57ba6e56",
+    "grade": 3,
+    "path": "생활·상식 > 세계 음식·요리 > 유럽 음식",
+    "original": {
+     "question": "얇게 두드린 송아지고기에 밀가루·달걀·빵가루를 입혀 튀기는 오스트리아 국민 음식은 무엇일까요?",
+     "answer": "비너 슈니첼",
+     "also": [
+      "빈 슈니첼",
+      "비엔나 슈니첼"
+     ],
+     "hint": "이 음식 이름이 등장하는 가장 이른 기록은 1831년 요리책입니다.",
+     "explain": "라데츠키 원수가 1857년 이탈리아에서 조리법을 들여왔다는 이야기가 퍼져 있습니다. 언어학자 하인츠디터 폴은 이를 지어낸 이야기로 봅니다."
+    },
+    "answerScope": {
+     "kind": "오스트리아 음식 이름",
+     "mustDistinguish": [
+      "돼지고기 슈니첼 — 송아지고기(질문)로 가른다",
+      "돈가스 · 밀라노식 커틀릿"
+     ],
+     "finalAnswers": [
+      "비너 슈니첼",
+      "빈 슈니첼",
+      "비엔나 슈니첼"
+     ]
+    },
+    "purpose": "이 답을 알면 오스트리아 식당에서 송아지 커틀릿을 주문하며 돈가스와 무엇이 다른지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "두드린 송아지고기에 밀가루·달걀·빵가루 입혀 튀긴 오스트리아 국민 음식"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "라데츠키 전래설과 지어낸 이야기라는 견해"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "이 음식 이름이 등장하는 가장 이른 기록은 1831년 요리책입니다.",
+      "why": "연도는 이름으로 이어지지 않는다",
+      "direction": "접시 모습 — 소스 대신 레몬, 들뜬 얇은 튀김옷, 돈가스와의 견줌",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "돈가스와 달리 소스 없이, 레몬 조각을 짜 뿌려 먹는다",
+      "scope": {
+       "who": "비너 슈니첼",
+       "limit": "내는 방식의 대표 모습"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "일본의 돈카츠와 닮았지만 돈카츠가 더 두껍다",
+      "scope": {
+       "who": "유럽식 커틀릿과 돈카츠",
+       "limit": "닮음·두께 비교"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "빵가루가 고기에서 들떠 가볍고 부푼 식감의 튀김옷이 된다",
+      "scope": {
+       "who": "정석대로 조리한 비너 슈니첼",
+       "limit": "빵가루를 눌러 붙이지 않았을 때"
+      },
+      "certainty": "fact",
+      "causal": "빵가루를 눌러 붙이지 않아 마른 채로 부풀 수 있다",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8A%88%EB%8B%88%EC%B2%BC&action=raw",
+      "quote": "소스 대신 짜서 뿌려먹으라고 레몬 조각을 하나 얹어준다"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Wiener_schnitzel&action=raw",
+      "quote": "[[Tonkatsu]] is a similar fried pork cutlet from [[Japanese cuisine]], thicker than its European counterparts."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Wiener_schnitzel&action=raw",
+      "quote": "giving the Schnitzel its characteristic light and puffy texture"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "비너",
+      "빈",
+      "비엔나",
+      "슈니첼",
+      "Wiener",
+      "Schnitzel"
+     ],
+     "paraphrase": [
+      "오스트리아 수도의 이름을 딴 커틀릿",
+      "수도식 커틀릿"
+     ],
+     "claims": [
+      "법으로 송아지만 허용(힌트에 이름 ‘Wiener Schnitzel’을 옮기면 답)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5170,
+    "status": "written",
+    "hint": "돈가스와 닮았지만 더 얇고, 소스 대신 곁들여 나온 레몬을 짜서 뿌려 먹습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "돈가스와 닮았지만 더 얇고, 소스 대신 곁들여 나온 레몬을 짜서 뿌려 먹습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 8706,
+   "newIs": {
+    "question": "Y",
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 8706,
+    "hash": "33ddc79bdcaee5ae",
+    "grade": 1,
+    "path": "생활·상식 > 세계 음식·요리 > 유럽 음식",
+    "original": {
+     "question": "우유나 염소젖에 유산균을 키워 발효시킨 음료는 무엇일까요?",
+     "answer": "요구르트",
+     "also": [
+      "요거트"
+     ],
+     "hint": "이름이 유래한 튀르키예어에서는 ‘요우르트’라고 발음합니다.",
+     "explain": "러시아 세균학자 메치니코프는 요구르트를 많이 먹는 불가리아 농민들이 오래 산다는 데 주목했다고 합니다. 그의 발표 뒤 이 발효 식품에도 관심이 쏠렸습니다."
+    },
+    "answerScope": {
+     "kind": "발효유 식품의 이름",
+     "mustDistinguish": [
+      "케피어 — 케피어 알갱이(세균+효모)로 만들고 묽으며 약간의 알코올·탄산. 요구르트는 세균 발효 · 더 걸쭉"
+     ],
+     "finalAnswers": [
+      "요구르트",
+      "요거트"
+     ]
+    },
+    "purpose": "이 답을 알면 장 볼 때 떠먹는 발효유와 케피어가 어떻게 다른지 설명할 수 있다",
+    "rewrite": [
+     "question",
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "question"
+    ],
+    "locked": [
+     {
+      "field": "explain",
+      "keepsWhat": "메치니코프와 장수하는 불가리아 농민 이야기"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "Q3",
+      "text": "우유나 염소젖에 유산균을 키워 발효시킨 음료",
+      "why": "케피어도 맞는다",
+      "direction": "‘음료’를 ‘발효 식품’으로 넓히고, 효모 없이 유산균으로 걸쭉하게 굳혀 떠먹기도 한다는 점을 넣는다(튀르키예어 어원을 곁들여도 됨)",
+      "uses": [
+       "F1",
+       "F5"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "leak",
+      "text": "튀르키예어에서는 ‘요우르트’라고 발음합니다.",
+      "why": "정답과 같은 소리",
+      "direction": "대표 쓰임 — 인도 라씨, 그리스 차지키의 바탕(힌트에서 이 말은 ‘이것’으로)",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "세균이 젖당을 발효해 젖산을 만들고, 이것이 우유 단백질에 작용해 특유의 질감과 새콤한 맛을 낸다",
+      "scope": {
+       "who": "요구르트",
+       "limit": "일반 제법. 효모가 아니라 세균"
+      },
+      "certainty": "fact",
+      "causal": "젖산이 우유 단백질에 작용해 질감과 맛을 낸다",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "케피어는 묽은 요구르트와 비슷하며 세균과 효모 덩어리로 발효해 약간의 알코올이 생긴다(대조용 — 새 글에 ‘묽은 요구르트’를 쓰면 답이 샌다)",
+      "scope": {
+       "who": "케피어",
+       "limit": "가름용 배경"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "인도의 라씨는 이것을 저어 풀어 만든 음료다",
+      "scope": {
+       "who": "라씨",
+       "limit": "인도의 음료"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "hint",
+      "text": "그리스의 차지키 소스는 물기를 거른 이것에 오이를 넣어 만든다",
+      "scope": {
+       "who": "차지키",
+       "limit": "거른 것을 쓴다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "context",
+      "text": "영어 이름은 튀르키예어에서 왔고 그 뿌리는 ‘엉기게 하다’라는 뜻이다",
+      "scope": {
+       "who": "낱말 어원",
+       "limit": "어원 설명"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S5"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Yogurt&action=raw",
+      "quote": "give yogurt its [[texture (food)|texture]] and characteristic tart flavor"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Kefir&action=raw",
+      "quote": "similar to a thin [[yogurt]] or [[ayran]]"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Yogurt&action=raw",
+      "quote": "[[Lassi]] is a common Indian beverage made from stirred liquified yogurt"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Yogurt&action=raw",
+      "quote": "Strained yogurt is also enjoyed in Greece and is the main component of ''[[tzatziki]]''"
+     },
+     {
+      "id": "S5",
+      "url": "https://en.wikipedia.org/w/index.php?title=Yogurt&action=raw",
+      "quote": "having its root ''yog'' meaning \"to condense\""
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "요구르트",
+      "요거트",
+      "요우르트",
+      "yogurt",
+      "yoghurt",
+      "yoğurt"
+     ],
+     "paraphrase": [
+      "요플레(상품명)",
+      "불가리스(상품명)"
+     ],
+     "claims": [
+      "장수·건강 효능 단정"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 8706,
+    "status": "written",
+    "question": "효모 없이 유산균으로 우유를 발효시켜 만듭니다. 새콤한 맛이 나고 걸쭉하게 굳혀 떠먹기도 하는 이 식품은 무엇일까요?",
+    "hint": "인도에서는 이것을 묽게 풀어 라씨를 만들고, 그리스에서는 물기를 뺀 뒤 오이를 넣어 차지키 소스를 만듭니다.",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "효모 없이 유산균으로 우유를 발효시켜 만듭니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "새콤한 맛이 나고 걸쭉하게 굳혀 떠먹기도 하는 이 식품은 무엇일까요?",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "hint": [
+      {
+       "s": "인도에서는 이것을 묽게 풀어 라씨를 만들고, 그리스에서는 물기를 뺀 뒤 오이를 넣어 차지키 소스를 만듭니다.",
+       "f": [
+        "F3",
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ]
+  },
+  {
+   "id": 9027,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9027,
+    "hash": "6e42aeba0e1fc45e",
+    "grade": 2,
+    "path": "생활·상식 > 술·음료 > 커피·차",
+    "original": {
+     "question": "1965년 미국 플로리다대 미식축구팀이 운동 중 잃는 수분을 보충하도록 만든 스포츠 음료는 무엇일까요?",
+     "answer": "게토레이",
+     "also": [
+      "Gatorade",
+      "게이터레이드"
+     ],
+     "hint": "한국에는 제일제당이 1987년에 들여와 생산하고 판매하기 시작했습니다.",
+     "explain": "게토레이는 플로리다대 의료진이 학교 미식축구팀을 위해 개발했습니다. 대학의 악어 마스코트 ‘앨버트 게이터’에서 음료 이름을 땄습니다."
+    },
+    "answerScope": {
+     "kind": "스포츠 음료 상품 이름",
+     "mustDistinguish": [
+      "파워에이드·포카리스웨트 — 플로리다대 1965년으로 질문이 가른다"
+     ],
+     "finalAnswers": [
+      "게토레이",
+      "Gatorade",
+      "게이터레이드"
+     ]
+    },
+    "purpose": "이 답을 알면 우승 순간 감독에게 음료를 끼얹는 장면을 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "1965년 플로리다대 미식축구팀 수분 보충용"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "의료진 개발 · 악어 마스코트 ‘앨버트 게이터’에서 딴 이름"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "한국에는 제일제당이 1987년에 들여와",
+      "why": "회사·연도는 이름으로 이어지지 않는다",
+      "direction": "감독에게 통째로 끼얹는 우승 장면(‘샤워’ 앞에 이름 붙이지 않기), 조던 광고",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이긴 팀 선수들이 음료통(대개 이것과 얼음)을 감독 머리 위로 몰래 쏟는 스포츠 세리머니가 있다",
+      "scope": {
+       "who": "주로 미국 스포츠의 큰 승리 뒤",
+       "limit": "통 속 음료는 ‘대개’ 이것 — 늘은 아니다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "1991년 광고 ‘비 라이크 마이크’에 마이클 조던이 나왔다",
+      "scope": {
+       "who": "이 음료의 광고",
+       "limit": "1991년 미국"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Gatorade_shower&action=raw",
+      "quote": "a sports tradition that involves players surreptitiously dumping a [[cooler]] full of liquid (most commonly [[Gatorade]] mixed with [[ice cube|ice]]) over the head of their coach"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Gatorade&action=raw",
+      "quote": "1991 ''[[Be Like Mike]]'' ads featured [[Michael Jordan]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "게토레이",
+      "게이터",
+      "Gatorade",
+      "Gator"
+     ],
+     "paraphrase": [
+      "악어 음료",
+      "번개 마크 음료(로고 확인 못 함)"
+     ],
+     "claims": [
+      "로고가 번개 모양(확인 못 함)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9027,
+    "status": "written",
+    "hint": "미국에서는 큰 경기에서 이긴 선수들이 감독 몰래 다가가 머리 위로 음료통을 뒤집기도 합니다. 통 안에는 대개 얼음과 이 음료가 들어 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "미국에서는 큰 경기에서 이긴 선수들이 감독 몰래 다가가 머리 위로 음료통을 뒤집기도 합니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "통 안에는 대개 얼음과 이 음료가 들어 있습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 2770,
+   "newIs": {
+    "question": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2770,
+    "hash": "be588f6020d67758",
+    "grade": 1,
+    "path": "생활·상식 > 절기·기념일·축제 > 국제 기념일",
+    "original": {
+     "question": "한국에서는 여자가 남자에게 초콜릿으로 마음을 전하는 날로 알려진 2월 14일은 언제일까요?",
+     "answer": "밸런타인데이",
+     "also": [
+      "발렌타인데이"
+     ],
+     "hint": "한 달 뒤인 3월 14일에는 남자가 사탕으로 답례하기도 합니다.",
+     "explain": "1868년 영국의 캐드버리는 이날을 위한 하트 모양 초콜릿 상자를 만들었습니다."
+    },
+    "answerScope": {
+     "kind": "날의 이름",
+     "mustDistinguish": [
+      "화이트데이(3월 14일) — 날짜와 초콜릿으로 가른다"
+     ],
+     "finalAnswers": [
+      "밸런타인데이",
+      "발렌타인데이",
+      "성 발렌티누스 축일"
+     ]
+    },
+    "purpose": "이 답을 알면 2월 14일에 초콜릿을 주는 풍습을 설명할 수 있다",
+    "rewrite": [
+     "question"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "hint",
+      "keepsWhat": "3월 14일 남자의 사탕 답례"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1868년 캐드버리 하트 상자"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "Q5",
+      "text": "2월 14일은 언제일까요?",
+      "why": "날짜를 말하고 때를 묻는다",
+      "direction": "끝만 ‘무슨 날일까요’ 꼴로, 나머지 그대로",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "한국에서는 2월 14일에 여자가 남자에게 초콜릿을 준다",
+      "scope": {
+       "who": "한국의 풍습",
+       "limit": "통념적 풍습"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Valentine's_Day&action=raw",
+      "quote": "women give chocolate to men on February 14"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "밸런타인",
+      "발렌타인",
+      "발렌티누스",
+      "Valentine"
+     ],
+     "paraphrase": [
+      "연인의 수호성인 축일"
+     ],
+     "claims": []
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2770,
+    "status": "written",
+    "question": "한국에서 여자가 남자에게 초콜릿으로 마음을 전하는 날로 알려진 2월 14일은 무슨 날일까요?",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "한국에서 여자가 남자에게 초콜릿으로 마음을 전하는 날로 알려진 2월 14일은 무슨 날일까요?",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 6185,
+   "newIs": {
+    "hint": "X",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6185,
+    "hash": "5b23cf54cea464b1",
+    "grade": 3,
+    "path": "생활·상식 > 절기·기념일·축제 > 국제 기념일",
+    "original": {
+     "question": "유네스코가 독서·출판·저작권 보호를 위해 1995년 제정한 4월 23일의 국제 기념일은 무엇일까요?",
+     "answer": "세계 책의 날",
+     "also": [
+      "세계 책과 저작권의 날"
+     ],
+     "hint": "카탈루냐에서는 이때 수호성인 산조르디도 기립니다.",
+     "explain": "영국과 아일랜드의 같은 이름 행사는 3월 첫째 목요일에 열리는 자선 행사입니다."
+    },
+    "answerScope": {
+     "kind": "국제 기념일 이름",
+     "mustDistinguish": [
+      "세계 지적 재산의 날(4월 26일) — 유네스코·4월 23일·독서·출판으로 가른다"
+     ],
+     "finalAnswers": [
+      "세계 책의 날",
+      "세계 책과 저작권의 날",
+      "세계 도서의 날"
+     ]
+    },
+    "purpose": "이 답을 알면 4월 23일에 서점·도서관 행사가 몰리는 까닭을 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "유네스코 1995년 · 독서·출판·저작권 보호 · 4월 23일"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "카탈루냐에서는 이때 수호성인 산조르디도 기립니다.",
+      "why": "아는 사람에게만 통한다",
+      "direction": "셰익스피어 기일, 카탈루냐에서 장미를 주고받는 장면",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "영국과 아일랜드의 같은 이름 행사는 3월",
+      "why": "정답의 뜻 없이 다른 행사 이야기",
+      "direction": "스페인에서 시작된 구상(F4) 또는 세계 책 수도(F3) — 힌트와 겹치지 않게",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "4월 23일은 셰익스피어가 세상을 떠난 날로 알려져, 유네스코가 이 날짜를 고른 까닭의 하나가 되었다",
+      "scope": {
+       "who": "셰익스피어(율리우스력 날짜)",
+       "limit": "율리우스력 기준의 날짜"
+      },
+      "certainty": "fact",
+      "causal": "셰익스피어 등의 기일이기도 해서 그 날짜로 정했다",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "카탈루냐에서는 이날 연인·가족·친구끼리 장미와 책을 주고받는다",
+      "scope": {
+       "who": "카탈루냐",
+       "limit": "산조르디 축일 풍습. 힌트에 ‘책’ 낱말은 쓰지 않는다(장미만)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "유네스코는 해마다 한 도시를 ‘세계 책 수도’로 뽑고, 그 도시는 책과 독서를 알리는 행사를 연다",
+      "scope": {
+       "who": "유네스코와 선정 도시",
+       "limit": "해마다 1년. 첫 도시는 2001년 마드리드"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "발상은 1922년 바르셀로나의 출판인 비센테 클라벨이 세르반테스를 기리고 책 판매를 늘리려고 낸 것이다",
+      "scope": {
+       "who": "스페인의 책의 날(유네스코 날의 바탕)",
+       "limit": "원래 구상 — 처음엔 10월 7일"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=World_Book_Day&action=raw",
+      "quote": "as the date is also the anniversary of the death of [[William Shakespeare]] and [[Inca Garcilaso de la Vega]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Saint_George's_Day_in_Catalonia&action=raw",
+      "quote": "Books and roses are exchanged"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=World_Book_Day&action=raw",
+      "quote": "Each designated World Book Capital City carries out a program of activities to celebrate and promote books and reading."
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=World_Book_Day&action=raw",
+      "quote": "conceived in 1922 by Vicente Clavel, director of Cervantes publishing house in Barcelona"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "책의 날",
+      "도서의 날",
+      "Book Day"
+     ],
+     "paraphrase": [
+      "독서를 기리는 날",
+      "저작권과 책을 기념하는 날"
+     ],
+     "claims": [
+      "셰익스피어와 세르반테스가 같은 날 죽었다(달력이 달라 아님)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6185,
+    "status": "written",
+    "hint": "율리우스력으로 이날은 셰익스피어의 기일이기도 합니다. 카탈루냐에서는 연인이나 가족, 친구끼리 이날 장미를 주고받습니다.",
+    "explain": "유네스코는 해마다 도시 한 곳을 ‘세계 책 수도’로 뽑습니다. 선정된 도시는 1년 동안 책과 독서를 알리는 행사를 엽니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "율리우스력으로 이날은 셰익스피어의 기일이기도 합니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "카탈루냐에서는 연인이나 가족, 친구끼리 이날 장미를 주고받습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "유네스코는 해마다 도시 한 곳을 ‘세계 책 수도’로 뽑습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "선정된 도시는 1년 동안 책과 독서를 알리는 행사를 엽니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 267,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 267,
+    "hash": "d243df8d16d3fec3",
+    "grade": 2,
+    "path": "생활·상식 > 절기·기념일·축제 > 계절·절기",
+    "original": {
+     "question": "양력 6월 21일 무렵이며 북반구에서 낮이 가장 길고 밤이 가장 짧아지는 절기는 무엇일까요?",
+     "answer": "하지",
+     "also": [],
+     "hint": "이 무렵을 지나면 몹시 더워지고 장마가 시작됩니다.",
+     "explain": "태양의 황경이 90도가 되는 때이며, 강원도에서는 이 무렵 캐는 감자를 절기 이름을 붙여 부릅니다."
+    },
+    "answerScope": {
+     "kind": "절기 이름",
+     "mustDistinguish": [
+      "동지 — 낮이 가장 긺",
+      "소서·망종 — 천문 단서로 가른다"
+     ],
+     "finalAnswers": [
+      "하지",
+      "하짓날"
+     ]
+    },
+    "purpose": "이 답을 알면 한 해 중 한낮 해가 가장 높은 날을 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "6월 21일 무렵 · 낮 최장 · 밤 최단"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "황경 90도 · 강원도 감자 이름"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "이 무렵을 지나면 몹시 더워지고 장마가 시작됩니다.",
+      "why": "이웃 절기에도 맞는다",
+      "direction": "한낮 해가 가장 높고 그림자가 가장 짧은 날, 북유럽 백야",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "열대 밖에서는 이날 한낮 태양의 고도가 한 해 중 가장 높다",
+      "scope": {
+       "who": "열대 밖 지역(한국 포함)",
+       "limit": "북반구 6월 지점"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "이 무렵 노르웨이 대부분 지역에서는 해가 하루 종일 지지 않는 백야가 나타난다",
+      "scope": {
+       "who": "북유럽 고위도",
+       "limit": "문서는 ‘대부분’이라 했으나 북부 중심으로 조심해 ‘북유럽에서는’"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Summer_solstice&action=raw",
+      "quote": "the sun reaches its highest [[solar elevation angle|elevation angle]] at [[solar noon]] on the summer solstice"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%98%EC%A7%80&action=raw",
+      "quote": "[[노르웨이]]의 대부분 지역에서 [[태양]]이 하루 종일 지지 않는 [[백야]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "하지",
+      "夏至",
+      "동지"
+     ],
+     "paraphrase": [
+      "여름에 이르렀다는 뜻",
+      "하지감자"
+     ],
+     "claims": [
+      "1년 중 가장 더운 날"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 267,
+    "status": "written",
+    "hint": "우리나라에서 한낮의 해가 일 년 중 가장 높이 뜨는 날입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "우리나라에서 한낮의 해가 일 년 중 가장 높이 뜨는 날입니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 10764,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 10764,
+    "hash": "b8ef6fc1fb9132c0",
+    "grade": 3,
+    "path": "스포츠·게임 > 야구 > KBO",
+    "original": {
+     "question": "전북을 연고로 뛰다가 2000년 1월 해체된 한국 프로야구 구단은 어디일까요?",
+     "answer": "쌍방울 레이더스",
+     "also": [
+      "쌍방울"
+     ],
+     "hint": "구단이 갖고 있던 신인 지명권은 다른 구단으로 넘어갔습니다.",
+     "explain": "쌍방울 레이더스의 선수단과 코치진을 넘겨받은 팀은 SK 와이번스였습니다."
+    },
+    "answerScope": {
+     "kind": "해체된 KBO 구단 이름",
+     "mustDistinguish": [
+      "해태·빙그레·태평양 — 전북 연고·2000년 해체로 가른다"
+     ],
+     "finalAnswers": [
+      "쌍방울 레이더스",
+      "쌍방울"
+     ]
+    },
+    "purpose": "이 답을 알면 전북에 있었던 프로야구단의 모기업 이야기를 할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "전북 연고 · 2000년 1월 해체"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "선수단·코치진을 SK 와이번스가 인수"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "구단이 갖고 있던 신인 지명권은 다른 구단으로 넘어갔습니다.",
+      "why": "구단을 떠올리게 하지 않는다",
+      "direction": "속옷(내의) 회사가 모기업, 전주 홈",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "모기업은 메리야스·내의를 만드는 의류 회사였다",
+      "scope": {
+       "who": "구단 모기업 그룹의 의류 회사",
+       "limit": "회사 설명"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "홈구장은 전주에 두었다",
+      "scope": {
+       "who": "구단",
+       "limit": "1990~1999년. 보조 구장은 군산"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8C%8D%EB%B0%A9%EC%9A%B8&action=raw",
+      "quote": "내의 제조유통 전문기업으로 성장했다"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8C%8D%EB%B0%A9%EC%9A%B8_%EB%A0%88%EC%9D%B4%EB%8D%94%EC%8A%A4&action=raw",
+      "quote": "[[전북특별자치도]] [[전주시]] (1990년~1999년)"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "쌍방울",
+      "레이더스",
+      "Raiders"
+     ],
+     "paraphrase": [
+      "방울 두 개",
+      "트라이 팀(상품명)"
+     ],
+     "claims": [
+      "SK가 구단을 그대로 인수했다(창단 형식)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 10764,
+    "status": "written",
+    "hint": "홈구장은 전주에 있었고, 모기업은 속옷을 만드는 회사였습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "홈구장은 전주에 있었고, 모기업은 속옷을 만드는 회사였습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 786,
+   "newIs": {
+    "hint": "X",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 786,
+    "hash": "4841b97058f7457d",
+    "grade": 3,
+    "path": "스포츠·게임 > 야구 > 야구 용어·전술",
+    "original": {
+     "question": "야구에서 강한 타자와 승부를 피하려고 일부러 볼넷으로 내보내는 작전을 무엇이라고 할까요?",
+     "answer": "고의사구",
+     "also": [
+      "고의4구",
+      "고의볼넷"
+     ],
+     "hint": "과거에는 포수가 일어서서 타자가 칠 수 없는 공을 받는 모습으로 볼 수 있었습니다.",
+     "explain": "경기 속도를 높이려고 투구 없이 신호만으로 허용하는 규정이 생겼습니다. MLB는 2017년, KBO리그는 2018년에 도입했습니다."
+    },
+    "answerScope": {
+     "kind": "야구 작전 이름",
+     "mustDistinguish": [
+      "볼넷(우연) · 사구(몸에 맞는 공) — ‘일부러’로 가른다"
+     ],
+     "finalAnswers": [
+      "고의사구",
+      "고의4구",
+      "고의볼넷"
+     ]
+    },
+    "purpose": "이 답을 알면 중계에서 감독이 타자를 그냥 내보내는 장면을 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "hint",
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "강타자와 승부를 피해 일부러 볼넷으로 내보내는 작전"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "voice",
+      "text": "받는 모습으로 볼 수 있었습니다",
+      "why": "무엇을 볼 수 있었는지가 빠졌다",
+      "direction": "‘예전에는 포수가 일어서서 … 받았습니다’처럼 문장을 끝맺는다. 새 사실은 필요 없음",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "투구 없이 신호만으로 허용하는 규정",
+      "why": "목적어 빠짐",
+      "direction": "타자가 공 없이 바로 1루로 간다는 목적어를 채우고 연도는 그대로",
+      "uses": [
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "예전에는 투수가 포수를 일어서게 하여 타자가 칠 수 없는 공을 던졌다",
+      "scope": {
+       "who": "투구로 하는 방식",
+       "limit": "투구 없는 방식 도입 전 모습"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "지금은 더그아웃에서 신호를 보내면 투수가 공을 던지지 않고 타자가 1루로 간다",
+      "scope": {
+       "who": "자동 방식을 도입한 리그",
+       "limit": "MLB 2017 · KBO 2018"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B3%A0%EC%9D%98_%EC%82%AC%EA%B5%AC&action=raw",
+      "quote": "투수는 [[포수]]를 일어나게 하여 타자가 칠 수 없게 한다"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B3%A0%EC%9D%98_%EC%82%AC%EA%B5%AC&action=raw",
+      "quote": "투수의 투구 없이 타자가 바로 볼넷을 얻은 것으로 간주하여 1루로 출루"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "고의",
+      "4구",
+      "사구",
+      "볼넷"
+     ],
+     "paraphrase": [
+      "일부러 걸러 보내기"
+     ],
+     "claims": []
+    },
+    "short": [
+     "원문 내용은 옳아 문장만 다듬으면 된다(원문 유지도 가능)"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 786,
+    "status": "written",
+    "hint": "예전에는 포수가 자리에서 일어나 타자가 칠 수 없는 공을 받았습니다.",
+    "explain": "지금은 더그아웃에서 신호를 보내면 투수가 공을 던지지 않아도 타자가 바로 1루로 갑니다. 이 자동 고의사구 제도를 메이저리그는 2017년, KBO리그는 2018년에 도입했습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "예전에는 포수가 자리에서 일어나 타자가 칠 수 없는 공을 받았습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "지금은 더그아웃에서 신호를 보내면 투수가 공을 던지지 않아도 타자가 바로 1루로 갑니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "이 자동 고의사구 제도를 메이저리그는 2017년, KBO리그는 2018년에 도입했습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint",
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 12214,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12214,
+    "hash": "da2f7ecec761dbce",
+    "grade": 3,
+    "path": "스포츠·게임 > 야구 > 야구 용어·전술",
+    "original": {
+     "question": "야구 투수나 볼링 선수가 공을 더 안정적으로 잡고 던지기 위해 손에 쓰는 작은 천 도구는 무엇일까요?",
+     "answer": "로진백",
+     "also": [
+      "송진 가루 주머니"
+     ],
+     "hint": "올림픽 역도 선수는 같은 재료를 신발 밑창에 문질러 미끄러짐을 줄입니다.",
+     "explain": "로진백에 들어 있는 송진은 활을 쓰는 현악기에도 쓰입니다. 활의 털에 바르면 마찰이 늘어납니다."
+    },
+    "answerScope": {
+     "kind": "송진 가루 주머니 이름",
+     "mustDistinguish": [
+      "초크(탄산마그네슘) 가루 — 야구·볼링의 천 주머니"
+     ],
+     "finalAnswers": [
+      "로진백",
+      "송진 가루 주머니",
+      "송진 주머니"
+     ]
+    },
+    "purpose": "이 답을 알면 투수가 마운드에서 만지는 흰 주머니가 무엇인지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "투수·볼링 선수가 공을 안정적으로 잡으려 손에 쓰는 작은 천 도구"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "현악기 활에도 쓰는 송진 · 마찰"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "올림픽 역도 선수는 같은 재료를 신발 밑창에 문질러",
+      "why": "송진을 아는 사람에게만 이어지고 ‘같은 재료’가 가리킬 말이 없다",
+      "direction": "중계에서 보이는 장면 — 마운드 뒤쪽에 놓아둔 가루를 투수가 손에 묻히는 모습",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "투수는 마운드에 가루 주머니를 두기도 하는데, 주머니를 만지면 손가락에 가루가 얇게 묻어 공을 잡는 힘이 커진다",
+      "scope": {
+       "who": "야구 투수",
+       "limit": "마운드의 주머니"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "야구 마운드 뒤쪽에 놓아두기도 한다",
+      "scope": {
+       "who": "야구장",
+       "limit": "놓아둘 수 있다(‘may’)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pitcher&action=raw",
+      "quote": "Handling the bag applies a small layer of the rosin to the pitcher's fingers in order to increase his grip on the ball."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Baseball_field&action=raw",
+      "quote": "on the rear of the mound"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "로진",
+      "rosin",
+      "송진"
+     ],
+     "paraphrase": [
+      "소나무 진 가루 봉지"
+     ],
+     "claims": [
+      "흰 연기처럼 날린다(확인 못 함)"
+     ]
+    },
+    "short": [
+     "‘송진 주머니’가 인정 답이라 힌트에 ‘송진’과 ‘주머니’를 함께 쓰지 않는다"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12214,
+    "status": "written",
+    "hint": "투수가 마운드 뒤쪽에 놓아둔 이 주머니를 만지면 손가락에 가루가 얇게 묻습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "투수가 마운드 뒤쪽에 놓아둔 이 주머니를 만지면 손가락에 가루가 얇게 묻습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 781,
+   "newIs": {
+    "question": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 781,
+    "hash": "9fa751cae90c1098",
+    "grade": 3,
+    "path": "스포츠·게임 > 야구 > 야구 용어·전술",
+    "original": {
+     "question": "야구에서 2아웃이 되기 전, 타자가 아웃을 감수하며 주자를 다음 루로 보내려고 대는 번트는 무엇일까요?",
+     "answer": "희생번트",
+     "also": [
+      "보내기 번트"
+     ],
+     "hint": "성공하면 타석 수에는 들지만 타수에는 들지 않아 타율에 영향을 주지 않습니다.",
+     "explain": "KBO 한 시즌 최다 기록은 2005년 SK 와이번스 조동화가 세운 41개입니다."
+    },
+    "answerScope": {
+     "kind": "번트 작전 이름",
+     "mustDistinguish": [
+      "기습 번트·스퀴즈 — 2아웃 전, 아웃을 감수하고 주자 진루"
+     ],
+     "finalAnswers": [
+      "희생번트",
+      "보내기 번트"
+     ]
+    },
+    "purpose": "이 답을 알면 감독이 왜 아웃 하나를 내주며 번트를 시키는지 설명할 수 있다",
+    "rewrite": [
+     "question"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "hint",
+      "keepsWhat": "타석엔 들고 타수엔 안 들어 타율에 영향 없음"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "KBO 한 시즌 최다 조동화 41개"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "Q9",
+      "text": "주자를 다음 루로 보내려고 대는 번트",
+      "why": "‘보내’+‘번트’로 인정 답이 된다",
+      "direction": "주자를 옮긴다는 동사를 ‘진루시키려고 / 한 베이스 나아가게 하려고’로 바꾼다. ‘아웃을 감수’는 그대로 둘 수 있고, 인정 답의 낱말은 쓰지 않는다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "2아웃이 되기 전 타자가 주자를 다음 루로 진루시키려고 일부러 대는 번트다",
+      "scope": {
+       "who": "타자",
+       "limit": "2아웃 전"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "타자는 거의 언제나 아웃된다",
+      "scope": {
+       "who": "타자",
+       "limit": "예외(실책·야수선택) 있음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%9D%AC%EC%83%9D_%EB%B2%88%ED%8A%B8&action=raw",
+      "quote": "2아웃 이전에 [[주루|주자]]를 다음 루로 진루시키기 위해"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%9D%AC%EC%83%9D_%EB%B2%88%ED%8A%B8&action=raw",
+      "quote": "타자는 거의 항상 [[풋아웃]]되어 희생되지만"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "희생",
+      "보내기",
+      "보내",
+      "sacrifice"
+     ],
+     "paraphrase": [
+      "자신을 바치는 번트",
+      "주자를 밀어 보내는 번트"
+     ],
+     "claims": []
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 781,
+    "status": "written",
+    "question": "야구에서 무사 1루 상황입니다. 타자가 아웃을 감수하고 1루 주자를 2루로 진루시키려고 대는 번트는 무엇일까요?",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "야구에서 무사 1루 상황입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "타자가 아웃을 감수하고 1루 주자를 2루로 진루시키려고 대는 번트는 무엇일까요?",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 5237,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5237,
+    "hash": "c9b19122cba05a4d",
+    "grade": 2,
+    "path": "스포츠·게임 > 농구·배구·기타 구기 > 탁구·배드민턴",
+    "original": {
+     "question": "2008년 베이징 올림픽 배드민턴 혼합 복식에서 이효정과 함께 금메달을 딴 선수는 누구일까요?",
+     "answer": "이용대",
+     "also": [],
+     "hint": "중학교 3학년이던 2003년 역대 최연소로 국가대표 상비군에 뽑혔습니다.",
+     "explain": "처음 운동을 시작한 목적은 살을 빼기 위해서였습니다. 2012년 런던 올림픽에서는 정재성과 남자 복식 동메달을 땄습니다."
+    },
+    "answerScope": {
+     "kind": "배드민턴 선수 이름",
+     "mustDistinguish": [
+      "이효정(질문의 짝) · 정재성"
+     ],
+     "finalAnswers": [
+      "이용대"
+     ]
+    },
+    "purpose": "이 답을 알면 2008년 배드민턴 금메달 장면의 주인공을 말할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "2008 베이징 혼합 복식 · 이효정 · 금"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "살 빼려고 시작 · 2012 런던 정재성과 남자 복식 동"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "중학교 3학년이던 2003년 역대 최연소로 국가대표 상비군",
+      "why": "일화라 이름으로 이어지지 않는다",
+      "direction": "별명 ‘윙크 보이’. 우승 뒤 윙크했다는 장면으로 잇지는 않는다(F1은 별명만 확인)",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "별명이 ‘윙크 보이’다",
+      "scope": {
+       "who": "이용대",
+       "limit": "별명"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%B4%EC%9A%A9%EB%8C%80&action=raw",
+      "quote": "| 별명 = 윙크 보이"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "이용대",
+      "용대"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "2008년 금메달 직후 카메라에 윙크해 별명이 생겼다(열어 확인 못 함)",
+      "상비군/대표팀 최연소 여부(출처가 갈림)"
+     ]
+    },
+    "short": [
+     "윙크 세리머니 장면과 별명의 유래를 적은 문서를 못 열었다 — 별명만 쓸 수 있다"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5237,
+    "status": "written",
+    "hint": "‘윙크 보이’라는 별명으로 불리는 선수입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "‘윙크 보이’라는 별명으로 불리는 선수입니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 12072,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12072,
+    "hash": "dc0b7ce761fc8ee5",
+    "grade": 2,
+    "path": "스포츠·게임 > 야구 > 야구 용어·전술",
+    "original": {
+     "question": "야구에서 타자를 물러서게 할 목적으로 몸쪽을 위협하는 데 그치지 않고 머리를 맞히려 하는 고의 투구를 무엇이라고 부를까요?",
+     "answer": "빈볼",
+     "also": [],
+     "hint": "이런 투구를 자주 한 투수에게 ‘사냥꾼’이라는 별명이 붙곤 했습니다.",
+     "explain": "빈볼의 ‘빈’은 영어로 콩이지만 머리통을 뜻하는 속어이기도 합니다. 그래서 타자의 머리를 겨냥해 던진 공을 빈볼이라 부릅니다."
+    },
+    "answerScope": {
+     "kind": "야구 투구 이름",
+     "mustDistinguish": [
+      "브러시백(몸쪽 위협) — 머리를 맞히려는 고의로 질문이 가른다",
+      "사구(몸에 맞는 공)"
+     ],
+     "finalAnswers": [
+      "빈볼"
+     ]
+    },
+    "purpose": "이 답을 알면 투수가 바로 퇴장당하고 양 팀이 뛰쳐나오는 장면을 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "타자 머리를 맞히려는 고의 투구"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "‘빈’은 콩·머리통 속어"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "이런 투구를 자주 한 투수에게 ‘사냥꾼’이라는 별명",
+      "why": "투구 이름으로 이어지지 않는다",
+      "direction": "장면 — 투수가 바로 퇴장당할 수 있고 양 팀이 뛰쳐나오기도 한다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이런 공은 때때로 싸움이나 벤치 클리어링으로 이어진다",
+      "scope": {
+       "who": "고의로 머리를 겨냥한 공",
+       "limit": "‘때때로’"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "머리를 향한 공 같은 심각한 경우에는 경고 없이 투수가 바로 퇴장될 수 있다",
+      "scope": {
+       "who": "MLB 규정 설명",
+       "limit": "심판 판단. ‘될 수 있다’"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B9%88%EB%B3%BC&action=raw",
+      "quote": "때때로 싸움, [[벤치 클리어링]]으로 이어질 수 있다"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hit_by_pitch&action=raw",
+      "quote": "Serious offenses such as a ball thrown at the head (called a [[beanball]]) can result in the immediate ejection of the pitcher"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "빈볼",
+      "빈",
+      "bean",
+      "헤드"
+     ],
+     "paraphrase": [
+      "콩알 공",
+      "머리통 공",
+      "머리 사냥꾼(헤드헌터)"
+     ],
+     "claims": [
+      "KBO 직구 헤드샷 자동 퇴장 규정(열어 확인 안 함)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12072,
+    "status": "written",
+    "hint": "양 팀 선수들이 뛰쳐나오는 벤치 클리어링이 벌어지기도 합니다. 메이저리그에서는 투수가 경고 없이 곧바로 퇴장당할 수도 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "양 팀 선수들이 뛰쳐나오는 벤치 클리어링이 벌어지기도 합니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "메이저리그에서는 투수가 경고 없이 곧바로 퇴장당할 수도 있습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  }
+ ]
+}

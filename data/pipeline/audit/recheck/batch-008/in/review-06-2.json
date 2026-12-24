@@ -1,0 +1,2877 @@
+{
+ "rev": "r4",
+ "batch": "review-06-2",
+ "cards": [
+  {
+   "id": 244,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 244,
+    "hash": "fa90c951a913433f",
+    "grade": 3,
+    "path": "인문·사회 > 경제·금융 상식 > 금융 상품·시장",
+    "original": {
+     "question": "정부나 회사가 자금을 빌리며 이자와 원금 상환을 약속하고 발행하는 채무 증권은 무엇일까요?",
+     "answer": "채권",
+     "also": [
+      "본드"
+     ],
+     "hint": "주식과 함께 대표적인 투자 상품으로 꼽힙니다.",
+     "explain": "고정금리 채권은 시장 금리가 오르면 기존 가격이 떨어지는 위험이 있습니다."
+    },
+    "answerScope": {
+     "kind": "돈을 빌리며 발행하는 증권의 이름",
+     "mustDistinguish": [
+      "주식 — 지분이지 빚이 아니다(질문의 원금 상환으로 가름)",
+      "펀드 — 힌트가 펀드에도 맞지 않게 만기 · 이표로 가른다",
+      "어음 — 상거래의 지급 약속 증서. 이표 단서로 가름"
+     ],
+     "finalAnswers": [
+      "채권",
+      "본드"
+     ]
+    },
+    "purpose": "이 답을 알면 금리 뉴스를 볼 때 정부 · 회사가 돈을 빌리는 방식과 이자를 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "정부·회사가 자금을 빌리며 이자와 원금 상환을 약속하고 발행하는 채무 증권"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "고정금리의 경우 시장 금리가 오르면 기존 가격이 떨어진다"
+     }
+    ],
+    "protectedText": [
+     "정부나 회사가 자금을 빌리며 이자와 원금 상환을 약속하고 발행하는 채무 증권은 무엇일까요?",
+     "고정금리 채권은 시장 금리가 오르면 기존 가격이 떨어지는 위험이 있습니다."
+    ],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "주식과 함께 대표적인 투자 상품으로 꼽힙니다.",
+      "why": "펀드 등에도 맞는다",
+      "direction": "종이 증서 시절 쿠폰을 떼어 이자를 받던 장면으로 떠올리게",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "예전에는 종이 증서에 이자 지급일마다 한 장씩 붙은 표(쿠폰)를 떼어 내고 이자를 받았다",
+      "scope": {
+       "who": "이 증권",
+       "limit": "과거의 무기명 종이 증서"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "이 증권의 정기 이자는 지금도 영어로 쿠폰이라 부른다",
+      "scope": {
+       "who": "이 증권의 이자",
+       "limit": "금융 용어"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "이자는 발행일부터 만기일까지 정기적으로 지급한다",
+      "scope": {
+       "who": "이 증권",
+       "limit": "이표가 있는 종류. 이표 없는 종류도 있다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Coupon_(finance)&action=raw",
+      "quote": "the owner would detach the coupon and present it for payment"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Coupon_(finance)&action=raw",
+      "quote": "is the [[Interest (economics)|interest]] payment that a bond issuer promises to pay a bondholder regularly"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Coupon_(finance)&action=raw",
+      "quote": "from the date of issuance until the date of [[maturity (finance)|maturity]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "채권",
+      "본드",
+      "bond"
+     ],
+     "paraphrase": [
+      "빚 문서",
+      "빚 증서",
+      "차용증"
+     ],
+     "claims": [
+      "모든 종류가 이자를 따로 준다고 쓰지 않는다(무이표 있음)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 244,
+    "status": "written",
+    "hint": "예전에는 이자를 받을 때마다 무기명 종이 증서에 붙은 쿠폰을 한 장씩 떼어 냈습니다. 지금도 정기적으로 받는 이자를 영어로 ‘쿠폰’이라고 합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "예전에는 이자를 받을 때마다 무기명 종이 증서에 붙은 쿠폰을 한 장씩 떼어 냈습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "지금도 정기적으로 받는 이자를 영어로 ‘쿠폰’이라고 합니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 8631,
+   "newIs": {
+    "question": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 8631,
+    "hash": "c45572b591792b5a",
+    "grade": 2,
+    "path": "인문·사회 > 세계 지리·국가·수도 > 랜드마크·지형",
+    "original": {
+     "question": "🗼🔭🌃 — 이모지가 나타내는 나라·도시·명소는?",
+     "answer": "남산타워",
+     "also": [
+      "N서울타워",
+      "엔서울타워",
+      "남산서울타워",
+      "서울타워",
+      "YTN서울타워"
+     ],
+     "hint": "수도 한가운데 산 위의 전망 탑 · 사랑의 자물쇠",
+     "explain": "이모지: 탑 · 전망 · 야경"
+    },
+    "answerScope": {
+     "kind": "이모지로 맞히는 서울의 전망 탑",
+     "mustDistinguish": [
+      "도쿄 타워 — 산 위가 아니다. 산 이모지나 태극기로 가름",
+      "에펠탑 — 같은 방법으로 가름"
+     ],
+     "finalAnswers": [
+      "남산타워",
+      "N서울타워",
+      "엔서울타워",
+      "남산서울타워",
+      "서울타워",
+      "YTN서울타워"
+     ]
+    },
+    "purpose": "이 답을 알면 서울 야경 명소 이야기를 할 때 남산 위의 전망 탑을 가리킬 수 있다",
+    "rewrite": [
+     "question"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "question"
+    ],
+    "locked": [
+     {
+      "field": "hint",
+      "keepsWhat": "수도 한가운데 산 위의 전망 탑, 사랑의 자물쇠"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "탑 · 전망 · 야경이라는 이모지 풀이"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "범위",
+      "text": "🗼🔭🌃",
+      "why": "도쿄 타워를 막을 단서가 없다",
+      "direction": "이모지 줄에 산(⛰️)을 더해 산 위의 탑으로 좁힌다. 자물쇠 이모지는 철거 예정이라 권하지 않는다. 산이 약하면 태극기(🇰🇷)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "이 탑은 서울 남산 정상 부근에 있는 전파 송출 · 관광용 타워다",
+      "scope": {
+       "who": "남산의 이 탑",
+       "limit": "위치"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "이 탑의 사랑의 자물쇠 시설은 2026년 12월 31일 철거될 예정이다",
+      "scope": {
+       "who": "이 탑의 루프 테라스",
+       "limit": "2026-12 기준 예정"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=YTN%EC%84%9C%EC%9A%B8%ED%83%80%EC%9B%8C&action=raw",
+      "quote": "[[남산 (서울)|남산]] 정상 부근에 위치한 전파 송출 및 관광용 타워이다"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=YTN%EC%84%9C%EC%9A%B8%ED%83%80%EC%9B%8C&action=raw",
+      "quote": "[[2026년]] [[12월 31일]] 사랑의 자물쇠 시설이 철거될 예정이며"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "남산타워",
+      "서울타워"
+     ],
+     "paraphrase": [],
+     "claims": []
+    },
+    "short": [
+     "잠근 힌트의 \"사랑의 자물쇠\"는 2026-12-31 철거 예정 — 잠근 칸이지만 곧 옛말이 되므로 따로 고칠지 확인 필요",
+     "잠근 해설 \"이모지: 탑 · 전망 · 야경\"에는 새 이모지 풀이가 없다"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 8631,
+    "status": "written",
+    "question": "🗼🔭🌃 — 이모지가 가리키는 우리나라 명소는 어디일까요?",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "🗼🔭🌃 — 이모지가 가리키는 우리나라 명소는 어디일까요?",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ]
+  },
+  {
+   "id": 1891,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1891,
+    "hash": "04f362b7bd3168d7",
+    "grade": 3,
+    "path": "인문·사회 > 심리학 상식 > 심리학자·유명 실험",
+    "original": {
+     "question": "매슬로가 생리적 욕구부터 자아실현까지 인간의 욕구를 다섯 층으로 나눈 이론은 무엇일까요?",
+     "answer": "욕구 단계 이론",
+     "also": [
+      "매슬로의 욕구 단계설",
+      "욕구 5단계 이론",
+      "욕구단계설",
+      "욕구위계이론",
+      "매슬로의 욕구단계이론"
+     ],
+     "hint": "피라미드 모양으로 흔히 그리지만, 그 그림은 창시자의 원래 연구에는 나오지 않습니다.",
+     "explain": "매슬로는 아래 욕구가 채워져야 다음 욕구가 나타난다는 초기 주장에 비판을 받았습니다. 이후 아래 욕구가 덜 채워져도 다음 욕구가 나타날 수 있다고 고쳤습니다."
+    },
+    "answerScope": {
+     "kind": "심리학 이론의 이름",
+     "mustDistinguish": [
+      "ERG 이론(앨더퍼) — 세 층. 다섯 층 · 매슬로로 가름"
+     ],
+     "finalAnswers": [
+      "욕구 단계 이론",
+      "매슬로의 욕구 단계설",
+      "욕구 5단계 이론",
+      "욕구단계설",
+      "욕구위계이론",
+      "매슬로의 욕구단계이론",
+      "욕구 계층 이론",
+      "욕구 5단계설"
+     ]
+    },
+    "purpose": "이 답을 알면 사람의 동기를 이야기할 때 낮은 욕구와 높은 욕구의 관계를 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "explain"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "매슬로, 생리적 욕구부터 자아실현까지 다섯 층"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "피라미드 그림이 원래 연구에는 없다는 것"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "사실",
+      "text": "이후 … 고쳤습니다",
+      "why": "뒤에 고친 것이 아니라 1943년 첫 논문부터 그렇게 말했다",
+      "direction": "F1로 \"첫 논문부터 다 채워져야 하는 것은 아니라고 했다\"를 말하고 F2나 F3로 어느 정도씩 겹쳐 나타나는지 보인다. \"비판 뒤에 고쳤다\"는 쓰지 않는다",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "매슬로는 1943년 논문에서 한 욕구가 100% 채워져야 다음 욕구가 나타나는 것은 아니라고 밝혔다",
+      "scope": {
+       "who": "매슬로의 1943년 논문 「인간 동기 이론」",
+       "limit": "첫 논문부터의 입장"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "같은 논문은 보통 사람이 생리적 욕구는 85%, 안전은 70%, 사랑은 50%, 자존은 40%, 자아실현은 10%쯤 채워진 식이라고 예를 들었다",
+      "scope": {
+       "who": "보통의 사회 구성원",
+       "limit": "설명용 어림 수치. 측정값 아님"
+      },
+      "certainty": "estimate",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "그는 다음 욕구가 갑자기 튀어나오는 것이 아니라 아래 욕구가 채워지는 만큼 조금씩 나타난다고 설명했다",
+      "scope": {
+       "who": "1943년 논문의 설명",
+       "limit": "이론상의 설명"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://psychclassics.yorku.ca/Maslow/motivation.htm",
+      "quote": "be satisfied 100 per cent before the next need emerges."
+     },
+     {
+      "id": "S2",
+      "url": "https://psychclassics.yorku.ca/Maslow/motivation.htm",
+      "quote": "perhaps 85 per cent in his physiological needs, 70 per cent in his safety"
+     },
+     {
+      "id": "S3",
+      "url": "https://psychclassics.yorku.ca/Maslow/motivation.htm",
+      "quote": "if prepotent need A is satisfied only 10 per cent: then need B may not"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "욕구 단계",
+      "욕구 5단계",
+      "욕구위계"
+     ],
+     "paraphrase": [
+      "욕구를 다섯 층"
+     ],
+     "claims": [
+      "뒤에 비판을 받고 주장을 고쳤다",
+      "85% 같은 수치가 연구 측정값이라는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1891,
+    "status": "written",
+    "explain": "매슬로는 이미 1943년 논문에서 한 욕구가 다 채워지기 전에도 다음 욕구가 나타날 수 있다고 설명했습니다. 생리적 욕구는 85%, 안전에 대한 욕구는 70%쯤 채워진 사람을 예로 들었습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "매슬로는 이미 1943년 논문에서 한 욕구가 다 채워지기 전에도 다음 욕구가 나타날 수 있다고 설명했습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "생리적 욕구는 85%, 안전에 대한 욕구는 70%쯤 채워진 사람을 예로 들었습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ]
+  },
+  {
+   "id": 6242,
+   "newIs": {
+    "hint": "Y",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6242,
+    "hash": "2df8bbe3aa100eec",
+    "grade": 3,
+    "path": "인문·사회 > 경제·금융 상식 > 금융 상품·시장",
+    "original": {
+     "question": "미국 대형 기업 30곳으로 계산하며 한 주의 가격이 비싼 종목의 비중이 큰 주가지수는 무엇일까요?",
+     "answer": "다우 지수",
+     "also": [
+      "다우존스 산업평균지수",
+      "다우존스 지수",
+      "다우존스",
+      "DJIA"
+     ],
+     "hint": "1896년 공업 종목 12개로 출발했으며 첫 지수 값은 40.94였습니다.",
+     "explain": "이름은 찰스 다우와 동업자 에드워드 존스에게서 왔습니다. 원년 종목인 GE는 줄곧은 아니지만 122년에 걸쳐 포함됐다가 2018년 빠졌습니다."
+    },
+    "answerScope": {
+     "kind": "미국 주가지수의 이름",
+     "mustDistinguish": [
+      "S&P 500 — 500곳 · 시가총액 가중",
+      "나스닥 지수 — 거래소 전 종목"
+     ],
+     "finalAnswers": [
+      "다우 지수",
+      "다우존스 산업평균지수",
+      "다우존스 지수",
+      "다우존스",
+      "DJIA",
+      "다우",
+      "다우 평균"
+     ]
+    },
+    "purpose": "이 답을 알면 미국 증시 뉴스의 대표 숫자가 무엇을 모은 것인지 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "미국 대형 기업 30곳, 주가가 비싼 종목의 비중이 큼"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "1896년 … 40.94",
+      "why": "숫자가 답으로 데려가지 않는다",
+      "direction": "월스트리트 저널을 함께 만든 기자가 고안했다는 것과 블루칩 30개라는 별명으로 잇는다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "줄곧은 아니지만 122년에 걸쳐 포함됐다가",
+      "why": "번역 투로 꼬임",
+      "direction": "첫 문장(이름 유래)은 살리고, GE는 첫 구성 종목이었다 → 두 번 빠졌다 돌아왔다 → 2018년에 빠졌다로 짧게 나눈다",
+      "uses": [
+       "F3",
+       "F4",
+       "F5"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 지수를 만든 찰스 다우는 월스트리트 저널을 함께 창간한 기자다",
+      "scope": {
+       "who": "찰스 다우",
+       "limit": "인물 이력"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "이 지수에 든 30개 종목은 모두 블루칩(우량주)으로 불린다",
+      "scope": {
+       "who": "구성 종목 30개",
+       "limit": "현재 구성. 블루칩 전부가 든 것은 아니다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "GE는 1896년 최초 구성 종목이었고 2018년에 빠졌다",
+      "scope": {
+       "who": "GE",
+       "limit": "1896~2018"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "GE는 그 사이 두 번 빠졌다가 다시 들어왔다",
+      "scope": {
+       "who": "GE",
+       "limit": "1896~2018"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "context",
+      "text": "이름은 찰스 다우와 동업자 에드워드 존스에게서 왔다",
+      "scope": {
+       "who": "이 지수의 이름",
+       "limit": "원문 해설의 사실"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S5"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Charles_Dow&action=raw",
+      "quote": "Dow also co-founded ''[[The Wall Street Journal]]''"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Blue_chip_(stock_market)&action=raw",
+      "quote": "are blue-chips, but the Dow Jones Industrial Average is an index that does not include all companies that are blue chips"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Historical_components_of_the_Dow_Jones_Industrial_Average&action=raw",
+      "quote": "beginning in the original index in 1896 and ending in 2018, but was dropped and re-added twice"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Historical_components_of_the_Dow_Jones_Industrial_Average&action=raw",
+      "quote": "but was dropped and re-added twice"
+     },
+     {
+      "id": "S5",
+      "url": "https://en.wikipedia.org/w/index.php?title=Dow_Jones_Industrial_Average&action=raw",
+      "quote": "It is named after founder [[Charles Dow]] and his business associate, statistician [[Edward Jones (statistician)|Edward Jones]]."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "다우",
+      "DJIA",
+      "Dow"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "GE가 122년 내내 있었다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6242,
+    "status": "written",
+    "hint": "《월스트리트 저널》을 공동 창간한 기자가 만든 지수로, 구성 종목은 모두 ‘블루칩’이라 불리는 우량주입니다.",
+    "explain": "지수 이름은 찰스 다우와 동업자 에드워드 존스의 성에서 따왔습니다. 1896년 첫 구성 종목이었던 GE는 두 차례 빠졌다가 돌아왔고, 2018년에 다시 빠졌습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "《월스트리트 저널》을 공동 창간한 기자가 만든 지수로, 구성 종목은 모두 ‘블루칩’이라 불리는 우량주입니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "지수 이름은 찰스 다우와 동업자 에드워드 존스의 성에서 따왔습니다.",
+       "f": [
+        "F5"
+       ]
+      },
+      {
+       "s": "1896년 첫 구성 종목이었던 GE는 두 차례 빠졌다가 돌아왔고, 2018년에 다시 빠졌습니다.",
+       "f": [
+        "F3",
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 12978,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12978,
+    "hash": "80a2efe941c525ca",
+    "grade": 3,
+    "path": "인문·사회 > 심리학 상식 > 심리학자·유명 실험",
+    "original": {
+     "question": "배운 내용을 따로 되새기지 않을 때 시간에 따라 기억이 얼마나 남는지 그린 그래프는 무엇일까요?",
+     "answer": "망각 곡선",
+     "also": [
+      "에빙하우스의 망각 곡선",
+      "에빙하우스 곡선"
+     ],
+     "hint": "19세기에는 뜻 없는 음절을 외워 자기 기억을 시험한 연구가 있었습니다.",
+     "explain": "자기 기억을 실험한 헤르만 에빙하우스는 같은 내용을 되풀이해 익힐 때마다 망각 곡선이 완만해진다는 것을 알아냈습니다."
+    },
+    "answerScope": {
+     "kind": "기억에 관한 그래프의 이름",
+     "mustDistinguish": [
+      "학습 곡선 — 연습할수록 느는 모양. 잊는 방향으로 가름"
+     ],
+     "finalAnswers": [
+      "망각 곡선",
+      "에빙하우스의 망각 곡선",
+      "에빙하우스 곡선",
+      "보유 곡선"
+     ]
+    },
+    "purpose": "이 답을 알면 복습 시점을 정할 때 왜 배운 직후가 중요한지 이야기할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "되새기지 않을 때 시간에 따라 남는 기억의 그래프"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "에빙하우스, 되풀이해 익힐수록 선이 완만해진다"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "19세기에는 뜻 없는 음절을…",
+      "why": "연구사 토막이라 모르는 사람이 잇지 못한다",
+      "direction": "선 모양으로: 외운 직후 가파르게 내려가고 뒤로 갈수록 완만해진다(시험 벼락치기 장면에 얹어도 된다)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "에빙하우스의 실험에서는 외운 직후 20분 안에 41.8%가 사라져 그때 가장 많이 잊었다",
+      "scope": {
+       "who": "에빙하우스 본인",
+       "limit": "뜻 없는 음절을 외운 한 사람의 실험"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "하루가 지나면 67%, 한 달이 지나면 79%를 잊는 것으로 나타나 처음에 뚝 떨어지고 뒤로 갈수록 천천히 줄어든다",
+      "scope": {
+       "who": "에빙하우스 본인",
+       "limit": "같은 실험. 일상 기억에 그대로 적용되지는 않는다"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A7%9D%EA%B0%81_%EA%B3%A1%EC%84%A0&action=raw",
+      "quote": "망각은 학습 직후 20분 내에 41.8%가 발생하여 가장 많이 일어난다"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A7%9D%EA%B0%81_%EA%B3%A1%EC%84%A0&action=raw",
+      "quote": "하루가 지나면 67%, 한 달이 지나면 초기 학습 내용의 79%에 대해 망각현상이 발생한다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "망각",
+      "보유 곡선",
+      "에빙하우스"
+     ],
+     "paraphrase": [
+      "잊어버리는 곡선",
+      "잊음의 곡선"
+     ],
+     "claims": [
+      "누구나 하루에 67%를 잊는다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12978,
+    "status": "written",
+    "hint": "한 사람이 뜻 없는 음절을 외운 실험 결과를 보면, 선이 처음 20분 동안 가장 가파르게 떨어지고 그 뒤로는 천천히 내려갑니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "한 사람이 뜻 없는 음절을 외운 실험 결과를 보면, 선이 처음 20분 동안 가장 가파르게 떨어지고 그 뒤로는 천천히 내려갑니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 3179,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 3179,
+    "hash": "d070ff568ba72272",
+    "grade": 1,
+    "path": "인문·사회 > 심리학 상식 > 정신 건강 용어",
+    "original": {
+     "question": "예기치 못한 공포의 발작이 반복되는 것이 특징인 불안장애는 무엇일까요?",
+     "answer": "공황장애",
+     "also": [
+      "패닉장애"
+     ],
+     "hint": "발작 중 죽을 것 같은 두려움이 들기도 합니다.",
+     "explain": "공황장애를 겪으면 발작이 또 올까 걱정하며 전에 발작이 있었던 장소를 피하기도 합니다."
+    },
+    "answerScope": {
+     "kind": "불안장애의 진단 이름",
+     "mustDistinguish": [
+      "광장공포증 — 장소 회피가 중심",
+      "범불안장애 — 발작이 아니라 늘 걱정"
+     ],
+     "finalAnswers": [
+      "공황장애",
+      "패닉장애"
+     ]
+    },
+    "purpose": "이 답을 알면 갑자기 숨이 막히고 심장이 뛰는 발작을 겪는 사람을 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "예기치 못한 공포 발작이 반복되는 불안장애"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "또 올까 걱정하며 발작했던 장소를 피한다"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "죽을 것 같은 두려움",
+      "why": "질문의 \"공포의 발작\"을 되풀이",
+      "direction": "몸의 장면으로: 심장이 뛰고 숨이 가빠 심장마비인 줄 알고 응급실에 가기도",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "발작 때 가슴 통증과 호흡 곤란 때문에 심장마비로 착각해 응급실을 찾는 사람도 있다",
+      "scope": {
+       "who": "발작을 겪는 사람 일부",
+       "limit": "\"가끔 ~하기도\""
+      },
+      "certainty": "fact",
+      "causal": "가슴 통증과 호흡 곤란 증상 때문에 심장마비로 믿는 일이 있다",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "발작 때 두근거림 · 땀 · 떨림 · 숨 가쁨 · 저림이 갑자기 나타난다",
+      "scope": {
+       "who": "공황 발작",
+       "limit": "흔한 증상 일부"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Panic_attack&action=raw",
+      "quote": "common symptoms of difficulty breathing and chest pain can sometimes cause people to believe they are having a heart attack"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Panic_attack&action=raw",
+      "quote": "symptoms = Sudden period of intense [[fear]], [[palpitation]]s, [[sweating]], shaking, [[shortness of breath]], [[numbness]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "공황",
+      "패닉"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "검사하면 늘 아무 이상이 없다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 3179,
+    "status": "written",
+    "hint": "갑자기 가슴이 아프고 숨쉬기가 힘들어 심장마비인 줄 알고 응급실을 찾는 사람도 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "갑자기 가슴이 아프고 숨쉬기가 힘들어 심장마비인 줄 알고 응급실을 찾는 사람도 있습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 8625,
+   "newIs": {
+    "question": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 8625,
+    "hash": "35e4fd0bf476a4ad",
+    "grade": 1,
+    "path": "인문·사회 > 세계 지리·국가·수도 > 랜드마크·지형",
+    "original": {
+     "question": "🔺🐪🌅 — 이모지가 나타내는 나라·도시·명소는?",
+     "answer": "피라미드",
+     "also": [
+      "기자 피라미드",
+      "피라밋"
+     ],
+     "hint": "고대 이집트 왕의 거대한 무덤",
+     "explain": "이모지: 삼각형 · 낙타 · 사막의 석양"
+    },
+    "answerScope": {
+     "kind": "이모지로 맞히는 이집트의 건축물",
+     "mustDistinguish": [
+      "나라 이집트 — 묻는 말을 \"건축물은?\"으로 좁혀 가름",
+      "스핑크스 — 삼각형 이모지와 잠근 힌트의 무덤으로 가름"
+     ],
+     "finalAnswers": [
+      "피라미드",
+      "기자 피라미드",
+      "피라밋",
+      "이집트 피라미드"
+     ]
+    },
+    "purpose": "이 답을 알면 고대 이집트 왕의 무덤 모양을 떠올릴 수 있다",
+    "rewrite": [
+     "question"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "question"
+    ],
+    "locked": [
+     {
+      "field": "hint",
+      "keepsWhat": "고대 이집트 왕의 거대한 무덤"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "삼각형 · 낙타 · 사막의 석양 이모지 풀이"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "범위",
+      "text": "나라·도시·명소는?",
+      "why": "나라 이집트도 답이 된다",
+      "direction": "묻는 말만 \"건축물은?\"으로 좁힌다. 이모지는 그대로",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "이집트의 이 건축물은 돌을 쌓아 만든 고대 구조물로, 대부분 파라오와 왕비의 무덤으로 지었다",
+      "scope": {
+       "who": "이집트의 것",
+       "limit": "대부분"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "가장 유명한 것들은 카이로 외곽 기자에 있다",
+      "scope": {
+       "who": "유명한 것들",
+       "limit": "위치"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Egyptian_pyramids&action=raw",
+      "quote": "Most were built as tombs for the [[pharaoh]]s and their consorts"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Egyptian_pyramids&action=raw",
+      "quote": "are those found at [[Giza Plateau|Giza]], on the outskirts of [[Cairo, Egypt|Cairo]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "피라미드",
+      "피라밋"
+     ],
+     "paraphrase": [],
+     "claims": []
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 8625,
+    "status": "written",
+    "question": "🔺🐪🌅 — 이모지가 가리키는 건축물은 무엇일까요?",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "🔺🐪🌅 — 이모지가 가리키는 건축물은 무엇일까요?",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ]
+  },
+  {
+   "id": 7390,
+   "newIs": {
+    "hint": "Y",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 7390,
+    "hash": "0b18014715439fde",
+    "grade": 2,
+    "path": "인문·사회 > 심리학 상식 > 정신 건강 용어",
+    "original": {
+     "question": "밤에 잠을 자도 낮에 참을 수 없는 졸음이 갑자기 덮치는 수면장애는 무엇일까요?",
+     "answer": "기면증",
+     "also": [
+      "기면병",
+      "나르콜렙시"
+     ],
+     "hint": "환자는 대개 잠든 지 5분 안에 렘수면에 들어갑니다.",
+     "explain": "탈력발작을 동반하는 이 질환은 래브라도 리트리버와 도베르만 핀셔에게서도 확인됐습니다. 이런 개들은 먹이를 먹거나 사람·다른 동물과 어울릴 때 심한 탈력발작을 보입니다."
+    },
+    "answerScope": {
+     "kind": "수면장애의 진단 이름",
+     "mustDistinguish": [
+      "특발성 과다수면 — 탈력발작 · 갑작스러운 렘수면이 없다",
+      "수면 무호흡증 — 밤의 호흡 문제"
+     ],
+     "finalAnswers": [
+      "기면증",
+      "기면병",
+      "나르콜렙시",
+      "발작성 수면",
+      "발작수면"
+     ]
+    },
+    "purpose": "이 답을 알면 낮에 갑자기 잠드는 사람이 게으른 것이 아니라 뇌의 각성 문제일 수 있음을 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "hint"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "밤에 자도 낮에 참을 수 없는 졸음이 갑자기 덮치는 수면장애"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "잠든 지 5분 안의 렘수면",
+      "why": "아는 사람만 잇고 수치도 틀렸다",
+      "direction": "크게 웃거나 놀라는 순간 힘이 풀리는 사람도 있다는 장면(가위눌림을 곁들여도)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "개 두 문장",
+      "why": "사람의 병에 대해 얻는 것이 없다",
+      "direction": "1형의 원인(깨어 있게 돕는 물질을 만드는 세포의 손실)을 말하고, 개 이야기는 덧붙인다면 한 문장만. 탈력발작이라는 낱말은 풀어서",
+      "uses": [
+       "F3",
+       "F5"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "일부 환자는 크게 웃거나 화내거나 놀랄 때 갑자기 몸의 힘이 풀린다(탈력발작)",
+      "scope": {
+       "who": "1형 환자(탈력발작이 있는 경우)",
+       "limit": "모든 환자가 아니다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "가위눌림(수면마비)과 잠들 무렵의 환각이 함께 나타나기도 한다",
+      "scope": {
+       "who": "환자 일부",
+       "limit": "\"~하기도\""
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "탈력발작을 동반하는 1형은 뇌에서 깨어 있게 돕는 물질(하이포크레틴, 오렉신)을 만드는 신경세포가 사라진 것이 원인이다",
+      "scope": {
+       "who": "1형만",
+       "limit": "2형은 원인이 대개 불분명"
+      },
+      "certainty": "fact",
+      "causal": "1형은 하이포크레틴 신경세포 손실이 원인",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "context",
+      "text": "잠든 지 15분 안에 렘수면에 들어가는 경향이 있다",
+      "scope": {
+       "who": "환자",
+       "limit": "문서마다 5분/15분. 15분 쪽을 확인"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "explain",
+      "text": "개에게도 이 병이 있어 먹거나 놀거나 흥분할 때 발작이 자주 일어난다",
+      "scope": {
+       "who": "이 병이 있는 개",
+       "limit": "\"자주\""
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S5"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Narcolepsy&action=raw",
+      "quote": "Typical cataplexy is triggered by sudden emotional reactions such as [[laughter]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Narcolepsy&action=raw",
+      "quote": "The classic symptoms of the disorder, often referred to as the \"tetrad of narcolepsy\", are [[cataplexy]], [[sleep paralysis]], [[hypnagogic hallucinations]], and excessive daytime sleepiness."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Narcolepsy&action=raw",
+      "quote": "Type 1 narcolepsy is caused by [[orexin|hypocretin/orexin]] neuronal loss."
+     },
+     {
+      "id": "S4",
+      "url": "https://www.mayoclinic.org/diseases-conditions/narcolepsy/symptoms-causes/syc-20375497",
+      "quote": "They tend to enter REM sleep within 15 minutes of falling asleep."
+     },
+     {
+      "id": "S5",
+      "url": "https://vcahospitals.com/know-your-pet/narcolepsy-in-dogs",
+      "quote": "often occur when the pet is eating, playing, or excited"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "기면",
+      "나르콜렙",
+      "수면발작",
+      "발작성 수면",
+      "발작수면"
+     ],
+     "paraphrase": [
+      "갑자기 잠드는 병"
+     ],
+     "claims": [
+      "잠든 지 5분 안에 렘수면",
+      "2형도 원인이 같다",
+      "환자 모두가 웃다가 쓰러진다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 7390,
+    "status": "written",
+    "hint": "크게 웃거나 깜짝 놀라는 순간 온몸의 힘이 쭉 빠지는 사람도 있습니다.",
+    "explain": "이렇게 갑자기 힘이 빠지는 증상을 탈력발작이라고 합니다. 뇌에는 깨어 있는 상태를 유지하도록 돕는 물질인 오렉신을 만드는 신경세포가 있습니다. 탈력발작을 동반하는 1형 기면증은 이 신경세포가 사라져 생깁니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "크게 웃거나 깜짝 놀라는 순간 온몸의 힘이 쭉 빠지는 사람도 있습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "이렇게 갑자기 힘이 빠지는 증상을 탈력발작이라고 합니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "뇌에는 깨어 있는 상태를 유지하도록 돕는 물질인 오렉신을 만드는 신경세포가 있습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "탈력발작을 동반하는 1형 기면증은 이 신경세포가 사라져 생깁니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "hint"
+   ]
+  },
+  {
+   "id": 13006,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 13006,
+    "hash": "7cf1cab20279b3d7",
+    "grade": 3,
+    "path": "인문·사회 > 경제·금융 상식 > 화폐·환율",
+    "original": {
+     "question": "여러 나라에서 같은 물건과 서비스의 현지 가격을 견줘 나라별 돈의 가치를 비교하는 척도는 무엇일까요?",
+     "answer": "구매력 평가",
+     "also": [
+      "PPP"
+     ],
+     "hint": "시장 환율보다 안정적이어서 나라 사이의 국민소득을 비교할 때 쓰입니다.",
+     "explain": "구매력 평가를 계산할 때 OECD는 소비재와 서비스 약 3천 가지에 더해 정부 직종 30개, 장비류 200개, 건설 프로젝트 약 13개를 비교 대상으로 삼습니다."
+    },
+    "answerScope": {
+     "kind": "나라별 돈의 가치를 견주는 경제 척도",
+     "mustDistinguish": [
+      "환율 — 외환시장에서 정해지는 값",
+      "빅맥 지수 — 햄버거 하나로 재는 간이판"
+     ],
+     "finalAnswers": [
+      "구매력 평가",
+      "PPP",
+      "구매력 평가 지수",
+      "구매력 평가 환율"
+     ]
+    },
+    "purpose": "이 답을 알면 같은 소득도 나라 물가에 따라 살 수 있는 양이 다름을 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "같은 물건·서비스의 현지 가격을 견줘 돈의 가치를 비교"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "시장 환율보다 안정적이라 국민소득 비교에 쓴다"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "품목 개수 나열",
+      "why": "척도가 알려 주는 것이 남지 않는다",
+      "direction": "빅맥 값 견주기를 대표 보기로 들고, 이발 · 집세처럼 나라 안에서만 거래되는 것은 환율에 잘 안 잡힌다는 점을 붙인다",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "영국 경제지 이코노미스트는 1986년부터 나라별 빅맥 값을 견주는 빅맥 지수를 이 척도의 간이판으로 내 왔다",
+      "scope": {
+       "who": "빅맥 지수",
+       "limit": "비공식 간이 지표"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "시장 환율은 나라 사이에 거래되는 물건의 값을 반영하지만, 집세나 이발 같은 것은 나라 안에서만 거래된다",
+      "scope": {
+       "who": "시장 환율과 비교역재",
+       "limit": "일반 원리"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "환율로 따진 것보다 이 척도로 본 돈의 가치가 커도 강철 · 자동차 같은 교역품을 그만큼 더 살 수 있는 것은 아니고, 차이는 집 · 이발 같은 서비스 · 국내 농산물처럼 나라 안에서 거래되는 것에서 난다",
+      "scope": {
+       "who": "에티오피아 화폐를 예로 든 설명",
+       "limit": "예시"
+      },
+      "certainty": "fact",
+      "causal": "교역재와 비교역재의 차이 때문",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Big_Mac_Index&action=raw",
+      "quote": "is a [[price index]] published since 1986 by ''[[The Economist]]'' as an informal way of measuring"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Purchasing_power_parity&action=raw",
+      "quote": "The exchange rate reflects transaction values for [[tradable goods|traded goods]]"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Purchasing_power_parity&action=raw",
+      "quote": "non-traded goods like housing, services (\"haircuts\"), and domestically produced crops"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "구매력 평가",
+      "PPP"
+     ],
+     "paraphrase": [
+      "살 수 있는 힘의 비교"
+     ],
+     "claims": [
+      "건설 프로젝트가 13개(또는 15개)",
+      "빅맥 지수가 정식 환율 평가 도구다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 13006,
+    "status": "written",
+    "explain": "시장 환율에는 집세나 이발비처럼 나라 안에서만 거래되는 서비스의 가격이 잘 반영되지 않습니다. 영국 경제지 《이코노미스트》의 ‘빅맥 지수’는 나라별 빅맥 값으로 구매력 평가를 간단히 해 본 예입니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "시장 환율에는 집세나 이발비처럼 나라 안에서만 거래되는 서비스의 가격이 잘 반영되지 않습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "영국 경제지 《이코노미스트》의 ‘빅맥 지수’는 나라별 빅맥 값으로 구매력 평가를 간단히 해 본 예입니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 6751,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6751,
+    "hash": "037de3d2d3cc811c",
+    "grade": 3,
+    "path": "인문·사회 > 심리학 상식 > 심리학자·유명 실험",
+    "original": {
+     "question": "아이의 생각이 감각운동기에서 형식적 조작기까지 단계를 거쳐 발달한다는 이론을 세운 심리학자는 누구일까요?",
+     "answer": "피아제",
+     "also": [
+      "장 피아제"
+     ],
+     "hint": "자신의 세 아이를 갓난아기 때부터 관찰했습니다.",
+     "explain": "피아제는 지능 검사 채점을 도우면서 아이들이 틀린 답의 유형을 눈여겨봤습니다. 어린아이들이 계속 같은 종류의 실수를 한다는 점에 주목했습니다."
+    },
+    "answerScope": {
+     "kind": "발달심리학자의 이름",
+     "mustDistinguish": [
+      "비고츠키 — 사회적 상호작용 · 근접발달영역. 단계 이론으로 가름",
+      "에릭슨 — 평생의 심리사회 단계"
+     ],
+     "finalAnswers": [
+      "피아제",
+      "장 피아제"
+     ]
+    },
+    "purpose": "이 답을 알면 아이가 까꿍에 왜 놀라고 컵 모양에 왜 속는지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "감각운동기에서 형식적 조작기까지의 발달 단계 이론"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "지능 검사 채점을 돕다가 아이들의 같은 종류 실수에 주목"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "세 아이를 관찰",
+      "why": "일화라 이름으로 이어지지 않는다",
+      "direction": "물을 길쭉한 컵에 옮겨 붓고 \"어느 쪽이 더 많니?\" 묻는 장면(까꿍을 곁들여도)",
+      "uses": [
+       "F2",
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "그가 쓴 대상 영속성 개념은 까꿍 놀이로 자주 설명된다: 아주 어린 아기는 얼굴이 가려지면 사라진 줄 안다",
+      "scope": {
+       "who": "감각운동기 초기의 아기",
+       "limit": "발달심리학자들의 해석"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "같은 물을 넓은 컵에서 길고 좁은 컵에 옮겨 붓고 어느 쪽이 많은지 묻는 실험이 유명하다",
+      "scope": {
+       "who": "보존 개념 과제",
+       "limit": "그의 대표 과제"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Peekaboo&action=raw",
+      "quote": "Peekaboo is thought by [[developmental psychology|developmental psychologists]] to demonstrate an infant's inability to understand [[object permanence]]."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Piaget's_theory_of_cognitive_development&action=raw",
+      "quote": "the experimenter will pour the liquid from one of the small glasses into a tall, thin glass"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "피아제",
+      "Piaget"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "까꿍 놀이를 그가 만들었다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6751,
+    "status": "written",
+    "hint": "넓은 컵에 든 물을 길고 좁은 컵으로 옮겨 붓고 아이에게 “어느 쪽에 물이 더 많니?”라고 묻는 실험으로 유명합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "넓은 컵에 든 물을 길고 좁은 컵으로 옮겨 붓고 아이에게 “어느 쪽에 물이 더 많니?”라고 묻는 실험으로 유명합니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 12052,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12052,
+    "hash": "c099510170b3cdf2",
+    "grade": 3,
+    "path": "인문·사회 > 심리학 상식 > 발달·성격 이론",
+    "original": {
+     "question": "성격과 생각과 감정이 뇌의 각기 다른 부위에 자리한다고 보고 머리를 짚어 사람의 성격과 능력을 알아내려 했던 유사과학은 무엇일까요?",
+     "answer": "골상학",
+     "also": [
+      "성상학"
+     ],
+     "hint": "도자기 두상에 구역을 나눠 각 능력을 표시한 모형이 상징이 됐습니다.",
+     "explain": "골상학은 19세기 중엽에 크게 유행했습니다. 빅토리아 여왕과 앨버트 공도 이 분야의 조지 콤에게 자녀들의 머리를 살펴보게 했지만, 학문으로 발전하지 못해 결국 과학계에서 폐기됐습니다."
+    },
+    "answerScope": {
+     "kind": "유사과학의 이름",
+     "mustDistinguish": [
+      "관상 — 얼굴 생김새",
+      "필적학 — 글씨"
+     ],
+     "finalAnswers": [
+      "골상학"
+     ]
+    },
+    "purpose": "이 답을 알면 과학처럼 보이던 주장이 어떻게 버려졌는지 이야기할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "뇌 부위별 성격 · 머리를 짚어 알아내려 한 유사과학"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "구역을 나눈 도자기 두상 모형"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "살펴보게 했지만, 학문으로 발전하지 못해",
+      "why": "\"했지만\"으로 주어가 바뀌어 뜻이 안 맞는다",
+      "direction": "여왕 부부 일화로 한 문장을 끝내고, \"과학계에서는 받아들여지지 않았다\"를 주어(이 학문) 있는 새 문장으로. F1(1850)과 F2(1840년대)를 함께 쓰면 \"이미 신뢰를 잃어 가던 때였는데도\"의 차례",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "1850년 빅토리아 여왕과 앨버트 공은 골상학자 조지 콤을 궁으로 불러 자녀들의 머리를 보게 했다",
+      "scope": {
+       "who": "빅토리아 여왕 부부와 조지 콤",
+       "limit": "1850년"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "과학 이론으로서는 1840년대에 이미 대부분 신뢰를 잃었다",
+      "scope": {
+       "who": "학계의 평가",
+       "limit": "과학 이론으로서. 대중적 인기와는 별개"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "조지 콤의 책과 값싼 소책자를 타고 중산층 · 노동 계층에 널리 퍼졌다",
+      "scope": {
+       "who": "대중",
+       "limit": "19세기 영국 중심"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://daily.jstor.org/what-skulls-told-us",
+      "quote": "In 1850, even Queen Victoria and Prince Albert invited phrenologist George Combe to the palace to read the heads of their children."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Phrenology&action=raw",
+      "quote": "Phrenology was mostly discredited as a scientific theory by the 1840s."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Phrenology&action=raw",
+      "quote": "The popularization of phrenology in the middle and working classes"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "골상"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "19세기 중엽이 전성기(문서마다 다름)",
+      "학문으로 발전하지 못해서 폐기됐다는 까닭"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12052,
+    "status": "written",
+    "explain": "골상학은 1840년대에 이미 과학 이론으로서 신뢰를 거의 잃었습니다. 그런데도 1850년 빅토리아 여왕과 앨버트 공은 골상학자 조지 콤을 궁으로 불러 자녀들의 머리를 살펴보게 했습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "골상학은 1840년대에 이미 과학 이론으로서 신뢰를 거의 잃었습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "그런데도 1850년 빅토리아 여왕과 앨버트 공은 골상학자 조지 콤을 궁으로 불러 자녀들의 머리를 살펴보게 했습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 3849,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 3849,
+    "hash": "6a5e8c46c26aeab1",
+    "grade": 3,
+    "path": "인문·사회 > 심리학 상식 > 심리학자·유명 실험",
+    "original": {
+     "question": "짐바르도의 1971년 심리 실험으로, 대학생들을 죄수와 간수로 나눴다가 학대가 심해져 엿새 만에 끝낸 실험은 무엇일까요?",
+     "answer": "스탠퍼드 교도소 실험",
+     "also": [
+      "스탠포드 교도소 실험",
+      "스탠퍼드 감옥 실험",
+      "스탠포드 감옥 실험"
+     ],
+     "hint": "크리스티나 마슬락의 반대와 부모들의 걱정도 연구를 중단한 이유였습니다.",
+     "explain": "짐바르도는 직접 소장 역을 맡았습니다. 뒤에 연구자 티보 르 텍시에는 그가 원하는 결론을 얻으려고 간수들에게 특정 행동을 요구했다고 주장했습니다."
+    },
+    "answerScope": {
+     "kind": "심리학 실험의 이름",
+     "mustDistinguish": [
+      "밀그램 복종 실험 — 전기 충격 · 권위자의 지시"
+     ],
+     "finalAnswers": [
+      "스탠퍼드 교도소 실험",
+      "스탠포드 교도소 실험",
+      "스탠퍼드 감옥 실험",
+      "스탠포드 감옥 실험"
+     ]
+    },
+    "purpose": "이 답을 알면 역할과 상황이 사람 행동을 바꾼다는 주장과 그 논란을 이야기할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "1971년 짐바르도, 대학생을 죄수·간수로, 학대로 엿새 만에 끝냄"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "짐바르도의 소장 역과 르 텍시에의 조작 주장"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "마슬락의 반대와 부모들의 걱정",
+      "why": "모르는 사람에게 이름이 떠오르지 않는다",
+      "direction": "심리학과 건물 지하, 눈이 안 보이는 거울 선글라스, 이름 대신 번호의 장면",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "간수 역은 눈을 마주칠 수 없게 거울 선글라스를 썼다",
+      "scope": {
+       "who": "간수 역 참가자",
+       "limit": "1971년 실험"
+      },
+      "certainty": "fact",
+      "causal": "눈 맞춤을 막으려고",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "간수 역은 죄수 역을 이름 대신 옷에 박은 번호로 불렀다",
+      "scope": {
+       "who": "참가자",
+       "limit": "1971년 실험"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "실험장은 대학 심리학과 건물의 지하였다",
+      "scope": {
+       "who": "실험 장소",
+       "limit": "1971년"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Stanford_prison_experiment&action=raw",
+      "quote": "[[mirrored sunglasses]] to prevent [[eye contact]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Stanford_prison_experiment&action=raw",
+      "quote": "Guards were instructed to call prisoners by their assigned numbers, sewn on their uniforms, instead of by name"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8A%A4%ED%83%A0%ED%8D%BC%EB%93%9C_%EA%B0%90%EC%98%A5_%EC%8B%A4%ED%97%98&action=raw",
+      "quote": "심리학 건물 지하에 있는 가짜"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "스탠퍼드",
+      "스탠포드",
+      "교도소",
+      "감옥",
+      "Stanford"
+     ],
+     "paraphrase": [
+      "형무소",
+      "수감 시설 실험"
+     ],
+     "claims": [
+      "참가자가 모두 자발적으로 잔인해졌다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 3849,
+    "status": "written",
+    "hint": "대학 심리학과 건물 지하에서 거울 선글라스를 쓴 간수들은 죄수들을 이름 대신 옷에 적힌 번호로 불렀습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "대학 심리학과 건물 지하에서 거울 선글라스를 쓴 간수들은 죄수들을 이름 대신 옷에 적힌 번호로 불렀습니다.",
+       "f": [
+        "F1",
+        "F2",
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 6403,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6403,
+    "hash": "e12d15f36dea04b5",
+    "grade": 3,
+    "path": "인문·사회 > 심리학 상식 > 발달·성격 이론",
+    "original": {
+     "question": "'열등감 콤플렉스'라는 말을 만들고 개인심리학파를 세운 오스트리아 심리학자는 누구일까요?",
+     "answer": "아들러",
+     "also": [
+      "알프레트 아들러",
+      "알프레드 아들러",
+      "애들러"
+     ],
+     "hint": "기시미 이치로와 고가 후미타케의 《미움받을 용기》가 이 사람의 심리학을 참고했습니다.",
+     "explain": "분석용 긴 의자 대신 의자 두 개를 쓴 초기 심리 치료사 가운데 한 사람이었습니다. 1911년 지지자들과 함께 프로이트의 모임에서 떨어져 나왔습니다."
+    },
+    "answerScope": {
+     "kind": "심리학자의 이름",
+     "mustDistinguish": [
+      "프로이트 — 정신분석",
+      "융 — 분석심리학"
+     ],
+     "finalAnswers": [
+      "아들러",
+      "알프레트 아들러",
+      "알프레드 아들러",
+      "애들러"
+     ]
+    },
+    "purpose": "이 답을 알면 열등감이라는 말과 개인심리학의 출발을 이야기할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "\"열등감 콤플렉스\"라는 말, 개인심리학파, 오스트리아"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "《미움받을 용기》가 참고한 심리학"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "분석용 긴 의자 대신 …",
+      "why": "첫 문장에 주어가 없다",
+      "direction": "첫 문장을 \"그는\"으로 시작해 F1을 말하고 둘째 문장(F2)은 살린다. 원문 사실 그대로면 된다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "아들러는 분석용 긴 의자를 버리고 의자 두 개를 쓴 초기 심리 치료사 가운데 한 사람이다",
+      "scope": {
+       "who": "아들러",
+       "limit": "초기 심리 치료사 가운데 하나"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "아들러는 1911년 지지자들과 함께 프로이트의 모임에서 떨어져 나왔다",
+      "scope": {
+       "who": "아들러와 지지자들",
+       "limit": "1911년"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Alfred_Adler&action=raw",
+      "quote": "was one of the first psychotherapists to discard the [[analytic couch]] in favor of two chairs"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Alfred_Adler&action=raw",
+      "quote": "until 1911, when he and a group of his supporters formally disengaged"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "아들러",
+      "애들러",
+      "Adler"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "의자 두 개를 처음 쓴 사람"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6403,
+    "status": "written",
+    "explain": "아들러는 심리 치료에 긴 의자 대신 의자 두 개를 쓴 초기 치료사 중 한 사람이었습니다. 1911년에는 지지자들과 함께 프로이트의 모임을 떠났습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "아들러는 심리 치료에 긴 의자 대신 의자 두 개를 쓴 초기 치료사 중 한 사람이었습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "1911년에는 지지자들과 함께 프로이트의 모임을 떠났습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 12892,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12892,
+    "hash": "3378bfed72eb2c61",
+    "grade": 3,
+    "path": "인문·사회 > 정치·법 상식 > 헌법·법 개념",
+    "original": {
+     "question": "국민이 행정기관의 기존 말이나 처분을 믿고 행동했다면 기관이 뒤늦게 입장을 바꿀 때 그 사람의 이익을 고려해야 한다는 행정법 기준은 무엇일까요?",
+     "answer": "신뢰보호의 원칙",
+     "also": [
+      "신뢰보호원칙"
+     ],
+     "hint": "교통사고가 난 지 1년 10개월 뒤 사고 택시의 영업 면허를 취소한 처분에 적용된 판례가 있습니다.",
+     "explain": "신뢰보호의 원칙은 세금에 관한 판례에도 쓰였습니다. 과세관청이 면허세를 매길 수 있다는 사실을 알면서도 수출 확대를 위해 4년 동안 한 건도 매기지 않자 법원은 비과세 관행이 성립했다고 봤습니다."
+    },
+    "answerScope": {
+     "kind": "행정법의 일반 원칙 이름",
+     "mustDistinguish": [
+      "비례의 원칙 — 수단이 지나치지 않아야",
+      "평등의 원칙 · 자기구속 — 남과 같이",
+      "소급입법 금지 — 새 법을 과거에 적용"
+     ],
+     "finalAnswers": [
+      "신뢰보호의 원칙",
+      "신뢰보호원칙"
+     ]
+    },
+    "purpose": "이 답을 알면 관청의 말을 믿고 돈을 쓴 사람이 왜 보호받을 수 있는지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "hint"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "행정기관의 말이나 처분을 믿고 행동한 사람의 이익을 고려해야 한다는 기준"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "면허세를 4년 동안 안 매긴 비과세 관행 판례"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "사고택시 면허 취소 판례",
+      "why": "판례 방향이 틀렸고 사정을 몰라 잇지 못한다",
+      "direction": "\"사업해도 좋다\"는 취지의 통보를 받고 차 사고 직원 뽑았는데 막상 허가를 거절당한 사건의 장면(금반언을 곁들여도)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "한 회사는 폐기물처리 사업계획이 적정하다는 통보를 받고 차량을 사고 사람을 뽑아 허가를 신청했다가 불허됐는데, 대법원은 이 처분이 위법하다고 봤다",
+      "scope": {
+       "who": "98두4061 사건의 회사",
+       "limit": "1998년 판결의 사안. 그 사건의 사정에 대한 판단"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "이 원칙은 영미법의 금반언(앞에 한 말을 뒤집지 못한다)과 같은 이념이다",
+      "scope": {
+       "who": "원칙의 뿌리",
+       "limit": "비교법 설명"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.law.go.kr/판례/(98두4061)",
+      "quote": "폐기물처리업에 대하여 사전에 관할 관청으로부터 적정통보를 받고 막대한 비용을 들여 허가요건을 갖춘 다음 허가신청을 하였음에도 다수 청소업자의 난립으로 안정적이고 효율적인 청소업무의 수행에 지장이 있다는 이유로 한 불허가처분이 신뢰보호의 원칙 및 비례의 원칙에 반하는 것으로서 재량권을 남용한 위법한 처분"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8B%A0%EB%A2%B0%EB%B3%B4%ED%98%B8%EC%9D%98_%EC%9B%90%EC%B9%99&action=raw",
+      "quote": "영미법계의 보통법상 [[금반언]]의 법리와 같은 이념을 가지고 있다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "신뢰"
+     ],
+     "paraphrase": [
+      "믿음을 지켜",
+      "믿음 보호",
+      "믿고 한 행동을 보호"
+     ],
+     "claims": [
+      "사고 1년 10개월 뒤 면허 취소가 이 원칙에 어긋난다",
+      "통보를 받으면 늘 허가해야 한다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12892,
+    "status": "written",
+    "hint": "한 회사가 폐기물 처리 사업계획이 적정하다는 통보를 받고 차를 사고 직원까지 뽑았습니다. 정작 사업 허가는 나오지 않았고, 대법원은 이 불허 처분이 위법하다고 봤습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "한 회사가 폐기물 처리 사업계획이 적정하다는 통보를 받고 차를 사고 직원까지 뽑았습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "정작 사업 허가는 나오지 않았고, 대법원은 이 불허 처분이 위법하다고 봤습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "hint"
+   ]
+  },
+  {
+   "id": 2552,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2552,
+    "hash": "4ff0a5a3aabc7e82",
+    "grade": 2,
+    "path": "인문·사회 > 전쟁·군사사 > 고대·중세 전쟁",
+    "original": {
+     "question": "몽골군이 달아나는 척하며 적을 끌어낸 뒤 되돌아서 공격하던 전술은 무엇일까요?",
+     "answer": "위장 후퇴",
+     "also": [
+      "거짓 후퇴",
+      "위장 퇴각",
+      "거짓 퇴각"
+     ],
+     "hint": "1066년 헤이스팅스 전투에서 정복왕 윌리엄의 군대도 사용했습니다.",
+     "explain": "규율이 잘 잡힌 병사가 필요한 어려운 전술입니다. 훈련이 부족하면 대열이 무너져 실제 패주로 이어지기 쉽습니다."
+    },
+    "answerScope": {
+     "kind": "전쟁 전술의 이름",
+     "mustDistinguish": [
+      "히트 앤 런(치고 빠지기) — 적을 끌어들이는 것이 목적이 아니다",
+      "파르티아 사법 — 달아나며 뒤로 활쏘기"
+     ],
+     "finalAnswers": [
+      "위장 후퇴",
+      "거짓 후퇴",
+      "위장 퇴각",
+      "거짓 퇴각"
+     ]
+    },
+    "purpose": "이 답을 알면 몽골 기병이 무거운 적을 어떻게 흩뜨렸는지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "몽골군이 달아나는 척하며 끌어낸 뒤 되돌아 공격"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "규율 있는 병사가 필요하고 훈련이 부족하면 실제 패주가 된다"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "1066년 … 사용했습니다",
+      "why": "다른 시대 사례라 새 장면이 없다",
+      "direction": "아흐레를 쫓아온 적의 대열이 길게 흩어진 순간을 노린 칼카강의 장면. 원문보다 나으면 바꾼다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "1223년 칼카강 전투에서 몽골군은 아흐레 동안 루스 군대를 끌어낸 뒤 돌아서 맞섰다",
+      "scope": {
+       "who": "몽골군과 루스·쿠만 연합군",
+       "limit": "1223년 한 전투"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "며칠을 쫓는 동안 추격군의 대열은 넓게 흩어졌다",
+      "scope": {
+       "who": "루스 군대",
+       "limit": "같은 전투"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "1066년 헤이스팅스에서 정복왕 윌리엄의 군대도 썼다",
+      "scope": {
+       "who": "노르만군",
+       "limit": "원문 힌트의 사실"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Battle_of_the_Kalka_River&action=raw",
+      "quote": "After drawing out the Rus armies for nine days in a feigned retreat, the Mongol army turned to face their pursuers"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Battle_of_the_Kalka_River&action=raw",
+      "quote": "for several days, which spread out their armies"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Feigned_retreat&action=raw",
+      "quote": "the [[Battle of Hastings]] (1066) under [[William the Conqueror]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "후퇴",
+      "퇴각"
+     ],
+     "paraphrase": [
+      "도망치는 척",
+      "물러나는 척",
+      "패한 척",
+      "달아나는 척"
+     ],
+     "claims": []
+    },
+    "short": [
+     "한쪽 눈 흠 — 새 힌트도 질문의 \"달아나는 척\"과 겹치기 쉬워, 겹치면 원문을 두는 편이 낫다"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2552,
+    "status": "written",
+    "hint": "칼카강 전투에서 루스 군대가 몽골군을 아흐레나 뒤쫓는 사이 대열이 넓게 흩어졌습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "칼카강 전투에서 루스 군대가 몽골군을 아흐레나 뒤쫓는 사이 대열이 넓게 흩어졌습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 2464,
+   "newIs": {
+    "question": "X",
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2464,
+    "hash": "05d2b75e408e8498",
+    "grade": 3,
+    "path": "인문·사회 > 철학·사상 > 동양 사상",
+    "original": {
+     "question": "장주가 나비가 된 꿈을 꾼 것인지, 나비가 장주가 된 꿈을 꾸는 것인지 묻는 이야기를 무엇이라고 할까요?",
+     "answer": "호접지몽",
+     "also": [
+      "나비의 꿈",
+      "호접몽"
+     ],
+     "hint": "『장자』 제2편인 「제물론」의 끝에 실린 유명한 우화입니다.",
+     "explain": "이야기는 장주와 나비 사이에는 구분이 있다며, 이를 물화, 곧 사물의 변화라고 부르는 말로 끝납니다."
+    },
+    "answerScope": {
+     "kind": "『장자』에서 온 사자성어 · 우화의 이름",
+     "mustDistinguish": [
+      "남가일몽 — 남쪽 가지 아래에서 부귀를 누린 이야기",
+      "일장춘몽 — 덧없는 봄날 한바탕"
+     ],
+     "finalAnswers": [
+      "호접지몽",
+      "나비의 꿈",
+      "호접몽",
+      "장주지몽",
+      "접몽"
+     ]
+    },
+    "purpose": "이 답을 알면 나와 사물의 구분을 묻는 동양 사상의 대표 비유를 이야기할 수 있다",
+    "rewrite": [
+     "question",
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "explain",
+      "keepsWhat": "장주와 나비 사이의 구분, 물화(사물의 변화)라는 말로 끝남"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "Q9",
+      "text": "장주가 나비가 된 꿈",
+      "why": "조사만 붙이면 인정 답이 된다",
+      "direction": "질문에서 \"꿈\"이라는 글자를 빼고 잠결 · 깨어남으로 말한다(장주, 나비는 남겨도 된다)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "「제물론」의 끝",
+      "why": "편 이름과 위치로는 떠오르지 않는다",
+      "direction": "인생의 덧없음을 말할 때 쓰는 네 자 성어라는 쓰임",
+      "uses": [
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "장주는 잠결에 나비가 되어 팔랑팔랑 날며 제 뜻대로 즐거워했다",
+      "scope": {
+       "who": "『장자』 속 우화",
+       "limit": "우화"
+      },
+      "certainty": "legend",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "core",
+      "text": "문득 깨어 보니 영락없는 장주였고, 어느 쪽이 어느 쪽이 된 것인지 알 수 없었다",
+      "scope": {
+       "who": "『장자』 속 우화",
+       "limit": "우화"
+      },
+      "certainty": "legend",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "표준국어대사전은 이 말을 인생의 덧없음을 이르는 말로 풀이한다",
+      "scope": {
+       "who": "이 사자성어의 비유 뜻",
+       "limit": "사전 풀이"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Zhuangzi_(book)&action=raw",
+      "quote": "a butterfly flitting and fluttering about, happy with himself and doing as he pleased"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Zhuangzi_(book)&action=raw",
+      "quote": "Suddenly he woke up and there he was, solid and unmistakable Zhuang Zhou."
+     },
+     {
+      "id": "S3",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%ED%98%B8%EC%A0%91%EC%A7%80%EB%AA%BD",
+      "quote": "인생의 덧없음을 이르는 말"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "호접",
+      "접몽",
+      "장주지몽",
+      "나비의 꿈"
+     ],
+     "paraphrase": [
+      "나비에 관한 꿈",
+      "蝶"
+     ],
+     "claims": [
+      "실제로 있었던 일"
+     ]
+    },
+    "short": [
+     "힌트의 직접 단서는 쓰임(덧없음) 하나 — 잠근 해설의 \"물화 · 구분\"은 쓰지 않는다"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2464,
+    "status": "written",
+    "question": "『장자』에는 장주가 잠결에 나비가 되어 마음껏 팔랑팔랑 날아다녔다는 이야기가 있습니다. 이 우화에서 나온 사자성어는 무엇일까요?",
+    "hint": "깨어난 장주는 자신이 나비가 된 건지, 나비가 자신이 된 건지 알 수 없었다고 전해집니다. 인생이 덧없음을 비유할 때도 쓰는 말입니다.",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "『장자』에는 장주가 잠결에 나비가 되어 마음껏 팔랑팔랑 날아다녔다는 이야기가 있습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "이 우화에서 나온 사자성어는 무엇일까요?",
+       "f": [
+        "F1",
+        "F3"
+       ]
+      }
+     ],
+     "hint": [
+      {
+       "s": "깨어난 장주는 자신이 나비가 된 건지, 나비가 자신이 된 건지 알 수 없었다고 전해집니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      },
+      {
+       "s": "인생이 덧없음을 비유할 때도 쓰는 말입니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 7113,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 7113,
+    "hash": "c1806827a5f92718",
+    "grade": 2,
+    "path": "인문·사회 > 전쟁·군사사 > 냉전 이후",
+    "original": {
+     "question": "1996~2001년 아프가니스탄을 통치하다 미국의 침공으로 쫓겨났고, 2021년 다시 카불을 함락한 이슬람 무장 조직은 무엇일까요?",
+     "answer": "탈레반",
+     "also": [
+      "탈리반"
+     ],
+     "hint": "이름은 파슈토어로 '학생들'이라는 뜻입니다.",
+     "explain": "지도자 무하마드 오마르는 “얼굴 없는 지도자”로 알려졌습니다. 추종자들이 그를 부른 호칭 “물라”는 “스승”을 뜻합니다."
+    },
+    "answerScope": {
+     "kind": "아프가니스탄의 이슬람 무장 조직 이름",
+     "mustDistinguish": [
+      "알카에다 — 빈라덴의 국제 테러 조직",
+      "무자헤딘 — 대소 항전 세력"
+     ],
+     "finalAnswers": [
+      "탈레반",
+      "탈리반"
+     ]
+    },
+    "purpose": "이 답을 알면 아프가니스탄 뉴스의 여성 교육 · 문화재 문제를 이해할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "1996~2001 통치, 미국 침공으로 축출, 2021 카불 함락"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "파슈토어로 \"학생들\""
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "지도자 별명과 호칭",
+      "why": "조직보다 곁가지가 길다",
+      "direction": "조직이 한 일 두 가지로: 바미안 석불 폭파(F1), 여학생 중등교육 중단(F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "2001년 3월 이들은 지도자 오마르의 명령에 따라 바미안의 거대 석불 두 개를 폭파했다",
+      "scope": {
+       "who": "탈레반",
+       "limit": "2001년"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "2021년 재집권 뒤 2022년 3월에는 여학생의 중등학교 복귀 계획을 갑자기 중단했다",
+      "scope": {
+       "who": "재집권한 탈레반",
+       "limit": "2022년 시점"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "1994년 아프가니스탄 내전 속에서 등장했다",
+      "scope": {
+       "who": "이 조직",
+       "limit": "출현 시기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Buddhas_of_Bamiyan&action=raw",
+      "quote": "In March 2001, both structures were destroyed by the [[Taliban]] following an order given on February 26, 2001"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Taliban&action=raw",
+      "quote": "In March 2022, the Taliban abruptly halted plans to allow girls to resume secondary school education"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Taliban&action=raw",
+      "quote": "Emerging in 1994 as a faction in the [[Afghan Civil War (1992–1996)]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "탈레반",
+      "탈리반",
+      "Taliban"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "여학생 교육 상황을 \"지금\"으로 단정(2022년 시점으로 말한다)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 7113,
+    "status": "written",
+    "explain": "탈레반은 2001년 3월 바미안의 거대한 석불 두 개를 폭파했습니다. 재집권 후인 2022년 3월에는 여학생들의 중등학교 복귀 계획을 갑자기 중단했습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "탈레반은 2001년 3월 바미안의 거대한 석불 두 개를 폭파했습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "재집권 후인 2022년 3월에는 여학생들의 중등학교 복귀 계획을 갑자기 중단했습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 6731,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6731,
+    "hash": "faae96f01453b582",
+    "grade": 2,
+    "path": "인문·사회 > 철학·사상 > 동양 사상",
+    "original": {
+     "question": "자신이 나비의 꿈을 꾸는지 나비가 자신의 꿈을 꾸는지 묻는 호접몽으로 유명한 도가 사상가는 누구일까요?",
+     "answer": "장자",
+     "also": [
+      "장주"
+     ],
+     "hint": "노자와 함께 묶어 ‘노장사상’이라 부릅니다.",
+     "explain": "사마천은 그가 개인의 자유를 아껴 초나라 위왕의 벼슬 제안을 거절했다고 적었습니다."
+    },
+    "answerScope": {
+     "kind": "도가 사상가의 이름",
+     "mustDistinguish": [
+      "노자 — 도덕경",
+      "열자 — 도가의 다른 인물"
+     ],
+     "finalAnswers": [
+      "장자",
+      "장주",
+      "남화진인",
+      "남화노선"
+     ]
+    },
+    "purpose": "이 답을 알면 물고기의 즐거움 논쟁 같은 도가의 비유를 이야기할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "나비의 꿈 이야기(호접몽)의 도가 사상가"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "사마천 기록: 초나라 위왕의 벼슬 제안을 거절"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "leak",
+      "text": "노장사상",
+      "why": "첫 글자가 답과 같다",
+      "direction": "물고기의 즐거움을 두고 친구와 주고받은 문답의 장면(아내를 잃고 대야를 두드린 일화도 가능)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "물고기가 즐겁게 헤엄친다고 말하자 친구 혜자가 \"물고기도 아닌데 어떻게 아느냐\"고 따진 문답의 주인공이다",
+      "scope": {
+       "who": "책 속 이 사상가와 혜자",
+       "limit": "책에 실린 일화"
+      },
+      "certainty": "legend",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "아내가 죽었을 때 대야를 두드리며 노래한 일화가 책에 실려 있다",
+      "scope": {
+       "who": "책 속 이 사상가",
+       "limit": "책에 실린 일화"
+      },
+      "certainty": "legend",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Zhuangzi_(book)&action=raw",
+      "quote": "How do you know that I do not know that the fish are happy?"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Zhuangzi_(book)&action=raw",
+      "quote": "discovered sitting and drumming on a basin after his wife dies"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "장자",
+      "장주",
+      "남화",
+      "노장"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "일화를 역사적 사실로 단정"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6731,
+    "status": "written",
+    "hint": "이 사람이 물고기가 즐겁게 헤엄친다고 하자 친구 혜자가 “자네가 물고기도 아닌데 그걸 어떻게 아나?”라고 되물었다는 이야기가 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "이 사람이 물고기가 즐겁게 헤엄친다고 하자 친구 혜자가 “자네가 물고기도 아닌데 그걸 어떻게 아나?”라고 되물었다는 이야기가 있습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  }
+ ]
+}
