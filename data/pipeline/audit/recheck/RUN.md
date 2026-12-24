@@ -1,5 +1,7 @@
 # 묶음 하나를 돌리는 차례(판 r4 · G185 · docs/33 §7 · §8)
 
+★ 2026-12-24 밤부터 7 · 9 의 다시 쓰기는 **gpt 가 아니라 Opus 하위 에이전트**(gpt 주간 한도 25% · 찬종). 방식 = `ai-out/briefs/_claude-쓰기.md`. 아래 표의 "gpt" 는 그렇게 읽는다.
+
 모두 `data/pipeline/audit/recheck/` 에서. `M="node merge.mjs --set batch-002"`. 하위 에이전트에게는 `r4/role-*.md` 와 받은 입력 하나만 준다(`-key.json` · `seeded-*` · `gold-*` 는 주지 않는다).
 
 | 차례 | 돌리는 것 | 나오는 것 → 누가 |
