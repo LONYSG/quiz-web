@@ -1,0 +1,1939 @@
+{
+ "rev": "r4",
+ "batch": "material-05",
+ "cards": [
+  {
+   "id": 2735,
+   "hash": "d0663c4b064f5fad",
+   "card": {
+    "question": "배구에서 공격수가 때릴 공을 올려 주고, 누가 공격할지를 정하며 경기를 조율하는 포지션은 무엇일까요?",
+    "answer": "세터",
+    "also": [],
+    "hint": "보통 팀의 두 번째 터치에서 '토스'를 맡습니다.",
+    "explain": "이 선수가 공을 올리지 않고 곧바로 상대 코트로 넘기는 공격을 '덤프'라고 합니다. 앞줄에 있을 때만 할 수 있습니다.",
+    "path": "스포츠·게임 > 농구·배구·기타 구기 > 배구",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "두 번째 터치의 토스는 질문의 공을 올려 준다는 말을 되풀이한 것이다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "세터"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 3432,
+   "hash": "3b00775658fdd41a",
+   "card": {
+    "question": "네이스미스가 농구를 만들 때 체육관 난간에 달아 첫 골대로 썼던 과일 용기는 무엇일까요?",
+    "answer": "복숭아 바구니",
+    "also": [],
+    "hint": "나무 오리를 엮어 만든 깊은 그릇입니다.",
+    "explain": "처음에는 바닥이 막혀 있었지만 곧 구멍을 뚫어 긴 막대로 공을 밀어 냈습니다. 1906년에는 백보드가 달린 쇠 링으로 바뀌었습니다.",
+    "path": "스포츠·게임 > 농구·배구·기타 구기 > 농구",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "differ": true,
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "깊은 그릇이라는 바구니 뜻풀이는 질문의 과일 용기를 풀어 말한 것이고 복숭아를 떠올리게 하지 않는다",
+       "by": "A"
+      },
+      {
+       "key": "broad",
+       "text": "",
+       "why": "엮어 만든 그릇이라는 말은 바구니까지만 좁힌다 — 어느 과일 바구니인지는 그대로다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "복숭아 바구니"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "나무 오리를 엮어 만든 깊은 그릇",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "나무 오리를 엮어 만든 깊은 그릇"
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "나무 오리를 엮어 만든 깊은 그릇"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "unverified",
+      "gist": "스프링필드 대학 · 내셔널지오그래픽 · HISTORY · jr.nba · 국문 농구 위키와 검색에서 바구니를 나무 오리로 엮었다는 대목을 못 찾음"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1906년 백보드 달린 쇠 링으로 바뀜",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1906년 백보드 달린 쇠 링으로 바뀜",
+       "url": "https://en.wikipedia.org/w/index.php?title=Basketball&action=raw",
+       "quote": "until 1906 when they were finally replaced by metal hoops with backboards"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1906년 백보드 달린 쇠 링으로",
+       "url": "https://en.wikipedia.org/w/index.php?title=Basketball&action=raw",
+       "quote": "The peach baskets were used until 1906 when they were finally replaced by metal hoops with backboards."
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=History_of_basketball&action=raw",
+      "quote": "Only in 1906 were metal hoops, nets and backboards introduced."
+     }
+    },
+    {
+     "at": "q",
+     "text": "난간에 단 첫 골대",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "난간에 단 첫 골대",
+       "url": "https://en.wikipedia.org/w/index.php?title=James_Naismith&action=raw",
+       "quote": "I secured them on the inside of the railing of the gallery."
+      }
+     ],
+     "line": {
+      "key": "q6",
+      "v": "ok",
+      "url": "https://www.springfield.edu/where-basketball-was-invented-the-birthplace-of-basketball",
+      "quote": "Naismith then nailed them to the lower rail of the gymnasium balcony, one at each end."
+     }
+    }
+   ]
+  },
+  {
+   "id": 11568,
+   "hash": "bfe7f19877f17154",
+   "card": {
+    "question": "농구 자유투에서 공을 두 손으로 잡고 아래에서 위로 퍼 올리듯 던지는 방식은 무엇일까요?",
+    "answer": "그래니 슛",
+    "also": [
+     "언더핸드 자유투",
+     "언더핸드 슛",
+     "그래니 샷"
+    ],
+    "hint": "릭 배리는 NBA에서 이 방식으로 자유투 성공률 89.98%를 기록했습니다.",
+    "explain": "그래니 슛의 이점을 물리학자 브란카치오는 공의 궤적으로 설명했습니다. 일반적인 슛보다 높은 포물선을 그리므로 던질 때 오차가 조금 더 생겨도 들어갈 여지가 크다는 것입니다.",
+    "path": "스포츠·게임 > 농구·배구·기타 구기 > 농구",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "릭 배리의 성공률은 그 사람을 모르면 이름으로 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "그래니 슛",
+    "언더핸드 자유투",
+    "언더핸드 슛",
+    "그래니 샷"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "배리의 NBA 자유투 성공률 89.98%",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "배리의 NBA 자유투 성공률 89.98%",
+       "url": "https://en.wikipedia.org/w/index.php?title=Granny_shot&action=raw",
+       "quote": "3,818 of 4,243 free throws (89.98 percent)"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "릭 배리가 이 방식으로 89.98%",
+       "url": "https://en.wikipedia.org/w/index.php?title=Granny_shot&action=raw",
+       "quote": "who shot his free throws this way throughout his professional career and made 89.98"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://www.basketball-reference.com/players/b/barryri01.html",
+      "quote": "3818 4243 .900",
+      "gist": "NBA 자유투 3818/4243 = 89.98%. 언더핸드 방식은 nba.com 인물 소개에도 있음"
+     }
+    }
+   ]
+  },
+  {
+   "id": 9393,
+   "hash": "8223ffc149672abd",
+   "card": {
+    "question": "뾰족한 끝을 바닥에 대고 빙글빙글 돌려 노는 장난감은 무엇일까요?",
+    "answer": "팽이",
+    "also": [],
+    "hint": "옆면에 표시를 넣어 주사위처럼 우연한 결과를 내는 데 쓴 것도 있습니다.",
+    "explain": "메소포타미아에서는 흙으로 빚은 팽이가 발굴됐습니다. 이집트에서는 투탕카멘의 무덤에서도 나무로 만든 팽이가 나왔습니다.",
+    "path": "스포츠·게임 > 보드게임·카드게임 > 보드게임",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "일부 팽이의 드문 쓰임이라 답을 모르는 사람에게 이어지는 장면이 아니다",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "팽이"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "투탕카멘의 팽이가 나무로 만든 것",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "투탕카멘의 팽이가 나무로 만든 것"
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "투탕카멘의 팽이가 나무로 만든 것"
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "ok",
+      "url": "https://www.globalegyptianmuseum.org/record.aspx?id=15066",
+      "quote": "Here is a wooden, cone-shaped, decorated top, one of the fine examples of children's spinning tops found in the tomb of Tutankhamun."
+     }
+    }
+   ]
+  },
+  {
+   "id": 6845,
+   "hash": "eddf3a87ab16850c",
+   "card": {
+    "question": "배구에서 후위 선수가 네트에서 3m 떨어진 공격선 뒤에서 뛰어올라 하는 공격을 흔히 무엇이라고 할까요?",
+    "answer": "백어택",
+    "also": [
+     "후위 공격"
+    ],
+    "hint": "아포짓이 뒷줄로 내려갔을 때 공격 선택지로 쓰이며, 착지는 선 앞이어도 됩니다.",
+    "explain": "뒷줄 가운데 선수가 하는 공격은 ‘파이프 공격’이라고 따로 부릅니다.",
+    "path": "스포츠·게임 > 농구·배구·기타 구기 > 배구",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "뒷줄로 내려간 선수가 선 뒤에서 뛰는 이야기는 질문의 후위 선수 공격선 뒤를 되풀이한 것이다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "백어택",
+    "후위 공격"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "공격선 뒤에서 뛰어올라 하는 후위 공격",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "공격선 뒤에서 뛰어올라 하는 후위 공격",
+       "url": "https://en.wikipedia.org/w/index.php?title=Volleyball&action=raw",
+       "quote": "The player must jump from behind the 3-meter line before making contact with the ball"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "후위 선수가 3m 공격선 뒤에서 뛰는 공격",
+       "url": "https://en.wikipedia.org/w/index.php?title=Volleyball&action=raw",
+       "quote": "The player must jump from behind the 3-meter line before making contact with the ball, but may land in front of the 3-meter line."
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://volleyballxl.com/back-row-attack/",
+      "quote": "is in a back row rotation position and takes off from behind the attack line (the three meter line)"
+     }
+    }
+   ]
+  },
+  {
+   "id": 4788,
+   "hash": "c61f02e31e88c232",
+   "card": {
+    "question": "알파벳 조각 일곱 개를 들고 십자말처럼 단어를 이어 붙여 점수를 겨루는 대표 단어 보드게임은 무엇일까요?",
+    "answer": "스크래블",
+    "also": [],
+    "hint": "게임판은 가로세로 15칸입니다.",
+    "explain": "고안자 앨프리드 버츠는 신문 등에서 글자의 사용 빈도를 세어 글자 조각 수를 정했다고 합니다.",
+    "path": "스포츠·게임 > 보드게임·카드게임 > 보드게임",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "differ": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "판의 칸 수는 게임을 모르는 사람에게 이름으로 이어지지 않는다",
+       "by": "A"
+      },
+      {
+       "key": "broad",
+       "text": "",
+       "why": "판 크기 숫자만으로는 다른 말판 놀이와 갈리지 않고 새 장면이 떠오르지 않는다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "스크래블",
+    "Scrabble"
+   ],
+   "values": {
+    "addAlso": [
+     "Scrabble"
+    ]
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "게임판 가로세로 15칸",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "게임판 가로세로 15칸",
+       "url": "https://en.wikipedia.org/w/index.php?title=Scrabble&action=raw",
+       "quote": "is played on a 15×15 board"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://wordfinder.yourdictionary.com/blog/how-many-squares-are-on-a-scrabble-board",
+      "quote": "Played on a 15 x 15 grid, there are 225 squares on a standard Scrabble board."
+     }
+    },
+    {
+     "at": "hint",
+     "text": "게임판 15×15",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "게임판 15×15",
+       "url": "https://en.wikipedia.org/w/index.php?title=Scrabble&action=raw",
+       "quote": "is played on a 15×15 board"
+      }
+     ],
+     "line": {
+      "key": "hint6",
+      "v": "ok",
+      "url": "https://wordfinder.yourdictionary.com/blog/how-many-squares-are-on-a-scrabble-board",
+      "quote": "Played on a 15 x 15 grid, there are 225 squares on a standard Scrabble board."
+     }
+    }
+   ]
+  },
+  {
+   "id": 13522,
+   "hash": "aae888c1e56e40c2",
+   "card": {
+    "question": "음력 한 해의 맨 마지막 달인 12월을 우리말로 무엇이라고 할까요?",
+    "answer": "섣달",
+    "also": [],
+    "hint": "‘동지○○ 긴긴 밤’이라고 할 때 동짓달과 함께 꼽는 추운 달입니다.",
+    "explain": "섣달은 ‘설이 드는 달’이라는 뜻입니다. 그렇다면 설이 있는 정월을 가리켜야 할 것 같죠. 옛날에 음력 12월을 한 해의 시작으로 삼고 그달 초하루에 설을 쇠던 흔적이라는 풀이도 있습니다.",
+    "path": "생활·상식 > 절기·기념일·축제 > 달력·역법",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "leak",
+       "text": "",
+       "why": "‘동지○○’ 빈칸이 글자 수까지 보여 주고 굳은 말 동지섣달을 채우면 답이 된다",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "섣달"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "섣달은 설이 드는 달이라는 뜻",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "섣달은 설이 드는 달이라는 뜻"
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "섣달은 설이 드는 달이라는 뜻"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://www.khan.co.kr/series/articles/ao121?page=19",
+      "quote": "섣달은 ‘설이 드는 달’이란 뜻에서 나온 말이다."
+     }
+    },
+    {
+     "at": "exp",
+     "text": "음력 12월을 한 해 시작으로 삼은 흔적이라는 풀이",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "음력 12월을 한 해 시작으로 삼은 흔적이라는 풀이"
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "음력 12월에 설을 쇠던 흔적이라는 풀이"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://www.khan.co.kr/series/articles/ao121?page=19",
+      "quote": "음력 12월1일을 설날로 쇤 적도 있다고 한다. 그때 사람들은 음력 12월을 설이 드는 달이라고 하여",
+      "gist": "경향신문 말글 칼럼의 전언 풀이. 카드도 \"풀이도 있습니다\"로 씀"
+     }
+    }
+   ]
+  },
+  {
+   "id": 5227,
+   "hash": "071d32368a027a48",
+   "card": {
+    "question": "1998년 US 여자 오픈에서 워터 해저드의 공을 쳐 낸 장면과 우승으로 알려졌습니다. 외환 위기 속 한국 국민에게 큰 힘을 준 이 골프 선수는 누구일까요?",
+    "answer": "박세리",
+    "also": [],
+    "hint": "일곱 주 앞서 LPGA 챔피언십에서 첫 메이저 우승을 거두었습니다.",
+    "explain": "US 여자 오픈 상대는 아마추어 제니 추아시리폰이었습니다. 이 때문에 월요일 연장전을 치르기 전인 일요일에 이미 우승 상금을 받았습니다.",
+    "path": "스포츠·게임 > 농구·배구·기타 구기 > 골프",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "일곱 주 전 다른 대회 우승은 한 사람의 이력이라 답을 모르면 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "both",
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "해설 두 문장이 모두 상금을 언제 받았는가라는 곁가지라 박세리의 의미가 남지 않는다",
+       "by": "AB"
+      },
+      {
+       "key": "voice",
+       "text": "이 때문에 월요일 연장전을 치르기 전인 일요일에 이미 우승 상금을 받았습니다",
+       "why": "받은 사람(박세리)이 빠져 앞 문장의 상대 선수가 받은 것처럼 읽힌다",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "박세리"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "1998 US 여자 오픈에서 워터 해저드의 공을 쳐 냄",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1998 US 여자 오픈에서 워터 해저드의 공을 쳐 냄",
+       "url": "https://en.wikipedia.org/w/index.php?title=Pak_Se-ri&action=raw",
+       "quote": "a successful shot from a water hazard to remain tied for first place"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1998 US 여자 오픈의 워터 해저드 샷",
+       "url": "https://en.wikipedia.org/w/index.php?title=Pak_Se-ri&action=raw",
+       "quote": "This statue commemorates her signature moment: a successful shot from a water hazard"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://www.usga.org/content/usga/home-page/articles/2012/05/the-summer-of-magic-21474846928.html",
+      "quote": "Se Ri Pak grabs a club before playing her shot from a man-made water hazard at the 18th hole during the Monday playoff."
+     }
+    },
+    {
+     "at": "hint",
+     "text": "LPGA 챔피언십이 첫 메이저 우승",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "LPGA 챔피언십이 첫 메이저 우승",
+       "url": "https://en.wikipedia.org/w/index.php?title=1998_LPGA_Championship&action=raw",
+       "quote": "to win the first of her five majors"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "일곱 주 앞서 LPGA 챔피언십 첫 메이저 우승(5월 17일 → 7월 초)",
+       "url": "https://en.wikipedia.org/w/index.php?title=1998_LPGA_Championship&action=raw",
+       "quote": "Twenty-year-old rookie [[Se Ri Pak]] led wire-to-wire to win the first of her five majors"
+      }
+     ],
+     "line": {
+      "key": "hint4",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=1998_LPGA_Tour&action=raw",
+      "quote": "McDonald's LPGA Championship]]''' || [[Delaware]] || {{flagicon|KOR}} '''[[Se Ri Pak]] (1)",
+      "gist": "시즌표의 (1) = 투어 첫 우승이 LPGA 챔피언십(메이저), US 여자 오픈이 (2)"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "US 여자 오픈 일곱 주 앞(5월 14~17일)",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "US 여자 오픈 일곱 주 앞(5월 14~17일)",
+       "url": "https://en.wikipedia.org/w/index.php?title=1998_LPGA_Championship&action=raw",
+       "quote": "played May 14–17 at"
+      }
+     ],
+     "line": {
+      "key": "hint5",
+      "v": "ok",
+      "url": "https://www.usga.org/content/usga/home-page/articles/2012/05/the-summer-of-magic-21474846928.html",
+      "quote": "When she won the 1998 LPGA Championship on May 17",
+      "gist": "같은 글에서 US 여자 오픈은 1998년 7월 첫 주 → 일곱 주 뒤"
+     }
+    }
+   ]
+  },
+  {
+   "id": 4753,
+   "hash": "0ed9b7c70dd4d544",
+   "card": {
+    "question": "메이저 대회 15승과 대표적인 빨간 셔츠 차림으로 유명하며, 본명이 엘드릭인 골프 선수는 누구일까요?",
+    "answer": "타이거 우즈",
+    "also": [
+     "우즈"
+    ],
+    "hint": "1978년 어린 시절 TV 쇼에서 밥 호프와 퍼팅을 했습니다.",
+    "explain": "어머니는 아버지 얼의 E로 시작해 자신의 이름 쿨티다의 K로 끝나도록 본명을 지었습니다. '타이거'라는 별명은 아버지의 남베트남군 친구를 기리는 것입니다.",
+    "path": "스포츠·게임 > 농구·배구·기타 구기 > 골프",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "어린 시절 TV 출연은 한 사람의 일화라 답을 모르면 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "타이거 우즈",
+    "우즈"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "메이저 15승",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "메이저 15승",
+       "url": "https://en.wikipedia.org/w/index.php?title=Tiger_Woods&action=raw",
+       "quote": "These are the 15 majors"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "메이저 15승",
+       "url": "https://en.wikipedia.org/w/index.php?title=Tiger_Woods&action=raw",
+       "quote": "These are the 15 majors"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://tigerwoods.com/biography/",
+      "quote": "106 worldwide wins and 15 majors"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "1978년 밥 호프와 퍼팅",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1978년 밥 호프와 퍼팅",
+       "url": "https://en.wikipedia.org/w/index.php?title=Tiger_Woods&action=raw",
+       "quote": "In 1978, Woods putted against comedian"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1978년 TV에서 밥 호프와 퍼팅",
+       "url": "https://en.wikipedia.org/w/index.php?title=Tiger_Woods&action=raw",
+       "quote": "In 1978, Woods putted against comedian [[Bob Hope]] during a television appearance"
+      }
+     ],
+     "line": {
+      "key": "hint5",
+      "v": "ok",
+      "url": "https://tigerwoods.com/biography/",
+      "quote": "He appeared on The Mike Douglas Show at age 2, putting with Bob Hope.",
+      "gist": "1975년 12월생이 두 살이던 1978년의 TV 쇼"
+     }
+    }
+   ]
+  },
+  {
+   "id": 1492,
+   "hash": "adb45a47bcc8e5ee",
+   "card": {
+    "question": "일반적인 육면체 주사위에서 서로 마주 보는 두 면의 눈을 더한 값은 전통적으로 얼마일까요?",
+    "answer": "7",
+    "also": [
+     "일곱",
+     "7개",
+     "칠"
+    ],
+    "hint": "1과 6, 2와 5, 3과 4가 서로 마주 보게 짝지어집니다.",
+    "explain": "아시아식 주사위에서 붉은 눈은 1과 4입니다. 각각 반대편의 6, 3과 더해야 7이 되므로 붉은 두 면끼리는 마주 보지 않습니다.",
+    "path": "스포츠·게임 > 보드게임·카드게임 > 보드게임",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "leak",
+       "text": "",
+       "why": "1과 6을 더하기만 하면 답이 만들어진다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "7",
+    "일곱",
+    "7개",
+    "칠"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "rel",
+     "text": "그 값이 7",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "그 값이 7",
+       "url": "https://en.wikipedia.org/w/index.php?title=Dice&action=raw",
+       "quote": "Opposite sides of a modern die traditionally add up to seven"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "그 값이 7",
+       "url": "https://en.wikipedia.org/w/index.php?title=Dice&action=raw",
+       "quote": "Opposite sides of a modern die traditionally add up to seven"
+      }
+     ],
+     "line": {
+      "key": "rel2",
+      "v": "ok",
+      "url": "https://mathworld.wolfram.com/Dice.html",
+      "quote": "For the six-sided die, opposite faces…are arranged to always sum to seven."
+     }
+    },
+    {
+     "at": "hint",
+     "text": "1·6, 2·5, 3·4가 마주 봄",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1·6, 2·5, 3·4가 마주 봄",
+       "url": "https://en.wikipedia.org/w/index.php?title=Dice&action=raw",
+       "quote": "Opposite sides of a modern die traditionally add up to seven"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1·6, 2·5, 3·4 가 마주 봄",
+       "url": "https://en.wikipedia.org/w/index.php?title=Dice&action=raw",
+       "quote": "Opposite sides of a modern die traditionally add up to seven",
+       "gist": "합이 7이라는 규칙에서 세 짝이 정해짐"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://mathworld.wolfram.com/Dice.html",
+      "quote": "For the six-sided die, opposite faces…are arranged to always sum to seven.",
+      "gist": "1~6에서 합이 7인 짝은 1·6, 2·5, 3·4뿐"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "아시아식 주사위는 1과 4가 붉은 눈",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "아시아식 주사위는 1과 4가 붉은 눈",
+       "url": "https://en.wikipedia.org/w/index.php?title=Dice&action=raw",
+       "quote": "and the pips are colored red on the one"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://collections.penn.museum/collections/object/487551",
+      "quote": "painted red unlike the rest of the sides in black. Four of these also paint the \"4\" side in red.",
+      "gist": "중국(추정) 뼈 주사위: 1은 붉고 다섯 개 중 넷은 4도 붉음"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "아시아식은 1과 4가 붉음",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "아시아식은 1과 4가 붉음",
+       "url": "https://en.wikipedia.org/w/index.php?title=Dice&action=raw",
+       "quote": "and the pips are colored red on the one"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://collections.penn.museum/collections/object/487551",
+      "quote": "painted red unlike the rest of the sides in black. Four of these also paint the \"4\" side in red.",
+      "gist": "중국(추정) 뼈 주사위: 1은 붉고 다섯 개 중 넷은 4도 붉음"
+     }
+    }
+   ]
+  },
+  {
+   "id": 5740,
+   "hash": "469ce369b68cdffa",
+   "card": {
+    "question": "예수가 태어난 해로 전해지는 때를 기준으로 연도를 세며, 525년 디오니시우스 엑시구우스가 고안한 기년법은 무엇일까요?",
+    "answer": "서기",
+    "also": [
+     "기원후",
+     "서력기원",
+     "서력",
+     "AD",
+     "주후"
+    ],
+    "hint": "부활절 날짜를 정리하는 표에서 햇수를 세기 위해 만들었습니다.",
+    "explain": "이 기년법에는 0년이 없습니다. 기원전 1년 바로 다음이 1년이며, 오늘날 학자들은 예수의 실제 탄생을 그보다 이른 기원전 5년 무렵으로 봅니다.",
+    "path": "생활·상식 > 절기·기념일·축제 > 달력·역법",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "부활절 표를 위해 만들었다는 유래는 서기라는 이름으로 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "서기",
+    "기원후",
+    "서력기원",
+    "서력",
+    "AD",
+    "주후",
+    "공통 기원",
+    "CE"
+   ],
+   "values": {
+    "addAlso": [
+     "공통 기원",
+     "CE"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "525년 디오니시우스가 고안",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "525년 디오니시우스가 고안",
+       "url": "https://en.wikipedia.org/w/index.php?title=Anno_Domini&action=raw",
+       "quote": "dating system was devised in 525 by"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "525년 디오니시우스가 고안",
+       "url": "https://en.wikipedia.org/w/index.php?title=Anno_Domini&action=raw",
+       "quote": "The system was devised in 525, in Rome, by the [[Eastern Roman]] monk [[Dionysius Exiguus]]"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Date_of_the_birth_of_Jesus&action=raw",
+      "quote": "dating system was devised in 525 by [[Dionysius Exiguus]]"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "실제 탄생은 기원전 5년 무렵",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "실제 탄생은 기원전 5년 무렵",
+       "url": "https://en.wikipedia.org/w/index.php?title=Anno_Domini&action=raw",
+       "quote": "was about 5 BC"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "실제 탄생은 기원전 5년 무렵",
+       "url": "https://en.wikipedia.org/w/index.php?title=Anno_Domini&action=raw",
+       "quote": "Modern scholars believe that the actual [[date of the birth of Jesus]] was about 5 BC."
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Date_of_the_birth_of_Jesus&action=raw",
+      "quote": "most scholars generally accept a date of birth between 6 and 4"
+     }
+    }
+   ]
+  },
+  {
+   "id": 12324,
+   "hash": "7d8cc9d4d1e96fb4",
+   "card": {
+    "question": "배구에서 상대가 때린 공이 바닥에 닿기 직전에 걷어 올리는 수비 기술은 무엇일까요?",
+    "answer": "디그",
+    "also": [
+     "dig",
+     "리시브 디그",
+     "언더 디그"
+    ],
+    "hint": "성공하면 상대의 공세를 받아내던 팀이 반격으로 돌아설 수 있습니다.",
+    "explain": "디그를 할 때는 평범하게 공을 주고받을 때보다 순간적인 반응이 중요합니다. 선수가 공을 살리려고 몸을 앞으로 던진 뒤 가슴으로 바닥에 닿기도 합니다.",
+    "path": "스포츠·게임 > 농구·배구·기타 구기 > 배구",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "성공하면 반격한다는 말은 블로킹 · 리시브에도 똑같이 맞는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "디그",
+    "dig",
+    "리시브 디그"
+   ],
+   "values": {
+    "removeAlso": [
+     "언더 디그"
+    ]
+   },
+   "known": [
+    {
+     "at": "exp",
+     "text": "평범하게 주고받을 때보다 순간 반응이 중요",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "평범하게 주고받을 때보다 순간 반응이 중요"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://avp.com/news/digging-in-beach-volleyball-101",
+      "quote": "Digging takes on more varying forms than serve receive passing because of how fast the ball is coming.",
+      "gist": "같은 글: \"Digging requires epic speed and quick reactions.\""
+     }
+    }
+   ]
+  },
+  {
+   "id": 10116,
+   "hash": "06e194e772a9ed70",
+   "card": {
+    "question": "가로세로 네 칸짜리 판에서 빈칸 하나를 이용해 번호가 붙은 조각 열다섯 개를 움직이는 퍼즐은 무엇일까요?",
+    "answer": "15 퍼즐",
+    "also": [
+     "피프틴 퍼즐",
+     "슬라이딩 퍼즐"
+    ],
+    "hint": "1880년 미국에서 크게 유행한 놀이입니다.",
+    "explain": "15 퍼즐은 샘 로이드가 자신이 발명했다고 주장한 놀이입니다. 실제로 로이드는 퍼즐의 발명에도 초기 유행에도 관여하지 않았습니다.",
+    "path": "스포츠·게임 > 보드게임·카드게임 > 퍼즐",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "both",
+     "issues": [
+      {
+       "key": "Q9",
+       "text": "",
+       "why": "질문의 조각 수 \"열다섯\"에 갈래말 \"퍼즐\"만 붙이면 정답 / 모자란 단서: 조각 수를 말하지 않고 모양 · 놀이 방식으로 묻는 단서 / 열다섯 + 퍼즐 → 15 퍼즐",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "differ": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "유행 연도와 나라는 답을 모르는 사람을 이름으로 데려가지 않는다",
+       "by": "A"
+      },
+      {
+       "key": "broad",
+       "text": "",
+       "why": "1880년 미국에서 유행했다는 연대는 그 시절 다른 놀이에도 맞고 이름으로 이어지지 않는다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "explain"
+   ],
+   "finalAnswers": [
+    "15 퍼즐",
+    "피프틴 퍼즐"
+   ],
+   "values": {
+    "removeAlso": [
+     "슬라이딩 퍼즐"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "4×4 틀의 번호 조각 15개와 빈칸 하나",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "4×4 틀의 번호 조각 15개와 빈칸 하나",
+       "url": "https://en.wikipedia.org/w/index.php?title=15_puzzle&action=raw",
+       "quote": "It has 15 square tiles numbered 1 to 15 in a frame that is 4 tile positions high"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://www.jaapsch.net/puzzles/fifteen.htm",
+      "quote": "containing 15 square tiles and one open space in a 4x4"
+     }
+    },
+    {
+     "at": "rel",
+     "text": "그 퍼즐의 이름이 15 퍼즐",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "그 퍼즐의 이름이 15 퍼즐",
+       "url": "https://en.wikipedia.org/w/index.php?title=15_puzzle&action=raw",
+       "quote": "The '''15 puzzle''' (also called '''Gem Puzzle'''"
+      }
+     ],
+     "line": {
+      "key": "rel2",
+      "v": "ok",
+      "url": "https://www.jaapsch.net/puzzles/fifteen.htm",
+      "quote": "The standard sliding piece puzzle is often called the 15-puzzle."
+     }
+    },
+    {
+     "at": "hint",
+     "text": "1880년 미국에서 크게 유행",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1880년 미국에서 크게 유행",
+       "url": "https://en.wikipedia.org/w/index.php?title=15_puzzle&action=raw",
+       "quote": "became a [[Fad|craze]] in the U.S."
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1880년 미국에서 유행",
+       "url": "https://en.wikipedia.org/w/index.php?title=15_puzzle&action=raw",
+       "quote": "The game became a [[Fad|craze]] in the U.S."
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://mathworld.wolfram.com/15Puzzle.html",
+      "quote": "puzzle began in January 1880 in the United States"
+     }
+    },
+    {
+     "at": "rel",
+     "text": "그 퍼즐이 15 퍼즐",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "그 퍼즐이 15 퍼즐",
+       "url": "https://en.wikipedia.org/w/index.php?title=15_puzzle&action=raw",
+       "quote": "The '''15 puzzle''' (also called '''Gem Puzzle'''"
+      }
+     ],
+     "line": {
+      "key": "rel7",
+      "v": "ok",
+      "url": "https://www.jaapsch.net/puzzles/fifteen.htm",
+      "quote": "The standard sliding piece puzzle is often called the 15-puzzle."
+     }
+    }
+   ]
+  },
+  {
+   "id": 9607,
+   "hash": "fcd6e0b2953d482d",
+   "card": {
+    "question": "속도와 높이와 힘에서 더 나아지자는 뜻의 라틴어 세 낱말로 출발한 국제 스포츠 대회의 공식 문구는 무엇일까요?",
+    "answer": "올림픽 표어",
+    "also": [
+     "올림픽 모토",
+     "올림픽 구호",
+     "올림픽 슬로건",
+     "더 빠르게 더 높게 더 힘차게",
+     "더 빠르게 더 높게 더 강하게",
+     "더 빠르게 더 높게 더 강하게 함께",
+     "시티우스 알티우스 포르티우스",
+     "더 빨리 더 높이 더 힘차게"
+    ],
+    "hint": "2021년에는 연대의 뜻을 담은 낱말 하나가 뒤에 붙었습니다.",
+    "explain": "올림픽 표어의 첫 세 낱말은 학교 체육 행사 개회식에서 나왔습니다. 1891년 도미니크회 사제 앙리 디동이 처음 말했고, 현장에 있던 쿠베르탱이 1894년 올림픽 운동을 시작하며 표어로 채택했습니다.",
+    "path": "스포츠·게임 > 올림픽·국제대회 > 올림픽 상징·의례",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "both",
+     "issues": [
+      {
+       "key": "Q5",
+       "text": "",
+       "why": "\"국제 스포츠 대회의 공식 문구는 무엇\"이라고 물어 푸는 사람은 문구 자체를 답하게 되는데(가림 답 둘 다 라틴어 문구) 대표 정답은 그 이름이다 / 모자란 단서: 문구 자체를 답하는지 그 문구의 이름을 답하는지",
+       "by": "AB"
+      },
+      {
+       "key": "범위",
+       "by": "arb",
+       "text": "",
+       "why": "묻는 말을 \"이 공식 문구를 무엇이라고 부를까요\"처럼 문구의 이름을 묻는 꼴로 고침"
+      }
+     ],
+     "mustChange": true
+    },
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "2021년에 낱말 하나가 붙었다는 연혁은 답을 모르는 사람에게 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "explain"
+   ],
+   "finalAnswers": [
+    "올림픽 표어",
+    "올림픽 모토",
+    "올림픽 구호",
+    "더 빠르게 더 높게 더 힘차게",
+    "더 빠르게 더 높게 더 강하게",
+    "더 빠르게 더 높게 더 강하게 함께",
+    "시티우스 알티우스 포르티우스",
+    "더 빨리 더 높이 더 힘차게",
+    "Citius, Altius, Fortius"
+   ],
+   "values": {
+    "addAlso": [
+     "Citius, Altius, Fortius"
+    ],
+    "removeAlso": [
+     "올림픽 슬로건"
+    ]
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "2021년 함께(연대) 낱말 추가",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "2021년 함께(연대) 낱말 추가",
+       "url": "https://en.wikipedia.org/w/index.php?title=Olympic_symbols&action=raw",
+       "quote": "the IOC approved the addition of the word \"together\""
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2021년 함께라는 낱말 추가",
+       "url": "https://en.wikipedia.org/w/index.php?title=Olympic_symbols&action=raw",
+       "quote": "In 2021, the IOC approved the addition of the word \"together\""
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://olympics.com/ioc/faq/olympic-symbol-and-identity/what-is-the-olympic-motto",
+      "quote": "On the 20th of July 2021, the Session of the International Olympic Committee approved a change in the Olympic motto"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1891년 디동이 학교 체육 대회에서 처음 씀",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1891년 디동이 학교 체육 대회에서 처음 씀",
+       "url": "https://en.wikipedia.org/w/index.php?title=Henri_Didon&action=raw",
+       "quote": "for an 1891 youth sports competition he organized"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1891년 디동의 청소년 체육 대회 · 쿠베르탱이 함께함",
+       "url": "https://en.wikipedia.org/w/index.php?title=Henri_Didon&action=raw",
+       "quote": "for an 1891 youth sports competition he organized in [[Arcueil]] and that his friend [[Pierre de Coubertin]] was assisting."
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://olympics.com/ioc/faq/olympic-symbol-and-identity/what-is-the-olympic-motto",
+      "quote": "The original motto was first expressed by the Dominican priest Henri Didon in the opening ceremony of a school sports event in 1891."
+     }
+    },
+    {
+     "at": "exp",
+     "text": "개회식에서 처음 말함",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "개회식에서 처음 말함"
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "ok",
+      "url": "https://olympics.com/ioc/faq/olympic-symbol-and-identity/what-is-the-olympic-motto",
+      "quote": "The original motto was first expressed by the Dominican priest Henri Didon in the opening ceremony of a school sports event in 1891."
+     }
+    },
+    {
+     "at": "exp",
+     "text": "학교 체육 행사 개회식에서 나왔다",
+     "ev": [
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "학교 체육 행사 개회식에서 나왔다"
+      }
+     ],
+     "line": {
+      "key": "exp7",
+      "v": "ok",
+      "url": "https://olympics.com/ioc/faq/olympic-symbol-and-identity/what-is-the-olympic-motto",
+      "quote": "The original motto was first expressed by the Dominican priest Henri Didon in the opening ceremony of a school sports event in 1891."
+     }
+    }
+   ]
+  },
+  {
+   "id": 12923,
+   "hash": "6be565363a4bbba4",
+   "card": {
+    "question": "체스에서 같은 형태가 세 번 나타나면 무승부가 되는 규칙은 무엇일까요?",
+    "answer": "동형반복",
+    "also": [
+     "삼회 동형 반복",
+     "3회 동형반복",
+     "삼중 반복",
+     "3회 반복 무승부",
+     "쓰리폴드 레피티션"
+    ],
+    "hint": "일본 장기에서는 같은 국면이 네 번 나오면 비긴 뒤 선후를 바꿔 다시 둡니다.",
+    "explain": "동형반복에서는 말의 위치만으로 같은 상황인지 판단하기 어렵습니다. 배치는 같아도 왕과 룩을 함께 옮기는 캐슬링을 할 수 있는지가 달라질 수 있기 때문입니다.",
+    "path": "스포츠·게임 > 보드게임·카드게임 > 체스",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "differ": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "다른 놀이의 반복 횟수와 재대국 방식은 이름을 떠올리게 하지 않는다",
+       "by": "A"
+      },
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "같은 국면이 여러 번 나오면 비긴다는 질문의 말을 일본 장기의 횟수로 바꿔 말했다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "동형반복",
+    "삼회 동형 반복",
+    "3회 동형반복",
+    "삼중 반복",
+    "3회 반복 무승부",
+    "쓰리폴드 레피티션"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "같은 형태 3회 반복이면 무승부",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "같은 형태 3회 반복이면 무승부",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8F%99%ED%98%95%EB%B0%98%EB%B3%B5&action=raw",
+       "quote": "3회의 같은 형태가 반복되면 [[무승부 (체스)|무승부]]가 된다"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Threefold_repetition&action=raw",
+      "quote": "a player may claim a [[draw (chess)|draw]] if the same position occurs three times during the game"
+     }
+    }
+   ]
+  },
+  {
+   "id": 10077,
+   "hash": "665710ca601a5f33",
+   "card": {
+    "question": "오늘날 올림픽에서 3위에 오른 선수나 팀이 받는 메달은 무엇일까요?",
+    "answer": "동메달",
+    "also": [
+     "동메달(동메달)",
+     "청동 메달"
+    ],
+    "hint": "1896년 대회에서는 3위에게 주는 메달이 따로 없었습니다.",
+    "explain": "1896년 아테네 대회에서 동메달의 주인은 준우승자였습니다. 당시에는 금메달이 너무 비싸다고 여겨 우승자에게 은메달을 주었습니다.",
+    "path": "스포츠·게임 > 올림픽·국제대회 > 올림픽 상징·의례",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "첫 대회의 시상 방식은 3위 메달의 이름을 새로 떠올리게 하지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "동메달",
+    "청동 메달",
+    "브론즈 메달"
+   ],
+   "values": {
+    "addAlso": [
+     "브론즈 메달"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "3위에게 주는 메달",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "3위에게 주는 메달",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8F%99%EB%A9%94%EB%8B%AC&action=raw",
+       "quote": "세 번째로 높은 업적을 달성한 사람에게 주는"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%98%AC%EB%A6%BC%ED%94%BD_%EB%A9%94%EB%8B%AC&action=raw",
+      "quote": "1, 2, 3등에게 금, 은, 동메달을 순서대로 수여하는 관습"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "금이 비싸다고 여겨 은메달을 줌",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "금이 비싸다고 여겨 은메달을 줌"
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "금메달이 너무 비싸다고 여겨 은메달을 줌"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://www.dictionary.com/articles/olympic-medals",
+      "quote": "winners received silver medals and olive branches (there wasn’t enough money to mint gold ones)",
+      "gist": "금을 만들 돈이 모자라 우승자에게 은메달"
+     }
+    },
+    {
+     "at": "q",
+     "text": "3위 메달",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "3위 메달",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8F%99%EB%A9%94%EB%8B%AC&action=raw",
+       "quote": "세 번째로 높은 업적을 달성한 사람에게 주는 [[메달]]이다."
+      }
+     ],
+     "line": {
+      "key": "q6",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%98%AC%EB%A6%BC%ED%94%BD_%EB%A9%94%EB%8B%AC&action=raw",
+      "quote": "1, 2, 3등에게 금, 은, 동메달을 순서대로 수여하는 관습"
+     }
+    },
+    {
+     "at": "rel",
+     "text": "올림픽 3위가 동메달",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "올림픽 3위가 동메달",
+       "url": "https://en.wikipedia.org/w/index.php?title=Olympic_medal&action=raw",
+       "quote": "awarded to first, second, and third place, respectively."
+      }
+     ],
+     "line": {
+      "key": "rel7",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%98%AC%EB%A6%BC%ED%94%BD_%EB%A9%94%EB%8B%AC&action=raw",
+      "quote": "1, 2, 3등에게 금, 은, 동메달을 순서대로 수여하는 관습"
+     }
+    }
+   ]
+  },
+  {
+   "id": 6716,
+   "hash": "76ce69f97dc17cdc",
+   "card": {
+    "question": "판 하나에 두 발을 묶고 눈 비탈을 내려오며, 1998년 나가노에서 처음 올림픽 종목이 된 스포츠는 무엇일까요?",
+    "answer": "스노보드",
+    "also": [
+     "스노우보드",
+     "스노보딩"
+    ],
+    "hint": "한국의 이상호가 2018년 평행대회전에서 은메달을 땄습니다.",
+    "explain": "나가노 금메달리스트 레바글리아티는 대마 성분 검출로 실격됐다가 메달을 되찾았습니다. 당시 대마가 IOC 금지 약물 목록에 없었기 때문입니다.",
+    "path": "스포츠·게임 > 올림픽·국제대회 > 동계 올림픽",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "both",
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "한 선수의 대마 검출 뒷이야기뿐이라 정답인 종목에 대해 새로 얻는 것보다 곁가지가 길다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "스노보드",
+    "스노우보드",
+    "스노보딩"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "1998년 동계 올림픽 정식 종목",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1998년 동계 올림픽 정식 종목",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8A%A4%EB%85%B8%EB%B3%B4%EB%93%9C&action=raw",
+       "quote": "[[1998년 동계 올림픽]]에서 정식 종목으로 채택"
+      }
+     ],
+     "line": {
+      "key": "q2",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Snowboarding_at_the_1998_Winter_Olympics&action=raw",
+      "quote": "This was the first Olympic appearance of snowboarding."
+     }
+    },
+    {
+     "at": "hint",
+     "text": "이상호 2018 평행대회전 은메달",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "이상호 2018 평행대회전 은메달",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%B4%EC%83%81%ED%98%B8_(%EC%8A%A4%EB%85%B8%EB%B3%B4%EB%93%9C_%EC%84%A0%EC%88%98)&action=raw",
+       "quote": "{{은메달|[[2018년 동계 올림픽|2018 평창]]"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "이상호 2018 평행대회전 은메달",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%B4%EC%83%81%ED%98%B8_(%EC%8A%A4%EB%85%B8%EB%B3%B4%EB%93%9C_%EC%84%A0%EC%88%98)&action=raw",
+       "quote": "본선에서는 2위를 차지해 은메달을 획득했다."
+      }
+     ],
+     "line": {
+      "key": "hint4",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Lee_Sang-ho_(snowboarder)&action=raw",
+      "quote": "where he won a silver medal in [[Snowboarding at the 2018 Winter Olympics – Men's parallel giant slalom|parallel giant slalom]]"
+     }
+    },
+    {
+     "at": "q",
+     "text": "1998 나가노 정식 종목",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1998 나가노 정식 종목",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8A%A4%EB%85%B8%EB%B3%B4%EB%93%9C&action=raw",
+       "quote": "[[1998년 동계 올림픽]]에서 정식 종목으로 채택될 정도로 성장한다."
+      }
+     ],
+     "line": {
+      "key": "q7",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Snowboarding_at_the_1998_Winter_Olympics&action=raw",
+      "quote": "This was the first Olympic appearance of snowboarding.",
+      "gist": "1998 나가노 동계 올림픽"
+     }
+    }
+   ]
+  },
+  {
+   "id": 4384,
+   "hash": "2338ea7e7a8b756f",
+   "card": {
+    "question": "미국 포커의 파란색 칩에서 이름을 딴 말로, 신뢰도 높은 회사의 주식을 가리키는 증권 용어는 무엇일까요?",
+    "answer": "블루칩",
+    "also": [],
+    "hint": "호황과 불황 모두에서 이익을 내는 능력으로 전국적 평판을 가진 회사의 주식입니다.",
+    "explain": "다우존스에는 1920년대 직원 올리버 깅골드가 주당 200~250달러가 넘는 거래를 보고 이 표현을 썼다는 이야기가 전합니다.",
+    "path": "인문·사회 > 경제·금융 상식 > 금융 상품·시장",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "\"신뢰도 높은 회사의 주식\"을 길게 풀어 말한 것이라 새 장면이 없다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "both",
+     "issues": [
+      {
+       "key": "voice",
+       "text": "이 표현을 썼다는 이야기가 전합니다",
+       "why": "널리 도는 설은 \"~라는 이야기도 있습니다\"로, 문장의 \"다우존스에는\"과도 맞물리지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "블루칩"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "1920년대 깅골드의 표현이라는 사내 전승",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1920년대 깅골드의 표현이라는 사내 전승",
+       "url": "https://en.wikipedia.org/w/index.php?title=Blue_chip_(stock_market)&action=raw",
+       "quote": "this sense extension was coined by Oliver Gingold"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1920년대 깅골드가 썼다는 사내 전승",
+       "url": "https://en.wikipedia.org/w/index.php?title=Blue_chip_(stock_market)&action=raw",
+       "quote": "this sense extension was coined by Oliver Gingold"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://investing.interactiveadvisors.com/?p=32699",
+      "quote": "is widely credited with coining the term in the early 1920s. According to one account"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "주당 200~250달러 거래를 보고",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "주당 200~250달러 거래를 보고",
+       "url": "https://en.wikipedia.org/w/index.php?title=Blue_chip_(stock_market)&action=raw",
+       "quote": "Noticing several trades at $200 or $250 a share or more"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "주당 200~250달러",
+       "url": "https://en.wikipedia.org/w/index.php?title=Blue_chip_(stock_market)&action=raw",
+       "quote": "Noticing several trades at $200 or $250 a share or more"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "single",
+      "gist": "interactiveadvisors 는 \"200달러 넘는\" 거래만 말하고 250은 없음. barrypopik 은 위키 글을 옮긴 것. fool · slate · encyclopedia.com · capital.com · straightdope 에 해당 대목 없음"
+     }
+    }
+   ]
+  },
+  {
+   "id": 5720,
+   "hash": "54aeeb23fec51241",
+   "card": {
+    "question": "체스에서 체크를 당하지 않았지만 자기 차례에 둘 수 있는 수가 하나도 없어 무승부가 되는 상황은 무엇일까요?",
+    "answer": "스테일메이트",
+    "also": [],
+    "hint": "19세기에 들어서야 오늘날과 같은 규칙이 굳어졌습니다.",
+    "explain": "잉글랜드에서는 한때 이 상황을 만든 쪽이 졌습니다. 스페인에서는 같은 상황을 이긴 것으로 쳤지만 판돈은 절반만 받을 수 있었습니다.",
+    "path": "스포츠·게임 > 보드게임·카드게임 > 체스",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "differ": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "규칙이 굳은 시기는 이름으로 이어지지 않는다",
+       "by": "A"
+      },
+      {
+       "key": "broad",
+       "text": "",
+       "why": "19세기에 규칙이 굳었다는 연대만으로는 어떤 규칙에도 맞는다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "스테일메이트"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "19세기에 규칙이 굳음",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "19세기에 규칙이 굳음",
+       "url": "https://en.wikipedia.org/w/index.php?title=Stalemate&action=raw",
+       "quote": "was standardized as a draw in the 19th century"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "19세기에 규칙이 굳음",
+       "url": "https://en.wikipedia.org/w/index.php?title=Stalemate&action=raw",
+       "quote": "the stalemate rule for Western chess was not standardized as a draw until the 19th century"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://en.chessbase.com/post/who-needs-stalemate-let-s-abolish-it-",
+      "quote": "it was changed to be a draw in the 19th century"
+     }
+    }
+   ]
+  },
+  {
+   "id": 6715,
+   "hash": "dd7f6c2ce5c0d143",
+   "card": {
+    "question": "올림픽 스노보드 하프파이프 금메달을 세 번 땄으며, 빨간 머리로 ‘날아다니는 토마토’라 불린 선수는 누구일까요?",
+    "answer": "숀 화이트",
+    "also": [
+     "션 화이트"
+    ],
+    "hint": "록 밴드 ‘배드 띵스’에서 기타를 연주했습니다.",
+    "explain": "선천성 심장 질환으로 한 살이 되기 전에 두 차례 심장 수술을 받았습니다. 훗날 여름과 겨울 X게임에서 서로 다른 종목으로 모두 우승한 첫 선수가 됐습니다.",
+    "path": "스포츠·게임 > 올림픽·국제대회 > 동계 올림픽",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "밴드에서 기타를 친 일화는 선수 이름을 떠올리게 하지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "숀 화이트",
+    "션 화이트"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "여름 · 겨울 X게임 다른 종목 첫 우승",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "여름 · 겨울 X게임 다른 종목 첫 우승",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%88%80_%ED%99%94%EC%9D%B4%ED%8A%B8&action=raw",
+       "quote": "동하계 대회에서 모두 우승을 거둔 최초의 선수"
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Shaun_White&action=raw",
+      "quote": "was the first person to compete in and win both the Summer and Winter X Games in two different sports"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "동하계 X게임 모두 우승한 첫 선수",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "동하계 X게임 모두 우승한 첫 선수",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%88%80_%ED%99%94%EC%9D%B4%ED%8A%B8&action=raw",
+       "quote": "동하계 대회에서 모두 우승을 거둔 최초의 선수로 등극했다."
+      }
+     ],
+     "line": {
+      "key": "exp9",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Shaun_White&action=raw",
+      "quote": "was the first person to compete in and win both the Summer and Winter X Games in two different sports"
+     }
+    }
+   ]
+  }
+ ]
+}
