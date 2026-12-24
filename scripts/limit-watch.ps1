@@ -31,7 +31,7 @@ param(
   [string]$ResumeDir = '',
   [int]$SettleSec = 20,
   # R158 3: windows that may "stop by themselves" on the grace notice, and the prefix of their end commit ("R157 <end>")
-  [string]$RoundPrefix = 'Main=R,Gen=G,Verify=V',
+  [string]$RoundPrefix = 'Main=R,Gen=G,Gen2=G,Verify=V,Verify2=V,Verify3=V',
   [string]$GitDir = ''
 )
 $repo = Split-Path -Parent $PSScriptRoot
@@ -203,7 +203,7 @@ foreach ($kv in ($RoundPrefix -split ',')) { $p = $kv -split '='; if ($p.Count -
 function Get-RoundDone([string]$w, [datetime]$since) {
   if (-not $prefixOf.ContainsKey($w)) { return 'n/a' }
   $gd = $(if ($GitDir) { $GitDir } else { $repo })
-  try { $r = (& node (Join-Path $PSScriptRoot 'limit-watch\round-done.mjs') $prefixOf[$w] $since.ToString('s') $gd 2>$null | Out-String).Trim() } catch { $r = '' }
+  try { $r = (& node (Join-Path $PSScriptRoot 'limit-watch\round-done.mjs') $w $gd 2>$null | Out-String).Trim() } catch { $r = '' }
   if ($r -like 'done*') { return 'done' }
   if ($r -eq 'open') { return 'open' }
   return 'unknown'   # cannot tell - treated as finished (left alone)
