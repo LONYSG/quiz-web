@@ -1,6 +1,6 @@
 // ★★★ R147 2부 2-2 — 제보: 처리 안 됨(기본) · 전부 · 종류 거르기 · 글 찾기 · [처리 표시](메모 필수 · 여러 줄) · [처리 풀기]
 import { useState } from 'react';
-import { feedbackReasonLabel } from '@quiz/shared';
+import { FEEDBACK_ADOPT_POINTS, feedbackReasonLabel } from '@quiz/shared';
 import { ApiError, get, post, when } from '../api.js';
 import { A, Ask, Badge, Page, Result, usePoll } from '../ui.js';
 
@@ -12,6 +12,7 @@ interface Rep {
   reasons: string[];
   screen: string;
   handled_at: string | null;
+  adopted_at: string | null;
   note: string | null;
   game_id: string | null;
   account_id: string | null;
@@ -48,6 +49,7 @@ export function Reports() {
   const [picked, setPicked] = useState<Set<string>>(new Set());
   const [ask, setAsk] = useState<null | 'handle' | 'undo'>(null);
   const [note, setNote] = useState('');
+  const [adopt, setAdopt] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const qs = new URLSearchParams({ all: all ? '1' : '', kind, q: qq });
   const d = usePoll(() => get<{ rows: Rep[]; open: number }>(`/api/reports?${qs}`), 0, [qs.toString()]);
@@ -66,10 +68,12 @@ export function Reports() {
         ids: [...picked],
         note,
         undo,
+        adopt: !undo && adopt,
       });
       setMsg({ ok: true, text: r.message });
       setPicked(new Set());
       setNote('');
+      setAdopt(false);
       d.reload();
     } catch (e) {
       setMsg({ ok: false, text: (e as ApiError).message });
@@ -126,7 +130,7 @@ export function Reports() {
                   <Badge k={k!}>{kl}</Badge> <span className="dim">{KLABEL[r.kind] ?? r.kind}</span> <span className="mono dim">#{r.id}</span> {when(r.created_at)}{' '}
                   {r.handled_at ? (
                     <span className="dim">
-                      · 처리 {when(r.handled_at, false)} {r.note}
+                      · 처리 {when(r.handled_at, false)}{r.adopted_at ? ' · 채택' : ''} {r.note}
                     </span>
                   ) : null}
                 </p>
@@ -190,13 +194,23 @@ export function Reports() {
       {ask === 'handle' && (
         <Ask
           title={`제보 ${picked.size}건을 처리로 표시할까요?`}
-          note={<input placeholder="메모(필수 · 200자 · 예: R148 반영)" value={note} maxLength={200} onChange={(e) => setNote(e.target.value)} data-qa-handle-note />}
+          note={
+            <>
+              <input placeholder="메모(필수 · 200자 · 예: R148 반영)" value={note} maxLength={200} onChange={(e) => setNote(e.target.value)} data-qa-handle-note />
+              <label className="qa-adopt">
+                <input type="checkbox" checked={adopt} onChange={(e) => setAdopt(e.target.checked)} data-qa-handle-adopt /> 채택 — 낸 사람에게 제보마다 {FEEDBACK_ADOPT_POINTS}P
+              </label>
+            </>
+          }
           label="처리 표시"
           onOk={() => (note.trim() ? void run(false) : setMsg({ ok: false, text: '메모를 적어 주세요' }))}
-          onCancel={() => setAsk(null)}
+          onCancel={() => {
+            setAsk(null);
+            setAdopt(false);
+          }}
         />
       )}
-      {ask === 'undo' && <Ask title={`제보 ${picked.size}건의 처리 표시를 풀까요?`} label="풀기" onOk={() => void run(true)} onCancel={() => setAsk(null)} />}
+      {ask === 'undo' && <Ask title={`제보 ${picked.size}건의 처리 표시를 풀까요?`} note="채택으로 준 포인트도 되돌려요" label="풀기" onOk={() => void run(true)} onCancel={() => setAsk(null)} />}
     </Page>
   );
 }

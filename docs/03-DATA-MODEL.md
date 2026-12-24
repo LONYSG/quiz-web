@@ -388,6 +388,7 @@ DB가 로컬에만 있으므로 **이것이 유일한 안전장치다.**
 | 표 · 열 | 형식 | 규칙 |
 |---------|------|------|
 | `point_grants` | id bigserial · account_id FK(계정 지우면 같이) · amount int > 0 · reason text('feedback_adopted' · 'feedback_monthly_top' · 'admin') · ref_type text null('question_feedback') · ref_id bigint null · note text null(≤200 — 운영자 메모 · 화면에 안 나감) · created_at · **seen_at** null · 인덱스 (account_id, created_at) | **사람이 스크립트로만 쓴다**(`npm run feedback:adopt` · `points:grant`) · 서버는 seen_at 만 적는다(POST /api/me/grants/claim — 로그인 뒤 토스트 한 번) · 지우지 않는다 |
+| `app_reports` + (R177 / 0054) | **adopted_at** timestamptz null · **adopted_grant_id** FK point_grants null | 앱 제보 채택 = 처리 표시 + 제보마다 5P 지급(reason 'feedback_adopted' · ref_type `'app_report'` · ref_id = 제보 번호) + 두 칸, 한 트랜잭션 · 부분 유일 색인 `point_grants_app_report_uq (ref_id) WHERE ref_type = 'app_report'` 가 두 번 가는 것을 막음 · 되돌리기는 함수 `report_adopt_revoke(ids)` 가 그 지급 줄만 지움 · 규칙 한 곳 = `shared/src/reportAdopt.ts`(스크립트 · 관리 페이지) · 카이지 83건은 묶음 지급 #543 하나를 가리킴 |
 | `question_feedback` + | **adopted_at** timestamptz null · **adopted_grant_id** FK point_grants null(지급 지우면 null) | 채택 = 한 트랜잭션(지급 행 + 두 칸) · 이미 채택이면 거부 |
 - ★ 포인트 = answer_events.accepted 수 + minigame_rewards 합 + **point_grants 합** − point_spends 합(server/src/db/points.ts POINTS_SQL 넷째 항). 전적 · 업적은 minigame_rewards 만 읽는다(지급은 전적이 아니다).
 - ★ 이관(0023): 2026-10-21 수동 지급을 넣은 가짜 미니게임 판(minigame_key 'admin-grant' · #274 · #463 · #466 → 70 · 200 · 200)을 point_grants('admin' · seen_at 채움)로 옮기고 그 판을 지웠다 — 잔액 그대로(123qwe 97 · yuja0218 2).

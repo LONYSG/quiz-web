@@ -32,7 +32,7 @@ export function grantToastText(grants: readonly Grant[]): { title: string; detai
   if (adopted.length === grants.length) {
     return {
       title: adopted.length === 1 ? `제보가 채택됐어요 +${total}P` : `제보 ${adopted.length}건이 채택됐어요 +${total}P`,
-      detail: adopted.length === 1 ? qText : `${qText}${qText ? ' 외' : ''} — 고마워요!`,
+      detail: adopted.length === 1 ? qText : qText ? `${qText} 외 — 고마워요!` : '고마워요!',
     };
   }
   const parts = [

@@ -100,7 +100,7 @@
 | POST `/api/accounts/grant/preview` → `/api/accounts/grant` | 쓰기 | point_grants INSERT(규칙 = adminRules.grantProblem · bot 거절) | 사람마다 "누구 +N · 까닭 · 전 → 후 · 메모" |
 | POST `/api/accounts/:id/reset-password` | 쓰기 | accounts(password_hash · must_change_password) · sessions DELETE · 안쪽 API kick | 발급 · 세션 · 접속 수(★ 임시 비밀번호는 응답에만 · 기록 없음) |
 | POST `/api/accounts/:id/friend` `tag` `suspend` `unsuspend` `kick` | 쓰기 | accounts 정한 열 · sessions · 안쪽 API kick | 전 → 후 · 메모 · 까닭 |
-| GET `/api/reports` · POST `/api/reports/handle` | 읽기 / 쓰기 | app_reports(handled_at · note) | 건수 · 메모 |
+| GET `/api/reports` · POST `/api/reports/handle` | 읽기 / 쓰기 | app_reports(handled_at · note) · R177 채택 칸을 켜면(`adopt: true`) 제보마다 5P 지급 + adopted 두 칸 · 풀기는 준 포인트도 되돌림(`shared/src/reportAdopt.ts`) | 건수 · 사람별 포인트 · 메모 |
 | GET `/api/questions/summary` `search` `:id` | 읽기 | questions · categories · question_answers · game_questions · answer_events · solo_answers · video_questions | — |
 | GET `/api/stats?days=7|30|90|custom&from&to&n` | 읽기 | 위 표들(통계 묻기 9개 함께) | — |
 | GET `/api/audit` | 읽기 | admin_audit | — |
@@ -129,7 +129,7 @@
 | 리눅스 사용자 | `quizadmin`(시스템 · 암호 잠금 · 셸은 데스크탑 일꾼의 강제 명령용) |
 | 환경 파일 | `/etc/quizdojang/admin.env`(root:quizadmin 640 · ADMIN_DATABASE_URL · ADMIN_INTERNAL_SECRET · ADMIN_SESSION_SECRET · ADMIN_HOSTS · ADMIN_PORT 4040 · ADMIN_HOST 127.0.0.1 · ADMIN_GAME_URL · ADMIN_DATA_DIR · ADMIN_DESKTOP_MAC) |
 | 게임 서버 .env 에 더하는 것 | `ADMIN_INTERNAL_SECRET`(같은 값) · `ADMIN_HOSTNAME=admin.quizdojang.com` → 게임 서버 다시 켜야 안쪽 API 가 열림 |
-| DB 역할 `quiz_admin`(`ops/server/admin-role.sql`) | 읽기 = 모든 표 · 쓰기 = point_grants INSERT · accounts(password_hash · must_change_password · updated_at · is_friend · stat_exclude* · suspended*) UPDATE · sessions DELETE · app_reports(handled_at · note) UPDATE · admin_auth · admin_sessions · site_notice · admin_audit(INSERT · SELECT 만) · 연결 5 |
+| DB 역할 `quiz_admin`(`ops/server/admin-role.sql`) | 읽기 = 모든 표 · 쓰기 = point_grants INSERT · accounts(password_hash · must_change_password · updated_at · is_friend · stat_exclude* · suspended*) UPDATE · sessions DELETE · app_reports(handled_at · note · adopted_at · adopted_grant_id) UPDATE · 함수 report_adopt_revoke(채택 지급 줄만 지움) · admin_auth · admin_sessions · site_notice · admin_audit(INSERT · SELECT 만) · 연결 5 |
 | sudo(`/etc/sudoers.d/quizdojang-admin` · 인자까지 고정 9줄 = `admin/src/commands.ts` 표 · 단위 시험이 둘을 견줌) | 도우미 `status-json` · `backups-json` · `wake-desktop` · `systemctl start --no-block quizdojang-backup-admin.service` · `systemctl is-active quizdojang-backup-admin.service` · `systemctl restart quizdojang` · `journalctl -u quizdojang|cloudflared|quizdojang-admin -n 200 --no-pager -o short-iso` |
 | 안쪽 API(게임 서버 `/internal/admin/*`) | 루프백 + 터널 머리 없음(CF-Connecting-IP · X-Forwarded-For · Forwarded · CF-Ray · X-Real-IP · True-Client-IP) + `x-admin-internal` 비밀값(32자 이상 · 상수 시간) — 하나라도 틀리면 없는 길과 같은 404 |
 | 데스크탑 일꾼 열쇠 | 서버 PC `~quizadmin/.ssh/authorized_keys` 한 줄 `command="/usr/bin/node /srv/quizdojang/current/admin/dist/agentRecv.js",restrict …` — 상태 넣기 · 할 일 받기 한 스크립트만 · 개인 열쇠는 데스크탑 밖으로 안 나감 · 지금 데스크탑의 실 서버 열쇠(quiz-desktop-to-server)는 쓰지 않는다 |

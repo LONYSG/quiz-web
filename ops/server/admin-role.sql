@@ -16,7 +16,9 @@ GRANT INSERT ON point_grants TO quiz_admin;
 GRANT USAGE ON SEQUENCE point_grants_id_seq TO quiz_admin;
 GRANT UPDATE (password_hash, must_change_password, updated_at, is_friend, stat_exclude, stat_exclude_note, stat_exclude_at, suspended_until, suspended_forever, suspended_note, suspended_at) ON accounts TO quiz_admin;
 GRANT DELETE ON sessions TO quiz_admin;
-GRANT UPDATE (handled_at, note) ON app_reports TO quiz_admin;
+GRANT UPDATE (handled_at, note, adopted_at, adopted_grant_id) ON app_reports TO quiz_admin;
+-- R177(0054) — 제보 채택 되돌리기: point_grants DELETE 대신 채택 지급 줄만 지우는 함수
+GRANT EXECUTE ON FUNCTION report_adopt_revoke(bigint[]) TO quiz_admin;
 GRANT SELECT, INSERT, UPDATE ON admin_auth TO quiz_admin;
 GRANT SELECT, INSERT, UPDATE, DELETE ON admin_sessions TO quiz_admin;
 GRANT USAGE ON SEQUENCE admin_sessions_id_seq TO quiz_admin;

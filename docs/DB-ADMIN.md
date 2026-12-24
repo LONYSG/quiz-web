@@ -318,7 +318,9 @@ SELECT a.login_id, g.amount, g.note, g.created_at, g.seen_at FROM point_grants g
 - ★ R063 — 로그인 전 제보는 계정 없이(닉네임 "(로그인 전)" · login_hint · ip_hash) · 기기 줄 "1536×864 @1.25 · 모니터 1920×1080".
 ```bash
 npm run reports:report -- --no-bots                 # 처리 안 된 것(최신순) → 콘솔 + tmp/app-reports.md · --all 전부 · --since 2026-10-23
-npm run reports:handle -- --id 12,13 --note "R062 반영" --yes     # 처리 표시(--undo 로 지움)
+npm run reports:handle -- --id 12,13 --note "R062 반영" --yes     # 처리 표시만(포인트 없음 · --undo 로 지움)
+npm run reports:handle -- --id 12,13 --adopt --note "G188 반영" --yes     # ★ R177 채택 = 처리 + 제보마다 5P(로그인 없는 제보는 처리만 · 봇 딱지와 이미 채택은 그 건만 거부)
+npm run reports:handle -- --id 12 --undo --yes     # 처리 · 채택 · 포인트 되돌림(이미 써서 잔액이 모자라면 전부 멈춤)
 ```
 ```sql
 SELECT r.id, r.created_at, a.nickname, r.kind, r.screen, r.game_id, r.question_id, r.minigame_key, r.minigame_item, r.reasons, r.text

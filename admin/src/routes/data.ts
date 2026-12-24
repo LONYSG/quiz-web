@@ -8,9 +8,12 @@ import type { Request } from 'express';
 import { hash, Algorithm } from '@node-rs/argon2';
 import {
   ADMIN_NOTE_MAX,
+  adoptReports,
+  adoptSummary,
   GRANT_REASON_LABEL,
   type GrantReason,
   grantProblem,
+  handleReports,
   hintCardsSql,
   hintVersionsSql,
   isHintStatSource,
@@ -18,7 +21,10 @@ import {
   isSuspended,
   makeTempPassword,
   parseLoginList,
+  readReports,
   requiredNoteProblem,
+  undoReports,
+  undoShortText,
 } from '@quiz/shared';
 import { type Act, type Deps, UserError } from '../app.js';
 import { ensureRecentBackup } from './ops.js';
@@ -347,7 +353,7 @@ export function dataRoutes(app: express.Express, d: Deps, act: Act): void {
     }
     const rows = (
       await db.query(
-        `SELECT r.id::text, r.created_at, r.kind, r.text, r.reasons, r.screen, r.handled_at, r.note, r.game_id::text, r.room_id,
+        `SELECT r.id::text, r.created_at, r.kind, r.text, r.reasons, r.screen, r.handled_at, r.adopted_at, r.note, r.game_id::text, r.room_id,
                 r.account_id::text, a.login_id, a.nickname, a.stat_exclude,
                 r.target_account_id::text, t.login_id AS target_login, t.nickname AS target_nickname, r.chat_excerpt, r.submitted_answers,
                 r.question_id::text, q.question_text, q.display_answer, q.difficulty_score AS grade, c.name_ko AS category
@@ -362,22 +368,28 @@ export function dataRoutes(app: express.Express, d: Deps, act: Act): void {
     res.json({ rows, open });
   });
   app.post('/api/reports/handle', async (req, res) => {
-    const ids = Array.isArray(req.body?.ids) ? (req.body.ids as unknown[]).map(String).filter((x) => /^\d{1,19}$/.test(x)) : [];
+    const ids = Array.isArray(req.body?.ids) ? (req.body.ids as unknown[]).map(String).filter((x) => /^\d{1,18}$/.test(x)) : [];
     const undo = req.body?.undo === true;
+    const adopt = !undo && req.body?.adopt === true;
     const note = String(req.body?.note ?? '');
     if (!ids.length) throw new UserError('제보를 골라 주세요');
     if (!undo) {
       const prob = requiredNoteProblem(note);
       if (prob) throw new UserError(prob);
     }
-    const found = (await db.query<{ id: string }>(`SELECT id::text FROM app_reports WHERE id = ANY($1::bigint[])`, [ids])).rows.map((r) => r.id);
-    const missing = ids.filter((x) => !found.includes(x));
+    const { missing } = await readReports(db, ids);
     if (missing.length) throw new UserError(`없는 제보: ${missing.join(', ')}`);
     await ensureRecentBackup(d, req);
-    const r = await act(req, undo ? '제보 처리 풀기' : '제보 처리 표시', `제보 ${ids.join(',')}`.slice(0, 200), async () => {
-      if (undo) await db.query(`UPDATE app_reports SET handled_at = NULL, note = NULL WHERE id = ANY($1::bigint[])`, [ids]);
-      else await db.query(`UPDATE app_reports SET handled_at = now(), note = $2 WHERE id = ANY($1::bigint[])`, [ids, note]);
-      return { summary: `${ids.length}건 ${undo ? '처리 풂' : `처리 · 메모 ${note}`}` };
+    const r = await act(req, undo ? '제보 처리 풀기' : adopt ? '제보 채택' : '제보 처리 표시', `제보 ${ids.join(',')}`.slice(0, 200), async () => {
+      // ★★★ R177 — 스크립트 reports-handle 과 같은 길(shared/src/reportAdopt.ts) · 한 트랜잭션
+      if (adopt) return { summary: `${adoptSummary(await db.tx((c) => adoptReports(c, ids, note)))} · 메모 ${note}` };
+      if (undo) {
+        const p = await db.tx((c) => undoReports(c, ids));
+        if (p.short.length) throw new UserError(undoShortText(p));
+        return { summary: `${ids.length}건 처리 풂${p.points ? ` · 채택 포인트 ${p.points}P 되돌림` : ''}${p.bundled.length ? ` · ${p.bundled.length}건은 묶음 지급이라 채택 그대로` : ''}` };
+      }
+      await handleReports(db, ids, note);
+      return { summary: `${ids.length}건 처리 · 메모 ${note}` };
     });
     res.json(r);
   });

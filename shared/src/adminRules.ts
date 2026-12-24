@@ -3,7 +3,7 @@
 //   docs/32 "거절 규칙은 기존 스크립트의 것을 그대로 · 규칙을 두 군데 적지 않는다"
 // =============================================================================
 
-/** 포인트 주기 까닭(채택 지급 feedback_adopted 는 입력이 없어진 기능 — 웹에서 만들지 않는다) */
+/** 포인트 주기 까닭(채택 지급 feedback_adopted 는 여기가 아니라 제보 처리에서 — reportAdopt.ts) */
 export const GRANT_REASONS = ['admin', 'feedback_monthly_top'] as const;
 export type GrantReason = (typeof GRANT_REASONS)[number];
 export const GRANT_REASON_LABEL: Record<GrantReason, string> = { admin: '운영자 지급', feedback_monthly_top: '이달의 제보왕' };
