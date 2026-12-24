@@ -1,0 +1,2100 @@
+{
+ "done": true,
+ "rev": "r4",
+ "batch": "handoff-10",
+ "cards": [
+  {
+   "rev": "r4",
+   "id": 4470,
+   "hash": "0a821bf56c34e755",
+   "grade": 3,
+   "path": "한국 > 한국사 > 고려",
+   "original": {
+    "question": "고려 숙종 때 윤관의 건의로 여진에 맞서려고 조직한 부대로, 기병·보병·승병을 따로 둔 군대는 무엇일까요?",
+    "answer": "별무반",
+    "also": [],
+    "hint": "고려의 기존 군제인 2군 6위와 별도로 편성한 부대입니다.",
+    "explain": "1104년 편성됐으며, 윤관은 1107년 이 부대를 이끌고 여진을 쳐 동북 9성을 쌓았습니다."
+   },
+   "answerScope": {
+    "kind": "고려의 군사 조직 이름",
+    "mustDistinguish": [
+     "2군 6위 — 기존 정규군, 새로 조직한 것이 아니다",
+     "삼별초 — 무신 정권 때의 군대"
+    ],
+    "finalAnswers": [
+     "별무반"
+    ]
+   },
+   "purpose": "이 답을 알면 윤관의 여진 정벌과 동북 9성을 설명할 때 어떤 군대로 싸웠는지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "숙종 때 윤관의 건의, 여진에 맞선 부대, 기병·보병·승병을 따로 둠"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1104년 편성, 1107년 윤관이 이끌고 여진을 쳐 동북 9성을 쌓음"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "leak",
+     "text": "\"2군 6위와 따로\"라는 말의 첫 글자가 답과 겹침",
+     "why": "\"2군 6위와 따로\"라는 말의 첫 글자가 답과 겹침",
+     "direction": "군제와 견주는 말을 모두 버리고 F1 의 안쪽 부대 이름(신기군·항마군)을 단서로",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "기병 부대는 신기군, 승병 부대는 항마군이라 불렀다(보병은 신보군)",
+     "scope": {
+      "who": "이 군대의 하위 부대",
+      "limit": "부대 이름"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "고려는 우수한 기병을 가진 여진군에게 싸워 지는 일이 보통이었고, 그 뒤 이 군대를 편성했다",
+     "scope": {
+      "who": "고려와 여진의 싸움",
+      "limit": "편성 전 상황"
+     },
+     "certainty": "fact",
+     "causal": "문서는 패배가 보통이었고 \"이리하여\" 1104년 편성했다고 적는다",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B3%84%EB%AC%B4%EB%B0%98&action=raw",
+     "quote": "신기군은 기병, 신보군은 보병, 항마군은 승병으로 편성하였으며"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B3%84%EB%AC%B4%EB%B0%98&action=raw",
+     "quote": "우수한 기병을 가진 여진군에게 패배하는 것이 보통이었다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "별무",
+     "별",
+     "별도",
+     "특별",
+     "무반"
+    ],
+    "paraphrase": [
+     "따로 둔 반",
+     "기존 군대와 나눠 만든 부대"
+    ],
+    "claims": [
+     "신기군에 말 가진 사람이 모두 들어갔다(이번에 확인 안 함)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 4481,
+   "hash": "1db44c1f5b678cba",
+   "grade": 3,
+   "path": "한국 > 한국사 > 개항기·일제강점기",
+   "original": {
+    "question": "1911년 일제가 신민회 등 항일 세력에 데라우치 총독 암살 모의 누명을 씌워 대거 체포한 사건은 무엇일까요?",
+    "answer": "105인 사건",
+    "also": [
+     "백오인 사건",
+     "신민회 사건"
+    ],
+    "hint": "처음 재판에서 실형을 선고받은 사람 수가 이름에 들어갑니다.",
+    "explain": "1심에서 유죄였던 105명 가운데 항소심에서는 99명이 무죄가 되고 6명만 유죄로 남았습니다."
+   },
+   "answerScope": {
+    "kind": "일제강점기의 탄압 사건 이름",
+    "mustDistinguish": [
+     "안악 사건(안명근 사건) — 1910년 말 황해도, 군자금 모금에서 시작",
+     "105인 사건 — 1911년 총독 암살 모의 누명"
+    ],
+    "finalAnswers": [
+     "105인 사건",
+     "백오인 사건",
+     "신민회 사건",
+     "데라우치 총독 모살 미수 사건"
+    ]
+   },
+   "purpose": "이 답을 알면 국권 피탈 직후 일제가 민족운동 세력을 어떻게 무너뜨렸는지 설명할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "처음 재판 실형 선고자 수가 이름에 들어감"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1심 105명 유죄, 항소심 99명 무죄·6명 유죄"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q9",
+     "text": "질문의 단체 이름이 인정 답을 그대로 잇게 함",
+     "why": "질문의 단체 이름이 인정 답을 그대로 잇게 함",
+     "direction": "단체 이름을 덜고 F2 의 \"서북 지방의 기독교인·지식인\"으로 탄압받은 쪽을 적는다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "1911년 조선총독부가 항일 세력에게 데라우치 총독 암살 모의 누명을 씌워 대거 체포했다",
+     "scope": {
+      "who": "1911년 사건",
+      "limit": "1911년"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "누명을 쓴 쪽은 서북 지방의 기독교인·부호·지식층 등이었다",
+     "scope": {
+      "who": "체포된 항일 세력",
+      "limit": "문서는 신민회도 함께 적지만 질문에서는 뺀다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=105%EC%9D%B8_%EC%82%AC%EA%B1%B4&action=raw",
+     "quote": "암살 모의 누명을 씌우고 대거 체포"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=105%EC%9D%B8_%EC%82%AC%EA%B1%B4&action=raw",
+     "quote": "[[서북 지방]]의 [[신민회]], [[기독교]], 부호, 지식층 등의 항일세력에게"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "105",
+     "백오",
+     "신민회",
+     "신민",
+     "모살 미수"
+    ],
+    "paraphrase": [
+     "백 다섯 명",
+     "새 백성의 모임"
+    ],
+    "claims": [
+     "고문 내용·규모(이번에 확인 안 함)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 4948,
+   "hash": "23436fb7aeb51395",
+   "grade": 2,
+   "path": "한국 > 한국 지리 > 섬·해안",
+   "original": {
+    "question": "우리나라에서 세 번째로 큰 섬으로, 천연기념물인 토종개로 알려진 섬은 어디일까요?",
+    "answer": "진도",
+    "also": [
+     "진도군"
+    ],
+    "hint": "첨찰산 기슭 쌍계사 옆에 상록수림이 있습니다.",
+    "explain": "진도에는 조선 말기 남종화의 대가 소치 허련이 조성한 운림산방이 있습니다. 허련은 말년에 이곳에 머물며 그림을 그리고 글을 썼습니다."
+   },
+   "answerScope": {
+    "kind": "우리나라의 섬 이름",
+    "mustDistinguish": [
+     "거제도 — 두 번째로 큰 섬",
+     "제주도 — 가장 큰 섬"
+    ],
+    "finalAnswers": [
+     "진도",
+     "진도군"
+    ]
+   },
+   "purpose": "이 답을 알면 명량해전의 울돌목이나 바닷길 축제가 어디 이야기인지 알 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "세 번째로 큰 섬, 천연기념물 토종개"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "허련의 운림산방, 말년에 머물며 그림과 글"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "첨찰산·쌍계사·상록수림은 답으로 이어지지 않음",
+     "why": "첨찰산·쌍계사·상록수림은 답으로 이어지지 않음",
+     "direction": "F1·F2 의 울돌목 명량해전, 또는 F3 의 바닷길이 갈라지는 장면 가운데 둘을 쓴다",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이 섬과 육지 사이에는 물살이 센 울돌목(명량해협)이 있다",
+     "scope": {
+      "who": "이 섬과 해남 쪽 육지 사이",
+      "limit": "가장 좁은 곳 350여m"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "울돌목은 이순신이 급류를 이용해 일본 함대와 싸운 명량해전의 현장이다",
+     "scope": {
+      "who": "1597년 명량해전",
+      "limit": "울돌목"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "이 섬 고군면 앞바다는 썰물 때 바다가 갈라진 듯 길이 드러나는 곳으로, 축제도 열린다",
+     "scope": {
+      "who": "고군면 금계리 앞바다와 모도 사이",
+      "limit": "저조 때"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A7%84%EB%8F%84_(%EC%84%AC)&action=raw",
+     "quote": "[[명량해협]](울돌목)에서 육지와 불과 350여m 떨어져 있으나 이곳은 물살이 세서"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%AA%85%EB%9F%89_%ED%95%B4%EC%A0%84&action=raw",
+     "quote": "조선군은 [[울돌목]]의 급류를 이용하여 일본 함대의 이동을 제한하고"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%94%EB%8B%A4_%EA%B0%88%EB%9D%BC%EC%A7%90_%ED%98%84%EC%83%81&action=raw",
+     "quote": "전라남도 진도군 고군면 금계리(회동리) 앞바다 - 전라남도 진도군 의신면 모도리 모도 ([[진도 신비의 바닷길 축제]])"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "진도",
+     "진돗개",
+     "진도대교",
+     "진도아리랑",
+     "운림산방",
+     "허련"
+    ],
+    "paraphrase": [
+     "보배로운 섬",
+     "珍島"
+    ],
+    "claims": [
+     "바닷길이 열리는 날짜·폭(이번에 확인 안 함)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6304,
+   "hash": "2daefb321b6678d2",
+   "grade": 2,
+   "path": "한국 > 한국사 > 고려",
+   "original": {
+    "question": "현존하는 우리나라의 가장 오래된 역사서로, 고려 인종의 명으로 김부식 등이 1145년 완성한 역사서는 무엇일까요?",
+    "answer": "삼국사기",
+    "also": [],
+    "hint": "고구려·백제·신라의 역사를 담은 관찬 사서입니다.",
+    "explain": "열전 10권 가운데 처음 3권이 김유신의 이야기여서, 열전에 실린 인물 중 가장 많은 분량을 차지합니다."
+   },
+   "answerScope": {
+    "kind": "고려 때 편찬한 역사서 이름",
+    "mustDistinguish": [
+     "삼국유사 — 일연이 쓴 책, 현존 최고 관찬 사서가 아니다",
+     "고려사 — 조선 때 편찬"
+    ],
+    "finalAnswers": [
+     "삼국사기"
+    ]
+   },
+   "purpose": "이 답을 알면 우리 고대사 인물 이야기가 어느 책에 실려 전하는지 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "현존 가장 오래된 역사서, 고려 인종의 명, 김부식 등, 1145년"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "leak",
+     "text": "세 나라 이름과 책을 가리키는 낱말을 이으면 이름이 됨",
+     "why": "세 나라 이름과 책을 가리키는 낱말을 이으면 이름이 됨",
+     "direction": "세 나라 이름과 책 갈래 낱말을 빼고 F1 의 온달 이야기(열전)를 단서로, F2 의 구성은 보조로",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "분량을 차지하는 주어(김유신)가 빠짐",
+     "why": "분량을 차지하는 주어(김유신)가 빠짐",
+     "direction": "F4 를 김유신이 주어인 문장으로, 필요하면 F3 를 덧붙인다",
+     "uses": [
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "바보 온달의 이야기가 이 책 열전에 실려 있다",
+     "scope": {
+      "who": "온달 열전",
+      "limit": "권45 열전 5"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "본기·연표·지·열전으로 짜여 있다(인물 전기는 열전에)",
+     "scope": {
+      "who": "이 책의 구성",
+      "limit": "네 갈래"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "열전에는 인물 69명의 전기가 실려 있다",
+     "scope": {
+      "who": "열전 수록 인물",
+      "limit": "문서가 적은 수 69"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "열전 1~3권이 김유신의 이야기로 한 인물 가운데 분량이 가장 많다",
+     "scope": {
+      "who": "김유신",
+      "limit": "열전 10권 중 1~3권"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%98%A8%EB%8B%AC&action=raw",
+     "quote": "『삼국사기』 권45, 「열전」5, 온달"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%82%BC%EA%B5%AD%EC%82%AC%EA%B8%B0&action=raw",
+     "quote": "〈본기(本紀)〉, 〈연표(年表)〉, 〈지(志)〉, 〈열전(列傳)〉으로 구성되어 있다."
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%82%BC%EA%B5%AD%EC%82%AC%EA%B8%B0&action=raw",
+     "quote": "〈열전〉은 인물의 전기로 총 69명이 수록되어 있다."
+    },
+    {
+     "id": "S4",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%82%BC%EA%B5%AD%EC%82%AC%EA%B8%B0&action=raw",
+     "quote": "1~3권이 [[김유신]] 열전으로 가장 분량이 많으며"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "삼국",
+     "사기",
+     "삼국유사",
+     "사서",
+     "고구려",
+     "백제",
+     "신라"
+    ],
+    "paraphrase": [
+     "세 나라의 역사 기록",
+     "세 나라 이야기"
+    ],
+    "claims": [
+     "유교적 서술이라는 평가(이번에 확인 안 함)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 10253,
+   "hash": "538b86dae7f4ce41",
+   "grade": 3,
+   "path": "한국 > 한국 음식 > 향토 음식",
+   "original": {
+    "question": "한국전쟁 뒤에 생긴 통영과 진주의 전통 간식 빵은 무엇일까요?",
+    "answer": "꿀빵",
+    "also": [
+     "통영 꿀빵",
+     "진주 꿀빵"
+    ],
+    "hint": "경주의 황남빵이나 천안의 호두과자와 견주기도 하는 지역 명물입니다.",
+    "explain": "통영의 꿀빵은 1960년대 초 뱃사람들이 따뜻한 날씨에도 오래 두고 먹을 수 있도록 만든 간식이었습니다."
+   },
+   "answerScope": {
+    "kind": "지역 간식 빵 이름",
+    "mustDistinguish": [
+     "황남빵 — 경주",
+     "호두과자 — 천안",
+     "충무김밥 — 빵이 아니다"
+    ],
+    "finalAnswers": [
+     "꿀빵",
+     "통영 꿀빵",
+     "진주 꿀빵"
+    ]
+   },
+   "purpose": "이 답을 알면 통영·진주 여행에서 파는 끈적한 간식이 어떤 것인지 알 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "한국전쟁 뒤에 생긴 통영·진주의 전통 간식 빵"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1960년대 초 뱃사람들이 따뜻한 날씨에도 오래 두고 먹도록 만든 간식"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "다른 지역 빵과 견주는 말은 어느 향토 빵에도 맞음",
+     "why": "다른 지역 빵과 견주는 말은 어느 향토 빵에도 맞음",
+     "direction": "F1 의 튀긴 팥소 반죽, F2 의 손에 묻는 끈적함을 눈에 보이게",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "팥앙금을 채운 반죽을 기름에 튀겨 만든다",
+     "scope": {
+      "who": "만드는 법",
+      "limit": "일반적 방식"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "겉이 끈적해 손에 잘 묻는다",
+     "scope": {
+      "who": "전통 방식의 것",
+      "limit": "전통 방식"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%BF%80%EB%B9%B5&action=raw",
+     "quote": "속을 [[팥]][[염|앙금]]으로 채우고 기름에 튀긴다"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%BF%80%EB%B9%B5&action=raw",
+     "quote": "끈적해서 손에 묻는 특징이 있다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "꿀",
+     "꿀빵",
+     "도넛에 꿀",
+     "벌꿀"
+    ],
+    "paraphrase": [
+     "벌이 모은 단것",
+     "꿀칠"
+    ],
+    "claims": [
+     "원조 가게·창시자(문서끼리 엇갈릴 수 있음)",
+     "시럽 성분"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 4450,
+   "hash": "e671361d10285c86",
+   "grade": 3,
+   "path": "한국 > 한국 지리 > 산·강·호수",
+   "original": {
+    "question": "태백 금대봉 자락에 있으며, 물이 솟는 굴에 이무기가 산다는 전설에서 이름이 붙은 한강 발원지는 어디일까요?",
+    "answer": "검룡소",
+    "also": [],
+    "hint": "같은 태백에 있는 황지연못은 낙동강의 용출지입니다.",
+    "explain": "이곳은 석회암반을 뚫고 하루 약 2천 톤의 지하수가 솟는 냉천입니다."
+   },
+   "answerScope": {
+    "kind": "강의 발원지(못) 이름",
+    "mustDistinguish": [
+     "황지연못 — 낙동강",
+     "우통수 — 예로부터 한강 발원지로 알려진 오대산 샘(이번에 확인 안 함)"
+    ],
+    "finalAnswers": [
+     "검룡소"
+    ]
+   },
+   "purpose": "이 답을 알면 한강이 어디에서 시작하는지 말할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "태백 금대봉 자락, 물이 솟는 굴의 이무기 전설에서 온 이름, 한강 발원지"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "석회암반을 뚫고 하루 약 2천 톤이 솟는 냉천"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "낙동강의 짝이라는 말은 답으로 데려가지 않음",
+     "why": "낙동강의 짝이라는 말은 답으로 데려가지 않음",
+     "direction": "원문 두기를 추천. 바꾼다면 F2 의 계단 폭포 장면",
+     "uses": [
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "사계절 수온이 9도쯤으로 유지된다",
+     "scope": {
+      "who": "솟는 지하수",
+      "limit": "문서가 적은 약 9도"
+     },
+     "certainty": "estimate",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "물이 흘러내리며 20m 넘는 계단 모양 폭포를 이룬다",
+     "scope": {
+      "who": "못 아래 물길",
+      "limit": "20m 이상"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B2%80%EB%A3%A1%EC%86%8C&action=raw",
+     "quote": "사계절 9&nbsp;°C 정도의 수온을 유지하고"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B2%80%EB%A3%A1%EC%86%8C&action=raw",
+     "quote": "20m 이상 계단상 폭포를 이루며"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "검룡",
+     "검룡소",
+     "용",
+     "용틀임",
+     "못 소(沼)"
+    ],
+    "paraphrase": [
+     "용이 사는 못",
+     "검은 용"
+    ],
+    "claims": [
+     "이무기가 용이 되어 승천했다"
+    ]
+   },
+   "short": [
+    "hint: 이름으로 이어지는 새 단서 없음(용·못은 답 글자라 못 씀) — 원문 유지 추천"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 7690,
+   "hash": "c26b16cbc4c5eb35",
+   "grade": 1,
+   "path": "한국 > 한국어·한글 > 속담·관용어",
+   "original": {
+    "question": "🛌🍡😋 — 이모지가 나타내는 속담은?",
+    "answer": "누워서 떡 먹기",
+    "also": [
+     "누워 떡 먹기"
+    ],
+    "hint": "아주 쉬운 일을 가리키는 말",
+    "explain": "이모지: 누운 사람 · 떡 · 맛있게 먹음"
+   },
+   "answerScope": {
+    "kind": "속담(이모지 풀이)",
+    "mustDistinguish": [
+     "식은 죽 먹기 — 죽이지 떡이 아니고 눕는 그림이 없다"
+    ],
+    "finalAnswers": [
+     "누워서 떡 먹기",
+     "누워 떡 먹기"
+    ]
+   },
+   "purpose": "이 답을 알면 아주 쉬운 일을 말할 때 이 속담을 쓸 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "눕는 사람·떡·맛있게 먹음 이모지"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "이모지 세 개의 풀이"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "\"아주 쉬운 일\"은 다른 속담에도 맞음",
+     "why": "\"아주 쉬운 일\"은 다른 속담에도 맞음",
+     "direction": "원문 두기를 추천(이모지가 이미 답을 가른다). 바꾼다면 F2 로 \"식은 죽\"이 나오는 속담과 비슷한 뜻",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "하기가 매우 쉬운 것을 비유하는 속담이다",
+     "scope": {
+      "who": "이 속담",
+      "limit": "비유 뜻"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "\"식은 죽 먹기\"와 서로 견주어 싣는 속담이다",
+     "scope": {
+      "who": "비슷한 속담",
+      "limit": "뜻이 비슷함"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wiktionary.org/w/index.php?title=%EB%88%84%EC%9B%8C%EC%84%9C_%EB%96%A1_%EB%A8%B9%EA%B8%B0&action=raw",
+     "quote": "하기가 매우 쉬운 것을 비유적으로 이르는 말."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wiktionary.org/w/index.php?title=%EB%88%84%EC%9B%8C%EC%84%9C_%EB%96%A1_%EB%A8%B9%EA%B8%B0&action=raw",
+     "quote": "{{l|ko|식은 죽 먹기}}"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "누워",
+     "눕",
+     "떡",
+     "먹기",
+     "먹"
+    ],
+    "paraphrase": [
+     "드러누운 채 쌀로 만든 것을 씹다"
+    ],
+    "claims": [
+     "속담의 유래"
+    ]
+   },
+   "short": [
+    "hint: 원문보다 나은 재료 없음 — 원문 유지 추천"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 11134,
+   "hash": "4124179cba0c71ce",
+   "grade": 3,
+   "path": "한국 > 한국사 > 조선 후기",
+   "original": {
+    "question": "조선 정조가 박지원의 《열하일기》처럼 당시에 참신했던 글을 문제 삼고 옛 글을 본보기로 삼게 한 조치는 무엇일까요?",
+    "answer": "문체반정",
+    "also": [
+     "문체순정"
+    ],
+    "hint": "정조가 살아 있을 때는 쓰이지 않던 이름입니다.",
+    "explain": "문체반정 때 관원 남공철과 김조순 등은 꾸지람을 듣고 스스로를 나무라는 글을 바쳤습니다. 과거에서 수석을 한 이옥은 정조가 문제 삼은 문체로 글을 쓴 것이 드러나 꼴찌가 됐습니다."
+   },
+   "answerScope": {
+    "kind": "조선 정조의 문화 정책 이름",
+    "mustDistinguish": [
+     "분서갱유 — 진시황",
+     "서학 탄압 — 천주교를 겨눈 것"
+    ],
+    "finalAnswers": [
+     "문체반정",
+     "문체순정",
+     "문체지교정",
+     "비변문체",
+     "문체파동"
+    ]
+   },
+   "purpose": "이 답을 알면 정조 때 글쓰기 방식이 왜 정치 문제가 됐는지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "정조, 《열하일기》 같은 참신한 글을 문제 삼고 옛 글을 본보기로"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "남공철·김조순이 자송문, 이옥은 수석에서 꼴찌"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "이름이 언제부터 쓰였는지는 답으로 이어지지 않음",
+     "why": "이름이 언제부터 쓰였는지는 답으로 이어지지 않음",
+     "direction": "F1 의 중국 책 수입 금지 장면, F2 의 유행하던 소설풍 글",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "정조는 1792년 중국에 가는 사신에게 패관소기와 중국 서적을 일절 사 오지 말라고 명했다",
+     "scope": {
+      "who": "정조와 사신 박종악",
+      "limit": "1792년"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "당시에는 패관잡기와 명말청초 문집의 영향을 받은 개성 있는 글이 크게 유행했다",
+     "scope": {
+      "who": "정조 때 글쓰기",
+      "limit": "당시 유행"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://encykorea.aks.ac.kr/Article/E0019697",
+     "quote": "패관소기 및 일체의 중국 서적을 사오지 말라고 명하였다"
+    },
+    {
+     "id": "S2",
+     "url": "https://encykorea.aks.ac.kr/Article/E0019697",
+     "quote": "개성주의에 입각한 참신한 문체가 크게 유행하였다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "문체",
+     "반정",
+     "순정",
+     "비변",
+     "교정",
+     "파동"
+    ],
+    "paraphrase": [
+     "글의 모양을 바로 되돌림",
+     "글투를 바른 데로 돌리기"
+    ],
+    "claims": [
+     "노론·남인 정치 노림수(한 주장)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 13768,
+   "hash": "eecdf063ee0424ae",
+   "grade": 1,
+   "path": "한국 > 한국어·한글 > 높임말·어법",
+   "original": {
+    "question": "처음 만난 사람에게 “안녕하세요”처럼 예의를 갖춰 하는 말을 무엇이라고 할까요?",
+    "answer": "존댓말",
+    "also": [
+     "높임말",
+     "경어",
+     "존대말"
+    ],
+    "hint": "‘집’을 ‘댁’으로, ‘자다’를 ‘주무시다’로 바꿔 쓰기도 합니다.",
+    "explain": "존댓말을 쓸 때 집안에서는 나이 말고도 따지는 게 있습니다. 친척 사이에서는 세대가 위일수록 윗사람으로 대하죠."
+   },
+   "answerScope": {
+    "kind": "말투를 가리키는 말",
+    "mustDistinguish": [
+     "반말 — 친밀할 때 쓰는 말",
+     "인사말 — 만나고 헤어질 때 하는 말, 말투 전체가 아니다"
+    ],
+    "finalAnswers": [
+     "존댓말",
+     "높임말",
+     "경어",
+     "존대말",
+     "존대어",
+     "공대말"
+    ]
+   },
+   "purpose": "이 답을 알면 어른이나 처음 만난 사람에게 말투를 바꿔야 하는 상황을 설명할 수 있다",
+   "rewrite": [
+    "explain",
+    "question"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [
+    "question"
+   ],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "‘집→댁’, ‘자다→주무시다’로 낱말을 바꿔 씀"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q3",
+     "text": "\"안녕하세요\"뿐이라 인사말도 맞음",
+     "why": "\"안녕하세요\"뿐이라 인사말도 맞음",
+     "direction": "F1·F2 로 반말과 견주고 손윗사람·처음 만난 사람에게 쓰는 말투로 묻는다. 보기는 인사가 아닌 \"식사하셨어요?\" 꼴",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "친척 세대 서열 곁가지",
+     "why": "친척 세대 서열 곁가지",
+     "direction": "친척 이야기를 덜고 F3 의 \"뵙다·여쭙다·드리다\"(힌트의 댁·주무시다와 다른 갈래)",
+     "uses": [
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "반말은 관계가 분명치 않거나 매우 친밀할 때 쓰는, 높이지도 낮추지도 않는 말이다",
+     "scope": {
+      "who": "반말",
+      "limit": "사전 뜻"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "손윗사람, 처음 만난 사람, 공식적인 자리에서 경의를 나타내려고 쓰는 말이다",
+     "scope": {
+      "who": "이 말투",
+      "limit": "상황"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "\"뵙다, 여쭙다, 드리다\"처럼 행동의 대상을 높이는 낱말이 따로 있다",
+     "scope": {
+      "who": "객체를 높이는 낱말",
+      "limit": "사전의 보기"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EB%B0%98%EB%A7%90",
+     "quote": "대화하는 사람의 관계가 분명치 아니하거나 매우 친밀할 때 쓰는, 높이지도 낮추지도 아니하는 말"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%86%92%EC%9E%84%EB%A7%90&action=raw",
+     "quote": "[[임금]], [[손위]], 초면 혹은 공식적 자리에게 경의를 표하기 위하여 쓰는"
+    },
+    {
+     "id": "S3",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%A1%B4%EB%8C%93%EB%A7%90",
+     "quote": "‘뵙다’, ‘여쭙다’, ‘드리다’ 따위의 객체 높임말이 있다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "존댓말",
+     "존대",
+     "높임",
+     "경어",
+     "공대"
+    ],
+    "paraphrase": [
+     "상대를 높여 이르는 말",
+     "높이는 말투",
+     "공경하는 말"
+    ],
+    "claims": [
+     "친척 서열 일반화"
+    ]
+   },
+   "short": [
+    "question: 판정의 \"상대를 높이는\" 표현은 인정 답 \"높임말\"이 그대로 새므로 쓰지 말고 \"정중하게\" 쪽으로"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 9116,
+   "hash": "93b9d76e8bf66bbf",
+   "grade": 3,
+   "path": "한국 > 한국사 > 조선 후기",
+   "original": {
+    "question": "조선에서 나라 재정을 마련하려고 돈이나 곡식을 받고 내주던 이름란이 빈 명예직 임명장은 무엇일까요?",
+    "answer": "공명첩",
+    "also": [],
+    "hint": "임진왜란 때는 군량을 바치거나 공을 세운 사람에게도 이 문서를 내줬습니다.",
+    "explain": "중앙에서 나온 관원은 이름이 비어 있는 임명장을 갖고 팔도를 돌았습니다. 돈이나 곡식을 바친 사람이 나타나면 그 자리에서 이름을 채웠습니다. 종류에 따라 벼슬을 주거나 천민을 양인으로 올려 주기도 했습니다."
+   },
+   "answerScope": {
+    "kind": "조선의 문서 이름",
+    "mustDistinguish": [
+     "교지 — 받는 사람이 정해진 임명 문서",
+     "노비문서 — 소유 증서"
+    ],
+    "finalAnswers": [
+     "공명첩",
+     "공명장"
+    ]
+   },
+   "purpose": "이 답을 알면 조선이 재정이 급할 때 벼슬 이름을 팔았던 일을 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "재정 마련, 돈·곡식 받고 내주던 이름란 빈 명예직 임명장"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "관원이 들고 팔도를 돌며 즉석에서 이름을 채움, 벼슬·면천"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "임진왜란 발급 대상은 이름으로 데려가지 않음",
+     "why": "임진왜란 발급 대상은 이름으로 데려가지 않음",
+     "direction": "F1 의 돈으로 벼슬을 사는 납속 제도 장면, F2 는 보조",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "돈을 받고 벼슬을 팔았다는 점에서 납속 제도의 하나다",
+     "scope": {
+      "who": "이 문서",
+      "limit": "벼슬을 내리는 것"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "굶주린 백성을 구할 곡식을 얻으려는 진휼책이기도 했다",
+     "scope": {
+      "who": "이 문서의 쓰임",
+      "limit": "구휼"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B3%B5%EB%AA%85%EC%B2%A9&action=raw",
+     "quote": "돈을 받고 벼슬을 팔았다는 점에서는 [[납속수직|납속수직 제도]]이며"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B3%B5%EB%AA%85%EC%B2%A9&action=raw",
+     "quote": "구휼에 필요한 곡식을 얻으려 했다는 점에서 진휼책의 일종이기도 하다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "공명",
+     "첩",
+     "장",
+     "공명장",
+     "빌 공"
+    ],
+    "paraphrase": [
+     "이름이 빈 문서",
+     "빈 이름의 증서"
+    ],
+    "claims": [
+     "흉년에 몇 장 발행했는지"
+    ]
+   },
+   "short": [
+    "hint: 이름을 직접 떠올리게 하는 단서는 글자 때문에 못 씀 — 쓰임 단서만 있음"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 6956,
+   "hash": "a9eb9997d69ceb56",
+   "grade": 2,
+   "path": "한국 > 한국어·한글 > 순우리말",
+   "original": {
+    "question": "눈 결정이 떨어지며 서로 달라붙어, 굵고 탐스러운 큰 눈송이로 내리는 눈을 무엇이라고 할까요?",
+    "answer": "함박눈",
+    "also": [
+     "송이눈"
+    ],
+    "hint": "습기가 많아 잘 뭉쳐지고 잘 쌓입니다.",
+    "explain": "눈송이 지름은 보통 1cm쯤입니다. 작고 잘 부서지는 싸라기눈은 눈 결정에 얼음 결정이나 물방울이 붙어 만들어집니다."
+   },
+   "answerScope": {
+    "kind": "눈의 종류를 부르는 우리말",
+    "mustDistinguish": [
+     "싸라기눈 — 쌀알 같은 눈",
+     "가루눈 — 가루 모양의 눈",
+     "진눈깨비 — 비 섞인 눈"
+    ],
+    "finalAnswers": [
+     "함박눈",
+     "송이눈"
+    ]
+   },
+   "purpose": "이 답을 알면 날씨에 따라 눈 모양이 달라지는 것을 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "눈 결정이 서로 달라붙어 굵고 탐스러운 눈송이로 내림"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "습기 많아 잘 뭉쳐지고 쌓임"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "싸라기눈 과정이 함박눈 이야기보다 김",
+     "why": "싸라기눈 과정이 함박눈 이야기보다 김",
+     "direction": "싸라기눈을 덜고 F1 의 포근한 날, F2 의 가루눈 견줌(짧게)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "이 눈은 일반적으로 기온이 높을 때(비교적 포근할 때) 내린다",
+     "scope": {
+      "who": "송이눈",
+      "limit": "겨울 안에서 상대적으로"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "가루눈은 기온이 낮고 수증기가 적을 때 내린다",
+     "scope": {
+      "who": "가루눈(견줌)",
+      "limit": "사전 뜻"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%88%88_(%EB%82%A0%EC%94%A8)&action=raw",
+     "quote": "송이로 된 눈을 함박눈이라 부르며 일반적으로 기온이 높을 때 내린다."
+    },
+    {
+     "id": "S2",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EA%B0%80%EB%A3%A8%EB%88%88",
+     "quote": "가루 모양으로 내리는 눈. 기온이 낮고 수증기가 적을 때 내린다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "함박",
+     "함박눈",
+     "송이눈"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "이름이 함박꽃에서 왔다(확인 안 함)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12862,
+   "hash": "7817638c81daad29",
+   "grade": 3,
+   "path": "한국 > 한국어·한글 > 순우리말",
+   "original": {
+    "question": "낮에 태양을 중심으로 동그랗게 나타나는 빛의 고리를 우리말로 무엇이라고 할까요?",
+    "answer": "햇무리",
+    "also": [
+     "해무리"
+    ],
+    "hint": "높은 구름 속 작은 얼음 결정이 빛을 반사하거나 꺾을 때 생깁니다.",
+    "explain": "햇무리는 예부터 날씨가 바뀔 징후로 여겨졌습니다. 하지만 그것만 보고 비가 언제 얼마나 내릴지 단정할 수는 없습니다."
+   },
+   "answerScope": {
+    "kind": "하늘의 빛 현상을 부르는 우리말",
+    "mustDistinguish": [
+     "무지개 — 해 반대편, 물방울",
+     "달무리 — 달 둘레",
+     "아지랑이 — 땅에서 피어오름"
+    ],
+    "finalAnswers": [
+     "햇무리",
+     "해무리",
+     "햇물"
+    ]
+   },
+   "purpose": "이 답을 알면 해 둘레에 둥근 테가 보일 때 무엇이라 부르는지 말할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "낮에 태양을 중심으로 동그랗게 나타나는 빛의 고리를 가리키는 우리말"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "예부터 날씨 변화의 징후, 그것만으로 비를 단정 못 함"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "원리만 말해 낱말로 이어지는 장면이 없음",
+     "why": "원리만 말해 낱말로 이어지는 장면이 없음",
+     "direction": "F1 의 팔을 뻗어 손으로 해를 가려 보는 크기 장면, F2 는 보조(태양은 직접 보지 말 것)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "흔한 둥근 고리는 반지름이 팔을 뻗어 편 손 길이쯤 되게 보인다",
+     "scope": {
+      "who": "22도 고리",
+      "limit": "대략"
+     },
+     "certainty": "estimate",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "무지개와 달리 해 반대편이 아니라 해 둘레에 생긴다",
+     "scope": {
+      "who": "고리와 무지개의 견줌",
+      "limit": "위치"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=22%C2%B0_halo&action=raw",
+     "quote": "roughly the length of an outstretched hand at arm's length"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Rainbow&action=raw",
+     "quote": "is located around the Sun (or Moon), not opposite it"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "햇무리",
+     "해무리",
+     "햇물",
+     "무리",
+     "달무리"
+    ],
+    "paraphrase": [
+     "해의 떼",
+     "해를 둘러싼 테두리라는 사전 풀이"
+    ],
+    "claims": [
+     "햇무리면 반드시 비가 온다"
+    ]
+   },
+   "short": [
+    "hint: 낱말 자체로 이어지는 새 길은 없음 — 보이는 크기 단서까지만"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 1028,
+   "hash": "42361fb54be23267",
+   "grade": 3,
+   "path": "한국 > 한국어·한글 > 순우리말",
+   "original": {
+    "question": "모르는 사이에 조금씩 조금씩 일이 진행되는 모습을 뜻하는 순우리말 부사는 무엇일까요?",
+    "answer": "시나브로",
+    "also": [],
+    "hint": "2001년 유리상자의 5집 음반 제목이자 담배 이름으로도 쓰인 말입니다.",
+    "explain": "김유정은 소설 『금 따는 콩밭』에서 '어느 틈엔가 구뎅이 속으로 시나브로 없어져버린다'라고 썼습니다."
+   },
+   "answerScope": {
+    "kind": "순우리말 부사",
+    "mustDistinguish": [
+     "야금야금 — 조금씩이지만 의도해서 먹거나 쓰는 모양",
+     "슬며시 — 남몰래 하는 모양, 조금씩 진행이 아니다"
+    ],
+    "finalAnswers": [
+     "시나브로"
+    ]
+   },
+   "purpose": "이 답을 알면 눈치채지 못하게 조금씩 줄거나 바뀌는 일을 한 낱말로 말할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "모르는 사이에 조금씩 진행되는 모습의 순우리말 부사"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "김유정 『금 따는 콩밭』 문장"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "음반·담배 이름은 기억하는 사람에게만 이어짐",
+     "why": "음반·담배 이름은 기억하는 사람에게만 이어짐",
+     "direction": "원문 두기를 추천. 바꾼다면 F1 의 쓰임 장면(돈이 조금씩 녹음)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "빚을 갚느라 돈이 조금씩 녹아 없어지는 장면에 쓰인 예가 있다",
+     "scope": {
+      "who": "김유정 『총각과 맹꽁이』의 문장",
+      "limit": "작품 속 쓰임"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wiktionary.org/w/index.php?title=%EC%8B%9C%EB%82%98%EB%B8%8C%EB%A1%9C&action=raw",
+     "quote": "빚구멍 갚기에 시나브로 녹여버리고"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "시나브로"
+    ],
+    "paraphrase": [
+     "알지 못하는 새에 차츰",
+     "조금씩 조금씩"
+    ],
+    "claims": [
+     "어원"
+    ]
+   },
+   "short": [
+    "hint: 원문보다 확실히 나은 직접 단서 없음 — 유지해도 좋음"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 5914,
+   "hash": "d023985ba192c558",
+   "grade": 1,
+   "path": "한국 > 한국어·한글 > 순우리말",
+   "original": {
+    "question": "물방울 속에서 햇빛이 꺾이고 되비쳐, 하늘에 반원 모양의 일곱 빛깔 띠로 나타나는 현상은 무엇일까요?",
+    "answer": "무지개",
+    "also": [],
+    "hint": "이름은 ‘물’과 방문을 뜻하던 옛말이 합쳐진 것으로 추정됩니다.",
+    "explain": "15세기에는 ‘므지게’라고 적었습니다. ‘믈’과 ‘지게’가 합쳐지면서 ‘ㄹ’이 떨어진 형태로 풀이됩니다."
+   },
+   "answerScope": {
+    "kind": "하늘의 빛 현상 이름",
+    "mustDistinguish": [
+     "햇무리 — 해 둘레, 얼음 결정",
+     "오로라 — 극지방"
+    ],
+    "finalAnswers": [
+     "무지개",
+     "채홍"
+    ]
+   },
+   "purpose": "이 답을 알면 비 갠 뒤 하늘에 왜 색 띠가 서는지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "물방울 속 햇빛 꺾임·되비침, 하늘의 반원형 일곱 빛깔 띠"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "15세기 므지게, 믈+지게에서 ㄹ 탈락"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "leak",
+     "text": "물+문의 옛말로 이름을 조립하게 함",
+     "why": "물+문의 옛말로 이름을 조립하게 함",
+     "direction": "어원을 버리고 F3 의 홍수 뒤 약속의 징표, F2 의 분무기로 만드는 장면",
+     "uses": [
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "언제나 해의 반대쪽 하늘에 나타난다",
+     "scope": {
+      "who": "햇빛으로 생긴 것",
+      "limit": "항상"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "비뿐 아니라 물안개나 뿌린 물방울에서도 생긴다",
+     "scope": {
+      "who": "물방울",
+      "limit": "공중의 물"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "구약 창세기에서는 홍수 뒤 하느님이 약속의 징표로 보낸다",
+     "scope": {
+      "who": "성경 이야기",
+      "limit": "창세기 8~9장의 이야기"
+     },
+     "certainty": "legend",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Rainbow&action=raw",
+     "quote": "Rainbows caused by sunlight always appear in the section of sky directly opposite the sun."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Rainbow&action=raw",
+     "quote": "These include not only rain, but also [[mist]], spray, and airborne [[dew]]."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Rainbows_in_mythology&action=raw",
+     "quote": "God sends the rainbow as a sign of his covenant"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "무지개",
+     "채홍",
+     "지게",
+     "물",
+     "문"
+    ],
+    "paraphrase": [
+     "물로 된 문",
+     "색동다리"
+    ],
+    "claims": [
+     "일곱 색이 모든 문화에서 같다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 5888,
+   "hash": "fb1af855fb67d8a9",
+   "grade": 3,
+   "path": "한국 > 한국사 > 조선 후기",
+   "original": {
+    "question": "1653년 제주에 표류해 조선에 억류된 네덜란드인이, 탈출 뒤 밀린 임금을 요구하며 낸 보고서는 무엇일까요?",
+    "answer": "하멜 표류기",
+    "also": [
+     "난선 제주도 난파기"
+    ],
+    "hint": "1666년 일행 8명이 어선을 타고 나가사키 데지마에 도착한 뒤 작성됐습니다.",
+    "explain": "하멜 일행이 타던 배는 스페르베르호였습니다. 네덜란드어로 새매라는 뜻으로, 나가사키로 가다가 폭풍을 만나 좌초했습니다."
+   },
+   "answerScope": {
+    "kind": "조선 시대 외국인의 기록 이름",
+    "mustDistinguish": [
+     "조선왕국기 — 함께 나온 조선 소개 글",
+     "표해록 — 조선 사람 최부의 기록"
+    ],
+    "finalAnswers": [
+     "하멜 표류기",
+     "난선 제주도 난파기",
+     "하멜 보고서"
+    ]
+   },
+   "purpose": "이 답을 알면 17세기 조선이 유럽에 어떻게 알려졌는지 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "1653년 제주 표류, 억류된 네덜란드인, 탈출 뒤 밀린 임금을 요구하며 낸 보고서"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "도착 연도·인원수는 답으로 이어지지 않음",
+     "why": "도착 연도·인원수는 답으로 이어지지 않음",
+     "direction": "F1 의 서양에 처음 조선을 알림, F2 의 상세한 기록",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "배 이름과 좌초뿐",
+     "why": "배 이름과 좌초뿐",
+     "direction": "F3 의 담긴 내용과 F4 의 보상금 결말",
+     "uses": [
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "서양에 조선을 처음 본격적으로 알린 체험 기록이다",
+     "scope": {
+      "who": "글쓴이 하멜",
+      "limit": "서양인의 첫 직접 기록"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "서기였던 글쓴이가 겪은 일을 날짜·마을 이름·거리·말까지 적었다",
+     "scope": {
+      "who": "하멜의 기록",
+      "limit": "기록 내용"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "조선의 정치·외교·교육·종교·문화·사회상·언어를 서양인의 눈으로 볼 수 있는 자료다",
+     "scope": {
+      "who": "남긴 기록(조선왕국기 포함)",
+      "limit": "문서의 평가"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "일행은 회사에 밀린 임금을 요구해 보상금을 받았다",
+     "scope": {
+      "who": "하멜과 동료, 네덜란드 동인도회사",
+      "limit": "귀국 뒤"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Hendrick_Hamel&action=raw",
+     "quote": "He provided the first [[Western world|Western]] account of [[Korea]]."
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%97%A8%EB%93%9C%EB%A6%AD_%ED%95%98%EB%A9%9C&action=raw",
+     "quote": "날짜, 마을 이름, 거리, 언어 등 상세히 기록할 수 있었고"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%97%A8%EB%93%9C%EB%A6%AD_%ED%95%98%EB%A9%9C&action=raw",
+     "quote": "조선의 정치·외교·교육·종교·문화·사회상·[[언어]]를 대상으로 서구인 시각에서 당시 조선을 살필 수 있는 귀중한 자료다"
+    },
+    {
+     "id": "S4",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%97%A8%EB%93%9C%EB%A6%AD_%ED%95%98%EB%A9%9C&action=raw",
+     "quote": "받지 못한 임금을 달라고 요구하여 보상금을 받았다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "하멜",
+     "표류",
+     "난선",
+     "난파기",
+     "히딩크"
+    ],
+    "paraphrase": [
+     "떠밀려 온 사람의 일기",
+     "배가 흘러온 기록"
+    ],
+    "claims": [
+     "임금 액수·연수(문서끼리 12·13·14년 표현이 다름)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 11717,
+   "hash": "9aeee4f661bce01f",
+   "grade": 2,
+   "path": "한국 > 한국어·한글 > 높임말·어법",
+   "original": {
+    "question": "궁중에서 임금에게 올리는 밥을 따로 높여 부르던 말은 무엇일까요?",
+    "answer": "수라",
+    "also": [],
+    "hint": "궁인이나 손님에게 내는 상은 ‘반상’이라 해서 구별했습니다.",
+    "explain": "수라는 고려 말 원의 간섭기에 들어온 몽골어에서 왔습니다. 그 말이 본래 가리킨 음식은 국이었습니다."
+   },
+   "answerScope": {
+    "kind": "궁중의 높임 낱말",
+    "mustDistinguish": [
+     "진지 — 왕족이나 어른의 밥",
+     "메 — 제사의 밥"
+    ],
+    "finalAnswers": [
+     "수라"
+    ]
+   },
+   "purpose": "이 답을 알면 사극에서 임금의 식사를 부르는 말을 알아듣고 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "임금에게 올리는 밥을 따로 높여 부르던 말"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "고려 말 몽골어에서 온 말, 본래 가리킨 음식은 국"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "남의 상 이름을 구별했다는 말은 질문 반복",
+     "why": "남의 상 이름을 구별했다는 말은 질문 반복",
+     "direction": "F2 의 12첩 상, F1 의 하루 두 번 장면",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "임금은 이것을 하루에 아침과 저녁 두 차례 받았다",
+     "scope": {
+      "who": "임금의 정식 식사",
+      "limit": "고려 말~조선 궁중"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "널리 알려진 상차림은 반찬 열두 가지의 12첩이다",
+     "scope": {
+      "who": "임금 상",
+      "limit": "조선 말 구전 자료에 근거한 모습"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%88%98%EB%9D%BC%EC%83%81&action=raw",
+     "quote": "하루에 아침과 저녁 두 차례에 걸쳐서 받았으며"
+    },
+    {
+     "id": "S2",
+     "url": "https://dh.aks.ac.kr/sillokwiki/index.php/%EC%88%98%EB%9D%BC(%E6%B0%B4%E5%88%BA)",
+     "quote": "12첩 수라상이다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "수라",
+     "수라상",
+     "수라간",
+     "대장금 수라간"
+    ],
+    "paraphrase": [
+     "임금의 진지",
+     "어주의 밥"
+    ],
+    "claims": [
+     "조선 내내 12첩이었다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 5917,
+   "hash": "cd7935ccdd35c653",
+   "grade": 1,
+   "path": "한국 > 한국어·한글 > 높임말·어법",
+   "original": {
+    "question": "같은 일이 오래 이어져 따분하고 싫증이 난다는 뜻으로, 예전의 '지리하다' 대신 표준어가 된 말은 무엇일까요?",
+    "answer": "지루하다",
+    "also": [],
+    "hint": "한자 支離에서 온 꼴이지만 모음의 발음 변화를 인정해 표준어를 정했습니다.",
+    "explain": "표준어 규정 제11항은 바뀌어 굳어진 발음을 인정합니다. '실업의아들' 대신 쓰는 '시러베아들'도 같은 조항의 목록에 있습니다."
+   },
+   "answerScope": {
+    "kind": "표준어 형용사",
+    "mustDistinguish": [
+     "따분하다 — 뜻이 비슷한 다른 말(지리하다를 대신한 말이 아님)",
+     "지겹다 — 넌더리가 남"
+    ],
+    "finalAnswers": [
+     "지루하다"
+    ]
+   },
+   "purpose": "이 답을 알면 \"지리하다\"라고 말하던 것을 표준어로 바르게 쓸 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "hint",
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "오래 이어져 따분하고 싫증남, 예전 \"지리하다\" 대신 표준어"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "leak",
+     "text": "支離와 모음 변화를 알려 줘 조립됨",
+     "why": "支離와 모음 변화를 알려 줘 조립됨",
+     "direction": "한자·모음을 빼고 F1 의 졸음 오는 장면(긴 연설 같은 보기는 비유로만)",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "절반이 시러베아들 이야기",
+     "why": "절반이 시러베아들 이야기",
+     "direction": "F2 의 지리(支離)에서 온 말, F3 의 지리멸렬과 같은 한자",
+     "uses": [
+      "F2",
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이런 상태일 때는 졸음이 오는 일이 많다",
+     "scope": {
+      "who": "이 감정을 느끼는 사람",
+      "limit": "흔히"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "이 말은 한자어 지리(支離)가 소리가 바뀌어 고유어처럼 굳은 것이다",
+     "scope": {
+      "who": "어근의 유래",
+      "limit": "어원 사전"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "\"지리멸렬\"의 \"지리\"도 같은 한자 支離이며, 지리멸렬은 이리저리 흩어지고 찢겨 갈피를 잡을 수 없다는 뜻이다",
+     "scope": {
+      "who": "지리멸렬",
+      "limit": "사전 뜻"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "표준국어대사전은 \"지리하다\"를 \"지루하다\"로 돌려보낸다",
+     "scope": {
+      "who": "지리하다",
+      "limit": "현행 사전"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A7%80%EB%A3%A8%ED%95%A8&action=raw",
+     "quote": "지루할 땐 [[수면|졸림]]을 유발하는 경우가 많다"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wiktionary.org/w/index.php?title=%EC%A7%80%EB%A3%A8&action=raw",
+     "quote": "{{ko-etym-nativised|지리(支離)}}"
+    },
+    {
+     "id": "S3",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%A7%80%EB%A6%AC%EB%A9%B8%EB%A0%AC",
+     "quote": "이리저리 흩어지고 찢기어 갈피를 잡을 수 없음"
+    },
+    {
+     "id": "S4",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%A7%80%EB%A6%AC%ED%95%98%EB%8B%A4",
+     "quote": "→ 지루하다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "지루",
+     "지리",
+     "支離",
+     "지루함"
+    ],
+    "paraphrase": [
+     "재미없어 싫증남",
+     "흥미가 없다"
+    ],
+    "claims": [
+     "支離가 어떻게 싫증의 뜻이 됐는지"
+    ]
+   },
+   "short": []
+  }
+ ]
+}
