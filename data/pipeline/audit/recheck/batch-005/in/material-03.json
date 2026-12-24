@@ -1,0 +1,1738 @@
+{
+ "rev": "r4",
+ "batch": "material-03",
+ "cards": [
+  {
+   "id": 7550,
+   "hash": "eb3776e6ed697b4b",
+   "card": {
+    "question": "👧🏃🏅👩😢 — 이모지가 나타내는 한국 만화·애니메이션은?",
+    "answer": "달려라 하니",
+    "also": [],
+    "hint": "1988년 육상 소녀 주인공의 TV 만화영화",
+    "explain": "이모지: 소녀 · 달리기 · 메달 · 엄마 · 눈물",
+    "path": "문화·예술 > 만화·웹툰 > 한국 만화·웹툰",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "소녀와 달리기는 이모지가 이미 말했고 새 장면이 없다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "달려라 하니"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "1988년 만화영화",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1988년 만화영화",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8B%AC%EB%A0%A4%EB%9D%BC_%ED%95%98%EB%8B%88&action=raw",
+       "quote": "[[1988년]] [[만화영화]]가 되었다"
+      }
+     ],
+     "line": {
+      "key": "hint1",
+      "v": "ok",
+      "url": "https://v.daum.net/v/FBtTVYMUzv",
+      "quote": "1988년 애니메이션으로 탄생해 전국적 인기를 끌었던"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "1988년 육상 소녀 TV 만화영화",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1988년 육상 소녀 TV 만화영화",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8B%AC%EB%A0%A4%EB%9D%BC_%ED%95%98%EB%8B%88&action=raw",
+       "quote": "[[1988년]] [[만화영화]]가 되었다"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://v.daum.net/v/FBtTVYMUzv",
+      "quote": "오로지 달리기로 자신을 증명해내는 이 소녀",
+      "gist": "같은 기사에 1988년 애니메이션"
+     }
+    }
+   ]
+  },
+  {
+   "id": 3023,
+   "hash": "fbc5f1029c83ff7d",
+   "card": {
+    "question": "무게 대비 인장 강도가 강철보다 5배 강해 방탄복 등에 쓰이며 듀폰의 합성 섬유는 무엇일까요?",
+    "answer": "케블라",
+    "also": [
+     "케블러"
+    ],
+    "hint": "일본 테이진의 트와론, 한국 코오롱의 헤라크론과 같은 아라미드 계열 상표입니다.",
+    "explain": "스테퍼니 퀄렉이 1965년 개발했고, 초기 상업적 용도는 경주용 타이어의 강철을 대신하는 것이었습니다.",
+    "path": "기술·의학 > 재료·건설 기술 > 플라스틱·신소재",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "both",
+     "issues": [
+      {
+       "key": "Q8",
+       "text": "",
+       "why": "\"방탄복 등에 쓰이며 듀폰의 합성 섬유는\"은 앞뒤가 이어지지 않는 문장이다 / 모자란 단서: 단서는 충분하고 문장 이음만 어긋남",
+       "by": "AB"
+      },
+      {
+       "key": "voice",
+       "text": "방탄복 등에 쓰이며 듀폰의 합성 섬유는",
+       "why": "\"쓰이며\" 뒤에 서술어가 없어 문장이 깨졌다",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "hint",
+    "explain"
+   ],
+   "finalAnswers": [
+    "케블라",
+    "케블러",
+    "Kevlar",
+    "케블라 섬유"
+   ],
+   "values": {
+    "addAlso": [
+     "Kevlar",
+     "케블라 섬유"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "강철보다 5배, 방탄복",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "강철보다 5배, 방탄복",
+       "url": "https://en.wikipedia.org/w/index.php?title=Kevlar&action=raw",
+       "quote": "by this measure it is five times stronger than steel"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "강철보다 5배 강해 방탄복에 쓰는 섬유",
+       "url": "https://en.wikipedia.org/w/index.php?title=Kevlar&action=raw",
+       "quote": "by this measure it is five times stronger than steel"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://www.sciencehistory.org/classroom/chemach/plastics/kwolek.html",
+      "quote": "something five times stronger than steel",
+      "gist": "같은 문서에 방탄복(protective vests) 용도"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "초기 상업 용도가 경주용 타이어의 강철 대체",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "초기 상업 용도가 경주용 타이어의 강철 대체"
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "1965년 개발 · 초기 상업 용도가 경주용 타이어의 강철 대체"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Kevlar&action=raw",
+      "quote": "the high-strength material was first used commercially in the early 1970s as a replacement for steel in racing tires"
+     }
+    }
+   ]
+  },
+  {
+   "id": 4727,
+   "hash": "1e0c6d55f9aa20a1",
+   "card": {
+    "question": "경복궁 연못에 세워 왕실 잔치와 외국 사신 접대에 쓰던 누각으로, 옛 만 원권에도 실린 건물은 무엇일까요?",
+    "answer": "경회루",
+    "also": [
+     "경복궁 경회루"
+    ],
+    "hint": "돌기둥 48개가 받치며, 2층 가운데의 가장 높은 단이 임금 자리였습니다.",
+    "explain": "불을 막는 상징으로 연못에 청동 용 두 마리를 넣었는데, 1997년 그중 한 마리만 발견됐습니다.",
+    "path": "문화·예술 > 건축 > 한국 건축",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "기둥 수와 임금 자리는 답을 모르는 사람에게 이름으로 이어지지 않는다",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "경회루",
+    "경복궁 경회루"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "돌기둥 48개",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "돌기둥 48개",
+       "url": "https://en.wikipedia.org/w/index.php?title=Gyeonghoeru&action=raw",
+       "quote": "It is supported by 48 stone pillars on its first floor."
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "돌기둥 48개",
+       "url": "https://en.wikipedia.org/w/index.php?title=Gyeonghoeru&action=raw",
+       "quote": "It is supported by 48 stone pillars on its first floor"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://mediahub.seoul.go.kr/archives/178648",
+      "quote": "48개의 석주(石柱)"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "가운데 가장 높은 단이 임금 자리",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "가운데 가장 높은 단이 임금 자리",
+       "url": "https://en.wikipedia.org/w/index.php?title=Gyeonghoeru&action=raw",
+       "quote": "The highest level in the center was meant for the king."
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "가운데 가장 높은 단이 임금 자리",
+       "url": "https://en.wikipedia.org/w/index.php?title=Gyeonghoeru&action=raw",
+       "quote": "The highest level in the center was meant for the king"
+      }
+     ],
+     "line": {
+      "key": "hint4",
+      "v": "ok",
+      "url": "https://mediahub.seoul.go.kr/archives/178648",
+      "quote": "중앙의 가장 높은 자리는 왕이 앉고"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "청동 용 두 마리를 넣었다는 기록",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "청동 용 두 마리를 넣었다는 기록",
+       "url": "https://ko.wikipedia.org/wiki/하향정",
+       "quote": "화재 방지를 위해 동으로 만든 용 두 마리를 연못의 북쪽에 넣었다고 기록하여"
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "불을 막는 청동 용 두 마리 가운데 1997년 한 마리 발견"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://mediahub.seoul.go.kr/archives/178648",
+      "quote": "불을 억제하기 위해 동으로 만든 용 2마"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1997년 한 마리 출토",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1997년 한 마리 출토",
+       "url": "https://ko.wikipedia.org/wiki/하향정",
+       "quote": "1997년 11월에는 하향정 근처 연지 바닥에서 구리 합금 소재로 된 용 조각품이 출토되었다"
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "ok",
+      "url": "https://mediahub.seoul.go.kr/archives/178648",
+      "quote": "그중 하나가 1997년 경회루 연못을 청소 하면서 발견되었다"
+     }
+    }
+   ]
+  },
+  {
+   "id": 4244,
+   "hash": "10b1a363b347321f",
+   "card": {
+    "question": "돔 꼭대기에 지름 9.1m의 오쿨루스가 뚫려 있으며, 철근 없는 콘크리트 돔으로 세계 최대인 로마의 건물은 무엇일까요?",
+    "answer": "판테온",
+    "also": [
+     "로마 판테온",
+     "판테온 신전",
+     "만신전"
+    ],
+    "hint": "609년부터 가톨릭 성당으로 쓰였으며 화가 라파엘로도 이곳에 묻혀 있습니다.",
+    "explain": "지금 건물은 하드리아누스 황제가 완성했습니다. 하지만 새 신전에도 아그리파의 옛 연대 글귀를 다시 새겼습니다.",
+    "path": "문화·예술 > 건축 > 유명 건축물",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "성당 전환 연도와 묻힌 사람은 답을 모르는 사람에게 이어지지 않는다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "판테온",
+    "로마 판테온",
+    "판테온 신전",
+    "만신전"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "rel",
+     "text": "세계 최대 무근 콘크리트 돔",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "세계 최대 무근 콘크리트 돔",
+       "url": "https://en.wikipedia.org/w/index.php?title=Pantheon%2C_Rome&action=raw",
+       "quote": "the Pantheon's dome is still the world's largest unreinforced concrete dome"
+      }
+     ],
+     "line": {
+      "key": "rel2",
+      "v": "ok",
+      "url": "https://www.archdaily.com/802201/ad-classics-roman-pantheon-emperor-hadrian",
+      "quote": "Its celebrated dome remains the largest in the world to be built from unreinforced concrete"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "609년부터 성당",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "609년부터 성당",
+       "url": "https://en.wikipedia.org/w/index.php?title=Pantheon%2C_Rome&action=raw",
+       "quote": "it has served as the [[Roman Catholic]]"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "609년부터 성당",
+       "url": "https://en.wikipedia.org/w/index.php?title=Pantheon%2C_Rome&action=raw",
+       "quote": "CE, it has served as the [[Roman Catholic]]"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://www.turismoroma.it/en/places/pantheon",
+      "quote": "in 609 AD it was donated by the Byzantine emperor Phocas to Pope Boniface IV"
+     }
+    },
+    {
+     "at": "q",
+     "text": "철근 없는 콘크리트 돔 세계 최대",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "철근 없는 콘크리트 돔 세계 최대",
+       "url": "https://en.wikipedia.org/w/index.php?title=Pantheon%2C_Rome&action=raw",
+       "quote": "the Pantheon's dome is still the world's largest unreinforced concrete dome"
+      }
+     ],
+     "line": {
+      "key": "q7",
+      "v": "ok",
+      "url": "https://www.archdaily.com/802201/ad-classics-roman-pantheon-emperor-hadrian",
+      "quote": "remains the largest in the world to be built from unreinforced concrete"
+     }
+    }
+   ]
+  },
+  {
+   "id": 2809,
+   "hash": "bc601a11a5ba1f7f",
+   "card": {
+    "question": "1972년 베트남에서 폭격을 피해 옷을 벗은 채 달려오는 아홉 살 소녀를 담은 사진을 흔히 무엇이라 부를까요?",
+    "answer": "네이팜탄 소녀",
+    "also": [
+     "네이팜 소녀",
+     "네이팔름탄 소녀"
+    ],
+    "hint": "주인공은 판티킴푹이며 촬영자는 닉 우트로 알려져 있습니다.",
+    "explain": "촬영자 논란 뒤에도 AP는 닉 우트를 촬영자로 두었지만, 세계보도사진재단은 촬영자 표기를 멈췄습니다.",
+    "path": "문화·예술 > 사진·디자인 > 사진가·유명 사진",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "두 사람 이름을 이미 아는 사람이 아니면 답으로 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "네이팜탄 소녀",
+    "네이팜 소녀",
+    "네이팔름탄 소녀",
+    "네이팜 걸"
+   ],
+   "values": {
+    "addAlso": [
+     "네이팜 걸"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "1972년 폭격을 피해 달리는 9살 소녀 사진",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1972년 폭격을 피해 달리는 9살 소녀 사진",
+       "url": "https://en.wikipedia.org/w/index.php?title=The_Terror_of_War&action=raw",
+       "quote": "It shows a naked 9-year-old girl"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1972년 폭격을 피해 옷 벗은 채 달려오는 아홉 살 소녀",
+       "url": "https://en.wikipedia.org/w/index.php?title=The_Terror_of_War&action=raw",
+       "quote": "taken on 8 June 1972. It shows a naked 9-year-old girl"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Phan_Thi_Kim_Phuc&action=raw",
+      "quote": "The image shows a nine-year-old Kim Phuc running naked on a road"
+     }
+    }
+   ]
+  },
+  {
+   "id": 6226,
+   "hash": "c6611af2a583a9e6",
+   "card": {
+    "question": "기념일이나 인물을 기려 검색 첫 화면의 로고를 바꿔 그리는 구글의 그림은 무엇일까요?",
+    "answer": "구글 두들",
+    "also": [
+     "두들"
+    ],
+    "hint": "2010년에는 팩맨 30주년을 맞아 직접 게임을 할 수 있는 형태도 나왔습니다.",
+    "explain": "첫 그림은 1998년 버닝 맨 축제를 기념했습니다. 창업자들이 자리를 비운다는 것을 알리려고 만들었습니다.",
+    "path": "문화·예술 > 사진·디자인 > 그래픽 디자인",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "떠오르는 장면이 질문의 바뀐 로고로 되돌아오고 '두들'이라는 이름으로는 이어지지 않는다",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "구글 두들",
+    "두들",
+    "Google Doodle"
+   ],
+   "values": {
+    "addAlso": [
+     "Google Doodle"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "기념일·인물을 기려 로고를 바꿈",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "기념일·인물을 기려 로고를 바꿈",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B5%AC%EA%B8%80_%EB%91%90%EB%93%A4&action=raw",
+       "quote": "일시적으로 특별히 바꿔 놓은 로고를 말한다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "기념일·인물을 기려 첫 화면 로고를 바꿈",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B5%AC%EA%B8%80_%EB%91%90%EB%93%A4&action=raw",
+       "quote": "[[구글 로고]]를 일시적으로 특별히 바꿔 놓은 로고를 말한다"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Google_Doodle&action=raw",
+      "quote": "intended to commemorate [[holiday]]s, events, achievements, and historical figures"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "팩맨 30주년 게임 두들",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "팩맨 30주년 게임 두들",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B5%AC%EA%B8%80_%EB%91%90%EB%93%A4&action=raw",
+       "quote": "30주년을 맞아 전세계를 대상으로"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2010년 팩맨 30주년 게임 두들",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B5%AC%EA%B8%80_%EB%91%90%EB%93%A4&action=raw",
+       "quote": "직접 팩맨을 플레이할 수 있도록 했다"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Google_Doodle&action=raw",
+      "quote": "On May 21, 2010, the first interactive Doodle appeared later celebrating ''[[Pac-Man]]''"
+     }
+    }
+   ]
+  },
+  {
+   "id": 11977,
+   "hash": "47326c84043eb71f",
+   "card": {
+    "question": "윈도우 XP의 기본 배경 화면에 나온 초록 언덕과 구름 사진의 제목은 무엇일까요?",
+    "answer": "블리스",
+    "also": [
+     "윈도우 XP 초원 배경화면"
+    ],
+    "hint": "사진가는 1996년 여자친구를 만나러 가던 길에 이 장면을 찍었습니다.",
+    "explain": "〈블리스〉 속 언덕은 해충 피해로 포도밭을 걷어 내 풀이 덮인 곳이었습니다. 원본 필름은 가치가 보험 한도를 넘어 택배사가 받지 않았고, 마이크로소프트가 비행기표를 사 줘 사진가가 직접 전달했습니다.",
+    "path": "문화·예술 > 사진·디자인 > 사진가·유명 사진",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "한 사람의 일화라 제목으로 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "블리스",
+    "Bliss",
+    "초원"
+   ],
+   "values": {
+    "addAlso": [
+     "Bliss",
+     "초원"
+    ],
+    "removeAlso": [
+     "윈도우 XP 초원 배경화면"
+    ]
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "1996년 여자친구 만나러 가던 길",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1996년 여자친구 만나러 가던 길",
+       "url": "https://en.wikipedia.org/w/index.php?title=Bliss_(photograph)&action=raw",
+       "quote": "while on his way to visit his girlfriend in January 1996"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1996년 여자친구 만나러 가던 길",
+       "url": "https://en.wikipedia.org/w/index.php?title=Bliss_(photograph)&action=raw",
+       "quote": "on his way to visit his girlfriend in January 1996"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://www.ladbible.com/news/microsoft-wallpaper-photographer-chuck-o-rear-634222-20230411",
+      "quote": "in January 1996 when on his way to visit his now-wife of 20 years, Daphne Larkin"
+     }
+    }
+   ]
+  },
+  {
+   "id": 6567,
+   "hash": "148b4225aedf769a",
+   "card": {
+    "question": "1989년 톈안먼 시위 진압 이튿날 베이징에서 홀로 탱크 행렬을 막아선 남자와 그 사진을 흔히 무엇이라 부를까요?",
+    "answer": "탱크맨",
+    "also": [],
+    "hint": "찰리 콜은 이 장면을 찍어 1990년 세계보도사진상 ‘올해의 사진’을 받았습니다.",
+    "explain": "같은 발코니에서 촬영한 스튜어트 프랭클린의 필름은 한 프랑스 학생이 찻상자에 숨겨 중국 밖으로 가져갔습니다.",
+    "path": "문화·예술 > 사진·디자인 > 사진가·유명 사진",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "수상 이력은 별칭으로 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "\"같은 발코니\"가 가리키는 앞말이 해설에 없고, 다른 사진가의 필름 반출 이야기뿐이라 정답(남자·사진)에 대해 얻는 것이 적다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "탱크맨",
+    "Tank Man"
+   ],
+   "values": {
+    "addAlso": [
+     "Tank Man"
+    ]
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "찰리 콜의 1990년 올해의 사진",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "찰리 콜의 1990년 올해의 사진",
+       "url": "https://en.wikipedia.org/w/index.php?title=Tank_Man&action=raw",
+       "quote": "He was awarded the 1990 [[World Press Photo]] of the Year"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "찰리 콜",
+       "url": "https://en.wikipedia.org/w/index.php?title=Tank_Man&action=raw",
+       "quote": "working for ''[[Newsweek]]'' and on the same balcony"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://www.worldpressphoto.org/collection/photo-contest/1990/charlie-cole/1",
+      "quote": "1990 Photo Contest - World Press Photo of the Year"
+     }
+    },
+    {
+     "at": "q",
+     "text": "1989년 6월 5일 탱크를 막아선 남자",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1989년 6월 5일 탱크를 막아선 남자",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%83%B1%ED%81%AC%EB%A7%A8&action=raw",
+       "quote": "1989년 6월 5일 중국에서 일어난"
+      }
+     ],
+     "line": {
+      "key": "q5",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tank_Man&action=raw",
+      "quote": "on June 5, 1989. The confrontation occurred one day after"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "1990년 올해의 사진",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1990년 올해의 사진",
+       "url": "https://www.worldpressphoto.org/collection/photocontest/1990",
+       "quote": "1990 Photo Contest"
+      }
+     ],
+     "line": {
+      "key": "hint7",
+      "v": "ok",
+      "url": "https://northtexan.unt.edu/obituaries/charlie-cole.html",
+      "quote": "He won the World Press Photo in 1990 for his iconic picture"
+     }
+    }
+   ]
+  },
+  {
+   "id": 1577,
+   "hash": "70fe54b0db9205bc",
+   "card": {
+    "question": "해 뜬 직후나 지기 직전, 햇빛이 붉고 부드러워 인물 사진 촬영에 흔히 선호되는 때는 무엇일까요?",
+    "answer": "골든아워",
+    "also": [
+     "매직아워"
+    ],
+    "hint": "해가 낮게 떠서 그림자가 길게 늘어지는 시간대입니다.",
+    "explain": "햇빛이 대기를 더 길게 통과하면서 푸른빛이 더 많이 흩어져 붉은빛을 띱니다.",
+    "path": "문화·예술 > 사진·디자인 > 사진 기술·용어",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "질문의 해 뜬 직후·지기 직전을 다시 말한 것",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "골든아워",
+    "매직아워"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 3060,
+   "hash": "6feb0890dbc04c57",
+   "card": {
+    "question": "나무 건반 아래 공명관이 달려 있고, 실로폰보다 음역이 낮고 소리가 깊은 타악기는 무엇일까요?",
+    "answer": "마림바",
+    "also": [],
+    "hint": "1821년 과테말라 독립 선언에서 나라를 상징하는 악기로 선포됐습니다.",
+    "explain": "오늘날의 두 줄 건반 형태는 1892년 멕시코 치아파스에서 코라손 데 헤수스 보라스 모레노가 만들었습니다.",
+    "path": "문화·예술 > 음악 이론·악기 > 건반·타악기",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "과테말라 독립 선언 연도는 답을 모르는 사람에게 악기로 이어지지 않는다. 그 사실도 문서끼리 다르다",
+       "by": "AB"
+      },
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "1821년 과테말라 독립 선언에서 상징 악기로 선포",
+       "why": "맞는 사실: 과테말라는 1978년 법령(66-78호)으로 마림바를 국가 악기로 정했다. 1821년 독립 선언 때의 일이 아니다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "마림바"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "1821년 과테말라 독립 선언에서 상징 악기로 선포",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "1821년 과테말라 독립 선언에서 상징 악기로 선포"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1821년 과테말라 국가 상징 악기",
+       "url": "https://en.wikipedia.org/w/index.php?title=Marimba&action=raw",
+       "quote": "In 1821, the marimba was proclaimed the national instrument of Guatemala in its independence proclamation."
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "wrong",
+      "gist": "과테말라가 마림바를 국가 악기로 정한 것은 1978년 법령 66-78(1999년 법령 31-99 로 국가 상징). 1821년 독립 선언문에는 마림바가 없음",
+      "url": "https://es.wikipedia.org/w/index.php?title=Marimba&action=raw",
+      "quote": "desde el 17 de octubre de 1978 se emitió el Decreto N.º 66-78 donde se declaró a la marimba como el"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1892년 치아파스의 보라스 모레노가 두 줄 건반을 만듦",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1892년 치아파스의 보라스 모레노가 두 줄 건반을 만듦",
+       "url": "https://en.wikipedia.org/w/index.php?title=Marimba&action=raw",
+       "quote": "The modern double keyboard marimba was created in 1892, in Chiapas, Mexico, thanks to the innovation of [[Corazón de Jesús Borras Moreno]]"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1892년 치아파스의 두 줄 건반",
+       "url": "https://en.wikipedia.org/w/index.php?title=Marimba&action=raw",
+       "quote": "The modern double keyboard marimba was created in 1892, in Chiapas, Mexico"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "differ",
+      "gist": "스페인어 위키는 영문과 같이 1892년 치아파스의 보라스 모레노라고 하나, Prensa Libre 는 복식 건반 마림바를 1892년 제안 뒤 1894년 무렵 과테말라의 Hurtado 가 만들었다고 적음",
+      "url": "https://www.prensalibre.com/?p=304942",
+      "quote": "Hurtado ideó la marimba doble"
+     }
+    }
+   ]
+  },
+  {
+   "id": 1802,
+   "hash": "d8c37202893c96b2",
+   "card": {
+    "question": "음악에서 불안하고 긴장된 느낌을 주어, 안정된 화음으로 이어지기를 기대하게 만드는 화음은 무엇일까요?",
+    "answer": "불협화음",
+    "also": [],
+    "hint": "사람들 사이가 틀어져 다투는 모습을 빗댈 때도 쓰는 말입니다.",
+    "explain": "어떤 소리 조합을 이렇게 느끼는지는 문화와 음악 양식, 시대에 따라 달라집니다.",
+    "path": "문화·예술 > 음악 이론·악기 > 음계·화성",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "범위",
+       "by": "arb",
+       "text": "",
+       "why": "동시에 울리는 음들이 서로 잘 섞이지 않고 거칠게 부딪쳐 들린다는 소리의 성질을 넣어, 자리와 기능으로 정해지는 딸림화음을 막는다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "hint",
+    "explain"
+   ],
+   "finalAnswers": [
+    "불협화음",
+    "안어울림음",
+    "안어울림 화음"
+   ],
+   "values": {
+    "addAlso": [
+     "안어울림음",
+     "안어울림 화음"
+    ]
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "사람 사이의 다툼을 빗대는 말",
+     "ev": [
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "사람 사이의 다툼을 빗대는 말"
+      }
+     ],
+     "line": {
+      "key": "hint7",
+      "v": "ok",
+      "url": "https://opendict.korean.go.kr/search/searchResult?query=%EB%B6%88%ED%98%91%ED%99%94%EC%9D%8C",
+      "quote": "어떤 집단 내의 사람들 사이가 원만하지 않음을 비유적으로 이르는 말."
+     }
+    }
+   ]
+  },
+  {
+   "id": 2704,
+   "hash": "0ba4d2ab94cd9371",
+   "card": {
+    "question": "얼굴이 달린 파란 증기 기관차가 소도어 섬에서 친구들과 일하는 어린이 프로그램은 무엇일까요?",
+    "answer": "토마스와 친구들",
+    "also": [
+     "토마스",
+     "꼬마기관차 토마스",
+     "토머스와 친구들",
+     "토머스",
+     "토머스 기관차"
+    ],
+    "hint": "아버지가 아들에게 만들어 준 나무 장난감에서 주인공이 탄생했습니다.",
+    "explain": "1945년에 나온 원작 시리즈의 첫 책에는 주인공 기관차가 없었습니다. 둘째 책에 이르러 처음 등장했습니다.",
+    "path": "문화·예술 > 애니메이션 > 유럽 애니메이션",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "작가가 장난감을 만든 뒷이야기라 작품 이름으로 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "토마스와 친구들",
+    "토마스",
+    "꼬마기관차 토마스",
+    "토머스와 친구들",
+    "토머스",
+    "토머스 기관차"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "첫 책은 1945년",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "첫 책은 1945년",
+       "url": "https://en.wikipedia.org/w/index.php?title=The_Railway_Series&action=raw",
+       "quote": "The series' first book, ''[[The Three Railway Engines]]'', was published in 1945"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://encyclopedia.com/history/culture-magazines/thomas-tank-engine",
+      "quote": "Awdry's first illustrated book, The Three Railway Engines, was published"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "둘째 책에서 처음 등장",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "둘째 책에서 처음 등장",
+       "url": "https://en.wikipedia.org/w/index.php?title=The_Railway_Series&action=raw",
+       "quote": "The second book introduced [[Thomas the Tank Engine]]"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "둘째 책에서 처음 등장",
+       "url": "https://en.wikipedia.org/w/index.php?title=The_Railway_Series&action=raw",
+       "quote": "The second book introduced [[Thomas the Tank Engine]]"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Wilbert_Awdry&action=raw",
+      "quote": "In the second book in the series, ''[[List of Railway Series Books#Thomas the Tank Engine|Thomas the Tank Engine]]''"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1945년 첫 책",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1945년 첫 책",
+       "url": "https://en.wikipedia.org/w/index.php?title=The_Railway_Series&action=raw",
+       "quote": "was published on 12 May 1945"
+      }
+     ],
+     "line": {
+      "key": "exp7",
+      "v": "ok",
+      "url": "https://encyclopedia.com/history/culture-magazines/thomas-tank-engine",
+      "quote": "In May 1945, … Awdry's first illustrated book, The Three Railway Engines, was published"
+     }
+    }
+   ]
+  },
+  {
+   "id": 7402,
+   "hash": "b53bb1f9eb0a4d64",
+   "card": {
+    "question": "횡단보도 앞 벽과 바닥을 노랗게 표시해 어린이가 안전한 곳에서 기다리고 운전자에게 잘 보이게 한 시설은 무엇일까요?",
+    "answer": "옐로카펫",
+    "also": [
+     "옐로우 카펫"
+    ],
+    "hint": "삼각형 모양의 알루미늄 스티커를 쓰며, 위쪽에는 밤에도 보이도록 태양광 램프를 답니다.",
+    "explain": "국제아동인권센터가 고안했습니다. 2015년 서울 성북구 길음동에서는 주민 1,676명과 센터가 함께 위험한 건널목 세 곳에 설치했습니다.",
+    "path": "생활·상식 > 기호·상징·표지 > 교통 표지",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "2015년 서울 성북구 길음동에서는 주민 1,676명과 센터가 함께 위험한 건널목 세 곳에 설치했습니다.",
+       "why": "맞는 사실: 길음동 주민 1,676명이 참여한 투표로 자리를 정하고, 그렇게 정한 횡단보도 세 곳에 주민들과 함께 설치했다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "옐로카펫",
+    "옐로우 카펫"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "2015년 · 위험한 건널목 세 곳",
+     "ev": [
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "2015년 · 위험한 건널목 세 곳"
+      }
+     ],
+     "line": {
+      "key": "exp9",
+      "v": "ok",
+      "url": "https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0002101659",
+      "quote": "주민 1676명에게 온·오프라인 설문조사로 가장 위험한 건널목을 물어 길원초등학교를 포함한 총 3곳에 옐로카펫을 설치했다"
+     }
+    }
+   ]
+  },
+  {
+   "id": 10828,
+   "hash": "dfd6553dc8cc583e",
+   "card": {
+    "question": "악보에서 마디와 마디 사이를 나누는 선은 무엇일까요?",
+    "answer": "세로줄",
+    "also": [
+     "마디선",
+     "마디줄",
+     "소절선"
+    ],
+    "hint": "얇은 선에 굵은 선이 이어지면 곡이나 악장이 끝났다는 뜻입니다.",
+    "explain": "세로줄은 16세기 말에 합주 악보에 들어오기 시작했지만 한동안 일정하게 쓰이지 않았습니다. 한 곡 안에서 두 부분을 구분할 때는 가는 줄 두 개를 가까이 그은 겹세로줄을 씁니다.",
+    "path": "문화·예술 > 음악 이론·악기 > 악보·기호",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "Q9",
+       "by": "arb",
+       "text": "마디와 마디 사이를 나누는 선",
+       "why": "유효한 인정 답 \"마디선\" 전체가 질문에 나온 두 조각을 잇기만 하면 나온다. 새 낱말을 떠올릴 필요가 없다 / 보탤 것: \"마디\"와 \"선\"(또는 \"줄\")이 함께 나오지 않게 한다 — 박자표에 맞춘 박이 다 찰 때마다 오선을 위아래로 가로지르는 표시라는 모양과 구실로 묻는다"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "hint",
+    "explain"
+   ],
+   "finalAnswers": [
+    "세로줄",
+    "마디선",
+    "마디줄",
+    "소절선"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "16세기 말 합주 악보에 들어왔고 일정치 않았음",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "16세기 말 합주 악보에 들어왔고 일정치 않았음",
+       "url": "https://en.wikipedia.org/w/index.php?title=Bar_(music)&action=raw",
+       "quote": "Bar lines began to be introduced into ensemble music in the late 16th century but continued to be used irregularly."
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "16세기 말 합주 악보에 도입, 불규칙하게 씀",
+       "url": "https://en.wikipedia.org/w/index.php?title=Bar_(music)&action=raw",
+       "quote": "Bar lines began to be introduced into ensemble music in the late 16th century but continued to be used irregularly."
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "single",
+      "gist": "영문 위키 Mensural notation(마디줄 도입을 17세기 흐름으로 적음) · Wellcome Collection(17세기에야 표준) · classical-music.com · Britannica(403)를 봤으나 \"16세기 말 합주 악보에 들어옴\"을 따로 말하는 문서를 못 찾음"
+     }
+    }
+   ]
+  },
+  {
+   "id": 1799,
+   "hash": "60084d6bdd165a9c",
+   "card": {
+    "question": "장조와 단조를 가르는 음정에서, 으뜸음부터 세어 몇째 음까지의 간격이 중요할까요?",
+    "answer": "3",
+    "also": [
+     "셋째",
+     "3도",
+     "제3음",
+     "셋째 음",
+     "3번째",
+     "세 번째",
+     "삼",
+     "3음"
+    ],
+    "hint": "다장조에서 '도'와 '미' 사이의 간격을 떠올려 보세요.",
+    "explain": "장3도에서 위쪽 음을 반음 내리면 단3도가 됩니다.",
+    "path": "문화·예술 > 음악 이론·악기 > 음계·화성",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "leak",
+       "text": "",
+       "why": "도에서 미까지를 손꼽아 세면 그대로 3이 나온다 — 지식 없이 답이 만들어진다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "3",
+    "셋째",
+    "3도",
+    "제3음",
+    "셋째 음",
+    "3번째",
+    "세 번째",
+    "삼",
+    "3음",
+    "3도 음정"
+   ],
+   "values": {
+    "addAlso": [
+     "3도 음정"
+    ]
+   },
+   "known": [
+    {
+     "at": "rel",
+     "text": "셋째 음까지의 간격 → 3",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "셋째 음까지의 간격 → 3",
+       "url": "https://en.wikipedia.org/w/index.php?title=Major_and_minor&action=raw",
+       "quote": "A [[major scale]] is a scale in which the third [[degree (music)|scale degree]]"
+      }
+     ],
+     "line": {
+      "key": "rel2",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Minor_scale&action=raw",
+      "quote": "A '''minor scale''' is a musical [[scale (music)|scale]] that contains a [[minor third]], relative to its [[tonic (music)|tonic]] note."
+     }
+    },
+    {
+     "at": "hint",
+     "text": "도-미는 3도",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "도-미는 3도",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%8C%EC%A0%95&action=raw",
+       "quote": "E, G는 세번째 순번이므로 C - E, E - G의 도수는 3도"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Major_third&action=raw",
+      "quote": "the interval from C to E is a major third"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "장3도를 반음 좁히면 단3도",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "장3도를 반음 좁히면 단3도",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%8C%EC%A0%95&action=raw",
+       "quote": "장3도였던 도 - 미에서 [[반음]]만큼 간격이 좁아졌으므로"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Major_third&action=raw",
+      "quote": "The major third spans four semitones, whereas the [[minor third]] only spans three."
+     }
+    },
+    {
+     "at": "exp",
+     "text": "장3도에서 반음 내리면 단3도",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "장3도에서 반음 내리면 단3도",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%8C%EC%A0%95&action=raw",
+       "quote": "만큼 간격이 좁아졌으므로 성질이 단(minor)"
+      }
+     ],
+     "line": {
+      "key": "exp8",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Minor_third&action=raw",
+      "quote": "It is called ''minor'' because it is the smaller of the two: the [[major third]] spans an additional semitone."
+     }
+    }
+   ]
+  },
+  {
+   "id": 9754,
+   "hash": "7f417957554903f7",
+   "card": {
+    "question": "악보에서 빠르고 경쾌하게 연주하라는 지시는 무엇일까요?",
+    "answer": "알레그로",
+    "also": [],
+    "hint": "빠르기로 보면 비바체보다 느립니다.",
+    "explain": "알레그로는 이탈리아어로 쾌활하다는 뜻입니다. 악보에서는 빠른 연주를 주문하면서 원래 뜻의 밝은 기분까지 함께 전합니다. 더 빠른 연주를 주문하는 프레스토가 속도에 초점을 맞춘다는 점에서 차이가 있죠.",
+    "path": "문화·예술 > 음악 이론·악기 > 악보·기호",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "비바체보다 느린 빠르기말은 알레그레토·안단테 등 여럿이라 이웃도 똑같이 맞는다",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "알레그로",
+    "Allegro"
+   ],
+   "values": {
+    "addAlso": [
+     "Allegro"
+    ]
+   },
+   "known": []
+  },
+  {
+   "id": 672,
+   "hash": "18dca2f1c07bc83b",
+   "card": {
+    "question": "별도 좌회전 신호 없이 직진 신호일 때 마주 오는 차를 살펴 돌아야 하는 통행 방식은 무엇일까요?",
+    "answer": "비보호좌회전",
+    "also": [],
+    "hint": "신호등 옆 별도의 표지판으로 알립니다.",
+    "explain": "비보호좌회전 차량은 직진 차량을 방해하지 않도록 조심해 돌아야 한다는 법원 판단이 있습니다. 한 사건에서는 좌회전 운전자에게 100% 책임이 인정됐습니다.",
+    "path": "생활·상식 > 기호·상징·표지 > 교통 표지",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "신호등 옆 표지판은 유턴·좌회전 금지 등 여러 표지에 두루 맞는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "비보호좌회전"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "신호등 옆 별도 표지판으로 알림",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "신호등 옆 별도 표지판으로 알림"
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "신호등 옆 별도 표지판"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "unverified",
+      "gist": "서울시 미디어허브(1041139 · 163802) · 위키트리(1074226 · 1153199) · withnews · 국문 위키를 봤으나 \"비보호좌회전 표지\"는 나와도 그것이 신호등 \"옆\"에 붙는다고 말하는 대목은 못 찾음"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "한 사건에서 좌회전 운전자 100% 책임",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "한 사건에서 좌회전 운전자 100% 책임",
+       "url": "https://www.lawtimes.co.kr/news/articleView.html?idxno=119004",
+       "quote": "비보호 좌회전 차량 운전자에게 100% 책임을 인정한 판결이 나왔다."
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "한 사건에서 100% 책임",
+       "url": "https://www.lawtimes.co.kr/news/articleView.html?idxno=119004",
+       "quote": "비보호 좌회전 차량 운전자에게 100% 책임을 인정한 판결"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://www.yunandlee.com/bbs/board.php?bo_table=accidentCase&wr_id=348&page=21",
+      "quote": "비보호 좌회전 차량의 과실을 100% 인정 … 가해차량 과실을 100%로 인정한 판결입니다."
+     }
+    }
+   ]
+  },
+  {
+   "id": 1499,
+   "hash": "7371a8595122e073",
+   "card": {
+    "question": "무선 이어폰 등을 휴대폰에 연결하는 근거리 통신 규격으로, 여러 부족을 하나로 묶은 덴마크 왕의 별명에서 이름을 따온 것은 무엇일까요?",
+    "answer": "블루투스",
+    "also": [
+     "Bluetooth"
+    ],
+    "hint": "로고는 이름의 머리글자를 룬 문자로 겹쳐 만든 모양입니다.",
+    "explain": "여러 기기를 하나로 잇는다는 뜻을 담아 붙인 이름입니다.",
+    "path": "생활·상식 > 브랜드·기업 > 로고·상징",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "여러 기기를 하나로 잇는다는 뜻 — 연 문서는 \"통신 규격(protocols)을 통합\"한다는 뜻이라고 적음",
+       "why": "맞는 사실: 왕이 여러 부족을 통일했듯 여러 통신 규격을 하나로 통합하자는 뜻을 담은 이름이다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "블루투스",
+    "Bluetooth"
+   ],
+   "values": {
+    "grade": 1
+   },
+   "known": [
+    {
+     "at": "exp",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "여러 기기를 하나로 잇는다는 뜻 — 연 문서는 \"통신 규격(protocols)을 통합\"한다는 뜻이라고 적음"
+      },
+      {
+       "by": "B",
+       "v": "wrong",
+       "text": "여러 기기를 하나로 잇는다는 뜻",
+       "url": "https://en.wikipedia.org/w/index.php?title=Bluetooth&action=raw",
+       "quote": "chose the name to imply that Bluetooth similarly unites communication protocols"
+      }
+     ],
+     "arb": {
+      "n": "g22",
+      "v": "wrong",
+      "why": "이름에 담은 뜻은 기기를 잇는 것이 아니라 갈라진 통신 규격을 하나로 묶는 것이다. 한국어 · 영문 위키가 같고, 블루투스 공식 글은 PC 와 휴대전화 업계를 묶는다고 적는다",
+      "right": "왕이 여러 부족을 통일했듯 여러 통신 규격을 하나로 통합하자는 뜻을 담은 이름이다",
+      "url": "https://en.wikipedia.org/w/index.php?title=Bluetooth&action=raw",
+      "quote": "Kardach chose the name to imply that Bluetooth similarly unites communication protocols"
+     }
+    }
+   ]
+  },
+  {
+   "id": 9191,
+   "hash": "f89c7b8428b70734",
+   "card": {
+    "question": "네덜란드의 그림 작가 딕 브루너가 만든 토끼 캐릭터는 무엇일까요?",
+    "answer": "미피",
+    "also": [
+     "나인체",
+     "Miffy"
+    ],
+    "hint": "이 토끼가 나오는 그림책은 12쪽이며 한 쪽마다 그림 하나와 네 줄짜리 운문이 들어갑니다.",
+    "explain": "딕 브루너는 휴가 때 본 작은 토끼를 소재로 아들에게 잠자리 이야기를 들려줬습니다. 그 이야기에서 그림책 속 토끼 미피가 태어났습니다.",
+    "path": "생활·상식 > 브랜드·기업 > 로고·상징",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "쪽수와 운문 형식은 답을 모르는 사람을 미피로 데려가지 않는다",
+       "by": "AB"
+      },
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "12쪽, 한 쪽에 그림 하나와 네 줄 운문",
+       "why": "맞는 사실: 펼친 면마다 왼쪽에 네 줄짜리 운문, 오른쪽에 그림 하나가 들어간다"
+      }
+     ],
+     "mustChange": true
+    },
+    {
+     "part": "question",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "Q1",
+       "by": "arb",
+       "text": "딕 브루너가 만든 토끼 캐릭터",
+       "why": "작가 이름을 가리면 \"네덜란드 토끼 캐릭터\"라는 갈래만 남는다. 이 캐릭터를 아는 사람이 먼저 떠올릴 생김새가 질문에도 힌트에도 없다 / 보탤 것: 굵은 검은 선과 단순한 모양, X자처럼 그린 입 같은 겉모습을 넣는다"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "explain"
+   ],
+   "finalAnswers": [
+    "미피",
+    "나인체",
+    "Miffy",
+    "네인티여"
+   ],
+   "values": {
+    "addAlso": [
+     "네인티여"
+    ]
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "12쪽, 한 쪽에 그림 하나와 네 줄 운문",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "12쪽, 한 쪽에 그림 하나와 네 줄 운문",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%AF%B8%ED%94%BC&action=raw",
+       "quote": "미피 그림책은 모두 12쪽으로 구성되어 있으며, 각 쪽에는 하나의 삽화와 네 줄의 운문이 배치된다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "12쪽 · 쪽마다 그림 하나와 네 줄 운문",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%AF%B8%ED%94%BC&action=raw",
+       "quote": "미피 그림책은 모두 12쪽으로 구성되어 있으며, 각 쪽에는 하나의 삽화와 네 줄의 운문이 배치된다"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "differ",
+      "url": "https://www.iamexpat.nl/lifestyle/lifestyle-news/miffy-beloved-dutch-rabbit",
+      "quote": "original format of 12 pages with four lines of rhyming verse on the left page and an illustration on the right",
+      "gist": "12쪽은 같으나 이 글은 운문은 왼쪽 쪽, 그림은 오른쪽 쪽에 있다고 적음(한 쪽마다 둘 다가 아님). 공식 사이트 miffy.com 은 403 으로 못 엶"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "\"잠자리\" 이야기였다",
+     "ev": [
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "\"잠자리\" 이야기였다"
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "ok",
+      "url": "https://www.iamexpat.nl/lifestyle/lifestyle-news/miffy-beloved-dutch-rabbit",
+      "quote": "he told his son bedtime stories about a little, white rabbit"
+     }
+    }
+   ]
+  },
+  {
+   "id": 5600,
+   "hash": "2897d1991de6887e",
+   "card": {
+    "question": "국자 모양의 밝은 별 일곱 개로 이루어져, 국자 끝의 두 별을 이어 뻗으면 길잡이 별을 찾을 수 있는 별 무리는 무엇일까요?",
+    "answer": "북두칠성",
+    "also": [
+     "북두"
+    ],
+    "hint": "영국과 아일랜드에서는 '쟁기'라고 부르며, 알래스카주 깃발에도 그려져 있습니다.",
+    "explain": "일곱 별 가운데 다섯은 '큰곰자리 운동 성단'의 중심을 이룹니다.",
+    "path": "생활·상식 > 기호·상징·표지 > 별자리·십이지",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "쟁기라는 영어권 이름과 알래스카 깃발은 답을 모르는 사람에게 이어지기 어렵다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "북두칠성",
+    "북두",
+    "칠성",
+    "북두성",
+    "칠성별"
+   ],
+   "values": {
+    "grade": 1,
+    "addAlso": [
+     "칠성",
+     "북두성",
+     "칠성별"
+    ]
+   },
+   "known": []
+  }
+ ]
+}

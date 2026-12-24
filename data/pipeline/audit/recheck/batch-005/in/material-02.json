@@ -1,0 +1,1780 @@
+{
+ "rev": "r4",
+ "batch": "material-02",
+ "cards": [
+  {
+   "id": 9824,
+   "hash": "e3eb3cbbb32a7823",
+   "card": {
+    "question": "강이나 운하의 수위가 다른 두 구간 사이에서 배를 올리거나 내려 보내는 장치는 무엇일까요?",
+    "answer": "갑문",
+    "also": [],
+    "hint": "배가 들어간 고정된 공간 안에서 물의 높이를 바꿀 수 있습니다.",
+    "explain": "송나라의 한 관리는 곡물을 나르던 배가 왜 자꾸 부서지는지 조사했습니다. 병사들이 도적과 짜고 배를 부숴 쏟아진 곡식을 훔치는 일이 드러났습니다. 이 관리는 984년에 일정한 거리를 두고 수문 두 개를 세우고 지붕을 덮어 초기 갑문을 만들었습니다.",
+    "path": "기술·의학 > 재료·건설 기술 > 토목 구조물",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "범위",
+       "by": "arb",
+       "text": "",
+       "why": "문으로 막은 칸에 배를 넣고 물을 채우거나 빼서 수위를 맞춘다는 방식을 질문에 넣어 통째로 들어 올리는 선박 승강기를 막는다(그러면 지금 힌트와 겹치므로 힌트도 다시 본다)"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "hint",
+    "explain"
+   ],
+   "finalAnswers": [
+    "갑문"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "984년 수문 두 개",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "984년 수문 두 개",
+       "url": "https://en.wikipedia.org/w/index.php?title=Lock_(water_navigation)&action=raw",
+       "quote": "In 984 Qiao installed a pair of sluice-gates"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "984년 수문 두 개와 지붕",
+       "url": "https://en.wikipedia.org/w/index.php?title=Lock_(water_navigation)&action=raw",
+       "quote": "In 984 Qiao installed a pair of sluice-gates"
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "ok",
+      "url": "https://www.encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/lock-0",
+      "quote": "is in China in 984 a.d. Supposedly built by Chiao Wei-Yo on the West River section of the Grand Canal near Huai-yin, it consisted of two flash locks"
+     }
+    }
+   ]
+  },
+  {
+   "id": 7417,
+   "hash": "951aee8b2d9db245",
+   "card": {
+    "question": "배가 짐을 내리면 탱크에 채우고 짐을 실으면 빼내며, 배의 무게와 안정성을 조절하는 물은 무엇일까요?",
+    "answer": "평형수",
+    "also": [
+     "선박평형수",
+     "밸러스트수",
+     "발라스트수"
+    ],
+    "hint": "세월호는 권장량보다 훨씬 적은 580톤만 실어 배가 기울고 뒤집히기 쉬웠습니다.",
+    "explain": "1988년 얼룩말홍합이 화물선의 이 물에 실려 세인트클레어호로 들어왔습니다. 이후 10년 안에 이웃한 오대호 다섯 곳 모두로 퍼졌습니다.",
+    "path": "기술·의학 > 자동차·교통 > 선박",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "voice",
+       "text": "580톤만 실어",
+       "why": "무엇을 실었는지 목적어가 없어 문장이 빈 듯 읽힘",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "평형수",
+    "선박평형수",
+    "밸러스트수",
+    "발라스트수",
+    "밸러스트 워터"
+   ],
+   "values": {
+    "addAlso": [
+     "밸러스트 워터"
+    ]
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "세월호 580톤 — 같은 문서에 761.2톤이라는 수도 있어 문서 안에서 다름",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "세월호 580톤 — 같은 문서에 761.2톤이라는 수도 있어 문서 안에서 다름"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://www.nocutnews.co.kr/news/4018882",
+      "quote": "사고 당시 세월호에 채워진 평형수는 4분의 1 수준인 580여t이었던 것으로 밝혀졌다",
+      "gist": "합수부 발표 580여t · 권장 2,023t. 영문 위키 본문의 761.2톤은 다른 조사 수치"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1988년 오대호 유입, 선박 평형수",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1988년 오대호 유입, 선박 평형수",
+       "url": "https://en.wikipedia.org/w/index.php?title=Zebra_mussel&action=raw",
+       "quote": "They are thought to have been inadvertently introduced into the lakes by the [[Ship ballast|ballast]] water"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://www.usgs.gov/faqs/what-are-zebra-mussels-and-why-should-we-care-about-them",
+      "quote": "In 1988, this animal was transported to North America in the ballast water of a transatlantic freighter and colonized parts of Lake St. Clair"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "10년 안에 오대호 다섯 곳 모두로 퍼짐",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "10년 안에 오대호 다섯 곳 모두로 퍼짐"
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "10년 안에 오대호 다섯 곳 모두로 퍼짐"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://www.usgs.gov/faqs/what-are-zebra-mussels-and-why-should-we-care-about-them",
+      "quote": "In less than ten years, zebra mussels spread to all five Great Lakes"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "세월호가 580톤만 실음",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "세월호가 580톤만 실음",
+       "url": "https://en.wikipedia.org/w/index.php?title=Sinking_of_MV_Sewol&action=raw",
+       "quote": "was carrying only 580 tons of ballast water, much less than the recommended 2,030 tons"
+      }
+     ],
+     "line": {
+      "key": "hint6",
+      "v": "ok",
+      "url": "https://www.nocutnews.co.kr/news/4018882",
+      "quote": "평형수는 4분의 1 수준인 580여t이었던 것으로 밝혀졌다"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1988년 얼룩말홍합이 세인트클레어호에 유입",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1988년 얼룩말홍합이 세인트클레어호에 유입",
+       "url": "https://en.wikipedia.org/w/index.php?title=Zebra_mussel&action=raw",
+       "quote": "From their first appearance in North American waters in 1988"
+      }
+     ],
+     "line": {
+      "key": "exp7",
+      "v": "ok",
+      "url": "https://www.usgs.gov/faqs/what-are-zebra-mussels-and-why-should-we-care-about-them",
+      "quote": "In 1988, this animal was transported to North America in the ballast water of a transatlantic freighter and colonized parts of Lake St. Clair"
+     }
+    }
+   ]
+  },
+  {
+   "id": 12559,
+   "hash": "6e039c519592b1eb",
+   "card": {
+    "question": "폴리우레탄을 주재료로 하며 체온에 닿으면 부드러워져 몇 분 사이에 몸에 맞게 눌렸다가 천천히 원래대로 돌아오는 쿠션 소재는 무엇일까요?",
+    "answer": "메모리폼",
+    "also": [
+     "기억 폼",
+     "템퍼폼",
+     "점탄성 폼",
+     "저반발 폼"
+    ],
+    "hint": "1980년대 초에 기술이 공개됐을 때도 제조가 까다로워 이 소재를 다루려는 회사는 드물었습니다.",
+    "explain": "메모리폼은 항공기 쿠션의 안전성을 높이기 위해 개발됐습니다. 미국 항공우주국의 에임스 연구센터가 맡긴 연구에서 1966년에 나왔습니다.",
+    "path": "기술·의학 > 재료·건설 기술 > 플라스틱·신소재",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "공개 시기와 제조 회사 사정은 이름으로 이어지지 않음",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "메모리폼",
+    "기억 폼",
+    "템퍼폼",
+    "점탄성 폼",
+    "저반발 폼"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "1980년대 초 공개, 다룰 회사 드묾",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1980년대 초 공개, 다룰 회사 드묾",
+       "url": "https://en.wikipedia.org/w/index.php?title=Memory_foam&action=raw",
+       "quote": "was one of the few companies willing to work with it, as the manufacturing process remained difficult"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1980년대 초 공개·제조가 까다로움",
+       "url": "https://en.wikipedia.org/w/index.php?title=Memory_foam&action=raw",
+       "quote": "as the manufacturing process remained difficult and unreliable"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://www.fundinguniverse.com/company-histories/tempur-pedic-inc-history/",
+      "quote": "In the early 1980s NASA put the formulation for the viscoelastic material in the public domain, and a number of companies began working with it to find further commercial uses, but most gave up",
+      "gist": "제조가 까다로웠다는 말도 같은 문서에 있음"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1966년 에임스 센터 계약, 항공기 쿠션",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1966년 에임스 센터 계약, 항공기 쿠션",
+       "url": "https://en.wikipedia.org/w/index.php?title=Memory_foam&action=raw",
+       "quote": "Memory foam was developed in 1966 under a contract by"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1966년 에임스 연구센터 계약 연구",
+       "url": "https://en.wikipedia.org/w/index.php?title=Memory_foam&action=raw",
+       "quote": "was developed in 1966 under a contract by [[NASA]]'s [[Ames Research Center]]"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://www.fundinguniverse.com/company-histories/tempur-pedic-inc-history/",
+      "quote": "The development of Temper Foam dates back to 1966 when Ames contracted Stencel Aero Engineering Corporation"
+     }
+    }
+   ]
+  },
+  {
+   "id": 5606,
+   "hash": "39c9be4c84115b49",
+   "card": {
+    "question": "고무 날이 달린 팔이 자동차 앞유리 위를 오가며 빗물과 눈을 밀어내는 장치는 무엇일까요?",
+    "answer": "와이퍼",
+    "also": [
+     "앞유리 와이퍼"
+    ],
+    "hint": "비의 양을 감지해 자동으로 움직이는 방식도 있습니다.",
+    "explain": "메리 앤더슨은 1903년 이 장치로 특허를 받았지만 상업적 가치가 없다는 이유로 거절당했습니다. 특허는 대량 생산으로 이어지지 못한 채 1920년 끝났습니다.",
+    "path": "기술·의학 > 자동차·교통 > 자동차 구조·용어",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "both",
+     "issues": [
+      {
+       "key": "voice",
+       "text": "상업적 가치가 없다는 이유로 거절당했습니다",
+       "why": "누가 거절했는지 빠져 특허를 거절당한 것처럼 읽힘",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "와이퍼",
+    "앞유리 와이퍼",
+    "윈도 브러시",
+    "윈드실드 와이퍼"
+   ],
+   "values": {
+    "addAlso": [
+     "윈도 브러시",
+     "윈드실드 와이퍼"
+    ]
+   },
+   "known": [
+    {
+     "at": "exp",
+     "text": "1903년 특허, 상업성 없다며 거절",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1903년 특허, 상업성 없다며 거절",
+       "url": "https://en.wikipedia.org/w/index.php?title=Mary_Anderson_(inventor)&action=raw",
+       "quote": "potential buyers rejected the device as lacking commercial value"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://popsci.com/technology/windshield-wiper-history-mary-anderson",
+      "quote": "to be of such commercial value as would warrant our undertaking its sale",
+      "gist": "1905년 몬트리올 회사의 거절 편지"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1920년 특허 만료",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1920년 특허 만료",
+       "url": "https://en.wikipedia.org/w/index.php?title=Mary_Anderson_(inventor)&action=raw",
+       "quote": "Her 17-year patent expired in 1920 without having been put into mass production"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "대량 생산 없이 1920년 특허 만료",
+       "url": "https://en.wikipedia.org/w/index.php?title=Mary_Anderson_(inventor)&action=raw",
+       "quote": "patent expired in 1920 without having been put into mass production"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://popsci.com/technology/windshield-wiper-history-mary-anderson",
+      "quote": "U.S. Patent No. 743,801 expired in 1920"
+     }
+    }
+   ]
+  },
+  {
+   "id": 2410,
+   "hash": "ea34559905a2062e",
+   "card": {
+    "question": "누르는 힘에 강한 콘크리트에 당기는 힘에 강한 철근을 넣어 약점을 보완한 건축 재료는 무엇일까요?",
+    "answer": "철근콘크리트",
+    "also": [
+     "RC"
+    ],
+    "hint": "안에 넣는 쇠는 빠져나오지 않도록 끝을 구부리거나 표면에 마디를 냅니다.",
+    "explain": "19세기 프랑스 정원사 조제프 모니에는 튼튼한 화분을 만들려고 철망을 넣어 1867년 특허를 받았습니다.",
+    "path": "기술·의학 > 재료·건설 기술 > 토목 구조물",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "both",
+     "issues": [
+      {
+       "key": "Q9",
+       "text": "",
+       "why": "질문에 콘크리트와 철근이 그대로 있어 이어 붙이면 답 / 모자란 단서: 답 글자를 쓰지 않고 돌로 된 재료 속에 쇠 뼈대를 넣었다는 식의 단서 / 철근 + 콘크리트 → 철근콘크리트",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "철근의 모양을 말할 뿐이고 질문에 이미 철근이 있어 새 길이 없음",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "explain"
+   ],
+   "finalAnswers": [
+    "철근콘크리트",
+    "RC",
+    "페로콘크리트"
+   ],
+   "values": {
+    "addAlso": [
+     "페로콘크리트"
+    ]
+   },
+   "known": [
+    {
+     "at": "exp",
+     "text": "1867년 특허",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1867년 특허",
+       "url": "https://en.wikipedia.org/w/index.php?title=Joseph_Monier&action=raw",
+       "quote": "He obtained his first patent on 16 July 1867"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1867년 특허",
+       "url": "https://en.wikipedia.org/w/index.php?title=Joseph_Monier&action=raw",
+       "quote": "He obtained his first patent on 16 July 1867"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://www.ce.memphis.edu/1101/notes/concrete/section_2_history.html",
+      "quote": "In 1867 Joseph Monier, a French gardener, took out a patent on some reinforced garden"
+     }
+    }
+   ]
+  },
+  {
+   "id": 688,
+   "hash": "2de77b1a56769341",
+   "card": {
+    "question": "어떤 문장의 줄임말로 만든 것이 아니라 모스 부호의 연속으로 정해졌으며 바다의 대표 조난 신호 세 글자는 무엇일까요?",
+    "answer": "SOS",
+    "also": [
+     "에스오에스"
+    ],
+    "hint": "타이타닉호가 가라앉을 때 통신사가 CQD와 섞어 보낸 신호입니다.",
+    "explain": "'Save Our Souls'나 'Save Our Ship'이라는 풀이는 신호가 정해진 뒤 사람들이 거꾸로 붙인 말입니다.",
+    "path": "기술·의학 > 자동차·교통 > 선박",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "voice",
+       "by": "arb",
+       "text": "정해졌으며 바다의 대표 조난 신호 세 글자는",
+       "why": "\"정해졌으며\" 뒤에 이어질 서술어가 없이 \"바다의 대표 조난 신호 세 글자는\"이라는 명사 뭉치가 온다. 앞마디가 무엇의 설명인지 붙을 데가 없어 문장이 끊긴다. 단서와 범위는 멀쩡하니 이음만 고친다 / 보탤 것: 이음만 바로잡는다(보기: \"정해졌으며, 바다에서 대표적인 조난 신호로 쓰인 세 글자는\"). 사실과 단서는 더하거나 빼지 않는다"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "hint",
+    "explain"
+   ],
+   "finalAnswers": [
+    "SOS",
+    "에스오에스"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 5054,
+   "hash": "0613a8d95c1f122d",
+   "card": {
+    "question": "네바다와 애리조나의 경계인 콜로라도강을 막아 미드호를 만든 아치중력댐으로, 한때 볼더 댐이라 불렸던 댐은 무엇일까요?",
+    "answer": "후버 댐",
+    "also": [],
+    "hint": "콘크리트를 한꺼번에 부으면 식는 데 125년이 걸린다는 계산 때문에 블록으로 나누어 만들었습니다.",
+    "explain": "루스벨트 행정부 때 붙인 이름은 1947년 의회의 결정으로 바뀌었습니다. 현재 이름은 허버트 후버 대통령에게서 왔습니다.",
+    "path": "기술·의학 > 재료·건설 기술 > 토목 구조물",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "공사 뒷이야기라 모르는 사람에게 댐 이름이 떠오르지 않음",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "후버 댐"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "125년 식는 계산, 블록 타설",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "125년 식는 계산, 블록 타설",
+       "url": "https://en.wikipedia.org/w/index.php?title=Hoover_Dam&action=raw",
+       "quote": "the concrete would take 125 years to cool"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://www.usbr.gov/lc/hooverdam/history/essays/concrete.html",
+      "quote": "it would have taken 125 years for the concrete to cool to ambient temperatures"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1947년 의회가 이름 되돌림",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1947년 의회가 이름 되돌림",
+       "url": "https://en.wikipedia.org/w/index.php?title=Hoover_Dam&action=raw",
+       "quote": "In 1947, Congress reinstated the name Hoover Dam"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1947년 의회가 이름을 되돌림",
+       "url": "https://en.wikipedia.org/w/index.php?title=Hoover_Dam&action=raw",
+       "quote": "In 1947, Congress reinstated the name Hoover Dam"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://www.usbr.gov/lc/hooverdam/history/articles/naming.html",
+      "quote": "on April 30, 1947, a resolution was signed by President Harry S. Truman restoring the structure's name to Hoover Dam"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "한 번에 부으면 식는 데 125년",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "한 번에 부으면 식는 데 125년",
+       "url": "https://en.wikipedia.org/w/index.php?title=Hoover_Dam&action=raw",
+       "quote": "the concrete would take 125 years to cool"
+      }
+     ],
+     "line": {
+      "key": "hint8",
+      "v": "ok",
+      "url": "https://www.usbr.gov/lc/hooverdam/history/essays/concrete.html",
+      "quote": "if the dam were built in a single continuous pour, the concrete would have gotten so hot that it would have taken 125 years"
+     }
+    }
+   ]
+  },
+  {
+   "id": 7103,
+   "hash": "bbc58ca29d1f5830",
+   "card": {
+    "question": "고속도로 휴게소 사이의 빈터에 주차 칸과 화장실 등을 두어, 운전자가 잠깐 눈을 붙일 수 있게 한 시설은 무엇일까요?",
+    "answer": "졸음쉼터",
+    "also": [],
+    "hint": "2011년부터 생긴 작은 휴식 시설입니다.",
+    "explain": "2017년까지 고속국도 170곳과 일반 국도 50곳에 설치됐습니다.",
+    "path": "기술·의학 > 자동차·교통 > 도로·교통 체계",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "differ": true,
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "생긴 해와 작은 휴식 시설이라는 큰 갈래뿐",
+       "by": "A"
+      },
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "휴식 시설이라는 말은 질문을 다시 말한 것이고 연도는 도움이 없다",
+       "by": "B"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "2017년까지 170곳·50곳",
+       "why": "맞는 사실: 2018년 4월 기준 고속도로 241곳(도로공사 218곳, 민자 23곳)과 국도 49곳, 모두 290곳에 설치됐다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "졸음쉼터"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "2011년부터",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "2011년부터",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A1%B8%EC%9D%8C%EC%89%BC%ED%84%B0&action=raw",
+       "quote": "2011년 한해 동안 휴게소 간 거리가"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2011년부터",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A1%B8%EC%9D%8C%EC%89%BC%ED%84%B0&action=raw",
+       "quote": "2011년 한해 동안 휴게소 간 거리가"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://seoul.co.kr/news/plan/2016/09/13/20160913012001",
+      "quote": "2011년 졸음쉼터가 설치된 뒤부터"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "2017년까지 170곳·50곳",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "2017년까지 170곳·50곳",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A1%B8%EC%9D%8C%EC%89%BC%ED%84%B0&action=raw",
+       "quote": "졸음쉼터가 170개소, [[대한민국의 일반 국도]]에는 50개소가 설치되어"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2017년까지 170곳과 50곳",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A1%B8%EC%9D%8C%EC%89%BC%ED%84%B0&action=raw",
+       "quote": "졸음쉼터가 170개소"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "wrong",
+      "url": "https://seoul.co.kr/news/plan/2016/09/13/20160913012001",
+      "quote": "졸음쉼터는 지난 8월 말 현재 206개(민자고속도로 포함)가 설치됐고",
+      "gist": "2016년 8월에 이미 고속도로만 206곳(도로공사 운영분 190곳 · 노컷뉴스 2016-12 도 190곳)이라 \"2017년까지 고속국도 170곳\"은 맞지 않음. 일반국도 50곳은 다른 문서 못 찾음"
+     }
+    }
+   ]
+  },
+  {
+   "id": 3038,
+   "hash": "b0648e9574473070",
+   "card": {
+    "question": "약한 지반을 지나 단단한 흙이나 암반층까지 건물의 하중을 전달하려고 땅속 깊이 박는 수직 부재는 무엇일까요?",
+    "answer": "말뚝",
+    "also": [
+     "파일",
+     "말뚝 기초",
+     "파일 기초"
+    ],
+    "hint": "나무나 철근콘크리트, 강철로 만듭니다.",
+    "explain": "베네치아에서는 물에 강한 오리나무 줄기를 진흙에 촘촘히 박아 단단한 점토층에 닿게 하고 그 위에 건물을 지었습니다.",
+    "path": "기술·의학 > 재료·건설 기술 > 건설 공법",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "재료 셋은 기둥·보 같은 이웃 부재에도 똑같이 맞음",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "말뚝",
+    "파일",
+    "기초 말뚝"
+   ],
+   "values": {
+    "addAlso": [
+     "기초 말뚝"
+    ],
+    "removeAlso": [
+     "말뚝 기초",
+     "파일 기초"
+    ]
+   },
+   "known": []
+  },
+  {
+   "id": 7418,
+   "hash": "ef692a4f76e4dc24",
+   "card": {
+    "question": "지나가는 차의 속도를 재고 제한 속도를 넘은 차를 사진으로 남기는 장치는 무엇일까요?",
+    "answer": "과속 단속 카메라",
+    "also": [
+     "과속 카메라",
+     "단속 카메라",
+     "과속 감시 카메라",
+     "무인 단속 카메라",
+     "스피드 카메라",
+     "과속 감지 카메라"
+    ],
+    "hint": "네덜란드 랠리 선수 가초니데스가 자기 주행 속도를 재려고 만든 장치에서 비롯됐습니다.",
+    "explain": "가초니데스는 1958년 가초미터를 세웠습니다. 이 회사는 1965년 첫 신호 위반 단속 카메라도 내놓았습니다.",
+    "path": "기술·의학 > 자동차·교통 > 도로·교통 체계",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "낯선 사람의 발명 일화이고 속도를 잰다는 말은 질문에 이미 있음",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "voice",
+       "text": "가초미터를 세웠습니다",
+       "why": "가초미터가 회사인지 장치인지 드러나지 않음",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "과속 단속 카메라",
+    "과속 카메라",
+    "단속 카메라",
+    "과속 감시 카메라",
+    "무인 단속 카메라",
+    "스피드 카메라",
+    "과속 감지 카메라",
+    "무인 과속 단속 카메라",
+    "과속 단속기"
+   ],
+   "values": {
+    "addAlso": [
+     "무인 과속 단속 카메라",
+     "과속 단속기"
+    ]
+   },
+   "known": [
+    {
+     "at": "exp",
+     "text": "1958년 가초미터 설립",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1958년 가초미터 설립",
+       "url": "https://en.wikipedia.org/w/index.php?title=Traffic_enforcement_camera&action=raw",
+       "quote": "which was founded in 1958 by [[rallying|rally]] driver [[Maurice Gatsonides]]"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1958년 가초미터 설립",
+       "url": "https://en.wikipedia.org/w/index.php?title=Traffic_enforcement_camera&action=raw",
+       "quote": "founded in 1958 by [[rallying|rally]] driver"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://www.sensysgatso.com/about/our-heritage",
+      "quote": "Gatso was founded in 1958 by former racing driver Maurice Gatsonides"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1965년 첫 신호 위반 카메라",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1965년 첫 신호 위반 카메라",
+       "url": "https://en.wikipedia.org/w/index.php?title=Traffic_enforcement_camera&action=raw",
+       "quote": "Gatsometer introduced the first red light camera in 1965"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1965년 첫 신호 위반 카메라",
+       "url": "https://en.wikipedia.org/w/index.php?title=Traffic_enforcement_camera&action=raw",
+       "quote": "Gatsometer introduced the first red light camera in 1965"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "differ",
+      "url": "https://www.sensysgatso.com/about/our-heritage",
+      "quote": "1966 – Gatso presents the world’s first red-light enforcement camera",
+      "gist": "회사 연혁은 1966년, 영문 위키 Red light camera 는 1965년"
+     }
+    }
+   ]
+  },
+  {
+   "id": 1945,
+   "hash": "aa6350597e5c680e",
+   "card": {
+    "question": "타이어에서 노면에 직접 닿는 바깥 고무 면으로, 홈과 무늬를 새겨 놓은 부분은 무엇일까요?",
+    "answer": "트레드",
+    "also": [
+     "트레드 패턴",
+     "타이어 트레드"
+    ],
+    "hint": "빗길에서는 이 부분의 홈으로 물이 빠져나가 미끄러짐을 줄여 줍니다.",
+    "explain": "깊이가 1.6밀리미터 아래로 닳으면 교체해야 한다고 정해져 있습니다.",
+    "path": "기술·의학 > 자동차·교통 > 자동차 구조·용어",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "질문이 말한 홈의 기능을 풀어 말해 이름으로 가는 새 길이 없음",
+       "by": "A"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "voice",
+       "text": "깊이가 1.6밀리미터 아래로",
+       "why": "무엇의 깊이인지(홈) 빠짐",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "트레드",
+    "타이어 트레드",
+    "트레드부"
+   ],
+   "values": {
+    "addAlso": [
+     "트레드부"
+    ],
+    "removeAlso": [
+     "트레드 패턴"
+    ]
+   },
+   "known": []
+  },
+  {
+   "id": 3024,
+   "hash": "747e0aebe8282394",
+   "card": {
+    "question": "가볍고 인장 강도가 높아 항공우주·자동차·운동 용품에 널리 쓰이며 주로 탄소로 된 섬유 소재는 무엇일까요?",
+    "answer": "탄소섬유",
+    "also": [
+     "카본",
+     "카본 파이버",
+     "카본섬유"
+    ],
+    "hint": "테니스·배드민턴 라켓과 낚싯대에도 쓰며, 여러 패턴으로 짤 수 있습니다.",
+    "explain": "맥라렌은 F1에 처음으로 이 소재의 모노코크 섀시를 도입했습니다.",
+    "path": "기술·의학 > 재료·건설 기술 > 플라스틱·신소재",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "both",
+     "issues": [
+      {
+       "key": "Q9",
+       "text": "",
+       "why": "질문의 조각을 늘어놓으면 답 / 모자란 단서: 탄소라는 글자 없이 검은 직물 무늬, 철보다 가벼우면서 강하다는 단서 / 탄소 + 섬유 → 탄소섬유",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "hint",
+    "explain"
+   ],
+   "finalAnswers": [
+    "탄소섬유",
+    "카본",
+    "카본 파이버",
+    "카본섬유",
+    "카본 화이버"
+   ],
+   "values": {
+    "addAlso": [
+     "카본 화이버"
+    ]
+   },
+   "known": [
+    {
+     "at": "exp",
+     "text": "맥라렌의 F1 첫 모노코크",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "맥라렌의 F1 첫 모노코크",
+       "url": "https://en.wikipedia.org/w/index.php?title=Carbon_fiber_reinforced_polymer&action=raw",
+       "quote": "The first carbon fiber monocoque chassis was introduced in [[Formula One]] by [[McLaren]]"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://www.mclaren.com/racing/heritage/formula-1/cars/1981-formula-1-mclaren-mp4-1/",
+      "quote": "bore the distinction of being the first carbon composite Formula 1 design"
+     }
+    }
+   ]
+  },
+  {
+   "id": 7548,
+   "hash": "61b651fb07d1aa9f",
+   "card": {
+    "question": "🦖🧊🐦👽 — 이모지가 나타내는 한국 만화·애니메이션은?",
+    "answer": "아기공룡 둘리",
+    "also": [
+     "둘리"
+    ],
+    "hint": "1987년 TV 방영 쥬라기 꼬마 캐릭터",
+    "explain": "이모지: 아기 공룡 · 얼음 · 또치(새) · 도우너(외계인)",
+    "path": "문화·예술 > 만화·웹툰 > 한국 만화·웹툰",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "'쥬라기 꼬마'는 이모지의 공룡을 되풀이하고 1987년은 같은 때 다른 만화에도 맞는다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "아기공룡 둘리",
+    "둘리"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "1987년 TV 방영",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1987년 TV 방영",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%84%EA%B8%B0%EA%B3%B5%EB%A3%A1_%EB%91%98%EB%A6%AC&action=raw",
+       "quote": "1987년에 [[KBS]]에서 장편 애니메이션으로 첫 방송됐다."
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1987년 TV 방영",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%84%EA%B8%B0%EA%B3%B5%EB%A3%A1_%EB%91%98%EB%A6%AC&action=raw",
+       "quote": "처음 전파를 탄 것은 1987년 10월 7일에 [[KBS 1TV]]에서"
+      }
+     ],
+     "line": {
+      "key": "hint1",
+      "v": "ok",
+      "url": "https://www.khan.co.kr/article/200902190931005/amp",
+      "quote": "87년 KBS에서 만화영화로도 방영된"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "둘리를 \"쥬라기\" 캐릭터로 부른 것",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "둘리를 \"쥬라기\" 캐릭터로 부른 것"
+      }
+     ],
+     "line": {
+      "key": "hint2",
+      "v": "unverified",
+      "gist": "국문 · 영문 위키, 경향신문 인터뷰에 둘리를 \"쥬라기\" 캐릭터로 부른 대목 없음(영문 위키는 1억 년 전 빙하에 갇혔다는 설정, 원작자 인터뷰는 케라토사우루스라고만 함)"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "쥬라기 꼬마 캐릭터(쥬라기라는 시대)",
+     "ev": [
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "쥬라기 꼬마 캐릭터(쥬라기라는 시대)"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "unverified",
+      "gist": "국문 · 영문 위키, 경향신문 인터뷰에 작품 속 시대를 \"쥬라기\"라고 하는 대목 없음(영문 위키는 1억 년 전)"
+     }
+    }
+   ]
+  },
+  {
+   "id": 12558,
+   "hash": "5ef46e362ff26494",
+   "card": {
+    "question": "물이 넓게 퍼지지 않고 방울을 이룰 만큼 물을 강하게 밀어내는 표면에서 때가 저절로 씻겨 나가는 현상은 무엇일까요?",
+    "answer": "연잎 효과",
+    "also": [
+     "연꽃잎 효과",
+     "로터스 효과",
+     "초소수성 자기 세정",
+     "연꽃 효과",
+     "연잎 현상",
+     "로터스 이펙트"
+    ],
+    "hint": "이 원리를 본떠 지붕용 기와나 직물을 깨끗하고 건조하게 유지하는 기술이 개발됐습니다.",
+    "explain": "연잎 효과가 나타나는 표면에서는 먼지가 닿아 있는 면적이 아주 작습니다. 그래서 물방울이 지나갈 때 먼지가 표면에서 쉽게 떨어져 물방울에 딸려 나갑니다.",
+    "path": "기술·의학 > 재료·건설 기술 > 플라스틱·신소재",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "기와와 직물을 \"깨끗하고 건조하게\" 유지한다는 말은 질문의 물 밀어내기·때 씻김을 다시 말한 것이라 식물로 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "연잎 효과",
+    "연꽃잎 효과",
+    "로터스 효과",
+    "초소수성 자기 세정",
+    "연꽃 효과",
+    "연잎 현상",
+    "로터스 이펙트"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 12021,
+   "hash": "ca00caab8d11f9c1",
+   "card": {
+    "question": "소행성의 시료를 처음 지구에 가져온 일본의 탐사 임무는 무엇일까요?",
+    "answer": "하야부사",
+    "also": [
+     "하야부사 1호",
+     "하야부사 탐사선"
+    ],
+    "hint": "제논 이온 엔진을 2년 가까이 거의 쉬지 않고 가동해 이토카와에 접근했습니다.",
+    "explain": "하야부사는 2005년에 우주선 자세를 잡는 반작용 휠 두 개가 고장 났습니다. 함께 실어 보낸 소형 착륙선 미네르바도 소행성 표면에 닿지 못했습니다.",
+    "path": "기술·의학 > 항공·우주 기술 > 인공위성·탐사선",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "이토카와라는 이름을 탐사선과 이미 이어 아는 사람만 떠올린다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "하야부사",
+    "하야부사 1호",
+    "하야부사 탐사선",
+    "하야부사호",
+    "MUSES-C"
+   ],
+   "values": {
+    "addAlso": [
+     "하야부사호",
+     "MUSES-C"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "소행성 시료를 처음 지구로 가져온 일본 임무",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "소행성 시료를 처음 지구로 가져온 일본 임무",
+       "url": "https://en.wikipedia.org/w/index.php?title=Hayabusa&action=raw",
+       "quote": "mission was the first one to return an asteroid sample to [[Earth]] for analysis"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "소행성 시료를 처음 지구에 가져온 일본 임무",
+       "url": "https://en.wikipedia.org/w/index.php?title=Hayabusa&action=raw",
+       "quote": "the first one to return an asteroid sample to [[Earth]] for analysis"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://www.planetary.org/articles/2530",
+      "quote": "become the first mission ever to return a sample of material snatched from the surface of a world beyond the Moon"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "제논 이온 엔진 2년 가동, 이토카와 접근",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "제논 이온 엔진 2년 가동, 이토카와 접근",
+       "url": "https://en.wikipedia.org/w/index.php?title=Hayabusa&action=raw",
+       "quote": "xenon [[ion engine]]s (four separate units), operating near-continuously for two years"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "제논 이온 엔진 2년 가동 · 이토카와 접근",
+       "url": "https://en.wikipedia.org/w/index.php?title=Hayabusa&action=raw",
+       "quote": "The spacecraft's xenon [[ion engine]]s (four separate units), operating near-continuously for two years"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://openresearch-repository.anu.edu.au/entities/publication/8668319d-ba5c-47f3-9e52-bcb2d0fd8fd9",
+      "quote": "It rendezvoused with the asteroid Itokawa after a two year deep space flight",
+      "gist": "ISAS: 이온 엔진 누적 25,800시간"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "2005년 반작용 휠 두 개 고장",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "2005년 반작용 휠 두 개 고장",
+       "url": "https://en.wikipedia.org/w/index.php?title=Hayabusa&action=raw",
+       "quote": "In 2005, two [[reaction wheel]]s that govern the attitude movement of ''Hayabusa'' failed"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2005년 반작용 휠 두 개 고장",
+       "url": "https://en.wikipedia.org/w/index.php?title=Hayabusa&action=raw",
+       "quote": "In 2005, two [[reaction wheel]]s that govern the attitude movement"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://science.nasa.gov/mission/hayabusa/",
+      "quote": "On 3 October 2005 Hayabusa lost the use of the Y-axis reaction wheel",
+      "gist": "7월 31일 X축 · 10월 3일 Y축 두 개"
+     }
+    }
+   ]
+  },
+  {
+   "id": 6149,
+   "hash": "895ce45ec0a7686f",
+   "card": {
+    "question": "서울 정동에 있으며 석조전 같은 서양식 건물이 남아 있는 조선·대한제국의 궁궐은 어디일까요?",
+    "answer": "덕수궁",
+    "also": [
+     "경운궁",
+     "서울 덕수궁"
+    ],
+    "hint": "1904년 큰 화재로 전각 대부분이 불탔던 궁궐입니다.",
+    "explain": "임진왜란 뒤 선조가 월산대군의 집을 임시 거처로 쓰며 궁이 되었습니다. 1907년 경운궁에서 지금 이름으로 바뀌었습니다.",
+    "path": "문화·예술 > 건축 > 한국 건축",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "1904년 화재는 답을 모르는 사람을 덕수궁으로 데려가지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "덕수궁",
+    "경운궁",
+    "서울 덕수궁"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "1904년 큰 화재",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1904년 큰 화재",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8D%95%EC%88%98%EA%B6%81&action=raw",
+       "quote": "큰 화재로 전각 대부분이 소실되었으나"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1904년 큰 화재로 전각 대부분 소실",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8D%95%EC%88%98%EA%B6%81&action=raw",
+       "quote": "큰 화재로 전각 대부분이 소실되었으나"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Deoksugung&action=raw",
+      "quote": "The fire destroyed most of the buildings",
+      "gist": "1904년 4월 14일 함녕전에서 시작한 화재"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1907년 이름 변경",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1907년 이름 변경",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8D%95%EC%88%98%EA%B6%81&action=raw",
+       "quote": "순종]]이 즉위 후 궁호가 경운궁에서 덕수궁으로 개명되었다"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Deoksugung&action=raw",
+      "quote": "it was renamed \"Deoksugung\" in 1907"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1907년 덕수궁으로 개명",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1907년 덕수궁으로 개명",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8D%95%EC%88%98%EA%B6%81&action=raw",
+       "quote": "궁호가 경운궁에서 덕수궁으로 개명되었다"
+      }
+     ],
+     "line": {
+      "key": "exp8",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Deoksugung&action=raw",
+      "quote": "it was renamed \"Deoksugung\" in 1907"
+     }
+    }
+   ]
+  },
+  {
+   "id": 9012,
+   "hash": "eca13e0b7238204d",
+   "card": {
+    "question": "장 본 물건을 담아 옮길 때 흔히 쓰는 얇은 플라스틱 봉투는 무엇일까요?",
+    "answer": "비닐봉지",
+    "also": [
+     "플라스틱 쇼핑백",
+     "플라스틱 봉지",
+     "비닐백"
+    ],
+    "hint": "미국과 유럽에서 이 물건을 만드는 방법에 관한 특허 출원은 1950년대 초까지 거슬러 올라갑니다.",
+    "explain": "스웨덴의 엔지니어 스텐 구스타프 툴린은 가볍고 구조가 단순하면서도 많은 물건을 담을 수 있는 봉지를 설계했습니다. 셀로플라스트가 1965년에 이 설계로 특허를 받았고, 1980년대 중반부터 플라스틱 봉지는 일상적인 장보기 도구로 자리 잡았습니다.",
+    "path": "기술·의학 > 재료·건설 기술 > 플라스틱·신소재",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "특허 출원 연대는 답을 모르는 사람에게 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "비닐봉지",
+    "플라스틱 쇼핑백",
+    "플라스틱 봉지",
+    "비닐백",
+    "비닐 쇼핑백"
+   ],
+   "values": {
+    "addAlso": [
+     "비닐 쇼핑백"
+    ]
+   },
+   "known": []
+  },
+  {
+   "id": 2667,
+   "hash": "1339f73a4371a8e1",
+   "card": {
+    "question": "2012년 화성에 착륙해 옛 하천 바닥의 자갈이 든 바위에서 물이 흘렀다는 증거를 찾은 NASA 탐사차는 무엇일까요?",
+    "answer": "큐리오시티",
+    "also": [
+     "큐리오시티 로버",
+     "Curiosity"
+    ],
+    "hint": "태양광 대신 방사성 동위원소를 이용한 발전기로 전기를 얻습니다.",
+    "explain": "이름 공모에서 뽑힌 12살 클라라 마는 상으로 조립 중인 탐사차에 직접 자기 이름을 써넣었습니다.",
+    "path": "기술·의학 > 항공·우주 기술 > 인공위성·탐사선",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "동위원소 발전기는 바이킹이나 퍼서비어런스에도 맞아 이 탐사차를 가리키지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "큐리오시티",
+    "큐리오시티 로버",
+    "Curiosity",
+    "큐리오시티호"
+   ],
+   "values": {
+    "addAlso": [
+     "큐리오시티호"
+    ]
+   },
+   "known": [
+    {
+     "at": "exp",
+     "text": "12살 클라라 마가 이름 공모에 뽑힘",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "12살 클라라 마가 이름 공모에 뽑힘",
+       "url": "https://en.wikipedia.org/w/index.php?title=Curiosity_(rover)&action=raw",
+       "quote": "Twelve-year-old Clara Ma from Sunflower Elementary School"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "12살 클라라 마가 탐사차에 서명",
+       "url": "https://en.wikipedia.org/w/index.php?title=Curiosity_(rover)&action=raw",
+       "quote": "where she signed her name directly onto the rover as it was being assembled"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://www.nasa.gov/solar-system/naming-a-nasa-mars-rover-can-change-your-life/",
+      "quote": "In 2008, Ma was a 12-year-old sixth grader",
+      "gist": "이름 공모 우승자 · 조립 중 탐사차 서명은 앞선 두 눈이 위키에서 확인"
+     }
+    }
+   ]
+  },
+  {
+   "id": 12020,
+   "hash": "8386994576f2cecf",
+   "card": {
+    "question": "혜성의 핵 주변을 처음으로 공전하고 2016년 그 표면에 내려앉으며 임무를 마친 우주선은 무엇일까요?",
+    "answer": "로제타",
+    "also": [
+     "로제타 탐사선",
+     "로제타호",
+     "Rosetta"
+    ],
+    "hint": "함께 간 착륙선은 처음 내려앉을 때 두 차례 튕기고 나서야 멈췄습니다.",
+    "explain": "로제타는 로제타석에서 이름을 따 왔습니다. 함께 보낸 착륙선 필레도 비문에서 이름을 가져왔는데, 그리스어와 이집트 상형문자가 함께 새겨진 필레 오벨리스크가 그 출처입니다.",
+    "path": "기술·의학 > 항공·우주 기술 > 인공위성·탐사선",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "그 뉴스에서 모선 이름까지 기억하는 사람만 이어진다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "로제타",
+    "로제타 탐사선",
+    "로제타호",
+    "Rosetta"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "혜성 핵을 처음 공전",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "혜성 핵을 처음 공전",
+       "url": "https://en.wikipedia.org/w/index.php?title=Rosetta_(spacecraft)&action=raw",
+       "quote": "''Rosetta'' was the first spacecraft to orbit a [[comet nucleus]]"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "혜성 핵을 처음 공전",
+       "url": "https://en.wikipedia.org/w/index.php?title=Rosetta_(spacecraft)&action=raw",
+       "quote": "was the first spacecraft to orbit a [[comet nucleus]]"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/Mission_complete_Rosetta_s_journey_ends_in_daring_descent_to_comet",
+      "quote": "After becoming the first spacecraft to orbit a comet"
+     }
+    },
+    {
+     "at": "q",
+     "text": "2016년 표면에 내려앉으며 종료",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "2016년 표면에 내려앉으며 종료",
+       "url": "https://en.wikipedia.org/w/index.php?title=Rosetta_(spacecraft)&action=raw",
+       "quote": "ended its mission by hard-landing on the comet in its Ma'at region"
+      }
+     ],
+     "line": {
+      "key": "q2",
+      "v": "ok",
+      "url": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/Mission_complete_Rosetta_s_journey_ends_in_daring_descent_to_comet",
+      "quote": "ESA’s historic Rosetta mission has concluded as planned, with the controlled impact onto the comet",
+      "gist": "30 SEP. 2016 발표"
+     }
+    },
+    {
+     "at": "q",
+     "text": "2016년 혜성에 내려앉아 임무 종료",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2016년 혜성에 내려앉아 임무 종료",
+       "url": "https://en.wikipedia.org/w/index.php?title=Rosetta_(spacecraft)&action=raw",
+       "quote": "spacecraft ended its mission by hard-landing on the comet"
+      }
+     ],
+     "line": {
+      "key": "q7",
+      "v": "ok",
+      "url": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/Mission_complete_Rosetta_s_journey_ends_in_daring_descent_to_comet",
+      "quote": "mission will culminate with a descent on 30 September towards a region of active pits",
+      "gist": "2016-09-30 임무 종료"
+     }
+    }
+   ]
+  },
+  {
+   "id": 13669,
+   "hash": "3f7cf8b717a52555",
+   "card": {
+    "question": "1층 마당에 붙은 테라스와 달리 위층에서 아래층 지붕의 남는 부분을 야외 공간으로 활용한 곳은 무엇일까요?",
+    "answer": "베란다",
+    "also": [],
+    "hint": "아파트 발코니를 거실로 넓혀 쓰는 공사를 흔히 ‘○○○ 확장’이라고 잘못 부릅니다.",
+    "explain": "베란다는 영국인들이 인도에서 가져온 말입니다. 호주에서는 1850년대에 베란다를 둔 건물이 널리 퍼져 지금도 옛 건물에서 그 모습을 볼 수 있습니다.",
+    "path": "문화·예술 > 건축 > 건축 양식",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "leak",
+       "text": "",
+       "why": "\"○○○\"로 글자 수 셋을 드러내 루프탑·발코니 가운데 답을 고르게 한다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "E4",
+       "text": "",
+       "why": "질문은 아래층 지붕 위 공간을 묻는데 해설은 벽 없는 지붕 달린 복도식 veranda 의 어원과 호주 건물 이야기라 질문의 뜻과 어긋난다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "베란다"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "위층에서 아래층 지붕의 남는 부분을 쓰는 야외 공간",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "위층에서 아래층 지붕의 남는 부분을 쓰는 야외 공간"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://mobile.newsis.com/view/NISX20230507_0002293264",
+      "quote": "일반적으로 1층 면적이 넓고 2층 면적이 적을 경우 1층의 지붕 부분이 남게 되는데 이 곳을 활용한 것이 베란다다"
+     }
+    },
+    {
+     "at": "rel",
+     "text": "그 공간의 이름이 베란다",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "그 공간의 이름이 베란다"
+      }
+     ],
+     "line": {
+      "key": "rel2",
+      "v": "ok",
+      "url": "https://mobile.newsis.com/view/NISX20230507_0002293264",
+      "quote": "1층의 지붕 부분이 남게 되는데 이 곳을 활용한 것이 베란다다"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "발코니 확장을 \"베란다 확장\"으로 잘못 부름",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "발코니 확장을 \"베란다 확장\"으로 잘못 부름"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://mobile.newsis.com/view/NISX20230507_0002293264",
+      "quote": "아파트에서 흔히 '베란다'로 부르는 곳은 사실 '발코니'가 맞는 표현이다"
+     }
+    }
+   ]
+  }
+ ]
+}
