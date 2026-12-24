@@ -11,8 +11,8 @@ const R = path.dirname(fileURLToPath(import.meta.url)), at = (...p) => path.join
 const [cmd, ...sets] = process.argv.slice(2), CACHE = at('namu', 'cache.jsonl');
 const arr = (j) => (Array.isArray(j) ? j : j.cards ?? j.items ?? Object.values(j));
 const seen = new Map(fs.existsSync(CACHE) ? fs.readFileSync(CACHE, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)).map((x) => [x.t, x]) : []);
-// 001~006 은 base.json · 007 부터 base-1224.json(RUN.md) — 섞지 않는다. 묶음 파일에 카드 글이 통째로 든 묶음(제보 batch-k01)은 1224
-const bases = {}, baseOf = (set) => { const f = /^batch-00[1-6]$/.test(set) ? 'base.json' : 'base-1224.json'; return (bases[f] ??= new Map(arr(rd(at(f))).map((c) => [c.id, c]))); };
+// 001~006 은 base.json · 007~014 base-1224.json · 015~ base-1225.json(RUN.md) — 섞지 않는다. 묶음 파일에 카드 글이 통째로 든 묶음(제보 batch-k01)은 1224
+const bases = {}, baseOf = (set) => { const f = /^batch-00[1-6]$/.test(set) ? 'base.json' : /^batch-0(1[5-9]|2\d)$/.test(set) ? 'base-1225.json' : 'base-1224.json'; return (bases[f] ??= new Map(arr(rd(at(f))).map((c) => [c.id, c]))); };
 const cards = (set) => arr(rd(at('r4', `${set}.json`))).map((x) => baseOf(set).get(x.id)).filter(Boolean);
 const names = (c) => [c.a, ...(c.also ?? [])].map((s) => String(s).trim()).filter((s, i, l) => s.length > 1 && l.indexOf(s) === i);
 const tryAlso = (c) => names(c).slice(1).filter((s) => /[가-힣]/.test(s)).slice(0, 4);

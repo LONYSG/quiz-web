@@ -7,8 +7,9 @@ import { normalizeAnswer, flexCanon, flexMatch, flexAnswerSet, looseAnswerSet } 
 export const REV = 'r3';
 export const DIR = path.dirname(fileURLToPath(import.meta.url));
 export const ROOT = path.resolve(DIR, '../../../..');
-/** 어느 base 로 읽나(G189) — 묶음 001~006 · 시험은 base.json(12-23) · 묶음 007 부터는 base-1224.json. 부른 줄의 묶음 이름(batch-NNN · j-NNN-…)으로 정하고, RECHECK_BASE 가 있으면 그것이 먼저 */
-export const BASE_TAG = process.env.RECHECK_BASE ?? (process.argv.slice(2).some((x) => { const m = /(?:batch-|(?:^|[\\/])j-)(\d{3})/.exec(x); return m && Number(m[1]) >= 7; }) ? '1224' : '');
+/** 어느 base 로 읽나(G189) — 묶음 001~006 · 시험은 base.json(12-23) · 묶음 007~014 는 base-1224.json · 015 부터는 base-1225.json(G191). 부른 줄의 묶음 이름(batch-NNN · j-NNN-…)으로 정하고, RECHECK_BASE 가 있으면 그것이 먼저 */
+export const tagOfNo = (n) => (n >= 15 && n < 900 ? '1225' : n >= 7 ? '1224' : '');
+export const BASE_TAG = process.env.RECHECK_BASE ?? tagOfNo(Math.max(0, ...process.argv.slice(2).map((x) => Number(/(?:batch-|(?:^|[\\/])j-)(\d{3})/.exec(x)?.[1] ?? 0))));
 const pickBase = (p) => (BASE_TAG && /^(base|flags)\.json$/.test(p) ? p.replace('.json', `-${BASE_TAG}.json`) : p);
 export const J = (p) => JSON.parse(fs.readFileSync(path.isAbsolute(p) ? p : path.join(DIR, pickBase(p)), 'utf8'));
 export const tagged = (f) => (BASE_TAG ? f.replace('.json', `-${BASE_TAG}.json`) : f);

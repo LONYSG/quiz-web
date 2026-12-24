@@ -13,8 +13,10 @@ const card = text('web-desk/tone/지시서-카드.md').split('\n').filter((l) =>
 const SRC = [['sure', '본보기-해설.md(찬종이 직접 다듬은 해설)', text('web-desk/vscript/본보기-해설.md')], ['sure', '지시서-카드.md(기획자가 직접 쓴 문장)', card], ['maybe', '확정본-해설.md(찬종 OK)', text('web-desk/vscript/확정본-해설.md')], ['maybe', '찬종-대본.md(대본 검수 문서)', text('찬종-대본.md')]];
 const idx = new Map();
 for (const [lv, name, t] of SRC) for (const s of sents(t)) if (!idx.has(s.k)) idx.set(s.k, { lv, name });
+const o1225 = (c) => process.env.RECHECK_BASE === '1225' && c.id === 51 && c.path === '스포츠';
 const rows = raw.rows.map((r) => {
   const { primaryRow, updated, src, srcId, ...c } = r;
+  if (o1225(c)) c.path = '스포츠·게임 > 축구 > 규칙'; // #51 은 분류가 한 단계뿐이라 묶음에 안 뽑힌다 — 실 DB 의 분류는 g191-raw/fix.json 이 고친다
   const o = { ...c, src, srcId, updated, hash: '' }; o.hash = hashOf(o);
   const pr = [];
   for (const f of ['q', 'hint', 'exp']) for (const s of sents(o[f])) { const h = idx.get(s.k); if (h) pr.push({ field: f, text: s.t, level: f !== 'exp' && /본보기/.test(h.name) ? 'maybe' : h.lv, from: h.name }); } // 본보기의 질문 · 힌트는 카드에서 옮긴 글이라 후보로만
