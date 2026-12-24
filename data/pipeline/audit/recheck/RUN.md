@@ -23,7 +23,7 @@
 
 **동시 10개**(묶음 둘이 겹쳐 돌아도 합쳐서): 띄우기 전에 `node slots.mjs take batch-002 j-002-01-A …` → "띄움" 에 나온 것만 띄운다. 하나 끝날 때마다 `node slots.mjs next` 가 다음에 띄울 것을 준다(앞 묶음 먼저). 실패한 것은 `free`. 출력이 `out/<이름>.json` 이 아니면 길로 적는다(`retry/out/review-11-1`).
 
-**받자마자 꼴 검사**: `node lint.mjs batch-002 j-002-01-A` — 걸린 자리만 같은 에이전트에게 돌려준다. 구실 글이 에이전트에게도 스스로 돌리라고 말한다.
+**받자마자 꼴 검사**: `node lint.mjs batch-002 j-002-01-A` — 걸린 자리만 같은 에이전트에게 돌려준다. 구실 글이 에이전트에게도 스스로 돌리라고 말한다. 검수도 된다(G190): `node lint.mjs batch-009 review-01-1 review-01-2` · 되돌림은 길로 `retry/out/review-21-1`.
 
 묶음마다 폴더(`batch-NNN/`)와 이름(`j-NNN-…`)이 갈린다. 같이 쓰는 것은 `tmp/recheck/pages`(문서 저장 · 자물쇠 있음)와 `tmp/recheck/slots.json`(자물쇠 있음)뿐이다. 재료 · gpt 작업 파일을 `tmp/` 에 둘 때는 이름에 묶음 번호를 넣는다.
 
@@ -37,3 +37,5 @@
 
 **base 가 둘이다(G189)**: 묶음 001~006 과 시험(also-test · regress7)은 `base.json`(12-23), 묶음 007 부터는 `base-1224.json` · `flags-1224.json`. 도구가 부른 줄의 묶음 이름(`batch-007` · 길 속의 `j-007-…`)을 보고 스스로 고른다. 묶음 이름이 안 든 길로 부를 때만 `RECHECK_BASE=1224` 를 앞에 붙인다(보기: `handoff-lint.mjs tmp/…/x.json`). 다시 뜨기: `base.sql` → `tmp/recheck/base-raw-<이름>.json` → `RECHECK_BASE=<이름> node base.mjs` → `RECHECK_BASE=<이름> node flags.mjs`.
 007~014 의 금 다섯 가운데 하나는 정답 꼴 금(`r4/gold-form.json`)이고, 이미 쉬거나 고친 카드의 옛 글이다(`r4/sheet-1224.json`) — 싣기는 금을 건너뛴다.
+
+**closure 의 답 목록은 합쳐진다(G190)**: `values.addAlso` · `removeAlso` 는 closed 의 것 위에 더해진다 — 손으로 옮겨 적지 않아도 잃지 않는다. closed 가 더하려던 답을 거두려면 `dropAlso`, closed 가 빼려던 답을 살리려면 `addAlso` 에 적는다. `answer` · `grade` · `cat` 은 그대로 덮는다. 띄어쓰기만 다른 대표 정답(스승의날 → 스승의 날)도 이제 실린다 — closure 에서 뺄 까닭이 없다.

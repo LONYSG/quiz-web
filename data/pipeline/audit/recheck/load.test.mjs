@@ -1,5 +1,5 @@
 // load.mjs 의 스스로 시험(node load.test.mjs) — DB 없이 지어낸 한 장으로
-import { planCard, gate, trim, whereIs, seenAnswers } from './load.mjs';
+import { mergeValues, planCard, gate, trim, whereIs, seenAnswers } from './load.mjs';
 import { canon } from './lib.mjs';
 const b = { id: 1, q: '나무줄기를 쪼아 속의 곤충을 찾고, 긴 혀로 잡아 끌어내는 새는 무엇일까요?', a: '딱따구리', also: ['탁목조', '쪼는새'], hint: '숲에서 빠른 망치 소리를 냅니다.', exp: '해설입니다.', grade: 2, path: '가 > 나 > 다', protected: [{ field: 'exp', text: '해설입니다.', level: 'sure' }] };
 const k = (values = {}, state = 'values', more = {}) => ({ id: 1, state, values, pending: [], ...more }), f = (parts) => ({ id: 1, grade: 2, parts }), ans = new Map([[1, ['딱따구리', '탁목조', '쪼는새']], [2, ['동고비', '나무발발이']]]), owner = new Map(); for (const [id, l] of ans) for (const t of l) owner.set(canon(t), new Set([id]));
@@ -25,4 +25,7 @@ T('새 답이 새 힌트에 보이면 답을 뺌(힌트는 실음)', Tr(k({ addA
 T('새 질문이 걸리면 새 질문의 등급도 함께 빠짐', Tr(k({ addAlso: ['클락새'] }, 'ready'), f({ question: { result: 'pass', text: '탁목조라고도 하는 새는 무엇일까요?' } }), undefined, 1), [['질문'], 0, ['답 더함'], ['탁목조', '쪼는새', '클락새'], 2]);
 T('없는 분류만 빠짐 / 모르는 열쇠는 통째로 걸림', [Tr(k({ cat: '없음', addAlso: ['클락새'] }))[0], Tr(k({ addAlso: ['클락새'] }), undefined, { id: 1, foo: 1 }).slice(0, 2)], [['분류'], [[], 1]]);
 T('걸린 것이 전부면 실을 것이 안 남음', Tr(k({ addAlso: ['동고비'] })).slice(0, 3), [['답 "동고비"'], 0, []]);
+T('★ closure 의 더할 답 · 뺄 답은 closed 와 합쳐진다', [P(k({ addAlso: ['클락새'], removeAlso: ['쪼는새'] }), undefined, { id: 1, values: { addAlso: ['나무새'], answer: '탁목조' } })].map((p) => [p.added, p.removed, p.set.a])[0], [['나무새', '클락새'], ['딱따구리', '쪼는새'], '탁목조']);
+T('★ 맞서면 closure 가 이긴다: 더하기를 거둠 / 빼기를 거둠 / 빈 목록은 아무것도 안 거둠', [P(k({ addAlso: ['클락새'] }), undefined, { id: 1, values: { removeAlso: ['클락새'] } }).act, P(k({ removeAlso: ['쪼는새'] }), undefined, { id: 1, values: { addAlso: ['쪼는새'] } }).act, P(k({ addAlso: ['클락새'] }), undefined, { id: 1, values: { addAlso: [] } }).added], ['same', 'same', ['클락새']]);
+T('★ 띄어쓰기만 바뀐 대표 정답도 싣는다(답은 더하지도 빼지도 않음)', [P(k({ answer: '딱따 구리' }))].map((p) => [p.act, p.ch, p.added, p.removed, p.set.also])[0], ['load', ['대표 정답'], [], [], ['탁목조', '쪼는새']]);
 console.log(`스스로 시험 ${n - bad}/${n}`); process.exit(bad ? 1 : 0);
