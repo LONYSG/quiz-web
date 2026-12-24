@@ -1,0 +1,2517 @@
+{
+ "done": true,
+ "rev": "r4",
+ "batch": "handoff-04",
+ "cards": [
+  {
+   "rev": "r4",
+   "id": 4847,
+   "hash": "51554416fcc59682",
+   "grade": 2,
+   "path": "생활·상식 > 생활 규칙·안전 > 재난·안전 수칙",
+   "original": {
+    "question": "문을 향해 달려가는 사람 그림으로, 화재 때 밖으로 나갈 곳을 알려 주는 표지는 무엇일까요?",
+    "answer": "비상구",
+    "also": [
+     "피난구",
+     "비상출구",
+     "비상구 표지",
+     "피난구 표지"
+    ],
+    "hint": "한국·일본·유럽연합 등 대부분 지역에서 초록색 글씨를 씁니다.",
+    "explain": "오타 유키오가 1979년 디자인한 표지로, 1987년 ISO 표준이 됐습니다."
+   },
+   "answerScope": {
+    "kind": "건물·탈것의 대피용 출입구",
+    "mustDistinguish": [
+     "유도등·비상구 표지 — 가리키는 표지가 아니라 빠져나가는 문",
+     "방화문 — 불길을 막는 문"
+    ],
+    "finalAnswers": [
+     "비상구",
+     "피난구",
+     "비상출구",
+     "비상구 표지",
+     "피난구 표지"
+    ]
+   },
+   "purpose": "이 답을 알면 낯선 건물이나 비행기에서 급할 때 어디로 빠져나갈지 챙기는 까닭을 이해할 수 있다",
+   "rewrite": [
+    "hint",
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "표지 디자이너(오타 유키오 · 1979)와 1987년 ISO 표준"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "",
+     "why": "색만 말해 질문의 표지에 새 장면을 보태지 않는다",
+     "direction": "색 대신 여객기에서 이 문 옆자리 승객이 지는 역할(F2)이나 문 앞에 짐을 쌓으면 신고 대상(F3)으로. 문 이름은 쓰지 않는다",
+     "uses": [
+      "F2",
+      "F3"
+     ]
+    },
+    {
+     "field": "question",
+     "code": "범위",
+     "text": "",
+     "why": "묻는 말을 표지에서 출구로 바꾼다 — 달려가는 사람 그림의 초록 표지가 가리키는, 화재 때 급히 빠져나가도록 마련한 출입구를 묻는다. 고친 뒤에는 표지를 이르는 인정 답(비상구 표지 · 피난구 표지)도 다시 본다",
+     "direction": "표지가 아니라 달려가는 사람 그림의 초록 표지가 가리키는, 화재 때 급히 빠져나가게 마련한 문을 묻는다",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "화재나 지진 같은 갑작스러운 사고 때 급히 대피하도록 특별히 마련한 출입구다",
+     "scope": {
+      "who": "이 말의 뜻",
+      "limit": "국어사전 뜻풀이"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "여객기에서 이 문 옆 좌석에 앉는 승객은 탈출 때 승무원을 도울 수 있고 도울 뜻이 있어야 한다",
+     "scope": {
+      "who": "여객기의 해당 열 승객",
+      "limit": "구체 조건은 나라·항공사마다 다름"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "이 문을 잠그거나 통로에 물건을 쌓아 대피를 막는 행위는 소방서 신고 대상이다(신고포상제)",
+     "scope": {
+      "who": "한국의 신고포상제",
+      "limit": "지자체별 운영 · 대상 건물은 조례에 따름"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "context",
+     "text": "건물의 이 문은 탈출 방향으로 열려야 한다",
+     "scope": {
+      "who": "건물의 대피문",
+      "limit": "일반 조건 설명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EB%B9%84%EC%83%81%EA%B5%AC",
+     "quote": "화재나 지진 따위의 갑작스러운 사고가 일어날 때에 급히 대피할 수 있도록 특별히 마련한 출입구"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Exit_row&action=raw",
+     "quote": "Since passengers seated in an exit row must be able and willing to assist the crew during an evacuation of the aircraft"
+    },
+    {
+     "id": "S3",
+     "url": "https://search.naver.com/search.naver?where=news&query=%EB%B9%84%EC%83%81%EA%B5%AC+%EB%AC%BC%EA%B1%B4+%EC%8C%93%EC%95%84+%ED%8F%90%EC%87%84+%EC%8B%A0%EA%B3%A0%ED%8F%AC%EC%83%81%EC%A0%9C",
+     "quote": "주요 신고 대상 행위는 △ 비상구 폐쇄 ·잠금 및 피난 장애 행위 △복도·계단 등 피난통로에 물건 을 쌓아 두는 행위"
+    },
+    {
+     "id": "S4",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B9%84%EC%83%81%EA%B5%AC&action=raw",
+     "quote": "* 탈출 방향으로 열려야 한다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "비상",
+     "피난",
+     "출구"
+    ],
+    "paraphrase": [
+     "급히 탈출하는 출구라고 힌트에서 풀이하기",
+     "EXIT"
+    ],
+    "claims": [
+     "세계 공통으로 초록색이다(미국 일부 주는 빨간색)",
+     "모든 건물에 두 개 이상 의무"
+    ]
+   },
+   "short": [
+    "question 을 문으로 바꾸면 인정 답의 \"비상구 표지·피난구 표지\"는 설계가 다시 봐야 함"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 954,
+   "hash": "31bc4c7c0a1f490d",
+   "grade": 2,
+   "path": "생활·상식 > 의복·패션 > 의류 명칭",
+   "original": {
+    "question": "한복 저고리의 앞자락을 여미도록 달아 반리본 모양으로 매는 긴 끈과 짧은 끈은 무엇일까요?",
+    "answer": "고름",
+    "also": [
+     "옷고름"
+    ],
+    "hint": "개량한복에서는 입기 쉽게 이 부분을 단추로 바꾸기도 합니다.",
+    "explain": "고름은 저고리가 짧아지고 끈이 길어지면서 장식 역할도 하게 됐습니다. 고려 때 몽골 의복의 영향으로 넓은 고름이 허리띠를 대신했습니다."
+   },
+   "answerScope": {
+    "kind": "한복 저고리·두루마기의 여밈 끈",
+    "mustDistinguish": [
+     "섶 — 끈이 아니라 겹치는 천 조각",
+     "동정 — 깃에 덧대는 흰 천",
+     "노리개 — 고름에 다는 장신구"
+    ],
+    "finalAnswers": [
+     "고름",
+     "옷고름"
+    ]
+   },
+   "purpose": "이 답을 알면 사극이나 옛이야기에서 옷 끈이 나오는 장면을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "저고리 앞자락을 여미는 긴 끈·짧은 끈, 반리본 모양"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "저고리가 짧아지며 장식이 된 것, 몽골 의복 영향"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "단추로 바꾼다는 것은 여밈 부분이라는 질문의 내용으로 돌아올 뿐이다",
+     "direction": "김유신이 일부러 밟아 터뜨리고 누이에게 꿰매게 한 이야기(F1 — \"~라는 이야기가 전해집니다\") 또는 노리개를 다는 곳(F2). 원문의 단추 이야기보다 낫지 않으면 둔다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "김유신이 공을 차다 일부러 김춘추의 이 끈을 밟아 터뜨린 뒤 꿰매 준다며 집으로 데려가 누이 문희에게 꿰매게 했다는 이야기가 있다",
+     "scope": {
+      "who": "김유신·김춘추·문희",
+      "limit": "옛 기록이 전하는 이야기 — 사실 단정 금지"
+     },
+     "certainty": "legend",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "여성 장신구 노리개는 저고리의 이것이나 치마허리에 찬다",
+     "scope": {
+      "who": "한복 여성 장신구",
+      "limit": "치마허리에 차기도 함"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "저고리뿐 아니라 두루마기의 깃 끝에도 달려 양쪽 옷깃을 여민다",
+     "scope": {
+      "who": "저고리·두루마기",
+      "limit": "사전 뜻풀이"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B9%80%EC%9C%A0%EC%8B%A0&action=raw",
+     "quote": "유신은 일부러 그의 옷고름을 밟아 터지게 하고서, 옷고름을 꿰맨다는 핑계로 그를 자신의 집으로 데려가 누이동생 문희에게 그 옷고름을 꿰매게 하였다."
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%9C%EB%B3%B5&action=raw",
+     "quote": "노리개는 한복 저고리의 고름 또는 치마허리에 차는 여성 장신구의 일종이다."
+    },
+    {
+     "id": "S3",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%98%B7%EA%B3%A0%EB%A6%84",
+     "quote": "저고리나 두루마기의 깃 끝과 그 맞은편에 하나씩 달아 양편 옷깃을 여밀 수 있도록 한 헝겊 끈"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "고름",
+     "옷고름"
+    ],
+    "paraphrase": [
+     "저고리를 여미는 끈"
+    ],
+    "claims": [
+     "김유신 이야기를 확정 사실로 말하기",
+     "눈물을 닦는 끈(출처 못 찾음)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 4892,
+   "hash": "ecd1fb5dfdc49037",
+   "grade": 2,
+   "path": "생활·상식 > 의복·패션 > 복식사",
+   "original": {
+    "question": "스코틀랜드 남자들이 입는 옷으로, 타탄 무늬 천을 둘러 무릎 길이의 주름치마처럼 입는 것은 무엇일까요?",
+    "answer": "킬트",
+    "also": [
+     "킬트 스커트",
+     "스코틀랜드 킬트"
+    ],
+    "hint": "토머스 롤린슨이 거추장스러운 옷의 아랫부분을 떼어 주름을 미리 박아 만들었다고 전합니다.",
+    "explain": "16세기에 기록된 초기 형태는 윗부분을 망토처럼 어깨에 두를 수 있었습니다."
+   },
+   "answerScope": {
+    "kind": "스코틀랜드 남성 전통 하의",
+    "mustDistinguish": [
+     "타탄 — 옷이 아니라 격자무늬",
+     "일반 주름치마 — 스코틀랜드 남성 전통복"
+    ],
+    "finalAnswers": [
+     "킬트",
+     "킬트 스커트",
+     "스코틀랜드 킬트"
+    ]
+   },
+   "purpose": "이 답을 알면 백파이프 연주자 같은 스코틀랜드 전통 차림을 알아보고 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "스코틀랜드 남성 · 타탄 · 무릎 길이 주름치마 모양"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "16세기 초기형은 윗부분을 망토처럼 어깨에 두름"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "낯선 인물의 일화라 답으로 이어지지 않는다",
+     "direction": "주머니가 없어 앞에 스포런이라는 주머니를 따로 찬다는 모습(F1)",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "voice",
+     "text": "만들었다고 전합니다",
+     "why": "전승이므로 \"~라고 전해집니다\"",
+     "direction": "낯선 인물 일화를 버리면 전승 말투 문제도 함께 사라진다",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "전통적인 이 옷에는 주머니가 없어서, 스포런이라는 가죽·털 주머니를 앞에 따로 찬다",
+     "scope": {
+      "who": "전통 하이랜드 복장",
+      "limit": "현대 변형에는 주머니를 넣기도 함"
+     },
+     "certainty": "fact",
+     "causal": "문서: 전통 옷에 주머니가 없어 스포런이 지갑 노릇을 한다",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "하이랜드 춤에서는 주름을 박은 모양에 따라 옷자락이 움직이는 것이 잘 보인다",
+     "scope": {
+      "who": "하이랜드 댄스",
+      "limit": "춤 경연 맥락"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Sporran&action=raw",
+     "quote": "Since the traditional kilt does not have pockets, the sporran serves as a [[wallet]] and container for any other necessary personal items."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Kilt&action=raw",
+     "quote": "In Highland dancing, it is easy to see the effect of the stitching on the action of a kilt."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "킬트"
+    ],
+    "paraphrase": [
+     "타탄 치마(질문과 같은 말)",
+     "kilt"
+    ],
+    "claims": [
+     "롤린슨이 만들었다를 사실로",
+     "씨족마다 고정 무늬가 오래전부터 있었다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 4594,
+   "hash": "63517d05dcee0fef",
+   "grade": 3,
+   "path": "생활·상식 > 반려동물·원예 > 반려동물 관리",
+   "original": {
+    "question": "길고양이를 잡아 중성화하고 귀 끝을 잘라 표시한 뒤 돌려보내는 방식을 영어 약자로 무엇이라고 할까요?",
+    "answer": "TNR",
+    "also": [
+     "T.N.R"
+    ],
+    "hint": "우리나라에서는 시·군·구가 맡고 농림부가 국비를 일부 지원합니다.",
+    "explain": "덴마크에서는 1970년대 중반에도 이 방식을 썼습니다. 당시 고양이보호협회는 중성화 표시로 문신과 귀 끝 자르기를 함께 사용했습니다."
+   },
+   "answerScope": {
+    "kind": "길고양이 개체 관리 방식의 영문 약자",
+    "mustDistinguish": [
+     "중성화 수술 자체 — 잡고 돌려보내는 전 과정",
+     "살처분·포획 보호 — 원래 살던 곳으로 돌려보냄"
+    ],
+    "finalAnswers": [
+     "TNR",
+     "티엔알"
+    ]
+   },
+   "purpose": "이 답을 알면 귀 끝이 잘린 길고양이를 보고 무슨 과정을 거쳤는지 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "잡아 중성화하고 귀 끝을 잘라 표시한 뒤 돌려보냄, 영어 약자"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "행정 분담 이야기라 답으로 이어지지 않는다",
+     "direction": "행정 분담 대신 중성화하지 않으면 따르는 싸움·발정 울음(F1) — 그 문제를 덜려는 방법이라는 방향. 효과 단정 금지",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "",
+     "why": "\"덴마크에서는 1970년대 중반에도\" 곁가지뿐이고 T·N·R 이 무엇의 약자인지가 없다",
+     "direction": "세 글자가 무엇의 머리글자인지(F2)와 절차 한 줄(F3). 덴마크 이야기는 뺀다",
+     "uses": [
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "중성화하지 않은 암컷이 있으면 수컷이 몰려들어 오줌 뿌리기·싸움·발정 울음 같은 문제가 따른다",
+     "scope": {
+      "who": "길고양이 무리",
+      "limit": "행동 문제 설명 — 소음이 사라진다고 단정하지 않는다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "세 글자는 잡기(Trap) · 중성화(Neuter) · 돌려보내기(Return)의 머리글자다",
+     "scope": {
+      "who": "약자의 풀이",
+      "limit": "R 은 Release 로 쓰기도 함"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "통방이(포획틀)로 산 채 잡아 수술한 뒤 야외에 다시 놓아주며, 다시 놓기 어려우면 옮겨 놓거나 입양하기도 한다",
+     "scope": {
+      "who": "이 방식의 절차",
+      "limit": "모든 개체가 방사되는 것은 아님"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "context",
+     "text": "개체 수를 줄인다는 과학적 증거는 다툼이 있다",
+     "scope": {
+      "who": "개체 수 효과",
+      "limit": "문서에 적힌 비판 — 효과를 단정하지 않는 근거"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Trap%E2%80%93neuter%E2%80%93return&action=raw",
+     "quote": "Having un-spayed female cats in an area will attract un-neutered males with the attendant problems of spraying, fighting and caterwauling."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Trap%E2%80%93neuter%E2%80%93return&action=raw",
+     "quote": "'''Trap–neuter–return''' ('''TNR'''), also known as '''trap–neuter–release'''"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A4%91%EC%84%B1%ED%99%94%20%ED%9B%84%20%EB%B0%A9%EC%83%9D&action=raw",
+     "quote": "[[통방이]]를 사용해 고양이를 산채로 포획하고(T), [[거세]]수술을 한 뒤(N), 야외에 다시 방생하는(R) 수순으로 이루어진다."
+    },
+    {
+     "id": "S4",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A4%91%EC%84%B1%ED%99%94%20%ED%9B%84%20%EB%B0%A9%EC%83%9D&action=raw",
+     "quote": "과학적 연구에서는 TNR이 고양이 개체수를 관리할 수 있는 방법론이라는 증거가 발견되지 않고 있다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "TNR",
+     "T.N.R",
+     "티엔알"
+    ],
+    "paraphrase": [
+     "힌트에 Trap·Neuter·Return 이나 그 첫 글자 쓰기"
+    ],
+    "claims": [
+     "개체 수가 확실히 줄어든다",
+     "소음이 사라진다",
+     "국비 일부 지원(확인 못 함)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 952,
+   "hash": "25d5a0dbbdaeaeab",
+   "grade": 2,
+   "path": "생활·상식 > 의복·패션 > 의류 명칭",
+   "original": {
+    "question": "앞이 트여 재킷처럼 걸쳐 입는 니트 옷으로, 단추가 있을 수도 없을 수도 있는 것은 무엇일까요?",
+    "answer": "카디건",
+    "also": [
+     "가디건"
+    ],
+    "hint": "크림 전쟁에서 경기병 여단을 지휘한 영국 백작의 이름을 땄습니다.",
+    "explain": "카디건은 전쟁 중 영국 장교들이 입었다고 하는 니트 털 조끼를 본떴습니다. 백작의 코트 자락이 벽난로에 타자 만들었다는 이야기도 전합니다."
+   },
+   "answerScope": {
+    "kind": "앞이 트인 니트 겉옷",
+    "mustDistinguish": [
+     "풀오버(스웨터) — 머리부터 입음",
+     "니트 조끼 — 소매 없음"
+    ],
+    "finalAnswers": [
+     "카디건",
+     "가디건"
+    ]
+   },
+   "purpose": "이 답을 알면 옷 가게에서 니트 겉옷을 구별해 부르고 이름의 유래를 이야기할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "앞이 트여 재킷처럼 걸치는 니트, 단추는 있을 수도 없을 수도"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "백작 이름을 알아야 이어지는데 그 이름이 곧 답이다",
+     "direction": "백작 이름 대신 한 벌로 겹쳐 입는 트윈세트 차림(F1) 또는 정장 안에 조끼 대신 입는 쓰임(F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "만들었다는 이야기도 전합니다",
+     "why": "널리 도는 설이므로 \"~라는 이야기도 있습니다\"",
+     "direction": "유래(F3·F4) 뒤에 벽난로 설(F5)을 \"~라는 이야기도 있습니다\"로",
+     "uses": [
+      "F3",
+      "F4",
+      "F5"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "같은 색·짜임의 반소매 니트와 한 벌로 맞춰 겹쳐 입는 차림을 트윈세트라고 부른다",
+     "scope": {
+      "who": "트윈세트의 겉옷",
+      "limit": "1930년대 초에 나타난 차림"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "셔츠 위, 정장 재킷 안에 조끼 대신 덜 격식 있게 입기도 한다",
+     "scope": {
+      "who": "무늬 없는 것",
+      "limit": "정장 차림 맥락"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "이름은 크림 전쟁 발라클라바의 경기병 돌격을 이끈 카디건 백작 제임스 브루드넬에게서 왔다",
+     "scope": {
+      "who": "이름의 유래",
+      "limit": "영문 문서 기준"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "전쟁 때 영국 장교들이 입었다고 하는 털실 조끼를 본뜬 것이다",
+     "scope": {
+      "who": "옷의 모양",
+      "limit": "\"입었다고 한다\"는 단서가 붙은 말"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "백작이 벽난로에 코트 뒷자락이 탄 것을 보고 만들었다는 이야기가 있다",
+     "scope": {
+      "who": "카디건 백작",
+      "limit": "널리 도는 설 — \"~라는 이야기도 있습니다\""
+     },
+     "certainty": "legend",
+     "causal": "없음",
+     "sourceId": "S5"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Twinset&action=raw",
+     "quote": "A '''twinset''', '''twin set''' or '''sweater-set''' is a matching set of a [[cardigan (sweater)|cardigan]] and a (usually) short-sleeved [[sweater |jumper or pullover]]."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Cardigan_(sweater)&action=raw",
+     "quote": "Plain cardigans are often worn over shirts and inside [[Suit (clothing)|suit jackets]] as a less formal version of the [[waistcoat]]"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Cardigan_(sweater)&action=raw",
+     "quote": "who led the [[Charge of the Light Brigade]] at the [[Battle of Balaclava]] during the [[Crimean War]]."
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Cardigan_(sweater)&action=raw",
+     "quote": "It is modelled after the knitted wool [[waistcoat]] that British officers supposedly wore during the war."
+    },
+    {
+     "id": "S5",
+     "url": "https://en.wikipedia.org/w/index.php?title=Cardigan_(sweater)&action=raw",
+     "quote": "supposedly, Brudenell invented the cardigan after noticing that the tails of his coat had accidentally been burnt off in a fireplace."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "카디건",
+     "가디건"
+    ],
+    "paraphrase": [
+     "힌트에 백작 이름 cardigan 을 쓰기"
+    ],
+    "claims": [
+     "백작이 발명했다를 사실로"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6560,
+   "hash": "c019f80b5012e247",
+   "grade": 2,
+   "path": "생활·상식 > 생활 규칙·안전 > 재난·안전 수칙",
+   "original": {
+    "question": "천장에 달아 불이 날 때 생기는 매캐한 입자를 알아채고 경보를 울리는 장치는 무엇일까요?",
+    "answer": "연기 감지기",
+    "also": [
+     "연기 탐지기",
+     "화재감지기"
+    ],
+    "hint": "1930년대 말 발터 예거가 독가스를 알아채는 장치를 실험하다 피운 담배가 개발의 실마리가 됐습니다.",
+    "explain": "이온화식은 아메리슘-241로 공기를 이온화한 뒤, 입자가 들어오면서 생기는 전류 차이를 감지합니다. 광전식도 있습니다."
+   },
+   "answerScope": {
+    "kind": "화재를 연기로 알아채는 경보 장치",
+    "mustDistinguish": [
+     "열 감지기 — 열로 알아챔",
+     "일산화탄소 경보기 — 가스를 알아챔",
+     "스프링클러 — 물을 뿌림"
+    ],
+    "finalAnswers": [
+     "연기 감지기",
+     "연기 탐지기"
+    ]
+   },
+   "purpose": "이 답을 알면 요리 연기에 경보가 울릴 때 무엇이 일어난 것인지 알고 대처할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "천장에 달아 매캐한 입자를 알아채고 경보를 울림"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "이온화식(아메리슘-241) 원리와 광전식"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "한 사람의 개발 일화다",
+     "direction": "개발 일화 대신 비행기 화장실에도 달려 있다는 것(F2) 또는 요리할 때 울리기도 한다는 장면(F1). 원문보다 낫지 않으면 둔다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "요리하다가 혹은 샤워 김이 많을 때에도 울릴 수 있는데, 그때 배터리를 빼지 말고 창문을 열고 잠시 끄기 단추를 누르라고 안내한다",
+     "scope": {
+      "who": "가정용 장치",
+      "limit": "미국 소방청 안내"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "비행기 화장실에도 이 장치가 달려 있다",
+     "scope": {
+      "who": "여객기 화장실",
+      "limit": "몰래 피운 담배로 난 화재에 대비한 설비"
+     },
+     "certainty": "fact",
+     "causal": "문서: 부주의하거나 몰래 피운 담배를 잘못 버려 난 화재 때문에 이런 보호 장치가 화장실 설계에 들어갔다",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/smoke-alarms/",
+     "quote": "while you're cooking or taking a shower with lots of steam, do not remove the battery."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Aircraft_lavatory&action=raw",
+     "quote": "and the toilets equipped with [[smoke detector]]s."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "연기",
+     "감지기",
+     "탐지기"
+    ],
+    "paraphrase": [
+     "연기를 알아채는 장치",
+     "화재 경보기(제외한 화재감지기와 가까운 말)"
+    ],
+    "claims": [
+     "비행기에서 흡연하면 반드시 울린다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 545,
+   "hash": "bca94cfd81dd05c1",
+   "grade": 3,
+   "path": "생활·상식 > 생활 규칙·안전 > 우편·번호 체계",
+   "original": {
+    "question": "어떤 내용을 언제 누가 누구에게 보냈는지 우체국장이 공적으로 증명해 주는 우편 제도는 무엇일까요?",
+    "answer": "내용증명",
+    "also": [
+     "내용증명우편"
+    ],
+    "hint": "계약 해지 통지나 빚 갚기를 독촉하는 문서를 보낼 때 씁니다.",
+    "explain": "보낸 내용 자체가 사실임을 보장하지는 않습니다. 문서를 세 통 만들어 우체국과 보내는 사람, 받는 사람이 한 통씩 보관합니다."
+   },
+   "answerScope": {
+    "kind": "우편 특수 취급 제도",
+    "mustDistinguish": [
+     "배달증명 — 받았다는 사실만 증명",
+     "등기우편 — 오가는 과정을 기록",
+     "공증 — 공증인이 함"
+    ],
+    "finalAnswers": [
+     "내용증명",
+     "내용증명우편"
+    ]
+   },
+   "purpose": "이 답을 알면 계약 해지나 빚 독촉을 뒤에 다툼 없이 알리는 방법을 이해할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "계약 해지 통지·빚 독촉에 씀"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "진실성 보장은 아님 · 세 통을 우체국·보낸 이·받는 이가 보관"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q9",
+     "text": "어떤 내용을 언제 누가 누구에게 보냈는지 우체국장이 공적으로 증명해 주는",
+     "why": "질문에 '내용'과 '증명'이 글자 그대로, 정답과 같은 차례로 들어 있다. 이어 붙이면 뜻을 몰라도 정답이 된다 / 보탤 것: 정답의 두 조각 '내용'과 '증명'을 질문에서 덜어 낸다. 우체국이 어떤 글을 언제 누가 누구에게 보냈는지 공적으로 확인해 준다는 뜻은 남긴다",
+     "direction": "정답의 두 조각을 덜고, 어떤 글을 언제 누가 누구에게 보냈는지 우체국이 공적으로 확인해 준다고 쓴다",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "어떤 글을 언제 누가 누구에게 보냈는지를 보낸 이가 만든 등본으로 우체국장이 공적으로 증명한다",
+     "scope": {
+      "who": "한국의 우편 제도",
+      "limit": "일본에도 있음 · 글 내용의 진위는 보장 안 함"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "그 자체로 법적 효력이 생기지는 않지만 민사소송에서 증거로 쓰인다",
+     "scope": {
+      "who": "소송 맥락",
+      "limit": "증거로서의 효력"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%82%B4%EC%9A%A9%EC%A6%9D%EB%AA%85&action=raw",
+     "quote": "어떤 내용의 것을 언제 누가 누구에게 발송하였는가 하는 사실을 발송인이 작성한 등본에 의하여 [[우체국]]장이 공적인 입장에서 증명하는 제도이다."
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%82%B4%EC%9A%A9%EC%A6%9D%EB%AA%85&action=raw",
+     "quote": "그자체로는 법적 효력이 없으나 [[민사소송]]시 법원에 제출되어 증거로써 효력을 지닌다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "내용",
+     "증명"
+    ],
+    "paraphrase": [
+     "보낸 편지의 내용을 입증"
+    ],
+    "claims": [
+     "보내면 곧바로 법적 효력이 생긴다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9808,
+   "hash": "566499e206235552",
+   "grade": 3,
+   "path": "생활·상식 > 의복·패션 > 복식사",
+   "original": {
+    "question": "조선 중후기 여성들이 치마처럼 생긴 천을 머리에 얹어 얼굴을 가릴 때 쓴 것은 무엇일까요?",
+    "answer": "쓰개치마",
+    "also": [],
+    "hint": "허리에 닿는 부분이 머리에 쓰면 얼굴의 윤곽을 따라 이마까지 덮었습니다.",
+    "explain": "근대 학교에 다니던 여학생들이 쓰개치마를 벗는 데 부모가 반대하면서 학교를 그만두는 학생이 늘었습니다. 일부 학생은 쓰개치마를 벗는 대신 검은 우산으로 얼굴을 가리고 계속 학교에 다녔습니다."
+   },
+   "answerScope": {
+    "kind": "조선 여성이 외출 때 얼굴을 가리던 쓰개",
+    "mustDistinguish": [
+     "장옷 — 소매·동정이 있는 두루마기 모양",
+     "너울 — 궁녀 등이 쓰던 다른 쓰개",
+     "처네 — 다른 쓰개"
+    ],
+    "finalAnswers": [
+     "쓰개치마"
+    ]
+   },
+   "purpose": "이 답을 알면 조선 풍속화 속 얼굴을 가린 여인의 차림을 구별할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "조선 중후기 여성이 치마처럼 생긴 천을 머리에 얹어 얼굴을 가림"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "학교 여학생이 벗는 것을 부모가 반대 · 검은 우산"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "",
+     "why": "치마처럼 생긴 천을 머리에 쓴다는 질문의 내용을 되풀이한다",
+     "direction": "장옷과 달리 소매가 없다는 견줌(F1)",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "voice",
+     "text": "허리에 닿는 부분이 머리에 쓰면",
+     "why": "주어와 \"머리에 쓰면\"이 어긋난 문장",
+     "direction": "주어를 분명히 — 양반 여인이 주로 썼다(F2)를 함께 써도 됨",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "비슷한 얼굴 가리개인 장옷은 소매와 동정이 달린 두루마기 모양인 데 견주어, 이것은 소매 없이 아래옷을 그대로 둘러쓴 모양이다",
+     "scope": {
+      "who": "장옷과의 차이",
+      "limit": "문서: 구분이 조금 어렵다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "장옷은 중인·평민 여성이, 이것은 양반 여인이 주로 썼다",
+     "scope": {
+      "who": "조선시대 신분",
+      "limit": "후기에는 구분이 약해져 두루 씀"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "부녀자가 나들이할 때 남녀 내외를 하려고 머리와 몸 윗부분을 가렸다",
+     "scope": {
+      "who": "이 쓰개의 용도",
+      "limit": "사전 뜻풀이"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9E%A5%EC%98%B7&action=raw",
+     "quote": "윗저고리를 변형한 것처럼 소매가 달리고 동정까지 있는, 두루마기와 비슷한 모양의 가리개가 장옷이고"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%93%B0%EA%B0%9C%EC%B9%98%EB%A7%88&action=raw",
+     "quote": "쓰개치마는 양반 여인들이 썼고"
+    },
+    {
+     "id": "S3",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%93%B0%EA%B0%9C%EC%B9%98%EB%A7%88",
+     "quote": "예전에, 부녀자가 나들이할 때, 내외를 하기 위하여 머리와 몸 윗부분을 가리어 쓰던"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "치마",
+     "쓰개"
+    ],
+    "paraphrase": [
+     "머리에 쓰는 치마"
+    ],
+    "claims": [
+     "모든 양반 여성이 반드시 썼다",
+     "허리 부분이 이마를 덮었다(확인 못 함)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6216,
+   "hash": "ee1a4b568322df32",
+   "grade": 2,
+   "path": "생활·상식 > 생활 규칙·안전 > 우편·번호 체계",
+   "original": {
+    "question": "편지와 소포를 빨리 분류하도록 주소에 함께 적는 배달 구역 코드는 무엇일까요?",
+    "answer": "우편번호",
+    "also": [],
+    "hint": "미국에서는 1963년 다섯 자리 'ZIP 코드'를 도입했습니다.",
+    "explain": "현대식 체계는 1932년 소비에트 우크라이나에서 도입됐으나 1939년 폐지됐습니다. 독일은 1941년에 도입했습니다."
+   },
+   "answerScope": {
+    "kind": "우편 배달 구역 번호",
+    "mustDistinguish": [
+     "도로명주소 — 길 이름과 건물 번호",
+     "지역번호(전화)"
+    ],
+    "finalAnswers": [
+     "우편번호"
+    ]
+   },
+   "purpose": "이 답을 알면 편지·택배 주소의 다섯 자리 숫자가 무엇을 가리키는지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "분류를 빠르게 하려고 주소에 함께 적는 배달 구역 코드"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1932년 소비에트 우크라이나 도입·1939 폐지, 독일 1941"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "leak",
+     "text": "",
+     "why": "ZIP 코드는 정답을 영어로 부른 말이라 번역하면 답이 된다",
+     "direction": "미국식 영어 이름 대신 한국에서 2015년부터 다섯 자리를 쓴다는 것(F1). 정답을 부르는 말은 쓰지 않는다",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "한국에서는 2015년 8월부터 국가기초구역에 붙인 다섯 자리 구역 번호를 이것으로 쓴다",
+     "scope": {
+      "who": "한국",
+      "limit": "2015년 8월 1일 이후"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "한국에는 1970년 7월 1일에 이 제도가 들어왔다",
+     "scope": {
+      "who": "한국",
+      "limit": "제도 도입"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9A%B0%ED%8E%B8%EB%B2%88%ED%98%B8&action=raw",
+     "quote": "2015년 8월 1일부터 국가기초구역에 부여된 5자리 구역번호인 [[국가기초구역번호]]를 우편번호로 사용한다."
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9A%B0%ED%8E%B8%EB%B2%88%ED%98%B8&action=raw",
+     "quote": "1970년 7월 1일에 도입된 우편번호 제도"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "우편",
+     "번호",
+     "ZIP",
+     "집 코드"
+    ],
+    "paraphrase": [
+     "postal code·zip code 의 번역",
+     "국가기초구역번호"
+    ],
+    "claims": [
+     "다섯 자리는 전 세계 공통"
+    ]
+   },
+   "short": [
+    "질문과 아주 다른 길의 힌트는 적음 — 2015년 다섯 자리가 원문(ZIP)보다 낫지 않으면 설계 판단 필요"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 1644,
+   "hash": "6b105341930e40f5",
+   "grade": 2,
+   "path": "생활·상식 > 의복·패션 > 복식사",
+   "original": {
+    "question": "1895년 을미개혁 때 상투를 자르고 서양식 머리를 하도록 공포한 명령은 무엇일까요?",
+    "answer": "단발령",
+    "also": [],
+    "hint": "공포 당일 고종과 황태자 순종도 머리를 깎았고, 반발은 의병운동의 불씨가 됐습니다.",
+    "explain": "단발령은 '신체발부는 수지부모'라는 관념과 부딪혀 성리학자들의 거센 반발을 샀고, 1897년 일단 철회됐습니다."
+   },
+   "answerScope": {
+    "kind": "갑오·을미개혁기 조정의 명령",
+    "mustDistinguish": [
+     "복제 개혁(의복 관련 명령)",
+     "을미개혁 — 개혁 전체가 아니라 머리 명령"
+    ],
+    "finalAnswers": [
+     "단발령"
+    ]
+   },
+   "purpose": "이 답을 알면 구한말 유학자들이 왜 머리를 두고 저항했는지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "hint"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "1895년 상투를 자르고 서양식 머리를 하라는 명령"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "신체발부 관념 · 성리학자 반발 · 1897년 철회"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "사실",
+     "text": "공포 당일 고종과 황태자 순종도 머리를 깎았고, 반발은 의병운동의 불씨가 됐습니다.",
+     "why": "맞는 사실: 1895년 단발령 공포 때 순종은 왕태자였다. 황태자가 된 것은 대한제국이 선 1897년 10월이다",
+     "direction": "\"황태자\"를 쓰지 않는다. 고친다면 왕태자(F3), 또는 최익현의 말(F1)로 반발 장면을 직접 단서로",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "최익현은 상소에 \"내 머리는 자를 수 있어도 머리카락은 자를 수 없다\"고 적었다고 한다",
+     "scope": {
+      "who": "최익현",
+      "limit": "위키 서술 — 말의 원문 차이 있을 수 있음"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "을미사변과 이 명령을 계기로 최익현이 의병을 조직했다",
+     "scope": {
+      "who": "최익현",
+      "limit": "1895~1896년"
+     },
+     "certainty": "fact",
+     "causal": "문서: 을미사변과 이 명령을 계기로",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F3",
+     "role": "core",
+     "text": "공포 당일 고종과 함께 머리를 깎은 순종은 그때 왕태자였고, 황태자가 된 것은 1897년 10월 대한제국 수립 때다",
+     "scope": {
+      "who": "순종",
+      "limit": "1895년 1월 왕태자 · 1897년 10월 13일 황태자"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F4",
+     "role": "context",
+     "text": "지방에는 머리 깎는 관리(체두관)를 보내 통행인과 민가까지 들어가 강행했다",
+     "scope": {
+      "who": "1895~96년 시행",
+      "limit": "문서 서술"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B5%9C%EC%9D%B5%ED%98%84&action=raw",
+     "quote": "“내 머리는 자를 수 있어도 머리카락은 자를 수 없다.”라는 말은 강제적 단발령에 목숨을 걸고 반발했던 당시 유학자들의 뜻을 함축한 표현이었다."
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%88%9C%EC%A2%85%20(%EB%8C%80%ED%95%9C%EC%A0%9C%EA%B5%AD)&action=raw",
+     "quote": "[[1897년]]([[광무 (연호)|광무]] 원년) 10월 13일, [[대한제국]]이 수립되면서 [[황태자]]로 격상되었다."
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8B%A8%EB%B0%9C%EB%A0%B9&action=raw",
+     "quote": "체두관(剃頭官)이 파견되어 통행인은 물론 민가에까지 들어가 강행하였다."
+    },
+    {
+     "id": "S4",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B5%9C%EC%9D%B5%ED%98%84&action=raw",
+     "quote": "[[을미사변]]과 [[단발령]]을 계기로 의병을 조직했다가 체포되었다."
+    },
+    {
+     "id": "S5",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%88%9C%EC%A2%85%20(%EB%8C%80%ED%95%9C%EC%A0%9C%EA%B5%AD)&action=raw",
+     "quote": "[[홍범 14조]] 반포와 동시에 [[왕태자]]로 격상되었고"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "단발",
+     "상투"
+    ],
+    "paraphrase": [
+     "머리를 짧게 깎으라는 명령"
+    ],
+    "claims": [
+     "1895년에 순종이 황태자였다",
+     "최익현 말을 정확한 원문 인용으로 단정"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 13990,
+   "hash": "582080d9cfa7978e",
+   "grade": 1,
+   "path": "생활·상식 > 브랜드·기업 > 로고·상징",
+   "original": {
+    "question": "상품의 이름과 로고, 색상과 구호 등을 아울러 다른 회사 제품과 구별해 주는 것을 어떤 외래어로 부를까요?",
+    "answer": "브랜드",
+    "also": [],
+    "hint": "비슷한 물건도 이름값 때문에 더 비쌀 때 ‘○○○ 가치가 높다’고 합니다.",
+    "explain": "브랜드의 어원은 ‘태우다’라는 뜻의 옛 노르드어입니다. 소의 주인이 누구인지 구별하려고 달군 쇠로 가죽에 저마다 다른 표식을 찍던 일이 있었죠."
+   },
+   "answerScope": {
+    "kind": "제품·회사를 구별하는 종합 표지를 뜻하는 외래어",
+    "mustDistinguish": [
+     "로고 — 그림·글자 표시 하나",
+     "상표 — 법률상 등록 표지(답과 겹치는 말)",
+     "슬로건 — 구호"
+    ],
+    "finalAnswers": [
+     "브랜드"
+    ]
+   },
+   "purpose": "이 답을 알면 같은 물건도 이름에 따라 값과 선택이 달라지는 까닭을 이야기할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "이름·로고·색·구호를 아울러 다른 회사 제품과 구별해 주는 것"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "\"태우다\"라는 노르드어 어원 · 가축 낙인"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "leak",
+     "text": "",
+     "why": "빈칸 ○○○ 이 글자 수(세 글자)를 알려 준다",
+     "direction": "글자 수가 드러나는 빈칸을 없앤다 — 같은 콜라도 이름을 알고 마시면 평가가 달라진다(F2) 또는 단골처럼 한 곳만 고르는 \"충성도\"(F1, 답 낱말은 넣지 않음)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "한 회사 것만 계속 골라 사는 마음을 마케팅에서는 이것의 \"충성도\"라고 한다",
+     "scope": {
+      "who": "소비자 행동 용어",
+      "limit": "마케팅 용어"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "콜라를 눈 가리고 맛볼 때와 이름을 알려 주고 맛볼 때 선호 평가가 달라졌다",
+     "scope": {
+      "who": "콜라 비교 실험",
+      "limit": "비교 연구 결과 — 모든 제품에 일반화 금지"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Brand&action=raw",
+     "quote": "The brand is often intended to create an emotional response and recognition, leading to potential loyalty and repeat purchases."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Pepsi_Challenge&action=raw",
+     "quote": "When the preference in blind tests is compared to tests wherein cups are labeled with arbitrary labels (e.g., S or L) or brand names, the ratings of preference change."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "브랜드",
+     "상표",
+     "메이커",
+     "상호"
+    ],
+    "paraphrase": [
+     "이름값",
+     "trademark"
+    ],
+    "claims": [
+     "이름을 알면 누구나 더 비싸게 산다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9019,
+   "hash": "1fd8c6a367857d46",
+   "grade": 1,
+   "path": "생활·상식 > 생활 규칙·안전 > 재난·안전 수칙",
+   "original": {
+    "question": "건설 현장에서 작업자가 머리를 다치지 않도록 쓰는 단단한 보호구는 무엇일까요?",
+    "answer": "안전모",
+    "also": [
+     "안전 헬멧"
+    ],
+    "hint": "미국 후버 댐 공사에서는 작업자의 착용이 의무였습니다.",
+    "explain": "초기 불러드 제품 중에는 가죽으로 만든 작업용 모자가 있었습니다. 불러드는 증기로 처리한 캔버스 천에 풀과 검은 페인트를 쓴 보호모도 개발한 것으로 알려져 있습니다."
+   },
+   "answerScope": {
+    "kind": "작업장에서 쓰는 머리 보호구",
+    "mustDistinguish": [
+     "범프캡(경작업모) — 충격 흡수가 덜한 모자",
+     "방탄모 — 군용"
+    ],
+    "finalAnswers": [
+     "안전모",
+     "안전 헬멧"
+    ]
+   },
+   "purpose": "이 답을 알면 현장에서 머리를 지키는 장비가 어떻게 충격을 덜어 주는지 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "건설 현장에서 머리를 다치지 않게 쓰는 단단한 보호구"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "한 공사의 이력이라 질문의 현장 이야기에 보탤 단서가 없다",
+     "direction": "후버 댐 대신 턱끈과 안쪽 받침끈(F1) 또는 색으로 역할 구분(F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "",
+     "why": "\"초기 불러드 제품\" 은 설명 없는 회사 이야기라 안전모가 무엇을 해 주는지 얻는 것이 없다",
+     "direction": "불러드 대신 충격을 나눠 퍼뜨리는 원리(F3)와 지키는 위험(F4). 원문이 낫다고 보면 둔다",
+     "uses": [
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "턱끈이 있고, 안쪽에는 머리를 받치는 끈과 땀받이가 든다",
+     "scope": {
+      "who": "구조",
+      "limit": "종류에 따라 다름"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "현장에서는 색으로 신호수·관리자 같은 역할을 구분하기도 한다",
+     "scope": {
+      "who": "색 구분",
+      "limit": "현장 관행 — 곳마다 다를 수 있음"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "바깥 껍데기 안쪽의 받침끈(착장체)과 충격흡수재가 위에서 오는 충격을 나눠 퍼뜨린다",
+     "scope": {
+      "who": "원리",
+      "limit": "구조 설명"
+     },
+     "certainty": "fact",
+     "causal": "문서: 착장체와 충격흡수재를 통해 충격을 분산한다",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "떨어지는 물체와 파편뿐 아니라 전기 충격에서도 머리를 지키려고 쓴다",
+     "scope": {
+      "who": "용도",
+      "limit": "전기용은 절연 성능이 있는 종류여야 함"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%88%EC%A0%84%EB%AA%A8&action=raw",
+     "quote": "안전모의 구조는 모체와 착장체(머리받침끈, 땀방지대, 머리받침 고리) 또는 흡수 라이너 및 턱 끈으로 구성되어 있다."
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%88%EC%A0%84%EB%AA%A8&action=raw",
+     "quote": "안전모는 아무 색깔이나 착용하는 것이 아니라 신분에 따라 착용하는 안전모의 색깔이 다르다."
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%88%EC%A0%84%EB%AA%A8&action=raw",
+     "quote": "낙하물, 파편, 비, 전기충격 등로부터 머리를 보호하기 위해 쓰는 [[헬멧]]이다. 안전모 내부의 착장체와 충격흡수재 등을 통해 머리 위로 가해지는 충격을 분산한다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "안전",
+     "헬멧",
+     "안전모"
+    ],
+    "paraphrase": [
+     "머리를 지키는 모자"
+    ],
+    "claims": [
+     "색 규정이 법으로 전국 통일",
+     "어떤 것이나 감전을 막는다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 5315,
+   "hash": "6c5380b868804c2c",
+   "grade": 2,
+   "path": "생활·상식 > 생활 규칙·안전 > 우편·번호 체계",
+   "original": {
+    "question": "굵기가 다른 세로 막대 무늬로, 마트 계산대에서 스캐너로 찍어 상품을 읽는 데 쓰는 것을 무엇이라고 할까요?",
+    "answer": "바코드",
+    "also": [],
+    "hint": "노먼 조지프 우들랜드가 모스 부호에서 착상을 얻어 해변 모래에 첫 모양을 그렸습니다.",
+    "explain": "1974년 6월 26일 리글리 주시후르츠 껌 10개들이가 스캔되었습니다. 이것이 UPC의 첫 상업적 사용이었습니다."
+   },
+   "answerScope": {
+    "kind": "기계가 읽는 막대 모양 상품 부호",
+    "mustDistinguish": [
+     "QR 코드 — 네모 점 무늬",
+     "RFID — 전파"
+    ],
+    "finalAnswers": [
+     "바코드"
+    ]
+   },
+   "purpose": "이 답을 알면 계산대·병원·택배에서 스캐너로 찍는 표시의 쓰임을 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "굵기가 다른 세로 막대, 마트 계산대 스캐너"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1974년 리글리 껌 첫 스캔"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "한 사람의 착상 일화다",
+     "direction": "착상 일화 대신 책 뒤표지(F1)나 병원 환자 손목 띠(F2)에도 있다는 장면",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "책 뒤표지에는 ISBN 을 담아 미리 인쇄해 둔다",
+     "scope": {
+      "who": "출판물",
+      "limit": "널리 인쇄"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "병원에서는 환자 손목 띠에도 붙여 환자를 확인한다",
+     "scope": {
+      "who": "의료 현장",
+      "limit": "널리 쓰임"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Barcode&action=raw",
+     "quote": "Barcodes that encode a book's [[International Standard Book Number|ISBN]] are also widely pre-printed on books, journals and other printed materials."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Barcode&action=raw",
+     "quote": "ranging from patient identification (to access patient data, including medical history, drug allergies, etc.)"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "바코드",
+     "코드"
+    ],
+    "paraphrase": [
+     "barcode",
+     "막대 부호"
+    ],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 10888,
+   "hash": "18f73420d0edd5fc",
+   "grade": 3,
+   "path": "생활·상식 > 생활 규칙·안전 > 우편·번호 체계",
+   "original": {
+    "question": "한국에서 땅과 바다를 일정한 격자로 나눠 구조나 구급 활동의 위치를 알리는 데 쓰는 번호는 무엇일까요?",
+    "answer": "국가지점번호",
+    "also": [
+     "국가지점번호판"
+    ],
+    "hint": "한글 두 글자와 숫자 여덟 자리로 전국의 위치를 같은 체계로 나타냅니다.",
+    "explain": "국가지점번호의 법적 근거는 도로명주소법에 있습니다. 실제로 번호를 부여하는 주체는 행정안전부장관입니다."
+   },
+   "answerScope": {
+    "kind": "국토·해양 격자 위치 표시 번호",
+    "mustDistinguish": [
+     "도로명주소 — 길과 건물 기준",
+     "산악위치표지판 — 지자체 등산로 표지"
+    ],
+    "finalAnswers": [
+     "국가지점번호"
+    ]
+   },
+   "purpose": "이 답을 알면 주소 없는 산이나 바닷가에서 조난했을 때 위치를 알리는 법을 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "땅과 바다를 격자로 나눠 구조·구급 위치를 알리는 번호"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "한글 두 글자와 숫자 여덟 자리"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "",
+     "why": "\"법적 근거는 도로명주소법\" · \"부여하는 주체\" 는 행정 곁가지라 현장에서 어떻게 쓰는지가 없다",
+     "direction": "법 근거·부여 주체 대신 산에서 번호판 번호를 119에 알려 위치를 전하는 쓰임(F1)과 주소 없는 곳이라는 까닭(F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "등산 중 사고를 당하거나 길을 잃었을 때 가까운 번호판의 번호를 119나 112에 알리면 구조 기관이 신고자 위치를 빠르게 파악할 수 있다",
+     "scope": {
+      "who": "산·등산로의 번호판",
+      "limit": "번호판이 설치된 곳"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "도로명주소가 없는 산·해안 같은 곳을 10m 간격 격자로 나눠 붙인 위치 번호다",
+     "scope": {
+      "who": "격자 간격",
+      "limit": "가장 촘촘한 단위가 10m"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://search.naver.com/search.naver?where=news&query=%EA%B5%AD%EA%B0%80%EC%A7%80%EC%A0%90%EB%B2%88%ED%98%B8+119+%EC%8B%A0%EA%B3%A0+%EA%B5%AC%EC%A1%B0",
+     "quote": "등산객이 사고를 당하거나 길을 잃었을 때, 가까운 국가지점번호 판에 적힌 번호 를 119 나 112에 알리면 구조 기관이 신고 자의 위치를 신속히 파악해 출동할 수 있다."
+    },
+    {
+     "id": "S2",
+     "url": "https://search.naver.com/search.naver?query=%EA%B5%AD%EA%B0%80%EC%A7%80%EC%A0%90%EB%B2%88%ED%98%B8%ED%8C%90+119+%EC%8B%A0%EA%B3%A0",
+     "quote": "국가지점 번호는 산과 해안처럼 도로명 주소가 없는 곳을 10m 간격으로 나눠 붙인 위치 번호입니다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "국가지점번호",
+     "지점번호"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "모든 산에 번호판이 있다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 5265,
+   "hash": "d5b6482d7c19bfa1",
+   "grade": 3,
+   "path": "생활·상식 > 브랜드·기업 > 상표가 된 상품명",
+   "original": {
+    "question": "보온병의 대명사가 돼 미국 법원에서 일반명사로 판단되기도 한 상표는 무엇일까요?",
+    "answer": "써모스",
+    "also": [
+     "Thermos",
+     "서모스"
+    ],
+    "hint": "라인홀트 부르거가 1904년 자기 특허에 등록한 상표입니다.",
+    "explain": "보온병에 앞서 1892년 제임스 듀어가 진공 단열 플라스크를 발명했습니다. 당시 플라스크는 따뜻한 커피를 담아 다니는 일상용품은 아니었습니다."
+   },
+   "answerScope": {
+    "kind": "보온병 상표 이름",
+    "mustDistinguish": [
+     "조지루시·타이거 — 다른 보온용품 상표",
+     "듀어병 — 실험용 진공 플라스크"
+    ],
+    "finalAnswers": [
+     "써모스",
+     "Thermos",
+     "서모스"
+    ]
+   },
+   "purpose": "이 답을 알면 상표가 보통명사처럼 쓰이면 어떤 일이 생기는지 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "보온병의 대명사가 돼 미국 법원에서 일반명사로 판단되기도 한 상표"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "낯선 인물의 이력이라 답으로 이어지지 않는다",
+     "direction": "낯선 인물 대신 \"따뜻하다\"는 그리스어에서 온 이름(F1)",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "voice",
+     "text": "자기 특허에 등록한 상표",
+     "why": "특허에 상표를 등록한다는 말이 어긋난 문장",
+     "direction": "특허에 상표를 등록했다는 말은 버린다",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "",
+     "why": "두 문장 모두 듀어의 플라스크 이야기라 써모스라는 상표가 새로 보이지 않는다",
+     "direction": "듀어만 말하지 말고 회사가 스스로 부추긴 탓에 일반명사가 된 흐름(F3·F4), 필요하면 상표의 출발(F2)",
+     "uses": [
+      "F2",
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이름은 \"따뜻하다\"는 뜻의 옛 그리스어에서 왔다",
+     "scope": {
+      "who": "상표 이름의 어원",
+      "limit": "위키낱말사전"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "1904년 독일 유리 장인 부르거와 아셴브레너가 듀어의 플라스크가 찬 것·따뜻한 것을 지키는 데 쓸 만함을 알고 일상용으로 더 튼튼하게 만들어 이 이름을 붙였다",
+     "scope": {
+      "who": "상표의 출발",
+      "limit": "영문 위키 서술"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "미국 회사는 1910~1922년 무렵 이름이 보통명사처럼 불리는 것을 공짜 광고로 여겨 스스로 부추겼다",
+     "scope": {
+      "who": "미국 회사",
+      "limit": "그 뒤에는 상표를 지키려 애씀"
+     },
+     "certainty": "fact",
+     "causal": "문서: 공짜 광고로 여겼기 때문",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "1962년 법원은 회사 스스로의 홍보와 방어 소홀을 크게 들어 일반명사라고 판결했다",
+     "scope": {
+      "who": "미국 소송",
+      "limit": "판결은 1963년 확정 흐름(1963 판결 표기 문서도 있음) — 연도 단정 주의"
+     },
+     "certainty": "fact",
+     "causal": "문서: 주로 회사 자신의 홍보와 상표 방어 소홀 때문",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wiktionary.org/w/index.php?title=thermos&action=raw",
+     "quote": "trademark {{m|en|[[w:Thermos LLC|Thermos]]}}, from {{der|en|grc|θερμός||warm}}."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Vacuum_flask&action=raw",
+     "quote": "discovered that it could be used to keep cold drinks cold and warm drinks warm and invented a more robust flask design"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Thermos_LLC&action=raw",
+     "quote": "From around 1910 until 1922, the American Thermos Bottle Company strove for this synonymity, as it was considered free advertising"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Thermos_LLC&action=raw",
+     "quote": "In 1962, Judge Robert Anderson ruled that ''thermos'' was a generic term, due largely to Thermos's own publicization and lack of diligence in defending the trademark."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "써모스",
+     "서모스",
+     "Thermos",
+     "thermos",
+     "써머스"
+    ],
+    "paraphrase": [
+     "서모-로 시작하는 말(서모스탯 등)"
+    ],
+    "claims": [
+     "부르거가 진공 플라스크를 처음 발명했다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 5782,
+   "hash": "489981adc0004eb8",
+   "grade": 2,
+   "path": "생활·상식 > 생활 규칙·안전 > 재난·안전 수칙",
+   "original": {
+    "question": "불이 막 났을 때 손에 들고 약제를 뿜어 끄는 장비로, 약제에 따라 종류가 나뉘는 것은 무엇일까요?",
+    "answer": "소화기",
+    "also": [],
+    "hint": "1816년 맨비 대위가 구리 통에 용액과 압축 공기를 담은 휴대용 장비를 시연했습니다.",
+    "explain": "1723년 고드프리가 특허를 낸 초기 장비는 소화액 통 안에 화약 칸을 두고 도화선으로 터뜨리는 방식이었습니다."
+   },
+   "answerScope": {
+    "kind": "초기 화재를 끄는 휴대용 장비",
+    "mustDistinguish": [
+     "소화전 — 고정 설비·물",
+     "스프링클러 — 자동 살수"
+    ],
+    "finalAnswers": [
+     "소화기"
+    ]
+   },
+   "purpose": "이 답을 알면 불이 막 났을 때 손에 든 장비를 어떤 순서로 쓰는지 떠올릴 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "불이 막 났을 때 손에 들고 약제를 뿜어 끄는 장비, 약제별 종류"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1723년 고드프리의 화약 도화선 방식"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "한 사람의 연혁이라 떠올림에 보탬이 없다",
+     "direction": "맨비 일화 대신 안전핀을 뽑고 손잡이를 누르는 사용 동작(F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "쓸 때는 몸통을 잡고 안전핀을 뽑은 뒤, 바람을 등지고 호스를 불 쪽으로 향해 손잡이를 세게 누른다",
+     "scope": {
+      "who": "흔한 손잡이식",
+      "limit": "장비 종류마다 다를 수 있음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%86%8C%ED%99%94%EA%B8%B0&action=raw",
+     "quote": "# 소화기 몸통을 잡고 안전핀을 뽑는다.\n# 바람을 등지고 호스를 불 쪽으로 향하게 한다.\n# 손잡이를 강하게 눌러 소화액을 분사한다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "소화",
+     "소화기"
+    ],
+    "paraphrase": [
+     "불 끄는 기구"
+    ],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 3463,
+   "hash": "a7dbb3f7c85f272e",
+   "grade": 3,
+   "path": "생활·상식 > 브랜드·기업 > 상표가 된 상품명",
+   "original": {
+    "question": "식품 포장용 얇고 투명한 막으로, 셀룰로스와 '투명한'을 뜻하는 말을 합쳐 이름 지은 막은 무엇일까요?",
+    "answer": "셀로판",
+    "also": [
+     "셀로판지",
+     "Cellophane"
+    ],
+    "hint": "발명가는 식탁보에 포도주가 쏟아진 것을 보고 액체를 튕겨 내는 재료를 만들려 했습니다.",
+    "explain": "처음에는 물은 막아도 수증기는 통과시켜 잘 팔리지 않았습니다. 듀폰이 1927년 방습 제품을 내놓은 뒤 판매가 늘었습니다."
+   },
+   "answerScope": {
+    "kind": "셀룰로스로 만든 투명한 포장 막",
+    "mustDistinguish": [
+     "비닐(폴리에틸렌) 랩 — 석유 원료",
+     "셀룰로이드 — 다른 셀룰로스 소재",
+     "유산지·은박지"
+    ],
+    "finalAnswers": [
+     "셀로판",
+     "셀로판지",
+     "Cellophane"
+    ]
+   },
+   "purpose": "이 답을 알면 사탕·담배를 감싸던 투명한 막의 정체를 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "식품 포장용 얇고 투명한 막 · 셀룰로스+\"투명한\" 이름"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "처음엔 수증기 통과 · 1927년 듀폰 방습 제품"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "발명가 일화라 물건의 모습이 떠오르지 않는다",
+     "direction": "발명 일화 대신 색 있는 것을 잘라 붙여 빛을 비추는 작품(F2) 또는 사탕 포장(F1)처럼 손에 잡히는 장면",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "빵·사탕·소시지·담배 같은 것을 포장하는 데 쓴다",
+     "scope": {
+      "who": "용도",
+      "limit": "대표 용도"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "색을 입힌 것은 밑그림대로 잘라 붙인 뒤 조명을 비춰 색과 그림자를 표현하는 작품에 쓴다",
+     "scope": {
+      "who": "색 셀로판지",
+      "limit": "그림자 그림(카게에) 작품을 다룬 기사"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "시가(담배) 포장에서는 수증기가 통하는 성질이 오히려 좋다",
+     "scope": {
+      "who": "시가 포장",
+      "limit": "시가 업계"
+     },
+     "certainty": "fact",
+     "causal": "문서: 시가가 숨 쉬어야 하기 때문",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%85%80%EB%A1%9C%ED%8C%90&action=raw",
+     "quote": "주로 [[빵]]·[[사탕]]·[[소시지]]·[[담배]] 등의 [[식품]]을 포장한다."
+    },
+    {
+     "id": "S2",
+     "url": "https://search.naver.com/search.naver?where=news&query=%EC%85%80%EB%A1%9C%ED%8C%90%EC%A7%80+%EB%B9%9B+%EC%83%89+%EB%A7%8C%EB%93%A4%EA%B8%B0+%EC%95%84%EC%9D%B4%EB%93%A4",
+     "quote": "밑그림을 그리고 그림에 따라 잘라 셀로판지 를 붙이고 조명을 비주어 색감, 그림자로 표현하는"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Cellophane&action=raw",
+     "quote": "its permeability to water vapor makes cellophane a good product for this application as cigars must be allowed to \"breathe\" while wrapped and in storage."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "셀로판",
+     "셀로",
+     "Cellophane"
+    ],
+    "paraphrase": [
+     "셀로-로 시작하는 제품 이름(셀로테이프)"
+    ],
+    "claims": [
+     "바스락 소리(출처 못 찾음)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 7273,
+   "hash": "c814f28487a1874a",
+   "grade": 3,
+   "path": "생활·상식 > 의복·패션 > 의류 명칭",
+   "original": {
+    "question": "허리와 허벅지는 헐렁하고 발목으로 갈수록 좁아지는 작업 바지입니다. 일제가 조선 여성들에게 강제로 보급했으며 지금도 중장년 여성이 흔히 입는 이 바지는 무엇일까요?",
+    "answer": "몸뻬",
+    "also": [
+     "몸빼",
+     "몸뻬바지",
+     "몸빼바지"
+    ],
+    "hint": "1944년에는 이 바지를 입지 않은 여성의 버스·전차 탑승이나 관공서·극장 출입을 금지했습니다.",
+    "explain": "일본은 1942년 전시 여성복 ‘부인표준복’을 정했고, 7종 가운데 활동복인 이 바지만 거의 모든 일본 여성에게 퍼졌습니다."
+   },
+   "answerScope": {
+    "kind": "발목이 좁은 헐렁한 여성 작업 바지",
+    "mustDistinguish": [
+     "고쟁이·속바지 — 속옷",
+     "배기바지·조거팬츠 — 현대 유행 바지"
+    ],
+    "finalAnswers": [
+     "몸뻬",
+     "몸빼",
+     "몸뻬바지",
+     "몸빼바지",
+     "일바지",
+     "왜바지"
+    ]
+   },
+   "purpose": "이 답을 알면 시골에서 흔히 보는 바지의 유래를 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "허리·허벅지 헐렁 발목 좁음 · 일제 강제 보급 · 중장년 여성"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1942년 부인표준복 가운데 확산"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "질문의 강제 보급 이야기를 잇는 규정이라 새 모습이 없다",
+     "direction": "금지 규정 대신 꽃무늬와 고무줄 허리, 시골 장터 같은 눈에 보이는 모습(F1·F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "요즘은 화려한 꽃무늬 차림으로 시골살이·밭일 장면에 자주 나온다",
+     "scope": {
+      "who": "방송·기사 속 모습",
+      "limit": "대중 이미지"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "허리가 커서 고무줄이나 끈으로 동여맨다",
+     "scope": {
+      "who": "형태",
+      "limit": "일반적인 모양"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://search.naver.com/search.naver?where=news&query=%EA%BD%83%EB%AC%B4%EB%8A%AC+%EB%AA%B8%EB%B9%BC%EB%B0%94%EC%A7%80",
+     "quote": "화려한 무대 위에서 노래하던 K팝 아이돌이 꽃무늬 몸빼 바지 를 입고 고창의 시골 장터에 나타났다."
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%BC%EB%B0%94%EC%A7%80&action=raw",
+     "quote": "큰 허리를 잡아주기 위하여 고무줄이나 끈으로 동여맬 수 있게 되어있다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "몸뻬",
+     "몸빼",
+     "일바지",
+     "왜바지"
+    ],
+    "paraphrase": [
+     "일할 때 입는 바지"
+    ],
+    "claims": [
+     "모두 꽃무늬다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 1461,
+   "hash": "772a41f931ecfd6b",
+   "grade": 1,
+   "path": "스포츠·게임 > 농구·배구·기타 구기 > 농구",
+   "original": {
+    "question": "농구에서 드리블을 끝내 공을 잡은 뒤 다시 드리블을 시작하면 선언하는 반칙은 무엇일까요?",
+    "answer": "더블 드리블",
+    "also": [],
+    "hint": "이를 위반하면 가장 가까운 라인 밖에서 상대 팀이 공을 이어받습니다.",
+    "explain": "공을 손바닥에 얹어 멈추게 하는 팜이나 캐리도 드리블을 끝낸 것으로 봅니다."
+   },
+   "answerScope": {
+    "kind": "농구의 드리블 반칙(바이얼레이션)",
+    "mustDistinguish": [
+     "트래블링(워킹) — 공을 든 채 걸음",
+     "캐링(팜) — 손바닥에 얹음",
+     "파울 — 신체 접촉 반칙"
+    ],
+    "finalAnswers": [
+     "더블 드리블",
+     "일리걸 드리블",
+     "드리블링 바이얼레이션"
+    ]
+   },
+   "purpose": "이 답을 알면 경기에서 심판이 왜 공을 상대에게 넘기는지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "드리블을 끝내 공을 잡은 뒤 다시 시작하면 선언"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "팜·캐리도 드리블을 끝낸 것으로 봄"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "",
+     "why": "가까운 라인 밖에서 상대 팀이 공을 받는 것은 농구의 다른 바이얼레이션에도 똑같이 맞는다",
+     "direction": "두 손으로 한꺼번에 튀겨도 걸리는 반칙이라는 이 반칙만의 성질(F1) — 질문의 동작 이름은 되풀이하지 않는다",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "두 손으로 한꺼번에 공을 튀기는 것도 같은 반칙이다",
+     "scope": {
+      "who": "농구 규칙",
+      "limit": "위키 서술"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8D%94%EB%B8%94%20%EB%93%9C%EB%A6%AC%EB%B8%94&action=raw",
+     "quote": "농구에서 한 번 드리블을 끝낸 다음 계속하여 드리블을 하거나 양손으로 동시에 드리블하는 반칙이다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "드리블",
+     "더블",
+     "일리걸",
+     "바이얼레이션",
+     "dribble"
+    ],
+    "paraphrase": [
+     "두 번 튀기기"
+    ],
+    "claims": [
+     "심판 손동작 설명(출처 못 찾음)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 5255,
+   "hash": "79daf00c44262164",
+   "grade": 2,
+   "path": "스포츠·게임 > 보드게임·카드게임 > 바둑·장기",
+   "original": {
+    "question": "조훈현의 내제자로 자라 1990년대 초부터 세계 대회를 휩쓸며 세계 최강으로 불린 전주 출신 바둑 기사는 누구일까요?",
+    "answer": "이창호",
+    "also": [],
+    "hint": "견고한 기풍과 흔들리지 않는 표정으로 돌부처라는 별명을 얻었습니다.",
+    "explain": "어릴 때 할아버지는 실력에 관계없이 바둑을 둘 줄 아는 누구와도 두게 했습니다. 당시 바둑 두는 어린이가 드물어 전주의 명물로 불렸습니다."
+   },
+   "answerScope": {
+    "kind": "한국 프로 바둑 기사(사람)",
+    "mustDistinguish": [
+     "조훈현 — 스승",
+     "이세돌 — 다른 세대 기사"
+    ],
+    "finalAnswers": [
+     "이창호"
+    ]
+   },
+   "purpose": "이 답을 알면 한국 바둑의 전성기를 이끈 기사의 성장 이야기를 할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "조훈현 내제자 · 전주 출신 · 1990년대 초 세계 최강"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "견고한 기풍·표정 · 돌부처"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "어릴 때 할아버지는 실력에 관계없이 바둑을 둘 줄 아는 누구와도 두게 했습니다",
+     "why": "누구를 두게 했는지(이창호를)가 빠져 문장이 서지 않고, 다음 문장의 주어도 없다",
+     "direction": "\"할아버지는 어린 이창호를 … 누구와도 두게 했다\"처럼 목적어를 넣고(F1) 다음 문장 주어를 세운다(F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "할아버지는 어린 이창호를 지역 바둑회에 데려가, 바둑을 둘 수 있는 사람이면 실력에 관계없이 누구와도 두게 했다",
+     "scope": {
+      "who": "이창호의 어린 시절",
+      "limit": "위키 서술"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "당시 바둑 두는 어린이가 거의 없어 이창호는 전주의 명물이 되었다",
+     "scope": {
+      "who": "전주",
+      "limit": "어린 시절"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%B4%EC%B0%BD%ED%98%B8&action=raw",
+     "quote": "[[바둑]]을 둘 수 있는 사람이라면 실력에 관계없이 누구와도 두게 했다."
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%B4%EC%B0%BD%ED%98%B8&action=raw",
+     "quote": "당시 [[바둑]]을 두는 어린이가 거의 없었기에, 그는 전주의 명물이 되었다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "이창호",
+     "창호"
+    ],
+    "paraphrase": [],
+    "claims": []
+   },
+   "short": []
+  }
+ ]
+}
