@@ -1,0 +1,2636 @@
+{
+ "rev": "r4",
+ "batch": "review-04-2",
+ "cards": [
+  {
+   "id": 9813,
+   "newIs": {
+    "hint": "X",
+    "question": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9813,
+    "hash": "37143af373e385e4",
+    "grade": 3,
+    "path": "생활·상식 > 절기·기념일·축제 > 달력·역법",
+    "original": {
+     "question": "무함마드가 메카에서 메디나로 이주한 해인 622년을 원년으로 삼는 달력은 무엇일까요?",
+     "answer": "이슬람력",
+     "also": [
+      "히즈라력",
+      "히지라력",
+      "무슬림력",
+      "히주라력",
+      "이슬람교력",
+      "이슬람 달력"
+     ],
+     "hint": "달의 변화를 따르며 계산 방식에 따라 30년 동안 하루를 더하는 해를 열한 번 둡니다.",
+     "explain": "이슬람력으로 생일을 쇠면 양력에서 생일이 해마다 앞당겨집니다. 이 달력은 달을 기준으로 세기 때문에 한 해가 354일이나 355일입니다. 양력의 한 해가 다 지나기 전에 이슬람력에서는 다음 해의 생일이 오는 것이죠."
+    },
+    "answerScope": {
+     "kind": "달력(역법)의 이름",
+     "mustDistinguish": [
+      "이란력 — 같은 622년 기원이지만 태양력",
+      "태음태양력(한국 음력) — 달과 해를 함께 맞추는 달력"
+     ],
+     "finalAnswers": [
+      "이슬람력",
+      "히즈라력",
+      "히지라력",
+      "무슬림력",
+      "히주라력",
+      "이슬람교력",
+      "이슬람 달력",
+      "회교력",
+      "마호메트력"
+     ]
+    },
+    "purpose": "이 답을 알면 이 달력을 쓰는 지역의 명절·금식 시기가 해마다 당겨지는 까닭을 이해할 수 있다",
+    "rewrite": [
+     "hint",
+     "question"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [
+     "question"
+    ],
+    "locked": [
+     {
+      "field": "explain",
+      "keepsWhat": "생일이 해마다 앞당겨지는 장면, 달 기준이라 한 해가 354일이나 355일이라는 수"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "범위",
+      "text": "",
+      "why": "태음력 조건이 없으면 태양력인 이란의 달력도 답이 된다",
+      "direction": "622년 이주 원년에 달의 모양 변화를 따라 달을 세는 태음력이라는 조건을 함께 넣기(F1 · F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "",
+      "why": "윤년 횟수만으로는 떠올릴 장면이 없다",
+      "direction": "질문에 달 조건이 들어가므로 윤년 셈 대신 낮 금식을 하는 라마단 달이 이 달력의 아홉째 달이라는 장면(F3)",
+      "uses": [
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "답은 주로 이 종교권에서 쓰는 태음력으로, 622년의 이주(히즈라)를 원년으로 삼는다",
+      "scope": {
+       "who": "이 달력",
+       "limit": "원년은 622년 히즈라"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "같은 622년을 원년으로 삼는 이란의 달력은 달 기준이 아니라 태양 기준이라 이 점에서 갈린다",
+      "scope": {
+       "who": "이란력과의 구별",
+       "limit": "이란의 현행 달력"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "금식하는 달인 라마단은 이 달력의 아홉 번째 달이다",
+      "scope": {
+       "who": "라마단",
+       "limit": "달 이름과 차례"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%B4%EC%8A%AC%EB%9E%8C%EB%A0%A5&action=raw",
+      "quote": "서력법으로서 [[태음력]]이며"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%B4%EB%9E%80%EB%A0%A5&action=raw",
+      "quote": "[[음력]]인 이슬람력과 달리 [[태양력]]으로 구성되어 있다."
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%9D%BC%EB%A7%88%EB%8B%A8&action=raw",
+      "quote": "'''라마단'''({{llang|ar|رمضان}})은 [[이슬람력]]으로 아홉 번째 달이다."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "이슬람",
+      "히즈라력",
+      "히지라력",
+      "무슬림력",
+      "회교",
+      "마호메트력"
+     ],
+     "paraphrase": [
+      "이슬람교의 달력",
+      "무슬림이 쓰는 달력"
+     ],
+     "claims": [
+      "라마단이 해마다 정확히 며칠 당겨진다는 수"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9813,
+    "status": "written",
+    "question": "무함마드가 메카에서 메디나로 이주한 622년을 원년으로 삼는 태음력은 무엇일까요?",
+    "hint": "금식 기간인 라마단이 이 달력의 아홉째 달입니다.",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "무함마드가 메카에서 메디나로 이주한 622년을 원년으로 삼는 태음력은 무엇일까요?",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ],
+     "hint": [
+      {
+       "s": "금식 기간인 라마단이 이 달력의 아홉째 달입니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [
+    "question"
+   ]
+  },
+  {
+   "id": 4312,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 4312,
+    "hash": "bbd34b192b34e2f4",
+    "grade": 3,
+    "path": "생활·상식 > 절기·기념일·축제 > 국제 기념일",
+    "original": {
+     "question": "영연방 나라들에서 전사자를 추모하며 옷에 달고, 시 「플랑드르 들판에서」에도 등장하는 꽃은 무엇일까요?",
+     "answer": "양귀비",
+     "also": [
+      "개양귀비",
+      "붉은 양귀비"
+     ],
+     "hint": "아편의 원료가 되는 꽃입니다.",
+     "explain": "이 꽃을 노래한 시는 캐나다 군의관 존 매크레이가 1915년 이프르 전투에서 숨진 친구의 장례를 치른 뒤 썼습니다."
+    },
+    "answerScope": {
+     "kind": "꽃의 이름",
+     "mustDistinguish": [
+      "아편양귀비 — 아편을 얻는 다른 종(추모의 꽃은 개양귀비)",
+      "튤립·데이지 — 시와 추모 상징이 아님"
+     ],
+     "finalAnswers": [
+      "양귀비",
+      "개양귀비",
+      "붉은 양귀비",
+      "꽃양귀비",
+      "양귀비꽃",
+      "우미인초"
+     ]
+    },
+    "purpose": "이 답을 알면 11월 추모 행사에서 사람들이 가슴에 단 붉은 꽃의 뜻을 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "hint"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "영연방 전사자 추모, 옷에 다는 꽃, 시 「플랑드르 들판에서」"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "캐나다 군의관 매크레이가 1915년 친구 장례 뒤 시를 쓴 이야기"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "wrong",
+      "text": "아편의 원료가 되는 꽃",
+      "why": "추모의 꽃은 아편을 얻는 종이 아니다",
+      "direction": "아편 말은 버리고 눈에 보이는 모양과 자라는 곳: 선명한 붉은 꽃잎 넉 장과 검은 밑동, 갈아엎은 흙에서 잘 싹트는 들꽃(F1 · F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 꽃은 크고 선명한 붉은 꽃잎 넉 장이 있고 대개 밑동에 검은 점이 있다",
+      "scope": {
+       "who": "개양귀비",
+       "limit": "가장 흔한 모습, 흰색 등도 있음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "씨앗이 흙 속에 오래 남아 있다가 땅이 뒤집히면 싹을 틔우며, 들판과 길가에서 자란다",
+      "scope": {
+       "who": "개양귀비",
+       "limit": "식물 설명"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "추모의 꽃은 개양귀비이며, 개양귀비로는 마약을 만들 수 없다",
+      "scope": {
+       "who": "개양귀비",
+       "limit": "아편을 얻는 종과는 다름"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Papaver_rhoeas&action=raw",
+      "quote": "with four petals that are vivid red, most commonly with a black spot at their base."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Papaver_rhoeas&action=raw",
+      "quote": "forming a long-lived [[soil seed bank]] that can germinate when the soil is disturbed."
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B0%9C%EC%96%91%EA%B7%80%EB%B9%84&action=raw",
+      "quote": "개양귀비로는 마약을 만들 수 없기 때문에"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "양귀비",
+      "우미인"
+     ],
+     "paraphrase": [
+      "당나라 현종의 비와 같은 이름",
+      "항우의 애첩 이름이 붙은 꽃"
+     ],
+     "claims": [
+      "아편·마약의 원료라는 말",
+      "전쟁터에 핀 까닭을 단정하는 말(영문 문서에 출처 요청 표시)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 4312,
+    "status": "written",
+    "hint": "선명한 붉은 꽃잎 넉 장이 펼쳐지고, 꽃잎 밑동에는 대개 검은 점이 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "선명한 붉은 꽃잎 넉 장이 펼쳐지고, 꽃잎 밑동에는 대개 검은 점이 있습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "hint"
+   ]
+  },
+  {
+   "id": 12013,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12013,
+    "hash": "bc3a33b569e49cbd",
+    "grade": 3,
+    "path": "생활·상식 > 의복·패션 > 패션 브랜드·디자이너",
+    "original": {
+     "question": "폐트럭 방수천과 안전벨트와 자전거 튜브로 가방을 만드는 스위스 브랜드는 무엇일까요?",
+     "answer": "프라이탁",
+     "also": [
+      "FREITAG"
+     ],
+     "hint": "설립의 출발점은 빗길에도 스케치를 젖지 않게 할 메신저 백이었습니다.",
+     "explain": "프라이탁은 1993년 마커스와 다니엘 형제가 설립했습니다. 제품을 손으로 만들며 가방마다 디자인이 하나씩 다릅니다."
+    },
+    "answerScope": {
+     "kind": "가방 브랜드 이름",
+     "mustDistinguish": [
+      "다른 업사이클 가방 브랜드 — 트럭 방수천·안전벨트·튜브와 스위스로 가른다"
+     ],
+     "finalAnswers": [
+      "프라이탁",
+      "FREITAG"
+     ]
+    },
+    "purpose": "이 답을 알면 방수천 재활용 가방 이야기를 들을 때 어느 상표인지 알아볼 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "폐트럭 방수천·안전벨트·자전거 튜브, 스위스, 가방"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1993년 마커스와 다니엘 형제 설립, 수작업, 가방마다 다른 디자인"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "설립의 출발점은 빗길에도 스케치를 젖지 않게 할 메신저 백이었습니다.",
+      "why": "상표를 모르면 이름에 닿지 않는다",
+      "direction": "창문 밖으로 지나가는 알록달록한 화물차들이 출발점이었다는 눈에 보이는 장면, 거리를 누비는 원색 가방 모습으로(F1 · F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "창업자들은 살던 아파트 앞 취리히 주요 도로를 날마다 지나던 알록달록한 대형 차량 행렬에서 영감을 받았다",
+      "scope": {
+       "who": "두 창업자",
+       "limit": "창업 당시, 회사를 소개한 판매처 글"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "회사는 트럭 덮개 천을 눈에 띄는 색으로 골라 모으고, 가져온 천을 뜯고 씻고 잘라 가방 재료로 만든다",
+      "scope": {
+       "who": "이 회사의 재료 손질",
+       "limit": "현재 공장"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://keoma.com.au/pages/about-freitag",
+      "quote": "Inspired by the multicolored heavy traffic that trundled past their apartment every day on a major Zurich transit route"
+     },
+     {
+      "id": "S2",
+      "url": "https://fashionunited.com/companies/freitag",
+      "quote": "This is where the truck tarps we collect are taken apart, washed and cut up."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "프라이",
+      "FREITAG",
+      "freitag"
+     ],
+     "paraphrase": [
+      "독일어로 금요일",
+      "금요일이라는 이름"
+     ],
+     "claims": [
+      "매장이 컨테이너를 쌓은 건물이라는 말(이번에 연 출처 없음)"
+     ]
+    },
+    "short": [
+     "힌트: 상표 이름으로 바로 이어지는 단서는 없음 — 색색의 트럭 장면이 가장 나은 재료(출처는 판매처 소개 글)"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12013,
+    "status": "written",
+    "hint": "취리히의 집 앞을 줄지어 지나던 알록달록한 대형 차량들이 창업자들에게 영감을 줬습니다. 지금도 눈에 띄는 색의 덮개 천을 골라 씻은 뒤 잘라 씁니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "취리히의 집 앞을 줄지어 지나던 알록달록한 대형 차량들이 창업자들에게 영감을 줬습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "지금도 눈에 띄는 색의 덮개 천을 골라 씻은 뒤 잘라 씁니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 13994,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 13994,
+    "hash": "6583c598f34175d5",
+    "grade": 3,
+    "path": "생활·상식 > 의복·패션 > 액세서리·소재",
+    "original": {
+     "question": "털이 긴 토끼에게서 얻어 스웨터나 뜨개실에 섞어 쓰는 가늘고 보송보송한 섬유는 무엇일까요?",
+     "answer": "앙고라",
+     "also": [
+      "앙고라 털"
+     ],
+     "hint": "가벼운 스웨터 표면에 가느다란 잔털이 구름처럼 일어난 모습이 특징입니다.",
+     "explain": "앙고라라는 이름을 가진 동물 중에는 토끼도 있고 염소도 있습니다. 그런데 옷감 이름으로 앙고라라고 하면 토끼털을 뜻하고 앙고라염소에서 얻은 섬유는 모헤어라고 부릅니다."
+    },
+    "answerScope": {
+     "kind": "섬유의 이름",
+     "mustDistinguish": [
+      "모헤어 — 앙고라염소의 섬유",
+      "캐시미어 — 캐시미어염소"
+     ],
+     "finalAnswers": [
+      "앙고라",
+      "앙고라 털",
+      "앙고라 토끼털"
+     ]
+    },
+    "purpose": "이 답을 알면 니트 라벨의 섬유 이름을 보고 어떤 느낌의 옷인지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "털이 긴 토끼, 스웨터·뜨개실에 섞어 씀, 가늘고 보송보송함"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "같은 이름의 토끼와 염소, 옷감 이름은 토끼털, 염소 섬유는 모헤어"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "가벼운 스웨터 표면에 가느다란 잔털이 구름처럼 일어난 모습이 특징입니다.",
+      "why": "질문의 보송보송함을 다시 그렸다",
+      "direction": "겉모습 대신 속 구조: 털 속이 비어 있어 양털보다 가볍고 따뜻하다는 점(F1)",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 섬유는 속이 비어 있어 양털보다 훨씬 따뜻하고 가볍다",
+      "scope": {
+       "who": "토끼에게서 얻은 이 섬유",
+       "limit": "섬유의 일반 성질"
+      },
+      "certainty": "fact",
+      "causal": "속이 빈 구조 때문에 양털보다 따뜻하고 가볍다",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "탄력이 없어 보통 양털과 섞어 쓰며 시판 뜨개실은 흔히 30~50%만 넣는다",
+      "scope": {
+       "who": "시판 뜨개실",
+       "limit": "흔한 비율"
+      },
+      "certainty": "fact",
+      "causal": "섬유가 본래 탄력이 없어 양털과 섞는다",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Angora_wool&action=raw",
+      "quote": "It is much warmer and lighter than wool due to the hollow core of the angora fibre."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Angora_wool&action=raw",
+      "quote": "Commercial knitting yarns typically use 30–50% angora"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "앙고라",
+      "앙카라",
+      "Angora"
+     ],
+     "paraphrase": [
+      "튀르키예 수도의 옛 이름"
+     ],
+     "claims": [
+      "토끼털 채취 학대 이야기를 일반화하는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 13994,
+    "status": "written",
+    "hint": "털 한 올 한 올의 속이 비어 있어 양털보다 훨씬 가볍고 따뜻합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "털 한 올 한 올의 속이 비어 있어 양털보다 훨씬 가볍고 따뜻합니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 2920,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2920,
+    "hash": "4cc5cfe6ce1b0d87",
+    "grade": 3,
+    "path": "생활·상식 > 의복·패션 > 패션 브랜드·디자이너",
+    "original": {
+     "question": "1966년 여성용 턱시도 정장 「르 스모킹」을 선보여 여성의 바지 차림을 널리 알린 디자이너는 누구일까요?",
+     "answer": "입생로랑",
+     "also": [
+      "이브 생로랑",
+      "생로랑",
+      "YSL",
+      "Yves Saint Laurent"
+     ],
+     "hint": "디오르가 세상을 떠난 1957년, 스물한 살에 그 패션 하우스의 수석 디자이너가 되었습니다.",
+     "explain": "르 스모킹은 모델이자 뮤즈였던 다니엘 뤼케 드 생제르맹의 중성적인 스타일에서 영향을 받았습니다."
+    },
+    "answerScope": {
+     "kind": "패션 디자이너(사람)",
+     "mustDistinguish": [
+      "크리스티앙 디오르 — 앞 세대",
+      "코코 샤넬 — 여성 바지·정장 이미지가 겹침, 1966년 르 스모킹으로 가른다"
+     ],
+     "finalAnswers": [
+      "이브 생로랑",
+      "생로랑",
+      "YSL",
+      "Yves Saint Laurent",
+      "입생로랑"
+     ]
+    },
+    "purpose": "이 답을 알면 여성 바지 정장의 흐름과 그 브랜드를 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "1966년 여성용 턱시도 르 스모킹, 바지 차림 확산"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "뮤즈 다니엘 뤼케 드 생제르맹의 중성적 스타일"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "디오르가 세상을 떠난 1957년, 스물한 살에 그 패션 하우스의 수석 디자이너가 되었습니다.",
+      "why": "패션사를 모르면 이름에 이어지지 않는다(한쪽 눈만 흠)",
+      "direction": "몬드리안 그림 같은 직선 원피스라는 눈에 보이는 대표작(F1)",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "1965년 몬드리안 컬렉션에서 뚜렷하고 기하학적인 직선형 원피스를 선보였다",
+      "scope": {
+       "who": "이 디자이너",
+       "limit": "1965년 컬렉션"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Yves_Saint_Laurent_(designer)&action=raw",
+      "quote": "with the now-famous stark, geometric shift dresses of his 1965 [[Mondrian Collection|Mondrian collection]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "생로랑",
+      "로랑",
+      "YSL",
+      "Laurent"
+     ],
+     "paraphrase": [
+      "오피움 향수를 만든 브랜드"
+     ],
+     "claims": [
+      "몬드리안과 직접 협업했다는 말"
+     ]
+    },
+    "short": [
+     "힌트: 원문도 사실로는 멀쩡 — 새 재료가 낫지 않다고 보면 원문 유지 가능"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2920,
+    "status": "written",
+    "hint": "‘몬드리안 컬렉션’에서 기하학적인 디자인의 일자형 원피스를 선보였습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "‘몬드리안 컬렉션’에서 기하학적인 디자인의 일자형 원피스를 선보였습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 6022,
+   "newIs": {
+    "hint": "X",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6022,
+    "hash": "2ea758875dec3eec",
+    "grade": 1,
+    "path": "스포츠·게임 > 올림픽·국제대회 > 종목·규정",
+    "original": {
+     "question": "총으로 과녁을 맞혀 점수를 겨루는 올림픽 종목으로, 진종오가 같은 권총 경기에서 세 대회 연속 우승한 종목은 무엇일까요?",
+     "answer": "사격",
+     "also": [],
+     "hint": "헝가리의 터카치 카로이는 오른손을 크게 다친 뒤 왼손으로 바꿔 금메달을 두 번 땄습니다.",
+     "explain": "터카치는 1948년 런던 올림픽에서 580점을 기록했습니다. 60발 형식에서 나온 첫 올림픽 기록이었으며 세계 기록도 깼습니다."
+    },
+    "answerScope": {
+     "kind": "올림픽 종목 이름",
+     "mustDistinguish": [
+      "양궁 — 활",
+      "바이애슬론 — 스키와 결합"
+     ],
+     "finalAnswers": [
+      "사격"
+     ]
+    },
+    "purpose": "이 답을 알면 올림픽에서 총 종목 중계를 볼 때 세부 종목을 구분할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "총으로 과녁 맞혀 점수, 진종오 같은 권총 경기 세 대회 연속 우승"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "헝가리의 터카치 카로이는 오른손을 크게 다친 뒤 왼손으로 바꿔 금메달을 두 번 땄습니다.",
+      "why": "종목을 가리키는 것이 없는 일화",
+      "direction": "선수가 조준해 방아쇠를 당기는 순간 숨을 멈추는 몸의 장면(F1)",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "",
+      "why": "한 선수의 점수 기록뿐",
+      "direction": "종목의 갈래와 무엇으로 갈리는지: 소총·권총·산탄총·이동 표적, 소총은 거리와 자세(F2 · F3). 점수 기록과 옮긴 말투는 버리기",
+      "uses": [
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "조준에서 격발까지 선수는 대체로 숨을 잠시 멈춘다",
+      "scope": {
+       "who": "권총 등 정밀 조준",
+       "limit": "일반 과정"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "국제사격연맹 종목은 소총·권총·산탄총·이동 표적의 네 갈래로 나뉜다",
+      "scope": {
+       "who": "국제사격연맹 인정 종목",
+       "limit": "일부만 올림픽 종목"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "소총 종목끼리는 표적까지의 거리와 쏘는 자세가 주된 차이이고, 다른 갈래는 늘 서서 쏜다",
+      "scope": {
+       "who": "국제사격연맹 종목",
+       "limit": "현행 규정 설명"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%82%AC%EA%B2%A9&action=raw",
+      "quote": "조준에서 격발까지의 순간에 사수는 대체로 호흡을 잠시 멈추게 된다."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=ISSF_shooting_events&action=raw",
+      "quote": "They are divided into four disciplines: rifle, pistol, [[Clay pigeon shooting|shotgun]] and [[Running target shooting|running target]]."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=ISSF_shooting_events&action=raw",
+      "quote": "The main distinctions between different rifle events are the distances to the target and the [[Three positions|shooting position]]s used."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "사격"
+     ],
+     "paraphrase": [
+      "총 쏘기",
+      "총을 쏘는 경기"
+     ],
+     "claims": [
+      "네 갈래가 모두 올림픽에 있다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6022,
+    "status": "written",
+    "hint": "선수들은 대개 조준할 때부터 방아쇠를 당길 때까지 잠시 숨을 멈춥니다.",
+    "explain": "국제사격연맹은 경기를 소총, 권총, 산탄총, 이동 표적의 네 갈래로 나눕니다. 같은 소총 경기라도 표적까지의 거리와 쏘는 자세에 따라 종목이 달라집니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "선수들은 대개 조준할 때부터 방아쇠를 당길 때까지 잠시 숨을 멈춥니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "국제사격연맹은 경기를 소총, 권총, 산탄총, 이동 표적의 네 갈래로 나눕니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "같은 소총 경기라도 표적까지의 거리와 쏘는 자세에 따라 종목이 달라집니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 5268,
+   "newIs": {
+    "question": "X",
+    "hint": "Y",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5268,
+    "hash": "e00fa67e3aed98a3",
+    "grade": 1,
+    "path": "생활·상식 > 절기·기념일·축제 > 국제 기념일",
+    "original": {
+     "question": "1988년부터 해마다 12월 1일에 열리는 에이즈 관련 국제 기념일은 무엇일까요?",
+     "answer": "세계 에이즈의 날",
+     "also": [
+      "에이즈의 날"
+     ],
+     "hint": "샌프란시스코 TV 기자 출신 제임스 번과 동료 토머스 네터가 처음 제안했습니다.",
+     "explain": "날짜는 미국 선거가 충분히 지난 뒤이면서 크리스마스 휴가 전인 시기를 골랐습니다. 서방 언론에서 다루기 좋다는 판단 때문이었습니다."
+    },
+    "answerScope": {
+     "kind": "국제 기념일 이름",
+     "mustDistinguish": [
+      "세계 결핵의 날 등 다른 질병 기념일 — 12월 1일·HIV로 가른다"
+     ],
+     "finalAnswers": [
+      "세계 에이즈의 날",
+      "에이즈의 날"
+     ]
+    },
+    "purpose": "이 답을 알면 12월 초 빨간 리본 캠페인이 무엇을 위한 것인지 설명할 수 있다",
+    "rewrite": [
+     "question",
+     "hint",
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "Q9",
+      "text": "1988년부터 해마다 12월 1일에 열리는 에이즈 관련 국제 기념일은 무엇일까요?",
+      "why": "답의 핵심 낱말을 그대로 내준다",
+      "direction": "병 이름을 빼고 1988년 · 12월 1일 · HIV 감염 인식과 희생자 추모로 묻기(F1)",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "샌프란시스코 TV 기자 출신 제임스 번과 동료 토머스 네터가 처음 제안했습니다.",
+      "why": "제안자 이름은 답에 이어지지 않는다",
+      "direction": "이날 가슴에 다는 빨간 리본이라는 상징 장면(F2)",
+      "uses": [
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "값",
+      "text": "",
+      "why": "질문이 바뀌는 만큼 해설도 값을 살려야 한다",
+      "direction": "날짜를 고른 까닭 이야기는 살리기(F3). 질문 · 힌트의 말은 되풀이하지 않기",
+      "uses": [
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "1988년부터 해마다 12월 1일이며 HIV 감염 확산에 대한 인식을 높이고 그 병으로 숨진 이를 추모한다",
+      "scope": {
+       "who": "이 국제 기념일",
+       "limit": "유엔 회원국"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "빨간 리본은 HIV 감염인·환자와 연대한다는 세계적 상징이다",
+      "scope": {
+       "who": "빨간 리본",
+       "limit": "세계 공통 상징"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "날짜는 전직 TV 기자 제임스 번이 권했는데, 미국 선거가 충분히 지난 뒤이면서 크리스마스 휴가 전이라 서방 언론이 가장 많이 다룰 것으로 봤다",
+      "scope": {
+       "who": "날짜 선정",
+       "limit": "제안자의 판단"
+      },
+      "certainty": "fact",
+      "causal": "서방 언론 보도를 늘릴 수 있다고 믿어 그 날짜를 권했다",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=World_AIDS_Day&action=raw",
+      "quote": "dedicated to [[raising awareness]] of the [[AIDS pandemic]] caused by the spread of [[HIV]] infection and mourning those who have died of the disease."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=World_AIDS_Day&action=raw",
+      "quote": "The [[red ribbon]] is the global symbol for solidarity with HIV-positive people and those living with AIDS."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=World_AIDS_Day&action=raw",
+      "quote": "Bunn, a former television broadcast journalist from San Francisco, had recommended the date of 1 December, believing it would maximize coverage of World AIDS Day by western news media"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "에이즈",
+      "AIDS",
+      "후천성면역결핍"
+     ],
+     "paraphrase": [
+      "후천 면역 결핍증의 날"
+     ],
+     "claims": [
+      "세계 최초의 질병 기념일이라는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5268,
+    "status": "written",
+    "question": "HIV 감염 확산의 심각성을 알리고 이 병으로 숨진 사람들을 추모하는 날입니다. 1988년부터 해마다 12월 1일에 기리는 이 국제 기념일은 무엇일까요?",
+    "hint": "빨간 리본은 전 세계에서 HIV 감염인과 함께한다는 뜻으로 쓰입니다.",
+    "explain": "TV 기자 출신인 제임스 번이 이 날짜를 권했습니다. 미국 선거가 끝나고 한참 지난 뒤이자 크리스마스 휴가 전이라 서방 언론이 기념일 소식을 가장 많이 다룰 것으로 봤습니다.",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "HIV 감염 확산의 심각성을 알리고 이 병으로 숨진 사람들을 추모하는 날입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "1988년부터 해마다 12월 1일에 기리는 이 국제 기념일은 무엇일까요?",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "hint": [
+      {
+       "s": "빨간 리본은 전 세계에서 HIV 감염인과 함께한다는 뜻으로 쓰입니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "TV 기자 출신인 제임스 번이 이 날짜를 권했습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "미국 선거가 끝나고 한참 지난 뒤이자 크리스마스 휴가 전이라 서방 언론이 기념일 소식을 가장 많이 다룰 것으로 봤습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 9814,
+   "newIs": {
+    "hint": "Y",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9814,
+    "hash": "ab82151a8a4c8e02",
+    "grade": 3,
+    "path": "생활·상식 > 절기·기념일·축제 > 국제 기념일",
+    "original": {
+     "question": "안전한 배설물 처리와 위생 시설의 중요성을 알리기 위해 유엔이 11월 19일로 지정한 기념일은 무엇일까요?",
+     "answer": "세계 화장실의 날",
+     "also": [
+      "WTD"
+     ],
+     "hint": "공식 행사는 물과 위생 문제를 다루는 유엔 워터가 주최합니다.",
+     "explain": "2001년 싱가포르에 있는 비정부 기구가 위생 문제를 알리려고 이 날을 비공식적으로 만들었습니다. 이후 싱가포르가 이 날을 공식 기념일로 삼자는 결의안을 냈습니다. 싱가포르가 유엔 총회에 처음 낸 이 결의로 2013년부터 세계 화장실의 날이 유엔의 공식 기념일이 됐습니다."
+    },
+    "answerScope": {
+     "kind": "국제 기념일 이름",
+     "mustDistinguish": [
+      "세계 물의 날 — 3월, 물",
+      "세계 손 씻기의 날 — 10월, 손 씻기"
+     ],
+     "finalAnswers": [
+      "세계 화장실의 날",
+      "WTD"
+     ]
+    },
+    "purpose": "이 답을 알면 위생 시설이 없는 삶을 다루는 국제 캠페인을 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "hint",
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "안전한 배설물 처리와 위생 시설, 유엔, 11월 19일"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "공식 행사는 물과 위생 문제를 다루는 유엔 워터가 주최합니다.",
+      "why": "주최 기관 이름은 새 장면이 없고 다른 기념일에도 맞는다",
+      "direction": "아직도 수억 명이 바깥에서 볼일을 본다는 눈앞의 장면(F1)",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "싱가포르가 유엔 총회에 처음 낸 이 결의로",
+      "why": "앞 문장과 같은 주어 · 결의를 되풀이",
+      "direction": "2001년 민간 기구 → 싱가포르의 결의 → 2013년 공식 기념일의 한 줄기로 겹침 없이(F2 · F3)",
+      "uses": [
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "전 세계에서 약 3억 5400만 명이 바깥에서 용변을 본다",
+      "scope": {
+       "who": "전 세계",
+       "limit": "문서가 적은 현재 추정치"
+      },
+      "certainty": "estimate",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "2001년 싱가포르의 비정부 기구가 비공식으로 만들었고, 싱가포르가 유엔에 처음 낸 결의를 거쳐 2013년 공식 기념일이 됐다",
+      "scope": {
+       "who": "이 기념일",
+       "limit": "연혁"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "비공식 제정 주체는 싱가포르에 있는 비정부 기구였다",
+      "scope": {
+       "who": "2001년 비공식 제정",
+       "limit": "주체"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=World_Toilet_Day&action=raw",
+      "quote": "and around 354 million people practice [[open defecation]]."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=World_Toilet_Day&action=raw",
+      "quote": "after Singapore had tabled the resolution (its first resolution before the UN"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=World_Toilet_Day&action=raw",
+      "quote": "had been established unofficially by the"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "화장실",
+      "WTD",
+      "Toilet"
+     ],
+     "paraphrase": [
+      "뒷간의 날",
+      "변소의 날"
+     ],
+     "claims": [
+      "유엔 워터 외 다른 주최 주장"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9814,
+    "status": "written",
+    "hint": "지금도 전 세계 약 3억 5,400만 명이 바깥에서 볼일을 보는 것으로 추산됩니다.",
+    "explain": "2001년 싱가포르의 한 민간단체가 처음 만든 기념일입니다. 이후 싱가포르가 유엔에 결의안을 냈고, 2013년 유엔 공식 기념일이 됐습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "지금도 전 세계 약 3억 5,400만 명이 바깥에서 볼일을 보는 것으로 추산됩니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "2001년 싱가포르의 한 민간단체가 처음 만든 기념일입니다.",
+       "f": [
+        "F2",
+        "F3"
+       ]
+      },
+      {
+       "s": "이후 싱가포르가 유엔에 결의안을 냈고, 2013년 유엔 공식 기념일이 됐습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint",
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 833,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 833,
+    "hash": "83dcad7f43249798",
+    "grade": 2,
+    "path": "생활·상식 > 절기·기념일·축제 > 달력·역법",
+    "original": {
+     "question": "입춘·하지·동지 같은 절기는 태양의 위치로 정해져 양력 날짜가 해마다 거의 같습니다. 이 절기는 모두 몇 개일까요?",
+     "answer": "24",
+     "also": [
+      "24개",
+      "스물네 개",
+      "이십사",
+      "24절기",
+      "스물넷"
+     ],
+     "hint": "한 해 열두 달 동안 달마다 두 번꼴로 돌아오는 계절 마디를 모두 센 수입니다.",
+     "explain": "태양이 지나는 길을 15도씩 나눈 것이라 절기 사이가 약 15일입니다."
+    },
+    "answerScope": {
+     "kind": "절기의 개수(수)",
+     "mustDistinguish": [
+      "12 — 한 해의 달 수",
+      "72 — 절기를 다시 나눈 후(候)"
+     ],
+     "finalAnswers": [
+      "24",
+      "24개",
+      "스물네 개",
+      "이십사",
+      "24절기",
+      "스물넷"
+     ]
+    },
+    "purpose": "이 답을 알면 달력의 절기가 한 해를 어떻게 나누는지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "입춘·하지·동지, 태양의 위치로 정해 양력 날짜가 거의 같음"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "태양 길을 15도씩 나눠 절기 사이가 약 15일"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "leak",
+      "text": "한 해 열두 달 동안 달마다 두 번꼴로 돌아오는 계절 마디를 모두 센 수입니다.",
+      "why": "곱셈만으로 답이 나온다(한쪽 눈만 흠)",
+      "direction": "셈 대신 아는 이름들로: 입춘에서 대한까지 한 바퀴이고 경칩 · 처서 · 상강도 그 안에 든다(F1)",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "절기는 입춘에서 비롯해 대한으로 끝나며 그 사이에 경칩·청명·처서·상강 같은 이름이 있다",
+      "scope": {
+       "who": "동아시아의 절기",
+       "limit": "전통 차례"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%88%EA%B8%B0&action=raw",
+      "quote": "[[경칩]]은 02월의 절기이고, [[춘분]]은 중기이다."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "24",
+      "이십사",
+      "스물네",
+      "스물넷"
+     ],
+     "paraphrase": [
+      "열둘의 두 배",
+      "달마다 두 번"
+     ],
+     "claims": []
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 833,
+    "status": "written",
+    "hint": "경칩, 청명, 처서, 상강까지 아우르는 ‘○○절기’라는 말에 들어가는 숫자입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "경칩, 청명, 처서, 상강까지 아우르는 ‘○○절기’라는 말에 들어가는 숫자입니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 11113,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 11113,
+    "hash": "39587b40ea5b2e16",
+    "grade": 3,
+    "path": "생활·상식 > 절기·기념일·축제 > 국제 기념일",
+    "original": {
+     "question": "시각장애인과 저시력인이 손끝으로 읽는 문자 체계의 중요성을 알리기 위해 1월 4일에 기리는 기념일은 무엇일까요?",
+     "answer": "세계 점자의 날",
+     "also": [
+      "점자의 날"
+     ],
+     "hint": "이 날짜는 그 문자를 발명한 사람의 생일입니다.",
+     "explain": "세계 점자의 날을 처음 기린 해는 2019년입니다."
+    },
+    "answerScope": {
+     "kind": "국제 기념일 이름",
+     "mustDistinguish": [
+      "흰 지팡이의 날 — 10월, 보행",
+      "세계 시각의 날 — 눈 건강"
+     ],
+     "finalAnswers": [
+      "세계 점자의 날",
+      "점자의 날"
+     ]
+    },
+    "purpose": "이 답을 알면 손으로 읽는 글자의 권리를 알리는 날을 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "시각장애인·저시력인이 손끝으로 읽는 문자 체계, 1월 4일"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "처음 기린 해 2019년"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "이 날짜는 그 문자를 발명한 사람의 생일입니다.",
+      "why": "답의 이름에 새로 닿게 하지 않는다",
+      "direction": "일상에서 이 글자를 만나는 곳: 엘리베이터 버튼 옆의 오돌토돌한 표시를 더듬는 장면(F1)",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 문자는 엘리베이터 버튼 같은 곳에서 손으로 읽는 데 쓰인다",
+      "scope": {
+       "who": "일상 속 쓰임",
+       "limit": "문서의 짧은 읽기 보기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "캐나다 지폐에는 액수를 알려 주는 돋은 촉각 표시가 있다",
+      "scope": {
+       "who": "캐나다 지폐",
+       "limit": "현행 지폐, 이 문자 자체가 아닌 촉각 표시"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Braille&action=raw",
+      "quote": "reading elevator buttons"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Braille&action=raw",
+      "quote": "consisting of raised dots that indicate the denomination"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "점자",
+      "점",
+      "브라유",
+      "braille"
+     ],
+     "paraphrase": [
+      "볼록한 점 여섯 개",
+      "여섯 개의 돌기로 된 글자"
+     ],
+     "claims": [
+      "캐나다 지폐 표시가 이 문자라는 말",
+      "발명자 이름(이름이 영어 낱말과 같아 답이 샘)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 11113,
+    "status": "written",
+    "hint": "엘리베이터에서 원하는 층의 버튼을 찾을 때도 이 글자를 더듬어 읽을 수 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "엘리베이터에서 원하는 층의 버튼을 찾을 때도 이 글자를 더듬어 읽을 수 있습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 9807,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9807,
+    "hash": "9b21edba8d434728",
+    "grade": 2,
+    "path": "생활·상식 > 의복·패션 > 액세서리·소재",
+    "original": {
+     "question": "윗부분이 높게 솟고 꼭대기가 평평한 서양 모자로 아래에 넓은 챙이 달린 것은 무엇일까요?",
+     "answer": "실크해트",
+     "also": [
+      "실크햇",
+      "톱 해트",
+      "탑햇",
+      "실린더 햇",
+      "톱 햇"
+     ],
+     "hint": "위엄을 보이기 위해 경찰과 우체부의 제복에도 넣었습니다.",
+     "explain": "링컨은 실크해트 안에 편지와 문서를 넣고 다니곤 했습니다. 머리에 쓰는 높다란 모자가 그에게는 서류를 챙기는 곳이기도 했던 셈입니다."
+    },
+    "answerScope": {
+     "kind": "모자 이름",
+     "mustDistinguish": [
+      "중절모 — 가운데가 접힌 모자",
+      "볼러 햇 — 꼭대기가 둥금"
+     ],
+     "finalAnswers": [
+      "실크해트",
+      "실크햇",
+      "톱 해트",
+      "탑햇",
+      "실린더 햇",
+      "톱 햇"
+     ]
+    },
+    "purpose": "이 답을 알면 옛 정장 차림이나 마술 무대의 높은 모자를 이름으로 부를 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "윗부분이 높이 솟고 꼭대기가 평평, 아래 넓은 챙"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "링컨이 모자 안에 편지와 문서를 넣고 다님"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "위엄을 보이기 위해 경찰과 우체부의 제복에도 넣었습니다.",
+      "why": "어떤 모자인지 떠올리게 하지 않고 말투도 어색",
+      "direction": "마술사가 안에서 토끼를 쑥 꺼내는 바로 그 모자(F1)",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "마술사가 빈 모자에서 토끼나 꽃다발을 꺼내는 마술에 쓰는 것이 이 모자다",
+      "scope": {
+       "who": "무대 마술",
+       "limit": "전통적 형태"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "주로 연미복 같은 격식 있는 차림과 함께 쓴다",
+      "scope": {
+       "who": "서양 정장",
+       "limit": "주된 착용"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hat-trick_(magic_trick)&action=raw",
+      "quote": "where a performer will produce an object (traditionally a [[rabbit]] or a [[flower bouquet|bouquet of flowers]]) out of an apparently empty [[top hat]]."
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8B%A4%ED%81%AC%ED%95%B4%ED%8A%B8&action=raw",
+      "quote": "주로 [[연미복]]과 같이 착용한다."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "실크",
+      "햇",
+      "해트",
+      "탑햇",
+      "실린더"
+     ],
+     "paraphrase": [
+      "비단 모자",
+      "원통 모양 모자"
+     ],
+     "claims": [
+      "토끼 마술의 최초 인물 단정"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9807,
+    "status": "written",
+    "hint": "마술사가 빈 모자 속에 손을 넣더니 토끼 한 마리를 쑥 꺼냅니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "마술사가 빈 모자 속에 손을 넣더니 토끼 한 마리를 쑥 꺼냅니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 12184,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12184,
+    "hash": "aad17a2a83c6ca6e",
+    "grade": 3,
+    "path": "생활·상식 > 절기·기념일·축제 > 계절·절기",
+    "original": {
+     "question": "위도 66.5도 이상인 지역에서 겨울에 해가 하루 동안 수평선 위로 떠오르지 않는 현상은 무엇일까요?",
+     "answer": "극야",
+     "also": [],
+     "hint": "지구 자전축이 기울어 있어 두 반구에서 서로 반대 계절에 일어납니다.",
+     "explain": "극야가 찾아와도 햇빛이 굴절되어 완전히 깜깜하지 않을 수 있습니다. 구름이 짙은 날에는 한낮에도 가로등을 켜 두기도 합니다."
+    },
+    "answerScope": {
+     "kind": "천문 현상 이름",
+     "mustDistinguish": [
+      "백야 — 해가 지지 않는 반대 현상",
+      "일식 — 달이 해를 가림"
+     ],
+     "finalAnswers": [
+      "극야",
+      "극야 현상"
+     ]
+    },
+    "purpose": "이 답을 알면 북유럽 겨울에 낮이 어두운 까닭 있는 풍경을 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "위도 66.5도 이상, 겨울, 해가 하루 동안 뜨지 않음"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "빛 굴절로 완전히 깜깜하지 않음, 흐린 날 한낮 가로등"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "지구 자전축이 기울어 있어 두 반구에서 서로 반대 계절에 일어납니다.",
+      "why": "반대 현상에도 똑같이 맞는다",
+      "direction": "반대 현상과 갈리는 장면: 아주 높은 위도에서는 한낮에도 별이 보일 만큼 어둡다(F1), 빛 치료를 찾는 사람도(F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "천문 박명 수준의 곳에서는 한낮에도 별을 관측할 수 있을 만큼 하늘이 어둡다",
+      "scope": {
+       "who": "천문 박명의 지역",
+       "limit": "위도가 아주 높은 곳, 달빛·오로라·빛 공해 없을 때"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "낮의 밝기가 모자라 계절성 우울을 겪는 사람은 인공 빛 치료를 찾곤 한다",
+      "scope": {
+       "who": "계절성 정서 장애가 있는 사람",
+       "limit": "일부 사람"
+      },
+      "certainty": "fact",
+      "causal": "햇빛의 심리적 이점에는 높은 밝기가 필요하다",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Polar_night&action=raw",
+      "quote": "During astronomical polar twilight, the sky is dark enough at midday to permit astronomical observation of point sources of light such as [[star]]s"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Polar_night&action=raw",
+      "quote": "Sufferers of [[seasonal affective disorder]] tend to seek out therapy with artificial light"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "극야",
+      "밤"
+     ],
+     "paraphrase": [
+      "끝나지 않는 밤",
+      "밤이 계속되는"
+     ],
+     "claims": [
+      "모든 극지방에서 낮에 별이 보인다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12184,
+    "status": "written",
+    "hint": "위도가 아주 높은 곳에서는 달빛이나 오로라, 인공 불빛이 없으면 한낮에도 별이 보일 만큼 어두울 수 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "위도가 아주 높은 곳에서는 달빛이나 오로라, 인공 불빛이 없으면 한낮에도 별이 보일 만큼 어두울 수 있습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 6253,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6253,
+    "hash": "abd9eb64f2ca2a9c",
+    "grade": 1,
+    "path": "생활·상식 > 의복·패션 > 의류 명칭",
+    "original": {
+     "question": "큰 깃과 가슴의 스카프가 특징이며 일본 여학생 교복으로도 익숙한 수병 제복 형태의 옷은 무엇일까요?",
+     "answer": "세일러복",
+     "also": [
+      "세라복"
+     ],
+     "hint": "1846년 네 살 영국 왕세자가 입은 모습이 초상화와 판화로 퍼졌습니다.",
+     "explain": "여러 나라에서 남녀 어린이의 옷으로 유행했습니다. 일본과 필리핀을 비롯한 아시아 여러 나라 학교가 교복으로 받아들였습니다."
+    },
+    "answerScope": {
+     "kind": "옷 이름",
+     "mustDistinguish": [
+      "블레이저·마린룩 줄무늬 — 큰 네모 깃이 없음"
+     ],
+     "finalAnswers": [
+      "세일러복",
+      "세라복"
+     ]
+    },
+    "purpose": "이 답을 알면 수병 제복에서 온 아동복·교복의 모양을 이름으로 부를 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "큰 깃, 가슴 스카프, 일본 여학생 교복, 수병 제복 형태"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "남녀 어린이 옷으로 유행, 아시아 여러 나라 교복 채택"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "1846년 네 살 영국 왕세자가 입은 모습이 초상화와 판화로 퍼졌습니다.",
+      "why": "옷 모양을 말하지 않는다",
+      "direction": "잘 아는 모습: 도널드 덕이 늘 입는 그 차림, 빈 소년 합창단의 무대 옷(F1 · F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "도널드 덕과 뽀빠이는 이 옷차림이 상징인 만화 캐릭터다",
+      "scope": {
+       "who": "만화 캐릭터",
+       "limit": "미국 만화"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "빈 소년 합창단이 해외 순회 공연에서 입어 왔다",
+      "scope": {
+       "who": "빈 소년 합창단",
+       "limit": "국제 순회"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sailor_suit&action=raw",
+      "quote": "Some American cartoon and comic characters use a sailor suit as their trademarks; examples include [[Popeye]], [[Donald Duck]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sailor_suit&action=raw",
+      "quote": "Sailor suits have been worn by the members of the [[Vienna Boys' Choir]] on their international tours."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "세일러",
+      "세라",
+      "sailor"
+     ],
+     "paraphrase": [
+      "선원 옷",
+      "뱃사람 옷"
+     ],
+     "claims": [
+      "도널드 덕이 바지까지 갖춰 입는다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6253,
+    "status": "written",
+    "hint": "만화 속 도널드 덕과 뽀빠이를 상징하는 옷차림입니다. 빈 소년 합창단도 해외 공연 때 이 옷을 입습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "만화 속 도널드 덕과 뽀빠이를 상징하는 옷차림입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "빈 소년 합창단도 해외 공연 때 이 옷을 입습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 13991,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 13991,
+    "hash": "bb13efdcfccc01e0",
+    "grade": 3,
+    "path": "생활·상식 > 의복·패션 > 의류 명칭",
+    "original": {
+     "question": "북극의 이누이트가 가죽으로 지어 입던 옷 가운데 보통 모자에 털을 대고 엉덩이까지 덮는 겨울 외투는 무엇일까요?",
+     "answer": "파카",
+     "also": [],
+     "hint": "한겨울에 모자 가장자리의 털이 얼굴을 빙 둘러싸도록 푹 뒤집어쓰곤 합니다.",
+     "explain": "파카는 북극에서 사냥을 하거나 카약을 탈 때 입던 이누이트의 전통 옷입니다. 순록이나 물범 가죽으로 만들었죠. 파카라는 이름 자체는 네네츠어에서 왔습니다."
+    },
+    "answerScope": {
+     "kind": "외투 이름",
+     "mustDistinguish": [
+      "아노락 — 앞트임 없이 뒤집어쓰는 짧은 방수 상의",
+      "패딩 — 충전재 이름"
+     ],
+     "finalAnswers": [
+      "파카"
+     ]
+    },
+    "purpose": "이 답을 알면 모자 달린 방한 외투의 종류를 가려 말할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "북극 이누이트 가죽옷, 모자에 털, 엉덩이까지 덮는 겨울 외투"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "사냥·카약, 순록·물범 가죽, 이름은 네네츠어"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "한겨울에 모자 가장자리의 털이 얼굴을 빙 둘러싸도록 푹 뒤집어쓰곤 합니다.",
+      "why": "질문의 모자 털을 다시 그렸다",
+      "direction": "오늘날의 모습: 모자를 지퍼로 끝까지 올려 얼굴에 작은 구멍만 남기는 스노클형, 영국 모드족의 군용 외투(F1 · F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "물고기 꼬리처럼 뒤가 늘어진 군용 외투는 영국 모드족이 즐겨 입었고 이 이름이 붙는다",
+      "scope": {
+       "who": "M-51 피시테일형",
+       "limit": "모드 하위문화"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "모자를 지퍼로 끝까지 올리면 내다보는 작은 구멍만 남아 잠수 호흡관 이름이 붙은 형태도 있다",
+      "scope": {
+       "who": "스노클형",
+       "limit": "한 가지 형태"
+      },
+      "certainty": "fact",
+      "causal": "지퍼로 올리면 작은 통로만 남아 그 이름을 얻었다",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Parka&action=raw",
+      "quote": "The M-51 fishtail parka was a favorite among the [[mod (subculture)|mod subculture]]."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Parka&action=raw",
+      "quote": "It gained the common name of \"snorkel parka\" because the hood can be zipped right up leaving only a small tunnel (or snorkel) for the wearer to look out of."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "파카",
+      "parka"
+     ],
+     "paraphrase": [
+      "아노락과 같은 옷"
+     ],
+     "claims": [
+      "아노락과 완전히 같은 옷이라는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 13991,
+    "status": "written",
+    "hint": "모자 지퍼를 끝까지 올리면 밖을 내다볼 작은 구멍만 남는 ‘스노클형’도 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "모자 지퍼를 끝까지 올리면 밖을 내다볼 작은 구멍만 남는 ‘스노클형’도 있습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 5812,
+   "newIs": {
+    "hint": "Y",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5812,
+    "hash": "50fb05f8a7c74bfd",
+    "grade": 3,
+    "path": "생활·상식 > 의복·패션 > 패션 브랜드·디자이너",
+    "original": {
+     "question": "이본 취나드가 세운 미국 아웃도어 의류 회사로, 매출의 1%를 환경 단체에 내놓는 곳은 어디일까요?",
+     "answer": "파타고니아",
+     "also": [
+      "Patagonia"
+     ],
+     "hint": "2016년 블랙 프라이데이 매출 1천만 달러 전부를 환경 단체에 기부했습니다.",
+     "explain": "취나드는 스코틀랜드에서 구한 럭비 셔츠를 입고 암벽을 올랐습니다. 셔츠의 깃이 등반 슬링에 목이 쓸리는 것을 막아 줬기 때문입니다."
+    },
+    "answerScope": {
+     "kind": "아웃도어 의류 회사 이름",
+     "mustDistinguish": [
+      "노스페이스 — 다른 아웃도어 회사",
+      "블랙 다이아몬드 — 취나드 장비에서 갈라진 등반 장비 회사"
+     ],
+     "finalAnswers": [
+      "파타고니아",
+      "Patagonia"
+     ]
+    },
+    "purpose": "이 답을 알면 환경 기부로 알려진 아웃도어 회사를 가리켜 말할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "hint",
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "이본 취나드 설립, 미국 아웃도어 의류, 매출 1% 환경 기부"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "2016년 블랙 프라이데이 매출 1천만 달러 전부를 환경 단체에 기부했습니다.",
+      "why": "기부 이야기의 되풀이(한쪽 눈만 흠)",
+      "direction": "기부 말고 잘 알려진 광고 한 장면: 자기 회사 재킷을 사지 말라는 신문 광고(F1)",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "",
+      "why": "셔츠 이야기가 회사의 옷 사업으로 이어지지 않는다",
+      "direction": "깃 이야기(F3) 뒤에 그 셔츠를 팔아 성공했고 옷 사업이 넓어졌다는 끝맺음(F2)",
+      "uses": [
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "2011년 11월 뉴욕 타임스에 \"이 재킷을 사지 마세요\"라는 광고를 실었다",
+      "scope": {
+       "who": "이 회사",
+       "limit": "2011년 한 번의 광고"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "취나드는 1970년 스코틀랜드에서 산 럭비 셔츠를 팔아 크게 성공했고 그 작은 시작에서 다양한 튼튼한 기능성 의류를 만들게 됐다",
+      "scope": {
+       "who": "취나드와 회사",
+       "limit": "창업 초기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "럭비 셔츠의 깃은 등반 슬링에 목이 쓸리는 것을 막아 주었다",
+      "scope": {
+       "who": "럭비 셔츠",
+       "limit": "등반할 때"
+      },
+      "certainty": "fact",
+      "causal": "깃이 슬링에 목이 쓸리는 것을 막아 주어 입었다",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Corporate_sociopolitical_activism&action=raw",
+      "quote": "Its November 2011 \"Don't Buy This Jacket\" spot in the ''[[The New York Times|New York Times]]''"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Yvon_Chouinard&action=raw",
+      "quote": "In 1970 on a trip to Scotland, he purchased some rugby shirts and sold them with great success."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Patagonia%2C_Inc.&action=raw",
+      "quote": "because the collar kept the [[Sling (climbing equipment)|climbing sling]] from hurting his neck."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "파타",
+      "Patagonia",
+      "피츠로이"
+     ],
+     "paraphrase": [
+      "남아메리카 남쪽 끝 고원 이름",
+      "남미 끝 지역 이름"
+     ],
+     "claims": [
+      "로고 산 이름을 힌트에 넣는 것(지역 이름이 답)",
+      "광고의 매출 효과"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5812,
+    "status": "written",
+    "hint": "자사 제품을 두고 ‘이 재킷을 사지 마세요’라는 광고를 뉴욕 타임스에 실은 회사입니다.",
+    "explain": "취나드는 암벽을 오를 때 럭비 셔츠를 입었습니다. 옷깃이 등반용 끈에 목이 쓸리는 걸 막아 줬기 때문입니다. 그는 1970년 스코틀랜드에서 사 온 럭비 셔츠를 팔아 큰 성공을 거뒀고, 이후 회사는 다양한 기능성 의류를 만들었습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "자사 제품을 두고 ‘이 재킷을 사지 마세요’라는 광고를 뉴욕 타임스에 실은 회사입니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "취나드는 암벽을 오를 때 럭비 셔츠를 입었습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "옷깃이 등반용 끈에 목이 쓸리는 걸 막아 줬기 때문입니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "그는 1970년 스코틀랜드에서 사 온 럭비 셔츠를 팔아 큰 성공을 거뒀고, 이후 회사는 다양한 기능성 의류를 만들었습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint",
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 5346,
+   "newIs": {
+    "hint": "X",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5346,
+    "hash": "e783202d2e78ace3",
+    "grade": 2,
+    "path": "생활·상식 > 의복·패션 > 액세서리·소재",
+    "original": {
+     "question": "폴리에스터로 만든 부드러운 보온 직물로, 가볍고 보풀이 있어 재킷이나 담요에 쓰는 원단은 무엇일까요?",
+     "answer": "플리스",
+     "also": [
+      "폴라 플리스",
+      "후리스"
+     ],
+     "hint": "1979년 몰든 밀스와 파타고니아가 '신칠라'라는 이름으로 개발했습니다.",
+     "explain": "몰든 밀스의 에런 포이어스타인은 일부러 특허를 내지 않았습니다. 이 원단은 재활용 페트병이나 낡은 같은 원단으로도 만듭니다."
+    },
+    "answerScope": {
+     "kind": "원단 이름",
+     "mustDistinguish": [
+      "플란넬 — 면·모직",
+      "극세사 — 가는 실의 직물"
+     ],
+     "finalAnswers": [
+      "플리스",
+      "폴라 플리스",
+      "후리스",
+      "폴라폴리스"
+     ]
+    },
+    "purpose": "이 답을 알면 옷 라벨의 보온 소재가 무엇이고 어떻게 다루는지 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "hint"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "폴리에스터 보온 직물, 가볍고 보풀, 재킷·담요"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "사실",
+      "text": "1979년 몰든 밀스와 파타고니아 신칠라",
+      "why": "1979년은 원단 개발, 신칠라는 1985년 — 개발사·연도는 이름에도 안 닿는다",
+      "direction": "연도 · 회사 말은 버리고 손에 잡히는 성질: 잘 마르고 정전기로 털이 달라붙는 것(F1 · F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "낡은 같은 원단으로도 만듭니다",
+      "why": "헌 것을 다시 쓴다는 뜻이 안 들어온다",
+      "direction": "특허를 안 내 널리 퍼진 흐름(F3), 페트병이나 버려진 헌 옷감을 다시 써서도 만든다(F4) — 원단 이름을 되풀이하지 않고",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "젖어도 물을 무게의 1%도 머금지 않아 몇 시간이면 마르고, 추운 곳에서 입은 채로도 마를 수 있다",
+      "scope": {
+       "who": "이 원단",
+       "limit": "두께에 따라 1~4시간"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "정전기가 잘 생겨 먼지와 반려동물 털이 잘 달라붙는다",
+      "scope": {
+       "who": "이 원단",
+       "limit": "일반 성질"
+      },
+      "certainty": "fact",
+      "causal": "정전기가 잘 생겨 보푸라기·먼지·털이 붙는다",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "몰든 밀스의 에런 포이어스타인이 일부러 특허를 내지 않아 여러 업체가 싸게 만들 수 있었고 빠르게 널리 퍼졌다",
+      "scope": {
+       "who": "특허",
+       "limit": "이 원단"
+      },
+      "certainty": "fact",
+      "causal": "특허를 내지 않아 많은 업체가 싸게 만들 수 있었고 빨리 퍼졌다",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "재활용 페트병이나 헌 옷이 된 같은 원단을 다시 써서 만들 수도 있다",
+      "scope": {
+       "who": "원료",
+       "limit": "가능한 방식"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Polar_fleece&action=raw",
+      "quote": "When wet, it holds less than 1% of its weight in water"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Polar_fleece&action=raw",
+      "quote": "Fleece readily generates [[static electricity]], which causes the accumulation of [[lint (material)|lint]], dust, and pet hair."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Polar_fleece&action=raw",
+      "quote": "intentionally declined to [[patent]] polar fleece, allowing the material to be produced cheaply and widely by many vendors"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Polar_fleece&action=raw",
+      "quote": "Fleece can also be made out of recycled [[polyethylene terephthalate]] (PET) bottles, or even recycled fleece."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "플리스",
+      "후리스",
+      "폴라",
+      "fleece"
+     ],
+     "paraphrase": [
+      "양털 깎은 한 벌",
+      "양털을 흉내 낸 이름"
+     ],
+     "claims": [
+      "신칠라가 1979년에 나왔다는 말",
+      "방수라는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5346,
+    "status": "written",
+    "hint": "젖어도 몇 시간이면 마르고, 정전기가 잘 생겨 먼지나 반려동물 털이 쉽게 달라붙습니다.",
+    "explain": "몰든 밀스의 에런 포이어스타인이 일부러 특허를 내지 않아 여러 업체가 플리스를 저렴하게 만들 수 있었습니다. 페트병을 재활용하거나 헌 플리스 옷에서 얻은 원단을 다시 써서 만들기도 합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "젖어도 몇 시간이면 마르고, 정전기가 잘 생겨 먼지나 반려동물 털이 쉽게 달라붙습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "몰든 밀스의 에런 포이어스타인이 일부러 특허를 내지 않아 여러 업체가 플리스를 저렴하게 만들 수 있었습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "페트병을 재활용하거나 헌 플리스 옷에서 얻은 원단을 다시 써서 만들기도 합니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "hint"
+   ]
+  },
+  {
+   "id": 2737,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2737,
+    "hash": "d3af68e372f3392e",
+    "grade": 1,
+    "path": "스포츠·게임 > 농구·배구·기타 구기 > 배구",
+    "original": {
+     "question": "모래밭에서 두 명씩 팀을 이루어 네트를 사이에 두고 겨루는 배구 종목은 무엇일까요?",
+     "answer": "비치발리볼",
+     "also": [
+      "비치 배구"
+     ],
+     "hint": "1996년 애틀랜타 올림픽에서 정식 종목이 됐습니다.",
+     "explain": "오늘날의 2인 경기 형태는 미국 캘리포니아 산타모니카에서 나왔습니다."
+    },
+    "answerScope": {
+     "kind": "배구 종목 이름",
+     "mustDistinguish": [
+      "실내 배구 — 6인",
+      "세팍타크로 — 발로 함"
+     ],
+     "finalAnswers": [
+      "비치발리볼",
+      "비치 배구"
+     ]
+    },
+    "purpose": "이 답을 알면 올림픽의 모래 코트 2인 배구를 이름으로 부를 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "모래밭, 2명씩 팀, 네트, 배구 종목"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "2인 경기 형태가 산타모니카에서 나옴"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "1996년 애틀랜타 올림픽에서 정식 종목이 됐습니다.",
+      "why": "연도만으로는 종목이 안 떠오른다",
+      "direction": "중계 화면의 장면: 맨발의 두 선수가 등 뒤에서 손가락 신호를 보내는 모습(F1 · F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "선수들은 신발이 필수가 아니어서 대개 맨발이나 모래 양말로 뛴다",
+      "scope": {
+       "who": "선수 복장",
+       "limit": "일반"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "수비 약속을 상대가 못 보게 등 뒤에서 손가락 신호로 알린다",
+      "scope": {
+       "who": "블로커와 수비수",
+       "limit": "경기 전술"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Beach_volleyball&action=raw",
+      "quote": "Footwear is not required and players usually play barefoot or with \"sand socks\"."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Beach_volleyball&action=raw",
+      "quote": "Block signals are made behind the back to hide them from the opposing team."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "비치",
+      "beach",
+      "해변"
+     ],
+     "paraphrase": [
+      "해수욕장 배구",
+      "바닷가에서 하는 배구"
+     ],
+     "claims": [
+      "수영복 착용이 의무라는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2737,
+    "status": "written",
+    "hint": "선수들은 대개 맨발로 뛰거나 모래 양말을 신습니다. 상대가 보지 못하도록 등 뒤에서 손가락으로 동료에게 수비 신호를 보냅니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "선수들은 대개 맨발로 뛰거나 모래 양말을 신습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "상대가 보지 못하도록 등 뒤에서 손가락으로 동료에게 수비 신호를 보냅니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  }
+ ]
+}
