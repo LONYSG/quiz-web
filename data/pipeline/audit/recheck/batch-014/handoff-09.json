@@ -1,0 +1,2337 @@
+{
+ "done": true,
+ "rev": "r4",
+ "batch": "handoff-09",
+ "cards": [
+  {
+   "rev": "r4",
+   "id": 7288,
+   "hash": "d468180028fc2420",
+   "grade": 1,
+   "path": "한국 > 한국 음식 > 분식·길거리 음식",
+   "original": {
+    "question": "과일을 꼬치에 꿰어 설탕 시럽을 입힌 뒤 굳혀 먹는 중국 간식입니다. 2023년 한국 10대 사이에서도 유행한 이것은 무엇일까요?",
+    "answer": "탕후루",
+    "also": [
+     "빙탕후루",
+     "당호로"
+    ],
+    "hint": "베이징과 톈진을 포함한 화베이 지역의 대표적인 겨울 간식입니다.",
+    "explain": "이름은 산사를 꼬챙이에 꿴 모습이 호리병박을 닮은 데서 왔습니다. 남송 시대 후궁의 병을 낫게 했다는 기원 설화도 있지만 실증적 증거는 없습니다."
+   },
+   "answerScope": {
+    "kind": "길거리 간식(과일 사탕)",
+    "mustDistinguish": [
+     "마라탕 — 함께 유행한 매운 국물 요리",
+     "캔디 애플 — 사과 하나를 통째로 입힌 것"
+    ],
+    "finalAnswers": [
+     "탕후루",
+     "빙탕후루",
+     "당호로"
+    ]
+   },
+   "purpose": "이 답을 알면 과일 간식 유행 이야기를 할 때 무엇을 말하는지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "과일 꼬치 · 설탕 시럽을 굳힘 · 중국 · 2023년 10대 유행"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "산사 꼬치가 호리병박을 닮은 이름 유래 · 남송 후궁 설화"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "베이징과 톈진을 포함한 화베이 지역의 대표적인 겨울 간식입니다.",
+     "why": "지역·계절 대신 한국 가게의 눈에 보이는 과일 보기로",
+     "direction": "딸기·귤·포도 같은 과일을 골라 사는 장면",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "한국의 가게는 딸기·귤·파인애플·멜론·포도 등 다양한 과일 중에서 고를 수 있게 판다",
+     "scope": {
+      "who": "한국의 이 간식 가게",
+      "limit": "2023년 기사 시점"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "산사 대신 샤인머스캣·방울토마토 같은 과일로도 만든다",
+     "scope": {
+      "who": "이 간식 일반",
+      "limit": "변형"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://www.koreatimes.co.kr/lifestyle/travel-food/20230925/tanghulu-captures-hearts-of-korean-millennials-and-gen-z",
+     "quote": "Korean tanghulu shops offer a wide range of fruit choices, including strawberries, tangerines, pineapple, melon and grapes."
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%83%95%ED%9B%84%EB%A3%A8&action=raw",
+     "quote": "[[샤인머스캣]], [[키위 (과일)|키위]], [[귤]], [[방울토마토]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "탕후루",
+     "당호로",
+     "빙탕",
+     "후루"
+    ],
+    "paraphrase": [
+     "설탕 호리병박",
+     "설탕 박"
+    ],
+    "claims": [
+     "바삭·와작 깨지는 소리(확인한 문서 없음)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9405,
+   "hash": "2552dee79d9e108e",
+   "grade": 2,
+   "path": "한국 > 한국 음식 > 과자",
+   "original": {
+    "question": "튀겨 부푼 밀쌀 낱알에 단물을 입힌 과자로 1972년 크라운제과가 출시한 것은 무엇일까요?",
+    "answer": "죠리퐁",
+    "also": [
+     "조리퐁"
+    ],
+    "hint": "곡물이 부풀어 오르는 뻥튀기에서 제조 원리를 떠올렸습니다.",
+    "explain": "라디오에 이 과자의 알갱이를 봉지째 하나하나 세어 봤다는 사연이 들어왔다는 이야기가 전해집니다. 다른 과자 봉지 속 내용물까지 모양별로 분류해 글을 올린 사람도 있었다고 합니다."
+   },
+   "answerScope": {
+    "kind": "과자 상품",
+    "mustDistinguish": [
+     "뻥튀기 — 원리를 빌려 온 원래 간식",
+     "콘초·콘치 — 같은 회사의 다른 과자"
+    ],
+    "finalAnswers": [
+     "죠리퐁",
+     "조리퐁"
+    ]
+   },
+   "purpose": "이 답을 알면 추억의 과자 이야기를 할 때 어떻게 만들어졌는지 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "튀겨 부푼 밀쌀 · 단물 · 1972년 크라운제과"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "곡물이 부풀어 오르는 뻥튀기에서 제조 원리를 떠올렸습니다.",
+     "why": "부풀림 대신 모양·먹는 느낌의 새 길: 아침 시리얼과 닮음",
+     "direction": "미국식 아침 시리얼과 비슷하다는 견줌",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "라디오에 이 과자의 알갱이를 봉지째 하나하나 세어 봤다는 사연이 들어왔다는 이야기가 전해집니다. 다른 과자 봉지 속 내용물까지 모양별로 분류해 글을 올린 사람도 있었다고 합니다.",
+     "why": "둘째 문장(다른 과자 이야기)을 개발 일화로 바꾼다. 첫 문장의 사연은 새 근거를 못 찾았으므로 원문 말투를 둔다",
+     "direction": "개발 때 기계를 돌리다 사무실 절반을 태운 일화",
+     "uses": [
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "미국 사람들이 아침으로 먹는 시리얼과 비슷하다는 평을 받는 과자다",
+     "scope": {
+      "who": "이 과자",
+      "limit": "기사 필자의 견줌"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "윤영달 회장은 사무실에 뻥튀기 기계 6대를 놓고 매일 각종 곡물을 튀기며 개발했다",
+     "scope": {
+      "who": "크라운제과 개발 과정",
+      "limit": "1970년대 초 개발기"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "밤새 기계를 돌리다가 사무실 절반을 태운 적도 있었다",
+     "scope": {
+      "who": "같은 개발 과정",
+      "limit": "기사가 전한 일화"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://news.bizwatch.co.kr/article/consumer/2022/02/24/0017",
+     "quote": "미국 사람들이 아침으로 먹는 시리얼과 비슷하다는 생각이 그제서야 들었습니다."
+    },
+    {
+     "id": "S2",
+     "url": "https://news.bizwatch.co.kr/article/consumer/2022/02/24/0017",
+     "quote": "사무실에 뻥튀기 기계 6대를 놓고 매일 각종 곡물을 튀겼습니다."
+    },
+    {
+     "id": "S3",
+     "url": "https://news.bizwatch.co.kr/article/consumer/2022/02/24/0017",
+     "quote": "밤새 뻥튀기 기계를 돌리다가 사무실 절반을 태운 적도 있었습니다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "죠리퐁",
+     "조리퐁",
+     "죠리",
+     "조리",
+     "퐁"
+    ],
+    "paraphrase": [
+     "뻥 하는 소리에서 딴 이름"
+    ],
+    "claims": [
+     "우유에 말아 먹는다(확인한 문서 없음)",
+     "2001년 라디오 사연을 확인된 일로 단정하기"
+    ]
+   },
+   "short": [
+    "해설 말투(voice): 2001년 라디오 사연을 적은 문서를 못 열었다 — 원문의 \"전해집니다\"를 두는 것이 안전"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 12044,
+   "hash": "2f94e4e36861a785",
+   "grade": 3,
+   "path": "한국 > 한국 음식 > 분식·길거리 음식",
+   "original": {
+    "question": "설에 쓰고 남긴 가래 반죽을 어묵 국물에 담가 먹던 데서 나왔다는 부산의 꼬치 간식은 무엇일까요?",
+    "answer": "물떡",
+    "also": [
+     "떡오뎅"
+    ],
+    "hint": "포장마차에서는 간장에 찍어 먹습니다.",
+    "explain": "물떡에 별도의 이름이 없던 시절에는 그저 ‘떡’이라고 불렀던 것으로 보입니다. 매운 음식을 잘 먹지 못하는 일본인 관광객을 위해 고안됐다는 이야기도 있습니다."
+   },
+   "answerScope": {
+    "kind": "길거리 꼬치 음식",
+    "mustDistinguish": [
+     "어묵 꼬치 — 생선살 반죽",
+     "떡꼬치 — 튀기거나 구워 양념을 바름"
+    ],
+    "finalAnswers": [
+     "물떡",
+     "떡오뎅"
+    ]
+   },
+   "purpose": "이 답을 알면 부산 포장마차 음식을 고를 때 무엇인지 알 수 있다",
+   "rewrite": [
+    "question",
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "이름 없이 떡이라 부르던 시절 · 일본인 관광객을 위해 고안됐다는 이야기"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "사실",
+     "text": "설에 남긴 가래 반죽을 어묵 국물에",
+     "why": "반죽이 아니라 설에 떡국용으로 뽑아 남겨 둔 가래떡. \"가래 반죽\" 삭제",
+     "direction": "설 떡국용으로 뽑고 남긴 가래떡을 어묵 국물에 담가 먹던 데서 나온 부산 꼬치",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "포장마차에서는 간장에 찍어 먹습니다.",
+     "why": "간장 찍기 대신 입에 닿는 질감",
+     "direction": "국물이 배어 쫀득·말랑해지는 식감",
+     "uses": [
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "설날 떡국 끓이려고 뽑은 가래떡을 남겨 두었다가 어묵 국물에 담가 먹었고, 어묵이 길거리 음식이 되며 함께 거리로 나왔다",
+     "scope": {
+      "who": "이 음식의 유래",
+      "limit": "기사에 실린 설명"
+     },
+     "certainty": "claim",
+     "causal": "어묵이 길거리 음식이 되면서 함께 거리로 나옴",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "부산과 경남 일대에서 오래전부터 먹어 온 음식이다",
+     "scope": {
+      "who": "부산·경남",
+      "limit": "지역 음식"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "뜨끈한 국물에 푹 담갔다 꺼내면 쫀득하고 말랑하며 부드럽다",
+     "scope": {
+      "who": "이 음식",
+      "limit": "기사 묘사"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "hint",
+     "text": "어묵탕 국물의 짭조름한 간이 살짝 밴다",
+     "scope": {
+      "who": "이 음식",
+      "limit": "기사 묘사"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://www.nongmin.com/article/20201106328738",
+     "quote": "설날 떡국 끓이려고 뽑은 가래떡을 남겨뒀다가 어묵 국물에 담가 먹었는데, 어묵이 길거리 음식이 되면서 함께 길거리로 나오게 됐다."
+    },
+    {
+     "id": "S2",
+     "url": "https://www.nongmin.com/article/20201106328738",
+     "quote": "물떡은 부산과 경남 일대에서 오래전부터 먹어온 음식이다."
+    },
+    {
+     "id": "S3",
+     "url": "https://www.nongmin.com/article/20201106328738",
+     "quote": "뜨끈한 국물에 푹 담갔다가 꺼낸 물떡은 쫀득하고 말랑한 데다 부드럽기까지 하다."
+    },
+    {
+     "id": "S4",
+     "url": "https://www.nongmin.com/article/20201106328738",
+     "quote": "어묵탕 국물의 짭조름한 간이 살짝 배어서"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "물떡",
+     "떡오뎅",
+     "오뎅"
+    ],
+    "paraphrase": [
+     "물에 담근 떡",
+     "국물 떡"
+    ],
+    "claims": [
+     "설에 남긴 \"반죽\"",
+     "일본인 관광객 설을 사실로 단정"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12043,
+   "hash": "f308421925dc90e1",
+   "grade": 2,
+   "path": "한국 > 한국 음식 > 분식·길거리 음식",
+   "original": {
+    "question": "견과류 소를 감싸고 있는 겹겹의 가느다란 당 가닥이 특징인 인사동 길거리 간식은 무엇일까요?",
+    "answer": "꿀타래",
+    "also": [],
+    "hint": "중국의 과자를 본뜬 제품으로 국내 한 중소업체가 1999년 여름에 내놓았습니다.",
+    "explain": "꿀타래는 조선 임금이 먹던 간식이라는 이야기도 널리 퍼졌습니다. 한국 업체가 붙인 궁중 간식 이야기를 언론에서 다루면서 전통 간식이라는 인식이 생기는 데 한몫했습니다."
+   },
+   "answerScope": {
+    "kind": "길거리 과자",
+    "mustDistinguish": [
+     "솜사탕 — 기계로 뽑은 설탕 솜",
+     "엿 — 늘이지만 가닥으로 감싸지 않음"
+    ],
+    "finalAnswers": [
+     "꿀타래",
+     "용수염"
+    ]
+   },
+   "purpose": "이 답을 알면 인사동 간식과 그 궁중 이야기의 진위를 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "견과 소 · 겹겹의 가는 당 가닥 · 인사동"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "중국의 과자를 본뜬 제품으로 국내 한 중소업체가 1999년 여름에 내놓았습니다.",
+     "why": "만드는 손동작이라는 눈에 보이는 장면으로",
+     "direction": "숙성한 덩어리를 손으로 늘려 만 가닥 넘는 실처럼 만드는 모습",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "언론에서 다루면서 전통 간식이라는 인식이 생기는 데 한몫했습니다",
+     "why": "\"한몫했습니다\"의 주어를 세운다. 언론 대목은 근거를 못 찾았으므로 새로 보태지 않는다",
+     "direction": "궁중 간식 이야기는 잘못이며 중국 과자를 본뜬 것이라는 대조로 주어를 분명히",
+     "uses": [
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "8일 숙성한 덩어리를 손작업으로 명주실처럼 가늘고 고운 1만 6384가닥 이상으로 만든다",
+     "scope": {
+      "who": "이 과자 제조",
+      "limit": "상표 설명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "조선 임금이 먹던 궁중 간식이라고 알려져 있으나 잘못된 것이다",
+     "scope": {
+      "who": "이 과자의 유래 이야기",
+      "limit": "문서의 판정"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "실은 중국 과자를 본뜬 제품 이름이며 인사동·명동 등에서 팔린다",
+     "scope": {
+      "who": "이 제품",
+      "limit": "국내"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%BF%80%ED%83%80%EB%9E%98&action=raw",
+     "quote": "덩어리를 사람의 손작업을 통해 명주실처럼 가늘고 고운 16,384가닥 이상의 꿀실로 만들어"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%BF%80%ED%83%80%EB%9E%98&action=raw",
+     "quote": "[[조선 시대]] 임금이 먹던 궁중 간식이라고 알려져 있으나 이는 잘못된 것으로"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%BF%80%ED%83%80%EB%9E%98&action=raw",
+     "quote": "[[인사동]]과 [[명동]] 등에서 팔리고 있다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "꿀타래",
+     "용수염",
+     "용수",
+     "타래",
+     "꿀"
+    ],
+    "paraphrase": [
+     "실타래",
+     "용의 수염",
+     "벌꿀로 감은 실뭉치"
+    ],
+    "claims": [
+     "언론 보도 때문에 전통 간식이 됐다고 새로 단정",
+     "1999년 출시를 확정 사실로"
+    ]
+   },
+   "short": [
+    "해설의 \"업체가 붙인 이야기 · 언론이 다뤄 한몫\" 대목은 확인한 문서가 없다 — 원문 범위를 넘기지 않거나 F2 대조로 바꾼다"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 6276,
+   "hash": "43e7df706d26a610",
+   "grade": 1,
+   "path": "한국 > 한국 음식 > 김치·반찬",
+   "original": {
+    "question": "고춧가루로 담가 밥에 넣어 비벼 먹으며, 전북 순창이 이름난 붉고 매운 장은 무엇일까요?",
+    "answer": "고추장",
+    "also": [],
+    "hint": "1766년 유중림이 펴낸 '증보산림경제'에도 담그는 법이 나옵니다.",
+    "explain": "1740년 이표의 '수문사설'에 실린 순창 제조법에는 전복·대하·홍합·생강 등을 넣는다고 적혀 있습니다."
+   },
+   "answerScope": {
+    "kind": "전통 장(양념)",
+    "mustDistinguish": [
+     "된장 — 누런 콩 발효 장",
+     "쌈장 — 된장·고추장을 섞은 양념",
+     "고춧가루 — 장이 아닌 가루"
+    ],
+    "finalAnswers": [
+     "고추장"
+    ]
+   },
+   "purpose": "이 답을 알면 한식 양념의 맛과 쓰임을 설명할 수 있다",
+   "rewrite": [
+    "question",
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "1740년 수문사설 순창 제조법의 전복·대하·홍합·생강"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q9",
+     "text": "고춧가루로 담가 밥에 넣어 비벼 먹으며, 전북 순창이 이름난 붉고 매운 장은 무엇일까요?",
+     "why": "재료 이름(고춧가루) 없이 순창과 장류 갈래로 가른다",
+     "direction": "된장·간장과 나란한 대표 양념, 순창이 이름난, 메주와 찹쌀을 섞어 담그는 붉고 매운 것",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "1766년 유중림이 펴낸 '증보산림경제'에도 담그는 법이 나옵니다.",
+     "why": "책·연도 대신 식탁에서 쓰는 장면",
+     "direction": "떡볶이·닭갈비 같은 볶음에 들어가고 비빔밥 양념으로 널리 쓰임",
+     "uses": [
+      "F4",
+      "F5"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "된장·간장과 함께 한국의 대표적인 전통 양념이다",
+     "scope": {
+      "who": "이 장",
+      "limit": "한국 요리"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "섬진강에 접한 순창이 유명하다",
+     "scope": {
+      "who": "이 장의 산지",
+      "limit": "대표 산지"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "찹쌀과 메주 등을 섞어 만든다",
+     "scope": {
+      "who": "제조",
+      "limit": "일반적 방법"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "hint",
+     "text": "떡볶이·불닭·닭갈비 같은 요리에 쓴다",
+     "scope": {
+      "who": "이 장의 쓰임",
+      "limit": "대표 요리"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "hint",
+     "text": "비빔밥의 일반적인 양념으로 널리 쓰이게 됐다",
+     "scope": {
+      "who": "비빔밥",
+      "limit": "근현대 이후"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S5"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B3%A0%EC%B6%94%EC%9E%A5&action=raw",
+     "quote": "[[된장]]·[[간장]]과 함께 한국의 대표적인 전통 [[양념]] 중 하나"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B3%A0%EC%B6%94%EC%9E%A5&action=raw",
+     "quote": "[[섬진강]]에 인접한 [[전북특별자치도]] [[순창군]]이 유명하다"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B3%A0%EC%B6%94%EC%9E%A5&action=raw",
+     "quote": "찹쌀과 [[메주]] 등을 섞어 만드는"
+    },
+    {
+     "id": "S4",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B3%A0%EC%B6%94%EC%9E%A5&action=raw",
+     "quote": "대표적인 음식에는 [[떡볶이]], [[불닭 (요리)|불닭]], [[닭갈비]]"
+    },
+    {
+     "id": "S5",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B9%84%EB%B9%94%EB%B0%A5&action=raw",
+     "quote": "이후 고추장이 비빔밥의 일반적인 양념으로 널리 활용되면서"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "고추장",
+     "고추",
+     "고춧가루",
+     "초장"
+    ],
+    "paraphrase": [
+     "매운 후추 열매 장",
+     "빨간 가루로 담근 장"
+    ],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 11259,
+   "hash": "d6cc3fcfea176744",
+   "grade": 2,
+   "path": "한국 > 한국 방송·예능 > 유행어",
+   "original": {
+    "question": "바쁜 일상에서 누리는 작지만 확실한 행복을 가리키는 신조어는 무엇일까요?",
+    "answer": "소확행",
+    "also": [],
+    "hint": "소비자학자 김난도가 유행할 흐름으로 꼽으면서 국내에 널리 알려졌습니다.",
+    "explain": "소확행은 일본 소설가 무라카미 하루키를 통해 처음 알려졌습니다. 하루키가 미국 작가 레이먼드 카버의 단편에서 이 말을 따왔다는 이야기도 있습니다."
+   },
+   "answerScope": {
+    "kind": "신조어",
+    "mustDistinguish": [
+     "워라밸 — 일과 삶의 균형",
+     "욜로 — 지금의 삶을 즐기자는 태도",
+     "탕진잼 — 적은 돈을 다 쓰는 재미"
+    ],
+    "finalAnswers": [
+     "소확행"
+    ]
+   },
+   "purpose": "이 답을 알면 요즘 행복관을 말하는 유행어를 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "바쁜 일상 · 작지만 확실한 행복 · 신조어"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "무라카미 하루키로 처음 알려짐 · 레이먼드 카버 단편 유래설"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "소비자학자 김난도가 유행할 흐름으로 꼽으면서 국내에 널리 알려졌습니다.",
+     "why": "질문·해설과 겹치지 않는 직접 단서를 찾지 못했다",
+     "direction": "원문을 두는 것이 낫다",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "주로 자신만의 취미로 기쁨을 느낄 때 쓰는 말이다",
+     "scope": {
+      "who": "이 말의 용례",
+      "limit": "위키 설명"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%86%8C%ED%99%95%ED%96%89&action=raw",
+     "quote": "소확행은 주로 자신만의 취미로 인해 기쁨을 느낄 때 사용한다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "소확행",
+     "소확",
+     "확행"
+    ],
+    "paraphrase": [
+     "소소하지만 확실한 행복",
+     "작지만 확실한 기쁨"
+    ],
+    "claims": [
+     "하루키 수필 속 보기(갓 구운 빵 등)를 확인 없이 쓰기"
+    ]
+   },
+   "short": [
+    "힌트: 질문·해설과 겹치지 않는 원문보다 나은 재료 없음(하루키 보기 문서를 못 열었다) — 원문 유지 권장"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 2309,
+   "hash": "f468248fa77c25db",
+   "grade": 2,
+   "path": "한국 > 한국 음식 > 김치·반찬",
+   "original": {
+    "question": "배추 등을 겉만 살짝 절여 양념에 무친 뒤, 오래 숙성하지 않고 바로 먹는 김치는 무엇일까요?",
+    "answer": "겉절이",
+    "also": [
+     "생지",
+     "날김치"
+    ],
+    "hint": "칼국수집에서 갓 버무린 아삭한 반찬으로 자주 나옵니다.",
+    "explain": "전주에서는 '생지', 경상도에서는 '날김치'라고도 부릅니다."
+   },
+   "answerScope": {
+    "kind": "김치의 한 종류",
+    "mustDistinguish": [
+     "생채 — 무 등을 채 썰어 무침",
+     "김장김치 — 오래 저장해 익힘"
+    ],
+    "finalAnswers": [
+     "겉절이",
+     "생지",
+     "날김치",
+     "겉절이김치",
+     "생절이",
+     "엄저"
+    ]
+   },
+   "purpose": "이 답을 알면 바로 먹는 김치를 주문하거나 설명할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "칼국수집의 갓 버무린 아삭한 반찬"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "전주의 생지 · 경상도의 날김치"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q9",
+     "text": "배추 등을 겉만 살짝 절여 양념에 무친 뒤, 오래 숙성하지 않고 바로 먹는 김치는 무엇일까요?",
+     "why": "\"겉\"·\"절여\" 없이 발효·저장하지 않고 담근 직후 먹는다는 점으로",
+     "direction": "배추·상추 등을 고춧가루·젓갈 양념에 버무려 익히기 전에 바로 먹는 김치, 봄철에 입맛 돋움",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "장기간 발효하거나 저장하지 않고 담근 직후나 짧은 기간 안에 먹는다",
+     "scope": {
+      "who": "이 김치",
+      "limit": "일반"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "봄철에 묵은 김치가 떨어지거나 신김치에 싫증 날 때 만들어 먹는다",
+     "scope": {
+      "who": "배추로 만든 것",
+      "limit": "문서 설명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B2%89%EC%A0%88%EC%9D%B4&action=raw",
+     "quote": "장기간 발효하거나 저장하지 않고 담근 직후 또는 짧은 기간 안에 먹는 것이 특징이다"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B2%89%EC%A0%88%EC%9D%B4&action=raw",
+     "quote": "특히 봄철에 묵은 김치가 떨어지거나 신김치에 싫증이 날 때 만들어 먹는다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "겉절이",
+     "생지",
+     "날김치",
+     "생절이",
+     "엄저",
+     "겉",
+     "절이",
+     "절여",
+     "절임"
+    ],
+    "paraphrase": [
+     "겉만 소금에 재운",
+     "살짝 저린"
+    ],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 11261,
+   "hash": "e971a870d6115279",
+   "grade": 2,
+   "path": "한국 > 한국 방송·예능 > 유행어",
+   "original": {
+    "question": "부모의 자산과 소득에 따라 자녀의 사회경제적 위치가 나뉜다는 생각을 담은 말은 무엇일까요?",
+    "answer": "수저계급론",
+    "also": [
+     "수저계급",
+     "수저론"
+    ],
+    "hint": "2015년 등장해 한국의 온라인 커뮤니티에서 처음 널리 쓰였습니다.",
+    "explain": "수저계급론이라는 말은 태어날 때부터 부유하다는 뜻의 영어 관용구 ‘은수저를 물고 태어나다’에서 왔다는 이야기가 있습니다."
+   },
+   "answerScope": {
+    "kind": "사회 신조어(이론)",
+    "mustDistinguish": [
+     "헬조선 — 한국 사회를 지옥에 빗댄 말",
+     "흙수저 — 그 안의 한 등급"
+    ],
+    "finalAnswers": [
+     "수저계급론",
+     "수저계급",
+     "수저론"
+    ]
+   },
+   "purpose": "이 답을 알면 부의 대물림 논의를 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "부모의 자산·소득으로 자녀의 위치가 나뉜다는 생각"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "은수저를 물고 태어나다 영어 관용구 유래설"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "2015년 등장해 한국의 온라인 커뮤니티에서 처음 널리 쓰였습니다.",
+     "why": "등급을 가르는 재료 이름이라는 직접 단서",
+     "direction": "금·은·동·흙 네 등급으로 처음 나눠 불렀다는 점(수저 글자는 빼고)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "처음에는 금·은·동·흙의 네 종류로 등급을 나눠 제시했다",
+     "scope": {
+      "who": "이 말이 시작된 온라인 커뮤니티",
+      "limit": "초기"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%88%98%EC%A0%80%EA%B3%84%EA%B8%89%EB%A1%A0&action=raw",
+     "quote": "금수저, 은수저, 동수저 흙수저로 4가지 종류 최초로 제시되었으며"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "수저",
+     "계급",
+     "숟가락"
+    ],
+    "paraphrase": [
+     "밥 먹는 도구의 재질",
+     "식기 신분론"
+    ],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6278,
+   "hash": "197fb1c707c1fe49",
+   "grade": 1,
+   "path": "한국 > 한국 음식 > 김치·반찬",
+   "original": {
+    "question": "게를 간장이나 소금물에 담가 삭힌 반찬은 무엇일까요?",
+    "answer": "게장",
+    "also": [
+     "게젓",
+     "간장게장",
+     "게젓갈"
+    ],
+    "hint": "옛 조리서에는 술지게미에 절이는 '조해법'도 나옵니다.",
+    "explain": "태안에서 인양한 고려 마도선에서는 항아리와 함께 '게젓'이라고 쓴 죽간이 나왔습니다. 배의 기록에는 1208년 출항했다고 적혀 있습니다."
+   },
+   "answerScope": {
+    "kind": "발효 반찬",
+    "mustDistinguish": [
+     "새우젓 — 새우를 소금에 삭힘",
+     "간장새우장 — 새우를 쓰는 비슷한 음식"
+    ],
+    "finalAnswers": [
+     "게장",
+     "게젓",
+     "간장게장",
+     "게젓갈"
+    ]
+   },
+   "purpose": "이 답을 알면 밑반찬과 별명을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "게를 간장·소금물에 삭힌 반찬"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "태안 마도선의 게젓 죽간 · 1208년 출항"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "옛 조리서에는 술지게미에 절이는 '조해법'도 나옵니다.",
+     "why": "옛 조리법 이름 대신 누구나 아는 별명",
+     "direction": "밥을 많이 먹게 해 밥도둑이라 불린다",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "참게로 담근 것은 밥을 많이 먹게 할 만큼 맛있다는 뜻에서 밥도둑이라 불린다",
+     "scope": {
+      "who": "참게장",
+      "limit": "별명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B2%8C%EC%9E%A5&action=raw",
+     "quote": "참게장은 밥을 많이 먹게 할 만큼 맛있다는 뜻에서 '밥도둑'이라는 별명으로도 불린다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "게장",
+     "게젓",
+     "게"
+    ],
+    "paraphrase": [
+     "갑각류를 간장에 담근 것",
+     "꽃게 장"
+    ],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 5857,
+   "hash": "eb480a925bc2271e",
+   "grade": 2,
+   "path": "한국 > 한국 지리 > 산·강·호수",
+   "original": {
+    "question": "강릉과 평창 사이에 있는 고개로, 해발이 높아 춥고 눈이 많으며 영동고속도로가 가로질렀던 곳은 어디일까요?",
+    "answer": "대관령",
+    "also": [],
+    "hint": "고개 동쪽 물은 동해로, 서쪽 물은 남한강 수계를 따라 황해로 흐릅니다.",
+    "explain": "중종 때 강원도 관찰사 고형산이 산줄기를 깎아 수레가 다닐 수 있게 정비했습니다. 옛길은 2010년 명승으로 지정됐습니다."
+   },
+   "answerScope": {
+    "kind": "고개(지명)",
+    "mustDistinguish": [
+     "한계령 — 인제와 양양 사이",
+     "미시령 — 인제와 속초 사이",
+     "진부령 — 인제와 고성 사이"
+    ],
+    "finalAnswers": [
+     "대관령"
+    ]
+   },
+   "purpose": "이 답을 알면 영동·영서를 가르는 길목을 지도에서 말할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "강릉·평창 사이 · 높고 춥고 눈 많음 · 영동고속도로"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "고형산의 수레길 정비 · 옛길 2010년 명승"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "고개 동쪽 물은 동해로, 서쪽 물은 남한강 수계를 따라 황해로 흐릅니다.",
+     "why": "물길 대신 그 일대에서 눈에 보이는 명소",
+     "direction": "양 떼를 키우는 목장이 있는 관광지",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "평창군의 이 지역에 양떼목장이 있다",
+     "scope": {
+      "who": "고개 일대(평창 대관령면)",
+      "limit": "관광 명소"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8C%80%EA%B4%80%EB%A0%B9_%EC%96%91%EB%96%BC%EB%AA%A9%EC%9E%A5&action=raw",
+     "quote": "대관령 양떼목장은 강원특별자치도 평창군 대관령면에 위치한 목장이다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "대관령",
+     "대관",
+     "관령"
+    ],
+    "paraphrase": [
+     "큰 관문 고개"
+    ],
+    "claims": [
+     "풍력발전기·황태·아흔아홉 굽이(확인한 문서 없음)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 4436,
+   "hash": "3d022d74f10b5576",
+   "grade": 2,
+   "path": "한국 > 한국 음식 > 분식·길거리 음식",
+   "original": {
+    "question": "궁궐에서 발달한 요리로, 간장 양념에 재운 쇠고기를 떡과 함께 볶아 맵지 않게 만든 요리는 무엇일까요?",
+    "answer": "궁중떡볶이",
+    "also": [
+     "간장 떡볶이",
+     "궁중식 떡볶이"
+    ],
+    "hint": "《시의전서》에는 흰떡을 썰어 잠깐 볶고 다른 찜처럼 조리하는 방법이 나옵니다.",
+    "explain": "오늘날 고추장을 넣는 떡볶이는 1953년 마복림이 서울 신당동 공터에서 팔던 것에서 시작됐습니다."
+   },
+   "answerScope": {
+    "kind": "떡 요리",
+    "mustDistinguish": [
+     "고추장 떡볶이 — 붉고 매움",
+     "떡찜 — 조려 익히는 음식",
+     "기름떡볶이 — 고춧가루 양념도 있음"
+    ],
+    "finalAnswers": [
+     "궁중떡볶이",
+     "궁중식 떡볶이"
+    ]
+   },
+   "purpose": "이 답을 알면 떡 요리가 원래 어떤 맛이었는지 설명할 수 있다",
+   "rewrite": [
+    "question",
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q9",
+     "text": "궁궐에서 발달한 요리로, 간장 양념에 재운 쇠고기를 떡과 함께 볶아 맵지 않게 만든 요리는 무엇일까요?",
+     "why": "인정 답 \"간장 떡볶이\"는 뺐다. 그래도 \"볶\"과 \"궁중\"을 쓰지 않고 재료와 향유층으로 가른다",
+     "direction": "조선 시대 양반가 등에서 별식으로 즐긴, 흰 가래떡과 쇠고기·버섯을 간장과 참기름으로 조리한 맵지 않은 음식",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "《시의전서》에는 흰떡을 썰어 잠깐 볶고 다른 찜처럼 조리하는 방법이 나옵니다.",
+     "why": "조리 순서 대신 고명·귀한 재료라는 모습",
+     "direction": "귀한 재료에 여러 고명을 올려 꾸민 별식",
+     "uses": [
+      "F3"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "오늘날 고추장을 넣는 떡볶이는 1953년 마복림이 서울 신당동 공터에서 팔던 것에서 시작됐습니다.",
+     "why": "정답 음식 이야기로 바꾼다. 이름이 붙은 까닭(고추장 것과 구별)",
+     "direction": "고추장 떡볶이와 구별하려고 지금 이름으로 부름, 떡과 쇠고기가 귀한 재료였음",
+     "uses": [
+      "F4",
+      "F5"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "흰 가래떡에 쇠고기와 버섯, 채소를 넣고 간장과 참기름 등으로 양념해 만든다",
+     "scope": {
+      "who": "이 음식",
+      "limit": "조리법"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "조선 시대 임금의 처소와 양반 집안에서 즐기던 음식이다",
+     "scope": {
+      "who": "향유층",
+      "limit": "조선 시대"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "떡과 쇠고기 등 비교적 귀한 재료를 쓰고 여러 고명으로 장식한다",
+     "scope": {
+      "who": "이 음식",
+      "limit": "특징"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "고추장 양념 떡볶이와 구별하려고 \"궁중떡볶이\"라 부른다",
+     "scope": {
+      "who": "이름",
+      "limit": "오늘날"
+     },
+     "certainty": "fact",
+     "causal": "고추장 떡볶이와 구별하기 위해",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "《규곤요람》 《시의전서》 같은 조선 시대 조리서에서 명칭과 조리법을 확인할 수 있다",
+     "scope": {
+      "who": "문헌",
+      "limit": "19세기 조리서"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S5"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B6%81%EC%A4%91%EB%96%A1%EB%B3%B6%EC%9D%B4&action=raw",
+     "quote": "흰 가래떡에 쇠고기와 버섯, 각종 채소를 넣고 간장과 참기름 등으로 양념하여"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B6%81%EC%A4%91%EB%96%A1%EB%B3%B6%EC%9D%B4&action=raw",
+     "quote": "조선 시대 궁중과 양반가에서 즐기던 음식으로"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B6%81%EC%A4%91%EB%96%A1%EB%B3%B6%EC%9D%B4&action=raw",
+     "quote": "떡과 쇠고기 등 비교적 귀한 식재료를 사용하고 여러 가지 고명으로 장식하는 것이 특징이다."
+    },
+    {
+     "id": "S4",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B6%81%EC%A4%91%EB%96%A1%EB%B3%B6%EC%9D%B4&action=raw",
+     "quote": "오늘날 일반적으로 떡볶이라 부르는 고추장 양념의 떡볶이와 구별하기 위해 \"궁중떡볶이\"라고 부른다."
+    },
+    {
+     "id": "S5",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B6%81%EC%A4%91%EB%96%A1%EB%B3%B6%EC%9D%B4&action=raw",
+     "quote": "《규곤요람》과 《시의전서》를 비롯하여"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "궁중떡볶이",
+     "떡볶이",
+     "궁중",
+     "볶"
+    ],
+    "paraphrase": [
+     "임금님 상의 떡 요리",
+     "왕실식 떡"
+    ],
+    "claims": [
+     "1953년 고추장 떡볶이 기원을 단정"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 2337,
+   "hash": "d88d810315df2194",
+   "grade": 1,
+   "path": "한국 > 한국 지리 > 섬·해안",
+   "original": {
+    "question": "동해의 화산섬으로, 동도와 서도를 중심으로 작은 섬과 암초가 모여 있는 천연보호구역은 어디일까요?",
+    "answer": "독도",
+    "also": [],
+    "hint": "서도의 최고봉은 대한봉, 동도의 최고봉은 우산봉입니다.",
+    "explain": "섬의 도로명 주소에는 안용복과 이사부의 이름이 각각 들어갑니다."
+   },
+   "answerScope": {
+    "kind": "섬(천연보호구역)",
+    "mustDistinguish": [
+     "울릉도 — 사람이 많이 사는 큰 섬",
+     "마라도 — 남쪽 끝 섬"
+    ],
+    "finalAnswers": [
+     "독도",
+     "독도 천연보호구역"
+    ]
+   },
+   "purpose": "이 답을 알면 동해 끝 섬의 생태와 노래를 말할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "동해 화산섬 · 동도·서도 · 천연보호구역"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "도로명 주소의 안용복·이사부"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "서도의 최고봉은 대한봉, 동도의 최고봉은 우산봉입니다.",
+     "why": "봉우리 이름 대신 새와 노래",
+     "direction": "1982년 정광태가 부른 노래의 소재(제목은 쓰지 않는다) · 괭이갈매기 번식지",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "1982년에 정광태가 부른 대중가요의 소재가 된 섬이다",
+     "scope": {
+      "who": "이 섬을 노래한 가요",
+      "limit": "1982년"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "괭이갈매기가 가장 많은 새이며 약 7000마리가 산다",
+     "scope": {
+      "who": "이 섬의 조류",
+      "limit": "조사 시점 수치"
+     },
+     "certainty": "estimate",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8F%85%EB%8F%84%EB%8A%94_%EC%9A%B0%EB%A6%AC%EB%95%85&action=raw",
+     "quote": "1982년에 [[정광태]]가 부른 [[대한민국]]의 가요이다."
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8F%85%EB%8F%84&action=raw",
+     "quote": "개체수가 가장 많은 종은 [[괭이갈매기]]이었고, 약 7,000여 마리가 서식하고 있다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "독도",
+     "우리땅",
+     "우리 땅"
+    ],
+    "paraphrase": [
+     "외로운 섬",
+     "홀로 섬"
+    ],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6299,
+   "hash": "f8a051b54045f3a2",
+   "grade": 2,
+   "path": "한국 > 한국 지리 > 지역 특산·별칭",
+   "original": {
+    "question": "강원도 정선의 향토음식으로, 들기름과 소금에 무쳐 밥에 넣는 산나물은 무엇일까요?",
+    "answer": "곤드레",
+    "also": [
+     "곤드레나물"
+    ],
+    "hint": "식물 이름은 고려엉겅퀴이며, 5~6월이 제철입니다.",
+    "explain": "1970년대 식량이 부족하던 시절에는 주민들의 배를 채워 준 구황식물이었습니다. 양을 늘리려고 쌀이나 보리와 섞어 죽을 쑤어 먹었습니다."
+   },
+   "answerScope": {
+    "kind": "산나물",
+    "mustDistinguish": [
+     "곰취 — 잎이 둥글고 큰 나물",
+     "취나물 — 다른 산나물",
+     "시래기 — 말린 무청"
+    ],
+    "finalAnswers": [
+     "곤드레",
+     "곤드레나물"
+    ]
+   },
+   "purpose": "이 답을 알면 정선 나물밥의 재료를 알 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "정선 향토음식 · 들기름·소금 · 밥에 넣는 산나물"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1970년대 구황식물 · 죽"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "식물 이름은 고려엉겅퀴이며, 5~6월이 제철입니다.",
+     "why": "학명 격 이름·제철 대신 꽃 모습과 친척 식물",
+     "direction": "가시 식물로 알려진 엉겅퀴 무리이며 여름·가을에 보라색 꽃",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "엉겅퀴속의 여러해살이 식물이다",
+     "scope": {
+      "who": "이 나물의 식물",
+      "limit": "분류"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "7월부터 10월까지 보라색 꽃이 핀다",
+     "scope": {
+      "who": "이 식물",
+      "limit": "개화기"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B3%A0%EB%A0%A4%EC%97%89%EA%B2%85%ED%80%B4&action=raw",
+     "quote": "'''고려엉겅퀴'''는 [[국화과]]의 여러해살이 식물이다."
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B3%A0%EB%A0%A4%EC%97%89%EA%B2%85%ED%80%B4&action=raw",
+     "quote": "7월부터 10월까지 보라색 꽃이 핀다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "곤드레",
+     "만드레"
+    ],
+    "paraphrase": [
+     "술에 취해 몸을 가누지 못하는 모양"
+    ],
+    "claims": [
+     "정선아리랑 가사에 나온다(확인한 문서 없음)",
+     "가시가 있다"
+    ]
+   },
+   "short": [
+    "힌트: 꽃·분류 말고 잘 아는 길(정선아리랑 가사 등)은 확인 못 함"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 5859,
+   "hash": "1c2cf3e756547268",
+   "grade": 2,
+   "path": "한국 > 한국 지리 > 산·강·호수",
+   "original": {
+    "question": "한라산 정상의 화산호로, 흰 사슴이 물을 먹는 곳이라는 뜻의 이름을 가진 호수는 무엇일까요?",
+    "answer": "백록담",
+    "also": [],
+    "hint": "산방산과 이어지는 설화에서는 정상의 바위산이 뽑혀 나간 자리에 생겼다고 합니다.",
+    "explain": "산방산의 암질과 이 호수 남서쪽 외벽의 암질은 같은 조면암질입니다."
+   },
+   "answerScope": {
+    "kind": "화산호(지명)",
+    "mustDistinguish": [
+     "천지 — 백두산의 호수",
+     "산굼부리 — 제주의 분화구"
+    ],
+    "finalAnswers": [
+     "백록담"
+    ]
+   },
+   "purpose": "이 답을 알면 제주 최고봉의 모습을 말할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "한라산 정상 화산호 · 흰 사슴이 물 마시는 곳"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "산방산과 남서쪽 외벽의 조면암"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "산방산과 이어지는 설화에서는 정상의 바위산이 뽑혀 나간 자리에 생겼다고 합니다.",
+     "why": "설화 대신 계절의 눈에 보이는 경치",
+     "direction": "겨울에 쌓인 눈이 여름까지 남는 풍경이 제주의 이름난 경치로 꼽힘",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "한겨울 쌓인 눈이 여름철까지 남아 있어 영주 12경의 하나로 꼽힌다",
+     "scope": {
+      "who": "이 호수의 경관",
+      "limit": "문화재청 안내문"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%B1%EB%A1%9D%EB%8B%B4&action=raw",
+     "quote": "한겨울 쌓인 눈이 여름철까지 남아 있어 녹담만설(鹿潭晩雪)이라는 영주 12경 중의 하나로"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "백록담",
+     "백록",
+     "녹담",
+     "록담"
+    ],
+    "paraphrase": [
+     "흰 사슴 못",
+     "하얀 사슴의 연못"
+    ],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 5402,
+   "hash": "0ae2cf76dd114039",
+   "grade": 2,
+   "path": "한국 > 한국사 > 고려",
+   "original": {
+    "question": "공녀로 원나라에 보내졌다가 혜종의 총애를 얻어 황후가 된 고려 출신 여인은 누구일까요?",
+    "answer": "기황후",
+    "also": [
+     "울제이 쿠툭"
+    ],
+    "hint": "하지원이 2013~2014년 방영된 MBC 사극에서 이 인물을 연기했습니다.",
+    "explain": "공민왕이 오빠 기철 일족을 없애자, 덕흥군을 고려 왕으로 세우고 고려를 공격하게 했으나 실패했습니다."
+   },
+   "answerScope": {
+    "kind": "역사 인물(황후)",
+    "mustDistinguish": [
+     "노국공주 — 원에서 고려로 시집온 공민왕비"
+    ],
+    "finalAnswers": [
+     "기황후",
+     "울제이 쿠툭",
+     "완자홀도",
+     "울제이쿠투",
+     "보현숙성황후"
+    ]
+   },
+   "purpose": "이 답을 알면 원 간섭기 말 공민왕의 반원 정책을 이해할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "공녀 · 원 혜종의 황후 · 고려 출신"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "하지원의 2013~2014 MBC 사극"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "덕흥군을 고려 왕으로 세우고 고려를 공격하게 했으나 실패했습니다",
+     "why": "덕흥군을 왕으로 세운 주어가 기황후임을 밝힌다",
+     "direction": "공민왕이 기철 일족을 없애자 기황후가 덕흥군을 왕으로 세우려 군대를 보냈으나 패함",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "공민왕이 친오빠 기철 등을 죽이자 기황후가 원 혜종을 움직여 덕흥군을 왕으로 앉히려 고려를 침공했으나 실패했다",
+     "scope": {
+      "who": "기황후",
+      "limit": "공민왕대"
+     },
+     "certainty": "fact",
+     "causal": "공민왕이 기철 등을 죽였기 때문",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "덕흥군 쪽 원나라 군사는 최영·이성계가 이끄는 고려군에 크게 졌다",
+     "scope": {
+      "who": "침공의 결말",
+      "limit": "1364년 무렵"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B8%B0%ED%99%A9%ED%9B%84&action=raw",
+     "quote": "[[공민왕]]에 의해 친오빠 [[기철]] 등이 살해되자 [[원 혜종]]을 사주하여 [[충선왕]]의 서자 [[덕흥군 (고려)|덕흥군]]을 왕으로 앉히고 고려를 침공하였으나 실패하였다."
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B8%B0%ED%99%A9%ED%9B%84&action=raw",
+     "quote": "[[최영]]·[[이성계]]가 이끄는 고려군에 대패했다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "기황후",
+     "울제이",
+     "완자홀도",
+     "보현숙성"
+    ],
+    "paraphrase": [
+     "기씨 황후"
+    ],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6281,
+   "hash": "67273a346853ce70",
+   "grade": 1,
+   "path": "한국 > 한국 음식 > 분식·길거리 음식",
+   "original": {
+    "question": "1971년 삼립식품이 출시한 찐빵 제품으로 겨울 편의점 찜기에서 꺼내 먹는 것은 무엇일까요?",
+    "answer": "호빵",
+    "also": [
+     "삼립호빵"
+    ],
+    "hint": "단팥 외에도 야채·피자·불닭 등 다양한 속을 넣습니다.",
+    "explain": "뜨거워서 '호호' 불고 온 가족이 '호호' 웃으며 먹는다는 뜻으로 임원회의에서 이름을 정했습니다."
+   },
+   "answerScope": {
+    "kind": "겨울 찐빵 제품",
+    "mustDistinguish": [
+     "호떡 — 기름에 지진 것",
+     "붕어빵 — 틀에 굽는 것"
+    ],
+    "finalAnswers": [
+     "호빵",
+     "삼립호빵"
+    ]
+   },
+   "purpose": "이 답을 알면 겨울 간식 이름의 유래를 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "1971년 삼립식품 · 찐빵 · 편의점 찜기"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "호호 뜻 · 임원회의 결정"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "단팥 외에도 야채·피자·불닭 등 다양한 속을 넣습니다.",
+     "why": "속 종류 대신 계절 신호",
+     "direction": "\"찬바람 불면 생각나는\" 겨울 간식",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "찬바람 불면 생각나는 겨울 간식으로 불린다",
+     "scope": {
+      "who": "이 제품",
+      "limit": "기사 제목의 표현"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "일반적으로 차가운 겨울에 먹는 대표적인 음식이다",
+     "scope": {
+      "who": "이 음식",
+      "limit": "일반"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://www.newsis.com/view/NISX20231222_0002568463",
+     "quote": "찬바람 불면 생각나는"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%98%B8%EB%B9%B5&action=raw",
+     "quote": "일반적으로 차가운 [[겨울]]에 먹는 대표적인 음식이다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "호빵",
+     "삼립호빵",
+     "호호"
+    ],
+    "paraphrase": [
+     "불어 먹는 빵"
+    ],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 7295,
+   "hash": "a29207f2557746b8",
+   "grade": 2,
+   "path": "한국 > 한국사 > 개항기·일제강점기",
+   "original": {
+    "question": "제중원을 이어 1904년 새 건물을 완공하고 미국인 후원자의 이름을 붙인 병원입니다. 연세대학교 의료원 산하의 이 병원은 무엇일까요?",
+    "answer": "세브란스병원",
+    "also": [
+     "세브란스"
+    ],
+    "hint": "1962년 병원 시설을 서울 서대문구 신촌으로 옮겼습니다.",
+    "explain": "이름은 기금을 낸 루이스 세브란스를 기린 것입니다. 그는 스탠더드 오일의 초대 회계 책임자였습니다."
+   },
+   "answerScope": {
+    "kind": "병원",
+    "mustDistinguish": [
+     "서울대병원 — 국립대 병원",
+     "서울아산병원 — 다른 재단 병원"
+    ],
+    "finalAnswers": [
+     "세브란스병원",
+     "세브란스",
+     "신촌 세브란스병원",
+     "연세세브란스병원",
+     "연세대학교 세브란스병원"
+    ]
+   },
+   "purpose": "이 답을 알면 한국 서양의학의 시작을 이어 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "제중원 계승 · 1904년 새 건물 · 미국인 후원자 이름 · 연세의료원"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "루이스 세브란스 · 스탠더드 오일 회계 책임자"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "1962년 병원 시설을 서울 서대문구 신촌으로 옮겼습니다.",
+     "why": "질문보다 앞선 출발점(광혜원)을 주는 길. 원문보다 낫다고 하긴 어렵다",
+     "direction": "1885년 광혜원에서 출발한 병원",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "1885년 4월 광혜원으로 설립돼 알렌이 초대 원장을 맡았다",
+     "scope": {
+      "who": "이 병원의 전신",
+      "limit": "1885년"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%84%B8%EB%B8%8C%EB%9E%80%EC%8A%A4%EB%B3%91%EC%9B%90&action=raw",
+     "quote": "'''광혜원''' 설립, [[호러스 뉴턴 알렌|알렌]](H. N. Allen) 초대병원장 취임"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "세브란스",
+     "세버런스",
+     "Severance"
+    ],
+    "paraphrase": [
+     "후원자 루이스의 성"
+    ],
+    "claims": []
+   },
+   "short": [
+    "힌트: 원문(1962년 신촌 이전)보다 뚜렷이 나은 재료가 없다 — 바꾼다면 F1(광혜원), 아니면 원문 유지"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 9516,
+   "hash": "8bdd23b6ee4f308d",
+   "grade": 3,
+   "path": "한국 > 한국 지리 > 산·강·호수",
+   "original": {
+    "question": "1946년 초등학교 교사와 학생들이 발견한 제주 구좌읍의 용암동굴은 어디일까요?",
+    "answer": "만장굴",
+    "also": [],
+    "hint": "해안 모래언덕의 영향으로 동굴 안에 석회동굴 종유석을 닮은 것이 생겼습니다.",
+    "explain": "김녕초등학교 부종휴 선생님과 5·6학년 학생 30명은 짚신을 신고 횃불에 의지해 동굴을 탐험했습니다. 동굴이 발견된 곳은 ‘만쟁이거멀’이라 불렸는데, ‘만쟁이’가 발음하기 쉬운 ‘만장’으로 바뀌고 거기에 ‘굴’이 붙었습니다."
+   },
+   "answerScope": {
+    "kind": "용암동굴",
+    "mustDistinguish": [
+     "김녕굴 — 원래 이어졌던 옆 동굴",
+     "협재굴 — 서쪽 한림의 동굴",
+     "당처물동굴 — 석회 생성물로 알려진 동굴"
+    ],
+    "finalAnswers": [
+     "만장굴"
+    ]
+   },
+   "purpose": "이 답을 알면 제주 용암동굴의 대표 볼거리를 말할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "1946년 교사·학생 발견 · 구좌읍 용암동굴"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "부종휴와 30명의 탐험 · 만쟁이거멀 이름 유래"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "wrong",
+     "text": "해안 모래언덕의 영향으로 동굴 안에 석회동굴 종유석을 닮은 것이 생겼습니다.",
+     "why": "석회 생성물 말은 근거가 약해 버리고 이 굴의 대표 볼거리로",
+     "direction": "개방 구간 끝의 약 7.6m 용암 기둥이 세계에서 가장 큰 규모로 알려짐",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "개방 구간 끝에 천장과 바닥이 이어진 약 7.6m 용암석주가 있으며 세계에서 가장 큰 규모로 알려져 있다",
+     "scope": {
+      "who": "이 동굴",
+      "limit": "개방 구간 · 알려진 바"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://encykorea.aks.ac.kr/Article/E0017705",
+     "quote": "개방 구간 끝에는 상층굴에서 흘러내린 용암이 하층굴 바닥에 쌓이면서 천장과 바닥이 연결된 용암석주가 형성되었는데, 그 높이가 약 7.6m로 세계에서 가장 큰 규모로 알려져 있다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "만장",
+     "만장굴",
+     "만쟁이"
+    ],
+    "paraphrase": [
+     "만 길이 굴"
+    ],
+    "claims": [
+     "모래언덕 석회로 종유석 모양이 생겼다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 5901,
+   "hash": "79b3452ec1e4b260",
+   "grade": 2,
+   "path": "한국 > 한국사 > 개항기·일제강점기",
+   "original": {
+    "question": "머리 위 전선에서 전기를 받아 레일 위를 달리는 대중교통으로, 1968년까지 서울 종로를 오갔던 교통수단은 무엇일까요?",
+    "answer": "전차",
+    "also": [
+     "노면전차",
+     "서울전차",
+     "트램",
+     "시가전차"
+    ],
+    "hint": "콜브란과 보스트윅이 황제의 홍릉 행차에 드는 불편을 줄일 수 있다며 도입을 설득했습니다.",
+    "explain": "서울에서는 1899년 운행을 시작했습니다. 개통 열흘째 어린이가 치여 숨지는 사고가 일어났고, 이후 미국인 운전수 8명을 급히 데려왔습니다."
+   },
+   "answerScope": {
+    "kind": "옛 대중교통",
+    "mustDistinguish": [
+     "지하철 — 땅속 철도",
+     "트롤리버스 — 레일 없이 전선을 쓰는 버스",
+     "인력거 — 사람이 끄는 탈것"
+    ],
+    "finalAnswers": [
+     "전차",
+     "노면전차",
+     "서울전차",
+     "트램",
+     "시가전차"
+    ]
+   },
+   "purpose": "이 답을 알면 근대 서울의 거리 풍경을 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "전선 전기 · 레일 · 1968년까지 종로"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1899년 운행 · 열흘째 어린이 사고 · 미국인 운전수 8명"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "콜브란과 보스트윅이 황제의 홍릉 행차에 드는 불편을 줄일 수 있다며 도입을 설득했습니다.",
+     "why": "도입 설득 대신 소리",
+     "direction": "\"땡땡땡\" 소리로 추억되는 탈것",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "서울의 옛 거리 탈것은 \"땡땡땡\"이라는 소리말로 추억된다",
+     "scope": {
+      "who": "서울의 옛 거리 탈것",
+      "limit": "서울역사편찬원 자료 소개글"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://mediahub.seoul.go.kr/archives/1199515",
+     "quote": "땡땡땡! 옛 서울을 가로지르던 노면전차."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "전차",
+     "트램"
+    ],
+    "paraphrase": [
+     "전기로 가는 수레"
+    ],
+    "claims": [
+     "땡땡이 어떤 장치의 소리인지 단정(종 소리라는 문장은 확인 못 함)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 5861,
+   "hash": "d82b7be3b55cedb0",
+   "grade": 3,
+   "path": "한국 > 한국 지리 > 산·강·호수",
+   "original": {
+    "question": "동학사·갑사·신원사가 기슭에 있고, 신도안을 중심으로 여러 신흥 종교가 일어났던 산은 어디일까요?",
+    "answer": "계룡산",
+    "also": [],
+    "hint": "1968년 우리나라 두 번째 국립공원으로 지정됐습니다.",
+    "explain": "태조가 이곳으로 천도하려 궁궐 공사를 시작했다가 그만뒀습니다. 부남리에는 주춧돌로 다듬은 바위 94개가 남아 있습니다."
+   },
+   "answerScope": {
+    "kind": "산",
+    "mustDistinguish": [
+     "속리산 — 법주사가 있는 산",
+     "모악산 — 신흥 종교와 금산사",
+     "가야산 — 해인사"
+    ],
+    "finalAnswers": [
+     "계룡산"
+    ]
+   },
+   "purpose": "이 답을 알면 충청의 사찰 명산과 천도 시도를 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [
+    "explain"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "동학사·갑사·신원사 · 신도안 신흥 종교"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "1968년 우리나라 두 번째 국립공원으로 지정됐습니다.",
+     "why": "지정 순번 대신 산속의 잘 알려진 탑",
+     "direction": "교과서에 실린 남매탑이 있는 산",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "사실",
+     "text": "부남리에 94개 남음 — 문서는 부남·정장·석계리 세 곳 합쳐 94개이고 그중 2개 파손",
+     "why": "94개는 부남리만이 아니라 신도안의 부남·정장·석계리 일대, 2개 파손",
+     "direction": "주춧돌용 석재가 신도안 세 마을에 남음, 94개 중 2개 파손",
+     "uses": [
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "국어 교과서에 소개된 남매탑이 있다",
+     "scope": {
+      "who": "이 산",
+      "limit": "교과서 소개"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "가져다 놓았다는 주춧돌 석재 94개 가운데 2개가 파손됐고 나머지는 거의 그대로 보존돼 있다",
+     "scope": {
+      "who": "신도안 석재",
+      "limit": "태조 때 가져다 놓았다는 것"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "석재는 신도안의 부남리·정장리·석계리 일대에 남아 있다",
+     "scope": {
+      "who": "신도안 석재",
+      "limit": "세 마을 일대"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B3%84%EB%A3%A1%EC%82%B0&action=raw",
+     "quote": "국어교과서에 소개되었던 [[남매탑]]이 있다."
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B3%84%EB%A3%A1%EC%82%B0%EC%8B%A0%EB%8F%84%EB%82%B4%EC%A3%BC%EC%B4%88%EC%84%9D%EC%84%9D%EC%9E%AC&action=raw",
+     "quote": "당시 가져다 놓았다는 94개중 파손된 2개를 뺀 나머지는"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B3%84%EB%A3%A1%EC%82%B0%EC%8B%A0%EB%8F%84%EB%82%B4%EC%A3%BC%EC%B4%88%EC%84%9D%EC%84%9D%EC%9E%AC&action=raw",
+     "quote": "신도안의 부남리·정장리·석계리 일대에 흩어져 있는 주춧돌들이다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "계룡",
+     "닭"
+    ],
+    "paraphrase": [
+     "닭 볏을 쓴 용"
+    ],
+    "claims": [
+     "94개가 부남리에만 있다"
+    ]
+   },
+   "short": []
+  }
+ ]
+}
