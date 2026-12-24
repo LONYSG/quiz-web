@@ -1,0 +1,4454 @@
+{
+ "done": true,
+ "rev": "r4",
+ "batch": "handoff-21",
+ "cards": [
+  {
+   "rev": "r4",
+   "id": 1105,
+   "hash": "104f65a205270bc1",
+   "grade": 3,
+   "path": "기술·의학 > 재료·건설 기술 > 금속·합금",
+   "original": {
+    "question": "함석을 만들 때 철판에 다른 금속을 입혀 그 금속이 먼저 녹슬게 함으로써 철을 보호하는 처리는 무엇일까요?",
+    "answer": "아연도금",
+    "also": [],
+    "hint": "철판을 녹인 금속 통에 담그는 방식이 가장 흔합니다.",
+    "explain": "도금이 긁혀 철이 드러나도 주변의 아연이 먼저 녹아 철을 계속 보호합니다."
+   },
+   "answerScope": {
+    "kind": "철의 녹을 막는 표면 처리",
+    "mustDistinguish": [
+     "주석도금(양철) — 아연이 먼저 녹스는지로 가른다",
+     "크롬도금 — 함석에 쓰는 처리인지로 가른다"
+    ],
+    "finalAnswers": [
+     "아연도금",
+     "갈바나이징"
+    ]
+   },
+   "purpose": "이 답을 알면 긁혀도 덜 녹스는 철판의 원리를 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "함석 · 다른 금속을 입혀 먼저 녹슬게 해 철을 보호한다는 원리"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "긁혀 드러나도 주변 금속이 먼저 녹아 보호한다는 이야기"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-문장",
+     "text": "철판 표면에 결정 무늬가 보이기도 합니다.",
+     "why": "‘이 처리를 한’이 빠져 아무 철판에나 결정 무늬가 보인다는 말이 된다. 재료는 용융 처리한 강재에 한정한다",
+     "direction": "지난 새 글: \"철판 표면에 결정 무늬가 보이기도 합니다. 철판에 입히는 이 금속을 구리와 섞으면 황동이 됩니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이 처리를 한 철제품 표면에는 ‘스팽글’이라 부르는 결정 무늬가 보이기도 해 알아볼 수 있다",
+     "scope": {
+      "who": "용융 처리한 강재",
+      "limit": "무늬가 흔히 보인다는 정도"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "입히는 금속은 구리와 섞으면 황동이 된다",
+     "scope": {
+      "who": "입히는 금속(아연)",
+      "limit": "황동은 구리와 아연의 합금"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "입히는 금속은 전지에도 쓰인다",
+     "scope": {
+      "who": "입히는 금속(아연)",
+      "limit": "쓰임의 한 가지"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Galvanization&action=raw",
+     "quote": "It can be identified by the [[crystallization]] patterning on the surface (often called a \"spangle\")."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Zinc&action=raw",
+     "quote": "A widely used zinc alloy is brass, in which copper is alloyed with anywhere from 3% to 45% zinc"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Zinc&action=raw",
+     "quote": "Other applications include electrical [[Zinc–carbon battery|batteries]], small non-structural casts, and alloys such as brass."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "아연",
+     "도금"
+    ],
+    "paraphrase": [
+     "징크(Zinc)",
+     "갈바나이즈",
+     "전기를 일으킨 학자 갈바니에서 온 이름",
+     "금속 옷을 입힌다"
+    ],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 10155,
+   "hash": "4a53e0cce6e47e08",
+   "grade": 3,
+   "path": "기술·의학 > 발명·발견 > 20세기 이후 발명",
+   "original": {
+    "question": "래브라도의 이누이트가 갓 잡은 생선을 단숨에 얼리는 데 쓴 냉동 방식은 무엇일까요?",
+    "answer": "급속 냉동",
+    "also": [
+     "플래시 프리징",
+     "급속 동결",
+     "급속 냉동법",
+     "급랭",
+     "급냉"
+    ],
+    "hint": "새우를 한 마리씩 몇 분 만에 얼릴 때 씁니다. 식품을 영하 196도의 액체 질소에 직접 닿게 해 얼리기도 합니다.",
+    "explain": "버즈아이는 래브라도에서 이누이트의 급속 냉동을 관찰한 뒤 이 방식을 생선 상품에 적용했습니다. 1924년에 세운 제너럴 시푸드에서 이 방식으로 얼린 생선을 판매했습니다."
+   },
+   "answerScope": {
+    "kind": "식품을 얼리는 방식",
+    "mustDistinguish": [
+     "완만 냉동 — 얼음 결정 크기로 가른다",
+     "동결 건조 — 물을 날려 말리는지로 가른다"
+    ],
+    "finalAnswers": [
+     "급속 냉동",
+     "플래시 프리징",
+     "급속 동결",
+     "급속 냉동법",
+     "급랭",
+     "급냉"
+    ]
+   },
+   "purpose": "이 답을 알면 냉동식품의 맛이 왜 얼리는 속도에 달렸는지 설명할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "새 글(검수 통과)로 잠금: 새우를 한 마리씩 몇 분 만에 얼릴 때 씁니다. 식품을 영하 196도의 액체 질소에 직접 닿게 해 얼리기도 합니다."
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "버즈아이가 래브라도 이누이트를 관찰해 생선 상품에 적용하고 1924년 제너럴 시푸드에서 판 이야기"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "되돌림-재료밖",
+     "text": "식품을 얼릴 때 얼음 결정이 크게 자랄 틈이 없어 작은 결정이 많이 생기고 세포벽도 덜 상합니다.",
+     "why": "‘빨리 얼리면’ 또는 ‘이 방식으로’라는 조건이 빠져, 식품은 얼리기만 하면 작은 결정이 생기고 덜 상한다는 주장이 된다",
+     "direction": "지난 새 글: \"식품을 얼릴 때 얼음 결정이 크게 자랄 틈이 없어 작은 결정이 많이 생기고 세포벽도 덜 상합니다. 낱개로 얼렸다 녹여도 식품의 모양과 맛이 잘 유지되는 이 냉동 방식은 무엇일까요?\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "question",
+     "code": "되돌림-문장",
+     "text": "낱개로 얼렸다 녹여도",
+     "why": "낱개 냉동에 대한 말이 묻는 방식 전체의 조건처럼 읽힌다",
+     "direction": "지난 새 글: \"식품을 얼릴 때 얼음 결정이 크게 자랄 틈이 없어 작은 결정이 많이 생기고 세포벽도 덜 상합니다. 낱개로 얼렸다 녹여도 식품의 모양과 맛이 잘 유지되는 이 냉동 방식은 무엇일까요?\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "빨리 얼리면 작은 얼음 결정이 많이 생겨 세포벽 손상이 훨씬 적다",
+     "scope": {
+      "who": "수분이 있는 식품 · 조직",
+      "limit": "손상이 적어지는 정도는 얼리는 속도에 비례"
+     },
+     "certainty": "fact",
+     "causal": "작은 결정이 많이 생겨 세포벽 손상이 적다",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "core",
+     "text": "큰 얼음 결정이 덜 생기므로 해동 뒤에도 모양 · 색 · 냄새 · 맛이 훨씬 잘 남는다",
+     "scope": {
+      "who": "낱개로 빠르게 얼린 식품",
+      "limit": "다른 방식보다 훨씬 더 유지한다는 정도"
+     },
+     "certainty": "fact",
+     "causal": "짧은 동결이 큰 얼음 결정 생성을 막아 모양과 맛이 남는다",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "액체질소에 직접 닿게 해 얼리는 것도 이 방식의 하나다",
+     "scope": {
+      "who": "이 방식 일반",
+      "limit": "섭씨 영하 196도 액체질소"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "hint",
+     "text": "새우 · 베리 같은 작은 조각 식품을 낱개로 몇 분 만에 얼리는 식품 공정에 쓰인다",
+     "scope": {
+      "who": "낱개 냉동(IQF) 식품",
+      "limit": "작은 조각 식품 · 몇 분"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Flash_freezing&action=raw",
+     "quote": "When water freezes quickly, as in flash freezing, there are more nucleation sites, and more, smaller crystals. This results in much less damage to cell walls"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Individual_quick_freezing&action=raw",
+     "quote": "This makes the product keep its shape, colour, smell and taste after defrost, to a far greater extent."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Flash_freezing&action=raw",
+     "quote": "through direct contact with [[liquid nitrogen]] at {{Convert|-196|C|}}."
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Individual_quick_freezing&action=raw",
+     "quote": "Products commonly frozen with IQF technologies are typically smaller pieces of food, and can include [[Berry|berries]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "급속",
+     "급랭",
+     "급냉",
+     "플래시"
+    ],
+    "paraphrase": [
+     "순식간에 차갑게 굳히기라는 풀이",
+     "quick freezing 을 옮긴 말"
+    ],
+    "claims": [
+     "액체질소가 버즈아이의 방식이라는 말"
+    ]
+   },
+   "short": [
+    "질문이 ‘단숨에 얼리는’을 남기면 답의 ‘급속’이 뜻으로 거의 드러난다(질문이므로 냉동 방식 이름만 묻게 된다) — 설계가 볼 것"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 9333,
+   "hash": "8bbddcae7f8adcb7",
+   "grade": 2,
+   "path": "기술·의학 > 발명·발견 > 20세기 이후 발명",
+   "original": {
+    "question": "충전해서 다시 쓸 수 있는 전지 가운데 방전할 때 리튬 성분이 음극에서 양극으로 옮겨 가는 것은 무엇일까요?",
+    "answer": "리튬 이온 전지",
+    "also": [
+     "리튬이온 배터리"
+    ],
+    "hint": "개발에 기여한 세 연구자가 노벨 화학상을 받았습니다.",
+    "explain": "초기의 충전식 전지는 안전 문제로 상품화되지 못했습니다. 요시노 아키라가 리튬 금속 대신 탄소 계열 재료를 음극에 쓴 시제품을 만들었고, 이 방식은 이후 상용화됐습니다."
+   },
+   "answerScope": {
+    "kind": "충전지의 종류",
+    "mustDistinguish": [
+     "리튬 금속 전지 — 음극에 리튬 금속을 쓰는지로 가른다",
+     "니켈수소 전지 — 옮겨 다니는 것이 리튬인지로 가른다"
+    ],
+    "finalAnswers": [
+     "리튬 이온 전지",
+     "리튬이온 배터리",
+     "리튬 이온 이차 전지"
+    ]
+   },
+   "purpose": "이 답을 알면 휴대 기기 배터리가 어떻게 안전하게 상품이 됐는지 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "충전식이고 방전 때 리튬 성분이 음극에서 양극으로 옮겨 간다는 정의"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "개발에 기여한 세 사람의 노벨 화학상"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "되돌림",
+     "text": "",
+     "why": "원문으로 돌아갈 수 없는 칸인데 새 글이 더 낫지 않았음",
+     "direction": "지난 새 글: \"1970년대 휘팅엄이 만든 리튬 이온 전지는 안전 문제가 있었고 상품화되지 못했습니다. 1985년 요시노 아키라는 음극에 리튬 금속 대신 탄소 계열 재료를 쓴 시제품을 만들었습니다. 1991년 소니와 아사히카세이 연구진이 이 방식을 상용화했습니다.\" — 다시",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "1970년대 휘팅엄이 만든 초기의 충전식 리튬 이온 전지는 안전 문제를 겪었고 상품화되지 못했다",
+     "scope": {
+      "who": "휘팅엄의 최초 충전식 전지",
+      "limit": "1970년대 · 이 초기 설계에 한함"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "1985년 요시노 아키라가 리튬 금속 대신 탄소 계열 재료를 음극에 쓴 현대식 시제품을 만들었다",
+     "scope": {
+      "who": "요시노의 시제품",
+      "limit": "1985년 첫 현대식 시제품"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "이 방식은 1991년 소니와 아사히카세이 팀이 상용화했다",
+     "scope": {
+      "who": "소니 · 아사히카세이 팀",
+      "limit": "1991년 상용화"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Lithium-ion_battery&action=raw",
+     "quote": "Stanley Whittingham]] conceived intercalation electrodes in the 1970s and created the first rechargeable lithium-ion battery, based on a [[titanium disulfide]] cathode and a lithium-aluminium anode, although it suffered from safety problems and was never commercialized."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Lithium-ion_battery&action=raw",
+     "quote": "The first prototype of the modern Li-ion battery, which uses a [[carbonaceous]] anode rather than lithium metal, was developed by [[Akira Yoshino]] in 1985"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Lithium-ion_battery&action=raw",
+     "quote": "commercialized by a [[Sony]] and [[Asahi Kasei]] team led by Yoshio Nishi in 1991."
+    }
+   ],
+   "forbidden": {
+    "words": [],
+    "paraphrase": [],
+    "claims": [
+     "모든 초기 충전지가 상품화되지 못했다는 말",
+     "요시노 혼자 발명했다는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 8712,
+   "hash": "62fe1fbdeb6e88c4",
+   "grade": 2,
+   "path": "기술·의학 > 발명·발견 > 산업혁명기 발명",
+   "original": {
+    "question": "마빈 스톤이 1888년에 종이로 만들어 특허를 낸 음료용 도구는 무엇일까요?",
+    "answer": "빨대",
+    "also": [
+     "스트로",
+     "음료 빨대"
+    ],
+    "hint": "주름진 부분을 꺾어 각도를 바꿀 수 있는 것도 있습니다. 버블티용은 타피오카 알갱이가 지나가도록 구멍이 넓습니다.",
+    "explain": "19세기에 쓰던 호밀 줄기는 음료에 담그면 흐물흐물해졌습니다. 스톤이 마시던 민트 줄렙에도 호밀 줄기의 풀 맛이 배어들었죠. 종이 빨대를 만들 생각은 그 한 잔에서 나왔습니다."
+   },
+   "answerScope": {
+    "kind": "음료를 마실 때 쓰는 도구",
+    "mustDistinguish": [
+     "종이컵 — 담는 그릇인지 입으로 액체를 끌어 올리는 관인지로 가른다",
+     "머들러 — 젓는 막대인지로 가른다"
+    ],
+    "finalAnswers": [
+     "빨대",
+     "스트로",
+     "음료 빨대",
+     "종이 빨대",
+     "스트로우"
+    ]
+   },
+   "purpose": "이 답을 알면 작은 관으로 음료가 올라오는 원리를 설명할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "새 글(검수 통과)로 잠금: 주름진 부분을 꺾어 각도를 바꿀 수 있는 것도 있습니다. 버블티용은 타피오카 알갱이가 지나가도록 구멍이 넓습니다."
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "호밀 줄기가 흐물거리고 풀 맛이 배던 것, 민트 줄렙, 거기서 나온 종이 제품 이야기"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "되돌림-문장",
+     "text": "한쪽 끝을 음료에 담그고 다른 쪽 끝을 입에 물어 음료를 끌어올려 마시는 가느다란 관은",
+     "why": "질문에서 마빈 스톤의 특허 이야기가 사라져, 잠근 해설의 ‘스톤이 마시던’, ‘종이 빨대를 만들 생각’이 소개 없이 나온다. 원문 질문의 스톤 · 1888년 종이 특허를 곁들임으로 남겨야 한다",
+     "direction": "지난 새 글: \"한쪽 끝을 음료에 담그고 다른 쪽 끝을 입에 물어 음료를 끌어올려 마시는 가느다란 관은 무엇일까요?\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "한쪽 끝을 입에, 다른 끝을 음료에 넣고 입안 압력을 낮추면 바깥 대기압이 액체를 입으로 밀어 올린다",
+     "scope": {
+      "who": "이 도구",
+      "limit": "쓰는 원리"
+     },
+     "certainty": "fact",
+     "causal": "입안 압력이 낮아져 대기압이 액체를 밀어 올린다",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "주름진 부분에서 각도를 꺾을 수 있는 형태가 있고, 조지프 프리드먼이 1937년에 발명했다",
+     "scope": {
+      "who": "주름 관절이 있는 형태",
+      "limit": "한 가지 변형"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "버블티용은 타피오카 알갱이가 지나가도록 구멍이 넓다",
+     "scope": {
+      "who": "버블티용 플라스틱 제품",
+      "limit": "버블티용"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Drinking_straw&action=raw",
+     "quote": "A straw is used by placing one end in the mouth and the other in a beverage."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Drinking_straw&action=raw",
+     "quote": "The articulated straw was invented by [[Joseph Friedman]] in 1937."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Drinking_straw&action=raw",
+     "quote": "boba tea plastic straws with wider openings are commonly used to drink [[bubble tea]], to better accommodate its characteristic [[Tapioca|tapioca pearls]]."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "빨",
+     "대롱",
+     "스트로",
+     "straw"
+    ],
+    "paraphrase": [
+     "빨아 마시는 막대라는 풀이"
+    ],
+    "claims": [
+     "수메르 금관을 최초라고 하는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 1941,
+   "hash": "aeb740e7a5223ba6",
+   "grade": 2,
+   "path": "인문·사회 > 정치·법 상식 > 법률 용어",
+   "original": {
+    "question": "발명자가 나라에 출원해 등록받는 독점 권리로, 볼보가 3점식 안전띠를 널리 쓰게 하려고 행사하지 않은 권리는 무엇일까요?",
+    "answer": "특허",
+    "also": [
+     "특허 개방",
+     "특허권",
+     "특허 공개",
+     "특허를 공개했다",
+     "특허를 개방했다",
+     "특허권을 공개했다",
+     "특허 등록",
+     "특허 독점권",
+     "독점 특허권"
+    ],
+    "hint": "기간이 끝나면 누구나 그 기술을 자유롭게 쓸 수 있게 됩니다.",
+    "explain": "독점하지 않고 풀어 놓은 덕분에 이 안전띠는 세계 표준이 되었습니다."
+   },
+   "answerScope": {
+    "kind": "법률상의 권리",
+    "mustDistinguish": [
+     "저작권 — 출원 · 등록해야 생기는지, 발명을 지키는지로 가른다",
+     "상표권 — 발명이 아니라 표시를 지키는 권리인지로 가른다"
+    ],
+    "finalAnswers": [
+     "특허",
+     "특허권",
+     "특허 독점권",
+     "독점 특허권"
+    ]
+   },
+   "purpose": "이 답을 알면 발명을 공개하는 대신 얻는 독점과 그것을 풀었을 때의 효과를 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "독점하지 않고 풀어 ‘이 안전띠’가 세계 표준이 됐다는 이야기"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-문장",
+     "text": "에디슨은 미국에서만 1,093건을 등록했습니다.",
+     "why": "무엇을 1,093건 등록했는지 목적어가 없다",
+     "direction": "지난 새 글: \"발명가 에디슨은 미국에서만 1,093건을 등록했습니다. 대부분의 나라에서 이 권리는 보통 출원일부터 20년간 유지됩니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+     "uses": [
+      "F2"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "되돌림-겹침",
+     "text": "이 권리는 보통 출원일부터 20년간 유지됩니다.",
+     "why": "질문의 ‘일정 기간’을 숫자로 바꿔 되풀이한다. 원래 흠(기간 이야기 반복)과 같은 갈래다",
+     "direction": "지난 새 글: \"발명가 에디슨은 미국에서만 1,093건을 등록했습니다. 대부분의 나라에서 이 권리는 보통 출원일부터 20년간 유지됩니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+     "uses": [
+      "F2"
+     ]
+    },
+    {
+     "field": "question",
+     "code": "되돌림-문장",
+     "text": "일정 기간 다른 사람이 그 발명품을 만들거나 팔지 못하게 할 수 있습니다. … 주어진 이 권리는",
+     "why": "첫 문장에 누가 막을 수 있는지(발명자)와 권리라는 말이 없어 ‘이 권리’가 가리키는 앞말이 흐리다. ‘설계에도 주어진’도 어색하다",
+     "direction": "지난 새 글: \"발명 내용을 공개하는 대가로 일정 기간 다른 사람이 그 발명품을 만들거나 팔지 못하게 할 수 있습니다. 3점식 안전띠 설계에도 주어진 이 권리는 무엇일까요?\" — 검수 지적을 고쳐 다시(재료: F1 F4)",
+     "uses": [
+      "F1",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "발명의 내용을 공개하는 대가로 일정 기간 남이 만들고 쓰고 팔지 못하게 할 수 있는 지식재산권이다",
+     "scope": {
+      "who": "발명에 대한 이 권리",
+      "limit": "기간이 정해진 배타권"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "에디슨은 미국에서만 이것을 1,093건 등록했다",
+     "scope": {
+      "who": "에디슨",
+      "limit": "미국 등록 건수"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "존속 기간은 보통 출원일부터 20년이다",
+     "scope": {
+      "who": "대부분의 나라",
+      "limit": "보통 20년 · 출원일 기준"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "context",
+     "text": "볼보는 3점식 안전띠 설계를 다른 자동차 회사도 쓸 수 있게 풀었다",
+     "scope": {
+      "who": "볼보의 3점식 안전띠",
+      "limit": "이 안전띠에 한함"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Patent&action=raw",
+     "quote": "that gives its owner the legal right to exclude others from making, using, or selling an [[invention]] for a limited period of time, in exchange for publishing an [[sufficiency of disclosure|enabling disclosure]] of the invention."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Thomas_Edison&action=raw",
+     "quote": "Edison registered [[List of Edison patents|1,093 patents]] in the United States."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Patent&action=raw",
+     "quote": "which is usually 20 years from the filing d"
+    },
+    {
+     "id": "S4",
+     "url": "https://www.volvocars.com/us/media/press-releases/6F9543144E1D82E3/",
+     "quote": "Volvo immediately made Bohlin's patent available to all car makers."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "특허",
+     "patent"
+    ],
+    "paraphrase": [
+     "발명가의 독점권 증서라는 풀이(힌트)",
+     "특별히 허락한다는 한자 풀이"
+    ],
+    "claims": [
+     "기간이 끝나면 누구나 쓴다를 힌트로 되풀이하는 말"
+    ]
+   },
+   "short": [
+    "잠근 해설이 ‘이 안전띠’를 가리키는데 가름은 볼보 이야기를 빼라고 함 — 질문에서 안전띠까지 빼면 해설이 뜬다. 해설 잠금을 유지할지 설계가 볼 것"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 6428,
+   "hash": "2fdbc3febff79b53",
+   "grade": 2,
+   "path": "기술·의학 > 자동차·교통 > 자동차 구조·용어",
+   "original": {
+    "question": "운전자가 정한 속도를 가속 페달을 밟지 않아도 유지해 주는 자동차 장치는 무엇일까요?",
+    "answer": "크루즈 컨트롤",
+    "also": [
+     "정속 주행 장치"
+    ],
+    "hint": "요즘의 어댑티브 방식은 앞차와 거리가 줄면 속도를 알아서 낮춥니다.",
+    "explain": "집안 변호사가 말할 때와 들을 때 운전 속도가 달라지는 데서 착안했다고 전합니다. 1958년 크라이슬러가 '오토 파일럿'이라는 이름으로 처음 상용화했습니다."
+   },
+   "answerScope": {
+    "kind": "자동차의 운전 보조 장치",
+    "mustDistinguish": [
+     "어댑티브 크루즈 컨트롤 — 앞차 거리를 알아서 맞추는지로 가른다",
+     "속도 제한 장치 — 속도를 유지하는지 상한만 두는지로 가른다"
+    ],
+    "finalAnswers": [
+     "크루즈 컨트롤",
+     "정속 주행 장치",
+     "오토 크루즈",
+     "자동 속도 조절 장치"
+    ]
+   },
+   "purpose": "이 답을 알면 페달 없이 속도가 유지되는 장치가 어디서 왔는지 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "정한 속도를 가속 페달 없이 유지해 주는 장치라는 정의"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "어댑티브 방식이 앞차 거리에 따라 속도를 낮추는 장면"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "되돌림-문장",
+     "text": "1958년 크라이슬러가 ‘오토 파일럿’이라는 이름의 선택 사양으로 처음 내놓았습니다.",
+     "why": "앞 문장이 ‘~라는 이야기입니다’로 끝난 뒤 목적어 없이 이어져 무엇을 내놓았는지 빠졌다(‘이 장치를’)",
+     "direction": "지난 새 글: \"발명가 랠프 티터는 집안 변호사가 운전하는 차를 타다가 이 장치를 떠올렸다고 전해집니다. 변호사가 말을 할 때는 차가 느려지고, 들을 때는 빨라졌다는 이야기입니다. 1958년 크라이슬러가 ‘오토 파일럿’이라는 이름의 선택 사양으로 처음 내놓았습니다.\" — 검수 지적을 고쳐 다시(재료: F3)",
+     "uses": [
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "티터가 가족 변호사의 차를 타다가, 변호사가 말할 때는 느려지고 들을 때는 빨라지는 것에서 착안했다는 집안 이야기가 전한다",
+     "scope": {
+      "who": "발명가 랠프 티터",
+      "limit": "집안에 전하는 이야기"
+     },
+     "certainty": "legend",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "티터는 앞을 보지 못하는 발명가였다",
+     "scope": {
+      "who": "랠프 티터",
+      "limit": "어릴 때 시력을 잃음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "1958년 크라이슬러가 ‘오토 파일럿’이라는 이름의 선택 사양으로 내놓으면서 처음 상업적으로 쓰였다",
+     "scope": {
+      "who": "이 장치",
+      "limit": "1958년 고급 선택 사양"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Ralph_Teetor&action=raw",
+     "quote": "Family lore suggests that Teetor was inspired to invent cruise control one day while riding with his family's lawyer, Harry Lindsay."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Cruise_control&action=raw",
+     "quote": "was invented in 1948 by the blind inventor and mechanical engineer [[Ralph Teetor]]."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Ralph_Teetor&action=raw",
+     "quote": "wasn't used commercially until [[Chrysler]] introduced it as a luxury model option called the \"Auto Pilot\" in 1958."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "크루즈",
+     "정속"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "변호사 일화를 확인된 사실처럼 말하기"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 1669,
+   "hash": "2ce2fe52c4fb8244",
+   "grade": 3,
+   "path": "기술·의학 > 발명·발견 > 산업혁명기 발명",
+   "original": {
+    "question": "여러 가닥의 실을 한꺼번에 뽑아 직물 산업의 실 부족을 덜어 준 산업혁명기의 기계는 무엇일까요?",
+    "answer": "방적기",
+    "also": [
+     "제니 방적기",
+     "방적 기계"
+    ],
+    "hint": "손물레 대신 쓰던 기계 중에는 바퀴 하나를 손으로 돌리면 방추 여덟 개가 함께 도는 것도 있었습니다.",
+    "explain": "실값이 떨어지자 화가 난 방적공들이 하그리브스의 집에 쳐들어가 기계를 부쉈습니다. 그는 1768년 노팅엄으로 달아났습니다."
+   },
+   "answerScope": {
+    "kind": "산업혁명기의 기계",
+    "mustDistinguish": [
+     "방직기(직조기) — 실을 뽑는지 천을 짜는지로 가른다",
+     "조면기 — 솜에서 씨를 빼는 기계인지로 가른다"
+    ],
+    "finalAnswers": [
+     "방적기",
+     "제니 방적기",
+     "방적 기계"
+    ]
+   },
+   "purpose": "이 답을 알면 실이 모자라던 직물 산업이 어떻게 숨통을 텄는지 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "여러 가닥의 실을 한꺼번에 뽑아 실 부족을 덜어 준 산업혁명기 기계라는 정의"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "새 글(검수 통과)로 잠금: 손물레 대신 쓰던 기계 중에는 바퀴 하나를 손으로 돌리면 방추 여덟 개가 함께 도는 것도 있었습니다."
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "되돌림-문장",
+     "text": "실값이 떨어지자 블랙번의 많은 방적공이 화를 냈습니다. 하그리브스는 1768년 노팅엄으로 피했습니다.",
+     "why": "발명과 실값 하락이 이어지지 않고, 화를 낸 것과 피한 것이 따로 놓여 무엇을 피했는지 드러나지 않는다. 한 흐름으로 이어야 한다",
+     "direction": "지난 새 글: \"1764~1765년 무렵 랭커셔의 제임스 하그리브스가 제니 방적기를 발명했습니다. 실값이 떨어지자 블랙번의 많은 방적공이 화를 냈습니다. 하그리브스는 1768년 노팅엄으로 피했습니다.\" — 검수 지적을 고쳐 다시(재료: F3 F4 F2)",
+     "uses": [
+      "F3",
+      "F4",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "그중 1760년대에 나온 한 기계는 작업자가 바퀴 하나를 손으로 돌리면 여러 방추가 함께 돌았다",
+     "scope": {
+      "who": "하그리브스의 기계",
+      "limit": "제니형 · 처음 방추 8개"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "손물레에서 한 가닥씩 하던 일을 한 사람이 여덟 개 이상의 실패로 할 수 있게 됐다",
+     "scope": {
+      "who": "하그리브스의 기계",
+      "limit": "처음 8개 이상 · 기술이 늘며 120개"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "랭커셔의 하그리브스가 1764~1765년 무렵 제니라는 이름의 이 기계를 발명했다",
+     "scope": {
+      "who": "제임스 하그리브스",
+      "limit": "1764~1765년 랭커셔"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "실값이 떨어지자 블랙번의 많은 방적공이 화를 냈고, 하그리브스는 1768년 노팅엄으로 피했다",
+     "scope": {
+      "who": "하그리브스와 블랙번 방적공",
+      "limit": "1768년"
+     },
+     "certainty": "fact",
+     "causal": "실값이 떨어져 방적공들이 화를 냈다",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Spinning_jenny&action=raw",
+     "quote": "The spinner used their right hand to rapidly turn a wheel which caused all the spindles to revolve, and the thread to be spun."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Spinning_jenny&action=raw",
+     "quote": "The device reduced the amount of work needed to produce [[cloth]], with a worker able to work eight or more spools at once."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Spinning_jenny&action=raw",
+     "quote": "It was invented in 1764–1765 by [[James Hargreaves]] in Stanhill, [[Oswaldtwistle]], [[Lancashire]] in England."
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Spinning_jenny&action=raw",
+     "quote": "The price of yarn fell, angering the large spinning community in Blackburn."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "방적",
+     "제니(힌트에서)"
+    ],
+    "paraphrase": [
+     "실 뽑는 기계라는 풀이"
+    ],
+    "claims": [
+     "딸 이름이 제니였다는 유래(문서가 근거 없다고 함)",
+     "아크라이트 96가닥"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 5776,
+   "hash": "d7d9d395db54c12a",
+   "grade": 2,
+   "path": "문화·예술 > 만화·웹툰 > 만화 용어·형식",
+   "original": {
+    "question": "신문·잡지의 풍자 그림이나 한 칸 만화, 나아가 만화 영화까지 두루 가리키는 영어 낱말은 무엇일까요?",
+    "answer": "카툰",
+    "also": [],
+    "hint": "미술에서는 벽화나 태피스트리용 실물 크기 밑그림도 이렇게 부릅니다.",
+    "explain": "1843년 영국 잡지 '펀치'가 존 리치의 풍자 그림에 이 말을 붙였습니다. 새 궁전의 벽화 밑그림을 비꼬는 뜻이었습니다."
+   },
+   "answerScope": {
+    "kind": "그림·영상 갈래를 가리키는 영어 낱말",
+    "mustDistinguish": [
+     "캐리커처 — 인물의 특징을 과장한 그림이라는 좁은 갈래",
+     "코믹스 — 여러 칸으로 이어지는 만화"
+    ],
+    "finalAnswers": [
+     "카툰"
+    ]
+   },
+   "purpose": "이 답을 알면 신문 만평이나 한 칸 만화를 볼 때 그 이름의 유래와 쓰임을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "신문·잡지의 풍자 그림, 한 칸 만화, 만화 영화까지 가리키는 영어 낱말이라는 것"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1843년 펀치가 존 리치의 그림에 이 말을 붙였고 새 궁전 벽화 밑그림을 비꼬았다는 이야기"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-재료밖",
+     "text": "말풍선보다 그림 아래에 붙인 짧은 설명이 더 흔합니다",
+     "why": "F2는 \"요즘의\" 한 칸 웃음 작품에 대한 말인데 때를 빼서 늘 그런 것처럼 됐다(scope)",
+     "direction": "지난 새 글: \"한 칸짜리 유머 그림에는 말풍선보다 그림 아래에 붙인 짧은 설명이 더 흔합니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+     "uses": [
+      "F2"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "되돌림-겹침",
+     "text": "한 칸짜리 유머 그림",
+     "why": "질문의 \"한 칸 만화\"를 되풀이할 뿐이고, 설명 글이 흔하다는 비교는 낱말을 떠올릴 새 길이 되지 않는다. 두꺼운 종이를 뜻하는 말에서 왔다는 길을 쓸 것(외국어 철자·발음은 옮기지 않음)",
+     "direction": "지난 새 글: \"한 칸짜리 유머 그림에는 말풍선보다 그림 아래에 붙인 짧은 설명이 더 흔합니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이탈리아어 cartone와 네덜란드어 karton, 곧 두꺼운 종이·판지를 뜻하는 말에서 왔고 영어 carton(판지 상자)과 뿌리가 같다",
+     "scope": {
+      "who": "이 낱말의 어원",
+      "limit": "미술에서의 옛 쓰임 기준"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "요즘의 한 칸짜리 웃음 작품은 대개 그림 하나 아래에 짧은 설명 글을 붙이고, 드물게 말풍선을 쓴다",
+     "scope": {
+      "who": "잡지 등의 한 칸 개그 만화",
+      "limit": "일반적 경향"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Cartoon&action=raw",
+     "quote": "words describing strong, heavy paper or pasteboard and [[cognate]]s for [[carton]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Cartoon&action=raw",
+     "quote": "generally consist of a single drawing with a typeset caption positioned beneath, or, less often, a [[speech balloon]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "카툰",
+     "cartoon",
+     "만화"
+    ],
+    "paraphrase": [
+     "풍자나 웃음을 담은 한 컷짜리 그림이라는 뜻풀이"
+    ],
+    "claims": [
+     "카툰 네트워크 같은 이름을 힌트에 넣기(답이 샌다)"
+    ]
+   },
+   "short": [
+    "어원 낱말 cartone·karton 은 소리가 답에 가까우니 외국어 철자·발음을 힌트에 옮기지 말고 두꺼운 종이라는 뜻만 쓴다"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 5777,
+   "hash": "240d616adc00e087",
+   "grade": 1,
+   "path": "문화·예술 > 만화·웹툰 > 만화 용어·형식",
+   "original": {
+    "question": "남다른 능력이나 장비로 악당과 맞서는 만화 주인공을 통틀어 무엇이라고 할까요?",
+    "answer": "슈퍼히어로",
+    "also": [
+     "수퍼히어로"
+    ],
+    "hint": "마블과 DC의 만화에서 흔히 만나는 유형의 영웅입니다.",
+    "explain": "1967년 의상 회사 벤 쿠퍼가 이 말을 의상 상표로 등록해 처음 상업화했습니다. 이후 상표 지분은 메고를 거쳐 DC와 마블에 넘어갔습니다."
+   },
+   "answerScope": {
+    "kind": "만화 주인공의 유형 이름",
+    "mustDistinguish": [
+     "안티히어로 — 영웅답지 않은 면이 있는 주인공",
+     "빌런 — 맞서는 악당"
+    ],
+    "finalAnswers": [
+     "슈퍼히어로",
+     "수퍼히어로"
+    ]
+   },
+   "purpose": "이 답을 알면 이 말이 한때 상표였다는 사정을 이해할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "남다른 능력·장비로 악당과 맞서는 만화 주인공"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "마블과 DC 만화에서 흔히 만나는 유형"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "되돌림-문장",
+     "text": "1977년에는 마블과 DC가 공동 상표권자가 됐습니다.",
+     "why": "무엇의 상표권자인지 말이 없다",
+     "direction": "지난 새 글: \"1967년 핼러윈 의상 회사 벤 쿠퍼가 미국에서 ‘슈퍼히어로’를 의상 상표로 등록했습니다. 1977년에는 마블과 DC가 공동 상표권자가 됐습니다. 벤 쿠퍼가 갖고 있던 상표도 두 회사에 넘어갔습니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+     "uses": [
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "되돌림-문장",
+     "text": "벤 쿠퍼가 갖고 있던 상표도 두 회사에 넘어갔습니다.",
+     "why": "첫 문장의 상표가 곧 벤 쿠퍼의 상표라서 \"상표도\"가 앞 문장과 다른 무엇을 가리키는지 알 수 없다. 1977년의 일(벤 쿠퍼 상표까지 두 회사 공동 소유)이 한 흐름으로 읽히게 할 것",
+     "direction": "지난 새 글: \"1967년 핼러윈 의상 회사 벤 쿠퍼가 미국에서 ‘슈퍼히어로’를 의상 상표로 등록했습니다. 1977년에는 마블과 DC가 공동 상표권자가 됐습니다. 벤 쿠퍼가 갖고 있던 상표도 두 회사에 넘어갔습니다.\" — 검수 지적을 고쳐 다시(재료: F2 F4)",
+     "uses": [
+      "F2",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "1967년 핼러윈 의상 회사 벤 쿠퍼가 의상에 쓰는 상표로 \"super hero\"를 등록해, 이 말을 처음 상업화한 곳이 되었다",
+     "scope": {
+      "who": "미국 상표 super hero",
+      "limit": "의상 상표"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "1977년 마블과 DC가 공동 상표권자가 되었고 벤 쿠퍼는 SUPER HEROES 상표를 두 회사에 넘겼다",
+     "scope": {
+      "who": "벤 쿠퍼의 super heroes 상표",
+      "limit": "메고를 거치지 않음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "2024년 기사에 따르면 미국 특허상표청이 \"Super Hero\"에 대한 마블·DC의 공동 상표를 취소했다",
+     "scope": {
+      "who": "미국의 Super Hero 공동 상표",
+      "limit": "2024년 9월 기사 기준. 그 말에 대한 상표에 한함"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "context",
+     "text": "두 출판사는 한때 각각 이 말이 든 상표를 따려 다투다가 공동 소유하기로 했다",
+     "scope": {
+      "who": "DC와 마블",
+      "limit": "미국 상표"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Superhero&action=raw",
+     "quote": "became the first entity to commercialize the phrase \"super hero\" when it registered the mark"
+    },
+    {
+     "id": "S2",
+     "url": "https://bleedingcool.com/comics/marvel-dc-comics-gained-lost-super-hero-trademark",
+     "quote": "And in 1977, Marvel and DC were jointly declared the trademark owners, and Ben Cooper surrendered the trademark for SUPER HEROES to them as well."
+    },
+    {
+     "id": "S3",
+     "url": "https://bleedingcool.com/comics/marvel-dc-comics-gained-lost-super-hero-trademark",
+     "quote": "Patent and Trademark Office cancelling Marvel and DC Comics' joint trademark for the word \"Super Hero\""
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Superhero&action=raw",
+     "quote": "DC and Marvel decided to become joint owners of the \"superhero\" trademark."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "슈퍼히어로",
+     "수퍼히어로",
+     "슈퍼 히어로"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "벤 쿠퍼 상표의 지분이 메고를 거쳤다",
+     "지금도 마블·DC가 이 말을 독점한다"
+    ]
+   },
+   "short": [
+    "해설에 영어 \"super hero\"를 쓸지는 다시 쓰는 이 판단(해설은 답 공개 뒤)"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 8221,
+   "hash": "e0bbec30beca595e",
+   "grade": 3,
+   "path": "문화·예술 > 애니메이션 > 일본 애니메이션",
+   "original": {
+    "question": "👼💻👧🎀 — 이모지가 나타내는 TV 만화는?",
+    "answer": "천사소녀 네티",
+    "also": [
+     "네티",
+     "괴도 세인트 테일",
+     "세인트 테일"
+    ],
+    "hint": "낮에는 평범한 중학생이지만 밤에는 괴도로 활약합니다. 다른 사람이 부당하게 가로챈 물건을 훔쳐 원래 주인에게 돌려줍니다.",
+    "explain": "이모지: 천사 · 컴퓨터 · 소녀 · 리본"
+   },
+   "answerScope": {
+    "kind": "TV 만화 제목",
+    "mustDistinguish": [
+     "커렉터 유이 — 인터넷 속에서 활약하는 다른 작품",
+     "카드캡터 사쿠라 — 카드를 모으는 마법소녀"
+    ],
+    "finalAnswers": [
+     "천사소녀 네티",
+     "네티",
+     "괴도 세인트 테일",
+     "세인트 테일"
+    ]
+   },
+   "purpose": "이 답을 알면 어린 시절 본 만화의 줄거리를 떠올려 제목을 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "👼💻👧🎀 이모지가 나타내는 TV 만화"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "새 글(검수 통과)로 잠금: 낮에는 평범한 중학생이지만 밤에는 괴도로 활약합니다. 다른 사람이 부당하게 가로챈 물건을 훔쳐 원래 주인에게 돌려줍니다."
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "되돌림-문장",
+     "text": "세이라가 주인공에게 정보를 줍니다",
+     "why": "무슨 정보인지, 무엇에 쓰는 정보인지 없어 문장이 끝나지 않은 것처럼 읽힌다. 괴도 활동에 그 정보를 쓴다는 연결이 필요하다",
+     "direction": "지난 새 글: \"주인공의 아버지는 무대 마술사이고 어머니는 한때 괴도였습니다. 같은 반 친구인 견습 수녀 세이라가 주인공에게 정보를 줍니다.\" — 검수 지적을 고쳐 다시(재료: F4 F2)",
+     "uses": [
+      "F4",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "낮에는 평범한 중학생이고 밤에는 괴도로 활약하는 소녀의 이야기다",
+     "scope": {
+      "who": "주인공 메이미",
+      "limit": "작품 줄거리"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "부당하게 빼앗긴 물건을 훔쳐 원래 주인에게 돌려준다",
+     "scope": {
+      "who": "주인공의 활약",
+      "limit": "작품 줄거리"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "주인공의 아버지는 무대 마술사이고 어머니는 예전에 괴도였다",
+     "scope": {
+      "who": "주인공의 부모",
+      "limit": "작품 설정"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "친구이자 같은 반인 견습 수녀 세이라에게서 정보를 얻는다",
+     "scope": {
+      "who": "주인공의 조력자",
+      "limit": "작품 설정"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "context",
+     "text": "국내 첫 방영은 1996년 12월 20일부터 1997년 2월 19일까지 KBS 2TV였고 1999년 방영은 재방송이다",
+     "scope": {
+      "who": "국내 방영",
+      "limit": "KBS 2TV"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S5"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Saint_Tail&action=raw",
+     "quote": "is an ordinary middle school student by day but the [[Vigilantism|vigilante]] hero \"Phantom Thief Saint Tail\" by night."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Saint_Tail&action=raw",
+     "quote": "Saint Tail steals illegitimately obtained items and returns them to their proper owners."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Saint_Tail&action=raw",
+     "quote": "the daughter of a former [[Gentleman thief|phantom thief]] and a [[Magic (illusion)|stage magician]]"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Saint_Tail&action=raw",
+     "quote": "Using information obtained from her friend and classmate Seira Mimori, a [[Nun#Distinction between a nun and a religious sister|sister]]-in-training"
+    },
+    {
+     "id": "S5",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B4%B4%EB%8F%84%20%EC%84%B8%EC%9D%B8%ED%8A%B8%20%ED%85%8C%EC%9D%BC&action=raw",
+     "quote": "1996년 12월 20일부터 1997년 2월 19일까지"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "천사소녀",
+     "네티",
+     "세인트 테일",
+     "Saint Tail",
+     "천사"
+    ],
+    "paraphrase": [
+     "하늘의 사자인 소녀"
+    ],
+    "claims": [
+     "인터넷·컴퓨터 세계에서 활약한다",
+     "1999년이 첫 방영",
+     "💻가 작품 속 무엇을 뜻한다는 설명"
+    ]
+   },
+   "short": [
+    "질문(잠금)의 💻는 작품과 이어지는 근거를 못 찾음 — 질문 이모지 자체를 설계 쪽에서 다시 볼 것",
+    "리본은 근거 문장을 못 찾음"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 9749,
+   "hash": "659ea3dc5359abfd",
+   "grade": 3,
+   "path": "문화·예술 > 음악 이론·악기 > 세계 전통 악기",
+   "original": {
+    "question": "단단한 나무를 깎은 술잔 모양의 몸통에 가죽을 씌워 맨손으로 두드리는 서아프리카의 북은 무엇일까요?",
+    "answer": "젬베",
+    "also": [
+     "쟴베"
+    ],
+    "hint": "보통 염소 가죽을 씌우고 밧줄을 당겨 음을 맞춥니다. 기본 소리는 낮은 베이스, 중간 높이의 톤, 높은 슬랩 세 가지입니다.",
+    "explain": "한동안 젬베는 서아프리카의 본고장에서만 알려져 있었습니다. 이 북을 서아프리카 밖의 관객에게 처음 알린 것은 포데바 케이타의 공연단이었습니다. 케이타는 1952년 ‘레 발레 아프리캥’을 세워 이 북을 더 넓은 무대에 소개했습니다."
+   },
+   "answerScope": {
+    "kind": "서아프리카 북",
+    "mustDistinguish": [
+     "봉고 — 작은 두 개가 붙은 북",
+     "콩가 — 긴 통 모양 북",
+     "두눈 — 채로 치는 양면 북"
+    ],
+    "finalAnswers": [
+     "젬베",
+     "쟴베",
+     "젬베이"
+    ]
+   },
+   "purpose": "이 답을 알면 타악 공연에서 술잔 모양 손북을 알아봄할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "나무를 깎은 술잔 모양 몸통에 가죽을 씌워 맨손으로 치는 서아프리카 북"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "새 글(검수 통과)로 잠금: 보통 염소 가죽을 씌우고 밧줄을 당겨 음을 맞춥니다. 기본 소리는 낮은 베이스, 중간 높이의 톤, 높은 슬랩 세 가지입니다."
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "되돌림-재료밖",
+     "text": "만딩카 대장장이들과 관련이 있다고 봅니다",
+     "why": "F3의 \"대체로 본다\"에서 \"대체로\"가 빠졌고, 누가 그렇게 보는지도 없이 \"봅니다\"만 남았다(certainty)",
+     "direction": "지난 새 글: \"젬베의 기원은 말리 등지의 만딩카 대장장이들과 관련이 있다고 봅니다. 소리꾼 집안인 그리오만 다루는 악기도 있지만 젬베는 누구나 칠 수 있습니다.\" — 검수 지적을 고쳐 다시(재료: F3)",
+     "uses": [
+      "F3"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "되돌림-문장",
+     "text": "소리꾼 집안인 그리오만 다루는 악기도 있지만 젬베는 누구나 칠 수 있습니다",
+     "why": "앞 문장의 기원 이야기와 이어지지 않는다. 대장장이 기원 → 누구나 치는 북 → 공연단이 밖에 알림(한 문장)의 흐름을 살릴 것",
+     "direction": "지난 새 글: \"젬베의 기원은 말리 등지의 만딩카 대장장이들과 관련이 있다고 봅니다. 소리꾼 집안인 그리오만 다루는 악기도 있지만 젬베는 누구나 칠 수 있습니다.\" — 검수 지적을 고쳐 다시(재료: F4 F5)",
+     "uses": [
+      "F4",
+      "F5"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "낮은 베이스, 중간 톤, 높은 슬랩의 세 가지 기본 소리를 손으로 낸다",
+     "scope": {
+      "who": "연주 주법",
+      "limit": "기본음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "가죽은 주로 염소 가죽이며 밧줄로 당겨 음을 맞춘다",
+     "scope": {
+      "who": "일반적 제작",
+      "limit": "가장 흔한 경우"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "말리 등지의 만딩카 대장장이 집단과 기원이 이어진다고 대체로 본다",
+     "scope": {
+      "who": "기원",
+      "limit": "일반적 합의"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "소리꾼 집안(그리오)만 다루는 악기와 달리 누구나 칠 수 있는 북이다",
+     "scope": {
+      "who": "그리오 전용 악기와의 대비",
+      "limit": "발라폰·코라 등과 비교"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "1950년대 기니의 포데바 케이타가 이끈 레 발레 아프리캥의 세계 순회공연으로 서아프리카 밖에 알려졌다",
+     "scope": {
+      "who": "국외 보급",
+      "limit": "1950년대"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S5"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Djembe&action=raw",
+     "quote": "Djembe players use three basic sounds: ''bass'', ''tone'', and ''slap'', which have low, medium, and high pitch, respectively."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Djembe&action=raw",
+     "quote": "most commonly made from [[Goatskin (material)|goatskin]]"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Djembe&action=raw",
+     "quote": "There is general agreement that the origin of the djembe is associated with the [[Mandinka people|Mandinka]] caste of blacksmiths"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Djembe&action=raw",
+     "quote": "(The djembe is not a griot instrument.) Anyone who plays djembe is a djembefola"
+    },
+    {
+     "id": "S5",
+     "url": "https://echarry.faculty.wesleyan.edu/?p=553",
+     "quote": "It first made an impact outside West Africa in the 1950s due to the world tours of  Les Ballets Africains  led by the Guinean Fodeba Keita."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "젬베",
+     "쟴베",
+     "젬베이",
+     "djembe",
+     "jembe"
+    ],
+    "paraphrase": [
+     "모두 평화롭게 모여라라는 말에서 온 이름"
+    ],
+    "claims": [
+     "그리오의 악기다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6472,
+   "hash": "05ed4488dcb694b1",
+   "grade": 1,
+   "path": "생활·상식 > 세계 언어·어원 > 외래어 어원",
+   "original": {
+    "question": "토마토에 설탕과 식초를 넣어 만든 붉은 소스로, 감자튀김을 찍어 먹을 때 흔히 쓰는 것은 무엇일까요?",
+    "answer": "케첩",
+    "also": [
+     "케찹"
+    ],
+    "hint": "일본 가정에서는 오므라이스를 만들 때 얇은 달걀부침으로 밥을 덮고 그 위를 이 소스로 꾸밉니다.",
+    "explain": "이름은 절인 생선이나 조개의 국물을 가리키던 민난어에서 왔다는 설이 있습니다. 알려진 것 가운데 첫 토마토 조리법은 1812년 제임스 미즈가 펴냈습니다."
+   },
+   "answerScope": {
+    "kind": "소스 이름",
+    "mustDistinguish": [
+     "토마토 퓌레·토마토소스 — 설탕·식초로 간한 찍어 먹는 소스가 아니다",
+     "머스터드 — 노란색"
+    ],
+    "finalAnswers": [
+     "케첩",
+     "케찹",
+     "토마토 케첩"
+    ]
+   },
+   "purpose": "이 답을 알면 익숙한 붉은 소스의 조리법이 언제 글로 나왔는지 말할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "토마토·설탕·식초의 붉은 소스이며 감자튀김에 찍어 먹는 장면"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "새 글(검수 통과)로 잠금: 일본 가정에서는 오므라이스를 만들 때 얇은 달걀부침으로 밥을 덮고 그 위를 이 소스로 꾸밉니다."
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "되돌림-원래흠",
+     "text": "제임스 미즈가 1812년에 펴낸 토마토 케첩 조리법은 지금까지 알려진 것 가운데 가장 오래됐습니다.",
+     "why": "사실 흠은 고쳤지만, 지적 방향이 원문대로 설로 두라던 이름의 민난어 유래가 통째로 빠졌다. 해설이 연대 한 문장만 남아 원문보다 얇다. 원문의 민난어 설 문장을 설로 살리고 첫 \"토마토 케첩\" 조리법 문장을 함께 둔다.",
+     "direction": "지난 새 글: \"제임스 미즈가 1812년에 펴낸 토마토 케첩 조리법은 지금까지 알려진 것 가운데 가장 오래됐습니다.\" — 검수 지적을 고쳐 다시(재료: F3)",
+     "uses": [
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "일본 가정의 오므라이스는 얇은 달걀부침을 밥에 덮고 이것으로 꾸민다",
+     "scope": {
+      "who": "일본의 오므라이스",
+      "limit": "가정식의 흔한 방식"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "식당에서는 작은 봉지를 뜯어 짜 내어 쓰기도 한다",
+     "scope": {
+      "who": "낱개 포장",
+      "limit": "미국식 식당 장면"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "알려진 첫 \"토마토 케첩\" 조리법은 1812년 제임스 미즈가 펴냈다",
+     "scope": {
+      "who": "토마토 케첩 조리법",
+      "limit": "\"토마토 케첩\"의 첫 알려진 조리법. 토마토 조리법 전체의 처음이 아니다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Omurice&action=raw",
+     "quote": "Home cooks typically cook a thin omelet completely and then place it over the seasoned rice and decorate it with ketchup."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Ketchup&action=raw",
+     "quote": "Diners tear the side or top of [[Packet (container)|packets]] and squeeze ketchup out of them"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Ketchup&action=raw",
+     "quote": "[[James Mease]] published the first known tomato ketchup recipe in 1812."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "케첩",
+     "케찹",
+     "ketchup"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "1812년이 첫 토마토 요리법이라는 말",
+     "민난어 유래를 확정하기"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 11357,
+   "hash": "afa623d98260e01a",
+   "grade": 3,
+   "path": "생활·상식 > 세계 음식·요리 > 아메리카 음식",
+   "original": {
+    "question": "1953년 미국 스완슨사가 내놓은 포장 냉동 식사의 상표에서 시작해 이런 간편식을 통칭하게 된 말은 무엇일까요?",
+    "answer": "TV 디너",
+    "also": [
+     "티브이 디너",
+     "냉동 간편식"
+    ],
+    "hint": "당시 기내식에 쓰던 것과 비슷한 쟁반에 담았습니다.",
+    "explain": "첫 스완슨 TV 디너는 칠면조와 옥수수빵으로 만든 소, 완두콩, 고구마를 담은 추수감사절 식사였습니다. 한 끼 가격은 98센트였습니다."
+   },
+   "answerScope": {
+    "kind": "간편식을 부르는 말",
+    "mustDistinguish": [
+     "즉석식품·냉동식품 — 상표에서 온 말이 아니다",
+     "기내식"
+    ],
+    "finalAnswers": [
+     "TV 디너",
+     "티브이 디너",
+     "티비 디너"
+    ]
+   },
+   "purpose": "이 답을 알면 1950년대 미국 가정의 생활 변화가 음식 이름에 남은 것을 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "1953년 스완슨 냉동 식사 상표에서 통칭이 된 말"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "칠면조·옥수수빵 소·완두·고구마의 추수감사절 구성과 98센트"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-답샘",
+     "text": "가전제품이자 대중 매체의 이름이 들어갑니다",
+     "why": "답 속에 무슨 낱말이 들어가는지 알려 주는 글자 조립이다. 앞부분 TV가 그대로 정해진다. 이름을 조립해 주지 말고 이름을 지은 사람이 대중 매체의 매력을 음식에 붙이려 했다는 회고(말한 사람을 밝혀서)를 장면으로 쓴다.",
+     "direction": "지난 새 글: \"당시 미국에서 인기를 끌던 가전제품이자 대중 매체의 이름이 들어갑니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "되돌림-문장",
+     "text": "대중 매체의 이름이 들어갑니다",
+     "why": "어디에 들어가는지 가리키는 말이 없다.",
+     "direction": "지난 새 글: \"당시 미국에서 인기를 끌던 가전제품이자 대중 매체의 이름이 들어갑니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이름을 지었다는 게리 토머스는 그때 신분을 드러내는 \"마법 같은\" 물건이던 대중 매체의 매력을 이름에 붙이려 했다고 말했다",
+     "scope": {
+      "who": "이름 붙인 까닭(본인 회고)",
+      "limit": "출시 오래 뒤의 인터뷰"
+     },
+     "certainty": "claim",
+     "causal": "본인 회고: 인기 매체의 속성을 음식에 붙이려 했다",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "1960년대 초에는 미국 가정의 약 90%가 그 가전을 갖고 있었다",
+     "scope": {
+      "who": "미국 가정의 텔레비전",
+      "limit": "1960년대 초 미국"
+     },
+     "certainty": "estimate",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Frozen_meal&action=raw",
+     "quote": "Thomas noted how [[television]]s were \"magic\" status symbols, and he thought the name \"TV dinner\" could attach the attributes of a popular medium to a convenient food item."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Golden_Age_of_Television&action=raw",
+     "quote": "By the early 1960s, about 90% of American households had a television set"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "TV",
+     "티브이",
+     "티비",
+     "텔레비",
+     "디너"
+    ],
+    "paraphrase": [
+     "화면·방송을 보며 먹는 저녁",
+     "안방극장 저녁밥"
+    ],
+    "claims": [
+     "게리 토머스가 확실한 발명자라는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 2227,
+   "hash": "411b70714b54beb6",
+   "grade": 3,
+   "path": "생활·상식 > 술·음료 > 맥주",
+   "original": {
+    "question": "영국 출신 페일 에일의 한 갈래로, 인도까지 긴 항해를 견디도록 홉을 많이 넣었다고 전하는 갈래는 무엇일까요?",
+    "answer": "IPA",
+    "also": [
+     "아이피에이",
+     "인디아 페일 에일"
+    ],
+    "hint": "미국식은 흔히 감귤이나 송진 같은 향이 납니다. 그중 미국 서부식은 대체로 쓴맛이 아주 강합니다.",
+    "explain": "이 종류만 인도로 수출된 것은 아니며, 포터도 인도와 캘리포니아로 실려 갔습니다."
+   },
+   "answerScope": {
+    "kind": "맥주의 한 갈래(페일 에일 계열)",
+    "mustDistinguish": [
+     "아메리칸 페일 에일 · 포터 — 인도행 긴 항해와 많은 홉으로 가른다"
+    ],
+    "finalAnswers": [
+     "IPA",
+     "아이피에이",
+     "인디아 페일 에일",
+     "인도 페일 에일"
+    ]
+   },
+   "purpose": "이 답을 알면 수제 맥주 메뉴에서 쓴맛과 홉 향이 센 맥주를 골라 설명할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "새 글(검수 통과)로 잠금: 미국식은 흔히 감귤이나 송진 같은 향이 납니다. 그중 미국 서부식은 대체로 쓴맛이 아주 강합니다."
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "지금 글: 이 종류만 인도로 수출된 것은 아니며, 포터도 인도와 캘리포니아로 실려 갔습니다."
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "되돌림-문장",
+     "text": "영국에서 처음 만들어 배에 싣고 멀리 인도까지 수출했습니다.",
+     "why": "첫 문장에 무엇을 만들어 실었는지 가리키는 말이 없어, 둘째 문장까지 가야 목적어를 알 수 있다. 누가 수출했다는 것인지도 흐리다",
+     "direction": "지난 새 글: \"영국에서 처음 만들어 배에 싣고 멀리 인도까지 수출했습니다. 홉을 듬뿍 넣어 빚은 이 맥주는 무엇일까요?\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "영국에서 생겨 인도로 수출하던, 홉을 많이 쓴 페일 에일 계열의 맥주다",
+     "scope": {
+      "who": "IPA",
+      "limit": "기원"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "홉을 많이 넣은 것이 천연 보존료 구실을 해 긴 항해 동안 상하는 것을 막았다",
+     "scope": {
+      "who": "초기의 수출용 IPA",
+      "limit": "영국→인도 항해. 질문이 ‘전한다’고 한 만큼 해설도 알려진 설명으로"
+     },
+     "certainty": "claim",
+     "causal": "홉 함량이 높아 보존료 구실을 했고 상하지 않았다",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "미국식 IPA는 흔히 송진·감귤·열대과일 같은 향과 맛이 난다",
+     "scope": {
+      "who": "미국식 IPA(미국 ‘C’ 홉 사용)",
+      "limit": "모든 IPA가 아니다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "hint",
+     "text": "홉을 많이 넣은 미국 서부식 IPA는 대체로 쓴맛이 아주 강하다",
+     "scope": {
+      "who": "웨스트코스트·아메리칸 IPA",
+      "limit": "다른 갈래는 덜 쓸 수 있다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "버턴온트렌트의 물은 황산염이 많아 맥주의 쓴맛을 도드라지게 한다",
+     "scope": {
+      "who": "버턴의 양조장(올솝·바스 등이 이 갈래를 빚음)",
+      "limit": "그 지역 물"
+     },
+     "certainty": "fact",
+     "causal": "황산염이 쓴맛을 도드라지게 한다",
+     "sourceId": "S5"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=India_pale_ale&action=raw",
+     "quote": "It originated in the United Kingdom, to be exported to India"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=India_pale_ale&action=raw",
+     "quote": "The higher hop content acted as a natural [[preservative]], preventing the beer from spoiling during the long shipping voyage."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=India_pale_ale&action=raw",
+     "quote": "they commonly taste of resin as well as citrus and tropical fruit"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=India_pale_ale&action=raw",
+     "quote": "Being highly hopped, West Coast / American IPAs are typically very bitter"
+    },
+    {
+     "id": "S5",
+     "url": "https://en.wikipedia.org/w/index.php?title=India_pale_ale&action=raw",
+     "quote": "The water of Burton on Trent contains a very high concentration of sulphate which accentuates the bitterness of beer."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "IPA",
+     "아이피에이",
+     "페일 에일",
+     "India Pale"
+    ],
+    "paraphrase": [
+     "인도행 연한 색 에일",
+     "머리글자 세 자"
+    ],
+    "claims": [
+     "홉 때문에 도수까지 높였다는 단정",
+     "인도에 간 맥주는 이것뿐이었다"
+    ]
+   },
+   "short": [
+    "질문의 ‘페일 에일 + 인도’ 조합이 인정 답 ‘인도 페일 에일 · 인디아 페일 에일’을 거의 그대로 만든다 — 다시 쓸 때 반드시 살필 것"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 6185,
+   "hash": "5b23cf54cea464b1",
+   "grade": 3,
+   "path": "생활·상식 > 절기·기념일·축제 > 국제 기념일",
+   "original": {
+    "question": "유네스코가 독서·출판·저작권 보호를 위해 1995년 제정한 4월 23일의 국제 기념일은 무엇일까요?",
+    "answer": "세계 책의 날",
+    "also": [
+     "세계 책과 저작권의 날"
+    ],
+    "hint": "율리우스력으로 이날은 셰익스피어의 기일이기도 합니다. 카탈루냐에서는 연인이나 가족, 친구끼리 이날 장미를 주고받습니다.",
+    "explain": "영국과 아일랜드의 같은 이름 행사는 3월 첫째 목요일에 열리는 자선 행사입니다."
+   },
+   "answerScope": {
+    "kind": "국제 기념일 이름",
+    "mustDistinguish": [
+     "세계 지적 재산의 날(4월 26일) — 유네스코·4월 23일·독서·출판으로 가른다"
+    ],
+    "finalAnswers": [
+     "세계 책의 날",
+     "세계 책과 저작권의 날",
+     "세계 도서의 날"
+    ]
+   },
+   "purpose": "이 답을 알면 4월 23일에 서점·도서관 행사가 몰리는 까닭을 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "유네스코 1995년 · 독서·출판·저작권 보호 · 4월 23일"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "새 글(검수 통과)로 잠금: 율리우스력으로 이날은 셰익스피어의 기일이기도 합니다. 카탈루냐에서는 연인이나 가족, 친구끼리 이날 장미를 주고받습니다."
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "되돌림-원래흠",
+     "text": "유네스코는 해마다 도시 한 곳을 ‘세계 책 수도’로 뽑습니다. 선정된 도시는 1년 동안 책과 독서를 알리는 행사를 엽니다.",
+     "why": "두 문장 모두 세계 책 수도라는 다른 사업 이야기이고 정답인 4월 23일 기념일과 잇는 말이 없다. ‘정답의 뜻 없이 다른 행사 이야기’라는 원래 흠이 그대로다",
+     "direction": "지난 새 글: \"유네스코는 해마다 도시 한 곳을 ‘세계 책 수도’로 뽑습니다. 선정된 도시는 1년 동안 책과 독서를 알리는 행사를 엽니다.\" — 검수 지적을 고쳐 다시(재료: F4)",
+     "uses": [
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "4월 23일은 셰익스피어가 세상을 떠난 날로 알려져, 유네스코가 이 날짜를 고른 까닭의 하나가 되었다",
+     "scope": {
+      "who": "셰익스피어(율리우스력 날짜)",
+      "limit": "율리우스력 기준의 날짜"
+     },
+     "certainty": "fact",
+     "causal": "셰익스피어 등의 기일이기도 해서 그 날짜로 정했다",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "카탈루냐에서는 이날 연인·가족·친구끼리 장미와 책을 주고받는다",
+     "scope": {
+      "who": "카탈루냐",
+      "limit": "산조르디 축일 풍습. 힌트에 ‘책’ 낱말은 쓰지 않는다(장미만)"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "유네스코는 해마다 한 도시를 ‘세계 책 수도’로 뽑고, 그 도시는 책과 독서를 알리는 행사를 연다",
+     "scope": {
+      "who": "유네스코와 선정 도시",
+      "limit": "해마다 1년. 첫 도시는 2001년 마드리드"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "발상은 1922년 바르셀로나의 출판인 비센테 클라벨이 세르반테스를 기리고 책 판매를 늘리려고 낸 것이다",
+     "scope": {
+      "who": "스페인의 책의 날(유네스코 날의 바탕)",
+      "limit": "원래 구상 — 처음엔 10월 7일"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=World_Book_Day&action=raw",
+     "quote": "as the date is also the anniversary of the death of [[William Shakespeare]] and [[Inca Garcilaso de la Vega]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Saint_George's_Day_in_Catalonia&action=raw",
+     "quote": "Books and roses are exchanged"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=World_Book_Day&action=raw",
+     "quote": "Each designated World Book Capital City carries out a program of activities to celebrate and promote books and reading."
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=World_Book_Day&action=raw",
+     "quote": "conceived in 1922 by Vicente Clavel, director of Cervantes publishing house in Barcelona"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "책의 날",
+     "도서의 날",
+     "Book Day"
+    ],
+    "paraphrase": [
+     "독서를 기리는 날",
+     "저작권과 책을 기념하는 날"
+    ],
+    "claims": [
+     "셰익스피어와 세르반테스가 같은 날 죽었다(달력이 달라 아님)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 781,
+   "hash": "9fa751cae90c1098",
+   "grade": 3,
+   "path": "스포츠·게임 > 야구 > 야구 용어·전술",
+   "original": {
+    "question": "야구에서 2아웃이 되기 전, 타자가 아웃을 감수하며 주자를 다음 루로 보내려고 대는 번트는 무엇일까요?",
+    "answer": "희생번트",
+    "also": [
+     "보내기 번트"
+    ],
+    "hint": "성공하면 타석 수에는 들지만 타수에는 들지 않아 타율에 영향을 주지 않습니다.",
+    "explain": "KBO 한 시즌 최다 기록은 2005년 SK 와이번스 조동화가 세운 41개입니다."
+   },
+   "answerScope": {
+    "kind": "번트 작전 이름",
+    "mustDistinguish": [
+     "기습 번트·스퀴즈 — 2아웃 전, 아웃을 감수하고 주자 진루"
+    ],
+    "finalAnswers": [
+     "희생번트",
+     "보내기 번트"
+    ]
+   },
+   "purpose": "이 답을 알면 감독이 왜 아웃 하나를 내주며 번트를 시키는지 설명할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "타석엔 들고 타수엔 안 들어 타율에 영향 없음"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "KBO 한 시즌 최다 조동화 41개"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "되돌림-문장",
+     "text": "야구에서 무사 1루 상황입니다.",
+     "why": "‘야구에서 … 상황입니다’는 어색한 말이고, 2아웃 전이면 되는 작전을 무사 1루 장면으로 좁혀 첫 문장을 따로 세웠다. 고칠 곳은 ‘보내려고’ 한 곳이었다",
+     "direction": "지난 새 글: \"야구에서 무사 1루 상황입니다. 타자가 아웃을 감수하고 1루 주자를 2루로 진루시키려고 대는 번트는 무엇일까요?\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "2아웃이 되기 전 타자가 주자를 다음 루로 진루시키려고 일부러 대는 번트다",
+     "scope": {
+      "who": "타자",
+      "limit": "2아웃 전"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "타자는 거의 언제나 아웃된다",
+     "scope": {
+      "who": "타자",
+      "limit": "예외(실책·야수선택) 있음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%9D%AC%EC%83%9D_%EB%B2%88%ED%8A%B8&action=raw",
+     "quote": "2아웃 이전에 [[주루|주자]]를 다음 루로 진루시키기 위해"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%9D%AC%EC%83%9D_%EB%B2%88%ED%8A%B8&action=raw",
+     "quote": "타자는 거의 항상 [[풋아웃]]되어 희생되지만"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "희생",
+     "보내기",
+     "보내",
+     "sacrifice"
+    ],
+    "paraphrase": [
+     "자신을 바치는 번트",
+     "주자를 밀어 보내는 번트"
+    ],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12072,
+   "hash": "dc0b7ce761fc8ee5",
+   "grade": 2,
+   "path": "스포츠·게임 > 야구 > 야구 용어·전술",
+   "original": {
+    "question": "야구에서 타자를 물러서게 할 목적으로 몸쪽을 위협하는 데 그치지 않고 머리를 맞히려 하는 고의 투구를 무엇이라고 부를까요?",
+    "answer": "빈볼",
+    "also": [],
+    "hint": "이런 투구를 자주 한 투수에게 ‘사냥꾼’이라는 별명이 붙곤 했습니다.",
+    "explain": "빈볼의 ‘빈’은 영어로 콩이지만 머리통을 뜻하는 속어이기도 합니다. 그래서 타자의 머리를 겨냥해 던진 공을 빈볼이라 부릅니다."
+   },
+   "answerScope": {
+    "kind": "야구 투구 이름",
+    "mustDistinguish": [
+     "브러시백(몸쪽 위협) — 머리를 맞히려는 고의로 질문이 가른다",
+     "사구(몸에 맞는 공)"
+    ],
+    "finalAnswers": [
+     "빈볼"
+    ]
+   },
+   "purpose": "이 답을 알면 투수가 바로 퇴장당하고 양 팀이 뛰쳐나오는 장면을 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "타자 머리를 맞히려는 고의 투구"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "‘빈’은 콩·머리통 속어"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-문장",
+     "text": "양 팀 선수들이 뛰쳐나오는 벤치 클리어링이 벌어지기도 합니다.",
+     "why": "언제 벌어지는지 가리키는 말(이런 공이 나오면)이 없어 힌트 첫 문장이 허공에서 시작한다",
+     "direction": "지난 새 글: \"양 팀 선수들이 뛰쳐나오는 벤치 클리어링이 벌어지기도 합니다. 메이저리그에서는 투수가 경고 없이 곧바로 퇴장당할 수도 있습니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이런 공은 때때로 싸움이나 벤치 클리어링으로 이어진다",
+     "scope": {
+      "who": "고의로 머리를 겨냥한 공",
+      "limit": "‘때때로’"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "머리를 향한 공 같은 심각한 경우에는 경고 없이 투수가 바로 퇴장될 수 있다",
+     "scope": {
+      "who": "MLB 규정 설명",
+      "limit": "심판 판단. ‘될 수 있다’"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B9%88%EB%B3%BC&action=raw",
+     "quote": "때때로 싸움, [[벤치 클리어링]]으로 이어질 수 있다"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Hit_by_pitch&action=raw",
+     "quote": "Serious offenses such as a ball thrown at the head (called a [[beanball]]) can result in the immediate ejection of the pitcher"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "빈볼",
+     "빈",
+     "bean",
+     "헤드"
+    ],
+    "paraphrase": [
+     "콩알 공",
+     "머리통 공",
+     "머리 사냥꾼(헤드헌터)"
+    ],
+    "claims": [
+     "KBO 직구 헤드샷 자동 퇴장 규정(열어 확인 안 함)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 13181,
+   "hash": "40af5ce494a4e6d6",
+   "grade": 3,
+   "path": "스포츠·게임 > 농구·배구·기타 구기 > 골프",
+   "original": {
+    "question": "골프에서 타격면이 열려 있고 바운스가 있어 주로 벙커 탈출에 쓰는 클럽은 무엇일까요?",
+    "answer": "샌드 웨지",
+    "also": [
+     "샌드 아이언"
+    ],
+    "hint": "같은 계열의 골프채 중 바닥이 가장 넓습니다. 공이 깊은 러프에 빠졌을 때나 진흙 위에 놓였을 때도 쓸 수 있습니다.",
+    "explain": "샌드 웨지는 이 클럽을 설계한 선수가 1932년 브리티시 오픈과 US 오픈에서 우승하면서 인기가 크게 높아졌습니다."
+   },
+   "answerScope": {
+    "kind": "골프 클럽의 한 종류",
+    "mustDistinguish": [
+     "피칭 웨지 · 로브 웨지 — 가장 넓은 바닥과 벙커 탈출용이라는 점"
+    ],
+    "finalAnswers": [
+     "샌드 웨지",
+     "샌드 아이언"
+    ]
+   },
+   "purpose": "이 답을 알면 골프 중계에서 벙커샷에 어떤 클럽을 쓰는지 이해할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "열린 타격면 · 바운스 · 벙커 탈출용"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "새 글(검수 통과)로 잠금: 같은 계열의 골프채 중 바닥이 가장 넓습니다. 공이 깊은 러프에 빠졌을 때나 진흙 위에 놓였을 때도 쓸 수 있습니다."
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "되돌림-문장",
+     "text": "연습 라운드 때 숨겨 둔 샌드 웨지를 처음 선보였습니다",
+     "why": "재료의 ‘새 클럽’에서 ‘새’가 빠지고 사라센과 이 클럽의 관계도 없어, 왜 숨겼는지 알 수 없고 세상에 처음 나온 샌드 웨지라는 말로 읽힌다. 새로 만든 클럽이었다는 연결이 필요하다(발명은 본인 주장으로만).",
+     "direction": "지난 새 글: \"진 사라센은 1932년 브리티시 오픈에서 연습 라운드 때 숨겨 둔 샌드 웨지를 처음 선보였습니다. 사라센이 이 대회에서 우승한 뒤 샌드 웨지의 인기가 빠르게 높아졌습니다.\" — 검수 지적을 고쳐 다시(재료: F3 F5)",
+     "uses": [
+      "F3",
+      "F5"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이 클럽은 같은 갈래 클럽 가운데 바닥(솔) 폭이 가장 넓다",
+     "scope": {
+      "who": "샌드 웨지",
+      "limit": "같은 갈래끼리의 비교"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "벙커 말고도 깊은 러프 · 질퍽한 땅 · 진흙처럼 무른 자리에서 쓸 수 있다",
+     "scope": {
+      "who": "샌드 웨지",
+      "limit": "유리할 수 있다(can)"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "진 사라센은 1932년 브리티시 오픈에 새 클럽을 처음 들고나오면서 연습 라운드 동안에는 숨겼고, 그 대회에서 우승했다",
+     "scope": {
+      "who": "진 사라센",
+      "limit": "1932년 프린스 골프 클럽의 브리티시 오픈"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "사라센이 1932년 이 클럽으로 성과를 낸 뒤 인기가 빠르게 늘었다",
+     "scope": {
+      "who": "샌드 웨지",
+      "limit": "1932년 이후"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "context",
+     "text": "사라센은 자신이 현대식 이 클럽을 발명했다고 주장했다",
+     "scope": {
+      "who": "진 사라센",
+      "limit": "본인의 주장 — 비슷한 로프트의 클럽은 더 전에도 있었다"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S5"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Sand_wedge&action=raw",
+     "quote": "It has the widest [[Glossary of golf#Sole|sole]] of any wedge"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Sand_wedge&action=raw",
+     "quote": "The club can be advantageous in other soft lies—such as thick [[Rough (golf)|rough]], soggy ground, or mud"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Gene_Sarazen&action=raw",
+     "quote": "debuted the club (while keeping it secret during preliminary practice rounds) at [[The Open Championship]] at [[Prince's Golf Club, Sandwich|Prince's Golf Club]] in 1932 (which he won)."
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Sand_wedge&action=raw",
+     "quote": "After [[Gene Sarazen]] had success in 1932 with a new club that he had invented for sand play, its popularity quickly grew."
+    },
+    {
+     "id": "S5",
+     "url": "https://en.wikipedia.org/w/index.php?title=Gene_Sarazen&action=raw",
+     "quote": "Sarazen claimed to have invented the modern [[sand wedge]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "샌드",
+     "웨지",
+     "아이언",
+     "sand",
+     "wedge"
+    ],
+    "paraphrase": [
+     "모래용 클럽",
+     "모래밭에서 쓰는 채",
+     "쐐기 모양 클럽"
+    ],
+    "claims": [
+     "사라센이 이 로프트의 클럽을 세계에서 처음 만들었다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 7271,
+   "hash": "0ee33cdab1884b0b",
+   "grade": 2,
+   "path": "스포츠·게임 > e스포츠·비디오게임 > 게임 용어",
+   "original": {
+    "question": "온라인 게시판에 일부러 도발적인 글을 올려 남을 화나게 하거나, 엉뚱한 플레이로 팀 게임을 망치는 사람을 무엇이라고 할까요?",
+    "answer": "트롤",
+    "also": [
+     "인터넷 트롤",
+     "트롤링"
+    ],
+    "hint": "인터넷의 이 용법에 대해 옥스퍼드 영어 사전이 확인한 가장 이른 기록은 1992년입니다.",
+    "explain": "같은 영어 표현은 움직이는 배에서 미끼를 끌며 낚는 낚시법을 뜻하기도 합니다. 1990년대 초 유즈넷에는 ‘신참 낚기’라는 표현이 쓰였습니다."
+   },
+   "answerScope": {
+    "kind": "인터넷 · 게임에서 사람을 부르는 말",
+    "mustDistinguish": [
+     "어그로 — 행동 · 관심 끌기를 가리키는 말",
+     "악플러 — 악성 댓글을 다는 사람"
+    ],
+    "finalAnswers": [
+     "트롤",
+     "인터넷 트롤",
+     "트롤러"
+    ]
+   },
+   "purpose": "이 답을 알면 게시판이나 게임에서 일부러 판을 흐리는 사람에게 어떻게 대응할지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "도발 글로 화나게 하거나 팀 게임을 망치는 사람"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "같은 영어 표현의 끌낚시 뜻 · 1990년대 초 유즈넷의 신참 낚기"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-문장",
+     "text": "이런 사람은 남들의 관심과 반응을 먹고 산다며 ‘먹이를 주지 말라’고 합니다",
+     "why": "주어가 ‘이런 사람’이라 그 사람이 스스로 ‘먹이를 주지 말라’고 말하는 문장이 된다. 관심을 먹고 산다고 보아 남들이 쓰는 조언이라는 점이 드러나야 한다.",
+     "direction": "지난 새 글: \"이런 사람은 남들의 관심과 반응을 먹고 산다며 ‘먹이를 주지 말라’고 합니다.\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이들을 대할 때는 \"먹이를 주지 말라\"는 말을 쓴다",
+     "scope": {
+      "who": "온라인에서 이런 사람을 대하는 조언",
+      "limit": "영어 관용 표현 don't feed the trolls"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "그 조언은 이들이 관심과 반응을 먹고 산다는 생각에 바탕을 둔다",
+     "scope": {
+      "who": "\"먹이 주지 말기\" 대응법",
+      "limit": "그런 생각에 근거한 방법"
+     },
+     "certainty": "claim",
+     "causal": "반응이 이들을 키운다는 생각이라 무시하라고 한다",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Trolling&action=raw",
+     "quote": "The advice to ignore rather than engage with a troll is sometimes phrased as \"Please don't feed the trolls\"."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Trolling&action=raw",
+     "quote": "is based on the idea that trolls feed on attention and reactions."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "트롤",
+     "troll"
+    ],
+    "paraphrase": [
+     "북유럽 전설의 괴물과 같은 이름",
+     "못생긴 요정"
+    ],
+    "claims": [
+     "이 말은 괴물 이름에서 왔다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 8765,
+   "hash": "fed739426871018c",
+   "grade": 3,
+   "path": "인문·사회 > 경제·금융 상식 > 경제 개념·지표",
+   "original": {
+    "question": "문제를 줄이려고 내건 보상이 사람들의 행동을 바꿔 오히려 문제를 키우는 현상은 무엇일까요?",
+    "answer": "코브라 효과",
+    "also": [],
+    "hint": "베트남에서는 잡은 쥐의 꼬리만 자르고 다시 놓아준 사람들이 있었습니다.",
+    "explain": "델리에서 독사를 줄이려고 죽은 뱀 한 마리마다 현상금을 걸었다는 이야기가 전해집니다. 사육자들이 기르던 뱀을 야생에 풀어 주면서 결과적으로 야생 뱀은 더 늘었습니다."
+   },
+   "answerScope": {
+    "kind": "경제 · 정책의 역효과를 부르는 이름",
+    "mustDistinguish": [
+     "풍선 효과 — 한쪽을 누르면 다른 쪽이 커짐",
+     "스트라이샌드 효과 — 감추려다 더 알려짐"
+    ],
+    "finalAnswers": [
+     "코브라 효과"
+    ]
+   },
+   "purpose": "이 답을 알면 보상 제도를 설계할 때 생기는 역효과를 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "문제를 줄이려 건 보상이 행동을 바꿔 문제를 키우는 현상"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "지금 글: 베트남에서는 잡은 쥐의 꼬리만 자르고 다시 놓아준 사람들이 있었습니다."
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "되돌림-문장",
+     "text": "델리에서 사람들이 독사를 기르다가 현상금 제도가 사라지자 풀어 줬다고 전해집니다",
+     "why": "해설 안에 현상금 이야기가 앞서 없어 ‘현상금 제도’가 무엇인지, 왜 뱀을 길렀는지 알 수 없다. 죽은 뱀에 현상금을 걸자 그 돈을 받으려 길렀다는 흐름이 해설만 읽어도 이어져야 한다(전해지는 이야기로).",
+     "direction": "지난 새 글: \"델리에서 사람들이 독사를 기르다가 현상금 제도가 사라지자 풀어 줬다고 전해집니다. 경제학자 호르스트 지베르트는 2001년 이 일화에 빗대 ‘코브라 효과’라고 이름 붙였습니다. 2025년 한 단체의 조사에서는 당시 사육 기록을 찾지 못했습니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "델리의 독사를 줄이려고 영국 정부가 죽은 뱀에 현상금을 걸자, 사람들이 뱀을 길렀고 제도가 없어지자 풀어 놓았다는 이야기가 있다",
+     "scope": {
+      "who": "영국령 인도 델리의 일화",
+      "limit": "일화(According to the story) — 사실로 확인되지 않음"
+     },
+     "certainty": "legend",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "이 이름은 경제학자 호르스트 지베르트가 2001년 그 일화를 바탕으로 붙였다",
+     "scope": {
+      "who": "호르스트 지베르트",
+      "limit": "2001년"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "2025년의 한 조사는 당시 사육이나 처벌 기록을 찾지 못해 이 일화의 사실성에 의문을 냈다",
+     "scope": {
+      "who": "Friends of Snakes Society 조사",
+      "limit": "한 단체의 조사"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "hint",
+     "text": "1902년 프랑스 식민지 하노이에서는 쥐 꼬리에 현상금을 주자 꼬리만 자르고 놓아주는 일이 생겼다",
+     "scope": {
+      "who": "하노이의 쥐 잡이",
+      "limit": "1902년 현상금 제도"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Perverse_incentive&action=raw",
+     "quote": "According to the story, the British government, concerned about the number of venomous [[Indian cobra|cobras]] in [[Delhi]], offered a [[Bounty (reward)|bounty]] for every dead cobra."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Perverse_incentive&action=raw",
+     "quote": "This name was coined by economist [[Horst Siebert]] in 2001 based on an [[anecdote]] taken from the [[British Raj]]."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Cobra_effect&action=raw",
+     "quote": "The investigation found no contemporary records of cobra breeding operations or prosecutions in British India"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Perverse_incentive&action=raw",
+     "quote": "The Vietnamese [[rat catcher]]s would capture rats, sever their tails, then release them back into the sewers so that they could produce more rats."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "코브라",
+     "cobra"
+    ],
+    "paraphrase": [
+     "목을 부채처럼 펼치는 뱀",
+     "피리 소리에 춤추는 뱀"
+    ],
+    "claims": [
+     "사육자들이 뱀을 풀어 야생 뱀이 늘었다(확정 사실로)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 244,
+   "hash": "fa90c951a913433f",
+   "grade": 3,
+   "path": "인문·사회 > 경제·금융 상식 > 금융 상품·시장",
+   "original": {
+    "question": "정부나 회사가 자금을 빌리며 이자와 원금 상환을 약속하고 발행하는 채무 증권은 무엇일까요?",
+    "answer": "채권",
+    "also": [
+     "본드"
+    ],
+    "hint": "주식과 함께 대표적인 투자 상품으로 꼽힙니다.",
+    "explain": "고정금리 채권은 시장 금리가 오르면 기존 가격이 떨어지는 위험이 있습니다."
+   },
+   "answerScope": {
+    "kind": "돈을 빌리며 발행하는 증권의 이름",
+    "mustDistinguish": [
+     "주식 — 지분이지 빚이 아니다(질문의 원금 상환으로 가름)",
+     "펀드 — 힌트가 펀드에도 맞지 않게 만기 · 이표로 가른다",
+     "어음 — 상거래의 지급 약속 증서. 이표 단서로 가름"
+    ],
+    "finalAnswers": [
+     "채권",
+     "본드"
+    ]
+   },
+   "purpose": "이 답을 알면 금리 뉴스를 볼 때 정부 · 회사가 돈을 빌리는 방식과 이자를 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "정부·회사가 자금을 빌리며 이자와 원금 상환을 약속하고 발행하는 채무 증권"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "고정금리의 경우 시장 금리가 오르면 기존 가격이 떨어진다"
+    }
+   ],
+   "protectedText": [
+    "정부나 회사가 자금을 빌리며 이자와 원금 상환을 약속하고 발행하는 채무 증권은 무엇일까요?",
+    "고정금리 채권은 시장 금리가 오르면 기존 가격이 떨어지는 위험이 있습니다."
+   ],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-재료밖",
+     "text": "지금도 정기적으로 받는 이자를 영어로 ‘쿠폰’이라고 합니다.",
+     "why": "재료는 '이 증권의' 정기 이자만 쿠폰이라 한다. 범위 말이 빠져 예금 이자 같은 모든 정기 이자가 쿠폰인 것처럼 넓어졌다",
+     "direction": "지난 새 글: \"예전에는 이자를 받을 때마다 무기명 종이 증서에 붙은 쿠폰을 한 장씩 떼어 냈습니다. 지금도 정기적으로 받는 이자를 영어로 ‘쿠폰’이라고 합니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+     "uses": [
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "예전에는 종이 증서에 이자 지급일마다 한 장씩 붙은 표(쿠폰)를 떼어 내고 이자를 받았다",
+     "scope": {
+      "who": "이 증권",
+      "limit": "과거의 무기명 종이 증서"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "이 증권의 정기 이자는 지금도 영어로 쿠폰이라 부른다",
+     "scope": {
+      "who": "이 증권의 이자",
+      "limit": "금융 용어"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "이자는 발행일부터 만기일까지 정기적으로 지급한다",
+     "scope": {
+      "who": "이 증권",
+      "limit": "이표가 있는 종류. 이표 없는 종류도 있다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Coupon_(finance)&action=raw",
+     "quote": "the owner would detach the coupon and present it for payment"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Coupon_(finance)&action=raw",
+     "quote": "is the [[Interest (economics)|interest]] payment that a bond issuer promises to pay a bondholder regularly"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Coupon_(finance)&action=raw",
+     "quote": "from the date of issuance until the date of [[maturity (finance)|maturity]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "채권",
+     "본드",
+     "bond"
+    ],
+    "paraphrase": [
+     "빚 문서",
+     "빚 증서",
+     "차용증"
+    ],
+    "claims": [
+     "모든 종류가 이자를 따로 준다고 쓰지 않는다(무이표 있음)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 1891,
+   "hash": "04f362b7bd3168d7",
+   "grade": 3,
+   "path": "인문·사회 > 심리학 상식 > 심리학자·유명 실험",
+   "original": {
+    "question": "매슬로가 생리적 욕구부터 자아실현까지 인간의 욕구를 다섯 층으로 나눈 이론은 무엇일까요?",
+    "answer": "욕구 단계 이론",
+    "also": [
+     "매슬로의 욕구 단계설",
+     "욕구 5단계 이론",
+     "욕구단계설",
+     "욕구위계이론",
+     "매슬로의 욕구단계이론"
+    ],
+    "hint": "피라미드 모양으로 흔히 그리지만, 그 그림은 창시자의 원래 연구에는 나오지 않습니다.",
+    "explain": "매슬로는 아래 욕구가 채워져야 다음 욕구가 나타난다는 초기 주장에 비판을 받았습니다. 이후 아래 욕구가 덜 채워져도 다음 욕구가 나타날 수 있다고 고쳤습니다."
+   },
+   "answerScope": {
+    "kind": "심리학 이론의 이름",
+    "mustDistinguish": [
+     "ERG 이론(앨더퍼) — 세 층. 다섯 층 · 매슬로로 가름"
+    ],
+    "finalAnswers": [
+     "욕구 단계 이론",
+     "매슬로의 욕구 단계설",
+     "욕구 5단계 이론",
+     "욕구단계설",
+     "욕구위계이론",
+     "매슬로의 욕구단계이론",
+     "욕구 계층 이론",
+     "욕구 5단계설"
+    ]
+   },
+   "purpose": "이 답을 알면 사람의 동기를 이야기할 때 낮은 욕구와 높은 욕구의 관계를 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "매슬로, 생리적 욕구부터 자아실현까지 다섯 층"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "피라미드 그림이 원래 연구에는 없다는 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "되돌림-문장",
+     "text": "생리적 욕구는 85%, 안전에 대한 욕구는 70%쯤 채워진 사람을 예로 들었습니다.",
+     "why": "그 사람이 무엇을 보여 주는 예인지 빠졌다. 85·70%만으로는 그런 상태에서도 위의 욕구가 함께 나타난다는 앞 문장의 뜻이 보이지 않는다. 위 욕구까지 조금씩 채워진 모습이나 아래가 채워지는 만큼 나타난다는 설명으로 이어야 한다",
+     "direction": "지난 새 글: \"매슬로는 이미 1943년 논문에서 한 욕구가 다 채워지기 전에도 다음 욕구가 나타날 수 있다고 설명했습니다. 생리적 욕구는 85%, 안전에 대한 욕구는 70%쯤 채워진 사람을 예로 들었습니다.\" — 검수 지적을 고쳐 다시(재료: F2 F3)",
+     "uses": [
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "매슬로는 1943년 논문에서 한 욕구가 100% 채워져야 다음 욕구가 나타나는 것은 아니라고 밝혔다",
+     "scope": {
+      "who": "매슬로의 1943년 논문 「인간 동기 이론」",
+      "limit": "첫 논문부터의 입장"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "같은 논문은 보통 사람이 생리적 욕구는 85%, 안전은 70%, 사랑은 50%, 자존은 40%, 자아실현은 10%쯤 채워진 식이라고 예를 들었다",
+     "scope": {
+      "who": "보통의 사회 구성원",
+      "limit": "설명용 어림 수치. 측정값 아님"
+     },
+     "certainty": "estimate",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "그는 다음 욕구가 갑자기 튀어나오는 것이 아니라 아래 욕구가 채워지는 만큼 조금씩 나타난다고 설명했다",
+     "scope": {
+      "who": "1943년 논문의 설명",
+      "limit": "이론상의 설명"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://psychclassics.yorku.ca/Maslow/motivation.htm",
+     "quote": "be satisfied 100 per cent before the next need emerges."
+    },
+    {
+     "id": "S2",
+     "url": "https://psychclassics.yorku.ca/Maslow/motivation.htm",
+     "quote": "perhaps 85 per cent in his physiological needs, 70 per cent in his safety"
+    },
+    {
+     "id": "S3",
+     "url": "https://psychclassics.yorku.ca/Maslow/motivation.htm",
+     "quote": "if prepotent need A is satisfied only 10 per cent: then need B may not"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "욕구 단계",
+     "욕구 5단계",
+     "욕구위계"
+    ],
+    "paraphrase": [
+     "욕구를 다섯 층"
+    ],
+    "claims": [
+     "뒤에 비판을 받고 주장을 고쳤다",
+     "85% 같은 수치가 연구 측정값이라는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 7390,
+   "hash": "0b18014715439fde",
+   "grade": 2,
+   "path": "인문·사회 > 심리학 상식 > 정신 건강 용어",
+   "original": {
+    "question": "밤에 잠을 자도 낮에 참을 수 없는 졸음이 갑자기 덮치는 수면장애는 무엇일까요?",
+    "answer": "기면증",
+    "also": [
+     "기면병",
+     "나르콜렙시"
+    ],
+    "hint": "환자는 대개 잠든 지 5분 안에 렘수면에 들어갑니다.",
+    "explain": "탈력발작을 동반하는 이 질환은 래브라도 리트리버와 도베르만 핀셔에게서도 확인됐습니다. 이런 개들은 먹이를 먹거나 사람·다른 동물과 어울릴 때 심한 탈력발작을 보입니다."
+   },
+   "answerScope": {
+    "kind": "수면장애의 진단 이름",
+    "mustDistinguish": [
+     "특발성 과다수면 — 탈력발작 · 갑작스러운 렘수면이 없다",
+     "수면 무호흡증 — 밤의 호흡 문제"
+    ],
+    "finalAnswers": [
+     "기면증",
+     "기면병",
+     "나르콜렙시",
+     "발작성 수면",
+     "발작수면"
+    ]
+   },
+   "purpose": "이 답을 알면 낮에 갑자기 잠드는 사람이 게으른 것이 아니라 뇌의 각성 문제일 수 있음을 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "hint"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "밤에 자도 낮에 참을 수 없는 졸음이 갑자기 덮치는 수면장애"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-재료밖",
+     "text": "온몸의 힘이 쭉 빠지는",
+     "why": "재료는 '몸의 힘이 풀린다'까지다. '온몸'은 더해진 범위다",
+     "direction": "지난 새 글: \"크게 웃거나 깜짝 놀라는 순간 온몸의 힘이 쭉 빠지는 사람도 있습니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "되돌림-문장",
+     "text": "사람도 있습니다",
+     "why": "어떤 사람들 가운데인지 없어 누구나 겪을 수 있는 일처럼 읽힌다. 이 병 환자 일부라는 범위가 필요하다",
+     "direction": "지난 새 글: \"크게 웃거나 깜짝 놀라는 순간 온몸의 힘이 쭉 빠지는 사람도 있습니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "되돌림-문장",
+     "text": "이렇게 갑자기 힘이 빠지는 증상을 탈력발작이라고 합니다.",
+     "why": "'이렇게'가 가리키는 말이 해설 안에 없다(힌트 칸의 장면에 기댐). 해설만 읽어도 어떤 때 힘이 빠지는지 알 수 있게 첫 문장이 서야 한다",
+     "direction": "지난 새 글: \"이렇게 갑자기 힘이 빠지는 증상을 탈력발작이라고 합니다. 뇌에는 깨어 있는 상태를 유지하도록 돕는 물질인 오렉신을 만드는 신경세포가 있습니다. 탈력발작을 동반하는 1형 기면증은 이 신경세포가 사라져 생깁니다.\" — 검수 지적을 고쳐 다시(재료: F1 F3)",
+     "uses": [
+      "F1",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "일부 환자는 크게 웃거나 화내거나 놀랄 때 갑자기 몸의 힘이 풀린다(탈력발작)",
+     "scope": {
+      "who": "1형 환자(탈력발작이 있는 경우)",
+      "limit": "모든 환자가 아니다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "가위눌림(수면마비)과 잠들 무렵의 환각이 함께 나타나기도 한다",
+     "scope": {
+      "who": "환자 일부",
+      "limit": "\"~하기도\""
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "탈력발작을 동반하는 1형은 뇌에서 깨어 있게 돕는 물질(하이포크레틴, 오렉신)을 만드는 신경세포가 사라진 것이 원인이다",
+     "scope": {
+      "who": "1형만",
+      "limit": "2형은 원인이 대개 불분명"
+     },
+     "certainty": "fact",
+     "causal": "1형은 하이포크레틴 신경세포 손실이 원인",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "context",
+     "text": "잠든 지 15분 안에 렘수면에 들어가는 경향이 있다",
+     "scope": {
+      "who": "환자",
+      "limit": "문서마다 5분/15분. 15분 쪽을 확인"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "개에게도 이 병이 있어 먹거나 놀거나 흥분할 때 발작이 자주 일어난다",
+     "scope": {
+      "who": "이 병이 있는 개",
+      "limit": "\"자주\""
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S5"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Narcolepsy&action=raw",
+     "quote": "Typical cataplexy is triggered by sudden emotional reactions such as [[laughter]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Narcolepsy&action=raw",
+     "quote": "The classic symptoms of the disorder, often referred to as the \"tetrad of narcolepsy\", are [[cataplexy]], [[sleep paralysis]], [[hypnagogic hallucinations]], and excessive daytime sleepiness."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Narcolepsy&action=raw",
+     "quote": "Type 1 narcolepsy is caused by [[orexin|hypocretin/orexin]] neuronal loss."
+    },
+    {
+     "id": "S4",
+     "url": "https://www.mayoclinic.org/diseases-conditions/narcolepsy/symptoms-causes/syc-20375497",
+     "quote": "They tend to enter REM sleep within 15 minutes of falling asleep."
+    },
+    {
+     "id": "S5",
+     "url": "https://vcahospitals.com/know-your-pet/narcolepsy-in-dogs",
+     "quote": "often occur when the pet is eating, playing, or excited"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "기면",
+     "나르콜렙",
+     "수면발작",
+     "발작성 수면",
+     "발작수면"
+    ],
+    "paraphrase": [
+     "갑자기 잠드는 병"
+    ],
+    "claims": [
+     "잠든 지 5분 안에 렘수면",
+     "2형도 원인이 같다",
+     "환자 모두가 웃다가 쓰러진다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6751,
+   "hash": "037de3d2d3cc811c",
+   "grade": 3,
+   "path": "인문·사회 > 심리학 상식 > 심리학자·유명 실험",
+   "original": {
+    "question": "아이의 생각이 감각운동기에서 형식적 조작기까지 단계를 거쳐 발달한다는 이론을 세운 심리학자는 누구일까요?",
+    "answer": "피아제",
+    "also": [
+     "장 피아제"
+    ],
+    "hint": "자신의 세 아이를 갓난아기 때부터 관찰했습니다.",
+    "explain": "피아제는 지능 검사 채점을 도우면서 아이들이 틀린 답의 유형을 눈여겨봤습니다. 어린아이들이 계속 같은 종류의 실수를 한다는 점에 주목했습니다."
+   },
+   "answerScope": {
+    "kind": "발달심리학자의 이름",
+    "mustDistinguish": [
+     "비고츠키 — 사회적 상호작용 · 근접발달영역. 단계 이론으로 가름",
+     "에릭슨 — 평생의 심리사회 단계"
+    ],
+    "finalAnswers": [
+     "피아제",
+     "장 피아제"
+    ]
+   },
+   "purpose": "이 답을 알면 아이가 까꿍에 왜 놀라고 컵 모양에 왜 속는지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "감각운동기에서 형식적 조작기까지의 발달 단계 이론"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "지능 검사 채점을 돕다가 아이들의 같은 종류 실수에 주목"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-문장",
+     "text": "넓은 컵에 든 물을 길고 좁은 컵으로 옮겨 붓고 아이에게 “어느 쪽에 물이 더 많니?”라고 묻는",
+     "why": "옮겨 부으면 넓은 컵은 비므로 '어느 쪽'이 성립하지 않는다. 출처는 작은 컵들(one of the small glasses) 가운데 하나만 길고 좁은 컵에 옮긴다. 똑같이 물을 담은 두 컵 중 한 컵만 옮긴다는 장면이 필요하다",
+     "direction": "지난 새 글: \"넓은 컵에 든 물을 길고 좁은 컵으로 옮겨 붓고 아이에게 “어느 쪽에 물이 더 많니?”라고 묻는 실험으로 유명합니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+     "uses": [
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "그가 쓴 대상 영속성 개념은 까꿍 놀이로 자주 설명된다: 아주 어린 아기는 얼굴이 가려지면 사라진 줄 안다",
+     "scope": {
+      "who": "감각운동기 초기의 아기",
+      "limit": "발달심리학자들의 해석"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "같은 물을 넓은 컵에서 길고 좁은 컵에 옮겨 붓고 어느 쪽이 많은지 묻는 실험이 유명하다",
+     "scope": {
+      "who": "보존 개념 과제",
+      "limit": "그의 대표 과제"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Peekaboo&action=raw",
+     "quote": "Peekaboo is thought by [[developmental psychology|developmental psychologists]] to demonstrate an infant's inability to understand [[object permanence]]."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Piaget's_theory_of_cognitive_development&action=raw",
+     "quote": "the experimenter will pour the liquid from one of the small glasses into a tall, thin glass"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "피아제",
+     "Piaget"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "까꿍 놀이를 그가 만들었다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 3108,
+   "hash": "bf459114fea1cb3b",
+   "grade": 3,
+   "path": "인문·사회 > 철학·사상 > 철학 용어·명제",
+   "original": {
+    "question": "데카르트가 방법적 회의 끝에 도달한 ‘나는 생각한다, 그러므로 나는 존재한다’라는 명제를 줄여 무엇이라고 할까요?",
+    "answer": "코기토",
+    "also": [
+     "코기토 에르고 숨",
+     "cogito ergo sum"
+    ],
+    "hint": "1637년 《방법서설》에서 철학의 출발점으로 제시한 명제입니다.",
+    "explain": "데카르트는 의심하는 순간에도 한 가지는 확실하다고 봤습니다. 바로 그 의심을 하는 자신이 존재한다는 겁니다. 그는 이 확신을 철학의 제1원리로 삼았습니다."
+   },
+   "answerScope": {
+    "kind": "명제의 줄임 이름",
+    "mustDistinguish": [
+     "방법적 회의 — 도달 방법의 이름",
+     "에르고 — 접속어"
+    ],
+    "finalAnswers": [
+     "코기토",
+     "코기토 에르고 숨",
+     "cogito ergo sum",
+     "코기토 명제"
+    ]
+   },
+   "purpose": "이 답을 알면 철학 글에서 이 한 낱말이 데카르트의 첫째 진리를 가리킴을 알 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "방법적 회의 끝에 도달한 \"나는 생각한다, 그러므로 나는 존재한다\""
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "새 글(검수 통과)로 잠금: 데카르트는 의심하는 순간에도 한 가지는 확실하다고 봤습니다. 바로 그 의심을 하는 자신이 존재한다는 겁니다. 그는 이 확신을 철학의 제1원리로 삼았습니다."
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-답샘",
+     "text": "‘에르고 숨’ 바로 앞에 오는 낱말",
+     "why": "인정 답 ‘코기토 에르고 숨’의 세 낱말 가운데 둘을 그대로 보여 주고 빈칸을 채우게 하는 글자 조립이다",
+     "direction": "지난 새 글: \"이 명제를 라틴어로 말할 때 ‘에르고 숨’ 바로 앞에 오는 낱말입니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "널리 알려진 것은 라틴어로 된 문장이고, 그 문장은 \"에르고 숨(그러므로 존재한다)\" 앞의 한 낱말로 시작한다",
+     "scope": {
+      "who": "라틴어 명제",
+      "limit": "줄임말은 첫 낱말"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "의심하는 동안에는 의심하는 자신의 존재를 의심할 수 없다",
+     "scope": {
+      "who": "데카르트의 설명",
+      "limit": "데카르트의 주장"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "significance",
+     "text": "데카르트는 이것을 철학의 제1원리, 확실한 앎의 토대로 삼았다",
+     "scope": {
+      "who": "데카르트 철학",
+      "limit": "그의 체계 안에서"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "context",
+     "text": "1637년 『방법서설』에서는 더 많은 사람이 읽도록 라틴어 대신 프랑스어로 이 문장을 내놓았다",
+     "scope": {
+      "who": "1637년 책",
+      "limit": "첫 발표"
+     },
+     "certainty": "fact",
+     "causal": "라틴어보다 넓은 독자에게 닿도록",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%BD%94%EA%B8%B0%ED%86%A0%20%EC%97%90%EB%A5%B4%EA%B3%A0%20%EC%88%A8&action=raw",
+     "quote": "라틴어로 된 명제가 널리 알려지게 되었다."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Cogito%2C_ergo_sum&action=raw",
+     "quote": "we cannot [[doubt]] of our [[existence]] while we doubt."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Cogito%2C_ergo_sum&action=raw",
+     "quote": "is the \"[[first principle]]\" of the philosophy of the French scientist and philosopher [[René Descartes]]."
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Cogito%2C_ergo_sum&action=raw",
+     "quote": "so as to reach a wider audience than Latin would have allowed."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "코기토",
+     "cogito",
+     "Cogito"
+    ],
+    "paraphrase": [
+     "라틴어로 \"생각하다\"라는 낱말"
+    ],
+    "claims": [
+     "라틴어 cogito 문구가 1637년 책에 처음 실렸다"
+    ]
+   },
+   "short": [
+    "hint: \"라틴어 문장의 첫 낱말\" 외의 다른 길은 찾지 못함"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 13333,
+   "hash": "79c15a998fd320ee",
+   "grade": 1,
+   "path": "자연과학 > 식물 > 작물·과일",
+   "original": {
+    "question": "늦가을에 익는 과일로 덜 익었을 때는 타닌 때문에 떫고 쓴맛이 나는 것은 무엇일까요?",
+    "answer": "감",
+    "also": [
+     "단감",
+     "홍시"
+    ],
+    "hint": "껍질을 벗겨 줄에 주렁주렁 매달아 말리기도 합니다.",
+    "explain": "감나무에는 수명이 길고 그늘이 짙은 것을 비롯해 일곱 가지 덕이 있다는 이야기가 있습니다. 우리 옛이야기에는 감을 말린 곶감이 호랑이까지 쫓아낸다고 나오죠."
+   },
+   "answerScope": {
+    "kind": "과일",
+    "mustDistinguish": [
+     "고욤 — 열매 지름 1~2cm로 훨씬 작다. 감은 그보다 크다",
+     "떫은 다른 열매(모과 등) — 물렁하게 익혀 먹는 것과 타닌으로 가른다"
+    ],
+    "finalAnswers": [
+     "감"
+    ]
+   },
+   "purpose": "이 답을 알면 떫은 열매가 익거나 말라 달게 먹는 방식이 있음을 안다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "껍질을 벗겨 줄에 매달아 말리는 장면"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "감나무 일곱 덕, 곶감과 호랑이 이야기"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "되돌림-원래흠",
+     "text": "가을에 푹 익어 물렁해지면 숟가락으로 떠먹기도 합니다. 고욤과 닮았지만 그보다 알이 굵은 이 과일은 무엇일까요?",
+     "why": "고칠 방향은 늦가을·덜 익으면 떫다는 핵심 단서를 두고 특징을 더하는 것인데, 떫은맛이 통째로 빠지고 1등급 문항이 낯선 고욤과의 비교에 기댄다. 떫음(타닌)을 되살리고 크기 비교는 보조로만 둘 것",
+     "direction": "지난 새 글: \"가을에 푹 익어 물렁해지면 숟가락으로 떠먹기도 합니다. 고욤과 닮았지만 그보다 알이 굵은 이 과일은 무엇일까요?\" — 검수 지적을 고쳐 다시(재료: F1 F2 F3)",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    },
+    {
+     "field": "question",
+     "code": "되돌림-재료밖",
+     "text": "가을에 푹 익어 물렁해지면",
+     "why": "재료는 10월에 누런 붉은빛으로 익는다(F1)와 완전히 익어 물렁해진 것(F2)이 따로다. 가을에 물렁해진다고 이은 것은 새 주장",
+     "direction": "지난 새 글: \"가을에 푹 익어 물렁해지면 숟가락으로 떠먹기도 합니다. 고욤과 닮았지만 그보다 알이 굵은 이 과일은 무엇일까요?\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "열매는 10월에 누런 붉은빛으로 익는다",
+     "scope": {
+      "who": "감나무 열매",
+      "limit": "문서 서술 · 품종에 따라 다름"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "완전히 익어 물렁해진 것은 숟가락으로 떠먹을 수도 있다",
+     "scope": {
+      "who": "물렁하게 익은 감",
+      "limit": "홍시 상태"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "가까운 고욤나무는 닮았지만 열매 지름이 1~2cm로 작다",
+     "scope": {
+      "who": "고욤나무(돌감나무 포함)",
+      "limit": "열매 크기"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B0%90%EB%82%98%EB%AC%B4&action=raw",
+     "quote": "열매는 난원형 또는 편구형이고 10월에 황홍색으로 익는다."
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B0%90&action=raw",
+     "quote": "[[홍시 (감)|홍시]]의 경우에는 숟가락으로 떠먹을 수도 있다."
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B0%90%EB%82%98%EB%AC%B4&action=raw",
+     "quote": "모두 감나무를 닮았으나 열매의 지름이 1~2 cm로 작다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "감",
+     "곶감",
+     "홍시",
+     "단감",
+     "연감"
+    ],
+    "paraphrase": [
+     "말린 감의 다른 이름",
+     "감나무 열매"
+    ],
+    "claims": [
+     "고욤은 말려 먹지 않는다",
+     "타닌 떫은맛은 감에만 있다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 4182,
+   "hash": "694a3857ef1901f9",
+   "grade": 3,
+   "path": "한국 > 한국 방송·예능 > 예능 프로그램",
+   "original": {
+    "question": "강호동과 이승기의 진행으로 시작해 스무 명 안팎의 게스트가 이야기 대결을 벌이고, 방청객이 우승자를 뽑던 SBS 토크쇼는 무엇일까요?",
+    "answer": "강심장",
+    "also": [],
+    "hint": "붐과 이특, 은혁이 함께하던 ‘붐아카데미’가 이 프로그램의 한 코너였습니다.",
+    "explain": "강호동이 떠난 뒤 이승기 혼자 진행하다가, 2012년부터는 신동엽·이동욱이 마지막 진행을 맡았습니다."
+   },
+   "answerScope": {
+    "kind": "TV 프로그램 이름",
+    "mustDistinguish": [
+     "다른 SBS 토크·예능 — 다수 게스트 토크 대결·방청객 우승자로 가른다"
+    ],
+    "finalAnswers": [
+     "강심장"
+    ]
+   },
+   "purpose": "이 답을 알면 2010년 전후 예능을 이야기할 때 여러 게스트가 겨루는 집단 토크쇼를 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "강호동·이승기, 게스트 20명 안팎 토크 대결, 방청객이 우승자, SBS"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "새 글(검수 통과)로 잠금: 붐과 이특, 은혁이 함께하던 ‘붐아카데미’가 이 프로그램의 한 코너였습니다."
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "되돌림-문장",
+     "text": "종영 무렵에는 두 사람이 각자의 주제로 일대일 대결을 벌였습니다.",
+     "why": "‘두 사람’의 앞말이 없어 질문에 나온 강호동·이승기(두 진행자)가 대결한 것처럼 읽힌다. 출연자끼리 일대일로 겨루는 방식이 됐다는 뜻이 드러나야 한다",
+     "direction": "지난 새 글: \"《강심장》 초반에는 출연자 모두에게 같은 주제가 주어졌습니다. 종영 무렵에는 두 사람이 각자의 주제로 일대일 대결을 벌였습니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+     "uses": [
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "프로그램에는 붐이 이특·은혁과 함께한 '붐아카데미' 코너가 있었다.",
+     "scope": {
+      "who": "방송 속 코너",
+      "limit": "2009년 11월까지, 2011년 9월부터는 이름을 바꿔 이어짐"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "처음에는 모든 출연자가 한 주제를 놓고 겨뤘고, 종영 직전에는 일대일로 각자 주제를 놓고 대결하는 방식이 됐다.",
+     "scope": {
+      "who": "진행 방식",
+      "limit": "초기와 종영 직전"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "방영 당시 서세원쇼의 토크박스, 야심만만 같은 기존 프로그램을 섞은 재탕이라는 혹평도 받았다.",
+     "scope": {
+      "who": "일부의 비판",
+      "limit": "평가의 한 갈래"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B0%95%EC%8B%AC%EC%9E%A5&action=raw",
+     "quote": "[[붐 (방송인)|붐]]을 리더로, [[이특]], [[은혁]]으로 구성된 붐아카데미가 진행하는 코너"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B0%95%EC%8B%AC%EC%9E%A5&action=raw",
+     "quote": "모든 출연자가 주어진 한가지 주제를 놓고 토크 대결을 벌이는 방식이었으나, 종영 직전까지는 일대일로 각각의 주제를 놓고 대결"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B0%95%EC%8B%AC%EC%9E%A5&action=raw",
+     "quote": "같은 채널 《[[야심만만 만명에게 물었습니다|야심만만]]》 등을 뒤섞은 재탕이란 혹평"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "강심장"
+    ],
+    "paraphrase": [
+     "담력이 센 사람",
+     "겁 없는 마음",
+     "튼튼한 심장",
+     "마음이 센"
+    ],
+    "claims": [
+     "최고 시청률 수치",
+     "붐아카데미가 방영 내내 있었다"
+    ]
+   },
+   "short": [
+    "hint: 질문과 다른 길의 단서가 코너 하나뿐 — 그 코너를 본 사람에게 주로 통한다"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 10599,
+   "hash": "def147968eca43bf",
+   "grade": 2,
+   "path": "한국 > 한국 방송·예능 > 유행어",
+   "original": {
+    "question": "온라인에서 몹시 화나거나 얄미운 기분을 익살스럽게 강조할 때 쓰고 TV 자막으로도 퍼진 유행어는 무엇일까요?",
+    "answer": "킹받네",
+    "also": [
+     "킹받다",
+     "킹받는다"
+    ],
+    "hint": "부정적인 상황뿐 아니라 긍정적인 상황에서도 쓰입니다.",
+    "explain": "킹받네는 왕을 뜻하는 영어 ‘King’과 ‘열 받네’를 합친 말입니다. 인터넷 방송 진행자 침착맨이 즐겨 쓰던 ‘열 받네’에서 유행이 시작됐다는 이야기도 있습니다."
+   },
+   "answerScope": {
+    "kind": "유행어",
+    "mustDistinguish": [
+     "'열받네'·'빡치네' — King 을 넣은 신조어라는 점으로 가른다"
+    ],
+    "finalAnswers": [
+     "킹받네",
+     "킹받다",
+     "킹받는다",
+     "킹받아"
+    ]
+   },
+   "purpose": "이 답을 알면 온라인 말투를 이야기할 때 약 오르는 기분을 익살스럽게 말하는 신조어를 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "화남·얄미움을 익살스럽게 강조, TV 자막까지"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "King + '열 받네' 합성, 침착맨 유래설"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-말투",
+     "text": "캐릿이 소개한 예를 보면,",
+     "why": "‘캐릿’이 무엇인지 아무 말이 없어 처음 보는 사람은 알 수 없고, 힌트가 조사 보고의 인용처럼 읽힌다. 매체 이름 없이 그런 때에도 쓴다는 범위로 말하면 된다",
+     "direction": "지난 새 글: \"캐릿이 소개한 예를 보면, 누군가를 소름 끼칠 만큼 똑같이 흉내 낸 걸 보고도 이 말을 씁니다.\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "누가 소름 끼치게 똑같이 재연했을 때에도 이 말을 쓴다.",
+     "scope": {
+      "who": "Z세대의 쓰임 가운데 하나",
+      "limit": "캐릿이 든 여러 뜻 중 하나"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "단순히 화나는 것보다는 은근히 불편하게 짜증 나는 느낌을 나타낸다.",
+     "scope": {
+      "who": "이 말의 뉘앙스",
+      "limit": "한 글의 설명"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://www.careet.net/526",
+     "quote": "소름 끼치게 재연을 잘했다"
+    },
+    {
+     "id": "S2",
+     "url": "https://tali.kr/2483",
+     "quote": "뭔가 은근히 불편하게 짜증나는 느낌을 표현"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "킹",
+     "열받",
+     "열 받",
+     "받네",
+     "King",
+     "침착맨"
+    ],
+    "paraphrase": [
+     "왕",
+     "임금",
+     "뚜껑 열리네",
+     "빡치네"
+    ],
+    "claims": [
+     "침착맨이 처음 만들었다고 단정"
+    ]
+   },
+   "short": [
+    "hint: 두 재료 모두 한 글의 설명이고 F2 는 질문의 뜻과 가깝다"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 4187,
+   "hash": "51d5f478e72efb4d",
+   "grade": 2,
+   "path": "한국 > 한국 방송·예능 > 예능 프로그램",
+   "original": {
+    "question": "2006년 '개그콘서트'에서 정종철 등이 이마나 몸을 쉬지 않고 때리며 웃음을 준 코너의 이름은 무엇일까요?",
+    "answer": "마빡이",
+    "also": [],
+    "hint": "'우리 코너는 말이여~ 이게 다여'라는 대사가 나왔습니다.",
+    "explain": "정종철은 힘들어하는 모습으로 웃음을 주려고 처음엔 춤을 떠올렸습니다. 하지만 춤을 잘 추지 못해 머리를 때리는 동작으로 바꿨습니다."
+   },
+   "answerScope": {
+    "kind": "개그콘서트 코너 이름",
+    "mustDistinguish": [
+     "같은 시기 다른 몸개그 코너 — 이마를 때리는 동작으로 가른다"
+    ],
+    "finalAnswers": [
+     "마빡이",
+     "골목대장 마빡이"
+    ]
+   },
+   "purpose": "이 답을 알면 2000년대 개그를 이야기할 때 대사보다 몸으로 웃긴 코너를 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "지금 글: 2006년 '개그콘서트'에서 정종철 등이 이마나 몸을 쉬지 않고 때리며 웃음을 준 코너의 이름은 무엇일까요?"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "새 글(검수 통과)로 잠금: 정종철은 힘들어하는 모습으로 웃음을 주려고 처음엔 춤을 떠올렸습니다. 하지만 춤을 잘 추지 못해 머리를 때리는 동작으로 바꿨습니다."
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-문장",
+     "text": "동료들이 하나둘 나와 같은 동작을 합니다.",
+     "why": "‘나와 같은’이 ‘나(화자)와 똑같은’으로 먼저 읽힌다. 동료들이 등장해 동작을 따라 한다는 뜻이 헷갈리지 않아야 한다",
+     "direction": "지난 새 글: \"한 사람이 시작하면 동료들이 하나둘 나와 같은 동작을 합니다. 정종철은 지쳐서 헉헉대며 “박수치지 마라” 하고 투덜댑니다.\" — 검수 지적을 고쳐 다시(재료: F4)",
+     "uses": [
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "2006년 개그콘서트의 이 코너에서 정종철 등 출연자들은 대사를 미리 정하지 않고 이마와 몸을 쉬지 않고 때렸다.",
+     "scope": {
+      "who": "2006년 코너",
+      "limit": "출연 정종철·박준형·김시덕·김대범"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "core",
+     "text": "코너 내내 이마나 몸을 때린다.",
+     "scope": {
+      "who": "코너의 동작",
+      "limit": "2006년 방송"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "때리다 지쳐 헉헉대며 '이게 재미있어 보이냐, 박수치지 마라'고 투덜대는 것이 웃음거리였다.",
+     "scope": {
+      "who": "정종철의 코너 속 말",
+      "limit": "방송 속 장면"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "hint",
+     "text": "혼자 하던 동작에 동료들이 하나둘씩 등장해 함께 이어 갔다.",
+     "scope": {
+      "who": "코너의 전개",
+      "limit": "방송 속 구성"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "정종철은 처음에 '힘들어하는 동작'을 개그 소재로 삼으려 춤을 생각했다가, 춤에 능숙하지 않아 머리 때리기로 바꿨다.",
+     "scope": {
+      "who": "정종철의 착상",
+      "limit": "기자가 전한 이야기"
+     },
+     "certainty": "fact",
+     "causal": "춤에 능숙하지 않아 머리 때리기로 바꿈(문서)",
+     "sourceId": "S5"
+    },
+    {
+     "id": "F6",
+     "role": "explain",
+     "text": "2000년부터 대학로 공연장에서 선보였고, 처음에는 정종철 혼자 이마만 두드리다 들어갔다.",
+     "scope": {
+      "who": "코너의 전신",
+      "limit": "2000년 대학로"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S6"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://knnews.co.kr/news/articleView.php?idxno=586065",
+     "quote": "'마빡이'의 출연진인 정종철, 박준형, 김시덕, 김대범 등은 미리 대사를 정하지 않는다"
+    },
+    {
+     "id": "S2",
+     "url": "https://www.kyeonggi.com/article/200608290198140",
+     "quote": "코너가 끝날 때까지 줄곧 이마나 몸을 찰싹찰싹 때린다"
+    },
+    {
+     "id": "S3",
+     "url": "https://knnews.co.kr/news/articleView.php?idxno=586065",
+     "quote": "헉헉대며 \"이게 재미있어 보이냐\" \"박수치지 마라."
+    },
+    {
+     "id": "S4",
+     "url": "https://knnews.co.kr/news/articleView.php?idxno=586065",
+     "quote": "동료들이 하나둘씩 등장한다"
+    },
+    {
+     "id": "S5",
+     "url": "https://knnews.co.kr/news/articleView.php?idxno=586065",
+     "quote": "춤에 능숙하지 않은 그는 머리 때리기로 동작을 바꿨고"
+    },
+    {
+     "id": "S6",
+     "url": "https://knnews.co.kr/news/articleView.php?idxno=586065",
+     "quote": "2000년부터 대학로 공연장에서 선을 보였다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "마빡",
+     "빡",
+     "대빡이",
+     "갈빡이",
+     "얼빡이",
+     "골목대장"
+    ],
+    "paraphrase": [
+     "이마를 속되게 이르는 말",
+     "이마빼기",
+     "앞머리통"
+    ],
+    "claims": [
+     "시청률 수치"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 2333,
+   "hash": "7686695d5569ffdb",
+   "grade": 2,
+   "path": "한국 > 한국 지리 > 산·강·호수",
+   "original": {
+    "question": "춘천·양구·인제에 걸쳐 있으며, 소양강댐을 쌓아 생긴 한반도 최대 규모의 호수는 어디일까요?",
+    "answer": "소양호",
+    "also": [],
+    "hint": "‘내륙의 바다’라고도 불리는 이 호수에는 청평사로 가는 유람선이 다닙니다.",
+    "explain": "댐이 생긴 뒤 춘천에는 안개가 잦아졌습니다."
+   },
+   "answerScope": {
+    "kind": "인공호수 이름",
+    "mustDistinguish": [
+     "충주호·파로호 — 다른 댐의 호수",
+     "수풍호 — 한반도 최대(압록강)"
+    ],
+    "finalAnswers": [
+     "소양호"
+    ]
+   },
+   "purpose": "이 답을 알면 춘천에서 배를 타고 청평사로 가는 호수를 말할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "새 글(검수 통과)로 잠금: ‘내륙의 바다’라고도 불리는 이 호수에는 청평사로 가는 유람선이 다닙니다."
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "댐 뒤 춘천의 안개"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "되돌림-문장",
+     "text": "우리나라에서 가장 큰 사력댐을 흙과 돌로 쌓아 만든 인공 호수입니다",
+     "why": "사력댐이 곧 흙과 돌로 쌓은 댐이라 말이 겹치고, 걸린 곳이 아닌 춘천·양구·인제까지 빠져 잠긴 해설의 춘천 안개가 질문과 이어지지 않는다. 원문의 지역을 살리고 댐 이름·한반도 최대만 뺀다",
+     "direction": "지난 새 글: \"우리나라에서 가장 큰 사력댐을 흙과 돌로 쌓아 만든 인공 호수입니다. 저수량이 29억 톤인 이 호수는 어디일까요?\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "흙과 돌로 만든 대한민국에서 가장 큰 사력식 댐으로 생긴 저수량 29억 톤의 인공호수다",
+     "scope": {
+      "who": "대한민국",
+      "limit": "최대라는 말은 \"대한민국의 사력댐\"에만"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "'내륙의 바다'라는 별칭이 있다",
+     "scope": {
+      "who": "이 호수",
+      "limit": "별칭"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "청평사로 가는 유람선이 다닌다",
+     "scope": {
+      "who": "이 호수",
+      "limit": "현재 운항 설명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%86%8C%EC%96%91%EA%B0%95%EB%8C%90&action=raw",
+     "quote": "대한민국에서 가장 큰 사력식댐으로, 저수량이 29억 톤인 인공 호수 '''[[소양호]]'''가 위치해 있다. 다목적 댐 그리고 호수 전체를 한 바퀴 도는 유람선과 청평사로 가는 유람선이 운행되고 있다."
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%86%8C%EC%96%91%ED%98%B8&action=raw",
+     "quote": "‘내륙의 바다’라는 별칭을 가지고 있으며"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "소양호",
+     "소양",
+     "소양강",
+     "소양강댐"
+    ],
+    "paraphrase": [
+     "소양강 댐 호수"
+    ],
+    "claims": [
+     "한반도 최대 호수",
+     "수도권 물 공급만의 고유한 일"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 8966,
+   "hash": "5f29b80d37ecce89",
+   "grade": 1,
+   "path": "한국 > 한국 전통문화·풍습 > 국악·전통 예술",
+   "original": {
+    "question": "제주목과 정의현과 대정현의 성문 앞에 세워졌던 제주 특유의 석상은 무엇일까요?",
+    "answer": "돌하르방",
+    "also": [
+     "옹중석",
+     "벅수머리",
+     "우석목",
+     "무석목"
+    ],
+    "hint": "이름에 들어 있는 제주 방언은 할아버지를 뜻합니다.",
+    "explain": "탐라 역사서에는 이 석상이 ‘옹중석’이라는 이름으로 나옵니다. 지금 익숙한 돌하르방이라는 말이 생긴 것은 20세기 중반입니다."
+   },
+   "answerScope": {
+    "kind": "제주의 석상 이름",
+    "mustDistinguish": [
+     "장승 — 나무·돌 마을 수호상",
+     "동자석 — 무덤 석상"
+    ],
+    "finalAnswers": [
+     "돌하르방",
+     "옹중석",
+     "벅수머리",
+     "우석목",
+     "무석목"
+    ]
+   },
+   "purpose": "이 답을 알면 제주 성문 터에 선 벙거지 쓴 석상을 말할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "제주목·정의현·대정현 성문 앞 제주 특유의 석상"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "옹중석이라는 옛 이름, 지금 이름은 20세기 중반"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-문장",
+     "text": "불룩 튀어나온 눈과 넓적한 주먹코가 눈에 띕니다",
+     "why": "눈이 눈에 띈다로 같은 낱말이 겹쳐 어색하다. 맺는 말만 바꾸면 된다",
+     "direction": "지난 새 글: \"대개 벙거지를 쓰고 두 손을 배 위에 얹고 있습니다. 불룩 튀어나온 눈과 넓적한 주먹코가 눈에 띕니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "대체로 벙거지형 모자를 쓰고 동공 없이 불룩 튀어나온 눈, 크고 넓적한 주먹코에 두 손을 배 위에 얹고 있다",
+     "scope": {
+      "who": "이 석상",
+      "limit": "\"대체로\""
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8F%8C%ED%95%98%EB%A5%B4%EB%B0%A9&action=raw",
+     "quote": "돌하르방은 대체로 벙거지형 모자를 쓰고 있으며 입을 다문체 싱긋 웃는 입과 동공이 없이 불룩 튀어나온 눈, 크고 넓적한 주먹코, 미세하게 웃는 모습, 그리고 양 손은 배 위에 얹어져 있는 모습이다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "돌하르방",
+     "옹중석",
+     "벅수머리",
+     "우석목",
+     "무석목",
+     "하르방",
+     "할아버지",
+     "할방"
+    ],
+    "paraphrase": [
+     "돌로 만든 노인",
+     "제주말로 조부"
+    ],
+    "claims": [
+     "코를 만지면 아들을 낳는다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 11463,
+   "hash": "fb3f83f93f065e3c",
+   "grade": 2,
+   "path": "한국 > 한국 지리 > 행정구역·도시",
+   "original": {
+    "question": "분당·일산·산본·중동·평촌에 각각 조성한 다섯 주택 개발 도시를 한데 묶어 부르는 이름은 무엇일까요?",
+    "answer": "1기 신도시",
+    "also": [
+     "제1기 신도시",
+     "수도권 1기 신도시"
+    ],
+    "hint": "노태우 정부의 ‘주택 200만 호 건설’ 계획과 함께 등장했습니다. 그다음 세대에 속하는 곳으로는 판교와 동탄이 있습니다.",
+    "explain": "1기 신도시는 노태우 정부가 서울 근교의 주택난을 해결하고 집값을 안정시키려고 지었습니다. 1989년에 계획을 발표했고 1992년 말에 입주가 끝났습니다."
+   },
+   "answerScope": {
+    "kind": "신도시 묶음 이름",
+    "mustDistinguish": [
+     "2기 신도시 — 판교·동탄 등",
+     "3기 신도시"
+    ],
+    "finalAnswers": [
+     "1기 신도시",
+     "제1기 신도시",
+     "수도권 1기 신도시"
+    ]
+   },
+   "purpose": "이 답을 알면 분당·일산 재건축 뉴스가 가리키는 도시 묶음을 말할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "분당·일산·산본·중동·평촌 다섯 주택 개발 도시"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "새 글(검수 통과)로 잠금: 노태우 정부의 ‘주택 200만 호 건설’ 계획과 함께 등장했습니다. 그다음 세대에 속하는 곳으로는 판교와 동탄이 있습니다."
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "되돌림",
+     "text": "",
+     "why": "원문으로 돌아갈 수 없는 칸인데 새 글이 더 낫지 않았음",
+     "direction": "지난 새 글: \"정부는 주택난을 해결하고 집값을 안정시키려고 서울 근교에 1기 신도시를 지었습니다. 1989년에 건설 계획을 발표했고 1996년에 입주가 끝났습니다.\" — 다시",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "주택 200만호 건설 계획과 함께 탄생했다",
+     "scope": {
+      "who": "이 다섯 곳",
+      "limit": "노태우 정부"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "판교·동탄 등은 2003년 이후 노무현 정부가 만든 다음 묶음이다",
+     "scope": {
+      "who": "다음 세대 신도시",
+      "limit": "판교·동탄을 견줌으로만. \"2기\"라는 말은 쓰지 않는다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "노태우 정부가 집값 안정과 주택난 해결을 위해 서울 근교에 건설했다",
+     "scope": {
+      "who": "이 다섯 곳",
+      "limit": "목적"
+     },
+     "certainty": "fact",
+     "causal": "문서: 집값 안정과 주택난 해결을 위해",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "1989년 건설계획 발표부터 1996년 입주가 끝났다",
+     "scope": {
+      "who": "이 다섯 곳",
+      "limit": "위키는 92년 말이라 적으나 가름은 1996년"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://search.naver.com/search.naver?where=news&query=1%EA%B8%B0+%EC%8B%A0%EB%8F%84%EC%8B%9C+%EC%A3%BC%ED%83%9D+200%EB%A7%8C%ED%98%B8+%EA%B1%B4%EC%84%A4+%EA%B3%84%ED%9A%8D",
+     "quote": "‘ 주택 200만호 건설 ’ 계획 과 함께 탄생했다."
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=2%EA%B8%B0%20%EC%8B%A0%EB%8F%84%EC%8B%9C&action=raw",
+     "quote": "'''2기 신도시'''는 2003년 [[노무현 정부]]에서 서울 집값의 급등을 막기 위해 건설한 12곳의 신도시이다."
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=1%EA%B8%B0%20%EC%8B%A0%EB%8F%84%EC%8B%9C&action=raw",
+     "quote": "[[노태우 정부]]에서 집값 안정과 주택난 해결을 위해 서울 근교에 건설한 신도시이다."
+    },
+    {
+     "id": "S4",
+     "url": "https://www.sisajournal-e.com/news/articleView.html?idxno=209631",
+     "quote": "신도시는 1989년 건설계획 발표에서부터 1996년 입주가 끝날 때까지"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "1기 신도시",
+     "제1기 신도시",
+     "수도권 1기 신도시",
+     "1기",
+     "일기 신도시",
+     "신도시"
+    ],
+    "paraphrase": [
+     "첫 번째 새 도시",
+     "첫 세대 계획도시"
+    ],
+    "claims": [
+     "1992년 말 입주 완료",
+     "일산만의 녹지를 다섯 곳 특징으로"
+    ]
+   },
+   "short": []
+  }
+ ]
+}
