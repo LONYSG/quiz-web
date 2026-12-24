@@ -1,0 +1,3031 @@
+{
+ "rev": "r4",
+ "batch": "review-06-2",
+ "cards": [
+  {
+   "id": 4108,
+   "newIs": {
+    "hint": "Y",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 4108,
+    "hash": "602dd77b8d239d8d",
+    "grade": 3,
+    "path": "스포츠·게임 > 축구 > 유럽 리그",
+    "original": {
+     "question": "2005년 유럽 챔피언스리그 결승에서 리버풀이 밀란에 전반 0대3으로 뒤졌다가 후반 6분 사이 세 골을 넣고 우승한 경기를 일컫는 말은 무엇일까요?",
+     "answer": "이스탄불의 기적",
+     "also": [],
+     "hint": "승부차기에서 두덱이 셰브첸코의 마지막 킥을 막았습니다.",
+     "explain": "이 경기는 튀르키예에서 처음 열린 유럽 대회 결승이었습니다."
+    },
+    "answerScope": {
+     "kind": "축구 경기의 별칭",
+     "mustDistinguish": [
+      "다른 대역전 경기 — 2005년 리버풀 대 밀란 결승"
+     ],
+     "finalAnswers": [
+      "이스탄불의 기적"
+     ]
+    },
+    "purpose": "이 답을 알면 챔피언스리그 대역전을 말할 때 나오는 경기가 무엇인지 이해할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "2005년 결승, 리버풀 대 밀란, 전반 0대3, 후반 6분 사이 세 골, 우승"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "승부차기 장면은 개최 도시나 별칭으로 이어지지 않는다",
+      "direction": "개최 도시를 도시 이름 없이 지리와 옛 이름으로 짚는다. 별칭이 \"도시 이름+한 낱말\" 꼴임을 말하지 않아도 된다",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "",
+      "why": "개최국 기록만으로는 남는 것이 없다",
+      "direction": "승부가 어떻게 끝났는지와 다섯 번째 우승의 의미로 바꾼다. 원문이 사실로는 맞으므로 더 낫지 않으면 둔다",
+      "uses": [
+       "F4",
+       "F5"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 결승이 열린 곳은 터키의 아타튀르크 올림픽 스타디움이 있는 도시다",
+      "scope": {
+       "who": "2005년 챔피언스리그 결승",
+       "limit": "경기 장소"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "그 개최 도시는 보스포루스 해협을 사이에 두고 걸쳐 있다",
+      "scope": {
+       "who": "개최 도시",
+       "limit": "지리"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "그 개최 도시는 서양에서 1930년대까지 콘스탄티노플이라는 이름으로 가장 흔히 불렸다",
+      "scope": {
+       "who": "개최 도시",
+       "limit": "서양에서 흔히 쓴 이름"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "연장까지 3대3이었고 승부차기에서 리버풀이 3대2로 이겼다. 셰브첸코의 마지막 킥을 두덱이 막았다",
+      "scope": {
+       "who": "이 결승",
+       "limit": "승부차기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "explain",
+      "text": "리버풀의 다섯 번째 유러피언컵 우승이어서 트로피를 영구히 갖게 됐다",
+      "scope": {
+       "who": "리버풀",
+       "limit": "2005년 당시 규정"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S5"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=2005_UEFA_%EC%B1%94%ED%94%BC%EC%96%B8%EC%8A%A4%EB%A6%AC%EA%B7%B8_%EA%B2%B0%EC%8A%B9%EC%A0%84&action=raw",
+      "quote": "[[터키]] [[이스탄불]]에 위치한 [[아타튀르크 올림픽 스타디움]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Istanbul&action=raw",
+      "quote": "straddling the economically significant [[Bosphorus|Bosphorus Strait]]"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Istanbul&action=raw",
+      "quote": "Constantinople remained the most common name for the city in the West until the 1930s"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=2005_UEFA_Champions_League_final&action=raw",
+      "quote": "The score was 3–2 to Liverpool when [[Andriy Shevchenko]]'s penalty was saved by Liverpool goalkeeper [[Jerzy Dudek]]."
+     },
+     {
+      "id": "S5",
+      "url": "https://en.wikipedia.org/w/index.php?title=2005_UEFA_Champions_League_final&action=raw",
+      "quote": "It was Liverpool's fifth European Cup, which meant they were [[European Champion Clubs' Cup#Clubs awarded the trophy permanently|awarded the trophy permanently]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "이스탄불",
+      "기적"
+     ],
+     "paraphrase": [
+      "경기가 열린 도시 이름에 놀라운 일을 뜻하는 말을 붙인 별칭"
+     ],
+     "claims": [
+      "역대 최고의 결승이라는 평가"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 4108,
+    "status": "written",
+    "hint": "결승전은 보스포루스 해협 양쪽에 걸친 튀르키예의 도시에서 열렸습니다. 서양에서는 이 도시를 1930년대까지 주로 콘스탄티노플이라고 불렀습니다.",
+    "explain": "연장전도 3대3으로 끝났습니다. 승부차기에서 두덱이 셰브첸코의 마지막 킥을 막으며 리버풀이 3대2로 이겼습니다. 리버풀은 유러피언컵에서 다섯 번째로 우승해 트로피를 영구 소장하게 됐습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "결승전은 보스포루스 해협 양쪽에 걸친 튀르키예의 도시에서 열렸습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      },
+      {
+       "s": "서양에서는 이 도시를 1930년대까지 주로 콘스탄티노플이라고 불렀습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "연장전도 3대3으로 끝났습니다.",
+       "f": [
+        "F4"
+       ]
+      },
+      {
+       "s": "승부차기에서 두덱이 셰브첸코의 마지막 킥을 막으며 리버풀이 3대2로 이겼습니다.",
+       "f": [
+        "F4"
+       ]
+      },
+      {
+       "s": "리버풀은 유러피언컵에서 다섯 번째로 우승해 트로피를 영구 소장하게 됐습니다.",
+       "f": [
+        "F5"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 2508,
+   "newIs": {
+    "hint": "Y",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2508,
+    "hash": "4a6aa71ff2423a86",
+    "grade": 2,
+    "path": "인문·사회 > 심리학 상식 > 발달·성격 이론",
+    "original": {
+     "question": "로렌츠의 새끼 거위처럼, 태어나 처음 본 알맞은 움직이는 대상을 따라다니게 되는 동물의 학습 현상은 무엇일까요?",
+     "answer": "각인",
+     "also": [
+      "각인 현상"
+     ],
+     "hint": "삶의 특정 발달 단계에 비교적 빠르게 일어나는 학습입니다.",
+     "explain": "로렌츠의 새끼 거위들은 그 자신, 더 정확히는 그가 신은 장화에 반응해 그를 따라다녔습니다."
+    },
+    "answerScope": {
+     "kind": "동물 행동의 학습 현상",
+     "mustDistinguish": [
+      "조건 형성 — 보상 · 반복 없이 특정 시기에 빠르게 생기는가"
+     ],
+     "finalAnswers": [
+      "각인",
+      "각인 현상",
+      "임프린팅",
+      "인상찍히기",
+      "각인 효과"
+     ]
+    },
+    "purpose": "이 답을 알면 새끼 새가 사람이나 기계를 어미처럼 따르는 장면을 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "로렌츠의 새끼 거위, 처음 본 알맞은 움직이는 대상을 따라다니는 학습 현상"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "",
+      "why": "질문의 정의를 되풀이한다",
+      "direction": "비행 기구와 함께 나는 새들의 장면으로 바꾼다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "그 자신, 더 정확히는 그가 신은 장화에 반응해",
+      "why": "번역 투",
+      "direction": "같은 사실을 우리말 어순으로: 새끼들이 따른 것은 로렌츠의 장화였다는 쪽",
+      "uses": [
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이렇게 따르게 된 새들을 초경량 비행기 같은 비행 기구를 따라 날도록 훈련한 일이 있다",
+      "scope": {
+       "who": "사람이 기른 새",
+       "limit": "훈련 사례"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "어미 잃은 캐나다거위에게 초경량 비행기로 이동 경로를 가르친 일이 영화 《Fly Away Home》에 담겼다",
+      "scope": {
+       "who": "빌 리시먼의 거위",
+       "limit": "실화를 바탕으로 한 영화"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "새끼 거위들은 로렌츠 자신, 정확히는 그의 장화를 따랐다",
+      "scope": {
+       "who": "로렌츠의 거위",
+       "limit": "로렌츠의 실험"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Imprinting_(psychology)&action=raw",
+      "quote": "The birds were then trained to fly along with a variety of aircraft, primarily [[ultralight]]s."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Imprinting_(psychology)&action=raw",
+      "quote": "orphaned [[Canada geese]] were trained to their normal migration route by the Canadian ultralight enthusiast [[Bill Lishman]], as shown in the fact-based movie drama ''[[Fly Away Home]]''"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Imprinting_(psychology)&action=raw",
+      "quote": "the goslings would imprint on Lorenz himself (to be more specific, on his wading boots)"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "각인",
+      "임프린팅",
+      "인상찍히기"
+     ],
+     "paraphrase": [
+      "머릿속에 새겨 넣듯 기억하는 일",
+      "도장 찍히듯 남는 학습"
+     ],
+     "claims": [
+      "모든 동물에게 일어난다",
+      "평생 절대 바뀌지 않는다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2508,
+    "status": "written",
+    "hint": "어미를 잃은 캐나다거위들이 초경량 비행기를 따라 날며 이동 경로를 배운 적이 있습니다.",
+    "explain": "로렌츠의 실험에서 새끼 거위들이 졸졸 따라다닌 건 그가 신은 장화였습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "어미를 잃은 캐나다거위들이 초경량 비행기를 따라 날며 이동 경로를 배운 적이 있습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "로렌츠의 실험에서 새끼 거위들이 졸졸 따라다닌 건 그가 신은 장화였습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 6111,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6111,
+    "hash": "81bf07b6322ddddf",
+    "grade": 2,
+    "path": "인문·사회 > 동양사 > 중국 왕조",
+    "original": {
+     "question": "중국 진시황의 무덤 곁에서 발견된, 흙으로 빚은 군사와 말의 무리는 무엇일까요?",
+     "answer": "병마용",
+     "also": [
+      "병마용갱"
+     ],
+     "hint": "가뭄에 우물을 파던 농부들이 흙으로 만든 사람 머리를 찾아냈습니다.",
+     "explain": "땅 밖으로 나온 병마용의 얼굴과 옷에는 아직 알록달록한 색이 남아 있었습니다. 그런데 공기에 닿자 불과 몇 분 만에 색이 들떠 벗겨지는 것도 있었죠."
+    },
+    "answerScope": {
+     "kind": "고대 유물의 이름",
+     "mustDistinguish": [
+      "토우·도용 일반 — 진시황릉 곁의 대규모 병사·말 무리"
+     ],
+     "finalAnswers": [
+      "병마용",
+      "병마용갱",
+      "테라코타 군대"
+     ]
+    },
+    "purpose": "이 답을 알면 진시황릉 곁의 거대한 흙 군대를 가리켜 말할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "진시황 무덤 곁, 흙으로 빚은 군사와 말의 무리"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "발굴 당시 남아 있던 채색과 공기에 닿아 벗겨진 색"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "발견담은 이름으로 이어지지 않는다",
+      "direction": "사람 크기의 병사가 구덩이에 수천 줄지어 선 눈에 보이는 모습으로. 원문보다 낫지 않으면 둔다",
+      "uses": [
+       "F1",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 흙 인형들은 실제 사람 크기로 만들어졌다",
+      "scope": {
+       "who": "발굴된 병사 인형",
+       "limit": "대체로 등신대"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "서로 다른 얼굴을 만들려고 8종류의 틀을 썼다는 연구가 있다",
+      "scope": {
+       "who": "병사 얼굴",
+       "limit": "한 연구 결과"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "세 구덩이에 8천 점이 넘는 병사와 전차, 말이 있는 것으로 추정된다",
+      "scope": {
+       "who": "세 갱도",
+       "limit": "2007년 추정"
+      },
+      "certainty": "estimate",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B3%91%EB%A7%88%EC%9A%A9&action=raw",
+      "quote": "살아있는 듯한 모습의 등신대로 제작되었으며"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B3%91%EB%A7%88%EC%9A%A9&action=raw",
+      "quote": "제각기 다른 얼굴을 위해 8 종류의 틀이 사용되었다고 한다"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Terracotta_Army&action=raw",
+      "quote": "Estimates from 2007 were that the three pits containing the Terracotta Army hold more than 8,000 soldiers"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "병마",
+      "용갱",
+      "테라코타",
+      "군대"
+     ],
+     "paraphrase": [
+      "병사와 말 모양의 순장용 인형",
+      "구운 흙으로 만든 부대"
+     ],
+     "claims": [
+      "얼굴이 모두 실존 병사를 본뜬 것이다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6111,
+    "status": "written",
+    "hint": "병사 인형은 대체로 실제 사람 크기입니다. 구덩이 세 곳에 있는 병사와 말, 전차를 모두 합치면 8천 점이 넘을 것으로 추정됩니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "병사 인형은 대체로 실제 사람 크기입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "구덩이 세 곳에 있는 병사와 말, 전차를 모두 합치면 8천 점이 넘을 것으로 추정됩니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 8821,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 8821,
+    "hash": "8a4f5ef81b070019",
+    "grade": 3,
+    "path": "인문·사회 > 신화 > 그리스·로마 신화",
+    "original": {
+     "question": "그리스 신화 속 저승의 강 가운데 신들이 가장 엄숙한 맹세를 할 때 그 물을 걸었던 강은 어디일까요?",
+     "answer": "스틱스강",
+     "also": [
+      "스틱스",
+      "스튁스",
+      "스튁스강"
+     ],
+     "hint": "《일리아스》와 《오디세이아》에서도 이 물에 거는 맹세를 가장 두려운 맹세로 여겼습니다.",
+     "explain": "스틱스는 저승의 강인 동시에 여신이었습니다. 티탄과 싸울 때 그 여신이 제우스 편에 섰고, 제우스는 그 공을 기려 신들이 가장 엄숙한 맹세를 할 때 스틱스의 물을 걸게 했습니다."
+    },
+    "answerScope": {
+     "kind": "그리스 신화의 저승 강",
+     "mustDistinguish": [
+      "아케론·레테·코키토스·플레게톤 — 신들의 맹세를 거는 강"
+     ],
+     "finalAnswers": [
+      "스틱스강",
+      "스틱스",
+      "스튁스",
+      "스튁스강"
+     ]
+    },
+    "purpose": "이 답을 알면 아킬레우스 이야기와 신들의 맹세에 나오는 강을 알아들을 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "저승의 강 가운데 신들이 가장 엄숙한 맹세에 건 강"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "강이자 여신, 티탄 전쟁에서 제우스 편, 그 공으로 맹세의 물이 됨"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "",
+      "why": "맹세 이야기를 되풀이한다",
+      "direction": "아기를 강물에 담근 장면과 발뒤꿈치로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "어머니 테티스가 갓난 아킬레우스를 불사의 몸으로 만들려고 이 강에 담갔다는 이야기가 있다",
+      "scope": {
+       "who": "아킬레우스",
+       "limit": "후대 전승(1세기 스타티우스부터 전함)"
+      },
+      "certainty": "legend",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "그때 손에 잡힌 발뒤꿈치만 물에 닿지 않아 약점이 됐다는 전승에서 아킬레스건이라는 말이 나왔다",
+      "scope": {
+       "who": "아킬레우스",
+       "limit": "후대 전승"
+      },
+      "certainty": "legend",
+      "causal": "문서: 잡힌 부분이 물에 닿지 않아 약점으로 남았다",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Achilles&action=raw",
+      "quote": "when his mother Thetis dipped him in the river [[Styx]] as an infant, she held him by one of his heels"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%84%ED%82%AC%EB%A0%88%EC%9A%B0%EC%8A%A4&action=raw",
+      "quote": "이 전설에서 치명적인 약점을 뜻하는 아킬레스건이라는 단어가 유래했다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "스틱스",
+      "스튁스"
+     ],
+     "paraphrase": [
+      "증오라는 뜻을 가진 이름의 강"
+     ],
+     "claims": [
+      "호메로스가 아킬레우스를 강에 담갔다고 썼다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 8821,
+    "status": "written",
+    "hint": "어머니가 아기 아킬레우스를 이 강에 담갔을 때, 손으로 쥔 발뒤꿈치만 물에 닿지 않아 약점이 됐다고 전해집니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "어머니가 아기 아킬레우스를 이 강에 담갔을 때, 손으로 쥔 발뒤꿈치만 물에 닿지 않아 약점이 됐다고 전해집니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 3771,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 3771,
+    "hash": "e23dc08f361a55eb",
+    "grade": 3,
+    "path": "인문·사회 > 신화 > 동양·기타 신화",
+    "original": {
+     "question": "힌두교에서 비슈누가 타고 다니는 새들의 왕으로, 뱀의 무리 나가의 천적인 신화 속 존재는 무엇일까요?",
+     "answer": "가루다",
+     "also": [
+      "가루라"
+     ],
+     "hint": "태국 왕실의 문장에도 그 모습이 쓰입니다.",
+     "explain": "어머니를 노예로 삼은 나가들에게서 어머니를 구하려 신들의 불사 감로를 가져왔다는 이야기가 '마하바라타'에 전합니다."
+    },
+    "answerScope": {
+     "kind": "힌두 신화의 새",
+     "mustDistinguish": [
+      "가릉빈가·피닉스 — 비슈누의 탈것, 나가의 천적"
+     ],
+     "finalAnswers": [
+      "가루다",
+      "가루라",
+      "금시조",
+      "묘시조"
+     ]
+    },
+    "purpose": "이 답을 알면 동남아 문장과 신화에 나오는 거대한 새를 알아볼 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "비슈누의 탈것, 새들의 왕, 나가의 천적"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "태국 왕실 문장"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "'마하바라타'에 전합니다",
+      "why": "주어와 서술어가 어긋난다",
+      "direction": "\"…이야기가 《마하바라타》에 실려 있습니다/전해집니다\" 꼴로. 내용은 원문 그대로",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "어머니 비나타는 내기에서 속아 져 카드루의 노예가 됐다",
+      "scope": {
+       "who": "비나타",
+       "limit": "신화 속 이야기"
+      },
+      "certainty": "legend",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "어머니를 풀어 달라고 하자 뱀 형제들은 하늘의 감로(암리타)를 요구했다",
+      "scope": {
+       "who": "가루다와 나가",
+       "limit": "신화 속 이야기"
+      },
+      "certainty": "legend",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "가루다의 전설은 늦은 베다 시대 시를 바탕으로 《마하바라타》에 더 긴 형태로 실려 있다",
+      "scope": {
+       "who": "가루다 전설",
+       "limit": "마하바라타의 판"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Garuda&action=raw",
+      "quote": "After losing a bet to Kadru through trickery, Vinata was forced to become her slave."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Garuda&action=raw",
+      "quote": "Garuda later asked his brothers to free his mother from her slavery, to which they demanded Amrita from heaven."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Garuda&action=raw",
+      "quote": "provides the basis for a later, expanded version which appears within the"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "가루다",
+      "가루라",
+      "금시조",
+      "묘시조"
+     ],
+     "paraphrase": [
+      "황금 날개의 새라는 이름"
+     ],
+     "claims": [
+      "인도네시아 국장과의 관계를 이 재료로 말하기"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 3771,
+    "status": "written",
+    "explain": "《마하바라타》에는 가루다의 어머니가 내기에서 속아 노예가 됐다는 이야기가 실려 있습니다. 가루다가 어머니를 풀어 달라고 하자 뱀 형제들은 하늘의 감로인 암리타를 요구했다고 전해집니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "《마하바라타》에는 가루다의 어머니가 내기에서 속아 노예가 됐다는 이야기가 실려 있습니다.",
+       "f": [
+        "F1",
+        "F3"
+       ]
+      },
+      {
+       "s": "가루다가 어머니를 풀어 달라고 하자 뱀 형제들은 하늘의 감로인 암리타를 요구했다고 전해집니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 6109,
+   "newIs": {
+    "hint": "X",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6109,
+    "hash": "6438ea86d9244658",
+    "grade": 3,
+    "path": "인문·사회 > 동양사 > 중국 왕조",
+    "original": {
+     "question": "한 무제의 명으로 서역에 다녀와 동서 교역로가 열리는 데 기여한 한나라 사신은 누구일까요?",
+     "answer": "장건",
+     "also": [],
+     "hint": "백 명 남짓한 일행 가운데 그와 감보 두 사람만 돌아왔습니다.",
+     "explain": "박트리아에서 쓰촨의 베를 발견하고, 그 동남쪽에 인도가 있다고 알렸습니다."
+    },
+    "answerScope": {
+     "kind": "한나라의 인물",
+     "mustDistinguish": [
+      "반초·감영 — 한 무제 때 처음 서역에 간 사신"
+     ],
+     "finalAnswers": [
+      "장건"
+     ]
+    },
+    "purpose": "이 답을 알면 비단길이 어떻게 열렸는지 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "한 무제의 명, 서역에 다녀온 한나라 사신, 동서 교역로"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "일행 수와 동행은 답으로 이어지지 않는다",
+      "direction": "비단길을 연 인물로 꼽힌다는 것과 흉노에 13년 붙잡혔던 일로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "박트리아에서 쓰촨의 베를 발견하고",
+      "why": "주어가 없다",
+      "direction": "\"장건은\"을 세워 같은 사실을 쓴다. 인도가 그 방향에 있다고 알린 원문 사실은 살린다",
+      "uses": [
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "월지와 동맹을 맺으러 가다가 흉노에게 붙잡혀 13년 동안 억류됐다",
+      "scope": {
+       "who": "첫 번째 서역행",
+       "limit": "영어 문서의 13년"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "오늘날 비단길(실크로드)을 만든 여정으로 꼽힌다",
+      "scope": {
+       "who": "그의 서역행",
+       "limit": "후대의 평가"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "장건은 서역에서 촉(쓰촨)의 대나무와 옷감을 보고 인도 상인에게서 샀다는 말을 들었다",
+      "scope": {
+       "who": "장건",
+       "limit": "서역 여행 중"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Zhang_Qian&action=raw",
+      "quote": "captured him (as well as Ganfu) and enslaved him for thirteen years"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Zhang_Qian&action=raw",
+      "quote": "This trip created the [[Silk Road]]"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9E%A5%EA%B1%B4&action=raw",
+      "quote": "촉(사천) 명산의 대나무와 옷감을 현지 사람이 가지고 있는 것을 보고"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "장건"
+     ],
+     "paraphrase": [
+      "張騫의 뜻풀이"
+     ],
+     "claims": [
+      "포도·석류 따위를 그가 직접 들여왔다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6109,
+    "status": "written",
+    "hint": "월지와 동맹을 맺으러 가던 길에 흉노에 붙잡혀 13년 동안 갇혀 지냈습니다.",
+    "explain": "장건은 서역에서 촉(쓰촨) 지방의 대나무와 옷감을 보았습니다. 현지 사람은 둘 다 인도 상인에게서 샀다고 했습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "월지와 동맹을 맺으러 가던 길에 흉노에 붙잡혀 13년 동안 갇혀 지냈습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "장건은 서역에서 촉(쓰촨) 지방의 대나무와 옷감을 보았습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "현지 사람은 둘 다 인도 상인에게서 샀다고 했습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 6796,
+   "newIs": {
+    "hint": "Y",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6796,
+    "hash": "1ad10a87a1b20cc6",
+    "grade": 2,
+    "path": "인문·사회 > 동양사 > 중국 왕조",
+    "original": {
+     "question": "후한 말 중국 북부를 장악해 위나라의 기틀을 닦고, 적벽대전에서는 유비·손권 연합군에 패한 인물은 누구일까요?",
+     "answer": "조조",
+     "also": [
+      "조맹덕",
+      "위무제",
+      "맹덕",
+      "위 무왕"
+     ],
+     "hint": "무덤에 귀중품과 금, 옥을 넣지 말라고 지시했습니다.",
+     "explain": "그의 것으로 여겨지는 무덤은 허난성 안양현에서 발견됐습니다. 2006년 가마터 일꾼들이 벽돌 만들 흙을 파다가 찾았지만 처음에는 알려지지 않았습니다."
+    },
+    "answerScope": {
+     "kind": "삼국시대 인물",
+     "mustDistinguish": [
+      "유비·손권·사마의 — 화북 장악, 적벽 패배"
+     ],
+     "finalAnswers": [
+      "조조",
+      "조맹덕",
+      "위무제",
+      "맹덕",
+      "위 무왕"
+     ]
+    },
+    "purpose": "이 답을 알면 삼국지 이야기와 계륵이라는 말의 주인공을 알 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "후한 말 화북 장악, 위나라 기틀, 적벽에서 패배"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "유언 일화는 답으로 데려가지 않는다",
+      "direction": "계륵 일화로. 소설 속 악역 인상을 곁들여도 된다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "",
+      "why": "무덤 발견 뒷이야기뿐이다",
+      "direction": "병법 주석과 시인이라는 다른 얼굴로",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "먹자니 살이 없고 버리기는 아까운 \"계륵\"이라는 말은 유비와 한중을 다투던 이 인물의 암호에서 나왔다",
+      "scope": {
+       "who": "조조",
+       "limit": "《후한서》 양수전의 일화"
+      },
+      "certainty": "legend",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "《삼국지연의》에서는 악인의 모습으로 그려진다",
+      "scope": {
+       "who": "조조",
+       "limit": "소설 속 인물상"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "그는 뛰어난 시인이기도 했고 두 아들 조비·조식도 시인이었다",
+      "scope": {
+       "who": "조조와 아들들",
+       "limit": "문학사 평가"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "《손자병법》에 주석을 달았다",
+      "scope": {
+       "who": "조조",
+       "limit": "현전하는 주석"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B3%84%EB%A5%B5&action=raw",
+      "quote": "조조는 단지 계륵이라고만 할 뿐"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A1%B0%EC%A1%B0&action=raw",
+      "quote": "악인(惡人)의 상으로 그려지고 있다"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Cao_Cao&action=raw",
+      "quote": "Cao Cao was an accomplished poet, as were his sons Cao Pi and [[Cao Zhi]]."
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Cao_Cao&action=raw",
+      "quote": "annotating Sun Tzu's ''[[The Art of War]],''"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "조조",
+      "맹덕",
+      "위무제",
+      "위 무왕"
+     ],
+     "paraphrase": [
+      "자기 말 하면 온다는 속담의 주인공"
+     ],
+     "claims": [
+      "2006년 무덤 발견 연도(문서끼리 다름)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6796,
+    "status": "written",
+    "hint": "《삼국지연의》에서는 악인으로 그려집니다. 유비와 한중을 두고 다툴 때 ‘계륵’을 암호로 썼다고 전해집니다.",
+    "explain": "조조는 《손자병법》에 주석을 달았고, 뛰어난 시인이기도 했습니다. 두 아들 조비와 조식도 시인이었습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "《삼국지연의》에서는 악인으로 그려집니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "유비와 한중을 두고 다툴 때 ‘계륵’을 암호로 썼다고 전해집니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "조조는 《손자병법》에 주석을 달았고, 뛰어난 시인이기도 했습니다.",
+       "f": [
+        "F3",
+        "F4"
+       ]
+      },
+      {
+       "s": "두 아들 조비와 조식도 시인이었습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 9339,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9339,
+    "hash": "f2d4eaafb571c533",
+    "grade": 3,
+    "path": "인문·사회 > 신화 > 그리스·로마 신화",
+    "original": {
+     "question": "고대 그리스에서 아폴론 신전의 여사제를 통해 내려졌던 가장 중요한 신탁은 무엇일까요?",
+     "answer": "델포이 신탁",
+     "also": [
+      "델포이의 신탁"
+     ],
+     "hint": "아폴론의 뜻을 전하던 곳에는 땅의 배꼽을 뜻하는 옴파로스가 놓여 있었습니다.",
+     "explain": "리디아 왕 크로이소스가 페르시아의 키루스를 공격할지 신에게 물었다는 이야기가 전해집니다. 큰 나라를 무너뜨릴 것이라는 답을 들었지만, 이어진 싸움에서 공격받은 쪽은 리디아였습니다."
+    },
+    "answerScope": {
+     "kind": "고대 그리스의 신탁소 · 신탁",
+     "mustDistinguish": [
+      "도도나 신탁 — 아폴론 신전 여사제"
+     ],
+     "finalAnswers": [
+      "델포이 신탁",
+      "델포이의 신탁"
+     ]
+    },
+    "purpose": "이 답을 알면 고대 그리스의 중대 결정에 나오는 신탁을 알 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "explain"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "아폴론 신전 여사제를 통해 내려진 가장 중요한 신탁"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "땅의 배꼽 옴파로스"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "사실",
+      "text": "공격받은 쪽은 리디아",
+      "why": "먼저 공격한 쪽은 크로이소스다",
+      "direction": "크로이소스가 먼저 쳐들어갔고 무너진 큰 나라는 자기 리디아였다는 흐름으로",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "크로이소스가 신탁에 묻고 큰 나라를 무너뜨릴 것이라는 답을 들었다는 이야기는 헤로도토스가 전하며 전설일 가능성이 있다",
+      "scope": {
+       "who": "크로이소스",
+       "limit": "헤로도토스의 이야기"
+      },
+      "certainty": "legend",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "크로이소스가 먼저 페르시아 쪽 프테리아를 공격했다",
+      "scope": {
+       "who": "크로이소스",
+       "limit": "전쟁의 시작"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "키루스가 맞서 잇따라 이긴 뒤 수도 사르디스를 점령해 리디아 왕국이 끝났다",
+      "scope": {
+       "who": "리디아",
+       "limit": "전쟁의 결과"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Croesus&action=raw",
+      "quote": "In a likely legendary event recounted by Herodotus, Croesus responded by consulting the oracle of Delphi"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Croesus&action=raw",
+      "quote": "Croesus first attacked [[Pteria (Cappadocia)|Pteria]]"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Croesus&action=raw",
+      "quote": "before capturing the capital Sardis, bringing the Lydian kingdom to an end."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "델포이",
+      "델피"
+     ],
+     "paraphrase": [
+      "아폴론의 으뜸 신탁소가 있던 고장의 말씀"
+     ],
+     "claims": [
+      "신탁이 리디아의 멸망을 분명히 예언했다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9339,
+    "status": "written",
+    "explain": "헤로도토스의 기록에는 리디아 왕 크로이소스가 델포이에서 큰 나라를 무너뜨릴 것이라는 신탁을 받았다는 이야기가 있습니다. 크로이소스가 먼저 페르시아를 공격했지만 키루스가 반격해 리디아의 수도를 점령했습니다. 무너진 큰 나라는 크로이소스의 왕국인 리디아였습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "헤로도토스의 기록에는 리디아 왕 크로이소스가 델포이에서 큰 나라를 무너뜨릴 것이라는 신탁을 받았다는 이야기가 있습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "크로이소스가 먼저 페르시아를 공격했지만 키루스가 반격해 리디아의 수도를 점령했습니다.",
+       "f": [
+        "F2",
+        "F3"
+       ]
+      },
+      {
+       "s": "무너진 큰 나라는 크로이소스의 왕국인 리디아였습니다.",
+       "f": [
+        "F1",
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ]
+  },
+  {
+   "id": 6752,
+   "newIs": {
+    "hint": "X",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6752,
+    "hash": "99bce615f9f2c25c",
+    "grade": 3,
+    "path": "인문·사회 > 심리학 상식 > 심리학자·유명 실험",
+    "original": {
+     "question": "프로이트와 갈라선 뒤 분석심리학을 세우고 ‘집단 무의식’ 개념을 제시한 스위스 정신의학자는 누구일까요?",
+     "answer": "융",
+     "also": [
+      "카를 융",
+      "칼 융",
+      "칼 구스타프 융",
+      "카를 구스타프 융"
+     ],
+     "hint": "볼링겐에 탑을 짓고 건물을 덧붙이며 ‘건축 만다라’를 만들어 갔습니다.",
+     "explain": "박사 논문에서는 강신술과 젊은 영매를 다뤘습니다. 그는 사촌 헬레네 프라이스베르크의 강령회에도 드나들었습니다."
+    },
+    "answerScope": {
+     "kind": "심리학자",
+     "mustDistinguish": [
+      "프로이트·아들러 — 분석심리학, 집단 무의식"
+     ],
+     "finalAnswers": [
+      "융",
+      "카를 융",
+      "칼 융",
+      "칼 구스타프 융",
+      "카를 구스타프 융"
+     ]
+    },
+    "purpose": "이 답을 알면 내향·외향이나 페르소나 같은 말의 뿌리를 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "프로이트와 결별, 분석심리학, 집단 무의식, 스위스 정신의학자"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "생애 일화는 답으로 이어지지 않는다",
+      "direction": "MBTI의 바탕, 내향·외향으로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "",
+      "why": "곁가지이고 문장 사이가 끊긴다",
+      "direction": "원형과 페르소나 · 그림자로",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "MBTI는 이 사람이 1921년에 낸 《심리 유형》에서 영감을 받아 만들어졌다",
+      "scope": {
+       "who": "MBTI",
+       "limit": "영감의 출처(이 사람이 만든 검사는 아님)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "내향성과 외향성이라는 개념을 만든 것으로 알려져 있다",
+      "scope": {
+       "who": "융",
+       "limit": "심리학 개념"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "집단 무의식 속의 보편적 심상을 원형이라 불렀고 신화와 예술에 되풀이해 나타난다고 보았다",
+      "scope": {
+       "who": "융의 이론",
+       "limit": "이론상 주장"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "대표 원형으로 페르소나, 그림자, 아니마·아니무스가 꼽힌다",
+      "scope": {
+       "who": "융의 이론",
+       "limit": "대표 예"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Myers%E2%80%93Briggs_Type_Indicator&action=raw",
+      "quote": "inspired by Swiss psychiatrist [[Carl Jung]]'s 1921 book ''[[Psychological Types]]''"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Carl_Jung&action=raw",
+      "quote": "and [[extraversion and introversion]]."
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B9%B4%EB%A5%BC_%EC%9C%B5&action=raw",
+      "quote": "원형들은 인류 역사의 산물인 신화, 민속, 예술 등에서 보편적이고 공통적으로 나타나는 반복적인 주제를 재현한다"
+     },
+     {
+      "id": "S4",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B9%B4%EB%A5%BC_%EC%9C%B5&action=raw",
+      "quote": "대표적인 원형으로 페르소나, 남성 속의 여성성(아니마), 여성 속의 남성성(아니무스), 그림자, 자기 등이 있다."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "융",
+      "Jung"
+     ],
+     "paraphrase": [
+      "분석심리학의 창시자"
+     ],
+     "claims": [
+      "MBTI를 그가 만들었다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6752,
+    "status": "written",
+    "hint": "내향성과 외향성이라는 개념을 만든 인물로 알려져 있습니다. MBTI를 만든 사람들은 그의 책 《심리 유형》에서 영감을 받았습니다.",
+    "explain": "융은 인류의 집단 무의식에 공통으로 나타나는 이미지를 ‘원형’이라 불렀습니다. 그는 페르소나와 그림자 같은 원형이 신화와 예술에 되풀이해 나타난다고 보았습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "내향성과 외향성이라는 개념을 만든 인물로 알려져 있습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "MBTI를 만든 사람들은 그의 책 《심리 유형》에서 영감을 받았습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "융은 인류의 집단 무의식에 공통으로 나타나는 이미지를 ‘원형’이라 불렀습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "그는 페르소나와 그림자 같은 원형이 신화와 예술에 되풀이해 나타난다고 보았습니다.",
+       "f": [
+        "F3",
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 1893,
+   "newIs": {
+    "hint": "X",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1893,
+    "hash": "e661ed8fc59cfe2a",
+    "grade": 3,
+    "path": "인문·사회 > 심리학 상식 > 심리학자·유명 실험",
+    "original": {
+     "question": "좌우 대칭 잉크 얼룩이 무엇처럼 보이는지 자유롭게 답하게 하는 성격검사는 무엇일까요?",
+     "answer": "로르샤흐 검사",
+     "also": [
+      "로르샤하 검사",
+      "로르샤흐 잉크 반점 검사",
+      "로샤 검사",
+      "로르샤흐 테스트"
+     ],
+     "hint": "무채색 그림 5장과 유채색 그림 5장, 모두 10장을 사용합니다.",
+     "explain": "2009년 영어 위키백과에 원본 도판과 해석이 실리자 심리학계에서 논란이 일었습니다."
+    },
+    "answerScope": {
+     "kind": "성격검사",
+     "mustDistinguish": [
+      "주제통각검사(TAT) — 그림이 아니라 잉크 얼룩"
+     ],
+     "finalAnswers": [
+      "로르샤흐 검사",
+      "로르샤하 검사",
+      "로르샤흐 잉크 반점 검사",
+      "로샤 검사",
+      "로르샤흐 테스트"
+     ]
+    },
+    "purpose": "이 답을 알면 얼룩 그림을 보여 주는 심리검사 장면을 알아볼 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "좌우 대칭 잉크 얼룩이 무엇처럼 보이는지 자유롭게 답하는 성격검사"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "장수와 색 구성은 아는 사람만 잇는다",
+      "direction": "《왓치맨》의 가면 장면으로. 인물 이름은 쓰지 않는다",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "",
+      "why": "도판 공개 논란만 있다",
+      "direction": "답의 내용보다 어느 부분 · 형태 · 색을 보고 그렇게 답했는지를 본다는 쪽으로",
+      "uses": [
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "만화 《왓치맨》에는 이 검사의 얼룩을 본뜬, 모양이 계속 바뀌는 가면을 쓴 인물이 나온다",
+      "scope": {
+       "who": "《왓치맨》의 한 인물",
+       "limit": "작품 속 설정. 인물 이름은 말하지 않는다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "1921년 이 검사를 만든 사람의 성이 그대로 검사 이름이 됐다",
+      "scope": {
+       "who": "검사 이름",
+       "limit": "만든 이의 성. 그 성은 말하지 않는다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "무엇을 보았는지보다 어느 부분을 보고, 형태나 색 가운데 무엇에 끌렸는지가 더 중요하게 여겨지곤 한다",
+      "scope": {
+       "who": "해석 방식",
+       "limit": "자주 그렇게 여겨지나 반대 증거도 있음"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Rorschach_(character)&action=raw",
+      "quote": "His mask displays a constantly morphing inkblot"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Rorschach_test&action=raw",
+      "quote": "created the inkblot test in 1921."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Rorschach_test&action=raw",
+      "quote": "is often considered more important than content, although there is contrasting evidence."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "로르샤흐",
+      "로르샤하",
+      "로샤",
+      "Rorschach"
+     ],
+     "paraphrase": [
+      "만든 스위스 의사의 이름을 그대로 부르는 것"
+     ],
+     "claims": [
+      "성격을 정확히 알아낸다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1893,
+    "status": "written",
+    "hint": "만화 《왓치맨》에는 이 검사의 얼룩을 본뜬 가면을 쓴 인물이 나옵니다. 가면 위의 얼룩은 모양이 계속 바뀝니다.",
+    "explain": "로르샤흐 검사를 해석할 때는 얼룩의 어느 부분을 봤는지, 모양과 색 중 무엇에 눈길이 갔는지를 살핍니다. 이런 단서를 답의 내용보다 더 중요하게 보기도 합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "만화 《왓치맨》에는 이 검사의 얼룩을 본뜬 가면을 쓴 인물이 나옵니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "가면 위의 얼룩은 모양이 계속 바뀝니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "로르샤흐 검사를 해석할 때는 얼룩의 어느 부분을 봤는지, 모양과 색 중 무엇에 눈길이 갔는지를 살핍니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "이런 단서를 답의 내용보다 더 중요하게 보기도 합니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 1864,
+   "newIs": {
+    "question": "X",
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1864,
+    "hash": "2965ac6e589a8813",
+    "grade": 1,
+    "path": "인문·사회 > 정치·법 상식 > 정치 체제·기구",
+    "original": {
+     "question": "대통령이 행정부를 이끌며 입법부와 독립된 권한과 보장된 임기를 갖는 정부 형태는 무엇일까요?",
+     "answer": "대통령제",
+     "also": [
+      "대통령 중심제",
+      "대통령 책임제"
+     ],
+     "hint": "한 사람이 국가원수와 행정부 수반의 권한을 함께 가집니다.",
+     "explain": "직접적인 기원은 미국으로, 1787년 필라델피아 헌법회의에서 발전시킨 형태입니다."
+    },
+    "answerScope": {
+     "kind": "정부 형태",
+     "mustDistinguish": [
+      "의원내각제 — 의회가 내각을 불신임할 수 있는가",
+      "이원집정부제 — 총리와 권한을 나누는가"
+     ],
+     "finalAnswers": [
+      "대통령제",
+      "대통령 중심제",
+      "대통령 책임제"
+     ]
+    },
+    "purpose": "이 답을 알면 의회와 행정부가 따로 뽑히고 따로 버티는 구조를 설명할 수 있다",
+    "rewrite": [
+     "question",
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "explain",
+      "keepsWhat": "직접 기원은 미국, 1787년 필라델피아 헌법회의"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "Q9",
+      "text": "대통령이 행정부를 이끌며",
+      "why": "\"대통령\"에 \"제\"만 붙이면 답이다",
+      "direction": "그 직함 글자를 쓰지 않고 의회와 따로 뽑는 최고 책임자가 임기를 보장받고 행정부를 이끄는 형태로 묻는다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "",
+      "why": "질문을 권한 말로 다시 풀었다",
+      "direction": "거부권 같은 쓰이는 장면으로. 직함 글자는 쓰지 않는다",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "question",
+      "text": "국민 선거로 뽑히는 기관이 의회와 행정부 최고 책임자 둘이다",
+      "scope": {
+       "who": "이 정부 형태",
+       "limit": "원칙"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "question",
+      "text": "최고 책임자는 의회의 신임과 관계없이 임기 동안 재직한다",
+      "scope": {
+       "who": "이 정부 형태",
+       "limit": "원칙. 탄핵 같은 예외는 별도"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "행정부 수반이 의회가 만든 법안에 거부권을 행사할 수 있는 경우가 있다",
+      "scope": {
+       "who": "이 형태의 수반",
+       "limit": "나라마다 다를 수 있음(may)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "hint",
+      "text": "브라질은 군주제를 지낸 뒤 1889년에 이 형태를 택했다",
+      "scope": {
+       "who": "브라질",
+       "limit": "한 나라의 사례"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8C%80%ED%86%B5%EB%A0%B9%EC%A0%9C&action=raw",
+      "quote": "국민에 의한 선거로 구성되는 기관이 의회와 대통령이므로"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8C%80%ED%86%B5%EB%A0%B9%EC%A0%9C&action=raw",
+      "quote": "임기가 보장되어 의회의 신임 여부와 관계없이 재직하므로"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Presidential_system&action=raw",
+      "quote": "may have the power to challenge legislation through a [[veto]]"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Presidential_system&action=raw",
+      "quote": "[[Proclamation of the Republic (Brazil)|adopted]] the presidential system in 1889"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "대통령"
+     ],
+     "paraphrase": [
+      "백악관 주인이 이끄는 제도",
+      "Presidency를 옮긴 말"
+     ],
+     "claims": [
+      "모든 나라에서 거부권이 있다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1864,
+    "status": "written",
+    "question": "국민이 의회와 행정부 최고 책임자를 따로 뽑습니다. 이 책임자가 의회의 신임을 잃어도 원칙적으로 임기를 채우는 정부 형태는 무엇일까요?",
+    "hint": "나라에 따라서는 의회가 통과시킨 법안에 행정부 수반이 거부권을 행사할 수 있습니다.",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "국민이 의회와 행정부 최고 책임자를 따로 뽑습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "이 책임자가 의회의 신임을 잃어도 원칙적으로 임기를 채우는 정부 형태는 무엇일까요?",
+       "f": [
+        "F2"
+       ]
+      }
+     ],
+     "hint": [
+      {
+       "s": "나라에 따라서는 의회가 통과시킨 법안에 행정부 수반이 거부권을 행사할 수 있습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 3150,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 3150,
+    "hash": "eb9b5e94863edb1f",
+    "grade": 3,
+    "path": "인문·사회 > 정치·법 상식 > 국제기구·조약",
+    "original": {
+     "question": "네덜란드 헤이그에서 국가 사이의 법적 분쟁을 재판하는 유엔의 사법 기관은 무엇일까요?",
+     "answer": "국제사법재판소",
+     "also": [
+      "ICJ",
+      "아이시제이",
+      "국제법원"
+     ],
+     "hint": "유엔의 여섯 주요 기관 가운데 하나로, 평화궁에 자리하고 있습니다.",
+     "explain": "국제사법재판소는 국가 간 분쟁을 다룹니다. 개인을 소추하는 국제형사재판소와는 별개의 기관입니다."
+    },
+    "answerScope": {
+     "kind": "국제 재판 기관",
+     "mustDistinguish": [
+      "국제형사재판소(ICC) — 개인이 아니라 국가 간 분쟁",
+      "상설중재재판소 — 유엔의 사법 기관인가"
+     ],
+     "finalAnswers": [
+      "국제사법재판소",
+      "ICJ",
+      "아이시제이",
+      "국제법원",
+      "세계 법원"
+     ]
+    },
+    "purpose": "이 답을 알면 나라끼리의 영토 다툼을 법으로 가리자는 뉴스를 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "헤이그에서 국가 간 법적 분쟁을 재판하는 유엔 사법 기관"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "국가 간 분쟁을 다루며 개인을 소추하는 국제형사재판소와 별개"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "",
+      "why": "질문을 되풀이하고 평화궁은 아는 사람만 잇는다",
+      "direction": "독도를 여기로 가져가자는 일본의 제안 장면으로. 원문보다 낫지 않으면 둔다",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "일본은 1954년부터 독도 문제를 이곳에 맡기자고 제안했고 한국은 거부해 왔다",
+      "scope": {
+       "who": "독도 문제",
+       "limit": "일본의 제안과 한국의 거부. 재판이 열린 적은 없다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "재판관 15명이 9년 임기로 일한다",
+      "scope": {
+       "who": "이 재판소",
+       "limit": "현행 구성"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A6%AC%EC%95%99%EC%BF%A0%EB%A5%B4_%EC%95%94%EC%B4%88_%EB%B6%84%EC%9F%81&action=raw",
+      "quote": "독도 영유권에 관한 문제를 국제사법재판소에 회부할 것을 제안하고 있으나 한국이 이를 거부한다"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=International_Court_of_Justice&action=raw",
+      "quote": "comprises a panel of 15 judges"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "국제사법",
+      "재판소",
+      "ICJ",
+      "아이시제이",
+      "국제법원",
+      "세계 법원"
+     ],
+     "paraphrase": [
+      "나라끼리의 다툼을 가리는 지구촌의 법정"
+     ],
+     "claims": [
+      "이 재판소가 독도 사건을 재판했다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 3150,
+    "status": "written",
+    "hint": "일본은 독도 문제를 이곳에 맡기자고 제안했고, 한국은 거부해 왔습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "일본은 독도 문제를 이곳에 맡기자고 제안했고, 한국은 거부해 왔습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 6391,
+   "newIs": {
+    "question": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6391,
+    "hash": "839564a7a2cfe59c",
+    "grade": 3,
+    "path": "인문·사회 > 정치·법 상식 > 헌법·법 개념",
+    "original": {
+     "question": "1804년 프랑스에서 여러 지역에 흩어져 있던 법을 하나로 정리해 근대 민법의 본보기가 된 법전은 무엇일까요?",
+     "answer": "나폴레옹 법전",
+     "also": [
+      "프랑스 민법전",
+      "나폴레옹 민법전"
+     ],
+     "hint": "코르시카 출신 군인으로 프랑스 황제에 오른 인물의 이름이 붙어 있습니다.",
+     "explain": "소설가 스탕달은 이 법전의 꾸밈없는 문체를 글쓰기의 본보기로 삼았다고 합니다. 법률 문장이 문학의 본보기가 된 셈입니다."
+    },
+    "answerScope": {
+     "kind": "법전 이름",
+     "mustDistinguish": [
+      "함무라비·로마법대전 — 1804년 제정"
+     ],
+     "finalAnswers": [
+      "나폴레옹 법전",
+      "프랑스 민법전",
+      "나폴레옹 민법전"
+     ]
+    },
+    "purpose": "이 답을 알면 여러 나라 법의 뿌리를 이야기할 때 나오는 법전을 알 수 있다",
+    "rewrite": [
+     "question"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "hint",
+      "keepsWhat": "코르시카 출신 군인 황제의 이름이 붙음"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "스탕달이 문체의 본보기로 삼았다는 이야기"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "Q9",
+      "text": "1804년 프랑스에서",
+      "why": "질문 낱말로 \"프랑스 민법전\"이 조립된다",
+      "direction": "나라 이름과 법의 갈래 이름을 빼고 1804년 · 흩어진 법 통일 · 재산과 계약, 가족의 규칙 · 여러 나라의 본보기로 묻는다",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "question",
+      "text": "1804년에 제정돼 지역 관습법 중심으로 흩어져 있던 법을 하나로 정리했다",
+      "scope": {
+       "who": "이 법전",
+       "limit": "1804년"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "question",
+      "text": "재산과 그 취득, 계약, 가족에 관한 규칙을 담았다",
+      "scope": {
+       "who": "이 법전",
+       "limit": "주요 내용"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "question",
+      "text": "유럽에서 널리 채택된 첫 근대 법전으로 여러 나라 법에 영향을 주었다",
+      "scope": {
+       "who": "이 법전",
+       "limit": "최초의 법전은 아님"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Napoleonic_Code&action=raw",
+      "quote": "Before the Napoleonic Code, France did not have a single set of [[law]]s; law consisted mainly of local customs"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Napoleonic_Code&action=raw",
+      "quote": "sets out norms for [[Transaction cost|contracts and transactions]]."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Napoleonic_Code&action=raw",
+      "quote": "it was the first modern legal code to be widely adopted in Europe, and it influenced the law of many of the countries"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "나폴레옹",
+      "프랑스",
+      "민법"
+     ],
+     "paraphrase": [
+      "코르시카 출신 황제의 법"
+     ],
+     "claims": [
+      "세계 최초의 민법전이다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6391,
+    "status": "written",
+    "question": "1804년에 지역마다 달랐던 법을 하나로 정리해 재산과 계약, 가족에 관한 규칙을 담았습니다. 유럽에서 널리 채택돼 여러 나라 법에 영향을 준 이 법전은 무엇일까요?",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "1804년에 지역마다 달랐던 법을 하나로 정리해 재산과 계약, 가족에 관한 규칙을 담았습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      },
+      {
+       "s": "유럽에서 널리 채택돼 여러 나라 법에 영향을 준 이 법전은 무엇일까요?",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 1832,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1832,
+    "hash": "315f0a2823012aa9",
+    "grade": 3,
+    "path": "인문·사회 > 철학·사상 > 근대 철학",
+    "original": {
+     "question": "『순수이성비판』·『실천이성비판』·『판단력비판』을 쓰고, 경험론과 독단론을 넘어서려 비판철학을 세운 철학자는 누구일까요?",
+     "answer": "칸트",
+     "also": [
+      "이마누엘 칸트"
+     ],
+     "hint": "합리론 속에서 자랐으나 흄의 회의주의에 깊은 인상을 받았습니다.",
+     "explain": "7년 전쟁 때 러시아가 고향 쾨니히스베르크를 점령하자 러시아 장교와 관리의 가정교사를 맡았습니다. 이 일로 살림이 나아졌습니다."
+    },
+    "answerScope": {
+     "kind": "철학자",
+     "mustDistinguish": [
+      "헤겔·흄 — 세 비판서"
+     ],
+     "finalAnswers": [
+      "칸트",
+      "이마누엘 칸트",
+      "임마누엘 칸트"
+     ]
+    },
+    "purpose": "이 답을 알면 정언 명령 같은 윤리 이야기의 주인을 알 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "세 비판서, 경험론과 독단론을 넘는 비판철학"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "합리론 속에서 자라 흄의 회의주의에 깊은 인상"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "",
+      "why": "가정교사 살림 이야기는 곁가지다",
+      "direction": "정언 명령을 쉬운 보기로, 또는 별과 도덕 법칙의 글귀로. 한 줄기만",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "도덕은 조건 없이 따라야 하는 정언 명령에 바탕을 둔다고 보았다",
+      "scope": {
+       "who": "칸트의 윤리학",
+       "limit": "그의 주장"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "정언 명령의 한 형식은 내 행동 원칙이 보편 법칙이 되기를 바랄 수 있을 때에만 그에 따라 행동하라는 것이다",
+      "scope": {
+       "who": "정언 명령",
+       "limit": "여러 형식 가운데 하나"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "significance",
+      "text": "\"내 위의 별이 빛나는 하늘과 내 안의 도덕 법칙\"이라는 말로 유명하다",
+      "scope": {
+       "who": "칸트의 문장",
+       "limit": "그의 글귀"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Immanuel_Kant&action=raw",
+      "quote": "He argues that the moral law is a principle of [[reason]] itself"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Immanuel_Kant&action=raw",
+      "quote": "\"Act only in accordance with that maxim through which you at the same time can will that it become a universal law\""
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Immanuel_Kant&action=raw",
+      "quote": "the starry heavens above me and the moral law within me"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "칸트",
+      "Kant"
+     ],
+     "paraphrase": [
+      "쾨니히스베르크의 산책 시계라는 별명"
+     ],
+     "claims": [
+      "묘비 문구의 새긴 연도"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1832,
+    "status": "written",
+    "explain": "칸트는 도덕의 바탕을 조건 없이 따라야 하는 ‘정언 명령’에서 찾았습니다. 그가 제시한 원칙 중 하나는 내 행동 기준이 모두에게 적용되는 법칙이 되기를 바랄 수 있을 때만 그 기준에 따라 행동하라는 것입니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "칸트는 도덕의 바탕을 조건 없이 따라야 하는 ‘정언 명령’에서 찾았습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "그가 제시한 원칙 중 하나는 내 행동 기준이 모두에게 적용되는 법칙이 되기를 바랄 수 있을 때만 그 기준에 따라 행동하라는 것입니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 9520,
+   "newIs": {
+    "hint": "Y",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9520,
+    "hash": "b3118a7cb1c1d6a5",
+    "grade": 1,
+    "path": "인문·사회 > 심리학 상식 > 심리학자·유명 실험",
+    "original": {
+     "question": "사람이 질문에 답할 때 혈압이나 맥박의 변화를 재서 진술의 진위를 가늠하는 기계는 무엇일까요?",
+     "answer": "거짓말 탐지기",
+     "also": [
+      "폴리그래프"
+     ],
+     "hint": "학계에서는 이 기계에 쓰이는 검사법을 유사과학으로 봅니다.",
+     "explain": "윌리엄 마스턴이 고안한 혈압 검사는 거짓말 탐지기의 한 구성 요소가 됐습니다. 마스턴이 만든 만화 속 원더우먼은 다른 방법을 썼죠. 마법의 올가미로 악당을 묶어 진실을 털어놓게 했습니다."
+    },
+    "answerScope": {
+     "kind": "측정 기계",
+     "mustDistinguish": [
+      "뇌지문 탐지기 — 혈압·맥박 변화를 잰다"
+     ],
+     "finalAnswers": [
+      "거짓말 탐지기",
+      "폴리그래프"
+     ]
+    },
+    "purpose": "이 답을 알면 수사 장면의 검사 기계를 알고 결과를 왜 그대로 믿기 어려운지 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "hint",
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "답할 때 혈압·맥박 변화를 재 진술의 진위를 가늠하는 기계"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "유사과학 평가는 다른 것에도 붙는다",
+      "direction": "몸에 장치를 달고 호흡과 땀까지 재는 장면으로. 원문보다 낫지 않으면 둔다",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "",
+      "why": "원더우먼 이야기가 본론보다 길다",
+      "direction": "긴장만으로도 반응이 바뀔 수 있다는 한계를 앞세우고 원더우먼은 한 문장으로 줄이거나 뺀다",
+      "uses": [
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "혈압·맥박과 함께 호흡과 땀의 변화도 재서 그래프로 나타낸다",
+      "scope": {
+       "who": "이 기계",
+       "limit": "측정 항목"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "재는 것은 몸의 각성 반응이라 불안이나 긴장, 공포로도 달라질 수 있다",
+      "scope": {
+       "who": "폴리그래프",
+       "limit": "과학적 한계"
+      },
+      "certainty": "fact",
+      "causal": "문서: 각성 반응은 불안 · 긴장 · 공포 등의 영향을 받을 수 있다",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "과학 · 정부 기관의 평가는 대체로 거짓을 가리는 수단으로 불완전하거나 타당하지 않다고 본다",
+      "scope": {
+       "who": "폴리그래프",
+       "limit": "기관 평가의 일반적 경향"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B1%B0%EC%A7%93%EB%A7%90_%ED%83%90%EC%A7%80%EA%B8%B0&action=raw",
+      "quote": "[[맥박]], [[혈압]], [[호흡]], [[땀]] 같은 신체 기능의 변화를 측정하여"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Polygraph&action=raw",
+      "quote": "Polygraphs measure [[arousal]], which can be affected by [[anxiety]]"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Polygraph&action=raw",
+      "quote": "polygraphs are an imperfect or invalid means of assessing truthfulness"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "거짓말",
+      "탐지",
+      "폴리그래프"
+     ],
+     "paraphrase": [
+      "참말인지 가려내는 장치"
+     ],
+     "claims": [
+      "정확도가 100%다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9520,
+    "status": "written",
+    "hint": "호흡과 땀의 변화까지 그래프에 나타납니다.",
+    "explain": "거짓말 탐지기가 재는 몸의 반응은 긴장하거나 겁을 먹기만 해도 달라질 수 있습니다. 과학 기관과 정부 기관들은 대체로 이 기계만으로 진술의 진위를 가리기 어렵다고 봅니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "호흡과 땀의 변화까지 그래프에 나타납니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "거짓말 탐지기가 재는 몸의 반응은 긴장하거나 겁을 먹기만 해도 달라질 수 있습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "과학 기관과 정부 기관들은 대체로 이 기계만으로 진술의 진위를 가리기 어렵다고 봅니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint",
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 4619,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 4619,
+    "hash": "499331e423b66c3d",
+    "grade": 3,
+    "path": "인문·사회 > 정치·법 상식 > 국제기구·조약",
+    "original": {
+     "question": "유럽의 참여국 사이 국경 검문소를 없애고 바깥 국경의 검사 정책을 통일하기로 한 협정은 무엇일까요?",
+     "answer": "솅겐 협정",
+     "also": [
+      "솅겐 조약"
+     ],
+     "hint": "1985년 벨기에·프랑스·독일·룩셈부르크·네덜란드가 처음 서명했습니다.",
+     "explain": "협정은 모젤강에 떠 있던 프린세스 마리아스트리드호에서 체결됐습니다. 이후 1990년에는 실시 조약이 맺어졌습니다."
+    },
+    "answerScope": {
+     "kind": "국제 협정",
+     "mustDistinguish": [
+      "마스트리흐트 조약 — 국경 검문 폐지",
+      "유럽경제지역 협정"
+     ],
+     "finalAnswers": [
+      "솅겐 협정",
+      "솅겐 조약",
+      "쉥겐 조약",
+      "셍겐 조약"
+     ]
+    },
+    "purpose": "이 답을 알면 유럽 여행에서 국경 검사와 체류 일수 규칙을 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "참여국 사이 국경 검문을 없애고 바깥 국경 검사 정책을 통일"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "모젤강의 배에서 체결, 1990년 실시 조약"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "서명 연도와 나라 목록은 아는 사람만 잇는다",
+      "direction": "여행자가 180일 중 90일을 따지는 장면으로. 정답 이름은 말하지 않는다",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "한국 여행자는 이 지역에서 180일 가운데 최대 90일까지 머무를 수 있다",
+      "scope": {
+       "who": "한국 국적 단기 체류",
+       "limit": "문서 기준. 나라별 비자면제 협정 예외는 다루지 않음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%86%85%EA%B2%90_%ED%98%91%EC%A0%95&action=raw",
+      "quote": "180일동안 최대 90일간의 체류가 인정된다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "솅겐",
+      "쉥겐",
+      "셍겐"
+     ],
+     "paraphrase": [
+      "룩셈부르크의 작은 마을 이름을 딴 협정"
+     ],
+     "claims": [
+      "EU 모든 나라가 참여한다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 4619,
+    "status": "written",
+    "hint": "한국인 여행자가 이 지역에 단기 체류할 수 있는 기간은 180일 중 최대 90일입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "한국인 여행자가 이 지역에 단기 체류할 수 있는 기간은 180일 중 최대 90일입니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 5116,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5116,
+    "hash": "3ae1dba89b8340b4",
+    "grade": 3,
+    "path": "인문·사회 > 정치·법 상식 > 국제기구·조약",
+    "original": {
+     "question": "유럽 공동체를 유럽연합으로 묶고 단일 화폐를 도입할 길을 연 조약은 무엇일까요?",
+     "answer": "마스트리흐트 조약",
+     "also": [
+      "마스트리히트 조약"
+     ],
+     "hint": "회원국 국민에게 공통의 유럽 시민권을 부여하는 내용도 담겼습니다.",
+     "explain": "덴마크에서는 찬반 국민투표에서 한 번 부결됐습니다. 이후 네 분야에서 예외를 인정받고 이듬해 두 번째 국민투표를 거쳐 받아들였습니다."
+    },
+    "answerScope": {
+     "kind": "국제 조약",
+     "mustDistinguish": [
+      "리스본 조약·로마 조약 — 유럽연합 출범, 단일 화폐"
+     ],
+     "finalAnswers": [
+      "마스트리흐트 조약",
+      "마스트리히트 조약",
+      "유럽 연합 조약",
+      "유럽 연합에 관한 조약"
+     ]
+    },
+    "purpose": "이 답을 알면 유럽연합과 유로가 어디서 시작됐는지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "유럽 공동체를 유럽연합으로 묶고 단일 화폐의 길을 연 조약"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "덴마크 첫 국민투표 부결, 예외 인정 뒤 두 번째 투표에서 수용"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "조항 하나는 아는 사람만 잇는다",
+      "direction": "네덜란드 남동쪽 도시 이름이라는 것과 3%·60% 기준으로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "조약 이름은 벨기에와 국경을 맞댄 네덜란드 남동쪽 도시에서 왔다",
+      "scope": {
+       "who": "조약 이름의 도시",
+       "limit": "도시 위치. 이름은 말하지 않는다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "유로를 쓰려면 재정 적자를 GDP의 3%, 정부 부채를 60% 이내로 하라는 기준이 이 조약에서 나왔다",
+      "scope": {
+       "who": "유로 수렴 기준",
+       "limit": "네 가지 기준 가운데 재정 부분"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Maastricht&action=raw",
+      "quote": "Because of its eccentric location in the southeastern Netherlands"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Maastricht_Treaty&action=raw",
+      "quote": "greater than 3% for [[Government budget deficit|annual deficits]] and 60% for gross [[government debt]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "마스트리흐트",
+      "마스트리히트",
+      "유럽 연합",
+      "유럽연합"
+     ],
+     "paraphrase": [
+      "EU를 만든 조약"
+     ],
+     "claims": [
+      "3%·60% 기준이 늘 지켜진다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5116,
+    "status": "written",
+    "hint": "벨기에와 국경을 맞댄 네덜란드 남동부 도시의 이름을 땄습니다. 유로를 쓰려는 나라의 재정 적자는 국내총생산의 3%, 정부 부채는 60% 이내여야 한다는 기준도 여기서 나왔습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "벨기에와 국경을 맞댄 네덜란드 남동부 도시의 이름을 땄습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "유로를 쓰려는 나라의 재정 적자는 국내총생산의 3%, 정부 부채는 60% 이내여야 한다는 기준도 여기서 나왔습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 3146,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 3146,
+    "hash": "8eb617ec1172a80b",
+    "grade": 2,
+    "path": "인문·사회 > 정치·법 상식 > 국제기구·조약",
+    "original": {
+     "question": "1949년 미국·영국 등이 창립한 군사 동맹으로, 회원국에 대한 공격을 전체에 대한 공격으로 보는 기구는 무엇일까요?",
+     "answer": "북대서양조약기구",
+     "also": [
+      "나토",
+      "NATO",
+      "북대서양 동맹"
+     ],
+     "hint": "본부는 벨기에 브뤼셀에 있습니다.",
+     "explain": "집단 방위를 규정한 제5조는 2001년 9·11 테러 뒤 처음 발동됐습니다."
+    },
+    "answerScope": {
+     "kind": "군사 동맹 기구",
+     "mustDistinguish": [
+      "바르샤바 조약 기구 — 1949년, 서방 측",
+      "유엔 — 집단 방위"
+     ],
+     "finalAnswers": [
+      "북대서양조약기구",
+      "나토",
+      "NATO",
+      "북대서양 동맹"
+     ]
+    },
+    "purpose": "이 답을 알면 냉전과 최근 뉴스의 서방 군사 동맹을 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "1949년 미·영 등이 창립, 한 회원국 공격을 전체 공격으로"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "제5조는 9·11 뒤 처음 발동"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "본부 도시는 유럽연합에도 맞는다",
+      "direction": "냉전의 맞상대와 핀란드·스웨덴 가입으로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "냉전 때 소련 쪽 바르샤바 조약 기구와 맞섰다",
+      "scope": {
+       "who": "이 기구",
+       "limit": "냉전기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "러시아의 우크라이나 침공 뒤 핀란드와 스웨덴이 새로 가입했다",
+      "scope": {
+       "who": "이 기구",
+       "limit": "2023·2024년 가입"
+      },
+      "certainty": "fact",
+      "causal": "문서: 침공이 두 나라의 가입을 불러왔다",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=NATO&action=raw",
+      "quote": "which formed the rival [[Warsaw Pact]] in 1955"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=NATO&action=raw",
+      "quote": "The invasion caused [[Finland]] and [[Sweden]] to join the alliance."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "북대서양",
+      "나토",
+      "NATO"
+     ],
+     "paraphrase": [
+      "대서양 북쪽 나라들의 방위 동맹"
+     ],
+     "claims": [
+      "회원국 공격 때 자동으로 모두 참전한다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 3146,
+    "status": "written",
+    "hint": "냉전 때 소련 쪽의 바르샤바 조약 기구와 맞섰습니다. 러시아가 우크라이나를 침공한 뒤 핀란드와 스웨덴도 이 동맹에 가입했습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "냉전 때 소련 쪽의 바르샤바 조약 기구와 맞섰습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "러시아가 우크라이나를 침공한 뒤 핀란드와 스웨덴도 이 동맹에 가입했습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  }
+ ]
+}

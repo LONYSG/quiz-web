@@ -1,0 +1,2926 @@
+{
+ "rev": "r4",
+ "batch": "review-09-2",
+ "cards": [
+  {
+   "id": 7289,
+   "newIs": {
+    "question": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 7289,
+    "hash": "8abf9abb8643b890",
+    "grade": 1,
+    "path": "한국 > 한국 음식 > 분식·길거리 음식",
+    "original": {
+     "question": "다보탑이 새겨진 10원 동전 모양을 본떠, 2019년부터 경주의 명물로 자리 잡은 빵은 무엇일까요?",
+     "answer": "십원빵",
+     "also": [
+      "10원빵"
+     ],
+     "hint": "속에는 치즈가 들어 있고 겉은 바삭합니다.",
+     "explain": "한국은행은 화폐 도안을 영리 목적으로 쓴다며 디자인 변경을 요구했습니다. 이후 기준을 고쳐 2024년 9월부터 영리 목적의 도안 이용도 허용했습니다."
+    },
+    "answerScope": {
+     "kind": "빵 이름",
+     "mustDistinguish": [
+      "경주빵(황남빵) — 팥소 빵이고 동전 모양이 아님"
+     ],
+     "finalAnswers": [
+      "십원빵",
+      "10원빵"
+     ]
+    },
+    "purpose": "이 답을 알면 경주 길거리의 동전 모양 빵 이야기가 나올 때 무엇인지 이해할 수 있다",
+    "rewrite": [
+     "question"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "hint",
+      "keepsWhat": "속의 치즈, 바삭한 겉"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "한국은행의 디자인 변경 요구와 2024년 9월 기준 개정"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "Q9",
+      "text": "10원",
+      "why": "동전 액면을 적고 갈래말만 붙이면 답이 된다",
+      "direction": "액면을 적지 말고 다보탑이 새겨진 구릿빛 동전으로 묘사한다. 2019년 경주라는 정보는 남긴다. 속재료·식감·중앙은행 이야기는 잠근 칸의 몫",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "이 빵은 2019년 경주 황리단길에서 처음 매장을 낸 한 업체가 판매한 것으로 알려졌다",
+      "scope": {
+       "who": "경주의 한 업체",
+       "limit": "알려진 바"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "이 빵이 본뜬 동전의 앞면에는 신라 시대 석탑인 경주 불국사 다보탑이 그려져 있다",
+      "scope": {
+       "who": "한국은행이 발행하는 동전",
+       "limit": "앞면 도안"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "지금의 그 동전은 구리를 도금한 알루미늄으로 만들고 지름이 18.0mm다",
+      "scope": {
+       "who": "2006년 12월부터 발행한 동전",
+       "limit": "현행 소재·크기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://seoul.co.kr/news/society/2024/08/29/20240829500164",
+      "quote": "경북 경주의 한 업체가 2019년 경주 황리단길에서 처음 매장을 내 판매한 것으로 알려졌다"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=10%EC%9B%90_%EB%8F%99%EC%A0%84&action=raw",
+      "quote": "앞면에는 신라 시대의 석탑인 [[경주 불국사 다보탑]]이 그려져 있고"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=10%EC%9B%90_%EB%8F%99%EC%A0%84&action=raw",
+      "quote": "소재는 [[구리]] 도금 [[알루미늄]](구리 48%, 알루미늄 52%), 테두리는 평면이며 무게는 1.22g, 지름은 18.0mm"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "십원",
+      "10원",
+      "십 원",
+      "10 원",
+      "열 원"
+     ],
+     "paraphrase": [
+      "가장 작은 액면에 열을 곱한 동전",
+      "액면이 열인 동전"
+     ],
+     "claims": [
+      "이 업체가 원조라는 단정"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 7289,
+    "status": "written",
+    "question": "경주 불국사 다보탑이 새겨진 구릿빛 동전의 모양을 본뜬 빵입니다. 2019년 황리단길의 한 매장에서 처음 판 것으로 알려진 이 경주 명물은 무엇일까요?",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "경주 불국사 다보탑이 새겨진 구릿빛 동전의 모양을 본뜬 빵입니다.",
+       "f": [
+        "F2",
+        "F3"
+       ]
+      },
+      {
+       "s": "2019년 황리단길의 한 매장에서 처음 판 것으로 알려진 이 경주 명물은 무엇일까요?",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 8333,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 8333,
+    "hash": "60d52ca3cb97298f",
+    "grade": 2,
+    "path": "한국 > 한국 음식 > 분식·길거리 음식",
+    "original": {
+     "question": "🍠🔥❄️🧤 — 이모지가 나타내는 음식은?",
+     "answer": "군고구마",
+     "also": [
+      "구운 고구마"
+     ],
+     "hint": "겨울 길거리 간식",
+     "explain": "이모지: 고구마 · 구워 내는 불 · 겨울 · 장갑"
+    },
+    "answerScope": {
+     "kind": "음식 이름",
+     "mustDistinguish": [
+      "붕어빵·군밤 — 🍠 그림과 굽는 방식으로 가른다"
+     ],
+     "finalAnswers": [
+      "군고구마",
+      "구운 고구마"
+     ]
+    },
+    "purpose": "이 답을 알면 겨울 길거리에서 드럼통 화덕으로 파는 간식이 무엇인지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "고구마·불·눈·장갑 그림"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "이모지 네 개의 뜻(고구마 · 구워 내는 불 · 겨울 · 장갑)"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "겨울 길거리 간식",
+      "why": "붕어빵·군밤에도 맞는다",
+      "direction": "드럼통 화덕에서 굽는 장면과, 구우면 더 달아지는 점을 짚는다. 원문보다 낫지 않으면 둔다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "길거리에서는 늦가을부터 겨울까지 드럼통이나 전용 화덕으로 이것을 구워 판다",
+      "scope": {
+       "who": "한국의 길거리 판매",
+       "limit": "늦가을~겨울"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "열을 가하면 효소가 탄수화물을 맥아당으로 바꿔, 쪘을 때보다 구웠을 때 단맛이 강해진다",
+      "scope": {
+       "who": "고구마",
+       "limit": "찐 것과의 견줌"
+      },
+      "certainty": "fact",
+      "causal": "열을 가하면 베타아밀레이스 효소가 탄수화물을 맥아당으로 분해한다",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B5%B0%EA%B3%A0%EA%B5%AC%EB%A7%88&action=raw",
+      "quote": "늦가을부터 겨울까지 길거리에서 군고구마를 판매하는 모습을 볼 수 있으며, 드럼통이나 전용 화덕을 이용해 굽는다"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B5%B0%EA%B3%A0%EA%B5%AC%EB%A7%88&action=raw",
+      "quote": "베타아밀레이스 효소가 탄수화물을 맥아당으로 분해해 찐고구마보다 단맛이 강해진다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "고구마",
+      "군고"
+     ],
+     "paraphrase": [
+      "불에 구운 달콤한 뿌리채소"
+     ],
+     "claims": [
+      "드럼통이 요즘도 가장 흔하다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 8333,
+    "status": "written",
+    "hint": "늦가을부터 겨울까지 길거리에서 드럼통이나 전용 화덕에 구워 팝니다. 같은 재료를 쪘을 때보다 단맛이 강합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "늦가을부터 겨울까지 길거리에서 드럼통이나 전용 화덕에 구워 팝니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "같은 재료를 쪘을 때보다 단맛이 강합니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 8326,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 8326,
+    "hash": "4e5f15705b180830",
+    "grade": 1,
+    "path": "한국 > 한국 음식 > 분식·길거리 음식",
+    "original": {
+     "question": "🍗🍺⚽📺 — 이모지가 나타내는 음식은?",
+     "answer": "치맥",
+     "also": [
+      "치킨과 맥주",
+      "치킨맥주"
+     ],
+     "hint": "야구 · 축구 볼 때 먹는 조합",
+     "explain": "이모지: 닭다리 · 맥주 · 경기 · 텔레비전"
+    },
+    "answerScope": {
+     "kind": "음식 조합을 이르는 말",
+     "mustDistinguish": [
+      "피맥 등 다른 술안주 조합 — 🍗 닭과 🍺 맥주로 가른다"
+     ],
+     "finalAnswers": [
+      "치맥",
+      "치킨과 맥주",
+      "치킨맥주"
+     ]
+    },
+    "purpose": "이 답을 알면 야구장이나 드라마 장면에서 나오는 이 조합 이름을 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "닭다리·맥주·축구·텔레비전 그림"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "이모지 네 개의 뜻(닭다리 · 맥주 · 경기 · 텔레비전)"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "야구 · 축구 볼 때 먹는 조합",
+      "why": "그림이 이미 말한 장면의 되풀이",
+      "direction": "그림에 없는 길을 쓴다. 《별에서 온 그대》의 눈 오는 날 장면이나 대구의 여름 축제를 정답 글자 없이 짚는다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "드라마 《별에서 온 그대》에서 천송이가 눈 오는 날 이것을 찾는 대사를 하며 즐기는 장면이 화제가 됐다",
+      "scope": {
+       "who": "2013년 SBS 드라마",
+       "limit": "극 중 대사"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "대구에서는 해마다 여름에 이 조합을 내건 축제가 열린다",
+      "scope": {
+       "who": "대구광역시",
+       "limit": "매년 여름"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B9%98%EB%A7%A5&action=raw",
+      "quote": "극 중 주인공인 천송이가 \"눈 오는 날엔 치맥인데\"라는 대사를 하며 치맥을 즐기는 장면이 화제가 되었고"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B9%98%EB%A7%A5&action=raw",
+      "quote": "[[대구광역시]]에서는 매년 여름 [[대구치맥페스티벌]]이 개최된다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "치맥",
+      "치킨",
+      "맥주"
+     ],
+     "paraphrase": [
+      "튀긴 닭에 보리술",
+      "닭튀김과 생맥",
+      "두 말의 앞 글자를 딴 말"
+     ],
+     "claims": [
+      "축제 이름을 그대로 적는 것(정답이 들어 있음)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 8326,
+    "status": "written",
+    "hint": "드라마 《별에서 온 그대》에서 천송이가 눈 오는 날 이것을 찾는 장면이 화제가 됐습니다. 대구에서는 해마다 여름에 이 조합을 내건 축제가 열립니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "드라마 《별에서 온 그대》에서 천송이가 눈 오는 날 이것을 찾는 장면이 화제가 됐습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "대구에서는 해마다 여름에 이 조합을 내건 축제가 열립니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 12086,
+   "newIs": {
+    "hint": "X",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12086,
+    "hash": "798f7630e48fc9f7",
+    "grade": 2,
+    "path": "한국 > 한국 영화·드라마 > 2000년대 이후 한국 영화",
+    "original": {
+     "question": "2004년 아테네 올림픽 한국 여자 핸드볼 대표팀을 다룬 영화는 무엇일까요?",
+     "answer": "우리 생애 최고의 순간",
+     "also": [
+      "우생순"
+     ],
+     "hint": "실제 결승은 덴마크와 승부던지기까지 이어졌고 한국은 은메달을 땄습니다.",
+     "explain": "우리 생애 최고의 순간은 실제 결승 경기장에서 촬영할 수 없었습니다. 대신 인천 삼산월드체육관에서 프랑스와 덴마크의 클럽 선수들과 함께 찍었습니다."
+    },
+    "answerScope": {
+     "kind": "영화 제목",
+     "mustDistinguish": [
+      "다른 스포츠 실화 영화 — 2004 아테네 여자 핸드볼로 가른다"
+     ],
+     "finalAnswers": [
+      "우리 생애 최고의 순간",
+      "우생순"
+     ]
+    },
+    "purpose": "이 답을 알면 비인기 종목 선수들의 올림픽 도전을 말할 때 나오는 영화를 이해할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "2004 아테네 올림픽, 한국 여자 핸드볼 대표팀, 영화"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "결승 결과는 제목으로 이어지지 않는다",
+      "direction": "감독·주연 배우와, 옛 동료를 다시 모으는 줄거리를 쓴다",
+      "uses": [
+       "F1",
+       "F2",
+       "F4"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "우리 생애 최고의 순간은 실제 결승 경기장에서 촬영할 수 없었습니다",
+      "why": "작품 제목이 촬영의 주어가 됨",
+      "direction": "주어를 제작진으로 바꾼다. 내용은 그대로 살린다",
+      "uses": [
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "김정은·문소리 등이 출연한 영화다",
+      "scope": {
+       "who": "이 영화",
+       "limit": "출연"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "극 중 혜경은 올림픽 금메달을 두 번 딴 한미숙을 비롯한 옛 동료들을 데려와 팀을 살리려 한다",
+      "scope": {
+       "who": "영화 속 인물",
+       "limit": "극 중 줄거리"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "제작진은 실제 결승 경기장인 헬레니코 인도어 아레나에서 찍지 못하고, 인천 삼산월드체육관에서 프랑스·덴마크 클럽 팀 선수들과 촬영했다",
+      "scope": {
+       "who": "이 영화의 제작진",
+       "limit": "결승 장면 촬영"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "hint",
+      "text": "임순례 감독의 2008년 개봉작이다",
+      "scope": {
+       "who": "이 영화",
+       "limit": "감독·개봉연도"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9A%B0%EB%A6%AC_%EC%83%9D%EC%95%A0_%EC%B5%9C%EA%B3%A0%EC%9D%98_%EC%88%9C%EA%B0%84&action=raw",
+      "quote": "[[김정은 (배우)|김정은]], [[문소리]], [[김지영 (1974년)|김지영]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9A%B0%EB%A6%AC_%EC%83%9D%EC%95%A0_%EC%B5%9C%EA%B3%A0%EC%9D%98_%EC%88%9C%EA%B0%84&action=raw",
+      "quote": "혜경은 두 번의 올림픽 [[금메달]]리스트인 한미숙을 포함한 옛 동료들을 영입하여 팀을 개선하려고 노력한다"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9A%B0%EB%A6%AC_%EC%83%9D%EC%95%A0_%EC%B5%9C%EA%B3%A0%EC%9D%98_%EC%88%9C%EA%B0%84&action=raw",
+      "quote": "아쉽게도 당시 결승전 경기장인 헬레니코 인도어 아레나에서 촬영을 하지 못하고, 프랑스와 덴마크 클럽 팀 선수들과 함께 [[인천광역시]]에 있는 삼산월드체육관에서 촬영을 하였다"
+     },
+     {
+      "id": "S4",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9A%B0%EB%A6%AC_%EC%83%9D%EC%95%A0_%EC%B5%9C%EA%B3%A0%EC%9D%98_%EC%88%9C%EA%B0%84&action=raw",
+      "quote": "[[2008년]]에 개봉한 [[임순례]] 감독의 영화이다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "우생순",
+      "우리",
+      "생애",
+      "최고",
+      "순간"
+     ],
+     "paraphrase": [
+      "인생에서 가장 빛나던 때",
+      "평생 제일 좋았던 시간",
+      "영어 제목(Forever the Moment) 번역"
+     ],
+     "claims": [
+      "결승 장면을 그리스에서 찍었다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12086,
+    "status": "written",
+    "hint": "임순례 감독의 2008년 개봉작으로, 김정은과 문소리 등이 출연했습니다. 극 중 혜경은 올림픽 금메달을 두 번 딴 한미숙을 비롯한 옛 동료들을 데려와 팀을 살리려 합니다.",
+    "explain": "《우리 생애 최고의 순간》 제작진은 올림픽 결승이 실제로 열린 헬레니코 인도어 아레나에서 촬영하지 못했습니다. 대신 인천 삼산월드체육관에서 프랑스와 덴마크의 클럽 선수들과 함께 결승 장면을 찍었습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "임순례 감독의 2008년 개봉작으로, 김정은과 문소리 등이 출연했습니다.",
+       "f": [
+        "F1",
+        "F4"
+       ]
+      },
+      {
+       "s": "극 중 혜경은 올림픽 금메달을 두 번 딴 한미숙을 비롯한 옛 동료들을 데려와 팀을 살리려 합니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "《우리 생애 최고의 순간》 제작진은 올림픽 결승이 실제로 열린 헬레니코 인도어 아레나에서 촬영하지 못했습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "대신 인천 삼산월드체육관에서 프랑스와 덴마크의 클럽 선수들과 함께 결승 장면을 찍었습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 10242,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 10242,
+    "hash": "01c7c996b93b66d5",
+    "grade": 3,
+    "path": "한국 > 한국 영화·드라마 > 2000년대 이후 한국 영화",
+    "original": {
+     "question": "박찬욱 감독이 복수를 주제로 만든 영화 세 편 가운데 「올드보이」보다 먼저 나온 첫 작품은 무엇일까요?",
+     "answer": "복수는 나의 것",
+     "also": [],
+     "hint": "세 편의 마지막은 「친절한 금자씨」입니다.",
+     "explain": "「복수는 나의 것」은 국내 첫 개봉 때 흥행 성적이 좋지 않았습니다. 이후 2010년 1월에 워너브러더스가 미국에서 다시 만들 권리를 사들였습니다."
+    },
+    "answerScope": {
+     "kind": "영화 제목",
+     "mustDistinguish": [
+      "올드보이·친절한 금자씨 — 세 편 중 첫 작품으로 가른다"
+     ],
+     "finalAnswers": [
+      "복수는 나의 것"
+     ]
+    },
+    "purpose": "이 답을 알면 박찬욱 감독의 연작이 어느 영화에서 시작하는지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "박찬욱, 복수 주제 세 편, 올드보이보다 먼저인 첫 작품"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "첫 개봉 흥행 부진과 2010년 1월 워너브러더스 리메이크 권리"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "마지막 작품 이름은 첫 작품 제목으로 이어지지 않는다",
+      "direction": "주연 배우와 아픈 누나 수술비 때문에 벌이는 유괴라는 줄거리를 짚는다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "송강호·신하균·배두나가 주연으로 출연한 영화다",
+      "scope": {
+       "who": "이 영화",
+       "limit": "주연"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "신장병을 앓는 누나의 수술비를 마련하려던 청년 류가 애인과 함께 중소기업 사장의 딸을 유괴할 계획을 세운다",
+      "scope": {
+       "who": "영화 속 인물 류",
+       "limit": "초반 줄거리"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B3%B5%EC%88%98%EB%8A%94_%EB%82%98%EC%9D%98_%EA%B2%83_(2002%EB%85%84_%EC%98%81%ED%99%94)&action=raw",
+      "quote": "[[송강호]], [[신하균 (배우)|신하균]], [[배두나]] 등이 주연으로 출연하였다"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B3%B5%EC%88%98%EB%8A%94_%EB%82%98%EC%9D%98_%EA%B2%83_(2002%EB%85%84_%EC%98%81%ED%99%94)&action=raw",
+      "quote": "누나의 신장이식 수술비를 마련하기 위해 중소기업 사장의 딸을 유괴하고 몸값을 요구하려고 계획을 세운다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "복수",
+      "나의 것"
+     ],
+     "paraphrase": [
+      "원수를 갚는 것은 내 몫",
+      "앙갚음은 내 것",
+      "영어 제목(Sympathy for Mr. Vengeance) 번역"
+     ],
+     "claims": []
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 10242,
+    "status": "written",
+    "hint": "송강호, 신하균, 배두나가 주연을 맡았습니다. 신장병을 앓는 누나의 수술비를 마련하려던 청년 류가 애인과 함께 중소기업 사장의 딸을 유괴할 계획을 세웁니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "송강호, 신하균, 배두나가 주연을 맡았습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "신장병을 앓는 누나의 수술비를 마련하려던 청년 류가 애인과 함께 중소기업 사장의 딸을 유괴할 계획을 세웁니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 9950,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9950,
+    "hash": "abb5806093c0137a",
+    "grade": 1,
+    "path": "한국 > 한국 음식 > 김치·반찬",
+    "original": {
+     "question": "분식이나 한국식 중화요리에 곁들이는 노란색 절임 반찬은 무엇일까요?",
+     "answer": "단무지",
+     "also": [
+      "다꽝",
+      "다꾸앙",
+      "다쿠앙",
+      "다쿠안",
+      "타쿠안"
+     ],
+     "hint": "식사 끝에 소화를 돕는다는 뜻에서 먹기도 합니다.",
+     "explain": "예전에는 단무지를 ‘다꽝’이나 ‘다꾸앙’이라고도 불렀습니다. 일본에서는 이 절임을 만들었다고 전해지는 승려 다쿠안 소호의 이름으로 부릅니다."
+    },
+    "answerScope": {
+     "kind": "반찬 이름",
+     "mustDistinguish": [
+      "치킨무·쌈무 — 노란색 절임이고 분식·중화요리에 곁들이는 것으로 가른다"
+     ],
+     "finalAnswers": [
+      "단무지",
+      "다꽝",
+      "다꾸앙",
+      "다쿠앙",
+      "다쿠안",
+      "타쿠안"
+     ]
+    },
+    "purpose": "이 답을 알면 김밥 속이나 분식집 접시에 나오는 노란 절임이 무엇인지 말할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "분식·한국식 중화요리에 곁들이는 노란 절임 반찬"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "다꽝·다꾸앙이라는 옛 이름과 승려 다쿠안 소호"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "식사 끝에 소화를 돕는다",
+      "why": "이 반찬만의 모습이 없다",
+      "direction": "김밥 속에 들어가 아삭하게 씹히는 모습을 쓴다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "voice",
+      "text": "소화를 돕는다는 뜻에서 먹기도 합니다",
+      "why": "번역 투",
+      "direction": "이 문장은 버리고 새 단서로 쓴다",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "김밥에 흔히 넣는 속재료다",
+      "scope": {
+       "who": "한국식 김밥",
+       "limit": "일반적인 속재료"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "한국의 것은 일본 원형보다 대체로 더 달고 아삭하다",
+      "scope": {
+       "who": "한국식",
+       "limit": "대체로"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B9%80%EB%B0%A5&action=raw",
+      "quote": "속재료로는 일반적으로 [[단무지]], [[달걀]], [[당근]], [[맛살]], [[시금치]], [[어묵]], [[우엉]], [[햄]] 등을 사용하며"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Takuan&action=raw",
+      "quote": "It is usually sweeter and crunchier than the Japanese original."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "단무지",
+      "다꽝",
+      "다꾸앙",
+      "다쿠",
+      "타쿠안"
+     ],
+     "paraphrase": [
+      "달게 절인 무",
+      "단맛 나는 무 장아찌"
+     ],
+     "claims": [
+      "치자로 색을 낸다는 말(근거 못 찾음)",
+      "소화에 좋다는 효능"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9950,
+    "status": "written",
+    "hint": "김밥을 쌀 때 속재료로 흔히 넣습니다. 한국에서 먹는 것은 대체로 달고 아삭합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "김밥을 쌀 때 속재료로 흔히 넣습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "한국에서 먹는 것은 대체로 달고 아삭합니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 11487,
+   "newIs": {
+    "question": "Y",
+    "hint": "Y",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 11487,
+    "hash": "506b97f4b823d0ee",
+    "grade": 3,
+    "path": "한국 > 한국 음식 > 김치·반찬",
+    "original": {
+     "question": "한국에서 식품을 기리는 날로 처음 법정기념일이 됐으며 해마다 11월 22일에 돌아오는 날은 무엇일까요?",
+     "answer": "김치의 날",
+     "also": [],
+     "hint": "날짜에는 재료 하나하나가 모여 22가지 효능을 낸다는 뜻을 담았습니다.",
+     "explain": "김치의 날을 정한 곳은 한국 밖에도 있습니다. 영국 킹스턴구는 유럽 도시 가운데 처음으로 11월 22일을 김치의 날로 선포했습니다."
+    },
+    "answerScope": {
+     "kind": "기념일 이름",
+     "mustDistinguish": [
+      "다른 식품 관련 날(빼빼로데이 등) — 11월 22일 법정기념일, 발효 음식으로 가른다"
+     ],
+     "finalAnswers": [
+      "김치의 날"
+     ]
+    },
+    "purpose": "이 답을 알면 11월 22일에 열리는 식품 기념행사가 무엇인지 이해할 수 있다",
+    "rewrite": [
+     "question",
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "Q1",
+      "text": "식품을 기리는 날",
+      "why": "어느 식품인지 짐작할 길이 없다",
+      "direction": "절이고 발효시키는 음식, 겨울 앞두고 담그는 음식이라는 특징을 넣는다. 11월 22일과 첫 법정기념일은 남긴다",
+      "uses": [
+       "F1",
+       "F3",
+       "F4"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "날짜 뜻풀이로는 답에 가기 어렵다",
+      "direction": "질문과 다른 길로: 2013년 유네스코에 오른, 겨울 앞두고 함께 담그는 문화를 짚는다(질문이 이미 쓴 특징은 되풀이하지 않는다)",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "영국 킹스턴구는 유럽 도시 가운데 처음으로",
+      "why": "구를 도시로 받아 어긋남",
+      "direction": "런던의 자치구로 소개하고 \"유럽에서 처음\"으로 받는다",
+      "uses": [
+       "F5"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "2020년에 식품 분야 최초의 법정기념일로 제정됐고 해마다 11월 22일이다",
+      "scope": {
+       "who": "이 기념일",
+       "limit": "식품 분야 · 법정기념일"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "날짜의 11월은 이 음식을 한꺼번에 담그는 철을, 22일은 음식의 여러 효능을 상징한다",
+      "scope": {
+       "who": "날짜의 뜻",
+       "limit": "주최 측 설명"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "겨울 동안 먹으려고 배추 같은 채소로 담가 두는 이 음식의 문화는 2013년 유네스코 인류무형문화유산 대표목록에 올랐다",
+      "scope": {
+       "who": "한국의 담그기 문화",
+       "limit": "2013년 한국 등재"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "hint",
+      "text": "이 음식은 채소를 소금에 절이고 발효시켜 만드는 한국의 대표 음식이다",
+      "scope": {
+       "who": "이 음식",
+       "limit": "킹스턴구의 설명"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "explain",
+      "text": "영국 런던의 자치구인 킹스턴구는 11월 22일을 기념일로 정해 유럽에서 처음으로 선포했다",
+      "scope": {
+       "who": "런던 킹스턴구",
+       "limit": "유럽에서 처음(2023년 보도)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S5"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.newsis.com/view/NISX20261120_0003876029",
+      "quote": "2020년 식품 분야 최초의 법정기념일로 제정됐다"
+     },
+     {
+      "id": "S2",
+      "url": "https://www.ajunews.com/view/20261115094734534",
+      "quote": "11월은 김장철을, 22일은 김치의 다양한 효능을 상징한다"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B9%80%EC%9E%A5&action=raw",
+      "quote": "2013년 유네스코 인류무형문화유산 대표목록에 등재되었다"
+     },
+     {
+      "id": "S4",
+      "url": "https://www.asiae.co.kr/en/article/2023013108324063565",
+      "quote": "Kimchi is Korea's national dish made by salting and fermenting vegetables"
+     },
+     {
+      "id": "S5",
+      "url": "https://www.asiae.co.kr/en/article/2023013108324063565",
+      "quote": "has designated 'Kimchi Day' as a legal commemorative day for the first time in Europe"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "김치",
+      "김장",
+      "김"
+     ],
+     "paraphrase": [
+      "배추를 빨갛게 버무린 그 반찬의 이름"
+     ],
+     "claims": [
+      "세계에서 처음이라는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 11487,
+    "status": "written",
+    "question": "채소를 소금에 절이고 발효시켜 만드는 한국의 대표 음식을 기리는 날입니다. 2020년 식품 분야 최초의 법정기념일이 됐고 해마다 11월 22일에 돌아오는 이날은 무엇일까요?",
+    "hint": "겨울 동안 먹으려고 배추 같은 재료로 이 음식을 담가 두는 문화는 2013년 유네스코 인류무형문화유산 대표목록에 올랐습니다.",
+    "explain": "영국 런던의 자치구인 킹스턴구도 11월 22일을 김치의 날로 정했습니다. 유럽에서 김치의 날을 선포한 것은 이곳이 처음입니다.",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "채소를 소금에 절이고 발효시켜 만드는 한국의 대표 음식을 기리는 날입니다.",
+       "f": [
+        "F4"
+       ]
+      },
+      {
+       "s": "2020년 식품 분야 최초의 법정기념일이 됐고 해마다 11월 22일에 돌아오는 이날은 무엇일까요?",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "hint": [
+      {
+       "s": "겨울 동안 먹으려고 배추 같은 재료로 이 음식을 담가 두는 문화는 2013년 유네스코 인류무형문화유산 대표목록에 올랐습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "영국 런던의 자치구인 킹스턴구도 11월 22일을 김치의 날로 정했습니다.",
+       "f": [
+        "F5"
+       ]
+      },
+      {
+       "s": "유럽에서 김치의 날을 선포한 것은 이곳이 처음입니다.",
+       "f": [
+        "F5"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 13439,
+   "newIs": {
+    "hint": "Y",
+    "question": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 13439,
+    "hash": "09fe825e5a3498c5",
+    "grade": 2,
+    "path": "한국 > 한국 영화·드라마 > 한국 드라마",
+    "original": {
+     "question": "2013년으로 돌아간 지원이 복수를 위해 절친 수민을 민환과 부부로 만들려는 2024년 tvN 드라마는 무엇일까요?",
+     "answer": "내 남편과 결혼해줘",
+     "also": [
+      "내남결"
+     ],
+     "hint": "제목은 친구에게 자기 짝과 대신 혼인해 달라고 부탁하는 말입니다.",
+     "explain": "《내 남편과 결혼해줘》는 같은 제목의 웹소설에서 출발했습니다. 드라마로 만들어진 이 이야기는 웹툰으로도 연재됐죠."
+    },
+    "answerScope": {
+     "kind": "드라마 제목",
+     "mustDistinguish": [
+      "다른 회귀 복수 드라마 — 지원·수민·민환, 2024 tvN으로 가른다"
+     ],
+     "finalAnswers": [
+      "내 남편과 결혼해줘",
+      "내남결"
+     ]
+    },
+    "purpose": "이 답을 알면 2024년 회귀 복수극을 말할 때 어느 드라마인지 알아들을 수 있다",
+    "rewrite": [
+     "hint",
+     "question"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "explain",
+      "keepsWhat": "같은 제목의 웹소설에서 출발, 웹툰 연재"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "Q8",
+      "text": "절친 수민을 민환과 부부로 만들려는",
+      "why": "민환이 누구인지 없어 왜 복수인지 읽히지 않는다",
+      "direction": "민환을 지원을 배신한 짝(지원을 죽게 만든 사람)으로 짧게 풀어 준다. 제목에 든 호칭과 낱말은 쓰지 않는다. 2013년 · 2024 tvN은 남긴다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "leak",
+      "text": "",
+      "why": "제목을 풀어 쓴 말이다",
+      "direction": "제목 뜻과 상관없는 길: 박민영·나인우 주연, 마케팅 팀 직장인",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "위암 말기의 지원은 남편 민환과 절친 수민의 외도를 목격하고, 몸싸움 끝에 민환에게 우발적으로 죽임을 당한다",
+      "scope": {
+       "who": "극 중 지원",
+       "limit": "첫 생"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "core",
+      "text": "2013년으로 돌아간 지원은 절친이 민환과 맺어지게 만들어 복수하려 한다",
+      "scope": {
+       "who": "극 중 지원",
+       "limit": "두 번째 생"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "박민영과 나인우가 출연한 드라마다",
+      "scope": {
+       "who": "이 드라마",
+       "limit": "출연"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "hint",
+      "text": "지원은 마케팅 팀에서 일하는 직장인이다",
+      "scope": {
+       "who": "강지원",
+       "limit": "직업"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Marry_My_Husband&action=raw",
+      "quote": "After catching her husband, Park Min-hwan, in bed with her best friend, Jeong Su-min, a scuffle ensues in which Ji-won is accidentally killed by Min-hwan."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Marry_My_Husband&action=raw",
+      "quote": "She resolves to escape her fate and enact her revenge by having her best friend marry her husband in a new timeline."
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%82%B4_%EB%82%A8%ED%8E%B8%EA%B3%BC_%EA%B2%B0%ED%98%BC%ED%95%B4%EC%A4%98&action=raw",
+      "quote": "[[박민영]], [[나인우]], [[이이경]], [[송하윤]]"
+     },
+     {
+      "id": "S4",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%82%B4_%EB%82%A8%ED%8E%B8%EA%B3%BC_%EA%B2%B0%ED%98%BC%ED%95%B4%EC%A4%98&action=raw",
+      "quote": "U&K푸드 마케팅 1팀 대리"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "남편",
+      "결혼",
+      "내남결"
+     ],
+     "paraphrase": [
+      "내 짝과 대신 혼인해 달라는 부탁",
+      "배우자를 친구에게 넘기는 말"
+     ],
+     "claims": []
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 13439,
+    "status": "written",
+    "question": "지원은 절친 수민과 바람을 피운 짝 민환에게 목숨을 잃은 뒤 2013년으로 돌아갑니다. 두 사람을 맺어 주는 것으로 복수하려는 지원의 이야기를 그린 2024년 tvN 드라마는 무엇일까요?",
+    "hint": "박민영과 나인우가 출연했습니다. 주인공은 마케팅 팀에서 일하는 직장인으로 나옵니다.",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "지원은 절친 수민과 바람을 피운 짝 민환에게 목숨을 잃은 뒤 2013년으로 돌아갑니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      },
+      {
+       "s": "두 사람을 맺어 주는 것으로 복수하려는 지원의 이야기를 그린 2024년 tvN 드라마는 무엇일까요?",
+       "f": [
+        "F2"
+       ]
+      }
+     ],
+     "hint": [
+      {
+       "s": "박민영과 나인우가 출연했습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "주인공은 마케팅 팀에서 일하는 직장인으로 나옵니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 4923,
+   "newIs": {
+    "hint": "X",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 4923,
+    "hash": "9e1599c509b5f96b",
+    "grade": 3,
+    "path": "한국 > 한국 음식 > 김치·반찬",
+    "original": {
+     "question": "생굴에 소금과 고춧가루를 버무려 담그며, 충남 서산과 간월도 일대에서 유명한 젓갈은 무엇일까요?",
+     "answer": "어리굴젓",
+     "also": [],
+     "hint": "무학대사가 간월암에서 수행하다 태조에게 진상했다는 이야기가 전합니다.",
+     "explain": "《시의전서》에는 생굴을 절여 속뜨물에 소금을 타서 간을 맞추고 고춧가루를 넣으며, 식초도 치기도 한다고 적혀 있습니다."
+    },
+    "answerScope": {
+     "kind": "젓갈 이름",
+     "mustDistinguish": [
+      "보통 굴젓 — 고춧가루와 적은 소금으로 가른다"
+     ],
+     "finalAnswers": [
+      "어리굴젓",
+      "홍석화해"
+     ]
+    },
+    "purpose": "이 답을 알면 서산·간월도 특산 젓갈의 이름 뜻을 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "생굴·소금·고춧가루, 충남 서산·간월도"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "진상 전설은 간월도와 겹치고 이름으로 안 이어진다",
+      "direction": "붉은빛, 짧게 숙성, 밥반찬이라는 모습을 쓴다. 전설은 뺀다(그러면 말투 흠도 사라진다)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "voice",
+      "text": "진상했다는 이야기가 전합니다",
+      "why": "전승 말투",
+      "direction": "전설을 버리면 해당 없음. 남긴다면 \"~라고 전해집니다\"",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E2",
+      "text": "",
+      "why": "질문의 되풀이라 새로 얻는 것이 없다",
+      "direction": "이름의 뜻풀이(얼간)로 바꾼다. 풀이라는 점을 밝힌다. 원문이 확인되지 않은 식초 대목은 버린다",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "식초도 치기도 한다",
+      "why": "\"도\" 겹침",
+      "direction": "문장째 바꾼다",
+      "uses": [
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "흔히 담그는 방식과 달리 붉은빛을 띠고, 소금을 비교적 적게 써서 짧게 숙성시킨다",
+      "scope": {
+       "who": "이 젓갈",
+       "limit": "일반 굴젓과의 견줌"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "주로 밥반찬으로 먹고 술안주로도 먹는다",
+      "scope": {
+       "who": "이 젓갈",
+       "limit": "쓰임"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "이름 앞부분은 소금을 적게 넣어 절이는 방식인 \"얼간\"에서 온 것으로 풀이된다",
+      "scope": {
+       "who": "이름의 앞부분",
+       "limit": "풀이(해석)"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "\"얼\"은 일부 명사에 붙어 모자라거나 덜 됐다는 뜻을 나타낸다",
+      "scope": {
+       "who": "접두 요소 \"얼\"",
+       "limit": "일부 명사"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%96%B4%EB%A6%AC%EA%B5%B4%EC%A0%93&action=raw",
+      "quote": "일반적인 [[굴젓]]과 달리 고춧가루를 사용하여 붉은빛을 띠며, 소금의 양을 비교적 적게 하여 짧은 기간 숙성시키는 것이 특징이다"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%96%B4%EB%A6%AC%EA%B5%B4%EC%A0%93&action=raw",
+      "quote": "주로 밥반찬으로 이용되며, 술안주로도 먹는다"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%96%B4%EB%A6%AC%EA%B5%B4%EC%A0%93&action=raw",
+      "quote": "\"어리\"라는 말은 소금을 적게 넣어 절이는 방식인 \"얼간\"에서 유래한 것으로 풀이된다"
+     },
+     {
+      "id": "S4",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%96%B4%EB%A6%AC%EA%B5%B4%EC%A0%93&action=raw",
+      "quote": "접미사 \"얼\"은 일부 명사와 결합하여 \"모자라는\", \"덜된\" 등의 의미를 나타낸다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "어리",
+      "굴젓",
+      "홍석화"
+     ],
+     "paraphrase": [
+      "덜 짜게 담근 굴 젓갈",
+      "얼간으로 담근 굴",
+      "싱겁게 삭힌 석화"
+     ],
+     "claims": [
+      "《시의전서》에 식초를 친다고 적혔다는 말",
+      "무학대사 진상을 역사 사실로 말하는 것"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 4923,
+    "status": "written",
+    "hint": "같은 재료로 흔히 담그는 젓갈과 달리 붉은빛을 띠고, 짧은 기간만 숙성시킵니다. 주로 밥반찬으로 먹고 술안주로도 먹습니다.",
+    "explain": "이름 앞의 '어리'는 소금을 적게 넣어 절이는 방식인 '얼간'에서 온 말로 풀이됩니다. '얼'은 일부 명사에 붙어 모자라거나 덜 됐다는 뜻을 나타냅니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "같은 재료로 흔히 담그는 젓갈과 달리 붉은빛을 띠고, 짧은 기간만 숙성시킵니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "주로 밥반찬으로 먹고 술안주로도 먹습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "이름 앞의 '어리'는 소금을 적게 넣어 절이는 방식인 '얼간'에서 온 말로 풀이됩니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "'얼'은 일부 명사에 붙어 모자라거나 덜 됐다는 뜻을 나타냅니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 11445,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 11445,
+    "hash": "e847a7ad28511d8e",
+    "grade": 3,
+    "path": "한국 > 한국 영화·드라마 > 2000년대 이후 한국 영화",
+    "original": {
+     "question": "박찬욱 감독의 《올드보이》와 《친절한 금자씨》가 속한 세 편짜리 영화 묶음을 무엇이라고 부를까요?",
+     "answer": "복수 3부작",
+     "also": [
+      "복수 삼부작",
+      "박찬욱 복수 3부작"
+     ],
+     "hint": "가운데 작품은 2004년 칸 영화제에서 그랑프리를 받았습니다.",
+     "explain": "복수 3부작의 세 영화는 줄거리가 이어지지 않습니다. 해외 평론가들이 서로 닮은 주제에 주목해 세 편을 한 묶음으로 불렀습니다."
+    },
+    "answerScope": {
+     "kind": "영화 연작 이름",
+     "mustDistinguish": [
+      "다른 감독의 3부작 — 박찬욱의 올드보이·친절한 금자씨로 가른다"
+     ],
+     "finalAnswers": [
+      "복수 3부작",
+      "복수 삼부작",
+      "박찬욱 복수 3부작"
+     ]
+    },
+    "purpose": "이 답을 알면 박찬욱 감독의 세 영화를 한데 묶어 부르는 말을 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "올드보이·친절한 금자씨가 속한 세 편 묶음"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "줄거리가 이어지지 않음, 해외 평론가가 주제로 묶어 부름"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "수상 이력은 묶음 이름으로 이어지지 않는다",
+      "direction": "두 주인공이 오래 갇혔다 나와 자기를 그렇게 만든 사람을 향해 움직이는 장면을 나란히 놓는다. 공통 주제를 낱말로 말하지 않는다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "《올드보이》는 이유를 모른 채 갇혀 지낸 남자가 갇힌 까닭을 알아내는 과정을 그린다",
+      "scope": {
+       "who": "올드보이",
+       "limit": "줄거리"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "《친절한 금자씨》의 주인공은 13년 반을 복역하고 나와 자신에게 누명을 씌운 백 선생을 겨냥한다",
+      "scope": {
+       "who": "친절한 금자씨",
+       "limit": "줄거리"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%98%AC%EB%93%9C%EB%B3%B4%EC%9D%B4&action=raw",
+      "quote": "이유를 모른 채 갇혀 지낸 남자가 자신이 감금된 이유를 알아내는 과정을 그렸다"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B9%9C%EC%A0%88%ED%95%9C_%EA%B8%88%EC%9E%90%EC%94%A8&action=raw",
+      "quote": "\"유괴 살인 사건의 범인으로 13년 반 동안 복역한 뒤 출소한 미모의 주인공 이금자\"가"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "복수",
+      "3부작",
+      "삼부작"
+     ],
+     "paraphrase": [
+      "앙갚음",
+      "원한을 갚는 이야기",
+      "당한 만큼 되갚기"
+     ],
+     "claims": [
+      "평론가가 처음 이름 붙였다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 11445,
+    "status": "written",
+    "hint": "《올드보이》에서는 이유를 모른 채 갇혀 지낸 남자가 갇힌 까닭을 알아내려 합니다. 《친절한 금자씨》의 주인공은 13년 반을 복역하고 나와 자신에게 누명을 씌운 백 선생을 겨냥합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "《올드보이》에서는 이유를 모른 채 갇혀 지낸 남자가 갇힌 까닭을 알아내려 합니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "《친절한 금자씨》의 주인공은 13년 반을 복역하고 나와 자신에게 누명을 씌운 백 선생을 겨냥합니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 6628,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6628,
+    "hash": "78dced184f2477cb",
+    "grade": 2,
+    "path": "한국 > 한국 음식 > 향토 음식",
+    "original": {
+     "question": "서울 동대문 일대에서 유래한 음식으로, 양념장에 닭을 찍어 먹고 남은 국물에 국수를 끓이는 요리는 무엇일까요?",
+     "answer": "닭한마리",
+     "also": [
+      "닭한마리 칼국수"
+     ],
+     "hint": "미국의 대북 특사 스티븐 비건이 즐겨 먹는 것으로 알려진 음식입니다.",
+     "explain": "약재를 넣지 않은 담백한 맛으로 일본인 관광객에게 인기를 끌었고, 2000년대에는 일본 현지에도 가게가 생겼습니다."
+    },
+    "answerScope": {
+     "kind": "요리 이름",
+     "mustDistinguish": [
+      "닭칼국수·백숙 — 양념장에 찍어 먹고 국수를 끓이는 동대문 음식으로 가른다"
+     ],
+     "finalAnswers": [
+      "닭한마리",
+      "닭한마리 칼국수"
+     ]
+    },
+    "purpose": "이 답을 알면 동대문 일대의 닭 냄비 요리를 주문하거나 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "동대문 유래, 양념장에 닭 찍어 먹기, 남은 국물에 국수"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "약재 없는 담백한 맛, 일본인 관광객 인기, 2000년대 일본 가게"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "특사의 식성은 답으로 이어지지 않는다",
+      "direction": "커다란 냄비에 감자·대파·가래떡과 함께 끓여 내는 상차림을 짚는다. 주문 말이나 이름의 뜻은 건드리지 않는다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "커다란 냄비에 닭과 감자·대파·마늘을 넣고 끓인다",
+      "scope": {
+       "who": "이 요리",
+       "limit": "일반적인 방식"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "감자와 함께 원통 모양의 가래떡도 들어간다",
+      "scope": {
+       "who": "이 요리",
+       "limit": "함께 먹는 것"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8B%AD%ED%95%9C%EB%A7%88%EB%A6%AC&action=raw",
+      "quote": "닭한마리는 대개 커다란 냄비에 8호에서 9호 크기의 닭 한 마리와 감자, 대파, 마늘을 넣고 탕을 끓인 뒤"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Dak-hanmari&action=raw",
+      "quote": "potatoes, and ''[[garaetteok]]'' (cylinder-shaped [[rice cake]])."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "한마리",
+      "한 마리"
+     ],
+     "paraphrase": [
+      "통째로 한 개",
+      "닭을 통째",
+      "마리 수가 이름"
+     ],
+     "claims": [
+      "이름이 급한 손님의 주문에서 왔다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6628,
+    "status": "written",
+    "hint": "커다란 냄비에 감자와 대파, 마늘을 함께 넣고 끓입니다. 원통 모양의 가래떡도 들어갑니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "커다란 냄비에 감자와 대파, 마늘을 함께 넣고 끓입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "원통 모양의 가래떡도 들어갑니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 4438,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 4438,
+    "hash": "8f96d04cdc7c5eae",
+    "grade": 3,
+    "path": "한국 > 한국 음식 > 분식·길거리 음식",
+    "original": {
+     "question": "1930년대 무렵 한국에 들어와 붕어빵으로 바뀐 일본 빵은 원래 어떤 생선 모양이었을까요?",
+     "answer": "도미",
+     "also": [
+      "참돔"
+     ],
+     "hint": "일본에서 행운과 복의 상징으로 여기며, 결혼식이나 설 잔칫상에 올리는 귀한 생선입니다.",
+     "explain": "이 생선 모양의 다이야키는 1909년 처음 팔렸습니다. 가게 4대 주인은 창업자가 비싼 생선의 맛을 서민에게 싼값에 보여 주고 싶어 했다고 전했습니다."
+    },
+    "answerScope": {
+     "kind": "생선 이름",
+     "mustDistinguish": [
+      "붕어 — 한국에서 바뀐 모양",
+      "금붕어 — 작은 변형"
+     ],
+     "finalAnswers": [
+      "도미",
+      "참돔",
+      "도미어",
+      "동분어",
+      "해즉",
+      "돔"
+     ]
+    },
+    "purpose": "이 답을 알면 붕어빵의 원형인 일본 빵이 어떤 생선을 본떴는지 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "explain"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "1930년대 한국에 들어와 붕어빵이 된 일본 빵의 원래 생선 모양"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "행운·복의 상징, 결혼식·설 잔칫상의 귀한 생선"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "fact",
+      "text": "1909년 첫 판매·가게 4대 주인은",
+      "why": "1909년 첫 판매는 단정할 수 없고, 가게가 앞 문장에 없다",
+      "direction": "\"나니와야\"라는 가게가 고안했다는 설을 먼저 소개한 뒤 4대 주인의 말이나 안 팔리던 둥근 빵 이야기를 잇는다",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "이 빵은 1909년에 창업한 도쿄 아자부주반의 가게 \"나니와야\"가 처음 고안했다는 설이 있다. 그보다 먼저 영업한 가게가 있었음을 비치는 신문 기사도 있다",
+      "scope": {
+       "who": "도쿄 아자부주반의 나니와야",
+       "limit": "여러 설 가운데 하나"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "나니와야 창업자는 둥근 이마가와야키가 잘 팔리지 않자 이 생선 모양으로 굽기로 했다고 전해진다",
+      "scope": {
+       "who": "나니와야 창업자 고베 세이지로",
+       "limit": "가게에 얽힌 이야기"
+      },
+      "certainty": "claim",
+      "causal": "이마가와야키가 잘 팔리지 않아서",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "그 가게의 4대 주인은 창업자가 비싼 생선의 맛을 서민에게 싼값에 보여 주고 싶어 했다고 말했다",
+      "scope": {
+       "who": "나니와야 4대 주인의 말",
+       "limit": "한 사람의 증언"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ja.wikipedia.org/wiki/%E3%81%9F%E3%81%84%E7%84%BC%E3%81%8D",
+      "quote": "1909年に創業した 麻布十番 にある「 浪花家 」の考案説"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Taiyaki&action=raw",
+      "quote": "was having trouble selling his {{transliteration|ja|imagawayaki}}, so he decided to bake the cakes into fish shapes"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Taiyaki&action=raw",
+      "quote": "Masamori Kobe, the fourth owner of the store, stated that Seijirō wanted to give ordinary people a taste of the expensive fish at low prices."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "도미",
+      "참돔",
+      "돔",
+      "동분어",
+      "해즉"
+     ],
+     "paraphrase": [
+      "다이(타이)라는 일본말",
+      "바다의 붕어"
+     ],
+     "claims": [
+      "1909년에 처음 팔렸다는 단정"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 4438,
+    "status": "written",
+    "explain": "도미 모양 빵 다이야키는 도쿄의 가게 '나니와야'가 처음 고안했다는 설이 있습니다. 이 가게의 4대 주인은 창업자가 비싼 도미의 맛을 서민에게 싼값에 보여 주고 싶어 했다고 말했습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "도미 모양 빵 다이야키는 도쿄의 가게 '나니와야'가 처음 고안했다는 설이 있습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "이 가게의 4대 주인은 창업자가 비싼 도미의 맛을 서민에게 싼값에 보여 주고 싶어 했다고 말했습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ]
+  },
+  {
+   "id": 8930,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 8930,
+    "hash": "0efacb8e4650081a",
+    "grade": 3,
+    "path": "한국 > 한국 전통문화·풍습 > 명절·세시풍속",
+    "original": {
+     "question": "이웃의 이름을 불러 상대가 대답하면 그해 몸에 밸 더위를 넘긴다는 우리 풍습은 무엇일까요?",
+     "answer": "더위팔기",
+     "also": [],
+     "hint": "《동국세시기》는 이렇게 더위를 넘긴 사람은 그해 여름 더위를 먹지 않는다고 소개합니다.",
+     "explain": "이웃의 이름을 먼저 불렀다고 늘 뜻대로 되는 것은 아니었습니다. 상대가 눈치를 채고 먼저 ‘내 더위 사가게’라고 하면, 더위를 넘기러 갔던 사람이 도리어 사는 수도 있었습니다."
+    },
+    "answerScope": {
+     "kind": "세시풍속 이름",
+     "mustDistinguish": [
+      "부럼깨기·귀밝이술 — 이름을 불러 더위를 넘기는 것으로 가른다"
+     ],
+     "finalAnswers": [
+      "더위팔기",
+      "매서"
+     ]
+    },
+    "purpose": "이 답을 알면 대보름 아침에 이름을 불러도 대답을 아끼던 까닭을 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "이웃 이름을 불러 대답하면 그해 더위를 넘김"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "상대가 먼저 \"내 더위 사가게\"라고 하면 도리어 사게 됨"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "",
+      "why": "질문의 설명을 다시 한 것",
+      "direction": "대보름 해뜨기 전이라는 때와, 그날 아침엔 누가 불러도 대답을 아꼈다는 장면을 쓴다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "정월 대보름 아침 일찍, 해뜨기 전에 하던 풍습이다",
+      "scope": {
+       "who": "이 풍습",
+       "limit": "때"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "이날 오전에는 남이 이름을 불러도 대답하지 않았다",
+      "scope": {
+       "who": "정월 대보름날 사람들",
+       "limit": "오전"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8D%94%EC%9C%84%ED%8C%94%EA%B8%B0&action=raw",
+      "quote": "[[정월 대보름]] 아침 일찍이 일어나 해뜨기 전에"
+     },
+     {
+      "id": "S2",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EB%A7%A4%EC%84%9C",
+      "quote": "이날 오전에는 남을 만나 이름을 부르더라도 대답을 하지 않는데"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "더위팔",
+      "팔기",
+      "매서",
+      "사가게"
+     ],
+     "paraphrase": [
+      "더위를 사고팔기",
+      "여름을 남에게 넘겨 파는 일",
+      "더위 장사"
+     ],
+     "claims": []
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 8930,
+    "status": "written",
+    "hint": "정월 대보름 아침 일찍, 해가 뜨기 전에 하던 풍습입니다. 이날 오전에는 남이 이름을 불러도 대답하지 않았습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "정월 대보름 아침 일찍, 해가 뜨기 전에 하던 풍습입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "이날 오전에는 남이 이름을 불러도 대답하지 않았습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 1688,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1688,
+    "hash": "b0c5bb46aa1d0693",
+    "grade": 1,
+    "path": "한국 > 한국 음식 > 분식·길거리 음식",
+    "original": {
+     "question": "얇게 민 밀가루 피에 고기나 채소로 만든 소를 넣고 빚어, 찌거나 굽거나 삶아 먹는 음식은 무엇일까요?",
+     "answer": "만두",
+     "also": [],
+     "hint": "개성 이북에서는 설날에 빚어 먹던 풍습이 있습니다.",
+     "explain": "중국의 '만터우'는 지금 소 없는 찐빵 같은 음식을 뜻합니다. 북송 이후 소가 든 것은 '바오쯔'로 부르는 경우가 많아졌습니다."
+    },
+    "answerScope": {
+     "kind": "음식 이름",
+     "mustDistinguish": [
+      "찐빵 — 소의 종류와 빚는 법으로 가른다",
+      "송편 — 쌀가루 반죽"
+     ],
+     "finalAnswers": [
+      "만두",
+      "교자"
+     ]
+    },
+    "purpose": "이 답을 알면 중국의 비슷한 이름 음식과 무엇이 다른지 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "얇게 민 밀가루 피에 고기·채소 소를 넣고 빚어 찌거나 굽거나 삶음"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "개성 이북의 설날에 빚어 먹던 풍습"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "",
+      "why": "중국말 이야기만 있고 만두와의 연결이 없다",
+      "direction": "\"만두\"라는 이름이 만터우와 같은 뿌리라는 말로 먼저 잇고, 중국에서는 뜻이 좁아졌지만 한국에서는 소 든 음식을 가리킨다고 마무리한다",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "한국어 \"만두\"와 중국어 \"만터우\"는 어원이 같고, 만터우도 과거에는 소를 넣어 빚은 음식을 뜻했다",
+      "scope": {
+       "who": "두 낱말",
+       "limit": "어원"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "송나라 때 소를 넣은 것만 가리키는 \"바오쯔\"라는 말이 생기면서, 만터우는 점차 소 없는 것을 가리키게 됐다(표준 중국어와 일부 방언)",
+      "scope": {
+       "who": "중국어",
+       "limit": "표준 중국어 · 일부 방언"
+      },
+      "certainty": "fact",
+      "causal": "소 든 것을 따로 가리키는 바오쯔라는 말이 생긴 결과",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "한국에서는 같은 계통의 이름이 지금도 소를 넣은 음식을 가리킨다",
+      "scope": {
+       "who": "한국어",
+       "limit": "현재 쓰임"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A7%8C%EB%91%90&action=raw",
+      "quote": "\"[[만터우]]({{lang|zh-Hans|馒头}}; {{lang|zh-Hant|饅頭}})\" 또한 어원이 같으며, 과거에는 한국어 만두와 마찬가지로 [[소 (음식)|소]]를 넣어 빚은 음식을 뜻했으나"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Mantou&action=raw",
+      "quote": "The term ''[[baozi]]'' arose in the Song dynasty to indicate filled buns only."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Mantou&action=raw",
+      "quote": "in some regions—such as the [[Jiangnan region]] of China, and [[Korea]]—''mantou'' (or the equivalent local pronunciation of the word) can describe both the filled and unfilled buns."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "만두",
+      "교자"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "제갈량 유래설을 사실처럼 말하는 것"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1688,
+    "status": "written",
+    "explain": "한국어 '만두'와 중국어 '만터우'는 어원이 같고, 만터우도 과거에는 소를 넣어 빚은 음식을 뜻했습니다. 송나라 때 소를 넣은 것만 가리키는 '바오쯔'라는 말이 생기면서, 표준 중국어의 만터우는 점차 소 없는 것을 가리키게 됐습니다. 한국의 만두는 지금도 소를 넣은 음식입니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "한국어 '만두'와 중국어 '만터우'는 어원이 같고, 만터우도 과거에는 소를 넣어 빚은 음식을 뜻했습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "송나라 때 소를 넣은 것만 가리키는 '바오쯔'라는 말이 생기면서, 표준 중국어의 만터우는 점차 소 없는 것을 가리키게 됐습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "한국의 만두는 지금도 소를 넣은 음식입니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 10420,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 10420,
+    "hash": "e3bb01d5d24fce68",
+    "grade": 4,
+    "path": "한국 > 한국 전통문화·풍습 > 명절·세시풍속",
+    "original": {
+     "question": "설날이나 정월 대보름에 과일이 많이 열리길 바라며 가지 사이에 돌을 끼우던 풍속은 무엇일까요?",
+     "answer": "나무시집보내기",
+     "also": [
+      "가수",
+      "과일나무 시집보내기"
+     ],
+     "hint": "열매가 잘 맺히는 해와 잘 맺히지 않는 해가 번갈아 찾아오기도 합니다.",
+     "explain": "나무시집보내기에서는 과일을 맺는 나무를 여성으로 여겼습니다. 가지 사이에 돌을 끼워 넣는 행동으로 결합을 나타내며 많은 열매를 기대했습니다."
+    },
+    "answerScope": {
+     "kind": "세시풍속 이름",
+     "mustDistinguish": [
+      "과일나무 그루터기 치기 등 다른 풍작 기원 — 가지 사이에 돌을 끼우는 것으로 가른다"
+     ],
+     "finalAnswers": [
+      "나무시집보내기",
+      "가수",
+      "과일나무 시집보내기"
+     ]
+    },
+    "purpose": "이 답을 알면 과실나무 가지에 돌을 끼우던 까닭을 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "설·대보름에 열매가 많이 열리길 바라며 가지 사이에 돌 끼우기"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "나무를 여성으로 여김, 돌 끼우기로 결합을 나타냄"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "해거리는 풍속 이름으로 이어지지 않는다",
+      "direction": "사람이 자식을 보듯 나무도 그러라고 흉내 내던 일이라는 뜻과, 감나무·대추나무 같은 대상, 단오의 대추나무를 쓴다. 이름의 뜻을 옮긴 말은 쓰지 않는다",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "단오에는 대추나무에만 이렇게 했고, 그 일을 대추나무에 붙인 이름으로 따로 불렀다",
+      "scope": {
+       "who": "단오의 대추나무",
+       "limit": "5월 5일"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "사람이 자녀를 낳아 번식하듯 나무도 열매를 많이 맺게 하려고 흉내 내는 주술 행위였다",
+      "scope": {
+       "who": "이 풍속",
+       "limit": "모방주술"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "제사·잔치·일상에 쓰려고 집 가까이에 심은 감나무·대추나무·밤나무 같은 과실나무가 대상이었다",
+      "scope": {
+       "who": "농가",
+       "limit": "집 근처 과목"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://100.daum.net/encyclopedia/view/14XXE0011348",
+      "quote": "5월 5일 단오에는 대추나무에만 하므로"
+     },
+     {
+      "id": "S2",
+      "url": "https://100.daum.net/encyclopedia/view/14XXE0011348",
+      "quote": "모방주술행위(模倣呪術行爲)"
+     },
+     {
+      "id": "S3",
+      "url": "https://100.daum.net/encyclopedia/view/14XXE0011348",
+      "quote": "농가에서는 제사나 잔치 때, 혹은 일상생활에 쓰기 위하여 울안이나 집 근처에 감나무 · 대추나무 · 밤나무 · 배나무 · 사과나무 등의 과목(果木)을 심는다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "시집",
+      "가수"
+     ],
+     "paraphrase": [
+      "혼인",
+      "혼례",
+      "신랑 · 새색시",
+      "장가"
+     ],
+     "claims": []
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 10420,
+    "status": "written",
+    "hint": "사람이 자녀를 낳듯 나무도 열매를 많이 맺게 하려고 사람의 일을 흉내 낸 주술이었습니다. 집 가까이에 심은 감나무나 대추나무 같은 과실나무가 대상이었습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "사람이 자녀를 낳듯 나무도 열매를 많이 맺게 하려고 사람의 일을 흉내 낸 주술이었습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "집 가까이에 심은 감나무나 대추나무 같은 과실나무가 대상이었습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 2944,
+   "newIs": {
+    "question": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2944,
+    "hash": "3180b94313033cb8",
+    "grade": 1,
+    "path": "한국 > 한국 음식 > 향토 음식",
+    "original": {
+     "question": "강원도 속초의 특산 음식으로, 돼지 창자 대신 해산물의 몸통에 소를 채워 찌는 음식은 무엇일까요?",
+     "answer": "오징어순대",
+     "also": [],
+     "hint": "다리와 쇠고기·두부·숙주나물 등을 다져 달걀물과 섞은 소를 채웁니다.",
+     "explain": "한국전쟁 전 함경도에서는 식은 밥과 시래기를 넣었습니다. 1960년대 전후 속초에서는 당면·찹쌀·채소를 채우는 형태로 바뀌었습니다."
+    },
+    "answerScope": {
+     "kind": "순대 갈래",
+     "mustDistinguish": [
+      "명태순대 — 명태에는 다리가 없음. 다리를 다져 소에 넣는 것으로 가른다"
+     ],
+     "finalAnswers": [
+      "오징어순대"
+     ]
+    },
+    "purpose": "이 답을 알면 속초 특산 순대를 설명할 수 있다",
+    "rewrite": [
+     "question"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "question"
+    ],
+    "locked": [
+     {
+      "field": "hint",
+      "keepsWhat": "다리·쇠고기·두부·숙주나물을 다져 달걀물과 섞은 소"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "전쟁 전 함경도의 식은 밥·시래기, 1960년대 전후 속초의 당면·찹쌀"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "scope",
+      "text": "",
+      "why": "명태순대와 갈리지 않는다",
+      "direction": "해산물의 다리도 잘게 다져 소에 넣고 몸통 속을 채운다는 점을 질문에 넣는다. 재료 이름은 쓰지 않는다. 다른 재료 목록은 힌트의 몫",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "몸통을 가르지 않고 내장을 들어낸 뒤, 다리를 다른 재료와 함께 다져 만든 소를 그 속에 넣어 찐다",
+      "scope": {
+       "who": "이 음식",
+       "limit": "만드는 법"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%98%A4%EC%A7%95%EC%96%B4%EC%88%9C%EB%8C%80&action=raw",
+      "quote": "가르지 않은 [[오징어 (음식)|오징어]] 몸통에서 [[내장]]을 들어내고, 속에 [[소 (음식)|소]]를 넣어 [[찜통]]에 [[찌기|쪄]] 만든다. 소는 오징어 다리"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "오징어"
+     ],
+     "paraphrase": [
+      "먹물을 뿜는 연체동물",
+      "다리가 열 개인 바다 생물"
+     ],
+     "claims": []
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2944,
+    "status": "written",
+    "question": "돼지 창자 대신 해산물의 몸통에 소를 채워 찌는 강원도 속초의 특산 음식입니다. 그 해산물의 다리도 다져서 소에 넣는 이 음식은 무엇일까요?",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "돼지 창자 대신 해산물의 몸통에 소를 채워 찌는 강원도 속초의 특산 음식입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "그 해산물의 다리도 다져서 소에 넣는 이 음식은 무엇일까요?",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ]
+  },
+  {
+   "id": 1076,
+   "newIs": {
+    "question": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1076,
+    "hash": "ab69b58e10c1ae2d",
+    "grade": 1,
+    "path": "한국 > 한국 전통문화·풍습 > 전통 의식주",
+    "original": {
+     "question": "아궁이의 뜨거운 연기를 구들장 아래로 보내 방바닥을 데우는 한국의 전통 난방은 무엇일까요?",
+     "answer": "온돌",
+     "also": [
+      "구들",
+      "방구들",
+      "장갱",
+      "화갱",
+      "난돌"
+     ],
+     "hint": "구조상 아랫목과 윗목의 온도가 달라집니다.",
+     "explain": "이 생활문화는 2018년 국가무형문화재로 지정됐습니다. 한반도 전역이 오래 공유해 온 문화여서 특정 보유자나 보유단체를 두지 않았습니다."
+    },
+    "answerScope": {
+     "kind": "난방 방식 이름",
+     "mustDistinguish": [
+      "벽난로·화로 — 열원을 직접 쬐는 방식",
+      "보일러 온수 바닥난방 — 연기가 아니라 물"
+     ],
+     "finalAnswers": [
+      "온돌",
+      "구들",
+      "방구들",
+      "장갱",
+      "화갱",
+      "난돌",
+      "온갱"
+     ]
+    },
+    "purpose": "이 답을 알면 아궁이 불로 방바닥을 데우는 한옥의 난방을 설명할 수 있다",
+    "rewrite": [
+     "question"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "hint",
+      "keepsWhat": "아랫목과 윗목의 온도 차"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "2018년 국가무형문화재 지정, 보유자·보유단체 없음"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "Q9",
+      "text": "구들장 아래로 보내",
+      "why": "장을 떼면 인정 답",
+      "direction": "그 낱말 대신 \"방바닥 밑에 깐 얇고 넓은 돌\"로 풀어 쓴다. 자리마다 다른 온도와 문화재 이야기는 잠근 칸의 몫",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "질문이 지금 낱말로 적은 것은 방바닥 밑에 깔아 바닥을 이루는 얇고 넓은 돌이다",
+      "scope": {
+       "who": "그 낱말의 뜻",
+       "limit": "사전 뜻"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "core",
+      "text": "아궁이의 열기를 머금은 뜨거운 연기가 그 돌 밑을 지나며 방을 데우고 굴뚝으로 빠진다",
+      "scope": {
+       "who": "이 난방",
+       "limit": "원리"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EA%B5%AC%EB%93%A4%EC%9E%A5",
+      "quote": "방고래 위에 깔아 방바닥을 만드는 얇고 넓은 돌"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%98%A8%EB%8F%8C&action=raw",
+      "quote": "뜨거운 [[연기 (화학)|연기]]가 방바닥에 깔린 구들장 밑을 지나면서 난방이 되고"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "온돌",
+      "구들",
+      "난돌",
+      "장갱",
+      "화갱",
+      "온갱"
+     ],
+     "paraphrase": [
+      "따뜻한 돌"
+     ],
+     "claims": []
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1076,
+    "status": "written",
+    "question": "아궁이의 뜨거운 연기가 방바닥 밑에 깐 얇고 넓은 돌 아래를 지나며 방을 데우는 한국의 전통 난방은 무엇일까요?",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "아궁이의 뜨거운 연기가 방바닥 밑에 깐 얇고 넓은 돌 아래를 지나며 방을 데우는 한국의 전통 난방은 무엇일까요?",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 5969,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5969,
+    "hash": "60a62500df3884ab",
+    "grade": 2,
+    "path": "한국 > 한국 전통문화·풍습 > 명절·세시풍속",
+    "original": {
+     "question": "음력의 날짜와 계절이 어긋나는 것을 막으려고 끼워 넣는 달을 무엇이라고 할까요?",
+     "answer": "윤달",
+     "also": [
+      "윤월"
+     ],
+     "hint": "고창 모양산성에서는 이때 부녀자들이 머리에 작은 돌을 이고 성 둘레를 돌았습니다.",
+     "explain": "제주도에서는 이 달에 숨진 이의 제사를 해당 달과 본래 달에 두 번 지내기도 했습니다."
+    },
+    "answerScope": {
+     "kind": "달의 이름",
+     "mustDistinguish": [
+      "손 없는 날 — 날짜가 아니라 끼워 넣는 달"
+     ],
+     "finalAnswers": [
+      "윤달",
+      "윤월",
+      "공달",
+      "덤달",
+      "여벌달"
+     ]
+    },
+    "purpose": "이 답을 알면 수의 짓기나 이장을 이때에 맞추던 풍속을 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "음력과 계절의 어긋남을 막으려 끼워 넣는 달"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "제주에서 제사를 두 번 지내기도 함"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "모양성 돌기를 알아야만 이어진다",
+      "direction": "널리 알려진 풍속: 수의를 짓고 산소를 옮기기에 탈 없는 때로 여겼다는 것을 쓴다",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "나이 많은 노인이 있는 집에서는 이 달에 수의를 만들었다",
+      "scope": {
+       "who": "노인이 있는 집",
+       "limit": "전통 풍속"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "산소를 손질하거나 이장하는 일도 흔히 이 달에 한다",
+      "scope": {
+       "who": "전통 풍속",
+       "limit": "흔히"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "보통 달과 달리 걸릴 것이 없고 탈도 없는 달로 여겼다",
+      "scope": {
+       "who": "민간의 인식",
+       "limit": "풍속상 믿음"
+      },
+      "certainty": "claim",
+      "causal": "몇 년 만에 한 번씩 들기 때문에 탈이 없는 달로 인식되었다",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://100.daum.net/encyclopedia/view/14XXE0042264",
+      "quote": "나이 많은 노인이 있는 집에서는 윤달에 수의를 만들었다"
+     },
+     {
+      "id": "S2",
+      "url": "https://100.daum.net/encyclopedia/view/14XXE0042264",
+      "quote": "산소를 손질하거나 이장하는 일도 흔히 윤달에 한다"
+     },
+     {
+      "id": "S3",
+      "url": "https://100.daum.net/encyclopedia/view/14XXE0042264",
+      "quote": "보통달과는 달리 걸릴 것이 없는 달이고, 탈도 없는 달이라고 한다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "윤",
+      "공달",
+      "덤달",
+      "여벌"
+     ],
+     "paraphrase": [
+      "덤으로 생긴 달",
+      "공짜 달",
+      "남는 달",
+      "한 번 더 있는 달"
+     ],
+     "claims": []
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5969,
+    "status": "written",
+    "hint": "민간에서는 걸릴 것도 탈도 없는 달로 여겼습니다. 나이 많은 노인이 있는 집에서는 이때 수의를 만들었고, 산소를 손질하거나 옮기는 일도 흔히 이때 합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "민간에서는 걸릴 것도 탈도 없는 달로 여겼습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "나이 많은 노인이 있는 집에서는 이때 수의를 만들었고, 산소를 손질하거나 옮기는 일도 흔히 이때 합니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  }
+ ]
+}

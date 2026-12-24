@@ -1,0 +1,3119 @@
+{
+ "rev": "r4",
+ "batch": "review-01-2",
+ "cards": [
+  {
+   "id": 6587,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6587,
+    "hash": "8f315fd280757ce1",
+    "grade": 2,
+    "path": "기술·의학 > 에너지·환경 기술 > 재생 에너지",
+    "original": {
+     "question": "빛을 받으면 전기를 만드는 반도체 장치로, 발전 패널의 기본 단위를 이루는 것은 무엇일까요?",
+     "answer": "태양 전지",
+     "also": [
+      "솔라셀",
+      "태양광 전지",
+      "광전지"
+     ],
+     "hint": "1954년 벨 연구소가 실리콘으로 만든 첫 실용 제품을 공개 시연했습니다.",
+     "explain": "1958년 뱅가드 1호에 실려 우주에서 처음 쓰였습니다. 그보다 앞선 1883년 셀레늄 제품은 효율이 1% 안팎이었습니다."
+    },
+    "answerScope": {
+     "kind": "빛을 전기로 바꾸는 반도체 소자",
+     "mustDistinguish": [
+      "태양광 패널(모듈) — 여러 소자를 묶은 판이라 기본 단위와 다르다",
+      "태양열 집열판 — 빛이 아니라 열을 모은다"
+     ],
+     "finalAnswers": [
+      "태양 전지",
+      "솔라셀",
+      "태양광 전지",
+      "광전지",
+      "빛전지"
+     ]
+    },
+    "purpose": "이 답을 알면 태양광 발전 설비나 건전지를 안 갈아도 되는 기기를 볼 때 빛이 곧바로 전기가 되는 원리를 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "빛을 받으면 전기를 만드는 반도체 + 발전 패널의 기본 단위"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "뱅가드 1호로 우주에서 처음 사용 + 1883년 셀레늄 제품의 효율 1% 안팎"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "1954년 벨 연구소가 실리콘으로 만든 첫 실용 제품을 공개 시연했습니다.",
+      "why": "벨 연구소의 첫 제품 시연은 연혁이라 모르는 사람을 답으로 데려가지 않는다",
+      "direction": "눈에 보이는 쓰임으로: 탁상 · 휴대용 계산기와 손목시계가 빛으로 돌아간다(F1 · F2). 덧붙이면 인공위성이 펼친 판(F3) — 해설에 있는 첫 탑재 이야기는 빼기",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "1978년 무렵부터 빛을 전원으로 쓰는 계산기가 나왔다",
+      "scope": {
+       "who": "전자계산기",
+       "limit": "일부 모델 · 버튼 건전지를 함께 쓰는 것도 있음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "손목시계 가운데에는 햇빛과 인공 조명을 받아 문자판 뒤의 판에서 전기를 만드는 것이 있다",
+      "scope": {
+       "who": "빛으로 충전하는 손목시계",
+       "limit": "그런 방식의 시계에 한함"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "지구를 도는 인공위성 대부분의 주된 전원이다",
+      "scope": {
+       "who": "지구 궤도 위성 대부분 · 일부 탐사선",
+       "limit": "1960년대 이후"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Calculator&action=raw",
+      "quote": "With this low power consumption came the possibility of using [[solar cell]]s as the power source, realised around 1978 by calculators such as"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Solar-powered_watch&action=raw",
+      "quote": "This solar panel converts the light into electrical energy to power the watch."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Solar_cell&action=raw",
+      "quote": "main power source for most Earth orbiting satellites"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "태양",
+      "전지",
+      "솔라",
+      "광전",
+      "빛전지"
+     ],
+     "paraphrase": [
+      "햇빛을 전기로 바꾸는 판 · 장치(질문을 다시 말함)",
+      "해의 힘으로 충전되는 배터리"
+     ],
+     "claims": [
+      "1954년 벨 연구소 제품이 첫 상용 판매품이라는 말",
+      "모든 계산기가 건전지 없이 돈다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6587,
+    "status": "written",
+    "hint": "빛을 전원으로 쓰는 계산기나 손목시계에 들어 있습니다. 지구를 도는 인공위성도 대부분 여기서 주로 전기를 얻습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "빛을 전원으로 쓰는 계산기나 손목시계에 들어 있습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      },
+      {
+       "s": "지구를 도는 인공위성도 대부분 여기서 주로 전기를 얻습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 6922,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6922,
+    "hash": "10c68dbc0e080f38",
+    "grade": 3,
+    "path": "기술·의학 > 에너지·환경 기술 > 재생 에너지",
+    "original": {
+     "question": "기업이 사용하는 전기를 100% 재생에너지로 충당하겠다고 약속하는 국제 캠페인은 무엇일까요?",
+     "answer": "RE100",
+     "also": [
+      "알이백",
+      "알이100"
+     ],
+     "hint": "클라이밋 그룹이 이끌며 CDP와 함께합니다.",
+     "explain": "2014년 뉴욕 기후 주간에 출범했습니다. 최소 요건에는 2030년 60%, 2040년 90%, 2050년 100%라는 단계별 목표가 있습니다."
+    },
+    "answerScope": {
+     "kind": "기업의 전력 조달을 약속하는 국제 캠페인 이름",
+     "mustDistinguish": [
+      "CF100(무탄소 에너지) — 원자력 등까지 포함하는 다른 구상",
+      "EV100 — 같은 단체의 전기차 전환 캠페인"
+     ],
+     "finalAnswers": [
+      "RE100",
+      "알이백",
+      "알이100"
+     ]
+    },
+    "purpose": "이 답을 알면 수출 기업의 전력 조달 뉴스를 볼 때 기업이 어떤 약속을 한 것인지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "기업이 쓰는 전기를 100% 재생에너지로 채우겠다는 국제 캠페인"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "2014년 뉴욕 기후 주간 출범 + 2030 60% · 2040 90% · 2050 100% 단계 목표"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "클라이밋 그룹이 이끌며 CDP와 함께합니다.",
+      "why": "주관 단체 이름은 답을 모르는 사람에게 이어지지 않는다",
+      "direction": "대표 회원과 실천 방법으로: 애플 · 삼성전자 · 현대자동차가 회원이고(F1), 회원사는 직접 발전하거나 발전사업자와 전력 구매 계약을 맺는 방법 등으로 채운다(F2). 주관 단체 이름은 빼기",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "회원 명단에 애플 · 구글 · 삼성전자 · 현대자동차가 있다",
+      "scope": {
+       "who": "이 캠페인의 회원사",
+       "limit": "문서를 연 시점의 명단 · 가입 연도는 말하지 않는다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "재생 전기는 직접 생산하거나 시장에서 사 올 수 있고, 발전사업자와 맺는 전력 구매 계약도 그 방법이다",
+      "scope": {
+       "who": "회원사의 이행 수단",
+       "limit": "여러 수단 중 일부"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "애플은 자사 제품 생산에 재생 전력만 쓰겠다는 약속을 협력사들에게서 받아 왔다(SK하이닉스 등)",
+      "scope": {
+       "who": "애플의 협력사 프로그램",
+       "limit": "애플의 요구이지 이 캠페인의 규정이 아니다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.there100.org/re100-members",
+      "quote": "Samsung Electronics"
+     },
+     {
+      "id": "S2",
+      "url": "https://www.ibm.com/think/topics/re100",
+      "quote": "Procured renewable electricity can be directly purchased from generators and suppliers in the market, for instance through power purchase agreements."
+     },
+     {
+      "id": "S3",
+      "url": "https://www.apple.com/newsroom/2022/10/apple-calls-on-global-supply-chain-to-decarbonize-by-2030/",
+      "quote": "have committed to power all Apple production with 100 percent renewable energy."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "RE100",
+      "RE",
+      "100",
+      "알이",
+      "알이백",
+      "백"
+     ],
+     "paraphrase": [
+      "Renewable Electricity 100(이름 풀이)",
+      "재생에너지 백 퍼센트"
+     ],
+     "claims": [
+      "원자력을 인정하지 않는다(연 문서에서 직접 확인 못 함)",
+      "협력사에 가입을 강제한다",
+      "CDP가 단독 주관한다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6922,
+    "status": "written",
+    "hint": "애플과 구글, 삼성전자, 현대자동차도 회원입니다. 회원 기업은 필요한 전기를 직접 생산하기도 하고, 발전사업자와 전력 구매 계약을 맺어 사 오기도 합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "애플과 구글, 삼성전자, 현대자동차도 회원입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "회원 기업은 필요한 전기를 직접 생산하기도 하고, 발전사업자와 전력 구매 계약을 맺어 사 오기도 합니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 6615,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6615,
+    "hash": "df225806958e9cbb",
+    "grade": 2,
+    "path": "기술·의학 > 발명·발견 > 20세기 이후 발명",
+    "original": {
+     "question": "결맞는 빛을 내며 바코드 판독기와 라식 수술에 쓰이는 장치로, 1960년 미국의 물리학자 메이먼이 처음 작동시킨 것은 무엇일까요?",
+     "answer": "레이저",
+     "also": [
+      "레이져",
+      "루비 레이저"
+     ],
+     "hint": "첫 장치는 섬광등으로 인공 루비를 비춰 붉은빛을 냈습니다.",
+     "explain": "첫 작동 결과를 담은 논문은 《피지컬 리뷰 레터스》에서 두 번 거절당했습니다. 이후 1960년 8월 6일 《네이처》에 실렸습니다."
+    },
+    "answerScope": {
+     "kind": "유도 방출로 빛을 내는 장치 이름",
+     "mustDistinguish": [
+      "LED — 결맞지 않은 빛",
+      "메이저(maser) — 마이크로파를 쓰는 앞선 장치"
+     ],
+     "finalAnswers": [
+      "레이저",
+      "레이져"
+     ]
+    },
+    "purpose": "이 답을 알면 바코드 · 수술 · 거리 측정에 왜 이 빛을 쓰는지 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "결맞는 빛 + 바코드 판독기 · 라식 + 1960년 메이먼의 첫 작동"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "섬광등으로 인공 루비를 비춰 붉은빛"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "첫 작동 결과를 담은 논문은 《피지컬 리뷰 레터스》에서 두 번 거절당했습니다. 이후 1960년 8월 6일 《네이처》에 실렸습니다.",
+      "why": "해설 전체가 첫 논문의 게재 뒷이야기라 레이저가 무엇인지 새로 알려 주는 것이 없다",
+      "direction": "논문 게재 뒷이야기를 버리고 이름과 성질로: 이름은 영어 머리글자를 모은 말(F1), 빛이 퍼지지 않아 멀리까지 가늘게 간다(F2). 그 쓰임의 장면으로 달까지의 거리 재기(F3)",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "이름은 '복사의 유도 방출에 의한 빛의 증폭'이라는 영어의 머리글자에서 왔다",
+      "scope": {
+       "who": "이 장치의 이름",
+       "limit": "어원"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "결이 맞는 빛이라 아주 작은 점에 모을 수 있고 먼 거리에서도 가늘게 유지된다",
+      "scope": {
+       "who": "이 장치의 빛",
+       "limit": "이상적으로 전혀 안 퍼진다는 뜻은 아니다"
+      },
+      "certainty": "fact",
+      "causal": "문서가 말한 까닭: 공간적 결맞음 덕분",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "달에 빛 펄스를 쏘아 되돌아오는 시간으로 지구와 달 사이 거리를 잰다",
+      "scope": {
+       "who": "달 거리 측정",
+       "limit": "달 표면의 반사경 등에서 되돌아온 빛"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Laser&action=raw",
+      "quote": "The word ''laser'' originated as an [[acronym]] for '''light amplification by stimulated emission of radiation'''."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Laser&action=raw",
+      "quote": "It also allows a laser beam to stay narrow over great distances ([[collimated light|collimation]])"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Lunar_Laser_Ranging_experiments&action=raw",
+      "quote": "The distance can be calculated from the [[Round-trip delay|round-trip time]] of [[laser]] light pulses"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "레이저",
+      "레이져"
+     ],
+     "paraphrase": [
+      "(해설은 정답 공개 뒤라 낱말 사용 가능 — 질문 · 힌트는 잠금)"
+     ],
+     "claims": [
+      "첫 논문이 두 번 거절됐다는 횟수",
+      "루비 말고 다른 것이 첫 장치였다",
+      "빛이 전혀 퍼지지 않는다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6615,
+    "status": "written",
+    "explain": "레이저 빛은 결이 맞아 아주 작은 점에 모을 수 있고, 먼 거리에서도 가늘게 유지됩니다. 달에 레이저를 쏘고 빛이 되돌아오는 데 걸린 시간으로 지구와 달 사이의 거리를 재기도 합니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "레이저 빛은 결이 맞아 아주 작은 점에 모을 수 있고, 먼 거리에서도 가늘게 유지됩니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "달에 레이저를 쏘고 빛이 되돌아오는 데 걸린 시간으로 지구와 달 사이의 거리를 재기도 합니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 1676,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1676,
+    "hash": "ad3ccac02bb8b85d",
+    "grade": 1,
+    "path": "기술·의학 > 발명·발견 > 산업혁명기 발명",
+    "original": {
+     "question": "겹친 천을 윗실과 밑실 두 가닥으로 얽어 꿰매며 옷을 만드는 기계는 무엇일까요?",
+     "answer": "재봉틀",
+     "also": [
+      "미싱",
+      "재봉기",
+      "재봉 기계"
+     ],
+     "hint": "발판으로 움직이는 수동식과 모터로 움직이는 전동식이 있습니다.",
+     "explain": "일라이어스 하우는 재봉틀 특허 소송에서 싱어를 이겼습니다. 싱어는 기계 한 대에 1.15달러의 특허 사용료를 냈습니다."
+    },
+    "answerScope": {
+     "kind": "천을 꿰매는 기계",
+     "mustDistinguish": [
+      "직조기 · 방직기 — 천 자체를 짜거나 실을 뽑는다",
+      "오버로크기 — 올 풀림을 감치는 특수 기종"
+     ],
+     "finalAnswers": [
+      "재봉틀",
+      "미싱",
+      "재봉기",
+      "재봉 기계",
+      "바느질틀",
+      "자봉틀"
+     ]
+    },
+    "purpose": "이 답을 알면 옷이 손바느질보다 빨리 만들어지게 된 까닭과 바느질 원리를 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "겹친 천을 윗실 · 밑실 두 가닥으로 얽어 꿰매 옷을 만드는 기계"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "발판식과 전동식"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "일라이어스 하우는 재봉틀 특허 소송에서 싱어를 이겼습니다. 싱어는 기계 한 대에 1.15달러의 특허 사용료를 냈습니다.",
+      "why": "특허 소송과 사용료 액수만 있고 재봉틀이 무엇을 바꿨는지·어떻게 꿰매는지는 없다",
+      "direction": "소송 · 사용료를 버리고 원리로: 바늘이 실을 천 아래로 내리면 회전 갈고리가 그 고리를 낚아채 아래쪽 실감개를 한 바퀴 감싸고, 다시 당겨 올리면 땀이 된다(F1). 의의는 손바느질 일을 크게 줄여 의류 산업 생산성을 높였다는 것(F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "바늘이 실을 천 아래로 내리면 회전하는 갈고리가 윗실을 걸어 밑실이 감긴 통 둘레로 한 바퀴 돌리고, 윗실이 당겨지며 한 땀이 된다",
+      "scope": {
+       "who": "오늘날의 록스티치 방식",
+       "limit": "회전 갈고리를 쓰는 기종 · 초기 기계는 북(셔틀)을 씀"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "significance",
+      "text": "손으로 하던 바느질 일을 줄이려고 산업혁명기에 발명됐고 의류 산업의 효율과 생산성을 크게 높였다",
+      "scope": {
+       "who": "재봉 기계 전반",
+       "limit": "의류 산업"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Lockstitch&action=raw",
+      "quote": "The hook mechanism carries the upper thread entirely around the bobbin case so that it has made one wrap of the bobbin thread."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sewing_machine&action=raw",
+      "quote": "the sewing machine has greatly improved the efficiency and [[productivity]] of the [[clothing industry]]."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "재봉",
+      "미싱",
+      "바느질틀",
+      "자봉틀"
+     ],
+     "paraphrase": [
+      "(해설은 정답 공개 뒤라 낱말 사용 가능 — 질문 · 힌트는 잠금)"
+     ],
+     "claims": [
+      "한 사람이 혼자 발명했다",
+      "사용료 1.15달러",
+      "몇 배 빨라졌다는 숫자"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1676,
+    "status": "written",
+    "explain": "회전 갈고리를 쓰는 재봉틀에서는 바늘이 윗실을 천 아래로 내리면, 갈고리가 그 실을 걸어 밑실이 감긴 통 둘레로 한 바퀴 돌립니다. 이어 윗실이 당겨지면 한 땀이 됩니다. 산업혁명기에 발명된 재봉틀은 의류 산업의 생산성을 크게 높였습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "회전 갈고리를 쓰는 재봉틀에서는 바늘이 윗실을 천 아래로 내리면, 갈고리가 그 실을 걸어 밑실이 감긴 통 둘레로 한 바퀴 돌립니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "이어 윗실이 당겨지면 한 땀이 됩니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "산업혁명기에 발명된 재봉틀은 의류 산업의 생산성을 크게 높였습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 13670,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 13670,
+    "hash": "014e85419d1c51d6",
+    "grade": 3,
+    "path": "문화·예술 > 건축 > 건축 양식",
+    "original": {
+     "question": "현대 건축에서 건물 입구의 로비를 여러 층 높이로 트고 유리 지붕을 씌운 넓은 공간을 무엇이라고 할까요?",
+     "answer": "아트리움",
+     "also": [],
+     "hint": "쇼핑몰에서 ‘오늘 행사는 1층 중앙 ○○○○에서 열립니다’라는 안내를 들을 수 있습니다.",
+     "explain": "고대 로마 주택의 아트리움 한가운데에는 바닥을 얕게 파서 만든 못이 있었습니다. 지붕에서 흘러내리는 빗물을 그곳에 모았죠."
+    },
+    "answerScope": {
+     "kind": "건물 안의 여러 층 트인 채광 공간",
+     "mustDistinguish": [
+      "로비 — 입구의 대기 공간 자체, 위가 트이지 않아도 된다",
+      "중정(안뜰) — 지붕 없는 바깥 마당",
+      "갤러리아 — 유리 지붕을 씌운 긴 통로"
+     ],
+     "finalAnswers": [
+      "아트리움",
+      "아트리엄"
+     ]
+    },
+    "purpose": "이 답을 알면 쇼핑몰이나 호텔의 층층이 트인 공간을 가리켜 말할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "로비를 여러 층 높이로 트고 유리 지붕을 씌운 현대 건축의 공간"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "고대 로마 주택의 가운데 못 + 빗물 모으기"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "leak",
+      "text": "쇼핑몰에서 ‘오늘 행사는 1층 중앙 ○○○○에서 열립니다’라는 안내를 들을 수 있습니다.",
+      "why": "\"○○○○\" 빈칸이 정답의 글자 수(네 글자)를 그대로 알려 준다",
+      "direction": "글자 수를 알리는 빈칸 없이 다른 길로: 영어로 심장의 위쪽 방(심방)도 같은 낱말이다(F1). 덧붙이면 큰 쇼핑몰 1층 중앙에서 팝업 행사가 열리는 곳(F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "해부학에서 심장의 위쪽 두 방(심방)을 가리키는 영어 낱말이 이 말과 같고, 라틴어로 입구 홀이라는 뜻이다",
+      "scope": {
+       "who": "심방의 영어 · 라틴어 이름",
+       "limit": "영어 이름 이야기 — 우리말 심방이 이 뜻이라는 말은 아님"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "큰 쇼핑몰 1층 중앙의 이런 공간에서 팝업 행사가 열린다",
+      "scope": {
+       "who": "롯데월드몰 · 스타필드 하남 등",
+       "limit": "일부 쇼핑몰의 예"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Atrium_(heart)&action=raw",
+      "quote": "({{langx|la|ātrium||entry hall}}; {{plural form}}: '''atria''') is one of the two [[Heart#Chambers|upper chambers]] in the [[heart]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://letter.wepick.kr/post/23515",
+      "quote": "잠실 롯데월드몰 1층 중앙에는 약 100평 규모의 팝업스토어 전용 공간"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "아트리움",
+      "아트리엄",
+      "atrium",
+      "아트"
+     ],
+     "paraphrase": [
+      "유리 지붕 아래 트인 홀(질문을 다시 말함)"
+     ],
+     "claims": [
+      "우리말 심방의 어원이 이 말이다",
+      "모든 쇼핑몰에 있다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 13670,
+    "status": "written",
+    "hint": "큰 쇼핑몰 1층 중앙의 이런 공간에서는 팝업 행사가 열리기도 합니다. 영어에서는 심장의 위쪽 두 방인 심방도 같은 낱말로 부릅니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "큰 쇼핑몰 1층 중앙의 이런 공간에서는 팝업 행사가 열리기도 합니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "영어에서는 심장의 위쪽 두 방인 심방도 같은 낱말로 부릅니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 7266,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 7266,
+    "hash": "6a6fd8fe203a471b",
+    "grade": 3,
+    "path": "기술·의학 > 에너지·환경 기술 > 환경 협약·오염",
+    "original": {
+     "question": "1952년 12월 영국의 수도에서 석탄 연기와 안개가 겹쳐 수많은 사망자를 낸 대기 오염 사건입니다. 1956년 청정대기법 제정으로 이어진 이 사건은 무엇일까요?",
+     "answer": "런던 스모그",
+     "also": [
+      "그레이트 스모그",
+      "런던 대스모그",
+      "1952년 런던 스모그",
+      "런던 스모그 참사"
+     ],
+     "hint": "넷플릭스 드라마 ‘더 크라운’ 시즌 1의 4화에서도 다룬 사건입니다.",
+     "explain": "오염된 공기는 실내까지 스며들어 공연과 영화 상영도 취소되거나 중단됐습니다. 황이 많은 석탄을 때면서 연기 속 아황산가스가 늘었습니다."
+    },
+    "answerScope": {
+     "kind": "1952년 영국의 대기 오염 사건 이름",
+     "mustDistinguish": [
+      "뮤즈 계곡 · 도노라 스모그 — 벨기에 · 미국의 다른 사건",
+      "로스앤젤레스 스모그 — 자동차 배기가스의 광화학 스모그"
+     ],
+     "finalAnswers": [
+      "런던 스모그",
+      "그레이트 스모그",
+      "런던 대스모그",
+      "1952년 런던 스모그",
+      "런던 스모그 참사",
+      "런던 스모그 사건"
+     ]
+    },
+    "purpose": "이 답을 알면 대기 오염 규제법이 왜 생겼는지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "1952년 12월 영국 수도 + 석탄 연기와 안개 + 많은 사망 + 1956년 청정대기법"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "실내까지 스며 공연 · 영화 취소 + 황 많은 석탄과 아황산가스"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "넷플릭스 드라마 ‘더 크라운’ 시즌 1의 4화에서도 다룬 사건입니다.",
+      "why": "드라마 회차 번호는 그 화를 본 사람 말고는 답으로 이어지지 않는다",
+      "direction": "드라마 회차 대신 눈에 보이는 모습으로: 누런 초록빛의 짙은 안개라 '완두콩 수프'라는 별명이 붙던 종류(F1), 낮에도 한 치 앞(약 30cm)이 안 보일 만큼이었다(F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 도시의 짙고 누런 초록빛 오염 안개는 '완두콩 수프'라고 불렸다",
+      "scope": {
+       "who": "석탄 연기가 섞인 도시 안개",
+       "limit": "1952년 이전부터 쓰던 별명"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "12월 7일에는 보이는 거리가 1피트(약 30cm)까지 줄어 운전이 어렵거나 불가능했다",
+      "scope": {
+       "who": "1952년 12월 7일",
+       "limit": "가장 심했던 때 · 곳에 따라 다름"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pea_soup_fog&action=raw",
+      "quote": "is a very thick and often greenish-yellow fog caused by [[air pollution]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Great_Smog_of_London&action=raw",
+      "quote": "On Sunday 7 December visibility was reduced to a foot"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "런던",
+      "스모그",
+      "그레이트"
+     ],
+     "paraphrase": [
+      "smoke 와 fog 를 합친 말(이름을 그대로 풀어 줌)",
+      "템스강의 도시 · 빅벤의 도시(수도는 질문에 있음)"
+     ],
+     "claims": [
+      "사망자 수를 한 숫자로 단정(4천 · 1만 이상은 추정치가 다름)",
+      "드라마 장면이 사실 그대로다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 7266,
+    "status": "written",
+    "hint": "가장 심할 때는 보이는 거리가 30cm 정도로 줄어 차를 몰기도 어려웠습니다. 이 도시의 짙고 누런 초록빛 안개에는 ‘완두콩 수프’라는 별명이 있었습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "가장 심할 때는 보이는 거리가 30cm 정도로 줄어 차를 몰기도 어려웠습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "이 도시의 짙고 누런 초록빛 안개에는 ‘완두콩 수프’라는 별명이 있었습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 1623,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1623,
+    "hash": "89fbd7b3ede3718a",
+    "grade": 1,
+    "path": "기술·의학 > 에너지·환경 기술 > 재생 에너지",
+    "original": {
+     "question": "이산화탄소를 내보낸 만큼 흡수하거나 제거해, 순배출량을 0으로 맞추는 기후 목표는 무엇일까요?",
+     "answer": "탄소중립",
+     "also": [
+      "넷제로",
+      "탄소 제로",
+      "순배출 제로",
+      "순 제로",
+      "탄소 순배출 제로"
+     ],
+     "hint": "한국 정부가 2020년, 2050년까지 이루겠다고 선언한 목표입니다.",
+     "explain": "숲을 늘리거나 포집 기술을 쓰는 것은 배출한 양을 흡수·제거하는 방법입니다."
+    },
+    "answerScope": {
+     "kind": "온실가스 순배출을 0으로 하는 기후 목표",
+     "mustDistinguish": [
+      "탄소 배출권 거래 — 목표가 아니라 제도",
+      "탄소 상쇄 — 목표를 채우는 한 수단"
+     ],
+     "finalAnswers": [
+      "탄소중립",
+      "넷제로",
+      "탄소 제로",
+      "순배출 제로",
+      "순 제로",
+      "탄소 순배출 제로"
+     ]
+    },
+    "purpose": "이 답을 알면 기업 · 정부의 2050 선언이 그냥 상쇄만으로 되는 일인지 따져 볼 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "내보낸 만큼 흡수 · 제거해 순배출 0"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "한국 정부의 2020년, 2050년 목표 선언"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "E2",
+      "text": "숲을 늘리거나 포집 기술을 쓰는 것은 배출한 양을 흡수·제거하는 방법입니다.",
+      "why": "흡수·제거로 순배출을 맞춘다는 질문의 말을 다시 한 것에 가깝다",
+      "direction": "질문의 되풀이를 빼고 새 정보로: 엄격한 기준에서는 상쇄에 앞서 배출을 90% 넘게 줄이고 남은 것만 상쇄하게 한다(F1). 덧붙이면 줄이기 어려운 분야(중공업)는 남는 배출이 더 많을 수 있다(F2). 원문보다 낫지 않으면 원문 유지",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "이른바 '넷제로' 기준들은 배출을 90% 넘게 줄이고 남는 10% 이하만 상쇄하도록 요구한다",
+      "scope": {
+       "who": "1.5도 목표에 맞춘 net zero 기준",
+       "limit": "기준을 두는 기관의 요구이지 모든 선언이 지키는 것은 아님"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "감축이 어려운 중공업 같은 분야는 2050년에도 남는 배출의 비율이 더 높을 것으로 본다",
+      "scope": {
+       "who": "중공업 등",
+       "limit": "전망"
+      },
+      "certainty": "estimate",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Net-zero_emissions&action=raw",
+      "quote": "But ''net zero standards'' require reducing emissions to more than 90% and then only offsetting the remaining 10% or less"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Net-zero_emissions&action=raw",
+      "quote": "Sectors such as heavy manufacturing where it is harder to mitigate emissions will probably have a higher percentage of residual emissions by 2050."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "탄소중립",
+      "넷제로",
+      "탄소 제로",
+      "순배출 제로",
+      "순 제로"
+     ],
+     "paraphrase": [
+      "(해설은 정답 공개 뒤라 낱말 사용 가능 — 질문 · 힌트는 잠금)"
+     ],
+     "claims": [
+      "탄소중립과 넷제로는 늘 다르다(인정 답이 서로 같은 것으로 묶임)",
+      "모든 나라가 90% 감축을 약속했다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1623,
+    "status": "written",
+    "explain": "엄격한 탄소중립 기준은 배출량을 90% 넘게 줄이고, 남은 10% 이하만 상쇄하도록 요구합니다. 중공업처럼 배출을 줄이기 어려운 분야는 2050년에도 남는 배출의 비율이 더 높을 것으로 보입니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "엄격한 탄소중립 기준은 배출량을 90% 넘게 줄이고, 남은 10% 이하만 상쇄하도록 요구합니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "중공업처럼 배출을 줄이기 어려운 분야는 2050년에도 남는 배출의 비율이 더 높을 것으로 보입니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 11092,
+   "newIs": {
+    "question": "X",
+    "hint": "Y",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 11092,
+    "hash": "f6ba0a91895c73a9",
+    "grade": 3,
+    "path": "기술·의학 > 에너지·환경 기술 > 자원·연료",
+    "original": {
+     "question": "버려진 전자기기에 들어 있는 희귀 금속의 집적을 채굴할 수 있는 자원에 빗대어 부르는 말은 무엇일까요?",
+     "answer": "도시 광산",
+     "also": [
+      "도시 광업"
+     ],
+     "hint": "폐회로기판 1톤에는 금이 약 140그램에서 700그램 들어 있습니다.",
+     "explain": "도시 광산은 집과 사무실에서 쓰지 않는 전자기기에도 있습니다. 일본의 메달 프로젝트에서는 휴대전화 620만 대 이상과 낡은 모니터 78톤을 모았습니다."
+    },
+    "answerScope": {
+     "kind": "폐전자기기를 금속 자원으로 보는 말",
+     "mustDistinguish": [
+      "재활용 — 일반 개념",
+      "심해 광물 채굴 — 자연 광물을 캔다"
+     ],
+     "finalAnswers": [
+      "도시 광산"
+     ]
+    },
+    "purpose": "이 답을 알면 헌 휴대전화를 버리지 않고 모으는 까닭을 설명할 수 있다",
+    "rewrite": [
+     "question",
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "hint",
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "voice",
+      "text": "희귀 금속의 집적을 채굴할 수 있는 자원에 빗대어",
+      "why": "번역 투라 무엇을 무엇에 빗댔는지 한 번에 읽히지 않는다",
+      "direction": "비유를 쉬운 말로: 버려진 전자제품에 쌓인 금속을 땅속 광석처럼 다시 캐낼 자원으로 보고 부르는 말(F1). 정답 글자(도시 · 광산)는 쓰지 않기",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "폐회로기판 1톤에는 금이 약 140그램에서 700그램 들어 있습니다.",
+      "why": "금 함량 수치는 답을 모르는 사람에게 용어로 이어지지 않는다",
+      "direction": "금 함량 수치 대신 장면으로: 2021년에 열린 도쿄 올림픽 메달 재료를 헌 휴대전화 등 전자기기 기부로 모은 일(F2)",
+      "uses": [
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "도시 광산은 집과 사무실에서 쓰지 않는 전자기기에도 있습니다",
+      "why": "\"광산이 전자기기에 있다\"는 어색한 주술 관계",
+      "direction": "어색한 '전자기기에도 있다' 대신: 전자 폐기물 1톤에는 금광석 1톤보다 금이 100배 많다(F3), 이 말은 1980년대 일본 도호쿠대 교수가 붙였다(F4). 확인 안 된 620만 대 · 78톤은 버리기",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "사회에서 버려진 전자 폐기물에 쌓여 있는 희귀 금속을 가리키며, 기계 · 화학 처리로 되찾는다",
+      "scope": {
+       "who": "폐전자기기 속 금속",
+       "limit": "희귀 금속 중심"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "도쿄 올림픽 조직위는 2017년부터 휴대전화 같은 전자기기를 기부받아 메달 재료로 되찾는 사업을 벌였다",
+      "scope": {
+       "who": "2020 도쿄 올림픽 메달",
+       "limit": "2017년 발표한 모집 사업"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "전자 폐기물 1톤에는 금광석 1톤보다 금이 100배 많이 들어 있다고 한다",
+      "scope": {
+       "who": "전자 폐기물 평균",
+       "limit": "문서가 든 어림값"
+      },
+      "certainty": "estimate",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "이 이름은 1980년대 일본 도호쿠대의 난조 히데오 교수가 만들었다",
+      "scope": {
+       "who": "용어의 유래",
+       "limit": "영문 위키 기준"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Urban_mining&action=raw",
+      "quote": "An '''urban mine''' is the stockpile of rare metals in the discarded [[electronic waste]] of a society."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=2020_Summer_Olympics&action=raw",
+      "quote": "soliciting donations of electronics, such as mobile phones, to be reclaimed as materials for the medals."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Electronic_waste&action=raw",
+      "quote": "with 100 times more gold in a tonne of e-waste than in a tonne of gold ore."
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Urban_mining&action=raw",
+      "quote": "The name was coined in the 1980s by Professor Hideo Nanjyo"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "도시",
+      "광산",
+      "광업"
+     ],
+     "paraphrase": [
+      "도심 속 금광 · 빌딩 숲의 광맥(이름을 그대로 옮김)",
+      "urban mine"
+     ],
+     "claims": [
+      "폐회로기판 1톤에 금 140~700g",
+      "휴대전화 620만 대 · 모니터 78톤",
+      "도쿄 메달 전부가 휴대전화에서만 나왔다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 11092,
+    "status": "written",
+    "question": "버려진 전자제품 속에 쌓여 있는 희귀 금속을 땅속 광석처럼 캐내 쓸 자원으로 보고 부르는 말은 무엇일까요?",
+    "hint": "도쿄 올림픽 조직위원회는 2017년부터 휴대전화 같은 전자기기를 기부받았습니다. 그 안의 금속을 되찾아 메달 재료로 쓰려는 사업이었습니다.",
+    "explain": "전자 폐기물 1톤에는 금광석 1톤보다 금이 100배가량 많이 들어 있다고 합니다. 도시 광산이라는 이름은 1980년대에 일본 도호쿠대의 난조 히데오 교수가 만들었습니다.",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "버려진 전자제품 속에 쌓여 있는 희귀 금속을 땅속 광석처럼 캐내 쓸 자원으로 보고 부르는 말은 무엇일까요?",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "hint": [
+      {
+       "s": "도쿄 올림픽 조직위원회는 2017년부터 휴대전화 같은 전자기기를 기부받았습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "그 안의 금속을 되찾아 메달 재료로 쓰려는 사업이었습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "전자 폐기물 1톤에는 금광석 1톤보다 금이 100배가량 많이 들어 있다고 합니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "도시 광산이라는 이름은 1980년대에 일본 도호쿠대의 난조 히데오 교수가 만들었습니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint",
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 1668,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1668,
+    "hash": "bc51194cf5b451b9",
+    "grade": 3,
+    "path": "기술·의학 > 발명·발견 > 산업혁명기 발명",
+    "original": {
+     "question": "아들 로버트와 증기기관차를 만들고, '철도의 아버지'로 불린 영국 기술자는 누구일까요?",
+     "answer": "스티븐슨",
+     "also": [],
+     "hint": "1829년 레인힐 기관차 시합에서 로켓호로 우승했습니다.",
+     "explain": "그가 선택한 1,435mm의 레일 간격은 영국을 넘어 세계의 표준궤가 됐습니다."
+    },
+    "answerScope": {
+     "kind": "영국 철도 기술자의 성",
+     "mustDistinguish": [
+      "로버트 스티븐슨 — 아들(질문의 함께 만든 사람)",
+      "리처드 트레비식 — 먼저 증기기관차를 만든 사람",
+      "제임스 와트 — 증기기관 개량"
+     ],
+     "finalAnswers": [
+      "스티븐슨",
+      "조지 스티븐슨"
+     ]
+    },
+    "purpose": "이 답을 알면 교과서의 초기 공공 철도와 표준 궤간이 누구에게서 왔는지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "아들 로버트와 증기기관차 + 철도의 아버지 + 영국 기술자"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1,435mm 표준궤"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "1829년 레인힐 기관차 시합에서 로켓호로 우승했습니다.",
+      "why": "로켓호 우승은 그 사람의 이력이라 이미 아는 사람이 아니면 이름이 떠오르지 않는다",
+      "direction": "로켓호 대신 교과서 장면으로: 1830년 리버풀과 맨체스터를 잇는 도시 간 철도를 놓았다(F1). 덧붙이면 광부를 위한 안전등 실험(F2). 원문보다 낫지 않으면 원문 유지",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "기관차를 쓰는 세계 첫 공공 도시 간 철도인 리버풀–맨체스터 철도(1830년 개통)를 건설했다",
+      "scope": {
+       "who": "1830년 개통 노선",
+       "limit": "'기관차를 쓰는 공공 도시 간 철도'로서 첫"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "1815년 탄광 폭발을 막으려고 안전등 실험을 시작했다",
+      "scope": {
+       "who": "탄광용 안전등",
+       "limit": "발명의 공은 다툼이 있었다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=George_Stephenson&action=raw",
+      "quote": "George also built the first public inter-city railway line in the world to use locomotives, the [[Liverpool and Manchester Railway]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=George_Stephenson&action=raw",
+      "quote": "Stephenson began to experiment with a [[safety lamp]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "스티븐슨",
+      "조지"
+     ],
+     "paraphrase": [
+      "'보물섬' 작가와 같은 성(이름을 그대로 알려 줌)"
+     ],
+     "claims": [
+      "증기기관차를 처음 발명했다",
+      "안전등을 혼자 발명했다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1668,
+    "status": "written",
+    "hint": "1830년에 개통한 리버풀과 맨체스터 사이의 철도를 건설했습니다. 기관차가 다니는 공공 철도로 도시와 도시를 이은 것은 세계에서 처음이었습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "1830년에 개통한 리버풀과 맨체스터 사이의 철도를 건설했습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "기관차가 다니는 공공 철도로 도시와 도시를 이은 것은 세계에서 처음이었습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 3595,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 3595,
+    "hash": "124de07badbbddc2",
+    "grade": 3,
+    "path": "기술·의학 > 발명·발견 > 산업혁명기 발명",
+    "original": {
+     "question": "1837년 점과 선을 쓰는 통신 부호를 함께 개발해 그 이름을 남긴 미국의 발명가는 누구일까요?",
+     "answer": "모스",
+     "also": [
+      "사무엘 모스",
+      "새뮤얼 모스"
+     ],
+     "hint": "발명에 앞서 초상화가로 이름을 얻었고, 국립디자인아카데미 설립을 도왔습니다.",
+     "explain": "1844년 워싱턴과 볼티모어 사이 전신선이 개통될 때 ‘하느님이 무엇을 이루셨는가’라는 유명한 문구를 보냈습니다."
+    },
+    "answerScope": {
+     "kind": "점 · 선 부호에 이름을 남긴 사람",
+     "mustDistinguish": [
+      "앨프리드 베일 — 부호를 함께 만든 사람",
+      "그레이엄 벨 — 전화"
+     ],
+     "finalAnswers": [
+      "모스",
+      "사무엘 모스",
+      "새뮤얼 모스",
+      "새무얼 모스"
+     ]
+    },
+    "purpose": "이 답을 알면 SOS 신호나 전신이 어떤 부호로 오갔는지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "1837년 점과 선의 통신 부호 공동 개발 + 이름을 남긴 미국 발명가"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1844년 워싱턴–볼티모어 개통과 '하느님이 무엇을 이루셨는가'"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "발명에 앞서 초상화가로 이름을 얻었고, 국립디자인아카데미 설립을 도왔습니다.",
+      "why": "화가 시절 경력은 그 사람의 이력이라 모르는 사람을 답으로 데려가지 않는다",
+      "direction": "화가 경력 대신 귀에 익은 쓰임으로: 구조 신호 SOS를 '짧게 셋 · 길게 셋 · 짧게 셋'으로 보내는 부호(F1). 덧붙이면 영화 '인터스텔라'에서 아버지가 딸의 손목시계 초침을 움직여 보내는 부호(F2) — 그 체계를 뭐라 부르는지는 적지 않기",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "구조 신호 SOS는 이 부호로 점 셋 · 선 셋 · 점 셋을 끊김 없이 보낸다",
+      "scope": {
+       "who": "이 부호의 조난 신호",
+       "limit": "글자 셋이 아니라 한 덩어리 신호"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "영화 '인터스텔라'에서 주인공 쿠퍼는 딸의 손목시계 초침을 이 부호로 움직여 자료를 보낸다",
+      "scope": {
+       "who": "2014년 영화의 한 장면",
+       "limit": "영화 속 이야기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Morse_code&action=raw",
+      "quote": "An important application is signalling for help through [[SOS]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Interstellar_(film)&action=raw",
+      "quote": "Using [[Morse code]], he manipulates the second hand of her wristwatch"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "모스",
+      "모르스",
+      "새뮤얼",
+      "사무엘",
+      "새무얼"
+     ],
+     "paraphrase": [
+      "이 사람 이름이 붙은 부호의 이름을 직접 적기"
+     ],
+     "claims": [
+      "혼자 만들었다",
+      "SOS가 Save Our Souls의 줄임말이다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 3595,
+    "status": "written",
+    "hint": "이 사람의 부호로 구조 신호 SOS를 보내면 ‘짧게 세 번, 길게 세 번, 짧게 세 번’이 됩니다. 영화 ‘인터스텔라’에서는 주인공이 딸의 손목시계 초침을 이 부호로 움직여 자료를 보냅니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "이 사람의 부호로 구조 신호 SOS를 보내면 ‘짧게 세 번, 길게 세 번, 짧게 세 번’이 됩니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "영화 ‘인터스텔라’에서는 주인공이 딸의 손목시계 초침을 이 부호로 움직여 자료를 보냅니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 11681,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 11681,
+    "hash": "335208ca6c670e42",
+    "grade": 3,
+    "path": "기술·의학 > 발명·발견 > 20세기 이후 발명",
+    "original": {
+     "question": "백내장 수술을 할 때 눈 속에 넣어 빛이 눈 안에서 초점을 맺게 하는 렌즈는 무엇일까요?",
+     "answer": "인공수정체",
+     "also": [
+      "안내렌즈",
+      "IOL"
+     ],
+     "hint": "안과 의사 리들리가 이 렌즈를 연구하기 시작한 계기는 백내장 수술 뒤 렌즈를 넣을 건지 묻는 의대생의 질문이었습니다.",
+     "explain": "인공수정체를 구상한 리들리는 비행기 조종석 덮개에서 떨어져 나온 아크릴 파편이 눈에 박혀도 유리 파편과 같은 염증성 거부 반응은 일으키지 않는 것을 보았습니다. 아이디어에 단서를 준 부상자 고든 클리버는 1987년 백내장 수술을 받으면서 실제로 아크릴 렌즈를 눈에 넣었습니다."
+    },
+    "answerScope": {
+     "kind": "눈 속에 넣는 렌즈",
+     "mustDistinguish": [
+      "콘택트렌즈 — 눈 표면에 붙인다",
+      "ICL(안내삽입렌즈) — 원래 수정체를 두고 넣는 교정 렌즈(질문의 백내장 수술로 가른다)"
+     ],
+     "finalAnswers": [
+      "인공수정체",
+      "안내렌즈",
+      "IOL"
+     ]
+    },
+    "purpose": "이 답을 알면 백내장 수술에서 무엇을 바꿔 넣는지, 종류를 왜 고르는지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "백내장 수술 때 눈 속에 넣어 초점을 맺게 하는 렌즈"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "리들리가 아크릴 파편에서 착안 + 클리버가 1987년에 삽입"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "안과 의사 리들리가 이 렌즈를 연구하기 시작한 계기는 백내장 수술 뒤 렌즈를 넣을 건지 묻는 의대생의 질문이었습니다.",
+      "why": "연구를 시작한 계기는 한 사람의 일화라 렌즈 이름으로 이어지지 않는다",
+      "direction": "의대생 일화 대신 눈에 그려지는 방식으로: 부드러운 것은 돌돌 말아 아주 작은 절개로 넣어 꿰매지 않아도 된다(F1). 고를 때 듣는 말로 먼 곳 · 가까운 곳을 함께 보는 다초점 종류(F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "유연한 제품은 말아서 아주 작은 절개로 넣을 수 있어 꿰맬 필요가 없다",
+      "scope": {
+       "who": "유연한 재질의 종류",
+       "limit": "딱딱한 종류는 제외"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "먼 거리와 읽는 거리에 함께 초점을 주는 다초점 종류도 있다",
+      "scope": {
+       "who": "다초점 종류",
+       "limit": "눈부심 등 불편이 있을 수 있음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Intraocular_lens&action=raw",
+      "quote": "The use of a flexible IOL enables the lens to be rolled for insertion into the capsular bag through a very small incision, thus avoiding the need for stitches."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Intraocular_lens&action=raw",
+      "quote": "that provides multiple-focused vision at far and reading distance"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "인공",
+      "수정체",
+      "안내렌즈",
+      "IOL",
+      "안내"
+     ],
+     "paraphrase": [
+      "가짜 · 대체 수정체",
+      "눈 속에 심는 렌즈(질문을 다시 말함)"
+     ],
+     "claims": [
+      "평생 절대 바꾸지 않는다",
+      "다초점이면 안경이 전혀 필요 없다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 11681,
+    "status": "written",
+    "hint": "부드러운 재질로 된 것은 돌돌 말아 아주 작은 절개로 넣을 수 있어 꿰맬 필요가 없습니다. 먼 곳과 책 읽는 거리에 함께 초점을 맞춰 주는 다초점 종류도 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "부드러운 재질로 된 것은 돌돌 말아 아주 작은 절개로 넣을 수 있어 꿰맬 필요가 없습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "먼 곳과 책 읽는 거리에 함께 초점을 맞춰 주는 다초점 종류도 있습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 12866,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12866,
+    "hash": "836ab9f552876f60",
+    "grade": 3,
+    "path": "기술·의학 > 에너지·환경 기술 > 환경 협약·오염",
+    "original": {
+     "question": "바다나 큰 호수에서 물고기 같은 생물이 숨 쉬며 살기 어려울 만큼 물속 산소가 줄어든 구역을 무엇이라고 할까요?",
+     "answer": "데드 존",
+     "also": [
+      "해양 데드존",
+      "무산소 해역",
+      "산소 결핍 해역",
+      "빈산소 해역",
+      "빈산소 수역",
+      "죽음의 해역",
+      "산소 부족 해역",
+      "빈산소 수괴"
+     ],
+     "hint": "움직일 수 있는 물고기는 떠날 수 있지만 바닥에 사는 생물은 피해가 큽니다.",
+     "explain": "데드 존은 물속 유기물이 가라앉아 분해될 때 생길 수 있습니다. 분해 과정에서 산소를 쓰기 때문에 주변 물에 녹아 있는 산소가 줄어듭니다."
+    },
+    "answerScope": {
+     "kind": "산소가 부족해진 물속 구역을 이르는 말",
+     "mustDistinguish": [
+      "적조 · 녹조 — 조류가 늘어난 현상(원인 쪽)",
+      "사해 — 소금이 많은 호수 이름"
+     ],
+     "finalAnswers": [
+      "데드 존",
+      "해양 데드존",
+      "무산소 해역",
+      "산소 결핍 해역",
+      "빈산소 해역",
+      "빈산소 수역",
+      "죽음의 해역",
+      "산소 부족 해역",
+      "빈산소 수괴"
+     ]
+    },
+    "purpose": "이 답을 알면 비료가 흘러든 바다에서 물고기가 사라지는 까닭을 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "바다 · 큰 호수에서 생물이 숨 쉬기 어려울 만큼 산소가 준 구역"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "유기물이 가라앉아 분해되며 산소를 쓴다"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "움직일 수 있는 물고기는 떠날 수 있지만 바닥에 사는 생물은 피해가 큽니다.",
+      "why": "바닥 생물 피해는 맞지만 \"데드 존\"이라는 이름으로 이어지는 고리가 없다",
+      "direction": "바닥 생물 대신 대표 장소와 출발점으로: 농경지 비료가 미시시피강을 타고 들어가(F1) 여름이면 멕시코만 루이지애나 앞바다에 되풀이해 생긴다(F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "미시시피강이 질산염 · 인 같은 영양분이 많은 물을 멕시코만으로 쏟아 낸다. 화학 비료는 이런 구역의 주된 인위적 원인으로 꼽힌다",
+      "scope": {
+       "who": "멕시코만 · 전 세계",
+       "limit": "비료만이 원인은 아님(하수 · 축산 등)"
+      },
+      "certainty": "fact",
+      "causal": "문서: 영양분 유입이 조류 증식 → 산소 고갈로 이어진다",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "루이지애나 앞바다에는 거의 해마다 여름에 바닥층에 산소가 모자란 물 덩어리가 생긴다",
+      "scope": {
+       "who": "멕시코만 루이지애나 연안",
+       "limit": "여름 · 일시적 · 미국에서 가장 큰 반복 구역"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Dead_zone_(ecology)&action=raw",
+      "quote": "Use of chemical [[fertilizer]]s is considered the major human-related cause of dead zones around the world."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Dead_zone_(ecology)&action=raw",
+      "quote": "The area of temporary hypoxic bottom water that occurs most summers off the coast of [[Louisiana]] in the Gulf of Mexico is the largest recurring hypoxic zone in the United States."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "데드",
+      "존",
+      "죽음",
+      "무산소",
+      "빈산소",
+      "산소 부족",
+      "산소 결핍",
+      "수괴"
+     ],
+     "paraphrase": [
+      "생물이 모두 죽는 구역",
+      "죽은 바다"
+     ],
+     "claims": [
+      "세계에서 가장 큰 곳이 멕시코만이다",
+      "이 구역에는 생물이 하나도 없다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12866,
+    "status": "written",
+    "hint": "미시시피강이 영양분 많은 물을 쏟아 내는 멕시코만에서는 거의 해마다 여름에 이런 곳이 생깁니다. 사람이 일으키는 주된 원인으로는 화학 비료가 꼽힙니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "미시시피강이 영양분 많은 물을 쏟아 내는 멕시코만에서는 거의 해마다 여름에 이런 곳이 생깁니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      },
+      {
+       "s": "사람이 일으키는 주된 원인으로는 화학 비료가 꼽힙니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 6423,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6423,
+    "hash": "9e1a175055472cca",
+    "grade": 2,
+    "path": "문화·예술 > 공연·연극·뮤지컬 > 연극 사조·연출",
+    "original": {
+     "question": "말없이 몸짓과 표정으로 연기하며, 프랑스의 배우 마르셀 마르소가 '보이지 않는 것을 보이게 하는 예술'이라 부른 공연은 무엇일까요?",
+     "answer": "마임",
+     "also": [
+      "무언극",
+      "판토마임",
+      "팬터마임"
+     ],
+     "hint": "전통적으로 얼굴을 하얗게 분장합니다.",
+     "explain": "마르셀 마르소는 영화 '사일런트 무비'에서 소리 나는 대사를 하는 유일한 배역으로 나왔습니다. 그의 한마디는 프랑스어로 '아니오'라는 뜻의 'Non!'이었습니다."
+    },
+    "answerScope": {
+     "kind": "말 없이 몸짓으로 하는 공연 갈래",
+     "mustDistinguish": [
+      "무용 — 춤 동작 중심",
+      "무성영화 — 영상 갈래"
+     ],
+     "finalAnswers": [
+      "마임",
+      "무언극",
+      "판토마임",
+      "팬터마임",
+      "묵극"
+     ]
+    },
+    "purpose": "이 답을 알면 말 없는 공연의 몸짓이 무엇을 흉내 내는지, 춤 동작에 끼친 흔적을 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "말없이 몸짓 · 표정으로 연기 + 마르소의 '보이지 않는 것을 보이게 하는 예술'"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "전통적 흰 얼굴 분장"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "마르셀 마르소는 영화 '사일런트 무비'에서 소리 나는 대사를 하는 유일한 배역으로 나왔습니다. 그의 한마디는 프랑스어로 '아니오'라는 뜻의 'Non!'이었습니다.",
+      "why": "두 문장 모두 마르소의 영화 출연 일화라 마임이 무엇인지·왜 그런지에 새로 얻는 것이 없고 곁가지가 정답보다 길다",
+      "direction": "영화 출연 일화 대신: 이 말은 '흉내 내는 사람'을 뜻하는 그리스어에서 왔다(F1). 그 프랑스 배우는 '바람을 거슬러 걷기' 무대로도 알려졌고 문워크 동작을 평생 작품에 썼다(F2 · F3)",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "영어 mime 은 '흉내 내는 사람 · 배우'를 뜻하는 그리스어 mimos 에서 왔다",
+      "scope": {
+       "who": "낱말의 어원",
+       "limit": "영어 낱말"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "마르소는 활동 내내 연기 속에서 문워크 동작을 썼다",
+      "scope": {
+       "who": "마르셀 마르소",
+       "limit": "1940~80년대"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "마르소의 '바람을 거슬러 걷기'는 돌풍에 뒤로 밀리는 척하는 연기다",
+      "scope": {
+       "who": "마르소의 작품 한 편",
+       "limit": "작품 설명"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Mime_artist&action=raw",
+      "quote": "from [[Greek language|Greek]] {{lang|el|μῖμος}}, {{lang|el-Latn|mimos}}, \"imitator, actor\""
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Moonwalk_(dance)&action=raw",
+      "quote": "The French [[mime]] artist [[Marcel Marceau]] used it throughout his career"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Moonwalk_(dance)&action=raw",
+      "quote": "In Marceau's \"Walking Against the Wind\" routine, he pretends to be pushed backwards by a gust of wind."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "마임",
+      "무언극",
+      "판토마임",
+      "팬터마임",
+      "묵극"
+     ],
+     "paraphrase": [
+      "(해설은 정답 공개 뒤라 낱말 사용 가능 — 질문 · 힌트는 잠금)"
+     ],
+     "claims": [
+      "마이클 잭슨의 문워크가 마르소에게서 배운 것이다",
+      "마르소가 문워크를 처음 만들었다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6423,
+    "status": "written",
+    "explain": "마임을 뜻하는 영어 낱말은 ‘흉내 내는 사람’을 가리키는 그리스어에서 왔습니다. 마르소는 ‘바람을 거슬러 걷기’에서 돌풍에 뒤로 밀리는 척 연기했고, 활동하는 내내 문워크 동작을 썼습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "마임을 뜻하는 영어 낱말은 ‘흉내 내는 사람’을 가리키는 그리스어에서 왔습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "마르소는 ‘바람을 거슬러 걷기’에서 돌풍에 뒤로 밀리는 척 연기했고, 활동하는 내내 문워크 동작을 썼습니다.",
+       "f": [
+        "F2",
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 2711,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2711,
+    "hash": "8e7112ddc134a0e2",
+    "grade": 3,
+    "path": "문화·예술 > 건축 > 한국 건축",
+    "original": {
+     "question": "팔만대장경을 보관하는 해인사의 건물로, 앞뒤 창의 크기를 다르게 해 바람이 돌도록 만든 곳은 어디일까요?",
+     "answer": "장경판전",
+     "also": [
+      "해인사 장경판전",
+      "장경각",
+      "팔만대장경판전",
+      "해인사 대장경판전",
+      "해인사 장경각"
+     ],
+     "hint": "1995년 유네스코 세계유산으로 등록됐습니다.",
+     "explain": "장경판전은 해인사에 남은 건물 가운데 가장 오래된 것으로 여겨집니다. 정확히 언제 처음 세웠는지는 알 수 없지만, 성종 때인 1488년에 학조대사가 왕실의 지원을 받아 새로 지었다는 기록이 있습니다."
+    },
+    "answerScope": {
+     "kind": "해인사의 경판 보관 건물 이름",
+     "mustDistinguish": [
+      "대적광전 — 해인사의 중심 법당",
+      "성보박물관 — 유물 전시관",
+      "종묘 정전 — 신주를 모신 건물"
+     ],
+     "finalAnswers": [
+      "장경판전",
+      "해인사 장경판전",
+      "장경각",
+      "팔만대장경판전",
+      "해인사 대장경판전",
+      "해인사 장경각",
+      "장경판고",
+      "대장경판전"
+     ]
+    },
+    "purpose": "이 답을 알면 나무 경판이 오래 버틴 까닭을 건물의 구조로 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "팔만대장경을 보관하는 해인사 건물 + 앞뒤 창 크기를 달리해 바람이 돌게 함"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "해인사에서 가장 오래된 건물로 여겨짐 + 1488년 학조대사 중건"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "1995년 유네스코 세계유산으로 등록됐습니다.",
+      "why": "연도와 세계유산 등록은 종묘·불국사 같은 다른 문화유산에도 두루 있는 이력이라 건물 이름으로 이어지지 않는다 / 등록 연도는 답을 모르는 사람을 답으로 이끌지 않는다(같은 해 종묘·석굴암도 등재)",
+      "direction": "등록 연도 대신 눈에 안 보이는 장치로: 흙바닥 밑에 숯 · 횟가루 · 소금 · 모래를 겹겹이 깔아 여름엔 습기를 빨아들이고 겨울엔 내놓는다(F1). 덧붙이면 안의 남쪽 · 북쪽 긴 건물 이름 수다라장 · 법보전(F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "바닥에 숯 · 횟가루 · 소금 · 모래를 겹겹이 깔아, 습한 여름에는 수분을 빨아들이고 건조한 겨울에는 내놓게 했다",
+      "scope": {
+       "who": "이 건물의 흙바닥",
+       "limit": "위키 설명"
+      },
+      "certainty": "fact",
+      "causal": "문서: 그렇게 깐 바닥이 수분을 조절한다",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "남쪽의 수다라장전과 북쪽의 법보전은 각각 정면 15칸의 긴 건물이다",
+      "scope": {
+       "who": "네 건물 중 큰 두 채",
+       "limit": "동 · 서 사간판전은 작다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%A9%EC%B2%9C_%ED%95%B4%EC%9D%B8%EC%82%AC_%EC%9E%A5%EA%B2%BD%ED%8C%90%EC%A0%84&action=raw",
+      "quote": "또한 숯, 횟가루, 소금, 모래를 겹겹이 깐 흙바닥은 공기가 습한 여름에는 바닥이 수분을 흡수하고, 건조한 겨울에는 수분을 방출하게 한다."
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%A9%EC%B2%9C_%ED%95%B4%EC%9D%B8%EC%82%AC_%EC%9E%A5%EA%B2%BD%ED%8C%90%EC%A0%84&action=raw",
+      "quote": "남쪽의 수다라장전과 북쪽의 법보전은 정면 15칸, 측면 2칸이며"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "장경",
+      "판전",
+      "판고",
+      "장경각",
+      "대장경",
+      "경판"
+     ],
+     "paraphrase": [
+      "대장경을 모신 집(질문을 다시 말함)"
+     ],
+     "claims": [
+      "벌레 · 새가 절대 들지 않는다",
+      "현대 기술로도 따라 할 수 없다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2711,
+    "status": "written",
+    "hint": "흙바닥에는 숯과 횟가루, 소금, 모래를 겹겹이 깔았습니다. 이 바닥이 습한 여름에는 물기를 빨아들이고, 건조한 겨울에는 다시 내놓습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "흙바닥에는 숯과 횟가루, 소금, 모래를 겹겹이 깔았습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "이 바닥이 습한 여름에는 물기를 빨아들이고, 건조한 겨울에는 다시 내놓습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 8994,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 8994,
+    "hash": "8dc3b90da2680fe1",
+    "grade": 1,
+    "path": "문화·예술 > 건축 > 건축 양식",
+    "original": {
+     "question": "불을 피울 때 생기는 연기와 뜨거운 배기가스를 건물 밖으로 내보내는 통은 무엇일까요?",
+     "answer": "굴뚝",
+     "also": [],
+     "hint": "연기가 부드럽게 올라가고 불을 피우는 자리에 공기가 들어오도록 대개 세로로 세웁니다.",
+     "explain": "로마의 빵집에서는 벽 속에 관을 넣어 연기를 뺐습니다. 가정집에서 쓰는 굴뚝이 처음 등장한 것은 12세기 북유럽의 큰 주택이었습니다."
+    },
+    "answerScope": {
+     "kind": "연기를 밖으로 빼는 통",
+     "mustDistinguish": [
+      "환풍기 — 전기로 공기를 빼는 기계",
+      "아궁이 — 불을 때는 자리",
+      "연통 — 난로 따위의 연기 빠지는 관"
+     ],
+     "finalAnswers": [
+      "굴뚝",
+      "연돌",
+      "조돌"
+     ]
+    },
+    "purpose": "이 답을 알면 속담과 크리스마스 이야기에 나오는 구조물을 알아볼 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "불 피울 때의 연기 · 배기가스를 건물 밖으로 내보내는 통"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "로마 빵집의 벽 속 관 + 12세기 북유럽 큰 주택"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "연기가 부드럽게 올라가고 불을 피우는 자리에 공기가 들어오도록 대개 세로로 세웁니다.",
+      "why": "연기를 내보낸다는 질문의 기능을 다시 풀고 세로 모양만 덧붙였다",
+      "direction": "기능 반복 대신 귀에 익은 두 길: 산타클로스가 선물을 들고 드나든다는 곳(F1). '아니 땐 ○○'은 빈칸 없이 '아무것도 때지 않았는데 여기서 연기가 날까'라는 속담 속 자리(F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "산타클로스는 이곳을 통해 집에 들어온다고 전해진다",
+      "scope": {
+       "who": "산타클로스 전설",
+       "limit": "유럽의 선물 주는 인물들이 함께 가진 전통"
+      },
+      "certainty": "legend",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "여기서 연기가 난다는 것은 앞서 아궁이에서 불을 땠다는 뜻이라, 결과에는 원인이 있다는 속담이 있다",
+      "scope": {
+       "who": "'아니 땐 …에 연기 날까' 속담",
+       "limit": "우리 속담"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Santa_Claus&action=raw",
+      "quote": "The tradition of Santa Claus being said to enter dwellings through the chimney is shared by many European seasonal gift-givers."
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wiktionary.org/w/index.php?title=%EC%95%84%EB%8B%88_%EB%95%90_%EA%B5%B4%EB%9A%9D%EC%97%90_%EC%97%B0%EA%B8%B0_%EB%82%A0%EA%B9%8C&action=raw",
+      "quote": "어떤 결과가 있으면 원인이 반드시 있다는 속뜻"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "굴뚝",
+      "연돌",
+      "조돌"
+     ],
+     "paraphrase": [
+      "연기 나가는 통(질문을 다시 말함)",
+      "'마음이 ○○ 같다'는 관용구를 빈칸 · 첫 글자로"
+     ],
+     "claims": [
+      "산타 이야기를 사실처럼 말하기"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 8994,
+    "status": "written",
+    "hint": "산타클로스가 이곳을 통해 집 안으로 들어온다고 전해집니다. 원인이 있어야 결과도 있다는 뜻으로, 불을 때지 않았는데 여기서 연기가 나겠느냐고 묻는 속담도 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "산타클로스가 이곳을 통해 집 안으로 들어온다고 전해집니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "원인이 있어야 결과도 있다는 뜻으로, 불을 때지 않았는데 여기서 연기가 나겠느냐고 묻는 속담도 있습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 8983,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 8983,
+    "hash": "9b01f91ae98d05a6",
+    "grade": 1,
+    "path": "문화·예술 > 건축 > 건축 양식",
+    "original": {
+     "question": "눈을 쌓아 만든 둥근 지붕으로 추위를 피하는 집은 무엇일까요?",
+     "answer": "이글루",
+     "also": [],
+     "hint": "재료인 눈이 열을 잘 막아 안쪽은 바깥보다 따뜻하게 유지됩니다.",
+     "explain": "눈으로 지은 이글루는 전통적으로 캐나다 중부 북극과 그린란드 북부 일부의 이누이트가 썼습니다. 다른 지역에서는 고래뼈와 가죽으로 집을 짓고, 눈은 그 집의 열이 새지 않게 막는 데 썼습니다."
+    },
+    "answerScope": {
+     "kind": "눈 블록으로 지은 둥근 집",
+     "mustDistinguish": [
+      "얼음 호텔 — 얼음과 눈으로 지은 숙박 시설",
+      "게르 — 천막집"
+     ],
+     "finalAnswers": [
+      "이글루",
+      "얼음집"
+     ]
+    },
+    "purpose": "이 답을 알면 눈만으로 어떻게 둥근 집이 서는지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "눈을 쌓은 둥근 지붕으로 추위를 피하는 집"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "캐나다 중부 북극 · 그린란드 북부의 이누이트 + 다른 지역은 고래뼈 · 가죽 집에 눈 덮기"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "재료인 눈이 열을 잘 막아 안쪽은 바깥보다 따뜻하게 유지됩니다.",
+      "why": "추위를 피한다는 질문의 뜻을 \"바깥보다 따뜻\"으로 다시 말했다",
+      "direction": "따뜻하다는 말 대신: 눈을 벽돌처럼 잘라 서로 기대게 쌓아 올린 돔이라 따로 받치는 뼈대가 없다(F1). 덧붙이면 현지 말로는 원래 재료와 상관없이 그냥 집을 뜻한다(F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "따로 떼어 낸 블록들이 서로 기대어 올라가, 짓는 동안 받침 구조물 없이 돔이 된다",
+      "scope": {
+       "who": "눈집의 구조",
+       "limit": "잘 다듬은 블록을 맞춤"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "이 이름의 원래 말은 이누이트어에서 어떤 재료로 지었든 '집'을 가리킬 수 있다",
+      "scope": {
+       "who": "이누이트 여러 말",
+       "limit": "밖에서는 눈 블록 집만 뜻함"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Igloo&action=raw",
+      "quote": "it is a dome that can be raised out of independent blocks leaning on each other and polished to fit without an additional supporting structure during construction."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Igloo&action=raw",
+      "quote": "can be used for a house or home built of any material."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "이글루",
+      "얼음집",
+      "얼음"
+     ],
+     "paraphrase": [
+      "눈집(이름을 옮긴 말)",
+      "igloo"
+     ],
+     "claims": [
+      "모든 이누이트가 눈집에 산다",
+      "안이 영상 몇 도라는 수치"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 8983,
+    "status": "written",
+    "hint": "벽돌처럼 떼어 낸 덩어리를 서로 기대어 올리면, 짓는 동안 받침대를 세우지 않아도 돔이 됩니다. 이누이트 말에서는 어떤 재료로 지었든 ‘집’을 이 이름으로 부를 수 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "벽돌처럼 떼어 낸 덩어리를 서로 기대어 올리면, 짓는 동안 받침대를 세우지 않아도 돔이 됩니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "이누이트 말에서는 어떤 재료로 지었든 ‘집’을 이 이름으로 부를 수 있습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 1933,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1933,
+    "hash": "e8a1995e0bf5a9c4",
+    "grade": 3,
+    "path": "문화·예술 > 공연·연극·뮤지컬 > 뮤지컬 작품",
+    "original": {
+     "question": "미국 건국 인물들을 백인이 아닌 배우들이 연기하고 노래와 랩으로 이야기를 이어 가는 미란다의 뮤지컬은 무엇일까요?",
+     "answer": "해밀턴",
+     "also": [
+      "Hamilton",
+      "해밀튼"
+     ],
+     "hint": "창작자는 이 작품을 '지금의 미국이 이야기하는 그때의 미국'이라고 설명했습니다.",
+     "explain": "토니상에서 16개 부문 후보에 올라 11개를 받았고, 2016년 퓰리처상 희곡 부문도 받았습니다."
+    },
+    "answerScope": {
+     "kind": "뮤지컬 작품 이름",
+     "mustDistinguish": [
+      "1776 — 독립선언을 다룬 다른 뮤지컬",
+      "인 더 하이츠 — 미란다의 다른 작품"
+     ],
+     "finalAnswers": [
+      "해밀턴",
+      "Hamilton",
+      "해밀튼"
+     ]
+    },
+    "purpose": "이 답을 알면 미국 건국 이야기를 랩으로 다룬 작품이 누구의 삶인지 말할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "건국 인물을 백인 아닌 배우가 연기 + 랩 · 노래 + 미란다의 뮤지컬"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "토니상 16개 후보 11개 수상 + 2016 퓰리처상"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "창작자는 이 작품을 '지금의 미국이 이야기하는 그때의 미국'이라고 설명했습니다.",
+      "why": "백인이 아닌 배우가 건국 인물을 연기한다는 질문의 내용을 창작자의 말로 되풀이했다 / 창작자의 설명 한 줄은 작품 이름을 떠올리게 하지 않는다",
+      "direction": "창작자 말 대신 주인공을 만나는 곳으로: 작품 주인공의 초상이 미국 10달러 지폐에 있다(F1). 덧붙이면 그는 초대 대통령이 고른 재무장관이다(F2). 주인공 이름은 쓰지 않기",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "작품 주인공의 초상이 미국 10달러 지폐 앞면에 있다",
+      "scope": {
+       "who": "미국 10달러 연방준비은행권",
+       "limit": "현재 앞면"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "주인공은 워싱턴 대통령에게 재무장관으로 뽑혔다",
+      "scope": {
+       "who": "작품 주인공",
+       "limit": "작품 줄거리 속 · 실존 인물"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=United_States_ten-dollar_bill&action=raw",
+      "quote": "| obverse_design      = [[Alexander Hamilton]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hamilton_(musical)&action=raw",
+      "quote": "is selected as [[Secretary of the Treasury]] by newly elected President Washington"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "해밀턴",
+      "해밀튼",
+      "Hamilton",
+      "알렉산더"
+     ],
+     "paraphrase": [
+      "주인공의 이름이 곧 제목(그 이름을 적기)"
+     ],
+     "claims": [
+      "주인공이 대통령이었다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1933,
+    "status": "written",
+    "hint": "이 작품의 주인공은 미국 10달러 지폐 앞면에 얼굴이 실린 인물입니다. 초대 대통령 워싱턴이 재무장관으로 뽑은 사람입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "이 작품의 주인공은 미국 10달러 지폐 앞면에 얼굴이 실린 인물입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "초대 대통령 워싱턴이 재무장관으로 뽑은 사람입니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 9070,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9070,
+    "hash": "aabdbbb1f1ee6cf4",
+    "grade": 3,
+    "path": "문화·예술 > 건축 > 건축 양식",
+    "original": {
+     "question": "고딕 건축에서 빗물을 밖으로 흘려보내는 괴물 모양의 조각은 무엇일까요?",
+     "answer": "가고일",
+     "also": [
+      "가고일 조각",
+      "이무깃돌"
+     ],
+     "hint": "괴물뿐 아니라 수도사나 동물과 사람이 섞인 우스꽝스러운 모습도 있습니다.",
+     "explain": "‘가고일’은 물이 흐르는 통로를 뜻하던 옛 프랑스어에서 온 말입니다. 괴물처럼 보이는 조각의 이름에 원래의 쓰임이 담겨 있습니다."
+    },
+    "answerScope": {
+     "kind": "빗물 배출구 구실을 하는 괴물 조각",
+     "mustDistinguish": [
+      "그로테스크 · 키메라 — 물을 내보내지 않는 장식 조각",
+      "잡상 — 한국 기와지붕의 장식 인형"
+     ],
+     "finalAnswers": [
+      "가고일",
+      "가고일 조각",
+      "이무깃돌",
+      "이무기돌"
+     ]
+    },
+    "purpose": "이 답을 알면 성당 지붕 끝의 괴물 조각이 무엇에 쓰이는지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "고딕 건축에서 빗물을 흘려보내는 괴물 모양 조각"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "옛 프랑스어의 물 통로라는 뜻에서 온 이름"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "괴물뿐 아니라 수도사나 동물과 사람이 섞인 우스꽝스러운 모습도 있습니다.",
+      "why": "여러 모습이 있다는 말은 성당 장식 조각 전반에 맞아 이름이 새로 떠오르지 않는다 / 조각의 생김새 갈래 설명일 뿐 이름으로 이어지는 새 단서가 없다",
+      "direction": "갈래 설명 대신 만날 수 있는 곳으로: 파리 노트르담 대성당의 것이 유명하다(F1). 덧붙이면 디즈니 '노트르담의 꼽추'에서 주인공의 돌 친구들로 나온다(F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "파리 노트르담 대성당의 것이 널리 알려진 예다",
+      "scope": {
+       "who": "파리 노트르담 대성당",
+       "limit": "1843년 복원 때 더한 키메라와 섞여 불리기도 함 — 개수 말하지 않기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "디즈니 애니메이션 '노트르담의 꼽추'(1996)에는 이 조각들이 말하는 캐릭터로 나온다",
+      "scope": {
+       "who": "1996년 디즈니 영화",
+       "limit": "영화 속 설정"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Gargoyle&action=raw",
+      "quote": "One of the more famous examples is the gargoyles of [[Notre-Dame de Paris]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=The_Hunchback_of_Notre_Dame_(1996_film)&action=raw",
+      "quote": "to voice the gargoyles, but he eventually cast [[Jason Alexander]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "가고일",
+      "이무깃돌",
+      "이무기",
+      "가글"
+     ],
+     "paraphrase": [
+      "목을 헹구는 소리와 닮은 이름",
+      "용이 되지 못한 뱀의 돌"
+     ],
+     "claims": [
+      "악령을 쫓으려고 만들었다(전해지는 해석)",
+      "노트르담의 괴물상은 모두 빗물받이다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9070,
+    "status": "written",
+    "hint": "파리 노트르담 대성당에 있는 것이 유명합니다. 디즈니 애니메이션 ‘노트르담의 꼽추’에서는 이 조각들이 말하는 캐릭터로 나옵니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "파리 노트르담 대성당에 있는 것이 유명합니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "디즈니 애니메이션 ‘노트르담의 꼽추’에서는 이 조각들이 말하는 캐릭터로 나옵니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 2712,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2712,
+    "hash": "e29a90675901d7fa",
+    "grade": 1,
+    "path": "문화·예술 > 건축 > 한국 건축",
+    "original": {
+     "question": "볏짚·밀짚·갈대로 이엉을 엮어 지붕을 잇던 집으로, 20세기 중반까지 한국 서민들이 널리 살던 집은 무엇일까요?",
+     "answer": "초가",
+     "also": [
+      "초가집",
+      "초가지붕"
+     ],
+     "hint": "단열이 잘돼 여름에는 시원하고 겨울에는 따뜻합니다.",
+     "explain": "이엉 지붕은 썩기 쉬워 한두 해마다 갈아 주어야 했습니다. 벌레가 생기기 쉽고 화재 위험이 큰 점도 약점이었습니다."
+    },
+    "answerScope": {
+     "kind": "이엉 지붕을 얹은 전통 살림집",
+     "mustDistinguish": [
+      "너와집 — 나무판 지붕",
+      "굴피집 — 나무껍질 지붕",
+      "기와집"
+     ],
+     "finalAnswers": [
+      "초가",
+      "초가집",
+      "초옥",
+      "초려"
+     ]
+    },
+    "purpose": "이 답을 알면 새마을운동 전 농촌 풍경과 지붕 바뀜을 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "볏짚 · 밀짚 · 갈대 이엉 지붕 + 20세기 중반까지 서민 집"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "한두 해마다 지붕 갈기 + 벌레 · 화재 약점"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "단열이 잘돼 여름에는 시원하고 겨울에는 따뜻합니다.",
+      "why": "여름에 시원하고 겨울에 따뜻하다는 말은 한옥·황토집 등에도 두루 맞는다",
+      "direction": "시원하고 따뜻하다는 말 대신 풍경으로: 여름엔 지붕 위에 호박이 열리고 가을엔 박이 지붕을 덮던 집(F1). 덧붙이면 1971년부터의 지붕개량사업으로 슬레이트 지붕으로 바뀌었다(F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "농촌에서는 처마 밑에 심은 호박 · 박 넝쿨이 지붕에 올라 여름엔 호박이, 가을엔 박꽃과 박이 지붕을 덮었다",
+      "scope": {
+       "who": "우리 농촌의 이 집",
+       "limit": "농촌 풍경"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "1971년부터 농촌주택지붕개량사업으로 지붕이 시멘트 슬레이트로 바뀌었다",
+      "scope": {
+       "who": "농촌 주택 지붕",
+       "limit": "1971년 시작"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://encykorea.aks.ac.kr/Article/E0056932",
+      "quote": "가을에는 박넝쿨의 박꽃과 박이 지붕을 덮게 된다"
+     },
+     {
+      "id": "S2",
+      "url": "https://encykorea.aks.ac.kr/Article/E0056932",
+      "quote": "1971년부터 농촌주택지붕개량사업이 시작되어"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "초가",
+      "초옥",
+      "초려",
+      "삼간"
+     ],
+     "paraphrase": [
+      "풀로 인 지붕의 집",
+      "'○○삼간 태운다' 속담"
+     ],
+     "claims": [
+      "흥부네 집 장면이라고 단정",
+      "지금은 하나도 남지 않았다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2712,
+    "status": "written",
+    "hint": "농촌에서는 처마 밑에 심은 넝쿨이 타고 올라가, 여름에는 호박이 열리고 가을에는 박이 지붕을 덮었습니다. 1971년부터는 농촌 주택 개량 사업으로 시멘트 슬레이트 지붕으로 바뀌어 갔습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "농촌에서는 처마 밑에 심은 넝쿨이 타고 올라가, 여름에는 호박이 열리고 가을에는 박이 지붕을 덮었습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "1971년부터는 농촌 주택 개량 사업으로 시멘트 슬레이트 지붕으로 바뀌어 갔습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 6422,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6422,
+    "hash": "c2852ac1bd2218a1",
+    "grade": 2,
+    "path": "문화·예술 > 공연·연극·뮤지컬 > 연극 사조·연출",
+    "original": {
+     "question": "화려한 얼굴 분장으로 알려진 베이징 전통극으로, 영화 '패왕별희'의 배경이 된 공연은 무엇일까요?",
+     "answer": "경극",
+     "also": [
+      "징쥐"
+     ],
+     "hint": "여자 배역인 '단'을 남자가 맡아 온 전통이 있습니다.",
+     "explain": "배우 메이란팡은 1935년 베를린과 모스크바에서 공연했습니다. 그의 연기는 브레히트에게 깊은 인상을 주어 '낯설게 하기' 개념에 영향을 주었습니다."
+    },
+    "answerScope": {
+     "kind": "베이징의 전통 연극 이름",
+     "mustDistinguish": [
+      "곤곡(쿤취) — 더 오래된 중국 전통극",
+      "월극 — 광둥 · 저장의 다른 지방극",
+      "가부키 — 일본"
+     ],
+     "finalAnswers": [
+      "경극",
+      "징쥐",
+      "베이징 오페라",
+      "경희"
+     ]
+    },
+    "purpose": "이 답을 알면 중국 전통극이 서양 연극 이론에 끼친 영향을 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "explain"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "화려한 얼굴 분장의 베이징 전통극 + '패왕별희'의 배경"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "여자 배역 '단'을 남자가 맡는 전통"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "사실",
+      "text": "1935 베를린·모스크바",
+      "why": "맞는 사실: 메이란팡은 1935년 소련(모스크바 등)에서 공연했고, 베를린은 그 공연을 마친 뒤 연극을 시찰하러 들른 곳이다",
+      "direction": "틀린 '베를린 공연'을 빼고: 배우 메이란팡은 1935년 모스크바에서 공연했고(F1), 그해 봄 모스크바에서 그 연기를 본 브레히트는 돌아온 뒤 '낯설게 하기'라는 말을 글에 처음 썼다(F2). 소련 공연 뒤 유럽은 시찰(F3)이라 베를린 공연은 쓰지 않기",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "메이란팡은 1935년 소련에서 공연했다",
+      "scope": {
+       "who": "배우 메이란팡",
+       "limit": "1935년 · 모스크바 포함"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "브레히트는 1935년 봄 모스크바에서 메이란팡의 연기를 보고 돌아온 지 얼마 안 되어 '낯설게 하기'에 해당하는 독일어 용어를 인쇄물에 처음 썼다",
+      "scope": {
+       "who": "브레히트",
+       "limit": "그 연기가 개념의 유일한 출처라는 말은 아님(다른 영향설도 있음)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "소련에서 공연과 참관을 마친 뒤 폴란드 · 독일 · 프랑스 등으로 연극을 시찰하러 갔다",
+      "scope": {
+       "who": "메이란팡의 1935년 일정",
+       "limit": "독일은 시찰"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Mei_Lanfang&action=raw",
+      "quote": "playing to appreciative audiences in [[Berlin]] and [[Moscow]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Distancing_effect&action=raw",
+      "quote": "where he saw a command performance of [[Peking opera|Beijing Opera]] techniques by [[Mei Lanfang]], that Brecht first used the German term in print"
+     },
+     {
+      "id": "S3",
+      "url": "https://sdsdwkxb.cnu.edu.cn/gkll/2020n/2021d2q_d42c5c55bed94493a9d317bd5bc85b0b/a705b51a61ef48c881542c3b01efec5f.htm",
+      "quote": "梅兰芳结束了在苏联的演出和参观之后赴波兰、德国、法国、比利时、意大利、英国等地考察戏剧"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "경극",
+      "징쥐",
+      "경희",
+      "베이징 오페라"
+     ],
+     "paraphrase": [
+      "(해설은 정답 공개 뒤라 낱말 사용 가능 — 질문 · 힌트는 잠금)"
+     ],
+     "claims": [
+      "1935년 베를린에서 공연했다",
+      "브레히트의 개념이 오직 이 공연에서 나왔다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6422,
+    "status": "written",
+    "explain": "경극 배우 메이란팡은 1935년 소련에서 공연했습니다. 그해 봄 모스크바에서 그의 연기를 본 브레히트는 돌아온 지 얼마 안 되어 ‘낯설게 하기’에 해당하는 독일어 용어를 글에 처음 썼습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "경극 배우 메이란팡은 1935년 소련에서 공연했습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "그해 봄 모스크바에서 그의 연기를 본 브레히트는 돌아온 지 얼마 안 되어 ‘낯설게 하기’에 해당하는 독일어 용어를 글에 처음 썼습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ]
+  }
+ ]
+}
