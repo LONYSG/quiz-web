@@ -396,7 +396,7 @@
      "code": "story",
      "text": "1933년 와일리 포스트가 홀로 세계 일주 비행을 할 때 항법사 대신 이용했습니다.",
      "why": "일화가 답으로 이어지지 않는다",
-     "direction": "질문과 다른 길로, 긴 비행에서 계속 조종간을 잡는 피로를 덜었다는 쓰임(F3)이나 배에도 쓰인다는 것(F4)을 준다",
+     "direction": "질문과 다른 길로, 몇 시간씩 계속 신경 써야 하던 피로를 덜었다는 쓰임(F3)이나 배에도 쓰인다는 것(F4)을 준다",
      "uses": [
       "F3",
       "F4"
@@ -443,10 +443,10 @@
     {
      "id": "F4",
      "role": "hint",
-     "text": "배에서도 쓰는 장치로, 방향을 정해 두고 쉴 수 있게 한다",
+     "text": "비행기뿐 아니라 배에도 같은 이름의 장치가 있다",
      "scope": {
-      "who": "배·비행기 같은 탈것",
-      "limit": "영어 낱말의 첫 뜻과 예문 수준"
+      "who": "배에 다는 장치",
+      "limit": "영어 사전의 사진 설명 수준"
      },
      "certainty": "fact",
      "causal": "없음",
@@ -472,7 +472,7 @@
     {
      "id": "S4",
      "url": "https://en.wiktionary.org/w/index.php?title=autopilot&action=raw",
-     "quote": "used to guide a [[vehicle]] without [[assistance]] from a [[human being]]."
+     "quote": "A boat '''autopilot'''"
     }
    ],
    "forbidden": {
@@ -567,7 +567,7 @@
     {
      "id": "F2",
      "role": "hint",
-     "text": "손에 드는 간단한 돋보기와 신호등에도 쓰인다",
+     "text": "신호등에도 쓰인다",
      "scope": {
       "who": "이 렌즈의 응용",
       "limit": "일부 제품. 모든 신호등이 그렇다는 말은 아님"
@@ -670,10 +670,11 @@
      "code": "E3",
      "text": "토머스 크래퍼를 … 중세 영어에 있었습니다.",
      "why": "곁가지가 본체보다 길다",
-     "direction": "굽은 관에 고인 물이 하수 냄새를 막는 원리(F3)를 중심에 두고, 1775년 커밍의 특허(F4)를 한 문장 보탠다",
+     "direction": "굽은 관에 고인 물이 하수 냄새를 막는 원리(F3)를 중심에 두고, 1775년 커밍의 설계와 특허(F4·F5)를 한 문장 보탠다",
      "uses": [
       "F3",
-      "F4"
+      "F4",
+      "F5"
      ]
     }
    ],
@@ -717,14 +718,26 @@
     {
      "id": "F4",
      "role": "explain",
-     "text": "1775년 알렉산더 커밍은 S자 굽은 관을 넣은 설계로 처음 특허를 냈고, 오늘날 대부분도 비슷한 장치를 쓴다",
+     "text": "알렉산더 커밍의 설계는 S자 굽은 관에 물을 남겨 두었다",
      "scope": {
-      "who": "커밍의 1775년 설계",
-      "limit": "특허 기준의 \"처음\". 발명 자체는 그전의 해링턴 설계가 있었음"
+      "who": "커밍의 설계",
+      "limit": "1775년 설계. 굽은 관 자체를 처음 생각했다는 말은 아님"
      },
      "certainty": "fact",
      "causal": "물을 관 안에 남겨 하수 가스가 건물로 들어오는 것을 막는다",
      "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "커밍은 1775년 수세식 설비 설계의 첫 특허를 냈다",
+     "scope": {
+      "who": "커밍의 특허",
+      "limit": "특허 기준의 \"처음\". 그전에 해링턴의 설계가 있었음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S5"
     }
    ],
    "sources": [
@@ -747,6 +760,11 @@
      "id": "S4",
      "url": "https://en.wikipedia.org/w/index.php?title=Alexander_Cumming&action=raw",
      "quote": "Cummings included an [[Trap (plumbing)|S-trap]] (or bend) to retain water permanently within the waste pipe, thus preventing sewer gases from entering buildings."
+    },
+    {
+     "id": "S5",
+     "url": "https://en.wikipedia.org/w/index.php?title=Alexander_Cumming&action=raw",
+     "quote": "who was the first to patent a design of the [[flush toilet]] in 1775"
     }
    ],
    "forbidden": {
@@ -1420,14 +1438,26 @@
     {
      "id": "F5",
      "role": "explain",
-     "text": "\"모든 시연의 어머니\"라는 이름은 나중에 붙였고, 창과 하이퍼텍스트도 이때 처음 선보였다",
+     "text": "\"모든 시연의 어머니\"라는 이름은 나중에 붙였다",
      "scope": {
-      "who": "1968년 시연의 별칭과 내용",
+      "who": "1968년 시연의 별칭",
       "limit": "별칭은 소급해 붙은 것"
      },
      "certainty": "fact",
      "causal": "없음",
      "sourceId": "S5"
+    },
+    {
+     "id": "F6",
+     "role": "explain",
+     "text": "이 시연은 창과 하이퍼텍스트 같은 개인용 컴퓨터의 여러 기본 요소를 처음 선보였다",
+     "scope": {
+      "who": "1968년 시연",
+      "limit": "여러 요소를 한 체계에 담아 보인 것"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S6"
     }
    ],
    "sources": [
@@ -1454,7 +1484,12 @@
     {
      "id": "S5",
      "url": "https://en.wikipedia.org/w/index.php?title=The_Mother_of_All_Demos&action=raw",
-     "quote": "named retroactively"
+     "quote": "named retroactively, of developments by"
+    },
+    {
+     "id": "S6",
+     "url": "https://en.wikipedia.org/w/index.php?title=The_Mother_of_All_Demos&action=raw",
+     "quote": "demonstrated for the first time many of the fundamental elements of modern [[personal computing]], including [[Window (computing)|windows]], [[hypertext]]"
     }
    ],
    "forbidden": {
@@ -2109,7 +2144,7 @@
     {
      "id": "F1",
      "role": "hint",
-     "text": "햄릿의 \"To be, or not to be\"는 혼자 있거나 아무도 안 본다고 여길 때 속생각을 말하는 대사의 대표 예다",
+     "text": "햄릿의 \"To be, or not to be\"는 삶과 죽음을 곱씹는 대목으로, 혼자 속생각을 말하는 대사의 대표 예다",
      "scope": {
       "who": "셰익스피어 「햄릿」의 대목",
       "limit": "영어 문서는 soliloquy(혼잣말)의 예로 듦. 일부 비평가는 진짜 혼잣말인지 따짐"
@@ -2368,7 +2403,7 @@
     {
      "id": "S1",
      "url": "https://zh.wikipedia.org/w/index.php?title=%E8%B4%BE%E5%B2%9B&action=raw",
-     "quote": "传说他在驴背上苦思“鸟宿池边树，僧敲月下门”两句，反复斟酌用推还是用敲字，以至错入了[[韩愈]]的仪仗。"
+     "quote": "传说他在驴背上苦思“鸟宿池边树，僧敲月下门”两句，反复斟酌用推还是用敲字，以至错入了[[韩愈]]的仪仗<ref>參見[[计有功]]《唐诗纪事》卷四十、[[辛文房]]《唐才子传》、[[胡仔]]《苕溪渔隐丛话·前集》卷十九引《刘公嘉话》</ref>。"
     },
     {
      "id": "S2",
@@ -2506,7 +2541,7 @@
     {
      "id": "S2",
      "url": "https://en.wikipedia.org/w/index.php?title=Du_Fu&action=raw",
-     "quote": "displaced him and his family and shaped much of his later writing."
+     "quote": "The [[An Lushan rebellion]], which began in 755, displaced him and his family and shaped much of his later writing."
     },
     {
      "id": "S3",
