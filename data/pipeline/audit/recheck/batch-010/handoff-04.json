@@ -1113,9 +1113,10 @@
      "code": "story",
      "text": "찹쌀로 술밥을 찌고 땅속에 묻어 100일 동안 둡니다.",
      "why": "담그는 절차는 답을 모르는 사람에게 이름으로 이어지지 않음",
-     "direction": "담그는 절차를 빼고 F1의 모시 고장으로. 지명은 쓰지 않는다. 더 낫지 않으면 원문 유지",
+     "direction": "담그는 절차를 빼고 F1 · F2의 모시 고장으로. 지명은 쓰지 않는다. 더 낫지 않으면 원문 유지",
      "uses": [
-      "F1"
+      "F1",
+      "F2"
      ]
     }
    ],
@@ -1123,7 +1124,7 @@
     {
      "id": "F1",
      "role": "hint",
-     "text": "이 술의 고장인 충남 서천의 같은 면은 고급 모시로도 이름났다. 그곳의 모시 짜기는 유네스코 인류무형문화유산이다",
+     "text": "이 술의 고장인 충남 서천의 같은 면은 고급 모시로도 이름났다",
      "scope": {
       "who": "술 이름에 든 지명(서천군의 면)",
       "limit": "모시와 술은 같은 고장이라는 것까지만 — 서로 관련 있다고 말하지 않는다"
@@ -1131,13 +1132,30 @@
      "certainty": "fact",
      "causal": "없음",
      "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "그 고장의 모시 짜기는 2011년 유네스코 인류무형문화유산에 올랐다",
+     "scope": {
+      "who": "술 이름에 든 지명의 모시",
+      "limit": "술이 아니라 모시 이야기"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
     }
    ],
    "sources": [
     {
      "id": "S1",
      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%9C%EC%82%B0%EB%AA%A8%EC%8B%9C&action=raw",
-     "quote": "[[2011년]] [[11월 28일]], 한산모시짜기는 [[유네스코]] [[인류무형문화유산]]으로 등재되었다"
+     "quote": "[[충청남도]] [[서천군]] [[한산면 (서천군)|한산면]] 지역에서 생산되는 고급 [[모시]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%9C%EC%82%B0%EB%AA%A8%EC%8B%9C&action=raw",
+     "quote": "한산모시짜기는 [[유네스코]] [[인류무형문화유산]]으로 등재되었다"
     }
    ],
    "forbidden": {
@@ -1582,12 +1600,12 @@
    "sources": [
     {
      "id": "S1",
-     "url": "https://en.wikipedia.org/w/index.php?title=Cheongsam&action=raw",
+     "url": "https://en.wikipedia.org/w/index.php?title=Qipao&action=raw",
      "quote": "asymmetric closure which runs from the central collar across the top area of the chest to the armhole"
     },
     {
      "id": "S2",
-     "url": "https://en.wikipedia.org/w/index.php?title=Cheongsam&action=raw",
+     "url": "https://en.wikipedia.org/w/index.php?title=Qipao&action=raw",
      "quote": "Chinese button knot"
     },
     {
@@ -1597,12 +1615,12 @@
     },
     {
      "id": "S4",
-     "url": "https://en.wikipedia.org/w/index.php?title=Cheongsam&action=raw",
+     "url": "https://en.wikipedia.org/w/index.php?title=Qipao&action=raw",
      "quote": "encouraging women to wear men's one-piece clothing"
     },
     {
      "id": "S5",
-     "url": "https://en.wikipedia.org/w/index.php?title=Cheongsam&action=raw",
+     "url": "https://en.wikipedia.org/w/index.php?title=Qipao&action=raw",
      "quote": "In 1929, the cheongsam was chosen by the Republic of China government to be one of the country's national dresses"
     },
     {

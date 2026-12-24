@@ -429,7 +429,7 @@
     {
      "id": "S2",
      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A7%88%EC%A7%95%EA%B0%80_Z&action=raw",
-     "quote": "로켓 펀치의 위력을 높인 기술"
+     "quote": "마징가 Z의 팔을 마구 회전시켜 그 회전력을 이용해 날리는 로켓 펀치의 위력을 높인 기술."
     }
    ],
    "forbidden": {
@@ -501,7 +501,8 @@
      "direction": "눈에 보이는 장면(F1)을 주 단서로, 조직의 목표와 보스(F2)를 보조로. 이름 첫 글자·가슴 글자는 쓰지 않는다",
      "uses": [
       "F1",
-      "F2"
+      "F2",
+      "F3"
      ]
     }
    ],
@@ -521,7 +522,7 @@
     {
      "id": "F2",
      "role": "context",
-     "text": "조직의 보스는 비주기이며 목적은 세계 정복이다",
+     "text": "조직의 보스는 비주기다",
      "scope": {
       "who": "이 조직",
       "limit": "게임·애니 설정"
@@ -529,6 +530,18 @@
      "certainty": "fact",
      "causal": "없음",
      "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "이 조직의 목적은 세계 정복이다",
+     "scope": {
+      "who": "이 조직",
+      "limit": "게임·애니 설정"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
     }
    ],
    "sources": [
@@ -541,6 +554,11 @@
      "id": "S2",
      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A1%9C%EC%BC%93%EB%8B%A8&action=raw",
      "quote": "|수장     = 비주기"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A1%9C%EC%BC%93%EB%8B%A8&action=raw",
+     "quote": "|목적     = 세계 정복"
     }
    ],
    "forbidden": {
@@ -1378,6 +1396,7 @@
      "direction": "눈에 보이는 장치(F1)를 주 단서로, 악당(F2)을 보조로",
      "uses": [
       "F1",
+      "F3",
       "F2"
      ]
     }
@@ -1386,7 +1405,7 @@
     {
      "id": "F1",
      "role": "hint",
-     "text": "모자에서 헬리콥터 날개가 나오고 팔이 수십 m까지 늘어난다",
+     "text": "팔이 수십 m까지 늘어난다",
      "scope": {
       "who": "주인공의 장치",
       "limit": "1983년 시리즈"
@@ -1406,6 +1425,18 @@
      "certainty": "fact",
      "causal": "없음",
      "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "모자에 헬리콥터가 들어 있다",
+     "scope": {
+      "who": "주인공의 장치",
+      "limit": "1983년 시리즈"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
     }
    ],
    "sources": [
@@ -1418,6 +1449,11 @@
      "id": "S2",
      "url": "https://en.wikipedia.org/w/index.php?title=Inspector_Gadget_%281983_TV_series%29&action=raw",
      "quote": "Claw often operates his schemes via a computer terminal, while accompanied by his pet cat M.A.D."
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%98%95%EC%82%AC_%EA%B0%80%EC%A0%9C%ED%8A%B8_%281983%EB%85%84_%EC%95%A0%EB%8B%88%EB%A9%94%EC%9D%B4%EC%85%98%29&action=raw",
+     "quote": "가제트 만능 헬리콥터 모자의 부속품."
     }
    ],
    "forbidden": {
@@ -1862,8 +1898,8 @@
     },
     {
      "id": "S5",
-     "url": "https://encykorea.aks.ac.kr/Article/E0034630",
-     "quote": "1962년 주세법 개정 등으로 순곡주의 생산이 금지되면서 명맥을 잃어가던 안동소주"
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%88%EB%8F%99%EC%86%8C%EC%A3%BC&action=raw",
+     "quote": "소주고리 관을 통해 증류식 소주가 흘러나오는 것이 증류식 안동소주이다."
     }
    ],
    "forbidden": {
