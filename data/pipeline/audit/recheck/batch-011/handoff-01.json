@@ -1,0 +1,2539 @@
+{
+ "done": true,
+ "rev": "r4",
+ "batch": "handoff-01",
+ "cards": [
+  {
+   "rev": "r4",
+   "id": 11385,
+   "hash": "f2a57d01f6e20a35",
+   "grade": 3,
+   "path": "기술·의학 > 컴퓨터·인터넷 > 하드웨어",
+   "original": {
+    "question": "영국의 수학자 찰스 배비지가 구상한 기계식 범용 컴퓨터의 이름은 무엇일까요?",
+    "answer": "해석기관",
+    "also": [
+     "해석 엔진",
+     "배비지 해석기관"
+    ],
+    "hint": "설계에 50자리 숫자 1,000개를 담는 저장부가 있었습니다.",
+    "explain": "해석기관의 계산부는 사칙 연산과 수의 비교를 하도록 설계됐습니다. 실제 기계는 경제적·정치적·법적 문제로 제작되지 않았습니다."
+   },
+   "answerScope": {
+    "kind": "배비지가 설계한 범용 계산 기계의 이름",
+    "mustDistinguish": [
+     "차분기관 — 다항식 표를 만드는 특수 목적 계산기(범용 아님)"
+    ],
+    "finalAnswers": [
+     "해석기관",
+     "해석 엔진",
+     "배비지 해석기관"
+    ]
+   },
+   "purpose": "컴퓨터의 원형을 말할 때 배비지의 설계가 무엇을 내다봤는지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "영국 수학자 배비지가 구상한 기계식 범용 컴퓨터라는 것"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "계산부의 사칙 연산·비교, 경제·정치·법 문제로 실제 제작되지 않은 사정"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "설계에 50자리 숫자 1,000개를 담는 저장부가 있었습니다.",
+     "why": "자릿수는 답으로 데려가지 않고 문서끼리 50/40자리로 다르다",
+     "direction": "직조기에 쓰던 구멍 뚫린 카드로 일을 시킨다는 눈에 보이는 장면(F1)을 앞세우고, 러브레이스의 주석(F2)을 덧붙일 수 있다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "프로그램과 자료를 구멍 뚫린 카드로 넣게 설계됐고, 이는 당시 자카드 직조기를 움직이던 방식이다",
+     "scope": {
+      "who": "배비지의 이 설계",
+      "limit": "설계안이며 실제 완성된 기계의 동작이 아니다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "1843년 에이다 러브레이스가 이 설계를 다룬 글을 영어로 옮기며 긴 주석을 달았고, 베르누이 수를 계산하는 방법도 담았다",
+     "scope": {
+      "who": "러브레이스의 번역·주석",
+      "limit": "1843년 글. \"세계 최초의 프로그래머\"라는 평가는 여기서 확인하지 않았다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Analytical_engine&action=raw",
+     "quote": "via [[punched card]]s, a method being used at the time to direct mechanical [[loom]]s such as the [[Jacquard loom]]."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Analytical_engine&action=raw",
+     "quote": "the description was translated into English and extensively annotated by [[Ada Lovelace]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "해석",
+     "배비지 해석",
+     "analytical"
+    ],
+    "paraphrase": [
+     "분석하는 기관",
+     "풀이하는 기관",
+     "분석 엔진"
+    ],
+    "claims": [
+     "저장부 자릿수(50자리·40자리가 문서마다 다름)",
+     "러브레이스가 세계 최초의 프로그래머라는 단정"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12448,
+   "hash": "bd65fafc662096cd",
+   "grade": 3,
+   "path": "기술·의학 > 컴퓨터·인터넷 > 인공지능",
+   "original": {
+    "question": "특정 분야에서 사람이 쌓은 지식을 규칙으로 저장해 이용자가 판단에 활용할 수 있게 만든 프로그램을 무엇이라고 할까요?",
+    "answer": "전문가 시스템",
+    "also": [
+     "전문가 체계",
+     "엑스퍼트 시스템"
+    ],
+    "hint": "어떤 규칙을 거쳐 결론에 도달했는지 이용자에게 설명할 수도 있습니다.",
+    "explain": "전문가 시스템의 초기 사례인 덴드럴은 분자의 구조를 추정했습니다. 이후 의료 분야에서도 마이신 같은 프로그램이 나왔습니다."
+   },
+   "answerScope": {
+    "kind": "전문가의 지식을 규칙으로 담아 판단을 돕는 프로그램의 종류",
+    "mustDistinguish": [
+     "일반 검색·데이터베이스 — 규칙으로 추론하지 않는다",
+     "기계 학습 모형 — 사람이 적은 규칙이 아니라 데이터에서 배운다"
+    ],
+    "finalAnswers": [
+     "전문가 시스템",
+     "전문가 체계",
+     "엑스퍼트 시스템"
+    ]
+   },
+   "purpose": "규칙 기반 인공지능이 어떤 일에 쓰였는지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "특정 분야의 사람 지식을 규칙으로 저장해 판단에 활용하게 하는 프로그램이라는 것"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "초기 사례 덴드럴의 분자 구조 추정과 의료 분야 마이신"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "어떤 규칙을 거쳐 결론에 도달했는지 이용자에게 설명할 수도 있습니다.",
+     "why": "아는 사람만 알아보는 성질이고 규칙은 질문에 있다",
+     "direction": "컴퓨터를 주문받을 때 영업 담당자에게 필요한 것을 되묻고 부품 구성을 골라 주던 XCON 장면(F1·F2)으로, \"사람 상담역처럼 묻고 답을 내준다\"는 쓰임을 보여 준다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "XCON은 DEC의 VAX 컴퓨터를 주문할 때 고객의 요구에 맞춰 부품을 자동으로 고르는 규칙 기반 프로그램이었다",
+     "scope": {
+      "who": "DEC의 XCON(R1)",
+      "limit": "1978년 작성, 1980년부터 사용한 한 사례"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "XCON은 영업 담당자에게 중요한 질문을 던진 뒤 조립해서 돌아가는 사양서를 출력했다",
+     "scope": {
+      "who": "DEC의 XCON",
+      "limit": "이 프로그램 하나의 동작"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Xcon&action=raw",
+     "quote": "to assist in the ordering of [[Digital Equipment Corporation]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Xcon&action=raw",
+     "quote": "XCON interacted with the sales person, asking critical questions before printing out a coherent and workable system specification/order slip."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "전문가",
+     "엑스퍼트",
+     "expert"
+    ],
+    "paraphrase": [
+     "숙련자 프로그램",
+     "달인 시스템",
+     "권위자"
+    ],
+    "claims": [
+     "XCON의 절감액을 현재 가치로 환산한 말",
+     "모든 전문가 시스템이 설명 기능을 갖췄다는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 10038,
+   "hash": "23e8b0895ab4d13a",
+   "grade": 3,
+   "path": "기술·의학 > 컴퓨터·인터넷 > 네트워크·인터넷",
+   "original": {
+    "question": "미국 비영리 단체 인터넷 아카이브가 만든 옛 웹페이지 열람 서비스는 무엇일까요?",
+    "answer": "웨이백 머신",
+    "also": [],
+    "hint": "2001년 10월부터 일반에 공개됐습니다.",
+    "explain": "웨이백 머신은 사이트가 바뀌거나 닫힐 때 웹의 기록이 사라지는 문제를 해결하려고 만든 서비스입니다. 이름은 애니메이션 ‘록키와 불윙클의 모험’에 나오는 시간 여행 장치에서 따왔습니다."
+   },
+   "answerScope": {
+    "kind": "인터넷 아카이브의 옛 웹페이지 열람 서비스 이름",
+    "mustDistinguish": [
+     "인터넷 아카이브 — 단체 이름이지 열람 서비스 이름이 아니다",
+     "검색 엔진의 저장된 페이지 — 날짜를 골라 지난 모습을 보는 서비스가 아니다"
+    ],
+    "finalAnswers": [
+     "웨이백 머신",
+     "Wayback Machine"
+    ]
+   },
+   "purpose": "사라지거나 바뀐 웹페이지의 지난 모습을 확인하는 방법을 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "인터넷 아카이브가 만든 옛 웹페이지 열람 서비스라는 것"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "기록이 사라지는 문제를 풀려는 목적, 만화 속 시간 여행 장치에서 온 이름"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "2001년 10월부터 일반에 공개됐습니다.",
+     "why": "공개 시기는 답으로 이어지지 않는다",
+     "direction": "주소를 넣으면 달력과 저장 시점 목록이 나와 날짜를 골라 보는 화면 장면(F1)을 주고, 원하면 증거 확인 쓰임(F2)을 덧붙인다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "주소(URL)를 넣으면 연도별 달력과 저장 시점 목록이 나오고 날짜를 골라 그때의 페이지를 볼 수 있다",
+     "scope": {
+      "who": "이 서비스의 이용 화면",
+      "limit": "저장된 적이 있는 페이지에 한함"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "언론·연구·소송에서 지난 웹페이지를 증거로 남기거나 확인하는 데 쓰인다",
+     "scope": {
+      "who": "이 서비스의 보관본",
+      "limit": "저장 시점의 응답일 뿐 원본 의도·맥락까지 보장하지는 않음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9B%A8%EC%9D%B4%EB%B0%B1_%EB%A8%B8%EC%8B%A0&action=raw",
+     "quote": "주소창에 URL을 입력하면 연도별 캘린더와 스냅샷(저장 시점) 목록이 제공된다."
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9B%A8%EC%9D%B4%EB%B0%B1_%EB%A8%B8%EC%8B%A0&action=raw",
+     "quote": "언론·연구·소송 등에서 과거 웹 페이지의 '''증거 보존''' 또는 '''검증''' 용도로 활용된다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "웨이백",
+     "wayback",
+     "way back"
+    ],
+    "paraphrase": [
+     "시간 여행",
+     "타임머신",
+     "되돌아가는 기계"
+    ],
+    "claims": [
+     "모든 웹페이지가 저장돼 있다는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6479,
+   "hash": "be2e5ec8c6d88293",
+   "grade": 2,
+   "path": "기술·의학 > 항공·우주 기술 > 항공기",
+   "original": {
+    "question": "조종사의 일을 일부 대신해 비행기의 고도나 방향을 유지해 주는 장치를 영어로 무엇이라고 할까요?",
+    "answer": "오토파일럿",
+    "also": [
+     "자동조종장치"
+    ],
+    "hint": "1933년 와일리 포스트가 홀로 세계 일주 비행을 할 때 항법사 대신 이용했습니다.",
+    "explain": "1914년 파리 항공 안전 경연에서 로런스 스페리가 이 장치를 시연했습니다. 조종간에서 손을 뗀 채 비행하는 모습을 보여 주었습니다."
+   },
+   "answerScope": {
+    "kind": "조종사 대신 고도·방향을 유지하는 장치의 영어 이름(우리말 \"자동조종장치\"는 인정 답에서 뺌)",
+    "mustDistinguish": [
+     "오토스로틀 — 엔진 출력을 조절하는 다른 장치",
+     "크루즈 컨트롤 — 자동차의 속도 유지 기능"
+    ],
+    "finalAnswers": [
+     "오토파일럿",
+     "autopilot"
+    ]
+   },
+   "purpose": "비행에서 사람과 장치의 일 나눔, 그리고 \"오토파일럿 상태\"라는 비유를 이해할 수 있다",
+   "rewrite": [
+    "question",
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "1914년 파리 안전 경연에서 스페리가 손을 떼고 비행을 보여 준 장면"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q8",
+     "text": "영어로 무엇이라고 할까요?",
+     "why": "장치를 묻는데 번역을 덧붙였고 영어로 답할 까닭이 없다",
+     "direction": "생각 없이 기계적으로 움직이는 상태를 빗댈 때도 쓰는 영어 표현(F1)을 질문에 넣어 영어 이름을 묻는 까닭을 만든다. 고도·방향을 유지한다는 뼈대(F2)는 살린다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "1933년 와일리 포스트가 홀로 세계 일주 비행을 할 때 항법사 대신 이용했습니다.",
+     "why": "일화가 답으로 이어지지 않는다",
+     "direction": "질문과 다른 길로, 긴 비행에서 계속 조종간을 잡는 피로를 덜었다는 쓰임(F3)이나 배에도 쓰인다는 것(F4)을 준다",
+     "uses": [
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "영어 이름은 비유로, 생각 없이 기계적으로 행동하는 마음 상태를 가리키기도 한다",
+     "scope": {
+      "who": "영어 낱말의 확장 뜻",
+      "limit": "영어권의 비유 용법. 우리말에서 얼마나 쓰는지는 확인하지 않았다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "core",
+     "text": "사람을 대체하지 않고 도와, 조종사가 더 넓은 일에 집중하게 한다",
+     "scope": {
+      "who": "항공기의 이 장치",
+      "limit": "항공기 일반. 이착륙 등 일부 단계는 기종마다 다르다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "비행 거리가 늘어 몇 시간씩 날게 되자 계속 주의를 기울여야 하는 것이 큰 피로를 낳았고, 이 장치는 조종사 일의 일부를 맡도록 설계됐다",
+     "scope": {
+      "who": "초기 항공의 조종사와 이 장치",
+      "limit": "초기 항공 시대의 설명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "hint",
+     "text": "배에서도 쓰는 장치로, 방향을 정해 두고 쉴 수 있게 한다",
+     "scope": {
+      "who": "배·비행기 같은 탈것",
+      "limit": "영어 낱말의 첫 뜻과 예문 수준"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wiktionary.org/w/index.php?title=autopilot&action=raw",
+     "quote": "A [[state of mind]] where one no longer thinks about doing one's actions, but acts mechanically."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Autopilot&action=raw",
+     "quote": "it assists them allowing them to focus on broader aspects of operations"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Autopilot&action=raw",
+     "quote": "As aircraft range increased, allowing flights of many hours, the constant attention led to serious fatigue."
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wiktionary.org/w/index.php?title=autopilot&action=raw",
+     "quote": "used to guide a [[vehicle]] without [[assistance]] from a [[human being]]."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "오토파일럿",
+     "autopilot",
+     "자동조종",
+     "자동 조종",
+     "파일럿"
+    ],
+    "paraphrase": [
+     "저절로 조종",
+     "스스로 조종",
+     "자동 비행"
+    ],
+    "claims": [
+     "와일리 포스트 관련 일화를 최초 사례로 말하기",
+     "착륙까지 모든 것을 알아서 한다는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9493,
+   "hash": "5b37d08c6099a0d6",
+   "grade": 3,
+   "path": "기술·의학 > 발명·발견 > 산업혁명기 발명",
+   "original": {
+    "question": "빛을 모으는 역할은 볼록 렌즈와 같지만 표면을 동심원 모양으로 나눠 두께를 크게 줄인 렌즈는 무엇일까요?",
+    "answer": "프레넬 렌즈",
+    "also": [
+     "프레스넬 렌즈"
+    ],
+    "hint": "아주 얇게 만들면 평평한 시트처럼 만들 수도 있습니다.",
+    "explain": "프랑스의 물리학자 오귀스탱 프레넬은 바다의 등대에 쓰기 위해 이 렌즈를 독자적으로 다시 고안했습니다. 등대에서 한 역할 덕분에 '100만 척의 배를 구한 발명품'이라는 말도 얻었습니다."
+   },
+   "answerScope": {
+    "kind": "동심원 고리로 나눠 얇게 만든 렌즈의 이름",
+    "mustDistinguish": [
+     "보통 볼록 렌즈 — 두껍고 표면이 이어져 있다",
+     "존 플레이트 — 회절을 쓰는 다른 원판"
+    ],
+    "finalAnswers": [
+     "프레넬 렌즈",
+     "프레스넬 렌즈"
+    ]
+   },
+   "purpose": "등대나 얇은 돋보기 시트가 빛을 어떻게 적은 두께로 모으는지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "볼록 렌즈처럼 빛을 모으되 동심원으로 나눠 두께를 줄인 렌즈라는 것"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "프레넬이 등대용으로 다시 고안한 것, \"100만 척의 배를 구한 발명품\""
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "아주 얇게 만들면 평평한 시트처럼 만들 수도 있습니다.",
+     "why": "질문의 두께 줄임을 되풀이한다",
+     "direction": "교실에서 화면에 글을 비추던 OHP와 책 읽기 보조 확대판(F1), 신호등(F2) 같은 눈앞의 쓰임 장면으로 바꾼다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "책 읽기 보조 확대판이나 OHP 영사기에도 쓰인다",
+     "scope": {
+      "who": "이 렌즈의 중간 크기 용도",
+      "limit": "유리·플라스틱 제품의 예"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "손에 드는 간단한 돋보기와 신호등에도 쓰인다",
+     "scope": {
+      "who": "이 렌즈의 응용",
+      "limit": "일부 제품. 모든 신호등이 그렇다는 말은 아님"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Fresnel_lens&action=raw",
+     "quote": "to medium (book-reading aids, OHP viewgraph projectors)"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Fresnel_lens&action=raw",
+     "quote": "They are also used in [[traffic light]]s."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "프레넬",
+     "프레스넬",
+     "fresnel"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "모든 신호등·자동차 등에 쓰인다는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 10394,
+   "hash": "5c05e39f4454fd43",
+   "grade": 2,
+   "path": "기술·의학 > 발명·발견 > 산업혁명기 발명",
+   "original": {
+    "question": "영국 서머싯의 켈스턴에 있는 집에 설치된 초기 형태로 거슬러 올라가는 물을 내려 오물을 흘려보내는 위생 설비는 무엇일까요?",
+    "answer": "수세식 변기",
+    "also": [
+     "수세식 화장실",
+     "워터 클로짓",
+     "WC"
+    ],
+    "hint": "발명가 조지프 브라마는 이 설비를 설치하는 일로 경력을 시작했습니다.",
+    "explain": "토머스 크래퍼를 수세식 변기의 발명자로 꼽는 이야기는 잘못 알려진 것입니다. 배설물을 뜻하는 영어 속어 ‘crap’도 그의 이름에서 나왔다는 이야기가 있지만, 이 단어는 배설물을 가리키기 전부터 중세 영어에 있었습니다."
+   },
+   "answerScope": {
+    "kind": "물로 오물을 흘려보내는 위생 설비(변기·화장실)",
+    "mustDistinguish": [
+     "요강·재래식 — 물로 흘려보내지 않는다",
+     "비데 — 몸을 씻는 장치",
+     "소변기 — 소변만 받는다"
+    ],
+    "finalAnswers": [
+     "수세식 변기",
+     "수세식 화장실",
+     "워터 클로짓",
+     "WC",
+     "수세식 변소"
+    ]
+   },
+   "purpose": "화장실에서 냄새가 올라오지 않는 원리를 이해할 수 있다",
+   "rewrite": [
+    "question",
+    "hint",
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q6",
+     "text": "영국 서머싯의 켈스턴에 있는 집에 설치된 초기 형태로 거슬러 올라가는",
+     "why": "연혁이 핵심 앞에 쌓였고 번역 투다",
+     "direction": "켈스턴 연혁을 빼고, 볼일을 본 뒤 물의 힘으로 배수관에 흘려보내는 위생 설비라는 쓰임(F1)을 첫머리에 놓는다",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "발명가 조지프 브라마는 이 설비를 설치하는 일로 경력을 시작했습니다.",
+     "why": "경력 이야기는 답으로 이어지지 않는다",
+     "direction": "버튼을 누르거나 손잡이를 내리고 줄을 당겨 작동시키는 손동작(F2)을 준다",
+     "uses": [
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "토머스 크래퍼를 … 중세 영어에 있었습니다.",
+     "why": "곁가지가 본체보다 길다",
+     "direction": "굽은 관에 고인 물이 하수 냄새를 막는 원리(F3)를 중심에 두고, 1775년 커밍의 특허(F4)를 한 문장 보탠다",
+     "uses": [
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "대소변을 그릇에 받아 물의 힘으로 배수관을 거쳐 다른 곳으로 흘려보낸다",
+     "scope": {
+      "who": "물을 쓰는 이 설비",
+      "limit": "가까운 정화 장치나 공동 처리 시설로 보냄"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "물탱크나 밸브는 보통 버튼을 누르거나 손잡이를 내리거나 레버·줄을 당겨 작동시킨다",
+     "scope": {
+      "who": "요즘의 일반적인 설비",
+      "limit": "수동으로 물을 붓는 방식도 있음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "S·U·J·P 모양의 굽은 관에 물이 고여 하수 가스를 막는다",
+     "scope": {
+      "who": "배관의 굽은 부분(트랩)",
+      "limit": "일반적인 구조. 트랩 없는 설비까지 말하는 것은 아님"
+     },
+     "certainty": "fact",
+     "causal": "고인 물이 유해한 하수 가스를 막는 마개 역할을 한다",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "1775년 알렉산더 커밍은 S자 굽은 관을 넣은 설계로 처음 특허를 냈고, 오늘날 대부분도 비슷한 장치를 쓴다",
+     "scope": {
+      "who": "커밍의 1775년 설계",
+      "limit": "특허 기준의 \"처음\". 발명 자체는 그전의 해링턴 설계가 있었음"
+     },
+     "certainty": "fact",
+     "causal": "물을 관 안에 남겨 하수 가스가 건물로 들어오는 것을 막는다",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Flush_toilet&action=raw",
+     "quote": "then using the force of water to channel it (\"flush\" it) through a [[wikt:drainpipe|drainpipe]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Flush_toilet&action=raw",
+     "quote": "normally operated by the user, by pressing a button, pushing down on a handle, pulling a lever or pulling a chain."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Flush_toilet&action=raw",
+     "quote": "that causes water to collect in the toilet bowl – to hold the waste and act as a seal against noxious [[sewer gas]]es."
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Alexander_Cumming&action=raw",
+     "quote": "Cummings included an [[Trap (plumbing)|S-trap]] (or bend) to retain water permanently within the waste pipe, thus preventing sewer gases from entering buildings."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "수세식",
+     "변기",
+     "변소",
+     "화장실",
+     "WC",
+     "water closet",
+     "클로짓"
+    ],
+    "paraphrase": [
+     "뒷간",
+     "해우소",
+     "측간"
+    ],
+    "claims": [
+     "크래퍼가 발명했다는 말",
+     "해링턴이 발명한 해를 1589년·1596년 가운데 하나로 단정"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9538,
+   "hash": "05df4876244a0557",
+   "grade": 1,
+   "path": "기술·의학 > 발명·발견 > 20세기 이후 발명",
+   "original": {
+    "question": "1975년 코닥에서 휴대용 시제품을 만든 것으로, 필름 대신 사진을 전자 데이터로 저장하는 카메라는 무엇일까요?",
+    "answer": "디지털 카메라",
+    "also": [
+     "디카"
+    ],
+    "hint": "초기 시제품은 흑백 사진을 자기 카세트테이프에 기록했습니다.",
+    "explain": "코닥의 디지털 카메라 시제품은 토스터만 한 크기에 무게가 8파운드였습니다. 1975년 12월, 이 카메라로 첫 사진 한 장을 담는 데 23초가 걸렸습니다."
+   },
+   "answerScope": {
+    "kind": "필름 없이 사진을 전자 데이터로 저장하는 카메라",
+    "mustDistinguish": [
+     "필름 카메라 — 필름에 남긴다",
+     "아날로그 전자 카메라(스틸 비디오) — 아날로그 신호로 기록한다"
+    ],
+    "finalAnswers": [
+     "디지털 카메라",
+     "디카"
+    ]
+   },
+   "purpose": "필름 카메라와 무엇이 다른지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "1975년 코닥의 휴대용 시제품, 필름 대신 전자 데이터로 저장한다는 것"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "시제품의 토스터만 한 크기·8파운드, 1975년 12월 첫 사진에 23초"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "초기 시제품은 흑백 사진을 자기 카세트테이프에 기록했습니다.",
+     "why": "옛 뒷이야기라 답으로 가는 새 장면이 아니다",
+     "direction": "찍자마자 화면에서 보고 마음에 안 들면 지울 수 있다는 손에 익은 장면(F1)을 준다",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "찍은 직후 화면에 사진을 띄워 볼 수 있고, 저장한 사진을 지울 수도 있다",
+     "scope": {
+      "who": "오늘날의 이 카메라",
+      "limit": "일반적인 기능의 설명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Digital_camera&action=raw",
+     "quote": "digital cameras can display images on a screen immediately after being recorded, and store and delete images from stored"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "디지털",
+     "디카",
+     "digital"
+    ],
+    "paraphrase": [
+     "숫자 방식 카메라",
+     "수자식"
+    ],
+    "claims": [
+     "1975년 시제품에 화면이 있었다는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9374,
+   "hash": "756dd33f7d5301ff",
+   "grade": 1,
+   "path": "기술·의학 > 발명·발견 > 산업혁명기 발명",
+   "original": {
+    "question": "눈앞에 두 개의 렌즈를 걸쳐 잘 보이게 하는 물건은 무엇일까요?",
+    "answer": "안경",
+    "also": [],
+    "hint": "베네치아는 무라노의 질 좋은 유리 덕분에 이 물건을 만드는 중심지가 됐습니다.",
+    "explain": "이 물건은 13세기 이탈리아에서 만들어진 것으로 추정됩니다. 남아 있는 기록 가운데에는 스피나라는 사람이 직접 만들어 다른 이들에게 기꺼이 나눠 줬다는 이야기도 있습니다."
+   },
+   "answerScope": {
+    "kind": "눈앞에 렌즈 두 개를 걸쳐 쓰는 시력 보조 기구",
+    "mustDistinguish": [
+     "콘택트렌즈 — 눈에 직접 붙인다",
+     "외알 안경 — 렌즈가 하나",
+     "고글 — 눈 보호용"
+    ],
+    "finalAnswers": [
+     "안경"
+    ]
+   },
+   "purpose": "시력 교정 도구가 얼굴에 어떻게 걸리는지 말할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "눈앞에 렌즈 두 개를 걸쳐 잘 보이게 하는 물건이라는 것"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "13세기 이탈리아 추정, 스피나가 만들어 나눠 줬다는 기록"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "베네치아는 무라노의 질 좋은 유리 덕분에 …",
+     "why": "생산지 역사는 답으로 이어지지 않는다",
+     "direction": "귀에 거는 다리와 코 위에 걸치는 받침(F1·F2)이라는 손에 잡히는 모양으로 바꾼다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "귀에 거는 다리는 1700년대에야 만들어졌다",
+     "scope": {
+      "who": "얼굴에 거는 옆다리",
+      "limit": "지금 익숙한 다리 형태의 발명 시기"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "요즘 것은 코 위에 걸치는 받침 다리가 있어 무게를 받친다",
+     "scope": {
+      "who": "현대의 이 물건",
+      "limit": "일반적인 구조"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Glasses&action=raw",
+     "quote": "The familiar temple arms that hook over a wearer's ears were not invented until the 1700s."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Glasses&action=raw",
+     "quote": "Modern glasses also have a bridge over the [[nose]] for support."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "안경",
+     "돋보기",
+     "glasses",
+     "spectacles"
+    ],
+    "paraphrase": [
+     "눈에 쓰는 거울",
+     "눈거울"
+    ],
+    "claims": [
+     "13세기에 지금 모양의 다리가 있었다는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12957,
+   "hash": "8852f698793d932e",
+   "grade": 3,
+   "path": "기술·의학 > 발명·발견 > 20세기 이후 발명",
+   "original": {
+    "question": "맨 윗장에 글을 써 누르면 아랫장에도 글이 찍히도록 표면을 코팅한 종이는 무엇일까요?",
+    "answer": "노카본지",
+    "also": [
+     "NCR지",
+     "감압지",
+     "감압 복사지",
+     "노카본 용지",
+     "노카본 복사지",
+     "NCR 용지"
+    ],
+    "hint": "영수증이나 청구서처럼 사본이 필요한 양식에 쓰였습니다.",
+    "explain": "노카본지는 눌렸을 때 표면의 작은 염료 캡슐이 터지도록 만들었습니다. 나온 염료가 점토층과 만나면서 아랫장에 글자가 찍힙니다."
+   },
+   "answerScope": {
+    "kind": "먹지 없이 아랫장에 글이 찍히게 코팅한 복사용 종이",
+    "mustDistinguish": [
+     "먹지(카본지) — 사이에 따로 끼우는 검은 종이. 질문에서 \"먹지를 끼우지 않고\"로 가른다",
+     "감열지 — 열로 색이 난다"
+    ],
+    "finalAnswers": [
+     "노카본지",
+     "NCR지",
+     "감압지",
+     "감압 복사지",
+     "노카본 용지",
+     "노카본 복사지",
+     "NCR 용지"
+    ]
+   },
+   "purpose": "여러 장 양식에서 먹지 없이 사본이 생기는 까닭을 이해할 수 있다",
+   "rewrite": [
+    "question",
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "눌리면 작은 염료 캡슐이 터지고 염료가 점토층과 만나 글자가 찍히는 원리"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q3",
+     "text": "맨 윗장에 글을 써 누르면 아랫장에도 글이 찍히도록 표면을 코팅한 종이",
+     "why": "먹지를 밀어낼 말이 없다",
+     "direction": "장 사이에 먹지를 끼우지 않아도 눌러 쓰면 아랫장에 옮겨지게 윗장·아랫장 표면을 코팅했다는 가름(F1·F2)을 넣는다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "영수증이나 청구서처럼 사본이 필요한 양식에 쓰였습니다.",
+     "why": "먹지에도 똑같이 맞는다",
+     "direction": "질문이 먹지를 막은 뒤, 원본과 사본을 흰색·노란색처럼 다른 색 종이로 묶던 모습(F3)과 도트 인쇄기로 두드려도 여러 장이 찍힌다는 것(F4)을 준다",
+     "uses": [
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "먹지를 대신하려고 개발한 코팅 종이로, 따로 먹지를 쓰지 않는다",
+     "scope": {
+      "who": "이 종이",
+      "limit": "먹지의 대안으로 개발"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "전에는 사본을 만들려면 다시 옮겨 적거나 원본과 사본 사이에 먹지를 끼워야 했다",
+     "scope": {
+      "who": "이 종이 이전의 사본 만들기",
+      "limit": "일반적인 방법의 설명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "사본은 흔히 색이 다른 종이였다(예: 손님용 원본은 흰색, 공급자 보관 사본은 노란색)",
+     "scope": {
+      "who": "여러 장 양식의 예",
+      "limit": "\"흔히\"의 예시이며 색 배정은 양식마다 다름"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "hint",
+     "text": "볼펜으로 눌러 쓸 때뿐 아니라 타자기·도트 프린터처럼 때려 찍어도 아랫장에 옮겨진다",
+     "scope": {
+      "who": "이 종이에 압력을 주는 방식",
+      "limit": "때려서 찍는 인쇄기에 한함(잉크젯·레이저는 아님)"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Carbonless_copy_paper&action=raw",
+     "quote": "as an alternative to [[carbon paper]] and is sometimes misidentified as such."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Carbonless_copy_paper&action=raw",
+     "quote": "Previously, to create duplicates, one had to either rewrite documents manually or use carbon paper placed between the original sheet and the copy."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Carbonless_copy_paper&action=raw",
+     "quote": "The copies were often paper of different colors (e.g., white original for customer, yellow copy for supplier's records"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Carbonless_copy_paper&action=raw",
+     "quote": "[[Dot matrix printer|dot-matrix printer]]), the pressure causes the micro-capsules to break and release their dye."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "노카본",
+     "카본",
+     "감압",
+     "NCR",
+     "carbon"
+    ],
+    "paraphrase": [
+     "눌러서 복사되는 종이",
+     "압력에 반응하는 종이"
+    ],
+    "claims": [
+     "먹지보다 손에 덜 묻는다는 말(연 문서에서 확인하지 못함)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9329,
+   "hash": "8540930b698f6d24",
+   "grade": 3,
+   "path": "기술·의학 > 컴퓨터·인터넷 > 인공지능",
+   "original": {
+    "question": "채팅으로 질문을 주고받아 상대가 사람인지 컴퓨터인지 구분할 수 있는지를 보는 검사는 무엇일까요?",
+    "answer": "튜링 검사",
+    "also": [
+     "튜링 테스트",
+     "모방 게임",
+     "튜링 시험"
+    ],
+    "hint": "이 방식을 실제로 겨루는 대회로 뢰브너상이 열렸습니다.",
+    "explain": "앨런 튜링은 이 문제를 세 사람이 하는 놀이로 설명했습니다. 질문을 하는 한 사람이 다른 방에 있는 남성과 여성에게 답을 받아 두 사람을 가려내는 놀이였습니다."
+   },
+   "answerScope": {
+    "kind": "대화로 기계와 사람을 가릴 수 있는지 보는 검사",
+    "mustDistinguish": [
+     "캡차(CAPTCHA) — 컴퓨터가 사람인지 확인하는 문자 인증",
+     "중국어 방 — 검사가 아니라 반론용 사고 실험"
+    ],
+    "finalAnswers": [
+     "튜링 검사",
+     "튜링 테스트",
+     "모방 게임",
+     "튜링 시험",
+     "Turing test"
+    ]
+   },
+   "purpose": "기계가 사람처럼 대화한다는 말을 할 때 무엇을 기준으로 삼았는지 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "채팅으로 질문을 주고받아 사람인지 컴퓨터인지 가릴 수 있는지 보는 검사라는 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "이 방식을 실제로 겨루는 대회로 뢰브너상이 열렸습니다.",
+     "why": "대회 이름은 답으로 이어지지 않는다",
+     "direction": "1950년 논문이 \"기계가 생각할 수 있는가\"라는 물음으로 시작했다는 길(F1)이나 웹의 사람 확인 문자(F2)를 준다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "남성과 여성에게 답을 받아 두 사람을 가려내는 놀이였습니다.",
+     "why": "기계가 들어가는 대목이 빠졌다",
+     "direction": "남녀 가리기 놀이(F3)에서 한쪽 자리를 기계가 맡으면 질문자가 똑같이 자주 틀리는가(F4)로 이어 끝맺는다",
+     "uses": [
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "1950년 논문은 \"기계가 생각할 수 있는가\"라는 물음을 다루자는 말로 시작한다",
+     "scope": {
+      "who": "1950년 논문 「계산 기계와 지능」",
+      "limit": "논문의 도입부"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "웹사이트에서 사람인지 봇인지 가리는 문자 인증(캡차)은 같은 발상을 거꾸로 쓴 것으로 불리기도 한다",
+     "scope": {
+      "who": "CAPTCHA",
+      "limit": "컴퓨터가 검사한다는 점에서 \"거꾸로\"라고 때때로 불림"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "바탕이 된 놀이는 남자와 여자가 다른 방에 있고 손님이 글로 묻고 타자로 친 답을 읽어 누가 누구인지 가리는 것이었다",
+     "scope": {
+      "who": "논문이 끌어 온 놀이",
+      "limit": "놀이의 설명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "그 놀이에서 한 사람(A) 자리를 기계가 맡았을 때, 질문자가 남녀일 때만큼 자주 틀리게 판정할지를 물었다",
+     "scope": {
+      "who": "1950년 논문의 새 질문",
+      "limit": "논문의 제안이며 통과 기준 수치를 정한 것은 아님"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Turing_test&action=raw",
+     "quote": "Can machines [[think]]?"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=CAPTCHA&action=raw",
+     "quote": "CAPTCHAs are sometimes described as [[reverse Turing test]]s."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Turing_test&action=raw",
+     "quote": "a man and a woman go into separate rooms and guests try to tell them apart by writing a series of questions and reading the typewritten answers"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Turing_test&action=raw",
+     "quote": "We now ask the question, \"What will happen when a machine takes the part of A in this game?\" Will the interrogator decide wrongly as often when the game is played like this"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "튜링",
+     "모방",
+     "turing",
+     "imitation"
+    ],
+    "paraphrase": [
+     "흉내 게임",
+     "흉내 내기 시험"
+    ],
+    "claims": [
+     "어떤 프로그램이 검사를 통과했다는 단정"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 1566,
+   "hash": "25e1e1b15421ae7e",
+   "grade": 1,
+   "path": "기술·의학 > 컴퓨터·인터넷 > 하드웨어",
+   "original": {
+    "question": "손으로 밀어 화면의 화살표를 옮기고, 버튼이나 휠로 컴퓨터를 다루는 입력 장치는 무엇일까요?",
+    "answer": "마우스",
+    "also": [
+     "컴퓨터 마우스"
+    ],
+    "hint": "쥐와 닮은 생김새와 꼬리 같은 선에서 이름이 왔을 것으로 봅니다.",
+    "explain": "1968년 엥겔바트의 '모든 시연의 어머니'에서 공개 시연했습니다. 창과 하이퍼텍스트도 함께 선보였습니다."
+   },
+   "answerScope": {
+    "kind": "손으로 밀어 화살표를 움직이는 컴퓨터 입력 장치",
+    "mustDistinguish": [
+     "터치패드 — 손가락으로 면을 문지른다",
+     "트랙볼 — 장치는 두고 공만 굴린다",
+     "트랙포인트 — 자판 가운데 작은 막대"
+    ],
+    "finalAnswers": [
+     "마우스",
+     "컴퓨터 마우스"
+    ]
+   },
+   "purpose": "화면을 가리키고 누르는 조작이 어떻게 시작됐는지 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [
+    "hint"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "손으로 밀어 화살표를 옮기고 버튼·휠로 컴퓨터를 다루는 입력 장치라는 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "leak",
+     "text": "쥐와 닮은 생김새와 꼬리 같은 선에서 …",
+     "why": "영어로 옮기면 답이 나온다",
+     "direction": "동물·이름 이야기를 버리고, 아이콘을 끌어 휴지통에 놓아 지우는 손동작(F1)과 받침판 위에서 굴린다는 쓰임(F2)을 준다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "'모든 시연의 어머니'에서 공개 시연했습니다",
+     "why": "누가 무엇을 했는지 빠졌다",
+     "direction": "1968년 12월 샌프란시스코에서 엥겔바트가 이 장치를 공개 시연했고(F3), 그 장치로 글을 골라 표시하고 창 크기를 바꿨다(F4)로 주어를 세운다. 이 시연의 이름은 뒤에 붙었다(F5)",
+     "uses": [
+      "F3",
+      "F4",
+      "F5"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "파일 그림을 끌어 휴지통 그림 위에 놓아 지우려는 뜻을 나타내는 조작에 쓴다",
+     "scope": {
+      "who": "끌어다 놓기 조작",
+      "limit": "화면 조작의 대표 예. 터치로도 할 수 있음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "공이 달린 방식은 매끄럽게 구르도록 전용 받침판이 필요했다",
+     "scope": {
+      "who": "볼(ball) 방식 제품",
+      "limit": "광학식에는 꼭 필요하지 않음"
+     },
+     "certainty": "fact",
+     "causal": "공이 매끄럽게 구르려면 보통 책상보다 큰 마찰이 필요해서",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "1968년 12월 9일 더글러스 엥겔바트가 샌프란시스코의 학회에서 이 장치를 공개 시연했다",
+     "scope": {
+      "who": "엥겔바트의 시연",
+      "limit": "컴퓨터를 다루는 장치로서의 첫 공개 시연"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "90분 시연 동안 이 장치 시제품으로 화면을 옮겨 다니며 글을 강조 표시하고 창 크기를 바꿨다",
+     "scope": {
+      "who": "1968년 시연",
+      "limit": "그 시연의 내용"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "\"모든 시연의 어머니\"라는 이름은 나중에 붙였고, 창과 하이퍼텍스트도 이때 처음 선보였다",
+     "scope": {
+      "who": "1968년 시연의 별칭과 내용",
+      "limit": "별칭은 소급해 붙은 것"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S5"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Computer_mouse&action=raw",
+     "quote": "a user can drag and drop a picture representing a file onto an image of a trash can, indicating the intention to delete the file."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Computer_mouse&action=raw",
+     "quote": "to roll smoothly the ball requires more friction than common desk surfaces usually provide."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Computer_mouse&action=raw",
+     "quote": "On 9 December 1968, Engelbart publicly demonstrated the mouse"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=The_Mother_of_All_Demos&action=raw",
+     "quote": "Engelbart used his mouse prototype to move around the screen, highlight text, and resize windows."
+    },
+    {
+     "id": "S5",
+     "url": "https://en.wikipedia.org/w/index.php?title=The_Mother_of_All_Demos&action=raw",
+     "quote": "named retroactively"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "마우스",
+     "mouse",
+     "쥐"
+    ],
+    "paraphrase": [
+     "생쥐",
+     "설치류",
+     "꼬리",
+     "찍찍"
+    ],
+    "claims": [
+     "엥겔바트가 혼자 만들었다는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 10771,
+   "hash": "bba8975d6a6e3465",
+   "grade": 3,
+   "path": "기술·의학 > 항공·우주 기술 > 항공기",
+   "original": {
+    "question": "비행기 날개가 공기를 맞는 각도가 한계를 넘어서서 기체를 띄우는 힘이 떨어지는 현상은 무엇일까요?",
+    "answer": "실속",
+    "also": [
+     "스톨",
+     "실속 현상"
+    ],
+    "hint": "천천히 날 때뿐 아니라 어느 속도에서도 이 각도를 넘으면 일어날 수 있습니다.",
+    "explain": "실속이 생겨도 엔진은 계속 작동하고 있을 수 있습니다."
+   },
+   "answerScope": {
+    "kind": "받음각이 한계를 넘어 양력이 줄어드는 비행 현상",
+    "mustDistinguish": [
+     "스핀 — 실속한 날개가 돌며 떨어지는 다음 단계",
+     "난기류 — 공기 흐름이 흔드는 것",
+     "엔진 정지 — 동력이 꺼지는 것"
+    ],
+    "finalAnswers": [
+     "실속",
+     "스톨",
+     "실속 현상"
+    ]
+   },
+   "purpose": "비행기가 왜 갑자기 뜨는 힘을 잃는지와 어떻게 빠져나오는지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "날개가 공기를 맞는 각도가 한계를 넘어 띄우는 힘이 떨어지는 현상이라는 것"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "엔진은 계속 작동할 수 있다는 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "천천히 날 때뿐 아니라 어느 속도에서도 …",
+     "why": "조건을 덧붙인 설명이라 이어지지 않는다",
+     "direction": "닥치기 전에 조종간을 흔들어 알리는 경고 장치(F1)와, 빠져나올 때 오히려 기수를 낮춘다는 대응(F2)을 준다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "스틱 셰이커는 이 현상이 시작되려 할 때 조종간을 흔들어 조종사에게 알린다",
+     "scope": {
+      "who": "스틱 셰이커를 갖춘 항공기",
+      "limit": "장치를 갖춘 기종에 한함"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "빠져나오려면 기수를 낮춰 받음각을 줄이고 속도를 올려 날개 위의 매끄러운 흐름을 되찾는다",
+     "scope": {
+      "who": "고정익기의 조종",
+      "limit": "일반적인 회복 원칙"
+     },
+     "certainty": "fact",
+     "causal": "기수를 낮추면 받음각이 줄어 흐름이 돌아온다",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Stall_(fluid_dynamics)&action=raw",
+     "quote": "is a mechanical device that shakes the pilot's controls to warn of the onset of stall."
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8B%A4%EC%86%8D&action=raw",
+     "quote": "항공기 기수를 낮추어 받음각을 줄이고 대기속도를 높여 날개 위로 매끄러운 공기 흐름이 회복될 때까지 조종하는 것"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "실속",
+     "스톨",
+     "stall"
+    ],
+    "paraphrase": [
+     "속도를 잃",
+     "속력을 잃",
+     "속도 상실"
+    ],
+    "claims": [
+     "속도가 느릴 때만 일어난다는 말",
+     "엔진이 꺼져 생긴다는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 13925,
+   "hash": "ddbc33ea0ec8eb15",
+   "grade": 1,
+   "path": "기술·의학 > 항공·우주 기술 > 항공기",
+   "original": {
+    "question": "비행기에서 비상시에 좌석 위에서 내려오는 장비 중 코와 입을 덮고 숨을 쉬는 데 쓰는 것은 무엇일까요?",
+    "answer": "산소마스크",
+    "also": [],
+    "hint": "기내 안전 안내에서 얼굴 쪽으로 당겨 쓰는 모습을 보여 줍니다.",
+    "explain": "대부분의 비행기에서는 산소마스크를 당기면 연결된 끈이 핀을 뽑아 산소가 나오기 시작합니다. 큰 압축 용기를 싣는 부담을 덜려고 화학 반응으로 산소를 만드는 여객기가 많습니다."
+   },
+   "answerScope": {
+    "kind": "비상시 좌석 위에서 내려오는 호흡용 마스크",
+    "mustDistinguish": [
+     "구명조끼 — 물에 뜨는 장비",
+     "방독면·방연 마스크 — 연기·가스를 거른다"
+    ],
+    "finalAnswers": [
+     "산소마스크"
+    ]
+   },
+   "purpose": "기내 감압 때 무엇을 어떤 순서로 해야 하는지 말할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "비상시 좌석 위에서 내려와 코와 입을 덮고 숨 쉬는 장비라는 것"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "당기면 끈이 핀을 뽑아 나오기 시작하는 것, 화학 반응으로 만드는 여객기가 많다는 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "기내 안전 안내에서 얼굴 쪽으로 당겨 쓰는 모습을 보여 줍니다.",
+     "why": "질문의 모습을 다시 말하고 당기는 대목은 해설과 겹친다",
+     "direction": "안내에서 아이 등 도움이 필요한 사람과 함께면 자기 것부터 착용하라고 하는 순서(F1)를 준다. 모자라면 감압 때 나온다는 상황(F2)을 덧붙인다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "아이나 도움이 필요한 사람과 함께라면 내 것을 먼저 착용한 뒤 상대를 돕는다",
+     "scope": {
+      "who": "여객기 승객 안전 안내",
+      "limit": "캐나다 정부 안내 기준"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "객실 압력이 떨어지면 대부분의 여객기에서 이 마스크가 자동으로 앞에 나타난다",
+     "scope": {
+      "who": "대부분의 상업 여객기",
+      "limit": "감압 상황"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://travel.gc.ca/en/air/in-flight-safety",
+     "quote": "secure your mask first, and then help the other person."
+    },
+    {
+     "id": "S2",
+     "url": "https://travel.gc.ca/en/air/in-flight-safety",
+     "quote": "In the event of decompression, an oxygen mask will automatically appear in front of you in most commercial aircraft."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "산소",
+     "마스크",
+     "oxygen",
+     "mask"
+    ],
+    "paraphrase": [
+     "O2"
+    ],
+    "claims": [
+     "모든 비행기에 있다는 말",
+     "주머니가 부풀어야 나온다는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6555,
+   "hash": "cccf4a4a82d1925f",
+   "grade": 3,
+   "path": "기술·의학 > 컴퓨터·인터넷 > 하드웨어",
+   "original": {
+    "question": "검은 상자 같은 몸체와 키보드 가운데 빨간 트랙포인트로 유명한 IBM의 업무용 노트북 상품군은 무엇일까요?",
+    "answer": "씽크패드",
+    "also": [
+     "싱크패드",
+     "ThinkPad",
+     "IBM 씽크패드",
+     "IBM 싱크패드"
+    ],
+    "hint": "겉모양은 일본의 전통 도시락에서 착안했습니다.",
+    "explain": "이름은 IBM이 고객과 직원에게 나눠 주던 작은 수첩에서 나왔습니다. 수첩을 주머니에 넣고 다니던 직원 데니 웨인라이트가 제안했습니다."
+   },
+   "answerScope": {
+    "kind": "IBM이 내놓은 업무용 노트북 상품군 이름",
+    "mustDistinguish": [
+     "아이디어패드 — 레노버의 일반 소비자용 상품군",
+     "IBM PC — 노트북 상품군 이름이 아니다"
+    ],
+    "finalAnswers": [
+     "씽크패드",
+     "싱크패드",
+     "ThinkPad",
+     "IBM 씽크패드",
+     "IBM 싱크패드"
+    ]
+   },
+   "purpose": "빨간 막대 조작기를 단 업무용 노트북의 계보를 말할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "검은 상자 같은 몸체와 빨간 트랙포인트의 IBM 업무용 노트북 상품군이라는 것"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "고객·직원에게 주던 작은 수첩에서 온 이름, 데니 웨인라이트의 제안"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "겉모양은 일본의 전통 도시락에서 착안했습니다.",
+     "why": "디자인 뒷이야기라 이어지지 않는다",
+     "direction": "2005년부터 레노버가 이어서 만든다는 길(F1)을 앞세우고, 국제우주정거장에서 오랫동안 유일하게 인증된 노트북이었다는 장면(F2)을 덧붙일 수 있다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "2005년 IBM이 PC 사업을 넘긴 뒤로는 레노버가 이 상품군을 만든다",
+     "scope": {
+      "who": "이 노트북 상품군",
+      "limit": "2005년 매각, 2006년 초부터 전 기종을 레노버가 제조"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "우주에서 쓰였고, 여러 해 동안 국제우주정거장에서 쓰도록 인증된 유일한 노트북이었다",
+     "scope": {
+      "who": "이 상품군",
+      "limit": "\"여러 해 동안\"의 과거 사실. 지금도 유일하다는 뜻이 아님"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=ThinkPad&action=raw",
+     "quote": "IBM sold its [[Acquisition of the IBM PC business by Lenovo|PC business]], including the ThinkPad brand, to [[Lenovo]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=ThinkPad&action=raw",
+     "quote": "were the only laptops certified for use on the [[International Space Station]] (ISS)."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "씽크",
+     "싱크",
+     "think",
+     "패드",
+     "pad"
+    ],
+    "paraphrase": [
+     "생각 수첩",
+     "생각하는 판"
+    ],
+    "claims": [
+     "지금도 우주정거장에서 유일하다는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12533,
+   "hash": "cce7ad34bb5082dc",
+   "grade": 3,
+   "path": "기술·의학 > 컴퓨터·인터넷 > 인공지능",
+   "original": {
+    "question": "사람의 판단과 학습을 컴퓨터로 구현하려는 연구에 투자와 관심이 함께 줄어드는 시기를 무엇이라고 할까요?",
+    "answer": "AI 겨울",
+    "also": [
+     "인공지능의 겨울",
+     "AI윈터",
+     "AI의 겨울"
+    ],
+    "hint": "이 말은 1984년 미국의 관련 학회 연례 회의에서 공개 토론 주제로 처음 등장했습니다.",
+    "explain": "AI 겨울의 배경에는 연구가 어디까지 갈 수 있는지에 대한 회의가 있었습니다. 1969년 출간된 《퍼셉트론》이 초기 신경망 모형으로 할 수 있는 일의 한계를 강조한 것도 그 모형에 대한 주류 연구가 멈춘 이유 가운데 하나였습니다."
+   },
+   "answerScope": {
+    "kind": "인공지능 연구의 투자·관심이 줄어드는 시기를 가리키는 비유적 이름",
+    "mustDistinguish": [
+     "AI 붐 — 반대로 투자가 몰리는 시기",
+     "하이프 사이클 — 과열과 실망의 전체 곡선"
+    ],
+    "finalAnswers": [
+     "AI 겨울",
+     "인공지능의 겨울",
+     "AI윈터",
+     "AI의 겨울",
+     "AI winter"
+    ]
+   },
+   "purpose": "인공지능 열풍이 식었던 때가 있었음을 알고 지금의 과열론을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "사람의 판단·학습을 컴퓨터로 구현하는 연구에 투자와 관심이 함께 줄어드는 시기라는 것"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "연구의 한계에 대한 회의, 1969년 《퍼셉트론》과 신경망 연구 정체"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "이 말은 1984년 … 공개 토론 주제로 처음 등장했습니다.",
+     "why": "처음 쓰인 해와 자리는 이어지지 않는다",
+     "direction": "기대가 부풀었다가 실망과 삭감이 오고 몇 해 뒤 관심이 되살아나는 흐름이 되풀이됐다는 그림(F1)을 주고, 1970년대와 1980년대 말의 두 큰 시기(F2)를 덧붙인다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이 분야는 과열된 기대 뒤에 실망·비판·자금 삭감이 오고, 몇 년에서 몇십 년 뒤 관심이 되살아나는 일을 여러 번 겪었다",
+     "scope": {
+      "who": "인공지능 연구 분야",
+      "limit": "역사 전체의 요약"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "큰 시기는 대략 1974~1980년과 1987~2000년 두 번이다",
+     "scope": {
+      "who": "인공지능 연구",
+      "limit": "대략의 구분이며 작은 사례는 더 있음"
+     },
+     "certainty": "estimate",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=AI_winter&action=raw",
+     "quote": "followed by disappointment and criticism, followed by funding cuts, followed by renewed interest years or even decades later."
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=AI_%EA%B2%A8%EC%9A%B8&action=raw",
+     "quote": "대략 1974~1980년과 1987~2000년에 두 번의 주요 겨울이 있었고"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "겨울",
+     "winter",
+     "윈터"
+    ],
+    "paraphrase": [
+     "추운",
+     "계절",
+     "얼어붙",
+     "빙하기",
+     "한파",
+     "동면",
+     "날씨"
+    ],
+    "claims": [
+     "1984년에 말이 생겨 첫 시기가 그때였다는 말"
+    ]
+   },
+   "short": [
+    "hint — 이름이 비유라 이름 쪽 직접 단서(계절·날씨)는 모두 답을 샌다. 흐름과 시기 장면만 남는다"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 9394,
+   "hash": "de3e4789cca4f4b5",
+   "grade": 1,
+   "path": "기술·의학 > 발명·발견 > 산업혁명기 발명",
+   "original": {
+    "question": "얇고 잘 늘어나는 주머니 안에 공기나 헬륨을 넣어 부풀리는 물건은 무엇일까요?",
+    "answer": "풍선",
+    "also": [
+     "고무풍선"
+    ],
+    "hint": "안에 넣은 헬륨은 소재의 아주 작은 구멍으로도 빠져나갑니다.",
+    "explain": "초기에는 말린 동물의 방광을 쓰기도 했습니다. 마이클 패러데이가 1824년에 만든 고무 제품의 첫 쓰임새는 파티 장식이 아니라 여러 기체를 실험하는 일이었습니다."
+   },
+   "answerScope": {
+    "kind": "공기나 헬륨을 넣어 부풀리는 얇은 주머니",
+    "mustDistinguish": [
+     "튜브 — 물놀이·타이어용",
+     "기구(열기구) — 사람이 타는 큰 것"
+    ],
+    "finalAnswers": [
+     "풍선",
+     "고무풍선"
+    ]
+   },
+   "purpose": "고무 풍선이 장난감이 되기 전 실험 도구였다는 것을 말할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "얇고 잘 늘어나는 주머니에 공기·헬륨을 넣어 부풀리는 물건이라는 것"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "넣은 헬륨이 소재의 작은 구멍으로 빠진다는 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "1824년에 만든 고무 제품의 첫 쓰임새",
+     "why": "어떤 제품인지 흐리다",
+     "direction": "1824년 패러데이가 만든 것이 \"고무 풍선\"임을 문장에 밝히고(F1) 여러 기체를 실험하려고 만들었다로 잇는다. 동물 방광 이야기(F2)는 살린다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "고무로 된 것은 1824년 마이클 패러데이가 여러 기체를 실험하는 과정에서 만들었고 실험실에서 쓰려는 것이었다",
+     "scope": {
+      "who": "패러데이의 고무 주머니",
+      "limit": "1824년 실험실 용도"
+     },
+     "certainty": "fact",
+     "causal": "실험실에서 기체를 다루려고 만들었다",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "초기 것 가운데에는 돼지 오줌보 같은 동물의 방광을 말려 만든 것이 있었다",
+     "scope": {
+      "who": "초기 형태 일부",
+      "limit": "전부가 아니라 일부"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%92%8D%EC%84%A0&action=raw",
+     "quote": "고무 풍선은 1824년 [[마이클 패러데이]]가 다양한 기체를 실험하는 과정에서 발명했다. 그는 이를 실험실에서 사용하기 위해 발명했다."
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%92%8D%EC%84%A0&action=raw",
+     "quote": "초기 풍선 중 일부는 [[돼지 오줌보]]와 같은 동물의 [[방광]]을 말려 만들었다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "풍선",
+     "balloon"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "패러데이가 파티용으로 만들었다는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 10942,
+   "hash": "faac134bd1b30e89",
+   "grade": 2,
+   "path": "문화·예술 > 세계 문학 > 시·희곡",
+   "original": {
+    "question": "연극에서 무대에 홀로 있는 인물이 자기 생각을 소리 내어 말하는 대사는 무엇일까요?",
+    "answer": "독백",
+    "also": [
+     "모놀로그"
+    ],
+    "hint": "희곡이나 영화뿐 아니라 시에서도 볼 수 있습니다.",
+    "explain": "독백은 인물의 말에 암시를 담는 데에도 쓰입니다."
+   },
+   "answerScope": {
+    "kind": "한 인물이 혼자 말하는 대사",
+    "mustDistinguish": [
+     "방백 — 다른 인물이 있는데 들리지 않는 것으로 치는 짧은 말",
+     "대화 — 두 사람 이상이 주고받는 말",
+     "내레이션 — 화면 밖 설명"
+    ],
+    "finalAnswers": [
+     "독백",
+     "모놀로그"
+    ]
+   },
+   "purpose": "연극 장면에서 인물이 혼자 말하는 대목을 가리켜 말할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "무대에 홀로 있는 인물이 자기 생각을 소리 내어 말하는 대사라는 것"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "인물의 말에 암시를 담는 데 쓰인다는 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "희곡이나 영화뿐 아니라 시에서도 볼 수 있습니다.",
+     "why": "매체 범위일 뿐 새 장면이 없다",
+     "direction": "햄릿의 \"죽느냐 사느냐\" 대목(F1)을 대표 보기로 준다. 연기 오디션의 평가 과제(F2)를 덧붙일 수 있다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "햄릿의 \"To be, or not to be\"는 혼자 있거나 아무도 안 본다고 여길 때 속생각을 말하는 대사의 대표 예다",
+     "scope": {
+      "who": "셰익스피어 「햄릿」의 대목",
+      "limit": "영어 문서는 soliloquy(혼잣말)의 예로 듦. 일부 비평가는 진짜 혼잣말인지 따짐"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "연기 훈련이나 오디션에서 핵심 평가 요소로 여겨진다",
+     "scope": {
+      "who": "연극·영화의 연기 훈련",
+      "limit": "일반적인 평가"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Soliloquy&action=raw",
+     "quote": "Notable examples include [[Prince Hamlet|Hamlet]]'s \"[[To be, or not to be]]\" speech, which reflects on life and death"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8F%85%EB%B0%B1&action=raw",
+     "quote": "모놀로그는 연기 훈련이나 오디션에서도 핵심적인 평가 요소로 간주된다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "독백",
+     "모놀로그",
+     "monologue"
+    ],
+    "paraphrase": [
+     "혼잣말",
+     "혼자 하는 말",
+     "홀로 말"
+    ],
+    "claims": [
+     "햄릿 대사가 방백이라는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 537,
+   "hash": "2a284b38b4bca3b9",
+   "grade": 3,
+   "path": "문화·예술 > 만화·웹툰 > 만화 용어·형식",
+   "original": {
+    "question": "캐릭터의 비례를 일부러 과장하는 표현으로, 머리가 키의 절반쯤인 '슈퍼' 형태도 있는 기법은 무엇일까요?",
+    "answer": "데포르메",
+    "also": [
+     "데포르메 기법",
+     "데포르메이션",
+     "디포르메"
+    ],
+    "hint": "원래 인물보다 세부를 줄이고, 어떤 부분은 단순하게 다른 부분은 과장합니다.",
+    "explain": "이 그림체에서는 독특한 머리 모양이나 소품처럼 캐릭터를 알아보게 하는 특징이 더 도드라집니다."
+   },
+   "answerScope": {
+    "kind": "비례를 일부러 과장·단순화하는 그림 기법",
+    "mustDistinguish": [
+     "캐리커처 — 특정 인물의 특징을 과장한 그림",
+     "치비/SD — 그 기법으로 그린 작은 캐릭터 양식"
+    ],
+    "finalAnswers": [
+     "데포르메",
+     "데포르메 기법",
+     "데포르메이션",
+     "디포르메",
+     "데포르마시옹"
+    ]
+   },
+   "purpose": "만화·게임의 작고 머리 큰 캐릭터가 어떤 표현인지 말할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "비례를 일부러 과장하는 기법, 머리가 키의 절반쯤인 \"슈퍼\" 형태도 있다는 것"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "머리 모양·소품처럼 알아보게 하는 특징이 도드라진다는 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "원래 인물보다 세부를 줄이고, 어떤 부분은 단순하게 …",
+     "why": "비례 과장을 다시 풀었을 뿐이다",
+     "direction": "작고 통통한 몸, 뭉툭한 팔다리, 커다란 눈과 작은 코(F1)라는 눈에 보이는 모습에, 귀여워 상품·광고에 쓰인다(F2)를 덧붙인다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이렇게 그린 일본식 작은 캐릭터는 작고 통통한 몸, 뭉툭한 팔다리, 큰 눈, 작은 코와 적은 세부가 보통이다",
+     "scope": {
+      "who": "치비/SD 양식",
+      "limit": "애니·만화의 전형. 기법 전체가 아니라 이 양식"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "귀엽게 여겨져 광고에 쓰기 좋다",
+     "scope": {
+      "who": "치비 양식",
+      "limit": "문서의 평가"
+     },
+     "certainty": "claim",
+     "causal": "귀엽게 여겨지기 때문에 광고에 쓰기 좋다",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Chibi_(style)&action=raw",
+     "quote": "typically small and chubby with stubby limbs, oversized eyes, oversized heads, tiny noses, tiny bodies, and minimal detail."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Chibi_(style)&action=raw",
+     "quote": "With it being widely regarded as cute, the chibi style allows for easy advertisement"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "데포르메",
+     "데포르",
+     "디포르메",
+     "deform",
+     "déform"
+    ],
+    "paraphrase": [
+     "변형 기법",
+     "일그러",
+     "왜곡"
+    ],
+    "claims": [
+     "모든 만화가 이 비례를 쓴다는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 7467,
+   "hash": "996ade4683cbece1",
+   "grade": 2,
+   "path": "문화·예술 > 세계 문학 > 동아시아 문학",
+   "original": {
+    "question": "초고를 다시 읽으며 고쳐 다듬는 글쓰기의 마지막 단계를 무엇이라고 할까요?",
+    "answer": "퇴고",
+    "also": [
+     "추고"
+    ],
+    "hint": "당나라 시인 가도가 시구의 ‘밀다’와 ‘두드리다’ 중 어느 글자를 쓸지 고민한 일화에서 나온 말입니다.",
+    "explain": "고민에 잠긴 가도는 한유의 행차를 침범한 혐의로 끌려갔습니다. 한유는 ‘민다’보다 ‘두드린다’가 좋겠다고 했습니다."
+   },
+   "answerScope": {
+    "kind": "쓴 글을 다시 읽으며 고쳐 다듬는 일",
+    "mustDistinguish": [
+     "교정 — 맞춤법·오탈자를 바로잡는 일",
+     "초고 — 처음 쓴 원고"
+    ],
+    "finalAnswers": [
+     "퇴고",
+     "추고",
+     "고쳐쓰기",
+     "고퇴"
+    ]
+   },
+   "purpose": "글을 다듬는 일을 가리키는 말이 어디서 왔는지 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "초고를 다시 읽으며 고쳐 다듬는 마지막 단계라는 것"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "당나라 시인 가도가 밀다·두드리다 중 어느 글자를 쓸지 고민한 일화에서 온 말이라는 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "고민에 잠긴 가도는 한유의 행차를 침범한 혐의로 끌려갔습니다",
+     "why": "전하는 고사를 확인된 사실처럼 썼다",
+     "direction": "고민하다 한유의 행차에 잘못 들어갔고(F1) 한유가 두드린다를 권해 정했다(F2)는 흐름을 \"~라고 전해집니다\"로 맺는다. \"혐의로 끌려갔다\"는 빼고 쓴다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "가도는 나귀를 타고 글자를 고르는 데 빠져 있다가 한유의 행차 대열에 잘못 들어갔다고 전한다",
+     "scope": {
+      "who": "가도의 일화",
+      "limit": "전설로 전하는 이야기"
+     },
+     "certainty": "legend",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "한유를 만나 그의 조언으로 \"두드릴 고(敲)\"로 정했다는 데서 말이 유래했다",
+     "scope": {
+      "who": "표준국어대사전이 적은 유래",
+      "limit": "사전이 적은 유래담"
+     },
+     "certainty": "legend",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://zh.wikipedia.org/w/index.php?title=%E8%B4%BE%E5%B2%9B&action=raw",
+     "quote": "传说他在驴背上苦思“鸟宿池边树，僧敲月下门”两句，反复斟酌用推还是用敲字，以至错入了[[韩愈]]的仪仗。"
+    },
+    {
+     "id": "S2",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%ED%87%B4%EA%B3%A0",
+     "quote": "한유(韓愈)를 만나 그의 조언으로 ‘敲’로 결정하였다는 데에서 유래한다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "퇴고",
+     "추고",
+     "고퇴",
+     "고쳐쓰기",
+     "推敲"
+    ],
+    "paraphrase": [
+     "고쳐 쓰기",
+     "다듬기"
+    ],
+    "claims": [
+     "가도가 혐의로 끌려가거나 처벌받았다는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 3340,
+   "hash": "baf0ecacc86b0649",
+   "grade": 3,
+   "path": "문화·예술 > 세계 문학 > 동아시아 문학",
+   "original": {
+    "question": "민중의 고단한 삶을 시로 그려 '시성'이라 불리고, 작품은 '시사'라고도 불린 중국 시인은 누구일까요?",
+    "answer": "두보",
+    "also": [
+     "두푸",
+     "두자미"
+    ],
+    "hint": "이백과 함께 두 사람을 묶어 '이두'라고 일컫습니다.",
+    "explain": "마쓰오 바쇼는 '오쿠노 호소미치'에서 자신의 하이쿠 앞에 이 시인의 '춘망' 첫 두 줄을 인용했습니다."
+   },
+   "answerScope": {
+    "kind": "당나라 시인의 이름",
+    "mustDistinguish": [
+     "이백 — 시선, 낭만적 시풍",
+     "백거이 — 평이한 시풍의 중당 시인"
+    ],
+    "finalAnswers": [
+     "두보",
+     "두푸",
+     "두자미",
+     "두소릉",
+     "두공부",
+     "소릉",
+     "소릉야로"
+    ]
+   },
+   "purpose": "전란 속 백성의 삶을 그린 당나라 시를 말할 때 누구의 것인지 알 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "hint"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "민중의 고단한 삶을 그려 시성·시사로 불린 중국 시인이라는 것"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "바쇼가 '오쿠노 호소미치'에서 이 시인의 '춘망' 첫 두 줄을 인용한 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "leak",
+     "text": "이백과 함께 두 사람을 묶어 '이두'라고 일컫습니다.",
+     "why": "둘째 글자가 정답 첫 글자다",
+     "direction": "묶음 호칭을 버리고, 청두에 지은 초가집(F1)과 안사의 난으로 떠돌며 쓴 것(F2)을 준다. 이백과 벗이었다는 것(F3)도 쓸 수 있다",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "청두에서 살던 초가집을 되살린 곳이 지금 이름난 관광지다",
+     "scope": {
+      "who": "청두의 옛 초가집",
+      "limit": "복원한 것"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "755년 일어난 안녹산의 난(안사의 난)으로 가족과 함께 삶터를 잃고 떠돌았고, 이 일이 뒤의 글에 큰 영향을 주었다",
+     "scope": {
+      "who": "이 시인과 가족",
+      "limit": "755년 이후의 생애"
+     },
+     "certainty": "fact",
+     "causal": "난리가 터전을 빼앗았고 이후의 글을 크게 좌우했다",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "744년 가을 이백을 만나 벗이 됐다",
+     "scope": {
+      "who": "두 시인",
+      "limit": "744년의 만남"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Du_Fu&action=raw",
+     "quote": "Many of his poems from this period are peaceful depictions of life in his simple thatched cottage, a [[Du Fu Thatched Cottage|reconstruction]] of which is now a popular tourist attraction."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Du_Fu&action=raw",
+     "quote": "displaced him and his family and shaped much of his later writing."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Du_Fu&action=raw",
+     "quote": "In the autumn of 744, he met [[Li Bai]] (Li Po), and the two poets became friends."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "두보",
+     "두푸",
+     "두자미",
+     "소릉",
+     "두공부",
+     "이두",
+     "杜"
+    ],
+    "paraphrase": [
+     "팥",
+     "콩",
+     "두부"
+    ],
+    "claims": [
+     "이백이 이 시인을 똑같이 많이 읊었다는 말"
+    ]
+   },
+   "short": []
+  }
+ ]
+}
