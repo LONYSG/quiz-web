@@ -1,0 +1,2288 @@
+{
+ "done": true,
+ "rev": "r4",
+ "batch": "handoff-02",
+ "cards": [
+  {
+   "rev": "r4",
+   "id": 6996,
+   "hash": "e16e5c0c8c4de5b4",
+   "grade": 2,
+   "path": "기술·의학 > 의학·건강 상식 > 응급처치",
+   "original": {
+    "question": "숨을 지나치게 빠르고 깊게 쉬며, 손끝과 입 주위가 저리고 손이 오그라들 수 있는 증후군은 무엇일까요?",
+    "answer": "과호흡 증후군",
+    "also": [
+     "과호흡",
+     "과환기 증후군",
+     "과호흡증"
+    ],
+    "hint": "공기가 모자란 듯 느껴지지만 실제로는 산소가 정상에 가깝고 이산화탄소가 너무 적은 상태입니다.",
+    "explain": "종이봉투를 대고 숨 쉬게 하는 처치는 1951년 알렉산더 윈터가 발표했습니다. 천식이나 심장마비를 잘못 판단할 위험 때문에 현재는 권하지 않습니다."
+   },
+   "answerScope": {
+    "kind": "증후군 이름",
+    "mustDistinguish": [
+     "천식 · 심장마비 — 이산화탄소가 늘면 나빠지는 다른 병"
+    ],
+    "finalAnswers": [
+     "과호흡 증후군",
+     "과호흡",
+     "과환기 증후군",
+     "과호흡증",
+     "과다호흡 증후군",
+     "과다호흡",
+     "과다호흡증"
+    ]
+   },
+   "purpose": "이 답을 알면 숨을 몰아쉬는 사람에게 옛 종이봉투 처치를 함부로 하지 않는 까닭을 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "빠르고 깊은 호흡, 손끝과 입 주위 저림, 손이 오그라드는 모습"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "공기가 모자란 느낌과 실제 산소 · 이산화탄소 상태의 어긋남"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "천식이나 심장마비를 잘못 판단할 위험",
+     "why": "천식·심장마비를 과호흡으로 잘못 알 위험이라는 뜻인데 천식 자체를 잘못 판단한다는 말로 읽힘",
+     "direction": "원문 두 문장의 틀을 살리고, 둘째 문장은 천식이나 심장마비를 이 증후군으로 착각할 수 있어서라는 뜻이 분명하게(F2). 첫 문장의 1951년 발표는 F1.",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "종이봉투에 대고 다시 숨 쉬게 하는 전통 처치는 뉴욕의 의사 알렉산더 윈터가 고안했고 1951년 미국의학협회지에 발표됐다",
+     "scope": {
+      "who": "알렉산더 윈터의 종이봉투 처치",
+      "limit": "1951년 발표. 최초 발표라고는 하지 않는다"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "천식과 심장마비 같은 다른 병이 과호흡과 헷갈릴 수 있고, 이 병들은 이산화탄소가 늘면 나빠지므로 대부분의 의학 연구가 종이봉투 사용을 권하지 않는다",
+     "scope": {
+      "who": "종이봉투 처치를 받는 사람",
+      "limit": "대부분의 의학 연구의 권고"
+     },
+     "certainty": "fact",
+     "causal": "다른 병과 헷갈릴 수 있고 그 병은 이산화탄소가 늘면 나빠지기 때문",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Hyperventilation_syndrome&action=raw",
+     "quote": "published in the Journal of the American Medical Association in 1951"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Hyperventilation_syndrome&action=raw",
+     "quote": "Because other medical conditions can be confused with hyperventilation, namely [[asthma]] and [[Myocardial infarction|heart attacks]], most medical studies advise against using a paper bag since these conditions worsen when CO<sub>2</sub> levels increase."
+    }
+   ],
+   "forbidden": {
+    "words": [],
+    "paraphrase": [],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 7320,
+   "hash": "0778803d1e3f9ff5",
+   "grade": 3,
+   "path": "기술·의학 > 재료·건설 기술 > 플라스틱·신소재",
+   "original": {
+    "question": "그래핀 한 장을 말아 속이 빈 원통으로 만든 꼴로 볼 수 있는 신소재입니다. 무게 대비 강도가 매우 높은 이 물질은 무엇일까요?",
+    "answer": "탄소나노튜브",
+    "also": [
+     "CNT",
+     "카본 나노튜브"
+    ],
+    "hint": "일부 야구방망이나 골프채의 소재에도 소량 들어갑니다.",
+    "explain": "발견은 흔히 1991년 NEC의 이지마 스미오에게 돌립니다. 하지만 1952년 소련 연구진도 선명한 사진을 실었으며, 러시아어 논문과 냉전기의 접근 제한 탓에 거의 주목받지 못했습니다."
+   },
+   "answerScope": {
+    "kind": "탄소 소재 이름",
+    "mustDistinguish": [
+     "탄소섬유 — 속이 빈 그래핀 원통이 아니다",
+     "풀러렌 — 공 모양",
+     "그래핀 — 말지 않은 판"
+    ],
+    "finalAnswers": [
+     "탄소나노튜브",
+     "CNT",
+     "카본 나노튜브",
+     "시엔티"
+    ]
+   },
+   "purpose": "이 답을 알면 배터리나 신소재 뉴스에 나오는 가느다란 탄소 관이 무엇인지 이해할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "그래핀 한 장을 만 속 빈 원통, 무게 대비 높은 강도"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "",
+     "why": "야구방망이 · 골프채 소재는 탄소섬유 같은 이웃 소재에도 똑같이 맞는다",
+     "direction": "야구방망이 · 골프채 대신 눈에 그려지는 굵기와 쓰임으로: 머리카락 굵기와의 견줌(F1)에, 리튬이온 전지 전극에 조금 섞는다(F2) 또는 우주 엘리베이터 줄 후보(F3).",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "발견은 흔히 1991년 NEC의 이지마 스미오에게 돌립니다",
+     "why": "공을 돌린다는 말에서 공이 빠진 번역 투",
+     "direction": "1991년 이지마를 발견자로 흔히 꼽는다(F4)는 말을 빠짐없는 우리말로. 1952년 소련 사진(F5)과 주목받지 못한 까닭(F6)은 그대로.",
+     "uses": [
+      "F4",
+      "F5",
+      "F6"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "벽이 한 겹인 것은 지름이 0.5~2나노미터쯤으로 사람 머리카락 굵기의 10만분의 1 정도다",
+     "scope": {
+      "who": "단일벽인 것",
+      "limit": "단일벽에만 맞는 수치"
+     },
+     "certainty": "estimate",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "리튬이온 전지에서 여러 겹짜리 가루를 1% 안팎으로 활물질에 섞어 전극에 쓴다",
+     "scope": {
+      "who": "여러 겹(다중벽)인 것",
+      "limit": "일부 전지 전극"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "일본 오바야시가 2012년 이 소재로 2050년까지 우주 엘리베이터를 지을 수 있다고 발표했다",
+     "scope": {
+      "who": "오바야시의 구상",
+      "limit": "회사의 주장일 뿐 지어지지 않았다"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "대중 · 학술 문헌의 상당수가 1991년 NEC의 이지마 스미오를 발견자로 꼽는다",
+     "scope": {
+      "who": "이지마 스미오",
+      "limit": "흔히 그렇게 꼽힌다는 말"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "1952년 소련의 라두시케비치와 루캬노비치가 지름 50나노미터 관의 선명한 사진을 발표했다",
+     "scope": {
+      "who": "소련 연구진",
+      "limit": "1952년 논문"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S5"
+    },
+    {
+     "id": "F6",
+     "role": "explain",
+     "text": "이 발견은 논문이 러시아어였고 냉전 동안 서방 과학자가 소련 문헌을 보기 어려워 거의 주목받지 못했다",
+     "scope": {
+      "who": "1952년 논문",
+      "limit": "냉전기 서방 과학계"
+     },
+     "certainty": "fact",
+     "causal": "러시아어 논문이었고 냉전기에 서방의 접근이 제한됐기 때문",
+     "sourceId": "S6"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Carbon_nanotube&action=raw",
+     "quote": "have diameters around 0.5–2.0 [[nanometer|nanometres]], about a 100,000th the width of a human hair."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Potential_applications_of_carbon_nanotubes&action=raw",
+     "quote": "In these batteries, small amounts of MWNT powder are blended with active materials and a polymer binder"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Space_elevator&action=raw",
+     "quote": "In 2012, the [[Obayashi Corporation]] announced that it could build a space elevator by 2050 using carbon nanotube technology."
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Carbon_nanotube&action=raw",
+     "quote": "A large percentage of academic and popular literature attributes the discovery"
+    },
+    {
+     "id": "S5",
+     "url": "https://en.wikipedia.org/w/index.php?title=Carbon_nanotube&action=raw",
+     "quote": "published clear images of 50-nanometre diameter tubes"
+    },
+    {
+     "id": "S6",
+     "url": "https://en.wikipedia.org/w/index.php?title=Carbon_nanotube&action=raw",
+     "quote": "This discovery was largely unnoticed, as the article was published in Russian, and Western scientists' access to Soviet press was limited during the [[Cold War]]."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "나노",
+     "튜브",
+     "CNT"
+    ],
+    "paraphrase": [
+     "탄소 원통",
+     "탄소로 만든 관"
+    ],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 247,
+   "hash": "e3c0f59e8a4d9b1d",
+   "grade": 2,
+   "path": "기술·의학 > 항공·우주 기술 > 로켓·발사체",
+   "original": {
+    "question": "설계·제작·시험 전 과정을 한국 기술로 개발하고, 2022년 6월 처음 궤도 진입에 성공한 발사체는 무엇일까요?",
+    "answer": "누리호",
+    "also": [
+     "KSLV-II",
+     "KSLV-2",
+     "누리",
+     "한국형 발사체"
+    ],
+    "hint": "3단으로 이뤄지며, 1단에는 KRE-075 엔진 네 개를 씁니다.",
+    "explain": "누리호 개발에는 2조 원이 들었습니다. 앞선 나로호 예산 5천억 원의 네 배입니다."
+   },
+   "answerScope": {
+    "kind": "한국 우주 발사체 이름",
+    "mustDistinguish": [
+     "나로호(KSLV-I) — 2013년까지의 앞선 발사체"
+    ],
+    "finalAnswers": [
+     "누리호",
+     "KSLV-II",
+     "KSLV-2",
+     "누리",
+     "한국형 발사체"
+    ]
+   },
+   "purpose": "이 답을 알면 한국이 자체 발사 능력을 갖춘 과정을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "순수 한국 기술, 2022년 6월 첫 궤도 진입"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "개발비 2조 원과 나로호 예산과의 견줌"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "엔진 모델 번호와 단 수는 답을 모르는 사람에게 이름으로 이어지지 않는다",
+     "direction": "발사 뉴스에서 본 장면으로: 2021년 10월 첫 발사는 마지막 단 엔진이 일찍 꺼져 실패했고(F1), 2023년 5월 세 번째 발사(F2), 발사장은 고흥(F3). 나로호 이야기는 잠근 해설 몫이라 뺀다.",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "2021년 10월 21일 첫 발사에서 3단 엔진이 예정보다 46초쯤 일찍 꺼져 모형 위성이 궤도 속도에 이르지 못했다",
+     "scope": {
+      "who": "1차 발사",
+      "limit": "2021년 10월 21일 한 번"
+     },
+     "certainty": "fact",
+     "causal": "3단 엔진이 일찍 꺼져 궤도 속도에 못 미쳤다",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "세 번째 발사는 2023년 5월 25일에 있었다",
+     "scope": {
+      "who": "3차 발사",
+      "limit": "2023년 5월 25일"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "전남 고흥의 나로우주센터에서 발사한다",
+     "scope": {
+      "who": "이 발사체의 발사장",
+      "limit": "지금까지의 발사"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Nuri_(rocket)&action=raw",
+     "quote": "the third stage shut down about 46 seconds earlier than planned and the payload did not achieve orbital speed"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Nuri_(rocket)&action=raw",
+     "quote": "The third launch on 25 May 2023"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%88%84%EB%A6%AC%ED%98%B8&action=raw",
+     "quote": "10월 21일 [[나로우주센터]]에서 첫 발사를 가졌으나"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "누리",
+     "KSLV",
+     "한국형"
+    ],
+    "paraphrase": [
+     "세상을 뜻하는 옛말",
+     "온 세상"
+    ],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 5508,
+   "hash": "44e5627ab47c28da",
+   "grade": 2,
+   "path": "기술·의학 > 재료·건설 기술 > 토목 구조물",
+   "original": {
+    "question": "주홍빛 '인터내셔널 오렌지'가 특징인 다리로, 미국 해군은 배가 잘 알아보도록 검정·노랑 줄무늬로 칠하자고 했던 다리는 무엇일까요?",
+    "answer": "금문교",
+    "also": [
+     "골든게이트교",
+     "골든 게이트 브리지",
+     "금문 대교"
+    ],
+    "hint": "여행안내서에서는 '확실히 가장 많이 사진 찍힌 다리'라고 소개했습니다.",
+    "explain": "공사 중 안전망 덕분에 살아남은 노동자 19명은 '지옥 가는 길 중간 클럽'을 만들었습니다."
+   },
+   "answerScope": {
+    "kind": "다리 이름",
+    "mustDistinguish": [
+     "베이 브리지 — 같은 만의 다른 다리, 주홍색이 아니다"
+    ],
+    "finalAnswers": [
+     "금문교",
+     "골든게이트교",
+     "골든 게이트 브리지",
+     "금문 대교"
+    ]
+   },
+   "purpose": "이 답을 알면 영화 · 여행 사진에 나오는 주홍 다리를 알아볼 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "인터내셔널 오렌지 색, 해군의 줄무늬 제안"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "안전망에 살아남은 19명의 클럽"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "",
+     "why": "가장 많이 사진 찍힌 다리라는 평판은 이름난 다른 다리에도 붙을 수 있는 말이라 새 장면을 주지 않는다",
+     "direction": "놓인 곳을 그리게: 샌프란시스코와 북쪽 마린 카운티를 잇는다(F1). 안개와 강풍 때문에 못 짓는다던 전문가 말(F2)을 곁들여도 좋다.",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이 다리는 샌프란시스코와 마린 카운티를 잇는다",
+     "scope": {
+      "who": "이 다리",
+      "limit": "현재"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "짓기 전 전문가들은 사나운 바람과 앞을 가리는 안개 때문에 건설과 운영이 안 될 것이라고 했다",
+     "scope": {
+      "who": "건설 전 전문가들",
+      "limit": "공사 전의 전망"
+     },
+     "certainty": "claim",
+     "causal": "바람과 안개가 건설과 운영을 막을 것이라는 주장",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Golden_Gate_Bridge&action=raw",
+     "quote": "The structure links [[San Francisco]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Golden_Gate_Bridge&action=raw",
+     "quote": "Experts said that ferocious winds and blinding fogs would prevent construction and operation."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "금문",
+     "골든",
+     "게이트"
+    ],
+    "paraphrase": [
+     "황금 문",
+     "황금빛 문"
+    ],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6354,
+   "hash": "7ed421a93381ad56",
+   "grade": 2,
+   "path": "기술·의학 > 의학·건강 상식 > 응급처치",
+   "original": {
+    "question": "깊은 물에서 급히 올라오는 등 압력이 낮아질 때, 몸속에 녹아 있던 기체가 기포가 되어 생기는 병은 무엇일까요?",
+    "answer": "잠수병",
+    "also": [
+     "감압병",
+     "잠함병",
+     "케이슨병",
+     "벤즈"
+    ],
+    "hint": "브루클린 다리 공사 책임자 워싱턴 로블링도 이 병으로 일을 못 하게 되었습니다.",
+    "explain": "이즈 다리 공사 현장의 의사 알퐁스 자미네도 이 병에 걸렸습니다. 그가 자신의 증상을 적은 글이 처음 기록된 증상 서술로 꼽힙니다."
+   },
+   "answerScope": {
+    "kind": "병 이름",
+    "mustDistinguish": [
+     "압력 손상(고막 등) — 기포가 아니라 압력 차로 조직이 다친다",
+     "질소 마취 — 깊은 곳에서 취한 듯한 상태"
+    ],
+    "finalAnswers": [
+     "잠수병",
+     "감압병",
+     "잠함병",
+     "케이슨병",
+     "벤즈",
+     "감압증",
+     "감압증후군"
+    ]
+   },
+   "purpose": "이 답을 알면 다이빙 뒤에 바로 비행기를 타지 말라는 까닭을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "압력이 낮아질 때 녹은 기체가 기포가 되는 원리"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "자미네가 걸리고 증상을 기록한 일"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "다리 공사 책임자 한 사람의 일화라서 잠함 공사를 모르면 병 이름으로 이어지지 않는다",
+     "direction": "몸으로 겪는 장면으로: 스쿠버를 즐긴 뒤 하루 이틀은 비행기를 타지 말라는 규칙(F1)에, 무릎 · 팔꿈치 같은 관절이 몹시 아프다(F2). 치료실(F3)은 셋째 선택.",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "다이빙 뒤에는 비행기를 타거나 높은 곳에 오르기 전에 지상에 머무는 시간이 정해져 있고, 보통 하루나 이틀이다",
+     "scope": {
+      "who": "스쿠버 등으로 다이빙한 사람",
+      "limit": "감압 표의 일반적인 권고"
+     },
+     "certainty": "fact",
+     "causal": "높이 오르면 이 병의 위험이 커지기 때문",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "기포가 무릎이나 팔꿈치 같은 큰 관절에 자주 생겨 몹시 아프다",
+     "scope": {
+      "who": "이 병에 걸린 사람",
+      "limit": "자주(항상은 아님)"
+     },
+     "certainty": "fact",
+     "causal": "기포가 관절에 자리 잡기 때문",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "의심되면 압력을 다시 높이는 방에서 고압 산소 치료를 한다",
+     "scope": {
+      "who": "환자",
+      "limit": "치료 방법"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Decompression_sickness&action=raw",
+     "quote": "The tables address these risks by calculating the minimum post-dive time to remain at sea level before flying or climbing; the 'no fly' time, which is, typically, one or two days."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Decompression_sickness&action=raw",
+     "quote": "DCS often causes air bubbles to settle in major joints like knees or elbows"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Decompression_sickness&action=raw",
+     "quote": "it is treated by [[hyperbaric oxygen therapy]] in a [[recompression chamber]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "잠수",
+     "감압",
+     "잠함",
+     "케이슨",
+     "벤즈"
+    ],
+    "paraphrase": [
+     "물속에 들어가 생기는 병",
+     "압력을 낮춰",
+     "몸을 굽히"
+    ],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 3735,
+   "hash": "07b04109478d6ed8",
+   "grade": 3,
+   "path": "기술·의학 > 재료·건설 기술 > 플라스틱·신소재",
+   "original": {
+    "question": "옛 영화 필름에도 쓰인 플라스틱으로, 상아 당구공을 대신하려고 하이엇이 질산 셀룰로스를 실험하며 개발한 플라스틱은 무엇일까요?",
+    "answer": "셀룰로이드",
+    "also": [],
+    "hint": "질산 셀룰로스에 장뇌를 섞어 만듭니다.",
+    "explain": "영사기의 뜨거운 빛 앞에서 섭씨 150도를 넘으면 스스로 불이 붙을 만큼 인화성이 높았습니다."
+   },
+   "answerScope": {
+    "kind": "초기 합성 플라스틱 이름",
+    "mustDistinguish": [
+     "베이클라이트 — 열경화성 수지, 장뇌와 무관",
+     "셀로판 — 얇은 막"
+    ],
+    "finalAnswers": [
+     "셀룰로이드"
+    ]
+   },
+   "purpose": "이 답을 알면 옛 영화 필름과 생활용품의 재료를 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "옛 영화 필름, 상아 당구공 대용, 하이엇과 질산 셀룰로스"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "150도를 넘으면 스스로 불붙는 인화성"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "장뇌를 섞는다는 제조법은 이 이름을 이미 아는 사람에게만 이어진다",
+     "direction": "손에 잡아 본 물건으로: 탁구공이 2014년까지 이것으로 만들어졌고(F1) 기타 피크로도 쓰인다(F2).",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "탁구공은 2014년까지 이 소재로 만들었다",
+     "scope": {
+      "who": "탁구공",
+      "limit": "2014년까지"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "오늘날 흔한 쓰임으로 탁구공, 악기, 빗, 만년필 몸통, 기타 피크가 꼽힌다",
+     "scope": {
+      "who": "이 소재의 쓰임",
+      "limit": "문서가 든 보기(탁구공은 지금 규정과 다름)"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Celluloid&action=raw",
+     "quote": "and table tennis balls until 2014"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Celluloid&action=raw",
+     "quote": "musical instruments, combs, office equipment, [[fountain pen]] bodies, and [[guitar pick]]s"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "셀룰",
+     "셀 애니"
+    ],
+    "paraphrase": [
+     "애니메이션에 쓰는 투명 셀"
+    ],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 2043,
+   "hash": "82925bc61f635321",
+   "grade": 2,
+   "path": "기술·의학 > 항공·우주 기술 > 로켓·발사체",
+   "original": {
+    "question": "연료를 다 쓴 부분을 버려 질량을 줄이도록 여러 단을 쌓아 만든 로켓은 무엇일까요?",
+    "answer": "다단 로켓",
+    "also": [
+     "다단식 로켓",
+     "다단계 로켓",
+     "스텝 로켓"
+    ],
+    "hint": "한국의 누리호는 세 단으로 이루어진 발사체입니다.",
+    "explain": "단을 분리할 때는 분리 실패나 점화 실패, 충돌 등 발사가 실패할 수 있는 지점이 생깁니다."
+   },
+   "answerScope": {
+    "kind": "로켓 구조 갈래",
+    "mustDistinguish": [
+     "단일단 로켓(SSTO) — 버리는 부분이 없다",
+     "부스터만 붙인 로켓 — 여러 단의 한 방식"
+    ],
+    "finalAnswers": [
+     "다단 로켓",
+     "다단식 로켓",
+     "다단계 로켓",
+     "스텝 로켓"
+    ]
+   },
+   "purpose": "이 답을 알면 발사 중계에서 로켓 아랫부분이 떨어져 나가는 까닭을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "다 쓴 부분을 버려 질량을 줄이게 여러 단을 쌓음"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "분리할 때 생기는 실패 지점"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "",
+     "why": "세 단으로 이루어졌다는 말은 질문의 여러 단을 쌓은 로켓을 보기 하나로 다시 말한 것",
+     "direction": "질문에 없는 옛 보기로: 14세기 중국 병서 화룡경에 ‘물에서 나오는 화룡’이라는 무기가 그려져 있다(F1). 가장 오래된 것으로 알려진 보기다.",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "14세기 중국 병서 화룡경에 실린 화룡출수(火龍出水)는 알려진 것 가운데 가장 오래된 이 방식의 로켓이다",
+     "scope": {
+      "who": "화룡출수",
+      "limit": "알려진 것 중 가장 오래됨, 기록상의 그림과 설명"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Multistage_rocket&action=raw",
+     "quote": "shows the oldest known multistage rocket; this was the"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "다단",
+     "스텝"
+    ],
+    "paraphrase": [
+     "여러 층 로켓"
+    ],
+    "claims": []
+   },
+   "short": [
+    "원문(누리호 보기)도 틀린 것은 아니다. 화룡출수가 낯설면 원문을 두는 것도 된다."
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 11866,
+   "hash": "a154127e58d3f6bc",
+   "grade": 3,
+   "path": "기술·의학 > 의학·건강 상식 > 응급처치",
+   "original": {
+    "question": "얼굴 한쪽이 처지거나 팔에 힘이 빠지고 말하기가 어려울 때 즉시 응급 신고를 하도록 알려 주는 뇌졸중 징후 확인법의 영어 약자는 무엇일까요?",
+    "answer": "FAST",
+    "also": [
+     "패스트",
+     "FAST 법칙",
+     "BE-FAST",
+     "패스트 법칙"
+    ],
+    "hint": "증상이 처음 나타난 시각도 구급대원에게 알릴 중요한 정보입니다.",
+    "explain": "FAST는 1998년 영국에서 의사와 구급대원 등이 구급대원을 가르치려고 만들었습니다. 뒤에 나온 BE-FAST는 균형과 시력에 생기는 이상도 확인하도록 항목을 더한 기억법입니다."
+   },
+   "answerScope": {
+    "kind": "영어 약자 기억법",
+    "mustDistinguish": [
+     "BE-FAST — 균형 · 눈을 더한 확장형(인정)"
+    ],
+    "finalAnswers": [
+     "FAST",
+     "패스트",
+     "FAST 법칙",
+     "BE-FAST",
+     "패스트 법칙",
+     "비패스트"
+    ]
+   },
+   "purpose": "이 답을 알면 뇌졸중 징후를 보고 바로 신고할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "얼굴 처짐, 팔 힘 빠짐, 말 어눌함, 즉시 신고, 영어 약자"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1998년 영국에서 만든 일과 BE-FAST"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "시각이 중요하다는 말은 약자를 이미 아는 사람만 마지막 글자 T로 잇는다",
+     "direction": "원문을 두는 쪽을 권한다. 증상이 처음 나타난 시각은 마지막 항목(Time)과 이어지는 직접 단서다(F1). 글자 풀이와 약자 뜻풀이는 답을 주므로 쓰지 않는다.",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이 기억법의 마지막 항목은 응급 신고를 할 시간(Time)이다",
+     "scope": {
+      "who": "이 기억법",
+      "limit": "항목 구성"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=FAST_(stroke)&action=raw",
+     "quote": "'''T'''ime to [[Emergency telephone number|call emergency services]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "FAST",
+     "패스트"
+    ],
+    "paraphrase": [
+     "빠르다",
+     "빠른",
+     "신속",
+     "서둘"
+    ],
+    "claims": []
+   },
+   "short": [
+    "hint: 약자를 모르는 사람을 데려갈, 글자 풀이가 아닌 다른 길의 단서를 찾지 못함 — 원문 유지 권장"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 3032,
+   "hash": "09df94f75ed6d2e6",
+   "grade": 3,
+   "path": "기술·의학 > 재료·건설 기술 > 건설 공법",
+   "original": {
+    "question": "굳지 않은 콘크리트를 부어 원하는 모양과 크기로 굳을 때까지 받쳐 주는 임시 틀은 무엇일까요?",
+    "answer": "거푸집",
+    "also": [
+     "형틀"
+    ],
+    "hint": "쇠붙이를 녹여 부어 물건을 만드는 주조용 틀도 같은 말로 부릅니다.",
+    "explain": "청동기·철기 시대에는 흙으로 만든 틀에 녹인 금속을 부어 도끼나 창, 숟가락 등을 만들었습니다."
+   },
+   "answerScope": {
+    "kind": "건설 가설물 이름",
+    "mustDistinguish": [
+     "동바리 — 거푸집을 받치는 기둥",
+     "주조용 틀 — 같은 말이지만 질문은 콘크리트용"
+    ],
+    "finalAnswers": [
+     "거푸집",
+     "형틀",
+     "폼워크"
+    ]
+   },
+   "purpose": "이 답을 알면 공사 현장에서 콘크리트를 붓기 전에 짜는 틀의 일을 이해할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "굳지 않은 콘크리트를 부어 굳을 때까지 받치는 임시 틀"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "주조용 틀도 같은 말"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "",
+     "why": "콘크리트 틀을 묻는데 해설은 청동기 · 철기의 금속 주조 틀 이야기뿐이라 정답의 쓰임을 말하지 않는다",
+     "direction": "콘크리트 틀 이야기로: 굳은 뒤 떼기 쉽게 안쪽 판에 미리 약을 바른다(F1). 공사비에서 차지하는 몫(F2)이나 나무 · 합판과 금속 틀(F3) 가운데 하나를 더한다.",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "콘크리트에 닿는 판에는 미리 박리제를 발라 굳은 뒤 떼어내기 쉽게 하는 경우가 많다",
+     "scope": {
+      "who": "막음널",
+      "limit": "많은 경우(전부 아님)"
+     },
+     "certainty": "fact",
+     "causal": "떼어내기 쉽게 하려고",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "이 틀 일은 보통 구조체 공사비의 30~40%, 전체 공사비의 10%를 차지한다",
+     "scope": {
+      "who": "철근 콘크리트 공사",
+      "limit": "보통의 경우"
+     },
+     "certainty": "estimate",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "현장에서 목재와 합판으로 짜기도 하고, 강철이나 알루미늄 틀로 된 조립식 모듈을 쓰기도 한다",
+     "scope": {
+      "who": "콘크리트 틀",
+      "limit": "여러 방식 가운데 둘"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B1%B0%ED%91%B8%EC%A7%91&action=raw",
+     "quote": "막음널에는 미리 박리제를 발라두어 굳은 후 떼어내기 쉽게 하는 경우가 많다."
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B1%B0%ED%91%B8%EC%A7%91&action=raw",
+     "quote": "보통 구조체 공사비의 30 ~ 40%, 전체 공사비의 10%를 차지한다"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Formwork&action=raw",
+     "quote": "This formwork is built out of prefabricated modules with a metal frame (usually steel or [[aluminium]])"
+    }
+   ],
+   "forbidden": {
+    "words": [],
+    "paraphrase": [],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 3031,
+   "hash": "ad14df245dc35815",
+   "grade": 1,
+   "path": "기술·의학 > 재료·건설 기술 > 플라스틱·신소재",
+   "original": {
+    "question": "수산 시장의 흰 생선 상자나 포장 완충재로 익숙하며, 발포 수지의 상표에서 온 이름은 무엇일까요?",
+    "answer": "스티로폼",
+    "also": [
+     "EPS"
+    ],
+    "hint": "부피의 약 98%가 공기인 가벼운 소재입니다.",
+    "explain": "스티로폼은 원래 벽과 지붕의 단열판에 쓰이는 압출 폴리스티렌 제품의 상표입니다. 일상에서는 발포 폴리스티렌을 두루 가리키기도 합니다."
+   },
+   "answerScope": {
+    "kind": "발포 수지의 일상 이름",
+    "mustDistinguish": [
+     "압축 스펀지 · 폴리우레탄 폼 — 다른 수지",
+     "EPS라는 재료 약자는 이 카드에서 인정 답에서 뺐다"
+    ],
+    "finalAnswers": [
+     "스티로폼",
+     "스티로폴"
+    ]
+   },
+   "purpose": "이 답을 알면 흰 완충재가 무슨 재료이고 어떻게 다뤄지는지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "흰 생선 상자 · 완충재, 상표에서 온 이름"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "원래 단열판 압출 제품의 상표라는 점"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "",
+     "why": "공기가 대부분인 가벼운 소재는 여러 발포재에 두루 맞음",
+     "direction": "손과 눈의 경험으로: 아세톤에 닿으면 금세 녹아 사라지듯 줄어든다(F1). 바람에 잘 날리고 물에 뜬다(F2).",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "폴리스티렌은 아세톤에 닿으면 빠르게 녹는다",
+     "scope": {
+      "who": "폴리스티렌",
+      "limit": "아세톤 · 염소계 · 방향족 용매"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "이 발포 소재는 비중이 낮아 바람에 날리고 물에 뜬다",
+     "scope": {
+      "who": "폴리스티렌 발포체",
+      "limit": "발포체"
+     },
+     "certainty": "fact",
+     "causal": "비중이 낮기 때문",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Polystyrene&action=raw",
+     "quote": "it dissolves quickly when exposed to [[acetone]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Polystyrene&action=raw",
+     "quote": "Polystyrene foam blows in the wind and floats on water due to its low specific gravity."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "스티로",
+     "EPS"
+    ],
+    "paraphrase": [
+     "발포 폴리스티렌",
+     "폴리스티렌"
+    ],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6478,
+   "hash": "6b02cdeb49f05784",
+   "grade": 2,
+   "path": "기술·의학 > 항공·우주 기술 > 항공기",
+   "original": {
+    "question": "공기를 빨아들여 연료와 태운 뒤 뒤로 내뿜는 반작용으로 비행기를 밀어 주는 엔진은 무엇일까요?",
+    "answer": "제트 엔진",
+    "also": [
+     "터보제트 엔진",
+     "터보제트",
+     "제트 기관"
+    ],
+    "hint": "영국 공군 장교 프랭크 휘틀이 1930년에 특허를 냈습니다.",
+    "explain": "휘틀의 특허는 1935년 갱신료 5파운드를 내지 못해 효력을 잃었습니다. 공군성도 이 돈을 대신 내주지 않았습니다."
+   },
+   "answerScope": {
+    "kind": "항공기 엔진 갈래",
+    "mustDistinguish": [
+     "로켓 엔진 — 공기를 빨아들이지 않고 산화제를 싣는다",
+     "프로펠러 왕복 엔진 — 내뿜는 반작용이 아니라 날개를 돌린다"
+    ],
+    "finalAnswers": [
+     "제트 엔진",
+     "제트 기관"
+    ]
+   },
+   "purpose": "이 답을 알면 여객기가 어떻게 앞으로 나가는지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "공기를 빨아들여 태우고 뒤로 내뿜는 반작용"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "휘틀 특허가 갱신료 때문에 실효된 일"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "휘틀이라는 사람의 특허 이력이라 모르는 사람을 답으로 데려가지 않는다",
+     "direction": "눈에 보이는 모양과 사건으로: 여객기 날개 아래 둥근 통에 담겨 달려 있고(F1), 새가 빨려 들어가면 큰 사고가 될 수 있다(F2).",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "여객기의 엔진은 날개 아래나 동체 뒤쪽 옆의 유선형 통(나셀)에 담겨 달린다",
+     "scope": {
+      "who": "여객기",
+      "limit": "흔한 배치 두 가지"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "새가 이 엔진에 빨려 들어가면 추력을 잃을 수 있어, 상업 여객기 대부분이 쓰는 큰 팬 방식은 특히 새를 잘 빨아들인다",
+     "scope": {
+      "who": "상업 여객기 엔진",
+      "limit": "팬이 큰 방식"
+     },
+     "certainty": "fact",
+     "causal": "크기와 빨아들이는 힘 때문",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Nacelle&action=raw",
+     "quote": "Airliners install their engines in nacelles under the wing or on the sides of the rear fuselage."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Bird_strike&action=raw",
+     "quote": "which the majority of commercial aircraft use, are more likely to ingest birds during a bird strike due to their large size and suction effect."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "제트",
+     "터보"
+    ],
+    "paraphrase": [
+     "분사 추진",
+     "내뿜는 힘"
+    ],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 3346,
+   "hash": "0072fd4f86865521",
+   "grade": 3,
+   "path": "기술·의학 > 항공·우주 기술 > 유인 우주 탐사",
+   "original": {
+    "question": "아폴로 11호에서 암스트롱과 올드린을 태우고 달의 '고요의 바다'에 내려앉은 착륙선의 이름은 무엇일까요?",
+    "answer": "이글",
+    "also": [
+     "이글호"
+    ],
+    "hint": "콜린스가 타고 달 궤도에 남은 사령선 '컬럼비아'와 짝을 이뤘습니다.",
+    "explain": "착륙선 이름은 임무 휘장에 크게 들어간 무늬에서 따왔습니다. 하강단은 지금도 달 표면에 남아 있습니다."
+   },
+   "answerScope": {
+    "kind": "아폴로 11호 달 착륙선 이름",
+    "mustDistinguish": [
+     "컬럼비아 — 사령선 이름",
+     "아쿠아리우스 — 13호 착륙선"
+    ],
+    "finalAnswers": [
+     "이글",
+     "이글호"
+    ]
+   },
+   "purpose": "이 답을 알면 첫 달 착륙 교신과 기록에 나오는 착륙선 이름을 알아듣는다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "아폴로 11호, 암스트롱 · 올드린, 고요의 바다"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "휘장 무늬에서 딴 이름, 달에 남은 하강단"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "사령선과의 짝은 답을 모르는 사람에게 착륙선 이름을 떠올릴 고리가 없다",
+     "direction": "같은 낱말의 다른 뜻으로: 골프에서 기준 타수보다 두 타 적게 넣는 기록(F1). 「Hotel California」를 부른 미국 밴드 이름의 단수형(F2)을 곁들여도 좋다. 새 · 휘장 이야기는 하지 않는다.",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "골프에서 한 홀을 기준 타수보다 2타 적게 마치는 것도 같은 낱말로 부른다",
+     "scope": {
+      "who": "골프 용어",
+      "limit": "한 홀 기준"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "「Hotel California」로 알려진 미국 록 밴드의 이름은 이 낱말의 복수형이다",
+     "scope": {
+      "who": "1971년 로스앤젤레스에서 결성된 밴드",
+      "limit": "영어 이름 Eagles"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%9D%B4%EA%B8%80",
+     "quote": "골프에서, 홀의 기준 타수보다 2타 적은 타수로 공을 홀에 넣는 일."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Eagles_(band)&action=raw",
+     "quote": "The '''Eagles''' are an American rock band formed in Los Angeles in 1971."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "이글",
+     "Eagle"
+    ],
+    "paraphrase": [
+     "독수리",
+     "수리",
+     "맹금"
+    ],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 1578,
+   "hash": "aec87f2680d9b423",
+   "grade": 2,
+   "path": "문화·예술 > 사진·디자인 > 사진 기술·용어",
+   "original": {
+    "question": "어두운 곳에서 사진을 찍으면 눈동자가 붉게 나오는 현상을 무엇이라고 할까요?",
+    "answer": "적목현상",
+    "also": [],
+    "hint": "사진 편집 소프트웨어에서 따로 제거하는 기능을 제공하기도 합니다.",
+    "explain": "적목현상의 붉은색은 주로 망막 뒤쪽을 받치는 맥락막에 피가 많아서 나타납니다."
+   },
+   "answerScope": {
+    "kind": "사진 현상 이름",
+    "mustDistinguish": [
+     "백색 · 황색 동공 반사 — 아이의 눈 질환 신호일 수 있다",
+     "동물의 눈이 빛나는 현상"
+    ],
+    "finalAnswers": [
+     "적목현상"
+    ]
+   },
+   "purpose": "이 답을 알면 플래시 사진의 눈 색이 왜 이상한지와 막는 법을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "어두운 곳 사진에서 눈동자가 붉게 나옴"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "붉은색이 맥락막의 피에서 온다는 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "소프트웨어에 제거 기능이 있다는 것은 이름을 모르는 사람을 답으로 데려가지 않는다",
+     "direction": "카메라를 써 본 장면으로: 찍기 직전에 플래시를 몇 번 미리 터뜨려 눈동자를 줄이는 카메라 기능이 이것을 막는다(F1).",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "어떤 카메라는 촬영 직전에 밝은 빛이나 여러 번의 예비 플래시를 내 동공을 오므리게 해 이 현상을 줄인다",
+     "scope": {
+      "who": "방지 기능이 있는 카메라",
+      "limit": "줄이거나 없앨 수 있다"
+     },
+     "certainty": "fact",
+     "causal": "동공이 오므라들게 하려고",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Red-eye_effect&action=raw",
+     "quote": "Cameras with red-eye prevention modes can reduce or eliminate the effect by shining a bright light or firing a number of pre-flashes shortly before a photograph is taken"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "적목"
+    ],
+    "paraphrase": [
+     "빨간 눈",
+     "붉은 눈",
+     "빨간눈",
+     "눈이 빨"
+    ],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12056,
+   "hash": "4e18950de7e922b4",
+   "grade": 3,
+   "path": "문화·예술 > 사진·디자인 > 사진가·유명 사진",
+   "original": {
+    "question": "야생 동물이 영국 사진가의 장비로 제 모습을 찍은 뒤 저작권 다툼이 벌어진 사진을 무엇이라 부를까요?",
+    "answer": "원숭이 셀카",
+    "also": [
+     "원숭이 셀피",
+     "원숭이 셀프카메라"
+    ],
+    "hint": "이 사건이 생성형 AI 작품의 권리를 다룰 때 참고가 될 수 있다는 말도 나왔습니다.",
+    "explain": "원숭이 셀카의 권리를 주장하며 동물보호단체가 원숭이 대신 소송을 냈습니다. 항소법원은 동물에게 저작권을 주장할 법적 권한이 없다고 판결했습니다."
+   },
+   "answerScope": {
+    "kind": "사건이 된 사진의 이름",
+    "mustDistinguish": [
+     "일반 동물 사진 — 동물이 스스로 찍지 않았다"
+    ],
+    "finalAnswers": [
+     "원숭이 셀카",
+     "원숭이 셀피",
+     "원숭이 셀프카메라"
+    ]
+   },
+   "purpose": "이 답을 알면 사람이 아닌 존재가 만든 결과물의 저작권 논쟁 보기를 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "야생 동물이 영국 사진가의 장비로 스스로 찍고 저작권 다툼이 남"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "동물보호단체의 대리 소송과 항소법원 판결"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "AI 권리 이야기는 사건 이름을 모르는 사람에게 이어지지 않는다",
+     "direction": "사진의 모습과 찍힌 곳으로: 2011년 인도네시아 술라웨시 섬의 정글(F1), 주인공이 씩 웃는 듯한 얼굴(F2).",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "2011년 영국 사진가 데이비드 슬레이터가 인도네시아 술라웨시에서 장비를 두고 찍는 중에 이 사진들이 나왔다",
+     "scope": {
+      "who": "이 사진들",
+      "limit": "2011년 인도네시아"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "사진 속 주인공은 이를 드러내고 웃는 듯한 표정으로 알려졌다",
+     "scope": {
+      "who": "널리 알려진 사진 한 장",
+      "limit": "웃는 듯 보인다는 묘사(감정은 알 수 없다)"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://www.npr.org/sections/thetwo-way/2017/09/12/550417823/-animal-rights-advocates-photographer-compromise-over-ownership-of-monkey-selfie",
+     "quote": "as the photographer was in Sulawesi, Indonesia"
+    },
+    {
+     "id": "S2",
+     "url": "https://www.npr.org/sections/thetwo-way/2017/09/12/550417823/-animal-rights-advocates-photographer-compromise-over-ownership-of-monkey-selfie",
+     "quote": "only the grinning primate knows for certain"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "원숭이",
+     "셀카",
+     "셀피",
+     "셀프"
+    ],
+    "paraphrase": [
+     "마카크",
+     "영장류",
+     "자기 얼굴을 직접",
+     "유인원"
+    ],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 5201,
+   "hash": "4e4962850560a423",
+   "grade": 3,
+   "path": "기술·의학 > 항공·우주 기술 > 유인 우주 탐사",
+   "original": {
+    "question": "아폴로 11호에서 닐 암스트롱에 이어 두 번째로 달을 걸은 우주 비행사는 누구일까요?",
+    "answer": "버즈 올드린",
+    "also": [
+     "올드린",
+     "버즈 알드린",
+     "알드린",
+     "에드윈 유진 올드린"
+    ],
+    "hint": "MIT에서 유인 궤도 랑데부를 연구해 '랑데부 박사'라는 별명을 얻었습니다.",
+    "explain": "'버즈'는 누나가 '브러더'를 '버저'로 잘못 부른 데서 나온 별명입니다. 1988년에는 법적 이름이 됐습니다."
+   },
+   "answerScope": {
+    "kind": "우주 비행사 이름",
+    "mustDistinguish": [
+     "닐 암스트롱 — 첫 번째",
+     "마이클 콜린스 — 달에 내리지 않음"
+    ],
+    "finalAnswers": [
+     "버즈 올드린",
+     "올드린",
+     "버즈 알드린",
+     "알드린",
+     "에드윈 유진 올드린",
+     "에드윈 올드린"
+    ]
+   },
+   "purpose": "이 답을 알면 첫 달 착륙 사진 속 인물이 누구인지 알 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "아폴로 11호에서 두 번째로 달을 걸음"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "버즈라는 별명의 유래와 법적 이름"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "한 사람의 학위 별명이라 이름을 모르는 사람에게 이어지지 않는다",
+     "direction": "본 적 있는 사진으로: 아폴로 11호의 달 위 우주인 유명 사진 대부분의 주인공(F1). 달 착륙이 가짜라며 따라붙은 사람의 턱을 72세에 주먹으로 친 일(F2).",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "아폴로 11호 우주인들이 달에서 찍은 상징적인 우주인 사진 대부분은 이 사람을 담았다. 암스트롱이 찍었기 때문이다",
+     "scope": {
+      "who": "아폴로 11호 달 위 사진",
+      "limit": "대부분(전부 아님)"
+     },
+     "certainty": "fact",
+     "causal": "암스트롱이 찍었기 때문",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "달 착륙 음모론자 바트 시브렐이 따라붙어 말싸움을 하자 72세의 이 사람이 턱을 주먹으로 쳤고, 경찰은 기소하지 않았다",
+     "scope": {
+      "who": "시브렐 사건",
+      "limit": "72세 때 한 번"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Buzz_Aldrin&action=raw",
+     "quote": "Most of the iconic photographs of an astronaut on the Moon taken by the Apollo{{nbsp}}11 astronauts are of Aldrin"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Buzz_Aldrin&action=raw",
+     "quote": "the 72-year-old Aldrin punched Sibrel in the jaw"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "올드린",
+     "알드린",
+     "버즈",
+     "에드윈"
+    ],
+    "paraphrase": [
+     "라이트이어",
+     "토이 스토리"
+    ],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 1391,
+   "hash": "2828853f13a524b5",
+   "grade": 3,
+   "path": "기술·의학 > 항공·우주 기술 > 항공기",
+   "original": {
+    "question": "날개를 떠받치는 힘으로, 비행기 날개 위아래의 압력 차나 공기를 아래로 미는 작용으로 설명하는 것은 무엇일까요?",
+    "answer": "양력",
+    "also": [],
+    "hint": "날개에 작용하는 추력·항력·중력과 함께 거론되는 힘입니다.",
+    "explain": "유체역학에서는 흐름에 수직인 힘을 가리킵니다. 요트의 킬에 생기는 이 힘처럼 중력과 관계없는 경우도 있습니다."
+   },
+   "answerScope": {
+    "kind": "유체가 주는 힘",
+    "mustDistinguish": [
+     "추력 — 앞으로 미는 힘",
+     "부력 — 잠긴 부피의 유체 무게에서 온다"
+    ],
+    "finalAnswers": [
+     "양력"
+    ]
+   },
+   "purpose": "이 답을 알면 무거운 비행기가 뜨는 까닭을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "날개를 떠받치는 힘, 압력 차 · 공기를 아래로 미는 설명"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "흐름에 수직인 힘, 요트 킬처럼 중력과 무관한 경우"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "voice",
+     "text": "날개에 작용하는 추력·항력·중력",
+     "why": "추력·중력은 날개가 아니라 비행기에 작용하는 힘인데 \"날개에 작용하는\"이 셋을 꾸미는 것으로 읽힘",
+     "direction": "주어를 비행기로 바로잡는다: 비행 중인 비행기에 작용하는 네 힘 가운데 하나이며 나머지는 추력 · 항력 · 중력(F1).",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "비행 중인 비행기에는 네 힘이 작용하며, 나머지 셋은 무게(중력) · 추력 · 항력이다",
+     "scope": {
+      "who": "비행 중인 비행기",
+      "limit": "NASA의 네 힘 설명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/four-forces-on-an-airplane/",
+     "quote": "This slide shows the forces that act on an airplane in flight."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "양력"
+    ],
+    "paraphrase": [
+     "뜨게 하는 힘",
+     "뜨는 힘",
+     "들어 올리는 힘"
+    ],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 705,
+   "hash": "a69ce41e737bb58e",
+   "grade": 2,
+   "path": "기술·의학 > 항공·우주 기술 > 유인 우주 탐사",
+   "original": {
+    "question": "달로 가던 중 산소 탱크가 폭발했지만, 승무원 세 명이 착륙선을 구명정 삼아 무사히 돌아와 '성공적인 실패'로 불린 비행은 무엇일까요?",
+    "answer": "아폴로 13호",
+    "also": [
+     "아폴로13"
+    ],
+    "hint": "\"휴스턴, 문제가 생겼다\" 는 교신으로 유명하며, 톰 행크스 주연 영화로도 만들어진 미국의 달 비행입니다.",
+    "explain": "지상 관제팀이 기내에 있는 물건만으로 이산화탄소 제거 장치를 급조해 낸 일이 유명합니다."
+   },
+   "answerScope": {
+    "kind": "아폴로 비행 이름",
+    "mustDistinguish": [
+     "아폴로 11호 — 첫 착륙",
+     "아폴로 1호 — 지상 화재"
+    ],
+    "finalAnswers": [
+     "아폴로 13호",
+     "아폴로13"
+    ]
+   },
+   "purpose": "이 답을 알면 ‘성공적인 실패’라는 말이 가리키는 구조 작전을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "산소 탱크 폭발, 착륙선을 구명정으로, 성공적인 실패"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "기내 물건으로 만든 이산화탄소 제거 장치"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "voice",
+     "text": "생겼다\" 는 교신",
+     "why": "따옴표 뒤의 조사 \"는\"을 띄어 씀",
+     "direction": "원문 그대로 두고 따옴표 뒤 조사 띄어쓰기만 붙인다. 톰 행크스 주연 영화(F1), 교신 문구(F2).",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "1995년 론 하워드 감독, 톰 행크스 주연 영화가 이 비행을 다뤘다",
+     "scope": {
+      "who": "이 비행을 다룬 영화",
+      "limit": "1995년"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "「휴스턴, 문제가 생겼다」는 말은 영화 포스터에 적힌 대사로 널리 알려졌다",
+     "scope": {
+      "who": "널리 알려진 교신 문구",
+      "limit": "영화 포스터 문구(실제 교신 표현과 조금 다를 수 있다)"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Apollo_13_(film)&action=raw",
+     "quote": "1995 American [[docudrama]] film directed by [[Ron Howard]] and starring [[Tom Hanks]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Apollo_13_(film)&action=raw",
+     "quote": "The words \"Houston, we have a problem\" appear directly above the craft."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "아폴로",
+     "13"
+    ],
+    "paraphrase": [],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6225,
+   "hash": "903ce35e8a1d5921",
+   "grade": 2,
+   "path": "문화·예술 > 사진·디자인 > 그래픽 디자인",
+   "original": {
+    "question": "흰 타이어를 쌓아 만든 사람 모양 마스코트와 별을 매기는 식당 안내서로 유명한 프랑스 타이어 회사는 어디일까요?",
+    "answer": "미쉐린",
+    "also": [
+     "미슐랭"
+    ],
+    "hint": "초창기 마스코트는 코안경을 쓰고 시가를 피우는 모습이었습니다.",
+    "explain": "마스코트는 1894년 에두아르가 쌓인 타이어에서 팔 없는 사람을 떠올린 데서 비롯했습니다. 고무 타이어는 원래 회백색이었고, 1912년 탄소를 넣으며 검어졌습니다."
+   },
+   "answerScope": {
+    "kind": "타이어 회사 이름",
+    "mustDistinguish": [
+     "브리지스톤 · 굿이어 — 식당 안내서가 없다"
+    ],
+    "finalAnswers": [
+     "미쉐린",
+     "미슐랭",
+     "Michelin"
+    ]
+   },
+   "purpose": "이 답을 알면 타이어 회사와 식당 별점 안내서의 관계를 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "흰 타이어 마스코트, 별을 매기는 식당 안내서"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1894년 마스코트 착안, 타이어가 검어진 일"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "마스코트는 질문에 이미 있고 옛 모습의 코안경 · 시가는 회사 이름으로 이어지지 않는다",
+     "direction": "질문에 없는 길로: 1931년부터 안내서 표지가 빨간색이고(F1), 본사가 프랑스 중부 클레르몽페랑에 있다(F2). 「빨간 책」 모습을 앞세운다.",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이 회사의 안내서는 1931년에 표지 색을 파랑에서 빨강으로 바꿨고 그 뒤로 빨강이다",
+     "scope": {
+      "who": "안내서 표지",
+      "limit": "1931년부터"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "본사는 프랑스 클레르몽페랑에 있다",
+     "scope": {
+      "who": "이 회사",
+      "limit": "현재 본사"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Michelin_Guide&action=raw",
+     "quote": "the color of the cover from blue to red, which has continued in all later editions"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Michelin&action=raw",
+     "quote": "headquarters_location = [[Clermont-Ferrand]], France"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "미쉐린",
+     "미슐랭",
+     "Michelin"
+    ],
+    "paraphrase": [
+     "비벤덤",
+     "미셰린"
+    ],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9541,
+   "hash": "f68d8e1daacfa005",
+   "grade": 2,
+   "path": "기술·의학 > 항공·우주 기술 > 유인 우주 탐사",
+   "original": {
+    "question": "나사 방문자 센터나 항공박물관에서 기념품으로 파는 우주비행사 간식은 어떤 디저트일까요?",
+    "answer": "우주 아이스크림",
+    "also": [
+     "동결건조 아이스크림",
+     "우주인 아이스크림",
+     "동결 건조 우주 아이스크림"
+    ],
+    "hint": "아폴로 7호의 식단표에는 바닐라 맛이 올라 있었습니다.",
+    "explain": "아폴로 7호의 마지막 생존 승무원은 비행 중 아이스크림이 나왔던 기억이 없다고 했습니다. 식단표에 적힌 그 디저트가 실제로 우주에 갔는지, 다른 승무원만 먹어 본 건지는 알려지지 않았습니다."
+   },
+   "answerScope": {
+    "kind": "우주 식품 이름",
+    "mustDistinguish": [
+     "일반 아이스크림 — 냉동 상태",
+     "동결건조 과일 — 아이스크림이 아니다"
+    ],
+    "finalAnswers": [
+     "우주 아이스크림",
+     "동결건조 아이스크림",
+     "우주인 아이스크림",
+     "동결 건조 우주 아이스크림"
+    ]
+   },
+   "purpose": "이 답을 알면 녹지 않는 기념품 간식이 어떻게 만들어지는지 이해할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "나사 방문자 센터 · 항공박물관에서 파는 우주비행사 간식"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "아폴로 7호 식단표의 바닐라 맛"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "",
+     "why": "아폴로 7호 식단표와 기억 이야기만 있어 어떤 디저트인지(동결 건조)가 빠졌다",
+     "direction": "어떤 디저트인지부터: 아이스크림을 얼려 낮은 압력에서 얼음을 기체로 날려 수분을 뺀 것(F1)이라 상온에서 녹지 않고 바삭하다(F2). 아폴로 7호에 실제 갔는지는 확실치 않다는 한 문장(F3)은 선택.",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "압력을 낮춘 방에서 얼린 아이스크림의 얼음을 바로 기체로 날려 수분을 대부분 없앤다(동결 건조)",
+     "scope": {
+      "who": "이 간식의 제조",
+      "limit": "제조 원리"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "보통 아이스크림과 달리 상온에 두어도 녹지 않고, 마르고 잘 부서지며 단단하지만 깨물면 부드럽다",
+     "scope": {
+      "who": "동결건조 아이스크림",
+      "limit": "보통 아이스크림과 견줌"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "아폴로 7호의 마지막 생존 승무원의 기억이 없다는 것이 실제로 안 실렸다는 뜻인지 다른 승무원만 먹었다는 뜻인지는 알 수 없다",
+     "scope": {
+      "who": "아폴로 7호의 아이스크림",
+      "limit": "기억에 기댄 기록"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Freeze-dried_ice_cream&action=raw",
+     "quote": "removes water from the ice cream by lowering the [[atmospheric pressure|air pressure]] to a point where ice sublimates directly from a [[solid]] to a [[gas]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Freeze-dried_ice_cream&action=raw",
+     "quote": "it can be kept at room temperature without melting, is dry and more brittle and rigid, but still soft when bitten into"
+    },
+    {
+     "id": "S3",
+     "url": "https://www.collectspace.com/news/news-070224a-astronaut-ice-cream-50-years.html",
+     "quote": "Whether that meant it never flew or that it was only consumed by one of his crewmates is unknown"
+    }
+   ],
+   "forbidden": {
+    "words": [],
+    "paraphrase": [],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6823,
+   "hash": "920fd58a9eade041",
+   "grade": 2,
+   "path": "기술·의학 > 항공·우주 기술 > 항공기",
+   "original": {
+    "question": "전투기 속도를 나타낼 때 쓰며, 그 자리의 소리 속도를 1로 삼는 수는 무엇일까요?",
+    "answer": "마하",
+    "also": [
+     "마하 수"
+    ],
+    "hint": "이 수가 1보다 크면 초음속입니다.",
+    "explain": "오스트리아 물리학자이자 철학자인 에른스트 마흐의 이름에서 땄습니다. 그 자리의 음속은 주변 기체의 온도에 따라 달라집니다."
+   },
+   "answerScope": {
+    "kind": "속도 비를 나타내는 수",
+    "mustDistinguish": [
+     "노트 — 속도 단위",
+     "레이놀즈 수 — 흐름의 다른 무차원 수"
+    ],
+    "finalAnswers": [
+     "마하",
+     "마하 수"
+    ]
+   },
+   "purpose": "이 답을 알면 전투기 · 여객기 속도 기사를 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "전투기 속도, 그 자리 소리 속도를 1로 삼음"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "에른스트 마흐 이름의 유래, 음속이 온도에 따라 달라짐"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "",
+     "why": "소리 속도를 1로 삼는다는 질문을 1보다 크면 초음속이라고 다시 말한 것이다",
+     "direction": "들어 본 사건으로: 콩코드 여객기는 대서양을 이 값으로 2쯤에서 날았고(F1), 1을 넘어 날면 천둥 같은 굉음이 땅에 들린다(F2).",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "콩코드는 대서양 노선 거리의 75%를 음속의 두 배로 순항했다",
+     "scope": {
+      "who": "콩코드 여객기",
+      "limit": "1976~2003년 운항"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "음속보다 빠른 비행기가 내는 소닉붐은 사람 귀에 폭발음이나 천둥소리처럼 들린다",
+     "scope": {
+      "who": "초음속 항공기",
+      "limit": "충격파가 지나는 곳의 사람"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Concorde&action=raw",
+     "quote": "supercruising]] at twice the speed of sound for 75% of the distance"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Sonic_boom&action=raw",
+     "quote": "sounding similar to an [[explosion]] or a [[thunder]]clap to the human ear"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "마하",
+     "Mach"
+    ],
+    "paraphrase": [
+     "마흐",
+     "음속 배수"
+    ],
+    "claims": []
+   },
+   "short": []
+  }
+ ]
+}
