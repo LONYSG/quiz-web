@@ -1,0 +1,2938 @@
+{
+ "rev": "r4",
+ "batch": "review-02-2",
+ "cards": [
+  {
+   "id": 9824,
+   "newIs": {
+    "question": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9824,
+    "hash": "e3eb3cbbb32a7823",
+    "grade": 3,
+    "path": "기술·의학 > 재료·건설 기술 > 토목 구조물",
+    "original": {
+     "question": "강이나 운하의 수위가 다른 두 구간 사이에서 배를 올리거나 내려 보내는 장치는 무엇일까요?",
+     "answer": "갑문",
+     "also": [],
+     "hint": "배가 들어간 고정된 공간 안에서 물의 높이를 바꿀 수 있습니다.",
+     "explain": "송나라의 한 관리는 곡물을 나르던 배가 왜 자꾸 부서지는지 조사했습니다. 병사들이 도적과 짜고 배를 부숴 쏟아진 곡식을 훔치는 일이 드러났습니다. 이 관리는 984년에 일정한 거리를 두고 수문 두 개를 세우고 지붕을 덮어 초기 갑문을 만들었습니다."
+    },
+    "answerScope": {
+     "kind": "배를 수위가 다른 구간 사이로 옮기는 토목 시설의 이름",
+     "mustDistinguish": [
+      "선박 승강기(보트 리프트) — 배가 든 칸 자체가 오르내린다",
+      "경사 선로(인클라인) — 칸째 비탈을 오르내린다",
+      "수문 — 물길을 여닫는 문 하나 · 배를 칸에 가두어 높이를 맞추는 시설 전체가 아니다"
+     ],
+     "finalAnswers": [
+      "갑문"
+     ]
+    },
+    "purpose": "이 답을 알면 운하 여행이나 댐 옆 뱃길을 볼 때 배가 어떻게 높낮이가 다른 물길을 넘는지 이해할 수 있다",
+    "rewrite": [
+     "question"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "question"
+    ],
+    "locked": [
+     {
+      "field": "hint",
+      "keepsWhat": "배가 들어간 고정된 공간 안에서 물 높이를 바꾼다는 점"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "송나라 관리가 곡식 도둑을 막으려 984년 두 수문과 지붕으로 초기 형태를 만든 이야기"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "범위",
+      "text": "강이나 운하의 수위가 다른 두 구간 사이에서 배를 올리거나 내려 보내는 장치",
+      "why": "통째로 들어 올리는 선박 승강기도 맞는다",
+      "direction": "원문의 '수위가 다른 두 구간' 장면은 살리고, 배를 칸에 넣은 뒤 앞뒤의 문을 차례로 여닫아 건너게 하는 방식을 넣어 칸째 들어 올리는 장치를 막기",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "강과 운하에서 물 높이가 다른 구간 사이로 배를 올리고 내리는 데 쓰는 장치다",
+      "scope": {
+       "who": "이 시설",
+       "limit": "강 · 운하의 뱃길"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "배가 들어가는 칸은 제자리에 고정되어 있고 그 안의 물 높이만 바뀐다. 선박 승강기나 경사 선로는 칸 자체가 오르내린다",
+      "scope": {
+       "who": "이 시설과 선박 승강기 · 경사 선로",
+       "limit": "일반적인 구조 비교"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "칸의 양 끝에 문이 있어, 위쪽 문을 열고 배가 들어가면 닫고 다시 아래쪽 문을 열어 배가 나간다",
+      "scope": {
+       "who": "이 시설",
+       "limit": "내려가는 방향의 보기 · 문은 흔히 두 짝"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Lock_(water_navigation)&action=raw",
+      "quote": "is a device used for raising and lowering [[boat]]s, [[ship]]s and other [[watercraft]] between stretches of water of different levels"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Lock_(water_navigation)&action=raw",
+      "quote": "is a chamber in a permanently fixed position in which the water level can be varied"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Lock_(water_navigation)&action=raw",
+      "quote": "The upstream gates are opened and the boat moves in."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "갑문",
+      "閘門",
+      "lock",
+      "로크"
+     ],
+     "paraphrase": [
+      "문으로 된 배 승강기"
+     ],
+     "claims": [
+      "모든 운하에 이 시설이 있다는 말",
+      "984년 것이 세계 최초라고 단정하는 말"
+     ]
+    },
+    "short": [
+     "잠근 힌트의 '고정된 공간 안에서 물 높이를 바꾼다'와 질문의 새 조건이 겹치는 것은 피하기 어렵다(가름은 힌트도 다시 보라 했으나 힌트가 잠겨 있다). 질문은 '문을 여닫는다'를 앞세워 겹침을 줄인다"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9824,
+    "status": "written",
+    "question": "강이나 운하에서 배가 위쪽 문을 지나 칸 안으로 들어오면 그 문을 닫고 아래쪽 문을 열어 배를 내보냅니다. 이렇게 수위가 다른 두 구간을 이어 주는 시설은 무엇일까요?",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "강이나 운하에서 배가 위쪽 문을 지나 칸 안으로 들어오면 그 문을 닫고 아래쪽 문을 열어 배를 내보냅니다.",
+       "f": [
+        "F1",
+        "F3"
+       ]
+      },
+      {
+       "s": "이렇게 수위가 다른 두 구간을 이어 주는 시설은 무엇일까요?",
+       "f": [
+        "F1",
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ]
+  },
+  {
+   "id": 7417,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 7417,
+    "hash": "951aee8b2d9db245",
+    "grade": 3,
+    "path": "기술·의학 > 자동차·교통 > 선박",
+    "original": {
+     "question": "배가 짐을 내리면 탱크에 채우고 짐을 실으면 빼내며, 배의 무게와 안정성을 조절하는 물은 무엇일까요?",
+     "answer": "평형수",
+     "also": [
+      "선박평형수",
+      "밸러스트수",
+      "발라스트수"
+     ],
+     "hint": "세월호는 권장량보다 훨씬 적은 580톤만 실어 배가 기울고 뒤집히기 쉬웠습니다.",
+     "explain": "1988년 얼룩말홍합이 화물선의 이 물에 실려 세인트클레어호로 들어왔습니다. 이후 10년 안에 이웃한 오대호 다섯 곳 모두로 퍼졌습니다."
+    },
+    "answerScope": {
+     "kind": "배의 균형을 잡으려 싣는 물의 이름",
+     "mustDistinguish": [
+      "냉각수 · 청수(마실 물) · 폐수 — 싣는 목적이 배의 무게와 안정성 조절이 아니다"
+     ],
+     "finalAnswers": [
+      "평형수",
+      "선박평형수",
+      "밸러스트수",
+      "발라스트수",
+      "밸러스트 워터"
+     ]
+    },
+    "purpose": "이 답을 알면 선박 사고 뉴스에서 배가 왜 쉽게 기우는지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "짐을 내리면 탱크에 채우고 실으면 빼는 물 · 무게와 안정성 조절"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1988년 얼룩말홍합이 이 물에 실려 세인트클레어호에 들어와 오대호로 퍼진 이야기"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "voice",
+      "text": "580톤만 실어",
+      "why": "무엇을 실었는지가 빠졌다",
+      "direction": "세월호 장면을 그대로 두고 '이 물을'처럼 가리키는 말로 목적어만 채우기. 권장량의 크기(F1)를 넣으면 더 또렷하다. 원문 사실이 멀쩡하니 목적어 보충이면 충분",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "침몰 당시 세월호는 권장량 2,030톤보다 훨씬 적은 580톤의 이 물만 싣고 있었다",
+      "scope": {
+       "who": "세월호 침몰 당시",
+       "limit": "2014년 사고 · 자료에 따라 761.2톤이라는 수도 있음"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "당시 채워진 양은 필요한 양의 4분의 1 수준인 580여 톤으로 보도됐다",
+      "scope": {
+       "who": "세월호 침몰 당시",
+       "limit": "당시 보도"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sinking_of_MV_Sewol&action=raw",
+      "quote": "was carrying only 580 tons of ballast water, much less than the recommended 2,030 tons"
+     },
+     {
+      "id": "S2",
+      "url": "https://www.nocutnews.co.kr/news/4018882",
+      "quote": "평형수는 4분의 1 수준인 580여t이었던 것으로 밝혀졌다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "평형",
+      "밸러스트",
+      "발라스트",
+      "ballast"
+     ],
+     "paraphrase": [
+      "균형을 맞추는 물",
+      "중심을 잡는 물"
+     ],
+     "claims": [
+      "이 물이 적었던 것 하나만이 침몰 원인이라는 말",
+      "580톤이 확정된 유일한 수치라는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 7417,
+    "status": "written",
+    "hint": "노컷뉴스에 따르면 침몰 당시 세월호에 실린 이 물은 580여 톤으로, 필요한 양의 4분의 1 수준이었습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "노컷뉴스에 따르면 침몰 당시 세월호에 실린 이 물은 580여 톤으로, 필요한 양의 4분의 1 수준이었습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 12559,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12559,
+    "hash": "6e039c519592b1eb",
+    "grade": 2,
+    "path": "기술·의학 > 재료·건설 기술 > 플라스틱·신소재",
+    "original": {
+     "question": "폴리우레탄을 주재료로 하며 체온에 닿으면 부드러워져 몇 분 사이에 몸에 맞게 눌렸다가 천천히 원래대로 돌아오는 쿠션 소재는 무엇일까요?",
+     "answer": "메모리폼",
+     "also": [
+      "기억 폼",
+      "템퍼폼",
+      "점탄성 폼",
+      "저반발 폼"
+     ],
+     "hint": "1980년대 초에 기술이 공개됐을 때도 제조가 까다로워 이 소재를 다루려는 회사는 드물었습니다.",
+     "explain": "메모리폼은 항공기 쿠션의 안전성을 높이기 위해 개발됐습니다. 미국 항공우주국의 에임스 연구센터가 맡긴 연구에서 1966년에 나왔습니다."
+    },
+    "answerScope": {
+     "kind": "몸에 맞게 눌렸다 천천히 돌아오는 쿠션 소재의 이름",
+     "mustDistinguish": [
+      "라텍스 — 눌리면 곧바로 튀어 돌아온다",
+      "일반 폴리우레탄 스펀지 — 체온에 반응해 부드러워지지 않는다"
+     ],
+     "finalAnswers": [
+      "메모리폼",
+      "기억 폼",
+      "템퍼폼",
+      "점탄성 폼",
+      "저반발 폼"
+     ]
+    },
+    "purpose": "이 답을 알면 베개나 매트리스를 고를 때 누운 모양대로 눌렸다 천천히 돌아오는 소재를 알아볼 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "폴리우레탄 · 체온에 부드러워짐 · 몸 모양대로 눌렸다 천천히 복원"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "항공기 쿠션 안전을 위해 1966년 NASA 에임스 연구센터 의뢰 연구에서 나온 내력"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "1980년대 초에 기술이 공개됐을 때도 제조가 까다로워",
+      "why": "공개 시기와 회사 사정은 이름으로 이어지지 않는다",
+      "direction": "집에서 흔히 만나는 쓰임(베개 · 매트리스)과 병원의 휠체어 방석을 대표 보기로 들기",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "집에서는 주로 매트리스 · 베개 · 신발 · 담요에 쓰인다",
+      "scope": {
+       "who": "이 소재",
+       "limit": "가정용 대표 쓰임 · 영어 문서 기준"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "휠체어 방석, 병원 침대 베개, 오래 통증이나 자세 문제가 있는 사람을 받치는 패드에도 쓴다",
+      "scope": {
+       "who": "이 소재",
+       "limit": "의료 용도"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "미식축구 헬멧의 안감 같은 운동 장비에도 상품화됐다",
+      "scope": {
+       "who": "이 소재",
+       "limit": "나중의 상품화 보기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Memory_foam&action=raw",
+      "quote": "Its most common domestic uses are mattresses, pillows, shoes, and blankets."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Memory_foam&action=raw",
+      "quote": "It has medical uses, such as wheelchair seat cushions, hospital bed pillows"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Memory_foam&action=raw",
+      "quote": "[[Football helmet|American / Canadian football helmet]] liners"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "메모리",
+      "memory",
+      "템퍼",
+      "저반발",
+      "점탄성"
+     ],
+     "paraphrase": [
+      "기억하는 스펀지",
+      "모양을 기억하는",
+      "천천히 돌아오는"
+     ],
+     "claims": [
+      "모든 베개 · 매트리스가 이 소재라는 말",
+      "우주인용으로 만들었다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12559,
+    "status": "written",
+    "hint": "집에서 쓰는 베개와 매트리스는 물론 휠체어 방석에도 이 소재가 들어갑니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "집에서 쓰는 베개와 매트리스는 물론 휠체어 방석에도 이 소재가 들어갑니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 5606,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5606,
+    "hash": "39c9be4c84115b49",
+    "grade": 1,
+    "path": "기술·의학 > 자동차·교통 > 자동차 구조·용어",
+    "original": {
+     "question": "고무 날이 달린 팔이 자동차 앞유리 위를 오가며 빗물과 눈을 밀어내는 장치는 무엇일까요?",
+     "answer": "와이퍼",
+     "also": [
+      "앞유리 와이퍼"
+     ],
+     "hint": "비의 양을 감지해 자동으로 움직이는 방식도 있습니다.",
+     "explain": "메리 앤더슨은 1903년 이 장치로 특허를 받았지만 상업적 가치가 없다는 이유로 거절당했습니다. 특허는 대량 생산으로 이어지지 못한 채 1920년 끝났습니다."
+    },
+    "answerScope": {
+     "kind": "자동차 앞유리의 빗물 · 눈을 닦는 장치의 이름",
+     "mustDistinguish": [
+      "워셔액 분사 장치 — 물을 뿌릴 뿐 밀어내지 않는다",
+      "성에 제거 열선 — 팔이 없다"
+     ],
+     "finalAnswers": [
+      "와이퍼",
+      "앞유리 와이퍼",
+      "윈도 브러시",
+      "윈드실드 와이퍼"
+     ]
+    },
+    "purpose": "이 답을 알면 흔한 자동차 부품이 처음에는 팔리지 않았던 발명이라는 것을 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "고무 날이 달린 팔이 앞유리를 오가며 빗물과 눈을 밀어내는 모습"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "비의 양을 감지해 자동으로 움직이는 방식"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "상업적 가치가 없다는 이유로 거절당했습니다",
+      "why": "누가 무엇을 거절했는지 빠져 특허를 거절당한 것처럼 읽힌다",
+      "direction": "특허는 받았다는 것과, 권리를 팔려고 했을 때 캐나다 회사가 상업적 가치가 없다고 보고 사지 않았다는 것을 주어를 살려 가르기. 1920년 만료(F3)는 원문 그대로",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "메리 앤더슨은 1903년에 이 장치의 특허를 받았다",
+      "scope": {
+       "who": "메리 앤더슨",
+       "limit": "1903년 · 처음으로 작동한 장치의 발명자로 알려짐"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "앤더슨이 1905년 캐나다의 회사 디닝 앤드 에켄스타인에 발명의 권리를 팔려고 했으나, 회사는 판매를 맡을 만한 상업적 가치가 없다고 답했다",
+      "scope": {
+       "who": "앤더슨과 그 캐나다 회사",
+       "limit": "1905년의 거절 한 건 · 문서는 당시 자동차가 드물었다고도 적음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "17년짜리 특허는 대량 생산으로 이어지지 못한 채 1920년에 끝났다",
+      "scope": {
+       "who": "앤더슨의 특허",
+       "limit": "1920년 만료"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://popsci.com/technology/windshield-wiper-history-mary-anderson",
+      "quote": "Mary Anderson patented the device in 1903"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Mary_Anderson_(inventor)&action=raw",
+      "quote": "Therefore, when Anderson tried to sell the rights to her invention through a noted Canadian firm of Dinning and Eckenstein in 1905, they rejected her application."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Mary_Anderson_(inventor)&action=raw",
+      "quote": "Her 17-year patent expired in 1920 without having been put into mass production"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "와이퍼",
+      "wiper",
+      "브러시"
+     ],
+     "paraphrase": [
+      "창닦이"
+     ],
+     "claims": [
+      "특허청이 특허를 거절했다는 말",
+      "여자라서 거절당했다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5606,
+    "status": "written",
+    "explain": "메리 앤더슨은 1903년에 와이퍼 특허를 받았습니다. 1905년 앤더슨이 캐나다의 한 회사에 특허권 판매를 맡아 달라고 했지만, 회사는 상업적 가치가 충분하지 않다며 거절했습니다. 특허는 대량 생산으로 이어지지 못한 채 1920년에 만료됐습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "메리 앤더슨은 1903년에 와이퍼 특허를 받았습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "1905년 앤더슨이 캐나다의 한 회사에 특허권 판매를 맡아 달라고 했지만, 회사는 상업적 가치가 충분하지 않다며 거절했습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "특허는 대량 생산으로 이어지지 못한 채 1920년에 만료됐습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 2410,
+   "newIs": {
+    "question": "X",
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2410,
+    "hash": "ea34559905a2062e",
+    "grade": 2,
+    "path": "기술·의학 > 재료·건설 기술 > 토목 구조물",
+    "original": {
+     "question": "누르는 힘에 강한 콘크리트에 당기는 힘에 강한 철근을 넣어 약점을 보완한 건축 재료는 무엇일까요?",
+     "answer": "철근콘크리트",
+     "also": [
+      "RC"
+     ],
+     "hint": "안에 넣는 쇠는 빠져나오지 않도록 끝을 구부리거나 표면에 마디를 냅니다.",
+     "explain": "19세기 프랑스 정원사 조제프 모니에는 튼튼한 화분을 만들려고 철망을 넣어 1867년 특허를 받았습니다."
+    },
+    "answerScope": {
+     "kind": "두 재료를 합친 건축 재료의 이름",
+     "mustDistinguish": [
+      "철골 구조 — 강철 뼈대 자체로 서는 구조이고 돌 같은 재료 속에 묻는 것이 아니다",
+      "프리스트레스트 콘크리트 — 미리 당겨 힘을 준 갈래"
+     ],
+     "finalAnswers": [
+      "철근콘크리트",
+      "RC",
+      "페로콘크리트"
+     ]
+    },
+    "purpose": "이 답을 알면 아파트 공사장에서 왜 쇠막대를 먼저 엮고 반죽을 붓는지 이해할 수 있다",
+    "rewrite": [
+     "question",
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "explain",
+      "keepsWhat": "19세기 프랑스 정원사 조제프 모니에가 튼튼한 화분을 만들려 철망을 넣고 1867년 특허"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "Q9",
+      "text": "콘크리트에 … 철근을 넣어",
+      "why": "질문의 두 낱말을 이으면 답",
+      "direction": "두 낱말을 쓰지 않고 '자갈 · 모래를 시멘트 반죽으로 굳힌 돌 같은 재료'와 '그 속에 묻은 강철 막대'로 풀어, 누르는 힘과 당기는 힘의 짝을 살리기",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "끝을 구부리거나 표면에 마디를 냅니다",
+      "why": "질문에 이미 있는 쇠막대의 모양이라 새 길이 없다",
+      "direction": "공사장에서 기둥을 만드는 눈에 보이는 차례(뼈대를 먼저 세우고 그 둘레에 부어 굳힘)를 장면으로 주기. 질문이 차례를 쓰지 않아야 겹치지 않는다",
+      "uses": [
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "골재(자갈 · 모래)를 시멘트와 물로 반죽하면 몇 시간 뒤 굳어 돌 같은 단단한 재료가 된다",
+      "scope": {
+       "who": "바탕이 되는 재료",
+       "limit": "시멘트를 쓰는 것 · 아스팔트를 쓰는 것은 따로"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "core",
+      "text": "바탕 재료는 당기는 힘에 비교적 약해, 당기는 힘에 더 강한 보강재를 속에 넣어 메운다",
+      "scope": {
+       "who": "이 건축 재료",
+       "limit": "보강재는 보통 강철 막대지만 반드시 그런 것은 아님"
+      },
+      "certainty": "fact",
+      "causal": "당기는 힘에 약한 점을 보강재가 메운다",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "공사 현장의 기둥은 먼저 세워 둔 쇠 뼈대 둘레에 반죽을 부어 만든다",
+      "scope": {
+       "who": "이 재료로 만드는 기둥",
+       "limit": "현장에서 부어 만드는 방식의 보기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Concrete&action=raw",
+      "quote": "which hardens it after several hours to form a solid [[matrix (composite)|matrix]] that binds the materials together into a durable stone-like material"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Reinforced_concrete&action=raw",
+      "quote": "relatively low [[ultimate tensile strength|tensile strength]] and [[ductility]] are compensated for by the inclusion of reinforcement having higher tensile strength"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Reinforced_concrete&action=raw",
+      "quote": "seen before and after the concrete has been cast in place around its rebar frame"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "철근",
+      "콘크리트",
+      "RC",
+      "concrete",
+      "rebar"
+     ],
+     "paraphrase": [
+      "철골 시멘트",
+      "쇠를 넣은 공구리"
+     ],
+     "claims": [
+      "모니에가 처음 발명했다는 말",
+      "모든 건물이 이 재료로 지어진다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2410,
+    "status": "written",
+    "question": "자갈과 모래를 시멘트와 물로 반죽해 굳히면 돌처럼 단단해지지만 당기는 힘에는 약합니다. 이 약점을 보완하려고 속에 강철 막대 같은 보강재를 넣은 건축 재료의 일반적인 이름은 무엇일까요?",
+    "hint": "공사장에서 이 재료로 기둥을 만들 때는 쇠로 뼈대를 먼저 세우고 그 둘레에 반죽을 붓습니다.",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "자갈과 모래를 시멘트와 물로 반죽해 굳히면 돌처럼 단단해지지만 당기는 힘에는 약합니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      },
+      {
+       "s": "이 약점을 보완하려고 속에 강철 막대 같은 보강재를 넣은 건축 재료의 일반적인 이름은 무엇일까요?",
+       "f": [
+        "F2"
+       ]
+      }
+     ],
+     "hint": [
+      {
+       "s": "공사장에서 이 재료로 기둥을 만들 때는 쇠로 뼈대를 먼저 세우고 그 둘레에 반죽을 붓습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 688,
+   "newIs": {
+    "question": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 688,
+    "hash": "2de77b1a56769341",
+    "grade": 1,
+    "path": "기술·의학 > 자동차·교통 > 선박",
+    "original": {
+     "question": "어떤 문장의 줄임말로 만든 것이 아니라 모스 부호의 연속으로 정해졌으며 바다의 대표 조난 신호 세 글자는 무엇일까요?",
+     "answer": "SOS",
+     "also": [
+      "에스오에스"
+     ],
+     "hint": "타이타닉호가 가라앉을 때 통신사가 CQD와 섞어 보낸 신호입니다.",
+     "explain": "'Save Our Souls'나 'Save Our Ship'이라는 풀이는 신호가 정해진 뒤 사람들이 거꾸로 붙인 말입니다."
+    },
+    "answerScope": {
+     "kind": "바다의 조난 신호를 나타내는 세 글자",
+     "mustDistinguish": [
+      "CQD — 그전에 쓰던 신호",
+      "MAYDAY — 말로 외치는 조난 신호"
+     ],
+     "finalAnswers": [
+      "SOS",
+      "에스오에스"
+     ]
+    },
+    "purpose": "이 답을 알면 조난 신호가 줄임말이 아니라 치기 쉬운 부호였다는 것을 설명할 수 있다",
+    "rewrite": [
+     "question"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "hint",
+      "keepsWhat": "타이타닉 통신사가 CQD와 섞어 보낸 신호라는 장면"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "'Save Our Souls' 같은 풀이는 나중에 거꾸로 붙인 말"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "voice",
+      "text": "정해졌으며 바다의 대표 조난 신호 세 글자는",
+      "why": "이음말 뒤에 받는 서술어가 없어 문장이 끊긴다",
+      "direction": "단서와 범위는 그대로 두고 이음만 고치기 — 앞마디를 꾸밈말이나 쉼표 있는 마디로 바꿔 뒤의 명사에 붙이기. 새 사실은 더하지 않는다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "1906년 처음 합의될 때 이 신호는 구별하기 쉬운 모스 부호의 연속일 뿐 어떤 말의 줄임이 아니었다",
+      "scope": {
+       "who": "이 신호",
+       "limit": "1906년 국제 무선전신 협약 때"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "국제적으로 쓰는 조난 신호이며 처음에는 바다에서 쓰려고 정했다",
+      "scope": {
+       "who": "이 신호",
+       "limit": "해상 무선 용도로 시작 · 1999년 다른 체계로 바뀜"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=SOS&action=raw",
+      "quote": "was merely a distinctive Morse code sequence and was initially not an abbreviation"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=SOS&action=raw",
+      "quote": "used internationally, originally established for maritime use"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "SOS",
+      "에스오에스"
+     ],
+     "paraphrase": [
+      "우리 영혼을 구해 달라"
+     ],
+     "claims": [
+      "지금도 선박의 공식 무선 조난 신호 체계라는 말",
+      "부호가 무엇의 줄임이라는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 688,
+    "status": "written",
+    "question": "바다에서 구조를 요청할 때 쓰도록 정한 국제 조난 신호입니다. 어떤 말을 줄인 게 아니라 구별하기 쉬운 모스 부호를 이어 만든 이 신호는 무엇일까요?",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "바다에서 구조를 요청할 때 쓰도록 정한 국제 조난 신호입니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "어떤 말을 줄인 게 아니라 구별하기 쉬운 모스 부호를 이어 만든 이 신호는 무엇일까요?",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 5054,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5054,
+    "hash": "0613a8d95c1f122d",
+    "grade": 3,
+    "path": "기술·의학 > 재료·건설 기술 > 토목 구조물",
+    "original": {
+     "question": "네바다와 애리조나의 경계인 콜로라도강을 막아 미드호를 만든 아치중력댐으로, 한때 볼더 댐이라 불렸던 댐은 무엇일까요?",
+     "answer": "후버 댐",
+     "also": [],
+     "hint": "콘크리트를 한꺼번에 부으면 식는 데 125년이 걸린다는 계산 때문에 블록으로 나누어 만들었습니다.",
+     "explain": "루스벨트 행정부 때 붙인 이름은 1947년 의회의 결정으로 바뀌었습니다. 현재 이름은 허버트 후버 대통령에게서 왔습니다."
+    },
+    "answerScope": {
+     "kind": "콜로라도강의 댐 이름",
+     "mustDistinguish": [
+      "글렌캐니언 댐 — 콜로라도강이지만 파월호를 만든다",
+      "그랜드쿨리 댐 — 컬럼비아강"
+     ],
+     "finalAnswers": [
+      "후버 댐"
+     ]
+    },
+    "purpose": "이 답을 알면 미국 영화와 여행 이야기에 나오는 거대한 댐이 어느 것인지 알아볼 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "네바다 · 애리조나 경계 콜로라도강 · 미드호 · 아치중력댐 · 옛 이름 볼더 댐"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "루스벨트 때 붙은 이름이 1947년 의회 결정으로 바뀐 것과 현재 이름의 유래 인물"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "식는 데 125년이 걸린다는 계산",
+      "why": "공사 뒷이야기라 이름이 떠오르지 않는다",
+      "direction": "영화에서 본 장면으로 바꾸기 — 2007년 영화 트랜스포머에서 거대 로봇 메가트론을 숨겨 둔 곳. 댐이라는 갈래는 질문이 이미 말하므로 장면만",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "2007년 영화 트랜스포머에서는 이곳에 디셉티콘 우두머리 메가트론의 몸을 가두어 두고, 이곳이 공격을 받는다",
+      "scope": {
+       "who": "영화 트랜스포머(2007)",
+       "limit": "영화 속 설정"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "1978년 영화 슈퍼맨에서는 지진으로 이 댐이 무너진다",
+      "scope": {
+       "who": "영화 슈퍼맨(1978)",
+       "limit": "영화 속 설정"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "이 댐의 콘크리트는 샌프란시스코에서 뉴욕까지 2차선 도로를 깔 만큼이다",
+      "scope": {
+       "who": "이 댐",
+       "limit": "문서의 견줌"
+      },
+      "certainty": "estimate",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hoover_Dam_in_popular_culture&action=raw",
+      "quote": "Hoover Dam is used to house the remains of the [[Decepticon]] leader [[Megatron]], with the dam coming under attack"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hoover_Dam_in_popular_culture&action=raw",
+      "quote": "The dam is collapsed by an earthquake in [[Superman (1978 film)|''Superman'']]"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hoover_Dam&action=raw",
+      "quote": "there is enough concrete in the dam to pave a two-lane highway from San Francisco to New York"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "후버",
+      "Hoover"
+     ],
+     "paraphrase": [
+      "31대 대통령 댐",
+      "진공청소기 이름과 같은"
+     ],
+     "claims": [
+      "세계에서 가장 큰 댐이라는 말",
+      "실제로 무너진 적이 있다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5054,
+    "status": "written",
+    "hint": "2007년 영화 《트랜스포머》에서 디셉티콘의 우두머리 메가트론을 가둬 둔 곳입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "2007년 영화 《트랜스포머》에서 디셉티콘의 우두머리 메가트론을 가둬 둔 곳입니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 3038,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 3038,
+    "hash": "b0648e9574473070",
+    "grade": 3,
+    "path": "기술·의학 > 재료·건설 기술 > 건설 공법",
+    "original": {
+     "question": "약한 지반을 지나 단단한 흙이나 암반층까지 건물의 하중을 전달하려고 땅속 깊이 박는 수직 부재는 무엇일까요?",
+     "answer": "말뚝",
+     "also": [
+      "파일",
+      "말뚝 기초",
+      "파일 기초"
+     ],
+     "hint": "나무나 철근콘크리트, 강철로 만듭니다.",
+     "explain": "베네치아에서는 물에 강한 오리나무 줄기를 진흙에 촘촘히 박아 단단한 점토층에 닿게 하고 그 위에 건물을 지었습니다."
+    },
+    "answerScope": {
+     "kind": "땅에 깊이 박아 무게를 받치는 긴 부재의 이름",
+     "mustDistinguish": [
+      "기둥 — 땅 위에 서서 지붕을 받친다",
+      "앵커 — 당기는 힘을 붙들어 맨다",
+      "케이슨 — 속이 빈 큰 통을 가라앉힌다"
+     ],
+     "finalAnswers": [
+      "말뚝",
+      "파일",
+      "기초 말뚝"
+     ]
+    },
+    "purpose": "이 답을 알면 무른 땅에 건물을 지을 때 무엇을 먼저 박는지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "약한 지반을 지나 단단한 층까지 하중을 전달하려고 깊이 박는 수직 부재"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "베네치아에서 오리나무 줄기를 진흙에 박아 건물을 올린 이야기"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "나무나 철근콘크리트, 강철로 만듭니다",
+      "why": "이웃 부재에도 똑같이 맞는다",
+      "direction": "공사장에서 높이 든 무거운 추를 떨어뜨려 쾅쾅 내리쳐 땅속에 밀어 넣는 눈과 귀의 장면으로. 아래 끝이 뾰족하다는 모양(F2)을 보태도 된다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "가장 흔한 박는 기계는 부재 위의 안내 틀 사이에 무거운 추를 두고, 동력으로 추를 들어 올려 박는다",
+      "scope": {
+       "who": "건설 현장의 박는 기계",
+       "limit": "가장 흔한 형식"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "땅에 두드려 박는 것이며 아래쪽 끝이 뾰족하다",
+      "scope": {
+       "who": "우리말 사전의 뜻풀이",
+       "limit": "일상에서 쓰는 뜻"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pile_driver&action=raw",
+      "quote": "uses a heavy weight situated between vertical guides placed above a pile. The weight is raised by some motive power"
+     },
+     {
+      "id": "S2",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EB%A7%90%EB%9A%9D",
+      "quote": "땅에 두드려 박는 기둥이나 몽둥이. 아래쪽 끝이 뾰족하다."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "말뚝",
+      "파일",
+      "항타",
+      "pile"
+     ],
+     "paraphrase": [
+      "박기 놀이"
+     ],
+     "claims": [
+      "모든 건물에 필요하다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 3038,
+    "status": "written",
+    "hint": "공사장에서는 기계로 무거운 추를 높이 들어 올렸다가 이걸 쾅쾅 내리쳐 땅에 박습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "공사장에서는 기계로 무거운 추를 높이 들어 올렸다가 이걸 쾅쾅 내리쳐 땅에 박습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 7418,
+   "newIs": {
+    "hint": "Y",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 7418,
+    "hash": "ef692a4f76e4dc24",
+    "grade": 1,
+    "path": "기술·의학 > 자동차·교통 > 도로·교통 체계",
+    "original": {
+     "question": "지나가는 차의 속도를 재고 제한 속도를 넘은 차를 사진으로 남기는 장치는 무엇일까요?",
+     "answer": "과속 단속 카메라",
+     "also": [
+      "과속 카메라",
+      "단속 카메라",
+      "과속 감시 카메라",
+      "무인 단속 카메라",
+      "스피드 카메라",
+      "과속 감지 카메라"
+     ],
+     "hint": "네덜란드 랠리 선수 가초니데스가 자기 주행 속도를 재려고 만든 장치에서 비롯됐습니다.",
+     "explain": "가초니데스는 1958년 가초미터를 세웠습니다. 이 회사는 1965년 첫 신호 위반 단속 카메라도 내놓았습니다."
+    },
+    "answerScope": {
+     "kind": "속도를 어긴 차를 찍는 도로 장치의 이름",
+     "mustDistinguish": [
+      "신호 위반 단속 카메라 — 속도가 아니라 빨간불",
+      "이동식 속도 측정기(스피드건) — 사진을 남기는 고정 장치가 아닐 수 있다",
+      "방범 CCTV — 속도를 재지 않는다"
+     ],
+     "finalAnswers": [
+      "과속 단속 카메라",
+      "과속 카메라",
+      "단속 카메라",
+      "과속 감시 카메라",
+      "무인 단속 카메라",
+      "스피드 카메라",
+      "과속 감지 카메라",
+      "무인 과속 단속 카메라",
+      "과속 단속기"
+     ]
+    },
+    "purpose": "이 답을 알면 내비게이션 안내와 과태료 통지가 어떤 장치에서 비롯되는지 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "지나가는 차의 속도를 재고 제한을 넘은 차를 사진으로 남기는 장치"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "네덜란드 랠리 선수 가초니데스가",
+      "why": "낯선 사람의 발명 일화이고 속도를 잰다는 말은 질문에 있다",
+      "direction": "운전석에서 겪는 장면으로 — 내비게이션 지도에 위치가 표시되어 있고, 그 앞에서만 속도를 줄였다가 지나면 다시 밟는 버릇",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "가초미터를 세웠습니다",
+      "why": "가초미터가 회사인지 장치인지 드러나지 않는다",
+      "direction": "'가초미터라는 회사를 세웠다'처럼 회사임을 밝히기. 원래 자기 코너 속도를 재려 했다는 내력(F4)은 힌트를 바꾸면서 해설로 옮겨 올 수 있다. 첫 신호 위반 장치의 해는 자료가 갈리니 해를 빼거나 '1960년대'로",
+      "uses": [
+       "F3",
+       "F4",
+       "F5"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "내비게이션 지도에 이 장치의 위치가 지점 정보로 겹쳐 표시되기도 한다",
+      "scope": {
+       "who": "운전 안내 지도",
+       "limit": "그런 정보를 담은 지도"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "운전자가 이 장치 앞에서만 속도를 줄였다가 다시 올리는 일이 있어 구간 단속 같은 방식이 나왔다",
+      "scope": {
+       "who": "한국의 도로",
+       "limit": "고정식 장치의 보기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "가초미터는 전직 경주 선수 모리스 가초니데스가 1958년에 세운 회사다",
+      "scope": {
+       "who": "가초미터라는 회사",
+       "limit": "1958년 설립 · 네덜란드"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "가초니데스는 원래 운전 실력을 높이려고 자기 코너 주행 속도를 재려고 그 장치를 만들었다",
+      "scope": {
+       "who": "가초니데스",
+       "limit": "위키 문서 한 곳의 설명"
+      },
+      "certainty": "claim",
+      "causal": "운전 실력을 높이려고 코너 속도를 재려 했다",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "context",
+      "text": "이 회사는 첫 신호 위반 단속 장치도 내놓았는데 그 해는 1965년과 1966년으로 자료가 갈린다",
+      "scope": {
+       "who": "가초미터사",
+       "limit": "영어 위키는 1965, 회사 누리집은 1966"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S5"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Traffic_enforcement_camera&action=raw",
+      "quote": "map showing speed camera [[point of interest|POI]] information overlaid onto it"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B3%BC%EC%86%8D_%EB%8B%A8%EC%86%8D&action=raw",
+      "quote": "앞에서만 속도를 감속했다가"
+     },
+     {
+      "id": "S3",
+      "url": "https://www.sensysgatso.com/about/our-heritage",
+      "quote": "Gatso was founded in 1958 by former racing driver Maurice Gatsonides"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Maus_Gatsonides&action=raw",
+      "quote": "He originally invented the Gatso speed camera to measure his cornering speed in an attempt to improve his driving."
+     },
+     {
+      "id": "S5",
+      "url": "https://en.wikipedia.org/w/index.php?title=Traffic_enforcement_camera&action=raw",
+      "quote": "Gatsometer introduced the first red light camera in 1965"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "과속",
+      "단속",
+      "카메라",
+      "camera"
+     ],
+     "paraphrase": [
+      "속도 위반 잡는 사진기",
+      "속도 어기면 찍는"
+     ],
+     "claims": [
+      "첫 신호 위반 장치가 꼭 1965년이라는 말",
+      "가초니데스가 처음부터 단속용으로 만들었다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 7418,
+    "status": "written",
+    "hint": "내비게이션 지도에 위치가 표시되기도 합니다. 이 장치 앞에서만 속도를 줄였다가 지나자마자 다시 속도를 내는 운전자도 있습니다.",
+    "explain": "전직 자동차 경주 선수 모리스 가초니데스는 1958년 네덜란드에 가초미터라는 회사를 세웠습니다. 영어판 위키백과에 따르면 그는 운전 실력을 높이려고 코너에서 자기 차의 속도를 재는 장치를 만들었습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "내비게이션 지도에 위치가 표시되기도 합니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "이 장치 앞에서만 속도를 줄였다가 지나자마자 다시 속도를 내는 운전자도 있습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "전직 자동차 경주 선수 모리스 가초니데스는 1958년 네덜란드에 가초미터라는 회사를 세웠습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "영어판 위키백과에 따르면 그는 운전 실력을 높이려고 코너에서 자기 차의 속도를 재는 장치를 만들었습니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 1945,
+   "newIs": {
+    "hint": "X",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1945,
+    "hash": "aa6350597e5c680e",
+    "grade": 3,
+    "path": "기술·의학 > 자동차·교통 > 자동차 구조·용어",
+    "original": {
+     "question": "타이어에서 노면에 직접 닿는 바깥 고무 면으로, 홈과 무늬를 새겨 놓은 부분은 무엇일까요?",
+     "answer": "트레드",
+     "also": [
+      "트레드 패턴",
+      "타이어 트레드"
+     ],
+     "hint": "빗길에서는 이 부분의 홈으로 물이 빠져나가 미끄러짐을 줄여 줍니다.",
+     "explain": "깊이가 1.6밀리미터 아래로 닳으면 교체해야 한다고 정해져 있습니다."
+    },
+    "answerScope": {
+     "kind": "타이어에서 땅에 닿는 겉 고무 부분의 이름",
+     "mustDistinguish": [
+      "사이드월 — 타이어 옆면",
+      "비드 — 휠에 걸리는 안쪽 테두리",
+      "트레드 패턴 — 그 위에 새긴 무늬만"
+     ],
+     "finalAnswers": [
+      "트레드",
+      "타이어 트레드",
+      "트레드부"
+     ]
+    },
+    "purpose": "이 답을 알면 타이어를 언제 갈아야 하는지 볼 때 어느 곳을 살피는지 이해할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "hint",
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "노면에 직접 닿는 바깥 고무 면이고 홈과 무늬가 새겨진 부분"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "홈으로 물이 빠져나가",
+      "why": "질문이 말한 홈의 기능을 풀어 말했다",
+      "direction": "100원 동전을 거꾸로 꽂아 이순신 장군의 삿갓이 보이는지 살피는 겪어 본 장면으로",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "깊이가 1.6밀리미터 아래로",
+      "why": "무엇의 깊이인지(홈) 빠졌다",
+      "direction": "'홈의 깊이'라고 밝히고, 법으로 마모 한도를 정했다는 것(F2)을 분명히. 1.6mm는 최소선이고 그보다 일찍 바꾸라는 권고(F3)를 보태도 된다",
+      "uses": [
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "100원 동전을 뒤집어 홈에 끼웠을 때 이순신 장군의 삿갓이 안 보이면 정상, 보이면 갈 때라고 본다",
+      "scope": {
+       "who": "승용차 타이어",
+       "limit": "간이 확인법 · 방송 설명"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "타이어 홈이 1.6mm 미만으로 남으면 법에 어긋나 갈아야 한다",
+      "scope": {
+       "who": "한국의 타이어",
+       "limit": "방송에서의 법 설명"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "홈 깊이 7mm인 새 타이어와 1.6mm로 닳은 타이어는 젖은 길 시속 100km 이상 급제동에서 제동력이 약 2배 차이 났다",
+      "scope": {
+       "who": "타이어 회사 한 곳의 실험",
+       "limit": "젖은 노면 · 한국타이어 실험"
+      },
+      "certainty": "estimate",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.ytn.co.kr/_ln/0103_202107061143328015",
+      "quote": "100원짜리 동전의 삿갓이 보이냐 안 보이냐로, 삿갓이 안 보이면 정상이고 보이면 교체시기가 됐다고 판단"
+     },
+     {
+      "id": "S2",
+      "url": "https://www.ytn.co.kr/_ln/0103_202107061143328015",
+      "quote": "1.6mm 미만으로 트레드가 남아 있을 경우, 이게 불법이기 때문에 타이어를 교체해야 되고"
+     },
+     {
+      "id": "S3",
+      "url": "https://www.hankooktire.com/global/ko/company/media-list/media-detail.631132.html",
+      "quote": "홈의 깊이가 1.6mm로 심하게 마모된 타이어는 약 2배 가까이 제동력이 차이가 났다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "트레드",
+      "tread"
+     ],
+     "paraphrase": [
+      "접지면",
+      "닿는 면 고무"
+     ],
+     "claims": [
+      "1.6mm까지는 안전하다는 말",
+      "홈이 없는 타이어는 이 부분이 없다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1945,
+    "status": "written",
+    "hint": "YTN이 소개한 승용차 타이어 점검법은 이곳에 100원짜리 동전을 거꾸로 끼워 이순신 장군의 삿갓이 보이는지 살피는 것입니다.",
+    "explain": "한국에서는 트레드가 닳아 홈 깊이가 1.6mm 미만이 되면 법에 따라 타이어를 교체해야 합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "YTN이 소개한 승용차 타이어 점검법은 이곳에 100원짜리 동전을 거꾸로 끼워 이순신 장군의 삿갓이 보이는지 살피는 것입니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "한국에서는 트레드가 닳아 홈 깊이가 1.6mm 미만이 되면 법에 따라 타이어를 교체해야 합니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint",
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 7548,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 7548,
+    "hash": "61b651fb07d1aa9f",
+    "grade": 2,
+    "path": "문화·예술 > 만화·웹툰 > 한국 만화·웹툰",
+    "original": {
+     "question": "🦖🧊🐦👽 — 이모지가 나타내는 한국 만화·애니메이션은?",
+     "answer": "아기공룡 둘리",
+     "also": [
+      "둘리"
+     ],
+     "hint": "1987년 TV 방영 쥬라기 꼬마 캐릭터",
+     "explain": "이모지: 아기 공룡 · 얼음 · 또치(새) · 도우너(외계인)"
+    },
+    "answerScope": {
+     "kind": "한국 만화 · 애니메이션 작품 제목",
+     "mustDistinguish": [
+      "영심이 · 달려라 하니 — 같은 무렵 만화지만 공룡 주인공이 아니다"
+     ],
+     "finalAnswers": [
+      "아기공룡 둘리",
+      "둘리"
+     ]
+    },
+    "purpose": "이 답을 알면 한국을 대표하는 만화 캐릭터와 그 식구들 이야기를 알아볼 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "🦖🧊🐦👽 이모지와 '한국 만화 · 애니메이션'이라는 범위"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "공룡 · 얼음 · 또치 · 도우너의 이모지 풀이"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "1987년 TV 방영 쥬라기 꼬마 캐릭터",
+      "why": "공룡을 되풀이하고 해는 다른 만화에도 맞는다",
+      "direction": "이모지 문항의 짧은 끊김말 꼴로 — 고길동 아저씨 집에 얹혀 사는 말썽꾸러기 식구. 이모지 해설의 또치 · 도우너는 쓰지 않는다",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "주인공과 친구들은 고길동의 집에 얹혀 살고 있다",
+      "scope": {
+       "who": "이 작품의 주인공 일행",
+       "limit": "원작의 주요 설정"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "1987년 KBS에서 만화영화로 방영됐다",
+      "scope": {
+       "who": "이 작품",
+       "limit": "1987년 첫 TV 방영"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%84%EA%B8%B0%EA%B3%B5%EB%A3%A1_%EB%91%98%EB%A6%AC&action=raw",
+      "quote": "일행이 고길동 집에 살고 있다"
+     },
+     {
+      "id": "S2",
+      "url": "https://www.khan.co.kr/article/200902190931005/amp",
+      "quote": "87년 KBS에서 만화영화로도 방영된"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "둘리",
+      "아기공룡"
+     ],
+     "paraphrase": [
+      "아기 공룡 만화"
+     ],
+     "claims": [
+      "둘리가 쥬라기 시대에서 왔다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 7548,
+    "status": "written",
+    "hint": "주인공과 친구들이 고길동 아저씨 집에 얹혀삽니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "주인공과 친구들이 고길동 아저씨 집에 얹혀삽니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 12558,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12558,
+    "hash": "5ef46e362ff26494",
+    "grade": 3,
+    "path": "기술·의학 > 재료·건설 기술 > 플라스틱·신소재",
+    "original": {
+     "question": "물이 넓게 퍼지지 않고 방울을 이룰 만큼 물을 강하게 밀어내는 표면에서 때가 저절로 씻겨 나가는 현상은 무엇일까요?",
+     "answer": "연잎 효과",
+     "also": [
+      "연꽃잎 효과",
+      "로터스 효과",
+      "초소수성 자기 세정",
+      "연꽃 효과",
+      "연잎 현상",
+      "로터스 이펙트"
+     ],
+     "hint": "이 원리를 본떠 지붕용 기와나 직물을 깨끗하고 건조하게 유지하는 기술이 개발됐습니다.",
+     "explain": "연잎 효과가 나타나는 표면에서는 먼지가 닿아 있는 면적이 아주 작습니다. 그래서 물방울이 지나갈 때 먼지가 표면에서 쉽게 떨어져 물방울에 딸려 나갑니다."
+    },
+    "answerScope": {
+     "kind": "물방울이 때를 씻어 가는 표면 현상의 이름",
+     "mustDistinguish": [
+      "모세관 현상 — 좁은 틈으로 물이 올라간다",
+      "표면 장력 — 방울이 생기는 힘일 뿐 때가 씻기는 현상 이름이 아니다",
+      "장미꽃잎 효과 — 물방울이 붙어 있다"
+     ],
+     "finalAnswers": [
+      "연잎 효과",
+      "연꽃잎 효과",
+      "로터스 효과",
+      "초소수성 자기 세정",
+      "연꽃 효과",
+      "연잎 현상",
+      "로터스 이펙트"
+     ]
+    },
+    "purpose": "이 답을 알면 물이 또르르 굴러 먼지까지 씻어 가는 코팅이 무엇을 본뜬 것인지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "물을 강하게 밀어내는 표면에서 때가 저절로 씻겨 나가는 현상"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "먼지가 닿는 면적이 작아 물방울에 딸려 나가는 원리"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "지붕용 기와나 직물을 깨끗하고 건조하게",
+      "why": "질문의 물 밀어내기를 다시 말해 식물로 이어지지 않는다",
+      "direction": "이름이 온 식물로 잇기 — 진흙에서 자라도 더럽혀지지 않는다고 불교에서 귀하게 여기며, 잎이 둥근 방패 모양인 늪의 식물. 이름의 첫 글자가 드러나는 낱말(물 고인 못을 가리키는 흔한 말 따위)은 피해 '늪'으로",
+      "uses": [
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "context",
+      "text": "이 현상의 이름은 이런 자기 청소 성질을 보이는 Nelumbo 속 식물의 잎에서 왔다",
+      "scope": {
+       "who": "그 식물의 잎",
+       "limit": "이 성질은 다른 식물 · 곤충 날개에서도 보임"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "불교에서는 이 식물의 꽃이 진흙 속에서 피어도 더러움에 물들지 않는 것에 빗대어 본래의 성품을 말한다",
+      "scope": {
+       "who": "불교의 상징",
+       "limit": "불교에서의 뜻"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "이 식물의 잎은 둥근 방패 모양이고 늪 · 논 등에 많이 자란다",
+      "scope": {
+       "who": "이 식물",
+       "limit": "일반적인 생김과 사는 곳"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Lotus_effect&action=raw",
+      "quote": "refers to self-cleaning properties that are a result of [[ultrahydrophobicity]] as exhibited by the leaves of ''[[Nelumbo]]''"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%85%9C%ED%94%8C%EC%8A%A4%ED%85%8C%EC%9D%B4&action=raw",
+      "quote": "진흙 속에서 피어나도 더러움에 물들지 않는 것처럼"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%97%B0%EA%BD%83&action=raw",
+      "quote": "잎은 원형의 방패 모양이며"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "연잎",
+      "연꽃",
+      "로터스",
+      "lotus",
+      "자기 세정",
+      "초소수성"
+     ],
+     "paraphrase": [
+      "스스로 깨끗해지는",
+      "물을 밀어내는 잎"
+     ],
+     "claims": [
+      "이 식물만의 성질이라는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12558,
+    "status": "written",
+    "hint": "불교에서 진흙 속에 피어도 더러움에 물들지 않는다고 여기는 꽃이 있습니다. 이 현상의 이름은 그 꽃을 피우는 식물의 둥근 방패 모양 잎에서 따왔습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "불교에서 진흙 속에 피어도 더러움에 물들지 않는다고 여기는 꽃이 있습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "이 현상의 이름은 그 꽃을 피우는 식물의 둥근 방패 모양 잎에서 따왔습니다.",
+       "f": [
+        "F1",
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 12021,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12021,
+    "hash": "ca00caab8d11f9c1",
+    "grade": 3,
+    "path": "기술·의학 > 항공·우주 기술 > 인공위성·탐사선",
+    "original": {
+     "question": "소행성의 시료를 처음 지구에 가져온 일본의 탐사 임무는 무엇일까요?",
+     "answer": "하야부사",
+     "also": [
+      "하야부사 1호",
+      "하야부사 탐사선"
+     ],
+     "hint": "제논 이온 엔진을 2년 가까이 거의 쉬지 않고 가동해 이토카와에 접근했습니다.",
+     "explain": "하야부사는 2005년에 우주선 자세를 잡는 반작용 휠 두 개가 고장 났습니다. 함께 실어 보낸 소형 착륙선 미네르바도 소행성 표면에 닿지 못했습니다."
+    },
+    "answerScope": {
+     "kind": "일본 소행성 탐사 임무(탐사선)의 이름",
+     "mustDistinguish": [
+      "하야부사 2호 — 류구의 시료를 가져온 후속 임무",
+      "오시리스-렉스 — 미국의 베누 탐사",
+      "가구야 — 일본의 달 탐사"
+     ],
+     "finalAnswers": [
+      "하야부사",
+      "하야부사 1호",
+      "하야부사 탐사선",
+      "하야부사호",
+      "MUSES-C"
+     ]
+    },
+    "purpose": "이 답을 알면 소행성 시료 귀환 뉴스에서 어느 임무가 처음이었는지 말할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "소행성 시료를 처음 지구로 가져온 일본 임무"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "반작용 휠 두 개 고장, 소형 착륙선 미네르바의 실패"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "이토카와에 접근했습니다",
+      "why": "소행성 이름을 탐사선과 이미 이어 아는 사람만 떠올린다",
+      "direction": "함께 쓰는 이름으로 — 도쿄와 홋카이도 사이를 달리는 일본 신칸센 고속열차에도 같은 이름이 붙어 있다. 영화(F3)를 덧붙여도 된다",
+      "uses": [
+       "F1",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "도쿄와 신하코다테호쿠토를 잇는 일본 신칸센의 급행 열차 가운데 같은 이름을 쓰는 것이 있다",
+      "scope": {
+       "who": "일본 신칸센 열차",
+       "limit": "2011년부터 운행하는 급행"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "2010년 시료 캡슐은 호주 우메라 근처에 낙하산으로 내려왔고 본체는 대기권에 다시 들어왔다",
+      "scope": {
+       "who": "이 탐사선",
+       "limit": "2010년 6월 귀환"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "이 탐사선의 이야기는 2012년 일본 영화 '하루카나루 기칸'의 바탕이 됐다",
+      "scope": {
+       "who": "일본 영화",
+       "limit": "2012년 개봉작 · 2011년 작품도 따로 있음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hayabusa_(train)&action=raw",
+      "quote": "high-speed [[Shinkansen]] service operated by [[East Japan Railway Company]] (JR East)"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hayabusa&action=raw",
+      "quote": "It landed via parachute near [[Woomera, South Australia|Woomera]], Australia."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hayabusa:_Harukanaru_Kikan&action=raw",
+      "quote": "based on the story of the ''[[Hayabusa]]'' asteroid probe"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "하야부사",
+      "はやぶさ",
+      "MUSES",
+      "Hayabusa"
+     ],
+     "paraphrase": [
+      "송골매",
+      "일본어로 새 이름",
+      "falcon"
+     ],
+     "claims": [
+      "영화 제목을 답 없이 그대로 옮긴 것(제목에 이름이 들어 있다)"
+     ]
+    },
+    "short": [
+     "힌트: 영화 제목에는 답 글자가 들어 있으니 제목을 적지 않는다"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12021,
+    "status": "written",
+    "hint": "이 탐사선이 보낸 시료 캡슐은 낙하산을 타고 호주 우메라 근처에 내려왔습니다. 도쿄와 신하코다테호쿠토를 잇는 신칸센 급행열차 중에 이 탐사선과 이름이 같은 열차가 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "이 탐사선이 보낸 시료 캡슐은 낙하산을 타고 호주 우메라 근처에 내려왔습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "도쿄와 신하코다테호쿠토를 잇는 신칸센 급행열차 중에 이 탐사선과 이름이 같은 열차가 있습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 6149,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6149,
+    "hash": "895ce45ec0a7686f",
+    "grade": 2,
+    "path": "문화·예술 > 건축 > 한국 건축",
+    "original": {
+     "question": "서울 정동에 있으며 석조전 같은 서양식 건물이 남아 있는 조선·대한제국의 궁궐은 어디일까요?",
+     "answer": "덕수궁",
+     "also": [
+      "경운궁",
+      "서울 덕수궁"
+     ],
+     "hint": "1904년 큰 화재로 전각 대부분이 불탔던 궁궐입니다.",
+     "explain": "임진왜란 뒤 선조가 월산대군의 집을 임시 거처로 쓰며 궁이 되었습니다. 1907년 경운궁에서 지금 이름으로 바뀌었습니다."
+    },
+    "answerScope": {
+     "kind": "서울의 궁궐 이름",
+     "mustDistinguish": [
+      "경희궁 — 정동과 가까우나 석조전이 없다",
+      "창경궁 · 창덕궁 — 정동이 아니다"
+     ],
+     "finalAnswers": [
+      "덕수궁",
+      "경운궁",
+      "서울 덕수궁"
+     ]
+    },
+    "purpose": "이 답을 알면 서울 시청 앞 궁궐 둘레를 걸을 때 그곳이 어디인지 알아볼 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "서울 정동 · 석조전 같은 서양식 건물 · 조선과 대한제국의 궁궐"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "임진왜란 뒤 선조가 월산대군 집을 거처로 쓴 것, 1907년 이름이 바뀐 것"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "1904년 큰 화재로 전각 대부분이 불탔던",
+      "why": "화재 연도는 답으로 데려가지 않는다",
+      "direction": "눈에 보이고 귀에 익은 길로 — 바깥 돌담길을 연인이 함께 걸으면 헤어진다는 속설(전해지는 이야기로 말하기). 시청 앞 광장 쪽을 향한 대한문 정문(F2)을 보태도 된다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 궁의 돌담 바깥 길에는 연인이 함께 걸으면 오래지 않아 헤어진다는 전설이 있다",
+      "scope": {
+       "who": "이 궁 둘레의 돌담길",
+       "limit": "전해오는 이야기"
+      },
+      "certainty": "legend",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "정문인 대한문은 시청 앞 광장 쪽을 향해 동쪽으로 서 있다",
+      "scope": {
+       "who": "이 궁의 현재 정문",
+       "limit": "도로 확장으로 위치가 옮겨진 현재 모습"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8D%95%EC%88%98%EA%B6%81%EA%B8%B8&action=raw",
+      "quote": "함께 걸으면 오래지 않아 헤어지게 된다는 전설"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8D%95%EC%88%98%EA%B6%81&action=raw",
+      "quote": "시청 앞 광장 쪽으로 동향하고 있는 현재의 대한문"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "덕수",
+      "경운"
+     ],
+     "paraphrase": [
+      "덕을 누리며 오래 살라는 궁"
+     ],
+     "claims": [
+      "돌담길을 걸으면 실제로 헤어진다는 말",
+      "속설의 까닭(가정법원)을 사실처럼 쓰는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6149,
+    "status": "written",
+    "hint": "이 궁의 돌담길을 연인이 함께 걸으면 오래지 않아 헤어진다는 이야기도 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "이 궁의 돌담길을 연인이 함께 걸으면 오래지 않아 헤어진다는 이야기도 있습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 9012,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9012,
+    "hash": "eca13e0b7238204d",
+    "grade": 1,
+    "path": "기술·의학 > 재료·건설 기술 > 플라스틱·신소재",
+    "original": {
+     "question": "장 본 물건을 담아 옮길 때 흔히 쓰는 얇은 플라스틱 봉투는 무엇일까요?",
+     "answer": "비닐봉지",
+     "also": [
+      "플라스틱 쇼핑백",
+      "플라스틱 봉지",
+      "비닐백"
+     ],
+     "hint": "미국과 유럽에서 이 물건을 만드는 방법에 관한 특허 출원은 1950년대 초까지 거슬러 올라갑니다.",
+     "explain": "스웨덴의 엔지니어 스텐 구스타프 툴린은 가볍고 구조가 단순하면서도 많은 물건을 담을 수 있는 봉지를 설계했습니다. 셀로플라스트가 1965년에 이 설계로 특허를 받았고, 1980년대 중반부터 플라스틱 봉지는 일상적인 장보기 도구로 자리 잡았습니다."
+    },
+    "answerScope": {
+     "kind": "장바구니 대신 쓰는 얇은 플라스틱 주머니의 이름",
+     "mustDistinguish": [
+      "종이봉투 — 재질이 종이",
+      "지퍼백 — 여닫는 지퍼가 있는 보관용",
+      "에코백 — 천으로 만든 것"
+     ],
+     "finalAnswers": [
+      "비닐봉지",
+      "플라스틱 쇼핑백",
+      "플라스틱 봉지",
+      "비닐백",
+      "비닐 쇼핑백"
+     ]
+    },
+    "purpose": "이 답을 알면 가게의 유료화와 사용 규제, 바다 쓰레기 뉴스가 무엇을 말하는지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "장 본 물건을 담아 옮길 때 흔히 쓰는 얇은 플라스틱 봉투"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "툴린의 설계, 1965년 특허, 1980년대 중반 일상화"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "특허 출원은 1950년대 초",
+      "why": "특허 연대는 이름으로 이어지지 않는다",
+      "direction": "눈에 보이는 장면으로 — 바다에 떠다니면 해파리처럼 보여 바다거북이 먹이인 줄 알고 삼킨다는 이야기. 가볍고 물기에 젖지 않는 성질(F2)을 보태도 된다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "바다에 떠다니는 모습이 해파리와 비슷해, 장수거북 같은 바다 동물이 잘못 삼켜 큰 위험이 된다",
+      "scope": {
+       "who": "바다에 버려진 것",
+       "limit": "바다 동물 · 장수거북"
+      },
+      "certainty": "fact",
+      "causal": "해파리처럼 보여 잘못 먹는다",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "무게가 가볍고 값이 싸며 물기가 있어도 젖거나 새지 않아 널리 쓰인다",
+      "scope": {
+       "who": "이 물건",
+       "limit": "일반적인 성질"
+      },
+      "certainty": "fact",
+      "causal": "가볍고 싸고 새지 않아 널리 쓰인다",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "여러 나라에서 얇은 것의 사용을 금지하거나 값을 받는 법을 두고 있다",
+      "scope": {
+       "who": "얇은 일회용",
+       "limit": "21세기 초 여러 나라의 흐름"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Plastic_bag&action=raw",
+      "quote": "The way in which the bags float in open water can resemble a [[jellyfish]], posing significant dangers"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B9%84%EB%8B%90%EB%B4%89%ED%88%AC&action=raw",
+      "quote": "물기가 있어도 젖거나 새지 않고"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Plastic_bag_ban&action=raw",
+      "quote": "is a law that restricts the use of lightweight [[plastic bag]]s at [[retail]] establishments"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "비닐",
+      "봉지",
+      "봉투",
+      "쇼핑백",
+      "plastic bag"
+     ],
+     "paraphrase": [
+      "플라스틱 주머니",
+      "장바구니용 주머니",
+      "봉다리"
+     ],
+     "claims": [
+      "어느 나라에서나 금지라는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9012,
+    "status": "written",
+    "hint": "장수거북은 바다에 둥둥 떠다니는 이 물건을 해파리로 착각해 삼키기도 합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "장수거북은 바다에 둥둥 떠다니는 이 물건을 해파리로 착각해 삼키기도 합니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 2667,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2667,
+    "hash": "1339f73a4371a8e1",
+    "grade": 3,
+    "path": "기술·의학 > 항공·우주 기술 > 인공위성·탐사선",
+    "original": {
+     "question": "2012년 화성에 착륙해 옛 하천 바닥의 자갈이 든 바위에서 물이 흘렀다는 증거를 찾은 NASA 탐사차는 무엇일까요?",
+     "answer": "큐리오시티",
+     "also": [
+      "큐리오시티 로버",
+      "Curiosity"
+     ],
+     "hint": "태양광 대신 방사성 동위원소를 이용한 발전기로 전기를 얻습니다.",
+     "explain": "이름 공모에서 뽑힌 12살 클라라 마는 상으로 조립 중인 탐사차에 직접 자기 이름을 써넣었습니다."
+    },
+    "answerScope": {
+     "kind": "NASA의 화성 탐사차 이름",
+     "mustDistinguish": [
+      "퍼서비어런스 — 2021년 착륙한 후속차",
+      "스피릿 · 오퍼튜니티 — 2004년 착륙, 태양광",
+      "소저너 — 1997년의 작은 차",
+      "바이킹 — 움직이지 않는 착륙선"
+     ],
+     "finalAnswers": [
+      "큐리오시티",
+      "큐리오시티 로버",
+      "Curiosity",
+      "큐리오시티호"
+     ]
+    },
+    "purpose": "이 답을 알면 화성 탐사 뉴스에서 어느 탐사차의 소식인지 가려 들을 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "2012년 화성 착륙 · 옛 하천 자갈 바위에서 물이 흐른 증거 · NASA 탐사차"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "이름 공모에 뽑힌 12살 클라라 마가 차에 서명한 것"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "방사성 동위원소를 이용한 발전기",
+      "why": "다른 화성 착륙선 · 탐사차에도 맞는다",
+      "direction": "이 차만의 장면으로 — 착륙 1주년에 화성에서 혼자 '생일 축하' 노래를 소리로 냈다는 이야기. 크기가 승용차만 하다는 것(F2)을 보태도 된다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "착륙 1주년에 NASA 기술자들이 탐사차 안의 분석 장비를 진동시켜 화성에서 '생일 축하' 노래를 내게 했다",
+      "scope": {
+       "who": "이 탐사차",
+       "limit": "2013년 첫 착륙 기념일"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "승용차만 한 크기의 탐사차다",
+      "scope": {
+       "who": "이 탐사차",
+       "limit": "크기 견줌"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "착륙 때 '스카이 크레인'이 긴 줄로 탐사차를 매달아 바퀴부터 내려놓았다",
+      "scope": {
+       "who": "이 탐사차의 착륙",
+       "limit": "후속 탐사차도 같은 방식"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://svs.gsfc.nasa.gov/11331",
+      "quote": "engineers at NASA's Goddard Space Flight Center are using SAM to \"sing\" Happy Birthday to Curiosity"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Curiosity_(rover)&action=raw",
+      "quote": "car-sized"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Curiosity_(rover)&action=raw",
+      "quote": "tether from the \"[[Sky crane (landing system)|sky crane]]\" system to a soft landing"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "큐리오",
+      "Curiosity",
+      "curiosity"
+     ],
+     "paraphrase": [
+      "호기심"
+     ],
+     "claims": [
+      "해마다 생일 노래를 부른다는 말",
+      "스카이 크레인은 이 차만 썼다는 말"
+     ]
+    },
+    "short": [
+     "힌트: 생일 노래는 일화에 가깝다. 이름 뜻(가장 곧은 길)은 번역이라 답이 새서 쓸 수 없다"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2667,
+    "status": "written",
+    "hint": "착륙 1주년에는 승용차만 한 이 탐사차에서 ‘생일 축하’ 노래가 흘러나왔습니다. NASA 기술자들이 차 안의 분석 장비를 진동시켜 낸 소리입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "착륙 1주년에는 승용차만 한 이 탐사차에서 ‘생일 축하’ 노래가 흘러나왔습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      },
+      {
+       "s": "NASA 기술자들이 차 안의 분석 장비를 진동시켜 낸 소리입니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 12020,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12020,
+    "hash": "8386994576f2cecf",
+    "grade": 3,
+    "path": "기술·의학 > 항공·우주 기술 > 인공위성·탐사선",
+    "original": {
+     "question": "혜성의 핵 주변을 처음으로 공전하고 2016년 그 표면에 내려앉으며 임무를 마친 우주선은 무엇일까요?",
+     "answer": "로제타",
+     "also": [
+      "로제타 탐사선",
+      "로제타호",
+      "Rosetta"
+     ],
+     "hint": "함께 간 착륙선은 처음 내려앉을 때 두 차례 튕기고 나서야 멈췄습니다.",
+     "explain": "로제타는 로제타석에서 이름을 따 왔습니다. 함께 보낸 착륙선 필레도 비문에서 이름을 가져왔는데, 그리스어와 이집트 상형문자가 함께 새겨진 필레 오벨리스크가 그 출처입니다."
+    },
+    "answerScope": {
+     "kind": "유럽의 혜성 탐사선 이름",
+     "mustDistinguish": [
+      "딥 임팩트 — 혜성에 충돌체를 쏜 미국 탐사선",
+      "스타더스트 — 혜성 먼지를 가져온 미국 탐사선",
+      "필레 — 함께 간 착륙선"
+     ],
+     "finalAnswers": [
+      "로제타",
+      "로제타 탐사선",
+      "로제타호",
+      "Rosetta"
+     ]
+    },
+    "purpose": "이 답을 알면 혜성에 처음 내려앉은 탐사 뉴스가 어느 임무였는지 말할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "혜성 핵을 처음 공전하고 2016년 표면에 내려앉으며 끝난 우주선"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "로제타석과 필레 오벨리스크에서 따온 이름"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "착륙선은 처음 내려앉을 때 두 차례 튕기고",
+      "why": "그 뉴스에서 모선 이름까지 기억하는 사람만 이어진다",
+      "direction": "같은 이름의 다른 것으로 — 1999년 칸 영화제 황금종려상을 받은 다르덴 형제 영화의 제목이기도 하다. 그보다 낫지 않다고 보면 원문을 그대로 두는 것도 좋다",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "1999년 다르덴 형제의 영화 가운데 칸 영화제 황금종려상을 받은 작품의 제목이 이 이름과 같다",
+      "scope": {
+       "who": "벨기에 다르덴 형제의 영화",
+       "limit": "1999년 칸 영화제"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "함께 간 착륙선은 표면에서 두 번 튕긴 뒤 혜성 핵에 처음으로 부드럽게 내려앉았다",
+      "scope": {
+       "who": "착륙선",
+       "limit": "2014년 11월 · 마지막 자리는 좋지 않았음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Rosetta_(film)&action=raw",
+      "quote": "The film won numerous accolades, including the [[Palme d'Or]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Philae_(spacecraft)&action=raw",
+      "quote": "After bouncing off the surface twice"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "로제타",
+      "Rosetta"
+     ],
+     "paraphrase": [
+      "고대 문자 해독의 돌"
+     ],
+     "claims": [
+      "영화가 탐사선과 관계있다는 말"
+     ]
+    },
+    "short": [
+     "힌트: 직접 단서로 더 나은 것을 찾지 못했다. 이름의 유래는 잠근 해설의 몫이고 영화는 널리 알려진 편이 아니다. 원문 유지도 좋은 결과"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12020,
+    "status": "written",
+    "hint": "이 우주선이 싣고 간 착륙선은 혜성 표면에서 두 번 튕긴 뒤에야 멈췄습니다. 혜성 핵에 연착륙한 최초의 착륙선입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "이 우주선이 싣고 간 착륙선은 혜성 표면에서 두 번 튕긴 뒤에야 멈췄습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "혜성 핵에 연착륙한 최초의 착륙선입니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 13669,
+   "newIs": {
+    "hint": "X",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 13669,
+    "hash": "3f7cf8b717a52555",
+    "grade": 3,
+    "path": "문화·예술 > 건축 > 건축 양식",
+    "original": {
+     "question": "1층 마당에 붙은 테라스와 달리 위층에서 아래층 지붕의 남는 부분을 야외 공간으로 활용한 곳은 무엇일까요?",
+     "answer": "베란다",
+     "also": [],
+     "hint": "아파트 발코니를 거실로 넓혀 쓰는 공사를 흔히 ‘○○○ 확장’이라고 잘못 부릅니다.",
+     "explain": "베란다는 영국인들이 인도에서 가져온 말입니다. 호주에서는 1850년대에 베란다를 둔 건물이 널리 퍼져 지금도 옛 건물에서 그 모습을 볼 수 있습니다."
+    },
+    "answerScope": {
+     "kind": "집에서 아래층 지붕 위에 생긴 야외 공간의 이름",
+     "mustDistinguish": [
+      "발코니 — 외벽에서 튀어나온 공간",
+      "테라스 — 지면에 만든 바깥 공간",
+      "루프탑(옥상) — 건물 맨 위 전체"
+     ],
+     "finalAnswers": [
+      "베란다"
+     ]
+    },
+    "purpose": "이 답을 알면 집을 고르거나 고칠 때 발코니 · 테라스와 무엇이 다른지 가려 말할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "1층의 테라스와 달리 위층에서 아래층 지붕의 남는 부분을 야외 공간으로 쓰는 곳"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "leak",
+      "text": "‘○○○ 확장’이라고 잘못 부릅니다",
+      "why": "빈칸이 글자 수를 드러낸다",
+      "direction": "빈칸 없이 — 아파트에서 거실 앞 돌출 공간을 흔히 이 이름으로 부르지만 그곳의 바른 이름은 발코니라는 것",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E4",
+      "text": "베란다는 영국인들이 인도에서 가져온 말입니다",
+      "why": "질문의 지붕 위 공간과 다른 뜻의 이야기라 어긋난다",
+      "direction": "질문의 뜻에 맞춰, 위층이 좁아 생긴 지붕 부분(F2)과 외벽에서 내민 발코니(F3)·정원을 높여 만든 테라스(F4)의 차이를 두세 문장으로. 힌트의 아파트 이야기는 되풀이하지 않기",
+      "uses": [
+       "F2",
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "아파트에서 흔히 '베란다'로 부르는 곳은 사실 발코니가 맞는 표현이다",
+      "scope": {
+       "who": "한국 아파트",
+       "limit": "건축 용어 설명"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "일반적으로 1층이 넓고 2층이 좁으면 1층 지붕 부분이 남는데 이곳을 활용한 것이 베란다다",
+      "scope": {
+       "who": "층 면적이 다른 건물",
+       "limit": "일반적인 설명"
+      },
+      "certainty": "fact",
+      "causal": "위층이 좁아 아래층 지붕이 남는다",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "발코니는 건축물 외부로 돌출되게 단 부분으로, 지붕은 없고 난간이 있으며 보통 2층 이상에 둔다",
+      "scope": {
+       "who": "발코니",
+       "limit": "서양 건축 기준의 일반 설명"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "테라스는 정원의 일부를 높게 쌓아 올린 대지를 말한다",
+      "scope": {
+       "who": "테라스",
+       "limit": "전통적인 뜻 · 요즘 분양 광고에서는 넓게 씀"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://mobile.newsis.com/view/NISX20230507_0002293264",
+      "quote": "아파트에서 흔히 '베란다'로 부르는 곳은 사실 '발코니'가 맞는 표현이다."
+     },
+     {
+      "id": "S2",
+      "url": "https://mobile.newsis.com/view/NISX20230507_0002293264",
+      "quote": "일반적으로 1층 면적이 넓고 2층 면적이 적을 경우 1층의 지붕 부분이 남게 되는데 이 곳을 활용한 것이 베란다다"
+     },
+     {
+      "id": "S3",
+      "url": "https://mobile.newsis.com/view/NISX20230507_0002293264",
+      "quote": "발코니는 거실공간을 연장시키는 개념으로 건축물의 외부로 돌출되게 단 부분이다"
+     },
+     {
+      "id": "S4",
+      "url": "https://mobile.newsis.com/view/NISX20230507_0002293264",
+      "quote": "테라스는 정원의 일부를 높게 쌓아올린 대지(臺地)를 말한다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "베란다",
+      "veranda"
+     ],
+     "paraphrase": [
+      "툇마루 비슷한 말"
+     ],
+     "claims": [
+      "발코니 · 베란다 확장이 모두 합법이라는 말",
+      "베란다가 인도 말에서 왔다는 것을 뜻풀이의 근거처럼 쓰는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 13669,
+    "status": "written",
+    "hint": "아파트에서 흔히 이 이름으로 부르는 공간의 정확한 건축 용어는 발코니입니다.",
+    "explain": "2층을 1층보다 좁게 지으면 1층 지붕에 베란다로 쓸 자리가 생깁니다. 발코니는 건물 외벽에서 바깥으로 튀어나오게 만들고, 테라스는 전통적으로 정원의 일부를 높여 만듭니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "아파트에서 흔히 이 이름으로 부르는 공간의 정확한 건축 용어는 발코니입니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "2층을 1층보다 좁게 지으면 1층 지붕에 베란다로 쓸 자리가 생깁니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "발코니는 건물 외벽에서 바깥으로 튀어나오게 만들고, 테라스는 전통적으로 정원의 일부를 높여 만듭니다.",
+       "f": [
+        "F3",
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  }
+ ]
+}
