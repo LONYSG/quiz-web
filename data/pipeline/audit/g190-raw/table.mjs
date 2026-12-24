@@ -1,0 +1,9 @@
+// rename.json → 찬종이 볼 표 ai-out/G190-이름.md
+import fs from 'node:fs'; const c = JSON.parse(fs.readFileSync('data/pipeline/audit/g190-raw/rename.json', 'utf8')).cards, of = (v) => c.filter((x) => x.verdict === v), t = (h, r) => [`| ${h.join(' | ')} |`, `|${h.map(() => '---').join('|')}|`, ...r.map((x) => `| ${x.join(' | ')} |`), ''], w = { q: '질문', h: '힌트', e: '해설' };
+const ch = of('바꿈'), kp = of('그대로').filter((x) => x.v !== 'other'), add = kp.filter((x) => x.add), k1 = kp.filter((x) => !['wider', 'spelling'].includes(x.v) && !x.why.startsWith('이미')), k2 = kp.filter((x) => ['wider', 'spelling'].includes(x.v)), done = kp.filter((x) => x.why.startsWith('이미'));
+fs.writeFileSync('ai-out/G190-이름.md', ['# 정답 이름 — 나무위키 제목에 맞추기(재검수 묶음 004~009)', '', `바꾸자 ${ch.length}장 · 쉬게 할지 정해 주실 것 ${of('쉼 후보').length}장 · 그대로 ${of('그대로').length}장. 아직 게임에는 아무것도 싣지 않았습니다. 바꿔도 **옛 이름은 계속 정답으로 받습니다.**`, '',
+  `## 1. 바꾸자 (${ch.length})`, '', ...t(['번호', '지금', '바꿀 이름', '까닭', '같이 고친 글'], ch.map((x) => [`#${x.id}`, x.a, `**${x.to}**`, x.why, x.parts.map((p) => w[p]).join(' · ') || '-'])),
+  `## 2. 쉬게 할까요? (${of('쉼 후보').length}) — 고르신 것만 쉽니다`, '', ...t(['번호', '정답', '까닭'], of('쉼 후보').map((x) => [`#${x.id}`, x.a, x.why])),
+  `## 3. 그대로 두자 — 문서 제목이 다르지만 (${k1.length})`, '', ...t(['번호', '지금 이름', '나무위키 제목', '까닭'], k1.map((x) => [`#${x.id}`, x.a, x.add ? x.add.join(' · ') : x.to ?? '-', x.why])),
+  `## 4. 그대로 두자 — 더 넓은 문서뿐이거나 적는 법만 다름 (${k2.length})`, '', k2.map((x) => `${x.a}${x.v === 'wider' ? `(${x.to})` : ''}`).join(' · '), '',
+  `## 5. 그대로 — 같은 제목의 다른 문서가 열렸을 뿐 (${of('그대로').length - kp.length})`, '', '매트릭스(문서는 낱말 뜻, 문제는 영화)처럼 이름은 맞는 장들입니다. 목록은 `data/pipeline/audit/g190-raw/rename.json`.', '', `이미 맞는 이름 ${done.length}장(${done.map((x) => x.a).join(' · ')}) · 이미 쉬는 장 ${of('이미 쉼').length}장(${of('이미 쉼').map((x) => x.a).join(' · ')}).`, ''].join('\n')); console.log('표', ch.length, k1.length, k2.length);
