@@ -1,0 +1,498 @@
+{
+ "done": true,
+ "cards": [
+  {
+   "id": 5512,
+   "dig": {
+    "tail": [
+     "화씨도",
+     "화씨 눈금",
+     "화씨 온도 눈금"
+    ],
+    "trans": "없음",
+    "form": "없음"
+   },
+   "items": [
+    {
+     "t": "파렌하이트",
+     "v": "reject",
+     "ask": 3,
+     "why": "쓰임 미확인 — 문서에서 파렌하이트 홑말은 눈금을 만든 사람이다. 질문은 눈금을 묻고 힌트에 사람 이름이 그대로 있다",
+     "split": true
+    },
+    {
+     "t": "화씨도",
+     "v": "add",
+     "rule": "A2",
+     "why": "이 눈금의 단위 이름",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%99%94%EC%94%A8&action=raw",
+     "quote": "'''화씨도'''(기호: '''°F''')를 단위로 사용한다",
+     "same": "화씨 온도 눈금의 단위를 부르는 말로 화씨와 같은 체계",
+     "counter": "섭씨·란씨 등 다른 눈금과 견줌 — 화씨도라는 말은 다른 대상을 가리키지 않는다. 눈금과 단위의 차이뿐이고 사전도 화씨를 온도 단위로 푼다"
+    }
+   ]
+  },
+  {
+   "id": 762,
+   "dig": {
+    "tail": "없음",
+    "trans": [
+     "화이트 드워프",
+     "백색난쟁이별",
+     "흰난쟁이별"
+    ],
+    "form": "없음"
+   },
+   "items": [
+    {
+     "t": "화이트 드워프",
+     "v": "reject",
+     "ask": 1,
+     "why": "쓰임 미확인 — 우리말 이름 백색왜성이 있는 말의 영어 소리 옮김. 찾은 문서는 게임 잡지 이름뿐",
+     "split": true
+    }
+   ]
+  },
+  {
+   "id": 345,
+   "dig": {
+    "tail": [
+     "핼리"
+    ],
+    "trans": "없음",
+    "form": [
+     "1P/Halley",
+     "핼리의 혜성"
+    ]
+   },
+   "items": [
+    {
+     "t": "핼리",
+     "v": "hold",
+     "why": "다른 카드의 답과 글자가 같음(clash 6066) — 사람 에드먼드 핼리일 수 있어 나란히 보고 정할 일"
+    },
+    {
+     "t": "1P/Halley",
+     "src": "found",
+     "v": "reject",
+     "ask": 1,
+     "why": "쓰임 미확인 — 문서의 공식 명칭 표기일 뿐 사람이 답으로 부르는 이름이 아님"
+    }
+   ]
+  },
+  {
+   "id": 1451,
+   "dig": {
+    "tail": [
+     "허블 천체 망원경"
+    ],
+    "trans": [
+     "Hubble Space Telescope"
+    ],
+    "form": "없음"
+   },
+   "items": []
+  },
+  {
+   "id": 758,
+   "dig": {
+    "tail": [
+     "오리온"
+    ],
+    "trans": [
+     "Orion",
+     "오리온좌"
+    ],
+    "form": [
+     "오리온성좌"
+    ]
+   },
+   "items": [
+    {
+     "t": "오리온",
+     "v": "reject",
+     "ask": 2,
+     "why": "홑말은 신화의 사냥꾼(표준국어대사전)이나 회사 이름이 먼저 서는 말로, 별자리만 가리키지 않는다",
+     "split": true
+    },
+    {
+     "t": "여름의대삼각형",
+     "v": "reject",
+     "ask": 3,
+     "why": "여름 하늘의 세 별로 그린 다른 대상"
+    },
+    {
+     "t": "오리온성좌",
+     "src": "found",
+     "v": "add",
+     "rule": "A4",
+     "why": "표준국어대사전이 오리온자리와 비슷한말로 적은 이름",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%98%A4%EB%A6%AC%EC%98%A8%EC%9E%90%EB%A6%AC",
+     "quote": "2월 초순에 자오선을 통과한다.≒오리온성좌.",
+     "same": "성좌는 별자리의 한자말이고 사전이 같은 말로 이음",
+     "counter": "신화 인물 오리온·오리온 대성운과 견줌 — 성좌가 붙어 별자리만 가리킨다"
+    }
+   ]
+  },
+  {
+   "id": 3740,
+   "dig": {
+    "tail": "없음",
+    "trans": [
+     "horsepower",
+     "말힘"
+    ],
+    "form": [
+     "hp",
+     "PS"
+    ]
+   },
+   "items": [
+    {
+     "t": "hp",
+     "v": "hold",
+     "why": "사전은 마력의 기호로 적지만 영국 마력의 기호이고 미터 마력은 PS로 갈린다. HP는 게임의 체력 · 회사 이름으로도 먼저 읽혀 범위를 혼자 못 정하겠다"
+    },
+    {
+     "t": "PS",
+     "v": "reject",
+     "ask": 2,
+     "why": "미터 마력(약 735.5W)만 가리키는 기호이며 홑 글자로는 다른 뜻이 먼저 선다",
+     "split": true
+    },
+    {
+     "t": "horsepower",
+     "v": "reject",
+     "ask": 2,
+     "why": "답이 아님 — 외국 글자. 우리말 이름 마력이 있는 말의 영어"
+    }
+   ]
+  },
+  {
+   "id": 3474,
+   "dig": {
+    "tail": "없음",
+    "trans": [
+     "갈리움",
+     "Gallium"
+    ],
+    "form": "없음"
+   },
+   "items": [
+    {
+     "t": "갈리움",
+     "v": "keep",
+     "why": "같은 원소의 문화어 · 독일어 소리 꼴. 다른 대상이나 범위가 보이지 않는다"
+    }
+   ]
+  },
+  {
+   "id": 376,
+   "dig": {
+    "tail": "없음",
+    "trans": [
+     "실리시움",
+     "silicon"
+    ],
+    "form": "없음"
+   },
+   "items": []
+  },
+  {
+   "id": 11666,
+   "dig": {
+    "tail": [
+     "스코빌 단위",
+     "스코빌 매움 지수"
+    ],
+    "trans": [
+     "Scoville"
+    ],
+    "form": "없음"
+   },
+   "items": [
+    {
+     "t": "스코빌 단위",
+     "v": "add",
+     "rule": "A2",
+     "why": "스코빌 척도의 값을 세는 단위 이름(이미 받는 스코빌 매움 단위의 줄인 꼴)",
+     "url": "https://ko.wikipedia.org/w/index.php?title=SCU&action=raw",
+     "quote": "[[스코빌 척도]]의 스코빌 단위(Scoville Units)",
+     "same": "스코빌 척도로 매운 정도를 매기는 같은 기준이며 카드도 SHU를 받는다",
+     "counter": "다른 스코빌 단위가 있는지 떠올려 견줌 — 매운맛 말고는 쓰임이 없다. 척도와 단위의 차이는 이미 SHU를 받는 것과 같다"
+    }
+   ]
+  },
+  {
+   "id": 1449,
+   "dig": {
+    "tail": "없음",
+    "trans": [
+     "dark matter"
+    ],
+    "form": [
+     "암흑 물질"
+    ]
+   },
+   "items": []
+  },
+  {
+   "id": 6361,
+   "dig": {
+    "tail": "없음",
+    "trans": [
+     "카로리",
+     "calorie"
+    ],
+    "form": [
+     "cal"
+    ]
+   },
+   "items": [
+    {
+     "t": "cal",
+     "v": "add",
+     "rule": "A5",
+     "why": "칼로리의 단위 기호",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%B9%BC%EB%A1%9C%EB%A6%AC",
+     "quote": "기호는 cal.",
+     "same": "사전이 이 단위의 기호로 적음",
+     "counter": "kcal · 영양학의 Cal(천 배)과 견줌 — 질문은 물 1g을 1℃ 올리는 단위라 cal이 맞고, 소문자 cal이 다른 대상을 먼저 가리키지 않는다"
+    }
+   ]
+  },
+  {
+   "id": 338,
+   "dig": {
+    "tail": [
+     "134340 명왕성"
+    ],
+    "trans": [
+     "플루토",
+     "Pluto"
+    ],
+    "form": "없음"
+   },
+   "items": [
+    {
+     "t": "플루토",
+     "v": "hold",
+     "why": "다른 카드의 답과 글자가 같음(clash 10622) — 나란히 보고 정할 일"
+    },
+    {
+     "t": "134340 명왕성",
+     "src": "found",
+     "v": "reject",
+     "ask": 1,
+     "why": "쓰임 미확인 — 번호를 붙인 정식 표기이고 명왕성과 134340을 이미 받는다",
+     "split": true
+    }
+   ]
+  },
+  {
+   "id": 9143,
+   "dig": {
+    "tail": "없음",
+    "trans": [
+     "Super Junior"
+    ],
+    "form": [
+     "슈퍼 주니어"
+    ]
+   },
+   "items": [
+    {
+     "t": "Super Junior",
+     "v": "add",
+     "rule": "A5",
+     "why": "팀의 로마자 정식 이름",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8A%88%ED%8D%BC%EC%A3%BC%EB%8B%88%EC%96%B4&action=raw",
+     "quote": "'''슈퍼주니어'''(Super Junior)는",
+     "same": "문서가 팀 이름과 나란히 적은 같은 그룹",
+     "counter": "유닛(슈퍼주니어-M 등)과 견줌 — Super Junior는 본 팀 전체를 가리키며 다른 팀의 이름은 떠오르지 않는다. 번역 이름이 아니라 원래 로마자 이름"
+    }
+   ]
+  },
+  {
+   "id": 4144,
+   "dig": {
+    "tail": "없음",
+    "trans": [
+     "투애니원"
+    ],
+    "form": "없음"
+   },
+   "items": []
+  },
+  {
+   "id": 4138,
+   "dig": {
+    "tail": "없음",
+    "trans": "없음",
+    "form": [
+     "다이내믹듀오",
+     "다듀"
+    ]
+   },
+   "items": []
+  },
+  {
+   "id": 7774,
+   "dig": {
+    "tail": "없음",
+    "trans": "없음",
+    "form": "없음"
+   },
+   "items": []
+  },
+  {
+   "id": 13357,
+   "dig": {
+    "tail": [
+     "활성 목탄"
+    ],
+    "trans": [
+     "activated carbon"
+    ],
+    "form": "없음"
+   },
+   "items": []
+  },
+  {
+   "id": 10177,
+   "dig": {
+    "tail": "없음",
+    "trans": [
+     "menthol"
+    ],
+    "form": [
+     "박하빙",
+     "박하상",
+     "박하정"
+    ]
+   },
+   "items": [
+    {
+     "t": "L-멘톨",
+     "v": "keep",
+     "why": "박하유에서 얻는 천연 멘톨이 바로 L형이라 질문이 풀어 말한 범위와 어긋나지 않는다"
+    },
+    {
+     "t": "박하빙",
+     "src": "found",
+     "v": "add",
+     "rule": "A4",
+     "why": "표준국어대사전이 박하뇌(=멘톨)와 같은 말로 적은 이름",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EB%B0%95%ED%95%98%EB%B9%99",
+     "quote": "화학식은 C 10 H 20 O.=박하뇌.",
+     "same": "사전 뜻풀이가 멘톨과 같고 =박하뇌로 이어짐. 박하뇌는 ≒멘톨",
+     "counter": "박하유 · 박하 정유(액체)와 견줌 — 이 뜻의 말은 고체 알코올 자체를 가리킨다"
+    },
+    {
+     "t": "박하상",
+     "src": "found",
+     "v": "add",
+     "rule": "A4",
+     "why": "표준국어대사전이 박하뇌(=멘톨)와 같은 말로 적은 이름",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EB%B0%95%ED%95%98%EC%83%81",
+     "quote": "화학식은 C 10 H 20 O.=박하뇌.",
+     "same": "사전 뜻풀이가 멘톨과 같고 =박하뇌로 이어짐. 박하뇌는 ≒멘톨",
+     "counter": "박하유 · 박하 정유(액체)와 견줌 — 이 뜻의 말은 고체 알코올 자체를 가리킨다"
+    },
+    {
+     "t": "박하정",
+     "src": "found",
+     "v": "add",
+     "rule": "A4",
+     "why": "표준국어대사전이 박하뇌(=멘톨)와 같은 말로 적은 이름",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EB%B0%95%ED%95%98%EC%A0%95",
+     "quote": "화학식은 C 10 H 20 O.=박하뇌.",
+     "same": "사전 뜻풀이가 멘톨과 같고 =박하뇌로 이어짐. 박하뇌는 ≒멘톨",
+     "counter": "박하유 · 박하 정유(액체)와 견줌 — 이 뜻의 말은 고체 알코올 자체를 가리킨다. 같은 글자의 액체 뜻(박하정1)은 드문 사전 말이다"
+    }
+   ]
+  },
+  {
+   "id": 850,
+   "dig": {
+    "tail": [
+     "계면 활성 물질"
+    ],
+    "trans": [
+     "surfactant"
+    ],
+    "form": [
+     "표면 활성제"
+    ]
+   },
+   "items": []
+  },
+  {
+   "id": 4524,
+   "dig": {
+    "tail": "없음",
+    "trans": [
+     "SG Wannabe",
+     "에스지 워너비"
+    ],
+    "form": "없음"
+   },
+   "items": []
+  },
+  {
+   "id": 2963,
+   "dig": {
+    "tail": "없음",
+    "trans": "없음",
+    "form": "없음"
+   },
+   "items": []
+  },
+  {
+   "id": 7302,
+   "dig": {
+    "tail": "없음",
+    "trans": "없음",
+    "form": "없음"
+   },
+   "items": []
+  },
+  {
+   "id": 11898,
+   "dig": {
+    "tail": [
+     "수능 금지송"
+    ],
+    "trans": "없음",
+    "form": [
+     "수능 금지 노래"
+    ]
+   },
+   "items": []
+  },
+  {
+   "id": 13776,
+   "dig": {
+    "tail": "없음",
+    "trans": "없음",
+    "form": [
+     "붉은노을"
+    ]
+   },
+   "items": []
+  },
+  {
+   "id": 30,
+   "dig": {
+    "tail": "없음",
+    "trans": [
+     "에이치 투 오"
+    ],
+    "form": [
+     "H₂O"
+    ]
+   },
+   "items": []
+  }
+ ]
+}
