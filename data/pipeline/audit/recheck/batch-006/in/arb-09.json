@@ -1,0 +1,2066 @@
+{
+ "rev": "r4",
+ "batch": "arb-09",
+ "cards": [
+  {
+   "id": 1196,
+   "card": {
+    "question": "형사사건의 판결이 확정되면 같은 사건을 다시 심리하거나 재판하지 않는 원칙은 무엇일까요?",
+    "answer": "일사부재리",
+    "also": [
+     "일사부재리의 원칙",
+     "일사부재리 원칙"
+    ],
+    "hint": "유죄뿐 아니라 무죄와 면소가 확정된 사건에도 적용됩니다.",
+    "explain": "이미 확정판결이 난 사건을 잘못해서 다시 기소하면 법원은 면소 판결을 해야 합니다.",
+    "path": "인문·사회 > 정치·법 상식 > 헌법·법 개념",
+    "grade": 3
+   },
+   "blind": [
+    "일사부재리",
+    "일사부재리"
+   ],
+   "asks": [
+    {
+     "n": "x342",
+     "k": "also",
+     "kind": "candidate",
+     "t": "이중처벌 금지",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "dig"
+     ],
+     "judges": [],
+     "line": {
+      "t": "이중처벌 금지",
+      "v": "reject",
+      "ask": 2,
+      "why": "헌법의 거듭 처벌 금지까지 가리키는 다른 이름의 원칙 — 확정판결 뒤 재심리 금지와 범위가 같다고 할 수 없음",
+      "src": "dig",
+      "split": true,
+      "by": [
+       "dig"
+      ],
+      "n": "x342"
+     }
+    }
+   ]
+  },
+  {
+   "id": 2837,
+   "card": {
+    "question": "사탕수수 즙이나 당밀을 발효·증류해 만들며 카리브해에서 비롯된 술은 무엇일까요?",
+    "answer": "럼",
+    "also": [
+     "럼주"
+    ],
+    "hint": "모히토나 다이키리 같은 칵테일의 재료로 쓰입니다.",
+    "explain": "영국 해군은 1930년 7월 31일까지 수병에게 럼을 날마다 배급했습니다. 버넌 제독이 취기를 줄이려고 물을 타게 한 혼합물은 ‘그로그’라고 불렸습니다.",
+    "path": "생활·상식 > 술·음료 > 위스키·증류주",
+    "grade": 2
+   },
+   "blind": [
+    "럼",
+    "럼"
+   ],
+   "asks": [
+    {
+     "k": "fact",
+     "why": "둘 다 틀림",
+     "at": "exp",
+     "key": "exp4",
+     "ev": [
+      {
+       "by": "A",
+       "v": "wrong",
+       "text": "영국 해군 럼 배급은 1930년이 아니라 1970년 7월 31일까지",
+       "url": "https://en.wikipedia.org/w/index.php?title=Rum&action=raw",
+       "quote": "until the practice was abolished on 31 July 1970"
+      },
+      {
+       "by": "B",
+       "v": "wrong",
+       "text": "영국 해군은 1930년 7월 31일까지 럼을 배급",
+       "url": "https://en.wikipedia.org/w/index.php?title=Rum_ration&action=raw",
+       "quote": "The last rum ration was on 31 July 1970",
+       "gist": "마지막 배급은 1930년이 아니라 1970년 7월 31일"
+      }
+     ],
+     "n": "g51"
+    }
+   ]
+  },
+  {
+   "id": 5132,
+   "card": {
+    "question": "부처의 깨달음 세계를 원과 네모가 겹친 도형으로 나타내어 밀교 수행을 돕는 그림은 무엇일까요?",
+    "answer": "만다라",
+    "also": [],
+    "hint": "심리학자 융은 매일 아침 공책에 작은 원 그림을 그리고 이를 인격 전체인 자기로 보았습니다.",
+    "explain": "모래로 만든 것은 의식을 치르며 허문 뒤 단지에 담아 비단에 싸서 흐르는 물에 흘려보냅니다. 물질적 삶의 덧없음을 보여 줍니다.",
+    "path": "인문·사회 > 종교·경전 상식 > 종교 의식·상징",
+    "grade": 3
+   },
+   "blind": [
+    "만다라",
+    "만다라"
+   ],
+   "asks": [
+    {
+     "n": "x343",
+     "k": "also",
+     "kind": "candidate",
+     "t": "만달라",
+     "why": "보류",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: 원어 만달라를 소리대로 적은 꼴",
+      "B: 산스크리트 소리대로 적은 이름 — 문서 첫머리에 함께 적혀 있음"
+     ],
+     "line": {
+      "t": "만달라",
+      "v": "hold",
+      "why": "다른 카드의 답과 글자가 같음(clash) — 가름이 정한다. 산스크리트 소리 그대로의 이름",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x343"
+     }
+    },
+    {
+     "n": "x344",
+     "k": "also",
+     "kind": "candidate",
+     "t": "단",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "단",
+      "v": "reject",
+      "ask": 2,
+      "why": "제단 따위를 두루 가리키는 넓은 말(옛 한역)",
+      "src": "found",
+      "split": true,
+      "by": [
+       "found"
+      ],
+      "n": "x344"
+     }
+    }
+   ]
+  },
+  {
+   "id": 3199,
+   "card": {
+    "question": "유대인들이 기도하고 토라를 읽으며 공부와 모임을 갖는 유대교 회당을 무엇이라고 할까요?",
+    "answer": "시나고그",
+    "also": [],
+    "hint": "이름은 '모임'을 뜻하는 고대 그리스어에서 왔습니다.",
+    "explain": "예루살렘 성전이 로마군에 무너진 뒤, 흩어진 유대교 공동체에서 지역 중심이 되어 성전의 자리를 대신했습니다.",
+    "path": "인문·사회 > 종교·경전 상식 > 힌두교·유대교",
+    "grade": 3
+   },
+   "blind": [
+    "시나고그(유대교 회당)",
+    "시나고그(유대교 회당)"
+   ],
+   "asks": [
+    {
+     "k": "spelling",
+     "why": "한쪽만",
+     "A": {
+      "v": "ok"
+     },
+     "B": {
+      "v": "standard",
+      "to": "시너고그",
+      "why": "표준국어대사전 표제어가 \"시너고그\"이고 \"시나고그\"는 표제어로 안 나옴",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%8B%9C%EB%84%88%EA%B3%A0%EA%B7%B8"
+     },
+     "n": "g52"
+    },
+    {
+     "n": "x345",
+     "k": "also",
+     "kind": "candidate",
+     "t": "시너고그",
+     "why": "더하기",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: 영어 synagogue를 소리대로 적는 다른 표기",
+      "B: 사전 표제어 표기"
+     ],
+     "line": {
+      "t": "시너고그",
+      "v": "add",
+      "rule": "A4",
+      "why": "영어 소리대로 적은 표기 · 사전 표제어",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%8B%9C%EB%84%88%EA%B3%A0%EA%B7%B8",
+      "quote": "유대교에서 집회와 예배의 장소로 쓰는 회당(會堂).≒유대교 회당.",
+      "same": "사전 표제어가 같은 대상을 뜻풀이함",
+      "counter": "교회 · 모스크와 견줌 — 유대교 회당만 가리킴",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x345"
+     }
+    },
+    {
+     "n": "x346",
+     "k": "also",
+     "kind": "candidate",
+     "t": "베트 크네세트",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "베트 크네세트",
+      "v": "add",
+      "rule": "A4",
+      "why": "히브리어 이름",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8B%9C%EB%82%98%EA%B3%A0%EA%B7%B8&action=raw",
+      "quote": "히브리어로 '베트 [[크네세트]]'라고 불리며",
+      "same": "같은 회당의 히브리어 이름",
+      "counter": "이스라엘 의회 크네세트 · 베트 테필라와 견줌 — 베트 크네세트는 회당",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x346"
+     }
+    },
+    {
+     "n": "x347",
+     "k": "also",
+     "kind": "candidate",
+     "t": "슐",
+     "why": "보류",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "슐",
+      "v": "hold",
+      "why": "이디시어 이름이 틀(template) 표시로만 보임 — 대목이 흐림",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x347"
+     }
+    }
+   ]
+  },
+  {
+   "id": 13394,
+   "card": {
+    "question": "교도소에서 복역 중인 사람을 형기가 끝나기 전에 조건부로 풀어 주는 제도는 무엇일까요?",
+    "answer": "가석방",
+    "also": [],
+    "hint": "풀려난 뒤에도 정해진 기간 동안 보호관찰을 받습니다.",
+    "explain": "가석방을 뜻하는 영어 parole은 ‘말’이나 ‘약속’을 뜻하는 프랑스어에서 왔습니다. 중세에 포로가 자기 말로 약속을 하고 풀려나는 일과 연결된 표현이죠.",
+    "path": "인문·사회 > 정치·법 상식 > 헌법·법 개념",
+    "grade": 1
+   },
+   "blind": [
+    "가석방",
+    "가석방"
+   ],
+   "asks": [
+    {
+     "n": "x348",
+     "k": "also",
+     "kind": "candidate",
+     "t": "가출옥",
+     "why": "더하기",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: 예전 법에서 쓰던 같은 제도의 이름",
+      "B: 같은 제도를 부르던 옛 법률 용어라 나이 든 사람이 낼 법함"
+     ],
+     "line": {
+      "t": "가출옥",
+      "v": "add",
+      "rule": "A4",
+      "why": "같은 제도의 옛 법률 용어",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EA%B0%80%EC%B6%9C%EC%98%A5",
+      "quote": "‘가석방’의 전 용어.",
+      "same": "사전이 가석방의 옛 이름으로 적음",
+      "counter": "보석 · 형집행정지와 견줌 — 가출옥은 가석방만 가리킴",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x348"
+     }
+    }
+   ]
+  },
+  {
+   "id": 3156,
+   "card": {
+    "question": "검사가 형사사건에 대해 법원에 심판을 요구하는 것을 무엇이라 할까요?",
+    "answer": "기소",
+    "also": [
+     "공소 제기"
+    ],
+    "hint": "‘검찰이 사건 관계자를 불구속 ~했다’라는 뉴스에 나오는 말입니다.",
+    "explain": "기소된 사람은 피의자 대신 피고인이라고 부릅니다.",
+    "path": "인문·사회 > 정치·법 상식 > 법률 용어",
+    "grade": 1
+   },
+   "blind": [
+    "공소 제기",
+    "기소(공소 제기)"
+   ],
+   "asks": [
+    {
+     "n": "x349",
+     "k": "also",
+     "kind": "candidate",
+     "t": "공소",
+     "why": "보류",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: \"공소 제기\"를 줄여 \"공소했다\"로 말할 수 있음"
+     ],
+     "line": {
+      "t": "공소",
+      "v": "hold",
+      "rule": "A4",
+      "why": "공소 제기를 줄여 부름",
+      "url": "https://ko.wiktionary.org/wiki/%EA%B3%B5%EC%86%8C",
+      "quote": "검사가 법원에 특정 형사 사건의 재판을 청구함. 또는 그런 일.",
+      "same": "기소와 뜻풀이가 같음",
+      "counter": "고소 · 고발(수사기관에 하는 것) · 옛 용어 공소(控訴, 항소)와 견줌 — 公訴는 검사의 심판 요구",
+      "demoted": "인용에 그 이름이 없음",
+      "by": [
+       "B"
+      ],
+      "n": "x349"
+     }
+    }
+   ]
+  },
+  {
+   "id": 65,
+   "card": {
+    "question": "불교에서 번뇌를 벗어난 궁극적 경지로, '번뇌의 불이 꺼진 상태'라는 뜻을 담은 말은 무엇일까요?",
+    "answer": "열반",
+    "also": [],
+    "hint": "스님이 세상을 떠났을 때 '~에 들었다'고 높여 이르기도 합니다.",
+    "explain": "산스크리트어를 소리대로 옮긴 말이며, 뜻을 옮긴 표현으로는 '적멸', '멸도' 등이 있습니다.",
+    "path": "인문·사회 > 종교·경전 상식 > 불교",
+    "grade": 2
+   },
+   "blind": [
+    "열반",
+    "열반"
+   ],
+   "asks": [
+    {
+     "n": "x350",
+     "k": "also",
+     "kind": "candidate",
+     "t": "니르바나",
+     "why": "보류",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: 원어를 소리대로 적은 이름이며 사전이 같은 말로 적음",
+      "B: 원어 소리 — 사전이 같은 말로 적음"
+     ],
+     "line": {
+      "t": "니르바나",
+      "v": "hold",
+      "why": "다른 카드의 답과 글자가 같음(clash) — 가름이 정한다. 사전은 =열반",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x350"
+     }
+    },
+    {
+     "n": "x351",
+     "k": "also",
+     "kind": "candidate",
+     "t": "적멸",
+     "why": "더하기",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: 뜻을 옮긴 한자말로 이 뜻에 씀",
+      "B: 뜻을 옮긴 이름으로 문서에 함께 적힘"
+     ],
+     "line": {
+      "t": "적멸",
+      "v": "add",
+      "rule": "A4",
+      "why": "뜻을 옮긴 한자말",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%97%B4%EB%B0%98&action=raw",
+      "quote": "멸(滅){{.cw}}적멸(寂滅){{.cw}}이계(離繫){{.cw}}해탈(解脫){{.cw}}원적(圓寂)의 의미를 가진다.",
+      "same": "열반의 뜻 옮김 이름으로 적힘(카드 해설도 같음)",
+      "counter": "사전 첫 뜻은 죽음 — 열반도 스님의 죽음을 뜻해 겹침. 해탈(벗어남)과는 다름",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x351"
+     }
+    },
+    {
+     "n": "x352",
+     "k": "also",
+     "kind": "candidate",
+     "t": "멸도",
+     "why": "더하기",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: 사전이 열반의 같은 말로 적음",
+      "B: 사전의 같은 말"
+     ],
+     "line": {
+      "t": "멸도",
+      "v": "add",
+      "rule": "A4",
+      "why": "사전의 같은 말",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EB%A9%B8%EB%8F%84",
+      "quote": "불교의 궁극적인 실천 목적이다.=열반.",
+      "same": "사전이 =열반 으로 적음",
+      "counter": "같은 소리의 滅道(사제의 멸제 · 도제)와 견줌 — 滅度는 열반",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x352"
+     }
+    },
+    {
+     "n": "x353",
+     "k": "also",
+     "kind": "candidate",
+     "t": "너바나",
+     "why": "보류",
+     "from": [
+      "room"
+     ],
+     "judges": [],
+     "line": {
+      "t": "너바나",
+      "v": "hold",
+      "why": "다른 카드의 답과 글자가 같음(clash) — 가름이 정한다. 밴드 이름이 먼저 떠오를 수 있음",
+      "by": [
+       "room"
+      ],
+      "n": "x353"
+     }
+    },
+    {
+     "n": "x354",
+     "k": "also",
+     "kind": "candidate",
+     "t": "대적정",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "대적정",
+      "v": "add",
+      "rule": "A4",
+      "why": "사전의 비슷한 말",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%97%B4%EB%B0%98",
+      "quote": "≒니르바나, 대적정, 멸도.",
+      "same": "사전이 열반의 같은 말로 적음",
+      "counter": "적정(고요함)은 더 넓은 말 — 대적정은 열반을 가리킴",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x354"
+     }
+    },
+    {
+     "n": "x355",
+     "k": "also",
+     "kind": "candidate",
+     "t": "니바나",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "니바나",
+      "v": "add",
+      "rule": "A4",
+      "why": "팔리어 nibbāna 의 소리",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%97%B4%EB%B0%98&action=raw",
+      "quote": "{{llang|pi|निब्बान|'''니바나'''}}",
+      "same": "같은 경지의 팔리어 이름",
+      "counter": "밴드 Nirvana(너바나)와 견줌 — 니바나는 팔리어 열반",
+      "src": "found",
+      "by": [
+       "found"
+      ],
+      "n": "x355"
+     }
+    }
+   ]
+  },
+  {
+   "id": 1192,
+   "card": {
+    "question": "일반 법원과 별도로 법률의 위헌 여부를 가리고 탄핵·정당 해산 등을 심판하는 기관은 어디일까요?",
+    "answer": "헌법재판소",
+    "also": [
+     "헌재"
+    ],
+    "hint": "2017년 3월 10일 전원일치로 박근혜 대통령 파면을 결정했습니다.",
+    "explain": "지금의 헌법재판소는 1988년 9월 1일 세워졌습니다. 법관 자격을 가진 재판관 아홉 명으로 이뤄집니다.",
+    "path": "인문·사회 > 정치·법 상식 > 헌법·법 개념",
+    "grade": 1
+   },
+   "blind": [
+    "헌법재판소",
+    "헌법재판소"
+   ],
+   "asks": [
+    {
+     "n": "x356",
+     "k": "also",
+     "kind": "candidate",
+     "t": "헌법",
+     "why": "보류",
+     "from": [
+      "solo"
+     ],
+     "judges": [],
+     "line": {
+      "t": "헌법",
+      "v": "hold",
+      "why": "다른 카드의 답과 글자가 같음 — 가름에서 판단",
+      "by": [
+       "solo"
+      ],
+      "n": "x356"
+     }
+    },
+    {
+     "n": "x357",
+     "k": "also",
+     "kind": "candidate",
+     "t": "국회",
+     "why": "보류",
+     "from": [
+      "solo"
+     ],
+     "judges": [],
+     "line": {
+      "t": "국회",
+      "v": "hold",
+      "why": "다른 카드의 답과 글자가 같음 — 가름에서 판단",
+      "by": [
+       "solo"
+      ],
+      "n": "x357"
+     }
+    },
+    {
+     "n": "x358",
+     "k": "also",
+     "kind": "candidate",
+     "t": "헌법위원회",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "solo"
+     ],
+     "judges": [],
+     "line": {
+      "t": "헌법위원회",
+      "split": true,
+      "v": "reject",
+      "ask": 1,
+      "why": "과거 한국의 다른 기관·다른 나라 기관의 이름 — 이 기관의 이름이 아님",
+      "by": [
+       "solo"
+      ],
+      "n": "x358"
+     }
+    },
+    {
+     "n": "x359",
+     "k": "also",
+     "kind": "candidate",
+     "t": "헌법법원",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "헌법법원",
+      "src": "found",
+      "v": "add",
+      "rule": "A4",
+      "why": "백과 첫 줄이 같은 말로 적음",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%97%8C%EB%B2%95%EC%9E%AC%ED%8C%90%EC%86%8C&action=raw",
+      "quote": "'''헌법재판소'''(憲法裁判所, {{llang|en|constitutional court}}) 또는 '''헌법법원'''(憲法法院)은",
+      "same": "constitutional court 의 다른 번역 이름",
+      "counter": "헌법위원회(프랑스식 기관)와 견줌 — 헌법법원은 재판소형 기관만 가리킴. 한국 기관의 공식 이름은 헌법재판소",
+      "by": [
+       "found"
+      ],
+      "n": "x359"
+     }
+    }
+   ]
+  },
+  {
+   "id": 9131,
+   "card": {
+    "question": "선불교 수행에서 깨달음을 얻으려고 오래 붙들고 궁리하는 짧은 말이나 구절은 무엇일까요?",
+    "answer": "화두",
+    "also": [],
+    "hint": "옛 이야기나 가르침의 핵심을 담은 낱말 하나가 되기도 합니다.",
+    "explain": "고려에서는 보조국사 지눌이 쓴 《간화결의론》을 통해 간화선이 전해졌습니다. 짧은 말이나 구절을 붙들고 살피는 수행이 한반도에 전해진 길입니다.",
+    "path": "인문·사회 > 종교·경전 상식 > 불교",
+    "grade": 3
+   },
+   "blind": [
+    "화두",
+    "화두"
+   ],
+   "asks": [
+    {
+     "n": "x360",
+     "k": "also",
+     "kind": "candidate",
+     "t": "공안",
+     "why": "보류",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: 선문답의 과제를 가리켜 화두와 섞어 쓰는 일이 흔함 — 구절 범위가 같은지는 확인 필요",
+      "B: 영문 문서가 한국어 화두를 kōan(公案)의 이름으로 적음 — 아는 사람이 낼 법함"
+     ],
+     "line": {
+      "t": "공안",
+      "v": "hold",
+      "why": "백과는 \"화두 곧 공안(公案)\"이라 하나, 같은 문서와 위키는 공안을 일화 전체, 화두를 그 가운데 낱말·구절로 구별 — 범위를 혼자 못 정함",
+      "url": "https://encykorea.aks.ac.kr/Article/E0064587",
+      "quote": "화두 곧 공안(公案)",
+      "counter": "위키 간화선: 화두는 공안이나 고칙의 내용을 함축하는 낱말이나 구절",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x360"
+     }
+    },
+    {
+     "n": "x361",
+     "k": "also",
+     "kind": "candidate",
+     "t": "힌두",
+     "why": "보류",
+     "from": [
+      "room"
+     ],
+     "judges": [],
+     "line": {
+      "t": "힌두",
+      "v": "hold",
+      "why": "다른 카드의 답과 글자가 같음 — 가름에서 판단",
+      "by": [
+       "room"
+      ],
+      "n": "x361"
+     }
+    }
+   ]
+  },
+  {
+   "id": 11197,
+   "card": {
+    "question": "불교에서 경문을 직접 외우는 것과 같은 공덕을 쌓는다고 여겨 돌리는 도구는 무엇일까요?",
+    "answer": "마니차",
+    "also": [
+     "마니차(摩尼車)",
+     "기도바퀴",
+     "전경통"
+    ],
+    "hint": "흐르는 물의 힘으로 회전하는 형태도 있습니다.",
+    "explain": "마니차를 돌릴 때는 대개 시계 방향으로 움직입니다. 새기는 주문으로는 ‘옴 마니 반메 훔’이 있습니다.",
+    "path": "인문·사회 > 종교·경전 상식 > 종교 의식·상징",
+    "grade": 3
+   },
+   "blind": [
+    "마니차",
+    "마니차"
+   ],
+   "asks": [
+    {
+     "n": "x362",
+     "k": "also",
+     "kind": "candidate",
+     "t": "마니륜",
+     "why": "더하기",
+     "from": [
+      "A"
+     ],
+     "judges": [
+      "A: 영어 mani wheel을 한자식으로 옮긴 같은 도구의 이름"
+     ],
+     "line": {
+      "t": "마니륜",
+      "v": "add",
+      "rule": "A4",
+      "why": "신문이 마니차의 다른 이름으로 적음",
+      "url": "https://www.busan.com/view/busan/view.php?code=20070721000164",
+      "quote": "마니륜 혹은 법륜이라고 부르는 사람도 있는데",
+      "same": "같은 문단의 마니차를 가리킴",
+      "counter": "법륜(부처의 가르침 상징)과 견줌 — 마니륜은 이 도구만 가리킴",
+      "by": [
+       "A"
+      ],
+      "n": "x362"
+     }
+    },
+    {
+     "n": "x363",
+     "k": "also",
+     "kind": "candidate",
+     "t": "마니 바퀴",
+     "why": "더하기",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: 영문 이름 mani wheel 을 옮긴 부름"
+     ],
+     "line": {
+      "t": "마니 바퀴",
+      "v": "add",
+      "rule": "A4",
+      "why": "여행 기사에서 물레방아식 마니차를 이렇게 부름",
+      "url": "https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0000344085",
+      "quote": "기도문이 적힌 마니 바퀴를 물레방아의 원리를 이용하여 돌리고 있다",
+      "same": "기도문을 적어 돌리는 같은 도구",
+      "counter": "마니석(진언 새긴 돌)과 견줌 — 바퀴는 돌리는 도구만 가리킴",
+      "by": [
+       "B"
+      ],
+      "n": "x363"
+     }
+    },
+    {
+     "n": "x364",
+     "k": "also",
+     "kind": "candidate",
+     "t": "마니통",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "마니통",
+      "src": "found",
+      "v": "add",
+      "rule": "A4",
+      "why": "기사가 마니차·전경통과 같은 말로 적음",
+      "url": "http://www.ohmynews.com/NWS_Web/view/at_pg.aspx?CNTN_CD=A0001602111",
+      "quote": "'마니통(혹은 마니차, 전경통)'이라고 부른다",
+      "same": "같은 원통형 도구",
+      "counter": "이미 받는 전경통과 나란히 적힌 같은 말. 다른 뜻의 마니통은 떠오르지 않음",
+      "by": [
+       "found"
+      ],
+      "n": "x364"
+     }
+    },
+    {
+     "n": "x365",
+     "k": "also",
+     "kind": "candidate",
+     "t": "마니보륜",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "마니보륜",
+      "src": "found",
+      "v": "add",
+      "rule": "A4",
+      "why": "사진 설명이 마니차의 다른 이름으로 적음",
+      "url": "https://www.ohmynews.com/NWS_Web/View/img_pg.aspx?CNTN_CD=IA000430437",
+      "quote": "마니보륜(마니차).",
+      "same": "괄호로 마니차와 같음을 밝힘",
+      "counter": "윤장대(돌리는 책장)와 견줌 — 마니보륜은 티베트 도구를 가리킴",
+      "by": [
+       "found"
+      ],
+      "n": "x365"
+     }
+    },
+    {
+     "n": "x366",
+     "k": "also",
+     "kind": "candidate",
+     "t": "기도통",
+     "why": "보류",
+     "from": [
+      "dig"
+     ],
+     "judges": [],
+     "line": {
+      "t": "기도통",
+      "src": "dig",
+      "v": "hold",
+      "why": "백과의 둘러보기 틀 링크에서만 봄 — 본문 대목 없음",
+      "by": [
+       "dig"
+      ],
+      "n": "x366"
+     }
+    }
+   ]
+  },
+  {
+   "id": 3210,
+   "card": {
+    "question": "가톨릭 신자가 손으로 머리와 가슴, 양어깨를 짚어 십자 모양을 그리는 몸짓은 무엇일까요?",
+    "answer": "성호",
+    "also": [
+     "십자성호",
+     "성호 긋기",
+     "십자표"
+    ],
+    "hint": "미리 오른손에 물을 찍어 하기도 하며 세례를 기념하는 축복의 행위입니다.",
+    "explain": "동방 정교회에서는 어깨를 오른쪽에서 왼쪽으로 짚습니다.",
+    "path": "인문·사회 > 종교·경전 상식 > 종교 의식·상징",
+    "grade": 3
+   },
+   "blind": [
+    "성호경",
+    "성호경"
+   ],
+   "asks": [
+    {
+     "n": "x367",
+     "k": "also",
+     "kind": "candidate",
+     "t": "성호경",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: 가림 답 — \"성호경을 긋다\"라고 몸짓을 부르는 일이 있음. 본래는 함께 외는 기도문",
+      "B: 가림 답 — 엄밀히는 성호를 그으며 외우는 기도지만 \"성호경 긋는다\"고 흔히 말함"
+     ],
+     "line": {
+      "t": "성호경",
+      "split": true,
+      "v": "reject",
+      "ask": 3,
+      "why": "몸짓과 함께 외우는 기도문 — 사전 뜻풀이가 \"외우는 기도\"",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%84%B1%ED%98%B8%EA%B2%BD",
+      "quote": "“성부와 성자와 성령의 이름으로, 아멘.”이라고 외우는 기도.",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x367"
+     }
+    }
+   ]
+  },
+  {
+   "id": 12371,
+   "card": {
+    "question": "과거 재판의 판결이 이후 재판에서 따라야 할 기준이 되는 법 체계로 영어권 여러 나라와 옛 식민지에 퍼진 것은 무엇일까요?",
+    "answer": "영미법",
+    "also": [
+     "보통법",
+     "코먼로",
+     "영미법계",
+     "커먼로"
+    ],
+    "hint": "노르만 왕조가 사법을 중앙에 모으는 과정에서 체계가 형성됐습니다.",
+    "explain": "영미법의 역사에는 판사가 여러 지역을 돌아다니며 재판하는 순회판사 제도가 있었습니다. 순회판사들은 일정한 시기에 모여 각지에서 나온 판례를 서로 교환했습니다.",
+    "path": "인문·사회 > 정치·법 상식 > 법률 용어",
+    "grade": 3
+   },
+   "blind": [
+    "판례법(코먼로)",
+    "판례법(코먼로)"
+   ],
+   "asks": [
+    {
+     "n": "x368",
+     "k": "also",
+     "kind": "candidate",
+     "t": "판례법",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: 가림 답 둘 다 판례법 — 문서가 코먼로를 판례법이라 부름",
+      "B: 가림 답 — 판례가 기준이 되는 법이라 낼 법하나 더 넓은 말인지 확인 필요"
+     ],
+     "line": {
+      "t": "판례법",
+      "split": true,
+      "v": "reject",
+      "ask": 2,
+      "why": "판례가 법원이 되는 법 일반(대륙법 나라의 판례법·불문법 한 갈래)을 가리켜 법 체계 이름과 범위가 다름",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x368"
+     }
+    }
+   ]
+  },
+  {
+   "id": 3197,
+   "card": {
+    "question": "유대교 율법에 맞아 먹기에 알맞은 음식으로, 돼지고기나 조개류는 제외되는 것을 무엇이라 할까요?",
+    "answer": "코셔",
+    "also": [
+     "코셔 음식",
+     "코셔푸드"
+    ],
+    "hint": "고기와 유제품을 한 끼에 함께 내거나 같은 그릇에 조리하지 않습니다.",
+    "explain": "이 표시를 유대인만 이용하는 것은 아닙니다. 유제품 알레르기가 있는 사람이나 비건도 성분을 가리는 데 활용합니다.",
+    "path": "인문·사회 > 종교·경전 상식 > 힌두교·유대교",
+    "grade": 3
+   },
+   "blind": [
+    "코셔(카셰루트)",
+    "코셔(카셰루트)"
+   ],
+   "asks": [
+    {
+     "n": "x369",
+     "k": "also",
+     "kind": "candidate",
+     "t": "카셰르",
+     "why": "더하기",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: 히브리어를 소리대로 적은 이름으로 문서 표제어",
+      "B: 히브리어 소리(kashér)대로 적은 이름"
+     ],
+     "line": {
+      "t": "카셰르",
+      "v": "add",
+      "rule": "A4",
+      "why": "백과 표제어",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B9%B4%EC%85%B0%EB%A5%B4&action=raw",
+      "quote": "'''카셰르'''({{llang|he|כָּשֵׁר}}) 또는 '''코셔'''",
+      "same": "히브리어 소리, 코셔와 같은 음식",
+      "counter": "카슈루트(식이법 체계)와 견줌 — 카셰르는 그 법에 맞는 것",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x369"
+     }
+    },
+    {
+     "n": "x370",
+     "k": "also",
+     "kind": "candidate",
+     "t": "코셔 식품",
+     "why": "보류",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: \"코셔 음식\"과 같은 꼴의 흔한 부름"
+     ],
+     "line": {
+      "t": "코셔 식품",
+      "v": "hold",
+      "rule": "A4",
+      "why": "신문 기사가 쓰는 부름",
+      "url": "https://www.fnnews.com/news/201602211651337978",
+      "quote": "세계 코셔 식품시장 규모는 약 2500억달러",
+      "same": "코셔 음식과 같은 것",
+      "counter": "코셔 인증(표시)과 견줌 — 식품은 음식 자체",
+      "demoted": "긴 이름의 일부로만 나옴",
+      "by": [
+       "B"
+      ],
+      "n": "x370"
+     }
+    }
+   ]
+  },
+  {
+   "id": 3201,
+   "card": {
+    "question": "기독교에 입문하는 사람에게 물을 뿌리거나 붓거나 몸을 담그게 하는 예식을 무엇이라고 할까요?",
+    "answer": "세례",
+    "also": [
+     "침례",
+     "영세",
+     "세례식",
+     "세례성사"
+    ],
+    "hint": "공관복음서에는 예수도 요한에게 이 의식을 받는 장면이 나옵니다.",
+    "explain": "전통적으로 이때 기독교 이름을 받았으나, 지금은 대개 부모가 출생 때 지어 줍니다.",
+    "path": "인문·사회 > 종교·경전 상식 > 종교 의식·상징",
+    "grade": 1
+   },
+   "blind": [
+    "세례",
+    "세례"
+   ],
+   "asks": [
+    {
+     "k": "fact",
+     "why": "한쪽이 틀림",
+     "at": "exp",
+     "key": "exp4",
+     "ev": [
+      {
+       "by": "A",
+       "v": "wrong",
+       "text": "\"지금은 부모가 출생 때\"는 영어 Christian name 이야기 — 가톨릭은 지금도 세례 때 세례명을 받음",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%84%B8%EB%A1%80&action=raw",
+       "quote": "시성된 성인의 이름을 세례명으로 가진다"
+      }
+     ],
+     "n": "g53"
+    },
+    {
+     "k": "fact",
+     "why": "한쪽이 틀림",
+     "at": "exp",
+     "key": "exp7",
+     "ev": [
+      {
+       "by": "B",
+       "v": "wrong",
+       "text": "전통적으로 이때 기독교 이름을 받았으나 지금은 대개 출생 때 부모가 지음",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%84%B8%EB%A1%80&action=raw",
+       "quote": "영세자는 가톨릭 교회에서 시성된 성인의 이름을 세례명으로 가진다",
+       "gist": "영어 \"Christian name\"(이름) 설명을 \"기독교 이름\"으로 옮겨 세례명을 지금은 부모가 출생 때 짓는 것처럼 읽힘 — 가톨릭은 지금도 세례 때 세례명을 받음"
+      }
+     ],
+     "n": "g54"
+    },
+    {
+     "n": "x371",
+     "k": "also",
+     "kind": "doubt",
+     "t": "침례",
+     "why": "빼기",
+     "from": [
+      "A"
+     ],
+     "judges": [
+      "A: 세 방식 가운데 몸을 담그는 한 방식만 가리킴"
+     ],
+     "line": {
+      "t": "침례",
+      "v": "remove",
+      "rule": "A8",
+      "why": "사전이 \"온몸을 물에 적시는 방식으로 행하는 세례\"로, 위키는 살수·관수·침수 가운데 한 방식으로 적음 — 질문은 뿌리거나 붓는 것까지 말해 범위가 좁음",
+      "counter": "침례교 등은 이 예식 전체를 침례라 부르고 위키에 \"세례(침례)\"라는 적음도 있음 — 위에서 다시 볼 것",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%B9%A8%EB%A1%80",
+      "quote": "온몸을 물에 적시는 방식으로 행하는 세례.",
+      "by": [
+       "A"
+      ],
+      "n": "x371"
+     }
+    },
+    {
+     "n": "x372",
+     "k": "also",
+     "kind": "candidate",
+     "t": "성세성사",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "성세성사",
+      "src": "found",
+      "v": "add",
+      "rule": "A4",
+      "why": "표준국어대사전: 세례 성사의 전 용어",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%84%B1%EC%84%B8%20%EC%84%B1%EC%82%AC",
+      "quote": "‘세례 성사’의 전 용어.",
+      "same": "이미 받는 세례성사의 옛 이름",
+      "counter": "견진성사 등 다른 성사와 견줌 — 성세성사는 세례만 가리킴",
+      "by": [
+       "found"
+      ],
+      "n": "x372"
+     }
+    },
+    {
+     "n": "x373",
+     "k": "also",
+     "kind": "candidate",
+     "t": "성세",
+     "why": "보류",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "성세",
+      "src": "found",
+      "v": "hold",
+      "why": "사전의 \"세례 성사의 전 용어\"지만 盛世·聲勢 등 글자가 같은 말이 더 흔함",
+      "by": [
+       "found"
+      ],
+      "n": "x373"
+     }
+    }
+   ]
+  },
+  {
+   "id": 3191,
+   "card": {
+    "question": "인도의 네루가 유골 한 줌을 뿌려 달라고 했으며, 힌두교 순례자들이 바라나시에서 몸을 씻는 강은 어디일까요?",
+    "answer": "갠지스강",
+    "also": [
+     "갠지스",
+     "강가 강",
+     "강가",
+     "항하"
+    ],
+    "hint": "히말라야의 강고트리 빙하에서 시작해 벵골만으로 흐릅니다.",
+    "explain": "방글라데시에서는 파드마라고 부릅니다. 인도와 방글라데시를 지나는 국제 하천입니다.",
+    "path": "인문·사회 > 종교·경전 상식 > 힌두교·유대교",
+    "grade": 2
+   },
+   "blind": [
+    "갠지스강",
+    "갠지스강"
+   ],
+   "asks": [
+    {
+     "n": "x374",
+     "k": "also",
+     "kind": "candidate",
+     "t": "겐지스강",
+     "why": "더하기",
+     "from": [
+      "room"
+     ],
+     "judges": [],
+     "line": {
+      "t": "겐지스강",
+      "split": true,
+      "v": "add",
+      "rule": "A4",
+      "why": "신문이 갠지스강을 이렇게 적음(흔한 다른 표기)",
+      "url": "https://www.sportschosun.com/entertainment/2026-01-25/202601250100146780021285",
+      "quote": "겐지스강 물 먹던 기안84",
+      "same": "인도 여행에서 물을 마신 그 강",
+      "counter": "다른 강 가운데 겐지스라는 이름은 떠오르지 않음. 표준 표기는 갠지스강",
+      "by": [
+       "room"
+      ],
+      "n": "x374"
+     }
+    },
+    {
+     "n": "x375",
+     "k": "also",
+     "kind": "candidate",
+     "t": "겐지스",
+     "why": "보류",
+     "from": [
+      "room"
+     ],
+     "judges": [],
+     "line": {
+      "t": "겐지스",
+      "v": "hold",
+      "why": "기사에서 \"겐지스 강물\" 꼴만 봄 — 강을 뗀 독립 이름 대목이 흐림",
+      "url": "https://isplus.com/article/view/isp202307120206",
+      "quote": "겐지스 강물을",
+      "by": [
+       "room"
+      ],
+      "n": "x375"
+     }
+    }
+   ]
+  },
+  {
+   "id": 7050,
+   "card": {
+    "question": "불법행위로 입은 정신적 고통에 대해 받는 손해배상금을 무엇이라고 할까요?",
+    "answer": "위자료",
+    "also": [],
+    "hint": "이혼 때 혼인 파탄에 책임 있는 배우자에게 재산 분할과 따로 청구하기도 합니다.",
+    "explain": "이름은 위로한다는 뜻의 ‘위자(慰藉)’에 값을 뜻하는 ‘료(料)’를 붙인 말입니다.",
+    "path": "인문·사회 > 정치·법 상식 > 법률 용어",
+    "grade": 2
+   },
+   "blind": [
+    "위자료",
+    "위자료"
+   ],
+   "asks": [
+    {
+     "n": "x376",
+     "k": "also",
+     "kind": "candidate",
+     "t": "위자금",
+     "why": "더하기",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: 사전이 같은 말로 적음",
+      "B: 사전의 같은 말"
+     ],
+     "line": {
+      "t": "위자금",
+      "v": "add",
+      "rule": "A4",
+      "why": "표준국어대사전이 =위자료",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%9C%84%EC%9E%90%EA%B8%88",
+      "quote": "정신적 고통이나 피해에 대한 배상금.=위자료.",
+      "same": "사전의 같은 말",
+      "counter": "합의금·배상금(윗말)과 견줌 — 위자금은 정신적 손해만",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x376"
+     }
+    }
+   ]
+  },
+  {
+   "id": 3154,
+   "card": {
+    "question": "형을 선고하면서 집행을 일정 기간 미루고, 그 기간을 무사히 지나면 형 선고의 효력을 잃게 하는 제도는 무엇일까요?",
+    "answer": "집행유예",
+    "also": [
+     "집유"
+    ],
+    "hint": "판결에서 징역 1년을 선고하면서 2년 동안 미루는 식으로 기간을 붙입니다.",
+    "explain": "오늘날의 집행유예 제도는 1830년대 미국에서 발전한 보호관찰에서 유래했습니다.",
+    "path": "인문·사회 > 정치·법 상식 > 법률 용어",
+    "grade": 2
+   },
+   "blind": [
+    "집행유예",
+    "집행유예"
+   ],
+   "asks": [
+    {
+     "n": "x377",
+     "k": "fact",
+     "why": "다른 문서는 다르게 적음",
+     "at": "exp",
+     "key": "exp4",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1830년대 미국의 보호관찰에서 유래",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A7%91%ED%96%89%EC%9C%A0%EC%98%88&action=raw",
+       "quote": "1830년대 미국에서 발전한 [[보호관찰]](probation)로부터 유래했다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1830년대 미국의 보호관찰에서 유래",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A7%91%ED%96%89%EC%9C%A0%EC%98%88&action=raw",
+       "quote": "1830년대 미국에서 발전한 [[보호관찰]](probation)로부터 유래했다"
+      },
+      {
+       "by": "fact",
+       "text": "1830년대 미국의 보호관찰에서 유래",
+       "key": "exp4",
+       "v": "differ",
+       "url": "https://en.wikipedia.org/w/index.php?title=Probation&action=raw",
+       "quote": "Probation first developed in the United States when [[John Augustus]]",
+       "gist": "영문 Probation 은 미국 보호관찰이 1841년 존 어거스터스에서 시작됐다고 함(1830년 보스턴의 형 선고 유예 관행은 따로 언급). 한국민족문화대백과(E0023625)는 우리 집행유예가 벨기에·프랑스 방식을 따랐다고 함. \"1830년대 보호관찰에서 유래\"는 그대로 확인되지 않음"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 10700,
+   "card": {
+    "question": "밤에 파도나 충격을 받으면 빛을 내 바닷물을 반짝이게 하는 플랑크톤은 무엇일까요?",
+    "answer": "야광충",
+    "also": [],
+    "hint": "몸 지름이 1mm를 넘어 맨눈으로도 볼 수 있습니다.",
+    "explain": "야광충이 크게 번성하면 밤의 빛과는 다른 변화가 생깁니다. 바닷물이 옅은 분홍색으로 물드는 적조가 나타나고 어패류에도 피해를 줄 수 있습니다.",
+    "path": "자연과학 > 생물학 > 미생물·바이러스",
+    "grade": 3
+   },
+   "blind": [
+    "야광충",
+    "야광충"
+   ],
+   "asks": [
+    {
+     "n": "x378",
+     "k": "fact",
+     "why": "사실 전담이 틀림으로 봄",
+     "at": "hint",
+     "key": "hint3",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "지름 1mm 이상 육안 관찰",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%BC%EA%B4%91%EC%B6%A9&action=raw",
+       "quote": "몸은 지름 1mm 이상이고 육안으로 볼 수 있다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "지름 1mm 이상, 맨눈으로 보임",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%BC%EA%B4%91%EC%B6%A9&action=raw",
+       "quote": "몸은 지름 1mm 이상이고 육안으로 볼 수 있다"
+      },
+      {
+       "by": "fact",
+       "text": "지름 1mm 이상 육안 관찰",
+       "key": "hint3",
+       "v": "wrong",
+       "url": "https://phytoplankton.eoas.ubc.ca/research/phytoplankton/dinoflagellates/noctiluca/n_scintillans.html",
+       "quote": "Width 200 - 2000",
+       "gist": "야광충 지름은 200~2000 μm(UBC), 영문 위키는 400~1500 μm. 1mm 를 넘지 않는 개체가 흔하므로 \"지름이 1mm를 넘어\"는 틀림. 맨눈에 보일 수 있다는 정도만 맞음"
+      }
+     ]
+    },
+    {
+     "n": "x379",
+     "k": "also",
+     "kind": "candidate",
+     "t": "녹틸루카",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "녹틸루카",
+      "src": "found",
+      "v": "add",
+      "rule": "A4",
+      "why": "신문이 야광충의 이름(속명 소리)으로 씀",
+      "url": "http://www.fnnews.com/news/202109021646030899",
+      "quote": "야광충인 ‘녹틸루카’",
+      "same": "학명 Noctiluca scintillans 의 야광충",
+      "counter": "빛을 내는 다른 와편모조류와 견줌 — 녹틸루카는 야광충만",
+      "by": [
+       "found"
+      ],
+      "n": "x379"
+     }
+    }
+   ]
+  },
+  {
+   "id": 2134,
+   "card": {
+    "question": "플레밍이 배양 접시에서 주변 세균이 죽는 것을 관찰해 페니실린 발견으로 이어진 곰팡이는 무엇일까요?",
+    "answer": "푸른곰팡이",
+    "also": [
+     "페니실륨",
+     "페니실리움"
+    ],
+    "hint": "로크포르와 블루치즈 같은 발효 식품을 만드는 데도 쓰입니다.",
+    "explain": "플레밍은 실험실이 깔끔하지 않아 배양 접시에 뜻밖의 생물이 자라는 일을 늘 예상했다고 합니다.",
+    "path": "자연과학 > 생물학 > 미생물·바이러스",
+    "grade": 3
+   },
+   "blind": [
+    "페니실륨",
+    "페니실륨"
+   ],
+   "asks": [
+    {
+     "k": "dup",
+     "why": "둘 다 겹친다고 봄 — 어느 장을 남기나",
+     "A": {
+      "v": "sameFact",
+      "ids": [
+       107,
+       5839
+      ],
+      "seen": true
+     },
+     "B": {
+      "v": "sameFact",
+      "ids": [
+       107,
+       5839
+      ],
+      "seen": true
+     },
+     "n": "g55"
+    },
+    {
+     "n": "x380",
+     "k": "also",
+     "kind": "candidate",
+     "t": "청곰팡이",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "dig"
+     ],
+     "judges": [],
+     "line": {
+      "t": "청곰팡이",
+      "src": "dig",
+      "split": true,
+      "v": "reject",
+      "ask": 1,
+      "why": "쓰임 미확인 — 이 곰팡이를 그 이름으로 가리키는 문서를 못 찾음",
+      "by": [
+       "dig"
+      ],
+      "n": "x380"
+     }
+    }
+   ]
+  },
+  {
+   "id": 6984,
+   "card": {
+    "question": "전체를 100으로 놓고 그중 얼마인지를 나타내며, % 기호를 쓰는 비율 단위는 무엇일까요?",
+    "answer": "퍼센트",
+    "also": [
+     "백분율",
+     "프로"
+    ],
+    "hint": "할인율·금리·지지율을 말할 때 흔히 쓰는 단위입니다.",
+    "explain": "기호는 이탈리아어 'per cento'를 줄여 쓴 형태가 차츰 바뀌며 생겼습니다. 단위 이름은 라틴어 'per centum'에서 왔습니다.",
+    "path": "자연과학 > 수학·수 상식 > 수학 기호·용어",
+    "grade": 1
+   },
+   "blind": [
+    "퍼센트",
+    "퍼센트"
+   ],
+   "asks": [
+    {
+     "n": "x381",
+     "k": "also",
+     "kind": "candidate",
+     "t": "퍼센티지",
+     "why": "더하기",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: 같은 비율 표시를 일상에서 퍼센티지라고도 부른다",
+      "B: 퍼센트의 꼬리 갈래로 흔히 말함"
+     ],
+     "line": {
+      "t": "퍼센티지",
+      "v": "add",
+      "rule": "A4",
+      "why": "표준국어대사전이 =백분율",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%ED%8D%BC%EC%84%BC%ED%8B%B0%EC%A7%80",
+      "quote": "전체 수량을 100으로 하여 그것에 대해 가지는 비율.=백분율.",
+      "same": "백분율(이미 받음)의 같은 말",
+      "counter": "퍼센트포인트(차이 단위)와 견줌 — 퍼센티지는 백분율 자체",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x381"
+     }
+    },
+    {
+     "n": "x382",
+     "k": "also",
+     "kind": "candidate",
+     "t": "프로센트",
+     "why": "더하기",
+     "from": [
+      "A"
+     ],
+     "judges": [
+      "A: 문서 첫머리에 프로의 본말로 적혀 있다"
+     ],
+     "line": {
+      "t": "프로센트",
+      "v": "add",
+      "rule": "A4",
+      "why": "백과가 프로의 본말로 적음",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%B1%EB%B6%84%EC%9C%A8&action=raw",
+      "quote": "“프로센트”({{llang|nl|procent}})를 줄여",
+      "same": "네덜란드어 소리로 같은 단위",
+      "counter": "퍼밀(천분율)과 견줌 — 프로센트는 백분율",
+      "by": [
+       "A"
+      ],
+      "n": "x382"
+     }
+    },
+    {
+     "n": "x383",
+     "k": "also",
+     "kind": "candidate",
+     "t": "백분비",
+     "why": "더하기",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: 표준국어대사전이 백분율과 같은 말로 적음"
+     ],
+     "line": {
+      "t": "백분비",
+      "v": "add",
+      "rule": "A4",
+      "why": "표준국어대사전이 =백분율",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EB%B0%B1%EB%B6%84%EB%B9%84",
+      "quote": "전체 수량을 100으로 하여 그것에 대해 가지는 비율.=백분율.",
+      "same": "백분율의 같은 말",
+      "counter": "비율(윗말)과 견줌 — 백분비는 100 기준만",
+      "by": [
+       "B"
+      ],
+      "n": "x383"
+     }
+    }
+   ]
+  },
+  {
+   "id": 12698,
+   "card": {
+    "question": "홍천의 열목어나 덕유산의 반딧불처럼 한 지역의 자연을 알리는 상징으로 삼는 동식물은 무엇일까요?",
+    "answer": "깃대종",
+    "also": [],
+    "hint": "사람들에게 매력적으로 보이는 동물도 멸종 위험을 피하지 못합니다.",
+    "explain": "깃대종의 그림이 곳곳에 널리 쓰이면 오히려 실제 개체수가 많다고 착각할 수 있다고 연구진은 보았습니다.",
+    "path": "자연과학 > 생물학 > 생태계",
+    "grade": 3
+   },
+   "blind": [
+    "지역 상징 동식물",
+    "지역 상징 동식물"
+   ],
+   "asks": [
+    {
+     "k": "fact",
+     "why": "둘 다 틀림",
+     "at": "exp",
+     "key": "exp4",
+     "ev": [
+      {
+       "by": "A",
+       "v": "wrong",
+       "text": "깃대종 그림 때문에 개체수 착각 — 원문은 가장 인기 있는 동물 열 무리 이야기이지 깃대종 일반이 아님",
+       "url": "https://en.wikipedia.org/w/index.php?title=Flagship_species&action=raw",
+       "quote": "widespread use of images of these animals has given the public the impression that the animals are abundant"
+      },
+      {
+       "by": "B",
+       "v": "wrong",
+       "text": "깃대종 그림이 널리 쓰이면 개체수가 많다고 착각 — 문서의 연구는 매력적인 동물 상위 10무리(호랑이 · 사자 등)를 말한 것이지 깃대종 일반이 아니다",
+       "url": "https://en.wikipedia.org/w/index.php?title=Flagship_species&action=raw",
+       "quote": "All ten of the most charismatic groups"
+      }
+     ],
+     "n": "g56"
+    },
+    {
+     "n": "x384",
+     "k": "also",
+     "kind": "candidate",
+     "t": "플래그십 종",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "A"
+     ],
+     "judges": [
+      "A: 영어 flagship species를 소리대로 부르는 사람이 있다"
+     ],
+     "line": {
+      "t": "플래그십 종",
+      "split": true,
+      "v": "reject",
+      "ask": 1,
+      "why": "쓰임 미확인 — 우리말 문서에서 이 꼴을 못 찾음(영문 flagship species 만 확인)",
+      "by": [
+       "A"
+      ],
+      "n": "x384"
+     }
+    },
+    {
+     "n": "x385",
+     "k": "also",
+     "kind": "candidate",
+     "t": "상징종",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: flagship species를 옮긴 다른 우리말로 낼 법함"
+     ],
+     "line": {
+      "t": "상징종",
+      "split": true,
+      "v": "reject",
+      "ask": 2,
+      "why": "시·도의 상징 꽃·새까지 가리키는 더 넓은 말이고 기사에서도 뜻풀이의 갈래말",
+      "by": [
+       "B"
+      ],
+      "n": "x385"
+     }
+    }
+   ]
+  },
+  {
+   "id": 294,
+   "card": {
+    "question": "원의 둘레를 지름으로 나눈 값으로, 그리스 문자 π로 적는 수학 상수는 무엇일까요?",
+    "answer": "원주율",
+    "also": [
+     "파이",
+     "아르키메데스 상수"
+    ],
+    "hint": "3.14처럼 근삿값을 쓰지만 실제로는 같은 패턴이 반복되지 않는 무한소수입니다.",
+    "explain": "기호 π는 1706년 윌리엄 존스가 처음 썼으며, '둘레'를 뜻하는 그리스어 낱말의 첫 글자에서 따왔습니다.",
+    "path": "자연과학 > 수학·수 상식 > 수학 기호·용어",
+    "grade": 2
+   },
+   "blind": [
+    "원주율",
+    "원주율"
+   ],
+   "asks": [
+    {
+     "n": "x386",
+     "k": "also",
+     "kind": "candidate",
+     "t": "뤼돌프 수",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "뤼돌프 수",
+      "src": "found",
+      "v": "add",
+      "rule": "A4",
+      "why": "백과가 원주율의 다른 이름으로 적음",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9B%90%EC%A3%BC%EC%9C%A8&action=raw",
+      "quote": "'''뤼돌프 수'''라고 부르기도 한다",
+      "same": "원주율 π 를 계산한 사람 이름을 딴 같은 상수",
+      "counter": "아르키메데스 상수처럼 사람 이름을 딴 별명 — 다른 상수를 가리키지 않음",
+      "by": [
+       "found"
+      ],
+      "n": "x386"
+     }
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "card": {
+    "question": "x² + 2x + 1처럼 최고차항의 차수가 2인 함수를 무엇이라고 할까요?",
+    "answer": "이차함수",
+    "also": [
+     "2차함수",
+     "이차"
+    ],
+    "hint": "그래프가 위나 아래로 열린 포물선입니다.",
+    "explain": "이 식은 (x+1)²로 묶입니다. 따라서 x가 -1일 때 가장 작은 값인 0을 갖습니다.",
+    "path": "자연과학 > 수학·수 상식 > 수학 기호·용어",
+    "grade": 2
+   },
+   "blind": [
+    "이차함수",
+    "이차함수"
+   ],
+   "asks": [
+    {
+     "n": "x387",
+     "k": "also",
+     "kind": "candidate",
+     "t": "이차 다항함수",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "A"
+     ],
+     "judges": [
+      "A: 이차 다항식이 나타내는 함수라고 부르는 꼴"
+     ],
+     "line": {
+      "t": "이차 다항함수",
+      "split": true,
+      "v": "reject",
+      "ask": 1,
+      "why": "쓰임 미확인 — 이 통째를 이름으로 쓴 대목을 못 찾음",
+      "by": [
+       "A"
+      ],
+      "n": "x387"
+     }
+    },
+    {
+     "n": "x388",
+     "k": "also",
+     "kind": "doubt",
+     "t": "이차",
+     "why": "빼기",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: \"함수\"를 떼면 흔한 낱말만 남아 무엇을 가리키는지 없다"
+     ],
+     "line": {
+      "t": "이차",
+      "v": "remove",
+      "rule": "A8",
+      "why": "\"함수\"를 떼면 이차방정식·이차식 등에 두루 쓰는 보통 말이고, 질문의 \"차수가 2\"를 그대로 말해도 맞게 됨",
+      "counter": "\"이차\"만으로 함수를 부르는 데를 떠올려 봤으나 흔치 않음",
+      "by": [
+       "B"
+      ],
+      "n": "x388"
+     }
+    }
+   ]
+  },
+  {
+   "id": 37,
+   "card": {
+    "question": "사람의 체세포는 아버지와 어머니에게서 염색체를 물려받습니다. 이배체인 사람의 체세포에는 염색체가 몇 벌 있을까요?",
+    "answer": "2",
+    "also": [
+     "2개",
+     "두개",
+     "2개씩",
+     "2벌",
+     "두벌"
+    ],
+    "hint": "각 상동염색체는 아버지 쪽 하나와 어머니 쪽 하나가 짝을 이룹니다.",
+    "explain": "체세포의 염색체는 46개이며, 감수분열로 만들어지는 생식세포에는 23개가 한 벌로 들어 있습니다.",
+    "path": "자연과학 > 생물학 > 세포·유전",
+    "grade": 3
+   },
+   "blind": [
+    "2벌",
+    "2벌"
+   ],
+   "asks": [
+    {
+     "k": "rest",
+     "why": "한쪽만 쉼 후보",
+     "A": {
+      "target": "keep",
+      "v": "fine",
+      "reach": "a",
+      "payoff": "mid",
+      "reachWhy": "부모에게서 반씩 물려받는다는 유전 이야기로 생물 시간에 만난다",
+      "why": "",
+      "name": "na"
+     },
+     "B": {
+      "target": "shift",
+      "v": "raise",
+      "reach": "b",
+      "payoff": "low",
+      "reachWhy": "생물 교과의 염색체 · 유전 단원에서 만난다",
+      "why": "\"2\"는 질문이 거의 말해 준다. 남길 값은 체세포 46개(23쌍)나 생식세포 23개이므로 그쪽을 묻는 것이 낫다",
+      "name": "na"
+     },
+     "n": "g57"
+    },
+    {
+     "k": "raise",
+     "why": "한쪽만 \"값을 살려야 한다\"",
+     "A": {
+      "target": "keep",
+      "v": "fine",
+      "reach": "a",
+      "payoff": "mid",
+      "reachWhy": "부모에게서 반씩 물려받는다는 유전 이야기로 생물 시간에 만난다",
+      "why": "",
+      "name": "na"
+     },
+     "B": {
+      "target": "shift",
+      "v": "raise",
+      "reach": "b",
+      "payoff": "low",
+      "reachWhy": "생물 교과의 염색체 · 유전 단원에서 만난다",
+      "why": "\"2\"는 질문이 거의 말해 준다. 남길 값은 체세포 46개(23쌍)나 생식세포 23개이므로 그쪽을 묻는 것이 낫다",
+      "name": "na"
+     },
+     "n": "g58"
+    },
+    {
+     "k": "question",
+     "why": "한쪽만 흠",
+     "issues": [
+      {
+       "key": "Q9",
+       "text": "",
+       "why": "\"이배체\"의 \"이\"와 \"아버지와 어머니\"가 그대로 2를 말한다 / 모자란 단서: 답이 드러나지 않는 단서 / 이배체 → 2벌",
+       "by": "B"
+      }
+     ],
+     "n": "g59"
+    },
+    {
+     "n": "x389",
+     "k": "also",
+     "kind": "candidate",
+     "t": "2세트",
+     "why": "더하기",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: \"벌\"을 세트로 말하는 흔한 꼴"
+     ],
+     "line": {
+      "t": "2세트",
+      "v": "add",
+      "rule": "A4",
+      "why": "백과가 염색체 벌을 세트로 셈",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%B0%EC%88%98%EC%84%B1&action=raw",
+      "quote": "각 염색체의 사본 둘(염색체 2세트)을 가지는 체세포",
+      "same": "염색체 한 벌을 한 세트라 부르는 같은 셈",
+      "counter": "23개(한 벌의 낱개 수)와 견줌 — 2세트는 벌 수",
+      "by": [
+       "B"
+      ],
+      "n": "x389"
+     }
+    }
+   ]
+  },
+  {
+   "id": 2132,
+   "card": {
+    "question": "사람의 소화관에 살며 소화와 면역에 관여하는 박테리아 무리를 무엇이라 할까요?",
+    "answer": "장내 세균",
+    "also": [
+     "장내 미생물",
+     "마이크로바이옴",
+     "장내 미생물군",
+     "장내 세균총",
+     "장내 미생물총"
+    ],
+    "hint": "항생제를 먹으면 이들의 균형이 달라져 설사가 나기도 합니다.",
+    "explain": "사람의 세포 수에 맞먹거나 더 많다는 추정이 있습니다.",
+    "path": "자연과학 > 생물학 > 미생물·바이러스",
+    "grade": 2
+   },
+   "blind": [
+    "장내 세균총(장내 미생물)",
+    "장내 세균총(장내 미생물)"
+   ],
+   "asks": [
+    {
+     "n": "x390",
+     "k": "also",
+     "kind": "doubt",
+     "t": "마이크로바이옴",
+     "why": "빼기",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: 몸 곳곳의 미생물과 그 유전자 전체를 가리키는 더 넓은 말이다",
+      "B: 장에 한정되지 않는 넓은 말이고 박테리아 밖의 것과 유전체까지 가리킨다"
+     ],
+     "line": {
+      "t": "마이크로바이옴",
+      "v": "remove",
+      "rule": "A8",
+      "why": "장에 한정되지 않고 신체 여러 부위의 미생물과 유전체를 가리킴(데일리팜: Human Microbiome Project 는 신체 각 부위 균총 연구) — 더 넓은 말",
+      "counter": "기사에서 장 미생물을 마이크로바이옴이라 줄여 부르는 일이 있음. 장내를 붙인 꼴은 더함",
+      "url": "https://www.dailypharm.com/user/news/105178",
+      "quote": "Human Microbiome Project와 같은 대규모 연구 조사를 통해 신체 각 부위의 균총 분포",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x390"
+     }
+    },
+    {
+     "n": "x391",
+     "k": "also",
+     "kind": "candidate",
+     "t": "장내 균총",
+     "why": "더하기",
+     "from": [
+      "A"
+     ],
+     "judges": [
+      "A: 같은 무리를 균총이라고도 부른다"
+     ],
+     "line": {
+      "t": "장내 균총",
+      "v": "add",
+      "rule": "A4",
+      "why": "의약 전문지가 장내 세균총과 섞어 씀",
+      "url": "https://www.dailypharm.com/user/news/105178",
+      "quote": "각 개인들의 장내 균총의 형태가 손가락 지문처럼 다르다",
+      "same": "장 속 세균 무리",
+      "counter": "구강 균총 등과 견줌 — 장내를 붙여 범위가 같음",
+      "by": [
+       "A"
+      ],
+      "n": "x391"
+     }
+    },
+    {
+     "n": "x392",
+     "k": "also",
+     "kind": "candidate",
+     "t": "장내 플로라",
+     "why": "더하기",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: gut flora를 옮겨 부르는 말",
+      "B: 장내 세균총을 가리키는 흔한 외래어 꼴"
+     ],
+     "line": {
+      "t": "장내 플로라",
+      "v": "add",
+      "rule": "A4",
+      "why": "신문이 장 속 세균 생태계의 이름으로 씀",
+      "url": "https://m.ilyo.co.kr/?ac=article_view&entry_id=117964&toto_id=",
+      "quote": "장내 플로라는 장 속에 사는 세균들의 생태계인 셈이다",
+      "same": "장 속에 사는 세균 무리라는 같은 대상",
+      "counter": "식물상(flora)과 견줌 — 장내를 붙이면 장 세균만",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x392"
+     }
+    },
+    {
+     "n": "x393",
+     "k": "also",
+     "kind": "candidate",
+     "t": "장내 세균군",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "장내 세균군",
+      "src": "found",
+      "v": "add",
+      "rule": "A4",
+      "why": "백과 본문이 균총과 같은 말로 씀",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9E%A5%EB%82%B4%EB%AF%B8%EC%83%9D%EB%AC%BC%EA%B5%B0&action=raw",
+      "quote": "장내 세균군(균총)",
+      "same": "장 속 세균 무리",
+      "counter": "대장균군(특정 세균)과 견줌 — 장내 세균군은 무리 전체",
+      "by": [
+       "found"
+      ],
+      "n": "x393"
+     }
+    },
+    {
+     "n": "x394",
+     "k": "also",
+     "kind": "candidate",
+     "t": "장내 마이크로바이옴",
+     "why": "더하기",
+     "from": [
+      "dig"
+     ],
+     "judges": [],
+     "line": {
+      "t": "장내 마이크로바이옴",
+      "src": "dig",
+      "v": "add",
+      "rule": "A4",
+      "why": "기사 제목의 이름",
+      "url": "https://www.thebigdata.co.kr/view.php?ud=2026121615563774439aeda69934_23",
+      "quote": "장내 마이크로바이옴 균형 맞추는",
+      "same": "장에 사는 미생물 전체 — 이미 받는 장내 미생물과 같은 범위",
+      "counter": "유전체까지 뜻할 수 있으나 장내로 좁혀져 같은 대상",
+      "by": [
+       "dig"
+      ],
+      "n": "x394"
+     }
+    }
+   ]
+  }
+ ]
+}

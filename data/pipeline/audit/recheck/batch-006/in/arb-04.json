@@ -1,0 +1,1425 @@
+{
+ "rev": "r4",
+ "batch": "arb-04",
+ "cards": [
+  {
+   "id": 7159,
+   "card": {
+    "question": "도연명의 ‘도화원기’에서 어부가 복숭아꽃 숲과 동굴을 지나 찾은 평화로운 마을입니다. 속세를 떠난 이상향을 뜻하는 이 네 글자 말은 무엇일까요?",
+    "answer": "무릉도원",
+    "also": [
+     "도원향"
+    ],
+    "hint": "어부가 돌아오는 길에 표시를 남겼지만, 다른 사람들은 끝내 다시 찾지 못했습니다.",
+    "explain": "마을 사람들의 조상은 진나라의 난리를 피해 숨어들었다고 합니다. 이름의 앞 두 글자는 어부가 살던 고장 이름입니다.",
+    "path": "문화·예술 > 세계 문학 > 동아시아 문학",
+    "grade": 2
+   },
+   "blind": [
+    "무릉도원",
+    "무릉도원"
+   ],
+   "asks": [
+    {
+     "n": "x150",
+     "k": "also",
+     "kind": "doubt",
+     "t": "도원향",
+     "why": "빼기",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: 질문은 네 글자 말을 묻는데 세 글자다",
+      "B: 질문이 \"네 글자 말\"이라고 꼴을 정했는데 세 글자"
+     ],
+     "line": {
+      "t": "도원향",
+      "v": "remove",
+      "rule": "A8",
+      "why": "질문이 네 글자 말을 묻는데 세 글자라 묻는 꼴과 어긋난다",
+      "counter": "표준국어대사전은 도원향을 =무릉도원으로 같은 말이라 하지만 질문의 글자 수 조건은 채우지 못한다.",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x150"
+     }
+    }
+   ]
+  },
+  {
+   "id": 9848,
+   "card": {
+    "question": "소설 《주홍색 연구》에 처음 등장한 코난 도일의 탐정은 누구일까요?",
+    "answer": "셜록 홈스",
+    "also": [
+     "홈스",
+     "홈즈",
+     "셜록 홈즈"
+    ],
+    "hint": "작가가 의대에 다닐 때 만난 외과의사가 이 인물의 모델이었습니다.",
+    "explain": "베이커가의 번지수가 바뀌자 한 금융회사에 소설 속 탐정 셜록 홈스 앞으로 사건을 해결해 달라는 편지까지 왔습니다. 회사는 직원에게 답장을 맡겼고, 그 직원은 홈스가 은퇴해 시골에서 벌을 키우고 있다는 소식도 전했다고 합니다.",
+    "path": "문화·예술 > 세계 문학 > 19세기 소설",
+    "grade": 1
+   },
+   "blind": [
+    "셜록 홈즈",
+    "셜록 홈즈"
+   ],
+   "asks": [
+    {
+     "n": "x151",
+     "k": "also",
+     "kind": "candidate",
+     "t": "셜록",
+     "why": "보류",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: 드라마 제목처럼 이름만으로 흔히 부름"
+     ],
+     "line": {
+      "t": "셜록",
+      "v": "hold",
+      "why": "다른 카드(4221·8595)의 답과 글자가 같아 가름에 넘김",
+      "by": [
+       "B"
+      ],
+      "n": "x151"
+     }
+    },
+    {
+     "n": "x152",
+     "k": "also",
+     "kind": "candidate",
+     "t": "Sherlock Holmes",
+     "why": "더하기",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "Sherlock Holmes",
+      "src": "found",
+      "v": "add",
+      "rule": "A5",
+      "why": "영어 작품 인물의 원래 이름",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%85%9C%EB%A1%9D_%ED%99%88%EC%A6%88&action=raw",
+      "quote": "'''셜록 홈즈'''({{llang|en|Sherlock Holmes|셜록 홈스}}",
+      "same": "같은 탐정의 원어 이름",
+      "counter": "같은 이름의 영화·드라마도 이 탐정을 그린 것이라 다른 대상이 떠오르지 않는다.",
+      "by": [
+       "found"
+      ],
+      "n": "x152"
+     }
+    }
+   ]
+  },
+  {
+   "id": 854,
+   "card": {
+    "question": "노래 사이에 말 대사가 들어가는 징슈필 형식으로, 밤의 여왕이 부르는 높고 화려한 아리아가 유명한 모차르트 오페라는 무엇일까요?",
+    "answer": "마술피리",
+    "also": [
+     "마적"
+    ],
+    "hint": "새잡이 파파게노가 등장하며, 끝내 파파게나를 짝으로 얻습니다.",
+    "explain": "1791년 빈 초연 때 모차르트가 직접 지휘하고, 대본을 쓴 쉬카네더가 파파게노 역을 맡았습니다.",
+    "path": "문화·예술 > 클래식 음악 > 오페라",
+    "grade": 3
+   },
+   "blind": [
+    "마술피리",
+    "마술피리"
+   ],
+   "asks": [
+    {
+     "n": "x153",
+     "k": "also",
+     "kind": "candidate",
+     "t": "요술피리",
+     "why": "보류",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: 우리말 번역 제목으로도 흔히 부름"
+     ],
+     "line": {
+      "t": "요술피리",
+      "v": "hold",
+      "why": "옛 번역 제목으로 보이나 그 글자로 오페라를 가리키는 사전·백과·신문 대목을 열어 확인하지 못함(사전 마적 뜻풀이의 요술 피리는 작품 속 물건)",
+      "by": [
+       "B"
+      ],
+      "n": "x153"
+     }
+    }
+   ]
+  },
+  {
+   "id": 3338,
+   "card": {
+    "question": "일본의 소설가 다자이 오사무가 오바 요조의 수기 형식으로 썼으며 자전적인 소설로도 여겨지는 작품은 무엇일까요?",
+    "answer": "인간 실격",
+    "also": [],
+    "hint": "신초샤에서 소세키의 「마음」 다음으로 많이 팔린 소설로 소개됩니다.",
+    "explain": "「인간 실격」은 다자이가 38세에 세상을 떠난 지 한 달 뒤 출간됐습니다.",
+    "path": "문화·예술 > 세계 문학 > 동아시아 문학",
+    "grade": 3
+   },
+   "blind": [
+    "인간 실격",
+    "인간 실격"
+   ],
+   "asks": [
+    {
+     "k": "question",
+     "why": "한쪽만 흠",
+     "issues": [
+      {
+       "key": "Q1",
+       "text": "",
+       "why": "주인공 이름과 수기 형식 · 자전적이라는 말만 있어 작품 안쪽을 아는 사람이 아니면 알아볼 특징이 없다 / 모자란 단서: \"부끄럼 많은 생애\" 첫 문장이나 남을 웃기며 진짜 모습을 숨기는 남자 같은 대표 특징",
+       "by": "A"
+      }
+     ],
+     "n": "g17"
+    }
+   ]
+  },
+  {
+   "id": 11845,
+   "card": {
+    "question": "옛 오락기나 컴퓨터에 들어 있는 음원 회로를 직접 제어해 만드는 전자 음악을 무엇이라고 할까요?",
+    "answer": "칩튠",
+    "also": [
+     "8비트 음악",
+     "칩 뮤직",
+     "8비트 뮤직"
+    ],
+    "hint": "1975년 오락실 게임 〈Gun Fight〉의 시작 음악이 초기 사례입니다.",
+    "explain": "초기의 칩튠은 기기가 한꺼번에 낼 수 있는 음이 적다는 제약을 안고 있었습니다. 화음을 내려면 음을 동시에 내는 대신 여러 음을 재빨리 이어 연주해 화음처럼 들리게 했습니다.",
+    "path": "문화·예술 > 팝·록 음악 > 힙합·일렉트로닉",
+    "grade": 3
+   },
+   "blind": [
+    "칩튠",
+    "칩튠"
+   ],
+   "asks": [
+    {
+     "n": "x154",
+     "k": "fact",
+     "why": "다른 문서는 다르게 적음",
+     "at": "hint",
+     "key": "hint3",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1975년 'Gun Fight' 시작 음악",
+       "url": "https://en.wikipedia.org/w/index.php?title=Chiptune&action=raw",
+       "quote": "[[arcade game]] ''[[Gun Fight]]'' (1975)"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1975년 Gun Fight 시작 음악이 초기 사례",
+       "url": "https://en.wikipedia.org/w/index.php?title=Chiptune&action=raw",
+       "quote": "An early example was the opening tune in [[Tomohiro Nishikado]]'s [[arcade game]] ''[[Gun Fight]]'' (1975)."
+      },
+      {
+       "by": "fact",
+       "text": "1975년 'Gun Fight' 시작 음악",
+       "key": "hint3",
+       "v": "differ",
+       "url": "https://newsroom.activisionblizzard.com/p/a-brief-history-of-video-game-music",
+       "quote": "most notably in the 1975 arcade game Gun Fight , which marked a character’s death with a tinny version of Frederic Chopin’s Sonata No. 2",
+       "gist": "다른 문서(액티비전 블리자드 · filmstories · syltefar)는 Gun Fight 의 장송행진곡이 캐릭터가 죽을 때 나온다고 함. 영문 위키 Chiptune 만 \"opening tune\"(시작 음악). 1975년 칩튠 사례라는 점은 일치"
+      }
+     ]
+    },
+    {
+     "n": "x155",
+     "k": "also",
+     "kind": "candidate",
+     "t": "chiptune",
+     "why": "더하기",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: 로마자 이름이 그대로 쓰이는 음악 용어"
+     ],
+     "line": {
+      "t": "chiptune",
+      "v": "add",
+      "rule": "A5",
+      "why": "로마자 이름이 그대로 쓰이는 음악 용어",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B9%A9%ED%8A%A0&action=raw",
+      "quote": "'''칩튠'''({{lang|en|chiptune}})은",
+      "same": "칩튠의 로마자 표기",
+      "counter": "게임 음악(VGM)과는 따로 구별되는 갈래 이름이라 더 넓은 말이 아니다.",
+      "by": [
+       "B"
+      ],
+      "n": "x155"
+     }
+    }
+   ]
+  },
+  {
+   "id": 8841,
+   "card": {
+    "question": "2000년 김재인이 만든 플래시 애니메이션에 등장해 한국에서 캐릭터 상품으로도 나온 토끼는 무엇일까요?",
+    "answer": "마시마로",
+    "also": [
+     "엽기토끼"
+    ],
+    "hint": "2001년에 처음 정식 상품이 나왔습니다.",
+    "explain": "이름만 듣고 일본 캐릭터로 생각하는 사람도 많았습니다. 그러나 이름은 일본어에서 온 게 아니라 아이가 ‘마시멜로’를 발음하는 소리에서 나왔습니다.",
+    "path": "문화·예술 > 애니메이션 > 유럽 애니메이션",
+    "grade": 3
+   },
+   "blind": [
+    "모름",
+    "모름"
+   ],
+   "asks": [
+    {
+     "k": "question",
+     "why": "한쪽만 흠",
+     "issues": [
+      {
+       "key": "Q1",
+       "text": "",
+       "why": "만든 사람과 연도를 가리면 \"플래시 애니메이션의 토끼 상품\"만 남아 알아볼 특징이 없다 / 모자란 단서: 감은 듯한 가는 눈, 엽기적인 행동, 뚫어뻥 같은 대표 특징",
+       "by": "B"
+      }
+     ],
+     "n": "g18"
+    },
+    {
+     "k": "cat",
+     "why": "분류가 갈림",
+     "A": {
+      "v": "unsure",
+      "why": "한국 플래시 애니메이션인데 유럽 애니메이션에 있다 · 애니메이션 갈래에 한국 칸이 보이지 않아 옮길 곳은 정하지 못함"
+     },
+     "B": {
+      "v": "move",
+      "to": "문화·예술 > 만화·웹툰 > 한국 만화·웹툰",
+      "why": "한국에서 만든 캐릭터라 유럽 애니메이션이 아니다"
+     },
+     "n": "g19"
+    }
+   ]
+  },
+  {
+   "id": 12187,
+   "card": {
+    "question": "삽화가 제임스 몽고메리 플래그가 1917년 모병 포스터에 그려 널리 알려진 미국의 의인화 인물은 누구일까요?",
+    "answer": "엉클 샘",
+    "also": [
+     "샘 아저씨",
+     "엉클 쌤"
+    ],
+    "hint": "비슷한 자세로 키치너 경을 그린 영국의 신병 모집 그림에서 착안했습니다.",
+    "explain": "엉클 샘이라는 이름은 전쟁 때 군에 고기를 납품한 새뮤얼 윌슨에게서 왔다는 이야기가 널리 알려져 있습니다.",
+    "path": "생활·상식 > 기호·상징·표지 > 국기·국장",
+    "grade": 2
+   },
+   "blind": [
+    "엉클 샘",
+    "엉클 샘"
+   ],
+   "asks": [
+    {
+     "n": "x156",
+     "k": "also",
+     "kind": "candidate",
+     "t": "Uncle Sam",
+     "why": "더하기",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: 원어 이름이 그대로 쓰이는 경우가 있음"
+     ],
+     "line": {
+      "t": "Uncle Sam",
+      "v": "add",
+      "rule": "A5",
+      "why": "미국 의인화 인물의 원어 이름",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%97%89%ED%81%B4_%EC%83%98&action=raw",
+      "quote": "'''엉클 샘'''(Uncle Sam, ‘샘 아저씨’)은 [[미국]]을 [[의인화]]한 것이다.",
+      "same": "백과 첫 줄이 정답의 원어 이름으로 나란히 적음",
+      "counter": "원어 이름이라 가리키는 인물이 하나뿐. 새뮤얼 윌슨(이름의 유래 인물)이나 브라더 조너선(다른 의인화)과는 다른 말",
+      "by": [
+       "B"
+      ],
+      "n": "x156"
+     }
+    }
+   ]
+  },
+  {
+   "id": 13221,
+   "card": {
+    "question": "데뷔곡 〈What Makes You Beautiful〉로 영국 싱글 차트 정상에 오른 보이 밴드의 이름은 무엇일까요?",
+    "answer": "원 디렉션",
+    "also": [
+     "1D"
+    ],
+    "hint": "팀의 막내 해리 스타일스가 이름을 지었습니다.",
+    "explain": "원 디렉션 멤버들은 2010년 영국 오디션 프로그램 《더 엑스 팩터》에 각자 개인으로 참가했습니다. 따로 출발한 이들이 한 팀이 되면서 붙인 이름에는 ‘하나의 방향으로 가자’는 뜻이 담겼죠.",
+    "path": "문화·예술 > 팝·록 음악 > 밴드·아티스트",
+    "grade": 2
+   },
+   "blind": [
+    "원디렉션",
+    "원디렉션"
+   ],
+   "asks": [
+    {
+     "n": "x157",
+     "k": "fact",
+     "why": "다른 문서는 다르게 적음",
+     "at": "exp",
+     "key": "exp5",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "하나의 방향이라는 뜻",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9B%90_%EB%94%94%EB%A0%89%EC%85%98&action=raw",
+       "quote": "'하나의 방향'으로 가자는 뜻"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2010년 엑스 팩터에 각자 참가, 하나의 방향이라는 뜻",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9B%90_%EB%94%94%EB%A0%89%EC%85%98&action=raw",
+       "quote": "시즌7에 각각 개인으로 참가했다."
+      },
+      {
+       "by": "fact",
+       "text": "하나의 방향이라는 뜻",
+       "key": "exp5",
+       "v": "differ",
+       "url": "https://www.cbsnews.com/sanfrancisco/news/harry-styles-reveals-that-he-named-one-direction",
+       "quote": "I thought it sounded good. We threw around names for a little bit, and I honestly don't know.",
+       "gist": "이름을 지은 해리 스타일스 본인은 2017년 인터뷰에서 뜻을 묻자 \"듣기 좋아서 · 잘 모르겠다\"고 답함(CBS · NME 같은 인터뷰). 국문 위키의 \"하나의 방향으로 가자는 뜻\"을 받치는 다른 문서는 못 찾음"
+      }
+     ]
+    },
+    {
+     "n": "x158",
+     "k": "also",
+     "kind": "candidate",
+     "t": "One Direction",
+     "why": "더하기",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: 원어 팀 이름이 국내에서도 그대로 쓰임"
+     ],
+     "line": {
+      "t": "One Direction",
+      "v": "add",
+      "rule": "A5",
+      "why": "팀의 원어 이름",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9B%90_%EB%94%94%EB%A0%89%EC%85%98&action=raw",
+      "quote": "'''원 디렉션'''({{llang|en|One Direction}})은",
+      "same": "백과 첫 줄이 정답의 원어 이름으로 적음",
+      "counter": "같은 이름의 영화가 있으나 이 밴드를 다룬 작품이고 음악 그룹 이름으로는 하나뿐. 1D 는 이미 받음",
+      "by": [
+       "B"
+      ],
+      "n": "x158"
+     }
+    }
+   ]
+  },
+  {
+   "id": 7058,
+   "card": {
+    "question": "대중음악에서 다른 음악가의 곡에 게스트로 참여하는 일로, 특히 랩 음악에서 두드러진 이 관행을 무엇이라고 할까요?",
+    "answer": "피처링",
+    "also": [
+     "피쳐링"
+    ],
+    "hint": "대개 듀엣보다 참여 비중이 작고, 유명 가수의 참여 자체가 마케팅 수단이 되기도 합니다.",
+    "explain": "초기 대중음악에서는 게스트의 이름이 앨범 표지에 실리지 않는 일이 많았습니다. 비틀스의 'While My Guitar Gently Weeps'에서 기타를 친 에릭 클랩턴도 인쇄된 크레디트에는 오르지 않았습니다.",
+    "path": "문화·예술 > 팝·록 음악 > 힙합·일렉트로닉",
+    "grade": 2
+   },
+   "blind": [
+    "피처링",
+    "피처링"
+   ],
+   "asks": [
+    {
+     "n": "x159",
+     "k": "also",
+     "kind": "candidate",
+     "t": "featuring",
+     "why": "더하기",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: 곡 정보에 원어 표기가 그대로 쓰임"
+     ],
+     "line": {
+      "t": "featuring",
+      "v": "add",
+      "rule": "A5",
+      "why": "음악 용어의 원어이며 곡 정보에 그대로 쓰는 로마자 말",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%94%BC%EC%B2%98%EB%A7%81&action=raw",
+      "quote": "'''피처링'''({{llang|en|featuring}})은",
+      "same": "백과 첫 줄이 게스트 참여를 뜻하는 정답의 원어로 적음",
+      "counter": "찬조 출연 · 협업과 견줌. 협업은 문서가 다르다고 구별하고, featuring 은 곡 정보의 그 표기 그대로라 범위가 정답과 같음",
+      "by": [
+       "B"
+      ],
+      "n": "x159"
+     }
+    }
+   ]
+  },
+  {
+   "id": 6071,
+   "card": {
+    "question": "카다피가 42년간 집권했으며, 그의 집권기에 무늬 없는 초록 한 색 국기를 사용했던 나라는 어디일까요?",
+    "answer": "리비아",
+    "also": [],
+    "hint": "1972년 이집트·시리아와 함께 아랍 공화국 연방에 들어갔습니다.",
+    "explain": "2011년 국가과도위원회는 왕국 시절에 쓰던 빨강·검정·초록의 국기를 다시 채택했습니다.",
+    "path": "생활·상식 > 기호·상징·표지 > 국기·국장",
+    "grade": 2
+   },
+   "blind": [
+    "리비아",
+    "리비아"
+   ],
+   "asks": [
+    {
+     "n": "x160",
+     "k": "also",
+     "kind": "candidate",
+     "t": "리비아국",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "리비아국",
+      "v": "reject",
+      "ask": 1,
+      "why": "공식 국명으로 문서에 있으나 정답에 국가 꼴말을 덧붙인 긴 이름이라 사람들이 답으로 부르는 통째 이름은 아님",
+      "src": "found",
+      "split": true,
+      "by": [
+       "found"
+      ],
+      "n": "x160"
+     }
+    }
+   ]
+  },
+  {
+   "id": 1928,
+   "card": {
+    "question": "해골과 엇갈린 뼈를 그려 상대에게 항복을 재촉하던 해적 깃발의 영어 이름은 무엇일까요?",
+    "answer": "졸리 로저",
+    "also": [
+     "해적기",
+     "jolly roger"
+    ],
+    "hint": "해적을 상징하는 검은 깃발로, 1721년 해적 바솔로뮤 로버츠가 자기 깃발을 이 이름으로 불렀다는 기록이 있습니다.",
+    "explain": "이 이름은 악마나 죽음을 익살스럽게 부르던 옛말 'Old Roger'에서 왔다는 풀이가 있습니다. 프랑스어로 '예쁜 빨강'이라는 말에서 왔다는 설도 있지만, 이를 뒷받침할 당대 기록은 없다고 합니다.",
+    "path": "생활·상식 > 기호·상징·표지 > 국기·국장",
+    "grade": 3
+   },
+   "blind": [
+    "졸리 로저",
+    "졸리 로저"
+   ],
+   "asks": [
+    {
+     "n": "x161",
+     "k": "also",
+     "kind": "doubt",
+     "t": "해적기",
+     "why": "빼기",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: 질문은 영어 이름을 묻는데 우리말 일반어이고 해적 깃발 전체를 가리키는 넓은 말",
+      "B: 질문은 영어 이름을 묻는데 우리말 일반 낱말이다"
+     ],
+     "line": {
+      "t": "해적기",
+      "v": "remove",
+      "rule": "A8",
+      "why": "질문은 해적 깃발의 영어 이름을 묻는데 해적기는 우리말 일반 낱말이라 묻는 꼴과 어긋남. 영어 이름을 몰라도 질문 속 「해적 깃발」을 줄여 말하면 맞게 됨",
+      "counter": "백과가 「해적기 또는 졸리 로저」로 나란히 적은 것은 확인함. 그래도 같은 문서가 해골 없는 깃발까지 여러 해적기를 예로 들고, 영어 이름이 아님",
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x161"
+     }
+    },
+    {
+     "n": "x162",
+     "k": "also",
+     "kind": "candidate",
+     "t": "조리로저",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "room"
+     ],
+     "judges": [],
+     "line": {
+      "t": "조리로저",
+      "v": "reject",
+      "why": "쓰임 미확인 — 졸리를 잘못 적은 꼴로 이 적기를 쓰는 문서를 찾지 못함",
+      "split": true,
+      "by": [
+       "room"
+      ],
+      "n": "x162"
+     }
+    },
+    {
+     "n": "x163",
+     "k": "also",
+     "kind": "candidate",
+     "t": "졸리루저",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "room"
+     ],
+     "judges": [],
+     "line": {
+      "t": "졸리루저",
+      "v": "reject",
+      "why": "쓰임 미확인 — Roger 를 루저로 적는 문서를 찾지 못함",
+      "split": true,
+      "by": [
+       "room"
+      ],
+      "n": "x163"
+     }
+    },
+    {
+     "n": "x164",
+     "k": "also",
+     "kind": "candidate",
+     "t": "졸리루즈",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "room"
+     ],
+     "judges": [],
+     "line": {
+      "t": "졸리루즈",
+      "v": "reject",
+      "ask": 3,
+      "why": "이름의 유래설로 나오는 프랑스어 joli rouge(붉은 깃발)의 소리로 해골 깃발의 영어 이름이 아님",
+      "split": true,
+      "by": [
+       "room"
+      ],
+      "n": "x164"
+     }
+    }
+   ]
+  },
+  {
+   "id": 8201,
+   "card": {
+    "question": "🍬🔥✨👦👧 — 이모지가 나타내는 일본 애니메이션은?",
+    "answer": "반딧불이의 묘",
+    "also": [
+     "반딧불의 묘",
+     "반딧불의 무덤",
+     "반딧불이의 무덤"
+    ],
+    "hint": "1988년 지브리 · 전쟁 중에 살아남으려는 남매",
+    "explain": "이모지: 사탕 깡통 · 공습의 불길 · 반딧불이의 빛 · 오빠와 동생",
+    "path": "문화·예술 > 애니메이션 > 일본 애니메이션",
+    "grade": 3
+   },
+   "blind": [
+    "모름",
+    "반딧불의 묘"
+   ],
+   "asks": [
+    {
+     "n": "x165",
+     "k": "also",
+     "kind": "candidate",
+     "t": "호타루노하카",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "호타루노하카",
+      "v": "reject",
+      "why": "답이 아님 — 외국 글자(일본 원제를 소리대로 적은 것)",
+      "src": "found",
+      "split": true,
+      "by": [
+       "found"
+      ],
+      "n": "x165"
+     }
+    }
+   ]
+  },
+  {
+   "id": 7536,
+   "card": {
+    "question": "🐼🥋🥟🐉 — 이모지가 나타내는 서양 애니메이션은?",
+    "answer": "쿵푸팬더",
+    "also": [
+     "Kung Fu Panda"
+    ],
+    "hint": "2008년 드림웍스 중국 무술 영웅 이야기",
+    "explain": "이모지: 판다 · 무술복 · 만두 · 용의 전사",
+    "path": "문화·예술 > 애니메이션 > 디즈니·픽사 극장 애니메이션",
+    "grade": 1
+   },
+   "blind": [
+    "쿵푸 팬더",
+    "쿵푸 팬더"
+   ],
+   "asks": [
+    {
+     "k": "cat",
+     "why": "분류가 갈림",
+     "A": {
+      "v": "unsure",
+      "why": "드림웍스 작품인데 디즈니·픽사 극장 애니메이션에 있다 · 맞는 갈래를 정하지 못함"
+     },
+     "B": {
+      "v": "ok"
+     },
+     "n": "g20"
+    }
+   ]
+  },
+  {
+   "id": 13425,
+   "card": {
+    "question": "2010년에 히트곡 〈Baby〉를 발표한 캐나다 가수는 누구일까요?",
+    "answer": "저스틴 비버",
+    "also": [],
+    "hint": "소년 시절 유튜브에 올린 노래 영상으로 발탁돼 세계적인 팝 스타가 됐습니다.",
+    "explain": "저스틴 비버를 발굴한 사람은 원래 유튜브에서 다른 가수들의 영상을 찾고 있었습니다. 그러다 우연히 비버가 노래하는 모습을 봤고 훗날 그의 매니저가 됐죠.",
+    "path": "문화·예술 > 팝·록 음악 > 밴드·아티스트",
+    "grade": 1
+   },
+   "blind": [
+    "저스틴 비버",
+    "저스틴 비버"
+   ],
+   "asks": [
+    {
+     "n": "x166",
+     "k": "also",
+     "kind": "candidate",
+     "t": "비버",
+     "why": "보류",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: 흔히 성만으로 부름"
+     ],
+     "line": {
+      "t": "비버",
+      "v": "hold",
+      "why": "다른 카드의 답과 글자가 같아 가름이 두 카드를 나란히 보고 정해야 함",
+      "by": [
+       "B"
+      ],
+      "n": "x166"
+     }
+    }
+   ]
+  },
+  {
+   "id": 1203,
+   "card": {
+    "question": "'Stairway to Heaven'으로 유명하며 블루스와 포크를 섞은 강한 기타 사운드로 하드록을 대표한 밴드는 무엇일까요?",
+    "answer": "레드 제플린",
+    "also": [
+     "레드 제펠린",
+     "Led Zeppelin"
+    ],
+    "hint": "로버트 플랜트, 지미 페이지, 존 폴 존스, 존 본햄의 4인조였습니다.",
+    "explain": "존 본햄 사망 뒤 해체했지만, 2007년 런던 재결합 공연에서는 그의 아들 제이슨 본햄이 드럼을 맡았습니다.",
+    "path": "문화·예술 > 팝·록 음악 > 밴드·아티스트",
+    "grade": 3
+   },
+   "blind": [
+    "레드 제플린",
+    "레드 제플린"
+   ],
+   "asks": [
+    {
+     "k": "dup",
+     "why": "한쪽만 겹친다고 봄",
+     "A": {
+      "v": "related",
+      "ids": [
+       6740
+      ],
+      "seen": true
+     },
+     "B": {
+      "v": "sameFact",
+      "ids": [
+       6740
+      ],
+      "seen": true
+     },
+     "n": "g21"
+    },
+    {
+     "n": "x167",
+     "k": "also",
+     "kind": "candidate",
+     "t": "제플린",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: 팬들이 줄여 부르는 이름"
+     ],
+     "line": {
+      "t": "제플린",
+      "v": "reject",
+      "ask": 1,
+      "why": "밴드 이름의 뒷부분만 남은 꼴. 이 말만 따로 서서 밴드를 가리키는 대목을 찾지 못했고, 따로 들으면 비행선 쪽 이름도 떠오름",
+      "split": true,
+      "by": [
+       "B"
+      ],
+      "n": "x167"
+     }
+    }
+   ]
+  },
+  {
+   "id": 1920,
+   "card": {
+    "question": "붉은 바탕에 흰 십자가를 넣은 정사각형 국기를 쓰며, 알프스산맥과 영세 중립으로 알려진 나라는 어디일까요?",
+    "answer": "스위스",
+    "also": [],
+    "hint": "정밀 시계로도 이름난 유럽의 나라입니다.",
+    "explain": "적십자 표장이 이 국기의 색을 뒤집어 만든 것입니다.",
+    "path": "생활·상식 > 기호·상징·표지 > 국기·국장",
+    "grade": 1
+   },
+   "blind": [
+    "스위스",
+    "스위스"
+   ],
+   "asks": [
+    {
+     "n": "x168",
+     "k": "also",
+     "kind": "candidate",
+     "t": "스위스 연방",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "found"
+     ],
+     "judges": [],
+     "line": {
+      "t": "스위스 연방",
+      "v": "reject",
+      "ask": 1,
+      "why": "공식 국명이지만 정답에 정치 체제 말을 덧붙인 긴 꼴. 역사 속 옛 동맹(스위스 연방)을 가리키기도 함",
+      "src": "found",
+      "split": true,
+      "by": [
+       "found"
+      ],
+      "n": "x168"
+     }
+    }
+   ]
+  },
+  {
+   "id": 6746,
+   "card": {
+    "question": "체스터 베닝턴이 보컬로 활동했고 ‘In the End’와 ‘Numb’를 히트시킨 미국 록 밴드는 무엇일까요?",
+    "answer": "린킨 파크",
+    "also": [
+     "Linkin Park",
+     "링킨 파크"
+    ],
+    "hint": "마이크 시노다, 롭 버던, 브래드 델슨 등 고교 친구들이 시작했습니다.",
+    "explain": "산타모니카의 링컨 공원에서 이름을 따왔습니다. 인터넷 도메인을 얻으려고 ‘Lincoln’을 ‘Linkin’으로 바꿨습니다.",
+    "path": "문화·예술 > 팝·록 음악 > 밴드·아티스트",
+    "grade": 2
+   },
+   "blind": [
+    "린킨 파크",
+    "린킨 파크"
+   ],
+   "asks": [
+    {
+     "n": "x169",
+     "k": "also",
+     "kind": "candidate",
+     "t": "오아시스",
+     "why": "보류",
+     "from": [
+      "solo"
+     ],
+     "judges": [],
+     "line": {
+      "t": "오아시스",
+      "v": "hold",
+      "why": "다른 카드의 답과 글자가 같아 가름이 보아야 함. 영국 밴드 이름이라 다른 대상으로 보임",
+      "by": [
+       "solo"
+      ],
+      "n": "x169"
+     }
+    }
+   ]
+  },
+  {
+   "id": 1929,
+   "card": {
+    "question": "무궁화가 한국을 상징하듯, 한 나라를 대표하는 꽃을 가리키는 말은 무엇일까요?",
+    "answer": "국화",
+    "also": [
+     "나라꽃"
+    ],
+    "hint": "타이완에서는 매화를 공식적으로 정해 두었습니다.",
+    "explain": "2026년 타지키스탄은 붓꽃과 튤립을 나라꽃으로 공식 지정했습니다.",
+    "path": "생활·상식 > 기호·상징·표지 > 국기·국장",
+    "grade": 2
+   },
+   "blind": [
+    "국화",
+    "국화"
+   ],
+   "asks": [
+    {
+     "n": "x170",
+     "k": "fact",
+     "why": "다른 문서는 다르게 적음",
+     "at": "exp",
+     "key": "exp4",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "타지키스탄 2026년 지정",
+       "url": "https://en.wikipedia.org/w/index.php?title=List_of_national_flowers&action=raw",
+       "quote": "officially designated in 2026"
+      },
+      {
+       "by": "fact",
+       "text": "타지키스탄 2026년 지정",
+       "key": "exp4",
+       "v": "differ",
+       "url": "https://dunyo.info/en/central_asia/tadzhikistan-obyavil-tyulpan-i-podsnezhnik-nacionalnymi-cvetami",
+       "quote": "signed a decree declaring the tulip and siyohgush (snowdrop) the country’s national flowers",
+       "gist": "2026년 지정은 맞음(10월 21일 대통령령). 다만 현지 · 카자흐 통신사(Dunyo · Qazinform)는 튤립과 snowdrop(siyohgush · 설강화류)이라고 적고, 영문 위키 목록만 siyahgūsh 를 iris(붓꽃)로 옮김"
+      }
+     ]
+    },
+    {
+     "n": "x171",
+     "k": "fact",
+     "why": "다른 문서는 다르게 적음",
+     "at": "exp",
+     "key": "exp6",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2026년 타지키스탄의 붓꽃·튤립 지정",
+       "url": "https://en.wikipedia.org/w/index.php?title=List_of_national_flowers&action=raw",
+       "quote": "officially designated in 2026."
+      },
+      {
+       "by": "fact",
+       "text": "2026년 타지키스탄의 붓꽃·튤립 지정",
+       "key": "exp6",
+       "v": "differ",
+       "url": "https://dunyo.info/en/central_asia/tadzhikistan-obyavil-tyulpan-i-podsnezhnik-nacionalnymi-cvetami",
+       "quote": "signed a decree declaring the tulip and siyohgush (snowdrop) the country’s national flowers",
+       "gist": "2026년 지정은 맞음(10월 21일 대통령령). 다만 현지 · 카자흐 통신사(Dunyo · Qazinform)는 튤립과 snowdrop(siyohgush · 설강화류)이라고 적고, 영문 위키 목록만 siyahgūsh 를 iris(붓꽃)로 옮김"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 6400,
+   "card": {
+    "question": "'Gold Digger'와 'Stronger'로 빌보드 1위에 올랐으며 제이지의 음반사 프로듀서 출신 래퍼는 누구일까요?",
+    "answer": "칸예 웨스트",
+    "also": [
+     "카니예 웨스트",
+     "카녜이 웨스트",
+     "칸예",
+     "Kanye West",
+     "Ye"
+    ],
+    "hint": "첫 솔로 싱글을 교통사고 뒤 턱을 철사로 고정한 채 녹음했습니다.",
+    "explain": "첫 솔로 싱글 'Through the Wire'에는 차카 칸의 'Through the Fire'를 빠르게 돌린 샘플이 쓰였습니다. 가사에서는 자신이 실려 간 병원을 비기 스몰스가 숨진 바로 그 병원이라고 부릅니다.",
+    "path": "문화·예술 > 팝·록 음악 > 힙합·일렉트로닉",
+    "grade": 3
+   },
+   "blind": [
+    "카니예 웨스트",
+    "카니예 웨스트"
+   ],
+   "asks": [
+    {
+     "n": "x172",
+     "k": "also",
+     "kind": "candidate",
+     "t": "예",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: 바꾼 이름 Ye를 소리대로 읽은 한글"
+     ],
+     "line": {
+      "t": "예",
+      "v": "reject",
+      "ask": 2,
+      "why": "바꾼 이름 Ye 의 한글이지만 따로 들으면 대답하는 말 「예」가 먼저라 이 사람을 가리키지 못함",
+      "split": true,
+      "by": [
+       "B"
+      ],
+      "n": "x172"
+     }
+    }
+   ]
+  },
+  {
+   "id": 7519,
+   "card": {
+    "question": "🦸🏠💨👶 — 이모지가 나타내는 서양 애니메이션은?",
+    "answer": "인크레더블",
+    "also": [
+     "The Incredibles",
+     "Incredibles",
+     "인크레더블 가족"
+    ],
+    "hint": "2004년 픽사 슈퍼히어로 가족 이야기",
+    "explain": "이모지: 슈퍼히어로 · 가족의 집 · 대시의 속도 · 아기 잭잭",
+    "path": "문화·예술 > 애니메이션 > 디즈니·픽사 극장 애니메이션",
+    "grade": 3
+   },
+   "blind": [
+    "인크레더블",
+    "인크레더블"
+   ],
+   "asks": [
+    {
+     "n": "x173",
+     "k": "unique",
+     "why": "반례 눈",
+     "counter": {
+      "k": "unique",
+      "rival": "인크레더블 2",
+      "why": "서양(미국 픽사) 애니메이션이고 슈퍼히어로 가족·집·대시·아기 잭잭이 모두 나온다. 질문은 이모지만 제시해 1편으로 좁히지 않는다(2004는 힌트에만 있다).",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%B8%ED%81%AC%EB%A0%88%EB%8D%94%EB%B8%94_2&action=raw",
+      "quote": "2004년 영화 《[[인크레더블]]》의 후속작이며"
+     }
+    },
+    {
+     "n": "x174",
+     "k": "also",
+     "kind": "candidate",
+     "t": "인크레더블스",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "dig"
+     ],
+     "judges": [],
+     "line": {
+      "t": "인크레더블스",
+      "v": "reject",
+      "why": "쓰임 미확인 — 국내 제목은 인크레더블로만 적혀 있음",
+      "src": "dig",
+      "split": true,
+      "by": [
+       "dig"
+      ],
+      "n": "x174"
+     }
+    }
+   ]
+  },
+  {
+   "id": 5574,
+   "card": {
+    "question": "1984년 '퍼플 레인'으로 영화·앨범·싱글 미국 1위를 동시에 차지했습니다. 음반사에 항의해 얼굴에 'slave'를 썼던 가수는 누구일까요?",
+    "answer": "프린스",
+    "also": [],
+    "hint": "1993년 예명을 발음할 수 없는 기호로 바꿨다가, 워너와 출판 계약이 끝난 2000년 원래 이름으로 돌아왔습니다.",
+    "explain": "앨범 '퍼플 레인'은 미국에서 1,300만 장 넘게 팔렸고, 빌보드 200 1위를 24주 연속 지켰습니다.",
+    "path": "문화·예술 > 팝·록 음악 > 1980~90년대",
+    "grade": 3
+   },
+   "blind": [
+    "프린스",
+    "프린스"
+   ],
+   "asks": [
+    {
+     "k": "fact",
+     "why": "둘 다 틀림",
+     "at": "q",
+     "key": "q1",
+     "ev": [
+      {
+       "by": "A",
+       "v": "wrong",
+       "text": "'퍼플 레인'으로 싱글 1위 — 1위 싱글은 When Doves Cry",
+       "url": "https://en.wikipedia.org/w/index.php?title=Prince_(musician)&action=raw",
+       "quote": "[[Purple Rain (album)|its soundtrack]], and \"[[When Doves Cry]]\""
+      },
+      {
+       "by": "B",
+       "v": "wrong",
+       "text": "'퍼플 레인'으로 영화·앨범·싱글 1위 — 1위 싱글은 퍼플 레인이 아니라 When Doves Cry(타이틀곡은 2위)",
+       "url": "https://en.wikipedia.org/w/index.php?title=Prince_(musician)&action=raw",
+       "quote": "[[Let's Go Crazy]]\" reached number one on the ''Billboard'' Hot 100, with the [[Purple Rain (song)|title track]] reaching number two."
+      }
+     ],
+     "n": "g22"
+    },
+    {
+     "n": "x175",
+     "k": "also",
+     "kind": "candidate",
+     "t": "Prince",
+     "why": "더하기",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: 원어 예명이 그대로 쓰임"
+     ],
+     "line": {
+      "t": "Prince",
+      "v": "add",
+      "rule": "A5",
+      "why": "가수의 원어 예명",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%94%84%EB%A6%B0%EC%8A%A4_(%EC%9D%8C%EC%95%85%EA%B0%80)&action=raw",
+      "quote": "| 이름     = 프린스 <br> Prince",
+      "same": "음악가 정보의 이름 칸이 프린스와 나란히 Prince 로 적음",
+      "counter": "보통 낱말 prince(왕자)와 글자가 같지만 우리말 정답 프린스도 똑같이 그러하므로 범위 차이가 없음. 본명 Prince Rogers Nelson 도 같은 사람",
+      "by": [
+       "B"
+      ],
+      "n": "x175"
+     }
+    }
+   ]
+  },
+  {
+   "id": 7056,
+   "card": {
+    "question": "캐럴 ‘All I Want for Christmas Is You’를 쓰고 불렀으며, ‘Hero’로도 알려진 팝 가수는 누구일까요?",
+    "answer": "머라이어 캐리",
+    "also": [
+     "머라이아 캐리",
+     "Mariah Carey"
+    ],
+    "hint": "빌보드는 1990년대의 성공을 바탕으로 ‘디케이드 아티스트’로 꼽았습니다.",
+    "explain": "이 캐럴은 2019년 12월 처음 빌보드 핫 100 1위에 올랐습니다. AP는 2023년 기준 로열티 수입을 1억 달러로 추산했습니다.",
+    "path": "문화·예술 > 팝·록 음악 > 1980~90년대",
+    "grade": 2
+   },
+   "blind": [
+    "머라이어 캐리",
+    "머라이어 캐리"
+   ],
+   "asks": [
+    {
+     "n": "x176",
+     "k": "fact",
+     "why": "사실 전담이 틀림으로 봄",
+     "at": "exp",
+     "key": "exp5",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "AP의 로열티 1억 달러 추산",
+       "url": "https://en.wikipedia.org/w/index.php?title=All_I_Want_for_Christmas_Is_You&action=raw",
+       "quote": "estimated the song's royalty earnings at $100 million"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2019년 첫 1위, AP 로열티 1억 달러 추산",
+       "url": "https://en.wikipedia.org/w/index.php?title=All_I_Want_for_Christmas_Is_You&action=raw",
+       "quote": "As of 2023, the [[Associated Press]] estimated the song's royalty earnings at $100 million."
+      },
+      {
+       "by": "fact",
+       "text": "AP의 로열티 1억 달러 추산",
+       "key": "exp5",
+       "v": "wrong",
+       "url": "https://www.ksl.com/article/news/business/why-mariah-careys-all-i-want-for-christmas-is-you-became-so-popular--and-stayed-that-way/50815039",
+       "quote": "estimates the song will exceed $100 million in earnings this holiday season",
+       "gist": "AP 기사(2023-12, David Bauder) 원문은 AP 의 추산이 아니라 스포티파이 전 수석 경제학자 윌 페이지의 추산을 전한 것이고, \"로열티 1억 달러\"가 아니라 \"이번 연말에 수입 1억 달러를 넘길 것\"이라는 전망. 영문 위키가 AP 추산 · 로열티로 잘못 옮김"
+      }
+     ]
+    },
+    {
+     "n": "x177",
+     "k": "also",
+     "kind": "candidate",
+     "t": "머라이어",
+     "why": "더하기",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: 이름만으로도 한 사람을 가리켜 부름"
+     ],
+     "line": {
+      "t": "머라이어",
+      "v": "add",
+      "rule": "A6",
+      "why": "이 가수를 이름 하나로 부르는 말",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A8%B8%EB%9D%BC%EC%9D%B4%EC%96%B4_%EC%BA%90%EB%A6%AC&action=raw",
+      "quote": "으로 지칭하는 머라이어는 0옥타브",
+      "same": "백과 본문이 이 가수를 머라이어라고만 되풀이해 부름",
+      "counter": "머라이어는 영어권의 다른 사람 이름이기도 하나 국내에서 이 가수 말고 이 이름으로 알려진 대상은 떠오르지 않았음. 성 캐리는 짐 캐리 등과 겹쳐 따로 거절",
+      "by": [
+       "B"
+      ],
+      "n": "x177"
+     }
+    }
+   ]
+  },
+  {
+   "id": 10834,
+   "card": {
+    "question": "기존 곡을 새 버전으로 손보는 작업으로, 현대적인 형태는 자메이카의 댄스홀 문화에서 비롯된 것은 무엇일까요?",
+    "answer": "리믹스",
+    "also": [
+     "리믹싱"
+    ],
+    "hint": "뉴욕의 디스코 열풍을 타고 세계적으로 인기를 얻었습니다.",
+    "explain": "리믹스는 1970년대 자메이카에서 DJ 킹 터비가 우연히 발견했다는 이야기도 있습니다.",
+    "path": "문화·예술 > 팝·록 음악 > 힙합·일렉트로닉",
+    "grade": 1
+   },
+   "blind": [
+    "리믹스",
+    "리믹스"
+   ],
+   "asks": [
+    {
+     "k": "fact",
+     "why": "한쪽이 틀림",
+     "at": "exp",
+     "key": "exp4",
+     "ev": [
+      {
+       "by": "A",
+       "v": "wrong",
+       "text": "킹 터비를 'DJ'라고 함 — 음향 기술자",
+       "url": "https://en.wikipedia.org/w/index.php?title=King_Tubby&action=raw",
+       "quote": "was a Jamaican [[Audio engineering|sound engineer]]"
+      }
+     ],
+     "n": "g23"
+    },
+    {
+     "n": "x178",
+     "k": "also",
+     "kind": "candidate",
+     "t": "remix",
+     "why": "더하기",
+     "from": [
+      "B"
+     ],
+     "judges": [
+      "B: 곡 제목에 원어가 그대로 쓰임"
+     ],
+     "line": {
+      "t": "remix",
+      "v": "add",
+      "rule": "A5",
+      "why": "정답의 원어이며 곡 제목에 그대로 쓰는 로마자 말",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A6%AC%EB%AF%B9%EC%8A%A4&action=raw",
+      "quote": "'''리믹스'''({{llang|en|''remix''}})는",
+      "same": "백과 첫 줄이 정답의 원어로 적음",
+      "counter": "리메이크 · 편곡과 견줌. 문서가 「같이 보기」로 따로 두는 다른 말이고 remix 는 정답과 범위가 같음",
+      "by": [
+       "B"
+      ],
+      "n": "x178"
+     }
+    }
+   ]
+  },
+  {
+   "id": 227,
+   "card": {
+    "question": "1943년 잉바르 캄프라드가 가구 기업 이케아를 세운 북유럽 나라는 어디일까요?",
+    "answer": "스웨덴",
+    "also": [
+     "스웨리예"
+    ],
+    "hint": "수도이자 가장 큰 도시는 스톡홀름이며, 스칸디나비아반도에 있습니다.",
+    "explain": "이 나라에서 17살 캄프라드가 우편 주문 판매로 시작한 이케아는 5년 뒤부터 가구를 팔았습니다.",
+    "path": "생활·상식 > 브랜드·기업 > 기업 국적",
+    "grade": 2
+   },
+   "blind": [
+    "스웨덴",
+    "스웨덴"
+   ],
+   "asks": [
+    {
+     "n": "x179",
+     "k": "also",
+     "kind": "candidate",
+     "t": "스위스",
+     "why": "보류",
+     "from": [
+      "room"
+     ],
+     "judges": [],
+     "line": {
+      "t": "스위스",
+      "v": "hold",
+      "why": "다른 카드의 답과 글자가 같아 가름이 보아야 함. 이케아를 세운 나라가 아닌 다른 나라로 보임",
+      "by": [
+       "room"
+      ],
+      "n": "x179"
+     }
+    }
+   ]
+  },
+  {
+   "id": 255,
+   "card": {
+    "question": "웹 브라우저에서 현재 페이지를 다시 불러오는 기능은 무엇일까요?",
+    "answer": "새로고침",
+    "also": [
+     "새로고침하기",
+     "새로고침 버튼",
+     "리프레시"
+    ],
+    "hint": "키보드 F5 키로 실행하며, 둥근 화살표 아이콘으로 표시되곤 합니다.",
+    "explain": "화면을 아래로 끌어내리는 방식은 로렌 브리크터가 만든 트위터 앱 '트위티'에서 처음 선보였습니다.",
+    "path": "생활·상식 > 기호·상징·표지 > 기호·아이콘",
+    "grade": 1
+   },
+   "blind": [
+    "새로고침",
+    "새로고침"
+   ],
+   "asks": [
+    {
+     "k": "cat",
+     "why": "분류가 갈림",
+     "A": {
+      "v": "unsure",
+      "why": "질문은 브라우저 기능인데 분류는 기호·아이콘이라 컴퓨터·인터넷 쪽이 맞을 수 있음"
+     },
+     "B": {
+      "v": "ok"
+     },
+     "n": "g24"
+    },
+    {
+     "n": "x180",
+     "k": "also",
+     "kind": "candidate",
+     "t": "리로드",
+     "why": "범위가 갈린 거절",
+     "from": [
+      "A",
+      "B"
+     ],
+     "judges": [
+      "A: 브라우저의 reload 를 소리대로 부르는 사람이 있다",
+      "B: reload 를 소리대로 부르는 말 · 브라우저 용어로 흔함"
+     ],
+     "line": {
+      "t": "리로드",
+      "v": "reject",
+      "why": "쓰임 미확인 — 브라우저 새로고침을 리로드라 부르는 사전 · 백과 · 기관 · 신문 대목을 찾지 못함",
+      "split": true,
+      "by": [
+       "A",
+       "B"
+      ],
+      "n": "x180"
+     }
+    },
+    {
+     "n": "x181",
+     "k": "also",
+     "kind": "candidate",
+     "t": "다시 로드",
+     "why": "더하기",
+     "from": [
+      "A"
+     ],
+     "judges": [
+      "A: 브라우저 버튼 이름으로 문서에 함께 적혀 있다"
+     ],
+     "line": {
+      "t": "다시 로드",
+      "v": "add",
+      "rule": "A4",
+      "why": "브라우저의 그 버튼을 부르는 다른 이름",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9B%B9_%EB%B8%8C%EB%9D%BC%EC%9A%B0%EC%A0%80&action=raw",
+      "quote": "현재 페이지를 새로고침하고 로드를 취소하는 새로고침 또는 다시 로드 및 중지 버튼.",
+      "same": "백과가 새로고침 버튼을 「새로고침 또는 다시 로드」라고 함께 부름",
+      "counter": "당겨서 다시 로드(몸짓 이름) · 캐시 무시 새로고침과 견줌. 앞의 것은 이 기능을 하는 방식 이름이고 다시 로드 자체는 페이지를 다시 불러오는 그 기능을 가리킴",
+      "by": [
+       "A"
+      ],
+      "n": "x181"
+     }
+    }
+   ]
+  }
+ ]
+}
