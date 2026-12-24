@@ -1,0 +1,1452 @@
+{
+ "done": true,
+ "rev": "r4",
+ "batch": "handoff-11",
+ "cards": [
+  {
+   "rev": "r4",
+   "id": 1039,
+   "hash": "81a517a00b87df50",
+   "grade": 2,
+   "path": "한국 > 한국어·한글 > 순우리말",
+   "original": {
+    "question": "하루 낮 시간의 절반쯤 되는 동안을 뜻하며, 낮의 어느 때를 가리키기도 하는 우리말 시간 표현은 무엇일까요?",
+    "answer": "나절",
+    "also": [
+     "한나절"
+    ],
+    "hint": "'아침'이나 '저녁' 같은 말과 함께 써서 특정 시간대를 나타내기도 합니다.",
+    "explain": "국립국어원 기초국어사전은 이 말을 의존 명사로 분류하고, '아침 나절', '저녁 나절'처럼 낮의 어느 때를 가리키는 용례를 듭니다."
+   },
+   "answerScope": {
+    "kind": "시간의 길이를 이르는 우리말 의존 명사",
+    "mustDistinguish": [
+     "반나절 — 한나절의 반",
+     "나절가웃 — 하룻낮의 4분의 3쯤"
+    ],
+    "finalAnswers": [
+     "나절",
+     "한나절"
+    ]
+   },
+   "purpose": "이 답을 알면 시간을 어림해 말할 때 나절 · 반나절 같은 말의 길이를 이해할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "하룻낮의 절반쯤 되는 동안 + 낮의 어느 때를 가리키는 쓰임"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "'아침' · '저녁'과 함께 써서 시간대를 나타낸다"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "E2",
+     "text": "국립국어원 기초국어사전은 이 말을 의존 명사로 분류하고, '아침 나절', '저녁 나절'처럼 낮의 어느 때를 가리키는 용례를 듭니다.",
+     "why": "힌트의 아침 · 저녁과 함께 쓴다는 말과 질문의 낮의 어느 때를 다시 말할 뿐 새로 얻는 것이 거의 없음",
+     "direction": "새로 얻는 것: 같은 잣대로 된 이웃 말의 길이 — 그 반(F1 · F2)과 4분의 3(F3)을 견줘 준다. 앞 칸들이 이미 말한 용례와 시간대 이야기는 빼기",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "'한나절'은 하룻낮의 반(半)이고 '반나절'과 같은 말로도 올라 있다",
+     "scope": {
+      "who": "표준국어대사전의 한나절",
+      "limit": "사전 뜻풀이 · '반나절'이 한나절과 같은 말(≒)로도 적혀 있어 반나절 뜻은 F2 와 함께 조심해서"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "'반나절'은 사전에서 한나절의 반이라고 풀이되며, 순우리말로는 '한겻'이라고도 한다",
+     "scope": {
+      "who": "표준국어대사전의 반나절 · 한겻",
+      "limit": "사전 뜻풀이"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "'나절가웃'은 하룻낮의 4분의 3쯤 되는 동안을 이른다",
+     "scope": {
+      "who": "표준국어대사전의 나절가웃",
+      "limit": "사전 뜻풀이"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%ED%95%9C%EB%82%98%EC%A0%88",
+     "quote": "「1」 하룻낮의 반(半).≒반나절, 반날, 반오, 반일."
+    },
+    {
+     "id": "S2",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%ED%95%9C%EA%B2%BB",
+     "quote": "한나절의 반.=반나절."
+    },
+    {
+     "id": "S3",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EB%82%98%EC%A0%88%EA%B0%80%EC%9B%83",
+     "quote": "「1」 하룻낮의 4분의 3쯤 되는 동안."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "나절",
+     "한나절"
+    ],
+    "paraphrase": [
+     "(해설은 정답 공개 뒤라 낱말 사용 가능 — 힌트 · 질문은 잠금)"
+    ],
+    "claims": [
+     "나절의 어원",
+     "'반나절'의 뜻이 하나뿐이라는 단정"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 4497,
+   "hash": "92e2ee75cd91991b",
+   "grade": 3,
+   "path": "한국 > 한국어·한글 > 사자성어",
+   "original": {
+    "question": "죽음도 함께할 만큼 두터운 우정을 이르는 말로, 조나라의 염파와 인상여가 맺은 사귐에서 나온 사자성어는 무엇일까요?",
+    "answer": "문경지교",
+    "also": [
+     "문경지우"
+    ],
+    "hint": "자기보다 높은 벼슬에 오른 상대를 시샘하던 장군이, 나라를 먼저 생각한 상대의 뜻을 알고 사죄한 고사입니다.",
+    "explain": "염파가 웃통을 벗고 가시나무를 진 채 찾아가 사죄한 데서 ‘부형청죄’라는 말도 나왔습니다. ‘사기’ 염파·인상여열전에 실린 이야기입니다."
+   },
+   "answerScope": {
+    "kind": "우정을 이르는 사자성어",
+    "mustDistinguish": [
+     "관포지교 — 관중과 포숙의 사귐",
+     "수어지교 등 다른 ~지교 — 염파 · 인상여와 목을 내놓는 뜻으로 가른다"
+    ],
+    "finalAnswers": [
+     "문경지교",
+     "문경지우"
+    ]
+   },
+   "purpose": "이 답을 알면 목숨을 걸 만한 우정을 말할 때 염파와 인상여의 화해를 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "죽음도 함께할 두터운 우정 + 조나라 염파와 인상여의 사귐"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "염파가 가시나무를 지고 사죄 · '부형청죄' · 『사기』 출전"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "자기보다 높은 벼슬에 오른 상대를 시샘하던 장군이, 나라를 먼저 생각한 상대의 뜻을 알고 사죄한 고사입니다.",
+     "why": "질문의 두 사람 사이에 있었던 사정일 뿐 사자성어 이름으로 이어지지 않음",
+     "direction": "이름 속 글자의 뜻이라는 다른 길: 첫 두 글자가 몸의 '목'과 관련 있다는 것(F1 · F2). 벗을 위해서라면 무엇이 잘려도 괜찮다는 그림으로. 한자 음(문 · 경)은 쓰지 않기",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이 말은 서로를 위해서라면 목이 잘린다 해도 후회하지 않을 정도의 사이라는 뜻이다",
+     "scope": {
+      "who": "표준국어대사전의 뜻풀이",
+      "limit": "글자 뜻에 바탕한 풀이"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "두 사람은 목을 내놓아도 아깝지 않을 우정을 나누었고 여기서 이 말이 나왔다고 설명된다",
+     "scope": {
+      "who": "염파와 인상여",
+      "limit": "『사기』 고사에 대한 위키 설명"
+     },
+     "certainty": "claim",
+     "causal": "여기서 말이 유래했다",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EB%AC%B8%EA%B2%BD%EC%A7%80%EA%B5%90",
+     "quote": "서로를 위해서라면 목이 잘린다 해도 후회하지 않을 정도의 사이라는 뜻으로"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%B8%EC%83%81%EC%97%AC&action=raw",
+     "quote": "마침내 두 사람은 서로를 좋아하게 되어 목을 내놓아도 아깝지 않을 우정을 나누었다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "문경",
+     "지교",
+     "지우",
+     "문경지교",
+     "문경지우"
+    ],
+    "paraphrase": [
+     "'목 벨 문 · 목 경'처럼 음훈을 그대로 읽어 주기"
+    ],
+    "claims": [
+     "관포지교와 함께 몇 대 우정 고사로 꼽힌다는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12861,
+   "hash": "50cfe02060c69a97",
+   "grade": 2,
+   "path": "한국 > 한국어·한글 > 순우리말",
+   "original": {
+    "question": "볕에 달궈진 길 너머 풍경이 공기와 함께 일렁이는 듯 보이는 현상을 무엇이라고 할까요?",
+    "answer": "아지랑이",
+    "also": [],
+    "hint": "맑은 날 볕이 잘 드는 해안 모래밭이나 지붕 위에서도 볼 수 있습니다.",
+    "explain": "아지랑이는 지면 가까이에서 공기가 빠르게 움직일 때 나타납니다. 공기의 밀도에 따라 빛이 꺾이는 정도가 달라서 공기 덩어리 사이를 지나는 빛의 경로도 불규칙해집니다."
+   },
+   "answerScope": {
+    "kind": "대기 현상을 이르는 우리말",
+    "mustDistinguish": [
+     "신기루 — 없는 곳의 모습이 보임 / 아지랑이 — 공기 자체가 아른거림",
+     "복사열 · 열섬 — 눈에 보이는 일렁임이 아님"
+    ],
+    "finalAnswers": [
+     "아지랑이",
+     "양염",
+     "아지랭이"
+    ]
+   },
+   "purpose": "이 답을 알면 볕이 강한 날 풍경이 흔들려 보일 때 그 현상을 말할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "볕에 달궈진 길 너머 풍경이 공기와 함께 일렁여 보임"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "지면 가까이 공기의 빠른 움직임 · 밀도에 따른 빛의 굴절"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "맑은 날 볕이 잘 드는 해안 모래밭이나 지붕 위에서도 볼 수 있습니다.",
+     "why": "질문의 달궈진 길 너머 일렁임을 모래밭 · 지붕이라는 다른 자리로 옮겼을 뿐이다",
+     "direction": "장소를 더하지 말고 계절의 길로: 더운 길과 달리 주로 '봄날' 이야기에 붙는 이름(F1 · F2). 원문이 낫다면 유지해도 됨",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이 말은 주로 봄날 햇빛이 강하게 쬘 때의 현상을 이른다",
+     "scope": {
+      "who": "표준국어대사전의 아지랑이",
+      "limit": "'주로' — 봄만은 아님"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "주로 이른 봄이나 여름철 맑은 날에 볼 수 있다",
+     "scope": {
+      "who": "아지랑이 현상",
+      "limit": "위키백과 설명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%95%84%EC%A7%80%EB%9E%91%EC%9D%B4",
+     "quote": "주로 봄날 햇빛이 강하게 쬘 때 공기가 공중에서 아른아른 움직이는 현상."
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%84%EC%A7%80%EB%9E%91%EC%9D%B4&action=raw",
+     "quote": "주로 이른 [[봄]]이나 [[여름]]철의 맑은날 햇빛이 강하게 내리 쬘 때"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "아지랑이",
+     "아지랭이",
+     "양염",
+     "아지",
+     "랑이"
+    ],
+    "paraphrase": [
+     "'어질어질'에서 왔다는 어원(글자가 드러남)"
+    ],
+    "claims": [
+     "봄에만 생긴다는 말",
+     "문학 작품의 단골 소재라는 말(확인 안 함)"
+    ]
+   },
+   "short": [
+    "hint: 봄이라는 단서 하나뿐 — '봄'도 답 하나로 좁히는 힘은 중간. 원문보다 낫지 않으면 원문 유지"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 1038,
+   "hash": "440ea13deca99b5f",
+   "grade": 2,
+   "path": "한국 > 한국어·한글 > 순우리말",
+   "original": {
+    "question": "손을 쫙 폈을 때 엄지 끝에서 새끼손가락 끝까지의 거리를 이르는 길이 단위는 무엇일까요?",
+    "answer": "뼘",
+    "also": [],
+    "hint": "엄지와 집게손가락 사이의 거리로 재는 작은 형태도 구별해 부릅니다.",
+    "explain": "옛날에는 이 단위를 큐빗의 절반으로 여겼습니다."
+   },
+   "answerScope": {
+    "kind": "손으로 재는 길이 단위(우리말)",
+    "mustDistinguish": [
+     "발 — 두 팔을 벌린 길이",
+     "치 · 자 — 정해진 눈금 단위"
+    ],
+    "finalAnswers": [
+     "뼘"
+    ]
+   },
+   "purpose": "이 답을 알면 자 없이 길이를 어림할 때 손으로 재는 단위를 이해할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "손을 쫙 폈을 때 엄지 끝 ~ 새끼손가락 끝 거리를 이르는 길이 단위"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "엄지와 집게손가락 사이의 거리로 재는 작은 형태도 구별해 부릅니다.",
+     "why": "손가락 사이로 잰다는 질문의 뜻을 다른 손가락 짝으로 말할 뿐이다",
+     "direction": "손가락 짝 말고 쓰는 말의 길: 키나 실력이 조금 늘었을 때 '한 ○ 더 자랐다'(F1). 빈칸은 ○로 두고 답 글자 쓰지 않기",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "옛날에는 이 단위를 큐빗의 절반으로 여겼습니다.",
+     "why": "옛날에 큐빗의 절반으로 여겼다는 서양 이야기 한 줄뿐이라 우리말 뼘을 아는 데 도움이 없고 큐빗이 더 낯섦",
+     "direction": "큐빗 빼기. 우리말 갈래: 장뼘 · 집게뼘처럼 벌리는 짝에 따라 이름이 다름(F2 · F3), 또는 길이가 그만한 물건 · 물고기를 부르는 뼘치(F4)",
+     "uses": [
+      "F2",
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "'한 뼘 더 자랐다'는 조금 더 컸거나 나아졌다는 뜻으로 흔히 쓰인다",
+     "scope": {
+      "who": "일상 · 기사 문장",
+      "limit": "관용적으로 쓰는 예 — 사전 관용구 등재는 확인 안 함"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "'장뼘'은 엄지손가락과 가운뎃손가락을 힘껏 벌린 길이다",
+     "scope": {
+      "who": "표준국어대사전의 장뼘",
+      "limit": "사전 뜻풀이(장뼘은 '뼘'과 같은 말로도 올라 있음)"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "'집게뼘'은 엄지손가락과 집게손가락을 벌렸을 때의 길이다",
+     "scope": {
+      "who": "표준국어대사전의 집게뼘",
+      "limit": "사전 뜻풀이"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "'뼘치'는 길이가 한 뼘쯤 되는 물건이나 물고기를 이른다",
+     "scope": {
+      "who": "표준국어대사전의 뼘치",
+      "limit": "사전 뜻풀이"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://search.daum.net/search?w=tot&q=%ED%95%9C+%EB%BC%98+%EB%8D%94+%EC%9E%90%EB%9E%90%EB%8B%A4",
+     "quote": "WBC에서의 아쉬움, 구창모는 한 뼘 더 자랐다"
+    },
+    {
+     "id": "S2",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%9E%A5%EB%BC%98",
+     "quote": "엄지손가락과 가운뎃손가락을 힘껏 벌린 길이.≒뼘."
+    },
+    {
+     "id": "S3",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%A7%91%EA%B2%8C%EB%BC%98",
+     "quote": "엄지손가락과 집게손가락을 벌렸을 때에 손가락 사이의 길이.≒집뼘."
+    },
+    {
+     "id": "S4",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EB%BC%98%EC%B9%98",
+     "quote": "길이가 한 뼘쯤 되는 물건이나 물고기."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "뼘",
+     "장뼘",
+     "집게뼘"
+    ],
+    "paraphrase": [
+     "(힌트에서) 손가락을 벌려 잰 길이라는 질문 되풀이"
+    ],
+    "claims": [
+     "정확한 센티미터 값",
+     "옛날 큐빗의 절반으로 여겼다는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 4494,
+   "hash": "f0fb13fb6b004593",
+   "grade": 3,
+   "path": "한국 > 한국어·한글 > 속담·관용어",
+   "original": {
+    "question": "콩과 보리를 구별하지 못한다는 사자성어에서 줄어든 말로, 세상 물정에 어둡고 사리 판단을 못 하는 사람을 무엇이라고 할까요?",
+    "answer": "숙맥",
+    "also": [],
+    "hint": "연애나 눈치에 서툴고 순진한 사람을 놀릴 때도 씁니다.",
+    "explain": "같은 소리의 다른 한자어인 宿麥은 보리를 뜻합니다. 가을에 심어 이듬해 익는다고 '묵을 숙' 자를 붙였습니다."
+   },
+   "answerScope": {
+    "kind": "사리 판단을 못 하는 사람을 이르는 말",
+    "mustDistinguish": [
+     "쑥맥은 인정 답(표기)",
+     "팔푼이 · 맹추 — 콩과 보리(菽麥)에서 줄어든 말이 아님"
+    ],
+    "finalAnswers": [
+     "숙맥",
+     "쑥맥"
+    ]
+   },
+   "purpose": "이 답을 알면 눈치 없는 사람을 부를 때 콩과 보리 이야기를 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "콩과 보리를 구별하지 못한다는 사자성어에서 줄어든 말 + 세상 물정에 어두운 사람"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "연애 · 눈치에 서툰 순진한 사람을 놀릴 때도 씀"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "같은 소리의 다른 한자어인 宿麥은 보리를 뜻합니다. 가을에 심어 이듬해 익는다고 '묵을 숙' 자를 붙였습니다.",
+     "why": "해설 전체가 소리만 같은 다른 낱말 宿麥 이야기라 정답 숙맥(菽麥)에 새로 얻는 것이 없음",
+     "direction": "宿麥 빼고 말의 첫 이야기: 진나라에서 임금을 세울 때 주자의 형은 콩과 보리도 가리지 못해 세울 수 없었다는 『춘추좌씨전』 대목(F1). 菽은 콩, 麥은 보리(F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "『춘추좌씨전』에는 주자(周子)에게 형이 있었으나 지혜가 없어 콩과 보리를 가리지 못했고, 그래서 임금으로 세울 수 없었다고 적혀 있다",
+     "scope": {
+      "who": "진(晉)나라 주자의 형",
+      "limit": "『좌전』 성공 18년의 기록"
+     },
+     "certainty": "claim",
+     "causal": "콩과 보리를 가리지 못할 만큼 지혜가 없어 임금으로 세울 수 없었다",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "이 말의 한자 菽麥은 콩과 보리를 아울러 이르는 말이다",
+     "scope": {
+      "who": "숙맥(菽麥)",
+      "limit": "사전 뜻풀이"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://zh.wikisource.org/wiki/%E6%98%A5%E7%A7%8B%E5%B7%A6%E6%B0%8F%E5%82%B3/%E6%88%90%E5%85%AC",
+     "quote": "周子有兄而無慧。不能辨菽麥。故不可立。"
+    },
+    {
+     "id": "S2",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%88%99%EB%A7%A5",
+     "quote": "숙맥 2 (菽麥) 「명사」 「1」 콩과 보리를 아울러 이르는 말."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "숙맥",
+     "쑥맥"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "주자(周子)를 송나라 학자 주희 · 주돈이와 섞기",
+     "'宿麥(보리)' 이야기"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 11456,
+   "hash": "dd652523e681d8c6",
+   "grade": 3,
+   "path": "한국 > 한국어·한글 > 사자성어",
+   "original": {
+    "question": "말로는 상대를 친근하게 대하면서 속으로는 그 사람을 해칠 생각을 품는다는 사자성어는 무엇일까요?",
+    "answer": "구밀복검",
+    "also": [],
+    "hint": "당나라 현종 때 18년 동안 재상을 지낸 인물을 두고 나온 말입니다.",
+    "explain": "구밀복검은 당나라 재상 이임보를 묘사하는 데 처음 쓰였습니다. 입에는 꿀이 있고 배 속에는 칼이 있다는 말처럼 이임보는 듣기 좋은 말로 남을 기쁘게 해 놓고 상대가 방심하면 공격했습니다."
+   },
+   "answerScope": {
+    "kind": "겉과 속이 다른 해침을 이르는 사자성어",
+    "mustDistinguish": [
+     "소리장도 — 웃음 속의 칼(닮은 말, 답 아님)",
+     "표리부동 — 해칠 생각이 꼭 들지 않음"
+    ],
+    "finalAnswers": [
+     "구밀복검"
+    ]
+   },
+   "purpose": "이 답을 알면 다정한 말 뒤에 해칠 뜻을 숨긴 사람을 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "말로는 친근, 속으로는 해칠 생각"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "당나라 재상 이임보를 묘사하며 처음 쓰임 · 입의 꿀 · 배 속의 칼 · 상대가 방심하면 공격"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "당나라 현종 때 18년 동안 재상을 지낸 인물을 두고 나온 말입니다.",
+     "why": "18년 재상이라는 경력은 답을 모르는 사람을 사자성어로 데려가지 않음",
+     "direction": "경력 대신 닮은 말의 길: '웃음 속에 칼을 감춘다'는 소리장도와 닮았는데, 이쪽은 웃음 대신 단 음식이 나온다(F1 · F2). 이임보 · 입 · 배는 가져오지 않기",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "'소리장도'는 겉으로는 웃고 있으나 마음속에는 해칠 마음을 품고 있음을 이르는 말이다",
+     "scope": {
+      "who": "표준국어대사전의 소리장도",
+      "limit": "사전 뜻풀이"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "이 말은 입에는 꿀이 있고 뱃속에는 칼이 있다는 뜻이다",
+     "scope": {
+      "who": "표준국어대사전의 뜻풀이",
+      "limit": "글자 뜻"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%86%8C%EB%A6%AC%EC%9E%A5%EB%8F%84",
+     "quote": "웃는 마음속에 칼이 있다는 뜻으로, 겉으로는 웃고 있으나 마음속에는 해칠 마음을 품고 있음을 이르는 말."
+    },
+    {
+     "id": "S2",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EA%B5%AC%EB%B0%80%EB%B3%B5%EA%B2%80",
+     "quote": "입에는 꿀이 있고 뱃속에는 칼이 있다는 뜻으로"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "구밀",
+     "복검",
+     "구밀복검"
+    ],
+    "paraphrase": [
+     "'입에는 꿀, 배에는 칼'을 그대로 옮기기"
+    ],
+    "claims": [
+     "이임보 말고 다른 유래"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12863,
+   "hash": "5df82b638482a4f2",
+   "grade": 3,
+   "path": "한국 > 한국어·한글 > 순우리말",
+   "original": {
+    "question": "해 질 무렵 서쪽 하늘에 나타나는 금성을 가리키는 우리말은 무엇일까요?",
+    "answer": "개밥바라기",
+    "also": [
+     "장경성",
+     "저녁샛별",
+     "개밥바라기별"
+    ],
+    "hint": "같은 천체라도 새벽에 보일 때는 명성이라 불렀습니다.",
+    "explain": "개밥바라기가 가리키는 금성은 밤하늘에서 달 다음으로 밝습니다. 그런데 태양 가까이에 보이는 천체라 한밤중에는 볼 수 없습니다."
+   },
+   "answerScope": {
+    "kind": "저녁 금성을 이르는 우리말",
+    "mustDistinguish": [
+     "샛별 · 명성 — 새벽 금성",
+     "태백성 — 사전에 같은 말로 있으나 인정 답 목록에 없음"
+    ],
+    "finalAnswers": [
+     "개밥바라기",
+     "장경성",
+     "저녁샛별",
+     "개밥바라기별",
+     "어둠별"
+    ]
+   },
+   "purpose": "이 답을 알면 해 질 무렵 서쪽의 밝은 별을 볼 때 그 우리말 이름과 까닭을 말할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "해 질 무렵 서쪽 하늘의 금성을 가리키는 우리말"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "달 다음으로 밝음 · 태양 가까이라 한밤중에는 못 봄"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "같은 천체라도 새벽에 보일 때는 명성이라 불렀습니다.",
+     "why": "새벽에 부르던 이름은 질문의 금성에서 저녁 우리말 이름으로 이어 주지 않음",
+     "direction": "이름이 붙은 까닭의 길: 집에서 기르는 짐승이 저녁 끼니를 기다릴 무렵에 뜬다는 풀이(F1). 기르는 짐승의 이름과 먹이를 직접 부르지 않고 '~라는 풀이가 있다'로",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "저녁에 개가 배가 고파 저녁밥을 바라게 될 즈음에 뜨는 별이라 그런 이름이 붙었다고 한다",
+     "scope": {
+      "who": "저녁 금성의 우리말 이름",
+      "limit": "전해지는 이름 풀이 — 검색 결과에 실린 글"
+     },
+     "certainty": "legend",
+     "causal": "저녁밥을 바랄 즈음에 뜨기 때문에 붙었다고 한다",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://search.naver.com/search.naver?query=%EA%B0%9C%EB%B0%A5%EB%B0%94%EB%9D%BC%EA%B8%B0+%EC%9C%A0%EB%9E%98",
+     "quote": "저녁에 개가 배가 고파 저녁밥을 바라게 될 즈음에 뜨는 별이라 하여 그런 이름이 붙었다고 한다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "개밥",
+     "바라기",
+     "개밥바라기",
+     "개밥바라기별",
+     "장경성",
+     "저녁샛별",
+     "어둠별"
+    ],
+    "paraphrase": [
+     "'개의 밥'을 그대로 말하기",
+     "'저녁에 뜨는 샛별' · '어두워질 때의 별'"
+    ],
+    "claims": [
+     "'바라기'가 작은 그릇이라는 설(확인 안 함)"
+    ]
+   },
+   "short": [
+    "hint: 이름 풀이의 근거가 사전이 아니라 검색 결과 글 — 풀이로만 전할 것"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 6319,
+   "hash": "39c9a6e1656ea692",
+   "grade": 2,
+   "path": "한국 > 한국어·한글 > 속담·관용어",
+   "original": {
+    "question": "혼인한 두 집안의 부모가 서로 상대를 이르는 말로, ‘○○ 남 말 하네’라는 핀잔에도 쓰는 말은 무엇일까요?",
+    "answer": "사돈",
+    "also": [],
+    "hint": "윤관과 오연총이 냇물을 사이에 두고 술잔을 나눴다는 이야기가 어원 설화로 전합니다.",
+    "explain": "설화는 두 사람이 통나무에 앉아 서로 머리를 숙였다고 전합니다. 통나무를 뜻하는 ‘査’와 머리를 숙인다는 ‘頓’을 엮은 풀이지만, 확정된 어원은 아닙니다."
+   },
+   "answerScope": {
+    "kind": "혼인으로 맺어진 두 집안 사이의 부름말",
+    "mustDistinguish": [
+     "사돈댁 · 사돈어른 — 파생 부름말",
+     "친척 · 인척 — 서로 상대를 부르는 말이 아님"
+    ],
+    "finalAnswers": [
+     "사돈"
+    ]
+   },
+   "purpose": "이 답을 알면 혼인한 두 집안 사이를 말할 때 그 거리감이 담긴 표현을 이해할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "혼인한 두 집안 부모가 서로 이르는 말 + '○○ 남 말 하네'라는 핀잔"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "윤관과 오연총이 냇물을 사이에 두고 술잔을 나눴다는 이야기가 어원 설화로 전합니다.",
+     "why": "윤관과 오연총 설화를 모르면 답으로 이어지지 않음",
+     "direction": "설화 대신 관용 표현의 길: 남이나 다름없는 먼 사이를 '○○의 팔촌'이라 한다(F1). 덧붙이면 겹으로 맺으면 '겹○○'(F2). 답 글자는 ○○로",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "서로 머리를 숙였다고 전합니다",
+     "why": "전승이므로 \"전해집니다\" 꼴",
+     "direction": "윤관 · 오연총 이야기를 '~라고 전해집니다'로. 술을 들고 서로 찾아가다 불어난 개울에서 만나 나무 등걸에 앉아 머리를 숙이며 마셨다는 이야기(F3), 査와 頓 풀이(F4), 확실하지 않음(F5)",
+     "uses": [
+      "F3",
+      "F4",
+      "F5"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "'○○의 팔촌'(○○ = 정답)은 남이나 다름없는 먼 친척을 뜻한다",
+     "scope": {
+      "who": "관용 표현",
+      "limit": "검색 결과의 뜻풀이"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "'겹○○'은 이미 그 관계인 사람끼리 또 같은 관계를 맺은 사이를 이른다",
+     "scope": {
+      "who": "표준국어대사전의 겹사돈",
+      "limit": "사전 뜻풀이"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "윤관과 오연총이 술동이를 들고 서로의 집으로 가다가 불어난 개울을 사이에 두고 나무 등걸에 앉아 머리를 숙이며 술을 마셨다고 한다",
+     "scope": {
+      "who": "윤관 · 오연총",
+      "limit": "전해지는 일화"
+     },
+     "certainty": "legend",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "이 이야기로는 나무를 뜻하는 '査'와 머리를 숙인다는 '頓'이 합해져 말이 나왔다고 한다",
+     "scope": {
+      "who": "어원 풀이",
+      "limit": "여러 설 가운데 하나"
+     },
+     "certainty": "legend",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "이 일화에서 말이 나온 것인지는 확실하지 않다",
+     "scope": {
+      "who": "어원",
+      "limit": "신문 글의 판단"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S5"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://search.naver.com/search.naver?query=%EC%82%AC%EB%8F%88%EC%9D%98+%ED%8C%94%EC%B4%8C+%EB%9C%BB",
+     "quote": "사돈의 팔촌 은 남이나 다름없는 먼 친척을 뜻합니다."
+    },
+    {
+     "id": "S2",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EA%B2%B9%EC%82%AC%EB%8F%88",
+     "quote": "이미 사돈 관계에 있는 사람끼리 또 사돈 관계를 맺은 사이."
+    },
+    {
+     "id": "S3",
+     "url": "https://www.khan.co.kr/article/200605161754211",
+     "quote": "두 사람은 별 수 없이 개울물을 가운데 두고 풀명자나무 등걸에 앉아 서로 머리를 숙이며 권커니잣거니 자작했다고 한다."
+    },
+    {
+     "id": "S4",
+     "url": "https://www.khan.co.kr/article/200605161754211",
+     "quote": "사돈은 바로 이들이 앉았던 ‘풀명자나무’(査)와 ‘머리를 숙인다’는 뜻의 돈(頓)이 합해져 나왔다는 얘기다."
+    },
+    {
+     "id": "S5",
+     "url": "https://www.khan.co.kr/article/200605161754211",
+     "quote": "사돈이란 말이 윤관과 오연총의 일화에서 나온 것인지 확실하지 않지만"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "사돈"
+    ],
+    "paraphrase": [
+     "(힌트에서) 혼인으로 맺은 집안 사이라는 질문 되풀이"
+    ],
+    "claims": [
+     "윤관 일화가 확정된 어원",
+     "만주어 차용설(확인 안 함)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 7639,
+   "hash": "99a904d3726122bd",
+   "grade": 3,
+   "path": "한국 > 한국사 > 조선 후기",
+   "original": {
+    "question": "🗺️🪵🥾🖋️ — 이모지가 나타내는 인물은?",
+    "answer": "김정호",
+    "also": [
+     "고산자 김정호",
+     "고산자"
+    ],
+    "hint": "조선 후기 지도 제작자, 대동여지도",
+    "explain": "이모지: 지도 · 목판 · 발로 걷는 답사 · 붓"
+   },
+   "answerScope": {
+    "kind": "조선 후기 지도 제작자 인물",
+    "mustDistinguish": [
+     "정상기 · 최한기 — 목판 대동여지도를 만든 이가 아님"
+    ],
+    "finalAnswers": [
+     "김정호",
+     "고산자 김정호",
+     "고산자"
+    ]
+   },
+   "purpose": "이 답을 알면 대동여지도를 볼 때 누가 어떻게 만든 지도인지 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "지도 · 나무 · 등산화 · 만년필 이모지가 나타내는 인물"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "조선 후기 지도 제작자 · 대동여지도"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "E5",
+     "text": "이모지: 지도 · 목판 · 발로 걷는 답사 · 붓",
+     "why": "\"발로 걷는 답사\"는 직접 답사하지 않았다는 주장이 있는 설인데 풀이에 사실처럼 들어감 https://ko.wikipedia.org/w/index.php?title=%EA%B9%80%EC%A0%95%ED%98%B8&action=raw",
+     "direction": "그림 풀이는 두되 🥾는 '발로 전국을 돌았다고 알려졌지만 기존 지도를 모아 집대성했다는 주장도 있다'로(F1 · F2). 덧붙일 거리는 22첩 접이식 · 목판(F3 · F4)",
+     "uses": [
+      "F1",
+      "F2",
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "김정호는 직접 전국을 답사했다고 알려져 왔다",
+     "scope": {
+      "who": "김정호",
+      "limit": "널리 알려진 이야기"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "최근에는 직접 탐사해 지도를 그리지 않았다고 주장하는 학자들이 있다",
+     "scope": {
+      "who": "김정호의 답사설",
+      "limit": "일부 학자의 주장 — 답사를 아예 안 했다는 확정은 아님"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "대동여지도는 22첩으로 나뉘어 이으면 전국 지도가 되고 접으면 책 크기가 된다",
+     "scope": {
+      "who": "대동여지도",
+      "limit": "위키백과 설명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "대동여지도는 필사 때의 오류를 막으려고 목판본으로 만들어졌다",
+     "scope": {
+      "who": "대동여지도",
+      "limit": "위키백과 설명"
+     },
+     "certainty": "claim",
+     "causal": "필사할 때 일어날 수 있는 오류를 막으려고 목판본으로 만들었다",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B9%80%EC%A0%95%ED%98%B8&action=raw",
+     "quote": "직접 조선 전역을 답사하였다고 알려져 왔으나"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B9%80%EC%A0%95%ED%98%B8&action=raw",
+     "quote": "최근에는 김정호가 직접 탐사하여 지도를 그리지 않았다고 주장하는 학자들이 있다."
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8C%80%EB%8F%99%EC%97%AC%EC%A7%80%EB%8F%84&action=raw",
+     "quote": "분합이 자유롭게 22첩으로 만들어 상하를 잇대면 도별 지도도 되고 전부 연결하면 전국도가 되도록 제작하여 이용하기 편리하며, 접으면 책 크기로 되어 휴대하기 편하도록 제작하였다."
+    },
+    {
+     "id": "S4",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8C%80%EB%8F%99%EC%97%AC%EC%A7%80%EB%8F%84&action=raw",
+     "quote": "〈청구도〉가 필사본이기 때문에 일어날 수 있는 오류를 막으려고 〈대동여지도〉는 목판본으로 만들어졌다."
+    }
+   ],
+   "forbidden": {
+    "words": [],
+    "paraphrase": [],
+    "claims": [
+     "백두산을 여러 번 올랐다",
+     "흥선대원군이 목판을 불태우고 옥사시켰다",
+     "답사를 전혀 하지 않았다는 단정"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 5435,
+   "hash": "0a4e7fa31938d658",
+   "grade": 3,
+   "path": "한국 > 한국어·한글 > 사자성어",
+   "original": {
+    "question": "위나라 신하 방총이 왕에게 시장에 호랑이가 있다는 말을 세 사람이 하면 믿겠느냐고 물은 이야기에서 나온 사자성어는 무엇일까요?",
+    "answer": "삼인성호",
+    "also": [
+     "삼인성시호"
+    ],
+    "hint": "근거 없는 말도 여럿이 되풀이하면 사실처럼 믿게 된다는 뜻입니다.",
+    "explain": "『전국책』에서 방총은 자신을 헐뜯을 사람이 셋보다 많다고 경고합니다. 그는 조나라에서 돌아온 뒤 끝내 왕을 만나지 못했습니다."
+   },
+   "answerScope": {
+    "kind": "여럿의 거짓말이 사실이 됨을 이르는 사자성어",
+    "mustDistinguish": [
+     "증삼살인 — 증자 어머니 고사(닮은 말, 답 아님)",
+     "유언비어 — 근거 없이 퍼진 말 자체"
+    ],
+    "finalAnswers": [
+     "삼인성호",
+     "삼인성시호"
+    ]
+   },
+   "purpose": "이 답을 알면 소문이 되풀이돼 사실처럼 믿길 때 그 일을 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "방총이 왕에게 시장의 호랑이를 세 사람이 말하면 믿겠느냐 물은 이야기"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "『전국책』 · 헐뜯을 사람이 셋보다 많다는 경고 · 조나라에서 돌아온 뒤 왕을 못 만남"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "근거 없는 말도 여럿이 되풀이하면 사실처럼 믿게 된다는 뜻입니다.",
+     "why": "질문 속 이야기의 교훈을 풀어 말한 뜻풀이",
+     "direction": "교훈 풀이 말고 닮은 고사의 길: 증자의 어머니도 '아들이 사람을 죽였다'는 말을 세 번째 듣자 베틀 북을 던지고 담을 넘어 달아났다(F1). 그 고사와 닮은 말이라고 하기",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "증삼(曾參)의 어머니는 아들이 사람을 죽였다는 말을 처음 두 번은 믿지 않았으나 세 번째에는 북을 내던지고 담을 넘어 달아났다",
+     "scope": {
+      "who": "증자의 어머니",
+      "limit": "『전국책』 진책의 고사"
+     },
+     "certainty": "legend",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://zh.wikipedia.org/wiki/%E6%9B%BE%E5%8F%82%E6%9D%80%E4%BA%BA",
+     "quote": "頃之，一人又告之曰：『曾參殺人。』其母懼，投杼逾牆牆而走。"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "삼인",
+     "성호",
+     "삼인성호",
+     "삼인성시호",
+     "시호"
+    ],
+    "paraphrase": [
+     "'세 사람이 호랑이를 만든다'",
+     "'근거 없는 말도 여럿이 말하면 믿는다'"
+    ],
+    "claims": [
+     "증삼살인이 삼인성호의 유래라는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 4492,
+   "hash": "f07e1639ca128c78",
+   "grade": 3,
+   "path": "한국 > 한국어·한글 > 속담·관용어",
+   "original": {
+    "question": "날씨나 분위기가 몹시 스산하고 쓸쓸할 때 쓰는 형용사는 무엇일까요?",
+    "answer": "을씨년스럽다",
+    "also": [],
+    "hint": "'살림이 매우 가난한 데가 있다'는 뜻으로도 쓰입니다.",
+    "explain": "1905년 을사늑약이 맺어진 해를 가리키는 '을사년스럽다'에서 왔다는 설이 널리 알려져 있지만, 정확한 유래는 밝혀지지 않았습니다."
+   },
+   "answerScope": {
+    "kind": "날씨 · 분위기를 나타내는 형용사",
+    "mustDistinguish": [
+     "스산하다 · 쓸쓸하다 — 질문의 뜻과 겹침, 을사년 유래설 · 가난 뜻으로만 가름"
+    ],
+    "finalAnswers": [
+     "을씨년스럽다"
+    ]
+   },
+   "purpose": "이 답을 알면 흐리고 쓸쓸한 분위기를 말할 때 이 낱말의 뜻을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "날씨 · 분위기가 몹시 스산하고 쓸쓸할 때 쓰는 형용사"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1905년 을사늑약 해 '을사년스럽다' 유래설 · 정확한 유래는 모름"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "'살림이 매우 가난한 데가 있다'는 뜻으로도 쓰입니다.",
+     "why": "가난하다는 다른 뜻은 쓸쓸 · 초라한 다른 형용사에도 맞아 이 낱말로 좁히지 못한다",
+     "direction": "원문(살림이 매우 가난한 데가 있다는 둘째 뜻, F1)을 그대로 두는 것을 추천 — 다른 길의 확인된 단서를 못 찾음. 다듬는다면 '날씨 말고 살림살이에도 쓴다'는 꼴까지만",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "'살림이 매우 가난한 데가 있다'는 뜻도 있다",
+     "scope": {
+      "who": "을씨년스럽다",
+      "limit": "신문 글이 전하는 덧붙은 뜻"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://www.cctoday.co.kr/news/articleView.html?idxno=1179057",
+     "quote": "'살림이 매우 가난한 데가 있음'을 표현하는 의미도 부가됐다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "을씨년",
+     "스럽다",
+     "을씨년스럽다",
+     "을사년"
+    ],
+    "paraphrase": [
+     "'스산하다 · 쓸쓸하다'를 바꿔 말하기"
+    ],
+    "claims": [
+     "을사늑약 유래가 확정이라는 말"
+    ]
+   },
+   "short": [
+    "hint: 원문보다 나은 다른 길(쓰는 장면 · 모양)을 확인한 자료가 없음 — 원문 유지 권함"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 13547,
+   "hash": "483c97a639b294a8",
+   "grade": 2,
+   "path": "한국 > 한국어·한글 > 말 유래",
+   "original": {
+    "question": "옛집에서 대문 양옆에 방을 여러 칸 지어 주로 그 집에 딸린 종들이 살게 한 건물을 무엇이라고 할까요?",
+    "answer": "줄행랑",
+    "also": [
+     "줄행랑치다"
+    ],
+    "hint": "요즘은 급히 달아난다는 뜻의 관용 표현에서 볼 수 있습니다.",
+    "explain": "줄행랑은 대문 양옆으로 방이 길게 늘어서 있어 붙은 이름입니다. 행랑을 길게 치는 모습이 꽁무니를 빼고 내달리는 모습과 비슷해서 ‘줄행랑을 치다’에 달아난다는 뜻이 생겼으리라는 풀이가 있습니다."
+   },
+   "answerScope": {
+    "kind": "전통 가옥의 건물 · 방",
+    "mustDistinguish": [
+     "행랑 — 대문간에 붙어 있는 방(길게 늘어선 모양이 조건이 아님)",
+     "행랑채 — 대문간 곁의 집채"
+    ],
+    "finalAnswers": [
+     "줄행랑",
+     "장랑"
+    ]
+   },
+   "purpose": "이 답을 알면 '달아나다'라는 표현을 쓸 때 원래 어떤 건물을 가리켰는지 설명할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "급히 달아난다는 관용 표현에서 볼 수 있다"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "대문 양옆 방이 길게 늘어서 붙은 이름 · 행랑을 길게 치는 모습과 달아남의 견줌 · '~을 치다'"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q3",
+     "text": "대문 양옆에 방을 여러 칸 지어 주로 그 집에 딸린 종들이 살게 한 건물",
+     "why": "지금 조건은 행랑 · 행랑채에도 그대로 맞고 두 가림 답도 행랑이었다. 줄행랑만의 특징인 줄지어 늘어선 모양이 없다 / 보탤 것: 방이 한 줄로 길게 죽 늘어선 모양과, 이 이름이 달아난다는 말에도 쓰인다는 단서",
+     "direction": "모양 조건을 분명히: 대문 양옆으로 방이 옆으로 길게 죽 이어져 늘어선 것(F1 · F3). 딸린 종들이 살던 곳(F2)은 유지. 관용 표현 이야기는 힌트 몫이라 넣지 않기. 답에 든 글자는 쓰지 않기",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "이 말은 대문의 좌우로 죽 벌여 있는 종의 방을 이른다",
+     "scope": {
+      "who": "표준국어대사전의 줄행랑 첫 뜻",
+      "limit": "사전 뜻풀이"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "주로 그 집에 딸린 종들이 거처했다",
+     "scope": {
+      "who": "줄행랑",
+      "limit": "신문 칼럼의 설명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "core",
+     "text": "솟을대문이 있는 큰 기와집에서 대문 양옆으로 길게 늘어선 모습이다",
+     "scope": {
+      "who": "큰 기와집",
+      "limit": "칼럼의 그림 — 모든 옛집이 아님"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%A4%84%ED%96%89%EB%9E%91",
+     "quote": "「1」 대문의 좌우로 죽 벌여 있는 종의 방.≒연방, 장랑."
+    },
+    {
+     "id": "S2",
+     "url": "https://www.munhwa.com/article/11135593",
+     "quote": "주로 그 집에 딸린 종들이 거처했기에"
+    },
+    {
+     "id": "S3",
+     "url": "https://www.munhwa.com/article/11135593",
+     "quote": "대문 양옆으로 길게 늘어서 있는 ‘줄행랑’의 모습이 쉽게 연상될 것이다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "줄",
+     "행랑",
+     "줄행랑",
+     "장랑",
+     "연방"
+    ],
+    "paraphrase": [
+     "'줄지어' · '한 줄로'(답 첫 글자가 드러남)",
+     "질문에서 '달아나다 · 도망'(힌트 몫)"
+    ],
+    "claims": [
+     "모든 옛집에 있었다"
+    ]
+   },
+   "short": []
+  }
+ ]
+}
