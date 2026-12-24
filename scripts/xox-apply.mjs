@@ -11,10 +11,11 @@ import { fileURLToPath } from 'node:url';
 import { oxProblems } from './minigame-ox.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SRC = path.join(ROOT, 'data/pipeline/audit/xmas-ox.json');
 const BASE = path.join(ROOT, 'data/minigame/ox/items.json');
 const OUT = path.join(ROOT, 'data/minigame/ox/items-2.json');
 const args = process.argv.slice(2);
+// --final = 찬종이 첨삭한 최종 20(영상에 쓴 글) · 없으면 처음 후보 40
+const SRC = path.join(ROOT, args.includes('--final') ? 'data/pipeline/audit/xmas-ox-final.json' : 'data/pipeline/audit/xmas-ox.json');
 const src = JSON.parse(readFileSync(SRC, 'utf8'));
 let chosen;
 if (args.includes('--all')) chosen = src;
