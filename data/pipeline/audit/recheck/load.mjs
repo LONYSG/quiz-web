@@ -82,7 +82,7 @@ export function whereIs(r, b, p) {
 }
 
 async function main() {
-  const args = process.argv.slice(2), set = args.find((x) => /^batch-\d+$/.test(x)), has = (x) => args.includes('--' + x), MODES = ['apply', 'undo', 'verify', 'sync-dev', 'unsync-dev'], modes = MODES.filter(has), mode = modes[0] ?? 'dry';
+  const args = process.argv.slice(2), set = args.find((x) => /^batch-(\d+|k\d+)$/.test(x)), has = (x) => args.includes('--' + x), MODES = ['apply', 'undo', 'verify', 'sync-dev', 'unsync-dev'], modes = MODES.filter(has), mode = modes[0] ?? 'dry';
   if (!set || modes.length > 1 || args.some((x) => x.startsWith('--') && ![...MODES, 'real'].includes(x.slice(2)))) throw new Error('load.mjs batch-NNN [--' + MODES.join(' | --') + '] [--real]');
   const url = new URL(process.env.DATABASE_URL), db = url.pathname.slice(1), REAL = db === 'quizweb'; if (REAL ? url.port !== '5435' : db !== 'quizweb_dev') throw new Error('DB 길이 다름 — 실은 굴 5435 quizweb · dev 는 5434 quizweb_dev');
   const write = !['dry', 'verify'].includes(mode); if (REAL && /dev/.test(mode)) throw new Error('dev 에서만'); if (REAL && write && !has('real')) throw new Error('실 DB 에 쓰려면 --real 을 함께');
