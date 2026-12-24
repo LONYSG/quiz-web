@@ -1,0 +1,5 @@
+// 읽기만 — 켜진 · 꺼진 카드를 통째로 떠서 tmp 에 둔다: node scripts/g125-db.mjs 5435 quizweb -- node data/pipeline/audit/g190-raw/dump.mjs <길>
+import fs from 'node:fs'; import { createRequire } from 'node:module';
+const pg = createRequire(new URL('../../../../server/package.json', import.meta.url))('pg'), c = new pg.Client({ connectionString: process.env.DATABASE_URL }); await c.connect(); await c.query('begin transaction read only');
+const r = (await c.query(`select q.id::int id, q.source_id sid, q.source_ref ref, q.question_text q, q.general_hint h, q.explanation e, q.display_answer a, q.difficulty_score::int g, q.is_active act, concat_ws(' > ',c3.name_ko,c2.name_ko,c1.name_ko) path, (select coalesce(json_agg(x.answer_text order by x.id) filter (where not x.is_primary),'[]') from question_answers x where x.question_id=q.id) also from questions q left join categories c1 on c1.id=q.category_id left join categories c2 on c2.id=c1.parent_id left join categories c3 on c3.id=c2.parent_id order by q.id`)).rows;
+fs.writeFileSync(process.argv[2], JSON.stringify(r)); console.log(r.length, '켜진', r.filter((x) => x.act).length); await c.query('rollback'); await c.end();
