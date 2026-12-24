@@ -1,0 +1,1523 @@
+{
+ "rev": "r4",
+ "batch": "material-03",
+ "cards": [
+  {
+   "id": 5275,
+   "hash": "d8899d0b73c2d151",
+   "card": {
+    "question": "발레 '호두까기 인형'과 교향곡 '비창'을 남겼으며, 음악가가 되기 전 법무성에서 일한 러시아 작곡가는 누구일까요?",
+    "answer": "차이콥스키",
+    "also": [
+     "차이코프스키",
+     "표트르 차이콥스키",
+     "표트르 일리치 차이콥스키"
+    ],
+    "hint": "1891년 카네기 홀 개관 공연에서 자신의 '대관식 축전 행진곡'을 지휘했습니다.",
+    "explain": "공직이 적성에 맞지 않아 1860년 안톤 루빈시테인의 음악교실에 들어갔습니다. 이 교실은 러시아 최초의 음악원이 됐고 그는 제1기생이었습니다.",
+    "path": "문화·예술 > 클래식 음악 > 작곡가",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "카네기 홀 개관 공연 일화는 모르는 사람에게 이어지지 않음",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "공직이 맞지 않아 1860년 음악교실",
+       "why": "맞는 사실: 1861년 러시아음악협회의 음악 강좌에 다니기 시작했고, 이 강좌가 1862년 음악원으로 바뀜"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "차이콥스키",
+    "차이코프스키",
+    "표트르 차이콥스키",
+    "표트르 일리치 차이콥스키"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "카네기 홀 개관 공연 지휘",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "카네기 홀 개관 공연 지휘",
+       "url": "https://en.wikipedia.org/w/index.php?title=Pyotr_Ilyich_Tchaikovsky&action=raw",
+       "quote": "in his ''Festival Coronation March'' at the inaugural concert of [[Carnegie Hall]]"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1891년 카네기 홀 개관에서 대관식 축전 행진곡 지휘",
+       "url": "https://en.wikipedia.org/w/index.php?title=Pyotr_Ilyich_Tchaikovsky&action=raw",
+       "quote": "in his ''Festival Coronation March'' at the inaugural concert of"
+      }
+     ],
+     "line": {
+      "key": "hint5",
+      "v": "ok",
+      "url": "https://en.tchaikovsky-research.net/pages/New_York",
+      "quote": "At the opening concert of the Music Hall, Tchaikovsky conducted his Coronation March"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "공직이 맞지 않아 1860년 음악교실",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "공직이 맞지 않아 1860년 음악교실",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%91%9C%ED%8A%B8%EB%A5%B4_%EC%B0%A8%EC%9D%B4%EC%BD%A5%EC%8A%A4%ED%82%A4&action=raw",
+       "quote": "공직이 적성에 맞지 않았고 음악에 대한 미련을 버릴 수가 없어 1860년"
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "1860년 음악교실 입학(영문 문서는 1861년 수업 — 문서끼리 다름)"
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "wrong",
+      "url": "https://www.mosconsv.ru/museum/english/tchaikovsky.html",
+      "quote": "In 1861 he began attending the music courses organized by the Russian Musical Society",
+      "gist": "음악교실에 들어간 해는 1861년(모스크바음악원 박물관·EBSCO·영문 위키 “In 1861, Tchaikovsky attended RMS classes” 모두 1861). 1860년은 국문 위키만"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "첫 음악원·제1기생",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "첫 음악원·제1기생",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%91%9C%ED%8A%B8%EB%A5%B4_%EC%B0%A8%EC%9D%B4%EC%BD%A5%EC%8A%A4%ED%82%A4&action=raw",
+       "quote": "러시아 최초의 음악원으로 개편한 이 교실의 제1기생이 됐다"
+      }
+     ],
+     "line": {
+      "key": "exp7",
+      "v": "ok",
+      "url": "https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/anton-rubinstein",
+      "quote": "In 1862 Anton opened Russia's first conservatory … Tchaikovsky was its first composition student."
+     }
+    },
+    {
+     "at": "exp",
+     "text": "러시아 최초 음악원의 제1기생",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "러시아 최초 음악원의 제1기생",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%91%9C%ED%8A%B8%EB%A5%B4_%EC%B0%A8%EC%9D%B4%EC%BD%A5%EC%8A%A4%ED%82%A4&action=raw",
+       "quote": "러시아 최초의 음악원으로 개편한 이 교실의 제1기생이 됐다"
+      }
+     ],
+     "line": {
+      "key": "exp8",
+      "v": "ok",
+      "url": "https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/anton-rubinstein",
+      "quote": "In 1862 Anton opened Russia's first conservatory … Tchaikovsky was its first composition student."
+     }
+    }
+   ]
+  },
+  {
+   "id": 2170,
+   "hash": "a6e4cc80603ba495",
+   "card": {
+    "question": "작은 악기 무리가 한 파트를 한 사람씩 맡아 연주하며, 전통적으로 궁전의 방 하나에 들어갈 규모였던 클래식 음악은 무엇일까요?",
+    "answer": "실내악",
+    "also": [],
+    "hint": "친밀한 성격 때문에 '친구들의 음악'이라고도 불립니다.",
+    "explain": "괴테는 이 갈래의 현악 4중주를 '네 명의 이성적인 사람이 나누는 대화'라고 표현했습니다.",
+    "path": "문화·예술 > 클래식 음악 > 음악 형식·용어",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "'친구들의 음악'이라는 별명은 널리 알려지지 않아 분위기만 알려 준다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "실내악",
+    "실내악곡",
+    "실내 음악"
+   ],
+   "values": {
+    "addAlso": [
+     "실내악곡",
+     "실내 음악"
+    ]
+   },
+   "known": [
+    {
+     "at": "exp",
+     "text": "괴테의 현악 4중주 표현",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "괴테의 현악 4중주 표현",
+       "url": "https://en.wikipedia.org/w/index.php?title=Chamber_music&action=raw",
+       "quote": "described chamber music (specifically, [[string quartet]] music) as \"four rational people conversing\""
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "ok",
+      "url": "https://ancoraquartet.com/string-quartets-as-refined-conversation/",
+      "quote": "who in an 1829 letter famously described Beethoven’s quartets as resembling ‘four intelligent people conversing among themselves’"
+     }
+    }
+   ]
+  },
+  {
+   "id": 6050,
+   "hash": "aea668b0d034a015",
+   "card": {
+    "question": "이글스의 앨범으로, 타이틀곡은 미국의 기타리스트 펠더와 조 월시가 주고받는 긴 기타 솔로로 끝납니다. 비벌리힐스 호텔이 표지에 나온 앨범은 무엇일까요?",
+    "answer": "호텔 캘리포니아",
+    "also": [
+     "Hotel California"
+    ],
+    "hint": "사진가와 담당자는 선셋 대로 위 약 60피트 높이의 크레인에서 표지 사진을 찍었습니다.",
+    "explain": "뒷면 사진은 할리우드 리도 호텔 로비에서 찍었습니다. 발코니에 보이는 그림자 같은 인물을 두고 여러 추측이 나왔습니다.",
+    "path": "문화·예술 > 팝·록 음악 > 1960~70년대",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "표지 촬영 높이와 도구는 앨범 이름으로 이어지지 않음",
+       "by": "AB"
+      },
+      {
+       "key": "voice",
+       "text": "사진가와 담당자는",
+       "why": "어느 담당자인지 알 수 없는 번역 투(디자인·아트 디렉터)",
+       "by": "A"
+      }
+     ]
+    },
+    {
+     "part": "question",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "voice",
+       "by": "arb",
+       "text": "이글스의 앨범으로, 타이틀곡은 미국의 기타리스트 펠더와 조 월시가 주고받는 긴 기타 솔로로 끝납니다.",
+       "why": "\"이글스의 앨범으로\"를 받는 말이 없이 주어가 \"타이틀곡은\"으로 바뀌어 첫 문장의 앞뒤가 안 맞음. 앨범이라는 말은 다음 문장에서 다시 물음 / 보탤 것: \"이글스의 앨범\"을 묻는 문장 쪽으로 옮겨 주어와 서술어를 맞추기"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "explain"
+   ],
+   "finalAnswers": [
+    "호텔 캘리포니아",
+    "Hotel California"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "선셋 대로 위 60피트에서 촬영",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "선셋 대로 위 60피트에서 촬영",
+       "url": "https://en.wikipedia.org/w/index.php?title=Hotel_California_(album)&action=raw",
+       "quote": "shot the image 60 feet above [[Sunset Boulevard]] on top of a [[cherry picker]]"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "선셋 대로 위 약 60피트에서 촬영",
+       "url": "https://en.wikipedia.org/w/index.php?title=Hotel_California_(album)&action=raw",
+       "quote": "Both the photographer and Kosh shot the image 60 feet above [[Sunset Boulevard]] on top of a [[cherry picker]]."
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://americansongwriter.com/hotel-california-the-eagles-album-cover/",
+      "quote": "both Alexander and Kosh perched above Sunset Boulevard in a 60-foot cherry picker"
+     }
+    }
+   ]
+  },
+  {
+   "id": 11591,
+   "hash": "da280547eab10327",
+   "card": {
+    "question": "바흐가 한 음료에 푹 빠진 사람을 익살스럽게 그린 성악곡으로 피칸더가 노랫말을 쓴 작품은 무엇일까요?",
+    "answer": "커피 칸타타",
+    "also": [
+     "BWV 211",
+     "바흐 커피 칸타타",
+     "바흐의 커피 칸타타"
+    ],
+    "hint": "형식상 성악곡의 한 종류지만 내용은 짧은 희극 오페라에 가깝습니다.",
+    "explain": "커피 칸타타의 노랫말에는 하루에 세 번 작은 잔에 담긴 커피를 마시게 해 달라는 대목이 나옵니다.",
+    "path": "문화·예술 > 클래식 음악 > 작곡가",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "희극 오페라 같은 성악곡이라는 갈래 설명이라 음료도 곡 이름도 떠오르지 않음",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "커피 칸타타",
+    "BWV 211",
+    "바흐 커피 칸타타",
+    "바흐의 커피 칸타타"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 857,
+   "hash": "eff663758b6306cf",
+   "card": {
+    "question": "중국의 냉정한 공주가 수수께끼를 내며, 아리아 '아무도 잠들지 말라'가 나오는 푸치니의 마지막 오페라는 무엇일까요?",
+    "answer": "투란도트",
+    "also": [
+     "투란도"
+    ],
+    "hint": "나라 잃은 왕자 칼라프와, 그를 지키려 목숨을 버리는 시녀 류가 나옵니다.",
+    "explain": "푸치니가 끝내지 못하고 세상을 떠나 다른 작곡가가 마무리했습니다.",
+    "path": "문화·예술 > 클래식 음악 > 오페라",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "칼라프와 류라는 인물 이름은 작품을 모르면 이어지지 않는다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "투란도트",
+    "투란도"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 5573,
+   "hash": "4814f977b6b5ff9c",
+   "card": {
+    "question": "마이클 잭슨이 무덤에서 나온 좀비 떼와 춤추는 뮤직비디오로 유명하며, 역사상 가장 많이 팔린 동명 앨범에 실린 곡은 무엇일까요?",
+    "answer": "스릴러",
+    "also": [
+     "Thriller"
+    ],
+    "hint": "로드 템퍼턴이 처음 붙인 제목은 'Starlight'였으며, 존 랜디스가 13분짜리 단편 영화로 영상을 만들었습니다.",
+    "explain": "랜디스는 최종 제작비가 50만 달러로 당시 평균 뮤직비디오의 약 열 배였다고 말했습니다.",
+    "path": "문화·예술 > 팝·록 음악 > 1980~90년대",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "처음 제목과 영상 길이는 곡 이름으로 새로 이어지지 않음",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "스릴러",
+    "Thriller"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "가장 많이 팔린 동명 앨범",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "가장 많이 팔린 동명 앨범",
+       "url": "https://en.wikipedia.org/w/index.php?title=Thriller_(song)&action=raw",
+       "quote": "best-selling album]] in history"
+      }
+     ],
+     "line": {
+      "key": "q2",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Thriller_(album)&action=raw",
+      "quote": "''Thriller'' remains the best-selling album of all time"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "처음 제목 Starlight",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "처음 제목 Starlight",
+       "url": "https://en.wikipedia.org/w/index.php?title=Thriller_(song)&action=raw",
+       "quote": "Temperton's first version was titled \"Starlight\""
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "원제 Starlight",
+       "url": "https://en.wikipedia.org/w/index.php?title=Thriller_(song)&action=raw",
+       "quote": "Temperton's first version was titled \"Starlight\""
+      }
+     ],
+     "line": {
+      "key": "hint4",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Thriller_(album)&action=raw",
+      "quote": "he wanted to call it \"Starlight\" or \"Midnight Man\""
+     }
+    },
+    {
+     "at": "hint",
+     "text": "랜디스가 13분짜리 단편 영화로 만듦",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "랜디스가 13분짜리 단편 영화로 만듦"
+      }
+     ],
+     "line": {
+      "key": "hint5",
+      "v": "ok",
+      "url": "https://americansongwriter.com/behind-the-scenes-of-michael-jacksons-thriller-music-video/",
+      "quote": "The 13-minute-long music video for Michael Jackson"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "50만 달러·평균의 약 10배",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "50만 달러·평균의 약 10배",
+       "url": "https://en.wikipedia.org/w/index.php?title=Michael_Jackson's_Thriller_(music_video)&action=raw",
+       "quote": "Landis said the final video cost $500,000, around 10 times more than the average music video at the time."
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "single",
+      "gist": "랜디스의 50만 달러·약 10배 발언은 다른 문서에서 못 찾음: 빌보드 35주년 인터뷰·롤링스톤에 없음, grunge가 옮긴 This Day In Music은 “50만 달러, 평균의 5배”(랜디스 발언은 아님)"
+     }
+    },
+    {
+     "at": "rel",
+     "text": "가장 많이 팔린 동명 앨범의 곡",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "가장 많이 팔린 동명 앨범의 곡",
+       "url": "https://en.wikipedia.org/w/index.php?title=Thriller_(album)&action=raw",
+       "quote": "''Thriller'' remains the best-selling album of all time"
+      }
+     ],
+     "line": {
+      "key": "rel7",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Thriller_(song)&action=raw",
+      "quote": "best-selling album]] in history"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "랜디스의 13분 단편",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "랜디스의 13분 단편",
+       "url": "https://en.wikipedia.org/w/index.php?title=Thriller_(song)&action=raw",
+       "quote": "conceived a 13-minute short film"
+      }
+     ],
+     "line": {
+      "key": "hint8",
+      "v": "ok",
+      "url": "https://americansongwriter.com/behind-the-scenes-of-michael-jacksons-thriller-music-video/",
+      "quote": "The 13-minute-long music video for Michael Jackson"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "50만 달러, 평균의 약 열 배",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "50만 달러, 평균의 약 열 배",
+       "url": "https://en.wikipedia.org/w/index.php?title=Michael_Jackson's_Thriller_(music_video)&action=raw",
+       "quote": "Landis said the final video cost $500,000, around 10 times more than the average music video at the time."
+      }
+     ],
+     "line": {
+      "key": "exp9",
+      "v": "single",
+      "gist": "랜디스의 50만 달러·약 10배 발언은 다른 문서에서 못 찾음: 빌보드 35주년 인터뷰·롤링스톤에 없음, grunge가 옮긴 This Day In Music은 “50만 달러, 평균의 5배”(랜디스 발언은 아님)"
+     }
+    }
+   ]
+  },
+  {
+   "id": 225,
+   "hash": "3394578c4674236d",
+   "card": {
+    "question": "악보에서 '매우 빠르게' 연주하라는 뜻으로 쓰는 이탈리아어 빠르기말은 무엇일까요?",
+    "answer": "프레스토",
+    "also": [],
+    "hint": "알레그로보다 빠르며, 빠르기만 가리키는 말입니다. 이탈리아어로 \"재빨리\"라는 뜻입니다.",
+    "explain": "이 말과 알레그로는 모두 빠르게 연주하라는 뜻이지만, 알레그로에는 즐거움의 뜻도 섞여 있습니다. \"매우 빠르고 생기 있게\"는 비바체입니다.",
+    "path": "문화·예술 > 클래식 음악 > 음악 형식·용어",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "빠르다는 뜻을 다시 말할 뿐 새 장면이 없다",
+       "by": "B"
+      }
+     ]
+    },
+    {
+     "part": "question",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "범위",
+       "by": "arb",
+       "text": "",
+       "why": "질문에 이탈리아어 본뜻 \"재빨리\"와, 알레그로보다 빠르고 \"-이시모\"가 붙으면 가장 빠른 말이 되는 바탕말이라는 점을 넣어 비바체 · 알레그리시모 · 프레스티시모를 막기"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "explain"
+   ],
+   "finalAnswers": [
+    "프레스토"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 10825,
+   "hash": "d3952e07a5ddc3e3",
+   "card": {
+    "question": "오페라 ‘카르멘’ 1막에서 주인공 카르멘이 처음 등장할 때 부르는 아리아는 무엇일까요?",
+    "answer": "하바네라",
+    "also": [
+     "하바네라 아리아",
+     "사랑은 길들지 않는 새",
+     "아바네라"
+    ],
+    "hint": "1875년 오페라 코미크 극장에서 셀레스틴 갈리마리에가 처음 불렀습니다.",
+    "explain": "‘하바네라’의 악보는 기존 하바네라 곡인 ‘엘 아레글리토’를 바탕으로 고쳐 쓴 것입니다. 비제는 바탕이 된 이 곡을 민요라고 생각했습니다.",
+    "path": "문화·예술 > 클래식 음악 > 오페라",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "초연 극장과 가수 이름은 모르는 사람에게 이어지지 않음",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "하바네라",
+    "하바네라 아리아",
+    "사랑은 길들지 않는 새",
+    "아바네라",
+    "사랑은 길들지 않은 새"
+   ],
+   "values": {
+    "addAlso": [
+     "사랑은 길들지 않은 새"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "카르멘 1막 첫 등장 아리아",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "카르멘 1막 첫 등장 아리아",
+       "url": "https://en.wikipedia.org/w/index.php?title=Habanera_(aria)&action=raw",
+       "quote": "It is the entrance aria of the title character"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Carmen&action=raw",
+      "quote": "a brief phrase from the fate motif announces Carmen's entrance. After her provocative habanera"
+     }
+    },
+    {
+     "at": "q",
+     "text": "1막에서 카르멘이 처음 등장할 때 부르는 아리아",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1막에서 카르멘이 처음 등장할 때 부르는 아리아",
+       "url": "https://en.wikipedia.org/w/index.php?title=Habanera_(aria)&action=raw",
+       "quote": "It is the entrance aria of the title character"
+      }
+     ],
+     "line": {
+      "key": "q6",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Carmen&action=raw",
+      "quote": "a brief phrase from the fate motif announces Carmen's entrance. After her provocative habanera"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "1875년 갈리마리에가 처음 부름",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1875년 갈리마리에가 처음 부름",
+       "url": "https://en.wikipedia.org/w/index.php?title=Habanera_(aria)&action=raw",
+       "quote": "The Habanera was first performed by [[Célestine Galli-Marié]]"
+      }
+     ],
+     "line": {
+      "key": "hint7",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Carmen&action=raw",
+      "quote": "Premiere cast, 3 March 1875 … [[Célestine Galli-Marié]]",
+      "gist": "같은 문서: 1875-03-03 오페라 코미크 초연, 카르멘 역 갈리마리에"
+     }
+    }
+   ]
+  },
+  {
+   "id": 11019,
+   "hash": "f782d33fb454a476",
+   "card": {
+    "question": "고대 도시에서 큰 무덤과 장례 기념물을 갖추어 조성한 대규모 묘지 구역을 무엇이라고 할까요?",
+    "answer": "네크로폴리스",
+    "also": [],
+    "hint": "이집트 기자의 묘지 구역이 잘 알려진 예입니다.",
+    "explain": "네크로폴리스라는 이름은 19세기 초에 다시 쓰이기 시작했습니다. 고대 유적뿐 아니라 글래스고처럼 계획해서 만든 도시 묘지에도 이 이름을 붙였습니다.",
+    "path": "생활·상식 > 세계 언어·어원 > 라틴어·그리스어 어근",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "이집트 기자라는 보기는 묘지·피라미드 갈래를 알려 줄 뿐, 이름을 모르는 사람이 이 낱말로 이어 갈 고리가 약하다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "네크로폴리스"
+   ],
+   "values": {
+    "cat": "인문·사회 > 서양사 > 고대 그리스·로마"
+   },
+   "known": [
+    {
+     "at": "exp",
+     "text": "19세기 초 부활·글래스고 묘지",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "19세기 초 부활·글래스고 묘지",
+       "url": "https://en.wikipedia.org/w/index.php?title=Necropolis&action=raw",
+       "quote": "the name was revived in the early 19th century and applied to planned city cemeteries"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "single",
+      "gist": "사전(dictionary.com)은 1810–20년 첫 기록만, 글래스고 네크로폴리스 영문 문서와 빅토리안 웹은 이름의 부활을 말하지 않음. merriam-webster·etymonline 403. 검색에 나온 것은 위키를 옮긴 글뿐"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "19세기 초 이름이 다시 쓰임",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "19세기 초 이름이 다시 쓰임",
+       "url": "https://en.wikipedia.org/w/index.php?title=Necropolis&action=raw",
+       "quote": "the name was revived in the early 19th century"
+      }
+     ],
+     "line": {
+      "key": "exp7",
+      "v": "single",
+      "gist": "사전(dictionary.com)은 1810–20년 첫 기록만, 글래스고 네크로폴리스 영문 문서와 빅토리안 웹은 이름의 부활을 말하지 않음. merriam-webster·etymonline 403. 검색에 나온 것은 위키를 옮긴 글뿐"
+     }
+    }
+   ]
+  },
+  {
+   "id": 2015,
+   "hash": "2ffc42a34830aaea",
+   "card": {
+    "question": "영어에서 「스스로」를 뜻해 자동차나 자서전을 뜻하는 낱말 앞에 붙는 말머리는 무엇일까요?",
+    "answer": "오토",
+    "also": [],
+    "hint": "자동 변속기를 가리킬 때나 이륜차의 한국어 이름에서도 들을 수 있습니다.",
+    "explain": "자동차를 뜻하는 automobile은 그리스어의 「스스로」와 라틴어에서 온 「움직이는」을 결합한 말입니다.",
+    "path": "생활·상식 > 세계 언어·어원 > 라틴어·그리스어 어근",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "leak",
+       "text": "",
+       "why": "“이륜차의 한국어 이름” → 오토바이에서 앞 두 글자를 떼면 정답. “자동 변속기”도 오토라는 말 자체를 떠올리게 한다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "오토",
+    "auto"
+   ],
+   "values": {
+    "addAlso": [
+     "auto"
+    ]
+   },
+   "known": []
+  },
+  {
+   "id": 12909,
+   "hash": "9e0115867b7deebd",
+   "card": {
+    "question": "부모끼리 말할 때는 한국어를 쓰고 자녀에게 말을 건넬 때는 영어를 쓰듯 한 대화 상황에서 쓰는 언어나 방언을 바꾸는 행위를 무엇이라고 할까요?",
+    "answer": "부호전환",
+    "also": [
+     "코드 스위칭",
+     "코드 바꾸기",
+     "코드 전환"
+    ],
+    "hint": "공적인 자리와 사적인 자리에서 다른 말씨를 쓰는 것도 한 예입니다.",
+    "explain": "부호전환은 말을 건네는 상대와 어떤 관계를 맺고 싶은지에 따라 일어나기도 합니다. 가까워지고 싶은 집단이 쓰는 언어를 골라 쓰는 경우가 있죠.",
+    "path": "생활·상식 > 세계 언어·어원 > 외국어 표현",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "질문이 말한 상황에 따른 말 바꾸기를 자리만 바꿔 되풀이함",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "코드 스위칭",
+    "코드 바꾸기",
+    "코드 전환",
+    "부호전환"
+   ],
+   "values": {
+    "answer": "코드 스위칭",
+    "addAlso": [
+     "부호전환"
+    ]
+   },
+   "known": []
+  },
+  {
+   "id": 3174,
+   "hash": "420012f1acc3510f",
+   "card": {
+    "question": "나이트클럽·레이브·페스티벌을 위한 전자 댄스음악을 아우르는 말을 영어 약자로 무엇이라고 할까요?",
+    "answer": "EDM",
+    "also": [
+     "이디엠"
+    ],
+    "hint": "하우스·테크노·트랜스 등이 포함됩니다.",
+    "explain": "2010년대 초 미국 음악 산업은 electronic dance music이라는 말과 EDM이라는 약어를 밀었습니다.",
+    "path": "문화·예술 > 팝·록 음악 > 힙합·일렉트로닉",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "질문이 이미 말한 전자 댄스음악의 하위 갈래를 늘어놓아 갈래만 알려 줌",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "EDM",
+    "이디엠"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "2010년대 초 업계가 용어를 밂",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "2010년대 초 업계가 용어를 밂",
+       "url": "https://en.wikipedia.org/w/index.php?title=Electronic_dance_music&action=raw",
+       "quote": "and the [[initialism]] \"EDM\" was being"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2010년대 초 업계가 용어를 밀었음",
+       "url": "https://en.wikipedia.org/w/index.php?title=Electronic_dance_music&action=raw",
+       "quote": "By the early 2010s, the term \"electronic dance music\" and the [[initialism]] \"EDM\""
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://www.npr.org/2019/11/13/778532395/the-mainstreaming-of-edm-and-the-precipitous-drop-that-followed",
+      "quote": "the U.S. record-biz term for electronic dance music's early-2010s commercial surge"
+     }
+    }
+   ]
+  },
+  {
+   "id": 2025,
+   "hash": "893ced0ad2271ff6",
+   "card": {
+    "question": "영어 글에서 '예를 들어'라는 뜻으로 쓰며, 라틴어 exempli gratia를 줄인 표기는 무엇일까요?",
+    "answer": "e.g.",
+    "also": [
+     "eg",
+     "e.g",
+     "eg."
+    ],
+    "hint": "'즉, 다시 말해'라는 뜻의 i.e.와 자주 헷갈립니다.",
+    "explain": "영국 신문 『가디언』은 이 약자와 i.e.를 쓸 때 마침표를 생략합니다.",
+    "path": "생활·상식 > 세계 언어·어원 > 라틴어·그리스어 어근",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "both",
+     "issues": [
+      {
+       "key": "Q9",
+       "text": "",
+       "why": "질문에 적힌 두 낱말의 머리글자만 따면 답이 됨 / 모자란 단서: 원어를 빼고도 알아볼 쓰임 단서 / exempli + gratia → e.g.",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "hint",
+    "explain"
+   ],
+   "finalAnswers": [
+    "e.g."
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 5312,
+   "hash": "ff364aa19fcf3a97",
+   "card": {
+    "question": "미국 로스앤젤레스 국제공항을 나타내는 세 글자 부호는 무엇일까요?",
+    "answer": "LAX",
+    "also": [
+     "엘에이엑스"
+    ],
+    "hint": "1928년 전국 항공 경주 대회 장소로 뽑힌 마인스 필드에서 출발한 공항입니다.",
+    "explain": "원래 두 글자 부호 LA를 쓰다가 1947년 한 글자를 붙였습니다. 덧붙인 X에는 특별한 뜻이 없습니다.",
+    "path": "생활·상식 > 생활 규칙·안전 > 우편·번호 체계",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "마인스 필드라는 낯선 옛 이름은 답을 모르는 사람을 LAX로 잇지 않음",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "LAX",
+    "엘에이엑스"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "마인스 필드 · 1928 전국 항공 경주",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "마인스 필드 · 1928 전국 항공 경주",
+       "url": "https://en.wikipedia.org/w/index.php?title=History_of_Los_Angeles_International_Airport&action=raw",
+       "quote": "had already been selected to host the 1928 [[National Air Races]]"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://homesteadmuseum.blog/2018/09/15/from-point-a-to-point-b-the-national-air-races-at-mines-field-los-angeles-8-16-september-1928/",
+      "quote": "The host airport was Mines Field, specially built on a former barley field in only 58 days for the races.",
+      "gist": "1928년 9월 전국 항공 경주"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "LA를 쓰다 1947년 X를 붙였고 X는 뜻이 없음(문서 못 봄)",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "LA를 쓰다 1947년 X를 붙였고 X는 뜻이 없음(문서 못 봄)"
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "LA에서 1947년 X를 붙였고 X는 뜻이 없음"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://laist.com/news/transportation/lax-explained-airport-travel-guide-los-angeles",
+      "quote": "became “ LAX ” in 1947 . That “X” doesn’t have any special meaning, according to LAWA"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "마인스 필드가 1928년 항공 경주 장소로 선정",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "마인스 필드가 1928년 항공 경주 장소로 선정",
+       "url": "https://en.wikipedia.org/w/index.php?title=Los_Angeles_International_Airport&action=raw",
+       "quote": "had already been selected to host the 1928 National Air Races"
+      }
+     ],
+     "line": {
+      "key": "hint6",
+      "v": "ok",
+      "url": "https://homesteadmuseum.blog/2018/09/15/from-point-a-to-point-b-the-national-air-races-at-mines-field-los-angeles-8-16-september-1928/",
+      "quote": "The host airport was Mines Field, specially built on a former barley field in only 58 days for the races.",
+      "gist": "1928년 9월 전국 항공 경주"
+     }
+    }
+   ]
+  },
+  {
+   "id": 904,
+   "hash": "65b0d315421b4bb7",
+   "card": {
+    "question": "물이 깊어질수록 커지고, 물속에서 귀를 먹먹하게 하거나 침수된 공간의 문을 열기 어렵게 하는 압력은 무엇일까요?",
+    "answer": "수압",
+    "also": [
+     "물의 압력"
+    ],
+    "hint": "물 자체의 무게로 생깁니다.",
+    "explain": "지하공간에서는 바깥 수심이 무릎 이상이면 혼자 현관문 등을 열 수 없습니다.",
+    "path": "생활·상식 > 생활 규칙·안전 > 재난·안전 수칙",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "질문의 물 깊이에 따른 압력을 다시 풀어 말할 뿐",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "수압",
+    "물의 압력",
+    "정수압"
+   ],
+   "values": {
+    "addAlso": [
+     "정수압"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "귀 먹먹함·침수 공간 문 열기 어려움(문서 못 봄)",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "귀 먹먹함·침수 공간 문 열기 어려움(문서 못 봄)"
+      }
+     ],
+     "line": {
+      "key": "q2",
+      "v": "ok",
+      "url": "https://www.msdmanuals.com/ko/home/이비인후과-장애/중이-장애/귀의-압력손상",
+      "quote": "압력의 급작스러운 변화가 귀의 먹먹한 느낌이나 통증을 유발하면 … 보다 깊은 심해로 들어가는 다이버의 경우와 같이 외부 압력이 증가하면",
+      "gist": "침수 공간 문: 뉴시스 행안부 요령 “외부 수심이 무릎 이상일 경우 혼자서는 현관문 등을 열 수 없으므로”"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "수심 무릎 이상이면 혼자 현관문을 못 엶",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "수심 무릎 이상이면 혼자 현관문을 못 엶"
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "바깥 수심 무릎 이상이면 혼자 문을 못 연다"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://mobile.newsis.com/view/NISX20220912_0002009690",
+      "quote": "외부 수심이 무릎 이상일 경우 혼자서는 현관문 등을 열 수 없으므로"
+     }
+    }
+   ]
+  },
+  {
+   "id": 6122,
+   "hash": "9dca296fbc7b5607",
+   "card": {
+    "question": "목욕탕에서 물이 차오르는 것을 본 아르키메데스가 '찾았다'는 뜻으로 외쳤다고 전하는 말은 무엇일까요?",
+    "answer": "유레카",
+    "also": [
+     "에우레카"
+    ],
+    "hint": "미국 서부에서 주 표어로 쓰는 그리스어 감탄사입니다.",
+    "explain": "캘리포니아에서는 1957년 표어를 '우리는 신을 믿는다'로 바꾸려다 실패했고, 1963년 이 말이 공식 표어가 됐습니다.",
+    "path": "생활·상식 > 세계 언어·어원 > 라틴어·그리스어 어근",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "어느 주의 표어인지는 답을 모르는 사람에게 이어지지 않음",
+       "by": "AB"
+      },
+      {
+       "key": "voice",
+       "text": "미국 서부에서 주 표어로 쓰는",
+       "why": "'서부의 어느 주'라는 뜻이 뭉개져 어색함",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "유레카",
+    "에우레카",
+    "헤우레카"
+   ],
+   "values": {
+    "addAlso": [
+     "헤우레카"
+    ]
+   },
+   "known": [
+    {
+     "at": "exp",
+     "text": "1957년 시도 실패 · 1963년 공식 표어",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1957년 시도 실패 · 1963년 공식 표어",
+       "url": "https://en.wikipedia.org/wiki/Eureka_(word)",
+       "quote": "but this attempt did not succeed and \"Eureka\" was made the official motto"
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "1963년 공식 표어가 됨"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://www.parks.ca.gov/?page_id=23856",
+      "quote": "In 1957, attempts were made to establish \"In God We Trust\" as the state motto, but \"Eureka\" was made the official state motto in 1963."
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1957년 표어를 바꾸려는 시도",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1957년 표어를 바꾸려는 시도",
+       "url": "https://en.wikipedia.org/w/index.php?title=Eureka_(word)&action=raw",
+       "quote": "In 1957 the state legislature attempted to make \"In God We Trust\" the state motto"
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "ok",
+      "url": "https://www.parks.ca.gov/?page_id=23856",
+      "quote": "In 1957, attempts were made to establish \"In God We Trust\" as the state motto"
+     }
+    }
+   ]
+  },
+  {
+   "id": 4851,
+   "hash": "f2e501ec3a502c72",
+   "card": {
+    "question": "스마트폰 카메라로 비추면 웹 주소 같은 정보를 읽는 2차원 흑백 바코드로, 자동차 부품 관리용으로 개발된 것은 무엇일까요?",
+    "answer": "QR 코드",
+    "also": [
+     "큐알코드",
+     "QR",
+     "큐알",
+     "큐아르 코드"
+    ],
+    "hint": "1994년 일본 덴소 웨이브의 하라 마사히로가 만들었습니다.",
+    "explain": "개발사는 널리 쓰이도록 표준을 따르는 경우 핵심 특허권 행사를 포기했습니다. 덕분에 표준을 지키면 누구나 자유롭게 쓸 수 있습니다.",
+    "path": "생활·상식 > 생활 규칙·안전 > 우편·번호 체계",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "개발 회사와 개발자 이름은 답을 모르는 사람에게 이어지지 않음",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "QR 코드",
+    "큐알코드",
+    "QR",
+    "큐알",
+    "큐아르 코드",
+    "정보무늬",
+    "QR code"
+   ],
+   "values": {
+    "grade": 1,
+    "addAlso": [
+     "정보무늬",
+     "QR code"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "자동차 부품용으로 개발된 2차원 바코드",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "자동차 부품용으로 개발된 2차원 바코드",
+       "url": "https://ko.wikipedia.org/w/index.php?title=QR_%EC%BD%94%EB%93%9C&action=raw",
+       "quote": "자동차 부품을 식별하기 위해 발명한"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "자동차 부품 관리용으로 개발된 2차원 바코드",
+       "url": "https://ko.wikipedia.org/w/index.php?title=QR_%EC%BD%94%EB%93%9C&action=raw",
+       "quote": "자동차 부품을 식별하기 위해 발명한"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=QR_code&action=raw",
+      "quote": "invented in 1994 by [[Masahiro Hara]] of the Japanese company [[Denso#Denso Wave|Denso Wave]] for labelling automobile parts"
+     }
+    }
+   ]
+  },
+  {
+   "id": 6561,
+   "hash": "247bcb95e68b41da",
+   "card": {
+    "question": "불이 났을 때 소방관이 호스를 연결해 물을 끌어 쓰도록 마련한 길가의 급수 시설은 무엇일까요?",
+    "answer": "소화전",
+    "also": [
+     "파이어플러그"
+    ],
+    "hint": "미국에서는 머리와 마개의 색으로 분당 공급할 수 있는 물의 양을 표시하기도 합니다.",
+    "explain": "16세기에는 나무 수도관에 구멍을 뚫어 물을 쓰고 다시 마개로 막았습니다. 미국에서 이 시설을 ‘파이어플러그’라고 부르는 이름도 여기서 나왔습니다.",
+    "path": "생활·상식 > 생활 규칙·안전 > 재난·안전 수칙",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "voice",
+       "text": "‘파이어플러그’라고 부르는 이름도 여기서 나왔습니다",
+       "why": "'부르는 이름'이 겹말이라 어색함",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "소화전",
+    "파이어플러그",
+    "방화전"
+   ],
+   "values": {
+    "addAlso": [
+     "방화전"
+    ]
+   },
+   "known": [
+    {
+     "at": "exp",
+     "text": "16세기 나무 수도관에 구멍",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "16세기 나무 수도관에 구멍",
+       "url": "https://en.wikipedia.org/w/index.php?title=Fire_hydrant&action=raw",
+       "quote": "From the 16th century, as wooden [[mains water]] systems were installed"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "16세기 나무 수도관에 구멍",
+       "url": "https://en.wikipedia.org/w/index.php?title=Fire_hydrant&action=raw",
+       "quote": "From the 16th century, as wooden [[mains water]] systems were installed"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://hackaday.com/2022/07/19/tech-in-plain-sight-fire-hydrants",
+      "quote": "in the 16th century, water mains were made of wood."
+     }
+    }
+   ]
+  },
+  {
+   "id": 12818,
+   "hash": "4038a2e28e763395",
+   "card": {
+    "question": "산소가 고갈된 화재 공간에 바깥 공기가 갑자기 들어와 뜨거운 가스가 급격히 타는 현상은 무엇일까요?",
+    "answer": "백드래프트",
+    "also": [
+     "역기류",
+     "연기 폭발"
+    ],
+    "hint": "닫힌 방의 문이나 창문이 열릴 때 일어날 수 있습니다.",
+    "explain": "백드래프트라는 이름은 압력 차로 밖에 나온 연기가 다시 안으로 빨려 들어가기도 하는 모습에서 왔습니다.",
+    "path": "생활·상식 > 생활 규칙·안전 > 재난·안전 수칙",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "질문의 “바깥 공기가 갑자기 들어와”를 문·창문이 열린다는 말로 되풀이한다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "백드래프트",
+    "역기류",
+    "연기 폭발"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 10462,
+   "hash": "3b673b5b6efdba47",
+   "card": {
+    "question": "주재국이 더는 받아들일 수 없다고 선언한 외국 외교관을 가리키는 외교 용어는 무엇일까요?",
+    "answer": "페르소나 논 그라타",
+    "also": [
+     "기피 인물",
+     "PNG"
+    ],
+    "hint": "주재국이 선언의 이유를 따로 설명해야 할 의무는 없습니다.",
+    "explain": "페르소나 논 그라타로 선언된 외교관은 보통 본국의 소환을 받습니다.",
+    "path": "생활·상식 > 세계 언어·어원 > 외국어 표현",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "선언 절차의 세부라 답을 모르는 사람에게 이름이 이어지지 않음",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "페르소나 논 그라타",
+    "기피 인물",
+    "PNG"
+   ],
+   "values": {},
+   "known": []
+  }
+ ]
+}
