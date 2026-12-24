@@ -1,0 +1,704 @@
+{
+ "done": true,
+ "cards": [
+  {
+   "id": 2755,
+   "dig": {
+    "tail": [
+     "체관부"
+    ],
+    "trans": [
+     "사관",
+     "사부",
+     "사관부",
+     "인피부"
+    ],
+    "form": "없음"
+   },
+   "items": [
+    {
+     "t": "사관",
+     "v": "add",
+     "rule": "A4",
+     "why": "표준국어대사전이 체관과 같은 말(≒)로 적음",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%B2%B4%EA%B4%80",
+     "quote": "세포가 붙어 있다.≒사관.",
+     "same": "체관 표제어의 동의어",
+     "counter": "사관은 史官·士官이 먼저 떠오르지만 사전이 체관의 같은 말로 밝힘. 양분을 나르는 조직이라는 뜻의 사관이 다른 조직을 가리키는 예는 찾지 못함"
+    },
+    {
+     "t": "사부",
+     "v": "add",
+     "rule": "A4",
+     "why": "체관부의 다른 이름",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B2%B4%EA%B4%80%EB%B6%80&action=raw",
+     "quote": "'''체관부'''(體官部) 또는 '''사부'''",
+     "same": "이미 받는 체관부와 같은 말",
+     "counter": "물관부(목부)와 견줘 봄: 사부는 양분 통로인 체관부 쪽만 가리킴. 師父와 글자가 같지만 사전·백과가 조직 이름으로 적음"
+    },
+    {
+     "t": "사관부",
+     "src": "found",
+     "v": "add",
+     "rule": "A4",
+     "why": "표준국어대사전이 체관부의 같은 말로 적음",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%B2%B4%EA%B4%80%EB%B6%80",
+     "quote": "≒사관부, 사부, 인피부.",
+     "same": "이미 받는 체관부의 동의어",
+     "counter": "체관부보다 넓거나 좁은지 견줘 봤으나 사전이 동의어로 적음"
+    },
+    {
+     "t": "인피부",
+     "src": "found",
+     "v": "add",
+     "rule": "A4",
+     "why": "표준국어대사전이 체관부의 같은 말로 적음",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%B2%B4%EA%B4%80%EB%B6%80",
+     "quote": "≒사관부, 사부, 인피부.",
+     "same": "이미 받는 체관부의 동의어",
+     "counter": "인피 섬유(후막조직)만 가리키는 말인지 견줘 봤으나 사전은 체관부 전체의 동의어로 적음"
+    }
+   ]
+  },
+  {
+   "id": 794,
+   "dig": {
+    "tail": "없음",
+    "trans": [
+     "사십육"
+    ],
+    "form": [
+     "46쌍은 틀린 수라 제외"
+    ]
+   },
+   "items": [
+    {
+     "t": "사십육",
+     "v": "hold",
+     "why": "46을 한자어 수사로 읽은 꼴이라 맞는 답이나 그 글자가 든 대목을 열지 못함",
+     "src": "dig"
+    }
+   ]
+  },
+  {
+   "id": 12544,
+   "dig": {
+    "tail": [
+     "낫적혈구 빈혈",
+     "낫적혈구병"
+    ],
+    "trans": [
+     "헤릭 빈혈",
+     "겸상 적혈구병"
+    ],
+    "form": [
+     "낫 적혈구 빈혈증"
+    ]
+   },
+   "items": [
+    {
+     "t": "겸상 적혈구증",
+     "v": "reject",
+     "ask": 1,
+     "why": "쓰임 미확인 — 이 꼴을 병 이름으로 쓰는 문서를 찾지 못함. 겸상 적혈구(보인자 상태 포함)를 뜻할 수도 있어 범위가 흐림"
+    },
+    {
+     "t": "겸상적혈구병",
+     "v": "reject",
+     "ask": 2,
+     "why": "낫적혈구병은 혈색소 S-C병 같은 다른 형태까지 묶는 더 넓은 이름 — MSD 매뉴얼이 S-C병을 낫적혈구병의 한 형태로 구별함",
+     "split": true
+    },
+    {
+     "t": "낫 모양 적혈구병",
+     "v": "reject",
+     "ask": 2,
+     "why": "sickle cell disease 를 옮긴 꼴이라 낫적혈구 빈혈(SS형)보다 넓음 — S-C병이 한쪽만 맞는 보기",
+     "split": true
+    },
+    {
+     "t": "헤릭 빈혈",
+     "src": "found",
+     "v": "add",
+     "rule": "A4",
+     "why": "백과가 같은 병의 다른 이름으로 적음",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%82%AB%EB%AA%A8%EC%96%91%EC%A0%81%ED%98%88%EA%B5%AC%EB%B9%88%ED%98%88%EC%A6%9D&action=raw",
+     "quote": "헤릭 빈혈(Herrick's anemia) 등으로도 불린다",
+     "same": "낫 모양 적혈구 빈혈증의 발견자 이름을 딴 별칭",
+     "counter": "다른 빈혈(지중해 빈혈 등)에 쓰이는지 떠올려 견줬고 그런 쓰임은 보지 못함. 문서에 출처 필요 표시가 있음"
+    },
+    {
+     "t": "낫적혈구 빈혈",
+     "src": "found",
+     "v": "add",
+     "rule": "A4",
+     "why": "의학 사전류가 쓰는 이름",
+     "url": "https://www.msdmanuals.com/ko/home/%ED%98%88%EC%95%A1-%EC%A7%88%ED%99%98/%EB%B9%88%ED%98%88/%ED%98%88%EC%83%89%EC%86%8C-c-s-c-%EB%B0%8F-e%EB%B3%91",
+     "quote": "낫적혈구 빈혈",
+     "same": "이미 받는 낫 모양 적혈구 빈혈에서 모양을 뺀 새 용어",
+     "counter": "낫적혈구병(더 넓음)과 견줘 봄: 빈혈이 붙은 꼴은 S-C병과 구별되어 쓰임"
+    }
+   ]
+  },
+  {
+   "id": 6383,
+   "dig": {
+    "tail": "없음",
+    "trans": [
+     "Plato는 영어라 제외"
+    ],
+    "form": "없음"
+   },
+   "items": []
+  },
+  {
+   "id": 2127,
+   "dig": {
+    "tail": [
+     "부패 현상"
+    ],
+    "trans": [
+     "썩음"
+    ],
+    "form": [
+     "부패 작용"
+    ]
+   },
+   "items": [
+    {
+     "t": "썩음",
+     "v": "hold",
+     "why": "썩다의 명사꼴로 뜻은 같아 보이나 백과에는 부패 현상의 예(\"과일의 썩음\")로만 나와 이름으로 쓴 대목이 흐림"
+    }
+   ]
+  },
+  {
+   "id": 13687,
+   "dig": {
+    "tail": "없음",
+    "trans": "없음",
+    "form": [
+     "아침 이슬은 좁힌 말이라 제외"
+    ]
+   },
+   "items": [
+    {
+     "t": "dew",
+     "v": "remove",
+     "rule": "A5",
+     "why": "답이 아님 — 외국 글자",
+     "counter": "우리말로 묻고 우리말 이름(이슬)이 있는 보통 말의 영어. 영어가 곧 이름인 상표·약자가 아님을 확인"
+    }
+   ]
+  },
+  {
+   "id": 12550,
+   "dig": {
+    "tail": [
+     "기초 감염 재생산수"
+    ],
+    "trans": [
+     "알 제로",
+     "R 제로",
+     "R naught"
+    ],
+    "form": [
+     "감염재생산지수는 유효값까지 넓어 제외"
+    ]
+   },
+   "items": [
+    {
+     "t": "알 제로",
+     "v": "hold",
+     "why": "R0를 알파벳과 숫자 0으로 읽은 꼴로 보이나, 숫자가 든 기호라 약자 읽기 예외(대문자 약자)에 해당하지 않고 이 글자가 든 문서 대목을 열지 못함"
+    },
+    {
+     "t": "R 제로",
+     "v": "reject",
+     "ask": 1,
+     "why": "쓰임 미확인 — 로마자와 한글을 섞은 꼴로 쓴 국내 문서를 찾지 못함",
+     "split": true
+    }
+   ]
+  },
+  {
+   "id": 1859,
+   "dig": {
+    "tail": [
+     "뿌리혹 세균"
+    ],
+    "trans": [
+     "리조비움",
+     "근립세균"
+    ],
+    "form": [
+     "뿌리혹 박테리아"
+    ]
+   },
+   "items": [
+    {
+     "t": "리조비움",
+     "v": "reject",
+     "ask": 2,
+     "why": "리조비움은 속(屬) 이름이라 범위가 다름 — 뿌리혹을 만드는 세균에는 다른 속(브라디리조비움 등)도 있고 리조비움속에는 혹을 안 만드는 종도 있음",
+     "split": true
+    }
+   ]
+  },
+  {
+   "id": 2468,
+   "dig": {
+    "tail": [
+     "지행합일설"
+    ],
+    "trans": "없음",
+    "form": [
+     "지와 행의 합일은 풀어쓴 꼴이라 제외"
+    ]
+   },
+   "items": [
+    {
+     "t": "지행합일설",
+     "v": "add",
+     "rule": "A3",
+     "why": "표준국어대사전 표제어로 왕양명의 학설 이름",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%A7%80%ED%96%89%ED%95%A9%EC%9D%BC%EC%84%A4",
+     "quote": "지식과 행위는 원래 하나이므로, 알고 행하지 아니하면 진짜 아는 것이 아니라는 학설. 중국 명나라 왕양명이 주장한 수양법이다.",
+     "same": "질문이 말한 왕수인의 주장 그 자체에 설을 붙인 꼴",
+     "counter": "질문이 네 글자라고 했으나 대상은 같고 설은 학설이라는 꼬리말뿐. 지행병진설(주희 쪽)과는 다름"
+    }
+   ]
+  },
+  {
+   "id": 6384,
+   "dig": {
+    "tail": "없음",
+    "trans": [
+     "장 자크 루소"
+    ],
+    "form": [
+     "J. J. 루소는 약자라 제외"
+    ]
+   },
+   "items": []
+  },
+  {
+   "id": 3786,
+   "dig": {
+    "tail": "없음",
+    "trans": [
+     "이파리",
+     "엽(葉)은 한 글자라 제외"
+    ],
+    "form": [
+     "나무 잎"
+    ]
+   },
+   "items": [
+    {
+     "t": "이파리",
+     "v": "add",
+     "rule": "A4",
+     "why": "표준국어대사전이 살아 있는 낱 잎으로 풀이",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%9D%B4%ED%8C%8C%EB%A6%AC",
+     "quote": "나무나 풀의 살아 있는 낱 잎.",
+     "same": "잎을 가리키는 말로 이미 받는 잎사귀와 같은 층위",
+     "counter": "나무·풀 모두의 잎이라 범위가 좁지 않음. 바늘잎·가시가 된 잎까지 일상에서 이파리라 하진 않지만 묻는 것은 원래 기관인 잎"
+    },
+    {
+     "t": "나뭇잎",
+     "v": "remove",
+     "rule": "A7",
+     "why": "표준국어대사전이 나무의 잎으로 풀이 — 정답(식물의 기관 잎)보다 좁음",
+     "counter": "선인장 가시는 풀·나무를 가리지 않는 기관 잎이 변한 것. 빼면 안 될 까닭을 찾았으나 문서가 나뭇잎을 잎 전체의 이름으로 쓴 예는 보지 못함",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EB%82%98%EB%AD%87%EC%9E%8E",
+     "quote": "나무의 잎.≒목엽, 수엽."
+    }
+   ]
+  },
+  {
+   "id": 1830,
+   "dig": {
+    "tail": [
+     "경험 철학"
+    ],
+    "trans": [
+     "경험론 철학"
+    ],
+    "form": "없음"
+   },
+   "items": [
+    {
+     "t": "경험 철학",
+     "src": "found",
+     "v": "add",
+     "rule": "A4",
+     "why": "표준국어대사전 표제어로 같은 사조",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EA%B2%BD%ED%97%98%20%EC%B2%A0%ED%95%99",
+     "quote": "모든 지식의 근원은 경험에 있고, 경험의 내용이 그대로 지식의 내용이 된다고 보는 철학. 베이컨, 로크가 대표자로",
+     "same": "로크를 대표로 하고 지식의 바탕을 경험에 두는 같은 사조",
+     "counter": "실증주의·실용주의와 견줘 봄: 사전 풀이는 경험론의 정의와 같음"
+    }
+   ]
+  },
+  {
+   "id": 12478,
+   "dig": {
+    "tail": [
+     "인내천 사상"
+    ],
+    "trans": [
+     "인즉천은 다른 시기 표현이라 제외"
+    ],
+    "form": [
+     "사람이 곧 하늘이다"
+    ]
+   },
+   "items": []
+  },
+  {
+   "id": 8918,
+   "dig": {
+    "tail": [
+     "유성"
+    ],
+    "trans": [
+     "운성",
+     "비성",
+     "분성",
+     "성화",
+     "유화"
+    ],
+    "form": [
+     "별똥"
+    ]
+   },
+   "items": [
+    {
+     "t": "별찌",
+     "v": "remove",
+     "rule": "A8",
+     "why": "답이 아님 — 문화어",
+     "counter": "백과가 {{문화어|별찌}}로 표시. 표준국어대사전에는 표제어가 없고 방에서 실제로 낸 답이라는 표시(from)도 없음",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9C%A0%EC%84%B1&action=raw",
+     "quote": "{{문화어|류성, 별찌}}"
+    },
+    {
+     "t": "분성",
+     "src": "found",
+     "v": "add",
+     "rule": "A4",
+     "why": "표준국어대사전이 유성의 같은 말(≒)로 적음",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%9C%A0%EC%84%B1",
+     "quote": "≒분성, 비성, 성화, 운성, 유화",
+     "same": "별똥별은 유성을 일상적으로 이르는 말이고 이 말은 유성의 사전 동의어",
+     "counter": "드문 옛말·한자말이며 같은 글자의 다른 낱말이 있을 수 있음. 사전이 같은 말로 밝힌 뜻에서는 빛줄기 그 현상이고 다른 대상을 가리키는 예는 이 뜻에는 없음"
+    },
+    {
+     "t": "비성",
+     "src": "found",
+     "v": "add",
+     "rule": "A4",
+     "why": "표준국어대사전이 유성의 같은 말(≒)로 적음",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%9C%A0%EC%84%B1",
+     "quote": "≒분성, 비성, 성화, 운성, 유화",
+     "same": "별똥별은 유성을 일상적으로 이르는 말이고 이 말은 유성의 사전 동의어",
+     "counter": "드문 옛말·한자말이며 같은 글자의 다른 낱말이 있을 수 있음. 사전이 같은 말로 밝힌 뜻에서는 빛줄기 그 현상이고 다른 대상을 가리키는 예는 이 뜻에는 없음"
+    },
+    {
+     "t": "성화",
+     "src": "found",
+     "v": "add",
+     "rule": "A4",
+     "why": "표준국어대사전이 유성의 같은 말(≒)로 적음",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%9C%A0%EC%84%B1",
+     "quote": "≒분성, 비성, 성화, 운성, 유화",
+     "same": "별똥별은 유성을 일상적으로 이르는 말이고 이 말은 유성의 사전 동의어",
+     "counter": "드문 옛말·한자말이며 같은 글자의 다른 낱말이 있을 수 있음. 사전이 같은 말로 밝힌 뜻에서는 빛줄기 그 현상이고 다른 대상을 가리키는 예는 이 뜻에는 없음"
+    },
+    {
+     "t": "운성",
+     "src": "found",
+     "v": "add",
+     "rule": "A4",
+     "why": "표준국어대사전이 유성의 같은 말(≒)로 적음",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%9C%A0%EC%84%B1",
+     "quote": "≒분성, 비성, 성화, 운성, 유화",
+     "same": "별똥별은 유성을 일상적으로 이르는 말이고 이 말은 유성의 사전 동의어",
+     "counter": "드문 옛말·한자말이며 같은 글자의 다른 낱말이 있을 수 있음. 사전이 같은 말로 밝힌 뜻에서는 빛줄기 그 현상이고 다른 대상을 가리키는 예는 이 뜻에는 없음"
+    },
+    {
+     "t": "유화",
+     "src": "found",
+     "v": "add",
+     "rule": "A4",
+     "why": "표준국어대사전이 유성의 같은 말(≒)로 적음",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%9C%A0%EC%84%B1",
+     "quote": "≒분성, 비성, 성화, 운성, 유화",
+     "same": "별똥별은 유성을 일상적으로 이르는 말이고 이 말은 유성의 사전 동의어",
+     "counter": "드문 옛말·한자말이며 같은 글자의 다른 낱말이 있을 수 있음. 사전이 같은 말로 밝힌 뜻에서는 빛줄기 그 현상이고 다른 대상을 가리키는 예는 이 뜻에는 없음"
+    }
+   ]
+  },
+  {
+   "id": 344,
+   "dig": {
+    "tail": [
+     "주 소행성대"
+    ],
+    "trans": [
+     "아스테로이드 벨트"
+    ],
+    "form": [
+     "소행성 지대",
+     "소행성 고리"
+    ]
+   },
+   "items": [
+    {
+     "t": "아스테로이드 벨트",
+     "v": "reject",
+     "ask": 1,
+     "why": "쓰임 미확인 — 영어 Asteroid belt 의 소리 옮김이나 우리말 이름으로 쓴 사전·백과·기사 대목을 열지 못함",
+     "split": true
+    }
+   ]
+  },
+  {
+   "id": 6870,
+   "dig": {
+    "tail": [
+     "알칼리 금속 원소"
+    ],
+    "trans": [
+     "알칼리족은 사전에 없어 제외"
+    ],
+    "form": [
+     "알칼리금속"
+    ]
+   },
+   "items": []
+  },
+  {
+   "id": 13318,
+   "dig": {
+    "tail": "없음",
+    "trans": [
+     "아스테로이드"
+    ],
+    "form": "없음"
+   },
+   "items": [
+    {
+     "t": "아스테로이드",
+     "v": "reject",
+     "ask": 1,
+     "why": "답이 아님 — 외국 글자: 백과가 소행성을 뜻하는 영어 낱말이라고 적고, 같은 말이 게임·기하 곡선도 가리킴",
+     "split": true
+    }
+   ]
+  },
+  {
+   "id": 1257,
+   "dig": {
+    "tail": [
+     "여든여덟 개"
+    ],
+    "trans": [
+     "팔십팔"
+    ],
+    "form": [
+     "88 개"
+    ]
+   },
+   "items": []
+  },
+  {
+   "id": 759,
+   "dig": {
+    "tail": [
+     "큰곰"
+    ],
+    "trans": [
+     "대웅좌",
+     "우르사 메이저"
+    ],
+    "form": [
+     "큰곰 자리"
+    ]
+   },
+   "items": [
+    {
+     "t": "대웅좌",
+     "src": "found",
+     "v": "add",
+     "rule": "A4",
+     "why": "표준국어대사전이 큰곰자리와 같은 말(=)로 적음",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EB%8C%80%EC%9B%85%EC%A2%8C",
+     "quote": "=큰곰자리.",
+     "same": "큰곰자리의 한자말 이름",
+     "counter": "소웅좌(작은곰자리)와 견줘 봄: 대웅좌는 큰곰자리만 가리킴"
+    }
+   ]
+  },
+  {
+   "id": 12519,
+   "dig": {
+    "tail": [
+     "준금속 원소"
+    ],
+    "trans": [
+     "메탈로이드",
+     "아금속은 사전에 없어 제외"
+    ],
+    "form": [
+     "반금속"
+    ]
+   },
+   "items": [
+    {
+     "t": "반금속",
+     "v": "keep",
+     "why": "표준국어대사전이 금속과 비금속의 중간 성질을 지닌 것으로 풀이해 같은 범위. 띠구조 용어와 겹쳐 권장되지 않을 뿐"
+    }
+   ]
+  },
+  {
+   "id": 1597,
+   "dig": {
+    "tail": [
+     "도시 열섬 효과",
+     "열도"
+    ],
+    "trans": [
+     "히트 아일랜드"
+    ],
+    "form": [
+     "도시 열섬"
+    ]
+   },
+   "items": [
+    {
+     "t": "도시 열섬 효과",
+     "v": "add",
+     "rule": "A3",
+     "why": "백과가 같은 현상을 이 이름으로 씀",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%83%9C%EC%96%91_%EC%97%90%EB%84%88%EC%A7%80&action=raw",
+     "quote": "도시 열섬 효과를 덜어 주는 직접적인 방식은",
+     "same": "이미 받는 열섬효과·도시열섬의 결합꼴",
+     "counter": "온실 효과와 견줘 봄: 다른 현상이며 섞일 말이 아님"
+    },
+    {
+     "t": "히트 아일랜드",
+     "v": "add",
+     "rule": "A4",
+     "why": "표준국어대사전이 열섬과 같은 말로 적음",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%ED%9E%88%ED%8A%B8%20%EC%95%84%EC%9D%BC%EB%9E%9C%EB%93%9C",
+     "quote": "그 모양이 바다에 떠 있는 섬처럼 보이기 때문에 생긴 말이다.=열섬.",
+     "same": "열섬의 영어 소리 옮김으로 사전 표제어",
+     "counter": "열돔 현상과 견줘 봄: 열돔은 고기압에 의한 것이라 다른 말"
+    },
+    {
+     "t": "열도",
+     "src": "found",
+     "v": "add",
+     "rule": "A4",
+     "why": "표준국어대사전이 열섬의 같은 말(≒)로 적음",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%97%B4%EC%84%AC",
+     "quote": "≒열도, 히트 아일랜드.",
+     "same": "열섬의 사전 동의어",
+     "counter": "列島·熱度가 먼저 떠오르는 글자지만 사전이 같은 말로 밝힘"
+    }
+   ]
+  },
+  {
+   "id": 343,
+   "dig": {
+    "tail": [
+     "동주기"
+    ],
+    "trans": [
+     "조석 잠금",
+     "동주기 회전"
+    ],
+    "form": [
+     "조석 고정 현상"
+    ]
+   },
+   "items": [
+    {
+     "t": "조석 잠금",
+     "v": "reject",
+     "ask": 1,
+     "why": "쓰임 미확인 — 백과는 조석 고정·동주기 자전으로 적고, 조석 잠금은 AI 생성 위키 말고는 대목을 찾지 못함",
+     "split": true
+    }
+   ]
+  },
+  {
+   "id": 1515,
+   "dig": {
+    "tail": [
+     "원소족"
+    ],
+    "trans": [
+     "group은 영어라 제외"
+    ],
+    "form": [
+     "족(族)"
+    ]
+   },
+   "items": []
+  },
+  {
+   "id": 7208,
+   "dig": {
+    "tail": [
+     "할로젠족",
+     "할로겐족"
+    ],
+    "trans": [
+     "조염원소"
+    ],
+    "form": [
+     "할로젠 족"
+    ]
+   },
+   "items": [
+    {
+     "t": "할로젠족",
+     "v": "add",
+     "rule": "A2",
+     "why": "표준국어대사전 표제어로 17족의 이름",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%ED%95%A0%EB%A1%9C%EC%A0%A0%EC%A1%B1",
+     "quote": "원소 주기율표 제17족의 이름.=할로겐족.",
+     "same": "질문의 17족 원소 무리 그 자체",
+     "counter": "칼코젠족(16족)과 견줘 봄: 17족만 가리킴"
+    }
+   ]
+  },
+  {
+   "id": 6873,
+   "dig": {
+    "tail": [
+     "갈변화"
+    ],
+    "trans": [
+     "갈색화"
+    ],
+    "form": [
+     "갈색 변화"
+    ]
+   },
+   "items": [
+    {
+     "t": "갈색화",
+     "v": "hold",
+     "why": "사과 건조 논문 제목의 \"갈색화 반응\"만 확인. 제목 쓰임이라 현상의 이름인지 흐림",
+     "url": "https://koreascience.or.kr/article/JAKO199011920149053.page?lang=ko",
+     "quote": "갈색화 반응에 미치는 효과"
+    }
+   ]
+  }
+ ]
+}
