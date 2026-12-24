@@ -1,0 +1,1588 @@
+{
+ "rev": "r4",
+ "batch": "material-03",
+ "cards": [
+  {
+   "id": 5213,
+   "hash": "1a0ecb8a70a5cbe5",
+   "card": {
+    "question": "'비디오 아트의 창시자'로 여겨지는 한국 출신 예술가로, 모니터 1,003대를 쓴 '다다익선'을 만든 사람은 누구일까요?",
+    "answer": "백남준",
+    "also": [],
+    "hint": "1974년 미래 통신을 설명하며 '전자 초고속도로'라는 말을 처음 썼습니다.",
+    "explain": "다다익선의 모니터 수 1,003은 개천절인 10월 3일에서 왔습니다.",
+    "path": "문화·예술 > 미술·화가 > 한국·동양 미술",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "용어를 처음 쓴 이력은 모르는 사람을 이름으로 데려가지 않음",
+       "by": "AB"
+      },
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "1974년 전자 초고속도로",
+       "why": "맞는 사실: 1974년 미래 통신을 설명하며 \"전자 초고속도로\"라는 말을 썼다(처음은 아님)"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "백남준"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "rel",
+     "text": "「다다익선」 1003대",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "「다다익선」 1003대",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8B%A4%EB%8B%A4%EC%9D%B5%EC%84%A0&action=raw",
+       "quote": "1003대의 TV 수상기"
+      }
+     ],
+     "line": {
+      "key": "rel2",
+      "v": "ok",
+      "url": "https://www.nocutnews.co.kr/news/5818109",
+      "quote": "1003대의 CRT(브라운관) 모니터를 탑모양"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "1974년 전자 초고속도로",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1974년 전자 초고속도로",
+       "url": "https://en.wikipedia.org/w/index.php?title=Nam%20June%20Paik&action=raw",
+       "quote": "He is credited with the first use (1974) of the term \"electronic super highway\""
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1974년 전자 초고속도로",
+       "url": "https://en.wikipedia.org/w/index.php?title=Nam_June_Paik&action=raw",
+       "quote": "He is credited with the first use (1974) of the term"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "wrong",
+      "url": "https://en.wikipedia.org/w/index.php?title=Information_superhighway&action=raw",
+      "quote": "The term \"electronic super highway\" was used by RCA engineer James Hillier in 1971",
+      "gist": "백남준이 1974년 'super highway'를 쓴 것은 맞지만 '처음'은 틀림: 1971년 RCA의 제임스 힐리어가 'electronic super highway'를 이미 썼음(1964년 Brotherton 의 'superhighways'도 있음). 영문 백남준 문서의 '처음 사용'과 어긋남"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1003은 개천절",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1003은 개천절",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8B%A4%EB%8B%A4%EC%9D%B5%EC%84%A0&action=raw",
+       "quote": "[[개천절]]을 의미하는 1003대"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://www.nocutnews.co.kr/news/5818109",
+      "quote": "'다다익선'은 개천절(10월 3일)을 의미하는 1003대의 CRT(브라운관) 모니터"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1003대는 개천절",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1003대는 개천절",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8B%A4%EB%8B%A4%EC%9D%B5%EC%84%A0&action=raw",
+       "quote": "을 의미하는 1003대의 TV 수상기"
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "ok",
+      "url": "https://www.nocutnews.co.kr/news/5818109",
+      "quote": "'다다익선'은 개천절(10월 3일)을 의미하는 1003대의 CRT(브라운관) 모니터"
+     }
+    }
+   ]
+  },
+  {
+   "id": 2042,
+   "hash": "b7f181302e08e772",
+   "card": {
+    "question": "「올드보이」로 칸영화제 심사위원대상을 받고, 비공식적인 ‘복수 3부작’으로 알려진 한국 감독은 누구일까요?",
+    "answer": "박찬욱",
+    "also": [
+     "박찬욱 감독"
+    ],
+    "hint": "뱀파이어 영화 「박쥐」도 연출했습니다.",
+    "explain": "박찬욱은 2022년 「헤어질 결심」으로 칸영화제 감독상을 받았습니다.",
+    "path": "문화·예술 > 세계 영화 > 감독",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "both",
+     "issues": [
+      {
+       "key": "voice",
+       "text": "비공식적인 ‘복수 3부작’으로 알려진 한국 감독",
+       "why": "복수 3부작은 영화 묶음인데 감독이 그것으로 알려졌다고 해 주어와 서술이 어긋남",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "hint",
+    "explain"
+   ],
+   "finalAnswers": [
+    "박찬욱",
+    "박찬욱 감독"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "2022년 칸 감독상",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "2022년 칸 감독상",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%95%EC%B0%AC%EC%9A%B1&action=raw",
+       "quote": "[[칸 영화제]] 감독상 (2022년)"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Decision_to_Leave&action=raw",
+      "quote": "where Park Chan-wook won",
+      "gist": "2022년 칸영화제 감독상(Best Director)"
+     }
+    },
+    {
+     "at": "rel",
+     "text": "비공식 복수 3부작",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "비공식 복수 3부작",
+       "url": "https://en.wikipedia.org/w/index.php?title=Park_Chan-wook&action=raw",
+       "quote": "directed a series of films that would become his unofficial"
+      }
+     ],
+     "line": {
+      "key": "rel5",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%95%EC%B0%AC%EC%9A%B1&action=raw",
+      "quote": "이 세 작품은 공식 시리즈는 아니며",
+      "gist": "같은 문장: 복수 3부작"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "2022 칸 감독상",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2022 칸 감독상",
+       "url": "https://en.wikipedia.org/w/index.php?title=Park_Chan-wook&action=raw",
+       "quote": "Best Director]] at the [[2022 Cannes Film Festival]]"
+      }
+     ],
+     "line": {
+      "key": "exp7",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Decision_to_Leave&action=raw",
+      "quote": "where Park Chan-wook won",
+      "gist": "2022년 칸영화제 감독상(Best Director)"
+     }
+    }
+   ]
+  },
+  {
+   "id": 1436,
+   "hash": "2dc53b7c19532f2f",
+   "card": {
+    "question": "흰 바탕의 단순한 아름다움으로 조선의 검소함과 실용을 중시한 유교적 이상을 나타낸 도자기는 무엇일까요?",
+    "answer": "백자",
+    "also": [],
+    "hint": "초기에는 진귀해 궁중에서만 썼으며, 여러 점이 국보로 지정돼 있습니다.",
+    "explain": "경기도 광주의 관요는 조선 백자 생산의 중심이었습니다. 후기에는 푸른 안료로 무늬를 넣은 청화백자가 주류를 이루었습니다.",
+    "path": "문화·예술 > 미술·화가 > 한국·동양 미술",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "궁중 사용과 국보 지정은 청자 같은 다른 도자기에도 맞음",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "백자",
+    "조선백자",
+    "백자기"
+   ],
+   "values": {
+    "addAlso": [
+     "조선백자",
+     "백자기"
+    ]
+   },
+   "known": []
+  },
+  {
+   "id": 9198,
+   "hash": "0639450ae4badcef",
+   "card": {
+    "question": "나가이 고의 만화를 바탕으로 1972년에 일본에서 방영됐고 후지산에서 나는 원소로 만든 거대 로봇이 등장하는 작품은 무엇일까요?",
+    "answer": "마징가 Z",
+    "also": [
+     "마징가 제트",
+     "Mazinger Z"
+    ],
+    "hint": "미국에서는 《트랜저 Z》라는 이름으로 알려졌습니다.",
+    "explain": "작품 속 로봇의 몸체는 후지산에서만 얻을 수 있는 가상의 원소 재패니움으로 만든 합금입니다. 평소 로봇을 숨겨 두는 격납고는 광자력 연구소의 폐수 처리장에 있습니다.",
+    "path": "문화·예술 > 애니메이션 > 일본 애니메이션",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "differ": true,
+     "issues": [
+      {
+       "key": "leak",
+       "text": "",
+       "why": "《트랜저 Z》에 정답의 'Z'가 그대로 들어 있어 이름의 뒤 글자를 알려 준다",
+       "by": "A"
+      },
+      {
+       "key": "story",
+       "text": "",
+       "why": "미국판 이름 '트랜저 Z'는 답을 모르는 사람에게 이어지지 않음. 끝 글자 Z만 겹침",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "마징가 Z",
+    "마징가 제트",
+    "Mazinger Z"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "나가이 고 만화 · 1972년 방영 · 후지산 원소",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "나가이 고 만화 · 1972년 방영 · 후지산 원소",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A7%88%EC%A7%95%EA%B0%80_Z&action=raw",
+       "quote": "일본의 [[후지산]]에서만 채굴할 수 있는 미지의 신원소 재패니움"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "나가이 고 원작 · 1972년 방영 · 후지산의 원소로 만든 거대 로봇",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A7%88%EC%A7%95%EA%B0%80_Z&action=raw",
+       "quote": "후지산]]에서만 채굴할 수 있는 미지의 신원소 재패니움"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Mazinger_Z&action=raw",
+      "quote": "which is forged from a new element (Japanium) mined from a reservoir found only in the sediment of",
+      "gist": "같은 문서: 나가이 고 만화, 1972년 12월 방영, 후지산"
+     }
+    }
+   ]
+  },
+  {
+   "id": 13616,
+   "hash": "888db0e83a378bb0",
+   "card": {
+    "question": "애니메이션 《포켓몬스터》에서 로사와 로이와 나옹이 속한 악당 조직은 무엇일까요?",
+    "answer": "로켓단",
+    "also": [],
+    "hint": "이 삼인방은 끈질기게 지우의 피카츄를 노립니다.",
+    "explain": "게임에서 로켓단은 심각한 범죄 조직으로 그려집니다. 그런데 애니메이션 속 로켓단 삼인방은 갈수록 화려한 로봇을 몰고도 포켓몬을 훔치는 데 번번이 실패해 웃음을 주죠.",
+    "path": "문화·예술 > 애니메이션 > 일본 애니메이션",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "세 사람의 이름이 이미 질문에 있고, 피카츄를 노린다는 말은 악당단의 이름으로 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "로켓단"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 4238,
+   "hash": "d6aa2f87ca2f60be",
+   "card": {
+    "question": "와일 E. 코요테가 로드러너를 잡으려고 로켓 스케이트나 폭약을 주문하는 가상의 회사는 어디일까요?",
+    "answer": "애크미",
+    "also": [
+     "아크메",
+     "ACME",
+     "애크미 코퍼레이션",
+     "애크미사",
+     "아크메사",
+     "Acme Corporation"
+    ],
+    "hint": "제품이 가장 나쁜 순간에 망가지거나 거꾸로 터지곤 합니다.",
+    "explain": "척 존스는 당시 만화에 이 이름이 쓰인 까닭으로 업종별 전화번호부의 앞에 오는 이름이라는 점을 설명했습니다.",
+    "path": "문화·예술 > 애니메이션 > 서양 TV 애니메이션",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "제품이 망가진다는 뒷이야기는 회사 이름을 떠올리게 하지 않는다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "both",
+     "issues": [
+      {
+       "key": "voice",
+       "text": "이름이 쓰인 까닭으로 업종별 전화번호부의 앞에 오는 이름이라는 점을 설명했습니다",
+       "why": "'까닭으로 ~라는 점을 설명' 꼴이 번역 투로 겹쳐 읽힘",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "애크미",
+    "아크메",
+    "ACME",
+    "애크미 코퍼레이션",
+    "애크미사",
+    "아크메사",
+    "Acme Corporation"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "가장 나쁜 순간에 고장",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "가장 나쁜 순간에 고장",
+       "url": "https://en.wikipedia.org/w/index.php?title=Acme_Corporation&action=raw",
+       "quote": "fail or backfire catastrophically at the worst possible times"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://www.theringer.com/2026/08/27/movies/coyote-vs-acme-oral-history-shelved-warner-bros-looney-tunes",
+      "quote": "machines that always fail him when he needs them most"
+     }
+    }
+   ]
+  },
+  {
+   "id": 4625,
+   "hash": "6cc832183bce29ac",
+   "card": {
+    "question": "영화 '8 마일'의 사운드트랙에 실려, 힙합 곡 최초로 아카데미 주제가상을 받은 에미넴의 노래는 무엇일까요?",
+    "answer": "Lose Yourself",
+    "also": [
+     "루즈 유어셀프"
+    ],
+    "hint": "가수가 촬영 쉬는 시간에 세트에서 썼으며, 가사를 적은 종이가 영화 속 버스 장면에 등장합니다.",
+    "explain": "에미넴은 수상으로부터 17년 뒤인 2020년 아카데미 시상식에서 이 곡을 깜짝 공연했습니다.",
+    "path": "문화·예술 > 팝·록 음악 > 2000년대 이후",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "촬영장에서 쓴 일화와 소품 장면은 곡 제목으로 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "Lose Yourself",
+    "루즈 유어셀프"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "q",
+     "text": "8 마일 · 힙합 최초 주제가상",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "8 마일 · 힙합 최초 주제가상",
+       "url": "https://en.wikipedia.org/w/index.php?title=Lose_Yourself&action=raw",
+       "quote": "was the first hip-hop song to win the [[Academy Award for Best Original Song]]"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://www.grammy.com/news/eminem-performs-lose-yourself-2020-oscars/",
+      "quote": "The 2002 Eminem track was the first hip-hop song to win the Academy Award for Best Original Song"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "2020년 깜짝 공연",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "2020년 깜짝 공연",
+       "url": "https://en.wikipedia.org/w/index.php?title=Lose_Yourself&action=raw",
+       "quote": "Eminem performed the song as a surprise at the [[92nd Academy Awards]] on February 9, 2020"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://www.rollingstone.com/movies/movie-news/eminem-2020-oscars-lose-yourself-949989",
+      "quote": "Eminem Makes Surprise Appearance at 2020 Oscars"
+     }
+    },
+    {
+     "at": "q",
+     "text": "8 마일 사운드트랙 · 힙합 곡 최초 아카데미 주제가상",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "8 마일 사운드트랙 · 힙합 곡 최초 아카데미 주제가상",
+       "url": "https://en.wikipedia.org/w/index.php?title=Lose_Yourself&action=raw",
+       "quote": "\"Lose Yourself\" was the first hip-hop song to win the [[Academy Award for Best Original Song]]"
+      }
+     ],
+     "line": {
+      "key": "q5",
+      "v": "ok",
+      "url": "https://www.grammy.com/news/eminem-performs-lose-yourself-2020-oscars/",
+      "quote": "making it the first-ever hip-hop track to receive the award"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "17년 뒤 2020년 시상식 깜짝 공연",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "17년 뒤 2020년 시상식 깜짝 공연",
+       "url": "https://en.wikipedia.org/w/index.php?title=Lose_Yourself&action=raw",
+       "quote": "Eminem would later perform verses 1 and 3 of the uncensored song at a special performance"
+      }
+     ],
+     "line": {
+      "key": "exp8",
+      "v": "ok",
+      "url": "https://www.grammy.com/news/eminem-performs-lose-yourself-2020-oscars/",
+      "quote": "Last night's performance comes 17 years after the song accomplished the historic feat"
+     }
+    }
+   ]
+  },
+  {
+   "id": 5207,
+   "hash": "2635944cb1a3cdc1",
+   "card": {
+    "question": "말썽꾸러기 여자아이와 서커스에서 은퇴한 불곰의 소동을 그린 러시아 TV 애니메이션은 무엇일까요?",
+    "answer": "마샤와 곰",
+    "also": [],
+    "hint": "2009년 처음 방영됐으며, 'Recipe for Disaster' 편이 유튜브에서 가장 많이 본 애니메이션 영상으로 기네스 기록에 올랐습니다.",
+    "explain": "올레크 쿠조브코프는 1990년대 휴가 중 바닷가에서 본 어린 여자아이에게서 작품을 떠올렸다고 합니다.",
+    "path": "문화·예술 > 애니메이션 > 유럽 애니메이션",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "방영 연도와 조회수 기록, 영어 편 제목은 작품 이름으로 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "마샤와 곰"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "1990년대 휴가 중 바닷가의 여자아이에게서 착안",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1990년대 휴가 중 바닷가의 여자아이에게서 착안",
+       "url": "https://en.wikipedia.org/w/index.php?title=Masha_and_the_Bear&action=raw",
+       "quote": "In the 1990s, the project's artistic director, Oleg Kuzovkov, was on holiday when he saw a little girl on the beach."
+      }
+     ],
+     "line": {
+      "key": "exp8",
+      "v": "ok",
+      "url": "https://ru.wikipedia.org/w/index.php?title=%D0%9C%D0%B0%D1%88%D0%B0_%D0%B8_%D0%9C%D0%B5%D0%B4%D0%B2%D0%B5%D0%B4%D1%8C&action=raw",
+      "quote": "зародилась в 1996 году, когда он, отдыхая на пляже в Крыму, увидел озорную девочку"
+     }
+    }
+   ]
+  },
+  {
+   "id": 11624,
+   "hash": "807f6dc8e73b7785",
+   "card": {
+    "question": "자기만의 비밀 연구 공간을 가진 천재 꼬마 과학자와 누나 디디가 나오는 카툰 네트워크 애니메이션은 무엇일까요?",
+    "answer": "덱스터의 실험실",
+    "also": [
+     "덱스터스 래버러토리",
+     "Dexter's Laboratory",
+     "덱스터의 연구실"
+    ],
+    "hint": "첫 방영 당시 닐슨 집계에서 시청자 1,200만 명을 기록했습니다.",
+    "explain": "덱스터의 실험실은 창작자 겐디 타르타코브스키가 캘리포니아 예술대학에 다닐 때 만든 작품들을 바탕으로 했습니다.",
+    "path": "문화·예술 > 애니메이션 > 서양 TV 애니메이션",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "미국 시청자 수는 제목을 떠올리게 하지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "덱스터의 실험실",
+    "덱스터스 래버러토리",
+    "Dexter's Laboratory",
+    "덱스터의 연구실"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "닐슨 1,200만",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "닐슨 1,200만",
+       "url": "https://en.wikipedia.org/w/index.php?title=Dexter's_Laboratory&action=raw",
+       "quote": "3.5 [[Nielsen Media Research|Nielsen]] rating with a delivery of 12 million viewers"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "첫 방영 닐슨 집계 1,200만 명",
+       "url": "https://en.wikipedia.org/w/index.php?title=Dexter's_Laboratory&action=raw",
+       "quote": "garnered a 3.5 [[Nielsen Media Research|Nielsen]] rating with a delivery of 12 million viewers"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "single",
+      "gist": "겐디 타르타코브스키 영문 위키, 국문 위키, Den of Geek, ComicBook, 웹 검색 두 번을 봄. 1,200만 명은 영문 위키와 그것을 옮긴 팬 위키에만 있음"
+     }
+    }
+   ]
+  },
+  {
+   "id": 8254,
+   "hash": "e08f0f74013daa63",
+   "card": {
+    "question": "🚂😊🔵🚃 — 이모지가 나타내는 TV 만화는?",
+    "answer": "토마스와 친구들",
+    "also": [
+     "토마스",
+     "토마스 기차",
+     "Thomas & Friends",
+     "Thomas the Tank Engine",
+     "토머스 기차"
+    ],
+    "hint": "1984년 시작, 얼굴 있는 파란 증기기관차 이야기",
+    "explain": "이모지: 기관차 · 표정 · 파란 몸 · 객차",
+    "path": "문화·예술 > 애니메이션 > 서양 TV 애니메이션",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "얼굴 있는 파란 증기기관차는 이모지 🚂😊🔵을 말로 옮긴 것이고 연도만 더해짐",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "토마스와 친구들",
+    "토마스",
+    "토마스 기차",
+    "Thomas & Friends",
+    "Thomas the Tank Engine",
+    "토머스 기차",
+    "토머스와 친구들",
+    "꼬마기관차 토마스와 친구들"
+   ],
+   "values": {
+    "addAlso": [
+     "토머스와 친구들",
+     "꼬마기관차 토마스와 친구들"
+    ]
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "1984년 시작",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1984년 시작",
+       "url": "https://en.wikipedia.org/w/index.php?title=Thomas_%26_Friends&action=raw",
+       "quote": "''Thomas & Friends'' premiered on [[ITV (network)|ITV]] on 9 October 1984"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1984년 시작",
+       "url": "https://en.wikipedia.org/w/index.php?title=Thomas_%26_Friends&action=raw",
+       "quote": "| first_aired          = {{Start date|1984|10|9|df=y}}"
+      }
+     ],
+     "line": {
+      "key": "hint1",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%86%A0%EB%A7%88%EC%8A%A4%EC%99%80_%EC%B9%9C%EA%B5%AC%EB%93%A4&action=raw",
+      "quote": "[[영국]]의 어린이 텔레비전 시리즈로 [[1984년]]부터 [[2021년]]까지"
+     }
+    }
+   ]
+  },
+  {
+   "id": 12171,
+   "hash": "d1e5ec807e6d8162",
+   "card": {
+    "question": "반 고흐가 그리던 기법대로 화면을 한 장씩 캔버스에 유화로 그린 장편 애니메이션은 무엇일까요?",
+    "answer": "러빙 빈센트",
+    "also": [
+     "Loving Vincent"
+    ],
+    "hint": "제작은 실제 배우가 초록 배경 앞에서 연기하는 장면을 찍는 일부터 시작했습니다.",
+    "explain": "러빙 빈센트의 화가들은 그림을 촬영한 뒤 같은 캔버스에 다음 그림을 덧칠하곤 했습니다. 그렇게 약 6만 5천 장을 그렸지만 남은 그림은 1천 장입니다.",
+    "path": "문화·예술 > 애니메이션 > 유럽 애니메이션",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "제작 순서 이야기는 영화 제목으로 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "러빙 빈센트",
+    "Loving Vincent"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "덧칠 · 남은 1천 장",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "덧칠 · 남은 1천 장",
+       "url": "https://en.wikipedia.org/w/index.php?title=Loving_Vincent&action=raw",
+       "quote": "only 1,000 of the total 65,000 paintings produced during the course of the project survived"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "single",
+      "gist": "국문 위키, No Film School, The Conversation, NPR, 반 고흐 미술관, 영화 공식 사이트를 보고 웹 검색 두 번. 6만 5천 프레임과 덧칠 방식은 나오나 '1천 장만 남음'은 다른 문서에서 못 찾음"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "덧칠해 6만 5천 장 중 1천 장만 남음",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "덧칠해 6만 5천 장 중 1천 장만 남음",
+       "url": "https://en.wikipedia.org/w/index.php?title=Loving_Vincent&action=raw",
+       "quote": "only 1,000 of the total 65,000 paintings produced during the course of the project survived"
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "single",
+      "gist": "위와 같음. '6만 5천 장 중 1천 장만 남음'은 영문 위키 밖에서 못 찾음"
+     }
+    }
+   ]
+  },
+  {
+   "id": 4722,
+   "hash": "cc52c52719e55ae3",
+   "card": {
+    "question": "몸에 첨단 장치를 단 덜렁이 주인공을 조카 페니와 개 브레인이 돕는 TV 애니메이션은 무엇일까요?",
+    "answer": "형사 가제트",
+    "also": [
+     "가제트 형사",
+     "인스펙터 가젯",
+     "가젯 형사",
+     "형사 가젯",
+     "인스펙터 가제트",
+     "Inspector Gadget"
+    ],
+    "hint": "처음 목소리를 맡은 돈 애덤스는 『겟 스마트』의 맥스웰 스마트를 연기했습니다.",
+    "explain": "이 인물은 피터 셀러스가 연기한 클루조 경감과도 닮았습니다. 애니메이션은 1999년 실사 영화로 만들어졌습니다.",
+    "path": "문화·예술 > 애니메이션 > 서양 TV 애니메이션",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "원판 성우와 그가 맡았던 미국 드라마 인물은 답을 모르는 사람에게 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "형사 가제트",
+    "가제트 형사",
+    "인스펙터 가젯",
+    "가젯 형사",
+    "형사 가젯",
+    "인스펙터 가제트",
+    "Inspector Gadget"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "돈 애덤스 · 맥스웰 스마트",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "돈 애덤스 · 맥스웰 스마트",
+       "url": "https://en.wikipedia.org/w/index.php?title=Inspector_Gadget&action=raw",
+       "quote": "[[Get Smart#Characters|Maxwell Smart]] (also portrayed by Don Adams)"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "돈 애덤스가 처음 목소리를 맡고 맥스웰 스마트를 연기",
+       "url": "https://en.wikipedia.org/w/index.php?title=Inspector_Gadget&action=raw",
+       "quote": "In many ways Gadget was reminiscent of [[Get Smart#Characters|Maxwell Smart]] (also portrayed by Don Adams)"
+      }
+     ],
+     "line": {
+      "key": "hint4",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Don_Adams&action=raw",
+      "quote": "Adams had been [[Typecasting|typecast]] as Maxwell Smart…success as the voice of the titular protagonist in the series ''[[Inspector Gadget (1983 TV series)|Inspector Gadget]]''"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1999년 실사 영화",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1999년 실사 영화",
+       "url": "https://en.wikipedia.org/w/index.php?title=Inspector_Gadget&action=raw",
+       "quote": "''[[Inspector Gadget (film)|Inspector Gadget]]'' (1999)"
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%98%95%EC%82%AC_%EA%B0%80%EC%A0%9C%ED%8A%B8&action=raw",
+      "quote": "[[형사 가제트 (영화)]] (1999년)"
+     }
+    }
+   ]
+  },
+  {
+   "id": 6381,
+   "hash": "48240ae0d7126199",
+   "card": {
+    "question": "「행운의 대나무」라는 이름으로 팔리지만 실제로는 드라세나에 속하며 대나무처럼 생긴 실내 화초는 무엇일까요?",
+    "answer": "개운죽",
+    "also": [
+     "럭키뱀부",
+     "럭키 밤부"
+    ],
+    "hint": "중앙아프리카 원산이며 줄기가 유연해 휘어진 모양으로 기를 수 있습니다.",
+    "explain": "학명은 독일계 영국인 정원사 헨리 잔데르의 이름에서 따왔습니다.",
+    "path": "생활·상식 > 반려동물·원예 > 화초·원예",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "해설 전체가 카드에 나오지도 않은 학명의 유래 한 줄이라 개운죽이 어떤 식물인지·이름의 뜻에 새로 보태는 것이 없음",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "개운죽",
+    "럭키뱀부",
+    "럭키 밤부",
+    "드라세나 산데리아나",
+    "드라카에나 산데리아나"
+   ],
+   "values": {
+    "addAlso": [
+     "드라세나 산데리아나",
+     "드라카에나 산데리아나"
+    ]
+   },
+   "known": []
+  },
+  {
+   "id": 5323,
+   "hash": "9ba6356a981c3b89",
+   "card": {
+    "question": "거르지 않아 뿌연 벨기에식 밀맥주 상표로, 중세부터 흰 맥주로 이름난 마을의 이름을 딴 것은 무엇일까요?",
+    "answer": "호가든",
+    "also": [
+     "후하르던"
+    ],
+    "hint": "고수와 말린 퀴라소 오렌지 껍질을 넣어 빚습니다.",
+    "explain": "이 맥주를 되살린 피에르 셀리스는 양조장 옆에서 자란 우유 배달부였습니다. 1985년 양조장에 불이 나자 인터브루가 재건 자금을 빌려줬습니다.",
+    "path": "생활·상식 > 술·음료 > 맥주",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "되살린 사람의 내력과 화재 뒤 자금 이야기뿐이고 정답 맥주에 대해 새로 얻는 것이 적으며 이야기가 맺어지지 않음",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "호가든",
+    "후하르던",
+    "Hoegaarden"
+   ],
+   "values": {
+    "addAlso": [
+     "Hoegaarden"
+    ]
+   },
+   "known": [
+    {
+     "at": "exp",
+     "text": "1985년 화재 뒤 인터브루가 재건 자금을 빌려줌",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1985년 화재 뒤 인터브루가 재건 자금을 빌려줌",
+       "url": "https://en.wikipedia.org/w/index.php?title=Hoegaarden%20Brewery&action=raw",
+       "quote": "Interbrew lent money for the purchase of other buildings to rebuild the brewery."
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1985 화재 뒤 인터브루 자금",
+       "url": "https://en.wikipedia.org/w/index.php?title=Hoegaarden_Brewery&action=raw",
+       "quote": "Interbrew lent money for the purchase of other buildings"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "single",
+      "gist": "beerandbrewing·Punch·Morning Advertiser·Protz·Lawyers, Guns & Money·영문 위키(Pierre Celis)를 봄. 화재 뒤 인터브루가 재건을 도왔다(자금·지분)는 것은 여러 곳에 있으나 '빌려줬다'고 적은 다른 문서는 못 찾음. Celis 문서는 회사를 인터브루에 팔 수밖에 없었다고 적음"
+     }
+    }
+   ]
+  },
+  {
+   "id": 6230,
+   "hash": "20b72e9e44f84bed",
+   "card": {
+    "question": "경북 안동에서 집집이 빚어 전해 온 술로 소주고리를 얹어 증류하는 전통주는 무엇일까요?",
+    "answer": "안동소주",
+    "also": [],
+    "hint": "1987년 제조 비법이 무형문화재로 지정됐고 조옥화가 기능보유자로 인정됐습니다.",
+    "explain": "1962년 주세법 개정으로 순곡소주 생산이 금지되며 생산이 끊겼습니다. 1990년 민속주로 다시 생산하고 판매했습니다.",
+    "path": "생활·상식 > 술·음료 > 전통주",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "both",
+     "issues": [
+      {
+       "key": "Q9",
+       "text": "",
+       "why": "질문의 지명에 그 안에 있는 소주라는 글자를 붙이면 답이 됨 / 모자란 단서: 답의 글자를 질문에 쓰지 않는 단서 / 안동 + 소주고리 → 안동소주",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "지정 연도와 보유자 이름은 답을 모르는 사람에게 이어지지 않음",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "explain"
+   ],
+   "finalAnswers": [
+    "안동소주"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "1987년 무형문화재 지정 · 조옥화 기능보유자",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1987년 무형문화재 지정 · 조옥화 기능보유자",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%88%EB%8F%99%EC%86%8C%EC%A3%BC&action=raw",
+       "quote": "조옥화씨가 기능보유자로 인정되면서 1990년 민속주로"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://www.imaeil.com/page/view/2021010115474049938",
+      "quote": "안동소주를 옛 방식 그대로 재현한 조옥화씨는 1987년 경상북도 무형문화재 제12호로 지정됐다",
+      "gist": "한국민족문화대백과는 지정은 1987년, 조옥화의 보유자 지정은 2000년이라고 적음. 매일신문·세계일보는 1987년"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1962년 주세법 개정으로 생산 중단",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1962년 주세법 개정으로 생산 중단",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%88%EB%8F%99%EC%86%8C%EC%A3%BC&action=raw",
+       "quote": "1962년 주세법 개정으로 순곡소주 생산이 금지되어 생산이 중단되었다"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0034630",
+      "quote": "1962년 주세법 개정 등으로 순곡주의 생산이 금지되면서 명맥을 잃어가던 안동소주"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1990년 민속주로 다시 생산 판매",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1990년 민속주로 다시 생산 판매",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%88%EB%8F%99%EC%86%8C%EC%A3%BC&action=raw",
+       "quote": "1990년 민속주로 생산과 판매가 다시 이루어졌다"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://m.seoul.co.kr/news/2004/02/20/20040220059001",
+      "quote": "1990년 9월.그때 처음으로 안동소주 제조면허를 받아 빚기 시작했다"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "1987 무형문화재·조옥화",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1987 무형문화재·조옥화",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%88%EB%8F%99%EC%86%8C%EC%A3%BC&action=raw",
+       "quote": "안동소주 제조비법이 무형문화재로 지정되고 조옥화씨가 기능보유자로"
+      }
+     ],
+     "line": {
+      "key": "hint7",
+      "v": "ok",
+      "url": "https://www.imaeil.com/page/view/2021010115474049938",
+      "quote": "조옥화씨는 1987년 경상북도 무형문화재 제12호로 지정됐다",
+      "gist": "대백과는 보유자 지정을 2000년으로 적음"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1962 생산 금지",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1962 생산 금지",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%88%EB%8F%99%EC%86%8C%EC%A3%BC&action=raw",
+       "quote": "1962년 주세법 개정으로 순곡소주 생산이 금지되어 생산이 중단되었다"
+      }
+     ],
+     "line": {
+      "key": "exp8",
+      "v": "ok",
+      "url": "https://encykorea.aks.ac.kr/Article/E0034630",
+      "quote": "1962년 주세법 개정 등으로 순곡주의 생산이 금지되면서"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1990 재생산",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1990 재생산",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%88%EB%8F%99%EC%86%8C%EC%A3%BC&action=raw",
+       "quote": "1990년 민속주로 생산과 판매가 다시 이루어졌다"
+      }
+     ],
+     "line": {
+      "key": "exp9",
+      "v": "ok",
+      "url": "https://m.seoul.co.kr/news/2004/02/20/20040220059001",
+      "quote": "1990년 9월.그때 처음으로 안동소주 제조면허를 받아 빚기 시작했다"
+     }
+    }
+   ]
+  },
+  {
+   "id": 3534,
+   "hash": "39800a83ce9ad104",
+   "card": {
+    "question": "2021년 ‘빚기’ 문화가 국가무형문화재로 지정됐으며, 쌀이나 밀에 누룩을 넣어 발효하는 전통주는 무엇일까요?",
+    "answer": "막걸리",
+    "also": [
+     "탁주"
+    ],
+    "hint": "농사일을 할 때 마셨다고 해서 ‘농주’라고도 합니다.",
+    "explain": "막걸리 빚기는 온 국민이 전승하고 누리는 문화라는 점에서 특정 보유자나 보유단체를 인정하지 않았습니다. 김치 담그기나 장 담그기와 같은 방식입니다.",
+    "path": "생활·상식 > 술·음료 > 전통주",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "voice",
+       "text": "막걸리 빚기는 온 국민이 전승하고 누리는 문화라는 점에서 특정 보유자나 보유단체를 인정하지 않았습니다",
+       "why": "주어 ‘막걸리 빚기는’과 서술어 ‘인정하지 않았습니다’가 어긋남",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "막걸리",
+    "탁주",
+    "탁배기"
+   ],
+   "values": {
+    "addAlso": [
+     "탁배기"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "2021년 막걸리 빚기 국가무형문화재 지정",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "2021년 막걸리 빚기 국가무형문화재 지정",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A7%89%EA%B1%B8%EB%A6%AC&action=raw",
+       "quote": "국가무형문화재]] 신규 종목으로 지정했는데"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://v.daum.net/v/20210615113559132",
+      "quote": "‘막걸리 빚기’를 신규 국가무형문화재로 지정 하였다"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "특정 보유자나 보유단체를 인정하지 않음",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "특정 보유자나 보유단체를 인정하지 않음"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://v.daum.net/v/20210615113559132",
+      "quote": "특정 보유자나 보유단체는 인정하지 않았다"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "김치 담그기·장 담그기와 같은 방식",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "김치 담그기·장 담그기와 같은 방식"
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "보유자 미인정·김치 장 담그기와 같은 방식"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://v.daum.net/v/20210615113559132",
+      "quote": "이미 지정된 ‘김치 담그기’, ‘장 담그기’ 등과 같이 특정 보유자나 보유단체는 인정하지 않았다"
+     }
+    },
+    {
+     "at": "q",
+     "text": "2021 막걸리 빚기 지정",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2021 막걸리 빚기 지정",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A7%89%EA%B1%B8%EB%A6%AC&action=raw",
+       "quote": "신규 종목으로 지정했는데, 국민의 제안을"
+      }
+     ],
+     "line": {
+      "key": "q6",
+      "v": "ok",
+      "url": "https://v.daum.net/v/20210615113559132",
+      "quote": "‘막걸리 빚기’를 신규 국가무형문화재로 지정 하였다"
+     }
+    }
+   ]
+  },
+  {
+   "id": 9021,
+   "hash": "08643d03ab45cc65",
+   "card": {
+    "question": "종이로 만들어 한 번 쓰고 버리도록 한 음료 용기는 무엇일까요?",
+    "answer": "종이컵",
+    "also": [],
+    "hint": "두 개의 밑바닥에 구멍을 내고 실로 이으면, 한쪽에서 속삭이는 말을 다른 쪽에서 듣는 장난감 전화기가 됩니다.",
+    "explain": "20세기 초에는 학교 수도꼭지나 기차의 물통 곁에 여러 사람이 함께 쓰는 잔이 있었습니다. 보스턴의 발명가 로런스 루엘런은 공유한 잔으로 세균이 퍼질까 걱정했습니다. 그가 1907년에 만든 일회용 컵 제품은 처음에 ‘헬스 컵’으로 불렸습니다.",
+    "path": "생활·상식 > 생활 규칙·안전 > 재난·안전 수칙",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "Q9",
+       "by": "arb",
+       "text": "종이로 만들어 한 번 쓰고 버리도록 한 음료 용기",
+       "why": "재료 「종이」에 갈래말 컵만 붙이면 답이 됨. 게다가 우유갑도 종이로 만들어 한 번 쓰고 버리는 음료 용기라 원문의 조건을 모두 채우는데, 이를 막는 구절이 없음 / 보탤 것: 「종이로 만들어」를 덜고, 여럿이 함께 쓰던 잔의 위생 문제로 1907년에 나온 일회용품이라는 해설 속 사실을 단서로 쓴다. 우유갑이 걸리지 않게 따라 마시는 잔이라는 점도 드러낸다"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "hint",
+    "explain"
+   ],
+   "finalAnswers": [
+    "종이컵",
+    "종이잔"
+   ],
+   "values": {
+    "cat": "기술·의학 > 발명·발견 > 20세기 이후 발명",
+    "addAlso": [
+     "종이잔"
+    ]
+   },
+   "known": [
+    {
+     "at": "exp",
+     "text": "처음 이름은 헬스 컵",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "처음 이름은 헬스 컵",
+       "url": "https://en.wikipedia.org/w/index.php?title=Paper%20cup&action=raw",
+       "quote": "The Dixie Cup was first called \"Health Kup\""
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "헬스 컵",
+       "url": "https://en.wikipedia.org/w/index.php?title=Paper_cup&action=raw",
+       "quote": "The Dixie Cup was first called \"Health Kup\""
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "ok",
+      "url": "https://sites.lafayette.edu/dixieexhibit/1910s/",
+      "quote": "In 1912, the cup began to be called the Health Kup and about 1919 the Health Kup became the Dixie Cup",
+      "gist": "이 전시 글은 Health Kup 이라는 이름을 1912년부터로 적음"
+     }
+    }
+   ]
+  },
+  {
+   "id": 9188,
+   "hash": "7c43a8ddf7ac8168",
+   "card": {
+    "question": "물고기를 기르는 수조의 물을 가져다 흙 없이 식물을 재배하는 데 쓰고 그 물을 순환시키는 생산 방식은 무엇일까요?",
+    "answer": "아쿠아포닉스",
+    "also": [
+     "아쿠아포닉"
+    ],
+    "hint": "함께 기르는 물고기로는 틸라피아나 잉어, 금붕어가 흔합니다.",
+    "explain": "수조의 찌꺼기는 미생물을 거치며 식물이 흡수할 수 있는 양분으로 바뀝니다. 식물은 그 물에서 물고기에게 해로운 암모니아나 그 부산물을 걸러 냅니다. 식물을 지난 물은 다시 물고기 수조로 돌아갑니다.",
+    "path": "생활·상식 > 반려동물·원예 > 화초·원예",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "differ": true,
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "물고기 종류는 양식·어항에도 두루 맞아 이름으로 이어지지 않음",
+       "by": "A"
+      },
+      {
+       "key": "story",
+       "text": "",
+       "why": "함께 기르는 어종 목록은 이름으로 이어지지 않음",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "아쿠아포닉스",
+    "아쿠아포닉"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 9737,
+   "hash": "be6d57c3d3c8e2a8",
+   "card": {
+    "question": "스페인에서 적포도주에 얇게 썬 과일과 감미료를 넣어 만드는 음료는 무엇일까요?",
+    "answer": "상그리아",
+    "also": [
+     "샹그리아"
+    ],
+    "hint": "포르투갈에서는 백포도주나 탄산이 있는 포도주로 만든 것도 흔합니다.",
+    "explain": "적포도주를 넣은 상그리아는 색이 붉습니다. 이름에도 붉은빛을 연상시키는 뜻이 숨어 있죠. 스페인어와 포르투갈어에서 ‘상그리아’는 피를 빼는 행위를 뜻하기도 합니다.",
+    "path": "생활·상식 > 술·음료 > 와인",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "포르투갈의 변형 이야기는 이름을 모르는 사람을 답으로 데려가지 않음",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "상그리아",
+    "샹그리아"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 3536,
+   "hash": "b0a7da8674643038",
+   "card": {
+    "question": "경기도에서 유래한 쌀 술로, 삭은 밥알이 술 위에 떠 있어 '부의주'라고도 부르는 전통주는 무엇일까요?",
+    "answer": "동동주",
+    "also": [],
+    "hint": "멥쌀이나 찹쌀에 누룩을 넣어 빚습니다.",
+    "explain": "'짚가리술'이라는 별칭도 있습니다. 집에서 술 빚기를 단속하던 시절 짚가리를 덮어 숨긴 데서 왔다고 합니다.",
+    "path": "생활·상식 > 술·음료 > 전통주",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "쌀과 누룩은 거의 모든 전통주에 맞음",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "동동주",
+    "짚가리술"
+   ],
+   "values": {
+    "addAlso": [
+     "짚가리술"
+    ]
+   },
+   "known": []
+  }
+ ]
+}

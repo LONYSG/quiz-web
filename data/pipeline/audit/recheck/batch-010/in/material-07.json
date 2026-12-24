@@ -1,0 +1,1449 @@
+{
+ "rev": "r4",
+ "batch": "material-07",
+ "cards": [
+  {
+   "id": 8622,
+   "hash": "4e0e7278252aaf2d",
+   "card": {
+    "question": "🗽🔥🌉 — 이모지가 나타내는 나라·도시·명소는?",
+    "answer": "자유의 여신상",
+    "also": [],
+    "hint": "미국 뉴욕 항구의 횃불 든 거대 동상",
+    "explain": "이모지: 동상 · 횃불 · 항구의 다리",
+    "path": "인문·사회 > 세계 지리·국가·수도 > 랜드마크·지형",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "범위",
+       "by": "arb",
+       "text": "",
+       "why": "묻는 말을 \"명소(기념물)는?\"처럼 하나로 좁혀 도시 답을 막는다."
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "hint",
+    "explain"
+   ],
+   "finalAnswers": [
+    "자유의 여신상"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 10435,
+   "hash": "dc6f3e921125417b",
+   "card": {
+    "question": "남미에서 프랑스 수도에 빗대어 불리는 아르헨티나의 수도는 어디일까요?",
+    "answer": "부에노스아이레스",
+    "also": [
+     "남미의 파리"
+    ],
+    "hint": "아르헨티나에서 규모가 가장 큰 도시입니다.",
+    "explain": "부에노스아이레스는 지리적으로 남미에 있지만 도시 문화는 유럽의 영향을 강하게 받았습니다.",
+    "path": "인문·사회 > 세계 지리·국가·수도 > 도시 별칭",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "가장 큰 도시라는 말은 대부분의 수도에 맞고 질문에 새 길을 더하지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "부에노스아이레스"
+   ],
+   "values": {
+    "removeAlso": [
+     "남미의 파리"
+    ]
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "가장 큰 도시",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "가장 큰 도시",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B6%80%EC%97%90%EB%85%B8%EC%8A%A4%EC%95%84%EC%9D%B4%EB%A0%88%EC%8A%A4&action=raw",
+       "quote": "[[수도]]이며 가장 큰 도시이다"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Argentina&action=raw",
+      "quote": "which is the federal capital and [[List of cities in Argentina by population|largest city]] of the nation, [[Buenos Aires]]."
+     }
+    },
+    {
+     "at": "hint",
+     "text": "아르헨티나 최대 도시",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "아르헨티나 최대 도시",
+       "url": "https://en.wikipedia.org/w/index.php?title=Argentina&action=raw",
+       "quote": "[[List of cities in Argentina by population|largest city]] of the nation"
+      }
+     ],
+     "line": {
+      "key": "hint5",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B6%80%EC%97%90%EB%85%B8%EC%8A%A4%EC%95%84%EC%9D%B4%EB%A0%88%EC%8A%A4&action=raw",
+      "quote": "[[아르헨티나]]의 [[수도]]이며 가장 큰 도시이다."
+     }
+    }
+   ]
+  },
+  {
+   "id": 8913,
+   "hash": "d2398f2047fdca4f",
+   "card": {
+    "question": "채권자에게 빚을 갚지 못한 사람이나 법인이 빚의 일부나 전부를 정리할 수 있도록 밟는 법적 절차는 무엇일까요?",
+    "answer": "파산",
+    "also": [
+     "파산 절차"
+    ],
+    "hint": "영어 이름의 뿌리는 글자 그대로 ‘부서진 은행’을 뜻하는 이탈리아어입니다.",
+    "explain": "영어 이름과 관련해 실제로 탁자를 부수는 의식이 있었다는 이야기가 전해집니다. 다만 그런 의식이 실제로 존재했는지는 의심을 받고 있습니다.",
+    "path": "인문·사회 > 경제·금융 상식 > 기업·경영 용어",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "both",
+     "issues": [
+      {
+       "key": "Q3",
+       "text": "",
+       "why": "빚 일부·전부 정리는 회생에도 맞는다 / 모자란 단서: 재산을 나눠 갚고 정리한다는, 회생과 가르는 단서",
+       "by": "AB"
+      },
+      {
+       "key": "범위",
+       "by": "arb",
+       "text": "",
+       "why": "남은 재산을 모두 모아 돈으로 바꾸고 채권자들에게 공평하게 나눠 주는 절차라는 점을 넣어, 벌면서 갚아 나가는 회생을 막는다."
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "hint",
+    "explain"
+   ],
+   "finalAnswers": [
+    "파산",
+    "파산 절차"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 8029,
+   "hash": "ad8bf08a89e2ff44",
+   "card": {
+    "question": "🐍👩🗿👁️ — 이모지가 나타내는 세계 명작 동화·고전은?",
+    "answer": "메두사",
+    "also": [
+     "메두사 신화"
+    ],
+    "hint": "그리스 신화 괴물, 눈을 마주치면 굳어 버림",
+    "explain": "이모지: 뱀 · 여인 · 석상 · 눈",
+    "path": "인문·사회 > 신화 > 그리스·로마 신화",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "범위",
+       "by": "arb",
+       "text": "",
+       "why": "묻는 말을 \"그리스 신화 속 인물(괴물)은?\"으로 고친다."
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "hint",
+    "explain"
+   ],
+   "finalAnswers": [
+    "메두사",
+    "메두사 신화"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 12465,
+   "hash": "d4a39e6c68598b06",
+   "card": {
+    "question": "기업이 제품이나 기술을 개발할 때 다른 회사의 발명이나 공정에 대한 사용권까지 사들여 활용한다는 경영 개념은 무엇일까요?",
+    "answer": "오픈 이노베이션",
+    "also": [
+     "개방형 혁신",
+     "개방 혁신"
+    ],
+    "hint": "연구개발을 여러 기업이 함께 할 때 얻는 이점은 1960년대부터 논의됐습니다.",
+    "explain": "오픈 이노베이션에서 기술이 오가는 방향은 회사 안쪽으로만 향하지 않습니다. 자사 사업에 쓰지 않는 발명도 사용권 계약이나 합작 사업을 통해 다른 곳에서 활용하게 할 수 있습니다.",
+    "path": "인문·사회 > 경제·금융 상식 > 기업·경영 용어",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "question",
+     "s": "both",
+     "issues": [
+      {
+       "key": "Q1",
+       "text": "",
+       "why": "사용권 구매만 말해 라이선싱으로 읽힌다 / 모자란 단서: 회사 벽을 넘어 안팎의 아이디어를 주고받는다는 대표 단서",
+       "by": "AB"
+      },
+      {
+       "key": "Q3",
+       "text": "",
+       "why": "사용권 구매만 말해 라이선싱으로 읽힌다 / 모자란 단서: 회사 벽을 넘어 안팎의 아이디어를 주고받는다는 대표 단서",
+       "by": "AB"
+      },
+      {
+       "key": "범위",
+       "by": "arb",
+       "text": "",
+       "why": "회사 안의 연구에만 기대지 않고 안팎의 아이디어와 기술을 두루 주고받으며 혁신한다는 점을 넣고, 사용권 구매는 그 한 예로 둔다."
+      }
+     ],
+     "mustChange": true
+    },
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "1960년대부터 논의됐다는 연혁은 이름으로 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "explain"
+   ],
+   "finalAnswers": [
+    "오픈 이노베이션",
+    "개방형 혁신",
+    "개방 혁신",
+    "열린 혁신"
+   ],
+   "values": {
+    "addAlso": [
+     "열린 혁신"
+    ]
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "1960년대부터 협력 이점 논의",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1960년대부터 협력 이점 논의",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%98%A4%ED%94%88_%EC%9D%B4%EB%85%B8%EB%B2%A0%EC%9D%B4%EC%85%98&action=raw",
+       "quote": "개방성 증가의 이점과 원동력은 1960년대부터"
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "협력 연구 이점은 1960년대부터 논의"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Open_innovation&action=raw",
+      "quote": "The benefits and driving forces behind increased openness have been noted and discussed as far back as the 1960s, especially as it pertains to interfirm cooperation in R&D."
+     }
+    },
+    {
+     "at": "exp",
+     "text": "자사 사업에 안 쓰는 발명을 사용권·합작으로 바깥에 내보냄 — 문서 대목은 보이나 앞뒤가 끊겨 인용을 확정 못 함",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "자사 사업에 안 쓰는 발명을 사용권·합작으로 바깥에 내보냄 — 문서 대목은 보이나 앞뒤가 끊겨 인용을 확정 못 함"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Open_innovation&action=raw",
+      "quote": "through licensing, joint ventures or [[Corporate spin-off|spin-offs]]).",
+      "gist": "안 쓰는 내부 발명을 사용권·합작·분사로 밖에 내보낸다는 대목"
+     }
+    }
+   ]
+  },
+  {
+   "id": 6792,
+   "hash": "b32f2bf23e6145c2",
+   "card": {
+    "question": "가파른 언덕길을 오르는 케이블카로 유명한 미국 캘리포니아 북부의 항구 도시는 어디일까요?",
+    "answer": "샌프란시스코",
+    "also": [
+     "SF"
+    ],
+    "hint": "칼럼니스트 허브 캐언이 ‘만 옆의 바그다드’라는 별칭을 붙였습니다.",
+    "explain": "이곳에 살던 노턴은 1859년 스스로 미국 황제라고 선언했습니다. 오클랜드와 이 도시를 잇는 다리나 터널을 만들라는 포고도 여러 차례 냈습니다.",
+    "path": "인문·사회 > 세계 지리·국가·수도 > 도시 별칭",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "칼럼니스트가 붙인 별칭은 답을 모르는 사람에게 이어지지 않는다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "both",
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "해설 전체가 노턴이라는 한 사람의 일화라 도시에 대해 새로 얻는 것이 거의 없다",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "샌프란시스코",
+    "SF",
+    "샌프란"
+   ],
+   "values": {
+    "addAlso": [
+     "샌프란"
+    ]
+   },
+   "known": [
+    {
+     "at": "exp",
+     "text": "1859년 황제 선언",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1859년 황제 선언",
+       "url": "https://en.wikipedia.org/w/index.php?title=Emperor_Norton&action=raw",
+       "quote": "'''Emperor of the United States''' in 1859"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://emperornortontrust.org/emperor/life",
+      "quote": "Joshua was back in the pages of the same paper, with the following Proclamation published on 17 September 1859: … declare and proclaim myself Emperor"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "1859년 노턴의 황제 선언",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1859년 노턴의 황제 선언",
+       "url": "https://en.wikipedia.org/w/index.php?title=Emperor_Norton&action=raw",
+       "quote": "'''Emperor of the United States''' in 1859"
+      }
+     ],
+     "line": {
+      "key": "exp8",
+      "v": "ok",
+      "url": "https://emperornortontrust.org/emperor/life",
+      "quote": "Joshua was back in the pages of the same paper, with the following Proclamation published on 17 September 1859: … declare and proclaim myself Emperor"
+     }
+    }
+   ]
+  },
+  {
+   "id": 10053,
+   "hash": "5db911e7a43c078d",
+   "card": {
+    "question": "아기에게 자극을 짝지어 반복해서 제시해 두려움을 학습하게 한 고전 심리학 연구는 무엇일까요?",
+    "answer": "어린 앨버트 실험",
+    "also": [
+     "리틀 앨버트 실험",
+     "앨버트 실험",
+     "꼬마 앨버트 실험"
+    ],
+    "hint": "연구에 참여한 아기는 태어나서 거의 줄곧 병원에서 자랐습니다.",
+    "explain": "꼬마 앨버트 실험을 한 연구자들은 아기에게 두려움을 일으키는 데 책임이 따른다며 처음에는 망설였다고 기록했습니다. 결국 두 자극을 일곱 번 함께 제시한 뒤 의도한 두려움 반응이 나타났다고 보고했습니다.",
+    "path": "인문·사회 > 심리학 상식 > 심리학자·유명 실험",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "참여한 아기의 성장 배경일 뿐이라 답을 모르는 사람에게 실험 이름으로 이어지지 않음",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "어린 앨버트 실험",
+    "리틀 앨버트 실험",
+    "앨버트 실험",
+    "꼬마 앨버트 실험"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "exp",
+     "text": "처음에 책임 때문에 망설임",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "처음에 책임 때문에 망설임",
+       "url": "http://psychclassics.yorku.ca/Watson/emotion.htm",
+       "quote": "At first there was considerable hesitation"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "single",
+      "gist": "영문 위키 · 국문 위키 · APA · BPS · EBSCO · SimplyPsychology 에 처음의 망설임·책임 대목이 없음(검색에 나온 것은 같은 1920 원논문의 전재본뿐)"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "처음에는 망설였다",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "처음에는 망설였다",
+       "url": "https://psychclassics.yorku.ca/Watson/emotion.htm",
+       "quote": "At first there was considerable hesitation"
+      }
+     ],
+     "line": {
+      "key": "exp6",
+      "v": "single",
+      "gist": "영문 위키 · 국문 위키 · APA · BPS · EBSCO · SimplyPsychology 에 처음의 망설임·책임 대목이 없음(검색에 나온 것은 같은 1920 원논문의 전재본뿐)"
+     }
+    }
+   ]
+  },
+  {
+   "id": 1156,
+   "hash": "85aabe7e01c5a6e2",
+   "card": {
+    "question": "만물의 근원을 물이라고 보았다고 전해지며, 신화 대신 자연으로 세계를 설명한 그리스 최초의 철학자로 흔히 꼽히는 사람은 누구일까요?",
+    "answer": "탈레스",
+    "also": [],
+    "hint": "밀레토스 출신으로, 헤로도토스는 그가 기원전 585년의 일식을 예언했다고 전합니다.",
+    "explain": "올리브 풍작을 미리 알아채 마을의 거의 모든 압착기를 확보했다는 이야기가 전합니다.",
+    "path": "인문·사회 > 철학·사상 > 고대 철학",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "both",
+     "issues": [
+      {
+       "key": "voice",
+       "text": "확보했다는 이야기가 전합니다",
+       "why": "전승은 \"확보했다고 전해집니다\"로 쓰는 것이 자연스러움",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "탈레스",
+    "밀레토스의 탈레스"
+   ],
+   "values": {
+    "addAlso": [
+     "밀레토스의 탈레스"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "신화 대신 자연으로 설명한 최초 철학자",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "신화 대신 자연으로 설명한 최초 철학자",
+       "url": "https://en.wikipedia.org/w/index.php?title=Thales_of_Miletus&action=raw",
+       "quote": "breaking from the prior use of [[mythology]] to explain the world"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "신화 대신 자연으로 설명한 첫 철학자",
+       "url": "https://en.wikipedia.org/w/index.php?title=Thales_of_Miletus&action=raw",
+       "quote": "breaking from the prior use of [[mythology]] to explain the world"
+      }
+     ],
+     "line": {
+      "key": "q2",
+      "v": "ok",
+      "url": "https://iep.utm.edu/thales/",
+      "quote": "Thales is the first person about whom we know to propose explanations of natural phenomena which were materialistic rather than mythological or theological."
+     }
+    },
+    {
+     "at": "hint",
+     "text": "헤로도토스가 전한 585년 일식 예언",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "헤로도토스가 전한 585년 일식 예언",
+       "url": "https://en.wikipedia.org/w/index.php?title=Thales_of_Miletus&action=raw",
+       "quote": "Thales [[#Prediction of solar eclipse|predicted a solar eclipse]] in 585 BC"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "헤로도토스가 585년 일식 예언을 전함",
+       "url": "https://en.wikipedia.org/w/index.php?title=Thales_of_Miletus&action=raw",
+       "quote": "predicted a solar eclipse]] in 585 BC."
+      }
+     ],
+     "line": {
+      "key": "hint4",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Eclipse_of_Thales&action=raw",
+      "quote": "according to the ancient Greek historian [[Herodotus]] (writing about 150 years later), accurately predicted by the Greek philosopher [[Thales of Miletus]] … the eclipse of 28 May 585 BC"
+     }
+    }
+   ]
+  },
+  {
+   "id": 1872,
+   "hash": "d6c4e97cae1f8bba",
+   "card": {
+    "question": "법관이 다른 국가기관이나 법원 상부의 지휘에 영향받지 않고 헌법과 법률, 양심에 따라 재판하는 원칙은 무엇일까요?",
+    "answer": "사법권의 독립",
+    "also": [
+     "사법권 독립",
+     "사법부의 독립",
+     "사법부 독립",
+     "사법 독립"
+    ],
+    "hint": "헌법 제103조에 법관의 재판 원칙으로 명시돼 있습니다.",
+    "explain": "법관에게 종신직이나 긴 임기를 주는 것은 이 원칙을 지키는 한 방법으로 꼽힙니다.",
+    "path": "인문·사회 > 정치·법 상식 > 정치 체제·기구",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "조항 번호만 더했을 뿐 질문의 말을 되풀이함",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "사법권의 독립",
+    "사법권 독립",
+    "사법부의 독립",
+    "사법부 독립",
+    "사법 독립",
+    "법관의 독립",
+    "재판의 독립"
+   ],
+   "values": {
+    "addAlso": [
+     "법관의 독립",
+     "재판의 독립"
+    ]
+   },
+   "known": []
+  },
+  {
+   "id": 7376,
+   "hash": "755d2e1adca4e2e5",
+   "card": {
+    "question": "선거로 뽑힌 시장·군수·지방의원을 임기 중 지역 유권자의 투표로 물러나게 하는 제도는 무엇일까요?",
+    "answer": "주민소환제",
+    "also": [
+     "주민소환",
+     "주민소환 제도"
+    ],
+    "hint": "미국 캘리포니아에서는 2003년 이런 투표로 주지사가 물러나고 아널드 슈워제네거가 뒤를 이었습니다.",
+    "explain": "한국에서는 2006년 법률이 제정되어 2007년 7월부터 시행됐습니다. 2009년 헌법재판소는 이 법률을 합헌으로 보았습니다.",
+    "path": "인문·사회 > 정치·법 상식 > 정치 체제·기구",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "사실",
+       "by": "arb",
+       "text": "2006년 제정 2007년 7월 시행",
+       "why": "맞는 사실: 주민소환에 관한 법률은 2006년 5월 24일 제정되어 2007년 5월 25일부터 시행됐다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "주민소환제",
+    "주민소환",
+    "주민소환 제도"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "2003년 주지사가 물러나고 슈워제네거 당선",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "2003년 주지사가 물러나고 슈워제네거 당선",
+       "url": "https://en.wikipedia.org/w/index.php?title=2003_California_gubernatorial_recall_election&action=raw",
+       "quote": "When Davis was recalled and [[Arnold Schwarzenegger]] was elected governor"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Gray_Davis&action=raw",
+      "quote": "On October 7, 2003, Davis was recalled. … He was succeeded in office on November 17, 2003, by actor [[Arnold Schwarzenegger]]"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "2006년 제정 2007년 7월 시행",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "2006년 제정 2007년 7월 시행",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%86%8C%ED%99%98%ED%88%AC%ED%91%9C%EC%A0%9C&action=raw",
+       "quote": "신규제정되어 2007년 7월부터 시행되었다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2006년 제정, 2007년 7월 시행",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%86%8C%ED%99%98%ED%88%AC%ED%91%9C%EC%A0%9C&action=raw",
+       "quote": "신규제정되어 2007년 7월부터 시행되었다"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "wrong",
+      "gist": "2006년 5월 24일 제정은 맞지만 시행일은 2007년 5월 25일(법률 제7958호 · 부칙 \"공포 후 1년이 경과한 날부터 시행\"). 처음 본 소환투표제 위키의 \"7월\"이 틀림(2007년 7월은 첫 소환 청구 무렵)",
+      "url": "https://ko.wikisource.org/w/index.php?title=%EC%A3%BC%EB%AF%BC%EC%86%8C%ED%99%98%EC%97%90_%EA%B4%80%ED%95%9C_%EB%B2%95%EB%A5%A0_(%EC%A0%9C7958%ED%98%B8)&action=raw",
+      "quote": "시행일자 = 2007.5.25 … 이 법은 공포 후 1년이 경과한 날부터 시행한다."
+     }
+    },
+    {
+     "at": "exp",
+     "text": "2009년 헌재 합헌",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "2009년 헌재 합헌",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%86%8C%ED%99%98%ED%88%AC%ED%91%9C%EC%A0%9C&action=raw",
+       "quote": "지자체장 주민소환 법률 합헌 법률신문 2009-03-27"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2009년 헌재 합헌",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EC%86%8C%ED%99%98%ED%88%AC%ED%91%9C%EC%A0%9C&action=raw",
+       "quote": "지자체장 주민소환 법률 합헌 법률신문 2009-03-27"
+      }
+     ],
+     "line": {
+      "key": "exp5",
+      "v": "ok",
+      "url": "https://www.lawtimes.co.kr/news/articleView.html?idxno=46182",
+      "quote": "재판관 5대4의 의견으로 합헌결정을 내렸다"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "2003년 캘리포니아 주지사 교체",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "2003년 캘리포니아 주지사 교체",
+       "url": "https://en.wikipedia.org/w/index.php?title=2003_California_gubernatorial_recall_election&action=raw",
+       "quote": "It resulted in voters replacing incumbent"
+      }
+     ],
+     "line": {
+      "key": "hint6",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Gray_Davis&action=raw",
+      "quote": "On October 7, 2003, Davis was recalled. … He was succeeded in office on November 17, 2003, by actor [[Arnold Schwarzenegger]]"
+     }
+    }
+   ]
+  },
+  {
+   "id": 1219,
+   "hash": "997d9a7a889b76d8",
+   "card": {
+    "question": "시끄러운 곳에서도 관심 있는 목소리에 귀를 기울이거나 누군가 부르는 내 이름을 알아듣는 현상은 무엇일까요?",
+    "answer": "칵테일 파티 효과",
+    "also": [
+     "칵테일 파티 현상",
+     "연회장 효과",
+     "잔치집 효과"
+    ],
+    "hint": "1953년 콜린 체리가 연구한 선택적 주의의 사례입니다.",
+    "explain": "체리는 한 스피커로 두 메시지를 동시에 들려주고 참가자가 그중 하나를 가려 듣게 하는 실험을 했습니다.",
+    "path": "인문·사회 > 심리학 상식 > 심리 현상·효과",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "연구자 이름과 연도는 답을 모르는 사람에게 이어지지 않음",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "칵테일 파티 효과",
+    "칵테일 파티 현상",
+    "연회장 효과",
+    "잔치집 효과"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 8758,
+   "hash": "a6017d33b5420934",
+   "card": {
+    "question": "무엇을 해도 불쾌한 상황을 바꿀 수 없다고 배운 뒤 시도 자체를 포기하는 현상은 무엇일까요?",
+    "answer": "학습된 무기력",
+    "also": [
+     "학습성 무기력",
+     "학습된 무력감"
+    ],
+    "hint": "상황을 통제할 수 없다는 느낌과 우울증의 관계를 설명하는 데 쓰이는 개념입니다.",
+    "explain": "셀리그먼의 연구에서는 자기 행동으로 불쾌한 자극을 막을 수 없었던 개들을 살펴봤습니다. 이전 경험에서 어떤 행동도 소용없다고 배운 개들은 대체로 시도를 포기했습니다.",
+    "path": "인문·사회 > 심리학 상식 > 심리학자·유명 실험",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "질문의 뜻을 다른 말로 되풀이하고 우울증은 갈래만 알려 줌",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "학습된 무기력",
+    "학습성 무기력",
+    "학습된 무력감"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 1221,
+   "hash": "cd63791647c20346",
+   "card": {
+    "question": "외모가 좋으면 성격이나 능력도 좋게 보는 것처럼 눈에 띄는 한 특성이 전체 평가에 영향을 주는 현상은 무엇일까요?",
+    "answer": "후광 효과",
+    "also": [
+     "헤일로 효과",
+     "할로 효과"
+    ],
+    "hint": "손다이크가 1920년 논문에서 이름을 붙였고, 지휘관들에게 병사를 평가하게 한 연구를 했습니다.",
+    "explain": "반대로 매력 없다는 이유로 범죄 혐의를 더 쉽게 받는 등 부정적으로 번지는 경우는 '뿔 효과'라고도 부릅니다.",
+    "path": "인문·사회 > 심리학 상식 > 심리 현상·효과",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "연구자와 연도 이력은 답을 모르는 사람에게 이어지지 않음",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "explain",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "E3",
+       "text": "",
+       "why": "\"반대로\"로 시작해 앞말이 없고, 정답이 아닌 뿔 효과 이야기만 있음",
+       "by": "A"
+      },
+      {
+       "key": "voice",
+       "text": "반대로 매력 없다는 이유로",
+       "why": "해설 첫머리인데 \"반대로\"가 가리키는 앞 문장이 없음",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question"
+   ],
+   "finalAnswers": [
+    "후광 효과",
+    "헤일로 효과",
+    "할로 효과",
+    "광배 효과"
+   ],
+   "values": {
+    "addAlso": [
+     "광배 효과"
+    ]
+   },
+   "known": [
+    {
+     "at": "hint",
+     "text": "1920년 논문에서 이름 붙임",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1920년 논문에서 이름 붙임",
+       "url": "https://en.wikipedia.org/w/index.php?title=Halo_effect&action=raw",
+       "quote": "He gave the phenomenon its name in his 1920 article"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "손다이크 1920년 논문에서 이름",
+       "url": "https://en.wikipedia.org/w/index.php?title=Halo_effect&action=raw",
+       "quote": "He gave the phenomenon its name in his 1920 article"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://www.ebsco.com/research-starters/psychology/halo-effect",
+      "quote": "Thorndike first described the halo effect in 1920."
+     }
+    }
+   ]
+  },
+  {
+   "id": 258,
+   "hash": "7841f87f71dcc849",
+   "card": {
+    "question": "국가의 정치 조직과 국민의 권리·의무를 정하며, 일반 법률보다 앞서는 최고법은 무엇일까요?",
+    "answer": "헌법",
+    "also": [
+     "대한민국 헌법"
+    ],
+    "hint": "'대한민국의 주권은 국민에게 있다'는 조항이 제1조에 있습니다.",
+    "explain": "현행 규정은 1987년 6월 항쟁 뒤 개정안이 10월 27일 국민투표로 확정되어 29일 공포된 것입니다.",
+    "path": "인문·사회 > 정치·법 상식 > 헌법·법 개념",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "explain",
+     "s": "both",
+     "issues": [
+      {
+       "key": "voice",
+       "text": "현행 규정은",
+       "why": "가리키는 것이 헌법 전체라 \"현행 헌법은\"이어야 뜻이 통함",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "hint"
+   ],
+   "finalAnswers": [
+    "헌법"
+   ],
+   "values": {
+    "removeAlso": [
+     "대한민국 헌법"
+    ]
+   },
+   "known": [
+    {
+     "at": "q",
+     "text": "국가 조직과 권리 의무를 정한 최고법",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "국가 조직과 권리 의무를 정한 최고법",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD_%ED%97%8C%EB%B2%95&action=raw",
+       "quote": "국민의 기본적 권리와 의무를 규정한 최고 법규범이다"
+      }
+     ],
+     "line": {
+      "key": "q1",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%97%8C%EB%B2%95&action=raw",
+      "quote": "기본적 인권을 보장하고 국가의 정치 조직 구성과 정치 작용 원칙을 세우며 시민과 국가의 관계를 규정하거나 형성하는 최고의 규범이다"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "제1조의 주권 조항",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "제1조의 주권 조항",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD_%ED%97%8C%EB%B2%95_%EC%A0%9C1%EC%A1%B0&action=raw",
+       "quote": "대한민국의 주권은 국민에게 있고, 모든 권력은 국민으로부터 나온다"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://ko.wikisource.org/w/index.php?title=%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%ED%97%8C%EB%B2%95_(%EC%A0%9C10%ED%98%B8)&action=raw",
+      "quote": "대한민국의 주권은 국민에게 있고"
+     }
+    },
+    {
+     "at": "exp",
+     "text": "10월 27일 국민투표, 29일 공포",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "10월 27일 국민투표, 29일 공포",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD_%ED%97%8C%EB%B2%95&action=raw",
+       "quote": "국민투표는 10월 27일에 실시되었고 10월 29일은 공포일이다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "10월 27일 국민투표, 29일 공포",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD_%ED%97%8C%EB%B2%95&action=raw",
+       "quote": "10월 27일 국민투표로 확정되어 10월 29일 공포되었으며"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://theme.archives.go.kr/next/monthly/viewMain.do?month=06&year=2007",
+      "quote": "1987년 10월 29일 공포된 제9차 개정 헌법 … 개헌안은 10월 27일 국민투표를 거쳐서 확정되었다."
+     }
+    },
+    {
+     "at": "q",
+     "text": "국가 정치 조직과 권리를 정하는 최고법",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "국가 정치 조직과 권리를 정하는 최고법",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%ED%97%8C%EB%B2%95&action=raw",
+       "quote": "국가의 정치 조직 구성과 정치 작용 원칙을 세우며"
+      }
+     ],
+     "line": {
+      "key": "q5",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD_%ED%97%8C%EB%B2%95&action=raw",
+      "quote": "국가 조직과 그 운영 원리, 국민의 기본적 권리와 의무를 규정한 최고 법규범이다"
+     }
+    },
+    {
+     "at": "q",
+     "text": "국민의 권리와 의무를 규정한 최고 법규범",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "국민의 권리와 의무를 규정한 최고 법규범",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD_%ED%97%8C%EB%B2%95&action=raw",
+       "quote": "국민의 기본적 권리와 의무를 규정한 최고 법규범"
+      }
+     ],
+     "line": {
+      "key": "q6",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%97%8C%EB%B2%95&action=raw",
+      "quote": "시민과 국가의 관계를 규정하거나 형성하는 최고의 규범이다 … 헌법의 규정은 그것만으로 국민의 권리·의무를 직접 결정하는 것도 있지만"
+     }
+    },
+    {
+     "at": "hint",
+     "text": "제1조 주권은 국민에게",
+     "ev": [
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "제1조 주권은 국민에게",
+       "url": "https://ko.wikisource.org/w/index.php?title=%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%ED%97%8C%EB%B2%95_(%EC%A0%9C10%ED%98%B8)&action=raw",
+       "quote": "대한민국의 주권은 국민에게 있고"
+      }
+     ],
+     "line": {
+      "key": "hint7",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD_%ED%97%8C%EB%B2%95_%EC%A0%9C1%EC%A1%B0&action=raw",
+      "quote": "대한민국의 주권은 국민에게 있고, 모든 권력은 국민으로부터 나온다."
+     }
+    }
+   ]
+  },
+  {
+   "id": 1887,
+   "hash": "1e0ee06607a57f18",
+   "card": {
+    "question": "아이에게 보상 하나를 바로 받거나 기다려서 둘을 받게 하며 만족을 미루는 능력을 살핀 실험은 무엇일까요?",
+    "answer": "마시멜로 실험",
+    "also": [
+     "마시멜로 테스트"
+    ],
+    "hint": "스탠퍼드 대학의 심리학자 월터 미셸이 했습니다.",
+    "explain": "표본을 더 크고 다양하게 한 재현 연구에서는 원래 효과의 절반만 나타났습니다. 나머지는 의지력보다 경제적 배경으로 설명될 수 있다는 해석이 나왔습니다.",
+    "path": "인문·사회 > 심리학 상식 > 심리학자·유명 실험",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "주변 인물 정보라 이름을 모르면 이어지지 않음",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "마시멜로 실험",
+    "마시멜로 테스트",
+    "스탠퍼드 마시멜로 실험"
+   ],
+   "values": {
+    "addAlso": [
+     "스탠퍼드 마시멜로 실험"
+    ]
+   },
+   "known": []
+  },
+  {
+   "id": 7046,
+   "hash": "06fb716a1a5c15b9",
+   "card": {
+    "question": "형사사건 수사 대상인 피의자와 달리, 검사가 공소를 제기해 재판을 받는 사람을 무엇이라고 할까요?",
+    "answer": "피고인",
+    "also": [],
+    "hint": "유죄 판결이 확정되기 전까지는 무죄로 추정됩니다.",
+    "explain": "검사와 대등한 입장에서 무죄를 주장하는 소송 당사자입니다. 법정에서 원치 않는 진술을 하지 않을 묵비권도 있습니다.",
+    "path": "인문·사회 > 정치·법 상식 > 헌법·법 개념",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "무죄 추정은 피의자에게도 똑같이 맞음",
+       "by": "A"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "피고인",
+    "형사피고인"
+   ],
+   "values": {
+    "addAlso": [
+     "형사피고인"
+    ]
+   },
+   "known": []
+  },
+  {
+   "id": 8776,
+   "hash": "5646f22a9613a5e3",
+   "card": {
+    "question": "한 사람이 안정적인 인간관계를 유지할 수 있는 규모를 약 150명으로 본 수는 무엇일까요?",
+    "answer": "던바의 수",
+    "also": [
+     "던바 수",
+     "던바의 법칙"
+    ],
+    "hint": "영장류의 뇌 크기와 평균 집단 규모의 관계를 조사하다 나온 숫자입니다.",
+    "explain": "던바는 안정적인 관계가 어느 정도로 가까운지 설명할 때 술집에서 우연히 마주친 사람을 예로 들었다고 합니다. 따로 초대받지 않아도 자연스럽게 함께 한잔할 수 있는 사이를 떠올리면 됩니다.",
+    "path": "인문·사회 > 심리학 상식 > 심리학자·유명 실험",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "one",
+     "oneSided": true,
+     "issues": [
+      {
+       "key": "story",
+       "text": "",
+       "why": "수가 나온 연구 배경이라 던바라는 이름을 이미 아는 사람에게만 이어진다",
+       "by": "B"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "던바의 수",
+    "던바 수",
+    "던바의 법칙"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 1190,
+   "hash": "99f26b3314c35fbc",
+   "card": {
+    "question": "형사피고인을 유죄 판결이 확정될 때까지 죄가 없는 사람으로 보아야 한다는 원칙은 무엇일까요?",
+    "answer": "무죄추정의 원칙",
+    "also": [
+     "무죄추정"
+    ],
+    "hint": "1심이나 2심에서 유죄를 선고받아도 판결이 확정되기 전까지 적용됩니다.",
+    "explain": "헌법 제27조 제4항에 명시되어 있습니다. 유죄가 확정되지 않은 수용자에게 시설 밖에서 재소자용 옷을 입게 하는 것도 이 원칙에 어긋납니다.",
+    "path": "인문·사회 > 정치·법 상식 > 헌법·법 개념",
+    "grade": 3
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "repeat",
+       "text": "",
+       "why": "질문의 조건을 심급만 바꿔 되풀이함",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "무죄추정의 원칙",
+    "무죄추정"
+   ],
+   "values": {},
+   "known": [
+    {
+     "at": "hint",
+     "text": "1심 2심 유죄여도 확정 전 적용",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "1심 2심 유죄여도 확정 전 적용",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%AC%B4%EC%A3%84_%EC%B6%94%EC%A0%95%EC%9D%98_%EC%9B%90%EC%B9%99&action=raw",
+       "quote": "1심이나 2심에서 유죄판결을 선고받았더라도"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "1·2심 유죄여도 확정 전 적용",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%AC%B4%EC%A3%84_%EC%B6%94%EC%A0%95%EC%9D%98_%EC%9B%90%EC%B9%99&action=raw",
+       "quote": "확정되기 전까지는 무죄의 추정을 받는다"
+      }
+     ],
+     "line": {
+      "key": "hint3",
+      "v": "ok",
+      "url": "https://www.metroseoul.co.kr/article/2015071500176",
+      "quote": "우리나라 법원은 상고심의 확정 판결이 나기 전까지 피고인에 대해 무죄로 보고 있다."
+     }
+    },
+    {
+     "at": "exp",
+     "text": "헌법 제27조 제4항",
+     "ev": [
+      {
+       "by": "A",
+       "v": "ok",
+       "text": "헌법 제27조 제4항",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%AC%B4%EC%A3%84_%EC%B6%94%EC%A0%95%EC%9D%98_%EC%9B%90%EC%B9%99&action=raw",
+       "quote": "제27조 제4항에 명시되어 있다"
+      },
+      {
+       "by": "B",
+       "v": "ok",
+       "text": "헌법 제27조 제4항",
+       "url": "https://ko.wikipedia.org/w/index.php?title=%EB%AC%B4%EC%A3%84_%EC%B6%94%EC%A0%95%EC%9D%98_%EC%9B%90%EC%B9%99&action=raw",
+       "quote": "[[대한민국 헌법]] 제27조 제4항에 명시되어 있다"
+      }
+     ],
+     "line": {
+      "key": "exp4",
+      "v": "ok",
+      "url": "https://ko.wikisource.org/w/index.php?title=%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%ED%97%8C%EB%B2%95_(%EC%A0%9C10%ED%98%B8)&action=raw",
+      "quote": "'''제27조''' … ④ 형사피고인은 유죄의 판결이 확정될 때까지는 무죄로 추정된다."
+     }
+    }
+   ]
+  },
+  {
+   "id": 1875,
+   "hash": "97066dfad7b2ea64",
+   "card": {
+    "question": "국가 세입·세출의 결산과 공무원의 직무를 검사하며, 대통령 소속이지만 직무상 독립된 기관은 어디일까요?",
+    "answer": "감사원",
+    "also": [],
+    "hint": "기관의 장은 국회의 동의를 받아 대통령이 임명합니다.",
+    "explain": "결산검사를 맡던 심계원과 공무원 감찰을 맡던 감찰위원회를 합쳐 만들었습니다.",
+    "path": "인문·사회 > 정치·법 상식 > 정치 체제·기구",
+    "grade": 2
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "대법원장·헌법재판소장에도 똑같이 맞음",
+       "by": "AB"
+      }
+     ]
+    }
+   ],
+   "locked": [
+    "question",
+    "explain"
+   ],
+   "finalAnswers": [
+    "감사원"
+   ],
+   "values": {},
+   "known": []
+  },
+  {
+   "id": 2125,
+   "hash": "4a53853f784a838c",
+   "card": {
+    "question": "실처럼 가지를 뻗는 균사가 그물을 이루며, 음식 위에 보송보송하게 자라는 균류의 구조를 무엇이라고 할까요?",
+    "answer": "곰팡이",
+    "also": [
+     "곰팡이균"
+    ],
+    "hint": "자라려면 물기가 필요하고, 포자를 통해 퍼집니다.",
+    "explain": "녹말·셀룰로스·리그닌을 분해해 유기물을 해체하고 생태계의 양분 순환을 돕습니다.",
+    "path": "자연과학 > 생물학 > 미생물·바이러스",
+    "grade": 1
+   },
+   "protected": [],
+   "rewrite": [
+    {
+     "part": "hint",
+     "s": "both",
+     "issues": [
+      {
+       "key": "broad",
+       "text": "",
+       "why": "물기와 포자는 버섯 같은 다른 균류에도 똑같이 맞는다",
+       "by": "AB"
+      }
+     ]
+    },
+    {
+     "part": "question",
+     "s": "arb",
+     "issues": [
+      {
+       "key": "Q3+Q5",
+       "by": "arb",
+       "text": "균사가 그물을 이루며, 음식 위에 보송보송하게 자라는 균류의 구조",
+       "why": "묻는 말이 \"균사가 그물을 이루는 균류의 구조\"라 균사체의 뜻풀이가 된다. 가림 답 둘 다 균사체였다 / 보탤 것: \"구조\"를 묻지 말고 흔히 부르는 생물의 이름을 묻는다. 습한 곳의 음식 · 옷 · 벽에 피고 푸른색 · 검은색을 띤다는 대표 모습을 넣고 균사 그물의 풀이는 던다"
+      },
+      {
+       "key": "범위",
+       "by": "arb",
+       "text": "",
+       "why": "묻는 말을 균류의 구조에서 습한 곳의 음식 · 옷 등에 피는 생물의 흔한 이름으로 바꿔 균사체를 막는다"
+      }
+     ],
+     "mustChange": true
+    }
+   ],
+   "locked": [
+    "explain"
+   ],
+   "finalAnswers": [
+    "곰팡이",
+    "곰팡이균"
+   ],
+   "values": {},
+   "known": []
+  }
+ ]
+}
