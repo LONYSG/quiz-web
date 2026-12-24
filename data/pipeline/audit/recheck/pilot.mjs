@@ -8,7 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, DIR, REV, REV31, J, W, rng, shuffle, canon } from './lib.mjs';
-if (process.argv[2] === '--set' && /^batch-\d+$/.test(process.argv[3] ?? '')) { await import('./batch.mjs'); process.exit(0); } // 판 r4 의 묶음
+if (process.argv[2] === '--set' && /^batch-(\d+|k\d+)$/.test(process.argv[3] ?? '')) { await import('./batch.mjs'); process.exit(0); } // 판 r4 의 묶음
 const SEED = 182, base = J('base.json').cards, by = new Map(base.map((c) => [c.id, c])), flags = new Map(J('flags.json').cards.map((c) => [c.id, c]));
 const RT = process.argv[2] === '--set' && process.argv[3] === 'retest'; if (process.argv[2] === '--set' && !RT) throw new Error('--set retest 만 있음'); if (RT) process.argv.splice(2, 2);
 if (process.argv[2] === '--judge') {
