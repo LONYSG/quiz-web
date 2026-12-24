@@ -11,8 +11,9 @@ const R = path.dirname(fileURLToPath(import.meta.url)), at = (...p) => path.join
 const [cmd, ...sets] = process.argv.slice(2), CACHE = at('namu', 'cache.jsonl');
 const arr = (j) => (Array.isArray(j) ? j : j.cards ?? j.items ?? Object.values(j));
 const seen = new Map(fs.existsSync(CACHE) ? fs.readFileSync(CACHE, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)).map((x) => [x.t, x]) : []);
-const base = new Map([...arr(rd(at('base.json'))), ...arr(rd(at('base-1224.json')))].map((c) => [c.id, c]));
-const cards = (set) => arr(rd(at('r4', `${set}.json`))).map((x) => base.get(x.id)).filter(Boolean);
+// 001~006 은 base.json · 007 부터 base-1224.json(RUN.md) — 섞지 않는다. 묶음 파일에 카드 글이 통째로 든 묶음(제보 batch-k01)은 1224
+const bases = {}, baseOf = (set) => { const f = /^batch-00[1-6]$/.test(set) ? 'base.json' : 'base-1224.json'; return (bases[f] ??= new Map(arr(rd(at(f))).map((c) => [c.id, c]))); };
+const cards = (set) => arr(rd(at('r4', `${set}.json`))).map((x) => baseOf(set).get(x.id)).filter(Boolean);
 const names = (c) => [c.a, ...(c.also ?? [])].map((s) => String(s).trim()).filter((s, i, l) => s.length > 1 && l.indexOf(s) === i);
 const tryAlso = (c) => names(c).slice(1).filter((s) => /[가-힣]/.test(s)).slice(0, 4);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -37,21 +38,26 @@ async function look(t) {
 if (cmd === 'fetch') {
   for (const set of sets) {
     let none = 0, n = 0; const L = cards(set);
-    for (const c of L) { let x = await look(String(c.a).trim()); if (!x.ok) for (const s of tryAlso(c)) { x = await look(s); if (x.ok) break; } if (!x.ok) none++; if (++n % 50 === 0) console.log(`${set} ${n}/${L.length}`); }
+    for (const c of L) { let x = await look(String(c.a).trim()); if (!x.ok) for (const s of tryAlso(c)) { const y = await look(s); if (y.ok) x = y; } if (!x.ok) none++; if (++n % 50 === 0) console.log(`${set} ${n}/${L.length}`); }
     console.log(`${set} 끝 ${L.length}장 · 문서 못 찾음 ${none}`);
   }
 } else if (cmd === 'input') {
   for (const set of sets) {
     const L = cards(set).map((c) => { const m = seen.get(String(c.a).trim()); if (!m) throw new Error(`${set} #${c.id} 아직 안 열어 봄 — fetch 먼저`); return { id: c.id, path: c.path, grade: c.grade, q: c.q, a: c.a, also: c.also, namu: m, ...(m.ok ? {} : { also_namu: tryAlso(c).map((s) => seen.get(s)).filter(Boolean) }) }; });
-    // 대표 정답과 글자까지 같은 문서가 있고 갈래 문서(동음이의)도 아니면 볼 것이 없다
-    const need = L.filter((x) => !(x.namu.ok && !x.namu.moved && !/동음이의어|다음 뜻|여러 뜻/.test(x.namu.desc)));
+    // 글자까지 같은 문서가 있는 장도 버리지 않는다 — 같은 이름의 다른 대상일 수 있어 짧게(same) 넘기고, 대상이 다른 것만 받는다(gpt 12-24)
+    const sure = (x) => x.namu.ok && !x.namu.moved && x.namu.desc && !/동음이의어|다음 뜻|여러 뜻|가리키는 말/.test(x.namu.desc);
+    const need = L.filter((x) => !sure(x)), same = L.filter(sure).map((x) => ({ id: x.id, q: x.q, a: x.a, desc: x.namu.desc.slice(0, 130) }));
     fs.mkdirSync(at(set, 'in'), { recursive: true });
     let k = 0; for (let i = 0; i < need.length; i += 40) fs.writeFileSync(at(set, 'in', `namu-${String(++k).padStart(2, '0')}.json`), JSON.stringify({ set, cards: need.slice(i, i + 40) }, null, 1));
-    console.log(`${set}: ${L.length}장 가운데 볼 것 ${need.length} → 입력 ${k}`);
+    let m = 0; for (let i = 0; i < same.length; i += 130) fs.writeFileSync(at(set, 'in', `namu-same-${String(++m).padStart(2, '0')}.json`), JSON.stringify({ set, same: same.slice(i, i + 130) }, null, 1));
+    console.log(`${set}: ${L.length}장 가운데 볼 것 ${need.length} → 입력 ${k} · 이름 같음 ${same.length} → 입력 ${m}`);
   }
 } else if (cmd === 'list') {
   const all = [];
-  for (const set of sets) for (const f of fs.readdirSync(at(set, 'out')).filter((x) => /^namu-\d+\.json$/.test(x))) for (const x of rd(at(set, 'out', f)).cards) { const c = base.get(x.id); all.push({ set, a: c?.a, q: c?.q, grade: c?.grade, ...x }); }
+  for (const set of sets) for (const f of fs.readdirSync(at(set, 'out')).filter((x) => /^namu-\d+\.json$/.test(x))) for (const x of rd(at(set, 'out', f)).cards) { const c = baseOf(set).get(x.id); all.push({ set, a: c?.a, q: c?.q, grade: c?.grade, ...x }); }
   fs.writeFileSync(at('namu', 'list.json'), JSON.stringify(all, null, 1));
   const n = {}; for (const x of all) n[x.verdict] = (n[x.verdict] ?? 0) + 1; console.log(all.length, n);
-} else console.error('fetch | input | list <batch-NNN …>');
+} else if (cmd === 'titles') {
+  // 에이전트가 적은 check(더 넓은 이름 후보)를 열어 본다: node namu.mjs titles "아타리 쇼크" "…"
+  for (const s of sets) console.log(JSON.stringify(await look(s)));
+} else console.error('fetch | input | list <batch-NNN …> | titles <이름 …>');

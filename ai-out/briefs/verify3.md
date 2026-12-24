@@ -22,4 +22,5 @@
 - 문서 열기(`fetch`)는 설계가 뒤에서 돌리고 있다(한 번에 하나 — 겹쳐 돌리지 않는다). 네 차례: `node namu.mjs input batch-NNN`("아직 안 열어 봄"이면 다른 일을 먼저) → 입력마다 Sonnet 하나(role-namu) → `out/namu-NN.json`.
 - 결과 쓰기: `spelling` 의 `addAlso` 는 여느 인정 답 후보처럼 확인 줄 잣대로 보고 넣는다. `rename` · `wider` · `noArticle/review` 는 **이 묶음에서 고치지 않는다** — 목록으로 남기면(`out/namu-*.json`) 설계가 모아 이름 바꾸기 판(G188 꼴)과 찬종이 볼 쉼 후보로 만든다. 그래서 싣기를 기다리게 하지 않는다.
 - 다시 쓰기(7)가 아직이면: `rename` 이 난 장의 `newA` 를 재료의 `forbidden` 에 더한다(새 질문 · 힌트에 새 이름이 새지 않게).
-- 보고에 한 줄: rename N · wider N · spelling N · 문서 없음 keep N / review N.
+- 입력은 두 가지다: `namu-NN`(가를 것)과 `namu-same-NN`(이름은 같은데 대상이 다른 것만 골라내기 — 짧다). 둘 다 돌린다.
+- 보고에 한 줄: rename N · wider N · spelling N · 문서 없음 keep N / review N · unsure N · 이름만 같음 N. unsure 도 목록에 남긴다.
