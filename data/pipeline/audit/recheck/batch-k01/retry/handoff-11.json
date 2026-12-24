@@ -1,0 +1,1724 @@
+{
+ "done": true,
+ "rev": "r4",
+ "batch": "handoff-11",
+ "cards": [
+  {
+   "rev": "r4",
+   "id": 12473,
+   "hash": "8ca17963c8a6b0f2",
+   "grade": 5,
+   "path": "기술·의학 > 에너지·환경 기술 > 재생 에너지",
+   "original": {
+    "question": "기체를 높은 압력으로 가둬 두었다가 필요할 때 팽창시키며 동력을 얻는 방식은 무엇일까요?",
+    "answer": "압축공기 에너지 저장",
+    "also": [
+     "CAES",
+     "압축공기 저장",
+     "압축공기 에너지 저장 장치"
+    ],
+    "hint": "소금 암석층을 물로 녹여 만든 동굴이나 폐광을 이용하기도 합니다.",
+    "explain": "압축공기 에너지 저장은 작은 규모로 광산 기관차를 움직이는 데에도 오래 쓰였습니다. 기체를 눌러 담을 때 생기는 열은 장치의 효율을 떨어뜨리거나 손상을 일으킬 수 있습니다."
+   },
+   "answerScope": {
+    "kind": "에너지 저장 방식 이름",
+    "mustDistinguish": [
+     "공압(공기) 엔진 — 눌린 공기로 바로 기계를 돌릴 뿐 저장이 목적이 아니다",
+     "양수 발전 — 물을 끌어올려 저장"
+    ],
+    "finalAnswers": [
+     "압축공기 에너지 저장",
+     "CAES",
+     "압축공기 저장",
+     "압축공기 에너지 저장 장치",
+     "압축공기 저장 발전"
+    ]
+   },
+   "purpose": "이 답을 알면 남는 전기를 어떻게 모아 두었다가 다시 쓰는지 설명할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "소금 암석층을 녹인 동굴이나 폐광을 쓴다는 장소 이야기"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "광산 기관차 쓰임과 눌러 담을 때 생기는 열의 문제"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "되돌림-답샘",
+     "text": "공기를 높은 압력으로 가둬 두고",
+     "why": "'압축공기'를 그대로 풀어 쓴 말이라(금지 풀이 '공기를 압축') 뒤의 '에너지 저장 방식'과 붙이면 답 '압축공기 에너지 저장'이 그대로 조립된다. 원문은 '기체'로 피했다",
+     "direction": "지난 새 글: \"전기가 남을 때는 공기를 높은 압력으로 가둬 두고, 전력 수요가 몰릴 때는 그 공기로 다시 전기를 만듭니다. 발전소에서 쓰는 이 에너지 저장 방식은 무엇일까요?\" — 검수 지적을 고쳐 다시(재료: F1 F2 F3)",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "압축한 공기로 에너지를 저장해 두었다가 나중에 쓰는 방식이다",
+     "scope": {
+      "who": "이 저장 방식",
+      "limit": "일반 정의"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "발전소 규모에서는 전기 수요가 적을 때 만든 에너지를 수요가 몰릴 때 내보낸다",
+     "scope": {
+      "who": "발전소 규모 설비",
+      "limit": "대규모 설비"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "저장한 에너지는 나중에 전기로 바꿔 전력망에 보낸다",
+     "scope": {
+      "who": "전력망에 연결한 설비",
+      "limit": "전력망용"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Compressed-air_energy_storage&action=raw",
+     "quote": "is a way to [[energy storage|store energy]] for later use using [[compressed air]]."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Compressed-air_energy_storage&action=raw",
+     "quote": "energy generated during periods of low demand can be released during [[peak load]] periods."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Compressed-air_energy_storage&action=raw",
+     "quote": "The stored potential energy is later converted to electricity that is added to the power grid"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "압축공기",
+     "CAES"
+    ],
+    "paraphrase": [
+     "공기를 압축",
+     "압축 공기"
+    ],
+    "claims": [
+     "모든 설비가 천연가스 없이 돌아간다",
+     "효율이 높다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9327,
+   "hash": "9725cf32889acd5a",
+   "grade": 5,
+   "path": "기술·의학 > 항공·우주 기술 > 로켓·발사체",
+   "original": {
+    "question": "추진체가 내뿜는 물질의 속도와 비행체의 질량 변화로 비행체의 속도 변화를 구하는 식은 무엇일까요?",
+    "answer": "치올콥스키 로켓 방정식",
+    "also": [
+     "로켓 방정식",
+     "치올콥스키 방정식",
+     "치올콥스키 공식",
+     "치올코프스키 방정식",
+     "치올코프스키 로켓 방정식"
+    ],
+    "hint": "중력이나 저항처럼 바깥에서 가해지는 힘이 없는 조건을 가정합니다.",
+    "explain": "연료를 더 실으면 더 많은 화물을 나를 수 있을 것 같습니다. 그런데 추가한 연료 자체도 무게가 나갑니다. 그 무게를 밀어 올리는 데 다시 연료가 들어 실을 수 있는 화물에는 한계가 생깁니다."
+   },
+   "answerScope": {
+    "kind": "로켓 운동을 다루는 식 이름",
+    "mustDistinguish": [
+     "만유인력 법칙 · 케플러 법칙 — 궤도",
+     "운동량 보존 법칙 — 더 넓은 원리"
+    ],
+    "finalAnswers": [
+     "치올콥스키 로켓 방정식",
+     "로켓 방정식",
+     "치올콥스키 방정식",
+     "치올콥스키 공식",
+     "치올코프스키 방정식",
+     "치올코프스키 로켓 방정식"
+    ]
+   },
+   "purpose": "이 답을 알면 로켓이 왜 연료를 그렇게 많이 싣는지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "분출 속도와 질량 변화로 속도 변화를 구한다는 정의"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "연료를 더 실으면 그 무게 때문에 화물에 한계가 생긴다는 이야기"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-답샘",
+     "text": "우주여행과 로켓 추진을 연구했습니다",
+     "why": "질문은 '비행체 · 추진체'로 '로켓'을 피했는데 힌트가 '로켓'을 말해, 묻는 '식'과 붙이면 인정 답 '로켓 방정식'이 조립된다. '로켓' 없이 쥘 베른 · 우주여행이나 학자의 삶으로 쓸 것",
+     "direction": "지난 새 글: \"이 식에 이름을 남긴 러시아 학자는 쥘 베른의 소설에서 영감을 받아 우주여행과 로켓 추진을 연구했습니다.\" — 검수 지적을 고쳐 다시(재료: F1 F2 F3)",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "식에 이름이 붙은 사람은 아홉 살에 성홍열을 앓아 청력을 잃었다",
+     "scope": {
+      "who": "이 식의 이름이 된 러시아 학자",
+      "limit": "어린 시절"
+     },
+     "certainty": "fact",
+     "causal": "성홍열로 청력을 잃었다",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "그는 고등학교 수학 교사로 일했다",
+     "scope": {
+      "who": "같은 학자",
+      "limit": "1920년 은퇴까지"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "쥘 베른의 소설에 영감을 받아 우주여행과 로켓 추진을 이론으로 다뤘다",
+     "scope": {
+      "who": "같은 학자",
+      "limit": "이론 연구"
+     },
+     "certainty": "fact",
+     "causal": "쥘 베른의 소설에서 영감을 받았다",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "context",
+     "text": "그의 가장 중요한 저작은 1903년 5월에 나온 반작용 장치를 이용한 우주 탐사 논문이다",
+     "scope": {
+      "who": "같은 학자",
+      "limit": "1903년"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Konstantin_Tsiolkovsky&action=raw",
+     "quote": "At the age of 9, Konstantin caught [[scarlet fever]] and lost his hearing."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Konstantin_Tsiolkovsky&action=raw",
+     "quote": "He worked as a high school mathematics teacher until retiring in 1920"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Konstantin_Tsiolkovsky&action=raw",
+     "quote": "Inspired by the fiction of [[Jules Verne]], Tsiolkovsky theorized many aspects of space travel and [[Spacecraft propulsion|rocket propulsion]]."
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Konstantin_Tsiolkovsky&action=raw",
+     "quote": "His most important work, published in May 1903"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "치올콥스키",
+     "치올코프스키",
+     "로켓 방정식",
+     "Tsiolkovsky"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "이 식을 세계에서 처음 유도한 사람이라는 단정"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 10545,
+   "hash": "79fda4d65819c666",
+   "grade": 4,
+   "path": "기술·의학 > 항공·우주 기술 > 항공기",
+   "original": {
+    "question": "비행기 날개나 동체 일부처럼 커다란 항공기 부품을 나르려고 만든 에어버스의 광동체 수송기는 무엇일까요?",
+    "answer": "에어버스 벨루가",
+    "also": [
+     "에어버스 A300-600ST",
+     "A300-600ST",
+     "슈퍼 트랜스포터"
+    ],
+    "hint": "앞세대 수송기보다 크고 빠르며 효율도 높았습니다.",
+    "explain": "에어버스 벨루가는 흰돌고래와 닮은 생김새 때문에 그 동물의 이름으로 불리기 시작했습니다. 별명이 널리 퍼지자 제작사도 공식 명칭으로 채택했습니다."
+   },
+   "answerScope": {
+    "kind": "항공기(대형 부품 수송기) 이름",
+    "mustDistinguish": [
+     "슈퍼 구피 — 앞세대 수송기(프롭 계열)",
+     "벨루가XL — A330 기반 후속기",
+     "드림리프터 — 보잉의 부품 수송기"
+    ],
+    "finalAnswers": [
+     "에어버스 벨루가",
+     "에어버스 A300-600ST",
+     "A300-600ST",
+     "슈퍼 트랜스포터",
+     "벨루가",
+     "BelugaST"
+    ]
+   },
+   "purpose": "이 답을 알면 여러 나라에서 만든 비행기 부품이 어떻게 한곳에 모이는지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "날개 · 동체 같은 큰 부품을 나르는 에어버스 광동체 수송기라는 쓰임"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "흰돌고래를 닮은 생김새에서 별명이 생겨 공식 명칭이 됐다는 이야기"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-답샘",
+     "text": "A300 여객기의",
+     "why": "인정 답 'A300-600ST · 에어버스 A300-600ST'의 앞 글자다. 질문의 '에어버스'와 합치면 형식 번호가 거의 드러난다. 바탕 여객기의 형식명 없이 모양만 쓸 것",
+     "direction": "지난 새 글: \"A300 여객기의 동체 위쪽을 말굽 모양으로 크게 부풀리고 조종석은 화물칸 바닥보다 낮게 달았습니다. 앞쪽 화물 문은 위로 젖혀 엽니다.\" — 검수 지적을 고쳐 다시(재료: F1 F2 F3)",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "기수 쪽 화물실에 드나들 수 있도록 조종석을 화물칸 바닥 아래로 내려 달았다",
+     "scope": {
+      "who": "이 수송기(A300-600ST)",
+      "limit": "원래 A300 과 견준 개조"
+     },
+     "certainty": "fact",
+     "causal": "배선 · 조종 장치를 끊지 않고 앞에서 짐을 싣기 위해서",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "앞쪽 화물 문은 위로 젖혀 여는 방식이다",
+     "scope": {
+      "who": "이 수송기",
+      "limit": "앞 화물 문"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "날개 · 엔진 · 착륙 장치 · 동체 아래쪽은 바탕 여객기 그대로이고 위쪽 동체만 지름 7.7m의 거대한 말굽 모양이다",
+     "scope": {
+      "who": "이 수송기",
+      "limit": "바탕 A300 과 비교"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Airbus_Beluga&action=raw",
+     "quote": "the standard A300 cockpit was relocated down below the cargo-floor"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Airbus_Beluga&action=raw",
+     "quote": "Upward-swinging hinged door"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Airbus_Beluga&action=raw",
+     "quote": "the upper part of the fuselage forms an enormous horseshoe-shaped structure"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "벨루가",
+     "Beluga",
+     "A300-600ST",
+     "슈퍼 트랜스포터"
+    ],
+    "paraphrase": [
+     "고래",
+     "돌고래"
+    ],
+    "claims": [
+     "지금도 운항 중이다(국문 문서는 2026년 1월 퇴역)",
+     "세계에서 가장 큰 수송기"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 3744,
+   "hash": "b7f7d833dab6d67c",
+   "grade": 5,
+   "path": "문화·예술 > 음악 이론·악기 > 음계·화성",
+   "original": {
+    "question": "계이름을 지을 때 첫 연의 각 구절에서 첫 음절을 따온 중세 라틴어 찬가는 무엇일까요?",
+    "answer": "성 요한 찬가",
+    "also": [
+     "요한 찬가",
+     "세례 요한 찬가",
+     "우트 퀘앙트 락시스",
+     "성 요한 찬미가"
+    ],
+    "hint": "앞 구절들이 한 음씩 높은 음으로 시작해 여섯 음의 이름이 되었습니다.",
+    "explain": "일곱째 음 si는 ‘Sancte Ioannes’의 머리글자에서 왔고, 영국 음악 교사 세라 글로버가 이를 ti로 바꿔 불렀습니다."
+   },
+   "answerScope": {
+    "kind": "중세 라틴어 찬가 이름",
+    "mustDistinguish": [
+     "그레고리오 성가 — 더 넓은 갈래",
+     "도레미 송 — 뮤지컬 노래"
+    ],
+    "finalAnswers": [
+     "성 요한 찬가",
+     "요한 찬가",
+     "세례 요한 찬가",
+     "우트 퀘앙트 락시스",
+     "성 요한 찬미가",
+     "Ut queant laxis"
+    ]
+   },
+   "purpose": "이 답을 알면 도 · 레 · 미라는 계이름이 어디서 왔는지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "새 글(검수 통과)로 잠금: 계이름을 지을 때 첫 연의 각 구절에서 첫 음절을 따온 중세 라틴어 찬가는 무엇일까요?"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "일곱째 음이 머리글자에서 왔고 세라 글로버가 바꿔 불렀다는 이야기"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-뜻풀이",
+     "text": "복음서에서 예수에게 세례를 준 인물",
+     "why": "'세례자 요한'을 그대로 풀어 쓴 말이라 질문의 '찬가'와 붙이면 인정 답 '세례 요한 찬가'가 된다. 질문에서 없앤 흠이 힌트로 옮겨 왔다. 축일처럼 한 걸음 떨어진 단서로",
+     "direction": "지난 새 글: \"이 노래가 기리는 성인은 복음서에서 예수에게 세례를 준 인물입니다.\" — 검수 지적을 고쳐 다시(재료: F3 F5)",
+     "uses": [
+      "F3",
+      "F5"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "첫 연 반 행들의 첫 음절로 음 이름을 붙인 일은 보통 귀도 다레초의 것으로 여겨진다",
+     "scope": {
+      "who": "이 라틴어 찬가의 첫 연",
+      "limit": "전해지는 귀속(usually attributed)"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "음이름 붙이기와 악보 기록의 역사에서 맡은 몫으로 유명한 중세 라틴어 찬가다",
+     "scope": {
+      "who": "이 찬가",
+      "limit": "그레고리오 성가 전통"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "로마 전례에서는 6월 24일, 기리는 성인의 탄생 축일 성무일도에서 부른다",
+     "scope": {
+      "who": "로마 전례",
+      "limit": "6월 24일 성무일도"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "hint",
+     "text": "기리는 인물은 복음서에서 예수에게 세례를 준 사람이다",
+     "scope": {
+      "who": "찬가가 기리는 성인",
+      "limit": "복음서의 기록"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "hint",
+     "text": "그 인물은 헤롯 왕실의 부패를 비판했다가 살로메의 어머니 때문에 처형됐다고 전한다",
+     "scope": {
+      "who": "찬가가 기리는 성인",
+      "limit": "마르코 복음서의 설명"
+     },
+     "certainty": "legend",
+     "causal": "왕실 부패를 비판했다가 처형됐다",
+     "sourceId": "S5"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Ut_queant_laxis&action=raw",
+     "quote": "is usually attributed to [[Guido of Arezzo]]."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Ut_queant_laxis&action=raw",
+     "quote": "It is famous for its part in the history of [[musical notation]], in particular [[solmization]]."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Ut_queant_laxis&action=raw",
+     "quote": "the hymn is sung in the [[Liturgy of the Hours|Divine Office]] on June 24"
+    },
+    {
+     "id": "S4",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%84%B8%EB%A1%80%EC%9E%90_%EC%9A%94%ED%95%9C&action=raw",
+     "quote": "예수가 요한에게 세례 받았다고 언급한다"
+    },
+    {
+     "id": "S5",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%84%B8%EB%A1%80%EC%9E%90_%EC%9A%94%ED%95%9C&action=raw",
+     "quote": "헤롯왕실의 도덕적인 부패를 비판했다가 살로메의 어머니 농간으로 처형되었다고 설명"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "요한",
+     "우트",
+     "queant",
+     "Ioannes",
+     "세례자"
+    ],
+    "paraphrase": [
+     "John",
+     "Baptist"
+    ],
+    "claims": [
+     "귀도가 선율을 작곡했다",
+     "작사자가 확실히 파울루스 부제라는 단정"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9982,
+   "hash": "27ee8718b04ee754",
+   "grade": 4,
+   "path": "문화·예술 > 미술·화가 > 조각",
+   "original": {
+    "question": "19세기 초 일곱 번째 엘긴 백작이 파르테논 신전 등에서 떼어 영국으로 보낸 조각들을 무엇이라고 부를까요?",
+    "answer": "엘긴 마블",
+    "also": [
+     "엘긴 대리석",
+     "파르테논 마블",
+     "파르테논 조각",
+     "엘긴 마블스",
+     "엘진 마블",
+     "엘진 대리석",
+     "파르테논 대리석"
+    ],
+    "hint": "유물 가운데 띠 모양의 부조에는 말을 탄 사람들의 긴 행렬이 새겨져 있습니다. 장식을 떼어 가도록 한 사람의 이름을 따서 부릅니다.",
+    "explain": "1687년 베네치아군이 파르테논을 포격했을 때 조각 대부분이 크게 손상됐습니다. 그중에는 훗날 영국으로 옮겨진 조각도 있었는데, 그 조각들을 영국박물관에 두는 문제는 오랫동안 국제적인 논쟁거리였습니다."
+   },
+   "answerScope": {
+    "kind": "영국으로 옮겨진 고대 조각 모음의 이름",
+    "mustDistinguish": [
+     "파르테논 신전 — 건물",
+     "로제타석 — 이집트 비문",
+     "엘리시움이 아닌 다른 박물관 유물"
+    ],
+    "finalAnswers": [
+     "엘긴 마블",
+     "엘긴 대리석",
+     "파르테논 마블",
+     "파르테논 조각",
+     "엘긴 마블스",
+     "엘진 마블",
+     "엘진 대리석",
+     "파르테논 대리석",
+     "파르테논 마블스",
+     "엘긴 대리석 조각군",
+     "파르테논 대리석 조각군"
+    ]
+   },
+   "purpose": "이 답을 알면 문화재 반환 논쟁 뉴스를 이해할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "새 글(검수 통과)로 잠금: 유물 가운데 띠 모양의 부조에는 말을 탄 사람들의 긴 행렬이 새겨져 있습니다. 장식을 떼어 가도록 한 사람의 이름을 따서 부릅니다."
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1687년 포격 손상과 영국박물관 보관을 둘러싼 국제 논쟁"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "되돌림-문장",
+     "text": "19세기 초 그리스 아크로폴리스의 여러 건물에서 고대의 돌 장식들을 떼어 영국으로 보냈습니다.",
+     "why": "주어가 없어 누가 떼어 보냈는지 알 수 없다. 사람 이름 없이 '떼어 영국으로 보낸 고대의 돌 장식들'을 꾸밈말로 두는 식으로 장식을 주어로 세울 것",
+     "direction": "지난 새 글: \"19세기 초 그리스 아크로폴리스의 여러 건물에서 고대의 돌 장식들을 떼어 영국으로 보냈습니다. 이 유물들을 통틀어 부르는 이름은 무엇일까요?\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "19세기 초 오스만 지배하의 그리스 아크로폴리스에서 떼어 영국으로 실어 보낸 고대 그리스 조각 모음이다",
+     "scope": {
+      "who": "이 조각 모음",
+      "limit": "아크로폴리스의 여러 건물"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "이 모음은 떼어 가게 한 사람의 이름을 따서 불린다",
+     "scope": {
+      "who": "이 모음의 이름",
+      "limit": "1816년 영국박물관 이전 조건"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "시인 바이런은 떼어 간 이의 행동을 문화 파괴라고 거세게 비난했다",
+     "scope": {
+      "who": "바이런",
+      "limit": "당시 비판"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "hint",
+     "text": "모음의 큰 몫인 띠 모양 부조에는 말 탄 사람들의 긴 행렬이 새겨져 있다",
+     "scope": {
+      "who": "신전의 띠 부조",
+      "limit": "프리즈 전체의 46%가 기병"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Elgin_Marbles&action=raw",
+     "quote": "removed from [[Ottoman Greece]] in the early 19th century and shipped to Britain"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Elgin_Marbles&action=raw",
+     "quote": "the collection was transferred to the British Museum on the condition that it be kept together and named"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Elgin_Marbles&action=raw",
+     "quote": "strongly objected to the removal of the marbles from Greece, denouncing Elgin as a vandal."
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Parthenon_Frieze&action=raw",
+     "quote": "are all of horsemen and constitute 46% of the whole frieze."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "엘긴",
+     "엘진",
+     "마블",
+     "대리석",
+     "파르테논"
+    ],
+    "paraphrase": [
+     "Elgin",
+     "조각 모음"
+    ],
+    "claims": [
+     "불법 약탈이라는 단정(영국 쪽은 합법 주장)",
+     "관람객 기록을 깼다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 10675,
+   "hash": "3c84384b7de25e6e",
+   "grade": 2,
+   "path": "스포츠·게임 > 올림픽·국제대회 > 동계 올림픽",
+   "original": {
+    "question": "스키점프에서 공중에 뜬 뒤 스키 앞쪽을 좌우로 벌려 공기 저항에 유리한 모양을 만드는 기술은 무엇일까요?",
+    "answer": "V자 비행",
+    "also": [
+     "V자 비행법",
+     "V자 점프",
+     "V 스타일",
+     "V자 스타일",
+     "브이자 비행법",
+     "V자 자세"
+    ],
+    "hint": "이 기술이 보급되기 전에는 두 스키를 나란히 두는 방식이 기준이었습니다.",
+    "explain": "V자 비행은 초기에 이를 쓴 선수가 심판에게 낮은 점수를 받기도 했습니다. 1990년대 중반에는 선수들이 두루 쓰는 주류 기술이 됐습니다."
+   },
+   "answerScope": {
+    "kind": "스키점프의 비행 자세(기술) 이름",
+    "mustDistinguish": [
+     "평행 자세 — 두 스키를 나란히 두는 예전 방식",
+     "텔레마크 — 착지 때의 자세"
+    ],
+    "finalAnswers": [
+     "V자 비행",
+     "V자 비행법",
+     "V자 점프",
+     "V 스타일",
+     "V자 스타일",
+     "브이자 비행법",
+     "V자 자세"
+    ]
+   },
+   "purpose": "이 답을 알면 스키점프 중계에서 선수가 공중에서 스키를 왜 그렇게 두는지를 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "공중에서 스키 앞쪽을 좌우로 벌려 공기 저항에 유리한 모양을 만든다는 장면"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "초기 사용자가 심판에게 낮은 점수를 받았고 1990년대 중반에 주류가 됐다는 이야기"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-되풀이",
+     "text": "몸을 위로 띄우는 힘이 커져 … 이 힘이 약 28% 커졌습니다",
+     "why": "두 문장이 '힘이 커진다'를 거의 그대로 두 번 말한다. 첫 문장에는 무엇 때문에(이 자세로 날면), 28%에는 무엇에 견줘 커졌는지가 없다. 이 자세에서 커진다는 말을 넣어 한 번만 말하고, 수치는 한 실험이라고 적는다",
+     "direction": "지난 새 글: \"몸을 위로 띄우는 힘이 커져 선수가 공중에 더 오래 머물 수 있습니다. 한 풍동 실험에서는 이 힘이 약 28% 커졌습니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "바람 터널 실험에서 이 자세는 몸을 띄우는 힘(양력)을 28% 키운 것으로 나타났다고 전해진다",
+     "scope": {
+      "who": "이 자세로 나는 스키점프 선수",
+      "limit": "한 연구자(Johnson)가 말한 바람 터널 실험 수치"
+     },
+     "certainty": "estimate",
+     "causal": "문서가 말한 까닭: 양력이 커져 공중에 더 오래 머문다",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "스웨덴 선수 얀 보클뢰브가 1980년대 말과 1990년대 초에 이 방식을 널리 알렸다",
+     "scope": {
+      "who": "얀 보클뢰브",
+      "limit": "널리 알린 사람일 뿐 처음 만든 사람은 아니다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://slate.com/business/2014/02/why-ski-jumpers-fly-in-a-v-shape.html",
+     "quote": "According to Johnson, wind tunnel tests showed that the V Style improved air lift by 28 percent, meaning the jumper can remain in the air for a longer period of time."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Jan_Bokl%C3%B6v&action=raw",
+     "quote": "He is best known for popularising the now-ubiquitous"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "V자",
+     "브이",
+     "V 스타일"
+    ],
+    "paraphrase": [
+     "기러기 떼가 날 때의 대형처럼 — 모양이 곧 글자다",
+     "승리 손가락 표시 모양",
+     "알파벳 글자 모양이라는 풀이"
+    ],
+    "claims": [
+     "보클뢰브가 처음 만들었다",
+     "28%가 모든 선수에게 맞는 값이라는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 10399,
+   "hash": "03c00d8ca7d12de8",
+   "grade": 5,
+   "path": "스포츠·게임 > 올림픽·국제대회 > 올림픽 상징·의례",
+   "original": {
+    "question": "쿠베르탱이 1908년 런던 대회 때 영국 정부의 환영 행사에서 처음 소개한 대회의 이상을 담은 문구는 무엇일까요?",
+    "answer": "올림픽 신조",
+    "also": [
+     "올림픽 크리드"
+    ],
+    "hint": "이기는 것보다 잘 싸우는 데 더 큰 뜻을 두는 말입니다.",
+    "explain": "올림픽 신조의 정확한 유래는 분명하지 않습니다. 런던 대회 때 세인트폴 대성당에서 에설버트 탤벗 주교의 연설을 들은 쿠베르탱이 그 말에서 신조를 얻었다는 이야기도 있습니다."
+   },
+   "answerScope": {
+    "kind": "올림픽 상징 문구를 부르는 이름",
+    "mustDistinguish": [
+     "올림픽 표어(모토) — '더 빨리, 더 높이, 더 힘차게' 라틴어 표어",
+     "올림픽 선서 — 선수가 규칙 준수를 다짐하는 말",
+     "올림픽 정신 — 넓은 이념"
+    ],
+    "finalAnswers": [
+     "올림픽 신조",
+     "올림픽 크리드",
+     "올림픽 강령"
+    ]
+   },
+   "purpose": "이 답을 알면 대회에서 인용되는 쿠베르탱의 말이 어떤 이름으로 불리는지 이해할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "이기는 것보다 잘 싸우는 데 더 큰 뜻을 둔다는 내용"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "유래가 분명하지 않고 탤벗 주교의 말에서 얻었다는 이야기"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "되돌림-문장",
+     "text": "1908년 영국 정부의 환영 행사에서 지금과 조금 다른 형태로 소개됐습니다",
+     "why": "누가 소개했는지(쿠베르탱), 무슨 환영 행사인지(런던 올림픽 때)가 빠져 행사가 허공에 뜨고, 원문에 있던 가장 또렷한 단서가 없어졌다. 원래 흠은 '이름'을 묻는 끝 문장으로 풀렸으니 쿠베르탱과 대회 맥락은 살린다",
+     "direction": "지난 새 글: \"올림픽 운동의 이상을 담은 이 문구는 1908년 영국 정부의 환영 행사에서 지금과 조금 다른 형태로 소개됐습니다. ‘더 빨리, 더 높이, 더 힘차게’라는 표어와 구별되는 이 문구의 이름은 무엇일까요?\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "쿠베르탱이 1908년 7월 24일 영국 정부의 환영 행사에서 이 말을 조금 다른 꼴로 처음 했고, 그 뒤 올림픽 운동이 받드는 문구가 됐다",
+     "scope": {
+      "who": "피에르 드 쿠베르탱",
+      "limit": "IOC 공식 설명의 말"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "올림픽의 라틴어 표어는 '더 빨리, 더 높이, 더 힘차게'로 이 말과는 다른 것이다",
+     "scope": {
+      "who": "올림픽 표어",
+      "limit": "2021년에 함께가 덧붙었다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://www.olympics.com/ioc/faq/olympic-symbol-and-identity/what-is-the-olympic-creed",
+     "quote": "Pierre de Coubertin first spoke this phrase in a slightly different form at a reception given by the British government on 24 July 1908. It went on to become the Olympic Movement’s creed."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Olympic_symbols&action=raw",
+     "quote": "[[Latin]] for \"Faster, Higher, Stronger\""
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "신조",
+     "크리드",
+     "강령"
+    ],
+    "paraphrase": [
+     "믿음의 고백",
+     "이기는 것보다 참가하는 것(힌트 몫)",
+     "잘 싸우는 것이 중요하다(힌트 몫)"
+    ],
+    "claims": [
+     "쿠베르탱이 혼자 지었다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 10357,
+   "hash": "b9d537a940ea06d8",
+   "grade": 4,
+   "path": "스포츠·게임 > 격투기·육상·수영 > 격투기·복싱",
+   "original": {
+    "question": "프로 권투에서 라운드를 이긴 쪽에 10점을 주고 진 쪽에는 그보다 낮은 점수를 주는 채점 방식은 무엇일까요?",
+    "answer": "텐 포인트 머스트 시스템",
+    "also": [
+     "10점 필수제",
+     "10점제",
+     "10점 머스트 시스템",
+     "10포인트 머스트 시스템"
+    ],
+    "hint": "우열을 가리지 못한 라운드는 양쪽에 만점을 줍니다.",
+    "explain": "세계복싱평의회는 경기 점수를 매기는 기준으로 1968년에 텐 포인트 머스트 시스템을 도입했습니다."
+   },
+   "answerScope": {
+    "kind": "프로 권투의 라운드 채점 방식 이름",
+    "mustDistinguish": [
+     "아마추어 복싱의 컴퓨터·타격 채점",
+     "판정승 · KO 같은 승부 방식 — 채점 규칙이 아니다"
+    ],
+    "finalAnswers": [
+     "텐 포인트 머스트 시스템",
+     "10점 필수제",
+     "10점제",
+     "10점 머스트 시스템",
+     "10포인트 머스트 시스템"
+    ]
+   },
+   "purpose": "이 답을 알면 복싱 중계의 채점표 숫자를 읽을 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "지금 글: 프로 권투에서 라운드를 이긴 쪽에 10점을 주고 진 쪽에는 그보다 낮은 점수를 주는 채점 방식은 무엇일까요?"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "세계복싱평의회(WBC)가 1968년에 도입했다는 사실"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-문장",
+     "text": "종합격투기 통합 규칙에서도 이 방식으로 채점합니다",
+     "why": "앞 문장이 다운 감점 이야기라 '이 방식'이 질문의 채점 방식이 아니라 다운 때 점수 차를 벌리는 것을 가리키는 것으로 읽힌다. 그렇게 읽으면 재료에 없는 주장이 된다. 다운 문장은 이름으로 가는 길도 아니니 종합격투기 장면만 남긴다",
+     "direction": "지난 새 글: \"다운을 한 번 당하면 보통 점수 차가 한 점 더 벌어집니다. 종합격투기 통합 규칙에서도 이 방식으로 채점합니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+     "uses": [
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "오늘날 프로 복싱은 라운드를 이긴 선수에게 정해진 만점을 주고 진 선수에게는 그보다 낮은 점수를 준다",
+     "scope": {
+      "who": "프로 복싱의 심판",
+      "limit": "감점은 별도. 채점 규칙은 단체마다 세부가 다를 수 있다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "종합격투기의 통합 규칙도 모든 경기에 이 방식을 쓴다",
+     "scope": {
+      "who": "종합격투기 통합 규칙을 따르는 경기",
+      "limit": "통합 규칙의 설명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "다운 한 번이면 점수 차가 한 점 더 벌어지고 두 번이면 두 점 더 벌어진다",
+     "scope": {
+      "who": "다운당한 선수",
+      "limit": "보통의 경우"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Professional_boxing&action=raw",
+     "quote": "to the victor of the round"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Mixed_martial_arts_rules&action=raw",
+     "quote": "system]] is used for all fights."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Professional_boxing&action=raw",
+     "quote": "For each knockdown in a round, the judge typically deducts an additional point from the fighter knocked down"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "10점",
+     "텐 포인트",
+     "10포인트",
+     "머스트",
+     "필수제"
+    ],
+    "paraphrase": [
+     "승자에게 반드시 주어야 하는 점수",
+     "십 점을 무조건 준다",
+     "9 대 10처럼 점수 예를 드는 말"
+    ],
+    "claims": [
+     "모든 복싱 단체가 똑같다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 11867,
+   "hash": "659c6355c5823e5a",
+   "grade": 5,
+   "path": "자연과학 > 동물 > 동물의 습성·생태",
+   "original": {
+    "question": "코끼리나 판다 새끼가 식물을 소화하는 데 필요한 세균을 얻으려고 어미 몸에서 소화되고 남은 것을 받아먹는 행동을 무엇이라고 할까요?",
+    "answer": "식분증",
+    "also": [
+     "호분증"
+    ],
+    "hint": "코알라와 하마의 새끼에게서도 볼 수 있습니다.",
+    "explain": "코알라 어미는 새끼가 유칼립투스를 먹을 준비를 하도록 세균이 가득한 묽은 배설물을 먹입니다."
+   },
+   "answerScope": {
+    "kind": "배설물을 먹는 동물 행동의 이름",
+    "mustDistinguish": [
+     "맹장변 먹기(cecotrophy) — 문서는 배설물이 아니라며 따로 부른다",
+     "이식증 — 음식이 아닌 것을 먹는 넓은 증상"
+    ],
+    "finalAnswers": [
+     "식분증",
+     "호분증"
+    ]
+   },
+   "purpose": "이 답을 알면 동물 새끼가 장내 세균을 어떻게 얻는지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "코끼리·판다 새끼가 세균을 얻으려고 어미의 소화되고 남은 것을 받아먹는다는 장면"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "새 글(검수 통과)로 잠금: 코알라 어미는 새끼가 유칼립투스를 먹을 준비를 하도록 세균이 가득한 묽은 배설물을 먹입니다."
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-말투",
+     "text": "위키백과에서는 … 이런 버릇을 보이기도 한다고 설명합니다",
+     "why": "게임 힌트가 출처 이름을 대는 말투다. '이런 버릇'은 개 이야기가 나오기 전이라 질문의 '어미에게서 받아먹는 행동'을 가리키게 되어 개의 장면이 그려지지 않는다. 출처 없이 '일부 개'라는 범위만 지켜 개를 키우는 집의 장면으로 적는다",
+     "direction": "지난 새 글: \"위키백과에서는 말린 가공 사료만 먹는 일부 개가 부족한 소화 효소를 얻으려고 이런 버릇을 보이기도 한다고 설명합니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "소화 효소가 모자란 개가 배설물을 먹어 효소를 얻기도 한다",
+     "scope": {
+      "who": "일부 개",
+      "limit": "말린 가공 사료만 먹는 일부 개에 대한 설명"
+     },
+     "certainty": "claim",
+     "causal": "문서가 말한 까닭: 효소를 얻으려고",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "코알라 어미는 유칼립투스 식사를 준비시키려고 세균이 가득한 묽은 배설물을 내주고 새끼가 받아먹는다",
+     "scope": {
+      "who": "코알라 모자",
+      "limit": "유칼립투스로 넘어갈 무렵의 새끼"
+     },
+     "certainty": "fact",
+     "causal": "문서가 말한 까닭: 유칼립투스 식사 준비",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "햄스터·기니피그 등은 자기 배설물을 먹는데 장내 세균이 만든 비타민 B·K의 공급원으로 여겨진다",
+     "scope": {
+      "who": "햄스터 · 기니피그 등",
+      "limit": "여겨진다는 설명"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Coprophagia&action=raw",
+     "quote": "Some dogs may lack critical digestive enzymes when they are only eating processed dried foods, so they gain these from consuming fecal matter."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Koala&action=raw",
+     "quote": "the mother prepares it for a eucalyptus diet by producing a faecal pap that the joey eats from her cloaca."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Coprophagia&action=raw",
+     "quote": "which are thought to be a source of [[vitamin]]s [[B vitamins|B]] and [[Vitamin K|K]], produced by gut bacteria."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "식분",
+     "호분"
+    ],
+    "paraphrase": [
+     "똥을 먹는 증세",
+     "배설물 섭취라는 풀이"
+    ],
+    "claims": [
+     "모든 개의 버릇이 효소 때문",
+     "토끼 맹장변을 배설물로 본다/안 본다를 단정하는 다툼은 피한다"
+    ]
+   },
+   "short": [
+    "힌트: 개의 버릇 장면 재료가 한 줄뿐이고 까닭은 일부 개의 것"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 10010,
+   "hash": "3ec0dd5a17f17629",
+   "grade": 5,
+   "path": "자연과학 > 수학·수 상식 > 수학 기호·용어",
+   "original": {
+    "question": "원소가 무한히 많은 집합도 크기를 비교할 수 있도록 칸토어가 사용한 수를 무엇이라고 할까요?",
+    "answer": "알레프 수",
+    "also": [
+     "알레프",
+     "ℵ",
+     "알레프 영",
+     "알레프 널"
+    ],
+    "hint": "히브리 문자를 써서 여러 가지 크기를 나타냅니다.",
+    "explain": "알레프 수에 쓰인 기호는 칸토어가 고른 히브리 알파벳의 첫 글자입니다."
+   },
+   "answerScope": {
+    "kind": "무한집합의 크기를 나타내는 수(기수)의 이름",
+    "mustDistinguish": [
+     "초한수 — 무한을 넘는 수 전반(서수 포함)",
+     "서수 — 순서를 세는 수",
+     "베트 수 — 멱집합을 거듭해 만드는 다른 무한 기수"
+    ],
+    "finalAnswers": [
+     "알레프 수",
+     "알레프",
+     "ℵ"
+    ]
+   },
+   "purpose": "이 답을 알면 무한에도 크기의 차례가 있다는 것을 표기와 함께 설명할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "히브리 문자를 써서 여러 크기를 나타낸다는 것"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "기호가 칸토어가 고른 히브리 알파벳 첫 글자라는 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "되돌림-문장",
+     "text": "이때 같은 기호에 아래첨자 0, 1, 2를 차례로 붙여",
+     "why": "앞에 기호 이야기가 없어 '같은 기호'가 가리키는 말이 없고 '이때'도 이어지는 때가 없다. '하나의 기호에 아래첨자를 붙여 차례로 적는다'처럼 앞말 없이 서게 한다. 작은 순서대로 모든 크기를 센다는 조건(베트 수와 가름)은 남긴다",
+     "direction": "지난 새 글: \"무한집합의 크기를 작은 순서대로 나열하면 맨 앞에 자연수 집합의 크기가 옵니다. 이때 같은 기호에 아래첨자 0, 1, 2를 차례로 붙여 각 크기를 나타내는 수의 이름은 무엇일까요?\" — 검수 지적을 고쳐 다시(재료: F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "가장 작은 무한집합인 자연수의 크기를 첨자 0이 붙은 기호로 적고, 그 다음 크기들을 첨자 1, 2를 붙여 차례로 적는다",
+     "scope": {
+      "who": "정렬 가능한 무한집합의 크기",
+      "limit": "선택공리 없는 체계에서는 모든 무한집합에 해당하지 않는다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "칸토어가 이 기호 표기를 도입했다",
+     "scope": {
+      "who": "게오르크 칸토어",
+      "limit": "표기의 도입자"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Aleph_number&action=raw",
+     "quote": "The smallest cardinality of an infinite set is that of the [[natural number]]s, denoted by <math>\\aleph_0</math>"
+    },
+    {
+     "id": "S2",
+     "url": "https://encyclopediaofmath.org/wiki/Aleph",
+     "quote": "As symbols, alephs were introduced by G. Cantor"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "알레프",
+     "ℵ",
+     "초한"
+    ],
+    "paraphrase": [
+     "히브리 첫 글자(힌트 몫)"
+    ],
+    "claims": [
+     "모든 무한집합이 이 수 하나를 가진다"
+    ]
+   },
+   "short": [
+    "가름 판정은 히브리 조건을 질문에 넣고 힌트를 바꾸라고 했으나 힌트는 잠김 — 질문은 첨자 조건으로 좁힌다"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 1195,
+   "hash": "f270812e8cb16799",
+   "grade": 4,
+   "path": "인문·사회 > 정치·법 상식 > 헌법·법 개념",
+   "original": {
+    "question": "행위 당시 죄가 아니었던 일을 나중에 만든 법으로 거슬러 처벌할 수 없다는 원칙은 무엇일까요?",
+    "answer": "소급입법 금지",
+    "also": [
+     "소급입법 금지의 원칙",
+     "소급효 금지",
+     "형벌불소급",
+     "불소급의 원칙",
+     "법률불소급",
+     "소급효 금지 원칙",
+     "법률 불소급의 원칙"
+    ],
+    "hint": "헌법 제13조는 이런 방식으로 참정권을 제한하거나 재산권을 빼앗는 것도 막고 있습니다.",
+    "explain": "이 원칙을 담은 헌법 제13조에는 같은 범죄로 거듭 처벌받지 않으며, 친족의 행위로 불이익을 받지 않는다는 내용도 있습니다."
+   },
+   "answerScope": {
+    "kind": "법 원칙 이름",
+    "mustDistinguish": [
+     "죄형법정주의 — 처벌하려면 미리 법률에 정해야 한다는 큰 원칙이고, 정답은 그 가운데 시간 순서에 관한 것",
+     "일사부재리(이중처벌 금지) — 같은 범죄를 거듭 처벌하지 않는 원칙",
+     "연좌제 금지 — 친족의 행위로 불이익을 주지 않는 원칙"
+    ],
+    "finalAnswers": [
+     "소급입법 금지",
+     "소급입법 금지의 원칙",
+     "소급효 금지",
+     "형벌불소급",
+     "불소급의 원칙",
+     "법률불소급",
+     "소급효 금지 원칙",
+     "법률 불소급의 원칙",
+     "형벌불소급의 원칙",
+     "소급처벌 금지"
+    ]
+   },
+   "purpose": "이 답을 알면 새로 만든 처벌법이 이미 벌어진 일에 적용되는지 따질 때 왜 안 되는지를 이해하고 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "행위 때는 죄가 아니었던 일을 나중 법으로 처벌하지 못한다는 뜻풀이"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "헌법 제13조가 담고 있다는 것과 같은 조문의 이중처벌 금지 · 연좌제 금지"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-문장",
+     "text": "반대로 우리 형법에서는",
+     "why": "바로 앞 문장은 '죄형법정주의에서 나온 원칙 가운데 하나'라는 자리만 말해 '반대로'가 맞설 내용이 힌트 안에 없다. 질문까지 건너가야 무엇의 반대인지 알 수 있다. 무엇과 반대인지(나중 법이 불리할 때와 가벼워질 때의 갈림)가 드러나게 이어야 한다",
+     "direction": "지난 새 글: \"죄형법정주의에서 나온 원칙 가운데 하나입니다. 반대로 우리 형법에서는 범죄를 저지른 뒤 법이 바뀌어 형이 가벼워지면 새 법을 적용합니다.\" — 검수 지적을 고쳐 다시(재료: F2 F1)",
+     "uses": [
+      "F2",
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "죄형법정주의에서 갈라져 나온 원칙 가운데 하나다",
+     "scope": {
+      "who": "형법의 죄형법정주의",
+      "limit": "파생 원칙 여럿 가운데 하나 — 성문법률 · 명확성 · 유추해석 금지 등이 함께 있다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "범죄 뒤에 법이 바뀌어 죄가 아니게 되거나 형이 더 가벼워지면 새 법을 따른다",
+     "scope": {
+      "who": "대한민국 형법 제1조 제2항",
+      "limit": "행위자에게 유리하게 바뀐 경우만 — 무겁게 바뀐 법에는 해당하지 않는다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "헌법 제13조 제2항은 이런 방식의 입법으로 참정권을 제한하거나 재산권을 빼앗는 것을 금지한다",
+     "scope": {
+      "who": "대한민국 국민",
+      "limit": "헌법 조문. 원래 힌트의 내용 — 조문 원문에 정답 글자가 있어 그대로 옮기면 샌다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A3%84%ED%98%95%EB%B2%95%EC%A0%95%EC%A3%BC%EC%9D%98&action=raw",
+     "quote": "# [[소급효금지의 원칙]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD_%ED%98%95%EB%B2%95_%EC%A0%9C1%EC%A1%B0&action=raw",
+     "quote": "범죄를 구성하지 아니하거나 형이 구법보다 경한 때에는 신법에 의한다"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD_%ED%97%8C%EB%B2%95_%EC%A0%9C13%EC%A1%B0&action=raw",
+     "quote": "[[참정권]]의 제한을 받거나 [[재산권]]을 박탈당하지 아니한다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "소급",
+     "불소급",
+     "거슬러",
+     "법률불소급",
+     "형벌불소급",
+     "소급효"
+    ],
+    "paraphrase": [
+     "지난 일에는 새 법을 미치게 하지 않는다",
+     "법은 뒤를 돌아보지 않는다",
+     "나중에 만든 법은 앞으로의 일에만 적용한다"
+    ],
+    "claims": [
+     "예외가 전혀 없는 절대 원칙이라는 주장 — 민사 · 부진정 입법 등은 사정이 다르다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9646,
+   "hash": "def202b033cb8888",
+   "grade": 4,
+   "path": "자연과학 > 천문·우주 > 은하·우주론",
+   "original": {
+    "question": "생명 없는 물질에서 우주로 퍼져 나가는 문명이 되기까지 어딘가에 넘기 힘든 고비가 있다는 가설에서 그 고비를 무엇이라고 할까요?",
+    "answer": "그레이트 필터",
+    "also": [
+     "거대 여과기",
+     "대여과기",
+     "거대 필터",
+     "대여과기 가설",
+     "대여과"
+    ],
+    "hint": "이 가설을 제안한 경제학자는 고도로 발달한 생명체가 이미 지구에 자리 잡았다면 우리가 알아차렸을 것이라고 봤습니다.",
+    "explain": "그레이트 필터를 제안한 로빈 핸슨은 외계 생명의 증거가 인류에겐 나쁜 소식일 가능성이 크다고 봤습니다. 생명이 우리 단계까지 쉽게 진화할 수 있었다면, 우주로 뻗어 나가기 어렵게 만드는 고비는 우리 앞에 놓여 있을 가능성이 커지기 때문입니다. 그래서 핸슨은 외계 생명 탐색에서 아무것도 발견되지 않는 쪽을 좋은 소식으로 봤습니다."
+   },
+   "answerScope": {
+    "kind": "가설 속 장벽의 이름",
+    "mustDistinguish": [
+     "페르미 역설 — 외계 문명의 증거가 왜 없는가 하는 물음 자체",
+     "희귀한 지구 가설 — 지구 같은 조건이 드물다는 주장",
+     "드레이크 방정식 — 교신 가능한 문명 수를 어림하는 식"
+    ],
+    "finalAnswers": [
+     "그레이트 필터",
+     "거대 여과기",
+     "대여과기",
+     "거대 필터",
+     "대여과",
+     "거대한 필터"
+    ]
+   },
+   "purpose": "이 답을 알면 외계 생명을 찾았다는 소식이 왜 인류의 앞날 이야기로 이어지는지를 이해하고 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "생명 없는 물질에서 우주로 퍼지는 문명까지 어딘가에 넘기 힘든 고비가 있다는 가설의 뼈대"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "지금 글: 그레이트 필터를 제안한 로빈 핸슨은 외계 생명의 증거가 인류에겐 나쁜 소식일 가능성이 크다고 봤습니다. 생명이 우리 단계까지 쉽게 진화할 수 있었다면, 우주로 뻗어 나가기 어렵게 만드는 고비는 우리 앞에 놓여 있을 가능성이 커지기 때문입니다. 그래서 핸슨은 외계 생명 탐색에서 아무것도 발견되지 않는 쪽을 좋은 소식으로 봤습니다."
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "되돌림-문장",
+     "text": "이 가설은",
+     "why": "힌트 안의 앞 문장은 페르미의 물음만 말해 '이 가설'이 가리킬 앞말이 없고, 페르미의 물음(페르미 역설)을 가설로 부르는 것처럼 읽힌다. 두 문장도 이어지는 고리 없이 따로 놓였다. 질문 속 '고비'를 먼저 잇거나 가리키는 말을 분명히 해야 한다",
+     "direction": "지난 새 글: \"물리학자 페르미는 외계 지적 생명체를 두고 ‘그들은 어디에 있는가?’라고 물었다고 전해집니다. 이 가설은 인류가 이미 고비를 넘겼을 가능성과 앞으로 자멸할 가능성을 모두 열어 둡니다.\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "물리학자 페르미가 외계 지적 생명체를 두고 \"그들은 어디에 있는가\"라고 물었다는 일화가 페르미 역설의 유래다",
+     "scope": {
+      "who": "엔리코 페르미",
+      "limit": "1950년 동료들과의 점심 자리 일화"
+     },
+     "certainty": "legend",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "이 고비는 우리의 과거에 있을 수도 있고 앞으로 닥칠 자기 파괴일 수도 있다",
+     "scope": {
+      "who": "가설이 말하는 장벽",
+      "limit": "어느 쪽인지 정해지지 않았다는 가설 안의 논의"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "핸슨은 외계 생명의 증거가 나쁜 (그러나 값진) 소식일 가능성이 크다고 했다",
+     "scope": {
+      "who": "로빈 핸슨의 1998년 글",
+      "limit": "핸슨의 주장"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "생명이 우리 단계까지 진화하기 쉬웠을수록 우리의 앞날은 더 어두울 것이라고 봤다",
+     "scope": {
+      "who": "로빈 핸슨의 주장",
+      "limit": "가설 안의 추론 · \"probably\""
+     },
+     "certainty": "claim",
+     "causal": "진화가 쉬웠다면 남은 고비가 앞에 있을 가능성이 커지기 때문 (원문 해설의 흐름)",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "context",
+     "text": "철학자 보스트롬은 화성 탐사선이 아무것도 발견하지 않기를 바란다고 썼다",
+     "scope": {
+      "who": "닉 보스트롬의 글",
+      "limit": "개인의 바람 — 해설에 넣으면 길어지므로 선택 재료"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S5"
+    },
+    {
+     "id": "F6",
+     "role": "context",
+     "text": "이 가설을 제안한 핸슨은 경제학자다",
+     "scope": {
+      "who": "로빈 핸슨",
+      "limit": "직업 소개"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S6"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8E%98%EB%A5%B4%EB%AF%B8_%EC%97%AD%EC%84%A4&action=raw",
+     "quote": "그러면 그들은 어디에 있는가?"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B7%B8%EB%A0%88%EC%9D%B4%ED%8A%B8_%ED%95%84%ED%84%B0&action=raw",
+     "quote": "높은 가능성의 자기 파괴로 작용할 수도 있다"
+    },
+    {
+     "id": "S3",
+     "url": "https://mason.gmu.edu/~rhanson/greatfilter.html",
+     "quote": "extraterrestrials is likely bad (though valuable) news."
+    },
+    {
+     "id": "S4",
+     "url": "https://mason.gmu.edu/~rhanson/greatfilter.html",
+     "quote": "was for life to evolve to our stage, the bleaker our future chances"
+    },
+    {
+     "id": "S5",
+     "url": "https://nickbostrom.com/extraterrestrial.pdf",
+     "quote": "But I hope that our Mars probes will discover nothing"
+    },
+    {
+     "id": "S6",
+     "url": "https://en.wikipedia.org/w/index.php?title=Great_Filter&action=raw",
+     "quote": "is economist Robin Hanson's name"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "그레이트",
+     "필터",
+     "여과",
+     "거대",
+     "걸러",
+     "거름"
+    ],
+    "paraphrase": [
+     "대부분이 빠져나가지 못하고 막히는 체",
+     "통과하는 것만 남기는 장치",
+     "커다란 거름망"
+    ],
+    "claims": [
+     "고비가 어디인지 밝혀졌다는 주장",
+     "외계 문명이 없다고 확인됐다는 주장",
+     "핸슨이 페르미 역설을 처음 제기했다는 주장"
+    ]
+   },
+   "short": []
+  }
+ ]
+}
