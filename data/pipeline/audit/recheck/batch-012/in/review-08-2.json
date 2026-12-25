@@ -1,0 +1,2829 @@
+{
+ "rev": "r4",
+ "batch": "review-08-2",
+ "cards": [
+  {
+   "id": 1279,
+   "newIs": {
+    "hint": "Y",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1279,
+    "hash": "b1b3a1b32a7ec069",
+    "grade": 2,
+    "path": "인문·사회 > 전쟁·군사사 > 제2차 세계대전",
+    "original": {
+     "question": "제2차 세계대전 중 최초의 핵무기를 개발했으며, 오펜하이머가 참여한 연구 개발 사업은 무엇일까요?",
+     "answer": "맨해튼 계획",
+     "also": [
+      "맨해튼 프로젝트"
+     ],
+     "hint": "영화 '오펜하이머'의 배경이 된 사업입니다.",
+     "explain": "맨해튼 계획은 첫 본부가 맨해튼에 있어 육군의 사업 이름이 '맨해튼 지구'가 된 데서 이름이 왔습니다. 가장 많을 때는 약 13만 명이 일했습니다."
+    },
+    "answerScope": {
+     "kind": "역사 속 연구 개발 사업의 이름",
+     "mustDistinguish": [
+      "아폴로 계획 — 달 착륙이 아니라 핵폭탄",
+      "트리니티 — 사업이 아니라 첫 폭발 실험"
+     ],
+     "finalAnswers": [
+      "맨해튼 계획",
+      "맨해튼 프로젝트",
+      "맨하탄 프로젝트"
+     ]
+    },
+    "purpose": "이 답을 알면 2차 대전 말 핵폭탄이 어떻게 나왔는지 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "2차 대전 중 최초의 핵무기 개발, 오펜하이머 참여"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "",
+      "why": "오펜하이머를 영화 이름으로 다시 말함",
+      "direction": "F1 의 뉴멕시코 사막 첫 폭발 실험 장면이나 F2 의 로스앨러모스로. 영화·인물 이름은 빼기",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "",
+      "why": "주어가 겹쳐 꼬임",
+      "direction": "F3 로 첫 사무실이 맨해튼이라 육군 구역 이름이 그리 붙었다는 것을 한 문장 한 주어로 풀고 F4 인원은 그대로",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "1945년 7월 16일 뉴멕시코 사막의 트리니티에서 세계 첫 원자폭탄 실험이 이뤄졌다",
+      "scope": {
+       "who": "이 사업의 실험",
+       "limit": "첫 실험 한 번"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "폭탄 연구와 제작은 뉴멕시코의 로스앨러모스 연구소에서 진행됐다",
+      "scope": {
+       "who": "이 사업의 무기 개발 부문",
+       "limit": "개발·제작 부문(정제 등은 다른 곳)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "첫 본부가 맨해튼에 있었고, 공병대 구역을 있는 도시 이름으로 부르던 관례를 따라 이름을 붙였다",
+      "scope": {
+       "who": "육군 공병대의 구역 이름",
+       "limit": "책임자 그로브스가 관례를 따른 일"
+      },
+      "certainty": "fact",
+      "causal": "첫 본부가 맨해튼에 있었고 공병대는 구역을 소재 도시 이름으로 부르는 관례가 있었다",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "가장 많을 때 약 13만 명이 일했다",
+      "scope": {
+       "who": "사업 인원",
+       "limit": "최고치 어림"
+      },
+      "certainty": "estimate",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ahf.nuclearmuseum.org/ahf/history/manhattan-project/",
+      "quote": "the world’s first atomic bomb was tested at the Trinity site in the New Mexico desert"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A7%A8%ED%95%B4%ED%8A%BC_%EA%B3%84%ED%9A%8D&action=raw",
+      "quote": "폭탄의 개발 및 제작은 [[뉴멕시코주]]에 있는 [[로스앨러모스 연구소]]에서 진행되었고"
+     },
+     {
+      "id": "S3",
+      "url": "https://ahf.nuclearmuseum.org/ahf/history/manhattan-project/",
+      "quote": "its first offices were actually in Manhattan, at 270 Broadway. General Leslie R. Groves"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Manhattan_Project&action=raw",
+      "quote": "employed nearly 130,000 people at its peak"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "맨해튼 계획",
+      "맨해튼 프로젝트",
+      "맨하탄 프로젝트",
+      "맨해튼",
+      "맨하탄",
+      "계획",
+      "프로젝트"
+     ],
+     "paraphrase": [
+      "뉴욕의 한 자치구",
+      "뉴욕 섬"
+     ],
+     "claims": [
+      "첫 본부 말고 다른 까닭",
+      "일한 사람이 정확히 13만 명"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1279,
+    "status": "written",
+    "hint": "1945년 7월 뉴멕시코 사막에서 세계 첫 원자폭탄 실험을 했습니다. 폭탄 연구와 제작은 로스앨러모스 연구소에서 진행했습니다.",
+    "explain": "미국 육군 공병대에는 구역을 그곳이 있는 도시의 이름으로 부르는 관례가 있었습니다. 이 사업은 첫 본부가 맨해튼에 있어 그 이름을 얻었습니다. 가장 많을 때는 약 13만 명이 일했습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "1945년 7월 뉴멕시코 사막에서 세계 첫 원자폭탄 실험을 했습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "폭탄 연구와 제작은 로스앨러모스 연구소에서 진행했습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "미국 육군 공병대에는 구역을 그곳이 있는 도시의 이름으로 부르는 관례가 있었습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "이 사업은 첫 본부가 맨해튼에 있어 그 이름을 얻었습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "가장 많을 때는 약 13만 명이 일했습니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 9746,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9746,
+    "hash": "beae653d6181d961",
+    "grade": 1,
+    "path": "자연과학 > 동물 > 포유류",
+    "original": {
+     "question": "디즈니 애니메이션 ‘라이온 킹’에서 티몬으로 등장하는 동물은 무엇일까요?",
+     "answer": "미어캣",
+     "also": [],
+     "hint": "구부러진 튼튼한 앞발톱이 있어 굴을 파는 데 알맞습니다.",
+     "explain": "미어캣은 무리가 먹이를 찾을 때 번갈아 망을 봅니다. 망을 보는 미어캣은 포식자를 발견하면 소리로 동료에게 알립니다. 땅에서 다가올 때와 하늘에서 다가올 때 내는 소리도 다릅니다."
+    },
+    "answerScope": {
+     "kind": "동물 이름",
+     "mustDistinguish": [
+      "프레리도그 — 설치류가 아니라 몽구스과"
+     ],
+     "finalAnswers": [
+      "미어캣",
+      "수리카타"
+     ]
+    },
+    "purpose": "이 답을 알면 「라이온 킹」의 티몬이나 동물 다큐의 장면을 알아볼 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "디즈니 「라이온 킹」의 티몬"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "번갈아 망을 보고 소리로 경보하는 습성"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "",
+      "why": "굴 파는 발톱은 여러 동물에 맞음",
+      "direction": "F1 의 뒷발로 꼿꼿이 선 자세와 F2 의 눈가 동그란 무늬를 함께. 해설에 남은 습성은 빼기",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "몸을 곧추세워 서기에 알맞은 몸을 가졌다",
+      "scope": {
+       "who": "이 종",
+       "limit": "몸의 적응 일반"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "눈 둘레에 크고 동그란 무늬가 있고 몸에는 줄무늬가 있다",
+      "scope": {
+       "who": "이 종의 겉모습",
+       "limit": "겉모습 일반"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "몽구스과에 속하는 작은 포유류다",
+      "scope": {
+       "who": "이 종",
+       "limit": "분류"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Meerkat&action=raw",
+      "quote": "It is well adapted for digging, movement through tunnels, and standing erect"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Meerkat&action=raw",
+      "quote": "Note the banded pattern, the big eye circles, and the thin tail."
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%AF%B8%EC%96%B4%EC%BA%A3&action=raw",
+      "quote": "[[몽구스과]]에 속하는 포유동물이다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "미어캣",
+      "수리카타",
+      "미어",
+      "어캣",
+      "수리",
+      "카타",
+      "meerkat"
+     ],
+     "paraphrase": [
+      "호수 고양이"
+     ],
+     "claims": [
+      "눈가 무늬가 햇빛을 막는다",
+      "태양의 천사 별명의 유래"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9746,
+    "status": "written",
+    "hint": "몽구스과의 작은 동물로, 몸을 꼿꼿이 세우고 설 수 있습니다. 눈 둘레에는 크고 동그란 무늬가 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "몽구스과의 작은 동물로, 몸을 꼿꼿이 세우고 설 수 있습니다.",
+       "f": [
+        "F1",
+        "F3"
+       ]
+      },
+      {
+       "s": "눈 둘레에는 크고 동그란 무늬가 있습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 716,
+   "newIs": {
+    "question": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 716,
+    "hash": "b0d1a91789d8a1a1",
+    "grade": 1,
+    "path": "자연과학 > 동물 > 포유류",
+    "original": {
+     "question": "물 위로 올라와 공기로 숨 쉬고, 새끼를 낳아 젖을 먹이는 바다의 포유류 무리는 무엇일까요?",
+     "answer": "고래",
+     "also": [
+      "고래류"
+     ],
+     "hint": "드라마 《이상한 변호사 우영우》의 주인공이 푹 빠져 있는 동물입니다.",
+     "explain": "이 무리에 속하는 흰긴수염고래 새끼는 진한 젖을 먹으며 하루에 몸무게가 약 90kg씩 늡니다."
+    },
+    "answerScope": {
+     "kind": "동물 무리 이름",
+     "mustDistinguish": [
+      "물범·바다소 — 머리 꼭대기 분수공이 없다",
+      "상어 — 포유류가 아니다"
+     ],
+     "finalAnswers": [
+      "고래",
+      "고래류",
+      "경예"
+     ]
+    },
+    "purpose": "이 답을 알면 바다에 사는 동물 가운데 물고기와 포유류를 가려 설명할 수 있다",
+    "rewrite": [
+     "question"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "question"
+    ],
+    "locked": [
+     {
+      "field": "hint",
+      "keepsWhat": "드라마 《이상한 변호사 우영우》 주인공이 좋아하는 동물"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "흰긴수염 새끼가 하루 약 90kg씩 는다는 것"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "Q3",
+      "text": "",
+      "why": "숨 쉬고 젖 먹이는 것은 바다 포유류 모두의 특징",
+      "direction": "원문의 공기 호흡·젖(F3)에 F1 의 머리 꼭대기 분수공을 더해 좁히기. F2 의 수평 꼬리지느러미는 보조",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "머리 꼭대기에 분수공(콧구멍)이 있다",
+      "scope": {
+       "who": "이 무리",
+       "limit": "무리의 주된 특징"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "꼬리지느러미가 수평이고 앞다리는 지느러미로 변했으며 뒷다리는 퇴화했다",
+      "scope": {
+       "who": "이 무리",
+       "limit": "몸의 생김 일반"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "core",
+      "text": "물에 살지만 폐로 호흡하는 포유류다",
+      "scope": {
+       "who": "이 무리",
+       "limit": "무리 전체"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B3%A0%EB%9E%98&action=raw",
+      "quote": "머리 꼭대기에 [[분수공]]이 있는"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B3%A0%EB%9E%98&action=raw",
+      "quote": "앞다리는 지느러미로 진화하였으며, 뒷다리는 퇴화하였는데"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B3%A0%EB%9E%98&action=raw",
+      "quote": "물 속에 살지만 폐로 호흡을 하고"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "고래",
+      "고래류",
+      "경예",
+      "whale",
+      "cetacea"
+     ],
+     "paraphrase": [
+      "鯨"
+     ],
+     "claims": [
+      "바다 포유류 가운데 이 무리만 젖을 먹인다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 716,
+    "status": "written",
+    "question": "물에 살면서도 폐로 숨을 쉬고 새끼에게 젖을 먹이는 포유류입니다. 머리 꼭대기에 콧구멍인 분수공이 있는 이 동물 무리는 무엇일까요?",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "물에 살면서도 폐로 숨을 쉬고 새끼에게 젖을 먹이는 포유류입니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "머리 꼭대기에 콧구멍인 분수공이 있는 이 동물 무리는 무엇일까요?",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ]
+  },
+  {
+   "id": 6738,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6738,
+    "hash": "2a6b0b49d1f0575e",
+    "grade": 1,
+    "path": "인문·사회 > 정치·법 상식 > 시사·정치 용어",
+    "original": {
+     "question": "2016년 국민투표를 거쳐 2020년 1월 31일 이뤄진 영국의 유럽연합 탈퇴를 가리키는 말은 무엇일까요?",
+     "answer": "브렉시트",
+     "also": [],
+     "hint": "탈퇴 여부를 묻는 투표 결과가 나온 뒤 캐머런 총리가 물러났습니다.",
+     "explain": "옥스퍼드 영어 사전에 따르면 피터 와일딩이 2012년 5월 15일 블로그 글에서 만든 말입니다. 2016년에는 한 해 동안 사용량이 3,400% 늘었습니다."
+    },
+    "answerScope": {
+     "kind": "정치 사건을 가리키는 신조어",
+     "mustDistinguish": [
+      "그렉시트 — 그리스가 아니라 영국"
+     ],
+     "finalAnswers": [
+      "브렉시트"
+     ]
+    },
+    "purpose": "이 답을 알면 2016년 이후 유럽 정치 뉴스를 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "2016년 국민투표, 2020년 1월 31일 영국의 EU 탈퇴"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "피터 와일딩이 2012년 만든 말, 2016년 사용량 3,400% 증가"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "캐머런 사임은 말 자체를 떠올리게 하지 않음",
+      "direction": "F1 의 북아일랜드와 아일랜드 사이 국경을 둘러싼 협상 다툼 장면으로. F2 의 조약 50조는 보조",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "영국이 EU 와 맺을 합의에 든 「아일랜드 백스톱」은 북아일랜드와 아일랜드 사이의 국경 통제를 막으려던 장치로, 많은 보수당 의원이 반대했다",
+      "scope": {
+       "who": "탈퇴 협정 협상",
+       "limit": "메이 정부 시기 협상"
+      },
+      "certainty": "fact",
+      "causal": "국경 통제를 막으려고 설계된 장치였다",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "영국 정부는 2017년 3월 29일 EU 조약 50조를 발동해 탈퇴 절차를 공식 시작했다",
+      "scope": {
+       "who": "영국 정부",
+       "limit": "절차 개시 시점"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Brexit&action=raw",
+      "quote": "\"[[Irish backstop]]\" designed to prevent border controls between Northern Ireland and the Republic of Ireland"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Brexit&action=raw",
+      "quote": "On 29 March 2017, the British government formally began the withdrawal process by invoking Article 50"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "브렉시트",
+      "브렉",
+      "시트",
+      "Brexit",
+      "exit",
+      "Britain"
+     ],
+     "paraphrase": [
+      "영국 탈출",
+      "영국의 탈퇴",
+      "영국이 나가"
+     ],
+     "claims": [
+      "백스톱 때문에 캐머런이 물러났다",
+      "노 딜로 탈퇴했다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6738,
+    "status": "written",
+    "hint": "유럽연합과 협상할 때 북아일랜드와 아일랜드 사이의 국경이 쟁점이었습니다. 국경 통제를 막으려고 합의에 넣은 장치에 많은 보수당 의원이 반대했습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "유럽연합과 협상할 때 북아일랜드와 아일랜드 사이의 국경이 쟁점이었습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "국경 통제를 막으려고 합의에 넣은 장치에 많은 보수당 의원이 반대했습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 9904,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9904,
+    "hash": "3371be6d69f1a780",
+    "grade": 2,
+    "path": "자연과학 > 동물 > 포유류",
+    "original": {
+     "question": "호주에 사는 땅딸막한 동물로, 주사위처럼 모서리가 있는 네모난 똥을 싸는 것으로 유명한 이 동물은 무엇일까요?",
+     "answer": "웜뱃",
+     "also": [
+      "웜벳"
+     ],
+     "hint": "캥거루나 코알라처럼 배에 새끼를 기르는 주머니가 있는 유대류입니다.",
+     "explain": "연구진은 길쭉한 풍선으로 웜뱃의 창자를 부풀려 벽에 뻣뻣한 곳과 잘 늘어나는 곳이 섞여 있다는 걸 알아냈습니다. 연구진은 똥이 창자를 지날 때 이 부분들이 서로 다르게 눌러 모서리를 만드는 것으로 보았습니다."
+    },
+    "answerScope": {
+     "kind": "동물 이름",
+     "mustDistinguish": [
+      "코알라·캥거루 — 네모난 똥이 아니다"
+     ],
+     "finalAnswers": [
+      "웜뱃",
+      "웜벳"
+     ]
+    },
+    "purpose": "이 답을 알면 호주 동물 이야기를 알아들을 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "호주의 땅딸막한 동물, 네모난 똥"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "풍선으로 창자를 부풀려 뻣뻣한 곳과 늘어나는 곳을 확인한 연구"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "",
+      "why": "유대류 갈래는 코알라·캥거루에도 맞음",
+      "direction": "F1 의 뒤쪽으로 열린 새끼 주머니와 F2 의 굴에서 엉덩이로 막는 모습",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "새끼 주머니가 뒤쪽을 향해 열려 있어 땅을 팔 때 흙이 새끼 쪽으로 들어가지 않는다",
+      "scope": {
+       "who": "이 무리",
+       "limit": "주머니의 생김"
+      },
+      "certainty": "fact",
+      "causal": "주머니가 뒤를 향해 있어 땅을 파도 흙이 모이지 않는다",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "공격받으면 가까운 굴로 뛰어들어 엉덩이로 쫓아오는 상대를 막는다",
+      "scope": {
+       "who": "이 무리",
+       "limit": "방어 행동"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Wombat&action=raw",
+      "quote": "The advantage of a backward-facing pouch is that when digging, the wombat does not gather soil in its pouch over its young."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Wombat&action=raw",
+      "quote": "When attacked, wombats dive into a nearby tunnel, using their rumps to block a pursuing attacker."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "웜뱃",
+      "웜벳",
+      "웜",
+      "뱃",
+      "벳",
+      "wombat"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "엉덩이로 천적을 죽인다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9904,
+    "status": "written",
+    "hint": "새끼 주머니가 뒤쪽으로 열려 있어, 땅을 파도 흙이 새끼 쪽으로 들어가지 않습니다. 공격받으면 가까운 굴로 뛰어들어 쫓아오는 상대를 엉덩이로 막습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "새끼 주머니가 뒤쪽으로 열려 있어, 땅을 파도 흙이 새끼 쪽으로 들어가지 않습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "공격받으면 가까운 굴로 뛰어들어 쫓아오는 상대를 엉덩이로 막습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 7053,
+   "newIs": {
+    "question": "X",
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 7053,
+    "hash": "97cf19a59650d623",
+    "grade": 1,
+    "path": "인문·사회 > 정치·법 상식 > 시사·정치 용어",
+    "original": {
+     "question": "자신에게는 너그럽고 남에게는 엄격한 이중잣대를 꼬집는 한국어 줄임말입니다. '내가 하면 로맨스, 남이 하면 불륜'을 줄인 말은 무엇일까요?",
+     "answer": "내로남불",
+     "also": [],
+     "hint": "2020년 교수신문은 이를 한자어로 바꾼 '아시타비'를 올해의 사자성어로 뽑았습니다.",
+     "explain": "공식 석상에서 처음 쓴 사람은 신한국당 의원 박희태입니다. 1996년 총선 뒤 야당이 '의원 빼가기'를 비판하던 때였습니다."
+    },
+    "answerScope": {
+     "kind": "한국어 줄임말 신조어",
+     "mustDistinguish": [
+      "아전인수·적반하장 — 사자성어가 아니라 한국어 줄임말"
+     ],
+     "finalAnswers": [
+      "내로남불"
+     ]
+    },
+    "purpose": "이 답을 알면 정치 기사에서 상대의 이중잣대를 비판하는 말을 알아들을 수 있다",
+    "rewrite": [
+     "question",
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "explain",
+      "keepsWhat": "박희태의 공식 석상 첫 사용, 1996년 총선 뒤 의원 빼가기 비판"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "Q9",
+      "text": "",
+      "why": "풀어 쓴 문장의 첫 글자를 이으면 답",
+      "direction": "F1 로 자기 편 일은 봐주고 남의 같은 일은 몰아세우는 태도를 꼬집는 한국어 줄임말이 무엇인지 묻기. 풀어 쓴 원문 문장은 통째로 빼기",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "올해의 사자성어 선정은 새 장면이 아님",
+      "direction": "F2 의 여당과 야당이 서로를 향해 주고받는 정치 공방 장면으로",
+      "uses": [
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "자신에게 너그럽고 남에게 엄격한 이중잣대를 비판하는 한국어 줄임말 신조어다",
+      "scope": {
+       "who": "이 말",
+       "limit": "뜻 일반"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "정당 정치에서 어떤 당의 정책이 다른 당이 했다면 부적절하다고 여겨질 때 비판하는 말로 쓴다",
+      "scope": {
+       "who": "정당 정치의 쓰임",
+       "limit": "정치에서의 쓰임"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "2015년 전병헌 의원이 박근혜 대통령의 화법을 비판하며 써서 공식 석상에 다시 나타났다",
+      "scope": {
+       "who": "2015년 국회의 한 발언",
+       "limit": "그해 여야 갈등 국면"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Naeronambul&action=raw",
+      "quote": "The term is used to assess oneself and the other party with [[double standard]]s."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Naeronambul&action=raw",
+      "quote": "In party politics, one party's policy decision is used as a critical expression when it is seen as inappropriate for the other party."
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%82%B4%EB%A1%9C%EB%82%A8%EB%B6%88&action=raw",
+      "quote": "2015년 7월 [[더불어민주당]] 의원 [[전병헌]]이 여야 갈등을 둘러싼 [[박근혜]] 대통령의 화법을 비판하며 사용함으로써 공식 석상에서 재등장하였다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "내로남불",
+      "내로",
+      "로남",
+      "남불",
+      "로맨스",
+      "불륜"
+     ],
+     "paraphrase": [
+      "내가 하면",
+      "남이 하면",
+      "바람을 피우면",
+      "스캔들",
+      "아시타비"
+     ],
+     "claims": [
+      "박희태가 이 말을 처음 지었다",
+      "영어 사전에 올랐다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 7053,
+    "status": "written",
+    "question": "같은 일을 두고도 자신에게는 너그럽고 남에게는 엄격한 이중잣대를 꼬집는 한국어 줄임말은 무엇일까요?",
+    "hint": "정당끼리 다툴 때 쓰입니다. 상대 당이 했다면 부적절하다고 여겼을 정책을 자기 당이 내놓으면 이 말로 비판받습니다.",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "같은 일을 두고도 자신에게는 너그럽고 남에게는 엄격한 이중잣대를 꼬집는 한국어 줄임말은 무엇일까요?",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "hint": [
+      {
+       "s": "정당끼리 다툴 때 쓰입니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "상대 당이 했다면 부적절하다고 여겼을 정책을 자기 당이 내놓으면 이 말로 비판받습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 7054,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 7054,
+    "hash": "277855eb9b6b8b11",
+    "grade": 2,
+    "path": "인문·사회 > 정치·법 상식 > 시사·정치 용어",
+    "original": {
+     "question": "먼저 물러서면 손해를 보지만 둘 다 양보하지 않으면 함께 최악의 결과를 맞는 대결은 무엇일까요?",
+     "answer": "치킨 게임",
+     "also": [
+      "겁쟁이 게임"
+     ],
+     "hint": "냉전 때 미국과 소련의 군비 경쟁을 빗대는 데 쓰였습니다.",
+     "explain": "서로 차를 몰고 돌진하다 먼저 핸들을 꺾은 쪽이 겁쟁이가 되어 진다는 놀이에서 이름이 왔습니다. 버트런드 러셀은 이를 핵 벼랑 끝 전술에 견줬습니다."
+    },
+    "answerScope": {
+     "kind": "대결 상황의 이름",
+     "mustDistinguish": [
+      "죄수의 딜레마 — 둘 다 버티면 최악이고 먼저 피하는 쪽이 손해를 보는 구조"
+     ],
+     "finalAnswers": [
+      "치킨 게임",
+      "겁쟁이 게임"
+     ]
+    },
+    "purpose": "이 답을 알면 서로 버티며 벼랑 끝으로 가는 협상 뉴스를 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "먼저 물러서면 손해, 둘 다 버티면 최악"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "마주 돌진하다 먼저 핸들을 꺾으면 겁쟁이, 러셀의 핵 벼랑 끝 비유"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "냉전 연혁은 답으로 데려가지 않음",
+      "direction": "F1·F2 의 제임스 딘 영화에서 차를 몰고 절벽으로 달리다 늦게 뛰어내리기를 겨루는 장면으로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "영화 「이유 없는 반항」(Rebel Without a Cause)에는 바닷가 절벽으로 차를 몰다 버티는 대결 장면이 나오고, 인물 버즈는 빠져나오지 못해 죽는다",
+      "scope": {
+       "who": "그 영화의 장면",
+       "limit": "영화 속 절벽 대결"
+      },
+      "certainty": "fact",
+      "causal": "소매 끈이 문 손잡이에 걸려 빠져나오지 못했다",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "주연은 제임스 딘이다",
+      "scope": {
+       "who": "그 영화",
+       "limit": "출연"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Rebel_Without_a_Cause&action=raw",
+      "quote": "Buzz suggests stealing some cars to have a \"[[chicken (game)|Chickie Run]]\" at a seaside cliff"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Rebel_Without_a_Cause&action=raw",
+      "quote": "The film stars [[James Dean]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "치킨 게임",
+      "겁쟁이 게임",
+      "치킨",
+      "게임",
+      "겁쟁이",
+      "chicken",
+      "chickie"
+     ],
+     "paraphrase": [
+      "닭싸움",
+      "닭 놀이"
+     ],
+     "claims": [
+      "이 영화에서 이름이 유래했다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 7054,
+    "status": "written",
+    "hint": "제임스 딘이 주연한 영화 '이유 없는 반항'에는 차를 몰고 바닷가 절벽으로 달리며 누가 더 버티는지 겨루는 장면이 나옵니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "제임스 딘이 주연한 영화 '이유 없는 반항'에는 차를 몰고 바닷가 절벽으로 달리며 누가 더 버티는지 겨루는 장면이 나옵니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 7179,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 7179,
+    "hash": "7d9bf1c04283e715",
+    "grade": 2,
+    "path": "자연과학 > 동물 > 어류·해양 생물",
+    "original": {
+     "question": "몸 뒤쪽이 잘린 듯 뭉툭하고, 바다 표면에 옆으로 누워 햇볕을 쬐는 모습으로 알려진 큰 물고기는 무엇일까요?",
+     "answer": "개복치",
+     "also": [
+      "몰라몰라"
+     ],
+     "hint": "암컷은 한 번에 알을 3억 개까지 낳아, 알려진 척추동물 가운데 가장 많이 낳습니다.",
+     "explain": "표면에서 몸을 드러내는 행동은 깊고 찬물로 잠수한 뒤 몸을 다시 데우는 방법일 수 있다고 봅니다. 종명 mola는 둥근 몸이 닮은 ‘맷돌’을 뜻합니다."
+    },
+    "answerScope": {
+     "kind": "물고기 이름",
+     "mustDistinguish": [
+      "가오리·복어 — 뒤가 뭉툭하게 잘린 모양은 아니다"
+     ],
+     "finalAnswers": [
+      "개복치",
+      "몰라몰라",
+      "안진복",
+      "골복짱이"
+     ]
+    },
+    "purpose": "이 답을 알면 수족관이나 바다 다큐에서 이 큰 물고기를 알아볼 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "뒤가 잘린 듯 뭉툭, 옆으로 누워 햇볕 쬠"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "몸을 데우는 방법일 수 있다는 것, mola 는 맷돌"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "알의 수는 이름으로 안 이어짐",
+      "direction": "F1 의 위아래로 길게 뻗은 지느러미 때문에 키가 커 보이는 모습과 F2 의 상어로 착각하는 장면",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "등지느러미와 뒷지느러미가 길게 뻗어 몸길이만큼 키가 커 보인다",
+      "scope": {
+       "who": "다 자란 개체",
+       "limit": "모양 일반"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "튀어나온 등지느러미를 상어의 것으로 착각하기도 한다",
+      "scope": {
+       "who": "수면 가까이 헤엄칠 때",
+       "limit": "때때로"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Ocean_sunfish&action=raw",
+      "quote": "the dorsal fin and the anal fin are lengthened, often making the fish as tall as it is long"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Ocean_sunfish&action=raw",
+      "quote": "their protruding dorsal fins are sometimes mistaken for those of sharks"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "개복치",
+      "몰라몰라",
+      "안진복",
+      "골복짱이",
+      "개복",
+      "복치",
+      "몰라",
+      "안진",
+      "골복",
+      "짱이",
+      "Mola",
+      "sunfish"
+     ],
+     "paraphrase": [
+      "맷돌",
+      "태양 물고기"
+     ],
+     "claims": [
+      "해파리만 먹는다",
+      "상어와 가깝다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 7179,
+    "status": "written",
+    "hint": "등지느러미와 뒷지느러미가 위아래로 길게 뻗어, 키가 몸길이만큼 커 보입니다. 물 위로 튀어나온 등지느러미를 상어의 것으로 착각하기도 합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "등지느러미와 뒷지느러미가 위아래로 길게 뻗어, 키가 몸길이만큼 커 보입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "물 위로 튀어나온 등지느러미를 상어의 것으로 착각하기도 합니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 3822,
+   "newIs": {
+    "hint": "X",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 3822,
+    "hash": "8c6061d1285b5069",
+    "grade": 2,
+    "path": "인문·사회 > 정치·법 상식 > 시사·정치 용어",
+    "original": {
+     "question": "18세기 런던 증권거래소에서 빚 못 갚는 중개인을 가리켰고, 지금은 물러날 선출직 공직자를 뜻하는 말은 무엇일까요?",
+     "answer": "레임덕",
+     "also": [
+      "레임덕 현상"
+     ],
+     "hint": "임기 말 지지율이 떨어지고 여당마저 등을 돌린 상황을 말할 때도 씁니다.",
+     "explain": "레임덕을 정치인에게 쓴 처음 알려진 기록은 1863년 1월 14일 미국 의회 기록에 있습니다."
+    },
+    "answerScope": {
+     "kind": "정치 현상·인물을 가리키는 말",
+     "mustDistinguish": [
+      "데드덕 — 가망 없는 것이 아니라 임기 말 힘 빠진 사람"
+     ],
+     "finalAnswers": [
+      "레임덕",
+      "레임덕 현상"
+     ]
+    },
+    "purpose": "이 답을 알면 선거 뒤나 임기 말 정치 뉴스를 이해할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [
+     "explain"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "18세기 런던 증권거래소의 빚 못 갚는 중개인, 지금은 물러날 선출직 공직자"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "",
+      "why": "임기 말에 힘 잃는다는 말은 질문을 풀어 쓴 것",
+      "direction": "F1 의 선거 뒤 새 의원이 들어오기 전 마지막 회기라는 장면으로",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "사실",
+      "text": "",
+      "why": "기록 날짜가 1월 14일로 틀림",
+      "direction": "F2 대로 1863년 1월 12일 의회 기록이라고 고치기",
+      "uses": [
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "미국에서는 새 의회가 선출된 뒤 임기를 시작하기 전에 열리는 기존 의회의 회기에도 이 말을 붙인다",
+      "scope": {
+       "who": "미국 의회의 회기",
+       "limit": "미국"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "정치인에게 쓴 처음 알려진 기록은 1863년 1월 12일자 미국 의회 기록(Congressional Globe)에 있다",
+      "scope": {
+       "who": "정치인에게 쓴 첫 기록",
+       "limit": "알려진 것 가운데 처음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Lame-duck_session&action=raw",
+      "quote": "occurs whenever one Congress meets after its successor is elected, but before the successor's term begins"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Lame_duck&action=raw",
+      "quote": "The first known use of the term to refer to politicians is in the January&nbsp;12, 1863, issue of the"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "레임덕",
+      "레임덕 현상",
+      "레임",
+      "덕",
+      "lame",
+      "duck"
+     ],
+     "paraphrase": [
+      "절름발이",
+      "절뚝",
+      "오리"
+     ],
+     "claims": [
+      "1863년 1월 14일",
+      "말이 1863년에 처음 생겼다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 3822,
+    "status": "written",
+    "hint": "미국에서는 새 의회가 뽑혔지만 아직 임기를 시작하지 않은 사이, 기존 의회가 여는 회기에도 이 말을 붙입니다.",
+    "explain": "레임덕을 정치인에게 쓴 기록 가운데 알려진 가장 이른 것은 1863년 1월 12일자 미국 의회 기록에 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "미국에서는 새 의회가 뽑혔지만 아직 임기를 시작하지 않은 사이, 기존 의회가 여는 회기에도 이 말을 붙입니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "레임덕을 정치인에게 쓴 기록 가운데 알려진 가장 이른 것은 1863년 1월 12일자 미국 의회 기록에 있습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [
+    "explain"
+   ]
+  },
+  {
+   "id": 6409,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6409,
+    "hash": "88a87684a6bd7184",
+    "grade": 1,
+    "path": "인문·사회 > 종교·경전 상식 > 불교",
+    "original": {
+     "question": "절에서 묵으며 예불과 발우공양 등 불교의 수행 생활을 체험하는 프로그램은 무엇일까요?",
+     "answer": "템플스테이",
+     "also": [
+      "산사체험"
+     ],
+     "hint": "2002년 한일 월드컵 때 산문을 열며 시작했습니다.",
+     "explain": "월드컵 뒤 운영 종단은 프로그램을 상설화했습니다. 2002년 이후 10년 동안 70만 명이 체험했다고 알려졌습니다."
+    },
+    "answerScope": {
+     "kind": "체험 프로그램 이름",
+     "mustDistinguish": [
+      "출가·단기출가 — 머리를 깎는 것이 아니라 머물며 겪는 프로그램"
+     ],
+     "finalAnswers": [
+      "템플스테이",
+      "산사체험"
+     ]
+    },
+    "purpose": "이 답을 알면 절에서 하룻밤 지내는 여행을 찾아 신청할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "절에서 묵으며 예불·발우공양"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "월드컵 뒤 상설화, 10년 70만 명"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "월드컵 연혁은 답으로 데려가지 않음",
+      "direction": "F1 의 스님과 마주 앉는 차담과 F2 의 앉았다가 걷는 참선 장면으로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "스님과 차를 마시며 이야기를 나누는 차담 시간이 있다",
+      "scope": {
+       "who": "이 프로그램",
+       "limit": "프로그램·절에 따라 다를 수 있음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "참선은 보통 좌선 50분 뒤 걷기 10분으로 이어진다",
+      "scope": {
+       "who": "이 프로그램의 참선 시간",
+       "limit": "보통. 절과 프로그램마다 길이가 다름"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Templestay&action=raw",
+      "quote": "Conversation over tea with monastics (''chadam'')"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Templestay&action=raw",
+      "quote": "A chamseon session usually consists of 50 minutes of Seon meditation followed by 10 minutes of slow and fast walking"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "템플스테이",
+      "산사체험",
+      "템플",
+      "스테이",
+      "산사",
+      "체험",
+      "temple",
+      "stay"
+     ],
+     "paraphrase": [
+      "절 머물기",
+      "절에 머무",
+      "사찰 숙박"
+     ],
+     "claims": [
+      "모든 절에서 똑같이 한다",
+      "108배가 필수다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6409,
+    "status": "written",
+    "hint": "스님과 차를 마시며 이야기를 나누는 시간이 있기도 합니다. 참선 시간에는 보통 50분쯤 앉아 있다가 10분쯤 걷습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "스님과 차를 마시며 이야기를 나누는 시간이 있기도 합니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "참선 시간에는 보통 50분쯤 앉아 있다가 10분쯤 걷습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 6831,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6831,
+    "hash": "ec733611979e6b97",
+    "grade": 1,
+    "path": "자연과학 > 동물 > 어류·해양 생물",
+    "original": {
+     "question": "얼리면 동태, 바짝 말리면 북어, 어린 개체는 노가리라고 부르는 물고기는 무엇일까요?",
+     "answer": "명태",
+     "also": [],
+     "hint": "알은 명란젓으로 먹으며, 2019년부터 우리 바다에서의 어획이 전면 금지됐습니다.",
+     "explain": "함경도 명천의 태씨 성을 가진 사람이 잡아 관찰사에게 반찬으로 내놓은 데서 이름이 왔다는 이야기가 전합니다."
+    },
+    "answerScope": {
+     "kind": "물고기 이름",
+     "mustDistinguish": [
+      "대구 — 동태·북어·노가리로 불리는 것은 다른 물고기"
+     ],
+     "finalAnswers": [
+      "명태",
+      "명태어"
+     ]
+    },
+    "purpose": "이 답을 알면 시장과 식탁의 여러 이름이 한 물고기라는 것을 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "얼리면 동태, 말리면 북어, 새끼는 노가리"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "알은 명란젓, 2019년부터 우리 바다 어획 금지"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "",
+      "why": "전승 말투",
+      "direction": "F1·F2 의 이야기를 그대로 두고 끝을 「~라고 전해집니다」로 맺기. 원문의 관찰사 장면은 F1 이 받침",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "함경도 관찰사가 명천군에 처음 순시 갔을 때 반찬으로 나온 생선의 이름을 묻자 명천의 태씨 어부가 처음 잡아온 고기라 했다는 이야기가 있다",
+      "scope": {
+       "who": "이름 유래 전승",
+       "limit": "민간에 전하는 이야기"
+      },
+      "certainty": "legend",
+      "causal": "전승에서는 명천과 태씨에서 한 글자씩 따 이름 붙였다",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "『송남잡식』에는 명천의 태씨 어부가 낚은 물고기에 명천의 명과 성 태를 따 이름 붙였다는 이야기가 적혀 있다",
+      "scope": {
+       "who": "문헌에 실린 전승",
+       "limit": "이 책의 기록"
+      },
+      "certainty": "legend",
+      "causal": "명천의 명과 어부의 성 태를 따서 이름 붙였다는 이야기",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.khan.co.kr/article/200201131651521",
+      "quote": "함경도 관찰사가 명천군에 초도순시를 했을 때 반찬으로 내놓은 생선이 담백하고 맛이 좋기에 이름을 물었더니"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%AA%85%ED%83%9C&action=raw",
+      "quote": "명천의 명(明)과 어부의 성인 태(太)를 따서 \"명태\"라고 이름 붙였다는 이야기가 기록되어 있다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "명태",
+      "명태어"
+     ],
+     "paraphrase": [
+      "밝은 눈"
+     ],
+     "claims": [
+      "이 유래가 역사적 사실이다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6831,
+    "status": "written",
+    "explain": "함경도 관찰사가 명천군을 처음 돌아볼 때 반찬으로 나온 생선의 이름을 물었다는 이야기가 있습니다. 태씨 어부가 처음 잡아 온 고기라고 하자, 명천의 '명'과 태씨의 '태'를 따 명태라고 이름 붙였다고 전해집니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "함경도 관찰사가 명천군을 처음 돌아볼 때 반찬으로 나온 생선의 이름을 물었다는 이야기가 있습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "태씨 어부가 처음 잡아 온 고기라고 하자, 명천의 '명'과 태씨의 '태'를 따 명태라고 이름 붙였다고 전해집니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 9377,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9377,
+    "hash": "0573d9d0dc560b27",
+    "grade": 1,
+    "path": "자연과학 > 동물 > 어류·해양 생물",
+    "original": {
+     "question": "납작한 몸 가운데에서 대개 다섯 개의 팔이 뻗어 별처럼 보이는 바다 동물은 무엇일까요?",
+     "answer": "불가사리",
+     "also": [],
+     "hint": "붉은색이나 주황색처럼 선명한 빛깔을 띠는 종류가 많습니다.",
+     "explain": "팔의 수는 종류마다 꽤 다릅니다. 남극에 사는 한 종에는 가늘고 유연한 팔이 수십 개나 달립니다."
+    },
+    "answerScope": {
+     "kind": "바다 동물 이름",
+     "mustDistinguish": [
+      "성게·해삼 — 팔이 별처럼 뻗지 않는다",
+      "거미불가사리는 같은 별 모양이라 이름에 주의"
+     ],
+     "finalAnswers": [
+      "불가사리",
+      "해성"
+     ]
+    },
+    "purpose": "이 답을 알면 갯벌이나 수족관에서 이 동물의 생태를 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "납작한 몸, 다섯 팔, 별 모양"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "팔의 수가 종마다 다르고 수십 개인 종도 있다"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "",
+      "why": "선명한 빛깔은 바다 동물에 두루 맞음",
+      "direction": "F1 의 잃은 팔이 다시 자라는 것과 F2 의 위를 밖으로 내밀어 먹는 모습",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "대부분은 다치거나 잃은 팔을 다시 만들 수 있다",
+      "scope": {
+       "who": "대부분의 종",
+       "limit": "전부는 아님"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "몇몇 종은 위를 몸 밖으로 뒤집어 내어 먹는다",
+      "scope": {
+       "who": "몇몇 종",
+       "limit": "일부"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Starfish&action=raw",
+      "quote": "Most can [[regeneration (biology)|regenerate]] damaged parts or lost arms"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Starfish&action=raw",
+      "quote": "Several species have specialized feeding behaviours including eversion of their stomachs"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "불가사리",
+      "해성",
+      "불가",
+      "가사리",
+      "사리",
+      "starfish"
+     ],
+     "paraphrase": [
+      "바다의 별",
+      "바다별"
+     ],
+     "claims": [
+      "모든 종이 팔 하나로 새 몸을 만든다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9377,
+    "status": "written",
+    "hint": "대부분은 팔을 잃어도 다시 만들어 낼 수 있습니다. 위를 몸 밖으로 뒤집어 내어 먹이를 먹는 종류도 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "대부분은 팔을 잃어도 다시 만들어 낼 수 있습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "위를 몸 밖으로 뒤집어 내어 먹이를 먹는 종류도 있습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 9502,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9502,
+    "hash": "c91dbb2fec6ecbbb",
+    "grade": 1,
+    "path": "자연과학 > 동물 > 파충류·양서류",
+    "original": {
+     "question": "등에 단단한 딱지가 있고 땅에서는 느리지만 바다에 사는 종류는 빠르게 헤엄치는 동물은 무엇일까요?",
+     "answer": "거북",
+     "also": [
+      "거북이"
+     ],
+     "hint": "한 번 짝짓기한 뒤 몇 년 동안 낳는 알을 수정시킬 수 있는 암컷도 있습니다.",
+     "explain": "암컷은 알을 덮어 두고 떠납니다. 그때 알이 부화하는 온도가 새끼의 성별에 영향을 주기도 합니다. 높은 온도에서는 암컷이, 낮은 온도에서는 수컷이 더 많이 태어납니다."
+    },
+    "answerScope": {
+     "kind": "동물 이름",
+     "mustDistinguish": [
+      "자라 — 단단한 딱지의 이 무리 가운데 한 종류일 뿐"
+     ],
+     "finalAnswers": [
+      "거북",
+      "거북이"
+     ]
+    },
+    "purpose": "이 답을 알면 동물원·바다에서 딱지 가진 파충류를 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "단단한 딱지, 땅에서는 느리고 바다 종류는 빠르게 헤엄"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "알의 부화 온도가 새끼 성별에 영향"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "수정 능력은 답으로 데려가지 않음",
+      "direction": "F2 의 놀라면 머리를 쏙 감추는 모습(바다 종류는 예외라 「많은 종류」)과 F1 의 이빨 없는 부리",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이빨이 없고 위아래 턱의 각질 부리로 먹이를 잘라 먹는다",
+      "scope": {
+       "who": "이 무리",
+       "limit": "살아 있는 종 일반"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "많은 종류가 머리와 목을 딱지 안으로 끌어들인다",
+      "scope": {
+       "who": "잠경류·곡경류",
+       "limit": "바다에 사는 종류는 대부분 이 능력을 잃음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B1%B0%EB%B6%81&action=raw",
+      "quote": "이빨은 없고 대신 두 개의 칼 모양으로 된 각질의 용골돌기가 위아래턱에 있으며"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Turtle&action=raw",
+      "quote": "Sea turtles (which belong to Cryptodira) have mostly lost the ability to retract their head"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "거북",
+      "거북이",
+      "turtle",
+      "tortoise"
+     ],
+     "paraphrase": [
+      "귀갑",
+      "龜"
+     ],
+     "claims": [
+      "모든 종류가 머리를 감춘다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9502,
+    "status": "written",
+    "hint": "많은 종류가 머리와 목을 딱지 안으로 쏙 집어넣습니다. 이빨이 없고 부리로 먹이를 잘라 먹습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "많은 종류가 머리와 목을 딱지 안으로 쏙 집어넣습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "이빨이 없고 부리로 먹이를 잘라 먹습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 52,
+   "newIs": {
+    "question": "X",
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 52,
+    "hash": "6f441ca74ac2eccd",
+    "grade": 1,
+    "path": "자연과학 > 물리 > 빛·소리·파동",
+    "original": {
+     "question": "뉴턴이 나눈 무지개의 색은 한국에서 '빨주노초파남보'로 외웁니다. 흔히 모두 몇 가지라고 할까요?",
+     "answer": "7",
+     "also": [
+      "7가지",
+      "일곱",
+      "일곱가지",
+      "7개",
+      "7색",
+      "일곱 색깔",
+      "일곱색",
+      "칠색"
+     ],
+     "hint": "처음에는 다섯 색으로 나눴다가 주황과 남색을 더했으며, 음계의 음 수에 빗댄 수입니다.",
+     "explain": "실제 무지개는 색 사이에 경계가 끊어지지 않고 이어지는 빛의 스펙트럼입니다."
+    },
+    "answerScope": {
+     "kind": "수(개수)",
+     "mustDistinguish": [
+      "여섯·다섯 — 문화에 따라 다르게 세지만 흔히 말하는 수"
+     ],
+     "finalAnswers": [
+      "7",
+      "7가지",
+      "일곱",
+      "일곱가지",
+      "7개",
+      "7색",
+      "일곱 색깔",
+      "일곱색",
+      "칠색",
+      "칠"
+     ]
+    },
+    "purpose": "이 답을 알면 무지개 색 구분이 사람이 정한 것임을 설명할 수 있다",
+    "rewrite": [
+     "question",
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "explain",
+      "keepsWhat": "실제 무지개는 끊어지지 않는 스펙트럼"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "Q9",
+      "text": "",
+      "why": "색 이름 첫 글자를 세면 답",
+      "direction": "F1 의 흔히 말하는 무지개 색의 가짓수를 뉴턴 이야기(F2)와 함께 묻되 색 이름은 늘어놓지 않기",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "leak",
+      "text": "",
+      "why": "셈과 음계로 답을 만들게 함",
+      "direction": "F2 에서 뉴턴이 처음에는 더 적게 나눴다가 주황과 남색을 더했다는 것만 말하기. 처음의 수와 음악에 빗댄 이야기는 빼기. F3 는 보조",
+      "uses": [
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "무지개는 흔히 빨강에서 보라까지의 일곱 가지 색 띠로 말한다",
+      "scope": {
+       "who": "한국어 백과의 설명",
+       "limit": "문화권마다 다르게 인식하기도 함"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "뉴턴은 1672년에 처음에는 빛의 띠를 다섯 가지 주요 색으로 나눴고 뒤에 주황과 남색을 더했다",
+      "scope": {
+       "who": "뉴턴의 구분",
+       "limit": "1672년 이후"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "색 경계가 분명하지 않아 문화권마다 색의 개수를 다르게 인식하기도 한다",
+      "scope": {
+       "who": "무지개 색의 구분",
+       "limit": "일부 문화권"
+      },
+      "certainty": "fact",
+      "causal": "색 경계가 분명하지 않아",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%AC%B4%EC%A7%80%EA%B0%9C&action=raw",
+      "quote": "일곱 가지 [[색]]의 띠를 말한다"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=ROYGBIV&action=raw",
+      "quote": "Originally he used only five colors, but later he added orange and indigo"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%AC%B4%EC%A7%80%EA%B0%9C&action=raw",
+      "quote": "색 경계가 분명하지 않아 각 문화권마다 색의 개수가 다르게 인식되기도 한다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "7",
+      "7가지",
+      "일곱",
+      "일곱가지",
+      "7개",
+      "7색",
+      "일곱 색깔",
+      "일곱색",
+      "칠색",
+      "칠",
+      "빨주노초파남보"
+     ],
+     "paraphrase": [
+      "음계",
+      "도레미",
+      "일주일",
+      "다섯에 둘",
+      "여섯에 하나",
+      "북두칠성"
+     ],
+     "claims": [
+      "무지개에 실제로 정해진 색 수가 있다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 52,
+    "status": "written",
+    "question": "뉴턴은 빛의 띠를 몇 가지 주요 색으로 나눴습니다. 빨강에서 보라까지, 무지개의 색은 흔히 모두 몇 가지라고 할까요?",
+    "hint": "뉴턴은 처음에 이보다 적은 수로 나눴다가 나중에 주황과 남색을 더했습니다.",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "뉴턴은 빛의 띠를 몇 가지 주요 색으로 나눴습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "빨강에서 보라까지, 무지개의 색은 흔히 모두 몇 가지라고 할까요?",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "hint": [
+      {
+       "s": "뉴턴은 처음에 이보다 적은 수로 나눴다가 나중에 주황과 남색을 더했습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 12118,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12118,
+    "hash": "253bfef11a5754a2",
+    "grade": 3,
+    "path": "인문·사회 > 정치·법 상식 > 시사·정치 용어",
+    "original": {
+     "question": "외교사절을 임명하기 전에 주재할 나라가 그 사람을 받아들일 의사가 있는지 묻는 외교 절차를 무엇이라고 할까요?",
+     "answer": "아그레망",
+     "also": [],
+     "hint": "빈 외교관계 협약에 따르면 상대국은 이유를 밝히지 않고 거부할 수 있습니다.",
+     "explain": "아그레망을 부여한 나라는 그 인물을 외교사절로 받아들일 의무가 생깁니다. 반대로 제때 답하지 않으면 흔히 거절로 받아들입니다."
+    },
+    "answerScope": {
+     "kind": "외교 절차의 이름",
+     "mustDistinguish": [
+      "신임장 — 부임한 뒤 원수에게 내는 문서가 아니라 임명 전의 동의",
+      "페르소나 논 그라타 — 기피 인물 통보가 아니다"
+     ],
+     "finalAnswers": [
+      "아그레망"
+     ]
+    },
+    "purpose": "이 답을 알면 새 대사 내정 뉴스의 절차를 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "임명 전에 받아들일 의사를 묻는 절차"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "부여하면 접수 의무, 제때 답이 없으면 흔히 거절"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "거부에 이유가 필요 없다는 규정은 답으로 데려가지 않음",
+      "direction": "F1 의 프랑스어에서 온 외교 용어라는 길에 F2 의 persona grata 판단 장면",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "프랑스어에서 온 외교 용어다",
+      "scope": {
+       "who": "이 용어",
+       "limit": "어원 표기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "특정 인물이 받아들일 만한 사람(persona grata)이라고 생각될 때 상대국이 이것을 내준다",
+      "scope": {
+       "who": "접수국의 판단",
+       "limit": "국제관례상의 제도"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "상대국이 기피 인물이라며 거부해 분쟁이 생기는 것을 미리 막으려는 절차다",
+      "scope": {
+       "who": "파견국과 접수국",
+       "limit": "절차의 취지"
+      },
+      "certainty": "fact",
+      "causal": "거부로 생길 분쟁을 미리 예방하려고",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%84%EA%B7%B8%EB%A0%88%EB%A7%9D&action=raw",
+      "quote": "{{llang|fr|agrément}}"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%84%EA%B7%B8%EB%A0%88%EB%A7%9D&action=raw",
+      "quote": "특정인물이 '만족한 사람(persona grata)'이라고 생각할 때에는"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%84%EA%B7%B8%EB%A0%88%EB%A7%9D&action=raw",
+      "quote": "접수를 거부한 때에 일어나게 될 분쟁을 미리 예방하기 위해"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "아그레망",
+      "아그레",
+      "레망",
+      "agrément",
+      "agrement"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "한국 정부가 늘 비공개한다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12118,
+    "status": "written",
+    "hint": "프랑스어에서 온 외교 용어입니다. 상대국은 그 인물이 받아들일 만한 사람, 곧 '페르소나 그라타'라고 생각하면 이것을 내줍니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "프랑스어에서 온 외교 용어입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "상대국은 그 인물이 받아들일 만한 사람, 곧 '페르소나 그라타'라고 생각하면 이것을 내줍니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 6833,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6833,
+    "hash": "8fc0df97f3545f83",
+    "grade": 1,
+    "path": "자연과학 > 동물 > 파충류·양서류",
+    "original": {
+     "question": "몸길이 15~20cm의 큰 개구리로, 식용으로 들여왔다가 토종 동물을 잡아먹어 생태계 교란 문제가 된 개구리는 무엇일까요?",
+     "answer": "황소개구리",
+     "also": [],
+     "hint": "알덩이 하나에 알이 1만~2만 개나 들어 있습니다.",
+     "explain": "원산지는 미국과 캐나다 동부입니다. 올챙이 상태로 겨울을 나며, 올챙이도 12cm 넘게 자랍니다."
+    },
+    "answerScope": {
+     "kind": "개구리 종의 이름",
+     "mustDistinguish": [
+      "두꺼비·참개구리 — 식용으로 들여온 큰 외래종"
+     ],
+     "finalAnswers": [
+      "황소개구리"
+     ]
+    },
+    "purpose": "이 답을 알면 생태계 교란 외래종 문제를 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "15~20cm, 식용 도입, 생태계 교란"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "원산지 미국·캐나다 동부, 올챙이로 겨울, 12cm 넘게"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "알 개수는 이름으로 안 이어짐",
+      "direction": "F1 의 뱀까지 삼키는 먹성과 F2 의 눈보다 큰 수컷의 고막. 울음소리는 이름이 드러나니 빼기",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "곤충·물고기뿐 아니라 뱀까지 잡아먹는다",
+      "scope": {
+       "who": "이 종",
+       "limit": "먹이의 예. 늘 그런 것은 아님"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "수컷의 고막은 눈보다 크고 눈 바로 뒤에 보인다",
+      "scope": {
+       "who": "수컷",
+       "limit": "암컷은 눈과 비슷한 크기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%99%A9%EC%86%8C%EA%B0%9C%EA%B5%AC%EB%A6%AC&action=raw",
+      "quote": "심지어 뱀까지 잡아먹기 때문에"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=American_bullfrog&action=raw",
+      "quote": "Males have tympana larger than their eyes"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "황소개구리",
+      "황소",
+      "개구리",
+      "bullfrog",
+      "bull"
+     ],
+     "paraphrase": [
+      "소 울음",
+      "소처럼 우",
+      "음매"
+     ],
+     "claims": [
+      "뱀을 주로 먹는다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6833,
+    "status": "written",
+    "hint": "곤충과 물고기뿐 아니라 뱀까지 잡아먹습니다. 수컷은 눈 바로 뒤에 보이는 고막이 눈보다 큽니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "곤충과 물고기뿐 아니라 뱀까지 잡아먹습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "수컷은 눈 바로 뒤에 보이는 고막이 눈보다 큽니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 12001,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12001,
+    "hash": "a9656cc18c0db48f",
+    "grade": 3,
+    "path": "자연과학 > 물리 > 빛·소리·파동",
+    "original": {
+     "question": "사람이 대개 들을 수 있는 한계인 20헤르츠보다 아래에 있는 음파를 무엇이라고 할까요?",
+     "answer": "초저주파",
+     "also": [
+      "초저주파음",
+      "인프라사운드",
+      "초저주파 음파"
+     ],
+     "hint": "지진이나 눈사태 같은 자연 현상에서도 생깁니다.",
+     "explain": "코끼리가 내는 초저주파는 땅을 통해 전해져 다른 무리가 발로 감지하기도 합니다. 빅 탠디는 유령 소문이 난 실험실에서 불안과 희미한 형체를 느낀 일을 환풍기가 내던 18.98헤르츠의 진동과 연결했다는 이야기가 있습니다."
+    },
+    "answerScope": {
+     "kind": "음파의 갈래 이름",
+     "mustDistinguish": [
+      "초음파 — 20kHz 위가 아니라 20Hz 아래"
+     ],
+     "finalAnswers": [
+      "초저주파",
+      "초저주파음",
+      "인프라사운드",
+      "초저주파 음파",
+      "초저음파"
+     ]
+    },
+    "purpose": "이 답을 알면 사람이 못 듣는 낮은 소리가 쓰이는 현상을 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "사람이 듣는 한계 20Hz 아래 음파"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "지진·눈사태 같은 자연 현상에서 생김"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "",
+      "why": "본인이 논문으로 낸 일을 설처럼 말함",
+      "direction": "F1 코끼리 문장은 두고, F2·F3 로 탠디가 논문에서 환풍기의 진동과 연결했다고 분명히 맺기. 착시의 원인은 추정으로만",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "코끼리가 내는 이 소리는 단단한 땅을 타고 전해져 다른 무리가 발로 감지한다",
+      "scope": {
+       "who": "코끼리",
+       "limit": "수백 km 떨어진 무리까지라는 설명"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "빅 탠디는 실험실 환풍기가 18.98Hz 를 내고 있음을 알아내고 그것이 불안감과 회색 형체를 본 일과 관련 있다고 추정했다",
+      "scope": {
+       "who": "탠디 본인의 경험과 해석",
+       "limit": "한 사람의 추정(인과 확정 아님)"
+      },
+      "certainty": "claim",
+      "causal": "탠디는 안구 공명으로 착시가 생겼다고 추정했다",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "탠디는 동료 토니 로런스와 1998년 학술지에 이 일을 논문으로 발표했다",
+      "scope": {
+       "who": "탠디와 로런스",
+       "limit": "1998년 Journal of the Society for Psychical Research"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Infrasound&action=raw",
+      "quote": "Elephants also produce infrasound waves that travel through solid ground and are sensed by other herds using their feet"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Infrasound&action=raw",
+      "quote": "the extractor fan in the lab was emitting a frequency of 18.98"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Infrasound&action=raw",
+      "quote": "wrote in 1998 a paper called \"Ghosts in the Machine\""
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "초저주파",
+      "초저주파음",
+      "인프라사운드",
+      "초저주파 음파",
+      "초저음파",
+      "초저",
+      "저주파",
+      "주파",
+      "음파",
+      "인프라",
+      "사운드",
+      "초저음",
+      "infrasound"
+     ],
+     "paraphrase": [
+      "아주 낮은 소리"
+     ],
+     "claims": [
+      "이 소리가 유령을 보게 한다고 증명됐다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12001,
+    "status": "written",
+    "explain": "코끼리가 내는 초저주파는 땅을 타고 전해져 다른 무리가 발로 감지합니다. 빅 탠디는 실험실에서 불안을 느끼고 회색 형체를 본 일이 환풍기가 내던 18.98헤르츠의 초저주파와 관련 있다고 추정했습니다. 이 일은 1998년 동료와 함께 논문으로 발표했습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "코끼리가 내는 초저주파는 땅을 타고 전해져 다른 무리가 발로 감지합니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "빅 탠디는 실험실에서 불안을 느끼고 회색 형체를 본 일이 환풍기가 내던 18.98헤르츠의 초저주파와 관련 있다고 추정했습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "이 일은 1998년 동료와 함께 논문으로 발표했습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 1844,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1844,
+    "hash": "665ff37c14554a87",
+    "grade": 3,
+    "path": "자연과학 > 물리 > 전기·자기",
+    "original": {
+     "question": "전압과 전류를 곱해 구하며, 단위 시간에 전달하거나 변환하는 전기 에너지의 양은 무엇일까요?",
+     "answer": "전력",
+     "also": [],
+     "hint": "단위는 와트이며 가전제품의 소비량 표시에 쓰입니다.",
+     "explain": "1882년 윌리엄 지멘스가 영국 과학진흥협회 연설에서 일률 단위의 이름으로 와트를 제안했습니다."
+    },
+    "answerScope": {
+     "kind": "전기의 물리량 이름",
+     "mustDistinguish": [
+      "전력량(에너지) — 시간을 곱한 양이 아니라 단위 시간당 양",
+      "전압·전류 — 곱하기 전의 양"
+     ],
+     "finalAnswers": [
+      "전력"
+     ]
+    },
+    "purpose": "이 답을 알면 가전 소비량과 송전 이야기를 이해할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "전압×전류, 단위 시간당 전기 에너지 양"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "단위 와트, 가전 소비량 표시"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "",
+      "why": "와트 이름 곁가지만 남음",
+      "direction": "F1 의 시간을 곱하면 전력량이 되어 kWh 로 센다는 차이, F2 의 송전에서 전압을 높이는 까닭 가운데 골라 쓰기",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "1kW 로 쓰는 전기제품을 1시간 쓰면 그 에너지(전력량)가 1kWh 다",
+      "scope": {
+       "who": "시간을 곱한 전력량",
+       "limit": "정격대로 1시간 쓸 때"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "먼 거리로 보낼 때는 전압을 높여 보내는데, 저항으로 잃는 에너지를 줄이기 위해서다",
+      "scope": {
+       "who": "장거리 송전",
+       "limit": "같은 전력을 보낼 때"
+      },
+      "certainty": "fact",
+      "causal": "전압이 높으면 전류가 작아져 전류로 인한 손실이 준다",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%84%EB%A0%A5%EB%9F%89&action=raw",
+      "quote": "1kWh는 1kW 소비전력을 가진 전기제품을 1시간 동안 사용했을 때의 전력량을 말한다"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Electric_power_transmission&action=raw",
+      "quote": "This is because higher voltages corresponds to lower [[Electric current|currents]] and lower losses caused by such currents."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "전력"
+     ],
+     "paraphrase": [
+      "일률"
+     ],
+     "claims": [
+      "와트를 지멘스가 확정했다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1844,
+    "status": "written",
+    "explain": "같은 전력을 보낼 때 전압을 높이면 전류가 작아집니다. 그래서 먼 곳으로 전기를 보낼 때는 전압을 높여, 도중에 저항으로 잃는 에너지를 줄입니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "같은 전력을 보낼 때 전압을 높이면 전류가 작아집니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "그래서 먼 곳으로 전기를 보낼 때는 전압을 높여, 도중에 저항으로 잃는 에너지를 줄입니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  }
+ ]
+}
