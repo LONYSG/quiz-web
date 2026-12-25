@@ -1,0 +1,2993 @@
+{
+ "rev": "r4",
+ "batch": "review-04-2",
+ "cards": [
+  {
+   "id": 9677,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9677,
+    "hash": "7ccf7c89ac7810a8",
+    "grade": 3,
+    "path": "생활·상식 > 반려동물·원예 > 반려동물 관리",
+    "original": {
+     "question": "초콜릿에 든 성분 중 사람은 빠르게 분해하고 배출하지만 개의 몸에는 쌓여 중독을 일으킬 수 있는 물질은 무엇일까요?",
+     "answer": "테오브로민",
+     "also": [
+      "테오브로마인",
+      "데오브로민"
+     ],
+     "hint": "1841년에 카카오 열매의 씨에서 처음 분리됐습니다.",
+     "explain": "테오브로민은 ‘브로민’이 들어 있는 듯한 이름을 가졌지만 분자에 브로민 원자가 없습니다. 이름은 카카오나무가 속한 식물의 무리인 ‘테오브로마’에서 따 왔습니다."
+    },
+    "answerScope": {
+     "kind": "카카오 식품에 든 쓴맛 알칼로이드 성분의 이름",
+     "mustDistinguish": [
+      "카페인 — 개에게 문제 되는 초콜릿 성분이라는 점은 비슷하지만 다른 물질"
+     ],
+     "finalAnswers": [
+      "테오브로민",
+      "테오브로마인",
+      "데오브로민"
+     ]
+    },
+    "purpose": "반려견이 초콜릿을 먹으면 왜 위험한지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "초콜릿 성분 · 사람은 빨리 내보내지만 개에게 쌓여 중독"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "이름에 브로민이 든 듯하지만 없고, 카카오나무의 무리 이름 테오브로마에서 왔다"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "발견 연도와 원료는 이름으로 이어지지 않는다",
+      "direction": "쓴맛과 카페인과의 가까운 관계를 직접 단서로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 물질은 쓴맛이 나는 알칼로이드다",
+      "scope": {
+       "who": "테오브로민 자체",
+       "limit": "성분의 맛"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "이 물질은 카페인이 몸속에서 분해될 때도 생긴다(카페인의 대사산물)",
+      "scope": {
+       "who": "카페인과의 관계",
+       "limit": "카페인 일부가 이 물질로 바뀜"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "보통 밀크초콜릿보다 다크초콜릿에 더 많이 들어 있다",
+      "scope": {
+       "who": "초콜릿 종류",
+       "limit": "대체로"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Theobromine&action=raw",
+      "quote": "with a bitter taste"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Theobromine&action=raw",
+      "quote": "Theobromine, a [[metabolite]] of [[caffeine]]"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Theobromine&action=raw",
+      "quote": "There are usually higher concentrations in dark than in milk chocolate."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "테오",
+      "브로민",
+      "브로마",
+      "데오"
+     ],
+     "paraphrase": [
+      "신의 음식"
+     ],
+     "claims": [
+      "카페인과 똑같은 각성 효과가 있다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9677,
+    "status": "written",
+    "hint": "쓴맛이 나는 성분으로, 보통 밀크초콜릿보다 다크초콜릿에 더 많이 들어 있습니다. 카페인이 몸속에서 분해될 때도 생깁니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "쓴맛이 나는 성분으로, 보통 밀크초콜릿보다 다크초콜릿에 더 많이 들어 있습니다.",
+       "f": [
+        "F1",
+        "F3"
+       ]
+      },
+      {
+       "s": "카페인이 몸속에서 분해될 때도 생깁니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 8707,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 8707,
+    "hash": "1434177919323fbd",
+    "grade": 1,
+    "path": "생활·상식 > 반려동물·원예 > 반려동물 관리",
+    "original": {
+     "question": "먹이를 볼주머니에 넣어 나르는 행동으로 독일어에서 ‘사재기하다’라는 동사의 유래가 된 동물은 무엇일까요?",
+     "answer": "햄스터",
+     "also": [
+      "골든햄스터"
+     ],
+     "hint": "알레포 근처 밀밭에서 잡힌 한 무리에서 널리 기르는 품종의 혈통이 시작됐습니다.",
+     "explain": "알레포 근처 밀밭에서 암컷 한 마리와 새끼 열한 마리를 잡았습니다. 이 무리의 혈통이 이어져 오늘날 전 세계에서 기르는 반려용과 실험용 골든햄스터의 기원이 됐습니다."
+    },
+    "answerScope": {
+     "kind": "동물 이름",
+     "mustDistinguish": [
+      "기니피그·다람쥐 — 작은 반려 설치류지만 ‘사재기하다’ 동사와는 무관"
+     ],
+     "finalAnswers": [
+      "햄스터"
+     ]
+    },
+    "purpose": "작은 반려 설치류의 습성을 이해하고 돌볼 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "볼주머니로 먹이 나르기 · 독일어 ‘사재기하다’ 유래"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "알레포 밀밭에서 잡은 무리가 반려·실험용 혈통의 기원"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "혈통 역사는 답으로 데려가지 않는다",
+      "direction": "밤에 쳇바퀴를 돌리는 작은 반려동물 장면으로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 동물은 다른 설치류처럼 쳇바퀴 달리기를 매우 좋아한다",
+      "scope": {
+       "who": "사육하는 이 동물",
+       "limit": "하룻밤 9km 기록도 드물지 않다고 적음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "이 동물은 야행성 또는 해 질 녘·새벽에 활발한 동물로 설명된다",
+      "scope": {
+       "who": "이 동물",
+       "limit": "야행성인지 박명성인지는 문헌에 따라 다름"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hamster_wheel&action=raw",
+      "quote": "Like other rodents, hamsters are highly motivated to run on wheels"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hamster&action=raw",
+      "quote": "Hamsters can be described as [[nocturnal]] or [[crepuscular]] (active mostly at dawn and dusk)."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "햄",
+      "골든"
+     ],
+     "paraphrase": [
+      "사재기",
+      "볼주머니"
+     ],
+     "claims": [
+      "완전한 야행성이라고 단정",
+      "밀밭 혈통 이야기를 힌트에 다시 씀"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 8707,
+    "status": "written",
+    "hint": "쳇바퀴에 올라 달리기를 매우 좋아하는 작은 설치류입니다. 해 질 녘이나 밤에 활발하게 움직입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "쳇바퀴에 올라 달리기를 매우 좋아하는 작은 설치류입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "해 질 녘이나 밤에 활발하게 움직입니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 11021,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 11021,
+    "hash": "85480e8372a16cc3",
+    "grade": 3,
+    "path": "생활·상식 > 세계 언어·어원 > 라틴어·그리스어 어근",
+    "original": {
+     "question": "특정 과제를 맡기려고 꾸린 위원회나 유고슬라비아 전쟁의 전쟁범죄를 다루려고 유엔이 세운 법정에 공통으로 붙는 라틴어 표현은 무엇일까요?",
+     "answer": "애드 혹",
+     "also": [
+      "아드 혹",
+      "에드 혹"
+     ],
+     "hint": "기존 공유기나 무선 접속 장치에 의존하지 않는 무선망에도 이 말을 씁니다.",
+     "explain": "과학철학에서 애드 혹 가설은 어떤 이론이 틀렸다는 결론을 피하려고 그 이론에 덧붙이는 가설을 말합니다."
+    },
+    "answerScope": {
+     "kind": "라틴어에서 온 관용 표현",
+     "mustDistinguish": [
+      "임시(한국어) — 라틴어 표현을 묻는다",
+      "de facto 등 다른 라틴어 표현"
+     ],
+     "finalAnswers": [
+      "애드 혹",
+      "아드 혹",
+      "에드 혹",
+      "ad hoc",
+      "애드호크",
+      "아드 호크"
+     ]
+    },
+    "purpose": "‘특별 위원회·특별 재판소’ 앞에 붙는 말을 알아듣고 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "특정 과제용 위원회 · 유고 전범 법정에 공통으로 붙는 라틴어"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "과학철학의 애드 혹 가설"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "또 하나의 쓰임만으로는 말에 닿지 못한다",
+      "direction": "글자 그대로의 뜻 ‘이것을 위해’를 주고, 그때그때 꾸린다는 쓰임을 덧붙임",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "라틴어를 글자 그대로 풀면 ‘이것을 위해’라는 뜻이다",
+      "scope": {
+       "who": "이 라틴어 표현",
+       "limit": "어원 풀이"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "영어에서는 즉석에서 그때그때 만든 것을 가리키기도 한다",
+      "scope": {
+       "who": "영어 쓰임",
+       "limit": "형용사 뜻 가운데 하나"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wiktionary.org/w/index.php?title=ad_hoc&action=raw",
+      "quote": "ad hoc||to this, for this"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wiktionary.org/w/index.php?title=ad_hoc&action=raw",
+      "quote": "Created on the spur of the moment; [[impromptu]]."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "애드",
+      "에드",
+      "아드",
+      "혹",
+      "ad hoc",
+      "hoc"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "늘 임시방편이라는 나쁜 뜻이라고 단정"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 11021,
+    "status": "written",
+    "hint": "글자 그대로 풀면 ‘이것을 위해’라는 뜻입니다. 영어에서는 즉석에서 그때그때 만든 것을 가리키기도 합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "글자 그대로 풀면 ‘이것을 위해’라는 뜻입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "영어에서는 즉석에서 그때그때 만든 것을 가리키기도 합니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 4003,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 4003,
+    "hash": "7ef5f56f4993b68f",
+    "grade": 3,
+    "path": "생활·상식 > 세계 언어·어원 > 라틴어·그리스어 어근",
+    "original": {
+     "question": "영어 philosophy와 philharmonic의 그리스어 어근 phil-은 공통으로 어떤 뜻을 담고 있을까요?",
+     "answer": "사랑",
+     "also": [
+      "사랑함",
+      "사랑하다"
+     ],
+     "hint": "philosophy는 '지혜를 좋아하고 아끼는 마음'이라는 뜻으로 풀 수 있습니다.",
+     "explain": "필라델피아라는 도시 이름도 같은 어근과 '형제'를 뜻하는 adelphos를 합친 말입니다. 윌리엄 펜이 지은 이름입니다."
+    },
+    "answerScope": {
+     "kind": "그리스어 어근 phil- 의 뜻",
+     "mustDistinguish": [
+      "지혜(sophia) · 형제(adelphos) — 함께 쓰인 다른 어근"
+     ],
+     "finalAnswers": [
+      "사랑",
+      "사랑함",
+      "사랑하다"
+     ]
+    },
+    "purpose": "phil- 이 든 영어 낱말의 뜻을 짐작할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "philosophy · philharmonic 공통 어근"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "필라델피아 = 같은 어근 + 형제(adelphos), 윌리엄 펜이 지음"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "leak",
+      "text": "",
+      "why": "philosophy 를 옮겨 풀며 답을 만들어 준다",
+      "direction": "뜻을 번역하지 말고, 아가페·에로스와 나란히 갈래로 꼽히는 낱말이 여기서 나왔다고 연결",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "고대 그리스어에는 이 마음을 나타내는 낱말이 여럿 있어 agape · eros · philia 등이 함께 꼽힌다",
+      "scope": {
+       "who": "그리스어 낱말 갈래",
+       "limit": "적어도 여섯 낱말이라고 적음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "eros 는 주로 성적 열정의 그것을 뜻한다",
+      "scope": {
+       "who": "eros",
+       "limit": "대부분의 경우"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Greek_words_for_love&action=raw",
+      "quote": "The [[Greek language]] has at least six different words to describe [[love]]."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Greek_words_for_love&action=raw",
+      "quote": "means \"love, mostly of the sexual passion\""
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "사랑",
+      "愛"
+     ],
+     "paraphrase": [
+      "좋아하",
+      "아끼",
+      "애호",
+      "우정",
+      "연애",
+      "애정",
+      "즐겨"
+     ],
+     "claims": [
+      "philia 가 남녀 사이의 감정만 뜻한다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 4003,
+    "status": "written",
+    "hint": "고대 그리스어에는 이 마음을 나타내는 낱말이 여럿 있었습니다. 아가페, 에로스, 필리아가 함께 꼽힙니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "고대 그리스어에는 이 마음을 나타내는 낱말이 여럿 있었습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "아가페, 에로스, 필리아가 함께 꼽힙니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 11360,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 11360,
+    "hash": "9634e7dcb7835f20",
+    "grade": 3,
+    "path": "생활·상식 > 세계 음식·요리 > 향신료·재료",
+    "original": {
+     "question": "캐슈나무과 열매로 검은 후추와 생김새나 톡 쏘는 맛이 비슷한 향신료는 무엇일까요?",
+     "answer": "핑크 페퍼",
+     "also": [
+      "핑크 페퍼콘",
+      "분홍 후추"
+     ],
+     "hint": "후추와 달리 나무 견과류에 알레르기가 있는 사람에게 반응을 일으킬 수 있습니다.",
+     "explain": "미국 식품의약국은 1982년 프랑스에서 들여오던 브라질산 핑크 페퍼에 대해 섭취 시 급성 증상이 생길 수 있다며 수입을 금지했습니다. 이 금지는 나중에 해제됐습니다."
+    },
+    "answerScope": {
+     "kind": "향신료 이름",
+     "mustDistinguish": [
+      "검은 후추·흰 후추 — 후추나무(Piper nigrum) 열매",
+      "산초·화자오 — 운향과"
+     ],
+     "finalAnswers": [
+      "핑크 페퍼",
+      "핑크 페퍼콘",
+      "분홍 후추"
+     ]
+    },
+    "purpose": "알록달록한 후추 믹스에 든 알을 알아보고 알레르기를 살필 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "캐슈나무과 열매 · 검은 후추와 생김새·맛이 비슷"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1982년 미국의 브라질산 수입 금지와 해제"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "알레르기는 새 그림을 떠올리게 하지 않는다",
+      "direction": "후추 믹스 병에 다른 색 알로 섞여 있는 장면으로(색 이름은 말하지 않음)",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "보통 후추 알과 섞어서 파는 일이 많다",
+      "scope": {
+       "who": "페루후추나무 열매를 말린 것",
+       "limit": "자주(항상은 아님)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "말린 열매이며, 후추 알을 닮고 후추 같은 매운 향이 있어 그렇게 불린다",
+      "scope": {
+       "who": "이 향신료",
+       "limit": "이름 유래 설명"
+      },
+      "certainty": "fact",
+      "causal": "후추 알을 닮고 후추 같은 맛이 있어 그렇게 불린다",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pink_peppercorn&action=raw",
+      "quote": "are sold as pink peppercorns and often blended with commercial pepper."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pink_peppercorn&action=raw",
+      "quote": "Pink peppercorns came to be called such because they resemble peppercorns, and because they, too, have a peppery flavor."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "핑크",
+      "분홍",
+      "페퍼",
+      "pink"
+     ],
+     "paraphrase": [
+      "장밋빛",
+      "연분홍",
+      "복숭앗빛",
+      "baie rose"
+     ],
+     "claims": [
+      "후추과 식물이다"
+     ]
+    },
+    "short": [
+     "hint: 다른 길의 단서가 후추 믹스 하나뿐(F2는 질문의 되풀이)"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 11360,
+    "status": "written",
+    "hint": "보통 후추 알과 섞어 알록달록한 후추 믹스로 파는 일이 많습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "보통 후추 알과 섞어 알록달록한 후추 믹스로 파는 일이 많습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 10842,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 10842,
+    "hash": "9b79de7d0dd946d1",
+    "grade": 3,
+    "path": "생활·상식 > 세계 음식·요리 > 향신료·재료",
+    "original": {
+     "question": "중국 요리에서 혀를 얼얼하고 마비된 듯한 느낌이 들게 하는 향신료는 무엇일까요?",
+     "answer": "화자오",
+     "also": [
+      "화쟈오",
+      "쓰촨 후추",
+      "사천 후추",
+      "산초",
+      "쓰촨 페퍼"
+     ],
+     "hint": "귤이나 운향과 같은 식물 과에서 얻습니다.",
+     "explain": "화자오는 알을 통째로 쓰기도 하고 가루로 만들어 쓰기도 합니다. 여러 향신료를 섞은 오향분에는 곱게 간 것이 들어갑니다."
+    },
+    "answerScope": {
+     "kind": "향신료 이름(산초속 열매)",
+     "mustDistinguish": [
+      "고추 — 맵지만 얼얼함은 아님",
+      "후추 — 다른 과"
+     ],
+     "finalAnswers": [
+      "화자오",
+      "화쟈오",
+      "쓰촨 후추",
+      "사천 후추",
+      "산초",
+      "쓰촨 페퍼",
+      "산자오"
+     ]
+    },
+    "purpose": "마라 요리의 얼얼한 맛이 어디서 오는지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "중국 요리 · 혀가 얼얼·마비되는 향신료"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "통째로·가루로 쓰고 오향분에 들어감"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "",
+      "why": "과 이름만으로는 이웃과 갈리지 않는다",
+      "direction": "마파두부·훠궈 장면으로",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "voice",
+      "text": "귤이나 운향과 같은 식물 과에서",
+      "why": "두 가지로 읽힌다",
+      "direction": "말린 열매껍질을 쓴다는 직접 단서로 바꿔 과 이름을 빼기",
+      "uses": [
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "마파두부, 궁보계정, 충칭 훠궈 같은 요리에 쓴다",
+      "scope": {
+       "who": "이 향신료",
+       "limit": "쓰촨 요리 보기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "씨가 아니라 말린 열매껍질로 만드는 향신료다",
+      "scope": {
+       "who": "산초속 식물 열매",
+       "limit": "과피(겉껍질)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sichuan_pepper&action=raw",
+      "quote": "''[[mapo doufu]]'', [[Kung Pao chicken]] and [[Chongqing hot pot]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sichuan_pepper&action=raw",
+      "quote": "made from the dried [[pericarp]] (outer shell of the fruit)"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "화자오",
+      "화쟈오",
+      "쓰촨",
+      "사천",
+      "산초",
+      "산자오",
+      "페퍼"
+     ],
+     "paraphrase": [
+      "초피"
+     ],
+     "claims": [
+      "고추의 한 종류",
+      "후추과"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 10842,
+    "status": "written",
+    "hint": "마파두부와 충칭 훠궈에 넣습니다. 씨가 아니라 말린 열매껍질을 씁니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "마파두부와 충칭 훠궈에 넣습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "씨가 아니라 말린 열매껍질을 씁니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 3292,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 3292,
+    "hash": "a073ff11ab891fe1",
+    "grade": 1,
+    "path": "생활·상식 > 세계 음식·요리 > 아메리카 음식",
+    "original": {
+     "question": "미국 추수감사절 식탁에서 속을 채워 통째로 구워 내는 중심 요리의 재료가 되는 새는 무엇일까요?",
+     "answer": "칠면조",
+     "also": [
+      "터키"
+     ],
+     "hint": "수컷은 꼬리깃을 부채처럼 펴고, 목에는 붉은 살주름이 있습니다.",
+     "explain": "미국 대통령이 의례적으로 '사면'해 주는 행사도 있어, 그 새는 식탁에 오르는 대신 공원이나 대학에서 살게 됩니다."
+    },
+    "answerScope": {
+     "kind": "새 이름",
+     "mustDistinguish": [
+      "닭·거위·오리"
+     ],
+     "finalAnswers": [
+      "칠면조",
+      "터키"
+     ]
+    },
+    "purpose": "추수감사절 관습을 이해할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "추수감사절 식탁의 속 채워 통째 굽는 새"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "수컷의 부채꼴 꼬리깃 · 목의 붉은 살주름"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "행사도 있어, 그 새는",
+      "why": "\"그 새\"가 가리키는 것이 앞에 없다",
+      "direction": "‘사면받은 칠면조는’처럼 새를 먼저 밝혀 쓰기",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "미국 대통령이 해마다 추수감사절 직전 백악관에서 산 칠면조를 받는 행사가 있다",
+      "scope": {
+       "who": "미국 대통령",
+       "limit": "추수감사절 직전 연례 행사"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "의례적 사면을 받은 칠면조는 저녁 식탁에 오르지 않고 공원이나 대학에서 여생을 보낸다",
+      "scope": {
+       "who": "사면받은 칠면조",
+       "limit": "조지 H. W. 부시 이후 대통령들"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=National_Thanksgiving_Turkey_Presentation&action=raw",
+      "quote": "The [[president of the United States]] is presented with a live [[domestic turkey]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=National_Thanksgiving_Turkey_Presentation&action=raw",
+      "quote": "being sent to live out its natural life at a park or university"
+     }
+    ],
+    "forbidden": {
+     "words": [],
+     "paraphrase": [],
+     "claims": [
+      "모든 대통령이 사면했다",
+      "링컨이 처음 사면했다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 3292,
+    "status": "written",
+    "explain": "추수감사절 직전 백악관에서는 미국 대통령이 살아 있는 칠면조를 받는 행사가 해마다 열립니다. 여기서 의례적으로 사면받은 칠면조는 저녁 식탁에 오르지 않고 공원이나 대학에서 여생을 보냅니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "추수감사절 직전 백악관에서는 미국 대통령이 살아 있는 칠면조를 받는 행사가 해마다 열립니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "여기서 의례적으로 사면받은 칠면조는 저녁 식탁에 오르지 않고 공원이나 대학에서 여생을 보냅니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 6094,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6094,
+    "hash": "96589ef5a24a8131",
+    "grade": 2,
+    "path": "생활·상식 > 세계 음식·요리 > 아메리카 음식",
+    "original": {
+     "question": "짙은 갈색에 속이 쫀득하고, 네모나게 잘라 먹으며 아이스크림을 얹기도 하는 미국 구움과자는 무엇일까요?",
+     "answer": "브라우니",
+     "also": [],
+     "hint": "1893년 시카고 박람회 때 도시락 상자에서 꺼내 먹기 좋은 디저트로 만들었다는 이야기가 있습니다.",
+     "explain": "1896년판 패니 파머 요리책에는 같은 이름의 과자가 나오지만, 초콜릿 대신 당밀을 넣었습니다."
+    },
+    "answerScope": {
+     "kind": "구움과자 이름",
+     "mustDistinguish": [
+      "초콜릿 케이크 · 초콜릿 쿠키 — 모양과 식감이 다름"
+     ],
+     "finalAnswers": [
+      "브라우니",
+      "초콜릿 브라우니"
+     ]
+    },
+    "purpose": "진한 초콜릿 구움과자를 알아보고 고를 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "짙은 갈색 · 쫀득 · 네모 · 아이스크림을 얹는 미국 구움과자"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1896년판 파머 요리책의 당밀 과자"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "박람회 유래는 답으로 이어지지 않는다",
+      "direction": "반들거리는 윗껍질과 호두 같은 속 재료를 눈에 보이게",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "윗면에 반들반들한 얇은 껍질이 생기는 경우가 많다",
+      "scope": {
+       "who": "초콜릿을 넣은 이 과자",
+       "limit": "흔히(늘 그런 것은 아님)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "견과류나 초콜릿 칩을 넣기도 한다",
+      "scope": {
+       "who": "이 과자",
+       "limit": "넣을 수도 있음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "밀도에 따라 퍼지 같은 것도, 케이크 같은 것도 있다",
+      "scope": {
+       "who": "이 과자",
+       "limit": "종류에 따라"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Chocolate_brownie&action=raw",
+      "quote": "Brownies often have a glossy \"skin\" on their upper [[crust (baking)|crust]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Chocolate_brownie&action=raw",
+      "quote": "may include [[ingredient]]s such as [[nut (food)|nut]]s"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Chocolate_brownie&action=raw",
+      "quote": "may be either [[fudge|fudgy]] or [[cake|cakey]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "브라우니",
+      "브라운"
+     ],
+     "paraphrase": [
+      "갈색에서 딴 이름"
+     ],
+     "claims": [
+      "항상 호두가 들어간다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6094,
+    "status": "written",
+    "hint": "초콜릿을 넣어 구우면 윗면에 반들반들하고 얇은 껍질이 생기는 경우가 많습니다. 견과류나 초콜릿 칩을 넣기도 합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "초콜릿을 넣어 구우면 윗면에 반들반들하고 얇은 껍질이 생기는 경우가 많습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "견과류나 초콜릿 칩을 넣기도 합니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 6818,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6818,
+    "hash": "626f7d0c7988e3ef",
+    "grade": 2,
+    "path": "생활·상식 > 세계 언어·어원 > 라틴어·그리스어 어근",
+    "original": {
+     "question": "경기 우승자에게 주는 컵 모양 기념품으로, 고대 그리스에서는 승리한 싸움터에 무기를 걸어 세웠던 것은 무엇일까요?",
+     "answer": "트로피",
+     "also": [
+      "우승컵"
+     ],
+     "hint": "이름의 어원은 ‘돌림·바뀜’을 뜻하는 그리스어입니다.",
+     "explain": "로마인들은 이를 기둥이나 아치 같은 웅장한 건축물로 세우기도 했습니다."
+    },
+    "answerScope": {
+     "kind": "상으로 주는 물건의 이름",
+     "mustDistinguish": [
+      "메달 — 목에 거는 것",
+      "상패 — 판 모양"
+     ],
+     "finalAnswers": [
+      "트로피"
+     ]
+    },
+    "purpose": "우승 기념품의 이름과 유래를 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "우승자에게 주는 컵 모양 기념품 · 고대 그리스에서 싸움터에 무기를 걸어 세움"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "로마인이 기둥·아치 같은 건축물로 세움"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "어원 뜻만으로는 떠올릴 수 없다",
+      "direction": "오스카 조각상과 우승자 이름을 새기는 장면으로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "아카데미상의 오스카 조각상도 사람 모양을 한 이것의 하나다",
+      "scope": {
+       "who": "오스카상",
+       "limit": "영어 trophy 의 보기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "보통 글자를 새긴 물건(손잡이 둘 달린 잔·사발 따위)이나 조각상 모양이었다",
+      "scope": {
+       "who": "과거의 이것",
+       "limit": "흔히"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Trophy&action=raw",
+      "quote": "Oscar is a trophy with a stylized human figure"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Trophy&action=raw",
+      "quote": "such as two-handled cups, bowls, or mugs (all usually engraved)"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "트로피",
+      "우승컵",
+      "우승배"
+     ],
+     "paraphrase": [
+      "전리품",
+      "전승 기념비",
+      "승리 기념품"
+     ],
+     "claims": [
+      "고대 올림픽 우승자가 컵을 받았다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6818,
+    "status": "written",
+    "hint": "아카데미상의 오스카 조각상도 사람 모양을 한 이것입니다. 예전에는 손잡이 둘 달린 잔에 글자를 새긴 모양도 흔했습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "아카데미상의 오스카 조각상도 사람 모양을 한 이것입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "예전에는 손잡이 둘 달린 잔에 글자를 새긴 모양도 흔했습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 10655,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 10655,
+    "hash": "e444ed6a6789dda2",
+    "grade": 3,
+    "path": "생활·상식 > 세계 음식·요리 > 아메리카 음식",
+    "original": {
+     "question": "구운 마시멜로와 초콜릿을 그레이엄 크래커 두 장 사이에 끼워 먹는 미국 간식은 무엇일까요?",
+     "answer": "스모어",
+     "also": [
+      "스모어스"
+     ],
+     "hint": "1920년대 중반 걸스카우트가 오늘날과 같은 방식으로 만들어 먹었다는 기록이 있습니다.",
+     "explain": "스모어라는 이름은 ‘조금 더’를 뜻하는 영어 ‘some more’를 줄여 생겼습니다."
+    },
+    "answerScope": {
+     "kind": "간식 이름",
+     "mustDistinguish": [
+      "초코파이 · 문파이 — 완제품 과자"
+     ],
+     "finalAnswers": [
+      "스모어",
+      "스모어스"
+     ]
+    },
+    "purpose": "캠핑 간식을 알아보고 만들 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "구운 마시멜로+초콜릿+그레이엄 크래커 두 장"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "‘some more(조금 더)’를 줄인 이름"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "연도·단체 기록으로는 이름이 떠오르지 않는다",
+      "direction": "여름 캠핑 모닥불 장면으로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "많은 미국인에게 여름에 모닥불 둘레에서 만들어 먹던 어린 시절 추억이 있다",
+      "scope": {
+       "who": "많은 미국인",
+       "limit": "연상"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "미국 밖에서는 캐나다의 야영객들 사이에서 인기가 있다",
+      "scope": {
+       "who": "캐나다 야영객",
+       "limit": "미국 밖 보기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=S'more&action=raw",
+      "quote": "childhood memories of preparing the confection around a campfire in the summer"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=S'more&action=raw",
+      "quote": "s'mores are a popular confection among Canadian campers."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "스모어",
+      "some",
+      "more"
+     ],
+     "paraphrase": [
+      "더 주세요",
+      "조금 더",
+      "하나 더"
+     ],
+     "claims": [
+      "걸스카우트가 발명했다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 10655,
+    "status": "written",
+    "hint": "많은 미국인에게 어린 시절 여름을 떠올리게 하는 간식입니다. 모닥불 둘레에서 만들어 먹습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "많은 미국인에게 어린 시절 여름을 떠올리게 하는 간식입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "모닥불 둘레에서 만들어 먹습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 5626,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5626,
+    "hash": "e3023b397c4f1d6a",
+    "grade": 3,
+    "path": "생활·상식 > 세계 음식·요리 > 조리법·조리 도구",
+    "original": {
+     "question": "벽이 두껍고 뚜껑이 꼭 맞으며, 다리 아래와 뚜껑 위에 숯을 놓아 가열하는 주철 냄비는 무엇일까요?",
+     "answer": "더치 오븐",
+     "also": [],
+     "hint": "루이스와 클라크의 북서부 탐사 짐에도 들어 있었습니다.",
+     "explain": "에이브러햄 다비는 네덜란드의 주조법을 배운 뒤 1707년 모래 거푸집을 쓰는 공법으로 특허를 받았습니다. 텍사스·유타·아칸소주는 이 냄비를 공식 주 요리 냄비로 정했습니다."
+    },
+    "answerScope": {
+     "kind": "냄비 이름",
+     "mustDistinguish": [
+      "가마솥 · 타진 · 압력솥"
+     ],
+     "finalAnswers": [
+      "더치 오븐"
+     ]
+    },
+    "purpose": "두꺼운 뚜껑 냄비를 어디에 쓰는지 알 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "두꺼운 벽 · 꼭 맞는 뚜껑 · 다리 아래와 뚜껑 위 숯 · 주철"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "다비가 네덜란드 주조법을 배워 1707년 특허 · 세 주의 공식 냄비"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "탐사 일화는 이름을 떠올리게 하지 않는다",
+      "direction": "겉이 바삭한 빵 굽기와 오래 끓이는 스튜 장면으로(‘오븐’ 낱말 금지)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "고스란히 오래 끓이는 스튜·찜·로스트에 잘 맞는다",
+      "scope": {
+       "who": "이 냄비",
+       "limit": "오븐이나 화구 위 조리"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "뚜껑을 덮고 빵을 구우면 습기가 갇혀 겉껍질이 바삭하고 짙게 된다",
+      "scope": {
+       "who": "고온에서 굽는 일부 빵(사워도 등)",
+       "limit": "빵 종류에 따라"
+      },
+      "certainty": "fact",
+      "causal": "습기가 대류 열전달을 도와 겉껍질이 바삭하고 짙어진다",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Dutch_oven&action=raw",
+      "quote": "are well suited for long, slow cooking, such as roasts, stews, and [[casserole]]s"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Dutch_oven&action=raw",
+      "quote": "encouraging a crispy, darker crust which is highly desirable for some breads"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "더치",
+      "오븐",
+      "네덜란드"
+     ],
+     "paraphrase": [
+      "화란",
+      "홀란드"
+     ],
+     "claims": [
+      "네덜란드에서 발명됐다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5626,
+    "status": "written",
+    "hint": "사워도 같은 빵을 넣고 뚜껑을 덮어 구우면 습기가 갇혀 겉껍질이 바삭해집니다. 오래 끓이는 스튜나 찜에도 잘 맞습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "사워도 같은 빵을 넣고 뚜껑을 덮어 구우면 습기가 갇혀 겉껍질이 바삭해집니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "오래 끓이는 스튜나 찜에도 잘 맞습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 11020,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 11020,
+    "hash": "8c55b46f38363d48",
+    "grade": 3,
+    "path": "생활·상식 > 세계 언어·어원 > 라틴어·그리스어 어근",
+    "original": {
+     "question": "옛 시대를 그린 작품에 그 시대와 맞지 않는 물건이나 말이 등장하는 시간상의 어긋남을 무엇이라고 할까요?",
+     "answer": "아나크로니즘",
+     "also": [
+      "시대착오"
+     ],
+     "hint": "화가 라파엘로와 극작가 셰익스피어의 작품에서도 자주 볼 수 있습니다.",
+     "explain": "셰익스피어의 희곡 『율리우스 카이사르』에 등장하는 시계는 아나크로니즘의 한 예입니다. 오늘날의 관객이 낯선 시대에 더 쉽게 빠져들도록 작품에 이런 어긋남을 일부러 넣는 경우도 있습니다."
+    },
+    "answerScope": {
+     "kind": "시간상 어긋남을 뜻하는 말",
+     "mustDistinguish": [
+      "고증 오류 — 실수만 가리킴",
+      "데자뷔"
+     ],
+     "finalAnswers": [
+      "아나크로니즘",
+      "시대착오"
+     ]
+    },
+    "purpose": "사극·영화의 시대가 안 맞는 장면을 짚어 말할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "작품 속 시대에 안 맞는 물건·말"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "『율리우스 카이사르』의 시계 · 일부러 넣기도 함"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "거장 이름은 뜻을 떠올리게 하지 않는다",
+      "direction": "공룡과 원시인, 바이올린 든 오르페우스 같은 눈에 보이는 보기로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "원시인과 공룡이 함께 사는 만화(『고인돌 가족 플린스톤』)가 흔한 보기다",
+      "scope": {
+       "who": "만화·애니메이션",
+       "limit": "비교적 흔한 묘사"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "고대 그리스의 오르페우스를 16세기에 생긴 바이올린을 든 모습으로 그린 17세기 그림이 있다",
+      "scope": {
+       "who": "체사레 젠나리의 그림",
+       "limit": "한 그림"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Anachronism&action=raw",
+      "quote": "as in ''[[The Flintstones]]'', is a relatively common anachronistic depiction"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Anachronism&action=raw",
+      "quote": "[[Ancient Greece|Ancient Greek]] depicted with a [[violin]] (invented in the 16th century) rather than a [[lyre]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "아나크로",
+      "크로니즘",
+      "시대착오",
+      "착오"
+     ],
+     "paraphrase": [
+      "시대 뒤바뀜",
+      "때를 잘못 맞춤"
+     ],
+     "claims": [
+      "시대착오는 항상 실수다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 11020,
+    "status": "written",
+    "hint": "만화 《고인돌 가족 플린스톤》에서 원시인과 공룡이 함께 사는 모습이 흔한 보기입니다. 고대 그리스의 오르페우스가 16세기에 생긴 바이올린을 든 그림도 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "만화 《고인돌 가족 플린스톤》에서 원시인과 공룡이 함께 사는 모습이 흔한 보기입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "고대 그리스의 오르페우스가 16세기에 생긴 바이올린을 든 그림도 있습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 3091,
+   "newIs": {
+    "hint": "Y",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 3091,
+    "hash": "c5b1dffd02aeeb6e",
+    "grade": 1,
+    "path": "생활·상식 > 반려동물·원예 > 화초·원예",
+    "original": {
+     "question": "낙엽과 음식물 찌꺼기, 가축 분뇨 같은 유기물을 쌓아 썩혀 만든 거름은 무엇일까요?",
+     "answer": "퇴비",
+     "also": [
+      "두엄",
+      "콤포스트"
+     ],
+     "hint": "만들 때 정기적으로 뒤집어 공기가 통하게 해 주면 분해가 잘됩니다.",
+     "explain": "기원전 160년 대 카토의 《농업론》에 이미 만드는 법이 나옵니다."
+    },
+    "answerScope": {
+     "kind": "유기물을 썩혀 만든 거름의 이름",
+     "mustDistinguish": [
+      "액비 — 액체 거름",
+      "화학 비료",
+      "분변토 — 지렁이 똥"
+     ],
+     "finalAnswers": [
+      "퇴비",
+      "두엄",
+      "콤포스트",
+      "컴포스트"
+     ]
+    },
+    "purpose": "음식물 찌꺼기로 텃밭 거름을 만드는 일을 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "hint",
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "낙엽·음식물·분뇨 같은 유기물을 쌓아 썩힌 거름"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "뒤집기는 질문 장면으로 돌아올 뿐",
+      "direction": "녹색·갈색 재료 섞기와 흙냄새로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "기원전 160년 대 카토의",
+      "why": "띄어쓰기가 어색하다",
+      "direction": "‘기원전 160년 무렵 카토의’로 쓰기",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "풀·음식 찌꺼기 같은 녹색 재료와 마른 줄기·종이·나무 조각 같은 갈색 재료를 섞어 만든다",
+      "scope": {
+       "who": "만드는 가장 기본 방법",
+       "limit": "기본 수준"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "기분 좋은 흙냄새가 난다",
+      "scope": {
+       "who": "다 만들어지는 과정의 이것",
+       "limit": "방선균 때문이라고 적음"
+      },
+      "certainty": "fact",
+      "causal": "방선균(Actinomycetota)이 흙냄새의 까닭으로 꼽힌다",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "카토의 농업서 『농업론』은 기원전 160년 무렵의 책이다",
+      "scope": {
+       "who": "카토의 『농업론』",
+       "limit": "대략의 연대"
+      },
+      "certainty": "estimate",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "카토는 큰 거름더미를 마련해 잘 간수하라고 적었다",
+      "scope": {
+       "who": "카토의 『농업론』",
+       "limit": "원문 권고"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Compost&action=raw",
+      "quote": "[[green waste]] (nitrogen-rich materials such as leaves, grass, and food scraps) and [[brown waste]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Compost&action=raw",
+      "quote": "The \"pleasant, earthy smell of compost\" is attributed to Actinomycetota."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Cato_the_Elder&action=raw",
+      "quote": "His manual on running a farm (''[[De agri cultura]]'' or \"On Agriculture\") (c.&nbsp;160)"
+     },
+     {
+      "id": "S4",
+      "url": "https://la.wikisource.org/w/index.php?title=De_agri_cultura&action=raw",
+      "quote": "Stercilinum magnum stude ut habeas. Stercus sedulo conserva"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "퇴비",
+      "두엄",
+      "콤포스트",
+      "컴포스트",
+      "퇴"
+     ],
+     "paraphrase": [
+      "쌓아 거름"
+     ],
+     "claims": [
+      "카토가 처음 발명했다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 3091,
+    "status": "written",
+    "hint": "풀 같은 녹색 재료에 마른 줄기나 종이 같은 갈색 재료를 섞어 만드는 것이 기본입니다. 잘 익어 가면 기분 좋은 흙냄새가 납니다.",
+    "explain": "퇴비를 챙기라는 당부는 기원전 160년 무렵의 책에도 보입니다. 카토는 《농업론》에 큰 거름더미를 마련해 잘 간수하라고 적었습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "풀 같은 녹색 재료에 마른 줄기나 종이 같은 갈색 재료를 섞어 만드는 것이 기본입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "잘 익어 가면 기분 좋은 흙냄새가 납니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "퇴비를 챙기라는 당부는 기원전 160년 무렵의 책에도 보입니다.",
+       "f": [
+        "F3",
+        "F4"
+       ]
+      },
+      {
+       "s": "카토는 《농업론》에 큰 거름더미를 마련해 잘 간수하라고 적었습니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint",
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 3300,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 3300,
+    "hash": "2e117be32d675fd4",
+    "grade": 2,
+    "path": "생활·상식 > 세계 음식·요리 > 아메리카 음식",
+    "original": {
+     "question": "멕시코 국경 마을에서 시작해 토르티야 칩에 치즈를 덮어 먹는 텍스멕스 요리는 무엇일까요?",
+     "answer": "나초",
+     "also": [],
+     "hint": "야구장 같은 경기장의 매점에서도 파는 간편한 음식입니다.",
+     "explain": "1943년 식당 주인 이그나시오 아나야가 만들고 자신의 별명을 요리 이름으로 붙였습니다."
+    },
+    "answerScope": {
+     "kind": "요리 이름",
+     "mustDistinguish": [
+      "타코 · 케사디야"
+     ],
+     "finalAnswers": [
+      "나초",
+      "나쵸",
+      "나초스"
+     ]
+    },
+    "purpose": "텍스멕스 요리의 유래를 이야기할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "explain"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "멕시코 국경 마을에서 시작 · 토르티야 칩에 치즈"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "경기장 매점의 간편 음식"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "사실",
+      "text": "식당 주인 이그나시오 아나야",
+      "why": "1943년에는 주인이 아니라 지배인",
+      "direction": "지배인 아나야가 만들고 주인이 그의 별명을 딴 이름으로 메뉴에 올렸다는 흐름",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "1943년 이그나시오 아나야는 피에드라스 네그라스의 빅토리 클럽 식당의 지배인이었고 그때 이 요리를 만들었다",
+      "scope": {
+       "who": "아나야",
+       "limit": "1943년 당시 직책"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "식당 주인 로베르토 데 로스 산토스가 ‘Nacho’s Especiales’라는 이름으로 메뉴에 올렸다",
+      "scope": {
+       "who": "식당 주인",
+       "limit": "인기를 얻은 뒤"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "‘Nacho’는 이그나시오의 별명이다",
+      "scope": {
+       "who": "아나야",
+       "limit": "스페인어 이름 Ignacio 의 애칭"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Nachos&action=raw",
+      "quote": "was a [[Maître d'hôtel|maître d']] at a restaurant called the Victory Club"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Ignacio_Anaya&action=raw",
+      "quote": "the owner of the Victory Club, Roberto de los Santos, put his creation on the menu as ''Nacho's Especiales''."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Ignacio_Anaya&action=raw",
+      "quote": "s nickname was ''Nacho'', derived from the Spanish ''Ignacio''"
+     }
+    ],
+    "forbidden": {
+     "words": [],
+     "paraphrase": [],
+     "claims": [
+      "아나야가 1943년 식당 주인이었다",
+      "아나야가 스스로 요리 이름을 붙였다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 3300,
+    "status": "written",
+    "explain": "1943년 식당 지배인이던 이그나시오 아나야가 만들었습니다. 인기를 얻은 뒤 식당 주인이 ‘나초스 에스페시알레스’라는 이름으로 메뉴에 올렸습니다. ‘나초’는 이그나시오의 별명입니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "1943년 식당 지배인이던 이그나시오 아나야가 만들었습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "인기를 얻은 뒤 식당 주인이 ‘나초스 에스페시알레스’라는 이름으로 메뉴에 올렸습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "‘나초’는 이그나시오의 별명입니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ]
+  },
+  {
+   "id": 8773,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 8773,
+    "hash": "93bd2955ea04019e",
+    "grade": 2,
+    "path": "생활·상식 > 세계 언어·어원 > 외래어 어원",
+    "original": {
+     "question": "검은 종이를 오린 옆얼굴 그림처럼 내부 묘사 없이 윤곽이 드러나는 이미지를 무엇이라고 할까요?",
+     "answer": "실루엣",
+     "also": [
+      "그림자 그림"
+     ],
+     "hint": "이 말에 이름을 남긴 사람은 아끼는 데 지나치게 엄격하다는 평판을 얻었습니다.",
+     "explain": "검은 종이로 오린 옆얼굴 그림에 에티엔 드 실루엣의 이름을 붙인 사람들은 이런 그림이 값싸다고 여겼습니다. 정작 그의 얼굴을 그린 초상화는 남아 있지 않다고 알려져 있습니다."
+    },
+    "answerScope": {
+     "kind": "윤곽 안을 한 색으로 채운 형상을 뜻하는 말",
+     "mustDistinguish": [
+      "윤곽선(아웃라인) — 선만 그린 것",
+      "그림자 — 빛이 만든 어두운 자리"
+     ],
+     "finalAnswers": [
+      "실루엣",
+      "그림자 그림"
+     ]
+    },
+    "purpose": "역광 사진이나 옷맵시를 이 말로 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "검은 종이 옆얼굴처럼 내부 묘사 없이 윤곽이 드러나는 이미지"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "에티엔 드 실루엣의 이름 · 값싼 그림 · 초상화가 안 남음"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "유래를 아는 사람만 잇는 일화",
+      "direction": "역광 속 사람 모습과 패션에서 옷이 만드는 몸의 선으로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "밝은 배경 앞에서 역광을 받아 어둡게 보이는 사람·사물의 모습에도 쓴다",
+      "scope": {
+       "who": "넓어진 뜻",
+       "limit": "역광 장면"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "패션에서는 옷을 입었을 때 드러나는 몸의 윤곽선 모양을 가리킨다",
+      "scope": {
+       "who": "패션·피트니스",
+       "limit": "특정 각도의 겉모양"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Silhouette&action=raw",
+      "quote": "[[Backlighting (lighting design)|backlit]] and appears dark against a lighter background."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Silhouette&action=raw",
+      "quote": "to describe the outline shape of the body from a particular angle, as altered by clothing in fashion usage"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "실루엣",
+      "그림자"
+     ],
+     "paraphrase": [
+      "그늘 그림"
+     ],
+     "claims": [
+      "초상화가 반드시 없다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 8773,
+    "status": "written",
+    "hint": "밝은 배경 앞에서 역광을 받아 어둡게 보이는 사람의 모습도 이렇게 부릅니다. 패션에서는 옷을 입었을 때 드러나는 몸의 선을 가리킵니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "밝은 배경 앞에서 역광을 받아 어둡게 보이는 사람의 모습도 이렇게 부릅니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "패션에서는 옷을 입었을 때 드러나는 몸의 선을 가리킵니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 12824,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12824,
+    "hash": "040569f96cd221dd",
+    "grade": 3,
+    "path": "생활·상식 > 세계 언어·어원 > 외래어 어원",
+    "original": {
+     "question": "친족이나 가까운 사람에게 자리나 특혜를 주는 관행을 가리키는 외래어는 무엇일까요?",
+     "answer": "네포티즘",
+     "also": [
+      "족벌주의"
+     ],
+     "hint": "교황 갈리스토 3세는 조카 두 명을 추기경에 앉혔습니다.",
+     "explain": "네포티즘은 영어에 들어왔을 무렵 교황이 친족을 추기경에 앉히는 관행을 가리켰습니다. 이 관행은 1692년 교황 인노첸시오 12세의 칙서로 제한됐습니다."
+    },
+    "answerScope": {
+     "kind": "친족 특혜 관행을 가리키는 외래어",
+     "mustDistinguish": [
+      "크로니즘(정실주의) — 친구·측근 특혜",
+      "족벌주의 — 인정 답에서 뺌"
+     ],
+     "finalAnswers": [
+      "네포티즘"
+     ]
+    },
+    "purpose": "친족 특혜 논란 기사를 이 말로 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "친족·가까운 사람에게 자리·특혜를 주는 관행"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "영어에서 처음엔 교황의 친족 추기경 · 1692년 칙서로 제한"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "조카 일화는 질문의 되풀이",
+      "direction": "연예인 2세를 비꼬는 신조어의 앞부분이 이 말이라는 연결(신조어 글자는 쓰지 않음)",
+      "uses": [
+       "F2",
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 말의 뿌리는 라틴어로 ‘조카’를 뜻하는 낱말이다",
+      "scope": {
+       "who": "낱말의 어원",
+       "limit": "어원"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "부모의 유명세 덕을 본다는 연예인 2세 등을 비꼬는 영어 신조어가 이 말과 ‘baby’를 합쳐 만들어졌다",
+      "scope": {
+       "who": "연예계 중심의 2세",
+       "limit": "주로 비꼬는 말"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Nepotism&action=raw",
+      "quote": "''nepotismo'', which is based on the Latin root ''nepos'' meaning nephew"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Nepo_baby&action=raw",
+      "quote": "is a [[portmanteau]] of [[nepotism]] and [[baby]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "네포",
+      "nepo",
+      "족벌"
+     ],
+     "paraphrase": [
+      "정실 인사",
+      "연고주의",
+      "친족 중용"
+     ],
+     "claims": [
+      "크로니즘과 완전히 같은 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12824,
+    "status": "written",
+    "hint": "유명한 부모 덕을 본다는 연예인 2세를 비꼬는 영어 신조어는 이 말과 ‘baby’를 합쳐 만들었습니다. 이 말의 뿌리는 ‘조카’를 뜻하는 라틴어 낱말입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "유명한 부모 덕을 본다는 연예인 2세를 비꼬는 영어 신조어는 이 말과 ‘baby’를 합쳐 만들었습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "이 말의 뿌리는 ‘조카’를 뜻하는 라틴어 낱말입니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 12921,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12921,
+    "hash": "8d5955371f1ec515",
+    "grade": 2,
+    "path": "스포츠·게임 > 농구·배구·기타 구기 > 테니스",
+    "original": {
+     "question": "테니스에서 공이 전진하는 쪽으로 굴러가듯 돌게 해 비행 중 일찍 가라앉도록 하는 회전을 무엇이라고 할까요?",
+     "answer": "톱스핀",
+     "also": [
+      "탑스핀",
+      "오버스핀"
+     ],
+     "hint": "야구에서 아래로 떨어지는 커브볼에도 같은 회전이 걸립니다.",
+     "explain": "톱스핀은 공기와의 상호작용을 통해 공을 아래로 밀어 내리는 힘을 만들어 냅니다. 이를 마그누스 효과라고 합니다."
+    },
+    "answerScope": {
+     "kind": "공의 회전 이름(테니스)",
+     "mustDistinguish": [
+      "백스핀(슬라이스) — 뒤로 도는 반대 회전",
+      "사이드스핀 — 옆 회전"
+     ],
+     "finalAnswers": [
+      "톱스핀",
+      "탑스핀",
+      "오버스핀"
+     ]
+    },
+    "purpose": "테니스 중계에서 공이 뚝 떨어지는 타구를 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "앞으로 굴러가듯 돌아 일찍 가라앉는 회전"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "공기와의 상호작용 · 마그누스 효과"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "",
+      "why": "커브볼 보기는 질문 되풀이",
+      "direction": "라켓을 아래에서 위로 쓸어 올리는 동작으로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "라켓을 낮은 데서 높은 데로 쓸어 올리며 치면 걸린다",
+      "scope": {
+       "who": "테니스 타법",
+       "limit": "접촉 지점으로 아래에서 위로"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "바운드가 높게 튀는 클레이코트에서 상대가 치기 어렵게 하려고 자주 쓴다",
+      "scope": {
+       "who": "테니스",
+       "limit": "클레이 등 느린 코트"
+      },
+      "certainty": "fact",
+      "causal": "바운드가 원래 높은 코트라 상대가 치기 더 어려워진다",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Topspin&action=raw",
+      "quote": "Hitting low to high as the player approaches the contact point will impart lift."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Topspin&action=raw",
+      "quote": "it is often used on clay or \"soft\" court surfaces"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "톱",
+      "탑",
+      "스핀",
+      "오버"
+     ],
+     "paraphrase": [
+      "위 회전",
+      "윗회전",
+      "순회전"
+     ],
+     "claims": [
+      "야구 커브볼 설명을 되풀이"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12921,
+    "status": "written",
+    "hint": "라켓을 낮은 데서 높은 데로 쓸어 올리며 치면 걸립니다. 공이 높이 튀는 클레이코트에서 상대가 받아치기 어렵게 하려고 자주 씁니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "라켓을 낮은 데서 높은 데로 쓸어 올리며 치면 걸립니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "공이 높이 튀는 클레이코트에서 상대가 받아치기 어렵게 하려고 자주 씁니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 10672,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 10672,
+    "hash": "2b48aca5e18e8b5c",
+    "grade": 3,
+    "path": "스포츠·게임 > 농구·배구·기타 구기 > 테니스",
+    "original": {
+     "question": "테니스에서 첫 공을 넣자마자 네트 앞으로 달려가 상대가 돌려준 공을 땅에 닿기 전에 치는 전술은 무엇일까요?",
+     "answer": "서브 앤드 볼리",
+     "also": [
+      "서브 앤 발리",
+      "서브 앤드 발리",
+      "서브 앤 볼리"
+     ],
+     "hint": "1940년대 후반의 잭 크레이머는 첫 공을 넣을 때마다 네트로 달려가는 전술을 꾸준히 펼쳤습니다.",
+     "explain": "서브 앤드 볼리는 21세기 들어 보기 드물어졌습니다. 라켓과 줄이 발달해 바닥에 튄 공에 강한 회전을 걸 수 있고 윔블던의 잔디가 바뀌면서 공이 더 높이 튀게 됐습니다."
+    },
+    "answerScope": {
+     "kind": "테니스 전술 이름",
+     "mustDistinguish": [
+      "칩 앤드 차지 — 리턴하며 네트로 나감",
+      "베이스라인 플레이"
+     ],
+     "finalAnswers": [
+      "서브 앤드 발리",
+      "서브 앤 발리",
+      "서브 앤 볼리",
+      "서브 앤드 볼리"
+     ]
+    },
+    "purpose": "테니스 중계에서 네트로 달려 나가는 선수의 전술을 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "첫 공을 넣자마자 네트 앞으로 가 땅에 닿기 전에 침"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "21세기에 드물어짐 · 라켓·줄·윔블던 잔디"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "",
+      "why": "질문을 다시 말하고 크레이머는 낯설다",
+      "direction": "샘프러스·에드베리 같은 더 알려진 선수 이름으로(네트로 달린다는 말은 빼기)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "윔블던에서 일곱 번 우승한 피트 샘프러스가 대표적으로 즐겨 쓴 방식이다",
+      "scope": {
+       "who": "피트 샘프러스",
+       "limit": "느린 코트의 두 번째 공에서는 늘 하지 않았음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "스테판 에드베리도 이 방식의 대표 선수로 꼽힌다",
+      "scope": {
+       "who": "에드베리",
+       "limit": "그 시대의 대표 가운데 하나"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "마르티나 나브라틸로바도 이 방식으로 잘 알려졌다",
+      "scope": {
+       "who": "여자 선수",
+       "limit": "여자 경기에서는 덜 흔함"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pete_Sampras&action=raw",
+      "quote": "Sampras was a major practitioner of the [[serve-and-volley]] style of tennis."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Stefan_Edberg&action=raw",
+      "quote": "Edberg is noted as one of the finest serve-and-volley players of his era."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Serve-and-volley&action=raw",
+      "quote": "later became players well known for their serve-and-volley style"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "서브",
+      "발리",
+      "serve",
+      "volley"
+     ],
+     "paraphrase": [
+      "넣고 바로 받아치기"
+     ],
+     "claims": [
+      "크레이머가 처음 만들었다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 10672,
+    "status": "written",
+    "hint": "윔블던에서 일곱 번 우승한 피트 샘프러스가 즐겨 쓴 방식입니다. 스테판 에드베리도 이 방식의 대표 선수로 꼽힙니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "윔블던에서 일곱 번 우승한 피트 샘프러스가 즐겨 쓴 방식입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "스테판 에드베리도 이 방식의 대표 선수로 꼽힙니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 13909,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 13909,
+    "hash": "15fe870d93fc3f1d",
+    "grade": 2,
+    "path": "스포츠·게임 > 농구·배구·기타 구기 > 테니스",
+    "original": {
+     "question": "테니스에서 한 점만 더 따면 경기 전체에서 승리하는 상황을 무엇이라고 할까요?",
+     "answer": "매치 포인트",
+     "also": [],
+     "hint": "중계에서 ‘이 서브로 득점하면 우승입니다’라는 말과 함께 들을 수 있습니다.",
+     "explain": "테니스에서 매치 포인트는 승부가 얼마나 가까워졌는지 나타내는 표현입니다. 공식 점수에 포함되지 않고 대회에서 주심이 따로 외치지도 않습니다."
+    },
+    "answerScope": {
+     "kind": "테니스 점수 상황 용어",
+     "mustDistinguish": [
+      "세트 포인트 — 한 점이면 세트",
+      "게임 포인트 — 한 점이면 게임",
+      "챔피언십 포인트 — 결승의 경우"
+     ],
+     "finalAnswers": [
+      "매치 포인트"
+     ]
+    },
+    "purpose": "테니스 중계의 승부처를 알아들을 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "한 점만 더 따면 경기 전체 승리"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "공식 점수가 아니고 주심이 외치지 않음"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "",
+      "why": "질문의 조건을 바꿔 말한 것",
+      "direction": "우디 앨런이 라켓 선수 출신이 주인공인 작품의 제목으로 썼다는 다른 길로(제목 글자는 빼기)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "우디 앨런이 2005년에 만든 영화의 제목으로도 쓰였다",
+      "scope": {
+       "who": "영화",
+       "limit": "2005년작"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "그 영화의 주인공은 은퇴한 테니스 선수다",
+      "scope": {
+       "who": "영화 주인공 크리스",
+       "limit": "그 영화"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Match_Point&action=raw",
+      "quote": "2005 film by Woody Allen"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A7%A4%EC%B9%98_%ED%8F%AC%EC%9D%B8%ED%8A%B8&action=raw",
+      "quote": "은퇴한 테니스 선수 크리스 윌턴은"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "매치",
+      "포인트",
+      "match",
+      "point"
+     ],
+     "paraphrase": [
+      "경기 점수",
+      "마지막 한 점"
+     ],
+     "claims": [
+      "영화가 실제 경기를 다룬다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 13909,
+    "status": "written",
+    "hint": "우디 앨런이 2005년에 만든 영화의 제목이기도 합니다. 이 영화의 주인공은 은퇴한 테니스 선수입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "우디 앨런이 2005년에 만든 영화의 제목이기도 합니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "이 영화의 주인공은 은퇴한 테니스 선수입니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 5243,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5243,
+    "hash": "8886b65f660b5abb",
+    "grade": 3,
+    "path": "스포츠·게임 > 야구 > 규칙",
+    "original": {
+     "question": "야구 마운드에 박힌 하얀 고무판으로, 앞쪽 끝에서 홈 플레이트의 뒤 꼭짓점까지 18.44m인 장비는 무엇일까요?",
+     "answer": "투수판",
+     "also": [
+      "투수 플레이트",
+      "피칭 러버",
+      "투구판"
+     ],
+     "hint": "1893년 공을 던지는 선수가 서던 박스를 없애고 이 장비를 두었습니다.",
+     "explain": "판의 크기는 앞뒤 6인치, 가로 2피트입니다. 윗면은 홈 플레이트보다 10인치 넘게 높일 수 없습니다."
+    },
+    "answerScope": {
+     "kind": "야구 마운드의 발판 이름",
+     "mustDistinguish": [
+      "홈 플레이트 — 타자 앞 오각형 판",
+      "마운드 — 흙 언덕 자체"
+     ],
+     "finalAnswers": [
+      "투수판",
+      "투수 플레이트",
+      "피칭 러버",
+      "투구판",
+      "피처 플레이트"
+     ]
+    },
+    "purpose": "야구 투구 규칙과 보크를 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "마운드의 하얀 고무판 · 홈 플레이트까지 18.44m"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "6인치×2피트 · 10인치 높이 제한"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "1893년 연혁은 이름으로 데려가지 않는다",
+      "direction": "공을 던지는 선수가 발을 대고 서서 던지기 시작하는 곳이라는 장면으로(‘투수’ 낱말 금지)",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "공을 던지기 전 와인드업 자세는 이 판을 밟거나 바로 앞에 선 채 시작한다",
+      "scope": {
+       "who": "공을 던지는 선수",
+       "limit": "야구의 두 가지 합법 투구 자세 가운데 와인드업"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "세트 포지션에서는 주자를 견제하기 전 뒤로 한 발 물러나 이 판에서 발을 뗄 수 있다",
+      "scope": {
+       "who": "세트 포지션",
+       "limit": "축발을 2루 쪽으로 물리는 것"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pitching_position&action=raw",
+      "quote": "stands on or directly in front of the [[Baseball field#Pitcher's mound|pitching rubber]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pitching_position&action=raw",
+      "quote": "disengage the rubber by stepping back (toward second base) with their pivot foot"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "투수",
+      "투구",
+      "피칭",
+      "피처",
+      "러버",
+      "플레이트",
+      "판"
+     ],
+     "paraphrase": [
+      "던지는 사람의 발판"
+     ],
+     "claims": [
+      "늘 두 발을 모두 올려야 한다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5243,
+    "status": "written",
+    "hint": "공을 던지는 선수는 이것을 밟거나 바로 앞에 선 채 와인드업을 시작합니다. 주자를 견제하기 전에 뒤로 한 발 물러나 여기서 발을 떼기도 합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "공을 던지는 선수는 이것을 밟거나 바로 앞에 선 채 와인드업을 시작합니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "주자를 견제하기 전에 뒤로 한 발 물러나 여기서 발을 떼기도 합니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  }
+ ]
+}
