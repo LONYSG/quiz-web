@@ -1,0 +1,2746 @@
+{
+ "rev": "r4",
+ "batch": "review-01-2",
+ "cards": [
+  {
+   "id": 12513,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12513,
+    "hash": "312da23cae0ae92e",
+    "grade": 3,
+    "path": "기술·의학 > 컴퓨터·인터넷 > 프로그래밍 용어",
+    "original": {
+     "question": "컴퓨터가 여러 일을 처리할 때 어느 일이 먼저 끝나느냐에 따라 뜻밖의 결과가 나오는 상황을 무엇이라고 할까요?",
+     "answer": "경쟁 상태",
+     "also": [
+      "레이스 컨디션",
+      "경쟁 위험",
+      "경쟁 조건",
+      "경합 상태",
+      "경합 조건",
+      "레이스 상태"
+     ],
+     "hint": "전자식 계수기의 숫자가 바뀌는 순간 각 자리가 동시에 바뀌지 않으면 잠깐 엉뚱한 값이 나타날 수 있습니다.",
+     "explain": "경쟁 상태를 막으려면 같은 자원에 한 번에 한 작업만 접근하게 하는 방법을 쓸 수 있습니다. 반대로 하드웨어로 무작위 숫자를 만들 때는 경쟁 상태를 일부러 이용하기도 합니다."
+    },
+    "answerScope": {
+     "kind": "컴퓨터 실행 순서에 따른 오류 상황(용어)",
+     "mustDistinguish": [
+      "교착 상태 — 서로 기다려 멈추는 것과, 실행 순서에 따라 결과가 달라지는 것으로 가른다"
+     ],
+     "finalAnswers": [
+      "경쟁 상태",
+      "레이스 컨디션",
+      "경쟁 위험",
+      "경쟁 조건",
+      "경합 상태",
+      "경합 조건",
+      "레이스 상태",
+      "race condition",
+      "race hazard"
+     ]
+    },
+    "purpose": "프로그램이 가끔씩만 틀리는 까닭을 설명하는 글을 볼 때 무슨 문제인지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "여러 일 가운데 어느 것이 먼저 끝나느냐에 따라 뜻밖의 결과가 나오는 상황"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "한 번에 한 작업만 접근하게 해서 막는 방법 · 하드웨어 무작위 숫자에서 일부러 이용"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "전자식 계수기의 숫자가 바뀌는 순간 각 자리가 동시에 바뀌지 않으면 잠깐 엉뚱한 값이 나타날 수 있습니다.",
+      "why": "계수기 비트 전환은 답으로 가는 길이 아닌 기술 세부",
+      "direction": "실제 사고 F1(정전) 또는 F2(치료기)를 중심 장면으로, 재현이 어려워 디버거를 붙이면 사라지기도 한다는 F3 을 보탠다",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "2003년 북아메리카 대정전은 전력 관리 시스템 소프트웨어의 이런 결함이 경보를 막아 번진 일로 이어졌다",
+      "scope": {
+       "who": "2003년 정전의 GE XA/21 시스템",
+       "limit": "이 정전 한 건 — 정전 원인 전부가 아니다"
+      },
+      "certainty": "fact",
+      "causal": "문서: 경보가 막혀 감시자가 문제를 늦게 알았다",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "방사선 치료기 Therac-25 의 결함 가운데 이런 문제가 있었고 환자가 숨지고 다쳤다",
+      "scope": {
+       "who": "Therac-25 치료기",
+       "limit": "여러 결함 가운데 하나 · 숨진 환자는 최소 3명"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "이런 오류는 실행 시점에 따라 달라져 재현하기 어렵고 디버거를 붙이면 사라지기도 한다",
+      "scope": {
+       "who": "이런 종류의 오류",
+       "limit": "어려울 수 있다는 말 — 언제나 그렇지는 않다"
+      },
+      "certainty": "fact",
+      "causal": "문서: 결과가 스레드 사이의 상대적 시점에 달려 있어서",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Race_condition&action=raw",
+      "quote": "This software flaw eventually led to the [[2003 North America blackout|North American Blackout of 2003]]."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Race_condition&action=raw",
+      "quote": "Race conditions were among the flaws in the [[Therac-25]] [[radiation therapy]] machine, which led to the death of at least three patients and injuries to several more."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Race_condition&action=raw",
+      "quote": "can be difficult to reproduce and debug because the result is [[nondeterministic algorithm|nondeterministic]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "경쟁",
+      "경합",
+      "레이스",
+      "race"
+     ],
+     "paraphrase": [
+      "누가 먼저 도착하나 겨루기",
+      "달리기 시합"
+     ],
+     "claims": [
+      "정전 전체가 이 결함 하나 때문이었다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12513,
+    "status": "written",
+    "hint": "같은 프로그램도 멀쩡하다가 가끔씩만 틀려서 다시 일으켜 보기 어렵고, 디버거(오류를 찾는 도구)를 붙이면 사라지기도 합니다. 환자가 숨진 방사선 치료기 ‘테락-25’의 결함 가운데에도 이런 문제가 있었습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "같은 프로그램도 멀쩡하다가 가끔씩만 틀려서 다시 일으켜 보기 어렵고, 디버거(오류를 찾는 도구)를 붙이면 사라지기도 합니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "환자가 숨진 방사선 치료기 ‘테락-25’의 결함 가운데에도 이런 문제가 있었습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 12949,
+   "newIs": {
+    "hint": "X",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12949,
+    "hash": "5b39366b9fb432ef",
+    "grade": 3,
+    "path": "기술·의학 > 의학·건강 상식 > 의약품·백신",
+    "original": {
+     "question": "독사에 물렸을 때 몸에 들어온 독을 항체로 중화하는 치료 물질은 무엇일까요?",
+     "answer": "항독소",
+     "also": [
+      "항사독소",
+      "항독혈청",
+      "해독 혈청"
+     ],
+     "hint": "제조에는 양이나 라마, 낙타 같은 동물이 쓰이기도 합니다.",
+     "explain": "처음 상품화된 항독소는 인도코브라 독에 면역 반응을 일으킨 말의 혈청으로 만들었습니다."
+    },
+    "answerScope": {
+     "kind": "치료용 항체 물질",
+     "mustDistinguish": [
+      "백신 — 몸이 항체를 만들게 하는 것과, 만들어진 항체를 넣어 주는 것으로 가른다"
+     ],
+     "finalAnswers": [
+      "항독소",
+      "항사독소",
+      "항독혈청",
+      "해독 혈청",
+      "항뱀독소"
+     ]
+    },
+    "purpose": "뱀에 물리거나 디프테리아를 치료하는 이야기를 볼 때 무엇을 주사하는지 이해할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [
+     "explain"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "독사에 물렸을 때 몸속 독을 항체로 중화하는 치료 물질"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "제조에는 양이나 라마, 낙타 같은 동물이 쓰이기도 합니다.",
+      "why": "동물로 만든다는 말은 백신에도 맞음",
+      "direction": "1925년 알래스카에서 썰매개 이어달리기로 실어 나른 장면 F1 F2 를 중심으로, 첫 노벨 생리의학상의 디프테리아 치료 F3 을 보탠다. 동물 이름 나열은 하지 않는다",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "사실",
+      "text": "처음 상품화된 항독소는 인도코브라 독에 면역 반응을 일으킨 말의 혈청으로 만들었습니다.",
+      "why": "처음 상품화된 것은 뱀독용이며 종류 전체의 최초가 아님",
+      "direction": "\"처음 상품화된 뱀독용\"으로 좁혀 F4 를 쓴다",
+      "uses": [
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "1925년 알래스카 놈의 디프테리아 유행 때 치료제를 실어 나를 방법으로 보건 당국이 개썰매 이어달리기를 골랐다",
+      "scope": {
+       "who": "1925년 놈의 디프테리아 항독소",
+       "limit": "그 한 번의 수송"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "놈에 들어간 마지막 구간의 선두견 발토는 그 시대에 유명해졌고 뉴욕 센트럴파크에 동상이 있다",
+      "scope": {
+       "who": "썰매개 발토",
+       "limit": "발토는 마지막 구간 · 가장 긴 거리는 토고 팀"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "베링은 디프테리아에 대한 혈청 요법 연구로 1901년 첫 노벨 생리의학상을 받았다",
+      "scope": {
+       "who": "에밀 폰 베링",
+       "limit": "1901년 첫 수상 · 상은 혼자 받음"
+      },
+      "certainty": "fact",
+      "causal": "문서: 디프테리아 혈청 요법 업적으로",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "처음 상품화된 뱀독용 항체 치료제는 칼메트가 인도코브라 독으로 말을 면역시켜 만든 혈청이다",
+      "scope": {
+       "who": "뱀독 해독용(antivenom)",
+       "limit": "뱀독용의 처음 — 항체 치료제 전체의 처음이 아니다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=1925_serum_run_to_Nome&action=raw",
+      "quote": "Instead, they voted unanimously for the dogsled relay."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=1925_serum_run_to_Nome&action=raw",
+      "quote": "[[Balto]], the lead sled dog on the final stretch into Nome, became the most famous [[List of individual dogs|canine celebrity]] of the era after [[Rin Tin Tin]], and [[Statue of Balto|his statue]] is a popular tourist attraction in both [[New York City]]'s [[Central Park]]"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Emil_von_Behring&action=raw",
+      "quote": "In 1901, he received the first [[Nobel Prize in Physiology or Medicine]]"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Antivenom&action=raw",
+      "quote": "became the first commercially available antivenom product"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "항독",
+      "독소",
+      "혈청",
+      "항뱀"
+     ],
+     "paraphrase": [
+      "독을 막는 약",
+      "독을 풀어 주는 주사"
+     ],
+     "claims": [
+      "항체 치료제 전체의 최초가 코브라 말 혈청이다",
+      "발토가 가장 긴 거리를 달렸다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12949,
+    "status": "written",
+    "hint": "뱀독뿐 아니라 디프테리아 치료에도 쓰입니다. 1925년 알래스카의 놈이라는 곳에 이 병이 퍼지자 개썰매들이 이어달리며 이것을 실어 날랐고, 마지막 구간을 이끈 개 발토는 뉴욕 센트럴파크에 동상으로 남았습니다.",
+    "explain": "처음 상품으로 나온 뱀독용 항독소는 말에게서 얻었습니다. 말에게 인도코브라의 독에 대한 면역이 생기게 한 뒤, 그 말의 혈청(피가 굳고 남는 맑은 액체)을 썼습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "뱀독뿐 아니라 디프테리아 치료에도 쓰입니다.",
+       "f": [
+        "F1",
+        "F3"
+       ]
+      },
+      {
+       "s": "1925년 알래스카의 놈이라는 곳에 이 병이 퍼지자 개썰매들이 이어달리며 이것을 실어 날랐고, 마지막 구간을 이끈 개 발토는 뉴욕 센트럴파크에 동상으로 남았습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "처음 상품으로 나온 뱀독용 항독소는 말에게서 얻었습니다.",
+       "f": [
+        "F4"
+       ]
+      },
+      {
+       "s": "말에게 인도코브라의 독에 대한 면역이 생기게 한 뒤, 그 말의 혈청(피가 굳고 남는 맑은 액체)을 썼습니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [
+    "explain"
+   ]
+  },
+  {
+   "id": 11604,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 11604,
+    "hash": "942c3935411d2941",
+    "grade": 1,
+    "path": "기술·의학 > 컴퓨터·인터넷 > 소프트웨어·운영체제",
+    "original": {
+     "question": "도스 PC를 다시 시작하거나 윈도우에서 작업 관리자나 보안 화면을 불러오는 세 키 조합은 무엇일까요?",
+     "answer": "Control-Alt-Delete",
+     "also": [
+      "Ctrl+Alt+Del",
+      "Ctrl-Alt-Del",
+      "컨트롤 알트 딜리트",
+      "Ctrl Alt Del",
+      "Ctrl+Alt+Delete",
+      "컨트롤 알트 델리트",
+      "컨트롤+알트+델"
+     ],
+     "hint": "도스 환경에서는 운영체제에 전달되기 전에 바이오스의 키보드 코드가 이 입력을 알아챕니다.",
+     "explain": "IBM PC 설계에 참여한 데이비드 브레들리는 Control-Alt-Delete를 도입했습니다. 세 키를 함께 누르게 해 한 손만으로는 실행할 수 없게 했습니다."
+    },
+    "answerScope": {
+     "kind": "키 조합",
+     "mustDistinguish": [
+      "Alt+F4 · Ctrl+Shift+Esc — 재부팅과 로그인 화면에 쓰는 세 키로 가른다"
+     ],
+     "finalAnswers": [
+      "Control-Alt-Delete",
+      "Ctrl+Alt+Del",
+      "Ctrl-Alt-Del",
+      "컨트롤 알트 딜리트",
+      "Ctrl Alt Del",
+      "Ctrl+Alt+Delete",
+      "컨트롤 알트 델리트",
+      "컨트롤+알트+델"
+     ]
+    },
+    "purpose": "컴퓨터가 멈췄거나 로그인 화면을 만났을 때 어떤 키를 말하는지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "도스 PC를 다시 시작하거나 윈도우에서 작업 관리자 · 보안 화면을 부르는 세 키 조합"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "데이비드 브레들리가 도입 · 한 손으로는 실행할 수 없게 함"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "도스 환경에서는 운영체제에 전달되기 전에 바이오스의 키보드 코드가 이 입력을 알아챕니다.",
+      "why": "바이오스 내부 처리는 답으로 이어지지 않음",
+      "direction": "별명 F1 과 빌 게이츠가 실수였다고 하며 버튼 하나를 원했다는 F2 를 쓴다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 조합은 때때로 세 손가락 경례(three-finger salute)라는 별명으로 불린다",
+      "scope": {
+       "who": "이 키 조합",
+       "limit": "별명 가운데 하나"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "빌 게이츠는 2013년에 윈도우 로그인에 이 조합을 쓴 결정은 실수였고 버튼 하나를 원했다고 말했다",
+      "scope": {
+       "who": "빌 게이츠의 2013년 발언",
+       "limit": "윈도우 로그인에 쓴 결정에 대한 말 · IBM 이 버튼을 넣어 주지 않았다고 함"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Control-Alt-Delete&action=raw",
+      "quote": "sometimes called the \"three-finger salute\""
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Control-Alt-Delete&action=raw",
+      "quote": "Gates said \"it was a mistake\", referring to the decision to use Ctrl+Alt+Del as the keyboard combination to log into Windows."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "Control",
+      "Alt",
+      "Delete",
+      "Ctrl",
+      "컨트롤",
+      "알트",
+      "딜리트",
+      "델리트"
+     ],
+     "paraphrase": [
+      "삭제 키",
+      "지우기 키"
+     ],
+     "claims": [
+      "게이츠가 이 조합을 만들었다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 11604,
+    "status": "written",
+    "hint": "‘세 손가락 경례’라는 별명이 있습니다. 빌 게이츠는 윈도우에 로그인할 때 이것을 누르게 한 결정이 실수였고, 버튼 하나로 하고 싶었다고 말했습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "‘세 손가락 경례’라는 별명이 있습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "빌 게이츠는 윈도우에 로그인할 때 이것을 누르게 한 결정이 실수였고, 버튼 하나로 하고 싶었다고 말했습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 11392,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 11392,
+    "hash": "6b334d9e8c1d4e6e",
+    "grade": 3,
+    "path": "기술·의학 > 의학·건강 상식 > 질병",
+    "original": {
+     "question": "물체가 실제보다 작거나 크게 보이고 거리가 다르게 느껴지는 등 크기와 거리 지각이 달라지는 증후군은 무엇일까요?",
+     "answer": "앨리스 증후군",
+     "also": [
+      "이상한 나라의 앨리스 증후군",
+      "토드 증후군",
+      "AIWS"
+     ],
+     "hint": "당사자는 자신이 이상하게 느끼는 크기나 거리가 실제와 다르다는 점을 알아차립니다.",
+     "explain": "앨리스 증후군을 1955년 체계적으로 기술한 정신과 의사 존 토드는 루이스 캐럴의 소설을 떠올렸습니다. 그는 작품의 환상적인 묘사에 작가 자신의 편두통 경험이 반영됐을 수 있다는 가설을 내놓았습니다."
+    },
+    "answerScope": {
+     "kind": "지각 이상 증후군",
+     "mustDistinguish": [
+      "환각 · 편두통 — 크기와 거리가 달라 보이는 증후군으로 가른다"
+     ],
+     "finalAnswers": [
+      "앨리스 증후군",
+      "이상한 나라의 앨리스 증후군",
+      "토드 증후군",
+      "AIWS"
+     ]
+    },
+    "purpose": "사물이 갑자기 커 보이거나 멀어 보이는 경험담을 들을 때 어떤 증상인지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "물체가 작거나 크게 보이고 거리가 달라지는 증후군"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1955년 존 토드가 기술하며 루이스 캐럴의 소설을 떠올림 · 작가의 편두통 가설"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "당사자는 자신이 이상하게 느끼는 크기나 거리가 실제와 다르다는 점을 알아차립니다.",
+      "why": "착각인 줄 안다는 말은 어느 지각 이상에도 맞음",
+      "direction": "동화 장면 F1(마시고 작아지고 먹고 커짐)을 이름 없이 그려 떠올리게 한다. 아이에게 더 흔하다는 F2 를 보탤 수 있다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "한 유명한 동화에서 주인공은 병에 든 것을 마시고 작아지고 케이크를 먹고 엄청나게 커진다",
+      "scope": {
+       "who": "그 동화의 장면",
+       "limit": "소설 속 이야기 — 환자의 실제 몸이 바뀌는 것이 아니다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "이 증후군은 어른에게도 있지만 아이에게 더 흔하다",
+      "scope": {
+       "who": "이 증후군",
+       "limit": "청소년 · 어른에게도 생긴다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Alice's_Adventures_in_Wonderland&action=raw",
+      "quote": "She finds and eats a cake labelled \"Eat me\", which causes her to grow to a tremendous size."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Alice_in_Wonderland_syndrome&action=raw",
+      "quote": "it is more commonly seen in children"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "앨리스",
+      "토드",
+      "AIWS",
+      "Alice",
+      "원더랜드"
+     ],
+     "paraphrase": [
+      "이상한 나라",
+      "토끼굴에 떨어진 소녀"
+     ],
+     "claims": [
+      "동화 작가가 이 증후군을 앓았다(가설일 뿐)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 11392,
+    "status": "written",
+    "hint": "병에 든 것을 마시고 작아지고, 케이크를 먹고 엄청나게 커지는 유명한 동화 속 장면과 닮았습니다. 어른에게도 있지만 아이에게 더 흔합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "병에 든 것을 마시고 작아지고, 케이크를 먹고 엄청나게 커지는 유명한 동화 속 장면과 닮았습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "어른에게도 있지만 아이에게 더 흔합니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 10532,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 10532,
+    "hash": "00e943d8e250ba0f",
+    "grade": 3,
+    "path": "기술·의학 > 컴퓨터·인터넷 > 프로그래밍 용어",
+    "original": {
+     "question": "프로그램이 더는 쓰지 않는 메모리 공간을 자동으로 되찾아 다시 쓸 수 있게 하는 방식을 무엇이라고 부를까요?",
+     "answer": "가비지 컬렉션",
+     "also": [
+      "쓰레기 수거",
+      "GC",
+      "가비지 컬렉터",
+      "쓰레기 수집"
+     ],
+     "hint": "메모리를 돌려주지 않아 공간이 계속 묶이는 문제를 줄이는 데 쓰입니다.",
+     "explain": "가비지 컬렉션은 미국의 컴퓨터 과학자 존 매카시가 1959년 무렵 발명했습니다."
+    },
+    "answerScope": {
+     "kind": "메모리 자동 회수 방식",
+     "mustDistinguish": [
+      "수동 메모리 관리(free) — 자동 회수로 가른다",
+      "참조 횟수 계산 — 그 가운데 한 기법이라 묻지 않는다"
+     ],
+     "finalAnswers": [
+      "가비지 컬렉션",
+      "쓰레기 수거",
+      "GC",
+      "쓰레기 수집",
+      "가비지 콜렉션",
+      "garbage collection"
+     ]
+    },
+    "purpose": "프로그램이 잠깐 멈칫하거나 메모리를 직접 안 지워도 되는 까닭을 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "안 쓰는 메모리 공간을 자동으로 되찾아 다시 쓰게 하는 방식"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "존 매카시가 1959년 무렵 발명"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "메모리를 돌려주지 않아 공간이 계속 묶이는 문제를 줄이는 데 쓰입니다.",
+      "why": "메모리가 묶이는 문제를 줄인다는 말은 질문의 바꿔 말하기",
+      "direction": "실행 중 예측하기 어려운 멈칫함이 생길 수 있다는 F1 과 자바 같은 언어가 기본으로 요구한다는 F2 를 쓴다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 작업이 실제로 언제 일어날지는 예측하기 어려워 실행 중에 잠깐씩 멈추는 일이 생길 수 있다",
+      "scope": {
+       "who": "이 방식을 쓰는 프로그램",
+       "limit": "생길 수 있다 — 늘 눈에 띄는 것은 아니다"
+      },
+      "certainty": "fact",
+      "causal": "문서: 메모리를 옮기거나 비우느라 멈춘다",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "자바 · C# · Go 같은 언어는 언어 명세나 실제 구현에서 이것을 필요로 한다",
+      "scope": {
+       "who": "일부 프로그래밍 언어",
+       "limit": "C · C++ 는 직접 관리하도록 설계됨"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Garbage_collection_(computer_science)&action=raw",
+      "quote": "The moment when the garbage is actually collected can be unpredictable, resulting in stalls (pauses to shift/free memory)"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Garbage_collection_(computer_science)&action=raw",
+      "quote": "Many [[programming language]]s require garbage collection"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "가비지",
+      "쓰레기",
+      "garbage",
+      "컬렉",
+      "콜렉",
+      "수거",
+      "수집"
+     ],
+     "paraphrase": [
+      "청소부",
+      "버린 것을 치우"
+     ],
+     "claims": [
+      "이것이 있으면 메모리 누수가 전혀 없다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 10532,
+    "status": "written",
+    "hint": "자바나 C#, Go 같은 언어에는 이것이 필요하지만, C나 C++는 개발자가 메모리를 직접 관리하도록 만들어졌습니다. 이 일을 하느라 실행 중인 프로그램이 잠깐 멈칫하기도 합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "자바나 C#, Go 같은 언어에는 이것이 필요하지만, C나 C++는 개발자가 메모리를 직접 관리하도록 만들어졌습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "이 일을 하느라 실행 중인 프로그램이 잠깐 멈칫하기도 합니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 8297,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 8297,
+    "hash": "63b663b15454a16b",
+    "grade": 1,
+    "path": "문화·예술 > 만화·웹툰 > 미국 코믹스·히어로",
+    "original": {
+     "question": "🦇🌃🚨🧥 — 이모지가 나타내는 캐릭터는?",
+     "answer": "배트맨",
+     "also": [
+      "Batman"
+     ],
+     "hint": "1939년 DC · 검은 망토 억만장자 영웅",
+     "explain": "이모지: 박쥐 · 밤의 도시 · 신호등 · 망토"
+    },
+    "answerScope": {
+     "kind": "만화 캐릭터(이모지 맞히기)",
+     "mustDistinguish": [
+      "다른 히어로 — 박쥐와 망토로 가른다"
+     ],
+     "finalAnswers": [
+      "배트맨",
+      "Batman"
+     ]
+    },
+    "purpose": "이 답을 알면 이모지로 나타낸 히어로를 알아볼 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "박쥐 · 밤 도시 · 경광등 · 외투 이모지로 나타낸 캐릭터"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "1939년 DC · 검은 망토 억만장자 영웅"
+     }
+    ],
+    "protectedText": [
+     "이모지: 박쥐 · 밤의 도시 · ",
+     "· 망토"
+    ],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "E4",
+      "text": "이모지: 박쥐 · 밤의 도시 · 신호등 · 망토",
+      "why": "경광등 이모지를 신호등으로 풀었음",
+      "direction": "🚨 를 F1 대로 \"경광등\"으로 고치고 나머지 낱말은 그대로 둔다",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "🚨 이모지는 경찰차 같은 긴급 차량 위의 빨간 회전등(경광등)이다",
+      "scope": {
+       "who": "🚨 이모지",
+       "limit": "Unicode 이름은 Police Cars Revolving Light"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://emojipedia.org/police-car-light",
+      "quote": "A revolving red light as seen on top of police cars or other emergency vehicles."
+     }
+    ],
+    "forbidden": {
+     "words": [],
+     "paraphrase": [],
+     "claims": []
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 8297,
+    "status": "written",
+    "explain": "이모지: 박쥐 · 밤의 도시 · 경광등 · 망토",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "이모지: 박쥐 · 밤의 도시 · 경광등 · 망토",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 9537,
+   "newIs": {
+    "hint": "X",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9537,
+    "hash": "8485c9f63927644e",
+    "grade": 1,
+    "path": "기술·의학 > 의학·건강 상식 > 의약품·백신",
+    "original": {
+     "question": "턱뼈에 티타늄으로 만든 뿌리를 심고 그 위에 인공 치아를 연결하는 시술은 무엇일까요?",
+     "answer": "임플란트",
+     "also": [
+      "치과 임플란트"
+     ],
+     "hint": "심은 금속 뿌리가 뼈에 붙어 단단히 자리 잡는 골유착이 핵심입니다.",
+     "explain": "한 스웨덴 학자가 혈액을 연구하려고 토끼 다리에 티타늄 관찰 장치를 넣었습니다. 다시 쓸 생각으로 빼 보려 했더니 장치가 뼈와 단단히 붙어 떨어지지 않았죠. 이 학자는 1965년 사람에게 치과 임플란트 시술을 처음으로 성공시켰습니다."
+    },
+    "answerScope": {
+     "kind": "치과 시술",
+     "mustDistinguish": [
+      "브리지 — 옆 치아에 걸어 잇는 것",
+      "틀니 — 뺐다 끼우는 것"
+     ],
+     "finalAnswers": [
+      "임플란트",
+      "치과 임플란트"
+     ]
+    },
+    "purpose": "치아를 잃었을 때 치료법을 고를 때 어떤 방식인지 이해할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "explain"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "턱뼈에 티타늄 뿌리를 심고 인공 치아를 연결하는 시술"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "심은 금속 뿌리가 뼈에 붙어 단단히 자리 잡는 골유착이 핵심입니다.",
+      "why": "뿌리가 뼈에 붙는다는 말은 질문의 되풀이",
+      "direction": "옆 치아를 깎아 걸어야 하는 브리지 F1 과 견주어, 한 개를 따로 세울 수 있다는 F2 를 쓴다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "사실",
+      "text": "한 스웨덴 학자가 혈액을 연구하려고 토끼 다리에 티타늄 관찰 장치를 넣었습니다. 다시 쓸 생각으로 빼 보려 했더니 장치가 뼈와 단단히 붙어 떨어지지 않았죠. 이 학자는 1965년 사람에게 치과 임플란트 시술을 처음으로 성공시켰습니다.",
+      "why": "1965년이 치과 시술 전체의 처음은 아님",
+      "direction": "토끼 장치 일화는 살리고(F3) 1965년은 \"그 학자의 첫 티타늄 치아 뿌리를 사람에게 심은 해\"로 좁힌다(F4)",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "브리지는 양옆 치아를 버팀목으로 쓰려고 그 치아를 깎아 다듬어야 한다",
+      "scope": {
+       "who": "전통적인 브리지",
+       "limit": "버팀 치아를 쓰는 전통 방식"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "치아 한 개를 메울 때 이 시술은 다른 치아와 연결하지 않고 따로 선다",
+      "scope": {
+       "who": "한 개짜리 시술",
+       "limit": "한 개 치아의 경우"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "그 학자는 혈액을 연구하려고 토끼 다리에 티타늄 장치를 넣었다가 다시 쓰려 했다",
+      "scope": {
+       "who": "브레네마르크의 토끼 연구",
+       "limit": "그 연구 하나"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "1965년 브레네마르크는 자신의 첫 티타늄 치아 뿌리를 지원자에게 심었다",
+      "scope": {
+       "who": "브레네마르크",
+       "limit": "그의 첫 시술 — 1913년 그린필드 등 앞선 사례가 있다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=bridge_(dentistry)&action=raw",
+      "quote": "In these types of bridges, the abutment teeth require preparation and reduction to support the prosthesis."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Dental_implant&action=raw",
+      "quote": "Single tooth restorations are individual freestanding units not connected to other teeth or implants"
+     },
+     {
+      "id": "S3",
+      "url": "https://www.invent.org/inductees/ingvar-branemark",
+      "quote": "he inserted a titanium chamber in a rabbit"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Dental_implant&action=raw",
+      "quote": "In 1965 Brånemark placed his first titanium dental implant into a human volunteer."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "임플란트",
+      "implant",
+      "식립"
+     ],
+     "paraphrase": [
+      "인공 치근",
+      "이식"
+     ],
+     "claims": [
+      "1965년이 치과 시술 역사상 처음이다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9537,
+    "status": "written",
+    "hint": "이가 하나 빠졌을 때 브리지는 양옆 치아를 깎아 버팀목으로 삼습니다. 이 시술은 옆 치아와 잇지 않고 빈자리에 하나만 따로 세웁니다.",
+    "explain": "스웨덴 학자 브레네마르크는 혈액을 연구하려고 토끼 다리에 티타늄 장치를 넣었습니다. 다시 쓰려고 빼 보니 뼈와 단단히 붙어 떨어지지 않았습니다. 그는 1965년 자신의 첫 티타늄 임플란트를 지원자에게 심었습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "이가 하나 빠졌을 때 브리지는 양옆 치아를 깎아 버팀목으로 삼습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "이 시술은 옆 치아와 잇지 않고 빈자리에 하나만 따로 세웁니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "스웨덴 학자 브레네마르크는 혈액을 연구하려고 토끼 다리에 티타늄 장치를 넣었습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "다시 쓰려고 빼 보니 뼈와 단단히 붙어 떨어지지 않았습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "그는 1965년 자신의 첫 티타늄 임플란트를 지원자에게 심었습니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ]
+  },
+  {
+   "id": 1792,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1792,
+    "hash": "8e20d9aff0b84ff6",
+    "grade": 2,
+    "path": "기술·의학 > 의학·건강 상식 > 질병",
+    "original": {
+     "question": "전체 치매의 약 60~70%를 차지하며 가장 흔한 원인으로 꼽히는 퇴행성 뇌 질환은 무엇일까요?",
+     "answer": "알츠하이머병",
+     "also": [
+      "알츠하이머",
+      "알츠하이머치매",
+      "알츠하이머성 치매",
+      "알츠하이머형 치매"
+     ],
+     "hint": "초기에는 이름이나 날짜, 장소 같은 단기 기억을 잃는 증상이 나타납니다.",
+     "explain": "1906년 처음 이 병을 기술한 독일 정신과 의사의 이름을 따서 부릅니다."
+    },
+    "answerScope": {
+     "kind": "퇴행성 뇌 질환",
+     "mustDistinguish": [
+      "혈관성 치매 · 루이소체 치매 · 파킨슨병 — 뇌의 단백질 덩어리와 가장 흔함으로 가른다"
+     ],
+     "finalAnswers": [
+      "알츠하이머병",
+      "알츠하이머",
+      "알츠하이머치매",
+      "알츠하이머성 치매",
+      "알츠하이머형 치매"
+     ]
+    },
+    "purpose": "치매 소식을 들을 때 가장 흔한 병이 무엇인지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "전체 치매의 60~70%를 차지하는 가장 흔한 원인 뇌 질환"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1906년 처음 기술한 독일 정신과 의사의 이름"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "초기에는 이름이나 날짜, 장소 같은 단기 기억을 잃는 증상이 나타납니다.",
+      "why": "이름 · 날짜를 잊는 것은 치매 전반의 증상",
+      "direction": "레이건 전 대통령이 손편지로 알린 병이라는 F1 과 뇌에 단백질 덩어리가 쌓인다는 F2 를 쓴다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "미국의 레이건 전 대통령은 1994년 이 병 진단을 받고 손편지로 알렸다",
+      "scope": {
+       "who": "로널드 레이건",
+       "limit": "1994년 8월 진단 · 11월 공개"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "이 병은 뇌에 잘못 접힌 단백질 덩어리(아밀로이드 판과 신경섬유 엉킴)가 쌓이며 진행한다",
+      "scope": {
+       "who": "이 병의 뇌",
+       "limit": "진행의 큰 특징 — 원인은 아직 연구 중"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Ronald_Reagan&action=raw",
+      "quote": "In August 1994, Reagan was diagnosed with [[Alzheimer's disease]], which he announced through a handwritten letter in November"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Alzheimer's_disease&action=raw",
+      "quote": "called [[amyloid plaques]] and [[neurofibrillary tangles]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "알츠",
+      "하이머",
+      "Alzheimer"
+     ],
+     "paraphrase": [
+      "의사 이름을 딴"
+     ],
+     "claims": [
+      "단백질 덩어리가 원인으로 확정됐다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1792,
+    "status": "written",
+    "hint": "미국의 레이건 전 대통령이 1994년 손편지로 자신이 이 병에 걸렸다고 알렸습니다. 환자의 뇌에는 아밀로이드처럼 잘못 접힌 단백질이 덩어리로 쌓입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "미국의 레이건 전 대통령이 1994년 손편지로 자신이 이 병에 걸렸다고 알렸습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "환자의 뇌에는 아밀로이드처럼 잘못 접힌 단백질이 덩어리로 쌓입니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 1791,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1791,
+    "hash": "234ad54f4f03759e",
+    "grade": 2,
+    "path": "기술·의학 > 의학·건강 상식 > 질병",
+    "original": {
+     "question": "병원체에 감염된 뒤 첫 증상이 나타날 때까지의 기간을 무엇이라고 할까요?",
+     "answer": "잠복기",
+     "also": [
+      "잠복기간"
+     ],
+     "hint": "독감은 1~3일이지만, 나병처럼 몇 년이 걸릴 수도 있어 병마다 길이가 다릅니다.",
+     "explain": "이 기간 중 전염성이 있는지는 질병에 따라 다릅니다."
+    },
+    "answerScope": {
+     "kind": "감염병의 기간 용어",
+     "mustDistinguish": [
+      "전염 기간 — 옮길 수 있는 기간이 아니라 증상 전까지의 기간",
+      "잠복비감염기 — 감염력이 생기기까지"
+     ],
+     "finalAnswers": [
+      "잠복기",
+      "잠복기간"
+     ]
+    },
+    "purpose": "격리 기간이 왜 그만큼인지 설명하는 뉴스를 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "병원체에 감염된 뒤 첫 증상이 나타날 때까지의 기간"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "이 기간의 전염성은 질병마다 다름"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "독감은 1~3일이지만, 나병처럼 몇 년이 걸릴 수도 있어 병마다 길이가 다릅니다.",
+      "why": "병마다 길이가 다르다는 것은 질문의 다시 설명",
+      "direction": "코로나19 때 2주 격리를 정한 근거가 이 기간이었다는 F1 로 격리 장면을 쓴다",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "코로나19는 이 기간이 최대 14일로 알려져 2주 격리를 하게 했다",
+      "scope": {
+       "who": "코로나19",
+       "limit": "환자 99% 기준 · 당시 정부 시책"
+      },
+      "certainty": "fact",
+      "causal": "문서: 최대 14일이라는 그런 이유로 2주 격리를 시켜 발현 여부를 확인",
+      "sourceId": "S1"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9E%A0%EB%B3%B5%EA%B8%B0&action=raw",
+      "quote": "그런 이유로 2주 격리를 시켜"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "잠복",
+      "incubation"
+     ],
+     "paraphrase": [
+      "숨어 있는 기간",
+      "숨죽이고"
+     ],
+     "claims": [
+      "지금도 코로나 격리가 2주다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1791,
+    "status": "written",
+    "hint": "코로나19가 퍼지던 때 2주 동안 격리하게 한 것은 이것이 최대 14일로 알려졌기 때문입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "코로나19가 퍼지던 때 2주 동안 격리하게 한 것은 이것이 최대 14일로 알려졌기 때문입니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 12641,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12641,
+    "hash": "b9c7bc1a2d77d705",
+    "grade": 3,
+    "path": "기술·의학 > 의학·건강 상식 > 질병",
+    "original": {
+     "question": "병원에서 재는 수치는 정상 범위를 넘지만 병원 밖에서 잰 값은 그렇지 않은 혈압 현상은 무엇일까요?",
+     "answer": "백의 고혈압",
+     "also": [
+      "화이트 코트 고혈압",
+      "백의 고혈압증"
+     ],
+     "hint": "하루 동안 몸에 차고 다니며 수치를 기록하는 장비를 써서 구별합니다.",
+     "explain": "백의 고혈압은 진료 때 느끼는 불안과 관련이 있는 것으로 여겨집니다."
+    },
+    "answerScope": {
+     "kind": "혈압 현상",
+     "mustDistinguish": [
+      "가면 고혈압 — 진료실은 정상, 평소는 높은 반대 현상"
+     ],
+     "finalAnswers": [
+      "백의 고혈압",
+      "화이트 코트 고혈압",
+      "백의 고혈압증"
+     ]
+    },
+    "purpose": "병원에서만 혈압이 높게 나올 때 어떤 현상인지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "병원에서 잰 수치는 높고 밖에서는 그렇지 않은 혈압 현상"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "진료 때의 불안과 관련이 있는 것으로 여겨짐"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "하루 동안 몸에 차고 다니며 수치를 기록하는 장비를 써서 구별합니다.",
+      "why": "24시간 혈압계는 구별 방법일 뿐 이름으로 이어지지 않음",
+      "direction": "반대 현상에는 \"가면\"이라는 말이 붙는다는 F1 과, 진료실 수치만 보면 병이 없는데 진단받을 수 있다는 F2 를 쓴다. 뒤의 병명 낱말은 쓰지 않는다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "반대로 평소에는 높은데 진료실에서는 정상인 현상에는 \"가면(masked)\"이라는 말이 붙는다",
+      "scope": {
+       "who": "반대 현상",
+       "limit": "이름 붙은 반대 현상"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "진료실에서만 재면 실제로는 이런 현상인데도 병이 있다고 잘못 진단할 수 있다",
+      "scope": {
+       "who": "진료실 측정",
+       "limit": "그럴 수 있다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=White_coat_hypertension&action=raw",
+      "quote": "is the contrasting phenomenon, whereby a patient's blood pressure is above the normal range during daily living but not in a clinic setting"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=White_coat_hypertension&action=raw",
+      "quote": "an incorrect diagnosis of [[hypertension]] may be made"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "백의",
+      "화이트",
+      "고혈압",
+      "white"
+     ],
+     "paraphrase": [
+      "흰 가운",
+      "의사 옷 색",
+      "흰옷"
+     ],
+     "claims": [
+      "이 현상은 치료할 필요가 없다"
+     ]
+    },
+    "short": [
+     "힌트: 이름의 그림(의료진 옷)을 빼면 직접 단서가 약하다 — 반대 현상의 이름이 가장 낫다"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12641,
+    "status": "written",
+    "hint": "반대로 평소에는 높은데 진료실에서만 정상으로 나오는 현상에는 ‘가면’이라는 말이 붙습니다. 진료실에서만 재면 이 현상을 진짜 병으로 잘못 진단할 수 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "반대로 평소에는 높은데 진료실에서만 정상으로 나오는 현상에는 ‘가면’이라는 말이 붙습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "진료실에서만 재면 이 현상을 진짜 병으로 잘못 진단할 수 있습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 7339,
+   "newIs": {
+    "question": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 7339,
+    "hash": "55dea923d119ec27",
+    "grade": 2,
+    "path": "기술·의학 > 의학·건강 상식 > 의약품·백신",
+    "original": {
+     "question": "동성제약이 1972년부터 팔아 온 검고 둥근 설사·배탈 환약으로, 목크레오소트가 주성분인 약은 무엇일까요?",
+     "answer": "정로환",
+     "also": [],
+     "hint": "코를 찌르는 특유의 약 냄새로 유명해, 냄새 없는 당의정도 따로 나왔습니다.",
+     "explain": "러일전쟁 때 일본 육군이 쓰던 이름은 ‘러시아를 친다’는 한자로 시작했습니다. 뒤에 첫 글자만 소리가 같은 다른 한자로 바꿨습니다."
+    },
+    "answerScope": {
+     "kind": "일반의약품(상품 이름)",
+     "mustDistinguish": [
+      "다른 지사제 — 1972년 동성제약의 환약으로 가른다"
+     ],
+     "finalAnswers": [
+      "정로환"
+     ]
+    },
+    "purpose": "옛 배앓이약 이야기를 들을 때 어떤 약인지 알 수 있다",
+    "rewrite": [
+     "question"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "question"
+    ],
+    "locked": [
+     {
+      "field": "hint",
+      "keepsWhat": "코를 찌르는 특유의 약 냄새 · 냄새 없는 당의정"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "러일전쟁 때 일본 육군이 쓰던 이름의 첫 글자를 바꿈"
+     }
+    ],
+    "protectedText": [
+     "검고 둥근"
+    ],
+    "issues": [
+     {
+      "field": "question",
+      "code": "사실",
+      "text": "동성제약이 1972년부터 팔아 온 검고 둥근 설사·배탈 환약으로, 목크레오소트가 주성분인 약은 무엇일까요?",
+      "why": "목크레오소트는 2019년 리뉴얼 전까지의 주성분",
+      "direction": "주성분 말은 \"리뉴얼 전까지 목크레오소트가 주성분이던\"처럼 때를 한정한다(F2 F3). 1972년 출시 F1 과 원문의 검고 둥근 환약 · 설사·배탈 용도는 그대로 둔다. 냄새는 쓰지 않는다",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "동성제약의 이 약은 1972년에 출시된 대표 일반의약품이다",
+      "scope": {
+       "who": "동성제약의 상품",
+       "limit": "동성 상품에 한한 말"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "core",
+      "text": "2019년 리뉴얼 때 기존 주성분이던 크레오소트를 빼고 구아야콜을 주 원료로 골랐다",
+      "scope": {
+       "who": "동성제약의 정제형(에프정)",
+       "limit": "2019년 5월 정제 리뉴얼 · 환 제품은 2020년에 바뀜"
+      },
+      "certainty": "fact",
+      "causal": "문서: 세균성 설사 환자가 줄어드는 시장 상황을 반영",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "환 제품(에프환)도 크레오소트 대신 구아야콜을 주 원료로 바꿨다",
+      "scope": {
+       "who": "동성제약의 환 제품",
+       "limit": "2020년 1월 발표"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.hitnews.co.kr/news/articleView.html?idxno=14114",
+      "quote": "1972년 출시된 동성제약의 대표 일반의약품 브랜드이다."
+     },
+     {
+      "id": "S2",
+      "url": "https://www.sisajournal-e.com/news/articleView.html?idxno=201399",
+      "quote": "리뉴얼 제품에서 크레오소트는 배제됐다."
+     },
+     {
+      "id": "S3",
+      "url": "https://www.hitnews.co.kr/news/articleView.html?idxno=14114",
+      "quote": "주성분을 크레오소트 대신"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "정로환",
+      "정로",
+      "征露",
+      "正露"
+     ],
+     "paraphrase": [
+      "러시아를 치는"
+     ],
+     "claims": [
+      "지금 제품의 주성분이 목크레오소트다"
+     ]
+    },
+    "short": [
+     "질문: \"검고 둥근\"은 원문 그대로(연 문서에서 색 · 모양 확인 없음)"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 7339,
+    "status": "written",
+    "question": "설사나 배탈이 났을 때 먹는 검고 둥근 환약입니다. 동성제약이 1972년에 내놓았고, 리뉴얼 전까지 목크레오소트가 주성분이던 이 약은 무엇일까요?",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "설사나 배탈이 났을 때 먹는 검고 둥근 환약입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "동성제약이 1972년에 내놓았고, 리뉴얼 전까지 목크레오소트가 주성분이던 이 약은 무엇일까요?",
+       "f": [
+        "F1",
+        "F2",
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ]
+  },
+  {
+   "id": 9179,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9179,
+    "hash": "10012dee64e35e37",
+    "grade": 2,
+    "path": "기술·의학 > 컴퓨터·인터넷 > SNS·인터넷 문화",
+    "original": {
+     "question": "받은 사람이 열어 본 뒤 사진이나 영상 메시지가 기본적으로 사라지는 미국의 메신저는 무엇일까요?",
+     "answer": "스냅챗",
+     "also": [
+      "Snapchat"
+     ],
+     "hint": "2011년 7월에 처음 나왔을 때는 ‘피카부’라는 이름의 iOS 앱이었습니다.",
+     "explain": "이 앱이 초기에 쓰던 이름을 바꾼 뒤에도 유령 마스코트는 남았습니다. 이름은 ‘고스트페이스 칠라’입니다."
+    },
+    "answerScope": {
+     "kind": "메신저 앱",
+     "mustDistinguish": [
+      "인스타그램 · 텔레그램 — 열어 본 뒤 사라지는 것이 기본이라는 점으로 가른다"
+     ],
+     "finalAnswers": [
+      "스냅챗",
+      "Snapchat"
+     ]
+    },
+    "purpose": "사진이 사라지는 메신저 이야기를 들을 때 어떤 앱인지 알 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "열어 본 뒤 사진 · 영상이 기본적으로 사라지는 미국 메신저"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "유령 마스코트 고스트페이스 칠라"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "2011년 7월에 처음 나왔을 때는 ‘피카부’라는 이름의 iOS 앱이었습니다.",
+      "why": "출시 때의 옛 이름은 이어지지 않음",
+      "direction": "친구와 날마다 주고받으면 불꽃 표시와 날수가 쌓이고 24시간 안에 서로 안 보내면 끊긴다는 F1 을 쓴다",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "친구끼리 날마다 사진을 주고받으면 불꽃(🔥) 표시와 함께 이어진 날수가 보이고, 24시간 안에 둘 다 보내지 않으면 끊긴다",
+      "scope": {
+       "who": "이 앱의 친구 기능",
+       "limit": "둘 다 보내야 유지"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Snapchat&action=raw",
+      "quote": "If the user and their friend do not both send a Snap within 24 hours, they will lose their Snapstreak."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "스냅",
+      "Snap",
+      "칫챗",
+      "피카부"
+     ],
+     "paraphrase": [
+      "찰칵 수다"
+     ],
+     "claims": [
+      "이 앱의 모든 메시지가 무조건 사라진다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9179,
+    "status": "written",
+    "hint": "친구와 날마다 사진을 주고받으면 불꽃 표시와 함께 며칠째 이어졌는지 보입니다. 둘 중 한 명이라도 24시간 안에 보내지 않으면 이 기록은 끊깁니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "친구와 날마다 사진을 주고받으면 불꽃 표시와 함께 며칠째 이어졌는지 보입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "둘 중 한 명이라도 24시간 안에 보내지 않으면 이 기록은 끊깁니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 9177,
+   "newIs": {
+    "question": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9177,
+    "hash": "e9ad985b3ea862a2",
+    "grade": 3,
+    "path": "기술·의학 > 컴퓨터·인터넷 > 소프트웨어·운영체제",
+    "original": {
+     "question": "카네기멜런대의 루이스 폰 안과 제자 세베린 하커가 2009년에 구상한 언어 학습 앱은 무엇일까요?",
+     "answer": "듀오링고",
+     "also": [
+      "Duolingo"
+     ],
+     "hint": "공부하라는 알림을 자주 보내는 부엉이 마스코트가 인터넷 밈의 주인공이 됐습니다.",
+     "explain": "이 앱의 부엉이는 초록색입니다. 마스코트 색에는 엉뚱한 일화가 얽혀 있습니다. 공동 창업자 세베린 하커가 초록색을 싫어해서 오히려 부엉이를 그 색으로 정했다고 합니다."
+    },
+    "answerScope": {
+     "kind": "언어 학습 앱",
+     "mustDistinguish": [
+      "다른 어학 앱(멤라이즈 · 바벨 등) — 게임처럼 점수 · 보상으로 짧게 날마다 하는 방식과 만든 사람으로 가른다"
+     ],
+     "finalAnswers": [
+      "듀오링고",
+      "Duolingo"
+     ]
+    },
+    "purpose": "외국어 앱 이야기에서 게임식 학습 앱이 무엇인지 알 수 있다",
+    "rewrite": [
+     "question"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "hint",
+      "keepsWhat": "공부하라는 알림을 자주 보내는 부엉이 마스코트 밈"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "부엉이가 초록색인 까닭 · 하커가 초록을 싫어했다는 일화"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "Q1",
+      "text": "카네기멜런대의 루이스 폰 안과 제자 세베린 하커가 2009년에 구상한 언어 학습 앱은 무엇일까요?",
+      "why": "만든 사람 · 연도를 빼면 언어 학습 앱만 남음",
+      "direction": "점수 · 보상을 주는 게임식 F1 과 짧은 하루 수업 F2 를 대표 특징으로 앞세우고, 만든 사람 F3 은 덧붙인다. 마스코트와 색은 쓰지 않는다",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "점수와 보상, 대화형 수업으로 학습 의욕을 돋우는 게임화 방식을 쓴다",
+      "scope": {
+       "who": "이 앱",
+       "limit": "간격 반복 수업도 있다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "core",
+      "text": "꾸준히 나눠 연습하도록 짧은 하루 수업을 권한다",
+      "scope": {
+       "who": "이 앱",
+       "limit": "권한다 — 강제가 아니다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "카네기멜런대의 루이스 폰 안과 대학원생 세베린 하커가 2009년에 만들기 시작했다",
+      "scope": {
+       "who": "두 사람",
+       "limit": "2009년 개발 시작"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Duolingo&action=raw",
+      "quote": "incorporates [[Gamification of learning|gamification]] to motivate users with points, rewards and interactive lessons"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Duolingo&action=raw",
+      "quote": "The app promotes short, daily lessons for consistent, phased practice."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Luis_von_Ahn&action=raw",
+      "quote": "In 2009, von Ahn and his graduate student [[Severin Hacker]] began to develop [[Duolingo]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "듀오",
+      "링고",
+      "Duolingo"
+     ],
+     "paraphrase": [
+      "초록 부엉이",
+      "올빼미"
+     ],
+     "claims": [
+      "처음부터 모든 기능이 무료다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9177,
+    "status": "written",
+    "question": "게임처럼 점수와 보상을 받으며 하루에 짧게 외국어를 배우는 앱입니다. 미국 카네기멜런대의 루이스 폰 안과 대학원생 제자 세베린 하커가 2009년에 만들기 시작한 이 앱은 무엇일까요?",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "게임처럼 점수와 보상을 받으며 하루에 짧게 외국어를 배우는 앱입니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      },
+      {
+       "s": "미국 카네기멜런대의 루이스 폰 안과 대학원생 제자 세베린 하커가 2009년에 만들기 시작한 이 앱은 무엇일까요?",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 9866,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9866,
+    "hash": "c614fb2d8354e941",
+    "grade": 2,
+    "path": "기술·의학 > 컴퓨터·인터넷 > SNS·인터넷 문화",
+    "original": {
+     "question": "나만 좋은 정보나 경험을 놓치고 있을지 모른다는 불안감은 무엇일까요?",
+     "answer": "포모",
+     "also": [
+      "FOMO",
+      "소외 공포",
+      "포모 증후군",
+      "고립 공포감",
+      "기회상실 공포"
+     ],
+     "hint": "남들이 무얼 하는지 계속 알고 싶어지는 것이 특징입니다.",
+     "explain": "패트릭 맥기니스는 2004년에 쓴 칼럼으로 포모라는 말을 널리 알렸습니다. 그 글에서는 더 나은 선택지가 있을지 모른다는 또 다른 불안도 함께 다뤘습니다."
+    },
+    "answerScope": {
+     "kind": "불안 심리 용어",
+     "mustDistinguish": [
+      "조모(놓치는 즐거움) — 반대말",
+      "비교 · 질투 — 놓칠까 하는 불안으로 가른다"
+     ],
+     "finalAnswers": [
+      "포모",
+      "FOMO",
+      "소외 공포",
+      "포모 증후군",
+      "고립 공포감",
+      "기회상실 공포",
+      "소외 불안 증후군",
+      "포모 현상"
+     ]
+    },
+    "purpose": "한정 판매나 SNS 알림에 마음이 급해지는 까닭을 말할 때 이 말을 쓸 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "나만 좋은 정보 · 경험을 놓치고 있을지 모른다는 불안감"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "패트릭 맥기니스 2004년 칼럼 · 더 나은 선택지 불안도 함께 다룸"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "남들이 무얼 하는지 계속 알고 싶어지는 것이 특징입니다.",
+      "why": "남들이 무얼 하는지 알고 싶다는 말은 질문의 바꿔 말하기",
+      "direction": "기간이 정해진 게임 보상(배틀패스) F1 이나 \"뒤처지지 말라\"고 부추기는 광고 F2 를 장면으로 쓴다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "게임에서 배틀패스처럼 기간이 정해진 아이템이나 활동을 못 얻을까 하는 마음도 이 말로 부른다",
+      "scope": {
+       "who": "온라인 게임의 한정 보상",
+       "limit": "게임에서의 쓰임"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "기업은 광고에서 이 마음을 자극하려 하며 AT&T 의 \"뒤처지지 말라\" 캠페인이 한 예다",
+      "scope": {
+       "who": "광고 · 마케팅",
+       "limit": "예시 · 자극할 수 있다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Fear_of_missing_out&action=raw",
+      "quote": "similar anxiety around missing the ability to obtain in-game items or complete activities that are only available for a limited time"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Fear_of_missing_out&action=raw",
+      "quote": "campaigns may also seek to intensify FOMO within various marketing strategies."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "포모",
+      "FOMO",
+      "소외",
+      "고립",
+      "조모",
+      "JOMO",
+      "기회상실"
+     ],
+     "paraphrase": [
+      "놓칠까 겁",
+      "빠지면 안 된다는 두려움"
+     ],
+     "claims": [
+      "정식 정신 질환이다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9866,
+    "status": "written",
+    "hint": "게임에서 배틀패스처럼 기간이 정해진 보상을 못 얻을까 애태우는 마음도 이렇게 부릅니다. ‘뒤처지지 말라’고 부추기는 광고는 이 마음을 자극하려 합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "게임에서 배틀패스처럼 기간이 정해진 보상을 못 얻을까 애태우는 마음도 이렇게 부릅니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "‘뒤처지지 말라’고 부추기는 광고는 이 마음을 자극하려 합니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 6893,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6893,
+    "hash": "1dc1959e0804c0d2",
+    "grade": 2,
+    "path": "문화·예술 > 사진·디자인 > 산업 디자인",
+    "original": {
+     "question": "발명가 제임스가 영국에서 세운 회사로, 사이클론 청소기와 날개 없는 선풍기·헤어드라이어 등을 만드는 브랜드는 무엇일까요?",
+     "answer": "다이슨",
+     "also": [
+      "Dyson"
+     ],
+     "hint": "창업자가 1979~1984년 집 뒤 헛간에서 5,127개의 시제품을 만들었습니다.",
+     "explain": "창업자는 동네 제재소가 사이클론 장비를 쓴다는 사실을 알고, 밤에 찾아가 치수를 쟀습니다. 회사 본사는 2019년 싱가포르로 옮겼습니다."
+    },
+    "answerScope": {
+     "kind": "가전 브랜드",
+     "mustDistinguish": [
+      "다른 청소기 회사 — 손 건조기와 날개 없는 선풍기까지 만드는 곳으로 가른다"
+     ],
+     "finalAnswers": [
+      "다이슨",
+      "Dyson"
+     ]
+    },
+    "purpose": "공중화장실이나 가전 매장에서 이 회사 제품을 알아볼 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "제임스가 영국에 세운, 사이클론 청소기 · 날개 없는 선풍기 · 드라이어 브랜드"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "제재소 사이클론 장비 치수를 잼 · 2019년 싱가포르로 본사 이전"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "창업자가 1979~1984년 집 뒤 헛간에서 5,127개의 시제품을 만들었습니다.",
+      "why": "시제품 개수 일화는 모르면 이어지지 않음",
+      "direction": "화장실 손 건조기(에어블레이드) F1 을 보여 주는 장면으로, 먼지 봉투 없는 청소기 F2 를 보탠다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 회사는 2000년대에 손 건조기 에어블레이드를 내놓았다",
+      "scope": {
+       "who": "이 회사",
+       "limit": "2009년까지 개발한 기술 가운데 하나"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "창업자는 봉투가 먼지로 막혀 흡입력이 떨어지는 것을 보고 봉투 없는 청소기를 만들었다",
+      "scope": {
+       "who": "창업자의 청소기",
+       "limit": "첫 \"bagless\" 원통형 DC02 는 1994년 · 다른 봉투 없는 청소기가 처음이라는 뜻은 아니다"
+      },
+      "certainty": "fact",
+      "causal": "문서: 봉투 속 먼지가 망을 막아 흡입력이 안 돌아왔다",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Dyson_(company)&action=raw",
+      "quote": "By 2009 Dyson began creating other technologies: the [[Dyson Airblade|Airblade]] hand dryer"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Dyson_(company)&action=raw",
+      "quote": "On opening the bag to investigate, he noticed a layer of dust inside, clogging the fine material mesh."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "다이슨",
+      "Dyson"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "세계 최초의 봉투 없는 청소기다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6893,
+    "status": "written",
+    "hint": "손 건조기 ‘에어블레이드’도 이 회사 제품입니다. 창업자는 먼지 봉투가 막혀 흡입력이 떨어지는 것을 보고 봉투 없는 청소기를 만들었습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "손 건조기 ‘에어블레이드’도 이 회사 제품입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "창업자는 먼지 봉투가 막혀 흡입력이 떨어지는 것을 보고 봉투 없는 청소기를 만들었습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 8258,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 8258,
+    "hash": "cff9ee0db0f94a1a",
+    "grade": 3,
+    "path": "문화·예술 > 미술·화가 > 조각",
+    "original": {
+     "question": "⛪🖌️☝️🔨 — 이모지가 나타내는 세계 인물은?",
+     "answer": "미켈란젤로",
+     "also": [
+      "미켈란젤로 부오나로티",
+      "미껠란젤로"
+     ],
+     "hint": "15~16세기 · 이탈리아 · 조각가이자 화가",
+     "explain": "이모지: 성당 · 붓 · 맞닿을 듯한 손가락 · 조각용 망치"
+    },
+    "answerScope": {
+     "kind": "인물(이모지 맞히기)",
+     "mustDistinguish": [
+      "레오나르도 다 빈치 · 라파엘로 — 조각 작품과 시스티나 천장화로 가른다"
+     ],
+     "finalAnswers": [
+      "미켈란젤로",
+      "미켈란젤로 부오나로티",
+      "미껠란젤로"
+     ]
+    },
+    "purpose": "이 답을 알면 다비드상과 시스티나 천장화를 누가 했는지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "성당 · 붓 · 맞닿을 손가락 · 망치 이모지의 세계 인물"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "성당 · 붓 · 맞닿을 듯한 손가락 · 조각용 망치 이모지 풀이"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "15~16세기 · 이탈리아 · 조각가이자 화가",
+      "why": "15~16세기 이탈리아 화가 · 조각가는 이웃에도 맞음",
+      "direction": "이모지 문항의 짧은 꼴(· 로 잇기)은 두고 다비드상 F1 과 피에타 F2 를 내세운다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "대표작 다비드상을 1504년에 완성했다",
+      "scope": {
+       "who": "이 인물",
+       "limit": "가장 유명한 작품 가운데 하나"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "피에타와 다비드상은 서른 살 전에 조각했다",
+      "scope": {
+       "who": "이 인물",
+       "limit": "두 작품"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Michelangelo&action=raw",
+      "quote": "by completing his most famous work, the statue of ''David'', in 1504"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Michelangelo&action=raw",
+      "quote": "were sculpted before the age of 30."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "미켈",
+      "란젤로",
+      "Michelangelo",
+      "미껠"
+     ],
+     "paraphrase": [],
+     "claims": []
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 8258,
+    "status": "written",
+    "hint": "다비드상 · 피에타 · 이탈리아의 조각가이자 화가",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "다비드상 · 피에타 · 이탈리아의 조각가이자 화가",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 2820,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2820,
+    "hash": "7ae2b817051f8490",
+    "grade": 3,
+    "path": "문화·예술 > 사진·디자인 > 그래픽 디자인",
+    "original": {
+     "question": "지면을 보이지 않는 가로세로 격자로 나누어 글과 사진을 정렬하고, 단과 간격을 맞추는 디자인의 틀은 무엇일까요?",
+     "answer": "그리드",
+     "also": [
+      "그리드 시스템"
+     ],
+     "hint": "뮐러브로크만 같은 스위스 디자이너들이 체계화한 편집 디자인의 뼈대입니다.",
+     "explain": "웹에서도 CSS가 같은 이름의 2차원 배치 기능을 규격으로 마련해, 화면 배치에 널리 씁니다."
+    },
+    "answerScope": {
+     "kind": "디자인의 배치 틀",
+     "mustDistinguish": [
+      "레이아웃(배치 전반) · 여백 — 가로세로로 나눈 칸의 틀로 가른다"
+     ],
+     "finalAnswers": [
+      "그리드",
+      "그리드 시스템"
+     ]
+    },
+    "purpose": "잡지나 웹 화면이 가지런해 보이는 까닭을 설명할 때 이 말을 쓸 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "지면을 가로세로 칸으로 나눠 글 · 사진을 정렬하고 단과 간격을 맞추는 틀"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "CSS 의 같은 이름 2차원 배치 기능"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "뮐러브로크만 같은 스위스 디자이너들이 체계화한 편집 디자인의 뼈대입니다.",
+      "why": "낯선 디자이너 이름은 데려가지 않음",
+      "direction": "손글씨 책에 긋던 보조선에서 시작했다는 F1 과 신문 · 잡지마다 저마다 다른 틀을 쓴다는 F2 를 쓴다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 틀은 손으로 쓴 책에 긋던 보조선에서 출발했다",
+      "scope": {
+       "who": "책의 편집",
+       "limit": "유래 설명 · 영문 위키"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "신문 · 책 · 잡지 · 안내 광고는 읽기 좋게 저마다 다른 이 틀을 쓴다",
+      "scope": {
+       "who": "인쇄물",
+       "limit": "저마다 다른 틀"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Grid_(graphic_design)&action=raw",
+      "quote": "Grid systems started as helper lines for written books."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Grid_(graphic_design)&action=raw",
+      "quote": "Newspapers, books, magazines, and classifieds, etc., all use different grid systems"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "그리드",
+      "grid",
+      "격자",
+      "바둑판",
+      "모눈"
+     ],
+     "paraphrase": [
+      "가로세로 줄무늬 칸"
+     ],
+     "claims": [
+      "특정 디자이너가 처음 만들었다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2820,
+    "status": "written",
+    "hint": "손으로 쓴 책에 긋던 보조선에서 출발했습니다. 오늘날 신문과 잡지는 읽기 좋도록 저마다 다른 이 틀을 씁니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "손으로 쓴 책에 긋던 보조선에서 출발했습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "오늘날 신문과 잡지는 읽기 좋도록 저마다 다른 이 틀을 씁니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 9505,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9505,
+    "hash": "d467d2791eb994d8",
+    "grade": 2,
+    "path": "문화·예술 > 미술·화가 > 서양 회화",
+    "original": {
+     "question": "미켈란젤로와 보티첼리 등 르네상스 예술가들의 프레스코화로 유명한 바티칸의 경당은 어디일까요?",
+     "answer": "시스티나 성당",
+     "also": [
+      "시스티나 경당",
+      "시스티나 예배당",
+      "시스틴 성당",
+      "시스틴 경당",
+      "시스티나 소성당"
+     ],
+     "hint": "이곳의 이름은 옛 건물을 복원한 교황 식스토 4세에게서 왔습니다.",
+     "explain": "추기경들은 이곳에서 새 교황을 뽑습니다. 바깥에는 지붕의 굴뚝에서 나오는 연기로 결과를 알립니다. 교황이 선출되면 사용한 투표용지를 태워 흰 연기를 올립니다."
+    },
+    "answerScope": {
+     "kind": "바티칸의 경당(건물)",
+     "mustDistinguish": [
+      "성 베드로 대성당 — 큰 성당이 아니라 프레스코 경당",
+      "바티칸 박물관"
+     ],
+     "finalAnswers": [
+      "시스티나 성당",
+      "시스티나 경당",
+      "시스티나 예배당",
+      "시스틴 성당",
+      "시스틴 경당",
+      "시스티나 소성당",
+      "시스티나"
+     ]
+    },
+    "purpose": "로마 여행이나 교황 선출 소식에서 이 건물을 알아볼 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "미켈란젤로 · 보티첼리 등의 프레스코로 유명한 바티칸의 경당"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "추기경의 새 교황 선출과 굴뚝 연기"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "이곳의 이름은 옛 건물을 복원한 교황 식스토 4세에게서 왔습니다.",
+      "why": "이름을 준 교황은 답을 아는 사람에게만 이어짐",
+      "direction": "천장의 \"아담의 창조\"(닿을 듯 떨어진 두 손가락) F1 과 벽화 \"최후의 심판\" F2 로 눈에 보이는 장면을 쓴다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "천장화 가운데 \"아담의 창조\"에서는 하느님과 아담의 두 집게손가락이 작은 틈을 두고 떨어져 있다",
+      "scope": {
+       "who": "미켈란젤로의 천장화 \"아담의 창조\"",
+       "limit": "천장화의 한 장면"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "이곳 명성은 미켈란젤로의 천장화와 벽화 \"최후의 심판\"에서 나온다",
+      "scope": {
+       "who": "이 경당의 장식",
+       "limit": "주로 프레스코화"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=The_Creation_of_Adam&action=raw",
+      "quote": "The two index fingers, however, are separated by a small gap"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sistine_Chapel&action=raw",
+      "quote": "most particularly the [[Sistine Chapel ceiling]] and ''[[The Last Judgment (Michelangelo)|The Last Judgment]]''"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "시스티나",
+      "시스틴",
+      "Sistine",
+      "식스토"
+     ],
+     "paraphrase": [
+      "식스투스 교황"
+     ],
+     "claims": []
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9505,
+    "status": "written",
+    "hint": "천장에는 하느님과 아담의 집게손가락이 닿을 듯 떨어져 있는 ‘아담의 창조’가 그려져 있습니다. 벽화 ‘최후의 심판’도 이곳에 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "천장에는 하느님과 아담의 집게손가락이 닿을 듯 떨어져 있는 ‘아담의 창조’가 그려져 있습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "벽화 ‘최후의 심판’도 이곳에 있습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  }
+ ]
+}
