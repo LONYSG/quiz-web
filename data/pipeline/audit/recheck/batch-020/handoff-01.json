@@ -1,0 +1,2674 @@
+{
+ "done": true,
+ "rev": "r4",
+ "batch": "handoff-01",
+ "cards": [
+  {
+   "rev": "r4",
+   "id": 2203,
+   "hash": "c7a91da59f526a22",
+   "grade": 2,
+   "path": "기술·의학 > 컴퓨터·인터넷 > 소프트웨어·운영체제",
+   "original": {
+    "question": "컴퓨터의 하드웨어와 메모리 등 자원을 관리하며 응용 프로그램을 실행하도록 돕는 기본 소프트웨어는 무엇일까요?",
+    "answer": "운영체제",
+    "also": [
+     "OS",
+     "오퍼레이팅 시스템",
+     "운영 시스템"
+    ],
+    "hint": "기기를 켜면 먼저 작동해 앱이 돌아갈 바탕이 됩니다.",
+    "explain": "멀티태스킹을 지원하면 프로그램들의 실행 순서를 조절해 여러 개가 동시에 돌아가는 것처럼 보이게 합니다."
+   },
+   "answerScope": {
+    "kind": "기본 소프트웨어의 갈래",
+    "mustDistinguish": [
+     "커널 — 운영체제의 핵심 부분일 뿐 전체가 아니다",
+     "펌웨어 · 응용 프로그램 — 자원 관리를 맡는 바탕 소프트웨어인지로 가른다"
+    ],
+    "finalAnswers": [
+     "운영체제",
+     "OS",
+     "오퍼레이팅 시스템",
+     "운영 시스템",
+     "오에스",
+     "operating system"
+    ]
+   },
+   "purpose": "이 답을 알면 윈도 · 안드로이드 같은 것이 기기에서 무슨 일을 맡는지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "하드웨어와 메모리 자원을 관리하고 응용 프로그램 실행을 돕는 기본 소프트웨어"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "멀티태스킹에서 프로그램 실행 순서를 조절해 동시에 도는 것처럼 보이게 한다"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "기기를 켜면 먼저 작동해 앱이 돌아갈 바탕이 됩니다.",
+     "why": "앱이 도는 바탕이라는 말은 질문의 되풀이",
+     "direction": "F1 의 대표 보기(윈도 · 리눅스 · 안드로이드)를 나란히 들어 묶는 이름을 떠올리게",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "안드로이드는 스마트폰 같은 모바일 기기에, 윈도 · 리눅스는 데스크톱 컴퓨터에 쓰는 이 갈래의 대표 보기다",
+     "scope": {
+      "who": "안드로이드 · 윈도 · 리눅스",
+      "limit": "대표 보기(일부). 리눅스는 서버 등에도 쓴다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "핵심 부품 같은 부분인 커널이 눈에 잘 보이지 않는 낮은 수준의 일을 다룬다",
+     "scope": {
+      "who": "이 갈래의 커널",
+      "limit": "커널에 대한 설명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Operating_system&action=raw",
+     "quote": "Android, iOS, and iPadOS are operating systems for mobile devices such as smartphones, while Windows, macOS, and Linux are for desktop computers."
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9A%B4%EC%98%81%EC%B2%B4%EC%A0%9C&action=raw",
+     "quote": "커널은 일반인이 일반적으로 보지 못하는 낮은 수준의 프로세스를 제어한다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "운영",
+     "체제",
+     "오퍼레이팅",
+     "operating",
+     "시스템"
+    ],
+    "paraphrase": [
+     "기기를 굴리는 체계",
+     "컴퓨터를 관리하는 체계"
+    ],
+    "claims": [
+     "기기를 켜면 가장 먼저 작동한다(부트 프로그램이 먼저다)"
+    ]
+   },
+   "short": [
+    "힌트에 iOS · macOS 는 쓰지 말 것 — 인정 답 OS 글자가 들어 있다"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 7227,
+   "hash": "48f215b59a1a3e8a",
+   "grade": 3,
+   "path": "기술·의학 > 컴퓨터·인터넷 > 소프트웨어·운영체제",
+   "original": {
+    "question": "‘시작’ 메뉴와 작업 표시줄을 처음 선보이며, 광고에 ‘Start Me Up’을 쓴 마이크로소프트 운영체제는 무엇일까요?",
+    "answer": "윈도 95",
+    "also": [
+     "윈도우 95",
+     "Windows 95",
+     "윈도우즈 95"
+    ],
+    "hint": "1995년 8월 24일 소비자용으로 출시됐습니다.",
+    "explain": "롤링 스톤스의 노래를 광고에 쓰는 대가로 800만~1,400만 달러를 냈다고 널리 보도됐습니다."
+   },
+   "answerScope": {
+    "kind": "마이크로소프트 운영체제의 판 이름",
+    "mustDistinguish": [
+     "윈도 98 — 시작 단추를 처음 선보인 것은 95",
+     "윈도 3.1 — 그 앞 판"
+    ],
+    "finalAnswers": [
+     "윈도 95",
+     "윈도우 95",
+     "Windows 95",
+     "윈도우즈 95"
+    ]
+   },
+   "purpose": "이 답을 알면 시작 단추와 작업 표시줄이 언제 어떻게 자리 잡았는지 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "hint"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "시작 메뉴와 작업 표시줄의 첫 등장, Start Me Up 광고, 마이크로소프트 운영체제"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "leak",
+     "text": "1995년 8월 24일 소비자용으로 출시됐습니다.",
+     "why": "1995년의 95 가 답의 숫자를 내준다",
+     "direction": "연도를 빼고 F1 · F2 의 쓰는 장면(꽂으면 알아보기, 긴 파일 이름)으로",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3/E5",
+     "text": "롤링 스톤스의 노래를 광고에 쓰는 대가로 800만~1,400만 달러를 냈다고 널리 보도됐습니다.",
+     "why": "광고비만 있고 회사 측 금액이 빠졌다",
+     "direction": "F4 로 금액을 바로잡아 짧게 쓰고 F3 시작음 이야기를 더한다",
+     "uses": [
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "부품을 꽂으면 자동으로 알아보는 플러그 앤 플레이를 앞 판보다 개선해 담았다",
+     "scope": {
+      "who": "이 판",
+      "limit": "개선 — 처음 만든 것은 아님"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "대소문자를 섞어 255자까지 쓰는 긴 파일 이름을 지원했다",
+     "scope": {
+      "who": "이 판",
+      "limit": "마이크로소프트의 이 계열 소비자용 기준"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "켤 때 나는 시작음은 영국 음악가 브라이언 이노가 작곡했다",
+     "scope": {
+      "who": "이 판의 시작음",
+      "limit": "이 판 한정"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "광고 노래 값이 800만~1,400만 달러라는 보도가 돌았지만, 마이크로소프트는 소문이라며 300만 달러를 냈다고 했다",
+     "scope": {
+      "who": "Start Me Up 사용료",
+      "limit": "보도와 회사 측 말이 다르다"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Windows_95&action=raw",
+     "quote": "implemented a number of improvements over its predecessor, including [[Plug and p"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Windows_95&action=raw",
+     "quote": "included support for 255-character mixed-case [[long filename]]s"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Windows_95&action=raw",
+     "quote": "The Windows startup sound was composed by the English musician [[Brian Eno]]."
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Windows_95&action=raw",
+     "quote": "However, Microsoft said that this was just a rumour spread by the band to increase their market value, and the company paid US$3 million."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "95",
+     "구십오",
+     "1995",
+     "윈도",
+     "Windows"
+    ],
+    "paraphrase": [
+     "창문 95"
+    ],
+    "claims": [
+     "광고비가 800만~1,400만 달러였다고 사실처럼 쓰기",
+     "플러그 앤 플레이를 처음 만들었다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6022,
+   "hash": "2ea758875dec3eec",
+   "grade": 1,
+   "path": "스포츠·게임 > 올림픽·국제대회 > 종목·규정",
+   "original": {
+    "question": "총으로 과녁을 맞혀 점수를 겨루는 올림픽 종목으로, 진종오가 같은 권총 경기에서 세 대회 연속 우승한 종목은 무엇일까요?",
+    "answer": "사격",
+    "also": [],
+    "hint": "헝가리의 터카치 카로이는 오른손을 크게 다친 뒤 왼손으로 바꿔 금메달을 두 번 땄습니다.",
+    "explain": "터카치는 1948년 런던 올림픽에서 580점을 기록했습니다. 60발 형식에서 나온 첫 올림픽 기록이었으며 세계 기록도 깼습니다."
+   },
+   "answerScope": {
+    "kind": "올림픽 스포츠 종목",
+    "mustDistinguish": [
+     "양궁 — 총이 아니라 활",
+     "근대5종 · 바이애슬론 — 쏘기가 일부인 복합 종목"
+    ],
+    "finalAnswers": [
+     "사격",
+     "사격 경기"
+    ]
+   },
+   "purpose": "이 답을 알면 올림픽 중계에서 총 종목들이 어떻게 나뉘는지 이해할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "총으로 과녁을 맞혀 점수를 겨룸, 진종오의 권총 세 대회 연속 우승"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "헝가리의 터카치 카로이는 오른손을 크게 다친 뒤 왼손으로 바꿔 금메달을 두 번 땄습니다.",
+     "why": "한 선수 일화는 종목으로 이어지지 않는다",
+     "direction": "F1 의 눈에 보이는 장면(날아가는 클레이 표적, 색 가루)으로",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "터카치는 1948년 런던 올림픽에서 580점을 기록했습니다. 60발 형식에서 나온 첫 올림픽 기록이었으며 세계 기록도 깼습니다.",
+     "why": "점수 기록 이야기뿐(한쪽 눈)",
+     "direction": "원문을 둘 수도 있다. 바꾼다면 F2 · F3 처럼 종목 자체를 말한다",
+     "uses": [
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "산탄총 종목(트랩 · 스키트)에서는 날아가는 클레이 표적을 쏘며, 맞히거나 놓치는 것만 가린다",
+     "scope": {
+      "who": "산탄총 종목",
+      "limit": "ISSF 종목 규정의 결선 설명 · 산탄총 종목만"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "1896년 아테네의 첫 근대 올림픽 아홉 종목 가운데 하나였다",
+     "scope": {
+      "who": "이 종목",
+      "limit": "근대 올림픽"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "정밀하게 맞히는 것을 겨루며, 시간 제한 안이라면 결과는 탄착 위치만으로 정한다",
+     "scope": {
+      "who": "ISSF 경기",
+      "limit": "ISSF 종목"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=ISSF_shooting_events&action=raw",
+     "quote": "In shotgun finals, there is still only a hit or a miss, but a special type of clay target with coloured powder is used"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Shooting_at_the_Summer_Olympics&action=raw",
+     "quote": "Shooting was one of the nine events at the first modern [[1896 Summer Olympics|Olympic Games in Athens]], in 1896."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=ISSF_shooting_events&action=raw",
+     "quote": "only the position of the shot on the target determines the result, not the time used to produce that shot"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "사격",
+     "슈팅",
+     "shooting",
+     "射擊"
+    ],
+    "paraphrase": [
+     "총 쏘기",
+     "총을 쏘는 경기"
+    ],
+    "claims": [
+     "첫 대회부터 한 번도 빠지지 않고 열렸다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 886,
+   "hash": "d7d6b0876fc98e3e",
+   "grade": 2,
+   "path": "기술·의학 > 컴퓨터·인터넷 > 정보 보안",
+   "original": {
+    "question": "비밀번호와 휴대전화처럼 서로 다른 두 가지 증거를 확인해 계정을 보호하는 방식을 무엇이라고 할까요?",
+    "answer": "2단계 인증",
+    "also": [
+     "이중 인증",
+     "2FA",
+     "이단계 인증",
+     "2요소 인증",
+     "2팩터 인증",
+     "투팩터 인증"
+    ],
+    "hint": "비밀번호가 새어 나가도 다른 확인 수단이 남아 있어 제삼자의 접근을 막습니다.",
+    "explain": "현금 인출기에서 은행 카드와 PIN을 함께 쓰는 것도 이 방식의 사례입니다. '가진 것'과 '아는 것'을 함께 확인하는 셈입니다."
+   },
+   "answerScope": {
+    "kind": "계정 로그인 보안 방식",
+    "mustDistinguish": [
+     "비밀번호 관리자 · 패스키 — 두 가지 증거를 겹쳐 확인하는지로 가른다"
+    ],
+    "finalAnswers": [
+     "2단계 인증",
+     "이중 인증",
+     "2FA",
+     "이단계 인증",
+     "2요소 인증",
+     "2팩터 인증",
+     "투팩터 인증",
+     "2차 인증"
+    ]
+   },
+   "purpose": "이 답을 알면 로그인 때 코드를 한 번 더 묻는 까닭을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "비밀번호와 휴대전화처럼 서로 다른 두 증거로 계정 보호"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "ATM 카드 + PIN, 가진 것과 아는 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "비밀번호가 새어 나가도 다른 확인 수단이 남아 있어 제삼자의 접근을 막습니다.",
+     "why": "계정을 지킨다는 말은 질문의 되풀이",
+     "direction": "F1 · F2 의 물건과 장면(OTP 앱의 코드, 작은 보안 키)으로",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "구글 OTP 같은 인증 코드 앱이 만든 일회성 코드를 로그인 화면에 넣는 것이 한 방법이다",
+     "scope": {
+      "who": "구글 계정",
+      "limit": "구글 안내 기준 · 여러 방법 중 하나"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "따로 사서 쓰는 작은 기기인 하드웨어 보안 키로도 본인 확인을 한다",
+     "scope": {
+      "who": "구글 계정",
+      "limit": "구글 안내 기준"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://support.google.com/accounts/answer/185839?hl=ko&co=GENIE.Platform%3DDesktop",
+     "quote": " Google OTP 또는 기타 인증 코드 앱 사용 "
+    },
+    {
+     "id": "S2",
+     "url": "https://support.google.com/accounts/answer/185839?hl=ko&co=GENIE.Platform%3DDesktop",
+     "quote": "하드웨어 보안 키 는 별도로 구매한 후 로그인할 때 본인 인증에 사용할 수 있는 소형 기기입니다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "2단계",
+     "이단계",
+     "2요소",
+     "2차",
+     "이중",
+     "팩터",
+     "2FA"
+    ],
+    "paraphrase": [
+     "두 번 확인",
+     "두 겹"
+    ],
+    "claims": [
+     "이 방식이면 해킹이 불가능하다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 2806,
+   "hash": "9bcdc140f48351c7",
+   "grade": 3,
+   "path": "기술·의학 > 컴퓨터·인터넷 > 프로그래밍 용어",
+   "original": {
+    "question": "프로그램 실행에는 영향을 주지 않고, 사람이 읽도록 코드 안에 남겨 두는 설명 글을 무엇이라고 할까요?",
+    "answer": "주석",
+    "also": [
+     "코멘트",
+     "주석문"
+    ],
+    "hint": "C 계열 언어에서 '//' 뒤나 '/* */' 사이에 적는 글입니다.",
+    "explain": "코드에 이 표시를 붙여 두면 내용을 지우지 않고도 잠시 실행 대상에서 뺄 수 있습니다."
+   },
+   "answerScope": {
+    "kind": "프로그래밍 용어",
+    "mustDistinguish": [
+     "문서 문자열 · 로그 메시지 — 실행에 영향 없는 설명 글인지로 가른다"
+    ],
+    "finalAnswers": [
+     "주석",
+     "코멘트",
+     "주석문"
+    ]
+   },
+   "purpose": "이 답을 알면 코드를 읽을 때 설명 글과 잠시 끈 코드를 구분할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "실행에 영향 없이 사람이 읽도록 코드에 남기는 설명 글"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "C 계열 언어의 '//' 와 '/* */'"
+    }
+   ],
+   "protectedText": [
+    "프로그램 실행에는 영향을 주지 않고, 사람이 읽도록 코드 안에 남겨 두는 설명 글을 무엇이라고 할까요?"
+   ],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "코드에 이 표시를 붙여 두면 내용을 지우지 않고도 잠시 실행 대상에서 뺄 수 있습니다.",
+     "why": "'이 표시'가 가리키는 말이 해설 안에 없다",
+     "direction": "F1 로 '주석으로 바꾸면'처럼 대상을 해설 안에서 밝힌다. F2 를 덧붙여도 된다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "개발자는 코드 몇 줄을 이것으로 바꿔 잠시 실행에서 빼곤 한다(코멘트 아웃)",
+     "scope": {
+      "who": "코드 줄",
+      "limit": "흔한 관행"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "일부를 차례로 빼며 돌려 보면 문제 코드를 찾을 수 있다",
+     "scope": {
+      "who": "디버깅",
+      "limit": "한 가지 방법"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Comment_(computer_programming)&action=raw",
+     "quote": "A common developer practice is to '''comment out''' one or more lines of code."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Comment_(computer_programming)&action=raw",
+     "quote": "By systematically commenting out and running parts of the program, the offending source code can be located."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "주석",
+     "코멘트",
+     "comment"
+    ],
+    "paraphrase": [
+     "풀이를 다는 글"
+    ],
+    "claims": [
+     "모든 언어에서 // 로 쓴다"
+    ]
+   },
+   "short": [
+    "protectedText 에 원래 해설이 있었으나 해설이 고칠 칸이라 뺐다 — 뜻(지우지 않고 잠시 뺀다)은 살리는 것이 좋다"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 11393,
+   "hash": "75c9e6afff1c2f2e",
+   "grade": 3,
+   "path": "기술·의학 > 컴퓨터·인터넷 > 소프트웨어·운영체제",
+   "original": {
+    "question": "NCSA의 웹 서버 코드를 바탕으로 1995년 개발을 시작한 공개 소스 기반의 크로스 플랫폼 HTTP 서버는 무엇일까요?",
+    "answer": "아파치 HTTP 서버",
+    "also": [
+     "아파치 웹 서버",
+     "아파치",
+     "Apache",
+     "Apache HTTP Server",
+     "Apache Web Server"
+    ],
+    "hint": "2009년에는 1억 개가 넘는 웹사이트에 서비스를 제공한 첫 웹 서버 소프트웨어가 됐습니다.",
+    "explain": "아파치 HTTP 서버의 이름은 여러 아파치 원주민 집단에 대한 존중에서 골랐다고 재단은 설명합니다. 기존 코드에 수정 패치를 덧붙인 서버라는 뜻의 ‘a patchy server’에서 온 말장난이라는 이야기도 있습니다."
+   },
+   "answerScope": {
+    "kind": "웹 서버 소프트웨어",
+    "mustDistinguish": [
+     "nginx · IIS — NCSA 코드 바탕과 1995년 시작으로 가른다",
+     "NCSA HTTPd — 바탕이 된 앞 서버"
+    ],
+    "finalAnswers": [
+     "아파치 HTTP 서버",
+     "아파치 웹 서버",
+     "아파치",
+     "Apache",
+     "Apache HTTP Server",
+     "Apache Web Server"
+    ]
+   },
+   "purpose": "이 답을 알면 초기 웹을 키운 서버 소프트웨어를 설명할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "2009년 1억 개 넘는 웹사이트를 처음 넘긴 서버"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "이름 유래(원주민 집단 존중 · a patchy server 말장난)"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q1",
+     "text": "NCSA의 웹 서버 코드를 바탕으로 1995년 개발을 시작한 공개 소스 기반의 크로스 플랫폼 HTTP 서버는 무엇일까요?",
+     "why": "연혁을 가리면 갈래만 남는다",
+     "direction": "F1 처럼 한때 세계에서 가장 많이 쓰였다는 특징을 보탠다(지난 일로)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "처음 낸 뒤 빠르게 세계에서 가장 많이 쓰이는 웹 서버가 됐다",
+     "scope": {
+      "who": "이 서버",
+      "limit": "당시와 그 뒤 오랜 기간. 지금 1위는 아니다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "NCSA 서버를 곧 앞질러 HTTP 서버의 주류가 됐고 초기 웹 성장에 큰 몫을 했다",
+     "scope": {
+      "who": "이 서버",
+      "limit": "초기 웹"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://news.apache.org/?p=4451",
+     "quote": "rapidly becoming the most popular Web server on the planet"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Apache_HTTP_Server&action=raw",
+     "quote": "It quickly overtook NCSA HTTPd as the dominant server software for [[HTTP]]."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "아파치",
+     "Apache",
+     "원주민"
+    ],
+    "paraphrase": [
+     "패치를 덧댄 서버"
+    ],
+    "claims": [
+     "지금도 세계에서 가장 많이 쓰인다(2025년 3월 Netcraft 는 Cloudflare · nginx 가 앞선다고 봄)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9170,
+   "hash": "56ea147e3bd07851",
+   "grade": 3,
+   "path": "기술·의학 > 컴퓨터·인터넷 > 소프트웨어·운영체제",
+   "original": {
+    "question": "세일즈포스가 2021년부터 소유한 클라우드 기반 업무용 팀 메신저는 무엇일까요?",
+    "answer": "슬랙",
+    "also": [
+     "Slack"
+    ],
+    "hint": "창업자는 이름에 대화와 지식을 찾아볼 수 있는 기록이라는 뜻을 담았다고 설명했습니다.",
+    "explain": "스튜어트 버터필드의 회사는 온라인 게임 《글리치》를 만들며 팀원끼리 연락하는 도구를 썼습니다. 버터필드는 2012년 무렵 게임으로 수익을 내기 어렵다고 봤습니다. 이후 게임을 만들던 팀의 소통 도구가 독립된 서비스로 나왔습니다."
+   },
+   "answerScope": {
+    "kind": "업무용 메신저 서비스",
+    "mustDistinguish": [
+     "마이크로소프트 팀즈 · 디스코드 — 채널은 함께 있으므로 세일즈포스 소유로 가른다"
+    ],
+    "finalAnswers": [
+     "슬랙",
+     "Slack"
+    ]
+   },
+   "purpose": "이 답을 알면 회사에서 채널로 일하는 메신저가 무엇인지 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "게임 《글리치》 개발팀의 소통 도구가 독립 서비스가 됨(버터필드 · 2012)"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q1",
+     "text": "세일즈포스가 2021년부터 소유한 클라우드 기반 업무용 팀 메신저는 무엇일까요?",
+     "why": "소유 연도를 가리면 갈리지 않는다",
+     "direction": "세일즈포스 소유는 남기고 F1 의 주제별 채널을 보탠다",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "창업자는 이름에 대화와 지식을 찾아볼 수 있는 기록이라는 뜻을 담았다고 설명했습니다.",
+     "why": "이름에 담은 뜻은 아는 사람에게만 이어진다",
+     "direction": "F2 의 허들 기능(필요하면 F3 반응)을 쓰는 장면으로. 채널은 질문 몫",
+     "uses": [
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "주제별로 꾸린 대화방인 채널에서 이야기를 나눈다",
+     "scope": {
+      "who": "이 서비스",
+      "limit": "기능 설명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "2022년 3월 음성 대화 기능 '허들'을 내놓았다",
+     "scope": {
+      "who": "이 서비스",
+      "limit": "2022년 도입"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "어떤 메시지에도 이모지로 반응할 수 있다",
+     "scope": {
+      "who": "이 서비스",
+      "limit": "다른 메신저에도 있는 기능"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Slack_(software)&action=raw",
+     "quote": "persistent chat rooms known as \"channels\", which are organized by topic"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Slack_(software)&action=raw",
+     "quote": "In March 2022, Slack introduced a new [[Telephone call|voice conference]] feature known as \"huddles\"."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Slack_(software)&action=raw",
+     "quote": "Users can express their reactions in the form of [[Emoji|emojis]] to any message."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "슬랙",
+     "Slack"
+    ],
+    "paraphrase": [
+     "느슨한",
+     "헐렁한",
+     "빈둥"
+    ],
+    "claims": [
+     "채널을 처음 만든 서비스",
+     "허들은 이 서비스만의 일반명사"
+    ]
+   },
+   "short": [
+    "힌트 단서가 써 본 사람 쪽 기억에 기댄다(허들)"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 9178,
+   "hash": "e811806c144c69e4",
+   "grade": 1,
+   "path": "기술·의학 > 컴퓨터·인터넷 > 네트워크·인터넷",
+   "original": {
+    "question": "구글이 운영하는 이메일 서비스의 이름은 무엇일까요?",
+    "answer": "지메일",
+    "also": [
+     "Gmail",
+     "G메일",
+     "구글 메일"
+    ],
+    "hint": "처음 공개된 날짜는 2004년 4월 1일이었습니다.",
+    "explain": "지메일은 출시 당시 경쟁사보다 훨씬 넉넉한 1기가바이트의 저장 공간을 줬습니다. 이듬해 4월 1일 첫돌을 맞아 그 용량을 두 배인 2기가바이트로 늘렸습니다."
+   },
+   "answerScope": {
+    "kind": "이메일 서비스",
+    "mustDistinguish": [
+     "아웃룩 · 야후 메일 — 2004년 4월 1일 공개, 대화 묶어 보기 · 라벨로 가른다"
+    ],
+    "finalAnswers": [
+     "지메일",
+     "Gmail",
+     "G메일",
+     "구글 메일"
+    ]
+   },
+   "purpose": "이 답을 알면 메일을 대화로 묶고 라벨로 정리하는 방식이 어디서 퍼졌는지 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "question"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [
+    "question"
+   ],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "출시 때 1GB, 이듬해 4월 1일 2GB"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q9",
+     "text": "구글이 운영하는 이메일 서비스의 이름은 무엇일까요?",
+     "why": "질문의 두 낱말을 이으면 인정 답이 된다",
+     "direction": "회사 이름을 빼고 '검색으로 유명한 회사' + F1 만우절 발표 장면으로. 1GB 는 잠근 해설 몫이라 쓰지 않는다",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "처음 공개된 날짜는 2004년 4월 1일이었습니다.",
+     "why": "날짜만으로는 좁혀지지 않는다",
+     "direction": "F3 라벨 정리와 F2 묶어 보기",
+     "uses": [
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "2004년 만우절에 발표돼 장난이 아니냐는 의심을 받았다",
+     "scope": {
+      "who": "이 서비스의 발표",
+      "limit": "2004-04-01 발표 당시"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "여러 번 오간 메일을 한 화면에 묶어 보여 주는 대화 보기를 내세웠고, 경쟁사가 뒤따랐다",
+     "scope": {
+      "who": "초기 웹 화면",
+      "limit": "웹메일 기준"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "흔한 폴더 대신 '라벨'로 메일을 정리한다",
+     "scope": {
+      "who": "이 서비스 화면",
+      "limit": "화면 기능"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=History_of_Gmail&action=raw",
+     "quote": "Owing to the [[April Fool's Day]] release, the company's press release aroused skepticism in the technology world"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Gmail&action=raw",
+     "quote": "grouping several messages between two or more people onto a single page, an approach that was later copied by its competitors."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Gmail&action=raw",
+     "quote": "\"labels\" ([[Tag (metadata)|tags]]) that replace conventional folders"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "지메일",
+     "Gmail",
+     "G메일",
+     "구글",
+     "Google"
+    ],
+    "paraphrase": [
+     "검색 회사 이름에 메일",
+     "G 로 시작하는 메일"
+    ],
+    "claims": [
+     "처음부터 누구나 가입할 수 있었다(초대제였다)"
+    ]
+   },
+   "short": [
+    "질문에서 1GB 를 쓰라는 가름의 보탬 제안은 잠근 해설과 겹쳐 따르지 않았다"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 5781,
+   "hash": "abb301fbf1b74970",
+   "grade": 3,
+   "path": "기술·의학 > 컴퓨터·인터넷 > 프로그래밍 용어",
+   "original": {
+    "question": "1994년 넷스케이프의 루 몬툴리가 웹 통신에 도입한 작은 정보로, 초기에는 쇼핑 장바구니를 구현할 해법이었던 것은 무엇일까요?",
+    "answer": "쿠키",
+    "also": [
+     "HTTP 쿠키",
+     "웹 쿠키",
+     "인터넷 쿠키",
+     "쿠키 파일"
+    ],
+    "hint": "같은 해 나온 '모자이크 넷스케이프' 0.9 베타가 지원했습니다.",
+    "explain": "실험실 밖에서는 넷스케이프 사이트의 재방문 여부를 확인하는 데 처음 쓰였습니다. 1996년 파이낸셜 타임스 기사로 대중에게 알려졌습니다."
+   },
+   "answerScope": {
+    "kind": "웹 브라우저 저장 정보",
+    "mustDistinguish": [
+     "캐시 — 파일 사본을 쌓아 두는 것",
+     "세션 · 로컬 저장소 — 1994년 몬툴리가 들인 것인지로 가른다"
+    ],
+    "finalAnswers": [
+     "쿠키",
+     "HTTP 쿠키",
+     "웹 쿠키",
+     "인터넷 쿠키",
+     "쿠키 파일",
+     "cookie",
+     "브라우저 쿠키"
+    ]
+   },
+   "purpose": "이 답을 알면 사이트가 로그인과 장바구니를 어떻게 기억하는지, 동의 창이 왜 뜨는지 설명할 수 있다",
+   "rewrite": [
+    "question",
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "넷스케이프 사이트 재방문 확인에 첫 사용, 1996년 파이낸셜 타임스 기사"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q1/Q4/Q6",
+     "text": "1994년 넷스케이프의 루 몬툴리가 웹 통신에 도입한 작은 정보로, 초기에는 쇼핑 장바구니를 구현할 해법이었던 것은 무엇일까요?",
+     "why": "이름 · 연도가 앞서고 대표 쓰임이 없다",
+     "direction": "F1 처럼 브라우저에 남아 로그인을 기억한다는 장면을 앞세우고 F2 장바구니를 잇는다. 몬툴리 · 1994는 뒤로",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "같은 해 나온 '모자이크 넷스케이프' 0.9 베타가 지원했습니다.",
+     "why": "브라우저 판 번호는 이어지지 않는다",
+     "direction": "F3 사이트에서 뜨는 동의 창이나 F4 광고 추적 장면",
+     "uses": [
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "로그인 상태를 유지해 방문할 때마다 다시 입력하지 않게 하는 데 쓴다",
+     "scope": {
+      "who": "웹사이트 방문자",
+      "limit": "지속형의 한 쓰임"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "사려는 물건을 기록하는 가상 장바구니를 만들려고 처음 들였다",
+     "scope": {
+      "who": "도입 당시",
+      "limit": "지금 장바구니 내용은 보통 서버에 둔다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "유럽 법은 필수가 아닌 것을 기기에 저장하기 전에 사용자의 동의를 받게 한다",
+     "scope": {
+      "who": "유럽연합을 겨냥한 사이트",
+      "limit": "필수가 아닌 것만"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "hint",
+     "text": "제3자가 심는 것은 방문 기록을 길게 모으는 데 흔히 쓰여 개인정보 걱정거리가 된다",
+     "scope": {
+      "who": "제3자 추적용",
+      "limit": "추적용에 한함"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=HTTP_cookie&action=raw",
+     "quote": "keeping users logged into their accounts on websites, to avoid re-entering login credentials at every visit."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=HTTP_cookie&action=raw",
+     "quote": "originally introduced to provide a way for users to record items they want to purchase"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=HTTP_cookie&action=raw",
+     "quote": "European law requires that all websites targeting [[European Union]] member states gain \"[[informed consent]]\" from users before storing non-essential cookies on their device."
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=HTTP_cookie&action=raw",
+     "quote": "commonly used as ways to compile long-term records of individuals' [[Web browsing history|browsing histories]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "쿠키",
+     "cookie",
+     "과자",
+     "비스킷"
+    ],
+    "paraphrase": [
+     "바삭한 간식",
+     "오븐에 구운"
+    ],
+    "claims": [
+     "개인 정보를 모두 담는다",
+     "바이러스다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 394,
+   "hash": "efe9f851613c4b52",
+   "grade": 1,
+   "path": "기술·의학 > 컴퓨터·인터넷 > 네트워크·인터넷",
+   "original": {
+    "question": "IEEE 802.11 표준에 바탕을 두고, 공유기에 선 없이 기기를 연결하는 무선 네트워크 기술은 무엇일까요?",
+    "answer": "와이파이",
+    "also": [
+     "Wi-Fi",
+     "WiFi"
+    ],
+    "hint": "이 이름은 무선통신 업계 단체인 얼라이언스의 상표입니다.",
+    "explain": "와이파이라는 이름은 인터브랜드가 지었습니다. ‘Hi-Fi’와 비슷하게 들린다는 점도 고려해 골랐습니다."
+   },
+   "answerScope": {
+    "kind": "무선 네트워크 기술",
+    "mustDistinguish": [
+     "블루투스 — 공유기를 거치는 802.11 인지로 가른다",
+     "이동통신(LTE · 5G)"
+    ],
+    "finalAnswers": [
+     "와이파이",
+     "Wi-Fi",
+     "WiFi"
+    ]
+   },
+   "purpose": "이 답을 알면 카페나 집에서 공유기에 붙는 연결을 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "IEEE 802.11, 공유기에 선 없이 연결"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "인터브랜드가 지은 이름, Hi-Fi 와 비슷한 소리"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "이 이름은 무선통신 업계 단체인 얼라이언스의 상표입니다.",
+     "why": "상표 주인은 이름으로 이어지지 않는다",
+     "direction": "F1 카페 · 호텔에서 손님에게 내주는 접속 장면, F2 목록에서 망 이름을 고르는 장면",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "공항 · 호텔 · 식당 같은 곳이 손님을 끌려고 무료나 유료 접속 지점을 내놓는다",
+     "scope": {
+      "who": "업소와 공공장소",
+      "limit": "흔한 사례(전부 아님)"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "망마다 SSID 라는 식별 이름이 있어 그 이름으로 망을 가린다",
+     "scope": {
+      "who": "접속 망",
+      "limit": "기술 구조"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Wi-Fi&action=raw",
+     "quote": "such as airports, hotels, and restaurants, often provide free or paid-use hotspots to attract customers"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Wi-Fi&action=raw",
+     "quote": "Each service set has an associated identifier, a 32-byte service set identifier (SSID), which identifies the network."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "와이",
+     "파이",
+     "Wi",
+     "Fi"
+    ],
+    "paraphrase": [
+     "무선 충실도",
+     "하이파이"
+    ],
+    "claims": [
+     "Wireless Fidelity 의 줄임말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6212,
+   "hash": "92b505dd06498843",
+   "grade": 2,
+   "path": "기술·의학 > 컴퓨터·인터넷 > 소프트웨어·운영체제",
+   "original": {
+    "question": "구글이 인수해 여러 제조사의 스마트폰에 쓰이게 된 운영체제로, 아이폰과 경쟁하는 것은 무엇일까요?",
+    "answer": "안드로이드",
+    "also": [
+     "Android",
+     "안드로이드 OS",
+     "Android OS",
+     "구글 안드로이드"
+    ],
+    "hint": "개발 회사는 처음 디지털카메라용 운영체제를 만들려다가 휴대전화로 방향을 바꿨습니다.",
+    "explain": "처음 시판된 탑재 스마트폰은 2008년 발표한 HTC 드림, 즉 T-모바일 G1입니다."
+   },
+   "answerScope": {
+    "kind": "스마트폰 운영체제",
+    "mustDistinguish": [
+     "iOS — 아이폰 것",
+     "타이젠 · 윈도 모바일 — 구글 인수로 가른다"
+    ],
+    "finalAnswers": [
+     "안드로이드",
+     "Android",
+     "안드로이드 OS",
+     "Android OS",
+     "구글 안드로이드",
+     "안드로이드 운영체제"
+    ]
+   },
+   "purpose": "이 답을 알면 아이폰이 아닌 여러 회사 스마트폰이 왜 비슷하게 움직이는지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "구글이 인수, 여러 제조사 스마트폰, 아이폰과 경쟁"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "첫 시판 스마트폰 HTC 드림(T-모바일 G1) 2008"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "개발 회사는 처음 디지털카메라용 운영체제를 만들려다가 휴대전화로 방향을 바꿨습니다.",
+     "why": "개발사 방향 전환은 이름으로 이어지지 않는다",
+     "direction": "F1 초록 마스코트와 F2 디저트 판 이름(컵케이크 · 킷캣 · 오레오)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "마스코트는 초록색 로봇이다",
+     "scope": {
+      "who": "이 운영체제",
+      "limit": "마스코트"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "1.5 컵케이크부터 9 파이까지 판마다 디저트 이름을 붙였고 10부터는 숫자만 쓴다",
+     "scope": {
+      "who": "공개 판 이름",
+      "limit": "1.5 ~ 9 까지"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Android_(operating_system)&action=raw",
+     "quote": "The mascot of Android is a green [[Android (robot)|android robot]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Android_version_history&action=raw",
+     "quote": "a theme used for all releases until [[Android 9 Pie|Android Pie]], with [[Android 10]] and later using a number-only system."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "안드로이드",
+     "Android"
+    ],
+    "paraphrase": [
+     "인조인간",
+     "사람 모양 로봇"
+    ],
+    "claims": [
+     "지금도 판마다 디저트 이름을 붙인다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6885,
+   "hash": "89d9749f11828c07",
+   "grade": 1,
+   "path": "기술·의학 > 컴퓨터·인터넷 > 소프트웨어·운영체제",
+   "original": {
+    "question": "윈도가 치명적인 오류로 멈출 때 나타나며, '중지 오류'와 찡그린 얼굴로 익숙해진 오류 화면을 흔히 무엇이라 할까요?",
+    "answer": "블루스크린",
+    "also": [
+     "죽음의 블루스크린",
+     "BSOD",
+     "블루스크린 오브 데스",
+     "파란 화면",
+     "죽음의 파란 화면",
+     "Blue Screen",
+     "Blue Screen of Death"
+    ],
+    "hint": "오류 코드를 표시하고 컴퓨터가 다시 시작되기도 합니다.",
+    "explain": "마이크로소프트는 2025년 여름 윈도 11 24H2 기기에 간소화된 검은색 오류 화면을 도입한다고 발표했습니다. 24H2 최초 출시 때와는 시점이 다릅니다."
+   },
+   "answerScope": {
+    "kind": "윈도 오류 화면",
+    "mustDistinguish": [
+     "검은 화면(부팅 실패 등) — 중지 오류 화면인지로 가른다",
+     "응용 프로그램 오류 창"
+    ],
+    "finalAnswers": [
+     "블루스크린",
+     "죽음의 블루스크린",
+     "BSOD",
+     "블루스크린 오브 데스",
+     "파란 화면",
+     "죽음의 파란 화면",
+     "Blue Screen",
+     "Blue Screen of Death"
+    ]
+   },
+   "purpose": "이 답을 알면 컴퓨터가 갑자기 멈춰 오류 화면이 뜰 때 무슨 상황인지 이해할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "윈도 치명적 오류, 중지 오류, 찡그린 얼굴"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "오류 코드를 표시하고 컴퓨터가 다시 시작되기도 합니다.",
+     "why": "질문에 오류 코드 · 재시작만 덧붙였다",
+     "direction": "F1 · F2 의 공개 시연 장면(색은 말하지 않음)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3/voice",
+     "text": "마이크로소프트는 2025년 여름 윈도 11 24H2 기기에 간소화된 검은색 오류 화면을 도입한다고 발표했습니다. 24H2 최초 출시 때와는 시점이 다릅니다.",
+     "why": "검정 화면 도입 시점이 본론보다 길고 편집 메모 같은 문장",
+     "direction": "F3 · F4 로 무엇을 위한 화면인지 먼저, F5 는 한 문장으로. 24H2 시점 비교 문장은 버린다",
+     "uses": [
+      "F3",
+      "F4",
+      "F5"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "1998년 컴덱스에서 윈도 98을 시연하던 중 스캐너를 꽂자 시스템이 멈추며 이 화면이 떴다",
+     "scope": {
+      "who": "빌 게이츠가 참여한 공개 시연",
+      "limit": "한 번의 사건"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "게이츠는 그 자리에서 아직 윈도 98을 출시하지 않은 이유를 보여 준 셈이라는 취지로 농담했다",
+     "scope": {
+      "who": "빌 게이츠",
+      "limit": "그 시연의 말"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "운영체제가 더는 안전하게 작동할 수 없는 상태에 이르렀을 때 띄운다",
+     "scope": {
+      "who": "윈도의 중지 오류",
+      "limit": "윈도"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "중지 오류가 나면 기본 설정으로 메모리 덤프 파일을 남겨 나중에 원인을 분석할 수 있다",
+     "scope": {
+      "who": "윈도",
+      "limit": "기본 설정 · 부팅 실패 일부는 안 남음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "2025년 마이크로소프트는 윈도 11 24H2 에서 이 화면 색을 검정으로 바꾸겠다고 발표했다",
+     "scope": {
+      "who": "윈도 11 24H2",
+      "limit": "2025-06 발표"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S5"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Windows_98&action=raw",
+     "quote": "USB scanner in, the operating system crashed, displaying a [[Blue Screen of Death]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Windows_98&action=raw",
+     "quote": "Bill Gates remarked after derisive applause and cheering from the audience, \"That must be why we're not shipping Windows 98 yet.\""
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Blue_screen_of_death&action=raw",
+     "quote": "in which the operating system reaches a critical condition where it can no longer operate safely."
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Blue_screen_of_death&action=raw",
+     "quote": "By default, Windows will create a [[memory dump]] file when a stop error occurs."
+    },
+    {
+     "id": "S5",
+     "url": "https://en.wikipedia.org/w/index.php?title=Blue_screen_of_death&action=raw",
+     "quote": "On June 26, 2025, Microsoft announced that the color of the BSoD would be officially changed to black"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "블루",
+     "파란",
+     "푸른",
+     "청색",
+     "Blue",
+     "BSOD"
+    ],
+    "paraphrase": [
+     "하늘색 화면"
+    ],
+    "claims": [
+     "이 화면이 뜨면 부품이 고장 난 것",
+     "24H2 최초 출시부터 검정이었다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 10039,
+   "hash": "a3c3321847ff7d6e",
+   "grade": 3,
+   "path": "기술·의학 > 컴퓨터·인터넷 > 정보 보안",
+   "original": {
+    "question": "악성 코드에 감염된 뒤 외부에서 한꺼번에 조종되는 여러 기기의 집단을 무엇이라고 할까요?",
+    "answer": "봇넷",
+    "also": [
+     "좀비 네트워크",
+     "좀비 PC 네트워크",
+     "좀비 컴퓨터 네트워크"
+    ],
+    "hint": "소유자가 평소와 다른 동작을 알아차리지 못하는 경우가 많습니다.",
+    "explain": "봇넷이라는 이름은 영어로 로봇을 뜻하는 ‘robot’과 연결망을 뜻하는 ‘network’를 합쳐 만들었습니다. 감염된 기기 여러 대가 한데 묶여 스팸 메일을 퍼뜨리는 데 쓰이기도 합니다."
+   },
+   "answerScope": {
+    "kind": "조종당하는 감염 기기의 무리",
+    "mustDistinguish": [
+     "웜 · 트로이 목마 — 프로그램이 아니라 조종받는 기기 집단",
+     "디도스 — 그 집단으로 하는 공격"
+    ],
+    "finalAnswers": [
+     "봇넷",
+     "좀비 네트워크",
+     "좀비 PC 네트워크",
+     "좀비 컴퓨터 네트워크",
+     "botnet"
+    ]
+   },
+   "purpose": "이 답을 알면 대량 접속 공격이 수많은 남의 기기에서 온다는 것을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "감염돼 외부에서 한꺼번에 조종되는 여러 기기의 집단"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "robot + network, 스팸 메일"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "소유자가 평소와 다른 동작을 알아차리지 못하는 경우가 많습니다.",
+     "why": "주인이 모른다는 특징은 모든 감염에 맞는다",
+     "direction": "F1 · F2 로 디도스 공격에 동원되는 장면(미라이, 공유기 · 카메라)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "한꺼번에 접속을 몰아 서비스를 마비시키는 디도스 공격에 쓰인다",
+     "scope": {
+      "who": "이런 집단",
+      "limit": "쓰임 가운데 하나"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "2016년 10월 미라이는 사물인터넷 기기를 대량 감염시켜 DNS 업체 Dyn 을 디도스 공격하는 데 쓰였다",
+     "scope": {
+      "who": "미라이 감염 기기",
+      "limit": "한 사건"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Botnet&action=raw",
+     "quote": "can be used to perform [[distributed denial-of-service attack|distributed denial-of-service]] (DDoS) attacks"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Mirai_(malware)&action=raw",
+     "quote": "On 21 October 2016, multiple major DDoS attacks in [[DNS]] services of DNS service provider [[Dyn (company)|Dyn]] occurred using Mirai malware"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "봇",
+     "좀비",
+     "bot",
+     "로봇"
+    ],
+    "paraphrase": [
+     "되살아난 시체",
+     "로봇 연결망"
+    ],
+    "claims": [
+     "감염되면 모두 디도스에 쓰인다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 8780,
+   "hash": "737a603796e3c681",
+   "grade": 3,
+   "path": "기술·의학 > 컴퓨터·인터넷 > 프로그래밍 용어",
+   "original": {
+    "question": "코드가 하는 일을 일상 언어로 한 단계씩 설명하면서 오류를 찾는 방법은 무엇일까요?",
+    "answer": "고무 오리 디버깅",
+    "also": [
+     "러버덕 디버깅"
+    ],
+    "hint": "말로 풀어도 되고 글로 적어도 됩니다.",
+    "explain": "연구 조교 그레그 퓨는 자신이 짠 코드를 설명할 상대를 들고 다녔습니다. 그의 설명을 듣던 고무 오리가 디버깅 기법에 이름을 남겼죠."
+   },
+   "answerScope": {
+    "kind": "디버깅 기법",
+    "mustDistinguish": [
+     "코드 워크스루 · 리뷰 — 대답 없는 물건에게 혼자 설명하는지로 가른다"
+    ],
+    "finalAnswers": [
+     "고무 오리 디버깅",
+     "러버덕 디버깅",
+     "러버 더킹",
+     "rubber duck debugging",
+     "rubberducking"
+    ]
+   },
+   "purpose": "이 답을 알면 막힌 문제를 남에게 설명하듯 풀어 보는 방법을 쓸 수 있다",
+   "rewrite": [
+    "hint",
+    "explain",
+    "question"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q1",
+     "text": "코드가 하는 일을 일상 언어로 한 단계씩 설명하면서 오류를 찾는 방법은 무엇일까요?",
+     "why": "누구에게 설명하는지가 없다",
+     "direction": "F1 · F3 로 대답 없는 물건을 앞에 두고 혼자 설명한다는 장면",
+     "uses": [
+      "F1",
+      "F3"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "말로 풀어도 되고 글로 적어도 됩니다.",
+     "why": "말이든 글이든은 질문의 되풀이",
+     "direction": "F4 곰 인형도 대신 앉힐 수 있다는 점, 또는 F2 책 일화. 질문이 쓴 '대답 없는'은 되풀이하지 않는다",
+     "uses": [
+      "F2",
+      "F4"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "연구 조교 그레그 퓨는 자신이 짠 코드를 설명할 상대를 들고 다녔습니다. 그의 설명을 듣던 고무 오리가 디버깅 기법에 이름을 남겼죠.",
+     "why": "'상대를 들고 다녔다'가 어색하다",
+     "direction": "고무 오리를 들고 다니며 그것에게 설명했다는 일화로(F5). 원문 뜻은 유지",
+     "uses": [
+      "F5"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "프로그래머가 말 못 하는 물건에게 코드를 한 단계씩 설명해 실수를 드러낸다",
+     "scope": {
+      "who": "프로그래머",
+      "limit": "말 · 글 모두"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "이름은 책 《실용주의 프로그래머》에 실린 일화에서 왔다",
+     "scope": {
+      "who": "이 기법의 이름",
+      "limit": "책의 일화"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "듣는 쪽은 한마디도 할 필요가 없다. 단계별로 설명하는 것만으로 문제가 드러나곤 한다",
+     "scope": {
+      "who": "설명하는 사람",
+      "limit": "자주(항상 아님)"
+     },
+     "certainty": "claim",
+     "causal": "설명하는 행위만으로 문제가 드러나곤 한다",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "hint",
+     "text": "곰 인형 같은 다른 물건이나 반려동물을 상대로 삼는 변형도 있다",
+     "scope": {
+      "who": "변형",
+      "limit": "곰 인형이 특히 흔하다고 적음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "연구 조교 그레그 퓨가 설명할 상대로 고무 오리를 들고 다녔다는 데서 왔다",
+     "scope": {
+      "who": "그레그 퓨",
+      "limit": "책의 일화"
+     },
+     "certainty": "legend",
+     "causal": "없음",
+     "sourceId": "S5"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Rubber_duck_debugging&action=raw",
+     "quote": "wherein a [[programmer]] explains their code, step by step, in [[natural language]]—either aloud or in writing—to reveal mistakes and misunderstandings."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Rubber_duck_debugging&action=raw",
+     "quote": "The name is a reference to an anecdote told in ''[[The Pragmatic Programmer]]''"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Rubber_duck_debugging&action=raw",
+     "quote": "does not \"need to say a word; the simple act of explaining, step by step, what the code is supposed to do often causes the problem to leap off the screen"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Rubber_duck_debugging&action=raw",
+     "quote": "Variations of the practice use other objects or even pets; [[teddy bears]] are especially common."
+    },
+    {
+     "id": "S5",
+     "url": "https://en.wikipedia.org/w/index.php?title=Rubber_duck_debugging&action=raw",
+     "quote": "The term referred to a [[research assistant]], Greg Pugh, who carried around a [[rubber duck]] to which he could address such explanations."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "오리",
+     "러버",
+     "덕",
+     "더킹",
+     "duck",
+     "rubber"
+    ],
+    "paraphrase": [
+     "욕조 장난감",
+     "꽥꽥",
+     "고무로 만든 새"
+    ],
+    "claims": [
+     "이 방법이면 언제나 버그를 찾는다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9610,
+   "hash": "c5a85fe914f08a11",
+   "grade": 1,
+   "path": "기술·의학 > 컴퓨터·인터넷 > 소프트웨어·운영체제",
+   "original": {
+    "question": "컴퓨터를 쓰지 않을 때 모니터에 움직이는 그림을 띄워 한 자리에 자국이 남는 일을 줄이는 기능은 무엇일까요?",
+    "answer": "화면 보호기",
+    "also": [
+     "스크린세이버",
+     "화면 보호 프로그램"
+    ],
+    "hint": "‘조니 캐스터웨이’라는 예는 몇 달에 걸쳐 코믹한 애니메이션 이야기를 보여 줬습니다.",
+    "explain": "화면 보호기는 모니터 한 곳만 오래 밝게 켜지는 일을 막으려는 기능이었습니다. 움직이는 그림을 띄우면 밝은 부분이 계속 달라지기 때문입니다. LCD 시기에는 본래 용도가 줄었지만 OLED가 등장하며 번인을 막는 역할을 다시 하게 됐다는 설명이 있습니다."
+   },
+   "answerScope": {
+    "kind": "컴퓨터 기능(소프트웨어)",
+    "mustDistinguish": [
+     "절전 모드 · 화면 끄기 — 움직이는 그림을 띄우는지로 가른다",
+     "배경 화면"
+    ],
+    "finalAnswers": [
+     "화면 보호기",
+     "스크린세이버",
+     "화면 보호 프로그램",
+     "screensaver"
+    ]
+   },
+   "purpose": "이 답을 알면 자리를 비우면 뜨는 움직이는 화면이 왜 생겼는지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "쓰지 않을 때 움직이는 그림을 띄워 자국을 줄임"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "한 곳만 밝게 켜지는 것 방지, LCD 와 OLED"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story/voice",
+     "text": "‘조니 캐스터웨이’라는 예는 몇 달에 걸쳐 코믹한 애니메이션 이야기를 보여 줬습니다.",
+     "why": "모르는 예시와 번역 투",
+     "direction": "F1 날개 달린 토스터 장면, F2 돌아올 때 비밀번호",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "애프터 다크의 대표작은 새 날개를 단 토스터들이 식빵과 함께 화면을 날아다니는 것이었다",
+     "scope": {
+      "who": "애프터 다크(1989 매킨토시, 1991 윈도)",
+      "limit": "그 제품의 한 모듈"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "자리를 비웠을 때 켜지므로, 다시 쓰려면 비밀번호를 묻게 설정하기도 한다",
+     "scope": {
+      "who": "일부 제품",
+      "limit": "일부만"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=After_Dark_(software)&action=raw",
+     "quote": "featured 1940s-style chrome [[toaster]]s sporting bird-like wings, flying across the screen with pieces of toast."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Screensaver&action=raw",
+     "quote": "some screensavers ask users for a [[password]] before relinquishing control of the screen for normal computer use."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "보호",
+     "스크린",
+     "세이버",
+     "screen",
+     "saver"
+    ],
+    "paraphrase": [
+     "화면을 지켜 주는",
+     "화면 지킴이"
+    ],
+    "claims": [
+     "지금 모든 모니터에 꼭 필요하다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12956,
+   "hash": "9529615204c5fb8c",
+   "grade": 3,
+   "path": "기술·의학 > 컴퓨터·인터넷 > 정보 보안",
+   "original": {
+    "question": "중요한 컴퓨터망을 인터넷 같은 외부망에서 물리적으로 떼어 두는 보안 방법은 무엇일까요?",
+    "answer": "에어 갭",
+    "also": [
+     "망 분리(물리적)",
+     "물리적 망 분리"
+    ],
+    "hint": "복권 추첨 장비를 외부와 연결하지 않는 데도 쓰입니다.",
+    "explain": "에어 갭으로 분리된 시스템에 자료를 들여보내려면 USB 같은 매체에 담아 직접 옮겨야 합니다. 악성코드 스턱스넷은 이동식 매체를 거쳐 이렇게 분리된 시스템까지 감염시키도록 만들어졌습니다."
+   },
+   "answerScope": {
+    "kind": "망 보안 방법",
+    "mustDistinguish": [
+     "방화벽 — 연결한 채 거르는 것",
+     "논리적 망 분리 · VPN — 선이 아예 없는지로 가른다"
+    ],
+    "finalAnswers": [
+     "에어 갭",
+     "물리적 망 분리",
+     "air gap"
+    ]
+   },
+   "purpose": "이 답을 알면 중요한 시설의 컴퓨터가 왜 인터넷에 선을 잇지 않는지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "외부망에서 물리적으로 떼어 두는 보안 방법"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "USB 로 직접 옮김, 스턱스넷"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story/broad",
+     "text": "복권 추첨 장비를 외부와 연결하지 않는 데도 쓰입니다.",
+     "why": "복권 장비는 이름으로 안 이어지고 망 분리 전반에 맞는다",
+     "direction": "F1 · F3 로 같은 이름이 배관의 역류 방지에도 쓰인다는 길. 뜻(빈 곳)은 풀지 않는다. 약하면 F2 를 덧붙임",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "같은 이름이 배관에서 수질을 지키려는 장치에도 쓰이며, 컴퓨터 쪽은 거기에 빗댄 것이다",
+     "scope": {
+      "who": "배관 용어",
+      "limit": "수돗물 역류 방지"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "원자력 발전소 제어나 의료 장비 같은 생명 직결 시스템이 쓰는 곳으로 꼽힌다",
+     "scope": {
+      "who": "중요 시스템",
+      "limit": "예시"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "식기세척기 배수 쪽 장치는 싱크 물이 거꾸로 들어오지 못하게 한다",
+     "scope": {
+      "who": "가정 배관의 식기세척기 장치",
+      "limit": "주로 그 배관 방식이 쓰이는 곳"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Air_gap_(networking)&action=raw",
+     "quote": "analogous to the [[air gap (plumbing)|air gap]] used in plumbing to maintain water quality."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Air_gap_(networking)&action=raw",
+     "quote": "** Controls of [[nuclear power plants]];"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Air_gap_(plumbing)&action=raw",
+     "quote": "prevents drain water from the sink from backing up into the dishwasher, possibly contaminating dishes."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "에어",
+     "갭",
+     "air",
+     "gap",
+     "공기"
+    ],
+    "paraphrase": [
+     "빈 틈",
+     "틈새",
+     "간격을 둔"
+    ],
+    "claims": [
+     "절대 뚫리지 않는다"
+    ]
+   },
+   "short": [
+    "배관 단서는 한국에서 낯설 수 있다 — 원문(복권 장비)보다 낫지 않다고 보면 need 로"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 10043,
+   "hash": "7bd950a9425fee66",
+   "grade": 3,
+   "path": "기술·의학 > 컴퓨터·인터넷 > 네트워크·인터넷",
+   "original": {
+    "question": "미국의 프로그래머 브램 코언이 개발한 개인 간 파일 공유 통신 규약은 무엇일까요?",
+    "answer": "비트토렌트",
+    "also": [
+     "토렌트",
+     "BT"
+    ],
+    "hint": "2001년 4월에 개발에 착수했습니다.",
+    "explain": "비트토렌트 규약으로 파일을 주고받으려면 이를 구현한 프로그램이 필요합니다. 코언은 그 첫 프로그램을 파이썬으로 만들었습니다."
+   },
+   "answerScope": {
+    "kind": "파일 공유 통신 규약",
+    "mustDistinguish": [
+     "냅스터 · 당나귀(eDonkey) · 그누텔라 — 조각 주고받기 · 브램 코언으로 가른다"
+    ],
+    "finalAnswers": [
+     "비트토렌트",
+     "토렌트",
+     "BT",
+     "BitTorrent"
+    ]
+   },
+   "purpose": "이 답을 알면 받는 사람이 많을수록 함께 나눠 올리는 방식을 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "구현 프로그램이 필요, 첫 프로그램은 파이썬"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q1+Q3",
+     "text": "미국의 프로그래머 브램 코언이 개발한 개인 간 파일 공유 통신 규약은 무엇일까요?",
+     "why": "개발자를 가리면 갈래만 남는다",
+     "direction": "F1 의 조각 나눠 서로 주고받기를 보탠다",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "2001년 4월에 개발에 착수했습니다.",
+     "why": "착수 시기만으로는 좁혀지지 않는다",
+     "direction": "F2 의 '시드' 용어(필요하면 F3)",
+     "uses": [
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "파일을 조각으로 나누고, 조각을 받은 사람이 곧 다른 사람에게 그 조각을 주는 공급원이 된다",
+     "scope": {
+      "who": "참여자",
+      "limit": "규약의 동작"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "파일을 나눠 주는 쪽을 '시드'라 부르고, 다 받은 사람도 시드가 될 수 있다",
+     "scope": {
+      "who": "참여자",
+      "limit": "용어"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "받는 사람들이 모인 무리(스웜)에 들어가 동시에 올리고 받는다",
+     "scope": {
+      "who": "참여자",
+      "limit": "용어"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=BitTorrent&action=raw",
+     "quote": "As each peer receives a new piece of the file, it becomes a source (of that piece) for other peers"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=BitTorrent&action=raw",
+     "quote": "Once a peer completed a download of the complete file, it could in turn function as a seed."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=BitTorrent&action=raw",
+     "quote": "allows users to join a \"swarm\" of hosts to upload and download from each other simultaneously."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "토렌트",
+     "비트",
+     "torrent",
+     "BT"
+    ],
+    "paraphrase": [
+     "급류",
+     "세찬 물살"
+    ],
+    "claims": [
+     "불법 파일 전용"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 4059,
+   "hash": "db851a0b8fec52f2",
+   "grade": 2,
+   "path": "문화·예술 > 만화·웹툰 > 일본 만화",
+   "original": {
+    "question": "‘진격의 거인’에서 ‘인류 최강의 병사’로 불리며 조사병단의 정예 분대를 이끄는 병장은 누구일까요?",
+    "answer": "리바이",
+    "also": [
+     "리바이 아커만",
+     "리바이 병장",
+     "리바이 애커먼"
+    ],
+    "hint": "엘빈과의 약속대로 짐승 거인 지크를 죽이는 인물입니다.",
+    "explain": "작가 이사야마는 로어셰크의 지저분함과 대비되도록 리바이에게 청결에 대한 집착을 주었습니다."
+   },
+   "answerScope": {
+    "kind": "만화 등장인물",
+    "mustDistinguish": [
+     "엘빈 · 미카사 — 병장 · 인류 최강으로 가른다"
+    ],
+    "finalAnswers": [
+     "리바이",
+     "리바이 아커만",
+     "리바이 병장",
+     "리바이 애커먼"
+    ]
+   },
+   "purpose": "이 답을 알면 조사병단에서 가장 센 병사가 어떤 인물인지 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "진격의 거인, 인류 최강의 병사, 조사병단 정예 분대 병장"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "엘빈과의 약속대로 지크를 죽임"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "작가 이사야마는 로어셰크의 지저분함과 대비되도록 리바이에게 청결에 대한 집착을 주었습니다.",
+     "why": "설명 없는 로어셰크와 작가 뒷이야기뿐",
+     "direction": "F1 · F2 의 도둑 출신 입단 사연을 중심으로, F3 는 덤",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "원래 도둑 무리의 일원으로, 입체기동장치를 써서 일을 벌였다",
+     "scope": {
+      "who": "이 인물",
+      "limit": "과거(외전 《후회 없는 선택》 줄거리)"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "엘빈이 조사병단에 들어오면 죄를 지워 주겠다고 제안해 입단했다",
+     "scope": {
+      "who": "이 인물",
+      "limit": "입단 계기"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "동료에게 결벽증 비슷하다는 말을 들을 만큼 청결에 집착한다",
+     "scope": {
+      "who": "이 인물",
+      "limit": "작품 속 평"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Levi_Ackerman&action=raw",
+     "quote": "Levi was part of a band of thieves alongside his partner Furlan Church, who would use maneuver gear"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Levi_Ackerman&action=raw",
+     "quote": "offers to clear Levi and the others of their crimes in exchange for joining the Survey Corps."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Levi_Ackerman&action=raw",
+     "quote": "Hange remarks that he is a bit of a \"clean freak\"."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "리바이",
+     "애커먼",
+     "아커만"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "입체기동장치를 누구에게 배웠는지"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 11623,
+   "hash": "aa7d4c1069b11b37",
+   "grade": 2,
+   "path": "문화·예술 > 만화·웹툰 > 한국 만화·웹툰",
+   "original": {
+    "question": "카카오페이지에서 한 편을 본 뒤 일정 시간이 지나면 다음 편을 결제 없이 열어 볼 수 있게 한 서비스는 무엇일까요?",
+    "answer": "기다리면 무료",
+    "also": [
+     "기다무"
+    ],
+    "hint": "시간이 지나면 플레이에 쓸 아이템을 주는 모바일게임 방식에서 착안했다고 알려져 있습니다.",
+    "explain": "‘기다리면 무료’는 카카오페이지의 급성장 비결로 꼽혔습니다. 이 방식이 중국 현지 플랫폼에도 들어가면서 국내 콘텐츠 플랫폼의 유료 모델이 현지에 도입된 첫 사례가 됐습니다."
+   },
+   "answerScope": {
+    "kind": "웹툰 · 웹소설 유료 모델 이름",
+    "mustDistinguish": [
+     "대여권 · 미리보기 결제 — 시간이 지나면 다음 편이 열리는지로 가른다"
+    ],
+    "finalAnswers": [
+     "기다리면 무료",
+     "기다무"
+    ]
+   },
+   "purpose": "이 답을 알면 웹툰 앱에서 시간이 지나 다음 편이 열리는 방식을 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "카카오페이지, 한 편 본 뒤 일정 시간이 지나면 다음 편을 결제 없이"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "급성장 비결, 중국 플랫폼 도입 첫 사례"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "시간이 지나면 플레이에 쓸 아이템을 주는 모바일게임 방식에서 착안했다고 알려져 있습니다.",
+     "why": "착안 유래는 이름으로 안 이어진다(한쪽 눈)",
+     "direction": "F1 처럼 사람마다 따로 흐르는 시계 장면. 원문보다 낫지 않으면 원문을 둔다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "작품을 구독한 시점에 따라 이용자마다 다른 시간이 따로 적용된다",
+     "scope": {
+      "who": "이 서비스 이용자",
+      "limit": "카카오 보도자료 기준"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "일본에서는 픽코마에 들어가, 낯선 방식이었지만 적용 작품의 이용자와 매출이 늘었다",
+     "scope": {
+      "who": "픽코마",
+      "limit": "일본 · 보도자료 당시"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://www.kakaocorp.com/page/detail/8383",
+     "quote": "작품 구독 시점에 따라 이용자 개개인에게 각각 다른 시간이 개인 맞춤형으로 적용된다."
+    },
+    {
+     "id": "S2",
+     "url": "https://www.kakaocorp.com/page/detail/8383",
+     "quote": "일본에서는 생소한 방식이지만 기다리면 무료를 적용한 작품의 이용자 수와 매출이 증가하고"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "기다",
+     "무료",
+     "기다무"
+    ],
+    "paraphrase": [
+     "참으면 공짜",
+     "시간이 지나면 공짜"
+    ],
+    "claims": [
+     "세계 최초"
+    ]
+   },
+   "short": [
+    "힌트: 답이 방식을 그대로 옮긴 말이라 새 길이 거의 없다 — 원문을 두는 것도 좋은 결과"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 9000,
+   "hash": "77cd18e82af5610b",
+   "grade": 2,
+   "path": "문화·예술 > 세계 문학 > 19세기 소설",
+   "original": {
+    "question": "마크 트웨인이 1876년에 발표한 소설로 미시시피강가에서 자라는 소년이 주인공인 작품은 무엇일까요?",
+    "answer": "톰 소여의 모험",
+    "also": [
+     "The Adventures of Tom Sawyer"
+    ],
+    "hint": "폴리 이모가 개구쟁이 조카에게 울타리를 칠하라고 시키는 장면이 나옵니다.",
+    "explain": "톰이 사는 마을은 소설에서 상트페테르부르크라고 불립니다. 마크 트웨인이 소년 시절을 보낸 미주리주 한니발이 이 마을의 바탕이 됐습니다."
+   },
+   "answerScope": {
+    "kind": "미국 소설 작품",
+    "mustDistinguish": [
+     "허클베리 핀의 모험 — 1876년 · 톰이 주인공인지로 가른다"
+    ],
+    "finalAnswers": [
+     "톰 소여의 모험",
+     "The Adventures of Tom Sawyer"
+    ]
+   },
+   "purpose": "이 답을 알면 마크 트웨인의 고향 경험이 담긴 소년 소설을 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "마크 트웨인 1876년 소설, 미시시피강가 소년 주인공"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "폴리 이모와 울타리 칠하기"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "톰이 사는 마을은 소설에서 상트페테르부르크라고 불립니다. 마크 트웨인이 소년 시절을 보낸 미주리주 한니발이 이 마을의 바탕이 됐습니다.",
+     "why": "러시아 도시 표기처럼 적었다(한쪽 눈)",
+     "direction": "F1 로 '세인트피터즈버그'라고만 고치고 나머지는 원문 유지",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "톰이 사는 마을은 세인트피터즈버그(St. Petersburg)이며, 트웨인이 소년 시절 살던 미주리주 한니발이 바탕이다",
+     "scope": {
+      "who": "소설 속 마을",
+      "limit": "가상의 마을"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "톰과 베키는 동굴에서 길을 잃고 며칠을 헤맨다",
+     "scope": {
+      "who": "작품 속 사건",
+      "limit": "줄거리"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=The_Adventures_of_Tom_Sawyer&action=raw",
+     "quote": "Petersburg, which is based on [[Hannibal, Missouri]], where Twain lived as a boy."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=The_Adventures_of_Tom_Sawyer&action=raw",
+     "quote": "Tom and Becky become lost and wander in the cave for days"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "톰",
+     "소여"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "마을이 실제 지명 그대로"
+    ]
+   },
+   "short": []
+  }
+ ]
+}
