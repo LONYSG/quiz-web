@@ -1,0 +1,3251 @@
+{
+ "rev": "r4",
+ "batch": "review-07-2",
+ "cards": [
+  {
+   "id": 7190,
+   "newIs": {
+    "hint": "Y",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 7190,
+    "hash": "489c615bff2f04f8",
+    "grade": 3,
+    "path": "자연과학 > 천문·우주 > 은하·우주론",
+    "original": {
+     "question": "우주의 팽창을 점점 빠르게 하며, 관측 가능한 우주 전체 질량·에너지의 약 68%를 차지하는 성분은 무엇일까요?",
+     "answer": "암흑 에너지",
+     "also": [
+      "다크 에너지"
+     ],
+     "hint": "1998년 초신성 관측으로 그 존재의 첫 직접 증거가 드러났습니다.",
+     "explain": "가속 팽창 발견에 기여한 펄머터·슈미트·리스는 2011년 노벨 물리학상을 받았습니다. 이 성분의 이름은 우주론자 마이클 터너가 만들었습니다."
+    },
+    "answerScope": {
+     "kind": "우주 성분의 이름",
+     "mustDistinguish": [
+      "암흑물질 — 끌어당기는 중력 효과로 드러남. 이 답은 팽창을 가속",
+      "진공 에너지 · 우주 상수 — 이 답의 후보 설명이지 질문이 묻는 성분 이름이 아님"
+     ],
+     "finalAnswers": [
+      "암흑 에너지",
+      "다크 에너지"
+     ]
+    },
+    "purpose": "이 답을 알면 우주 팽창이 점점 빨라지는 까닭을 무엇의 몫으로 돌리는지 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "팽창을 점점 빠르게 함 · 관측 가능한 우주의 약 68%"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "1998년 초신성 관측으로 그 존재의 첫 직접 증거가 드러났습니다.",
+      "why": "초신성 관측은 질문의 \"팽창을 빠르게\"로 되돌아갈 뿐이고 답을 모르는 사람에게 새 장면을 주지 않는다",
+      "direction": "아인슈타인이 처음 내놓았던 우주 상수가 가장 단순한 후보로 다시 거론된다는 길 (F1·F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "가속 팽창 발견에 기여한 펄머터·슈미트·리스는 2011년 노벨 물리학상을 받았습니다. 이 성분의 이름은 우주론자 마이클 터너가 만들었습니다.",
+      "why": "수상자 세 사람과 이름 지은 사람 이야기뿐이라 암흑 에너지가 무엇인지에서 새로 얻는 것이 없고 곁가지가 전부다",
+      "direction": "정체는 아직 모른다는 것과, 공간이 늘어나도 묽어지지 않는 점이 보통 물질과 다르다는 것 (F3·F4)",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 성분을 설명하는 가장 단순한 후보는 우주 상수다",
+      "scope": {
+       "who": "이 성분의 후보 설명",
+       "limit": "후보 가운데 하나 — 정체가 확정된 것은 아님"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "우주 상수는 아인슈타인이 정지한 우주를 만드는 해를 얻으려고 처음 제안했다",
+      "scope": {
+       "who": "아인슈타인의 우주 상수",
+       "limit": "처음 제안한 목적 — 지금의 쓰임과 다름"
+      },
+      "certainty": "fact",
+      "causal": "문서가 말한 목적: 정지한 우주 해를 얻으려고",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "정확한 정체는 아직 수수께끼이고 여러 설명이 제시돼 있다",
+      "scope": {
+       "who": "이 성분",
+       "limit": "현재 기준"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "보통 물질과 달리 공간이 팽창해도 묽어지지 않는다",
+      "scope": {
+       "who": "이 성분",
+       "limit": "우주 상수 모형의 설명 — 시간에 따라 변하는 장 모형도 있음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Dark_energy&action=raw",
+      "quote": "The \"[[cosmological constant]]\" is the simplest candidate for dark energy."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Dark_energy&action=raw",
+      "quote": "The cosmological constant was first proposed by [[Albert Einstein|Einstein]] as a mechanism to obtain a solution to the gravitational [[field equation]] that would lead to a static universe"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Dark_energy&action=raw",
+      "quote": "The exact nature of dark energy remains a mystery, and many possible explanations have been theorized."
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Dark_energy&action=raw",
+      "quote": "Thus, unlike ordinary matter, it is not diluted by the expansion of space."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "암흑 에너지",
+      "다크 에너지",
+      "암흑",
+      "다크",
+      "에너지",
+      "dark energy"
+     ],
+     "paraphrase": [
+      "어두운 에너지",
+      "검은 에너지",
+      "보이지 않는 에너지"
+     ],
+     "claims": [
+      "정체가 우주 상수로 확정됐다",
+      "우주의 미래가 빅 립으로 정해졌다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 7190,
+    "status": "written",
+    "hint": "아인슈타인은 정지한 우주를 나타내는 해를 얻으려고 ‘우주 상수’를 처음 제안했습니다. 지금은 그 우주 상수가 이것을 설명하는 가장 단순한 후보로 꼽힙니다.",
+    "explain": "암흑 에너지의 정확한 정체는 아직 수수께끼입니다. 우주 상수로 보는 설명에서는, 공간이 팽창하면 묽어지는 보통 물질과 달리 암흑 에너지는 묽어지지 않습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "아인슈타인은 정지한 우주를 나타내는 해를 얻으려고 ‘우주 상수’를 처음 제안했습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "지금은 그 우주 상수가 이것을 설명하는 가장 단순한 후보로 꼽힙니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "암흑 에너지의 정확한 정체는 아직 수수께끼입니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "우주 상수로 보는 설명에서는, 공간이 팽창하면 묽어지는 보통 물질과 달리 암흑 에너지는 묽어지지 않습니다.",
+       "f": [
+        "F1",
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 6421,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6421,
+    "hash": "222b3bbc58fbedb6",
+    "grade": 3,
+    "path": "자연과학 > 천문·우주 > 별·별자리",
+    "original": {
+     "question": "오스트레일리아·뉴질랜드·브라질 국기에 그려졌으며 현대 88개 별자리 중 가장 작은 별자리는 무엇일까요?",
+     "answer": "남십자자리",
+     "also": [
+      "남십자성",
+      "남십자",
+      "남쪽십자가자리"
+     ],
+     "hint": "가까이에 '석탄 자루'라는 큰 암흑 성운이 있습니다.",
+     "explain": "프톨레마이오스는 이 별들을 켄타우루스자리의 일부로 보았습니다. 부기스 뱃사람들은 항해에 이 별 무리를 이용했습니다."
+    },
+    "answerScope": {
+     "kind": "별자리 이름",
+     "mustDistinguish": [
+      "백조자리(북십자성) — 북쪽 하늘의 十자 모양",
+      "가짜 십자(False Cross) — 별자리가 아님"
+     ],
+     "finalAnswers": [
+      "남십자자리",
+      "남십자성",
+      "남십자",
+      "남쪽십자가자리",
+      "남십자좌",
+      "십자자리",
+      "십자좌"
+     ]
+    },
+    "purpose": "이 답을 알면 남반구에서 하늘의 남극 방향을 어떻게 찾는지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "호주·뉴질랜드·브라질 국기에 그려짐 · 88개 중 가장 작음"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "프톨레마이오스가 켄타우루스의 일부로 봄 · 부기스 뱃사람의 항해 이용"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "가까이에 '석탄 자루'라는 큰 암흑 성운이 있습니다.",
+      "why": "석탄 자루 성운은 별자리에 밝은 사람만 아는 것이라 답을 모르는 사람에게 이어지지 않는다",
+      "direction": "긴 축을 이어 가면 하늘의 남극을 찾는 길잡이가 된다는 길, 눈에 띄는 남극성이 없다는 견줌 (F1·F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 별자리의 두 별 사이 거리를 4.5배 늘여 따라가면 하늘의 남극을 찾을 수 있다",
+      "scope": {
+       "who": "이 별자리의 알파별과 감마별",
+       "limit": "남반구 하늘 · 대략의 방법"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "남극 쪽에는 남극성이 될 만한 눈에 띄는 별이 없다",
+      "scope": {
+       "who": "하늘의 남극 부근",
+       "limit": "맨눈 기준"
+      },
+      "certainty": "fact",
+      "causal": "문서가 말한 까닭: 남극성이 될 별이 없어 이 별자리로 남극을 찾는다",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%82%A8%EC%8B%AD%EC%9E%90%EC%9E%90%EB%A6%AC&action=raw",
+      "quote": "두 별의 4.5배 거리 만큼 연장선을 따라가면 하늘의 남극을 찾을 수 있다"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%82%A8%EC%8B%AD%EC%9E%90%EC%9E%90%EB%A6%AC&action=raw",
+      "quote": "남극성이 될 만한 눈에 띄는 별이 없기 때문에"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "남십자자리",
+      "남십자성",
+      "남십자",
+      "남쪽십자가자리",
+      "남십자좌",
+      "십자자리",
+      "십자좌",
+      "남십",
+      "십자",
+      "十",
+      "南十字",
+      "Cross",
+      "Crux",
+      "크룩스"
+     ],
+     "paraphrase": [
+      "남쪽 하늘의 십자가",
+      "열십자 모양",
+      "크로스"
+     ],
+     "claims": [
+      "十자 모양이 정확히 정남을 가리킨다"
+     ]
+    },
+    "short": [
+     "이름을 내지 않는 길은 남극 찾기 하나가 중심 — 모양(열십자) 묘사는 답이 새서 쓸 수 없음"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6421,
+    "status": "written",
+    "hint": "하늘의 남극 쪽에는 길잡이로 삼을 만큼 눈에 띄는 별이 없습니다. 대신 이 별자리의 두 별을 잇는 선을 그 간격의 4.5배쯤 늘여 따라가면 하늘의 남극을 찾을 수 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "하늘의 남극 쪽에는 길잡이로 삼을 만큼 눈에 띄는 별이 없습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "대신 이 별자리의 두 별을 잇는 선을 그 간격의 4.5배쯤 늘여 따라가면 하늘의 남극을 찾을 수 있습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 5601,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5601,
+    "hash": "07cd6494d2f790e5",
+    "grade": 3,
+    "path": "자연과학 > 천문·우주 > 별·별자리",
+    "original": {
+     "question": "독수리자리에서 가장 밝고 칠석 전설의 견우에 빗대는 별로, 베가·데네브와 여름철 대삼각형을 이루는 별은 무엇일까요?",
+     "answer": "알타이르",
+     "also": [
+      "견우성",
+      "견우별",
+      "독수리자리 알파"
+     ],
+     "hint": "8시간이 채 안 되는 주기로 빠르게 자전하는 별입니다.",
+     "explain": "빠른 자전 때문에 적도 쪽이 극보다 어둡고 온도도 낮습니다. 태양을 제외한 주계열성 가운데 처음으로 표면이 이미지로 관측되기도 했습니다."
+    },
+    "answerScope": {
+     "kind": "별의 이름",
+     "mustDistinguish": [
+      "베가 — 직녀성",
+      "데네브 — 백조자리",
+      "독수리자리의 다른 별"
+     ],
+     "finalAnswers": [
+      "알타이르",
+      "견우성",
+      "견우별",
+      "독수리자리 알파"
+     ]
+    },
+    "purpose": "이 답을 알면 컴퓨터·게임에서 만나는 이 이름이 어느 별에서 왔는지 알 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "독수리자리에서 가장 밝음 · 칠석의 견우 · 여름철 대삼각형"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "빠른 자전으로 적도가 어둡고 차가움 · 태양 외 첫 주계열성 표면 이미지"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "8시간이 채 안 되는 주기로 빠르게 자전하는 별입니다.",
+      "why": "자전 주기 수치는 답을 모르는 사람을 알타이르로 데려가지 않는다",
+      "direction": "빌 게이츠의 마이크로소프트 첫 제품이 돌아간 초기 개인용 컴퓨터, 또는 게임 어쌔신 크리드 첫 편 주인공이 같은 이름을 쓴다는 길 (F1·F2·F3). 이름 뜻 \"나는 독수리\"는 셋째 후보 (F4)",
+      "uses": [
+       "F1",
+       "F2",
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 별과 같은 이름의 초기 개인용 컴퓨터(8800 모델)는 상업적으로 성공한 첫 개인용 컴퓨터였다",
+      "scope": {
+       "who": "1970년대 중반의 그 컴퓨터",
+       "limit": "영문 문서의 평가"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "마이크로소프트의 창업 제품은 그 컴퓨터용 BASIC 언어였다",
+      "scope": {
+       "who": "마이크로소프트",
+       "limit": "첫 제품"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "게임 어쌔신 크리드 첫 편은 이 이름을 지닌 조상 암살자의 기억을 따라간다",
+      "scope": {
+       "who": "2007년 시작한 시리즈의 첫 게임",
+       "limit": "첫 편 — 시리즈 전체의 주인공이 아님"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "hint",
+      "text": "이 별의 이름은 아랍어로 \"나는 독수리\"라는 말에서 왔다",
+      "scope": {
+       "who": "별 이름",
+       "limit": "어원"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Altair_8800&action=raw",
+      "quote": "It was the first commercially successful [[personal computer]]."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Altair_8800&action=raw",
+      "quote": "the first programming language for the machine was [[Microsoft]]'s founding product"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Assassin's_Creed_(video_game)&action=raw",
+      "quote": "relives the [[Genetic memory (psychology)|genetic memories]] of his ancestor, [[Altaïr Ibn-La'Ahad]]"
+     },
+     {
+      "id": "S4",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%8C%ED%83%80%EC%9D%B4%EB%A5%B4&action=raw",
+      "quote": "원래 이름은 [[아랍어]]로 '나는 독수리'라는 의미인"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "알타이르",
+      "견우성",
+      "견우별",
+      "독수리자리 알파",
+      "알타이",
+      "Altair",
+      "Altaïr",
+      "견우",
+      "牽牛",
+      "알테어",
+      "앨테어"
+     ],
+     "paraphrase": [
+      "소 끄는 별",
+      "소몰이 별"
+     ],
+     "claims": [
+      "컴퓨터 이름을 이 별에서 딴 경위는 설이 갈림 — \"별에서 따왔다\"고 단정하지 않는다"
+     ]
+    },
+    "short": [
+     "어원(F4)은 질문의 독수리자리와 겹쳐 약함 — F1·F3 쪽을 먼저"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5601,
+    "status": "written",
+    "hint": "게임 〈어쌔신 크리드〉 첫 편에서 기억을 따라가게 되는 조상 암살자와 이름이 같습니다. 마이크로소프트의 첫 제품은 이 별과 이름이 같은 초기 개인용 컴퓨터에서 쓰는 BASIC 언어였습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "게임 〈어쌔신 크리드〉 첫 편에서 기억을 따라가게 되는 조상 암살자와 이름이 같습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "마이크로소프트의 첫 제품은 이 별과 이름이 같은 초기 개인용 컴퓨터에서 쓰는 BASIC 언어였습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 373,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 373,
+    "hash": "2dcdbc0e3a02ba13",
+    "grade": 1,
+    "path": "자연과학 > 화학·원소 > 원소 기호",
+    "original": {
+     "question": "원소 기호가 Fe이고 원자 번호가 26이며 자석에 잘 붙는 금속은 무엇일까요?",
+     "answer": "철",
+     "also": [
+      "쇠"
+     ],
+     "hint": "지구의 바깥 핵과 안쪽 핵의 많은 부분을 이루는 원소입니다.",
+     "explain": "히타이트 사람들은 기원전 1500~1200년 무렵 이 금속을 제련하기 시작했습니다. 제국이 무너진 뒤 제련 기술이 근동으로 퍼졌습니다."
+    },
+    "answerScope": {
+     "kind": "원소(금속) 이름",
+     "mustDistinguish": [
+      "니켈·코발트 — 자석에 붙지만 원자 번호가 다름"
+     ],
+     "finalAnswers": [
+      "철",
+      "쇠"
+     ]
+    },
+    "purpose": "이 답을 알면 피와 녹, 도구의 역사에서 이 금속이 하는 일을 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "explain"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "Fe · 26번 · 자석에 잘 붙는 금속"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "지구 바깥 핵과 안쪽 핵의 많은 부분을 이룸"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "E5",
+      "text": "히타이트 사람들은 기원전 1500~1200년 무렵 이 금속을 제련하기 시작했습니다. 제국이 무너진 뒤 제련 기술이 근동으로 퍼졌습니다.",
+      "why": "지금은 받아들여지지 않는 히타이트 제련 독점설을 사실처럼 적었다",
+      "direction": "히타이트 이야기는 버리고, 제련을 익히기 전에는 운석에서 온 것을 썼다는 것 (F1·F2)과 몸속 헤모글로빈의 산소 운반 (F3)",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "남아 있는 가장 이른 철 유물은 기원전 4000년대 이집트의 것으로, 운석에서 온 철·니켈로 만들었다",
+      "scope": {
+       "who": "남아 있는 선사 시대 유물",
+       "limit": "남아 있는 것 가운데 가장 이른 것"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "투탕카멘 무덤에서 나온 단검의 날은 성분으로 보아 운석에서 온 것으로 여겨진다",
+      "scope": {
+       "who": "투탕카멘의 단검 날",
+       "limit": "성분 분석에 근거한 추정"
+      },
+      "certainty": "estimate",
+      "causal": "문서가 말한 까닭: 화학 조성 때문에 운석에서 온 것으로 여김",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "몸속의 이 원소는 피의 산소 운반을 맡는 헤모글로빈을 만드는 데 꼭 필요하다",
+      "scope": {
+       "who": "사람 몸",
+       "limit": "몸 전체에 3~4g"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Ferrous_metallurgy&action=raw",
+      "quote": "The earliest surviving [[prehistory|prehistoric]] iron artifacts, from the 4th millennium BC in [[Egypt]],"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tutankhamun's_meteoric_iron_dagger&action=raw",
+      "quote": "The iron material for the blade is believed to have originated from a [[Meteoric iron|meteorite]] due to its chemical composition."
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B2%A0&action=raw",
+      "quote": "철은 혈액 내의 산소 운반을 담당하는 [[헤모글로빈]]을 만드는 데 필수적인 무기질이다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "철",
+      "쇠",
+      "鐵",
+      "Iron",
+      "쇠붙이"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "히타이트가 제련을 처음 시작했다",
+      "히타이트 제국이 무너진 뒤 제련 기술이 퍼졌다",
+      "철 제련이 시작된 때와 곳을 확정해 말하기"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 373,
+    "status": "written",
+    "explain": "남아 있는 가장 이른 철 유물은 기원전 4000년에서 3000년 사이 이집트의 것으로, 운석에서 온 철과 니켈로 만들었습니다. 투탕카멘 무덤에서 나온 단검의 날도 성분으로 보아 운석에서 온 것으로 여겨집니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "남아 있는 가장 이른 철 유물은 기원전 4000년에서 3000년 사이 이집트의 것으로, 운석에서 온 철과 니켈로 만들었습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "투탕카멘 무덤에서 나온 단검의 날도 성분으로 보아 운석에서 온 것으로 여겨집니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ]
+  },
+  {
+   "id": 12336,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12336,
+    "hash": "14982c57cb199c6e",
+    "grade": 3,
+    "path": "자연과학 > 천문·우주 > 태양계",
+    "original": {
+     "question": "목성 대기에 오랫동안 자리해 태양계에서 가장 큰 고기압성 폭풍을 일으키는 타원형 영역은 무엇일까요?",
+     "answer": "대적점",
+     "also": [
+      "대적반",
+      "붉은 점"
+     ],
+     "hint": "보이저 1호가 1979년에 처음으로 상세한 사진을 보내왔습니다.",
+     "explain": "대적점은 2017년 4월 3일에 측정한 너비만 약 1만 6,350킬로미터로 지구 지름의 1.3배였습니다. 21세기 관측에서는 타원의 긴 지름이 줄어들고 있습니다."
+    },
+    "answerScope": {
+     "kind": "목성의 지형(폭풍) 이름",
+     "mustDistinguish": [
+      "백색 타원(oval BA 등) — 다른 작은 폭풍",
+      "해왕성의 대암점 — 다른 행성"
+     ],
+     "finalAnswers": [
+      "대적점",
+      "대적반",
+      "붉은 점"
+     ]
+    },
+    "purpose": "이 답을 알면 목성 사진의 가장 눈에 띄는 무늬가 무엇인지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "목성의 타원형 영역 · 태양계에서 가장 큰 고기압성 폭풍"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "2017년 너비 1만 6,350km · 지구의 1.3배 · 긴 지름이 줄어듦"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "보이저 1호가 1979년에 처음으로 상세한 사진을 보내왔습니다.",
+      "why": "탐사선이 사진을 보낸 해는 답을 모르는 사람에게 붉은 점을 떠올리게 하지 않는다",
+      "direction": "목성에서 가장 알아보기 쉬운 무늬라는 것, 지구의 망원경(구경 12cm 이상)으로도 보이며 1831년부터 기록돼 왔다는 길 (F1·F2·F3)",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "목성에서 가장 알아보기 쉬운 지형이다",
+      "scope": {
+       "who": "목성의 겉모습",
+       "limit": "목성 위에서"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "구경 12cm 이상의 지상 망원경으로도 보인다",
+      "scope": {
+       "who": "지상 관측자",
+       "limit": "구경 12cm 이상"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "1831년부터 기록돼 온 거대한 폭풍이다",
+      "scope": {
+       "who": "이 폭풍",
+       "limit": "1831년부터의 기록"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Great_Red_Spot&action=raw",
+      "quote": "It is the most recognizable feature on Jupiter"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Jupiter&action=raw",
+      "quote": "The storm is visible through Earth-based [[telescope]]s with an [[aperture]] of 12&nbsp;cm or larger."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Jupiter&action=raw",
+      "quote": "a giant storm that has been recorded since 1831."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "대적점",
+      "대적반",
+      "붉은 점",
+      "대적",
+      "붉",
+      "빨간",
+      "적점",
+      "적반",
+      "Red Spot",
+      "반점",
+      "얼룩"
+     ],
+     "paraphrase": [
+      "붉은 얼룩",
+      "빨간 무늬",
+      "큰 빨간 눈"
+     ],
+     "claims": [
+      "17세기에 카시니가 본 점과 같은 것이다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12336,
+    "status": "written",
+    "hint": "목성의 겉모습에서 가장 알아보기 쉬운 곳입니다. 구경 12cm 이상의 망원경이면 지구에서도 볼 수 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "목성의 겉모습에서 가장 알아보기 쉬운 곳입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "구경 12cm 이상의 망원경이면 지구에서도 볼 수 있습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 768,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 768,
+    "hash": "aadafed3b8520277",
+    "grade": 3,
+    "path": "자연과학 > 천문·우주 > 별·별자리",
+    "original": {
+     "question": "별의 색이 푸를수록 높고 붉을수록 낮으며, 분광형 O·B·A·F·G·K·M으로 구분하는 물리량은 무엇일까요?",
+     "answer": "표면 온도",
+     "also": [
+      "온도",
+      "별의 온도",
+      "별 표면 온도",
+      "별의 표면 온도"
+     ],
+     "hint": "태양의 경우 약 5,800K입니다.",
+     "explain": "오리온자리의 베텔게우스는 붉은 초거성이고 리겔은 푸른 초거성입니다."
+    },
+    "answerScope": {
+     "kind": "별의 물리량",
+     "mustDistinguish": [
+      "밝기(광도)·절대등급 — 색이 아니라 내는 빛의 양",
+      "질량 — 분광형을 나누는 기준이 아님"
+     ],
+     "finalAnswers": [
+      "표면 온도",
+      "온도",
+      "별의 온도",
+      "별 표면 온도",
+      "별의 표면 온도"
+     ]
+    },
+    "purpose": "이 답을 알면 별의 색만 보고 어느 별이 더 뜨거운지 가늠할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "푸를수록 높고 붉을수록 낮음 · 분광형 OBAFGKM"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "태양은 약 5,800K"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "오리온자리의 베텔게우스는 붉은 초거성이고 리겔은 푸른 초거성입니다.",
+      "why": "두 별이 붉고 푸른 초거성이라는 보기만 있고 색과 온도를 잇는 말이 없어 정답과의 연결이 빠졌다",
+      "direction": "달군 쇠가 붉다가 더 뜨거우면 희게 보이는 장면 (F1·F2)으로 색과 정답을 잇고, 오리온의 두 별 수치를 보기로 (F3)",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "토치로 달군 금속은 먼저 붉게 빛나고, 더 뜨거워지면 주황빛을 거쳐 희게 빛난다",
+      "scope": {
+       "who": "가열한 금속",
+       "limit": "눈에 보이는 열복사"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "뜨거워질수록 가장 많이 내는 빛이 짧은 파장 쪽으로 옮겨 간다",
+      "scope": {
+       "who": "흑체(빛을 내는 뜨거운 물체)",
+       "limit": "흑체 복사"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "오리온자리의 청백색 리겔은 약 12,100K, 붉은 베텔게우스는 약 3,800K다",
+      "scope": {
+       "who": "두 별",
+       "limit": "문서의 대략값"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Wien's_displacement_law&action=raw",
+      "quote": "A piece of metal heated by a [[blow torch]] first becomes \"red hot\" as the very longest [[visible wavelength]]s appear red, then becomes more orange-red as the temperature is increased, and at very high temperatures would be described as \"white hot\""
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Wien's_displacement_law&action=raw",
+      "quote": "describes the entire shift of the spectrum of black-body radiation toward shorter wavelengths as temperature increases"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Wien's_displacement_law&action=raw",
+      "quote": "color difference between the blue-white Rigel (''T''&nbsp;=&nbsp;12100&nbsp;K) and the red Betelgeuse (''T''&nbsp;≈&nbsp;3800&nbsp;K)."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "표면 온도",
+      "온도",
+      "별의 온도",
+      "별 표면 온도",
+      "별의 표면 온도",
+      "temperature"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "별의 색이 온도 말고는 아무 영향도 받지 않는다",
+      "원문의 \"초거성\" 말고 새 분류 주장"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 768,
+    "status": "written",
+    "explain": "금속을 토치로 달구면 처음에는 붉게 빛나다가, 더 뜨거워지면 주황빛을 거쳐 희게 빛납니다. 오리온자리에서 붉은 베텔게우스의 표면 온도는 약 3,800K, 청백색 리겔의 표면 온도는 약 12,100K입니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "금속을 토치로 달구면 처음에는 붉게 빛나다가, 더 뜨거워지면 주황빛을 거쳐 희게 빛납니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "오리온자리에서 붉은 베텔게우스의 표면 온도는 약 3,800K, 청백색 리겔의 표면 온도는 약 12,100K입니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 5512,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5512,
+    "hash": "f7a020faf08673fc",
+    "grade": 2,
+    "path": "자연과학 > 수학·수 상식 > 단위·측정",
+    "original": {
+     "question": "물이 32도에서 얼고 212도에서 끓으며, 미국에서 널리 쓰는 온도 눈금은 무엇일까요?",
+     "answer": "화씨",
+     "also": [
+      "화씨온도",
+      "°F"
+     ],
+     "hint": "1724년 다니엘 가브리엘 파렌하이트가 제안했습니다.",
+     "explain": "처음에는 소금 없는 얼음물을 32도, 사람 체온을 96도로 삼았습니다. 눈금을 다시 정의한 뒤 체온은 약 98.6도에 해당하게 되었습니다."
+    },
+    "answerScope": {
+     "kind": "온도 눈금 이름",
+     "mustDistinguish": [
+      "섭씨 — 0에서 얼고 100에서 끓음",
+      "켈빈 — 절대온도"
+     ],
+     "finalAnswers": [
+      "화씨",
+      "화씨온도",
+      "°F",
+      "화씨도"
+     ]
+    },
+    "purpose": "이 답을 알면 미국 날씨 예보의 100도가 왜 끓는 물이 아닌지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "32도에서 얼고 212도에서 끓음 · 미국에서 널리 씀"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "처음의 기준점 32·96 · 재정의 뒤 체온 98.6"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "1724년 다니엘 가브리엘 파렌하이트가 제안했습니다.",
+      "why": "제안자 이름과 연도는 화씨라는 우리말을 이미 아는 사람만 연결한다",
+      "direction": "종이가 불붙는 온도를 제목에 넣은 레이 브래드버리의 소설(제목 숫자 451)이 쓰는 눈금이라는 길 — 제목의 낱말은 쓰지 않고 (F1·F2). 영화 감독 마이클 무어의 9/11 다큐 제목도 이 소설에서 따옴 (F3)",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "레이 브래드버리의 디스토피아 소설 제목은 451이라는 온도를 담고 있고, 책 첫머리는 그것을 책 종이가 불붙어 타는 온도라고 풀이한다",
+      "scope": {
+       "who": "브래드버리의 1953년 소설",
+       "limit": "소설의 풀이 — 실제 발화점 주장이 아님"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "그 소설은 미래의 미국을 그린 디스토피아 소설이다",
+      "scope": {
+       "who": "브래드버리의 소설",
+       "limit": "작품 배경"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "마이클 무어의 다큐멘터리 9/11 제목은 이 소설 제목을 빗댄 것이다",
+      "scope": {
+       "who": "2004년 다큐 제목",
+       "limit": "제목의 유래"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Fahrenheit_451&action=raw",
+      "quote": "The temperature at which book paper catches fire and burns"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Fahrenheit_9%2F11&action=raw",
+      "quote": "[[Ray Bradbury]]'s 1953 novel ''[[Fahrenheit 451]]'', a [[dystopia]]n view of the future United States"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Fahrenheit_9%2F11&action=raw",
+      "quote": "The title of the film alludes to [[Ray Bradbury]]'s 1953 novel"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "화씨",
+      "화씨온도",
+      "°F",
+      "화씨도",
+      "華氏",
+      "Fahrenheit",
+      "파렌"
+     ],
+     "paraphrase": [
+      "華氏 온도",
+      "미국식 온도"
+     ],
+     "claims": [
+      "451도가 종이의 정확한 발화점이다"
+     ]
+    },
+    "short": [
+     "소설·영화 제목 전체(답 낱말 포함)는 힌트에 쓰지 않는다"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5512,
+    "status": "written",
+    "hint": "미래의 미국을 그린 레이 브래드버리의 디스토피아 소설은 제목에 이 눈금으로 잰 451도를 담았습니다. 책 첫머리에서는 451도를 책 종이에 불이 붙어 타는 온도라고 풀이합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "미래의 미국을 그린 레이 브래드버리의 디스토피아 소설은 제목에 이 눈금으로 잰 451도를 담았습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      },
+      {
+       "s": "책 첫머리에서는 451도를 책 종이에 불이 붙어 타는 온도라고 풀이합니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 762,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 762,
+    "hash": "4aeab0e12f473a6c",
+    "grade": 3,
+    "path": "자연과학 > 천문·우주 > 별·별자리",
+    "original": {
+     "question": "별이 적색거성을 거쳐 바깥 대기를 내보낸 뒤 남은 핵으로, 지구만 한 부피에 태양에 견줄 질량을 지닌 천체는 무엇일까요?",
+     "answer": "백색왜성",
+     "also": [],
+     "hint": "전자 축퇴압으로 버틸 수 있는 최대 질량은 태양의 약 1.44배입니다.",
+     "explain": "핵융합으로 에너지를 만들지 못해 점차 식습니다. 다 식은 흑색왜성은 아직 존재하지 않을 것으로 봅니다."
+    },
+    "answerScope": {
+     "kind": "죽은 별의 종류 이름",
+     "mustDistinguish": [
+      "중성자별 — 훨씬 작고 빽빽함",
+      "흑색왜성 — 다 식은 뒤의 상태(아직 없을 것으로 봄)",
+      "적색왜성 — 작은 주계열성"
+     ],
+     "finalAnswers": [
+      "백색왜성"
+     ]
+    },
+    "purpose": "이 답을 알면 태양 같은 별이 마지막에 무엇으로 남는지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "적색거성 뒤 남은 핵 · 지구만 한 부피에 태양급 질량"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "핵융합이 없어 식어 감 · 흑색왜성은 아직 없을 것"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "전자 축퇴압으로 버틸 수 있는 최대 질량은 태양의 약 1.44배입니다.",
+      "why": "전자 축퇴압과 1.44배 한계는 답을 이미 아는 사람만 백색왜성으로 잇는다",
+      "direction": "밤하늘에서 밝기로 이름난 시리우스 곁에 희미한 짝별로 숨어 있는 것이 대표 보기라는 길 (F1), 은하 별 대부분의 마지막 모습이라는 것 (F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "지구에서 가장 가까운 이런 천체는 시리우스의 작은 짝별인 시리우스 B다",
+      "scope": {
+       "who": "시리우스 B",
+       "limit": "8.6광년 · 가장 가깝고 밝은 것"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "우리은하 별의 97% 넘게를 차지하는 질량 범위의 별들이 결국 이 천체가 된다",
+      "scope": {
+       "who": "태양 질량의 0.07~10배 별",
+       "limit": "우리은하 · 앞으로의 진화 예측"
+      },
+      "certainty": "estimate",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=White_dwarf&action=raw",
+      "quote": "The nearest known white dwarf is [[Sirius B]], at 8.6&nbsp;light years, the smaller component of the Sirius [[binary star]]."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=White_dwarf&action=raw",
+      "quote": "include over 97% of the stars in the [[Milky Way]] and these stars will evolve into white dwarfs"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "백색왜성",
+      "백색",
+      "왜성",
+      "白色矮星",
+      "white dwarf",
+      "하얀"
+     ],
+     "paraphrase": [
+      "하얀 난쟁이별",
+      "흰 난쟁이",
+      "작고 흰 별"
+     ],
+     "claims": [
+      "시리우스 B를 맨눈으로 볼 수 있다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 762,
+    "status": "written",
+    "hint": "태양을 비롯해 우리은하 별의 97% 넘게가 결국 이 천체가 될 것으로 봅니다. 지구에서 가장 가까운 예는 시리우스의 작은 짝별인 시리우스 B입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "태양을 비롯해 우리은하 별의 97% 넘게가 결국 이 천체가 될 것으로 봅니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "지구에서 가장 가까운 예는 시리우스의 작은 짝별인 시리우스 B입니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 3740,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 3740,
+    "hash": "ff6e3ff6a9a2ac29",
+    "grade": 2,
+    "path": "자연과학 > 수학·수 상식 > 단위·측정",
+    "original": {
+     "question": "제임스 와트가 증기기관의 출력을 말의 힘과 견주려고 쓴 말로, 자동차 출력에도 쓰는 단위는 무엇일까요?",
+     "answer": "마력",
+     "also": [],
+     "hint": "같은 발명가의 이름을 딴 와트(W)로도 출력을 나타냅니다.",
+     "explain": "마력에는 서로 다른 기준이 있습니다. 영국 마력은 약 745.7와트이고, 미터 마력은 약 735.5와트입니다."
+    },
+    "answerScope": {
+     "kind": "일률의 단위 이름",
+     "mustDistinguish": [
+      "와트 — SI 단위",
+      "토크 단위 — 힘의 돌림",
+      "에너지 단위(줄)"
+     ],
+     "finalAnswers": [
+      "마력"
+     ]
+    },
+    "purpose": "이 답을 알면 자동차 제원표의 출력 숫자를 읽을 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "와트가 증기기관을 말의 힘과 견주려 쓴 말 · 자동차 출력 단위"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "영국 기준 745.7W · 미터 기준 735.5W"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "같은 발명가의 이름을 딴 와트(W)로도 출력을 나타냅니다.",
+      "why": "와트라는 다른 단위를 알려 줄 뿐 답을 모르는 사람을 마력으로 데려가지 않는다",
+      "direction": "75kg을 1초에 1m 들어 올리는 일률이라는 몸으로 그릴 수 있는 장면 (F1), 기호 PS·hp로 자동차 쪽에 적는다는 길 (F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "미터법 기준 1PS는 질량 75kg의 물체를 1초에 1m 들어 올리는 일률이다",
+      "scope": {
+       "who": "미터 기준(PS)",
+       "limit": "영국 기준(hp)은 값이 조금 다름"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "자동차 산업에서 내연 기관의 출력을 hp·ps 기호로 주로 적는다",
+      "scope": {
+       "who": "자동차 산업",
+       "limit": "내연 기관"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A7%88%EB%A0%A5&action=raw",
+      "quote": "1초 동안 질량 75kg의 물체를 1m 들어올리는 일률"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A7%88%EB%A0%A5&action=raw",
+      "quote": "[[자동차]] 산업에서 [[내연 기관]]의 [[일률]]을 나타내는 단위로 주로 쓴다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "마력",
+      "馬力",
+      "horsepower",
+      "horse",
+      "말의 힘"
+     ],
+     "paraphrase": [
+      "말 한 마리의 힘",
+      "말 힘",
+      "호스파워"
+     ],
+     "claims": [
+      "실제 말 한 마리의 최대 출력이 정확히 이 값이다"
+     ]
+    },
+    "short": [
+     "oneSided: 원문(와트)보다 F1 장면이 나음. PS·hp는 답의 약자라 아는 이에게는 센 힌트"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 3740,
+    "status": "written",
+    "hint": "75kg짜리 물체를 1초 만에 1m 들어 올리는 일률이 미터법 기준으로 1입니다. 자동차 엔진의 출력을 적을 때는 이 단위를 hp나 PS라는 기호로 나타냅니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "75kg짜리 물체를 1초 만에 1m 들어 올리는 일률이 미터법 기준으로 1입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "자동차 엔진의 출력을 적을 때는 이 단위를 hp나 PS라는 기호로 나타냅니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 3474,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 3474,
+    "hash": "a3f17d081b96bb68",
+    "grade": 3,
+    "path": "자연과학 > 화학·원소 > 주기율표",
+    "original": {
+     "question": "멘델레예프가 '에카알루미늄'으로 존재를 예언했으며, 손바닥 위에서 체온에 녹는 금속은 무엇일까요?",
+     "answer": "갈륨",
+     "also": [
+      "갈리움"
+     ],
+     "hint": "원자 번호는 31번이며, 비소와 결합한 화합물은 전자 회로 재료로 쓰입니다.",
+     "explain": "1875년 프랑스 화학자 르코크 드 부아보드랑이 발견했습니다. 프랑스를 기리는 라틴어 '갈리아'에서 이름을 땄습니다."
+    },
+    "answerScope": {
+     "kind": "원소(금속) 이름",
+     "mustDistinguish": [
+      "수은 — 상온에서 이미 액체",
+      "세슘 — 녹는점이 낮지만 손에 올릴 수 없는 반응성"
+     ],
+     "finalAnswers": [
+      "갈륨",
+      "갈리움"
+     ]
+    },
+    "purpose": "이 답을 알면 뜨거운 차에 녹아 사라지는 숟가락 장난과 파란 LED 재료를 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "에카알루미늄으로 예언 · 손바닥 체온에 녹음"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1875년 부아보드랑 발견 · 라틴어 갈리아에서 이름"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "원자 번호는 31번이며, 비소와 결합한 화합물은 전자 회로 재료로 쓰입니다.",
+      "why": "원자 번호와 화합물 용도는 주기율표를 외운 사람이 아니면 갈륨으로 이어지지 않는다",
+      "direction": "파란빛 LED를 만드는 반도체(질화물)의 재료라는 길 (F1·F2). 뜨거운 차에 넣으면 사라지는 숟가락 (F3)은 질문의 녹는 성질과 겹치므로 둘째 후보",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 원소의 질화물 반도체는 파란빛과 보랏빛 LED를 만든다",
+      "scope": {
+       "who": "질화물·인듐질화물 반도체",
+       "limit": "LED와 레이저 다이오드"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "significance",
+      "text": "효율 높은 파란 LED의 발명은 2014년 노벨 물리학상을 받았다",
+      "scope": {
+       "who": "나카무라·아마노·아카사키의 발명",
+       "limit": "1990년대 초 발명"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "샘 킨의 책 『사라진 스푼』의 제목은 이 금속으로 만든 숟가락이 뜨거운 차에서 녹아 사라지는 데서 왔다",
+      "scope": {
+       "who": "2010년 과학책",
+       "limit": "책 제목의 뜻"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Gallium&action=raw",
+      "quote": "produce blue and violet [[light-emitting diode]]s"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=History_of_the_LED&action=raw",
+      "quote": "[[Shuji Nakamura]], [[Hiroshi Amano]] and [[Isamu Akasaki]] invented blue LEDs that were dramatically more efficient than their predecessors, bringing a new generation of bright, energy-efficient white lighting and full-color LED displays into practical use, work that won them the 2014 [[Nobel Prize in Physics]]"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=The_Disappearing_Spoon&action=raw",
+      "quote": "The book's title refers to [[gallium]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "갈륨",
+      "갈리움",
+      "갈리",
+      "Gallium",
+      "Ga",
+      "갈리아"
+     ],
+     "paraphrase": [
+      "골 지방의 이름을 딴",
+      "프랑스의 옛 이름"
+     ],
+     "claims": [
+      "파란 LED 발명 자체가 이 원소의 발견이다"
+     ]
+    },
+    "short": [
+     "F1은 \"질화○○\"의 ○○를 쓰지 않고 \"이 금속의 질화물\"로"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 3474,
+    "status": "written",
+    "hint": "이 금속의 질화물로 만든 반도체는 파란빛 LED에 쓰입니다. 효율 높은 파란 LED의 발명은 2014년 노벨 물리학상을 받았습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "이 금속의 질화물로 만든 반도체는 파란빛 LED에 쓰입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "효율 높은 파란 LED의 발명은 2014년 노벨 물리학상을 받았습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 11666,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 11666,
+    "hash": "61e2e4689a8b2bd7",
+    "grade": 2,
+    "path": "자연과학 > 수학·수 상식 > 단위·측정",
+    "original": {
+     "question": "고추와 고추 제품이 얼마나 매운지 숫자로 나타내는 기준은 무엇일까요?",
+     "answer": "스코빌 척도",
+     "also": [
+      "스코빌 지수",
+      "스코빌",
+      "SHU",
+      "스코빌 매움 단위"
+     ],
+     "hint": "경찰용 후추 스프레이의 경우 이 기준으로 50만에서 500만에 이르는 값이 보고됐습니다.",
+     "explain": "스코빌 척도를 만든 미국 약사 윌버 스코빌은 1912년에 다섯 사람에게 농도를 낮춘 시료를 맛보게 했습니다. 그중 세 사람 이상이 매운맛을 느끼지 못하는 지점까지 희석하는 방식이었습니다."
+    },
+    "answerScope": {
+     "kind": "매운 정도의 척도 이름",
+     "mustDistinguish": [
+      "당도 브릭스(Brix) — 단맛",
+      "캡사이신 — 성분 이름이지 척도가 아님"
+     ],
+     "finalAnswers": [
+      "스코빌 척도",
+      "스코빌 지수",
+      "스코빌",
+      "SHU",
+      "스코빌 매움 단위",
+      "스코빌 단위"
+     ]
+    },
+    "purpose": "이 답을 알면 고추의 매움을 숫자로 견줄 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "고추의 매운 정도를 숫자로 나타내는 기준"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1912년 약사 윌버 스코빌 · 다섯 사람의 희석 시험"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "경찰용 후추 스프레이의 경우 이 기준으로 50만에서 500만에 이르는 값이 보고됐습니다.",
+      "why": "스프레이 수치의 범위만으로는 답을 모르는 사람이 척도 이름을 떠올리지 못한다",
+      "direction": "청양고추가 4000~1만 2000으로 매겨지고 (F1), 기네스 세계에서 가장 매운 고추는 269만을 넘는다 (F2)는 견줌 — 단위 이름은 빼고 숫자만",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "청양고추의 매운 정도는 이 기준으로 4000~1만 2000이다",
+      "scope": {
+       "who": "청양고추",
+       "limit": "문서의 범위 값"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "2023년 기네스가 가장 매운 고추로 인정한 페퍼 X는 평균 269만 3천으로 잰다",
+      "scope": {
+       "who": "Pepper X",
+       "limit": "2023년 기네스 기록 시점"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B2%AD%EC%96%91%EA%B3%A0%EC%B6%94&action=raw",
+      "quote": "청양고추의 매운 정도는 4000~1만2000"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pepper_X&action=raw",
+      "quote": "Pepper X measures an average of 2.693 million"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "스코빌 척도",
+      "스코빌 지수",
+      "스코빌",
+      "SHU",
+      "스코빌 매움 단위",
+      "스코빌 단위",
+      "Scoville",
+      "척도",
+      "지수"
+     ],
+     "paraphrase": [
+      "캡사이신 농도 단위"
+     ],
+     "claims": [
+      "페퍼 X가 지금도 1위라고 시점 없이 단정",
+      "원문의 후추 스프레이 50만~500만(한 출처뿐)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 11666,
+    "status": "written",
+    "hint": "청양고추는 이 기준으로 4,000~1만 2,000입니다. 2023년 기네스가 가장 매운 고추로 인정한 페퍼 X는 평균 269만 3,000입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "청양고추는 이 기준으로 4,000~1만 2,000입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "2023년 기네스가 가장 매운 고추로 인정한 페퍼 X는 평균 269만 3,000입니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 1449,
+   "newIs": {
+    "hint": "X",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1449,
+    "hash": "64cd4d3f91928c1c",
+    "grade": 1,
+    "path": "자연과학 > 천문·우주 > 은하·우주론",
+    "original": {
+     "question": "빛과 상호작용하지 않아 보이지 않지만 은하의 회전 양상을 설명하는 데 등장하는 가설적 물질은 무엇일까요?",
+     "answer": "암흑물질",
+     "also": [
+      "다크매터"
+     ],
+     "hint": "은하에서는 중심에서 멀어져도 회전 속도가 줄지 않는 양상이 관측됩니다.",
+     "explain": "암흑물질의 정체는 아직 알려져 있지 않습니다."
+    },
+    "answerScope": {
+     "kind": "우주의 가설적 물질 이름",
+     "mustDistinguish": [
+      "암흑 에너지 — 팽창을 가속",
+      "블랙홀 — 천체이지 물질의 종류 이름이 아님",
+      "반물질"
+     ],
+     "finalAnswers": [
+      "암흑물질",
+      "다크매터"
+     ]
+    },
+    "purpose": "이 답을 알면 보이는 것만으로는 은하의 움직임이 설명되지 않는 까닭을 이해할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "빛과 상호작용하지 않아 안 보임 · 은하 회전 양상 설명 · 가설"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "은하에서는 중심에서 멀어져도 회전 속도가 줄지 않는 양상이 관측됩니다.",
+      "why": "질문의 \"은하의 회전 양상\"을 풀어 말한 것",
+      "direction": "회전 이야기를 버리고, 먼 천체의 빛이 휘는 것(중력 렌즈)으로 있는 곳을 짚는다는 길 — 총알 은하단 보기 (F1·F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E2",
+      "text": "암흑물질의 정체는 아직 알려져 있지 않습니다.",
+      "why": "정체를 모른다는 한 줄은 질문의 가설적 물질을 되풀이할 뿐 새로 얻는 것이 적다",
+      "direction": "우주 질량·에너지에서 보통 물질 약 5%보다 훨씬 많은 약 27%로 본다는 것 (F3)과 입자를 직접 잡으려는 실험이 아직 성공하지 못했다는 것 (F4)",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "은하단이 부딪친 총알 은하단에서는 배경 천체의 빛이 휘는 중력 렌즈로 이것을 간접 검출했다",
+      "scope": {
+       "who": "총알 은하단",
+       "limit": "간접 검출 · 일반상대성이론에 근거한 계산"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "총알 은하단의 중력 렌즈 연구는 이것이 있다는 강한 증거를 준다고 여겨진다",
+      "scope": {
+       "who": "총알 은하단 연구",
+       "limit": "\"주장된다\"는 표현"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "표준 우주 모형에서 우주의 질량·에너지는 보통 물질 4.9%, 이것 26.5%, 나머지 68.5%로 본다",
+      "scope": {
+       "who": "표준 모형(Lambda-CDM)",
+       "limit": "모형에 따른 추정"
+      },
+      "certainty": "estimate",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "이 입자를 직접 잡으려는 실험이 활발하지만 아직 성공하지 못했다",
+      "scope": {
+       "who": "직접 검출 실험",
+       "limit": "현재까지"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Bullet_Cluster&action=raw",
+      "quote": "was detected indirectly by the [[gravitational lens]]ing of background objects"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Bullet_Cluster&action=raw",
+      "quote": "are claimed to provide strong evidence for the existence of [[dark matter]]"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Dark_matter&action=raw",
+      "quote": "content of the universe is 4.9% ordinary matter, 26.5% dark matter"
+     },
+     {
+      "id": "S4",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%94%ED%9D%91%EB%AC%BC%EC%A7%88&action=raw",
+      "quote": "암흑 물질 입자를 직접 탐지하고 연구하기 위한 많은 실험이 활발히 진행되고 있지만 성공하지 못했다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "암흑물질",
+      "다크매터",
+      "암흑",
+      "다크",
+      "dark",
+      "暗黑"
+     ],
+     "paraphrase": [
+      "어두운 물질",
+      "검은 물질"
+     ],
+     "claims": [
+      "정체가 특정 입자로 밝혀졌다",
+      "회전 속도가 모든 은하에서 똑같이 평평하다"
+     ]
+    },
+    "short": [
+     "oneSided(explain): F3·F4가 원문보다 새로 얻는 것이 있음"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1449,
+    "status": "written",
+    "hint": "은하단끼리 부딪친 총알 은하단에서는, 뒤쪽 천체의 빛이 휘는 중력 렌즈 현상으로 이것을 간접 검출했습니다.",
+    "explain": "표준 우주 모형에서는 우주의 질량·에너지 가운데 보통 물질을 4.9%, 암흑물질을 26.5%로 봅니다. 암흑물질 입자를 직접 잡으려는 실험이 활발하지만 아직 성공하지 못했습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "은하단끼리 부딪친 총알 은하단에서는, 뒤쪽 천체의 빛이 휘는 중력 렌즈 현상으로 이것을 간접 검출했습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "표준 우주 모형에서는 우주의 질량·에너지 가운데 보통 물질을 4.9%, 암흑물질을 26.5%로 봅니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "암흑물질 입자를 직접 잡으려는 실험이 활발하지만 아직 성공하지 못했습니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 9143,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9143,
+    "hash": "3c5e08cca8a14b3c",
+    "grade": 2,
+    "path": "한국 > 한국 대중음악 > 아이돌·K팝",
+    "original": {
+     "question": "멤버를 주기적으로 바꿀 계획으로 출발해 한때 13명이 활동한 아이돌 그룹은 어디일까요?",
+     "answer": "슈퍼주니어",
+     "also": [
+      "슈주",
+      "SJ"
+     ],
+     "hint": "처음에 ‘O.V.E.R’라는 이름으로 불릴 거라는 소문도 있었습니다.",
+     "explain": "회사는 새로 들어올 멤버를 고르고 팀을 떠날 멤버의 명단까지 준비했습니다. 그러다 열세 번째 멤버 규현이 합류한 뒤 교체 계획을 접었고 그룹 이름 뒤에 붙였던 ‘05’도 떼었습니다."
+    },
+    "answerScope": {
+     "kind": "아이돌 그룹 이름",
+     "mustDistinguish": [
+      "13인 안팎의 다른 다인원 그룹(세븐틴 — 13명)",
+      "슈퍼주니어의 유닛 이름"
+     ],
+     "finalAnswers": [
+      "슈퍼주니어",
+      "슈주",
+      "SJ",
+      "Super Junior"
+     ]
+    },
+    "purpose": "이 답을 알면 2000년대 후반 K팝의 대표곡과 팀을 이을 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "멤버를 주기적으로 바꿀 계획 · 한때 13명 활동"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "교체 대비 명단 · 규현 합류 뒤 계획을 접고 05를 뗌"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "처음에 ‘O.V.E.R’라는 이름으로 불릴 거라는 소문도 있었습니다.",
+      "why": "데뷔 전 이름 소문은 답을 모르는 사람을 그룹으로 이어 주지 않는다",
+      "direction": "2009년 \"쏘리 쏘리\"로 크게 흥행한 그룹이라는 직접 길 (F1·F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "2009년 3집 타이틀곡 \"Sorry, Sorry\"는 한국에서 10주 연속 1위를 하며 곧바로 히트했다",
+      "scope": {
+       "who": "이 그룹의 3집 타이틀곡",
+       "limit": "2009년 · 국내 방송 1위 10개"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "그 곡은 타이완 K팝 싱글 차트에서 37주 동안 1위를 지켰다",
+      "scope": {
+       "who": "같은 곡",
+       "limit": "타이완 K팝 차트"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8A%88%ED%8D%BC%EC%A3%BC%EB%8B%88%EC%96%B4&action=raw",
+      "quote": "타이틀 싱글 〈Sorry, Sorry〉는 한국에서 10주 연속 총 10개의 1위 상을 수상하며"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8A%88%ED%8D%BC%EC%A3%BC%EB%8B%88%EC%96%B4&action=raw",
+      "quote": "타이완 K-pop 싱글 차트에서 37주 동안 기록적인 1위를 지켰다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "슈퍼주니어",
+      "슈주",
+      "SJ",
+      "Super Junior",
+      "슈퍼",
+      "주니어",
+      "Super",
+      "Junior"
+     ],
+     "paraphrase": [
+      "슈퍼 후배"
+     ],
+     "claims": [
+      "쏘리 쏘리 춤 동작의 구체 묘사(확인 안 함)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9143,
+    "status": "written",
+    "hint": "이 그룹이 2009년에 낸 3집 타이틀곡 ‘Sorry, Sorry(쏘리 쏘리)’는 한국에서 10주 연속 1위를 하며 크게 히트했습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "이 그룹이 2009년에 낸 3집 타이틀곡 ‘Sorry, Sorry(쏘리 쏘리)’는 한국에서 10주 연속 1위를 하며 크게 히트했습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 10177,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 10177,
+    "hash": "ebcddcad4f1a1c86",
+    "grade": 2,
+    "path": "자연과학 > 화학·원소 > 화합물·분자",
+    "original": {
+     "question": "페퍼민트 기름에서 얻을 수 있고 피부에 바르거나 입에 넣었을 때 시원한 느낌을 주는 물질은 무엇일까요?",
+     "answer": "멘톨",
+     "also": [
+      "멘솔",
+      "박하뇌",
+      "L-멘톨",
+      "맨솔"
+     ],
+     "hint": "실온에서는 흰색이나 투명한 고체 결정입니다.",
+     "explain": "멘톨이 피부에서 시원하게 느껴지는 것은 피부의 차가움 감지 수용체인 TRPM8을 자극하기 때문입니다."
+    },
+    "answerScope": {
+     "kind": "화합물 이름",
+     "mustDistinguish": [
+      "캡사이신 — 화끈한 느낌",
+      "박하유(페퍼민트 기름) — 원료 기름이지 물질 하나가 아님"
+     ],
+     "finalAnswers": [
+      "멘톨",
+      "멘솔",
+      "박하뇌",
+      "L-멘톨",
+      "맨솔",
+      "박하빙",
+      "박하상"
+     ]
+    },
+    "purpose": "이 답을 알면 치약·파스의 화한 느낌이 무엇 때문인지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "페퍼민트 기름에서 얻음 · 바르거나 먹으면 시원함"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "TRPM8 냉감 수용체 자극"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "실온에서는 흰색이나 투명한 고체 결정입니다.",
+      "why": "흰색·투명한 고체 결정은 설탕·소금 등 많은 물질에 맞는다",
+      "direction": "치약·껌·사탕에 들어가고 (F1), 면도 뒤 바르는 제품(F2)과 근육통에 바르는 진통 제품(F3)에도 쓰는 장면",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "치약·구강 청결제 같은 입안 위생 제품과 껌·사탕에 흔히 쓴다",
+      "scope": {
+       "who": "입안 제품과 식품",
+       "limit": "향료 용도"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "면도 비누와 애프터셰이브에 넣어 면도 뒤 따가움을 덜어 준다",
+      "scope": {
+       "who": "면도 제품",
+       "limit": "영문 문서의 용도"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "근육 경련·삠·두통 같은 가벼운 통증에 바르는 진통제로 쓴다",
+      "scope": {
+       "who": "바르는 약",
+       "limit": "가벼운 통증 · 단독이나 다른 성분과 함께"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Menthol&action=raw",
+      "quote": "toothpaste]], mouth and tongue sprays, and more generally as a food flavor agent; such as in [[chewing gum]] and [[candy]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Menthol&action=raw",
+      "quote": "In [[shaving soap]] and [[aftershave]] products to relieve [[razor burn]]."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Menthol&action=raw",
+      "quote": "it is used to relieve minor aches and pains, such as muscle cramps, sprains, headaches"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "멘톨",
+      "멘솔",
+      "박하뇌",
+      "L-멘톨",
+      "맨솔",
+      "박하빙",
+      "박하상",
+      "박하",
+      "menthol",
+      "멘소"
+     ],
+     "paraphrase": [
+      "민트 결정",
+      "페퍼민트 성분",
+      "화한 성분"
+     ],
+     "claims": [
+      "코막힘을 실제로 뚫어 준다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 10177,
+    "status": "written",
+    "hint": "치약과 껌, 사탕에 흔히 들어갑니다. 면도 뒤 따가움을 덜어 주는 애프터셰이브와, 근육 경련이나 삔 데 바르는 진통제에도 쓰입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "치약과 껌, 사탕에 흔히 들어갑니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "면도 뒤 따가움을 덜어 주는 애프터셰이브와, 근육 경련이나 삔 데 바르는 진통제에도 쓰입니다.",
+       "f": [
+        "F2",
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 850,
+   "newIs": {
+    "question": "X",
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 850,
+    "hash": "a8df88386a98eeae",
+    "grade": 3,
+    "path": "자연과학 > 화학·원소 > 화합물·분자",
+    "original": {
+     "question": "한쪽 끝은 물과, 다른 쪽 끝은 기름과 친한 구조 덕분에 때를 물에 씻겨 나가게 하며 비누와 세제의 주성분은 무엇일까요?",
+     "answer": "계면활성제",
+     "also": [
+      "표면활성제"
+     ],
+     "hint": "물과 기름을 고루 섞이게 하는 유화제로도 쓰입니다.",
+     "explain": "광산의 부유선광법에서도 이 물질의 거품에 광물 알갱이가 붙는 성질을 이용합니다."
+    },
+    "answerScope": {
+     "kind": "물질의 종류 이름",
+     "mustDistinguish": [
+      "유화제 — 쓰임의 하나",
+      "비누 — 이 물질의 한 가지",
+      "효소 — 때를 분해하는 다른 성분"
+     ],
+     "finalAnswers": [
+      "계면활성제",
+      "표면활성제"
+     ]
+    },
+    "purpose": "이 답을 알면 비누와 세제가 기름때를 물로 씻어 내는 원리를 설명할 수 있다",
+    "rewrite": [
+     "question",
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "explain",
+      "keepsWhat": "부유선광법에서 거품에 광물 알갱이가 붙는 성질"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "voice",
+      "text": "씻겨 나가게 하며 비누와 세제의 주성분은",
+      "why": "앞 절과 뒤 물음이 이어지지 않아 문장이 어색하다",
+      "direction": "한쪽 끝은 물, 다른 끝은 기름과 친하다는 구조 (F1)와 비누·세제의 주성분이라는 것 (F2)을 끊어 자연스러운 한 물음으로. 때가 씻기는 일은 F3의 범위 안에서",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "물과 기름을 고루 섞이게 하는 유화제로도 쓰입니다.",
+      "why": "물과 기름을 섞는다는 말은 질문의 물·기름 친한 구조를 다시 말한 것이다",
+      "direction": "태어난 아기 가운데 미숙아의 폐에는 이런 물질이 모자라 폐포가 쭈그러들 수 있다는 몸속 길 (F4)",
+      "uses": [
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "물에 녹기 쉬운 부분과 기름에 녹기 쉬운 부분을 함께 지닌 화합물이다",
+      "scope": {
+       "who": "이 물질의 분자",
+       "limit": "일반 정의"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "core",
+      "text": "그 성질 때문에 비누와 세제 등에 많이 쓴다",
+      "scope": {
+       "who": "비누 · 세제",
+       "limit": "대표 용도"
+      },
+      "certainty": "fact",
+      "causal": "문서가 말한 까닭: 친수·소수 부분을 함께 지녀 비누와 세제로 쓴다",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "모여서 만든 미셀의 안쪽에 기름 같은 것이 들어가 물에 녹게 되며, 이것이 세제 작용의 기본 원리다",
+      "scope": {
+       "who": "일정 농도·온도 이상의 물속",
+       "limit": "미셀이 생기는 조건에서"
+      },
+      "certainty": "fact",
+      "causal": "문서가 말한 까닭: 소수성 물질이 미셀 안쪽에 들어가 물에 녹는다",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "hint",
+      "text": "미숙아의 호흡곤란 증후군은 폐에서 이런 물질의 생성이 덜 발달해 생긴다",
+      "scope": {
+       "who": "미숙아의 폐",
+       "limit": "폐에서 만드는 종류"
+      },
+      "certainty": "fact",
+      "causal": "문서가 말한 까닭: 폐의 그 물질 생성이 덜 발달해 증후군이 생긴다",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B3%84%EB%A9%B4%ED%99%9C%EC%84%B1%EC%A0%9C&action=raw",
+      "quote": "[[물]]에 녹기 쉬운 친수성 부분과 [[기름]]에 녹기 쉬운 소수성 부분을 가지고 있는 화합물이다"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B3%84%EB%A9%B4%ED%99%9C%EC%84%B1%EC%A0%9C&action=raw",
+      "quote": "이런 성질 때문에 [[비누]]나 [[세제]] 등으로 많이 활용되어 왔다"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B3%84%EB%A9%B4%ED%99%9C%EC%84%B1%EC%A0%9C&action=raw",
+      "quote": "기름과 같이 소수성 물질은 미셀의 안쪽 부분에 위치하게 되어 안정화 되고 물에 녹게 되는데"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Infant_respiratory_distress_syndrome&action=raw",
+      "quote": "caused by developmental insufficiency of [[pulmonary surfactant]] production"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "계면활성제",
+      "표면활성제",
+      "계면",
+      "활성",
+      "표면",
+      "surfactant",
+      "界面"
+     ],
+     "paraphrase": [
+      "경계면을 움직이게 하는 물질",
+      "표면장력을 낮추는 물질"
+     ],
+     "claims": [
+      "세제 성분 모두가 이 물질이다"
+     ]
+    },
+    "short": [
+     "질문은 \"비누와 세제의 주성분\"을 지켜야 가름이 유지됨. 힌트의 F4는 \"폐에서 만드는 이 종류의 물질\"이라고 하되 이름 조각을 쓰지 않는다"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 850,
+    "status": "written",
+    "question": "비누와 세제의 주성분입니다. 분자의 한쪽은 물과, 다른 쪽은 기름과 친해서 기름때를 물에 씻겨 나가게 하는 이 물질은 무엇일까요?",
+    "hint": "사람의 폐에서도 이런 종류의 물질을 만듭니다. 미숙아는 폐에서 이 물질을 만드는 기능이 덜 발달해 호흡곤란 증후군을 겪기도 합니다.",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "비누와 세제의 주성분입니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "분자의 한쪽은 물과, 다른 쪽은 기름과 친해서 기름때를 물에 씻겨 나가게 하는 이 물질은 무엇일까요?",
+       "f": [
+        "F1",
+        "F3"
+       ]
+      }
+     ],
+     "hint": [
+      {
+       "s": "사람의 폐에서도 이런 종류의 물질을 만듭니다.",
+       "f": [
+        "F4"
+       ]
+      },
+      {
+       "s": "미숙아는 폐에서 이 물질을 만드는 기능이 덜 발달해 호흡곤란 증후군을 겪기도 합니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 844,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 844,
+    "hash": "6a061e1004abb67e",
+    "grade": 2,
+    "path": "자연과학 > 화학·원소 > 화합물·분자",
+    "original": {
+     "question": "술에 들어 있는 알코올로, 소독에 쓸 때는 순수한 것보다 물을 섞어 70퍼센트 정도로 낮춰 쓰는 것은 무엇일까요?",
+     "answer": "에탄올",
+     "also": [
+      "에틸알코올",
+      "에틸알콜",
+      "주정",
+      "C2H5OH",
+      "에타놀"
+     ],
+     "hint": "곡식과 과일의 당이 발효하며 생기는 알코올로, 맥주를 비롯한 여러 술에 든 성분입니다.",
+     "explain": "물이 함께 있으면 단백질 변성이 더 잘 일어납니다. 순수 알코올보다 물을 섞은 쪽의 살균력이 나을 수 있는 까닭입니다."
+    },
+    "answerScope": {
+     "kind": "알코올 화합물 이름",
+     "mustDistinguish": [
+      "메탄올 — 마시면 안 되는 알코올",
+      "아이소프로판올 — 소독용이지만 술에 든 것이 아님"
+     ],
+     "finalAnswers": [
+      "에탄올",
+      "에틸알코올",
+      "에틸알콜",
+      "주정",
+      "C2H5OH",
+      "에타놀"
+     ]
+    },
+    "purpose": "이 답을 알면 술·손 소독제·자동차 연료에 같은 물질이 쓰인다는 것을 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "술에 든 알코올 · 소독에는 70% 정도로 낮춰 씀"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "물이 있으면 단백질 변성이 더 잘 일어남"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "곡식과 과일의 당이 발효하며 생기는 알코올로, 맥주를 비롯한 여러 술에 든 성분입니다.",
+      "why": "술에 든 알코올이라는 질문의 말을 발효와 맥주로 다시 말한 것이다",
+      "direction": "브라질에서 사탕수수로 만들어 휘발유에 섞고 자동차 연료로 넣는다는 길 (F1·F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "브라질에서 파는 휘발유에는 이 물질이 최소 25% 들어 있다",
+      "scope": {
+       "who": "브라질의 휘발유",
+       "limit": "문서 시점의 브라질"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "브라질산은 사탕수수를 원료로 만든다",
+      "scope": {
+       "who": "브라질산 연료용",
+       "limit": "브라질"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Ethanol&action=raw",
+      "quote": "[[Gasoline]] sold in Brazil contains at least 25% [[anhydrous]] ethanol."
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%97%90%ED%83%84%EC%98%AC&action=raw",
+      "quote": "브라질산 에탄올은 [[사탕수수]]를 원료로 생산되며"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "에탄올",
+      "에틸알코올",
+      "에틸알콜",
+      "주정",
+      "C2H5OH",
+      "에타놀",
+      "에탄",
+      "에틸",
+      "알코올",
+      "알콜",
+      "ethanol"
+     ],
+     "paraphrase": [
+      "술의 정신",
+      "곡물 술 성분"
+     ],
+     "claims": [
+      "브라질 밖 모든 휘발유의 혼합 비율"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 844,
+    "status": "written",
+    "hint": "브라질에서는 사탕수수로 이것을 만듭니다. 브라질에서 파는 휘발유에는 이것이 25% 이상 섞여 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "브라질에서는 사탕수수로 이것을 만듭니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "브라질에서 파는 휘발유에는 이것이 25% 이상 섞여 있습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 5466,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5466,
+    "hash": "41614b8ab5b979d8",
+    "grade": 2,
+    "path": "한국 > 한국 대중음악 > 아이돌·K팝",
+    "original": {
+     "question": "방탄소년단이 2017년 발표한 'YOU NEVER WALK ALONE'의 타이틀곡입니다. 뮤직비디오에 눈 덮인 기차역이 나오는 이 노래는 무엇일까요?",
+     "answer": "봄날",
+     "also": [
+      "Spring Day"
+     ],
+     "hint": "영상에 'Omelas' 네온 간판이 나오며, 르 귄의 단편과 영화 '설국열차'에서 영감을 받았습니다.",
+     "explain": "뮤직비디오는 최용석 감독이 연출해 양주 일영역과 화성 수섬, 강릉 주문진에서 촬영했습니다. 노래는 2017년 멜론 뮤직 어워드 올해의 노래상을 받았습니다."
+    },
+    "answerScope": {
+     "kind": "노래 제목",
+     "mustDistinguish": [
+      "Not Today — 같은 음반의 후속곡",
+      "방탄소년단의 다른 곡"
+     ],
+     "finalAnswers": [
+      "봄날",
+      "Spring Day"
+     ]
+    },
+    "purpose": "이 답을 알면 그리움을 겨울에 빗댄 이 곡이 왜 오래 사랑받았는지 말할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "2017년 YOU NEVER WALK ALONE 타이틀곡 · 눈 덮인 기차역"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "최용석 감독 · 촬영지 · 2017 MMA 올해의 노래"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "영상에 'Omelas' 네온 간판이 나오며, 르 귄의 단편과 영화 '설국열차'에서 영감을 받았습니다.",
+      "why": "간판과 영감을 준 작품은 뮤직비디오를 깊이 본 사람만 곡으로 잇는다",
+      "direction": "그리움과 이별을 마음속 겨울에 빗대고 그 겨울이 끝나길 바라는 노랫말 (F1), 멜론 디지털 차트에 가장 오래 머문 곡이라는 기록 (F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "노랫말은 사랑하는 사람과의 그리움과 이별을 \"마음속 겨울\"이라는 계절 비유로 그린다",
+      "scope": {
+       "who": "이 곡의 노랫말",
+       "limit": "영문 문서의 해석"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "멜론 디지털 차트에 지금까지 가장 오래 머문 곡이다",
+      "scope": {
+       "who": "멜론 디지털 차트",
+       "limit": "문서 시점까지의 기록"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Spring_Day_(song)&action=raw",
+      "quote": "uses a seasonal metaphor to compare the longing and separation from loved ones to \"internal winter.\""
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Spring_Day_(song)&action=raw",
+      "quote": "\"Spring Day\" is the longest-charting song on Melon's digital chart to date."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "봄날",
+      "Spring Day",
+      "봄",
+      "Spring",
+      "Day",
+      "春"
+     ],
+     "paraphrase": [
+      "겨울 다음 계절",
+      "꽃 피는 계절의 하루"
+     ],
+     "claims": [
+      "시점 없이 \"지금도 차트에 있다\"고 단정"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5466,
+    "status": "written",
+    "hint": "사랑하는 사람과 떨어져 그리워하는 마음을 ‘마음속 겨울’에 빗댄 노래입니다. 멜론 디지털 차트에 가장 오래 머문 곡이라는 기록을 세웠습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "사랑하는 사람과 떨어져 그리워하는 마음을 ‘마음속 겨울’에 빗댄 노래입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "멜론 디지털 차트에 가장 오래 머문 곡이라는 기록을 세웠습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 840,
+   "newIs": {
+    "hint": "X",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 840,
+    "hash": "8dcba51e1736a6fd",
+    "grade": 1,
+    "path": "자연과학 > 화학·원소 > 화합물·분자",
+    "original": {
+     "question": "탄소 원자 하나와 산소 원자 둘로 이루어지며, 식물이 광합성에 쓰는 온실 기체는 무엇일까요?",
+     "answer": "이산화탄소",
+     "also": [
+      "CO2",
+      "탄산가스",
+      "CO₂",
+      "무수탄산"
+     ],
+     "hint": "가시광선은 통과시키지만 적외선은 흡수합니다.",
+     "explain": "이산화탄소 분자가 양쪽으로 대칭을 이루며 늘어날 때는 적외선 분광으로 그 진동을 볼 수 없습니다. 같은 진동을 라만 분광으로는 잡아낼 수 있습니다."
+    },
+    "answerScope": {
+     "kind": "기체(화합물) 이름",
+     "mustDistinguish": [
+      "일산화탄소 — 산소 원자가 하나인 유독 기체",
+      "메테인 — 다른 온실 기체"
+     ],
+     "finalAnswers": [
+      "이산화탄소",
+      "CO2",
+      "탄산가스",
+      "CO₂",
+      "무수탄산",
+      "탄산 무수물"
+     ]
+    },
+    "purpose": "이 답을 알면 드라이아이스·탄산음료·부푼 빵에 든 기체를 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "탄소 1 산소 2 · 광합성에 쓰는 온실 기체"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "가시광선은 통과시키지만 적외선은 흡수합니다.",
+      "why": "적외선을 가두는 성질은 질문의 온실 기체를 풀어 말한 것이다",
+      "direction": "이 기체를 얼린 것이 드라이아이스라는 길 (F1), 빵 반죽을 부풀리는 기체 (F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "이산화탄소 분자가 양쪽으로 대칭을 이루며 늘어날 때는 적외선 분광으로 그 진동을 볼 수 없습니다. 같은 진동을 라만 분광으로는 잡아낼 수 있습니다.",
+      "why": "분광법 설명만 있어 곁가지이고 보통 사람이 새로 얻는 것이 적다",
+      "direction": "분광 이야기를 버리고 드라이아이스가 액체를 거치지 않고 바로 기체가 되는 것 (F1·F3)이나 대기 농도가 산업화 전 280ppm에서 428ppm으로 는 것 (F4)",
+      "uses": [
+       "F1",
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 물질이 고체가 된 것을 흔히 드라이아이스라고 부른다",
+      "scope": {
+       "who": "고체 상태",
+       "limit": "일상 이름"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "빵 효모가 반죽 속 당을 발효해 내는 이 기체가 반죽에 생긴다",
+      "scope": {
+       "who": "제빵 효모",
+       "limit": "효모 발효 — 화학 팽창제도 같은 기체를 냄"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "보통 기압에서는 액체가 되지 않고 고체에서 바로 기체로 변해, 잠깐 식히는 냉각제로 흔히 쓴다",
+      "scope": {
+       "who": "드라이아이스",
+       "limit": "지구의 보통 대기압"
+      },
+      "certainty": "fact",
+      "causal": "문서가 말한 까닭: 보통 기압에서 액체 상태가 없어 임시 냉각에 흔히 씀",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "대기 중 농도는 산업화 전 280ppm에서 2025년 7월 기준 428ppm(약 0.043%)으로 늘었다",
+      "scope": {
+       "who": "지구 대기",
+       "limit": "2025년 7월 기준"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Carbon_dioxide&action=raw",
+      "quote": "In its solid state, carbon dioxide is commonly called [[dry ice]]."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Carbon_dioxide&action=raw",
+      "quote": "[[Baker's yeast]] produces carbon dioxide by fermentation of sugars within the dough"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Dry_ice&action=raw",
+      "quote": "does not have a [[liquid state]] at normal atmospheric pressure and [[Sublimation (phase transition)|sublimes]] directly from the solid state"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Carbon_dioxide&action=raw",
+      "quote": "at 428&nbsp;[[parts per million]] (ppm),{{efn|where \"part\" here means per [[molecule]]<ref>{{Cite web |date=2022-11-18 |title=CO2 Gas Concentration Defined |url=https://www.co2meter.com/blogs/news/15164297-co2-gas-concentration-defined |access-date=2023-09-05 |website=CO2 Meter |language=en}}</ref>}} or about 0.043% (as of July 2025) having risen from pre-industrial levels of 280&nbsp;ppm"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "이산화탄소",
+      "CO2",
+      "탄산가스",
+      "CO₂",
+      "무수탄산",
+      "탄산 무수물",
+      "이산화",
+      "탄소",
+      "탄산",
+      "carbon",
+      "무수"
+     ],
+     "paraphrase": [
+      "산소 둘 탄소 하나",
+      "숨을 내쉴 때 나오는 탄 기체"
+     ],
+     "claims": [
+      "탄산음료의 맛이 거품이 터져서 난다"
+     ]
+    },
+    "short": [
+     "힌트에 \"탄산음료\"는 \"탄산\"이 답 조각이라 못 씀"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 840,
+    "status": "written",
+    "hint": "이 기체가 고체가 된 것을 흔히 드라이아이스라고 부릅니다. 빵 반죽 속에서 효모가 당을 발효할 때도 이 기체가 나옵니다.",
+    "explain": "이산화탄소는 보통 기압에서 액체가 되지 않습니다. 고체인 드라이아이스는 바로 기체로 변해, 잠깐 식히는 냉각제로 흔히 쓰입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "이 기체가 고체가 된 것을 흔히 드라이아이스라고 부릅니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "빵 반죽 속에서 효모가 당을 발효할 때도 이 기체가 나옵니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "이산화탄소는 보통 기압에서 액체가 되지 않습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "고체인 드라이아이스는 바로 기체로 변해, 잠깐 식히는 냉각제로 흔히 쓰입니다.",
+       "f": [
+        "F1",
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 1519,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1519,
+    "hash": "53637339b82c7799",
+    "grade": 1,
+    "path": "자연과학 > 화학·원소 > 주기율표",
+    "original": {
+     "question": "대기의 약 21%를 차지하며, 호흡과 연소로 쓰이면서도 광합성 덕분에 그 비율이 거의 일정하게 유지되는 원소는 무엇일까요?",
+     "answer": "산소",
+     "also": [],
+     "hint": "수소와 함께 물 분자를 이루는 원소입니다.",
+     "explain": "대기 중 산소를 만드는 일은 바다에서도 일어납니다. 산소 생산의 약 4분의 3은 대양의 식물성 플랑크톤과 조류가 맡습니다."
+    },
+    "answerScope": {
+     "kind": "원소 이름",
+     "mustDistinguish": [
+      "오존 — 같은 원소의 다른 형태",
+      "질소 — 대기의 가장 많은 성분"
+     ],
+     "finalAnswers": [
+      "산소"
+     ]
+    },
+    "purpose": "이 답을 알면 우리가 들이마시는 기체가 어디서 오고 어떻게 쌓였는지 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "explain"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "대기의 약 21% · 호흡·연소 · 광합성으로 비율 유지"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "수소와 함께 물 분자를 이룸"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "사실",
+      "text": "대양이 약 4분의 3",
+      "why": "맞는 사실: 지구 산소 생산의 약 절반을 바다가 맡는 것으로 추정한다",
+      "direction": "바다 몫은 대략 절반이라고 바로잡고 (F1), 바다 생물이 비슷한 양을 다시 쓴다는 것 (F2)이나 가장 작은 광합성 생물 프로클로로코쿠스 (F3)",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "과학자들은 지구 산소 생산의 대략 절반이 바다에서 나온다고 추정한다",
+      "scope": {
+       "who": "바다(주로 플랑크톤)",
+       "limit": "추정값 · 대략 절반"
+      },
+      "certainty": "estimate",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "바다가 만드는 만큼과 대략 같은 양을 바다 생물이 다시 쓴다",
+      "scope": {
+       "who": "바다 생물",
+       "limit": "대략"
+      },
+      "certainty": "estimate",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "프로클로로코쿠스는 지구에서 가장 작은 광합성 생물이다",
+      "scope": {
+       "who": "바다의 플랑크톤 한 종",
+       "limit": "광합성 생물 가운데"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://oceanservice.noaa.gov/facts/ocean-oxygen.html",
+      "quote": "Scientists estimate that roughly half of the oxygen production on Earth comes from the ocean."
+     },
+     {
+      "id": "S2",
+      "url": "https://oceanservice.noaa.gov/facts/ocean-oxygen.html",
+      "quote": "roughly the same amount is consumed by marine life"
+     },
+     {
+      "id": "S3",
+      "url": "https://oceanservice.noaa.gov/facts/ocean-oxygen.html",
+      "quote": "Prochlorococcus, is the smallest photosynthetic organism on Earth"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "산소",
+      "酸素",
+      "oxygen"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "바다가 4분의 3을 만든다",
+      "바다가 순산소를 절반 공급한다(소비를 빼지 않은 값)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1519,
+    "status": "written",
+    "explain": "과학자들은 지구에서 만들어지는 산소의 대략 절반이 바다에서 나온다고 추정합니다. 다만 바다에서 만들어지는 산소와 대략 같은 양을 바다 생물이 다시 쓰는 것으로 봅니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "과학자들은 지구에서 만들어지는 산소의 대략 절반이 바다에서 나온다고 추정합니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "다만 바다에서 만들어지는 산소와 대략 같은 양을 바다 생물이 다시 쓰는 것으로 봅니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ]
+  }
+ ]
+}
