@@ -1,0 +1,2777 @@
+{
+ "done": true,
+ "rev": "r4",
+ "batch": "j-016-01",
+ "cards": [
+  {
+   "id": 11828,
+   "rev": "r4",
+   "blind1": "교착 상태",
+   "blind2": "교착 상태",
+   "fact": {
+    "v": "ok",
+    "items": [
+     {
+      "at": "q",
+      "text": "서로 자원을 기다려 못 나아감",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B5%90%EC%B0%A9_%EC%83%81%ED%83%9C&action=raw",
+      "quote": "더 이상 진행할 수 없는 상황을 의미하는데"
+     },
+     {
+      "at": "rel",
+      "text": "그 상황이 교착 상태",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B5%90%EC%B0%A9_%EC%83%81%ED%83%9C&action=raw",
+      "quote": "더 이상 진행할 수 없는 상황을 의미하는데"
+     },
+     {
+      "at": "hint",
+      "text": "네 조건 동시",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B5%90%EC%B0%A9_%EC%83%81%ED%83%9C&action=raw",
+      "quote": "다음의 조건들이 동시에 발생할 때만 나타날 수 있다"
+     },
+     {
+      "at": "exp",
+      "text": "1971년 코프먼 조건",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B5%90%EC%B0%A9_%EC%83%81%ED%83%9C&action=raw",
+      "quote": "1971년 논문에서 처음 기술된 이후 '코프먼 조건'으로 알려져"
+     },
+     {
+      "at": "exp",
+      "text": "타조 알고리즘",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B5%90%EC%B0%A9_%EC%83%81%ED%83%9C&action=raw",
+      "quote": "[[타조 알고리즘]]의 적용 사례이기도 하다"
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "상황",
+    "rival": "라이브록(livelock)",
+    "block": "어느 쪽도 다음 단계로 넘어가지 못하는"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "⑤",
+    "areaSub": "디지털 생활",
+    "reach": "c",
+    "reachWhy": "컴퓨터 교양서와 정보처리 시험에서 데드락으로 만난다",
+    "payoff": "high",
+    "payoffWhy": "이 답을 알면 프로그램이 멈춰 버릴 때 서로 기다리는 구조가 원인일 수 있음을 설명할 수 있다",
+    "v": "want"
+   },
+   "name": {
+    "v": "na"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "narrow",
+    "link": "네 가지 조건이 한꺼번에 → 운영체제에서 배우는 네 가지 발생 조건 → 교착 상태"
+   },
+   "explain": {
+    "v": "ok",
+    "flaws": []
+   },
+   "voice": {
+    "v": "ok"
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "데드락",
+      "v": "keep"
+     },
+     {
+      "t": "데드록",
+      "v": "keep"
+     }
+    ]
+   },
+   "grade": {
+    "v": 3,
+    "why": "운영체제 용어라 일반 힌트 뒤에 맞힐 만함"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "ok",
+    "seen": true
+   },
+   "note": ""
+  },
+  {
+   "id": 12513,
+   "rev": "r4",
+   "blind1": "경쟁 상태",
+   "blind2": "경쟁 상태",
+   "fact": {
+    "v": "ok",
+    "items": [
+     {
+      "at": "q",
+      "text": "순서에 따라 뜻밖의 결과",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B2%BD%EC%9F%81_%EC%83%81%ED%83%9C&action=raw",
+      "quote": "사건의 순서나 타이밍에 의존하게 되어 예상치 못하거나"
+     },
+     {
+      "at": "rel",
+      "text": "그 상황이 경쟁 상태",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B2%BD%EC%9F%81_%EC%83%81%ED%83%9C&action=raw",
+      "quote": "사건의 순서나 타이밍에 의존하게 되어 예상치 못하거나"
+     },
+     {
+      "at": "hint",
+      "text": "계수기 비트가 동시에 안 바뀜",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Race_condition&action=raw",
+      "quote": "do not change exactly simultaneously, there will be inconsistent intermediate patterns"
+     },
+     {
+      "at": "exp",
+      "text": "상호 배제로 방지",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B2%BD%EC%9F%81_%EC%83%81%ED%83%9C&action=raw",
+      "quote": "[[상호 배제]]를 사용하면 경쟁 상태를 방지할 수 있다"
+     },
+     {
+      "at": "exp",
+      "text": "난수에 일부러 이용",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B2%BD%EC%9F%81_%EC%83%81%ED%83%9C&action=raw",
+      "quote": "경쟁 상태는 의도적으로 [[하드웨어 난수 발생기]]"
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "상황",
+    "rival": "교착 상태",
+    "block": "어느 일이 먼저 끝나느냐에 따라"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "⑤",
+    "areaSub": "디지털 생활",
+    "reach": "c",
+    "reachWhy": "프로그래밍 교양서와 보안 사고 기사에서 레이스 컨디션으로 만난다",
+    "payoff": "mid",
+    "v": "fine"
+   },
+   "name": {
+    "v": "na"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "narrow",
+    "link": "계수기의 숫자가 바뀌는 순간 → 자리마다 바뀌는 때가 어긋남 → 경쟁 상태"
+   },
+   "explain": {
+    "v": "ok",
+    "flaws": []
+   },
+   "voice": {
+    "v": "ok"
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "레이스 컨디션",
+      "v": "keep"
+     },
+     {
+      "t": "경쟁 위험",
+      "v": "keep"
+     },
+     {
+      "t": "경쟁 조건",
+      "v": "keep"
+     },
+     {
+      "t": "경합 상태",
+      "v": "keep"
+     },
+     {
+      "t": "경합 조건",
+      "v": "keep"
+     },
+     {
+      "t": "레이스 상태",
+      "v": "keep"
+     }
+    ]
+   },
+   "grade": {
+    "v": 3,
+    "why": "전공 색이 있으나 이름이 직관적"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "ok",
+    "seen": true
+   },
+   "note": ""
+  },
+  {
+   "id": 12644,
+   "rev": "r4",
+   "blind1": "지퍼 병합",
+   "blind2": "지퍼 병합",
+   "fact": {
+    "v": "ok",
+    "items": [
+     {
+      "at": "q",
+      "text": "끝까지 가서 번갈아 합류",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Merge_(traffic)&action=raw",
+      "quote": "continue to drive up to the point of closure of one stream and merge"
+     },
+     {
+      "at": "rel",
+      "text": "그 방식이 지퍼 합류",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Merge_(traffic)&action=raw",
+      "quote": "The late merge method, also known as zipper merging"
+     },
+     {
+      "at": "hint",
+      "text": "두 차로에 걸쳐 막음",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Merge_(traffic)&action=raw",
+      "quote": "These drivers sometimes straddle lanes to block late mergers."
+     },
+     {
+      "at": "exp",
+      "text": "I-77 정체 8마일→2마일",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Merge_(traffic)&action=raw",
+      "quote": "the maximum length of the backup was reduced from eight miles to two"
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "교통 방식",
+    "rival": "조기 합류",
+    "block": "끝나는 곳까지 두 줄이 나란히 가다가"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "④",
+    "areaSub": "교통",
+    "reach": "b",
+    "reachWhy": "교통 캠페인과 뉴스에서 지퍼처럼 번갈아 들어가라는 안내로 만난다",
+    "payoff": "high",
+    "payoffWhy": "이 답을 알면 차로가 줄어드는 곳에서 끝까지 가서 번갈아 들어가는 까닭을 설명할 수 있다",
+    "v": "want"
+   },
+   "name": {
+    "v": "na"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "story",
+    "why": "끼어들기를 막는 운전자의 행동은 답을 모르는 사람을 이름으로 데려가지 않음"
+   },
+   "explain": {
+    "v": "ok",
+    "flaws": []
+   },
+   "voice": {
+    "v": "fix",
+    "spots": [
+     {
+      "at": "explain",
+      "text": "지퍼 합류는 미국 노스캐롤라이나의 77번 주간고속도로에서 안내한 뒤",
+      "why": "지퍼 합류가 안내한 것처럼 읽혀 주어와 서술어가 어긋남"
+     }
+    ]
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "지퍼 방식 합류",
+      "v": "keep"
+     },
+     {
+      "t": "지퍼식 합류",
+      "v": "keep"
+     },
+     {
+      "t": "지퍼 병합",
+      "v": "keep"
+     },
+     {
+      "t": "지퍼 머지",
+      "v": "candidate",
+      "rule": "A4",
+      "why": "영어 zipper merge 를 소리대로 부를 수 있음"
+     }
+    ]
+   },
+   "grade": {
+    "v": 3,
+    "why": "지금 등급 유지"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "ok",
+    "seen": true
+   },
+   "note": ""
+  },
+  {
+   "id": 2204,
+   "rev": "r4",
+   "blind1": "커널",
+   "blind2": "커널",
+   "fact": {
+    "v": "ok",
+    "items": [
+     {
+      "at": "q",
+      "text": "스케줄링·장치 관리",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%BB%A4%EB%84%90_(%EC%BB%B4%ED%93%A8%ED%8C%85)&action=raw",
+      "quote": "와 같은 하드웨어 장치 관리"
+     },
+     {
+      "at": "rel",
+      "text": "운영체제 핵심 프로그램",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%BB%A4%EB%84%90_(%EC%BB%B4%ED%93%A8%ED%8C%85)&action=raw",
+      "quote": "운영체제]] 핵심에 있는 [[컴퓨터 프로그램]]"
+     },
+     {
+      "at": "hint",
+      "text": "시스템 콜 요청",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Kernel_(operating_system)&action=raw",
+      "quote": "requests a service from the kernel, it must invoke a [[system call]]"
+     },
+     {
+      "at": "exp",
+      "text": "보호 공간에서 다른 앱 보호",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%BB%A4%EB%84%90_(%EC%BB%B4%ED%93%A8%ED%8C%85)&action=raw",
+      "quote": "오작동하는 응용 프로그램이 다른 응용 프로그램에 영향을 주거나 전체 운영체제를 충돌시키는 것을 방지"
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "프로그램",
+    "rival": "장치 드라이버",
+    "block": "운영체제의 핵심에서 시스템을 제어하는"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "⑤",
+    "areaSub": "디지털 생활",
+    "reach": "c",
+    "reachWhy": "리눅스·안드로이드 업데이트 소식에서 커널 버전으로 만난다",
+    "payoff": "mid",
+    "v": "fine"
+   },
+   "name": {
+    "v": "na"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "narrow",
+    "link": "시스템 콜을 통해 → 프로그램이 운영체제 속 핵심에 부탁하는 창구 → 커널"
+   },
+   "explain": {
+    "v": "ok",
+    "flaws": []
+   },
+   "voice": {
+    "v": "ok"
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "운영체제 커널",
+      "v": "keep"
+     }
+    ]
+   },
+   "grade": {
+    "v": 3,
+    "why": "지금 등급 유지"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "ok",
+    "seen": true
+   },
+   "note": ""
+  },
+  {
+   "id": 12949,
+   "rev": "r4",
+   "blind1": "항독소",
+   "blind2": "항독소",
+   "fact": {
+    "v": "wrong",
+    "items": [
+     {
+      "at": "q",
+      "text": "뱀독 중화 치료",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%AD%EB%8F%85%EC%86%8C&action=raw",
+      "quote": "뱀이나 전갈 등 독이 있는 동물에 물렸을 경우, 치료제로 투여된다"
+     },
+     {
+      "at": "rel",
+      "text": "항체로 독소 중화",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%AD%EB%8F%85%EC%86%8C&action=raw",
+      "quote": "동물의 독이나 세균의 독소에 대한 항체로 독소를 중화하는 작용"
+     },
+     {
+      "at": "hint",
+      "text": "양·라마·낙타",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Antivenom&action=raw",
+      "quote": "The host animals may include horses, donkeys, goats, sheep, rabbits, chickens, llamas, and camels."
+     },
+     {
+      "at": "exp",
+      "text": "처음 상품화된 것은 뱀독 혈청(antivenom)이며 항독소 전체의 최초가 아님",
+      "v": "wrong",
+      "url": "https://en.wikipedia.org/w/index.php?title=Antivenom&action=raw",
+      "quote": "became the first commercially available antivenom product"
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "치료 물질",
+    "rival": "백신",
+    "block": "몸에 들어온 독을 항체로 중화하는"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "①",
+    "areaSub": "약 · 치료",
+    "reach": "b",
+    "reachWhy": "뱀 물림 사고 뉴스와 의학 다큐에서 항독소·해독 혈청으로 만난다",
+    "payoff": "high",
+    "payoffWhy": "이 답을 알면 독사에 물렸을 때 병원에 가야 하는 까닭과 항체 치료를 설명할 수 있다",
+    "v": "want"
+   },
+   "name": {
+    "v": "na"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "narrow",
+    "link": "양이나 라마, 낙타 같은 동물 → 동물 몸에서 뽑아 만드는 혈청 → 항독소"
+   },
+   "explain": {
+    "v": "ok",
+    "flaws": []
+   },
+   "voice": {
+    "v": "ok"
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "항사독소",
+      "v": "keep"
+     },
+     {
+      "t": "항독혈청",
+      "v": "keep"
+     },
+     {
+      "t": "해독 혈청",
+      "v": "keep"
+     },
+     {
+      "t": "항뱀독소",
+      "v": "candidate",
+      "rule": "A4",
+      "why": "뱀독 항독소를 부르는 흔한 다른 꼴"
+     },
+     {
+      "t": "항사독 혈청",
+      "v": "candidate",
+      "rule": "A4",
+      "why": "뱀독 혈청을 부르는 꼴"
+     }
+    ]
+   },
+   "grade": {
+    "v": 3,
+    "why": "지금 등급 유지"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "ok",
+    "seen": true
+   },
+   "note": "해설의 \"처음 상품화된 항독소\"는 문서의 antivenom(뱀독 혈청)을 항독소 전체로 넓힘. 대표 정답은 뱀독이면 항사독소가 더 좁고 정확할 수 있음"
+  },
+  {
+   "id": 13379,
+   "rev": "r4",
+   "blind1": "파스",
+   "blind2": "파스",
+   "fact": {
+    "v": "ok",
+    "items": [
+     {
+      "at": "q",
+      "text": "붙이는 약물 천",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8C%8C%EC%8A%A4_(%EC%9D%98%EC%95%BD%ED%92%88)&action=raw",
+      "quote": "약물이 포함된 점착 패치"
+     },
+     {
+      "at": "rel",
+      "text": "그것이 파스",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8C%8C%EC%8A%A4_(%EC%9D%98%EC%95%BD%ED%92%88)&action=raw",
+      "quote": "약물이 포함된 점착 패치"
+     },
+     {
+      "at": "hint",
+      "text": "화끈·시원한 느낌",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Transdermal_analgesic_patch&action=raw",
+      "quote": "by causing other sensations (itching, warmth, or cooling)"
+     },
+     {
+      "at": "exp",
+      "text": "멘톨·캡사이신이 감각으로 통증 가림",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Transdermal_analgesic_patch&action=raw",
+      "quote": "which are thought to mask pain signals by causing other sensations"
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "외용약",
+    "rival": "반창고",
+    "block": "천에 약물을 바른 외용약"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "①",
+    "areaSub": "약 · 치료",
+    "reach": "a",
+    "reachWhy": "약국에서 사서 허리와 어깨에 붙이며 늘 부르는 말이다",
+    "payoff": "mid",
+    "v": "fine"
+   },
+   "name": {
+    "v": "na"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "narrow",
+    "link": "화끈거리거나 시원한 → 어깨에 붙이는 냉·온 제품 → 파스"
+   },
+   "explain": {
+    "v": "ok",
+    "flaws": []
+   },
+   "voice": {
+    "v": "ok"
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": []
+   },
+   "grade": {
+    "v": 1,
+    "why": "생활어"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "ok",
+    "seen": true
+   },
+   "note": ""
+  },
+  {
+   "id": 9786,
+   "rev": "r4",
+   "blind1": "메스암페타민",
+   "blind2": "메스암페타민",
+   "fact": {
+    "v": "ok",
+    "items": [
+     {
+      "at": "q",
+      "text": "암페타민 유도 각성제",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A9%94%EC%8A%A4%EC%95%94%ED%8E%98%ED%83%80%EB%AF%BC&action=raw",
+      "quote": "중추 신경을 강력하게 흥분시키는"
+     },
+     {
+      "at": "rel",
+      "text": "그것이 메스암페타민",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A9%94%EC%8A%A4%EC%95%94%ED%8E%98%ED%83%80%EB%AF%BC&action=raw",
+      "quote": "일본에서는 메스암페타민의 제조·유통·사용·소지가 금지"
+     },
+     {
+      "at": "hint",
+      "text": "페르비틴 성분",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Methamphetamine&action=raw",
+      "quote": "a methamphetamine brand used by German soldiers"
+     },
+     {
+      "at": "exp",
+      "text": "1941 상품명 필로폰",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A9%94%EC%8A%A4%EC%95%94%ED%8E%98%ED%83%80%EB%AF%BC&action=raw",
+      "quote": "1941년]]에 출시한 상품 이름"
+     },
+     {
+      "at": "exp",
+      "text": "노동을 사랑한다",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A9%94%EC%8A%A4%EC%95%94%ED%8E%98%ED%83%80%EB%AF%BC&action=raw",
+      "quote": "'노동을 사랑한다'는 뜻의"
+     },
+     {
+      "at": "exp",
+      "text": "일본에서 금지",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A9%94%EC%8A%A4%EC%95%94%ED%8E%98%ED%83%80%EB%AF%BC&action=raw",
+      "quote": "일본에서는 메스암페타민의 제조·유통·사용·소지가 금지"
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "각성제",
+    "rival": "암페타민",
+    "block": "암페타민에서 파생된 물질"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "①",
+    "areaSub": "약 · 치료",
+    "reach": "b",
+    "reachWhy": "마약 사건 뉴스에서 필로폰·메스암페타민으로 되풀이해 만난다",
+    "payoff": "high",
+    "payoffWhy": "이 답을 알면 필로폰 뉴스가 어떤 약물 이야기인지 이해할 수 있다",
+    "v": "want"
+   },
+   "name": {
+    "v": "na"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "narrow",
+    "link": "'페르비틴' → 2차 대전 병사들이 잠을 쫓던 각성제 → 메스암페타민"
+   },
+   "explain": {
+    "v": "ok",
+    "flaws": []
+   },
+   "voice": {
+    "v": "ok"
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "필로폰",
+      "v": "keep"
+     },
+     {
+      "t": "히로뽕",
+      "v": "keep"
+     },
+     {
+      "t": "메탐페타민",
+      "v": "doubt",
+      "rule": "A8",
+      "why": "북한 문화어 표기"
+     },
+     {
+      "t": "메트암페타민",
+      "v": "keep"
+     }
+    ]
+   },
+   "grade": {
+    "v": 3,
+    "why": "지금 등급 유지"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "ok",
+    "seen": true
+   },
+   "note": ""
+  },
+  {
+   "id": 11604,
+   "rev": "r4",
+   "blind1": "Ctrl+Alt+Delete",
+   "blind2": "Ctrl+Alt+Delete",
+   "fact": {
+    "v": "unverified",
+    "items": [
+     {
+      "at": "q",
+      "text": "도스 재시동·윈도우 작업 관리자",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=Control-Alt-Delete&action=raw",
+      "quote": "[[작업 관리자]] 및 윈도우 보안을 불러 오는 데에"
+     },
+     {
+      "at": "rel",
+      "text": "그 조합",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=Control-Alt-Delete&action=raw",
+      "quote": "[[작업 관리자]] 및 윈도우 보안을 불러 오는 데에"
+     },
+     {
+      "at": "hint",
+      "text": "바이오스가 알아챔",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=Control-Alt-Delete&action=raw",
+      "quote": "[[바이오스]]의 키보드 핸들링 코드에 의해 인지되어"
+     },
+     {
+      "at": "exp",
+      "text": "브래들리가 도입",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=Control-Alt-Delete&action=raw",
+      "quote": "[[데이비드 브레들리]]가 도입한 것이다"
+     },
+     {
+      "at": "exp",
+      "text": "Delete 로 바꿔 한 손 실행을 막은 사람은 문서끼리 다름(영문판은 Hallerman 제안)",
+      "v": "unverified"
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "키 조합",
+    "rival": "Ctrl+Shift+Esc",
+    "block": "도스 PC를 다시 시작하거나"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "⑤",
+    "areaSub": "디지털 생활",
+    "reach": "a",
+    "reachWhy": "컴퓨터가 멈췄을 때 직접 누르는 세 키다",
+    "payoff": "high",
+    "payoffWhy": "이 답을 알면 프로그램이 멈췄을 때 작업 관리자를 불러 대처할 수 있다",
+    "v": "want"
+   },
+   "name": {
+    "v": "na"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "story",
+    "why": "바이오스가 입력을 처리하는 내부 사정은 키 이름으로 이어지지 않음"
+   },
+   "explain": {
+    "v": "ok",
+    "flaws": []
+   },
+   "voice": {
+    "v": "ok"
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "Ctrl+Alt+Del",
+      "v": "keep"
+     },
+     {
+      "t": "Ctrl-Alt-Del",
+      "v": "keep"
+     },
+     {
+      "t": "컨트롤 알트 딜리트",
+      "v": "keep"
+     },
+     {
+      "t": "Ctrl Alt Del",
+      "v": "keep"
+     },
+     {
+      "t": "Ctrl+Alt+Delete",
+      "v": "keep"
+     },
+     {
+      "t": "컨트롤 알트 델리트",
+      "v": "keep"
+     },
+     {
+      "t": "컨트롤+알트+델",
+      "v": "keep"
+     },
+     {
+      "t": "컨알델",
+      "v": "candidate",
+      "rule": "A4",
+      "why": "흔한 줄임말"
+     }
+    ]
+   },
+   "grade": {
+    "v": 1,
+    "why": "생활 지식"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "ok",
+    "seen": true
+   },
+   "note": ""
+  },
+  {
+   "id": 11392,
+   "rev": "r4",
+   "blind1": "알리스 증후군",
+   "blind2": "알리스 증후군",
+   "fact": {
+    "v": "ok",
+    "items": [
+     {
+      "at": "q",
+      "text": "크기·거리 지각 변화",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%A8%EB%A6%AC%EC%8A%A4_%EC%A6%9D%ED%9B%84%EA%B5%B0&action=raw",
+      "quote": "물체가 실제보다 더 작게 보이거나, 더 크게 보이거나"
+     },
+     {
+      "at": "rel",
+      "text": "앨리스 증후군",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%A8%EB%A6%AC%EC%8A%A4_%EC%A6%9D%ED%9B%84%EA%B5%B0&action=raw",
+      "quote": "물체가 실제보다 더 작게 보이거나, 더 크게 보이거나"
+     },
+     {
+      "at": "hint",
+      "text": "현실과 다름을 인지",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%A8%EB%A6%AC%EC%8A%A4_%EC%A6%9D%ED%9B%84%EA%B5%B0&action=raw",
+      "quote": "기이한 지각이 현실이 아니라는 것을 명확히 인지하며"
+     },
+     {
+      "at": "exp",
+      "text": "1955년 존 토드",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%A8%EB%A6%AC%EC%8A%A4_%EC%A6%9D%ED%9B%84%EA%B5%B0&action=raw",
+      "quote": "1955년 영국의 정신과 의사 존 토드가"
+     },
+     {
+      "at": "exp",
+      "text": "캐럴의 편두통 가설",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%A8%EB%A6%AC%EC%8A%A4_%EC%A6%9D%ED%9B%84%EA%B5%B0&action=raw",
+      "quote": "캐럴 자신의 편두통 경험에서 비롯된"
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "증후군",
+    "rival": "이인증",
+    "block": "크기와 거리 지각이 달라지는"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "①",
+    "areaSub": "증상 · 질환",
+    "reach": "c",
+    "reachWhy": "희귀 질환을 소개하는 교양 방송과 인터넷 글에서 만난다",
+    "payoff": "mid",
+    "v": "fine"
+   },
+   "name": {
+    "v": "na"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "broad",
+    "why": "착각인 줄 안다는 말은 여러 지각 이상에 똑같이 맞아 이름으로 이어지지 않음"
+   },
+   "explain": {
+    "v": "ok",
+    "flaws": []
+   },
+   "voice": {
+    "v": "ok"
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "이상한 나라의 앨리스 증후군",
+      "v": "keep"
+     },
+     {
+      "t": "토드 증후군",
+      "v": "keep"
+     },
+     {
+      "t": "AIWS",
+      "v": "keep"
+     },
+     {
+      "t": "앨리스 인 원더랜드 증후군",
+      "v": "candidate",
+      "rule": "A4",
+      "why": "영문명을 소리 옮긴 꼴"
+     }
+    ]
+   },
+   "grade": {
+    "v": 3,
+    "why": "지금 등급 유지"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "ok",
+    "seen": true
+   },
+   "note": ""
+  },
+  {
+   "id": 9181,
+   "rev": "r4",
+   "blind1": "도그푸딩",
+   "blind2": "도그푸딩",
+   "fact": {
+    "v": "ok",
+    "items": [
+     {
+      "at": "q",
+      "text": "자기 제품 직접 사용",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B0%9C%EB%B0%A5_%EB%A8%B9%EA%B8%B0&action=raw",
+      "quote": "자신의 제품이나 서비스를 사용하는 관행이다"
+     },
+     {
+      "at": "rel",
+      "text": "그 관행이 개밥 먹기",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B0%9C%EB%B0%A5_%EB%A8%B9%EA%B8%B0&action=raw",
+      "quote": "자신의 제품이나 서비스를 사용하는 관행이다"
+     },
+     {
+      "at": "hint",
+      "text": "출시 뒤 신뢰 표시",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B0%9C%EB%B0%A5_%EB%A8%B9%EA%B8%B0&action=raw",
+      "quote": "일단 시장에 출시되면 개밥 먹기는 자신의 제품에 대한 개발자의 신뢰를 보여줄 수 있다"
+     },
+     {
+      "at": "exp",
+      "text": "1988 매리츠 이메일",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B0%9C%EB%B0%A5_%EB%A8%B9%EA%B8%B0&action=raw",
+      "quote": "Eating our own Dogfood\"라는 제목의 이메일을 보내"
+     },
+     {
+      "at": "exp",
+      "text": "2009 아이스크림 제안",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Eating_your_own_dog_food&action=raw",
+      "quote": "should be replaced by \"icecreaming\""
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "관행·표현",
+    "rival": "베타 테스트",
+    "block": "직원들이 자기 회사가 만든 제품"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "③",
+    "areaSub": "직장 · 노동",
+    "reach": "c",
+    "reachWhy": "IT 기업 문화를 다루는 기사에서 도그푸딩으로 만난다",
+    "payoff": "mid",
+    "v": "fine"
+   },
+   "name": {
+    "v": "ok"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "repeat",
+    "why": "직접 쓰는 모습이 자신감이라는 말은 질문의 직접 사용을 되풀이함"
+   },
+   "explain": {
+    "v": "ok",
+    "flaws": []
+   },
+   "voice": {
+    "v": "ok"
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "도그푸딩",
+      "v": "keep"
+     },
+     {
+      "t": "개 사료 먹기",
+      "v": "keep"
+     },
+     {
+      "t": "자기 개밥 먹기",
+      "v": "candidate",
+      "rule": "A4",
+      "why": "원어 eating your own dog food 의 옮김"
+     }
+    ]
+   },
+   "grade": {
+    "v": 3,
+    "why": "지금 등급 유지"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "ok",
+    "seen": true
+   },
+   "note": "국내에서는 대표 정답보다 \"도그푸딩\"이 더 익숙할 수 있음"
+  },
+  {
+   "id": 13918,
+   "rev": "r4",
+   "blind1": "녹내장",
+   "blind2": "녹내장",
+   "fact": {
+    "v": "ok",
+    "items": [
+     {
+      "at": "q",
+      "text": "시신경 손상·가장자리부터",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Glaucoma&action=raw",
+      "quote": "deficits in the peripheral vision followed by central vision loss"
+     },
+     {
+      "at": "rel",
+      "text": "그 눈병이 녹내장",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%85%B9%EB%82%B4%EC%9E%A5&action=raw",
+      "quote": "[[시각신경]]의 손상을 초래할 수 있는 눈병"
+     },
+     {
+      "at": "hint",
+      "text": "소리 없는 시력 도둑",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%85%B9%EB%82%B4%EC%9E%A5&action=raw",
+      "quote": "\"소리 없는 시력 도둑\"이라고 불리기도"
+     },
+     {
+      "at": "exp",
+      "text": "천천히 진행",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%85%B9%EB%82%B4%EC%9E%A5&action=raw",
+      "quote": "시력 상실이 보통 오랜 기간에 걸쳐 천천히 발생"
+     },
+     {
+      "at": "exp",
+      "text": "중심까지 잃음",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Glaucoma&action=raw",
+      "quote": "followed by central vision loss as the disease progresses"
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "눈병",
+    "rival": "망막색소변성증",
+    "block": "시신경이 손상되면서"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "①",
+    "areaSub": "증상 · 질환",
+    "reach": "a",
+    "reachWhy": "안과 검진 안내와 건강 방송에서 늘 듣는다",
+    "payoff": "high",
+    "payoffWhy": "이 답을 알면 증상이 없어도 안압 검사를 받아야 하는 까닭을 설명할 수 있다",
+    "v": "want"
+   },
+   "name": {
+    "v": "na"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "narrow",
+    "link": "'소리 없는 시력 도둑' → 모르는 새 시야를 훔치는 눈병 → 녹내장"
+   },
+   "explain": {
+    "v": "ok",
+    "flaws": []
+   },
+   "voice": {
+    "v": "ok"
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": []
+   },
+   "grade": {
+    "v": 2,
+    "why": "지금 등급 유지"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "ok",
+    "seen": true
+   },
+   "note": ""
+  },
+  {
+   "id": 2802,
+   "rev": "r4",
+   "blind1": "디버깅",
+   "blind2": "디버깅",
+   "fact": {
+    "v": "ok",
+    "items": [
+     {
+      "at": "q",
+      "text": "오류 원인 찾아 해결",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Debugging&action=raw",
+      "quote": "process of finding the [[Root cause analysis|root cause]]"
+     },
+     {
+      "at": "rel",
+      "text": "그 과정이 디버깅",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Debugging&action=raw",
+      "quote": "process of finding the [[Root cause analysis|root cause]]"
+     },
+     {
+      "at": "hint",
+      "text": "중단점",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Debugging&action=raw",
+      "quote": "set [[breakpoint]]s, and change values in memory"
+     },
+     {
+      "at": "exp",
+      "text": "마크 II 나방",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Debugging&action=raw",
+      "quote": "discovered a [[moth]] stuck in a relay that impeded operation"
+     },
+     {
+      "at": "exp",
+      "text": "1878년부터 버그",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Debugging&action=raw",
+      "quote": "dates back at least to 1878"
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "과정",
+    "rival": "테스트",
+    "block": "근본 원인을 찾고 해결하는"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "⑤",
+    "areaSub": "디지털 생활",
+    "reach": "b",
+    "reachWhy": "코딩 교육과 게임 업데이트 안내에서 디버깅·버그로 만난다",
+    "payoff": "high",
+    "payoffWhy": "이 답을 알면 프로그램 결함을 고치는 일이 무엇인지 설명할 수 있다",
+    "v": "want"
+   },
+   "name": {
+    "v": "na"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "narrow",
+    "link": "중단점을 걸고 한 줄씩 → 코드를 멈춰 가며 버그를 잡는 장면 → 디버깅"
+   },
+   "explain": {
+    "v": "ok",
+    "flaws": []
+   },
+   "voice": {
+    "v": "ok"
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "디버그",
+      "v": "keep"
+     }
+    ]
+   },
+   "grade": {
+    "v": 2,
+    "why": "지금 등급 유지"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "ok",
+    "seen": true
+   },
+   "note": ""
+  },
+  {
+   "id": 10532,
+   "rev": "r4",
+   "blind1": "가비지 컬렉션",
+   "blind2": "가비지 컬렉션",
+   "fact": {
+    "v": "ok",
+    "items": [
+     {
+      "at": "q",
+      "text": "안 쓰는 메모리 회수",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B0%80%EB%B9%84%EC%A7%80_%EC%BB%AC%EB%A0%89%EC%85%98&action=raw",
+      "quote": "더 이상 참조되지 않는 메모리를 회수하려고"
+     },
+     {
+      "at": "rel",
+      "text": "그 방식",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B0%80%EB%B9%84%EC%A7%80_%EC%BB%AC%EB%A0%89%EC%85%98&action=raw",
+      "quote": "더 이상 참조되지 않는 메모리를 회수하려고"
+     },
+     {
+      "at": "hint",
+      "text": "메모리 누수",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B0%80%EB%B9%84%EC%A7%80_%EC%BB%AC%EB%A0%89%EC%85%98&action=raw",
+      "quote": "메모리를 해제하지 못하여 메모리 고갈로"
+     },
+     {
+      "at": "exp",
+      "text": "1959 매카시",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B0%80%EB%B9%84%EC%A7%80_%EC%BB%AC%EB%A0%89%EC%85%98&action=raw",
+      "quote": "1959년경 미국 컴퓨터 과학자"
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "방식",
+    "rival": "참조 횟수 계산",
+    "block": "자동으로 되찾아"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "⑤",
+    "areaSub": "디지털 생활",
+    "reach": "c",
+    "reachWhy": "스마트폰 성능과 프로그래밍 언어를 비교하는 글에서 만난다",
+    "payoff": "mid",
+    "v": "fine"
+   },
+   "name": {
+    "v": "na"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "repeat",
+    "why": "메모리가 묶이는 문제를 줄인다는 말은 질문의 자동 회수를 목적으로 바꿔 말한 것"
+   },
+   "explain": {
+    "v": "ok",
+    "flaws": []
+   },
+   "voice": {
+    "v": "ok"
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "쓰레기 수거",
+      "v": "keep"
+     },
+     {
+      "t": "GC",
+      "v": "keep"
+     },
+     {
+      "t": "가비지 컬렉터",
+      "v": "doubt",
+      "rule": "A8",
+      "why": "방식이 아니라 그 일을 하는 장치를 가리킴"
+     },
+     {
+      "t": "쓰레기 수집",
+      "v": "keep"
+     }
+    ]
+   },
+   "grade": {
+    "v": 3,
+    "why": "지금 등급 유지"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "ok",
+    "seen": true
+   },
+   "note": ""
+  },
+  {
+   "id": 8297,
+   "rev": "r4",
+   "blind1": "배트맨",
+   "blind2": "배트맨",
+   "fact": {
+    "v": "ok",
+    "items": [
+     {
+      "at": "q",
+      "text": "이모지 풀이",
+      "v": "na"
+     },
+     {
+      "at": "rel",
+      "text": "이모지 풀이",
+      "v": "na"
+     },
+     {
+      "at": "hint",
+      "text": "1939년 첫 등장",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B0%B0%ED%8A%B8%EB%A7%A8&action=raw",
+      "quote": "1939년]] 5월)에 처음 등장하였다"
+     },
+     {
+      "at": "exp",
+      "text": "이모지 풀이",
+      "v": "na"
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "캐릭터",
+    "rival": "캣우먼",
+    "block": "🦇"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "⑬",
+    "areaSub": "만화 · 애니메이션",
+    "reach": "a",
+    "reachWhy": "영화·만화·상품에서 늘 보는 영웅이다",
+    "payoff": "mid",
+    "v": "fine"
+   },
+   "name": {
+    "v": "ok"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "narrow",
+    "link": "억만장자 영웅 → 낮에는 부자 기업가인 박쥐 가면 → 배트맨"
+   },
+   "explain": {
+    "v": "ok",
+    "flaws": []
+   },
+   "voice": {
+    "v": "ok"
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "Batman",
+      "v": "keep"
+     }
+    ]
+   },
+   "grade": {
+    "v": 1,
+    "why": "이모지와 힌트가 뚜렷"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "related",
+    "ids": [
+     146,
+     1548
+    ],
+    "seen": true
+   },
+   "note": ""
+  },
+  {
+   "id": 9537,
+   "rev": "r4",
+   "blind1": "임플란트",
+   "blind2": "임플란트",
+   "fact": {
+    "v": "unverified",
+    "items": [
+     {
+      "at": "q",
+      "text": "티타늄 뿌리 심는 치과 시술",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Per-Ingvar_Br%C3%A5nemark&action=raw",
+      "quote": "a type of dental implant utilizing pure titanium screws"
+     },
+     {
+      "at": "rel",
+      "text": "그 시술이 임플란트",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Per-Ingvar_Br%C3%A5nemark&action=raw",
+      "quote": "a type of dental implant utilizing pure titanium screws"
+     },
+     {
+      "at": "hint",
+      "text": "골유착",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Per-Ingvar_Br%C3%A5nemark&action=raw",
+      "quote": "the biological fusion of [[bone]] to a foreign material"
+     },
+     {
+      "at": "exp",
+      "text": "혈액 연구 목적은 연 문서에서 못 봄(토끼 생체 현미경 연구만 확인)",
+      "v": "unverified"
+     },
+     {
+      "at": "exp",
+      "text": "뼈에서 안 빠짐",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Per-Ingvar_Br%C3%A5nemark&action=raw",
+      "quote": "could not be removed from the bones after a period of healing"
+     },
+     {
+      "at": "exp",
+      "text": "1965년 첫 시술",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Per-Ingvar_Br%C3%A5nemark&action=raw",
+      "quote": "which occurred in 1965"
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "시술",
+    "rival": "브리지",
+    "block": "턱뼈에 티타늄으로 만든 뿌리를 심고"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "①",
+    "areaSub": "약 · 치료",
+    "reach": "a",
+    "reachWhy": "치과에서 직접 듣고 광고에서 늘 본다",
+    "payoff": "high",
+    "payoffWhy": "이 답을 알면 치아를 잃었을 때 치료 선택지를 이해할 수 있다",
+    "v": "want"
+   },
+   "name": {
+    "v": "na"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "repeat",
+    "why": "뿌리가 뼈에 붙는다는 말은 질문의 뿌리를 심는 설명을 되풀이하고 새 장면이 없음"
+   },
+   "explain": {
+    "v": "ok",
+    "flaws": []
+   },
+   "voice": {
+    "v": "ok"
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "치과 임플란트",
+      "v": "keep"
+     },
+     {
+      "t": "인공치아 이식",
+      "v": "candidate",
+      "rule": "A4",
+      "why": "우리말로 부를 수 있는 이름"
+     }
+    ]
+   },
+   "grade": {
+    "v": 1,
+    "why": "생활어"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "related",
+    "ids": [
+     1106
+    ],
+    "seen": true
+   },
+   "note": ""
+  },
+  {
+   "id": 1792,
+   "rev": "r4",
+   "blind1": "알츠하이머병",
+   "blind2": "알츠하이머병",
+   "fact": {
+    "v": "ok",
+    "items": [
+     {
+      "at": "q",
+      "text": "치매의 60~70%",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Alzheimer's_disease&action=raw",
+      "quote": "accounting for around 60–70% of cases"
+     },
+     {
+      "at": "rel",
+      "text": "가장 흔한 원인",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Alzheimer's_disease&action=raw",
+      "quote": "is the most common form of [[dementia]]"
+     },
+     {
+      "at": "hint",
+      "text": "초기 단기 기억 상실",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%8C%EC%B8%A0%ED%95%98%EC%9D%B4%EB%A8%B8%EB%B3%91&action=raw",
+      "quote": "발병 초기에는 이름·날짜·장소와 같은 것들이"
+     },
+     {
+      "at": "exp",
+      "text": "1906 알츠하이머",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%8C%EC%B8%A0%ED%95%98%EC%9D%B4%EB%A8%B8%EB%B3%91&action=raw",
+      "quote": "1906년 독일의"
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "질환",
+    "rival": "혈관성 치매",
+    "block": "전체 치매의 약 60~70%를 차지하며"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "①",
+    "areaSub": "증상 · 질환",
+    "reach": "a",
+    "reachWhy": "치매 뉴스와 가족 이야기에서 늘 듣는다",
+    "payoff": "high",
+    "payoffWhy": "이 답을 알면 기억이 흐려지는 초기 신호를 알아채고 검진을 권할 수 있다",
+    "v": "want"
+   },
+   "name": {
+    "v": "ok"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "narrow",
+    "link": "이름이나 날짜, 장소 같은 단기 기억 → 방금 일을 잊는 어르신의 치매 → 알츠하이머병"
+   },
+   "explain": {
+    "v": "ok",
+    "flaws": []
+   },
+   "voice": {
+    "v": "ok"
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "알츠하이머",
+      "v": "keep"
+     },
+     {
+      "t": "알츠하이머치매",
+      "v": "keep"
+     },
+     {
+      "t": "알츠하이머성 치매",
+      "v": "keep"
+     },
+     {
+      "t": "알츠하이머형 치매",
+      "v": "keep"
+     }
+    ]
+   },
+   "grade": {
+    "v": 2,
+    "why": "지금 등급 유지"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "related",
+    "ids": [
+     13705
+    ],
+    "seen": true
+   },
+   "note": ""
+  },
+  {
+   "id": 1791,
+   "rev": "r4",
+   "blind1": "잠복기",
+   "blind2": "잠복기",
+   "fact": {
+    "v": "unverified",
+    "items": [
+     {
+      "at": "q",
+      "text": "감염 뒤 첫 증상까지",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9E%A0%EB%B3%B5%EA%B8%B0&action=raw",
+      "quote": "된 후 몸에 첫 번째 [[증상]]이 나올 때까지의 기간"
+     },
+     {
+      "at": "rel",
+      "text": "그 기간이 잠복기",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9E%A0%EB%B3%B5%EA%B8%B0&action=raw",
+      "quote": "된 후 몸에 첫 번째 [[증상]]이 나올 때까지의 기간"
+     },
+     {
+      "at": "hint",
+      "text": "독감 1~3일은 문서끼리 다름(영문 인플루엔자 문서는 1~4일)",
+      "v": "unverified"
+     },
+     {
+      "at": "hint",
+      "text": "나병은 수년",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Leprosy&action=raw",
+      "quote": "Leprosy symptoms may begin within one year or take 20 years or more."
+     },
+     {
+      "at": "exp",
+      "text": "전염성은 질병마다 다름",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9E%A0%EB%B3%B5%EA%B8%B0&action=raw",
+      "quote": "질병에 따라서 잠복기 중에 전염성이 없는 경우도 있고"
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "기간",
+    "rival": "잠복감염기(latent period)",
+    "block": "첫 증상이 나타날 때까지의"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "①",
+    "areaSub": "증상 · 질환",
+    "reach": "a",
+    "reachWhy": "감염병 뉴스와 격리 안내에서 늘 듣는다",
+    "payoff": "high",
+    "payoffWhy": "이 답을 알면 감염 뒤 바로 증상이 없어도 지켜봐야 하는 까닭을 설명할 수 있다",
+    "v": "want"
+   },
+   "name": {
+    "v": "na"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "narrow",
+    "link": "나병처럼 몇 년이 걸릴 수도 → 균이 몸에 숨어 있다가 늦게 드러나는 병 → 잠복기"
+   },
+   "explain": {
+    "v": "ok",
+    "flaws": []
+   },
+   "voice": {
+    "v": "ok"
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "잠복기간",
+      "v": "keep"
+     }
+    ]
+   },
+   "grade": {
+    "v": 2,
+    "why": "지금 등급 유지"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "ok",
+    "seen": true
+   },
+   "note": ""
+  },
+  {
+   "id": 12641,
+   "rev": "r4",
+   "blind1": "백의 고혈압",
+   "blind2": "백의 고혈압",
+   "fact": {
+    "v": "ok",
+    "items": [
+     {
+      "at": "q",
+      "text": "병원에서만 높음",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=White_coat_hypertension&action=raw",
+      "quote": "level above the normal range in a clinical setting, although they do not exhibit it in other settings"
+     },
+     {
+      "at": "rel",
+      "text": "백의 고혈압",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=White_coat_hypertension&action=raw",
+      "quote": "also known as '''white coat syndrome'''"
+     },
+     {
+      "at": "hint",
+      "text": "하루 종일 재는 장비",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=White_coat_hypertension&action=raw",
+      "quote": "daytime ambulatory blood pressure is used as a reference"
+     },
+     {
+      "at": "exp",
+      "text": "진료 불안",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=White_coat_hypertension&action=raw",
+      "quote": "experienced during a clinic visit"
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "혈압 현상",
+    "rival": "가면 고혈압",
+    "block": "병원 밖에서 잰 값은 그렇지 않은"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "①",
+    "areaSub": "증상 · 질환",
+    "reach": "b",
+    "reachWhy": "건강 방송에서 병원에만 가면 혈압이 오르는 일로 만난다",
+    "payoff": "high",
+    "payoffWhy": "이 답을 알면 병원 혈압이 높게 나와도 집에서 다시 재 보는 까닭을 설명할 수 있다",
+    "v": "want"
+   },
+   "name": {
+    "v": "na"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "narrow",
+    "link": "하루 동안 몸에 차고 다니며 → 병원 밖 평소 혈압과 견줌 → 백의 고혈압"
+   },
+   "explain": {
+    "v": "ok",
+    "flaws": []
+   },
+   "voice": {
+    "v": "ok"
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "화이트 코트 고혈압",
+      "v": "keep"
+     },
+     {
+      "t": "백의 고혈압증",
+      "v": "keep"
+     },
+     {
+      "t": "흰 가운 고혈압",
+      "v": "candidate",
+      "rule": "A4",
+      "why": "백의를 우리말로 푼 이름"
+     },
+     {
+      "t": "진료실 고혈압",
+      "v": "candidate",
+      "rule": "A4",
+      "why": "같은 현상을 부르는 다른 이름"
+     },
+     {
+      "t": "백의 증후군",
+      "v": "candidate",
+      "rule": "A4",
+      "why": "영문 white coat syndrome 의 옮김"
+     }
+    ]
+   },
+   "grade": {
+    "v": 3,
+    "why": "지금 등급 유지"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "ok",
+    "seen": true
+   },
+   "note": ""
+  },
+  {
+   "id": 207,
+   "rev": "r4",
+   "blind1": "재귀",
+   "blind2": "재귀",
+   "fact": {
+    "v": "ok",
+    "items": [
+     {
+      "at": "q",
+      "text": "자기 자신 호출",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Recursion_(computer_science)&action=raw",
+      "quote": "in which a function calls itself"
+     },
+     {
+      "at": "rel",
+      "text": "그 방식이 재귀",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Recursion_(computer_science)&action=raw",
+      "quote": "in which a function calls itself"
+     },
+     {
+      "at": "hint",
+      "text": "파일 시스템 탐색",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Recursion_(computer_science)&action=raw",
+      "quote": "[[recursion]] is the only practical way to traverse"
+     },
+     {
+      "at": "exp",
+      "text": "GNU 재귀 약자",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=GNU&action=raw",
+      "quote": "GNU's Not Unix!\"의 [[재귀 약자]]이다"
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "프로그래밍 방식",
+    "rival": "분할 정복",
+    "block": "함수가 자기 자신을 다시 부르는"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "⑤",
+    "areaSub": "디지털 생활",
+    "reach": "c",
+    "reachWhy": "코딩 교육과 프로그래밍 교양서에서 만난다",
+    "payoff": "mid",
+    "v": "fine"
+   },
+   "name": {
+    "v": "na"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "narrow",
+    "link": "폴더 속 폴더를 끝까지 → 같은 일을 안쪽에서 또 반복 → 재귀"
+   },
+   "explain": {
+    "v": "ok",
+    "flaws": []
+   },
+   "voice": {
+    "v": "ok"
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "재귀 호출",
+      "v": "keep"
+     },
+     {
+      "t": "재귀함수",
+      "v": "keep"
+     },
+     {
+      "t": "재귀적 호출",
+      "v": "keep"
+     },
+     {
+      "t": "리커전",
+      "v": "candidate",
+      "rule": "A4",
+      "why": "영어 recursion 소리 옮김"
+     }
+    ]
+   },
+   "grade": {
+    "v": 3,
+    "why": "지금 등급 유지"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "ok",
+    "seen": true
+   },
+   "note": ""
+  },
+  {
+   "id": 7339,
+   "rev": "r4",
+   "blind1": "정로환",
+   "blind2": "정로환",
+   "fact": {
+    "v": "ok",
+    "items": [
+     {
+      "at": "q",
+      "text": "1972년 동성제약 정로환",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8F%99%EC%84%B1%EC%A0%9C%EC%95%BD&action=raw",
+      "quote": "지사제 '정로환' 출시"
+     },
+     {
+      "at": "rel",
+      "text": "목크레오소트 환약",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Seirogan&action=raw",
+      "quote": "whose main active ingredient is [[Creosote#Wood-tar creosote|wood-tar creosote]]"
+     },
+     {
+      "at": "hint",
+      "text": "냄새를 가린 당의정",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Seirogan&action=raw",
+      "quote": "to mask its distinctive medicinal odor and bitterness"
+     },
+     {
+      "at": "exp",
+      "text": "러일전쟁 때 征露丸",
+      "v": "ok",
+      "url": "https://ja.wikipedia.org/w/index.php?title=%E6%AD%A3%E9%9C%B2%E4%B8%B8&action=raw",
+      "quote": "征露丸と名付けて支給し服用するように命じた"
+     },
+     {
+      "at": "exp",
+      "text": "正 로 개명",
+      "v": "ok",
+      "url": "https://ja.wikipedia.org/w/index.php?title=%E6%AD%A3%E9%9C%B2%E4%B8%B8&action=raw",
+      "quote": "「征露丸」は「正露丸」と改められた"
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "약",
+    "rival": "다른 지사제",
+    "block": "목크레오소트가 주성분인"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "①",
+    "areaSub": "약 · 치료",
+    "reach": "a",
+    "reachWhy": "집 상비약으로 배탈 때 먹으며 광고에서도 본다",
+    "payoff": "mid",
+    "v": "fine"
+   },
+   "name": {
+    "v": "ok"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "narrow",
+    "link": "코를 찌르는 특유의 약 냄새 → 서랍 속 검은 배탈약 냄새 → 정로환"
+   },
+   "explain": {
+    "v": "ok",
+    "flaws": []
+   },
+   "voice": {
+    "v": "ok"
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "동성 정로환",
+      "v": "candidate",
+      "rule": "A4",
+      "why": "회사 이름을 붙인 제품명이나 꾸밈일 수 있음"
+     }
+    ]
+   },
+   "grade": {
+    "v": 2,
+    "why": "지금 등급 유지"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "ok",
+    "seen": true
+   },
+   "note": ""
+  },
+  {
+   "id": 9179,
+   "rev": "r4",
+   "blind1": "스냅챗",
+   "blind2": "스냅챗",
+   "fact": {
+    "v": "ok",
+    "items": [
+     {
+      "at": "q",
+      "text": "보면 사라지는 메신저",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8A%A4%EB%83%85%EC%B1%97&action=raw",
+      "quote": "수신인이 내용을 확인하고 나면 사라지기"
+     },
+     {
+      "at": "rel",
+      "text": "스냅챗",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8A%A4%EB%83%85%EC%B1%97&action=raw",
+      "quote": "수신인이 내용을 확인하고 나면 사라지기"
+     },
+     {
+      "at": "hint",
+      "text": "피카부",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Snapchat&action=raw",
+      "quote": "launched Snapchat as \"Picaboo\" on the [[iOS]] operating system"
+     },
+     {
+      "at": "exp",
+      "text": "고스트페이스 칠라",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Snapchat&action=raw",
+      "quote": "decision to keep a mascot designed by Reggie Brown, \"Ghostface Chillah\""
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "메신저",
+    "rival": "텔레그램 비밀 대화",
+    "block": "열어 본 뒤 사진이나 영상 메시지가 기본적으로 사라지는"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "⑤",
+    "areaSub": "디지털 생활",
+    "reach": "b",
+    "reachWhy": "해외 SNS 뉴스와 영화·드라마에서 만난다",
+    "payoff": "mid",
+    "v": "fine"
+   },
+   "name": {
+    "v": "ok"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "story",
+    "why": "출시 때의 옛 이름은 답을 모르는 사람에게 이어지지 않음"
+   },
+   "explain": {
+    "v": "ok",
+    "flaws": []
+   },
+   "voice": {
+    "v": "ok"
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "Snapchat",
+      "v": "keep"
+     }
+    ]
+   },
+   "grade": {
+    "v": 2,
+    "why": "지금 등급 유지"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "ok",
+    "seen": true
+   },
+   "note": ""
+  },
+  {
+   "id": 9177,
+   "rev": "r4",
+   "blind1": "듀오링고",
+   "blind2": "듀오링고",
+   "fact": {
+    "v": "ok",
+    "items": [
+     {
+      "at": "q",
+      "text": "2009년 폰 안·하커 구상",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Duolingo&action=raw",
+      "quote": "formulated in 2009 by [[Carnegie Mellon University]] professor"
+     },
+     {
+      "at": "rel",
+      "text": "듀오링고",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Duolingo&action=raw",
+      "quote": "The idea of Duolingo was formulated in 2009"
+     },
+     {
+      "at": "hint",
+      "text": "부엉이 밈",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Duolingo&action=raw",
+      "quote": "has been the subject of [[Internet meme]]s antagonizing him"
+     },
+     {
+      "at": "exp",
+      "text": "초록 부엉이와 하커",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Duolingo&action=raw",
+      "quote": "green owl because co-founder Severin Hacker hates the color green"
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "앱",
+    "rival": "바벨(Babbel)",
+    "block": "루이스 폰 안"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "⑭",
+    "areaSub": "패션 · 기타 취미",
+    "reach": "b",
+    "reachWhy": "앱 순위와 부엉이 알림 밈으로 자주 만난다",
+    "payoff": "mid",
+    "v": "fine"
+   },
+   "name": {
+    "v": "ok"
+   },
+   "question": {
+    "v": "fix",
+    "flaws": [
+     "Q1",
+     "Q4"
+    ],
+    "lacking": "부엉이 마스코트 · 게임처럼 짧게 매일 공부하는 방식 같은 대표 특징",
+    "why": "창업자 이름과 연도를 빼면 \"언어 학습 앱\"만 남음"
+   },
+   "hint": {
+    "v": "narrow",
+    "link": "부엉이 마스코트 → 공부하라고 쫓아오는 초록 새 알림 → 듀오링고"
+   },
+   "explain": {
+    "v": "ok",
+    "flaws": []
+   },
+   "voice": {
+    "v": "ok"
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "Duolingo",
+      "v": "keep"
+     }
+    ]
+   },
+   "grade": {
+    "v": 3,
+    "why": "지금 등급 유지"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "ok",
+    "seen": true
+   },
+   "note": ""
+  },
+  {
+   "id": 13707,
+   "rev": "r4",
+   "blind1": "틱톡",
+   "blind2": "틱톡",
+   "fact": {
+    "v": "unverified",
+    "items": [
+     {
+      "at": "q",
+      "text": "더우인 출발 짧은 영상",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8B%B1%ED%86%A1&action=raw",
+      "quote": "‘더우인’이라는 이름으로 출시하며"
+     },
+     {
+      "at": "rel",
+      "text": "틱톡",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8B%B1%ED%86%A1&action=raw",
+      "quote": "해외 시장 진출을 위해 틱톡을 만들었으며"
+     },
+     {
+      "at": "hint",
+      "text": "음표 모양 아이콘은 연 문서에서 못 봄",
+      "v": "unverified"
+     },
+     {
+      "at": "exp",
+      "text": "1년 만에 1억",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8B%B1%ED%86%A1&action=raw",
+      "quote": "1년만에 이용자 1억명을 돌파"
+     },
+     {
+      "at": "exp",
+      "text": "뮤지컬리 인수",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8B%B1%ED%86%A1&action=raw",
+      "quote": "뮤지컬리 (Musical.ly)’를 인수하며"
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "서비스",
+    "rival": "콰이쇼우",
+    "block": "‘더우인’으로 출발해"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "⑤",
+    "areaSub": "디지털 생활",
+    "reach": "a",
+    "reachWhy": "휴대폰으로 직접 쓰고 뉴스에서 늘 듣는다",
+    "payoff": "mid",
+    "v": "fine"
+   },
+   "name": {
+    "v": "ok"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "narrow",
+    "link": "음표 모양 아이콘을 누르면 같은 노래 → 음표 로고 앱의 춤 챌린지 → 틱톡"
+   },
+   "explain": {
+    "v": "ok",
+    "flaws": []
+   },
+   "voice": {
+    "v": "ok"
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "TikTok",
+      "v": "candidate",
+      "rule": "A5",
+      "why": "로마자 상표가 그대로 통함"
+     }
+    ]
+   },
+   "grade": {
+    "v": 1,
+    "why": "생활어"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "ok",
+    "seen": true
+   },
+   "note": ""
+  },
+  {
+   "id": 9866,
+   "rev": "r4",
+   "blind1": "포모(FOMO)",
+   "blind2": "포모(FOMO)",
+   "fact": {
+    "v": "ok",
+    "items": [
+     {
+      "at": "q",
+      "text": "놓칠까 봐 불안",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Fear_of_missing_out&action=raw",
+      "quote": "missing out on information, events, experiences"
+     },
+     {
+      "at": "rel",
+      "text": "포모",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Fear_of_missing_out&action=raw",
+      "quote": "'''Fear of missing out''' ('''FOMO''') is the feeling of apprehension"
+     },
+     {
+      "at": "hint",
+      "text": "남들이 뭘 하는지 계속 확인",
+      "v": "ok",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8F%AC%EB%AA%A8&action=raw",
+      "quote": "다른 사람들이 무엇을 하는지 지속적으로 확인하고 싶어하고"
+     },
+     {
+      "at": "exp",
+      "text": "2004 맥기니스",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Fear_of_missing_out&action=raw",
+      "quote": "coined the term FOMO and popularized it in a 2004 op-ed"
+     },
+     {
+      "at": "exp",
+      "text": "FOBO",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Fear_of_missing_out&action=raw",
+      "quote": "''Fear of a Better Option'' (FOBO)"
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "불안감",
+    "rival": "FOBO",
+    "block": "놓치고 있을지 모른다는"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "⑦",
+    "areaSub": "사회 현상",
+    "reach": "b",
+    "reachWhy": "SNS와 투자 열풍 기사에서 포모로 자주 만난다",
+    "payoff": "high",
+    "payoffWhy": "이 답을 알면 남 따라 사거나 SNS를 계속 확인하게 되는 마음을 설명할 수 있다",
+    "v": "want"
+   },
+   "name": {
+    "v": "na"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "repeat",
+    "why": "남들이 무얼 하는지 알고 싶다는 말은 놓칠까 불안하다는 질문을 바꿔 말한 것"
+   },
+   "explain": {
+    "v": "ok",
+    "flaws": []
+   },
+   "voice": {
+    "v": "ok"
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "FOMO",
+      "v": "keep"
+     },
+     {
+      "t": "소외 공포",
+      "v": "keep"
+     },
+     {
+      "t": "포모 증후군",
+      "v": "keep"
+     },
+     {
+      "t": "고립 공포감",
+      "v": "keep"
+     },
+     {
+      "t": "기회상실 공포",
+      "v": "keep"
+     },
+     {
+      "t": "소외 불안 증후군",
+      "v": "candidate",
+      "rule": "A4",
+      "why": "언론에서 쓰는 우리말 이름"
+     }
+    ]
+   },
+   "grade": {
+    "v": 2,
+    "why": "지금 등급 유지"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "ok",
+    "seen": true
+   },
+   "note": ""
+  },
+  {
+   "id": 12514,
+   "rev": "r4",
+   "blind1": "좀비 프로세스",
+   "blind2": "좀비 프로세스",
+   "fact": {
+    "v": "ok",
+    "items": [
+     {
+      "at": "q",
+      "text": "끝났는데 목록에 남음",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Zombie_process&action=raw",
+      "quote": "has completed execution"
+     },
+     {
+      "at": "rel",
+      "text": "좀비 프로세스",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Zombie_process&action=raw",
+      "quote": "a '''zombie process''' or '''defunct process'''"
+     },
+     {
+      "at": "hint",
+      "text": "종료 명령이 안 먹힘",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Zombie_process&action=raw",
+      "quote": "command has no effect on a zombie process"
+     },
+     {
+      "at": "exp",
+      "text": "거두지 않은 비유",
+      "v": "ok",
+      "url": "https://en.wikipedia.org/w/index.php?title=Zombie_process&action=raw",
+      "quote": "the child process has \"[[Death|died]]\" but has not yet been"
+     }
+    ]
+   },
+   "unique": {
+    "v": [
+     "ok"
+    ],
+    "kind": "프로그램 상태",
+    "rival": "고아 프로세스",
+    "block": "실행이 끝났는데도"
+   },
+   "sangsik": {
+    "target": "keep",
+    "area": "⑤",
+    "areaSub": "디지털 생활",
+    "reach": "c",
+    "reachWhy": "리눅스 서버 관리 글과 작업 관리 이야기에서 만난다",
+    "payoff": "mid",
+    "v": "fine"
+   },
+   "name": {
+    "v": "na"
+   },
+   "question": {
+    "v": "ok",
+    "flaws": []
+   },
+   "hint": {
+    "v": "narrow",
+    "link": "종료하는 명령도 여기에는 효과가 → 죽여도 안 죽는 이미 죽은 것 → 좀비 프로세스"
+   },
+   "explain": {
+    "v": "ok",
+    "flaws": []
+   },
+   "voice": {
+    "v": "ok"
+   },
+   "spelling": {
+    "v": "ok"
+   },
+   "also": {
+    "items": [
+     {
+      "t": "좀비",
+      "v": "keep"
+     },
+     {
+      "t": "좀비 상태",
+      "v": "keep"
+     },
+     {
+      "t": "디펑트 프로세스",
+      "v": "candidate",
+      "rule": "A4",
+      "why": "문서가 적은 다른 이름 defunct process"
+     }
+    ]
+   },
+   "grade": {
+    "v": 3,
+    "why": "지금 등급 유지"
+   },
+   "cat": {
+    "v": "ok"
+   },
+   "dup": {
+    "v": "ok",
+    "seen": true
+   },
+   "note": ""
+  }
+ ]
+}
