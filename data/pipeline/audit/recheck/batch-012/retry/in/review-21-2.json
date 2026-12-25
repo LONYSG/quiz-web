@@ -1,0 +1,6796 @@
+{
+ "rev": "r4",
+ "batch": "review-21-2",
+ "cards": [
+  {
+   "id": 3775,
+   "newIs": {
+    "explain": "X",
+    "question": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 3775,
+    "hash": "eac1d39117f4f739",
+    "grade": 3,
+    "path": "스포츠·게임 > 올림픽·국제대회 > 동계 올림픽",
+    "original": {
+     "question": "1908년 런던 하계 올림픽에서 열려, 동계 스포츠로는 처음 올림픽에 들어간 빙상 종목은 무엇일까요?",
+     "answer": "피겨스케이팅",
+     "also": [
+      "피겨",
+      "피겨 스케이트"
+     ],
+     "hint": "음악에 맞춰 점프·스핀·스텝을 펼치며 기술과 표현을 겨룹니다.",
+     "explain": "1920년 안트베르펜 하계 올림픽에서는 44세 마르틴 스틱스루드가 동메달을 땄습니다. 동계 개인 종목 남자 메달리스트 가운데 최고령 기록입니다."
+    },
+    "answerScope": {
+     "kind": "빙상 종목 이름",
+     "mustDistinguish": [
+      "스피드스케이팅 · 쇼트트랙 — 속도를 겨루는 종목. 이 답은 점프·회전·연기를 겨룬다",
+      "아이스댄스 — 이 답 안의 세부 종목"
+     ],
+     "finalAnswers": [
+      "피겨스케이팅",
+      "피겨",
+      "피겨 스케이트"
+     ]
+    },
+    "purpose": "이 답을 알면 겨울올림픽 중계를 볼 때 이 종목의 장비와 역사를 이해할 수 있다",
+    "rewrite": [
+     "explain",
+     "question"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "explain"
+    ],
+    "locked": [
+     {
+      "field": "hint",
+      "keepsWhat": "음악에 맞춘 점프·스핀·스텝, 기술과 표현을 겨루는 모습"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "되돌림-겹침",
+      "text": "점프 이름으로도 남았습니다. 그가 만든 점프가 '살코 점프'입니다.",
+      "why": "둘째 문장의 말을 셋째 문장이 그대로 되풀이한다",
+      "direction": "지난 새 글: \"1908년 올림픽은 4월에 시작했지만 피겨스케이팅은 10월에야 열렸습니다. 이때 남자 싱글에서 우승한 스웨덴의 울리히 살코는 점프 이름으로도 남았습니다. 그가 만든 점프가 '살코 점프'입니다.\" — 검수 지적을 고쳐 다시(재료: F4 F5)",
+      "uses": [
+       "F4",
+       "F5"
+      ]
+     },
+     {
+      "field": "question",
+      "code": "되돌림-문장",
+      "text": "1908년 런던 하계 올림픽에서 동계 스포츠로는 처음 올림픽에 들어간",
+      "why": "'올림픽에서 … 올림픽에 들어간'으로 같은 말이 겹쳐 문장이 꼬인다. 원문의 '열려'가 빠졌다",
+      "direction": "지난 새 글: \"날 앞쪽에 크고 뾰족한 톱니가 있는 빙상화를 신고 겨루는 종목입니다. 1908년 런던 하계 올림픽에서 동계 스포츠로는 처음 올림픽에 들어간 이 종목은 무엇일까요?\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "1908년 대회는 동계 스포츠가 처음 들어간 올림픽이고, 별도의 동계올림픽은 1924년에야 열렸다",
+      "scope": {
+       "who": "1908년 런던 올림픽",
+       "limit": "동계 종목의 올림픽 첫 포함"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "이 종목의 날 앞쪽에는 크고 뾰족한 톱니(토 픽)가 있고 주로 점프에 쓴다. 아이스하키용과 가장 눈에 띄게 다른 점이다",
+      "scope": {
+       "who": "이 종목 선수의 빙상화",
+       "limit": "장비의 일반 구조"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "1908년 올림픽은 4월에 공식 시작했고 대부분의 종목이 여름에 열렸지만 이 종목은 10월까지 열리지 않았다",
+      "scope": {
+       "who": "1908년 런던 올림픽의 이 종목",
+       "limit": "1908년 대회"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "1908년 남자 싱글은 스웨덴의 울리히 살코가 우승했다",
+      "scope": {
+       "who": "1908년 남자 싱글",
+       "limit": "1908년"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "explain",
+      "text": "살코 점프는 만든 사람인 울리히 살코의 이름을 땄다",
+      "scope": {
+       "who": "살코 점프",
+       "limit": "1909년에 이름 붙음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S5"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Figure_skating_at_the_1908_Summer_Olympics&action=raw",
+      "quote": "were the first the include winter sports;"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Figure_skating&action=raw",
+      "quote": "The most visible difference from [[ice hockey]] skates is that figure skates have a set of large, jagged teeth called ''toe picks'' on the front part of the [[Figure skate#Blades|blade]]."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Figure_skating_at_the_1908_Summer_Olympics&action=raw",
+      "quote": "but the figure skating events were not held until October."
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Figure_skating_at_the_1908_Summer_Olympics&action=raw",
+      "quote": "[[Ulrich Salchow]] of Sweden won the men's event"
+     },
+     {
+      "id": "S5",
+      "url": "https://en.wikipedia.org/w/index.php?title=Salchow_jump&action=raw",
+      "quote": "The Salchow jump was named after its inventor, Swedish world champion [[Ulrich Salchow]] in 1909."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "피겨",
+      "스케이팅",
+      "스케이트",
+      "피겨스케이팅",
+      "피겨 스케이트"
+     ],
+     "paraphrase": [
+      "빙판에서 도형을 그리는",
+      "모양 타기"
+     ],
+     "claims": [
+      "스틱스루드가 동계 개인 종목 남자 최고령 메달리스트"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 3775,
+    "status": "written",
+    "question": "날 앞쪽에 크고 뾰족한 톱니가 있는 빙상화를 신고 겨룹니다. 동계 스포츠 가운데 처음으로 1908년 런던 하계 올림픽에서 열린 이 종목은 무엇일까요?",
+    "explain": "1908년 올림픽은 4월에 시작했지만 피겨스케이팅은 10월에야 열렸습니다. 이때 남자 싱글 우승자는 '살코 점프'를 만든 스웨덴의 울리히 살코였습니다.",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "날 앞쪽에 크고 뾰족한 톱니가 있는 빙상화를 신고 겨룹니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "동계 스포츠 가운데 처음으로 1908년 런던 하계 올림픽에서 열린 이 종목은 무엇일까요?",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "1908년 올림픽은 4월에 시작했지만 피겨스케이팅은 10월에야 열렸습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "이때 남자 싱글 우승자는 '살코 점프'를 만든 스웨덴의 울리히 살코였습니다.",
+       "f": [
+        "F4",
+        "F5"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ]
+  },
+  {
+   "id": 1262,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1262,
+    "hash": "37cbcc9bf283e591",
+    "grade": 2,
+    "path": "기술·의학 > 자동차·교통 > 철도",
+    "original": {
+     "question": "서울역과 부산역을 잇고 대전과 대구를 지나는 한국 철도의 중심 간선은 무엇일까요?",
+     "answer": "경부선",
+     "also": [
+      "경부 철도",
+      "경부선 철도"
+     ],
+     "hint": "1904년 말 완공돼 1905년 전 구간이 개통됐습니다.",
+     "explain": "1908년에는 경의선과 이어 달리며 부산과 신의주를 오가는 직통 급행열차 '융희호'가 다니기 시작했습니다."
+    },
+    "answerScope": {
+     "kind": "철도 노선 이름",
+     "mustDistinguish": [
+      "경부고속선 — 고속열차 전용 선로, 추풍령을 지나지 않는다",
+      "호남선 — 대전에서 목포 방향"
+     ],
+     "finalAnswers": [
+      "경부선",
+      "경부 철도",
+      "경부선 철도"
+     ]
+    },
+    "purpose": "이 답을 알면 국내 철도 여행에서 중심 간선이 어디를 지나는지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "서울·부산을 잇고 대전·대구를 지나는 중심 간선"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1908년 경의선과 이어 부산-신의주 직통 융희호"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "서울역에서 천안역까지는 수도권 전철 1호선이 나란히 달립니다.",
+      "why": "무엇과 나란히 달리는지(이 노선) 가리키는 말이 빠졌고, '이 노선'은 뒤 문장에서야 나온다",
+      "direction": "지난 새 글: \"서울역에서 천안역까지는 수도권 전철 1호선이 나란히 달립니다. 충북 영동과 경북 김천 사이의 고개인 추풍령이 이 노선에서 가장 높은 지점입니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+      "uses": [
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "추풍령은 충북 영동과 경북 김천 사이의 고개로, 이 노선에서 가장 높은 지점이다. 고속선은 지나지 않는다",
+      "scope": {
+       "who": "추풍령",
+       "limit": "기존선 기준"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "서울역에서 남영역을 지나 천안역까지는 수도권 전철 1호선이 병행한다",
+      "scope": {
+       "who": "이 노선의 수도권 구간",
+       "limit": "서울-천안 구간만"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B6%94%ED%92%8D%EB%A0%B9&action=raw",
+      "quote": "철도의 최고지점이기도 하다"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B2%BD%EB%B6%80%EC%84%A0&action=raw",
+      "quote": "[[천안역]]까지는 [[수도권 전철 1호선]]이 병행되고 있다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "경부",
+      "경부선",
+      "철도",
+      "경부 철도",
+      "경부선 철도"
+     ],
+     "paraphrase": [
+      "서울과 부산의 머리글자"
+     ],
+     "claims": [
+      "KTX 가 이 노선 전 구간을 달린다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1262,
+    "status": "written",
+    "hint": "이 노선은 서울역에서 천안역까지 수도권 전철 1호선과 나란히 달립니다. 가장 높은 지점은 충북 영동과 경북 김천 사이의 고개인 추풍령입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "이 노선은 서울역에서 천안역까지 수도권 전철 1호선과 나란히 달립니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "가장 높은 지점은 충북 영동과 경북 김천 사이의 고개인 추풍령입니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 9098,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9098,
+    "hash": "1dc22193758ae442",
+    "grade": 3,
+    "path": "기술·의학 > 의학·건강 상식 > 질병",
+    "original": {
+     "question": "미생물이 서로 달라붙고 표면에도 자리 잡아 층을 이루는 공동체는 무엇일까요?",
+     "answer": "미생물막",
+     "also": [
+      "바이오필름",
+      "생물막"
+     ],
+     "hint": "이 표면에 붙는 치태가 대표적인 사례입니다.",
+     "explain": "치태 속에서 미생물은 서로 달라붙어 하나의 생물학적 체계를 이룹니다. 이렇게 모인 미생물은 항생제나 세제에 더 잘 버팁니다."
+    },
+    "answerScope": {
+     "kind": "미생물 공동체 이름",
+     "mustDistinguish": [
+      "군집(colony) — 배지 위 한 종의 덩어리, 끈끈한 바탕질에 묻힌 층이 아니다",
+      "치태 — 이 답의 한 보기"
+     ],
+     "finalAnswers": [
+      "미생물막",
+      "바이오필름",
+      "생물막"
+     ]
+    },
+    "purpose": "이 답을 알면 물때나 치태가 잘 안 닦이고 약에도 버티는 까닭을 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "미생물이 서로·표면에 붙어 층을 이루는 공동체"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "치태 속 생물학적 체계 · 항생제와 세제에 잘 버팀"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-재료밖",
+      "text": "돌과 자갈에서 흔히 볼 수 있는 끈적끈적한 점액질입니다",
+      "why": "재료에서 점액(slime)이라 불리는 것은 스스로 만든 바탕질인데, 새 글은 정답인 공동체 전체를 점액질이라고 단정한다",
+      "direction": "지난 새 글: \"개울이나 강 바닥의 돌과 자갈에서 흔히 볼 수 있는 끈적끈적한 점액질입니다. 치아에 생기는 치태도 여기에 속합니다.\" — 검수 지적을 고쳐 다시(재료: F2 F3)",
+      "uses": [
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "치아에서는 치태로 존재해 충치와 잇몸병을 일으킬 수 있다",
+      "scope": {
+       "who": "치아의 것",
+       "limit": "사람 몸 안 · 일으킬 수 있다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "대부분의 개울과 강 바닥 돌과 자갈에서 볼 수 있다",
+      "scope": {
+       "who": "자연 속의 것",
+       "limit": "대부분의 개울·강"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "스스로 만든 바탕질은 끈적한 점액(slime)이라고도 불린다",
+      "scope": {
+       "who": "바탕질",
+       "limit": "세포 밖 고분자"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Biofilm&action=raw",
+      "quote": "Within the human body, biofilms are present on the [[teeth]] as [[dental plaque]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Biofilm&action=raw",
+      "quote": "can be found on rocks and pebbles at the bottoms of most streams or rivers"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Biofilm&action=raw",
+      "quote": "which is also referred to as slime, is a polymeric conglomeration"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "미생물막",
+      "바이오필름",
+      "생물막",
+      "미생물",
+      "생물",
+      "바이오",
+      "필름",
+      "막"
+     ],
+     "paraphrase": [
+      "얇은 껍질"
+     ],
+     "claims": [
+      "미끈한 것은 모두 이것이다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9098,
+    "status": "written",
+    "hint": "대부분의 개울과 강 바닥에 있는 돌과 자갈에서 볼 수 있고, 치아에서는 치태로 나타납니다. 이 공동체가 스스로 만들어 내는 바탕질은 끈적한 점액이라고도 부릅니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "대부분의 개울과 강 바닥에 있는 돌과 자갈에서 볼 수 있고, 치아에서는 치태로 나타납니다.",
+       "f": [
+        "F2",
+        "F1"
+       ]
+      },
+      {
+       "s": "이 공동체가 스스로 만들어 내는 바탕질은 끈적한 점액이라고도 부릅니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 6425,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6425,
+    "hash": "8705a9382d075319",
+    "grade": 2,
+    "path": "문화·예술 > 공연·연극·뮤지컬 > 공연 용어·유명 극장",
+    "original": {
+     "question": "서울 광화문광장 옆에 있는 종합 예술 시설입니다. 1978년에 문을 열었고 3,000석이 넘는 대극장을 갖춘 이곳은 어디일까요?",
+     "answer": "세종문화회관",
+     "also": [],
+     "hint": "남북통일 뒤 회의장으로 쓸 것까지 염두에 두고 대극장을 지었습니다.",
+     "explain": "1972년 말 시민회관이 화재로 소실되자 서울시는 대규모 종합 공연장 건설을 계획했습니다. 이 회관은 1974년 1월 착공했습니다."
+    },
+    "answerScope": {
+     "kind": "공연장 이름",
+     "mustDistinguish": [
+      "예술의전당 — 서초동, 1980년대 개관",
+      "국립극장 — 남산"
+     ],
+     "finalAnswers": [
+      "세종문화회관"
+     ]
+    },
+    "purpose": "이 답을 알면 광화문 일대의 대표 공연장이 어디인지 알 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "새 글(검수 통과)로 잠금: 서울 광화문광장 옆에 있는 종합 예술 시설입니다. 1978년에 문을 열었고 3,000석이 넘는 대극장을 갖춘 이곳은 어디일까요?"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1972년 말 시민회관 화재 · 서울시의 건설 계획 · 1974년 1월 착공"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "광장을 사이에 두고 이순신 동상이 있습니다.",
+      "why": "광장을 사이에 두고 동상과 마주한 것이 무엇인지(이곳) 빠져 문장이 완결되지 않는다",
+      "direction": "지난 새 글: \"광장을 사이에 두고 이순신 동상이 있습니다. 뮤지컬과 연극, 오페라가 무대에 오르는 공연장입니다.\" — 검수 지적을 고쳐 다시(재료: F3)",
+      "uses": [
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "1978년 4월에 문을 연 종합 예술 시설이다",
+      "scope": {
+       "who": "이 공연장",
+       "limit": "1978년"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "core",
+      "text": "대극장 객석은 지금 3,022석이다",
+      "scope": {
+       "who": "대극장",
+       "limit": "지금 규모"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "광화문광장은 이 시설과 이순신 동상 사이에 걸쳐 있다",
+      "scope": {
+       "who": "위치",
+       "limit": "광화문광장"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "hint",
+      "text": "시설은 뮤지컬·연극·오페라 공연 무대로 자리매김하고 있다",
+      "scope": {
+       "who": "이 공연장",
+       "limit": "문서의 전망 표현"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://encykorea.aks.ac.kr/Article/E0029866",
+      "quote": "세종문화회관은 1978년 4월, 서울특별시가 옛 시민회관 자리에 건립한 종합 문화 예술 공간이다."
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%84%B8%EC%A2%85%EB%AC%B8%ED%99%94%ED%9A%8C%EA%B4%80&action=raw",
+      "quote": "1~3층에 걸쳐 3,022석의 객석을 갖추고 있고"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B4%91%ED%99%94%EB%AC%B8%EA%B4%91%EC%9E%A5&action=raw",
+      "quote": "[[이순신#대중문화에서의 등장|이순신 동상]] 사이의 광화문광장"
+     },
+     {
+      "id": "S4",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%84%B8%EC%A2%85%EB%AC%B8%ED%99%94%ED%9A%8C%EA%B4%80&action=raw",
+      "quote": "뮤지컬, 연극, 오페라 등 공연예술의 요람으로서"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "세종",
+      "문화",
+      "회관",
+      "세종문화회관"
+     ],
+     "paraphrase": [
+      "한글을 만든 임금"
+     ],
+     "claims": [
+      "대극장이 지금 3,800석",
+      "국내 최대 공연장"
+     ]
+    },
+    "short": [
+     "hint: 뮤지컬·오페라 무대라는 쓰임은 문서의 전망 표현이라 약함. 위치 단서는 질문과 겹치지 않게"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6425,
+    "status": "written",
+    "hint": "이곳과 이순신 동상 사이에 광장이 놓여 있습니다. 뮤지컬과 연극, 오페라가 무대에 오르는 공연장입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "이곳과 이순신 동상 사이에 광장이 놓여 있습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "뮤지컬과 연극, 오페라가 무대에 오르는 공연장입니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 679,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 679,
+    "hash": "702b2a11748101d5",
+    "grade": 3,
+    "path": "문화·예술 > 공연·연극·뮤지컬 > 공연 용어·유명 극장",
+    "original": {
+     "question": "뉴욕 브로드웨이와 함께 영어권 상업 연극을 대표하며, 약 40개 공연장이 모여 있는 런던의 극장가는 어디일까요?",
+     "answer": "웨스트엔드",
+     "also": [
+      "웨스트엔드 극장가"
+     ],
+     "hint": "'레 미제라블'이 1985년부터 공연을 이어 온 지역입니다.",
+     "explain": "애거사 크리스티의 '쥐덫'은 1952년부터 이어져 온 작품입니다. 이 지역과 세계에서 가장 오래 공연한 작품으로 꼽힙니다."
+    },
+    "answerScope": {
+     "kind": "런던 극장 지구 이름",
+     "mustDistinguish": [
+      "브로드웨이 — 뉴욕",
+      "사우스뱅크 — 국립극장이 있는 강 남쪽"
+     ],
+     "finalAnswers": [
+      "웨스트엔드",
+      "웨스트엔드 극장가",
+      "런던 웨스트엔드"
+     ]
+    },
+    "purpose": "이 답을 알면 런던 공연 여행에서 상업 극장가를 알아볼 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "브로드웨이와 견주는 영어권 상업 연극 · 약 40개 공연장"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "레 미제라블 1985년부터 공연"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "되돌림-문장",
+      "text": "1974년 바로 옆 세인트마틴 극장으로 옮겨 이어 갔고",
+      "why": "'바로 옆'의 기준이 되는 앞 극장이 글에 없어 무엇의 옆인지 알 수 없다",
+      "direction": "지난 새 글: \"애거사 크리스티의 '쥐덫'은 1952년 웨스트엔드에서 막을 올린 연극입니다. 1974년 바로 옆 세인트마틴 극장으로 옮겨 이어 갔고, 공연 횟수가 3만 회를 넘어 세계에서 가장 오래 이어진 연극이 됐습니다.\" — 검수 지적을 고쳐 다시(재료: F1 F3)",
+      "uses": [
+       "F1",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "애거사 크리스티의 ‘쥐덫’은 1952년 이 지역에서 막을 올렸다",
+      "scope": {
+       "who": "연극 쥐덫",
+       "limit": "런던 초연 1952년"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "공연이 3만 회를 넘어 세계의 연극 가운데 가장 오래 이어졌다",
+      "scope": {
+       "who": "연극 쥐덫",
+       "limit": "연극(play) 기준"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "1974년 바로 옆 세인트마틴 극장으로 옮겨 이어 갔다",
+      "scope": {
+       "who": "연극 쥐덫",
+       "limit": "1974년"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=The_Mousetrap&action=raw",
+      "quote": "The play opened in London's [[West End theatre|West End]] in 1952"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=The_Mousetrap&action=raw",
+      "quote": "with over 30,000 performances, making it the longest run of any play in the world."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=The_Mousetrap&action=raw",
+      "quote": "when it immediately transferred to the larger [[St Martin's Theatre]], next door"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "웨스트엔드",
+      "웨스트",
+      "엔드",
+      "극장가",
+      "런던",
+      "West End",
+      "웨스트엔드 극장가",
+      "런던 웨스트엔드"
+     ],
+     "paraphrase": [
+      "서쪽 끝"
+     ],
+     "claims": [
+      "쥐덫이 모든 공연(뮤지컬 포함) 가운데 최장"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 679,
+    "status": "written",
+    "explain": "애거사 크리스티의 '쥐덫'은 1952년 웨스트엔드에서 막을 올린 연극입니다. 1974년에는 그때까지 공연하던 극장의 바로 옆에 있는 세인트마틴 극장으로 옮겼습니다. 공연 횟수는 3만 회를 넘어, 세계의 연극 가운데 가장 오래 이어졌습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "애거사 크리스티의 '쥐덫'은 1952년 웨스트엔드에서 막을 올린 연극입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "1974년에는 그때까지 공연하던 극장의 바로 옆에 있는 세인트마틴 극장으로 옮겼습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "공연 횟수는 3만 회를 넘어, 세계의 연극 가운데 가장 오래 이어졌습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 12723,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12723,
+    "hash": "36baa30f36712250",
+    "grade": 3,
+    "path": "문화·예술 > 공연·연극·뮤지컬 > 무용·발레",
+    "original": {
+     "question": "남부 이탈리아의 빠른 민속춤으로 나폴리에서는 남녀가 짝을 지어 추는 구애의 춤인 것은 무엇일까요?",
+     "answer": "타란텔라",
+     "also": [
+      "타란텔라 춤",
+      "타란텔라 댄스"
+     ],
+     "hint": "격렬하게 추는 동작이 몇 시간에서 길게는 며칠씩 이어졌다고 전해집니다.",
+     "explain": "타란텔라는 거미에 물린 뒤 추는 춤으로도 알려졌습니다. 당시에는 격렬히 춰서 땀을 내면 거미 독으로 인한 헛소리와 몸의 뒤틀림에서 벗어날 수 있다고 믿었다는 이야기가 있습니다."
+    },
+    "answerScope": {
+     "kind": "이탈리아 민속춤 이름",
+     "mustDistinguish": [
+      "살타렐로 — 거미 전승과 남부(나폴리·풀리아)의 춤",
+      "포크댄스 일반"
+     ],
+     "finalAnswers": [
+      "타란텔라",
+      "타란텔라 춤",
+      "타란텔라 댄스"
+     ]
+    },
+    "purpose": "이 답을 알면 남이탈리아 음악과 피아노 춤곡 제목을 볼 때 그 빠른 춤을 떠올릴 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "남부 이탈리아의 빠른 민속춤, 나폴리에서는 남녀 구애의 춤"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "거미에 물린 뒤 추는 춤, 땀을 내면 독에서 벗어난다고 믿었다는 이야기"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "보통 8분의 6박자 음악에 탬버린 반주가 따릅니다.",
+      "why": "무엇의 음악인지 주어가 없어 '8분의 6박자 음악에는 보통 탬버린이 따른다'는 일반론으로 읽힌다. 이 곡이 보통 그 박자이고 탬버린 반주가 따른다는 뜻이 분명해야 한다(재료의 '빠른'도 빠졌다)",
+      "direction": "지난 새 글: \"쇼팽과 리스트도 이 이름이 붙는 곡을 남겼습니다. 보통 8분의 6박자 음악에 탬버린 반주가 따릅니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+      "uses": [
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "쇼팽과 리스트도 이 이름이 붙는 곡을 남겼다",
+      "scope": {
+       "who": "작곡가들의 작품",
+       "limit": "예술 음악의 작품(베버도 포함)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "보통 6/8박자의 빠른 박자에 탬버린 반주가 따른다",
+      "scope": {
+       "who": "이 춤의 음악",
+       "limit": "대체로. 12/8, 4/4 도 있다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%83%80%EB%9E%80%ED%85%94%EB%9D%BC&action=raw",
+      "quote": "[[프레데리크 쇼팽|쇼팽]], [[프란츠 리스트|리스트]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tarantella&action=raw",
+      "quote": "accompanied by [[tambourine]]s"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "타란텔라",
+      "타란텔라 춤",
+      "타란텔라 댄스",
+      "타란",
+      "텔라",
+      "춤",
+      "댄스",
+      "타란토",
+      "타란툴라"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "타란툴라 거미 독 때문에 춤이 생겼다"
+     ]
+    },
+    "short": [
+     "hint: 판정이 원한 거미 단서는 잠근 해설의 몫이라 넣지 않고 곡·반주 단서만 챙겼다"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12723,
+    "status": "written",
+    "hint": "함께 연주하는 음악은 보통 빠른 8분의 6박자이고 탬버린 반주가 따릅니다. 쇼팽과 리스트도 이 이름이 붙은 곡을 남겼습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "함께 연주하는 음악은 보통 빠른 8분의 6박자이고 탬버린 반주가 따릅니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "쇼팽과 리스트도 이 이름이 붙은 곡을 남겼습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 1297,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1297,
+    "hash": "e74499b86ea0d0b1",
+    "grade": 3,
+    "path": "문화·예술 > 세계 영화 > 영화 용어·기법",
+    "original": {
+     "question": "배우의 위치, 조명, 소품, 색처럼 한 화면 안에 배치된 요소 전체를 가리키며 연극에서 온 영화 용어는 무엇일까요?",
+     "answer": "미장센",
+     "also": [
+      "미쟝센"
+     ],
+     "hint": "프랑스어로 '무대에 놓기'라는 뜻입니다.",
+     "explain": "앙드레 바쟁은 이 미학을 편집보다 장면 안의 짜인 움직임을 중시하는 것으로 설명했습니다."
+    },
+    "answerScope": {
+     "kind": "영화 용어",
+     "mustDistinguish": [
+      "몽타주 — 장면을 이어 붙이는 편집이 아니라 한 장면 안의 배치"
+     ],
+     "finalAnswers": [
+      "미장센",
+      "미쟝센"
+     ]
+    },
+    "purpose": "이 답을 알면 영화 비평에서 화면 안의 배치를 편집과 견줘 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "배우 위치·조명·소품·색 등 한 화면 안의 배치, 연극에서 온 영화 용어"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "프랑스어로 \"무대에 놓기\""
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "되돌림-재료밖",
+      "text": "영화 비평에서는 … 한 화면이 이어지는 동안 담아내는 영상미를 미장센이라고 부릅니다.",
+      "why": "재료는 '최근의 주된 쓰임이며 뜻이 하나로 정해져 있지 않다'인데 단정했다. 잠근 질문의 뜻(화면 안에 배치된 요소 전체)과 다른 정의가 하나 더 생겨 헷갈린다",
+      "direction": "지난 새 글: \"영화 비평에서는 편집으로 영상미를 만드는 몽타주와 견주어, 한 화면이 이어지는 동안 담아내는 영상미를 미장센이라고 부릅니다. 프랑스 비평가 앙드레 바쟁은 미장센의 미학이 편집이 아니라 장면 안에서 짜인 움직임을 중시한다고 설명했습니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+      "uses": [
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "되돌림-문장",
+      "text": "미장센의 미학이 편집이 아니라 장면 안에서 짜인 움직임을 중시한다고 설명했습니다.",
+      "why": "'미학이 중시한다'는 번역 투이고, 앞 문장과 '영상미 · 미장센'이 되풀이돼 뻑뻑하다",
+      "direction": "지난 새 글: \"영화 비평에서는 편집으로 영상미를 만드는 몽타주와 견주어, 한 화면이 이어지는 동안 담아내는 영상미를 미장센이라고 부릅니다. 프랑스 비평가 앙드레 바쟁은 미장센의 미학이 편집이 아니라 장면 안에서 짜인 움직임을 중시한다고 설명했습니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "프랑스 비평가 앙드레 바쟁은 이 방식의 미학을 편집이 아니라 장면 안에서 짜인 움직임을 중시하는 것으로 설명했다",
+      "scope": {
+       "who": "바쟁 한 사람의 설명",
+       "limit": "영화 비평·이론"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "편집으로 영상미를 만드는 몽타주와 달리 한 화면의 이어짐 속에서 담는 영상미를 가리키는 말로 영화 비평에서 쓰인다",
+      "scope": {
+       "who": "영화 비평의 쓰임",
+       "limit": "최근의 주된 쓰임. 뜻이 하나로 정해져 있지는 않다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Mise-en-sc%C3%A8ne&action=raw",
+      "quote": "emphasizing choreographed movement within the scene rather than through editing."
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%AF%B8%EC%9E%A5%EC%84%BC&action=raw",
+      "quote": "몽타주]] 방식이라면, 그에 대비되거나 이를 포괄하는 의미로서"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "미장센",
+      "미쟝센"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "바쟁이 이 용어를 처음 만들었다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1297,
+    "status": "written",
+    "explain": "영화 비평에서 미장센은 편집으로 영상미를 만드는 몽타주와 대비되는 말로 쓰이곤 합니다. 프랑스 비평가 앙드레 바쟁은 이를 편집이 아니라 장면 안에서 짜인 움직임에 무게를 두는 방식으로 설명했습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "영화 비평에서 미장센은 편집으로 영상미를 만드는 몽타주와 대비되는 말로 쓰이곤 합니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "프랑스 비평가 앙드레 바쟁은 이를 편집이 아니라 장면 안에서 짜인 움직임에 무게를 두는 방식으로 설명했습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 3334,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 3334,
+    "hash": "b13544b24c7427e6",
+    "grade": 3,
+    "path": "문화·예술 > 세계 문학 > 동아시아 문학",
+    "original": {
+     "question": "이름 없는 고양이의 눈으로 교사 구샤미와 그 집 손님들을 풍자한 나쓰메 소세키의 소설은 무엇일까요?",
+     "answer": "나는 고양이로소이다",
+     "also": [
+      "나는 고양이다"
+     ],
+     "hint": "1905년 문예지 '호토토기스'에 발표된 작가의 데뷔작입니다.",
+     "explain": "원래 한 편으로 끝낼 글이었지만, 편집자 다카하마 교시가 소세키를 설득해 연재로 이어 갔습니다."
+    },
+    "answerScope": {
+     "kind": "소설 제목",
+     "mustDistinguish": [
+      "《도련님》 — 소세키의 다른 작품"
+     ],
+     "finalAnswers": [
+      "나는 고양이로소이다",
+      "나는 고양이다"
+     ]
+    },
+    "purpose": "이 답을 알면 일본 근대문학에서 소세키의 첫 작품과 풍자 방식을 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "이름 없는 고양이의 눈, 교사 구샤미와 손님들, 나쓰메 소세키의 풍자 소설"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "한 편으로 끝낼 글이 다카하마 교시의 설득으로 연재로 이어짐"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "그러면서 첫머리에서는 어디서 태어났는지 도무지 알 수 없다고 합니다.",
+      "why": "바로 앞 문장의 주어는 '말'이라 '그러면서'가 이어받는 앞말과 '합니다'의 주어(화자)가 흐리다",
+      "direction": "지난 새 글: \"일본어 원작의 화자는 자기를 ‘와가하이’라고 부릅니다. 실제 일상에서는 거의 쓰지 않는, 거드름 피우는 말입니다. 그러면서 첫머리에서는 어디서 태어났는지 도무지 알 수 없다고 합니다.\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "화자는 자기를 \"와가하이(吾輩)\"라는, 실제 일상에서는 거의 쓰지 않는 거드름 피우는 말로 부른다",
+      "scope": {
+       "who": "작품의 화자",
+       "limit": "일본어 원작의 자칭"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "첫머리에서 화자는 어디서 태어났는지 도무지 알 수 없다고 말한다",
+      "scope": {
+       "who": "작품의 첫 문구",
+       "limit": "첫 부분"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=I_Am_a_Cat&action=raw",
+      "quote": "is rarely-to-never used in real life in Japan, but survives in fiction thanks to the book, generally for arrogant and pompous anthropomorphized animals."
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%82%98%EB%8A%94_%EA%B3%A0%EC%96%91%EC%9D%B4%EB%A1%9C%EC%86%8C%EC%9D%B4%EB%8B%A4&action=raw",
+      "quote": "어디서 태어났는지 도무지 알 수 없다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "나는 고양이로소이다",
+      "나는 고양이다",
+      "고양이",
+      "로소이다",
+      "나는"
+     ],
+     "paraphrase": [
+      "이 몸은 냥이",
+      "야옹이"
+     ],
+     "claims": [
+      "편집자 설득 말고 다른 연재 이유(독자 호응)를 확정하기"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 3334,
+    "status": "written",
+    "hint": "일본어 원작의 화자는 자기를 '와가하이'라고 부릅니다. 실제 일상에서는 거의 쓰지 않는, 거드름 피우는 말입니다. 이 화자는 첫머리에서 자기가 어디서 태어났는지 도무지 알 수 없다고 말합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "일본어 원작의 화자는 자기를 '와가하이'라고 부릅니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "실제 일상에서는 거의 쓰지 않는, 거드름 피우는 말입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "이 화자는 첫머리에서 자기가 어디서 태어났는지 도무지 알 수 없다고 말합니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 13718,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 13718,
+    "hash": "0fbe167194136d28",
+    "grade": 2,
+    "path": "문화·예술 > 세계 문학 > 동아시아 문학",
+    "original": {
+     "question": "쓸모는 별로 없지만 버리기는 아까운 물건을 가리키는 고사성어는 무엇일까요?",
+     "answer": "계륵",
+     "also": [],
+     "hint": "위나라의 조조가 밤에 암호를 묻는 말에 내놓은 답입니다.",
+     "explain": "조조는 유비와 한중 땅을 놓고 싸우던 중 “계륵”이라는 말만 남겼습니다. 부하 양수는 곧바로 짐을 꾸리기 시작했죠. 이튿날 조조는 한중에서 철수하라는 명령을 내렸습니다."
+    },
+    "answerScope": {
+     "kind": "고사성어",
+     "mustDistinguish": [
+      "조삼모사·사족 — 쓸모는 적지만 버리기 아까운 것"
+     ],
+     "finalAnswers": [
+      "계륵"
+     ]
+    },
+    "purpose": "이 답을 알면 버리기 아까운 애매한 것을 말할 때 그 유래를 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "쓸모는 별로 없지만 버리기 아까운 물건"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "조조가 밤에 암호를 묻는 말에 내놓은 답"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "되돌림-문장",
+      "text": "양수는 닭갈비가 … 조조가 한중도 버리고 돌아갈 것이라고 풀이했다고 전해집니다. 이튿날 …",
+      "why": "조조가 '계륵'이라는 말을 했다는 앞일이 해설에 없어 양수가 무엇을 풀이했는지, '이튿날'이 언제의 다음 날인지 알 수 없다. 조조가 그 말을 내놓은 일을 먼저 세워야 한다",
+      "direction": "지난 새 글: \"계륵은 ‘닭의 갈비’라는 뜻입니다. 조조가 유비와 한중을 놓고 싸울 때, 양수는 닭갈비가 먹을 만한 살은 없지만 버리기는 아까운 부위라며 조조가 한중도 버리고 돌아갈 것이라고 풀이했다고 전해집니다. 이튿날 조조가 철수를 명령했다는 이야기입니다.\" — 검수 지적을 고쳐 다시(재료: F2 F3)",
+      "uses": [
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "이 말은 닭의 갈비라는 뜻이다",
+      "scope": {
+       "who": "낱말 뜻",
+       "limit": "한자 뜻풀이"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "양수는 닭갈비는 먹을 만한 살은 없지만 버리기는 아까운 부위라며, 한중도 그래서 버리고 돌아갈 것이라고 풀이했다",
+      "scope": {
+       "who": "양수의 풀이",
+       "limit": "《후한서》 양수전의 이야기"
+      },
+      "certainty": "legend",
+      "causal": "양수가 닭갈비에 빗대어 한중을 버리고 돌아갈 결정이 내릴 것이라고 풀이",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "조조가 유비와 한중을 놓고 싸우던 때의 일이며 이튿날 철수를 명령했다",
+      "scope": {
+       "who": "조조",
+       "limit": "《후한서》에 전하는 일"
+      },
+      "certainty": "legend",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B3%84%EB%A5%B5&action=raw",
+      "quote": "'닭의 갈비'라는 뜻이다"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B3%84%EB%A5%B5&action=raw",
+      "quote": "닭갈비는 먹을만한 살은 없지만 그대로 버리기에는 아까운 부위이다"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B3%84%EB%A5%B5&action=raw",
+      "quote": "조조는 이튿날 한중 땅에서 철수 명령을 내렸다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "계륵"
+     ],
+     "paraphrase": [
+      "닭의 갈비"
+     ],
+     "claims": [
+      "연의의 닭고깃국 장면을 정사로 말하기",
+      "조조가 그 때문에 양수를 죽였다를 정사로 말하기"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 13718,
+    "status": "written",
+    "explain": "계륵은 '닭의 갈비'라는 뜻입니다. 조조가 유비와 한중을 놓고 싸우다 이 말을 내놓자, 양수는 닭갈비가 먹을 만한 살은 없지만 버리기는 아까운 부위라며 조조가 한중도 버리고 돌아갈 것이라고 풀이했다고 전해집니다. 이튿날 조조가 철수를 명령했다는 이야기입니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "계륵은 '닭의 갈비'라는 뜻입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "조조가 유비와 한중을 놓고 싸우다 이 말을 내놓자, 양수는 닭갈비가 먹을 만한 살은 없지만 버리기는 아까운 부위라며 조조가 한중도 버리고 돌아갈 것이라고 풀이했다고 전해집니다.",
+       "f": [
+        "F2",
+        "F3"
+       ]
+      },
+      {
+       "s": "이튿날 조조가 철수를 명령했다는 이야기입니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 42,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 42,
+    "hash": "88281c2a7f3bf748",
+    "grade": 2,
+    "path": "문화·예술 > 세계 문학 > 20세기 문학",
+    "original": {
+     "question": "「반지의 제왕」과 「호빗」을 쓴 영국 작가는 누구일까요?",
+     "answer": "톨킨",
+     "also": [
+      "J.R.R. 톨킨",
+      "존 로널드 루엘 톨킨"
+     ],
+     "hint": "대학에서 영어와 영문학을 가르친 교수이기도 했습니다.",
+     "explain": "톨킨은 C. S. 루이스와 함께 비공식 문학 토론 모임 ‘잉클링스’의 회원이었습니다."
+    },
+    "answerScope": {
+     "kind": "작가 이름",
+     "mustDistinguish": [
+      "C. S. 루이스 — 《반지의 제왕》·《호빗》의 작가"
+     ],
+     "finalAnswers": [
+      "톨킨",
+      "J.R.R. 톨킨",
+      "존 로널드 루엘 톨킨",
+      "존 로널드 로웰 톨킨"
+     ]
+    },
+    "purpose": "이 답을 알면 현대 판타지의 요정과 가공 언어가 어디서 왔는지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "《반지의 제왕》과 《호빗》을 쓴 영국 작가"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "C. S. 루이스와 함께 잉클링스 회원"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "옛 영어 서사시 《베오울프》를 가장 귀한 원천 가운데 하나로 꼽았습니다.",
+      "why": "무엇의 원천인지 빠져 뜻이 안 선다(원문의 sources 를 그대로 옮긴 번역 투). 작가 자신의 작품에 영감을 준 원천임이 드러나야 한다",
+      "direction": "지난 새 글: \"작품의 무대인 가운데땅에 퀘냐와 신다린 같은 언어를 직접 만들어 넣었습니다. 옛 영어 서사시 《베오울프》를 가장 귀한 원천 가운데 하나로 꼽았습니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+      "uses": [
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "작품 속에 퀘냐와 신다린 같은 언어를 직접 만들어 넣었다",
+      "scope": {
+       "who": "이 작가",
+       "limit": "가운데땅 작품"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "옛 영어 서사시 《베오울프》를 가장 귀한 원천 가운데 하나로 꼽았다",
+      "scope": {
+       "who": "이 작가",
+       "limit": "작가의 말"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=J._R._R._%ED%86%A8%ED%82%A8&action=raw",
+      "quote": "[[퀘냐]]와 [[신다린]] 등이 대표적이다"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=J._R._R._Tolkien&action=raw",
+      "quote": "''Beowulf'' is among my most valued sources"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "톨킨",
+      "J.R.R. 톨킨",
+      "존 로널드 루엘 톨킨",
+      "존 로널드 로웰 톨킨",
+      "존 로널드",
+      "루엘",
+      "로웰",
+      "로널드",
+      "Tolkien"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "판타지를 처음 만든 사람"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 42,
+    "status": "written",
+    "hint": "작품의 무대인 가운데땅에 퀘냐와 신다린 같은 언어를 직접 만들어 넣었습니다. 자기 작품에 영감을 준 가장 귀한 원천 가운데 하나로 옛 영어 서사시 《베오울프》를 꼽았습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "작품의 무대인 가운데땅에 퀘냐와 신다린 같은 언어를 직접 만들어 넣었습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "자기 작품에 영감을 준 가장 귀한 원천 가운데 하나로 옛 영어 서사시 《베오울프》를 꼽았습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 3288,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 3288,
+    "hash": "9a98dccb7bc82927",
+    "grade": 3,
+    "path": "문화·예술 > 세계 영화 > 유럽·아시아 영화",
+    "original": {
+     "question": "시칠리아 마을의 소년과 영사기사의 우정을 그리며, 마지막 키스 장면 몽타주로 유명한 이탈리아 영화는 무엇일까요?",
+     "answer": "시네마 천국",
+     "also": [
+      "Cinema Paradiso"
+     ],
+     "hint": "엔니오 모리코네와 아들 안드레아가 음악을 맡았습니다.",
+     "explain": "1988년 이탈리아에서 처음 개봉한 것은 155분판이었고, 이듬해 두 번째로 개봉한 것은 123분판이었습니다. 123분으로 줄인 판은 국제적으로 관객과 평단의 호응을 얻었습니다. 이 영화는 칸 영화제 심사위원 특별상과 아카데미 외국어영화상도 받았습니다."
+    },
+    "answerScope": {
+     "kind": "영화 제목",
+     "mustDistinguish": [
+      "토르나토레의 《말레나》 — 영사실과 영사기사로 가른다",
+      "《휴고》 — 시칠리아 마을과 영사기사로 가른다"
+     ],
+     "finalAnswers": [
+      "시네마 천국",
+      "Cinema Paradiso"
+     ]
+    },
+    "purpose": "이 답을 알면 마지막 키스 장면 모음이 어디서 왔는지 말할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "시칠리아 마을 소년과 영사기사의 우정, 마지막 키스 장면 몽타주, 이탈리아 영화"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "새 글(검수 통과)로 잠금: 1988년 이탈리아에서 처음 개봉한 것은 155분판이었고, 이듬해 두 번째로 개봉한 것은 123분판이었습니다. 123분으로 줄인 판은 국제적으로 관객과 평단의 호응을 얻었습니다. 이 영화는 칸 영화제 심사위원 특별상과 아카데미 외국어영화상도 받았습니다."
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "소년이 영사기사를 구하지만, 필름이 얼굴 앞에서 터져 그는 앞을 못 보게 됩니다",
+      "why": "앞 절의 주어가 소년이라 '그는'과 '얼굴'이 소년인지 영사기사인지 바로 갈리지 않는다. 앞을 못 보게 된 사람이 영사기사임이 드러나야 한다",
+      "direction": "지난 새 글: \"영사 중에 불이 나자 소년이 영사기사를 구하지만, 필름이 얼굴 앞에서 터져 그는 앞을 못 보게 됩니다. 훗날 주인공은 어릴 때 영사기를 돌리려고 올라서던 낡은 의자와 이름표 없는 필름 한 통을 건네받습니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "영사 중 불이 나고, 소년이 영사기사를 구하지만 필름이 얼굴 앞에서 터져 그는 앞을 못 보게 된다",
+      "scope": {
+       "who": "영화 속 영사기사",
+       "limit": "줄거리"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "훗날 영사기사의 아내는 이름표 없는 필름 한 통과, 어린 주인공이 영사기를 돌릴 때 올라서던 낡은 의자를 건넨다",
+      "scope": {
+       "who": "영화 속 유품",
+       "limit": "줄거리"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "이탈리아 첫 개봉(1988년 11월)은 155분판, 두 번째 개봉(1989년 3월)은 123분판이었다",
+      "scope": {
+       "who": "이탈리아 개봉",
+       "limit": "두 번의 개봉"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "123분으로 줄인 판이 국제적으로 관객과 평단의 성공을 거뒀다",
+      "scope": {
+       "who": "123분판",
+       "limit": "국제 흥행"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "significance",
+      "text": "1989년 칸 영화제 심사위원 특별상을 받고 아카데미 외국어영화상을 받았다",
+      "scope": {
+       "who": "이 영화",
+       "limit": "1989년 수상"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S5"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Cinema_Paradiso&action=raw",
+      "quote": "Salvatore saves Alfredo's life, but not before a reel of [[nitrate film]] explodes in Alfredo's face, leaving him permanently blind."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Cinema_Paradiso&action=raw",
+      "quote": "he left him something: an unlabelled film reel and the old stool that Salvatore once stood on to operate the projector."
+     },
+     {
+      "id": "S3",
+      "url": "https://it.wikipedia.org/wiki/Nuovo_Cinema_Paradiso",
+      "quote": "una prima volta a partire dal 17 novembre 1988 nella versione da 155 minuti e una seconda volta nel marzo del 1989 nella versione da 123 minuti"
+     },
+     {
+      "id": "S4",
+      "url": "https://it.wikipedia.org/wiki/Nuovo_Cinema_Paradiso",
+      "quote": "Una terza e ultima versione, della durata di 123 minuti, ottenne il successo internazionale di pubblico e critica"
+     },
+     {
+      "id": "S5",
+      "url": "https://en.wikipedia.org/w/index.php?title=Cinema_Paradiso&action=raw",
+      "quote": "winning the [[Grand Prix (Cannes Film Festival)|Special Jury Prize]], and later won the 1989 [[Academy Award]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "시네마 천국",
+      "Cinema Paradiso",
+      "시네마",
+      "천국",
+      "Cinema",
+      "Paradiso"
+     ],
+     "paraphrase": [
+      "영화의 낙원",
+      "극장의 파라다이스"
+     ],
+     "claims": [
+      "두 번 모두 155분판으로 개봉해 실패"
+     ]
+    },
+    "short": [
+     "explain: 국내 두 번째 개봉도 실패했다는 점은 가름의 확인(이탈리아어 위키)에 기대며 인용문은 길이만 담고 있다"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 3288,
+    "status": "written",
+    "hint": "영사 중에 불이 나고 필름이 얼굴 앞에서 터져 영사기사는 앞을 못 보게 됩니다. 그를 구한 소년은 훗날, 어릴 때 영사기를 돌리려고 올라서던 낡은 의자와 이름표 없는 필름 한 통을 건네받습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "영사 중에 불이 나고 필름이 얼굴 앞에서 터져 영사기사는 앞을 못 보게 됩니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "그를 구한 소년은 훗날, 어릴 때 영사기를 돌리려고 올라서던 낡은 의자와 이름표 없는 필름 한 통을 건네받습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 3278,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 3278,
+    "hash": "135278fbe89d5823",
+    "grade": 1,
+    "path": "문화·예술 > 세계 영화 > 현대 할리우드",
+    "original": {
+     "question": "마블 스튜디오의 슈퍼히어로 영화들이 인물과 설정을 공유하며 서로 이어지는 가상 세계관을 무엇이라고 할까요?",
+     "answer": "마블 시네마틱 유니버스",
+     "also": [
+      "MCU",
+      "Marvel Cinematic Universe"
+     ],
+     "hint": "《어벤져스: 엔드게임》이 스물두 번째 영화이며, 엔딩 크레딧 뒤의 쿠키 영상으로도 알려져 있습니다.",
+     "explain": "2008년 《아이언맨》으로 첫 단계인 페이즈 1을 시작했습니다."
+    },
+    "answerScope": {
+     "kind": "영화 세계관 이름",
+     "mustDistinguish": [
+      "마블 유니버스(만화 세계관) — 영화라는 점으로 가른다",
+      "DC 확장 유니버스 — 아이언맨·어벤져스로 가른다"
+     ],
+     "finalAnswers": [
+      "마블 시네마틱 유니버스",
+      "MCU",
+      "Marvel Cinematic Universe",
+      "엠씨유"
+     ]
+    },
+    "purpose": "이 답을 알면 따로 나온 히어로 영화들이 왜 서로 이어지는지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "마블 스튜디오 히어로 영화들이 인물·설정을 공유하며 이어지는 가상 세계관"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "2008년 《아이언맨》으로 페이즈 1 시작"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "처음 세 단계의 작품들은 묶어서 '인피니티 사가'라고 부릅니다",
+      "why": "'처음 세 단계'가 무엇의 단계인지 앞에 나온 말이 없다. 이 세계관 영화들의 단계임이 문장 안에서 보여야 한다",
+      "direction": "지난 새 글: \"제작자 케빈 파이기는 어벤져스를 각자의 단독 영화로 먼저 소개한 뒤 한 영화에서 합치는 구상을 했습니다. 처음 세 단계의 작품들은 묶어서 '인피니티 사가'라고 부릅니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+      "uses": [
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "제작자는 어벤져스 각자를 단독 영화로 먼저 소개한 뒤 한 영화에서 합치는 구상을 했다",
+      "scope": {
+       "who": "케빈 파이기의 구상",
+       "limit": "제작 초기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "처음 세 단계의 작품들은 묶어서 \"인피니티 사가\"라고 부른다",
+      "scope": {
+       "who": "페이즈 1~3",
+       "limit": "묶음 이름"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Marvel_Cinematic_Universe&action=raw",
+      "quote": "Feige, a self-described \"fanboy\", envisioned introducing each of the Avengers in individual films and then merging them"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Marvel_Cinematic_Universe&action=raw",
+      "quote": "with the first three phases collectively known as \"The Infinity Saga\""
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "마블 시네마틱 유니버스",
+      "MCU",
+      "Marvel Cinematic Universe",
+      "엠씨유",
+      "마블",
+      "시네마틱",
+      "유니버스",
+      "Marvel",
+      "Cinematic",
+      "Universe"
+     ],
+     "paraphrase": [
+      "영화 우주",
+      "영화판 세계관"
+     ],
+     "claims": [
+      "엔드게임 뒤 쿠키 영상이 있다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 3278,
+    "status": "written",
+    "hint": "제작자 케빈 파이기는 어벤져스를 각자의 단독 영화로 먼저 소개한 뒤 한 영화에서 합치는 구상을 했습니다. 이 세계관의 영화 가운데 처음 세 단계에 나온 작품들은 묶어서 '인피니티 사가'라고 부릅니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "제작자 케빈 파이기는 어벤져스를 각자의 단독 영화로 먼저 소개한 뒤 한 영화에서 합치는 구상을 했습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "이 세계관의 영화 가운데 처음 세 단계에 나온 작품들은 묶어서 '인피니티 사가'라고 부릅니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 4355,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 4355,
+    "hash": "144e5c2b26fc624d",
+    "grade": 2,
+    "path": "생활·상식 > 생활 규칙·안전 > 재난·안전 수칙",
+    "original": {
+     "question": "큰 재해 한 건 뒤에 가벼운 재해 29건과 다치지 않은 사고 300건이 있다는 경험칙으로, 보험회사에서 사고 보고서를 살핀 연구자의 이름을 딴 법칙은 무엇일까요?",
+     "answer": "하인리히 법칙",
+     "also": [
+      "하인리히의 법칙"
+     ],
+     "hint": "이 관계는 흔히 삼각형이나 피라미드 그림으로 나타냅니다. 이 연구자는 가벼운 사고를 줄이면 큰 사고도 그만큼 줄어든다고 결론지었습니다.",
+     "explain": "이 비율은 책의 판이 바뀔 때 설명 없이 수정돼 어느 판의 수치가 맞는지 의문을 남겼다는 비판도 있습니다."
+    },
+    "answerScope": {
+     "kind": "산업재해 경험칙 이름",
+     "mustDistinguish": [
+      "버드의 법칙(1:10:30:600) — 29건·300건 비율과 보험회사 보고서 연구자로 가른다",
+      "머피의 법칙 — 재해 비율로 가른다"
+     ],
+     "finalAnswers": [
+      "하인리히 법칙",
+      "하인리히의 법칙",
+      "1:29:300 법칙"
+     ]
+    },
+    "purpose": "이 답을 알면 작은 사고와 아차 사고를 챙겨야 하는 까닭을 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "큰 재해 1·가벼운 재해 29·무상해 300의 경험칙, 보험회사 보고서를 살핀 연구자 이름의 법칙"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "새 글(검수 통과)로 잠금: 이 관계는 흔히 삼각형이나 피라미드 그림으로 나타냅니다. 이 연구자는 가벼운 사고를 줄이면 큰 사고도 그만큼 줄어든다고 결론지었습니다."
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "되돌림-문장",
+      "text": "비롯된다고도 보았습니다",
+      "why": "'도'가 받는 앞말이 해설 안에 없어 첫 문장이 중간부터 시작하는 것처럼 읽힌다",
+      "direction": "지난 새 글: \"하인리히는 모든 사고의 88%가 위험한 행동을 하기로 한 사람의 결정에서 비롯된다고도 보았습니다. 최근에는 그가 제시한 비율 수치와, 가벼운 사고를 줄이는 데만 눈을 돌리게 한다는 점이 비판받습니다.\" — 검수 지적을 고쳐 다시(재료: F3)",
+      "uses": [
+       "F3"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "되돌림-원래흠",
+      "text": "하인리히는 모든 사고의 88%가",
+      "why": "법칙의 뜻을 앞세우지 않고 다른 수치부터 말해 곁가지만 말하던 흠이 남는다. 뜻을 해설에 두려면 힌트의 같은 말과 겹치지 않게 몫을 나눠야 한다",
+      "direction": "지난 새 글: \"하인리히는 모든 사고의 88%가 위험한 행동을 하기로 한 사람의 결정에서 비롯된다고도 보았습니다. 최근에는 그가 제시한 비율 수치와, 가벼운 사고를 줄이는 데만 눈을 돌리게 한다는 점이 비판받습니다.\" — 검수 지적을 고쳐 다시(재료: F2 F4)",
+      "uses": [
+       "F2",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "흔히 삼각형이나 피라미드 그림으로 나타낸다",
+      "scope": {
+       "who": "이 관계를 그린 그림",
+       "limit": "안전 교육에서의 표현"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "significance",
+      "text": "가벼운 사고 수를 줄이면 큰 사고도 그만큼 줄어든다는 것이 이 연구자의 결론이었다",
+      "scope": {
+       "who": "연구자의 주장",
+       "limit": "산업재해"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "이 이론은 모든 사고의 88%가 위험한 행동을 하기로 한 사람의 결정에서 비롯된다고 보았다",
+      "scope": {
+       "who": "연구자의 주장",
+       "limit": "그의 이론"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "context",
+      "text": "최근에는 비율 수치와, 가벼운 사고 줄이기에만 눈을 돌리게 한다는 점이 비판받는다",
+      "scope": {
+       "who": "이 이론에 대한 비판",
+       "limit": "최근"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Accident_triangle&action=raw",
+      "quote": "It is often shown pictorially as a triangle or pyramid"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Accident_triangle&action=raw",
+      "quote": "by reducing the number of minor accidents, industrial companies would see a correlating fall in the number of major accidents."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Accident_triangle&action=raw",
+      "quote": "Heinrich's theory also suggested that 88% of all accidents were caused by a human decision to carry out an unsafe act."
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Accident_triangle&action=raw",
+      "quote": "In recent times it has come under criticism over the values allocated to each category of accident and for focusing only on the reduction in minor injuries."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "하인리히 법칙",
+      "하인리히의 법칙",
+      "1:29:300 법칙",
+      "하인리히",
+      "법칙",
+      "1:29:300",
+      "1대29대300"
+     ],
+     "paraphrase": [
+      "허버트 윌리엄"
+     ],
+     "claims": [
+      "비율이 모든 산업에 그대로 맞는다",
+      "삼각형의 모든 수치가 검증됐다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 4355,
+    "status": "written",
+    "explain": "하인리히 법칙의 핵심은 큰 사고를 가벼운 사고와 이어서 본 데 있습니다. 하지만 최근에는 1 대 29 대 300이라는 비율 수치가 비판받고, 가벼운 사고를 줄이는 데만 눈을 돌리게 한다는 지적도 나옵니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "하인리히 법칙의 핵심은 큰 사고를 가벼운 사고와 이어서 본 데 있습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "하지만 최근에는 1 대 29 대 300이라는 비율 수치가 비판받고, 가벼운 사고를 줄이는 데만 눈을 돌리게 한다는 지적도 나옵니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 12991,
+   "newIs": {
+    "hint": "Y",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12991,
+    "hash": "00ec230390aae962",
+    "grade": 3,
+    "path": "생활·상식 > 브랜드·기업 > 상표가 된 상품명",
+    "original": {
+     "question": "낮은 온도에서 음식을 오래 끓이는 전기 조리기를 영어권에서 통칭할 때도 쓰는 상표명은 무엇일까요?",
+     "answer": "크록팟",
+     "also": [
+      "슬로 쿠커",
+      "슬로우 쿠커"
+     ],
+     "hint": "1940년대 미국에서 많은 여성이 집 밖에서 일하기 시작하면서 인기를 얻었습니다.",
+     "explain": "크록팟의 원형을 만든 낵슨은 할머니가 유대인 스튜 촐른트를 오븐에서 몇 시간씩 익혔다는 이야기를 듣고 영감을 얻었습니다. 이 스튜는 안식일에 요리를 금하는 율법에 맞춰 발달했습니다."
+    },
+    "answerScope": {
+     "kind": "전기 조리기 상표 이름",
+     "mustDistinguish": [
+      "슬로 쿠커(일반 명칭) — 상표 이름을 묻는 것",
+      "인스턴트 팟(압력 조리기 상표) — 낮은 온도로 오래 끓이는 점으로 가른다"
+     ],
+     "finalAnswers": [
+      "크록팟",
+      "Crock-Pot"
+     ]
+    },
+    "purpose": "이 답을 알면 종일 두고 끓이는 조리기가 어떻게 일하는 사람의 살림에 들어왔는지 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [
+     "hint"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "낮은 온도에서 오래 끓이는 전기 조리기를 영어권에서 통칭할 때도 쓰는 상표명"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "일하는 여성에게 '요리사가 없는 동안 종일 요리하라'고 광고했습니다",
+      "why": "영어 문구를 그대로 옮겨, 일하는 여성에게 종일 요리하라고 시키는 말로 읽힌다. 요리하는 사람이 집을 비운 동안 조리기가 종일 익힌다는 뜻이 드러나야 한다",
+      "direction": "지난 새 글: \"전열 장치가 든 겉통에 유약 바른 도기 그릇이 들어 있고, 뚜껑은 흔히 유리입니다. 1971년 이 이름으로 나올 때 일하는 여성에게 '요리사가 없는 동안 종일 요리하라'고 광고했습니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "되돌림-겹침",
+      "text": "이듬해 크록팟이라는 이름으로 나왔습니다",
+      "why": "힌트의 '1971년 이 이름으로 나올 때'와 같은 말이 겹친다",
+      "direction": "지난 새 글: \"크록팟의 원형은 어빙 낵슨이 1940년에 특허를 낸 콩 조리기입니다. 안식일을 앞두고 금요일부터 천천히 익히는 유대 스튜 촐른트를 위해 만들었습니다. 대중에게 퍼지지 않은 채 1970년 '라이벌'이라는 회사에 팔렸고, 이듬해 크록팟이라는 이름으로 나왔습니다.\" — 검수 지적을 고쳐 다시(재료: F4)",
+      "uses": [
+       "F4"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "되돌림-문장",
+      "text": "안식일을 앞두고 금요일부터 천천히 익히는 유대 스튜 촐른트를 위해 만들었습니다",
+      "why": "앞 문장의 주어가 '원형'이라 누가 만들었는지(낵슨) 주어가 어긋난다",
+      "direction": "지난 새 글: \"크록팟의 원형은 어빙 낵슨이 1940년에 특허를 낸 콩 조리기입니다. 안식일을 앞두고 금요일부터 천천히 익히는 유대 스튜 촐른트를 위해 만들었습니다. 대중에게 퍼지지 않은 채 1970년 '라이벌'이라는 회사에 팔렸고, 이듬해 크록팟이라는 이름으로 나왔습니다.\" — 검수 지적을 고쳐 다시(재료: F5)",
+      "uses": [
+       "F5"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "1971년 이 이름으로 나오며 일하는 여성에게 \"요리사가 없는 동안 종일 요리하라\"고 광고했다",
+      "scope": {
+       "who": "라이벌사의 제품 광고",
+       "limit": "1971년 출시"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "유약 바른 도기 그릇을 전열 장치가 든 겉통(흔히 금속)이 감싼다",
+      "scope": {
+       "who": "이런 조리기 일반",
+       "limit": "기본 구조"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "뚜껑은 흔히 유리로 만든다",
+      "scope": {
+       "who": "이런 조리기 일반",
+       "limit": "흔한 구조"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "원형은 어빙 낵슨이 1940년에 특허를 낸 콩 조리기였으나 대중에게 퍼지지 않았고 1970년에 라이벌사에 팔렸다",
+      "scope": {
+       "who": "낵슨의 콩 조리기",
+       "limit": "1940~1970년"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "explain",
+      "text": "낵슨은 안식일을 앞두고 금요일부터 천천히 익히는 유대 스튜 촐른트를 위해 만들었다",
+      "scope": {
+       "who": "낵슨의 원형",
+       "limit": "원래 용도"
+      },
+      "certainty": "fact",
+      "causal": "촐른트를 위해 만들었다고 기사가 말함",
+      "sourceId": "S5"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.kcur.org/arts-life/2021-09-07/crock-pot-slow-cooker-kansas-city-rival-manufacturing",
+      "quote": "Rival Manufacturing unveiled the Crock-Pot in 1971 and advertised it specifically to working women to \"cook all day while the cook's away.\""
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Slow_cooker&action=raw",
+      "quote": "made of [[ceramic glaze|glazed]] [[ceramic]], surrounded by a housing, usually metal, containing an electric heating element."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Slow_cooker&action=raw",
+      "quote": "The lid is often made of glass"
+     },
+     {
+      "id": "S4",
+      "url": "https://www.kcur.org/arts-life/2021-09-07/crock-pot-slow-cooker-kansas-city-rival-manufacturing",
+      "quote": "never caught on with the masses"
+     },
+     {
+      "id": "S5",
+      "url": "https://www.kcur.org/arts-life/2021-09-07/crock-pot-slow-cooker-kansas-city-rival-manufacturing",
+      "quote": "Patented by prolific inventor Irving Naxon, the Beanery was originally intended for a Jewish stew of meat and beans called cholent"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "크록팟",
+      "Crock-Pot",
+      "크록",
+      "팟",
+      "Crock",
+      "Pot",
+      "슬로 쿠커",
+      "슬로우 쿠커",
+      "쿠커"
+     ],
+     "paraphrase": [
+      "항아리 냄비",
+      "단지 솥",
+      "느린 조리기"
+     ],
+     "claims": [
+      "1940년대에 인기를 얻었다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12991,
+    "status": "written",
+    "hint": "유약 바른 도기 그릇이 전열 장치가 든 겉통 안에 들어 있고, 뚜껑은 흔히 유리입니다. 1971년 이 이름으로 나올 때, 요리하는 사람이 집을 비운 동안 종일 음식을 익혀 준다고 일하는 여성에게 광고했습니다.",
+    "explain": "어빙 낵슨은 안식일을 앞두고 금요일부터 천천히 익히는 유대 스튜 촐른트를 위해 크록팟의 원형인 콩 조리기를 만들었습니다. 1940년에 특허까지 냈지만 이 조리기는 대중에게 퍼지지 않았고, 1970년 '라이벌'이라는 회사에 팔렸습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "유약 바른 도기 그릇이 전열 장치가 든 겉통 안에 들어 있고, 뚜껑은 흔히 유리입니다.",
+       "f": [
+        "F2",
+        "F3"
+       ]
+      },
+      {
+       "s": "1971년 이 이름으로 나올 때, 요리하는 사람이 집을 비운 동안 종일 음식을 익혀 준다고 일하는 여성에게 광고했습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "어빙 낵슨은 안식일을 앞두고 금요일부터 천천히 익히는 유대 스튜 촐른트를 위해 크록팟의 원형인 콩 조리기를 만들었습니다.",
+       "f": [
+        "F4",
+        "F5"
+       ]
+      },
+      {
+       "s": "1940년에 특허까지 냈지만 이 조리기는 대중에게 퍼지지 않았고, 1970년 '라이벌'이라는 회사에 팔렸습니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [
+    "hint"
+   ]
+  },
+  {
+   "id": 9758,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9758,
+    "hash": "559d1947937da542",
+    "grade": 2,
+    "path": "생활·상식 > 세계 언어·어원 > 라틴어·그리스어 어근",
+    "original": {
+     "question": "사람을 사로잡는 힘이나 매력을 가리키며 그리스어로는 거저 주어진 은혜에 뿌리를 둔 말은 무엇일까요?",
+     "answer": "카리스마",
+     "also": [
+      "카리즈마"
+     ],
+     "hint": "막스 베버는 교회사학자 루돌프 좀의 저술에서 이 말을 발견했습니다.",
+     "explain": "카리스마는 기독교 신학에서 성령이 내려 준 특별한 능력인 은사를 뜻했습니다. 독일 사회학자 막스 베버가 이 말을 가져다 쓰면서 종교 밖에서도 사람을 끌어당기는 힘을 뜻하게 됐습니다."
+    },
+    "answerScope": {
+     "kind": "사람의 흡인력을 가리키는 외래어",
+     "mustDistinguish": [
+      "아우라 — 사람을 따르게 하는 힘·지도력이라는 점과 은혜 어원으로 가른다",
+      "매력 — 그리스어 어원의 외래어라는 점으로 가른다"
+     ],
+     "finalAnswers": [
+      "카리스마",
+      "카리즈마"
+     ]
+    },
+    "purpose": "이 답을 알면 사람을 따르게 하는 지도자의 힘을 가리키는 말의 뿌리를 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "사람을 사로잡는 힘, 그리스어로 거저 주어진 은혜에 뿌리를 둔 말"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "기독교의 은사에서 막스 베버를 거쳐 종교 밖의 뜻으로"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "이 말을 넣은 '~적 리더십'으로",
+      "why": "물결표를 쓴 빈칸 틀이 어색하고 소리로 읽기 어렵다. 정답에 말을 붙여 채우게 하는 꼴이라, 지도력의 한 유형을 가리킨다는 말로 풀어야 한다",
+      "direction": "지난 새 글: \"사회학과 경영학에서는 이 말을 넣은 '~적 리더십'으로 지도력의 한 유형을 가리킵니다. 전통이나 법에 바탕을 둔 권위의 틀을 거의 언제나 위협하는 지도력이라고 봅니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "위협하는 지도력이라고 봅니다",
+      "why": "누가 그렇게 보는지 주어가 없다. 사회학 이론의 주장임이 드러나야 한다",
+      "direction": "지난 새 글: \"사회학과 경영학에서는 이 말을 넣은 '~적 리더십'으로 지도력의 한 유형을 가리킵니다. 전통이나 법에 바탕을 둔 권위의 틀을 거의 언제나 위협하는 지도력이라고 봅니다.\" — 검수 지적을 고쳐 다시(재료: F3)",
+      "uses": [
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "사회학·정치학·심리학·경영학에서는 이 말의 형용사형이 지도력의 한 유형을 가리킨다",
+      "scope": {
+       "who": "학문 용어",
+       "limit": "사회과학·경영"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "사전 첫 뜻풀이는 예언이나 기적을 나타낼 수 있는 초능력이나 절대적인 권위다",
+      "scope": {
+       "who": "표준국어대사전 뜻",
+       "limit": "사회 일반"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "이 지도력은 전통이나 법에 바탕을 둔 권위의 틀을 거의 언제나 위협한다고 본다",
+      "scope": {
+       "who": "베버식 권위 유형",
+       "limit": "사회학 이론"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Charisma&action=raw",
+      "quote": "describes a type of [[leadership]]."
+     },
+     {
+      "id": "S2",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%B9%B4%EB%A6%AC%EC%8A%A4%EB%A7%88",
+      "quote": "예언이나 기적을 나타낼 수 있는 초능력이나 절대적인 권위."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Charismatic_authority&action=raw",
+      "quote": "almost always endangers the boundaries set by [[traditional authority|traditional]] (coercive) or [[Rational-legal authority|rational]] (legal) authority."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "카리스마",
+      "카리즈마",
+      "charisma"
+     ],
+     "paraphrase": [
+      "은사",
+      "신의 선물"
+     ],
+     "claims": []
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9758,
+    "status": "written",
+    "hint": "사회학과 경영학에서는 이 말을 붙여 지도력의 한 유형을 부릅니다. 사회학 이론에서는 이런 지도력이 전통이나 법에 바탕을 둔 권위의 틀을 거의 언제나 위협한다고 봅니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "사회학과 경영학에서는 이 말을 붙여 지도력의 한 유형을 부릅니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "사회학 이론에서는 이런 지도력이 전통이나 법에 바탕을 둔 권위의 틀을 거의 언제나 위협한다고 봅니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 1312,
+   "newIs": {
+    "question": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1312,
+    "hash": "8ba17a7281d8a6ab",
+    "grade": 2,
+    "path": "생활·상식 > 세계 음식·요리 > 향신료·재료",
+    "original": {
+     "question": "전통 방식에서 포도즙을 졸여 나무통에서 숙성시키며 이탈리아의 짙고 농축된 식초는 무엇일까요?",
+     "answer": "발사믹 식초",
+     "also": [
+      "발사믹"
+     ],
+     "hint": "모데나와 레조 에밀리아가 산지로 알려져 있으며 샐러드 드레싱에 씁니다.",
+     "explain": "모데나 전통 발사믹 식초 DOP는 최소 12년이 걸려 값이 비교적 높으며, 지정된 디자인의 100ml 병만 쓸 수 있습니다."
+    },
+    "answerScope": {
+     "kind": "이탈리아의 발효 조미료",
+     "mustDistinguish": [
+      "와인 식초 — 포도주를 발효, 졸인 즙이 아님",
+      "사바(sapa) — 졸인 포도즙 시럽"
+     ],
+     "finalAnswers": [
+      "발사믹 식초",
+      "발사믹",
+      "발사믹 비네거"
+     ]
+    },
+    "purpose": "이 답을 알면 샐러드에 뿌리는 검은 조미료가 어떻게 만들어지는지 설명할 수 있다",
+    "rewrite": [
+     "question"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "hint",
+      "keepsWhat": "모데나·레조 에밀리아 산지, 샐러드 드레싱"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "전통 DOP 최소 12년, 비싼 값, 지정 100ml 병"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "되돌림-문장",
+      "text": "졸인 포도즙을 발효시킨 뒤 나무통에서 천천히 숙성하는 이것은 무엇일까요?",
+      "why": "숙성하는 대상이 포도즙이라 뒤의 ‘이것’과 이어지지 않는다. ‘숙성해 만드는’처럼 받는 말이 없어 원래 흠(어긋난 문장)이 남는다",
+      "direction": "지난 새 글: \"색이 짙고 맛이 농축된 이탈리아의 새콤한 조미료입니다. 전통 방식에서는 졸인 포도즙을 발효시킨 뒤 나무통에서 천천히 숙성하는 이것은 무엇일까요?\" — 검수 지적을 고쳐 다시(재료: F2)",
+      "uses": [
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "포도즙을 전부 또는 일부 써서 만드는 색이 짙고 농축된 강한 풍미의 신 조미료이며 이탈리아에서 왔다",
+      "scope": {
+       "who": "이 조미료",
+       "limit": "전통 제품과 일반 제품을 모두 아우름"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "전통 방식은 졸인 포도즙을 발효시킨 뒤 나무통 여러 개에서 천천히 숙성한다",
+      "scope": {
+       "who": "전통 제품",
+       "limit": "전통 방식"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Balsamic_vinegar&action=raw",
+      "quote": "is a dark, concentrated, pungent, intensely flavoured [[vinegar]] made wholly or partially from [[Must|grape must]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Traditional_balsamic_vinegar&action=raw",
+      "quote": "cooking of the grape must, alcoholic fermentation by yeasts, acetic oxidation by acetic acid bacteria, and slow aging within a barrel set"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "발사믹 식초",
+      "발사믹",
+      "발사믹 비네거",
+      "식초",
+      "비네거",
+      "balsamic",
+      "vinegar"
+     ],
+     "paraphrase": [
+      "향유 같은 신 술"
+     ],
+     "claims": [
+      "모든 제품이 졸인 포도즙만으로 만든다",
+      "모데나·12년 정보를 질문에 옮기기"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1312,
+    "status": "written",
+    "question": "전통 방식으로는 졸인 포도즙을 발효시킨 뒤 나무통에서 천천히 숙성해 만드는, 이탈리아의 색이 짙고 새콤한 조미료는 무엇일까요?",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "전통 방식으로는 졸인 포도즙을 발효시킨 뒤 나무통에서 천천히 숙성해 만드는, 이탈리아의 색이 짙고 새콤한 조미료는 무엇일까요?",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 10299,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 10299,
+    "hash": "b7af943cc771d6ce",
+    "grade": 3,
+    "path": "생활·상식 > 세계 음식·요리 > 아시아 음식",
+    "original": {
+     "question": "고기를 코코넛밀크와 향신료에 넣고 국물이 거의 없어질 때까지 조리는 미낭카바우 사람들의 요리는 무엇일까요?",
+     "answer": "렌당",
+     "also": [
+      "르당",
+      "른당"
+     ],
+     "hint": "오래 보관할 수 있어 여행길에 챙기는 음식으로도 쓰였습니다.",
+     "explain": "렌당은 세계 음식 50가지 가운데 1위에 오른 적이 있습니다. 바로 앞서 같은 매체 제작진이 매긴 순위에서는 11위였습니다."
+    },
+    "answerScope": {
+     "kind": "인도네시아 고기 조림 요리",
+     "mustDistinguish": [
+      "굴라이 — 국물이 있는 커리류",
+      "깔리오 — 덜 졸인 상태",
+      "세마르 — 간장 조림"
+     ],
+     "finalAnswers": [
+      "렌당",
+      "르당",
+      "른당"
+     ]
+    },
+    "purpose": "이 답을 알면 빠당 식당의 검게 졸인 고기 요리를 알아보고 잔치 문화와 연결할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "고기를 코코넛밀크·향신료에 넣고 국물이 거의 없어질 때까지 조리는 미낭카바우 요리"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "지금 글: 오래 보관할 수 있어 여행길에 챙기는 음식으로도 쓰였습니다."
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "되돌림-문장",
+      "text": "지금은 식당에서도 흔히 볼 수 있는 음식입니다.",
+      "why": "‘지금은’이 견줄 앞말 없이 첫 문장에 놓였다. 재료의 범위 주석을 해설 문장으로 옮긴 것이라 뜻을 더하지도 않는다",
+      "direction": "지난 새 글: \"지금은 식당에서도 흔히 볼 수 있는 음식입니다. 미낭카바우 문화에서는 렌당의 재료 하나하나에 철학적인 상징이 담겨 있다고 전해집니다.\" — 검수 지적을 고쳐 다시(재료: F2 F1)",
+      "uses": [
+       "F2",
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "결혼 잔치와 하리 라야(이슬람 명절) 같은 의례·잔치 자리에 전통적으로 올린다",
+      "scope": {
+       "who": "말레이·미낭카바우 등 동남아 무슬림 음식 문화",
+       "limit": "전통적 상차림. 지금은 식당에서도 흔함"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "미낭카바우 문화에서는 이 요리의 재료 하나하나에 철학적 상징이 담겨 있다고 전해진다",
+      "scope": {
+       "who": "미낭카바우 문화",
+       "limit": "보고된 해석"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "미낭카바우 사람들은 서수마트라 고향을 떠나 사는 메란타우 문화로 유명하다",
+      "scope": {
+       "who": "미낭카바우 사람들",
+       "limit": "문서의 문화 설명"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Rendang&action=raw",
+      "quote": "traditionally served at ceremonial occasions and festive gatherings, such as wedding feasts"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Rendang&action=raw",
+      "quote": "Each ingredient in rendang is reported to carry philosophical symbolism in Minangkabau culture"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Rendang&action=raw",
+      "quote": "famous for their [[:id:Merantau|Merantau]] culture, which is to leave their hometowns in [[West Sumatra]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "렌당",
+      "르당",
+      "른당",
+      "rendang",
+      "randang",
+      "merandang"
+     ],
+     "paraphrase": [
+      "천천히 볶는다는 현지어"
+     ],
+     "claims": [
+      "여행 식량이라서 만들었다",
+      "재료별 상징의 구체 내용(이번에 옮기지 않음)",
+      "순위의 순번을 매체 이름 없이 쓰기"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 10299,
+    "status": "written",
+    "explain": "렌당은 결혼 잔치나 이슬람 명절 하리 라야 같은 자리에 전통적으로 올리는 음식입니다. 미낭카바우 문화에서는 재료 하나하나에 철학적인 상징이 담겨 있다고 전해집니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "렌당은 결혼 잔치나 이슬람 명절 하리 라야 같은 자리에 전통적으로 올리는 음식입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "미낭카바우 문화에서는 재료 하나하나에 철학적인 상징이 담겨 있다고 전해집니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 9606,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9606,
+    "hash": "9d37f287a0cc4101",
+    "grade": 1,
+    "path": "스포츠·게임 > e스포츠·비디오게임 > 고전 게임(1980~90년대)",
+    "original": {
+     "question": "기계 안에서 공을 쏘아 올려 장애물에 튕기게 하며 점수를 얻는 오락은 무엇일까요?",
+     "answer": "핀볼",
+     "also": [
+      "핀볼 머신"
+     ],
+     "hint": "1947년에 플레이어가 막대를 움직여 공을 더 오래 굴릴 수 있게 한 기계가 처음 나왔습니다.",
+     "explain": "핀볼은 뉴욕에서 1940년대 초부터 금지됐습니다. 당시 라과디아 시장은 이 오락이 아이들의 용돈을 빼앗는다고 봤습니다. 1976년 로저 샤프는 위원회에서 이 오락이 운이 아니라 실력에 달린 게임이라고 증언했고, 위원회는 금지를 풀기로 표결했다고 전해집니다."
+    },
+    "answerScope": {
+     "kind": "공을 튕겨 점수를 얻는 기계 오락",
+     "mustDistinguish": [
+      "파친코 — 구슬을 쏘아 넣는 도박 기계",
+      "당구 — 큐로 치는 놀이"
+     ],
+     "finalAnswers": [
+      "핀볼",
+      "핀볼 머신",
+      "핀볼 게임"
+     ]
+    },
+    "purpose": "이 답을 알면 옛 윈도 게임이나 오락실의 기계가 무엇이었는지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "hint"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "기계 안에서 공을 쏘아 올려 장애물에 튕기게 하며 점수를 얻는 오락"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "뉴욕 금지와 라과디아, 1976년 샤프의 증언으로 해제"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "'스페이스 카뎃'이 이 오락입니다",
+      "why": "윈도에 든 한 작품을 '이 오락'과 같다고 놓아 말이 어색하다. 그 작품이 이 오락을 컴퓨터로 즐기는 판이라는 관계로 써야 한다",
+      "direction": "지난 새 글: \"윈도에 기본으로 들어 있던 우주 테마의 '스페이스 카뎃'이 이 오락입니다. 플리퍼라는 막대를 조작해 공이 더 오래 굴러다니게 합니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "플리퍼라는 막대를 조작해 공이 더 오래 굴러다니게 합니다.",
+      "why": "주어가 없어 앞 문장의 '스페이스 카뎃'이 막대를 조작하는 것처럼 읽힌다. 누가 조작하는지 드러나야 한다",
+      "direction": "지난 새 글: \"윈도에 기본으로 들어 있던 우주 테마의 '스페이스 카뎃'이 이 오락입니다. 플리퍼라는 막대를 조작해 공이 더 오래 굴러다니게 합니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+      "uses": [
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "윈도에 '스페이스 카뎃'이라는 우주 테마판이 기본으로 들어 있었다",
+      "scope": {
+       "who": "윈도 번들 게임",
+       "limit": "여러 윈도 판"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "1947년 고틀립의 험티 덤티는 플레이어가 조작하는 전기기계식 플리퍼를 처음 달았다",
+      "scope": {
+       "who": "험티 덤티",
+       "limit": "전기기계식 플리퍼에 한정(막대 조작은 1932년에도 있었음)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "1930년대에 기계를 흔드는 것을 잡아내는 틸트 감지 장치가 더해졌다",
+      "scope": {
+       "who": "이 기계",
+       "limit": "1933년 무렵 개선"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Full_Tilt!_Pinball&action=raw",
+      "quote": "licensed to [[Microsoft]] for inclusion in [[Microsoft Plus!]] and later bundled in multiple versions of the [[Windows]] operating system"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pinball&action=raw",
+      "quote": "Gottlieb's ''[[Humpty Dumpty (pinball)|Humpty Dumpty]]'', introduced in 1947, was the first game to add electromechanical player-controlled flippers to keep the ball in play longer."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pinball&action=raw",
+      "quote": "Improvements such as the tilt-sensing mechanism and the awarding of free games (replays) appeared."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "핀볼",
+      "머신",
+      "게임"
+     ],
+     "paraphrase": [
+      "공 튕기기 기계",
+      "못 박힌 판 놀이"
+     ],
+     "claims": [
+      "1947년에 막대로 공을 다루는 기계가 처음이라는 말",
+      "흔들면 공이 멈춘다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9606,
+    "status": "written",
+    "hint": "윈도에 기본으로 들어 있던 '스페이스 카뎃'은 이 오락을 우주 테마로 꾸민 컴퓨터판입니다. 플레이어는 '플리퍼'라는 막대를 조작해 공이 더 오래 굴러다니게 합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "윈도에 기본으로 들어 있던 '스페이스 카뎃'은 이 오락을 우주 테마로 꾸민 컴퓨터판입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "플레이어는 '플리퍼'라는 막대를 조작해 공이 더 오래 굴러다니게 합니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "hint"
+   ]
+  },
+  {
+   "id": 771,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 771,
+    "hash": "02a2de2657e04b3c",
+    "grade": 3,
+    "path": "스포츠·게임 > 농구·배구·기타 구기 > 골프",
+    "original": {
+     "question": "골프에서 한 홀을 기준 타수보다 3타 적게 마친 기록을 무엇이라 할까요?",
+     "answer": "알바트로스",
+     "also": [
+      "앨버트로스"
+     ],
+     "hint": "파5 홀을 두 번 만에 마치면 나오는 기록입니다.",
+     "explain": "1935년 마스터스에서 진 사라젠이 마지막 라운드에 이 기록을 세워 공동 선두가 됐고, 연장전 끝에 우승했습니다."
+    },
+    "answerScope": {
+     "kind": "골프의 홀 스코어 이름",
+     "mustDistinguish": [
+      "이글 — 기준보다 2타 적게",
+      "버디 — 1타 적게",
+      "홀인원 — 첫 타에 넣는 것(기준과 무관)"
+     ],
+     "finalAnswers": [
+      "앨버트로스",
+      "더블 이글",
+      "알바트로스"
+     ]
+    },
+    "purpose": "이 답을 알면 골프 중계에서 파5를 두 번에 끝낸 장면의 이름을 알 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "한 홀을 기준보다 3타 적게 마친 기록"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1935년 마스터스 진 사라젠의 기록, 연장 우승"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-겹침",
+      "text": "새에서 온 이름입니다. 가장 큰 새 가운데 하나의 이름을 땄습니다.",
+      "why": "두 문장이 '새 이름에서 왔다'를 거듭 말한다. 한 문장으로 합쳐 '새 · 이름'이 한 번만 나오게",
+      "direction": "지난 새 글: \"버디처럼 새에서 온 이름입니다. 가장 큰 새 가운데 하나의 이름을 땄습니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "버디처럼 새에서 온 이름이며, 가장 큰 새 가운데 하나의 이름을 딴 것이다",
+      "scope": {
+       "who": "이 점수 이름",
+       "limit": "영문 문서의 설명"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "1899년 동반자가 친 좋은 공을 두고 새 같다고 외친 데서 버디가 나왔다는 이야기가 전해진다",
+      "scope": {
+       "who": "버디라는 이름",
+       "limit": "전해지는 이야기"
+      },
+      "certainty": "legend",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Par_(score)&action=raw",
+      "quote": "A hole score of three strokes fewer than par (three under par, −3) is known as an albatross (the [[albatross]] being one of the largest birds)"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Par_(score)&action=raw",
+      "quote": "Simultaneously, the Smith brothers exclaimed that Crump's shot was \"a bird\"."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "앨버트로스",
+      "더블",
+      "이글",
+      "알바트로스"
+     ],
+     "paraphrase": [
+      "신천옹",
+      "큰 바닷새",
+      "두 번째 독수리",
+      "독수리 두 배"
+     ],
+     "claims": [
+      "새가 커서 이 점수에 붙였다는 까닭을 단정하기"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 771,
+    "status": "written",
+    "hint": "이 이름도 버디처럼 새에서 왔는데, 몸집이 가장 큰 축에 드는 종류입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "이 이름도 버디처럼 새에서 왔는데, 몸집이 가장 큰 축에 드는 종류입니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 8945,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 8945,
+    "hash": "be5ec88cbb33706f",
+    "grade": 3,
+    "path": "스포츠·게임 > e스포츠·비디오게임 > 콘솔 게임",
+    "original": {
+     "question": "락스타가 2018년에 출시한 게임 가운데 1899년의 미국을 재구성한 세계에서 아서 모건이 등장하는 작품은 무엇일까요?",
+     "answer": "레드 데드 리뎀션 2",
+     "also": [
+      "Red Dead Redemption 2",
+      "레데리2",
+      "레데리"
+     ],
+     "hint": "저물어 가는 서부에서 갱단의 일원으로 살아남으려 하는 이야기입니다. 야생마를 길들여 타고, 쓰다듬고 씻기고 먹이를 주며 말과 정을 쌓습니다.",
+     "explain": "전작이 나온 직후 시작한 개발은 8년 넘게 걸렸습니다. 발매 후에는 그와 반대로 판매량이 빠르게 늘어, 여드레 만에 전작이 지금까지 올린 판매량을 넘어섰습니다."
+    },
+    "answerScope": {
+     "kind": "록스타의 서부 시대 게임 작품",
+     "mustDistinguish": [
+      "레드 데드 리뎀션(2010) — 존 마스턴이 주인공인 전작",
+      "GTA V — 현대 배경"
+     ],
+     "finalAnswers": [
+      "레드 데드 리뎀션 2",
+      "Red Dead Redemption 2",
+      "레데리2",
+      "레데리",
+      "RDR2"
+     ]
+    },
+    "purpose": "이 답을 알면 서부 시대 무법자 게임 이야기가 나올 때 작품을 구별할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "락스타 2018년작, 1899년 미국, 아서 모건 등장"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "새 글(검수 통과)로 잠금: 저물어 가는 서부에서 갱단의 일원으로 살아남으려 하는 이야기입니다. 야생마를 길들여 타고, 쓰다듬고 씻기고 먹이를 주며 말과 정을 쌓습니다."
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "되돌림-문장",
+      "text": "이 작품이 발매 8일 만에, 전작이 그때까지 8년 동안 판 양을 넘었다고",
+      "why": "'작품이 양을 넘었다'는 주어와 견주는 말이 어긋나고 '전작이 판 양'은 게임이 무엇을 파는 것처럼 읽힌다. 이 작품의 판매량과 전작이 8년간 팔린 양을 견주는 꼴로",
+      "direction": "지난 새 글: \"개발은 전작이 나온 직후 시작해 8년 넘게 걸렸습니다. 회사는 이 작품이 발매 8일 만에, 전작이 그때까지 8년 동안 판 양을 넘었다고 밝혔습니다.\" — 검수 지적을 고쳐 다시(재료: F4)",
+      "uses": [
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "야생마를 길들여 타고, 쓰다듬고 씻기고 먹이를 주면 말과 유대가 쌓인다",
+      "scope": {
+       "who": "게임 속 말",
+       "limit": "게임 기능"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "주인공은 더치가 이끄는 반 더 린드 갱단의 일원으로, 저물어 가는 서부에서 살아남으려 한다",
+      "scope": {
+       "who": "주인공",
+       "limit": "줄거리"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "개발은 전작 직후 시작해 8년 넘게 걸렸다",
+      "scope": {
+       "who": "개발",
+       "limit": "발매까지"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "발매 8일 만에 전작이 그때까지 8년 동안 판 양을 넘었다고 회사가 밝혔다",
+      "scope": {
+       "who": "판매량",
+       "limit": "2018년 11월 발표, 그때의 누적 기준"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Red_Dead_Redemption_2&action=raw",
+      "quote": "Repeated use of a horse begins a bonding process, increased by leading, petting, cleaning, and feeding it"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A0%88%EB%93%9C_%EB%8D%B0%EB%93%9C_%EB%A6%AC%EB%8E%80%EC%85%98_2&action=raw",
+      "quote": "주인공인 무법자 [[아서 모건]]은, 반 더 린드 갱단의 일원이다."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Red_Dead_Redemption_2&action=raw",
+      "quote": "lasted over eight years, beginning soon after ''Red Dead Redemption''"
+     },
+     {
+      "id": "S4",
+      "url": "https://www.fortune.com/2018/11/07/red-dead-redemption-2-sales",
+      "quote": "in its first eight days on store shelves, the company said, it had outsold what the original Red Dead Redemption sold in eight years"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "레드",
+      "데드",
+      "리뎀션",
+      "Red",
+      "Dead",
+      "Redemption",
+      "레데리2",
+      "레데리",
+      "RDR2"
+     ],
+     "paraphrase": [
+      "붉은 시체",
+      "빨간 죽음의 속죄"
+     ],
+     "claims": [
+      "오늘까지의 전작 판매량을 넘었다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 8945,
+    "status": "written",
+    "explain": "개발은 전작이 나온 직후 시작해 8년 넘게 걸렸습니다. 회사는 이 작품의 발매 후 8일간 판매량이, 전작이 그때까지 8년 동안 팔린 양을 넘어섰다고 밝혔습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "개발은 전작이 나온 직후 시작해 8년 넘게 걸렸습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "회사는 이 작품의 발매 후 8일간 판매량이, 전작이 그때까지 8년 동안 팔린 양을 넘어섰다고 밝혔습니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 8948,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 8948,
+    "hash": "55d2416c55f5bdaf",
+    "grade": 2,
+    "path": "스포츠·게임 > e스포츠·비디오게임 > 콘솔 게임",
+    "original": {
+     "question": "변이한 곰팡이가 퍼져 무너진 미국에서 조엘이 면역을 가진 소녀 엘리를 데리고 가는 게임은 무엇일까요?",
+     "answer": "라스트 오브 어스",
+     "also": [
+      "The Last of Us",
+      "더 라스트 오브 어스",
+      "라오어"
+     ],
+     "hint": "2023년 HBO 드라마로도 만들어졌습니다. 드라마에서는 페드로 파스칼이 조엘을, 벨라 램지가 엘리를 맡았습니다.",
+     "explain": "게임이 그리는 이야기보다 앞선 시간을 다룬 만화도 있습니다. 게임의 크리에이티브 디렉터 닐 드러크만이 글을 쓰고 페이스 에린 힉스가 그림을 맡아, 본편 이전의 이야기를 다른 매체로 옮겼습니다."
+    },
+    "answerScope": {
+     "kind": "콘솔 액션 어드벤처 게임",
+     "mustDistinguish": [
+      "라스트 오브 어스 파트 II — 후속작",
+      "데이즈 곤 — 다른 감염 세계 게임",
+      "언차티드 — 같은 제작사의 모험 게임"
+     ],
+     "finalAnswers": [
+      "라스트 오브 어스",
+      "The Last of Us",
+      "더 라스트 오브 어스",
+      "라오어"
+     ]
+    },
+    "purpose": "이 답을 알면 드라마 이야기와 원작 게임을 이어서 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "변이한 곰팡이로 무너진 미국, 조엘이 면역 소녀 엘리를 데리고 가는 게임"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "새 글(검수 통과)로 잠금: 2023년 HBO 드라마로도 만들어졌습니다. 드라마에서는 페드로 파스칼이 조엘을, 벨라 램지가 엘리를 맡았습니다."
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "되돌림-문장",
+      "text": "감염자 설정은 BBC 자연 다큐멘터리 '플래닛 어스'의 한 장면에서 착안했습니다.",
+      "why": "'설정은 착안했습니다'는 주어와 서술어가 맞지 않는다(설정이 착안하는 것이 아니다). 만든 쪽을 주어로 하거나 설정이 그 장면에서 나온 것으로",
+      "direction": "지난 새 글: \"감염자 설정은 BBC 자연 다큐멘터리 '플래닛 어스'의 한 장면에서 착안했습니다. 곤충을 조종하는 동충하초가 나오는 장면입니다.\" — 검수 지적을 고쳐 다시(재료: F3)",
+      "uses": [
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "2023년 HBO 드라마로도 만들어졌다",
+      "scope": {
+       "who": "드라마판",
+       "limit": "2023년 1월 첫 방송"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "드라마에서는 페드로 파스칼이 조엘, 벨라 램지가 엘리를 맡았다",
+      "scope": {
+       "who": "드라마판 배역",
+       "limit": "드라마"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "감염자라는 설정은 BBC 자연 다큐 플래닛 어스에 나온, 곤충을 조종하는 동충하초 장면에서 착안했다",
+      "scope": {
+       "who": "감염자 설정",
+       "limit": "제작 영감"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "음악은 아르헨티나 음악가 구스타보 산타올라야가 작곡하고 연주했다",
+      "scope": {
+       "who": "음악",
+       "limit": "첫 작품"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=The_Last_of_Us&action=raw",
+      "quote": "[[The Last of Us (TV series)|television adaptation]] for [[HBO]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=The_Last_of_Us_(TV_series)&action=raw",
+      "quote": "follows [[Joel (The Last of Us)|Joel]] ([[Pedro Pascal]]) and [[Ellie (The Last of Us)|Ellie]] ([[Bella Ramsey]])"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=The_Last_of_Us_(video_game)&action=raw",
+      "quote": "The infected, a core concept of the game, were inspired by a segment of the [[BBC]] nature documentary ''[[Planet Earth (2006 TV series)|Planet Earth]]'' (2006), which featured the ''Cordyceps'' fungi."
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=The_Last_of_Us_(video_game)&action=raw",
+      "quote": "[[Music of The Last of Us|The score]] was composed and performed by [[Gustavo Santaolalla]]."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "라스트",
+      "오브",
+      "어스",
+      "The",
+      "Last",
+      "of",
+      "Us",
+      "더",
+      "라오어"
+     ],
+     "paraphrase": [
+      "우리의 마지막",
+      "최후의 우리",
+      "남은 우리"
+     ],
+     "claims": [
+      "드라마 수상 성적(확인 안 함)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 8948,
+    "status": "written",
+    "explain": "게임 속 감염자는 BBC 자연 다큐멘터리 '플래닛 어스'의 한 장면에서 영감을 얻어 만든 설정입니다. 곤충을 조종하는 동충하초가 나오는 장면입니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "게임 속 감염자는 BBC 자연 다큐멘터리 '플래닛 어스'의 한 장면에서 영감을 얻어 만든 설정입니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "곤충을 조종하는 동충하초가 나오는 장면입니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 3233,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 3233,
+    "hash": "025fd0ca857a3e66",
+    "grade": 1,
+    "path": "인문·사회 > 사회 제도 > 사회학 개념",
+    "original": {
+     "question": "부부와 결혼하지 않은 자녀만으로 이루어진 가족 형태를 무엇이라고 할까요?",
+     "answer": "핵가족",
+     "also": [],
+     "hint": "조부모와 함께 살지 않고 엄마·아빠와 아이들만 사는 모습입니다.",
+     "explain": "이 형태는 현대에만 나타난 것이 아니라 인간 사회에 언제나 보편적으로 있었던 것으로 여겨집니다."
+    },
+    "answerScope": {
+     "kind": "가족 형태 이름",
+     "mustDistinguish": [
+      "확대가족(대가족) — 3세대 이상이 함께 산다",
+      "1인 가구 — 혼자 산다"
+     ],
+     "finalAnswers": [
+      "핵가족"
+     ]
+    },
+    "purpose": "이 답을 알면 가구 형태의 변화를 말하는 글을 읽을 때 어떤 가족을 가리키는지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "부부와 결혼하지 않은 자녀만으로 된 형태라는 정의"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "현대에만 있던 것이 아니라 인간 사회에 늘 있었다고 여겨진다는 점"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "이것은 그 형태와 맞대어 보는 말입니다",
+      "why": "'이것'이 가리키는 앞말이 없고 '맞대어 보는 말'은 번역 투라 무엇을 알려 주는지 읽히지 않는다",
+      "direction": "지난 새 글: \"한국에서는 산업이 발달하고 농촌이 도시로 바뀌면서, 3세대 이상이 모여 살던 전통적인 형태가 점차 무너졌습니다. 이것은 그 형태와 맞대어 보는 말입니다.\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "되돌림-재료밖",
+      "text": "그 형태와 맞대어 보는 말",
+      "why": "F2는 3세대 이상 가족의 정의일 뿐이고 답과 맞대어 본다는 말은 재료에 없다",
+      "direction": "지난 새 글: \"한국에서는 산업이 발달하고 농촌이 도시로 바뀌면서, 3세대 이상이 모여 살던 전통적인 형태가 점차 무너졌습니다. 이것은 그 형태와 맞대어 보는 말입니다.\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "한국은 산업이 발달하고 농촌의 도시화가 나타나며 농경사회가 산업사회로 바뀜에 따라 대가족제가 점차 무너졌다",
+      "scope": {
+       "who": "한국 사회",
+       "limit": "근대화 시기"
+      },
+      "certainty": "fact",
+      "causal": "산업 발달과 도시화로 농경사회가 산업사회가 됨에 따라",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "대가족은 3개 세대 이상으로 이루어진 가족이다",
+      "scope": {
+       "who": "대가족",
+       "limit": "정의"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8C%80%EA%B0%80%EC%A1%B1&action=raw",
+      "quote": "산업이 발달하고 농촌의 도시화 현상이 나타나며 농경사회가 산업사회로 변질됨에 따라 점차로 붕괴하여"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8C%80%EA%B0%80%EC%A1%B1&action=raw",
+      "quote": "3개의 세대 이상으로 이루어진 가족이다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "핵가족",
+      "핵",
+      "가족",
+      "nuclear"
+     ],
+     "paraphrase": [
+      "원자 가운데 알맹이",
+      "중심이 되는 알갱이",
+      "부부와 자녀만",
+      "소가족"
+     ],
+     "claims": [
+      "산업화 전에는 이 형태가 없었다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 3233,
+    "status": "written",
+    "hint": "3세대 이상이 모여 사는 대식구는 여기에 들지 않습니다. 한국에서는 산업이 발달하고 농촌이 도시로 바뀌면서 그런 대식구 제도가 점차 무너졌습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "3세대 이상이 모여 사는 대식구는 여기에 들지 않습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "한국에서는 산업이 발달하고 농촌이 도시로 바뀌면서 그런 대식구 제도가 점차 무너졌습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 10348,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 10348,
+    "hash": "cb0f751ff721243d",
+    "grade": 3,
+    "path": "스포츠·게임 > e스포츠·비디오게임 > PC·온라인 게임",
+    "original": {
+     "question": "국경 검문소에서 입국자 서류를 살펴 통과 여부를 가리는 역할을 맡는 게임은 무엇일까요?",
+     "answer": "페이퍼스, 플리즈",
+     "also": [
+      "Papers, Please"
+     ],
+     "hint": "게임 속 국가는 이웃 나라와 6년 동안 치른 전쟁을 막 끝낸 상태입니다.",
+     "explain": "《페이퍼스, 플리즈》에서는 입국자의 배우자가 서류를 다 갖추지 못했을 때, 테러리스트일 위험을 감수하고 들여보낼지 고민하는 순간도 나옵니다. 스토리 모드의 결말은 선택에 따라 스무 가지로 갈립니다."
+    },
+    "answerScope": {
+     "kind": "게임 제목",
+     "mustDistinguish": [
+      "다른 입국 심사·서류 검사 게임 — 가상의 나라 아스토츠카가 배경인 것",
+      "시뮬레이션 일반"
+     ],
+     "finalAnswers": [
+      "페이퍼스, 플리즈",
+      "Papers, Please",
+      "페이퍼 플리즈"
+     ]
+    },
+    "purpose": "이 답을 알면 심사관의 선택이 가족의 생계와 맞물리는 게임이 무엇을 묻는지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "국경 검문소에서 입국자 서류를 보고 통과를 가리는 역할"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "새 글(검수 통과)로 잠금: 《페이퍼스, 플리즈》에서는 입국자의 배우자가 서류를 다 갖추지 못했을 때, 테러리스트일 위험을 감수하고 들여보낼지 고민하는 순간도 나옵니다. 스토리 모드의 결말은 선택에 따라 스무 가지로 갈립니다."
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "방세와 식비, 난방비를 어떻게 쓸지 정해야 합니다",
+      "why": "방세·난방비를 '어떻게 쓴다'는 말이 어색하다. 번 돈을 살림에 어떻게 나눌지 정하는 장면인데 무엇을 쓰는지가 빠졌다",
+      "direction": "지난 새 글: \"여권에 승인이나 거부 도장을 직접 찍습니다. 하루 일을 마치면 가족의 방세와 식비, 난방비를 어떻게 쓸지 정해야 합니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+      "uses": [
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "플레이어는 입국자의 여권에 도장을 찍어 입국을 허가하거나 거부하고, 체포를 명하기도 한다",
+      "scope": {
+       "who": "이 게임의 심사관",
+       "limit": "게임 속 조작"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "하루 일 뒤에는 가족의 방세·식비·난방비 등 살림을 정해야 하고 빚을 지면 게임이 끝난다",
+      "scope": {
+       "who": "이 게임",
+       "limit": "스토리 모드"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "서류가 모자란 입국자의 배우자를 테러리스트 위험을 감수하고 들여보낼지 같은 도덕적 딜레마가 나온다",
+      "scope": {
+       "who": "이 게임",
+       "limit": "게임이 진행되면서"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "스토리 모드는 선택에 따라 스무 가지 결말이 있다",
+      "scope": {
+       "who": "스토리 모드",
+       "limit": "무한 모드는 별개"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "significance",
+      "text": "2014년 BAFTA 게임상에서 최우수 시뮬레이션 게임을 받았다",
+      "scope": {
+       "who": "이 게임",
+       "limit": "2014년 시상식"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S5"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Papers%2C_Please&action=raw",
+      "quote": "The player ultimately must stamp the entrant's passport to accept or deny entry, or order an arrest."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Papers%2C_Please&action=raw",
+      "quote": "The player then must decide on a simple budget for rent, food, heat and other necessities for their family"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Papers%2C_Please&action=raw",
+      "quote": "The player may be challenged with moral dilemmas as the game progresses"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Papers%2C_Please&action=raw",
+      "quote": "The game has a scripted story mode with twenty possible endings depending on the player's actions"
+     },
+     {
+      "id": "S5",
+      "url": "https://en.wikipedia.org/w/index.php?title=Papers%2C_Please&action=raw",
+      "quote": "The game won \"Best Simulation Game\""
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "페이퍼스, 플리즈",
+      "Papers, Please",
+      "페이퍼 플리즈",
+      "페이퍼스",
+      "페이퍼",
+      "플리즈",
+      "Papers",
+      "Please"
+     ],
+     "paraphrase": [
+      "서류 주세요",
+      "서류를 보여 주세요",
+      "종이 부탁"
+     ],
+     "claims": [
+      "실제 국가를 배경으로 한다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 10348,
+    "status": "written",
+    "hint": "여권에 승인이나 거부 도장을 직접 찍습니다. 하루 일을 마치면 가족의 방세와 식비, 난방비에 돈을 어떻게 나눌지 정해야 합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "여권에 승인이나 거부 도장을 직접 찍습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "하루 일을 마치면 가족의 방세와 식비, 난방비에 돈을 어떻게 나눌지 정해야 합니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 11564,
+   "newIs": {
+    "hint": "X",
+    "question": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 11564,
+    "hash": "117e79d16307caaf",
+    "grade": 2,
+    "path": "스포츠·게임 > e스포츠·비디오게임 > PC·온라인 게임",
+    "original": {
+     "question": "PC 게임에서 왼손으로 캐릭터를 움직일 때 방향키처럼 뒤집은 T자 모양으로 배치해 쓰는 네 글자 키는 무엇일까요?",
+     "answer": "WASD",
+     "also": [
+      "WASD 키",
+      "더블유에이에스디"
+     ],
+     "hint": "왼손 엄지를 뻗어 점프에 쓰는 스페이스바를 함께 누르기 편합니다.",
+     "explain": "WASD는 《퀘이크》와 《퀘이크월드》의 대전에서 퍼졌습니다. 프로게이머 데니스 퐁은 왼손의 네 키로 움직이고 마우스로 시점을 조작하는 조합을 알리는 데 큰 역할을 했습니다."
+    },
+    "answerScope": {
+     "kind": "PC 게임 이동 키 묶음 이름",
+     "mustDistinguish": [
+      "ESDF — 한 칸 오른쪽의 대안 배치",
+      "방향키 — 화살표 네 키"
+     ],
+     "finalAnswers": [
+      "WASD",
+      "WASD 키",
+      "더블유에이에스디"
+     ]
+    },
+    "purpose": "이 답을 알면 PC 게임 조작 안내를 볼 때 어느 손가락을 어디에 둘지 이해할 수 있다",
+    "rewrite": [
+     "hint",
+     "question"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [
+     "question"
+    ],
+    "locked": [
+     {
+      "field": "explain",
+      "keepsWhat": "퀘이크 대전에서 데니스 퐁 등이 마우스 시점 조작과 함께 퍼뜨린 유래"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "게임에서 흔히 달리기와 앉기에 쓰는 자리입니다",
+      "why": "'자리'가 Shift·Ctrl인지 앞 문장의 '여기'(답인 네 글자)인지 갈려, 네 글자를 달리기·앉기에 쓴다고 읽힐 수 있다",
+      "direction": "지난 새 글: \"왼손을 여기에 얹으면 새끼손가락으로 Shift나 Ctrl을 누를 수 있습니다. 게임에서 흔히 달리기와 앉기에 쓰는 자리입니다.\" — 검수 지적을 고쳐 다시(재료: F3)",
+      "uses": [
+       "F3"
+      ]
+     },
+     {
+      "field": "question",
+      "code": "되돌림-문장",
+      "text": "대부분의 PC 게임에서 캐릭터를 움직이는 기본 설정으로 쓰입니다",
+      "why": "첫 문장에 주어가 없어 무엇이 쓰인다는 것인지 둘째 문장 끝까지 가야 안다",
+      "direction": "지난 새 글: \"대부분의 PC 게임에서 캐릭터를 움직이는 기본 설정으로 쓰입니다. 화살표 네 개처럼 뒤집은 T자 모양으로 놓인 영문 자판의 네 글자는 무엇일까요?\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "QWERTY·QWERTZ 자판에서 방향키의 뒤집은 T자 배열을 본뜬 네 키다",
+      "scope": {
+       "who": "이 네 키",
+       "limit": "QWERTY·QWERTZ 자판"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "core",
+      "text": "대부분의 비디오게임에서 스페이스·Shift와 함께 이동의 기본 배정이다",
+      "scope": {
+       "who": "이 네 키",
+       "limit": "키보드로 하는 게임 대부분 — 전부는 아니다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "왼손 새끼손가락으로 Ctrl이나 Shift(흔히 앉기·달리기)를 누를 수 있다",
+      "scope": {
+       "who": "이 배치를 쓰는 왼손",
+       "limit": "방향키와 견준 장점"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Arrow_keys&action=raw",
+      "quote": "is a set of four keys on a [[QWERTY]] or [[QWERTZ]] computer keyboard that mimic the inverted-T configuration of the arrow keys."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=WASD&action=raw",
+      "quote": "the default mapping in most video games along with space, and shift which are used for the movement"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Arrow_keys&action=raw",
+      "quote": "the left-hand little finger to press the {{key press|Ctrl}} or {{key press|Shift}} keys"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "WASD",
+      "WASD 키",
+      "더블유에이에스디",
+      "더블유",
+      "에이에스디",
+      "ZQSD",
+      "키"
+     ],
+     "paraphrase": [
+      "첫 글자를 이어 읽은 이름"
+     ],
+     "claims": [
+      "모든 PC 게임의 기본 키다",
+      "ESDF는 쓸 수 없다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 11564,
+    "status": "written",
+    "question": "대부분의 PC 게임에서 캐릭터를 움직이는 데 기본으로 쓰며, 화살표 네 개처럼 뒤집은 T자 모양으로 놓인 영문 자판의 네 글자는 무엇일까요?",
+    "hint": "왼손을 여기에 얹으면, 게임에서 흔히 달리기와 앉기에 쓰는 Shift와 Ctrl을 새끼손가락으로 누를 수 있습니다.",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "대부분의 PC 게임에서 캐릭터를 움직이는 데 기본으로 쓰며, 화살표 네 개처럼 뒤집은 T자 모양으로 놓인 영문 자판의 네 글자는 무엇일까요?",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ],
+     "hint": [
+      {
+       "s": "왼손을 여기에 얹으면, 게임에서 흔히 달리기와 앉기에 쓰는 Shift와 Ctrl을 새끼손가락으로 누를 수 있습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [
+    "question"
+   ]
+  },
+  {
+   "id": 13303,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 13303,
+    "hash": "2adac45df37bb916",
+    "grade": 2,
+    "path": "인문·사회 > 세계 지리·국가·수도 > 국경·영토",
+    "original": {
+     "question": "어느 나라도 자기 것이라고 주장하거나 독점할 수 없는 바다를 무엇이라고 할까요?",
+     "answer": "공해",
+     "also": [],
+     "hint": "빛이나 소음으로 생기는 피해를 가리키는 말과 발음이 같습니다.",
+     "explain": "공해를 지나는 배에도 사람처럼 국적이 있습니다. 배는 소속된 나라의 국기를 달고 그 나라의 관할을 받습니다."
+    },
+    "answerScope": {
+     "kind": "해양 구역 이름",
+     "mustDistinguish": [
+      "영해 — 연안국의 주권이 미친다",
+      "배타적 경제 수역 — 연안국에 권리가 있다"
+     ],
+     "finalAnswers": [
+      "공해"
+     ]
+    },
+    "purpose": "이 답을 알면 먼바다에서 누가 배를 단속할 수 있는지 뉴스를 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "어느 나라도 자기 것이라 주장·독점할 수 없는 바다"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "배의 국적과 국기, 소속국의 관할"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "모든 나라가 배를 띄우고, 물고기를 잡고, 해저 전선을 깔 자유를 누립니다",
+      "why": "어디에서의 자유인지 가리키는 말(이 바다에서는)이 없어 어느 바다에서나 그렇다는 말로 읽힌다",
+      "direction": "지난 새 글: \"국제법의 범위 안에서 모든 나라가 배를 띄우고, 물고기를 잡고, 해저 전선을 깔 자유를 누립니다. 해적선은 어느 나라든 단속할 수 있습니다.\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "모든 나라가 항해·어업·상공 비행·해저 전선 부설 등의 자유를 누린다",
+      "scope": {
+       "who": "모든 나라",
+       "limit": "국제법의 범위 안에서"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "해적 행위에 연루된 배에는 어느 나라든 관할권을 행사할 수 있다",
+      "scope": {
+       "who": "해적선",
+       "limit": "보편 관할 — 원칙은 선적국 관할"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B3%B5%ED%95%B4_(%EB%B0%94%EB%8B%A4)&action=raw",
+      "quote": "[[항해]]의 자유, [[어업]]의 자유, [[해저전선]] 부설의 자유"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=International_waters&action=raw",
+      "quote": "when a ship is involved in certain criminal acts, such as [[piracy]],<ref>UNCLOS article 105</ref> any nation can exercise jurisdiction"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "공해",
+      "公海",
+      "公害",
+      "high seas"
+     ],
+     "paraphrase": [
+      "환경 오염 피해",
+      "발음이 같은 낱말",
+      "누구나의 바다"
+     ],
+     "claims": [
+      "아무 규칙도 적용되지 않는 바다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 13303,
+    "status": "written",
+    "hint": "이 바다에서는 모든 나라가 국제법의 범위 안에서 배를 띄우고, 물고기를 잡고, 해저 전선을 깔 자유를 누립니다. 해적선은 어느 나라든 단속할 수 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "이 바다에서는 모든 나라가 국제법의 범위 안에서 배를 띄우고, 물고기를 잡고, 해저 전선을 깔 자유를 누립니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "해적선은 어느 나라든 단속할 수 있습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 9596,
+   "newIs": {
+    "question": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9596,
+    "hash": "b880d631be68a2b8",
+    "grade": 3,
+    "path": "인문·사회 > 심리학 상식 > 심리 현상·효과",
+    "original": {
+     "question": "한스 셀리에가 여러 자극을 받은 몸에서 공통으로 나타나는 반응을 설명할 때 쓴 말은 무엇일까요?",
+     "answer": "스트레스",
+     "also": [
+      "생물학적 스트레스"
+     ],
+     "hint": "이런 상황에서 우리 몸은 아드레날린과 코르티솔이라는 호르몬을 냅니다. 위급할 때는 심장이 빠르고 세게 뛰고 땀이 납니다.",
+     "explain": "스트레스라는 이름은 셀리에가 물리학에서 빌려 왔습니다. 그런데 물리학에서 이 말은 물체에 생긴 변화가 아니라 물체에 가해지는 힘을 가리킵니다. 몸이 겪는 변화를 설명하려던 셀리에는 그 이름을 고른 일을 아쉬워했습니다."
+    },
+    "answerScope": {
+     "kind": "생리·심리학 용어",
+     "mustDistinguish": [
+      "일반 적응 증후군 — 일상어가 아니라 셀리에의 반응 단계 이론 이름",
+      "투쟁-도피 반응(캐넌) — 셀리에가 여러 자극의 공통 반응에 쓴 말인지로 가름"
+     ],
+     "finalAnswers": [
+      "스트레스",
+      "생물학적 스트레스"
+     ]
+    },
+    "purpose": "이 답을 알면 몸과 마음이 부담에 반응하는 일을 설명할 수 있다",
+    "rewrite": [
+     "question"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "question"
+    ],
+    "locked": [
+     {
+      "field": "hint",
+      "keepsWhat": "새 글(검수 통과)로 잠금: 이런 상황에서 우리 몸은 아드레날린과 코르티솔이라는 호르몬을 냅니다. 위급할 때는 심장이 빠르고 세게 뛰고 땀이 납니다."
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "이름을 물리학에서 빌렸고 물리학에서는 가해지는 힘을 뜻하며 셀리에가 그 선택을 아쉬워함"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "되돌림-문장",
+      "text": "생물학에서는 한스 셀리에가 어떤 요구에든 몸이 공통으로 보이는 반응을 가리켜 쓴 이 말은 무엇일까요?",
+      "why": "\"생물학에서는\"이 이어질 서술어 없이 떠 있고 \"~가 쓴 이 말\"과 엉켜 물음 문장이 바로 읽히지 않음. 앞 문장의 뜻과 셀리에의 쓰임이 같은 말의 두 쓰임이라는 이음이 분명해야 함",
+      "direction": "지난 새 글: \"적응하기 어려운 환경에 놓일 때 느끼는 심리적·신체적 긴장을 이르는 말입니다. 생물학에서는 한스 셀리에가 어떤 요구에든 몸이 공통으로 보이는 반응을 가리켜 쓴 이 말은 무엇일까요?\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "셀리에는 어떤 요구에 대해서든 몸이 보이는 비특이적 반응이라고 이 말을 정의했다",
+      "scope": {
+       "who": "한스 셀리에의 정의",
+       "limit": "생물학 맥락"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "일상에서는 적응하기 어려운 환경에 처할 때 느끼는 심리적·신체적 긴장 상태를 이른다",
+      "scope": {
+       "who": "표준국어대사전 뜻 1(심리)",
+       "limit": "사전 뜻풀이"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "이런 상황에서 사람 몸이 내는 잘 알려진 호르몬 둘은 아드레날린과 코르티솔이다",
+      "scope": {
+       "who": "사람",
+       "limit": "대표 호르몬 둘"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "hint",
+      "text": "투쟁-도피 반응에서는 심장이 빠르고 세게 뛰고 땀이 난다",
+      "scope": {
+       "who": "교감신경의 급성 반응",
+       "limit": "급성 상황"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Stress_(biology)&action=raw",
+      "quote": "the non-specific response of the body to any demand placed upon it"
+     },
+     {
+      "id": "S2",
+      "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%8A%A4",
+      "quote": "적응하기 어려운 환경에 처할 때 느끼는 심리적·신체적 긴장 상태"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Stress_(biology)&action=raw",
+      "quote": "Two well-known hormones that humans produce during stressful situations are [[adrenaline]] and [[cortisol]]."
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Stress_(biology)&action=raw",
+      "quote": "The fight or flight response to emergency or stress involves increased heart rate and forceful contractions"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "스트레스",
+      "생물학적 스트레스",
+      "생물학적",
+      "트레스"
+     ],
+     "paraphrase": [
+      "stress",
+      "유스트레스",
+      "디스트레스",
+      "eustress",
+      "distress"
+     ],
+     "claims": [
+      "셀리에가 이 낱말을 처음 만들었다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9596,
+    "status": "written",
+    "question": "일상에서는 적응하기 어려운 환경에 놓일 때 느끼는 심리적·신체적 긴장을 이르는 말입니다. 한스 셀리에가 생물학에서 '어떤 요구에든 몸이 공통으로 보이는 반응'이라고 정의한 이 말은 무엇일까요?",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "일상에서는 적응하기 어려운 환경에 놓일 때 느끼는 심리적·신체적 긴장을 이르는 말입니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "한스 셀리에가 생물학에서 '어떤 요구에든 몸이 공통으로 보이는 반응'이라고 정의한 이 말은 무엇일까요?",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ]
+  },
+  {
+   "id": 1279,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1279,
+    "hash": "b1b3a1b32a7ec069",
+    "grade": 2,
+    "path": "인문·사회 > 전쟁·군사사 > 제2차 세계대전",
+    "original": {
+     "question": "제2차 세계대전 중 최초의 핵무기를 개발했으며, 오펜하이머가 참여한 연구 개발 사업은 무엇일까요?",
+     "answer": "맨해튼 계획",
+     "also": [
+      "맨해튼 프로젝트"
+     ],
+     "hint": "1945년 7월 뉴멕시코 사막에서 세계 첫 원자폭탄 실험을 했습니다. 폭탄 연구와 제작은 로스앨러모스 연구소에서 진행했습니다.",
+     "explain": "맨해튼 계획은 첫 본부가 맨해튼에 있어 육군의 사업 이름이 '맨해튼 지구'가 된 데서 이름이 왔습니다. 가장 많을 때는 약 13만 명이 일했습니다."
+    },
+    "answerScope": {
+     "kind": "역사 속 연구 개발 사업의 이름",
+     "mustDistinguish": [
+      "아폴로 계획 — 달 착륙이 아니라 핵폭탄",
+      "트리니티 — 사업이 아니라 첫 폭발 실험"
+     ],
+     "finalAnswers": [
+      "맨해튼 계획",
+      "맨해튼 프로젝트",
+      "맨하탄 프로젝트"
+     ]
+    },
+    "purpose": "이 답을 알면 2차 대전 말 핵폭탄이 어떻게 나왔는지 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "2차 대전 중 최초의 핵무기 개발, 오펜하이머 참여"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "새 글(검수 통과)로 잠금: 1945년 7월 뉴멕시코 사막에서 세계 첫 원자폭탄 실험을 했습니다. 폭탄 연구와 제작은 로스앨러모스 연구소에서 진행했습니다."
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "되돌림-문장",
+      "text": "이 사업은 첫 본부가 맨해튼에 있어 그 이름을 얻었습니다.",
+      "why": "앞 문장은 '구역'을 '도시' 이름으로 부른다고만 해 사업이 그 구역이라는 이음이 빠졌고, '그 이름'이 가리키는 앞말도 흐리다. 한쪽 눈만 흠이라 한 칸이며 원문보다 분명히 낫지 않다",
+      "direction": "지난 새 글: \"미국 육군 공병대에는 구역을 그곳이 있는 도시의 이름으로 부르는 관례가 있었습니다. 이 사업은 첫 본부가 맨해튼에 있어 그 이름을 얻었습니다. 가장 많을 때는 약 13만 명이 일했습니다.\" — 검수 지적을 고쳐 다시(재료: F3)",
+      "uses": [
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "1945년 7월 16일 뉴멕시코 사막의 트리니티에서 세계 첫 원자폭탄 실험이 이뤄졌다",
+      "scope": {
+       "who": "이 사업의 실험",
+       "limit": "첫 실험 한 번"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "폭탄 연구와 제작은 뉴멕시코의 로스앨러모스 연구소에서 진행됐다",
+      "scope": {
+       "who": "이 사업의 무기 개발 부문",
+       "limit": "개발·제작 부문(정제 등은 다른 곳)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "첫 본부가 맨해튼에 있었고, 공병대 구역을 있는 도시 이름으로 부르던 관례를 따라 이름을 붙였다",
+      "scope": {
+       "who": "육군 공병대의 구역 이름",
+       "limit": "책임자 그로브스가 관례를 따른 일"
+      },
+      "certainty": "fact",
+      "causal": "첫 본부가 맨해튼에 있었고 공병대는 구역을 소재 도시 이름으로 부르는 관례가 있었다",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "가장 많을 때 약 13만 명이 일했다",
+      "scope": {
+       "who": "사업 인원",
+       "limit": "최고치 어림"
+      },
+      "certainty": "estimate",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ahf.nuclearmuseum.org/ahf/history/manhattan-project/",
+      "quote": "the world’s first atomic bomb was tested at the Trinity site in the New Mexico desert"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A7%A8%ED%95%B4%ED%8A%BC_%EA%B3%84%ED%9A%8D&action=raw",
+      "quote": "폭탄의 개발 및 제작은 [[뉴멕시코주]]에 있는 [[로스앨러모스 연구소]]에서 진행되었고"
+     },
+     {
+      "id": "S3",
+      "url": "https://ahf.nuclearmuseum.org/ahf/history/manhattan-project/",
+      "quote": "its first offices were actually in Manhattan, at 270 Broadway. General Leslie R. Groves"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Manhattan_Project&action=raw",
+      "quote": "employed nearly 130,000 people at its peak"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "맨해튼 계획",
+      "맨해튼 프로젝트",
+      "맨하탄 프로젝트",
+      "맨해튼",
+      "맨하탄",
+      "계획",
+      "프로젝트"
+     ],
+     "paraphrase": [
+      "뉴욕의 한 자치구",
+      "뉴욕 섬"
+     ],
+     "claims": [
+      "첫 본부 말고 다른 까닭",
+      "일한 사람이 정확히 13만 명"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1279,
+    "status": "written",
+    "explain": "맨해튼 계획의 첫 본부는 맨해튼에 있었습니다. 미국 육군 공병대에는 구역을 그곳이 있는 도시의 이름으로 부르는 관례가 있었고, 이 사업도 그 관례를 따라 맨해튼이라는 이름을 얻었습니다. 가장 많을 때는 약 13만 명이 일했습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "맨해튼 계획의 첫 본부는 맨해튼에 있었습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "미국 육군 공병대에는 구역을 그곳이 있는 도시의 이름으로 부르는 관례가 있었고, 이 사업도 그 관례를 따라 맨해튼이라는 이름을 얻었습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "가장 많을 때는 약 13만 명이 일했습니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 52,
+   "newIs": {
+    "question": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 52,
+    "hash": "6f441ca74ac2eccd",
+    "grade": 1,
+    "path": "자연과학 > 물리 > 빛·소리·파동",
+    "original": {
+     "question": "뉴턴이 나눈 무지개의 색은 한국에서 '빨주노초파남보'로 외웁니다. 흔히 모두 몇 가지라고 할까요?",
+     "answer": "7",
+     "also": [
+      "7가지",
+      "일곱",
+      "일곱가지",
+      "7개",
+      "7색",
+      "일곱 색깔",
+      "일곱색",
+      "칠색"
+     ],
+     "hint": "뉴턴은 처음에 이보다 적은 수로 나눴다가 나중에 주황과 남색을 더했습니다.",
+     "explain": "실제 무지개는 색 사이에 경계가 끊어지지 않고 이어지는 빛의 스펙트럼입니다."
+    },
+    "answerScope": {
+     "kind": "수(개수)",
+     "mustDistinguish": [
+      "여섯·다섯 — 문화에 따라 다르게 세지만 흔히 말하는 수"
+     ],
+     "finalAnswers": [
+      "7",
+      "7가지",
+      "일곱",
+      "일곱가지",
+      "7개",
+      "7색",
+      "일곱 색깔",
+      "일곱색",
+      "칠색",
+      "칠"
+     ]
+    },
+    "purpose": "이 답을 알면 무지개 색 구분이 사람이 정한 것임을 설명할 수 있다",
+    "rewrite": [
+     "question"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "hint",
+      "keepsWhat": "새 글(검수 통과)로 잠금: 뉴턴은 처음에 이보다 적은 수로 나눴다가 나중에 주황과 남색을 더했습니다."
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "실제 무지개는 끊어지지 않는 스펙트럼"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "되돌림-문장",
+      "text": "뉴턴은 빛의 띠를 몇 가지 주요 색으로 나눴습니다.",
+      "why": "평서문의 '몇 가지'가 '두어 가지'로도, 묻는 말로도 읽혀 뒤의 '몇 가지라고 할까요'와 엉킨다. 첫 문장이 답으로 가는 정보를 주지 않고 힌트의 '뉴턴은 … 나눴다가'와도 겹친다",
+      "direction": "지난 새 글: \"뉴턴은 빛의 띠를 몇 가지 주요 색으로 나눴습니다. 빨강에서 보라까지, 무지개의 색은 흔히 모두 몇 가지라고 할까요?\" — 검수 지적을 고쳐 다시(재료: F2 F1)",
+      "uses": [
+       "F2",
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "무지개는 흔히 빨강에서 보라까지의 일곱 가지 색 띠로 말한다",
+      "scope": {
+       "who": "한국어 백과의 설명",
+       "limit": "문화권마다 다르게 인식하기도 함"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "뉴턴은 1672년에 처음에는 빛의 띠를 다섯 가지 주요 색으로 나눴고 뒤에 주황과 남색을 더했다",
+      "scope": {
+       "who": "뉴턴의 구분",
+       "limit": "1672년 이후"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "색 경계가 분명하지 않아 문화권마다 색의 개수를 다르게 인식하기도 한다",
+      "scope": {
+       "who": "무지개 색의 구분",
+       "limit": "일부 문화권"
+      },
+      "certainty": "fact",
+      "causal": "색 경계가 분명하지 않아",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%AC%B4%EC%A7%80%EA%B0%9C&action=raw",
+      "quote": "일곱 가지 [[색]]의 띠를 말한다"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=ROYGBIV&action=raw",
+      "quote": "Originally he used only five colors, but later he added orange and indigo"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%AC%B4%EC%A7%80%EA%B0%9C&action=raw",
+      "quote": "색 경계가 분명하지 않아 각 문화권마다 색의 개수가 다르게 인식되기도 한다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "7",
+      "7가지",
+      "일곱",
+      "일곱가지",
+      "7개",
+      "7색",
+      "일곱 색깔",
+      "일곱색",
+      "칠색",
+      "칠",
+      "빨주노초파남보"
+     ],
+     "paraphrase": [
+      "음계",
+      "도레미",
+      "일주일",
+      "다섯에 둘",
+      "여섯에 하나",
+      "북두칠성"
+     ],
+     "claims": [
+      "무지개에 실제로 정해진 색 수가 있다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 52,
+    "status": "written",
+    "question": "무지개의 색은 문화권에 따라 세는 수가 다르기도 합니다. 한국에서는 빨강에서 보라까지 흔히 모두 몇 가지라고 할까요?",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "무지개의 색은 문화권에 따라 세는 수가 다르기도 합니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "한국에서는 빨강에서 보라까지 흔히 모두 몇 가지라고 할까요?",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 6266,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6266,
+    "hash": "7bea93410dd82796",
+    "grade": 2,
+    "path": "자연과학 > 인체·해부 > 뼈·근육",
+    "original": {
+     "question": "숨진 뒤 몇 시간 안에 근육이 뻣뻣하게 굳어 법의학에서 사망 시각을 가늠하는 데 쓰는 현상은 무엇일까요?",
+     "answer": "사후경직",
+     "also": [
+      "사후강직",
+      "시체경직"
+     ],
+     "hint": "온도가 높을수록 빨리 풀립니다.",
+     "explain": "골격근뿐 아니라 평활근과 심근에서도 일어납니다. 언제 시작되고 풀리는지는 도축한 고기의 연함도 부분적으로 좌우합니다."
+    },
+    "answerScope": {
+     "kind": "죽은 뒤 몸에 나타나는 변화의 이름",
+     "mustDistinguish": [
+      "시반(피가 아래로 고여 생기는 얼룩) — 색이 아니라 굳음",
+      "체온 하강 — 식는 것이 아니라 근육의 굳음"
+     ],
+     "finalAnswers": [
+      "사후경직",
+      "사후강직",
+      "시체경직",
+      "사체경직",
+      "시강"
+     ]
+    },
+    "purpose": "추리물이나 법의학 이야기에서 시신의 상태로 사망 시각을 가늠하는 까닭을 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "죽은 뒤 몇 시간 안에 근육이 굳는다 · 법의학의 사망 시각 추정"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "골격근 · 평활근 · 심근에서 일어남 · 도축한 고기의 연함"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "근육이 풀리려면 ATP라는 에너지 물질이 있어야 하는데, 이것이 바닥나서 일어납니다.",
+      "why": "'일어납니다'의 주어가 없어 ATP가 바닥나면 근육이 풀린다는 반대 뜻으로 읽힌다. 첫 문장도 무엇의 차례인지(굳음) 빠져 있다. 'ATP가 바닥나면 근육이 풀리지 못해 굳은 채 남는다'처럼 무엇이 어떻게 되는지를 쓴다",
+      "direction": "지난 새 글: \"눈꺼풀과 목, 턱에서 시작해 팔과 몸통을 거쳐 다리로 내려가는 차례가 알려져 있습니다. 근육이 풀리려면 ATP라는 에너지 물질이 있어야 하는데, 이것이 바닥나서 일어납니다.\" — 검수 지적을 고쳐 다시(재료: F1 F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "근육이 풀리는 데 필요한 에너지 물질 ATP가 떨어지면 근육 단백질의 결합이 끊기지 않아 몸이 굳은 채로 남는다",
+      "scope": {
+       "who": "죽은 뒤의 근육",
+       "limit": "액틴-마이오신 결합 설명 수준"
+      },
+      "certainty": "fact",
+      "causal": "ATP가 없으면 액틴-마이오신 결합이 풀리지 않는다",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "1811년 제안된 니스텐의 법칙은 굳음이 눈꺼풀 · 목 · 턱에서 시작해 팔과 몸통, 다리로 내려가는 차례를 설명한다",
+      "scope": {
+       "who": "죽은 사람의 근육 무리",
+       "limit": "니스텐의 법칙이 말하는 차례 · 심장 같은 불수의근이 그보다 먼저"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "원문의 확인된 사실: 온도가 높을수록 단백질 분해가 빨라져 빨리 풀린다",
+      "scope": {
+       "who": "시신",
+       "limit": "온도 조건"
+      },
+      "certainty": "fact",
+      "causal": "단백질 분해가 빨라진다",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%82%AC%ED%9B%84%EA%B2%BD%EC%A7%81&action=raw",
+      "quote": "ATP는 근육이 이완될 때"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Rigor_mortis&action=raw",
+      "quote": "Nysten's rule, first proposed in 1811, describes the sequential onset"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%82%AC%ED%9B%84%EA%B2%BD%EC%A7%81&action=raw",
+      "quote": "온도가 높을수록 단백질 분해가 빨라져 사후경직이 빨리 풀리게 된다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "사후경직",
+      "사후강직",
+      "시체경직",
+      "사체경직",
+      "시강",
+      "사후",
+      "경직",
+      "강직",
+      "시체",
+      "사체"
+     ],
+     "paraphrase": [
+      "죽은 뒤의 뻣뻣함",
+      "죽음의 뻣뻣함"
+     ],
+     "claims": [
+      "온도와 상관없이 늘 같은 시간에 시작하고 풀린다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6266,
+    "status": "written",
+    "hint": "눈꺼풀과 목, 턱부터 굳기 시작해 팔과 몸통을 거쳐 다리로 내려가는 차례가 알려져 있습니다. 근육이 풀리는 데 필요한 에너지 물질 ATP가 떨어지면, 근육은 풀리지 못하고 굳은 채로 남습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "눈꺼풀과 목, 턱부터 굳기 시작해 팔과 몸통을 거쳐 다리로 내려가는 차례가 알려져 있습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "근육이 풀리는 데 필요한 에너지 물질 ATP가 떨어지면, 근육은 풀리지 못하고 굳은 채로 남습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 9384,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9384,
+    "hash": "cb10618be26824ea",
+    "grade": 1,
+    "path": "자연과학 > 인체·해부 > 뼈·근육",
+    "original": {
+     "question": "사람의 위턱과 아래턱 양옆에서 각각 가장 뒤에 자리하는 어금니는 무엇일까요?",
+     "answer": "사랑니",
+     "also": [
+      "지치",
+      "제3대구치",
+      "세 번째 큰 어금니",
+      "제삼대구치",
+      "제3 큰어금니"
+     ],
+     "hint": "대부분의 성인은 위아래 좌우에 하나씩 모두 네 개가 있습니다.",
+     "explain": "잇몸 밖으로 나오지 못한 이 어금니가 현대인에게만 생기는 것은 아닙니다. 알려진 가장 오래된 사례는 기원전 1만 3천 년에서 1만 1천 년 사이에 살았던 유럽 여성에게서 나왔습니다."
+    },
+    "answerScope": {
+     "kind": "이의 이름",
+     "mustDistinguish": [
+      "첫째 · 둘째 큰어금니 — 어릴 때 나는 것과 가장 늦게 나는 것"
+     ],
+     "finalAnswers": [
+      "사랑니",
+      "지치",
+      "제3대구치",
+      "세 번째 큰 어금니",
+      "제삼대구치",
+      "제3 큰어금니"
+     ]
+    },
+    "purpose": "치과에서 뒤쪽 이를 뽑으라는 말을 들었을 때 왜 그 이가 말썽인지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "위아래 턱 양옆 가장 뒤의 어금니"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "잇몸 밖으로 못 나온 것은 현대인만이 아니며 가장 오래된 사례는 선사 시대 유럽 여성"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "사람의 이 가운데 매복이 가장 흔한 이이기도 합니다.",
+      "why": "'이 가운데 … 흔한 이이기도'는 치아의 '이'가 지시어처럼 읽히고 '이이기도'에서 걸린다. '치아'로 풀어 쓴다",
+      "direction": "지난 새 글: \"대개 열일곱에서 스물한 살 사이에야 잇몸을 뚫고 나옵니다. 사람의 이 가운데 매복이 가장 흔한 이이기도 합니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+      "uses": [
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "대개 17~21세 사이에 잇몸을 뚫고 나오며 흔히 25세 전에 난다",
+      "scope": {
+       "who": "대다수 사람",
+       "limit": "가장 흔한 시기 · 개인 · 집단 차이 있음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "사람의 치아 가운데 잇몸 속에 걸려 못 나오는(매복) 일이 가장 흔한 이다",
+      "scope": {
+       "who": "사람의 치아",
+       "limit": "오늘날에도 가장 흔한 매복 치아"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Wisdom_tooth&action=raw",
+      "quote": "wisdom teeth erupt most commonly between ages 17 and 21"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Wisdom_tooth&action=raw",
+      "quote": "continue to be the most commonly impacted teeth in the human mouth"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "사랑니",
+      "지치",
+      "제3대구치",
+      "세 번째 큰 어금니",
+      "제삼대구치",
+      "제3 큰어금니",
+      "사랑",
+      "대구치",
+      "어금니"
+     ],
+     "paraphrase": [
+      "지혜의 이",
+      "지혜의 치아",
+      "세 번째 큰",
+      "셋째 큰",
+      "사랑을 알"
+     ],
+     "claims": [
+      "모든 사람에게 네 개가 난다",
+      "반드시 뽑아야 한다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9384,
+    "status": "written",
+    "hint": "대개 열일곱에서 스물한 살 사이에야 잇몸을 뚫고 나옵니다. 사람의 치아 가운데 매복이 가장 흔한 것으로도 꼽힙니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "대개 열일곱에서 스물한 살 사이에야 잇몸을 뚫고 나옵니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "사람의 치아 가운데 매복이 가장 흔한 것으로도 꼽힙니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 11489,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 11489,
+    "hash": "f52362fc13ecb543",
+    "grade": 3,
+    "path": "한국 > 한국 대중음악 > 2000년대 이후 가요",
+    "original": {
+     "question": "연예인의 사진이나 영상을 직접 찍어 자신이 운영하는 팬 사이트 등에 올리는 팬을 무엇이라고 부를까요?",
+     "answer": "홈마",
+     "also": [
+      "홈마스터",
+      "홈페이지 마스터"
+     ],
+     "hint": "직접 만든 응원 상품을 파는 팬도 같은 이름으로 불리곤 합니다.",
+     "explain": "팔로어가 많은 홈마 가운데는 자기가 찍은 사진으로 갤러리에서 사진전을 여는 이도 있습니다. 탁상달력이나 스티커, 포토카드 같은 비공식 굿즈를 만들어 팔기도 합니다."
+    },
+    "answerScope": {
+     "kind": "팬 문화 속어",
+     "mustDistinguish": [
+      "찍덕 — 자기만족으로 사진을 찍는 팬",
+      "대리찍사 — 돈을 받고 대신 찍어 주는 사람",
+      "사생팬 — 사생활을 쫓는 팬"
+     ],
+     "finalAnswers": [
+      "홈마",
+      "홈마스터",
+      "홈페이지 마스터"
+     ]
+    },
+    "purpose": "아이돌 팬 문화 기사에서 사진 찍는 열성 팬을 부르는 말을 알아들을 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "연예인 사진 · 영상을 직접 찍어 자기 팬 사이트에 올리는 팬"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "새 글(검수 통과)로 잠금: 팔로어가 많은 홈마 가운데는 자기가 찍은 사진으로 갤러리에서 사진전을 여는 이도 있습니다. 탁상달력이나 스티커, 포토카드 같은 비공식 굿즈를 만들어 팔기도 합니다."
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "아이돌 행사를 찍으러 다니는 한 사람은 인파 때문에 멀리서 찍어야 해서 값비싼 망원 렌즈를 쓴다고 말합니다.",
+      "why": "'한 사람은 …라고 말합니다'는 기사 인용 투라 이 사람이 정답과 어떤 사이인지 흐리고 '찍으러 · 찍어야'가 겹친다. 행사장에서 긴 렌즈를 겨누는 장면이 먼저 보이게 하고, 한 사람의 말이라는 선은 짧게 남긴다",
+      "direction": "지난 새 글: \"아이돌 행사를 찍으러 다니는 한 사람은 인파 때문에 멀리서 찍어야 해서 값비싼 망원 렌즈를 쓴다고 말합니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "행사장에서 사람이 많아 멀리서 찍어야 하기 때문에 값비싼 망원 렌즈를 쓴다고 한 활동자가 말한다",
+      "scope": {
+       "who": "아이돌 행사를 찍는 활동자",
+       "limit": "한 사람의 말 · 2018년 기사"
+      },
+      "certainty": "claim",
+      "causal": "아이돌 행사에 사람이 많다",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "팔로어가 많은 이들은 자기가 찍은 사진으로 갤러리에서 사진전을 열기도 한다",
+      "scope": {
+       "who": "팔로어가 많은 일부",
+       "limit": "일부 · 2018년 기사"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "직접 찍은 사진으로 탁상달력 · 스티커 · 포토카드 같은 비공식 굿즈를 만들어 팔기도 한다",
+      "scope": {
+       "who": "활동자 일부",
+       "limit": "비공식 굿즈 · 2018년 기사"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.ilyo.co.kr/?ac=article_view&entry_id=287694",
+      "quote": "멀리서 촬영해야 하기 때문에 고가의 좋은 렌즈를 사용할 수밖에 없다"
+     },
+     {
+      "id": "S2",
+      "url": "https://www.ilyo.co.kr/?ac=article_view&entry_id=287694",
+      "quote": "본인이 촬영한 사진으로 갤러리에서 사진전을 열기도 한다"
+     },
+     {
+      "id": "S3",
+      "url": "https://www.ilyo.co.kr/?ac=article_view&entry_id=287694",
+      "quote": "비공식 굿즈는 탁상달력, 스티커, 포토카드, 메모지"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "홈마",
+      "홈마스터",
+      "홈페이지 마스터",
+      "홈",
+      "마스터",
+      "홈페이지"
+     ],
+     "paraphrase": [
+      "누리집 주인",
+      "누리집 관리자"
+     ],
+     "claims": [
+      "굿즈를 파는 팬도 모두 이 이름으로 부른다",
+      "초상권에 얼굴을 찍어 팔 권리가 포함된다(법률가 지적)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 11489,
+    "status": "written",
+    "hint": "아이돌 행사장에서 인파 너머로 값비싼 망원 렌즈를 겨누기도 합니다. 사람이 많아 멀리서 찍을 수밖에 없다는 것이 이렇게 활동하는 한 사람의 설명입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "아이돌 행사장에서 인파 너머로 값비싼 망원 렌즈를 겨누기도 합니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "사람이 많아 멀리서 찍을 수밖에 없다는 것이 이렇게 활동하는 한 사람의 설명입니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 5976,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5976,
+    "hash": "e2e3851ec5250f03",
+    "grade": 2,
+    "path": "한국 > 한국 방송·예능 > 예능 프로그램",
+    "original": {
+     "question": "송해가 34년간 진행했으며, 매주 일요일 KBS 1TV에서 방송하는 음악 경연 프로그램은 무엇일까요?",
+     "answer": "전국노래자랑",
+     "also": [],
+     "hint": "1987년에는 리비아 사하라 사막의 건설 현장 근로자들이 경연하는 무대도 방송했습니다.",
+     "explain": "파라과이 아순시온에서 남미 특집을 만들었습니다. 역대 가장 멀리 가서 제작한 사례입니다."
+    },
+    "answerScope": {
+     "kind": "방송 프로그램 이름",
+     "mustDistinguish": [
+      "가요무대 — 기성 가수 무대, 일반인 경연이 아니다",
+      "열린음악회 — 경연이 아니다"
+     ],
+     "finalAnswers": [
+      "전국노래자랑"
+     ]
+    },
+    "purpose": "일요일 낮의 장수 음악 경연 프로그램을 떠올릴 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "송해가 34년 진행한 일요일 KBS 1TV 음악 경연"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "파라과이 아순시온 남미 특집이 가장 먼 제작"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "여러 고장을 돌며 지역 주민이 노래를 부르고, 고장의 특산물도 소개합니다.",
+      "why": "'돌며'의 주어가 지역 주민이 되어 주민이 여러 고장을 돌아다니는 것처럼 읽힌다. 고장을 도는 것은 프로그램이라는 점이 드러나야 한다",
+      "direction": "지난 새 글: \"심사위원이 실로폰으로 ‘딩동댕’이나 ‘땡’ 소리를 내어 합격과 불합격을 알립니다. 여러 고장을 돌며 지역 주민이 노래를 부르고, 고장의 특산물도 소개합니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+      "uses": [
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "심사위원이 실로폰으로 「딩동댕」과 「땡」 소리를 내어 합격과 불합격을 알린다",
+      "scope": {
+       "who": "이 프로그램의 심사",
+       "limit": "예심 뒤 본 무대의 방식"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "여러 고장을 돌며 지역 주민이 노래를 부르고 고장의 특산물도 소개한다",
+      "scope": {
+       "who": "출연 방식",
+       "limit": "지역 녹화"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%84%EA%B5%AD%EB%85%B8%EB%9E%98%EC%9E%90%EB%9E%91&action=raw",
+      "quote": "심사위원이 실로폰으로 ‘딩동댕’과 ‘땡’소리를 내어 합격과 불합격을 결정한다"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%84%EA%B5%AD%EB%85%B8%EB%9E%98%EC%9E%90%EB%9E%91&action=raw",
+      "quote": "해당 지역의 [[특산물]]도 소개하며"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "전국노래자랑",
+      "전국",
+      "노래자랑",
+      "자랑"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "리비아 방송을 다른 문서로 확인"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5976,
+    "status": "written",
+    "hint": "심사위원이 실로폰으로 '딩동댕'이나 '땡' 소리를 내어 합격과 불합격을 알립니다. 여러 고장을 찾아가는 프로그램으로, 그곳 주민이 무대에서 노래를 부르고 고장의 특산물도 소개합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "심사위원이 실로폰으로 '딩동댕'이나 '땡' 소리를 내어 합격과 불합격을 알립니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "여러 고장을 찾아가는 프로그램으로, 그곳 주민이 무대에서 노래를 부르고 고장의 특산물도 소개합니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 5934,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5934,
+    "hash": "f4d3ffcef1c2ea09",
+    "grade": 2,
+    "path": "한국 > 한국 문학 > 현대 소설",
+    "original": {
+     "question": "한 여성의 삶에 스며든 성차별을 기억·통계·기사로 그렸으며, 정유미 주연 영화로도 만들어진 조남주의 소설은 무엇일까요?",
+     "answer": "82년생 김지영",
+     "also": [],
+     "hint": "주인공이 세상을 떠난 선배 차승연의 기억과 말투를 그대로 재현합니다.",
+     "explain": "주인공을 상담한 정신과 의사의 아내도 유능한 전문직이었지만, 아이 양육 문제로 일을 그만뒀습니다."
+    },
+    "answerScope": {
+     "kind": "소설 제목",
+     "mustDistinguish": [
+      "엄마를 부탁해 — 앞선 100만 부 소설, 지은이와 내용으로 가른다"
+     ],
+     "finalAnswers": [
+      "82년생 김지영"
+     ]
+    },
+    "purpose": "여성의 일상 속 차별을 다룬 화제의 소설을 떠올릴 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "한 여성의 삶의 성차별을 기억 · 통계 · 기사로 그린 조남주 소설 · 정유미 영화"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "주인공이 선배 차승연의 말투를 재현"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "되돌림-문장",
+      "text": "조남주 작가도 시사 프로그램 작가로 일하다 육아 문제로 전업주부가 된 경험이 있어, 작가 자신의 이야기이기도 하다고 소개됩니다.",
+      "why": "무엇이 '작가 자신의 이야기'인지 주어가 없고, '작가도'의 '도'가 가리키는 앞말이 없다. '작가'가 세 번 겹치며 '경험이 있어'는 재료에 없는 이음이다. 이 소설이 무엇인지 먼저 세우고 쓴다",
+      "direction": "지난 새 글: \"조남주 작가도 시사 프로그램 작가로 일하다 육아 문제로 전업주부가 된 경험이 있어, 작가 자신의 이야기이기도 하다고 소개됩니다. 《82년생 김지영》은 2018년 11월 백만 부를 넘겼는데, 한국 소설로는 2009년 신경숙의 《엄마를 부탁해》 이후 처음이었습니다.\" — 검수 지적을 고쳐 다시(재료: F2 F1)",
+      "uses": [
+       "F2",
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "2016년 민음사에서 나와 2018년 11월 백만 부를 넘겼고, 2009년 신경숙의 《엄마를 부탁해》 뒤 처음 나온 백만 부 한국 소설이었다",
+      "scope": {
+       "who": "이 책",
+       "limit": "2018년 11월 시점"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "작가는 시사 프로그램 작가로 일하다 육아 문제로 전업주부가 된 자신의 이야기이기도 하다고 소개된다",
+      "scope": {
+       "who": "작가 조남주",
+       "limit": "작가 경험이 겹친다는 서술"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "2018년 12월 일본에 나와 이틀 만에 아마존 재팬 아시아문학 1위에 올랐다",
+      "scope": {
+       "who": "일본어판",
+       "limit": "2018년 12월"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=82%EB%85%84%EC%83%9D_%EA%B9%80%EC%A7%80%EC%98%81&action=raw",
+      "quote": "2009년 [[신경숙]]의 《[[엄마를 부탁해]]》 이후 처음으로 백만부를 돌파한 한국 소설이다"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=82%EB%85%84%EC%83%9D_%EA%B9%80%EC%A7%80%EC%98%81&action=raw",
+      "quote": "육아 문제로 계획에 없던 전업주부가 된 작가 자신의 이야기이기도 하다"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=82%EB%85%84%EC%83%9D_%EA%B9%80%EC%A7%80%EC%98%81&action=raw",
+      "quote": "2018년 12월 8일 일본 출간된 후 이틀 만에 아마존 재팬 아시아문학 부문에서 베스트셀러 1위"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "82년생 김지영",
+      "82년생",
+      "김지영",
+      "지영"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "지금까지의 누적 판매 부수"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5934,
+    "status": "written",
+    "explain": "《82년생 김지영》은 2018년 11월 백만 부를 넘겼습니다. 한국 소설로는 2009년 신경숙의 《엄마를 부탁해》 이후 처음이었습니다. 이 소설은 시사 프로그램 작가로 일하다 육아 문제로 전업주부가 된 조남주 자신의 이야기이기도 하다고 소개됩니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "《82년생 김지영》은 2018년 11월 백만 부를 넘겼습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "한국 소설로는 2009년 신경숙의 《엄마를 부탁해》 이후 처음이었습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "이 소설은 시사 프로그램 작가로 일하다 육아 문제로 전업주부가 된 조남주 자신의 이야기이기도 하다고 소개됩니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 13771,
+   "newIs": {
+    "hint": "Y",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 13771,
+    "hash": "33862f97c408e1fc",
+    "grade": 2,
+    "path": "한국 > 한국 문학 > 근대 소설",
+    "original": {
+     "question": "소설가 현진건의 《운수 좋은 날》에서 김 첨지가 손님을 태우고 끄는 탈것은 무엇일까요?",
+     "answer": "인력거",
+     "also": [],
+     "hint": "한두 사람이 앉을 수 있는 수레로 앞에서 사람이 직접 끕니다.",
+     "explain": "《운수 좋은 날》에서 인력거를 끄는 김 첨지는 아침부터 벌이가 좋았습니다. 벌써 손님을 둘이나 태워 80전을 벌었죠."
+    },
+    "answerScope": {
+     "kind": "탈것",
+     "mustDistinguish": [
+      "자전거 택시 — 페달이 아니라 사람이 걸으며 끈다",
+      "가마 — 바퀴가 없다",
+      "마차 — 말이 끈다"
+     ],
+     "finalAnswers": [
+      "인력거"
+     ]
+    },
+    "purpose": "이 답을 알면 근대 소설 속 거리 풍경과 김 첨지의 벌이를 이해할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "《운수 좋은 날》의 김 첨지가 손님을 태우고 끄는 탈것이라는 장면"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "자전거바퀴처럼 생긴 바퀴 두 개",
+      "why": "'바퀴처럼 생긴 바퀴'라고 같은 말이 겹쳐 무엇을 견주는지 어색하다",
+      "direction": "지난 새 글: \"자전거바퀴처럼 생긴 바퀴 두 개 위에 앉을자리를 만들고 포장을 씌운 모양입니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "되돌림-재료밖",
+      "text": "중산층의 대중교통 수단으로 자리를 굳혔습니다 … 1912년부터 등장한 택시에 밀려",
+      "why": "재료는 한국에서의 일로 한정되는데 나라가 빠져, 세계 어디서나 그랬고 택시가 1912년에 처음 생긴 것처럼 읽힌다",
+      "direction": "지난 새 글: \"인력거는 자동차가 들어갈 수 없는 골목이나 언덕에서도 다닐 수 있어 중산층의 대중교통 수단으로 자리를 굳혔습니다. 하지만 1912년부터 등장한 택시에 밀려 점차 사양길로 접어들었습니다.\" — 검수 지적을 고쳐 다시(재료: F4 F3 F2)",
+      "uses": [
+       "F4",
+       "F3",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "자전거바퀴처럼 생긴 두 바퀴 위에 앉을자리를 만들고 포장을 씌운 모양이다",
+      "scope": {
+       "who": "이 탈것",
+       "limit": "백과사전이 설명한 모양"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "우리나라에는 1894년 일본인이 10대를 들여와 서울 시내와 서울·인천 사이에서 운행한 것이 시초라고 한다",
+      "scope": {
+       "who": "한국에 들어온 때",
+       "limit": "백과사전의 서술. 1882년 무렵 보급 이야기를 하는 문서도 있어 \"백과사전에 따르면\"의 범위"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "1912년부터 등장한 임대승용차(택시)에 밀려 점차 사양길에 접어들었다",
+      "scope": {
+       "who": "이 탈것의 쇠퇴",
+       "limit": "한국, 1912년 이후 점차"
+      },
+      "certainty": "fact",
+      "causal": "택시에 밀려 사양길",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "자동차가 못 들어가는 골목이나 언덕에서도 다닐 수 있어 중산층의 대중 교통수단으로 자리를 굳혔다",
+      "scope": {
+       "who": "이 탈것의 쓰임",
+       "limit": "한국, 백과사전 서술"
+      },
+      "certainty": "fact",
+      "causal": "골목·언덕에서도 다닐 수 있어",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://encykorea.aks.ac.kr/Article/E0046872",
+      "quote": "자전거바퀴처럼 생긴 두 개의 차륜 위에 사람이 앉을자리를 만들고 포장을 씌운 것이다."
+     },
+     {
+      "id": "S2",
+      "url": "https://encykorea.aks.ac.kr/Article/E0046872",
+      "quote": "인력거가 우리나라에 들어온 것은 1894년(고종 31)으로 일본인 하나야마(花山帳場)가 10대를 수입, 서울 시내 및 서울과 인천간에 운행한 것이 시초이다."
+     },
+     {
+      "id": "S3",
+      "url": "https://encykorea.aks.ac.kr/Article/E0046872",
+      "quote": "인력거는 1912년부터 등장한 임대승용차(택시)에 밀려 점차 사양길로 접어들었다."
+     },
+     {
+      "id": "S4",
+      "url": "https://encykorea.aks.ac.kr/Article/E0046872",
+      "quote": "자동차가 들어갈 수 없는 골목이나 언덕에서도 운행이 가능하여 중산층의 대중 교통수단으로 자리를 굳혀갔다."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "인력거",
+      "인력",
+      "人力車",
+      "릭샤"
+     ],
+     "paraphrase": [
+      "사람의 힘으로 끄는",
+      "사람이 끄는 수레",
+      "진리키샤"
+     ],
+     "claims": [
+      "처음 만든 사람이 누구라는 주장(문서마다 다를 수 있음)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 13771,
+    "status": "written",
+    "hint": "자전거에 달린 것 같은 바퀴 두 개 위에 앉을자리를 만들고 포장을 씌운 모양입니다.",
+    "explain": "우리나라에서 인력거는 자동차가 들어갈 수 없는 골목이나 언덕에서도 다닐 수 있어 중산층의 대중교통 수단으로 자리를 굳혔습니다. 하지만 1912년부터 국내에 등장한 택시에 밀려 점차 사양길로 접어들었습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "자전거에 달린 것 같은 바퀴 두 개 위에 앉을자리를 만들고 포장을 씌운 모양입니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "우리나라에서 인력거는 자동차가 들어갈 수 없는 골목이나 언덕에서도 다닐 수 있어 중산층의 대중교통 수단으로 자리를 굳혔습니다.",
+       "f": [
+        "F4"
+       ]
+      },
+      {
+       "s": "하지만 1912년부터 국내에 등장한 택시에 밀려 점차 사양길로 접어들었습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 4558,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 4558,
+    "hash": "89439ddb4889b93f",
+    "grade": 2,
+    "path": "한국 > 한국 방송·예능 > 광고",
+    "original": {
+     "question": "2000년 여성 포털 마이클럽이 알쏭달쏭한 벽보로 궁금증을 키운 티저 광고의 문구는 무엇일까요?",
+     "answer": "선영아 사랑해",
+     "also": [],
+     "hint": "누군가의 이름을 부르며 고백하는 듯한 말입니다. 총선 때라 이름이 같은 후보가 내건 것이라는 소문이 무성했고, 서울지하철공사에는 그 사람이 누구냐는 문의 전화가 빗발쳤습니다.",
+     "explain": "이 광고는 소박한 벽보로 시작해 TV 광고로 단계를 높여 갔습니다."
+    },
+    "answerScope": {
+     "kind": "광고 문구",
+     "mustDistinguish": [
+      "'선영아 나였어' — 정체를 밝힌 뒤의 후속 문구",
+      "다른 티저 문구(TTL의 광고)"
+     ],
+     "finalAnswers": [
+      "선영아 사랑해"
+     ]
+    },
+    "purpose": "이 답을 알면 2000년 티저 광고 열풍의 대표 사례를 말할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "2000년 여성 포털 마이클럽의 알쏭달쏭한 벽보 티저"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "새 글(검수 통과)로 잠금: 누군가의 이름을 부르며 고백하는 듯한 말입니다. 총선 때라 이름이 같은 후보가 내건 것이라는 소문이 무성했고, 서울지하철공사에는 그 사람이 누구냐는 문의 전화가 빗발쳤습니다."
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "되돌림-말투",
+      "text": "당시 시사저널은 … 가져다 쓴 문구라고 보도했습니다",
+      "why": "'어느 매체가 보도했다'는 틀이 앞에 나서고 묶음 안의 다른 해설(5476)과도 겹친다. 출처의 조심스러움은 짧게 덧대면 된다",
+      "direction": "지난 새 글: \"당시 시사저널은 ‘선영아 사랑해’가 서울 종로의 한 골목에서 발견된 젊은이의 낙서를 광고대행사 대홍기획이 가져다 쓴 문구라고 보도했습니다.\" — 검수 지적을 고쳐 다시(재료: F3)",
+      "uses": [
+       "F3"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "되돌림-문장",
+      "text": "골목에서 발견된 젊은이의 낙서",
+      "why": "발견된 것이 젊은이인지 낙서인지 갈려 읽힌다",
+      "direction": "지난 새 글: \"당시 시사저널은 ‘선영아 사랑해’가 서울 종로의 한 골목에서 발견된 젊은이의 낙서를 광고대행사 대홍기획이 가져다 쓴 문구라고 보도했습니다.\" — 검수 지적을 고쳐 다시(재료: F3)",
+      "uses": [
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "2000년 4월 총선 때라, 같은 이름의 후보가 내건 것이라는 소문이 무성했다",
+      "scope": {
+       "who": "거리에 붙은 벽보",
+       "limit": "2000년 총선 무렵"
+      },
+      "certainty": "fact",
+      "causal": "총선 때였고 같은 이름의 후보가 있어",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "지하철 광고를 맡은 공사에 이 이름의 주인공이 누구냐는 문의 전화가 빗발쳤다",
+      "scope": {
+       "who": "서울지하철공사 광고 담당",
+       "limit": "광고가 나간 당시"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "광고대행사 대홍기획이 지난해 종로 골목에서 발견한 한 젊은이의 고백 낙서를 가져다 쓴 문구다",
+      "scope": {
+       "who": "문구의 출처",
+       "limit": "2000년 4월 시사저널 기사. 다른 회고에는 여러 후보 중 고른 카피라는 말도 있음"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "서초 갑의 배선영 후보는 상대편의 음해인가 해 경찰에 수사를 의뢰했다가, 정황을 안 뒤에는 자기를 알리는 데 활용했다",
+      "scope": {
+       "who": "배선영 후보",
+       "limit": "2000년 총선"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.sisajournal.com/news/articleView.html?idxno=82144",
+      "quote": "총선에 출마하는 ‘선영’이라는 이름의 후보가 내건 것이라는 소문도 무성했다."
+     },
+     {
+      "id": "S2",
+      "url": "https://www.sisajournal.com/news/articleView.html?idxno=82144",
+      "quote": "지하철 광고를 집행한 서울지하철공사에는 선영이가 누구냐는 문의 전화가 빗발쳐 광고 담당자가 업무를 보지 못할 정도였다."
+     },
+     {
+      "id": "S3",
+      "url": "https://www.sisajournal.com/news/articleView.html?idxno=82144",
+      "quote": "‘선영아 사랑해’는 지난해 종로 2가 피자 헛 골목에서 발견된 한 젊은이의 사랑 고백 낙서를 광고대행사인 대홍기획이 차용한 것이다."
+     },
+     {
+      "id": "S4",
+      "url": "https://www.sisajournal.com/news/articleView.html?idxno=82144",
+      "quote": "서초 갑에 출마한 배선영 후보는 이 플래카드가 상대방의 음해 공작이 아닌가 해서 경찰에 수사를 의뢰하기도 했으나 정황을 알고 난 지금은 이 광고를 후보 알리기에 적극 활용하고 있다."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "선영아 사랑해",
+      "선영",
+      "사랑"
+     ],
+     "paraphrase": [
+      "좋아해",
+      "연모"
+     ],
+     "claims": [
+      "광고비·광고 효과 액수",
+      "서버가 마비됐다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 4558,
+    "status": "written",
+    "explain": "'선영아 사랑해'는 한 젊은이가 서울 종로의 골목에 남긴 고백 낙서를 광고대행사 대홍기획이 가져다 쓴 문구로 당시 알려졌습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "'선영아 사랑해'는 한 젊은이가 서울 종로의 골목에 남긴 고백 낙서를 광고대행사 대홍기획이 가져다 쓴 문구로 당시 알려졌습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 3015,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 3015,
+    "hash": "8aad159bd49a655d",
+    "grade": 1,
+    "path": "한국 > 한국 방송·예능 > 광고",
+    "original": {
+     "question": "'정(情)'을 이름에 붙인 오리온 과자로, 둥근 비스킷 두 장 사이에 마시멜로를 넣고 초콜릿을 씌운 과자는 무엇일까요?",
+     "answer": "초코파이",
+     "also": [
+      "오리온 초코파이",
+      "초코파이 정",
+      "초코파이 情"
+     ],
+     "hint": "북한 개성공단에서 간식으로 쓰이기도 했습니다.",
+     "explain": "비슷한 이름의 제품을 낸 회사를 상대로 소송했지만, 법원이 보통 명칭이라고 보아 기각했습니다. 이후 제품 이름에 '정'을 붙였습니다."
+    },
+    "answerScope": {
+     "kind": "과자(상품)",
+     "mustDistinguish": [
+      "몽쉘·오예스 — 케이크 계열, 마시멜로를 넣지 않은 다른 과자",
+      "롯데 초코파이 — 다른 회사의 같은 이름"
+     ],
+     "finalAnswers": [
+      "초코파이",
+      "오리온 초코파이",
+      "초코파이 정",
+      "초코파이 情"
+     ]
+    },
+    "purpose": "이 답을 알면 국민 간식의 이름과 \"정\" 광고의 유래를 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "explain"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "'정(情)'을 붙인 오리온의 마시멜로 초콜릿 과자"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "북한 개성공단에서 간식으로 쓰인 일"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "되돌림-문장",
+      "text": "롯데의 상표 등록을 무효로 해 달라며",
+      "why": "어느 상표인지('초코파이' 상표)가 빠져 무엇을 다툰 소송인지 알 수 없다",
+      "direction": "지난 새 글: \"오리온은 1989년 '정(情)'을 내세운 광고를 시작했습니다. 1997년에는 롯데의 상표 등록을 무효로 해 달라며 심판과 소송을 냈지만 졌습니다. 법원은 '초코파이'가 이런 과자류를 뜻하는 보통 명칭이라고 보았습니다.\" — 검수 지적을 고쳐 다시(재료: F4)",
+      "uses": [
+       "F4"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "되돌림-문장",
+      "text": "이런 과자류를 뜻하는 보통 명칭",
+      "why": "해설 안에 '이런'이 가리키는 앞말이 없다. 마시멜로를 넣고 초콜릿을 바른 과자류라고 써야 한다",
+      "direction": "지난 새 글: \"오리온은 1989년 '정(情)'을 내세운 광고를 시작했습니다. 1997년에는 롯데의 상표 등록을 무효로 해 달라며 심판과 소송을 냈지만 졌습니다. 법원은 '초코파이'가 이런 과자류를 뜻하는 보통 명칭이라고 보았습니다.\" — 검수 지적을 고쳐 다시(재료: F5)",
+      "uses": [
+       "F5"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "context",
+      "text": "오리온은 1974년 초코파이를 내놓았다",
+      "scope": {
+       "who": "오리온(당시 동양제과)",
+       "limit": "1974년 출시"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "core",
+      "text": "1989년 '정(情)' 광고 캠페인을 시작하면서 제품 이름도 '초코파이 情'으로 바꿨다",
+      "scope": {
+       "who": "오리온 초코파이",
+       "limit": "2026년 기사 서술. 국문 위키는 개명을 1995년으로 적어 해가 갈리므로 \"1989년 정 광고를 시작했다\"까지가 안전"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "1989년부터의 광고는 집배원·경비원 같은 평범한 사람들이 말없이 마음을 전하는 장면으로 채워졌다",
+      "scope": {
+       "who": "정 광고 시리즈",
+       "limit": "1989년부터"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "오리온은 1997년 롯데의 상표 등록을 무효로 해 달라는 심판과 소송을 냈지만 졌다",
+      "scope": {
+       "who": "오리온 대 롯데",
+       "limit": "1997년 제기. 정 광고 시작보다 뒤"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "explain",
+      "text": "법원은 초코파이라는 이름이 마시멜로를 넣고 초콜릿을 바른 과자류를 뜻하는 보통 명칭이라고 보았다",
+      "scope": {
+       "who": "법원의 판단",
+       "limit": "그 상표 소송"
+      },
+      "certainty": "fact",
+      "causal": "보통 명칭이라고 보아 졌다",
+      "sourceId": "S5"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.fnnews.com/news/202409041450162861",
+      "quote": "초코파이의 원조 오리온은 1974년 '초코파이'를 출시했다."
+     },
+     {
+      "id": "S2",
+      "url": "https://v.daum.net/v/20260308130202281",
+      "quote": "이때 제품명도 '초코파이 情'으로 바꿨습니다."
+     },
+     {
+      "id": "S3",
+      "url": "https://v.daum.net/v/20260308130202281",
+      "quote": "1989년부터 시작된 이 캠페인은 집배원·경비원·간이역 역무원 같은 평범한 인물들이 말 없이 마음을 전하는 장면들로 채워졌습니다."
+     },
+     {
+      "id": "S4",
+      "url": "https://www.fnnews.com/news/202409041450162861",
+      "quote": "이후 오리온은 1997년 롯데의 상표 등록을 무효화 해 달라며 특허 심판과 소송을 제기했으나 패소했다."
+     },
+     {
+      "id": "S5",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B4%88%EC%BD%94%ED%8C%8C%EC%9D%B4&action=raw",
+      "quote": "법원은 \"초코파이라는 이름은 [[빵]][[과자]]에 [[마시멜로]]를 넣고 [[초콜릿]]을 바른 [[과자]]류를 뜻하는 보통 명칭이다.\""
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "초코파이",
+      "초코",
+      "파이",
+      "초코파이 情",
+      "초코파이 정",
+      "오리온 초코파이",
+      "오리온",
+      "정",
+      "情"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "소송에서 진 뒤에 정을 붙였다(순서가 뒤집힘)",
+      "소송이 1999년이라는 말",
+      "1995년에 처음 정을 붙였다는 단정"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 3015,
+    "status": "written",
+    "explain": "오리온은 1989년 '정(情)'을 내세운 광고를 시작했습니다. 1997년에는 롯데의 '초코파이' 상표 등록을 무효로 해 달라며 심판과 소송을 냈지만 졌습니다. 법원은 초코파이가 마시멜로를 넣고 초콜릿을 바른 과자류를 뜻하는 보통 명칭이라고 보았습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "오리온은 1989년 '정(情)'을 내세운 광고를 시작했습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "1997년에는 롯데의 '초코파이' 상표 등록을 무효로 해 달라며 심판과 소송을 냈지만 졌습니다.",
+       "f": [
+        "F4"
+       ]
+      },
+      {
+       "s": "법원은 초코파이가 마시멜로를 넣고 초콜릿을 바른 과자류를 뜻하는 보통 명칭이라고 보았습니다.",
+       "f": [
+        "F5"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ]
+  },
+  {
+   "id": 6346,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6346,
+    "hash": "6e3b41a24e9c18c1",
+    "grade": 2,
+    "path": "한국 > 한국 방송·예능 > 유행어",
+    "original": {
+     "question": "드라마 《시크릿 가든》에서 백화점 사장 김주원이 '확실해요?' 앞에 붙여 말해 유행한 대사는 무엇일까요?",
+     "answer": "이게 최선입니까",
+     "also": [
+      "이게 최선입니까?"
+     ],
+     "hint": "현빈이 연기한 인물로, 파란색 트레이닝복도 여러 쇼핑몰에서 팔릴 만큼 화제였습니다.",
+     "explain": "김주원을 연기한 배우 현빈은 SBS 연예 프로그램에서 이 대사를 김주원의 유행어 1위로 꼽았습니다. 김주원이 예능 '무릎팍도사'에 나온 것처럼 꾸민 온라인 패러디물에서는 '그게 최선이야?'로 비틀어 쓰였습니다."
+    },
+    "answerScope": {
+     "kind": "드라마 대사(유행어)",
+     "mustDistinguish": [
+      "'길라임 씨는 언제부터 그렇게 예뻤나' — 같은 인물의 다른 대사",
+      "'이 안에 너 있다' — 다른 드라마 대사"
+     ],
+     "finalAnswers": [
+      "이게 최선입니까"
+     ]
+    },
+    "purpose": "이 답을 알면 《시크릿 가든》의 유행어를 흉내 내며 쓸 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "백화점 사장 김주원이 '확실해요?' 앞에 붙인 유행 대사"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "새 글(검수 통과)로 잠금: 김주원을 연기한 배우 현빈은 SBS 연예 프로그램에서 이 대사를 김주원의 유행어 1위로 꼽았습니다. 김주원이 예능 '무릎팍도사'에 나온 것처럼 꾸민 온라인 패러디물에서는 '그게 최선이야?'로 비틀어 쓰였습니다."
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-재료밖",
+      "text": "그 정도면 충분한지 따져 묻는 질문입니다",
+      "why": "재료는 부하 직원의 의견을 물을 때 쓴다는 것까지다. 충분한지 따진다는 말은 새 주장이다",
+      "direction": "지난 새 글: \"부하 직원들에게 의견을 물을 때 쓰는 말로, 그 정도면 충분한지 따져 묻는 질문입니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "되돌림-뜻풀이",
+      "text": "그 정도면 충분한지 따져 묻는",
+      "why": "정답 대사의 뜻을 그대로 옮겨 풀이했다",
+      "direction": "지난 새 글: \"부하 직원들에게 의견을 물을 때 쓰는 말로, 그 정도면 충분한지 따져 묻는 질문입니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "극중에서 백화점 부하 직원들의 의견을 물을 때 쓰는 말이다",
+      "scope": {
+       "who": "김주원",
+       "limit": "기사가 설명한 쓰임"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "현빈은 SBS 연예 프로그램에서 이 말을 김주원 유행어 1위로 꼽았다",
+      "scope": {
+       "who": "배우 현빈",
+       "limit": "2011년 1월 방송"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "예능 '무릎팍도사'에 김주원이 나온 것처럼 꾸민 패러디물에서는 '그게 최선이야?'로 비틀어 쓰였다",
+      "scope": {
+       "who": "온라인 패러디물",
+       "limit": "2011년 1월"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.ajunews.com/view/20111221000388",
+      "quote": "극중 현빈이 백화점에서 부하직원들의 의견을 물을 때 사용하는데"
+     },
+     {
+      "id": "S2",
+      "url": "https://www.ajunews.com/view/20111221000388",
+      "quote": "유행어 베스트 1위로 선정하기도 했다."
+     },
+     {
+      "id": "S3",
+      "url": "https://v.daum.net/v/20110109161610062",
+      "quote": "그게 최선이야?"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "이게 최선입니까",
+      "이게",
+      "최선",
+      "입니까"
+     ],
+     "paraphrase": [
+      "가장 좋은 것",
+      "이보다 나은",
+      "더 잘할 수"
+     ],
+     "claims": [
+      "결재 서류를 던지는 장면(열어 본 문서에서 확인 못 함)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6346,
+    "status": "written",
+    "hint": "김주원이 백화점 부하 직원들에게 의견을 물을 때 쓰는 말입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "김주원이 백화점 부하 직원들에게 의견을 물을 때 쓰는 말입니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 12272,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12272,
+    "hash": "be6333b122263810",
+    "grade": 3,
+    "path": "한국 > 한국 영화·드라마 > 한국 드라마",
+    "original": {
+     "question": "국내에서 흔히 16부작이나 20부작으로 구성됐고 4부작이나 8부작으로도 편성되는 드라마 갈래는 무엇일까요?",
+     "answer": "미니시리즈",
+     "also": [],
+     "hint": "한 회 방송 시간은 2002년 이후 50분에서 60분으로 늘어났습니다.",
+     "explain": "미니시리즈는 MBC가 1987년에 선보인 《불새》가 인기를 끌면서 국내에 알려졌습니다. 이듬해에는 KBS 2TV가 《그 해 겨울은 따뜻했네》를 정규 편성했고, 1991년 SBS 개국을 계기로 국내 방송가에 점차 퍼졌습니다."
+    },
+    "answerScope": {
+     "kind": "드라마 편성 갈래",
+     "mustDistinguish": [
+      "일일 드라마 — 평일마다 방송",
+      "대하드라마 — 긴 역사극",
+      "단막극 — 한 회로 끝남"
+     ],
+     "finalAnswers": [
+      "미니시리즈"
+     ]
+    },
+    "purpose": "이 답을 알면 월화·수목 드라마가 어떤 형식인지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "16·20부작이 흔하고 4·8부작으로도 편성되는 드라마 갈래"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1987년 《불새》, KBS 2TV 편성, SBS 개국 뒤 확산"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-문장",
+      "text": "월화 드라마가 이 형식으로 꾸리는 방송 시간입니다",
+      "why": "드라마가 방송 시간이라는 말이 되어 주어와 서술어가 맞지 않고 뜻이 통하지 않는다",
+      "direction": "지난 새 글: \"SBS가 월요일과 화요일 이틀에 걸쳐 내보내는 월화 드라마가 이 형식으로 꾸리는 방송 시간입니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "되돌림-재료밖",
+      "text": "월화 드라마가 이 형식으로",
+      "why": "장편 드라마를 튼 때도 있다는 범위가 빠져 늘 이 형식인 것처럼 읽힌다",
+      "direction": "지난 새 글: \"SBS가 월요일과 화요일 이틀에 걸쳐 내보내는 월화 드라마가 이 형식으로 꾸리는 방송 시간입니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "SBS의 월화 드라마는 이 형식의 프로그램 띠로, 월요일과 화요일 이틀에 방송한다",
+      "scope": {
+       "who": "SBS 월화 드라마",
+       "limit": "1991년 12월부터. 장편 드라마를 튼 때도 있음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=SBS_%EC%9B%94%ED%99%94_%EB%93%9C%EB%9D%BC%EB%A7%88&action=raw",
+      "quote": "'''SBS 월화 드라마'''는 [[SBS TV]]에서 월요일 ~ 화요일에 방송 중인 [[TV 드라마|미니 시리즈 드라마 프로그램]]이다."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "미니시리즈",
+      "미니",
+      "시리즈"
+     ],
+     "paraphrase": [
+      "짧은 연속극",
+      "작은 연작"
+     ],
+     "claims": [
+      "수목 드라마 전부가 이 갈래라는 말",
+      "모든 월화 드라마가 이 갈래라는 말",
+      "2002년 이후 60분"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12272,
+    "status": "written",
+    "hint": "SBS가 월요일과 화요일 이틀에 걸쳐 내보내는 월화 드라마가 주로 이 갈래입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "SBS가 월요일과 화요일 이틀에 걸쳐 내보내는 월화 드라마가 주로 이 갈래입니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 6334,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6334,
+    "hash": "dc8ba6d37e610a3e",
+    "grade": 2,
+    "path": "한국 > 한국 영화·드라마 > 2000년대 이후 한국 영화",
+    "original": {
+     "question": "영화 '베테랑'에서 조태오가 맷돌 손잡이 이야기를 하며 내뱉은 유명한 대사는 무엇일까요?",
+     "answer": "어이가 없네",
+     "also": [
+      "어이없네"
+     ],
+     "hint": "2015년 류승완 감독의 영화에서 유아인이 연기한 인물의 말입니다.",
+     "explain": "영화에서는 맷돌 손잡이로 이 말을 풀이하지만, 문헌 근거가 없는 설입니다. '어이'는 맷돌 손잡이를 가리키는 말도 아닙니다."
+    },
+    "answerScope": {
+     "kind": "영화 대사",
+     "mustDistinguish": [
+      "\"내가 죄책감을 가져야 하는 게 뭐예요\" — 같은 인물의 다른 대사",
+      "\"아트박스 사장\" — 같은 영화의 다른 장면 대사"
+     ],
+     "finalAnswers": [
+      "어이가 없네",
+      "어이없네"
+     ]
+    },
+    "purpose": "이 답을 알면 황당할 때 흉내 내는 《베테랑》 유행어를 쓸 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "《베테랑》에서 조태오가 맷돌 손잡이 이야기를 하며 내뱉은 대사"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "새 글(검수 통과)로 잠금: 영화에서는 맷돌 손잡이로 이 말을 풀이하지만, 문헌 근거가 없는 설입니다. '어이'는 맷돌 손잡이를 가리키는 말도 아닙니다."
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "되돌림-겹침",
+      "text": "아무것도 아닌 손잡이 때문에 할 일을 못 하는",
+      "why": "질문이 이미 말한 맷돌 손잡이 이야기를 되풀이한다",
+      "direction": "지난 새 글: \"밀린 돈을 달라고 항의하던 화물 기사를 폭행한 재벌 3세의 말입니다. 아무것도 아닌 손잡이 때문에 할 일을 못 하는 처지에 지금 자기 기분을 빗댑니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "되돌림-뜻풀이",
+      "text": "할 일을 못 하는 처지에 지금 자기 기분을 빗댑니다",
+      "why": "대사의 속뜻을 그대로 풀어 옮겼다. 화물 기사를 폭행한 인물이라는 길만으로 둔다",
+      "direction": "지난 새 글: \"밀린 돈을 달라고 항의하던 화물 기사를 폭행한 재벌 3세의 말입니다. 아무것도 아닌 손잡이 때문에 할 일을 못 하는 처지에 지금 자기 기분을 빗댑니다.\" — 검수 지적을 고쳐 다시(재료: F1)",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "조태오는 밀린 돈을 달라고 그룹에 항의하던 화물 기사를 폭행하고, 형사 서도철이 그 일을 파고든다",
+      "scope": {
+       "who": "배 기사와 조태오",
+       "limit": "영화 줄거리. 대사를 이 기사 앞에서 했다는 말은 문서에 없음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "대사 속에서 조태오는 아무것도 아닌 손잡이 때문에 할 일을 못 해 황당하다며 지금 자기 기분이 그렇다고 말한다",
+      "scope": {
+       "who": "조태오",
+       "limit": "대사 본문"
+      },
+      "certainty": "fact",
+      "causal": "손잡이 때문에 할 일을 못 해 황당하다고 대사가 말함",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "맷돌 손잡이에서 이 말이 왔다는 설은 문헌 근거가 없고, 그 낱말이 맷돌 손잡이를 가리키는 것도 아니다",
+      "scope": {
+       "who": "영화 대사의 어원 설명",
+       "limit": "국립국어원 온라인가나다를 인용한 위키 서술"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Veteran_(2015_film)&action=raw",
+      "quote": "Jo Tae-oh, the sadistic third-generation heir to powerful [[chaebol|conglomerate]] ''Sinjin Group'' has assaulted Bae as the latter protested against the conglomerate for back payment."
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B2%A0%ED%85%8C%EB%9E%91_(%EC%98%81%ED%99%94)&action=raw",
+      "quote": "황당하잖아. 아무 것도 아닌 손잡이 때문에 해야할 일을 못하니까. 지금 내 기분이 그래."
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A7%B7%EB%8F%8C&action=raw",
+      "quote": "물론 어처구니나 어이가 맷돌의 손잡이(맷손)인 것도 아니다."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "어이가 없네",
+      "어이없네",
+      "어이",
+      "없네",
+      "어이없",
+      "없"
+     ],
+     "paraphrase": [
+      "어처구니",
+      "기가 막히",
+      "기가 차",
+      "황당"
+     ],
+     "claims": [
+      "손잡이 이름이 어이라는 단정",
+      "이 대사를 화물 기사 앞에서 했다는 단정(열어 본 문서에 없음)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6334,
+    "status": "written",
+    "hint": "밀린 돈을 달라고 항의하던 화물 기사를 폭행한 재벌 3세의 말입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "밀린 돈을 달라고 항의하던 화물 기사를 폭행한 재벌 3세의 말입니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 5476,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5476,
+    "hash": "e703062e00ad23d6",
+    "grade": 2,
+    "path": "한국 > 한국 영화·드라마 > 한국 드라마",
+    "original": {
+     "question": "김수현·전지현 주연의 SBS 드라마로, 400년 전 지구에 온 외계인 도민준과 톱스타 천송이의 사랑을 그린 작품은 무엇일까요?",
+     "answer": "별에서 온 그대",
+     "also": [
+      "별그대",
+      "My Love from the Star"
+     ],
+     "hint": "천송이가 '눈 오는 날엔 치맥'이라고 말하는 대사가 나옵니다.",
+     "explain": "주연 전지현은 제50회 백상예술대상에서 TV 부문 대상을 받았습니다."
+    },
+    "answerScope": {
+     "kind": "드라마 제목",
+     "mustDistinguish": [
+      "《푸른 바다의 전설》 — 전지현 주연의 인어 드라마",
+      "《도깨비》 — 불멸의 존재와 사랑, tvN"
+     ],
+     "finalAnswers": [
+      "별에서 온 그대",
+      "별그대",
+      "My Love from the Star"
+     ]
+    },
+    "purpose": "이 답을 알면 중국까지 치맥 바람을 일으킨 드라마를 말할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "SBS, 김수현·전지현, 400년 전 온 외계인 도민준과 톱스타 천송이의 사랑"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "새 글(검수 통과)로 잠금: 천송이가 '눈 오는 날엔 치맥'이라고 말하는 대사가 나옵니다."
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "되돌림-문장",
+      "text": "별에서 온 그대의 대사 한마디가",
+      "why": "해설만 읽으면 어느 대사인지 알 수 없고, 작품 이름에 표시가 없어 문장이 엉켜 읽힌다",
+      "direction": "지난 새 글: \"2014년 국내 언론은 별에서 온 그대의 대사 한마디가 중국에 치킨과 맥주 열풍을 불렀다고 보도했습니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+      "uses": [
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "되돌림-말투",
+      "text": "2014년 국내 언론은 … 불렀다고 보도했습니다",
+      "why": "'보도했다'는 틀이 앞에 나서고 묶음 안의 다른 해설(4558)과 되풀이된다",
+      "direction": "지난 새 글: \"2014년 국내 언론은 별에서 온 그대의 대사 한마디가 중국에 치킨과 맥주 열풍을 불렀다고 보도했습니다.\" — 검수 지적을 고쳐 다시(재료: F2)",
+      "uses": [
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "천송이가 '눈 오는 날엔 치맥'이라고 말하는 대사가 나온다",
+      "scope": {
+       "who": "극 중 천송이",
+       "limit": "기사가 인용한 대사"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "그 대사 한마디가 중국에서 치맥 열풍을 불렀다고 보도됐다",
+      "scope": {
+       "who": "중국의 시청자",
+       "limit": "2014년 보도 시점"
+      },
+      "certainty": "claim",
+      "causal": "대사가 중국 치맥 열풍을 불렀다고 보도",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.kwnews.co.kr/article/201403011567925",
+      "quote": "“눈 오는 날엔 치맥(치킨에 맥주)인데..”"
+     },
+     {
+      "id": "S2",
+      "url": "https://www.kwnews.co.kr/article/201403011567925",
+      "quote": "전지현의 대사 한마디에 중국 치맥 열풍을 불렀다."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "별에서 온 그대",
+      "별그대",
+      "그대",
+      "별에서",
+      "My Love from the Star",
+      "Star",
+      "Love",
+      "My",
+      "from",
+      "the",
+      "별",
+      "온"
+     ],
+     "paraphrase": [
+      "외계에서 온 당신",
+      "하늘에서 온 연인"
+     ],
+     "claims": [
+      "중국 시청자 수"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5476,
+    "status": "written",
+    "explain": "《별에서 온 그대》는 천송이의 치맥 대사 한마디로 2014년 중국에 치킨과 맥주 열풍까지 불러왔다고 합니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "《별에서 온 그대》는 천송이의 치맥 대사 한마디로 2014년 중국에 치킨과 맥주 열풍까지 불러왔다고 합니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  }
+ ]
+}
