@@ -1,0 +1,2293 @@
+{
+ "done": true,
+ "rev": "r4",
+ "batch": "handoff-01",
+ "cards": [
+  {
+   "rev": "r4",
+   "id": 9785,
+   "hash": "f11276d32b838325",
+   "grade": 3,
+   "path": "기술·의학 > 의학·건강 상식 > 의약품·백신",
+   "original": {
+    "question": "화학식이 CHCl₃이고 역사적으로 흡입 마취에 쓰인 물질은 무엇일까요?",
+    "answer": "클로로포름",
+    "also": [
+     "클로로폼"
+    ],
+    "hint": "기체 상태에서는 접착제와 비슷한 냄새가 납니다.",
+    "explain": "스코틀랜드 산과의사 제임스 심프슨이 사람에게서 클로로포름의 마취 효과를 보인 것은 1847년이었습니다. 1850년대에는 의사 존 스노가 빅토리아 여왕이 마지막 두 아이인 레오폴드와 베아트리스를 낳을 때 이 물질을 사용했습니다."
+   },
+   "answerScope": {
+    "kind": "화합물(마취에 쓰인 물질)",
+    "mustDistinguish": [
+     "에테르 · 아산화질소 — 화학식 CHCl3 로 가른다"
+    ],
+    "finalAnswers": [
+     "클로로포름",
+     "클로로폼",
+     "트리클로로메탄",
+     "트라이클로로메테인"
+    ]
+   },
+   "purpose": "이 답을 알면 옛 흡입 마취 이야기나 추리물의 마취 장면을 볼 때 어떤 물질인지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "화학식 CHCl3 · 역사적으로 흡입 마취에 쓰인 물질"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1847년 심프슨의 마취 효과 시연 · 1850년대 스노가 빅토리아 여왕 출산에 사용"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "기체 상태에서는 접착제와 비슷한 냄새가 납니다.",
+     "why": "접착제 비슷한 냄새는 여러 용제에 맞음",
+     "direction": "추리물에서 이 물질을 적신 천으로 사람을 기절시키는 장면(F1)을 중심 단서로, 달콤한 냄새의 휘발성 무색 액체(F2)를 보탠다. 냄새만 말하지 않는다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "범죄 소설에서 이 물질을 적신 천으로 피해자를 기절시키는 설정이 널리 알려진 상투적 장면이 되었다",
+     "scope": {
+      "who": "추리·범죄 소설 속 묘사",
+      "limit": "소설 속 설정 — 실제로 순식간에 기절한다는 뜻이 아니다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "휘발성이 있고 색이 없으며 달콤한 냄새가 나는 무거운 액체다",
+     "scope": {
+      "who": "이 물질",
+      "limit": "상온의 성질"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Chloroform&action=raw",
+     "quote": "The use of chloroform as an [[incapacitating agent]] has become widely recognized, bordering on [[cliché]], through the adoption by [[crime fiction]] authors of plots involving criminals' use of chloroform-soaked rags to render victims unconscious."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Chloroform&action=raw",
+     "quote": "It is a [[Volatility (chemistry)|volatile]], colorless, sweet-smelling, dense liquid"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "클로로",
+     "포름",
+     "폼",
+     "트리클로로",
+     "메탄",
+     "메테인",
+     "chloroform"
+    ],
+    "paraphrase": [
+     "염소 세 개가 붙은 메탄",
+     "메탄의 수소 셋을 염소로 바꾼 것"
+    ],
+    "claims": [
+     "천을 대면 몇 초 만에 기절한다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 2437,
+   "hash": "33abba36f85997e6",
+   "grade": 2,
+   "path": "기술·의학 > 의학·건강 상식 > 의약품·백신",
+   "original": {
+    "question": "사람을 직접 대상으로 하는 시험·연구로, 신약은 사용 허가 전 효과와 안전성을 확인하는 과정은 무엇일까요?",
+    "answer": "임상시험",
+    "also": [
+     "임상실험"
+    ],
+    "hint": "'3상'에서는 보통 1,000~3,000명 규모의 큰 집단을 대상으로 합니다.",
+    "explain": "대부분의 3상 시험은 무작위·이중맹검으로 설계됩니다. 이중맹검에서는 연구자도 피험자가 어떤 치료를 받는지 모릅니다."
+   },
+   "answerScope": {
+    "kind": "의약·연구 절차 이름",
+    "mustDistinguish": [
+     "비임상시험(동물 대상) — 사람 대상인지로 가른다"
+    ],
+    "finalAnswers": [
+     "임상시험",
+     "임상실험"
+    ]
+   },
+   "purpose": "이 답을 알면 신약 개발 뉴스를 볼 때 허가 전 사람에게 무엇을 확인하는 단계인지 이해할 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "3상은 보통 1,000~3,000명 규모"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "3상 대부분 무작위·이중맹검 · 이중맹검에서는 연구자도 배정을 모름"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "voice",
+     "text": "시험·연구로, 신약은 사용 허가 전",
+     "why": "주어와 서술어가 꼬임",
+     "direction": "\"사람을 직접 대상으로, 신약을 허가하기 전에 효과와 안전성을 확인하는 시험\"처럼 한 흐름으로(F1). 동물 시험과 갈리도록 사람 대상은 남긴다(F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "사람을 직접 대상으로 하는 시험·연구이며, 신약은 사용 허가 전에 효과와 안전성을 증명하는 과정이다",
+     "scope": {
+      "who": "사람 대상 시험·연구",
+      "limit": "허가 전 신약의 경우"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "사람에게 쓰기 전 동물에게 먼저 부작용·독성·효과를 알아보는 시험은 따로 구분한다",
+     "scope": {
+      "who": "신약 후보 물질",
+      "limit": "사람에게 쓰기 전"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9E%84%EC%83%81%EC%8B%9C%ED%97%98&action=raw",
+     "quote": "'''임상시험'''(臨床試驗, {{llang|en|clinical trial}}) 또는 '''임상연구'''는 사람을 직접 대상으로"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9E%84%EC%83%81%EC%8B%9C%ED%97%98&action=raw",
+     "quote": "비임상 시험은 새로 개발한 신약후보물질을 사람에게 사용하기 전에 동물에게 사용하여 부작용이나 독성, 효과 등을 알아보는 시험이다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "임상"
+    ],
+    "paraphrase": [
+     "병상 가까이에서 하는 시험"
+    ],
+    "claims": [
+     "임상시험을 통과하면 안전이 보장된다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9782,
+   "hash": "76f4070081b10401",
+   "grade": 3,
+   "path": "기술·의학 > 의학·건강 상식 > 의약품·백신",
+   "original": {
+    "question": "1950년대와 1960년대에 아스피린의 대안을 찾는 연구 끝에 나온 소염진통제는 무엇일까요?",
+    "answer": "이부프로펜",
+    "also": [
+     "부루펜"
+    ],
+    "hint": "스튜어트 애덤스가 이끈 연구팀이 이 성분을 찾아 합성했고 1961년 특허를 신청했습니다.",
+    "explain": "스튜어트 애덤스는 자신이 개발에 참여한 이부프로펜을 처음에 자기 숙취에 시험했습니다. 정작 1969년 영국에서 이 약이 출시됐을 때 내세운 쓰임은 류머티즘 관절염 치료였습니다."
+   },
+   "answerScope": {
+    "kind": "약 성분 이름",
+    "mustDistinguish": [
+     "아스피린 · 아세트아미노펜 — 열·통증·염증을 모두 다루는 아스피린 대안이자 연구 시기로 가른다"
+    ],
+    "finalAnswers": [
+     "이부프로펜",
+     "부루펜"
+    ]
+   },
+   "purpose": "이 답을 알면 약국에서 해열진통제를 고를 때 성분 이름을 보고 무엇에 쓰는 약인지 이해할 수 있다",
+   "rewrite": [
+    "hint",
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "애덤스가 자기 숙취에 시험 · 1969년 영국 출시 때 류머티즘 관절염 치료"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q1",
+     "text": "아스피린의 대안을 찾는 연구 끝에 나온 소염진통제",
+     "why": "대표 특징이 없음",
+     "direction": "통증·열·염증을 모두 줄이는 약(F1)이라는 생활 속 특징을 넣고 1950~60년대 아스피린 대안 연구(F2)는 남긴다. 상품 이름은 쓰지 않는다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "스튜어트 애덤스가 이끈 연구팀이 이 성분을 찾아 합성했고 1961년 특허를 신청했습니다.",
+     "why": "연구자와 특허 연도는 이어지지 않음",
+     "direction": "열이 잘 내리지 않을 때 아세트아미노펜과 번갈아(교차로) 쓰는 해열제 장면(F3)으로",
+     "uses": [
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "통증·열·염증을 줄이는 데 쓰는 비스테로이드 소염진통제다",
+     "scope": {
+      "who": "이 성분",
+      "limit": "일반적 용도"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "1950~1960년대에 아스피린보다 안전한 대안을 찾는 연구에서 나왔다",
+     "scope": {
+      "who": "이 성분의 개발",
+      "limit": "영국 연구"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "해열을 위해 아세트아미노펜과 이 성분을 교차로 투여하는 방법이 있다",
+     "scope": {
+      "who": "해열 목적의 두 약",
+      "limit": "한 가지만 쓸 때보다 효과가 크다는 결과가 있다는 정도 — 복용 권고가 아니다"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Ibuprofen&action=raw",
+     "quote": "'''Ibuprofen''' is a [[nonsteroidal anti-inflammatory drug]] (NSAID) that is used to relieve [[pain]], [[fever]], and [[inflammation]]."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Ibuprofen&action=raw",
+     "quote": "research during the 1950s and 1960s to find a safer alternative to [[aspirin]]"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%B4%EC%97%B4%EC%A0%9C&action=raw",
+     "quote": "아세트아미노펜과 [[이부프로펜]]을 교차로 투여하는 요법은 두 가지 약물 중 하나만 단독으로 투여하는 것보다 해열 효과가 더 큰 것으로 나타났다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "이부",
+     "프로펜",
+     "부루펜",
+     "브루펜",
+     "ibuprofen",
+     "Brufen"
+    ],
+    "paraphrase": [
+     "이소부틸페닐프로피온산 같은 화학 이름 풀이"
+    ],
+    "claims": [
+     "교차 복용을 권한다",
+     "아이에게 꼭 이렇게 먹여야 한다"
+    ]
+   },
+   "short": [
+    "생리통·치통은 영문 위키의 월경통만 확인 — 치통은 쓰지 않는다"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 13988,
+   "hash": "f7701fd165d49aef",
+   "grade": 2,
+   "path": "기술·의학 > 의학·건강 상식 > 의약품·백신",
+   "original": {
+    "question": "꽃가루 알레르기에 쓰는 약 중 1세대와 2세대에 따라 졸음이 나타나는 정도가 다른 약은 무엇일까요?",
+    "answer": "항히스타민제",
+    "also": [
+     "히스타민 길항제"
+    ],
+    "hint": "재채기가 나고 눈물과 콧물이 줄줄 흐를 때 약국에서 찾곤 합니다.",
+    "explain": "항히스타민제는 종류에 따라 혈액에서 뇌로 넘어가는 정도가 다릅니다. 쉽게 넘어가는 약 가운데 일부는 졸음을 유발해 불면증에 쓰이기도 합니다. 2세대는 1세대보다 뇌로 훨씬 덜 넘어갑니다."
+   },
+   "answerScope": {
+    "kind": "약의 갈래 이름",
+    "mustDistinguish": [
+     "스테로이드제 · 감기약 — 세대에 따라 졸음이 다른 알레르기 약으로 가른다"
+    ],
+    "finalAnswers": [
+     "항히스타민제",
+     "히스타민 길항제"
+    ]
+   },
+   "purpose": "이 답을 알면 알레르기 약이나 멀미약을 살 때 왜 졸음 주의가 붙는지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "꽃가루 알레르기 약 · 1·2세대 졸음 정도 차이"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "뇌로 넘어가는 정도 · 졸음과 불면증 용도 · 2세대는 덜 넘어감"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "재채기가 나고 눈물과 콧물이 줄줄 흐를 때 약국에서 찾곤 합니다.",
+     "why": "질문의 꽃가루 알레르기를 증상으로 되풀이",
+     "direction": "새 장면: 두드러기(F1)와 멀미약으로 쓰는 성분도 있다(F2). 해설의 내용은 가져가지 않는다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "꽃가루·집먼지진드기·동물 알레르기로 생기는 코막힘·재채기·두드러기를 가라앉힌다",
+     "scope": {
+      "who": "일반의약품으로 파는 것 포함",
+      "limit": "증상 완화"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "멀미나 어지럼에 쓰이기도 한다",
+     "scope": {
+      "who": "이 갈래의 일부 성분",
+      "limit": "모든 성분이 그런 것은 아니다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Antihistamine&action=raw",
+     "quote": "provides relief from [[nasal congestion]], [[sneezing]], or [[hives]] caused by [[pollen]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Antihistamine&action=raw",
+     "quote": "they may be used to treat [[insomnia]], motion sickness, or [[vertigo]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "히스타민",
+     "항히",
+     "antihistamine"
+    ],
+    "paraphrase": [
+     "알레르기를 일으키는 물질의 작용을 막는 약"
+    ],
+    "claims": [
+     "모든 성분이 멀미에 듣는다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 7101,
+   "hash": "bb8c43e7c3b7dd33",
+   "grade": 2,
+   "path": "기술·의학 > 자동차·교통 > 철도",
+   "original": {
+    "question": "나라나 넓은 지역이 같은 기준으로 맞춰 함께 쓰는 시각으로, 철도 운행과 함께 보급된 것은 무엇일까요?",
+    "answer": "표준시",
+    "also": [
+     "표준 시간"
+    ],
+    "hint": "한국은 동경 135도를 기준으로 UTC보다 9시간 빠른 시각을 씁니다.",
+    "explain": "1840년 영국 그레이트 웨스턴 철도가 지역마다 다른 평균시를 하나로 맞췄습니다. 당시 브리스톨의 시각은 런던보다 11분 늦었습니다."
+   },
+   "answerScope": {
+    "kind": "시간 제도 이름",
+    "mustDistinguish": [
+     "세계시(UTC) · 지방 평균시 — 나라·지역이 함께 맞춘 시각인지로 가른다"
+    ],
+    "finalAnswers": [
+     "표준시",
+     "표준 시간"
+    ]
+   },
+   "purpose": "이 답을 알면 나라마다 시각이 다른 까닭과 철도가 시각을 맞춘 역사를 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "나라·넓은 지역이 같은 기준으로 쓰는 시각 · 철도와 함께 보급"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "한국은 동경 135도 기준 UTC+9"
+    }
+   ],
+   "protectedText": [
+    "1840년 영국 그레이트 웨스턴 철도가 지역마다 다른 평균시를 하나로 맞췄습니다."
+   ],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "사실",
+     "text": "당시 브리스톨의 시각은 런던보다 11분 늦었습니다.",
+     "why": "가름: 약 10분",
+     "direction": "첫 문장은 그대로, 둘째 문장만 \"약 10분 늦었다\"로(F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "당시 브리스톨의 시각은 런던보다 약 10분 늦었다",
+     "scope": {
+      "who": "브리스톨의 지방 시각",
+      "limit": "철도 시각 통일 무렵"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "1840년 11월 그레이트 웨스턴 철도가 처음 철도 시각을 적용했다",
+     "scope": {
+      "who": "영국 철도",
+      "limit": "1840년"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Railway_time&action=raw",
+     "quote": "For instance, [[Leeds]] time was six minutes behind London, while [[Bristol]] was ten minutes behind"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Railway_time&action=raw",
+     "quote": "first applied by the [[Great Western Railway]] in England in November 1840"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "표준시",
+     "표준 시간",
+     "standard time"
+    ],
+    "paraphrase": [
+     "기준이 되는 시각"
+    ],
+    "claims": [
+     "1840년에 영국 전체 시각이 통일되었다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 5055,
+   "hash": "94b14c9b11527a71",
+   "grade": 2,
+   "path": "기술·의학 > 의학·건강 상식 > 질병",
+   "original": {
+    "question": "신경 끝을 공격해 통증을 느끼지 못하게 하는 병으로, 소록도에 이 병을 앓는 사람들이 모여 살아 온 질병은 무엇일까요?",
+    "answer": "한센병",
+    "also": [
+     "나병",
+     "한센씨병"
+    ],
+    "hint": "원인균을 숙주 조직 밖에서 기를 수 없어 생쥐나 아르마딜로 같은 실험동물을 이용합니다.",
+    "explain": "다미앵 신부는 1873년부터 하와이 몰로카이섬에서 환자들을 돌보았습니다. 자신도 이 병에 걸려 1889년 숨졌습니다."
+   },
+   "answerScope": {
+    "kind": "감염병 이름",
+    "mustDistinguish": [
+     "당뇨성 신경병증 등 감각이 무뎌지는 다른 병 — 소록도로 가른다"
+    ],
+    "finalAnswers": [
+     "한센병",
+     "나병",
+     "한센씨병",
+     "문둥병"
+    ]
+   },
+   "purpose": "이 답을 알면 소록도와 다미앵 신부 이야기를 들을 때 어떤 병을 둘러싼 일인지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "신경 끝을 공격해 통증을 못 느낌 · 소록도"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "다미앵 신부가 1873년부터 몰로카이에서 돌봄 · 본인도 걸려 1889년 숨짐"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "원인균을 숙주 조직 밖에서 기를 수 없어 생쥐나 아르마딜로 같은 실험동물을 이용합니다.",
+     "why": "배양법은 전문 지식",
+     "direction": "눈에 보이는 모습: 병이 많이 진행되면 눈썹과 속눈썹이 빠지기도 한다(F1). 진행된 경우라는 울타리를 지킨다",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "병이 많이 진행되면 눈썹과 속눈썹이 빠지는 일이 있다",
+     "scope": {
+      "who": "일부 환자",
+      "limit": "진행된 병 — 모든 환자가 아니다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Leprosy&action=raw",
+     "quote": "Loss of eyebrows and lashes can be seen in advanced disease."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "한센",
+     "나병",
+     "문둥",
+     "癩",
+     "leprosy",
+     "Hansen"
+    ],
+    "paraphrase": [
+     "원인균을 발견한 노르웨이 의사의 이름을 딴 병 — 이름 유래 풀이",
+     "천형이라 부르던 병 이름의 옛말 풀이"
+    ],
+    "claims": [
+     "살이나 손발이 저절로 떨어져 나간다",
+     "접촉만으로 쉽게 옮는다"
+    ]
+   },
+   "short": [
+    "둘째 직접 단서는 못 찾음(한하운 문서에서 확인 실패)"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 5993,
+   "hash": "e2b4c735e1a36dc6",
+   "grade": 3,
+   "path": "기술·의학 > 의학·건강 상식 > 질병",
+   "original": {
+    "question": "흰쌀 위주 식사가 위험 요인으로 꼽히며, 티아민이라고도 하는 비타민 B1이 부족해서 생기는 병은 무엇일까요?",
+    "answer": "각기병",
+    "also": [
+     "각기"
+    ],
+    "hint": "일본 해군 군의관 다카기 가네히로가 예방법을 찾았지만, 육군은 감염병으로 믿어 대책을 거부했습니다.",
+    "explain": "1897년 에이크만은 닭에게 도정하지 않은 쌀을 먹이면 이 병을 막는다는 실험을 발표했습니다. 1929년 홉킨스와 함께 노벨 생리의학상을 받았습니다."
+   },
+   "answerScope": {
+    "kind": "결핍증 이름",
+    "mustDistinguish": [
+     "괴혈병(비타민 C) · 펠라그라(나이아신) — 비타민 B1 로 가른다"
+    ],
+    "finalAnswers": [
+     "각기병",
+     "각기",
+     "베리베리",
+     "각기병증"
+    ]
+   },
+   "purpose": "이 답을 알면 흰쌀만 먹던 시절의 병과 옛 건강검진의 무릎 두드리기를 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "흰쌀 위주 식사 · 비타민 B1(티아민) 부족"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "에이크만의 닭 실험 · 1929년 홉킨스와 노벨상"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "일본 해군 군의관 다카기 가네히로가 예방법을 찾았지만, 육군은 감염병으로 믿어 대책을 거부했습니다.",
+     "why": "해군·육군 일화는 이어지지 않음",
+     "direction": "고무망치로 무릎 아래를 쳐 반사를 보던 검사(F1)를 중심으로, 걷기 힘들어지는 증상(F2)을 보탠다",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "일본에서 이 병이 많던 1960년대 무렵까지 무릎 힘줄 반사 검사가 건강검진 필수 항목이었다",
+     "scope": {
+      "who": "일본의 건강검진",
+      "limit": "일본 · 1960년대 무렵까지"
+     },
+     "certainty": "fact",
+     "causal": "이 병이 많던 때라고 문서가 함께 말함",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "걷기가 힘들어질 수 있다",
+     "scope": {
+      "who": "티아민 결핍 환자",
+      "limit": "증상 가운데 하나"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "힘줄 반사가 사라질 수 있다",
+     "scope": {
+      "who": "티아민 결핍 환자",
+      "limit": "증상 가운데 하나"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ja.wikipedia.org/wiki/脚気",
+     "quote": "なお、膝蓋腱反射を確認する検査は、日本で脚気の多発していた1960年代頃までは、日本における 健康診断 の必須項目であった。"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Thiamine_deficiency&action=raw",
+     "quote": "Difficulty with walking"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Thiamine_deficiency&action=raw",
+     "quote": "Loss of tendon reflexes"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "각기",
+     "베리베리",
+     "beriberi",
+     "脚気"
+    ],
+    "paraphrase": [
+     "다리 기운 병",
+     "\"나는 못 해\"라는 뜻의 말에서 온 이름"
+    ],
+    "claims": [
+     "한국에서도 무릎 검사가 필수였다"
+    ]
+   },
+   "short": [
+    "무릎 검사는 일본 기준 — 한국 학교·검진 관행은 확인 안 함"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 6214,
+   "hash": "f8e6f2a100cdc5c8",
+   "grade": 2,
+   "path": "기술·의학 > 컴퓨터·인터넷 > 정보 보안",
+   "original": {
+    "question": "허가 없이 컴퓨터 시스템에 들어가는 사람을 흔히 가리키며 뛰어난 프로그래머라는 뜻도 있는 말은 무엇일까요?",
+    "answer": "해커",
+    "also": [],
+    "hint": "MIT의 모형 철도 동아리 은어가 초기 컴퓨터 문화로 이어진 역사와 관련이 있습니다.",
+    "explain": "1963년 MIT 학생 신문은 전화망을 건드리는 사람을 이 말로 불렀습니다. 당시에도 부정적인 뜻으로 쓰였습니다."
+   },
+   "answerScope": {
+    "kind": "사람을 가리키는 말",
+    "mustDistinguish": [
+     "크래커 — 흔히 쓰는 말이며 뛰어난 프로그래머 뜻도 있다는 점으로 가른다"
+    ],
+    "finalAnswers": [
+     "해커"
+    ]
+   },
+   "purpose": "이 답을 알면 보안 뉴스에서 좋은 뜻과 나쁜 뜻을 가려 들을 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "허가 없이 시스템에 들어가는 사람 · 뛰어난 프로그래머라는 뜻"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1963년 MIT 학생 신문의 전화망 사용 · 당시에도 부정적"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "MIT의 모형 철도 동아리 은어가 초기 컴퓨터 문화로 이어진 역사와 관련이 있습니다.",
+     "why": "동아리 은어 유래는 이어지지 않음",
+     "direction": "착한 편은 \"화이트 해트(흰 모자)\"라 부른다는 함께 쓰는 말(F1). 화이트 뒤에 답 낱말을 붙이지 않는다",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "보안 시험과 불법 행위 방지처럼 선한 목적으로 일하는 사람을 화이트 해트(흰 모자)라 부른다",
+     "scope": {
+      "who": "컴퓨터 은어",
+      "limit": "1990년부터 사전에 기록된 말"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=White_hat_(computer_security)&action=raw",
+     "quote": "defining it as a person who engages in computer hacking for benign or altruistic purposes, especially to test security systems and prevent illegal acts."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "해커",
+     "해킹",
+     "hack"
+    ],
+    "paraphrase": [
+     "시스템을 뚫는 사람",
+     "컴퓨터 침입자"
+    ],
+    "claims": [
+     "흰 모자는 언제나 허가 없이도 합법이다"
+    ]
+   },
+   "short": [
+    "둘째 단서(검은 모자)는 인용 문장을 따로 안 챙김 — 흰 모자 하나로 쓴다"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 7100,
+   "hash": "b2a4cb29611ac88c",
+   "grade": 1,
+   "path": "기술·의학 > 자동차·교통 > 철도",
+   "original": {
+    "question": "지하철 승강장 끝에 세워 선로 진입을 막고, 열차가 서면 열차 문과 맞춰 열리는 칸막이 시설은 무엇일까요?",
+    "answer": "스크린도어",
+    "also": [
+     "안전문",
+     "승강장 안전문",
+     "플랫폼 스크린 도어"
+    ],
+    "hint": "완전히 밀폐한 형태는 냉난방 열의 이동을 막아 에너지도 아낍니다.",
+    "explain": "세계 첫 설치는 1961년 소련의 지금 상트페테르부르크 지하철이었습니다. 국내에서는 2002년 2월 인천역에 실험 목적으로 처음 설치했습니다."
+   },
+   "answerScope": {
+    "kind": "승강장 시설 이름",
+    "mustDistinguish": [
+     "난간·안전 펜스 — 열차 문에 맞춰 열리는지로 가른다"
+    ],
+    "finalAnswers": [
+     "스크린도어",
+     "안전문",
+     "승강장 안전문",
+     "플랫폼 스크린 도어",
+     "PSD"
+    ]
+   },
+   "purpose": "이 답을 알면 지하철 승강장 사고와 안전 대책 뉴스를 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "승강장 끝 칸막이 · 선로 진입 차단 · 열차 문과 맞춰 열림"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1961년 상트페테르부르크 첫 설치 · 2002년 인천역 시범"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "완전히 밀폐한 형태는 냉난방 열의 이동을 막아 에너지도 아낍니다.",
+     "why": "냉난방 절약은 이름을 떠올리게 하지 않음",
+     "direction": "눈에 보이는 모습: 승객이 마주 보는 벽면에 광고를 붙이기도 한다(F1). 보조로 2016년 구의역에서 이 설비를 혼자 수리하던 노동자가 숨진 사고(F2)를 담담하게 쓸 수 있다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "수도권 전철에서는 설치·유지 비용을 대려고 승객이 보는 벽면에 광고를 붙이기도 했다",
+     "scope": {
+      "who": "수도권 전철",
+      "limit": "과거에 그렇게 하기도 했다 — 모든 역이 아니다"
+     },
+     "certainty": "fact",
+     "causal": "설치·유지 보수 비용을 충당하기 위해",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "2016년 5월 28일 서울 2호선 구의역에서 이 설비를 혼자 수리하던 외주업체 직원이 열차에 치여 숨졌다",
+     "scope": {
+      "who": "구의역 사고",
+      "limit": "2016년 한 사건"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8A%A4%ED%81%AC%EB%A6%B0%EB%8F%84%EC%96%B4&action=raw",
+     "quote": "대한민국 [[수도권 전철]]에서 스크린도어 설치 및 유지 보수 비용을 충당하기 위해 승객이 보는 벽면에 광고를 설치하기도 하였으나"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B5%AC%EC%9D%98%EC%97%AD_%EC%8A%A4%ED%81%AC%EB%A6%B0%EB%8F%84%EC%96%B4_%EC%82%AC%EB%A7%9D_%EC%82%AC%EA%B3%A0&action=raw",
+     "quote": "'''구의역 스크린도어 사망 사고'''(九宜驛-死亡事故)는 [[2016년]] [[5월 28일]] [[서울 지하철 2호선]] [[구의역]] 내선순환 승강장에서 [[스크린도어]]를 혼자 수리하던 외주업체 직원"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "스크린",
+     "도어",
+     "안전문",
+     "PSD",
+     "screen"
+    ],
+    "paraphrase": [
+     "승강장의 안전을 위한 문",
+     "유리로 된 문"
+    ],
+    "claims": [
+     "모든 역에 광고가 붙어 있다"
+    ]
+   },
+   "short": [
+    "\"서울 지하철 유리문의 시\" 단서는 문서를 못 열어 뺌"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 1790,
+   "hash": "e9ce633a39135656",
+   "grade": 2,
+   "path": "기술·의학 > 의학·건강 상식 > 질병",
+   "original": {
+    "question": "암세포가 원래 종양이 생긴 자리를 떠나 혈액이나 림프계 등을 통해 다른 부위로 옮겨 가는 것을 무엇이라고 할까요?",
+    "answer": "전이",
+    "also": [
+     "암 전이"
+    ],
+    "hint": "허파·간·뇌·뼈가 흔히 퍼져 가는 곳입니다.",
+    "explain": "유방암이 허파로 옮겨 가도 새 종양을 이루는 것은 허파 세포가 아니라 비정상적인 유방 세포입니다."
+   },
+   "answerScope": {
+    "kind": "암의 진행 현상 이름",
+    "mustDistinguish": [
+     "재발 · 침윤 — 떨어진 다른 부위로 옮겨 가는지로 가른다"
+    ],
+    "finalAnswers": [
+     "전이",
+     "암 전이"
+    ]
+   },
+   "purpose": "이 답을 알면 암 진단 설명에서 병기와 치료 방향을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "암세포가 원래 자리를 떠나 혈액·림프로 다른 부위로 옮겨 감"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "유방암이 허파에 가도 새 종양은 유방 세포"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "허파·간·뇌·뼈가 흔히 퍼져 가는 곳입니다.",
+     "why": "장기 나열은 질문을 되풀이",
+     "direction": "병기 견줌: 4기 암은 흔히 이 현상이 일어난 상태(F1). \"퍼졌다\"·\"옮겨\"는 쓰지 않는다",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "암 병기 4기는 흔히 이 현상이 일어난 상태를 말한다",
+     "scope": {
+      "who": "암 병기",
+      "limit": "흔히 — 4기가 곧 이것이라는 뜻은 아니다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Cancer_staging&action=raw",
+     "quote": "'''Stage IV''': cancers have often [[metastasized]], or spread to other organs or throughout the body."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "전이",
+     "metastasis",
+     "M0",
+     "M1"
+    ],
+    "paraphrase": [
+     "암이 다른 곳으로 퍼짐",
+     "원발 부위를 벗어남"
+    ],
+    "claims": [
+     "4기는 모두 완치할 수 없다"
+    ]
+   },
+   "short": [
+    "한쪽 눈만 흠 — 원문을 두어도 되는 칸",
+    "심리학·물리의 같은 낱말 뜻은 확인하지 않아 재료로 안 넘김"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 10152,
+   "hash": "21ae5dd6bb9ea6c8",
+   "grade": 3,
+   "path": "기술·의학 > 발명·발견 > 20세기 이후 발명",
+   "original": {
+    "question": "환자가 큰 원통 안에 누운 채로 호흡을 돕는 의료 장치는 무엇일까요?",
+    "answer": "철의 폐",
+    "also": [
+     "철폐",
+     "철제 폐",
+     "음압 인공호흡기",
+     "아이언 렁"
+    ],
+    "hint": "처음 널리 쓰인 형태는 1928년에 개발됐습니다.",
+    "explain": "소아마비가 크게 유행한 1940~1950년대에는 병동에 철의 폐가 줄지어 놓였습니다. 소아마비로 호흡을 돕는 근육인 횡격막이 마비된 환자는 대개 그 안에서 2주가량 회복을 기다렸습니다."
+   },
+   "answerScope": {
+    "kind": "의료 장치 이름",
+    "mustDistinguish": [
+     "기도에 공기를 밀어 넣는 인공호흡기 — 원통 밖에 머리, 바깥 기압 방식으로 가른다"
+    ],
+    "finalAnswers": [
+     "철의 폐",
+     "철폐",
+     "철제 폐",
+     "음압 인공호흡기",
+     "아이언 렁"
+    ]
+   },
+   "purpose": "이 답을 알면 옛 호흡 마비 환자가 어떻게 숨을 쉬었는지 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "question"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "1940~1950년대 소아마비 유행 때 병동에 줄지어 · 횡격막 마비 환자가 2주가량 그 안에서 회복"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "voice",
+     "text": "환자가 큰 원통 안에 누운 채로 호흡을 돕는",
+     "why": "환자가 돕는 것으로 읽힘",
+     "direction": "주어를 장치로: 머리만 밖에 내놓고 원통에 누운 환자가 숨쉬도록 안의 기압을 바꿔 돕는 장치(F1,F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "처음 널리 쓰인 형태는 1928년에 개발됐습니다.",
+     "why": "연도는 이어지지 않음",
+     "direction": "이 장치에서 약 72년을 지낸 폴 알렉산더(F3). 병명은 해설 몫이라 쓰지 않는다",
+     "uses": [
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "환자는 머리를 원통 밖에 내놓고 몸은 밀폐된 원통 안에 둔다",
+     "scope": {
+      "who": "이 장치의 일반 형태",
+      "limit": "방 크기 형태도 머리는 밖"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "원통 안 기압을 바꿔 가슴을 부풀게 하고 다시 줄어들게 한다",
+     "scope": {
+      "who": "이 장치의 작동",
+      "limit": "원리"
+     },
+     "certainty": "fact",
+     "causal": "원통 안 기압 변화로 가슴이 부풀고 줄어든다",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "폴 알렉산더는 이 장치에서 거의 72년을 지내 가장 오래 쓴 사람으로 인정받았다",
+     "scope": {
+      "who": "폴 알렉산더 한 사람",
+      "limit": "거의 72년 — 2024년 숨짐"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Iron_lung&action=raw",
+     "quote": "The patient's head is exposed outside the cylinder, while the body is sealed inside."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Iron_lung&action=raw",
+     "quote": "The diaphragm (yellow) mechanically extends and retracts, varying the air pressure in the cylinder, causing the patient’s chest to expand (inhaling, top) and contract (exhaling, bottom)."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Paul_Alexander_(polio_survivor)&action=raw",
+     "quote": "he spent the remainder his life in an [[iron lung]], and is recognized as the person to have spent the longest period of time occupying one at almost 72 years."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "철",
+     "폐",
+     "아이언",
+     "렁",
+     "음압",
+     "iron",
+     "lung"
+    ],
+    "paraphrase": [
+     "쇠로 만든 허파",
+     "쇳덩어리 숨통"
+    ],
+    "claims": [
+     "알렉산더가 72년 내내 한 번도 밖에 나오지 못했다"
+    ]
+   },
+   "short": [
+    "F3 를 쓸 때 \"갇혀만 지냈다\"고 하지 않는다 — 혀인두 호흡으로 잠시 나오기도 했다"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 6775,
+   "hash": "91acb6a7b6e809bc",
+   "grade": 2,
+   "path": "기술·의학 > 자동차·교통 > 철도",
+   "original": {
+    "question": "프랑스 국영 철도 SNCF의 고속 열차로, 한국의 초기 KTX가 바탕으로 삼은 열차는 무엇일까요?",
+    "answer": "TGV",
+    "also": [
+     "테제베",
+     "티지브이",
+     "티지비"
+    ],
+    "hint": "1981년 파리~리옹 구간에서 일반 운행을 시작했습니다.",
+    "explain": "처음에는 가스 터빈으로 달릴 계획이었습니다. 하지만 1973년 에너지 위기로 기름값이 오르자 경제성을 고려해 전차선의 전기를 쓰는 방식으로 바꿨습니다."
+   },
+   "answerScope": {
+    "kind": "고속 열차 이름",
+    "mustDistinguish": [
+     "신칸센 · ICE · KTX — 프랑스 SNCF 열차로 가른다"
+    ],
+    "finalAnswers": [
+     "TGV",
+     "테제베",
+     "티지브이",
+     "티지비",
+     "떼제베"
+    ]
+   },
+   "purpose": "이 답을 알면 KTX 가 어느 나라 기술을 바탕으로 했는지와 고속철 속도 기록을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "SNCF 고속 열차 · 초기 KTX 의 바탕"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "가스 터빈 계획 · 1973 에너지 위기로 전기 방식"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "1981년 파리~리옹 구간에서 일반 운행을 시작했습니다.",
+     "why": "연도·구간은 이어지지 않음",
+     "direction": "2007년 시험 주행에서 시속 574.8km, 바퀴 달린 열차 세계 최고 기록(F1). 시험 주행이라는 울타리를 지킨다",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "개조한 이 열차가 2007년 4월 3일 시험 주행에서 시속 574.8km로 바퀴식 열차 세계 최고 속도를 세웠다",
+     "scope": {
+      "who": "특별히 개조한 시험 편성",
+      "limit": "시험 주행 — 영업 속도가 아니다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=TGV&action=raw",
+     "quote": "set the world record for the fastest wheeled train, reaching {{convert|574.8|km/h|abbr=on}} during a test run on 3 April 2007."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "TGV",
+     "테제베",
+     "떼제베",
+     "티지브이",
+     "티지비"
+    ],
+    "paraphrase": [
+     "매우 빠른 큰 속도의 열차라는 프랑스어 이름 풀이"
+    ],
+    "claims": [
+     "영업 운행에서 시속 574.8km로 달린다",
+     "현재 모든 열차 가운데 가장 빠르다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6774,
+   "hash": "b03309913df9f879",
+   "grade": 2,
+   "path": "기술·의학 > 자동차·교통 > 철도",
+   "original": {
+    "question": "2004년 KTX가 등장하기 전까지 우리나라 최고 등급이었던 특급 열차는 무엇일까요?",
+    "answer": "새마을호",
+    "also": [
+     "새마을열차"
+    ],
+    "hint": "첫 운행 때는 싸롱이라는 이름의 식당차가 달렸습니다.",
+    "explain": "1969년 관광호로 출발해 1974년 지금 이름을 얻었습니다. 구형 열차는 2018년 운행을 마쳤고 ITX-새마을이 뒤를 이었습니다."
+   },
+   "answerScope": {
+    "kind": "열차 등급 이름",
+    "mustDistinguish": [
+     "무궁화호 · 통일호 — KTX 전 최고 등급인지로 가른다"
+    ],
+    "finalAnswers": [
+     "새마을호",
+     "새마을열차"
+    ]
+   },
+   "purpose": "이 답을 알면 KTX 이전 한국 열차 등급을 이해하고 옛 여행 이야기를 알아들을 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "2004년 KTX 전까지 최고 등급 특급"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1969 관광호 · 1974 개명 · 2018 구형 종료 · ITX-새마을"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "첫 운행 때는 싸롱이라는 이름의 식당차가 달렸습니다.",
+     "why": "식당차 이름은 이어지지 않고 확인도 한 갈래",
+     "direction": "등급 견줌: 무궁화호보다 윗급(F1). 식당차 연결 여부 차이는 덧붙여도 된다",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "무궁화호는 이 열차보다 급이 낮아 식당차를 모든 편성에 연결하지 못했다",
+     "scope": {
+      "who": "무궁화호와 이 열차의 견줌",
+      "limit": "과거 등급 체계"
+     },
+     "certainty": "fact",
+     "causal": "급이 낮은 열차라 식당차를 모든 편성에 연결하지 못함",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%AC%B4%EA%B6%81%ED%99%94%ED%98%B8&action=raw",
+     "quote": "무궁화호의 경우 [[새마을호]]보다는 급이 낮은 열차로, 식당차를 모든 편성에 연결하지 못하였다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "새마을",
+     "ITX",
+     "관광호"
+    ],
+    "paraphrase": [
+     "1970년대 농촌 운동과 같은 이름",
+     "잘살아 보자는 운동에서 따온 이름"
+    ],
+    "claims": [
+     "싸롱 식당차를 확정 사실로 쓰기",
+     "이름이 새마을운동에서 왔다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 8714,
+   "hash": "64eac50fb71e1b9b",
+   "grade": 3,
+   "path": "기술·의학 > 자동차·교통 > 도로·교통 체계",
+   "original": {
+    "question": "도로 표지에 쓰이는 돌출형 반사 장치 가운데 영국의 사업가 퍼시 쇼가 발명한 것은 무엇일까요?",
+    "answer": "캣츠아이",
+    "also": [
+     "고양이 눈",
+     "캣아이"
+    ],
+    "hint": "안개가 끼었을 때 특히 유용한 장치입니다.",
+    "explain": "퍼시 쇼가 이 장치에 붙인 이름은 고양이 눈이 빛을 되돌려 반짝이는 모습에서 왔습니다. 장치의 반사판이 도로 아래로 눌리면 고정된 고무가 표면을 닦아 줍니다."
+   },
+   "answerScope": {
+    "kind": "도로 반사 장치 이름",
+    "mustDistinguish": [
+     "일반 도로 표지병 · 델리네이터 — 퍼시 쇼 발명과 눌리며 닦이는 반사식으로 가른다"
+    ],
+    "finalAnswers": [
+     "캣츠아이",
+     "고양이 눈",
+     "캣아이",
+     "고양이 눈 표지병"
+    ]
+   },
+   "purpose": "이 답을 알면 밤길 차선이 반짝이는 까닭을 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "이름의 유래(짐승 눈의 반짝임) · 눌리면 고무가 표면을 닦음"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q1",
+     "text": "영국의 사업가 퍼시 쇼가 발명한 것",
+     "why": "무엇을 하는 장치인지 없음",
+     "direction": "다가오는 차의 불빛을 받으면 잘 보이게 되는 도로용 안전 설비(F1)라는 특징을 넣는다",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "안개가 끼었을 때 특히 유용한 장치입니다.",
+     "why": "다른 반사 장치에도 맞음",
+     "direction": "영국식으로 색이 뜻을 가진다 — 빨강·노랑(호박색) 불빛은 넘지 말아야 할 선(F2), 뉴질랜드는 도로 가운데 흰색·노란색(F3)",
+     "uses": [
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "다가오는 차의 불빛을 받으면 표지로 또렷이 보이는 도로용 역반사 안전장치다",
+     "scope": {
+      "who": "도로 표시 장치",
+      "limit": "일반"
+     },
+     "certainty": "fact",
+     "causal": "차 불빛을 되돌려 보임",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "호박색과 빨간색 불빛의 것은 평소 넘지 말아야 하는 선을 뜻한다",
+     "scope": {
+      "who": "영국식 색 구분",
+      "limit": "문서가 설명하는 도로의 경우"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "뉴질랜드는 도로 가운데를 따라 흰색이나 노란색의 것을 놓는다",
+     "scope": {
+      "who": "뉴질랜드",
+      "limit": "한 나라의 배치"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Cat's_eye_(road)&action=raw",
+     "quote": "The cat's eye, when illuminated by the lights of an approaching car, becomes very visible as a marker."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Cat's_eye_(road)&action=raw",
+     "quote": "Amber and red cat's eyes denote lines that should not be crossed under normal circumstances."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Cat's_eye_(road)&action=raw",
+     "quote": "The colour pattern on New Zealand roads is white or yellow cat's eyes along the centre of the road"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "캣",
+     "고양이",
+     "cat"
+    ],
+    "paraphrase": [
+     "밤에 눈이 빛나는 동물 이름을 딴 장치",
+     "야옹이의 눈처럼"
+    ],
+    "claims": [
+     "전기로 스스로 빛난다",
+     "한국 도로도 같은 색 규칙이다"
+    ]
+   },
+   "short": [
+    "한국 도로의 색 규칙은 확인 안 함"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 891,
+   "hash": "d34dd4e3d39ae50b",
+   "grade": 3,
+   "path": "기술·의학 > 컴퓨터·인터넷 > 정보 보안",
+   "original": {
+    "question": "개발자도 알지 못해 아직 막을 수 없는 상태에서 공격에 악용될 수 있는 보안 취약점을 무엇이라 할까요?",
+    "answer": "제로데이",
+    "also": [
+     "제로데이 취약점",
+     "제로데이 공격"
+    ],
+    "hint": "보도에 따르면 이란의 원심분리기를 망가뜨린 스턱스넷은 이런 결함 네 개를 이용했습니다.",
+    "explain": "원래는 소프트웨어가 공개된 지 며칠째인지를 가리키던 말로, 공개 전 개발자 컴퓨터에서 빼낸 소프트웨어에도 이 이름을 붙였습니다."
+   },
+   "answerScope": {
+    "kind": "보안 용어",
+    "mustDistinguish": [
+     "일반 취약점 · 랜섬웨어 — 대응 전(패치 전) 상태로 가른다"
+    ],
+    "finalAnswers": [
+     "제로데이",
+     "제로데이 취약점",
+     "zero-day",
+     "0-day"
+    ]
+   },
+   "purpose": "이 답을 알면 긴급 보안 업데이트 뉴스를 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "개발자도 몰라 막을 수 없는 상태의 악용 가능 취약점"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "원래 공개 후 날수를 가리키던 말 · 공개 전 빼낸 소프트웨어 이름"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "보도에 따르면 이란의 원심분리기를 망가뜨린 스턱스넷은 이런 결함 네 개를 이용했습니다.",
+     "why": "스턱스넷 일화는 이어지지 않음",
+     "direction": "이런 결함을 정부·정보기관이 사들이고 팔리는 시장이 있다는 장면(F1,F2). 날수·숫자는 말하지 않는다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "정부나 정보기관이 이런 결함을 사들여 공격에 쓰거나 쌓아 두거나 업체에 알리기도 한다",
+     "scope": {
+      "who": "정부·정보기관",
+      "limit": "그럴 수 있다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "2015년에는 정부·범죄 쪽 거래 시장이 선의의 시장보다 적어도 10배 크다고 추정됐다",
+     "scope": {
+      "who": "결함 거래 시장",
+      "limit": "2015년 추정"
+     },
+     "certainty": "estimate",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Zero-day_vulnerability&action=raw",
+     "quote": "Government or intelligence agencies buy zero-days and may use it in an attack, stockpile the vulnerability, or notify the vendor."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Zero-day_vulnerability&action=raw",
+     "quote": "In 2015, the markets for government and crime were estimated at least ten times larger than the white market."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "제로",
+     "데이",
+     "zero",
+     "0-day"
+    ],
+    "paraphrase": [
+     "대응할 시간이 하루도 없다",
+     "영 일째",
+     "패치까지 0일"
+    ],
+    "claims": [
+     "거래가 모두 불법이다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 13984,
+   "hash": "871d4cd89586d2c2",
+   "grade": 2,
+   "path": "기술·의학 > 자동차·교통 > 도로·교통 체계",
+   "original": {
+    "question": "도로와 철로를 따라 목적지까지의 거리를 숫자로 적어 놓은 표지를 무엇이라고 할까요?",
+    "answer": "이정표",
+    "also": [
+     "마일스톤",
+     "거리표"
+    ],
+    "hint": "역사의 흐름을 바꾼 사건을 두고 ‘역사에 새로운 ○○○를 세웠다’고도 합니다.",
+    "explain": "로마 제국은 도로 곳곳에 이정표를 세웠습니다. 그런데 거리나 지명 없이 황제 이름만 새긴 것도 많았죠. 조선에서는 나무를 이정표 삼아 오리나무는 5리마다, 시무나무는 10리마다 심었다는 이야기가 있습니다."
+   },
+   "answerScope": {
+    "kind": "거리 표지 이름",
+    "mustDistinguish": [
+     "방향 표지판 — 거리를 숫자로 적는지로 가른다"
+    ],
+    "finalAnswers": [
+     "이정표",
+     "마일스톤",
+     "거리표",
+     "도정표"
+    ]
+   },
+   "purpose": "이 답을 알면 길가 거리 표지의 역사와 나무 이름 이야기를 이해할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "도로·철로의 거리를 숫자로 적은 표지"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "역사에 새로운 ○○○를 세웠다는 말"
+    }
+   ],
+   "protectedText": [
+    "로마 제국은 도로 곳곳에 이정표를 세웠습니다.",
+    "그런데 거리나 지명 없이 황제 이름만 새긴 것도 많았죠."
+   ],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "사실",
+     "text": "시무나무는 10리마다",
+     "why": "문서는 20리",
+     "direction": "셋째 문장만 고친다: 오리나무 5리(F2), 시무나무 20리(F1), \"이야기가 있습니다\" 말끝 유지",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "시무나무는 20리마다 심었다는 길라잡이 나무 이야기가 있다",
+     "scope": {
+      "who": "시무나무",
+      "limit": "조선 이야기로 전함"
+     },
+     "certainty": "legend",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "오리나무는 옛날 5리마다 심어 이정표 노릇을 했다고 전한다",
+     "scope": {
+      "who": "오리나무",
+      "limit": "전해지는 이야기"
+     },
+     "certainty": "legend",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/wiki/시무나무",
+     "quote": "시무나무는 스무 리(20리)마다 심었던 길라잡이 나무이다."
+    },
+    {
+     "id": "S2",
+     "url": "https://www.khan.co.kr/article/200008201701461",
+     "quote": "오리나무는 옛날 5리마다 심어 이정표 역할을 했으며"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "이정표",
+     "마일스톤",
+     "거리표",
+     "도정표"
+    ],
+    "paraphrase": [
+     "거리를 알려 주는 푯말"
+    ],
+    "claims": [
+     "나무 이름이 거리에서 왔다고 확정하기"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 13985,
+   "hash": "b3e9a5234b505391",
+   "grade": 2,
+   "path": "기술·의학 > 의학·건강 상식 > 질병",
+   "original": {
+    "question": "입안에 코플릭 반점이라는 작은 흰 점이 생기기도 하고 발진이 보통 얼굴부터 온몸으로 퍼지는 전염병은 무엇일까요?",
+    "answer": "홍역",
+    "also": [],
+    "hint": "한 번 앓으면 다시 걸리는 일은 드물지만 다른 병에 대해 쌓아 둔 면역은 오히려 약해질 수 있습니다.",
+    "explain": "홍역 바이러스는 몸이 전에 만난 다른 병원체에 대한 기억까지 지울 수 있습니다. 항체를 만드는 세포를 죽여서 이미 갖고 있던 면역을 약하게 만들기 때문입니다."
+   },
+   "answerScope": {
+    "kind": "감염병 이름",
+    "mustDistinguish": [
+     "수두 · 풍진 · 성홍열 — 코플릭 반점으로 가른다"
+    ],
+    "finalAnswers": [
+     "홍역",
+     "홍진",
+     "마진"
+    ]
+   },
+   "purpose": "이 답을 알면 아이 예방접종 표를 보고 왜 이 병 백신을 맞는지 이해할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "hint",
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "코플릭 반점 · 발진이 얼굴부터 온몸으로"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "한 번 앓으면 다시 걸리는 일은 드물지만 다른 병에 대해 쌓아 둔 면역은 오히려 약해질 수 있습니다.",
+     "why": "다시 안 걸리는 병은 여럿",
+     "direction": "볼거리·풍진과 함께 한 번에 맞는 예방주사가 있는 병(F1)",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E2",
+     "text": "홍역 바이러스는 몸이 전에 만난 다른 병원체에 대한 기억까지 지울 수 있습니다. 항체를 만드는 세포를 죽여서 이미 갖고 있던 면역을 약하게 만들기 때문입니다.",
+     "why": "힌트의 \"면역이 약해진다\"를 되풀이",
+     "direction": "힌트를 F1 로 바꾸면 되풀이가 풀려 원문 해설을 그대로 두어도 된다. 다시 쓴다면 공기로 퍼져 잘 옮는다는 점(F2)",
+     "uses": [
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "볼거리·풍진과 묶은 혼합 백신으로 아이에게 접종하는 것이 일반적으로 권장된다",
+     "scope": {
+      "who": "어린이 예방접종",
+      "limit": "이 병을 없앤 지역에서의 권고 설명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "기침·재채기를 통해 공기로 퍼져 사람에서 사람으로 쉽게 옮는다",
+     "scope": {
+      "who": "이 병",
+      "limit": "전파 방식"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Measles&action=raw",
+     "quote": "In places where measles is eliminated, it is generally recommended that children be immunized against measles using the [[MMR vaccine]] (measles, [[mumps]], and [[rubella]])"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Measles&action=raw",
+     "quote": "Measles is an [[airborne disease]] which [[Human-to-human transmission|spreads easily from one person to the next]] through the [[cough]]s and [[sneeze]]s of infected people."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "홍역",
+     "홍진",
+     "마진",
+     "measles",
+     "MMR"
+    ],
+    "paraphrase": [
+     "붉은 돌림병",
+     "온몸에 붉은 좁쌀이 돋는 돌림병"
+    ],
+    "claims": [
+     "한 번 맞으면 평생 안전하다"
+    ]
+   },
+   "short": [
+    "\"홍역을 치르다\" 관용구는 사전 원문을 못 열어 재료로 안 넘김",
+    "explain 은 한쪽 눈만 흠 — 힌트를 바꾸면 원문 유지가 좋다"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 9987,
+   "hash": "006d82a2410c6e5e",
+   "grade": 3,
+   "path": "문화·예술 > 건축 > 한국 건축",
+   "original": {
+    "question": "통일신라 문무왕 때 궁 안에 연못을 파고 인공으로 산을 쌓아 새와 짐승을 길렀다고 기록된 경주의 유적은 무엇일까요?",
+    "answer": "동궁과 월지",
+    "also": [
+     "경주 동궁과 월지",
+     "안압지",
+     "월지"
+    ],
+    "hint": "연못 서쪽에 있었던 임해전에서는 귀빈을 맞거나 큰 연회를 열었습니다.",
+    "explain": "신라의 마지막 왕 경순왕은 이곳에서 고려 태조 왕건을 맞아 잔치를 열었습니다. 후대인 조선의 기록에서는 이곳의 연못을 ‘안압지’라고 불렀습니다."
+   },
+   "answerScope": {
+    "kind": "신라 궁원 유적 이름",
+    "mustDistinguish": [
+     "첨성대 · 월성 · 포석정 — 문무왕 때 판 연못으로 가른다"
+    ],
+    "finalAnswers": [
+     "동궁과 월지",
+     "경주 동궁과 월지",
+     "안압지",
+     "월지",
+     "경주 안압지"
+    ]
+   },
+   "purpose": "이 답을 알면 경주 여행에서 야경 명소와 그곳 출토 유물을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "문무왕 때 연못·인공 산 · 새와 짐승"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "경순왕이 왕건을 맞아 잔치 · 조선 기록의 연못 이름"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "연못 서쪽에 있었던 임해전에서는 귀빈을 맞거나 큰 연회를 열었습니다.",
+     "why": "임해전은 아는 사람만 이어짐",
+     "direction": "연못에서 나온 14면 주사위(F1) — 면에 적힌 벌칙에 \"술 마시고 소리 없이 춤추기\"(F2). 임해전 이야기는 빼거나 줄인다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "1975년 이곳에서 14면체 주사위(주령구)가 나왔다",
+     "scope": {
+      "who": "출토 유물 주령구",
+      "limit": "1975년 출토 · 진품은 보존 처리 중 불타고 복제품만 남음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "주사위 면의 벌칙 가운데 술 마신 뒤 소리 내지 않고 춤추기가 있다",
+     "scope": {
+      "who": "주령구의 한 면",
+      "limit": "벌칙 하나"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A3%BC%EB%A0%B9%EA%B5%AC&action=raw",
+     "quote": "'''주령구'''(酒令具)는 [[1975년]] [[동궁과 월지]]에서 출토된 [[정사각형]] 면 6개와 점추이 [[육각형]] 면 8개로 이루어진 14면체 [[주사위]]이다."
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A3%BC%EB%A0%B9%EA%B5%AC&action=raw",
+     "quote": "금성작무 (禁聲作舞)- 술 마신뒤 소리 내지 않고 춤 추기"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "동궁",
+     "월지",
+     "안압지",
+     "雁鴨",
+     "月池"
+    ],
+    "paraphrase": [
+     "기러기와 오리의 연못",
+     "달이 비치는 연못",
+     "태자가 살던 궁과 연못"
+    ],
+    "claims": [
+     "주령구 진품이 박물관에 전시돼 있다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 4251,
+   "hash": "e680c9eec2e538cb",
+   "grade": 3,
+   "path": "문화·예술 > 미술·화가 > 서양 회화",
+   "original": {
+    "question": "옷을 입은 두 남자와 벗은 여인의 점심 장면을 그려 1863년 낙선전에서 논란이 된 마네의 그림은 무엇일까요?",
+    "answer": "풀밭 위의 점심",
+    "also": [
+     "풀밭 위의 점심 식사",
+     "풀밭 위의 식사",
+     "풀밭 위의 오찬",
+     "풀밭에서의 점심"
+    ],
+    "hint": "현재 파리 오르세 미술관이 소장하고 있습니다.",
+    "explain": "인물 배치는 라파엘로의 잃어버린 그림을 새긴 판화 '파리스의 심판'에서 가져왔습니다. 처음 제목은 '목욕'이었습니다."
+   },
+   "answerScope": {
+    "kind": "회화 작품 이름",
+    "mustDistinguish": [
+     "올랭피아(마네) · 모네의 같은 제목 작품 — 마네와 낙선전 · 옷 입은 두 남자로 가른다"
+    ],
+    "finalAnswers": [
+     "풀밭 위의 점심",
+     "풀밭 위의 점심 식사",
+     "풀밭 위의 식사",
+     "풀밭 위의 오찬",
+     "풀밭에서의 점심"
+    ]
+   },
+   "purpose": "이 답을 알면 인상주의 앞뒤의 미술 이야기와 낙선전 논란을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "옷 입은 두 남자와 벗은 여인의 점심 장면 · 1863 낙선전 논란 · 마네"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "라파엘로 원작 판화에서 온 인물 배치 · 처음 제목"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "현재 파리 오르세 미술관이 소장하고 있습니다.",
+     "why": "소장처는 이어지지 않음",
+     "direction": "화면 속 모습: 앞에 벗어 둔 옷·과일 바구니·둥근 빵(F1), 뒤쪽 물가에서 몸을 굽힌 속옷 차림 여인(F2). 몸 닦는 동작을 가리키는 낱말은 쓰지 않는다(해설 몫)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "앞쪽에 여인이 벗은 옷, 과일 바구니, 둥근 빵이 놓여 있다",
+     "scope": {
+      "who": "그림 속 배치",
+      "limit": "화면 앞쪽"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "뒤쪽에는 얇게 입은 여인이 개울에 있고 앞 인물에 견주어 크기가 어긋난다",
+     "scope": {
+      "who": "그림 뒤쪽 인물",
+      "limit": "화면 배경"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Le_D%C3%A9jeuner_sur_l'herbe&action=raw",
+     "quote": "In front of them, the woman's clothes, a basket of fruit, and a round loaf of bread are displayed, as in a [[still life]]."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Le_D%C3%A9jeuner_sur_l'herbe&action=raw",
+     "quote": "In the background, out of scale in comparison with the figures in the foreground, a lightly clad woman bathes in a stream."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "풀밭",
+     "점심",
+     "식사",
+     "오찬",
+     "목욕"
+    ],
+    "paraphrase": [
+     "잔디 위 소풍",
+     "야외에서 먹는 낮밥"
+    ],
+    "claims": [
+     "그림 속 인물들이 음식을 먹고 있다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 5672,
+   "hash": "2bc7036ce9ff2402",
+   "grade": 1,
+   "path": "문화·예술 > 미술·화가 > 서양 회화",
+   "original": {
+    "question": "레오나르도 다빈치가 그린 루브르 박물관의 여인 초상화 가운데 수수께끼 같은 미소로 유명한 작품은 무엇일까요?",
+    "answer": "모나리자",
+    "also": [
+     "라 조콘다",
+     "라 지오콘다",
+     "모나리사"
+    ],
+    "hint": "1956년 돌에 맞아 왼쪽 팔꿈치 근처가 손상된 작품입니다.",
+    "explain": "1911년 루브르의 전직 유리공 페루자가 모나리자를 훔치자 경찰은 그림 속 여인의 얼굴을 담은 수배 전단까지 돌렸습니다. 루브르가 다시 문을 열었을 때는 그림이 걸려 있던 빈자리라도 보려고 수천 명이 몰려들었죠."
+   },
+   "answerScope": {
+    "kind": "회화 작품 이름",
+    "mustDistinguish": [
+     "흰 담비를 안은 여인 등 다빈치의 다른 초상 — 루브르와 미소로 가른다"
+    ],
+    "finalAnswers": [
+     "모나리자",
+     "라 조콘다",
+     "라 지오콘다",
+     "모나리사",
+     "조콘다"
+    ]
+   },
+   "purpose": "이 답을 알면 르네상스 초상화와 도난 사건 이야기를 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "다빈치 · 루브르 · 수수께끼 같은 미소"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1911년 루브르 전직 유리공의 도난 · 수배 전단 · 빈자리 구경"
+    }
+   ],
+   "protectedText": [
+    "1956년 돌에 맞아 왼쪽 팔꿈치 근처가 손상된 작품입니다."
+   ],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "1956년 돌에 맞아 왼쪽 팔꿈치 근처가 손상된 작품입니다.",
+     "why": "훼손 연도는 이어지지 않음",
+     "direction": "보호 문장은 그대로 두고 눈에 보이는 특징 \"눈썹이 또렷이 보이지 않는다\"(F1)를 앞에 보탠다",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이 그림 속 여인은 눈썹과 속눈썹이 또렷이 보이지 않는다",
+     "scope": {
+      "who": "현재 보이는 그림",
+      "limit": "바사리는 눈썹을 자세히 묘사 — 처음부터 없었다고 말하지 않는다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Mona_Lisa&action=raw",
+     "quote": "''Mona Lisa'' has no clearly visible eyebrows or eyelashes"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "모나리",
+     "모나 리",
+     "조콘다",
+     "Mona",
+     "Gioconda"
+    ],
+    "paraphrase": [
+     "피렌체 상인 조콘도의 아내 초상"
+    ],
+    "claims": [
+     "원래부터 눈썹을 그리지 않았다"
+    ]
+   },
+   "short": [
+    "보호 문장(힌트 전체)과 힌트 재작성 지시가 부딪침 — 보호 문장을 남기고 단서를 보태는 쪽으로 추천",
+    "눈썹 빠짐 단서는 5055(한센병)와 비슷하니 같은 판에 겹치지 않는지 확인"
+   ]
+  }
+ ]
+}
