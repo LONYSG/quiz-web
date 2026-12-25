@@ -1,0 +1,1264 @@
+{
+ "done": true,
+ "batch": "batch-016",
+ "cards": [
+  {
+   "id": 12644,
+   "original": {
+    "question": "차로 하나가 끝나는 곳까지 두 줄이 나란히 가다가 그 지점에서 한 대씩 번갈아 들어가는 방식은 무엇일까요?",
+    "hint": "운전자들이 끝까지 오는 차를 막으려고 두 차로에 걸쳐 달리기도 합니다.",
+    "explain": "지퍼 합류는 미국 노스캐롤라이나의 77번 주간고속도로에서 안내한 뒤 최대 정체 구간이 8마일에서 2마일로 줄었습니다."
+   },
+   "answers": [
+    "지퍼 합류",
+    "지퍼 방식 합류",
+    "지퍼식 합류",
+    "지퍼 병합",
+    "지퍼 머지",
+    "지퍼룰"
+   ],
+   "path": "기술·의학 > 자동차·교통 > 도로·교통 체계",
+   "state": "ready",
+   "pending": [],
+   "open": [],
+   "unverified": [],
+   "finalParts": {
+    "hint": {
+     "result": "need",
+     "why": "needHint · 독일 법 조문(F1)과 줄 길이 효과(F2)는 답의 가장자리라 이름을 떠올리게 하지 못한다. F1 은 잠근 질문의 '번갈아 들어가기'를 되풀이하고, F2 는 해설에 썼다. 이름의 생김새는 피할 말이다. 핵심이 되는 장면 · 쓰임이 없다",
+     "mustChange": false,
+     "text": "운전자들이 끝까지 오는 차를 막으려고 두 차로에 걸쳐 달리기도 합니다."
+    },
+    "explain": {
+     "result": "need",
+     "why": "needHint · 독일 법 조문(F1)과 줄 길이 효과(F2)는 답의 가장자리라 이름을 떠올리게 하지 못한다. F1 은 잠근 질문의 '번갈아 들어가기'를 되풀이하고, F2 는 해설에 썼다. 이름의 생김새는 피할 말이다. 핵심이 되는 장면 · 쓰임이 없다",
+     "mustChange": false,
+     "text": "지퍼 합류는 미국 노스캐롤라이나의 77번 주간고속도로에서 안내한 뒤 최대 정체 구간이 8마일에서 2마일로 줄었습니다."
+    }
+   },
+   "facts": {
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "독일 도로교통법(StVO)은 차로가 끝날 때 좁아지기 직전에 번갈아 끼워 주도록 정하고 있다",
+      "scope": {
+       "who": "독일 도로",
+       "limit": "법 조문의 내용 — 오스트리아 · 스위스에도 비슷한 조문"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "늦게 합류하는 이 방식은 대기 줄 길이와 두 차로의 속도 차를 크게 줄인다",
+      "scope": {
+       "who": "끝나는 차로가 있는 합류 지점",
+       "limit": "영문 위키의 설명 — 막히는 때"
+      },
+      "certainty": "fact",
+      "causal": "문서: 끝나는 차로를 끝까지 쓰기 때문(줄 길이)",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "미국 노스캐롤라이나의 77번 주간고속도로에서 표지판이 이 방식을 안내했고 정체 줄 최대 길이가 8마일에서 2마일로 줄었다",
+      "scope": {
+       "who": "I-77 그 구간",
+       "limit": "영문 위키 한 문서뿐(다른 문서에서 못 찾음) · 그 구간의 일"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://de.wikipedia.org/w/index.php?title=Rei%C3%9Fverschlussverfahren&action=raw",
+      "quote": "sich diese Fahrzeuge unmittelbar vor Beginn der Verengung jeweils im Wechsel nach einem auf dem durchgehenden Fahrstreifen fahrenden Fahrzeug einordnen können"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Merge_(traffic)&action=raw",
+      "quote": "The late merge method considerably reduces both queue/line (\"backup\") length (because drivers use the ending lane until it ends) and speed differences between the two lanes"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Merge_(traffic)&action=raw",
+      "quote": "the maximum length of the backup was reduced from eight miles to two"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "지퍼",
+      "zipper",
+      "머지"
+     ],
+     "paraphrase": [
+      "옷 여밈",
+      "톱니가 맞물리듯",
+      "이가 하나씩 맞물"
+     ],
+     "claims": [
+      "모든 나라에서 법으로 의무다",
+      "사고가 얼마 줄었다는 수치"
+     ]
+    },
+    "answerScope": {
+     "kind": "도로 합류 방식",
+     "mustDistinguish": [
+      "일찍 합류(early merge) — 막히기 전에 미리 차로를 바꾸는 것과 가른다"
+     ],
+     "finalAnswers": [
+      "지퍼 합류",
+      "지퍼 방식 합류",
+      "지퍼식 합류",
+      "지퍼 병합",
+      "지퍼 머지",
+      "지퍼룰"
+     ]
+    }
+   }
+  },
+  {
+   "id": 9181,
+   "original": {
+    "question": "직원들이 자기 회사가 만든 제품이나 서비스를 직접 사용해 보는 관행을 가리키는 표현은 무엇일까요?",
+    "hint": "제품이 시장에 나온 뒤라면 직접 쓰는 모습이 자신감을 드러내는 신호가 되기도 합니다.",
+    "explain": "1988년 마이크로소프트의 폴 매리츠는 회사 제품을 내부에서 더 많이 쓰자는 이메일을 보냈습니다. 제목에는 ‘우리 개 사료를 우리가 먹기’라는 비유를 썼습니다. 2009년에는 다른 임원이 표현을 바꿔 보자며 ‘아이스크림 만들기’를 제안했습니다."
+   },
+   "answers": [
+    "개밥 먹기",
+    "도그푸딩",
+    "개 사료 먹기",
+    "dogfooding"
+   ],
+   "path": "기술·의학 > 컴퓨터·인터넷 > 프로그래밍 용어",
+   "state": "ready",
+   "pending": [],
+   "open": [],
+   "unverified": [],
+   "finalParts": {
+    "hint": {
+     "result": "need",
+     "why": "needHint · 재료가 1980년 애플 메모(F1) 하나뿐이다. '고객보다 안에서 먼저'라는 말은 잠근 질문의 뜻을 되풀이하고, 한 회사의 드문 일화라 이 표현으로 데려가지 못한다. 먹는 비유를 건드리면 답이 샌다. 핵심이 되는 장면 · 쓰임이 없다",
+     "mustChange": false,
+     "text": "제품이 시장에 나온 뒤라면 직접 쓰는 모습이 자신감을 드러내는 신호가 되기도 합니다."
+    }
+   },
+   "facts": {
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "1980년 애플 사장 마이클 스콧은 타자기를 더 사지 말라는 메모에서 고객을 설득하기 전에 안에서 먼저 증명하자고 썼다",
+      "scope": {
+       "who": "1980년 2월 애플",
+       "limit": "한 회사의 한 메모 — 이 표현의 유래라는 뜻이 아니다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Eating_your_own_dog_food&action=raw",
+      "quote": "In February 1980, [[Apple Computer]] president [[Michael Scott (Apple)|Michael Scott]] wrote a [[Memorandum|memo]] announcing \"Effective Immediately!! No more typewriters are to be purchased, leased etc., etc. […] We believe the typewriter is obsolete. Let's prove it inside before we try and convince our customers.\""
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "개",
+      "사료",
+      "도그",
+      "dog",
+      "개밥"
+     ],
+     "paraphrase": [
+      "반려동물 먹이",
+      "강아지 밥"
+     ],
+     "claims": [
+      "애플의 메모가 이 표현의 시작이다"
+     ]
+    },
+    "answerScope": {
+     "kind": "회사의 내부 사용 관행(표현)",
+     "mustDistinguish": [
+      "베타 테스트 — 외부 사용자가 시험하는 것과, 직원이 자사 것을 쓰는 것으로 가른다"
+     ],
+     "finalAnswers": [
+      "개밥 먹기",
+      "도그푸딩",
+      "개 사료 먹기",
+      "dogfooding"
+     ]
+    }
+   }
+  },
+  {
+   "id": 2195,
+   "original": {
+    "question": "'소년 점프'처럼 여러 작가의 만화를 한 권에 실어 정해진 때마다 펴내는 간행물을 무엇이라고 할까요?",
+    "hint": "독자 설문 순위가 만화의 연재 지속 여부를 좌우하기도 하는 매체입니다.",
+    "explain": "잡지에 실리는 만화는 정해진 발행일에 맞춰 원고를 마쳐야 합니다. 일본 만화가들이 주간 연재 마감에 쫓기는 것도 이 발행 주기와 관련이 있습니다."
+   },
+   "answers": [
+    "잡지",
+    "만화 잡지",
+    "매거진"
+   ],
+   "path": "문화·예술 > 만화·웹툰 > 일본 만화",
+   "state": "ready",
+   "pending": [],
+   "open": [],
+   "unverified": [
+    {
+     "key": "exp4",
+     "at": "exp",
+     "text": "발행일에 맞춘 마감·주간 연재 마감에 쫓김",
+     "kind": "open",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "발행일에 맞춘 마감·주간 연재 마감에 쫓김"
+      }
+     ]
+    },
+    {
+     "key": "exp6",
+     "at": "exp",
+     "text": "발행일에 맞춰 마감",
+     "kind": "open",
+     "ev": [
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "발행일에 맞춰 마감"
+      }
+     ]
+    }
+   ],
+   "finalParts": {
+    "hint": {
+     "result": "need",
+     "why": "needHint · F1 · F2 는 둘 다 영어 이름(magazine)의 어원과 같은 철자에 기댄 단서다. 인정 답 ‘매거진’의 번역 · 철자 풀이가 되고, 그 부분을 가리면 남는 단서가 없다. 이 답 하면 먼저 떠오르는 장면 · 쓰임이 재료에 없다.",
+     "mustChange": false,
+     "text": "독자 설문 순위가 만화의 연재 지속 여부를 좌우하기도 하는 매체입니다."
+    }
+   },
+   "facts": {
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 간행물을 가리키는 영어 낱말은 창고를 뜻하는 아랍어에서 온 것으로 본다",
+      "scope": {
+       "who": "영어 낱말의 어원",
+       "limit": "문서는 “시사한다”는 말투 · 출판물의 뜻은 18세기에 생겼다"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "총에 탄약을 담아 차례로 밀어 주는 장치(탄창)도 영어로 같은 낱말을 쓴다",
+      "scope": {
+       "who": "총기 부품의 영어 이름",
+       "limit": "영어 이름 · 한국어에서는 탄창"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Magazine&action=raw",
+      "quote": "meaning \"depot, storehouse\" (originally military storehouse)"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Magazine_(firearms)&action=raw",
+      "quote": "A '''magazine''' is an [[ammunition]] storage and feeding device"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "잡지",
+      "매거진",
+      "magazine",
+      "주간지"
+     ],
+     "paraphrase": [
+      "정기 간행물",
+      "읽을거리를 모은 책"
+     ],
+     "claims": [
+      "설문 순위로 연재가 정해지는 것이 모든 매체의 방식",
+      "아랍어 어원을 확정된 사실처럼"
+     ]
+    },
+    "answerScope": {
+     "kind": "간행물의 한 종류",
+     "mustDistinguish": [
+      "신문 — 책처럼 묶어 여러 글과 만화를 싣는지",
+      "단행본 — 정해진 때마다 이어 나오는지"
+     ],
+     "finalAnswers": [
+      "잡지",
+      "만화 잡지",
+      "매거진"
+     ]
+    }
+   }
+  },
+  {
+   "id": 6182,
+   "original": {
+    "question": "작은 병에 담긴 새콤달콤한 유산균 음료로 한국에서 방문 판매로 친숙한 제품은 무엇일까요?",
+    "hint": "1935년 일본 후쿠오카에서 팔기 시작했습니다.",
+    "explain": "한국에서는 1971년 8월 판매를 시작했습니다. 당시 방문 판매를 맡은 프레시 매니저는 47명이었습니다."
+   },
+   "answers": [
+    "야쿠르트",
+    "Yakult"
+   ],
+   "path": "생활·상식 > 브랜드·기업 > 상표가 된 상품명",
+   "state": "ready",
+   "pending": [],
+   "open": [],
+   "unverified": [],
+   "finalParts": {
+    "hint": {
+     "result": "need",
+     "why": "needHint · 재료가 옅은 살구색과 균주 이름 ‘시로타’ 둘뿐입니다. 균주 이름은 널리 알려지지 않았고 빛깔 하나로는 다른 유산균 음료와 갈리지 않습니다. 핵심이 되는 장면 · 쓰임이 없습니다.",
+     "mustChange": false,
+     "text": "1935년 일본 후쿠오카에서 팔기 시작했습니다."
+    }
+   },
+   "facts": {
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "음료의 빛깔은 옅은 살구색(복숭아색)이다",
+      "scope": {
+       "who": "원조 제품의 액체",
+       "limit": "원조 제품 기준"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "'시로타'라는 이름이 붙은 유산균 균주로 발효한다",
+      "scope": {
+       "who": "원조 제품",
+       "limit": "균주 이름은 만든 사람 시로타 미노루에게서"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Yakult&action=raw",
+      "quote": "Light peach"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Yakult&action=raw",
+      "quote": "''[[Lacticaseibacillus casei]]'' Shirota"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "야쿠르트",
+      "Yakult"
+     ],
+     "paraphrase": [
+      "에스페란토로 요구르트",
+      "요구르트"
+     ],
+     "claims": [
+      "건강 효능",
+      "에스페란토 어원을 힌트에 쓰기(답을 준다)"
+     ]
+    },
+    "answerScope": {
+     "kind": "음료 제품 이름",
+     "mustDistinguish": [
+      "요구르트 — 일반명",
+      "윌 · 불가리스 — 다른 발효유"
+     ],
+     "finalAnswers": [
+      "야쿠르트",
+      "Yakult"
+     ]
+    }
+   }
+  },
+  {
+   "id": 11082,
+   "original": {
+    "question": "올림픽 승마에서 기수와 말이 정해진 동작을 선보이고 자유 연기에서는 음악에 맞춰 함께 움직이는 종목은 무엇일까요?",
+    "hint": "이 종목의 프랑스어 명칭은 보통 ‘훈련’으로 옮깁니다.",
+    "explain": "올림픽에서 마장마술 경기가 처음 열린 건 1912년 스톡홀름 대회였습니다. 말에게 이런 동작을 애초에 군사 목적으로 가르쳤다는 이야기도 있습니다. 1952년 전에는 장교만 출전할 수 있어서 1948년 스웨덴 선수 게날 페르손이 부사관이라는 사실이 드러나자 선수와 팀이 함께 실격됐습니다."
+   },
+   "answers": [
+    "마장마술",
+    "드레사주",
+    "드레사지",
+    "마장 마술 경기"
+   ],
+   "path": "스포츠·게임 > 올림픽·국제대회 > 종목·규정",
+   "state": "ready",
+   "pending": [],
+   "open": [],
+   "unverified": [],
+   "finalParts": {
+    "hint": {
+     "result": "pass",
+     "text": "수준 높은 연기에서는 말이 거의 제자리에서 다리를 들어 올리며 리듬 있게 걸음을 밟습니다. 기수는 편안히 앉아 힘을 거의 주지 않는 듯하고, 말이 스스로 알아서 움직이는 것처럼 보이는 것이 목표입니다.",
+     "mustChange": false,
+     "oneSided": false,
+     "firstNew": "수준 높은 연기에서는 말이 거의 제자리에서 다리를 들어 올리며 리듬 있게 걸음을 밟습니다. 기수는 편안히 앉아 힘을 거의 주지 않는 듯하고, 말이 스스로 알아서 움직이는 것처럼 보이는 것이 목표입니다.",
+     "problems": []
+    },
+    "explain": {
+     "result": "unfixed",
+     "text": "올림픽에서 마장마술 경기가 처음 열린 건 1912년 스톡홀름 대회였습니다. 말에게 이런 동작을 애초에 군사 목적으로 가르쳤다는 이야기도 있습니다. 1952년 전에는 장교만 출전할 수 있어서 1948년 스웨덴 선수 게날 페르손이 부사관이라는 사실이 드러나자 선수와 팀이 함께 실격됐습니다.",
+     "mustChange": true,
+     "oneSided": false,
+     "firstNew": "마장마술 심판은 동작마다 0점에서 10점까지 점수를 매깁니다. 0점은 그 동작을 하지 않았다는 뜻이고, 10점은 아주 훌륭했다는 뜻입니다. 올림픽에서는 1912년 스톡홀름 대회에서 처음 열렸습니다.",
+     "retryNew": "마장마술은 1912년 스톡홀름 대회에서 처음 올림픽 경기로 열렸습니다. 심판은 동작마다 0점에서 10점까지 점수를 매깁니다. 0점은 그 동작을 하지 않았다는 뜻이고, 10점은 아주 훌륭했다는 뜻입니다.",
+     "problems": [
+      {
+       "type": "문장",
+       "text": "올림픽에서는 1912년 스톡홀름 대회에서 처음 열렸습니다.",
+       "why": "무엇이 처음 열렸는지 주어가 없다. 바로 앞 두 문장이 심판과 점수 이야기라 채점 방식이 그때 처음 열린 것처럼 읽힌다 — 이 종목(마장마술)을 주어로 밝혀야 한다",
+       "use": [
+        "F4"
+       ]
+      }
+     ],
+     "retryProblems": []
+    }
+   },
+   "facts": {
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "제자리(또는 거의 제자리)에서 다리를 들어 올리며 리듬 있게 속보하는 동작(피아프)이 높은 수준의 과제로 꼽힌다",
+      "scope": {
+       "who": "말이 선보이는 동작",
+       "limit": "상위 수준"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "기수는 편안하게 앉아 거의 힘을 주지 않는 듯 보이고, 말이 스스로 알아서 동작하는 것처럼 보이는 것을 목표로 한다",
+      "scope": {
+       "who": "이 종목의 기수와 말",
+       "limit": "경기의 이상"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "심판은 동작마다 0점(하지 않음)에서 10점(아주 훌륭함)까지 점수를 매긴다",
+      "scope": {
+       "who": "이 종목의 심판",
+       "limit": "과제 채점"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "올림픽에서는 1912년 스톡홀름 대회에서 처음 열렸다",
+      "scope": {
+       "who": "올림픽 종목",
+       "limit": "첫 경기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Piaffe&action=raw",
+      "quote": "in place or nearly in place."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Dressage&action=raw",
+      "quote": "The rider is relaxed and appears effort-free while the horse willingly performs the requested movement."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Dressage&action=raw",
+      "quote": "assign each movement a score from zero to ten"
+     },
+     {
+      "id": "S4",
+      "url": "https://www.usdf.org/about/about-dressage/history.asp",
+      "quote": "Dressage became an Olympic Sport in the 1912 Olympic Games in Stockholm"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "마장",
+      "마술",
+      "드레사",
+      "dressage"
+     ],
+     "paraphrase": [
+      "말을 훈련"
+     ],
+     "claims": [
+      "말의 발레라는 별칭",
+      "1948년에 바로 실격됐다는 말"
+     ]
+    },
+    "answerScope": {
+     "kind": "승마 종목",
+     "mustDistinguish": [
+      "장애물 비월 — 울타리를 뛰어넘는다",
+      "종합마술 — 여러 과목을 합친 경기"
+     ],
+     "finalAnswers": [
+      "마장마술",
+      "드레사주",
+      "드레사지",
+      "마장 마술 경기"
+     ]
+    }
+   }
+  },
+  {
+   "id": 3216,
+   "original": {
+    "question": "직장에 들어갈 때 가입 여부를 확인하는 국민연금·건강보험·고용보험·산재보험의 묶음을 흔히 무엇이라 할까요?",
+    "hint": "월급 명세서에서 관련 보험료 공제를 확인할 수 있지만, 모두 근로자 몫으로 떼는 것은 아닙니다.",
+    "explain": "산재보험은 사업주가 보험료를 모두 부담합니다."
+   },
+   "answers": [
+    "4대 보험",
+    "사대보험",
+    "사대 사회보험",
+    "4대 사회보험"
+   ],
+   "path": "인문·사회 > 사회 제도 > 복지·의료 제도",
+   "state": "ready",
+   "pending": [],
+   "open": [],
+   "unverified": [],
+   "finalParts": {
+    "hint": {
+     "result": "need",
+     "why": "needDirection · 추천한 F1(아플 때 · 실직 · 노후 · 일터 사고)은 잠근 질문이 이미 늘어놓은 건강보험 · 고용보험 · 국민연금 · 산재보험을 하나씩 풀어 말한 것이라 새 길이 아니고, 네 경우를 늘어놓으면 피할 말 \"네 가지\"를 세어 주게 된다. F2(징수 기관)는 가장자리 사실이다. 원문의 월급 명세서 장면은 잠근 해설(산재보험은 사업주 부담)과도 이어져 이보다 낫다.",
+     "mustChange": false,
+     "text": "월급 명세서에서 관련 보험료 공제를 확인할 수 있지만, 모두 근로자 몫으로 떼는 것은 아닙니다."
+    }
+   },
+   "facts": {
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "아플 때, 일자리를 잃을 때, 늙었을 때, 일하다 다쳤을 때 같은 큰 위험을 나눠 맡는 안전망이다",
+      "scope": {
+       "who": "한국의 이 사회보험 묶음",
+       "limit": "한 정책 기고의 설명"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "한국에서는 이 보험들의 보험료를 국민건강보험공단이 걷는다",
+      "scope": {
+       "who": "한국의 사회보험",
+       "limit": "징수 업무"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.korea.kr/news/reporterView.do?newsId=148956014",
+      "quote": "질병&middot;실업&middot;노령&middot;산재라는 네 가지 큰 위험을 나누어 맡는 안전망"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%82%AC%ED%9A%8C_%EB%B3%B4%ED%97%98&action=raw",
+      "quote": "대한민국 사회보험 보험료의 징수 업무는 [[국민건강보험공단]]이 수행한다."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "4대",
+      "사대",
+      "네 가지",
+      "4가지"
+     ],
+     "paraphrase": [
+      "네 개의 보험"
+     ],
+     "claims": [
+      "네 보험 모두 근로자가 낸다는 말"
+     ]
+    },
+    "answerScope": {
+     "kind": "사회보험의 묶음 이름",
+     "mustDistinguish": [
+      "민간 보험 — 가입이 자유",
+      "장기요양보험 — 건강보험에 딸린 별도 제도"
+     ],
+     "finalAnswers": [
+      "4대 보험",
+      "사대보험",
+      "사대 사회보험",
+      "4대 사회보험"
+     ]
+    }
+   }
+  },
+  {
+   "id": 3823,
+   "original": {
+    "question": "목표와 우선순위, 재원과 기한을 구체적으로 밝혀 당선 뒤 이행 여부를 따질 수 있게 한 선거 공약을 무엇이라고 할까요?",
+    "hint": "말뿐인 약속과 구별해, 당선자가 공약을 지켰는지 평가하는 시민운동의 이름에도 쓰입니다.",
+    "explain": "매니페스토는 '분명히 드러난'이라는 뜻의 라틴어에서 온 말입니다. 마르크스와 엥겔스의 『공산당 선언』 원제에도 같은 뿌리의 낱말이 들어 있습니다."
+   },
+   "answers": [
+    "매니페스토",
+    "매니페스토 공약"
+   ],
+   "path": "인문·사회 > 정치·법 상식 > 선거·의회",
+   "state": "ready",
+   "pending": [],
+   "open": [],
+   "unverified": [
+    {
+     "key": "hint3",
+     "at": "hint",
+     "text": "당선자의 공약 이행을 평가하는 시민운동 이름",
+     "kind": "open",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "당선자의 공약 이행을 평가하는 시민운동 이름"
+      },
+      {
+       "by": "B",
+       "v": "unverified",
+       "text": "공약 이행을 평가하는 시민운동의 이름"
+      }
+     ]
+    }
+   ],
+   "finalParts": {
+    "hint": {
+     "result": "need",
+     "why": "needHint · 영국 총선에서 정당이 책자로 만들어 나눠 준다는 장면(F1)은 공약집에도 그대로 맞아 이 이름으로 좁혀지지 않는다. 로버트 필의 1835년 글(F2)은 아는 사람만 아는 가장자리 사실이다. 핵심이 되는 장면 · 쓰임이 없다",
+     "mustChange": false,
+     "text": "말뿐인 약속과 구별해, 당선자가 공약을 지켰는지 평가하는 시민운동의 이름에도 쓰입니다."
+    }
+   },
+   "facts": {
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "영국 총선에서는 각 정당이 이것을 책자로 만들어 나눠 준다",
+      "scope": {
+       "who": "영국 정당",
+       "limit": "총선"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "선거에서 정책을 분명히 하려고 쓴 첫 사례로는 1835년 영국 탐워스 선거구 보수당 후보 로버트 필의 글이 꼽힌다",
+      "scope": {
+       "who": "로버트 필",
+       "limit": "영국 1835년"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A7%A4%EB%8B%88%ED%8E%98%EC%8A%A4%ED%86%A0&action=raw",
+      "quote": "이후 영국의 총선에서는 각 정당이 책자로 된 매니페스토를 배포한다"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A7%A4%EB%8B%88%ED%8E%98%EC%8A%A4%ED%86%A0&action=raw",
+      "quote": "1835년 영국 탐워스 선거구의 보수당 후보였던 로버트 필의 \"Tamworth Manifesto\"가 효시"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "매니페스토",
+      "manifesto",
+      "선언"
+     ],
+     "paraphrase": [
+      "분명히 드러난",
+      "참공약"
+     ],
+     "claims": [
+      "법적 구속력이 있다는 말"
+     ]
+    },
+    "answerScope": {
+     "kind": "공약 방식의 이름",
+     "mustDistinguish": [
+      "공약(公約) — 넓은 말",
+      "어젠다 — 의제 목록"
+     ],
+     "finalAnswers": [
+      "매니페스토",
+      "매니페스토 공약"
+     ]
+    }
+   }
+  },
+  {
+   "id": 12898,
+   "original": {
+    "question": "의회에서 법안에 찬성한 쪽과 반대한 쪽에 서로 다른 정당의 의원들이 섞이는 표결을 무엇이라고 할까요?",
+    "hint": "미국 의원들은 의장단을 뽑는 등 일부 경우를 빼면 각자 판단에 따라 표를 던집니다.",
+    "explain": "교차투표가 미국 의회에서 나타나는 데에는 정당이 소속 의원들의 선택을 통제하는 힘이 약하다는 배경이 있습니다."
+   },
+   "answers": [
+    "교차투표",
+    "크로스 보팅"
+   ],
+   "path": "인문·사회 > 정치·법 상식 > 선거·의회",
+   "state": "ready",
+   "pending": [],
+   "open": [],
+   "unverified": [],
+   "finalParts": {
+    "hint": {
+     "result": "need",
+     "why": "needHint · F1~F3 은 모두 ‘윕’이라는 당직자와 당 방침을 어긴 의원의 징계 이야기다. 이 답의 핵심인 \"찬반이 정당과 어긋나게 갈린 표결\"의 장면이 없고, 당 방침과 다른 표라는 단서는 자유투표나 이탈표에도 그대로 맞는다. 추천대로 \"윕이 애를 먹는다\"고 쓰면 재료에 없는 주장이 된다.",
+     "mustChange": false,
+     "text": "미국 의원들은 의장단을 뽑는 등 일부 경우를 빼면 각자 판단에 따라 표를 던집니다."
+    }
+   },
+   "facts": {
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "정당의 ‘윕(whip)’이라는 직책은 의원들이 당의 방침대로 투표하도록 당 기강을 지키는 일을 맡는다",
+      "scope": {
+       "who": "의회의 정당",
+       "limit": "윕을 두는 의회"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "윕이라는 말은 사냥개가 무리에서 벗어나지 않게 하는 사냥터의 ‘휘퍼인(whipper-in)’에서 왔다고 한다",
+      "scope": {
+       "who": "영어 whip",
+       "limit": "‘said to be’ — 알려진 유래"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "당의 방침과 다르게 표를 던진 의원은 당에서 자격 정지를 당하기도 한다",
+      "scope": {
+       "who": "윕 제도가 있는 정당",
+       "limit": "‘may’ — 그럴 수 있다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Whip_(politics)&action=raw",
+      "quote": "A '''whip''' is an official of a [[political party]] whose task is to ensure [[party discipline]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Whip_(politics)&action=raw",
+      "quote": "The term is said to be taken from the \"[[wikt:whipper-in|whipper-in]]\" during a hunt, who tries to prevent hounds from wandering away"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Whip_(politics)&action=raw",
+      "quote": "Members who vote against party policy may \"lose the whip\", being suspended from the party."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "교차",
+      "크로스",
+      "cross",
+      "보팅"
+     ],
+     "paraphrase": [
+      "당을 넘",
+      "당을 넘나",
+      "가로질러",
+      "건너편 당",
+      "엇갈린 표"
+     ],
+     "claims": [
+      "윕이 모든 나라 의회에 있다는 말",
+      "이탈표라는 말의 유래"
+     ]
+    },
+    "answerScope": {
+     "kind": "표결 방식을 가리키는 말",
+     "mustDistinguish": [
+      "자유투표 — 당이 표 방향을 정하지 않는 것(결과가 섞이는지와 다름)",
+      "당론투표 — 당의 방침대로 던지는 표"
+     ],
+     "finalAnswers": [
+      "교차투표",
+      "크로스 보팅"
+     ]
+    }
+   }
+  },
+  {
+   "id": 6490,
+   "original": {
+    "question": "미국의 애니메이터 척 존스와 밥 클램핏 등이 일한 고전 애니메이션 부서가 '흰개미 테라스'로 불렸던 할리우드 영화사는 어디일까요?",
+    "hint": "영화 '바비'와 '그래비티'의 배급을 맡은 회사입니다.",
+    "explain": "'흰개미 테라스'는 원래 자리가 모자라 옮겨 간 작은 건물의 별명이었습니다. 에이버리 팀이 그곳을 떠난 뒤에도 부서 전체를 가리키는 말로 남았습니다."
+   },
+   "answers": [
+    "워너 브라더스",
+    "워너 브러더스",
+    "Warner Bros",
+    "Warner Brothers",
+    "워너",
+    "WB",
+    "워너브로스"
+   ],
+   "path": "문화·예술 > 애니메이션 > 제작사·스튜디오",
+   "state": "ready",
+   "pending": [],
+   "open": [],
+   "unverified": [],
+   "finalParts": {
+    "question": {
+     "result": "need",
+     "why": "needDirection · 추천대로 질문에서 부서 별명을 덜어 내면, 잠근 해설이 첫머리부터 처음 듣는 ‘흰개미 테라스’와 ‘부서 전체’를 설명하게 되어 이어지지 않는다. 별명을 질문에 남기면 추천과 부딪친다.",
+     "mustChange": false,
+     "text": "미국의 애니메이터 척 존스와 밥 클램핏 등이 일한 고전 애니메이션 부서가 '흰개미 테라스'로 불렸던 할리우드 영화사는 어디일까요?"
+    }
+   },
+   "facts": {
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "이 영화사의 만화 부서는 루니 툰과 메리 멜로디 단편 시리즈를 만들었다",
+      "scope": {
+       "who": "고전 만화 부서(1930–1963)",
+       "limit": "초기에는 외부 제작사가 만들어 납품했고 1944년에 자회사가 됨"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "core",
+      "text": "그 캐릭터 벅스 버니 · 대피 덕 · 포키 피그는 세계에서 가장 유명한 캐릭터들로 꼽힌다",
+      "scope": {
+       "who": "루니 툰 캐릭터",
+       "limit": "영어 위키백과의 평가"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Warner_Bros._Cartoons&action=raw",
+      "quote": "Its characters, including [[Bugs Bunny]], [[Daffy Duck]], and [[Porky Pig]], are among the most famous and recognizable characters in the world."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "워너",
+      "Warner",
+      "WB"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "톰과 제리를 처음 만든 회사"
+     ]
+    },
+    "answerScope": {
+     "kind": "할리우드 영화사",
+     "mustDistinguish": [
+      "디즈니 — 미키 마우스",
+      "MGM — 톰과 제리(초기)"
+     ],
+     "finalAnswers": [
+      "워너 브라더스",
+      "워너 브러더스",
+      "Warner Bros",
+      "Warner Brothers",
+      "워너",
+      "WB",
+      "워너브로스"
+     ]
+    }
+   }
+  },
+  {
+   "id": 1728,
+   "original": {
+    "question": "밥 열 술이 한 그릇이 된다는 뜻으로, 여럿이 조금씩 힘을 보태 한 사람을 돕는다는 사자성어는 무엇일까요?",
+    "hint": "이웃 돕기 성금처럼 작은 정성을 모아 큰 도움을 줄 때 쓰는 말입니다.",
+    "explain": "한자로 十匙一飯이라 쓰며, '匙'는 숟가락을 뜻합니다."
+   },
+   "answers": [
+    "십시일반"
+   ],
+   "path": "한국 > 한국어·한글 > 속담·관용어",
+   "state": "ready",
+   "pending": [],
+   "open": [],
+   "unverified": [],
+   "finalParts": {
+    "hint": {
+     "result": "need",
+     "why": "needHint · 재료가 모금 · 후원 · 크라우드 펀딩에 쓴다는 것(F1) 하나인데, 원문 힌트의 이웃 돕기 성금과 같은 길이고 더 또렷하지 않다. 원문을 두는 편이 낫다.",
+     "mustChange": false,
+     "text": "이웃 돕기 성금처럼 작은 정성을 모아 큰 도움을 줄 때 쓰는 말입니다."
+    }
+   },
+   "facts": {
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "오늘날에는 모금 · 후원 · 크라우드 펀딩 같은 일을 가리킬 때 특히 자주 쓴다",
+      "scope": {
+       "who": "이 성어의 요즘 쓰임",
+       "limit": "IT위키의 서술"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S1"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.itwiki.kr/w/%EC%8B%AD%EC%8B%9C%EC%9D%BC%EB%B0%98",
+      "quote": "오늘날에는 모금·후원·크라우드 펀딩 같은 일을 가리킬 때 특히 자주 쓴다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "십시",
+      "일반"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "중국 고사에서 나왔다"
+     ]
+    },
+    "answerScope": {
+     "kind": "사자성어",
+     "mustDistinguish": [
+      "상부상조 — 서로 돕기",
+      "백지장도 맞들면 낫다 — 속담"
+     ],
+     "finalAnswers": [
+      "십시일반"
+     ]
+    }
+   }
+  },
+  {
+   "id": 5724,
+   "original": {
+    "question": "네 사람이 두 명씩 짝을 지어 카드 13장씩을 받고 겨루며, 워런 버핏과 빌 게이츠가 즐기는 카드 게임은 무엇일까요?",
+    "hint": "계약을 이루면 보상이, 실패하면 벌점이 커지는 취약 개념이 있습니다.",
+    "explain": "브리지의 점수 계산법은 1925년 여객선 핀란드호에서 바뀌었습니다. 미국 철도 사업가이자 브리지 선수였던 해럴드 밴더빌트가 배 위에서 고안한 방식을 쓰면서 콘트랙트 브리지가 이전에 인기 있던 옥션 브리지를 앞질렀습니다."
+   },
+   "answers": [
+    "브리지",
+    "콘트랙트 브리지",
+    "브릿지",
+    "컨트랙트 브리지",
+    "콘트랙트 브릿지"
+   ],
+   "path": "스포츠·게임 > 보드게임·카드게임 > 화투·카드",
+   "state": "ready",
+   "pending": [],
+   "open": [],
+   "unverified": [],
+   "finalParts": {
+    "hint": {
+     "result": "pass",
+     "text": "패를 받으면 경매하듯 불러서 자기 편이 몇 판을 따낼지 약속합니다. 약속이 정해지고 첫 카드가 나오면, 공격하는 편의 한 사람은 패를 모두 펼쳐 놓고 짝이 그 패까지 대신 냅니다.",
+     "mustChange": false,
+     "oneSided": true,
+     "firstNew": "패를 받으면 경매하듯 불러서 자기 편이 몇 판을 따낼지 약속합니다. 약속이 정해지고 첫 카드가 나오면, 공격하는 편의 한 사람은 패를 모두 펼쳐 놓고 짝이 그 패까지 대신 냅니다.",
+     "problems": []
+    }
+   },
+   "facts": {
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "약속이 정해지고 첫 카드가 나오면 공격 편의 한 사람(더미)은 패를 모두 펼쳐 놓고, 파트너가 그 패까지 대신 낸다",
+      "scope": {
+       "who": "이 게임의 선언자와 파트너",
+       "limit": "기본 규칙"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "패를 받은 뒤 경매처럼 입찰해, 자기 편이 몇 번의 판을 따낼지 약속한다",
+      "scope": {
+       "who": "이 게임의 네 사람",
+       "limit": "기본 규칙"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Contract_bridge&action=raw",
+      "quote": "After the contract is decided and the first lead is made, the declarer's partner (dummy) lays their cards face up on the table, and the declarer plays the dummy's cards as well as their own."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Contract_bridge&action=raw",
+      "quote": "players ''call'' (or ''bid'') in an {{gcb|auction}} seeking to take the {{gcb|contract}}"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "브리지",
+      "브릿지",
+      "bridge",
+      "콘트랙트",
+      "컨트랙트"
+     ],
+     "paraphrase": [
+      "다리와 같은 이름",
+      "橋"
+     ],
+     "claims": [
+      "버핏이 지금도 즐긴다는 현재형"
+     ]
+    },
+    "answerScope": {
+     "kind": "카드 게임",
+     "mustDistinguish": [
+      "화이스트 — 경매·더미가 없다",
+      "포커 — 짝이 없다"
+     ],
+     "finalAnswers": [
+      "브리지",
+      "콘트랙트 브리지",
+      "브릿지",
+      "컨트랙트 브리지",
+      "콘트랙트 브릿지"
+     ]
+    }
+   }
+  },
+  {
+   "id": 8291,
+   "original": {
+    "question": "🍕🎲🔴🔵 — 이모지가 나타내는 브랜드는?",
+    "hint": "미국 체인 · 파랑 빨강 주사위 점 로고",
+    "explain": "이모지: 피자 · 주사위 점 · 빨강 · 파랑 로고"
+   },
+   "answers": [
+    "도미노피자",
+    "도미노",
+    "Domino's",
+    "Domino's Pizza"
+   ],
+   "path": "생활·상식 > 브랜드·기업 > 로고·상징",
+   "state": "ready",
+   "pending": [],
+   "open": [],
+   "unverified": [
+    {
+     "key": "hint3",
+     "at": "hint",
+     "text": "점을 \"주사위 점\"이라 한 것 — 문서는 도미노 패라고 적음",
+     "kind": "open",
+     "ev": [
+      {
+       "by": "A",
+       "v": "unverified",
+       "text": "점을 \"주사위 점\"이라 한 것 — 문서는 도미노 패라고 적음"
+      }
+     ]
+    }
+   ],
+   "finalParts": {
+    "hint": {
+     "result": "pass",
+     "text": "점을 찍은 네모난 패를 로고로 씁니다. 처음에 넣은 점 세 개는 1965년의 매장 세 곳을 뜻했습니다. 지점이 늘 때마다 점을 더할 계획이었지만 빠르게 커지면서 곧 접었습니다.",
+     "mustChange": true,
+     "oneSided": false,
+     "firstNew": "점을 찍은 네모난 패를 로고로 씁니다. 처음에 넣은 점 세 개는 1965년의 매장 세 곳을 뜻했습니다. 지점이 늘 때마다 점을 더할 계획이었지만 빠르게 커지면서 곧 접었습니다.",
+     "problems": []
+    }
+   },
+   "facts": {
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 회사 로고에는 처음에 점이 세 개 있었고, 1965년의 매장 세 곳을 나타냈다",
+      "scope": {
+       "who": "이 회사의 첫 로고",
+       "limit": "1965년 기준 — 지금 점 수가 매장 수라는 뜻은 아니다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "지점이 늘 때마다 점을 더할 계획이었지만 빠른 확장 탓에 곧 접었다",
+      "scope": {
+       "who": "창업자 톰 모너핸의 계획",
+       "limit": "회사 초기"
+      },
+      "certainty": "fact",
+      "causal": "빠른 성장을 겪으면서 곧 사라졌다고 적음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "1960년 톰 모너핸 형제가 미시간주의 작은 피자 가게를 넘겨받아 시작했다",
+      "scope": {
+       "who": "이 회사",
+       "limit": "미국 미시간주 입실랜티"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Domino's&action=raw",
+      "quote": "representing the three stores in 1965."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Domino's&action=raw",
+      "quote": "but this idea quickly faded"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Domino's&action=raw",
+      "quote": "[[Tom Monaghan]] and his brother, Jim, took over the operation of DomiNick's"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "도미노",
+      "Domino"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "지금 로고의 점 개수가 매장 수라는 말",
+      "패를 주사위라 부르기"
+     ]
+    },
+    "answerScope": {
+     "kind": "피자 브랜드",
+     "mustDistinguish": [
+      "피자헛 · 미스터피자 등 — 로고가 점 찍힌 파랑·빨강 패인 곳은 이쪽"
+     ],
+     "finalAnswers": [
+      "도미노피자",
+      "도미노",
+      "Domino's",
+      "Domino's Pizza"
+     ]
+    }
+   }
+  }
+ ]
+}
