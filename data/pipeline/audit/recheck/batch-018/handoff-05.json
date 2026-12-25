@@ -1,0 +1,2542 @@
+{
+ "done": true,
+ "rev": "r4",
+ "batch": "handoff-05",
+ "cards": [
+  {
+   "rev": "r4",
+   "id": 5360,
+   "hash": "a001b1754f782df9",
+   "grade": 3,
+   "path": "스포츠·게임 > 축구 > K리그·아시아",
+   "original": {
+    "question": "최강희 감독 시절 '닥공' 축구로 이름났으며, K리그1에서 열 차례 우승한 전주 연고 프로축구 구단은 어디일까요?",
+    "answer": "전북 현대 모터스",
+    "also": [
+     "전북 현대",
+     "전북 현대 모터스 FC",
+     "전북"
+    ],
+    "hint": "전주월드컵경기장을 안방으로 쓰며, 2000년 5월에 지금의 팀 이름으로 바뀌었습니다.",
+    "explain": "프로축구연맹은 앞서 해체된 버팔로와 별개의 구단으로 보아, 다이노스 창단부터 공식 연혁을 셉니다."
+   },
+   "answerScope": {
+    "kind": "프로축구 구단",
+    "mustDistinguish": [
+     "다른 K리그 구단 — 녹색 유니폼 · 2006·2016 아시아 챔피언 · 전주"
+    ],
+    "finalAnswers": [
+     "전북 현대 모터스",
+     "전북 현대",
+     "전북 현대 모터스 FC",
+     "전북"
+    ]
+   },
+   "purpose": "이 답을 알면 K리그와 아시아 클럽 대항전 이야기를 할 때 어느 팀인지 이해할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "hint",
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "최강희 감독 시절 닥공 · K리그1 열 차례 우승 · 전주 연고"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "전주월드컵경기장을 안방으로 쓰며",
+     "why": "질문의 전주 연고를 되풀이",
+     "direction": "녹색 별명(F1)과 간판 공격수(F3)로 — 경기장 · 개명 시점은 빼기",
+     "uses": [
+      "F1",
+      "F3"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "앞서 해체된 버팔로",
+     "why": "다른 팀 연혁 계산이 설명 없이 나옴",
+     "direction": "아시아 무대 두 번 정상(F2) 중심으로",
+     "uses": [
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "별명은 '녹색전사'다",
+     "scope": {
+      "who": "이 구단",
+      "limit": "별명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "2006년과 2016년에 AFC 챔피언스리그에서 우승했다",
+     "scope": {
+      "who": "이 구단",
+      "limit": "아시아 클럽 대항전 두 차례"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "이동국이 이 구단의 통산 최다 득점자다",
+     "scope": {
+      "who": "이동국",
+      "limit": "이 구단 통산 득점"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "2009년 이동국은 MVP · 득점왕 · 베스트 11 · 팬타스틱 플레이어를 휩쓸었다",
+     "scope": {
+      "who": "이동국",
+      "limit": "2009 시즌"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Jeonbuk_Hyundai_Motors&action=raw",
+     "quote": "| nickname = ''녹색전사'' (Green Warriors)"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%84%EB%B6%81_%ED%98%84%EB%8C%80_%EB%AA%A8%ED%84%B0%EC%8A%A4_FC&action=raw",
+     "quote": "2006, 2016 [[AFC 챔피언스리그 엘리트]] [[우승]] 타이틀을 가지고 있다"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Jeonbuk_Hyundai_Motors&action=raw",
+     "quote": "[[Lee Dong-gook]] is the all-time top scorer for Jeonbuk"
+    },
+    {
+     "id": "S4",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%84%EB%B6%81_%ED%98%84%EB%8C%80_%EB%AA%A8%ED%84%B0%EC%8A%A4_FC&action=raw",
+     "quote": "이동국은 MVP, 득점왕, 베스트 11"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "현대"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "2000년 5월 개명 날짜(국문 위키 한 곳뿐)",
+     "아시아에서 가장 많이 우승"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 11339,
+   "hash": "e1f85a4f47b55886",
+   "grade": 3,
+   "path": "스포츠·게임 > 보드게임·카드게임 > 화투·카드",
+   "original": {
+    "question": "그림이 여덟 개씩 그려진 카드 55장 중 어느 두 장을 골라도 같은 그림이 하나씩만 있는 카드 게임은 무엇일까요?",
+    "answer": "도블",
+    "also": [
+     "스팟 잇",
+     "스폿 잇"
+    ],
+    "hint": "1976년 프랑스에서 수학을 좋아하던 자크 코트로가 비슷한 원리로 곤충 그림 카드 게임을 만들었습니다.",
+    "explain": "도블의 배열에는 카드 57장을 만들 수 있는 수학 구조가 숨어 있습니다. 일반 카드 묶음을 찍던 인쇄기에 맞추려고 55장만 넣었다는 이야기도 있습니다."
+   },
+   "answerScope": {
+    "kind": "카드 게임 제품",
+    "mustDistinguish": [
+     "할리갈리 — 과일 수를 보고 종을 친다",
+     "세트 — 모양 · 색 조합"
+    ],
+    "finalAnswers": [
+     "도블",
+     "스팟 잇",
+     "스폿 잇",
+     "Dobble",
+     "Spot It"
+    ]
+   },
+   "purpose": "이 답을 알면 모임에서 눈썰미 게임을 고를 때 규칙을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "그림 여덟 개 · 카드 55장 · 어느 두 장도 같은 그림 하나"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "57장이 가능한 수학 구조와 55장만 넣은 까닭 이야기"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "1976년 프랑스에서",
+     "why": "앞선 곤충 카드 이야기는 이름으로 이어지지 않음",
+     "direction": "겹치는 것을 보자마자 소리쳐 겨루는 노는 장면(F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "두 장에서 겹치는 그림을 남보다 먼저 찾아 말하는 것이 목표다",
+     "scope": {
+      "who": "참가자",
+      "limit": "기본 규칙"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "2018년과 2019년 영국에서 가장 많이 팔린 게임이었다",
+     "scope": {
+      "who": "이 게임",
+      "limit": "영국 · 2018·2019년"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Dobble&action=raw",
+     "quote": "The objective is to be the first player to identify and announce the common symbol between two cards."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Dobble&action=raw",
+     "quote": "It was the UK’s best-selling game in 2018 and 2019."
+    }
+   ],
+   "forbidden": {
+    "words": [],
+    "paraphrase": [
+     "두 배",
+     "더블",
+     "찾아라",
+     "콕 집어"
+    ],
+    "claims": [
+     "깡통 상자에 담겨 판다(연 문서에서 확인 못 함)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 50,
+   "hash": "884e9d684e8dd8c6",
+   "grade": 1,
+   "path": "스포츠·게임 > 올림픽·국제대회 > 종목·규정",
+   "original": {
+    "question": "같은 하계 올림픽이 돌아오는 정규 개최 주기는 몇 년일까요?",
+    "answer": "4",
+    "also": [
+     "4년",
+     "사년",
+     "네 해",
+     "4년마다"
+    ],
+    "hint": "고대 올림픽도 같은 주기로 열렸습니다.",
+    "explain": "1994년 동계 대회부터 하계와 동계가 서로 다른 해에 열립니다. 그전에는 두 대회가 같은 해에 열렸습니다."
+   },
+   "answerScope": {
+    "kind": "햇수",
+    "mustDistinguish": [],
+    "finalAnswers": [
+     "4",
+     "4년",
+     "사년",
+     "네 해",
+     "4년마다"
+    ]
+   },
+   "purpose": "이 답을 알면 다음 하계 올림픽이 언제 열릴지 헤아릴 때 주기를 설명할 수 있다",
+   "rewrite": [
+    "question",
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "1994년 동계부터 하계·동계가 다른 해에 열림"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "voice",
+     "text": "같은 하계 올림픽이 돌아오는",
+     "why": "어색해 뜻이 안 읽힘",
+     "direction": "하계 올림픽은 보통 몇 년에 한 번 열리는지 바로 묻기(F1)",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "고대 올림픽도",
+     "why": "새 길이 아님",
+     "direction": "2월에 하루가 더 있는 해에 맞춰 열린다는 달력 단서(F2·F3)",
+     "uses": [
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "하계 올림픽은 4년마다 열린다",
+     "scope": {
+      "who": "하계 · 동계 올림픽 각각",
+      "limit": "정규 개최 주기 — 2020년 대회가 2021년에 열린 것 같은 예외가 있음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "하계 올림픽은 원래 일정상 윤년에 열린다",
+     "scope": {
+      "who": "하계 올림픽",
+      "limit": "정규 일정 — 미뤄진 대회는 제외"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "윤년은 하루(366번째 날)가 더 있는 해다",
+     "scope": {
+      "who": "태양력의 윤년",
+      "limit": "달력"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Olympic_Games&action=raw",
+     "quote": "The Summer and Winter Olympics are each held every four years"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9C%A4%EB%85%84&action=raw",
+     "quote": "[[하계 올림픽]]([[하계 패럴림픽]])은 이 해에 개최된다."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Leap_year&action=raw",
+     "quote": "The 366th day (or 13th month) is added to keep the calendar year synchronised"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "사 년"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "모든 윤년에 반드시 열렸다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6453,
+   "hash": "14d4f0daeca7a06e",
+   "grade": 2,
+   "path": "인문·사회 > 동양사 > 일본사",
+   "original": {
+    "question": "1582년 혼노지에서 가신 아케치 미쓰히데의 습격을 받고 자결한 일본 전국 시대의 무장은 누구일까요?",
+    "answer": "오다 노부나가",
+    "also": [],
+    "hint": "비와호 동쪽에 아즈치성을 세운 인물입니다.",
+    "explain": "스모를 몹시 좋아해 자주 대회를 열었습니다. 1578년 아즈치산에서 열린 가장 큰 대회에는 1,500명이 참가했습니다."
+   },
+   "answerScope": {
+    "kind": "인물",
+    "mustDistinguish": [
+     "도요토미 히데요시 · 도쿠가와 이에야스 — 혼노지에서 죽은 사람"
+    ],
+    "finalAnswers": [
+     "오다 노부나가",
+     "노부나가"
+    ]
+   },
+   "purpose": "이 답을 알면 일본 전국 시대가 통일로 가는 흐름을 설명할 때 누가 첫 발을 떼었는지 말할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "1582년 혼노지 · 아케치 미쓰히데의 습격 · 자결"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "비와호 동쪽 아즈치성"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "스모",
+     "why": "곁가지만 남고 어떤 인물인지 빠짐",
+     "direction": "통일의 문을 연 첫 인물(F1)에 대표 전환점 하나(F2 또는 F3)",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "significance",
+     "text": "일본 삼대 통일자 가운데 첫 번째 인물로 꼽힌다",
+     "scope": {
+      "who": "이 사람",
+      "limit": "통일을 완성한 것은 뒷사람"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "1560년 오케하자마에서 3천 명으로 이마가와 요시모토의 대군을 기습해 이겼다",
+     "scope": {
+      "who": "이 사람",
+      "limit": "병력 수는 한 문서의 것"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "1573년 쇼군 아시카가 요시아키를 몰아내 무로마치 막부를 끝냈다",
+     "scope": {
+      "who": "이 사람",
+      "limit": "1573년"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "1575년 나가시노 전투에서 화승총 부대로 다케다의 기마대를 무찔렀다",
+     "scope": {
+      "who": "이 사람",
+      "limit": "1575년 — 교대 사격은 논란이 있어 쓰지 않음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%98%A4%EB%8B%A4_%EB%85%B8%EB%B6%80%EB%82%98%EA%B0%80&action=raw",
+     "quote": "이러한 이유로 노부나가는 ‘일본 삼대 통일자’ 중 첫 번째 인물로 꼽힌다."
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%98%A4%EB%8B%A4_%EB%85%B8%EB%B6%80%EB%82%98%EA%B0%80&action=raw",
+     "quote": "노부나가는 단 3천 명의 병사로 기습을 감행하여 승리하였다."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Oda_Nobunaga&action=raw",
+     "quote": "overthrowing the nominally ruling [[shogun]] [[Ashikaga Yoshiaki]] and dissolving the [[Ashikaga Shogunate]] in 1573."
+    },
+    {
+     "id": "S4",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%98%A4%EB%8B%A4_%EB%85%B8%EB%B6%80%EB%82%98%EA%B0%80&action=raw",
+     "quote": "화승총 부대를 이용해"
+    }
+   ],
+   "forbidden": {
+    "words": [],
+    "paraphrase": [],
+    "claims": [
+     "삼단 교대 사격(논란)",
+     "일본을 통일했다(완성은 뒷사람)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 7134,
+   "hash": "4bae86b2ce071e2f",
+   "grade": 2,
+   "path": "인문·사회 > 동양사 > 인도·동남아",
+   "original": {
+    "question": "대륙부 동남아시아를 가리키며, 인도와 중국 문명의 영향을 함께 강조해 붙인 반도의 이름은 무엇일까요?",
+    "answer": "인도차이나반도",
+    "also": [
+     "인도차이나",
+     "인도지나반도",
+     "인도지나"
+    ],
+    "hint": "뒤에 프랑스가 세운 식민지의 이름에도 쓰였습니다.",
+    "explain": "이 명칭은 1804년 지리학자 말트브룅과 1808년 언어학자 존 레이든에게 함께 공을 돌립니다. 말트브룅 자신은 뒤에 중국의 영향이 지나치게 강조된다고 봐 다른 이름을 제안했습니다."
+   },
+   "answerScope": {
+    "kind": "반도 이름",
+    "mustDistinguish": [
+     "말레이반도 — 그 남쪽의 좁고 긴 부분"
+    ],
+    "finalAnswers": [
+     "인도차이나반도",
+     "인도차이나",
+     "인도지나반도",
+     "인도지나"
+    ]
+   },
+   "purpose": "이 답을 알면 동남아시아 역사를 읽을 때 왜 두 나라 이름이 섞인 지명인지 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "대륙부 동남아시아 · 인도와 중국 문명 영향을 함께 강조한 이름"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "프랑스 식민지 이름에도 쓰임"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "이 명칭은 …에게 함께 공을 돌립니다",
+     "why": "주어와 서술어가 어긋남",
+     "direction": "사람을 주어로 두 학자가 함께 이름의 주인으로 꼽힌다고(F1), 둘째 문장의 내용은 그대로(F3)",
+     "uses": [
+      "F1",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "이 이름을 지은 공은 보통 1804년의 지리학자 말트브룅과 1808년의 언어학자 존 레이든에게 함께 돌려진다",
+     "scope": {
+      "who": "이름의 고안자",
+      "limit": "통상 그렇게 본다는 말"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "레이든은 1808년 이 지역 주민과 언어를 가리키는 말로 썼다",
+     "scope": {
+      "who": "존 레이든",
+      "limit": "1808년"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "말트브룅은 뒤에 이 이름이 중국 영향을 지나치게 강조한다며 반대하고 다른 이름을 제안했다",
+     "scope": {
+      "who": "말트브룅",
+      "limit": "자기 저서의 뒤 판"
+     },
+     "certainty": "fact",
+     "causal": "중국 영향을 지나치게 강조한다고 보았기 때문",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Mainland_Southeast_Asia&action=raw",
+     "quote": "usually attributed jointly to the Danish-French geographer [[Conrad Malte-Brun]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Mainland_Southeast_Asia&action=raw",
+     "quote": "[[John Leyden]], who used the term ''Indo-Chinese'' to describe the area's inhabitants and their languages in 1808."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Mainland_Southeast_Asia&action=raw",
+     "quote": "Malte-Brun himself later argued against its use in a later edition"
+    }
+   ],
+   "forbidden": {
+    "words": [],
+    "paraphrase": [],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 11081,
+   "hash": "4e712596fee7093a",
+   "grade": 2,
+   "path": "스포츠·게임 > e스포츠·비디오게임 > 콘솔 게임",
+   "original": {
+    "question": "마이크로소프트가 2010년 처음 선보인 것으로 사용자의 몸동작을 입력으로 읽는 장치는 무엇일까요?",
+    "answer": "키넥트",
+    "also": [
+     "엑스박스 키넥트",
+     "Kinect"
+    ],
+    "hint": "개발 중에는 브라질의 한 도시 이름을 빌려 ‘프로젝트 나탈’이라 불렀습니다.",
+    "explain": "마이크로소프트는 2017년에 엑스박스 원용 키넥트 생산 중단을 발표했습니다. 의료 분야에서는 키넥트로 몸의 형태나 자세를 관찰하는 활용법도 제안됐습니다."
+   },
+   "answerScope": {
+    "kind": "게임 콘솔 주변 장치",
+    "mustDistinguish": [
+     "위 리모컨 · 플레이스테이션 무브 — 손에 드는 컨트롤러가 있다"
+    ],
+    "finalAnswers": [
+     "키넥트",
+     "엑스박스 키넥트",
+     "Kinect"
+    ]
+   },
+   "purpose": "이 답을 알면 몸으로 하는 게임이나 동작 인식 전시를 이해할 때 원리를 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "MS 2010년 · 몸동작을 입력으로 읽음"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "2017년 생산 중단 · 의료 분야 활용 제안"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "프로젝트 나탈",
+     "why": "코드명 일화는 장치를 떠올리게 하지 못함",
+     "direction": "빈손으로 TV 앞에서 춤추는 장면(F1·F3) — 질문의 몸동작 말은 되풀이하지 말고 빈손 · 목소리를 앞에",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "손에 쥐는 컨트롤러 없이 몸으로 게임을 한다",
+     "scope": {
+      "who": "이 장치",
+      "limit": "위 · 무브와 다른 점"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "카메라로 동작을 읽고 마이크로 목소리도 알아듣는다",
+     "scope": {
+      "who": "이 장치",
+      "limit": "센서 구성"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "엑스박스용 춤 게임 댄스 센트럴이 출시작으로 나왔다",
+     "scope": {
+      "who": "댄스 센트럴",
+      "limit": "출시작"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%82%A4%EB%84%A5%ED%8A%B8&action=raw",
+     "quote": "컨트롤러 없이 이용자의 신체를 이용하여 게임과 엔터테인먼트를 경험할 수 있는"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%82%A4%EB%84%A5%ED%8A%B8&action=raw",
+     "quote": "마이크 모듈로 음성을 인식한다."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Kinect&action=raw",
+     "quote": "committed to developing games for the unit, such as the launch title ''[[Dance Central]]'' from Harmonix."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "키넥",
+     "Kine"
+    ],
+    "paraphrase": [
+     "움직임 연결",
+     "키네틱"
+    ],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 11989,
+   "hash": "14182421a6f3a023",
+   "grade": 2,
+   "path": "스포츠·게임 > e스포츠·비디오게임 > e스포츠 대회·리그",
+   "original": {
+    "question": "스타크래프트에서 임요환과 홍진호가 맞붙을 때 팬들이 붙인 대진의 별명은 무엇일까요?",
+    "answer": "임진록",
+    "also": [],
+    "hint": "2001년 코카콜라배 스타리그에서는 두 선수가 다섯 번째 세트까지 겨뤘습니다.",
+    "explain": "2004년 스타리그 4강의 임진록에서는 임요환이 세 경기 연속으로 벙커를 이용한 초반 공격에 성공했습니다. 시리즈는 30분 안에 끝났습니다."
+   },
+   "answerScope": {
+    "kind": "대진 별명",
+    "mustDistinguish": [
+     "리쌍록 — 이영호와 이제동의 대진(이 카드 힌트에는 쓰지 않는다)"
+    ],
+    "finalAnswers": [
+     "임진록"
+    ]
+   },
+   "purpose": "이 답을 알면 e스포츠 이야기에서 유명 라이벌전을 가리키는 말을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "스타크래프트 · 임요환과 홍진호의 대진 별명"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "2004 4강 세 경기 연속 벙커 공격 · 30분 안에 끝"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "2001년 코카콜라배",
+     "why": "별명을 떠올리게 하지 않음",
+     "direction": "조선 시대 왜란을 다룬 옛 군담소설과 이름이 같다는 다른 길(F1·F2) — 전쟁 이름은 쓰지 말고 이순신 · 사명당이 활약하는 이야기로",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "같은 이름의 조선 시대 군담소설이 있다",
+     "scope": {
+      "who": "작자 · 연대 미상의 소설",
+      "limit": "17세기 이후 작품으로 보임"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "그 소설은 1592년에 터진 왜란을 배경으로 이순신 · 사명당 등의 활약을 그린다",
+     "scope": {
+      "who": "소설의 내용",
+      "limit": "허구가 섞임"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9E%84%EC%A7%84%EB%A1%9D&action=raw",
+     "quote": "작자 및 연대 미상의 비현실적이고 전기적인 조선 시대 [[군담소설]]이다."
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9E%84%EC%A7%84%EB%A1%9D&action=raw",
+     "quote": "내용은 실존 인물인 [[사명당]], [[이순신]], [[서산대사]] 등의 활약으로 적군을 물리치고"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "임진",
+     "진록"
+    ],
+    "paraphrase": [
+     "성을 딴",
+     "한 글자씩"
+    ],
+    "claims": [
+     "별명이 소설에서 따온 것이라는 말(문서는 선수 이름 한 자씩이라고만 함)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6805,
+   "hash": "3cf38b6677d59160",
+   "grade": 2,
+   "path": "인문·사회 > 동양사 > 중동·이슬람 세계",
+   "original": {
+    "question": "시리아의 수도로, 사람이 끊이지 않고 살아온 세계에서 가장 오래된 도시 가운데 하나인 곳은 어디일까요?",
+    "answer": "다마스쿠스",
+    "also": [
+     "다마스커스",
+     "다마스쿠스시",
+     "다메섹"
+    ],
+    "hint": "우마이야 대모스크에는 세례 요한의 머리가 묻혔다는 전승이 있습니다.",
+    "explain": "661~750년에는 칼리파국의 수도였습니다."
+   },
+   "answerScope": {
+    "kind": "도시",
+    "mustDistinguish": [
+     "알레포 — 시리아의 다른 큰 도시",
+     "바그다드 — 아바스 왕조의 수도"
+    ],
+    "finalAnswers": [
+     "다마스쿠스",
+     "다마스커스",
+     "다마스쿠스시",
+     "다메섹"
+    ]
+   },
+   "purpose": "이 답을 알면 중동 역사나 성경 이야기를 읽을 때 무대가 어디인지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "시리아의 수도 · 끊이지 않고 살아온 가장 오래된 도시 가운데 하나"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "661~750년 칼리파국의 수도"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "우마이야 대모스크",
+     "why": "모스크를 아는 사람에게만 이어짐",
+     "direction": "성경에서 박해하러 가던 바울이 길에서 변한 그 목적지라는 이야기(F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "신약성경에서 사도 바울은 이 도시로 가던 길에 예수의 환상을 겪고 회심의 계기를 맞는다",
+     "scope": {
+      "who": "사도 바울",
+      "limit": "성경의 이야기"
+     },
+     "certainty": "legend",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "바라다 강이 도시를 지나며 물을 댄다",
+     "scope": {
+      "who": "바라다 강",
+      "limit": "옛 시가는 강 남안"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8B%A4%EB%A7%88%EC%8A%A4%EC%BF%A0%EC%8A%A4&action=raw",
+     "quote": "[[사도 바울]]이 한창 크리스천을 탄압하던 시절 예수의 환상을 체험한"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Damascus&action=raw",
+     "quote": "The [[Barada|Barada River]] flows through Damascus."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "다마스",
+     "다메"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "다마스크 직물 · 다마스쿠스 강철(답 글자가 샘)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 187,
+   "hash": "5d6111ebd001b527",
+   "grade": 2,
+   "path": "스포츠·게임 > e스포츠·비디오게임 > PC·온라인 게임",
+   "original": {
+    "question": "라이엇 게임즈가 만들었으며, '소환사의 협곡'에서 챔피언을 골라 5대5로 겨루는 PC 온라인 게임은 무엇일까요?",
+    "answer": "리그 오브 레전드",
+    "also": [
+     "롤",
+     "LoL",
+     "League of Legends"
+    ],
+    "hint": "해마다 열리는 월드 챔피언십이 대표적인 e스포츠 대회입니다.",
+    "explain": "이 게임의 세계 대회에서는 한국 팀들이 여러 차례 우승했습니다."
+   },
+   "answerScope": {
+    "kind": "PC 온라인 게임",
+    "mustDistinguish": [
+     "도타 2 — 밸브",
+     "히어로즈 오브 더 스톰 — 블리자드"
+    ],
+    "finalAnswers": [
+     "리그 오브 레전드",
+     "롤",
+     "LoL",
+     "League of Legends"
+    ]
+   },
+   "purpose": "이 답을 알면 e스포츠 중계에서 승리 조건과 선수 이야기를 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "라이엇 게임즈 · 소환사의 협곡 · 챔피언 5대5"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "한국 팀의 세계 대회 여러 번 우승"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "월드 챔피언십",
+     "why": "여러 게임에 맞음",
+     "direction": "상대 넥서스 깨기(F1)와 페이커의 종목(F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "상대 본진의 '넥서스'를 부수면 이긴다",
+     "scope": {
+      "who": "소환사의 협곡 기본 모드",
+      "limit": "승리 조건"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "페이커(이상혁)가 뛰는 종목이다",
+     "scope": {
+      "who": "페이커",
+      "limit": "T1 소속 미드라이너"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "미니언이 자동으로 생겨 라인을 따라 진격하고 포탑이 라인을 지킨다",
+     "scope": {
+      "who": "소환사의 협곡",
+      "limit": "기본 모드"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A6%AC%EA%B7%B8_%EC%98%A4%EB%B8%8C_%EB%A0%88%EC%A0%84%EB%93%9C&action=raw",
+     "quote": "한 팀이 상대팀의 본진에 있는 '[[넥서스]]'를 파괴하면 승리하게 된다."
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8E%98%EC%9D%B4%EC%BB%A4&action=raw",
+     "quote": "[[대한민국]]의 [[리그 오브 레전드]] [[프로게이머]]이다."
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%A6%AC%EA%B7%B8_%EC%98%A4%EB%B8%8C_%EB%A0%88%EC%A0%84%EB%93%9C&action=raw",
+     "quote": "미니언이라는 자동적으로 생성되는 병사들이 상대방 진영으로 진격하는 통로"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "레전드",
+     "리그"
+    ],
+    "paraphrase": [
+     "전설의 리그"
+    ],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 2910,
+   "hash": "bb7108eaebd7df20",
+   "grade": 3,
+   "path": "스포츠·게임 > e스포츠·비디오게임 > e스포츠 대회·리그",
+   "original": {
+    "question": "2004년 스타크래프트 프로리그 결승에 10만 명이 모였다고 전해져 e스포츠 대중화의 상징이 된 부산의 해수욕장은 어디일까요?",
+    "answer": "광안리",
+    "also": [
+     "광안리 해수욕장",
+     "광안리 해변"
+    ],
+    "hint": "부산불꽃축제가 열리는 바닷가로, 바다를 가로지르는 큰 다리의 밤 조명이 이름났습니다.",
+    "explain": "이 결승은 \"광안리 대첩\" 이라고도 불립니다."
+   },
+   "answerScope": {
+    "kind": "해수욕장",
+    "mustDistinguish": [
+     "해운대 — 부산의 다른 해수욕장"
+    ],
+    "finalAnswers": [
+     "광안리",
+     "광안리 해수욕장",
+     "광안리 해변"
+    ]
+   },
+   "purpose": "이 답을 알면 e스포츠 흥행의 상징 장소 이야기를 이해할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "2004 프로리그 결승 10만 명 · 부산 해수욕장"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "부산불꽃축제 · 바다를 가로지르는 다리 조명"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "\"광안리 대첩\" 이라고도",
+     "why": "따옴표 뒤 띄어쓰기",
+     "direction": "원문 사실 그대로 조사를 붙여 쓰기(F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "이곳에서 계속 열린 결승전은 e스포츠 팬과 게임 언론 사이에서 '광안리 대첩'이라고도 불린다",
+     "scope": {
+      "who": "프로리그 결승",
+      "limit": "팬 · 게임 전문 언론 사이의 별명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "첫 결승(2004년 7월 17일)에서는 한빛 스타즈가 SKT T1을 4대3으로 이겼다",
+     "scope": {
+      "who": "1차 결승",
+      "limit": "2004년 1라운드 결승"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B4%91%EC%95%88%EB%A6%AC_%EB%8C%80%EC%B2%A9&action=raw",
+     "quote": "중요한 결승전 경기'라고 하여 '''광안리 대첩'''"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B4%91%EC%95%88%EB%A6%AC_%EB%8C%80%EC%B2%A9&action=raw",
+     "quote": "경기 결과 4:3로 한빛 스타즈가 우승했다."
+    }
+   ],
+   "forbidden": {
+    "words": [],
+    "paraphrase": [],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 13831,
+   "hash": "7130883f97426c2f",
+   "grade": 2,
+   "path": "스포츠·게임 > e스포츠·비디오게임 > PC·온라인 게임",
+   "original": {
+    "question": "온라인 게임에서 캐릭터가 더는 레벨을 올릴 수 없는 단계에 이른 걸 흔히 뭐라고 할까요?",
+    "answer": "만렙",
+    "also": [
+     "만레벨",
+     "최고 레벨",
+     "풀렙"
+    ],
+    "hint": "이 단계에 도달한 캐릭터에게만 열리는 지역도 있습니다.",
+    "explain": "만렙의 기준이 늘 고정돼 있는 건 아닙니다. 이용자들의 평균 레벨에 따라 상한선이 달라지는 게임도 있죠."
+   },
+   "answerScope": {
+    "kind": "게임 은어",
+    "mustDistinguish": [
+     "쪼렙 — 낮은 레벨"
+    ],
+    "finalAnswers": [
+     "만렙",
+     "만레벨",
+     "최고 레벨",
+     "풀렙",
+     "최대 레벨"
+    ]
+   },
+   "purpose": "이 답을 알면 게임 대화나 일상 비유에서 끝까지 올렸다는 말을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "온라인 게임 · 더는 레벨을 올릴 수 없는 단계"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "기준이 고정돼 있지 않고 상한이 달라지기도 함"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "이 단계에 도달한 캐릭터",
+     "why": "질문 정의를 되풀이",
+     "direction": "친구에게 축하를 건네며 '찍었다'고 하는 말 장면(F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "흔히 '찍었다'는 말과 함께 써서 축하를 건넨다",
+     "scope": {
+      "who": "게임 이용자의 말투",
+      "limit": "예문"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "이 단계의 캐릭터만 갈 수 있는 지역이 따로 있는 게임이 있다",
+     "scope": {
+      "who": "일부 온라인 게임",
+      "limit": "우리말샘 풀이를 인용한 글"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wiktionary.org/w/index.php?title=%EB%A7%8C%EB%A0%99&action=raw",
+     "quote": "너 어제 만렙 찍었다며? 축하해!"
+    },
+    {
+     "id": "S2",
+     "url": "https://www.yugacrew.com/yugawiki/%EB%A7%8C%EB%A0%99",
+     "quote": "온라인 게임에서 레벨이 최고점에 도달한 캐릭터만 갈 수 있는 지역"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "만레",
+     "렙"
+    ],
+    "paraphrase": [
+     "가득 찬 레벨",
+     "꽉 찬"
+    ],
+    "claims": []
+   },
+   "short": [
+    "hint: '찍었다' 용례 말고는 다른 길이 약함 — 일상 비유 뜻은 근거를 못 찾음. 원문을 두는 것도 가능"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 13878,
+   "hash": "d8f8da58224555c8",
+   "grade": 2,
+   "path": "인문·사회 > 동양사 > 일본사",
+   "original": {
+    "question": "1904년 대한제국을 둘러싼 주도권 다툼으로 시작돼 이듬해 포츠머스 조약으로 끝난 전쟁은 무엇일까요?",
+    "answer": "러일 전쟁",
+    "also": [
+     "노일전쟁"
+    ],
+    "hint": "뤼순항을 구하러 발트 함대가 2만 9천 km를 항해했습니다.",
+    "explain": "러일 전쟁을 끝내기 위해 러시아와 일본을 협상 자리에 불러 모은 나라는 미국이었습니다. 이 일을 주선한 미국 대통령 시어도어 루스벨트는 노벨 평화상을 받았죠."
+   },
+   "answerScope": {
+    "kind": "전쟁",
+    "mustDistinguish": [
+     "청일 전쟁 — 1894년, 시모노세키 조약"
+    ],
+    "finalAnswers": [
+     "러일 전쟁",
+     "노일전쟁",
+     "일로 전쟁",
+     "일아 전쟁"
+    ]
+   },
+   "purpose": "이 답을 알면 대한제국 시기의 국제 정세를 설명할 때 어느 전쟁이 일본의 우위를 정했는지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "hint"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "1904년 대한제국 주도권 다툼 · 포츠머스 조약"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "미국의 중재 · 루스벨트의 노벨 평화상"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "사실",
+     "text": "2만 9천 km",
+     "why": "거리 수치가 틀리거나 문서끼리 다름",
+     "direction": "숫자를 빼고, 먼 바다를 돌아온 발트 함대가 쓰시마 앞바다에서 크게 진 장면(F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "1905년 5월 쓰시마 해전에서 러시아의 발트 함대가 크게 졌다",
+     "scope": {
+      "who": "발트 함대(제2태평양함대)",
+      "limit": "1905년 5월 27~28일"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "그 해전의 일본 함대 사령관은 도고 헤이하치로였다",
+     "scope": {
+      "who": "도고 헤이하치로",
+      "limit": "쓰시마 해전"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "발트 함대는 일곱 달 넘게 약 1만 8천 해리(약 3만 3천 km)를 항해해 왔다",
+     "scope": {
+      "who": "발트 함대",
+      "limit": "거리는 영문 위키 수치 — 국문 위키는 2만 9천 km"
+     },
+     "certainty": "estimate",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Battle_of_Tsushima&action=raw",
+     "quote": "The loss of almost every heavy warship of the [[Baltic Fleet]] forced Russia to sue for peace"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Battle_of_Tsushima&action=raw",
+     "quote": "Japanese Combined Fleet under Admiral [[Tōgō Heihachirō]]"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Battle_of_Tsushima&action=raw",
+     "quote": "which had sailed over seven months and {{convert|18000|nmi|km|lk=in}} from the [[Baltic Sea]]."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "러일",
+     "노일",
+     "일로",
+     "일아"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "29,000km",
+     "지구를 한 바퀴"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 11009,
+   "hash": "5a48a7e6c52d99eb",
+   "grade": 3,
+   "path": "인문·사회 > 동양사 > 일본사",
+   "original": {
+    "question": "일본이 데지마에 머무르던 네덜란드인과 교류하면서 쌓아 올린 서양 학문을 무엇이라고 할까요?",
+    "answer": "난학",
+    "also": [
+     "란가쿠",
+     "란학"
+    ],
+    "hint": "이 학문을 통해 일본은 서양의 기술과 의학이 어떻게 발전하고 있는지 살필 수 있었습니다.",
+    "explain": "난학이 활발해지면서 1774년에는 서양의 해부학을 옮긴 ‘해체신서’가 출간됐습니다."
+   },
+   "answerScope": {
+    "kind": "학문 갈래",
+    "mustDistinguish": [
+     "양학 — 네덜란드 밖까지 넓힌 서양 학문",
+     "국학 — 일본 고전 연구"
+    ],
+    "finalAnswers": [
+     "난학",
+     "란가쿠",
+     "란학"
+    ]
+   },
+   "purpose": "이 답을 알면 메이지 이전 일본이 서양 지식을 어떻게 받아들였는지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "데지마의 네덜란드인과 교류하며 쌓은 서양 학문"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1774년 해체신서 출간"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "서양의 기술과 의학이",
+     "why": "질문 뜻풀이를 되풀이",
+     "direction": "정전기를 일으키는 신기한 장치 에레키테루를 만든 이들의 공부였다는 장면(F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "이 학문을 하던 일본인들은 정전기를 일으키는 장치 '에레키테루'를 만들었다",
+     "scope": {
+      "who": "히라가 겐나이 등",
+      "limit": "1770년대"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "쇼군 도쿠가와 요시무네가 서양 책 금지를 풀고 학자들에게 네덜란드어를 배우게 한 뒤 연구가 활발해졌다",
+     "scope": {
+      "who": "아오키 곤요 · 노로 겐조",
+      "limit": "18세기 전반"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Rangaku&action=raw",
+     "quote": "Japan's first [[electrostatic generator]] (1776), called [[Elekiter]]u, developed through Rangaku"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%82%9C%ED%95%99&action=raw",
+     "quote": "[[네덜란드어]]를 배우도록 명한 이후로 서양학문 연구가 활발하게 되었다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "란",
+     "난"
+    ],
+    "paraphrase": [
+     "네덜란드 학문",
+     "화란"
+    ],
+    "claims": [
+     "'난'이 무슨 글자인지(첫 글자가 샘)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 2907,
+   "hash": "da01c4b942ba7613",
+   "grade": 1,
+   "path": "스포츠·게임 > e스포츠·비디오게임 > e스포츠 대회·리그",
+   "original": {
+    "question": "e스포츠 대회에 출전하며 컴퓨터 게임을 직업으로 삼는 사람을 무엇이라고 할까요?",
+    "answer": "프로게이머",
+    "also": [],
+    "hint": "한국과 중국에서는 대기업이 선수와 팀을 후원하기도 합니다.",
+    "explain": "한국에서는 2003년 온게임넷의 스타크래프트 프로리그 방송을 계기로 널리 알려졌고, 프로게임단도 잇달아 생겼습니다."
+   },
+   "answerScope": {
+    "kind": "직업",
+    "mustDistinguish": [
+     "게임 스트리머 — 방송이 주업",
+     "게임 개발자 — 만드는 사람"
+    ],
+    "finalAnswers": [
+     "프로게이머"
+    ]
+   },
+   "purpose": "이 답을 알면 e스포츠 선수라는 직업이 무엇인지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "e스포츠 대회 출전 · 컴퓨터 게임이 직업"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "2003 온게임넷 프로리그 방송으로 알려지고 게임단이 늘어남"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "대기업이 선수와 팀을 후원",
+     "why": "모든 프로 스포츠에 맞음",
+     "direction": "테란의 황제 임요환(F2)과 페이커(F1)의 직업이라는 대표 보기",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "페이커(이상혁)가 이 직업이다",
+     "scope": {
+      "who": "페이커",
+      "limit": "리그 오브 레전드"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "'테란의 황제'라 불린 임요환이 걸은 길이다",
+     "scope": {
+      "who": "임요환",
+      "limit": "전직"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8E%98%EC%9D%B4%EC%BB%A4&action=raw",
+     "quote": "[[대한민국]]의 [[리그 오브 레전드]] [[프로게이머]]이다."
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9E%84%EC%9A%94%ED%99%98&action=raw",
+     "quote": "임요환은 ‘테란의 황제’라는 별명을 얻게 되었다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "게이머"
+    ],
+    "paraphrase": [
+     "직업 게임인"
+    ],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 4088,
+   "hash": "a1b5876e47d4ea50",
+   "grade": 2,
+   "path": "스포츠·게임 > e스포츠·비디오게임 > PC·온라인 게임",
+   "original": {
+    "question": "네오플이 만들고 넥슨 등이 서비스하며, 중국에서 크게 흥행한 온라인 액션 RPG는 무엇일까요?",
+    "answer": "던전앤파이터",
+    "also": [
+     "던파",
+     "Dungeon & Fighter",
+     "DNF"
+    ],
+    "hint": "2018년 5월 기준 전 세계 이용자가 6억 명을 넘었습니다.",
+    "explain": "한국에서는 2005년 8월 10일 출시됐습니다. 개발사 네오플은 2008년 넥슨에 편입됐습니다."
+   },
+   "answerScope": {
+    "kind": "온라인 게임",
+    "mustDistinguish": [
+     "메이플스토리 — 2D 옆 화면 MMORPG",
+     "엘소드 — 다른 개발사"
+    ],
+    "finalAnswers": [
+     "던전앤파이터",
+     "던파",
+     "Dungeon & Fighter",
+     "DNF",
+     "디엔에프"
+    ]
+   },
+   "purpose": "이 답을 알면 국산 온라인 게임의 해외 흥행 이야기를 할 때 어떤 게임인지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "네오플 개발 · 넥슨 서비스 · 중국 흥행 · 온라인 액션 RPG"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "2005년 8월 10일 한국 출시 · 2008년 네오플의 넥슨 편입"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "이용자가 6억 명",
+     "why": "수치는 게임을 떠올리게 하지 않음",
+     "direction": "귀검사를 골라(F2) 옛 오락실처럼 옆으로 나아가며 적을 때려눕히는 장면(F1)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "옛 오락실의 횡스크롤 격투 액션(골든 액스 · 더블 드래곤)과 닮았다",
+     "scope": {
+      "who": "이 게임",
+      "limit": "2D 옆 화면 진행"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "귀검사 · 격투가 같은 직업이 있다",
+     "scope": {
+      "who": "직업 캐릭터",
+      "limit": "여러 직업 가운데 둘"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "일본에서는 '아라드 전기'라는 이름으로 나왔다",
+     "scope": {
+      "who": "일본 서비스",
+      "limit": "2006년"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Dungeon_Fighter_Online&action=raw",
+     "quote": "similar to 2D [[Side-scrolling video game|side-scrolling]] [[arcade game|arcade]] [[hack and slash]]/[[beat 'em up]] games, such as ''[[Golden Axe]]'' or ''[[Double Dragon]]''."
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8D%98%EC%A0%84%EC%95%A4%ED%8C%8C%EC%9D%B4%ED%84%B0&action=raw",
+     "quote": "귀검사(여) 직업 추가"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8D%98%EC%A0%84%EC%95%A4%ED%8C%8C%EC%9D%B4%ED%84%B0&action=raw",
+     "quote": "[[일본어]](아라드 전기)"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "던전",
+     "파이터",
+     "던파"
+    ],
+    "paraphrase": [
+     "지하 감옥 싸움꾼"
+    ],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 1996,
+   "hash": "ee7b0f4fb8aeb04e",
+   "grade": 3,
+   "path": "인문·사회 > 동양사 > 일본사",
+   "original": {
+    "question": "15~16세기 지방 영주들의 내전과 하극상이 이어진 일본의 시기는 무엇일까요?",
+    "answer": "센고쿠 시대",
+    "also": [
+     "전국시대",
+     "일본 전국시대",
+     "센코쿠 시대"
+    ],
+    "hint": "1467년 시작된 오닌의 난을 이 시기의 방아쇠로 흔히 봅니다.",
+    "explain": "이 시기의 세 통일자 가운데 히데요시는 농민 출신에서 무사와 다이묘를 거쳐 간파쿠까지 올랐습니다."
+   },
+   "answerScope": {
+    "kind": "일본사의 시대",
+    "mustDistinguish": [
+     "에도 시대 — 통일 뒤 평화기",
+     "남북조 시대 — 14세기"
+    ],
+    "finalAnswers": [
+     "센고쿠 시대",
+     "전국시대",
+     "일본 전국시대",
+     "센코쿠 시대",
+     "센고쿠"
+    ]
+   },
+   "purpose": "이 답을 알면 일본 통일 과정의 배경을 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "15~16세기 영주들의 내전과 하극상"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "1467년 오닌의 난이 방아쇠"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "히데요시는",
+     "why": "한 사람의 출세 이야기뿐",
+     "direction": "시대가 어떻게 끝을 향했는지(F1) 중심에 하극상의 예 한 줄(F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "오다 노부나가 · 도요토미 히데요시 · 도쿠가와 이에야스가 중앙 정부를 되살려 '삼대 통일자'로 꼽힌다",
+     "scope": {
+      "who": "세 사람",
+      "limit": "오늘날 일본의 평가"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "하극상의 가장 극적인 예로 흔히 농민 출신에서 간파쿠까지 오른 히데요시가 꼽힌다",
+     "scope": {
+      "who": "도요토미 히데요시",
+      "limit": "흔한 평가"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "하극상(게코쿠조)은 아랫사람이 윗사람을 이긴다는 뜻이다",
+     "scope": {
+      "who": "용어",
+      "limit": "이 시기의 풍조"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Sengoku_period&action=raw",
+     "quote": "the \"three great unifiers\"|三英傑}} for their restoration of Japan's [[central government]]."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Sengoku_period&action=raw",
+     "quote": "often considered to be that of [[Toyotomi Hideyoshi]], who rose from a peasant background"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Sengoku_period&action=raw",
+     "quote": "which means \"low conquers high\"."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "센고쿠",
+     "전국"
+    ],
+    "paraphrase": [],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 6452,
+   "hash": "6aef6c172c3ae669",
+   "grade": 2,
+   "path": "인문·사회 > 동양사 > 일본사",
+   "original": {
+    "question": "1600년 세키가하라 전투에서 동군을 이끌고 승리한 뒤 에도 막부의 첫 쇼군이 된 인물은 누구일까요?",
+    "answer": "도쿠가와 이에야스",
+    "also": [],
+    "hint": "두견새에 빗댄 시에서 '울 때까지 기다리겠다'는 태도로 묘사되는 무장입니다.",
+    "explain": "그는 죽은 뒤 '도쇼다이곤겐'이라는 이름으로 신격화되었습니다. 유언에는 주검을 스루가 구노잔에 묻고 장례는 에도 조조사에서 치르라는 지시를 남겼습니다."
+   },
+   "answerScope": {
+    "kind": "인물",
+    "mustDistinguish": [
+     "도요토미 히데요시 — 쇼군이 아닌 간파쿠"
+    ],
+    "finalAnswers": [
+     "도쿠가와 이에야스",
+     "이에야스",
+     "덕천가강"
+    ]
+   },
+   "purpose": "이 답을 알면 에도 시대가 어떻게 시작됐는지 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "1600년 세키가하라 동군 승리 · 에도 막부 첫 쇼군"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "울 때까지 기다리는 두견새 시"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "유언에는 주검을",
+     "why": "사후 이야기뿐",
+     "direction": "그가 세운 체제가 얼마나 오래갔는지(F1)와 물러나서도 쥔 실권(F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "significance",
+     "text": "그가 연 막부는 1603년부터 1868년까지 260년 넘게 이어졌다",
+     "scope": {
+      "who": "에도 막부",
+      "limit": "1603~1868"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "1605년 쇼군 자리를 내놓고도 1616년 죽을 때까지 실권을 쥐었다",
+     "scope": {
+      "who": "이 사람",
+      "limit": "1605~1616"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "죽은 뒤 '도쇼다이곤겐'으로 불린다",
+     "scope": {
+      "who": "이 사람",
+      "limit": "사후 호칭"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Tokugawa_shogunate&action=raw",
+     "quote": "| life_span              = 1603–1868"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Tokugawa_Ieyasu&action=raw",
+     "quote": "voluntarily resigned from his position in 1605, although he still held the [[de facto]] control of government until his death in 1616."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Tokugawa_Ieyasu&action=raw",
+     "quote": "| nickname = \"Tosho Dai-Gongen\""
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "도쿠가와",
+     "이에야"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "260년 내내 전쟁이 없었다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12500,
+   "hash": "b7b6059774b9d856",
+   "grade": 3,
+   "path": "인문·사회 > 사회 제도 > 교육 제도",
+   "original": {
+    "question": "학생이 교사가 준 자료를 미리 보고 등교한 뒤에는 배운 내용을 과제에 적용하는 방식은 무엇일까요?",
+    "answer": "역진행 수업",
+    "also": [
+     "플립드러닝",
+     "플립러닝",
+     "거꾸로 교실",
+     "거꾸로 수업",
+     "역전학습",
+     "거꾸로 학습"
+    ],
+    "hint": "학교 밖에서 인터넷을 쓰기 어려운 학생에게는 효과가 떨어질 수 있다는 우려가 있습니다.",
+    "explain": "역진행 수업을 실천하는 이들 사이에서는 ‘강단 위의 현인’ 대신 ‘객석의 안내자’라는 문구가 표어가 됐습니다. 교사가 학생 곁에서 배움을 돕는 역할에 무게를 둔 표현입니다."
+   },
+   "answerScope": {
+    "kind": "수업 방식",
+    "mustDistinguish": [
+     "블렌디드 러닝 — 온·오프라인 섞기 전반",
+     "거꾸로가 아닌 예습 — 영상 없이 교과서 읽기"
+    ],
+    "finalAnswers": [
+     "역진행 수업",
+     "플립드러닝",
+     "플립러닝",
+     "거꾸로 교실",
+     "거꾸로 수업",
+     "역전학습",
+     "거꾸로 학습",
+     "플립드 클래스룸",
+     "플립트 클래스룸",
+     "플립 클래스",
+     "역전수업"
+    ]
+   },
+   "purpose": "이 답을 알면 요즘 학교 수업 개선 이야기를 들을 때 무엇을 바꾸는 방식인지 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "집에서 자료를 미리 보고 학교에서 적용"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "'강단 위의 현인' 대신 '객석의 안내자' 표어 · 교사가 곁에서 돕는 역할"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "인터넷을 쓰기 어려운",
+     "why": "단점 이야기라 이름으로 이어지지 않음",
+     "direction": "미국의 두 화학 교사가 결석생 때문에 강의를 녹화해 올린 일화로(F1)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "2007년 미국의 고교 화학 교사 조너선 버그만과 에런 샘스가 결석한 학생을 위해 강의를 녹화해 올리며 이 방식을 실천하기 시작했다",
+     "scope": {
+      "who": "우드랜드파크 고교 두 교사",
+      "limit": "고등학교에서의 시작 — 방식 전체의 최초 발명은 아님"
+     },
+     "certainty": "fact",
+     "causal": "수업을 빠진 학생을 돕기 위해",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Flipped_classroom&action=raw",
+     "quote": "in 2007, they recorded their lectures and posted them online to accommodate students who missed their classes."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "거꾸로",
+     "역진",
+     "플립",
+     "역전"
+    ],
+    "paraphrase": [
+     "뒤집",
+     "뒤바",
+     "반대로",
+     "순서를 바꾼"
+    ],
+    "claims": [
+     "두 교사가 처음 발명했다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 1912,
+   "hash": "7592165d05f41b3d",
+   "grade": 1,
+   "path": "인문·사회 > 사회 제도 > 교육 제도",
+   "original": {
+    "question": "대학에서 수업을 들은 양에 따라 부여하는 단위는 무엇일까요?",
+    "answer": "학점",
+    "also": [],
+    "hint": "수강 신청을 할 때 과목마다 붙어 있는 3 같은 숫자입니다.",
+    "explain": "고등교육법 시행령은 수업 15시간 이상을 1단위로 보며, 실험·실습은 30시간 이상을 기준으로 합니다."
+   },
+   "answerScope": {
+    "kind": "단위 이름",
+    "mustDistinguish": [
+     "평점 — 성적을 점수로 낸 값"
+    ],
+    "finalAnswers": [
+     "학점"
+    ]
+   },
+   "purpose": "이 답을 알면 대학 수강 신청과 졸업 요건을 볼 때 숫자의 뜻을 이해할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "대학에서 수업 들은 양에 따라 부여하는 단위"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "수강 신청 때 과목마다 붙은 3 같은 숫자"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "사실",
+     "text": "실험·실습은 30시간",
+     "why": "시행령에 없는 규정을 시행령 것으로 씀",
+     "direction": "30시간 대목을 빼고 최소 15시간 기준(F1)에, 둘째 거리는 쌓이면 학위가 되는 학점은행제(F2)",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "고등교육법 시행령은 1단위에 필요한 수업을 매 학기 최소 15시간 이상으로 정한다(과목별 시간은 학교가 정함)",
+     "scope": {
+      "who": "국내 대학 등 고등교육기관",
+      "limit": "시행령 제14조 — 실험·실습 30시간 규정은 시행령에 없음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "학점은행제는 학교 밖 학습과 자격도 이 단위로 인정해 쌓이면 학위를 딸 수 있게 한다",
+     "scope": {
+      "who": "학점은행제 이용자",
+      "limit": "학점인정 등에 관한 법률 · 일정 기준 충족 때"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "평점과는 다른 말인데 헷갈려하는 대학생이 많다",
+     "scope": {
+      "who": "대학생",
+      "limit": "국문 위키의 말"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://www.ulex.co.kr/%EB%B2%95%EB%A5%A0/269709-002233-%EA%B3%A0%EB%93%B1%EA%B5%90%EC%9C%A1%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9",
+     "quote": "매 학기 최소 15시간 이상으로 한다."
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%99%EC%A0%90%EC%9D%80%ED%96%89%EC%A0%9C&action=raw",
+     "quote": "학점이 누적되어 일정 기준을 충족하면 학위취득을 가능하게"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%99%EC%A0%90&action=raw",
+     "quote": "[[평점]]과 학점을 헷갈려하는 대학생이 많다."
+    }
+   ],
+   "forbidden": {
+    "words": [],
+    "paraphrase": [],
+    "claims": [
+     "시행령이 실험·실습 30시간을 정한다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12496,
+   "hash": "ce678597d2352b60",
+   "grade": 3,
+   "path": "인문·사회 > 사회 제도 > 교육 제도",
+   "original": {
+    "question": "소수의 인재를 선발해 고등교육을 하는 프랑스 특유의 학교 체계를 무엇이라고 할까요?",
+    "answer": "그랑제콜",
+    "also": [
+     "프랑스 그랑제콜",
+     "그랑제꼴"
+    ],
+    "hint": "입학시험에 한 번 떨어지면 같은 시험에 다시 응시할 수 없습니다.",
+    "explain": "그랑제콜은 프랑스 혁명 뒤 나폴레옹이 중앙집권을 강화할 인재를 기르려고 세우기 시작했습니다. 입학을 원하는 바칼로레아 상위 성적자는 준비반에서 2년을 공부한 뒤 경쟁시험을 치릅니다."
+   },
+   "answerScope": {
+    "kind": "고등교육 체계",
+    "mustDistinguish": [
+     "일반 대학(université) — 바칼로레아로 진학하는 별도 체계",
+     "리세 — 고등학교"
+    ],
+    "finalAnswers": [
+     "그랑제콜",
+     "프랑스 그랑제콜",
+     "그랑제꼴"
+    ]
+   },
+   "purpose": "이 답을 알면 프랑스의 엘리트 선발과 학벌 이야기를 이해할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "hint",
+    "explain"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "소수 인재를 선발하는 프랑스 특유의 고등교육 학교 체계"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "wrong",
+     "text": "다시 응시할 수 없습니다",
+     "why": "재도전 길이 있음",
+     "direction": "재응시 이야기를 버리고, 마크롱의 모교였던 국립행정학교(F1·F2)와 사르트르의 고등사범학교(F3)가 속한 곳이라는 대표 보기",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "사실",
+     "text": "나폴레옹이 …세우기 시작",
+     "why": "나폴레옹이 시작한 것이 아님",
+     "direction": "이름의 시작 1794년과 더 오래된 학교(F7), 둘째 거리는 준비반 뒤 경쟁시험(F6)",
+     "uses": [
+      "F7",
+      "F6"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "마크롱 대통령이 나온 국립행정학교(ENA)가 여기에 속했다",
+     "scope": {
+      "who": "ENA",
+      "limit": "1945년 설립 · 2021년 폐교 확정 — 과거형으로"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "마크롱은 국립행정학교 출신이다",
+     "scope": {
+      "who": "에마뉘엘 마크롱",
+      "limit": "2004년 졸업"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "작가이자 철학자 사르트르가 다닌 파리 고등사범학교도 여기에 속한다",
+     "scope": {
+      "who": "사르트르 · 파리 고등사범학교(ENS)",
+      "limit": "1924년 입학"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "context",
+     "text": "파리 고등사범학교는 여기에 드는 학교다",
+     "scope": {
+      "who": "파리 고등사범학교",
+      "limit": "현재"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "일반 대학 체계와 나란히 돌아가는 별도의 엘리트 교육 체계다",
+     "scope": {
+      "who": "이 체계",
+      "limit": "대학과 분리"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S5"
+    },
+    {
+     "id": "F6",
+     "role": "explain",
+     "text": "대개 2~3년의 준비반을 거쳐 전국 경쟁시험(콩쿠르) 순위로 뽑힌다",
+     "scope": {
+      "who": "대부분의 지원자",
+      "limit": "다른 입학 길도 있음"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S6"
+    },
+    {
+     "id": "F7",
+     "role": "explain",
+     "text": "이 말은 혁명 뒤 1794년 국민공회가 학교를 세우면서 나왔고, 일부 학교는 17~18세기에 뿌리를 둔다",
+     "scope": {
+      "who": "명칭과 학교의 역사",
+      "limit": "일부 학교만 혁명 전"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S7"
+    },
+    {
+     "id": "F8",
+     "role": "context",
+     "text": "원하는 학교에 못 붙은 학생은 준비반 2학년을 한 번 더 다니고 다음 해에 다시 도전하는 일이 흔하다",
+     "scope": {
+      "who": "준비반 학생",
+      "limit": "원하는 학교에 떨어진 경우"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S8"
+    },
+    {
+     "id": "F8",
+     "role": "context",
+     "text": "원하는 학교에 못 붙은 학생은 준비반 2학년을 한 번 더 다니고 다음 해에 다시 도전하는 일이 흔하다",
+     "scope": {
+      "who": "준비반 학생",
+      "limit": "원하는 학교에 떨어진 경우"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S8"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B5%AD%EB%A6%BD%ED%96%89%EC%A0%95%ED%95%99%EA%B5%90&action=raw",
+     "quote": "2021년 해체된 프랑스의 구 그랑제콜"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Emmanuel_Macron&action=raw",
+     "quote": "graduated from the {{lang|fr|[[École nationale d'administration]]|italic=no}} in 2004."
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9E%A5%ED%8F%B4_%EC%82%AC%EB%A5%B4%ED%8A%B8%EB%A5%B4&action=raw",
+     "quote": "사르트르와 니장 둘 모두 파리 고등사범학교에 합격했다."
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=%C3%89cole_normale_sup%C3%A9rieure_(Paris)&action=raw",
+     "quote": "[[Grandes écoles|''grande école'']]"
+    },
+    {
+     "id": "S5",
+     "url": "https://en.wikipedia.org/w/index.php?title=Grande_%C3%A9cole&action=raw",
+     "quote": "part of an alternative educational system that operates alongside the mainstream"
+    },
+    {
+     "id": "S6",
+     "url": "https://en.wikipedia.org/w/index.php?title=Grande_%C3%A9cole&action=raw",
+     "quote": "successful candidates have almost always completed two or three years of dedicated [[Classes préparatoires aux grandes écoles|preparatory classes]]"
+    },
+    {
+     "id": "S7",
+     "url": "https://en.wikipedia.org/w/index.php?title=Grande_%C3%A9cole&action=raw",
+     "quote": "Some schools included in the category have roots in the 17th and 18th centuries and are older than the term ''grande école'', which dates to 1794."
+    },
+    {
+     "id": "S8",
+     "url": "https://en.wikipedia.org/w/index.php?title=Grande_%C3%A9cole&action=raw",
+     "quote": "Students who are not admitted to the grande école of their choice often repeat the second year of preparatory classes and attempt the exam again the following year."
+    },
+    {
+     "id": "S8",
+     "url": "https://en.wikipedia.org/w/index.php?title=Grande_%C3%A9cole&action=raw",
+     "quote": "Students who are not admitted to the grande école of their choice often repeat the second year of preparatory classes and attempt the exam again the following year."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "에콜",
+     "그랑"
+    ],
+    "paraphrase": [
+     "큰 학교",
+     "위대한 학교",
+     "대학교 위"
+    ],
+    "claims": [
+     "나폴레옹이 처음 세웠다",
+     "한 번 떨어지면 재응시 불가",
+     "바칼로레아 상위 성적자만 지원"
+    ]
+   },
+   "short": []
+  }
+ ]
+}
