@@ -1,0 +1,3091 @@
+{
+ "rev": "r4",
+ "batch": "review-08-2",
+ "cards": [
+  {
+   "id": 7178,
+   "newIs": {
+    "hint": "X",
+    "question": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 7178,
+    "hash": "60582f78c7fb1c7a",
+    "grade": 3,
+    "path": "자연과학 > 동물 > 어류·해양 생물",
+    "original": {
+     "question": "한국과 일본의 찬 바다에 살며, 일본에서는 ‘홋케’라고 부르는 생선은 무엇일까요?",
+     "answer": "임연수어",
+     "also": [
+      "이면수",
+      "임연수",
+      "이면수어"
+     ],
+     "hint": "‘난호어목지’에는 낚시를 잘하던 사람의 이름을 따서 불렀다는 이야기가 전합니다.",
+     "explain": "가장 오래된 기록은 1481년 ‘동국여지승람’에 남아 있습니다. 노랑 바탕의 몸에 검은 세로띠 다섯 줄이 있는 쥐노래미과 물고기입니다."
+    },
+    "answerScope": {
+     "kind": "바닷물고기 이름",
+     "mustDistinguish": [
+      "쥐노래미 — 같은 쥐노래미과지만 일본 이름 홋케가 아니다",
+      "고등어 · 삼치 — 구이로 흔한 다른 생선"
+     ],
+     "finalAnswers": [
+      "임연수어",
+      "이면수",
+      "임연수",
+      "이면수어"
+     ]
+    },
+    "purpose": "이 답을 알면 생선구이 상이나 일본 음식점의 홋케가 어떤 생선인지 알 수 있다",
+    "rewrite": [
+     "hint",
+     "question"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "explain",
+      "keepsWhat": "1481년 동국여지승람 기록 · 노랑 바탕에 검은 세로띠 다섯 줄 · 쥐노래미과"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "Q1",
+      "text": "한국과 일본의 찬 바다에 살며",
+      "why": "일본 이름 \"홋케\"를 가리면 \"찬 바다에 사는 생선\"만 남는다. 임연수어를 아는 사람도 일본 이름을 모르면 알아볼 특징이 질문에 없다 / 보탤 것: 구이로 흔히 먹는 생선이라는 등 우리 밥상에서 알아볼 대표 특징 하나를 보탠다(\"홋케\"는 그대로 두어도 된다)",
+      "direction": "\"홋케\"는 두고, 우리 밥상에서 구이로 흔히 먹는 생선이라는 특징 하나만 보태기. 줄무늬·분류는 해설 몫이라 쓰지 않는다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "voice",
+      "text": "이야기가 전합니다",
+      "why": "설화이므로 \"~라고 전해집니다\"가 맞다",
+      "direction": "난호어목지의 낚시꾼 이야기는 살리고 끝맺음만 전해지는 이야기의 말투(\"~라고 전해집니다\")로",
+      "uses": [
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "일본에서 홋케, 한국에서 임연수어로 흔히 부르는 물고기다",
+      "scope": {
+       "who": "이 종(Pleurogrammus azonus)",
+       "limit": "한국·일본의 부르는 이름"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "우리나라에서는 고등어·삼치처럼 구이로도 먹는 생선으로, 생선구이 식품에 함께 들어 있다",
+      "scope": {
+       "who": "이 생선",
+       "limit": "한 국내 식품 목록에서 확인 — ‘흔히’의 정도까지는 말하지 않는다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "일본에서는 신선도가 빨리 떨어지기 때문에 배를 갈라 말린 뒤 굽는 방식이 일반적이다",
+      "scope": {
+       "who": "홋케",
+       "limit": "일본의 조리 방식"
+      },
+      "certainty": "fact",
+      "causal": "신선도가 빨리 떨어지기 때문",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "hint",
+      "text": "‘난호어목지’(1820년경)에는 임연수라는 사람이 이 물고기를 잘 낚아서 이름이 생겼다는 민간어원이 함께 적혀 있다",
+      "scope": {
+       "who": "이 물고기의 이름",
+       "limit": "민간어원 — 사실로 확인된 것이 아니다"
+      },
+      "certainty": "legend",
+      "causal": "문서: 임연수라는 사람이 잘 낚아서 이름이 유래했다는 민간어원",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Okhotsk_atka_mackerel&action=raw",
+      "quote": "It is commonly known as '''''hokke''''' (ホッケ) in Japan and '''''imyeonsu''''' in Korean."
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B9%84%EB%B9%84%EA%B3%A0&action=raw",
+      "quote": "** 임연수구이"
+     },
+     {
+      "id": "S3",
+      "url": "https://ja.wikipedia.org/w/index.php?title=%E3%83%9B%E3%83%83%E3%82%B1&action=raw",
+      "quote": "鮮度低下が早いため、開いて干物などにするのが一般的である"
+     },
+     {
+      "id": "S4",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9E%84%EC%97%B0%EC%88%98%EC%96%B4&action=raw",
+      "quote": "임연수라는 사람이 물고기를 잘 낚아서 이름이 유래했다는 [[민간어원]]도 같이 기록되어 있다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "임연수",
+      "이면수",
+      "林延壽",
+      "臨淵"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "가장 오래된 기록이 1481년이라는 말을 새 글에 덧붙이기(한국어 위키 말고 확인 못 함)",
+      "껍질쌈 속담"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 7178,
+    "status": "written",
+    "question": "우리나라에서는 고등어나 삼치처럼 구이로도 먹고, 일본에서는 ‘홋케’라고 부르는 바닷물고기는 무엇일까요?",
+    "hint": "이 물고기를 잘 낚던 사람의 이름이 그대로 물고기 이름이 됐다고 전해집니다. 일본에서는 흔히 배를 갈라 말린 뒤 구워 먹습니다.",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "우리나라에서는 고등어나 삼치처럼 구이로도 먹고, 일본에서는 ‘홋케’라고 부르는 바닷물고기는 무엇일까요?",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ],
+     "hint": [
+      {
+       "s": "이 물고기를 잘 낚던 사람의 이름이 그대로 물고기 이름이 됐다고 전해집니다.",
+       "f": [
+        "F4"
+       ]
+      },
+      {
+       "s": "일본에서는 흔히 배를 갈라 말린 뒤 구워 먹습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 7042,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 7042,
+    "hash": "37d40e833c5b7f99",
+    "grade": 2,
+    "path": "인문·사회 > 정치·법 상식 > 선거·의회",
+    "original": {
+     "question": "이익단체가 입법을 촉진하거나 막으려고 의회에 영향을 행사하는 원외 활동을 가리키는 말은 무엇일까요?",
+     "answer": "로비",
+     "also": [
+      "로비 활동"
+     ],
+     "hint": "건축에서는 호텔 입구의 넓은 홀을 가리키는 말이기도 합니다.",
+     "explain": "옥스퍼드 영어사전 편찬자는 영국 의회의 복도에서 시민들이 의원을 만날 수 있었던 데서 말이 나왔다고 설명했습니다. 그랜트 대통령 이전인 1808년의 용례도 있습니다."
+    },
+    "answerScope": {
+     "kind": "정치 활동을 가리키는 말",
+     "mustDistinguish": [
+      "청원 — 의견서를 내는 것",
+      "시위 — 거리에서 뜻을 알림"
+     ],
+     "finalAnswers": [
+      "로비",
+      "로비 활동"
+     ]
+    },
+    "purpose": "이 답을 알면 뉴스의 ‘○○ 업계가 의원을 설득하려 뛴다’는 말이 어떤 활동인지 이해할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "이익단체가 입법을 밀거나 막으려 의회에 영향력을 행사하는 원외 활동"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "호텔 입구의 넓은 홀을 가리키는 말이기도 함"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "",
+      "why": "둘째 문장의 ‘그랜트 대통령 이전인’은 카드에 나오지 않은 그랜트 유래설을 전제한 곁가지라 읽는 사람이 뜻을 알 수 없다",
+      "direction": "둘째 문장에서 설명 없는 \"그랜트 대통령 이전인\"을 빼고 1808년 펜실베이니아의 용례로만 잇거나, 그랜트 이야기를 쓰려면 호텔 설을 먼저 밝히고 그보다 앞선 기록이 있다고 잇기. 첫 문장의 복도 설명은 그대로 살리기",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "옥스퍼드 영어사전 편찬자는 영국 의회 의사당의 복도(로비)에 의원들이 모이고 시민이 대표를 만날 수 있던 데서 이 말의 뿌리를 찾았다",
+      "scope": {
+       "who": "영어 lobbying",
+       "limit": "BBC 보도에 실린 OED 편찬자의 설명"
+      },
+      "certainty": "claim",
+      "causal": "의원들이 모이고 시민이 대표를 만나는 복도에서 말의 뿌리가 나왔다",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "이 말은 그랜트 대통령 시절보다 훨씬 앞선 1808년 미국 펜실베이니아에서도 쓰인 기록이 있다",
+      "scope": {
+       "who": "영어 lobbying의 용례",
+       "limit": "OED가 인용한 사례"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "워싱턴의 윌러드 호텔 로비에서 그랜트 대통령을 만나려던 사람들에게서 말이 나왔다는 이야기가 있다",
+      "scope": {
+       "who": "lobbying의 어원",
+       "limit": "전해지는 이야기 — OED는 더 앞선 용례를 든다"
+      },
+      "certainty": "legend",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Lobbying&action=raw",
+      "quote": "an [[OED]] [[lexicographer]] has shown that \"lobbying\" finds its roots in the gathering of"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Lobbying&action=raw",
+      "quote": "well before Grant's presidency, including use in Pennsylvania as early as 1808"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Lobbying&action=raw",
+      "quote": "One story held that the term originated at the [[Willard InterContinental Washington|Willard Hotel]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "로비",
+      "lobby"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "그랜트 대통령이 이 말을 만들었다는 단정"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 7042,
+    "status": "written",
+    "explain": "옥스퍼드 영어사전 편찬자는 영국 의회의 로비, 곧 복도에서 시민들이 의원을 만날 수 있었던 데서 말이 나왔다고 설명했습니다. 미국 워싱턴의 호텔 로비에서 그랜트 대통령을 만나려던 사람들에게서 나왔다는 이야기도 있지만, 그보다 훨씬 앞선 1808년에 이미 쓰인 기록이 있습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "옥스퍼드 영어사전 편찬자는 영국 의회의 로비, 곧 복도에서 시민들이 의원을 만날 수 있었던 데서 말이 나왔다고 설명했습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "미국 워싱턴의 호텔 로비에서 그랜트 대통령을 만나려던 사람들에게서 나왔다는 이야기도 있지만, 그보다 훨씬 앞선 1808년에 이미 쓰인 기록이 있습니다.",
+       "f": [
+        "F2",
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 2499,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2499,
+    "hash": "4d9ff39edd6eead7",
+    "grade": 2,
+    "path": "인문·사회 > 정치·법 상식 > 선거·의회",
+    "original": {
+     "question": "대통령을 배출한 정당과 국회 다수 정당이 달라, 여당보다 야당의 의석이 많은 정국을 무엇이라고 할까요?",
+     "answer": "여소야대",
+     "also": [
+      "분점정부"
+     ],
+     "hint": "국회의 다수를 차지한 야당이 대통령의 국정 운영을 제약할 수 있습니다.",
+     "explain": "1988년 총선에서 민정당이 과반에 실패한 뒤 이 정국을 타개하려 합당을 추진했습니다. 1990년 민정당·통일민주당·신민주공화당이 민주자유당으로 합쳤습니다."
+    },
+    "answerScope": {
+     "kind": "국회 의석 구도를 가리키는 말",
+     "mustDistinguish": [
+      "여대야소 — 여당 의석이 더 많은 반대 상황",
+      "연립정부 — 여러 당이 함께 내각을 꾸림"
+     ],
+     "finalAnswers": [
+      "여소야대",
+      "분점정부"
+     ]
+    },
+    "purpose": "이 답을 알면 총선 뒤 뉴스에서 대통령과 국회가 맞서는 구도가 왜 생기는지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "대통령 정당과 국회 다수 정당이 달라 야당 의석이 더 많은 정국"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1988년 총선의 과반 실패 · 1990년 3당 합당 · 민주자유당"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "",
+      "why": "다수 야당이 국정 운영을 제약한다는 것은 질문의 상황을 풀어 말한 것이다",
+      "direction": "상황을 다시 풀지 말고 이 구도에서 실제로 벌어진 장면으로: 노태우 정부 초기의 5공 청문회, 또는 미국에서 예산안 합의가 안 돼 연방 정부가 문을 닫는 일. 합당 이야기는 해설 몫이라 쓰지 않는다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "미국에서는 이런 정부 상황에서 예산안 협상에 실패해 연방 정부가 문을 닫는 일이 일어나기도 한다",
+      "scope": {
+       "who": "대통령과 의회 다수당이 다른 미국",
+       "limit": "‘일어나기도 한다’ — 늘 그런 것은 아니다"
+      },
+      "certainty": "fact",
+      "causal": "예산안 협상 실패나 여야 갈등으로",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "노태우 정부 초기 야당이 다수당이 되어 5공 청문회를 열었다",
+      "scope": {
+       "who": "대한민국 국회",
+       "limit": "노태우 정부 초기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "2016년 총선에서 새누리당은 국회 과반은 물론 제1당 자리까지 잃었다",
+      "scope": {
+       "who": "새누리당(당시 여당)",
+       "limit": "2016년 총선"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B6%84%EC%A0%90%EC%A0%95%EB%B6%80&action=raw",
+      "quote": "미국에서는 분점정부 시기 예산안 협상 실패, 혹은 여야간 정치적 갈등으로 인하여 [[미국 연방 정부 폐쇄]]가 일어나기도 한다"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B6%84%EC%A0%90%EC%A0%95%EB%B6%80&action=raw",
+      "quote": "[[노태우 정부]] 초기 야당이 다수당이 되어 [[제5공화국 청문회|5공 청문회]]를 열었고"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD_%EC%A0%9C20%EB%8C%80_%EA%B5%AD%ED%9A%8C%EC%9D%98%EC%9B%90_%EC%84%A0%EA%B1%B0&action=raw",
+      "quote": "새누리당은 여론조사 예측과 달리 국회 과반수는 물론 제1당 자리까지 잃게 되자"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "여소",
+      "야대",
+      "분점",
+      "與小野大"
+     ],
+     "paraphrase": [
+      "여당이 적고 야당이 많",
+      "여당은 작고 야당은 크",
+      "야당이 다수",
+      "야당이 국회의 다수",
+      "나뉜 정부"
+     ],
+     "claims": [
+      "이 구도에서는 늘 국정이 마비된다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2499,
+    "status": "written",
+    "hint": "우리나라에서는 노태우 정부 초기에 이런 국회가 제5공화국 청문회를 열었습니다. 미국에서는 이런 때 예산안 협상이 깨져 연방 정부가 문을 닫는 일도 일어납니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "우리나라에서는 노태우 정부 초기에 이런 국회가 제5공화국 청문회를 열었습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "미국에서는 이런 때 예산안 협상이 깨져 연방 정부가 문을 닫는 일도 일어납니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 11658,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 11658,
+    "hash": "52980aaf86eaee0a",
+    "grade": 3,
+    "path": "자연과학 > 동물 > 포유류",
+    "original": {
+     "question": "침팬지와 같은 속에 속하는 두 종 가운데 암컷 중심의 사회를 이루는 유인원은 무엇일까요?",
+     "answer": "보노보",
+     "also": [
+      "피그미침팬지"
+     ],
+     "hint": "먹이의 대부분은 과일입니다.",
+     "explain": "보노보라는 이름이 1920년대에 채집한 표본을 운반하던 상자에서 비롯됐다는 이야기가 있습니다. 콩고강가 마을 볼로보의 이름을 그 상자에 잘못 적은 것이 지금의 이름이 됐다는 설입니다."
+    },
+    "answerScope": {
+     "kind": "유인원 종 이름",
+     "mustDistinguish": [
+      "침팬지 — 같은 속의 다른 종, 콩고강 북쪽에 산다",
+      "오랑우탄 · 고릴라 — 다른 속"
+     ],
+     "finalAnswers": [
+      "보노보",
+      "피그미침팬지"
+     ]
+    },
+    "purpose": "이 답을 알면 침팬지와 가까우면서 사회의 모습이 다른 유인원을 구별해 말할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "침팬지와 같은 속 · 암컷 중심 사회의 유인원"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "볼로보 마을 이름을 운반 상자에 잘못 적었다는 이름 유래설"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "",
+      "why": "과일을 많이 먹는다는 것은 여러 유인원에 맞아 이름으로 이어지지 않는다",
+      "direction": "먹이 대신 눈에 보이는 모습으로: 분홍빛 입술, 가운데 가르마를 탄 듯한 머리털. 강 이야기를 쓰면 상자의 마을 이름은 건드리지 않는다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "침팬지와 견주면 팔다리가 길고 입술이 더 분홍빛이며 얼굴은 더 검고, 머리털이 길게 가르마를 이룬다",
+      "scope": {
+       "who": "이 유인원",
+       "limit": "보통 침팬지와 견줄 때"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "콩고강 남쪽에만 살고, 북쪽에 사는 침팬지의 조상과는 강을 사이에 두고 갈라졌다",
+      "scope": {
+       "who": "이 유인원",
+       "limit": "콩고강 남쪽"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Bonobo&action=raw",
+      "quote": "relatively long limbs, pinker lips, a darker face, a tail-tuft through adulthood, and longer, parted hair on their heads"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Bonobo&action=raw",
+      "quote": "Bonobos live south of the river, and thereby were separated from the ancestors of the common chimpanzee, which live north of the river."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "보노보",
+      "피그미",
+      "bonobo",
+      "볼로보"
+     ],
+     "paraphrase": [
+      "작은 침팬지",
+      "난쟁이 침팬지"
+     ],
+     "claims": [
+      "성적 행동을 순화한 말로 단정하는 설명(평화로운 원숭이 등)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 11658,
+    "status": "written",
+    "hint": "침팬지와 견주면 입술이 더 분홍빛이고 얼굴은 더 검으며, 긴 머리털이 가르마를 탄 듯 갈라져 있습니다. 콩고강 남쪽에만 삽니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "침팬지와 견주면 입술이 더 분홍빛이고 얼굴은 더 검으며, 긴 머리털이 가르마를 탄 듯 갈라져 있습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "콩고강 남쪽에만 삽니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 11367,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 11367,
+    "hash": "f2a8819813341f88",
+    "grade": 3,
+    "path": "자연과학 > 동물 > 어류·해양 생물",
+    "original": {
+     "question": "향유고래의 소화기관에서 생기고 향수의 향이 오래가게 하는 재료로 쓰인 덩어리는 무엇일까요?",
+     "answer": "용연향",
+     "also": [
+      "앰버그리스"
+     ],
+     "hint": "쓰임새가 비슷한 합성 물질이 개발되면서 대부분 대체됐습니다.",
+     "explain": "갓 만들어진 용연향은 배설물과 비슷한 악취가 납니다. 바닷속을 떠다니면서 은은한 흙냄새 같은 향을 갖게 됩니다."
+    },
+    "answerScope": {
+     "kind": "향료 재료(동물성 덩어리)",
+     "mustDistinguish": [
+      "사향 — 사향노루에서 얻는 향료",
+      "해리향 — 비버에서 얻는 향료"
+     ],
+     "finalAnswers": [
+      "용연향",
+      "앰버그리스",
+      "용연"
+     ]
+    },
+    "purpose": "이 답을 알면 바닷가에서 주운 덩어리가 큰돈이 됐다는 뉴스를 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "향유고래 소화기관에서 생기고 향수 향을 오래가게 하는 덩어리"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "갓 만들어진 것은 악취, 바다를 떠다니며 흙냄새 같은 향이 됨"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "합성 물질로 대체됐다는 뒷이야기는 답을 모르는 사람을 이름으로 데려가지 않는다",
+      "direction": "합성 물질 이야기 대신 눈에 그려지는 단서: 해변에 밀려온 덩어리를 주우면 ‘떠다니는 금’이라 불릴 만큼 값지고, 속에서 오징어 부리가 나오기도 한다. 냄새가 바뀌는 과정은 해설 몫",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "바다에 떠 있거나 해안에 밀려온 채로 발견되기도 한다",
+      "scope": {
+       "who": "이 덩어리",
+       "limit": "‘발견될 수 있다’"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "덩어리 속에서 대왕오징어의 부리가 발견돼, 삼킨 단단한 것을 내려보내려고 만들어진다고 과학자들은 추정한다",
+      "scope": {
+       "who": "이 덩어리",
+       "limit": "과학자들의 추정"
+      },
+      "certainty": "claim",
+      "causal": "문서: 부리가 발견돼 단단한 물체를 지나가게 하려고 만든다고 추정",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "‘떠다니는 금(floating gold)’이라는 별명으로도 불린다",
+      "scope": {
+       "who": "이 덩어리",
+       "limit": "별명"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Ambergris&action=raw",
+      "quote": "can be found floating on the sea or washed up on coastlines"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Ambergris&action=raw",
+      "quote": "Because the beaks of [[giant squid]]s have been discovered within lumps of ambergris, scientists have suggested"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Ambergris&action=raw",
+      "quote": "floating gold"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "용연",
+      "앰버",
+      "ambergris",
+      "amber",
+      "龍涎"
+     ],
+     "paraphrase": [
+      "용의 침",
+      "용의 군침"
+     ],
+     "claims": [
+      "고래의 토사물이라는 단정",
+      "1kg 얼마라는 시세"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 11367,
+    "status": "written",
+    "hint": "바닷가에 밀려온 채로 발견되기도 하며, ‘떠다니는 금’이라는 별명이 있습니다. 덩어리 속에서 대왕오징어의 부리가 나오기도 합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "바닷가에 밀려온 채로 발견되기도 하며, ‘떠다니는 금’이라는 별명이 있습니다.",
+       "f": [
+        "F1",
+        "F3"
+       ]
+      },
+      {
+       "s": "덩어리 속에서 대왕오징어의 부리가 나오기도 합니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 5711,
+   "newIs": {
+    "hint": "Y",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5711,
+    "hash": "370ba5bf1c37be09",
+    "grade": 2,
+    "path": "자연과학 > 동물 > 곤충·절지동물",
+    "original": {
+     "question": "썩은 과일이나 발효 음료에 잘 모이는 작은 곤충으로, 유전학 연구의 모델 생물로 널리 쓰이는 것은 무엇일까요?",
+     "answer": "초파리",
+     "also": [
+      "노랑초파리"
+     ],
+     "hint": "1947년 V-2 로켓에 실려 우주로 올라갔다가 살아 돌아온 동물입니다.",
+     "explain": "이 곤충의 hedgehog 유전자는 돌연변이 애벌레가 짧고 뭉툭하며 털투성이처럼 보여 '고슴도치'라는 이름을 얻었습니다."
+    },
+    "answerScope": {
+     "kind": "곤충(모델 생물)",
+     "mustDistinguish": [
+      "집파리 · 모기 — 유전학 모델로 널리 쓰는 곤충이 아님",
+      "꿀벌 — 다른 곤충"
+     ],
+     "finalAnswers": [
+      "초파리",
+      "노랑초파리",
+      "혜계"
+     ]
+    },
+    "purpose": "이 답을 알면 유전학 실험에서 왜 이 작은 곤충을 쓰는지 이해할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "썩은 과일·발효 음료에 모이는 작은 곤충, 유전학 모델 생물"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "우주에 갔다 온 일은 답을 모르는 사람에게 원숭이·개 같은 다른 동물도 떠올리게 하는 뒷이야기다",
+      "direction": "우주 비행 대신 눈에 보이는 특징과 실험실 장면: 벽돌빛 붉은 눈, 그리고 모건이 1910년부터 컬럼비아 대학에서 이 곤충으로 유전 실험을 시작한 일. 실험실 별명은 답 글자가 들어 있어 쓰지 않는다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "",
+      "why": "초파리 자체보다 한 유전자의 이름 유래만 말해 곁가지가 해설 전부다",
+      "direction": "한 유전자 이름 대신 왜 연구에 쓰이는지로: 사람 질병 유전자의 약 75%에 기능이 대응하는 것이 있고, 이 곤충 연구로 노벨상이 여러 번 나왔다. 문장 주어를 하나씩 맞춘다",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "야생형은 몸이 황갈색이고 눈이 벽돌처럼 붉다",
+      "scope": {
+       "who": "이 곤충(노랑초파리 야생형)",
+       "limit": "야생형"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "토머스 헌트 모건은 1910년 컬럼비아 대학의 ‘파리 방’에서 이 곤충으로 유전 실험을 시작했다",
+      "scope": {
+       "who": "모건 연구실",
+       "limit": "1910년 시작"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "사람의 질병을 일으키는 유전자의 약 75%는 이 곤충의 유전체에 기능이 대응하는 것이 있다",
+      "scope": {
+       "who": "이 곤충",
+       "limit": "‘약’ 75% — 질병 유전자에 한함"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "2017년까지 이 곤충을 연구한 사람들이 노벨상을 여섯 번 받았다",
+      "scope": {
+       "who": "초파리 연구자들",
+       "limit": "2017년 기준"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Drosophila_melanogaster&action=raw",
+      "quote": "[[Wildtype|Wild type]] fruit flies are yellow-brown, with brick-red eyes"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Drosophila_melanogaster&action=raw",
+      "quote": "[[Thomas Hunt Morgan]] began using fruit flies in experimental studies of heredity at [[Columbia University]] in 1910 in a laboratory known as the Fly Room."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Drosophila_melanogaster&action=raw",
+      "quote": "About 75% of human disease-causing genes have a functional equivalent in the fruit fly genome"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Drosophila_melanogaster&action=raw",
+      "quote": "As of 2017, six [[Nobel Prize]]s have been awarded to [[drosophilist]]s for their work using the insect."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "초파리",
+      "파리",
+      "혜계",
+      "Drosophila",
+      "fly"
+     ],
+     "paraphrase": [
+      "식초 곤충"
+     ],
+     "claims": [
+      "우주에서 최초로 살아 돌아온 동물이라는 단정",
+      "사람 유전자와 75%가 같다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5711,
+    "status": "written",
+    "hint": "돌연변이가 아니라면 눈이 벽돌처럼 붉고 몸은 황갈색입니다. 과학자 토머스 헌트 모건은 1910년 미국 컬럼비아 대학에서 이 곤충으로 유전 실험을 시작했습니다.",
+    "explain": "사람에게 질병을 일으키는 유전자의 약 75%는 초파리에게도 비슷한 기능을 하는 짝이 있습니다. 초파리를 연구한 사람들은 2017년까지 노벨상을 여섯 번 받았습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "돌연변이가 아니라면 눈이 벽돌처럼 붉고 몸은 황갈색입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "과학자 토머스 헌트 모건은 1910년 미국 컬럼비아 대학에서 이 곤충으로 유전 실험을 시작했습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "사람에게 질병을 일으키는 유전자의 약 75%는 초파리에게도 비슷한 기능을 하는 짝이 있습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "초파리를 연구한 사람들은 2017년까지 노벨상을 여섯 번 받았습니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 12708,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12708,
+    "hash": "86aa2bf9d999f794",
+    "grade": 3,
+    "path": "자연과학 > 수학·수 상식 > 단위·측정",
+    "original": {
+     "question": "흔히 먹는 열대 과일 한 개를 먹을 때 노출되는 양과 견줘 방사선량을 설명하는 비공식 단위는 무엇일까요?",
+     "answer": "바나나 등가선량",
+     "also": [
+      "바나나 선량",
+      "BED"
+     ],
+     "hint": "식물의 천연 방사능은 주로 칼륨에서 나옵니다.",
+     "explain": "바나나 등가선량을 설명할 때처럼 과일의 천연 방사능은 아주 작지만, 과일을 트럭 한 대 분량 싣고 지나면 핵물질을 감시하는 장비가 잘못 울릴 수도 있습니다."
+    },
+    "answerScope": {
+     "kind": "비공식 방사선량 단위",
+     "mustDistinguish": [
+      "시버트 — 정식 방사선량 단위",
+      "베크렐 — 방사능 세기 단위"
+     ],
+     "finalAnswers": [
+      "바나나 등가선량",
+      "바나나 선량",
+      "BED"
+     ]
+    },
+    "purpose": "이 답을 알면 방사선량 비교에서 생활 속 음식 방사능이 얼마나 작은지 이해할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "열대 과일 한 개 노출과 견줘 방사선량을 설명하는 비공식 단위"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "식물의 천연 방사능은 주로 칼륨에서 나옴"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "바나나 등가선량을 설명할 때처럼",
+      "why": "뒤 문장과 이어지지 않아 무엇이 \"처럼\"인지 알 수 없다",
+      "direction": "\"설명할 때처럼\"을 빼고 트럭 오경보 사실을 혼자 서는 문장으로. 필요하면 몸에는 칼륨이 일정해 쌓이지 않는다는 한 문장 덧붙이기",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "바나나 한 트럭 분량의 방사능은 핵물질 밀반입을 감시하는 방사선 감시기에 오경보를 낼 수 있다",
+      "scope": {
+       "who": "트럭 한 대 분량",
+       "limit": "‘낼 수 있다’"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "몸은 칼륨 양을 일정하게 유지하므로 바나나로 섭취한 방사선량은 몸에 계속 쌓이지 않는다",
+      "scope": {
+       "who": "사람의 몸",
+       "limit": "항상성"
+      },
+      "certainty": "fact",
+      "causal": "몸의 칼륨 양이 항상성으로 거의 일정하기 때문",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "바나나 한 개를 먹는 값으로는 약 0.1마이크로시버트가 제시된다",
+      "scope": {
+       "who": "150g 바나나",
+       "limit": "‘약’ 어림값"
+      },
+      "certainty": "estimate",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Banana_equivalent_dose&action=raw",
+      "quote": "the radioactivity from a truckload of bananas is capable of causing a [[false alarm]] when passed through a [[Radiation Portal Monitor]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Banana_equivalent_dose&action=raw",
+      "quote": "the amount of potassium (and therefore of <sup>40</sup>K) in the human body is fairly constant due to [[homeostasis]]"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Banana_equivalent_dose&action=raw",
+      "quote": "was suggested for consuming a {{convert|150|g|oz|adj=on}} banana"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "바나나",
+      "BED"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "바나나를 많이 먹어도 안전하다는 건강 조언"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12708,
+    "status": "written",
+    "explain": "바나나를 트럭 한 대 분량 싣고 지나가면 핵물질 밀반입을 감시하는 장비가 잘못 울릴 수도 있습니다. 하지만 바나나를 먹어서 받는 방사선량이 몸에 계속 쌓이지는 않습니다. 몸이 칼륨의 양을 거의 일정하게 유지하기 때문입니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "바나나를 트럭 한 대 분량 싣고 지나가면 핵물질 밀반입을 감시하는 장비가 잘못 울릴 수도 있습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "하지만 바나나를 먹어서 받는 방사선량이 몸에 계속 쌓이지는 않습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "몸이 칼륨의 양을 거의 일정하게 유지하기 때문입니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 2493,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2493,
+    "hash": "365af7b30b9ced49",
+    "grade": 2,
+    "path": "인문·사회 > 정치·법 상식 > 선거·의회",
+    "original": {
+     "question": "입법부를 상원과 하원처럼 두 의회로 나누어 서로 견제하게 하는 제도는 무엇일까요?",
+     "answer": "양원제",
+     "also": [
+      "양원 제도"
+     ],
+     "hint": "미국에서는 각 주를 대표하는 쪽의 의원을 주마다 두 명씩 둡니다.",
+     "explain": "대한민국도 제2공화국 때 민의원과 참의원을 두어 양원제를 시행했습니다."
+    },
+    "answerScope": {
+     "kind": "의회 제도 이름",
+     "mustDistinguish": [
+      "단원제 — 의회가 하나",
+      "대통령제·의원내각제 — 정부 형태"
+     ],
+     "finalAnswers": [
+      "양원제",
+      "양원 제도",
+      "이원제"
+     ]
+    },
+    "purpose": "이 답을 알면 상원·하원이 있는 나라에서 법안이 두 번 심의되는 까닭을 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "입법부를 상원·하원 두 의회로 나누어 견제하게 하는 제도"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "대한민국 제2공화국의 민의원·참의원 시행"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "상원의원 수는 미국의 세부 사실이라 제도 이름을 새로 떠올리게 하지 않는다",
+      "direction": "의원 수 대신 눈에 그려지는 예: 영국에서는 서민원 옆에 귀족과 주교가 앉는 귀족원이 따로 있다. 한국의 옛 사례는 해설 몫이라 쓰지 않는다.",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "영국 의회는 서민원(Commons)과 귀족원(Lords)으로 이루어져 있다",
+      "scope": {
+       "who": "영국 의회",
+       "limit": "현행"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "영국의 귀족원에는 종신 귀족과 함께 성공회 주교들이 의석을 가진다",
+      "scope": {
+       "who": "영국 상원",
+       "limit": "현행 구성"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Parliament_of_the_United_Kingdom&action=raw",
+      "quote": "consisting of the [[House of Commons of the United Kingdom|House of Commons]] and the [[House of Lords]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Parliament_of_the_United_Kingdom&action=raw",
+      "quote": "the [[Lords Temporal]], principally [[life peer]]s, and the [[Lords Spiritual]], bishops of the [[Church of England]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "양원",
+      "이원제"
+     ],
+     "paraphrase": [
+      "두 개의 의회",
+      "두 의회",
+      "둘로 나",
+      "두 원"
+     ],
+     "claims": [
+      "서민원만 선거로 뽑는다는 말",
+      "모든 상원이 귀족원이라는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2493,
+    "status": "written",
+    "hint": "영국 의회에는 서민원이 있고, 귀족과 성공회 주교들이 앉는 귀족원이 따로 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "영국 의회에는 서민원이 있고, 귀족과 성공회 주교들이 앉는 귀족원이 따로 있습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 6986,
+   "newIs": {
+    "hint": "Y",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6986,
+    "hash": "ad981c1e194960d2",
+    "grade": 2,
+    "path": "자연과학 > 수학·수 상식 > 단위·측정",
+    "original": {
+     "question": "약 3.75g에 해당하고 열 개가 1냥이 되며, 귀금속의 무게에 흔히 쓰는 옛 단위는 무엇일까요?",
+     "answer": "돈",
+     "also": [
+      "돈쭝"
+     ],
+     "hint": "금은방 같은 보석상에서 널리 쓰이던 전통 무게 단위입니다.",
+     "explain": "2006년 7대 시장 보석상 조사에서는 71%가 평·돈 단위를 여전히 썼습니다. 2007년 7월부터는 상거래 사용에 과태료를 매기게 됐습니다."
+    },
+    "answerScope": {
+     "kind": "무게 단위",
+     "mustDistinguish": [
+      "냥 — 10돈",
+      "푼 — 더 작은 단위",
+      "그램 — 법정 단위"
+     ],
+     "finalAnswers": [
+      "돈",
+      "돈쭝"
+     ]
+    },
+    "purpose": "이 답을 알면 금은방에서 말하는 무게가 그램으로 얼마인지 셈할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "explain"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "약 3.75g · 열 개가 1냥 · 귀금속 무게의 옛 단위"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "",
+      "why": "보석상에서 쓰던 무게 단위라는 말은 질문의 \"귀금속의 무게에 흔히 쓰는 옛 단위\"를 다시 말한 것이다",
+      "direction": "‘보석상에서 쓰던 단위’ 대신 아기 첫돌 선물 장면: 돌반지를 사고팔 때 흔히 이 단위를 입에 올린다",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "사실",
+      "text": "2006년 7대 시장 보석상의 71%가 사용",
+      "why": "맞는 사실: 2006년 6월 7개 대도시 374개 업체를 조사했더니 귀금속판매업자의 71%가 그램 대신 \"돈\"을 썼다(\"7대 시장\"이 아니라 7개 대도시 · 평은 부동산 중개업 쪽 88%)",
+      "direction": "\"7대 시장\"을 \"7개 대도시\"로 바로잡고 귀금속판매업자 71%를 살리기. 뒤 문장은 ‘단속하겠다고 발표’한 계획으로 쓰거나 1961년 금지 사실로. 시행 뒤 과태료를 실제로 매겼다고 단정하지 않는다",
+      "uses": [
+       "F2",
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "돌반지를 무게를 재지 않고 이 단위로 파는 귀금속 판매업소의 관행이 지적된다",
+      "scope": {
+       "who": "귀금속 판매업소의 돌반지 판매",
+       "limit": "국가기술표준원 자료"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "2006년 6월 7개 대도시 374개 업체 조사에서 귀금속판매업자의 71%가 \"g\" 대신 \"돈\"을 관행적으로 썼다",
+      "scope": {
+       "who": "귀금속판매업자",
+       "limit": "2006년 6월 7개 대도시 조사"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "우리나라는 1961년 계량에 관한 법률로 국제단위계를 채택하고 비법정단위 사용을 금지했다",
+      "scope": {
+       "who": "대한민국",
+       "limit": "1961년 법"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "2006년 10월 산업자원부는 2007년 7월부터 위반 업소에 과태료를 물리는 단속을 하겠다고 발표했다",
+      "scope": {
+       "who": "산업자원부 방침",
+       "limit": "2006년 10월의 계획 — 그대로 시행됐는지는 별개"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.kats.go.kr/content.do?cmsid=78&page=2",
+      "quote": "돌반지 무게를 측정하지 않고 \"돈\"단위로 팔고"
+     },
+     {
+      "id": "S2",
+      "url": "https://www.kats.go.kr/content.do?cmsid=78",
+      "quote": "그 결과 부동산 중개업의 88 %가 \"㎡\" 대신 \"평\"을, 귀금속판매업자의 71 %가 \"g\" 대신 \"돈\"을 관행적으로 사용하는 것으로 조사되었습니다."
+     },
+     {
+      "id": "S3",
+      "url": "https://www.kats.go.kr/content.do?cmsid=78",
+      "quote": "우리나라는 1961년 국제단위계(미터법이 현대화 된 것)를 「계량에 관한 법률」에 의해 채택하고 비법정단위 사용을 금지했습니다."
+     },
+     {
+      "id": "S4",
+      "url": "https://epts.kdi.re.kr/archive/frwdHist/view2?EPIC_NUM=83757",
+      "quote": "'07년 7월부터 이를 위반하는 업소나 기업에 대하여는 과태료를 부과하는 등 강력한 조치를 취할 계획"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "돈",
+      "돈쭝",
+      "匁"
+     ],
+     "paraphrase": [
+      "금전과 같은 소리",
+      "지갑 속"
+     ],
+     "claims": [
+      "7대 시장",
+      "2007년 7월부터 실제로 과태료를 매겼다는 단정",
+      "평 71%(평은 부동산 중개업 88%)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6986,
+    "status": "written",
+    "hint": "금은방에서 아기 돌반지를 팔 때, 무게를 재지 않고 이 단위로 말하기도 합니다.",
+    "explain": "우리나라는 1961년에 이미 ‘돈’처럼 법으로 정하지 않은 단위를 쓰지 못하게 했습니다. 그런데도 2006년 7개 대도시의 업체를 조사했더니 귀금속 판매업자의 71%가 그램 대신 ‘돈’을 쓰고 있었습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "금은방에서 아기 돌반지를 팔 때, 무게를 재지 않고 이 단위로 말하기도 합니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "우리나라는 1961년에 이미 ‘돈’처럼 법으로 정하지 않은 단위를 쓰지 못하게 했습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "그런데도 2006년 7개 대도시의 업체를 조사했더니 귀금속 판매업자의 71%가 그램 대신 ‘돈’을 쓰고 있었습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ]
+  },
+  {
+   "id": 12335,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12335,
+    "hash": "0efbc2c35ea4b3eb",
+    "grade": 2,
+    "path": "자연과학 > 인체·해부 > 감각기관",
+    "original": {
+     "question": "주변에 그 소리를 내는 것이 없는데도 딸깍거리거나 쉬익거리는 소리를 자신만 듣는 증상은 무엇일까요?",
+     "answer": "이명",
+     "also": [
+      "귀울림",
+      "티니투스",
+      "이명증"
+     ],
+     "hint": "전체 인구의 약 10~15%가 겪습니다.",
+     "explain": "이명은 여러 원인에서 비롯될 수 있는 증상입니다. 청각계의 여러 부위에서 생길 수 있고 청각계 밖에서도 발생할 수 있습니다."
+    },
+    "answerScope": {
+     "kind": "청각 증상 이름",
+     "mustDistinguish": [
+      "난청 — 소리를 잘 못 듣는 것",
+      "환청 — 말소리 같은 것이 들리는 것"
+     ],
+     "finalAnswers": [
+      "이명",
+      "귀울림",
+      "티니투스",
+      "이명증",
+      "귀울음"
+     ]
+    },
+    "purpose": "이 답을 알면 아무 소리가 없는데 귀에서 소리가 날 때 어떤 말로 병원에 설명할지 알 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "주변에 소리 나는 것이 없는데 딸깍·쉬익 소리를 자신만 듣는 증상"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "여러 원인 · 청각계 여러 부위나 밖에서도 발생"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "유병률 수치는 답을 모르는 사람을 이 이름으로 데려가지 않는다",
+      "direction": "유병률 대신 누구나 그려 보는 장면: 조용한 밤 잠자리에 누우면 더 또렷하게 알아차려진다. 큰 소리에 오래 노출된 뒤를 둘째 단서로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 소리는 조용한 곳이나 다른 일에 집중하지 않을 때 더 알아차리기 쉬워, 자려고 할 때 가장 방해가 될 수 있다",
+      "scope": {
+       "who": "이 증상을 겪는 사람",
+       "limit": "‘쉽다’·‘될 수 있다’"
+      },
+      "certainty": "fact",
+      "causal": "조용하면 더 알아차리기 쉬워서 자려고 할 때 가장 방해가 될 수 있다",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "시끄러운 소음에 오래 노출되는 것이 이 증상을 부를 수 있다",
+      "scope": {
+       "who": "청각",
+       "limit": "‘부를 수 있다’"
+      },
+      "certainty": "fact",
+      "causal": "소음 노출이 원인이 될 수 있다",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.msdmanuals.com/ko/home/%EC%9D%B4%EB%B9%84%EC%9D%B8%ED%9B%84%EA%B3%BC-%EC%9E%A5%EC%95%A0/%EA%B7%80-%EC%9E%A5%EC%95%A0%EC%9D%98-%EC%A6%9D%EC%83%81%EB%93%A4/%EA%B7%80-%EC%9A%B8%EB%A6%BC-%EB%B0%8F-%EC%9C%99%EC%9C%99%EA%B1%B0%EB%A6%BC",
+      "quote": "이러한 소리들은 조용한 곳에서 또한 사람들이 다른 일에 집중하고 있지 않을 때 좀 더 알아차리기 쉽습니다."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tinnitus&action=raw",
+      "quote": "Measures to prevent tinnitus include avoiding chronic or extended exposure to loud noise"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "이명",
+      "귀울",
+      "티니투스",
+      "耳鳴",
+      "tinnitus"
+     ],
+     "paraphrase": [
+      "귀가 우",
+      "귀에서 울",
+      "귀가 울"
+     ],
+     "claims": [
+      "콘서트 뒤 삐 소리(출처 없음)",
+      "전체 인구 비율"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12335,
+    "status": "written",
+    "hint": "조용한 곳에서 더 알아차리기 쉬워, 자려고 누웠을 때 가장 거슬릴 수 있습니다. 시끄러운 소음에 오래 노출되면 생길 수 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "조용한 곳에서 더 알아차리기 쉬워, 자려고 누웠을 때 가장 거슬릴 수 있습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "시끄러운 소음에 오래 노출되면 생길 수 있습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 977,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 977,
+    "hash": "88d260a99c84b47c",
+    "grade": 3,
+    "path": "자연과학 > 인체·해부 > 신경·뇌",
+    "original": {
+     "question": "등뼈 속을 지나며 뇌와 몸 사이의 신호를 전달하고, 일부 반응은 스스로 처리하기도 하는 굵은 신경 다발은 무엇일까요?",
+     "answer": "척수",
+     "also": [],
+     "hint": "뇌와 함께 중추신경계를 이루며, 어른은 첫째 허리뼈 높이까지만 내려오는 신경 줄기입니다.",
+     "explain": "손상되면 그 아래쪽의 감각과 운동이 끊기기 때문에 회복이 매우 어렵습니다."
+    },
+    "answerScope": {
+     "kind": "신경 기관",
+     "mustDistinguish": [
+      "뇌줄기 — 뇌의 일부",
+      "말초신경 — 몸 곳곳으로 뻗은 신경"
+     ],
+     "finalAnswers": [
+      "척수"
+     ]
+    },
+    "purpose": "이 답을 알면 등을 다친 뒤 팔다리가 마비될 수 있는 까닭을 이해할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "등뼈 속을 지나며 뇌와 몸의 신호를 전하고 일부 반응은 스스로 처리하는 신경 다발"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "중추신경계 · 어른은 첫째 허리뼈 높이까지"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "감각과 운동이 끊기기 때문에 회복이 매우 어렵습니다",
+      "why": "끊기는 것이 회복이 어려운 까닭처럼 이어져 앞뒤 인과가 맞지 않음",
+      "direction": "\"끊기기 때문에 어렵다\"는 인과를 풀기: 다치면 그 아래의 감각·운동을 잃을 수 있다(결과). 따로, 중추신경계는 말초신경보다 치유 힘이 약해 회복이 어려울 수 있다(까닭). F2 의 비교만 쓴다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "손상되면 다친 높이 아래 부위의 근육 기능과 감각을 잃을 수 있다",
+      "scope": {
+       "who": "손상된 높이 아래",
+       "limit": "‘잃을 수 있다’ — 증상 폭은 다양"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "말초신경계는 중추신경계보다 치유되는 힘이 커서, 이 신경 줄기에서 이미 갈라져 나간 신경을 다친 경우 회복 예후가 낫다",
+      "scope": {
+       "who": "말초신경과 중추신경의 비교",
+       "limit": "다친 곳이 갈라져 나간 신경일 때"
+      },
+      "certainty": "fact",
+      "causal": "말초신경계의 치유 능력이 중추신경계보다 크기 때문",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "손상의 결과는 완전한 회복부터 영구적 마비까지 폭이 넓다",
+      "scope": {
+       "who": "손상 환자",
+       "limit": "장기 결과"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Spinal_cord_injury&action=raw",
+      "quote": "may include loss of muscle function, [[sensory system|sensation]], or [[autonomic nervous system|autonomic]] function in the parts of the body served by the spinal cord below the level of the injury"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Spinal_cord_injury&action=raw",
+      "quote": "the [[peripheral nervous system]] has a greater capacity for healing than the [[central nervous system]]"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Spinal_cord_injury&action=raw",
+      "quote": "Long term outcomes also range widely, from full recovery to permanent [[tetraplegia]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "척수"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "손상되면 절대 회복되지 않는다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 977,
+    "status": "written",
+    "explain": "척수를 다치면 다친 높이 아래로는 근육을 움직이지 못하거나 감각을 잃을 수 있습니다. 척수가 속한 중추신경계는 몸 곳곳으로 뻗은 말초신경계보다 치유되는 힘이 약합니다. 다친 뒤의 결과는 완전한 회복부터 영구적인 마비까지 폭이 넓습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "척수를 다치면 다친 높이 아래로는 근육을 움직이지 못하거나 감각을 잃을 수 있습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "척수가 속한 중추신경계는 몸 곳곳으로 뻗은 말초신경계보다 치유되는 힘이 약합니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "다친 뒤의 결과는 완전한 회복부터 영구적인 마비까지 폭이 넓습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 11369,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 11369,
+    "hash": "61420951508792c3",
+    "grade": 2,
+    "path": "자연과학 > 인체·해부 > 장기·순환",
+    "original": {
+     "question": "대부분의 척추동물에서 소장이 시작되는 부분으로 그리스 의사가 손가락 너비로 잰 길이를 바탕으로 이름 붙인 곳은 어디일까요?",
+     "answer": "십이지장",
+     "also": [
+      "샘창자"
+     ],
+     "hint": "포유류에서는 철분이 주로 흡수되는 곳일 수 있습니다.",
+     "explain": "십이지장의 벽에는 브루너샘이 있습니다. 이 샘에서 나오는 점액과 탄산수소염은 위에서 내려온 산을 중화합니다."
+    },
+    "answerScope": {
+     "kind": "소화기관 부분 이름",
+     "mustDistinguish": [
+      "공장(빈창자) · 회장(돌창자) — 소장의 뒤 부분",
+      "위 — 소장 앞"
+     ],
+     "finalAnswers": [
+      "십이지장",
+      "샘창자"
+     ]
+    },
+    "purpose": "이 답을 알면 쓸개즙과 이자액이 어디로 들어와 음식과 섞이는지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "소장이 시작되는 부분 · 그리스 의사가 손가락 너비로 잰 길이에서 이름"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "브루너샘 점액·탄산수소염이 위산을 중화"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "철분 흡수 자리는 답을 모르는 사람에게 이 이름으로 이어지지 않는다",
+      "direction": "철분 흡수 대신 모양과 만남: C 모양으로 굽은 관이며 이자액과 쓸개즙이 여기로 흘러든다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "사람의 것은 알파벳 C 모양으로 굽은 관이다",
+      "scope": {
+       "who": "사람",
+       "limit": "25~38cm의 C 모양 관"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "이자관과 총담관(쓸개즙이 지나는 관)이 이곳의 내려가는 부분으로 들어온다",
+      "scope": {
+       "who": "사람",
+       "limit": "하행부"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Duodenum&action=raw",
+      "quote": "is a C-shaped hollow jointed tube"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Duodenum&action=raw",
+      "quote": "The [[pancreatic duct]] and [[common bile duct]] enter the descending duodenum, through the [[major duodenal papilla]]."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "십이지장",
+      "샘창자",
+      "duodenum",
+      "十二指"
+     ],
+     "paraphrase": [
+      "열두 손가락",
+      "손가락 열두",
+      "열둘"
+     ],
+     "claims": [
+      "길이가 손가락 12개 너비라는 사람의 정확한 cm 환산"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 11369,
+    "status": "written",
+    "hint": "쓸개즙과 이자액(췌장에서 나오는 소화액)이 흘러드는 곳입니다. 사람의 것은 알파벳 C 모양으로 굽어 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "쓸개즙과 이자액(췌장에서 나오는 소화액)이 흘러드는 곳입니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "사람의 것은 알파벳 C 모양으로 굽어 있습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 6903,
+   "newIs": {
+    "question": "X",
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6903,
+    "hash": "83cfe1ed57bcf409",
+    "grade": 2,
+    "path": "자연과학 > 지구과학·기상 > 대기·기상",
+    "original": {
+     "question": "도로 위의 매우 얇고 투명한 얼음막으로, 검은 아스팔트가 비쳐 젖은 길처럼 보이는 얼음막은 무엇일까요?",
+     "answer": "블랙 아이스",
+     "also": [
+      "도로 살얼음"
+     ],
+     "hint": "그늘진 도로나 산모퉁이의 음지에 잘 생겨 알아보기 어렵습니다.",
+     "explain": "교량은 위아래가 모두 공기에 드러나 열 손실이 큽니다. 그래서 주변 도로보다 먼저 얼 수 있습니다."
+    },
+    "answerScope": {
+     "kind": "도로 결빙 현상 이름",
+     "mustDistinguish": [
+      "서리 — 흰 얼음 결정",
+      "눈길 · 빙판 — 흰색으로 잘 보이는 결빙",
+      "어는 비 — 내리는 강수"
+     ],
+     "finalAnswers": [
+      "블랙 아이스",
+      "도로 살얼음",
+      "블랙아이스 현상"
+     ]
+    },
+    "purpose": "이 답을 알면 겨울 아침 젖어 보이는 도로에서 속도를 줄여야 하는 까닭을 이해할 수 있다",
+    "rewrite": [
+     "question",
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "explain",
+      "keepsWhat": "교량은 위아래가 공기에 드러나 먼저 얼 수 있음"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "voice",
+      "text": "젖은 길처럼 보이는 얼음막은 무엇일까요?",
+      "why": "앞에서 얼음막이라고 하고 끝에서 또 얼음막을 물어 말이 겹침",
+      "direction": "끝의 \"얼음막\"을 \"현상\"으로 바꿔 두 번 말하지 않기 — 앞에서 얼음막을 그대로 두고 물음은 \"~ 현상을 무엇이라고 할까요\"",
+      "uses": [
+       "F1",
+       "F4"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "",
+      "why": "그늘과 산모퉁이에 생긴다는 것은 어느 결빙에나 맞고 질문의 도로 얼음에서 더 나아가지 않는다",
+      "direction": "그늘 대신 언제 생기고 무슨 일이 나는지: 낮에 녹은 물이 밤에 다시 얼어 생기며 겨울 연쇄 추돌 사고의 위험이 크다. 다리 이야기는 해설 몫",
+      "uses": [
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "도로 표면에 매우 얇고 투명한 얼음막이 형성되는 현상이다",
+      "scope": {
+       "who": "도로 표면",
+       "limit": "얇고 투명한 얼음막"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "낮 동안 녹았던 눈·얼음이나 도로에 남은 물이 밤사이 기온이 내려가며 다시 얼면서 생긴다",
+      "scope": {
+       "who": "겨울 도로",
+       "limit": "‘주로’ 영하와 영상을 오가는 겨울"
+      },
+      "certainty": "fact",
+      "causal": "낮에 녹은 물이 밤에 다시 얼어붙으면서",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "고속도로·내리막·곡선에서 생기면 대형 연쇄 추돌 사고로 이어질 위험이 크다",
+      "scope": {
+       "who": "차량",
+       "limit": "‘위험이 크다’"
+      },
+      "certainty": "fact",
+      "causal": "마찰력이 급격히 줄어 제동거리가 늘어남",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "context",
+      "text": "얼음이 매우 얇아 노면이 젖었거나 말라 보여 운전자가 위험을 알아채지 못하는 일이 많다",
+      "scope": {
+       "who": "운전자",
+       "limit": "‘많다’"
+      },
+      "certainty": "fact",
+      "causal": "얼음층이 매우 얇고 균일해서",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B8%94%EB%9E%99%EC%95%84%EC%9D%B4%EC%8A%A4&action=raw",
+      "quote": "[[도로]] 표면에 매우 얇고 투명한 얼음막이 형성되는 현상을 말한다"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B8%94%EB%9E%99%EC%95%84%EC%9D%B4%EC%8A%A4&action=raw",
+      "quote": "낮 동안 녹았던 눈이나 얼음, 또는 차량 주행으로 인해 도로에 남은 수분이 밤사이 기온 하강과 함께 다시 얼어붙으면서 형성된다."
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B8%94%EB%9E%99%EC%95%84%EC%9D%B4%EC%8A%A4&action=raw",
+      "quote": "대형 연쇄 추돌 사고로 이어질 위험이 크며"
+     },
+     {
+      "id": "S4",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B8%94%EB%9E%99%EC%95%84%EC%9D%B4%EC%8A%A4&action=raw",
+      "quote": "운전자가 위험을 인지하지 못하는 경우가 많다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "블랙",
+      "아이스",
+      "black",
+      "살얼음"
+     ],
+     "paraphrase": [
+      "검은 얼음"
+     ],
+     "claims": [
+      "얼음이 검다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6903,
+    "status": "written",
+    "question": "도로 위에 매우 얇고 투명한 얼음막이 생겨, 검은 아스팔트가 비치면서 젖은 길처럼 보이는 현상을 무엇이라고 할까요?",
+    "hint": "겨울에 낮 동안 녹은 눈이나 도로에 남은 물이 밤사이 다시 얼면서 생깁니다. 고속도로나 내리막, 굽은 길에서는 차들이 잇따라 부딪치는 큰 사고로 이어질 위험이 큽니다.",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "도로 위에 매우 얇고 투명한 얼음막이 생겨, 검은 아스팔트가 비치면서 젖은 길처럼 보이는 현상을 무엇이라고 할까요?",
+       "f": [
+        "F1",
+        "F4"
+       ]
+      }
+     ],
+     "hint": [
+      {
+       "s": "겨울에 낮 동안 녹은 눈이나 도로에 남은 물이 밤사이 다시 얼면서 생깁니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "고속도로나 내리막, 굽은 길에서는 차들이 잇따라 부딪치는 큰 사고로 이어질 위험이 큽니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 10224,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 10224,
+    "hash": "d38dfe526e38b2e3",
+    "grade": 3,
+    "path": "자연과학 > 지구과학·기상 > 화산·지진",
+    "original": {
+     "question": "화산 폭발 지수 8에 해당하는 분출로 1,000세제곱킬로미터가 넘는 퇴적물을 남긴 화산을 통틀어 무엇이라고 부를까요?",
+     "answer": "초화산",
+     "also": [
+      "슈퍼 화산"
+     ],
+     "hint": "이 정도로 큰 분출이 일어나면 마그마가 있던 공간의 천장이 무너져 칼데라가 생길 수 있습니다.",
+     "explain": "‘슈퍼화산’이라는 이름이 붙은 화산의 분출 규모는 매번 다릅니다. 옐로스톤에서 일어난 여러 차례의 분출도 대부분 화산 폭발 지수 8보다 작았습니다."
+    },
+    "answerScope": {
+     "kind": "화산의 갈래를 가리키는 말",
+     "mustDistinguish": [
+      "칼데라 — 분출 뒤 생긴 우묵한 지형",
+      "성층화산 — 모양으로 가른 갈래"
+     ],
+     "finalAnswers": [
+      "초화산",
+      "슈퍼 화산",
+      "슈퍼볼케이노"
+     ]
+    },
+    "purpose": "이 답을 알면 옐로스톤·토바호 같은 곳이 왜 특별한 화산으로 불리는지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "화산 폭발 지수 8 · 1,000세제곱킬로미터 넘는 퇴적물을 남긴 화산의 통칭"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "같은 이름의 화산도 분출 규모는 매번 다름 · 옐로스톤의 여러 분출"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "",
+      "why": "칼데라는 큰 분출 화산에 두루 생겨 화산의 갈래만 알려 준다",
+      "direction": "칼데라 일반 대신 콕 집는 곳: 수마트라의 토바호가 이런 화산의 대분출 자리에 물이 찬 호수다. 옐로스톤은 해설 몫이라 쓰지 않는다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "인도네시아 수마트라의 토바호는 약 7만 4천 년 전 대분출 뒤 땅이 꺼져 생긴 우묵한 곳에 물이 찬 호수다",
+      "scope": {
+       "who": "토바호",
+       "limit": "약 7만 4천 년 전 분출"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "토바의 그 분출은 약 7만 4천 년 전 수마트라에서 일어난 VEI 8 분출이다",
+      "scope": {
+       "who": "토바",
+       "limit": "약 74,000년 전"
+      },
+      "certainty": "estimate",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "뉴질랜드의 타우포는 약 2만 2600년 전 지구에서 가장 최근의 이런 대분출을 일으켰다",
+      "scope": {
+       "who": "타우포",
+       "limit": "USGS 설명"
+      },
+      "certainty": "estimate",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Youngest_Toba_eruption&action=raw",
+      "quote": "The subsequent collapse formed a caldera that filled with water, creating [[Lake Toba]]."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Youngest_Toba_eruption&action=raw",
+      "quote": "that occurred around 74,000 years ago during the"
+     },
+     {
+      "id": "S3",
+      "url": "https://www.usgs.gov/faqs/what-a-supervolcano-what-a-supereruption",
+      "quote": "Taupo erupted 22,600 years ago and is the most recent supereruption on Earth"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "초화산",
+      "슈퍼",
+      "볼케이노",
+      "super"
+     ],
+     "paraphrase": [
+      "엄청나게 큰 화산"
+     ],
+     "claims": [
+      "토바 분출이 인류를 거의 멸종시켰다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 10224,
+    "status": "written",
+    "hint": "인도네시아 수마트라섬의 토바호는 이런 화산이 약 7만 4천 년 전 크게 분출한 뒤, 땅이 꺼진 자리에 물이 차서 생긴 호수입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "인도네시아 수마트라섬의 토바호는 이런 화산이 약 7만 4천 년 전 크게 분출한 뒤, 땅이 꺼진 자리에 물이 차서 생긴 호수입니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 2240,
+   "newIs": {
+    "question": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2240,
+    "hash": "8d170f2833cf4d62",
+    "grade": 2,
+    "path": "자연과학 > 지구과학·기상 > 지질·암석",
+    "original": {
+     "question": "약한 산성을 띤 지하수에 녹아 동굴과 카르스트 지형을 만드는 암석은 무엇일까요?",
+     "answer": "석회암",
+     "also": [
+      "석회석"
+     ],
+     "hint": "시멘트의 원료이며 묽은 염산을 떨어뜨리면 거품이 심하게 납니다.",
+     "explain": "치약이나 페인트의 흰 안료와 채움재로도 쓰입니다."
+    },
+    "answerScope": {
+     "kind": "퇴적암 이름",
+     "mustDistinguish": [
+      "백운암(돌로마이트) — 탄산 칼슘·마그네슘이 주성분",
+      "대리암 — 이것이 변해 생긴 변성암",
+      "사암 — 모래가 굳은 암석"
+     ],
+     "finalAnswers": [
+      "석회암",
+      "석회석",
+      "횟돌"
+     ]
+    },
+    "purpose": "이 답을 알면 동굴과 카르스트 지형이 어떤 바위에서 생기는지 이해할 수 있다",
+    "rewrite": [
+     "question"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "question"
+    ],
+    "locked": [
+     {
+      "field": "hint",
+      "keepsWhat": "시멘트 원료 · 묽은 염산에 거품"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "치약·페인트의 흰 안료와 채움재"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "범위",
+      "text": "",
+      "why": "백운암을 막을 단서 — 주성분이 탄산 칼슘이라는 것이나 조개껍데기 · 산호 같은 바다 생물의 잔해가 쌓여 생긴다는 것",
+      "direction": "백운암을 막는 단서를 한 토막: 산호 같은 바다 생물의 껍데기·골격이 쌓여 생기는 일이 많고 주성분이 탄산 칼슘인 암석. 산성 지하수·동굴·카르스트는 남긴다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "주로 탄산 칼슘의 두 결정형(방해석·아라고나이트)으로 이루어진 탄산염 퇴적암이다",
+      "scope": {
+       "who": "이 암석",
+       "limit": "‘mostly’ 주로"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "대부분의 알갱이는 산호나 유공충 같은 바다 생물이 남긴 골격 조각이다",
+      "scope": {
+       "who": "이 암석의 알갱이",
+       "limit": "‘most’ — 전부는 아님"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "백운암은 이것과 가까운 다른 암석으로 마그네슘이 든 광물이 많다",
+      "scope": {
+       "who": "백운암",
+       "limit": "비교"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Limestone&action=raw",
+      "quote": "It is composed mostly of the [[mineral]]s [[calcite]] and [[aragonite]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Limestone&action=raw",
+      "quote": "Most grains in limestone are skeletal fragments of marine organisms such as [[coral]] or [[foraminifera]]"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Limestone&action=raw",
+      "quote": "The remaining carbonate rock is mostly [[Dolomite (rock)|dolomite]], a closely related rock"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "석회",
+      "횟돌",
+      "limestone"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "모든 석회암이 생물에서 생긴다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2240,
+    "status": "written",
+    "question": "산호 같은 바다 생물의 골격 조각이 많이 들어 있고, 주성분이 탄산 칼슘인 퇴적암입니다. 약한 산성을 띤 지하수에 녹아 동굴과 카르스트 지형을 만드는 이 암석은 무엇일까요?",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "산호 같은 바다 생물의 골격 조각이 많이 들어 있고, 주성분이 탄산 칼슘인 퇴적암입니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      },
+      {
+       "s": "약한 산성을 띤 지하수에 녹아 동굴과 카르스트 지형을 만드는 이 암석은 무엇일까요?",
+       "f": []
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ]
+  },
+  {
+   "id": 4913,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 4913,
+    "hash": "71d9e029a1df26b2",
+    "grade": 2,
+    "path": "자연과학 > 인체·해부 > 장기·순환",
+    "original": {
+     "question": "동맥과 정맥을 잇는 몸에서 가장 작은 혈관으로, 얇은 벽을 통해 주변 조직액과 물질을 주고받는 것은 무엇일까요?",
+     "answer": "모세혈관",
+     "also": [
+      "실핏줄"
+     ],
+     "hint": "벽이 납작한 내피세포 한 겹으로만 이루어져 있습니다.",
+     "explain": "1661년 말피기는 개구리 허파에서 이 혈관의 구조를 관찰했습니다. 하비가 찾지 못했던 동맥과 정맥의 연결을 찾아낸 것입니다."
+    },
+    "answerScope": {
+     "kind": "혈관 종류 이름",
+     "mustDistinguish": [
+      "세동맥·세정맥 — 양쪽 끝의 가는 혈관",
+      "림프관 — 혈관이 아님"
+     ],
+     "finalAnswers": [
+      "모세혈관",
+      "실핏줄",
+      "모세관"
+     ]
+    },
+    "purpose": "이 답을 알면 산소와 영양분이 핏속에서 몸의 조직으로 건너가는 자리를 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "동맥과 정맥을 잇는 가장 작은 혈관 · 얇은 벽으로 물질 교환"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1661년 말피기의 개구리 허파 관찰 · 하비가 못 찾은 연결"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "",
+      "why": "벽이 한 겹이라는 말은 질문의 얇은 벽을 다시 말한 것이다",
+      "direction": "벽 이야기 대신 굵기가 보이는 장면: 적혈구가 몸을 찌그러뜨려야 겨우 지나갈 만큼 좁다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "지름이 5~10마이크로미터에 불과하다",
+      "scope": {
+       "who": "이 혈관",
+       "limit": "지름"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "포유류의 적혈구는 유연해서 몸을 변형해 이 가는 혈관을 비집고 지나간다",
+      "scope": {
+       "who": "포유류 적혈구",
+       "limit": "‘squeeze through’"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "사람의 적혈구 지름(7~8마이크로미터)의 절반이 안 되는 혈관도 적혈구는 비집고 지나갈 수 있다",
+      "scope": {
+       "who": "적혈구 막의 성질",
+       "limit": "‘enabling it to squeeze’"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Capillary&action=raw",
+      "quote": "from 5 to 10 [[micrometre]]s in diameter"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Red_blood_cell&action=raw",
+      "quote": "mammalian red blood cells are remarkably flexible and deformable so as to squeeze through tiny [[capillary|capillaries]]"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Red_blood_cell&action=raw",
+      "quote": "enabling it to squeeze through capillaries less than half the diameter of the red blood cell (7–8 μm)"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "모세",
+      "실핏줄",
+      "毛細",
+      "capillar"
+     ],
+     "paraphrase": [
+      "털처럼 가",
+      "실처럼 가",
+      "머리카락"
+     ],
+     "claims": [
+      "적혈구가 반드시 한 줄로만 지나간다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 4913,
+    "status": "written",
+    "hint": "적혈구가 몸을 찌그러뜨리며 비집고 지나갈 만큼 좁습니다. 지름이 100분의 1밀리미터를 넘지 않습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "적혈구가 몸을 찌그러뜨리며 비집고 지나갈 만큼 좁습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "지름이 100분의 1밀리미터를 넘지 않습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 3543,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 3543,
+    "hash": "fc4150feebb732df",
+    "grade": 3,
+    "path": "자연과학 > 지구과학·기상 > 지질·암석",
+    "original": {
+     "question": "대륙의 모양이 퍼즐처럼 들어맞는 데 착안해 1912년 대륙 이동설을 내놓은 독일 학자는 누구일까요?",
+     "answer": "베게너",
+     "also": [
+      "알프레트 베게너",
+      "알프레드 베게너"
+     ],
+     "hint": "기후학과 지질학, 기상학을 연구했으며 1930년 그린란드에서 숨졌습니다.",
+     "explain": "대륙을 움직일 메커니즘이 알려지지 않아 당시에는 많은 사람이 가설을 거부했습니다. 주류 지질학은 1960년대에야 받아들였습니다."
+    },
+    "answerScope": {
+     "kind": "인물(학자)",
+     "mustDistinguish": [
+      "헤스 — 해저 확장설",
+      "라이엘 · 다윈 — 19세기 지질·생물학자"
+     ],
+     "finalAnswers": [
+      "베게너",
+      "알프레트 베게너",
+      "알프레드 베게너",
+      "알프레트 로타어 베게너"
+     ]
+    },
+    "purpose": "이 답을 알면 대륙이 한데 붙어 있었다는 생각이 어떤 증거에서 나왔는지 알 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "대륙 모양이 퍼즐처럼 맞는 데 착안해 1912년 대륙 이동설을 낸 독일 학자"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "움직이는 메커니즘을 몰라 거부당하고 1960년대에야 수용"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "연구 분야와 숨진 곳은 한 사람의 이력이라 답을 모르는 사람에게 이어지지 않는다",
+      "direction": "이력 대신 눈에 그려지는 증거: 바다 건너 남아메리카와 아프리카에서 같은 작은 파충류 화석이 나온 것을 근거로, 옛날엔 거대한 대륙 하나였다고 주장했다. 거절·수용 이야기는 해설 몫",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "대서양 양쪽의 남아프리카와 남아메리카에서 함께 나오는 파충류 메소사우루스의 화석을 대륙 이동의 증거로 썼다",
+      "scope": {
+       "who": "메소사우루스 화석",
+       "limit": "약 2억 7500만 년 전 파충류"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "그는 옛날에 거대한 대륙 하나가 있었다고 보고 이를 ‘원시 대륙(Urkontinent)’이라 불렀다",
+      "scope": {
+       "who": "이 학자의 이론",
+       "limit": "판게아에 해당"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Mesosaurus&action=raw",
+      "quote": "The existence of ''Mesosaurus'' fossils on both sides of the Atlantic were used by [[Alfred Wegener]] as evidence of his theory of [[continental drift]]."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Alfred_Wegener&action=raw",
+      "quote": "advance the theory that there had once been a giant continent, which he named"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "베게너",
+      "Wegener",
+      "알프레트",
+      "알프레드"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "판게아라는 이름을 그가 처음 지었다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 3543,
+    "status": "written",
+    "hint": "대서양을 사이에 둔 남아메리카와 남아프리카에서 같은 파충류의 화석이 나온다는 것을 증거로 들었습니다. 옛날에는 거대한 대륙 하나가 있었다고 보았습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "대서양을 사이에 둔 남아메리카와 남아프리카에서 같은 파충류의 화석이 나온다는 것을 증거로 들었습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "옛날에는 거대한 대륙 하나가 있었다고 보았습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 2286,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2286,
+    "hash": "32ed37c1d9301abd",
+    "grade": 2,
+    "path": "자연과학 > 인체·해부 > 감각기관",
+    "original": {
+     "question": "속귀에 나선 모양으로 감겨 있으며, 털세포가 진동을 신경 신호로 바꿔 보내는 청각 기관은 무엇일까요?",
+     "answer": "달팽이관",
+     "also": [
+      "와우관",
+      "와우각"
+     ],
+     "hint": "속에는 외림프와 내림프라는 액체가 차 있습니다.",
+     "explain": "입구 쪽은 더 단단해 높은 소리에 반응합니다. 꼭대기로 갈수록 덜 단단해 낮은 소리에 반응합니다."
+    },
+    "answerScope": {
+     "kind": "속귀 기관",
+     "mustDistinguish": [
+      "반고리관 — 균형 감각",
+      "전정 — 균형 감각",
+      "고막 — 중이 쪽 막"
+     ],
+     "finalAnswers": [
+      "달팽이관",
+      "와우관",
+      "와우각"
+     ]
+    },
+    "purpose": "이 답을 알면 소리가 귀에서 어떻게 뇌로 가는 신호가 되는지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "속귀에 나선으로 감겨 털세포가 진동을 신경 신호로 바꾸는 청각 기관"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "입구는 단단해 높은 소리, 꼭대기는 덜 단단해 낮은 소리에 반응"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "",
+      "why": "액체가 차 있다는 것은 속귀의 반고리관에도 맞고 이름으로 이어지지 않는다",
+      "direction": "액체 일반 대신 이 기관만의 것: 안에 코르티 기관이 들어 있고, 중이에서 온 진동이 난원창을 두드려 안의 액체를 흔든다. 음높이 이야기는 해설 몫",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "그 안에는 청각을 맡는 감각 기관인 코르티 기관이 들어 있다",
+      "scope": {
+       "who": "이 기관",
+       "limit": "핵심 구성"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "중이에서 온 진동이 난원창이라는 창을 통해 안의 액체를 움직인다",
+      "scope": {
+       "who": "이 기관의 액체",
+       "limit": "난원창 경유"
+      },
+      "certainty": "fact",
+      "causal": "중이의 진동이 난원창으로 전해져서",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Cochlea&action=raw",
+      "quote": "A core component of the cochlea is the [[organ of Corti]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Cochlea&action=raw",
+      "quote": "which moves in response to the vibrations coming from the middle ear via the oval window"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "달팽이",
+      "와우",
+      "cochlea"
+     ],
+     "paraphrase": [
+      "소라 모양",
+      "고둥 모양",
+      "조개껍데기",
+      "snail"
+     ],
+     "claims": [
+      "인공와우 언급(답 글자가 든다)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2286,
+    "status": "written",
+    "hint": "가운데귀에서 온 진동이 ‘난원창’이라는 창을 거쳐 이 안의 액체를 흔듭니다. 소리를 느끼는 코르티 기관도 이 안에 들어 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "가운데귀에서 온 진동이 ‘난원창’이라는 창을 거쳐 이 안의 액체를 흔듭니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "소리를 느끼는 코르티 기관도 이 안에 들어 있습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 6238,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6238,
+    "hash": "37ec1e49f6e6d654",
+    "grade": 2,
+    "path": "자연과학 > 지구과학·기상 > 기후 변화",
+    "original": {
+     "question": "화석 연료에서 나온 이산화탄소 등이 쌓이며 세계 평균 기온이 오르는 흐름은 무엇일까요?",
+     "answer": "지구 온난화",
+     "also": [
+      "온난화",
+      "온난화 현상"
+     ],
+     "hint": "1988년 NASA 기후학자 제임스 핸슨의 미국 상원 증언으로 관련 영어 표현이 더 널리 쓰였습니다.",
+     "explain": "'global warming'이라는 표현은 1975년 월리스 브로커의 논문 제목에도 나옵니다. 그보다 앞선 1957년 신문 기사에도 등장했습니다."
+    },
+    "answerScope": {
+     "kind": "기후 현상 이름",
+     "mustDistinguish": [
+      "기후 변화 — 더 넓은 말",
+      "온실 효과 — 원리를 가리키는 말",
+      "열섬 현상 — 도시만 더운 것"
+     ],
+     "finalAnswers": [
+      "지구 온난화",
+      "온난화",
+      "온난화 현상",
+      "지구 온난화 현상"
+     ]
+    },
+    "purpose": "이 답을 알면 파리협정의 1.5도 목표가 무엇을 막으려는 것인지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "화석 연료의 이산화탄소 등이 쌓이며 세계 평균 기온이 오르는 흐름"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "영어 'global warming' 표현의 1957년·1975년 용례"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "누가 언제 영어 표현을 퍼뜨렸는지는 현상을 떠올리게 하는 새 장면이 아니다",
+      "direction": "표현의 역사 대신 눈에 보이는 장면: 북극의 바다 얼음이 줄어 북극곰이 사냥터를 잃어 간다. 파리협정의 1.5도는 둘째 단서",
+      "uses": [
+       "F2",
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "파리협정은 지구 평균 기온 상승폭을 산업화 이전보다 2도 훨씬 아래로, 되도록 1.5도로 묶자고 정했다",
+      "scope": {
+       "who": "파리협정",
+       "limit": "목표"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "바다 얼음이 줄면서 북극곰은 좋아하는 먹이에 다가가기 어려워지고 굶주릴 위험이 커진다",
+      "scope": {
+       "who": "북극곰",
+       "limit": "‘risk’"
+      },
+      "certainty": "fact",
+      "causal": "기후 변화로 바다 얼음이 줄어서",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Paris_Agreement&action=raw",
+      "quote": "The treaty also states that preferably the limit of the increase should only be {{convert|1.5|C-change}}"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Polar_bear&action=raw",
+      "quote": "Climate change has caused a [[Arctic sea ice decline|decline in sea ice]], giving the polar bear less access to its favoured prey"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "온난화",
+      "warming"
+     ],
+     "paraphrase": [
+      "따뜻해",
+      "더워지",
+      "뜨거워지"
+     ],
+     "claims": [
+      "북극곰이 곧 멸종한다는 단정"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6238,
+    "status": "written",
+    "hint": "바다 얼음이 줄어 북극곰이 먹이에 다가가기 어려워지고 굶주릴 위험이 커집니다. 파리협정은 이 흐름을 되도록 산업화 이전보다 1.5도 높은 선에서 묶자고 정했습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "바다 얼음이 줄어 북극곰이 먹이에 다가가기 어려워지고 굶주릴 위험이 커집니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "파리협정은 이 흐름을 되도록 산업화 이전보다 1.5도 높은 선에서 묶자고 정했습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  }
+ ]
+}
