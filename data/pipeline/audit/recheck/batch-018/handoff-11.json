@@ -1,0 +1,739 @@
+{
+ "done": true,
+ "rev": "r4",
+ "batch": "handoff-11",
+ "cards": [
+  {
+   "rev": "r4",
+   "id": 10601,
+   "hash": "b6f23b42af84c852",
+   "grade": 1,
+   "path": "한국 > 한국어·한글 > 말 유래",
+   "original": {
+    "question": "평생 직장을 잃을 걱정이 없을 만큼 고용이 안정된 일자리를 빗대는 말은 무엇일까요?",
+    "answer": "철밥통",
+    "also": [
+     "철밥그릇"
+    ],
+    "hint": "중국에서는 전통적으로 군인이나 공무원이 그 예로 꼽혔습니다.",
+    "explain": "철밥통에는 그릇을 깨뜨린 하녀와 지주의 이야기가 얽혀 있습니다. 하녀가 그릇을 깼는데도 지주는 그를 벌하지 않았고, 나중에는 집안의 그릇을 모두 쇠그릇으로 바꿨다는 이야기입니다."
+   },
+   "answerScope": {
+    "kind": "고용 안정을 빗댄 비유어",
+    "mustDistinguish": [
+     "평생직장 — 비유어가 아니라 그릇에 빗댄 말이 아니다",
+     "신의 직장 — 처우까지 좋은 곳을 이르며 그릇 비유가 아니다"
+    ],
+    "finalAnswers": [
+     "철밥통",
+     "철밥그릇"
+    ]
+   },
+   "purpose": "이 답을 알면 잘릴 걱정이 없는 일자리를 빗대는 말을 들을 때 왜 쇠 그릇에 견주는지를 이해하거나 설명할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "평생 직장을 잃을 걱정이 없을 만큼 안정된 일자리를 빗대는 말"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "중국에서 군인·공무원이 전통적인 예로 꼽혔다는 정보"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "하녀 일화",
+     "why": "일화가 길고 벌하지 않은 까닭과 고용 안정의 고리가 빠짐",
+     "direction": "쇠로 만든 그릇은 깨지지 않는다는 원뜻(F1)을 축으로 고용과 잇는다. 일화를 살리면 F2·F3로 짧게, 벌하지 않은 까닭을 넣고 전해지는 이야기로 말한다",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "철로 만들어 깨지지 않는 밥통이라는 뜻에서, 해고 위험이 적고 고용이 안정된 직업이나 직장을 비유한다.",
+     "scope": {
+      "who": "우리말 낱말의 뜻",
+      "limit": "표준국어대사전 풀이"
+     },
+     "certainty": "fact",
+     "causal": "문서가 말함: 깨지지 않는다는 뜻에서 비유가 됨",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "기윤의 1800년 책 『열미초당필기』의 이야기에서, 지주는 그릇을 깬 하녀를 미모 때문에 벌하지 않았다.",
+     "scope": {
+      "who": "이야기 속 지주와 하녀",
+      "limit": "책에 실린 이야기 — 실제 사건 아님"
+     },
+     "certainty": "legend",
+     "causal": "문서가 말함: 하녀의 미모 때문에 벌하지 않음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "이야기에서 하녀가 그릇을 자꾸 깨자 지주는 집안의 그릇을 모두 쇠그릇으로 바꿨고, 그 뒤로도 하녀는 벌을 받지 않았다.",
+     "scope": {
+      "who": "이야기 속 지주와 하녀",
+      "limit": "영문 위키백과가 소개한 유래"
+     },
+     "certainty": "legend",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "context",
+     "text": "1980년대 덩샤오핑의 노동 개혁은 종신 고용 보장을 허물기 시작했다.",
+     "scope": {
+      "who": "중화인민공화국의 국영 부문",
+      "limit": "1980년대 개혁 — 전부 한 번에 없앤 것은 아님"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%B2%A0%EB%B0%A5%ED%86%B5",
+     "quote": "철로 만들어서 깨지지 않는 밥통이라는 뜻으로, 해고의 위험이 적고 고용이 안정된 직업이나 직장을 비유적으로 이르는 말."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Iron_rice_bowl&action=raw",
+     "quote": "One day, the maid breaks a bowl, but the squire does not punish her because of her beauty."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Iron_rice_bowl&action=raw",
+     "quote": "In response, the squire decides to change all of his bowls to iron bowls, with the maid's beauty preventing her from ever being punished."
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Iron_rice_bowl&action=raw",
+     "quote": "he began dismantling the iron rice bowl."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "철밥",
+     "밥그릇"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "지주가 하녀를 실제로 그렇게 대했다는 역사적 사실",
+     "중국의 평생 고용이 지금은 모두 사라졌다는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 2359,
+   "hash": "cda6ade9a84e95f0",
+   "grade": 2,
+   "path": "한국 > 한국사 > 조선 전기",
+   "original": {
+    "question": "솥처럼 오목한 해시계로, 세종 때 백성들이 시각을 알도록 혜정교와 종묘 앞에 설치한 해시계는 무엇일까요?",
+    "answer": "앙부일구",
+    "also": [],
+    "hint": "그림자로 시각뿐 아니라 절기도 함께 읽을 수 있습니다.",
+    "explain": "시각을 나타내는 지지를 그림으로 그려 글을 모르는 사람도 알아볼 수 있게 했습니다."
+   },
+   "answerScope": {
+    "kind": "조선의 해시계 이름",
+    "mustDistinguish": [
+     "자격루 — 물로 움직이는 물시계",
+     "천평일구·현주일구 — 실을 걸어 쓰는 다른 해시계",
+     "휴대용 앙부일구 — 설치한 것이 아니라 지니는 것"
+    ],
+    "finalAnswers": [
+     "앙부일구",
+     "앙부일영",
+     "앙부일귀",
+     "시계가마"
+    ]
+   },
+   "purpose": "이 답을 알면 박물관이나 궁에서 오목한 해시계를 볼 때 바늘 그림자를 어떻게 읽는지 이해하거나 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "솥처럼 오목한 해시계, 세종 때 백성을 위해 혜정교와 종묘 앞에 설치"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "지지를 그림으로 그려 글을 모르는 사람도 알아보게 함"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "그림자로 시각·절기",
+     "why": "해시계 일반에 가까워 이름을 떠올리게 하지 않음",
+     "direction": "눈에 보이는 안쪽 모양을 쓴다: 비스듬히 달린 바늘(F1)과 그 그림자가 닿는 가로선 13개(F2). 교과서·전시에서 본 생김새를 떠올리게 한다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "반구 안쪽 가운데 아래에 놓일 곳의 위도를 헤아린 영침이 비스듬히 달려 있고, 그 그림자가 시판에 비친다.",
+     "scope": {
+      "who": "이 해시계의 구조",
+      "limit": "영침의 모양에 대한 설명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "시판에는 절기를 재는 가로선이 모두 13개 그려져 있다.",
+     "scope": {
+      "who": "이 해시계의 시판",
+      "limit": "24절기 표시용 선"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "현재 남아 있는 세계 여러 지역의 해시계 가운데 오목한 모양은 이것뿐이라고 한다.",
+     "scope": {
+      "who": "남아 있는 해시계",
+      "limit": "위키백과 한 문서의 설명 — 다른 확인 없음"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%99%EB%B6%80%EC%9D%BC%EA%B5%AC&action=raw",
+     "quote": "가운데 아랫쪽에 해시계가 놓일 [[위도]]를 감안하여 비스듬히 영침이 달려 있고, 영침의 그림자가 시판에 투영되면 시각과 절기를 알 수 있게 되어 있다."
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%99%EB%B6%80%EC%9D%BC%EA%B5%AC&action=raw",
+     "quote": "가로선은 모두 13개로"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%99%EB%B6%80%EC%9D%BC%EA%B5%AC&action=raw",
+     "quote": "현재 남아있는 세계 여러 지역의 해시계 가운데 오목한 모양의 것은 앙부일구가 유일하다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "앙부",
+     "일구",
+     "일영",
+     "시계가마",
+     "앙구"
+    ],
+    "paraphrase": [
+     "하늘을 우러",
+     "우러러보는 가마솥",
+     "위를 보는 솥"
+    ],
+    "claims": [
+     "세계에서 유일한 오목 해시계라는 단정",
+     "영침이 정확히 북극성을 가리킨다는 말"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 1049,
+   "hash": "6e4cb6639d908747",
+   "grade": 2,
+   "path": "한국 > 한국어·한글 > 사자성어",
+   "original": {
+    "question": "중국 춘추시대 관중과 포숙의 이름에서 나와, 변하지 않는 두터운 우정을 이르는 사자성어는 무엇일까요?",
+    "answer": "관포지교",
+    "also": [],
+    "hint": "함께 장사할 때 한쪽이 이익을 더 가져가도, 다른 쪽은 친구가 가난하기 때문이라고 이해해 주었습니다.",
+    "explain": "관포지교의 주인공 관중은 '나를 낳아 준 것은 부모이지만 나를 알아주는 것은 포숙이다'라고 했습니다."
+   },
+   "answerScope": {
+    "kind": "우정을 이르는 사자성어",
+    "mustDistinguish": [
+     "죽마고우 — 어릴 때부터의 벗",
+     "백아절현 — 벗의 죽음 뒤 거문고 줄을 끊음",
+     "수어지교 — 물과 물고기 같은 사이"
+    ],
+    "finalAnswers": [
+     "관포지교"
+    ]
+   },
+   "purpose": "이 답을 알면 처지를 알아주는 두터운 우정을 말할 때 누구의 어떤 행동에서 온 말인지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "춘추시대 관중과 포숙의 이름에서 나온 변치 않는 우정의 사자성어"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "관중이 낳아 준 부모와 알아주는 포숙을 견준 말"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "장사 이익 일화",
+     "why": "질문의 두 사람을 아는 사람에게만 이어짐",
+     "direction": "널리 알려진 다른 장면으로: 화살을 쏘았던 상대의 나라에서 벗의 추천으로 재상이 된 일(F1·F2). 싸움터에서 달아난 일을 노모 때문이라 여긴 일(F3)도 쓸 수 있다",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "관중은 훗날 환공이 되는 소백을 죽이려고 화살을 쏘았고, 화살은 허리띠의 쇠고리에 맞았다.",
+     "scope": {
+      "who": "관중과 소백(제 환공)",
+      "limit": "위키백과가 옮긴 고사"
+     },
+     "certainty": "legend",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "포숙의 천거로 관중은 제나라의 재상에 올랐다.",
+     "scope": {
+      "who": "관중",
+      "limit": "제 환공 때"
+     },
+     "certainty": "fact",
+     "causal": "문서가 말함: 포숙의 천거로 재상에 오름",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "관중은 싸움에서 세 번 도망쳐도 포숙이 겁쟁이라 여기지 않은 것은 늙은 어머니가 있음을 알았기 때문이라고 말했다.",
+     "scope": {
+      "who": "관중의 회고로 전하는 말",
+      "limit": "인용문"
+     },
+     "certainty": "legend",
+     "causal": "문서가 말함: 노모가 있음을 알았기 때문",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B4%80%EC%A4%91_(%EC%B6%98%EC%B6%94)&action=raw",
+     "quote": "소백은 허리띠에 있는 쇠고리에 화살을 맞았을 뿐 멀쩡했다."
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B4%80%EC%A4%91_(%EC%B6%98%EC%B6%94)&action=raw",
+     "quote": "포숙의 천거로 그는 하루아침에 제나라의 재상에 오르게 된다."
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B4%80%EC%A4%91_(%EC%B6%98%EC%B6%94)&action=raw",
+     "quote": "내가 세 번 싸움에 나가 세 번 모두 도망쳤을 때에도 포숙이 나를 겁쟁이라고 여기지 않은 것은 나에게 노모가 있음을 알았기 때문이다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "관포",
+     "지교"
+    ],
+    "paraphrase": [
+     "두 사람의 성을 딴",
+     "이름 첫 글자를 딴"
+    ],
+    "claims": [
+     "두 사람의 일화를 모두 확정된 역사로 말하기"
+    ]
+   },
+   "short": [
+    "hint: 답이 질문에 나온 두 이름으로 짜여 있어 일화 말고 다른 직접 단서를 못 찾음 — 원문보다 낫지 않으면 원문을 둔다"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 4966,
+   "hash": "371c1512ba9bcc80",
+   "grade": 3,
+   "path": "한국 > 한국사 > 조선 전기",
+   "original": {
+    "question": "1510년 중종 때 제포·부산포·염포에 살던 왜인들이 쓰시마의 지원을 받아 일으킨 변란은 무엇일까요?",
+    "answer": "삼포왜란",
+    "also": [
+     "삼포의 난",
+     "경오왜변"
+    ],
+    "hint": "왜인들은 항구를 관리하는 조선 관리들의 부당한 요구를 반란의 명분으로 내세웠습니다.",
+    "explain": "뒤이은 1512년 임신약조로 세견선은 50척에서 25척으로 줄었고, 왜인의 거주를 금하며 제포만 열었습니다."
+   },
+   "answerScope": {
+    "kind": "조선 중종 때 왜인이 일으킨 변란의 이름",
+    "mustDistinguish": [
+     "을묘왜변 — 1555년 명종 때",
+     "사량진왜변 — 1544년 무렵 경상도 사량진",
+     "임진왜란 — 1592년 일본의 전면 침략"
+    ],
+    "finalAnswers": [
+     "삼포왜란",
+     "삼포의 난",
+     "경오왜변",
+     "삼포왜변",
+     "경오의 난"
+    ]
+   },
+   "purpose": "이 답을 알면 조선 전기 일본과의 교역 창구가 왜 좁아졌는지 이해하거나 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "1510년 중종 때 제포·부산포·염포의 왜인이 쓰시마 지원으로 일으킨 변란"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1512년 임신약조: 세견선 50척에서 25척, 왜인 거주 금지, 제포만 개항"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "난의 명분",
+     "why": "명분은 이름으로 이끌지 않음",
+     "direction": "세 항구의 내력으로: 세종 때 일본인에게 교역을 허락해 열었고(F1) 곳마다 왜관을 두었다(F2). 세 곳을 한데 묶어 배운 국사 용어를 떠올리게 하되 그 말은 쓰지 않는다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "제포와 부산포에 더해 염포는 1426년 세종 8년에 추가로 열려, 일본인의 교역이 허락되었다.",
+     "scope": {
+      "who": "세 포구",
+      "limit": "1426년 개항 — 제포·부산포는 그전부터 개방"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "세 포구에는 각각 왜관을 두어 왜인 60명의 거주를 허락하였다.",
+     "scope": {
+      "who": "세 포구의 왜관",
+      "limit": "개항 당시 정한 인원"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "왜인들은 제포 등을 함락시켰고 부산포 첨사 이우증이 살해당하였다.",
+     "scope": {
+      "who": "1510년 변란",
+      "limit": "4월의 싸움"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%82%BC%ED%8F%AC_%EA%B0%9C%ED%95%AD&action=raw",
+     "quote": "기존에 개방하였던 웅천(熊川, 오늘날 진해)의 내이포(乃而浦)와 부산포(釜山浦) 이외에도 울산의 염포(鹽浦)를 추가로 개항하고 일본인에게 교역을 허락한 일이다."
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%82%BC%ED%8F%AC_%EA%B0%9C%ED%95%AD&action=raw",
+     "quote": "3포에는 각각 왜관을 두어 왜인 60명에 대하여 거주를 허락하였다."
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%82%BC%ED%8F%AC_%EA%B0%9C%ED%95%AD&action=raw",
+     "quote": "부산포, 제포, 웅천, 영등포가 함락되고, 부산포 첨사 이우증이 살해당하였다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "삼포",
+     "왜란",
+     "왜변",
+     "경오"
+    ],
+    "paraphrase": [
+     "세 항구의 난",
+     "세 포구에서 일어난"
+    ],
+    "claims": [
+     "왜인들이 내세운 명분이 사실이었다는 말"
+    ]
+   },
+   "short": [
+    "hint: 질문이 세 항구 이름을 이미 말해 이름으로 가는 길이 좁음 — 개항 내력 말고는 직접 단서를 못 찾음"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 9975,
+   "hash": "9fac8ffcefa4cede",
+   "grade": 3,
+   "path": "한국 > 한국어·한글 > 말 유래",
+   "original": {
+    "question": "‘한 줌’의 ‘줌’에 ‘-어니’가 붙은 형태로 풀이되는 일상어는 무엇일까요?",
+    "answer": "주머니",
+    "also": [],
+    "hint": "이 풀이에서는 ‘쥐다’의 ‘쥐-’가 명사 꼴을 이루어 ‘줌’이 됐다고 봅니다.",
+    "explain": "주머니와 소리도 뜻도 비슷한 말이 만주어에 있다는 견해도 있습니다. 1920~30년대에는 중국에서 ‘호주머니’가, 서양에서 ‘양복주머니’가 들어왔습니다."
+   },
+   "answerScope": {
+    "kind": "물건을 넣는 일상 물건 이름(어원 풀이)",
+    "mustDistinguish": [
+     "자루 — 더 큰 것",
+     "쌈지 — 담배·부시를 담는 작은 것",
+     "가방 — 어원 풀이가 다름"
+    ],
+    "finalAnswers": [
+     "주머니"
+    ]
+   },
+   "purpose": "이 답을 알면 늘 쓰는 이 낱말이 손으로 쥐는 분량과 어떻게 이어지는지 설명할 수 있다",
+   "rewrite": [
+    "question",
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q1",
+     "text": "글자 조각만 있음",
+     "why": "무엇에 쓰는 물건인지가 없음",
+     "direction": "쓰임과 모양(F1·F2)을 앞세우고 줌 풀이(F3)는 곁들인다",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "줌 풀이 되풀이",
+     "why": "새 장면이 없음",
+     "direction": "돈 사정을 말하는 관용 표현에 자주 오른다는 쓰임(F4). 낱말은 가리고 \"가볍다·털다\"의 장면으로",
+     "uses": [
+      "F4"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "만주어·유입 곁가지",
+     "why": "줌 풀이와 이어지지 않음",
+     "direction": "쥐다에서 줌이 된 과정(F5)과 크기 이야기(F6)를 한 줄기로 잇는다",
+     "uses": [
+      "F5",
+      "F6"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "자질구레한 물품을 넣어 허리에 차거나 들고 다니도록 만든 물건으로, 천이나 가죽 따위로 만든다.",
+     "scope": {
+      "who": "이 낱말의 사전 뜻",
+      "limit": "표준국어대사전 「1」"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "옷의 한 부분에 헝겊을 덧대어 만든 것도 같은 이름으로 부른다.",
+     "scope": {
+      "who": "옷에 붙은 것",
+      "limit": "국립국어원 어원 글의 설명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "core",
+     "text": "한 어원 글은 이 낱말을 줌에 -어니가 붙은 것으로 분석하는 것이 타당하다고 본다.",
+     "scope": {
+      "who": "낱말의 어원",
+      "limit": "홍윤표의 분석 — 다른 설도 있음"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "hint",
+     "text": "사정이 좋지 않다, 가볍다, 털다 같은 표현에 이 낱말이 들어가면 모두 재물과 이어진다.",
+     "scope": {
+      "who": "관용 표현",
+      "limit": "글이 든 예"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "줌은 쥐다의 어간 쥐-의 명사형이며, 쥠이 아니라 줌이 되었다고 본다.",
+     "scope": {
+      "who": "줌이라는 낱말",
+      "limit": "같은 어원 글의 분석"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S5"
+    },
+    {
+     "id": "F6",
+     "role": "explain",
+     "text": "한 줌이 들어갈 만한 크기의 공간을 가진 자루 비슷한 것에 이름이 붙은 것이라고 본다.",
+     "scope": {
+      "who": "이 물건의 이름 붙임",
+      "limit": "같은 어원 글의 풀이"
+     },
+     "certainty": "claim",
+     "causal": "문서가 말함: 한 줌이 들어갈 만한 크기의 것에 붙은 이름",
+     "sourceId": "S6"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%A3%BC%EB%A8%B8%EB%8B%88",
+     "quote": "자질구레한 물품 따위를 넣어 허리에 차거나 들고 다니도록 만든 물건. 천이나 가죽 따위로 만든다."
+    },
+    {
+     "id": "S2",
+     "url": "https://www.korean.go.kr/nkview/nknews/200408/73_1.html",
+     "quote": "하나는 옷의 한 부분에 헝겊을 덧대어 만든 것이고"
+    },
+    {
+     "id": "S3",
+     "url": "https://www.korean.go.kr/nkview/nknews/200408/73_1.html",
+     "quote": "‘주머니’는 오히려 ‘줌 +-어니’로 분석하는 것이 타당하다"
+    },
+    {
+     "id": "S4",
+     "url": "https://www.korean.go.kr/nkview/nknews/200408/73_1.html",
+     "quote": "‘주머니 사정이 좋지 않다, 주머니가 넉넉하다, 주머니가 가볍다, 주머니를 털다’등이 모두 재물과 연관된다."
+    },
+    {
+     "id": "S5",
+     "url": "https://www.korean.go.kr/nkview/nknews/200408/73_1.html",
+     "quote": "이 ‘줌’은 ‘쥐다’ (把)의 어간 ‘쥐-’의 명사형이다"
+    },
+    {
+     "id": "S6",
+     "url": "https://www.korean.go.kr/nkview/nknews/200408/73_1.html",
+     "quote": "한 줌이 들어갈 만한 크기나 부피의 공간을 가진 자루 비슷한 것에 이름이 붙은 것이어서"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "호주머니",
+     "포켓",
+     "쌈지",
+     "염낭"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "이 어원 풀이만이 정설이라는 단정",
+     "만주어에서 왔다는 단정"
+    ]
+   },
+   "short": []
+  }
+ ]
+}
