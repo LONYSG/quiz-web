@@ -1,0 +1,2564 @@
+{
+ "done": true,
+ "rev": "r4",
+ "batch": "handoff-02",
+ "cards": [
+  {
+   "rev": "r4",
+   "id": 10143,
+   "hash": "dc5f4a0f2a54be6a",
+   "grade": 3,
+   "path": "문화·예술 > 건축 > 유명 건축물",
+   "original": {
+    "question": "아랍에미리트 두바이의 최고급 호텔 가운데 전통 배의 돛을 본뜬 건물은 어디일까요?",
+    "answer": "부르즈 알 아랍",
+    "also": [
+     "버즈 알 아랍",
+     "버즈 알 아랍 호텔",
+     "부르즈 알 아랍 호텔"
+    ],
+    "hint": "포브스 트래블 가이드에서 별 다섯을 받았습니다.",
+    "explain": "부르즈 알 아랍에 붙은 ‘7성급’이라는 표현은 정식 개장 전에 호텔을 둘러본 영국 기자에게서 나왔습니다."
+   },
+   "answerScope": {
+    "kind": "건물(호텔) 고유 이름",
+    "mustDistinguish": [
+     "두바이의 다른 고급 호텔 — 돛 모양 건물은 하나"
+    ],
+    "finalAnswers": [
+     "부르즈 알 아랍",
+     "버즈 알 아랍",
+     "버즈 알 아랍 호텔",
+     "부르즈 알 아랍 호텔"
+    ]
+   },
+   "purpose": "이 답을 알면 두바이를 대표하는 건물 사진이나 소식을 볼 때 어디인지 알 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "두바이 최고급 호텔, 전통 배의 돛을 본뜬 건물"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "7성급이라는 표현이 개장 전 둘러본 영국 기자에게서 나온 이야기"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "별 다섯",
+     "why": "별 다섯은 다른 호텔에도 맞는다",
+     "direction": "바다 위 인공섬과 다리, 지붕 근처 착륙장에서 벌어진 테니스 경기를 눈에 보이는 장면으로",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "건물 꼭대기 가까이 210m 높이의 헬기 착륙장에서 테니스 경기가 열린 적이 있다",
+     "scope": {
+      "who": "이 호텔의 헬기 착륙장",
+      "limit": "한 차례 열린 행사 · 상설 테니스장이 아니다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "해변에서 280m 떨어진 인공섬 위에 서 있고 전용 다리로 육지와 이어진다",
+     "scope": {
+      "who": "이 호텔 건물",
+      "limit": "현재 구조 · 주메이라 해변 앞"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Burj_Al_Arab&action=raw",
+     "quote": "has hosted a tennis match"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Burj_Al_Arab&action=raw",
+     "quote": "connected to the mainland by a private curving [[bridge]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "부르즈",
+     "버즈",
+     "알 아랍",
+     "아랍 탑"
+    ],
+    "paraphrase": [
+     "아랍의 탑"
+    ],
+    "claims": [
+     "정식 등급이 7성",
+     "페더러 · 애거시의 이름(문서에 출처 표시 필요)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 8986,
+   "hash": "516b9b5a6906e432",
+   "grade": 1,
+   "path": "문화·예술 > 건축 > 건축 양식",
+   "original": {
+    "question": "원통형 공간 안에서 문짝 서너 개가 가운데 축을 중심으로 도는 출입문은 무엇일까요?",
+    "answer": "회전문",
+    "also": [],
+    "hint": "1888년 필라델피아의 발명가가 ‘폭풍 문 구조’라는 이름으로 특허를 받았습니다.",
+    "explain": "이 출입문은 바람과 눈, 비, 먼지가 실내로 들어오는 것을 막는 데 쓰였습니다. 문이 돌아가는 동안에도 출입구로 바깥 공기가 곧장 들이치기 어려워, 일반 문보다 난방이나 냉방으로 맞춘 온도를 유지하기 쉽습니다."
+   },
+   "answerScope": {
+    "kind": "문의 한 종류",
+    "mustDistinguish": [
+     "자동문 · 미닫이문 — 가운데 축을 중심으로 도는지"
+    ],
+    "finalAnswers": [
+     "회전문"
+    ]
+   },
+   "purpose": "이 답을 알면 큰 건물 현관의 구조와 냉난방을 아끼는 방식을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "원통형 공간에서 문짝 서너 개가 가운데 축을 중심으로 도는 출입문"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "바람 · 눈 · 비 · 먼지를 막고 실내 온도를 유지하기 쉬운 까닭"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "1888년 특허",
+     "why": "연도와 특허 이름은 새 장면이 아니다",
+     "direction": "큰 건물 현관에서 만나는 장면과, 공직과 업계를 들락거리는 사람들을 영어로 이 문에 빗댄다는 쓰임을",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "대형 상업 시설과 초고층 빌딩 현관에 많이 설치한다",
+     "scope": {
+      "who": "이 문",
+      "limit": "많은 편이라는 말 · 모든 건물이 아니다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "영어에서는 사람이 공직과 민간 업계를 오가는 현상을 이 문의 이름에 빗대어 부른다",
+     "scope": {
+      "who": "영어권 정치 용어 revolving door",
+      "limit": "영어 표현 · 한국 인사 관행의 뜻과 같다고 말하지 않는다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%9A%8C%EC%A0%84%EB%AC%B8&action=raw",
+     "quote": "대형 상업 시설과 초고층 빌딩에 도입되는 경우가 많다"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Revolving_door_(politics)&action=raw",
+     "quote": "attempts were made to restrict the movement of individuals between the government and private sector"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "회전",
+     "回轉",
+     "revolving"
+    ],
+    "paraphrase": [
+     "빙글빙글 도는 문",
+     "돌아가는 문"
+    ],
+    "claims": [
+     "한국의 “회전문 인사” 뜻풀이(확인한 문서 없음)",
+     "1888년 특허가 최초"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9589,
+   "hash": "704eabadb23eb219",
+   "grade": 3,
+   "path": "문화·예술 > 건축 > 유명 건축물",
+   "original": {
+    "question": "영국 템스강을 가로지르다가 미국 애리조나로 옮겨진 다리는 무엇일까요?",
+    "answer": "런던 브리지",
+    "also": [
+     "런던 다리",
+     "런던교",
+     "런던 대교"
+    ],
+    "hint": "미국인 사업가 로버트 매컬럭이 1968년에 사들였습니다.",
+    "explain": "런던 브리지를 미국에 가져가자는 건 땅을 보러 올 사람들을 끌어들이기 위한 제안이었습니다. 옮길 때는 겉면의 돌을 떼어 내 하나씩 번호를 매기고 자리를 기록했습니다. 애리조나에서는 철근콘크리트로 구조물을 만들고 그 위에 원래 돌을 입혔습니다."
+   },
+   "answerScope": {
+    "kind": "다리 고유 이름",
+    "mustDistinguish": [
+     "타워 브리지 — 애리조나로 옮겨진 다리가 아니다"
+    ],
+    "finalAnswers": [
+     "런던 브리지",
+     "런던 다리",
+     "런던교",
+     "런던 대교"
+    ]
+   },
+   "purpose": "이 답을 알면 다리를 통째로 옮겨 간 이야기와 영어 동요 속 다리를 알아들을 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "템스강을 가로지르다 미국 애리조나로 옮겨진 다리"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "땅 살 사람을 끌려는 제안, 돌에 번호를 매겨 옮기고 콘크리트 구조에 다시 입힌 과정"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "1968년에 사들임",
+     "why": "사업가 이름과 연도는 답으로 이어지지 않는다",
+     "direction": "무너진다고 되풀이해 부르는 영어 동요 속 다리라는 노래의 기억을(제목은 쓰지 않고)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "‘무너진다, 무너진다’를 되풀이하는 영어 전래 동요의 제목에 나오는 다리다",
+     "scope": {
+      "who": "영어 동요 London Bridge Is Falling Down",
+      "limit": "노래 속 다리 · 애리조나로 옮긴 1830년대 돌다리가 노래의 무너진 다리라는 말은 아니다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "옮겨 간 곳은 애리조나 레이크 하바수 시티로, 매컬럭이 세운 계획도시다",
+     "scope": {
+      "who": "옮겨진 다리와 새 도시",
+      "limit": "1960~70년대 조성"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=London_Bridge_Is_Falling_Down&action=raw",
+     "quote": "London Bridge is falling down,\nFalling down, falling down,"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=London_Bridge_(Lake_Havasu_City)&action=raw",
+     "quote": "a planned community he established in 1964 on the shore of [[Lake Havasu]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "런던",
+     "London",
+     "타워 브리지"
+    ],
+    "paraphrase": [
+     "영국 수도의 다리"
+    ],
+    "claims": [
+     "타워 브리지인 줄 알고 샀다는 이야기",
+     "옮긴 다리가 동요에 나오는 그 옛 다리라는 주장"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 4724,
+   "hash": "10127c3b9da5e128",
+   "grade": 3,
+   "path": "문화·예술 > 건축 > 유명 건축물",
+   "original": {
+    "question": "스페인의 이슬람 왕조가 지은 궁전 겸 요새로, 타레가의 트레몰로 기타곡 제목에도 등장하는 곳은 무엇일까요?",
+    "answer": "알함브라 궁전",
+    "also": [
+     "알람브라 궁전",
+     "알함브라",
+     "알람브라",
+     "알함브라 성",
+     "알람브라 성"
+    ],
+    "hint": "1492년 정복 뒤에는 페르디난드와 이사벨의 왕궁이 됐습니다.",
+    "explain": "워싱턴 어빙이 1832년 펴낸 이 궁전에 관한 이야기가 세계의 관심을 끌어왔습니다."
+   },
+   "answerScope": {
+    "kind": "궁전 · 요새 고유 이름",
+    "mustDistinguish": [
+     "세비야 알카사르 — 그라나다에 있고 타레가 곡 제목인지"
+    ],
+    "finalAnswers": [
+     "알람브라 궁전",
+     "알함브라",
+     "알람브라",
+     "알함브라 성",
+     "알람브라 성",
+     "알함브라 궁전"
+    ]
+   },
+   "purpose": "이 답을 알면 스페인에 남은 이슬람 건축과 타레가의 기타곡을 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "스페인 이슬람 왕조의 궁전 겸 요새, 타레가 트레몰로 기타곡 제목"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "워싱턴 어빙의 1832년 책이 세계의 관심을 끈 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "1492년 왕궁",
+     "why": "정복 연도와 왕 이름은 이어지지 않는다",
+     "direction": "그라나다에 있는 곳이고 사자 열두 마리가 둘러선 분수 안뜰이 있다는 눈에 보이는 모습을",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "대리석 사자 열두 마리가 물받이를 받치듯 둘러선 분수가 있는 안뜰이 있다",
+     "scope": {
+      "who": "이 궁전의 사자 궁 안뜰",
+      "limit": "궁전의 한 구역"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "스페인 남부 도시 그라나다에 있다",
+     "scope": {
+      "who": "이 궁전",
+      "limit": "현재 위치"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Court_of_the_Lions&action=raw",
+     "quote": "This fountain consists of a large elevated basin surrounded by twelve stylized lion sculptures"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Alhambra&action=raw",
+     "quote": "founder of the [[Emirate of Granada]], the last Muslim state of [[al-Andalus]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "알함",
+     "알람",
+     "함브라",
+     "Alhambra"
+    ],
+    "paraphrase": [
+     "붉은 성",
+     "붉은 궁전"
+    ],
+    "claims": [
+     "사자상이 물시계였다는 설"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 8987,
+   "hash": "770ebf26209726d1",
+   "grade": 2,
+   "path": "문화·예술 > 건축 > 건축 양식",
+   "original": {
+    "question": "하늘을 찌를 만큼 높이 솟은 건물을 가리키는 말은 무엇일까요?",
+    "answer": "마천루",
+    "also": [
+     "초고층 건물",
+     "스카이스크래퍼"
+    ],
+    "hint": "시카고의 홈 인슈어런스 빌딩이 철골을 쓴 첫 사례로 꼽힙니다.",
+    "explain": "19세기 말 미국의 대도시에서 10층을 넘나드는 철골 건물이 올라오기 시작했습니다. 높이에 놀란 사람들이 10층 이상의 이런 건물에 붙인 영어 이름이 ‘스카이스크레이퍼’입니다."
+   },
+   "answerScope": {
+    "kind": "건물의 종류를 부르는 말",
+    "mustDistinguish": [
+     "타워 · 탑 — 사람이 쓰는 높은 건물을 부르는 말"
+    ],
+    "finalAnswers": [
+     "마천루",
+     "초고층 건물",
+     "스카이스크래퍼",
+     "스카이스크레이퍼",
+     "초고층 빌딩",
+     "마천각"
+    ]
+   },
+   "purpose": "이 답을 알면 도시의 높은 건물과 그것을 가능하게 한 기술 이야기를 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "하늘을 찌를 만큼 높이 솟은 건물을 가리키는 말"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "19세기 말 미국 대도시의 10층 안팎 철골 건물, 높이에 놀라 붙은 영어 이름"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "홈 인슈어런스 빌딩",
+     "why": "건물 하나의 이름은 새 장면이 아니다",
+     "direction": "뉴욕에서 킹콩 영화로 유명한 건물 같은 것들, 승강기 없이는 오르내리기 힘든 건물이라는 장면을",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "영화 〈킹콩〉(1933)을 비롯해 수많은 작품에 나온 뉴욕의 엠파이어 스테이트 빌딩이 대표 보기다",
+     "scope": {
+      "who": "엠파이어 스테이트 빌딩",
+      "limit": "대표 보기 하나"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "오늘날 이런 건물은 철골과 함께 승강기를 핵심 요소로 갖춘다",
+     "scope": {
+      "who": "대부분의 이런 건물",
+      "limit": "“대부분”의 범위"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Empire_State_Building&action=raw",
+     "quote": "has been featured in more than 250&nbsp;television series and films since the film ''[[King Kong (1933 film)|King Kong]]'' was released in 1933"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Skyscraper&action=raw",
+     "quote": "elevators, and electrical wiring, key elements in most skyscrapers today"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "마천",
+     "초고층",
+     "스카이",
+     "skyscraper",
+     "하늘"
+    ],
+    "paraphrase": [
+     "하늘을 긁는",
+     "하늘에 닿는",
+     "구름을 뚫"
+    ],
+    "claims": [
+     "홈 인슈어런스 빌딩이 이론 없는 최초"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12387,
+   "hash": "e8ceba0695d22c81",
+   "grade": 3,
+   "path": "문화·예술 > 미술·화가 > 미술 사조",
+   "original": {
+    "question": "작품이 실제로 돌고 흔들리는 모습이나 그렇게 보이는 효과를 표현에 활용하는 미술은 무엇일까요?",
+    "answer": "키네틱 아트",
+    "also": [
+     "움직이는 미술",
+     "동적 미술",
+     "동적 예술"
+    ],
+    "hint": "마르셀 뒤샹은 1913년에 자전거 바퀴를 걸상 위에 달아 작품을 만들었습니다.",
+    "explain": "키네틱 아트에서 흔히 쓰는 ‘모빌’은 마르셀 뒤샹이 1931년에 조각가 콜더의 움직이는 작품에 붙인 말입니다. 콜더가 만든 고정된 추상 조각에는 이후 ‘스태빌’이라는 이름이 붙었습니다."
+   },
+   "answerScope": {
+    "kind": "미술의 갈래 이름",
+    "mustDistinguish": [
+     "옵 아트 — 눈의 착시가 아니라 작품이 실제로 움직인다",
+     "비디오 아트 — 화면 속 영상이 아니라 물체의 움직임"
+    ],
+    "finalAnswers": [
+     "키네틱 아트",
+     "움직이는 미술",
+     "동적 미술",
+     "동적 예술"
+    ]
+   },
+   "purpose": "이 답을 알면 전시장에서 실제로 움직이는 작품을 만났을 때 어떤 갈래인지 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "question"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [
+    "question"
+   ],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "‘모빌’은 뒤샹이 1931년 콜더의 작품에 붙인 말, 고정 조각은 ‘스태빌’"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q3",
+     "text": "그렇게 보이는 효과",
+     "why": "옵 아트도 조건을 채운다",
+     "direction": "“그렇게 보이는 효과”를 덜고 작품이나 그 일부가 손 · 동력 · 바람으로 실제로 움직인다는 조건만",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "자전거 바퀴",
+     "why": "레디메이드로 더 알려져 이어지지 않는다",
+     "direction": "바람을 받아 해변을 걷는 뼈대 짐승(테오 얀센)이나 스스로 부서지는 기계(팅겔리)의 장면을",
+     "uses": [
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "관객이 손으로 움직일 수 있는 작품과 동력으로 작품 자체를 움직이는 작품이 있다",
+     "scope": {
+      "who": "이 갈래의 작품",
+      "limit": "대별한 두 종류 · 바람으로 움직이는 것도 따로 있다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "옵 아트는 실제 움직임보다 눈이 느끼는 움직임에 기댄다",
+     "scope": {
+      "who": "옵 아트와의 가름",
+      "limit": "“대개”(often)"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "네덜란드의 테오 얀센은 바람을 받아 해변을 걷는 뼈대 짐승을 만들었다",
+     "scope": {
+      "who": "테오 얀센의 해변 동물 연작",
+      "limit": "1990년부터 · 일부는 바람 없이도 저장한 공기로 간다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "hint",
+     "text": "장 팅겔리는 1960년 뉴욕 현대미술관에서 스스로 부서지는 기계 작품을 선보였다",
+     "scope": {
+      "who": "팅겔리의 〈뉴욕에 바침〉",
+      "limit": "일부만 부서졌다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%ED%82%A4%EB%84%A4%ED%8B%B1_%EC%95%84%ED%8A%B8&action=raw",
+     "quote": "관중이 작품에 참가하여 자유롭게 이것을 움직일 수 있는 것과(아감의 가변회화 등) 동력을 사용하여 작품 자체를 움직이는 것"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Kinetic_art&action=raw",
+     "quote": "[[Op art]] often relied on perceptual rather than physical movement."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Theo_Jansen&action=raw",
+     "quote": "I make skeletons that are able to walk on the wind."
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Jean_Tinguely&action=raw",
+     "quote": "a self-destroying sculpture titled ''[[Homage to New York]]'' (1960), only partially self-destructed at the [[Museum of Modern Art]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "키네틱",
+     "kinetic",
+     "동적",
+     "움직이는 미술",
+     "움직이는 예술"
+    ],
+    "paraphrase": [
+     "운동의 예술",
+     "움직임의 미술"
+    ],
+    "claims": [
+     "옵 아트는 이 갈래와 전혀 무관하다",
+     "모빌을 힌트에 쓰는 것(해설의 몫)"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 4728,
+   "hash": "18577b9f52c22383",
+   "grade": 3,
+   "path": "문화·예술 > 건축 > 한국 건축",
+   "original": {
+    "question": "대한제국 황실이 쓰던 서양식 건물로, 이오니아식 기둥을 갖추고 지금은 대한제국역사관인 곳은 무엇일까요?",
+    "answer": "석조전",
+    "also": [
+     "덕수궁 석조전"
+    ],
+    "hint": "상하이에서 활동한 아일랜드 건축가 하딩이 설계했습니다.",
+    "explain": "브라운이 건축을 제안하고 공사비를 관리·마련했습니다."
+   },
+   "answerScope": {
+    "kind": "궁궐 안 서양식 건물 이름",
+    "mustDistinguish": [
+     "정관헌 · 중명전 — 이오니아식 기둥과 대한제국역사관"
+    ],
+    "finalAnswers": [
+     "석조전",
+     "덕수궁 석조전",
+     "석조전 동관"
+    ]
+   },
+   "purpose": "이 답을 알면 덕수궁에서 대한제국이 서양식 황궁을 어떻게 꾸몄는지 이해할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "대한제국 황실의 서양식 건물, 이오니아식 기둥, 지금 대한제국역사관"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "건축가 하딩",
+     "why": "건축가 이름은 이어지지 않는다",
+     "direction": "덕수궁에서 앞에 분수 정원을 둔 건물, 광복 뒤 미소공동위원회가 열린 곳이라는 장면을",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "브라운의 공사비",
+     "why": "석조전에 대해 새로 얻는 것이 없다",
+     "direction": "층마다 정해 둔 황실의 쓰임을 말하고 2014년에 복원해 다시 연 것으로 마무리",
+     "uses": [
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "광복 뒤 미국과 소련의 공동위원회가 이 건물에서 열렸다",
+     "scope": {
+      "who": "미소공동위원회",
+      "limit": "1940년대 · 6·25 전쟁 전"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "덕수궁 안에 있고 건물 앞에 서양식 정원과 분수대가 함께 만들어졌다",
+     "scope": {
+      "who": "건물 앞 정원",
+      "limit": "지을 때 함께 조성"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "1층은 황제의 접견실, 2층은 황제와 황후의 침실과 응접실로 쓰도록 되어 있었다",
+     "scope": {
+      "who": "본관의 층별 쓰임",
+      "limit": "설계상의 쓰임 · 실제로 늘 거처했다는 말이 아니다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "복원 공사를 마치고 2014년 10월 대한제국역사관으로 문을 열었다",
+     "scope": {
+      "who": "본관",
+      "limit": "2014년 이후"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8D%95%EC%88%98%EA%B6%81&action=raw",
+     "quote": "[[미소공동위원회]]가 석조전에서 개최된 바 있으며"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%84%9D%EC%A1%B0%EC%A0%84&action=raw",
+     "quote": "서양식 정원과 분수대가 세워졌다"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%84%9D%EC%A1%B0%EC%A0%84&action=raw",
+     "quote": "1층 황제의 접견실, 2층 황제와 황후의 침실과 응접실로 사용되었다"
+    },
+    {
+     "id": "S4",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%84%9D%EC%A1%B0%EC%A0%84&action=raw",
+     "quote": "[[2014년]] 복원공사가 끝나고 10월 13일에 석조전 대한제국역사관으로 개관하였다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "석조",
+     "石造",
+     "돌집",
+     "돌로"
+    ],
+    "paraphrase": [
+     "돌로 지은 전각",
+     "돌 궁전"
+    ],
+    "claims": [
+     "건축가의 국적을 단정(영국인 · 아일랜드인 문서가 갈림)",
+     "고종이 이곳에서 살았다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 10469,
+   "hash": "24f44a4d77414140",
+   "grade": 2,
+   "path": "문화·예술 > 미술·화가 > 서양 회화",
+   "original": {
+    "question": "보티첼리가 커다란 조개껍데기 위에 서 있는 사랑의 여신을 그린 작품은 무엇일까요?",
+    "answer": "비너스의 탄생",
+    "also": [
+     "베누스의 탄생",
+     "아프로디테의 탄생"
+    ],
+    "hint": "여신이 몸을 가리는 자세는 고대 조각의 전형을 따릅니다.",
+    "explain": "《비너스의 탄생》 속 여신의 얼굴에 미인으로 이름났던 시모네타 카타네오 베스푸치의 모습이 담겼다는 이야기가 전해집니다."
+   },
+   "answerScope": {
+    "kind": "그림 제목",
+    "mustDistinguish": [
+     "보티첼리의 〈프리마베라(봄)〉 — 조개껍데기 위에 서 있지 않다"
+    ],
+    "finalAnswers": [
+     "비너스의 탄생",
+     "베누스의 탄생",
+     "아프로디테의 탄생"
+    ]
+   },
+   "purpose": "이 답을 알면 자주 패러디되는 조개 위 여신 그림이 무엇인지 알아볼 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "보티첼리, 커다란 조개껍데기 위에 선 사랑의 여신"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "여신 얼굴에 시모네타의 모습이 담겼다는 전해 오는 이야기"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "몸을 가리는 자세",
+     "why": "자세의 계보는 장면을 주지 않는다",
+     "direction": "한쪽에서는 바람의 신이 입김을 불고 다른 쪽에서는 여인이 덮어 줄 옷을 펼쳐 드는 장면을",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "화면 왼쪽에서 바람의 신 제피로스가 입으로 바람을 불어 준다",
+     "scope": {
+      "who": "그림의 왼쪽",
+      "limit": "그림 속 장면"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "오른쪽에서는 한 여인이 뭍에 닿으려는 주인공에게 덮어 줄 천을 펼쳐 들고 있다",
+     "scope": {
+      "who": "그림의 오른쪽",
+      "limit": "그림 속 장면"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=The_Birth_of_Venus&action=raw",
+     "quote": "At the left the [[List of wind deities|wind god]] [[Zephyrus]] blows at her"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=The_Birth_of_Venus&action=raw",
+     "quote": "holds out a rich cloak or dress to cover Venus when she reaches the shore"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "비너스",
+     "베누스",
+     "아프로디테",
+     "탄생"
+    ],
+    "paraphrase": [
+     "여신이 태어",
+     "바다에서 태어난"
+    ],
+    "claims": [
+     "시모네타가 모델이라는 단정"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 10316,
+   "hash": "b8514a48319d8bec",
+   "grade": 3,
+   "path": "문화·예술 > 미술·화가 > 미술 사조",
+   "original": {
+    "question": "감정의 표현과 개인의 개성을 중시한 18세기 말 유럽의 예술 사조는 무엇일까요?",
+    "answer": "낭만주의",
+    "also": [
+     "로맨티시즘",
+     "낭만파"
+    ],
+    "hint": "회화뿐 아니라 예술과 사상을 폭넓게 아우른 흐름입니다.",
+    "explain": "낭만주의 회화에서 함께 거론되는 카스파르 다비트 프리드리히와 J. M. W. 터너는 태어난 때가 1년도 차이 나지 않습니다."
+   },
+   "answerScope": {
+    "kind": "예술 · 사상의 사조 이름",
+    "mustDistinguish": [
+     "신고전주의 — 이성 · 고전의 규범 대 감정 · 개성",
+     "사실주의 — 있는 그대로 그리기"
+    ],
+    "finalAnswers": [
+     "낭만주의",
+     "로맨티시즘",
+     "낭만파",
+     "노만주의"
+    ]
+   },
+   "purpose": "이 답을 알면 19세기 그림 · 음악 · 문학에서 감정과 자연을 앞세우는 흐름을 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "감정 표현과 개성을 중시한 18세기 말 유럽의 예술 사조"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "예술과 사상을 폭넓게",
+     "why": "다른 사조에도 맞는다",
+     "direction": "삼색기를 든 여성이 앞장서는 들라크루아의 그림을 대표 보기로",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "두 화가의 생년",
+     "why": "사조가 무엇인지 알려 주지 않는다",
+     "direction": "무엇에 대한 반발이었는지와 무엇을 우러렀는지 두 가지로",
+     "uses": [
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "들라크루아의 〈민중을 이끄는 자유의 여신〉(1830)이 이 사조의 그림으로 함께 실린다",
+     "scope": {
+      "who": "들라크루아의 1830년 작품",
+      "limit": "이 사조의 보기 하나"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "산업혁명과 계몽주의의 지배적 사상, 특히 자연을 과학으로만 따지는 태도에 대한 반발의 면이 있었다",
+     "scope": {
+      "who": "이 사조의 배경",
+      "limit": "“부분적으로”(partly)"
+     },
+     "certainty": "fact",
+     "causal": "문서: 산업혁명 · 계몽주의에 대한 반발이 일부 담겼다",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "자연과 초자연을 우러르고 지난 시대, 특히 중세를 이상으로 그렸다",
+     "scope": {
+      "who": "이 사조가 내세운 주제",
+      "limit": "주요 주제 몇 가지"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Romanticism&action=raw",
+     "quote": "''[[Liberty Leading the People]]'', 1830"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Romanticism&action=raw",
+     "quote": "Romanticism was partly a reaction to the [[Industrial Revolution]], and the prevailing [[ideology]] of the [[Age of Enlightenment]]"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Romanticism&action=raw",
+     "quote": "the glorification of the past and nature, preferring the medieval over the classical"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "낭만",
+     "노만",
+     "로맨",
+     "Romantic"
+    ],
+    "paraphrase": [
+     "로맨스"
+    ],
+    "claims": [
+     "산업혁명 때문에만 생겼다",
+     "들라크루아가 창시자"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 13766,
+   "hash": "50882c84e8859792",
+   "grade": 2,
+   "path": "문화·예술 > 미술·화가 > 미술 사조",
+   "original": {
+    "question": "1960년대 말 녹화기가 보급되면서 떠오른 예술 분야 중 녹화한 영상과 TV 화면을 표현 수단으로 삼는 것은 무엇일까요?",
+    "answer": "비디오 아트",
+    "also": [],
+    "hint": "한국 태생의 예술가 백남준이 이 분야를 개척한 인물로 꼽힙니다.",
+    "explain": "비디오 아트가 떠오른 건 1960년대 말입니다. 녹화 기술이 발전하면서 방송국에서 쓰던 장비를 일반인도 손에 넣을 수 있게 된 무렵이었죠."
+   },
+   "answerScope": {
+    "kind": "미술의 갈래 이름",
+    "mustDistinguish": [
+     "미디어 아트 — 더 넓은 갈래",
+     "영화 — 녹화 영상과 TV 화면을 미술 표현으로 삼는가"
+    ],
+    "finalAnswers": [
+     "비디오 아트",
+     "비디오 예술"
+    ]
+   },
+   "purpose": "이 답을 알면 TV 여러 대로 쌓은 전시 작품이 어떤 갈래인지 이해할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "1960년대 말 녹화기 보급으로 떠오른, 녹화 영상과 TV 화면을 쓰는 예술"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "개척자로 꼽히는 백남준"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "E2",
+     "text": "1960년대 말 녹화 기술",
+     "why": "질문을 되풀이한다",
+     "direction": "TV가 조각 재료가 된 탑과, 불상이 화면 속 자신을 보는 작품 두 가지로 무엇을 할 수 있는 갈래인지",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "과천 국립현대미술관의 〈다다익선〉(1988)은 TV 1003대를 탑처럼 쌓은 작품이다",
+     "scope": {
+      "who": "백남준 〈다다익선〉",
+      "limit": "1988년 설치 · 뒤에 수리 · 복원"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "〈TV 부처〉는 불상이 카메라에 찍힌 자기 모습을 화면으로 바로 마주 보게 만든 작품이다",
+     "scope": {
+      "who": "백남준 〈TV 부처〉",
+      "limit": "여러 판이 있다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8B%A4%EB%8B%A4%EC%9D%B5%EC%84%A0&action=raw",
+     "quote": "[[개천절]]을 의미하는 1003대의 TV 수상기"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=TV_Buddha&action=raw",
+     "quote": "the camera records this, looping it back to the monitor in real time as if the Buddha watches a mirror."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "비디오",
+     "video"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "백남준이 혼자 창시했다",
+     "〈TV 부처〉의 제작 연도"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 745,
+   "hash": "64bd17c22f0006b4",
+   "grade": 3,
+   "path": "문화·예술 > 건축 > 건축 양식",
+   "original": {
+    "question": "이슬람 사원에 딸린 높고 가느다란 탑으로, 하루 다섯 번 예배 시각을 알리는 소리를 내보내던 곳은 무엇일까요?",
+    "answer": "미나레트",
+    "also": [
+     "미나렛",
+     "미너렛"
+    ],
+    "hint": "사원 둘레에 연필처럼 뾰족하게 솟아 멀리서도 눈에 띄는 탑입니다.",
+    "explain": "이 탑에서는 이제 확성기로 예배 시각을 알리지만, 꼴은 그대로 남아 이슬람 건축의 상징이 되었습니다."
+   },
+   "answerScope": {
+    "kind": "이슬람 사원의 탑 이름",
+    "mustDistinguish": [
+     "종탑 — 이슬람 사원의 탑인지",
+     "돔 — 둥근 지붕"
+    ],
+    "finalAnswers": [
+     "미너렛",
+     "미나렛",
+     "미나레트"
+    ]
+   },
+   "purpose": "이 답을 알면 모스크 사진에서 뾰족한 탑의 이름과 쓰임을 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "이슬람 사원의 높고 가느다란 탑, 하루 다섯 번 예배 시각을 알리던 곳"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "지금은 확성기로 알리지만 꼴이 남아 이슬람 건축의 상징"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "연필처럼 뾰족",
+     "why": "질문의 말을 다시 풀었다",
+     "direction": "타지마할 흰 본건물의 네 귀퉁이에 따로 선 기둥 모양 구조물을 떠올리게",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "인도 타지마할 본건물을 둘러싼 네 모서리에도 이 탑이 하나씩 서 있다",
+     "scope": {
+      "who": "타지마할 기단의 네 탑",
+      "limit": "타지마할은 영묘 · 모스크가 아니다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "타지마할의 이 탑들은 무에진이 기도 시간을 알리던 탑의 전통 요소를 따라 설계됐다",
+     "scope": {
+      "who": "타지마할의 네 탑",
+      "limit": "타지마할의 탑"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Taj_Mahal&action=raw",
+     "quote": "Four [[minarets]] flank the tomb building, one at each corner of the plinth"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Taj_Mahal&action=raw",
+     "quote": "which are used by the [[muezzin]] to call for prayer"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "미나",
+     "미너",
+     "광탑",
+     "minaret"
+    ],
+    "paraphrase": [
+     "기도 시간을 알리는 탑",
+     "빛의 탑"
+    ],
+    "claims": [
+     "타지마할이 모스크"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 7562,
+   "hash": "d8b149189ccbd07c",
+   "grade": 2,
+   "path": "문화·예술 > 만화·웹툰 > 한국 만화·웹툰",
+   "original": {
+    "question": "🖤👟👦👦 — 이모지가 나타내는 한국 만화·애니메이션은?",
+    "answer": "검정고무신",
+    "also": [],
+    "hint": "2008년 방영 1960년대 형제 일상 개그 애니",
+    "explain": "이모지: 검정 · 고무신 · 형제 둘"
+   },
+   "answerScope": {
+    "kind": "만화 · 애니메이션 제목",
+    "mustDistinguish": [
+     "다른 옛날 배경 가족 만화 — 검은 고무신과 형제"
+    ],
+    "finalAnswers": [
+     "검정고무신"
+    ]
+   },
+   "purpose": "이 답을 알면 1960년대 생활을 그린 한국 애니메이션을 알아볼 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "hint"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "이모지(검은 하트 · 신발 · 남자아이 둘)가 나타내는 한국 만화 · 애니메이션"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "이모지 풀이: 색 · 신발 · 형제 둘"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "wrong",
+     "text": "2008년 방영",
+     "why": "방영 시기가 틀렸다",
+     "direction": "연도를 빼거나 바로잡고, 1960년대 후반 마포의 대가족 속 기영이 · 기철이 형제를",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "주인공은 중학생 형 기철이와 국민학생 동생 기영이다",
+     "scope": {
+      "who": "애니메이션의 두 주인공",
+      "limit": "작품 속 설정"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "1960년대 후반 서울 마포의 대가족이 배경이다",
+     "scope": {
+      "who": "작품 배경",
+      "limit": "작품 속 설정"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "TV 시리즈는 2000~2001년, 2004~2005년, 2015년에 방영됐다",
+     "scope": {
+      "who": "TV 애니메이션 1~4기",
+      "limit": "2008년 방영은 없다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B2%80%EC%A0%95%EA%B3%A0%EB%AC%B4%EC%8B%A0&action=raw",
+     "quote": "기철이(중학생), 기영이(국민학생) 형제가 성장한 이야기를 담았다"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B2%80%EC%A0%95%EA%B3%A0%EB%AC%B4%EC%8B%A0&action=raw",
+     "quote": "배경은 [[1960년대]] 후반 [[서울특별시]] [[마포구]]에 살고 있는 대가족"
+    },
+    {
+     "id": "S3",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B2%80%EC%A0%95%EA%B3%A0%EB%AC%B4%EC%8B%A0&action=raw",
+     "quote": "[[2004년]] [[6월 16일]] ~ [[2005년]] [[1월 5일]](3기)"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "고무신",
+     "검정",
+     "검은 신"
+    ],
+    "paraphrase": [
+     "까만 신발"
+    ],
+    "claims": [
+     "2008년 방영"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 8887,
+   "hash": "5ed558393a07d8de",
+   "grade": 2,
+   "path": "문화·예술 > 건축 > 유명 건축물",
+   "original": {
+    "question": "나폴레옹이 아우스터리츠 전투 승리 후 1806년에 건립을 지시한 파리의 기념물은 무엇일까요?",
+    "answer": "개선문",
+    "also": [
+     "에투알 개선문",
+     "파리 개선문",
+     "에투왈 개선문"
+    ],
+    "hint": "안팎에 프랑스가 이긴 전투와 장군들의 이름이 새겨져 있습니다.",
+    "explain": "1810년 나폴레옹이 새 왕비 마리루이즈와 파리로 들어올 때 개선문 자리에는 완성된 모습을 본뜬 모형이 세워졌습니다. 나무와 채색한 천으로 만든 실물 크기의 모형이었습니다."
+   },
+   "answerScope": {
+    "kind": "파리의 개선 기념 아치 고유 이름",
+    "mustDistinguish": [
+     "방돔 광장의 기둥 — 문 모양이 아니다",
+     "카루젤 개선문 — 같은 1806년에 착공한 아치지만 샹젤리제 끝이 아니라 카루젤 광장"
+    ],
+    "finalAnswers": [
+     "개선문",
+     "에투알 개선문",
+     "파리 개선문",
+     "에투왈 개선문"
+    ]
+   },
+   "purpose": "이 답을 알면 파리 샹젤리제 끝의 큰 아치가 무엇을 기리는지 설명할 수 있다",
+   "rewrite": [
+    "explain",
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "explain",
+    "question"
+   ],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "안팎에 프랑스가 이긴 전투와 장군 이름이 새겨짐"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q3",
+     "text": "1806년에 건립을 지시한 기념물",
+     "why": "방돔 기둥에도 맞는다",
+     "direction": "가운데로 지나갈 수 있는 거대한 아치이고 샹젤리제 거리 서쪽 끝에 선다는 두 조건을 함께(문 모양만으로는 카루젤의 아치가 남는다)",
+     "uses": [
+      "F1",
+      "F5"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "사실",
+     "text": "새 왕비 마리루이즈",
+     "why": "왕비가 아니라 황후",
+     "direction": "“새 황후”로 바로잡고 실물 크기 나무 모형 이야기를 살리되 30년 걸려 완성됐다는 결말을 붙일 수 있다",
+     "uses": [
+      "F2",
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "파리 샹젤리제 거리의 서쪽 끝, 큰길 열두 개가 모이는 광장 가운데에 서 있는 아치다",
+     "scope": {
+      "who": "에투알 광장(샤를 드골 광장)의 아치",
+      "limit": "현재 위치"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "1806년에 건립이 결정됐지만 루이 필리프 때인 1836년에야 완성됐다",
+     "scope": {
+      "who": "이 아치의 공사",
+      "limit": "중간에 공사가 멈춘 기간이 있었다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "1810년 나폴레옹이 새 황후 마리 루이즈와 파리로 들어올 때는 완성 모습의 실물 크기 나무 모형을 세웠다",
+     "scope": {
+      "who": "1810년 입성 행사",
+      "limit": "임시 모형"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "context",
+     "text": "마리 루이즈는 나폴레옹의 황후였다",
+     "scope": {
+      "who": "마리 루이즈의 신분",
+      "limit": "프랑스 황후(1810~1814)"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "context",
+     "text": "카루젤 광장에도 나폴레옹의 승리를 기려 1806~1808년에 지은 다른 아치가 있다",
+     "scope": {
+      "who": "카루젤의 아치",
+      "limit": "가름용 · 글에 이름을 넣지 않는다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S5"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Arc_de_Triomphe&action=raw",
+     "quote": "It is located at the western end of the [[Champs-Élysées]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Arc_de_Triomphe&action=raw",
+     "quote": "it would not be completed until the reign of [[Louis Philippe I]] in 1836"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Arc_de_Triomphe&action=raw",
+     "quote": "he had a wooden mock-up of the completed arch constructed"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Marie_Louise%2C_Duchess_of_Parma&action=raw",
+     "quote": "She was [[Napoleon]]'s second wife and as such [[Empress of the French]]"
+    },
+    {
+     "id": "S5",
+     "url": "https://en.wikipedia.org/w/index.php?title=Arc_de_Triomphe_du_Carrousel&action=raw",
+     "quote": "It was built between 1806 and 1808 to commemorate [[Napoleon]]'s military victories"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "개선문",
+     "에투알",
+     "에투왈",
+     "개선"
+    ],
+    "paraphrase": [
+     "승리의 문",
+     "凱旋"
+    ],
+    "claims": [
+     "나폴레옹이 완성을 보았다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 1131,
+   "hash": "733a70f48485bd3f",
+   "grade": 2,
+   "path": "문화·예술 > 음악 이론·악기 > 관현악기",
+   "original": {
+    "question": "오케스트라의 현악기 중 몸집이 가장 크고 음역이 가장 낮아, 서거나 높은 의자에 앉아 연주하는 악기는 무엇일까요?",
+    "answer": "콘트라베이스",
+    "also": [
+     "더블베이스",
+     "콘트라바스"
+    ],
+    "hint": "현대의 활로 켜는 현악기 중 유일하게 줄을 4도 간격으로 조율합니다.",
+    "explain": "콘트라베이스 악보는 보통 실제 소리보다 한 옥타브 높게 적습니다."
+   },
+   "answerScope": {
+    "kind": "현악기 이름",
+    "mustDistinguish": [
+     "첼로 — 더 작고 앉아서 연주"
+    ],
+    "finalAnswers": [
+     "콘트라베이스",
+     "더블베이스",
+     "콘트라바스"
+    ]
+   },
+   "purpose": "이 답을 알면 오케스트라나 재즈 밴드에서 가장 큰 현악기의 저음을 알아들을 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "오케스트라 현악기 중 가장 크고 낮으며 서거나 높은 의자에 앉아 연주"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "악보를 실제 소리보다 한 옥타브 높게 적는 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "4도 조율",
+     "why": "전문 사실이라 이어지지 않는다",
+     "direction": "생상스의 ‘코끼리’를 맡는 악기, 재즈 무대에서는 손가락으로 둥둥 뜯는 모습을",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "생상스 〈동물의 사육제〉의 ‘코끼리’를 이 악기가 독주한다",
+     "scope": {
+      "who": "‘코끼리’ 곡의 독주",
+      "limit": "그 한 곡"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "재즈에서는 주로 활 대신 손가락으로 줄을 뜯어 연주한다",
+     "scope": {
+      "who": "재즈 · 블루스 · 로커빌리 연주",
+      "limit": "그 장르들의 보통 주법"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=The_Carnival_of_the_Animals&action=raw",
+     "quote": "played in a much lower register than usual as a double bass solo"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Double_bass&action=raw",
+     "quote": "In jazz, blues, and rockabilly, pizzicato is the norm."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "콘트라",
+     "베이스",
+     "바스",
+     "bass"
+    ],
+    "paraphrase": [
+     "가장 낮은 현"
+    ],
+    "claims": [
+     "유일한 4도 조율을 새 문장으로 반복"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 1134,
+   "hash": "380ff621ac1cbcd2",
+   "grade": 3,
+   "path": "문화·예술 > 음악 이론·악기 > 관현악기",
+   "original": {
+    "question": "겹리드를 쓰며 오케스트라 목관 파트의 저음을 받치는 악기로, 긴 관을 접어 만든 것은 무엇일까요?",
+    "answer": "바순",
+    "also": [
+     "파곳"
+    ],
+    "hint": "관을 모두 펼치면 약 3m이지만 접힌 상태에서는 약 1.4m입니다.",
+    "explain": "오보에처럼 연주자가 직접 리드를 만들어 씁니다."
+   },
+   "answerScope": {
+    "kind": "목관 악기 이름",
+    "mustDistinguish": [
+     "콘트라바순 — 한 옥타브 낮은 더 큰 악기",
+     "오보에 — 겹리드지만 접힌 긴 관의 저음 악기가 아니다"
+    ],
+    "finalAnswers": [
+     "바순",
+     "파곳"
+    ]
+   },
+   "purpose": "이 답을 알면 〈피터와 늑대〉처럼 관현악에서 이 음색을 골라 들을 수 있다",
+   "rewrite": [
+    "hint",
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "hint",
+    "question"
+   ],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "오보에처럼 연주자가 리드를 직접 만든다"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "Q3",
+     "text": "저음을 받치는 접은 긴 관",
+     "why": "콘트라바순에도 맞는다",
+     "direction": "겹리드 · 접은 긴 관은 두고, 한 옥타브 더 낮은 더 큰 친척 악기가 따로 있다는 조건(그 이름은 쓰지 않는다)",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "펼치면 3m",
+     "why": "질문을 되풀이하고 수치도 틀림",
+     "direction": "길이 숫자를 버리고 〈피터와 늑대〉의 할아버지, 살아난 빗자루 장면의 소리를",
+     "uses": [
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "같은 집안에 한 옥타브 더 낮은 소리를 내는 더 큰 악기(콘트라바순)가 따로 있다",
+     "scope": {
+      "who": "콘트라바순과의 관계",
+      "limit": "콘트라바순이 더 낮고 크다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "프로코피예프의 〈피터와 늑대〉에서 할아버지를 맡는다",
+     "scope": {
+      "who": "〈피터와 늑대〉의 배역",
+      "limit": "그 작품"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "뒤카의 〈마법사의 제자〉에서 빗자루가 살아나는 장면을 짧게 끊는 소리로 그린다",
+     "scope": {
+      "who": "〈마법사의 제자〉",
+      "limit": "그 작품의 한 장면"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "context",
+     "text": "높이는 약 1.34m지만 관이 접혀 있어 소리 나는 길이는 약 2.54m다",
+     "scope": {
+      "who": "표준 악기",
+      "limit": "약 · 국문 문서의 3m는 쓰지 않는다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Contrabassoon&action=raw",
+     "quote": "is a larger version of the [[bassoon]], sounding an octave lower."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Peter_and_the_Wolf&action=raw",
+     "quote": "the grandfather by a bassoon"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Bassoon&action=raw",
+     "quote": "utilized the staccato to depict the image of two brooms coming to life"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Bassoon&action=raw",
+     "quote": "the total sounding length is {{Convert|2.54|m|abbr=on}}"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "바순",
+     "파곳",
+     "콘트라바순",
+     "bassoon",
+     "fagott"
+    ],
+    "paraphrase": [
+     "장작 묶음"
+    ],
+    "claims": [
+     "펼친 길이 3m"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 5063,
+   "hash": "3ceccc394bca6d68",
+   "grade": 2,
+   "path": "문화·예술 > 음악 이론·악기 > 관현악기",
+   "original": {
+    "question": "바이올린보다 조금 크고 5도 낮게 조율하며, 합주에서 알토 성부를 맡는 현악기는 무엇일까요?",
+    "answer": "비올라",
+    "also": [],
+    "hint": "베를리오즈의 『이탈리아의 해럴드』에서 주인공을 나타내는 독주 악기입니다.",
+    "explain": "파가니니는 독주 파트에 쉼표가 많다며 이 곡의 초안을 탐탁지 않게 여겼습니다. 그러나 뒤늦게 공연을 들은 뒤 베를리오즈에게 축하 편지와 2만 프랑짜리 어음을 보냈습니다."
+   },
+   "answerScope": {
+    "kind": "현악기 이름",
+    "mustDistinguish": [
+     "바이올린 — 5도 높다",
+     "첼로 — 어깨에 얹지 않고 더 낮다"
+    ],
+    "finalAnswers": [
+     "비올라"
+    ]
+   },
+   "purpose": "이 답을 알면 현악 4중주의 가운데 소리를 맡는 악기를 구별할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "바이올린보다 조금 크고 5도 낮게 조율, 알토 성부를 맡는 현악기"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "이탈리아의 해럴드",
+     "why": "곡을 아는 사람만 떠올린다",
+     "direction": "바이올린처럼 어깨에 얹고 켜지만 악보에는 다른 데서 보기 힘든 가온음자리표를 쓰는 모습을",
+     "uses": [
+      "F1",
+      "F3"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "파가니니 일화",
+     "why": "곁가지가 길다",
+     "direction": "4중주에서 가운데를 메우는 몫과 큰 작곡가들도 직접 켰다는 것으로. 파가니니 일화는 버려도 된다",
+     "uses": [
+      "F2",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "악보에 다른 데서는 거의 쓰지 않는 가온음자리표(알토표)를 주로 쓴다",
+     "scope": {
+      "who": "이 악기의 악보",
+      "limit": "“주로” · 높은음자리표도 섞어 쓴다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "현악 4중주에서 흔히 안쪽 성부를 맡고, 제1바이올린보다 반주를 맡는 일이 많다",
+     "scope": {
+      "who": "현악 4중주 · 관현악에서의 몫",
+      "limit": "“흔히” · 늘 그런 것은 아니다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "바이올린처럼 왼쪽 어깨에 얹고 턱으로 받쳐 연주한다",
+     "scope": {
+      "who": "연주 자세",
+      "limit": "일반 자세"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "모차르트와 베토벤, 바흐도 실내악에서 때때로 이 악기를 맡았다",
+     "scope": {
+      "who": "세 작곡가",
+      "limit": "“가끔”(occasionally)"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Viola&action=raw",
+     "quote": "Music that is written for the viola primarily uses the [[alto clef]], which is otherwise rarely used."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Viola&action=raw",
+     "quote": "The viola often plays the \"inner voices\" in [[string quartet]]s and symphonic writing"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Viola&action=raw",
+     "quote": "The viola, just like the violin, is placed on top of the left shoulder"
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Viola&action=raw",
+     "quote": "Bach, Mozart, and Beethoven all occasionally played the viola part in chamber music."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "비올라",
+     "viola"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "바흐 · 모차르트 · 베토벤이 주로 이 악기 연주자였다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 11972,
+   "hash": "726303ad9e2f4c00",
+   "grade": 3,
+   "path": "문화·예술 > 미술·화가 > 판화·공예",
+   "original": {
+    "question": "왁스 크레용처럼 기름기 있는 재료로 밑그림을 그려 물과 기름이 섞이지 않는 성질로 찍어 내는 판화는 무엇일까요?",
+    "answer": "석판화",
+    "also": [
+     "석판 인쇄",
+     "리소그래피"
+    ],
+    "hint": "1960년대 이후 대부분의 책과 잡지를 찍는 데 이 원리에서 발전한 오프셋 방식이 쓰였습니다.",
+    "explain": "석판화를 만든 독일의 작가 겸 배우 알로이스 제네펠더가 종이가 없어 어머니의 빨랫감 목록을 돌판에 기름 연필로 적다가 발명의 실마리를 얻었다는 이야기가 있습니다. 초창기에는 이 판화로 주로 악보와 지도를 찍었습니다."
+   },
+   "answerScope": {
+    "kind": "판화 기법 이름",
+    "mustDistinguish": [
+     "목판화 · 동판화 — 파거나 새기지 않고 기름과 물의 반발로 찍는다"
+    ],
+    "finalAnswers": [
+     "석판화",
+     "석판 인쇄",
+     "리소그래피",
+     "리소그래프",
+     "리토그래프"
+    ]
+   },
+   "purpose": "이 답을 알면 19세기 말 거리 포스터와 오늘날 인쇄의 뿌리를 이해할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "기름기 있는 재료로 그려 물과 기름의 반발로 찍는 판화"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "제네펠더의 빨랫감 목록 일화와 초창기 악보 · 지도 인쇄"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "오프셋 방식",
+     "why": "답을 알아야 아는 사실",
+     "direction": "물랭루주 시절 파리 거리의 색색 포스터, 로트레크가 이 방식으로 찍었다는 장면을",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "1890년대 파리에서 유행한 색색의 거리 포스터가 이 방식의 색판 인쇄로 성공했고 툴루즈 로트레크의 포스터가 이름났다",
+     "scope": {
+      "who": "1890년대의 색판 포스터",
+      "limit": "색을 여러 판으로 나눠 찍은 것"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "로트레크의 〈디방 자포네〉(1892~93)는 크레용 · 붓 등으로 그려 네 가지 색판으로 찍은 작품이다",
+     "scope": {
+      "who": "로트레크의 포스터 한 점",
+      "limit": "그 작품"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Lithography&action=raw",
+     "quote": "color lithography gained success in part by the emergence of [[Jules Chéret]]"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Henri_de_Toulouse-Lautrec&action=raw",
+     "quote": "crayon, brush, spatter and transferred screen lithograph, printed in 4 colour-layers"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "석판",
+     "리소",
+     "리토",
+     "litho",
+     "돌판"
+    ],
+    "paraphrase": [
+     "돌에 그려",
+     "돌 위에 찍"
+    ],
+    "claims": [
+     "로트레크의 모든 포스터가 이 방식",
+     "1960년대 이후 대부분의 책"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 8551,
+   "hash": "f65d002ca5a67c63",
+   "grade": 2,
+   "path": "문화·예술 > 세계 영화 > 현대 할리우드",
+   "original": {
+    "question": "💚😡💪👖 — 이모지가 나타내는 외국 영화는?",
+    "answer": "헐크",
+    "also": [
+     "Hulk",
+     "인크레더블 헐크"
+    ],
+    "hint": "2003년 이안 감독 분노하면 변하는 초록 거인",
+    "explain": "이모지: 초록색 · 분노 · 근육 · 찢어진 바지"
+   },
+   "answerScope": {
+    "kind": "영화 제목(2003년 작)",
+    "mustDistinguish": [
+     "〈인크레더블 헐크〉(2008) — 다른 영화"
+    ],
+    "finalAnswers": [
+     "헐크",
+     "Hulk",
+     "인크레더블 헐크"
+    ]
+   },
+   "purpose": "이 답을 알면 화가 나면 초록 거인이 되는 주인공의 영화를 알아볼 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "2003년 이안 감독, 분노하면 변하는 초록 거인"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "이모지 풀이: 초록색 · 분노 · 근육 · 찢어진 바지"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "범위",
+     "text": "외국 영화",
+     "why": "2008년 영화도 맞는다",
+     "direction": "외국 영화를 “2003년 이안 감독의 외국 영화”로 좁힌다(잠근 힌트에도 같은 말이 있음)",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "2003년에 나온 이안 감독의 미국 슈퍼히어로 영화다",
+     "scope": {
+      "who": "2003년 영화",
+      "limit": "2008년 영화와 다르다"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Hulk_(film)&action=raw",
+     "quote": "The film was directed by [[Ang Lee]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "헐크",
+     "Hulk"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "에릭 바나 외 다른 배우가 주연"
+    ]
+   },
+   "short": [
+    "인정 답 “인크레더블 헐크”: 가름은 질문에 2003년을 넣으면 함께 빼라고 했는데 closed.json 의 finalAnswers 에는 남아 있음 — 적재 전에 빼야 함",
+    "잠근 힌트가 “2003년 이안 감독”을 이미 말해 질문에 넣으면 겹침 — 설계가 볼 것"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 6841,
+   "hash": "9287f8ae7958cd0c",
+   "grade": 2,
+   "path": "문화·예술 > 미술·화가 > 판화·공예",
+   "original": {
+    "question": "솜이나 누에고치에서 실을 자아내는 도구로, 바퀴를 돌리며 가락에 실을 감는 것은 무엇일까요?",
+    "answer": "물레",
+    "also": [
+     "물레바퀴"
+    ],
+    "hint": "이름이 문익점의 손자 래가 발명한 틀을 ‘문래’라 부른 데서 왔다는 이야기가 전합니다.",
+    "explain": "조선 후기 『농가월령가』에는 ‘물네’로 적혔습니다. 경상남도 창녕에서는 ‘물리’라고도 부릅니다."
+   },
+   "answerScope": {
+    "kind": "실 잣는 도구 이름",
+    "mustDistinguish": [
+     "베틀 — 실로 천을 짜는 도구",
+     "도자기 물레 — 그릇을 빚는 돌림판"
+    ],
+    "finalAnswers": [
+     "물레",
+     "방차",
+     "방거",
+     "선륜차",
+     "취자거"
+    ]
+   },
+   "purpose": "이 답을 알면 기계 방적 전에 실을 어떻게 만들었는지와 간디의 물레 사진을 이해할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "솜이나 누에고치에서 실을 자아내며 바퀴를 돌려 가락에 감는 도구"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "leak",
+     "text": "문래",
+     "why": "소리가 답과 거의 같다",
+     "direction": "이름 유래를 버리고 간디가 손수 실을 잣던 장면으로",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "옛 표기 · 사투리",
+     "why": "무엇에 어떻게 쓰였는지 없다",
+     "direction": "산업혁명 전의 대표 장치였고 짜는 속도를 따라가려면 잣는 일손이 여럿 필요했다는 것으로",
+     "uses": [
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "간디는 손으로 실 잣기를 정치 신념의 핵심으로 삼아 이 도구를 돌렸다",
+     "scope": {
+      "who": "간디와 손 방적",
+      "limit": "인도 독립운동기"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "산업혁명 전 면직물 산업의 대표 장치였다",
+     "scope": {
+      "who": "이 도구의 산업적 몫",
+      "limit": "산업혁명 이전"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "산업혁명 직전에는 천 짜는 사람 한 명의 실을 대려면 실 잣는 사람이 적어도 다섯 명 필요했다",
+     "scope": {
+      "who": "산업혁명 직전의 생산",
+      "limit": "문서의 설명 · 그 시기"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "context",
+     "text": "솜이나 털 따위의 섬유를 자아 실을 만든다",
+     "scope": {
+      "who": "이 도구의 쓰임",
+      "limit": "섬유 일반"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Spinning_wheel&action=raw",
+     "quote": "[[Mahatma Gandhi]]’s manner of dress and commitment to hand spinning were essential elements of his philosophy and politics."
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%AC%BC%EB%A0%88&action=raw",
+     "quote": "[[산업혁명]] 이전 인류 면직물 산업의 대표적인 장치였다"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Spinning_wheel&action=raw",
+     "quote": "it took at least five spinners to supply one weaver"
+    },
+    {
+     "id": "S4",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%AC%BC%EB%A0%88&action=raw",
+     "quote": "[[솜]]이나 [[털]] 따위의 [[섬유]]를 자아서 [[실]]을 만드는 기구이다"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "물레",
+     "문래",
+     "물네",
+     "방차",
+     "방거",
+     "선륜",
+     "취자"
+    ],
+    "paraphrase": [
+     "실 잣는 바퀴"
+    ],
+    "claims": [
+     "문익점의 손자가 발명했다는 단정",
+     "간디의 물레가 한국 것과 같은 꼴"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 13429,
+   "hash": "3ca46bc0812c6305",
+   "grade": 3,
+   "path": "문화·예술 > 클래식 음악 > 작품·악곡",
+   "original": {
+    "question": "모차르트의 오페라 《마술피리》 2막에서 복수에 불타는 어머니가 부르는 유명한 고음의 독창곡은 무엇일까요?",
+    "answer": "밤의 여왕 아리아",
+    "also": [
+     "밤의 여왕의 아리아",
+     "밤의 여왕"
+    ],
+    "hint": "딸에게 칼을 쥐여 주며 자라스트로를 죽이라고 다그칩니다.",
+    "explain": "〈밤의 여왕 아리아〉는 우주까지 날아갔습니다. 한 소프라노가 이 곡을 부른 녹음이 보이저 1호와 2호에 실린 지구의 음악 모음에 포함됐죠."
+   },
+   "answerScope": {
+    "kind": "오페라 아리아의 통칭",
+    "mustDistinguish": [
+     "1막의 밤의 여왕 아리아 — 질문은 2막의 복수 장면"
+    ],
+    "finalAnswers": [
+     "밤의 여왕 아리아",
+     "밤의 여왕의 아리아",
+     "밤의 여왕",
+     "지옥의 복수심이 내 마음에 끓어오르고"
+    ]
+   },
+   "purpose": "이 답을 알면 방송 · 광고에서 자주 들리는 높은 소리의 오페라 곡이 무엇인지 알 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "《마술피리》 2막, 복수에 불타는 어머니의 고음 독창곡"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "이 곡의 녹음이 보이저 1 · 2호에 실린 것"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "칼을 쥐여 주며",
+     "why": "줄거리를 모르면 이어지지 않는다",
+     "direction": "소프라노가 아주 높은 음을 새처럼 톡톡 끊어 올리는 소리, 높은 파까지 치솟는다는 귀의 기억을",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "아주 높은 음을 짧게 톡톡 끊어 내는 대목이 여러 번 나오는 것으로 기억된다",
+     "scope": {
+      "who": "이 곡의 노래 선율",
+      "limit": "곡의 대표 특징"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "가장 높은 음은 높은 파(F6)까지 올라간다",
+     "scope": {
+      "who": "이 곡의 음역",
+      "limit": "파(F4)~파(F6) 두 옥타브"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Queen_of_the_Night_aria&action=raw",
+     "quote": "Memorable for its multiple upper register [[staccato]]s"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Queen_of_the_Night_aria&action=raw",
+     "quote": "from [[Scientific pitch notation|F<sub>4</sub>]] to F<sub>6</sub>"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "밤의",
+     "여왕",
+     "지옥",
+     "복수심"
+    ],
+    "paraphrase": [
+     "밤을 다스리는"
+    ],
+    "claims": [
+     "가장 높은 음을 요구하는 오페라 곡",
+     "조수미의 대표곡(확인 안 함)"
+    ]
+   },
+   "short": []
+  }
+ ]
+}
