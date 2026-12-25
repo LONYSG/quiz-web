@@ -1,0 +1,3299 @@
+{
+ "rev": "r4",
+ "batch": "review-06-2",
+ "cards": [
+  {
+   "id": 6023,
+   "newIs": {
+    "hint": "Y",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6023,
+    "hash": "b9b427ea1dc61300",
+    "grade": 3,
+    "path": "스포츠·게임 > 올림픽·국제대회 > 종목·규정",
+    "original": {
+     "question": "끝에 그물이 달린 긴 막대로 공을 잡고 던져 골에 넣으며, 북아메리카 원주민의 놀이에서 비롯된 스포츠는 무엇일까요?",
+     "answer": "라크로스",
+     "also": [],
+     "hint": "1904년 올림픽에는 선수 모두가 모호크족인 캐나다 팀도 출전했습니다.",
+     "explain": "첫 올림픽 대회에서는 위니펙 섐록스가 우승했습니다. 브루클린 크레센츠는 준결승에 늦게 도착해 실격됐습니다."
+    },
+    "answerScope": {
+     "kind": "구기 종목",
+     "mustDistinguish": [
+      "하키 — 막대로 공을 치고 그물 주머니로 잡아 나르지 않는다",
+      "헐링 — 아일랜드 종목"
+     ],
+     "finalAnswers": [
+      "라크로스"
+     ]
+    },
+    "purpose": "이 답을 알면 올림픽 종목 소식에서 그물 달린 막대를 든 경기를 보고 어떤 종목인지 알아볼 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "hint"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "그물 달린 긴 막대로 공을 잡고 던져 골에 넣는 것 · 북아메리카 원주민 놀이에서 비롯"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "1904년 참가 팀 일화는 라크로스를 모르는 사람을 답으로 데려가지 않는다",
+      "direction": "1904년 팀 일화 대신 지금 눈에 띄는 일 — 2028년 올림픽에 6인제로 열리는 것, 남녀 경기의 몸싸움 차이",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "사실",
+      "text": "1904년 모호크족만의 팀",
+      "why": "맞는 사실: 1904년 올림픽에는 \"모호크 인디언스\"라는 이름의 캐나다 원주민 팀이 출전했다(선수 모두가 모호크족인 것은 아니다)",
+      "direction": "1904년 팀을 '모두 모호크족'이라 하지 않기 — 그 일화는 빼고 F1로",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "",
+      "why": "1904년 우승 · 실격 팀 이야기뿐이라 라크로스가 어떤 경기인지 새로 얻는 것이 없다",
+      "direction": "막대로 어떻게 공을 다루는지(크레이들링)와 원주민 놀이의 별칭 — 우승·실격 팀 이야기는 뺀다",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "2028년 올림픽에서는 한 팀 6명이 뛰는 6인제 형태로 열릴 예정이다",
+      "scope": {
+       "who": "이 종목",
+       "limit": "2028년 로스앤젤레스 대회 예정"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "여자 경기는 몸을 부딪치는 것을 허용하지 않고, 막대끼리 닿는 것은 허용한다",
+      "scope": {
+       "who": "이 종목의 여자 경기",
+       "limit": "여자 야외 경기 규칙 — 남자 경기는 몸싸움이 있다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "막대 머리는 대략 삼각형이고 느슨한 그물이 쳐져 있어 공을 받고, 담아 나르고, 패스하고, 슛할 수 있다. 공을 담아 나르는 동작을 크레이들링이라 부른다",
+      "scope": {
+       "who": "이 종목의 막대",
+       "limit": "지금의 막대"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "원주민의 놀이는 ‘창조주의 경기’, ‘치유의 경기’라는 별칭으로 불린다",
+      "scope": {
+       "who": "이 종목과 그 뿌리인 원주민 놀이",
+       "limit": "별칭"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "explain",
+      "text": "공은 속이 꽉 찬 단단한 고무로 되어 있다",
+      "scope": {
+       "who": "이 종목의 공",
+       "limit": "지금의 공"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S5"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Lacrosse&action=raw",
+      "quote": "It will be contested at the [[2028 Olympic Games]] in the lacrosse sixes format."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Lacrosse&action=raw",
+      "quote": "does not allow body contact but does allow stick to stick contact."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Lacrosse_stick&action=raw",
+      "quote": "is strung with loose netting that allows the ball to be caught, carried (known as \"cradling\"), passed, or shot."
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Lacrosse&action=raw",
+      "quote": "{{hlist|The Medicine Game|The Creator's Game}}"
+     },
+     {
+      "id": "S5",
+      "url": "https://en.wikipedia.org/w/index.php?title=Lacrosse&action=raw",
+      "quote": "unlike a lacrosse ball, which is solid rubber."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "크로스",
+      "crosse",
+      "lacrosse"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "1904년 캐나다 팀 선수 모두가 모호크족이라는 말",
+      "1928년 이후 올림픽 정식 종목이었다는 말",
+      "2028년에 10인제로 열린다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6023,
+    "status": "written",
+    "hint": "남자 경기에는 몸싸움이 있지만, 여자 야외 경기에서는 몸을 부딪치면 안 되고 막대끼리 닿는 것만 괜찮습니다. 2028년 로스앤젤레스 올림픽에서는 한 팀에 여섯 명이 뛰는 방식으로 열릴 예정입니다.",
+    "explain": "막대 머리에 느슨하게 쳐진 그물에 공을 담아 나르는 동작을 크레이들링이라고 합니다. 라크로스의 뿌리인 원주민 놀이는 ‘창조주의 경기’, ‘치유의 경기’라는 별칭으로도 불립니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "남자 경기에는 몸싸움이 있지만, 여자 야외 경기에서는 몸을 부딪치면 안 되고 막대끼리 닿는 것만 괜찮습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "2028년 로스앤젤레스 올림픽에서는 한 팀에 여섯 명이 뛰는 방식으로 열릴 예정입니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "막대 머리에 느슨하게 쳐진 그물에 공을 담아 나르는 동작을 크레이들링이라고 합니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "라크로스의 뿌리인 원주민 놀이는 ‘창조주의 경기’, ‘치유의 경기’라는 별칭으로도 불립니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "hint"
+   ]
+  },
+  {
+   "id": 5331,
+   "newIs": {
+    "hint": "Y",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5331,
+    "hash": "b6397a9f99edee5c",
+    "grade": 3,
+    "path": "인문·사회 > 경제·금융 상식 > 기업·경영 용어",
+    "original": {
+     "question": "초시계로 작업 시간을 재고 일을 잘게 나누어 표준 작업법을 정하는 테일러의 경영 방식을 무엇이라고 할까요?",
+     "answer": "과학적 관리법",
+     "also": [
+      "테일러리즘",
+      "테일러 시스템",
+      "과학적 관리",
+      "테일러주의",
+      "과학적 경영"
+     ],
+     "hint": "1910년 브랜다이스가 철도 운임 인상이 필요 없다고 주장하며 이 방식을 널리 알렸습니다.",
+     "explain": "이 방식을 제시한 테일러는 테니스 선수이기도 했습니다. 1881년 첫 전미 선수권 복식에서 클래런스 클라크와 함께 우승했습니다."
+    },
+    "answerScope": {
+     "kind": "경영 관리 이론",
+     "mustDistinguish": [
+      "포드 시스템 — 컨베이어 조립 라인 생산",
+      "인간관계론 — 감정·집단을 중시"
+     ],
+     "finalAnswers": [
+      "과학적 관리법",
+      "테일러리즘",
+      "테일러 시스템",
+      "과학적 관리",
+      "테일러주의",
+      "과학적 경영",
+      "과학적 관리론"
+     ]
+    },
+    "purpose": "이 답을 알면 작업 매뉴얼·표준 시간·성과급 이야기가 어디서 왔는지 이해할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "초시계로 시간을 재고 일을 잘게 나눠 표준 작업법을 정함 · 테일러"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "브랜다이스의 1910년 주장은 답을 모르는 사람에게 이어지지 않는다",
+      "direction": "브랜다이스 대신 눈에 그려지는 삽 연구 — 재료마다 삽을 달리해 한 번에 뜨는 양을 맞췄다",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "",
+      "why": "테일러의 테니스 기록만 말해 경영 방식에 대해 얻는 것이 없다",
+      "direction": "테니스 기록 대신 휴식을 넣은 것처럼 무엇을 바꿨는지, 그리고 일을 쥐어짠다는 비판",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "그는 일꾼들이 어떤 재료를 푸든 같은 삽을 쓰는 것을 보고, 한 번에 뜨는 가장 알맞은 무게를 정해 재료마다 맞는 삽을 마련했다",
+      "scope": {
+       "who": "이 방식을 만든 사람의 연구",
+       "limit": "그의 유명한 삽 연구 하나"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "그는 일을 분석하면 ‘가장 좋은 단 하나의 방법’을 찾을 수 있다고 생각했다",
+      "scope": {
+       "who": "이 방식을 만든 사람",
+       "limit": "그의 생각"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "테일러는 일꾼을 관찰해, 몸이나 정신의 피로가 풀리도록 일에 휴식을 넣어야 한다고 판단했다",
+      "scope": {
+       "who": "테일러의 판단",
+       "limit": "그의 작업 연구"
+      },
+      "certainty": "fact",
+      "causal": "피로에서 회복할 시간을 갖게 하려고",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "레닌은 이 방식을 일꾼에게서 일을 더 짜내는 ‘과학적’ 착취 체계라고 비난했다",
+      "scope": {
+       "who": "레닌의 평가",
+       "limit": "1913년 무렵 한 사람의 비판"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Frederick_Winslow_Taylor&action=raw",
+      "quote": "He noticed that workers used the same shovel for all materials."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Frederick_Winslow_Taylor&action=raw",
+      "quote": "Taylor thought that by analyzing work, the \"one best way\" to do it would be found."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Scientific_management&action=raw",
+      "quote": "decided that labor should include rest breaks"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Scientific_management&action=raw",
+      "quote": "Lenin decried it as merely a \"'scientific' system of sweating\" more work from laborers."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "과학적",
+      "테일러",
+      "Taylor"
+     ],
+     "paraphrase": [
+      "과학으로 일을 관리"
+     ],
+     "claims": [
+      "21파운드를 다른 숫자로 옮기기",
+      "포드가 테일러를 베꼈다는 말"
+     ]
+    },
+    "short": [
+     "힌트 삽 연구의 무게는 문서가 21½파운드라 함 — 숫자는 쓰지 않아도 됨"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5331,
+    "status": "written",
+    "hint": "이 방식을 만든 사람은 삽질까지 연구했습니다. 일꾼들이 무엇을 푸든 같은 삽을 쓰는 것을 보고, 한 번에 뜨기 가장 알맞은 무게를 정해 재료마다 맞는 삽을 마련했습니다.",
+    "explain": "테일러는 일꾼들을 관찰한 뒤, 몸이나 정신의 피로가 풀리도록 일하는 사이에 휴식을 넣어야 한다고 판단했습니다. 반면 레닌은 이 방식을 일꾼에게서 일을 더 짜내는 ‘과학적’ 착취라고 비난했습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "이 방식을 만든 사람은 삽질까지 연구했습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "일꾼들이 무엇을 푸든 같은 삽을 쓰는 것을 보고, 한 번에 뜨기 가장 알맞은 무게를 정해 재료마다 맞는 삽을 마련했습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "테일러는 일꾼들을 관찰한 뒤, 몸이나 정신의 피로가 풀리도록 일하는 사이에 휴식을 넣어야 한다고 판단했습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "반면 레닌은 이 방식을 일꾼에게서 일을 더 짜내는 ‘과학적’ 착취라고 비난했습니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 8914,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 8914,
+    "hash": "3b69ea8caf5afcb2",
+    "grade": 2,
+    "path": "인문·사회 > 경제·금융 상식 > 금융 상품·시장",
+    "original": {
+     "question": "은행에 당좌 예금을 둔 사람이 현금 대신 써 주는 유가 증권으로, 가져온 사람에게 적힌 금액을 지급해 달라고 은행에 요청하는 것은 무엇일까요?",
+     "answer": "수표",
+     "also": [],
+     "hint": "영국 영어와 미국 영어에서 이름의 철자가 다릅니다.",
+     "explain": "미국식 영어에서 이 문서를 부르는 말에는 막거나 확인한다는 뜻이 담겼다고 보는 어원 사전이 있습니다. 문서를 위조하는 것을 막는다는 표현에서 금융에서의 뜻이 생겼다는 풀이입니다."
+    },
+    "answerScope": {
+     "kind": "지급 수단인 유가 증권",
+     "mustDistinguish": [
+      "어음 — 만기까지 지급을 미루는 신용 수단",
+      "자기앞수표 — 은행이 자기를 지급인으로 발행한 것(이 답의 한 갈래)"
+     ],
+     "finalAnswers": [
+      "수표",
+      "당좌수표",
+      "소절수"
+     ]
+    },
+    "purpose": "이 답을 알면 보증수표·횡선수표 같은 말이 어떤 종이를 가리키는지 이해할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "당좌 예금자가 현금 대신 써 주고 가져온 사람에게 은행이 지급"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "영국식·미국식 영어 철자가 다름"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "뜻이 담겼다고 보는 어원 사전이 있습니다",
+      "why": "누가 무엇을 본다는지 거꾸로 감긴 번역 투",
+      "direction": "번역 투 어원 이야기를 버리고 일상에서 듣는 보증수표(은행 발행) · 횡선 두 가지 쓰임으로",
+      "uses": [
+       "F1",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "자기앞수표는 발행인과 지급인이 모두 은행이라 지급이 안전하게 보장되고, 흔히 보증수표라고도 부른다",
+      "scope": {
+       "who": "자기앞수표(은행 발행)",
+       "limit": "한국 — 속칭"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "은행은 부도 위험을 막는 수단으로 자기앞수표를 발행한다",
+      "scope": {
+       "who": "자기앞수표",
+       "limit": "한국의 설명"
+      },
+      "certainty": "fact",
+      "causal": "부도 위험을 방지하는 수단으로 은행이 발행",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "선을 그어(횡선) 두면 돈을 은행 계좌로만 넣어 줄 수 있게 쓰임이 제한된다",
+      "scope": {
+       "who": "횡선을 그은 수표",
+       "limit": "추가 안전장치"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9E%90%EA%B8%B0%EC%95%9E_%EC%88%98%ED%91%9C&action=raw",
+      "quote": "발행인·지급인이 모두 [[은행]]이며 지급에 관하여는 안전성이 보장되어 있다."
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9E%90%EA%B8%B0%EC%95%9E_%EC%88%98%ED%91%9C&action=raw",
+      "quote": "위험을 방지하는 수단으로서 은행이 발행하는 수표로, 이 수표를 또한 속칭 '''보증수표'''라고도 한다."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Cheque&action=raw",
+      "quote": "which restricts the use of the cheque so that the funds must be paid into a bank account."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "수표",
+      "cheque",
+      "check"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "모든 수표가 지급 보증된다는 말",
+      "10만 원권이 지금도 흔히 쓰인다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 8914,
+    "status": "written",
+    "explain": "발행하는 곳과 돈을 내주는 곳이 모두 은행인 수표를 자기앞수표라고 합니다. 지급이 안전하게 보장되며, 흔히 보증수표라고도 부릅니다. 수표에 선을 그어 횡선수표로 만들면 그 돈은 은행 계좌로만 넣어 줄 수 있습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "발행하는 곳과 돈을 내주는 곳이 모두 은행인 수표를 자기앞수표라고 합니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "지급이 안전하게 보장되며, 흔히 보증수표라고도 부릅니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "수표에 선을 그어 횡선수표로 만들면 그 돈은 은행 계좌로만 넣어 줄 수 있습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 8953,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 8953,
+    "hash": "111e7e4c68cd1f3c",
+    "grade": 1,
+    "path": "스포츠·게임 > 올림픽·국제대회 > 종목·규정",
+    "original": {
+     "question": "미국 프로미식축구 리그 NFL의 시즌 우승팀을 가리는 결승전은 무엇일까요?",
+     "answer": "슈퍼볼",
+     "also": [
+      "Super Bowl",
+      "수퍼볼"
+     ],
+     "hint": "‘합병 보울’과 ‘그 경기’도 한때 이름 후보였습니다.",
+     "explain": "구단주 러마 헌트는 1966년 리그 총재에게 보낸 편지에서 자신이 결승전을 농담 삼아 슈퍼볼이라 불렀다고 썼습니다. 훗날 헌트는 아이들이 ‘슈퍼 볼’이라는 장난감 공을 가지고 놀던 모습에서 그 말이 떠오른 것 같다고 회고했습니다."
+    },
+    "answerScope": {
+     "kind": "미식축구 결승전 이름",
+     "mustDistinguish": [
+      "월드시리즈 — 야구",
+      "로즈 볼 — 대학 미식축구"
+     ],
+     "finalAnswers": [
+      "슈퍼볼",
+      "Super Bowl",
+      "수퍼볼"
+     ]
+    },
+    "purpose": "이 답을 알면 2월 미국의 광고·공연 뉴스가 왜 한 경기에 몰리는지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "NFL 시즌 우승팀을 가리는 결승전"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "러마 헌트의 1966년 편지와 장난감 공에서 온 이름"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "떨어진 이름 후보 이야기는 지금 이름으로 이어지지 않는다",
+      "direction": "떨어진 이름 후보 대신 이 날의 장면 — 비싼 광고, 하프타임 공연, 많이 먹는 날",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 경기 날은 미국에서 추수감사절 만찬 다음으로 음식을 많이 먹는 행사다",
+      "scope": {
+       "who": "미국",
+       "limit": "음식 소비 기준"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "중계 광고 시간은 시청자가 많아 한 해 중 가장 비싸다",
+      "scope": {
+       "who": "이 경기 중계",
+       "limit": "미국 방송"
+      },
+      "certainty": "fact",
+      "causal": "시청자 수가 많아서",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "하프타임 공연에는 최고 인기 가수들이 선다",
+      "scope": {
+       "who": "이 경기",
+       "limit": "하프타임 쇼"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Super_Bowl&action=raw",
+      "quote": "second-largest event for American [[food consumption]], behind [[Thanksgiving dinner]]."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Super_Bowl&action=raw",
+      "quote": "is the most expensive of the year because of the high viewership"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Super_Bowl&action=raw",
+      "quote": "Its halftime shows feature top artists"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "슈퍼",
+      "수퍼",
+      "Super",
+      "보울",
+      "Bowl"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "전 세계에서 가장 많이 보는 경기라는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 8953,
+    "status": "written",
+    "hint": "경기 중간의 하프타임 공연에는 최고 인기 가수들이 섭니다. 미국 방송에서 이 경기의 중계 광고 시간은 보는 사람이 많아 한 해 가운데 가장 비쌉니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "경기 중간의 하프타임 공연에는 최고 인기 가수들이 섭니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "미국 방송에서 이 경기의 중계 광고 시간은 보는 사람이 많아 한 해 가운데 가장 비쌉니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 7258,
+   "newIs": {
+    "hint": "X",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 7258,
+    "hash": "b97b47cd988d40a4",
+    "grade": 3,
+    "path": "인문·사회 > 경제·금융 상식 > 기업·경영 용어",
+    "original": {
+     "question": "신기술 제품이 얼리어답터에게는 팔리지만 실용을 따지는 대중 시장으로 넘어가지 못해 수요가 침체하는 현상을 무엇이라고 할까요?",
+     "answer": "캐즘",
+     "also": [],
+     "hint": "제프리 무어가 1991년 낸 첨단 제품 마케팅 책의 제목에 들어간 경영 용어입니다.",
+     "explain": "무어와 출판사는 이 개념을 다룬 책이 약 5,000부 팔릴 것으로 봤지만, 2002년까지 30만 부 넘게 팔렸습니다."
+    },
+    "answerScope": {
+     "kind": "경영·마케팅 용어",
+     "mustDistinguish": [
+      "데스 밸리 — 창업 초기 자금이 바닥나는 구간",
+      "티핑 포인트 — 갑자기 퍼지는 순간"
+     ],
+     "finalAnswers": [
+      "캐즘",
+      "캐즘 현상"
+     ]
+    },
+    "purpose": "이 답을 알면 새 기기가 반짝 팔리다 주춤하는 뉴스를 보고 무슨 상황인지 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "얼리어답터에게는 팔리지만 대중 시장으로 못 넘어가 수요가 침체하는 현상"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "책을 쓴 사람과 해는 책을 모르는 사람에게 이어지지 않는다",
+      "direction": "책 이야기 대신 낱말의 원뜻 — 땅이 깊이 갈라져 벌어진 곳을 가리키던 말",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "",
+      "why": "책 판매 부수 이야기만 있어 캐즘이 무엇인지 새로 얻는 것이 없다",
+      "direction": "판매 부수 대신 앞서 사는 쪽과 실용파의 기대가 다르다는 것, 무어가 낸 건너는 방법",
+      "uses": [
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "본래 영어로는 땅에 깊고 가파르게 갈라진 틈이나 협곡을 가리키는 지질 용어다",
+      "scope": {
+       "who": "이 영어 낱말",
+       "limit": "원뜻"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "무어는 앞을 내다보고 먼저 사는 사람들과 실용을 따지는 사람들이 기대하는 것이 매우 다르다고 본다",
+      "scope": {
+       "who": "무어의 이론",
+       "limit": "저자의 주장"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "그는 건너는 방법으로 목표 시장을 고르고 제품을 온전히 갖추는 일 등을 제안한다",
+      "scope": {
+       "who": "무어의 이론",
+       "limit": "저자의 제안"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wiktionary.org/w/index.php?title=chasm&action=raw",
+      "quote": "A [[deep]], [[steep]]-[[sided]] [[rift]], [[gap]] or [[fissure]]; a [[gorge]] or [[abyss]]."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Crossing_the_Chasm&action=raw",
+      "quote": "Moore believes visionaries and pragmatists have very different expectations"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Crossing_the_Chasm&action=raw",
+      "quote": "including choosing a [[target market]], understanding the [[whole product]] concept"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "캐즘",
+      "chasm",
+      "카즘"
+     ],
+     "paraphrase": [
+      "수요 절벽"
+     ],
+     "claims": [
+      "30만 부 · 5,000부 판매 숫자",
+      "무어가 처음 생각해 냈다는 단정"
+     ]
+    },
+    "short": [
+     "어원 사전(wiktionary) 하나가 원뜻의 근거"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 7258,
+    "status": "written",
+    "hint": "땅이 깊고 가파르게 갈라져 벌어진 틈을 떠올려 보세요. 이 말은 본래 그런 틈이나 협곡을 가리키는 영어 지질 용어입니다.",
+    "explain": "캐즘을 다룬 책을 쓴 제프리 무어는 앞을 내다보고 먼저 사는 사람들과 실용을 따지는 사람들이 기대하는 것이 매우 다르다고 봅니다. 캐즘을 건너는 방법으로는 목표 시장을 고르고 제품을 온전히 갖추는 일 등을 제안합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "땅이 깊고 가파르게 갈라져 벌어진 틈을 떠올려 보세요.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "이 말은 본래 그런 틈이나 협곡을 가리키는 영어 지질 용어입니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "캐즘을 다룬 책을 쓴 제프리 무어는 앞을 내다보고 먼저 사는 사람들과 실용을 따지는 사람들이 기대하는 것이 매우 다르다고 봅니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "캐즘을 건너는 방법으로는 목표 시장을 고르고 제품을 온전히 갖추는 일 등을 제안합니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 1610,
+   "newIs": {
+    "hint": "Y",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1610,
+    "hash": "b7d72b6cb07a7033",
+    "grade": 3,
+    "path": "인문·사회 > 경제·금융 상식 > 기업·경영 용어",
+    "original": {
+     "question": "전체 결과의 80%가 일부 원인 20%에서 나온다는 식으로, 성과가 소수에 집중되는 현상을 설명하는 법칙은 무엇일까요?",
+     "answer": "파레토 법칙",
+     "also": [
+      "80대 20 법칙",
+      "파레토의 법칙",
+      "2대8 법칙",
+      "20대 80 법칙",
+      "80:20 법칙",
+      "8대2 법칙",
+      "파레토 원칙",
+      "2:8 법칙"
+     ],
+     "hint": "백화점 매출의 80%를 고객 20%가 차지한다는 예를 흔히 듭니다.",
+     "explain": "조셉 M. 주란이 1941년 이 생각을 품질 관리에 적용했습니다."
+    },
+    "answerScope": {
+     "kind": "경험 법칙",
+     "mustDistinguish": [
+      "롱테일 법칙 — 80%의 비주류가 더 크다는 반대 시각",
+      "하인리히 법칙 — 1:29:300 사고 비율"
+     ],
+     "finalAnswers": [
+      "파레토 법칙",
+      "80대 20 법칙",
+      "파레토의 법칙",
+      "2대8 법칙",
+      "20대 80 법칙",
+      "80:20 법칙",
+      "8대2 법칙",
+      "파레토 원칙",
+      "2:8 법칙"
+     ]
+    },
+    "purpose": "이 답을 알면 소수에 몰리는 매출·결함·재산 분포를 보고 우선순위를 말할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "explain"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "결과 80%가 원인 20%에서 · 성과가 소수에 집중"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "",
+      "why": "80%와 20%의 몰림을 예 하나로 다시 말해 이름으로 가는 새 길이 없다",
+      "direction": "비율 예를 되풀이하는 대신 이름이 온 길 — 이탈리아 땅 주인이 몰려 있던 것을 살핀 학자, 그리고 ‘중요한 소수’라는 다른 말(학자 이름은 쓰지 않는다)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "",
+      "why": "주란의 적용 연도만 있어 이름이 누구에게서 왔는지 · 왜 쓰는지가 없다",
+      "direction": "이름의 주인과 품질 관리 적용을 잇고, 1941년은 빼기",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "사실",
+      "text": "1941년 주란의 품질 관리 적용",
+      "why": "맞는 사실: 주란이 이 생각을 품질 문제(결함)에 적용한 해는 1937년으로 적혀 있다",
+      "direction": "주란의 적용 해는 문서가 1937·1941로 엇갈리므로 연도 없이 ‘주란이 품질 문제에 적용’이라고",
+      "uses": [
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이탈리아 땅의 대부분을 인구의 적은 일부가 가지고 있다는 관찰에서 비롯됐고, 관찰한 사람은 이탈리아의 사회학자이자 경제학자다",
+      "scope": {
+       "who": "이 법칙의 뿌리",
+       "limit": "당시 이탈리아의 토지"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "품질 전문가 주란은 이를 ‘중요한 소수와 유용한 다수’라 부르기를 좋아했다",
+      "scope": {
+       "who": "주란의 표현",
+       "limit": "그의 말년 표현"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "이탈리아의 사회·경제학자 파레토의 이름을 땄다",
+      "scope": {
+       "who": "이 법칙의 이름",
+       "limit": "이름의 유래"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "주란은 결함의 80%가 원인의 20%에서 나온다는 식으로 품질 관리에 적용했다",
+      "scope": {
+       "who": "품질 관리",
+       "limit": "어림 비율 — 적용 연도는 문서가 엇갈린다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "explain",
+      "text": "마이크로소프트는 신고가 많은 버그 상위 20%를 고치면 관련 오류의 80%가 없어진다고 밝혔다",
+      "scope": {
+       "who": "마이크로소프트의 소프트웨어",
+       "limit": "한 회사의 관찰"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S5"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pareto_principle&action=raw",
+      "quote": "Pareto noted that approximately 80% of Italy's land was owned by 20% of the population."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pareto_principle&action=raw",
+      "quote": "Juran preferred to describe this as \"the vital few and the useful many\""
+     },
+     {
+      "id": "S3",
+      "url": "https://www.juran.com/blog/a-guide-to-the-pareto-principle-80-20-rule-pareto-analysis/",
+      "quote": "The Pareto Principle gets its name from the Italian-born economist Vilfredo Pareto"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pareto_principle&action=raw",
+      "quote": "Juran applied the approximation that 80% of problems stem from 20% of the causes to the field of [[quality management]]."
+     },
+     {
+      "id": "S5",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pareto_principle&action=raw",
+      "quote": "by fixing the top 20% of the most-reported bugs, 80% of the related errors and crashes in a given system would be eliminated."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "파레토",
+      "Pareto",
+      "80",
+      "20",
+      "2대8",
+      "8대2"
+     ],
+     "paraphrase": [
+      "소수 지배의 법칙"
+     ],
+     "claims": [
+      "1941년에 처음 적용",
+      "파레토가 80 대 20을 법칙으로 이름 붙였다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1610,
+    "status": "written",
+    "hint": "이탈리아의 한 경제학자가 이탈리아 땅의 대부분을 적은 수의 사람이 가지고 있는 것을 관찰한 데서 비롯됐습니다. 이를 ‘중요한 소수와 유용한 다수’라고 부른 품질 전문가도 있습니다.",
+    "explain": "파레토 법칙의 이름은 이탈리아의 사회·경제학자 파레토에게서 따왔습니다. 품질 전문가 주란은 결함의 80%가 원인의 20%에서 나온다는 식으로 이 생각을 품질 관리에 적용했습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "이탈리아의 한 경제학자가 이탈리아 땅의 대부분을 적은 수의 사람이 가지고 있는 것을 관찰한 데서 비롯됐습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "이를 ‘중요한 소수와 유용한 다수’라고 부른 품질 전문가도 있습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "파레토 법칙의 이름은 이탈리아의 사회·경제학자 파레토에게서 따왔습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "품질 전문가 주란은 결함의 80%가 원인의 20%에서 나온다는 식으로 이 생각을 품질 관리에 적용했습니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ]
+  },
+  {
+   "id": 13462,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 13462,
+    "hash": "88ac15765fbd2850",
+    "grade": 1,
+    "path": "인문·사회 > 경제·금융 상식 > 금융 상품·시장",
+    "original": {
+     "question": "주가가 하루 동안 오를 수 있는 한도까지 올랐을 때 그 가격을 무엇이라고 할까요?",
+     "answer": "상한가",
+     "also": [],
+     "hint": "국내 주식이 하루에 30% 오르면 여기에 도달합니다.",
+     "explain": "주가가 급변할 때 시장이 받는 충격을 줄이려고 둔 제도가 가격제한폭입니다. 한국에서는 2015년 6월 15일에 이 폭이 두 배로 넓어지면서 상한가도 전날 종가보다 15% 높은 가격에서 30% 높은 가격으로 바뀌었죠."
+    },
+    "answerScope": {
+     "kind": "주식 가격 용어",
+     "mustDistinguish": [
+      "하한가 — 반대로 떨어지는 한도",
+      "신고가 — 일정 기간 최고가(한도와 무관)"
+     ],
+     "finalAnswers": [
+      "상한가"
+     ]
+    },
+    "purpose": "이 답을 알면 주식 뉴스에서 한 종목이 하루 최대로 뛰었다는 말을 알아들을 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "하루에 오를 수 있는 한도까지 오른 가격"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "가격제한폭 · 2015년 6월 15일 15%→30%"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "",
+      "why": "한도를 숫자로 바꿔 말했을 뿐이다",
+      "direction": "30%라는 숫자 대신 그날의 장면 — 사겠다는 주문만 잔뜩 쌓여 팔 사람을 찾기 어려운 모습(‘~하곤 한다’로)",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "한도까지 오르면 사려는 주문만 쌓이고 팔 물량이 막혀 거래가 다음 날로 미뤄지는 일이 생기곤 한다",
+      "scope": {
+       "who": "가격제한폭이 있는 시장",
+       "limit": "늘 그런 것은 아니다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "한국·일본·대만 증시에는 이런 하루 한도가 있지만, 미국·유럽 증시에는 없다",
+      "scope": {
+       "who": "이런 가격 제한이 있는 나라",
+       "limit": "문서 기준"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B0%80%EA%B2%A9%EC%A0%9C%ED%95%9C%ED%8F%AD&action=raw",
+      "quote": "매물이 해소가 되지 못하고 상한가에 매수 매물만 쌓인다거나"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B0%80%EA%B2%A9%EC%A0%9C%ED%95%9C%ED%8F%AD&action=raw",
+      "quote": "미국과 유럽은 주식시장 가격 제한폭이 없으나 일본, 대만, 한국 등의 국가에서는 시행하고 있다."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "상한",
+      "하한",
+      "가격제한"
+     ],
+     "paraphrase": [
+      "위쪽 끝 값"
+     ],
+     "claims": [
+      "언제나 거래가 끊긴다는 말",
+      "빨간 화살표 표시"
+     ]
+    },
+    "short": [
+     "시세판 색·표시 같은 눈에 보이는 단서는 근거를 못 찾음 — F1이 원문 30%보다 낫지 않다고 보면 원문 유지 가능"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 13462,
+    "status": "written",
+    "hint": "여기에 닿으면 사겠다는 주문만 잔뜩 쌓이고 팔 물량은 막혀, 거래가 다음 날로 미뤄지기도 합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "여기에 닿으면 사겠다는 주문만 잔뜩 쌓이고 팔 물량은 막혀, 거래가 다음 날로 미뤄지기도 합니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 6367,
+   "newIs": {
+    "hint": "X",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6367,
+    "hash": "a5c9c2a8ef5068e0",
+    "grade": 2,
+    "path": "스포츠·게임 > 올림픽·국제대회 > 하계 올림픽",
+    "original": {
+     "question": "장애가 있는 선수들이 휠체어 농구 등으로 겨루며, 1960년 로마에서 첫 공식 대회가 열린 국제 종합대회는 무엇일까요?",
+     "answer": "패럴림픽",
+     "also": [
+      "장애인 올림픽",
+      "파랄림픽"
+     ],
+     "hint": "세 개의 '아지토스'가 한 점을 둘러싼 모양을 상징으로 씁니다.",
+     "explain": "1988년 서울 하계 대회에서 지금의 대회 이름이 처음 공식으로 쓰였습니다. 표어와 상징은 2003년에 지금의 것으로 바뀌었습니다."
+    },
+    "answerScope": {
+     "kind": "국제 종합 스포츠 대회",
+     "mustDistinguish": [
+      "데플림픽 — 청각 장애인",
+      "스페셜올림픽 — 지적 장애인"
+     ],
+     "finalAnswers": [
+      "패럴림픽",
+      "장애인 올림픽",
+      "파랄림픽"
+     ]
+    },
+    "purpose": "이 답을 알면 올림픽 뒤에 열리는 장애인 선수 대회 중계와 상징을 알아볼 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [
+     "explain"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "장애 선수들의 국제 종합대회 · 휠체어 농구 · 1960년 로마 첫 공식 대회"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "아지토스라는 낯선 말은 답을 모르는 사람에게 이어지지 않는다",
+      "direction": "아지토스 대신 누구나 본 순서 — 올림픽 뒤 곧이어 열리는 대회",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "사실",
+      "text": "2003년 표어 · 상징 변경",
+      "why": "맞는 사실: 아지토스 상징은 2004년 아테네 대회 폐막식에서 새 표어와 함께 처음 선보였고, 2019년에 모양을 다듬었다",
+      "direction": "표어·상징이 바뀐 해를 2004년 아테네 폐막식으로. 1988년 서울에서 이름이 처음 공식 사용됐다는 원문 첫 문장은 살려도 된다",
+      "uses": [
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "",
+      "why": "",
+      "direction": "아지토스의 뜻(움직인다)과 세 색의 까닭",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "1988년 서울 대회부터는 올림픽이 끝난 뒤 곧이어 열린다",
+      "scope": {
+       "who": "여름 대회와 겨울 대회",
+       "limit": "1988년 이후"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "2004년 아테네 대회 폐막식에서 새 상징과 표어가 처음 선보였다",
+      "scope": {
+       "who": "아지토스 상징",
+       "limit": "2004년 첫 공개 — 2019년에 모양을 다듬었다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "지금의 상징은 빨강·파랑·초록 세 조각으로 되어 있고, 세 색은 세계 국기에 가장 흔히 쓰이는 색이다",
+      "scope": {
+       "who": "지금의 상징",
+       "limit": "2004년부터"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "이름 아지토스는 라틴어 ‘나는 움직인다’에서 왔다",
+      "scope": {
+       "who": "지금의 상징",
+       "limit": "이름 뜻"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "context",
+      "text": "1948년 런던 올림픽 개막일에 의사 루트비히 구트만이 휠체어 선수 대회를 연 것이 시작이다",
+      "scope": {
+       "who": "이 대회의 뿌리",
+       "limit": "스토크 맨더빌 대회"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S5"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Paralympic_Games&action=raw",
+      "quote": "have been held shortly after the corresponding [[Olympic Games]]."
+     },
+     {
+      "id": "S2",
+      "url": "https://www.paralympic.org/logo",
+      "quote": "This symbol was launched, together with a new motto, Spirit in Motion, at the Closing Ceremony of the Athens 2004 Paralympic Games."
+     },
+     {
+      "id": "S3",
+      "url": "https://www.paralympic.org/logo",
+      "quote": "the three colours that are most widely represented in national ﬂags around the world."
+     },
+     {
+      "id": "S4",
+      "url": "https://www.paralympic.org/logo",
+      "quote": "The three elements of the Agitos (from the Latin meaning “I move”) encircling a central point symbolise motion"
+     },
+     {
+      "id": "S5",
+      "url": "https://www.paralympic.org/ipc/history",
+      "quote": "Guttmann organised the first competition for wheelchair athletes"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "패럴",
+      "파랄",
+      "paralympic"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "2003년에 상징이 바뀌었다는 말",
+      "1988년에 처음 열렸다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6367,
+    "status": "written",
+    "hint": "올림픽이 끝나면 곧이어 열리는 대회입니다. 1988년 서울 대회부터 이어져 온 순서로, 여름과 겨울 모두 그렇습니다.",
+    "explain": "패럴림픽의 상징 ‘아지토스’는 2004년 아테네 대회 폐막식에서 새 표어와 함께 처음 선보였습니다. 이름은 ‘움직인다’는 뜻의 라틴어에서 왔습니다. 세 조각의 빨강·파랑·초록은 세계 국기에 가장 흔히 쓰이는 색입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "올림픽이 끝나면 곧이어 열리는 대회입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "1988년 서울 대회부터 이어져 온 순서로, 여름과 겨울 모두 그렇습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "패럴림픽의 상징 ‘아지토스’는 2004년 아테네 대회 폐막식에서 새 표어와 함께 처음 선보였습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "이름은 ‘움직인다’는 뜻의 라틴어에서 왔습니다.",
+       "f": [
+        "F4"
+       ]
+      },
+      {
+       "s": "세 조각의 빨강·파랑·초록은 세계 국기에 가장 흔히 쓰이는 색입니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [
+    "explain"
+   ]
+  },
+  {
+   "id": 5072,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5072,
+    "hash": "232d00833ceac707",
+    "grade": 3,
+    "path": "스포츠·게임 > 올림픽·국제대회 > 하계 올림픽",
+    "original": {
+     "question": "1936년 베를린 올림픽 육상에서 네 개의 금메달을 따 아리아인 우월 신화를 깨뜨렸다는 평가를 받은 미국 선수는 누구일까요?",
+     "answer": "제시 오언스",
+     "also": [
+      "제시 오웬스"
+     ],
+     "hint": "100m와 200m뿐 아니라 멀리뛰기, 400m 계주에서도 우승했습니다.",
+     "explain": "올림픽 뒤에는 생계를 위해 말과 달리기 시합을 하기도 했습니다. 그는 금메달 네 개가 있어도 그것을 먹을 수는 없다고 말했습니다."
+    },
+    "answerScope": {
+     "kind": "육상 선수(사람 이름)",
+     "mustDistinguish": [
+      "칼 루이스 — 1984년 같은 네 종목 우승",
+      "루츠 롱 — 독일 멀리뛰기 선수"
+     ],
+     "finalAnswers": [
+      "제시 오언스",
+      "제시 오웬스",
+      "오언스",
+      "오웬스",
+      "제임스 클리블랜드 오언스"
+     ]
+    },
+    "purpose": "이 답을 알면 1936년 베를린 올림픽 이야기의 주인공 이름을 말할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "1936년 베를린 육상 4관왕 · 아리아인 우월 신화를 깬 미국 선수"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "올림픽 뒤 말과 달리기 시합 · 금메달을 먹을 수 없다는 말"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "우승 종목 나열은 그 선수를 모르는 사람에게 이름을 주지 않는다",
+      "direction": "종목 나열 대신 이름에 얽힌 일 — 머리글자 J.C.를 선생님이 잘못 들은 것(굳은 이름 자체는 적지 않는다)",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "본래 이름 대신 쓰던 머리글자 ‘J.C.’를 전학 간 학교 선생님이 잘못 알아들어, 그때 생긴 이름으로 평생 불렸다",
+      "scope": {
+       "who": "이 선수",
+       "limit": "어린 시절"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "1935년 대학 대회에서는 한 시간도 안 되는 사이에 세계 기록을 여러 개 세우거나 같게 만들었다",
+      "scope": {
+       "who": "이 선수",
+       "limit": "1935년 5월 빅텐 대회"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.history.com/articles/10-things-you-may-not-know-about-jesse-owens",
+      "quote": "the teacher misheard his Alabama drawl and thought he said his name was"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Jesse_Owens&action=raw",
+      "quote": "set five world records, and tied another—all in less than an hour"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "오언스",
+      "오웬스",
+      "제시",
+      "Owens",
+      "Jesse",
+      "클리블랜드"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "히틀러가 악수를 거절했다는 말"
+     ]
+    },
+    "short": [
+     "성(姓)으로 가는 단서는 못 찾음 — 첫 이름 길 하나뿐"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5072,
+    "status": "written",
+    "hint": "어릴 때는 본래 이름 대신 머리글자 ‘J.C.’를 썼습니다. 전학 간 학교의 선생님이 이를 잘못 알아들었고, 그때 생긴 이름으로 평생 불렸습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "어릴 때는 본래 이름 대신 머리글자 ‘J.C.’를 썼습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "전학 간 학교의 선생님이 이를 잘못 알아들었고, 그때 생긴 이름으로 평생 불렸습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 11082,
+   "newIs": {
+    "hint": "Y",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 11082,
+    "hash": "d6d55ea77b9a7efc",
+    "grade": 3,
+    "path": "스포츠·게임 > 올림픽·국제대회 > 종목·규정",
+    "original": {
+     "question": "올림픽 승마에서 기수와 말이 정해진 동작을 선보이고 자유 연기에서는 음악에 맞춰 함께 움직이는 종목은 무엇일까요?",
+     "answer": "마장마술",
+     "also": [
+      "드레사주",
+      "드레사지"
+     ],
+     "hint": "이 종목의 프랑스어 명칭은 보통 ‘훈련’으로 옮깁니다.",
+     "explain": "올림픽에서 마장마술 경기가 처음 열린 건 1912년 스톡홀름 대회였습니다. 말에게 이런 동작을 애초에 군사 목적으로 가르쳤다는 이야기도 있습니다. 1952년 전에는 장교만 출전할 수 있어서 1948년 스웨덴 선수 게날 페르손이 부사관이라는 사실이 드러나자 선수와 팀이 함께 실격됐습니다."
+    },
+    "answerScope": {
+     "kind": "승마 종목",
+     "mustDistinguish": [
+      "장애물 비월 — 울타리를 뛰어넘는다",
+      "종합마술 — 여러 과목을 합친 경기"
+     ],
+     "finalAnswers": [
+      "마장마술",
+      "드레사주",
+      "드레사지",
+      "마장 마술 경기"
+     ]
+    },
+    "purpose": "이 답을 알면 올림픽 승마에서 뛰어넘지 않고 걸음걸이를 겨루는 경기를 알아볼 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "explain"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "올림픽 승마 · 정해진 동작과 자유 연기에서 음악에 맞춰 말과 함께 움직임"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "프랑스어 이름의 뜻은 그 말을 모르는 사람에게 이어지지 않는다",
+      "direction": "프랑스어 뜻 대신 눈에 보이는 장면 — 기수는 거의 가만한데 말이 제자리에서 걸음을 밟는 모습",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "",
+      "why": "1952년 전 출전 자격과 실격 사건이 종목 설명보다 길다",
+      "direction": "장교 자격과 실격 사건은 빼고 동작마다 점수를 매기는 방식과 1912년 첫 올림픽",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "사실",
+      "text": "1948년에 부사관임이 드러나 실격(문서: 실격은 1949년)",
+      "why": "맞는 사실: 1948년 대회에서 금메달을 딴 스웨덴 팀이 페르손의 계급 문제로 이듬해인 1949년에 실격됐다",
+      "direction": "실격 사건을 남긴다면 ‘이듬해인 1949년에 실격’이어야 하나, 빼는 쪽을 권함",
+      "uses": [
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "제자리(또는 거의 제자리)에서 다리를 들어 올리며 리듬 있게 속보하는 동작(피아프)이 높은 수준의 과제로 꼽힌다",
+      "scope": {
+       "who": "말이 선보이는 동작",
+       "limit": "상위 수준"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "기수는 편안하게 앉아 거의 힘을 주지 않는 듯 보이고, 말이 스스로 알아서 동작하는 것처럼 보이는 것을 목표로 한다",
+      "scope": {
+       "who": "이 종목의 기수와 말",
+       "limit": "경기의 이상"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "심판은 동작마다 0점(하지 않음)에서 10점(아주 훌륭함)까지 점수를 매긴다",
+      "scope": {
+       "who": "이 종목의 심판",
+       "limit": "과제 채점"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "올림픽에서는 1912년 스톡홀름 대회에서 처음 열렸다",
+      "scope": {
+       "who": "올림픽 종목",
+       "limit": "첫 경기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Piaffe&action=raw",
+      "quote": "in place or nearly in place."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Dressage&action=raw",
+      "quote": "The rider is relaxed and appears effort-free while the horse willingly performs the requested movement."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Dressage&action=raw",
+      "quote": "assign each movement a score from zero to ten"
+     },
+     {
+      "id": "S4",
+      "url": "https://www.usdf.org/about/about-dressage/history.asp",
+      "quote": "Dressage became an Olympic Sport in the 1912 Olympic Games in Stockholm"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "마장",
+      "마술",
+      "드레사",
+      "dressage"
+     ],
+     "paraphrase": [
+      "말을 훈련"
+     ],
+     "claims": [
+      "말의 발레라는 별칭",
+      "1948년에 바로 실격됐다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 11082,
+    "status": "written",
+    "hint": "수준 높은 연기에서는 말이 거의 제자리에서 다리를 들어 올리며 리듬 있게 걸음을 밟습니다. 기수는 편안히 앉아 힘을 거의 주지 않는 듯하고, 말이 스스로 알아서 움직이는 것처럼 보이는 것이 목표입니다.",
+    "explain": "마장마술 심판은 동작마다 0점에서 10점까지 점수를 매깁니다. 0점은 그 동작을 하지 않았다는 뜻이고, 10점은 아주 훌륭했다는 뜻입니다. 올림픽에서는 1912년 스톡홀름 대회에서 처음 열렸습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "수준 높은 연기에서는 말이 거의 제자리에서 다리를 들어 올리며 리듬 있게 걸음을 밟습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "기수는 편안히 앉아 힘을 거의 주지 않는 듯하고, 말이 스스로 알아서 움직이는 것처럼 보이는 것이 목표입니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "마장마술 심판은 동작마다 0점에서 10점까지 점수를 매깁니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "0점은 그 동작을 하지 않았다는 뜻이고, 10점은 아주 훌륭했다는 뜻입니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "올림픽에서는 1912년 스톡홀름 대회에서 처음 열렸습니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ]
+  },
+  {
+   "id": 10071,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 10071,
+    "hash": "2c62fbd8cdf05509",
+    "grade": 2,
+    "path": "스포츠·게임 > 올림픽·국제대회 > 종목·규정",
+    "original": {
+     "question": "기계체조에서 선수가 폭 10센티미터짜리 긴 나무 막대 위에서 균형을 잡으며 연기하는 종목은 무엇일까요?",
+     "answer": "평균대",
+     "also": [
+      "밸런스 빔",
+      "평균대 운동"
+     ],
+     "hint": "선수는 뛰어올라 막대에 올라선 뒤 걷거나 돌고 제자리에서 자세를 유지하기도 합니다.",
+     "explain": "평균대는 바닥에서 125센티미터 높이에 놓입니다. 올림픽에서는 1952년 대회 때 이 종목의 여자 개인 메달이 처음 수여됐습니다."
+    },
+    "answerScope": {
+     "kind": "기계체조 종목",
+     "mustDistinguish": [
+      "평행봉 — 막대 두 개, 남자 종목",
+      "도마 — 뛰어넘는 종목"
+     ],
+     "finalAnswers": [
+      "평균대",
+      "밸런스 빔",
+      "평균대 운동",
+      "평형대"
+     ]
+    },
+    "purpose": "이 답을 알면 체조 중계에서 좁은 대 위 연기가 무슨 종목인지 알아볼 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "기계체조 · 폭 10cm의 긴 나무 막대 위에서 균형 연기"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "높이 125cm · 1952년 여자 개인 메달"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "",
+      "why": "막대에 올라 걷고 자세를 유지한다는 말은 질문의 균형 연기를 풀어 쓴 것",
+      "direction": "걷고 도는 말 대신 중계에서 보는 순간 — 떨어지면 바로 다시 올라야 하고, 90초 안에 끝낸다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "떨어지면 일어선 뒤 10초 안에 다시 올라 연기를 이어 가야 한다",
+      "scope": {
+       "who": "이 종목 선수",
+       "limit": "국제 경기 규칙"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "한 연기는 길어야 90초다",
+      "scope": {
+       "who": "이 종목의 연기",
+       "limit": "제한 시간"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "기구 겉은 1980년대부터 가죽이나 스웨이드로 감싸져 있다",
+      "scope": {
+       "who": "이 종목의 기구",
+       "limit": "1980년대 이후"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Balance_beam&action=raw",
+      "quote": "she has 10 seconds to remount the beam and continue the routine."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Balance_beam&action=raw",
+      "quote": "The routines can last up to 90 seconds."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Balance_beam&action=raw",
+      "quote": "Since the 1980s, beams have been covered in leather or suede."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "평균",
+      "평형",
+      "빔",
+      "beam"
+     ],
+     "paraphrase": [
+      "균형대",
+      "균형을 잡는 대"
+     ],
+     "claims": [
+      "기구가 지금도 맨 나무라는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 10071,
+    "status": "written",
+    "hint": "연기하다 떨어진 선수는 일어선 뒤 10초 안에 다시 올라가 연기를 이어 가야 합니다. 한 번의 연기는 길어야 90초입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "연기하다 떨어진 선수는 일어선 뒤 10초 안에 다시 올라가 연기를 이어 가야 합니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "한 번의 연기는 길어야 90초입니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 9368,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9368,
+    "hash": "30d3a53d642807e4",
+    "grade": 3,
+    "path": "스포츠·게임 > 올림픽·국제대회 > 하계 올림픽",
+    "original": {
+     "question": "청각 장애가 있는 선수들이 참가하는 4년 주기의 국제 종합 스포츠 대회는 무엇일까요?",
+     "answer": "데플림픽",
+     "also": [
+      "청각장애인올림픽",
+      "농아인올림픽"
+     ],
+     "hint": "두 귀 가운데 더 잘 들리는 쪽을 기준으로 참가 자격을 따집니다.",
+     "explain": "첫 대회는 1924년 파리에서 열렸습니다. 일부 종목에서는 출발을 알릴 때 소리 대신 다른 신호를 씁니다."
+    },
+    "answerScope": {
+     "kind": "장애인 국제 스포츠 대회",
+     "mustDistinguish": [
+      "패럴림픽 — 지체·시각 등 장애",
+      "스페셜올림픽 — 지적 장애"
+     ],
+     "finalAnswers": [
+      "데플림픽",
+      "청각장애인올림픽",
+      "농아인올림픽",
+      "농아올림픽"
+     ]
+    },
+    "purpose": "이 답을 알면 청각 장애 선수들의 국제 대회 소식을 알아볼 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "청각 장애 선수의 4년 주기 국제 종합대회"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1924년 파리 첫 대회 · 일부 종목의 출발 신호"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "참가 자격의 기준은 대회 이름으로 이어지지 않는다",
+      "direction": "참가 자격 대신 이름의 옛 모습 — 처음에는 ‘침묵의 경기’라고 불렸다(연도·도시는 해설 몫이라 빼기). 또는 축구 심판의 깃발",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "",
+      "why": "참가 자격이 청각이라는 말을 다시 한 것이다",
+      "direction": "청각이라는 말의 되풀이 없이",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "첫 대회는 ‘국제 침묵 경기’라는 이름으로 열렸다",
+      "scope": {
+       "who": "이 대회",
+       "limit": "첫 대회 때의 이름"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "축구 심판은 호루라기 대신 깃발을 흔든다",
+      "scope": {
+       "who": "이 대회의 축구 경기",
+       "limit": "소리 신호를 쓰지 않는 방식"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.deaflympics.com/icsd/history",
+      "quote": "The first games, known as the International Silent Games, were held in 1924 in Paris"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Deaflympics&action=raw",
+      "quote": "the football referees wave a flag instead of blowing a whistle"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "데플",
+      "deaf",
+      "올림픽",
+      "농아",
+      "청각장애"
+     ],
+     "paraphrase": [
+      "귀가 안 들리는 사람의 올림픽"
+     ],
+     "claims": [
+      "1924년부터 지금 이름이었다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9368,
+    "status": "written",
+    "hint": "첫 대회는 ‘국제 침묵 경기’라는 이름으로 열렸습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "첫 대회는 ‘국제 침묵 경기’라는 이름으로 열렸습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 2005,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2005,
+    "hash": "ebea8a912d90301a",
+    "grade": 2,
+    "path": "인문·사회 > 서양사 > 르네상스·대항해",
+    "original": {
+     "question": "지구가 태양 주위를 돈다고 주장한 폴란드 천문학자입니다. 1543년 세상을 떠나기 직전에 이 주장을 담은 책을 펴낸 사람은 누구일까요?",
+     "answer": "코페르니쿠스",
+     "also": [
+      "니콜라우스 코페르니쿠스"
+     ],
+     "hint": "세상을 보는 기존의 관점이 뒤집힐 때 이 사람의 이름을 따서 ‘~ 혁명’이라고 합니다.",
+     "explain": "코페르니쿠스의 저서는 코페르니쿠스 혁명이라 불리는 변화를 일으켰습니다."
+    },
+    "answerScope": {
+     "kind": "천문학자(사람 이름)",
+     "mustDistinguish": [
+      "갈릴레이 — 망원경으로 지지",
+      "케플러 — 타원 궤도"
+     ],
+     "finalAnswers": [
+      "코페르니쿠스",
+      "니콜라우스 코페르니쿠스"
+     ]
+    },
+    "purpose": "이 답을 알면 지동설이 어떻게 세상에 나왔는지 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "태양 주위를 돈다고 주장한 폴란드 천문학자 · 1543년 책"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "기존 관점이 뒤집힐 때 ‘~ 혁명’"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "E2",
+      "text": "",
+      "why": "힌트의 ‘~ 혁명’ 말을 되풀이할 뿐 새로 얻는 것이 없다",
+      "direction": "‘혁명’ 말 대신 책에 붙은 몰래 쓴 머리말 이야기 — 계산법일 뿐이라고 둘러댄 것이 뒤에 다른 사람의 글로 드러남",
+      "uses": [
+       "F1",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "책 앞에는 이름 없는 머리말이 붙어, 책의 내용은 관측에 맞는 계산법일 뿐 진리를 가리는 것은 아니라고 말했다",
+      "scope": {
+       "who": "그의 1543년 책 초판",
+       "limit": "머리말은 저자가 아니라 루터교 설교자 오지안더가 넣은 것"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "저자 자신의 머리말은 교황 바오로 3세에게 책을 바쳤다",
+      "scope": {
+       "who": "저자",
+       "limit": "1543년 책"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "뒤에 그 이름 없는 머리말은 인쇄를 맡은 오지안더의 것으로 드러났다",
+      "scope": {
+       "who": "머리말",
+       "limit": "나중에 밝혀짐"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=De_revolutionibus_orbium_coelestium&action=raw",
+      "quote": "Copernicus' book was prefixed with an anonymous preface which argues that the following is a calculus consistent with the observations, and cannot resolve philosophical truths."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=De_revolutionibus_orbium_coelestium&action=raw",
+      "quote": "This is followed by Copernicus' own preface, where he dedicates his work to [[Pope Paul III]]"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=De_revolutionibus_orbium_coelestium&action=raw",
+      "quote": "Only later was this revealed to be the unauthorized interjection by [[Lutheran]] preacher [[Andreas Osiander]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "코페르니",
+      "Copernic"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "오지안더가 저자의 허락을 받았다는 말",
+      "교황청이 곧바로 금서로 했다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2005,
+    "status": "written",
+    "explain": "코페르니쿠스의 책 앞에는 이름을 밝히지 않은 머리말이 붙어 있었습니다. 책의 내용은 관측에 맞는 계산법일 뿐, 진리를 가리는 것은 아니라는 글이었습니다. 이 머리말은 저자가 쓴 것이 아니라 인쇄를 맡은 루터교 설교자 오지안더가 허락 없이 넣은 것으로 뒤에 드러났습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "코페르니쿠스의 책 앞에는 이름을 밝히지 않은 머리말이 붙어 있었습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "책의 내용은 관측에 맞는 계산법일 뿐, 진리를 가리는 것은 아니라는 글이었습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "이 머리말은 저자가 쓴 것이 아니라 인쇄를 맡은 루터교 설교자 오지안더가 허락 없이 넣은 것으로 뒤에 드러났습니다.",
+       "f": [
+        "F1",
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 13784,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 13784,
+    "hash": "3cff86c120e962f0",
+    "grade": 1,
+    "path": "인문·사회 > 서양사 > 근대 유럽·혁명",
+    "original": {
+     "question": "한 발명가가 인류에 크게 공헌한 사람들에게 재산을 나눠 주라고 유언해 만든 국제상은 무엇일까요?",
+     "answer": "노벨상",
+     "also": [],
+     "hint": "다이너마이트로 유명한 발명가의 재산이 밑바탕이 됐습니다.",
+     "explain": "노벨상을 남긴 발명가 노벨이 생전에 자기 부고를 읽었다는 이야기가 있습니다. 프랑스 신문에 실린 제목이 ‘죽음의 상인은 죽었다’였다는 거죠. 노벨이 마지막 유언에 적은 시상 분야는 물리학, 화학, 생리학 또는 의학, 문학, 평화의 다섯 가지였습니다."
+    },
+    "answerScope": {
+     "kind": "국제상",
+     "mustDistinguish": [
+      "퓰리처상 — 언론·문학",
+      "필즈상 — 수학"
+     ],
+     "finalAnswers": [
+      "노벨상"
+     ]
+    },
+    "purpose": "이 답을 알면 해마다 가을 수상 소식이 무엇이고 왜 12월에 시상하는지 말할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "발명가가 인류에 공헌한 사람에게 재산을 나눠 주라고 유언해 만든 국제상"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "다이너마이트로 유명한 발명가의 재산"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "",
+      "why": "부고 일화가 해설 대부분을 차지하고, 읽은 뒤 무슨 일이 있었는지 맺지 않아 상과 이어지지 않는다",
+      "direction": "부고 일화를 줄이거나 빼고 유언의 핵심(국적 불문)과 첫 시상 해로 맺기",
+      "uses": [
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "유언은 남은 재산을 기금으로 만들어 그 이자를 해마다, 그 전해에 인류에 가장 큰 도움을 준 사람들에게 주라고 했다",
+      "scope": {
+       "who": "1895년의 마지막 유언",
+       "limit": "유언의 지시 — 지금의 수상 기준이 그대로라는 뜻은 아니다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "유언은 상을 줄 때 국적을 따지지 말고 가장 자격 있는 사람에게 주라고 했다",
+      "scope": {
+       "who": "마지막 유언",
+       "limit": "유언의 문구"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "첫 시상은 그가 세상을 떠난 지 5주년이 되는 1901년이었다",
+      "scope": {
+       "who": "첫 시상",
+       "limit": "1901년 12월 10일"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.nobelprize.org/alfred-nobel/alfred-nobels-will/",
+      "quote": "prizes to those who, during the preceding year, have conferred the greatest benefit to humankind"
+     },
+     {
+      "id": "S2",
+      "url": "https://www.nobelprize.org/alfred-nobel/alfred-nobels-will/",
+      "quote": "no consideration be given to nationality, but that the prize be awarded to the worthiest person"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Nobel_Prize&action=raw",
+      "quote": "The prizes were first awarded in 1901, marking the fifth anniversary of [[Alfred Nobel]]'s death."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "노벨"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "부고를 읽고 상을 만들었다는 단정",
+      "경제학상이 유언에 있다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 13784,
+    "status": "written",
+    "explain": "노벨은 남은 재산으로 기금을 만들어 그 이자를 해마다 상으로 주라고 유언했습니다. 국적은 따지지 말고 가장 자격 있는 사람을 고르라는 말도 남겼습니다. 첫 시상은 노벨이 세상을 떠난 지 5주년이 되는 1901년 12월 10일에 이뤄졌습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "노벨은 남은 재산으로 기금을 만들어 그 이자를 해마다 상으로 주라고 유언했습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "국적은 따지지 말고 가장 자격 있는 사람을 고르라는 말도 남겼습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "첫 시상은 노벨이 세상을 떠난 지 5주년이 되는 1901년 12월 10일에 이뤄졌습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 2006,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2006,
+    "hash": "4a65a66b0bc0bbe2",
+    "grade": 2,
+    "path": "인문·사회 > 서양사 > 르네상스·대항해",
+    "original": {
+     "question": "망원경으로 목성의 위성 넷을 발견하고, 태양 중심설을 지지했다가 종교재판을 받은 이탈리아 과학자는 누구일까요?",
+     "answer": "갈릴레이",
+     "also": [
+      "갈릴레오 갈릴레이",
+      "갈릴레오"
+     ],
+     "hint": "관측 천문학과 근대 과학의 아버지로 불려 온 학자입니다.",
+     "explain": "'그래도 지구는 돈다'고 말했다는 이야기는 지어낸 전설일 가능성이 큽니다. 알려진 가장 이른 글 기록도 그가 죽은 지 한 세기 뒤의 것입니다."
+    },
+    "answerScope": {
+     "kind": "과학자(사람 이름)",
+     "mustDistinguish": [
+      "뉴턴 — 만유인력",
+      "코페르니쿠스 — 책으로 주장"
+     ],
+     "finalAnswers": [
+      "갈릴레이",
+      "갈릴레오 갈릴레이",
+      "갈릴레오"
+     ]
+    },
+    "purpose": "이 답을 알면 지동설과 종교재판 이야기의 인물을 말할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "망원경으로 목성 위성 넷 발견 · 태양 중심설 지지 · 종교재판 받은 이탈리아 과학자"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "‘그래도 지구는 돈다’는 전설일 가능성 · 가장 이른 기록은 한 세기 뒤"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "",
+      "why": "근대 과학의 아버지 같은 칭호는 뉴턴 등 이웃에게도 맞는 일반적 평가다",
+      "direction": "흔한 칭호 대신 이 사람만의 것 — 이름과 성이 한 뿌리라 꼭 닮았다는 점, 또는 길이 같은 진자 두 개 실험",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 사람의 이름은 성과 같은 뿌리에서 나왔고, 당시 이탈리아에서는 성을 꼭 쓰지 않아도 됐다",
+      "scope": {
+       "who": "이 학자",
+       "limit": "당시 이탈리아에서는 성이 필수가 아니었다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "길이가 같은 진자 둘을 하나는 크게, 하나는 작게 흔들어 보고 같은 박자로 흔들리는 것을 확인했다",
+      "scope": {
+       "who": "이 학자",
+       "limit": "그의 실험"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Galileo_Galilei&action=raw",
+      "quote": "and his first name had the same origin as his sometimes-family name, Galilei."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Galileo_Galilei&action=raw",
+      "quote": "found that they kept time together."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "갈릴레",
+      "Galile"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "피사 사탑 낙하 실험",
+      "성당 샹들리에를 보고 발견했다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2006,
+    "status": "written",
+    "hint": "이름과 성이 같은 뿌리에서 나왔고, 둘이 서로 꼭 닮았습니다. 길이가 같은 진자 둘을 하나는 크게, 하나는 작게 흔들어 보고 같은 박자로 흔들리는 것을 확인한 학자입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "이름과 성이 같은 뿌리에서 나왔고, 둘이 서로 꼭 닮았습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "길이가 같은 진자 둘을 하나는 크게, 하나는 작게 흔들어 보고 같은 박자로 흔들리는 것을 확인한 학자입니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 7084,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 7084,
+    "hash": "05cddb28d6b6de5c",
+    "grade": 3,
+    "path": "인문·사회 > 사회 제도 > 복지·의료 제도",
+    "original": {
+     "question": "2014년 시행돼, 65세 이상 노인 가운데 소득과 재산이 적은 70%에게 매달 지급하는 연금은 무엇일까요?",
+     "answer": "기초연금",
+     "also": [],
+     "hint": "후보 시절 모든 노인에게 주겠다던 약속이 대상 일부로 좁혀졌습니다.",
+     "explain": "박근혜 대통령은 2013년 9월 26일 ‘어르신 모두에게 지급하지 못해 죄송하다’며 사실상 사과했습니다."
+    },
+    "answerScope": {
+     "kind": "복지 급여 제도",
+     "mustDistinguish": [
+      "국민연금 — 낸 보험료로 받는 연금",
+      "기초생활보장 — 최저생활 보장 급여"
+     ],
+     "finalAnswers": [
+      "기초연금"
+     ]
+    },
+    "purpose": "이 답을 알면 노후 복지 뉴스에서 어르신에게 매달 주는 돈이 무엇인지 알 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "2014년 시행 · 65세 이상 하위 70%에게 매달 지급"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "박근혜 대통령의 2013년 9월 26일 사실상 사과"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "대선 공약 후퇴라는 뒷이야기는 그 일을 기억하는 사람 말고는 이름으로 이어지지 않는다",
+      "direction": "공약 이야기 대신 누가 받는지 — 국민연금이 없는 분도, 받는 분도 될 수 있는 돈",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "voice",
+      "text": "후보 시절 모든 노인에게 주겠다던 약속이 대상 일부로 좁혀졌습니다.",
+      "why": "누구의 후보 시절인지 주어가 없어 문장이 끊겨 읽힘",
+      "direction": "주어 없는 문장 대신 ‘어르신’으로 시작",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "국민연금을 받지 못하는 어르신에게도 주며, 시행 첫해 안내에서는 그런 어르신에게 20만 원을 드린다고 했다",
+      "scope": {
+       "who": "국민연금 수급자가 아닌 어르신",
+       "limit": "2014년 시행 때 안내 — 지금 금액이 아니다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "국민연금을 받는 사람도 받을 수 있다",
+      "scope": {
+       "who": "어르신",
+       "limit": "국민연금과 따로 — 금액은 달라질 수 있다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.korea.kr/news/issueQAView.do?newsId=148780463",
+      "quote": "우선, 국민연금 수급자가 아닌 어르신에게는 20만원을 드립니다."
+     },
+     {
+      "id": "S2",
+      "url": "https://www.korea.kr/news/issueQAView.do?newsId=148780463",
+      "quote": "국민연금을 받고 있다고 해서 기초연금을 받지 못하는 것은 아닙니다."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "기초",
+      "노령연금"
+     ],
+     "paraphrase": [
+      "기본 연금",
+      "노인 수당"
+     ],
+     "claims": [
+      "지금도 20만 원이라는 말",
+      "모든 노인이 받는다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 7084,
+    "status": "written",
+    "hint": "어르신 가운데 국민연금을 받지 못하는 분도, 이미 받고 있는 분도 대상이 될 수 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "어르신 가운데 국민연금을 받지 못하는 분도, 이미 받고 있는 분도 대상이 될 수 있습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 14003,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 14003,
+    "hash": "9b48d34c9e16d0e7",
+    "grade": 3,
+    "path": "인문·사회 > 서양사 > 근대 유럽·혁명",
+    "original": {
+     "question": "근대 유럽에서 금과 은을 많이 가진 나라를 부유하다고 보고, 무역에서 이득을 보려고 높은 관세로 수입을 막은 경제 사상은 무엇일까요?",
+     "answer": "중상주의",
+     "also": [
+      "머컨틸리즘"
+     ],
+     "hint": "영국의 경제학자 애덤 스미스가 《국부론》에서 비판한 경제 사상입니다.",
+     "explain": "중상주의자들의 눈에는 한쪽이 이득을 보면 다른 쪽은 꼭 그만큼 손해를 봤습니다. 영국의 경제학자 애덤 스미스는 《국부론》에서 당시의 경제 사상을 비판하며 이를 ‘중상주의’라고 표현했죠."
+    },
+    "answerScope": {
+     "kind": "경제 사상",
+     "mustDistinguish": [
+      "중농주의 — 농업만이 부의 원천",
+      "자유방임 — 관세를 반대"
+     ],
+     "finalAnswers": [
+      "중상주의",
+      "머컨틸리즘"
+     ]
+    },
+    "purpose": "이 답을 알면 수출은 늘리고 수입은 막던 근대 유럽 정책을 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "금·은을 많이 가진 나라를 부유하다 보고 높은 관세로 수입을 막은 사상"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "애덤 스미스가 《국부론》에서 비판"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "E2",
+      "text": "",
+      "why": "둘째 문장이 힌트의 ‘국부론에서 비판’을 그대로 되풀이한다",
+      "direction": "스미스 비판 되풀이 대신 실제 장면 — 콜베르의 관세 손질, 영국의 항해법",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "17세기 프랑스에서는 루이 14세가 재무를 맡은 콜베르의 안내를 따랐고, 콜베르는 관세 제도를 고쳤다",
+      "scope": {
+       "who": "프랑스",
+       "limit": "17세기 — 콜베르 재임 1665~1683"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "영국 의회는 1651년과 1652년에 무역을 규제하는 첫 항해법을 통과시켰다",
+      "scope": {
+       "who": "영국",
+       "limit": "17세기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "이 정책은 식민지 확장을 부추겼다",
+      "scope": {
+       "who": "이 사상에 따른 정책",
+       "limit": "문서의 평가"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Mercantilism&action=raw",
+      "quote": "followed the guidance of [[Jean Baptiste Colbert]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Mercantilism&action=raw",
+      "quote": "The first [[Navigation Acts]] regulating trade were passed by Parliament in 1651 and 1652"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Mercantilism&action=raw",
+      "quote": "motivated [[colonialism|colonial expansion]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "중상",
+      "머컨",
+      "mercantil"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "스미스가 이 이름을 처음 지었다는 단정",
+      "콜베르가 사상을 만들었다는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 14003,
+    "status": "written",
+    "explain": "17세기 프랑스에서는 루이 14세의 재무를 맡은 콜베르가 관세 제도를 고쳤고, 영국 의회는 무역을 규제하는 항해법을 통과시켰습니다. 중상주의 정책이 식민지 확장을 부추겼다는 평가도 있습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "17세기 프랑스에서는 루이 14세의 재무를 맡은 콜베르가 관세 제도를 고쳤고, 영국 의회는 무역을 규제하는 항해법을 통과시켰습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      },
+      {
+       "s": "중상주의 정책이 식민지 확장을 부추겼다는 평가도 있습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 5135,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5135,
+    "hash": "b3ec6c19ecbd33fa",
+    "grade": 3,
+    "path": "인문·사회 > 사회 제도 > 복지·의료 제도",
+    "original": {
+     "question": "진료받는 자리에서 무료이고 지불 능력보다 의학적 필요를 우선한다는 원칙으로 출범한 영국 의료 체계의 약자는 무엇일까요?",
+     "answer": "NHS",
+     "also": [
+      "국민보건서비스",
+      "엔에이치에스",
+      "영국 국민보건서비스"
+     ],
+     "hint": "2012년 런던 올림픽 개막식에서 영국을 하나로 묶는 기관으로 크게 다뤄졌습니다.",
+     "explain": "1948년 노동당 정부의 보건장관 어나이린 베번이 이 체계를 세웠습니다. 공식 출범 장소는 맨체스터 근처 파크 병원이었습니다."
+    },
+    "answerScope": {
+     "kind": "영국의 공공 의료 체계(약자)",
+     "mustDistinguish": [
+      "메디케어 — 미국 고령자 보험",
+      "국민건강보험 — 한국의 보험 제도"
+     ],
+     "finalAnswers": [
+      "NHS",
+      "국민보건서비스",
+      "엔에이치에스",
+      "영국 국민보건서비스"
+     ]
+    },
+    "purpose": "이 답을 알면 영국 뉴스의 병원 파업·대기 시간 이야기가 어느 제도 이야기인지 알 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "진료받는 자리에서 무료 · 의학적 필요 우선 원칙으로 출범한 영국 의료 체계의 약자"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1948년 베번이 세움 · 파크 병원"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "올림픽 개막식에 다뤄졌다는 일은 그 장면을 기억해야만 이어진다",
+      "direction": "올림픽 장면 대신 규모 — 잉글랜드 성인 여럿 중 한 명이 일할 만큼 큰 조직",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "잉글랜드의 이 조직은 유럽에서 가장 큰 고용주로, 잉글랜드 성인 25명 중 1명이 여기서 일한다",
+      "scope": {
+       "who": "잉글랜드의 조직",
+       "limit": "잉글랜드 기준 · 문서의 수치"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "주로 세금과 국가보험료로 운영된다",
+      "scope": {
+       "who": "잉글랜드의 조직",
+       "limit": "대부분의 진료가 쓰는 곳에서 무료"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=National_Health_Service_(England)&action=raw",
+      "quote": "England's NHS is the largest employer in Europe, with one in every 25 adults in England working for the NHS."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=National_Health_Service_(England)&action=raw",
+      "quote": "Primarily funded by the government from taxation and [[National Insurance]] contributions"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "NHS",
+      "국민보건",
+      "엔에이치",
+      "National Health",
+      "보건서비스"
+     ],
+     "paraphrase": [
+      "국가 보건 서비스"
+     ],
+     "claims": [
+      "영국 전체가 하나의 조직이라는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5135,
+    "status": "written",
+    "hint": "잉글랜드에서는 주로 세금과 국가보험료로 운영됩니다. 잉글랜드 성인 25명 가운데 한 명이 여기서 일하며, 유럽에서 가장 큰 고용주이기도 합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "잉글랜드에서는 주로 세금과 국가보험료로 운영됩니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "잉글랜드 성인 25명 가운데 한 명이 여기서 일하며, 유럽에서 가장 큰 고용주이기도 합니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 12541,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12541,
+    "hash": "90656a94ad45c402",
+    "grade": 3,
+    "path": "인문·사회 > 사회 제도 > 복지·의료 제도",
+    "original": {
+     "question": "질병 등으로 스스로 판단할 수 없게 됐을 때 어떤 치료를 받을지 미리 적어 두는 문서는 무엇일까요?",
+     "answer": "사전의료지시서",
+     "also": [
+      "사전의료의향서",
+      "리빙 윌",
+      "사전연명의료의향서"
+     ],
+     "hint": "미국에서는 1991년부터 병원과 요양원 등이 환자에게 주법에 따라 이 문서를 작성할 권리가 있음을 알려야 했습니다.",
+     "explain": "사전의료지시서는 미국 일리노이주의 변호사 루이스 쿠트너가 1967년 연설에서 처음 제안했습니다. 본인이 살아 있지만 결정을 내릴 수 없을 때 쓰도록 만든 문서라서 ‘살아 있을 때 쓰는 유언’이라는 뜻의 이름도 붙었습니다."
+    },
+    "answerScope": {
+     "kind": "의료 관련 문서",
+     "mustDistinguish": [
+      "유언장 — 죽은 뒤의 재산",
+      "의료 대리인 지정서 — 결정할 사람을 정함"
+     ],
+     "finalAnswers": [
+      "사전의료지시서",
+      "사전의료의향서",
+      "리빙 윌",
+      "사전지시서"
+     ]
+    },
+    "purpose": "이 답을 알면 연명 치료에 대한 뜻을 미리 남기는 서류를 말할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "스스로 판단할 수 없게 됐을 때 받을 치료를 미리 적어 두는 문서"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1967년 쿠트너 제안 · ‘살아 있을 때 쓰는 유언’"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "미국 법의 시행 이력은 답을 모르는 사람에게 문서 이름을 떠올리게 하지 않음",
+      "direction": "미국 법 이력 대신 문서에 적는 구체적 내용 — 인공호흡기·심폐소생술·관 영양",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "인공호흡기나 심폐소생술을 쓸지 같은 바람을 적기도 한다",
+      "scope": {
+       "who": "이 문서를 쓰는 사람",
+       "limit": "자세히 쓰는 경우"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "관으로 음식과 물을 넣는 것을 받을지 말지를 밝히는 데도 쓰인다",
+      "scope": {
+       "who": "이 문서를 쓰는 사람",
+       "limit": "선택할 수 있는 항목"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Advance_healthcare_directive&action=raw",
+      "quote": "and the use of ventilators or [[cardiopulmonary resuscitation]]."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Advance_healthcare_directive&action=raw",
+      "quote": "if supplied via tubes or other medical devices."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "사전의료",
+      "리빙",
+      "living will",
+      "의향서",
+      "지시서",
+      "연명"
+     ],
+     "paraphrase": [
+      "살아 있을 때 쓰는 유언",
+      "생전 유언"
+     ],
+     "claims": [
+      "사전연명의료의향서와 같은 것이라는 말",
+      "1991년 고지 의무"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12541,
+    "status": "written",
+    "hint": "인공호흡기를 쓸지, 심폐소생술을 받을지 같은 바람을 적기도 합니다. 관으로 음식과 물을 넣는 것을 받을지 말지도 밝힐 수 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "인공호흡기를 쓸지, 심폐소생술을 받을지 같은 바람을 적기도 합니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "관으로 음식과 물을 넣는 것을 받을지 말지도 밝힐 수 있습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  }
+ ]
+}
