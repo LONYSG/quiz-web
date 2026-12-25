@@ -1,0 +1,486 @@
+{
+ "done": true,
+ "cards": [
+  {
+   "id": 13747,
+   "dig": {
+    "tail": [
+     "볼드모트 경",
+     "어둠의 마왕"
+    ],
+    "trans": "볼드모어",
+    "form": [
+     "이름을 말해서는 안 되는 자",
+     "그 사람"
+    ]
+   },
+   "items": [
+    {
+     "t": "볼드모트 경",
+     "v": "add",
+     "why": "작품 속에서 그가 스스로 만든 호칭(Lord Voldemort)",
+     "rule": "A6",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B3%BC%EB%93%9C%EB%AA%A8%ED%8A%B8&action=raw",
+     "quote": "나는 볼드모트 경이다",
+     "same": "본명 톰 마볼로 리들을 재배열해 만든 이름으로 같은 인물이다",
+     "counter": "다른 볼드모트 경이 있는지 견줬으나 해리 포터의 이 인물뿐이다"
+    },
+    {
+     "t": "이름을 말해서는 안 되는 자",
+     "v": "add",
+     "why": "작품에서 이 인물만 가리키는 별칭",
+     "src": "found",
+     "rule": "A4",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%B3%BC%EB%93%9C%EB%AA%A8%ED%8A%B8&action=raw",
+     "quote": "이름을 말해서는 안 되는 자 또는 그 사람 또는 어둠의 마왕",
+     "same": "문서가 볼드모트를 부르는 다른 이름으로 적었다",
+     "counter": "다른 작품 인물이 이 말로 불리는지 떠올려 봤으나 볼드모트의 별칭으로만 쓰인다"
+    },
+    {
+     "t": "그 사람",
+     "v": "reject",
+     "ask": 2,
+     "why": "따로 들으면 아무나 가리키는 말",
+     "src": "found"
+    },
+    {
+     "t": "어둠의 마왕",
+     "v": "reject",
+     "ask": 2,
+     "why": "여러 작품의 악의 우두머리에 두루 쓰는 갈래말",
+     "src": "found",
+     "split": true
+    }
+   ]
+  },
+  {
+   "id": 8591,
+   "dig": {
+    "tail": [
+     "왕겜"
+    ],
+    "trans": "얼음과 불의 노래",
+    "form": [
+     "왕겜"
+    ]
+   },
+   "items": [
+    {
+     "t": "왕겜",
+     "v": "add",
+     "why": "드라마 제목을 줄여 부르는 말",
+     "src": "dig",
+     "rule": "A4",
+     "url": "https://cine21.com/news/view?mag_id=92612",
+     "quote": "왕겜 팬이라면! 명장면으로 복습해보는",
+     "same": "기사가 왕좌의 게임 시리즈를 왕겜이라고 부른다",
+     "counter": "왕겜이 다른 작품의 줄임말인지 떠올려 봤으나 왕좌의 게임에만 쓰인다. 이미 든 왕게와 같은 갈래의 줄임"
+    },
+    {
+     "t": "얼음과 불의 노래",
+     "v": "reject",
+     "ask": 3,
+     "why": "원작 소설 연작의 이름이고 드라마 제목이 아님",
+     "src": "dig"
+    }
+   ]
+  },
+  {
+   "id": 5090,
+   "dig": {
+    "tail": "없음 — 허스키는 이미 든 답",
+    "trans": "씨베리안 허스키(표기만 다름)",
+    "form": "없음"
+   },
+   "items": []
+  },
+  {
+   "id": 7481,
+   "dig": {
+    "tail": "없음 — 짱구는 이미 든 답",
+    "trans": "크레용 신짱(이미 든 답)",
+    "form": "짱구는 못 말려(띄어쓰기라 이미 받음)"
+   },
+   "items": []
+  },
+  {
+   "id": 133,
+   "dig": {
+    "tail": "없음",
+    "trans": "시티즌 케인",
+    "form": "없음"
+   },
+   "items": [
+    {
+     "t": "시티즌 케인",
+     "v": "reject",
+     "why": "쓰임 미확인 — 우리말 문서에서 원제를 소리대로 적어 부르는 대목을 찾지 못함",
+     "src": "dig",
+     "split": true
+    }
+   ]
+  },
+  {
+   "id": 6032,
+   "dig": {
+    "tail": [
+     "요키",
+     "요크"
+    ],
+    "trans": "없음",
+    "form": [
+     "요크셔 테리어(띄어쓰기라 이미 받음)"
+    ]
+   },
+   "items": [
+    {
+     "t": "요키",
+     "v": "add",
+     "why": "이 품종의 애칭",
+     "rule": "A4",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9A%94%ED%82%A4&action=raw",
+     "quote": "요키는 [[요크셔 테리어]]의 애칭이다",
+     "same": "백과가 요크셔 테리어의 애칭이라고 적었다",
+     "counter": "네슬레 초코바와 유튜버 이름도 요키지만 개 품종을 가리키는 애칭으로 널리 쓰인다"
+    },
+    {
+     "t": "요크",
+     "v": "reject",
+     "ask": 2,
+     "why": "따로 들으면 영국 도시 이름이 먼저라 범위가 다름",
+     "src": "dig",
+     "split": true
+    }
+   ]
+  },
+  {
+   "id": 5521,
+   "dig": {
+    "tail": "없음",
+    "trans": "비올론첼로(이미 든 답) · 셀로",
+    "form": "없음"
+   },
+   "items": []
+  },
+  {
+   "id": 7470,
+   "dig": {
+    "tail": "토토로(이미 든 답)",
+    "trans": "없음",
+    "form": "이웃의 토토로(이미 든 답)"
+   },
+   "items": []
+  },
+  {
+   "id": 5064,
+   "dig": {
+    "tail": "나팔",
+    "trans": "없음",
+    "form": "없음"
+   },
+   "items": [
+    {
+     "t": "나팔",
+     "v": "reject",
+     "ask": 2,
+     "why": "금관악기 여럿을 두루 가리키는 윗말",
+     "src": "dig"
+    }
+   ]
+  },
+  {
+   "id": 1141,
+   "dig": {
+    "tail": "피치카토 주법(이미 든 답)",
+    "trans": "지탄주",
+    "form": "뜯기 주법"
+   },
+   "items": [
+    {
+     "t": "지탄주",
+     "v": "add",
+     "why": "표준국어대사전이 같은 말로 올린 한자말",
+     "src": "dig",
+     "rule": "A4",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%ED%94%BC%EC%B9%98%EC%B9%B4%ED%86%A0",
+     "quote": "기호는 pizz.≒지탄주",
+     "same": "사전이 피치카토의 같은 말이라고 적었다",
+     "counter": "지탄주가 다른 주법을 가리키는지 견줬으나 손가락으로 튕기는 주법 한 가지다"
+    }
+   ]
+  },
+  {
+   "id": 1138,
+   "dig": {
+    "tail": "없음",
+    "trans": "색스폰 · 삭소폰",
+    "form": "섹소폰"
+   },
+   "items": [
+    {
+     "t": "섹소폰",
+     "v": "add",
+     "why": "색소폰을 소리대로 흔히 잘못 적는 꼴",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%84%EC%9B%90%EC%9D%BC%EA%B8%B0&action=raw",
+     "quote": "본래 고(故) [[이봉조]]의 [[섹소폰]] 연주곡으로 알려져 있었으나",
+     "rule": "A4",
+     "same": "색소폰 연주자 이봉조의 연주를 말하며 같은 악기를 가리킨다",
+     "counter": "섹소폰이라는 다른 악기나 낱말이 있는지 사전을 찾아봤으나 표제어가 없다. 표준 표기는 아니다"
+    },
+    {
+     "t": "색스폰",
+     "v": "add",
+     "why": "표준국어대사전이 색소폰으로 보내는 다른 표기",
+     "src": "dig",
+     "rule": "A4",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%83%89%EC%8A%A4%ED%8F%B0",
+     "quote": "색스폰 (saxophone)",
+     "same": "사전이 색스폰을 색소폰으로 안내한다",
+     "counter": "다른 악기를 가리키는지 견줬으나 원어가 saxophone 하나다"
+    }
+   ]
+  },
+  {
+   "id": 9156,
+   "dig": {
+    "tail": "없음",
+    "trans": "에일리언(이미 든 답)",
+    "form": "없음"
+   },
+   "items": [
+    {
+     "t": "스타워즈",
+     "v": "hold",
+     "why": "다른 영화 이름이지만 다른 카드의 답과 글자가 같아 가름이 본다"
+    }
+   ]
+  },
+  {
+   "id": 1284,
+   "dig": {
+    "tail": "바함사",
+    "trans": "없음",
+    "form": "없음"
+   },
+   "items": []
+  },
+  {
+   "id": 4668,
+   "dig": {
+    "tail": "없음",
+    "trans": "장미 봉오리",
+    "form": "없음"
+   },
+   "items": [
+    {
+     "t": "장미 봉오리",
+     "v": "reject",
+     "why": "쓰임 미확인 — 영화의 마지막 말을 옮긴 이름으로 부르는 대목이 없음",
+     "src": "dig",
+     "split": true
+    }
+   ]
+  },
+  {
+   "id": 7545,
+   "dig": {
+    "tail": "뉴 유니버스",
+    "trans": "인투 더 스파이더버스",
+    "form": "스파이더맨 뉴유니버스(띄어쓰기라 이미 받음)"
+   },
+   "items": [
+    {
+     "t": "스파이더맨 어크로스 더 유니버스",
+     "v": "remove",
+     "why": "2023년에 나온 속편의 제목이라 2018년 작품과 다른 대상",
+     "rule": "A8",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8A%A4%ED%8C%8C%EC%9D%B4%EB%8D%94%EB%A7%A8%3A_%EC%96%B4%ED%81%AC%EB%A1%9C%EC%8A%A4_%EB%8D%94_%EC%9C%A0%EB%8B%88%EB%B2%84%EC%8A%A4&action=raw",
+     "quote": "2018년 애니메이션 영화 《[[스파이더맨: 뉴 유니버스]]》의 속편이다",
+     "counter": "1편의 다른 제목으로 쓰이는지 두 문서를 견줬으나 후편으로만 적혀 있다"
+    },
+    {
+     "t": "스파이더버스",
+     "v": "remove",
+     "why": "두 편과 원작 만화 · 다중 우주를 함께 가리키는 더 넓은 이름",
+     "rule": "A8",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8A%A4%ED%8C%8C%EC%9D%B4%EB%8D%94%EB%A7%A8%3A_%EC%96%B4%ED%81%AC%EB%A1%9C%EC%8A%A4_%EB%8D%94_%EC%9C%A0%EB%8B%88%EB%B2%84%EC%8A%A4&action=raw",
+     "quote": "'스파이더버스'라는 다중 우주를 배경으로 한다",
+     "counter": "1편만 이렇게 부르는지 찾아봤으나 원제를 속편과 나눠 쓰고 만화 원작 이름이기도 하다"
+    },
+    {
+     "t": "인투 더 스파이더버스",
+     "v": "reject",
+     "why": "쓰임 미확인 — 원제를 한글로 적어 부르는 대목을 찾지 못함",
+     "src": "dig",
+     "split": true
+    }
+   ]
+  },
+  {
+   "id": 1135,
+   "dig": {
+    "tail": "혼",
+    "trans": "코르 · 코르노",
+    "form": "프렌치 혼"
+   },
+   "items": [
+    {
+     "t": "코르노",
+     "v": "add",
+     "why": "표준국어대사전이 같은 말로 올린 이탈리아어 이름",
+     "src": "dig",
+     "rule": "A4",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%ED%98%B8%EB%A5%B8",
+     "quote": "≒코르, 코르노, 프렌치 호른, 혼",
+     "same": "사전이 호른의 같은 말이라고 적었다",
+     "counter": "다른 악기를 가리키는지 견줬으나 원어 corno 는 이 금관악기 이름이다"
+    },
+    {
+     "t": "코르",
+     "v": "add",
+     "why": "표준국어대사전이 같은 말로 올린 프랑스어 이름",
+     "src": "dig",
+     "rule": "A4",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%ED%98%B8%EB%A5%B8",
+     "quote": "≒코르, 코르노, 프렌치 호른, 혼",
+     "same": "사전이 호른의 같은 말이라고 적었다",
+     "counter": "다른 악기를 가리키는지 견줬으나 원어 cor 는 이 금관악기 이름이다"
+    },
+    {
+     "t": "혼",
+     "v": "hold",
+     "why": "사전은 같은 말로 올렸으나 따로 들으면 넋(魂)이나 다른 뿔피리가 떠올라 범위를 혼자 못 정함",
+     "src": "dig"
+    },
+    {
+     "t": "프렌치 혼",
+     "v": "reject",
+     "why": "쓰임 미확인 — 문서에서 이 표기로 부르는 대목을 찾지 못함",
+     "src": "dig",
+     "split": true
+    }
+   ]
+  },
+  {
+   "id": 9157,
+   "dig": {
+    "tail": "없음",
+    "trans": "에드워드 가위손(이미 든 답)",
+    "form": "없음"
+   },
+   "items": []
+  },
+  {
+   "id": 4672,
+   "dig": {
+    "tail": "없음",
+    "trans": "없음",
+    "form": "없음"
+   },
+   "items": []
+  },
+  {
+   "id": 8872,
+   "dig": {
+    "tail": "없음",
+    "trans": "더 소셜 네트워크",
+    "form": "없음"
+   },
+   "items": []
+  },
+  {
+   "id": 6439,
+   "dig": {
+    "tail": "없음",
+    "trans": "없음",
+    "form": "티파니에서의 아침을"
+   },
+   "items": []
+  },
+  {
+   "id": 2148,
+   "dig": {
+    "tail": "삼성상회 · 삼성물산",
+    "trans": "Samsung(이미 든 답)",
+    "form": "삼성그룹(이미 든 답)"
+   },
+   "items": [
+    {
+     "t": "삼성상회",
+     "v": "hold",
+     "why": "1938년 대구의 회사 자체 이름이지만 질문은 그 회사로 출발한 기업을 물어 범위를 혼자 못 정함"
+    },
+    {
+     "t": "삼성물산",
+     "v": "reject",
+     "ask": 2,
+     "why": "그룹 가운데 한 회사라 삼성보다 좁음"
+    }
+   ]
+  },
+  {
+   "id": 9014,
+   "dig": {
+    "tail": "온실",
+    "trans": "그린하우스(이미 든 답)",
+    "form": "유리온실 · 비닐하우스"
+   },
+   "items": [
+    {
+     "t": "유리온실",
+     "v": "reject",
+     "ask": 2,
+     "why": "유리로 지은 온실 한 갈래라 좁음"
+    },
+    {
+     "t": "비닐하우스",
+     "v": "reject",
+     "ask": 2,
+     "why": "비닐로 덮은 시설만 가리켜 범위가 다름",
+     "src": "dig"
+    }
+   ]
+  },
+  {
+   "id": 5088,
+   "dig": {
+    "tail": "없음",
+    "trans": "파그",
+    "form": "없음"
+   },
+   "items": []
+  },
+  {
+   "id": 11652,
+   "dig": {
+    "tail": "가드닝",
+    "trans": "게릴라 원예(이미 든 답) · 게릴라 정원",
+    "form": "없음"
+   },
+   "items": [
+    {
+     "t": "게릴라 정원",
+     "v": "reject",
+     "why": "쓰임 미확인 — 활동을 이 이름으로 부르는 대목이 없고 정원은 활동의 산물",
+     "split": true
+    }
+   ]
+  },
+  {
+   "id": 9039,
+   "dig": {
+    "tail": "엠앤엠(이미 든 답)",
+    "trans": "엠엔엠",
+    "form": "엠앤엠스(이미 든 답)"
+   },
+   "items": [
+    {
+     "t": "마스머리",
+     "v": "reject",
+     "ask": 1,
+     "why": "두 창업자의 성을 이어 붙인 말일 뿐 과자 이름이 아님"
+    }
+   ]
+  }
+ ]
+}
