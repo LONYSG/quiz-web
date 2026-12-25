@@ -1,0 +1,2043 @@
+{
+ "rev": "r4",
+ "batch": "review-10-2",
+ "cards": [
+  {
+   "id": 6279,
+   "newIs": {
+    "question": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6279,
+    "hash": "66b00b2ded5a3478",
+    "grade": 1,
+    "path": "한국 > 한국 음식 > 김치·반찬",
+    "original": {
+     "question": "돼지고기 편육이나 족발을 찍어 먹고 김치와 국의 간에도 쓰는 작은 새우의 젓갈은 무엇일까요?",
+     "answer": "새우젓",
+     "also": [
+      "새우젓갈"
+     ],
+     "hint": "광천의 토굴에서 숙성한 것이 특산물로 알려져 있습니다.",
+     "explain": "잡는 철에 따라 오젓·육젓·추젓 등으로 나뉩니다. 6월 산란기에 잡은 새우로 담근 육젓을 상등품으로 칩니다."
+    },
+    "answerScope": {
+     "kind": "음식(젓갈 한 가지)",
+     "mustDistinguish": [
+      "멸치젓 · 까나리액젓 — 돼지고기 편육·족발을 찍어 먹는 곁들임이라는 점",
+      "곤쟁이젓(자하젓) — 더 작은 다른 갑각류로 담근 것"
+     ],
+     "finalAnswers": [
+      "새우젓",
+      "새우젓갈",
+      "백하해",
+      "백하젓"
+     ]
+    },
+    "purpose": "이 답을 알면 수육 상차림과 김치·국의 간에 쓰는 재료를 이해할 수 있다",
+    "rewrite": [
+     "question"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "hint",
+      "keepsWhat": "광천 토굴에서 숙성한 특산물"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "잡는 철에 따른 이름(오젓·육젓·추젓)과 6월 산란기 육젓이 상등품"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "Q9",
+      "text": "작은 새우의 젓갈",
+      "why": "재료 이름과 음식 갈래를 이으면 답 그대로",
+      "direction": "재료 생물과 음식 갈래 이름을 빼고, F1 의 돼지고기 곁들임과 간 맞추기 쓰임에 F2 의 애호박 볶음 같은 대표 요리를 더해 \"바다에서 난 아주 작은 것을 소금에 삭힌 것\" 정도로 가리킨다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "김치를 담글 때, 찌개에 간을 맞출 때, 돼지고기 편육을 먹을 때 주로 쓴다",
+      "scope": {
+       "who": "새우젓",
+       "limit": "보통의 쓰임"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "애호박을 함께 볶거나 끓이는 애호박젓국찌개처럼 간을 맞추는 요리가 있다",
+      "scope": {
+       "who": "새우젓",
+       "limit": "대표 음식의 한 예"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "원료인 젓새우는 일반 식용 새우보다 작고 껍질이 얇으며, 소금에 절여 발효·숙성한다",
+      "scope": {
+       "who": "새우젓",
+       "limit": "원료와 만드는 법"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://encykorea.aks.ac.kr/Article/E0027463",
+      "quote": "새우젓은 주로 김치나 깍두기를 담글 때, 찌개에 간을 맞출 때, 돼지고기 편육을 먹을 때 쓰이는 것이 보통이나"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%83%88%EC%9A%B0%EC%A0%93&action=raw",
+      "quote": "애호박을 새우젓과 함께 볶거나 끓여 만드는 애호박젓국찌개"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%83%88%EC%9A%B0%EC%A0%93&action=raw",
+      "quote": "새우젓의 원료가 되는 젓새우는 일반적인 식용 새우보다 크기가 작고 껍질이 얇은 새우로"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "새우젓",
+      "새우젓갈",
+      "백하해",
+      "백하젓",
+      "새우",
+      "젓갈",
+      "젓",
+      "백하",
+      "젓새우",
+      "젓국"
+     ],
+     "paraphrase": [
+      "새우를 소금에 절인",
+      "새우를 삭힌",
+      "흰 새우",
+      "shrimp"
+     ],
+     "claims": [
+      "새우젓의 소화 효소 때문에 돼지고기와 궁합이 좋다(확인 안 함)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6279,
+    "status": "written",
+    "question": "돼지고기 편육을 먹을 때 곁들이고, 김치를 담그거나 찌개 간을 맞출 때도 씁니다. 껍질이 얇고 아주 작은 바다 생물을 소금에 절여 삭힌 이 음식은 무엇일까요?",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "돼지고기 편육을 먹을 때 곁들이고, 김치를 담그거나 찌개 간을 맞출 때도 씁니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "껍질이 얇고 아주 작은 바다 생물을 소금에 절여 삭힌 이 음식은 무엇일까요?",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 1863,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1863,
+    "hash": "ea7fe4f3f2006e5f",
+    "grade": 2,
+    "path": "한국 > 한국 전통문화·풍습 > 관혼상제",
+    "original": {
+     "question": "나무를 심어 가꾸고, 그 뿌리 부분에 화장한 고인의 뼛가루를 묻는 장례 방식은 무엇일까요?",
+     "answer": "수목장",
+     "also": [],
+     "hint": "고인의 이름을 새긴 나무패를 가지에 걸어 두기도 합니다.",
+     "explain": "보통 나무 한 그루에 고인 두 분에서 여섯 분까지 모십니다."
+    },
+    "answerScope": {
+     "kind": "장례 방식",
+     "mustDistinguish": [
+      "잔디장 · 화초장 — 나무를 가꾸는지 여부"
+     ],
+     "finalAnswers": [
+      "수목장"
+     ]
+    },
+    "purpose": "이 답을 알면 요즘 장례의 선택지를 이야기할 때 무덤 없는 방식을 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "나무를 심어 가꾸고 뿌리 부분에 화장한 뼛가루를 묻는 방식"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "나무 한 그루에 고인 두 분에서 여섯 분"
+     }
+    ],
+    "protectedText": [
+     "나무를 심어 가꾸고, 그 뿌리 부분에 화장한 고인의 뼛가루를 묻는 장례 방식은 무엇일까요?",
+     "보통 나무 한 그루에 고인 두 분에서 여섯 분까지 모십니다."
+    ],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "나무패를 가지에 걸어 두기도",
+      "why": "질문의 장면을 되풀이",
+      "direction": "질문과 다른 길: F1 의 법 이름 \"자연장\" 갈래라는 점, 또는 F2 의 2004년 고려대 교수 일화처럼 언론으로 알려진 계기. 봉분 없이 작은 표지만 남는 모습(F3)도 좋다. 굴참(나무 이름) 은 앞세우지 않는다",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "법에서 화장한 유골의 골분을 수목·화초·잔디 밑이나 주변에 묻는 장사를 자연장이라 한다",
+      "scope": {
+       "who": "대한민국 장사 등에 관한 법률",
+       "limit": "법의 정의. 답은 그 가운데 나무를 쓰는 갈래"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "2004년 고(故) 김장수 고려대 교수의 장례가 언론에 알려지면서 국내 보급이 시작됐다",
+      "scope": {
+       "who": "국내",
+       "limit": "한 신문 칼럼의 설명"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "2004년 김장수 교수를 모신 곳에는 간단한 표지 외에 이렇다 할 흔적이 남지 않았다",
+      "scope": {
+       "who": "김장수 교수의 장례",
+       "limit": "이 한 사례. 모든 곳이 같다는 말 아님"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikisource.org/wiki/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD_%EC%9E%A5%EC%82%AC_%EB%93%B1%EC%97%90_%EA%B4%80%ED%95%9C_%EB%B2%95%EB%A5%A0",
+      "quote": "\"자연장(自然葬)\"이란 화장한 유골의 골분(骨粉)을 수목·화초·잔디 등의 밑이나 주변에 묻어 장사하는 것을 말한다."
+     },
+     {
+      "id": "S2",
+      "url": "https://bravo.etoday.co.kr/view/atc_view/7571",
+      "quote": "2004년 故 김장수 교수의 수목장이 언론에 알려지면서 국내 보급이 시작됐다"
+     },
+     {
+      "id": "S3",
+      "url": "https://www.seoul.co.kr/news/plan/2006/05/18/20060518012003",
+      "quote": "‘김장수 할아버지 나무’라는 간단한 표지 외에 이렇다 할 흔적 하나 남겨져 있지 않았다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "수목장",
+      "수목",
+      "목장",
+      "수목장림"
+     ],
+     "paraphrase": [
+      "나무 장례",
+      "나무 밑에 모",
+      "나무 아래 모",
+      "나무에 모"
+     ],
+     "claims": [
+      "비석·표지를 법으로 모두 금지한다",
+      "김장수 교수가 국내 첫 사례라는 단정"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1863,
+    "status": "written",
+    "hint": "법에서는 화초나 잔디를 쓰는 방식과 함께 '자연장'으로 묶습니다. 2004년 한 대학교수를 이렇게 모신 자리에는 간단한 표지 말고는 이렇다 할 흔적이 남지 않았습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "법에서는 화초나 잔디를 쓰는 방식과 함께 '자연장'으로 묶습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "2004년 한 대학교수를 이렇게 모신 자리에는 간단한 표지 말고는 이렇다 할 흔적이 남지 않았습니다.",
+       "f": [
+        "F2",
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 13241,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 13241,
+    "hash": "e6d7c3709c32f9a3",
+    "grade": 2,
+    "path": "한국 > 한국 영화·드라마 > 한국 드라마",
+    "original": {
+     "question": "천재 외과의사 백강혁이 어려움을 겪는 대학병원에 합류하는 2025년 넷플릭스 의학 드라마는 무엇일까요?",
+     "answer": "중증외상센터",
+     "also": [],
+     "hint": "주인공은 세계 곳곳의 분쟁 지역에서 수술 실력을 쌓았습니다.",
+     "explain": "《중증외상센터》의 원작 웹소설을 쓴 작가도 의사입니다. ‘한산이가’라는 필명으로 활동하는 이낙준 작가는 이비인후과 전문의죠."
+    },
+    "answerScope": {
+     "kind": "드라마 제목",
+     "mustDistinguish": [
+      "다른 의학 드라마 — 주지훈 주연 · 2025년 1월 넷플릭스 공개"
+     ],
+     "finalAnswers": [
+      "중증외상센터"
+     ]
+    },
+    "purpose": "이 답을 알면 2025년 화제작과 그 원작 웹소설을 이야기할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "천재 외과의사 백강혁이 대학병원에 합류하는 2025년 넷플릭스 의학 드라마"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "원작 웹소설 작가 한산이가(이낙준)가 이비인후과 전문의"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "분쟁 지역에서 실력을 쌓았다",
+      "why": "제목으로 이어지지 않음",
+      "direction": "F1 의 주연 배우(주지훈)와 상대역(추영우)으로 작품을 떠올리게 한다. F2 의 공개 시기·8부작은 보조로만",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "주지훈이 백강혁 역, 추영우가 양재원 역을 맡았다",
+      "scope": {
+       "who": "이 드라마",
+       "limit": "출연"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "2025년 1월 24일 넷플릭스에서 공개된 8부작이다",
+      "scope": {
+       "who": "이 드라마",
+       "limit": "첫 공개"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A4%91%EC%A6%9D%EC%99%B8%EC%83%81%EC%84%BC%ED%84%B0_(%EB%93%9C%EB%9D%BC%EB%A7%88)&action=raw",
+      "quote": "[[주지훈]] : 백강혁 역\n* [[추영우]] : 양재원 역"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A4%91%EC%A6%9D%EC%99%B8%EC%83%81%EC%84%BC%ED%84%B0_(%EB%93%9C%EB%9D%BC%EB%A7%88)&action=raw",
+      "quote": "[[넷플릭스]]에서 2025년 1월 24일 공개된"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "중증외상센터",
+      "중증",
+      "외상",
+      "센터",
+      "골든아워"
+     ],
+     "paraphrase": [
+      "심하게 다친 환자를 치료하는 곳",
+      "트라우마",
+      "Trauma"
+     ],
+     "claims": [
+      "시즌 2 소식"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 13241,
+    "status": "written",
+    "hint": "주지훈이 주인공을 맡고, 추영우가 양재원 역으로 함께 나온 8부작입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "주지훈이 주인공을 맡고, 추영우가 양재원 역으로 함께 나온 8부작입니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 1088,
+   "newIs": {
+    "question": "Y",
+    "hint": "Y",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1088,
+    "hash": "ec01cc1d5ab13bf8",
+    "grade": 1,
+    "path": "한국 > 한국 전통문화·풍습 > 민속놀이",
+    "original": {
+     "question": "가운데를 받친 긴 널빤지의 양 끝에 한 사람씩 서서 번갈아 굴러 뛰어오르는 민속놀이는 무엇일까요?",
+     "answer": "널뛰기",
+     "also": [
+      "초판희",
+      "판무",
+      "도판희"
+     ],
+     "hint": "설날이나 단오에 부녀자들이 즐기던 놀이입니다.",
+     "explain": "조선 시대 바깥출입이 어려웠던 여성들이 담장 밖 세상을 보려고 뛰었다는 이야기가 전합니다."
+    },
+    "answerScope": {
+     "kind": "민속놀이",
+     "mustDistinguish": [
+      "그네뛰기 — 긴 판 양 끝에 두 사람",
+      "시소 — 앉지 않고 서서 발을 굴러 솟음"
+     ],
+     "finalAnswers": [
+      "널뛰기",
+      "초판희",
+      "판무",
+      "도판희"
+     ]
+    },
+    "purpose": "이 답을 알면 정초·단오의 여성 놀이를 구별해 설명할 수 있다",
+    "rewrite": [
+     "question",
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "Q9",
+      "text": "널빤지 · 뛰어오르는",
+      "why": "두 낱말을 이으면 답",
+      "direction": "\"긴 나무판 가운데를 짚묶음으로 괴고 양 끝에 한 사람씩 서서 번갈아 발을 굴러 서로 솟구치게 하는 놀이\" 방향(F1). 판 이름과 솟는 동작의 흔한 동사를 쓰지 않는다",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "설날 · 단오 부녀자 놀이",
+      "why": "그네에도 맞음",
+      "direction": "F2 의 속설 — 정초에 하면 한 해 가시에 찔리지 않는다 — 로 가른다. 속설임을 밝힌다",
+      "uses": [
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "이야기가 전합니다",
+      "why": "근거가 약한 설",
+      "direction": "F3 을 \"이런 이야기도 있습니다\" 꼴로. F4 의 반론(야외에서도 했다)을 덧붙일 수 있다",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "긴 판의 중앙 아래를 가마니 또는 짚묶음으로 괴고 양끝에 한 사람씩 서서 마주 보고 구르며 솟는 놀이다",
+      "scope": {
+       "who": "이 놀이",
+       "limit": "전통 방식"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "정초에 이 놀이를 하면 일 년 중 가시에 찔리지 않는다는 속설이 있다",
+      "scope": {
+       "who": "속설",
+       "limit": "민간 속설"
+      },
+      "certainty": "legend",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "조선 시대 부녀자가 갇혀 살아 공중에 솟아 담장 밖을 살폈다는 말이 있다",
+      "scope": {
+       "who": "일부의 설",
+       "limit": "\"혹자는\" 수준"
+      },
+      "certainty": "legend",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "민속도를 보면 야외에서도 많이 해서 그 설은 근거가 없어 보인다는 지적이 있다",
+      "scope": {
+       "who": "위 설에 대한 반론",
+       "limit": "문서 한 곳의 평가"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%84%90%EB%9B%B0%EA%B8%B0&action=raw",
+      "quote": "널빤지의 중앙 아래쪽에 가마 또는 짚묶음을 뭉쳐 괴고 널빤지의 양끝에 한 사람씩 올라서서 마주보고 구르면서 뛰어오르는 놀이이다"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%84%90%EB%9B%B0%EA%B8%B0&action=raw",
+      "quote": "정초에 널뛰기를 하면 일 년 중 가시에 찔리지 않고 지낼 수 있다"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%84%90%EB%9B%B0%EA%B8%B0&action=raw",
+      "quote": "조선시대 부녀자들은 주로 집안에서 갇혀 살았기 때문에 널뛰기로 공중 높이 뛰어올라 담장 밖의 세상을 살펴보았다고 하지만"
+     },
+     {
+      "id": "S4",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%84%90%EB%9B%B0%EA%B8%B0&action=raw",
+      "quote": "전통 민속도를 보면 야외에서도 많이 행하여진 점을 볼때 근거가 없어보인다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "널뛰기",
+      "초판희",
+      "판무",
+      "도판희",
+      "널",
+      "뛰",
+      "널뛰",
+      "뛰기",
+      "초판",
+      "판희",
+      "도판",
+      "널빤지",
+      "널판",
+      "뛰어"
+     ],
+     "paraphrase": [
+      "판자 위에서 점프"
+     ],
+     "claims": [
+      "고려 때부터 했다",
+      "담장 밖을 보려고 생겼다는 단정"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1088,
+    "status": "written",
+    "question": "긴 나무판 가운데를 짚묶음으로 괴고, 양 끝에 마주 선 두 사람이 번갈아 발을 굴러 서로를 솟구치게 하는 민속놀이는 무엇일까요?",
+    "hint": "조선 시대 부녀자들이 공중에 솟은 순간 담장 밖을 살폈다는 이야기도 있습니다.",
+    "explain": "정초에 널뛰기를 하면 한 해 동안 가시에 찔리지 않는다는 속설이 있습니다. 담장 밖을 보려고 했다는 설에는 반론도 있습니다. 옛 민속도를 보면 야외에서도 많이 했다는 지적입니다.",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "긴 나무판 가운데를 짚묶음으로 괴고, 양 끝에 마주 선 두 사람이 번갈아 발을 굴러 서로를 솟구치게 하는 민속놀이는 무엇일까요?",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "hint": [
+      {
+       "s": "조선 시대 부녀자들이 공중에 솟은 순간 담장 밖을 살폈다는 이야기도 있습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "정초에 널뛰기를 하면 한 해 동안 가시에 찔리지 않는다는 속설이 있습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "담장 밖을 보려고 했다는 설에는 반론도 있습니다.",
+       "f": [
+        "F3",
+        "F4"
+       ]
+      },
+      {
+       "s": "옛 민속도를 보면 야외에서도 많이 했다는 지적입니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 2947,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2947,
+    "hash": "ade73399ddc983d2",
+    "grade": 2,
+    "path": "한국 > 한국 음식 > 향토 음식",
+    "original": {
+     "question": "해바라기씨 등 여러 씨와 견과류를 속에 넣는 부산의 길거리 간식은 무엇일까요?",
+     "answer": "씨앗호떡",
+     "also": [
+      "부산 씨앗호떡"
+     ],
+     "hint": "남포동 BIFF광장의 좌판에서 파는 음식입니다.",
+     "explain": "이 간식의 바탕인 호떡은 찹쌀이나 밀가루 반죽에 설탕을 넣어 따뜻하게 먹는 떡입니다."
+    },
+    "answerScope": {
+     "kind": "길거리 간식",
+     "mustDistinguish": [
+      "일반 꿀호떡 — 씨앗·견과류를 속에 채움"
+     ],
+     "finalAnswers": [
+      "씨앗호떡",
+      "부산 씨앗호떡"
+     ]
+    },
+    "purpose": "이 답을 알면 부산 남포동의 대표 간식이 보통 호떡과 어떻게 다른지 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "해바라기씨 등 씨와 견과류를 속에 넣는 부산 길거리 간식"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "남포동 BIFF광장 좌판"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "호떡의 뜻",
+      "why": "이 간식에 대해 새로 알려 주는 것이 없음",
+      "direction": "F1 의 만드는 순서(기름에 튀겨낸 뒤 가운데를 잘라 채움)와 F2 의 1980년대 시작이라는 말(\"~라고 전해집니다\"). F3 의 종이컵은 보조",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "밀가루 반죽을 식용유 두른 판에서 눌러 튀겨낸 뒤 가운데를 잘라 견과류를 채운다",
+      "scope": {
+       "who": "부산 남포동의 이 간식",
+       "limit": "만드는 법"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "1980년대 남포동 거리에서 처음 시작되었다고 한다",
+      "scope": {
+       "who": "부산 남포동의 이 간식",
+       "limit": "백과사전도 \"~고 한다\""
+      },
+      "certainty": "legend",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "부산에서는 종이컵에 담아 주기 때문에 더 유명하다고 소개된다",
+      "scope": {
+       "who": "부산",
+       "limit": "백과사전의 소개"
+      },
+      "certainty": "claim",
+      "causal": "문서: 씨앗·견과류를 넣어 종이컵에 담아 주기 때문에 특히 유명하다",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://encykorea.aks.ac.kr/Article/E0079938",
+      "quote": "밀가루 반죽을 식용유에 튀겨낸 후, 가운데를 잘라 각종 견과류를 듬뿍 채워 넣은"
+     },
+     {
+      "id": "S2",
+      "url": "https://encykorea.aks.ac.kr/Article/E0079938",
+      "quote": "1980년대 남포동 거리에서 처음 시작되었다고 한다"
+     },
+     {
+      "id": "S3",
+      "url": "https://encykorea.aks.ac.kr/Article/E0079938",
+      "quote": "해바라기씨와 각종 견과류, 건포도 등을 넣어 종이컵에 담아 주기 때문에 특히 더 유명하다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "씨앗호떡",
+      "부산 씨앗호떡",
+      "씨앗",
+      "호떡"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "방송(1박2일 등) 덕분에 유명해졌다",
+      "한국전쟁 피난민이 만든 것이 이 간식의 시작이라는 단정"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2947,
+    "status": "written",
+    "explain": "씨앗호떡은 밀가루 반죽을 기름 두른 판에서 눌러 튀겨낸 뒤, 가운데를 잘라 견과류를 채웁니다. 1980년대에 처음 시작되었다고 전해집니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "씨앗호떡은 밀가루 반죽을 기름 두른 판에서 눌러 튀겨낸 뒤, 가운데를 잘라 견과류를 채웁니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "1980년대에 처음 시작되었다고 전해집니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 13818,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 13818,
+    "hash": "8dd57d175c697a66",
+    "grade": 1,
+    "path": "한국 > 한국사 > 고려",
+    "original": {
+     "question": "신라 말에 스스로 왕을 칭하고 후고구려를 세운 사람은 누구일까요?",
+     "answer": "궁예",
+     "also": [],
+     "hint": "《삼국사기》에는 태봉을 선포하면서 자신을 미륵이라고 불렀다고 적혀 있습니다.",
+     "explain": "궁예는 부하 장수였던 왕건에게 양주와 청주 등 30여 성을 정벌하는 일을 맡겼습니다. 그런데 훗날 궁예의 숙청에 위기를 느낀 군인들이 왕건을 왕으로 세우려고 한밤중에 궁궐로 쳐들어갔죠."
+    },
+    "answerScope": {
+     "kind": "인물",
+     "mustDistinguish": [
+      "견훤(후백제) · 왕건(고려)"
+     ],
+     "finalAnswers": [
+      "궁예"
+     ]
+    },
+    "purpose": "이 답을 알면 후삼국에서 고려로 넘어가는 과정을 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "explain"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "신라 말 스스로 왕을 칭하고 후고구려를 세운 사람"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "삼국사기: 태봉 선포 때 자신을 미륵이라 불렀다"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "사실",
+      "text": "30여 성 · 궁궐로 쳐들어감",
+      "why": "틀린 사실",
+      "direction": "F1 로 \"왕건에게 양주와 견주를 치게 했고 이어 광주·충주·청주 등의 정벌을 맡겼다\"(30여 성 빼기). F2·F3 으로 \"숙청에 위기를 느낀 장수들이 밤에 왕건의 집을 찾아가 왕으로 추대했다\"",
+      "uses": [
+       "F1",
+       "F2",
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "왕건을 정기대감으로 삼아 양주와 견주를 치게 했다",
+      "scope": {
+       "who": "궁예와 왕건",
+       "limit": "삼국사기 898년 기록"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "홍유·배현경·신숭겸·복지겸 등이 몰래 모의한 뒤 밤중에 왕건의 집을 찾아가 왕으로 추대하겠다고 말했다",
+      "scope": {
+       "who": "고려 개국 직전",
+       "limit": "고려사의 기록"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "궁예의 숙청에 위기의식과 반감을 느낀 군인 세력이 주동이 되었다",
+      "scope": {
+       "who": "918년 정변",
+       "limit": "백과 설명"
+      },
+      "certainty": "claim",
+      "causal": "문서: 궁예의 숙청에 위기의식과 반감을 느낀",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "광주·충주·청주 등의 군현 토벌도 왕건에게 명했고 왕건이 평정했다",
+      "scope": {
+       "who": "궁예와 왕건",
+       "limit": "고려사의 기록"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikisource.org/wiki/%EB%B2%88%EC%97%AD:%EA%B3%A0%EB%A0%A4%EC%82%AC/%EA%B6%8C001",
+      "quote": "궁예가 태조에게 명하여 광주(廣州"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikisource.org/wiki/%EB%B2%88%EC%97%AD:%EA%B3%A0%EB%A0%A4%EC%82%AC/%EA%B6%8C001",
+      "quote": "밤중에 함께 태조의 집으로 찾아와 그를 왕으로 추대하겠노라고 말했다."
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B6%81%EC%98%88&action=raw",
+      "quote": "궁예의 숙청에 위기의식과 반감을 느낀"
+     },
+     {
+      "id": "S4",
+      "url": "https://ko.wikisource.org/wiki/%EB%B2%88%EC%97%AD:%EC%82%BC%EA%B5%AD%EC%82%AC%EA%B8%B0/%EA%B6%8C50",
+      "quote": "우리 태조를 정기대감(精騎大監)으로 삼아 양주(楊州)와 견주(見州)를 치게 하였다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "궁예"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "30여 성 정벌을 왕건에게 맡겼다",
+      "군인들이 궁궐로 쳐들어갔다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 13818,
+    "status": "written",
+    "explain": "궁예는 부하 장수 왕건에게 양주와 견주를 치게 했고, 광주·충주·청주 등의 정벌도 맡겼습니다. 훗날 궁예의 숙청에 위기를 느낀 장수들은 밤중에 왕건의 집을 찾아가 그를 왕으로 추대하겠다고 말했습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "궁예는 부하 장수 왕건에게 양주와 견주를 치게 했고, 광주·충주·청주 등의 정벌도 맡겼습니다.",
+       "f": [
+        "F1",
+        "F4"
+       ]
+      },
+      {
+       "s": "훗날 궁예의 숙청에 위기를 느낀 장수들은 밤중에 왕건의 집을 찾아가 그를 왕으로 추대하겠다고 말했습니다.",
+       "f": [
+        "F2",
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ]
+  },
+  {
+   "id": 5413,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5413,
+    "hash": "7fe3211ccf829cdb",
+    "grade": 3,
+    "path": "한국 > 한국사 > 조선 전기",
+    "original": {
+     "question": "1506년 폭정을 일삼던 연산군을 몰아내고 그의 이복동생을 왕으로 세운 정변은 무엇일까요?",
+     "answer": "중종반정",
+     "also": [],
+     "hint": "새 왕의 아내는 공신들의 압박으로 왕비가 된 지 일주일 만에 쫓겨났습니다.",
+     "explain": "폐위된 단경왕후는 세상을 떠난 지 230여 년 뒤인 1739년 영조 때 왕후로 추숭되었습니다."
+    },
+    "answerScope": {
+     "kind": "역사 사건",
+     "mustDistinguish": [
+      "인조반정 — 1623년 광해군"
+     ],
+     "finalAnswers": [
+      "중종반정"
+     ]
+    },
+    "purpose": "이 답을 알면 반정 뒤 왕비가 겪은 일을 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "explain"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "1506년 연산군을 몰아내고 이복동생을 왕으로 세운 정변"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "새 왕의 아내가 공신 압박으로 일주일 만에 쫓겨남"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "사실",
+      "text": "세상을 떠난 지 230여 년",
+      "why": "틀린 햇수",
+      "direction": "F1·F2 로 \"폐위된 지 230여 년 뒤(세상을 떠난 지 180여 년 뒤)인 1739년 영조 때 왕후로 복위\" 로 고친다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "단경왕후는 반정 직후 폐출된 뒤 230여 년 후인 영조 대에 복권됐고, 복위는 1739년이다",
+      "scope": {
+       "who": "단경왕후",
+       "limit": "폐위(1506)부터 센 햇수"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "단경왕후는 1557년에 세상을 떠났다",
+      "scope": {
+       "who": "단경왕후",
+       "limit": "음력 1557년 12월(양력 1558년 1월)"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "1739년 영조 15년에 왕후로 추숭되며 단경이라는 시호를 받았다",
+      "scope": {
+       "who": "단경왕후",
+       "limit": "추숭"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8B%A8%EA%B2%BD%EC%99%95%ED%9B%84&action=raw",
+      "quote": "[[중종반정]] 직후 역적의 딸로 연좌되어 폐출된 후 230여년 후인 [[영조]] 대에 부모와 함께 복권되었다."
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8B%A8%EA%B2%BD%EC%99%95%ED%9B%84&action=raw",
+      "quote": "[[1557년]](명종 12년) 12월 7일, 71세의 나이로 사망하자"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8B%A8%EA%B2%BD%EC%99%95%ED%9B%84&action=raw",
+      "quote": "왕후로 추숭되면서 '''단경'''(端敬)이라는 시호"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "중종반정",
+      "중종",
+      "반정"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "\"사후 230여 년 뒤 추숭\"(위키백과 본문 한 곳의 잘못)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5413,
+    "status": "written",
+    "explain": "왕비 자리에서 쫓겨난 단경왕후는 세상을 떠난 지 180여 년 뒤인 1739년, 영조 때 왕후로 추숭되며 '단경'이라는 시호를 받았습니다. 폐위된 때부터 세면 230여 년 만입니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "왕비 자리에서 쫓겨난 단경왕후는 세상을 떠난 지 180여 년 뒤인 1739년, 영조 때 왕후로 추숭되며 '단경'이라는 시호를 받았습니다.",
+       "f": [
+        "F1",
+        "F2",
+        "F3"
+       ]
+      },
+      {
+       "s": "폐위된 때부터 세면 230여 년 만입니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ]
+  },
+  {
+   "id": 5414,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5414,
+    "hash": "f11b9230ec6d3b69",
+    "grade": 2,
+    "path": "한국 > 한국사 > 조선 전기",
+    "original": {
+     "question": "국가 표준 시계로 쓰인 물시계로, 세종 때 장영실 등이 만들어 시각마다 종·북·징이 저절로 울리게 한 물시계는 무엇일까요?",
+     "answer": "자격루",
+     "also": [],
+     "hint": "경회루 남쪽 보루각에 두고 1434년부터 가동했습니다.",
+     "explain": "지금 남은 것은 1536년 박세룡이 다시 만든 것의 물통 부분입니다. 쇠구슬이 굴러 움직이던 장치는 사라졌습니다."
+    },
+    "answerScope": {
+     "kind": "물시계(기구)",
+     "mustDistinguish": [
+      "옥루 — 흠경각의 다른 자동 물시계",
+      "앙부일구 — 해시계"
+     ],
+     "finalAnswers": [
+      "자격루"
+     ]
+    },
+    "purpose": "이 답을 알면 세종 때 과학 기구를 구별할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "세종 때 장영실 등이 만든, 종·북·징이 저절로 울리는 국가 표준 물시계"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1536년 다시 만든 것의 물통 부분만 남고 쇠구슬 장치는 사라짐"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "보루각 · 1434년 가동",
+      "why": "이름으로 이어지지 않음",
+      "direction": "F1 — 옛 만 원 지폐 앞면 도안에 쓰인 적이 있다는 눈에 보이는 길. F2 의 시각 알리는 인형·십이지신은 보조",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "옛 10000원 지폐의 앞면 도안으로 사용되기도 했다",
+      "scope": {
+       "who": "이 물시계",
+       "limit": "옛 지폐"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "장치는 뒤로 감춰지고 겉에는 시각을 알리는 인형만 보이게 되어 있다",
+      "scope": {
+       "who": "이 물시계",
+       "limit": "백과사전의 구조 설명"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9E%90%EA%B2%A9%EB%A3%A8&action=raw",
+      "quote": "자격루는 옛 [[10000원 지폐]]의 앞면 도안으로 사용되기도 했다."
+     },
+     {
+      "id": "S2",
+      "url": "https://encykorea.aks.ac.kr/Article/E0023286",
+      "quote": "모든 장치는 뒤로 감춰져 있고 겉에 시각을 알리는 인형만이 보이도록 되어 있다."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "자격루",
+      "자격",
+      "격루"
+     ],
+     "paraphrase": [
+      "스스로 치는",
+      "저절로 치는 시계"
+     ],
+     "claims": []
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5414,
+    "status": "written",
+    "hint": "옛 만 원짜리 지폐의 앞면 도안으로 쓰인 적이 있습니다. 장치는 뒤에 감춰져 있고, 겉으로는 시각을 알리는 인형만 보입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "옛 만 원짜리 지폐의 앞면 도안으로 쓰인 적이 있습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "장치는 뒤에 감춰져 있고, 겉으로는 시각을 알리는 인형만 보입니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 2355,
+   "newIs": {
+    "question": "X",
+    "hint": "X",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2355,
+    "hash": "c530e545c0276957",
+    "grade": 3,
+    "path": "한국 > 한국사 > 조선 전기",
+    "original": {
+     "question": "중종 때의 사건으로, 조광조를 몰아내려고 나뭇잎에 꿀로 '주초위왕'을 썼다는 이야기가 전하는 사건은 무엇일까요?",
+     "answer": "기묘사화",
+     "also": [
+      "북문지화",
+      "기묘화변"
+     ],
+     "hint": "1519년 중종이 승지들 몰래 신하들을 신무문으로 불러 회의를 연 뒤 일어났습니다.",
+     "explain": "꿀 글씨는 홍경주의 딸 희빈 홍씨 등 후궁들이 나인에게 시켰다고 전합니다."
+    },
+    "answerScope": {
+     "kind": "역사 사건(사화)",
+     "mustDistinguish": [
+      "무오·갑자·을사사화 — 중종 때 조광조가 당한 사건"
+     ],
+     "finalAnswers": [
+      "기묘사화",
+      "북문지화",
+      "기묘화변"
+     ]
+    },
+    "purpose": "이 답을 알면 조광조의 개혁이 어떻게 꺾였는지 설명할 수 있다",
+    "rewrite": [
+     "question",
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "voice",
+      "text": "썼다는 이야기가 전하는",
+      "why": "전승 말투",
+      "direction": "\"…썼다는 이야기가 전해지는\" 꼴로. F1 의 장면(궁궐 나뭇잎에 꿀 글씨를 벌레가 갉음)은 그대로",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "승지 몰래 신무문 회의",
+      "why": "이름을 모르면 이어지지 않음",
+      "direction": "F2 — 조광조 쪽의 공훈 삭제(가짜 공신 정리) 요구에 훈구 쪽 불만이 쌓였다는 갈등. 사건 이름의 간지와 갈래 낱말, 궁궐 북쪽 출입구 이야기는 쓰지 않는다",
+      "uses": [
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "시켰다고 전합니다",
+      "why": "전승 말투",
+      "direction": "F1 의 희빈 홍씨 등이 나인에게 시켰다는 이야기를 \"~라고 전해집니다\" 로. F3 의 走+肖=趙 풀이를 한 문장 더할 수 있다",
+      "uses": [
+       "F1",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "희빈 홍씨와 경빈 박씨 등이 나인에게 시켜 나뭇잎에 꿀을 발라 벌레가 파먹게 했다는 이야기",
+      "scope": {
+       "who": "1519년 전후",
+       "limit": "전해 오는 이야기"
+      },
+      "certainty": "legend",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "조광조 등의 세력 확장과 위훈 삭제에 대한 불만이 원인 가운데 하나였다",
+      "scope": {
+       "who": "1519년 사건",
+       "limit": "원인 중 하나"
+      },
+      "certainty": "fact",
+      "causal": "문서: 세력 확장과 위훈 삭제에 대한 불만이 원인 중 하나",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "走肖 두 글자를 합치면 趙가 되어 조광조가 왕이 된다는 뜻으로 읽혔다",
+      "scope": {
+       "who": "주초위왕 글귀",
+       "limit": "글자 풀이"
+      },
+      "certainty": "legend",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B8%B0%EB%AC%98%EC%82%AC%ED%99%94&action=raw",
+      "quote": "[[희빈 홍씨]]와 [[경빈 박씨 (중종)|경빈 박씨]] 등은 나인들을 시켜 궁궐 안팎의 나뭇잎에 꿀을 발라서 벌레들이 파먹게 한다."
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B8%B0%EB%AC%98%EC%82%AC%ED%99%94&action=raw",
+      "quote": "[[조광조]] 등의 세력 확장과 위훈 삭제에 대한 불만이 원인 중 하나였다."
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B8%B0%EB%AC%98%EC%82%AC%ED%99%94&action=raw",
+      "quote": "이때 “走肖”는 “趙”(조)의 파자에 해당하며"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "기묘사화",
+      "북문지화",
+      "기묘화변",
+      "기묘",
+      "사화",
+      "북문",
+      "지화",
+      "화변"
+     ],
+     "paraphrase": [
+      "기묘년",
+      "북쪽 문의 화"
+     ],
+     "claims": [
+      "주초위왕 사건이 실제로 있었다는 단정"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2355,
+    "status": "written",
+    "question": "조선 중종 때 개혁을 펴던 조광조가 밀려난 사건입니다. 벌레가 꿀 바른 나뭇잎을 파먹어 '주초위왕'이라는 글자가 새겨졌다는 이야기가 전해지는 이 사건은 무엇일까요?",
+    "hint": "거짓으로 공신에 오른 이들의 공훈을 지우는 일에 불만이 쌓인 것이 원인 가운데 하나였습니다.",
+    "explain": "나뭇잎에 꿀을 바르는 일은 희빈 홍씨와 경빈 박씨 등이 나인에게 시켰다고 전해집니다. '주초위왕'의 주(走)와 초(肖)를 합치면 조(趙)가 되어, 조광조가 왕이 된다는 뜻으로 읽혔다고 합니다.",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "조선 중종 때 개혁을 펴던 조광조가 밀려난 사건입니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      },
+      {
+       "s": "벌레가 꿀 바른 나뭇잎을 파먹어 '주초위왕'이라는 글자가 새겨졌다는 이야기가 전해지는 이 사건은 무엇일까요?",
+       "f": [
+        "F1",
+        "F3"
+       ]
+      }
+     ],
+     "hint": [
+      {
+       "s": "거짓으로 공신에 오른 이들의 공훈을 지우는 일에 불만이 쌓인 것이 원인 가운데 하나였습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "나뭇잎에 꿀을 바르는 일은 희빈 홍씨와 경빈 박씨 등이 나인에게 시켰다고 전해집니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "'주초위왕'의 주(走)와 초(肖)를 합치면 조(趙)가 되어, 조광조가 왕이 된다는 뜻으로 읽혔다고 합니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 6308,
+   "newIs": {
+    "hint": "Y",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6308,
+    "hash": "9e4578bdfb64e7b4",
+    "grade": 2,
+    "path": "한국 > 한국사 > 조선 전기",
+    "original": {
+     "question": "태종 때 대궐 밖에 달아, 다른 관청에서도 풀지 못한 억울함을 알리도록 한 북은 무엇일까요?",
+     "answer": "신문고",
+     "also": [],
+     "hint": "연산군 때부터 오랫동안 없어졌다가 영조 때 다시 설치되었습니다.",
+     "explain": "처음에는 임금 직속 의금부 당직청이 맡았습니다. 하지만 실제 이용은 주로 서울의 관리들에게 한정되어 상인·노비·지방 사람들에게는 효용이 없었습니다."
+    },
+    "answerScope": {
+     "kind": "북(제도)",
+     "mustDistinguish": [
+      "격쟁 — 징·꽹과리를 치는 방식"
+     ],
+     "finalAnswers": [
+      "신문고",
+      "승문고"
+     ]
+    },
+    "purpose": "이 답을 알면 조선의 억울함 호소 제도와 오늘의 민원 창구를 잇는 말을 이해할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [
+     "explain"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "태종 때 대궐 밖에 달아 관청에서 못 푼 억울함을 알리게 한 북"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "폐지·재설치 연혁",
+      "why": "이름으로 데려가지 않음",
+      "direction": "F1 — 오늘날 국민권익위원회의 온라인 민원 창구가 \"국민\" 뒤에 이 북의 이름을 이어 붙여 쓴다. 창구 이름 전체는 적지 않는다",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "사실",
+      "text": "상인·노비",
+      "why": "常人 을 장사꾼으로 읽힘",
+      "direction": "F2 로 \"일반 백성 · 노비 · 지방 사람들에게는 효용이 없었다\" 로 고친다. F3 의 주관 기관 문장은 유지",
+      "uses": [
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "국민권익위원회가 운영하는 온라인 민원·제안·신고 창구의 이름이 이 북의 이름을 이어받은 꼴이다",
+      "scope": {
+       "who": "오늘날 대한민국",
+       "limit": "웹사이트 이름"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "이용이 주로 서울의 관리에게 한정되어 일반 백성(常人)·노비·지방 관민에게는 효용이 없게 되었다",
+      "scope": {
+       "who": "조선의 이 제도",
+       "limit": "실제 운영"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "임금 직속 의금부 당직청에서 주관했다",
+      "scope": {
+       "who": "조선의 이 제도",
+       "limit": "주관"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B5%AD%EB%AF%BC%EC%8B%A0%EB%AC%B8%EA%B3%A0&action=raw",
+      "quote": "'''국민신문고''', 이전 명칭 '''참여마당 신문고'''는 [[대한민국 국민권익위원회]]에서 운영하는"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8B%A0%EB%AC%B8%EA%B3%A0&action=raw",
+      "quote": "일반 상인(常人)이나 노비 또는 지방 관민에게는 효용이 없게 되었다"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8B%A0%EB%AC%B8%EA%B3%A0&action=raw",
+      "quote": "임금의 직속인 의금부 당직청(當直廳)에서 주관"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "신문고",
+      "승문고",
+      "신문",
+      "문고",
+      "승문",
+      "국민신문고"
+     ],
+     "paraphrase": [
+      "두드려 알리는",
+      "아뢰어 들리게"
+     ],
+     "claims": [
+      "장사꾼에게 효용이 없었다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6308,
+    "status": "written",
+    "hint": "오늘날 국민권익위원회가 운영하는 온라인 민원 창구도 '국민' 뒤에 이 북의 이름을 붙여 씁니다.",
+    "explain": "신문고는 임금 직속인 의금부의 당직청이 맡았습니다. 하지만 실제 이용은 주로 서울의 관리들에게 한정되어, 일반 백성과 노비, 지방 사람들에게는 효용이 없었습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "오늘날 국민권익위원회가 운영하는 온라인 민원 창구도 '국민' 뒤에 이 북의 이름을 붙여 씁니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "신문고는 임금 직속인 의금부의 당직청이 맡았습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "하지만 실제 이용은 주로 서울의 관리들에게 한정되어, 일반 백성과 노비, 지방 사람들에게는 효용이 없었습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [
+    "explain"
+   ]
+  },
+  {
+   "id": 8355,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 8355,
+    "hash": "1bba756c8d6b76fc",
+    "grade": 2,
+    "path": "한국 > 한국사 > 고려",
+    "original": {
+     "question": "🖌️🌱☁️👕 — 이모지가 나타내는 한국사 인물은?",
+     "answer": "문익점",
+     "also": [],
+     "hint": "고려 말 문신, 붓 뚜껑에 씨앗을 숨겨 들여옴",
+     "explain": "이모지: 붓 · 씨앗 · 목화솜(구름) · 옷감"
+    },
+    "answerScope": {
+     "kind": "한국사 인물",
+     "mustDistinguish": [
+      "정천익 — 장인, 함께 재배한 사람",
+      "최무선 — 화약"
+     ],
+     "finalAnswers": [
+      "문익점",
+      "문익첨",
+      "삼우당"
+     ]
+    },
+    "purpose": "이 답을 알면 목화 보급의 계기를 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "hint"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "붓·싹·구름·옷 이모지로 한국사 인물"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "이모지 풀이: 붓 · 씨앗 · 목화솜 · 옷감"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "wrong",
+      "text": "붓 뚜껑에 숨겨 들여옴",
+      "why": "전설을 사실로 씀",
+      "direction": "F1 의 원나라 사신길에서 가져와 장인과 함께 길렀다는 확인된 일로. 붓두껍을 쓰려면 F2 처럼 \"전설\"이라고 밝힌다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "원나라에 사신으로 갔다가 목화씨를 들여와 향리에서 장인 정천익과 함께 재배했다",
+      "scope": {
+       "who": "고려 말 이 인물",
+       "limit": "고려 말"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "붓뚜껑에 숨겨 들여왔다는 전설이 있으나 역사적 근거에는 의문이 있다",
+      "scope": {
+       "who": "붓뚜껑 이야기",
+       "limit": "전설"
+      },
+      "certainty": "legend",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "처음에는 재배 기술을 몰라 장인이 심은 한 송이가 겨우 싹을 틔웠다",
+      "scope": {
+       "who": "첫 재배",
+       "limit": "문서의 서술"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%AC%B8%EC%9D%B5%EC%A0%90&action=raw",
+      "quote": "[[목화씨|목화]] 씨 몇 알 등을 [[고려]]로 들여와, 향리에서 계배 장인 [[정천익]]하고 함께 이를 재배하였다."
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%AC%B8%EC%9D%B5%EC%A0%90&action=raw",
+      "quote": "붓뚜껑속에 숨겨서 들여왔다는 전설이 있지만, 이것이 역사적 근거가 있는지에 대해 의문점이 있다"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%AC%B8%EC%9D%B5%EC%A0%90&action=raw",
+      "quote": "처음에는 재배기술을 몰라 그의 장인 정천익이 심었던 한 송이가 겨우 싹을 틔웠다."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "문익점",
+      "문익첨",
+      "삼우당",
+      "문익",
+      "익점",
+      "익첨",
+      "삼우",
+      "우당"
+     ],
+     "paraphrase": [
+      "세 가지 근심"
+     ],
+     "claims": [
+      "한반도에서 처음으로 목화를 재배했다는 단정",
+      "원나라가 목화씨 반출을 금했다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 8355,
+    "status": "written",
+    "hint": "원나라에 사신으로 갔다가 목화씨를 들여온 고려 말의 인물입니다. 씨를 붓 뚜껑에 숨겨 왔다는 전설도 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "원나라에 사신으로 갔다가 목화씨를 들여온 고려 말의 인물입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "씨를 붓 뚜껑에 숨겨 왔다는 전설도 있습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "hint"
+   ]
+  },
+  {
+   "id": 6969,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6969,
+    "hash": "e59427906fde4620",
+    "grade": 2,
+    "path": "한국 > 한국 전통문화·풍습 > 전통 의식주",
+    "original": {
+     "question": "갖신과 당혜의 모양을 본떠 만들었으며, 비 오는 날에도 신을 수 있어 짚신 등을 대신한 신발은 무엇일까요?",
+     "answer": "고무신",
+     "also": [],
+     "hint": "군대 간 애인을 두고 마음이 바뀌는 것을 '이것을 거꾸로 신는다'고 표현합니다.",
+     "explain": "20세기 초에 등장했고, 처음 신은 사람은 순종 황제였다는 말이 전합니다. 1960년대까지 흔했지만 현대식 신발에 밀려 잘 신지 않게 됐습니다."
+    },
+    "answerScope": {
+     "kind": "신발",
+     "mustDistinguish": [
+      "짚신 · 갖신 — 고무로 만든 것"
+     ],
+     "finalAnswers": [
+      "고무신",
+      "고무화",
+      "호모화"
+     ]
+    },
+    "purpose": "이 답을 알면 근대에 신발이 어떻게 바뀌었는지 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "갖신·당혜 모양을 본떠 비 오는 날에도 신는, 짚신을 대신한 신발"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "군대 간 애인을 두고 마음이 바뀌면 거꾸로 신는다는 표현"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "말이 전합니다",
+      "why": "전해 오는 말 꼴",
+      "direction": "F1 을 \"~라고 전해집니다\" 로. F2 의 1960년대 문장은 유지(F3 의 운동화·구두 대중화로 덜 신게 됨)",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "고무신을 최초로 신은 사람은 순종이었다고 한다",
+      "scope": {
+       "who": "순종",
+       "limit": "전해 오는 말로 다룬다"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "1960년대까지는 흔히 볼 수 있었으나 현대식 신발에 밀려 현재는 잘 신지 않는다",
+      "scope": {
+       "who": "고무신",
+       "limit": "한국"
+      },
+      "certainty": "fact",
+      "causal": "문서: 현대식 신발에 밀려",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "1960년경부터 운동화의 대중화와 구두의 생활화로 선호가 낮아졌다",
+      "scope": {
+       "who": "고무신",
+       "limit": "1960년경 이후"
+      },
+      "certainty": "fact",
+      "causal": "문서: 운동화의 대중화 및 구두의 생활화로 선호도 저하",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://encykorea.aks.ac.kr/Article/E0003567",
+      "quote": "고무신을 최초로 신은 사람은 순종이었다"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B3%A0%EB%AC%B4%EC%8B%A0&action=raw",
+      "quote": "1960년대까지는 흔히 볼 수 있었으나 현대식 신발에 밀려 현재는 잘 신지 않는다"
+     },
+     {
+      "id": "S3",
+      "url": "https://encykorea.aks.ac.kr/Article/E0003567",
+      "quote": "1960년경부터 고무신의 단점을 보완하고"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "고무신",
+      "고무화",
+      "호모화",
+      "고무",
+      "호모"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "20세기 초 어느 해에 처음 만들었다는 새 연도"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6969,
+    "status": "written",
+    "explain": "고무신을 처음 신은 사람은 순종 황제였다고 전해집니다. 1960년대까지는 흔히 볼 수 있었지만, 운동화가 대중화되고 구두가 일상의 신발이 되면서 점차 덜 신게 됐습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "고무신을 처음 신은 사람은 순종 황제였다고 전해집니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "1960년대까지는 흔히 볼 수 있었지만, 운동화가 대중화되고 구두가 일상의 신발이 되면서 점차 덜 신게 됐습니다.",
+       "f": [
+        "F2",
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  }
+ ]
+}
