@@ -1,0 +1,2820 @@
+{
+ "rev": "r4",
+ "batch": "review-04-2",
+ "cards": [
+  {
+   "id": 6033,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6033,
+    "hash": "52d2025b78e0d60b",
+    "grade": 3,
+    "path": "생활·상식 > 반려동물·원예 > 고양이 품종",
+    "original": {
+     "question": "방수 겉털과 양털 같은 속털을 지녔으며, 조상이 바이킹 배의 쥐잡이였을 가능성이 큰 북유럽 고양이 품종은 무엇일까요?",
+     "answer": "노르웨이 숲 고양이",
+     "also": [
+      "노르웨이 숲",
+      "노르웨이 포레스트 캣"
+     ],
+     "hint": "깎아지른 바위벽을 타는 전설 속 요정 고양이 '스코그카트'와 연결해 보기도 합니다.",
+     "explain": "전쟁 중 거의 사라질 뻔했지만 애호가들의 노력으로 보존됐습니다. 1970년대에는 국제고양이연맹에 품종으로 등록됐습니다."
+    },
+    "answerScope": {
+     "kind": "고양이 품종",
+     "mustDistinguish": [
+      "메인쿤 — 북유럽이 아닌 다른 고향",
+      "시베리아 고양이 — 바이킹 배의 쥐잡이 이야기로 가름"
+     ],
+     "finalAnswers": [
+      "노르웨이 숲 고양이",
+      "노르웨이 숲",
+      "노르웨이 포레스트 캣",
+      "놀숲"
+     ]
+    },
+    "purpose": "이 답을 알면 추위에 적응한 장모 품종의 몸 생김새를 이해하거나 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "방수 겉털·속털, 바이킹 배의 쥐잡이 조상, 북유럽 품종"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "전쟁 중 거의 사라질 뻔한 일과 보존, 1970년대 국제 단체 등록"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "낯선 전설 이름은 답으로 이어지지 않음",
+      "direction": "F1의 귀 끝 털 모습과 F2의 발톱으로 바위를 오르는 장면",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "귀 끝에 스라소니 귀처럼 털 뭉치가 난다",
+      "scope": {
+       "who": "이 품종",
+       "limit": "품종 표준 설명"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "발톱이 아주 튼튼해 나무를 잘 타고 바위도 오를 수 있다",
+      "scope": {
+       "who": "이 품종",
+       "limit": "영문 위키 설명"
+      },
+      "certainty": "fact",
+      "causal": "튼튼한 발톱이 있어 잘 오른다",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "몸이 튼튼하고 평균 고양이보다 크며 꼬리가 북슬북슬하다",
+      "scope": {
+       "who": "이 품종",
+       "limit": "일반적 체형"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Norwegian_Forest_Cat&action=raw",
+      "quote": "end with a tuft of hair like the ears of the [[lynx]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Norwegian_Forest_Cat&action=raw",
+      "quote": "Since the cats have very strong claws, they are very good climbers, and can even climb rocks."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Norwegian_Forest_Cat&action=raw",
+      "quote": "The Norwegian Forest Cat is strongly built and larger than an average cat."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "노르웨이",
+      "숲",
+      "놀숲",
+      "포레스트"
+     ],
+     "paraphrase": [
+      "피오르 나라의 삼림",
+      "산림의 고양이",
+      "Skogkatt",
+      "스코그카트"
+     ],
+     "claims": [
+      "요정 전설을 사실처럼 말하기"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6033,
+    "status": "written",
+    "hint": "귀 끝에는 스라소니처럼 털 뭉치가 나 있습니다. 튼튼한 발톱으로 나무를 잘 타고 바위도 오를 수 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "귀 끝에는 스라소니처럼 털 뭉치가 나 있습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "튼튼한 발톱으로 나무를 잘 타고 바위도 오를 수 있습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 11536,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 11536,
+    "hash": "6ed545ba28c1f7eb",
+    "grade": 3,
+    "path": "생활·상식 > 브랜드·기업 > 기업 창업·역사",
+    "original": {
+     "question": "1990년대 후반 인터넷 기업 주가가 급등해 2000년 3월에 정점을 찍은 주식 시장의 거품을 무엇이라고 부를까요?",
+     "answer": "닷컴 버블",
+     "also": [
+      "닷컴 붐",
+      "IT 버블",
+      "아이티 버블"
+     ],
+     "hint": "2000년 1월 슈퍼볼 광고 61개 중 인터넷 기업 광고가 12개였습니다.",
+     "explain": "닷컴 버블이 꺼질 무렵 반려동물용품 판매업체 펫츠닷컴은 상장한 지 9개월 만에 문을 닫았습니다. 아마존과 이베이처럼 살아남아 뒤에 높은 수익을 올린 온라인 소매업체도 있었습니다."
+    },
+    "answerScope": {
+     "kind": "주식 시장 거품 이름",
+     "mustDistinguish": [
+      "닷컴 이전의 다른 투기 거품(일본 자산 거품 등) — 1990년대 말 인터넷 기업 주가로 가름"
+     ],
+     "finalAnswers": [
+      "닷컴 버블",
+      "닷컴 붐",
+      "IT 버블",
+      "아이티 버블",
+      "인터넷 버블"
+     ]
+    },
+    "purpose": "이 답을 알면 기술주 급등과 폭락을 이야기할 때 그 시기를 이해하거나 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "1990년대 후반 인터넷 기업 주가 급등, 2000년 3월 정점"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "펫츠닷컴의 빠른 폐업, 살아남은 아마존·이베이"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "광고 개수는 이름으로 데려가지 않음",
+      "direction": "F1의 기술주 중심 지수가 곤두박질친 장면으로(F2 정점 수치는 선택)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "미국 나스닥 종합지수는 정점에서 2002년 10월까지 78% 떨어져 거품 때 오른 몫을 모두 잃었다",
+      "scope": {
+       "who": "나스닥 종합지수",
+       "limit": "1995~2002년 미국"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "나스닥 종합지수는 2000년 3월 10일 5,048.62로 정점을 찍었다",
+      "scope": {
+       "who": "나스닥 종합지수",
+       "limit": "종가 기준"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Dot-com_bubble&action=raw",
+      "quote": "only to fall 78% from its peak by October 2002, giving up all its gains during the bubble."
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8B%B7%EC%BB%B4%20%EB%B2%84%EB%B8%94&action=raw",
+      "quote": "3월 10일에 5,048.62로 정점을 찍었다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "닷컴",
+      "버블",
+      "IT",
+      "아이티",
+      ".com"
+     ],
+     "paraphrase": [
+      "인터넷",
+      "웹 주소 끝",
+      "정보기술 거품"
+     ],
+     "claims": [
+      "거품의 원인을 한 가지로 단정"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 11536,
+    "status": "written",
+    "hint": "미국 나스닥 종합지수는 정점에서 78%나 떨어져, 거품 때 오른 몫을 2002년 10월까지 모두 잃었습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "미국 나스닥 종합지수는 정점에서 78%나 떨어져, 거품 때 오른 몫을 2002년 10월까지 모두 잃었습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 3082,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 3082,
+    "hash": "982b72add50c293c",
+    "grade": 1,
+    "path": "생활·상식 > 반려동물·원예 > 반려동물 관리",
+    "original": {
+     "question": "고양이가 털을 핥다가 삼킨 털이 위에서 뭉쳐, 커지면 토해 내기도 하는 덩어리는 무엇일까요?",
+     "answer": "헤어볼",
+     "also": [
+      "털뭉치",
+      "모구"
+     ],
+     "hint": "토끼에게도 생기지만, 토끼는 게워 내지 못해 특히 위험합니다.",
+     "explain": "소도 이런 털 덩어리가 생깁니다. 토하지 않기 때문에 대개 죽은 뒤 발견되며, 꽤 큰 경우도 있습니다."
+    },
+    "answerScope": {
+     "kind": "동물 위 속에 뭉친 털 덩어리",
+     "mustDistinguish": [
+      "위석 일반 — 털이 뭉친 것인지로 가름"
+     ],
+     "finalAnswers": [
+      "헤어볼",
+      "털뭉치",
+      "모구",
+      "위모구",
+      "모발위석"
+     ]
+    },
+    "purpose": "이 답을 알면 고양이가 토하는 덩어리를 볼 때 그 정체를 이해하거나 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "고양이가 핥아 삼킨 털이 위에서 뭉쳐 토하기도 함"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "소도 생기며 대개 죽은 뒤 발견, 큰 경우도"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "토끼 사실은 이름을 떠올리게 하지 않음",
+      "direction": "F1의 빗처럼 생긴 까슬한 혀 장면과 F2의 소시지 모양으로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "고양이 혀에는 뒤쪽을 향한 뻣뻣한 작은 가시 돌기가 있어 머리빗 같은 노릇을 한다",
+      "scope": {
+       "who": "고양이",
+       "limit": "집고양이"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "어떤 고양이(특히 장모종)는 가끔 2~3cm의 소시지 모양 덩어리를 게워 낸다",
+      "scope": {
+       "who": "일부 고양이, 특히 장모종",
+       "limit": "가끔"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Cat&action=raw",
+      "quote": "The papillae act like a hairbrush"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Cat&action=raw",
+      "quote": "occasionally regurgitate sausage-shaped {{cvt|2|–|3|cm|1}} long [[hairball]]s"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "헤어볼",
+      "털뭉치",
+      "모구",
+      "위석",
+      "hairball",
+      "볼"
+     ],
+     "paraphrase": [
+      "털 공",
+      "털 구슬",
+      "머리카락 덩어리"
+     ],
+     "claims": [
+      "빗질이 완전히 막아 준다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 3082,
+    "status": "written",
+    "hint": "고양이 혀에는 뒤쪽을 향한 뻣뻣한 작은 돌기가 있어 머리빗 같은 노릇을 합니다. 털이 긴 고양이 가운데는 가끔 2~3cm 길이의 소시지 모양으로 이것을 게워 내는 경우가 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "고양이 혀에는 뒤쪽을 향한 뻣뻣한 작은 돌기가 있어 머리빗 같은 노릇을 합니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "털이 긴 고양이 가운데는 가끔 2~3cm 길이의 소시지 모양으로 이것을 게워 내는 경우가 있습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 639,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 639,
+    "hash": "903b45ce843ab438",
+    "grade": 3,
+    "path": "생활·상식 > 반려동물·원예 > 고양이 품종",
+    "original": {
+     "question": "은빛이 도는 청회색 짧은 털과 에메랄드빛 눈을 가진 고양이로, 1860년대 아르한겔 제도에서 선원들이 영국으로 데려왔다고 여겨지는 품종은 무엇일까요?",
+     "answer": "러시안 블루",
+     "also": [
+      "러시아 블루"
+     ],
+     "hint": "1912년부터 다른 파란 고양이들과 구별되는 별도 심사 부문을 얻었습니다.",
+     "explain": "이 품종의 눈은 새끼 때 청회색이었다가 노란색을 거쳐 초록색으로 바뀝니다."
+    },
+    "answerScope": {
+     "kind": "고양이 품종",
+     "mustDistinguish": [
+      "샤르트뢰·코라트 — 에메랄드 눈·아르한겔 유래로 가름"
+     ],
+     "finalAnswers": [
+      "러시안 블루",
+      "러시아 블루",
+      "아크엔젤 블루",
+      "아칸젤 블루",
+      "포린 블루"
+     ]
+    },
+    "purpose": "이 답을 알면 푸른 회색 고양이 품종을 가릴 때 성격과 생김새를 이해하거나 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "은빛 청회색 짧은 털, 에메랄드 눈, 1860년대 아르한겔 선원이 영국으로"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "눈 색이 청회색→노랑→초록으로 바뀜"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "심사 부문 연혁은 이름으로 이어지지 않음",
+      "direction": "F1의 분홍보랏빛 발바닥과 F2의 조용한 성격 장면으로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "발바닥 젤리가 분홍 라벤더에서 연자주빛이다",
+      "scope": {
+       "who": "이 품종",
+       "limit": "다른 품종과 구별되는 특징으로 소개"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "조용한 편이고 낯선 사람에게는 조심스러워한다",
+      "scope": {
+       "who": "이 품종",
+       "limit": "일반적 성향"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "속털이 겉털만큼 길고 부드러운 이중모다",
+      "scope": {
+       "who": "이 품종",
+       "limit": "품종 설명"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Russian_Blue&action=raw",
+      "quote": "pinkish lavender to mauve paw pads"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Russian_Blue&action=raw",
+      "quote": "The Russian Blue is a quiet breed, they often appear reserved around strangers"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Russian_Blue&action=raw",
+      "quote": "being soft, downy and equal in length to the [[guard hair]]s"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "러시안",
+      "러시아",
+      "블루",
+      "아크엔젤",
+      "아칸젤",
+      "포린",
+      "Blue"
+     ],
+     "paraphrase": [
+      "파란",
+      "푸른 고양이",
+      "외국의 파랑"
+     ],
+     "claims": [
+      "황실 교육 이야기",
+      "1912년 이전 유래 단정"
+     ]
+    },
+    "short": [
+     "이름(나라+색)을 직접 잇는 단서는 없음 — 특징 단서뿐"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 639,
+    "status": "written",
+    "hint": "조용한 편이고 낯선 사람 앞에서는 조심스러워하는 고양이로 알려져 있습니다. 발바닥 젤리는 분홍빛이 도는 연보라색입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "조용한 편이고 낯선 사람 앞에서는 조심스러워하는 고양이로 알려져 있습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "발바닥 젤리는 분홍빛이 도는 연보라색입니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 5555,
+   "newIs": {
+    "hint": "X",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5555,
+    "hash": "dfdb3fe18eda40d1",
+    "grade": 1,
+    "path": "생활·상식 > 반려동물·원예 > 화초·원예",
+    "original": {
+     "question": "턱처럼 벌어진 두 쪽 잎이 덫처럼 맞물려 벌레를 가두고 소화하는 식충식물은 무엇일까요?",
+     "answer": "파리지옥",
+     "also": [
+      "파리지옥풀"
+     ],
+     "hint": "미국 남·북캐롤라이나 해안 습지의 좁은 지역에 자생합니다.",
+     "explain": "감각모가 20초 안에 잇달아 건드려지면 잎이 닫힙니다. 닫힌 뒤에도 자극이 이어지는지를 다섯 번까지 셉니다."
+    },
+    "answerScope": {
+     "kind": "식충식물 이름",
+     "mustDistinguish": [
+      "끈끈이주걱·벌레잡이통풀 — 두 쪽 잎이 덫처럼 닫히는 방식으로 가름"
+     ],
+     "finalAnswers": [
+      "파리지옥",
+      "파리지옥풀"
+     ]
+    },
+    "purpose": "이 답을 알면 잎이 닫히는 식충식물의 사냥을 이해하거나 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "턱처럼 벌어진 두 쪽 잎이 덫처럼 맞물려 벌레를 가두고 소화"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "자생지는 답으로 이어지지 않음",
+      "direction": "F1의 잎 가장자리 빗살 같은 털과 F2의 붉은 안쪽 면 모습으로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "",
+      "why": "세고 난 뒤 무엇이 일어나는지 빠짐",
+      "direction": "감각모 두 번(F3)과 그 뒤 다섯 번 자극에 소화효소(F4)를 잇되 끊김 없이",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "잎 두 쪽의 가장자리에 뻣뻣한 털 모양 돌기가 늘어서 닫히면 서로 맞물린다",
+      "scope": {
+       "who": "덫 잎",
+       "limit": "큰 먹이를 가두는 역할"
+      },
+      "certainty": "fact",
+      "causal": "맞물려 큰 먹이가 달아나지 못하게 한다",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "잎 안쪽 윗면에는 붉은 색소가 있다",
+      "scope": {
+       "who": "덫 잎",
+       "limit": "윗면"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "감각모를 약 20초 안에 두 번 건드리면 잎이 닫힌다",
+      "scope": {
+       "who": "덫 잎",
+       "limit": "약 20초"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "닫힌 뒤 자극을 다섯 번까지 세면 소화효소를 만들기 시작한다",
+      "scope": {
+       "who": "닫힌 덫",
+       "limit": "다섯 번 자극"
+      },
+      "certainty": "fact",
+      "causal": "살아 있는 먹이를 잡았는지 확인해 에너지를 낭비하지 않는다",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Venus_flytrap&action=raw",
+      "quote": "fringed by stiff hair-like protrusions or [[cilium|cilia]], which mesh together and prevent large prey from escaping."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Venus_flytrap&action=raw",
+      "quote": "The upper surface of these lobes contains red [[anthocyanin]] pigments"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Venus_flytrap&action=raw",
+      "quote": "if a second hair is contacted within (approximately) twenty seconds"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Venus_flytrap&action=raw",
+      "quote": "counts]] additional stimulations of the trigger hairs, to five total, to start the production of digesting enzymes."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "파리",
+      "지옥",
+      "flytrap"
+     ],
+     "paraphrase": [
+      "날벌레의 저승",
+      "곤충 감옥"
+     ],
+     "claims": [
+      "다섯 번이 총 자극 횟수인지 닫힌 뒤 추가 횟수인지 새로 단정하지 말 것(문서마다 표현이 다름)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5555,
+    "status": "written",
+    "hint": "잎 가장자리에는 뻣뻣한 털 같은 돌기가 빗살처럼 늘어서 있고, 안쪽 면은 붉은빛을 띱니다.",
+    "explain": "감각모라는 털을 약 20초 안에 두 번 건드리면 잎이 닫힙니다. 닫힌 뒤 자극을 다섯 번까지 세면 소화효소를 만들기 시작합니다. 살아 있는 먹이를 잡았는지 확인해 에너지를 낭비하지 않는 것입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "잎 가장자리에는 뻣뻣한 털 같은 돌기가 빗살처럼 늘어서 있고, 안쪽 면은 붉은빛을 띱니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "감각모라는 털을 약 20초 안에 두 번 건드리면 잎이 닫힙니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "닫힌 뒤 자극을 다섯 번까지 세면 소화효소를 만들기 시작합니다.",
+       "f": [
+        "F4"
+       ]
+      },
+      {
+       "s": "살아 있는 먹이를 잡았는지 확인해 에너지를 낭비하지 않는 것입니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 6379,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6379,
+    "hash": "f2ea8565fe52d86a",
+    "grade": 2,
+    "path": "생활·상식 > 반려동물·원예 > 반려동물 관리",
+    "original": {
+     "question": "과카몰레의 바탕 재료이며, 잘 익은 과육이 매끄럽고 버터 같은 황록색인 과일은 무엇일까요?",
+     "answer": "아보카도",
+     "also": [],
+     "hint": "씨에서 과육으로 스며드는 퍼신이라는 성분을 품고 있습니다.",
+     "explain": "퍼신은 사람에게는 낮은 농도에서 대체로 해가 없다고 여겨지지만, 새는 특히 민감해 많이 먹으면 급성 호흡 증후군으로 죽을 수 있습니다."
+    },
+    "answerScope": {
+     "kind": "과일",
+     "mustDistinguish": [
+      "망고 — 씨 모양·껍질·과육 빛으로 가름"
+     ],
+     "finalAnswers": [
+      "아보카도",
+      "악어배"
+     ]
+    },
+    "purpose": "이 답을 알면 과카몰레나 샐러드 재료를 고를 때 그 과일을 이해하거나 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "과카몰레의 바탕, 매끄럽고 버터 같은 황록색 과육"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "퍼신이 새에게 특히 위험"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "낯선 성분 이름은 과일을 떠올리게 하지 않음",
+      "direction": "F1의 가운데 커다란 씨 하나와 F2의 캘리포니아롤 속 재료로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "가운데에 5~6.4cm 길이의 커다란 씨가 하나 들어 있다",
+      "scope": {
+       "who": "이 과일",
+       "limit": "품종에 따라 다름"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "캘리포니아롤의 주재료 가운데 하나다",
+      "scope": {
+       "who": "이 과일",
+       "limit": "김초밥류"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "익으면 껍질이 녹색·갈색·보라·검정 등 품종마다 다르다",
+      "scope": {
+       "who": "품종별",
+       "limit": "익었을 때"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Avocado&action=raw",
+      "quote": "has a large central [[seed]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Avocado&action=raw",
+      "quote": "is a key ingredient in [[California roll]]s"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Avocado&action=raw",
+      "quote": "avocados have green, brown, purplish, or black skin"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "아보카도",
+      "악어배",
+      "악어",
+      "avocado"
+     ],
+     "paraphrase": [
+      "숲속의 버터",
+      "버터 과일",
+      "파충류 배"
+     ],
+     "claims": [
+      "영양 효능 과장"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6379,
+    "status": "written",
+    "hint": "반으로 가르면 한가운데에 커다란 씨가 하나 들어 있습니다. 캘리포니아롤의 주재료 가운데 하나이기도 합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "반으로 가르면 한가운데에 커다란 씨가 하나 들어 있습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "캘리포니아롤의 주재료 가운데 하나이기도 합니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 9158,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9158,
+    "hash": "2cc1df060c33bf49",
+    "grade": 2,
+    "path": "생활·상식 > 브랜드·기업 > 로고·상징",
+    "original": {
+     "question": "일본의 산엑스에서 만든 곰 캐릭터로 몸을 늘어뜨리고 쉬는 모습이 특징인 것은 무엇일까요?",
+     "answer": "리락쿠마",
+     "also": [
+      "Rilakkuma"
+     ],
+     "hint": "등에 지퍼가 있어서 겉으로 보이는 모습이 입고 있는 옷임을 알 수 있습니다.",
+     "explain": "디자이너 콘도 아키는 일이 바빠서 그저 편히 쉬는 개의 삶을 부러워했습니다. 그렇게 태어난 캐릭터의 이름에는 영어로 ‘쉬다’를 뜻하는 ‘릴랙스’와 일본어로 ‘곰’을 뜻하는 ‘쿠마’가 들어갔습니다."
+    },
+    "answerScope": {
+     "kind": "일본 곰 캐릭터",
+     "mustDistinguish": [
+      "코리락쿠마(작은 흰 곰) — 큰 주인공인지로 가름"
+     ],
+     "finalAnswers": [
+      "리락쿠마",
+      "Rilakkuma"
+     ]
+    },
+    "purpose": "이 답을 알면 산엑스 캐릭터를 알아볼 때 설정을 이해하거나 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "산엑스의 곰, 늘어져 쉬는 모습"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "디자이너 콘도 아키의 사연, 릴랙스+쿠마 이름 유래"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "지퍼는 아는 사람만 아는 설정",
+      "direction": "F1의 사무직 여성 집에 어느 날 나타나 얹혀사는 장면과 F2의 노란 새 친구로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "설정상 어느 날 카오루라는 사무직 여성의 집에 불쑥 나타났다",
+      "scope": {
+       "who": "이 캐릭터",
+       "limit": "그 설정집의 이야기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "카오루가 기르는 노란 새 키이로이토리가 함께 나온다",
+      "scope": {
+       "who": "이 캐릭터 시리즈",
+       "limit": "2003년 설정집부터"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Rilakkuma&action=raw",
+      "quote": "he appears one day in the apartment of a female office worker named Kaoru"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Rilakkuma&action=raw",
+      "quote": "Kaoru's pet yellow bird introduced"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "리락",
+      "쿠마",
+      "Rilakkuma",
+      "릴랙스",
+      "relax"
+     ],
+     "paraphrase": [
+      "느긋한 곰",
+      "쉬는 곰"
+     ],
+     "claims": [
+      "영상 제목에 답 이름이 들어가므로 제목 언급 불가"
+     ]
+    },
+    "short": [
+     "oneSided — 원문 지퍼 설정도 멀쩡할 수 있음"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9158,
+    "status": "written",
+    "hint": "사무직으로 일하는 여성의 집에 어느 날 불쑥 나타났다는 설정입니다. 그 여성이 기르는 노란 새도 함께 나옵니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "사무직으로 일하는 여성의 집에 어느 날 불쑥 나타났다는 설정입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "그 여성이 기르는 노란 새도 함께 나옵니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 1500,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1500,
+    "hash": "cff412ce32b3a76d",
+    "grade": 2,
+    "path": "생활·상식 > 브랜드·기업 > 로고·상징",
+    "original": {
+     "question": "신화 속 세이렌을 로고로 삼아, 갈색 그림에서 녹색 바탕의 얼굴로 바뀌어 온 커피 회사는 어디일까요?",
+     "answer": "스타벅스",
+     "also": [
+      "스타벅스 커피",
+      "Starbucks",
+      "스벅"
+     ],
+     "hint": "한국에서는 '별다방'이라는 애칭으로도 부릅니다.",
+     "explain": "2014년 5월 한국에서 모바일 주문 서비스 '사이렌 오더'를 내놓았습니다."
+    },
+    "answerScope": {
+     "kind": "커피 회사",
+     "mustDistinguish": [
+      "다른 커피 체인 — 세이렌 로고로 가름"
+     ],
+     "finalAnswers": [
+      "스타벅스",
+      "스타벅스 커피",
+      "Starbucks",
+      "스벅"
+     ]
+    },
+    "purpose": "이 답을 알면 로고와 이름의 유래를 이야기할 때 회사를 이해하거나 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "세이렌 로고, 갈색 그림에서 녹색 얼굴로 바뀜"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "2014년 5월 한국의 사이렌 오더"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "leak",
+      "text": "",
+      "why": "별다방은 번역으로 답을 만듦",
+      "direction": "F1의 소설 모비 딕의 일등 항해사 이름에서 따왔다는 길과 F2의 시애틀 시장",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "회사 이름은 창업자들이 소설 모비 딕의 일등 항해사 이름을 떠올린 데서 나왔다",
+      "scope": {
+       "who": "창업자들",
+       "limit": "이름 짓는 과정"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "1971년 시애틀 파이크 플레이스 시장에서 원두 도매로 시작했다",
+      "scope": {
+       "who": "이 회사",
+       "limit": "창업 시점"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Starbucks&action=raw",
+      "quote": "the name of the [[chief mate]] in the book ''[[Moby-Dick]].''"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Starbucks&action=raw",
+      "quote": "Seattle's [[Pike Place Market]] initially as a [[coffee bean]] wholesaler."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "스타벅",
+      "Starbucks",
+      "스벅",
+      "별",
+      "다방"
+     ],
+     "paraphrase": [
+      "별다방",
+      "별 커피",
+      "star"
+     ],
+     "claims": [
+      "소설 내용이 커피와 직접 관련 있다(창업자는 우연이라고 함)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1500,
+    "status": "written",
+    "hint": "회사 이름은 소설 《모비 딕》에 나오는 일등 항해사의 이름에서 나왔습니다. 1971년 미국 시애틀의 파이크 플레이스 시장에서 원두 도매로 시작했습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "회사 이름은 소설 《모비 딕》에 나오는 일등 항해사의 이름에서 나왔습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "1971년 미국 시애틀의 파이크 플레이스 시장에서 원두 도매로 시작했습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 10300,
+   "newIs": {
+    "hint": "X",
+    "question": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 10300,
+    "hash": "aeb851625e87e03d",
+    "grade": 3,
+    "path": "생활·상식 > 브랜드·기업 > 로고·상징",
+    "original": {
+     "question": "2022년까지 쓰인 포장의 마터호른 실루엣에 베른의 상징인 곰이 숨어 있던 초콜릿은 무엇일까요?",
+     "answer": "토블론",
+     "also": [
+      "토블러론",
+      "토블레로네",
+      "Toblerone"
+     ],
+     "hint": "이 제품을 만든 회사의 초콜릿 공장은 1899년에 세워졌습니다.",
+     "explain": "토블론이라는 이름은 토블러라는 성과 누가의 한 종류를 뜻하는 이탈리아어 ‘토로네’를 합쳐 만들었습니다."
+    },
+    "answerScope": {
+     "kind": "초콜릿 제품 이름",
+     "mustDistinguish": [
+      "다른 스위스 초콜릿 — 삼각 막대·숨은 곰으로 가름"
+     ],
+     "finalAnswers": [
+      "토블론",
+      "토블러론",
+      "토블레로네",
+      "Toblerone",
+      "토블러로네"
+     ]
+    },
+    "purpose": "이 답을 알면 포장 그림에 담긴 지역 상징을 이해하거나 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "question"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "question"
+    ],
+    "locked": [
+     {
+      "field": "explain",
+      "keepsWhat": "이름은 토블러 성+누가(토로네) 합성"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "사실",
+      "text": "",
+      "why": "2022년까지는 틀림(2023년 3월에도 마터호른 포장)",
+      "direction": "F1에 따라 연도를 못 박지 않거나 2023년까지도 있었다고. 곰은 F2",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "공장 설립 해는 이름으로 이어지지 않음",
+      "direction": "F3의 산봉우리처럼 이어진 삼각 모양을 톡톡 떼어 먹는 형태와 F4의 재료로",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "2023년 3월에도 포장에 마터호른 그림이 있었고 곧 빠질 예정이었다(슬로바키아 생산은 그해 7월부터)",
+      "scope": {
+       "who": "이 제품 포장",
+       "limit": "2023년 3월 시점"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "core",
+      "text": "마터호른 그림 그늘 속에는 베른을 기리는 곰이 숨어 있다",
+      "scope": {
+       "who": "이 제품 포장",
+       "limit": "자세히 보아야 보임"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "삼각기둥이 줄줄이 이어진 모양이 이 제품의 특징이다",
+      "scope": {
+       "who": "이 제품 막대",
+       "limit": "모양"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "hint",
+      "text": "원래 조리법은 흰 누가·아몬드·꿀을 넣은 밀크초콜릿이다",
+      "scope": {
+       "who": "이 제품",
+       "limit": "1908년 조리법"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.npr.org/2023/03/06/1161259572/toblerone-matterhorn-packaging-swissness",
+      "quote": "But they will soon be losing their most famous one: the image of the Matterhorn prominently displayed on their packaging."
+     },
+     {
+      "id": "S2",
+      "url": "https://www.npr.org/2023/03/06/1161259572/toblerone-matterhorn-packaging-swissness",
+      "quote": "which you can see if you look closely at the shadows of the Matterhorn"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Toblerone&action=raw",
+      "quote": "known for its distinctive shape as a series of joined [[triangular prism]]s"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Toblerone&action=raw",
+      "quote": "consisting of milk chocolate including white [[nougat]], [[almonds]], and [[honey]]."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "토블",
+      "Toblerone",
+      "토블레"
+     ],
+     "paraphrase": [
+      "토블러 집안의",
+      "창업자 성"
+     ],
+     "claims": [
+      "2022년까지만 마터호른",
+      "삼각 모양이 마터호른에서 왔다고 단정(설이 여럿)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 10300,
+    "status": "written",
+    "question": "포장에 그려진 마터호른산의 그늘 속에, 베른을 기리는 곰이 숨어 있던 초콜릿은 무엇일까요?",
+    "hint": "삼각기둥이 줄줄이 이어진 막대 모양입니다. 원래 조리법에서는 밀크초콜릿에 꿀과 아몬드 등을 넣었습니다.",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "포장에 그려진 마터호른산의 그늘 속에, 베른을 기리는 곰이 숨어 있던 초콜릿은 무엇일까요?",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ],
+     "hint": [
+      {
+       "s": "삼각기둥이 줄줄이 이어진 막대 모양입니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "원래 조리법에서는 밀크초콜릿에 꿀과 아몬드 등을 넣었습니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ]
+  },
+  {
+   "id": 5096,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5096,
+    "hash": "37b4a369fe2f49bd",
+    "grade": 3,
+    "path": "생활·상식 > 반려동물·원예 > 화초·원예",
+    "original": {
+     "question": "1947년 엘윈 미더가 도봉산 털개회나무 씨앗을 미국으로 가져가 개량한 관상수입니다. 자료 정리를 돕던 한국인 타이피스트의 성을 따 이름 붙인 품종은 무엇일까요?",
+     "answer": "미스김 라일락",
+     "also": [
+      "미스 킴 라일락",
+      "미스 킴"
+     ],
+     "hint": "진보라색 봉오리가 연보라색을 거쳐 하얗게 피어납니다.",
+     "explain": "미국에서 개량된 뒤 1970년대 한국에 다시 들어와 관상수로 심기 시작했습니다."
+    },
+    "answerScope": {
+     "kind": "개량 관상수 품종",
+     "mustDistinguish": [
+      "수수꽃다리·서양 라일락 — 도봉산 털개회나무 개량·성으로 가름"
+     ],
+     "finalAnswers": [
+      "미스김 라일락",
+      "미스 킴 라일락",
+      "미스 킴",
+      "미스김"
+     ]
+    },
+    "purpose": "이 답을 알면 한국 식물이 해외에서 개량된 사례를 이해하거나 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "1947년 도봉산 털개회나무 씨앗, 타이피스트 성을 딴 이름"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1970년대 한국 재수입"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "",
+      "why": "색 변화는 여러 꽃에 맞음",
+      "direction": "F1의 아담하고 빽빽한 생김새·F2의 진한 향·F3의 가을 자줏빛 단풍을 골라",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "키가 아담하고 줄기가 여럿 빽빽하게 자라는 떨기나무다",
+      "scope": {
+       "who": "이 품종",
+       "limit": "수목원 설명"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "매혹적인 향을 낸다",
+      "scope": {
+       "who": "이 품종",
+       "limit": "일반"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "가을에는 잎이 자줏빛을 띠는 붉은색으로 물든다",
+      "scope": {
+       "who": "이 품종",
+       "limit": "원예 설명"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.ndsu.edu/campus-arboretum/miss-kim-dwarf-korean-lilac",
+      "quote": "Dense, compact, multi-stemmed."
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%AF%B8%EC%8A%A4%EA%B9%80%EB%9D%BC%EC%9D%BC%EB%9D%BD&action=raw",
+      "quote": "매혹적인 향을 낸다"
+     },
+     {
+      "id": "S3",
+      "url": "https://www.ndsu.edu/campus-arboretum/miss-kim-dwarf-korean-lilac",
+      "quote": "Foliage turns burgundy to red-purple in the fall."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "미스",
+      "김",
+      "라일락",
+      "Kim",
+      "Lilac",
+      "킴"
+     ],
+     "paraphrase": [
+      "아가씨 성씨",
+      "한국 아가씨"
+     ],
+     "claims": [
+      "로열티를 내고 다시 사 온다(확인 안 함)",
+      "키 6m(문서마다 다름)"
+     ]
+    },
+    "short": [
+     "oneSided — 원문의 꽃 색 변화도 함께 남길 수 있음"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5096,
+    "status": "written",
+    "hint": "키가 아담하고 여러 줄기가 빽빽하게 자라는 떨기나무로, 매혹적인 향을 냅니다. 가을에는 잎이 자줏빛 도는 붉은색으로 물듭니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "키가 아담하고 여러 줄기가 빽빽하게 자라는 떨기나무로, 매혹적인 향을 냅니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      },
+      {
+       "s": "가을에는 잎이 자줏빛 도는 붉은색으로 물듭니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 9964,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9964,
+    "hash": "1cf1e2f919d44596",
+    "grade": 2,
+    "path": "생활·상식 > 브랜드·기업 > 로고·상징",
+    "original": {
+     "question": "로고에 머리를 양쪽으로 묶은 빨간 머리 소녀가 그려진 브랜드는 무엇일까요?",
+     "answer": "웬디스",
+     "also": [
+      "Wendy's",
+      "웬디스 햄버거",
+      "웬디즈"
+     ],
+     "hint": "로고 속 소녀는 창업자 데이브 토머스의 딸 멜린다를 본뜬 것입니다.",
+     "explain": "웬디스의 로고 속 소녀 옷깃에서 영어로 ‘엄마’를 뜻하는 ‘mom’이 보인다는 이야기가 언론에 퍼졌습니다. 회사는 로고에 그런 글자가 보인다면 의도한 게 아니라고 답했습니다."
+    },
+    "answerScope": {
+     "kind": "패스트푸드 브랜드",
+     "mustDistinguish": [
+      "다른 햄버거 체인 — 양갈래 빨간 머리 소녀 로고로 가름"
+     ],
+     "finalAnswers": [
+      "웬디스",
+      "Wendy's",
+      "웬디스 햄버거",
+      "웬디즈"
+     ]
+    },
+    "purpose": "이 답을 알면 버거 브랜드의 특징을 이해하거나 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "로고의 양갈래 빨간 머리 소녀"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "옷깃의 mom 이야기와 회사 답"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "창업자·딸 이름은 상표로 이어지지 않음",
+      "direction": "F1의 네모난 패티가 빵 밖으로 삐죽 나온 모습과 F2의 디저트",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "네모난 패티를 둥근 빵에 넣어 모서리가 밖으로 삐져나오게 판다",
+      "scope": {
+       "who": "이 체인의 햄버거",
+       "limit": "창업 때부터의 방식"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "초콜릿·바닐라 아이스크림을 섞은 걸쭉한 디저트 프로스티를 판다",
+      "scope": {
+       "who": "이 체인",
+       "limit": "대표 메뉴"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Wendy's&action=raw",
+      "quote": "selling square patties with corners that stuck out of the circular bun"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Wendy's&action=raw",
+      "quote": "Frosty]] dessert – a frozen dairy dessert created by Thomas at his first restaurant"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "웬디",
+      "Wendy",
+      "Wendy's"
+     ],
+     "paraphrase": [
+      "창업자의 딸 별명"
+     ],
+     "claims": [
+      "mom 글자는 의도였다",
+      "네모난 까닭을 회사 공식 입장처럼"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9964,
+    "status": "written",
+    "hint": "둥근 빵에 네모난 패티를 넣어 모서리가 밖으로 삐져나온 햄버거를 팝니다. 초콜릿과 바닐라 아이스크림을 섞은 걸쭉한 디저트 ‘프로스티’도 대표 메뉴입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "둥근 빵에 네모난 패티를 넣어 모서리가 밖으로 삐져나온 햄버거를 팝니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "초콜릿과 바닐라 아이스크림을 섞은 걸쭉한 디저트 ‘프로스티’도 대표 메뉴입니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 4371,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 4371,
+    "hash": "86d82d3e86e1ca45",
+    "grade": 2,
+    "path": "생활·상식 > 술·음료 > 전통주",
+    "original": {
+     "question": "곡물을 발효해 증류하거나 에탄올을 물로 희석해 만들며, 개성에서는 '아락주'라고도 부른 술은 무엇일까요?",
+     "answer": "소주",
+     "also": [],
+     "hint": "전통적인 증류식은 술을 한 방울씩 모아 '노주'나 '한주'라고도 불렀습니다.",
+     "explain": "중국 문헌에는 옛 이름이 아랍어로 증류나 땀을 가리키는 '아라크'에서 왔다고 기록돼 있습니다."
+    },
+    "answerScope": {
+     "kind": "술 이름",
+     "mustDistinguish": [
+      "증류주 일반·아라크(외국 술) — 곡물 증류 또는 에탄올 희석, 개성 아락주로 가름"
+     ],
+     "finalAnswers": [
+      "소주"
+     ]
+    },
+    "purpose": "이 답을 알면 한국 술의 두 가지 제법을 이해하거나 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "곡물 발효 증류 또는 에탄올 희석, 개성 아락주"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "아랍어 아라크 유래 기록"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "옛 이름은 새 장면이 아님",
+      "direction": "F1의 초록색 작은 병 장면으로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "1994년 한 업체가 360ml 초록색 병을 쓰기 시작해 크게 성공하자 다른 상표들도 따라 썼다",
+      "scope": {
+       "who": "한국의 이 술 상표들",
+       "limit": "1994년 이후"
+      },
+      "certainty": "fact",
+      "causal": "초록 병이 성공해 다른 상표들도 따라 썼다",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "오늘날 시중 제품 대부분은 희석식이다",
+      "scope": {
+       "who": "시판 제품",
+       "limit": "오늘날"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Soju&action=raw",
+      "quote": "started using green 360ml bottles"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%86%8C%EC%A3%BC&action=raw",
+      "quote": "시중에 파는 거의 대부분의"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "소주",
+      "soju"
+     ],
+     "paraphrase": [
+      "불태운 술",
+      "타는 술",
+      "燒酒"
+     ],
+     "claims": [
+      "1인당 소비량 순위"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 4371,
+    "status": "written",
+    "hint": "한국에서는 여러 상표가 초록색 병에 담아 팝니다. 1994년 한 업체의 360ml 초록 병이 크게 성공하자 다른 상표들도 따라 썼습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "한국에서는 여러 상표가 초록색 병에 담아 팝니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "1994년 한 업체의 360ml 초록 병이 크게 성공하자 다른 상표들도 따라 썼습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 11035,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 11035,
+    "hash": "c0401e09913c068e",
+    "grade": 3,
+    "path": "생활·상식 > 술·음료 > 전통주",
+    "original": {
+     "question": "소주를 고아내는 데 쓰던 전통 증류기를 무엇이라고 할까요?",
+     "answer": "소줏고리",
+     "also": [
+      "소주고리",
+      "고소리",
+      "소주고수리"
+     ],
+     "hint": "허리가 잘록한 눈사람처럼 생긴 그릇입니다.",
+     "explain": "소줏고리 위에 찬물을 부으면 증류된 술이 대롱을 따라 흘러내립니다. 정약용은 전국의 소줏고리를 거둬 술을 만들지 못하게 하자고 건의했다는 칼럼도 있습니다. 식량난을 막자는 취지였습니다."
+    },
+    "answerScope": {
+     "kind": "전통 증류 도구",
+     "mustDistinguish": [
+      "증류기 일반·소주 제조 장치 다른 것 — 옹기 두 짝 눈사람 모양 고리로 가름"
+     ],
+     "finalAnswers": [
+      "소줏고리",
+      "소주고리",
+      "고소리",
+      "소주고수리"
+     ]
+    },
+    "purpose": "이 답을 알면 전통 소주를 내리는 원리를 이해하거나 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "소주를 고아내던 전통 증류기"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "허리 잘록한 눈사람 모양 그릇"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "",
+      "why": "정약용 곁가지가 원리보다 길고 주어·서술어가 어긋남",
+      "direction": "F1~F2의 끓여 올린 증기가 위 찬물 그릇에 닿아 방울져 주둥이로 나오는 순서를 앞에, 정약용(F3)은 한 문장 이하",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "아래 가마솥에 술을 담아 불을 때면 증발해, 위짝 위에 올린 찬물 그릇에 닿아 식어 액체가 된다",
+      "scope": {
+       "who": "전통 증류",
+       "limit": "원리"
+      },
+      "certainty": "fact",
+      "causal": "찬물에 닿으면 온도가 내려가 액화된다",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "만들어진 술은 주둥이를 통해 나온다",
+      "scope": {
+       "who": "이 도구",
+       "limit": "일반"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "정약용은 전국의 이 도구를 거둬 술을 못 만들게 해야 식량난을 막는다고 상소할 정도였다고 한 신문 글이 전한다",
+      "scope": {
+       "who": "정약용",
+       "limit": "신문 칼럼의 서술"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%86%8C%EC%A4%8F%EA%B3%A0%EB%A6%AC&action=raw",
+      "quote": "가마솥을 아궁이로 데워 가열하면 가마솥에 들어 있는 양조주가 증발하고"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%86%8C%EC%A4%8F%EA%B3%A0%EB%A6%AC&action=raw",
+      "quote": "만들어진 소주는 소줏고리의 주둥이를 통해 나온다."
+     },
+     {
+      "id": "S3",
+      "url": "https://www.segye.com/newsView/20220128509092",
+      "quote": "다산 정약용은 전국의 소줏고리를 거두어서 소주를 못 만들게 해야 식량난을 예방할 수 있다고 상소를 올릴 정도였다."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "소줏고리",
+      "소주고리",
+      "고소리",
+      "고수리"
+     ],
+     "paraphrase": [
+      "술 고는 고리"
+     ],
+     "claims": [
+      "정약용의 상소 원문을 직접 확인했다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 11035,
+    "status": "written",
+    "explain": "가마솥에 술을 담고 불을 때면 술이 증발해 올라갑니다. 이 증기는 소줏고리 위에 올린 찬물 그릇에 닿으면 식어서 다시 액체가 되고, 이렇게 만들어진 술이 주둥이로 흘러나옵니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "가마솥에 술을 담고 불을 때면 술이 증발해 올라갑니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "이 증기는 소줏고리 위에 올린 찬물 그릇에 닿으면 식어서 다시 액체가 되고, 이렇게 만들어진 술이 주둥이로 흘러나옵니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 7241,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 7241,
+    "hash": "cf8b4fc3f54d8898",
+    "grade": 3,
+    "path": "생활·상식 > 술·음료 > 전통주",
+    "original": {
+     "question": "전남의 섬 고을에서 빚으며, 증류할 때 지초 뿌리를 통과시켜 붉은빛을 내는 전통주는 무엇일까요?",
+     "answer": "진도 홍주",
+     "also": [
+      "홍주"
+     ],
+     "hint": "조선 시대 진상품이었으며, 알코올 도수는 40~45%입니다.",
+     "explain": "보관하는 동안 자홍색이 검붉게 바뀝니다. 바닥에 가라앉는 찌꺼기는 지초입니다."
+    },
+    "answerScope": {
+     "kind": "지역 전통주",
+     "mustDistinguish": [
+      "안동소주·감홍로 등 다른 전통 증류주 — 지초 통과와 전남 섬으로 가름"
+     ],
+     "finalAnswers": [
+      "진도 홍주",
+      "홍주",
+      "지초주"
+     ]
+    },
+    "purpose": "이 답을 알면 지역 전통주의 색과 제법을 이해하거나 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "전남 섬 고을, 지초 뿌리를 통과시켜 붉은빛"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "보관 중 색이 검붉게 변함, 바닥의 지초 찌꺼기"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "",
+      "why": "진상품·도수는 다른 술에도 맞음",
+      "direction": "F1의 바다가 갈라지는 ‘모세의 기적’ 고장이라는 길로(F2 방울 장면은 보조)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 섬에는 회동마을과 모도 사이 바다가 갈라지는 ‘한국판 모세의 기적’이 펼쳐진다",
+      "scope": {
+       "who": "빚는 고장의 섬",
+       "limit": "썰물 때 특정 날짜"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "증류한 술이 방울져 떨어지며 단지에 받쳐 둔 뿌리를 지난다",
+      "scope": {
+       "who": "빚는 과정",
+       "limit": "전통 제법"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://m.go.seoul.co.kr/news/2025/03/20/20250320024001",
+      "quote": "의신면 모도 사이 약 2㎞ 바다가 30~40m 폭으로 갈라진다."
+     },
+     {
+      "id": "S2",
+      "url": "https://jindo.grandculture.net/jindo/toc/GC00501501",
+      "quote": "술방울이 떨어져 내리면서 술단지에 받쳐둔 지초를 통과하는 과정에서"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "진도",
+      "홍주",
+      "지초",
+      "홍"
+     ],
+     "paraphrase": [
+      "붉은 술",
+      "진돗개의 고장",
+      "진도아리랑",
+      "빨간 술"
+     ],
+     "claims": [
+      "고려 때 처음 빚었다(설)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 7241,
+    "status": "written",
+    "hint": "이 술을 빚는 섬에서는 특정한 날 썰물 때 바다가 갈라지는 ‘한국판 모세의 기적’이 펼쳐집니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "이 술을 빚는 섬에서는 특정한 날 썰물 때 바다가 갈라지는 ‘한국판 모세의 기적’이 펼쳐집니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 2844,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2844,
+    "hash": "18e1b4f6f5fd5174",
+    "grade": 2,
+    "path": "생활·상식 > 술·음료 > 전통주",
+    "original": {
+     "question": "밀 등 곡류를 띄워 곰팡이를 번식시켜 만들며, 전통적으로 술을 빚을 때 쓰는 발효제는 무엇일까요?",
+     "answer": "누룩",
+     "also": [],
+     "hint": "밀뿐 아니라 쌀 같은 다른 곡물로 만들기도 합니다.",
+     "explain": "만드는 형태에 따라 곡물을 가루 내 뭉친 병국과, 낟알이나 곡분을 쓰는 산국으로 나뉩니다."
+    },
+    "answerScope": {
+     "kind": "술 발효제",
+     "mustDistinguish": [
+      "메주(장 발효) · 효모 — 곡류를 띄워 술에 쓰는 것으로 가름"
+     ],
+     "finalAnswers": [
+      "누룩",
+      "곡자"
+     ]
+    },
+    "purpose": "이 답을 알면 전통주를 빚을 때 쓰는 재료를 이해하거나 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "밀 등 곡류를 띄워 곰팡이를 번식시켜 술 빚는 발효제"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "병국과 산국"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "",
+      "why": "질문의 곡류를 되풀이",
+      "direction": "F1의 통밀을 보자기에 싸 발로 밟아 둥글게 만드는 모습으로",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "예전에는 통밀 반죽을 보자기에 싸서 사람이 발로 밟아 둥근 모양으로 만들었다",
+      "scope": {
+       "who": "전통 제조",
+       "limit": "진주의 한 업체 기사 설명"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://knnews.co.kr/news/articleView.php?idxno=957079",
+      "quote": "예전에는 통밀을 교반할 때 보자기로 싸서 사람이 일일이 발로 밟아 만들었지만"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "누룩",
+      "곡자",
+      "nuruk"
+     ],
+     "paraphrase": [
+      "술 띄우는 떡",
+      "발효 떡"
+     ],
+     "claims": [
+      "지역·모든 누룩이 둥글다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2844,
+    "status": "written",
+    "hint": "예전에는 통밀 반죽을 보자기에 싸고 사람이 발로 밟아 둥근 모양으로 만들기도 했습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "예전에는 통밀 반죽을 보자기에 싸고 사람이 발로 밟아 둥근 모양으로 만들기도 했습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 2841,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2841,
+    "hash": "5e0562610ae014ee",
+    "grade": 3,
+    "path": "생활·상식 > 술·음료 > 위스키·증류주",
+    "original": {
+     "question": "술을 가열해 먼저 나온 증기를 모아 식히듯, 끓는점 차이로 액체 혼합물을 분리하는 방법은 무엇일까요?",
+     "answer": "증류",
+     "also": [
+      "증류법"
+     ],
+     "hint": "소줏고리로 술을 내리거나 바닷물에서 물만 분리할 때 씁니다.",
+     "explain": "이 과정에서도 물이 조금 함께 나오므로, 한 번에 완전히 분리하기 어려워 여러 번 되풀이합니다."
+    },
+    "answerScope": {
+     "kind": "혼합물 분리 방법",
+     "mustDistinguish": [
+      "여과·증발 — 증기를 다시 식혀 모으는지로 가름"
+     ],
+     "finalAnswers": [
+      "증류",
+      "증류법"
+     ]
+    },
+    "purpose": "이 답을 알면 술이나 석유를 분리할 때의 원리를 이해하거나 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "먼저 나온 증기를 모아 식히듯 끓는점 차이로 분리"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "소줏고리로 술 내리기, 바닷물에서 물 분리"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "",
+      "why": "가리키는 앞말이 없고 무엇에 물이 섞이는지 빠짐",
+      "direction": "F1의 먼저 나온 증기를 모을 때도 물이 다소 섞인다는 문장을 온전히 세우고 F2의 되풀이로 잇기(F3 석유는 선택)",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "메탄올처럼 끓는점이 낮은 것을 먼저 모아도 물이 다소 섞여 나와 한 번으로는 완전히 나누기 어렵다",
+      "scope": {
+       "who": "메탄올-물 혼합물 예",
+       "limit": "예시"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "여러 번 되풀이해 증류하면 점점 순수해지며 이를 재증류라 한다",
+      "scope": {
+       "who": "일반",
+       "limit": "반복 증류"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "석유를 증류해 휘발유·경유·등유 같은 연료로 나눈다",
+      "scope": {
+       "who": "석유 산업",
+       "limit": "상업적 이용"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A6%9D%EB%A5%98&action=raw",
+      "quote": "물도 다소 섞여 나오므로 한번의 증류로 완전히 분리하기는 어렵다."
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A6%9D%EB%A5%98&action=raw",
+      "quote": "몇 번 되풀이하여 증류하면 차차 순수한 것을 얻을 수 있다."
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A6%9D%EB%A5%98&action=raw",
+      "quote": "[[석유]]를 증류하여 [[휘발유]], [[경유]], [[등유]]와 같은"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "증류"
+     ],
+     "paraphrase": [
+      "끓여서 식혀 모으기"
+     ],
+     "claims": [
+      "반복하면 100% 순수해진다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2841,
+    "status": "written",
+    "explain": "물과 메탄올을 섞은 액체에서는 끓는점이 낮은 메탄올을 먼저 모아도 물이 다소 섞여 나와, 한 번으로는 완전히 나누기 어렵습니다. 여러 번 되풀이하면 점점 순수해지며, 이를 재증류라고 합니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "물과 메탄올을 섞은 액체에서는 끓는점이 낮은 메탄올을 먼저 모아도 물이 다소 섞여 나와, 한 번으로는 완전히 나누기 어렵습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "여러 번 되풀이하면 점점 순수해지며, 이를 재증류라고 합니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 900,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 900,
+    "hash": "6ebd3228e579195a",
+    "grade": 2,
+    "path": "생활·상식 > 생활 규칙·안전 > 재난·안전 수칙",
+    "original": {
+     "question": "작은 화상을 식힐 때 얼음물 대신 시원한 상태로 약 20분 대도록 흔히 권하는 것은 무엇일까요?",
+     "answer": "흐르는 물",
+     "also": [
+      "물",
+      "흐르는 찬물",
+      "찬물",
+      "흐르는 수돗물"
+     ],
+     "hint": "버터를 바르는 방법은 권하지 않습니다.",
+     "explain": "2022년 메타분석에서는 다친 지 3시간 안에 이 방법으로 20분 식힌 경우 피부 이식·수술 가능성이 낮았습니다."
+    },
+    "answerScope": {
+     "kind": "화상 응급 처치 수단",
+     "mustDistinguish": [
+      "얼음·연고·버터 — 식힐 때 쓰는 흐르는 액체인지로 가름"
+     ],
+     "finalAnswers": [
+      "흐르는 물",
+      "물",
+      "흐르는 찬물",
+      "찬물",
+      "흐르는 수돗물"
+     ]
+    },
+    "purpose": "이 답을 알면 작은 화상을 당했을 때 첫 처치를 이해하거나 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "작은 화상을 얼음물 대신 시원하게 약 20분 대는 것"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "2022년 메타분석: 3시간 안 20분 식히면 이식·수술 가능성 낮음"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "",
+      "why": "하지 말 것 하나뿐",
+      "direction": "F1의 샤워기를 써도 된다는 장면과 F2의 연고·버터가 아니라 식히는 것이 먼저라는 대비로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "샤워기는 화상 부위에 넉넉히 끼얹어 식히는 좋은 방법이다",
+      "scope": {
+       "who": "화상 응급 처치",
+       "limit": "영국 적십자 안내"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "버터·크림·치약은 화상 부위를 식혀 주지 못한다",
+      "scope": {
+       "who": "화상 처치",
+       "limit": "적십자 안내"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.redcross.org.uk/first-aid/learn-first-aid/burns",
+      "quote": "A shower is a good way of flooding the burn with cold water to help the cooling."
+     },
+     {
+      "id": "S2",
+      "url": "https://www.redcross.org.uk/first-aid/learn-first-aid/burns",
+      "quote": "Butter, cream or toothpaste will not cool the area."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "흐르는",
+      "찬물",
+      "수돗물",
+      "물"
+     ],
+     "paraphrase": [
+      "수도꼭지에서 나오는 것",
+      "H2O"
+     ],
+     "claims": [
+      "치약·버터가 도움"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 900,
+    "status": "written",
+    "hint": "샤워기로 화상 부위에 넉넉히 끼얹는 것도 좋은 방법입니다. 버터나 크림, 치약은 화상 부위를 식혀 주지 못합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "샤워기로 화상 부위에 넉넉히 끼얹는 것도 좋은 방법입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "버터나 크림, 치약은 화상 부위를 식혀 주지 못합니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 4797,
+   "newIs": {
+    "hint": "X",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 4797,
+    "hash": "5f171e10ac41a18c",
+    "grade": 1,
+    "path": "생활·상식 > 브랜드·기업 > 상표가 된 상품명",
+    "original": {
+     "question": "두 원반을 잇는 축에 감긴 실을 손가락에 걸고 던졌다 되감으며, ‘개 산책시키기’ 묘기로 유명한 장난감은 무엇일까요?",
+     "answer": "요요",
+     "also": [
+      "요-요"
+     ],
+     "hint": "필리핀 이민자 페드로 플로레스가 1928년 제조 회사를 열었습니다.",
+     "explain": "장난감 이름이 일상어가 됐다고 법원이 판단해 덩컨의 독점권을 인정하지 않았습니다."
+    },
+    "answerScope": {
+     "kind": "실 감기 장난감",
+     "mustDistinguish": [
+      "디아볼로(두 막대의 줄 위에서 돌림) — 손가락에 걸고 던졌다 되감는 것으로 가름"
+     ],
+     "finalAnswers": [
+      "요요"
+     ]
+    },
+    "purpose": "이 답을 알면 장난감 상표가 일반명이 된 일을 이해하거나 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "두 원반과 축에 감긴 실, 손가락에 걸고 던져 되감기, 개 산책시키기 묘기"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "",
+      "why": "제조 회사를 연 사람 이름은 이어지지 않음",
+      "direction": "F1의 줄 끝에서 헛돌며 머무는 슬리퍼 묘기 장면으로",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "",
+      "why": "덩컨이 누군지 소개가 없음",
+      "direction": "덩컨(F2)을 플로레스의 회사를 사들인 사업가로 먼저 소개하고 법원 판단(F3)",
+      "uses": [
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "가장 기본 묘기 ‘슬리퍼’는 줄 끝에서 한동안 돌며 머물다가 손으로 돌아오는 것이다",
+      "scope": {
+       "who": "이 장난감",
+       "limit": "기본 기술"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "도널드 덩컨은 새 유행을 알아보고 플로레스의 회사와 이름을 사들였다",
+      "scope": {
+       "who": "덩컨과 플로레스 회사",
+       "limit": "1929~1932년 무렵"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "1965년 미국 연방항소법원은 이름이 일상어가 돼 덩컨에게 독점권이 없다고 판결했다",
+      "scope": {
+       "who": "미국 상표 소송",
+       "limit": "미국, 캐나다에서는 상표 유지"
+      },
+      "certainty": "fact",
+      "causal": "이름이 일상 말이 되었다고 판단해 독점권을 인정하지 않았다",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Yo-yo&action=raw",
+      "quote": "spins at the end of the string for a noticeable amount of time before returning to the hand."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Yo-yo&action=raw",
+      "quote": "Duncan]] recognized the potential of this new fad and purchased the Flores"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Yo-yo&action=raw",
+      "quote": "In a trademark case in 1965, a federal court of appeal ruled in favor of the Royal Tops Company"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "요요",
+      "yo-yo",
+      "yoyo",
+      "요-요"
+     ],
+     "paraphrase": [
+      "다시 돌아오는 장난감 이름",
+      "살이 다시 찌는 현상"
+     ],
+     "claims": [
+      "필리핀 사냥 도구 기원설"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 4797,
+    "status": "written",
+    "hint": "줄 끝에서 한동안 돌며 머물게 하는 ‘슬리퍼’가 가장 기본이 되는 묘기입니다.",
+    "explain": "사업가 도널드 덩컨은 새 유행을 알아보고, 요요를 만들던 회사를 그 이름까지 사들였습니다. 하지만 1965년 미국 연방항소법원은 ‘요요’가 일상어가 됐다고 판단해 덩컨의 독점권을 인정하지 않았습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "줄 끝에서 한동안 돌며 머물게 하는 ‘슬리퍼’가 가장 기본이 되는 묘기입니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "사업가 도널드 덩컨은 새 유행을 알아보고, 요요를 만들던 회사를 그 이름까지 사들였습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "하지만 1965년 미국 연방항소법원은 ‘요요’가 일상어가 됐다고 판단해 덩컨의 독점권을 인정하지 않았습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  }
+ ]
+}
