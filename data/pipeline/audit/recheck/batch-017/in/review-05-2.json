@@ -1,0 +1,3401 @@
+{
+ "rev": "r4",
+ "batch": "review-05-2",
+ "cards": [
+  {
+   "id": 783,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 783,
+    "hash": "a42c0c6f06f2d59b",
+    "grade": 1,
+    "path": "스포츠·게임 > 야구 > 야구 용어·전술",
+    "original": {
+     "question": "야구에서 안타·볼넷·실책 등 어떤 방식으로도 상대 타자를 한 명도 출루시키지 않은 경기는 무엇일까요?",
+     "answer": "퍼펙트게임",
+     "also": [
+      "완전경기",
+      "완전 시합"
+     ],
+     "hint": "9이닝이라면 타자 27명을 차례로 돌려세워야 합니다.",
+     "explain": "퍼펙트게임은 정의상 노히터이기도 합니다. 안타가 없어도 볼넷 등으로 주자를 내보낸 경기는 퍼펙트게임이 될 수 없습니다."
+    },
+    "answerScope": {
+     "kind": "야구 기록(경기) 이름",
+     "mustDistinguish": [
+      "노히트 노런 — 안타와 득점만 없고 볼넷 등 출루는 있을 수 있다"
+     ],
+     "finalAnswers": [
+      "퍼펙트게임",
+      "완전경기",
+      "완전 시합"
+     ]
+    },
+    "purpose": "이 답을 알면 야구 중계에서 투수가 주자를 하나도 내보내지 않고 이어 갈 때 왜 긴장감이 커지는지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "안타·볼넷·실책 어떤 방식으로도 한 명도 출루시키지 않은 경기"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "정의상 노히터이기도 하고, 안타가 없어도 주자를 내보내면 성립하지 않는다는 비교"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "타자 27명을 차례로 돌려세워야",
+      "why": "질문의 조건을 숫자로 바꿔 말했을 뿐",
+      "direction": "국내 1군에서는 아직 아무도 해내지 못했다는 희소성으로 간다. 2011년 2군 사례는 보태도 되고 빼도 된다",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "KBO 리그 1군에서는 1982년 출범 이래 아직 한 번도 나오지 않았고, 2군에서는 2011년 롯데 이용훈이 달성했다",
+      "scope": {
+       "who": "한국 프로야구",
+       "limit": "1군 기준(2군은 따로) · 문서를 연 2026-12-26 기준"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "일본 프로야구에서는 2022년 4월 사사키 로키가 달성했다",
+      "scope": {
+       "who": "일본 프로야구",
+       "limit": "문서 기준 가장 최근 일본 사례"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8D%BC%ED%8E%99%ED%8A%B8_%EA%B2%8C%EC%9E%84&action=raw",
+      "quote": "1982년 출범 이래 1군에서는 아직까지 단 한 차례의 퍼펙트 게임도 나오지 않았으나"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%8D%BC%ED%8E%99%ED%8A%B8_%EA%B2%8C%EC%9E%84&action=raw",
+      "quote": "가장 최근의 퍼펙트 게임은 2022년 4월 10일, 지바 롯데 마린스의 [[사사키 로키]](佐々木 朗希)가 달성하였다."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "퍼펙트",
+      "완전",
+      "perfect"
+     ],
+     "paraphrase": [
+      "흠 없는 · 완벽한 경기"
+     ],
+     "claims": [
+      "KBO 리그 전체(2군 포함)에서 한 번도 없었다는 말",
+      "MLB 달성 횟수를 2023년 이후까지 확정하는 말"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 783,
+    "status": "written",
+    "hint": "한국 프로야구 1군에서는 1982년 출범 이래 아직 한 번도 나오지 않았습니다. 일본 프로야구에서는 2022년 4월 사사키 로키가 해냈습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "한국 프로야구 1군에서는 1982년 출범 이래 아직 한 번도 나오지 않았습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "일본 프로야구에서는 2022년 4월 사사키 로키가 해냈습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 5709,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5709,
+    "hash": "e5d247a399139fb6",
+    "grade": 2,
+    "path": "스포츠·게임 > 야구 > 야구 용어·전술",
+    "original": {
+     "question": "야구에서 검지와 중지 사이에 공을 깊숙이 끼워 던져, 포수 미트에 닿기 전 뚝 떨어지게 하는 구종은 무엇일까요?",
+     "answer": "포크볼",
+     "also": [],
+     "hint": "노모 히데오와 사사키 가즈히로가 즐겨 던진 공입니다.",
+     "explain": "제1차 세계대전 직후 조 부시가 처음 던졌다고 여겨집니다. 샌디 코팩스도 선수 생활 말기에 떨어진 구속을 보완하려고 익혔습니다."
+    },
+    "answerScope": {
+     "kind": "야구 구종",
+     "mustDistinguish": [
+      "스플리터 — 손가락 사이에 더 얕게 끼우고 더 빠르다"
+     ],
+     "finalAnswers": [
+      "포크볼"
+     ]
+    },
+    "purpose": "이 답을 알면 투수의 떨어지는 공이 어떻게 생겨 퍼졌는지 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "explain"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "검지와 중지 사이에 깊숙이 끼워 던지고 미트 전에 뚝 떨어진다"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "노모 히데오 · 사사키 가즈히로가 즐겨 던졌다"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "사실",
+      "text": "1차 대전 직후 조 부시가 처음 던졌다고 여겨집니다",
+      "why": "부시는 처음 던진 사람이 아니다",
+      "direction": "부시는 \"처음\"이 아니라 일찍 널리 알린 투수로 고친다. 코팩스 문장은 그대로 살리거나 스플리터와의 차이를 더한다",
+      "uses": [
+       "F1",
+       "F2",
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "조 부시는 이 공을 처음 던진 사람은 아니지만, 꾸준하고 효과적으로 던져 초기에 널리 알린 메이저리그 투수 가운데 한 명으로 꼽힌다",
+      "scope": {
+       "who": "투수 조 부시",
+       "limit": "처음 던진 사람이 아니다 · 초기에 알린 사람 가운데 하나"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "부시는 팔에 탈이 나 커브를 던지기 어려워지자 이 구종을 갈고닦았다",
+      "scope": {
+       "who": "투수 조 부시",
+       "limit": "부시 개인의 사례"
+      },
+      "certainty": "fact",
+      "causal": "팔 부상으로 커브를 던지기 어려워져서",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "샌디 코팩스는 선수 생활 말기에 팔 부상으로 떨어진 구속을 메우고 잘 쓰지 않던 체인지업을 대신하려고 이 공을 받아들였다",
+      "scope": {
+       "who": "샌디 코팩스",
+       "limit": "선수 생활 말기"
+      },
+      "certainty": "fact",
+      "causal": "팔 부상으로 잃은 구속을 메우려고",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "스플리터보다 손가락 사이에 더 깊이 끼워, 대체로 조금 더 느리지만 커브처럼 굴러 떨어지는 움직임이 크다",
+      "scope": {
+       "who": "이 구종과 스플리터",
+       "limit": "대체로의 경향 · 그립으로 엄격히 갈리지는 않는다는 서술도 있다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://sabr.org/bioproj/person/joe-bush/",
+      "quote": "Although not the first to throw the unusual flutter ball, Bush would be credited as one of the earliest major leaguers to popularize the delivery"
+     },
+     {
+      "id": "S2",
+      "url": "https://sabr.org/bioproj/person/joe-bush/",
+      "quote": "would later develop a forkball when arm trouble made throwing the curve more difficult."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Forkball&action=raw",
+      "quote": "towards the end of his career to make up for lost velocity due to arm injuries"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Forkball&action=raw",
+      "quote": "the forkball is generally thrown slightly slower than the splitter, but has more of a \"tumbling\" action"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "포크",
+      "fork"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "조 부시가 처음 던졌다 · 발명했다",
+      "1908년 버트 홀이 처음 던졌다(연도 · 팀을 적은 문서를 열어 확인하지 못했다 — 쓰지 않는다)",
+      "부시 자신의 \"1920년 발명\" 주장을 사실로 적는 것"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5709,
+    "status": "written",
+    "explain": "포크볼은 스플리터보다 손가락 사이에 더 깊이 끼우며, 대체로 조금 느린 대신 굴러 떨어지는 듯한 움직임이 큽니다. 메이저리그 투수 조 부시는 이 공을 일찍 널리 알린 사람 가운데 한 명으로 꼽힙니다. 팔에 탈이 나 커브를 던지기 어려워지자 이 공을 갈고닦았습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "포크볼은 스플리터보다 손가락 사이에 더 깊이 끼우며, 대체로 조금 느린 대신 굴러 떨어지는 듯한 움직임이 큽니다.",
+       "f": [
+        "F4"
+       ]
+      },
+      {
+       "s": "메이저리그 투수 조 부시는 이 공을 일찍 널리 알린 사람 가운데 한 명으로 꼽힙니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "팔에 탈이 나 커브를 던지기 어려워지자 이 공을 갈고닦았습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ]
+  },
+  {
+   "id": 1474,
+   "newIs": {
+    "question": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1474,
+    "hash": "b3672733d97d51f5",
+    "grade": 1,
+    "path": "스포츠·게임 > 야구 > 규칙",
+    "original": {
+     "question": "야구에서 투수가 던진 공이 타자의 몸이나 옷에 닿아 타자가 1루로 나가게 되는 경우를 무엇이라고 할까요?",
+     "answer": "몸에 맞는 공",
+     "also": [
+      "사구",
+      "데드볼",
+      "몸에 맞은 공",
+      "몸에 맞는 볼",
+      "몸맞공",
+      "히트 바이 피치"
+     ],
+     "hint": "타자가 팔꿈치 보호대를 차는 까닭이 되며, 투수가 모자를 벗어 사과하는 장면도 볼 수 있습니다.",
+     "explain": "공이 닿았더라도 타자가 피하려 하지 않았다고 심판이 판단하면 1루로 보내지 않고 스트라이크나 볼을 선언합니다."
+    },
+    "answerScope": {
+     "kind": "야구 출루 상황의 이름",
+     "mustDistinguish": [
+      "볼넷 — 볼 네 개로 1루에 간다",
+      "낫아웃 — 삼진에서 포수가 공을 놓친 경우"
+     ],
+     "finalAnswers": [
+      "몸에 맞는 공",
+      "사구",
+      "데드볼",
+      "몸에 맞은 공",
+      "몸에 맞는 볼",
+      "몸맞공",
+      "히트 바이 피치",
+      "HBP"
+     ]
+    },
+    "purpose": "이 답을 알면 중계에서 타자가 치지도 볼 네 개를 고르지도 않고 1루로 걸어가는 장면을 이해할 수 있다",
+    "rewrite": [
+     "question"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "hint",
+      "keepsWhat": "팔꿈치 보호대를 차는 까닭 · 투수가 모자를 벗어 사과하는 장면"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "피하려 하지 않았다고 판단되면 1루로 보내지 않고 스트라이크 · 볼을 선언한다"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "Q9",
+      "text": "던진 공이 타자의 몸이나 옷에 닿아",
+      "why": "늘어놓으면 정답 이름이 만들어진다",
+      "direction": "접촉 장면을 그대로 쓰지 말고, 타자가 방망이를 쓰지도 볼 네 개를 고르지도 않았는데 투구 하나 때문에 1루로 가는 상황과, 타수에 넣지 않고 출루로는 치는 기록, 만루면 점수가 난다는 결과로 가른다. 볼넷 · 낫아웃과 갈리려면 \"피하지 못한 타자에게 투구가 부딪쳤다\" 쪽의 최소 단서가 필요하니, 부위와 동사는 답의 글자를 피해 고른다(예: 투구에 맞은 상황임은 밝히되 \"몸\"과 \"공\"을 나란히 두지 않는다)",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "context",
+      "text": "이 상황이 되면 타자에게는 안타도 타수도 기록되지 않지만 출루로는 인정되어, 타율은 그대로이고 출루율은 오른다",
+      "scope": {
+       "who": "타자",
+       "limit": "기록 규칙"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "만루에서 일어나면 주자가 밀려 들어와 점수가 나고 타자에게 타점이 주어진다",
+      "scope": {
+       "who": "타자와 주자",
+       "limit": "만루일 때"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "core",
+      "text": "타자가 1루로 나가게 되면 경기가 잠시 멈추고, 밀려나는 주자만 다음 베이스로 간다",
+      "scope": {
+       "who": "타자와 주자",
+       "limit": "볼 데드 상황"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%AA%B8%EC%97%90_%EB%A7%9E%EC%9D%80_%EA%B3%B5&action=raw",
+      "quote": "[[안타]] 수나 [[타수]]로 계산되지 않으나, [[타석수]]나 출루 기록으로는 인정되므로"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hit_by_pitch&action=raw",
+      "quote": "A batter who is hit by a pitch with the [[bases loaded]] is also credited with an [[Run batted in|RBI]]"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hit_by_pitch&action=raw",
+      "quote": "the ball is dead, and other baserunners advance if they are forced to vacate their base"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "몸",
+      "사구",
+      "데드볼",
+      "HBP",
+      "히트 바이"
+     ],
+     "paraphrase": [
+      "신체에 공이 닿는다는 말을 이어 붙여 답 이름이 그대로 만들어지는 문장",
+      "\"죽은 공\"(데드볼 풀이)",
+      "\"네 번째 구\"처럼 사(死)구를 푸는 말"
+     ],
+     "claims": [
+      "피하려 하지 않은 경우에도 1루로 간다는 말",
+      "볼 데드가 되면 모든 주자가 무조건 한 베이스 간다는 말"
+     ]
+    },
+    "short": [
+     "question: 접촉 사실을 전혀 말하지 않으면 볼넷 · 낫아웃과 갈리지 않을 수 있다 — \"투구가 타자를 맞혔다\"를 말하되 답의 글자 조합을 피하는 선에서 써야 한다. 그보다 나은 다른 길은 찾지 못했다"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1474,
+    "status": "written",
+    "question": "야구에서 타자가 미처 피하지 못한 투구에 부딪치면, 치지 않고도 1루로 나갑니다. 타수에는 넣지 않지만 출루로는 인정하는 이것을 무엇이라고 할까요?",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "야구에서 타자가 미처 피하지 못한 투구에 부딪치면, 치지 않고도 1루로 나갑니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "타수에는 넣지 않지만 출루로는 인정하는 이것을 무엇이라고 할까요?",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 11573,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 11573,
+    "hash": "bbf8a02c0850755e",
+    "grade": 3,
+    "path": "스포츠·게임 > 야구 > 규칙",
+    "original": {
+     "question": "야구에서 야수가 공을 몰래 지닌 채 기다리다가 주자가 베이스에서 발을 떼면 그 공으로 태그하는 수비 플레이는 무엇일까요?",
+     "answer": "히든 볼 트릭",
+     "also": [
+      "은닉구"
+     ],
+     "hint": "투수는 보크 규칙 때문에 대부분의 상황에서 이 플레이를 할 수 없습니다.",
+     "explain": "히든 볼 트릭으로 주자를 속이려다 득점을 내준 사례도 있습니다. 1987년 마이너리그 포수 브레스너핸은 공을 숨기고 대신 껍질 깐 감자를 던졌습니다. 심판은 오히려 주자의 득점을 인정했습니다."
+    },
+    "answerScope": {
+     "kind": "야구 수비 플레이 이름",
+     "mustDistinguish": [
+      "견제 — 투수가 주자를 묶으려고 던지는 송구, 공의 위치를 속이지 않는다"
+     ],
+     "finalAnswers": [
+      "히든 볼 트릭",
+      "은닉구"
+     ]
+    },
+    "purpose": "이 답을 알면 야수가 투수에게 공을 돌려준 줄 알았던 주자가 아웃되는 장면을 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "야수가 공을 몰래 지닌 채 기다렸다가 주자가 발을 떼면 태그"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "속이려다 득점을 내준 1987년 감자 던지기 사례"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "투수는 보크 규칙 때문에",
+      "why": "보크는 이름을 떠올리게 하지 않는다",
+      "direction": "던지는 척만 하고 글러브에 감추는 눈에 보이는 장면으로. 질문의 \"몰래 지닌 채\"와 겹치지 않게 \"송구 흉내\"에 무게를 둔다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "야수는 흔히 공을 글러브에 감춘 채 투수나 다른 야수에게 던지는 시늉을 해 주자를 방심시킨다",
+      "scope": {
+       "who": "수비 야수",
+       "limit": "흔한 방식 가운데 하나"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "메이저리그에서도 쓰이기는 하지만 꽤 드문 플레이다",
+      "scope": {
+       "who": "메이저리그",
+       "limit": "현재 서술 · 여러 변형이 있다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hidden_ball_trick&action=raw",
+      "quote": "Fielders usually try to fool the runner by miming a throw to the pitcher or another defender while keeping the baseball out of sight, often in his glove."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Hidden_ball_trick&action=raw",
+      "quote": "While variations exist, the use of the play in major league baseball is somewhat rare."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "히든",
+      "트릭",
+      "은닉",
+      "hidden"
+     ],
+     "paraphrase": [
+      "숨긴 공",
+      "속임수 · 눈속임 · 마술"
+     ],
+     "claims": [
+      "투수는 어떤 경우에도 할 수 없다",
+      "1루수만 쓰는 플레이"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 11573,
+    "status": "written",
+    "hint": "야수는 흔히 투수나 다른 야수에게 공을 던지는 시늉만 합니다. 주자는 마음을 놓지만, 공은 아직 그 야수의 글러브 안에 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "야수는 흔히 투수나 다른 야수에게 공을 던지는 시늉만 합니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "주자는 마음을 놓지만, 공은 아직 그 야수의 글러브 안에 있습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 6721,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6721,
+    "hash": "636e666384159e04",
+    "grade": 1,
+    "path": "스포츠·게임 > 올림픽·국제대회 > 종목·규정",
+    "original": {
+     "question": "리본·후프·공·곤봉 등의 도구로 음악에 맞춰 연기하며, 한국에서는 손연재로 알려진 올림픽 종목은 무엇일까요?",
+     "answer": "리듬체조",
+     "also": [
+      "신체조"
+     ],
+     "hint": "1984년 캐나다의 로리 펑이 첫 올림픽 금메달을 땄습니다.",
+     "explain": "1939년 레닌그라드에서 첫 대회가 열렸습니다. 올림픽 단체전은 1996년에 더해졌습니다."
+    },
+    "answerScope": {
+     "kind": "올림픽 체조 세부 종목 이름",
+     "mustDistinguish": [
+      "기계체조 — 마루·평균대 등 기구 위·마루에서 겨룬다",
+      "아티스틱 스위밍 — 물에서 음악에 맞춰 연기"
+     ],
+     "finalAnswers": [
+      "리듬체조",
+      "신체조",
+      "현대리듬체조"
+     ]
+    },
+    "purpose": "이 답을 알면 올림픽에서 리본과 곤봉을 다루는 연기 종목을 이름으로 말할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "리본·후프·공·곤봉을 음악에 맞춰 · 손연재"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1939년 레닌그라드 첫 대회 · 1996년 올림픽 단체전 추가"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "캐나다의 로리 펑",
+      "why": "아는 사람이 거의 없다",
+      "direction": "여자 선수만 겨루는 무대와 13m 마루에서 뛰어오르고 한 발로 버티고 도는 모습으로",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "국제 무대에서는 여자 선수만 겨루는 종목이다",
+      "scope": {
+       "who": "국제 대회",
+       "limit": "국제 수준 · 일본에는 남자 종목이 따로 있다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "선수는 기구를 다루면서 도약·균형·회전 동작을 선보인다",
+      "scope": {
+       "who": "선수",
+       "limit": "대회 채점 대상 동작"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "연기는 가로세로 13m의 카펫 마루에서 하며, 마루에는 용수철이 없다",
+      "scope": {
+       "who": "경기장",
+       "limit": "국제 규격"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Rhythmic_gymnastics&action=raw",
+      "quote": "At the international level, rhythmic gymnastics is a women-only sport."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Rhythmic_gymnastics&action=raw",
+      "quote": "They perform leaps, balances, and rotations (spins) along with handling the apparatus."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Rhythmic_gymnastics&action=raw",
+      "quote": "Each exercise takes place on a {{Convert|13|m|ft}} x {{Convert|13|m|ft}} floor."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "리듬",
+      "신체조",
+      "체조"
+     ],
+     "paraphrase": [
+      "박자에 맞춘 몸 운동",
+      "새로운 체조"
+     ],
+     "claims": [
+      "남자 종목이 아예 없다",
+      "손연재의 올림픽 메달"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6721,
+    "status": "written",
+    "hint": "국제 대회에서는 여자 선수만 겨룹니다. 가로세로 13m 카펫 위에서 기구를 다루면서 뛰어오르고, 균형을 잡고, 빙그르르 돕니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "국제 대회에서는 여자 선수만 겨룹니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "가로세로 13m 카펫 위에서 기구를 다루면서 뛰어오르고, 균형을 잡고, 빙그르르 돕니다.",
+       "f": [
+        "F2",
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 10843,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 10843,
+    "hash": "f3f3d9903293778a",
+    "grade": 3,
+    "path": "생활·상식 > 세계 음식·요리 > 향신료·재료",
+    "original": {
+     "question": "갈색 꼬투리 속에 달고 새콤한 과육이 들어 있으며 카레나 처트니에도 쓰이는 열대 과일은 무엇일까요?",
+     "answer": "타마린드",
+     "also": [
+      "타마린도",
+      "인도대추"
+     ],
+     "hint": "필리핀에서는 과육을 설탕과 소금에 졸여 전통 사탕을 만듭니다.",
+     "explain": "타마린드라는 이름은 아랍어로 ‘인도의 대추야자’를 뜻하는 말에서 왔습니다. 하지만 이 나무의 원산지는 열대 아프리카입니다."
+    },
+    "answerScope": {
+     "kind": "열대 과일(콩과 꼬투리) 이름",
+     "mustDistinguish": [
+      "대추야자 — 야자나무 열매, 꼬투리가 아니다",
+      "아세로라 · 망고스틴 — 갈색 꼬투리가 아니다"
+     ],
+     "finalAnswers": [
+      "타마린드",
+      "타마린도"
+     ]
+    },
+    "purpose": "이 답을 알면 태국 볶음국수나 서양 소스에서 새콤한 맛을 내는 재료를 알아볼 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "갈색 꼬투리 속 새콤달콤한 과육 · 카레와 처트니"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "이름의 뜻(인도의 대추야자)과 원산지 열대 아프리카"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "필리핀 전통 사탕",
+      "why": "드물게 아는 사례",
+      "direction": "한국에서도 잘 아는 팟타이의 새콤한 맛으로. 우스터 소스를 곁들일 수 있다. 카레 · 처트니는 질문에 있으니 다시 쓰지 않는다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "태국 볶음국수 팟타이는 이 과일 즙으로 맛을 낸다",
+      "scope": {
+       "who": "팟타이",
+       "limit": "일반적인 조리법"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "우스터 소스 같은 소스의 재료로도 쓰인다",
+      "scope": {
+       "who": "우스터 소스 등",
+       "limit": "소스에 따라 배합이 다르다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pad_thai&action=raw",
+      "quote": "flavored with [[tamarind juice]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tamarind&action=raw",
+      "quote": "used in [[chutney]]s, curries, and sauces, such as [[Worcestershire sauce]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "타마린",
+      "tamarind",
+      "인도대추"
+     ],
+     "paraphrase": [
+      "인도의 대추 · 대추야자(해설의 몫)"
+     ],
+     "claims": [
+      "모든 팟타이에 반드시 들어간다",
+      "모든 우스터 소스에 들어간다",
+      "원산지가 인도다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 10843,
+    "status": "written",
+    "hint": "태국 볶음국수 팟타이는 흔히 이 과일의 즙으로 맛을 냅니다. 우스터 소스의 재료로 쓰이기도 합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "태국 볶음국수 팟타이는 흔히 이 과일의 즙으로 맛을 냅니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "우스터 소스의 재료로 쓰이기도 합니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 1470,
+   "newIs": {
+    "hint": "X",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1470,
+    "hash": "717e645a504696d7",
+    "grade": 2,
+    "path": "스포츠·게임 > 야구 > 규칙",
+    "original": {
+     "question": "투수가 던진 공을 방망이로 치는 구기 종목입니다. 내야 규격은 같아도 담장까지의 거리와 모양이 구장마다 다른 이 종목은 무엇일까요?",
+     "answer": "야구",
+     "also": [],
+     "hint": "공격팀 주자가 네 베이스를 차례로 돌아 홈을 밟으면 점수가 납니다.",
+     "explain": "그래서 구장에 따라 타자에게 유리하거나 투수에게 유리한 성격이 생깁니다."
+    },
+    "answerScope": {
+     "kind": "구기 종목",
+     "mustDistinguish": [
+      "소프트볼 — 더 큰 공을 아래로 던지고 내야가 좁다",
+      "크리켓 — 방망이로 치지만 내야와 베이스 4개 구조가 아니다"
+     ],
+     "finalAnswers": [
+      "야구",
+      "베이스볼"
+     ]
+    },
+    "purpose": "이 답을 알면 구장마다 홈런이 다르게 나오는 까닭을 이해할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "hint",
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "투수가 던진 공을 방망이로 치는 구기 · 내야 규격은 같고 담장 거리와 모양이 구장마다 다르다"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "네 베이스를 차례로 돌아 홈",
+      "why": "질문의 방망이 구기에 덧붙인 점수 규칙",
+      "direction": "\"스트라이크 셋이면 아웃, 볼 넷이면 1루, 9회까지\"처럼 다른 낱말의 규칙 소리로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E2",
+      "text": "그래서 구장에 따라",
+      "why": "앞 문장 없이 \"그래서\"로 시작",
+      "direction": "혼자 서는 문장으로: 덴버의 높은 고도와 펜웨이의 높은 좌측 담장 같은 실제 보기로 타자·투수 유불리를 말한다",
+      "uses": [
+       "F3",
+       "F4",
+       "F5"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "타자는 스트라이크 세 개면 아웃되고, 볼 네 개면 1루로 나간다",
+      "scope": {
+       "who": "타자",
+       "limit": "기본 규칙"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "한 경기는 일반적으로 9회까지 진행한다",
+      "scope": {
+       "who": "경기",
+       "limit": "일반적으로 · 연장 제외"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "미국 덴버의 쿠어스 필드는 높은 해발고도와 건조한 기후 때문에 타구가 멀리 날아 타자에게 유리한 구장으로 알려졌다",
+      "scope": {
+       "who": "쿠어스 필드",
+       "limit": "덴버 한 구장 · 보관 습도 조절 뒤 홈런은 줄었다"
+      },
+      "certainty": "fact",
+      "causal": "높은 고도와 건조한 기후가 타구 거리에 영향을 줘서",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "보스턴 펜웨이 파크 왼쪽에는 높이 약 11m(37피트)의 담장 그린 몬스터가 있다",
+      "scope": {
+       "who": "펜웨이 파크",
+       "limit": "좌측 담장 한 곳"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "explain",
+      "text": "기록 분석에서는 구장이 타자 친화인지 투수 친화인지를 따진다",
+      "scope": {
+       "who": "구장 평가",
+       "limit": "야구 기록 분석"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S5"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%BC%EA%B5%AC&action=raw",
+      "quote": "[[삼진 (야구)|스트라이크가 3개가 되면 아웃]]"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%95%BC%EA%B5%AC&action=raw",
+      "quote": "일반적으로 한 경기는 9개의 이닝 동안 진행된다."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Coors_Field&action=raw",
+      "quote": "Coors Field has earned a reputation as a [[hitter's park]], due to the effect of Denver's high [[elevation]] and [[semi-arid climate]] on the distances of batted balls."
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Ballpark&action=raw",
+      "quote": "the most famous example being the {{convert|37|ft|m|adj=on}}-high [[Green Monster]] in [[Fenway Park]]'s left field."
+     },
+     {
+      "id": "S5",
+      "url": "https://en.wikipedia.org/w/index.php?title=Batting_park_factor&action=raw",
+      "quote": "in trying to determine which ballparks are \"hitter friendly\""
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "야구",
+      "베이스볼",
+      "baseball"
+     ],
+     "paraphrase": [
+      "들판의 공놀이(野球 풀이)",
+      "베이스(루) 공"
+     ],
+     "claims": [
+      "쿠어스 필드가 지금도 홈런이 가장 많이 나오는 구장이다",
+      "그린 몬스터가 모든 구장 중 가장 높다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1470,
+    "status": "written",
+    "hint": "스트라이크가 세 개면 아웃, 볼이 네 개면 1루로 나갑니다. 경기는 보통 9회까지 합니다.",
+    "explain": "야구 기록을 분석할 때는 구장이 타자와 투수 가운데 어느 쪽에 유리한지도 따집니다. 미국 덴버의 쿠어스 필드는 고도가 높고 기후가 건조해 타구가 멀리 날아가므로, 타자에게 유리한 구장으로 알려졌습니다. 보스턴 펜웨이 파크의 왼쪽에는 높이가 약 11m인 담장 ‘그린 몬스터’가 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "스트라이크가 세 개면 아웃, 볼이 네 개면 1루로 나갑니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "경기는 보통 9회까지 합니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "야구 기록을 분석할 때는 구장이 타자와 투수 가운데 어느 쪽에 유리한지도 따집니다.",
+       "f": [
+        "F5"
+       ]
+      },
+      {
+       "s": "미국 덴버의 쿠어스 필드는 고도가 높고 기후가 건조해 타구가 멀리 날아가므로, 타자에게 유리한 구장으로 알려졌습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "보스턴 펜웨이 파크의 왼쪽에는 높이가 약 11m인 담장 ‘그린 몬스터’가 있습니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint",
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 5080,
+   "newIs": {
+    "hint": "X",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5080,
+    "hash": "cb6f51445838a164",
+    "grade": 3,
+    "path": "스포츠·게임 > 올림픽·국제대회 > 종목·규정",
+    "original": {
+     "question": "IOC를 창설해 근대 올림픽의 아버지로 불리며, '스포츠 송가'로 올림픽 문학 금메달까지 받은 프랑스 남작은 누구일까요?",
+     "answer": "쿠베르탱",
+     "also": [
+      "피에르 드 쿠베르탱",
+      "피에르 쿠베르탱"
+     ],
+     "hint": "1912년 예술 경연에 두 사람의 이름을 합친 가명으로 출품했습니다.",
+     "explain": "올림픽은 건축·문학·음악·회화·조각에도 1948년까지 메달을 주었습니다. 참가자 대부분이 직업 예술가여서 아마추어 정신에 어긋난다는 이유로 예술 경연이 빠졌습니다."
+    },
+    "answerScope": {
+     "kind": "인물 이름",
+     "mustDistinguish": [
+      "데메트리우스 비켈라스 — IOC 초대 위원장, 그리스인"
+     ],
+     "finalAnswers": [
+      "쿠베르탱",
+      "피에르 드 쿠베르탱",
+      "피에르 쿠베르탱"
+     ]
+    },
+    "purpose": "이 답을 알면 올림픽을 되살린 사람이 무엇을 남겼는지 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [
+     "hint"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "IOC 창설 · 근대 올림픽의 아버지 · 스포츠 송가로 올림픽 문학 금메달 · 프랑스 남작"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "wrong",
+      "text": "두 사람의 이름을 합친 가명",
+      "why": "실제는 마을 이름 둘",
+      "direction": "가명 이야기를 버리고 오륜기를 만든 사람이라는 직접 단서로",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "해설 전부가 예술 경연의 역사",
+      "why": "인물에 대해 남는 것이 없다",
+      "direction": "예술과 스포츠를 함께 담으려던 생각을 앞에 두고, 심장이 올림피아에 안치된 일을 더한다. 1948년까지라는 연혁은 한 마디로만",
+      "uses": [
+       "F2",
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "올림픽의 상징인 오륜기를 디자인했다",
+      "scope": {
+       "who": "질문의 인물",
+       "limit": "올림픽 상징"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "숨진 뒤 본인 뜻에 따라 심장은 그리스 올림피아로 옮겨져 기념비에 안치되었다",
+      "scope": {
+       "who": "질문의 인물",
+       "limit": "시신은 스위스 로잔에 묻혔다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "그는 올림픽에 스포츠와 함께 예술도 담겨야 한다고 굳게 믿었다",
+      "scope": {
+       "who": "질문의 인물",
+       "limit": "본인의 생각"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "context",
+      "text": "올림픽 예술 경연 메달은 1912년부터 1948년까지 있었다",
+      "scope": {
+       "who": "올림픽",
+       "limit": "1912~1948"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%94%BC%EC%97%90%EB%A5%B4_%EB%93%9C_%EC%BF%A0%EB%B2%A0%EB%A5%B4%ED%83%B1&action=raw",
+      "quote": "그는 올림픽의 상징 [[오륜기]]를 디자인하였다."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pierre_de_Coubertin&action=raw",
+      "quote": "After his death, and according to his wish, his heart was taken to Olympia to rest in the memorial [[stele]]"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pierre_de_Coubertin&action=raw",
+      "quote": "De Coubertin believed strongly that both art and sport should be featured at the Olympics"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Art_competitions_at_the_Summer_Olympics&action=raw",
+      "quote": "during its early years, from 1912 to 1948."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "쿠베르탱",
+      "피에르",
+      "Coubertin"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "두 사람의 이름을 합친 가명",
+      "\"참가하는 데 의의\"라는 말을 그가 처음 지어냈다",
+      "예술 경연이 빠진 까닭을 새로 단정하는 말(원문에 있던 아마추어 정신 이유는 이번에 다시 확인하지 않았다)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5080,
+    "status": "written",
+    "hint": "올림픽의 상징인 오륜기를 디자인한 사람입니다.",
+    "explain": "쿠베르탱은 올림픽에 스포츠와 함께 예술도 담겨야 한다고 굳게 믿었습니다. 올림픽 예술 경연 메달은 1912년부터 1948년까지 있었습니다. 그가 숨진 뒤 심장은 본인의 뜻에 따라 그리스 올림피아로 옮겨져 기념비에 안치되었습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "올림픽의 상징인 오륜기를 디자인한 사람입니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "쿠베르탱은 올림픽에 스포츠와 함께 예술도 담겨야 한다고 굳게 믿었습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "올림픽 예술 경연 메달은 1912년부터 1948년까지 있었습니다.",
+       "f": [
+        "F4"
+       ]
+      },
+      {
+       "s": "그가 숨진 뒤 심장은 본인의 뜻에 따라 그리스 올림피아로 옮겨져 기념비에 안치되었습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [
+    "hint"
+   ]
+  },
+  {
+   "id": 790,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 790,
+    "hash": "ed69718610f8e0d5",
+    "grade": 3,
+    "path": "스포츠·게임 > 야구 > 야구 용어·전술",
+    "original": {
+     "question": "야구에서 속구와 같은 투구 동작으로 던지지만 공은 훨씬 느려 타자의 타이밍을 빼앗는 구종은 무엇일까요?",
+     "answer": "체인지업",
+     "also": [
+      "체인지-업"
+     ],
+     "hint": "류현진의 대표 구종으로, 던진 직후에는 속구처럼 보이다가 서서히 가라앉습니다.",
+     "explain": "류현진은 프로 첫해 현대 유니콘스에 난타당한 뒤 구대성에게서 이 구종을 배웠습니다."
+    },
+    "answerScope": {
+     "kind": "야구 구종",
+     "mustDistinguish": [
+      "커브 — 손목을 꺾어 큰 각도로 떨어뜨린다",
+      "스플리터 — 손가락 사이에 끼워 빠르게 떨어뜨린다"
+     ],
+     "finalAnswers": [
+      "체인지업"
+     ]
+    },
+    "purpose": "이 답을 알면 빠른 공인 줄 알고 헛스윙하는 타자의 모습을 설명할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "속구와 같은 동작, 훨씬 느려 타이밍을 빼앗는 구종"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "류현진의 대표 구종 · 속구처럼 보이다 가라앉는다"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "류현진이 배운 일화",
+      "why": "왜 통하는지가 남지 않는다",
+      "direction": "왜 통하는지를 중심에: 잡는 법이 속도를 죽이고, 팔 동작은 그대로라 타자가 일찍 휘두른다. 류현진 일화는 빼거나 한 문장만",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "팔 동작으로 예상한 속도와 실제 속도가 달라 타자가 훨씬 일찍 방망이를 돌리거나 아예 돌리지 못한다",
+      "scope": {
+       "who": "타자",
+       "limit": "속았을 때"
+      },
+      "certainty": "fact",
+      "causal": "팔 동작에서 예상한 속도와 실제 속도의 차이 때문에",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "손가락 두 개 대신 세 개로 잡고 손바닥에 가깝게 쥐어, 손목과 손가락이 만드는 속도를 죽인다",
+      "scope": {
+       "who": "그립",
+       "limit": "대표적인 잡는 법 하나 · 여러 변형이 있다"
+      },
+      "certainty": "fact",
+      "causal": "손목·손가락이 만드는 속도를 줄이려고",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "타이밍이 어긋난 채 맞히면 파울이나 힘없는 타구가 되어 대개 아웃으로 이어진다",
+      "scope": {
+       "who": "타자",
+       "limit": "속은 상태에서 맞혔을 때"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Changeup&action=raw",
+      "quote": "This difference from what is expected by the arm action and the velocity can confuse the batter into swinging the bat far too early"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Changeup&action=raw",
+      "quote": "The ball is held with three fingers (instead of the usual two) and closer to the palm, to kill some of the speed generated by the wrist and fingers."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Changeup&action=raw",
+      "quote": "it will cause a [[foul ball]] or the ball being put into play weakly, usually resulting in an [[Out (baseball)|out]]."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "체인지"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "모든 투수가 세 손가락으로 던진다",
+      "서클 체인지업 하나만 있다",
+      "류현진이 배운 사연에 관한 새 주장(이번에 확인하지 않았다)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 790,
+    "status": "written",
+    "explain": "타자는 투수의 팔 동작을 보고 빠른 공을 예상했다가 방망이를 너무 일찍 돌리곤 합니다. 그렇게 맞히면 파울이나 힘없는 타구가 되어 대개 아웃으로 이어집니다. 체인지업을 잡는 대표적인 방법은 세 손가락으로 손바닥 가까이 쥐어 속도를 죽이는 것입니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "타자는 투수의 팔 동작을 보고 빠른 공을 예상했다가 방망이를 너무 일찍 돌리곤 합니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "그렇게 맞히면 파울이나 힘없는 타구가 되어 대개 아웃으로 이어집니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "체인지업을 잡는 대표적인 방법은 세 손가락으로 손바닥 가까이 쥐어 속도를 죽이는 것입니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 9504,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9504,
+    "hash": "d8284f9562669462",
+    "grade": 2,
+    "path": "스포츠·게임 > 격투기·육상·수영 > 육상",
+    "original": {
+     "question": "선수들이 거의 동시에 결승선을 통과했을 때 고속으로 찍은 이미지로 순위를 가리는 방식은 무엇일까요?",
+     "answer": "사진 판정",
+     "also": [
+      "포토 피니시"
+     ],
+     "hint": "경주 결승선을 한 번에 담은 이미지 중 지금까지 발견된 가장 오래된 것은 1890년에 촬영됐습니다.",
+     "explain": "파라마운트의 영화 엔지니어 로렌초 델 리초는 움직이는 물체를 찍도록 설계된 카메라를 개량했습니다. 1937년 캘리포니아의 델 마 경마 클럽이 첫 대회에서 이 카메라를 결승선 판독에 썼습니다."
+    },
+    "answerScope": {
+     "kind": "경기 순위 판별 방식 이름",
+     "mustDistinguish": [
+      "비디오 판독 — 반칙·규칙 위반을 영상으로 다시 본다",
+      "전자 계시 — 시간만 잰다"
+     ],
+     "finalAnswers": [
+      "사진 판정",
+      "포토 피니시",
+      "사진 판독"
+     ]
+    },
+    "purpose": "이 답을 알면 눈으로 구별 안 되는 접전의 1·2위를 어떻게 가리는지 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "거의 동시에 결승선을 통과할 때 고속으로 찍은 이미지로 순위를 가린다"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "파라마운트 엔지니어 델 리초 · 1937년 델 마 경마 클럽"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "1890년에 촬영",
+      "why": "연도는 이름을 떠올리게 하지 않는다",
+      "direction": "그 화면을 보면 선수 몸이 늘어나 보이고 가로가 시간이라는 눈에 보이는 특징으로. 0.005초 접전은 장면으로 곁들일 수 있으나 \"이 방식으로 갈랐다\"고 쓰지 않는다",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "이 방식에 쓰는 화면은 가로 방향이 위치가 아니라 시간이어서, 아래 눈금으로 각 선수의 통과 시각을 읽는다",
+      "scope": {
+       "who": "결승선 카메라 화면",
+       "limit": "띠 촬영 방식"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "선수의 팔다리가 길게 늘어나거나 잘린 듯 일그러져 보일 수 있다",
+      "scope": {
+       "who": "결승선 카메라 화면",
+       "limit": "움직임에 따라"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "2024년 파리 올림픽 남자 100m에서 라일스(9초784)는 톰프슨(9초789)을 0.005초 차로 이겼다",
+      "scope": {
+       "who": "남자 100m 결승",
+       "limit": "2024 파리 · 문서는 차이만 말하고 어떤 장비로 갈랐는지는 말하지 않는다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Photo_finish&action=raw",
+      "quote": "The horizontal position represents time, and time markings along the bottom of the photo can be used to find the exact crossing time of any racer."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Photo_finish&action=raw",
+      "quote": "Racers may appear distorted based on the movement of their limbs and heads as they cross the line"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Noah_Lyles&action=raw",
+      "quote": "giving a 0.005 second margin over Jamaica's [[Kishane Thompson]] (9.789)."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "사진",
+      "판정",
+      "판독",
+      "포토",
+      "피니시"
+     ],
+     "paraphrase": [
+      "찍은 그림으로 가리기(질문의 몫)",
+      "결승 컷 심판"
+     ],
+     "claims": [
+      "파리 올림픽 100m를 이 방식으로 갈랐다(문서가 말하지 않음)",
+      "1890년이 최초의 사용이다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9504,
+    "status": "written",
+    "hint": "이 화면에서는 선수의 팔다리가 길게 늘어나거나 잘린 듯 일그러져 보이기도 합니다. 가로 방향은 위치가 아니라 시간이어서, 아래 눈금으로 각 선수가 통과한 시각을 읽습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "이 화면에서는 선수의 팔다리가 길게 늘어나거나 잘린 듯 일그러져 보이기도 합니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "가로 방향은 위치가 아니라 시간이어서, 아래 눈금으로 각 선수가 통과한 시각을 읽습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 10495,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 10495,
+    "hash": "79eb1ff6a7a1a953",
+    "grade": 3,
+    "path": "스포츠·게임 > 격투기·육상·수영 > 육상",
+    "original": {
+     "question": "달리기에서 후반 절반을 전반 절반보다 빠르게 달리는 페이스 전략은 무엇일까요?",
+     "answer": "네거티브 스플릿",
+     "also": [
+      "네거티브 스플리트"
+     ],
+     "hint": "반대로 전반 절반을 더 빠르게 달리는 방식에도 따로 이름이 있습니다.",
+     "explain": "엘리우드 킵초게가 2018년에 마라톤 세계기록을 세울 때 네거티브 스플릿이 나왔습니다. 전반에 1시간 1분 6초, 후반에 1시간 33초를 달려 후반이 33초 빨랐습니다."
+    },
+    "answerScope": {
+     "kind": "달리기 페이스 전략 이름",
+     "mustDistinguish": [
+      "포지티브 스플릿 — 전반이 더 빠르다",
+      "이븐 페이스 — 처음부터 끝까지 같은 속도",
+      "막판 스퍼트 — 마지막 구간만 끌어올린다"
+     ],
+     "finalAnswers": [
+      "네거티브 스플릿",
+      "네거티브 스플리트"
+     ]
+    },
+    "purpose": "이 답을 알면 마라톤 기록에서 전반과 후반 시간을 비교해 페이스 운영을 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "후반 절반을 전반 절반보다 빠르게"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "킵초게 2018년 세계기록의 전·후반 시간"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "전반을 더 빠르게 달리는 방식에도 이름이",
+      "why": "질문을 뒤집었을 뿐",
+      "direction": "초반에 일부러 느리게 출발해 힘을 남기는 선수의 장면과, 수영·사이클에서도 쓴다는 점으로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "일부러 느린 속도로 출발한 뒤 끝으로 갈수록 서서히 또는 확 끌어올리는 것이 핵심이다",
+      "scope": {
+       "who": "선수",
+       "limit": "경주 전략"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "달리기뿐 아니라 수영·사이클·철인3종·경마에서도 쓴다",
+      "scope": {
+       "who": "여러 경주 종목",
+       "limit": "전략이 쓰이는 종목"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "속도를 일정하게 유지하는 방식과는 다른 전략으로 구분한다",
+      "scope": {
+       "who": "경주 전략",
+       "limit": "비교"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Negative_split&action=raw",
+      "quote": "the intentional setting of a slower initial pace, followed by a gradual or sudden increase of speed towards the end of the race."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Negative_split&action=raw",
+      "quote": "Negative split strategies are also used in [[swimming (sport)|swimming]]"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Negative_split&action=raw",
+      "quote": "Alternate strategies include ''even splitting'' (racing at a steady pace)"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "네거티브",
+      "스플릿",
+      "스플리트",
+      "negative",
+      "split"
+     ],
+     "paraphrase": [
+      "음(-)의 분할 · 마이너스 나누기 · 부정적 구간",
+      "구간을 쪼갠다"
+     ],
+     "claims": [
+      "이 전략이 가장 좋은 기록을 보장한다",
+      "힘을 아끼면 반드시 후반이 빨라진다"
+     ]
+    },
+    "short": [
+     "hint: 질문과 완전히 다른 길의 직접 단서가 적다(정의를 장면으로 바꾸는 정도). 원문의 반대 전략 언급보다 낫게 쓰지 못하면 F2 의 다른 종목 쓰임을 쓴다"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 10495,
+    "status": "written",
+    "hint": "일부러 느리게 출발했다가 끝으로 갈수록 속도를 끌어올립니다. 달리기뿐 아니라 수영과 사이클에서도 쓰는 전략입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "일부러 느리게 출발했다가 끝으로 갈수록 속도를 끌어올립니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "달리기뿐 아니라 수영과 사이클에서도 쓰는 전략입니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 5290,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5290,
+    "hash": "47e8ab3446f6a370",
+    "grade": 2,
+    "path": "스포츠·게임 > 격투기·육상·수영 > 육상",
+    "original": {
+     "question": "도움닫기를 한 뒤 끝이 뾰족한 긴 기구를 어깨 위로 던져 거리를 겨루는 육상 종목은 무엇일까요?",
+     "answer": "창던지기",
+     "also": [],
+     "hint": "1986년 남자용 기구의 무게중심을 앞으로 옮기는 규격 변경이 있었습니다.",
+     "explain": "1984년 우베 혼이 104.80m를 던지면서 경기의 안전 문제가 커졌습니다. 이 기록도 기구 규격을 바꾸게 된 이유 가운데 하나였습니다."
+    },
+    "answerScope": {
+     "kind": "육상 투척 종목 이름",
+     "mustDistinguish": [
+      "원반던지기 · 포환던지기 · 해머던지기 — 도구의 모양이 다르다"
+     ],
+     "finalAnswers": [
+      "창던지기",
+      "투창"
+     ]
+    },
+    "purpose": "이 답을 알면 육상 중계에서 도움닫기 뒤 긴 기구를 던지는 장면의 유효 기준을 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "도움닫기 · 끝이 뾰족한 긴 기구를 어깨 위로 · 거리 겨루기"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1984년 우베 혼 104.80m와 규격 변경"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "1986년 무게중심",
+      "why": "연도 · 규격은 종목을 떠올리게 하지 않는다",
+      "direction": "원반처럼 빙글 돌며 던지면 안 되고, 끝부터 땅에 꽂히듯 먼저 닿아야 인정된다는 눈에 보이는 규칙으로",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "던진 기구는 부채꼴 안에 떨어지고, 뾰족한 끝이 가장 먼저 땅에 닿아야 기록으로 인정된다",
+      "scope": {
+       "who": "경기 규칙",
+       "limit": "현행 규칙"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "원반처럼 몸을 한 바퀴 돌리거나 등을 던지는 쪽으로 향한 채 시작할 수 없다",
+      "scope": {
+       "who": "선수",
+       "limit": "현행 규칙"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "고대 올림픽의 5종 경기에도 들어 있던 종목이다",
+      "scope": {
+       "who": "고대 올림픽",
+       "limit": "기원전 708년 5종 경기"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Javelin_throw&action=raw",
+      "quote": "A throw is only legal if the tip of the javelin lands within this sector, and is the first part of the javelin to strike the ground."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Javelin_throw&action=raw",
+      "quote": "the athlete is prohibited from turning completely around or starting with their back facing the direction of the throw."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Javelin_throw&action=raw",
+      "quote": "The javelin throw was added to the [[Ancient Olympic Games]] as part of the [[pentathlon]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "창",
+      "javelin",
+      "투창",
+      "창던지기"
+     ],
+     "paraphrase": [
+      "긴 무기 던지기",
+      "사냥·전쟁 무기를 던진다는 풀이(기구 이름을 그대로 줌)",
+      "\"던지는 창살\""
+     ],
+     "claims": [
+      "1984년 기록이 규격 변경의 유일한 이유다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5290,
+    "status": "written",
+    "hint": "원반 선수처럼 몸을 한 바퀴 돌려 던질 수 없습니다. 기구의 뾰족한 끝이 가장 먼저 땅에 닿아야 기록으로 인정됩니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "원반 선수처럼 몸을 한 바퀴 돌려 던질 수 없습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "기구의 뾰족한 끝이 가장 먼저 땅에 닿아야 기록으로 인정됩니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 5241,
+   "newIs": {
+    "hint": "Y",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5241,
+    "hash": "2574a579eb877c06",
+    "grade": 3,
+    "path": "스포츠·게임 > 야구 > 규칙",
+    "original": {
+     "question": "야구에서 잡힌 외야 뜬공으로 주자가 득점하면 타수에 넣지 않는 기록을 무엇이라고 할까요?",
+     "answer": "희생 플라이",
+     "also": [
+      "SF"
+     ],
+     "hint": "1941년에는 이 규정이 없어, 테드 윌리엄스의 타율을 두고도 계산 이야기가 나옵니다.",
+     "explain": "1908년 생겼다가 1931년 사라졌고, 1939년 부활했다가 이듬해 다시 없어졌습니다. 마지막으로 채택된 것은 1954년입니다."
+    },
+    "answerScope": {
+     "kind": "야구 타격 기록 이름",
+     "mustDistinguish": [
+      "희생 번트 — 번트로 주자를 보낸다",
+      "진루타 — 땅볼로 주자를 보내도 타수에 들어간다"
+     ],
+     "finalAnswers": [
+      "희생 플라이",
+      "SF",
+      "희생 뜬공"
+     ]
+    },
+    "purpose": "이 답을 알면 뜬공 아웃인데 타점이 올라가고 타율은 그대로인 까닭을 이해할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "잡힌 외야 뜬공으로 주자가 득점하면 타수에 넣지 않는 기록"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "테드 윌리엄스의 타율",
+      "why": "이름으로 이어지지 않고 문장이 어렵다",
+      "direction": "3루 주자가 베이스를 밟고 기다리다 잡는 순간 뛰는 태그업 장면과, 타율은 안 깎이는 점으로. 타자가 아웃되면서 팀에 점수를 준다는 말은 답의 뜻풀이이므로 쓰지 않는다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "voice",
+      "text": "1908년 생겼다가",
+      "why": "주어가 없다",
+      "direction": "원문 연혁을 그대로 살리되 첫 문장에 \"이 기록 규정은\"처럼 주어를 세운다. 정답 이름을 써도 된다(해설은 답 공개 뒤)",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "3루 주자는 베이스에 붙어 기다리다 야수가 공을 잡는 순간 홈으로 달린다(태그업)",
+      "scope": {
+       "who": "3루 주자",
+       "limit": "경우에 따라 2루·1루 주자도"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "타율 계산에서는 볼넷처럼 빠지지만 출루율은 내려간다",
+      "scope": {
+       "who": "타자 기록",
+       "limit": "현행 규칙"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "이 규정은 1908년에 생겼다가 1931년에 없어졌다",
+      "scope": {
+       "who": "메이저리그 기록 규칙",
+       "limit": "1908~1931"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "1939년에 되살아났다가 1940년에 다시 없어지고, 1954년에 마지막으로 채택되었다",
+      "scope": {
+       "who": "메이저리그 기록 규칙",
+       "limit": "1939 · 1940 · 1954"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%9D%AC%EC%83%9D_%ED%94%8C%EB%9D%BC%EC%9D%B4&action=raw",
+      "quote": "3루 주자(경우에 따라서는 2루나 1루 주자)는 원래의 누상에서 기다리고 있다가, 야수가 공을 잡는 순간 홈으로 진루하여 득점에 성공한다."
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%9D%AC%EC%83%9D_%ED%94%8C%EB%9D%BC%EC%9D%B4&action=raw",
+      "quote": "타율 계산에서는 볼넷과 마찬가지로 무시되지만, [[출루율]]은 낮아진다."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sacrifice_fly&action=raw",
+      "quote": "was instituted in 1908, only to be discontinued in 1931"
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Sacrifice_fly&action=raw",
+      "quote": "The rule was again adopted in 1939, only to be eliminated again in 1940, before being adopted for the last time in 1954."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "희생",
+      "플라이",
+      "SF",
+      "sacrifice"
+     ],
+     "paraphrase": [
+      "자기를 내주고 점수를 만든다",
+      "팀을 위해 아웃을 바친다",
+      "뜬 공(질문의 몫)"
+     ],
+     "claims": [
+      "1954년 이후에는 규칙이 바뀌지 않았다",
+      "윌리엄스의 타율 계산에 관한 새 주장"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5241,
+    "status": "written",
+    "hint": "3루 주자는 베이스에 붙어 기다리다가, 야수가 공을 잡는 순간 홈으로 달립니다. 이때 타자의 타율은 그대로지만 출루율은 내려갑니다.",
+    "explain": "메이저리그에서 희생 플라이 규정은 1908년에 생겼다가 1931년에 없어졌습니다. 1939년에 되살아났지만 이듬해 다시 없어졌고, 1954년에 마지막으로 채택되었습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "3루 주자는 베이스에 붙어 기다리다가, 야수가 공을 잡는 순간 홈으로 달립니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "이때 타자의 타율은 그대로지만 출루율은 내려갑니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "메이저리그에서 희생 플라이 규정은 1908년에 생겼다가 1931년에 없어졌습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "1939년에 되살아났지만 이듬해 다시 없어졌고, 1954년에 마지막으로 채택되었습니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 12509,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 12509,
+    "hash": "797e5b1bfa941cc0",
+    "grade": 3,
+    "path": "인문·사회 > 경제·금융 상식 > 금융 상품·시장",
+    "original": {
+     "question": "투자자가 원하면 회사에서 받을 빚을 그 회사 주식으로 바꿀 수 있는 금융 상품은 무엇일까요?",
+     "answer": "전환사채",
+     "also": [
+      "CB"
+     ],
+     "hint": "만기가 정해져 있고 그때까지 정기적으로 이자가 지급됩니다.",
+     "explain": "전환사채가 처음 발행된 곳은 1843년 뉴욕의 이리 철도회사였습니다. 투자자가 주식을 받을 권리도 함께 얻는 만큼, 수익률은 그런 권리가 없는 비슷한 채권보다 대체로 낮습니다."
+    },
+    "answerScope": {
+     "kind": "금융 상품(채권) 이름",
+     "mustDistinguish": [
+      "신주인수권부사채(BW) — 채권은 남고 새 주식을 살 권리가 따로 붙는다",
+      "교환사채 — 발행회사가 가진 다른 주식과 바꾼다"
+     ],
+     "finalAnswers": [
+      "전환사채",
+      "CB"
+     ]
+    },
+    "purpose": "이 답을 알면 기업의 자금 조달 뉴스에서 빚이 주식이 될 수 있는 상품을 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "원하면 받을 빚을 그 회사 주식으로 바꿀 수 있는 금융 상품"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1843년 이리 철도회사 첫 발행 · 권리가 붙는 대신 수익률이 대체로 낮다"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "만기와 정기 이자",
+      "why": "모든 회사채에 맞는 말",
+      "direction": "국내에서 삼성에버랜드 발행 논란으로 널리 알려진 상품이라는 장면으로. 또는 채권과 지분의 두 얼굴. 사건은 사실만 짧게 · 유무죄 평가를 덧붙이지 않는다",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "1996년 삼성에버랜드가 이 상품을 싼값에 발행해 이재용에게 넘어간 일이 큰 법정 다툼이 되었고, 2009년 대법원은 에버랜드 건에서 무죄 취지 판단을 내렸다",
+      "scope": {
+       "who": "삼성에버랜드",
+       "limit": "1996년 발행 · 2009년 대법원 판결 · 삼성SDS 신주인수권부사채 건과 다르다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "빚(채권)과 지분의 성격을 함께 가진 섞인 형태의 증권이다",
+      "scope": {
+       "who": "이 상품",
+       "limit": "일반적 성격"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "투자자는 채권의 확실함과 주식의 투기성을 견주어 고를 수 있다",
+      "scope": {
+       "who": "투자자",
+       "limit": "선택권"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%82%BC%EC%84%B1%EC%97%90%EB%B2%84%EB%9E%9C%EB%93%9C_%EC%A0%84%ED%99%98%EC%82%AC%EC%B1%84_%EC%A0%80%EA%B0%80_%EB%B0%B0%EC%A0%95_%EC%82%AC%EA%B1%B4&action=raw",
+      "quote": "[[2009년]] [[5월 29일]] 대법원 전원합의체, 삼성 에버랜드 전환사채 저가 배정에 대해 5:5 [[양승태]] 대법원장의 판단으로 유죄를 파기하고 무죄 선고"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Convertible_bond&action=raw",
+      "quote": "It is a [[hybrid security]] with debt- and equity-like features."
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%84%ED%99%98%EC%82%AC%EC%B1%84&action=raw",
+      "quote": "투자자는 사채의 확실성과 주식의 투기성을 비교, 교량하여 선택할 수 있으며"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "전환",
+      "사채",
+      "CB",
+      "convertible"
+     ],
+     "paraphrase": [
+      "바꿀 수 있는 빚 문서(질문의 몫)",
+      "갈아타는 채권"
+     ],
+     "claims": [
+      "에버랜드 건이 유죄로 확정됐다",
+      "세계 최초가 이리 철도회사라는 단정(해설 원문 몫)",
+      "신주인수권부사채와 같은 상품이다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 12509,
+    "status": "written",
+    "hint": "1996년 삼성에버랜드가 이 상품을 발행했을 때, 그 가격을 두고 큰 법정 다툼이 벌어졌습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "1996년 삼성에버랜드가 이 상품을 발행했을 때, 그 가격을 두고 큰 법정 다툼이 벌어졌습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 4885,
+   "newIs": {
+    "hint": "Y",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 4885,
+    "hash": "8f7006ec9b4baa9d",
+    "grade": 3,
+    "path": "스포츠·게임 > e스포츠·비디오게임 > PC·온라인 게임",
+    "original": {
+     "question": "고든 프리먼이 외계 생물에 점령된 블랙 메사 연구소를 탈출하는 밸브의 1998년 1인칭 슈팅 게임은 무엇일까요?",
+     "answer": "하프라이프",
+     "also": [
+      "Half-Life",
+      "하프라이프1"
+     ],
+     "hint": "이야기를 컷신보다 주로 스크립트 장면으로 전해 조작이 거의 끊기지 않습니다.",
+     "explain": "『카운터 스트라이크』는 민 레와 제스 클리프가 이 게임의 모드로 개발한 데서 시작했습니다. 첫 베타판은 1999년 6월에 나왔습니다."
+    },
+    "answerScope": {
+     "kind": "1998년 비디오게임 제목",
+     "mustDistinguish": [
+      "하프라이프 2 — 2004년 속편",
+      "카운터 스트라이크 — 이 게임의 모드에서 나온 다른 게임"
+     ],
+     "finalAnswers": [
+      "하프라이프",
+      "Half-Life",
+      "하프라이프1"
+     ]
+    },
+    "purpose": "이 답을 알면 1인칭 슈팅 게임 역사에서 쇠지렛대를 든 주인공과 람다 표시가 어느 작품인지 알 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "고든 프리먼이 블랙 메사 연구소를 탈출 · 밸브 · 1998년 1인칭 슈팅"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "컷신보다 스크립트 장면",
+      "why": "해 보지 않은 사람에게 이어지지 않는다",
+      "direction": "빠루를 든 주인공과 머리에 달라붙는 헤드크랩이라는 눈에 보이는 상징으로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "두 문장 모두 카운터 스트라이크",
+      "why": "정답 게임 이야기가 없다",
+      "direction": "람다 표시가 반감기와 이어지는 기호라는 점을 중심에 두고, 상과 속편을 한 마디. 카운터 스트라이크는 빼거나 모드로 태어났다는 한 문장만",
+      "uses": [
+       "F3",
+       "F4",
+       "F5"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "주인공이 맨 처음 받는 무기는 쇠지렛대(빠루)다",
+      "scope": {
+       "who": "플레이어",
+       "limit": "무기 가운데 첫 번째"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "사람의 머리에 달라붙어 좀비로 만드는 외계 생물 헤드크랩이 나온다",
+      "scope": {
+       "who": "시리즈의 적",
+       "limit": "시리즈 공통"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "시리즈의 상징은 그리스 문자 람다(λ)이며, 주인공의 방호복과 연구소 구역 이름에 처음 등장한다",
+      "scope": {
+       "who": "시리즈 상징",
+       "limit": "첫 작품 기준"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "물리학에서 λ는 붕괴 상수를 나타내는 기호이고, 반감기는 이 상수로 계산한다(반감기 = ln2 / λ)",
+      "scope": {
+       "who": "방사성 붕괴",
+       "limit": "지수 붕괴 · 게임 제목의 영어 뜻이 반감기와 같다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     },
+     {
+      "id": "F5",
+      "role": "explain",
+      "text": "50개가 넘는 PC \"올해의 게임\" 상을 받았고, 2004년 속편이 나왔다",
+      "scope": {
+       "who": "이 게임",
+       "limit": "1998년 작 · 속편 2004"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S5"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%98%ED%94%84%EB%9D%BC%EC%9D%B4%ED%94%84_(%EB%B9%84%EB%94%94%EC%98%A4_%EA%B2%8C%EC%9E%84)&action=raw",
+      "quote": "가장 먼저 기본적으로 쇠지렛대(Crowbar)가 주어진다."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Half-Life_(series)&action=raw",
+      "quote": "[[Headcrab|headcrabs]], parasitic aliens who latch on to heads and convert humans into mindless zombies"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Half-Life_(series)&action=raw",
+      "quote": "The series' main recurring symbol is the Greek [[lambda]]."
+     },
+     {
+      "id": "S4",
+      "url": "https://en.wikipedia.org/w/index.php?title=Half-life&action=raw",
+      "quote": "*{{mvar|λ}} is called the [[decay constant]] of the decaying quantity"
+     },
+     {
+      "id": "S5",
+      "url": "https://en.wikipedia.org/w/index.php?title=Half-Life_(video_game)&action=raw",
+      "quote": "won more than 50 [[PC game|PC]] \"[[List of Game of the Year awards|Game of the Year]]\" awards."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "하프",
+      "라이프",
+      "Half",
+      "Life",
+      "반감기"
+     ],
+     "paraphrase": [
+      "절반의 삶 · 반쪽 인생",
+      "방사능이 절반으로 줄어드는 시간"
+     ],
+     "claims": [
+      "제작자가 제목을 반감기에서 따왔다고 말했다(이번에 문서로 확인하지 않았다 — \"제목이 반감기를 뜻하는 영어\"까지만)",
+      "\"올해의 게임\" 상의 정확한 개수"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 4885,
+    "status": "written",
+    "hint": "주인공이 맨 처음 받는 무기는 쇠지렛대, 이른바 ‘빠루’입니다. 사람의 머리에 달라붙어 좀비로 만드는 외계 생물 헤드크랩이 나옵니다.",
+    "explain": "제목인 하프라이프는 ‘반감기’를 뜻하는 영어이기도 합니다. 주인공의 방호복에는 시리즈의 상징인 그리스 문자 람다(λ)가 있습니다. 물리학에서 람다는 반감기를 계산할 때 쓰는 붕괴 상수의 기호입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "주인공이 맨 처음 받는 무기는 쇠지렛대, 이른바 ‘빠루’입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "사람의 머리에 달라붙어 좀비로 만드는 외계 생물 헤드크랩이 나옵니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "제목인 하프라이프는 ‘반감기’를 뜻하는 영어이기도 합니다.",
+       "f": [
+        "F4"
+       ]
+      },
+      {
+       "s": "주인공의 방호복에는 시리즈의 상징인 그리스 문자 람다(λ)가 있습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "물리학에서 람다는 반감기를 계산할 때 쓰는 붕괴 상수의 기호입니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 10093,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 10093,
+    "hash": "5905dc09bf49ae9f",
+    "grade": 3,
+    "path": "인문·사회 > 경제·금융 상식 > 경제 개념·지표",
+    "original": {
+     "question": "경제학에서 정부가 지출을 늘리거나 시장에 개입하면서 민간의 투자나 활동이 줄어드는 현상을 무엇이라고 할까요?",
+     "answer": "구축 효과",
+     "also": [
+      "밀어내기 효과",
+      "구축"
+     ],
+     "hint": "지금 쓰는 명칭이 생기기 전부터 이 생각은 적어도 18세기까지 거슬러 올라갑니다.",
+     "explain": "2008년 경기 침체 뒤 미국 연방정부가 차입을 크게 늘리자 구축 효과를 걱정하는 목소리가 나왔습니다. 경제학자 폴 크루그먼은 당시 금리가 예상과 달리 오히려 내려갔다고 지적했습니다."
+    },
+    "answerScope": {
+     "kind": "경제 현상 이름",
+     "mustDistinguish": [
+      "승수 효과 — 정부 지출이 소득을 몇 배로 늘린다",
+      "유동성 함정 — 금리를 내려도 투자가 늘지 않는다"
+     ],
+     "finalAnswers": [
+      "구축 효과",
+      "밀어내기 효과",
+      "구축",
+      "크라우딩 아웃"
+     ]
+    },
+    "purpose": "이 답을 알면 재정 확대 뉴스에서 금리가 올라 민간 투자가 줄 수 있다는 걱정을 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "정부 지출·개입으로 민간 투자·활동이 줄어드는 현상"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "2008년 뒤 우려와 크루그먼의 금리 지적"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "18세기까지 거슬러",
+      "why": "연혁은 답으로 이어지지 않는다",
+      "direction": "정부가 나랏빚을 크게 내면 금리가 뛰어 기업이 돈 빌리기를 망설인다는 뉴스 장면으로. 국채 발행과 금리의 연결은 F1·F2 의 말 그대로 \"금리가 오르면\"까지",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "정부 지출이 늘 때 금리가 많이 오를수록 이 현상의 정도가 커진다",
+      "scope": {
+       "who": "거시경제 모형",
+       "limit": "IS-LM 설명 · 금리가 오를 때"
+      },
+      "certainty": "fact",
+      "causal": "금리 상승이 지출의 효과를 누르기 때문",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "금리가 오르면 민간 투자가 줄고 성장이 둔해진다",
+      "scope": {
+       "who": "민간 투자",
+       "limit": "경제학 설명 · 학파에 따라 크기 논쟁이 있다"
+      },
+      "certainty": "fact",
+      "causal": "금리가 오르면 민간 투자가 줄어서",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "정부가 빚을 더 낼 때 가계와 금융시장이 어떻게 반응하는지는 학파마다 생각이 다르다",
+      "scope": {
+       "who": "경제학",
+       "limit": "논쟁 중"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Crowding_out_(economics)&action=raw",
+      "quote": "the extent of crowding out is greater the more interest rate increases when government spending rises."
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Crowding_out_(economics)&action=raw",
+      "quote": "Higher interest rates reduce private investment, and this reduces growth."
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Crowding_out_(economics)&action=raw",
+      "quote": "different schools of economic thought differ on how households and financial markets would react to more government borrowing"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "구축",
+      "밀어내기",
+      "크라우딩",
+      "crowding"
+     ],
+     "paraphrase": [
+      "몰아냄 · 쫓아냄 · 밀려남 · 내쫓김",
+      "\"악화가 양화를 구축한다\"(답 낱말이 그대로 나옴)"
+     ],
+     "claims": [
+      "정부 지출이 늘면 언제나 금리가 오른다",
+      "크루그먼 지적에 대한 새 주장(해설의 몫)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 10093,
+    "status": "written",
+    "hint": "둘 사이를 잇는 고리는 금리입니다. 정부 지출이 늘 때 금리가 많이 오를수록 이 현상도 커집니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "둘 사이를 잇는 고리는 금리입니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      },
+      {
+       "s": "정부 지출이 늘 때 금리가 많이 오를수록 이 현상도 커집니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 397,
+   "newIs": {
+    "hint": "X",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 397,
+    "hash": "7d5fe78f3f03f12e",
+    "grade": 3,
+    "path": "인문·사회 > 경제·금융 상식 > 경제 개념·지표",
+    "original": {
+     "question": "어떤 선택 때문에 포기한 대안들 가운데 가장 가치가 큰 것의 가치를 경제학에서 무엇이라고 할까요?",
+     "answer": "기회비용",
+     "also": [
+      "기회원가",
+      "오포튜니티 코스트"
+     ],
+     "hint": "선택으로 잃는 가치를 뜻하지만, 언제나 돈의 가치만을 말하는 것은 아닙니다.",
+     "explain": "20세기 초 오스트리아 경제학자 프리드리히 폰 비저가 이 개념을 경제학에 도입했습니다. 비슷한 생각은 그전부터 있었습니다."
+    },
+    "answerScope": {
+     "kind": "경제 개념 이름",
+     "mustDistinguish": [
+      "매몰비용 — 이미 써 버려 돌려받지 못하는 비용",
+      "회계비용 — 실제로 지출한 돈"
+     ],
+     "finalAnswers": [
+      "기회비용",
+      "기회원가",
+      "오포튜니티 코스트"
+     ]
+    },
+    "purpose": "이 답을 알면 무언가를 고를 때 내지 않은 돈까지 따져야 하는 까닭을 설명할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "explain"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "포기한 대안 중 가장 가치가 큰 것의 가치"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "선택으로 잃는 가치",
+      "why": "질문 뜻풀이의 반복",
+      "direction": "\"공짜 점심은 없다\"는 말이나 야근 대신 놀 때의 장면으로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "사실",
+      "text": "20세기 초 비저가 도입",
+      "why": "19세기 말에 세웠다",
+      "direction": "비저가 1884년 논문에서 세우고 1889년 책에서 넓혔다고 고친다. 그전부터 생각이 있었다는 말은 둘 수 있다. 깨진 창문 비유를 보탤 수 있다",
+      "uses": [
+       "F3",
+       "F4"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "\"세상에 공짜 점심은 없다\"는 말은 경제학에서 이 개념을 설명할 때 쓴다",
+      "scope": {
+       "who": "속담",
+       "limit": "경제학 문헌의 쓰임"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "친구와 보낸 금요일 저녁의 값에는, 야근했다면 벌 수 있었던 돈까지 들어간다",
+      "scope": {
+       "who": "개인의 선택",
+       "limit": "예시"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "비저는 1884년 논문에서 이 개념을 세우고 1889년 책에서 넓혔다",
+      "scope": {
+       "who": "프리드리히 폰 비저",
+       "limit": "19세기 말 · 개념과 비슷한 생각은 그 전에도 있었다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "프랑스의 바스티아가 말한 깨진 창문 이야기처럼, 이 비용을 놓치면 손해를 보는 결정을 하기 쉽다",
+      "scope": {
+       "who": "바스티아의 비유",
+       "limit": "경제학의 고전 예"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=No_such_thing_as_a_free_lunch&action=raw",
+      "quote": "it is used in [[economics]] literature to describe [[opportunity cost]]."
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B8%B0%ED%9A%8C%EB%B9%84%EC%9A%A9&action=raw",
+      "quote": "당신의 친구와 함께한 금요일 저녁의 음주 가무에 대한 기회비용은 만약 당신이 회사에서 야근을 했다면 벌 수 있었던 돈의 양"
+     },
+     {
+      "id": "S3",
+      "url": "https://ebsco.com/research-starters/economics/opportunity-cost",
+      "quote": "developing the concept of opportunity cost in his 1884 thesis"
+     },
+     {
+      "id": "S4",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%B8%B0%ED%9A%8C%EB%B9%84%EC%9A%A9&action=raw",
+      "quote": "깨어진 창문의 손실(the broken window fallacy)과 같이 기회비용을 무시하는 것은 손실을 유발하는 경제적 결정을 낳을 수 있다."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "기회",
+      "비용",
+      "opportunity"
+     ],
+     "paraphrase": [
+      "놓친 찬스의 값",
+      "대신 할 수 있었던 때의 값어치(질문의 몫)"
+     ],
+     "claims": [
+      "비저가 20세기 초에 처음 도입했다",
+      "비저가 opportunity cost 라는 영어 말을 1884년에 처음 만들었다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 397,
+    "status": "written",
+    "hint": "경제학에서는 ‘세상에 공짜 점심은 없다’는 말로 이 개념을 설명합니다. 친구와 보낸 금요일 저녁의 값에는, 야근했다면 벌 수 있었던 돈까지 들어갑니다.",
+    "explain": "기회비용을 빠뜨리고 따지면 손해를 보는 결정을 하기 쉽습니다. 이 개념은 오스트리아 경제학자 프리드리히 폰 비저가 1884년 논문에서 세우고 1889년 책에서 넓혔습니다. 비슷한 생각은 그전에도 있었습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "경제학에서는 ‘세상에 공짜 점심은 없다’는 말로 이 개념을 설명합니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "친구와 보낸 금요일 저녁의 값에는, 야근했다면 벌 수 있었던 돈까지 들어갑니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "기회비용을 빠뜨리고 따지면 손해를 보는 결정을 하기 쉽습니다.",
+       "f": [
+        "F4"
+       ]
+      },
+      {
+       "s": "이 개념은 오스트리아 경제학자 프리드리히 폰 비저가 1884년 논문에서 세우고 1889년 책에서 넓혔습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "비슷한 생각은 그전에도 있었습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ]
+  },
+  {
+   "id": 4396,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 4396,
+    "hash": "a9cfc326931589cd",
+    "grade": 3,
+    "path": "스포츠·게임 > e스포츠·비디오게임 > e스포츠 대회·리그",
+    "original": {
+     "question": "리그 오브 레전드 월드 챔피언십인 롤드컵에서 우승 팀이 들어 올리는 트로피의 이름은 무엇일까요?",
+     "answer": "소환사의 컵",
+     "also": [
+      "소환사컵"
+     ],
+     "hint": "2022년 라이엇 게임즈가 보석 브랜드 티파니앤코와 손잡은 대상입니다.",
+     "explain": "라이엇은 처음 무게를 약 32kg으로 정했지만, 우승 팀이 들어 올릴 수 있게 더 가볍게 만들었습니다."
+    },
+    "answerScope": {
+     "kind": "e스포츠 우승 트로피 이름",
+     "mustDistinguish": [
+      "MSI 트로피 등 다른 대회 우승컵 — 롤드컵이 아니다"
+     ],
+     "finalAnswers": [
+      "소환사의 컵",
+      "소환사컵"
+     ]
+    },
+    "purpose": "이 답을 알면 롤드컵 결승에서 우승팀이 드는 컵을 이름으로 말할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "롤드컵에서 우승팀이 들어 올리는 트로피의 이름"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "처음 약 32kg에서 더 가볍게"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "티파니앤코",
+      "why": "브랜드는 트로피 이름으로 이어지지 않는다",
+      "direction": "이 게임에서 플레이어 자신을 부르는 설정상의 호칭이 트로피 이름에 들어간다는 직접 단서로. 영어 원어와 한국어 번역 글자는 쓰지 않는다",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "2014년 이전 게임 설정에서 플레이어는 챔피언을 부리는 \"Summoner\"라 불렸다",
+      "scope": {
+       "who": "게임 설정",
+       "limit": "2014년 9월에 설정에서 빠졌지만 게임 속 말에는 남아 있다는 부분은 문서가 말하지 않는다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "2012년 시즌2를 위해 처음 내놓은 판은 높이 70cm에 황동·순은으로 만들고 24K 금으로 장식했다",
+      "scope": {
+       "who": "2012년 판 트로피",
+       "limit": "2012년 판 · 이후 새로 만든 판과 다르다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=League_of_Legends&action=raw",
+      "quote": "Before 2014, players existed in-universe as political leaders, or \"Summoners\", commanding champions"
+     },
+     {
+      "id": "S2",
+      "url": "https://thomaslyte.com/case-study/league-of-legends-summoners-cup",
+      "quote": "Standing at 70cm, the Summoner’s Cup was cast in brass and sterling silver, with 24-carat gold accents"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "소환",
+      "소환사",
+      "Summoner",
+      "협곡"
+     ],
+     "paraphrase": [
+      "불러내는 사람 · 부르는 자 · 마법으로 불러오는 이",
+      "게임 첫 안내 음성 문장 인용"
+     ],
+     "claims": [
+      "지금 설정에서도 플레이어가 그 호칭의 인물로 등장한다",
+      "2012년 판 크기가 현재 트로피의 크기다"
+     ]
+    },
+    "short": [
+     "hint: 컵의 생김새 말고 이름으로 이어지는 길이 \"플레이어 호칭\" 하나뿐이다. 게임을 모르는 사람에게는 여전히 어렵다"
+    ]
+   },
+   "written": {
+    "rev": "r4",
+    "id": 4396,
+    "status": "written",
+    "hint": "예전 게임 설정에서 플레이어는 챔피언을 부리는 인물이었습니다. 그때 플레이어를 가리키던 호칭이 이 트로피의 이름에 들어 있습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "예전 게임 설정에서 플레이어는 챔피언을 부리는 인물이었습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "그때 플레이어를 가리키던 호칭이 이 트로피의 이름에 들어 있습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 1631,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 1631,
+    "hash": "ce7888623c621a9a",
+    "grade": 1,
+    "path": "스포츠·게임 > e스포츠·비디오게임 > 고전 게임(1980~90년대)",
+    "original": {
+     "question": "1998년 한국에 출시된 뒤 프로 선수와 팀이 생기고 TV 중계 대회까지 열린 블리자드의 실시간 전략 게임은 무엇일까요?",
+     "answer": "스타크래프트",
+     "also": [],
+     "hint": "2007년 5월까지 한국에서만 약 450만 장이 팔렸습니다.",
+     "explain": "스타크래프트는 한국어판 없이 영문판 그대로 나왔는데도 큰 인기를 끌었습니다. 이후 한글 채팅을 돕는 ‘한스타’ 같은 프로그램도 퍼졌습니다."
+    },
+    "answerScope": {
+     "kind": "블리자드 실시간 전략 게임 제목",
+     "mustDistinguish": [
+      "워크래프트 — 판타지 배경",
+      "커맨드 앤 컨커 — 블리자드 작품이 아니다"
+     ],
+     "finalAnswers": [
+      "스타크래프트",
+      "StarCraft",
+      "스타크래프트 1"
+     ]
+    },
+    "purpose": "이 답을 알면 한국 e스포츠의 출발점이 된 게임을 말할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "1998년 한국 출시 · 프로 선수·팀·TV 중계 · 블리자드 실시간 전략"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "한국어판 없이 영문판으로 인기 · 한글 채팅 프로그램"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "약 450만 장",
+      "why": "판매량은 제목으로 이어지지 않는다",
+      "direction": "테란·저그·프로토스라는 세 종족 이름으로(쉬운 카드라 직접 단서가 맞다)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "테란, 저그, 프로토스 세 종족이 우주에서 전쟁을 벌인다",
+      "scope": {
+       "who": "게임 배경",
+       "limit": "26세기 배경"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "자원을 모으는 일꾼은 테란의 SCV, 프로토스의 프로브, 저그의 드론이다",
+      "scope": {
+       "who": "게임 규칙",
+       "limit": "종족별 일꾼"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8A%A4%ED%83%80%ED%81%AC%EB%9E%98%ED%94%84%ED%8A%B8&action=raw",
+      "quote": "[[초능력]]과 과학 기술이 고도로 발달한 외계 종족인 [[프로토스]]({{lang|en|Protoss}}) 사이의 전쟁을 다루고 있다."
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8A%A4%ED%83%80%ED%81%AC%EB%9E%98%ED%94%84%ED%8A%B8&action=raw",
+      "quote": "자원은 종족 별로 존재하는 일꾼 유닛([[테란]]의 ‘SCV’, [[프로토스]]의 ‘프로브’, [[저그]]의 ‘드론’)을 통해 채취할 수 있다."
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "스타",
+      "크래프트",
+      "StarCraft"
+     ],
+     "paraphrase": [
+      "별의 기술 · 우주선 공예"
+     ],
+     "claims": [
+      "판매량 450만 장의 기준 달",
+      "모든 대회의 첫 종목이었다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 1631,
+    "status": "written",
+    "hint": "테란, 저그, 프로토스 세 종족이 우주에서 전쟁을 벌입니다. SCV, 드론, 프로브 같은 일꾼이 자원을 모읍니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "테란, 저그, 프로토스 세 종족이 우주에서 전쟁을 벌입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "SCV, 드론, 프로브 같은 일꾼이 자원을 모읍니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 7141,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 7141,
+    "hash": "db141086f4ab3d03",
+    "grade": 2,
+    "path": "인문·사회 > 서양사 > 중세 유럽",
+    "original": {
+     "question": "중세의 기사도와 사랑을 다룬 이야기에서 이어져, 오늘날 사랑 이야기를 뜻하게 된 영어 낱말은 무엇일까요?",
+     "answer": "로맨스",
+     "also": [
+      "로망스"
+     ],
+     "hint": "아서왕과 원탁의 기사 이야기도 이 갈래에 속합니다.",
+     "explain": "중세에는 라틴어에서 갈라진 토박이말과 그 말로 쓴 작품을 함께 가리켰습니다. 낱말의 뿌리는 ‘로마의’를 뜻하는 라틴어에 있습니다."
+    },
+    "answerScope": {
+     "kind": "영어 낱말",
+     "mustDistinguish": [
+      "러브 — 사랑 자체를 뜻하는 다른 낱말",
+      "로망 — 프랑스어에서 온 다른 쓰임의 말"
+     ],
+     "finalAnswers": [
+      "로맨스",
+      "로망스",
+      "romance"
+     ]
+    },
+    "purpose": "이 답을 알면 사랑 이야기를 가리키는 말이 중세 이야기에서 왔다는 것을 설명할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "중세 기사도·사랑 이야기에서 이어져 오늘날 사랑 이야기를 뜻하는 영어 낱말"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "중세에는 토박이말과 그 말로 쓴 작품 · 뿌리는 로마의"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "아서왕과 원탁의 기사",
+      "why": "질문의 기사도 이야기를 보기로 다시 말함",
+      "direction": "\"내가 하면 ○○, 남이 하면 불륜\"이라는 익숙한 말의 빈칸으로. 네 글자 줄임말과 앞 글자는 쓰지 않는다. 빈칸 바로 앞의 \"내가\"는 관용구 인용이다",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "\"내가 하면 이것, 남이 하면 불륜\"이라는 말에 쓰이는 낱말이다(줄임말 신조어의 원래 문장)",
+      "scope": {
+       "who": "한국어 유행어",
+       "limit": "1990년대부터 정치권 등에서 널리 쓰임"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%82%B4%EB%A1%9C%EB%82%A8%EB%B6%88&action=raw",
+      "quote": "\"내가 하면 로맨스, 남이 하면 불륜\"의 [[줄임말]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "로맨",
+      "로망",
+      "romance",
+      "내로남불"
+     ],
+     "paraphrase": [
+      "연애담·사랑 이야기(질문의 몫)",
+      "낭만(같은 낱말의 옮김)"
+     ],
+     "claims": [
+      "이 말을 처음 만든 사람이 누구라는 단정"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 7141,
+    "status": "written",
+    "hint": "‘내가 하면 ~, 남이 하면 불륜’이라는 말의 빈자리에 들어갑니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "‘내가 하면 ~, 남이 하면 불륜’이라는 말의 빈자리에 들어갑니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  }
+ ]
+}
