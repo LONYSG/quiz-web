@@ -1,0 +1,2824 @@
+{
+ "done": true,
+ "rev": "r4",
+ "batch": "handoff-03",
+ "cards": [
+  {
+   "rev": "r4",
+   "id": 8603,
+   "hash": "5a1ffddf90d63955",
+   "grade": 2,
+   "path": "문화·예술 > 세계 영화 > 배우·영화인",
+   "original": {
+    "question": "🥋🐉🦶🎬 — 이모지가 나타내는 세계 인물은?",
+    "answer": "이소룡",
+    "also": [
+     "브루스 리",
+     "리샤오룽"
+    ],
+    "hint": "1970년대 · 홍콩 · 쿵후 영화 스타",
+    "explain": "이모지: 무술복 · 용 · 발차기 · 영화"
+   },
+   "answerScope": {
+    "kind": "실존 인물(배우·무술가)",
+    "mustDistinguish": [
+     "성룡 — 노란 작업복·쌍절곤 같은 이 사람 쪽 표지로 가른다",
+     "이연걸 — 1970년대 활동과 쌍절곤으로 가른다"
+    ],
+    "finalAnswers": [
+     "이소룡",
+     "브루스 리",
+     "리샤오룽",
+     "리전판",
+     "이진번"
+    ]
+   },
+   "purpose": "이 답을 알면 노란 작업복과 쌍절곤 패러디가 누구를 따라 한 것인지 알아볼 수 있다",
+   "rewrite": [
+    "hint",
+    "question"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [
+    "question"
+   ],
+   "locked": [
+    {
+     "field": "explain",
+     "keepsWhat": "이모지 네 개가 뜻하는 것(무술복 · 용 · 발차기 · 영화)"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "범위",
+     "text": "",
+     "why": "성룡을 막는 이 사람만의 표지가 필요하다",
+     "direction": "기존 네 이모지를 남기고 F1 의 노란 옷을 뜻하는 이모지(🟡 따위)를 하나 더한다",
+     "uses": [
+      "F1"
+     ]
+    },
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "",
+     "why": "1970년대 홍콩 쿵후 영화 스타는 다른 배우에게도 맞는다",
+     "direction": "F2 의 쌍절곤·기합 소리 장면에 F3 의 절권도 창시를 곁들인다",
+     "uses": [
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "《사망유희》에서 입은 노란색과 검은색의 점프수트는 이 배우의 상징처럼 여겨지며 여러 작품이 따라 입었다",
+     "scope": {
+      "who": "이 배우",
+      "limit": "《사망유희》 의상"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "이 배우의 영화는 쌍절곤 같은 무기와 특유의 기합 소리를 널리 알렸다",
+     "scope": {
+      "who": "이 배우의 영화",
+      "limit": "대중화에 관한 설명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "절권도라는 무술 철학을 창시했다",
+     "scope": {
+      "who": "이 배우",
+      "limit": "무술가로서"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Game_of_Death&action=raw",
+     "quote": "The yellow-and-black [[jumpsuit]] which Lee wore in the film has come to be seen as something of a trademark for the actor"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Bruce_Lee&action=raw",
+     "quote": "weapons such as the [[nunchaku]], and his distinctive ''[[kiai]]''"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Bruce_Lee&action=raw",
+     "quote": "He was the founder of [[Jeet Kune Do]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "이소룡",
+     "브루스 리",
+     "리샤오룽",
+     "리전판",
+     "이진번",
+     "소룡",
+     "브루스",
+     "샤오룽",
+     "전판",
+     "진번"
+    ],
+    "paraphrase": [
+     "작은 용"
+    ],
+    "claims": [
+     "질문에 쌍절곤 이모지가 따로 있다고 가정하는 것"
+    ]
+   },
+   "short": [
+    "explain(잠금)은 이모지 네 개만 풀이한다 — 질문에 노란 옷 이모지를 더하면 풀이에 그 하나가 빠진다"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 13226,
+   "hash": "e7f6a7bd46c41b58",
+   "grade": 1,
+   "path": "문화·예술 > 세계 영화 > 영화 용어·기법",
+   "original": {
+    "question": "영화에서 배우를 대신해 위험한 액션 장면을 찍는 사람을 무엇이라고 할까요?",
+    "answer": "스턴트맨",
+    "also": [
+     "스턴트 배우",
+     "스턴트",
+     "스턴트 대역"
+    ],
+    "hint": "절벽에서 바다로 뛰어내리는 장면에 주인공 대신 투입되기도 합니다.",
+    "explain": "스턴트맨이 보수를 받은 가장 이른 기록으로 확인되는 작품은 1908년 영화 《몬테크리스토 백작》입니다. 당시 이 일을 맡은 곡예사가 감독에게 받은 돈은 5달러였습니다."
+   },
+   "answerScope": {
+    "kind": "직업 이름",
+    "mustDistinguish": [
+     "대역 배우 일반 — 위험한 액션을 전문으로 맡는다는 점으로 가른다",
+     "무술감독 — 직접 장면을 연기한다는 점으로 가른다"
+    ],
+    "finalAnswers": [
+     "스턴트맨",
+     "스턴트 배우",
+     "스턴트 대역",
+     "액션 대역"
+    ]
+   },
+   "purpose": "이 답을 알면 영화의 위험한 장면이 어떻게 안전하게 찍히는지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "배우를 대신해 위험한 액션 장면을 찍는 사람"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1908년 《몬테크리스토 백작》의 최초 보수 기록과 5달러"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "",
+     "why": "질문을 보기 하나로 되풀이했다",
+     "direction": "F2 의 눈속임(위험해 보이지만 뒤에는 안전장치)에 F1 의 자동차 충돌·높이 낙하를 보기로 든다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "자주 맡는 일에는 자동차 충돌, 높은 곳에서 떨어지기, 말에 끌려가기, 폭발 뒤의 상황이 있다",
+     "scope": {
+      "who": "영상물의 이 직업",
+      "limit": "대표 보기"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "화면에서는 위험해 보여도 안전장치가 들어가도록 동작을 짜거나 기계로 장치한다",
+     "scope": {
+      "who": "이 직업이 하는 연기",
+      "limit": "대부분의 경우"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Stunt_performer&action=raw",
+     "quote": "Stunts frequently performed include car crashes, falls from great height, drags (for example, behind a horse), and the consequences of explosions."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Stunt_performer&action=raw",
+     "quote": "most often stunts are choreographed or mechanically rigged so that, while they look dangerous, safety mechanisms are built into the performance."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "스턴트맨",
+     "스턴트 배우",
+     "스턴트 대역",
+     "액션 대역",
+     "스턴트",
+     "배우",
+     "대역",
+     "액션"
+    ],
+    "paraphrase": [
+     "몸을 대신 던지는 연기자"
+    ],
+    "claims": [
+     "모든 액션 장면을 이 사람이 찍는다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 3335,
+   "hash": "98a72d731963e32f",
+   "grade": 3,
+   "path": "문화·예술 > 세계 문학 > 동아시아 문학",
+   "original": {
+    "question": "무라카미 하루키의 《상실의 시대》로도 알려진 소설입니다. 비틀스 노래에서 따온 원래 제목은 무엇일까요?",
+    "answer": "노르웨이의 숲",
+    "also": [
+     "노르웨이 숲",
+     "Norwegian Wood"
+    ],
+    "hint": "와타나베 토오루가 나오코와 미도리라는 서로 다른 두 여성과 관계를 맺는 이야기입니다.",
+    "explain": "1989년 한국에서는 유유정 번역으로 나왔고, 2013년에는 양억관이 원제 그대로 옮긴 판본이 나왔습니다."
+   },
+   "answerScope": {
+    "kind": "소설 원제",
+    "mustDistinguish": [
+     "상실의 시대 — 질문에 이미 나온 한국어 번역판 제목",
+     "비틀스의 다른 노래 — 시타르 연주와 소설 속 장면으로 가른다"
+    ],
+    "finalAnswers": [
+     "노르웨이의 숲",
+     "노르웨이 숲",
+     "Norwegian Wood"
+    ]
+   },
+   "purpose": "이 답을 알면 《상실의 시대》와 비틀스 노래가 왜 함께 이야기되는지 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "《상실의 시대》로도 알려진 하루키 소설, 비틀스 노래에서 따온 원래 제목"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "등장인물 이름과 관계는 원제로 이어지지 않는다",
+     "direction": "F1 의 시타르가 울리는 비틀스 곡(F3 의 앨범)과 F2 의 착륙하는 비행기 장면으로 떠올리게 한다",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "",
+     "why": "왜 다른 제목으로 알려졌는지 말하지 않는다",
+     "direction": "F4 로 1989년 한국어판 제목이 그 이름이었음을 먼저 말하고, F5 나 F6 을 하나 덧붙인다",
+     "uses": [
+      "F4",
+      "F5",
+      "F6"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "제목이 된 비틀스 노래는 서양 록 음반에 인도 악기 시타르가 처음 쓰인 곡이다",
+     "scope": {
+      "who": "제목의 바탕이 된 비틀스 노래",
+      "limit": "서양 록 녹음 기준"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "소설은 서른일곱 살의 주인공이 함부르크에 착륙하는 비행기에서 이 노래의 관현악 편곡을 듣는 장면으로 열린다",
+     "scope": {
+      "who": "이 소설",
+      "limit": "도입부"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "그 노래는 1965년 비틀스 앨범 《Rubber Soul》에 실렸다",
+     "scope": {
+      "who": "제목의 바탕이 된 비틀스 노래",
+      "limit": "1965년 발표"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "한국에서는 1989년 유유정 번역이 문학사상사에서 《상실의 시대》라는 제목으로 나왔다",
+     "scope": {
+      "who": "한국어 번역판",
+      "limit": "1989년판"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "2013년에는 양억관 번역이 원제를 옮긴 제목으로 민음사에서 나왔다",
+     "scope": {
+      "who": "한국어 번역판",
+      "limit": "2013년판"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S5"
+    },
+    {
+     "id": "F6",
+     "role": "context",
+     "text": "비틀스 곡 제목의 Wood 는 가사에서 숲이 아니라 나무 목재를 가리키는데, 일본어 소설 제목은 숲이라는 뜻의 말을 썼다",
+     "scope": {
+      "who": "노래 가사와 일본어 제목",
+      "limit": "영문 위키의 설명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S6"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Norwegian_Wood_(This_Bird_Has_Flown)&action=raw",
+     "quote": "that marked the first appearance of the Indian string instrument on a Western rock recording."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Norwegian_Wood_(novel)&action=raw",
+     "quote": "Thirty-seven-year-old Toru Watanabe is landing in [[Hamburg]], [[West Germany]], when he hears an orchestral cover of the Beatles song"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Norwegian_Wood_(This_Bird_Has_Flown)&action=raw",
+     "quote": "from their 1965 album ''[[Rubber Soul]]''"
+    },
+    {
+     "id": "S4",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%85%B8%EB%A5%B4%EC%9B%A8%EC%9D%B4%EC%9D%98_%EC%88%B2_(%EC%86%8C%EC%84%A4)&action=raw",
+     "quote": "유유정 역, 《상실의 시대》, 문학사상사, 1989년"
+    },
+    {
+     "id": "S5",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EB%85%B8%EB%A5%B4%EC%9B%A8%EC%9D%B4%EC%9D%98_%EC%88%B2_(%EC%86%8C%EC%84%A4)&action=raw",
+     "quote": "양억관 역, 《노르웨이의 숲》, [[민음사]], 2013년"
+    },
+    {
+     "id": "S6",
+     "url": "https://en.wikipedia.org/w/index.php?title=Norwegian_Wood_(novel)&action=raw",
+     "quote": "''Mori'' in the Japanese title translates into English as \"wood\" in the sense of \"forest\", not the material \"wood\""
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "노르웨이의 숲",
+     "노르웨이 숲",
+     "Norwegian Wood",
+     "노르웨이",
+     "Norwegian",
+     "Wood"
+    ],
+    "paraphrase": [
+     "북유럽 나라의 숲",
+     "북유럽의 나무",
+     "피오르의 나라"
+    ],
+    "claims": [
+     "1989년판이 제목을 바꾼 까닭(확인 못 함)"
+    ]
+   },
+   "short": [
+    "1989년판이 왜 그 제목을 붙였는지 말하는 출처를 못 찾음 — 까닭 없이 사실만"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 13757,
+   "hash": "573ddf8cc2093489",
+   "grade": 1,
+   "path": "문화·예술 > 사진·디자인 > 사진 기술·용어",
+   "original": {
+    "question": "무인 부스에서 찍은 여러 장을 한 틀에 뽑는 촬영 방식의 대명사가 된 국내 브랜드는 무엇일까요?",
+    "answer": "인생네컷",
+    "also": [
+     "네컷사진"
+    ],
+    "hint": "한 줄로 이어진 칸마다 다른 표정을 담을 수 있고, 그 칸 수가 상호에 들어 있습니다.",
+    "explain": "초기 인생네컷은 상점 앞 등에 설치한 작은 무인 부스였습니다. 2010년대 후반 이런 촬영 문화가 퍼지면서 인생네컷은 상표를 넘어 사진 형식 자체를 가리키는 말로도 쓰이게 됐죠."
+   },
+   "answerScope": {
+    "kind": "무인 셀프 사진 부스 브랜드",
+    "mustDistinguish": [
+     "포토이즘 · 하루필름 같은 다른 셀프 사진관 — 가를 직접 단서가 약하다(short)"
+    ],
+    "finalAnswers": [
+     "인생네컷",
+     "Life4Cuts"
+    ]
+   },
+   "purpose": "이 답을 알면 네 칸짜리 즉석 사진 문화를 퍼뜨린 국내 상표를 짚을 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "무인 부스 여러 장을 한 틀에 뽑는 방식의 대명사가 된 국내 브랜드"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "상점 앞 작은 무인 부스에서 시작해 2010년대 후반 형식 이름처럼 쓰이게 된 일"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "leak",
+     "text": "",
+     "why": "상호에 칸 수가 들었다는 말이 이름 조각을 조립하게 한다",
+     "direction": "칸 수·상호 이야기를 빼고 F1 의 한정 프레임을 F2 의 함께 찍는 놀이 장면에 얹는다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "연예인·캐릭터·여러 브랜드와 손잡은 한정 프레임을 이어서 내놓아 팬덤 문화와 결합했다",
+     "scope": {
+      "who": "이 브랜드",
+      "limit": "브랜드가 제공하는 서비스"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "context",
+     "text": "친구·연인·가족이 함께 찍는 놀이 문화의 성격이 강하다",
+     "scope": {
+      "who": "이 브랜드의 촬영",
+      "limit": "증명사진과의 견줌"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%B8%EC%83%9D%EB%84%A4%EC%BB%B7&action=raw",
+     "quote": "또한 연예인, 캐릭터 및 각종 브랜드와 협업한 한정 프레임을 지속적으로 출시하면서"
+    },
+    {
+     "id": "S2",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%9D%B8%EC%83%9D%EB%84%A4%EC%BB%B7&action=raw",
+     "quote": "친구·연인·가족 등이 함께 사진을 찍는 놀이 문화의 성격이 강하다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "인생네컷",
+     "Life4Cuts",
+     "인생",
+     "네컷",
+     "컷",
+     "Life",
+     "Cuts",
+     "네 컷",
+     "네 칸"
+    ],
+    "paraphrase": [
+     "일생",
+     "넷으로 나뉜"
+    ],
+    "claims": [
+     "이 브랜드만 협업 프레임을 낸다",
+     "가장 먼저 생긴 셀프 사진관"
+    ]
+   },
+   "short": [
+    "힌트: 다른 셀프 사진관 상표와 가를 이름 쪽 직접 단서를 못 찾음(협업 프레임은 다른 곳에도 있을 수 있음)"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 5649,
+   "hash": "8003acce55ea68a9",
+   "grade": 2,
+   "path": "문화·예술 > 세계 문학 > 19세기 소설",
+   "original": {
+    "question": "소년 짐 호킨스와 외다리 요리사 롱 존 실버가 등장하며, '조지 노스 선장'이라는 필명으로 연재된 해적 모험소설은 무엇일까요?",
+    "answer": "보물섬",
+    "also": [],
+    "hint": "열두 살 의붓아들을 즐겁게 해 주려고 비밀 지도를 바탕으로 이야기를 만들었습니다.",
+    "explain": "이 소설은 보물 지도의 X 표시, 앵무새를 어깨에 얹은 외다리 선원 같은 해적 이미지를 널리 퍼뜨렸습니다. 처음 연재할 때의 가제는 '바다의 요리사'였습니다."
+   },
+   "answerScope": {
+    "kind": "소설 제목",
+    "mustDistinguish": [
+     "《피터 팬》의 해적 이야기 — 짐 호킨스와 실버로 가른다"
+    ],
+    "finalAnswers": [
+     "보물섬"
+    ]
+   },
+   "purpose": "이 답을 알면 X 표시 지도와 앵무새 해적 같은 이미지의 출처를 말할 수 있다",
+   "rewrite": [
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "짐 호킨스·외다리 요리사 실버, 필명으로 연재된 해적 모험소설"
+    },
+    {
+     "field": "hint",
+     "keepsWhat": "12살 의붓아들을 위해 비밀 지도로 만든 이야기"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "explain",
+     "code": "voice",
+     "text": "처음 연재할 때의 가제는 '바다의 요리사'였습니다",
+     "why": "가제가 연재 제목처럼 읽힌다",
+     "direction": "F1 은 발표 전 가제였다고 분명히 적고 F2 로 잡지에는 다른 제목이 붙었음을 말한다. F3 의 첫 문장은 살린다",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "explain",
+     "text": "작가가 쓰던 가제는 \"The Sea Cook\"(바다의 요리사)이었다",
+     "scope": {
+      "who": "작가의 작업 제목",
+      "limit": "발표 전 가제"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "explain",
+     "text": "1881~1882년 어린이 잡지 《Young Folks》에 처음 연재될 때 제목은 \"보물섬, 또는 히스파니올라호의 반란\"으로 바뀌었다",
+     "scope": {
+      "who": "잡지 연재본",
+      "limit": "1881~1882년"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "보물 지도의 X 표시와 앵무새를 어깨에 얹은 외다리 선원 같은 이미지를 퍼뜨렸다",
+     "scope": {
+      "who": "해적 이미지",
+      "limit": "대중문화에 끼친 영향"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Treasure_Island&action=raw",
+     "quote": "The author used the [[working title]] ''The Sea Cook: A Story for Boys''"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Treasure_Island&action=raw",
+     "quote": "When it was first published as a [[Serial (literature)|serial]] from 1881 to 1882 in the children's magazine ''[[Young Folks (magazine)|Young Folks]]'' the title became '''''Treasure Island or the Mutiny of the Hispaniola'''''."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Treasure_Island&action=raw",
+     "quote": "one-legged [[Sailor|seamen]] with [[parrot]]s perched on their shoulders."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "보물섬"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "잡지에 '바다의 요리사'라는 제목으로 연재됐다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 10664,
+   "hash": "3dbd3b81f09e38eb",
+   "grade": 2,
+   "path": "문화·예술 > 세계 문학 > 동아시아 문학",
+   "original": {
+    "question": "《서유기》에서 손오공이 작게 줄여 귀에 넣고 다니는 무기는 무엇일까요?",
+    "answer": "여의봉",
+    "also": [
+     "여의금고봉",
+     "금고봉"
+    ],
+    "hint": "본래는 높이가 스무 피트에 이르는 검은 쇠기둥으로 묘사됩니다.",
+    "explain": "여의봉은 이야기 속에서 무게가 1만 3천5백 근이나 나갑니다. 손오공은 이 무기를 동해 용왕에게서 얻습니다."
+   },
+   "answerScope": {
+    "kind": "소설 속 무기",
+    "mustDistinguish": [
+     "근두운(타는 구름) — 막대 모양 무기라는 점으로 가른다",
+     "저팔계의 갈퀴 — 양끝 금테 막대로 가른다"
+    ],
+    "finalAnswers": [
+     "여의봉",
+     "여의금고봉",
+     "금고봉",
+     "천하정저신진철"
+    ]
+   },
+   "purpose": "이 답을 알면 손오공의 막대가 어디서 왔고 어떻게 생겼는지 말할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "손오공이 작게 줄여 귀에 넣고 다니는 무기"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "무게 1만 3천5백 근, 동해 용왕에게서 얻음"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "높이가 스무 피트에 이르는",
+     "why": "원래 높이 설정과 피트 단위는 답으로 이어지지 않는다",
+     "direction": "F1 의 양끝 금빛 고리 모양에 F3 의 만화 속 늘어나는 막대를 곁들인다. F2 는 소설 설정임을 밝힐 때만",
+     "uses": [
+      "F1",
+      "F3",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "손오공이 보니 이 무기는 양쪽 끝에 금빛 고리가 둘러져 있고 몸통에 글씨가 새겨져 있었다",
+     "scope": {
+      "who": "《서유기》 속 이 무기",
+      "limit": "처음 얻는 장면"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "원래는 우 임금이 큰 홍수 때 물 깊이를 재는 데 쓰던 쇠기둥이었다",
+     "scope": {
+      "who": "《서유기》 속 설정",
+      "limit": "소설의 설정"
+     },
+     "certainty": "legend",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "《드래곤볼》 주인공 손오공의 무기에 영향을 주었다",
+     "scope": {
+      "who": "《드래곤볼》 손오공",
+      "limit": "작품 간 영향"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Ruyi_Jingu_Bang&action=raw",
+     "quote": "the weapon is banded with a gold ring on each end, as well as the inscription along the body"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Ruyi_Jingu_Bang&action=raw",
+     "quote": "it was originally used by [[Yu the Great]] to measure the depths of the"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Ruyi_Jingu_Bang&action=raw",
+     "quote": "The staff influenced the weapon used by [[Goku|Son Goku]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "여의봉",
+     "여의금고봉",
+     "금고봉",
+     "천하정저신진철",
+     "여의",
+     "금고",
+     "천하",
+     "정저",
+     "신진철"
+    ],
+    "paraphrase": [
+     "뜻대로 되는 몽둥이",
+     "마음대로 늘어나는 봉"
+    ],
+    "claims": [
+     "피트 단위를 그대로 옮긴 높이",
+     "우 임금 일화가 역사 사실"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 3288,
+   "hash": "9a98dccb7bc82927",
+   "grade": 3,
+   "path": "문화·예술 > 세계 영화 > 유럽·아시아 영화",
+   "original": {
+    "question": "시칠리아 마을의 소년과 영사기사의 우정을 그리며, 마지막 키스 장면 몽타주로 유명한 이탈리아 영화는 무엇일까요?",
+    "answer": "시네마 천국",
+    "also": [
+     "Cinema Paradiso"
+    ],
+    "hint": "엔니오 모리코네와 아들 안드레아가 음악을 맡았습니다.",
+    "explain": "이탈리아에서 155분판으로 두 번 개봉했을 때는 흥행에 실패했지만, 124분으로 줄인 국제판이 성공했습니다."
+   },
+   "answerScope": {
+    "kind": "영화 제목",
+    "mustDistinguish": [
+     "토르나토레의 《말레나》 — 영사실과 영사기사로 가른다",
+     "《휴고》 — 시칠리아 마을과 영사기사로 가른다"
+    ],
+    "finalAnswers": [
+     "시네마 천국",
+     "Cinema Paradiso"
+    ]
+   },
+   "purpose": "이 답을 알면 마지막 키스 장면 모음이 어디서 왔는지 말할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [
+    "explain"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "시칠리아 마을 소년과 영사기사의 우정, 마지막 키스 장면 몽타주, 이탈리아 영화"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "음악가 부자의 이름으로는 영화가 좁혀지지 않는다",
+     "direction": "F1 의 영사실 화재 장면에 F2 의 의자와 필름 유품을 곁들인다. 키스 이야기는 질문 몫이라 쓰지 않는다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "사실",
+     "text": "이탈리아에서 155분판으로 두 번 개봉",
+     "why": "두 번 모두 155분판이었다는 말은 틀렸다",
+     "direction": "F3 으로 두 판 길이를 바로잡고(둘 다 국내 흥행 실패) F4 로 국제 성공을, 필요하면 F5 를 덧붙인다",
+     "uses": [
+      "F3",
+      "F4",
+      "F5"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "영사 중 불이 나고, 소년이 영사기사를 구하지만 필름이 얼굴 앞에서 터져 그는 앞을 못 보게 된다",
+     "scope": {
+      "who": "영화 속 영사기사",
+      "limit": "줄거리"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "훗날 영사기사의 아내는 이름표 없는 필름 한 통과, 어린 주인공이 영사기를 돌릴 때 올라서던 낡은 의자를 건넨다",
+     "scope": {
+      "who": "영화 속 유품",
+      "limit": "줄거리"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "이탈리아 첫 개봉(1988년 11월)은 155분판, 두 번째 개봉(1989년 3월)은 123분판이었다",
+     "scope": {
+      "who": "이탈리아 개봉",
+      "limit": "두 번의 개봉"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "123분으로 줄인 판이 국제적으로 관객과 평단의 성공을 거뒀다",
+     "scope": {
+      "who": "123분판",
+      "limit": "국제 흥행"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "significance",
+     "text": "1989년 칸 영화제 심사위원 특별상을 받고 아카데미 외국어영화상을 받았다",
+     "scope": {
+      "who": "이 영화",
+      "limit": "1989년 수상"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S5"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Cinema_Paradiso&action=raw",
+     "quote": "Salvatore saves Alfredo's life, but not before a reel of [[nitrate film]] explodes in Alfredo's face, leaving him permanently blind."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Cinema_Paradiso&action=raw",
+     "quote": "he left him something: an unlabelled film reel and the old stool that Salvatore once stood on to operate the projector."
+    },
+    {
+     "id": "S3",
+     "url": "https://it.wikipedia.org/wiki/Nuovo_Cinema_Paradiso",
+     "quote": "una prima volta a partire dal 17 novembre 1988 nella versione da 155 minuti e una seconda volta nel marzo del 1989 nella versione da 123 minuti"
+    },
+    {
+     "id": "S4",
+     "url": "https://it.wikipedia.org/wiki/Nuovo_Cinema_Paradiso",
+     "quote": "Una terza e ultima versione, della durata di 123 minuti, ottenne il successo internazionale di pubblico e critica"
+    },
+    {
+     "id": "S5",
+     "url": "https://en.wikipedia.org/w/index.php?title=Cinema_Paradiso&action=raw",
+     "quote": "winning the [[Grand Prix (Cannes Film Festival)|Special Jury Prize]], and later won the 1989 [[Academy Award]]"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "시네마 천국",
+     "Cinema Paradiso",
+     "시네마",
+     "천국",
+     "Cinema",
+     "Paradiso"
+    ],
+    "paraphrase": [
+     "영화의 낙원",
+     "극장의 파라다이스"
+    ],
+    "claims": [
+     "두 번 모두 155분판으로 개봉해 실패"
+    ]
+   },
+   "short": [
+    "explain: 국내 두 번째 개봉도 실패했다는 점은 가름의 확인(이탈리아어 위키)에 기대며 인용문은 길이만 담고 있다"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 10636,
+   "hash": "8294843505c78d5b",
+   "grade": 3,
+   "path": "문화·예술 > 세계 영화 > 유럽·아시아 영화",
+   "original": {
+    "question": "좀비 영화를 찍는 장면을 37분 동안 한 번도 화면을 끊지 않고 보여 주는 일본 영화는 무엇일까요?",
+    "answer": "카메라를 멈추면 안 돼!",
+    "also": [
+     "칸코도",
+     "One Cut of the Dead"
+    ],
+    "hint": "도쿄의 84석짜리 예술영화관에서 출발했습니다.",
+    "explain": "카메라를 멈추면 안 돼!는 알려지지 않은 배우들과 약 2만 5천 달러에 만든 영화였습니다. 일본 극장에서 거둔 수입은 31억 2천만 엔에 이르렀습니다."
+   },
+   "answerScope": {
+    "kind": "영화 제목",
+    "mustDistinguish": [
+     "다른 좀비 영화(《부산행》 등) — 영화 속 영화의 뒤편을 보여 주는 구성으로 가른다"
+    ],
+    "finalAnswers": [
+     "카메라를 멈추면 안 돼!",
+     "칸코도",
+     "One Cut of the Dead"
+    ]
+   },
+   "purpose": "이 답을 알면 원테이크 촬영의 뒷사정을 코미디로 보여 준 일본 독립영화를 말할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "좀비 영화 촬영 장면을 37분 끊지 않고 보여 주는 일본 영화"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "무명 배우·약 2만 5천 달러 제작, 일본 수입 31억 2천만 엔"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "개봉 극장 좌석 수는 사연을 아는 사람만 잇는다",
+     "direction": "F1 의 뒤편 난장판 구성에 F2 의 사람 탑 장면으로 잇는다. 제목의 낱말은 쓰지 않는다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "영화의 셋째 부분은 생방송 좀비극의 뒤에서 벌어지는 난장판을 보여 준다",
+     "scope": {
+      "who": "이 영화의 구성",
+      "limit": "셋째 부분"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "촬영용 크레인이 부서지자 배우와 스태프가 사람 탑을 쌓아 높은 곳에서 찍는 마지막 장면을 해낸다",
+     "scope": {
+      "who": "영화 속 촬영팀",
+      "limit": "마지막 장면"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=One_Cut_of_the_Dead&action=raw",
+     "quote": "The third section of the film depicts the chaotic shooting of ''One Cut of the Dead'' from behind the scenes."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=One_Cut_of_the_Dead&action=raw",
+     "quote": "forcing the real cast and crew to form a [[human pyramid]] in order to mimic a [[crane shot]] for the final shot"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "카메라를 멈추면 안 돼!",
+     "칸코도",
+     "One Cut of the Dead",
+     "카메라를 멈추면 안 돼",
+     "카메라",
+     "멈추",
+     "안 돼",
+     "One Cut",
+     "Dead"
+    ],
+    "paraphrase": [
+     "촬영을 끊지 말라",
+     "컷을 외치지 마",
+     "녹화를 중단하지 마"
+    ],
+    "claims": [
+     "도쿄 84석 극장에서 시작한 것만으로 영화가 특정된다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 4669,
+   "hash": "8d05aa338cd499e0",
+   "grade": 2,
+   "path": "문화·예술 > 세계 영화 > 현대 할리우드",
+   "original": {
+    "question": "『스타워즈』에서 한 솔로가 몰고 추바카가 부조종사로 타는 코렐리안 경화물선은 무엇일까요?",
+    "answer": "밀레니엄 팔콘",
+    "also": [
+     "밀레니엄 팰컨",
+     "밀레니엄 팰콘",
+     "Millennium Falcon"
+    ],
+    "hint": "한 솔로가 랜도 칼리시안에게서 사바크 카드 게임으로 따낸 우주선입니다.",
+    "explain": "우주선의 모양은 옆에 올리브를 꽂은 햄버거에서 대략 따왔습니다. 케셀 런을 12파섹 안에 주파했다는 설정에서 파섹은 시간이 아닌 거리 단위입니다."
+   },
+   "answerScope": {
+    "kind": "영화 속 우주선 이름",
+    "mustDistinguish": [
+     "엑스윙·타이 파이터 — 원반 몸체와 옆으로 튀어나온 조종석으로 가른다"
+    ],
+    "finalAnswers": [
+     "밀레니엄 팔콘",
+     "밀레니엄 팰컨",
+     "밀레니엄 팰콘",
+     "Millennium Falcon",
+     "밀레니엄 팔콘호"
+    ]
+   },
+   "purpose": "이 답을 알면 《스타워즈》의 가장 유명한 우주선을 생김새로 알아볼 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "한 솔로가 몰고 추바카가 부조종사인 코렐리안 경화물선"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "햄버거와 올리브를 본뜬 모양, 케셀 런 12파섹은 거리"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "배를 따낸 뒷이야기는 이름으로 이어지지 않는다",
+     "direction": "F1 의 둥근 몸체·옆 조종석·앞 두 갈래 모양을 앞세우고 F3 의 고철 취급 장면을 곁들인다(F2 는 빠름)",
+     "uses": [
+      "F1",
+      "F3",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "비행접시를 떠올려 달라는 말에서 출발해, 한쪽으로 비켜난 조종석과 앞으로 뻗은 두 갈래 화물 집게를 가진 모양으로 디자인됐다",
+     "scope": {
+      "who": "이 우주선의 디자인",
+      "limit": "원작 영화 모형"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "낡아 보이고 겉은 초라하지만 작품 속에서 가장 빠른 배 가운데 하나로 꼽힌다",
+     "scope": {
+      "who": "작품 속 이 배",
+      "limit": "설정"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "작품 속에서 루크는 처음 보고 고철 덩어리라고 말한다",
+     "scope": {
+      "who": "《새로운 희망》 속 장면",
+      "limit": "대사"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Millennium_Falcon&action=raw",
+     "quote": "so he created the offset cockpit, forward cargo mandibles, and rear slot for the engines."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Millennium_Falcon&action=raw",
+     "quote": "looks worn-out, but despite its humble origins and shabby exterior"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Millennium_Falcon&action=raw",
+     "quote": "What a piece of junk!"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "밀레니엄 팔콘",
+     "밀레니엄 팰컨",
+     "밀레니엄 팰콘",
+     "Millennium Falcon",
+     "밀레니엄 팔콘호",
+     "밀레니엄",
+     "팔콘",
+     "팰컨",
+     "팰콘",
+     "Millennium",
+     "Falcon",
+     "팔콘호"
+    ],
+    "paraphrase": [
+     "천 년의 매",
+     "새천년",
+     "송골매"
+    ],
+    "claims": [
+     "우주에서 가장 빠른 배"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 8562,
+   "hash": "4187a7e5b99575b6",
+   "grade": 2,
+   "path": "문화·예술 > 세계 영화 > 현대 할리우드",
+   "original": {
+    "question": "🍫🎟️🏭🎩 — 이모지가 나타내는 외국 영화는?",
+    "answer": "찰리와 초콜릿 공장",
+    "also": [
+     "Charlie and the Chocolate Factory",
+     "찰리와 초콜렛 공장"
+    ],
+    "hint": "2005년 조니 뎁 주연 팀 버튼 감독 황금 티켓",
+    "explain": "이모지: 초콜릿 · 황금 티켓 · 공장 · 모자 쓴 괴짜 사장"
+   },
+   "answerScope": {
+    "kind": "영화 제목",
+    "mustDistinguish": [
+     "《초콜릿 천국》(1971) — 2005년 영화라는 것으로 가른다"
+    ],
+    "finalAnswers": [
+     "찰리와 초콜릿 공장",
+     "Charlie and the Chocolate Factory",
+     "찰리와 초콜렛 공장"
+    ]
+   },
+   "purpose": "이 답을 알면 같은 원작의 1971년 영화와 2005년 영화를 가를 수 있다",
+   "rewrite": [
+    "question"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ],
+   "locked": [
+    {
+     "field": "hint",
+     "keepsWhat": "2005년 · 조니 뎁 주연 · 팀 버튼 감독 · 황금 티켓"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "이모지: 초콜릿 · 황금 티켓 · 공장 · 모자 쓴 괴짜 사장"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "question",
+     "code": "범위",
+     "text": "",
+     "why": "1971년 영화에도 맞는다",
+     "direction": "F1 에 따라 묻는 말을 \"2005년 외국 영화\"로 바꾸고 이모지는 그대로 둔다",
+     "uses": [
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "core",
+     "text": "이 영화는 1971년 《초콜릿 천국》을 리메이크해 2005년에 개봉했다",
+     "scope": {
+      "who": "같은 원작의 두 영화",
+      "limit": "1971년판과 2005년판"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://ko.wikipedia.org/w/index.php?title=%EC%B0%B0%EB%A6%AC%EC%99%80_%EC%B4%88%EC%BD%9C%EB%A6%BF_%EA%B3%B5%EC%9E%A5_(%EC%98%81%ED%99%94)&action=raw",
+     "quote": "[[1971년]]에 개봉된 《[[초콜릿 천국]]》을 리메이크하여 [[2005년]]에 개봉한 할리우드 영화이다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "찰리와 초콜릿 공장",
+     "Charlie and the Chocolate Factory",
+     "찰리와 초콜렛 공장",
+     "찰리",
+     "초콜릿",
+     "공장",
+     "Charlie",
+     "Chocolate",
+     "Factory",
+     "초콜렛"
+    ],
+    "paraphrase": [],
+    "claims": [
+     "이 영화가 원작의 첫 영화화"
+    ]
+   },
+   "short": [
+    "잠근 hint 도 2005년을 말해 질문에 연도를 넣으면 겹친다(arb 가 정한 범위라 그대로)"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 5617,
+   "hash": "1eabf739c2a62b49",
+   "grade": 3,
+   "path": "문화·예술 > 세계 영화 > 유럽·아시아 영화",
+   "original": {
+    "question": "장국영이 경극 배우를 연기하고 천카이거가 감독한 영화로, 1993년 중국어 영화 최초로 칸 황금종려상을 받은 작품은 무엇일까요?",
+    "answer": "패왕별희",
+    "also": [
+     "Farewell My Concubine"
+    ],
+    "hint": "공리와 장펑이도 출연했으며, 이벽화의 동명 소설이 원작입니다.",
+    "explain": "칸에서는 제인 캠피언의 '피아노'와 상을 나눠 받았습니다. 그러나 중국에서는 상하이 개봉 뒤 곧 상영이 중단됐고, 금지 조치에 국제적인 반발이 일었습니다."
+   },
+   "answerScope": {
+    "kind": "영화 제목",
+    "mustDistinguish": [
+     "《인생》《현 위의 인생》 — 경극 배우 두 사람과 장국영으로 가른다"
+    ],
+    "finalAnswers": [
+     "패왕별희",
+     "Farewell My Concubine"
+    ]
+   },
+   "purpose": "이 답을 알면 경극 배우의 삶으로 중국 현대사를 비춘 황금종려상 영화를 말할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "장국영이 경극 배우, 천카이거 감독, 1993년 중국어 영화 최초 황금종려상"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "《피아노》와 공동 수상, 중국에서 상영 중단과 국제 반발"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "출연자와 원작 작가 이름은 제목으로 이어지지 않는다",
+     "direction": "F2 의 여자 역과 영웅 역을 나눠 익힌 두 소년에 F1 의 시대 흐름을 곁들인다. 극중극 이름과 그 속 인물은 쓰지 않는다",
+     "uses": [
+      "F2",
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "배경은 중화민국 초기부터 문화대혁명 뒤까지 흔들리는 20세기 중국이다",
+     "scope": {
+      "who": "이 영화의 배경",
+      "limit": "작품의 시대"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "1924년 어머니에게 버려진 소년이 경극단에 맡겨져 여자 역할을 익히고, 함께 자란 동료는 남자 영웅 역을 익힌다",
+     "scope": {
+      "who": "영화 속 두 소년",
+      "limit": "줄거리"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "두 사람 사이에 동료의 아내가 끼어들며 셋의 관계가 중심 갈등이 된다",
+     "scope": {
+      "who": "영화 속 세 사람",
+      "limit": "줄거리"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Farewell_My_Concubine_(film)&action=raw",
+     "quote": "the film is set in unstable 20th-century China, from the early formations of the [[Republic of China (1912–1949)|Republic of China]], to the aftermath of the [[Cultural Revolution]]."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Farewell_My_Concubine_(film)&action=raw",
+     "quote": "Douzi trains to play [[Dan role|''dan'']] (female heroine roles), while Shitou learns ''[[Jing role|jing]]'' (male hero roles)."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Farewell_My_Concubine_(film)&action=raw",
+     "quote": "the relationship among Dieyi, Xiaolou, and Juxian becomes the central emotional conflict in the film."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "패왕별희",
+     "Farewell My Concubine",
+     "패왕",
+     "별희",
+     "Farewell",
+     "Concubine"
+    ],
+    "paraphrase": [
+     "항우",
+     "우미인",
+     "우희",
+     "초나라 왕과 여인의 이별",
+     "왕이 후궁과 작별"
+    ],
+    "claims": []
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 7431,
+   "hash": "f5b14795341b52c7",
+   "grade": 1,
+   "path": "문화·예술 > 세계 영화 > 영화 용어·기법",
+   "original": {
+    "question": "곧 개봉할 영화의 주요 장면을 짧게 보여 주는 광고로, 극장에서 본편 앞에 트는 것을 무엇이라고 할까요?",
+    "answer": "예고편",
+    "also": [
+     "트레일러"
+    ],
+    "hint": "미국 영화관의 첫 사례는 1913년 브로드웨이 뮤지컬을 홍보한 짧은 필름입니다.",
+    "explain": "영어 이름 trailer는 처음에 본편 뒤에 따라오듯 상영하던 데서 나왔습니다. 관객이 본편이 끝나자 떠나 뒤 상영은 효과가 크지 않았고, 이후 극장들은 본편 앞에 틀었습니다."
+   },
+   "answerScope": {
+    "kind": "영화 홍보 영상의 종류",
+    "mustDistinguish": [
+     "티저 — 주요 장면을 더 길게 보여 주는 본 광고라는 점으로 가른다",
+     "광고(CF) — 개봉할 영화를 알리는 것으로 가른다"
+    ],
+    "finalAnswers": [
+     "예고편",
+     "트레일러",
+     "영화 예고편"
+    ]
+   },
+   "purpose": "이 답을 알면 본편 앞에 트는 영화 홍보 영상의 이름과 유래를 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "개봉할 영화의 주요 장면을 짧게 보여 주며 본편 앞에 트는 광고"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "영어 이름이 본편 뒤에 따라 상영하던 데서 왔고 뒤에는 앞으로 옮김"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "첫 사례 연도와 공연 이야기는 장면을 더하지 않는다",
+     "direction": "F1 의 \"coming soon\"과 개봉일 자막 장면에 F2 의 2분 남짓한 길이를 곁들인다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "개봉 예정일을 알리는 일이 많고, 때로는 \"coming soon(곧 옵니다)\"이라는 말만 넣는다",
+     "scope": {
+      "who": "이 영상의 끝 부분 등",
+      "limit": "흔한 관행"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "길이는 2분 30초를 넘지 않는 것이 오랜 표준이었다",
+     "scope": {
+      "who": "극장용",
+      "limit": "미국 MPA 기준"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Trailer_(promotion)&action=raw",
+     "quote": "trailers often announce an anticipated release date for the upcoming film, though occasionally this detail is restricted to the phrase \"coming soon.\""
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Trailer_(promotion)&action=raw",
+     "quote": "trailers should not exceed 2 minutes and 30 seconds, which has long been the standard length for trailers."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "예고편",
+     "트레일러",
+     "영화 예고편",
+     "예고",
+     "영화"
+    ],
+    "paraphrase": [
+     "미리 알리는 영상",
+     "맛보기 영상"
+    ],
+    "claims": [
+     "전 세계 모든 곳에서 2분 30초 제한"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 3278,
+   "hash": "135278fbe89d5823",
+   "grade": 1,
+   "path": "문화·예술 > 세계 영화 > 현대 할리우드",
+   "original": {
+    "question": "마블 스튜디오의 슈퍼히어로 영화들이 인물과 설정을 공유하며 서로 이어지는 가상 세계관을 무엇이라고 할까요?",
+    "answer": "마블 시네마틱 유니버스",
+    "also": [
+     "MCU",
+     "Marvel Cinematic Universe"
+    ],
+    "hint": "《어벤져스: 엔드게임》이 스물두 번째 영화이며, 엔딩 크레딧 뒤의 쿠키 영상으로도 알려져 있습니다.",
+    "explain": "2008년 《아이언맨》으로 첫 단계인 페이즈 1을 시작했습니다."
+   },
+   "answerScope": {
+    "kind": "영화 세계관 이름",
+    "mustDistinguish": [
+     "마블 유니버스(만화 세계관) — 영화라는 점으로 가른다",
+     "DC 확장 유니버스 — 아이언맨·어벤져스로 가른다"
+    ],
+    "finalAnswers": [
+     "마블 시네마틱 유니버스",
+     "MCU",
+     "Marvel Cinematic Universe",
+     "엠씨유"
+    ]
+   },
+   "purpose": "이 답을 알면 따로 나온 히어로 영화들이 왜 서로 이어지는지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "마블 스튜디오 히어로 영화들이 인물·설정을 공유하며 이어지는 가상 세계관"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "2008년 《아이언맨》으로 페이즈 1 시작"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "엔딩 크레딧 뒤의 쿠키 영상으로도 알려져 있습니다",
+     "why": "몇 번째 영화인지와 쿠키 영상은 이름을 떠올려 주지 않는다",
+     "direction": "F1 의 혼자 주인공이던 히어로들이 한 영화에 모이는 장면을 앞세우고 F2 를 곁들인다. 쿠키 영상 문장은 주어가 빠지니 버린다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "제작자는 어벤져스 각자를 단독 영화로 먼저 소개한 뒤 한 영화에서 합치는 구상을 했다",
+     "scope": {
+      "who": "케빈 파이기의 구상",
+      "limit": "제작 초기"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "처음 세 단계의 작품들은 묶어서 \"인피니티 사가\"라고 부른다",
+     "scope": {
+      "who": "페이즈 1~3",
+      "limit": "묶음 이름"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Marvel_Cinematic_Universe&action=raw",
+     "quote": "Feige, a self-described \"fanboy\", envisioned introducing each of the Avengers in individual films and then merging them"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Marvel_Cinematic_Universe&action=raw",
+     "quote": "with the first three phases collectively known as \"The Infinity Saga\""
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "마블 시네마틱 유니버스",
+     "MCU",
+     "Marvel Cinematic Universe",
+     "엠씨유",
+     "마블",
+     "시네마틱",
+     "유니버스",
+     "Marvel",
+     "Cinematic",
+     "Universe"
+    ],
+    "paraphrase": [
+     "영화 우주",
+     "영화판 세계관"
+    ],
+    "claims": [
+     "엔드게임 뒤 쿠키 영상이 있다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 817,
+   "hash": "5320b57397c5e863",
+   "grade": 2,
+   "path": "생활·상식 > 브랜드·기업 > 상표가 된 상품명",
+   "original": {
+    "question": "본래 3M의 상표지만 투명 접착테이프를 통틀어 부르는 말처럼 쓰이는 이름은 무엇일까요?",
+    "answer": "스카치테이프",
+    "also": [
+     "Scotch tape",
+     "스카치테잎",
+     "스카치테입"
+    ],
+    "hint": "1930년 3M 엔지니어 리처드 드루가 개발한 제품입니다.",
+    "explain": "이름은 마스킹테이프를 시험하던 때 접착제가 모자란 것을 두고 도장공이 인색하다고 불평한 데서 나왔습니다."
+   },
+   "answerScope": {
+    "kind": "상표 이름(투명 접착테이프)",
+    "mustDistinguish": [
+     "셀로판테이프(일반 명칭) — 3M 상표라는 점으로 가른다",
+     "박스테이프 — 투명 문구용이라는 점으로 가른다"
+    ],
+    "finalAnswers": [
+     "스카치테이프",
+     "Scotch tape",
+     "스카치테잎",
+     "스카치테입"
+    ]
+   },
+   "purpose": "이 답을 알면 상표가 물건 이름처럼 굳은 예를 들 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "3M 상표지만 투명 접착테이프를 통틀어 부르는 이름"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "도장공이 접착제가 모자라다며 인색하다고 불평한 데서 온 이름"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "개발 연도와 개발자 이름은 이어지지 않는다",
+     "direction": "F1 의 격자무늬 포장과 F2 의 달팽이 모양 커터를 눈에 보이는 단서로 쓴다(F3 의 선물 포장 장면 가능)",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "1945년부터 타탄(격자) 무늬 디자인을 포장에 써 왔다",
+     "scope": {
+      "who": "이 상표의 포장",
+      "limit": "1945년 도입"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "달팽이 모양 테이프 커터(디스펜서)는 3M 엔지니어 보든이 발명했다",
+     "scope": {
+      "who": "이 제품용 커터",
+      "limit": "3M 엔지니어의 발명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "이 상표의 반투명 테이프는 선물 포장에 인기가 있다",
+     "scope": {
+      "who": "매직 테이프 제품군",
+      "limit": "제품군 하나"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Scotch_tape&action=raw",
+     "quote": "design, a take on the [[Clan Wallace|Wallace]] tartan, was introduced in 1945."
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Scotch_tape&action=raw",
+     "quote": "invented the \"snail\" style tape dispenser."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Scotch_tape&action=raw",
+     "quote": "This quality makes it popular for [[gift-wrapping]]."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "스카치테이프",
+     "Scotch tape",
+     "스카치테잎",
+     "스카치테입",
+     "스카치",
+     "테이프",
+     "Scotch",
+     "tape",
+     "테잎",
+     "테입"
+    ],
+    "paraphrase": [
+     "스코틀랜드",
+     "위스키"
+    ],
+    "claims": [
+     "모든 색상·제품이 1945년부터 같은 무늬"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 289,
+   "hash": "fe0dc8b44ad28d8f",
+   "grade": 2,
+   "path": "생활·상식 > 생활 규칙·안전 > 우편·번호 체계",
+   "original": {
+    "question": "만국우편연합 회원 우정청들이 제공하는 국제 특급 우편 서비스를 가리키는 영문 약자는 무엇일까요?",
+    "answer": "EMS",
+    "also": [
+     "이엠에스"
+    ],
+    "hint": "한국에서도 우정사업본부를 통해 서류나 물품을 해외로 보내는 서비스입니다.",
+    "explain": "EMS는 Express Mail Service의 약자이며 1980년 7월 15일 시작됐습니다."
+   },
+   "answerScope": {
+    "kind": "국제 우편 서비스 약자",
+    "mustDistinguish": [
+     "DHL·FedEx(민간 특송) — 만국우편연합 우정청의 서비스라는 점으로 가른다",
+     "K-Packet — 특급 서비스라는 점으로 가른다"
+    ],
+    "finalAnswers": [
+     "EMS",
+     "이엠에스"
+    ]
+   },
+   "purpose": "이 답을 알면 우체국에서 급한 서류를 해외로 보낼 때 어떤 서비스를 고르는지 말할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "만국우편연합 회원 우정청의 국제 특급 우편을 가리키는 영문 약자"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "repeat",
+     "text": "",
+     "why": "질문의 국제 특급 우편을 되풀이했다",
+     "direction": "F2 의 급한 서류를 부치는 장면에 F1 의 배송 추적을 곁들인다. 유학 간 가족에게 부치는 식의 장면은 만들되 지어낸 통계는 넣지 않는다",
+     "uses": [
+      "F2",
+      "F1"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "사실",
+     "text": "1980년 7월 15일 시작",
+     "why": "1980년 7월 15일 시작은 한국의 1979년 개시와 어긋난다",
+     "direction": "1980년 날짜를 빼고 F5 의 뜻풀이에 F3 의 1979년 첫선을 쓴다(F4 가능)",
+     "uses": [
+      "F5",
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "각국 우정청의 배송 성과는 서비스 수준과 배송 추적 실적 등으로 평가해 금·은·동 인증을 준다",
+     "scope": {
+      "who": "각국 우정청의 서비스",
+      "limit": "협동 조합 회원의 성과 평가"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "긴급한 서류와 상품을 해외로 보내는 데 쓴다",
+     "scope": {
+      "who": "한국 우체국의 이 서비스",
+      "limit": "2023년 기사 설명"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "한국에서는 1979년 우체국 국제특송으로 첫선을 보였고 첫해 취급 물량은 600건이었다",
+     "scope": {
+      "who": "한국 우체국",
+      "limit": "1979년 첫해"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "각국 우정 관리들은 1998년 만국우편연합 틀 안에서 협동 조합을 만들어 서비스의 조화와 발전을 꾀했다",
+     "scope": {
+      "who": "각국 우정청",
+      "limit": "1998년"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "이름은 Express Mail Service 를 줄인 것이다",
+     "scope": {
+      "who": "약자의 뜻",
+      "limit": "이 서비스"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S5"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Express_mail&action=raw",
+     "quote": "postal operators' performance, including service performance and tracking: gold, silver, or bronze certificates"
+    },
+    {
+     "id": "S2",
+     "url": "https://weekly.khan.co.kr/article/202307141119301",
+     "quote": "긴급한 서류 및 상품 등을 해외로 배송하는 서비스다."
+    },
+    {
+     "id": "S3",
+     "url": "https://weekly.khan.co.kr/article/202307141119301",
+     "quote": "1979년 우체국 국제특송(EMS)이 국내 첫선을 보였다."
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Express_mail&action=raw",
+     "quote": "These administrators created the EMS Cooperative in 1998, within the framework of the UPU"
+    },
+    {
+     "id": "S5",
+     "url": "https://en.wikipedia.org/w/index.php?title=Express_mail&action=raw",
+     "quote": "Express Mail Service (EMS) is an express mail service"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "EMS",
+     "이엠에스"
+    ],
+    "paraphrase": [
+     "Express Mail Service",
+     "익스프레스 메일"
+    ],
+    "claims": [
+     "서비스 전체가 1980년 7월 15일에 시작됐다"
+    ]
+   },
+   "short": [
+    "힌트: 약자 글자 말고는 이 약자만을 집는 직접 단서가 약하다",
+    "F1 의 추적은 우정청 평가 항목이라 이용자 조회 기능으로 넓혀 쓰지 않는다"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 4355,
+   "hash": "144e5c2b26fc624d",
+   "grade": 2,
+   "path": "생활·상식 > 생활 규칙·안전 > 재난·안전 수칙",
+   "original": {
+    "question": "큰 재해 한 건 뒤에 가벼운 재해 29건과 다치지 않은 사고 300건이 있다는 경험칙으로, 보험회사에서 사고 보고서를 살핀 연구자의 이름을 딴 법칙은 무엇일까요?",
+    "answer": "하인리히 법칙",
+    "also": [
+     "하인리히의 법칙"
+    ],
+    "hint": "1931년 출간된 「산업재해 예방: 과학적 접근」에 실린 발견입니다.",
+    "explain": "이 비율은 책의 판이 바뀔 때 설명 없이 수정돼 어느 판의 수치가 맞는지 의문을 남겼다는 비판도 있습니다."
+   },
+   "answerScope": {
+    "kind": "산업재해 경험칙 이름",
+    "mustDistinguish": [
+     "버드의 법칙(1:10:30:600) — 29건·300건 비율과 보험회사 보고서 연구자로 가른다",
+     "머피의 법칙 — 재해 비율로 가른다"
+    ],
+    "finalAnswers": [
+     "하인리히 법칙",
+     "하인리히의 법칙",
+     "1:29:300 법칙"
+    ]
+   },
+   "purpose": "이 답을 알면 작은 사고와 아차 사고를 챙겨야 하는 까닭을 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "큰 재해 1·가벼운 재해 29·무상해 300의 경험칙, 보험회사 보고서를 살핀 연구자 이름의 법칙"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "책 제목과 출간 연도는 이어지지 않는다",
+     "direction": "F1 의 안전 교육 그림(삼각형·피라미드)에 F2 의 작은 사고부터 챙기라는 교훈을 엮는다. 비율 숫자는 질문 몫",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "",
+     "why": "판마다 수치가 달랐다는 곁가지만 말한다",
+     "direction": "F2 를 뜻으로 앞세우고(연구자의 주장임을 밝힘) F3 이나 F4 가운데 하나를 덧붙인다",
+     "uses": [
+      "F2",
+      "F3",
+      "F4"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "흔히 삼각형이나 피라미드 그림으로 나타낸다",
+     "scope": {
+      "who": "이 관계를 그린 그림",
+      "limit": "안전 교육에서의 표현"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "significance",
+     "text": "가벼운 사고 수를 줄이면 큰 사고도 그만큼 줄어든다는 것이 이 연구자의 결론이었다",
+     "scope": {
+      "who": "연구자의 주장",
+      "limit": "산업재해"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "이 이론은 모든 사고의 88%가 위험한 행동을 하기로 한 사람의 결정에서 비롯된다고 보았다",
+     "scope": {
+      "who": "연구자의 주장",
+      "limit": "그의 이론"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "context",
+     "text": "최근에는 비율 수치와, 가벼운 사고 줄이기에만 눈을 돌리게 한다는 점이 비판받는다",
+     "scope": {
+      "who": "이 이론에 대한 비판",
+      "limit": "최근"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S4"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Accident_triangle&action=raw",
+     "quote": "It is often shown pictorially as a triangle or pyramid"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Accident_triangle&action=raw",
+     "quote": "by reducing the number of minor accidents, industrial companies would see a correlating fall in the number of major accidents."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Accident_triangle&action=raw",
+     "quote": "Heinrich's theory also suggested that 88% of all accidents were caused by a human decision to carry out an unsafe act."
+    },
+    {
+     "id": "S4",
+     "url": "https://en.wikipedia.org/w/index.php?title=Accident_triangle&action=raw",
+     "quote": "In recent times it has come under criticism over the values allocated to each category of accident and for focusing only on the reduction in minor injuries."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "하인리히 법칙",
+     "하인리히의 법칙",
+     "1:29:300 법칙",
+     "하인리히",
+     "법칙",
+     "1:29:300",
+     "1대29대300"
+    ],
+    "paraphrase": [
+     "허버트 윌리엄"
+    ],
+    "claims": [
+     "비율이 모든 산업에 그대로 맞는다",
+     "삼각형의 모든 수치가 검증됐다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 818,
+   "hash": "38b62736d24e4564",
+   "grade": 1,
+   "path": "생활·상식 > 브랜드·기업 > 상표가 된 상품명",
+   "original": {
+    "question": "한국에서 일회용 반창고를 통틀어 부르는 말처럼 쓰이게 된 국산 제품 이름은 무엇일까요?",
+    "answer": "대일밴드",
+    "also": [],
+    "hint": "넘어져 까진 무릎이나 종이에 베인 손가락에 붙이는 제품입니다.",
+    "explain": "대일밴드처럼 제품명이 물건 전체를 가리키게 된 경우가 다른 나라에도 있습니다. 미국과 캐나다, 호주 등에서는 ‘밴드에이드’라는 제품명이 반창고를 가리키는 일반 명사로 쓰입니다."
+   },
+   "answerScope": {
+    "kind": "국산 일회용 반창고 상표 이름",
+    "mustDistinguish": [
+     "밴드에이드(외국 상표) — 국산이라는 점으로 가른다"
+    ],
+    "finalAnswers": [
+     "대일밴드"
+    ]
+   },
+   "purpose": "이 답을 알면 상표 이름이 물건 이름처럼 굳은 국내 사례를 들 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "한국에서 일회용 반창고를 통틀어 부르게 된 국산 제품 이름"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "broad",
+     "text": "",
+     "why": "어느 상표의 반창고에도 맞는 장면이다",
+     "direction": "F1 의 1970~1980년대라는 시절 감각에 F2 의 약국에서 상표로 달라고 하는 장면을 엮는다. 회사 이름은 쓰지 않는다",
+     "uses": [
+      "F1",
+      "F2"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "",
+     "why": "뒤 문장이 다른 나라 이야기다",
+     "direction": "F3 의 상표 소송과 판결을 중심으로 F1 의 시장 점유 시절을 곁들인다",
+     "uses": [
+      "F3",
+      "F1"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "1970~1980년대 국내 일회용 반창고 시장을 주름잡으며 중장년층 사이에서 일반 명사처럼 불리기 시작했다",
+     "scope": {
+      "who": "이 제품",
+      "limit": "1970~1980년대 국내"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "약국에서 반창고를 살 때 이 제품 이름을 대는 사람이 아직도 많다",
+     "scope": {
+      "who": "약국 손님",
+      "limit": "2023년 기사의 말"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "explain",
+     "text": "2013년 만든 회사가 같은 이름을 쓰는 다른 회사를 상대로 소송을 냈고, 법원은 이 이름이 보통명사가 아니라 그 회사의 특정 상품을 가리킨다고 판결했다",
+     "scope": {
+      "who": "대일화학공업의 상표 소송",
+      "limit": "2013년 · 그 회사의 일회용 밴드"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://news.bizwatch.co.kr/article/mobile/2023/10/16/0014",
+     "quote": "1970~1980년대 국내 일회용 반창고 시장을 주름잡으면서"
+    },
+    {
+     "id": "S2",
+     "url": "https://news.bizwatch.co.kr/article/mobile/2023/10/16/0014",
+     "quote": "약국에서 반창고를 살 때 이렇게 얘기하는 분들 아직도 많으실 겁니다."
+    },
+    {
+     "id": "S3",
+     "url": "https://news.bizwatch.co.kr/article/mobile/2023/10/16/0014",
+     "quote": "그러나 대일의 경우 법원은 소비자 인지도 조사 등을 인용하며 대일밴드가 일회용 밴드를 지칭하는 보통명사가 아닌, 대일화학공업의 특정 상품을 지칭한다고 판결 내립니다."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "대일밴드",
+     "대일",
+     "밴드"
+    ],
+    "paraphrase": [
+     "커다란 하루",
+     "대일화학",
+     "대일제약"
+    ],
+    "claims": [
+     "국내 최초의 반창고(“원조” 표현 말고 최초로 단정)",
+     "법원이 보통명사라고 인정했다"
+    ]
+   },
+   "short": [
+    "힌트: 회사명이 답 글자를 품어 쓸 수 없고, 시절·약국 장면 말고 이름을 집는 직접 단서를 못 찾음"
+   ]
+  },
+  {
+   "rev": "r4",
+   "id": 11529,
+   "hash": "4bc30c9155438334",
+   "grade": 2,
+   "path": "생활·상식 > 브랜드·기업 > 로고·상징",
+   "original": {
+    "question": "끊어진 원 위에 세로줄을 겹친 대기 표시처럼 기기의 켜짐과 꺼짐 상태를 버튼에 나타내는 표지를 통틀어 무엇이라고 부를까요?",
+    "answer": "전원 기호",
+    "also": [
+     "파워 기호",
+     "전원 버튼 기호",
+     "⏻"
+    ],
+    "hint": "이 표시는 2015년 유니코드 문자로 채택됐습니다.",
+    "explain": "전원 기호는 국제전기기술위원회의 1973년판 규격에 실렸습니다. 규격에 오르기 전에도 비공식적으로 쓰이던 표시입니다."
+   },
+   "answerScope": {
+    "kind": "버튼에 쓰는 표지의 이름",
+    "mustDistinguish": [
+     "대기(절전) 기호만이 아닌 켜짐·꺼짐 표지 전체"
+    ],
+    "finalAnswers": [
+     "전원 기호",
+     "파워 기호",
+     "전원 버튼 기호",
+     "⏻",
+     "파워 심볼"
+    ]
+   },
+   "purpose": "이 답을 알면 기기 버튼의 선과 원이 무엇을 뜻하는지 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "끊어진 원 위 세로줄처럼 켜짐·꺼짐 상태를 버튼에 나타내는 표지"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "1973년 IEC 규격에 실렸고 그 전부터 비공식 사용"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "유니코드 채택 연도는 이어지지 않는다",
+     "direction": "F1·F2 의 1은 켜짐, 0은 꺼짐이라는 모양 풀이로 잇는다. F3 의 말 없이 통하는 표시를 곁들일 수 있다",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "세로줄만 있는 표시는 숫자 1과 같이 켜짐을 뜻한다",
+     "scope": {
+      "who": "IEC 60417 의 켜짐 표시",
+      "limit": "국제 표준"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "동그라미만 있는 표시는 숫자 0과 같이 꺼짐을 뜻한다",
+     "scope": {
+      "who": "IEC 60417 의 꺼짐 표시",
+      "limit": "국제 표준"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "말에 기대지 않고 기능을 전하려고 국제 표준으로 정한 표시다",
+     "scope": {
+      "who": "표준화된 표시",
+      "limit": "국제 표준"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Power_symbol&action=raw",
+     "quote": "(1 or | means on.)"
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Power_symbol&action=raw",
+     "quote": "(0 or ◯ means off.)"
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Power_symbol&action=raw",
+     "quote": "intended to communicate their function in a language-independent manner."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "전원 기호",
+     "파워 기호",
+     "전원 버튼 기호",
+     "⏻",
+     "파워 심볼",
+     "전원",
+     "기호",
+     "파워",
+     "버튼",
+     "심볼"
+    ],
+    "paraphrase": [
+     "전기 공급 표시"
+    ],
+    "claims": [
+     "1·0 모양이 2진수에서 왔다고 확인 없이 단정"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 12991,
+   "hash": "00ec230390aae962",
+   "grade": 3,
+   "path": "생활·상식 > 브랜드·기업 > 상표가 된 상품명",
+   "original": {
+    "question": "낮은 온도에서 음식을 오래 끓이는 전기 조리기를 영어권에서 통칭할 때도 쓰는 상표명은 무엇일까요?",
+    "answer": "크록팟",
+    "also": [
+     "슬로 쿠커",
+     "슬로우 쿠커"
+    ],
+    "hint": "1940년대 미국에서 많은 여성이 집 밖에서 일하기 시작하면서 인기를 얻었습니다.",
+    "explain": "크록팟의 원형을 만든 낵슨은 할머니가 유대인 스튜 촐른트를 오븐에서 몇 시간씩 익혔다는 이야기를 듣고 영감을 얻었습니다. 이 스튜는 안식일에 요리를 금하는 율법에 맞춰 발달했습니다."
+   },
+   "answerScope": {
+    "kind": "전기 조리기 상표 이름",
+    "mustDistinguish": [
+     "슬로 쿠커(일반 명칭) — 상표 이름을 묻는 것",
+     "인스턴트 팟(압력 조리기 상표) — 낮은 온도로 오래 끓이는 점으로 가른다"
+    ],
+    "finalAnswers": [
+     "크록팟",
+     "Crock-Pot"
+    ]
+   },
+   "purpose": "이 답을 알면 종일 두고 끓이는 조리기가 어떻게 일하는 사람의 살림에 들어왔는지 설명할 수 있다",
+   "rewrite": [
+    "hint",
+    "explain"
+   ],
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": [
+    "hint"
+   ],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "낮은 온도에서 오래 끓이는 전기 조리기를 영어권에서 통칭할 때도 쓰는 상표명"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "1940년대 일하는 여성이 늘며 인기",
+     "why": "1940년대 사정은 틀렸고 이름으로 이어지지 않는다",
+     "direction": "F1 의 1970년대 광고 문구 장면과 F2 의 겉통·도기 그릇, F3 의 유리 뚜껑 모양을 엮는다",
+     "uses": [
+      "F1",
+      "F2",
+      "F3"
+     ]
+    },
+    {
+     "field": "explain",
+     "code": "E3",
+     "text": "",
+     "why": "원형 뒤 이야기가 정답보다 길다",
+     "direction": "F4 로 원형과 라이벌사로 넘어간 흐름을 짧게 말하고 F5 는 한 마디만",
+     "uses": [
+      "F4",
+      "F5"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "1971년 이 이름으로 나오며 일하는 여성에게 \"요리사가 없는 동안 종일 요리하라\"고 광고했다",
+     "scope": {
+      "who": "라이벌사의 제품 광고",
+      "limit": "1971년 출시"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "유약 바른 도기 그릇을 전열 장치가 든 겉통(흔히 금속)이 감싼다",
+     "scope": {
+      "who": "이런 조리기 일반",
+      "limit": "기본 구조"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "hint",
+     "text": "뚜껑은 흔히 유리로 만든다",
+     "scope": {
+      "who": "이런 조리기 일반",
+      "limit": "흔한 구조"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S3"
+    },
+    {
+     "id": "F4",
+     "role": "explain",
+     "text": "원형은 어빙 낵슨이 1940년에 특허를 낸 콩 조리기였으나 대중에게 퍼지지 않았고 1970년에 라이벌사에 팔렸다",
+     "scope": {
+      "who": "낵슨의 콩 조리기",
+      "limit": "1940~1970년"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S4"
+    },
+    {
+     "id": "F5",
+     "role": "explain",
+     "text": "낵슨은 안식일을 앞두고 금요일부터 천천히 익히는 유대 스튜 촐른트를 위해 만들었다",
+     "scope": {
+      "who": "낵슨의 원형",
+      "limit": "원래 용도"
+     },
+     "certainty": "fact",
+     "causal": "촐른트를 위해 만들었다고 기사가 말함",
+     "sourceId": "S5"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://www.kcur.org/arts-life/2021-09-07/crock-pot-slow-cooker-kansas-city-rival-manufacturing",
+     "quote": "Rival Manufacturing unveiled the Crock-Pot in 1971 and advertised it specifically to working women to \"cook all day while the cook's away.\""
+    },
+    {
+     "id": "S2",
+     "url": "https://en.wikipedia.org/w/index.php?title=Slow_cooker&action=raw",
+     "quote": "made of [[ceramic glaze|glazed]] [[ceramic]], surrounded by a housing, usually metal, containing an electric heating element."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Slow_cooker&action=raw",
+     "quote": "The lid is often made of glass"
+    },
+    {
+     "id": "S4",
+     "url": "https://www.kcur.org/arts-life/2021-09-07/crock-pot-slow-cooker-kansas-city-rival-manufacturing",
+     "quote": "never caught on with the masses"
+    },
+    {
+     "id": "S5",
+     "url": "https://www.kcur.org/arts-life/2021-09-07/crock-pot-slow-cooker-kansas-city-rival-manufacturing",
+     "quote": "Patented by prolific inventor Irving Naxon, the Beanery was originally intended for a Jewish stew of meat and beans called cholent"
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "크록팟",
+     "Crock-Pot",
+     "크록",
+     "팟",
+     "Crock",
+     "Pot",
+     "슬로 쿠커",
+     "슬로우 쿠커",
+     "쿠커"
+    ],
+    "paraphrase": [
+     "항아리 냄비",
+     "단지 솥",
+     "느린 조리기"
+    ],
+    "claims": [
+     "1940년대에 인기를 얻었다"
+    ]
+   },
+   "short": []
+  },
+  {
+   "rev": "r4",
+   "id": 9758,
+   "hash": "559d1947937da542",
+   "grade": 2,
+   "path": "생활·상식 > 세계 언어·어원 > 라틴어·그리스어 어근",
+   "original": {
+    "question": "사람을 사로잡는 힘이나 매력을 가리키며 그리스어로는 거저 주어진 은혜에 뿌리를 둔 말은 무엇일까요?",
+    "answer": "카리스마",
+    "also": [
+     "카리즈마"
+    ],
+    "hint": "막스 베버는 교회사학자 루돌프 좀의 저술에서 이 말을 발견했습니다.",
+    "explain": "카리스마는 기독교 신학에서 성령이 내려 준 특별한 능력인 은사를 뜻했습니다. 독일 사회학자 막스 베버가 이 말을 가져다 쓰면서 종교 밖에서도 사람을 끌어당기는 힘을 뜻하게 됐습니다."
+   },
+   "answerScope": {
+    "kind": "사람의 흡인력을 가리키는 외래어",
+    "mustDistinguish": [
+     "아우라 — 사람을 따르게 하는 힘·지도력이라는 점과 은혜 어원으로 가른다",
+     "매력 — 그리스어 어원의 외래어라는 점으로 가른다"
+    ],
+    "finalAnswers": [
+     "카리스마",
+     "카리즈마"
+    ]
+   },
+   "purpose": "이 답을 알면 사람을 따르게 하는 지도자의 힘을 가리키는 말의 뿌리를 설명할 수 있다",
+   "rewrite": [
+    "hint"
+   ],
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": [],
+   "locked": [
+    {
+     "field": "question",
+     "keepsWhat": "사람을 사로잡는 힘, 그리스어로 거저 주어진 은혜에 뿌리를 둔 말"
+    },
+    {
+     "field": "explain",
+     "keepsWhat": "기독교의 은사에서 막스 베버를 거쳐 종교 밖의 뜻으로"
+    }
+   ],
+   "protectedText": [],
+   "issues": [
+    {
+     "field": "hint",
+     "code": "story",
+     "text": "",
+     "why": "베버와 좀의 학문 계보는 이어지지 않는다",
+     "direction": "F1 의 지도자 유형이라는 쓰임을 앞세우고 F3 의 전통·법의 권위와 견주는 것을 곁들인다. 잠근 해설이 말하는 뿌리와 뜻의 변화는 쓰지 않는다",
+     "uses": [
+      "F1",
+      "F3"
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "id": "F1",
+     "role": "hint",
+     "text": "사회학·정치학·심리학·경영학에서는 이 말의 형용사형이 지도력의 한 유형을 가리킨다",
+     "scope": {
+      "who": "학문 용어",
+      "limit": "사회과학·경영"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S1"
+    },
+    {
+     "id": "F2",
+     "role": "hint",
+     "text": "사전 첫 뜻풀이는 예언이나 기적을 나타낼 수 있는 초능력이나 절대적인 권위다",
+     "scope": {
+      "who": "표준국어대사전 뜻",
+      "limit": "사회 일반"
+     },
+     "certainty": "fact",
+     "causal": "없음",
+     "sourceId": "S2"
+    },
+    {
+     "id": "F3",
+     "role": "context",
+     "text": "이 지도력은 전통이나 법에 바탕을 둔 권위의 틀을 거의 언제나 위협한다고 본다",
+     "scope": {
+      "who": "베버식 권위 유형",
+      "limit": "사회학 이론"
+     },
+     "certainty": "claim",
+     "causal": "없음",
+     "sourceId": "S3"
+    }
+   ],
+   "sources": [
+    {
+     "id": "S1",
+     "url": "https://en.wikipedia.org/w/index.php?title=Charisma&action=raw",
+     "quote": "describes a type of [[leadership]]."
+    },
+    {
+     "id": "S2",
+     "url": "https://stdict.korean.go.kr/search/searchResult.do?pageSize=10&searchKeyword=%EC%B9%B4%EB%A6%AC%EC%8A%A4%EB%A7%88",
+     "quote": "예언이나 기적을 나타낼 수 있는 초능력이나 절대적인 권위."
+    },
+    {
+     "id": "S3",
+     "url": "https://en.wikipedia.org/w/index.php?title=Charismatic_authority&action=raw",
+     "quote": "almost always endangers the boundaries set by [[traditional authority|traditional]] (coercive) or [[Rational-legal authority|rational]] (legal) authority."
+    }
+   ],
+   "forbidden": {
+    "words": [
+     "카리스마",
+     "카리즈마",
+     "charisma"
+    ],
+    "paraphrase": [
+     "은사",
+     "신의 선물"
+    ],
+    "claims": []
+   },
+   "short": []
+  }
+ ]
+}
