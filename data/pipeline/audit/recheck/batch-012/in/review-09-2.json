@@ -1,0 +1,3100 @@
+{
+ "rev": "r4",
+ "batch": "review-09-2",
+ "cards": [
+  {
+   "id": 6266,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6266,
+    "hash": "7bea93410dd82796",
+    "grade": 2,
+    "path": "자연과학 > 인체·해부 > 뼈·근육",
+    "original": {
+     "question": "숨진 뒤 몇 시간 안에 근육이 뻣뻣하게 굳어 법의학에서 사망 시각을 가늠하는 데 쓰는 현상은 무엇일까요?",
+     "answer": "사후경직",
+     "also": [
+      "사후강직",
+      "시체경직"
+     ],
+     "hint": "온도가 높을수록 빨리 풀립니다.",
+     "explain": "골격근뿐 아니라 평활근과 심근에서도 일어납니다. 언제 시작되고 풀리는지는 도축한 고기의 연함도 부분적으로 좌우합니다."
+    },
+    "answerScope": {
+     "kind": "죽은 뒤 몸에 나타나는 변화의 이름",
+     "mustDistinguish": [
+      "시반(피가 아래로 고여 생기는 얼룩) — 색이 아니라 굳음",
+      "체온 하강 — 식는 것이 아니라 근육의 굳음"
+     ],
+     "finalAnswers": [
+      "사후경직",
+      "사후강직",
+      "시체경직",
+      "사체경직",
+      "시강"
+     ]
+    },
+    "purpose": "추리물이나 법의학 이야기에서 시신의 상태로 사망 시각을 가늠하는 까닭을 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "죽은 뒤 몇 시간 안에 근육이 굳는다 · 법의학의 사망 시각 추정"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "골격근 · 평활근 · 심근에서 일어남 · 도축한 고기의 연함"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "온도가 높을수록 빨리 풀립니다.",
+      "why": "온도에 따라 풀리는 속도는 답을 모르는 사람에게 새 장면을 주지 않는다",
+      "direction": "눈에 보이는 진행 차례(눈꺼풀에서 다리로)를 F2 로, 에너지 물질 ATP가 바닥나 근육이 풀리지 못하는 장면을 F1 로 — 둘 가운데 하나 또는 둘",
+      "uses": [
+       "F2",
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "근육이 풀리는 데 필요한 에너지 물질 ATP가 떨어지면 근육 단백질의 결합이 끊기지 않아 몸이 굳은 채로 남는다",
+      "scope": {
+       "who": "죽은 뒤의 근육",
+       "limit": "액틴-마이오신 결합 설명 수준"
+      },
+      "certainty": "fact",
+      "causal": "ATP가 없으면 액틴-마이오신 결합이 풀리지 않는다",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "1811년 제안된 니스텐의 법칙은 굳음이 눈꺼풀 · 목 · 턱에서 시작해 팔과 몸통, 다리로 내려가는 차례를 설명한다",
+      "scope": {
+       "who": "죽은 사람의 근육 무리",
+       "limit": "니스텐의 법칙이 말하는 차례 · 심장 같은 불수의근이 그보다 먼저"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "context",
+      "text": "원문의 확인된 사실: 온도가 높을수록 단백질 분해가 빨라져 빨리 풀린다",
+      "scope": {
+       "who": "시신",
+       "limit": "온도 조건"
+      },
+      "certainty": "fact",
+      "causal": "단백질 분해가 빨라진다",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%82%AC%ED%9B%84%EA%B2%BD%EC%A7%81&action=raw",
+      "quote": "ATP는 근육이 이완될 때"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Rigor_mortis&action=raw",
+      "quote": "Nysten's rule, first proposed in 1811, describes the sequential onset"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%82%AC%ED%9B%84%EA%B2%BD%EC%A7%81&action=raw",
+      "quote": "온도가 높을수록 단백질 분해가 빨라져 사후경직이 빨리 풀리게 된다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "사후경직",
+      "사후강직",
+      "시체경직",
+      "사체경직",
+      "시강",
+      "사후",
+      "경직",
+      "강직",
+      "시체",
+      "사체"
+     ],
+     "paraphrase": [
+      "죽은 뒤의 뻣뻣함",
+      "죽음의 뻣뻣함"
+     ],
+     "claims": [
+      "온도와 상관없이 늘 같은 시간에 시작하고 풀린다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6266,
+    "status": "written",
+    "hint": "눈꺼풀과 목, 턱에서 시작해 팔과 몸통을 거쳐 다리로 내려가는 차례가 알려져 있습니다. 근육이 풀리려면 ATP라는 에너지 물질이 있어야 하는데, 이것이 바닥나서 일어납니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "눈꺼풀과 목, 턱에서 시작해 팔과 몸통을 거쳐 다리로 내려가는 차례가 알려져 있습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "근육이 풀리려면 ATP라는 에너지 물질이 있어야 하는데, 이것이 바닥나서 일어납니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 2422,
+   "newIs": {
+    "hint": "X",
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2422,
+    "hash": "5b77f1837910e5b7",
+    "grade": 3,
+    "path": "자연과학 > 수학·수 상식 > 단위·측정",
+    "original": {
+     "question": "인치·피트·파운드 등을 쓰며 영국식과 미국식으로 나뉘는 단위 체계는 무엇일까요?",
+     "answer": "야드파운드법",
+     "also": [
+      "야드·파운드법",
+      "야드-파운드법",
+      "야드파운드 단위계",
+      "영미 단위계"
+     ],
+     "hint": "화성 탐사선의 한 프로그램이 파운드힘·초로 낸 값을 다른 프로그램이 뉴턴·초로 받아들여 사고가 났습니다.",
+     "explain": "야드파운드법의 미국식 단위가 미터법과 뒤섞인 사례가 화성 기후 궤도선 사고입니다. 제작사 록히드 마틴은 미국 관용 단위를 썼고 NASA는 국제단위계를 썼습니다. 사고 뒤 NASA 관계자들은 두 단위계의 차이를 걸러낼 점검과 시험을 하지 않은 데 책임이 있다고 밝혔습니다."
+    },
+    "answerScope": {
+     "kind": "단위 체계의 이름",
+     "mustDistinguish": [
+      "미터법(국제단위계) — 십진 단위",
+      "척관법 — 동아시아의 옛 단위"
+     ],
+     "finalAnswers": [
+      "야드파운드법",
+      "야드파운드 단위계",
+      "영미 단위계"
+     ]
+    },
+    "purpose": "해외 제품의 치수나 우주 탐사 사고에서 단위가 왜 엇갈리는지 이해할 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "hint",
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "인치 · 피트 · 파운드 · 영국식과 미국식으로 나뉜다"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "화성 탐사선의 한 프로그램이 파운드힘·초로 낸 값을 다른 프로그램이 뉴턴·초로 받아들여 사고가 났습니다.",
+      "why": "탐사선 사고 일화는 단위가 섞였다는 것까지만 알려 주고 체계의 이름으로는 이어지지 않는다",
+      "direction": "마일 · 갤런이라는 다른 대표 단위와 부피 값이 나라마다 다른 점을 F1 로. 원문 힌트도 사실이라 더 낫지 않으면 둔다",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E2",
+      "text": "야드파운드법의 미국식 단위가 미터법과 뒤섞인 사례가 화성 기후 궤도선 사고입니다. 제작사 록히드 마틴은 미국 관용 단위를 썼고 NASA는 국제단위계를 썼습니다. 사고 뒤 NASA 관계자들은 두 단위계의 차이를 걸러낼 점검과 시험을 하지 않은 데 책임이 있다고 밝혔습니다.",
+      "why": "힌트가 이미 말한 화성 궤도선의 단위 혼동 사고를 해설이 다시 길게 풀어 새로 얻는 것이 적다",
+      "direction": "힌트의 화성 사고를 다시 풀지 말고 1959년 협정의 정의(F2)나 미터법을 채택 안 한 나라(F3)를 새 이야기로. 원문을 두는 것도 된다",
+      "uses": [
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "마일과 갤런도 이 체계에 속하며, 갤런처럼 부피 단위는 영국식과 미국식의 값이 다르다",
+      "scope": {
+       "who": "영국식 · 미국식 단위",
+       "limit": "갤런 같은 부피 단위에서의 차이"
+      },
+      "certainty": "fact",
+      "causal": "1824년 영국의 단위 개혁 이전에 갈라져 나온 것이 차이의 까닭",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "1959년 국제 협정으로 1야드는 정확히 0.9144미터로 정해졌고, 1파운드는 0.45359237킬로그램으로 정해졌다",
+      "scope": {
+       "who": "영어권이 함께 정한 국제 정의",
+       "limit": "1959년 협정의 길이 · 질량 정의"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "CIA 월드 팩트북에 따르면 미터법을 공식 체계로 채택하지 않은 나라는 미국 · 라이베리아 · 미얀마 셋이다",
+      "scope": {
+       "who": "세 나라",
+       "limit": "CIA 월드 팩트북의 서술"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=United_States_customary_units&action=raw",
+      "quote": "is the cause of the differences in values"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=International_yard_and_pound&action=raw",
+      "quote": "the international yard equals 0.9144 meters and the international pound equals 0.45359237 kilograms"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=United_States_customary_units&action=raw",
+      "quote": "the United States is one of three nations (along with [[Liberia]] and [[Myanmar (Burma)]]) that have not adopted the metric system"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "야드파운드법",
+      "야드파운드 단위계",
+      "영미 단위계",
+      "야드",
+      "파운드",
+      "영미",
+      "단위계"
+     ],
+     "paraphrase": [
+      "영국과 미국의 단위",
+      "영국에서 온 단위"
+     ],
+     "claims": [
+      "미국이 미터법을 전혀 쓰지 않는다",
+      "영국식과 미국식의 모든 단위 값이 같다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2422,
+    "status": "written",
+    "hint": "마일과 갤런도 여기에 속합니다. 같은 1갤런이라도 영국식과 미국식은 양이 서로 다릅니다.",
+    "explain": "1959년 국제 협정으로 1야드는 정확히 0.9144미터, 1파운드는 0.45359237킬로그램으로 정해졌습니다. CIA 월드 팩트북은 미터법을 공식 체계로 채택하지 않은 나라로 미국과 라이베리아, 미얀마 셋을 꼽습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "마일과 갤런도 여기에 속합니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "같은 1갤런이라도 영국식과 미국식은 양이 서로 다릅니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "1959년 국제 협정으로 1야드는 정확히 0.9144미터, 1파운드는 0.45359237킬로그램으로 정해졌습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "CIA 월드 팩트북은 미터법을 공식 체계로 채택하지 않은 나라로 미국과 라이베리아, 미얀마 셋을 꼽습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint",
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 9926,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9926,
+    "hash": "f01100e822578272",
+    "grade": 2,
+    "path": "자연과학 > 인체·해부 > 뼈·근육",
+    "original": {
+     "question": "뼈의 양이 줄고 속에 빈틈이 많아져 뼈가 쉽게 부러지는 질환은 무엇일까요?",
+     "answer": "골다공증",
+     "also": [
+      "뼈엉성증"
+     ],
+     "hint": "노년층에서 뼈가 부러지는 가장 흔한 원인입니다.",
+     "explain": "골다공증은 보통 골절을 겪기 전까지 알아차리지 못합니다. 그전까지는 뚜렷한 증상이 나타나지 않기 때문입니다."
+    },
+    "answerScope": {
+     "kind": "뼈 질환 이름",
+     "mustDistinguish": [
+      "골연화증 — 뼈가 물러지는 병",
+      "관절염 — 관절의 염증"
+     ],
+     "finalAnswers": [
+      "골다공증",
+      "뼈엉성증",
+      "골조송증"
+     ]
+    },
+    "purpose": "나이 든 가족의 키가 줄거나 가볍게 넘어져 뼈가 부러질 때 무슨 일인지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "뼈의 양이 줄고 빈틈이 많아져 쉽게 부러진다"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "골절 전까지 뚜렷한 증상이 없어 모른다"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "노년층에서 뼈가 부러지는 가장 흔한 원인입니다.",
+      "why": "뼈가 부러지기 쉽다는 질문의 말을 노년층에 붙여 다시 말한다",
+      "direction": "눈에 보이는 모습(등이 굽고 키가 줄어드는 것)을 F1, 골밀도 검사를 F2 로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "척추뼈가 여러 번 눌려 부러지면 등이 굽고 키가 줄 수 있다",
+      "scope": {
+       "who": "이 병 환자 가운데 척추 골절이 여럿인 사람",
+       "limit": "다발성 척추 골절의 경우"
+      },
+      "certainty": "fact",
+      "causal": "척추 골절이 여러 번 생김",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "진단에는 보통 DXA(덱사)라는 골밀도 검사를 쓴다",
+      "scope": {
+       "who": "이 병의 진단",
+       "limit": "흔히 쓰는 검사"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Osteoporosis&action=raw",
+      "quote": "Multiple vertebral fractures lead to a stooped posture, loss of height"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Osteoporosis&action=raw",
+      "quote": "typically measured by a [[Dual-energy X-ray absorptiometry|DXA (or DEXA) bone density scan]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "골다공증",
+      "뼈엉성증",
+      "골조송증",
+      "골다공",
+      "다공",
+      "뼈엉성",
+      "엉성",
+      "골조송",
+      "조송"
+     ],
+     "paraphrase": [
+      "구멍이 많은 뼈",
+      "뼈에 구멍"
+     ],
+     "claims": [
+      "여성만 걸린다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9926,
+    "status": "written",
+    "hint": "이 병으로 척추뼈가 여러 번 눌려 부러지면 등이 굽고 키가 줄 수 있습니다. 진단할 때는 보통 골밀도 검사를 합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "이 병으로 척추뼈가 여러 번 눌려 부러지면 등이 굽고 키가 줄 수 있습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "진단할 때는 보통 골밀도 검사를 합니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 9384,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9384,
+    "hash": "cb10618be26824ea",
+    "grade": 1,
+    "path": "자연과학 > 인체·해부 > 뼈·근육",
+    "original": {
+     "question": "사람의 위턱과 아래턱 양옆에서 각각 가장 뒤에 자리하는 어금니는 무엇일까요?",
+     "answer": "사랑니",
+     "also": [
+      "지치",
+      "제3대구치",
+      "세 번째 큰 어금니",
+      "제삼대구치",
+      "제3 큰어금니"
+     ],
+     "hint": "대부분의 성인은 위아래 좌우에 하나씩 모두 네 개가 있습니다.",
+     "explain": "잇몸 밖으로 나오지 못한 이 어금니가 현대인에게만 생기는 것은 아닙니다. 알려진 가장 오래된 사례는 기원전 1만 3천 년에서 1만 1천 년 사이에 살았던 유럽 여성에게서 나왔습니다."
+    },
+    "answerScope": {
+     "kind": "이의 이름",
+     "mustDistinguish": [
+      "첫째 · 둘째 큰어금니 — 어릴 때 나는 것과 가장 늦게 나는 것"
+     ],
+     "finalAnswers": [
+      "사랑니",
+      "지치",
+      "제3대구치",
+      "세 번째 큰 어금니",
+      "제삼대구치",
+      "제3 큰어금니"
+     ]
+    },
+    "purpose": "치과에서 뒤쪽 이를 뽑으라는 말을 들었을 때 왜 그 이가 말썽인지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "위아래 턱 양옆 가장 뒤의 어금니"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "잇몸 밖으로 못 나온 것은 현대인만이 아니며 가장 오래된 사례는 선사 시대 유럽 여성"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "repeat",
+      "text": "대부분의 성인은 위아래 좌우에 하나씩 모두 네 개가 있습니다.",
+      "why": "위아래 양옆에서 각각이라는 질문이 이미 네 개임을 말한다",
+      "direction": "다 자란 뒤 스무 살 무렵에야 늦게 돋는 점(F1)과 잇몸 속에 걸려 뽑는 일이 잦은 점(F2)으로 — 개수 이야기는 버린다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "대개 17~21세 사이에 잇몸을 뚫고 나오며 흔히 25세 전에 난다",
+      "scope": {
+       "who": "대다수 사람",
+       "limit": "가장 흔한 시기 · 개인 · 집단 차이 있음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "사람의 치아 가운데 잇몸 속에 걸려 못 나오는(매복) 일이 가장 흔한 이다",
+      "scope": {
+       "who": "사람의 치아",
+       "limit": "오늘날에도 가장 흔한 매복 치아"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Wisdom_tooth&action=raw",
+      "quote": "wisdom teeth erupt most commonly between ages 17 and 21"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Wisdom_tooth&action=raw",
+      "quote": "continue to be the most commonly impacted teeth in the human mouth"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "사랑니",
+      "지치",
+      "제3대구치",
+      "세 번째 큰 어금니",
+      "제삼대구치",
+      "제3 큰어금니",
+      "사랑",
+      "대구치",
+      "어금니"
+     ],
+     "paraphrase": [
+      "지혜의 이",
+      "지혜의 치아",
+      "세 번째 큰",
+      "셋째 큰",
+      "사랑을 알"
+     ],
+     "claims": [
+      "모든 사람에게 네 개가 난다",
+      "반드시 뽑아야 한다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9384,
+    "status": "written",
+    "hint": "대개 열일곱에서 스물한 살 사이에야 잇몸을 뚫고 나옵니다. 사람의 이 가운데 매복이 가장 흔한 이이기도 합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "대개 열일곱에서 스물한 살 사이에야 잇몸을 뚫고 나옵니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "사람의 이 가운데 매복이 가장 흔한 이이기도 합니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 13362,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 13362,
+    "hash": "03cc03d7349e4f8c",
+    "grade": 3,
+    "path": "자연과학 > 물리 > 빛·소리·파동",
+    "original": {
+     "question": "레이더로 물체를 찾을 때도 쓰고 전자레인지로 음식을 데울 때도 쓰는 전자기파는 무엇일까요?",
+     "answer": "마이크로파",
+     "also": [
+      "마이크로웨이브",
+      "극초단파"
+     ],
+     "hint": "예전에 무선 통신에 쓰던 전파보다 파장이 짧아 붙은 이름입니다.",
+     "explain": "마이크로파로 음식을 데우는 전자레인지의 역사에는 초콜릿이 등장합니다. 1945년 미국 레이더 회사에서 일하던 퍼시 스펜서는 작동 중인 레이더 부품 옆에서 주머니 속 초콜릿이 녹은 걸 발견했죠. 2년 뒤 이 회사는 최초의 상업용 전자레인지를 만들었습니다."
+    },
+    "answerScope": {
+     "kind": "전자기파의 갈래",
+     "mustDistinguish": [
+      "적외선 — 파장이 더 짧다",
+      "라디오파(전파) — 더 긴 파장"
+     ],
+     "finalAnswers": [
+      "마이크로파",
+      "마이크로웨이브",
+      "극초단파"
+     ]
+    },
+    "purpose": "전자레인지가 레이더 기술에서 나온 까닭을 이해할 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "explain"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "레이더와 전자레인지에 함께 쓰는 전자기파"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "예전 무선 통신 전파보다 파장이 짧아 붙은 이름"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "사실",
+      "text": "1945년 미국 레이더 회사에서 일하던 퍼시 스펜서는 작동 중인 레이더 부품 옆에서 주머니 속 초콜릿이 녹은 걸 발견했죠.",
+      "why": "맞는 사실: 주머니 속 간식이 녹은 것을 보고 알아냈다고 전해진다. 흔히 초콜릿 바였다고 하지만 손자는 땅콩 클러스터 바였다고 말한다",
+      "direction": "초콜릿이라고 단정한 문장을 고친다: 간식 바가 녹았다는 전해지는 이야기(F1)에 손자의 땅콩 바 증언(F2)을 덧붙이고 상업용 제품(F3)으로 마무리. 해는 1945년으로 못 박지 않는다",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "퍼시 스펜서가 작동 중인 레이더 장치 옆에 섰다가 주머니 속 간식 바가 녹은 것을 알아챘다고 전해진다",
+      "scope": {
+       "who": "레이시언의 기술자 퍼시 스펜서",
+       "limit": "전해지는 이야기 · 해는 기록마다 1945년 또는 1946년"
+      },
+      "certainty": "legend",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "손자 로드 스펜서는 녹은 것이 흔히 말하는 초콜릿 바가 아니라 땅콩 클러스터 바였다고 말한다. 할아버지가 점심때 다람쥐에게 나눠 주려고 지니고 다녔다는 것이다",
+      "scope": {
+       "who": "손자의 증언",
+       "limit": "한 가족의 이야기"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "1947년에 최초의 상업용 전자레인지 레이더레인지가 팔리기 시작했다",
+      "scope": {
+       "who": "레이시언의 제품",
+       "limit": "상업용 첫 모델"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Percy_Spencer&action=raw",
+      "quote": "when he noticed the [[candy bar]] he had in his pocket melted"
+     },
+     {
+      "id": "S2",
+      "url": "https://www.popularmechanics.com/technology/gadgets/a19567/how-the-microwave-was-invented-by-accident/",
+      "quote": "so he would always carry a peanut cluster bar in his pocket to break up and feed them during lunch"
+     },
+     {
+      "id": "S3",
+      "url": "https://en.wikipedia.org/w/index.php?title=Microwave_oven&action=raw",
+      "quote": "the [[Raytheon]] \"Radarange\", which was first sold in 1947"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "마이크로파",
+      "마이크로웨이브",
+      "극초단파",
+      "마이크로",
+      "웨이브",
+      "극초단",
+      "초단파"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "녹은 것이 초콜릿이었다고 단정",
+      "스펜서가 처음으로 전파의 발열을 알았다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 13362,
+    "status": "written",
+    "explain": "마이크로파를 쓰는 레이더 장치 옆에 섰던 기술자 퍼시 스펜서는 주머니 속 간식 바가 녹은 것을 알아챘다고 전해집니다. 흔히 초콜릿 바였다고 하지만, 손자는 다람쥐에게 나눠 주려던 땅콩 바였다고 말합니다. 그가 일한 회사 레이시언은 1947년 최초의 상업용 전자레인지를 팔기 시작했습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "마이크로파를 쓰는 레이더 장치 옆에 섰던 기술자 퍼시 스펜서는 주머니 속 간식 바가 녹은 것을 알아챘다고 전해집니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "흔히 초콜릿 바였다고 하지만, 손자는 다람쥐에게 나눠 주려던 땅콩 바였다고 말합니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "그가 일한 회사 레이시언은 1947년 최초의 상업용 전자레인지를 팔기 시작했습니다.",
+       "f": [
+        "F1",
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ]
+  },
+  {
+   "id": 972,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 972,
+    "hash": "c45564062ea53bf6",
+    "grade": 3,
+    "path": "자연과학 > 인체·해부 > 신경·뇌",
+    "original": {
+     "question": "신경세포가 가까운 다른 세포와 신호를 주고받는 연결 구조를 무엇이라 할까요?",
+     "answer": "시냅스",
+     "also": [
+      "신경세포접합부"
+     ],
+     "hint": "활동에 따라 바뀌는 성질이 기억 형성의 바탕이 됩니다.",
+     "explain": "화학물질로 신호를 건네는 형태 외에, 전류를 직접 흘려보내는 전기적 형태도 있습니다. 두 방식을 함께 쓰는 혼합형도 있습니다."
+    },
+    "answerScope": {
+     "kind": "신경세포의 연결 구조 이름",
+     "mustDistinguish": [
+      "축삭 · 가지돌기 — 세포의 부분이지 연결 지점이 아니다",
+      "수초 — 감싸는 막"
+     ],
+     "finalAnswers": [
+      "시냅스",
+      "신경세포접합부",
+      "연접"
+     ]
+    },
+    "purpose": "뇌에 작용하는 약이 신경세포 사이의 어디에서 일하는지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "신경세포가 다른 세포와 신호를 주고받는 연결 구조"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "화학 · 전기 · 혼합 방식의 전달"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "활동에 따라 바뀌는 성질이 기억 형성의 바탕이 됩니다.",
+      "why": "활동에 따라 바뀐다는 성질은 답을 아는 사람에게만 가소성으로 이어진다",
+      "direction": "우울증 약이 세로토닌을 그 틈에 더 오래 남게 한다는 쓰임의 장면을 F1 로. 연도 · 인명(F2)은 직접 단서가 아니니 보조로도 되도록 뺀다",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "흔히 쓰는 우울증 약 SSRI는 내보내진 세로토닌이 다시 흡수되는 것을 막아, 신경세포 사이의 틈에 더 오래 머물게 한다",
+      "scope": {
+       "who": "SSRI 계열 약",
+       "limit": "작용 방식만 · 치료 효과의 까닭까지는 아님"
+      },
+      "certainty": "fact",
+      "causal": "다시 흡수되는 것을 막는다",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "영국 생리학자 셰링턴이 1897년 이 이름을 책에 들여왔다",
+      "scope": {
+       "who": "영어 용어",
+       "limit": "1897년 생리학 교과서"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Selective_serotonin_reuptake_inhibitor&action=raw",
+      "quote": "it stays in the synaptic gap longer than it normally would"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Synapse&action=raw",
+      "quote": "was introduced in 1897 by the English neurophysiologist [[Charles Scott Sherrington|Charles Sherrington]]"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "시냅스",
+      "신경세포접합부",
+      "연접",
+      "접합"
+     ],
+     "paraphrase": [
+      "함께 붙잡",
+      "맞닿는 이음"
+     ],
+     "claims": [
+      "우울증의 원인이 세로토닌 부족이다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 972,
+    "status": "written",
+    "hint": "흔히 쓰는 우울증 약 SSRI는 세로토닌이 다시 흡수되는 것을 막아, 바로 이곳의 틈에 더 오래 머물게 합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "흔히 쓰는 우울증 약 SSRI는 세로토닌이 다시 흡수되는 것을 막아, 바로 이곳의 틈에 더 오래 머물게 합니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 9525,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9525,
+    "hash": "3f83fbc0700711c8",
+    "grade": 1,
+    "path": "자연과학 > 인체·해부 > 뼈·근육",
+    "original": {
+     "question": "추위에 털이 곤두서면서 피부가 오돌토돌해지는 현상을 무엇이라고 할까요?",
+     "answer": "소름",
+     "also": [
+      "닭살"
+     ],
+     "hint": "고양이가 털을 곤두세우면 몸집이 훨씬 커 보입니다.",
+     "explain": "털이 많은 포유류는 털을 세워 찬 기운을 막을 수 있습니다. 사람에게서는 소름이 어떤 뚜렷한 구실을 하는지 분명하지 않아, 털이 길었던 조상에게 유용했던 반응의 흔적으로 보기도 합니다."
+    },
+    "answerScope": {
+     "kind": "피부 반응의 이름",
+     "mustDistinguish": [
+      "두드러기 — 알레르기 부풂",
+      "땀띠 — 더위로 생기는 발진"
+     ],
+     "finalAnswers": [
+      "소름",
+      "닭살",
+      "몸소름"
+     ]
+    },
+    "purpose": "춥거나 무섭거나 감동할 때 피부가 왜 변하는지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "추위에 털이 곤두서며 피부가 오돌토돌해진다"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "털 많은 포유류의 보온 · 사람에게는 흔적 반응"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "고양이가 털을 곤두세우면 몸집이 훨씬 커 보입니다.",
+      "why": "고양이 몸집이 커 보인다는 사실은 사람 피부의 현상 이름으로 데려가지 않는다",
+      "direction": "추위 말고 칠판 긁는 소리 · 벅찬 감동 · 공포 영화의 순간을 F1 로",
+      "uses": [
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "칠판을 손톱으로 긁는 소리를 듣거나, 경기에서 이긴 뒤처럼 벅찬 감정을 느끼거나, 공포 영화를 볼 때도 생긴다",
+      "scope": {
+       "who": "사람",
+       "limit": "추위 말고도 일어나는 경우의 예"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "털뿌리에 붙은 아주 작은 근육(털세움근)이 오그라들면서 털을 곧게 잡아당겨 생긴다",
+      "scope": {
+       "who": "털이 있는 피부",
+       "limit": "작동 원리"
+      },
+      "certainty": "fact",
+      "causal": "털세움근이 오그라든다",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Goose_bumps&action=raw",
+      "quote": "hearing nails scratch on a chalkboard, or feeling or remembering strong and positive emotions"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Goose_bumps&action=raw",
+      "quote": "contract and pull the hair straight up"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "소름",
+      "닭살",
+      "몸소름",
+      "닭"
+     ],
+     "paraphrase": [
+      "거위 피부",
+      "닭 껍질"
+     ],
+     "claims": [
+      "사람의 체온을 크게 지켜 준다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9525,
+    "status": "written",
+    "hint": "칠판을 손톱으로 긁는 소리를 듣거나 공포 영화를 볼 때도 돋습니다. 경기에서 이긴 뒤처럼 감정이 벅차오를 때도 생깁니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "칠판을 손톱으로 긁는 소리를 듣거나 공포 영화를 볼 때도 돋습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "경기에서 이긴 뒤처럼 감정이 벅차오를 때도 생깁니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 6675,
+   "newIs": {
+    "hint": "X",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6675,
+    "hash": "4c0bf1fd0b91ee7c",
+    "grade": 3,
+    "path": "한국 > 한국 대중음악 > 트로트·포크",
+    "original": {
+     "question": "가수 겸 작곡가 고봉산과 부른 《잘했군 잘했어》와 고향을 소재로 한 《영암 아리랑》으로 알려진 여가수는 누구일까요?",
+     "answer": "하춘화",
+     "also": [],
+     "hint": "1977년 이리역 폭발 사고 당시 근처 극장에서 공연하다 다쳤고, 이주일이 구출했습니다.",
+     "explain": "사고 때 본인은 찰과상에 그쳤지만, 업고 병원으로 달린 이주일은 두개골 함몰의 중상을 입어 오래 입원했습니다."
+    },
+    "answerScope": {
+     "kind": "가수 이름",
+     "mustDistinguish": [
+      "이미자 — 엘레지의 여왕",
+      "김세레나 — 민요풍 여가수"
+     ],
+     "finalAnswers": [
+      "하춘화"
+     ]
+    },
+    "purpose": "트로트 무대의 역사에서 어린 나이에 시작한 대표 여가수를 떠올릴 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "고봉산과 《잘했군 잘했어》 · 《영암 아리랑》의 여가수"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "1977년 이리역 폭발 사고 당시 근처 극장에서 공연하다 다쳤고, 이주일이 구출했습니다.",
+      "why": "1977년 사고와 구출 일화라 이 일을 모르는 사람에게는 이름으로 이어지지 않는다",
+      "direction": "아주 어린 나이의 음반 취입(F1)과 대표 히트곡 《물새 한 마리》(F2)로. 이리역 사고 일화는 버린다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "사고 때 본인은 찰과상에 그쳤지만, 업고 병원으로 달린 이주일은 두개골 함몰의 중상을 입어 오래 입원했습니다.",
+      "why": "힌트의 사고 일화를 이어 가며 이주일의 부상만 말한다. 하춘화가 어떤 가수인지 새로 얻는 것이 없다 / 힌트의 사고 일화를 이어 가며 이주일의 부상만 말한다. 하춘화가 어떤 가수인지 새로 얻는 것이 없다",
+      "direction": "무대에 선 가수로서의 모습을 개인 공연 기록(F3)으로",
+      "uses": [
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "만 6세에 《효녀 심청 되오리다》가 실린 음반을 취입해 어린 가수로 출발했다",
+      "scope": {
+       "who": "이 가수",
+       "limit": "1961년 첫 취입 · 위키 서술"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "1971년 정규 1집 타이틀곡 《물새 한 마리》가 히트하며 이름을 알렸다",
+      "scope": {
+       "who": "이 가수",
+       "limit": "성인 가수로 뜨기 시작한 곡"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "1991년까지 개인 공연 8,000회를 기록해 기네스북에 올랐다",
+      "scope": {
+       "who": "이 가수의 개인 공연",
+       "limit": "1991년 시점"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     },
+     {
+      "id": "F4",
+      "role": "explain",
+      "text": "2006년 성균관대에서 대중가요사를 주제로 논문을 써 학업을 이어 갔다",
+      "scope": {
+       "who": "이 가수",
+       "limit": "2000년 석사 · 2006년 뒤이은 학위 과정"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S4"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%98%EC%B6%98%ED%99%94&action=raw",
+      "quote": "데뷔곡 《효녀 심청 되오리다》"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%98%EC%B6%98%ED%99%94&action=raw",
+      "quote": "타이틀곡이였던 정통 트로트 《물새 한마리》"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%98%EC%B6%98%ED%99%94&action=raw",
+      "quote": "1991년에 총공연 횟수 8000회를 기록하였는데 이는 최다 개인 공연으로 [[기네스북]]에 등록되었다"
+     },
+     {
+      "id": "S4",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%ED%95%98%EC%B6%98%ED%99%94&action=raw",
+      "quote": "2006년 8월 25일에는 [[성균관대학교]]에서 현대 대중가요 역사를 주제로 한 논문으"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "하춘화",
+      "하춘",
+      "춘화"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "지금도 세계 최연소 기록 보유자다",
+      "국내 음반 취입곡 수 1위다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6675,
+    "status": "written",
+    "hint": "만 여섯 살에 음반을 취입한 어린이 가수 출신입니다. 1971년에는 《물새 한 마리》를 히트시키며 이름을 알렸습니다.",
+    "explain": "하춘화는 1991년까지 개인 공연 8,000회를 기록해 기네스북에 올랐습니다. 2006년에는 성균관대에서 대중가요사를 주제로 논문을 썼습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "만 여섯 살에 음반을 취입한 어린이 가수 출신입니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "1971년에는 《물새 한 마리》를 히트시키며 이름을 알렸습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "하춘화는 1991년까지 개인 공연 8,000회를 기록해 기네스북에 올랐습니다.",
+       "f": [
+        "F3"
+       ]
+      },
+      {
+       "s": "2006년에는 성균관대에서 대중가요사를 주제로 논문을 썼습니다.",
+       "f": [
+        "F4"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 6609,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6609,
+    "hash": "84a86890b139855f",
+    "grade": 2,
+    "path": "자연과학 > 인체·해부 > 장기·순환",
+    "original": {
+     "question": "간이 만든 담즙을 저장해 진하게 했다가 십이지장으로 내보내며, 담석이 생기면 떼어 내기도 하는 기관은 무엇일까요?",
+     "answer": "쓸개",
+     "also": [
+      "담낭",
+      "쓸개주머니"
+     ],
+     "hint": "말과 사슴, 기린, 비둘기 등에게는 이 기관이 없습니다.",
+     "explain": "1882년 독일 외과 의사 카를 랑겐부흐가 담석증 환자에게 첫 절제 수술을 했습니다."
+    },
+    "answerScope": {
+     "kind": "장기 이름",
+     "mustDistinguish": [
+      "간 — 담즙을 만드는 곳",
+      "췌장 — 소화효소와 인슐린"
+     ],
+     "finalAnswers": [
+      "쓸개",
+      "담낭",
+      "쓸개주머니"
+     ]
+    },
+    "purpose": "담석 수술로 떼어 내는 장기가 무슨 일을 하는지 이해할 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "담즙을 저장 · 농축해 십이지장으로 보내며 담석이 생기면 떼기도 한다"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1882년 랑겐부흐의 첫 절제 수술"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "말과 사슴, 기린, 비둘기 등에게는 이 기관이 없습니다.",
+      "why": "어떤 동물에게 없는지는 답을 모르는 사람이 쓸개로 이어 갈 수 없는 동물 상식이다",
+      "direction": "제멋대로 행동하는 사람에게 ○○가 빠졌다고 하는 관용구를 F1 로(낱말은 빈칸처럼 이 것 으로), 또는 배 모양으로 간 아래 붙은 모습을 F2 로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "하는 짓이 엉뚱하고 제멋대로인 것을 이 장기가 빠졌다고 빗대는 관용구가 있다",
+      "scope": {
+       "who": "우리말 관용구",
+       "limit": "뜻: 하는 짓이 엉뚱하고 제멋대로이다"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "서양배처럼 생겼고 간 오른엽 아래의 얕게 팬 자리에 붙어 있으며 살아 있을 때는 청회색이다",
+      "scope": {
+       "who": "사람의 이 장기",
+       "limit": "모양 · 위치는 사람마다 다를 수 있음"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wiktionary.org/w/index.php?title=%EC%93%B8%EA%B0%9C&action=raw",
+      "quote": "쓸개가 빠지다: 하는 짓이 엉뚱하고 제멋대로이다"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%93%B8%EA%B0%9C&action=raw",
+      "quote": "[[배나무속|배]]처럼 생겼으며"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "쓸개",
+      "담낭",
+      "쓸개주머니",
+      "담",
+      "주머니",
+      "웅담"
+     ],
+     "paraphrase": [
+      "곰의 것은 약재",
+      "간에 붙었다"
+     ],
+     "claims": [
+      "떼어 내면 소화를 전혀 못 한다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6609,
+    "status": "written",
+    "hint": "하는 짓이 엉뚱하고 제멋대로일 때 흔히 ‘이것이 빠졌다’고 빗대어 말합니다. 서양배처럼 생겼고 간 아래쪽에 자리합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "하는 짓이 엉뚱하고 제멋대로일 때 흔히 ‘이것이 빠졌다’고 빗대어 말합니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "서양배처럼 생겼고 간 아래쪽에 자리합니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 11489,
+   "newIs": {
+    "hint": "Y",
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 11489,
+    "hash": "f52362fc13ecb543",
+    "grade": 3,
+    "path": "한국 > 한국 대중음악 > 2000년대 이후 가요",
+    "original": {
+     "question": "연예인의 사진이나 영상을 직접 찍어 자신이 운영하는 팬 사이트 등에 올리는 팬을 무엇이라고 부를까요?",
+     "answer": "홈마",
+     "also": [
+      "홈마스터",
+      "홈페이지 마스터"
+     ],
+     "hint": "직접 만든 응원 상품을 파는 팬도 같은 이름으로 불리곤 합니다.",
+     "explain": "홈마처럼 큰 카메라로 연예인을 찍는 이들 중에는 사진을 판매하는 ‘대리찍사’도 있습니다. 사진에 찍힌 연예인의 초상권에는 자기 얼굴을 찍어 팔 권리도 포함된다는 법률가의 지적이 있었습니다."
+    },
+    "answerScope": {
+     "kind": "팬 문화 속어",
+     "mustDistinguish": [
+      "찍덕 — 자기만족으로 사진을 찍는 팬",
+      "대리찍사 — 돈을 받고 대신 찍어 주는 사람",
+      "사생팬 — 사생활을 쫓는 팬"
+     ],
+     "finalAnswers": [
+      "홈마",
+      "홈마스터",
+      "홈페이지 마스터"
+     ]
+    },
+    "purpose": "아이돌 팬 문화 기사에서 사진 찍는 열성 팬을 부르는 말을 알아들을 수 있다",
+    "rewrite": [
+     "hint",
+     "explain"
+    ],
+    "oneSided": [
+     "explain"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "연예인 사진 · 영상을 직접 찍어 자기 팬 사이트에 올리는 팬"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "broad",
+      "text": "직접 만든 응원 상품을 파는 팬도 같은 이름으로 불리곤 합니다.",
+      "why": "응원 상품을 파는 팬이라는 말은 여러 부류의 팬에 맞아 이름으로 이어지지 않는다",
+      "direction": "콘서트 · 행사장에서 값비싼 긴 렌즈를 겨누는 눈에 보이는 모습을 F1 로. 굿즈 파는 팬도 같은 이름이라는 말은 버린다",
+      "uses": [
+       "F1"
+      ]
+     },
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "홈마처럼 큰 카메라로 연예인을 찍는 이들 중에는 사진을 판매하는 ‘대리찍사’도 있습니다. 사진에 찍힌 연예인의 초상권에는 자기 얼굴을 찍어 팔 권리도 포함된다는 법률가의 지적이 있었습니다.",
+      "why": "대리찍사와 초상권 이야기가 정답 홈마보다 길고 홈마가 무엇인지 새로 알려 주는 것이 없다",
+      "direction": "대리찍사 · 초상권 대신 이들이 사진으로 하는 일(사진전 F2 · 비공식 굿즈 F3)을. 원문을 둘 까닭이 있으면 두되 초상권 문장은 확인 못 함",
+      "uses": [
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "행사장에서 사람이 많아 멀리서 찍어야 하기 때문에 값비싼 망원 렌즈를 쓴다고 한 활동자가 말한다",
+      "scope": {
+       "who": "아이돌 행사를 찍는 활동자",
+       "limit": "한 사람의 말 · 2018년 기사"
+      },
+      "certainty": "claim",
+      "causal": "아이돌 행사에 사람이 많다",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "팔로어가 많은 이들은 자기가 찍은 사진으로 갤러리에서 사진전을 열기도 한다",
+      "scope": {
+       "who": "팔로어가 많은 일부",
+       "limit": "일부 · 2018년 기사"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "직접 찍은 사진으로 탁상달력 · 스티커 · 포토카드 같은 비공식 굿즈를 만들어 팔기도 한다",
+      "scope": {
+       "who": "활동자 일부",
+       "limit": "비공식 굿즈 · 2018년 기사"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.ilyo.co.kr/?ac=article_view&entry_id=287694",
+      "quote": "멀리서 촬영해야 하기 때문에 고가의 좋은 렌즈를 사용할 수밖에 없다"
+     },
+     {
+      "id": "S2",
+      "url": "https://www.ilyo.co.kr/?ac=article_view&entry_id=287694",
+      "quote": "본인이 촬영한 사진으로 갤러리에서 사진전을 열기도 한다"
+     },
+     {
+      "id": "S3",
+      "url": "https://www.ilyo.co.kr/?ac=article_view&entry_id=287694",
+      "quote": "비공식 굿즈는 탁상달력, 스티커, 포토카드, 메모지"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "홈마",
+      "홈마스터",
+      "홈페이지 마스터",
+      "홈",
+      "마스터",
+      "홈페이지"
+     ],
+     "paraphrase": [
+      "누리집 주인",
+      "누리집 관리자"
+     ],
+     "claims": [
+      "굿즈를 파는 팬도 모두 이 이름으로 부른다",
+      "초상권에 얼굴을 찍어 팔 권리가 포함된다(법률가 지적)"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 11489,
+    "status": "written",
+    "hint": "아이돌 행사를 찍으러 다니는 한 사람은 인파 때문에 멀리서 찍어야 해서 값비싼 망원 렌즈를 쓴다고 말합니다.",
+    "explain": "팔로어가 많은 홈마 가운데는 자기가 찍은 사진으로 갤러리에서 사진전을 여는 이도 있습니다. 탁상달력이나 스티커, 포토카드 같은 비공식 굿즈를 만들어 팔기도 합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "아이돌 행사를 찍으러 다니는 한 사람은 인파 때문에 멀리서 찍어야 해서 값비싼 망원 렌즈를 쓴다고 말합니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ],
+     "explain": [
+      {
+       "s": "팔로어가 많은 홈마 가운데는 자기가 찍은 사진으로 갤러리에서 사진전을 여는 이도 있습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "탁상달력이나 스티커, 포토카드 같은 비공식 굿즈를 만들어 팔기도 합니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "explain"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 9144,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 9144,
+    "hash": "e48afe9b688e52fc",
+    "grade": 1,
+    "path": "한국 > 한국 대중음악 > 2000년대 이후 가요",
+    "original": {
+     "question": "2012년에 발표한 노래로 세계에 이름을 알린 한국 가수 가운데 데뷔곡이 〈새〉인 사람은 누구일까요?",
+     "answer": "싸이",
+     "also": [
+      "PSY",
+      "박재상"
+     ],
+     "hint": "데뷔 무대에서는 번쩍이는 재킷과 독특한 춤으로 눈길을 끌었습니다.",
+     "explain": "싸이는 무대에서 쓰는 이름을 영어 ‘사이코’에서 가져왔습니다. BBC 인터뷰에서는 음악과 춤, 공연에 푹 빠져 있다는 뜻에서 그 이름을 골랐다고 설명했습니다."
+    },
+    "answerScope": {
+     "kind": "가수 이름",
+     "mustDistinguish": [
+      "같은 해 활동한 다른 가수 — 데뷔곡 《새》로 가른다"
+     ],
+     "finalAnswers": [
+      "싸이",
+      "PSY",
+      "박재상"
+     ]
+    },
+    "purpose": "2000년대 이후 가요에서 세계적으로 알려진 한국 가수의 대표 활동을 떠올릴 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [
+     "hint"
+    ],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "2012년 노래로 세계에 알려졌고 데뷔곡이 《새》"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "사이코에서 온 예명의 유래"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "데뷔 무대에서는 번쩍이는 재킷과 독특한 춤으로 눈길을 끌었습니다.",
+      "why": "데뷔 무대의 옷차림은 일화라 모르는 사람에게 이어지지 않음",
+      "direction": "여름마다 여는 물 콘서트(F1)와 말 타는 흉내 춤(F2)으로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "매년 여름 물을 흠뻑 맞으며 즐기는 콘서트 흠뻑쇼를 연다",
+      "scope": {
+       "who": "이 가수",
+       "limit": "여름 콘서트"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "2012년 히트곡의 안무 말춤이 큰 화제를 모았다",
+      "scope": {
+       "who": "이 가수의 2012년 곡",
+       "limit": "그 노래의 안무"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8B%B8%EC%9D%B4&action=raw",
+      "quote": "매년 여름마다 자신의 콘서트 [[흠뻑쇼]]를 개최하고 있다"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%8B%B8%EC%9D%B4&action=raw",
+      "quote": "안무에 등장하는 말춤이 큰 화제를 모았고"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "싸이",
+      "PSY",
+      "박재상",
+      "재상",
+      "사이코",
+      "Psycho"
+     ],
+     "paraphrase": [
+      "미친 사람"
+     ],
+     "claims": [
+      "흠뻑쇼가 매년 빠짐없이 열렸다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 9144,
+    "status": "written",
+    "hint": "‘말춤’으로 큰 화제를 모았습니다. 여름에는 관객이 물을 흠뻑 맞으며 즐기는 콘서트 ‘흠뻑쇼’를 엽니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "‘말춤’으로 큰 화제를 모았습니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "여름에는 관객이 물을 흠뻑 맞으며 즐기는 콘서트 ‘흠뻑쇼’를 엽니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [
+    "hint"
+   ],
+   "mustChange": []
+  },
+  {
+   "id": 6678,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6678,
+    "hash": "4c487dc9c62e490e",
+    "grade": 3,
+    "path": "한국 > 한국 대중음악 > 트로트·포크",
+    "original": {
+     "question": "김광석이 솔로로 나서기 전 몸담았으며, '거리에서'·'변해가네'·'혜화동'을 히트시킨 그룹은 무엇일까요?",
+     "answer": "동물원",
+     "also": [],
+     "hint": "고교 친구와 대학 동기들이 취미로 음악을 시작한 것이 출발점입니다.",
+     "explain": "김광석이 떠난 뒤 낸 1990년 3집도 '시청앞 지하철 역에서'로 인기를 얻었고, 8집부터는 박기영·배영길·유준열이 활동해 왔습니다."
+    },
+    "answerScope": {
+     "kind": "밴드 이름",
+     "mustDistinguish": [
+      "노래를 찾는 사람들 — 민중가요 노래패",
+      "산울림 — 김창완 형제 밴드"
+     ],
+     "finalAnswers": [
+      "동물원"
+     ]
+    },
+    "purpose": "1980~90년대 가요에서 김광석이 몸담았던 팀의 노래를 떠올릴 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "김광석이 솔로 전에 몸담고 《거리에서》 《변해가네》 《혜화동》을 히트시킨 팀"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1990년 3집 《시청앞 지하철 역에서》 · 8집부터 세 사람"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "고교 친구와 대학 동기들이 취미로 음악을 시작한 것이 출발점입니다.",
+      "why": "결성 배경이라 답을 모르는 사람에게는 그룹 이름으로 이어지지 않는다",
+      "direction": "질문에 없는 다른 대표곡 《흐린 가을 하늘에 편지를 써》(F1)와 《말하지 못한 내 사랑》(F2)으로. 해설의 3집 곡은 쓰지 않는다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "1988년 2집의 《흐린 가을 하늘에 편지를 써》도 이 팀의 히트곡이다",
+      "scope": {
+       "who": "이 팀",
+       "limit": "2집 수록 히트곡"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "1집에서는 《말하지 못한 내 사랑》도 함께 사랑받았다",
+      "scope": {
+       "who": "이 팀",
+       "limit": "1집 수록곡"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8F%99%EB%AC%BC%EC%9B%90_(%EB%B0%B4%EB%93%9C)&action=raw",
+      "quote": "2집 앨범을 발표하여 \"흐린가을 하늘에 편지를 써\""
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8F%99%EB%AC%BC%EC%9B%90_(%EB%B0%B4%EB%93%9C)&action=raw",
+      "quote": "\"변해가네\", \"말하지 못한 내사랑\"등이 히트"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "동물원",
+      "동물"
+     ],
+     "paraphrase": [
+      "짐승이 사는 곳",
+      "우리에 가둔"
+     ],
+     "claims": [
+      "100만 장은 음반 집계로 확정된 수다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6678,
+    "status": "written",
+    "hint": "《흐린 가을 하늘에 편지를 써》와 《말하지 못한 내 사랑》도 이 팀이 불러 사랑받은 노래입니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "《흐린 가을 하늘에 편지를 써》와 《말하지 못한 내 사랑》도 이 팀이 불러 사랑받은 노래입니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 5470,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5470,
+    "hash": "1f40f1c1aad7a3be",
+    "grade": 3,
+    "path": "한국 > 한국 대중음악 > 트로트·포크",
+    "original": {
+     "question": "「비내리는 영동교」·「신사동 그 사람」·「짝사랑」을 불렀으며, 약국을 운영하던 약사 출신인 여성 가수는 누구일까요?",
+     "answer": "주현미",
+     "also": [],
+     "hint": "임동신과 결혼했으며, 메들리 음반으로도 이름을 알렸습니다.",
+     "explain": "1989년 중화민국에서 대한민국으로 국적을 바꿨습니다. 결혼한 이듬해의 일이었습니다."
+    },
+    "answerScope": {
+     "kind": "가수 이름",
+     "mustDistinguish": [
+      "김수희 · 심수봉 — 같은 시기 트로트 여가수, 약사 출신 여부로 가른다"
+     ],
+     "finalAnswers": [
+      "주현미"
+     ]
+    },
+    "purpose": "1980년대 트로트에서 약사 출신 여가수를 떠올릴 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "《비내리는 영동교》 · 《신사동 그 사람》 · 《짝사랑》 · 약사 출신"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "1989년 중화민국에서 대한민국으로 국적 변경"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "임동신과 결혼했으며, 메들리 음반으로도 이름을 알렸습니다.",
+      "why": "남편 이름과 메들리 음반은 답을 모르는 사람에게 이름으로 이어지지 않는다",
+      "direction": "젊은 세대도 아는 협업곡 《짜라자짜》와 소녀시대 멤버라는 다른 길을 F1 로, 덧붙이려면 1980년대 트로트 여가수 셋이라는 자리(F2)",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "2009년 소녀시대 서현과 함께 《짜라자짜》를 불렀다",
+      "scope": {
+       "who": "이 가수",
+       "limit": "2009년 협업곡"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "김수희 · 심수봉과 함께 1980년대 여성 트로트계의 셋으로 손꼽혔다",
+      "scope": {
+       "who": "1980년대 여성 트로트",
+       "limit": "위키의 평가"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A3%BC%ED%98%84%EB%AF%B8&action=raw",
+      "quote": "[[서현 (가수)|서현]]과 함께 〈짜라자짜〉"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A3%BC%ED%98%84%EB%AF%B8&action=raw",
+      "quote": "[[김수희]], [[심수봉]]과 함께 당시 여성 트로트계의 빅3로 불리면서"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "주현미",
+      "주현",
+      "현미"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "아시아 가수 최초 수상 같은 최초 주장"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5470,
+    "status": "written",
+    "hint": "2009년에는 소녀시대 서현과 함께 《짜라자짜》를 불렀습니다. 1980년대에는 김수희, 심수봉과 함께 여성 트로트계의 ‘빅3’로 불렸습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "2009년에는 소녀시대 서현과 함께 《짜라자짜》를 불렀습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "1980년대에는 김수희, 심수봉과 함께 여성 트로트계의 ‘빅3’로 불렸습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 6328,
+   "newIs": {
+    "explain": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 6328,
+    "hash": "eece9d1e380ec5d2",
+    "grade": 2,
+    "path": "한국 > 한국 대중음악 > 2000년대 이후 가요",
+    "original": {
+     "question": "SBS 《K팝 스타 2》에서 우승했으며, 예선에서 자작곡 《다리 꼬지 마》로 찬사를 받은 남매 듀오는 무엇일까요?",
+     "answer": "악동뮤지션",
+     "also": [
+      "AKMU",
+      "악뮤"
+     ],
+     "hint": "어린 시절 선교사인 부모를 따라 몽골 울란바타르에서 살았습니다.",
+     "explain": "2019년 9월 그룹 이름을 AKMU로 바꿨습니다. 2014년부터 2025년까지 YG 엔터테인먼트에 소속됐습니다."
+    },
+    "answerScope": {
+     "kind": "음악 듀오 이름",
+     "mustDistinguish": [
+      "다른 남매 듀오 — 《K팝 스타 2》 우승과 《다리 꼬지 마》로 가른다"
+     ],
+     "finalAnswers": [
+      "악동뮤지션",
+      "AKMU",
+      "악뮤"
+     ]
+    },
+    "purpose": "오디션에서 자작곡으로 이름을 알린 남매 가수의 걸어온 길을 떠올릴 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "explain"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "《K팝 스타 2》 우승 · 자작곡 《다리 꼬지 마》 남매"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "선교사 부모를 따라 몽골 울란바타르에서 살았다"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "사실",
+      "text": "2014~2025년 YG 소속",
+      "why": "맞는 사실: 2013년 5월 YG 엔터테인먼트와 전속계약을 맺어 2025년까지 소속됐다",
+      "direction": "2014년부터라는 틀린 해를 고친다: 2013년 5월 계약(F1) · 2025년에 떠남(F2). 이름 변경(F3)은 살린다",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "2013년 5월 YG 엔터테인먼트와 전속 계약을 맺기로 발표됐다",
+      "scope": {
+       "who": "이 남매",
+       "limit": "2013년 5월 24일 발표"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "2025년 11월, 12년 만에 YG를 떠나기로 했다",
+      "scope": {
+       "who": "이 남매",
+       "limit": "2025년 11월 발표"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "2019년 9월부터 그룹 이름을 AKMU로 바꿨다",
+      "scope": {
+       "who": "이 남매",
+       "limit": "이름 표기 변경"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://www.koreaherald.com/view.php?ud=20130524000574",
+      "quote": "will be joining the clan after nearly two months of contemplation"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=AKMU&action=raw",
+      "quote": "In November 2025, AKMU decided to part ways with YG Entertainment after 12 years"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=AKMU&action=raw",
+      "quote": "2019년 9월부터 그룹명을 '''AKMU'''로 바꾸어"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "악동뮤지션",
+      "AKMU",
+      "악뮤",
+      "악동",
+      "뮤지션"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "YG 소속이 2014년부터 시작했다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 6328,
+    "status": "written",
+    "explain": "악동뮤지션은 2013년 5월 YG 엔터테인먼트와 전속 계약을 맺기로 했고, 12년 만인 2025년 11월 이곳을 떠나기로 했습니다. 그사이 2019년 9월에는 그룹 이름을 AKMU로 바꿨습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "악동뮤지션은 2013년 5월 YG 엔터테인먼트와 전속 계약을 맺기로 했고, 12년 만인 2025년 11월 이곳을 떠나기로 했습니다.",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      },
+      {
+       "s": "그사이 2019년 9월에는 그룹 이름을 AKMU로 바꿨습니다.",
+       "f": [
+        "F3"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "explain"
+   ]
+  },
+  {
+   "id": 2969,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 2969,
+    "hash": "d73507e9b07207ac",
+    "grade": 2,
+    "path": "한국 > 한국 대중음악 > 2000년대 이후 가요",
+    "original": {
+     "question": "2007년 원더걸스가 불러 따라 추는 영상과 공연이 퍼지며 춤 열풍을 일으킨 노래는 무엇일까요?",
+     "answer": "텔 미",
+     "also": [
+      "Tell Me"
+     ],
+     "hint": "원더걸스 첫 정규 음반의 타이틀곡입니다.",
+     "explain": "박진영이 이 노래를 만들고 제작했습니다."
+    },
+    "answerScope": {
+     "kind": "노래 제목",
+     "mustDistinguish": [
+      "So Hot · Nobody — 같은 그룹의 뒤이은 곡, 2007년으로 가른다"
+     ],
+     "finalAnswers": [
+      "텔 미",
+      "Tell Me"
+     ]
+    },
+    "purpose": "2007년 복고 열풍을 일으킨 걸그룹 노래를 떠올릴 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "2007년 원더걸스의 따라 추기 열풍 노래"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "박진영이 만들고 제작"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "원더걸스 첫 정규 음반의 타이틀곡입니다.",
+      "why": "음반 안의 자리를 말할 뿐이라 답을 모르는 사람에게 제목이 떠오르지 않는다",
+      "direction": "「어머나」 하며 볼에 손을 대는 동작을 F1 로, 80년대 팝을 따온 복고 소리를 F2 로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "후렴 바로 앞 「어머나」에서 편 오른손을 볼에 갖다 대는 안무가 있다",
+      "scope": {
+       "who": "이 노래의 안무",
+       "limit": "후렴 직전 동작"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "1986년 스테이시 큐의 《Two of Hearts》를 샘플로 썼다",
+      "scope": {
+       "who": "이 노래의 음원",
+       "limit": "샘플링 원곡"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=Tell_Me_(%EC%9B%90%EB%8D%94%EA%B1%B8%EC%8A%A4%EC%9D%98_%EB%85%B8%EB%9E%98)&action=raw",
+      "quote": "‘어머나’ 부분에는 오른손을 펴고 볼에 갖다대는 안무가 있다"
+     },
+     {
+      "id": "S2",
+      "url": "https://en.wikipedia.org/w/index.php?title=Tell_Me_(Wonder_Girls_song)&action=raw",
+      "quote": "the song samples<ref>{{cite web |title=「Two of Hearts x Tell Me」【Stacey Q x Wonder Girls】"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "텔 미",
+      "Tell Me",
+      "텔",
+      "Tell",
+      "텔미"
+     ],
+     "paraphrase": [
+      "나에게 말해"
+     ],
+     "claims": [
+      "손가락 찌르기 춤이 이 노래에서 처음 생겼다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 2969,
+    "status": "written",
+    "hint": "후렴 바로 앞 ‘어머나’ 하는 대목에서 오른손을 펴 볼에 갖다 대는 안무가 있습니다. 1986년에 나온 팝송을 샘플로 썼습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "후렴 바로 앞 ‘어머나’ 하는 대목에서 오른손을 펴 볼에 갖다 대는 안무가 있습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "1986년에 나온 팝송을 샘플로 썼습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 8862,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 8862,
+    "hash": "f58aa537879af3c3",
+    "grade": 1,
+    "path": "한국 > 한국 대중음악 > 아이돌·K팝",
+    "original": {
+     "question": "아홉 명으로 시작한 걸그룹 가운데 《Gee》를 부른 팀은 어디일까요?",
+     "answer": "소녀시대",
+     "also": [
+      "SNSD",
+      "Girls' Generation"
+     ],
+     "hint": "여성 가수로서는 처음으로 앨범 대상을 받은 팀입니다.",
+     "explain": "《Gee》는 KBS 《뮤직뱅크》에서 9주 연속 1위를 차지했습니다. 방송 차트뿐 아니라 멜론에서도 2000년대 전체에서 가장 인기 있었던 노래로 꼽혔습니다."
+    },
+    "answerScope": {
+     "kind": "걸그룹 이름",
+     "mustDistinguish": [
+      "원더걸스 — 《Tell Me》 · 《Nobody》 팀, 《Gee》로 가른다"
+     ],
+     "finalAnswers": [
+      "소녀시대",
+      "SNSD",
+      "Girls' Generation",
+      "소시"
+     ]
+    },
+    "purpose": "2000년대 후반 걸그룹 전성기의 대표 팀을 떠올릴 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "hint"
+    ],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "아홉 명으로 시작한 걸그룹 · 《Gee》"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "뮤직뱅크 9주 1위 · 멜론 2000년대 인기곡"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "여성 가수로서는 처음으로 앨범 대상을 받은 팀입니다.",
+      "why": "시상 기록이라 답을 모르는 사람에게 팀 이름으로 이어지지 않는다 / 맞는 사실: 소녀시대는 2010년 골든디스크 디스크 부문 대상을 받았지만 여성 가수로서 처음은 아니다(1988년 주현미 · 2004년 이수영이 먼저 대상을 받음)",
+      "direction": "앨범 대상 주장은 버리고(틀림) 데뷔곡 《다시 만난 세계》(F1)와 제기차기 춤의 다른 히트곡(F2)으로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "2007년 데뷔 싱글은 《다시 만난 세계》다",
+      "scope": {
+       "who": "이 팀",
+       "limit": "2007년 8월 발매"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "《소원을 말해봐》에서는 제기차기 춤이 화제가 됐다",
+      "scope": {
+       "who": "이 팀의 2009년 곡",
+       "limit": "안무 화제"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%86%8C%EB%85%80%EC%8B%9C%EB%8C%80&action=raw",
+      "quote": "데뷔 싱글 〈[[다시 만난 세계 (Into The New World)|다시 만난 세계]]〉"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%86%8C%EB%85%80%EC%8B%9C%EB%8C%80&action=raw",
+      "quote": "제기차기 춤, 각선미 춤 또한 화제가 되어"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "소녀시대",
+      "SNSD",
+      "Girls' Generation",
+      "소시",
+      "소녀",
+      "시대",
+      "Girls",
+      "Generation",
+      "태티서"
+     ],
+     "paraphrase": [
+      "어린 여자들의 시절"
+     ],
+     "claims": [
+      "여성 가수로서 처음으로 앨범 대상"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 8862,
+    "status": "written",
+    "hint": "2007년 《다시 만난 세계》로 데뷔했습니다. 《소원을 말해봐》에서는 제기차기 춤이 화제가 됐습니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "2007년 《다시 만난 세계》로 데뷔했습니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "《소원을 말해봐》에서는 제기차기 춤이 화제가 됐습니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "hint"
+   ]
+  },
+  {
+   "id": 4515,
+   "newIs": {
+    "hint": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 4515,
+    "hash": "c5dedf90cf58e9bc",
+    "grade": 3,
+    "path": "한국 > 한국 문학 > 현대 소설",
+    "original": {
+     "question": "소록도의 새 병원장 조백헌이 환자들을 위한 간척 사업을 추진하는 이청준의 장편소설은 무엇일까요?",
+     "answer": "당신들의 천국",
+     "also": [],
+     "hint": "주인공은 전직 군의관이자 현역 육군 대령입니다.",
+     "explain": "이청준은 1966년 '사상계'에 실린 이규태의 르포 '소록도의 반란'에서 영감을 받아 이 소설을 썼습니다."
+    },
+    "answerScope": {
+     "kind": "장편소설 제목",
+     "mustDistinguish": [
+      "서편제 · 눈길 — 같은 작가의 다른 작품, 소록도로 가른다"
+     ],
+     "finalAnswers": [
+      "당신들의 천국"
+     ]
+    },
+    "purpose": "한센병 섬을 배경으로 선의와 권력의 문제를 다룬 한국 소설을 떠올릴 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "소록도의 새 병원장 조백헌의 간척 사업 · 이청준 장편"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "이규태 르포 《소록도의 반란》에서 영감"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "주인공은 전직 군의관이자 현역 육군 대령입니다.",
+      "why": "주인공의 신분은 작품을 모르는 사람에게 제목으로 이어지지 않는다",
+      "direction": "섬사람들이 겪은 옛 원장의 배반(F2)과 선의와 권력이라는 주제(F1)로. 제목의 뜻을 옮기는 말은 넣지 않는다",
+      "uses": [
+       "F2",
+       "F1"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "남을 돕겠다는 선의와 권력을 쥐려는 의지가 어떻게 얽히는지를 파고든 작품으로 평가된다",
+      "scope": {
+       "who": "이 소설",
+       "limit": "영문 위키의 평"
+      },
+      "certainty": "claim",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "일제 강점기 원장 주정수는 처음에는 환자를 위해 사업을 벌였으나 권력욕 · 명예욕으로 타락한 인물로 나온다",
+      "scope": {
+       "who": "작품 속 옛 원장",
+       "limit": "작품 속 설정"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "hint",
+      "text": "1976년 단행본으로 나와 2003년에 100쇄를 찍었다",
+      "scope": {
+       "who": "이 책",
+       "limit": "판쇄 기록"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://en.wikipedia.org/w/index.php?title=Yi_Cheong-jun&action=raw",
+      "quote": "explores the dialectics of charity and will to power"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8B%B9%EC%8B%A0%EB%93%A4%EC%9D%98_%EC%B2%9C%EA%B5%AD&action=raw",
+      "quote": "처음엔 조백헌처럼 의욕적으로 원생들의 자신감, 복지를 위해 사업을 추진했지만 권력욕과 명예욕으로 타락한 인물"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EB%8B%B9%EC%8B%A0%EB%93%A4%EC%9D%98_%EC%B2%9C%EA%B5%AD&action=raw",
+      "quote": "[[2003년]] 100쇄를 발행했다"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "당신들의 천국",
+      "당신",
+      "천국"
+     ],
+     "paraphrase": [
+      "낙원",
+      "너희들의",
+      "그대들의",
+      "유토피아",
+      "이상향"
+     ],
+     "claims": [
+      "실제 원장을 그대로 옮긴 기록이다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 4515,
+    "status": "written",
+    "hint": "일제 강점기의 옛 원장도 처음에는 환자를 위해 사업을 벌였지만 권력욕과 명예욕으로 타락한 인물로 나옵니다. 남을 돕겠다는 선의와 권력을 쥐려는 의지가 어떻게 얽히는지를 파고든 작품으로 평가됩니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "일제 강점기의 옛 원장도 처음에는 환자를 위해 사업을 벌였지만 권력욕과 명예욕으로 타락한 인물로 나옵니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "남을 돕겠다는 선의와 권력을 쥐려는 의지가 어떻게 얽히는지를 파고든 작품으로 평가됩니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 11260,
+   "newIs": {
+    "question": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 11260,
+    "hash": "0326acc4945aee03",
+    "grade": 1,
+    "path": "한국 > 한국 방송·예능 > 유행어",
+    "original": {
+     "question": "남을 낮춰 대하며 거들먹거리는 사람을 속되게 부르는 한국어 표현은 무엇일까요?",
+     "answer": "꼰대",
+     "also": [],
+     "hint": "1960년대 말에는 학교 교사를 가리키는 말로도 쓰이기 시작했습니다.",
+     "explain": "꼰대는 처음에는 노인을 낮춰 부르는 말이었습니다. 번데기를 뜻하는 경남 방언에서 나왔다는 설과 프랑스에서 백작을 뜻하는 콩트에서 나왔다는 설이 있습니다."
+    },
+    "answerScope": {
+     "kind": "사람을 낮춰 부르는 속어",
+     "mustDistinguish": [
+      "갑질 — 지위로 횡포를 부리는 행위 자체",
+      "잔소리꾼 — 낡은 방식 강요와 지위가 없다"
+     ],
+     "finalAnswers": [
+      "꼰대",
+      "꼰데"
+     ]
+    },
+    "purpose": "직장이나 집에서 낡은 생각을 강요하는 어른을 부르는 말의 뜻을 설명할 수 있다",
+    "rewrite": [
+     "question"
+    ],
+    "oneSided": [],
+    "mustChange": [
+     "question"
+    ],
+    "locked": [
+     {
+      "field": "hint",
+      "keepsWhat": "1960년대 말 교사를 가리키는 말로도 쓰였다"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "처음에는 노인을 낮춰 부름 · 번데기 방언설 · 콩트 설"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "question",
+      "code": "Q1",
+      "text": "남을 낮춰 대하며 거들먹거리는 사람을 속되게 부르는 한국어 표현은 무엇일까요?",
+      "why": "먼저 떠오를 특징(나 때는 · 강요 · 설교)이 없고 거들먹거림만 있다 / 모자란 단서: 나이나 지위를 앞세워 자기 방식을 강요하고 설교한다는 대표 특징 / 나이나 지위를 앞세워 자기의 낡은 사고방식을 남에게 강요하는 사람이라는 조건을 넣는다",
+      "direction": "대표 특징을 F1 · F2 로: 나이 · 지위를 앞세워 자기 경험을 일반화하고 낡은 방식을 강요 · 설교하는 사람을 속되게 부르는 말. 거들먹만으로 묻지 않는다",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "core",
+      "text": "오늘날에는 자기의 낡은 사고방식을 남에게 강요하는 직장 상사나 나이 많은 사람을 가리키는 속어다",
+      "scope": {
+       "who": "요즘의 쓰임",
+       "limit": "근래의 뜻"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "context",
+      "text": "자기 경험을 일반화해 나이가 어리거나 지위가 낮은 사람에게 낡은 방식을 강요하고 시대착오적 설교를 늘어놓는 일을 이 말에 -질을 붙여 부른다",
+      "scope": {
+       "who": "행위의 뜻",
+       "limit": "나이 또는 지위가 아래인 상대"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%BC%B0%EB%8C%80&action=raw",
+      "quote": "자기의 구태의연한 사고 방식을 타인에게 강요하는"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EA%BC%B0%EB%8C%80&action=raw",
+      "quote": "자기의 경험을 일반화해서 나이가 어리거나 지위가 낮은 사람에게 낡은 사고 방식을 강요하거나 시대착오적 설교를 늘어놓는 것"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "꼰대",
+      "꼰데"
+     ],
+     "paraphrase": [
+      "늙은이",
+      "영감"
+     ],
+     "claims": [
+      "나이가 많아야만 해당한다"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 11260,
+    "status": "written",
+    "question": "나이나 지위를 앞세워 자기의 낡은 사고방식을 남에게 강요하고 설교를 늘어놓는 사람을 속되게 부르는 말은 무엇일까요?",
+    "usedFacts": {
+     "question": [
+      {
+       "s": "나이나 지위를 앞세워 자기의 낡은 사고방식을 남에게 강요하고 설교를 늘어놓는 사람을 속되게 부르는 말은 무엇일까요?",
+       "f": [
+        "F1",
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": [
+    "question"
+   ]
+  },
+  {
+   "id": 5976,
+   "newIs": {
+    "hint": "X"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5976,
+    "hash": "e2e3851ec5250f03",
+    "grade": 2,
+    "path": "한국 > 한국 방송·예능 > 예능 프로그램",
+    "original": {
+     "question": "송해가 34년간 진행했으며, 매주 일요일 KBS 1TV에서 방송하는 음악 경연 프로그램은 무엇일까요?",
+     "answer": "전국노래자랑",
+     "also": [],
+     "hint": "1987년에는 리비아 사하라 사막의 건설 현장 근로자들이 경연하는 무대도 방송했습니다.",
+     "explain": "파라과이 아순시온에서 남미 특집을 만들었습니다. 역대 가장 멀리 가서 제작한 사례입니다."
+    },
+    "answerScope": {
+     "kind": "방송 프로그램 이름",
+     "mustDistinguish": [
+      "가요무대 — 기성 가수 무대, 일반인 경연이 아니다",
+      "열린음악회 — 경연이 아니다"
+     ],
+     "finalAnswers": [
+      "전국노래자랑"
+     ]
+    },
+    "purpose": "일요일 낮의 장수 음악 경연 프로그램을 떠올릴 수 있다",
+    "rewrite": [
+     "hint"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "송해가 34년 진행한 일요일 KBS 1TV 음악 경연"
+     },
+     {
+      "field": "explain",
+      "keepsWhat": "파라과이 아순시온 남미 특집이 가장 먼 제작"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "hint",
+      "code": "story",
+      "text": "1987년에는 리비아 사하라 사막의 건설 현장 근로자들이 경연하는 무대도 방송했습니다.",
+      "why": "한 번의 해외 녹화 일화라 답을 모르는 사람에게 새로 떠오르는 것이 없다",
+      "direction": "귀에 익은 「딩동댕」 「땡」 실로폰 판정(F1)과 고장을 돌며 주민이 나오는 모습(F2)으로",
+      "uses": [
+       "F1",
+       "F2"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "hint",
+      "text": "심사위원이 실로폰으로 「딩동댕」과 「땡」 소리를 내어 합격과 불합격을 알린다",
+      "scope": {
+       "who": "이 프로그램의 심사",
+       "limit": "예심 뒤 본 무대의 방식"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "hint",
+      "text": "여러 고장을 돌며 지역 주민이 노래를 부르고 고장의 특산물도 소개한다",
+      "scope": {
+       "who": "출연 방식",
+       "limit": "지역 녹화"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%84%EA%B5%AD%EB%85%B8%EB%9E%98%EC%9E%90%EB%9E%91&action=raw",
+      "quote": "심사위원이 실로폰으로 ‘딩동댕’과 ‘땡’소리를 내어 합격과 불합격을 결정한다"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=%EC%A0%84%EA%B5%AD%EB%85%B8%EB%9E%98%EC%9E%90%EB%9E%91&action=raw",
+      "quote": "해당 지역의 [[특산물]]도 소개하며"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "전국노래자랑",
+      "전국",
+      "노래자랑",
+      "자랑"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "리비아 방송을 다른 문서로 확인"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5976,
+    "status": "written",
+    "hint": "심사위원이 실로폰으로 ‘딩동댕’이나 ‘땡’ 소리를 내어 합격과 불합격을 알립니다. 여러 고장을 돌며 지역 주민이 노래를 부르고, 고장의 특산물도 소개합니다.",
+    "usedFacts": {
+     "hint": [
+      {
+       "s": "심사위원이 실로폰으로 ‘딩동댕’이나 ‘땡’ 소리를 내어 합격과 불합격을 알립니다.",
+       "f": [
+        "F1"
+       ]
+      },
+      {
+       "s": "여러 고장을 돌며 지역 주민이 노래를 부르고, 고장의 특산물도 소개합니다.",
+       "f": [
+        "F2"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  },
+  {
+   "id": 5934,
+   "newIs": {
+    "explain": "Y"
+   },
+   "handoff": {
+    "rev": "r4",
+    "id": 5934,
+    "hash": "f4d3ffcef1c2ea09",
+    "grade": 2,
+    "path": "한국 > 한국 문학 > 현대 소설",
+    "original": {
+     "question": "한 여성의 삶에 스며든 성차별을 기억·통계·기사로 그렸으며, 정유미 주연 영화로도 만들어진 조남주의 소설은 무엇일까요?",
+     "answer": "82년생 김지영",
+     "also": [],
+     "hint": "주인공이 세상을 떠난 선배 차승연의 기억과 말투를 그대로 재현합니다.",
+     "explain": "주인공을 상담한 정신과 의사의 아내도 유능한 전문직이었지만, 아이 양육 문제로 일을 그만뒀습니다."
+    },
+    "answerScope": {
+     "kind": "소설 제목",
+     "mustDistinguish": [
+      "엄마를 부탁해 — 앞선 100만 부 소설, 지은이와 내용으로 가른다"
+     ],
+     "finalAnswers": [
+      "82년생 김지영"
+     ]
+    },
+    "purpose": "여성의 일상 속 차별을 다룬 화제의 소설을 떠올릴 수 있다",
+    "rewrite": [
+     "explain"
+    ],
+    "oneSided": [],
+    "mustChange": [],
+    "locked": [
+     {
+      "field": "question",
+      "keepsWhat": "한 여성의 삶의 성차별을 기억 · 통계 · 기사로 그린 조남주 소설 · 정유미 영화"
+     },
+     {
+      "field": "hint",
+      "keepsWhat": "주인공이 선배 차승연의 말투를 재현"
+     }
+    ],
+    "protectedText": [],
+    "issues": [
+     {
+      "field": "explain",
+      "code": "E3",
+      "text": "주인공을 상담한 정신과 의사의 아내도 유능한 전문직이었지만, 아이 양육 문제로 일을 그만뒀습니다.",
+      "why": "상담한 의사의 아내 이야기만 있어 정답 작품이 무엇인지 더해 주는 것이 없다",
+      "direction": "의사 아내 이야기 대신 책이 일으킨 반향(F1 · F3)이나 작가 자신의 경험(F2)을",
+      "uses": [
+       "F1",
+       "F2",
+       "F3"
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "F1",
+      "role": "explain",
+      "text": "2016년 민음사에서 나와 2018년 11월 백만 부를 넘겼고, 2009년 신경숙의 《엄마를 부탁해》 뒤 처음 나온 백만 부 한국 소설이었다",
+      "scope": {
+       "who": "이 책",
+       "limit": "2018년 11월 시점"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S1"
+     },
+     {
+      "id": "F2",
+      "role": "explain",
+      "text": "작가는 시사 프로그램 작가로 일하다 육아 문제로 전업주부가 된 자신의 이야기이기도 하다고 소개된다",
+      "scope": {
+       "who": "작가 조남주",
+       "limit": "작가 경험이 겹친다는 서술"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S2"
+     },
+     {
+      "id": "F3",
+      "role": "explain",
+      "text": "2018년 12월 일본에 나와 이틀 만에 아마존 재팬 아시아문학 1위에 올랐다",
+      "scope": {
+       "who": "일본어판",
+       "limit": "2018년 12월"
+      },
+      "certainty": "fact",
+      "causal": "없음",
+      "sourceId": "S3"
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "url": "https://ko.wikipedia.org/w/index.php?title=82%EB%85%84%EC%83%9D_%EA%B9%80%EC%A7%80%EC%98%81&action=raw",
+      "quote": "2009년 [[신경숙]]의 《[[엄마를 부탁해]]》 이후 처음으로 백만부를 돌파한 한국 소설이다"
+     },
+     {
+      "id": "S2",
+      "url": "https://ko.wikipedia.org/w/index.php?title=82%EB%85%84%EC%83%9D_%EA%B9%80%EC%A7%80%EC%98%81&action=raw",
+      "quote": "육아 문제로 계획에 없던 전업주부가 된 작가 자신의 이야기이기도 하다"
+     },
+     {
+      "id": "S3",
+      "url": "https://ko.wikipedia.org/w/index.php?title=82%EB%85%84%EC%83%9D_%EA%B9%80%EC%A7%80%EC%98%81&action=raw",
+      "quote": "2018년 12월 8일 일본 출간된 후 이틀 만에 아마존 재팬 아시아문학 부문에서 베스트셀러 1위"
+     }
+    ],
+    "forbidden": {
+     "words": [
+      "82년생 김지영",
+      "82년생",
+      "김지영",
+      "지영"
+     ],
+     "paraphrase": [],
+     "claims": [
+      "지금까지의 누적 판매 부수"
+     ]
+    },
+    "short": []
+   },
+   "written": {
+    "rev": "r4",
+    "id": 5934,
+    "status": "written",
+    "explain": "조남주 작가도 시사 프로그램 작가로 일하다 육아 문제로 전업주부가 된 경험이 있어, 작가 자신의 이야기이기도 하다고 소개됩니다. 《82년생 김지영》은 2018년 11월 백만 부를 넘겼는데, 한국 소설로는 2009년 신경숙의 《엄마를 부탁해》 이후 처음이었습니다.",
+    "usedFacts": {
+     "explain": [
+      {
+       "s": "조남주 작가도 시사 프로그램 작가로 일하다 육아 문제로 전업주부가 된 경험이 있어, 작가 자신의 이야기이기도 하다고 소개됩니다.",
+       "f": [
+        "F2"
+       ]
+      },
+      {
+       "s": "《82년생 김지영》은 2018년 11월 백만 부를 넘겼는데, 한국 소설로는 2009년 신경숙의 《엄마를 부탁해》 이후 처음이었습니다.",
+       "f": [
+        "F1"
+       ]
+      }
+     ]
+    }
+   },
+   "oneSided": [],
+   "mustChange": []
+  }
+ ]
+}
